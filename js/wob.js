@@ -1,0 +1,55 @@
+/* DrillUp – fúrási terhelés (WOB) vezérlése és kijelzése (v5.92). A fizika a core/physics/rop.js-ben van; ez a modul csak
+   a beállítást tárolja, a pulton megjeleníti és figyelmeztet. Nem számol fizikát, csak olvas a szimulációs állapotból.
+   Állapot: S.set.wba = 1 automata (alapértelmezés: a terhelés mindig az optimum, a sebesség pontosan a régi), 0 kézi;
+            S.wb = a kézi relatív terhelés 0..1 (a WOB_max = 0,6·m·g arányában). Hiányzó mezők = automata (régi mentések változatlanok).
+   A legutóbbi fúrási lépés eredményét az index.html step() a WOB.last objektumba írja (újrahasznosított, allokációmentes). */
+(function(W){
+'use strict';
+W.MODS=W.MODS||[];W.MODS.push('wob');
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang==='en'}catch(e){return false}},L=(hu,en)=>EN()?en:hu;
+const UI_DT=.2,        // a pult frissítése ennyi másodpercenként (nem minden képkockán)
+ WARN_GAP_MS=8000,     // a túlterhelés-figyelmeztetés legfeljebb ennyi időnként
+ OVER_WARN=.1,         // ennyivel az optimum fölött figyelmeztet
+ HAP_MS=[30,40,30];    // rezgésminta a figyelmeztetéshez
+const WOB={
+ // a legutóbbi fúrási lépés (step() tölti): v, r, wOpt, w, fWob, wearK, wobN, wobMaxN
+ last:{v:0,r:0,wOpt:.75,w:.75,fWob:1,wearK:1,wobN:0,wobMaxN:0,t:0},
+ auto(){try{return !(S.set&&S.set.wba===0)}catch(e){return true}},
+ // a ROP.rate bemenete: negatív = automata
+ w(){if(WOB.auto())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,0,1):WOB.last.wOpt},
+ setAuto(on){if(typeof S==='undefined')return;S.set.wba=on?1:0;if(!on&&!(typeof S.wb==='number'&&isFinite(S.wb)))S.wb=WOB.last.wOpt;WOB._t=0;WOB.upd(true)},
+ set(pct){if(typeof S==='undefined')return;S.wb=cl((+pct||0)/100,0,1);S.set.wba=0;WOB._t=0;WOB.upd(true)},
+ toggle(){WOB.setAuto(!WOB.auto())},
+ over(){const l=WOB.last;return l.w-l.wOpt},
+ // pult-elem a Fúrás csoportban (drillui.js CDK.dock), a fordulat mellett
+ chip(){const p=Math.round(WOB.w()<0?WOB.last.wOpt*100:WOB.w()*100);
+  return`<span class="dWb" id="dWb" title="${L('Fúrási terhelés (WOB): a gép súlyának a fúrófejre nyomott része. AUTO = mindig az optimum. Kevesebb: lassabb, kíméli a fejet; több: kicsit gyorsabb, de a fej sokkal gyorsabban kopik.','Weight on bit (WOB): the share of the machine weight pressed onto the bit. AUTO = always optimal. Less: slower, spares the bit; more: slightly faster, but the bit wears much faster.')}">`
+  +`<small class="dWbL">WOB</small><small id="dWbM" onclick="WOB.toggle()" onpointerdown="event.stopPropagation()">${WOB.auto()?'AUTO':L('KÉZI','MAN')}</small>`
+  +`<input id="dWbI" type="range" min="0" max="100" step="5" value="${p}" aria-label="WOB" oninput="WOB.set(this.value)" onpointerdown="event.stopPropagation()">`
+  +`<b id="dWbV">–</b><small>kN</small></span>`},
+ _t:0,
+ // írás csak változáskor (a DOM-elem őrzi az utolsó értéket)
+ put(el,k,v,prop){if(!el)return;const f='_wb_'+k;if(el[f]===v)return;el[f]=v;if(prop==='className')el.className=v;else if(prop==='value')el.value=v;else el.textContent=v},
+ upd(force){if(typeof document==='undefined'||typeof document.getElementById!=='function')return;const b=document.getElementById('dWbV');if(!b)return;
+  const l=WOB.last,a=WOB.auto(),wv=a?l.wOpt:WOB.w(),ov=wv-l.wOpt;let mx=l.wobMaxN;
+  if(!(mx>0)){try{mx=PHYSDATA.WOB_THRUST_FRAC*mass()*PHYSDATA.G}catch(e){mx=0}} // még nem fúrt: a gép tömegéből
+  WOB.put(b,'v',String(Math.round(wv*mx/1e3)));  // N → kN csak itt, a kijelzőn
+  WOB.put(document.getElementById('dWbM'),'m',a?'AUTO':L('KÉZI','MAN'));
+  const i=document.getElementById('dWbI');if(i&&(force||a))WOB.put(i,'i',String(Math.round(wv*100)),'value');
+  WOB.put(document.getElementById('dWb'),'c','dWb'+(a?' au':'')+(ov>OVER_WARN?' ov':ov<-OVER_WARN?' lo':''),'className')},
+ // figyelmeztetés: kézi túlterhelés fúrás közben (hang + rezgés, eseményalapon)
+ _warn:0,
+ check(){if(typeof S==='undefined'||WOB.auto()||S.mode!=='drill'||S.st==='idle')return;if(WOB.over()<=OVER_WARN)return;const n=Date.now();if(n-WOB._warn<WARN_GAP_MS)return;WOB._warn=n;
+  try{if(typeof msg==='function')msg('⚠ Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.')}catch(e){}
+  try{if(typeof beep==='function')beep(520,.12,.1,'sawtooth')}catch(e){}try{if(W.NAT&&NAT.hap)NAT.hap(HAP_MS)}catch(e){}},
+ frame(dt){WOB._t+=dt||0;if(WOB._t<UI_DT)return;WOB._t=0;WOB.check();WOB.upd(false)}
+};
+W.WOB=WOB;
+if(typeof document!=='undefined'&&document.head&&typeof document.createElement==='function'){try{const st=document.createElement('style');st.id='wobCss';
+ st.textContent='.cdk .c-drl{flex-wrap:wrap;row-gap:3px}.cdk .c-drl>.dDr{flex:1 1 100%}.cdk .c-drl>.dWb{flex:1 1 100%;min-width:0;box-sizing:border-box}.cdk .dWb{display:flex;align-items:center;gap:4px;padding:1px 4px;border:1px solid #4a3a28;border-radius:5px;background:#120e0a;font:700 9px/12px Georgia,serif;color:#cdbfa8;white-space:nowrap}'
+ +'.cdk .dWb small{font-size:7.5px;letter-spacing:.05em;color:#a89070;cursor:pointer}.cdk .dWb #dWbM{padding:0 3px;border:1px solid #5a4a32;border-radius:3px}.cdk .dWb.au #dWbM{color:#8fdc8f;border-color:#3d6b3d}'
+ +'.cdk .dWb input{flex:1;min-width:30px;width:auto;height:14px;margin:0;accent-color:#c9a24a}.cdk .dWb.au input{opacity:.55}.cdk .dWb b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8;min-width:22px;text-align:right}'
+ +'.cdk .dWb.ov{border-color:#a33}.cdk .dWb.ov b{color:#ff8a6a}.cdk .dWb.ov input{accent-color:#e33}.cdk .dWb.lo b{color:#e9c46a}';
+ document.head.appendChild(st)}catch(e){}}
+if(typeof on==='function')on('frame',dt=>WOB.frame(dt));
+})(typeof window!=='undefined'?window:globalThis);

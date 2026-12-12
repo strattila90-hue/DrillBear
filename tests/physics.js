@@ -31,13 +31,13 @@ t('calc(): minden gépen és mélységben egyezik a régi képlettel; calc(o) ug
   const pm=(X.GEN?X.GEN.mult():1)*(X.STM?X.STM.mult():1),r=legacy(pm,T.D[u],T.F[T.D[u][3]],a.L[3],a.P,a.m,9.81,Math.PI*.36);
   for(const k in r){rel(a[k],r[k],k+' u='+u+' d='+dep);eq(b[k],a[k],k)}eq(b.d,a.d);eq(b.L,a.L);eq(b.Tm,a.Tm);rel(b.need,a.need,'need')}});
 t('a calc() eredményét megtartó hívó nem sérül (a step() saját objektumba számol)',()=>{const g=boot(),T=g.T,S=T.S;S.u.d=2;const c=T.calc();S.u.d=6;const c2=T.calc();ok(c!==c2&&c.d[1]!==c2.d[1])});
-const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=1000;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
+const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
 t('fix időlépés: 30, 60 és 144 fps mellett ugyanannyi idő alatt ugyanannyit fúr (±1 lépés)',()=>{const a=drill(60,3),b=drill(30,3),c=drill(144,3),dd=a.d-50;
  ok(dd>0,'halad: '+dd);const step=dd/(3*60)*1.5;near(b.d,a.d,step,'30 fps');near(c.d,a.d,step,'144 fps')});
-t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó érvényes állapot áll vissza és a gép megáll',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=1000;S.depth=50;S.tr=[['D',50]];T.go('D');
+t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó érvényes állapot áll vissza és a gép megáll',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const W=g.sb.WIN,o=W.step;W.step=()=>{S.depth=NaN;S.fuel=Infinity;return true};const e=g.frames(3);W.step=o;
  eq(S.depth,50);ok(Number.isFinite(S.fuel));eq(S.st,'idle');ok(e.some(x=>/physics/.test(x)),'látszik a hibakeresőben')});
-t('0-ás hajtásszorzó (leállt hajtás) mellett sincs NaN: az üzemanyag és a mélység véges, nincs hiba',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=1000;S.depth=50;S.tr=[['D',50]];T.go('D');
+t('0-ás hajtásszorzó (leállt hajtás) mellett sincs NaN: az üzemanyag és a mélység véges, nincs hiba',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const E=g.sb.ENG,o=E.work;E.work=()=>({spd:0,fuel:1});const e=g.frames(20);E.work=o;ok(Number.isFinite(S.fuel)&&S.fuel>0,'véges: '+S.fuel);ok(Number.isFinite(S.depth)&&S.depth>=50);eq(S.st,'D');eq(e,[])});
 t('új fájlok: betöltődnek az index.html-ben a fő szkript előtt, és offline gyorsítótárban vannak',()=>{const fs=require('fs'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');
  for(const f of['data/units.js','data/physics.js','data/catalog.js','core/physics/guard.js','core/physics/drill.js','core/physics/rop.js']){const i=h.indexOf('<script src="'+f+'"></script>');ok(i>0&&i<h.indexOf('<script>\nconst $='),f);ok(sw.includes("'"+f+"'"),f+' sw')}});
@@ -64,4 +64,24 @@ t('ROP.rate szélsőérték: w = 1, r = 1,2, 4000 MPa, 100% kopott fej (határ �
  X.ROP.rate(o,1,1,1.2*500e6,500e6,5e4,1,1);ok(o.v>0&&Number.isFinite(o.v));
  X.ROP.rate(o,NaN,1,100e6,500e6,5e4,-1,1);eq(o.v,0);X.ROP.rate(o,1,1,100e6,500e6,5e4,-1,Infinity);eq(o.v,0);X.ROP.rate(o,1,1,100e6,500e6,5e4,7,1);eq(o.w,1)});
 t('ROP.rate allokációmentes és determinisztikus: ugyanabba az objektumba ír, ugyanarra a bemenetre ugyanazt adja',()=>{const X=boot().sb,o={},a=X.ROP.rate(o,2,1.35,350e6,300e6,6e4,.4,.9);const v=a.v;ok(a===o);eq(X.ROP.rate(o,2,1.35,350e6,300e6,6e4,.4,.9).v,v)});
+
+group('Z32) v5.92: WOB bekötése – step(), kopás, pult, mentés');
+// rögzített véletlenmag: a leletek (Math.random) a rakományon át a sebességre is hatnak, így két futás csak így hasonlítható össze
+// és mindkét futás ugyanabból a mentett világból indul (a betöltéskor sorsolt paraméterek is azonosak)
+let W0=null;const world=()=>{if(!W0){const g=boot();g.T.save();W0=Object.assign({},g.store)}return Object.assign({},W0)};
+const dr=(o,setup,n)=>{const g=boot(Object.assign({store:world()},o||{})),T=g.T,S=T.S;vm.runInContext('(()=>{let s=12345;Math.random=()=>((s=(s*1103515245+12345)%2147483648)/2147483648)})()',g.sb);g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;S.hw=0;if(setup)setup(g);T.go('D');g.frames(n||180,1000/60);return g};
+t('automata WOB: ugyanannyit fúr és kopik, mint a WOB-modul nélkül (a v5.91-es képlet)',()=>{const a=dr(),b=dr({skip:['js/wob.js']}),A=a.T.S,B=b.T.S;
+ ok(A.depth>50.02,'halad: '+A.depth);rel(A.depth,B.depth,'mélység');rel(A.fuel,B.fuel,'üzemanyag');rel(A.hw,B.hw,'kopás');eq(a.sb.WOB.last.fWob,1);eq(a.sb.WOB.last.wearK,1)});
+t('kézi WOB az optimumon = automata; kevesebb terhelés lassabb, több gyorsabban koptat',()=>{const a=dr(),wo=a.sb.WOB.last.wOpt;
+ const m=dr(null,g=>{g.sb.WOB.set(0);g.T.S.wb=wo}),lo=dr(null,g=>g.sb.WOB.set(Math.round(wo*50))),hi=dr(null,g=>g.sb.WOB.set(100));
+ near(m.T.S.depth,a.T.S.depth,1e-6,'optimum');ok(lo.T.S.depth-50<(a.T.S.depth-50)*.8,'kevesebb terhelés lassabb');
+ ok(hi.T.S.depth>=a.T.S.depth,'több terhelés nem lassabb');ok(hi.T.S.hw>a.T.S.hw*3,'gyorsabb kopás: '+hi.T.S.hw+' vs '+a.T.S.hw);ok(hi.sb.WOB.last.wobN>0)});
+t('kézi túlterhelés: figyelmeztető üzenet (angolul is), hiba nélkül; AUTO-ra váltva megszűnik a többlet',()=>{const g=dr(null,g=>g.sb.WOB.set(100),240),S=g.T.S;
+ ok(JSON.stringify(S.log).includes('WOB'),'üzenet');const en=require('fs').readFileSync(__dirname+'/../js/i18n_en2.js','utf8');ok(/Weight on bit \(WOB\) too high/.test(en));
+ g.sb.WOB.toggle();ok(g.sb.WOB.auto());eq(g.frames(30),[]);eq(g.sb.WOB.last.wearK,1)});
+t('mentés: a WOB-beállítás megmarad; régi mentés (mezők nélkül) automata módban indul',()=>{const g=boot(),S=g.T.S;eq(g.sb.WOB.auto(),true);eq(g.sb.WOB.w(),-1);g.sb.WOB.set(40);g.T.save();
+ const g2=boot({store:g.store});eq(g2.T.S.set.wba,0);near(g2.T.S.wb,.4,1e-12);eq(g2.sb.WOB.auto(),false);near(g2.sb.WOB.w(),.4,1e-12);
+ g2.T.S.wb='x';ok(Number.isFinite(g2.sb.WOB.w()),'hibás érték → véges')});
+t('pult: a Fúrás csoportban ott a WOB-elem (AUTO kapcsoló, csúszka, kN); a fájl betöltődik és offline gyorsítótárban van',()=>{const g=boot(),h=g.sb.WOB.chip();ok(/id="dWbI"/.test(h)&&/WOB\.toggle\(\)/.test(h)&&/kN/.test(h));
+ const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/WOB\.chip\(\)/.test(d));ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/wob.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/wob.js'"))});
 };
