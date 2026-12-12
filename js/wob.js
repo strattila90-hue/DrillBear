@@ -11,21 +11,22 @@ const UI_DT=.2,        // a pult frissítése ennyi másodpercenként (nem minde
  WARN_GAP_MS=8000,     // a túlterhelés-figyelmeztetés legfeljebb ennyi időnként
  OVER_WARN=.1,         // ennyivel az optimum fölött figyelmeztet
  HAP_MS=[30,40,30];    // rezgésminta a figyelmeztetéshez
+const W_MIN=.1;        // a kézi terhelés alsó határa: 0 mellett a gép „fúrna”, de nem haladna (beragadás visszajelzés nélkül)
 const WOB={
  // a legutóbbi fúrási lépés (step() tölti): v, r, wOpt, w, fWob, wearK, wobN, wobMaxN
- last:{v:0,r:0,wOpt:.75,w:.75,fWob:1,wearK:1,wobN:0,wobMaxN:0,t:0},
+ last:{v:0,r:0,wOpt:.75,w:.75,fWob:1,wearK:1,wobN:0,wobMaxN:0},
  auto(){try{return !(S.set&&S.set.wba===0)}catch(e){return true}},
  // a ROP.rate bemenete: negatív = automata
- w(){if(WOB.auto())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,0,1):WOB.last.wOpt},
+ w(){if(WOB.auto())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,W_MIN,1):WOB.last.wOpt},
  setAuto(on){if(typeof S==='undefined')return;S.set.wba=on?1:0;if(!on&&!(typeof S.wb==='number'&&isFinite(S.wb)))S.wb=WOB.last.wOpt;WOB._t=0;WOB.upd(true)},
- set(pct){if(typeof S==='undefined')return;S.wb=cl((+pct||0)/100,0,1);S.set.wba=0;WOB._t=0;WOB.upd(true)},
+ set(pct){if(typeof S==='undefined')return;S.wb=cl((+pct||0)/100,W_MIN,1);S.set.wba=0;WOB._t=0;WOB.upd(true)},
  toggle(){WOB.setAuto(!WOB.auto())},
  over(){const l=WOB.last;return l.w-l.wOpt},
  // pult-elem a Fúrás csoportban (drillui.js CDK.dock), a fordulat mellett
  chip(){const p=Math.round(WOB.w()<0?WOB.last.wOpt*100:WOB.w()*100);
   return`<span class="dWb" id="dWb" title="${L('Fúrási terhelés (WOB): a gép súlyának a fúrófejre nyomott része. AUTO = mindig az optimum. Kevesebb: lassabb, kíméli a fejet; több: kicsit gyorsabb, de a fej sokkal gyorsabban kopik.','Weight on bit (WOB): the share of the machine weight pressed onto the bit. AUTO = always optimal. Less: slower, spares the bit; more: slightly faster, but the bit wears much faster.')}">`
   +`<small class="dWbL">WOB</small><small id="dWbM" onclick="WOB.toggle()" onpointerdown="event.stopPropagation()">${WOB.auto()?'AUTO':L('KÉZI','MAN')}</small>`
-  +`<input id="dWbI" type="range" min="0" max="100" step="5" value="${p}" aria-label="WOB" oninput="WOB.set(this.value)" onpointerdown="event.stopPropagation()">`
+  +`<input id="dWbI" type="range" min="${W_MIN*100}" max="100" step="5" value="${p}" aria-label="WOB" oninput="WOB.set(this.value)" onpointerdown="event.stopPropagation()">`
   +`<b id="dWbV">–</b><small>kN</small></span>`},
  _t:0,
  // írás csak változáskor (a DOM-elem őrzi az utolsó értéket)

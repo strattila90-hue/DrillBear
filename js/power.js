@@ -10,6 +10,7 @@ W.GN=[['Rozsdás kézi dinamó (rozsdatemető)',12,.05,'coal',80,0],['Foltozott 
 if(W.Save)Save.addMig(2,o=>{o.u=o.u&&typeof o.u==='object'?o.u:{};if(o.u.g==null)o.u.g=0;if(o.gf==null)o.gf=60;if(o.gon==null)o.gon=1;o.en=0});
 
 // ================= HAJTÓMOTOR =================
+const WR={spd:1,fuel:1}; // ENG.work eredménye (allokációmentes)
 const ENG={rpm:0,hyd:0,ld:0,cr:0,phase:'off',idleT:0,flash:0,burst:0,inited:false,wasReady:0,
  init(){if(ENG.inited)return;ENG.inited=true;if(S.en){ENG.rpm=1;ENG.hyd=1;ENG.phase='run';ENG.wasReady=1}},
  ready(){ENG.init();return S.en==1&&ENG.phase==='run'&&ENG.rpm>=.85&&ENG.hyd>=.7},
@@ -35,7 +36,7 @@ const ENG={rpm:0,hyd:0,ld:0,cr:0,phase:'off',idleT:0,flash:0,burst:0,inited:fals
   if(o.trav)ld=o.vert?(o.dd<0?.45+.5*cf:.2):.3+.2*cf;
   else{ld=.55+.45*Math.min(1.3,o.r)+.1*cf;fuel=.4+.6*Math.min(ld,1.3)}
   ENG.ld+=(ld-ENG.ld)*.25;const dr=ENG.ld>.9?1-.35*(ENG.ld-.9):1;
-  return{spd:clamp(dr*Math.min(1,ENG.rpm),.3,1),fuel}},
+  WR.spd=clamp(dr*Math.min(1,ENG.rpm),.3,1);WR.fuel=fuel;return WR}, // v5.92: újrahasznosított eredmény (a step() lépésenként hívja; a hívó azonnal olvassa)
  snd(k){if(!(S.set.vol>0))return;
   if(k==='crank'){scr(.7,260,120,.25,0);clk(520)}
   else if(k==='ignite'){clank(.55);hiss(.25);scr(.6,500,90,.45)}

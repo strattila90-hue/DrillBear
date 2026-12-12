@@ -84,4 +84,11 @@ t('mentés: a WOB-beállítás megmarad; régi mentés (mezők nélkül) automat
  g2.T.S.wb='x';ok(Number.isFinite(g2.sb.WOB.w()),'hibás érték → véges')});
 t('pult: a Fúrás csoportban ott a WOB-elem (AUTO kapcsoló, csúszka, kN); a fájl betöltődik és offline gyorsítótárban van',()=>{const g=boot(),h=g.sb.WOB.chip();ok(/id="dWbI"/.test(h)&&/WOB\.toggle\(\)/.test(h)&&/kN/.test(h));
  const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/WOB\.chip\(\)/.test(d));ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/wob.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/wob.js'"))});
+
+group('Z33) v5.92 audit: beragadás 0 terhelésnél, allokáció a fúrási ciklusban');
+t('kézi WOB alsó határa 10%: 0-ra húzva sem ragad be a gép (halad, lassan)',()=>{const g=dr(null,g=>g.sb.WOB.set(0),300);eq(g.sb.WOB.w(),.1);ok(g.T.S.depth>50,'halad: '+g.T.S.depth);
+ g.T.S.wb=-3;eq(g.sb.WOB.w(),.1,'mentésből érkező negatív érték');ok(/min="10"/.test(g.sb.WOB.chip()))});
+t('ENG.work ugyanazt az objektumot adja vissza (nincs allokáció lépésenként), a fordulat-szorzó továbbra is hat a fogyasztásra',()=>{const g=boot(),E=g.sb.ENG,T=g.T,S=T.S;g.engineOn();const c=T.calc();
+ const a=E.work(c,{trav:0,r:.5}),f1=a.fuel,b=E.work(c,{trav:1,vert:true,dd:1});ok(a===b,'ugyanaz az objektum');eq(b.fuel,1,'haladásnál nincs fordulat-szorzó');
+ S.rp=120;const h=E.work(c,{trav:0,r:.5}).fuel;S.rp=60;ok(h>f1,'nagyobb fordulat → több üzemanyag')});
 };
