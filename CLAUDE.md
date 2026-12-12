@@ -57,3 +57,16 @@ Minden fizikai képletnek be kell tartania az alábbi alapelveket:
    - Megmaradt-e az SI mértékegység-konzisztencia?
    - Mi történik extrém értéknél (pl. 0 RPM, maximális mélység – 6 371 km, 100%-os fúrófej-kopás)?
    - Lefut-e hibátlanul a `node check.js` és az `npm test`?
+
+---
+
+## 5. FUNKCIÓFEJLESZTÉSI CIKLUS (4 LÉPÉS)
+Minden új mechanikánál (pl. új fúrófej, iszapnyomás-rendszer, rézsű-relaxáció) ezt a sorrendet kövesd, és **minden lépés végén állj meg jóváhagyásra**:
+
+1. **Specifikáció és architektúra – még nincs kód.** Add meg:
+   - az érintett / új fájlokat (az `index.html` és `sw.js` listákat is),
+   - az adatstruktúrát és a pontos SI képleteket,
+   - az edge case-eket és a teljesítményhatást.
+2. **Tiszta fizika + teszt.** Csak `core/physics/` és `data/` réteg; UI-t, grafikát nem érintesz. Tesztek a `tests/` alá: normál eset, 0-ás bemenet, maximális terhelés. `npm test` zöld.
+3. **Bekötés.** Megjelenítés (műszerek, HUD), hang és haptika eseményalapon. A fő ciklusban nincs allokáció. Új látható szöveg magyarul és angolul (`js/i18n_en*.js`).
+4. **Audit (self-critique).** Nézd át a kódot a 2–4. pont szerint: rejtett `NaN`/`Infinity`, mértékegység-eltérés, GC-tüske a 60 FPS-es ciklusban, sérült meglévő funkció. Csak a talált hibákat listázd és javítsd; a végén `node check.js` és `npm test`.
