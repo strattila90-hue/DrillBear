@@ -19,7 +19,13 @@
 
 ## 2. ARCHITEKTÚRA ÉS KÓDMINŐSÉG (SZIGORÚ SZABÁLYOK)
 
-> A meglévő kód a lapos `js/` mappában él. Az alábbi rétegzés **új kódra és érdemi átírásra** kötelező; a meglévő fájlokat ne mozgasd át külön, jóváhagyott terv nélkül (lásd 4.1 és 4.2).
+> **Jelenlegi állapot (v5.91):** a fizikai mag és az adatok már külön vannak:
+> - `data/units.js` (váltószámok), `data/physics.js` (állandók, mélységprofilok SI-ben), `data/catalog.js` (gépek, páncélok, fúrófejek, rétegek, leletek),
+> - `core/physics/guard.js` (`PHX.div`, `PHX.fin`, `PHX.clamp`), `core/physics/drill.js` (`DRILL.motion` – fúrási/haladási sebesség, fogyasztás).
+> A régi globális nézetek (`HR` MPa-ban, `PT` GPa-ban, a katalógus MW/MJ/t egységei) a modulok és mentések kompatibilitása miatt maradnak; új fizikai kód SI-ben számoljon, és a határon váltson a `UNIT` értékeivel.
+> A `calc()` új objektumot ad; a forró ciklusban `calc(o)` írjon újrahasznosított objektumba (`mkCalc()`).
+>
+> A meglévő kód többi része a lapos `js/` mappában él. Az alábbi rétegzés **új kódra és érdemi átírásra** kötelező; a meglévő fájlokat ne mozgasd át külön, jóváhagyott terv nélkül (lásd 4.1 és 4.2).
 
 1. **Szétválasztás (Separation of Concerns):**
    - `core/physics/`: Tiszta, determinisztikus fizikai és geotechnikai számítások. **TILOS** ide bármilyen UI, DOM, Canvas vagy Audio függőséget tenni (Node alatt is futnia kell, tesztelhetően).
@@ -29,6 +35,7 @@
    - `audio/` & `haptics/`: Procedurális hangok (Web Audio API) és rezgés, eseményalapon bekötve.
 2. **Modularitás:** Egy fájl egyetlen felelősségi körrel rendelkezzen (ideálisan < 300 sor). Kerüld a „God Class” mintát.
 3. **Fix időlépés (Fixed Timestep):** A fizikai szimuláció kizárólag fix `dt`-vel (pl. `1/60` mp) és akkumulátorral fusson, függetlenül a képernyő frissítési rátájától.
+   - **DrillUp-kivétel (idle-játék):** a valós idejű ciklus fix `PHYSDATA.FIXED_DT_S` lépésekkel fut (`sim()` → `simRun()` az `index.html`-ben). Ha a kimaradás hosszabb `PHYSDATA.CATCHUP_S`-nél (háttér, alvás, offline – legfeljebb 7 nap), a felzárkóztatás nagy lépésekben történik, mert 7 napnyi 1/60 mp-es lépés nem futtatható le. Egy fix lépés játékideje az időgyorsítással (`S.set.sc`) skálázódik.
 4. **Zero-GC a fő ciklusban:** Az `update()` és `render()` függvényekben **TILOS** felesleges objektumokat, tömböket, closure-öket létrehozni. Használj Object Poolingot és előre allokált `Float32Array` tömböket.
 
 ---
