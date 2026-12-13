@@ -34,7 +34,9 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
  s+=R(-5.6,-1.5,.9,3,1)+`<path d="${L(-5.15,-1.5,-5.15,1.5)}${L(-4.9,-1.5,-4.9,1.5)}"/>`;for(const yy of[-1.15,-.45,.45,1.15])s+=R(-6.3,yy-.13,.8,.26,1);
  // lánctalp: ovális, láncszemek, hajtókerék (fogak), útgörgők, feszítőkerék
  for(const[ua,ub]of[[-10.85,-7.1],[-5.75,-1.75]]){s+=R(ua,1.1,ub-ua,.9,10.8)+`<path class="dash" d="${L(ua+.45,1.1,ub-.45,1.1)}${L(ua+.45,2,ub-.45,2)}" stroke-dasharray="2 2.4"/>`;
-  for(let i=0;i<2;i++)s+=C(ua+1.5+i*(ub-ua-3),1.72,6.2);s+=C(ub-.45,1.55,7.7)}
+  // v5.95: kapaszkodó-bordák a lánc külső élén, 4 futógörgő, tartógörgő, feszítőkerék-agy
+  let gp='';for(let q=ua+.5;q<ub-.5;q+=.22)gp+=L(q,1.1,q,.98)+L(q,2,q,2.12);s+=`<path d="${gp}"/>`;
+  for(let i=0;i<4;i++)s+=C(ua+1.05+i*(ub-ua-2.1)/3,1.74,5);s+=C((ua+ub)/2,1.28,2.4)+C(ub-.45,1.55,7.7)+C(ub-.45,1.55,2.6)}
  s+=C(-10.4,1.55,7.6)+C(-10.4,1.55,3);let tp='';for(let k=0;k<9;k++){const a=k*Math.PI*2/9;tp+=`M${(X(-10.4)+7.6*Math.cos(a)).toFixed(1)} ${(Y(1.55)+7.6*Math.sin(a)).toFixed(1)}l${(3.4*Math.cos(a)).toFixed(1)} ${(3.4*Math.sin(a)).toFixed(1)}`}s+=`<path d="${tp}"/></g>`;
  // hátsó szerszámkészlet: vonóhorog, csörlő, kalapács-kar, szár-állvány, tartalék tárcsák, gázpalackok, láda
  s+=`<g class="ln">${R(-12.62,-.95,.4,1.95,2)}<path d="M${X(-12.78)} ${Y(-.1)}a4 4 0 0 0 0 ${(.3*24).toFixed(1)}"/>${R(-13.18,-.84,.62,.44,2)}<path d="${L(-13.05,-.84,-13.05,-.4)}${L(-12.9,-.84,-12.9,-.4)}${L(-12.75,-.84,-12.75,-.4)}"/>`+
@@ -57,7 +59,7 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
  
  const top=['d','h','f'],XS={d:X(-10.5),h:X(-3.2),f:X(-.6),t:X(-10.7),c:X(-7.5),g:33};
  BP.parts.forEach((p,n)=>{const up=top.includes(p.k),cx=Math.max(14,Math.min(346,XS[p.k]||40+n*50)),cy=up?31:222;s+=`<g class="pin${sel(p.k)}" style="--c:${p.c}" onclick="BP.pick('${p.k}')"><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}">${n+1}</text><circle class="hit" cx="${cx}" cy="${cy}" r="17"/></g>`});
- {const p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0];s+=`<text x="352" y="226" class="tsel" text-anchor="end">${p.s.toUpperCase()} · ${(S.u[p.k]||0)+1}/${p.t().length}</text>`}
+ // (a kiválasztott alkatrész neve a kártyán áll; a jobb alsó sarokban a gép fejlettsége)
  return s+'</svg>'}
 // karbantartás: egy kártyában, soronként (állapot balra, gombok jobbra) – kevesebb görgetés
 function svc(){const b=base(),d=calc(),dis=b?'':'disabled',pc=v=>Math.max(0,Math.min(100,Math.round(v)));
@@ -70,9 +72,15 @@ const pips=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s class="${n<=i?'on':''}
 const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)}</b> → <b style="color:var(--c)">${nf(b)}</b> ${u}${d>0?` <span class="ok">(+${nf(d)}${p!==null?' · +'+p+'%':''})</span>`:''}`};
 // összevető tábla: a p.st() „ · ”-tal tagolt értékeit a p.lab címkékkel párosítja
 const vals=(p,e)=>String(p.st(e)).split(' · ');
-function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>Most</th>'+(b?'<th>Következő</th>':'')+'</tr>';
+function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>'+L('Most','Now')+'</th>'+(b?'<th>'+L('Következő','Next')+'</th>':'')+'</tr>';
  a.forEach((v,k)=>{h+=`<tr><td>${lab[k]||''}</td><td>${v}</td>${b?`<td class="nx">${b[k]||''}</td>`:''}</tr>`});return h+'</table>'}
-const cat=f=>/BIT\./.test(String(f))?'f':/WEAR\./.test(String(f))&&W.TRK?'l':'k';
+// alfül: f = fúrófej, l = lánctalp, p = haladás (a Tudás fülön), m = modulok (felszerelés)
+const cat=f=>{const s=String(f);return /BIT\./.test(s)?'f':/WEAR\./.test(s)&&W.TRK?'l':/\b(STO|ST|QS|GL)\.html/.test(s)?'p':'m'};
+const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const ic=n=>W.ICN?ICN(n):'';
+// alkatrész-ikonok (rajzolt, js/icons.js)
+const PIC={d:'engine',h:'shield',f:'drill',t:'fuel',c:'box',g:'bolt'};
+const dots=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s${n<=i?' class="on"':''}></s>`;return o};
 // ---- gyorsszerviz: minden javítás / tankolás egy gombbal (a Műhely minden alfülén) ----
 BP.armC=()=>(100-S.hp)*2e3*ARMK()*(W.SRF?SRF.disc('ws'):1);
 BP.svcList=function(){const L=[],add=(k,ic,l,need,c,fn,tab)=>{if(need)L.push({k,ic,l,c:Math.max(0,Math.round(c)),fn,tab})};
@@ -99,36 +107,41 @@ BP.wrap=function(html,k){const t=String(html||'').trim(),O='<div class="card">';
  const m=body.search(/<br|<div|<details|<button|<table|<p[ >]/),sum=m>0?body.slice(0,m):body,rest=m>0?body.slice(m).replace(/^<br\s*\/?>/,''):'';
  const r2=rest.replace(/<details([^>]*)>\s*<summary([^>]*)>\s*Megnyitás\s*<\/summary>/g,'<details$1 open><summary class="wsxH">Megnyitás</summary>');
  return BP.acc(k,sum,r2)};
+// a Haladás-kártyák (beszámolók, pályafutás, kihívások, mérföldkövek) a Tudás fül tetején, összecsukva
+BP.prog=function(){try{const h=BP.extras.filter(f=>cat(f)==='p').map((f,i)=>BP.wrap(f(),'p'+i)).join('');return h?`<h3 class="kgH">${L('Haladás','Progress')}</h3>`+h:''}catch(e){return''}};
+const SUBS=[['g','gear','Gépészet','Engineering'],['k','wrench','Szerviz','Service'],['f','drill','Fúrófej','Drill bits'],['l','track','Lánctalp','Tracks'],['m','grid','Modulok','Modules']];
 BP.html=function(){const b=base(),p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0],t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),cd=p.cond?p.cond():null,n=BP.parts.indexOf(p)+1;
- const at=BP.attn(),tabs=`<div class="wsT" role="tablist">${[['g','Gépészet'],['k','Karbantartás'],['f','Fúrófejek']].concat(W.TRK?[['l','Lánctalp']]:[]).map(([k,l])=>`<button role="tab" aria-selected="${BP.sub===k}" class="${BP.sub===k?'on':''}" onclick="BP.tab('${k}')">${l}${at[k]&&BP.sub!==k?'<i class="wsDot" aria-label="figyelmet kér"></i>':''}</button>`).join('')}</div>`+BP.qs();
- if(BP.sub==='k')return tabs+svc()+BP.extras.filter(f=>cat(f)==='k').map((f,i)=>BP.wrap(f(),'x'+i)).join('');
+ if(BP.sub==='l'&&!W.TRK)BP.sub='g';
+ const at=BP.attn(),tabs=`<div class="wsT" role="tablist">${SUBS.filter(x=>x[0]!=='l'||W.TRK).map(([k,ik,hu,en])=>`<button role="tab" aria-selected="${BP.sub===k}" class="${BP.sub===k?'on':''}" onclick="BP.tab('${k}')">${ic(ik)}<span>${L(hu,en)}</span>${at[k]&&BP.sub!==k?`<i class="wsDot" aria-label="${L('figyelmet kér','needs attention')}"></i>`:''}</button>`).join('')}</div>`+BP.qs();
+ if(BP.sub==='k')return tabs+svc();
  if(BP.sub==='l'&&W.TRK)return tabs+TRK.html();
  if(BP.sub==='f')return tabs+BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join('');
- const chips=BP.parts.map((q,k)=>`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')"><b>${k+1}</b><span>${q.s}</span><small>${(S.u[q.k]||0)+1}/${q.t().length}</small></button>`).join('');
- const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">Fejlesztés – ${ft(price)}</button>${!b?'<div class="mu bad">Fejleszteni csak a bázison lehet.</div>':S.cash<price?'<div class="mu bad">Nincs elég pénzed.</div>':''}`:'<div class="mu ok" style="margin-top:8px"><b>Maximális szint ✔</b></div>';
- return tabs+`<div class="bpw">${svg()}</div><div class="bpo">Gép fejlettsége: <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div><div class="bpcs">${chips}</div>
- <div class="bpd"><div class="bph"><b>${n}. ${p.n}</b><span>${i+1}/${mx+1}. szint</span></div><div class="bpp">${pips(i,mx)}</div>
- <div class="bpnm"><div><small>Most</small><b>${t[i][0]}</b></div>${nx?`<div class="ar">→</div><div><small>Következő</small><b class="nx">${nx[0]}</b></div>`:''}</div>
- ${cmpTable(p,t[i],nx)}${cd?`<div class="mu" style="margin-top:6px">${cd.l}: <b>${Math.round(cd.p)}%</b></div><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div>`:''}
- <div class="mu" style="margin-top:6px">${p.fx}</div>${btn}</div>`};
+ if(BP.sub==='m')return tabs+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k)).join('');
+ const chips=BP.parts.map((q,k)=>{const li=S.u[q.k]||0,lm=q.t().length-1;return`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}</b><span>${q.s}</span><small class="bpdt">${dots(li,lm)}</small></button>`}).join('');
+ const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">${ic('up')}${L('Fejlesztés','Upgrade')} – ${ft(price)}</button>${!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:''}`:`<div class="mu ok bpm"><b>${L('Maximális szint','Maximum level')} ✔</b></div>`;
+ return tabs+`<div class="bpg"><div class="bpL"><div class="bpw">${svg()}<div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div><div class="bpcs">${chips}</div></div>
+ <div class="bpd" style="--c:${p.c}"><div class="bph"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)}</span></div><div class="bpp">${pips(i,mx)}</div>
+ <div class="bpnm"><div><small>${L('Most','Now')}</small><b>${t[i][0]}</b></div>${nx?`<div class="ar">→</div><div><small>${L('Következő','Next')}</small><b class="nx">${nx[0]}</b></div>`:''}</div>
+ ${cmpTable(p,t[i],nx)}${cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:''}
+ <div class="mu bpfx">${p.fx}</div>${btn}</div></div>`};
 const st=document.createElement('style');st.textContent=`
-.wsT{display:flex;gap:4px;margin:-4px 0 10px;border-bottom:1px solid #4a3a28}.wsT button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9a585;font:700 14px Georgia,serif;padding:10px 4px 8px;cursor:pointer}.wsT button.on{color:#ffc65a;border-bottom-color:#ffb02e}
+.wsT{display:flex;gap:4px;margin:-4px 0 10px;border-bottom:1px solid #4a3a28}.wsT button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9a585;font:700 14px var(--hd-font);padding:10px 4px 8px;cursor:pointer}.wsT button.on{color:#ffc65a;border-bottom-color:#ffb02e}
 .bpw{position:relative;border-radius:12px;padding:10px;margin-bottom:8px;background:
  radial-gradient(circle at 9px 9px,#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 9px) 9px,#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),
  radial-gradient(circle at 9px calc(100% - 9px),#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),
  linear-gradient(160deg,#9a6a32,#5e3d1a 40%,#7a5226);box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,160,.35)}
 .bpw svg{display:block;width:100%;height:auto;border-radius:6px;background:#221d19;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 18px rgba(0,0,0,.55)}
 .bpw .ln{stroke:#e9dcc0;stroke-opacity:.42;stroke-width:1;fill:none}.bpw .ln.dash{stroke-dasharray:4 3}.bpw .dm{stroke:#e9dcc0;stroke-opacity:.6;fill:none;stroke-width:.8}
-.bpw .tt{fill:#e9dcc0;font:9px Georgia;opacity:.8}.bpw .ttl{fill:#e9c98a;font:bold 9.5px Georgia;letter-spacing:.06em}.bpw .tsel{fill:#ffb347;font:bold 10px Georgia;letter-spacing:.05em}
+.bpw .tt{fill:#e9dcc0;font:9px var(--hd-font);opacity:.8}.bpw .ttl{fill:#e9c98a;font:bold 9.5px var(--hd-font);letter-spacing:.06em}.bpw .tsel{fill:#ffb347;font:bold 10px var(--hd-font);letter-spacing:.05em}
 .bpw .ln rect{fill:#e9dcc0;fill-opacity:.03}.bpw .ln .glass{fill:#e9dcc0;fill-opacity:.06;stroke-opacity:.4}
 .bpw .part .ln{stroke:#d9a35a;stroke-opacity:.45}.bpw .part .lv{fill:#d9a35a;fill-opacity:.25;stroke:none}
 .bpw .part.sel .ln{stroke:#ffb347;stroke-opacity:1;stroke-width:1.9;filter:drop-shadow(0 0 3px #ff8a1a) drop-shadow(0 0 7px rgba(255,138,26,.55))}
 .bpw .part.sel .ln rect,.bpw .part.sel .ln circle,.bpw .part.sel rect.ln,.bpw .part.sel path.fl{fill:#ff9a2e;fill-opacity:.18}.bpw .part.sel .lv{fill:#ffb347;fill-opacity:.55}
-.bpw .pin{cursor:pointer}.bpw .pin circle{fill:#2a231c;stroke:#c9a070;stroke-width:1.4}.bpw .pin text{fill:#e9dcc0;font:bold 11px Georgia;text-anchor:middle;pointer-events:none}
+.bpw .pin{cursor:pointer}.bpw .pin circle{fill:#2a231c;stroke:#c9a070;stroke-width:1.4}.bpw .pin text{fill:#e9dcc0;font:bold 11px var(--hd-font);text-anchor:middle;pointer-events:none}
 .bpw .pin.sel circle{fill:#ffb347;stroke:#fff2d6;filter:drop-shadow(0 0 4px #ff8a1a)}.bpw .pin.sel text{fill:#2a1604}.bpw .pin circle.hit{fill:transparent;stroke:none;filter:none}
 .bpo{margin:0 0 8px;color:#d9c7a6;font-size:13px}.bps{height:8px;border-radius:4px;overflow:hidden;background:#2a231c;margin-top:4px;box-shadow:inset 0 1px 2px #000}.bps i{display:block;height:100%;background:linear-gradient(90deg,#c97a1a,#ffb347)}
 .bpcs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.bpc{display:flex;align-items:center;gap:6px;min-width:0;padding:8px 7px;border-radius:10px;border:1px solid #5a4630;background:linear-gradient(165deg,#2e2720,#1c1814);color:#e3d3b6;font:600 11.5px Georgia;text-align:left;white-space:nowrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,220,170,.08)}
+.bpc{display:flex;align-items:center;gap:6px;min-width:0;padding:8px 7px;border-radius:10px;border:1px solid #5a4630;background:linear-gradient(165deg,#2e2720,#1c1814);color:#e3d3b6;font:600 11.5px var(--hd-font);text-align:left;white-space:nowrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,220,170,.08)}
 .bpc b{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:50%;font-size:10.5px;background:#3a3027;color:#e9c98a;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent)}
 .bpc span{overflow:hidden;text-overflow:ellipsis}.bpc small{margin-left:auto;opacity:.65;font-size:10px}
 .bpc.sel{border-color:#ffb02e;background:linear-gradient(165deg,#4a351c,#2a1f14);box-shadow:0 0 0 1px #ffb02e inset,0 0 10px rgba(255,160,40,.25)}.bpc.sel b{background:#ffb347;color:#2a1604}

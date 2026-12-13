@@ -171,4 +171,42 @@ t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya é
  ok(/Details/.test(h));ok(/only at base/.test(h));ok(/Stored material loses/.test(h));require('vm').runInContext("I18N.lang='hu'",X);
  const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
 
+group('Z39) v5.94: Műhely egy képernyőn és design audit');
+t('Műhely: 5 ikonos alfül, a Gépészet két blokkra bontva (tervrajz + alkatrészek | kiválasztott kártya), szintpöttyök',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='g';B.sel='d';const h=B.html();
+ eq((h.match(/role="tab"/g)||[]).length,g.sb.TRK?5:4);ok(/<svg class="icn"/.test(h),'ikon');ok(/class="bpg"><div class="bpL">/.test(h),'bpg');ok(/class="bpd"/.test(h),'bpd');eq((h.match(/class="bpdt"/g)||[]).length,B.parts.length);ok(/\d+\/\d+\. szint/.test(h),'szint');ok(!/MEGHAJTÁS · /.test(h),'a tervrajz nem ismétli a nevet')});
+t('Műhely: a Szervizen csak szerviz, a Modulokon a felszerelés, a Haladás-kártyák a Tudás fülön',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='k';let h=B.html();ok(!/<details class="card wsx"/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás/.test(h));
+ B.sub='m';h=B.html();ok(/Szeizmográf/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás|Kihívások/.test(h));const pg=B.prog();ok(/Beszámolók/.test(pg)&&/Mérföldkövek/.test(pg)&&/Pályafutás/.test(pg)&&/Kihívások/.test(pg));ok(/^<h3 class="kgH">Haladás<\/h3>/.test(pg));
+ ok(/BP\.prog\(\)/.test(require('fs').readFileSync(__dirname+'/../index.html','utf8')))});
+t('Műhely angolul: alfül- és szintfeliratok; a lánctalp kopásaránya nem keveredik a kopással',()=>{const g=boot(),B=g.sb.BP,S=g.T.S,vm=require('vm');S.depth=0;S.x=0;vm.runInContext("I18N.lang='en'",g.sb);B.sub='g';const h=B.html();ok(/<span>Engineering<\/span>/.test(h)&&/<span>Modules<\/span>/.test(h),'fülek');ok(/Level \d+\/\d+/.test(h),'level');vm.runInContext("I18N.lang='hu'",g.sb);
+ if(g.sb.TRK){const t2=g.sb.TRK.html();ok(/Kopásarány/.test(t2),'K');ok(/kopásarány \d+%/.test(t2),'k');ok(/class="tkList"/.test(t2),'list')}});
+t('audit: tömeg 0-nál „0 kg” (nem „0 g”), negatív előjeles; a mp/kör angolul s/round; a „?” jelölő a vonalzó előtt áll meg',()=>{const g=boot(),fk=g.T.fk||require('vm').runInContext('fk',g.sb);eq(fk(0),'0 kg');eq(fk(NaN),'0 kg');ok(/ g$/.test(fk(.5)));ok(/^−/.test(fk(-2)));
+ const fs=require('fs');ok(/'s\/round'/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(!/s\/lap/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(/RULER_W/.test(fs.readFileSync(__dirname+'/../js/dread.js','utf8')))});
+t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a filmes feliratoknál',()=>{const fs=require('fs'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');const L=c.split('\n').filter(l=>/Georgia/.test(l));ok(L.every(l=>/#introSub|#cutSub|#top \.brand|#v \.ttl/.test(l)),L.map(l=>l.slice(0,40)).join(' | '));
+ for(const f of fs.readdirSync(__dirname+'/../js')){const s=fs.readFileSync(__dirname+'/../js/'+f,'utf8');for(const l of s.split('\n'))if(/font:[^;'"`]*Georgia/.test(l)&&!/\.font\s*=/.test(l))ok(false,f+': '+l.slice(0,60))}
+ ok(/--hd-font:'Chakra Petch'/.test(c))});
+
+
+group('Z40) v5.95: méretarányos depó-járművek, valósághű lánctalp, hibajavítások');
+// rögzítő 2D-környezet: minden számargumentumnak végesnek kell lennie (NaN/Infinity nem juthat a rajzba)
+const rec=()=>{const R={n:0,bad:[],fill:[]};const g={addColorStop(){}};return{R,ctx:new Proxy({},{get:(o,k)=>k in o?o[k]:k==='createLinearGradient'||k==='createRadialGradient'?()=>g:(...a)=>{R.n++;if(k==='fillRect')R.fill.push(a);for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))R.bad.push(String(k))},set:(o,k,v)=>{o[k]=v;return true}})}};
+t('kikötő: a lépték a vonaté (px/m = tu·3,3), alacsony sávban a daru a sávba fér; 0-ás/negatív sávnál sincs NaN',()=>{const g=boot(),D=g.sb.DX;ok(D&&D.PORT&&D.portScale,'depotport');const K=D.PORT;
+ near(K.C20,6.06,1e-9);near(K.CH,2.59,1e-9);near(K.C40,12.19,1e-9);
+ let s=D.portScale({h:900,ry:400,tu:2});near(s.pm,2*K.TRAIN_UPM,1e-9);eq(s.tiers,3);
+ s=D.portScale({h:360,ry:290,tu:3});ok(s.pm<3*K.TRAIN_UPM,'kisebb lépték');ok(s.pm*K.CRANE_MIN_M<=360-290-10+1e-9,'befér');eq(s.tiers,1);
+ for(const E of[{h:100,ry:100,tu:1},{h:50,ry:200,tu:0},{h:300,ry:100}]){const q=D.portScale(E);ok(Number.isFinite(q.pm)&&q.pm>=1,'pm');ok(q.tiers>=1&&q.tiers<=3,'tiers')}});
+t('kikötő rajza: konténer valós méretben (20\' = 6,06 × 2,59 m), daru/targonca/vontató véges koordinátákkal, éjjel és nappal',()=>{const g=boot(),D=g.sb.DX,K=D.PORT;
+ for(const dk of[0,1]){const{R,ctx}=rec();K.draw.cont(ctx,K.C20,3,dk,8);const body=R.fill[0];near(body[2],K.C20,1e-9);near(body[3],K.CH,1e-9);
+  K.draw.rtg(ctx,100,300,8,20,14,2,1.3,true,dk,4);K.draw.forklift(ctx,50,300,8,-1,1,true,dk,2);K.draw.tractor(ctx,200,300,8,5,dk);eq(R.bad.length,0,R.bad.join(','));ok(R.n>60)}
+ const E={w:412,h:498,ry:410,tu:1,dk:.6,t:12.3,job:true,lowq:false,ls:6,lv:6,lb:6,T:{away:false}};const{R,ctx}=rec();D.portBg(ctx,E);D.port(ctx,E);eq(R.bad.length,0,R.bad.join(','));
+ const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/depotport.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/depotport.js'"));
+ ok(!/function forklift|function gantry/.test(fs.readFileSync(__dirname+'/../js/depotscene.js','utf8')),'a régi kikötő-rajz kikerült');ok(/HALL_CK_PXM/.test(fs.readFileSync(__dirname+'/../js/depotgfx.js','utf8')))});
+t('lánctalp-előnézet: hajtó lánckerék fogakkal, feszítőkerék, egységenként 4 futógörgő + tartógörgő, kapaszkodó-bordák; minden anyagra és kinézetre',()=>{const g=boot(),T=g.sb.TRK;if(!T)return;
+ for(let i=0;i<T.MAT.length;i++)for(let k=0;k<T.SKIN.length;k++){const h=T.svg(i,k,3,k%2);ok(/^<svg viewBox="0 0 220 84"/.test(h));ok(!/NaN|undefined/.test(h),i+'/'+k);
+  eq((h.match(/r="6" fill="#2c2a26"/g)||[]).length,8,'futógörgők');eq((h.match(/r="3.2" fill="#2c2a26"/g)||[]).length,2,'tartógörgő');eq((h.match(/stroke-dasharray="2.2 1.9"/g)||[]).length,2,'lánckerék-fogak');eq((h.match(/stroke-dasharray="2.6 3.4"/g)||[]).length,4,'bordák')}});
+t('Lánctalp fül: új lánctalpnál nincs külön kopás-kártya (a fejlécben áll), a két összecsukható sor egy rácsban; angolul is',()=>{const g=boot(),T=g.sb.TRK,S=g.T.S,vm=require('vm');if(!T||!g.sb.WEAR)return;S.depth=0;S.x=0;
+ vm.runInContext('WEAR.tk=()=>0',g.sb);let h=T.html();ok(/kopás 0% – új állapot ✔/.test(h.slice(0,h.indexOf('tkStats'))));ok(!/🛞 <b>Lánctalp<\/b>/.test(h));ok(/class="tkMore"/.test(h));
+ vm.runInContext('WEAR.tk=()=>40',g.sb);h=T.html();ok(!/új állapot/.test(h.slice(0,h.indexOf('tkStats'))));
+ eq(vm.runInContext('(window.I18N_DICT||{})["kopás 0% – új állapot ✔"]',g.sb),'wear 0% – like new ✔')});
+t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fejléc nem tolja le a lapot',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+ ok(/button\.b:disabled,\.mb:disabled,\.tb:disabled\{text-shadow:none\}/.test(c));ok(/#v>h3:first-child\{margin-top:0\}/.test(c))});
 };

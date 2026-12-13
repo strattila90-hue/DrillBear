@@ -45,12 +45,12 @@ const HZH={TX,HZ:10,acc:0,last:'',writes:0,
 W.HZH=HZH;
 try{if(typeof document!=='undefined'&&document.createElement&&(document.head||document.body)){const st=document.createElement('style');st.id='hazhudCss';
  st.textContent=`#hzS{position:absolute;left:8px;bottom:8px;z-index:4;display:none;gap:4px;max-width:calc(100% - 104px);flex-wrap:nowrap;pointer-events:none}
-#hzS .hzL{display:flex;align-items:center;gap:3px;min-width:0;height:24px;padding:0 6px 0 4px;border-radius:12px;background:#1b1712;border:2px solid #8f7a4a;box-shadow:inset 0 0 0 1px #3c3326,0 2px 3px rgba(0,0,0,.55);color:#f0d9b0;font:700 11px/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:auto}
+#hzS .hzL{display:flex;align-items:center;gap:3px;min-width:0;height:24px;padding:0 6px 0 4px;border-radius:12px;background:#1b1712;border:2px solid #8f7a4a;box-shadow:inset 0 0 0 1px #3c3326,0 2px 3px rgba(0,0,0,.55);color:#f0d9b0;font:700 11px/1 var(--hd-font);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:auto}
 #hzS .hzL b{font-size:12px;line-height:1}#hzS .hzL.off{display:none}
 #hzS .hzL.wa{border-color:#d9a032;color:#ffd27a;background:#2a1f0e}#hzS .hzL.cr{border-color:#e5533a;color:#ff9a86;background:#2e120d;animation:hzP 1s steps(2,jump-none) infinite}
 #hzS .hzL.wt{border-color:#3fb7c9;color:#a6ecf7;background:#0e2328}
 @keyframes hzP{50%{border-color:#7a2a1e}}
-#hydM{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding:1px 5px;border-radius:8px;border:1px solid #6e6a62;background:#141311;font:700 9.5px/1.2 Georgia,serif;font-variant-numeric:tabular-nums;color:#b8ab96;opacity:.5;flex:none;white-space:nowrap}
+#hydM{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding:1px 5px;border-radius:8px;border:1px solid #6e6a62;background:#141311;font:700 9.5px/1.2 var(--hd-font);font-variant-numeric:tabular-nums;color:#b8ab96;opacity:.5;flex:none;white-space:nowrap}
 #hydM .hzB{display:inline-block;width:18px;height:5px;border-radius:2px;background:#2a2824;overflow:hidden}#hydM .hzB i{display:block;height:100%;width:0;background:#7cc06a}
 #hydM s{display:none;width:6px;height:6px;border-radius:50%;background:#e5533a;text-decoration:none}
 #hydM.wa{opacity:1;color:#ffd27a;border-color:#d9a032}#hydM.wa .hzB i{background:#f0a030}

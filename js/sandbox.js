@@ -28,7 +28,7 @@ const SBX={
   (on?`<div class="row"><button class="b g" onclick="SBX.exit()">⏏ Vissza a normál játékba</button><button class="b" onclick="NAT.ask('Újrakezded a sandbox-világot?','Újrakezdés',()=>SBX.reset())">↺ Sandbox újrakezdése</button></div>`
      :`<button class="b g" style="width:100%" onclick="NAT.ask('Átlépsz a sandbox módba? A normál játékod mentése megmarad, és a kilépéskor onnan folytatod.','Sandbox',()=>SBX.enter())">🧪 Sandbox mód indítása</button>`)+`</div>`},
  badge(){if(typeof document==='undefined'||!document.getElementById)return;let b=document.getElementById('sbxB');const on=SBX.on();
-  if(on&&!b){const t=document.getElementById('top');if(!t)return;b=document.createElement('span');b.id='sbxB';b.textContent='🧪 SANDBOX';b.style.cssText='margin-left:8px;padding:2px 7px;border-radius:8px;background:#1f4a2a;color:#9dffb0;font:bold 10px Georgia,serif;letter-spacing:.05em;border:1px solid #6dff8a;align-self:center';const br=t.querySelector('.brand');(br||t).after?br.after(b):t.appendChild(b)}
+  if(on&&!b){const t=document.getElementById('top');if(!t)return;b=document.createElement('span');b.id='sbxB';b.textContent='🧪 SANDBOX';b.style.cssText='margin-left:8px;padding:2px 7px;border-radius:8px;background:#1f4a2a;color:#9dffb0;font:bold 10px var(--hd-font);letter-spacing:.05em;border:1px solid #6dff8a;align-self:center';const br=t.querySelector('.brand');(br||t).after?br.after(b):t.appendChild(b)}
   else if(!on&&b)b.remove()}
 };
 W.SBX=SBX;

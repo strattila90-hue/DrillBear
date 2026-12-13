@@ -74,6 +74,13 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.95 – Műhely egy képernyőn, méretarányos depó-járművek, valósághű lánctalpak
+- **Műhely egy képernyőn**: 5 ikonos alfül (Gépészet, Szerviz, Fúrófej, Lánctalp, Modulok); a Gépészeten a tervrajz és a kiválasztott alkatrész egymás mellett. A haladás-kártyák a Tudás fülre kerültek.
+- **Egységes betűtípus** a menükben és paneleken (Chakra Petch fejlécek, rendszer-betű a szövegben); ahol segít, rajzolt ikon a szöveg helyett.
+- **Méretarányos depó-kikötő**: valós ISO-méretű konténerek, gumikerekes kapudaruk, homlokvillás targonca raklapos rakománnyal és terminál-vontató – a vonattal azonos léptékben. A csarnok portáldaruja a géphez igazodik.
+- **Valósághű lánctalpak** a Műhelyben: fogazott hajtó lánckerék, feszítőkerék, futó- és tartógörgők, oldalkeret, kapaszkodó-bordás lánctagok minden anyagra és kinézetre.
+- Javítások: a Lánctalp fül és a Raktár görgetés nélkül elfér, a letiltott gombok felirata éles, a tömeg „0 kg”, a „?” mélységjelző a vonalzó előtt megáll.
+
 ## v5.94 – több hely a játéknak, raktár-jelző, Depó egy képernyőn
 - **Tömör játékképernyő**: az állapotsor a fejlécbe került, a Fúrás képernyőn az alsó navigáció csak ikonokat mutat. Telefonon a játék körüli keret 143 px helyett 87 px (laptopon 190 helyett 111 px).
 - **Raktár-jelző**: rajzolt csille a páncél-kijelző mellett, zöld → borostyán → piros töltéssel. 90%-nál *TELE · HAZA* felirat; koppintásra hazaindul a gép (a bázison a Depó nyílik). A 👁 menüben elrejthető.
