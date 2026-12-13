@@ -268,7 +268,7 @@ const MM2={upd:false,tip:null,cur:null,
   const hi=!(W.Gov&&Gov.dust&&!Gov.dust()),key=cw+'x'+ch;if(B.key!==key){B.key=key;build(cw,ch,dp);B.parts=[];seedP(cw,ch,dp,hi)}
   const x=c.getContext('2d'),t=ts/1000,dt=B.last?Math.min(.05,(ts-B.last)/1000):.03;B.last=ts;
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(B.rock,0,0);
-  x.globalCompositeOperation='lighter';x.globalAlpha=.72+.2*Math.sin(t*1.7)*Math.sin(t*.63+1);x.drawImage(B.glow,0,0);x.globalAlpha=.25+.12*Math.sin(t*2.3+2);x.drawImage(B.glow,0,0);x.globalAlpha=1;
+  x.globalCompositeOperation='lighter';/* v5.93: a teljes képernyős izzás lassan és alig pulzál (laptopon villogásnak hatott); Nyugodt képnél állandó */const cm=W.CALM&&CALM.on()?0:1;x.globalAlpha=.8+.05*cm*Math.sin(t*.6);x.drawImage(B.glow,0,0);x.globalAlpha=.24+.03*cm*Math.sin(t*.45+2);x.drawImage(B.glow,0,0);x.globalAlpha=1;
   // szikrák a fúrófejnél
   const tp=MM2.tip;if(tp&&Math.random()<(hi?.9:.35))for(let i=0;i<2;i++){const a=-Math.PI*(.15+Math.random()*.75),s=(60+Math.random()*160)*dp;B.parts.push({k:2,x:tp[0]*dp,y:tp[1]*dp,vx:Math.cos(a)*s*(Math.random()<.3?-.4:1),vy:Math.sin(a)*(60+Math.random()*150)*dp,r:(.7+Math.random()*1.1)*dp,l:0,m:.35+Math.random()*.6})}
   const P=B.parts;for(let i=P.length-1;i>=0;i--){const p=P[i];

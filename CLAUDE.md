@@ -19,10 +19,12 @@
 
 ## 2. ARCHITEKTÚRA ÉS KÓDMINŐSÉG (SZIGORÚ SZABÁLYOK)
 
-> **Jelenlegi állapot (v5.92):** a fizikai mag és az adatok már külön vannak:
+> **Jelenlegi állapot (v5.93):** a fizikai mag és az adatok már külön vannak:
 > - `data/units.js` (váltószámok), `data/physics.js` (állandók, mélységprofilok SI-ben), `data/catalog.js` (gépek, páncélok, fúrófejek, rétegek, leletek),
 > - `core/physics/guard.js` (`PHX.div`, `PHX.fin`, `PHX.clamp`), `core/physics/drill.js` (`DRILL.motion` – fúrási/haladási sebesség, fogyasztás).
 > - `core/physics/rop.js` (`ROP.rate` – behatolási sebesség a fúrási terheléssel, v5.92); vezérlése és kijelzése a `js/wob.js` (`WOB.last` = a legutóbbi fúrási lépés eredménye).
+> - `core/physics/stickslip.js` (`SLIP.eval` – kőzetelakadás és szárfáradás, v5.93); állapota, figyelmeztetései és a szártörés a `js/slip.js` (`SSL.last`, mentésben `S.ssf`). Automata WOB mellett nincs elakadás.
+> - `js/calm.js` („Nyugodt kép”, v5.93): eszköz-szintű kapcsoló (`localStorage` `du_calm`), a pulzáló CSS-animációkat és a „kevesebb mozgás” ágakat vezérli. Új villogó/pulzáló `@keyframes` nevét vedd fel a `PULSE` listába.
 > A régi globális nézetek (`HR` MPa-ban, `PT` GPa-ban, a katalógus MW/MJ/t egységei) a modulok és mentések kompatibilitása miatt maradnak; új fizikai kód SI-ben számoljon, és a határon váltson a `UNIT` értékeivel.
 > A `calc()` új objektumot ad; a forró ciklusban `calc(o)` írjon újrahasznosított objektumba (`mkCalc()`).
 >

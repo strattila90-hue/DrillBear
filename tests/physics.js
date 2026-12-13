@@ -40,7 +40,7 @@ t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó ér
 t('0-ás hajtásszorzó (leállt hajtás) mellett sincs NaN: az üzemanyag és a mélység véges, nincs hiba',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const E=g.sb.ENG,o=E.work;E.work=()=>({spd:0,fuel:1});const e=g.frames(20);E.work=o;ok(Number.isFinite(S.fuel)&&S.fuel>0,'véges: '+S.fuel);ok(Number.isFinite(S.depth)&&S.depth>=50);eq(S.st,'D');eq(e,[])});
 t('új fájlok: betöltődnek az index.html-ben a fő szkript előtt, és offline gyorsítótárban vannak',()=>{const fs=require('fs'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');
- for(const f of['data/units.js','data/physics.js','data/catalog.js','core/physics/guard.js','core/physics/drill.js','core/physics/rop.js']){const i=h.indexOf('<script src="'+f+'"></script>');ok(i>0&&i<h.indexOf('<script>\nconst $='),f);ok(sw.includes("'"+f+"'"),f+' sw')}});
+ for(const f of['data/units.js','data/physics.js','data/catalog.js','core/physics/guard.js','core/physics/drill.js','core/physics/rop.js','core/physics/stickslip.js']){const i=h.indexOf('<script src="'+f+'"></script>');ok(i>0&&i<h.indexOf('<script>\nconst $='),f);ok(sw.includes("'"+f+"'"),f+' sw')}});
 t('core/physics: nincs DOM-, canvas- vagy hangfüggőség (CLAUDE.md 2.1)',()=>{const fs=require('fs');for(const f of fs.readdirSync(__dirname+'/../core/physics')){const s=fs.readFileSync(__dirname+'/../core/physics/'+f,'utf8').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/document|canvas|getContext|AudioContext|\bS\./.test(s),f)}});
 
 group('Z31) v5.92: behatolási sebesség (ROP) fúrási terheléssel (WOB) – tiszta modul');
@@ -73,7 +73,7 @@ const dr=(o,setup,n)=>{const g=boot(Object.assign({store:world()},o||{})),T=g.T,
 t('automata WOB: ugyanannyit fúr és kopik, mint a WOB-modul nélkül (a v5.91-es képlet)',()=>{const a=dr(),b=dr({skip:['js/wob.js']}),A=a.T.S,B=b.T.S;
  ok(A.depth>50.02,'halad: '+A.depth);rel(A.depth,B.depth,'mélység');rel(A.fuel,B.fuel,'üzemanyag');rel(A.hw,B.hw,'kopás');eq(a.sb.WOB.last.fWob,1);eq(a.sb.WOB.last.wearK,1)});
 t('kézi WOB az optimumon = automata; kevesebb terhelés lassabb, több gyorsabban koptat',()=>{const a=dr(),wo=a.sb.WOB.last.wOpt;
- const m=dr(null,g=>{g.sb.WOB.set(0);g.T.S.wb=wo}),lo=dr(null,g=>g.sb.WOB.set(Math.round(wo*50))),hi=dr(null,g=>g.sb.WOB.set(100));
+ const m=dr(null,g=>{g.sb.WOB.set(0);g.T.S.wb=wo}),lo=dr(null,g=>g.sb.WOB.set(Math.round(wo*50))),hi=dr({skip:['js/slip.js']},g=>g.sb.WOB.set(100));/* v5.93: stick-slip nélkül; vele a túlterhelés lassíthat (Z35) */
  near(m.T.S.depth,a.T.S.depth,1e-6,'optimum');ok(lo.T.S.depth-50<(a.T.S.depth-50)*.8,'kevesebb terhelés lassabb');
  ok(hi.T.S.depth>=a.T.S.depth,'több terhelés nem lassabb');ok(hi.T.S.hw>a.T.S.hw*3,'gyorsabb kopás: '+hi.T.S.hw+' vs '+a.T.S.hw);ok(hi.sb.WOB.last.wobN>0)});
 t('kézi túlterhelés: figyelmeztető üzenet (angolul is), hiba nélkül; AUTO-ra váltva megszűnik a többlet',()=>{const g=dr(null,g=>g.sb.WOB.set(100),240),S=g.T.S;
@@ -91,4 +91,61 @@ t('kézi WOB alsó határa 10%: 0-ra húzva sem ragad be a gép (halad, lassan)'
 t('ENG.work ugyanazt az objektumot adja vissza (nincs allokáció lépésenként), a fordulat-szorzó továbbra is hat a fogyasztásra',()=>{const g=boot(),E=g.sb.ENG,T=g.T,S=T.S;g.engineOn();const c=T.calc();
  const a=E.work(c,{trav:0,r:.5}),f1=a.fuel,b=E.work(c,{trav:1,vert:true,dd:1});ok(a===b,'ugyanaz az objektum');eq(b.fuel,1,'haladásnál nincs fordulat-szorzó');
  S.rp=120;const h=E.work(c,{trav:0,r:.5}).fuel;S.rp=60;ok(h>f1,'nagyobb fordulat → több üzemanyag')});
+
+group('Z34) v5.93: kőzetelakadás (stick-slip) és szárfáradás – tiszta modul');
+const SK=['a','h','kRpm','vK','wearK','torqueNm','peakNm','rpmDrop','fatPerM'],sfin=o=>{for(const k of SK)ok(Number.isFinite(o[k]),k+'='+o[k])};
+const W60=2*Math.PI;
+t('SLIP.eval normál eset: nincs túlterhelés (automata WOB) → A = 0, minden szorzó 1, nincs fáradás; a nyomaték μ·WOB·D/3',()=>{const X=boot().sb,o={};
+ for(const r of[0,.5,1,1.15])for(const om of[W60/3,W60,W60*2]){X.SLIP.eval(o,0,r,om,1e5,2000);eq([o.a,o.vK,o.wearK,o.rpmDrop,o.fatPerM],[0,1,1,0,0]);near(o.torqueNm,.2*1e5*1.2/3,1e-9);eq(o.peakNm,o.torqueNm)}});
+t('SLIP.eval képlet: A = ov·(0,25 + 0,75·h)·k_rpm; a szorzók és a fáradás pontosan',()=>{const X=boot().sb,o={};X.SLIP.eval(o,.5,.65,W60,1e5,2000);
+ const h=(.65-.3)/.7,a=.5*(.25+.75*h)*1;near(o.h,h,1e-12);near(o.kRpm,1,1e-12);near(o.a,a,1e-12);near(o.vK,1-.5*a,1e-12);near(o.wearK,1+2*a,1e-12);
+ near(o.peakNm,o.torqueNm*(1+1.5*a),1e-9);near(o.rpmDrop,.4*a,1e-12);near(o.fatPerM,a*a/(.05*2000),1e-15)});
+t('SLIP.eval sorrend: keményebb kőzet, nagyobb túlterhelés és alacsonyabb fordulat → erősebb elakadás',()=>{const X=boot().sb,A=(ov,r,om)=>X.SLIP.eval({},ov,r,om,1e5,2000).a;
+ ok(A(.6,1,W60)>A(.6,.4,W60),'kemény > puha');ok(A(.8,.8,W60)>A(.3,.8,W60),'több terhelés');ok(A(.5,.8,W60/3)>A(.5,.8,W60)&&A(.5,.8,W60)>A(.5,.8,W60*2),'alacsony fordulat');
+ ok(A(1,0,W60*2)<=.25,'puha kőzetben enyhe: '+A(1,0,W60*2))});
+t('SLIP.eval küszöb: A ≤ 0,15 mellett nincs szárfáradás',()=>{const X=boot().sb,o={};X.SLIP.eval(o,.3,.3,W60*2,1e5,2000);ok(o.a>0&&o.a<=.15,'A='+o.a);eq(o.fatPerM,0);X.SLIP.eval(o,.9,1,W60,1e5,2000);ok(o.fatPerM>0)});
+t('SLIP.eval 0-ás bemenetek: 0 fordulat, 0 WOB, 0 élettartam, 0 túlterhelés – minden véges',()=>{const X=boot().sb,o={};
+ X.SLIP.eval(o,.5,.8,0,1e5,2000);sfin(o);eq(o.kRpm,1.6);X.SLIP.eval(o,.5,.8,W60,0,2000);sfin(o);eq(o.torqueNm,0);eq(o.peakNm,0);
+ X.SLIP.eval(o,1,1,W60,1e5,0);sfin(o);ok(o.fatPerM>0,'0 élettartam: azonnal fárad, de véges');X.SLIP.eval(o,0,0,0,0,0);sfin(o);eq(o.a,0)});
+t('SLIP.eval szélsőérték: w = 1, r = 1,15, 20 rpm → A = 1 (korlátos); NaN/Infinity bemenet → A = 0, véges',()=>{const X=boot().sb,o={};
+ X.SLIP.eval(o,1,1.15,20*2*Math.PI/60,1e6,600);sfin(o);eq(o.a,1);eq(o.vK,.5);eq(o.wearK,3);near(o.fatPerM,1/(.05*600),1e-12);
+ X.SLIP.eval(o,NaN,NaN,NaN,NaN,NaN);sfin(o);eq(o.a,0);X.SLIP.eval(o,Infinity,Infinity,Infinity,Infinity,Infinity);sfin(o);ok(o.a<=1&&o.a>=0);X.SLIP.eval(o,5,1,W60,1e5,2000);ok(o.a<=1)});
+t('SLIP.eval allokációmentes és determinisztikus',()=>{const X=boot().sb,o={},r=X.SLIP.eval(o,.7,.9,W60,2e5,3000);ok(r===o);const a=o.a,f=o.fatPerM;X.SLIP.eval(o,.7,.9,W60,2e5,3000);eq([o.a,o.fatPerM],[a,f])});
+
+group('Z35) v5.93: stick-slip bekötve – AUTO-ban nincs, kézi túlterhelés kemény kőzetben lassít, koptat, fáraszt');
+t('AUTO WOB: A = 0, a fúrás ugyanaz, mint a stick-slip modul nélkül (és szárfáradás sincs)',()=>{const a=dr(),b=dr({skip:['js/slip.js']});
+ eq(a.sb.SSL.last.a,0);rel(a.T.S.depth,b.T.S.depth,'mélység');rel(a.T.S.hw,b.T.S.hw,'kopás');eq(a.sb.SSL.f(),0)});
+t('kézi túlterhelés kemény kőzetben (gyenge fej): elakadás lép fel, lassabb és jobban kopik, mint stick-slip nélkül, fárad a szár',()=>{
+ const set=g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},a=dr(null,set,240),b=dr({skip:['js/slip.js']},set,240),A=a.sb.SSL.last;
+ ok(A.a>0,'A='+A.a);ok(A.torqueNm>0&&A.peakNm>=A.torqueNm);ok(a.T.S.depth<=b.T.S.depth,'lassabb: '+a.T.S.depth+' vs '+b.T.S.depth);
+ if(A.a>.15){ok(a.sb.SSL.f()>0,'fáradás');ok(a.T.S.hw>=b.T.S.hw,'kopás')}});
+t('szárfáradás 1-nél eltörik: a fej tönkremegy, a fúrás leáll; javítás/fejcsere nullázza',()=>{const g=dr(null,g=>g.sb.WOB.set(100),5),S=g.T.S,X=g.sb;
+ X.SSL.last.fatPerM=1;S.ssf=.5;X.SSL.fatigue(.3);ok(X.SSL.f()>=.75&&X.SSL.f()<1);X.SSL.fatigue(1);eq(X.SSL.f(),1);eq(S.hw,100);eq(S.st,'idle');
+ X.SSL.reset();eq(X.SSL.f(),0)});
+t('mentés: a szárfáradás (ssf) megmarad, a hibás érték 0..1 közé kerül',()=>{const g=boot(),X=g.sb,S=g.T.S;S.ssf=.42;g.T.save();const h=boot({store:Object.assign({},g.store)});near(h.sb.SSL.f(),.42,1e-12);
+ for(const v of[NaN,-1,'x',null,Infinity]){h.T.S.ssf=v;const f=h.sb.SSL.f();ok(f>=0&&f<=1&&Number.isFinite(f),String(v)+'→'+f)}eq((h.T.S.ssf=7,h.sb.SSL.f()),1)});
+t('felzárkóztatás (offline/háttér) alatt a kézi terhelés automatára vált: nincs elakadás, nincs fáradás',()=>{const X=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},2).sb;
+ const r=require('vm').runInContext('(()=>{SIM_CU=1;try{return[WOB.w(),WOB.auto()]}finally{SIM_CU=0}})()',X);eq(r[0],-1);ok(X.WOB.w()>0,'utána újra kézi');ok(typeof X.WOB.away==='function');X.WOB.away(3600)});
+t('felület: WOB-sorban stick-slip jelző, Műhely-sorban szárfáradás; a riasztás AUTO gombot ad; betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,fs=require('fs');
+ ok(/id="dWbS"/.test(X.WOB.chip()));ok(/Szárfáradás|fatigue/.test(X.SSL.lineHTML()));const d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/add\('slip','fault'/.test(d)&&/add\('ssf','fault'/.test(d));
+ ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/slip.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/slip.js'"));
+ const en=fs.readFileSync(__dirname+'/../js/i18n_en2.js','utf8');for(const k of Object.values(X.SSL.TX))ok(en.includes(JSON.stringify(k)),'angol: '+k)});
+
+group('Z36) v5.93: audit, Nyugodt kép, fülekre bontott beállítások, csendes vízbetörés');
+t('audit: álló gépnél a WOB-sor stick-slip jelzője nem világít (a legutóbbi érték ellenére)',()=>{const g=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},120),X=g.sb,S=g.T.S,D=X.document,E={},el=id=>E[id]||(E[id]={id,className:'',textContent:'',title:'',value:'',style:{}});
+ const gi=D.getElementById;D.getElementById=el;try{ok(X.SSL.last.a>0,'fúrás közben van elakadás');X.WOB.upd(false);ok(/sl[12]/.test(E.dWb.className),'fúrás közben jelez: '+E.dWb.className);
+  S.st='idle';S.mode='';X.SSL.last.a=1;X.WOB.upd(false);ok(!/sl[12]/.test(E.dWb.className),'álló gépnél nem: '+E.dWb.className);eq(E.dWbSI.style.height,'0%')}finally{D.getElementById=gi}});
+t('Nyugodt kép: eszköz-szintű kapcsoló (du_calm, nem a mentésben), a „kevesebb mozgás” ágak követik; alapból ki',()=>{const g=boot(),X=g.sb,S=g.T.S;ok(X.CALM);eq(X.CALM.on(),false);
+ X.CALM.set(true);eq(X.CALM.on(),true,'be');eq(g.store.du_calm,'1');ok(!('calm' in S.set),'a mentés változatlan');g.frames(70,1000/60);if(X.NAT&&X.NAT.reduced)eq(X.NAT.reduced(),true,'NAT.reduced');
+ ok(/CALM\.set/.test(X.CALM.setHTML())&&/checked/.test(X.CALM.setHTML()));const h=boot({store:{du_calm:'1'}});eq(h.sb.CALM.on(),true,'újraindítás után');h.sb.CALM.set(false);eq(h.store.du_calm,'0');eq(h.sb.CALM.on(),false);
+ eq(boot({store:{du_calm:'x'}}).sb.CALM.on(),false,'hibás érték = ki');
+ const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/calm.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/calm.js'"))});
+t('beállítások (v5.93): fülek, minden vezérlő pontosan egyszer, a Sandbox nem a Nyelv alatt; a fülváltó és a háttér-vászon',()=>{const g=boot({menu:true}),X=g.sb,vm=require('vm'),raw=vm.runInContext('setBody()',g.sb),h=X.MNU.set(raw);
+ ok(/class="mset v2"/.test(h)&&/class="mtabs"/.test(h));const tabs=(h.match(/role="tab"/g)||[]).length,secs=(h.match(/class="msec/g)||[]).length;ok(tabs>=6&&tabs===secs,'fülek: '+tabs+'/'+secs);eq((h.match(/class="msec on"/g)||[]).length,1);
+ for(const k of['S.set.vol','S.set.mus','S.set.sc','S.set.auto','S.set.abk','S.set.fcl','S.set.tnl','S.set.alp','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.rl','S.set.hap','DIAG.show','TUT.start','ERRLOG.send','S.set.dbg','Gov.setMode','expSave','impSave','I18N.set','SBX.enter',"MOB.set('uiz'","MOB.set('fps'",'CALM.set'])eq(h.split(k).length-1,raw.split(k).length-1,'egyszer: '+k);
+ const lang=h.slice(h.indexOf('data-p="4"'));ok(!/SBX\.enter/.test(lang.slice(0,lang.indexOf('</section>'))),'a Sandbox nem a Nyelv fülön');
+ ok(!/Egyéb|Other/.test(h),'nincs besorolatlan elem');const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/sub=='set'\?'':'<canvas id="mc"><\/canvas>'/.test(src),'a beállítások mögött nincs élő vászon')});
+t('vízbetörés: a jelenség (hűtés, ellenállás) megmarad, csak a szöveges riasztás és a sáv tűnt el',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),c=fs.readFileSync(__dirname+'/../js/cutscene.js','utf8');
+ ok(!/add\('water'/.test(d));ok(!/on\('drv\.water'/.test(c));const X=boot().sb;ok(typeof X.DRV.waterAt==='function')});
+t('bloom (v5.93): képkockánként frissül, nincs 3 képkockás lépcső és tárolt nagy kép',()=>{const r=require('fs').readFileSync(__dirname+'/../js/realism.js','utf8');ok(!/RZ\.bn/.test(r)&&!/RZ\.big/.test(r))});
 };

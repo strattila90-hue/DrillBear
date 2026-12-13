@@ -10,6 +10,7 @@ W.UNIT=Object.freeze({
  MPA:1e6,     // MPa → Pa
  GPA:1e9,     // GPa → Pa
  TONNE:1e3,   // t → kg
- HOUR:3600    // h → s
+ HOUR:3600,   // h → s
+ RPM:2*Math.PI/60 // fordulat/perc → rad/s
 });
 })(typeof window!=='undefined'?window:globalThis);

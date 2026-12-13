@@ -51,7 +51,7 @@ const HSFX={CUE,MAXV:4,voices:0,act:[],last:{},lastHap:-1e9,buf:null,acc:0,now:n
  play(k,now){if(!CUE[k]||!HSFX.active())return false;if(!HSFX.gate(k,now))return false;HSFX.hap(k);const A=HSFX.ctx();if(!A||!(HSFX.vol()>0))return false;if(HSFX.voices>=HSFX.MAXV)return false;
   const c={n:0};HSFX._cue=c;try{if(A.state&&A.state!=='running')return false;HSFX.SYN[k](A.currentTime+.01)}catch(e){return false}finally{HSFX._cue=null}if(c.n>0)HSFX.voices++;return c.n>0},
  // rezgés (feature-detektálás + aktív játék + nincs „kevesebb mozgás” + engedélyezve), 1,5 s-os ritkítással
- reduced(){try{return!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}},
+ reduced(){try{return!!(W.CALM&&CALM.on())||!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}},
  hap(k){const c=CUE[k];if(!c||!c.hap)return false;try{const nv=W.navigator;if(!nv||typeof nv.vibrate!=='function')return false;if(!HSFX.active()||HSFX.reduced())return false;if(typeof S!=='undefined'&&S.set&&S.set.hap===0)return false;
   const now=HSFX.t();if(now-HSFX.lastHap<1.5)return false;HSFX.lastHap=now;nv.vibrate(c.hap);return true}catch(e){return false}},
  stopAll(){for(const s of HSFX.act.slice()){try{s.onended=null;s.stop()}catch(e){}try{s.disconnect()}catch(e){}}HSFX.act.length=0;HSFX.voices=0},

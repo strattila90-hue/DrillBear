@@ -14,7 +14,7 @@
 (function(W){
 'use strict';
 const K=W.PHYSDATA,X=W.PHX;
-/* o: kimeneti objektum (v, r, wOpt, w, fWob, wearK, wobN, wobMaxN)
+/* o: kimeneti objektum (v, r, wOpt, w, ov, fWob, wearK, wobN, wobMaxN)
    vPow: teljesítménykorlátos sebesség (DRILL.motion → v), m/s
    tierK: a fúrófej-szint sebességszorzója (HSP), ucsPa: a kőzet nyomószilárdsága, Pa; capPa: a (kopott) fej határa, Pa
    massKg: a gép teljes tömege, kg; w: relatív terhelés 0..1 (negatív = automata)
@@ -26,7 +26,7 @@ function rate(o,vPow,tierK,ucsPa,capPa,massKg,w,k){
   fWob=ww<=wOpt?Math.pow(ww/wOpt,K.WOB_EXP):1+K.WOB_OVER_GAIN*(ww-wOpt),
   ov=ww>wOpt?(ww-wOpt)/(1-wOpt):0,
   base=Math.min(K.V_DRILL_MAX,vPow/((K.ROP_A0+K.ROP_A1*Math.min(r,K.ROP_R_MAX))/tierK)); // tierK = 0 → 0 (nem NaN)
- o.r=r;o.wOpt=wOpt;o.w=ww;o.fWob=fWob;o.wearK=1+K.WOB_OVER_WEAR*ov*ov;
+ o.r=r;o.wOpt=wOpt;o.w=ww;o.ov=ov;o.fWob=fWob;o.wearK=1+K.WOB_OVER_WEAR*ov*ov; // ov: túlterhelés 0..1 (a stick-slip bemenete)
  o.wobMaxN=X.fin(K.WOB_THRUST_FRAC*massKg*K.G,0);o.wobN=ww*o.wobMaxN;
  o.v=Math.max(0,X.fin(base*fWob*k,0)); // a szorzók után nincs külön felső korlát (mint eddig)
  return o}
