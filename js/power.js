@@ -107,9 +107,9 @@ function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);
  x.fillStyle='rgba(10,8,6,.86)';rr(x,cx-104,y0,208,starting?56:28,8);x.fill();x.strokeStyle='#f0a030';x.lineWidth=1;x.stroke();
- x.font='bold 10px Georgia';x.textAlign='left';
+ x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';
  if(starting){x.fillStyle='#f0a030';x.fillText('INDÍTÁSI ELLENŐRZÉS',cx-96,y0+13);
-  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='9px Georgia';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'✔':Math.round(v*100)+'%',cx+70,yy+6)})}
+  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'✔':Math.round(v*100)+'%',cx+70,yy+6)})}
  else{x.fillStyle='#35d06a';x.textAlign='center';x.fillText('✔ KÉSZ – FÚRÁS',cx,y0+18)}
  x.restore()}
 if(W.on){

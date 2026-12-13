@@ -209,4 +209,19 @@ t('Lánctalp fül: új lánctalpnál nincs külön kopás-kártya (a fejlécben 
  eq(vm.runInContext('(window.I18N_DICT||{})["kopás 0% – új állapot ✔"]',g.sb),'wear 0% – like new ✔')});
 t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fejléc nem tolja le a lapot',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  ok(/button\.b:disabled,\.mb:disabled,\.tb:disabled\{text-shadow:none\}/.test(c));ok(/#v>h3:first-child\{margin-top:0\}/.test(c))});
+
+group('Z41) v5.96: HUD-hibajavítások és egységes vászon-betű');
+t('kazán-panel: a bal oldali kijelzőoszlop (közelkép, páncél, raktár) legalsó pontja alá kerül; jobb oldali kártya nem számít',()=>{const g=boot(),X=g.sb;if(!X.STM||!X.PN)return;const P=X.PN;
+ P.L={};eq(X.STM.leftBot(),0);P.reg('face',6,44,104,104);P.reg('cgo',6,153,96,40);P.reg('gg',249,48,96,47);eq(X.STM.leftBot(),193);
+ P.L={};P.reg('hull',6,154,122,40);P.reg('cgo',134,154,96,40);eq(X.STM.leftBot(),194);P.L.hull.t=0;P.L.cgo.t=0;eq(X.STM.leftBot(),0,'elavult téglalap nem számít')});
+t('páncél-kártya: a % jobb széle a bezáró ✕ (r = 9) előtt áll meg; a közelkép feliratai max. szélességgel',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/damage.js','utf8'),f=fs.readFileSync(__dirname+'/../js/face.js','utf8');
+ const m=/HULL_PCT_R=(\d+)/.exec(d);ok(m&&+m[1]>=10,'HULL_PCT_R');ok(/X\+w-HULL_PCT_R/.test(d));eq((f.match(/,sz-10\)/g)||[]).length,2)});
+t('mélységskála: a HAZA gomb fölött ér véget (gyorsítótárazott helyzet, nem képkockánként), a réteg-kártya a feliratok előtt',()=>{const fs=require('fs'),gs=fs.readFileSync(__dirname+'/../js/gauge.js','utf8'),ds=fs.readFileSync(__dirname+'/../js/desk.js','utf8');
+ ok(/DESK\.hb/.test(gs)&&/RULER_LBL/.test(gs)&&/bx-40-\(w>=GG_XGAP_MINW\?GG_XGAP:0\)-bw2/.test(gs));ok(/DESK\.hb=\{y:/.test(ds));ok(!/getBoundingClientRect/.test(gs),'a rajzolóban nincs elrendezés-olvasás')});
+t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; angolul „armor” (nem „armour”)',()=>{const fs=require('fs');
+ for(const f of['damage','face','gauge','gauges','steam','seismo','lab','look','dread','drillui','power','cockpit','o2tank']){const s=fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8');for(const m of s.matchAll(/([0-9.]+)px Georgia/g))ok(+m[1]<6,f+': '+m[0]);ok(!/px Georgia,serif/.test(s),f)}
+ const ix=fs.readFileSync(__dirname+'/../index.html','utf8');ok(!/x\.font='(12px|bold 12px|10px) Georgia'/.test(ix),'HUD-felirat (az épület festett táblája marad)');
+ for(const f of['i18n_rig','mm2','i18n_en','i18n_en2'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
+t('toast: a szöveg szélessége szerint nő (nem a képernyő felére zsugorodik), 2 sornál vág; a Depó felső pozíciója nyitott menünél nem érvényes',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+ ok(/#toast\{width:max-content!important;max-width:min\(86vw,560px\)!important;max-height:calc\(2\.7em \+ 18px\)\}/.test(c));ok(/html\.dpon body:not\(\[data-mm="1"\]\) #toast\{top:/.test(c));ok(!/\nhtml\.dpon #toast\{/.test(c))});
 };

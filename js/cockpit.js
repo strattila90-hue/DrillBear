@@ -48,7 +48,7 @@ const CK={on:false,cv:null,st:null,lt:0,t:0,sp:[],bg:null,bgK:'',pd:0,pdT:0,rate
   const alarm=D.hp<30||D.lava;if(alarm){x.fillStyle=`rgba(255,30,10,${(.08+.08*Math.sin(CK.t*6)).toFixed(3)})`;x.fillRect(-4,-4,w+8,h+8)}
   x.restore();}
   // fejléc
-  x.save();x.font='bold 11px Georgia';x.fillStyle='rgba(10,14,18,.7)';const lab='🧑‍🚀 '+tr('FÜLKE-NÉZET')+' · '+tr('C: vissza');const lw=x.measureText(lab).width+18;x.fillRect(8,8,lw,22);x.fillStyle='#9fe8b0';x.fillText(lab,17,23);x.restore()},
+  x.save();x.font='bold 11px "Chakra Petch",system-ui,sans-serif';x.fillStyle='rgba(10,14,18,.7)';const lab='🧑‍🚀 '+tr('FÜLKE-NÉZET')+' · '+tr('C: vissza');const lw=x.measureText(lab).width+18;x.fillRect(8,8,lw,22);x.fillStyle='#9fe8b0';x.fillText(lab,17,23);x.restore()},
  // a CRT-k helye: fekvő kijelzőn három keskeny, állón három szélesebb (a szélső műszerek nélkül)
  lay(w,h){const port=w<h*.95;return port?{port,mx:[.18,.5,.82],mw:.3}:{port,mx:[.35,.5,.65],mw:.135}},
  // az ablakok (hat elülső ablak: a két középső a legnagyobb, a szélsők ferdék)

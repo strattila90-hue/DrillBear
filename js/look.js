@@ -51,8 +51,8 @@ const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,pt
   for(const c of CAV.near(x0,x1,d0,d1)){if(F[c.id])continue;const dist=Math.hypot(c.x-S.x,c.d-S.depth);if(dist<LOOK.R0||dist>LOOK.R1)continue;
    const hx=V.SX(c.x)*k,hy=V.SY(c.d)*k;if(hx<-40||hx>V.w+40||hy<-40||hy>V.h+40)continue;n++;
    const r=cl(Math.min(c.rx,c.ry)*K*k*.8,9,34),a=.35+.2*Math.sin(t*2.4+c.x);x.save();x.globalAlpha=a;x.strokeStyle='#7fe8d0';x.lineWidth=1.5;if(x.setLineDash)x.setLineDash([4,4]);
-   x.beginPath();x.arc(hx,hy,r,0,6.2832);x.stroke();if(x.setLineDash)x.setLineDash([]);x.globalAlpha=a+.25;x.fillStyle='#bffff0';x.font='bold 13px Georgia';x.textAlign='center';x.fillText('?',hx,hy+4.5);
-   x.font='9px Georgia';x.fillText('~'+Math.round(dist/10)*10+' m',hx,hy+r+11);x.textAlign='left';x.restore()}
+   x.beginPath();x.arc(hx,hy,r,0,6.2832);x.stroke();if(x.setLineDash)x.setLineDash([]);x.globalAlpha=a+.25;x.fillStyle='#bffff0';x.font='bold 13px "Chakra Petch",system-ui,sans-serif';x.textAlign='center';x.fillText('?',hx,hy+4.5);
+   x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillText('~'+Math.round(dist/10)*10+' m',hx,hy+r+11);x.textAlign='left';x.restore()}
   return n},
  // ---- bemenet ----
  rel(e){const c=document.getElementById&&document.getElementById('cv'),r=c?c.getBoundingClientRect():{left:0,top:0};const D=W.DESK&&DESK.pt?DESK.pt:v=>v;return[D(e.clientX-r.left),D(e.clientY-r.top)]},

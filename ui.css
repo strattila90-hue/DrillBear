@@ -893,7 +893,7 @@ html.cdkon #nv button .ok{top:3px!important}
  .dpW .upT .vv{grid-area:vv;display:block}.dpW .upT .pp{grid-area:pp;justify-self:end}
 }
 /* Depón: egysoros értesítő a jelenet tetején (nem takarja a tartályokat) */
-html.dpon #toast{top:calc(env(safe-area-inset-top,0px) + 228px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(92vw,560px)}
+html.dpon body:not([data-mm="1"]) #toast{top:calc(env(safe-area-inset-top,0px) + 228px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(92vw,560px)}
 /* ---- v5.94 Műhely: egy képernyő, ikonos alfülek ---- */
 #v .wsT{gap:2px;margin:-6px 0 8px}
 #v .wsT button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px!important;font:700 12px/1.1 var(--ui-font)!important;letter-spacing:.01em}
@@ -954,3 +954,7 @@ button.b:disabled,.mb:disabled,.tb:disabled{text-shadow:none}
 /* v5.95: az első fejléc ne tolja le a lapot (Raktár laptopon görgetett 20 px-t) */
 #v>h3:first-child{margin-top:0}
 html.dsk #v:not(.dr){padding-bottom:12px}
+/* v5.96: a Depó-nézet felső toast-pozíciója nyitott menünél nem érvényes (a menü alsó pozíciójával együtt a doboz a fél képernyőre nyúlt) */
+/* v5.96: a toast left:50% + translateX(-50%) mellett a „width:auto” a képernyő felére zsugorodott (telefonon ~200 px, 2–3 sor).
+   max-content + felső korlát: a szöveg szélessége szerint nő; a 2 soros vágás a kitöltésbe nem lóg bele a 3. sor */
+#toast{width:max-content!important;max-width:min(86vw,560px)!important;max-height:calc(2.7em + 18px)}

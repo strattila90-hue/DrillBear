@@ -26,7 +26,10 @@ const DESK={s:1,u:1,
    b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hR" d="M4 15 16 5l12 10"/><path class="hW" d="M8 13v13h16V13"/><path class="hD" d="M14 26v-7h4v7"/><path class="hA" d="M16 30v-8m-3.5 3 3.5-3.5 3.5 3.5"/></svg><span class="hT"><b>HAZA</b><small>vissza a bázisra</small></span>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{if(typeof lvH==='function')lvH(e)}catch(_){}DESK.paint(true)});
    st.appendChild(b);DESK.el=b}
-  DESK.el=b;const on=DESK.want();b.style.display=on?'':'none';if(on)DESK.paint()},
+  DESK.el=b;const on=DESK.want();b.style.display=on?'':'none';if(on)DESK.paint();
+  /* v5.96: a gomb teteje és bal széle vászon-koordinátában (¼ mp-enként, nem képkockánként) – a mélységskála e fölött ér véget */
+  DESK.hb=null;if(on){try{const cv=document.getElementById('cv');if(cv){const r=b.getBoundingClientRect(),c=cv.getBoundingClientRect(),k=c.width>0&&cv.clientWidth>0?c.width/cv.clientWidth:1,ds=(DESK.s||1)*k;
+   if(r.height>0)DESK.hb={y:(r.top-c.top)/ds,x:(r.left-c.left)/ds,x2:(r.right-c.left)/ds}}}catch(e){}}},
  paint(force){const b=DESK.el;if(!b)return;let go=false;try{go=S.st==='H'}catch(e){}const u=go?0:DESK.urg(),k=(go?'g':'i')+u;if(!force&&b._k===k)return;b._k=k;
   b.classList.toggle('go',go);b.classList.toggle('u1',u===1);b.classList.toggle('u2',u===2);
   const t=b.querySelector('b'),s=b.querySelector('small');if(!t||!s)return;

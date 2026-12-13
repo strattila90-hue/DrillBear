@@ -186,7 +186,7 @@ function gFace2(da,db,w,h,dp){const c=document.createElement('canvas');c.width=M
   if(d.red){x.strokeStyle='rgba(255,70,50,.85)';x.lineWidth=4;g2arc(x,G,G.R-2,s,red,1)}
   x.strokeStyle='#e8d6b0';for(let i=0;i<=10;i++){const a=g2an(s,i/10),m=i%5===0,l=m?6:3.5;x.lineWidth=m?1.5:1;x.beginPath();x.moveTo(G.px+Math.cos(a)*(G.R+1),G.py+Math.sin(a)*(G.R+1));x.lineTo(G.px+Math.cos(a)*(G.R+1-l),G.py+Math.sin(a)*(G.R+1-l));x.stroke()}
   // felirat a félív belsejében
-  x.fillStyle='#d8b878';x.font='800 '+(w<100?7:8)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(L(SH[d.k][0],SH[d.k][1]),G.px+(s?1:-1)*G.R*.46,G.py-G.R*.34)}
+  x.fillStyle='#d8b878';x.font='800 '+(w<100?7:8)+'px "Chakra Petch",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(L(SH[d.k][0],SH[d.k][1]),G.px+(s?1:-1)*G.R*.46,G.py-G.R*.34)}
  // elválasztó: fent a két ív között, lent a két érték között
  x.strokeStyle='rgba(255,220,150,.28)';x.lineWidth=1;x.beginPath();x.moveTo(G.px+.5,G.py-G.R-1);x.lineTo(G.px+.5,G.py-G.R+7);x.moveTo(G.px+.5,G.py+7);x.lineTo(G.px+.5,h-5);x.stroke();
  return c}
@@ -202,7 +202,7 @@ function gDraw2(cv,da,db,va,vb,oa,ob,force){const r=cv.getBoundingClientRect();i
   // állapotlámpa a saját felső sarkában
   const lc=o.s>=2?'#ff3b2f':o.s===1?'#f0b030':'#4fd06a',lx=s?w-9:9;x.fillStyle=lc;x.shadowColor=lc;x.shadowBlur=6;x.beginPath();x.arc(lx,9,3.2,0,TAU);x.fill();x.shadowBlur=0;
   // érték a saját fél alján
-  let fs=w<100?10:11.5;x.font='800 '+fs+'px Georgia,serif';while(fs>7&&x.measureText(o.t).width>w/2-8){fs-=.5;x.font='800 '+fs+'px Georgia,serif'}
+  let fs=w<100?10:11.5;x.font='800 '+fs+'px "Chakra Petch",system-ui,sans-serif';while(fs>7&&x.measureText(o.t).width>w/2-8){fs-=.5;x.font='800 '+fs+'px "Chakra Petch",system-ui,sans-serif'}
   x.fillStyle=o.s>=2?'#ffb4a8':o.s===1?'#ffd88a':'#f0e2c4';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(o.t,G.px+(s?1:-1)*w/4+(s?-1:1),h-5)}
  let g=x.createRadialGradient(G.px-1,G.py-1,0,G.px,G.py,4.5);g.addColorStop(0,'#ffe3a0');g.addColorStop(1,'#5a3a0a');x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,4.2,0,TAU);x.fill()}
 function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;const r=c.getBoundingClientRect();if(!(r.width>4&&r.height>4))return;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=r.width,h=r.height,W2=Math.round(w*dp),H2=Math.round(h*dp);
@@ -244,7 +244,7 @@ function ctInfo(st){const c=CTX[st.k]||CTX.idle;let lc=c[2];if(st.k==='cd')lc=st
  return{lab:L(c[0],c[1]),lc,bl:hot,lv:hot?3:st.k==='cd'&&st.t<=5?2:0}}
 function ctFrame(x,w,h,lab,lc,on){let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f0cf86');g.addColorStop(.45,'#9c6e24');g.addColorStop(1,'#3e2a08');x.fillStyle=g;rr(x,0,0,w,h,8);x.fill();
  g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#211a12');g.addColorStop(1,'#0b0805');x.fillStyle=g;rr(x,2,2,w-4,h-4,6);x.fill();
- const ly=h<33?7:8.5;let fs=h<33?6:7;x.font='800 '+fs+'px Georgia,serif';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px Georgia,serif'}
+ const ly=h<33?7:8.5;let fs=h<33?6:7;x.font='800 '+fs+'px "Chakra Petch",system-ui,sans-serif';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px "Chakra Petch",system-ui,sans-serif'}
  x.fillStyle='#d8b878';x.textAlign='left';x.textBaseline='middle';x.fillText(lab,6,ly);
  if(lc){x.fillStyle=on?lc:'#2a2118';if(on){x.shadowColor=lc;x.shadowBlur=6}x.beginPath();x.arc(w-8,ly,h<33?2.6:3,0,TAU);x.fill();x.shadowBlur=0}}
 // egy dob: d = számjegy (gördül a következőre) vagy jel; red = piros (tized) dob
@@ -258,7 +258,7 @@ function ctDrum(x,X,Y,w,h,d,f,red){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip
 function ctRow(x,w,h,cells,unit){const X0=5,Y=h<33?11.5:14,H=h-Y-(h<33?3.5:4),uw=unit?Math.max(7,unit.length*5+3):0;let gaps=0;cells.forEach((c,i)=>{if(i)gaps+=c[3]||1});
  const dw=Math.max(5,(w-X0*2-uw-gaps)/cells.length);let X=X0;x.fillStyle='#000';x.fillRect(X0-1,Y-1,w-X0*2-uw+2,H+2);
  cells.forEach((c,i)=>{if(i)X+=c[3]||1;ctDrum(x,X,Y,dw,H,c[0],c[1],c[2]);X+=dw});
- if(unit){x.fillStyle='#bfae8c';x.font='700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(unit,w-X0-uw/2+1,Y+H/2+1)}}
+ if(unit){x.fillStyle='#bfae8c';x.font='700 8px "Chakra Petch",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(unit,w-X0-uw/2+1,Y+H/2+1)}}
 function cvPrep(id){const c=document.getElementById(id);if(!c||!c.getBoundingClientRect)return null;const r=c.getBoundingClientRect();if(!(r.width>8&&r.height>8))return null;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),W2=Math.round(r.width*dp),H2=Math.round(r.height*dp);
  let rs=false;if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;rs=true}const x=c.getContext&&c.getContext('2d');if(!x)return null;return{c,x,w:r.width,h:r.height,dp,k:W2+'x'+H2+(EN()?'e':'h'),rs}}
 function odDraw(force){const P=cvPrep('dOdC');if(!P)return;const v=Math.max(0,num(typeof S!=='undefined'&&S?S.depth:0,0)),key=P.k+'|'+v.toFixed(2);if(!force&&!P.rs&&CT.od===key)return;CT.od=key;

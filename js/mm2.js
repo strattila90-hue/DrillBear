@@ -220,7 +220,7 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
 <div id="m3w"></div></div>`}
 
 /* ---------- modálok ---------- */
-const PARTS=[['f','Fúrófej','Drill head'],['d','Meghajtás','Drive'],['h','Páncél','Armour'],['t','Üzemanyagtartály','Fuel tank'],['c','Raktér','Cargo hold'],['g','Áramfejlesztő','Generator']];
+const PARTS=[['f','Fúrófej','Drill head'],['d','Meghajtás','Drive'],['h','Páncél','Armor'],['t','Üzemanyagtartály','Fuel tank'],['c','Raktér','Cargo hold'],['g','Áramfejlesztő','Generator']];
 function modal(title,icon,body,center){return`<div class="m3w${center?' ce':''}" onclick="if(event.target===this)MM2.close()"><div class="st m3m" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="m3mh">${icon}<h2>${title}</h2><button class="m3x pr" onclick="MM2.close()" aria-label="${L('Bezárás','Close')}">✕</button></div><div class="m3mb" id="m3mb">${body}</div></div></div>`}
 function garage(){const b=g(()=>base(),false);let h=`<div class="m3wl"><span>${L('Egyenleg','Balance')}</span><b>${money(S.cash)}</b></div>`;
  if(!b)h+=`<p class="m3nt">${L('Fejleszteni csak a bázison lehet – előbb térj haza a felszínre.','Upgrades are only possible at the base – return to the surface first.')}</p>`;

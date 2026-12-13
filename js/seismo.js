@@ -53,7 +53,7 @@ const SZ={buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
  hud(V){const l=SZ.lv();if(!l||(W.PN&&!PN.vis('sz')))return;const x=V.x,w=120,h=38,px=V.w-w-32,py=44;if(W.PN)PN.reg('sz',px,py,w,h);x.save();x.globalAlpha=.92;x.fillStyle='rgba(8,14,12,.82)';GEO.rr(x,px,py,w,h,7);x.fill();x.strokeStyle='#2f6b4a';x.lineWidth=1;x.stroke();
   x.beginPath();x.rect(px+3,py+11,w-6,h-14);x.clip();x.strokeStyle='#3ee08a';x.lineWidth=1.3;x.beginPath();const sx=(w-6)/(N-1),cy=py+11+(h-14)/2,am=(h-14)/2-1;
   for(let i=0;i<N;i++){const X=px+3+i*sx,Y=cy-SZ.buf[i]*am;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.restore();
-  x.save();x.font='bold 8px Georgia';x.fillStyle='#7fe0a8';x.textAlign='left';x.fillText('SZEIZMOGRÁF · '+RNG[l]+' km',px+6,py+9);
+  x.save();x.font='bold 8px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#7fe0a8';x.textAlign='left';x.fillText('SZEIZMOGRÁF · '+RNG[l]+' km',px+6,py+9);
   const e=SZ.eta();if(e.s!==null||e.p!==null){x.textAlign='right';x.fillStyle=e.p!==null?'#ffd23c':'#ff7a5a';x.fillText(e.p!==null?'P '+e.p.toFixed(1)+' mp':'S '+e.s.toFixed(1)+' mp',px+w-5,py+9)}
   x.restore()}};
 W.SZ=SZ;
