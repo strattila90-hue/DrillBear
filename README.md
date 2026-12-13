@@ -2,7 +2,7 @@
 
 🇬🇧 English · [🇭🇺 Magyar](README.hu.md)
 
-<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest gameplay" width="320"></p>
+<p align="center"><img src="docs/poster-en.jpg" alt="DrillUp Core Quest – promo poster" width="560"></p>
 
 <p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Play now</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk">📱 Download APK</a></b></p>
 
@@ -20,8 +20,17 @@
 
 Drill down to the Earth's core – 6,371 km – in real meters. A tracked drilling machine, real geological layers, temperature and pressure, wear and armor, a depot with a freight train, minerals, fossils and collectible film relics. Single-player, offline-capable, no ads, no accounts, no tracking.
 
+## About the game
+**DrillUp Core Quest** is a drilling simulator and idle tycoon about one simple goal: reach the centre of the Earth. You start with a rusty, steam-powered tracked drill at the surface. Below you lie 6,371 km of real geology – soil, sedimentary rock, granite, the crust, the mantle, the outer and the inner core – each layer with its real depth, temperature, pressure and rock strength.
+
+Every run is a loop: **drill → watch heat, wear and load → bring the cargo home → unload and sell it by freight train → upgrade → go deeper.** The physics are honest: the rate of penetration depends on the weight on bit, the RPM, the rock strength and bit wear; push too hard into hard rock and the drill string sticks and can snap. Deeper down it gets hotter, harder and more dangerous – lava, gas, water inrush and collapsing tunnels.
+
+On the way you dig up minerals, fossils and 12 original film relics, read reports from real drilling history (from the Wieliczka salt mine to the Kola Superdeep Borehole) when you pass their depth, and build up a depot with a storage yard, conveyor, wagons and a locomotive. Short sessions or long dives – it also keeps working while you are away.
+
+<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest gameplay" width="300"></p>
+
 ## Screenshots
-<p><img src="docs/screenshot-menu.png" alt="Main menu" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling through the sediment layer" width="240"></p>
+<p><img src="docs/screenshot-menu.png" alt="Main menu" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling through the sedimentary rock, with the cargo indicator and the boiler panel" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen: flow tanks, scene, upgrade tiles" width="240"></p>
 
 ## Features
 - **Real scale**: soil → crust → mantle → outer core → inner core, with realistic layer thicknesses (layer map on the right).
@@ -64,6 +73,25 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 
 ---
 ⭐ If you like it, please give it a star — it really helps!
+
+## v5.94 – more room for the game, cargo indicator, one-screen depot
+- **Compact game screen**: the status strip moved into the top bar, the bottom navigation shows icons only on the Drill screen. On a phone the frame around the game is 87 px instead of 143 px (laptop: 111 px instead of 190 px).
+- **Cargo indicator**: a drawn mine cart next to the armor panel that fills up green → amber → red. At 90% it says *FULL · HOME*; tap it to go home (at base it opens the Depot). It can be hidden from the 👁 menu.
+- **Depot on one screen, no scrolling**: the live scene takes most of the space, with compact Machine → Depot → Train tanks above it, 4 upgrade tiles and one big action button below. The long cards (machine hold, stock table, train) moved to a **Details** sheet. One-line notices.
+- In the depot scene the train and the silo now use the same scale as the drilling machine (the locomotive was a third of the machine's size on wide screens).
+- New promo poster (`docs/poster-en.jpg`, `docs/poster-hu.jpg`) and fresh screenshots.
+
+## v5.93 – stick-slip, calmer screen, new settings
+- **Stick-slip**: too much weight on bit in hard rock makes the torque jump and the RPM drop; the drill string accumulates fatigue and can snap. With automatic WOB there is no sticking.
+- **Calm picture** setting: turns off pulsing and flashing animations (per device).
+- Less flicker: the bloom layer is updated every frame, no menu glow pulse, no live canvas behind the settings.
+- Tabbed, professional settings menu. The repeated "water inrush" text warning is gone (the effect stays).
+
+## v5.92 – weight on bit (WOB)
+- New drilling control: weight on bit (manual slider or AUTO). The rate of penetration is computed from WOB, RPM, rock strength, bit efficiency and wear (`core/physics/rop.js`).
+
+## v5.91 – physics core
+- The physics was moved into pure, tested modules in SI units: `data/units.js`, `data/physics.js`, `data/catalog.js`, `core/physics/guard.js`, `core/physics/drill.js`. Fixed-timestep simulation with catch-up for offline time.
 
 ## v5.90 – compact console on the Drill screen
 - The console now takes about 25% of the screen, down from about 40% (210 px instead of 339 px on a phone), with every control kept.

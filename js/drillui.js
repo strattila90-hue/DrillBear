@@ -137,9 +137,9 @@ const CDK={vis:false,acc:0,A:[],open:false,
  act(i){const a=CDK.A[i];if(a&&a.act){a.act();try{if(W.FEEL)FEEL.hap(10)}catch(e){}CDK.tick()}},
  // ---------- DOM ----------
  strip(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return null;let s=document.getElementById('dSt');
-  if(!s){const t=document.getElementById('top');if(!t||!t.parentNode)return null;s=document.createElement('div');s.id='dSt';s.setAttribute('role','status');
+  if(!s){const t=document.getElementById('top');if(!t)return null;s=document.createElement('div');s.id='dSt';s.setAttribute('role','status');
    s.innerHTML='<span class="dS dT"></span><span class="dS dD"><i>↕</i><b></b></span><span class="dS dX"><i>↔</i><b></b></span><span class="dS dA"><i>🛡</i><b></b></span><button type="button" class="dS dAl" id="dAl"><i></i><b></b></button>';
-   t.parentNode.insertBefore(s,t.nextSibling);const b=s.querySelector('#dAl');if(b)b.addEventListener('click',e=>{e.stopPropagation();CDK.toggleA()})}
+   /* v5.94: az állapotsor a fejléc része (egy sor; több hely a játéktérnek) */const rg=t.querySelector('.rg');if(rg)t.insertBefore(s,rg);else t.parentNode.insertBefore(s,t.nextSibling);const b=s.querySelector('#dAl');if(b)b.addEventListener('click',e=>{e.stopPropagation();CDK.toggleA()})}
   return s},
  // írás csak változáskor; az utolsó értéket az elem maga őrzi (a nézet újrarajzolásakor új elem = új írás)
  set(el,k,v,prop){if(!el)return;const p=prop||'textContent',f='_cdk_'+k;if(el[f]===v)return;el[f]=v;if(p==='className')el.className=v;else el[p]=v},

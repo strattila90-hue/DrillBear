@@ -2,7 +2,7 @@
 
 [🇬🇧 English](README.md) · 🇭🇺 Magyar
 
-<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="320"></p>
+<p align="center"><img src="docs/poster-hu.jpg" alt="DrillUp Core Quest – promóciós poszter" width="560"></p>
 
 <p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Játék most</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk">📱 APK letöltése</a></b></p>
 
@@ -20,8 +20,17 @@
 
 Fúrj le a Föld magjáig – 6 371 km – valós méterekben. Lánctalpas fúrógép, valódi földtani rétegek, hőmérséklet és nyomás, kopás és páncél, depó tehervonattal, ásványok, kövületek és gyűjthető filmes relikviák. Egyjátékos, offline is működik, nincs hirdetés, regisztráció vagy követés.
 
+## A játékról
+A **DrillUp Core Quest** fúrásszimulátor és idle-tycoon egyetlen céllal: eljutni a Föld középpontjáig. Egy rozsdás, gőzhajtású lánctalpas fúrógéppel indulsz a felszínről. Alattad 6 371 km valódi földtan vár – talaj, üledékes kőzet, gránit, kéreg, köpeny, külső és belső mag –, minden réteg a valódi mélységével, hőmérsékletével, nyomásával és kőzetszilárdságával.
+
+Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhelést → hazahozod a rakományt → kirakodod és tehervonattal eladod → fejlesztesz → mélyebbre mész.** A fizika becsületes: a haladási sebesség a fúrási terheléstől, a fordulatszámtól, a kőzet szilárdságától és a fúrófej kopásától függ; ha kemény kőzetben túl erősen nyomod, a fúrószár megakad, és el is törhet. Lejjebb egyre forróbb, keményebb és veszélyesebb: láva, gáz, vízbetörés, omló járatok.
+
+Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót raktárteleppel, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés – távollétedben is halad.
+
+<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
+
 ## Képernyőképek
-<p><img src="docs/screenshot-menu.png" alt="Főmenü" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Fúrás az üledékrétegben" width="240"></p>
+<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás az üledékes kőzetben, raktár-jelzővel és kazánpanellel" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A Depó egy képernyőn: átfolyó tartályok, jelenet, fejlesztés-csempék" width="240"></p>
 
 ## Jellemzők
 - **Valós léptékek**: talaj → kéreg → köpeny → külső mag → belső mag, a rétegek valósághű vastagságával (jobb oldali rétegtérkép).
@@ -64,6 +73,25 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
+
+## v5.94 – több hely a játéknak, raktár-jelző, Depó egy képernyőn
+- **Tömör játékképernyő**: az állapotsor a fejlécbe került, a Fúrás képernyőn az alsó navigáció csak ikonokat mutat. Telefonon a játék körüli keret 143 px helyett 87 px (laptopon 190 helyett 111 px).
+- **Raktár-jelző**: rajzolt csille a páncél-kijelző mellett, zöld → borostyán → piros töltéssel. 90%-nál *TELE · HAZA* felirat; koppintásra hazaindul a gép (a bázison a Depó nyílik). A 👁 menüben elrejthető.
+- **Depó egy képernyőn, görgetés nélkül**: az élő jelenet kapja a hely nagy részét, felette tömör Gép → Depó → Vonat tartályok, alatta 4 fejlesztés-csempe és egy nagy fő gomb. A hosszú kártyák (a gép raktára, készlettáblázat, vonat) a **Részletek** lapra kerültek. Egysoros értesítők.
+- A Depó-jelenetben a vonat és a siló a fúrógéppel azonos léptékű (széles kijelzőn a mozdony eddig a gép harmada volt).
+- Új promóciós poszter (`docs/poster-hu.jpg`, `docs/poster-en.jpg`) és friss képernyőképek.
+
+## v5.93 – kőzetelakadás, nyugodtabb kép, új beállítások
+- **Kőzetelakadás (stick-slip)**: kemény kőzetben a túl nagy fúrási terhelés megugró nyomatékot és fordulatszám-esést okoz; a fúrószár fárad, és eltörhet. Automata terhelés mellett nincs elakadás.
+- **Nyugodt kép** beállítás: kikapcsolja a pulzáló, villogó animációkat (eszközönként).
+- Kevesebb villogás: a ragyogás-réteg minden képkockán frissül, nincs pulzáló menüfény, nincs élő vászon a beállítások mögött.
+- Füles, áttekinthető beállítások menü. Elmaradt az ismétlődő „vízbetörés” szöveges riasztás (a jelenség megmaradt).
+
+## v5.92 – fúrási terhelés (WOB)
+- Új fúrási vezérlő: a fúrófejre adott terhelés (kézi csúszka vagy AUTO). A haladási sebességet a terhelés, a fordulatszám, a kőzetszilárdság, a fúrófej hatékonysága és kopása adja (`core/physics/rop.js`).
+
+## v5.91 – fizikai mag
+- A fizika tiszta, tesztelt modulokba került SI mértékegységekben: `data/units.js`, `data/physics.js`, `data/catalog.js`, `core/physics/guard.js`, `core/physics/drill.js`. Fix időlépéses szimuláció, a távollét idejének felzárkóztatásával.
 
 ## v5.90 – tömör pult a Fúrás képernyőn
 - A pult a képernyő kb. 25%-át foglalja (korábban kb. 40%-át; telefonon 339 px helyett 210 px), és minden kezelőszerv megmaradt.

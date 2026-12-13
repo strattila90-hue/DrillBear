@@ -27,6 +27,7 @@ let BASEP=null;const bp=n=>{if(!BASEP){BASEP=new Map();for(const l of LY)for(con
 const sum=o=>{let t=0;for(const n in o)t+=o[n];return t};
 const kgf=n=>{const f=FD.find(x=>x[0]==n);return f?f[4]:0};
 const now=()=>Date.now();
+const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  // ---------- rakomány: hely, korlát, tömörítés ----------
  saved(){let t=0;for(const n in S.cq)t+=S.cq[n];return t*(1-ROOM)},
@@ -128,14 +129,22 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   for(const n in S.dp){const kg=S.dp[n];if(kg<=0)continue;const bb=bp(n);if(bb==null)continue;const q=DEP.q(n),u=price(n,bb)*q;tot+=kg*u;rows+=`<tr><td>${W.DUI?'<i class="dtc" style="background:hsl('+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0)+',55%,52%)"></i>':''}${n}</td><td>${fk(kg)}</td><td>${Math.round(q*100)}%</td><td>${ft(u)}/kg</td><td>${ft(kg*u)}</td></tr>`}
   for(const n in S.dpf){const f=FD.find(x=>x[0]==n),c=S.dpf[n];if(!f)continue;tot+=c*f[5];rows+=`<tr><td>${n} ×${c}</td><td>${fk(c*f[4])}</td><td>–</td><td>${ft(f[5])}/db</td><td>${ft(c*f[5])}</td></tr>`}
   const w=S.tw,left=away?Math.max(0,Math.ceil((w.t1-now())/1e3)):0;
-  let h=`<h3>Depó</h3>${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<canvas id="dpc" style="width:100%;height:clamp(236px,24vw,340px);display:block;border-radius:12px;background:#10161e;touch-action:manipulation"></canvas>${W.DX?DX.strip():''}`;
-  h+=`<div class="stp">① Kirakodás a gépből</div>`+DEP.holdCard();
-  h+=`<div class="stp">② Depó készlet</div><div class="card">🏗 <b>Raktártelep</b><div class="mu" id="dpj">${DEP.job?'Kirakodás folyamatban…':'Kirakodás: '+nf(val('b'))+' kg/s'}</div><div class="mu">Készlet: ${fk(sk)} / ${fk(cs)}</div>
-  ${rows?`<table>${rows}</table>`:'<div class="mu">A depó üres. Ürítsd ki a gépet!</div>'}<div class="mu">A tárolt anyag minősége napi ${DECAY*100}%-ot romlik (legfeljebb ${Math.round((1-QMIN)*100)}%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.</div></div>`;
-  h+=`<div class="stp">③ Eladás vonattal</div><div class="card">🚂 <b>Tehervonat</b><div class="mu" id="dpt">${away?'Úton… visszaér: '+left+' mp':'Várakozik a depónál'} · ${nf(val('v'))} kg/út · ${val('m')} mp/kör</div>${tot>p.cash+1?`<div class="mu">A vonat a legdrágább anyagot viszi előre; a maradék ${ft(tot-p.cash)} értékű készlet a következő útra vár.</div>`:''}<div class="mu">A pénz a vonat indulásakor megérkezik. Úton lévő vonat mellett is bányászhatsz.</div></div>`;
+  // v5.94: egy képernyő, görgetés nélkül – a jelenet kapja a helyet; a hosszú kártyák a „Részletek” lapra kerülnek
+  const ic=n=>W.ICN?ICN(n):'';
+  let c='';
+  c+=`<div class="stp">① Kirakodás a gépből</div>`+DEP.holdCard();
+  c+=`<div class="stp">② Depó készlet</div><div class="card">🏗 <b>Raktártelep</b><div class="mu" id="dpj">${DEP.job?'Kirakodás folyamatban…':'Kirakodás: '+nf(val('b'))+' kg/s'}</div><div class="mu">Készlet: ${fk(sk)} / ${fk(cs)}</div>
+  ${rows?`<table>${rows}</table>`:'<div class="mu">A depó üres. Ürítsd ki a gépet!</div>'}<div class="mu">${L('A tárolt anyag minősége napi '+DECAY*100+'%-ot romlik (legfeljebb '+Math.round((1-QMIN)*100)+'%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.','Stored material loses '+DECAY*100+'% quality per day (at most '+Math.round((1-QMIN)*100)+'%). Prices fluctuate ±15% daily; relics are bought by the museum.')}</div></div>`;
+  c+=`<div class="stp">③ Eladás vonattal</div><div class="card">🚂 <b>Tehervonat</b><div class="mu" id="dpt">${away?'Úton… visszaér: '+left+' mp':'Várakozik a depónál'} · ${nf(val('v'))} kg/út · ${val('m')} mp/kör</div>${tot>p.cash+1?`<div class="mu">A vonat a legdrágább anyagot viszi előre; a maradék ${ft(tot-p.cash)} értékű készlet a következő útra vár.</div>`:''}<div class="mu">A pénz a vonat indulásakor megérkezik. Úton lévő vonat mellett is bányászhatsz.</div></div>`;
 
-  if(!b)h+='<div class="card bad">Kirakodás, eladás és fejlesztés csak a bázison lehetséges. Térj vissza a 🏠 gombbal.</div>';
-  return h+DEP.bar()},
+  let h=`<div class="dpW">${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<div class="dpSc"><canvas id="dpc" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas>`
+   +`<button class="dpI" onclick="DEP.det(1)" aria-label="${L('Részletek','Details')}" title="${L('Részletek','Details')}">${ic('list')}<span>${L('Részletek','Details')}</span></button>`
+   +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${DEP.bar()}</div>`;
+  h+=`<div class="dpDet${DEP.detOpen?' on':''}" id="dpDet" onclick="if(event.target===this)DEP.det(0)"><div class="dpDb"><div class="dpDh"><b>${L('Depó – részletek','Depot – details')}</b><button class="upX" onclick="DEP.det(0)" aria-label="${L('Bezár','Close')}">✕</button></div>${c}</div></div>`;
+  return h},
+ // a „Részletek” lap (a ① kirakodás, ② készlet, ③ vonat kártyái); nyitva marad újrarajzoláskor is
+ detOpen:false,
+ det(o){DEP.detOpen=o==null?!DEP.detOpen:!!o;try{const d=document.getElementById('dpDet');if(d)d.classList.toggle('on',DEP.detOpen)}catch(e){}},
  // állapotsor: hol tart a folyamat
  flow(b,sk,cs,away,left){const g=sum(S.cg)+0,pct=Math.round(sk/cs*100);return`<div class="dpFlow"><span>📦 gép <b>${fk(g)}</b></span><span>➜</span><span>🏗 depó <b>${fk(sk)}</b> <i class="mu">${pct}%</i></span><span>➜</span><span>🚂 ${away?'úton <b>'+left+' mp</b>':'otthon'}</span></div>`},
  // ---------- rajz: a depó nézet vászna ----------

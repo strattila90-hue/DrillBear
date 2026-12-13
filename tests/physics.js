@@ -31,9 +31,10 @@ t('calc(): minden gépen és mélységben egyezik a régi képlettel; calc(o) ug
   const pm=(X.GEN?X.GEN.mult():1)*(X.STM?X.STM.mult():1),r=legacy(pm,T.D[u],T.F[T.D[u][3]],a.L[3],a.P,a.m,9.81,Math.PI*.36);
   for(const k in r){rel(a[k],r[k],k+' u='+u+' d='+dep);eq(b[k],a[k],k)}eq(b.d,a.d);eq(b.L,a.L);eq(b.Tm,a.Tm);rel(b.need,a.need,'need')}});
 t('a calc() eredményét megtartó hívó nem sérül (a step() saját objektumba számol)',()=>{const g=boot(),T=g.T,S=T.S;S.u.d=2;const c=T.calc();S.u.d=6;const c2=T.calc();ok(c!==c2&&c.d[1]!==c2.d[1])});
-const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
+/* v5.93: rögzített véletlenmag (a leletek/események Math.random-ot használnak) – a képfrissítés-összehasonlítás determinisztikus, nem villog a teszt */
+const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;vm.runInContext('(()=>{let s=4242;Math.random=()=>((s=(s*1103515245+12345)%2147483648)/2147483648)})()',g.sb);g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
 t('fix időlépés: 30, 60 és 144 fps mellett ugyanannyi idő alatt ugyanannyit fúr (±1 lépés)',()=>{const a=drill(60,3),b=drill(30,3),c=drill(144,3),dd=a.d-50;
- ok(dd>0,'halad: '+dd);const step=dd/(3*60)*1.5;near(b.d,a.d,step,'30 fps');near(c.d,a.d,step,'144 fps')});
+ ok(dd>0,'halad: '+dd);/* ±1 fix lépés; a gép a 3 mp alatt gyorsul, így a záró lépés az átlagos lépés ~1,5-szerese – tűrés: 2 átlagos lépés */const step=dd/(3*60)*2;near(b.d,a.d,step,'30 fps');near(c.d,a.d,step,'144 fps')});
 t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó érvényes állapot áll vissza és a gép megáll',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const W=g.sb.WIN,o=W.step;W.step=()=>{S.depth=NaN;S.fuel=Infinity;return true};const e=g.frames(3);W.step=o;
  eq(S.depth,50);ok(Number.isFinite(S.fuel));eq(S.st,'idle');ok(e.some(x=>/physics/.test(x)),'látszik a hibakeresőben')});
@@ -148,4 +149,26 @@ t('beállítások (v5.93): fülek, minden vezérlő pontosan egyszer, a Sandbox 
 t('vízbetörés: a jelenség (hűtés, ellenállás) megmarad, csak a szöveges riasztás és a sáv tűnt el',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),c=fs.readFileSync(__dirname+'/../js/cutscene.js','utf8');
  ok(!/add\('water'/.test(d));ok(!/on\('drv\.water'/.test(c));const X=boot().sb;ok(typeof X.DRV.waterAt==='function')});
 t('bloom (v5.93): képkockánként frissül, nincs 3 képkockás lépcső és tárolt nagy kép',()=>{const r=require('fs').readFileSync(__dirname+'/../js/realism.js','utf8');ok(!/RZ\.bn/.test(r)&&!/RZ\.big/.test(r))});
+
+group('Z37) v5.94: kompakt játékképernyő és raktár-jelző');
+t('raktár-jelző: telítettség és színküszöbök (70% / 90%), felirat; üres és túltöltött raktér is véges',()=>{const g=boot(),X=g.sb,S=g.T.S,C=X.CG;ok(C);
+ eq([C.lvl(0),C.lvl(.69),C.lvl(.7),C.lvl(.89),C.lvl(.9),C.lvl(1)],[0,0,1,1,2,2]);S.fin={};S.cg={};eq(C.fill(),0);
+ const cp=g.T.cap();S.cg={Homok:cp*.5};near(C.fill(),.5,1e-9);S.cg={Homok:cp*3};eq(C.fill(),1);C.label(1);eq(C.txt,'100%');ok(/TELE/.test(C.sub));C.label(.42);eq(C.txt,'42%');eq(C.sub,'RAKTÁR')});
+t('raktár-jelző koppintás: a bázison a Depó nyílik, lent hazaindul a gép',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;X.CG.tap();eq(require('vm').runInContext('tab',X),3);
+ const h=dr(null,null,30),Y=h.sb;ok(h.T.S.depth>50);Y.CG.tap();eq(h.T.S.st,'H')});
+t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,P=require('./harness').P;g.T.S.fin={};g.T.S.cg={Homok:g.T.cap()};
+ X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
+ const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
+t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');
+ ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
+group('Z38) v5.94: Depó egy képernyőn');
+t('Depó: jelenet, tartályok, csempék és fő gomb egy keretben; a hosszú kártyák a Részletek lapon; azonosítók megvannak',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;S.fin={};S.cg={Homok:g.T.cap()*.5};const h=X.DEP.html();
+ ok(/^<div class="dpW">/.test(h));const top=h.slice(0,h.indexOf('id="dpDet"'));ok(/id="dpc"/.test(top));ok(/id="dtx"/.test(top));ok(/id="upS"/.test(top));ok(/id="dpAct"/.test(top));ok(!/Depó készlet|Tehervonat/.test(top));
+ const det=h.slice(h.indexOf('id="dpDet"'));for(const id of['dtUse','dpj','dpt'])ok(det.includes('id="'+id+'"'),id);ok(/Kirakodás a gépből/.test(det));ok(!/class="card bad"/.test(h));ok(!/dpNB/.test(h))});
+t('Depó Részletek lap: nyit/zár/vált, újrarajzolás után is nyitva marad; nem a bázison figyelmeztető sáv',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;X.DEP.det(0);ok(!/dpDet on/.test(X.DEP.html()));
+ X.DEP.det(1);eq(X.DEP.detOpen,true);ok(/dpDet on/.test(X.DEP.html()));X.DEP.det();eq(X.DEP.detOpen,false);S.x=900;ok(/class="dpNB"/.test(X.DEP.html()))});
+t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya és a CSS megvan',()=>{const g=boot(),X=g.sb,S=g.T.S;require('vm').runInContext("I18N.lang='en'",X);S.x=900;const h=X.DEP.html();
+ ok(/Details/.test(h));ok(/only at base/.test(h));ok(/Stored material loses/.test(h));require('vm').runInContext("I18N.lang='hu'",X);
+ const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
+
 };

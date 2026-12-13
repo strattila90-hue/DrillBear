@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('panels');
-const NAMES={face:['🔍','Közeli nézet a fúrófejről'],sz:['📡','Szeizmográf'],lab:['🧪','Mintamonitor'],gg:['📏','Réteg-kártya (mélységjelző)'],hull:['🛡','Páncél-kijelző'],sto:['📜','Beszámoló-kártyák'],map:['🗺','Minitérkép']};
+const NAMES={face:['🔍','Közeli nézet a fúrófejről'],sz:['📡','Szeizmográf'],lab:['🧪','Mintamonitor'],gg:['📏','Réteg-kártya (mélységjelző)'],hull:['🛡','Páncél-kijelző'],cgo:['🛒','Raktár-jelző'],sto:['📜','Beszámoló-kártyák'],map:['🗺','Minitérkép']};
 const PN={NAMES,R:[],H:[],L:{},bt:0,
  ph(){return(S.set.ph&&typeof S.set.ph==='object')?S.set.ph:(S.set.ph={})},
  vis(id){try{return !PN.ph()[id]}catch(e){return true}},

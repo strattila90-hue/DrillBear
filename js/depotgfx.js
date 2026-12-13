@@ -36,6 +36,8 @@ function bogie(x,c,span,r,a){ // kéttengelyes forgóváz (talppont y=0)
  x.fillStyle='#3a3e45';rrect(x,c-span/2+r*.4,-r*1.55,span-r*.8,r*.55,r*.2);x.fill();
  x.strokeStyle='#7d838c';x.lineWidth=.5;x.beginPath();x.moveTo(c-span/2+r*.5,-r*1.3);x.lineTo(c+span/2-r*.5,-r*1.3);x.stroke()}
 // ---------- mozdonyok (az eleje x=0, jobbra néz, a sín felső éle y=0) ----------
+// a vonat léptéke a gép léptékéhez (rajzegység/m × ennyi); a mozdony rajzmagassága egységben; a siló átmérője gép-méterben
+const TRAIN_K=.11,TRAIN_H=50,SILO_K=5;
 const LOCO=[{n:'gőz',len:66},{n:'dízel',len:62},{n:'dízel',len:62},{n:'villany',len:54},{n:'villany',len:54},{n:'modern',len:64},{n:'modern',len:64}];
 function beam(x,y0,y1){x.save();x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,0,76,0);g.addColorStop(0,'rgba(255,240,170,.5)');g.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(1,y0);x.lineTo(76,y0-10);x.lineTo(76,3);x.lineTo(1,y1);x.closePath();x.fill();x.restore()}
 function panto(x,px,ry,single){ // áramszedő a tetőn (y=ry), felső éle −47.5
@@ -324,9 +326,11 @@ const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:nul
   const dayU=(hr-6)/12,nightU=((hr+6)%24)/12,isDay=hr>=5.5&&hr<=18.5,uu=isDay?Math.min(1,Math.max(0,dayU)):Math.min(1,Math.max(0,nightU)),scx=w*(.08+.84*uu),scy=h*.62-Math.sin(uu*Math.PI)*h*.5;
   const gy=h*.72,ry=gy+(h-gy)*.36,lb=L('b'),ls=L('s'),lm=L('m'),lv=L('v'),rs=RL('s'),rb=RL('b');
   // ---- szintek ----
-  const ND=3+lv,Lm=LOCO[lm].len,wl=Math.max(20,Math.min(36,(w*.8-Lm)/ND-2)),trainL=Lm+ND*(wl+2),homeX=Math.min(w*.97,Math.max(trainL+8,w*.74)),T=DEP.trainPhase(),pos=homeX+T.f*(trainL+w*.12+Math.max(0,w-homeX)),mv=T.f>0&&T.f<1,rev=T.p>=.6;
   const bx=w*.012,bw=w*.3,bh=h*.34,by=gy-bh,cr=by-22*u,xi=bx+bw+w*.045,kM=(bw-8)/14.8,noseX=bx+bw-4,myG=gy-2.0*kM+1,pickY=myG-1.75*kM,pickX=noseX-7.4*kM;
-  const sx=w*.56,sw=Math.min(34*u,w*.1),nS=[1,1,2,2,3,3,4][ls],sH=h*(.4+ls*.014),sy=gy-sH,silW=nS*sw+(nS-1)*4,x0=xi+4,y0=gy-16*u,x1=sx+sw*.5,y1=sy-6*u;
+  // v5.94: a vonat és a siló a fúrógéppel azonos léptékű (a gép ~ mozdony méretű); a jelenet magasságába még beleférjen
+  const tu=Math.max(u,Math.min(kM*TRAIN_K,(ry-h*.07)/TRAIN_H));
+  const ND=3+lv,Lm=LOCO[lm].len,wl=Math.max(20,Math.min(36,(w*.8/tu-Lm)/ND-2)),trainL=Lm+ND*(wl+2),homeX=Math.min(w*.97,Math.max(trainL*tu+8,w*.74)),T=DEP.trainPhase(),pos=homeX+T.f*(trainL*tu+w*.12+Math.max(0,w-homeX)),mv=T.f>0&&T.f<1,rev=T.p>=.6;
+  const sx=w*.56,sw=Math.min(w*.13,Math.max(34*u,kM*SILO_K)),nS=[1,1,2,2,3,3,4][ls],sH=Math.min(gy-h*.12,Math.max(h*(.4+ls*.014),sw*2.2)),sy=gy-sH,silW=nS*sw+(nS-1)*4,x0=xi+4,y0=gy-16*u,x1=sx+sw*.5,y1=sy-6*u;
   const n=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/n,uy=(y1-y0)/n,ang2=Math.atan2(y1-y0,x1-x0);
   const G={w,h,d,gy,ry,dk,N,twil,topA,botA,isDay,scx,scy,u,bx,bw,bh,by,xi,sx,sw,nS,sH,sy,silW,ls,lb,lm,lv,rs,rb,x0,y0,x1,y1,n,ux,uy};
   // ---- 1. réteg: ég, hegyek, talaj, sín (kvantált napszak + napállás szerint gyorsítótárazva) ----
@@ -407,16 +411,16 @@ const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:nul
   if(G2.sg)for(const[gx,gy0,gw,gh]of G2.sg){const fh=gh*fill;if(fh>.3){x.fillStyle='#6e5232';x.fillRect(gx,gy0+gh-fh,gw,fh);x.fillStyle='#a3896a';x.fillRect(gx,gy0+gh-fh,gw,.8);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(gx,gy0+gh-fh,gw*.35,fh)}}
   const bcx=sx+silW-sw/2,bcy=nS===1?sy-23*u:sy-10*u-5,bon=job?Math.abs(Math.sin(t*6)):Math.abs(Math.sin(t*2));x.fillStyle='#2a2d33';x.fillRect(bcx-.6,bcy,1.2,4*u);x.fillStyle=job?'#ff4a3a':'#c8332a';x.beginPath();x.arc(bcx,bcy,1.8+bon*.8,0,TAU);x.fill();
   // ---- sín, vonat ----
-  const tph=pos/u;
-  if(T.f<1){const sL=pos-trainL*u;x.fillStyle='rgba(0,0,0,.32)';x.fillRect(sL,ry+1.2,trainL*u+4,2.4);x.fillStyle='rgba(0,0,0,.16)';x.fillRect(sL-3,ry+3.4,trainL*u+10,2.6)}
-  x.save();x.translate(pos,ry);x.scale(u,u);
-  loco(x,t,lm,tph,mv,dk,rev);let ox=-Lm-2;for(let i=0;i<ND;i++){x.save();x.translate(ox,0);wagon(x,wl/u,lv<2?0:lv<4?1:2,tph,!!T.loaded,rev,i+1);x.restore();ox-=wl/u+2}x.restore();
+  const tph=pos/tu;
+  if(T.f<1){const sL=pos-trainL*tu;x.fillStyle='rgba(0,0,0,.32)';x.fillRect(sL,ry+1.2,trainL*tu+4,2.4*tu);x.fillStyle='rgba(0,0,0,.16)';x.fillRect(sL-3,ry+3.4*tu,trainL*tu+10,2.6*tu)}
+  x.save();x.translate(pos,ry);x.scale(tu,tu);
+  loco(x,t,lm,tph,mv,dk,rev);let ox=-Lm-2;for(let i=0;i<ND;i++){x.save();x.translate(ox,0);wagon(x,wl,lv<2?0:lv<4?1:2,tph,!!T.loaded,rev,i+1);x.restore();ox-=wl+2}x.restore();
   // gőz / füst (kétszínű pamacsok)
-  if(!lowq&&lm<3){const st=lm===0,n2=st?8:6;for(let i=0;i<n2;i++){const s=((t*(mv?1.1:.45)+i/n2)%1),sxp=pos-(st?12.5:30.4)*u+(mv?(rev?1:-1)*40*s:8*s)+Math.sin(i*2.3+t)*2*s,spy=ry-(st?39:32)*u-s*h*.2,r=(2.6+s*7)*u,a=(st?.55:.42)*(1-s)*(1-s*.3);
+  if(!lowq&&lm<3){const st=lm===0,n2=st?8:6;for(let i=0;i<n2;i++){const s=((t*(mv?1.1:.45)+i/n2)%1),sxp=pos-(st?12.5:30.4)*tu+(mv?(rev?1:-1)*40*s*tu:8*s*tu)+Math.sin(i*2.3+t)*2*s*tu,spy=ry-(st?39:32)*tu-s*h*.2,r=(2.6+s*7)*tu,a=(st?.55:.42)*(1-s)*(1-s*.3);
     x.fillStyle=st?'rgba(205,208,216,'+a.toFixed(3)+')':'rgba(58,58,64,'+a.toFixed(3)+')';x.beginPath();x.arc(sxp,spy,r,0,TAU);x.fill();x.fillStyle=st?'rgba(255,255,255,'+(a*.9).toFixed(3)+')':'rgba(110,110,118,'+(a*.6).toFixed(3)+')';x.beginPath();x.arc(sxp-r*.25,spy-r*.3,r*.62,0,TAU);x.fill()}
-   if(st&&(mv||job)){for(let i=0;i<4;i++){const s=(t*1.6+i/4)%1,a=.35*(1-s);x.fillStyle='rgba(240,242,246,'+a.toFixed(3)+')';x.beginPath();x.arc(pos-7*u+(rev?-1:1)*s*10,ry-6*u-s*6,(1.5+s*4)*u,0,TAU);x.fill()}}}
-  if(lm>=3&&mv&&!lowq&&Math.sin(t*37)>.6){const px=pos-(lm>=5?43:20)*u,py=ry-47.5*u;x.fillStyle='rgba(200,230,255,.95)';x.beginPath();x.arc(px,py,1.4,0,TAU);x.fill();x.globalCompositeOperation='lighter';glow(x,px,py,8,.8,COOL);x.globalCompositeOperation='source-over'}
-  const E={w,h,u,gy,ry,dk,t,lowq,T,mv,rev,pos,homeX,job,bx,bw,by,bh,sx,sy,silW,sH,Lm,ND,wl,lm,ls,lb,lv,trainL};
+   if(st&&(mv||job)){for(let i=0;i<4;i++){const s=(t*1.6+i/4)%1,a=.35*(1-s);x.fillStyle='rgba(240,242,246,'+a.toFixed(3)+')';x.beginPath();x.arc(pos-7*tu+(rev?-1:1)*s*10*tu,ry-6*tu-s*6*tu,(1.5+s*4)*tu,0,TAU);x.fill()}}}
+  if(lm>=3&&mv&&!lowq&&Math.sin(t*37)>.6){const px=pos-(lm>=5?43:20)*tu,py=ry-47.5*tu;x.fillStyle='rgba(200,230,255,.95)';x.beginPath();x.arc(px,py,1.4,0,TAU);x.fill();x.globalCompositeOperation='lighter';glow(x,px,py,8,.8,COOL);x.globalCompositeOperation='source-over'}
+  const E={w,h,u,tu,gy,ry,dk,t,lowq,T,mv,rev,pos,homeX,job,bx,bw,by,bh,sx,sy,silW,sH,Lm,ND,wl,lm,ls,lb,lv,trainL};
   try{if(W.DX){if(DX.under)DX.under(x,E);else if(DX.post)DX.post(x,E)}}catch(e){DG.err='dx: '+e.message}
   // ---- éjszakai sötétítés, majd a fények („lighter”, előre elkészített sprite-ok) ----
   if(dk>.05){x.fillStyle='rgba(6,10,30,'+(dk*.2).toFixed(3)+')';x.fillRect(0,0,w,h)}
