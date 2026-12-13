@@ -179,13 +179,13 @@ DX.under=function(x,E){DX.t=E.t;DX.port(x,E);DX.signals(x,E)};
 DX.over=function(x,E){
  DX.t=E.t;DX.hits.length=0;
  // kattintható területek: szilók, szalag/csarnok, mozdony, kocsik, kikötő
- const{u,ry,pos,Lm,ND,wl,sx,sy,silW,sH,bx,bw,by,bh,h,w}=E;
+ const{u,ry,pos,Lm,ND,wl,sx,sy,silW,sH,bx,bw,by,bh,h,w}=E,tu=E.tu||u;
  DX.hits.push({k:'s',x:sx-6,y:sy,w:silW+12,h:sH,z:0},{k:'b',x:bx,y:by-8,w:bw,h:bh+8,z:0},
-  {k:'m',x:pos-Lm*u,y:ry-44*u,w:Lm*u,h:46*u,z:0},{k:'v',x:pos-(Lm+ND*(wl+2))*u,y:ry-30*u,w:ND*(wl+2)*u-2,h:32*u,z:0},{k:'v',x:w*.02,y:ry+9,w:w*.66,h:h-ry-9,z:0});
+  {k:'m',x:pos-Lm*tu,y:ry-44*tu,w:Lm*tu,h:46*tu,z:0},{k:'v',x:pos-(Lm+ND*(wl+2))*tu,y:ry-30*tu,w:ND*(wl+2)*tu-2,h:32*tu,z:0},{k:'v',x:w*.02,y:ry+9,w:w*.66,h:h-ry-9,z:0});
  badge(x,'s',sx+silW/2,Math.max(10,sy-(E.ls>=3?30:26)*u),E);
  badge(x,'b',bx+bw/2,Math.max(10,by-22*u),E);
- badge(x,'m',pos-Lm*u*.45,ry-(E.lm>=3?56:48)*u,E);
- badge(x,'v',Math.max(26,pos-(Lm+ND*(wl+2)*.55)*u),ry-34*u,E);
+ badge(x,'m',pos-Lm*tu*.45,Math.max(10,ry-(E.lm>=3?56:48)*tu),E);
+ badge(x,'v',Math.max(26,pos-(Lm+ND*(wl+2)*.55)*tu),ry-34*tu,E);
 };
 DX.post=function(x,E){DX.under(x,E);DX.over(x,E)};
 DX.hit=function(px,py){let best=null;for(const r of DX.hits){if(px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h&&(!best||r.z>best.z))best=r}return best&&best.k};
