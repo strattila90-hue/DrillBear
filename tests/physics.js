@@ -149,4 +149,16 @@ t('beállítások (v5.93): fülek, minden vezérlő pontosan egyszer, a Sandbox 
 t('vízbetörés: a jelenség (hűtés, ellenállás) megmarad, csak a szöveges riasztás és a sáv tűnt el',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),c=fs.readFileSync(__dirname+'/../js/cutscene.js','utf8');
  ok(!/add\('water'/.test(d));ok(!/on\('drv\.water'/.test(c));const X=boot().sb;ok(typeof X.DRV.waterAt==='function')});
 t('bloom (v5.93): képkockánként frissül, nincs 3 képkockás lépcső és tárolt nagy kép',()=>{const r=require('fs').readFileSync(__dirname+'/../js/realism.js','utf8');ok(!/RZ\.bn/.test(r)&&!/RZ\.big/.test(r))});
+
+group('Z37) v5.94: kompakt játékképernyő és raktár-jelző');
+t('raktár-jelző: telítettség és színküszöbök (70% / 90%), felirat; üres és túltöltött raktér is véges',()=>{const g=boot(),X=g.sb,S=g.T.S,C=X.CG;ok(C);
+ eq([C.lvl(0),C.lvl(.69),C.lvl(.7),C.lvl(.89),C.lvl(.9),C.lvl(1)],[0,0,1,1,2,2]);S.fin={};S.cg={};eq(C.fill(),0);
+ const cp=g.T.cap();S.cg={Homok:cp*.5};near(C.fill(),.5,1e-9);S.cg={Homok:cp*3};eq(C.fill(),1);C.label(1);eq(C.txt,'100%');ok(/TELE/.test(C.sub));C.label(.42);eq(C.txt,'42%');eq(C.sub,'RAKTÁR')});
+t('raktár-jelző koppintás: a bázison a Depó nyílik, lent hazaindul a gép',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;X.CG.tap();eq(require('vm').runInContext('tab',X),3);
+ const h=dr(null,null,30),Y=h.sb;ok(h.T.S.depth>50);Y.CG.tap();eq(h.T.S.st,'H')});
+t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,P=require('./harness').P;g.T.S.fin={};g.T.S.cg={Homok:g.T.cap()};
+ X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
+ const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
+t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');
+ ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
 };

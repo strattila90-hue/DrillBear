@@ -250,6 +250,7 @@ window.I18N_DICT={
 "Hang és rezgés": "Sound and vibration",
 "Nincs díszcsík": "No trim stripe",
 "Páncél-kijelző": "Armor display",
+"Raktár-jelző": "Cargo indicator",
 "Szuper tartály": "Super tank",
 "Szállítószalag": "Conveyor",
 "Telepített app": "Installed app",

@@ -13,7 +13,7 @@ const GG={
  fd(m){return m>=1e6?(m/1e3).toFixed(0).replace(/\B(?=(\d{3})+$)/g,' ')+' km':m>=1e3?(m/1e3).toFixed(m>=1e5?0:1).replace('.',',')+' km':Math.round(m)+' m'},
  draw(V){const x=V.x,w=V.w,h=V.h;if(typeof S==='undefined'||typeof LY==='undefined')return;const d=Math.max(0,typeof ry==='number'?ry:S.depth),R6=6371e3;
   const y0=50,y1=h-64,H=y1-y0;if(H<160)return;const bx=w-26,bw=14,n=LY.length,ps=GG.pos(d,H),LAY=ps.L,ly=i=>y0+LAY.off[i],lh=0;
-  x.save();/* v5.93: a háttér a mélység-feliratok alá is kiterjed (eddig a játéktéren, háttér nélkül ültek – összefolytak a világ feliratival) */x.fillStyle='rgba(8,10,12,.62)';x.beginPath();x.roundRect?x.roundRect(bx-38,y0-14,bw+58,H+28,7):x.rect(bx-38,y0-14,bw+58,H+28);x.fill();
+  x.save();/* v5.93: a háttér a mélység-feliratok alá is kiterjed (eddig a játéktéren, háttér nélkül ültek – összefolytak a világ feliratival) */x.fillStyle='rgba(8,10,12,.4)';x.beginPath();x.roundRect?x.roundRect(bx-38,y0-14,bw+58,H+28,7):x.rect(bx-38,y0-14,bw+58,H+28);x.fill();
   // a létra: minden réteg a saját színével, az aktuális fénylik
   for(let i=0;i<n;i++){const l=LY[i],yy=ly(i),hh=LAY.hs[i];x.fillStyle=l[4];x.globalAlpha=i===ps.i?1:.78;x.fillRect(bx,yy,bw,hh-1);if(i===ps.i){x.globalAlpha=.35;x.fillStyle='#fff';x.fillRect(bx,yy,bw,hh-1);x.globalAlpha=1;x.strokeStyle='#fff';x.lineWidth=1.2;x.strokeRect(bx+.5,yy+.5,bw-1,hh-2)}}
   x.globalAlpha=1;

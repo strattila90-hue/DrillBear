@@ -834,3 +834,25 @@ html.mmw #mm.v2{justify-content:center}
 .tkRow{padding:8px 10px!important;gap:8px}.tkIc .tkSvg{width:64px;height:auto}.tkRow .tkTx b{font-size:14px}
 .tkRow .tkTx>.mu{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.3}.tkRow .b{min-width:84px;padding:8px 8px}
 .wsx .tkSk{margin-top:4px}
+
+/* v5.94: kompakt játékképernyő – játék közben (html.cdkon) egy soros fejléc (állapotsor beköltözik) és csak ikonos navigáció */
+html.cdkon #top{min-height:0;padding:3px 8px;align-items:center;gap:8px;flex-wrap:nowrap}
+html.cdkon #top .rg{gap:6px;flex:none}
+html.cdkon #top .tbn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+html.cdkon #hd{font-size:15px!important}
+#top #dSt{flex:1 1 auto;min-width:0;background:none;border:0;box-shadow:none;padding:0;gap:8px;overflow:hidden;font-size:12.5px}
+#top #dSt .dS{flex:none}
+#top #dSt .dAl{min-height:30px;padding:0 9px}
+html.cdkon #nv button{padding:5px 0 6px!important}
+html.cdkon #nv .nl{display:none}
+html.cdkon #nv button .ni{margin-bottom:0;height:32px}
+html.cdkon #nv button .ok{top:3px!important}
+@media (max-width:899px){html.cdkon #top .brand{font-size:0!important;gap:0}html.cdkon #top .brand-ic{width:22px;height:22px}}
+@media (max-width:560px){
+ html.cdkon #tbU{display:none!important}
+ #top #dSt .dT,#top #dSt .dX{display:none}
+ #top #dSt{gap:6px;font-size:12px}
+ #top #dSt .dD,#top #dSt .dA{padding-left:6px}
+ #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
+ html.cdkon #hd{font-size:14px!important}
+}
