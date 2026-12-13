@@ -12,6 +12,7 @@ W.MODS=W.MODS||[];W.MODS.push('steam');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 // [név, szelep (0 kézi, 1 biztonsági túlnyomás-szelep, 2 nyomásszabályozó), adagoló (0 kézi, 1 lassú égésű, 2 automata), javítás mp, öngyógyító, ár]
 W.BL=[['Kézi kazán',0,0,5,0,0],['Biztonsági szelepes kazán',1,0,4,0,4e5],['Nyomásszabályozós kazán',2,1,3,0,8e6],['Automata tüzelésű kazán',2,2,2,0,1.2e8],['Intelligens kazánvezérlő',2,2,1,1,2e9]];
+const LEFT_COL=['face','hull','cgo'],LEFT_COL_X=240; // a bal oldali kijelzőoszlop kártyái (x < LEFT_COL_X px)
 const BAR=16; // 1,0 névleges nyomás = 16 bar (kijelzés)
 const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst:0,
  st(){if(typeof S==='undefined'||!S)return null;let o=S.kz;if(!o||typeof o!=='object'||Array.isArray(o))o=S.kz={};
@@ -108,7 +109,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   for(const id of['stmF','stmV','stmR']){const b=document.getElementById(id);if(b)b.style.display='none'}
   w.style.display=on?'':'none';if(!on){STM.held=0;STM.rh=0;return true}/* rejtett ablaknál a nyomva tartott szelep/javítás nem ragadhat be */
   // hely: a páncél-kijelző alatt (a játéktér bal oldalán)
-  try{const cv=document.getElementById('cv'),hr=W.PN?PN.rc('hull'):null;const ds=W.DESK?DESK.s||1:1,top=Math.round(((cv?cv.offsetTop:0)+(hr?(hr.y+hr.h)*ds+8:104))/ds);/* nagy kijelzőn a panel a vásznas kijelzőkkel együtt nő (zoom: --dss) */if(w._t!==top){w._t=top;w.style.top=top+'px'}
+  try{const cv=document.getElementById('cv'),hb=STM.leftBot();const ds=W.DESK?DESK.s||1:1,top=Math.round(((cv?cv.offsetTop:0)+(hb>0?hb*ds+8:104))/ds);/* nagy kijelzőn a panel a vásznas kijelzőkkel együtt nő (zoom: --dss) */if(w._t!==top){w._t=top;w.style.top=top+'px'}
    // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
    const rbs=['tlB','cinBtn','pnBtn'].map(i=>document.getElementById(i)).filter(b=>b&&b.offsetParent!==null);if(rbs.length){const rt=Math.min(...rbs.map(b=>b.offsetTop)),lim=rt-6;if(rt>0){const cmp=(top+128)*ds>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',(top+w.offsetHeight)*ds>lim);try{const us=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uis'))||1;st.style.setProperty('--kzs',Math.round(170*ds/(document.documentElement.classList.contains('dsk')?us:1))+'px')}catch(_){}}}/* a gombok függőleges helye a vízszintes eltolástól független, így nem kell tárolni */}catch(e){}
   const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
@@ -130,23 +131,26 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   g=x.createRadialGradient(-R*.2,-R*.25,R*.05,0,0,R*.8);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#d9ceb4');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.8,0,7);x.fill();
   const A0=Math.PI*.75,AS=Math.PI*1.5,ang=f=>A0+AS*f;
   x.lineWidth=R*.09;x.strokeStyle='#cf3b2a';x.beginPath();x.arc(0,0,R*.66,ang(1.05/1.5),ang(1));x.stroke();x.strokeStyle='#3f9a4c';x.beginPath();x.arc(0,0,R*.66,ang(.6/1.5),ang(1/1.5));x.stroke();
-  x.strokeStyle='#2a2118';x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(R*.2)+'px Georgia';
+  x.strokeStyle='#2a2118';x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(R*.2)+'px "Chakra Petch",system-ui,sans-serif';
   for(let i=0;i<=24;i+=2){const a=ang(i/24),big=i%8===0;x.lineWidth=big?R*.045:R*.025;x.beginPath();x.moveTo(Math.cos(a)*R*.76,Math.sin(a)*R*.76);x.lineTo(Math.cos(a)*R*(big?.6:.68),Math.sin(a)*R*(big?.6:.68));x.stroke();if(big)x.fillText(String(i),Math.cos(a)*R*.46,Math.sin(a)*R*.46)}
-  x.font=Math.round(R*.15)+'px Georgia';x.fillText('bar',0,R*.42);
+  x.font=Math.round(R*.15)+'px system-ui,sans-serif';x.fillText('bar',0,R*.42);
   const a=ang(v);x.save();x.rotate(a);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=R*.06;x.shadowOffsetY=R*.03;x.fillStyle='#1b1410';x.beginPath();x.moveTo(-R*.14,-R*.035);x.lineTo(R*.72,0);x.lineTo(-R*.14,R*.035);x.closePath();x.fill();x.restore();
   g=x.createRadialGradient(-R*.03,-R*.03,0,0,0,R*.12);g.addColorStop(0,'#f2d38a');g.addColorStop(1,'#6a4612');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.11,0,7);x.fill();
   x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.ellipse(-R*.2,-R*.35,R*.45,R*.2,-.5,0,7);x.fill()},
 
+ // v5.96: a bal oldali kijelzőoszlop (fúrófej-közelkép, páncél, raktár) legalsó pontja – a kazán ez alá kerül.
+ // Korábban csak a páncél-kártyát nézte: telefonon (ahol az alapból rejtett) a közelképre és a raktár-jelzőre csúszott.
+ leftBot(){if(!W.PN)return 0;let b=0;for(let i=0;i<LEFT_COL.length;i++){const r=PN.rc(LEFT_COL[i]);if(r&&r.x<LEFT_COL_X&&r.y+r.h>b)b=r.y+r.h}return b},
  // ---- kijelző: kártya a páncél-kártya alatt ----
- hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hr=W.PN?PN.rc('hull'):null,X=6,Y=hr?hr.y+hr.h+6:104,w=122,h=58;
+ hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hb=STM.leftBot(),X=6,Y=hb>0?hb+6:104,w=122,h=58;
   if(W.PN)PN.reg('kz',X,Y,w,h);
   const hot=o.p>1.05&&B[1]<1,bl=(hot||o.lk)&&Math.floor(V.ts/280)%2===0;x.save();x.fillStyle='rgba(8,10,12,.97)';x.strokeStyle=bl?'#ff4a3a':'rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill();x.stroke();
-  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 9px Georgia';x.fillStyle='#cdbfa8';x.fillText('♨ KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px Georgia';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
+  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 9px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#cdbfa8';x.fillText('♨ KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px "Chakra Petch",system-ui,sans-serif';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
   const bx=X+8,bw=w-16;x.fillStyle='#2a2118';x.fillRect(bx,Y+19,bw,6);const pw=bw*cl(o.p/1.5,0,1);x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#5ab0e8':'#58e07c';x.fillRect(bx,Y+19,pw,6);
   x.fillStyle='rgba(255,255,255,.85)';x.fillRect(bx+bw/1.5-.5,Y+17,1,10); // névleges határ
-  x.fillStyle='#bfb09a';x.font='9px Georgia';x.textAlign='left';x.fillText(B[2]===2?'TŰZ · AUTO':'TŰZ',bx,Y+37);x.fillStyle='#2a2118';x.fillRect(bx+(B[2]===2?52:24),Y+31,bw-(B[2]===2?52:24),6);x.fillStyle=o.f<.2?'#ff5a45':'#ff9a30';x.fillRect(bx+(B[2]===2?52:24),Y+31,(bw-(B[2]===2?52:24))*o.f,6);
-  if(STM.faults()){x.textAlign='right';x.font='11px Georgia';x.fillStyle='#fff';x.fillText((o.lk?'💧':'')+(STM.chain()?'⛓':''),X+w-8,Y+38)}
-  {const hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:o.p>1.05&&B[1]<1?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2?'Melegszik…':'Hideg – etesd a tüzet 🔥','#5ab0e8']:['Optimális – teljes teljesítmény','#58e07c'];x.textAlign='left';x.font='9px Georgia';x.fillStyle=hint[1];x.fillText(hint[0],bx,Y+52)}
+  x.fillStyle='#bfb09a';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.textAlign='left';x.fillText(B[2]===2?'TŰZ · AUTO':'TŰZ',bx,Y+37);x.fillStyle='#2a2118';x.fillRect(bx+(B[2]===2?52:24),Y+31,bw-(B[2]===2?52:24),6);x.fillStyle=o.f<.2?'#ff5a45':'#ff9a30';x.fillRect(bx+(B[2]===2?52:24),Y+31,(bw-(B[2]===2?52:24))*o.f,6);
+  if(STM.faults()){x.textAlign='right';x.font='11px system-ui,"Segoe UI",Roboto,sans-serif';x.fillStyle='#fff';x.fillText((o.lk?'💧':'')+(STM.chain()?'⛓':''),X+w-8,Y+38)}
+  {const hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:o.p>1.05&&B[1]<1?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2?'Melegszik…':'Hideg – etesd a tüzet 🔥','#5ab0e8']:['Optimális – teljes teljesítmény','#58e07c'];x.textAlign='left';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillStyle=hint[1];x.fillText(hint[0],bx,Y+52)}
   x.restore()},
  // ---- látvány a gép testén (helyi méter-koordináták): lendkerék + lengőkar + nyomásmérő ----
  mach(x,o){const k=S.kz;if(!k)return;const act=o.act,ph=o.ph||0,ts=o.ts||0,run=S.en?1:0,a=act?ph*6:(run?ts/240:0),lv=STM.lv(),p=k.p;

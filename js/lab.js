@@ -19,7 +19,7 @@ const LAB={busy:0,t:0,
   L.last=s;L.n++;LAB.busy=1.4;LAB.t=0;msg('🔬 Mintavétel: '+l[0]+' ('+nf(S.depth)+' m).',1);if(tab===1)view()},
  buy(){const g=GEO.ens(),l=g.lab.lv;if(l>=3)return;if(!base())return toast('Csak a bázison.');if(!GEO.pay(COST[l+1]))return toast('Nincs elég pénz.');g.lab.lv=l+1;msg('🔬 Geológiai labor '+g.lab.lv+'. szint.');view()},
  // mintakép: szemcsés textúra az ásványok arányában
- paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){x.fillStyle='#5c6a7a';x.font='11px Georgia';x.textAlign='center';x.fillText('Nincs minta',w/2,h/2);x.textAlign='left';return}
+ paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){x.fillStyle='#5c6a7a';x.font='11px system-ui,"Segoe UI",Roboto,sans-serif';x.textAlign='center';x.fillText('Nincs minta',w/2,h/2);x.textAlign='left';return}
   const r=GEO.rng(s.seed),l=LY[s.li]||LY[0],mins=s.comp||l[5].map(c=>({n:c[0],p:100/l[5].length}));let tot=0;const wt=mins.map(m=>Math.max(.6,Math.sqrt(m.p)));wt.forEach(v=>tot+=v);
   x.fillStyle=l[4];x.globalAlpha=.55;x.fillRect(0,0,w,h);x.globalAlpha=1;
   for(let i=0;i<150;i++){let u=r()*tot,k=0;while(k<wt.length-1&&u>wt[k]){u-=wt[k];k++}const cx=r()*w,cy=r()*h,rx=3+r()*12,ry=3+r()*10,a=r()*3.14;x.fillStyle=col(mins[k].n,r()>.5);x.beginPath();x.ellipse(cx,cy,rx,ry,a,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1;x.stroke()}
@@ -37,7 +37,7 @@ const LAB={busy:0,t:0,
  frame(dt){if(LAB.busy>0)LAB.busy=Math.max(0,LAB.busy-dt);if(typeof tab!=='undefined'&&tab===1){const c=$('#labc');if(!c||!c.getContext)return;const w=c.clientWidth|0,h=c.clientHeight|0;if(w<20)return;const d=W.Gov?Gov.dpr(W.devicePixelRatio||1):1;if(c.width!==(w*d|0)){c.width=w*d|0;c.height=h*d|0;LAB.drawn=0}
    if(LAB.busy>0||!LAB.drawn){const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);LAB.paintSample(x,w,h,GEO.ens().lab.last,LAB.busy);LAB.drawn=LAB.busy>0?0:1}}},
  hud(V){const L=GEO.ens().lab,s=L.last;if(!L.lv||!s||Date.now()-s.t>9e4||(W.PN&&!PN.vis('lab')))return;const x=V.x,w=120,h=36,px=V.w-w-32,py=44+(GEO.ens().sz.lv&&(!W.PN||PN.vis('sz'))?44:0);if(W.PN)PN.reg('lab',px,py,w,h);x.save();x.fillStyle='rgba(10,12,18,.84)';GEO.rr(x,px,py,w,h,7);x.fill();x.strokeStyle=LY[s.li][4];x.lineWidth=1.2;x.stroke();
-  x.font='bold 8px Georgia';x.fillStyle='#9fc4ff';x.fillText('MINTAMONITOR · '+nf(s.d)+' m',px+6,py+10);x.font='9px Georgia';x.fillStyle='#dfe6f2';
+  x.font='bold 8px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#9fc4ff';x.fillText('MINTAMONITOR · '+nf(s.d)+' m',px+6,py+10);x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillStyle='#dfe6f2';
   x.fillText(LY[s.li][0].split(' (')[0].slice(0,20),px+6,py+21);const top=s.comp?s.comp.slice(0,2).map(c=>c.n).join(', '):'🌡 '+nf(s.T)+' °C';x.fillStyle='#9aa7b8';x.fillText(top.slice(0,22),px+6,py+31);x.restore()}};
 W.LAB=LAB;
 if(W.on){on('frame',dt=>{try{LAB.frame(dt)}catch(e){}});on('hud',V=>LAB.hud(V))}

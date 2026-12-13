@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.96 – HUD fixes, unified instrument font
+- Boiler panel sits below the close-up / armor / cargo cards (on phones it used to cover them).
+- Notifications use their text width (on phones they were squeezed to half the screen); over the settings menu they no longer stretch into a large dark box.
+- Depth ruler ends above the HOME button; card close buttons no longer cover labels; long drill-bit names stay inside the close-up frame.
+- HUD cards and dashboard dials use the same font as the menus; "armor" spelling unified.
+
 ## v5.95 – one-screen workshop, to-scale depot vehicles, realistic tracks
 - **Workshop on one screen**: 5 icon sub-tabs (Engineering, Service, Drill bits, Tracks, Modules); Engineering shows the blueprint and the selected part side by side. Progress cards moved to the Knowledge tab.
 - **Unified font** across menus and panels (Chakra Petch headings, system UI text); drawn icons instead of text where it helps.
