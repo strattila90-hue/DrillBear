@@ -74,6 +74,12 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.96 – HUD-javítások, egységes műszerfal-betű
+- A kazán-panel a közelkép / páncél / raktár kártyák alá kerül (telefonon eddig eltakarta őket).
+- Az értesítések a szöveg szélességéhez igazodnak (telefonon a képernyő felére zsugorodtak); a beállítások fölött nem nyúlnak nagy sötét dobozzá.
+- A mélységskála a HAZA gomb fölött ér véget; a kártyák bezáró gombjai nem takarják a feliratokat; a hosszú fúrófejnév nem lóg ki a közelképből.
+- A HUD-kártyák és a műszerfal órái ugyanazt a betűt használják, mint a menük.
+
 ## v5.95 – Műhely egy képernyőn, méretarányos depó-járművek, valósághű lánctalpak
 - **Műhely egy képernyőn**: 5 ikonos alfül (Gépészet, Szerviz, Fúrófej, Lánctalp, Modulok); a Gépészeten a tervrajz és a kiválasztott alkatrész egymás mellett. A haladás-kártyák a Tudás fülre kerültek.
 - **Egységes betűtípus** a menükben és paneleken (Chakra Petch fejlécek, rendszer-betű a szövegben); ahol segít, rajzolt ikon a szöveg helyett.
