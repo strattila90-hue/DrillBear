@@ -161,4 +161,14 @@ t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és
  const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
 t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');
  ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
+group('Z38) v5.94: Depó egy képernyőn');
+t('Depó: jelenet, tartályok, csempék és fő gomb egy keretben; a hosszú kártyák a Részletek lapon; azonosítók megvannak',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;S.fin={};S.cg={Homok:g.T.cap()*.5};const h=X.DEP.html();
+ ok(/^<div class="dpW">/.test(h));const top=h.slice(0,h.indexOf('id="dpDet"'));ok(/id="dpc"/.test(top));ok(/id="dtx"/.test(top));ok(/id="upS"/.test(top));ok(/id="dpAct"/.test(top));ok(!/Depó készlet|Tehervonat/.test(top));
+ const det=h.slice(h.indexOf('id="dpDet"'));for(const id of['dtUse','dpj','dpt'])ok(det.includes('id="'+id+'"'),id);ok(/Kirakodás a gépből/.test(det));ok(!/class="card bad"/.test(h));ok(!/dpNB/.test(h))});
+t('Depó Részletek lap: nyit/zár/vált, újrarajzolás után is nyitva marad; nem a bázison figyelmeztető sáv',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;X.DEP.det(0);ok(!/dpDet on/.test(X.DEP.html()));
+ X.DEP.det(1);eq(X.DEP.detOpen,true);ok(/dpDet on/.test(X.DEP.html()));X.DEP.det();eq(X.DEP.detOpen,false);S.x=900;ok(/class="dpNB"/.test(X.DEP.html()))});
+t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya és a CSS megvan',()=>{const g=boot(),X=g.sb,S=g.T.S;require('vm').runInContext("I18N.lang='en'",X);S.x=900;const h=X.DEP.html();
+ ok(/Details/.test(h));ok(/only at base/.test(h));ok(/Stored material loses/.test(h));require('vm').runInContext("I18N.lang='hu'",X);
+ const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
+
 };

@@ -856,3 +856,39 @@ html.cdkon #nv button .ok{top:3px!important}
  #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
  html.cdkon #hd{font-size:14px!important}
 }
+/* ---- v5.94 Depó: egy képernyő, görgetés nélkül ---- */
+#v.dp1{display:flex;flex-direction:column;overflow:hidden;padding:8px 10px 8px}
+.dpW{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;width:100%;max-width:1100px;margin:0 auto}
+.dpW .dtx{margin:0;padding:7px 8px 6px;flex:none}
+.dpW .dtv{width:38px;height:44px;border-radius:7px 7px 9px 9px}
+.dpW .dtv em{font-size:11px}
+.dpW .dtk{gap:2px}.dpW .dtk b{font-size:12px}.dpW .dtk span{font-size:11px}
+.dpW .dpipe{margin-bottom:30px}
+.dpSc{position:relative;flex:1;min-height:140px;border-radius:14px;overflow:hidden;background:#10161e;border:1px solid #3a2e1e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.dpSc canvas{position:absolute;inset:0}
+.dpI{position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:5px;padding:6px 10px 6px 8px;border-radius:18px;border:1px solid rgba(222,178,92,.7);background:rgba(16,12,8,.78);color:#ffe3a0;font:600 13px var(--ui-font,inherit);cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(3px)}
+.dpI svg{width:17px;height:17px}.dpI:active{transform:scale(.95)}
+.dpNB{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:rgba(60,16,12,.86);border:1px solid #a8483a;color:#ffd9cf;font-size:13px;line-height:1.25}
+.dpNB svg{width:18px;height:18px;flex:none}
+.dpW .upS{margin:0;flex:none}
+.dpW .upT{padding:6px 2px 5px}.dpW .upT .ic{font-size:18px}.dpW .upT b{font-size:11px}.dpW .upT .vv{font-size:10.5px}.dpW .upT .pp{font-size:11px}
+.dpW .dpBar,.dpW .dpBar.idle{position:static;margin:0;flex:none;padding:6px}
+.dpW .dpBar .b{padding:12px 8px}
+.dpDet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}
+.dpDet.on{display:flex}
+.dpDb{position:relative;width:min(640px,100%);max-height:84vh;overflow-y:auto;padding:10px 14px 18px;border-radius:16px 16px 0 0;background:linear-gradient(#211910,#150f09);border:1px solid #6b5636;border-bottom:0;box-shadow:0 -10px 30px rgba(0,0,0,.6);line-height:1.45}
+.dpDh{position:sticky;top:-10px;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:-10px -14px 4px;padding:12px 14px 8px;background:#211910;border-bottom:1px solid #3a2e1e}
+.dpDh b{font-size:16px;color:#ffe3a0}.dpDh .upX{position:static}
+@media (max-height:620px){.dpW .dtv{height:34px}.dpW .dpipe{margin-bottom:24px}.dpW .upT .vv{display:none}}
+.dpW .dpBar .b{font-family:var(--ui-font,inherit);font-weight:700}
+@media (min-width:700px){
+ .dpW .dtx{padding:5px 14px}
+ .dpW .dtk{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:8px;width:auto;flex:none}
+ .dpW .dtv{width:30px;height:40px}.dpW .dtk b{align-self:center}.dpW .dtk span{width:100%}
+ .dpW .dpipe{margin-bottom:18px}
+ .dpW .upT{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic b i" "ic vv pp";align-items:center;column-gap:10px;row-gap:0;padding:7px 12px;text-align:left}
+ .dpW .upT .ic{grid-area:ic;font-size:24px}.dpW .upT b{grid-area:b;font-size:13px}.dpW .upT i{grid-area:i;justify-self:end}
+ .dpW .upT .vv{grid-area:vv;display:block}.dpW .upT .pp{grid-area:pp;justify-self:end}
+}
+/* Depón: egysoros értesítő a jelenet tetején (nem takarja a tartályokat) */
+html.dpon #toast{top:calc(env(safe-area-inset-top,0px) + 228px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(92vw,560px)}

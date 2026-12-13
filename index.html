@@ -276,7 +276,7 @@ function showMM(sub){try{if(typeof S!=='undefined'&&S.st&&S.st!=='idle'&&!(windo
 function hideMM(){const m=$('#mm');if(m)m.remove()}
 const vs=[vDrill,vShop,vStore,()=>window.DEP?DEP.html():vMarket(),()=>(window.LOGB?LOGB.html():'')+(window.REL?REL.html():'')+vLog()+(window.VOL?VOL.html():''),vMenu],names=['Fúrás','Műhely','Raktár','Depó','Tudás','Menü'],NICN=['drill','wrench','box','train','book','menu'];
 function nav(){$('#nv').innerHTML=names.map((n,i)=>`<button aria-label="${n}" title="${n}" class="${i==tab?'on':''}" onclick="${i==5?'showMM()':`tab=${i};view()`}"><i class="ni">${window.ICN?ICN(NICN[i]):''}</i><span class="nl">${n}</span>${(i==1||i==3)&&base()?'<span class="ok">●</span>':''}</button>`).join('')}
-function view(){$('#v').className=tab==0?'dr':'';$('#v').innerHTML=vs[tab]();nav();live();if(window.FOC)FOC.after()}
+function view(){$('#v').className=tab==0?'dr':tab==3&&window.DEP?'dp1':'';try{document.documentElement.classList.toggle('dpon',tab==3)}catch(e){}$('#v').innerHTML=vs[tab]();nav();live();if(window.FOC)FOC.after()}
 // ---- eseménykampók (a modulok a window.on()-nal iratkoznak fel) ----
 const EV=(e,a,b)=>{const h=window.HK&&HK[e];if(h)for(let i=0;i<h.length;i++){try{h[i](a,b)}catch(err){DBG.err=e+': '+(err.message||err)}}};
 const DPR=()=>window.Gov?Gov.dpr(devicePixelRatio||1):(devicePixelRatio||1),PCAP=()=>window.Gov?Gov.parts():260,GR=()=>window.Gov?Gov.rate():1,DUST=()=>window.Gov?(Gov.dust()?1:0):1;
