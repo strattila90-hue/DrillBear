@@ -224,4 +224,10 @@ t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; a
  for(const f of['i18n_rig','mm2','i18n_en','i18n_en2'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
 t('toast: a szöveg szélessége szerint nő (nem a képernyő felére zsugorodik), 2 sornál vág; a Depó felső pozíciója nyitott menünél nem érvényes',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  ok(/#toast\{width:max-content!important;max-width:min\(86vw,560px\)!important;max-height:calc\(2\.7em \+ 18px\)\}/.test(c));ok(/html\.dpon body:not\(\[data-mm="1"\]\) #toast\{top:/.test(c));ok(!/\nhtml\.dpon #toast\{/.test(c))});
+group('Z42) v5.97: felugró üzenet a menüfüleken, keskeny telefon');
+t('toast: a menüfüleken alul, a fülsor felett, és átengedi a koppintást (nem takarja/nyeli el az alfülsávot)',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8'),l=require('fs').readFileSync(__dirname+'/../js/layout.js','utf8');
+ const m=/html body\[data-tab\]:not\(\[data-tab="0"\]\):not\(\[data-mm="1"\]\) #toast\{([^}]*)\}/.exec(c);ok(m,'szabály');ok(/top:auto!important/.test(m[1])&&/bottom:calc\(var\(--dk/.test(m[1])&&/pointer-events:none!important/.test(m[1]));
+ ok(c.lastIndexOf(m[0])>c.lastIndexOf('html.dpon body:not([data-mm="1"]) #toast{'),'a Depó-szabály után áll');ok(/setAttribute\('data-tab'/.test(l),'a layout.js jelzi az aktív fület')});
+t('keskeny telefon (≤ 400 px): kisebb rendszer-csempe és lánctalp-ikon, hogy a feliratok kiférjenek',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+ const m=/@media \(max-width:400px\)\{([^\n]*)\}\s*$/m.exec(c.slice(c.indexOf('v5.97: keskeny')));ok(m,'media');ok(/#v \.bpc\{[^}]*font-size:11\.5px/.test(m[1])&&/#v \.tkIc \.tkSvg\{width:48px\}/.test(m[1]))});
 };
