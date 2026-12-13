@@ -328,6 +328,7 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Kerámia–gyémánt hibrid":"Ceramic–diamond hybrid",
 "Hipotetikus szuperkemény":"Hypothetical superhard",
 "NYOMÁS · HŐMÉRSÉKLET":"PRESSURE · TEMPERATURE",
-"RAKTÁR · FÚRÓFEJ":"CARGO · DRILL BIT"
+"RAKTÁR · FÚRÓFEJ":"CARGO · DRILL BIT",
+"⚠ Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.":"⚠ Weight on bit (WOB) too high – the bit wears fast! Reduce it or switch to AUTO."
 });W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s']]);
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,80 @@
+# PROJEKT SZABÁLYZAT – FÚRÓ- ÉS FÖLDMUNKA-SZIMULÁTOR (DrillUp Core Quest)
+
+## 1. TECH STACK ÉS KÖRNYEZET
+- **Platform:** Böngészős PWA, **sima JavaScript + HTML5 Canvas, build-lépés nélkül** (nincs TypeScript, nincs Vite, nincs bundler/keretrendszer). Android APK a `mobile/` alatt (WebView-héj).
+- **Célhardver:** Stabil 60 FPS asztali gépen és mobilon egyaránt.
+- **Állapotkezelés / Mentés:** `localStorage` JSON, mindig `try/catch`-ben (lásd `js/sandbox.js` `ls` segédje). Mentés-formátumot csak visszafelé kompatibilisen szabad módosítani.
+- **Modulbetöltés:** a `js/*.js` fájlok sima `<script>` tagekkel töltődnek az `index.html`-ben, globális névtér-objektumokon keresztül (pl. `RIG`, `JOY`, `DIAG`). Új fájlnál:
+  1. vedd fel az `index.html` szkriptlistájába,
+  2. vedd fel az `sw.js` `A` gyorsítótár-listájába,
+  3. kiadáskor emeld az `sw.js` `V` és az `index.html` `VER` értékét.
+- **Szövegek:** a játék magyarul íródott; az angol a `js/i18n_en.js` / `js/i18n_en2.js` szótárból jön (`"magyar": "English"`). Új látható szövegnél mindkettőt add meg.
+- **Ellenőrzés:**
+  - `node check.js` – szintaxis-ellenőrzés
+  - `npm test` – böngésző nélküli Node-tesztek (`tests/run.js`)
+  - `node tests/par.js 2` – teljes tesztfutás (~3 perc)
+  - Helyi futtatás: `python3 -m http.server 8000`
+
+---
+
+## 2. ARCHITEKTÚRA ÉS KÓDMINŐSÉG (SZIGORÚ SZABÁLYOK)
+
+> **Jelenlegi állapot (v5.92):** a fizikai mag és az adatok már külön vannak:
+> - `data/units.js` (váltószámok), `data/physics.js` (állandók, mélységprofilok SI-ben), `data/catalog.js` (gépek, páncélok, fúrófejek, rétegek, leletek),
+> - `core/physics/guard.js` (`PHX.div`, `PHX.fin`, `PHX.clamp`), `core/physics/drill.js` (`DRILL.motion` – fúrási/haladási sebesség, fogyasztás).
+> - `core/physics/rop.js` (`ROP.rate` – behatolási sebesség a fúrási terheléssel, v5.92); vezérlése és kijelzése a `js/wob.js` (`WOB.last` = a legutóbbi fúrási lépés eredménye).
+> A régi globális nézetek (`HR` MPa-ban, `PT` GPa-ban, a katalógus MW/MJ/t egységei) a modulok és mentések kompatibilitása miatt maradnak; új fizikai kód SI-ben számoljon, és a határon váltson a `UNIT` értékeivel.
+> A `calc()` új objektumot ad; a forró ciklusban `calc(o)` írjon újrahasznosított objektumba (`mkCalc()`).
+>
+> A meglévő kód többi része a lapos `js/` mappában él. Az alábbi rétegzés **új kódra és érdemi átírásra** kötelező; a meglévő fájlokat ne mozgasd át külön, jóváhagyott terv nélkül (lásd 4.1 és 4.2).
+
+1. **Szétválasztás (Separation of Concerns):**
+   - `core/physics/`: Tiszta, determinisztikus fizikai és geotechnikai számítások. **TILOS** ide bármilyen UI, DOM, Canvas vagy Audio függőséget tenni (Node alatt is futnia kell, tesztelhetően).
+   - `core/terrain/`: Terep- és kőzetréteg-adatstruktúrák (chunk-alapú heightmap, voxel vagy rétegmodell).
+   - `data/`: Statikus paraméter-táblázatok (talajtípusok, kőzetek, fúrófejek, gépek) JSON vagy konstans modulokban. **Nincs magic number a kódban.**
+   - `render/` & `ui/`: Vizualizáció, analóg műszerek, HUD, kamera. Csak olvas a szimulációs állapotból.
+   - `audio/` & `haptics/`: Procedurális hangok (Web Audio API) és rezgés, eseményalapon bekötve.
+2. **Modularitás:** Egy fájl egyetlen felelősségi körrel rendelkezzen (ideálisan < 300 sor). Kerüld a „God Class” mintát.
+3. **Fix időlépés (Fixed Timestep):** A fizikai szimuláció kizárólag fix `dt`-vel (pl. `1/60` mp) és akkumulátorral fusson, függetlenül a képernyő frissítési rátájától.
+   - **DrillUp-kivétel (idle-játék):** a valós idejű ciklus fix `PHYSDATA.FIXED_DT_S` lépésekkel fut (`sim()` → `simRun()` az `index.html`-ben). Ha a kimaradás hosszabb `PHYSDATA.CATCHUP_S`-nél (háttér, alvás, offline – legfeljebb 7 nap), a felzárkóztatás nagy lépésekben történik, mert 7 napnyi 1/60 mp-es lépés nem futtatható le. Egy fix lépés játékideje az időgyorsítással (`S.set.sc`) skálázódik.
+4. **Zero-GC a fő ciklusban:** Az `update()` és `render()` függvényekben **TILOS** felesleges objektumokat, tömböket, closure-öket létrehozni. Használj Object Poolingot és előre allokált `Float32Array` tömböket.
+
+---
+
+## 3. FIZIKAI PONTOSSÁG ÉS MÉRNÖKI INVARIÁNSOK
+Minden fizikai képletnek be kell tartania az alábbi alapelveket:
+
+- **Mértékegység-rendszer:** Belsőleg **kizárólag SI mértékegységek** (`m`, `kg`, `s`, `N`, `Pa`, `°C`, `rad/s`). Átváltás (pl. `bar`, `PSI`, `RPM`, `km/h`, `t`) csak a UI/műszerfal rétegben történhet.
+- **Fúrási fizika:**
+  - Előrehaladási sebesség: `ROP = f(WOB, RPM, kőzet_nyomószilárdság, fúrófej_hatékonyság, kopás)`.
+  - Nyomaték és elakadás (Stick-Slip): túl nagy WOB + kemény kőzet = megugró nyomaték, motorfordulat-esés, fúrószár-törés kockázata.
+  - Nyomás és hő: `P_hidrosztatikus = ρ_iszap * g * h`; ha `P_hidrosztatikus < P_pórus`, kitörésveszély („kick”). Geotermikus gradiens mélységgel növekszik.
+- **Földmunka-fizika:**
+  - Térfogat-megmaradás: kiásott térfogat × lazulási tényező (swell factor, `1.15–1.40`) = kanálban lévő térfogat.
+  - Rézsűszög (Angle of Repose): ha két szomszédos cella magasságkülönbsége meghaladja a talajtípus természetes rézsűszögét, a többlet lecsúszik.
+- **Numerikus stabilitás:** Minden osztást védj nullával való osztás ellen (`Math.max(val, 1e-6)`). Minden kimeneti változót korlátozz (clamp), `NaN` és `Infinity` érték nem juthat ki a fizikai motorból.
+
+---
+
+## 4. AI MUNKAFOLYAMAT-SZABÁLYOK (CLAUDE / AGENT)
+1. **Előbb terv, aztán kód (Spec-First):** Ha egy feladat több mint 1 fájlt érint vagy új mechanikát vezet be, **NE írj azonnal kódot**. Először készíts rövid tervet (érintett fájlok, adatstruktúrák, képletek, edge case-ek), és várd meg a jóváhagyást.
+2. **Ne rombolj működő kódot:** Soha ne írj át, ne egyszerűsíts le és ne törölj olyan létező funkciókat (pl. műszerek, hangok, mentés), amelyek nem kapcsolódnak szorosan az aktuális feladathoz.
+3. **Tesztelhetőség:** Minden új fizikai képlethez írj legalább 2–3 gyors ellenőrző tesztet (normál eset, szélsőérték, 0-ás bemenet) a `tests/` alá, hogy az `npm test` futtassa.
+4. **Kötelező önellenőrzés:** Kódírás után mindig ellenőrizd:
+   - Van-e GC-allokáció a fő ciklusban?
+   - Megmaradt-e az SI mértékegység-konzisztencia?
+   - Mi történik extrém értéknél (pl. 0 RPM, maximális mélység – 6 371 km, 100%-os fúrófej-kopás)?
+   - Lefut-e hibátlanul a `node check.js` és az `npm test`?
+
+---
+
+## 5. FUNKCIÓFEJLESZTÉSI CIKLUS (4 LÉPÉS)
+Minden új mechanikánál (pl. új fúrófej, iszapnyomás-rendszer, rézsű-relaxáció) ezt a sorrendet kövesd, és **minden lépés végén állj meg jóváhagyásra**:
+
+1. **Specifikáció és architektúra – még nincs kód.** Add meg:
+   - az érintett / új fájlokat (az `index.html` és `sw.js` listákat is),
+   - az adatstruktúrát és a pontos SI képleteket,
+   - az edge case-eket és a teljesítményhatást.
+2. **Tiszta fizika + teszt.** Csak `core/physics/` és `data/` réteg; UI-t, grafikát nem érintesz. Tesztek a `tests/` alá: normál eset, 0-ás bemenet, maximális terhelés. `npm test` zöld.
+3. **Bekötés.** Megjelenítés (műszerek, HUD), hang és haptika eseményalapon. A fő ciklusban nincs allokáció. Új látható szöveg magyarul és angolul (`js/i18n_en*.js`).
+4. **Audit (self-critique).** Nézd át a kódot a 2–4. pont szerint: rejtett `NaN`/`Infinity`, mértékegység-eltérés, GC-tüske a 60 FPS-es ciklusban, sérült meglévő funkció. Csak a talált hibákat listázd és javítsd; a végén `node check.js` és `npm test`.
