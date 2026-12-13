@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.95 – one-screen workshop, to-scale depot vehicles, realistic tracks
+- **Workshop on one screen**: 5 icon sub-tabs (Engineering, Service, Drill bits, Tracks, Modules); Engineering shows the blueprint and the selected part side by side. Progress cards moved to the Knowledge tab.
+- **Unified font** across menus and panels (Chakra Petch headings, system UI text); drawn icons instead of text where it helps.
+- **To-scale depot port**: containers in real ISO size, rubber-tyred gantry cranes, a counterbalance forklift with pallet loads and a terminal tractor, all at the train's scale. The hall gantry crane now matches the machine's scale.
+- **Realistic tracks** in the workshop: toothed drive sprocket, idler, road wheels, carrier roller, side frame and grouser plates for every material and finish.
+- Fixes: Tracks tab and Hold screen fit without scrolling, disabled button labels are crisp, mass shows "0 kg", the "?" depth marker stops before the ruler, "s/round" in English.
+
 ## v5.94 – more room for the game, cargo indicator, one-screen depot
 - **Compact game screen**: the status strip moved into the top bar, the bottom navigation shows icons only on the Drill screen. On a phone the frame around the game is 87 px instead of 143 px (laptop: 111 px instead of 190 px).
 - **Cargo indicator**: a drawn mine cart next to the armor panel that fills up green → amber → red. At 90% it says *FULL · HOME*; tap it to go home (at base it opens the Depot). It can be hidden from the 👁 menu.
