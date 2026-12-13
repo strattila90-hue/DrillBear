@@ -1,5 +1,7 @@
 # Google Play – store listing (English, search-optimised)
 
+Hungarian version: [STORE_LISTING.md](STORE_LISTING.md)
+
 **App title (max 30):** DrillUp Core Quest: Dig Deep
 **Short description (max 80):** Drill to the Earth's core! Real layers, upgrades, depot tycoon. Offline.
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational
@@ -13,7 +15,9 @@ Take control of a tracked drilling machine and dig through soil, sediment, crust
 WHY YOU WILL LIKE IT
 • A drilling simulator with a real scale: from the surface to the centre of the Earth.
 • Upgrade everything: drill bits, engines, armor, generator, emergency brake and a hydraulic erector with a tower crane.
-• Depot tycoon: unload, store and sell your haul by freight train. Upgrade storage, conveyors, wagons and locomotive up to level 20.
+• Honest drilling physics: progress depends on weight on bit, RPM, rock strength and wear – push too hard and the drill string sticks and can snap.
+• Depot tycoon on one screen: unload, store and sell your haul by freight train. Upgrade storage, conveyors, wagons and locomotive up to level 20.
+• A clean game screen: the cargo cart shows when it is time to head home; a "Calm picture" mode turns off flashing.
 • Learn while you play: a mineral library, volcano facts, a classroom mode and real historic events that appear as you reach their depth.
 • Find secret relics and rare minerals, and fill your Hall of Fame.
 • Atmospheric day and night, steam, sparks, lava and a calm original soundtrack.
@@ -28,7 +32,7 @@ Available in English and Hungarian.
 - Collects or shares user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
 
 ## Graphics
-- Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.png` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.png`
+- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.png` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.png`
 
 ## Discovery tips (ASO)
 - Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, idle, mining, geology.

@@ -54,7 +54,7 @@ window.I18N_DICT={
 "Rézérc": "Copper ore",
 "Vasérc": "Iron ore",
 "jelzés": "signal",
-"mp/kör": "s/lap",
+"mp/kör": "s/round",
 "mélyen": "deep",
 "pénzed": "your money",
 "rengés": "quake",
