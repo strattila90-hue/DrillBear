@@ -171,4 +171,18 @@ t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya é
  ok(/Details/.test(h));ok(/only at base/.test(h));ok(/Stored material loses/.test(h));require('vm').runInContext("I18N.lang='hu'",X);
  const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
 
+group('Z39) v5.94: Műhely egy képernyőn és design audit');
+t('Műhely: 5 ikonos alfül, a Gépészet két blokkra bontva (tervrajz + alkatrészek | kiválasztott kártya), szintpöttyök',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='g';B.sel='d';const h=B.html();
+ eq((h.match(/role="tab"/g)||[]).length,g.sb.TRK?5:4);ok(/<svg class="icn"/.test(h),'ikon');ok(/class="bpg"><div class="bpL">/.test(h),'bpg');ok(/class="bpd"/.test(h),'bpd');eq((h.match(/class="bpdt"/g)||[]).length,B.parts.length);ok(/\d+\/\d+\. szint/.test(h),'szint');ok(!/MEGHAJTÁS · /.test(h),'a tervrajz nem ismétli a nevet')});
+t('Műhely: a Szervizen csak szerviz, a Modulokon a felszerelés, a Haladás-kártyák a Tudás fülön',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='k';let h=B.html();ok(!/<details class="card wsx"/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás/.test(h));
+ B.sub='m';h=B.html();ok(/Szeizmográf/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás|Kihívások/.test(h));const pg=B.prog();ok(/Beszámolók/.test(pg)&&/Mérföldkövek/.test(pg)&&/Pályafutás/.test(pg)&&/Kihívások/.test(pg));ok(/^<h3 class="kgH">Haladás<\/h3>/.test(pg));
+ ok(/BP\.prog\(\)/.test(require('fs').readFileSync(__dirname+'/../index.html','utf8')))});
+t('Műhely angolul: alfül- és szintfeliratok; a lánctalp kopásaránya nem keveredik a kopással',()=>{const g=boot(),B=g.sb.BP,S=g.T.S,vm=require('vm');S.depth=0;S.x=0;vm.runInContext("I18N.lang='en'",g.sb);B.sub='g';const h=B.html();ok(/<span>Engineering<\/span>/.test(h)&&/<span>Modules<\/span>/.test(h),'fülek');ok(/Level \d+\/\d+/.test(h),'level');vm.runInContext("I18N.lang='hu'",g.sb);
+ if(g.sb.TRK){const t2=g.sb.TRK.html();ok(/Kopásarány/.test(t2),'K');ok(/kopásarány \d+%/.test(t2),'k');ok(/class="tkList"/.test(t2),'list')}});
+t('audit: tömeg 0-nál „0 kg” (nem „0 g”), negatív előjeles; a mp/kör angolul s/round; a „?” jelölő a vonalzó előtt áll meg',()=>{const g=boot(),fk=g.T.fk||require('vm').runInContext('fk',g.sb);eq(fk(0),'0 kg');eq(fk(NaN),'0 kg');ok(/ g$/.test(fk(.5)));ok(/^−/.test(fk(-2)));
+ const fs=require('fs');ok(/'s\/round'/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(!/s\/lap/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(/RULER_W/.test(fs.readFileSync(__dirname+'/../js/dread.js','utf8')))});
+t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a filmes feliratoknál',()=>{const fs=require('fs'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');const L=c.split('\n').filter(l=>/Georgia/.test(l));ok(L.every(l=>/#introSub|#cutSub|#top \.brand|#v \.ttl/.test(l)),L.map(l=>l.slice(0,40)).join(' | '));
+ for(const f of fs.readdirSync(__dirname+'/../js')){const s=fs.readFileSync(__dirname+'/../js/'+f,'utf8');for(const l of s.split('\n'))if(/font:[^;'"`]*Georgia/.test(l)&&!/\.font\s*=/.test(l))ok(false,f+': '+l.slice(0,60))}
+ ok(/--hd-font:'Chakra Petch'/.test(c))});
+
 };

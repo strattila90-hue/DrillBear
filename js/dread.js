@@ -8,6 +8,7 @@
    Minden a minőségváltót (Gov.q) és a csökkentett mozgás beállítást követi. */
 (function(W){
 'use strict';
+const RULER_W=64; // a jobb oldali mélységvonalzó szélessége (háttérrel együtt), lásd js/gauge.js
 W.MODS=W.MODS||[];W.MODS.push('dread');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,R=Math.random;
 const MS=[50,100,250,500,1000,2000,3500,5000,7500,10000,12262,15000,20000,35000,50000,100000,250000,410000,660000,1e6,2e6,2890000,4e6,5150000,6e6,6371000];
@@ -37,7 +38,8 @@ const DR={eyes:null,eT:6,ping:0,pT:4,tgt:null,tT:0,ban:null,lastMax:-1,
   g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.9);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.95)}catch(e){}},
  // ---- kijelző: „?” a kép szélén + rekord-felirat ----
  hud(V){if(typeof S==='undefined')return;const x=V.x,w=V.w,h=V.hv||V.h,t=V.ts/1000;
-  if(DR.tgt&&S.depth>6){const c=DR.tgt.c,dx=c.x-S.x,dd=c.d-S.depth,a=Math.atan2(dd,dx),cx=w/2,cy=h/2,mx=w/2-46,my=h/2-46,k=Math.min(mx/Math.max(1e-3,Math.abs(Math.cos(a))),my/Math.max(1e-3,Math.abs(Math.sin(a)))),px=cx+Math.cos(a)*k,py=cy+Math.sin(a)*k;
+  if(DR.tgt&&S.depth>6){const c=DR.tgt.c,dx=c.x-S.x,dd=c.d-S.depth,a=Math.atan2(dd,dx),cx=w/2,cy=h/2,mx=w/2-46,my=h/2-46,k=Math.min(mx/Math.max(1e-3,Math.abs(Math.cos(a))),my/Math.max(1e-3,Math.abs(Math.sin(a)))),py=cy+Math.sin(a)*k;let px=cx+Math.cos(a)*k;
+   /* a jobb szélen álló mélységvonalzó (js/gauge.js: bal széle w−64) elé – ne takarják egymást */if((V.h||h)-114>=160&&px>w-RULER_W-26)px=Math.max(46,w-RULER_W-26);
    const p=.55+.45*Math.sin(t*3.2),d=DR.tgt.dist;x.save();x.translate(px,py);x.globalAlpha=.55+.35*p;x.fillStyle='rgba(6,20,18,.75)';x.strokeStyle=`rgba(120,255,210,${.6+.4*p})`;x.lineWidth=2;x.beginPath();x.arc(0,0,17,0,7);x.fill();x.stroke();
    x.rotate(a);x.fillStyle='rgba(140,255,220,.9)';x.beginPath();x.moveTo(24,0);x.lineTo(17,-6);x.lineTo(17,6);x.closePath();x.fill();x.rotate(-a);
    x.fillStyle='#bfffea';x.font='bold 18px Georgia';x.textAlign='center';x.fillText('?',0,6);x.font='bold 10px Georgia';x.fillStyle='rgba(200,255,235,.9)';x.fillText('~'+(d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'),0,31);x.restore()}

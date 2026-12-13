@@ -54,16 +54,17 @@ const TRK={MAT,SKIN,FORGE,
  html(){const o=TRK.st(),b=TRK.isBase(),k=TRK.disc(),m=TRK.mat(),sk=TRK.skin(),pc=v=>Math.round((v-1)*100);
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
   let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b><span class="mu">${tr('Kinézet')}: ${tr(sk.n)} · ${tr('két lánctalp-egység (hátsó és első forgóváz)')}</span></div>
-  <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopás'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
+  <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
   if(W.WEAR)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
-  let later='',nl=0;/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
+  let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
    let btn;if(cur)btn=`<button class="b" disabled>✔ ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
    else if(q.ash)btn=`<button class="b" disabled>🔒 ${tr('Csak ajándékba')}</button>`;else btn=`<button class="b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
    const row=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
-   <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopás')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
-   if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))h+=row;else{later+=row;nl++}});
+   <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopásarány')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
+   if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))rows+=row;else{later+=row;nl++}});
+  h+=`<div class="tkList">${rows}</div>`;
   if(later)h+=BP.acc('tlater',`🔒 <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
   if(o.ash){const nx=FORGE[o.lv],p=nx?Math.round(nx*k):0;
    h+=`<div class="card tkForge"><b>🔥 ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>

@@ -296,10 +296,10 @@ function hookW(){if(!W.WRN||WRN._cdk)return;WRN._cdk=1;const p0=WRN.pick,a0=WRN.
 hookW();CDK.hookP();
 if(typeof document!=='undefined'&&document.createElement){try{const st=document.createElement('style');st.textContent=[
  /* A) felső állapotsáv */
- '#dSt{display:flex;align-items:center;gap:6px;padding:2px 8px;background:linear-gradient(#1d1711,#15110c);border-bottom:1px solid #5a4020;box-shadow:inset 0 1px 0 rgba(255,210,140,.08);font:700 12px/1.2 Georgia,serif;color:#f0e2c4;white-space:nowrap;overflow:hidden;position:relative;z-index:7}',
+ '#dSt{display:flex;align-items:center;gap:6px;padding:2px 8px;background:linear-gradient(#1d1711,#15110c);border-bottom:1px solid #5a4020;box-shadow:inset 0 1px 0 rgba(255,210,140,.08);font:700 12px/1.2 var(--hd-font);color:#f0e2c4;white-space:nowrap;overflow:hidden;position:relative;z-index:7}',
  '#dSt .dS{display:inline-flex;align-items:center;gap:3px;min-width:0;font-variant-numeric:tabular-nums}#dSt .dS i{font-style:normal;color:#c9a26a;font-size:11px}',
  '#dSt .dD,#dSt .dX{padding-left:6px;border-left:1px solid #3a2c18}#dSt .dA{padding-left:6px;border-left:1px solid #3a2c18}#dSt .dA.s0 b{color:#7fe08f}#dSt .dA.s1 b{color:#f0c050}#dSt .dA.s2 b{color:#ff6a55}',
- '#dSt .dAl{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #6b4a12;background:#0f0c08;color:#cfe8c8;font:800 11px/1 Georgia,serif;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}',
+ '#dSt .dAl{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:18px;border:1px solid #6b4a12;background:#0f0c08;color:#cfe8c8;font:800 11px/1 var(--hd-font);letter-spacing:.04em;cursor:pointer;touch-action:manipulation}',
  '#dSt .dAl i{width:9px;height:9px;border-radius:50%;background:#4fd06a;box-shadow:0 0 6px #4fd06a}',
  '#dSt .dAl.l1 i,#dSt .dAl.l2 i{background:#f0b030;box-shadow:0 0 6px #f0b030}#dSt .dAl.l1,#dSt .dAl.l2{color:#ffd88a;border-color:#a8781c}',
  '#dSt .dAl.l3{color:#fff;border-color:#ff3b2f;background:#5a0c06}#dSt .dAl.l3 i{background:#ff3b2f;box-shadow:0 0 8px #ff3b2f;animation:duiP .8s steps(2,jump-none) infinite}',
@@ -310,21 +310,21 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  /* riasztási lista és a kiemelt sáv helye: közvetlenül a felső állapotsáv alatt */
  'html #wrnB{top:calc(var(--tpb,120px) + 6px)}',
  'html.cdkon body:not([data-mm="1"]) #toast{top:calc(var(--tpb,50px) + 6px)!important}',
- '#almP{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--tpb,120px) + 6px);z-index:8800;width:min(94vw,480px);max-height:60vh;overflow:auto;border-radius:12px;border:1px solid #8a6424;background:#14100b;box-shadow:0 10px 30px rgba(0,0,0,.7);font:13px/1.3 Georgia,serif;color:#f0e2c4}',
+ '#almP{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--tpb,120px) + 6px);z-index:8800;width:min(94vw,480px);max-height:60vh;overflow:auto;border-radius:12px;border:1px solid #8a6424;background:#14100b;box-shadow:0 10px 30px rgba(0,0,0,.7);font:13px/1.3 var(--hd-font);color:#f0e2c4}',
  '#almP .aH{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #3a2c18;color:#e8c27a}#almP .aX{all:unset;cursor:pointer;width:36px;height:32px;text-align:center;font-size:16px;color:#cdbfa8}',
  '#almP .aR{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #2a2016;border-left:4px solid #4fd06a}#almP .aR.l1{border-left-color:#c9a03a}#almP .aR.l2{border-left-color:#f0a020;background:rgba(240,160,32,.06)}#almP .aR.l3{border-left-color:#ff3b2f;background:rgba(255,59,47,.1)}',
  '#almP .aI{font-size:18px;width:24px;text-align:center}#almP .aT{flex:1;min-width:0;display:flex;flex-direction:column}#almP .aT small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#a89070}#almP .aT span{font-size:12px;color:#cdbfa8}',
- '#almP .aB{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #b07f2c;background:linear-gradient(#3a2a14,#22180c);color:#ffe0a0;font:700 12px Georgia,serif;white-space:nowrap}',
+ '#almP .aB{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #b07f2c;background:linear-gradient(#3a2a14,#22180c);color:#ffe0a0;font:700 12px var(--hd-font);white-space:nowrap}',
  /* D) vezérlőpult: tömör ipari konzol, csoportokba rendezve (v5.85) */
  '#v .dock.hudB.cdk{background:linear-gradient(#211a12,#16110c 40%,#120e0a)!important;border-top:2px solid #6b4a12!important;box-shadow:0 -1px 0 #0a0806,inset 0 1px 0 rgba(255,210,140,.12)!important;padding:6px 6px 5px!important;pointer-events:auto}',
  '.cdk .cGrp{position:relative;border:1px solid #3e2d14;border-radius:8px;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,210,140,.05);padding:7px 5px 4px;min-width:0;box-sizing:border-box}',
- '.cdk .cH{position:absolute;top:-6px;left:8px;margin:0;padding:0 4px;font:800 8px/12px Georgia,serif;letter-spacing:.14em;color:#c9a26a;background:#18130d;border-radius:3px;pointer-events:none;z-index:1}',
+ '.cdk .cH{position:absolute;top:-6px;left:8px;margin:0;padding:0 4px;font:800 8px/12px var(--hd-font);letter-spacing:.14em;color:#c9a26a;background:#18130d;border-radius:3px;pointer-events:none;z-index:1}',
  /* C) műszerfal (v5.90): balra a két számláló egymás alatt, mellette két kettős óra (NYOMÁS|HŐ, RAKTÁR|FEJ) – egyetlen sor */
  '.cdk .c-ins{display:flex;align-items:stretch;gap:4px;padding:7px 4px 4px}.cdk .dGr{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}',
  '.cdk .dIn{min-width:0;display:flex;flex-direction:column}.cdk .dIn canvas.dG{display:block;width:100%;height:var(--gh,68px);border-radius:10px;cursor:pointer;touch-action:manipulation;filter:none}',
- '.cdk .dIv{display:none;align-items:center;justify-content:center;gap:4px;max-width:100%;font:700 11px/14px Georgia,serif;color:#f0e2c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}',
+ '.cdk .dIv{display:none;align-items:center;justify-content:center;gap:4px;max-width:100%;font:700 11px/14px var(--hd-font);color:#f0e2c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}',
  '.cdk .dIv i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#4fd06a;box-shadow:0 0 5px #4fd06a}.cdk .dIv.s1 i{background:#f0b030;box-shadow:0 0 5px #f0b030}.cdk .dIv.s2 i{background:#ff3b2f;box-shadow:0 0 6px #ff3b2f}.cdk .dIv.s2{color:#ffb4a8}',
- '.cdk .cTg{position:absolute;top:-10px;right:8px;z-index:2;width:46px;height:20px;padding:0;border-radius:7px;border:1px solid #8a6424;background:linear-gradient(#2e2416,#18120b);color:#ffe0a0;font:700 13px/1 Georgia,serif;cursor:pointer;touch-action:manipulation}',
+ '.cdk .cTg{position:absolute;top:-10px;right:8px;z-index:2;width:46px;height:20px;padding:0;border-radius:7px;border:1px solid #8a6424;background:linear-gradient(#2e2416,#18120b);color:#ffe0a0;font:700 13px/1 var(--hd-font);cursor:pointer;touch-action:manipulation}',
  '.cdk .cTg::after{content:"";position:absolute;inset:-6px -4px}.cdk .dIv small{display:none}',
  /* v5.87: mélységszámláló + fékszámláló; v5.90: egymás alatt, az órák mellett */
  '.cdk .dCt{flex:0 0 37%;min-width:0;display:flex;margin:0}.cdk .dCw{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;height:var(--gh,68px)}',
@@ -337,25 +337,25 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .c-ins.mini{display:flex;align-items:center;gap:3px;padding:5px 3px 4px}.cdk .c-ins.mini .dGr{flex:1;min-width:0;gap:3px;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,.82fr)}',
  '.cdk .c-ins.mini .cTg{position:relative;top:auto;right:auto;flex:0 0 34px;width:34px;height:32px;font-size:15px}.cdk .c-ins.mini canvas.dG{display:none}',
  '.cdk .c-ins.mini .dIv{display:flex;box-sizing:border-box;width:100%;height:32px;padding:0 3px;gap:3px;border:1px solid #3a2c18;border-radius:7px;background:#0d0a07;font-size:10.5px;letter-spacing:-.01em;line-height:1;cursor:pointer;touch-action:manipulation}',
- '.cdk .c-ins.mini .dIv small{display:inline;flex:0 0 auto;font:800 8px/1 Georgia,serif;letter-spacing:0;color:#a89070}.cdk .c-ins.mini .dIv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdk .c-ins.mini .dIv i{width:7px;height:7px}',
+ '.cdk .c-ins.mini .dIv small{display:inline;flex:0 0 auto;font:800 8px/1 var(--hd-font);letter-spacing:0;color:#a89070}.cdk .c-ins.mini .dIv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdk .c-ins.mini .dIv i{width:7px;height:7px}',
  '.cdk .c-ins.mini .dIv.s1{border-color:#a8781c}.cdk .c-ins.mini .dIv.s2{border-color:#ff3b2f;background:#2a0805}',
  /* MOZGÁS | FÚRÁS + ENERGIA + MŰVELETEK | ZUHANÓFÉK */
  '.cdk .hbRow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:5px!important;align-items:stretch!important;margin-top:6px;pointer-events:auto}',
  '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}',
- '.cdk .jSt{max-width:calc(var(--jw,90px) + 8px);min-height:14px;padding:1px 6px;border-radius:7px;background:#0d0a07;border:1px solid #3a2c18;font:700 10px/12px Georgia,serif;color:#e8d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
+ '.cdk .jSt{max-width:calc(var(--jw,90px) + 8px);min-height:14px;padding:1px 6px;border-radius:7px;background:#0d0a07;border:1px solid #3a2c18;font:700 10px/12px var(--hd-font);color:#e8d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
  '.cdk .hbSide{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:7px!important;height:auto!important;min-width:0;max-width:none!important}',
  /* v5.90: FÚRÁS és SZONDA egy sorban (hibrid sáv) */
  '.cdk .hbR1{display:flex;gap:5px;min-width:0}.cdk .hbR1>.c-drl{flex:1 1 auto;min-width:0}',
  '.cdk .hbR1 .dLl{display:none}.cdk .hbR1 .dLb{min-width:24px}',
  /* FÚRÁS: automata fordulat + terhelés + fej (a csúszka megszűnt) */
  '.cdk .c-drl{padding:6px 4px 3px;display:flex;align-items:center}.cdk .c-drl>.dDr{flex:1}.cdk .dDr{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}',
- '.cdk .dRp{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:3px;padding:2px 5px;border-radius:6px;background:#0d0a07;border:1px solid #2f4a24;font:700 9px/12px Georgia,serif;color:#9fd890}.cdk .dRp small{font-size:7.5px;letter-spacing:.05em;color:#a89070}.cdk .dRp b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8}.cdk .dRp.ov{border-color:#a33}.cdk .dRp.ov b{color:#ff8a6a}',
- '.cdk .dLd{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font:700 9.5px/12px Georgia,serif;color:#cdbfa8;white-space:nowrap}',
+ '.cdk .dRp{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:3px;padding:2px 5px;border-radius:6px;background:#0d0a07;border:1px solid #2f4a24;font:700 9px/12px var(--hd-font);color:#9fd890}.cdk .dRp small{font-size:7.5px;letter-spacing:.05em;color:#a89070}.cdk .dRp b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8}.cdk .dRp.ov{border-color:#a33}.cdk .dRp.ov b{color:#ff8a6a}',
+ '.cdk .dLd{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font:700 9.5px/12px var(--hd-font);color:#cdbfa8;white-space:nowrap}',
  '.cdk .dLl{letter-spacing:.04em;color:#a89070;font-size:8px}.cdk .dLb{flex:1;min-width:16px;height:6px;border-radius:3px;background:#2a2218;overflow:hidden;box-shadow:inset 0 1px 2px #000}.cdk .dLb i{display:block;height:100%;width:0;background:#4fb86a}.cdk .dLb i.s1{background:#e0a030}.cdk .dLb i.s2{background:#e5533a}',
  '.cdk #dLv{min-width:28px;text-align:right;color:#f0e2c4}.cdk .dDr .dBw{display:none}.cdk .dBw{padding-left:4px;border-left:1px solid #3a2c18}.cdk .dBw.s1{color:#f0c050}.cdk .dBw.s2{color:#ff6a55}',
  /* ENERGIA: 2-az-1-ben tartály + MOTOR és GENERÁTOR billenőkapcsoló + HYD – egyforma magasság */
  '.cdk .c-en{padding:6px 4px 4px}.cdk .enR{display:flex;align-items:stretch;gap:4px;height:var(--eh,54px)}',
- '.cdk .dTk{flex:0 0 42px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;cursor:pointer;touch-action:manipulation}.cdk .dTk canvas{display:block;width:100%;flex:1;min-height:0}.cdk .dTk b{font:800 9px/10px Georgia,serif;color:#f0e2c4;white-space:nowrap;font-variant-numeric:tabular-nums}',
+ '.cdk .dTk{flex:0 0 42px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;cursor:pointer;touch-action:manipulation}.cdk .dTk canvas{display:block;width:100%;flex:1;min-height:0}.cdk .dTk b{font:800 9px/10px var(--hd-font);color:#f0e2c4;white-space:nowrap;font-variant-numeric:tabular-nums}',
  /* v5.86: használt, koszos, térhatású ipari billenőkapcsoló – festett acéllemez szegecsekkel, karcokkal, olajfoltokkal; mélyített keretben bakelit billenő,
     amelynek a megnyomott fele perspektívával befelé dől, a kiálló fele fényesre kopott (ujjnyom); kopott I / O festés */
  '.cdk{--gr:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 .2 0 0 0 0 .14 0 0 0 0 .07 0 0 0 .6 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>")}',
@@ -365,7 +365,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  +'radial-gradient(circle at 5px calc(100% - 5px),#bfa77a 0 1px,#55421f 1.6px,#140e06 2.3px,transparent 2.8px),radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#c8b085 0 1px,#5a4624 1.6px,#140e06 2.3px,transparent 2.8px),'
  +'repeating-linear-gradient(118deg,rgba(255,240,210,.045) 0 1px,transparent 1px 9px),repeating-linear-gradient(32deg,rgba(0,0,0,.18) 0 1px,transparent 1px 13px),var(--gr),linear-gradient(170deg,#4a4030,#2c251a 45%,#1d1810)!important;'
  +'box-shadow:inset 0 0 0 1px rgba(170,140,90,.14),inset 0 1px 0 rgba(255,225,170,.16),inset 0 -2px 3px rgba(0,0,0,.6),inset 2px 0 2px rgba(255,220,160,.05),0 3px 0 #0a0705,0 4px 6px rgba(0,0,0,.6)!important}',
- '.cdk .enR .tb.sw .rkL{font:800 7.5px/10px Georgia,serif;letter-spacing:0;white-space:nowrap;color:#bfa070;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,220,160,.08)}',
+ '.cdk .enR .tb.sw .rkL{font:800 7.5px/10px var(--hd-font);letter-spacing:0;white-space:nowrap;color:#bfa070;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,220,160,.08)}',
  /* mélyített keret */
  '.cdk .enR .tb.sw .rkP{position:relative;display:flex;flex-direction:column;width:30px;flex:1;min-height:0;max-height:42px;padding:3px;box-sizing:border-box;border-radius:6px;background:var(--gr),linear-gradient(#0c0a08,#1a1612);box-shadow:inset 0 3px 5px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,235,190,.1),0 1px 0 rgba(255,225,170,.14),0 -1px 0 rgba(0,0,0,.6)}',
  /* a billenő teste: kopott bakelit, perspektívával dől (KI: az O fele befelé, BE: az I fele befelé) */
@@ -382,7 +382,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .enR .tb.sw .led{position:static;display:inline-block;vertical-align:0;flex:0 0 auto;width:7px;height:7px;margin:0 3px 0 0;border:1px solid #0a0806;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.25),transparent 45%),#3a1a14!important;box-shadow:inset 0 -1px 1px rgba(0,0,0,.6)!important}',
  '.cdk .enR .tb.sw.run .led{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 45%),#4fd06a!important;box-shadow:0 0 6px #4fd06a!important}.cdk .enR .tb.sw.start .led{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 45%),#f0b030!important;box-shadow:0 0 6px #f0b030!important}.cdk .enR .tb.sw.bad .led{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 45%),#ff3b2f!important;box-shadow:0 0 6px #ff3b2f!important}',
  '.cdk .enR .tb.sw:active .rkK{filter:brightness(.92)}@media (prefers-reduced-motion:reduce){.cdk .enR .tb.sw .rkK{transition:none}}',
- '.cdk .enR .tb.sw .rkV{display:flex;align-items:center;font:700 9px/10px Georgia,serif;color:#f0e2c4;white-space:nowrap;font-variant-numeric:tabular-nums}',
+ '.cdk .enR .tb.sw .rkV{display:flex;align-items:center;font:700 9px/10px var(--hd-font);color:#f0e2c4;white-space:nowrap;font-variant-numeric:tabular-nums}',
  '.cdk .hydSlot{flex:0 0 auto;display:flex;align-items:stretch}.cdk #hydM{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;min-width:34px;padding:2px 3px;margin:0;border-radius:9px;box-sizing:border-box}.cdk #hydM .hzB{width:20px}',
  /* MŰVELETEK: SZONDA (a FELSZÍN kar megszűnt – a HAZA gomb ugyanazt teszi) */
  '.cdk .hbFn.cOps{flex:0 0 auto;display:flex!important;align-items:center;gap:5px!important;height:auto!important;padding:6px 4px 3px;max-width:none}.cdk .cOps>div{flex:1;min-width:0}',
@@ -391,13 +391,13 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  /* ZUHANÓFÉK: függőleges ipari tolókar – lent KI, fent BE, közte arányos fékerő */
  '.cdk .c-brk{display:flex;flex-direction:column;align-items:stretch;padding:5px 3px 4px;width:50px;box-sizing:border-box}',
  '.bkV{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:100%;min-height:96px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;outline:none}',
- '.bkV .bkT{font:800 8px/9px Georgia,serif;letter-spacing:.04em;color:#c9a26a;text-align:center}',
+ '.bkV .bkT{font:800 8px/9px var(--hd-font);letter-spacing:.04em;color:#c9a26a;text-align:center}',
  '.bkV .bkR{position:relative;display:block;flex:1;min-height:48px;width:30px;border-radius:8px;background:repeating-linear-gradient(135deg,#e8a018 0 6px,#1a1208 6px 12px);box-shadow:inset 0 0 0 2px #0a0806,0 0 0 1px #6b4a12,inset 0 0 8px rgba(0,0,0,.6)}',
  '.bkV .bkN{position:absolute;left:50%;top:9px;bottom:9px;width:10px;margin-left:-5px;border-radius:5px;background:#060504;box-shadow:inset 0 1px 3px #000,0 0 0 1px rgba(255,220,150,.15)}',
  '.bkV .bkF{position:absolute;left:50%;bottom:9px;width:6px;margin-left:-3px;height:calc((100% - 18px) * var(--v,0));border-radius:3px;background:linear-gradient(#ff5a32,#ffb020);z-index:1}',
  '.bkV .bkH{position:absolute;left:-5px;right:-5px;height:20px;bottom:calc(9px + (100% - 18px) * var(--v,0) - 10px);z-index:2;border-radius:5px;background:linear-gradient(#f4f6f8,#9aa0a6 45%,#5a6066 55%,#c8ccd0);box-shadow:0 2px 4px rgba(0,0,0,.7),inset 0 1px 0 #fff;transition:bottom .08s linear}',
  '.bkV .bkH::before,.bkV .bkH::after{content:"";position:absolute;left:7px;right:7px;height:1.5px;background:rgba(0,0,0,.45)}.bkV .bkH::before{top:7px}.bkV .bkH::after{bottom:7px}',
- '.bkV .bkS{font:800 11px/12px Georgia,serif;color:#cfe8c8;font-variant-numeric:tabular-nums;min-height:12px}.bkV.bkp .bkS{color:#ffc060}.bkV.bkon .bkS{color:#ff7a5a}',
+ '.bkV .bkS{font:800 11px/12px var(--hd-font);color:#cfe8c8;font-variant-numeric:tabular-nums;min-height:12px}.bkV.bkp .bkS{color:#ffc060}.bkV.bkon .bkS{color:#ff7a5a}',
  '.bkV.on .bkR{box-shadow:inset 0 0 0 2px #0a0806,0 0 0 1px #ffb020,0 0 10px rgba(255,160,32,.6)}.bkV:focus-visible .bkR{outline:2px solid #ffe0a0;outline-offset:2px}',
  /* egységes gombméret: a játéktér kerek gombjai mind 40 px, sárgaréz peremmel */
  '#stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn,#stage #tlB,#stage .stmb{width:40px!important;height:40px!important;border:1.5px solid #8a6424!important;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)!important}',

@@ -1,5 +1,8 @@
 /* DrillUp Core Quest – angol szótár (magyar → angol). Generált + kézi bővítés. */
 window.I18N_DICT={
+"Kopásarány": "Wear rate",
+"kopásarány": "wear rate",
+"Tele": "Full",
 "HŐ": "HEAT",
 "Jó": "Good",
 "Ár": "Price",
