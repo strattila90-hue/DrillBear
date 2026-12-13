@@ -31,9 +31,10 @@ t('calc(): minden gépen és mélységben egyezik a régi képlettel; calc(o) ug
   const pm=(X.GEN?X.GEN.mult():1)*(X.STM?X.STM.mult():1),r=legacy(pm,T.D[u],T.F[T.D[u][3]],a.L[3],a.P,a.m,9.81,Math.PI*.36);
   for(const k in r){rel(a[k],r[k],k+' u='+u+' d='+dep);eq(b[k],a[k],k)}eq(b.d,a.d);eq(b.L,a.L);eq(b.Tm,a.Tm);rel(b.need,a.need,'need')}});
 t('a calc() eredményét megtartó hívó nem sérül (a step() saját objektumba számol)',()=>{const g=boot(),T=g.T,S=T.S;S.u.d=2;const c=T.calc();S.u.d=6;const c2=T.calc();ok(c!==c2&&c.d[1]!==c2.d[1])});
-const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
+/* v5.93: rögzített véletlenmag (a leletek/események Math.random-ot használnak) – a képfrissítés-összehasonlítás determinisztikus, nem villog a teszt */
+const drill=(fps,sec)=>{const g=boot(),T=g.T,S=T.S;vm.runInContext('(()=>{let s=4242;Math.random=()=>((s=(s*1103515245+12345)%2147483648)/2147483648)})()',g.sb);g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];S.u.f=6;S.set.sc=1;T.go('D');const n=Math.round(fps*sec);g.frames(n,1000/fps);return{d:S.depth,f:S.fuel,g}};
 t('fix időlépés: 30, 60 és 144 fps mellett ugyanannyi idő alatt ugyanannyit fúr (±1 lépés)',()=>{const a=drill(60,3),b=drill(30,3),c=drill(144,3),dd=a.d-50;
- ok(dd>0,'halad: '+dd);const step=dd/(3*60)*1.5;near(b.d,a.d,step,'30 fps');near(c.d,a.d,step,'144 fps')});
+ ok(dd>0,'halad: '+dd);/* ±1 fix lépés; a gép a 3 mp alatt gyorsul, így a záró lépés az átlagos lépés ~1,5-szerese – tűrés: 2 átlagos lépés */const step=dd/(3*60)*2;near(b.d,a.d,step,'30 fps');near(c.d,a.d,step,'144 fps')});
 t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó érvényes állapot áll vissza és a gép megáll',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const W=g.sb.WIN,o=W.step;W.step=()=>{S.depth=NaN;S.fuel=Infinity;return true};const e=g.frames(3);W.step=o;
  eq(S.depth,50);ok(Number.isFinite(S.fuel));eq(S.st,'idle');ok(e.some(x=>/physics/.test(x)),'látszik a hibakeresőben')});
