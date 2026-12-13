@@ -44,6 +44,7 @@ W.PHYSDATA=Object.freeze({
  SLIP_FAT_LIFE_FRAC:.05,    // A = 1 mellett a szár a fej élettartamának ennyi része alatt törik
  SLIP_WARN_A:.35,           // figyelmeztetés: elakadás
  SLIP_WARN_F:.75,           // figyelmeztetés: kritikus szárfáradás
+ SLIP_LIFE_FALLBACK_M:1e3,  // fej-élettartam, ha a bits.js nincs betöltve, m
  // időlépés (CLAUDE.md 2.3): valós idejű ciklus fix lépéssel, hosszú szünet/offline idő nagy lépésekben
  FIXED_DT_S:1/60,           // a valós idejű fizika lépésköze, s
  CATCHUP_S:.25,             // ennél hosszabb kimaradás (háttér, alvás, offline) felzárkóztató integrálás, s

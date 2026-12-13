@@ -73,7 +73,7 @@ const dr=(o,setup,n)=>{const g=boot(Object.assign({store:world()},o||{})),T=g.T,
 t('automata WOB: ugyanannyit fúr és kopik, mint a WOB-modul nélkül (a v5.91-es képlet)',()=>{const a=dr(),b=dr({skip:['js/wob.js']}),A=a.T.S,B=b.T.S;
  ok(A.depth>50.02,'halad: '+A.depth);rel(A.depth,B.depth,'mélység');rel(A.fuel,B.fuel,'üzemanyag');rel(A.hw,B.hw,'kopás');eq(a.sb.WOB.last.fWob,1);eq(a.sb.WOB.last.wearK,1)});
 t('kézi WOB az optimumon = automata; kevesebb terhelés lassabb, több gyorsabban koptat',()=>{const a=dr(),wo=a.sb.WOB.last.wOpt;
- const m=dr(null,g=>{g.sb.WOB.set(0);g.T.S.wb=wo}),lo=dr(null,g=>g.sb.WOB.set(Math.round(wo*50))),hi=dr(null,g=>g.sb.WOB.set(100));
+ const m=dr(null,g=>{g.sb.WOB.set(0);g.T.S.wb=wo}),lo=dr(null,g=>g.sb.WOB.set(Math.round(wo*50))),hi=dr({skip:['js/slip.js']},g=>g.sb.WOB.set(100));/* v5.93: stick-slip nélkül; vele a túlterhelés lassíthat (Z35) */
  near(m.T.S.depth,a.T.S.depth,1e-6,'optimum');ok(lo.T.S.depth-50<(a.T.S.depth-50)*.8,'kevesebb terhelés lassabb');
  ok(hi.T.S.depth>=a.T.S.depth,'több terhelés nem lassabb');ok(hi.T.S.hw>a.T.S.hw*3,'gyorsabb kopás: '+hi.T.S.hw+' vs '+a.T.S.hw);ok(hi.sb.WOB.last.wobN>0)});
 t('kézi túlterhelés: figyelmeztető üzenet (angolul is), hiba nélkül; AUTO-ra váltva megszűnik a többlet',()=>{const g=dr(null,g=>g.sb.WOB.set(100),240),S=g.T.S;
@@ -111,4 +111,23 @@ t('SLIP.eval szélsőérték: w = 1, r = 1,15, 20 rpm → A = 1 (korlátos); NaN
  X.SLIP.eval(o,1,1.15,20*2*Math.PI/60,1e6,600);sfin(o);eq(o.a,1);eq(o.vK,.5);eq(o.wearK,3);near(o.fatPerM,1/(.05*600),1e-12);
  X.SLIP.eval(o,NaN,NaN,NaN,NaN,NaN);sfin(o);eq(o.a,0);X.SLIP.eval(o,Infinity,Infinity,Infinity,Infinity,Infinity);sfin(o);ok(o.a<=1&&o.a>=0);X.SLIP.eval(o,5,1,W60,1e5,2000);ok(o.a<=1)});
 t('SLIP.eval allokációmentes és determinisztikus',()=>{const X=boot().sb,o={},r=X.SLIP.eval(o,.7,.9,W60,2e5,3000);ok(r===o);const a=o.a,f=o.fatPerM;X.SLIP.eval(o,.7,.9,W60,2e5,3000);eq([o.a,o.fatPerM],[a,f])});
+
+group('Z35) v5.93: stick-slip bekötve – AUTO-ban nincs, kézi túlterhelés kemény kőzetben lassít, koptat, fáraszt');
+t('AUTO WOB: A = 0, a fúrás ugyanaz, mint a stick-slip modul nélkül (és szárfáradás sincs)',()=>{const a=dr(),b=dr({skip:['js/slip.js']});
+ eq(a.sb.SSL.last.a,0);rel(a.T.S.depth,b.T.S.depth,'mélység');rel(a.T.S.hw,b.T.S.hw,'kopás');eq(a.sb.SSL.f(),0)});
+t('kézi túlterhelés kemény kőzetben (gyenge fej): elakadás lép fel, lassabb és jobban kopik, mint stick-slip nélkül, fárad a szár',()=>{
+ const set=g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},a=dr(null,set,240),b=dr({skip:['js/slip.js']},set,240),A=a.sb.SSL.last;
+ ok(A.a>0,'A='+A.a);ok(A.torqueNm>0&&A.peakNm>=A.torqueNm);ok(a.T.S.depth<=b.T.S.depth,'lassabb: '+a.T.S.depth+' vs '+b.T.S.depth);
+ if(A.a>.15){ok(a.sb.SSL.f()>0,'fáradás');ok(a.T.S.hw>=b.T.S.hw,'kopás')}});
+t('szárfáradás 1-nél eltörik: a fej tönkremegy, a fúrás leáll; javítás/fejcsere nullázza',()=>{const g=dr(null,g=>g.sb.WOB.set(100),5),S=g.T.S,X=g.sb;
+ X.SSL.last.fatPerM=1;S.ssf=.5;X.SSL.fatigue(.3);ok(X.SSL.f()>=.75&&X.SSL.f()<1);X.SSL.fatigue(1);eq(X.SSL.f(),1);eq(S.hw,100);eq(S.st,'idle');
+ X.SSL.reset();eq(X.SSL.f(),0)});
+t('mentés: a szárfáradás (ssf) megmarad, a hibás érték 0..1 közé kerül',()=>{const g=boot(),X=g.sb,S=g.T.S;S.ssf=.42;g.T.save();const h=boot({store:Object.assign({},g.store)});near(h.sb.SSL.f(),.42,1e-12);
+ for(const v of[NaN,-1,'x',null,Infinity]){h.T.S.ssf=v;const f=h.sb.SSL.f();ok(f>=0&&f<=1&&Number.isFinite(f),String(v)+'→'+f)}eq((h.T.S.ssf=7,h.sb.SSL.f()),1)});
+t('felzárkóztatás (offline/háttér) alatt a kézi terhelés automatára vált: nincs elakadás, nincs fáradás',()=>{const X=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},2).sb;
+ const r=require('vm').runInContext('(()=>{SIM_CU=1;try{return[WOB.w(),WOB.auto()]}finally{SIM_CU=0}})()',X);eq(r[0],-1);ok(X.WOB.w()>0,'utána újra kézi');ok(typeof X.WOB.away==='function');X.WOB.away(3600)});
+t('felület: WOB-sorban stick-slip jelző, Műhely-sorban szárfáradás; a riasztás AUTO gombot ad; betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,fs=require('fs');
+ ok(/id="dWbS"/.test(X.WOB.chip()));ok(/Szárfáradás|fatigue/.test(X.SSL.lineHTML()));const d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/add\('slip','fault'/.test(d)&&/add\('ssf','fault'/.test(d));
+ ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/slip.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/slip.js'"));
+ const en=fs.readFileSync(__dirname+'/../js/i18n_en2.js','utf8');for(const k of Object.values(X.SSL.TX))ok(en.includes(JSON.stringify(k)),'angol: '+k)});
 };

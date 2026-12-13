@@ -126,6 +126,9 @@ const CDK={vis:false,acc:0,A:[],open:false,
   // fúrófej és fordulat
   try{const w=num(S.hw,0);if(w>=60)add('bit','fault',w>=95?3:w>=80?2:1,'⛏',L('Fúrófej kopás','Drill bit wear'),Math.round(w)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}catch(e){}
   try{if(W.RPM&&RPM.ov&&RPM.ov()>0&&S.st!=='idle'&&S.mode==='drill')add('rpm','fault',2,'⚙',L('Túl nagy fordulat','RPM too high'),L('a fúrófej gyorsan kopik – csökkentsd a fordulatot','the bit wears fast – lower the RPM'))}catch(e){}
+  // v5.93: kőzetelakadás (stick-slip) és szárfáradás
+  try{if(W.SSL){const sa=SSL.last.a,f=SSL.f();if(sa>=PHYSDATA.SLIP_WARN_A&&S.st!=='idle'&&S.mode==='drill')add('slip','fault',2,'⟲',L('Stick-slip: a fúrószár akadozik','Stick-slip: drill string sticking'),L('csökkentsd a WOB-ot, vagy kapcsolj AUTO-ra','reduce WOB or switch to AUTO'),W.WOB?()=>{try{WOB.setAuto(true)}catch(e){}}:null,'AUTO');
+   if(f>=PHYSDATA.SLIP_WARN_F)add('ssf','fault',f>=.9?3:2,'🔩',L('Fúrószár-fáradás','Drill string fatigue'),Math.round(f*100)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}}catch(e){}
   // raktár
   try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo'),f=d?num(d.v(),0):0;if(f>=.999)add('cargo','other',1,'📦',L('A raktár megtelt','Cargo hold full'),L('kirakodás a Depóban','unload at the Depot'))}catch(e){}
   A.sort((a,b)=>b.lv-a.lv||CAT[a.cat][0]-CAT[b.cat][0]);return A},
@@ -154,7 +157,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
   const bw=document.getElementById('dBw');if(bw){const o=I.bit;CDK.set(bw,'bw',L('FEJ ','BIT ')+Math.round(cl(num(S.hw,0),0,100))+'%');CDK.set(bw,'bwc','dBw s'+o.s,'className')}
   const js=document.getElementById('jSt');if(js)CDK.set(js,'js',CDK.jText());CDK._I=I;
   // automata fordulat, billenőkapcsolók, tartály
-  const rp=document.getElementById('dRpm');if(rp){let r='–',ov=false;try{r=String(W.RPM?RPM.ens():S.rp);ov=!!(W.RPM&&RPM.ov()>0)}catch(e){}CDK.set(rp,'rp',r);CDK.set(document.getElementById('dRp'),'rpc','dRp'+(ov?' ov':''),'className')}
+  const rp=document.getElementById('dRpm');if(rp){let r='–',ov=false;try{r=String(W.RPM?Math.round(RPM.ens()*(1-(W.SSL&&S.mode==='drill'&&S.st!=='idle'?SSL.last.rpmDrop:0))):S.rp);/* v5.93: stick-slip fordulatesés */ov=!!(W.RPM&&RPM.ov()>0)}catch(e){}CDK.set(rp,'rp',r);CDK.set(document.getElementById('dRp'),'rpc','dRp'+(ov?' ov':''),'className')}
   if(document.getElementById('swM')){try{if(W.PW)PW.live()}catch(e){}const o=CDK.rkTxt();CDK.set(document.getElementById('swMV'),'m',o.m);CDK.set(document.getElementById('swGV'),'g',o.g)}
   if(on)tkDraw();
   if(on)CDK.tools();if(CDK.open)CDK.renderA()},
