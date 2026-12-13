@@ -26,6 +26,24 @@ W.PHYSDATA=Object.freeze({
  WOB_EXP:.8,                // optimum alatt f_WOB = (w/w_opt)^EXP
  WOB_OVER_GAIN:.3,          // optimum fölött f_WOB = 1 + GAIN·(w − w_opt)
  WOB_OVER_WEAR:4,           // optimum fölött a kopás ×(1 + WEAR·((w − w_opt)/(1 − w_opt))²)
+ // kőzetelakadás (stick-slip, core/physics/stickslip.js): túlterhelés (ov) × keménység (h) × alacsony fordulat (k_rpm) → A 0..1
+ SLIP_R0:.3,                // r = UCS/fej-határ: ez alatt a kőzet „puha” (h = 0)
+ SLIP_R1:1,                 // e fölött teljesen kemény (h = 1)
+ SLIP_BASE:.25,             // A = ov·(BASE + HARD·h)·k_rpm – puha kőzetben is van enyhe elakadás
+ SLIP_HARD:.75,
+ SLIP_OMEGA_REF:2*Math.PI,  // referencia-fordulat: 60 rpm = 2π rad/s
+ SLIP_KRPM_MIN:.7,          // k_rpm = clamp(√(ω_ref/ω), MIN, MAX): alacsony fordulaton erősebb
+ SLIP_KRPM_MAX:1.6,
+ SLIP_V_LOSS:.5,            // sebességszorzó 1 − V_LOSS·A (az elakadt szakaszokban nem halad)
+ SLIP_WEAR:2,               // kopásszorzó 1 + WEAR·A
+ SLIP_MU:.2,                // fúrófej–kőzet súrlódási tényező a nyomatékhoz: T = μ·WOB·D/3
+ BIT_DIAM_M:1.2,            // a fúrófej átmérője (r = 0,6 m, lásd FACE_AREA_M2), m
+ SLIP_TORQUE_SWING:1.5,     // csúcsnyomaték T·(1 + SWING·A) – kijelzés
+ SLIP_RPM_DROP:.4,          // fordulatesés A arányában (0,4 = 40% teljes elakadásnál) – kijelzés
+ SLIP_A_MIN:.15,            // ez alatt nincs szárfáradás
+ SLIP_FAT_LIFE_FRAC:.05,    // A = 1 mellett a szár a fej élettartamának ennyi része alatt törik
+ SLIP_WARN_A:.35,           // figyelmeztetés: elakadás
+ SLIP_WARN_F:.75,           // figyelmeztetés: kritikus szárfáradás
  // időlépés (CLAUDE.md 2.3): valós idejű ciklus fix lépéssel, hosszú szünet/offline idő nagy lépésekben
  FIXED_DT_S:1/60,           // a valós idejű fizika lépésköze, s
  CATCHUP_S:.25,             // ennél hosszabb kimaradás (háttér, alvás, offline) felzárkóztató integrálás, s

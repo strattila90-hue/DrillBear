@@ -40,7 +40,7 @@ t('NaN-védelem: ha egy fizikai lépés nem véges értéket hoz, az utolsó ér
 t('0-ás hajtásszorzó (leállt hajtás) mellett sincs NaN: az üzemanyag és a mélység véges, nincs hiba',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=300;S.depth=50;S.tr=[['D',50]];T.go('D');
  const E=g.sb.ENG,o=E.work;E.work=()=>({spd:0,fuel:1});const e=g.frames(20);E.work=o;ok(Number.isFinite(S.fuel)&&S.fuel>0,'véges: '+S.fuel);ok(Number.isFinite(S.depth)&&S.depth>=50);eq(S.st,'D');eq(e,[])});
 t('új fájlok: betöltődnek az index.html-ben a fő szkript előtt, és offline gyorsítótárban vannak',()=>{const fs=require('fs'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');
- for(const f of['data/units.js','data/physics.js','data/catalog.js','core/physics/guard.js','core/physics/drill.js','core/physics/rop.js']){const i=h.indexOf('<script src="'+f+'"></script>');ok(i>0&&i<h.indexOf('<script>\nconst $='),f);ok(sw.includes("'"+f+"'"),f+' sw')}});
+ for(const f of['data/units.js','data/physics.js','data/catalog.js','core/physics/guard.js','core/physics/drill.js','core/physics/rop.js','core/physics/stickslip.js']){const i=h.indexOf('<script src="'+f+'"></script>');ok(i>0&&i<h.indexOf('<script>\nconst $='),f);ok(sw.includes("'"+f+"'"),f+' sw')}});
 t('core/physics: nincs DOM-, canvas- vagy hangfüggőség (CLAUDE.md 2.1)',()=>{const fs=require('fs');for(const f of fs.readdirSync(__dirname+'/../core/physics')){const s=fs.readFileSync(__dirname+'/../core/physics/'+f,'utf8').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/document|canvas|getContext|AudioContext|\bS\./.test(s),f)}});
 
 group('Z31) v5.92: behatolási sebesség (ROP) fúrási terheléssel (WOB) – tiszta modul');
@@ -91,4 +91,24 @@ t('kézi WOB alsó határa 10%: 0-ra húzva sem ragad be a gép (halad, lassan)'
 t('ENG.work ugyanazt az objektumot adja vissza (nincs allokáció lépésenként), a fordulat-szorzó továbbra is hat a fogyasztásra',()=>{const g=boot(),E=g.sb.ENG,T=g.T,S=T.S;g.engineOn();const c=T.calc();
  const a=E.work(c,{trav:0,r:.5}),f1=a.fuel,b=E.work(c,{trav:1,vert:true,dd:1});ok(a===b,'ugyanaz az objektum');eq(b.fuel,1,'haladásnál nincs fordulat-szorzó');
  S.rp=120;const h=E.work(c,{trav:0,r:.5}).fuel;S.rp=60;ok(h>f1,'nagyobb fordulat → több üzemanyag')});
+
+group('Z34) v5.93: kőzetelakadás (stick-slip) és szárfáradás – tiszta modul');
+const SK=['a','h','kRpm','vK','wearK','torqueNm','peakNm','rpmDrop','fatPerM'],sfin=o=>{for(const k of SK)ok(Number.isFinite(o[k]),k+'='+o[k])};
+const W60=2*Math.PI;
+t('SLIP.eval normál eset: nincs túlterhelés (automata WOB) → A = 0, minden szorzó 1, nincs fáradás; a nyomaték μ·WOB·D/3',()=>{const X=boot().sb,o={};
+ for(const r of[0,.5,1,1.15])for(const om of[W60/3,W60,W60*2]){X.SLIP.eval(o,0,r,om,1e5,2000);eq([o.a,o.vK,o.wearK,o.rpmDrop,o.fatPerM],[0,1,1,0,0]);near(o.torqueNm,.2*1e5*1.2/3,1e-9);eq(o.peakNm,o.torqueNm)}});
+t('SLIP.eval képlet: A = ov·(0,25 + 0,75·h)·k_rpm; a szorzók és a fáradás pontosan',()=>{const X=boot().sb,o={};X.SLIP.eval(o,.5,.65,W60,1e5,2000);
+ const h=(.65-.3)/.7,a=.5*(.25+.75*h)*1;near(o.h,h,1e-12);near(o.kRpm,1,1e-12);near(o.a,a,1e-12);near(o.vK,1-.5*a,1e-12);near(o.wearK,1+2*a,1e-12);
+ near(o.peakNm,o.torqueNm*(1+1.5*a),1e-9);near(o.rpmDrop,.4*a,1e-12);near(o.fatPerM,a*a/(.05*2000),1e-15)});
+t('SLIP.eval sorrend: keményebb kőzet, nagyobb túlterhelés és alacsonyabb fordulat → erősebb elakadás',()=>{const X=boot().sb,A=(ov,r,om)=>X.SLIP.eval({},ov,r,om,1e5,2000).a;
+ ok(A(.6,1,W60)>A(.6,.4,W60),'kemény > puha');ok(A(.8,.8,W60)>A(.3,.8,W60),'több terhelés');ok(A(.5,.8,W60/3)>A(.5,.8,W60)&&A(.5,.8,W60)>A(.5,.8,W60*2),'alacsony fordulat');
+ ok(A(1,0,W60*2)<=.25,'puha kőzetben enyhe: '+A(1,0,W60*2))});
+t('SLIP.eval küszöb: A ≤ 0,15 mellett nincs szárfáradás',()=>{const X=boot().sb,o={};X.SLIP.eval(o,.3,.3,W60*2,1e5,2000);ok(o.a>0&&o.a<=.15,'A='+o.a);eq(o.fatPerM,0);X.SLIP.eval(o,.9,1,W60,1e5,2000);ok(o.fatPerM>0)});
+t('SLIP.eval 0-ás bemenetek: 0 fordulat, 0 WOB, 0 élettartam, 0 túlterhelés – minden véges',()=>{const X=boot().sb,o={};
+ X.SLIP.eval(o,.5,.8,0,1e5,2000);sfin(o);eq(o.kRpm,1.6);X.SLIP.eval(o,.5,.8,W60,0,2000);sfin(o);eq(o.torqueNm,0);eq(o.peakNm,0);
+ X.SLIP.eval(o,1,1,W60,1e5,0);sfin(o);ok(o.fatPerM>0,'0 élettartam: azonnal fárad, de véges');X.SLIP.eval(o,0,0,0,0,0);sfin(o);eq(o.a,0)});
+t('SLIP.eval szélsőérték: w = 1, r = 1,15, 20 rpm → A = 1 (korlátos); NaN/Infinity bemenet → A = 0, véges',()=>{const X=boot().sb,o={};
+ X.SLIP.eval(o,1,1.15,20*2*Math.PI/60,1e6,600);sfin(o);eq(o.a,1);eq(o.vK,.5);eq(o.wearK,3);near(o.fatPerM,1/(.05*600),1e-12);
+ X.SLIP.eval(o,NaN,NaN,NaN,NaN,NaN);sfin(o);eq(o.a,0);X.SLIP.eval(o,Infinity,Infinity,Infinity,Infinity,Infinity);sfin(o);ok(o.a<=1&&o.a>=0);X.SLIP.eval(o,5,1,W60,1e5,2000);ok(o.a<=1)});
+t('SLIP.eval allokációmentes és determinisztikus',()=>{const X=boot().sb,o={},r=X.SLIP.eval(o,.7,.9,W60,2e5,3000);ok(r===o);const a=o.a,f=o.fatPerM;X.SLIP.eval(o,.7,.9,W60,2e5,3000);eq([o.a,o.fatPerM],[a,f])});
 };
