@@ -93,7 +93,7 @@ const DRV={TX,EX,rnd:Math.random,
  on(k,g){try{const sb=S.sbx===1;
   if(k==='ign'){const dmg=g.lastIgn||5;if(!sb)S.hp=Math.max(5,Math.min(S.hp,S.hp-dmg));S.st='idle';S.mode='';msg(TX.ign+' (−'+Math.round(dmg)+'%)');if(W.scr)scr(.5,900,120,.8,1);if(W.alarm3)alarm3()}
   else if(k==='gas700'||k==='h95'||k==='o2Crit'){msg(TX[k]);if(W.alarm3)alarm3()}
-  else if(k==='water')msg(TX.wIn,1);
+  else if(k==='water'){}/* v5.93: a vízbetörés csendes – nincs szöveges üzenet (túl gyakran ismétlődött); a hatása és a kis HUD-jelző marad */
   else if(TX[k])msg(TX[k],k==='gas300'||k==='h75'||k==='leak'||k==='elWarn'?1:0)}catch(e){}
   const h=W.HK&&W.HK['drv.'+k];if(h)for(const f of h.slice()){try{f(g)}catch(x){}}},
  // ---- játékos-műveletek ----

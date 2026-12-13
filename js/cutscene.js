@@ -211,6 +211,6 @@ if(W.on){
    const nl=li>=0&&l!==li;li=l;if((nl||dt0>300)&&S.set&&S.set.slowmo===1&&CUT.can('slow')){/* v5.85: a lassított felvétel alapból KI (megállította a játékot) – csak S.set.slowmo=1 esetén */dt0=0;CUT.play('slow',{txt:LINES[ln++%LINES.length],dep:S.depth})}}catch(e){}})}
  // vízbetörés: NEM kisfilm, csak egy vízszintes értesítő sáv a játéktér tetején (a játék megy tovább)
  if(W.on)on('hud',V=>{try{BAN.draw(V)}catch(e){}});
- on('drv.water',()=>{try{BAN.show('💧 VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.','#4fb4ff')}catch(e){}});
+ /* v5.93: a vízbetörés-sáv kikapcsolva (zavaróan gyakran ismétlődött); a BAN-sáv más célra megmarad */
 }
 })(typeof window!=='undefined'?window:globalThis);

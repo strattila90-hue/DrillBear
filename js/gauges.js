@@ -119,7 +119,7 @@ const TR={k:0,els:null,et:0,
  step(dt,ts){TR.hook();let t=0;try{if(S.depth>2&&W.VOL&&VOL.sh>.05)t=Math.min(1,VOL.sh)}catch(e){}TR.k=Math.max(t,TR.k-dt/1.8);
   if(typeof document==='undefined'||!document.querySelectorAll)return;
   if(!TR.els||ts-TR.et>1000){TR.et=ts;TR.els=[...document.querySelectorAll('.dock.hudB .hbSide,.gauges.hudR')]}
-  if(TR.rm===undefined){TR.rm=false;try{const mq=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(mq){TR.rm=mq.matches;mq.addEventListener&&mq.addEventListener('change',e=>{TR.rm=e.matches})}}catch(e){}}const red=TR.rm;
+  if(TR.rm===undefined){TR.rm=false;try{const mq=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(mq){TR.rm=mq.matches;mq.addEventListener&&mq.addEventListener('change',e=>{TR.rm=e.matches})}}catch(e){}}const red=TR.rm||!!(W.CALM&&CALM.on());/* v5.93: Nyugodt kép – nincs műszerfal-remegés */
   const k=red?0:TR.k;for(const el of TR.els){if(k<.01){if(el._tr){el._tr=0;el.style.translate='';el.style.rotate=''}continue}
    el._tr=1;const ph=ts/1000*TAU,dx=(Math.sin(ph*13.1)+.5*Math.sin(ph*29.7))*.8*k,dy=(Math.sin(ph*17.3+1)+.5*Math.sin(ph*23.9))*.6*k;
    el.style.translate=dx.toFixed(2)+'px '+dy.toFixed(2)+'px';el.style.rotate=(Math.sin(ph*11.7)*.3*k).toFixed(3)+'deg'}}};

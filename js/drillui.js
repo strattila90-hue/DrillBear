@@ -120,7 +120,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
     if(l.k==='rock')add('rock','pres',l.lv===2?3:2,'⚠',L(T.rock||'Kőzetütés-kockázat','Rock burst risk'),l.txt);
     else if(l.k==='conv')add('conv','pres',l.lv===2?3:2,'◫',L(T.conv||'Falösszenyomódás','Wall convergence'),l.txt);
     else if(l.k==='gas')add('gas','other',l.lv===2?3:2,'☁',L('Gáz','Gas'),l.txt+' ppm',W.DRV&&DRV.vent?()=>{try{DRV.vent()}catch(e){}}:null,L('💨 Szellőztetés','💨 Ventilate'));
-    else if(l.k==='water')add('water','other',2,'💧',L(T.water||'Vízbetörés','Water inrush'),l.txt+' L/min')}
+    /* v5.93: vízbetörés nem riaszt (a kis HUD-jelző mutatja) */}
    const hy=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate);if(hy.lv||hy.leak)add('hyd','fault',hy.lv===2||hy.leak?2:1,'🛢',hy.leak?L('Hidraulika: szivárgás / túlhevülés','Hydraulics: leak / overheating'):L('Hidraulika meleg','Hydraulics hot'),hy.t+' °C');
    const o2=v.oxygenPct;if(typeof o2==='number'&&isFinite(o2)){if(o2<10)add('o2','crit',3,'🫁',L('Oxigén kritikus','Oxygen critical'),Math.round(o2)+'%');else if(o2<30)add('o2','other',2,'🫁',L('Kevés oxigén','Low oxygen'),Math.round(o2)+'%')}}}catch(e){}
   // fúrófej és fordulat

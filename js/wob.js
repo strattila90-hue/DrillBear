@@ -43,7 +43,7 @@ const WOB={
   WOB.put(document.getElementById('dWbM'),'m',a?'AUTO':L('KÉZI','MAN'));
   const i=document.getElementById('dWbI');if(i&&(force||a))WOB.put(i,'i',String(Math.round(wv*100)),'value');
   // stick-slip jelző: magasság = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m → kN·m) a súgóban
-  const sl=W.SSL?SSL.last:null,sa=sl?sl.a:0,sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','height');
+  const dg=typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle',sl=W.SSL?SSL.last:null,sa=sl&&dg?sl.a:0,/* audit: álló gépnél a legutóbbi érték nem világít */sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','height');
   const sk=sa>=PHYSDATA.SLIP_WARN_A?' sl2':sa>0?' sl1':'';
   if(sl){const se=document.getElementById('dWbS');if(se)WOB.put(se,'t',L('Stick-slip','Stick-slip')+' '+Math.round(sa*100)+'% · '+L('nyomaték','torque')+' '+nf(sl.torqueNm/1e3,1)+'–'+nf(sl.peakNm/1e3,1)+' kN·m'+(W.SSL?' · '+L('szárfáradás','string fatigue')+' '+Math.round(SSL.f()*100)+'%':''),'title')}
   WOB.put(document.getElementById('dWb'),'c','dWb'+(a?' au':'')+(ov>OVER_WARN?' ov':ov<-OVER_WARN?' lo':'')+sk,'className')},
