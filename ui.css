@@ -946,3 +946,11 @@ html.dpon #toast{top:calc(env(safe-area-inset-top,0px) + 228px)!important;white-
 .mset.v2 .mtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
 /* v5.94 audit: a letiltott gomb ne tűnjön aktívnak (az arany szín szürkébe vált) */
 button.b:disabled,.mb:disabled,.tb:disabled{filter:grayscale(.9) brightness(.85);cursor:not-allowed}
+/* v5.95: Lánctalp fül – a két összecsukható sor (későbbi anyagok, kinézet) laptopon egymás mellett; nagyobb előnézet */
+#v .tkMore>.card,#v .tkMore>details{margin:0 0 8px}
+@media (min-width:900px){#v .tkMore{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}#v .tkMore>*{margin:0!important}#v .tkMore>.tkForge{grid-column:1/-1}#v .tkHero{grid-template-columns:260px 1fr}#v .tkHero .tkPrev .tkSvg{width:250px}#v .tkIc .tkSvg{width:84px}}
+/* v5.95: letiltott gomb felirata ne mosódjon el (a fekete árnyék a szürkített hátteren maszatos volt) */
+button.b:disabled,.mb:disabled,.tb:disabled{text-shadow:none}
+/* v5.95: az első fejléc ne tolja le a lapot (Raktár laptopon görgetett 20 px-t) */
+#v>h3:first-child{margin-top:0}
+html.dsk #v:not(.dr){padding-bottom:12px}

@@ -34,7 +34,9 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
  s+=R(-5.6,-1.5,.9,3,1)+`<path d="${L(-5.15,-1.5,-5.15,1.5)}${L(-4.9,-1.5,-4.9,1.5)}"/>`;for(const yy of[-1.15,-.45,.45,1.15])s+=R(-6.3,yy-.13,.8,.26,1);
  // lánctalp: ovális, láncszemek, hajtókerék (fogak), útgörgők, feszítőkerék
  for(const[ua,ub]of[[-10.85,-7.1],[-5.75,-1.75]]){s+=R(ua,1.1,ub-ua,.9,10.8)+`<path class="dash" d="${L(ua+.45,1.1,ub-.45,1.1)}${L(ua+.45,2,ub-.45,2)}" stroke-dasharray="2 2.4"/>`;
-  for(let i=0;i<2;i++)s+=C(ua+1.5+i*(ub-ua-3),1.72,6.2);s+=C(ub-.45,1.55,7.7)}
+  // v5.95: kapaszkodó-bordák a lánc külső élén, 4 futógörgő, tartógörgő, feszítőkerék-agy
+  let gp='';for(let q=ua+.5;q<ub-.5;q+=.22)gp+=L(q,1.1,q,.98)+L(q,2,q,2.12);s+=`<path d="${gp}"/>`;
+  for(let i=0;i<4;i++)s+=C(ua+1.05+i*(ub-ua-2.1)/3,1.74,5);s+=C((ua+ub)/2,1.28,2.4)+C(ub-.45,1.55,7.7)+C(ub-.45,1.55,2.6)}
  s+=C(-10.4,1.55,7.6)+C(-10.4,1.55,3);let tp='';for(let k=0;k<9;k++){const a=k*Math.PI*2/9;tp+=`M${(X(-10.4)+7.6*Math.cos(a)).toFixed(1)} ${(Y(1.55)+7.6*Math.sin(a)).toFixed(1)}l${(3.4*Math.cos(a)).toFixed(1)} ${(3.4*Math.sin(a)).toFixed(1)}`}s+=`<path d="${tp}"/></g>`;
  // hátsó szerszámkészlet: vonóhorog, csörlő, kalapács-kar, szár-állvány, tartalék tárcsák, gázpalackok, láda
  s+=`<g class="ln">${R(-12.62,-.95,.4,1.95,2)}<path d="M${X(-12.78)} ${Y(-.1)}a4 4 0 0 0 0 ${(.3*24).toFixed(1)}"/>${R(-13.18,-.84,.62,.44,2)}<path d="${L(-13.05,-.84,-13.05,-.4)}${L(-12.9,-.84,-12.9,-.4)}${L(-12.75,-.84,-12.75,-.4)}"/>`+

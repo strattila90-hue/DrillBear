@@ -38,6 +38,8 @@ function bogie(x,c,span,r,a){ // kéttengelyes forgóváz (talppont y=0)
 // ---------- mozdonyok (az eleje x=0, jobbra néz, a sín felső éle y=0) ----------
 // a vonat léptéke a gép léptékéhez (rajzegység/m × ennyi); a mozdony rajzmagassága egységben; a siló átmérője gép-méterben
 const TRAIN_K=.11,TRAIN_H=50,SILO_K=5;
+// v5.95: a csarnok portáldarujának részletei a gép léptékéhez igazodnak (kM px/m ÷ HALL_CK_PXM, legfeljebb HALL_CK_MAX-szoros)
+const HALL_CK_PXM=10,HALL_CK_MAX=2.6;
 const LOCO=[{n:'gőz',len:66},{n:'dízel',len:62},{n:'dízel',len:62},{n:'villany',len:54},{n:'villany',len:54},{n:'modern',len:64},{n:'modern',len:64}];
 function beam(x,y0,y1){x.save();x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,0,76,0);g.addColorStop(0,'rgba(255,240,170,.5)');g.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(1,y0);x.lineTo(76,y0-10);x.lineTo(76,3);x.lineTo(1,y1);x.closePath();x.fill();x.restore()}
 function panto(x,px,ry,single){ // áramszedő a tetőn (y=ry), felső éle −47.5
@@ -348,7 +350,7 @@ const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:nul
   if(DG.G1&&DG.G1.flood){for(const[fx,fy,red]of DG.G1.flood){if(red){if(Math.sin(t*2.1+fx)>.3){x.fillStyle='#ff4a3a';x.fillRect(fx-.9,fy-.9,1.8,1.8);if(dk>.3){x.globalCompositeOperation='lighter';glow(x,fx,fy,4,dk*.7,RED);x.globalCompositeOperation='source-over'}}}
    else if(dk>.35){x.globalCompositeOperation='lighter';glow(x,fx,fy,9,(dk-.35)*1.2,WARM);const g=x.createLinearGradient(fx,fy,fx,gy);g.addColorStop(0,'rgba(255,220,150,'+((dk-.35)*.22).toFixed(3)+')');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.beginPath();x.moveTo(fx-2,fy);x.lineTo(fx+2,fy);x.lineTo(fx+h*.18,gy);x.lineTo(fx-h*.18,gy);x.closePath();x.fill();x.globalCompositeOperation='source-over'}}}
   // ---- 2. réteg: csarnok, tartóbakok, silók, felsővezeték, kikötő (szint + napszak szerint) ----
-  const st2=g=>{hallLayer(g,G);beltLayer(g,G);siloLayer(g,G);wireLayer(g,G);if(W.DX&&DX.portBg)try{DX.portBg(g,{w,h,ry,dk,ls,lv,lb,N})}catch(e){DX.err='portBg: '+e.message}};
+  const st2=g=>{hallLayer(g,G);beltLayer(g,G);siloLayer(g,G);wireLayer(g,G);if(W.DX&&DX.portBg)try{DX.portBg(g,{w,h,ry,tu,dk,ls,lv,lb,N})}catch(e){DX.err='portBg: '+e.message}};
   if(DG.k2!==k2||!DG.L2){if(!DG.L2||DG.L2.width!==(w*d|0)||DG.L2.height!==(h*d|0))DG.L2=mkc(w*d,h*d);if(DG.L2){const g=DG.L2.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);st2(g)}DG.G2={hl:G.hl,hwin:G.hwin,sg:G.sg,gl:G.gl,bl:G.bl,sign:G.sign};DG.k2=k2}
   if(DG.L2)x.drawImage(DG.L2,0,0,w,h);else{st2(x);DG.G2={hl:G.hl,hwin:G.hwin,sg:G.sg,gl:G.gl,bl:G.bl,sign:G.sign}}
   const G2=DG.G2||{};
@@ -360,24 +362,24 @@ const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:nul
   if(cph<.18){tpn=0;lowN=ease(seg(cph,0,.18));tgt=pickY;fillB=0}else if(cph<.26){tpn=0;lowN=1;tgt=pickY;fillB=ease(seg(cph,.18,.26))}else if(cph<.44){tpn=0;lowN=1-ease(seg(cph,.26,.44));tgt=pickY;fillB=1}
   else if(cph<.68){tpn=ease(seg(cph,.44,.68));lowN=0;tgt=pickY;fillB=1}else if(cph<.76){tpn=1;lowN=ease(seg(cph,.68,.76));tgt=gy-34*u;fillB=1}else if(cph<.82){tpn=1;lowN=1;tgt=gy-34*u;fillB=1-ease(seg(cph,.76,.82))}
   else if(cph<.9){tpn=1;lowN=1-ease(seg(cph,.82,.9));tgt=gy-34*u;fillB=0}else{tpn=1-ease(seg(cph,.9,1));lowN=0;tgt=pickY;fillB=0}
-  const idleTp=.5+.12*Math.sin(t*.35),spd=DG.sp,tpF=idleTp+(tpn-idleTp)*spd,lowF=lowN*spd,txA=pickX,txB=xi+8,tx=txA+(txB-txA)*tpF,hy=cr+7+lowF*(tgt-cr-7-6),sway=Math.sin(t*1.7+tpF*3)*(.6+(1-lowF)*1.4)*(.3+.7*spd);
+  const idleTp=.5+.12*Math.sin(t*.35),spd=DG.sp,tpF=idleTp+(tpn-idleTp)*spd,lowF=lowN*spd,txA=pickX,txB=xi+8,tx=txA+(txB-txA)*tpF,ck=Math.max(1,Math.min(HALL_CK_MAX,kM/HALL_CK_PXM)),hy=cr+7*ck+lowF*(tgt-cr-13*ck),sway=Math.sin(t*1.7+tpF*3)*(.6+(1-lowF)*1.4)*(.3+.7*spd);
   const Y0=rgb(mx([232,168,52],[110,80,30],N*.7)),Y1=rgb(mx([255,214,120],[140,108,50],N*.7)),Y2=rgb(mx([168,112,26],[70,50,18],N*.7)),gL=bx+1,gR=xi+12;
-  for(const lx of[gL,gR]){x.fillStyle=Y2;x.fillRect(lx,cr+2,4,gy-cr-2);x.fillStyle=Y0;x.fillRect(lx,cr+2,2.6,gy-cr-2);x.fillStyle=Y1;x.fillRect(lx,cr+2,.8,gy-cr-2);
-   x.fillStyle='#16181c';x.fillRect(lx-1.6,gy-4,7.2,4);for(let k=0;k<3;k++){x.fillStyle=k%2?'#16181c':'#e6b92e';x.fillRect(lx,gy-12+k*2.6,4,2.6)}}
-  x.strokeStyle=Y2;x.lineWidth=1.2;x.beginPath();x.moveTo(gL+4,cr+14);x.lineTo(gL+14,cr+4);x.moveTo(gR,cr+14);x.lineTo(gR-10,cr+4);x.stroke();
-  x.fillStyle=Y0;x.fillRect(bx-2,cr-3.4,xi+22-bx,3.2);x.fillStyle=Y1;x.fillRect(bx-2,cr-3.4,xi+22-bx,.8);x.fillStyle=Y2;x.fillRect(bx-2,cr+5,xi+22-bx,1.8);
-  x.strokeStyle=Y0;x.lineWidth=.9;x.beginPath();for(let q=bx;q<xi+18;q+=6){x.moveTo(q,cr);x.lineTo(q+3,cr+5);x.lineTo(q+6,cr)}x.stroke();
-  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(bx-2,cr-.2,xi+22-bx,.8);
-  if(job||dk>.3){const on=Math.sin(t*(job?6:2.4))>0;x.fillStyle=on?'#ff8a2a':'#5a2a14';x.fillRect(xi+18,cr-6,2.4,2.6)}
+  for(let j=0;j<2;j++){const lx=j?gR-4*ck+4:gL;x.fillStyle=Y2;x.fillRect(lx,cr+2,4*ck,gy-cr-2);x.fillStyle=Y0;x.fillRect(lx,cr+2,2.6*ck,gy-cr-2);x.fillStyle=Y1;x.fillRect(lx,cr+2,.8*ck,gy-cr-2);
+   x.fillStyle='#16181c';x.fillRect(lx-1.6*ck,gy-4*ck,7.2*ck,4*ck);for(let k=0;k<3;k++){x.fillStyle=k%2?'#16181c':'#e6b92e';x.fillRect(lx,gy-(12-k*2.6)*ck,4*ck,2.6*ck)}}
+  x.strokeStyle=Y2;x.lineWidth=1.2*ck;x.beginPath();x.moveTo(gL+4*ck,cr+14*ck);x.lineTo(gL+14*ck,cr+4*ck);x.moveTo(gR+4-4*ck,cr+14*ck);x.lineTo(gR+4-14*ck,cr+4*ck);x.stroke();
+  x.fillStyle=Y0;x.fillRect(bx-2,cr-3.4*ck,xi+22-bx,3.4*ck);x.fillStyle=Y1;x.fillRect(bx-2,cr-3.4*ck,xi+22-bx,.8*ck);x.fillStyle=Y2;x.fillRect(bx-2,cr+5*ck,xi+22-bx,1.8*ck);
+  x.strokeStyle=Y0;x.lineWidth=.9*ck;x.beginPath();for(let q=bx;q<xi+18;q+=6*ck){x.moveTo(q,cr);x.lineTo(q+3*ck,cr+5*ck);x.lineTo(q+6*ck,cr)}x.stroke();
+  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(bx-2,cr-.2,xi+22-bx,.8*ck);
+  if(job||dk>.3){const on=Math.sin(t*(job?6:2.4))>0;x.fillStyle=on?'#ff8a2a':'#5a2a14';x.fillRect(xi+18,cr-(3.4+2.6)*ck,2.4*ck,2.6*ck)}
   // futómacska + kötél + markoló
-  x.fillStyle='#2a2d33';rrect(x,tx-7,cr-5,14,6,1.2);x.fill();x.fillStyle='#454a52';x.fillRect(tx-7,cr-5,14,1);x.fillStyle='#c79a48';x.beginPath();x.arc(tx,cr-2,1.8,0,TAU);x.fill();
-  x.fillStyle='#9aa0a8';x.beginPath();x.arc(tx-4.5,cr+1.6,1.5,0,TAU);x.arc(tx+4.5,cr+1.6,1.5,0,TAU);x.fill();
-  x.strokeStyle='#cfd3d8';x.lineWidth=.7;x.beginPath();x.moveTo(tx-1,cr+2);x.lineTo(tx-1+sway,hy);x.moveTo(tx+1,cr+2);x.lineTo(tx+1+sway,hy);x.stroke();x.fillStyle='#e6b92e';x.fillRect(tx+sway-3.4,hy-.4,6.8,3.2);x.fillStyle='#16181c';x.fillRect(tx+sway-3.4,hy+1.2,6.8,.6);
-  x.save();x.globalAlpha=Math.max(.35,spd);x.translate(tx+sway,hy+3);
+  x.save();x.translate(tx,cr);x.scale(ck,ck);x.fillStyle='#2a2d33';rrect(x,-7,-5-3.4,14,6,1.2);x.fill();x.fillStyle='#454a52';x.fillRect(-7,-5-3.4,14,1);x.fillStyle='#c79a48';x.beginPath();x.arc(0,-2-3.4,1.8,0,TAU);x.fill();
+  x.fillStyle='#9aa0a8';x.beginPath();x.arc(-4.5,-1.8,1.5,0,TAU);x.arc(4.5,-1.8,1.5,0,TAU);x.fill();x.restore();
+  x.strokeStyle='#cfd3d8';x.lineWidth=.7*Math.sqrt(ck);x.beginPath();x.moveTo(tx-ck,cr+2*ck);x.lineTo(tx-ck+sway,hy);x.moveTo(tx+ck,cr+2*ck);x.lineTo(tx+ck+sway,hy);x.stroke();x.fillStyle='#e6b92e';x.fillRect(tx+sway-3.4*ck,hy-.4*ck,6.8*ck,3.2*ck);x.fillStyle='#16181c';x.fillRect(tx+sway-3.4*ck,hy+1.2*ck,6.8*ck,.6*ck);
+  x.save();x.globalAlpha=Math.max(.35,spd);x.translate(tx+sway,hy+3*ck);x.scale(ck,ck);
   x.fillStyle=grad(x,0,12,'#6a6e76','#2e3137');x.beginPath();x.moveTo(-9,0);x.lineTo(9,0);x.lineTo(6,12);x.lineTo(-6,12);x.fill();x.strokeStyle='#1d1f24';x.lineWidth=.9;x.stroke();
   x.fillStyle='rgba(255,255,255,.2)';x.fillRect(-8.4,.4,16.8,.8);x.fillStyle='#1d1f24';for(let i=-4;i<=4;i+=2.6)x.fillRect(i-.5,11.6,1,1.6);
   x.fillStyle='#6e5232';x.beginPath();x.moveTo(-8,1);x.quadraticCurveTo(0,1-9*fillB,8,1);x.lineTo(7,3);x.fill();if(fillB>.2){x.fillStyle='#f2d27a';x.fillRect(-2,1-5*fillB,.9,.9);x.fillStyle='#a3896a';x.fillRect(2.5,1-3.5*fillB,1.1,1)}
-  if(fillB>0&&fillB<1&&cph>.76){x.fillStyle='#6e5232';for(let i=0;i<5;i++){const f=(t*3+i*.2)%1;x.beginPath();x.arc((i-2)*2.2,12+f*(Math.max(0,gy-34*u-hy)+8),1.5,0,TAU);x.fill()}}x.restore();
+  if(fillB>0&&fillB<1&&cph>.76){x.fillStyle='#6e5232';for(let i=0;i<5;i++){const f=(t*3+i*.2)%1;x.beginPath();x.arc((i-2)*2.2,12+f*(Math.max(0,gy-34*u-hy)/ck+8),1.5,0,TAU);x.fill()}}x.restore();
   // ---- szállítószalag (szinttől függően) ----
   const bw2=[9,10,12,12,14,14,16][lb],dbl=lb>=4,bspd=26+lb*6;
   const belt=(off)=>{x.save();x.translate(x0,y0+off);x.rotate(ang2);

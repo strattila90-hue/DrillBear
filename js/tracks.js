@@ -52,10 +52,11 @@ const TRK={MAT,SKIN,FORGE,
   try{msg('🎁 '+tr('A Hamuúr ajándéka')+': '+tr('Tűzhegy lángjában kovácsolt lánctalp')+' – '+tr('felszerelve. A Műhely → Lánctalp fülön tovább kovácsolható.'))}catch(e){}try{save()}catch(e){}return true},
  // ---- műhely-fül ----
  html(){const o=TRK.st(),b=TRK.isBase(),k=TRK.disc(),m=TRK.mat(),sk=TRK.skin(),pc=v=>Math.round((v-1)*100);
+  let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya → nincs görgetés) */
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
-  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b><span class="mu">${tr('Kinézet')}: ${tr(sk.n)} · ${tr('két lánctalp-egység (hátsó és első forgóváz)')}</span></div>
+  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b><span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot ✔'):''}</span></div>
   <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
-  if(W.WEAR)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
+  if(W.WEAR&&!wNew)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
   let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
@@ -65,6 +66,7 @@ const TRK={MAT,SKIN,FORGE,
    <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopásarány')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
    if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))rows+=row;else{later+=row;nl++}});
   h+=`<div class="tkList">${rows}</div>`;
+  h+='<div class="tkMore">';
   if(later)h+=BP.acc('tlater',`🔒 <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
   if(o.ash){const nx=FORGE[o.lv],p=nx?Math.round(nx*k):0;
    h+=`<div class="card tkForge"><b>🔥 ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
@@ -72,16 +74,34 @@ const TRK={MAT,SKIN,FORGE,
   const skH=`<div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
    return`<button class="tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'✔':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
   h+=W.BP&&BP.acc?BP.acc('skin',`🎨 <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
+  h+='</div>';
   if(!b)h+=`<div class="mu bad">${tr('Anyagcsere és kovácsolás csak a bázison.')}</div>`;
   return h},
- // kis előnézet (SVG): lánctagok, kerekek, anyag-szín, kinézet-szín, kovácsolt izzás
- svg(i,sk,lv,small){const m=MAT[i]||MAT[0],s=SKIN[sk]||SKIN[0],lk=m.col||'#55524c',hub=s.hub,ash=!!m.ash,W0=small?96:220,H0=small?40:84;
+ // kis előnézet (SVG, v5.95): valósághű futómű oldalnézetben – hajtó lánckerék (fogakkal, hátul, megemelve), feszítőkerék (elöl),
+ // görgők alul, tartógörgő felül, oldalkeret, lánctagok kapaszkodó-bordákkal; anyag-szín, kinézet-szín, kovácsolt izzás
+ svg(i,sk,lv,small){const m=MAT[i]||MAT[0],s=SKIN[sk]||SKIN[0],lk=m.col||'#55524c',hub=s.hub,ash=!!m.ash,W0=small?96:220,H0=small?40:84,gl=.5+lv*.08;
   let o=`<svg viewBox="0 0 220 84" width="${W0}" height="${H0}" class="tkSvg">`;
-  const unit=(x0,x1)=>{let u=`<rect x="${x0}" y="22" width="${x1-x0}" height="40" rx="20" fill="#1d1b18" stroke="${lk}" stroke-width="7"/>`;
-   for(let x=x0+8;x<x1-6;x+=9)u+=`<rect x="${x}" y="16" width="6" height="5" rx="1" fill="${lk}"/><rect x="${x}" y="63" width="6" height="5" rx="1" fill="${lk}"/>`;
-   const n=3;for(let k=0;k<n;k++){const cx=x0+20+(x1-x0-40)*k/(n-1);u+=`<circle cx="${cx}" cy="48" r="11" fill="#2c2a26" stroke="#0e0d0b" stroke-width="2"/><circle cx="${cx}" cy="48" r="5" fill="${hub}"/>`}
-   if(ash)for(let x=x0+12;x<x1-8;x+=9)u+=`<rect x="${x}" y="18" width="3" height="2" fill="#ff8a30" opacity="${.5+lv*.08}"/><rect x="${x+2}" y="64" width="3" height="2" fill="#ff8a30" opacity="${.5+lv*.08}"/>`;
-   if(s.c)u+=`<rect x="${x0+16}" y="29" width="${x1-x0-32}" height="5" rx="2" fill="${s.c}"/>`;return u};
+  const unit=(x0,x1)=>{const ix=x0+15,iy=47,ir=12.5,sx=x1-15,sy=43,sr=14.5,b0=iy+ir,b1=sy+sr,t0=iy-ir,t1=sy-sr,
+    belt=`M${ix} ${t0}L${sx} ${t1}A${sr} ${sr} 0 0 1 ${sx} ${b1}L${ix} ${b0}A${ir} ${ir} 0 0 1 ${ix} ${t0}Z`;
+   let u=`<ellipse cx="${(x0+x1)/2}" cy="${b0+6}" rx="${(x1-x0)/2}" ry="3" fill="#000" opacity=".25"/>`;
+   // oldalkeret a kerekek mögött
+   u+=`<path d="M${ix} ${iy-6}L${sx-4} ${sy-7}L${sx-6} ${sy+9}L${ix+8} ${b0-5}Z" fill="#3b3833" stroke="#1a1815" stroke-width="1.2"/>`;
+   if(s.c)u+=`<path d="M${ix+6} ${iy-3.5}L${sx-8} ${sy-4.5}L${sx-8} ${sy-1}L${ix+6} ${iy}Z" fill="${s.c}"/>`;
+   // lánctalp: kapaszkodó-bordák, lánctag-test, illesztések, fényél
+   u+=`<path d="${belt}" fill="none" stroke="${lk}" stroke-width="12" stroke-dasharray="2.6 3.4"/><path d="${belt}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="12" stroke-dasharray="2.6 3.4"/>`;
+   u+=`<path d="${belt}" fill="none" stroke="#121110" stroke-width="8.6"/><path d="${belt}" fill="none" stroke="${lk}" stroke-width="7"/>`;
+   u+=`<path d="${belt}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="7" stroke-dasharray=".9 5.1"/><path d="${belt}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.4" stroke-dasharray="4 2"/>`;
+   if(ash)u+=`<path d="${belt}" fill="none" stroke="#ff8a30" stroke-opacity="${gl.toFixed(2)}" stroke-width="2" stroke-dasharray="1.5 4.5"/>`;
+   // görgők (alul) és tartógörgő (felül)
+   const n=4,ry=b0-3.5-6,wa=ix+ir+3.5,wb=sx-sr-3;for(let k=0;k<n;k++){const cx=(wa+(wb-wa)*k/(n-1)).toFixed(1);u+=`<circle cx="${cx}" cy="${ry}" r="6" fill="#2c2a26" stroke="#0e0d0b" stroke-width="1.4"/><circle cx="${cx}" cy="${ry}" r="2.4" fill="${hub}"/>`}
+   const cx=(ix+sx)/2,cy=(t0+t1)/2+3.5+3.2;u+=`<circle cx="${cx}" cy="${cy}" r="3.2" fill="#2c2a26" stroke="#0e0d0b" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="1.2" fill="${hub}"/>`;
+   // feszítőkerék
+   u+=`<circle cx="${ix}" cy="${iy}" r="${ir-3.6}" fill="#2c2a26" stroke="#0e0d0b" stroke-width="1.4"/><circle cx="${ix}" cy="${iy}" r="${ir-7}" fill="none" stroke="#4a4740" stroke-width="1.6"/><circle cx="${ix}" cy="${iy}" r="3" fill="${hub}"/>`;
+   // hajtó lánckerék: fogkoszorú + agy + csavarok
+   u+=`<circle cx="${sx}" cy="${sy}" r="${sr-3.4}" fill="#2a2824" stroke="#4e4a43" stroke-width="3.2" stroke-dasharray="2.2 1.9"/><circle cx="${sx}" cy="${sy}" r="${sr-6.5}" fill="#34312c" stroke="#0e0d0b" stroke-width="1"/>`;
+   u+=`<circle cx="${sx}" cy="${sy}" r="4" fill="${hub}"/>`;for(let k=0;k<6;k++){const a=k*1.0472;u+=`<circle cx="${(sx+Math.cos(a)*5.6).toFixed(1)}" cy="${(sy+Math.sin(a)*5.6).toFixed(1)}" r=".8" fill="#0e0d0b"/>`}
+   if(s.shine)u+=`<circle cx="${sx-1.4}" cy="${sy-1.4}" r="1.3" fill="#fff" opacity=".8"/>`;
+   return u};
   o+=unit(6,106)+unit(114,214);
   if(ash)o+=`<rect x="4" y="12" width="212" height="60" rx="26" fill="none" stroke="#ff6a20" stroke-width="2" opacity="${.25+lv*.1}"/>`;
   return o+'</svg>'},

@@ -86,57 +86,7 @@ DX.diesel=function(x,t,ph,mv,dk,rev,ty){
   return true
  }catch(e){DX.err='diesel: '+e.message;return false}};
 
-// ---------- teherkikötő a sín mentén: konténerek, kis kapudaruk, targonca ----------
-const CCOL=[[184,67,47],[47,106,168],[214,162,31],[63,138,84],[138,90,154],[207,106,42],[77,142,160],[154,160,168]];
-const shade=(c,k,dk)=>{const n=dk*.5,f=v=>Math.round(Math.max(0,Math.min(255,(v*k)*(1-n)+[14,18,32][0]*n)));return'rgb('+f(c[0])+','+f(c[1])+','+f(c[2])+')'};
-function container(x,cx,y,c,dk){ // 12×6 konténer: árnyalt oldal, bordák, ajtórudak, sarokvasak
- const C=CCOL[c%CCOL.length];dk=dk||0;
- const g=x.createLinearGradient(0,y,0,y+6);g.addColorStop(0,shade(C,1.12,dk));g.addColorStop(1,shade(C,.72,dk));x.fillStyle=g;x.fillRect(cx,y,12,6);
- x.fillStyle='rgba(0,0,0,.22)';for(let i=1;i<9;i++)x.fillRect(cx+i*1.35,y+.7,.45,4.6);x.fillStyle='rgba(255,255,255,.12)';for(let i=1;i<9;i++)x.fillRect(cx+i*1.35+.45,y+.7,.3,4.6);
- x.fillStyle='rgba(255,255,255,.28)';x.fillRect(cx,y,12,.7);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(cx,y+5.3,12,.7);
- x.fillStyle='#22252a';x.fillRect(cx,y,.9,6);x.fillRect(cx+11.1,y,.9,6);x.fillStyle='rgba(220,224,230,.55)';x.fillRect(cx+9.4,y+1,.35,4);x.fillRect(cx+10.3,y+1,.35,4)}
-function gantry(x,gx,gy,H,span,tt,job,dk,lvl){ // kis kapudaru: két láb + gerenda + futómacska + konténer-megfogó
- const top=gy-H,L=gx-span/2,R=gx+span/2,n=dk*.6,Y0=dk>.5?'#8a6420':'#e0a030',Y2=dk>.5?'#5a3e10':'#a87418',Y1=dk>.5?'#a88040':'#ffd27a';
- x.fillStyle='rgba(0,0,0,.25)';x.fillRect(L-3,gy-.6,7,1.2);x.fillRect(R-4,gy-.6,7,1.2);
- for(const lx of[L,R]){x.fillStyle=Y2;x.fillRect(lx-1,top,2.2,H);x.fillStyle=Y0;x.fillRect(lx-1,top,1.3,H);x.fillStyle=Y1;x.fillRect(lx-1,top,.4,H)}
- x.lineWidth=.5;x.strokeStyle=Y2;x.beginPath();for(let q=0;q<5;q++){const y0=gy-q*H/5;x.moveTo(L-1,y0);x.lineTo(L+1,y0-H/5);x.moveTo(R-1,y0);x.lineTo(R+1,y0-H/5)}x.stroke();
- x.fillStyle=Y0;x.fillRect(L-3,top-2.4,span+6,3.2);x.fillStyle=Y1;x.fillRect(L-3,top-2.4,span+6,.6);x.fillStyle=Y2;x.fillRect(L-3,top+.4,span+6,.6);
- x.fillStyle='#1d1f24';x.fillRect(L-2,gy-1.6,4,1.6);x.fillRect(R-2,gy-1.6,4,1.6);x.fillStyle='#e6b92e';x.fillRect(L-2,gy-3.2,4,.8);x.fillRect(R-2,gy-3.2,4,.8);
- const ph=(Math.sin(tt)+1)/2,tx=L+4+ph*(span-8),lo=job?(Math.sin(tt*.5)+1)/2:.25,hy=top+3+lo*(H-12);
- x.fillStyle='#22252a';rr(x,tx-3.2,top-4,6.4,3.2,.8);x.fill();x.fillStyle='#c8ccd2';x.fillRect(tx-2,top-4.6,4,.8);
- x.strokeStyle='#cfd3d8';x.lineWidth=.45;x.beginPath();x.moveTo(tx-2,top+.8);x.lineTo(tx-2,hy);x.moveTo(tx+2,top+.8);x.lineTo(tx+2,hy);x.stroke();
- x.fillStyle='#20232a';x.fillRect(tx-6,hy,12,1.6);x.fillStyle='#e6b92e';x.fillRect(tx-6,hy,12,.5);
- if(lo>.45&&job)container(x,tx-6,hy+1.6,(gx|0)+lvl,dk);
- const bk=Math.sin(tt*3)>0;x.fillStyle=bk?'#ff4a3a':'#5a1a14';x.beginPath();x.arc(L,top-3.4,1,0,7);x.fill()}
-function stacks(x,x0,x1,gy,n,seed,dk){ // konténerhalmok (1–3 magas), balról jobbra, árnyékkal
- let i=0;for(let px=x0;px+12<=x1;px+=13.4,i++){const h=((seed+i*7)%3)+1;if(i%5===4)continue;const m=Math.min(h,n);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(px+1,gy-1,12.6,1.6);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(px+12,gy-6*m+1,1.6,6*m-1);for(let k=0;k<m;k++)container(x,px,gy-6*(k+1),seed+i+k,dk)}}
-function forklift(x,fx,gy,dk,mv,t){ // kicsi homlokrakodó/konténer-targonca
- x.save();x.translate(fx,gy);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(-9,-.8,17,1.4);
- const g=x.createLinearGradient(0,-8,0,-2.4);g.addColorStop(0,dk>.5?'#8a7020':'#f2c84a');g.addColorStop(1,dk>.5?'#5a4614':'#b88a1c');x.fillStyle=g;rr(x,-8,-8,14,5.6,1);x.fill();x.fillStyle='#2a2d33';x.fillRect(-8,-3.2,14,1.2);
- x.fillStyle='#1d1f24';x.fillRect(-8.6,-9,3,2.6);
- x.strokeStyle='#2a2d33';x.lineWidth=.7;x.beginPath();x.moveTo(-3,-8);x.lineTo(-3,-14);x.lineTo(4,-14);x.lineTo(4,-8);x.stroke();x.fillStyle='#2a2d33';x.fillRect(-3.4,-14.6,8,1);
- x.fillStyle=dk>.2?'rgba(255,226,150,.8)':'rgba(176,214,244,.6)';x.fillRect(-2.4,-13.2,5.8,4.6);
- x.fillStyle='#3a3d44';x.fillRect(5.6,-16,1.4,13);x.fillStyle='#8a8f98';x.fillRect(5.6,-11+Math.sin(t*.8)*2,5,1.1);
- for(const wx of[-4.5,3]){x.fillStyle='#14151a';x.beginPath();x.arc(wx,-1.8,2.2,0,7);x.fill();x.fillStyle='#6b7079';x.beginPath();x.arc(wx,-1.8,.9,0,7);x.fill()}
- if(Math.sin(t*4)>0){x.fillStyle='#ff9a2a';x.fillRect(-1,-15.6,1.6,1)}x.restore()}
-const portN=E=>{const{ls,lv,lb}=E;return{n:Math.min(6,1+Math.floor(ls/2)+Math.floor(lv/2)),lvl:ls+lv+lb}};
-DX.portBg=function(x,E){ // a kikötő álló része (a depotgfx statikus rétegébe kerül)
- const{w,h,ry,dk}=E,base=ry+10,pad=h-base;if(pad<14)return;const{n,lvl}=portN(E);
- const g=x.createLinearGradient(0,base,0,h);g.addColorStop(0,dk>.5?'#2e3036':'#8a8d93');g.addColorStop(1,dk>.5?'#222429':'#6c6f76');x.fillStyle=g;x.fillRect(w*.02,base,w*.66,pad);
- x.fillStyle='rgba(0,0,0,.25)';x.fillRect(w*.02,base,w*.66,1.5);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(w*.02,base+1.5,w*.66,.6);
- x.fillStyle='rgba(0,0,0,.12)';for(let q=w*.02+24;q<w*.68;q+=24)x.fillRect(q,base+2,.6,pad-2);
- for(let i=0;i<120;i++){const s=Math.sin(i*91.7)*43758.5,r=s-Math.floor(s),s2=Math.sin(i*37.1)*1e4,r2=s2-Math.floor(s2);x.fillStyle=i%2?'rgba(0,0,0,.12)':'rgba(255,255,255,.08)';x.fillRect(w*.02+r*w*.66,base+2+r2*(pad-3),1,.7)}
- x.fillStyle='rgba(255,214,90,.6)';for(let q=w*.03;q<w*.67;q+=18)x.fillRect(q,h-6,9,1.4);
- stacks(x,w*.035,w*.66,h-1,n,3+lvl,dk);
- x.fillStyle='#2a2d33';x.fillRect(w*.04,h-pad-4,1.6,pad+3);x.fillStyle='#1d1f24';x.fillRect(w*.04-1.2,h-pad-5.6,4,1.6)};
-DX.port=function(x,E){
- const{w,h,ry,dk,t,job,lowq}=E,base=ry+10,pad=h-base;if(pad<14)return;const{lvl}=portN(E);
- const cranes=Math.min(3,1+(lvl>5)+(lvl>10)),spans=[w*.17,w*.12,w*.14],xs=[w*.16,w*.34,w*.52];
- for(let i=0;i<cranes;i++)gantry(x,xs[i],h-1,Math.min(pad+8,34),spans[i],t*(.35+i*.11)+i*2,job||(E.T&&E.T.away),dk,lvl+i);
- forklift(x,w*.665,h-1,dk,job,t);
- x.fillStyle=dk>.2?'#ffe9a0':'#8a9098';x.fillRect(w*.04-.6,h-pad-4.2,2.8,1.4);
- if(dk>.3&&!lowq){x.fillStyle='rgba(255,226,150,.12)';x.beginPath();x.moveTo(w*.04-1,h-pad-3);x.lineTo(w*.04+3,h-pad-3);x.lineTo(w*.04+30,h-1);x.lineTo(w*.04-26,h-1);x.fill()}
-};
+// ---------- a teherkikötő (konténerek, kapudaruk, targonca, vontató) a depotport.js-ben, méretarányosan ----------
 
 // ---------- vasúti jelzők a pálya mellett ----------
 function signal(x,sx,by,col,dk,flip,t){ // 3 fényű fényjelző: piros / sárga / zöld
