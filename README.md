@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.98 – drilling upward, U-turn, hydraulic surfacing
+- **Drill-bit close-up** follows the drilling direction: rock scrolls past, cracks open ahead, cuttings flow back, the shield shakes on hard rock and flashes red on stick-slip; RPM and weight on bit are shown.
+- **Motion while drilling**: cuttings and dust stream past the machine, the body vibrates with the load.
+- **Drilling upward**: ▲ underground drills up into fresh rock. It is slower than drilling down because the machine also has to be lifted; the gripper pads warn near their limit and a too-heavy machine cannot climb.
+- **U-turn at the bottom**: ▲ at the bottom of your own shaft turns the machine around in a 12 m arc (towards the base), then it drills upward. Shallow shafts, mid-shaft and finished tunnels above still use the winch.
+- **Surfacing anywhere**: breaking through the surface, two pairs of hydraulic side arms brace on the ground, push the machine out and lay it down; a crater stays behind and ⌂ leads home over the surface. Tap to skip.
+
 ## v5.97 – the depot from above
 - **Top-down depot**: the whole depot is now drawn from above — hall with the drilling machine and the gantry crane unloading it, silos, conveyor, track with the train, port with gantry cranes, forklift and tractors, office and car park. Day and night follow the real clock.
 - **Top-down drilling machine** at real scale (as long as the locomotive), showing every upgrade branch: drive (boiler → diesel → turbine → nuclear), armor colour and stiffening rings, drill-bit colour and teeth, track material, damage and night lights.
