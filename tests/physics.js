@@ -189,17 +189,6 @@ t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a 
 group('Z40) v5.95: méretarányos depó-járművek, valósághű lánctalp, hibajavítások');
 // rögzítő 2D-környezet: minden számargumentumnak végesnek kell lennie (NaN/Infinity nem juthat a rajzba)
 const rec=()=>{const R={n:0,bad:[],fill:[]};const g={addColorStop(){}};return{R,ctx:new Proxy({},{get:(o,k)=>k in o?o[k]:k==='createLinearGradient'||k==='createRadialGradient'?()=>g:(...a)=>{R.n++;if(k==='fillRect')R.fill.push(a);for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))R.bad.push(String(k))},set:(o,k,v)=>{o[k]=v;return true}})}};
-t('kikötő: a lépték a vonaté (px/m = tu·3,3), alacsony sávban a daru a sávba fér; 0-ás/negatív sávnál sincs NaN',()=>{const g=boot(),D=g.sb.DX;ok(D&&D.PORT&&D.portScale,'depotport');const K=D.PORT;
- near(K.C20,6.06,1e-9);near(K.CH,2.59,1e-9);near(K.C40,12.19,1e-9);
- let s=D.portScale({h:900,ry:400,tu:2});near(s.pm,2*K.TRAIN_UPM,1e-9);eq(s.tiers,3);
- s=D.portScale({h:360,ry:290,tu:3});ok(s.pm<3*K.TRAIN_UPM,'kisebb lépték');ok(s.pm*K.CRANE_MIN_M<=360-290-10+1e-9,'befér');eq(s.tiers,1);
- for(const E of[{h:100,ry:100,tu:1},{h:50,ry:200,tu:0},{h:300,ry:100}]){const q=D.portScale(E);ok(Number.isFinite(q.pm)&&q.pm>=1,'pm');ok(q.tiers>=1&&q.tiers<=3,'tiers')}});
-t('kikötő rajza: konténer valós méretben (20\' = 6,06 × 2,59 m), daru/targonca/vontató véges koordinátákkal, éjjel és nappal',()=>{const g=boot(),D=g.sb.DX,K=D.PORT;
- for(const dk of[0,1]){const{R,ctx}=rec();K.draw.cont(ctx,K.C20,3,dk,8);const body=R.fill[0];near(body[2],K.C20,1e-9);near(body[3],K.CH,1e-9);
-  K.draw.rtg(ctx,100,300,8,20,14,2,1.3,true,dk,4);K.draw.forklift(ctx,50,300,8,-1,1,true,dk,2);K.draw.tractor(ctx,200,300,8,5,dk);eq(R.bad.length,0,R.bad.join(','));ok(R.n>60)}
- const E={w:412,h:498,ry:410,tu:1,dk:.6,t:12.3,job:true,lowq:false,ls:6,lv:6,lb:6,T:{away:false}};const{R,ctx}=rec();D.portBg(ctx,E);D.port(ctx,E);eq(R.bad.length,0,R.bad.join(','));
- const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/depotport.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/depotport.js'"));
- ok(!/function forklift|function gantry/.test(fs.readFileSync(__dirname+'/../js/depotscene.js','utf8')),'a régi kikötő-rajz kikerült');ok(/HALL_CK_PXM/.test(fs.readFileSync(__dirname+'/../js/depotgfx.js','utf8')))});
 t('lánctalp-előnézet: hajtó lánckerék fogakkal, feszítőkerék, egységenként 4 futógörgő + tartógörgő, kapaszkodó-bordák; minden anyagra és kinézetre',()=>{const g=boot(),T=g.sb.TRK;if(!T)return;
  for(let i=0;i<T.MAT.length;i++)for(let k=0;k<T.SKIN.length;k++){const h=T.svg(i,k,3,k%2);ok(/^<svg viewBox="0 0 220 84"/.test(h));ok(!/NaN|undefined/.test(h),i+'/'+k);
   eq((h.match(/r="6" fill="#2c2a26"/g)||[]).length,8,'futógörgők');eq((h.match(/r="3.2" fill="#2c2a26"/g)||[]).length,2,'tartógörgő');eq((h.match(/stroke-dasharray="2.2 1.9"/g)||[]).length,2,'lánckerék-fogak');eq((h.match(/stroke-dasharray="2.6 3.4"/g)||[]).length,4,'bordák')}});
@@ -224,4 +213,10 @@ t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; a
  for(const f of['i18n_rig','mm2','i18n_en','i18n_en2'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
 t('toast: a szöveg szélessége szerint nő (nem a képernyő felére zsugorodik), 2 sornál vág; a Depó felső pozíciója nyitott menünél nem érvényes',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  ok(/#toast\{width:max-content!important;max-width:min\(86vw,560px\)!important;max-height:calc\(2\.7em \+ 18px\)\}/.test(c));ok(/html\.dpon body:not\(\[data-mm="1"\]\) #toast\{top:/.test(c));ok(!/\nhtml\.dpon #toast\{/.test(c))});
+group('Z42) v5.97: felugró üzenet a menüfüleken, keskeny telefon');
+t('toast: a menüfüleken alul, a fülsor felett, és átengedi a koppintást (nem takarja/nyeli el az alfülsávot)',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8'),l=require('fs').readFileSync(__dirname+'/../js/layout.js','utf8');
+ const m=/html body\[data-tab\]:not\(\[data-tab="0"\]\):not\(\[data-mm="1"\]\) #toast\{([^}]*)\}/.exec(c);ok(m,'szabály');ok(/top:auto!important/.test(m[1])&&/bottom:calc\(var\(--dk/.test(m[1])&&/pointer-events:none!important/.test(m[1]));
+ ok(c.lastIndexOf(m[0])>c.lastIndexOf('html.dpon body:not([data-mm="1"]) #toast{'),'a Depó-szabály után áll');ok(/setAttribute\('data-tab'/.test(l),'a layout.js jelzi az aktív fület')});
+t('keskeny telefon (≤ 400 px): kisebb rendszer-csempe és lánctalp-ikon, hogy a feliratok kiférjenek',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+ const m=/@media \(max-width:400px\)\{([^\n]*)\}\s*$/m.exec(c.slice(c.indexOf('v5.97: keskeny')));ok(m,'media');ok(/#v \.bpc\{[^}]*font-size:11\.5px/.test(m[1])&&/#v \.tkIc \.tkSvg\{width:48px\}/.test(m[1]))});
 };

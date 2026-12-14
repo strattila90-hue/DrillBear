@@ -958,3 +958,8 @@ html.dsk #v:not(.dr){padding-bottom:12px}
 /* v5.96: a toast left:50% + translateX(-50%) mellett a „width:auto” a képernyő felére zsugorodott (telefonon ~200 px, 2–3 sor).
    max-content + felső korlát: a szöveg szélessége szerint nő; a 2 soros vágás a kitöltésbe nem lóg bele a 3. sor */
 #toast{width:max-content!important;max-width:min(86vw,560px)!important;max-height:calc(2.7em + 18px)}
+/* v5.97: a menüfüleken (Műhely, Raktár, Depó, Tudás) a felugró üzenet alul, a fülsor felett jelenik meg és átengedi a koppintást,
+   így nem takarja el és nem nyeli el az alfülsávot (Gépészet / Szerviz / …). A Fúrás fülön marad a régi helyén (koppintásra eltűnik). */
+html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!important;bottom:calc(var(--dk,64px) + 10px)!important;pointer-events:none!important}
+/* v5.97: keskeny telefonon (≤ 400 px) a rendszer-csempék felirata kiférjen („Meghajtás”, „Generátor”, ne „Megh…”) */
+@media (max-width:400px){#v .tkIc .tkSvg{width:48px}#v .tkRow{gap:6px;padding:8px!important}#v .bpc{column-gap:5px;padding:6px 5px;font-size:11.5px}#v .bpc b{width:24px;height:24px}#v .bpc b .icn{width:16px;height:16px}}
