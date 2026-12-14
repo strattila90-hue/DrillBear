@@ -204,7 +204,7 @@ t('kazán-panel: a bal oldali kijelzőoszlop (közelkép, páncél, raktár) leg
  P.L={};eq(X.STM.leftBot(),0);P.reg('face',6,44,104,104);P.reg('cgo',6,153,96,40);P.reg('gg',249,48,96,47);eq(X.STM.leftBot(),193);
  P.L={};P.reg('hull',6,154,122,40);P.reg('cgo',134,154,96,40);eq(X.STM.leftBot(),194);P.L.hull.t=0;P.L.cgo.t=0;eq(X.STM.leftBot(),0,'elavult téglalap nem számít')});
 t('páncél-kártya: a % jobb széle a bezáró ✕ (r = 9) előtt áll meg; a közelkép feliratai max. szélességgel',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/damage.js','utf8'),f=fs.readFileSync(__dirname+'/../js/face.js','utf8');
- const m=/HULL_PCT_R=(\d+)/.exec(d);ok(m&&+m[1]>=10,'HULL_PCT_R');ok(/X\+w-HULL_PCT_R/.test(d));eq((f.match(/,sz-10\)/g)||[]).length,2)});
+ const m=/HULL_PCT_R=(\d+)/.exec(d);ok(m&&+m[1]>=10,'HULL_PCT_R');ok(/X\+w-HULL_PCT_R/.test(d));eq((f.match(/,sz-10\)/g)||[]).length,3)/* v5.98: + fordulat/terhelés sor */});
 t('mélységskála: a HAZA gomb fölött ér véget (gyorsítótárazott helyzet, nem képkockánként), a réteg-kártya a feliratok előtt',()=>{const fs=require('fs'),gs=fs.readFileSync(__dirname+'/../js/gauge.js','utf8'),ds=fs.readFileSync(__dirname+'/../js/desk.js','utf8');
  ok(/DESK\.hb/.test(gs)&&/RULER_LBL/.test(gs)&&/bx-40-\(w>=GG_XGAP_MINW\?GG_XGAP:0\)-bw2/.test(gs));ok(/DESK\.hb=\{y:/.test(ds));ok(!/getBoundingClientRect/.test(gs),'a rajzolóban nincs elrendezés-olvasás')});
 t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; angolul „armor” (nem „armour”)',()=>{const fs=require('fs');
@@ -219,4 +219,18 @@ t('toast: a menüfüleken alul, a fülsor felett, és átengedi a koppintást (n
  ok(c.lastIndexOf(m[0])>c.lastIndexOf('html.dpon body:not([data-mm="1"]) #toast{'),'a Depó-szabály után áll');ok(/setAttribute\('data-tab'/.test(l),'a layout.js jelzi az aktív fület')});
 t('keskeny telefon (≤ 400 px): kisebb rendszer-csempe és lánctalp-ikon, hogy a feliratok kiférjenek',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  const m=/@media \(max-width:400px\)\{([^\n]*)\}\s*$/m.exec(c.slice(c.indexOf('v5.97: keskeny')));ok(m,'media');ok(/#v \.bpc\{[^}]*font-size:11\.5px/.test(m[1])&&/#v \.tkIc \.tkSvg\{width:48px\}/.test(m[1]))});
+
+group('Z43) v5.98: közeli nézet a fúrás irányában, fúrás közbeni mozgás (törmelék, por, rázkódás)');
+t('közeli nézet: minden irányban (le/fel/jobbra/balra/ív), kopott fejjel, forrón és elakadásban is véges koordinátákkal rajzol',()=>{const g=boot(),F=g.sb.FACE,S=g.T.S;S.depth=120;S.st='D';S.mode='drill';ok(F.active(),'fúrás közben aktív');
+ for(const[ux,uy]of[[0,1],[0,-1],[1,0],[-1,0],[.6,.8]])for(const hw of[0,90]){F.ux=ux;F.uy=uy;S.hw=hw;if(g.sb.SSL)g.sb.SSL.last.a=hw?1:0;const{R,ctx}=rec();F.insetRaw({x:ctx,w:600,h:900,ts:5000+hw});eq(R.bad.length,0,R.bad.join(','));ok(R.n>60,'rajzolt '+R.n)}
+ const{R,ctx}=rec();S.st='idle';F.insetRaw({x:ctx,w:600,h:900,ts:1});eq(R.n,0,'álló gépnél nem rajzol')});
+t('közeli nézet: az irányt a gép tengelyéből veszi (V.lw), nulla hosszú tengelynél megtartja az előzőt',()=>{const g=boot(),F=g.sb.FACE;F.world({lw:(a,b)=>[100+0*a,200+10*a],x:null,dr:false});near(F.ux,0,1e-9);near(F.uy,1,1e-9);
+ F.world({lw:()=>[5,5],x:null,dr:false});near(F.uy,1,1e-9,'megtartja');F.world({lw:(a,b)=>[100-10*a,200],x:null,dr:false});near(F.ux,-1,1e-9)});
+t('fúrás közbeni mozgás: törmelék és por fúráskor keletkezik, a gép mentén hátrafelé halad, véges; álló gépnél nincs rázkódás',()=>{const g=boot(),X=g.sb.DFX,S=g.T.S;X.reset();S.depth=150;S.st='D';S.mode='drill';g.sb.rate=14;
+ for(let i=0;i<120;i++)X.frame(1/60);let n=0,minA=0;for(let i=0;i<X.G.length/6;i++)if(X.G[i*6+3]>0){n++;minA=Math.min(minA,X.G[i*6]);ok(Math.abs(X.G[i*6+1])>=1.6&&Math.abs(X.G[i*6+1])<=2.25,'a résben')}
+ ok(n>10,'szemcsék: '+n);ok(minA<-2,'hátrafelé áramlik');const v=X.vib();ok(Number.isFinite(v)&&v>=0);
+ const{R,ctx}=rec();X.world({x:ctx,K:12,lw:(a,b)=>[200+a*12,300+b*12]});eq(R.bad.length,0,R.bad.join(','));ok(R.n>10);
+ S.st='idle';S.mode='';eq(X.vib(),0);for(let i=0;i<400;i++)X.frame(1/60);let m=0;for(let i=0;i<X.G.length/6;i++)if(X.G[i*6+3]>0)m++;eq(m,0,'leállás után elfogynak');X.frame(NaN);X.frame(-1);ok(Number.isFinite(X.env))});
+t('kőzetelakadás: a rántás ütemesen ismétlődik, erősebb elakadásnál sűrűbben, és lecseng',()=>{const g=boot(),X=g.sb.DFX,S=g.T.S;S.depth=150;S.st='D';S.mode='drill';const cnt=a=>{X.reset();X.st=0;g.sb.SSL.last.a=a;let k=0,pe=0;for(let i=0;i<600;i++){X.frame(1/60);if(X.env>pe+.5)k++;pe=X.env}return k};
+ const lo=cnt(.2),hi=cnt(1);ok(lo>=5&&hi>lo,lo+' < '+hi);eq(cnt(0),0,'elakadás nélkül nincs rántás');g.sb.SSL.last.a=1;X.env=1;S.st='idle';for(let i=0;i<20;i++)X.frame(.1);ok(X.env<.01,'lecseng')});
 };
