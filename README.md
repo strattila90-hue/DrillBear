@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.97 – the depot from above
+- **Top-down depot**: the whole depot is now drawn from above — hall with the drilling machine and the gantry crane unloading it, silos, conveyor, track with the train, port with gantry cranes, forklift and tractors, office and car park. Day and night follow the real clock.
+- **Top-down drilling machine** at real scale (as long as the locomotive), showing every upgrade branch: drive (boiler → diesel → turbine → nuclear), armor colour and stiffening rings, drill-bit colour and teeth, track material, damage and night lights.
+- High upgrade prices on the depot tiles are shortened (e.g. "210 Mrd Ft") so they fit; softer night lights.
+- Notifications on menu tabs sit above the tab bar and no longer swallow taps; on narrow phones (≤ 400 px) the system tiles and track icons are smaller so labels fit.
+- The old side-view depot drawing was removed.
+
 ## v5.96 – HUD fixes, unified instrument font
 - Boiler panel sits below the close-up / armor / cargo cards (on phones it used to cover them).
 - Notifications use their text width (on phones they were squeezed to half the screen); over the settings menu they no longer stretch into a large dark box.

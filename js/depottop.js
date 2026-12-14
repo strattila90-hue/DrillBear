@@ -87,7 +87,7 @@ function staticLayer(x,Y,lv,lm,lb){const{WM,HM,tall}=Y,K=Y.K;
  else{const x0=Y.office[2]>0?Y.park[0]+Y.park[2]+6:sb[0]+sb[2]+8;for(let i=0;i<40;i++){const tx=x0+hs(i+70)*(WM-x0),ty=2+hs(i+3)*(Y.road1-4);if(tx<WM-1)tree(x,tx,ty,i)}}
  // lámpaoszlopok
  x.fillStyle='#22252a';for(let i=0;i<LAMPS_N;i++){const lp=lampAt(Y,i);x.fillRect(lp[0]-.3,lp[1]-.3,.6,.6)}x.fillStyle='#ffe9a0';for(let i=0;i<LAMPS_N;i++){const lp=lampAt(Y,i);x.fillRect(lp[0]-.15,lp[1]-.15,.3,.3)}}
-const LAMPS_N=6,LP=[0,0];
+const LAMPS_N=6,LP=[0,0],LAMP_R=4.5;   // éjjeli lámpafény sugara (m)
 function lampAt(Y,i){const h=Y.hall;switch(i){case 0:LP[0]=h[0]+h[2]+3;LP[1]=Y.road1-1;break;case 1:LP[0]=Y.sBox[0]+Y.sBox[2]+3;LP[1]=Y.road1-1;break;case 2:LP[0]=Y.WM*.3;LP[1]=Y.port;break;case 3:LP[0]=Y.WM*.65;LP[1]=Y.port;break;case 4:LP[0]=Y.WM*.45;LP[1]=Y.lane+5.2;break;default:LP[0]=Y.WM-5;LP[1]=Y.road1-1}return LP}
 // ---- mozgó elemek ----
 function loco(x,X,y,lm,len,t,mv,rev,lowq){SH(x,X,y-1.55,len,3.1,3);
@@ -124,7 +124,7 @@ function badge(x,k,cx,cy,t){let l=1,can=false;try{l=DEP.lvl(k)+1;can=DEP.gain(k)
  hit(k,cx-Math.max(bw/2,22),cy-Math.max(bh/2,16),Math.max(bw,44),Math.max(bh,32),2)}
 function tag(x,txt,cx,cy){x.font='700 11px "Chakra Petch",system-ui,sans-serif';const w=x.measureText(txt).width+12;x.fillStyle='rgba(20,16,12,.82)';rr(x,cx-w/2,cy-8,w,16,8);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke();x.fillStyle='#ffe3a0';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+.5)}
 // ---- éjszakai fény (előre elkészített sprite) ----
-let GLOW=null;function glowSpr(){if(GLOW||!W.document||!document.createElement)return GLOW;try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return null;const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,220,150,1)');q.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=q;g.fillRect(0,0,64,64);GLOW=c}catch(e){}return GLOW}
+let GLOW=null;function glowSpr(){if(GLOW||!W.document||!document.createElement)return GLOW;try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return null;const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,236,190,1)');q.addColorStop(.25,'rgba(255,214,140,.55)');q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.fillRect(0,0,64,64);GLOW=c}catch(e){}return GLOW}
 function glow(x,gx,gy,r,a){const s=glowSpr();if(!s||a<=0)return;x.globalAlpha=Math.min(1,a);x.drawImage(s,gx-r,gy-r,r*2,r*2);x.globalAlpha=1}
 // ---- fő rajz ----
 const DT={err:'',L1:null,key:[0,0,0,0,0,0,0],
@@ -171,8 +171,8 @@ const DT={err:'',L1:null,key:[0,0,0,0,0,0,0],
   {const wh=Y.wh,FX=wh[0]+2,FY=wh[1]+wh[3]+2.5,s=(Math.sin(t*FL_W)+1)/2,dir=Math.cos(t*FL_W)>=0?1:-1;forklift(x,FX+9.2+s*2.6,FY+3.6,dir,dir>0,Math.sin(t*4)>0)}
   // ---- éjszaka: sötétítés + fények ----
   if(dk>.05){x.fillStyle=NIGHT[Math.round(dk*20)];x.fillRect(0,0,Y.WM,Y.HM)}
-  if(dk>.25&&!lowq){const a=Math.min(1,(dk-.25)*1.6);x.globalCompositeOperation='lighter';for(let i=0;i<LAMPS_N;i++){const lp=lampAt(Y,i);glow(x,lp[0],lp[1],9,.35*a)}
-   glow(x,mcx,mcy,hl[3]*.7,.22*a);if(xL<Y.WM)glow(x,xL+LL+6,Y.tr2,8,.4*a);const of=Y.office;if(of[2]>0)glow(x,of[0]+of[2]/2,of[1]+of[3],8,.3*a);x.globalCompositeOperation='source-over'}
+  if(dk>.25&&!lowq){const a=Math.min(1,(dk-.25)*1.6);x.globalCompositeOperation='lighter';for(let i=0;i<LAMPS_N;i++){const lp=lampAt(Y,i);glow(x,lp[0],lp[1],LAMP_R,.5*a)}
+   glow(x,mcx,mcy,hl[3]*.7,.22*a);if(xL<Y.WM)glow(x,xL+LL+6,Y.tr2,LAMP_R,.5*a);const of=Y.office;if(of[2]>0)glow(x,of[0]+of[2]/2,of[1]+of[3],LAMP_R,.4*a);x.globalCompositeOperation='source-over'}
   x.restore();
   // ---- jelvények, kattintható területek (képpontban) ----
   DX.hits.length=0;hpN=0;const sb=Y.sBox,bt=Y.belt;
@@ -185,5 +185,5 @@ const DT={err:'',L1:null,key:[0,0,0,0,0,0,0],
  LY,MACH_LEN_M,LOCO_M,layout};
 W.DT=DT;
 // a depó ezt a rajzot használja (a régi oldalnézeti DG.paint helyett)
-DG.side=DG.paint;DG.paint=function(dt){try{DT.paint(dt)}catch(e){DT.err=DG.err=e.message}};
+DG.paint=function(dt){try{DT.paint(dt)}catch(e){DT.err=DG.err=e.message}};
 })(typeof window!=='undefined'?window:globalThis);
