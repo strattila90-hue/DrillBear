@@ -45,7 +45,7 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   while(left>1e-9&&tr.length&&tr.at(-1)[0]===op){const t=tr.at(-1),use=Math.min(t[1],left);t[1]-=use;left-=use;if(t[1]<1e-6)tr.pop()}
   if(left>1e-9){const t=tr.at(-1);if(t&&t[0]===m)t[1]+=left;else tr.push([m,left])}},
  // vízszintes járatban a gép a járat tengelyére "felül" (az esés után a padlón áll)
- settle(dt){if(S.st!=='L'&&S.st!=='R')return;let ds=null,inV=false;
+ settle(dt){if(S.st!=='L'&&S.st!=='R')return;if(W.ARC&&ARC.pl)return; /* v5.98: íven (pl. felfelé ívelő U-kanyar) nem húzza vissza a vízszintes járat tengelyére */let ds=null,inV=false;
   NET.each(S.x,S.depth,g=>{if(!NET.hit(g,S.x,S.depth,0))return false;if(g[0]===g[2])inV=true;else if(ds===null)ds=g[1];return false});
   if(ds===null||inV||Math.abs(S.depth-ds)<.02)return;
   const dd=Math.max(-S.depth,clamp(ds-S.depth,-4*dt,4*dt));S.depth+=dd;NET.trail(dd>0?'D':'U',Math.abs(dd))},
