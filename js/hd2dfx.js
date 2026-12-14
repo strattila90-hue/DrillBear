@@ -50,7 +50,7 @@ const HDFX={
   x.setTransform(dpw,0,0,dpw,0,0);x.globalCompositeOperation='soft-light';
   if(sky){const ys=cl(V.Ys,0,hv);x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fillRect(0,0,w,ys);x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fillRect(0,0,w,ys);
    x.globalAlpha=D.GRADE_A;x.fillStyle=C_DAY;x.fillRect(0,ys,w,hv-ys)}
-  else{x.globalAlpha=D.GRADE_A*(1+cl(T/2000,0,1.5));x.fillStyle=C_DEEP;x.fillRect(0,0,w,hv)}
+  else{x.globalAlpha=D.GRADE_A*(1+cl(T/4000,0,.6));x.fillStyle=C_DEEP;x.fillRect(0,0,w,hv)}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   // vignetta (a látható rész közepére); a gradiens csak méretváltáskor készül újra
   const key=Math.round(w)*100003+Math.round(hv);if(HDFX.vgK!==key||HDFX.vgX!==x){const cx=w/2,cy=hv/2,R=Math.hypot(cx,cy),g=x.createRadialGradient(cx,cy,R*D.VIG_IN,cx,cy,R*1.05);

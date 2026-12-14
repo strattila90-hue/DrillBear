@@ -87,7 +87,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/panels.js"></script><script src="js/steam.js"></script><script src="js/arc.js"></script><script src="js/hyd.js"></script>
 <script src="js/appshell.js"></script><script src="js/lecture.js"></script>
 <script src="js/fullscreen.js"></script><script src="js/layout.js"></script><script src="js/terrain.js"></script><script src="js/shaft.js"></script><script src="js/stats.js"></script><script src="js/wear.js"></script><script src="js/quests.js"></script><script src="js/paint.js"></script><script src="js/ambient.js"></script>
-<script src="js/music.js"></script><script src="js/tutorial.js"></script><script src="js/errlog.js"></script><script src="js/realism.js"></script><script src="data/theme.js"></script><script src="js/theme.js"></script><script src="js/hd2dfx.js"></script><script src="js/industrial.js"></script><script src="js/solar.js"></script><script src="js/perf.js"></script><script src="js/diag.js"></script><script src="js/goals.js"></script><script src="js/gauge.js"></script>
+<script src="js/music.js"></script><script src="js/tutorial.js"></script><script src="js/errlog.js"></script><script src="js/realism.js"></script><script src="data/theme.js"></script><script src="js/theme.js"></script><script src="js/hd2dfx.js"></script><script src="js/hd2dsky.js"></script><script src="js/hd2dtex.js"></script><script src="js/industrial.js"></script><script src="js/solar.js"></script><script src="js/perf.js"></script><script src="js/diag.js"></script><script src="js/goals.js"></script><script src="js/gauge.js"></script>
 <script src="js/creak.js"></script>
 <script src="js/tunnels.js"></script>
 <script src="js/lamps.js"></script><script src="js/rig.js"></script><script src="js/pad.js"></script><script src="js/joy.js"></script><script src="js/keys.js"></script><script src="js/complex.js"></script><script src="js/complex2.js"></script><script src="js/vart.js"></script><script src="js/grind.js"></script><script src="js/tbm.js"></script><script src="js/statgen.js"></script><script src="js/winch.js"></script><script src="js/sandbox.js"></script><script src="js/feel.js"></script><script src="js/caves.js"></script><script src="js/lavalake.js"></script><script src="js/tracks.js"></script><script src="js/ashfight.js"></script><script src="js/cockpit.js"></script><script src="js/mmfx.js"></script><script src="js/mm2.js"></script><script src="js/herofx.js"></script><script src="js/dread.js"></script><script src="js/geomech.js"></script><script src="js/drivehaz.js"></script><script src="js/deepanom.js"></script><script src="js/hazhud.js"></script><script src="js/hazsfx.js"></script><script src="js/cam.js"></script><script src="js/desk.js"></script><script src="js/cutscene.js"></script><script src="js/intro.js"></script>
@@ -485,14 +485,14 @@ function chunk(x,px,py,z,sd,col,rot=0){const n=5+Math.floor(rg(sd,3)*2),pts=[];f
  x.strokeStyle='rgba(255,255,255,.22)';x.beginPath();x.moveTo(pts[0][0],pts[0][1]);x.lineTo(pts[1][0],pts[1][1]);x.lineTo(pts[2][0],pts[2][1]);x.stroke()}
 function tunH(x,a,b,Y,ox,kk,lc){const g0=Math.floor((a-ox)/5),n=Math.ceil((b-a)/5)+2,top=[],bot=[];
  for(let i=0;i<=n;i++){const gi=g0+i,px=clamp(gi*5+ox,a,b);let t=-3+6*rg(gi,kk),u=3-6*rg(gi,kk+1);if(rg(gi,kk+2)>.86)t-=5;if(rg(gi,kk+3)>.88)u+=5;top.push([px,Y-22+t]);bot.push([px,Y+22+u])}
- x.fillStyle='#0e0a07';x.beginPath();top.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)x.lineTo(bot[i][0],bot[i][1]);x.closePath();x.fill();
+ x.fillStyle='#0e0a07';x.beginPath();top.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)x.lineTo(bot[i][0],bot[i][1]);x.closePath();x.fill();if(window.HTEX&&window.THEME&&THEME.hd())HTEX.wall(x,top,bot,lc);/* v6.00: Dioráma: 2,5D mélység */
  for(let i=0;i<=n;i++){const gi=g0+i,e=top[i],f=bot[i];x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=1.2;
   if(rg(gi,kk+4)>.9){const d=8+rg(gi,kk+5)*18;x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(e[0]+3,e[1]-d*.5);x.lineTo(e[0]-2,e[1]-d);x.stroke()}
   if(rg(gi,kk+6)>.9){const d=8+rg(gi,kk+7)*18;x.beginPath();x.moveTo(f[0],f[1]);x.lineTo(f[0]-3,f[1]+d*.5);x.lineTo(f[0]+2,f[1]+d);x.stroke()}
   if(rg(gi,kk+8)>.5){const z=2+rg(gi,kk+9)*3.5;chunk(x,f[0]+rg(gi,kk+12)*4-2,f[1]-z*.5,z,gi*7+kk,rg(gi,kk+11)>.5?lc:'#2b211a')}}}
 function tunV(x,a,b,X,oy,kk,lc){const g0=Math.floor((a-oy)/5),n=Math.ceil((b-a)/5)+2,L=[],Rr=[];
  for(let i=0;i<=n;i++){const gi=g0+i,py=clamp(gi*5+oy,a,b);let t=-3+6*rg(gi,kk),u=3-6*rg(gi,kk+1);if(rg(gi,kk+2)>.86)t-=5;if(rg(gi,kk+3)>.88)u+=5;L.push([X-22+t,py]);Rr.push([X+22+u,py])}
- x.fillStyle='#0e0a07';x.beginPath();L.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)x.lineTo(Rr[i][0],Rr[i][1]);x.closePath();x.fill();
+ x.fillStyle='#0e0a07';x.beginPath();L.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));for(let i=n;i>=0;i--)x.lineTo(Rr[i][0],Rr[i][1]);x.closePath();x.fill();if(window.HTEX&&window.THEME&&THEME.hd())HTEX.wall(x,L,Rr,lc);/* v6.00: Dioráma: 2,5D mélység */
  for(let i=0;i<=n;i++){const gi=g0+i,e=L[i],f=Rr[i];x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=1.2;
   if(rg(gi,kk+4)>.9){const d=8+rg(gi,kk+5)*18;x.beginPath();x.moveTo(e[0],e[1]);x.lineTo(e[0]-d*.5,e[1]+3);x.lineTo(e[0]-d,e[1]-2);x.stroke()}
   if(rg(gi,kk+6)>.9){const d=8+rg(gi,kk+7)*18;x.beginPath();x.moveTo(f[0],f[1]);x.lineTo(f[0]+d*.5,f[1]-3);x.lineTo(f[0]+d,f[1]+2);x.stroke()}
@@ -508,7 +508,7 @@ function capD(x,X,Y,dx,dy,kk,lc,D){D=D||16;const A=D+3,B=22,N=16,bx=X-dx*D,by=Y-
  for(let i=1;i<N;i+=3){const p=P[i],z=1.6+rg(i+17,kk)*2.4;chunk(x,p[0]-dx*z*.6,p[1]-dy*z*.6,z,i*13+kk,rg(i+19,kk)>.5?lc:'#2b211a')}}
 function capE(x,X,Y,dx,dy,kk,lc){x.fillStyle='#0e0a07';x.beginPath();x.moveTo(X,Y);for(let k=-4;k<=4;k++){const o=2+rg(k+9,kk)*9,pp=k*5.5;x.lineTo(dx?X+dx*o:X+pp,dx?Y+pp:Y+dy*o)}x.lineTo(X,Y);x.fill();
  x.beginPath();for(let k=-4;k<=4;k++){const o=2+rg(k+9,kk)*9,pp=k*5.5;const px=dx?X+dx*o:X+pp,py=dx?Y+pp:Y+dy*o;k==-4?x.moveTo(px,py):x.lineTo(px,py)}x.lineTo(dx?X:X+22,dx?Y+22:Y);x.lineTo(dx?X:X-22,dx?Y-22:Y);x.closePath();x.fill()}
-const TEXL=[];function texP(x,li){const dp2=Math.min(2,typeof DPR==='function'?DPR():1);let t=TEXL[li];if(t&&t.dp===dp2)return t;try{const c=document.createElement('canvas');c.width=c.height=Math.round(320*dp2);const g=c.getContext('2d');g.scale(dp2,dp2);
+const TEXL=[];function texP(x,li){if(window.HTEX&&window.THEME&&THEME.hd()){const h=HTEX.tile(x,li);if(h)return h}/* v6.00: Dioráma témában pixeles kőzetcsempe (js/hd2dtex.js) */const dp2=Math.min(2,typeof DPR==='function'?DPR():1);let t=TEXL[li];if(t&&t.dp===dp2)return t;try{const c=document.createElement('canvas');c.width=c.height=Math.round(320*dp2);const g=c.getContext('2d');g.scale(dp2,dp2);
  /* élethűbb, varrat nélkül ismétlődő kőzet-csempe (egyszer rajzolódik, futás közben ingyenes): finom szemcse, rétegzés, árnyalt kavicsok, kristályszilánkok, erek */
  const W9=(X,Y,r,f)=>{for(const dx of[-320,0,320])for(const dy of[-320,0,320]){const a=X+dx,b=Y+dy;if(a<-r||a>320+r||b<-r||b>320+r)continue;f(a,b)}};
  for(let n=0;n<1500;n++){const s=n*7.13+li*977;g.fillStyle=n%3?`rgba(0,0,0,${.08+rnd(s)*.12})`:`rgba(255,255,255,${.05+rnd(s)*.09})`;g.fillRect(rnd(s+1)*320,rnd(s+2)*320,1.2+rnd(s+3)*1.6,1.2)}
@@ -526,8 +526,8 @@ const TEXL=[];function texP(x,li){const dp2=Math.min(2,typeof DPR==='function'?D
 function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const cv=$('#cv');if(!cv)return;const dp=DPR(),W0=cv.clientWidth,H0=cv.clientHeight||300;if(W0<10)return;
  /* távoli nézet: a világ nagyobb területe (virtuális méret), a kijelzők később normál méretben */const ds=window.DESK?DESK.ds(W0,H0):1,zo=(window.CAM?CAM.zoom():1)*ds*(window.LOOK?LOOK.z:1);if(window.LOOK){LOOK.zo=zo;LOOK.W0=W0;LOOK.H0=H0}/* szabad nézelődés (look.js): ujjal / egérrel nagyítás *//* nagy kijelzőn (ds>1) a világ arányosan nagyobb */let w=W0/zo,h=H0/zo;
  if(cv.width!=Math.round(W0*dp)||cv.height!=Math.round(H0*dp)){cv.width=Math.round(W0*dp);cv.height=Math.round(H0*dp);dk=null}
- /* v6.00: Dioráma (HD-2D) témában a világ kisebb felbontású pufferbe készül (js/theme.js), a kijelzők előtt élesen felnagyítjuk (js/hd2dfx.js) */const wx=window.THEME&&window.HDFX?THEME.wctx(W0,H0,dp):null,dpw=wx?THEME.dpw:dp,xc=wx?wx.canvas:cv;
- let x=wx||cv.getContext('2d',{alpha:false});/* átlátszatlan vászon: a böngészőnek nem kell a lap alá keverni (gyorsabb) */x.setTransform(dpw*zo,0,0,dpw*zo,0,0);const dt=Math.min(.05,(ts-pt)/1e3||0);pt=ts;
+ /* v6.00: Dioráma (HD-2D) témában a világ kisebb felbontású pufferbe készül (js/theme.js), a kijelzők előtt élesen felnagyítjuk (js/hd2dfx.js) */const wbx=window.THEME&&window.HDFX?THEME.wctx(W0,H0,dp):null,dpw=wbx?THEME.dpw:dp,xc=wbx?wbx.canvas:cv;
+ let x=wbx||cv.getContext('2d',{alpha:false});/* átlátszatlan vászon: a böngészőnek nem kell a lap alá keverni (gyorsabb) */x.setTransform(dpw*zo,0,0,dpw*zo,0,0);const dt=Math.min(.05,(ts-pt)/1e3||0);pt=ts;
  if(Math.abs(S.x-rx)>60||Math.abs(S.depth-ry)>60){rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth}else{const a=1-Math.exp(-dt*18);rx+=(S.x-rx)*a;ry+=(S.depth-ry)*a}if(window.HILL)HILL.frame(dt,rx,ry);
  const ux=dt>0?(S.x-pSX)/dt:0,uy=dt>0?(S.depth-pSY)/dt:0;pSX=S.x;pSY=S.depth;vsp+=(Math.hypot(ux,uy)*K-vsp)*Math.min(1,dt*6);if(dt>0)DBG.fps+=(1/dt-DBG.fps)*.05;
  const tp=S.tr.at(-1),dir=window.WIN&&WIN.on()?'U':S.st=='H'&&tp?OP[tp[0]]:S.st,dr=S.mode=='drill',act=S.st!='idle',tier=ERA('d'),hl=S.u.h;
@@ -548,8 +548,9 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
  if(Ys>0){let t1=SKY?mix(SKY.low[0],SKY.low[1],day):mix('#101a3a','#a6e0ff',day);t1=mix(t1,'#f4894a',clamp(1-Math.abs(el-.05)/.25,0,1)*.8);const g=x.createLinearGradient(0,Ys-260,0,Ys);g.addColorStop(0,SKY?mix(SKY.top[0],SKY.top[1],day):mix('#050918','#2f7ce0',day));g.addColorStop(1,t1);x.fillStyle=g;x.fillRect(0,0,w,Math.min(h,Ys));
   if(day<.7){x.fillStyle=`rgba(255,255,255,${(1-day)*.9})`;for(let i=0;i<60;i++){const sx=(i*97.3)%w,sy2=Ys-30-((i*53.7)%230+1);if(sy2>0)x.fillRect(sx,sy2,1.5,1.5)}}
   const u=(hr-6)/12,um=((hr+6)%24)/12;
-  if(u>=0&&u<=1){x.fillStyle='#fff4b8';x.beginPath();x.arc(w*(.1+.8*u),Ys-20-Math.sin(u*Math.PI)*150,17,0,7);x.fill()}
-  if(um>=0&&um<=1){x.fillStyle='#e8ecf5';x.beginPath();x.arc(w*(.1+.8*um),Ys-20-Math.sin(um*Math.PI)*150,11,0,7);x.fill()}
+  const orb=SKY&&window.HSKY;/* v6.00: Dioráma témában sarló alakú hold és derengő nap */
+  if(u>=0&&u<=1){if(orb)HSKY.orb(x,0,w*(.1+.8*u),Ys-20-Math.sin(u*Math.PI)*150,15);else{x.fillStyle='#fff4b8';x.beginPath();x.arc(w*(.1+.8*u),Ys-20-Math.sin(u*Math.PI)*150,17,0,7);x.fill()}}
+  if(um>=0&&um<=1){if(orb)HSKY.orb(x,1,w*(.1+.8*um),Ys-20-Math.sin(um*Math.PI)*150,12);else{x.fillStyle='#e8ecf5';x.beginPath();x.arc(w*(.1+.8*um),Ys-20-Math.sin(um*Math.PI)*150,11,0,7);x.fill()}}
   x.fillStyle=`rgba(255,255,255,${.12+.4*day})`;for(let i=0;i<4;i++){const q=(((i*170-rx*K*.1)%(w+200))+w+200)%(w+200)-100;x.beginPath();x.ellipse(q,Ys-110-i*22,46,12,0,0,7);x.ellipse(q+25,Ys-118-i*22,28,10,0,0,7);x.fill()}
   for(const[f,c0,c1,hh]of(SKY?SKY.BG:[[.25,'#0c1630','#5b7794',70],[.5,'#0f2418','#4f9a4a',38]])){x.fillStyle=mix(c0,c1,day);x.beginPath();x.moveTo(0,Ys);for(let px=0;px<=w+20;px+=20)x.lineTo(px,Ys-14-hh*(.5+.3*Math.sin((px+rx*K*f)*.012)+.2*Math.sin((px+rx*K*f)*.031)));x.lineTo(w,Ys);x.fill()}EV('world.sky',{x,w,h,cx,Ys,rx,ry,ts,dt,day,hr,K})}
  const hill=!!(window.HILL&&HILL.vis(rx-cx/K,rx+(w-cx)/K)),hp=[];const hillPath=()=>{x.beginPath();x.moveTo(0,h+30);for(let i=0;i<hp.length;i++)x.lineTo(i*6,hp[i]);x.lineTo((hp.length-1)*6,h+30);x.closePath()};
@@ -563,8 +564,9 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
   if(hl){lp();x.fill()}else x.fillRect(0,a,w,b-a);
   x.save();if(hl)lp();else{x.beginPath();x.rect(0,a,w,b-a)}x.clip();const wx=rx*K,wy=ry*K,i0=Math.floor((wx-cx)/80),j0=Math.floor((wy-cy)/80);
   // a réteg szemcsés textúrája: előre megrajzolt, ismétlődő minta (képkockánként ~600 apró alakzat helyett egyetlen kitöltés)
-  if(!turbo){const t=texP(x,li),ox=((cx-wx)%320+320)%320,oy=((cy-wy)%320+320)%320;if(t){try{t.p.setTransform(new DOMMatrix([1/t.dp,0,0,1/t.dp,ox,oy]))}catch(e){}x.fillStyle=t.p;const yt=hl?Math.max(0,Math.min(...tp)):a;x.fillRect(0,yt,w,b-yt)}}
+  if(!turbo){const t=texP(x,li),ox=((cx-wx)%320+320)%320,oy=((cy-wy)%320+320)%320;if(t){let M=null;try{M=new DOMMatrix([1/t.dp,0,0,1/t.dp,ox,oy]);t.p.setTransform(M)}catch(e){}x.fillStyle=t.p;const yt=hl?Math.max(0,Math.min(...tp)):a;if(wbx)x.imageSmoothingEnabled=false;x.fillRect(0,yt,w,b-yt);if(wbx&&window.HTEX)HTEX.glowFill(x,li,M,0,yt,w,b-yt,ts)}}
   /* v5.90: rétegzettség (js/strata.js) */if(!turbo&&!hl&&window.STRA)try{STRA.draw(x,li,a,b,w,cx,rx,ry,K,cy)}catch(e){DBG.err='strata: '+(e.message||e)}
+  if(wbx&&window.HTEX)HTEX.glowFlush(x,ts);/* v6.00: Dioráma: izzó repedések a rétegsávok fölött (az aknát és a gépet utána rajzoljuk rá) */
   x.restore()});if(hill)x.restore();
  if(hill){const gc=mix('#1a3a1a','#4f9a3c',day),rc=mix('#3a302c','#8a7a6e',day);x.lineWidth=6;x.lineCap='round';for(let i=1;i<hp.length;i++){const m=rx+(i*6-cx)/K;x.strokeStyle=mix(gc,rc,HILL.zone(m));x.beginPath();x.moveTo((i-1)*6,hp[i-1]-2.5);x.lineTo(i*6,hp[i]-2.5);x.stroke()}
   if(window.HGFX){try{HGFX.surf({x,hp,cx,rx,K,Ys,w,h,day,ts})}catch(e){DBG.err='hillgfx: '+(e.message||e)}}}
@@ -580,16 +582,17 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
  const V={x,w,h,cx,cy,Ys,rx,ry,ts,dt,day,hr,SX,SY,lamp,GL,CN,K,dr,act,hh,zo};EV('world.back',V);
  // felszín: műhely (22×9 m), tartály, lámpaoszlop, ember (1,8 m), fák
  if(Ys>-170&&Ys<h+170){const Y0=Ys,lit=day<.55&&(!window.SRF||SRF.on('ws')),x0=SX(-46);
-  x.fillStyle='#7b6a58';x.fillRect(x0,Y0-90,220,90);x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let i=0;i<22;i++){x.beginPath();x.moveTo(x0+i*10,Y0-90);x.lineTo(x0+i*10,Y0);x.stroke()}
+  if(SKY&&window.HSKY){x.fillStyle=HSKY.brick(x,x0,Y0-90)||'#7f4a32';x.fillRect(x0,Y0-90,220,90);x.globalAlpha=.45*(1-day);x.fillStyle='#000';x.fillRect(x0,Y0-90,220,90);x.globalAlpha=1}/* v6.00: Dioráma: téglafal */
+  else{x.fillStyle='#7b6a58';x.fillRect(x0,Y0-90,220,90);x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let i=0;i<22;i++){x.beginPath();x.moveTo(x0+i*10,Y0-90);x.lineTo(x0+i*10,Y0);x.stroke()}}
   x.fillStyle='#4a4d52';x.beginPath();x.moveTo(x0-8,Y0-90);for(let i=0;i<3;i++){x.lineTo(x0+30+i*80,Y0-110);x.lineTo(x0+70+i*80,Y0-90)}x.lineTo(x0+228,Y0-90);x.closePath();x.fill();
   x.fillStyle='#55504a';x.fillRect(x0+12,Y0-150,14,60);x.fillStyle='#3a3630';x.fillRect(x0+9,Y0-153,20,5);
   x.fillStyle=lit?'#ffd66e':'#9ec7dc';[20,60,100,140].forEach(o=>{x.fillRect(x0+o,Y0-52,24,18);if(lit)lamp(x0+o+12,Y0-43,55,.7)});
-  x.fillStyle='#b8302c';x.fillRect(x0+40,Y0-86,100,16);x.fillStyle='#fff';x.font='bold 10px Georgia';x.fillText('DRILL UP MŰHELY',x0+46,Y0-74);
+  x.fillStyle=SKY?'#5a3a1e':'#b8302c';x.fillRect(x0+40,Y0-86,100,16);x.fillStyle='#fff';x.font='bold 10px Georgia';x.fillText('DRILL UP MŰHELY',x0+46,Y0-74);
   x.fillStyle=lit?'#c99a50':'#1a1511';x.fillRect(x0+160,Y0-45,52,45);x.fillStyle='#333';x.fillRect(x0+158,Y0-47,56,3);if(lit)lamp(x0+186,Y0-22,70,.85);
   const tx=SX(-21);x.fillStyle='#8c9aa5';x.fillRect(tx,Y0-32,56,26);x.beginPath();x.ellipse(tx,Y0-19,5,13,0,0,7);x.ellipse(tx+56,Y0-19,5,13,0,0,7);x.fill();x.fillStyle='#444';x.fillRect(tx+8,Y0-6,4,6);x.fillRect(tx+44,Y0-6,4,6);x.fillStyle='#fff';x.font='7px Georgia';x.fillText('ÜZEMANYAG',tx+7,Y0-17);
   const lp=SX(-13);x.fillStyle='#333';x.fillRect(lp-1.5,Y0-75,3,75);x.fillRect(lp-1.5,Y0-76,16,3);const lit0=day<.55&&(!window.SRF||SRF.on('lp0'));x.fillStyle=lit0?'#fff3b0':'#888';x.fillRect(lp+9,Y0-73,9,4);if(lit0){lamp(lp+13,Y0-70,170,.95);GL.push({x:lp+13,y:Y0-70,r:120,c:'255,220,140',i:.3})}
   const hm=SX(-24.2);x.fillStyle='#2b3a5c';x.fillRect(hm-3,Y0-9,2.5,9);x.fillRect(hm+.5,Y0-9,2.5,9);x.fillStyle='#e8742a';x.fillRect(hm-4,Y0-15,8,7);x.fillStyle='#f0c8a0';x.beginPath();x.arc(hm,Y0-18,3.2,0,7);x.fill();x.fillStyle='#f0b020';x.fillRect(hm-3.5,Y0-21.5,7,2);
-  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1;k++){const m=k*11+rnd(k)*6;if(m>-54&&m<210)continue;const Em=window.HILL?HILL.E(m):0;if(window.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;const tx2=SX(m),hh=60+rnd(k+5)*60,Yt=Y0-(Em-(window.HILL?HILL.e0:0))*K;x.fillStyle=mix('#12100a','#5a3b1e',day);x.fillRect(tx2-4,Yt-hh*.5,8,hh*.5);x.fillStyle=mix('#0a1a0c','#2f6b2a',day);x.beginPath();x.arc(tx2,Yt-hh*.62,hh*.32,0,7);x.arc(tx2-hh*.16,Yt-hh*.48,hh*.24,0,7);x.arc(tx2+hh*.16,Yt-hh*.48,hh*.24,0,7);x.fill()}}
+  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1;k++){const m=k*11+rnd(k)*6;if(m>-54&&m<210)continue;const Em=window.HILL?HILL.E(m):0;if(window.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;const tx2=SX(m),hh=60+rnd(k+5)*60,Yt=Y0-(Em-(window.HILL?HILL.e0:0))*K;if(SKY&&window.HSKY){HSKY.pine(x,tx2,Yt,hh,day);continue}x.fillStyle=mix('#12100a','#5a3b1e',day);x.fillRect(tx2-4,Yt-hh*.5,8,hh*.5);x.fillStyle=mix('#0a1a0c','#2f6b2a',day);x.beginPath();x.arc(tx2,Yt-hh*.62,hh*.32,0,7);x.arc(tx2-hh*.16,Yt-hh*.48,hh*.24,0,7);x.arc(tx2+hh*.16,Yt-hh*.48,hh*.24,0,7);x.fill()}}
  if(Math.random()<dt*7)pr.push({x:-44.5,y:-12.5,vx:.7,vy:-1.2,l:3.5,t:'s'});
  // gép: tájolás (3D fordulás: yaw = jobb↔bal, fel↔le)
  const ld=(window.NET&&NET.falling)?(lastD='D'):dir!='idle'?(lastD=dir):lastD;
@@ -637,18 +640,18 @@ if(ry<1&&dir!='D'){angT=0;faceT=hf}const _ah=window.ARC?ARC.hd():null;if(_ah){an
  {const eL=window.VL&&VL.gl?VL.gl(dt):(window.ENG?Math.min(1,ENG.rpm*1.25):1);if(eL>.03){if(window.VL)VL.light({lw,lamp,CN,GL,fc,cA,sA,dr,eL,ts});else{const[a,b]=lw(-6.9,-.75);lamp(a,b,60,.5*eL);const[nx,ny]=lw(.5,0);CN.push({x:nx,y:ny,dx:fc*cA,dy:fc*sA,len:(dr?55:200)*eL,s:.5});lamp(nx,ny,dr?75:90,.9*eL);GL.push({x:nx,y:ny,r:80,c:'255,220,140',i:.25*eL})}}}
  const dsk=(window.Gov&&Gov.q<=1)?.5:.75,dkw=Math.max(1,xc.width*dsk|0);if(dk&&dk.width!=dkw)dk=null;if(!dk){dk=document.createElement('canvas');dk.width=dkw;dk.height=Math.max(1,xc.height*dsk|0)}
  const d2=dk.getContext('2d');d2.setTransform(dpw*dsk*zo,0,0,dpw*dsk*zo,0,0);d2.globalCompositeOperation='source-over';d2.clearRect(0,0,w,h);const ys=clamp(Ys,0,h);
- const skyA=`rgba(2,3,10,${(1-day)*(SKY?THEMEDATA.NIGHT_DARK:.74)})`,undA=`rgba(3,2,2,${.42+.33*Math.min(1,ry/150)})`;
+ const skyA=`rgba(2,3,10,${(1-day)*(SKY?THEMEDATA.NIGHT_DARK:.74)})`,undA=`rgba(3,2,2,${(.42+.33*Math.min(1,ry/150))*(wbx&&window.THEMEDATA?THEMEDATA.HTEX.UNDER_DARK*(1-THEMEDATA.HTEX.HOT_LIGHT*clamp((lerp(TT,ry)-600)/1200,0,1)):1)})`;/* v6.00: Dioráma: a forró mélyben a láva világít */
  if(hill&&hp.length>1){ // a domboknál a föld alatti sötétség a terepet követi (nem vízszintesen a viszonyítási szinten kezdődik)
   const gp=()=>{d2.beginPath();d2.moveTo(0,hp[0]);for(let i=1;i<hp.length;i++)d2.lineTo(i*6,hp[i])};gp();d2.lineTo((hp.length-1)*6,-5);d2.lineTo(0,-5);d2.closePath();d2.fillStyle=skyA;d2.fill();gp();d2.lineTo((hp.length-1)*6,h+5);d2.lineTo(0,h+5);d2.closePath();d2.fillStyle=undA;d2.fill()}
  else{d2.fillStyle=skyA;d2.fillRect(0,0,w,ys);d2.fillStyle=undA;d2.fillRect(0,ys,w,h-ys)}d2.globalCompositeOperation='destination-out';
- const blob=(c,l,a,col)=>{const s=RSPR(col);c.globalAlpha=Math.min(1,a);c.drawImage(s,l.x-l.r,l.y-l.r,l.r*2,l.r*2);c.globalAlpha=1};LT.forEach(l=>blob(d2,l,l.i,'0,0,0'));
+ const blob=(c,l,a,col)=>{const s=RSPR(col);c.globalAlpha=Math.min(1,a);c.drawImage(s,l.x-l.r,l.y-l.r,l.r*2,l.r*2);c.globalAlpha=1};LT.forEach(l=>blob(d2,l,l.i,'0,0,0'));if(wbx&&window.HTEX)HTEX.glowHole(d2,ts);
  const cone=(c,ctx,fill)=>{const e1=[c.dx*Math.cos(c.s)-c.dy*Math.sin(c.s),c.dx*Math.sin(c.s)+c.dy*Math.cos(c.s)],e2=[c.dx*Math.cos(c.s)+c.dy*Math.sin(c.s),-c.dx*Math.sin(c.s)+c.dy*Math.cos(c.s)],q=ctx.createLinearGradient(c.x,c.y,c.x+c.dx*c.len,c.y+c.dy*c.len);q.addColorStop(0,fill);q.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=q;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.x+e1[0]*c.len,c.y+e1[1]*c.len);ctx.lineTo(c.x+e2[0]*c.len,c.y+e2[1]*c.len);ctx.fill()};
  CN.forEach(c=>cone(c,d2,'rgba(0,0,0,.95)'));x.drawImage(dk,0,0,w,h);
  x.globalCompositeOperation='lighter';LT.forEach(l=>blob(x,l,l.i*.11,'255,190,100'));
  GL.forEach(l=>blob(x,l,l.i,l.c));CN.forEach(c=>cone(c,x,'rgba(255,230,160,.22)'));x.globalCompositeOperation='source-over';
- const T=window.VOL?VOL.tm(S.x,ry,lerp(TT,ry)):lerp(TT,ry);if(ry>0){const ha=Math.min(.35,T/6000*.45);if(ha>.012){x.fillStyle=`rgba(255,70,0,${ha})`;x.fillRect(0,0,w,h)}}
+ const T=window.VOL?VOL.tm(S.x,ry,lerp(TT,ry)):lerp(TT,ry);if(ry>0){const ha=Math.min(.35,T/6000*.45)*(wbx&&window.THEMEDATA?THEMEDATA.HTEX.HEAT_TINT:1);/* v6.00: Dioráma: a kő sötét marad, a repedések világítanak */if(ha>.012){x.fillStyle=`rgba(255,70,0,${ha})`;x.fillRect(0,0,w,h)}}
  if(turbo){const dd2=DV[dir]||[0,0];x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.5;for(let i=0;i<30;i++){const q=(ts*(.9+i%5*.15)/400+i*.37)%1,px=dd2[0]?(dd2[0]>0?1-q:q)*(w+80)-40:(i*83.7)%w,py=dd2[1]?(dd2[1]>0?1-q:q)*(h+80)-40:(i*47.3)%h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(dd2[0]?40:0),py+(dd2[1]?40:0));x.stroke()}}
- if(wx){try{x=HDFX.post(cv,wx,V,LT,T)||cv.getContext('2d',{alpha:false})}catch(e){DBG.err='hd2d: '+(e.message||e);x=cv.getContext('2d',{alpha:false})}V.x=x}
+ if(wbx){try{x=HDFX.post(cv,wbx,V,LT,T)||cv.getContext('2d',{alpha:false})}catch(e){DBG.err='hd2d: '+(e.message||e);x=cv.getContext('2d',{alpha:false})}V.x=x}
  if(window.ZM)ZM.reset(x,dp*ds);else x.setTransform(dp*ds,0,0,dp*ds,0,0);
  if(zo!==1||ds!==1){w=W0/ds;h=H0/ds;hv=Math.max(120,h-(window.HUDB||0)/ds);cx*=zo/ds;cy*=zo/ds;V.w=w;V.h=h;V.cx=cx;V.cy=cy}/* innentől a kijelzők valódi képpontban */
  if(window.CIN)CIN.post(x,w,h,ts,dt,day,ry);const cinOn=window.CIN&&CIN.on;

@@ -39,4 +39,28 @@ t('beállítás: kapcsoló a Kijelző és grafika csoportban, magyarul és angol
 t('utófeldolgozás: a fő ciklusban nincs „new”/tömb-literál/closure (zero-GC); a Dioráma ág hibánál visszaáll a valódi vászonra',()=>{const s=rd('js/hd2dfx.js'),i=s.indexOf(' pre('),j=s.indexOf('// meleg halo-folt'),k=s.indexOf(' post('),body=s.slice(i,j)+s.slice(k,s.indexOf('return m}',k));
  ok(!/\bnew\b|=>|\bfunction\b|\[\]|\{\}/.test(body.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/.*$/gm,'')),'allokáció a képkockában');
  ok(/catch\(e\)\{DBG\.err='hd2d: '/.test(rd('index.html')))});
+
+// ---- 2. szakasz: felszín és föld alatti világ
+t('felszín: hegy- és fenyőcsempék napszak-fokozatonként gyorsítótárazva (ugyanaz a fokozat = ugyanaz a kép), váltáskor ürül; ismeretlen napszak véges',()=>{const g=boot({store:{du_theme:'hd2d'}}),H=g.sb.HSKY;
+ for(const l of g.sb.THEMEDATA.HSKY.L){const a=H.tile(l,.5),b=H.tile(l,.52);ok(a&&a===b,l);ok(a.tw===g.sb.THEMEDATA.HSKY.TW&&a.th>0)}
+ ok(H.tile('mt',0)!==H.tile('mt',1),'nappal más, mint éjjel');ok(H.tile('mt',NaN));g.sb.THEME.set('classic');eq(Object.keys(H.tiles).length,0)});
+t('felszín: Dioráma ágak a hegyekre (complex.js), napra/holdra, fenyőkre és a téglafalra; klasszikusban a régi rajz',()=>{const ix=rd('index.html');
+ ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{HSKY\.para\(V\);return\}/.test(rd('js/complex.js')));ok(/if\(orb\)HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)HSKY\.orb\(x,1,/.test(ix));
+ ok(/if\(SKY&&window\.HSKY\)\{HSKY\.pine\(x,tx2,Yt,hh,day\);continue\}/.test(ix));ok(/HSKY\.brick\(x,x0,Y0-90\)/.test(ix)&&/else\{x\.fillStyle='#7b6a58'/.test(ix))});
+t('föld alatt: minden rétegnek pixeles csempéje van (216 képpont = 320 CSS-képpont), izzás csak az alsó köpenyben és a D″ rétegben',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,D=g.sb.THEMEDATA.HTEX,P=g.sb.P||null;const ctx=g.cv.getContext();
+ for(let i=0;i<g.T.LY.length;i++){const t=X.tile(ctx,i);ok(t&&t.c,'csempe '+i);near(t.dp,D.TP/D.TS,1e-12);ok(X.tile(ctx,i)===t,'gyorsítótár '+i)}
+ for(let i=0;i<g.T.LY.length;i++)eq(!!X.glow(ctx,i),D.GLOW_LY.includes(i),'izzás '+i);eq(X.tile(ctx,99),null)});
+t('izzás-sor: legfeljebb 8 hely, nem nő; üres vagy negatív magasság kimarad; a sötétítés-kivágás után kiürül',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,c=g.cv.getContext();
+ for(let i=0;i<20;i++)X.glowFill(c,7,null,0,0,100,50);eq(X.qn,8);eq(X.qL.length,8);X.glowFlush(c,0);eq(X.qd,8);X.glowHole(c,0);eq(X.qn,0);eq(X.qd,0);
+ X.glowFill(c,7,null,0,0,100,0);X.glowFill(c,7,null,0,0,100,-5);X.glowFill(c,3,null,0,0,100,50);eq(X.qn,0,'nem izzó réteg / üres terület kimarad');X.glowHole(c,0);for(const p of[0,1e9,NaN])ok(isFinite(X.pulse(p))||isNaN(p))});
+t('akna 2,5D fala: rövid vagy hiányzó pontsor nem dob hibát; a Dioráma ág a tunV/tunH-ban és a texP-ben; a puffer neve nem ütközik a rétegciklus wx változójával',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,c=g.cv.getContext();
+ X.wall(c,null,null,'#fff');X.wall(c,[[0,0]],[[1,1]],'#fff');X.wall(c,[[0,0],[0,10],[0,20]],[[40,0],[40,10],[40,20]],'#fff');const ix=rd('index.html');
+ eq((ix.match(/HTEX\.wall\(x,/g)||[]).length,2);ok(/function texP\(x,li\)\{if\(window\.HTEX&&window\.THEME&&THEME\.hd\(\)\)/.test(ix));ok(!/[^a-zA-Z_.]wx\?THEME|if\(wx\)|wx&&window/.test(ix),'a régi wx név nem maradt')});
+t('Dioráma föld alatt: fúrás 140 m-től a magig hibátlan képkocka, alagút oldalra is (tunH); a forró mélyben kevesebb sötétítés',()=>{
+ for(const d of[30,140,3000,25e3,200e3,500e3,8e5,2.8e6,4e6,6e6]){const g=run({du_theme:'hd2d'},(g,S)=>{S.x=0;S.depth=d;S.tn=[[0,0,0,d],[0,d,40,d]];S.tr=[['D',d]];S.fuel=5e4;S.st='D'});eq(g.frames(20,30),[],d+' m')}
+ ok(/HOT_LIGHT\*clamp\(\(lerp\(TT,ry\)-600\)\/1200,0,1\)/.test(rd('index.html')))});
+t('2. szakasz zero-GC: az akna-fal, az izzás és a parallaxis képkockánként nem hoz létre closure-t vagy szöveget',()=>{const tx=rd('js/hd2dtex.js'),sk=rd('js/hd2dsky.js');
+ const body=(s,a,b)=>{const i=s.indexOf(a);return s.slice(i,s.indexOf(b,i+a.length))};
+ for(const b of[body(tx,' glowFill(',' qd:0'),body(tx,' glowFlush(',' pulse('),body(tx,' paint(',' /* az akna'),body(tx,' wall(','};\nW.HTEX'),body(sk,' para(V)',' // derengés')])
+  ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+/.test(b),b.slice(0,40))});
 };

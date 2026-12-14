@@ -23,7 +23,7 @@ const THEME={
  set(k){THEME.cur=valid(k)?k:D.DEF;try{W.localStorage.setItem(D.LS,THEME.cur)}catch(e){}THEME.apply();THEME.flush()},
  apply(){try{const r=typeof document!=='undefined'&&document.documentElement;if(r&&r.dataset)r.dataset.theme=THEME.cur}catch(e){}},
  // váltáskor minden témafüggő gyorsítótár ürül (a következő képkocka újrarajzolja)
- flush(){THEME.buf=null;THEME.bx=null;try{if(typeof TEXL!=='undefined'&&TEXL&&TEXL.length!=null)TEXL.length=0}catch(e){}if(W.HDFX&&HDFX.flush)HDFX.flush()},
+ flush(){THEME.buf=null;THEME.bx=null;try{if(typeof TEXL!=='undefined'&&TEXL&&TEXL.length!=null)TEXL.length=0}catch(e){}if(W.HDFX&&HDFX.flush)HDFX.flush();if(W.HSKY&&HSKY.flush)HSKY.flush();if(W.HTEX&&HTEX.flush)HTEX.flush()},
  /* a világpuffer sűrűsége: 1/PIX_CSS, korlátok között; a kijelző sűrűségénél nem nagyobb; nagy kijelzőn a pufferméret korlátos */
  pd(dp,w,h){let p=cl(1/D.PIX_CSS,D.PIX_MIN_DP,D.PIX_MAX_DP);const d=+dp;if(d>0&&isFinite(d))p=Math.min(p,d);
   const a=(+w)*(+h)*p*p;if(a>D.MAX_BUF_PX&&isFinite(a))p*=Math.sqrt(D.MAX_BUF_PX/a);return p>0&&isFinite(p)?p:1},
