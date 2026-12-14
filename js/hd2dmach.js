@@ -1,0 +1,58 @@
+/* Drill Up – v6.00 Dioráma (HD-2D) téma, 3. szakasz: a gép réz-acél gőzgép külseje.
+   A klasszikus téma rajzát nem érinti: csak a gép körvonal-rétegén (OUTL, index.html) dolgozik, és csak hd2d módban.
+   - props(c): sárgaréz gőzcső karimákkal, rézdóm két kéménnyel, szegecssorok (gépi koordinátában, a test része → körvonalat kap)
+   - grade(c,bw,bh,m): réz színezés + meleg fátyol a gép képpontjain (a maszk megmarad), felső peremfény
+   - post(x,m,ts,lit): a körvonal után: meleg ablakfény éjjel és gőz a kéményekből (ezek nem kapnak sötét körvonalat)
+   Zero-GC: a segédvásznak újrahasznosulnak, színek és számok a data/theme.js THEMEDATA.HMACH alatt. */
+(function(W){
+'use strict';
+W.MODS=W.MODS||[];W.MODS.push('hd2dmach');
+const D=()=>W.THEMEDATA&&W.THEMEDATA.HMACH;
+let mk=null,rm=null;
+function cv(c,w,h){if(!c){if(typeof document==='undefined'||!document.createElement)return null;c=document.createElement('canvas')}if(c.width<w||c.height<h){c.width=Math.max(c.width,w);c.height=Math.max(c.height,h)}return c}
+// sárgaréz/réz henger vízszintesen: árnyék, alap, fénycsík (lapos pixel-árnyalás, színátmenet nélkül)
+function bar(c,P,x0,y,x1,r){c.fillStyle=P[0];c.fillRect(x0,y-r,x1-x0,2*r);c.fillStyle=P[1];c.fillRect(x0,y-r,x1-x0,r*1.3);c.fillStyle=P[2];c.fillRect(x0,y-r*.75,x1-x0,r*.35)}
+function vbar(c,P,x,y0,y1,r){c.fillStyle=P[0];c.fillRect(x-r,y1,2*r,y0-y1);c.fillStyle=P[1];c.fillRect(x-r,y1,r*1.3,y0-y1);c.fillStyle=P[2];c.fillRect(x-r*.7,y1,r*.4,y0-y1)}
+const HMACH={
+ on(){return !!(W.THEME&&THEME.hd()&&D())},
+ // a test kiegészítői (csak a pajzsos/TBM testen, mert a méretek ahhoz igazodnak); c transzformációja = a gép rendszere
+ props(c){const d=D();if(!d||!(W.TBM&&TBM.on&&TBM.on()))return;const L=TBM.L||0;c.save();if(L)c.translate(0,-L);
+  const C=d.COP,B=d.BRS,p=d.PIPE,dx=d.DOME[0],dy=d.DOME[1],dr=d.DOME[2];
+  // gőzcső a dómtól a csuklós szakaszig, karimákkal, a végén leágazás
+  bar(c,B,p[0],p[1],p[2],p[4]);vbar(c,B,p[2],p[3],p[1]-p[4],p[4]);
+  c.fillStyle=B[0];for(let fx=p[0]+d.FLANGE*.5;fx<p[2];fx+=d.FLANGE)c.fillRect(fx-.05,p[1]-p[4]*1.6,.1,p[4]*3.2);
+  c.fillStyle=B[2];for(let fx=p[0]+d.FLANGE*.5;fx<p[2];fx+=d.FLANGE)c.fillRect(fx-.05,p[1]-p[4]*1.6,.04,p[4]*3.2);
+  // kémények (a gőz a post-ban)
+  for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];vbar(c,C,s[0],s[1],s[2],s[3]);c.fillStyle=C[0];c.fillRect(s[0]-s[3]*1.5,s[2]-.06,s[3]*3,.14);c.fillStyle=C[2];c.fillRect(s[0]-s[3]*1.5,s[2]-.06,s[3]*3,.04)}
+  // rézdóm: félgömb sárgaréz övvel és csillanással
+  c.fillStyle=C[0];c.beginPath();c.arc(dx,dy,dr,Math.PI,0);c.closePath();c.fill();
+  c.fillStyle=C[1];c.beginPath();c.arc(dx-dr*.08,dy,dr*.86,Math.PI,0);c.closePath();c.fill();
+  c.fillStyle=C[2];c.beginPath();c.arc(dx-dr*.3,dy-dr*.45,dr*.28,0,7);c.fill();c.fillStyle=C[3];c.fillRect(dx-dr*.42,dy-dr*.62,dr*.14,dr*.14);
+  c.fillStyle=B[1];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.12);c.fillStyle=B[3];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.035);
+  // szegecssorok
+  const r=d.RIVET;c.fillStyle=B[2];for(let rx=r[0];rx<=r[1];rx+=r[2]){c.fillRect(rx-r[5],r[3]-r[5],2*r[5],2*r[5]);c.fillRect(rx-r[5],r[4]-r[5],2*r[5],2*r[5])}
+  c.restore()},
+ // a kész gépréteg (képpontokban, 0..bw × 0..bh) színezése; m = a gép transzformációja (méret a peremfényhez)
+ grade(c,bw,bh,m){const d=D();if(!d||!(bw>0&&bh>0))return;mk=cv(mk,bw,bh);rm=cv(rm,bw,bh);if(!mk||!rm)return;const g=mk.getContext('2d'),q=rm.getContext('2d');if(!g||!q)return;
+  c.save();c.setTransform(1,0,0,1,0,0);
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,bw,bh);g.drawImage(c.canvas,0,0,bw,bh,0,0,bw,bh);
+  c.globalCompositeOperation='color';c.globalAlpha=d.COL_A;c.fillStyle=d.COPPER;c.fillRect(0,0,bw,bh);
+  c.globalCompositeOperation='multiply';c.globalAlpha=d.OV_A;c.fillStyle=d.WARM;c.fillRect(0,0,bw,bh);
+  c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(mk,0,0,bw,bh,0,0,bw,bh);
+  // peremfény: a maszk mínusz a lefelé tolt maszk = a felső él sávja
+  const sc=Math.hypot(m.a,m.b),o=Math.max(1,Math.round(sc*d.RIM_M)),ux=m.c/(Math.hypot(m.c,m.d)||1),uy=m.d/(Math.hypot(m.c,m.d)||1);
+  q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,bw,bh);q.drawImage(mk,0,0,bw,bh,0,0,bw,bh);
+  q.globalCompositeOperation='source-in';q.fillStyle=d.RIM;q.fillRect(0,0,bw,bh);
+  q.globalCompositeOperation='destination-out';q.drawImage(mk,0,0,bw,bh,Math.round(ux*o),Math.round(uy*o),bw,bh);
+  c.globalCompositeOperation='lighter';c.globalAlpha=d.RIM_A;c.drawImage(rm,0,0,bw,bh,0,0,bw,bh);
+  c.restore()},
+ // a körvonal után, a fő vásznon (x transzformációja = m): ablakfény és gőz
+ post(x,m,ts,lit){const d=D();if(!d)return;const TB=!!(W.TBM&&TBM.on&&TBM.on()),L=TB?(TBM.L||0):0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);if(L)x.translate(0,-L);
+  if(lit){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
+  if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS;x.fillStyle=d.STEAM_C;
+   for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=d.STEAM_A*(1-ph)*(ph<.08?ph/.08:1);
+    x.beginPath();x.arc(s[0]-ph*.7-Math.sin(ph*6+i)*.12,s[2]-.1-ph*d.STEAM_RISE,r0+(r1-r0)*ph,0,7);x.fill()}}}
+  x.restore()}
+};
+W.HMACH=HMACH;
+})(typeof window!=='undefined'?window:globalThis);

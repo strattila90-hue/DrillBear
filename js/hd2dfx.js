@@ -16,7 +16,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const fr=s=>{const v=Math.sin(s*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 // részecske-fajták
 const K_DUST=0,K_EMB=1,K_SPORE=2;
-const HDFX={
+const HDFX={lt0:0,lt1:0,
  p:new Float32Array(N*F),seed:1,kind:-1,lx:NaN,ly:NaN,
  vg:null,vgK:-1,vgX:null,bl:null,blx:null,spr:null,
  flush(){HDFX.vg=null;HDFX.vgK=-1;HDFX.vgX=null;HDFX.bl=null;HDFX.blx=null;HDFX.kind=-1},
@@ -69,8 +69,9 @@ const HDFX={
   /* a világ transzformációja: dpw·zo, és ha a koppintásos nagyítás (ZM) él, annak szorzója és eltolása is */
   const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,zm=W.ZM&&ZM.az>0&&isFinite(ZM.az)?ZM:null,s=k*dpw*zo,zz=zm?zm.az:1;
   if(q>=1&&LT&&LT.length){m.setTransform(s*zz,0,0,s*zz,zm?s*zm.atx:0,zm?s*zm.aty:0);m.globalCompositeOperation='screen';const sp=HDFX.sprite();
-   for(let i=0;i<LT.length;i++){const l=LT[i],r=l.r*D.BLOOM_R,a=cl(l.i*D.BLOOM_A,0,1);if(a<.01)continue;m.globalAlpha=a;m.drawImage(sp,l.x-r,l.y-r,r*2,r*2)}
+   for(let i=0;i<LT.length;i++){if(i>=HDFX.lt0&&i<HDFX.lt1)continue;const l=LT[i],r=l.r*D.BLOOM_R,a=cl(l.i*D.BLOOM_A,0,1);if(a<.01)continue;m.globalAlpha=a;m.drawImage(sp,l.x-r,l.y-r,r*2,r*2)}
    m.globalAlpha=1;m.globalCompositeOperation='source-over';m.setTransform(1,0,0,1,0,0)}
+  HDFX.lt0=HDFX.lt1=0;// a gép lámpáinak tartománya képkockánként újra beállítódik (index.html, VL.light)
   // makett-homály: a kicsinyített puffer simítva, a sávokban lépcsőzetesen halványítva
   if(q>=1){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
    if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}

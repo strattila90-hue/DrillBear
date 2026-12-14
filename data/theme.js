@@ -74,6 +74,26 @@ W.THEMEDATA=Object.freeze({
   HOT_LIGHT:.55,                // forró mélységben ennyivel kevesebb sötétítés (a láva világít)
   HEAT_TINT:.4                  // a forróság narancs színezése Dioráma módban ennyire erős (a klasszikushoz képest)
  }),
+ // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
+ HMACH:Object.freeze({
+  COPPER:'#b8642c',COL_A:.55,   // a test színezése: réz árnyalat 'color' keveréssel, ennyire erős (a fényesség marad)
+  WARM:'#c98a5a',OV_A:.5,       // meleg 'multiply' fátyol: sötétebb, telítettebb réz (éjjel se fakuljon ki)
+  RIM:'#ffe0a8',RIM_A:.5,RIM_M:.07,// peremfény a felső élen: szín, erősség, vastagság méterben (legalább 1 képpont)
+  COP:Object.freeze(['#6a3418','#b8622c','#e8a060','#ffd8a0']),// réz: árnyék, alap, fény, csillanás
+  BRS:Object.freeze(['#5a4410','#b08a2a','#e6c45a','#fff0b0']),// sárgaréz
+  IRON:'#2a2622',
+  DOME:Object.freeze([-9.75,-1.95,.46]),// gőzdóm: középpont x, talp y, sugár
+  STACKS:Object.freeze([Object.freeze([-9.95,-2.35,-3.15,.11]),Object.freeze([-9.5,-2.35,-2.95,.09])]),// kémények: x, alj, tető, félszélesség
+  PIPE:Object.freeze([-9.3,-2.12,-6.05,-1.7,.08]),// sárgaréz gőzcső: kezdet x, magasság y, vég x, leágazás alja y, félvastagság
+  FLANGE:1.05,                  // karimák távolsága a csövön (m)
+  RIVET:Object.freeze([-13,-6,.38,-1.78,1.18,.045]),// szegecssorok: x-tól, x-ig, lépés, felső y, alsó y, sugár
+  WIN:Object.freeze([-9.05,-1.15,3.05,.9]),// kabinablakok együtt (x, y, szélesség, magasság)
+  WIN_A:.22,WIN_C:'rgba(255,200,120,1)',// éjjeli meleg ablakfény
+  STEAM_N:5,STEAM_MS:2600,STEAM_RISE:2.2,STEAM_R:Object.freeze([.16,.62]),STEAM_A:.5,STEAM_C:'rgba(236,232,224,1)',// gőz a kéményekből
+  CONE:'rgba(255,214,128,.3)',  // a fényszórók fénykúpja (meleg, erősebb a klasszikusnál)
+  CONE0:.14,                    // a kúp hosszának ennyi részén erősödik fel (a gép teste fölött átlátszó marad)
+  SURF_SFY:.03                  // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
+ }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja
  LY:Object.freeze([
   '#4e3420',   // talaj: sötét humusz
