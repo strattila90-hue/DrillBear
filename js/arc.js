@@ -37,7 +37,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
  cap(d){const p=ARC.pl;return p?Math.min(d,Math.max(1e-6,p.rem)):d},
  // egy megtett lépés után: szakasz-váltás
  after(d){const p=ARC.pl;if(!p||!(d>0))return;p.rem-=d;
-  if(p.rem<=1e-6){p.i++;if(p.i>=p.legs.length){S.st=p.tgt;S.ahd=p.tgt;ARC.pl=null;ARC.hv=VEC[p.tgt].slice();ARC.hk=1}else{S.st=p.legs[p.i][0];p.rem=p.legs[p.i][1]}}},
+  if(p.rem<=1e-6){p.i++;if(p.i>=p.legs.length&&p.next){/* v5.98: U-kanyar – a második negyedív azonnal indul */const l2=ARC.legs(p.tgt,p.next,ARC.R,ARC.N);ARC.pl={legs:l2,i:0,rem:l2[0][1],tgt:p.next,cur:p.tgt};S.st=l2[0][0];S.ahd=p.next}else if(p.i>=p.legs.length){S.st=p.tgt;S.ahd=p.tgt;ARC.pl=null;ARC.hv=VEC[p.tgt].slice();ARC.hk=1}else{S.st=p.legs[p.i][0];p.rem=p.legs[p.i][1]}}},
  // a gép irányvektora (simított): az ív érintőjét közelíti
  upd(){if(typeof S==='undefined'||!S)return;const x=S.x,d=S.depth,pp=ARC.pp;ARC.pp=[x,d];
   const axv=()=>{const c=ARC.dir();return c&&VEC[c]?{v:VEC[c].slice(),k:1}:{v:[1,0],k:0}};

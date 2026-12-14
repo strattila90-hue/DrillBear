@@ -45,6 +45,23 @@ W.PHYSDATA=Object.freeze({
  SLIP_WARN_A:.35,           // figyelmeztetés: elakadás
  SLIP_WARN_F:.75,           // figyelmeztetés: kritikus szárfáradás
  SLIP_LIFE_FALLBACK_M:1e3,  // fej-élettartam, ha a bits.js nincs betöltve, m
+ // felfelé fúrás és felszínre tolás (core/physics/updrill.js, v5.98)
+ //   energia: méterenként a kőzet kifúrása (e·A) mellett a gépet is emelni kell (m·g/CLIMB_EFF) → v_fel = P / (e·A + m·g/CLIMB_EFF)
+ //   tapadás: a fal ellen feszülő talpak súrlódása tartja a gépet: F_max = μ·p·A_talp·n_talp; ha m·g ≥ F_max, a gép megcsúszik (nem halad)
+ GRIP_MU:.4,                // acél talp – kőzet súrlódási tényező
+ GRIP_P_PA:35e6,            // a feszítő hidraulika legnagyobb nyomása, Pa (ipari határ ~35 MPa)
+ GRIP_A_M2:1.2,             // egy talp felülete, m²
+ GRIP_PADS:4,               // talpak száma
+ UP_WARN_HOLD:.15,          // e tartalék alatt (1 − m·g/F_max) figyelmeztetés: a gép alig bírja magát
+ //   felszínre tolás: két pár teleszkópos oldalkar tolja ki a gépet; olajnyomás p = m·g / (n·A_henger)
+ ARM_N:4,                   // oldalkarok száma
+ ARM_BORE_M:.8,             // munkahenger furata, m
+ ARM_P_MAX_PA:35e6,         // a karok hidraulikájának határa, Pa – fölötte a karok nem bírják (csörlő kell)
+ SURF_CRACK_S:1.2,          // áttörés: a föld megreped, kipúposodik, s
+ SURF_PUSH_S:2.6,           // kitolás a lyukból, s
+ SURF_TILT_S:2.2,           // ledöntés a lyuk mellé (vízszintesre), s
+ SURF_FOLD_S:1,             // a karok behajlanak, s
+ SURF_LIFT_M:14.8,          // ennyivel tolják ki a gépet (a gép hossza), m
  // időlépés (CLAUDE.md 2.3): valós idejű ciklus fix lépéssel, hosszú szünet/offline idő nagy lépésekben
  FIXED_DT_S:1/60,           // a valós idejű fizika lépésköze, s
  CATCHUP_S:.25,             // ennél hosszabb kimaradás (háttér, alvás, offline) felzárkóztató integrálás, s

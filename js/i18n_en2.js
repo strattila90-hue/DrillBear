@@ -334,5 +334,6 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "⚠ A fúrószár kritikusan kifáradt – hamarosan eltörik! Csökkentsd a terhelést, és cseréld vagy javítsd a fejet a bázison.":"⚠ The drill string is critically fatigued – it will break soon! Reduce the load and replace or repair the bit at base.",
 "💥 A fúrószár eltört a stick-slip rezgéstől – a fúrás leállt. Menj haza (⌂), és cseréld vagy javítsd a fúrófejet.":"💥 The drill string broke from stick-slip vibration – drilling stopped. Go home (⌂) and replace or repair the drill bit.",
 "⏸ Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.":"⏸ While you were away the weight on bit (WOB) was automatic – your manual setting is active again."
+,"🦾 A hidraulikus karok éppen kitolják a gépet…":"🦾 The hydraulic arms are pushing the machine out…"
 });W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s']]);
 })(typeof window!=='undefined'?window:globalThis);
