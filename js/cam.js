@@ -7,15 +7,42 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('cam');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
-const CAM={z:1,ox:0,oy:0,t:0,
+// v5.99: közeli kamera föld alatt – fúrás közben 2× közelebb; nehéz fúrásnál, veszélynél, akadály előtt magától visszatávolít
+const CLOSE_Z=2,CLOSE_MIN_D=8,CLOSE_HOLD_S=4,ALERT_HZ=4,LOOK_AHEAD_M=30,LOOK_STEP_M=5,HARD_R=.85,SLIP_A=.3,Z_IN=1.4,Z_OUT=6,Z_FAR=4;
+const HEAD_BIAS=.4;
+const DV={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]};
+const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
+ // be van-e kapcsolva a közeli kamera (Beállítások, alapból BE)
+ closeOn(){try{return S.set.ccam!==0}catch(e){return false}},
+ // miért kell most távolítani ('' = nem kell); legfeljebb ALERT_HZ-szer másodpercenként hívódik
+ alert(){try{
+  if(W.NET&&NET.falling)return 'fall';if(W.WIN&&WIN.on())return 'winch';if(W.SFP&&SFP.on())return 'surf';if(W.ARC&&ARC.pl)return 'arc';if(W.HYD&&HYD.on&&HYD.on())return 'hyd';
+  if(W.LAVA&&LAVA.in())return 'lava';
+  const drill=S.mode==='drill';if(drill&&typeof HEAT!=='undefined'&&HEAT>=HARD_R)return 'hard';
+  if(drill&&W.SSL&&SSL.last&&SSL.last.a>=SLIP_A)return 'slip';
+  if(W.HZH&&HZH.last&&/(^|\|)[12]:/.test(HZH.last))return 'haz';
+  const d=DV[S.st];if(!d)return '';
+  const cap=W.BIT?BIT.cap():(typeof HD!=='undefined'?HD[S.u.f][1]:1e9),cs=W.CAV&&CAV.near?CAV.near(S.x-LOOK_AHEAD_M,S.x+LOOK_AHEAD_M,S.depth-LOOK_AHEAD_M,S.depth+LOOK_AHEAD_M):null;
+  for(let k=LOOK_STEP_M;k<=LOOK_AHEAD_M;k+=LOOK_STEP_M){const px=S.x+d[0]*k,pd=S.depth+d[1]*k;if(pd<0)break;
+   if(W.LAVA&&LAVA.where&&LAVA.where(px,pd))return 'lava';
+   if(cs)for(let i=0;i<cs.length;i++)if(CAV.inside(cs[i],px,pd))return 'cave';
+   if(drill&&W.NET&&NET.free(px,pd))return 'tunnel';
+   if(drill&&d[1]!==0&&typeof layer==='function'&&typeof HR!=='undefined'){const Ln=layer(pd),h=HR[LY.indexOf(Ln)];if(h>cap*HARD_R)return 'rock'}}
+  return ''}catch(e){return ''}},
+ // a célnagyítás: távoli nézet 0,55; föld alatt, ha nincs veszély, CLOSE_Z; különben 1
+ target(dt){if(CAM.far()&&!(W.CIN&&CIN.on))return .55;
+  let deep=false;try{deep=CAM.closeOn()&&!(W.CIN&&CIN.on)&&(+S.depth||0)>CLOSE_MIN_D&&!(typeof base==='function'&&base())}catch(e){}
+  if(!deep){CAM.hold=0;CAM.why='';return 1}
+  CAM.ack+=dt;if(CAM.ack>=1/ALERT_HZ){CAM.ack=0;CAM.why=CAM.alert();if(CAM.why)CAM.hold=CLOSE_HOLD_S}
+  CAM.hold=Math.max(0,CAM.hold-dt);return CAM.hold>0?1:CLOSE_Z},
  far(){try{return S.set&&S.set.far===1}catch(e){return false}},
  // a rajzoló ezt kérdezi: a világ kicsinyítése (1 = normál)
  zoom(){return CAM.z},
  toggle(){try{S.set.far=CAM.far()?0:1;if(W.FEEL)FEEL.hap(10);toast(CAM.far()?'🔭 Távoli nézet':'🎯 Közeli nézet')}catch(e){}CAM.ui(true)},
  // képkockánként: a zoom simítása és a jármű közepének a kép közepére tolása (az előző képkocka szöge szerint)
- step(dt){const zt=CAM.far()&&!(W.CIN&&CIN.on)?.55:1;CAM.z+=(zt-CAM.z)*Math.min(1,dt*4);if(Math.abs(zt-CAM.z)<.002)CAM.z=zt;
+ step(dt){const zt=CAM.target(dt),rate=zt<.9||CAM.z<.9?Z_FAR:zt<CAM.z?Z_OUT:Z_IN;CAM.z+=(zt-CAM.z)*Math.min(1,dt*rate);if(Math.abs(zt-CAM.z)<.002)CAM.z=zt;
   let a=0,sc=1;try{a=typeof ang!=='undefined'?ang:0;sc=typeof yaw!=='undefined'?Math.cos(yaw):1}catch(e){}
-  const K=10,L=6.5*K,tx=L*sc*Math.cos(a),ty=L*sc*Math.sin(a)+CAM.sfy(),k=Math.min(1,dt*3.5);CAM.ox+=(tx-CAM.ox)*k;CAM.oy+=(ty-CAM.oy)*k},
+  const K=10,L=6.5*K*(1-HEAD_BIAS*Math.max(0,CAM.z-1)),/* v5.99: közelítéskor a kép közepe a fúrófej felé csúszik (több látszik a gép előtti kőzetből) */tx=L*sc*Math.cos(a),ty=L*sc*Math.sin(a)+CAM.sfy(),k=Math.min(1,dt*3.5);CAM.ox+=(tx-CAM.ox)*k;CAM.oy+=(ty-CAM.oy)*k},
  // v5.85: a felszínen (és 20 m-ig fokozatosan) a gép a látható kép alsó részére kerül: több ég, bázis és épület látszik, kevesebb üres föld
  sf(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on))return 0;return cl(1-Math.max(0,+S.depth||0)/20,0,1)}catch(e){return 0}},
  hv:0,hvT:0,

@@ -21,7 +21,7 @@ const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,pt
  // közvetlenül egy húzás / csippentés után a felengedés ne számítson koppintásnak
  busy(){return Date.now()-LOOK.gt<350},
  // koppintás (DESK.pt egységben) → a világ rajzának egysége (ebben vannak a koppintási téglalapok)
- map(px,py){const z=LOOK.z||1;return[px/z,py/z]},
+ map(px,py){const z=(LOOK.z||1)*(W.CAM&&CAM.z>1?CAM.z:1);return[px/z,py/z]}, // v5.99: a közeli kamera (CAM.z > 1) nagyítását is átszámolja
  // csak a Fúrás fülön, menü / fúrótorony / kisfilm / bevezető nélkül
  ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.RIG&&RIG.isOpen)return false;if(W.CIN&&CIN.on)return false;if(W.INTRO&&INTRO.on)return false;if(W.CUT&&CUT.on)return false;return true}catch(e){return false}},
  mark(){LOOK.last=LOOK.gt=Date.now();LOOK.fast=false;if(!LOOK.hinted){LOOK.hinted=true;try{if(!localStorage.getItem('drillup.lookhint')){localStorage.setItem('drillup.lookhint','1');toast('🔎 Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.')}}catch(e){}}},

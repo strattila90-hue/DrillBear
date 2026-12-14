@@ -628,6 +628,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 
 /* minitérkép: a játékkép tetején középen; koppintásra távoli/közeli nézet */
 #mmap{position:absolute;top:36px;left:calc(50% - 14px);transform:translateX(-50%);width:96px;height:64px;z-index:6;border-radius:10px;border:1.5px solid rgba(232,184,74,.75);box-shadow:0 4px 12px rgba(0,0,0,.55);background:#0e0b08;cursor:pointer;touch-action:manipulation}
+#mmap.fall{top:60px} /* v5.99: zuhanáskor a piros sáv alá */
 #mmap.far{border-color:#9fd8ff;box-shadow:0 0 0 2px rgba(159,216,255,.35),0 4px 12px rgba(0,0,0,.55)}
 body.cin #mmap{display:none!important}
 /* v5.60 – Kezelőpult újrarajzolva (ipari steampunk minta): szegecselt sárgaréz joystick-talp fekete gömbfejjel, réz keretes
