@@ -233,9 +233,10 @@ function odDig(v,n){const o=[];v=Math.max(0,+v||0);for(let i=0;i<n;i++){const p=
 function ctState(){const N=W.NET;if(!N||typeof S==='undefined'||!S)return{k:'idle',t:null};if(S.bkh)return{k:'grip',t:null};if(!N.falling){CT.eta=null;return{k:'idle',t:null}}
  const now=Date.now();if(!CT.eta||now-CT.et>200){try{CT.eta=N.eta?N.eta():null}catch(e){CT.eta=null}CT.et=now}
  const e=CT.eta,el=(now-CT.et)/1000;if(!e)return{k:'idle',t:null};
- if(e.auto)return{k:'auto',t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.brk)return{k:e.safe?'brk':'brkX',t:null};
- if(e.ok)return{k:'ok',t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.late)return{k:'late',t:0};
- const t=Math.max(0,e.t-CT.MARGIN-el);return{k:t<=0?'now':'cd',t}}
+ let m=null;try{m=Math.max(0,N.floor(S.x,S.depth)-S.depth);if(!isFinite(m))m=null}catch(er){m=null}
+ if(e.auto)return{k:'auto',m,t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.brk)return{k:e.safe?'brk':'brkX',t:null,m};
+ if(e.ok)return{k:'ok',m,t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.late)return{k:'late',t:0,m};
+ const t=Math.max(0,e.t-CT.MARGIN-el);return{k:t<=0?'now':'cd',t,m}}
 // felirat, lámpaszín, villogás
 const CTX={idle:['FÉKSZÁMLÁLÓ','BRAKE TIMER',''],grip:['RÖGZÍTVE','LOCKED','#4fd06a'],auto:['AUTO FÉK · TALAJIG','AUTO BRAKE · GROUND','#f0b030'],
  brk:['FÉKEZ · RENDBEN','BRAKING · OK','#4fd06a'],brkX:['FÉKEZ · ÜTKÖZIK!','BRAKING · IMPACT!','#ff3b2f',1],ok:['NEM KELL FÉK','NO BRAKE NEEDED','#4fd06a'],
@@ -266,8 +267,10 @@ function odDraw(force){const P=cvPrep('dOdC');if(!P)return;const v=Math.max(0,nu
  const D=odDig(v,7),cells=[];for(let i=6;i>=0;i--)cells.push([D[i][0],D[i][1],false,i===5||i===2?3:1]);ctRow(x,P.w,P.h,cells,'m')}
 function bcDraw(st,force){const I=ctInfo(st),b=document.getElementById('dBc');if(b)CDK.set(b,'bcl','dBc l'+I.lv,'className');const P=cvPrep('dBcC');if(!P)return;
  const blink=I.bl?Math.floor(Date.now()/250)%2:1,tv=st.t==null?null:Math.min(99.9,st.t);
- const key=P.k+'|'+st.k+'|'+(tv==null?'-':tv.toFixed(2))+'|'+blink+'|'+I.lc;if(!force&&!P.rs&&CT.bc===key)return;CT.bc=key;
- const x=P.x;x.setTransform(P.dp,0,0,P.dp,0,0);x.clearRect(0,0,P.w,P.h);ctFrame(x,P.w,P.h,I.lab,I.lc||'#4fd06a',!!I.lc&&!!blink);
+ const mv=st.m==null?null:Math.min(9999,st.m),key=P.k+'|'+st.k+'|'+(tv==null?'-':tv.toFixed(2))+'|'+(mv==null?'-':mv.toFixed(1))+'|'+blink+'|'+I.lc;if(!force&&!P.rs&&CT.bc===key)return;CT.bc=key;
+ const x=P.x;x.setTransform(P.dp,0,0,P.dp,0,0);x.clearRect(0,0,P.w,P.h);/* v5.99: zuhanás közben a dobok a talajig hátralévő MÉTERT mutatják (4 dob), a másodperc a felirat mögé kerül */
+ if(mv!=null){ctFrame(x,P.w,P.h,I.lab+(tv!=null?' · '+tv.toFixed(1).replace('.',EN()?'.':',')+' s':''),I.lc||'#4fd06a',!!I.lc&&!!blink);const D=odDig(mv,4),c4=[];for(let i=3;i>=0;i--)c4.push([D[i][0],D[i][1],mv<20&&i===0,1]);ctRow(x,P.w,P.h,c4,'m');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}return}
+ ctFrame(x,P.w,P.h,I.lab,I.lc||'#4fd06a',!!I.lc&&!!blink);
  /* két egész dob + piros tized dob (legfeljebb 99,9 mp) */let cells;if(tv==null)cells=[['–',0,false],['–',0,false],['–',0,true,3]];else{const D=odDig(tv*10,3);cells=[[D[2][0],D[2][1],false],[D[1][0],D[1][1],false],[D[0][0],D[0][1],true,3]]}
  ctRow(x,P.w,P.h,cells,'s');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}}
 // hangjelzés: 3-2-1 másodpercnél rövid csippanás, „MOST!” (és késő) pillanatában hosszabb, magasabb hang + rezgés

@@ -6,6 +6,7 @@
    Állapot: S.trk={m:anyag,own:[..],sk:kinézet,sko:[..],ash:0|1,lv:0..5}. Hiányzó mező = alapértelmezés (régi mentés változatlan). */
 (function(W){
 'use strict';
+const L2=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 W.MODS=W.MODS||[];W.MODS.push('tracks');
 const MAT=[
  {n:'Acél lánctalp',d:'Gyári, hegesztett szénacél lánctagok.',mu:0,wr:1,sp:1,heat:0,p:0,col:null},
@@ -54,7 +55,7 @@ const TRK={MAT,SKIN,FORGE,
  html(){const o=TRK.st(),b=TRK.isBase(),k=TRK.disc(),m=TRK.mat(),sk=TRK.skin(),pc=v=>Math.round((v-1)*100);
   let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya → nincs görgetés) */
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
-  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b><span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot ✔'):''}</span></div>
+  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b>${W.LVB?LVB.html({lv:o.m+1,max:MAT.length,tag:(()=>{try{const wv=W.WEAR?Math.round(WEAR.tk()*100):0;return L2('kopás','wear')+' '+wv+'%'}catch(e){return ''}})(),k:(()=>{try{const wv=W.WEAR?WEAR.tk():0;return wv>.6?'bad':wv>.3?'warn':'ok'}catch(e){return ''}})(),cls:'tkLvb'}):''}<span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot ✔'):''}</span></div>
   <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
   if(W.WEAR&&!wNew)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;

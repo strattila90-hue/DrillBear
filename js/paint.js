@@ -22,6 +22,7 @@ const PNT={T,
  buy(g,id){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('🎨 A műhely csak a bázison érhető el.');const e=PNT.find(g,id),o=PNT.st(),key=g+':'+e[0];
   if(e[2]&&o.own.indexOf(key)<0){if(S.cash<e[2])return toast('Nincs elég pénzed.');S.cash-=e[2];o.own.push(key);try{msg('🎨 Megvetted: '+e[1])}catch(x){}}
   o[g]=e[0];try{view()}catch(x){}},
+ cnt(){const o=PNT.st();let n=0,t=0;for(const g in T)for(const e of T[g]){t++;if(!e[2]||o.own.indexOf(g+':'+e[0])>=0)n++}return[n,t]}, // v5.99: feloldott / összes elem (a szint-jelvényhez)
  html(){const o=PNT.st(),b=(()=>{try{return!!base()}catch(e){return false}})();
   const grp=(g,tt)=>`<div class="mu" style="margin-top:8px"><b>${tt}</b></div>`+T[g].map(e=>{const sel=o[g]===e[0],own=!e[2]||o.own.indexOf(g+':'+e[0])>=0,
    lab=e[1]+(e[2]&&!own?' – '+e[2].toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft':'');

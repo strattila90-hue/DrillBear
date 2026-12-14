@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.99 – fall distance, close camera, level badges everywhere
+- **Falling**: a large "▼ 57 m – to the bottom" readout next to the machine (yellow under 50 m, flashing red under 20 m); the dashboard brake counter shows the metres left on its drums, with the seconds in its label; the minimap moves below the red fall strip so it no longer hides it.
+- **Close camera**: underground the view is 2× closer while drilling. It zooms back out by itself on hard rock, stick-slip, hazards, lava, caves, finished tunnels or harder layers ahead, while falling, turning, winching or surfacing — and stays out for 4 s after the danger is gone. Settings → Machine & controls → "Close camera while drilling".
+- **Level and quantity badges**: one badge style everywhere — level dots with "n/N" and a coloured quantity tag. Modules (seismograph level and probes, oil wells and fields, lab level and samples, unlocked paint items, dust generator state) show it without opening; engineering parts show "n/10"; spare drill bits, track material and wear, and depot tiles ("1/20") too.
+
 ## v5.98 – drilling upward, U-turn, hydraulic surfacing
 - **Drill-bit close-up** follows the drilling direction: rock scrolls past, cracks open ahead, cuttings flow back, the shield shakes on hard rock and flashes red on stick-slip; RPM and weight on bit are shown.
 - **Motion while drilling**: cuttings and dust stream past the machine, the body vibrates with the load.

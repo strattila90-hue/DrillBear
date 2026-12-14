@@ -6,6 +6,8 @@
 W.MODS=W.MODS||[];W.MODS.push('tunnels');
 const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[5,7,8.5,10,14,20,28,40,60,90],VMIN=1.6,SAFE=3;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „▼ X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
+const LT=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)
  tol(){return VTOL[(S.u&&S.u.h)|0]||VTOL[0]},lethalV(){const hp=Math.max(0,+S.hp||0);return NET.tol()*Math.sqrt(.36+hp/55)},
@@ -163,7 +165,7 @@ if(W.on){
   if(!NET.falling){NET.bk+=((S.bkh?1:clamp(+NET.bkIn||0,0,1))-NET.bk)*Math.min(1,dt/.25);NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,dt/.08);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
   NET.shake=Math.max(0,NET.shake-dt/.8);
   if(NET.falling&&NET.vz>12&&NET.bk<.5){NET.alarmT+=dt;if(NET.alarmT>.35){NET.alarmT=0;if(W.beep)beep(1500,.1,.1)}}
-  NET.t=(NET.t||0)+dt;if(NET.t>=.08){NET.t=0;try{aud()}catch(e){}const b=$('#bBK');if(b)b.classList.toggle('on',NET.bk>.1)}});
+  NET.t=(NET.t||0)+dt;if(NET.t>=.08){NET.t=0;try{aud()}catch(e){}const b=$('#bBK');if(b)b.classList.toggle('on',NET.bk>.1);const mm=$('#mmap');if(mm&&mm._fl!==NET.falling){mm._fl=NET.falling;mm.classList.toggle('fall',NET.falling)} /* v5.99: zuhanáskor a minitérkép a sáv alá húzódik */}});
  on('world.front',V=>{if(NET.bk>.2&&NET.vz>4&&V.lw){const n=V.dt*60*NET.bk*Math.min(1,NET.vz/30);for(let i=0;i<n+Math.random();i++)[-1,1].forEach(sg=>{const[a,b]=V.lw(-7.4,sg*1.95);pr.push({x:V.rx+(a-V.cx)/V.K,y:V.ry+(b-V.cy)/V.K,vx:(Math.random()-.5)*5,vy:(Math.random()-.3)*5,l:.3+Math.random()*.4,t:'sp'})});
    if(NET.bkT>1&&Math.random()<V.dt*8){const[a,b]=V.lw(-7.4,1.9);pr.push({x:V.rx+(a-V.cx)/V.K,y:V.ry+(b-V.cy)/V.K,vx:0,vy:-1.5,l:2,t:'k'})}}});
  on('hud',V=>{if(!NET.falling&&NET.bk<.05&&NET.shake<.02)return;const x=V.x,w=V.w;x.save();
@@ -174,7 +176,12 @@ if(W.on){
    x.textBaseline='middle';x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff6a4a';x.fillText('⚠ '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
    x.font='10px Georgia';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);
    x.font='9px Georgia';x.fillStyle='#bfb09a';const bx=X0+W2-182;x.fillText('ZUHANÓFÉK',bx,Y0+H2/2+.5);x.fillText('HŐ',bx+112,Y0+H2/2+.5);
-   x.fillStyle='#2a2118';x.fillRect(bx+54,Y0+7,54,6);x.fillRect(bx+126,Y0+7,48,6);x.fillStyle='#ffb020';x.fillRect(bx+54,Y0+7,54*NET.bk,6);x.fillStyle=NET.bkT>1?'#ff3b2f':'#f0a030';x.fillRect(bx+126,Y0+7,48*Math.min(1,NET.bkT),6);x.textBaseline='alphabetic'}
+   x.fillStyle='#2a2118';x.fillRect(bx+54,Y0+7,54,6);x.fillRect(bx+126,Y0+7,48,6);x.fillStyle='#ffb020';x.fillRect(bx+54,Y0+7,54*NET.bk,6);x.fillStyle=NET.bkT>1?'#ff3b2f':'#f0a030';x.fillRect(bx+126,Y0+7,48*Math.min(1,NET.bkT),6);x.textBaseline='alphabetic'
+   /* v5.99: nagy, jól olvasható „▼ 57 m” a gép mellett (a gép a kép közepén áll): 50 m alatt sárga, 20 m alatt pirosan villog */
+   {const fx=V.w/2+FALL_TAG_DX,fy=V.h/2-FALL_TAG_DY,warm=dist<FALL_RED_M?(Math.sin(V.ts/90)>0?'#ff3b2f':'#ffd0c8'):dist<FALL_YEL_M?'#ffc23a':'#f4ecdc';
+    x.font='800 26px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('▼ '+ds).width;
+    x.fillStyle='rgba(10,8,6,.82)';rr(x,fx-8,fy-19,tw+16,52,9);x.fill();x.strokeStyle=warm;x.lineWidth=1.6;x.stroke();x.fillStyle=warm;x.fillText('▼ '+ds,fx,fy+1);
+    x.font='700 10px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#d8c8a8';x.fillText(LT('a gödör aljáig','to the bottom'),fx+2,fy+23);x.textBaseline='alphabetic'}}
   if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }

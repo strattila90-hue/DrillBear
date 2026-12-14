@@ -30,7 +30,7 @@ const BIT={
  afterBuy(k){if(k!=='f')return;if(S.hs.length<MAXS)S.hs.push([S.hf,S.hw]);S.hf=S.u.f;S.hw=0}, // a régi fej a raktárba kerül
  reset(){S.hf=0;S.hw=0},
  html(){const b=base(),dis=b?'':'disabled',t=S.hf,w=S.hw;
-  let h=`<div class="card">🔩 <b>Fúrófej-raktár</b> <span class="mu">(${S.hs.length}/${MAXS})</span>${b?'':'<div class="mu bad">Csere, javítás és vásárlás csak a bázison.</div>'}
+  let h=`<div class="card">🔩 <b>Fúrófej-raktár</b> ${W.LVB?LVB.html({lv:S.hs.length,max:MAXS,tag:(W.I18N&&I18N.lang==='en'?'spare bits':'tartalék fej'),k:S.hs.length?'ok':'warn'}):`<span class="mu">(${S.hs.length}/${MAXS})</span>`}${b?'':'<div class="mu bad">Csere, javítás és vásárlás csak a bázison.</div>'}
   <div style="margin-top:8px"><b>Felszerelve:</b> ${HD[t][0]}<div class="mu">Kopás ${nf(w,1)}% · határ ${Math.round(BIT.cap())} MPa</div><div class="lad">${lad(1-w/100,0)}</div>
   <button class="b g" style="width:100%" ${b&&w>0&&S.cash>=repairPrice(t,w)?'':'disabled'} onclick="BIT.repair(-1)">Javítás – ${ft(repairPrice(t,w))}</button></div>`;
   S.hs.forEach((e,i)=>{h+=`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #3a2c20"><b>${HD[e[0]][0]}</b><div class="mu">Kopás ${nf(e[1],0)}% · ${e[1]<=0?'új':'használt'}</div><div class="row"><button class="b" ${dis} onclick="BIT.install(${i})">Felszerel</button><button class="b g" ${b&&e[1]>0&&S.cash>=repairPrice(e[0],e[1])?'':'disabled'} onclick="BIT.repair(${i})">Javít ${ft(repairPrice(e[0],e[1]))}</button><button class="b g" ${dis} onclick="BIT.sell(${i})">Elad</button></div></div>`});

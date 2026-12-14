@@ -101,12 +101,14 @@ BP.qs=function(){const L=BP.svcList();if(!L.length)return'';const b=base(),tot=L
 BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;return a};
 // összecsukható kártya: egyszerre egy van nyitva, az állapot az újrarajzolást is túléli
 BP.op=null;BP.tg=function(el){const k=el.getAttribute('data-k');if(el.open)BP.op=k;else if(BP.op===k)BP.op=null;if(el.open&&W.document){try{document.querySelectorAll('details.wsx[open]').forEach(d=>{if(d!==el)d.open=false})}catch(e){}}};
-BP.acc=function(k,sum,body){return`<details class="card wsx" data-k="${k}" ontoggle="BP.tg(this)"${BP.op===k?' open':''}><summary>${sum}</summary>${body}</details>`};
+BP.acc=function(k,sum,body,lb){return`<details class="card wsx" data-k="${k}" ontoggle="BP.tg(this)"${BP.op===k?' open':''}><summary${lb?' class="hasLvb"':''}>${sum}</summary>${body}</details>`};
 // egy kártyás modul-HTML (<div class="card">fejléc…</div>) → összecsukható; a „Megnyitás” belső lenyitó feleslegessé válik
-BP.wrap=function(html,k){const t=String(html||'').trim(),O='<div class="card">';if(!t.startsWith(O)||!t.endsWith('</div>'))return t;let body=t.slice(O.length,-6);
+BP.wrap=function(html,k,bdg){const t=String(html||'').trim(),O='<div class="card">';if(!t.startsWith(O)||!t.endsWith('</div>'))return t;let body=t.slice(O.length,-6);
  const m=body.search(/<br|<div|<details|<button|<table|<p[ >]/),sum=m>0?body.slice(0,m):body,rest=m>0?body.slice(m).replace(/^<br\s*\/?>/,''):'';
  const r2=rest.replace(/<details([^>]*)>\s*<summary([^>]*)>\s*Megnyitás\s*<\/summary>/g,'<details$1 open><summary class="wsxH">Megnyitás</summary>');
- return BP.acc(k,sum,r2)};
+ /* v5.99: egységes szint/mennyiség-jelvény a sor jobb szélén, lenyitás nélkül is (a régi „n/3” felirat helyett) */
+ let sm=sum;if(bdg){sm=sum.replace(/\s*<span class="mu">\d+\/\d+<\/span>/,'')+bdg}
+ return BP.acc(k,sm,r2,!!bdg)};
 // a Haladás-kártyák (beszámolók, pályafutás, kihívások, mérföldkövek) a Tudás fül tetején, összecsukva
 BP.prog=function(){try{const h=BP.extras.filter(f=>cat(f)==='p').map((f,i)=>BP.wrap(f(),'p'+i)).join('');return h?`<h3 class="kgH">${L('Haladás','Progress')}</h3>`+h:''}catch(e){return''}};
 const SUBS=[['g','gear','Gépészet','Engineering'],['k','wrench','Szerviz','Service'],['f','drill','Fúrófej','Drill bits'],['l','track','Lánctalp','Tracks'],['m','grid','Modulok','Modules']];
@@ -116,8 +118,8 @@ BP.html=function(){const b=base(),p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0],
  if(BP.sub==='k')return tabs+svc();
  if(BP.sub==='l'&&W.TRK)return tabs+TRK.html();
  if(BP.sub==='f')return tabs+BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join('');
- if(BP.sub==='m')return tabs+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k)).join('');
- const chips=BP.parts.map((q,k)=>{const li=S.u[q.k]||0,lm=q.t().length-1;return`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}</b><span>${q.s}</span><small class="bpdt">${dots(li,lm)}</small></button>`}).join('');
+ if(BP.sub==='m')return tabs+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join('');
+ const chips=BP.parts.map((q,k)=>{const li=S.u[q.k]||0,lm=q.t().length-1;return`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}</b><span>${q.s}</span><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></button>`}).join('');
  const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">${ic('up')}${L('Fejlesztés','Upgrade')} – ${ft(price)}</button>${!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:''}`:`<div class="mu ok bpm"><b>${L('Maximális szint','Maximum level')} ✔</b></div>`;
  return tabs+`<div class="bpg"><div class="bpL"><div class="bpw">${svg()}<div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div><div class="bpcs">${chips}</div></div>
  <div class="bpd" style="--c:${p.c}"><div class="bph"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)}</span></div><div class="bpp">${pips(i,mx)}</div>
