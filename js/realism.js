@@ -78,7 +78,8 @@ RZ.post=function(V){
  if(!RZ.on())return;const x=V.x,w=V.w,h=V.h,q=W.Gov?Gov.q:2,day=cl(V.day==null?1:V.day,0,1),hr=V.hr||12;
  const gold=day>0&&(hr<8||hr>17)?cl(1-Math.abs(((hr<8?hr:hr-12)-6.5))/2.2,0,1)*.5:0;
  if(gold>.01){x.save();x.globalCompositeOperation='soft-light';x.fillStyle=`rgba(255,140,50,${(.32*gold).toFixed(3)})`;x.fillRect(0,0,w,h);x.restore()}
- if(q>=2&&typeof document!=='undefined'&&document.createElement&&x.canvas){const c=x.canvas,tw=Math.max(8,c.width>>3),th=Math.max(8,c.height>>3);
+ /* v6.11: Dioráma módban a ragyogást a HDFX adja (fényforrás-halók); a teljes kép kicsinyítése itt képkockánként drága volt (lag) */
+ if(q>=2&&!(W.THEME&&THEME.hd&&THEME.hd())&&typeof document!=='undefined'&&document.createElement&&x.canvas){const c=x.canvas,tw=Math.max(8,c.width>>3),th=Math.max(8,c.height>>3);
   if(!RZ.tmp)RZ.tmp=document.createElement('canvas');const t=RZ.tmp;if(t.width!==tw||t.height!==th){t.width=tw;t.height=th;t._fresh=0}
   /* v5.93: a lekicsinyített fény-réteg MINDEN képkockán frissül, és közvetlenül, simítva nagyítjuk fel. Eddig csak minden 3. képkockán
      frissült egy tárolt teljes méretű képbe: mozgó fényeknél a ragyogás 20 Hz-cel lépcsőzött, ami laptopon villogásnak látszott. */

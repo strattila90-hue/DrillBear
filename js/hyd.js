@@ -28,7 +28,9 @@ const HYD={pose:null,seq:null,told:0,A:null,
  step(dt){try{
   if(typeof S==='undefined'||!S)return false;HYD.sync();
   const q=HYD.seq;
-  if(q){q.p=cl((Date.now()-q.t0)/q.dur,0,1);S.mode='';
+  if(q){/* v6.11: ha menet közben más irányt kér (pl. LE után JOBBRA), a mozdulat azonnal visszafordul a látható szögből – nem fejezi be a felállást, és nem indul el félig/teljesen felállva */
+   const want=S.st==='D'?1:(S.st==='L'||S.st==='R'||S.st==='H')?-1:0;if(want&&want!==q.dir&&S.depth<=1&&!(W.NET&&NET.falling)){HYD.start(want);return true}
+   q.p=cl((Date.now()-q.t0)/q.dur,0,1);S.mode='';
    if(Math.random()<dt*10&&q.p<.95)HYD.steam(1);
    if(q.p>=1){HYD.finish();return false}return true}
   if(!HYD.enabled()||(W.NET&&NET.falling))return false;
@@ -37,7 +39,8 @@ const HYD={pose:null,seq:null,told:0,A:null,
   if(surf&&st==='D'&&HYD.pose<.5){HYD.start(1);return true}
   // lefekvés: csak ha a gép már nem fordul (a fordulás közben a szög nem ugorhat); a haza-úton is megvárja a fordulás végét
   let turning=false;try{turning=!!(tl&&Date.now()-ldt<400)}catch(e){}
-  if(surf&&(st==='L'||st==='R'||st==='H')&&HYD.pose>=.5&&!turning){HYD.start(-1);return true}
+  // v6.11: álló (függőleges) gép a felszínen sosem indul vízszintesen – fordulás közben is lefekszik előbb (a látható szögből indul, nem ugrik)
+  if(surf&&(st==='L'||st==='R'||st==='H')&&HYD.pose>=.5&&(!turning||HYD.cur()>.3)){HYD.start(-1);return true}
   return false}catch(e){if(W.DBG)DBG.err='hyd: '+(e.message||e);HYD.seq=null;return false}},
  // hang: halk hidraulika-zümmögés, a hangnyomással együtt emelkedik
  snd(on){try{if(typeof AC==='undefined'||!AC||!(S.set.vol>0))return;

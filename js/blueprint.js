@@ -25,7 +25,7 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
  // ---- állandó váz: hátsó henger, karimák, ablakok, nyílás, korlát, antenna, tömlők, csuklós szakasz ----
  s+=`<g class="ln">${R(-12.2,-1.5,6.6,3,4)}<path d="${L(-12.2,-1.58,-12.2,1.58)}${L(-9.6,-1.58,-9.6,1.58)}${L(-5.7,-1.58,-5.7,1.58)}"/><path class="dash" d="${L(-12,-1.38,-5.8,-1.38)}${L(-12,1.31,-5.8,1.31)}" stroke-dasharray="1 5"/>`;
  for(let i=0;i<3;i++)s+=R(-9.1+i*1.05,-1.2,.95,.9,3)+`<path class="glass" d="${L(-9.1+i*1.05+.15,-.35,-9.1+i*1.05+.5,-1.1)}"/>`;
- s+=R(-9.1,.35,3.1,.6,2)+`<path d="${L(-9,.95,-8.7,.35)}${L(-8.4,.95,-8.1,.35)}${L(-7.8,.95,-7.5,.35)}${L(-7.2,.95,-6.9,.35)}"/>`+R(-10.75,-.12,1.2,.78,2)+`<path d="${L(-9.82,.2,-9.64,.2)}"/>`+R(-10,.1,.7,.8,2)+C(-9.7,-.65,5.8);
+ s+=R(-10.75,-.12,1.2,.78,2)+`<path d="${L(-9.82,.2,-9.64,.2)}"/>`+R(-10,.1,.7,.8,2)+C(-9.7,-.65,5.8);
  s+=`<path d="${L(-9.2,-1.95,-6,-1.95)}${L(-9.2,-1.5,-9.2,-1.95)}${L(-8.1,-1.5,-8.1,-1.95)}${L(-7,-1.5,-7,-1.95)}${L(-6,-1.5,-6,-1.95)}${L(-5.9,-1.5,-5.9,-2.75)}"/>${C(-5.9,-2.78,2)}<path d="M${X(-7.95)} ${Y(-1.5)}a8 8 0 0 1 ${(.34*24).toFixed(1)} 0"/>`;
  s+=`<path d="M${X(-9.9)} ${Y(-1.62)}C${X(-9.6)} ${Y(-2.3)} ${X(-8.5)} ${Y(-2.3)} ${X(-8.2)} ${Y(-1.8)}M${X(-9.9)} ${Y(-1.62)}C${X(-9.6)} ${Y(-2.5)} ${X(-6.8)} ${Y(-2.5)} ${X(-6.5)} ${Y(-1.8)}"/>`;
  // stabilizátor-lapok (behúzva): dugattyúk + csuklós lap
@@ -54,7 +54,11 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
  for(const yy of[-1.2,-.4,.4,1.2])s+=C(-1.42,yy,3.4);
  s+=`<path d="M${X(-.1)} ${Y(-.35)}L${X(.5)} ${Y(0)}L${X(-.1)} ${Y(.35)}Z"/></g></g>`;
  s+=`<g class="part${sel('t')}"><rect class="ln dash" x="${X(-11.8).toFixed(1)}" y="${Y(.35).toFixed(1)}" width="${(2.2*24).toFixed(1)}" height="22" rx="10"/><rect class="lv" x="${(X(-11.8)+2).toFixed(1)}" y="${(Y(.35)+3).toFixed(1)}" width="${((2.2*24-4)*tk).toFixed(1)}" height="16" rx="7"/></g>`;
- s+=`<g class="part${sel('c')}"><rect class="ln dash" x="${X(-9.2).toFixed(1)}" y="${Y(.97).toFixed(1)}" width="${(3.4*24).toFixed(1)}" height="14" rx="3"/><rect class="lv" x="${(X(-9.2)+2).toFixed(1)}" y="${(Y(.97)+2.5).toFixed(1)}" width="${((3.4*24-4)*cg).toFixed(1)}" height="9" rx="2"/><path class="ln dash" d="${L(-9,1.3,-8.6,.98)}${L(-8,1.3,-7.6,.98)}${L(-7,1.3,-6.6,.98)}"/></g>`;
+ /* v6.11: a raktér a hátsó test teljes alsó rekesze (eddig egy vékony csík volt a lánctalp fölött): keret, töltöttség, ládák */
+ {const x0=X(-9.25),y0=Y(-.02),bw=3.45*24,bh=1.02*24,fw=(bw-6)*cg;s+=`<g class="part${sel('c')}"><rect class="ln dash" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3"/>`+
+  `<rect class="lv" x="${(x0+3).toFixed(1)}" y="${(y0+3).toFixed(1)}" width="${fw.toFixed(1)}" height="${(bh-6).toFixed(1)}" rx="2" opacity=".55"/><g class="ln">`;
+  for(let i=0;i<4;i++){const cx=x0+6+i*19.5,cy=y0+bh-15;s+=`<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="14" height="11" rx="1"/><path d="M${cx.toFixed(1)} ${cy.toFixed(1)}l14 11M${(cx+14).toFixed(1)} ${cy.toFixed(1)}l-14 11"/>`}
+  s+=`</g></g>`}
  s+=`<g class="part${sel('g')}"><rect class="ln dash" x="8" y="166" width="50" height="36" rx="4"/><rect class="ln" x="13" y="177" width="40" height="19" rx="2"/><path class="ln" d="M21 177V170h6v7M34 187h6l-3 4h5l-7 7 2-5h-5z"/></g>`;
  
  const top=['d','h','f'],XS={d:X(-10.5),h:X(-3.2),f:X(-.6),t:X(-10.7),c:X(-7.5),g:33};

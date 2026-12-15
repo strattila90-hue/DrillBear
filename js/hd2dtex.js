@@ -9,7 +9,8 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('hd2dtex');
-const D=W.THEMEDATA,C=D.HTEX,TP=C.TP,TS=C.TS;/* csempe: TP képpont = TS CSS-képpont */
+const D=W.THEMEDATA,C=D.HTEX,TP=C.TP,TS=C.TS;/* v6.11: Q-szoros felbontású csempe (élesebb, finomabb kőzet a 2×-es pufferben); a minta-koordináták változatlanok */
+const Q=Math.max(1,C.Q|0||1),IQ=1/Q,TQ=TP*Q;const rq=v=>Math.round(v*Q)*IQ;/* csempe: TP képpont = TS CSS-képpont */
 const fr=s=>{const v=Math.sin(s*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 const WR=[-TP,0,TP];
 const INNER_S=C.INNER.map(v=>'rgba(0,0,0,'+v[1]+')');
@@ -17,9 +18,9 @@ const INNER_S=C.INNER.map(v=>'rgba(0,0,0,'+v[1]+')');
 function pline(x,P){x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1])}
 function ppath(x,A,B){x.beginPath();x.moveTo(A[0][0],A[0][1]);for(let i=1;i<A.length;i++)x.lineTo(A[i][0],A[i][1]);for(let i=B.length-1;i>=0;i--)x.lineTo(B[i][0],B[i][1]);x.closePath()}
 // ---- pixeles rajzolók (a csempe szélén átfordulva, varrat nélkül)
-function rect(c,x,y,w,h){for(const ox of WR)for(const oy of WR){const a=x+ox,b=y+oy;if(a+w<0||a>TP||b+h<0||b>TP)continue;c.fillRect(Math.round(a),Math.round(b),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)))}}
-function disc(c,cx,cy,rx,ry){for(let dy=-Math.ceil(ry);dy<=Math.ceil(ry);dy++){const q=1-(dy*dy)/(ry*ry);if(q<0)continue;const hw=Math.round(rx*Math.sqrt(q));rect(c,cx-hw,cy+dy,hw*2+1,1)}}
-function grain(c,n,s,a){for(let i=0;i<n;i++){const k=s+i*1.37;c.fillStyle=i%3?`rgba(0,0,0,${(a*(.6+fr(k)*.8)).toFixed(3)})`:`rgba(255,235,205,${(a*.7*(.6+fr(k)*.8)).toFixed(3)})`;rect(c,fr(k+.1)*TP,fr(k+.2)*TP,1,1)}}
+function rect(c,x,y,w,h){for(const ox of WR)for(const oy of WR){const a=x+ox,b=y+oy;if(a+w<0||a>TP||b+h<0||b>TP)continue;c.fillRect(rq(a),rq(b),Math.max(IQ,rq(w)),Math.max(IQ,rq(h)))}}
+function disc(c,cx,cy,rx,ry){const n=Math.ceil(ry*Q);for(let j=-n;j<=n;j++){const dy=j*IQ,q=1-(dy*dy)/(ry*ry);if(q<0)continue;const hw=rq(rx*Math.sqrt(q));rect(c,cx-hw,cy+dy,hw*2+IQ,IQ)}}
+function grain(c,n,s,a){n*=Q;for(let i=0;i<n;i++){const k=s+i*1.37;c.fillStyle=i%3?`rgba(0,0,0,${(a*(.6+fr(k)*.8)).toFixed(3)})`:`rgba(255,235,205,${(a*.7*(.6+fr(k)*.8)).toFixed(3)})`;rect(c,fr(k+.1)*TP,fr(k+.2)*TP,IQ,IQ)}}
 // kavics: sötét körvonal, tónus, bal felső fény, jobb alsó árnyék
 function pebble(c,x,y,rx,ry,col){/* v6.03: a kis kavicsnak nincs körvonala (keretes téglalapnak hatott), a nagynak halvány és szabálytalan */const big=rx>=2.4;if(big){c.fillStyle='rgba(28,18,12,.45)';disc(c,x+.5,y+.8,rx+.6,ry+.6)}c.fillStyle=col;disc(c,x,y,rx,ry);if(!big){c.fillStyle='rgba(0,0,0,.25)';rect(c,x+rx*.2,y+ry*.4,Math.max(1,rx),1);return}disc(c,x+(fr(x+y)-.5)*rx,y-(fr(x*2+y)*.5)*ry,rx*.6,ry*.7);
  c.fillStyle='rgba(0,0,0,.28)';disc(c,x+rx*.3,y+ry*.35,rx*.6,ry*.5);c.fillStyle='rgba(255,240,220,.38)';disc(c,x-rx*.35,y-ry*.4,Math.max(1,rx*.35),Math.max(.6,ry*.3))}
@@ -38,7 +39,7 @@ function cracksDark(c,li){const n=netOf(li);strokeNet(c,n,2,'rgba(0,0,0,.5)',1,0
 // szemcsék: n darab 1–sz képpontos folt a megadott színekkel
 function grains(c,n,s,cols,sz){for(let i=0;i<n;i++){const k=s+i*1.13;c.fillStyle=cols[i%cols.length];rect(c,fr(k)*TP,fr(k+.5)*TP,1+(fr(k+.7)*sz|0),1+(fr(k+.9)*sz*.8|0))}}
 // hullámos réteghatár (vízszintes padok helyett): y(x) két szinusz összege, a csempén átfordulva
-function bed(c,y0,amp,ph,col){c.fillStyle=col;for(let x=0;x<TP;x+=1){const y=y0+Math.sin(x/TP*6.2832+ph)*amp+Math.sin(x/TP*6.2832*3+ph*1.7)*amp*.35;rect(c,x,y,1,1)}}
+function bed(c,y0,amp,ph,col){c.fillStyle=col;for(let x=0;x<TP;x+=IQ){const y=y0+Math.sin(x/TP*6.2832+ph)*amp+Math.sin(x/TP*6.2832*3+ph*1.7)*amp*.35;rect(c,x,y,IQ,1)}}
 // rétegenkénti minták
 const GEN={
  0(c){grain(c,700,3,.2);c.strokeStyle='rgba(30,18,10,.55)';c.lineWidth=1;for(let r=0;r<7;r++){let x=fr(r+.1)*TP,y=fr(r+.2)*TP;c.beginPath();c.moveTo(x,y);for(let k=0;k<6;k++){x+=(fr(r*9+k)-.5)*12;y+=4+fr(r*7+k)*8;c.lineTo(x,y)}c.stroke()}
@@ -70,13 +71,20 @@ const GEN={
  9(c){for(let r=0;r<14;r++){const y0=r*TP/14;c.fillStyle=r%2?'rgba(255,240,180,.22)':'rgba(70,20,0,.25)';for(let x=0;x<TP;x+=2)rect(c,x,y0+Math.round(Math.sin(x/TP*6.2832*(1+r%3)+r)*3),2,3)}},
  10(c){GEN[9](c);grain(c,500,29,.12)}
 };
+/* v6.11: finom részletek a csempe teljes felbontásán – lágy, foltos tónus-változás (a kőzet nem egyszínű) és egy-képpontos szemcse.
+   Rétegenként egyszer fut (a csempe készítésekor), a képkockát nem terheli. */
+function micro(c,li){const M=C.MICRO;if(!M||li>=M.MAXL)return;c.save();c.setTransform(1,0,0,1,0,0);
+ for(let i=0;i<M.BLOB;i++){const k=li*31.7+i*1.91,r=TQ*(M.BR[0]+fr(k+.3)*(M.BR[1]-M.BR[0])),x0=fr(k)*TQ,y0=fr(k+.5)*TQ;c.fillStyle=i%2?'rgba(0,0,0,'+M.BA+')':'rgba(255,236,206,'+M.BA*.8+')';
+  for(const ox of WR)for(const oy of WR){const X=x0+ox*Q,Y=y0+oy*Q;if(X+r<0||X-r>TQ||Y+r<0||Y-r>TQ)continue;c.beginPath();c.ellipse(X,Y,r,r*(.5+fr(k+.7)*.4),fr(k+.9)*3.1416,0,6.2832);c.fill()}}
+ for(let i=0;i<M.DOT;i++){const k=li*17.3+i*.731,v=fr(k+.2);c.fillStyle=v<.5?'rgba(0,0,0,'+M.DA+')':v<.8?'rgba(255,240,214,'+M.DA*.8+')':'rgba(255,255,255,'+M.DA*1.4+')';c.fillRect(Math.floor(fr(k)*TQ),Math.floor(fr(k+.5)*TQ),1,1)}
+ c.restore()}
 const HTEX={
  T:[],G:[],mx:null,
  flush(){HTEX.T.length=0;HTEX.G.length=0},
- mk(){const t=document.createElement('canvas');t.width=t.height=TP;return t},
- tile(x,li){let t=HTEX.T[li];if(t)return t;const f=GEN[li];if(!f||typeof document==='undefined')return null;try{const cv=HTEX.mk(),c=cv.getContext('2d');f(c);t=HTEX.T[li]={c:cv,dp:TP/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
- glow(x,li){const g=C.GLOW_LY.indexOf(li);if(g<0)return null;let t=HTEX.G[li];if(t)return t;try{const cv=HTEX.mk(),c=cv.getContext('2d');const n=netOf(li);for(const[lw,st]of C.GLOW_STROKE)strokeNet(c,n,lw,st,C.CRACK[g],li*3.1);
-  t=HTEX.G[li]={c:cv,dp:TP/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
+ mk(){const t=document.createElement('canvas');t.width=t.height=TQ;return t},
+ tile(x,li){let t=HTEX.T[li];if(t)return t;const f=GEN[li];if(!f||typeof document==='undefined')return null;try{const cv=HTEX.mk(),c=cv.getContext('2d');c.scale(Q,Q);f(c);micro(c,li);t=HTEX.T[li]={c:cv,dp:TQ/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
+ glow(x,li){const g=C.GLOW_LY.indexOf(li);if(g<0)return null;let t=HTEX.G[li];if(t)return t;try{const cv=HTEX.mk(),c=cv.getContext('2d');c.scale(Q,Q);const n=netOf(li);for(const[lw,st]of C.GLOW_STROKE)strokeNet(c,n,lw,st,C.CRACK[g],li*3.1);
+  t=HTEX.G[li]={c:cv,dp:TQ/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
  /* izzás a réteg csempéjével azonos igazítással: a rétegciklusban csak feljegyezzük (glowFill), és a sötétítés, a fények
     és a hő-tónus UTÁN rajzoljuk ki (glowFlush) – különben a rétegsávok és a sötétség elnyelnék. Előre lefoglalt helyek, nincs allokáció. */
  qn:0,qL:new Int8Array(8),qM:[null,null,null,null,null,null,null,null],qY:new Float32Array(8),qH:new Float32Array(8),qW:new Float32Array(8),

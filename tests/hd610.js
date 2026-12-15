@@ -15,17 +15,12 @@ t('rajz: normál, minden réteg, rossz bemenet (NaN, 0, végtelen, üres sáv) �
 t('zero-GC: a rajzban és a segédfüggvényekben nincs closure, tömb vagy összefűzött szöveg',()=>{const s=rd('js/hd2drock.js'),i=s.indexOf('function bnd'),j=s.indexOf('W.HROCK=H',i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)))});
 t('jármű: Dioráma módban élesebb világpuffer (2× sűrűség) és 30%-kal nagyobb gép, a lánctalp alja a helyén',()=>{const g=boot(),D=g.sb.THEMEDATA,h=rd('index.html');eq(D.PIX_CSS,.5);eq(D.PIX_MAX_DP,2);near(D.VEH_SC,1.3,1e-9);ok(D.VEH_AY>0);
  ok(/x\.rotate\(ang\);if\(wbx\)\{[^}]*const vs=THEMEDATA\.VEH_SC,ay=THEMEDATA\.VEH_AY\*K\*Math\.abs\(Math\.cos\(ang\)\);x\.translate\(0,ay\);x\.scale\(vs,vs\);x\.translate\(0,-ay\)\}BMX=bodyM/.test(h))});
-t('joystick: a puszta érintés nem indít; a kitérés a leérkezési ponttól számít',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;
- J.drag={cx:0,cy:0,R:40,id:1,t:0,moved:false,was:false,sx:30,sy:-30,ox:30,oy:-30,ua:0};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
- mv(31,-31);eq(J.dir,null,'apró remegés');mv(34,-33);eq(J.dir,null,'holtjátékon belül');mv(62,-30);eq(J.dir,'R','a leérkezéstől jobbra');J.drag=null;J.center();g.sb.stp&&g.sb.stp()});
-t('joystick: felfelé csak nagy kitéréssel és tartás után indul (biztonsági retesz); lefelé és oldalra azonnal',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;ok(J.UP_F>J.DZ&&J.UP_MS>=200);ok(/class="jLk"/.test(J.ui()));
- const gl=[],og=g.sb.go;g.sb.go=d=>{gl.push(d)};const dr=()=>{J.drag={cx:0,cy:0,R:40,id:1,t:0,moved:true,was:false,sx:0,sy:0,ox:0,oy:0,ua:0};J.dir=null};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
- dr();mv(0,-16);eq(J.dir,null,'kis kitérés felfelé: nem indul');eq(J.drag.ua,0);
- mv(0,-32);eq(J.dir,null,'nagy kitérés, de még nincs tartás');ok(J.drag.ua>0);ok(J.ap>=0&&J.ap<1);
- J.drag.ua=-1e12;mv(0,-32);eq(J.dir,'U','tartás után indul');eq(gl.indexOf('U'),gl.length-1);
- dr();mv(0,-32);mv(0,-10);eq(J.drag.ua,0,'visszaengedve a retesz nullázódik');mv(0,-32);eq(J.dir,null);
- dr();mv(0,30);eq(J.dir,'D','lefelé azonnal');dr();mv(-30,0);eq(J.dir,'L','oldalra azonnal');
- const s=rd('js/joy.js');ok(/if\(g&&g\.ua&&JOY\.dir!=='U'\)/.test(s),'a képkocka-horog befejezi a tartást mozdulatlan ujjnál is');J.drag=null;g.sb.go=og;J.center()});
+t('választókapcsoló: a puszta érintés nem indít; elforgatás közben sem, csak elengedéskor',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;J.a=0;
+ J.drag={cx:0,cy:0,id:1,t:0,moved:false,sx:0,sy:-30,a0:0,f0:0,pos:null,det:0};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
+ mv(2,-30);eq(J.dir,null);mv(30,0);eq(J.dir,null);eq(S.st,'idle');J.end({pointerId:1});eq(J.dir,'R');J.drag=null;J.center();g.sb.stp&&g.sb.stp()});
+t('választókapcsoló: FEL csak fedeles gombbal, két érintéssel (első nyit, második indít); a fedél magától visszacsukódik; FEL közben érintés = állj',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;ok(J.FEL_MS>=1000);ok(/class="dlU/.test(J.ui()));ok(!/data-d="U"/.test(J.ui()),'a tárcsán nincs FEL állás');
+ const gl=[],og=g.sb.go;g.sb.go=d=>{gl.push(d);S.st=d};J.up();eq(gl.length,0,'első érintés: csak nyit');ok(J.cov>0);J.up();eq(gl[0],'U');eq(J.dir,'U');
+ J.cov=0;J.dir=null;J.up();J.cov=1;J.up();eq(gl.length,1,'lejárt fedél: nem indul');S.st='U';J.up();eq(J.dir,null,'FEL közben: állj');g.sb.go=og;J.center()});
 t('sár: a föld alatt koszolódik (fúrva gyorsabban), a felszínen tisztul, esőben gyorsabban; 0..1 között marad; rossz bemenet nem rontja el',()=>{const g=boot(),M=g.sb.HMUD,T=g.sb.THEMEDATA.HMUD;ok(Object.isFrozen(T));
  const h=rd('index.html');ok(h.indexOf('js/hd2dmud.js')>0&&rd('sw.js').includes("'js/hd2dmud.js'"));ok(/if\(HM\)HM\.grade\(c,bw,bh,m\);if\(HM&&window\.HMUD\)HMUD\.paint\(c\);/.test(h));ok(/if\(wbx&&window\.HMUD\)\{HMUD\.tint\(layer\(Math\.max\(ry,0\)\)\[4\]\);HMUD\.step\(dt,ry,act,dr,window\.HWX\?HWX\.wet\(\):0\)\}/.test(h));
  M.v=0;for(let i=0;i<60;i++)M.step(.1,50,true,true,0);const a=M.v;M.v=0;for(let i=0;i<60;i++)M.step(.1,50,true,false,0);ok(a>M.v&&M.v>0,'fúrva gyorsabban');
@@ -46,5 +41,4 @@ t('időjárás rajz: minden fajtánál, nappal és éjjel, rossz bemenetre sem a
  for(const V of[{w:412,h:915,Ys:-300,day:1,ts:0},{w:412,h:915,Ys:NaN,day:1,ts:0},{w:0,h:915,Ys:300,day:1,ts:0},{w:412,h:915,Ys:300,day:1,ts:NaN}]){const {c,n}=cvs();V.x=c;H.draw(V);ok(!n.bad);if(!(V.Ys>4)||!(V.w>0))eq(n.c,0)}
  H.draw(null);H.draw({});H.set(0);H.fl=0});
 t('zero-GC: a sár és az időjárás rajza nem foglal (a csapadék Float32Array-ben)',()=>{for(const [f,a,b] of[['js/hd2dmud.js',' step(dt,ry','W.HMUD=M'],['js/hd2dweather.js',' draw(V){','W.HWX=H']]){const s=rd(f),i=s.indexOf(a),j=s.indexOf(b,i);ok(i>0&&j>i,f);const body=s.slice(i,j).replace(/kind\(\)\{[^\n]*\n/,'');ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(body),f)}});
-t('verzió: VER 6.10, sw gyorsítótár v208',()=>{ok(/VER='6\.10'/.test(rd('index.html')));ok(/V='drillup-v208'/.test(rd('sw.js')))});
 };

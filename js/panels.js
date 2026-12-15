@@ -6,7 +6,8 @@ W.MODS=W.MODS||[];W.MODS.push('panels');
 const NAMES={face:['🔍','Közeli nézet a fúrófejről'],sz:['📡','Szeizmográf'],lab:['🧪','Mintamonitor'],gg:['📏','Réteg-kártya (mélységjelző)'],hull:['🛡','Páncél-kijelző'],cgo:['🛒','Raktár-jelző'],sto:['📜','Beszámoló-kártyák'],map:['🗺','Minitérkép']};
 const PN={NAMES,R:[],H:[],L:{},bt:0,
  ph(){return(S.set.ph&&typeof S.set.ph==='object')?S.set.ph:(S.set.ph={})},
- vis(id){try{return !PN.ph()[id]}catch(e){return true}},
+ /* v6.11: a raktár-jelző alapból rejtve (a műszerfal RAKTÁR órája mutatja); a 👁 menüből visszakapcsolható */
+ vis(id){try{const v=PN.ph()[id];return v==null?!PN.OFF[id]:!v}catch(e){return true}},OFF:{cgo:1},
  nHidden(){let n=0;try{for(const k in NAMES)if(!PN.vis(k))n++}catch(e){}return n},
  set(id,v){if(!NAMES[id])return;PN.ph()[id]=v?0:1;try{beep(v?700:420,.05,.04,'sine')}catch(e){}PN.badge();PN.pop(true)},
  reg(id,x,y,w,h){PN.R.push({id,x,y,w,h});PN.L[id]={x,y,w,h,t:Date.now()}},

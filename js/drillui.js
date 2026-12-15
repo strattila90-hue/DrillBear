@@ -93,8 +93,8 @@ const CDK={vis:false,acc:0,A:[],open:false,
  jText(){try{if(W.WIN&&WIN.on&&WIN.on())return L('🪝 CSÖRLŐ · felhúzás','🪝 WINCH · hoisting');if(W.NET&&NET.falling)return L('⚠ SZABADESÉS','⚠ FREE FALL');
   if(S.st==='H')return L('⌂ HAZA · automatikus','⌂ HOME · automatic');if(!S.st||S.st==='idle')return CDK.surf()?(typeof base==='function'&&base()?L('■ ÁLL · BÁZIS','■ STOPPED · BASE'):L('■ ÁLL · FELSZÍN','■ STOPPED · SURFACE')):L('■ ÁLL','■ STOPPED');
   const n={U:L('▲ FEL','▲ UP'),D:L('▼ LE','▼ DOWN'),L:L('◀ BALRA','◀ LEFT'),R:L('▶ JOBBRA','▶ RIGHT')}[S.st]||S.st;
-  const J=W.JOY,lat=J&&J.lat,dr=J&&J.drag&&J.drag.moved,pct=dr&&J.thr<1?' · '+Math.round(J.thr*100)+'%':'';
-  return n+(S.mode==='drill'?L(' · fúrás',' · drilling'):'')+pct+(lat?L(' · RETESZ','· LATCH'):'')}catch(e){return''}},
+  const J=W.JOY,gs=J&&J.gas?J.gas():1,pct=gs<1?' · '+L('gáz ','gas ')+Math.round(gs*100)+'%':'';
+  return n+(S.mode==='drill'?L(' · fúrás',' · drilling'):'')+pct}catch(e){return''}},
  // a felső állapotsáv adatai
  stData(){const now=new Date(),hr=now.getHours()+now.getMinutes()/60,day=cl(Math.sin((hr-6)/12*Math.PI)*3+.35,0,1);
   const d=Math.max(0,num(S.depth,0)),x=num(S.x,0),hp=cl(num(S.hp,100),0,100);
@@ -344,7 +344,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .c-ins.mini .dIv.s1{border-color:#a8781c}.cdk .c-ins.mini .dIv.s2{border-color:#ff3b2f;background:#2a0805}',
  /* MOZGÁS | FÚRÁS + ENERGIA + MŰVELETEK | ZUHANÓFÉK */
  '.cdk .hbRow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:5px!important;align-items:stretch!important;margin-top:6px;pointer-events:auto}',
- '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}',
+ '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}.cdk .joy.dial{width:calc(var(--jw,90px) + 30px)!important;height:var(--jw,90px)!important}.cdk .joy.dial .dlW{width:var(--jw,90px);height:var(--jw,90px)}',
  '.cdk .jSt{max-width:calc(var(--jw,90px) + 8px);min-height:14px;padding:1px 6px;border-radius:7px;background:#0d0a07;border:1px solid #3a2c18;font:700 10px/12px var(--hd-font);color:#e8d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
  '.cdk .hbSide{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:7px!important;height:auto!important;min-width:0;max-width:none!important}',
  /* v5.90: FÚRÁS és SZONDA egy sorban (hibrid sáv) */
