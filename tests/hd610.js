@@ -15,5 +15,16 @@ t('rajz: normál, minden réteg, rossz bemenet (NaN, 0, végtelen, üres sáv) �
 t('zero-GC: a rajzban és a segédfüggvényekben nincs closure, tömb vagy összefűzött szöveg',()=>{const s=rd('js/hd2drock.js'),i=s.indexOf('function bnd'),j=s.indexOf('W.HROCK=H',i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)))});
 t('jármű: Dioráma módban élesebb világpuffer (2× sűrűség) és 30%-kal nagyobb gép, a lánctalp alja a helyén',()=>{const g=boot(),D=g.sb.THEMEDATA,h=rd('index.html');eq(D.PIX_CSS,.5);eq(D.PIX_MAX_DP,2);near(D.VEH_SC,1.3,1e-9);ok(D.VEH_AY>0);
  ok(/x\.rotate\(ang\);if\(wbx\)\{[^}]*const vs=THEMEDATA\.VEH_SC,ay=THEMEDATA\.VEH_AY\*K\*Math\.abs\(Math\.cos\(ang\)\);x\.translate\(0,ay\);x\.scale\(vs,vs\);x\.translate\(0,-ay\)\}BMX=bodyM/.test(h))});
+t('joystick: a puszta érintés nem indít; a kitérés a leérkezési ponttól számít',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;
+ J.drag={cx:0,cy:0,R:40,id:1,t:0,moved:false,was:false,sx:30,sy:-30,ox:30,oy:-30,ua:0};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
+ mv(31,-31);eq(J.dir,null,'apró remegés');mv(34,-33);eq(J.dir,null,'holtjátékon belül');mv(62,-30);eq(J.dir,'R','a leérkezéstől jobbra');J.drag=null;J.center();g.sb.stp&&g.sb.stp()});
+t('joystick: felfelé csak nagy kitéréssel és tartás után indul (biztonsági retesz); lefelé és oldalra azonnal',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;ok(J.UP_F>J.DZ&&J.UP_MS>=200);ok(/class="jLk"/.test(J.ui()));
+ const gl=[],og=g.sb.go;g.sb.go=d=>{gl.push(d)};const dr=()=>{J.drag={cx:0,cy:0,R:40,id:1,t:0,moved:true,was:false,sx:0,sy:0,ox:0,oy:0,ua:0};J.dir=null};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
+ dr();mv(0,-16);eq(J.dir,null,'kis kitérés felfelé: nem indul');eq(J.drag.ua,0);
+ mv(0,-32);eq(J.dir,null,'nagy kitérés, de még nincs tartás');ok(J.drag.ua>0);ok(J.ap>=0&&J.ap<1);
+ J.drag.ua=-1e12;mv(0,-32);eq(J.dir,'U','tartás után indul');eq(gl.indexOf('U'),gl.length-1);
+ dr();mv(0,-32);mv(0,-10);eq(J.drag.ua,0,'visszaengedve a retesz nullázódik');mv(0,-32);eq(J.dir,null);
+ dr();mv(0,30);eq(J.dir,'D','lefelé azonnal');dr();mv(-30,0);eq(J.dir,'L','oldalra azonnal');
+ const s=rd('js/joy.js');ok(/if\(g&&g\.ua&&JOY\.dir!=='U'\)/.test(s),'a képkocka-horog befejezi a tartást mozdulatlan ujjnál is');J.drag=null;g.sb.go=og;J.center()});
 t('verzió: VER 6.10, sw gyorsítótár v208',()=>{ok(/VER='6\.10'/.test(rd('index.html')));ok(/V='drillup-v208'/.test(rd('sw.js')))});
 };
