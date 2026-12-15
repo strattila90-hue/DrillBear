@@ -25,7 +25,10 @@ const THEME={
  // váltáskor minden témafüggő gyorsítótár ürül (a következő képkocka újrarajzolja)
  flush(){THEME.buf=null;THEME.bx=null;try{if(typeof TEXL!=='undefined'&&TEXL&&TEXL.length!=null)TEXL.length=0}catch(e){}if(W.HDFX&&HDFX.flush)HDFX.flush();if(W.HSKY&&HSKY.flush)HSKY.flush();if(W.HTEX&&HTEX.flush)HTEX.flush()},
  /* a világpuffer sűrűsége: 1/PIX_CSS, korlátok között; a kijelző sűrűségénél nem nagyobb; nagy kijelzőn a pufferméret korlátos */
- pd(dp,w,h){let p=cl(1/D.PIX_CSS,D.PIX_MIN_DP,D.PIX_MAX_DP);const d=+dp;if(d>0&&isFinite(d))p=Math.min(p,d);
+ pd(dp,w,h){const d=+dp;
+  /* v6.13: Auto módban és kényszerített natívnál a világ a vászon teljes sűrűségén készül (natív DPR vagy a lépcső foka) – csak a memória-biztonsági korlát marad */
+  if(W.Gov&&Gov.full&&Gov.full()){let q=d>0&&isFinite(d)?d:1;const a=(+w)*(+h)*q*q;if(a>D.FULL_BUF_PX&&isFinite(a))q*=Math.sqrt(D.FULL_BUF_PX/a);return q>0&&isFinite(q)?q:1}
+  let p=cl(1/D.PIX_CSS,D.PIX_MIN_DP,D.PIX_MAX_DP);if(d>0&&isFinite(d))p=Math.min(p,d);
   /* v6.11: a minőség-szabályozó (Gov) szintje szerint is korlátos – lassú gépen kisebb puffer (a lag fő oka a nagy puffer volt) */
   const gq=W.Gov&&Gov.q>=0&&Gov.q<=2?Gov.q|0:2;p=Math.min(p,D.PIX_Q[gq]);
   const a=(+w)*(+h)*p*p;if(a>D.MAX_BUF_PX&&isFinite(a))p*=Math.sqrt(D.MAX_BUF_PX/a);return p>0&&isFinite(p)?p:1},

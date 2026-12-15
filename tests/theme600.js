@@ -16,7 +16,7 @@ t('paletta: minden rétegnek van Dioráma-színe (érvényes hex), az égbolt é
  for(const r of D.SKY.BG){ok(HEX.test(r[1])&&HEX.test(r[2])&&r[3]>0&&r[0]>0&&r[0]<1)}
  const T=g.sb.THEME;eq(T.ly(3,'#c46767'),'#c46767');T.set('hd2d');eq(T.ly(3,'#c46767'),D.LY[3]);eq(T.ly(99,'#123456'),'#123456','ismeretlen réteg: tartalék szín')});
 t('világpuffer sűrűsége: a korlátok között, a kijelzőnél nem finomabb, nagy kijelzőn korlátos méretű; rossz bemenetre véges',()=>{const g=boot(),T=g.sb.THEME,D=g.sb.THEMEDATA;
- const p=T.pd(3,400,800);near(p,Math.min(1/D.PIX_CSS,D.PIX_Q[g.sb.Gov?g.sb.Gov.q:2]),1e-9);ok(p>=D.PIX_MIN_DP&&p<=D.PIX_MAX_DP);
+ if(g.sb.Gov)g.sb.Gov.setMode('2');const p=T.pd(3,400,800);near(p,Math.min(1/D.PIX_CSS,D.PIX_Q[g.sb.Gov?g.sb.Gov.q:2]),1e-9);ok(p>=D.PIX_MIN_DP&&p<=D.PIX_MAX_DP);
  ok(T.pd(.5,400,800)<=.5+1e-12,'alacsony dpr mellett sem finomabb');const big=T.pd(2,7680,4320);ok(7680*4320*big*big<=D.MAX_BUF_PX*1.0001,'8K kijelzőn is korlátos');
  for(const [d,w,h] of [[0,400,800],[NaN,400,800],[2,0,0],[2,NaN,NaN],[Infinity,1e9,1e9],[-1,-5,7]]){const v=T.pd(d,w,h);ok(isFinite(v)&&v>0,`pd(${d},${w},${h})=${v}`)}});
 t('world-puffer: klasszikusban nincs (a valódi vászonra rajzolunk); Dioráma módban puffer, véges sűrűséggel; 0 méretre nincs',()=>{const g=boot(),T=g.sb.THEME;eq(T.wctx(360,420,1),null);T.set('hd2d');ok(T.wctx(360,420,1)!=null);ok(isFinite(T.dpw)&&T.dpw>0);eq(T.wctx(0,420,1),null);eq(T.wctx(NaN,NaN,1),null)});
