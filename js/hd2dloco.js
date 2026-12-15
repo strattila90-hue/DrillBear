@@ -11,7 +11,7 @@ W.MODS=W.MODS||[];W.MODS.push('hd2dloco');
 const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 const BRS=['#c89a34','#8a6a1a','#f0d070'],IRN=['#2a2c30','#1a1b1e','#44474e'],RED=['#a8281c','#7a1a10','#c84a3a'],WIN='#ffd27a',GLS='#2a3a48';
-const DUST='#a88c66',SOOT='#1a1714',MUD='#5a4630';let GK=1;
+const RUSTC='#8a4a22',DUST='#a88c66',SOOT='#1a1714',MUD='#5a4630';let GK=1;
 const BND=['#000','#000','#000'],CP={y:0,z:0},IRNW=['#1a1b1e','#3a3c42','#8a8e96'],IRNR=['#33363c','#24262a','#55585f'],INS=['#e8e2d0','#b8b2a0','#fffae8'],BCN=['#d08a10','#a86a08','#ffc040'],NUM=['#e8e2d0','#c8c2b0','#f8f4e8'],
  FRM='#1a1b1e',RIV='rgba(255,236,190,.5)',SHD='rgba(0,0,0,.3)',HIL='rgba(255,255,255,.32)';let performanceT=0;
 let PT=null,PN=0,PI=0;// részecskék: x, y, z, kor, élettartam, méret, fajta, oldalsebesség
@@ -61,8 +61,11 @@ function gloss(c,K,cx,y0,y1,cz,r){c.strokeStyle=HIL;c.lineWidth=Math.max(1,K.PJ.
 function wheel(c,K,xs,wy,r,W,spk){const a=-L.S/Math.max(.1,r);K.discX(c,xs,wy,r,r,14,0,a,W[0]);K.discX(c,xs+.01,wy,r,r*.84,14,0,a,W[1]);
  if(spk){K.spokesX(c,xs+.02,wy,r,r*.78,a,W[2]);c.fillStyle=W[0];c.beginPath();K.mv(c,xs+.025,wy,r);for(let k=0;k<5;k++){const b=a+3.1416-.7+k*.35;K.ln(c,xs+.025,wy+Math.cos(b)*r*.8,r+Math.sin(b)*r*.8)}c.closePath();c.fill()}
  K.discX(c,xs+.03,wy,r,r*.18,6,0,0,BRS[0]);c.strokeStyle=HIL;c.lineWidth=1;c.beginPath();K.mv(c,xs+.03,wy-r*.75,r+r*.62);K.ln(c,xs+.03,wy-r*.97,r+r*.2);c.stroke();
- if(L.br>.2&&hs(Math.floor(performanceT*24)+wy*7.3)>.5){K.PJ.p(xs+.05,wy+r*.35,.06);const q=Math.max(1,K.PJ.s*.13);c.fillStyle='#fff3b0';c.fillRect(K.PJ.X,K.PJ.Y-q,q*2,q);c.fillStyle='#ff9a30';c.fillRect(K.PJ.X+q*2,K.PJ.Y-q*2,q,q);c.fillRect(K.PJ.X+q*3,K.PJ.Y-q*3,q,q)}
+ if(L.br>.2&&hs(Math.floor(performanceT*24)+wy*7.3)>.35)brk(c,K,xs+.05,wy+r*.3,wy*7.3);
  CP.y=wy+Math.cos(a)*r*.5;CP.z=r+Math.sin(a)*r*.5}
+// fékszikra: izzó pont, szétfröccsenő szikrák (a menetiránnyal szemben), halvány fény
+function brk(c,K,x,y,sd){K.PJ.p(x,y,.06);const X=K.PJ.X,Y=K.PJ.Y,q=Math.max(1,K.PJ.s*.14),f=Math.floor(performanceT*24);c.globalCompositeOperation='lighter';c.globalAlpha=.35;c.fillStyle='#ff9a30';c.beginPath();c.arc(X,Y,q*4,0,6.2832);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ c.fillStyle='#fff8d0';c.fillRect(X-q,Y-q,q*2,q*2);for(let k=0;k<5;k++){const u=hs(f+sd+k*3.7),v=hs(f+sd+k*1.9);c.fillStyle=k&1?'#ffd060':'#ff8a20';c.fillRect(X+q*(1+u*6),Y-q*(1+v*4)+q*u*2,q,q)}}
 function rod(c,K,x,y1,z1,y2,z2,w,col){c.strokeStyle=col;c.lineWidth=Math.max(1,K.PJ.s*w);c.beginPath();K.mv(c,x,y1,z1);K.ln(c,x,y2,z2);c.stroke()}
 // hajtott kerékcsoport csatlórúddal, hajtórúddal, keresztfejjel és vezérművel (a dugattyú a henger felől)
 function drivers(c,K,xs,y1,n,dy,r,W,cylY0){let py=0,pz=0,fy=0,fz=0;for(let i=0;i<n;i++){wheel(c,K,xs,y1+i*dy,r,W,true);if(i===0){fy=CP.y;fz=CP.z}py=CP.y;pz=CP.z}
@@ -182,6 +185,13 @@ function fusion(c,t,K,T,x0,xs,y){const B=T.B,hv=L.hov,s=K.PJ.s,pl=.55+.45*Math.s
  K.quad(c,B[1],x0+1.4,y+8.6,hv+3.7,x0+1.6,y+8.6,hv+3.7,x0+1.6,y+10.4,hv+3.75,x0+1.4,y+10.4,hv+4.4);// hátsó uszony
  K.PJ.p(x0+1.5,y+9.5,hv+4);const X=K.PJ.X,Y=K.PJ.Y,a=performanceT*2.5;c.strokeStyle=T.T;c.lineWidth=Math.max(1,s*.14);c.globalAlpha=.8;c.beginPath();c.ellipse(X,Y,s*1.3,s*.5,a,0,6.2832);c.stroke();c.beginPath();c.ellipse(X,Y,s*1.3,s*.5,-a,0,6.2832);c.stroke();c.globalAlpha=1;
  lamp(c,K,x0+1.5,y+.25,hv+1,'#b8f8ff')}
+// kocsi-részletek (js/hd2ddepot.js wagon): szegecsek, sarokoszlopok, tengelyágyak, fékkerék, kapcsolókészülék, rozsda, kosz
+L.wag=function(c,t,K,x,y,l,i){const xr=x+2.61;K.box(c,x-.02,y,.8,.14,l,1.6,IRN);rivX(c,K,xr,y+.15,y+l-.15,.92,Math.max(2,Math.round(l*1.6)));rivX(c,K,xr,y+.15,y+l-.15,2.28,Math.max(2,Math.round(l*1.6)));
+ stripe(c,K,xr,y,.14,.8,1.6,IRN[0]);stripe(c,K,xr,y+l-.14,.14,.8,1.6,IRN[0]);stripe(c,K,xr,y+l*.5-.07,.14,.8,1.6,IRN[1]);
+ for(let k=0;k<3;k++){const q=y+.4+hs(i*7+k)*(l-.8),h=.3+.5*hs(i*3+k);c.globalAlpha=.45;K.quad(c,RUSTC,xr+.005,q,2.3,xr+.005,q+.14,2.3,xr+.005,q+.1,2.3-h,xr+.005,q,2.3-h*.8);c.globalAlpha=1}
+ grime(c,K,xr+.005,y,y+l,.8,1.6,.9,i*13+3);for(let k=0;k<4;k++){const wy=y+.8+(k%2)*1+(k<2?0:l-2.6);K.box(c,xr-.02,wy-.16,.32,.12,.32,.28,IRN)}
+ K.PJ.p(x+.6,y+l+.02,2.05);c.strokeStyle='#2a2c30';c.lineWidth=Math.max(1,K.PJ.s*.07);c.beginPath();c.ellipse(K.PJ.X,K.PJ.Y,K.PJ.s*.3,K.PJ.s*.3,0,0,6.2832);c.stroke();rod(c,K,x+.6,y+l+.02,2.05,y+l+.02,.9,.06,'#2a2c30');
+ K.box(c,x+1.15,y+l,.5,.3,.3,.18,IRN);rod(c,K,x+1.3,y+l+.3,.62,y+l+.6,.62,.05,'#6a6e76')};
 L.time=function(tt){performanceT=+tt||0};
 W.HLOCO=L;
 })(typeof window!=='undefined'?window:globalThis);

@@ -29,4 +29,6 @@ t('zero-GC: a mozdony lépése és rajza képkockánként nem hoz létre closure
  const d=rd('js/hd2ddepot.js');ok(/HLOCO\.step\(dt,yN,lmR,tt\)/.test(d)&&/HLOCO\.fx\(c,t,KIT\)/.test(d));ok(!/t\.LOCO_L/.test(d.slice(d.indexOf('WL=Math.min(t.WAG_L'),d.indexOf('// ---- v6.05 D2'))),'a vonat hossza generációnként')});
 t('kosz és por: generációnként adott mennyiség (a gőzös a legkoszosabb), a kerekek port vernek fel; verzió: VER 6.06, sw v204',()=>{const g=boot(),D=g.sb.THEMEDATA.HDEP;for(const k of D.GRIME)ok(k>=0&&k<=1);ok(D.GRIME[0]>=D.GRIME[7]);
  const s=rd('js/hd2dloco.js');ok(/function grime\(/.test(s)&&/emit\([^;]*,4,\.9\)/.test(s));ok(/VER='6\.06'/.test(rd('index.html')));ok(/V='drillup-v204'/.test(rd('sw.js')))});
+t('kocsi-részletek és fékszikra: bekötve, képkockánként nem foglal; rossz bemenetre sem dob hibát',()=>{const d=rd('js/hd2ddepot.js'),s=rd('js/hd2dloco.js');ok(/if\(W\.HLOCO&&!ICO\)HLOCO\.wag\(c,t,KIT,x,y,l,i\|0\)/.test(d));
+ const i=s.indexOf('L.wag=function'),j=s.indexOf('L.time=');ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)));const a=s.indexOf('function brk('),b=s.indexOf('function rod(');ok(a>0&&b>a&&!/=>|\bnew\b|=\[/.test(s.slice(a,b)))});
 };

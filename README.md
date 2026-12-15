@@ -77,6 +77,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ## v6.06 – More detailed locomotives
 - **More detail**: riveted cabs with framed windows that glow at night, brass number plates, grab rails and steps; steam cylinders with brass rings, crosshead guides, wheel counterweights and a shine on the tyres; tenders with coal lumps, a tool box and a ladder; a pilot and buffers at the front. Diesels and electrics get doors, louvres, handrails, sprung bogies, a fuel tank, a horn, number boards and roof insulators; the shunter has an amber beacon that turns.
 - **More life**: in steam cabs the fireman shovels coal and the firebox glows; the driver leans out at low speed; brake shoes spark when the train slows; a pulse runs along the fusion locomotive's magnetic field.
+- **Wagons to match**: riveted sides, corner posts, rust and grime, axle boxes, a brake wheel and couplers. Brake sparks are bigger, with a glow.
 - **Dirt and dust**: dusty lower edges, soot streaks, mud spatter and soot around the chimneys and exhausts. Steam engines are the dirtiest and the fusion locomotive the cleanest. The wheels kick up dust when moving.
 
 ## v6.05 – Diorama menus
