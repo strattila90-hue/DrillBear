@@ -11,8 +11,8 @@ W.THEMEDATA=Object.freeze({
  PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
  PIX_MAX_DP:2,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
- MAX_BUF_PX:1.2e6,             // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
- PIX_Q:Object.freeze([1,1.25,1.5]),// v6.11: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint
+ MAX_BUF_PX:.8e6,              // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
+ PIX_Q:Object.freeze([.75,1,1.15]),// v6.11/v6.12: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint (v6.12: tovább csökkentve – lag)
  CAM_Z:1.5,CAM_ZMAX:2,                    // v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél

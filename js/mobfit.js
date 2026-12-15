@@ -12,7 +12,10 @@
 W.MODS=W.MODS||[];W.MODS.push('mobfit');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang==='en'?en:hu;
 const MOB={acc:0,last:0,z0:null,
- fps(){try{const v=+(S.set&&S.set.fps);return v===0?0:v===30?30:60}catch(e){return 60}},
+ fps(){try{const r=S.set&&S.set.fps;if(r==null&&MOB.half())return 30;const v=+r;return v===0?0:v===30?30:60}catch(e){return 60}},
+ /* v6.12: automatikus képfrissítés (alapbeállítás): ha a minőség-szabályozó már a legalacsonyabb fokozat alá is lelépett (lassú telefon),
+    a világ 30 fps-sel rajzolódik (fele annyi munka); a fizika fix lépésben fut tovább. Ilyenkor a szabályozó a valódi munkaidőt méri (draw). */
+ half(){try{return S.set.fps==null&&!!W.Gov&&Gov.mode==='a'&&Gov.lr>=1}catch(e){return false}},
  // egy képkocka ideje (ms); 0 = nincs korlát
  period(){const f=MOB.fps();return f>0?1000/f:0},
  // a rajzolóciklus elején: rajzoljon-e most (időgyűjtős – a kihagyott idő nem vész el)
@@ -25,9 +28,9 @@ const MOB={acc:0,last:0,z0:null,
   if(z===MOB.z0)return;MOB.z0=z;de.style.setProperty('--uiz',String(z));if(de.classList)de.classList.toggle('uiz',Math.abs(z-1)>.01);if(W.JOY)JOY.w=0;/* a joystick újramérje magát */},
  set(k,v){try{S.set[k]=v;save()}catch(e){}MOB.z0=null;MOB.apply();try{view()}catch(e){}},
  // a Beállítások lapra
- setHTML(){let s={};try{s=S.set||{}}catch(e){}const u=s.uiz==null?'a':String(s.uiz),f=s.fps==null?60:+s.fps,o=(v,n,c)=>`<option ${c===v?'selected':''} value="${v}">${n}</option>`;
+ setHTML(){let s={};try{s=S.set||{}}catch(e){}const u=s.uiz==null?'a':String(s.uiz),f=s.fps==null?'a':+s.fps,o=(v,n,c)=>`<option ${c===v?'selected':''} value="${v}">${n}</option>`;
   return`<div style="margin-top:10px">Kezelőgombok mérete<select onchange="MOB.set('uiz',this.value==='a'?'a':+this.value)">${o('a',L('Automatikus','Automatic'),u)}${o('0.9',L('Kisebb','Smaller'),u)}${o('1','Normál (eredeti)',u)}${o('1.15',L('Nagy','Large'),u)}${o('1.25','Extra nagy',u)}</select></div>
-  <div style="margin-top:10px">Képfrissítés<select onchange="MOB.set('fps',+this.value)">${o('60','60 fps (ajánlott, sima)',String(f))}${o('30','30 fps (akkumulátorkímélő)',String(f))}${o('0','A kijelző maximuma (120 Hz+: sok munka)',String(f))}</select></div>`}
+  <div style="margin-top:10px">Képfrissítés<select onchange="MOB.set('fps',this.value==='a'?null:+this.value)">${o('a',L('Automatikus (lassú telefonon 30 fps)','Automatic (30 fps on slow phones)'),String(f))}${o('60','60 fps (ajánlott, sima)',String(f))}${o('30','30 fps (akkumulátorkímélő)',String(f))}${o('0','A kijelző maximuma (120 Hz+: sok munka)',String(f))}</select></div>`}
 };
 W.MOB=MOB;
 if(typeof document!=='undefined'&&document.createElement){try{const st=document.createElement('style');st.textContent=

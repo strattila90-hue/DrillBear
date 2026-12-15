@@ -611,11 +611,6 @@ t('személyzet: felvétel pénzbe kerül, egyszer; a gépész olcsóbb javítás
 t('személyzet: a bázison kívül nem lehet felvenni; a geológus növeli a magminta értékét',()=>{const g=boot(),S=g.T.S,C=g.sb.CREW;S.depth=0;S.x=400;S.cash=5e6;eq(C.hire('g'),false);S.x=150;C.hire('g');eq(C.core(),1.25)});
 
 group('Z17) v5.74: arányos irányítókar, dombi kapaszkodás, felszíni hazaút, fókusz');
-t('választókapcsoló: a gázkar szabja a sebességet (12%…100%), ⌂ és ÁLL = teljes; Shift-billentyű = 25%',()=>{const g=boot(),J=g.sb.JOY,S=g.T.S;
- eq(J.gas(),1);J.setGas(.3);eq(S.set.gas,.3);S.st='R';eq(J.k(),.3);S.st='H';eq(J.k(),1);S.st='idle';eq(J.k(),1);S.st='R';J.setGas(.01);eq(J.k(),J.MIN);J.setGas(2);eq(J.k(),1);S.set.gas=NaN;eq(J.gas(),1);
- g.sb.KB.slow=true;g.sb.KB.last={k:'R',st:'R'};eq(J.k(),.25);g.sb.KB.slow=false;eq(J.k(),1)});
-t('választókapcsoló: kis gázzal lassabban halad a gép, mint teljes gázzal',()=>{const run=gs=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;J.setGas(gs);g.T.go('R');J.dir='R';g.frames(120);return S.x};
- const a=run(.25),b=run(1);ok(a>0&&b>0&&a<b*.5,'lassú: '+a+' teljes: '+b)});
 t('domb: az alap meghajtás (μ 48%) is felkúszik a legmeredekebb emelkedőn, nem áll meg és nem csúszik vissza',()=>{const g=boot(),H=g.sb.HILL,S=g.T.S;S.u.d=UP.d+0;let mx=0,xm=0;for(let x=0;x<1300;x+=.5){const s=H.gAvg(x,1);if(s>mx){mx=s;xm=x}}ok(mx>H.mu(),'van a tapadásnál meredekebb szakasz');
  const d=H.drive({m:1e5,d:[0,.4]},xm,1,5);ok(d.v>=H.CRAWL-1e-9,'kúszik: '+d.v);eq(d.s,0);eq(d.cr,1);
  const f=H.drive({m:1e5,d:[0,.4]},xm,1,5);ok(f.f>1,'kapaszkodáskor többet fogyaszt')});
@@ -701,14 +696,6 @@ t('kezelőgomb-méret: automatikusan telefonon nagyobb, kézzel állítható, ko
  const h=require('vm').runInContext('setBody()',g.sb);ok(/Kezelőgombok mérete/.test(h)&&/MOB\.set\('uiz'/.test(h)&&/Képfrissítés/.test(h)&&/MOB\.set\('fps'/.test(h),'választók');ok(/value="a"[^>]*>Automatikus|selected value="a"/.test(h))});
 t('a játéktér fölött nincs háttér-elmosás, a pult méretezése CSS zoommal; a modul gyorsítótárazva, a rajzolóciklus a korláton át megy',()=>{const fs=require('fs'),R=__dirname+'/../',m=fs.readFileSync(R+'js/mobfit.js','utf8'),sw=fs.readFileSync(R+'sw.js','utf8'),ix=fs.readFileSync(R+'index.html','utf8');
  ok(/backdrop-filter:none!important/.test(m)&&/\.dock/.test(m));ok(/zoom:var\(--uiz/.test(m));ok(sw.includes("'js/mobfit.js'"));ok(/requestAnimationFrame\(draw\);if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(ix))});
-t('választókapcsoló: elforgatva a legközelebbi állásba ugrik és csak elengedéskor indul; a gomb érintése megállít',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;
- J.a=0;eq(J.target('R'),90);eq(J.target('L'),-90,'a rövidebb úton fordul');J.a=350;eq(J.target(null),360);J.a=0;
- let n=0;const og=g.sb.go;g.sb.go=function(d){n++;return og.apply(this,arguments)};J.drag={cx:0,cy:0,id:1,t:0,moved:false,sx:0,sy:-30,a0:0,f0:0,pos:null,det:0};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
- mv(1,-30);eq(J.drag.moved,false,'apró remegés nem forgat');mv(30,0);eq(J.drag.moved,true);eq(S.st,'idle','forgatás közben még nem indul');eq(n,0);
- J.end({pointerId:1});eq(J.dir,'R');eq(S.st,'R');eq(n,1);near(J.a,90,1e-6);
- J.drag={cx:0,cy:0,id:2,t:Date.now(),moved:false,sx:0,sy:0,a0:90,f0:0,pos:null,det:1};J.end({pointerId:2});eq(J.dir,null,'érintés: állj');eq(S.st,'idle');
- J.drag={cx:0,cy:0,id:3,t:Date.now(),moved:false,sx:0,sy:0,a0:0,f0:0,pos:'D',det:0};J.end({pointerId:3});eq(J.dir,'D','a feliratra koppintva oda vált');eq((J.a%360+360)%360,180);g.sb.go=og;J.drag=null;J.center()});
-t('választókapcsoló: a billentyűzet-irány a kapcsoló állását is mutatja (fel = középállás)',()=>{const g=boot(),J=g.sb.JOY;J.a=0;J.put(1,0);eq(J.a,90);J.put(-1,0);eq(J.a,-90);J.put(0,-1);eq(J.a,0);J.put(0,1);eq(Math.abs(J.a),180);J.vis(0,0);eq(J.a%360,0);J.center();eq(J.dir,null)});
 group('Z24) v5.83: a Fúrás képernyő fedélzeti vezérlőfelülete');
 t('a pultban minden korábbi kezelőszerv benne van, csoportokba rendezve; a négy fő műszer a műszerfalon, nincs külön jobb oldali oszlop',()=>{const g=boot(),vm=require('vm');ok(g.sb.CDK);const h=vm.runInContext('vDrill()',g.sb);
  for(const re of [/class="con dock hudB cdk"/,/id="joy"/,/id="jSt"/,/id="dRpm"/,/id="dLbI"/,/id="dBw"/,/id="dTk"/,/id="swM"[^>]*PW\.toggleEng\(\)/,/id="swG"[^>]*PW\.toggleGen\(\)/,/id="hydSlot"/,/id="bSP"[^>]*SP\.deploy/,/id="bBK"[^>]*BK\.sd\(event\)/,/class="hbFn cGrp cOps"/])ok(re.test(h),String(re));
@@ -731,7 +718,7 @@ t('a kiemelt sáv: a WRN előrejelzése marad elöl; ha nincs, a kritikus riaszt
  eq(W.pick(),null);Z.vals=()=>({oxygenPct:5});let w=W.pick();eq(w.k,'alm');eq(w.lv,3);ok(/OXIGÉN KRITIKUS/.test(w.t),w.t);
  const h0=W.heat;W.heat=()=>({r:.5,rate:1,ttl:20,hot:true});Z.vals=v0;S.hp=10;w=W.pick();eq(w.k,'heat','a hő-visszaszámlálás marad');W.heat=h0;Z.vals=v0});
 t('mozgásállapot a joystick alatt és a felső állapotsáv adatai (idő, mélység, oldaltávolság, páncél)',()=>{const g=boot(),C=g.sb.CDK,S=g.T.S,J=g.sb.JOY;S.st='idle';ok(/ÁLL/.test(C.jText()));
- S.st='D';S.mode='drill';ok(/▼ LE · fúrás/.test(C.jText()));J.setGas(.4);S.st='R';S.mode='';ok(/JOBBRA · gáz 40%/.test(C.jText()));J.setGas(1);ok(!/gáz/.test(C.jText()));S.st='H';ok(/HAZA/.test(C.jText()));S.st='idle';
+ S.st='D';S.mode='drill';ok(/▼ LE · fúrás/.test(C.jText()));S.st='R';S.mode='';ok(/JOBBRA/.test(C.jText()));ok(!/gáz/.test(C.jText()));S.st='H';ok(/HAZA/.test(C.jText()));S.st='idle';
  S.depth=3500;S.x=-42;S.hp=25;let d=C.stData();eq(d.depth,'3,50 km');ok(/-42 m|−42 m/.test(d.x),d.x);eq(d.hp,'25%');eq(d.hs,2);ok(/^(☀|🌙) \d\d:\d\d$/.test(d.time),d.time);S.depth=12;eq(C.stData().depth,'12 m');S.hp=80;eq(C.stData().hs,0);
  ok(g.sb.PN.NAMES.map,'a minitérkép külön kezelhető ablak')});
 group('Z25) v5.84: nagyobb játéktér a Fúrás képernyőn');
@@ -847,4 +834,5 @@ require('./hd608')({group,t,eq,near,ok,boot});
 require('./hd609')({group,t,eq,near,ok,boot});
 require('./hd610')({group,t,eq,near,ok,boot});
 require('./hd611')({group,t,eq,near,ok,boot});
+require('./hd612')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

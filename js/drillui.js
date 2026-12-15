@@ -344,7 +344,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .c-ins.mini .dIv.s1{border-color:#a8781c}.cdk .c-ins.mini .dIv.s2{border-color:#ff3b2f;background:#2a0805}',
  /* MOZGÁS | FÚRÁS + ENERGIA + MŰVELETEK | ZUHANÓFÉK */
  '.cdk .hbRow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:5px!important;align-items:stretch!important;margin-top:6px;pointer-events:auto}',
- '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}.cdk .joy.dial{width:calc(var(--jw,90px) + 30px)!important;height:var(--jw,90px)!important}.cdk .joy.dial .dlW{width:var(--jw,90px);height:var(--jw,90px)}',
+ '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}.cdk .cMov{justify-content:stretch!important;align-items:stretch!important}.cdk .joy.kpad{width:calc(var(--jw,90px) + 34px)!important;height:auto!important;min-height:var(--jw,90px);flex:1 1 auto}.cdk .cMov .kpad~.jSt{display:none}',
  '.cdk .jSt{max-width:calc(var(--jw,90px) + 8px);min-height:14px;padding:1px 6px;border-radius:7px;background:#0d0a07;border:1px solid #3a2c18;font:700 10px/12px var(--hd-font);color:#e8d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
  '.cdk .hbSide{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:7px!important;height:auto!important;min-width:0;max-width:none!important}',
  /* v5.90: FÚRÁS és SZONDA egy sorban (hibrid sáv) */
