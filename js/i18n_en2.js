@@ -338,5 +338,8 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 ,"🦾 A hidraulikus karok éppen kitolják a gépet…":"🦾 The hydraulic arms are pushing the machine out…"
 ,"🎥 Közeli kamera fúráskor (nehéz fúrásnál, akadály előtt magától távolít)":"🎥 Close camera while drilling (zooms out by itself on hard rock and before obstacles)"
 ,"a gödör aljáig":"to the bottom"
+,"Bezárás":"Close","Felfedezve":"Discovered","Geológiai háttér":"Geological background","Ismeretlen mélység":"Unknown depth"
+,"Felfedezések":"Discoveries","Felfedezések a Föld metszetén":"Discoveries on the Earth cross-section","Rétegmetszet":"Layer section"
+,"Mérföldkő":"Milestone","Legenda & irodalom":"Legend & literature","Relikvia":"Relic"
 });W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s']]);
 })(typeof window!=='undefined'?window:globalThis);
