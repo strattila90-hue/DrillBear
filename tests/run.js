@@ -840,4 +840,5 @@ require('./perf613')({group,t,eq,near,ok,boot});
 require('./ctl613')({group,t,eq,near,ok,boot});
 require('./hd5')({group,t,eq,near,ok,boot});
 require('./mm613')({group,t,eq,near,ok,boot});
+require('./mlay614')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

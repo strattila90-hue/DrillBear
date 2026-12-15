@@ -76,7 +76,8 @@ const BG={sphere,
   // a lemezek: [x,y,w,h]; a felső lemez a szinttel vastagodik
   const P=[[-12.1,-1.66,2.52,.26+hl*.012],[-9.2,-1.5,3.22,.1+hl*.01],[-9.2,-.07,3.25,.6],[-13.05,-1.4,.66,1.76]];
   const path=()=>{x.beginPath();for(const p of P)x.rect(p[0],p[1],p[2],p[3])};
-  x.save();x.lineJoin='round';
+  /* v6.14: három réteg – a lemezek a statikus rétegbe (MLAY.cur 1), a mozgó csillanás és a mozgó felületi minta a mozgóba (2) */const ML=W.MLAY?MLAY.cur:0;
+  x.save();x.lineJoin='round';if(ML!==2){
   path();x.fillStyle=q>=1?lg('pl',-1.7,.6,[[0,mx(c1,'#ffffff',.18)],[.3,c1],[.75,mid],[1,mx(c2,'#000000',.1)]]):mid;x.fill();
   if(q>=1){
    if(hl>=1){x.beginPath();for(let i=2;i<4;i++){const p=P[i],d=.06;x.rect(p[0]+d,p[1]+d,p[2]-2*d,p[3]-2*d)}x.fillStyle='rgba(255,255,255,'+(.05+hl*.012)+')';x.fill()}
@@ -117,9 +118,10 @@ const BG={sphere,
   // hegesztési varratok: kis kerek hullámok
   if(q>=1){x.strokeStyle='rgba(20,18,16,.38)';x.lineWidth=.03;x.setLineDash([.045,.03]);x.beginPath();x.moveTo(-12.1,-1.395);x.lineTo(-9.58,-1.395);x.moveTo(-9.2,-.08);x.lineTo(-5.95,-.08);x.stroke();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=.012;x.beginPath();x.moveTo(-12.1,-1.41);x.lineTo(-9.58,-1.41);x.stroke();x.setLineDash([])}
   // exotikus anyag: a magas szinteken (4: titán-kerámia, 5: ametiszt-ötvözet) áttetsző átlós csillanás + erezet
-  if(hl>=4&&q>=1){const ex=hl===5?'190,140,255':'160,215,255';x.save();path();x.clip();const gx=-13+((ts/5200)%1.6)*6.2;
+  }if(ML!==1&&hl>=4&&q>=1){const ex=hl===5?'190,140,255':'160,215,255';x.save();path();x.clip();const gx=-13+((ts/5200)%1.6)*6.2;
    const g=x.createLinearGradient(gx-1,-1.7,gx+1,.6);g.addColorStop(0,'rgba('+ex+',0)');g.addColorStop(.5,'rgba('+ex+',.3)');g.addColorStop(1,'rgba('+ex+',0)');x.fillStyle=g;x.fillRect(-13.1,-1.7,7.2,2.4);x.restore();
    x.strokeStyle='rgba('+ex+',.55)';x.lineWidth=.018;x.beginPath();for(const p of P){if(p[2]<.5)continue;x.rect(p[0]+.12,p[1]+.12,p[2]-.24,p[3]-.24)}x.stroke()}
+  if(ML!==2){
   // fényes gerinc-csík a hengeres test tetején
   x.fillStyle='rgba(255,255,255,.17)';x.fillRect(-13.0,-1.575,7.3,.035);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(-13.0,-1.54,7.3,.05);
   // kopás: lepattogzott élek (alapozó és fém)
@@ -133,7 +135,7 @@ const BG={sphere,
     x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=.02;x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,.3,2.3);x.stroke();x.strokeStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,3.4,5.4);x.stroke();
     x.strokeStyle='rgba(235,240,245,.4)';x.lineWidth=.012;x.beginPath();x.moveTo(cx-r*1.3,cy+r*.3);x.lineTo(cx+r*1.1,cy-r*.45);x.stroke()}
    if(dm>.5){x.fillStyle='rgba(8,6,4,.1)';const p=P[2];for(let i=0;i<3;i++){x.beginPath();x.ellipse(p[0]+p[2]-.5,p[1]+.2,.5-i*.13,.22-i*.05,.3,0,7);x.fill()}}}
-  if(W.LVS)LVS.skin(x,P,S.u.h,ts,{seed:3});
+  }if(W.LVS&&((LVS.anim&&LVS.anim(S.u.h))?ML!==1:ML!==2))LVS.skin(x,P,S.u.h,ts,{seed:3});
   x.restore()},
  // a gép hátulja: szerszámkészlet (csörlő, hidraulikus kalapács-kar, fúrószár-állvány, tartalék vágótárcsák, gázpalackok, szerszámláda, ásó/csákány, poroltó)
  rear(x,o){const ts=o.ts||0,act=o.act,q=W.Gov?Gov.q:2,sw=Math.sin(ts/900)*.04+(act?Math.sin(ts/130)*.03:0),m=(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()},rc=(a,b,w,h,f,r)=>{x.fillStyle=f;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r||.04);else x.rect(a,b,w,h);x.fill()};

@@ -145,6 +145,32 @@ W.THEMEDATA=Object.freeze({
   CUT_M:14,CUT_A0:.18,CUT_STEPS:40// keresztmetszet: ennyi méter alatt éri el a sötétség a teljes erejét, a felszínnél ennyiszerese
  }),
  // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
+ /* v6.14: a gép három rétege (js/mlayer.js): statikus test gyorsítótárból → lánctalp → elülső mozgó réteg.
+    A mozgó részek téglalapjai a gép saját egységében [x0,y0,x1,y1]; a rajz, a színezés és a körvonal képkockánként csak ezeken fut. */
+ MLAY:Object.freeze({
+  ON:true,
+  LIN_Q:1/512,                  // a transzformáció kerekítése (a méret arányában): 300 px-es spriteon ≤0,3 px eltérés, lejtőn ritka újrarajzolás
+  STABLE:2,                     // ennyi változatlan képkocka után épül újra a statikus réteg (nagyítás/fordulás közben a régi, teljes út fut)
+  BOX:Object.freeze([17.4,8.6]),// a gép doboza (OUTL: -14,2…3,2 × -5,2…3,4) – a puffer mérete ebből, nem a helyzetből
+  PAD:2,                        // a mozgó téglalapok ráhagyása (sprite-képpont, élsimítás)
+  MAXR:28,                      // legfeljebb ennyi mozgó téglalap
+  DIRT_Q:32,                    // a kosz lépcsője (S.depth/2500 harminckettedei – ~78 m-enként rajzolódik újra a test)
+  WEAR_Q:50,
+  LF_Q:500,                     // a futómű-emelés lépcsője (gépegység)
+  CREW:Object.freeze([-9.3,-1.35,-5.85,-.15]),
+  SCREW:Object.freeze([-13.1,.55,-5.6,1.25]),
+  HOPPER:Object.freeze([-15.2,.5,-13.0,2.0]),
+  PLATE_X:Object.freeze([-8.95,-5.85]),PLATE_IN:1.38,PLATE_OUT:.36,
+  TRACK:Object.freeze([-12.4,.3,-.8,2.45]),
+  LEGS:Object.freeze([-12.6,-1.2,-.6,2.5]),
+  JOINT:Object.freeze([-6.45,-1.65,-4.55,1.65]),
+  FRONT:Object.freeze([-4.95,-2.45,1.75,2.45]),
+  ENGINE:Object.freeze([-13.3,-2.1,-8.8,.3]),ENG_RISE:3.6,
+  MAST:Object.freeze([-8.45,-4.4,-6.5,-1.35]),
+  LAMP_R:.72,                   // a test lámpáinak (VL.P) sugara fénykörrel
+  SWEEP:Object.freeze([-13.15,-1.75,-5.9,.6]),// a lemezek (hullFx) csillanása 4+ szinten, mozgó felületi minta
+  ALL:Object.freeze([-15.3,-6.5,3.3,4.2]) // sérülés, szenzor-szikrák, izzás: az egész gép
+ }),
  HMACH:Object.freeze({
   COPPER:'#b8642c',COL_A:.55,   // a test színezése: réz árnyalat 'color' keveréssel, ennyire erős (a fényesség marad)
   WARM:'#c98a5a',OV_A:.5,       // meleg 'multiply' fátyol: sötétebb, telítettebb réz (éjjel se fakuljon ki)

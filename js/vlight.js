@@ -10,9 +10,10 @@ const VL={
  // lámpa-helyek a gép méteres koordinátáiban (x: előre +, y: lefelé +)
  P:{front:[-4.6,-1.62],frontLow:[-4.6,1.25],rear:[-12.05,-.6],sideTop:[-7.4,-1.64],sideBot:[-7.4,1.25],sideF:[-5.8,1.25],sideR:[-9.6,1.25]},
  // a rajz: lencse + fény a karosszérián (a mach() végén)
- mach(x,o){const on=!!o.lit,k=on?1:.35,P=VL.P;x.save();
-  const lens=(p,w,h,col,glow)=>{x.fillStyle='#1b1c1f';x.fillRect(p[0]-w/2-.05,p[1]-h/2-.05,w+.1,h+.1);x.fillStyle=on?col:'#8d949a';x.fillRect(p[0]-w/2,p[1]-h/2,w,h);
-   if(on&&glow){x.globalCompositeOperation='lighter';const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],glow);g.addColorStop(0,col==='#ff5a4a'?'rgba(255,60,40,.4)':'rgba(255,240,190,.3)');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],glow,0,7);x.fill();x.globalCompositeOperation='source-over'}};
+ /* v6.14: három rétegű gép – MLAY.cur 1: csak a fénykör (a statikus testre, összeadva), 2: a lencse + a fénykör a mozgó részekre (csak a meglévő képpontokra) */
+ mach(x,o){const on=!!o.lit,k=on?1:.35,P=VL.P,ML=W.MLAY?MLAY.cur:0;x.save();
+  const lens=(p,w,h,col,glow)=>{if(ML!==1){x.fillStyle='#1b1c1f';x.fillRect(p[0]-w/2-.05,p[1]-h/2-.05,w+.1,h+.1);x.fillStyle=on?col:'#8d949a';x.fillRect(p[0]-w/2,p[1]-h/2,w,h)}
+   if(on&&glow){x.globalCompositeOperation=ML===2?'source-atop':'lighter';const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],glow);g.addColorStop(0,col==='#ff5a4a'?'rgba(255,60,40,.4)':'rgba(255,240,190,.3)');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],glow,0,7);x.fill();x.globalCompositeOperation='source-over'}};
   const pl=window.PNT?PNT.lens:(c=>c);lens(P.front,.34,.26,pl('#fff6cc'),.6);lens(P.frontLow,.3,.2,pl('#fff0b8'),.4);lens(P.rear,.2,.34,'#ff5a4a',.6);
   lens(P.sideTop,.5,.14,pl('#ffe9a8'),.45);lens(P.sideBot,.5,.14,pl('#ffe9a8'),.4);lens(P.sideF,.3,.12,pl('#ffe9a8'),.3);lens(P.sideR,.3,.12,pl('#ffe9a8'),.3);
   x.restore()},

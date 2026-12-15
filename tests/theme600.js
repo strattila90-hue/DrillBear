@@ -83,7 +83,7 @@ t('3. szakasz – Dioráma képkocka a géppel: felszín éjjel / nappal és fú
   eq(g.frames(30,30),[],d+' m');const H=g.sb.HDFX;eq(H.lt0,0);eq(H.lt1,0)}});
 t('3. szakasz zero-GC: a gép kiegészítői, színezése és gőze képkockánként nem hoz létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2dmach.js');
  const body=(a,b)=>{const i=s.indexOf(a);ok(i>=0,a);return s.slice(i,s.indexOf(b,i+a.length))};
- for(const b of[body(' props(c){',' // a kész gépréteg'),body(' grade(c,bw,bh,m,mask){',' // a körvonal után'),body(' post(x,m,ts,lit){',' };\nW.HMACH')])ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+|\[\s*[a-z]+\s*,|=\[/.test(b),b.slice(0,40))});
+ for(const b of[body(' props(c){',' // a kész gépréteg'),body(' grade(c,bw,bh,m,mask,nor){',' // a körvonal után'),body(' post(x,m,ts,lit){',' };\nW.HMACH')])ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+|\[\s*[a-z]+\s*,|=\[/.test(b),b.slice(0,40))});
 t('4. szakasz – izometrikus depó: Dioráma módban hibátlan minden szinten, éjjel-nappal, kirakodás és vonat közben; mind a négy kattintható terület megvan',()=>{
  for(const lv of[0,3,6])for(const job of[false,true])for(const tw of[null,'go']){const g=boot({store:{du_theme:'hd2d'}});g.engineOn();const S=g.T.S,sb=g.sb;S.cash=1e12;g.T.tab=3;S.bd={s:lv,b:lv,v:lv,m:lv};S.cg={'Kőszén':900};sb.DEP.job=job;
   if(tw){const n=g.now();S.tw={t0:n-1e3,t1:n+9e3}}g.cv.clientWidth=360;
