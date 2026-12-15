@@ -2,8 +2,8 @@
    A copy-web.js illeszti be a www/index.html elejére, a weboldalra NEM kerül.
    - Frissítés gomb: a GitHub legújabb kiadásából letölti az új játék-csomagot (web-bN.zip) és újraindul vele (mentés megmarad);
      ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény → Android telepítő)
-   - automatikus frissítés: induláskor és visszatéréskor (legfeljebb 30 percenként) a háttérben letölti az új csomagot,
-     és amikor az app a háttérbe kerül, csendben átvált rá – nem szakítja meg a játékot
+   - automatikus frissítés (v6.04: gyorsítva): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti
+     az új csomagot, és azonnal átvált rá, amint a gép áll (nem fúr, nem rakodik) – vagy amikor az app a háttérbe kerül
    - kényszerített frissítés: a kiadásban lévő policy-w<minWeb>-a<minApk>.txt szerint a túl régi csomag/app nem indul frissítés nélkül
    - rezgés (Haptics), megosztás (Share), mentés-exportálás fájlba (Filesystem + Share)
    - a böngészős teljes képernyő kikapcsolva (a WebView-ban elrontaná a képet) */
@@ -99,12 +99,19 @@ NA.update=async()=>{
  finally{busy=false}
 };
 
-// --- automatikus frissítés: induláskor és visszatéréskor (legfeljebb 30 percenként) ellenőriz;
-//     a kötelezőt azonnal alkalmazza, a többit a háttérben letölti, és amikor az app a háttérbe kerül, csendben átvált rá ---
+// --- automatikus frissítés: induláskor, visszatéréskor és játék közben EVERY ms-onként ellenőriz;
+//     a kötelezőt azonnal alkalmazza, a többit a háttérben letölti, és biztonságos pillanatban (álló gép) vagy háttérbe kerüléskor átvált rá ---
+const EVERY=5*60e3;// GitHub: névtelenül 60 lekérdezés/óra/IP – 5 percenként 12
+// biztonságos pillanat: a gép nem fúr/mozog, nincs folyamatban kirakodás, nincs nyitott kötelező-frissítés ablak
+const safe=()=>{try{const G=typeof S==='object'&&S;/* a játék állapota (S: a játék globális let-je) */return !!G&&(G.st==='idle'||G.st==='dead')&&!(W.DEP&&W.DEP.job)&&!document.getElementById('updWall')}catch(e){return false}};
+let applying=false;
+function applySafe(){if(!pending||!UPD||applying)return;if(!safe()){setTimeout(applySafe,5e3);return}
+ applying=true;const p=pending;say(t('⬆ Új verzió – frissítés…','⬆ New version – updating…'));
+ setTimeout(()=>{try{if(typeof W.save==='function')W.save()}catch(e){}pending=null;UPD.set({id:p.id}).catch(()=>{pending=p;applying=false})},1500)}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 async function autoUpd(force){
  if(!UPD||busy||!navigator.onLine)return;
- const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<30*60e3)return;
+ const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<EVERY-5e3)return;
  busy=true;
  try{
   LS.set('cq-upd-last',String(now));
@@ -113,14 +120,14 @@ async function autoUpd(force){
   if(best.n<=NA.build||(pending&&pending.n>=best.n))return;
   const b=await getBundle(best);
   await UPD.next({id:b.id});pending={n:best.n,id:b.id};
-  say(t('⬇ Új verzió letöltve – amint az app a háttérbe kerül, frissül (vagy Menü → Frissítés most).','⬇ New version downloaded – it applies as soon as the app goes to the background (or Menu → Update now).'));
+  applySafe();
  }catch(e){}
  finally{busy=false}
 }
-setTimeout(()=>autoUpd(true),6000);
+setTimeout(()=>autoUpd(true),2000);setInterval(()=>{if(!document.hidden)autoUpd()},EVERY);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(pending&&UPD){const p=pending;pending=null;try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{pending=p})}}
- else setTimeout(autoUpd,3000)});
+ else setTimeout(autoUpd,1500)});
 
 // --- rezgés: a WebView nem rezget, a natív Haptics igen ---
 if(HAP){

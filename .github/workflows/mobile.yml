@@ -23,7 +23,50 @@ env:
   DO_RELEASE: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
 
 jobs:
+  # v6.04: gyors frissítés – a játékcsomag (web-bN.zip) Gradle nélkül, ~1 perc alatt kiadásba kerül; az app automatikusan
+  # letölti és átvált rá. Az APK és az IPA később ugyanebbe a kiadásba kerül fel.
+  web:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.ver.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - name: Verzió a játékból (VER)
+        id: ver
+        run: |
+          V=$(grep -o "VER='[^']*'" index.html | head -1 | cut -d"'" -f2)
+          echo "tag=v$V-b$BUILD_NUMBER" >> $GITHUB_OUTPUT
+      - name: Web-csomag
+        working-directory: mobile
+        run: npm ci && node copy-web.js
+      - name: Frissítő csomag (web-bN.zip) és frissítési szabály
+        run: |
+          mkdir -p dist
+          (cd mobile/www && zip -qr ../../dist/web-b$BUILD_NUMBER.zip .)
+          # a frissítő (capgo 8) SHA-256 ellenőrzőösszeget követel: a fájl nevében adjuk át (az app a kiadás-listából olvassa)
+          SUM=$(sha256sum dist/web-b$BUILD_NUMBER.zip | cut -d' ' -f1)
+          echo "$SUM" > dist/websum-b$BUILD_NUMBER-$SUM.txt
+          P=$(node -e "const p=require('./mobile/update-policy.json');process.stdout.write('w'+(p.minWeb|0)+'-a'+(p.minApk|0))")
+          echo "DrillUp frissítési szabály: $P (build $BUILD_NUMBER)" > dist/policy-$P.txt
+          ls dist
+      - if: env.DO_RELEASE == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: DrillUp Core Quest ${{ steps.ver.outputs.tag }}
+          make_latest: true
+          body: |
+            **Android:** töltsd le a `CoreQuest-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
+            Ha már fent van az app: magától frissül (pár percen belül, amikor a gép áll) – vagy a játékban a **Frissítés** gomb. A mentés megmarad.
+            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”; vagy a `CoreQuest-unsigned.ipa` Sideloadly / AltStore segítségével.
+            (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni. Az APK és az IPA néhány perccel később érkezik.)
+
   android:
+    needs: web
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.ver.outputs.tag }}
@@ -44,13 +87,8 @@ jobs:
       - name: Web-csomag + szinkron
         working-directory: mobile
         run: npm ci && node copy-web.js && npx cap sync android
-      - name: Frissítő csomag (web-bN.zip)
-        run: |
-          mkdir -p dist
-          (cd mobile/www && zip -qr ../../dist/web-b$BUILD_NUMBER.zip .)
-          # a frissítő (capgo 8) SHA-256 ellenőrzőösszeget követel: a fájl nevében adjuk át (az app a kiadás-listából olvassa)
-          SUM=$(sha256sum dist/web-b$BUILD_NUMBER.zip | cut -d' ' -f1)
-          echo "$SUM" > dist/websum-b$BUILD_NUMBER-$SUM.txt
+      - name: Kimeneti mappa
+        run: mkdir -p dist
       - name: Aláíró kulcs (ha van GitHub Secret)
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -80,26 +118,16 @@ jobs:
           fi
           # állandó nevű másolat: https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk
           cp ../../dist/CoreQuest-$VERSION_NAME-b$BUILD_NUMBER.apk ../../dist/CoreQuest.apk
-      - name: Frissítési szabály (policy-w<minWeb>-a<minApk>.txt – a nevét az app a kiadás-listából olvassa)
-        run: |
-          P=$(node -e "const p=require('./mobile/update-policy.json');process.stdout.write('w'+(p.minWeb|0)+'-a'+(p.minApk|0))")
-          echo "DrillUp frissítési szabály: $P (build $BUILD_NUMBER)" > dist/policy-$P.txt
-          ls dist
+      - name: Lista
+        run: ls dist
       - uses: actions/upload-artifact@v4
         with: { name: android, path: dist/* }
       - if: env.DO_RELEASE == 'true'
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          tag_name: ${{ steps.ver.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: DrillUp Core Quest ${{ steps.ver.outputs.tag }}
+          tag_name: ${{ needs.web.outputs.tag }}
           make_latest: true
-          body: |
-            **Android:** töltsd le a `CoreQuest-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
-            Ha már fent van az app: elég a játékban a **Frissítés** gomb – letölti ezt a verziót, a mentés megmarad.
-            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”; vagy a `CoreQuest-unsigned.ipa` Sideloadly / AltStore segítségével.
-            (`web-b…zip`: a Frissítés gomb által letöltött játékcsomag – kézzel nem kell vele foglalkozni.)
 
   ios:
     needs: android

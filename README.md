@@ -79,6 +79,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 - **Pile and wagons**: the pile grows with the depot stock (its height follows the natural angle of repose). A slewing tower crane with a grab bucket loads it into the wagons one by one; each wagon shows the material it will actually carry, since the train takes the most valuable first. The train leaves with the real amount sold and comes back empty. Selling still works with one tap; this is only the picture.
 - **Camera**: a "Close-up / Overview" button, pinch and drag (mouse wheel and drag on a computer), and double-tap to zoom in on a spot. While unloading, loading or when the train departs, the camera follows by itself unless you moved it in the last few seconds.
 - **Livelier yard**: workers carry crates.
+- **Faster automatic updates (Android app)**: the app checks for a new version on start, on return and every 5 minutes while playing, downloads it in the background and switches to it as soon as the machine is standing still (not while drilling or unloading), or when the app goes to the background. The update package is now published about a minute after a release, before the full app build finishes.
 
 ## v6.03 – Diorama underground
 - **Sharper machine**: with Diorama graphics on, the world is drawn at twice the resolution (one pixel per CSS pixel), so the machine's fine drawing is no longer smeared. Its lamps no longer add a glare over its front, and while drilling the headlight beam no longer whitens the machine's own drill head.

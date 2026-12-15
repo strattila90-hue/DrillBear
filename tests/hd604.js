@@ -54,6 +54,11 @@ t('depó-rajz: kirakodás, rakodás, úton lévő teli/üres vonat, üres és t�
   ['úton teli',(g,S)=>{S.dp={'Kavics':1e5};S.tw={t0:Date.now()-1e3,t1:Date.now()+6e4,kg:3e5,cash:1}}],['úton üres',(g,S)=>{S.tw={t0:Date.now()-5e4,t1:Date.now()+1e4,kg:3e5,cash:1}}],
   ['üres',(g,S)=>{S.dp={};S.cg={}}],['túltelt',(g,S)=>{S.dp={'Kavics':1e12,'Ismeretlen':5}}],['közel',(g,S,sb)=>{S.dp={'Gyémánt':50};sb.HCAM.toggle()}]];
  for(const [n,f] of sc)for(const lv of[0,3,6]){const{sb}=paint({du_theme:'hd2d'},lv,f);ok(!sb.HDEP.err,n+' '+lv+': '+sb.HDEP.err);ok(!sb.DG.err,n+' '+sb.DG.err);ok(!sb.HBULK.err,sb.HBULK.err)}});
+t('gyors automatikus frissítés: 5 percenként ellenőriz, álló gépnél azonnal átvált; a kiadásban a játékcsomag az APK-fordítás előtt jelenik meg',()=>{
+ const n=rd('mobile/shim/native-app.js'),y=rd('.github/workflows/mobile.yml');ok(/const EVERY=5\*60e3/.test(n));ok(/setInterval\(\(\)=>\{if\(!document\.hidden\)autoUpd\(\)\},EVERY\)/.test(n));
+ ok(/pending=\{n:best\.n,id:b\.id\};\s*applySafe\(\);/.test(n),'letöltés után biztonságos pillanatban vált');ok(/G\.st==='idle'/.test(n)&&/!\(W\.DEP&&W\.DEP\.job\)/.test(n),'fúrás és kirakodás közben nem');
+ const iw=y.indexOf('\n  web:'),ia=y.indexOf('\n  android:');ok(iw>0&&ia>iw,'a web-job az első');const W=y.slice(iw,ia);ok(/web-b\$BUILD_NUMBER\.zip/.test(W)&&/websum-b/.test(W)&&/policy-\$P\.txt/.test(W)&&/action-gh-release/.test(W)&&!/gradlew/.test(W),'Gradle nélkül kiad');
+ ok(/needs: web/.test(y.slice(ia)),'az APK utána')});
 t('zero-GC: a képkockánkénti rajz és lépés (szalag, halom, rakomány, daru, kamera) nem hoz létre closure-t, tömböt vagy szöveget',()=>{const b=rd('js/hd2dbulk.js'),c=rd('js/hd2dcam.js'),d=rd('js/hd2ddepot.js');
  const body=(s,a,z)=>{const i=s.indexOf(a);ok(i>=0,a);const j=s.indexOf(z,i+a.length);ok(j>i,z);return s.slice(i,j)};
  for(const x of[body(b,' step(dt,home',' // a halomban'),body(b,' belt(c,PJ',' // a halom:'),body(b,' pile(c,PJ',' // a kocsi rakománya'),body(b,' load(c,PJ','\n};'),body(c,' frame(dt,t',"\n};"),body(d,'function craneState(','function worker(')])
