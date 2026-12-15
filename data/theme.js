@@ -79,7 +79,7 @@ W.THEMEDATA=Object.freeze({
  // v6.03 C) szakasz: föld alatti részletek (js/hd2dground.js) – méterben és sprite-képpontban
  // v6.08: térbeli talajsáv a felszínen (js/hd2dslab.js) – a felszín vonala mögött hátrafelé futó terep, ferde (kabinet) vetítéssel.
  // Színpárok [éjjel, nappal]; DEPTH_M a sáv mélysége (m), OBL a vetítés rövidülése, PAR a hátsó sor lassabb görgése (parallaxis).
- HSLAB:Object.freeze({DEPTH_M:20,OBL:.2,DMIN:16,DMAX:64,BANDS:8,PAR:.16,ROWS:9,CELL:1.6,BASE:Object.freeze([-54,210]),ROAD:Object.freeze([.58,.8]),JOINT:6,
+ HSLAB:Object.freeze({DEPTH_M:20,OBL:.3,DMIN:18,DMAX:84,BANDS:10,PAR:.22,LEDGE:Object.freeze([4,2,16]),LIP_H:7,ROWS:9,CELL:1.6,BASE:Object.freeze([-54,210]),ROAD:Object.freeze([.58,.8]),JOINT:6,
   NEAR:Object.freeze(['#18300f','#3c7a24']),FAR:Object.freeze(['#2a3a44','#8eae74']),ROADC:Object.freeze(['#2a2418','#8c7452']),RUT:Object.freeze(['#17130c','#5c4830']),
   PAD:Object.freeze(['#2a2a2c','#9a958c']),PADF:Object.freeze(['#2e3034','#b4b0a6']),JNT:Object.freeze(['#18181a','#6e6a62']),TUFT:Object.freeze(['#12260e','#3a7428']),TUFT2:Object.freeze(['#26421a','#8ccc5a']),
   STONE:Object.freeze(['#3a3a3c','#a29e94']),STONEH:Object.freeze(['#55555a','#d8d4c8']),PUD:Object.freeze(['#22303c','#a8c8da']),OIL:Object.freeze(['#101012','#3e3a36']),BUSH:Object.freeze(['#16300f','#3e7c2c']),

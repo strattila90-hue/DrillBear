@@ -38,6 +38,26 @@ const S={err:'',D:0,top:0,on:false,bk:15,
  // hátsó oszlop (daruláb): m-nél, dm méterrel hátrébb, w széles, h magas
  post(x,V,m,w,h,dm,k){const t=D();if(!S.on||!t||!V)return;const K=V.K;if(!(K>0)||!Number.isFinite(K)||!Number.isFinite(m)||!(h>0)||!(dm>0))return;const C=PAL[S.bk]||pal(S.bk),fb=1-t.PAR,ub=Math.max(0,1-dm/t.DEPTH_M),f1=fb+(1-fb)*ub,dy=(1-ub)*S.D,
   X=V.cx+(m-V.rx)*K*f1,Y=V.Ys-dy;x.fillStyle=C.side[(k|0)%t.BLD.length];x.fillRect(X-w*K*.5,Y-h*K,w*K,h*K);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X-w*K*.5,Y-h*K,Math.max(1,w*K*.25),h*K)},
+ // v6.08 finomítás: a vágott fal rétegei lépcsős párkányként – hullámos, világhoz rögzített perem, világos felső él, alatta árnyék és kiálló tömbök
+ cut(x,LY,SY,Ys,w,h,rx,cx,K){const t=D();if(!t||!LY||typeof SY!=='function'||!(K>0)||!Number.isFinite(K)||!Number.isFinite(rx)||!Number.isFinite(Ys))return;const A=t.LEDGE[0],A2=t.LEDGE[1],SH=t.LEDGE[2],TF=SH*.45,ox=rx*K-cx;
+  for(let i=0;i<LY.length;i++){const yb=SY(LY[i][2]);if(!Number.isFinite(yb)||yb<Ys+6||yb>h+SH)continue;
+   // párkány teteje (világos lap)
+   x.fillStyle='rgba(255,232,190,.13)';x.beginPath();x.moveTo(-8,yb-TF);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb-TF);x.closePath();x.fill();
+   // árnyék a párkány alatt
+   x.fillStyle='rgba(0,0,0,.42)';x.beginPath();x.moveTo(-8,yb+SH);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb+SH);x.closePath();x.fill();
+   x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,yb+SH,w,SH*.7);x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,yb+SH*1.7,w,SH*.8);
+   // világos homlokél
+   x.strokeStyle='rgba(255,236,200,.42)';x.lineWidth=2;x.beginPath();for(let px=-8;px<=w+8;px+=8){const q=px+ox,y=yb-1+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2);if(px>-8)x.lineTo(px,y);else x.moveTo(px,y)}x.stroke();
+   // kiálló tömbök a párkányon (fény felül, árnyék alul és jobbra)
+   const g=52,k0=Math.floor(ox/g)-1;for(let k=k0;k*g-ox<w+g;k++){const v=hs(k*5.3+i*71);if(v<.5)continue;const X=k*g-ox+hs(k*2.1+i)*20,bw=14+v*26,bh=6+hs(k*7.7+i)*10,q=X+ox+bw*.5,Y=yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2)-bh;
+    x.fillStyle='rgba(0,0,0,.3)';x.fillRect(X+3,Y+bh,bw,4);x.fillRect(X+bw,Y+2,3,bh);x.fillStyle='rgba(255,236,205,.12)';x.fillRect(X,Y,bw,bh);x.fillStyle='rgba(255,240,215,.34)';x.fillRect(X,Y,bw,2)}}},
+ // a perem: vastag, áthajló fűszegély, alatta mély árnyék a vágott falon
+ lip(x,Ys,w,rx,cx,K,day){const t=D();if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;const C=PAL[S.bk]||pal(S.bk),Hl=t.LIP_H,ox=rx*K-cx;
+  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,Ys,w,Hl*2);x.fillStyle='rgba(0,0,0,.32)';x.fillRect(0,Ys+Hl*2,w,Hl*1.6);x.fillStyle='rgba(0,0,0,.16)';x.fillRect(0,Ys+Hl*3.6,w,Hl*2);x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,Ys+Hl*5.6,w,Hl*2);
+  x.fillStyle=C.TUFT;x.beginPath();x.moveTo(0,Ys-2);for(let px=0;px<=w+4;px+=4){const q=px+ox;x.lineTo(px,Ys+Hl*(.55+.35*Math.sin(q*.21)+.3*hs(Math.floor(q/4))))}x.lineTo(w+4,Ys-2);x.closePath();x.fill();
+  x.fillStyle=C.TUFT2;x.fillRect(0,Ys-3,w,2);x.fillStyle='rgba(0,0,0,.25)';for(let px=0;px<=w;px+=9){const q=px+ox,v=hs(Math.floor(q/9)+3);if(v>.55)x.fillRect(px,Ys+Hl*(.8+v),2,Hl*(.6+v))}},
+ // éjjel a lámpák fénytócsája a talajsávon (képernyő x, erősség 0..1)
+ pool(x,X,a){if(!S.on||!(a>0)||!Number.isFinite(X))return;const y=S.top+S.D*.8,r=S.D*1.1;x.globalCompositeOperation='lighter';x.globalAlpha=.18*Math.min(1,a);x.fillStyle='#ffc070';x.beginPath();x.ellipse(X,y,r*1.6,r*.45,0,0,6.2832);x.fill();x.globalAlpha=.14*Math.min(1,a);x.beginPath();x.ellipse(X,y,r*.8,r*.22,0,0,6.2832);x.fill();x.globalAlpha=1;x.globalCompositeOperation='source-over'},
  // a sáv képpont-magassága (a rajzolás után érvényes; 0, ha nem látszik)
  draw(x,Ys,w,h,rx,cx,K,day,ts){const t=D();S.on=false;S.D=0;if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;
   const Dp=cl(t.DEPTH_M*t.OBL*K,t.DMIN,t.DMAX),top=Ys-Dp;if(Ys<-4||top>h)return;S.D=Dp;S.top=top;S.on=true;
