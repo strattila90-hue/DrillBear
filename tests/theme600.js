@@ -84,4 +84,19 @@ t('3. szakasz – Dioráma képkocka a géppel: felszín éjjel / nappal és fú
 t('3. szakasz zero-GC: a gép kiegészítői, színezése és gőze képkockánként nem hoz létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2dmach.js');
  const body=(a,b)=>{const i=s.indexOf(a);ok(i>=0,a);return s.slice(i,s.indexOf(b,i+a.length))};
  for(const b of[body(' props(c){',' // a kész gépréteg'),body(' grade(c,bw,bh,m){',' // a körvonal után'),body(' post(x,m,ts,lit){',' };\nW.HMACH')])ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+|\[\s*[a-z]+\s*,|=\[/.test(b),b.slice(0,40))});
+t('4. szakasz – izometrikus depó: Dioráma módban hibátlan minden szinten, éjjel-nappal, kirakodás és vonat közben; mind a négy kattintható terület megvan',()=>{
+ for(const lv of[0,3,6])for(const job of[false,true])for(const tw of[null,'go']){const g=boot({store:{du_theme:'hd2d'}});g.engineOn();const S=g.T.S,sb=g.sb;S.cash=1e12;g.T.tab=3;S.bd={s:lv,b:lv,v:lv,m:lv};S.cg={'Kőszén':900};sb.DEP.job=job;
+  if(tw){const n=g.now();S.tw={t0:n-1e3,t1:n+9e3}}g.cv.clientWidth=360;
+  sb.$=q=>q==='#dpc'?{clientWidth:360,clientHeight:300,width:0,height:0,getContext:()=>g.cv.getContext()}:sb.document.querySelector(q);
+  for(let i=0;i<12;i++)sb.DG.paint(.016);ok(!sb.HDEP.err,sb.HDEP.err);ok(!sb.DG.err,sb.DG.err);const ks=sb.DX.hits.map(h=>h.k).join('');for(const k of'sbv')ok(ks.includes(k),k+' '+ks);
+  for(const h of sb.DX.hits)ok(isFinite(h.x)&&isFinite(h.y)&&isFinite(h.w)&&isFinite(h.h),'véges terület '+h.k);ok(sb.DX.hits.length<=8,'előre lefoglalt helyek')}});
+t('4. szakasz – klasszikusban a felülnézet rajzol (a Dioráma ág ki van kapcsolva); a depó adatai érvényesek',()=>{const g=boot(),sb=g.sb,D=sb.THEMEDATA.HDEP;ok(!sb.HDEP.on());sb.THEME.set('hd2d');ok(sb.HDEP.on());
+ ok(/DT\.paint\(dt\)/.test(String(sb.DG.paint)));for(const k of['DIRT','RAIL','TIE','BALLAST','WIN','WIN_D','NIGHT','BG'])ok(HEX.test(D[k]),k);
+ for(const k of['GRASS','CONC','BRICK','ROOF','WOOD','ROOF2','IRON','COP','COP_D','BRS','ORE'])for(const c of D[k])ok(HEX.test(c),k+' '+c);for(const a of D.CC)for(const c of a)ok(HEX.test(c));
+ ok(D.PW>0&&D.PH>0&&D.PIX>=1&&D.ZOOM_TALL>=1&&D.ZOOM_WIDE>=1);ok(D.TREES.every(q=>q[0]>=0&&q[0]<=D.PW&&q[1]>=0&&q[1]<=D.PH),'a fák a telken');
+ ok(rd('index.html').includes('<script src="js/hd2ddepot.js"></script>')&&rd('sw.js').includes("'js/hd2ddepot.js'"))});
+t('4. szakasz zero-GC: a depó mozgó elemei (szalag, vonat, daru, munkások, gőz, fény) képkockánként nem hoznak létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2ddepot.js');
+ const body=(a,b)=>{const i=s.indexOf(a);ok(i>=0,a);return s.slice(i,s.indexOf(b,i+a.length))};
+ for(const b of[body('function puff(','function ore('),body('function ore(','function wagon('),body('function wagon(','const LBODY'),body('function loco(','function crane('),body('function crane(','function worker('),body('function worker(','// ---- éjjeli fény'),body('function glow(','// ---- jelvények'),body('function P(','// doboz:'),body('function box(','// vízszintes')])
+  ok(!/=>|\bnew\b|`|\[\s*[a-z]+\s*,|=\[|\+'|'\+/.test(b),b.slice(0,40))});
 };

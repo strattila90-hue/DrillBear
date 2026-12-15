@@ -94,6 +94,44 @@ W.THEMEDATA=Object.freeze({
   CONE0:.14,                    // a kúp hosszának ennyi részén erősödik fel (a gép teste fölött átlátszó marad)
   SURF_SFY:.03                  // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
  }),
+ // v6.00 4. szakasz: izometrikus depó (js/hd2ddepot.js) – világkoordináták méterben (x jobbra-le, y balra-le, z fel)
+ HDEP:Object.freeze({
+  PW:56,PH:46,ZTOP:14,          // a telek mérete (m) és a legmagasabb elem (kémény, daru) a képkivágáshoz
+  PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)
+  ZOOM_TALL:1.28,               // keskeny (álló) vásznon legfeljebb ennyivel nagyobb a telek, mint a szélesség (a széle kilóg, a magasság kitöltve)
+  ZOOM_WIDE:1.45,               // fekvő vásznon legfeljebb ennyivel nagyobb, mint ami a magasságba fér
+  FOCUS:Object.freeze([25,23,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
+  BG:'#33471f',                 // a telken túli táj
+  WS:Object.freeze([2,12,15,15,7]),// műhely: x, y, szélesség (x), mélység (y), falmagasság
+  OF:Object.freeze([33,3,10,9,5]),// iroda
+  YARD:Object.freeze([4,2,24,9]),// konténerudvar: x, y, szélesség, mélység (a raktártelep szintjével telik)
+  CONT:Object.freeze([6,2.4,2.6]),// konténer: hossz, szélesség, magasság
+  BELT:Object.freeze([17,21,41,21,1.6,1.2]),// szalag: x0, y, x1, y, szélesség, magasság (a műhelytől a darúig)
+  RAIL_X:48,RAIL_W:3,           // vágány tengelye (x) és szélessége; a vonat a −y irányba (jobbra fel) indul
+  HOME_Y:22,WAG_L:6.5,LOCO_L:9, // a mozdony orra itthon, kocsihossz, mozdonyhossz
+  CRANE:Object.freeze([43,14,11]),// darutorony: x, y, magasság
+  MACH:Object.freeze([5,32,13,6]),// a fúrógép helye a betonplaccon: x, y, hossz (x), szélesség (y)
+  PAD:Object.freeze([3,30,19,11]),
+  TREES:Object.freeze([[1,44],[8,45],[24,44],[30,43],[54,40],[54,30],[53,6],[44,1],[30,1],[1,3],[1,9],[52,45]]),
+  LAMPS:Object.freeze([[20,29],[31,24],[45,26],[29,12],[18,9]]),
+  WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30]]),// munkások ingajárata: x0,y0 → x1,y1
+  GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
+  DIRT:'#8a7656',CONC:Object.freeze(['#8e8a80','#7e7a70','#a09a8e']),
+  BRICK:Object.freeze(['#8a3a24','#a8482c','#6a2c1a']),ROOF:Object.freeze(['#4a4e58','#3a3d46','#5c616c']),
+  WOOD:Object.freeze(['#7a5232','#9a6a40','#5a3a22']),ROOF2:Object.freeze(['#6a4a2e','#55391f','#80593a']),
+  CC:Object.freeze([['#b8432f','#8a2e20','#d8604a'],['#2f6aa8','#204c7c','#4a88c8'],['#3f8a54','#2c6a3c','#5aa870'],['#d6a21f','#a87a14','#f0c040']]),
+  IRON:Object.freeze(['#2a2c30','#1a1b1e','#44474e']),RAIL:'#b0b4ba',TIE:'#5a3a22',BALLAST:'#6a645a',
+  COP:Object.freeze(['#b8622c','#7a3c18','#e8a060']),COP_D:Object.freeze(['#7a4020','#4e2410','#a8643a']),BRS:Object.freeze(['#c89a34','#8a6a1a','#f0d070']),
+  ORE:Object.freeze(['#ffb030','#ff8a1a','#ffe08a']),WHEEL:Object.freeze(['#a8281c','#6a140c','#e8c060']),// mozdonykerék: perem, tárcsa, küllő
+  INSIDE:Object.freeze(['#3a2c20','#2a1e14','#5a4a34']),// a műhely belseje: padló, hátsó fal, munkaterület
+  PROC:Object.freeze([27,4]),
+  GATE:Object.freeze([5.5,10]),// a műhely kapuja a jobb falon: y-tól, y-ig (a műhely sarkától)
+    // törő-osztályozó gép a szalagon: x, hossz
+ WIN:'#ffd27a',WIN_D:'#3a4a5a',
+  LOCO:Object.freeze([['#22252b','#c8a24a'],['#c8452f','#e8d070'],['#2f6aa8','#e0a830'],['#d8dce2','#e0a830']]),// szintcsoportonként: test, díszcsík
+  NIGHT_A:.55,NIGHT:'#0a0e22',LAMP_R:5,STEAM:'rgba(236,232,224,1)',STEAM_A:.45,
+  OUT:'rgba(20,14,10,.85)'      // pixel-art körvonal az épületeken
+ }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja
  LY:Object.freeze([
   '#4e3420',   // talaj: sötét humusz
