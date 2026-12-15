@@ -58,11 +58,16 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
     koppintással rögzítettnek sem marad (csak a szándékos, rendesen felengedett koppintás rögzít). */
  SLOP:14/* px – ennyit csúszhat le az ujj a gombról, mielőtt megszakítjuk */,rc:null,
  abort(){if(!JOY.pd)return false;JOY.pd=null;JOY.pid=null;JOY.stopTap=false;JOY.rc=null;JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.buzz(6);return true},
+ /* v6.13: ÁLL – a gombblokk alatti állapotsor menet közben ÁLL gomb: azonnal oldja a rögzítést (tempomat) és megállítja a gépet */
+ moving(){try{return !!S.st&&S.st!=='idle'&&!(W.WIN&&WIN.on&&WIN.on())}catch(e){return false}},
+ halt(){const m=JOY.moving()||!!JOY.gl;JOY.pd=null;JOY.pid=null;JOY.stopTap=false;JOY.rc=null;JOY.snapX=null;JOY.gl=null;JOY.dir=null;if(!m)return false;
+  try{if(typeof stp==='function')stp();else go('idle')}catch(e){}JOY.sk=-1;JOY.buzz(12);return true},
  out(x,y){const r=JOY.rc;if(!r)return false;const m=JOY.SLOP;return x<r.left-m||x>r.right+m||y<r.top-m||y>r.bottom+m},
  // képkockánként: aknára gurulás, megállt gép követése, gombok állapota (csak változáskor nyúl a DOM-hoz)
  sync(){let st='idle';try{st=S.st}catch(e){}
   if(JOY.snapX!=null){if(!(st==='L'||st==='R'))JOY.snapX=null;else if(Math.abs(S.x-JOY.snapX)<=JOY.SNAP_OK||(st==='R'&&S.x>JOY.snapX)||(st==='L'&&S.x<JOY.snapX)){S.x=JOY.snapX;JOY.snapX=null;JOY.dir=null;JOY.go('D')}}
   if(JOY.dir&&st==='idle'&&!(W.HYD&&HYD.on&&HYD.on())&&JOY.snapX==null)JOY.dir=null;
+  if(typeof document!=='undefined'&&document.getElementById){const js=document.getElementById('jSt'),mv=JOY.moving();if(js&&js._mv!==mv){js._mv=mv;js.classList.toggle('stop',mv);if(mv){js.setAttribute('data-stop',L('ÁLL','STOP'));js.setAttribute('role','button');js.setAttribute('aria-label',L('ÁLL – a gép megállítása','STOP – halt the machine'))}else{js.removeAttribute('data-stop');js.removeAttribute('role');js.removeAttribute('aria-label')}}}
   const j=JOY.el(),a=JOY.act(),k=(surf()?1:0)+2*(DS.indexOf(a)+1)+(JOY.pd?16*(DS.indexOf(JOY.pd)+1):0);if(k===JOY.sk&&j===JOY.je)return;JOY.sk=k;JOY.je=j;
   if(!j||!j.querySelectorAll)return;const sf=surf(),bs=j.querySelectorAll('.kpB');for(let i=0;i<bs.length;i++){const b=bs[i],d=b.getAttribute('data-d');b.classList.toggle('on',d===a);b.classList.toggle('dn',d===JOY.pd);b.classList.toggle('off',d==='U'&&sf)}}};
 W.JOY=JOY;
@@ -70,6 +75,7 @@ if(typeof document!=='undefined'&&document.addEventListener){
  document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#joy .kpB');if(!b)return;e.preventDefault();if(JOY.pd)JOY.release();JOY.pid=e.pointerId;try{JOY.rc=b.getBoundingClientRect()}catch(_){JOY.rc=null}JOY.press(b.getAttribute('data-d'));JOY.sync()},true);
  const up=e=>{if(JOY.pd&&e.pointerId===JOY.pid){JOY.rc=null;JOY.release();JOY.sync()}};
  const ab=e=>{if(JOY.pd&&(!e||e.pointerId==null||e.pointerId===JOY.pid)){JOY.abort();JOY.sync()}};
+ document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest('#jSt');if(!t||!JOY.moving())return;e.preventDefault();e.stopPropagation();JOY.halt();JOY.sync()},true);
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',ab,true);document.addEventListener('lostpointercapture',e=>{if(e.target&&e.target.closest&&e.target.closest('#joy'))ab(e)},true);
  document.addEventListener('pointermove',e=>{if(JOY.pd&&e.pointerId===JOY.pid&&JOY.out(e.clientX,e.clientY))ab(e)},true);
  document.addEventListener('pointerleave',e=>{if(e.target===document.documentElement)ab(e)},true);

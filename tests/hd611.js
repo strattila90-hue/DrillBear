@@ -7,7 +7,7 @@ t('felszín: LE közben JOBBRA-ra váltva a felállás azonnal visszafordul (lef
  ok(H.step(1/60),'a gép áll, amíg lefekszik');eq(H.seq.dir,-1);S.st='D';H.step(1/60);eq(H.seq.dir,1,'újra LE: újra felállás');
  S.st='idle';const q=H.seq;H.step(1/60);eq(H.seq,q,'ÁLL: nem fordul');S.depth=40;S.st='R';H.step(1/60);eq(H.seq.dir,1,'a föld alatt nem fordít');H.seq=null});
 t('felszín: álló gép fordulás közben is előbb lefekszik',()=>{const s=rd('js/hyd.js');ok(/HYD\.pose>=\.5&&\(!turning\|\|HYD\.cur\(\)>\.3\)\)\{HYD\.start\(-1\)/.test(s))});
-t('kamera: Dioráma módban 1,5× közelebb, de a közeli nézet felső korlátja megmarad',()=>{const g=boot(),D=g.sb.THEMEDATA,h=rd('index.html');near(D.CAM_Z,1.5,1e-9);eq(D.CAM_ZMAX,2);ok(D.CAM_Z>1&&D.CAM_Z<=D.CAM_ZMAX);
+t('kamera: Dioráma módban 1,8× közelebb (v6.13; korábban 1,5×), de a közeli nézet felső korlátja megmarad',()=>{const g=boot(),D=g.sb.THEMEDATA,h=rd('index.html');near(D.CAM_Z,1.8,1e-9);eq(D.CAM_ZMAX,2);ok(D.CAM_Z>1&&D.CAM_Z<=D.CAM_ZMAX);
  ok(/cz1=cz0\*\(window\.THEME&&THEME\.hd\(\)&&window\.THEMEDATA\?THEMEDATA\.CAM_Z:1\)/.test(h));ok(/zo=Math\.min\(cz1,Math\.max\(window\.CAM\?CAM\.zoom\(\):1,window\.THEMEDATA\?THEMEDATA\.CAM_ZMAX:2\)\)/.test(h))});
 t('teljesítmény: a világpuffer sűrűsége a minőség-szint szerint korlátos (lassú gépen kisebb), és a vászon is ezen a sűrűségen van (1:1 másolás)',()=>{const g=boot(),T=g.sb.THEME,D=g.sb.THEMEDATA,G=g.sb.Gov;eq(D.PIX_Q.length,3);ok(D.MAX_BUF_PX<=1.2e6);
  const q0=G.q,m0=G.mode;G.mode=2;for(let q=0;q<=2;q++){G.q=q;near(T.pd(3,412,800),Math.min(1/D.PIX_CSS,D.PIX_Q[q]),1e-9)}G.q=q0;G.mode=m0;ok(D.PIX_Q[0]<=D.PIX_Q[1]&&D.PIX_Q[1]<=D.PIX_Q[2]);

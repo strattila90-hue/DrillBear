@@ -348,21 +348,29 @@ function DOME(c,m,bx,by){if(window.Gov&&Gov.q<1)return;try{const lf=window.TBM&&
 const OLM={a:1,b:0,c:0,d:1,e:0,f:0};let olF=null;
 /* a sprite nagyítási szorzója: a világpuffer sűrűsége / a sprite-rács sűrűsége, egészre kerekítve (1 = nincs pixel-art nagyítás) */
 function PXK(){try{if(!(window.THEME&&THEME.hd&&THEME.hd()&&window.THEMEDATA&&THEMEDATA.SPR_DP>0))return 1;const k=Math.round((THEME.dpw||1)/THEMEDATA.SPR_DP);return k>1&&k<=4?k:1}catch(e){return 1}}
+/* v6.13 5. szakasz: egyesített utófeldolgozás. A sziluett (olS) egyszer készül, és egyben a színezés maszkja (nincs külön maszkmásolat);
+   a vetett árnyék, a körvonal és a test egyetlen sprite-pufferben (olF) áll össze, és egyetlen simítás nélküli nagyítással kerül a világra
+   (korábban az árnyék külön, natív méretű, simított rajzolás volt – ez volt a legdrágább lépés). Az árnyék széle így a sprite-rácshoz igazodik. */
+const OLP={ox:0,oy:0,fx:0,fy:0,fw:0,fh:0};
 function OUTLpx(x,draw,m,T,pk,bx,by,bw,bh){const r=1/pk,sw=Math.max(1,Math.ceil(bw*r)+1),sh=Math.max(1,Math.ceil(bh*r)+1);
  if(!olC){olC=document.createElement('canvas');olS=document.createElement('canvas')}if(!olF)olF=document.createElement('canvas');
- if(olC.width<sw||olC.height<sh||olC.width>sw*2+64||olC.height>sh*2+64){olC.width=olS.width=olF.width=sw;olC.height=olS.height=olF.height=sh}else if(olF.width!==olC.width||olF.height!==olC.height){olF.width=olC.width;olF.height=olC.height}
+ if(olC.width<sw||olC.height<sh||olC.width>sw*2+64||olC.height>sh*2+64){olC.width=olS.width=sw;olC.height=olS.height=sh}
+ const CA=window.THEMEDATA&&THEMEDATA.CAST,sc=Math.hypot(m.a,m.b),cast=!!(CA&&CA.A>0);
+ OLP.ox=cast?Math.round(CA.DX*sc*r):0;OLP.oy=cast?Math.round(CA.DY*sc*r):0;OLP.fx=OLP.ox<0?-OLP.ox:0;OLP.fy=OLP.oy<0?-OLP.oy:0;OLP.fw=sw+Math.abs(OLP.ox);OLP.fh=sh+Math.abs(OLP.oy);
+ if(olF.width<OLP.fw||olF.height<OLP.fh||olF.width>OLP.fw*2+64||olF.height>OLP.fh*2+64){olF.width=OLP.fw;olF.height=OLP.fh}
  const c=olC.getContext('2d'),s=olS.getContext('2d'),f=olF.getContext('2d');if(!c||!s||!f||!c.setTransform){draw(x);return}
  OLM.a=m.a*r;OLM.b=m.b*r;OLM.c=m.c*r;OLM.d=m.d*r;OLM.e=(m.e-bx)*r;OLM.f=(m.f-by)*r;
  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,sw,sh);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.setTransform(OLM.a,OLM.b,OLM.c,OLM.d,OLM.e,OLM.f);draw(c);
- const HM=window.HMACH&&HMACH.on()?HMACH:null;if(HM)HM.props(c);DOME(c,OLM,0,0);if(HM)HM.grade(c,sw,sh,OLM);if(HM&&window.HMUD)HMUD.paint(c);
+ const HM=window.HMACH&&HMACH.on()?HMACH:null;if(HM)HM.props(c);
+ // sziluett = maszk (a domborítás, a színezés és a kosz source-atop / visszavágott, az alfát nem változtatják)
  s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,sw,sh);s.drawImage(olC,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#0b0d10';s.fillRect(0,0,sw,sh);s.globalCompositeOperation='source-over';
+ DOME(c,OLM,0,0);if(HM)HM.grade(c,sw,sh,OLM,olS);if(HM&&window.HMUD)HMUD.paint(c);
  if(Math.abs(m.b)<Math.abs(m.a)*.08&&typeof S!=='undefined'&&S.depth<1){x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const sg=x.createRadialGradient(-6,2.15,.2,-6,2.15,7.5);sg.addColorStop(0,'rgba(0,0,0,.55)');sg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sg;x.save();x.translate(-6,2.15);x.scale(1,.12);x.beginPath();x.arc(0,0,7.5,0,7);x.restore();x.fill();x.restore()}
- /* v6.13 HD-2D: irányított vetett árnyék (a fény balról-felülről jön): a sziluett eltolva, lágyan, egyetlen másolással a fal/talaj felé */
- {const CA=window.THEMEDATA&&THEMEDATA.CAST;if(CA&&CA.A>0){const sc=Math.hypot(m.a,m.b);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=CA.A;x.imageSmoothingEnabled=true;x.drawImage(olS,0,0,sw,sh,Math.round(bx+CA.DX*sc),Math.round(by+CA.DY*sc),sw*pk,sh*pk);x.restore()}}
- // körvonal a sprite rácsán (8 irány, egész rácspontnyi eltolás), utána a gép; végül egyetlen simítás nélküli nagyítás a világra
- f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.clearRect(0,0,sw,sh);const tq=Math.max(1,Math.round(T*r));
- for(let k=0;k<8;k++){const q=k*Math.PI/4;f.drawImage(olS,Math.round(Math.cos(q)*tq),Math.round(Math.sin(q)*tq))}f.drawImage(olC,0,0);
- x.save();x.setTransform(1,0,0,1,0,0);const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(olF,0,0,sw,sh,bx,by,sw*pk,sh*pk);x.imageSmoothingEnabled=sm;x.restore();if(HM)HM.post(x,m,HM.ts,HM.lit)}
+ // egy pufferben: irányított vetett árnyék (balról-felülről jövő fény) → körvonal (8 irány, egész rácspontnyi eltolás) → a gép
+ f.setTransform(1,0,0,1,0,0);f.globalAlpha=1;f.globalCompositeOperation='source-over';f.clearRect(0,0,OLP.fw,OLP.fh);
+ if(cast){f.globalAlpha=CA.A;f.drawImage(olS,0,0,sw,sh,OLP.fx+OLP.ox,OLP.fy+OLP.oy,sw,sh);f.globalAlpha=1}
+ const tq=Math.max(1,Math.round(T*r));for(let k=0;k<8;k++){const q=k*Math.PI/4;f.drawImage(olS,OLP.fx+Math.round(Math.cos(q)*tq),OLP.fy+Math.round(Math.sin(q)*tq))}f.drawImage(olC,0,0,sw,sh,OLP.fx,OLP.fy,sw,sh);
+ x.save();x.setTransform(1,0,0,1,0,0);const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(olF,0,0,OLP.fw,OLP.fh,bx-OLP.fx*pk,by-OLP.fy*pk,OLP.fw*pk,OLP.fh*pk);x.imageSmoothingEnabled=sm;x.restore();if(HM)HM.post(x,m,HM.ts,HM.lit)}
 function OUTL(x,draw){if(window.Gov&&Gov.q===0){draw(x);return}let m;try{m=x.getTransform()}catch(e){m=null}if(!m||typeof document==='undefined'||!document.createElement){draw(x);return}
  const pts=[[-14.2,-5.2],[3.2,-5.2],[-14.2,3.4],[3.2,3.4]].map(([a,b])=>[m.a*a+m.c*b+m.e,m.b*a+m.d*b+m.f]),T=Math.max(1.4,Math.min(3.2,Math.hypot(m.a,m.b)/(K||10)*.75));
  const bx=Math.floor(Math.min(...pts.map(q=>q[0])))-T-2,by=Math.floor(Math.min(...pts.map(q=>q[1])))-T-2,bw=Math.ceil(Math.max(...pts.map(q=>q[0])))+T+2-bx,bh=Math.ceil(Math.max(...pts.map(q=>q[1])))+T+2-by;
