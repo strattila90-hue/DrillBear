@@ -2,6 +2,7 @@
 (function(W){'use strict';
 W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "ÜZEM.":"FUEL","PORG.":"DUST",
+"Közeli":"Close-up","Áttekintés":"Overview",
 "HASZNÁLATBAN":"IN USE",
 "🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.":"🛑 The emergency brake stopped the machine – the struts lock it in the shaft. ▲ or ⌂: back up to the surface · ▼: release.",
 "▼ A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).":"▼ The brake struts let go – the machine is falling again (switch the FALL BRAKE ON to stop).",

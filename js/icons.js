@@ -43,6 +43,8 @@ const P={
  track:'<rect x="2.5" y="7.5" width="19" height="10" rx="5"/><circle cx="7.3" cy="12.5" r="2"/><circle cx="12" cy="12.5" r="2"/><circle cx="16.7" cy="12.5" r="2"/>',
  list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle class="f" cx="4.8" cy="6.5" r="1.3"/><circle class="f" cx="4.8" cy="12" r="1.3"/><circle class="f" cx="4.8" cy="17.5" r="1.3"/>',
  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ zin:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 7.8v5.4M7.8 10.5h5.4"/>',
+ zout:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M7.8 10.5h5.4"/>',
  github:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/>',
  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
  helm:'<path d="M4.5 15.5V12a7.5 7.5 0 0 1 15 0v3.5"/><path d="M3.5 15.5h17v2.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path class="f" d="M7.5 11.5a4.5 3 0 0 1 9 0v1.5h-9z"/>'};
