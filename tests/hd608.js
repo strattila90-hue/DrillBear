@@ -31,5 +31,4 @@ t('párkányok, perem, fénytócsa: bekötve (csak Dioráma, domb nélkül), ros
  const LY=[[0,0,3],[0,3,40],[0,40,400]],SY=m=>300+m*10;H.draw(cvs().c,300,412,915,0,206,10,1,0);
  for(const [Ys,rx,K,sy] of[[300,0,10,SY],[300,260,10,SY],[NaN,0,10,SY],[300,NaN,10,SY],[300,0,0,SY],[300,0,Infinity,SY],[300,0,10,()=>NaN],[300,0,10,null]]){const {c,n}=cvs();H.cut(c,LY,sy,Ys,412,915,rx,206,K);H.lip(c,Ys,412,rx,206,K,1);H.pool(c,206,.8);H.pool(c,NaN,1);H.pool(c,206,NaN);ok(!n.bad,String([Ys,rx,K]))}
  const {c,n}=cvs();H.cut(c,null,SY,300,412,915,0,206,10);ok(n.c===0)});
-t('verzió: VER 6.08, sw gyorsítótár v206',()=>{ok(/VER='6\.08'/.test(rd('index.html')));ok(/V='drillup-v206'/.test(rd('sw.js')))});
 };

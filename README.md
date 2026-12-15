@@ -74,6 +74,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.09 – Diorama shaft
+- **A real mine shaft**: with Diorama graphics on, vertical shafts get timber sets with cross-braces, posts along the walls, a ladder, two steel cables and a flanged pipe. Where a shaft reaches the surface it gets a concrete collar with yellow-black hazard stripes and a beam with a cable pulley above it. Everything stays fixed to the world when the camera moves.
+
 ## v6.08 – Diorama surface: ground with depth
 - **Ground that goes back**: with Diorama graphics on, the surface is no longer a flat line. Behind the cut edge of the model the land runs back into the distance, hazier further away: grass with tufts, flowers, stones and bushes, a dirt road with wheel ruts and puddles, and in front of the base a concrete yard whose joints converge toward the back, with oil stains. The mountains and the forest now end at the back edge, and the trees stand at different depths.
 - **Buildings with depth**: the workshop, the fuel tank, the control centre, the parts warehouse, the drilling station, the energy centre, the transformer and the test centre get a roof plane with seams and the side wall that faces the middle of the screen, shaded toward the back. The launch pad's gantry crane gets its back legs and back beam, and the pad slab gets thickness.

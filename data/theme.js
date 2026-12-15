@@ -88,6 +88,10 @@ W.THEMEDATA=Object.freeze({
    Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
   SEAM:3,
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
+ // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
+ HSHAFT:Object.freeze({IN:19,SET_M:6,BRACE:.4,RUNG_M:.5,FLANGE_M:4,LAD:Object.freeze([-15,-9]),CAB:Object.freeze([2,5]),PIPE:9,COL:16,COL_H:9,HZ:4,
+  WOOD:Object.freeze(['#5a3a1e','#a87a48']),WOODS:'rgba(0,0,0,.45)',LADC:'#8a6238',CABC:'#1c1814',CABH:'rgba(220,220,230,.35)',PIPEC:Object.freeze(['#5e646a','#a8b0b6']),
+  CONC:Object.freeze(['#7a766e','#b8b2a6']),HAZ:Object.freeze(['#f0b020','#1a1b1e'])}),
  HGND:Object.freeze({
   PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)
   CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
