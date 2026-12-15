@@ -181,6 +181,8 @@ W.THEMEDATA=Object.freeze({
   PAD:Object.freeze([3,30,19,11]),
   TREES:Object.freeze([[1,44],[8,45],[24,44],[30,43],[54,40],[54,30],[53,6],[44,1],[30,1],[1,3],[1,9],[52,45]]),
   LAMPS:Object.freeze([[20,29],[31,24],[38,30],[29,12],[18,9]]),
+  WK_RIM:'rgba(255,236,190,.55)',// v6.13: a munkások peremfénye (bal-felső élek)
+  WK_SH:Object.freeze({L:4.2,C:'rgba(0,0,0,.26)'}),// v6.13: a munkások vetett árnyéka: hossz a figura-egységben, szín
   WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30],[33,28,33,36],[5,28,11,28]]),// munkások ingajárata: x0,y0 → x1,y1
   GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
   DIRT:'#8a7656',CONC:Object.freeze(['#8e8a80','#7e7a70','#a09a8e']),

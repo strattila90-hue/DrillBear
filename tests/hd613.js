@@ -24,4 +24,6 @@ t('fal-darabok: világhoz rögzített rács, egész képpontos másolás (nincs 
  ok(/js\/hd2dchunk\.js/.test(h)&&/'js\/hd2dchunk\.js'/.test(rd('sw.js')))});
 t('tilt-shift: negyed méretű pufferből, lágy maszkkal, sávonként egyetlen másolás; a maszk csak méretváltáskor készül',()=>{const g=boot(),D=g.sb.THEMEDATA;eq(D.TILT_DS,4);ok(D.TILT_STOPS>=4);const f=rd('js/hd2dfx.js');
  ok(/if\(t1>0\)m\.drawImage\(bl,0,0,bw,tb\*sy,0,0,cv\.width,tb\);if\(b1>b0\)m\.drawImage\(bl,0,\(hp-bb\)\*sy,bw,bb\*sy,0,hp-bb,cv\.width,bb\);/.test(f));ok(/if\(HDFX\.tgK!==gk\)/.test(f));ok(!/for\(let i=0;i<n;i\+\+\)\{const a=D\.TILT_A/.test(f),'nincs lépcsős többmenetes másolás')});
+t('depó munkásai: peremfény a fény felőli éleken és irányított vetett árnyék (mint a gépnél), zero-GC',()=>{const g=boot(),H=g.sb.THEMEDATA.HDEP;ok(/rgba\(/.test(H.WK_RIM));ok(H.WK_SH.L>0&&/rgba\(/.test(H.WK_SH.C));const s=rd('js/hd2ddepot.js'),i=s.indexOf('function worker('),j=s.indexOf('// ---- éjjeli fény',i);ok(i>0&&j>i);const b=s.slice(i,j);
+ ok(/c\.fillStyle=WS\.C;c\.beginPath\(\);c\.moveTo\(bx-q,by\);c\.lineTo\(bx\+q,by\);c\.lineTo\(bx\+q\+sl,by\+sl\*\.5\)/.test(b));ok((b.match(/t\.WK_RIM/g)||[]).length>=2);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(b))});
 };

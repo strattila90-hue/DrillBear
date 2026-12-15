@@ -196,10 +196,14 @@ function jib(c,t){const cr=t.TCR,cx=cr[0]+.45,cy=cr[1]+.45,h=cr[2],I=t.BRS,ca=Ma
  if(B&&CRN.open&&B.ph>.52&&B.ph<.66&&B.PIL.c[0]){const C2=B.PIL.c[0];for(let i=0;i<4;i++){const u=((B.ph-.52)*9+i*.27)%1;c.fillStyle=i%2?C2[1]:C2[2];c.fillRect(gx+(i-1.5)*q*.35,gy+u*q*2.6,Math.max(1,q*.35),Math.max(1,q*.35))}}}
 function worker(c,t,i,tt){const w=t.WORK[i],u=(Math.sin(tt*.35+i*1.7)+1)/2,x=w[0]+(w[2]-w[0])*u,y=w[1]+(w[3]-w[1])*u;P(x,y,0);
  const step=Math.sin(tt*6+i)>0?1:0,bx=PX,by=PY,q=Math.max(1,s*.28);c.fillStyle='rgba(0,0,0,.3)';c.fillRect(bx-q*1.5,by-q*.3,q*3,q*.6);
+ /* v6.13 HD-2D: irányított vetett árnyék a talajsíkon (a fény balról-felülről jön, mint a gépnél): a lábtól jobbra-le nyúló paralelogramma */
+ const WS=t.WK_SH,sl=q*WS.L;c.fillStyle=WS.C;c.beginPath();c.moveTo(bx-q,by);c.lineTo(bx+q,by);c.lineTo(bx+q+sl,by+sl*.5);c.lineTo(bx-q+sl*.7,by+sl*.5);c.closePath();c.fill();
  c.fillStyle='#2a3a5a';c.fillRect(bx-q,by-q*3,q*.9,q*3-step*q*.5);c.fillRect(bx+q*.1,by-q*3,q*.9,q*3-(1-step)*q*.5);
  c.fillStyle=i%2?'#c85a2a':'#3a6a9a';c.fillRect(bx-q*1.2,by-q*5.6,q*2.4,q*2.8);c.fillStyle='#e8b890';c.fillRect(bx-q*.7,by-q*7,q*1.4,q*1.4);c.fillStyle='#f0c020';c.fillRect(bx-q*.9,by-q*7.6,q*1.8,q*.8)
+ // v6.13 HD-2D peremfény: a fény felőli (bal-felső) éleken világos csík – a test, a fej és a sisak
+ {const rw=Math.max(1,q*.32);c.fillStyle=t.WK_RIM;c.fillRect(bx-q*1.2,by-q*5.6,rw,q*2.8);c.fillRect(bx-q*1.2,by-q*5.6,q*2.4,rw*.8);c.fillRect(bx-q*.7,by-q*7,rw*.8,q*1.4);c.fillRect(bx-q*.9,by-q*7.6,q*1.8,rw*.7)}
  // v6.04: aki az egyik irányba megy, ládát visz (a másikba üres kézzel jön vissza)
- if(Math.cos(tt*.35+i*1.7)>0){c.fillStyle=t.WOOD[1];c.fillRect(bx-q*1.3,by-q*5.4,q*2.6,q*1.9);c.fillStyle=t.WOOD[2];c.fillRect(bx-q*1.3,by-q*3.9,q*2.6,q*.4)}}
+ if(Math.cos(tt*.35+i*1.7)>0){c.fillStyle=t.WOOD[1];c.fillRect(bx-q*1.3,by-q*5.4,q*2.6,q*1.9);c.fillStyle=t.WOOD[2];c.fillRect(bx-q*1.3,by-q*3.9,q*2.6,q*.4);c.fillStyle=t.WK_RIM;c.fillRect(bx-q*1.3,by-q*5.4,q*2.6,Math.max(1,q*.26))}}
 // ---- éjjeli fény ----
 let GLOW=null;function glowSpr(){if(GLOW||!W.document||!document.createElement)return GLOW;try{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');if(!g)return null;const q=g.createRadialGradient(24,24,0,24,24,24);
  q.addColorStop(0,'rgba(255,226,160,1)');q.addColorStop(.3,'rgba(255,200,120,.45)');q.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=q;g.fillRect(0,0,48,48);GLOW=c}catch(e){}return GLOW}
