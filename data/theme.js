@@ -150,6 +150,8 @@ W.THEMEDATA=Object.freeze({
   ORE:Object.freeze(['#ffb030','#ff8a1a','#ffe08a']),WHEEL:Object.freeze(['#a8281c','#6a140c','#e8c060']),// mozdonykerék: perem, tárcsa, küllő
   INSIDE:Object.freeze(['#3a2c20','#2a1e14','#5a4a34']),// a műhely belseje: padló, hátsó fal, munkaterület
   PROC:Object.freeze([27,4]),
+  // v6.07: gépház-acél (oldal, árnyék, teteje), veszélycsík, jelzőfények (munka, áll), a garatban izzó érc
+  STEEL:Object.freeze(['#8a9099','#5c626c','#b4bac4']),STEEL_D:Object.freeze(['#4a4f58','#33373e','#666c76']),HAZ:Object.freeze(['#f0b020','#1a1b1e']),SIG:Object.freeze(['#40ff70','#ff4030']),FLY_SP:3.5,
   GATE:Object.freeze([5.5,10]),// a műhely kapuja a jobb falon: y-tól, y-ig (a műhely sarkától)
     // törő-osztályozó gép a szalagon: x, hossz
  WIN:'#ffd27a',WIN_D:'#3a4a5a',

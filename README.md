@@ -74,6 +74,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.07 – Belt machinery
+- **Detailed machines on the belt**: with Diorama graphics on, the plain dark boxes on the conveyor are replaced by machined grey steel housings with rivets, stiffening ribs, yellow-black hazard stripes, panels and dark roof plates with a thin brass edge. A feed hopper with a pressure gauge stands at the start of the belt, the crusher-screener in the middle has a hopper, an inspection window, a motor and a switch cabinet, and the head drive at the end has a chute toward the pile.
+- **Moving parts**: the crusher's flywheel and the head drive's pulley turn with the belt and are driven by a belt from the motor; ore glitters in the hoppers; signal lights are green and an amber beacon turns while working, and red when stopped.
+
 ## v6.06 – More detailed locomotives
 - **More detail**: riveted cabs with framed windows that glow at night, brass number plates, grab rails and steps; steam cylinders with brass rings, crosshead guides, wheel counterweights and a shine on the tyres; tenders with coal lumps, a tool box and a ladder; a pilot and buffers at the front. Diesels and electrics get doors, louvres, handrails, sprung bogies, a fuel tank, a horn, number boards and roof insulators; the shunter has an amber beacon that turns.
 - **More life**: in steam cabs the fireman shovels coal and the firebox glows; the driver leans out at low speed; brake shoes spark when the train slows; a pulse runs along the fusion locomotive's magnetic field.
