@@ -2,9 +2,9 @@
 
 Öt saját fejlesztésű böngészős játék összehasonlítása haladó játékosoknak és fejlesztőknek. Mind az öt HTML5 Canvas + sima (vanilla) JavaScript, build-lépés nélkül, telepíthető PWA, offline is fut, és mindegyiknek van Android APK-ja.
 
-**Összesen:** 111 780 szövegsor · 751 commit · 45 tesztfájl · 0 build-lépés
+**Összesen:** 111 780 szövegsor · 751 commit · 46 tesztfájl · 0 build-lépés
 
-*Mérve 2026. december 15-én. Szövegsor: a git által követett fájlok (képek, betűk, APK, lockfile és a GEOHD partvonal-adat nélkül). A commitszám, a létrehozás és az utolsó push dátuma a GitHubról való.*
+*Mérve 2026. december 15-én; az M3 Metro füsttesztje ugyanaznap került be, a sor- és commitszám az előtte mért érték. Szövegsor: a git által követett fájlok (képek, betűk, APK, lockfile és a GEOHD partvonal-adat nélkül). A commitszám, a létrehozás és az utolsó push dátuma a GitHubról való.*
 
 | Játék | Műfaj | Szövegsor | Commit | Tesztfájl | Fejlesztési nap | Böngészős cím |
 |---|---|---:|---:|---:|---:|---|
@@ -12,7 +12,7 @@
 | DrillUp Core Quest | Fúrásszimulátor és idle tycoon | 31 898 | 287 | 19 | 48 | https://drillup-seven.vercel.app |
 | Családi Vakáció | Oldalnézetes autós utazás Európán át | 17 441 | 103 | 10 | 37 | https://strattila90-hue.github.io/Ede-kaland-/ |
 | Gyerekjáték | Játékgyűjtemény 2–7 éveseknek | 27 846 | 148 | 13 | 17 | https://strattila90-hue.github.io/GYEREKJATEK/ |
-| M3 Metro Simulator | 2D metró- és vonatvezetés | 12 682 | 35 | 0 | 54 | https://m3metro.vercel.app |
+| M3 Metro Simulator | 2D metró- és vonatvezetés | 12 682 | 35 | 1 | 54 | https://m3metro.vercel.app |
 
 ---
 
@@ -171,7 +171,7 @@
 - Egyetlen ~2 800 soros `index.html`, külső függőség nélkül
 - `speechSynthesis` bemondó, `AudioContext` hangszintézis
 - Billentyűk: ↑/↓ vagy 0–4 kar, Szóköz ajtó, H kürt, R irányváltás
-- Nincs automatikus teszt: ez a legnagyobb fejlesztési lehetőség
+- Böngészős füstteszt (`tests/smoke.js`, Playwright): mind a 18 útvonal felépül, egy metrómenet elindul, nincs NaN és JS-hiba asztalon és telefonon; a GitHub Actions minden feltöltésnél futtatja
 
 ---
 
@@ -183,6 +183,6 @@
 | DrillUp | Rétegzett: core/, data/, js/ (178 JS-fájl) | Canvas + SVG ikonok | Procedurális hang és rezgés | 19 (Node, böngésző nélkül) | Service worker verziózás, Android-héj |
 | Családi Vakáció | 18 JS-modul, lusta betöltés | Képtár-csempék, betűatlasz | Motor, rádió, felolvasás (TTS) | 10 (Playwright) | version.json méretellenőrzés, háttérletöltés |
 | Gyerekjáték | Mappánként önálló játék + közös modulok | Vektoros, kerek rajzok | WebAudio hangszerek | 13 | PWA + APK |
-| M3 Metro | 1 index.html | Teljesen procedurális | Szintézis + speechSynthesis | nincs | Service worker + APK frissítésjelzés |
+| M3 Metro | 1 index.html | Teljesen procedurális | Szintézis + speechSynthesis | 1 füstteszt (Playwright, CI) | Service worker + APK frissítésjelzés |
 
 *Források: a repók README-jei, fejlesztői leírásai, kódja és git-adatai, valamint a GitHub API. A képek a repók saját `docs/` képernyőképei. Minősítő pontszámot szándékosan nem tartalmaz: minden szám mért, vagy a játék leírásából való.*
