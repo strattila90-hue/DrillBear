@@ -69,10 +69,10 @@ function rail(c,t,PH){const x=t.RAIL_X,w=t.RAIL_W;quad(c,t.BALLAST,x-w/2-.5,-20,
  c.strokeStyle=t.RAIL;c.lineWidth=Math.max(1,s*.14);c.beginPath();mv(c,x-w*.32,-20,.15);ln(c,x-w*.32,PH+10,.15);mv(c,x+w*.32,-20,.15);ln(c,x+w*.32,PH+10,.15);c.stroke()}
 function yard(c,t,ls){const y=t.YARD,C=t.CONT,n=Math.min(14,6+ls*2);let k=0;
  for(let row=0;row<3&&k<n;row++)for(let col=0;col<3&&k<n;col++){const st=1+((hs(k+3)*2.4)|0),X=y[0]+col*(C[0]+1.6),Y=y[1]+row*(C[1]+.6);
-  for(let h=0;h<st&&k<n;h++,k++){const cc=t.CC[(k*7+row)%4];box(c,X,Y,h*C[2],C[0],C[1],C[2],cc);vlinesL(c,X,Y,h*C[2],C[0],C[1],C[2],.5,'rgba(0,0,0,.25)');vlinesR(c,X,Y,h*C[2],C[0],C[1],C[2],.4,'rgba(0,0,0,.25)')}}
+  for(let h=0;h<st&&k<n;h++,k++){const cc=t.CC[(k*7+row)%4];box(c,X,Y,h*C[2],C[0],C[1],C[2],cc);vlinesL(c,X,Y,h*C[2],C[0],C[1],C[2],.5,'rgba(0,0,0,.25)');vlinesR(c,X,Y,h*C[2],C[0],C[1],C[2],.4,'rgba(0,0,0,.25)');{const G=DIRT();if(G)G.cont(c,t,KIT,X,Y,h*C[2],C[0],C[1],C[2],k)}}}
  // ládák és raklapok
  for(let i=0;i<4;i++)box(c,y[0]+20+(i%2)*1.4,y[1]+1+((i/2)|0)*1.4,0,1.1,1.1,1.1,t.WOOD)}
-function workshop(c,t,lit){const w=t.WS,x=w[0],y=w[1],dx=w[2],dy=w[3],h=w[4];box(c,x,y,0,dx,dy,h,t.BRICK);hlines(c,x,y,0,dx,dy,h,.45,'rgba(40,16,8,.45)');
+function workshop(c,t,lit){const w=t.WS,x=w[0],y=w[1],dx=w[2],dy=w[3],h=w[4];box(c,x,y,0,dx,dy,h,t.BRICK);hlines(c,x,y,0,dx,dy,h,.45,'rgba(40,16,8,.45)');const G=DIRT();if(G)G.wall(c,t,KIT,x,y,dx,dy,h);
  const wf=lit?t.WIN:t.WIN_D;for(let i=0;i<3;i++)winL(c,x+1.5+i*3.6,y+dy,2.2,1.6,2.4,wf);// nyitott kapu: a nyíláson át látszik a belső tér (padló, munkapad, szerszámláda, függőlámpa)
  const gx=x+dx,g0=y+t.GATE[0],g1=y+t.GATE[1],gh=4.6;c.save();c.beginPath();mv(c,gx,g0,0);ln(c,gx,g1,0);ln(c,gx,g1,gh);ln(c,gx,g0,gh);c.closePath();c.clip();
  quad(c,t.INSIDE[0],x,y,0,gx,y,0,gx,y+dy,0,x,y+dy,0);quad(c,t.INSIDE[1],x+2,y,0,x+2,y+dy,0,x+2,y+dy,h,x+2,y,h);quad(c,t.INSIDE[2],gx-5,g0+.8,0,gx,g0+.8,0,gx,g1-.7,0,gx-5,g1-.7,0);
@@ -83,7 +83,7 @@ function workshop(c,t,lit){const w=t.WS,x=w[0],y=w[1],dx=w[2],dy=w[3],h=w[4];box
  c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=Math.max(1,s*.08);c.beginPath();for(let q=.5;q<2.1;q+=.5){mv(c,gx+q,g1,0);ln(c,gx+q,g1,gh-.2)}mv(c,gx,g1,.4);ln(c,gx+2.1,g1,gh-.6);c.stroke();
  box(c,gx,g1+.4,gh+.6,.4,.3,.3,t.IRON);
  winR(c,x+dx,y+1.2,2.4,1.6,2.4,wf);winR(c,x+dx,y+dy-2.8,2.4,1.6,2.4,wf);
- roof(c,x,y,h,dx,dy,3.2,t.ROOF,t.BRICK[1]);box(c,x+2.5,y+3,h,1.4,1.4,4.6,t.BRICK);box(c,x+2.3,y+2.8,h+4.6,1.8,1.8,.35,t.BRICK);
+ roof(c,x,y,h,dx,dy,3.2,t.ROOF,t.BRICK[1]);if(G)G.roof(c,t,KIT,x,y,h,dx,dy,3.2);box(c,x+2.5,y+3,h,1.4,1.4,4.6,t.BRICK);box(c,x+2.3,y+2.8,h+4.6,1.8,1.8,.35,t.BRICK);
  // tetőablak (éjjel világít)
  quad(c,lit?t.WIN:t.WIN_D,x+7,y+dy*.5+1,h+3.2-.9,x+10,y+dy*.5+1,h+3.2-.9,x+10,y+dy*.5+3.4,h+3.2-2.4,x+7,y+dy*.5+3.4,h+3.2-2.4);
  // réz kazántartály csövekkel a műhely előtt, ládák a kapu mellett
@@ -91,9 +91,9 @@ function workshop(c,t,lit){const w=t.WS,x=w[0],y=w[1],dx=w[2],dy=w[3],h=w[4];box
  for(let i=0;i<3;i++)box(c,gx+.6+(i%2)*1.3,g0-2.6+((i/2)|0)*1.3,(i===2?1.1:0),1.1,1.1,1.1,t.WOOD);
  // tábla
  }
-function office(c,t,lit){const o=t.OF,x=o[0],y=o[1],dx=o[2],dy=o[3],h=o[4];box(c,x,y,0,dx,dy,h,t.WOOD);vlinesL(c,x,y,0,dx,dy,h,.55,'rgba(0,0,0,.22)');vlinesR(c,x,y,0,dx,dy,h,.55,'rgba(0,0,0,.22)');
+function office(c,t,lit){const o=t.OF,x=o[0],y=o[1],dx=o[2],dy=o[3],h=o[4];box(c,x,y,0,dx,dy,h,t.WOOD);const G=DIRT();if(G)G.wall(c,t,KIT,x,y,dx,dy,h);vlinesL(c,x,y,0,dx,dy,h,.55,'rgba(0,0,0,.22)');vlinesR(c,x,y,0,dx,dy,h,.55,'rgba(0,0,0,.22)');
  const wf=lit?t.WIN:t.WIN_D;for(let i=0;i<2;i++)winL(c,x+1.5+i*4.5,y+dy,1.8,1.8,1.8,wf);winR(c,x+dx,y+1.5,0,1.6,3.2,'#3a2414');winR(c,x+dx,y+5,1.8,2,1.8,wf);
- roof(c,x,y,h,dx,dy,2.6,t.ROOF2,t.WOOD[1]);box(c,x+6,y+2,h,.9,.9,3.4,t.IRON);
+ roof(c,x,y,h,dx,dy,2.6,t.ROOF2,t.WOOD[1]);if(G)G.roof(c,t,KIT,x,y,h,dx,dy,2.6);box(c,x+6,y+2,h,.9,.9,3.4,t.IRON);
  cylV(c,x+dx+.9,y+dy+.6,0,.45,1.1,t.WOOD);cylV(c,x+dx+.9,y+dy+1.7,0,.45,1.1,t.WOOD);box(c,x+3,y+dy+.5,0,3,.6,.5,t.WOOD);box(c,x+dx+.4,y+1.2,0,1.2,1.2,1.2,t.WOOD)}
 function beltFrame(c,t,lb){const b=t.BELT,n=lb>=3?2:1;for(let k=0;k<n;k++){const y=b[1]+k*2.4;for(let q=b[0]+1;q<b[2];q+=4)box(c,q,y+.2,0,.3,.3,b[5],t.IRON);box(c,b[0],y,b[5],b[2]-b[0],b[4],.35,t.IRON);
   P(b[0],y,b[5]+.35);c.fillStyle='#14151a';c.beginPath();mv(c,b[0],y+.2,b[5]+.36);ln(c,b[2],y+.2,b[5]+.36);ln(c,b[2],y+b[4]-.2,b[5]+.36);ln(c,b[0],y+b[4]-.2,b[5]+.36);c.closePath();c.fill()}
@@ -124,11 +124,11 @@ function machine(c,t){const m=t.MACH,x=m[0],y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS
  c.fillStyle='#c8ccd2';c.beginPath();mv(c,fx,cy-r,cz+r);ln(c,fx,cy+r,cz+r);ln(c,x+l,cy,cz);c.closePath();c.fill();
  c.strokeStyle='#4a4e56';c.lineWidth=Math.max(1,s*.15);c.beginPath();for(let k=0;k<5;k++){const u=k/5;mv(c,fx+(l-8.6)*u,cy+r*(1-u),cz-r*(1-u));ln(c,fx+(l-8.6)*(u+.18),cy-r*(1-u-.18),cz+r*(1-u-.18))}c.stroke();
  box(c,x+8.2,y+.5,1.1,.45,w-1,3.2,I);box(c,x+8.2,y+.5,4.2,.45,w-1,.15,B)}
-function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH;ground(c,t,PW,PH);fence(c,PW,PH);
+function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);fence(c,PW,PH);
  for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}
  yard(c,t,ls);office(c,t,lit);rail(c,t,PH);workshop(c,t,lit);beltFrame(c,t,lb);
  for(let i=0;i<t.LAMPS.length;i++)lampPost(c,t.LAMPS[i][0],t.LAMPS[i][1]);
- machine(c,t);for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
+ if(G)G.props(c,t,KIT);machine(c,t);for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
 // ---- mozgó elemek ----
 function puff(c,t,x,y,z,ph,k,i){const q=(ph+k/5+i*.37)%1;P(x,y,z+q*4);c.globalAlpha=t.STEAM_A*(1-q)*(q<.1?q/.1:1);c.fillStyle=t.STEAM;c.beginPath();c.arc(PX-q*s*1.5,PY,s*(.4+q*1.4),0,7);c.fill()}
 function ore(c,t,T,lb,sp){if(sp<.03)return;const b=t.BELT,n=lb>=3?2:1,len=b[2]-b[0],ph=DG.bph*(.6+lb*.15)*4;c.globalAlpha=Math.min(1,sp*1.6);
@@ -219,6 +219,8 @@ function sign(x,txt,cx,cy){x.font='700 11px Georgia,serif';const w=x.measureText
  x.fillStyle='#ffe3a0';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+.5)}
 // a vetített pont CSS-képpontban (k = puffer-képpont / CSS-képpont)
 function css(x,y,z,k){P(x,y,z);PX/=k;PY/=k}
+// v6.05: rajzeszközök a kosz- és élet-modulnak (js/hd2ddirt.js)
+const KIT={PJ,box,quad,mv,ln,cylV,puff},DIRT=()=>W.HDIRT||null;
 // ---- fő rajz ----
 const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
  on(){return !!(W.THEME&&THEME.hd()&&D())},
@@ -247,6 +249,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   const home=!(T&&T.away),capV=Math.max(1e-6,+DEP.val('v')||0),stk=Math.max(0,+DEP.stock()||0);
   const HB=W.HBULK,N=Math.min(5,3+lv);if(HB){HB.refresh(dt,home,N,capV);HB.step(dt,home,Math.min(stk,capV)/capV,N);HB.pile(c,PJ,t,HB.pileFrac(stk,DEP.val('s'),capV,HB.wf),DG.sp,tt);HB.belt(c,PJ,t,lb,DG.sp,DG.bph*(.6+lb*.15)*4)}else ore(c,t,tt,lb,DG.sp);
   for(let i=0;i<t.WORK.length;i++)worker(c,t,i,tt);
+  {const G=DIRT();if(G)G.dyn(c,t,KIT,tt)}
   {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
   // vonat: a mozdony orra itthon a daru mellett, indulás a −y irányba
   const f=T?T.f:0,ld=!!(T&&T.loaded),mvv=f>0&&f<1,WL=Math.min(t.WAG_L,(t.PH-t.HOME_Y-t.LOCO_L-.5)/N),yN=t.HOME_Y-f*(t.HOME_Y+t.LOCO_L+N*WL+24),wt=lv<2?0:lv<4?1:2;
@@ -288,7 +291,7 @@ function icoDraw(c,t,k,lm){const I=t.IRON;
   box(c,3,0,0,4,2.8,2.8,I);box(c,2.9,-.1,2.8,4.2,3,.25,t.BRS);discY(c,5,2.82,1.5,.9,16,.18,0,t.BRS[1]);discY(c,5,2.83,1.5,.5,12,0,0,t.BRS[0]);discY(c,5,2.84,1.5,.18,8,0,0,I[1])}}
 HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)return'';const t=D();if(k==='t')k='l';const B=ICB[k];if(!B)return'';lm=lm|0;const li=k==='l'?(lm<1?0:lm<3?1:lm<5?2:3):0,key=k+li;
  if(ICN[key]===undefined){ICN[key]='';const W0=t.ICO_W,H0=t.ICO_H,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const c=cv.getContext&&cv.getContext('2d');if(!c||!cv.toDataURL)return'';
-  const s0=s,o0=ox,p0=oy;try{const e=B[3]+B[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+B[5]));ox=W0/2-(B[0]-B[1])*s;oy=H0/2-(B[0]+B[1])*s*.5+B[2]*s;icoDraw(c,t,k,li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0}}
+  const s0=s,o0=ox,p0=oy,j0=PJ.s;try{const e=B[3]+B[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+B[5]));ox=W0/2-(B[0]-B[1])*s;oy=H0/2-(B[0]+B[1])*s*.5+B[2]*s;PJ.s=s;icoDraw(c,t,k,li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0;PJ.s=j0}}
  return ICN[key]?'<img class="pxi" src="'+ICN[key]+'" width="'+t.ICO_W+'" height="'+t.ICO_H+'" alt="" aria-hidden="true">':''}catch(e){HD.err='ico: '+e.message;return''}};
 W.HDEP=HD;
 // a depó rajza: Dioráma módban az izometrikus dioráma, egyébként a meglévő (felülnézeti) rajz

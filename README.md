@@ -77,6 +77,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ## v6.05 – Diorama menus
 - **Pixel icons from the diorama**: with Diorama graphics on, the depot's summary and upgrade cards show small pixel-art models taken from the diorama itself (the drilling machine, the workshop, the locomotive of your level, a loaded wagon, containers, the crusher on the belt) instead of emoji.
 - **Depot summary**: machine, depot and train sit in riveted brass cards with a horizontal fill bar, as in the visual design; the train shows a green dot when it is home.
+- **A lived-in depot**: the yard is no longer a spotless model. Oil stains, cracks and tyre tracks on the concrete, puddles, mud around the pile and the track, weeds along the fence and in the cracks; soot at the foot of the walls, rust streaks under windows and on containers, patched and mossy roofs; oil drums, tyres, pallets, a scrap heap, a bench with a resting worker and a flag. Life: birds circle overhead, a forklift shuttles crates between the yard and the workshop, a dog runs about, the office chimney smokes and there are more workers.
 - **Panels and headings**: section headings get a brass ornament line; secondary buttons, the upgrade window and drop-down menus get riveted brass frames, and sliders and checkboxes are amber. The classic theme is unchanged.
 
 ## v6.04 – Diorama depot: loose material and camera
