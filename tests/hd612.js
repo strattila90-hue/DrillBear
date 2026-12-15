@@ -11,8 +11,8 @@ t('koppintás: indul és megy tovább; a világító gombra koppintva megáll; m
  J.press('R');J.release();eq(S.st,'R');g.frames(20);ok(S.x>0);eq(J.act(),'R');J.press('L');J.release();eq(S.st,'L');J.press('L');J.release();eq(S.st,'idle');eq(J.act(),null)});
 t('nyomva tartva csak addig halad, amíg nyomod; a felszínen a ▲ nem indít',()=>{const g=boot(),J=g.sb.JOY,S=drv(g);J.press('R');J.t0-=J.HOLD_MS+50;J.release();eq(S.st,'idle');
  J.press('U');eq(S.st,'idle');eq(J.pd,null);J.release();eq(S.st,'idle')});
-t('felszíni ▼: közeli aknához előbb odagurul, a szája fölött indul lefelé; messzebbi aknánál helyben fúr',()=>{const g=boot(),J=g.sb.JOY,S=drv(g);S.tn=[[2.5,0,2.5,40,0]];J.press('D');J.release();eq(J.snapX,2.5);eq(S.st,'R');eq(J.act(),'D');
- S.x=2.4;J.sync();eq(S.x,2.5);eq(J.snapX,null);eq(S.st,'D','a szájánál lefelé');
+t('felszíni ▼: közeli aknához mágnesesen a tengelyére siklik (v6.13: oldalmenet nélkül), a szája fölött indul lefelé; messzebbi aknánál helyben fúr',()=>{const g=boot(),J=g.sb.JOY,S=drv(g);S.tn=[[2.5,0,2.5,40,(g.sb.__now||Date.now())]];J.press('D');J.release();ok(J.gl&&J.gl.x===2.5);eq(S.st,'D');eq(J.act(),'D');
+ g.frames(400);eq(S.x,2.5,'a tengelyen');eq(J.gl,null);eq(S.st,'D','a szájánál lefelé');
  const h=boot(),K=h.sb.JOY,T=drv(h);T.tn=[[30,0,30,40,0]];K.press('D');K.release();eq(K.snapX,null);eq(T.st,'D')});
 t('gombállapot csak változáskor íródik a DOM-ba; a képkockánkénti sync zero-GC',()=>{const g=boot(),J=g.sb.JOY;drv(g);let n=0;const mk=d=>({getAttribute:()=>d,classList:{toggle(){n++}}}),bs=[mk('U'),mk('D'),mk('L'),mk('R')],el={querySelectorAll:()=>bs};
  J.el=()=>el;J.sk=-1;J.sync();ok(n>0);const n0=n;J.sync();J.sync();eq(n,n0,'változatlan: nincs írás');J.press('R');J.sync();ok(n>n0);

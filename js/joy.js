@@ -4,7 +4,8 @@
    • Nyomva tartás (HOLD_MS-nél tovább): csak addig halad, amíg nyomod – elengedve megáll (mint a billentyűzeten).
    • Minden lenyomás rövid rezgés (haptika) és kattanás; a lenyomott gomb besüllyed.
    • A felszínen a ▲ halvány és nem indít (a hazaút a HAZA gomb). ▼ a felszínen: ha SNAP_M méteren belül van meglévő akna,
-     a gép előbb az akna szájához gurul, és pontosan abba megy le (mágneses ráállás).
+     a gép mágnesesen az akna tengelyére siklik (v6.13: kritikusan csillapított rugó, fix időlépésben, megfordulás és
+     oldalmenet nélkül), miközben a hidraulikus felállító már függőlegesbe emeli; lefelé csak a tengelyen indul.
    • A régi API megmaradt (JOY.dir, lat, drag, k, go, center, put, vis, lbl, el, dirOf, place), a billentyűzet is ezt használja. */
 (function(W){
 'use strict';
@@ -13,6 +14,7 @@ const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
 const ARW={U:'▲',D:'▼',L:'◀',R:'▶'},NM={U:['FEL','UP'],D:['LE','DOWN'],L:['BALRA','LEFT'],R:['JOBBRA','RIGHT']},DS='UDLR';
 const surf=()=>{try{return S.depth<=.5}catch(e){return true}};
 const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_OK:.35,
+ GL_W:4.5/* rad/s – a rávezető rugó sajátfrekvenciája (~1 s alatt simul be) */,GL_VMAX:3.5/* m/s */,GL_H:1/120/* s – belső lépés */,GL_EPS:.002/* m */,GL_SETTLE:2/* s – ennél hosszabb lépésnél azonnal a tengelyen */,gl:null,
  pd:null,pid:null,t0:0,stopTap:false,snapX:null,sk:-1,je:null,
  el(){return typeof document!=='undefined'&&document.getElementById?document.getElementById('joy'):null},
  // sebesség-szorzó: teljes; billentyűzeten Shift + irány = lassú menet
@@ -31,18 +33,32 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
  center(){JOY.dir=null;JOY.lat=false;JOY.sk=-1},
  go(d){if(d===JOY.dir)return;JOY.dir=d;try{if(d)go(d);else stp()}catch(e){}JOY.sk=-1},
  // indulás (felszíni LE: előbb az akna szájához gurul, ha közel van)
- drive(d){JOY.sel=d;JOY.snapX=null;if(d==='D'&&surf()&&typeof S!=='undefined'&&S.tn){let bx=null,bd=JOY.SNAP_M;for(let i=0;i<S.tn.length;i++){const t=S.tn[i];if(!t||t[0]!==t[2]||Math.min(t[1],t[3])>.5)continue;const dd=Math.abs(t[0]-S.x);if(dd<bd&&dd>JOY.SNAP_OK){bd=dd;bx=t[0]}}
-   if(bx!=null){JOY.snapX=bx;JOY.go(bx>S.x?'R':'L');return}}JOY.go(d)},
+ drive(d){JOY.sel=d;JOY.snapX=null;JOY.gl=null;if(d==='D'&&surf()&&typeof S!=='undefined'&&S.tn){const bx=JOY.axis(S.x);
+   if(bx!=null&&!(W.PAD&&PAD.at&&PAD.at(S.x)&&Math.abs(bx-PAD.X)<.01)/* az indítóálláson a daru húzza a kútfejre */){JOY.gl={x:bx,v:0};JOY.go('D');if(S.st!=='D')JOY.gl=null;return}}JOY.go(d)},
+ // a legközelebbi függőleges akna tengelye SNAP_M-en belül (a felszínről induló), vagy null
+ axis(x){let bx=null,bd=JOY.SNAP_M;for(let i=0;i<S.tn.length;i++){const t=S.tn[i];if(!t||t[0]!==t[2]||Math.min(t[1],t[3])>.5)continue;const dd=Math.abs(t[0]-x);if(dd<bd&&dd>JOY.GL_EPS*.5){bd=dd;bx=t[0]}}return bx},
+ /* mágneses rávezetés (a fix időlépésű szimulációból hívva): x'' = ω²(x*−x) − 2ωx', a sebesség GL_VMAX-ra korlátozva.
+    Igazat ad, amíg tart – addig a gép nem indul lefelé (nem fúr új lyukat az akna mellé). A hazaút-lista is követi (PAD.shift). */
+ glide(dt){const g=JOY.gl;if(!g)return false;let st='';try{st=S.st}catch(e){}if(st!=='D'||!surf()||!(dt>0)){JOY.gl=null;return false}
+  const w=JOY.GL_W;let x=S.x,v=g.v;if(dt>=JOY.GL_SETTLE){x=g.x;v=0}/* hosszú kimaradás (felzárkózás): a rugó rég beállt volna */else for(let i=0,n=Math.ceil(dt/JOY.GL_H),h=dt/n;i<n;i++){v+=(w*w*(g.x-x)-2*w*v)*h;if(v>JOY.GL_VMAX)v=JOY.GL_VMAX;else if(v<-JOY.GL_VMAX)v=-JOY.GL_VMAX;x+=v*h}
+  if(!isFinite(x)||!isFinite(v)){x=g.x;v=0}const done=Math.abs(g.x-x)<JOY.GL_EPS&&Math.abs(v)<.05;if(done)x=g.x;
+  const d=x-S.x;if(W.PAD&&PAD.shift)PAD.shift(d);else S.x=x;g.v=done?0:v;if(done){S.x=g.x;JOY.gl=null;return false}return true},
  // az éppen „világító” irány: amerre a gép a gombok miatt halad (aknára gurulás közben a ▼)
- act(){let st='idle';try{st=S.st}catch(e){}if(JOY.snapX!=null)return'D';return JOY.dir&&st!=='idle'&&st!=='H'?JOY.dir:null},
+ act(){let st='idle';try{st=S.st}catch(e){}if(JOY.snapX!=null||JOY.gl)return'D';return JOY.dir&&st!=='idle'&&st!=='H'?JOY.dir:null},
  // gomb lenyomása
  press(d){if(!d||!ARW[d])return;JOY.pd=d;JOY.t0=Date.now();JOY.stopTap=false;
   if(d==='U'&&surf()){JOY.pd=null;JOY.buzz(30);try{toast(L('A felszínen nincs FEL – a hazaút: HAZA gomb','No UP on the surface – use the HOME button'))}catch(_){}return}
-  if(JOY.act()===d){JOY.stopTap=true;JOY.snapX=null;JOY.go(null);JOY.tick(600);JOY.buzz(8);return}
+  if(JOY.act()===d){JOY.stopTap=true;JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.tick(600);JOY.buzz(8);return}
   JOY.tick(d==='U'?1100:860);JOY.buzz(14);JOY.drive(d)},
  // felengedés: hosszan nyomva → megáll; rövid koppintás → megy tovább
  release(){const d=JOY.pd;JOY.pd=null;JOY.pid=null;if(!d||JOY.stopTap){JOY.stopTap=false;return}
-  if(Date.now()-JOY.t0>JOY.HOLD_MS&&JOY.act()===d){JOY.snapX=null;JOY.go(null);JOY.buzz(6)}},
+  if(Date.now()-JOY.t0>JOY.HOLD_MS&&JOY.act()===d){JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.buzz(6)}},
+ /* v6.13: megszakítás (beragadás ellen): ha az ujj lecsúszik a gombról, a böngésző elveszi az érintést (pointercancel,
+    lostpointercapture), az ablak elveszti a fókuszt vagy háttérbe kerül, a lenyomással indított mozgás azonnal megáll –
+    koppintással rögzítettnek sem marad (csak a szándékos, rendesen felengedett koppintás rögzít). */
+ SLOP:14/* px – ennyit csúszhat le az ujj a gombról, mielőtt megszakítjuk */,rc:null,
+ abort(){if(!JOY.pd)return false;JOY.pd=null;JOY.pid=null;JOY.stopTap=false;JOY.rc=null;JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.buzz(6);return true},
+ out(x,y){const r=JOY.rc;if(!r)return false;const m=JOY.SLOP;return x<r.left-m||x>r.right+m||y<r.top-m||y>r.bottom+m},
  // képkockánként: aknára gurulás, megállt gép követése, gombok állapota (csak változáskor nyúl a DOM-hoz)
  sync(){let st='idle';try{st=S.st}catch(e){}
   if(JOY.snapX!=null){if(!(st==='L'||st==='R'))JOY.snapX=null;else if(Math.abs(S.x-JOY.snapX)<=JOY.SNAP_OK||(st==='R'&&S.x>JOY.snapX)||(st==='L'&&S.x<JOY.snapX)){S.x=JOY.snapX;JOY.snapX=null;JOY.dir=null;JOY.go('D')}}
@@ -51,9 +67,13 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
   if(!j||!j.querySelectorAll)return;const sf=surf(),bs=j.querySelectorAll('.kpB');for(let i=0;i<bs.length;i++){const b=bs[i],d=b.getAttribute('data-d');b.classList.toggle('on',d===a);b.classList.toggle('dn',d===JOY.pd);b.classList.toggle('off',d==='U'&&sf)}}};
 W.JOY=JOY;
 if(typeof document!=='undefined'&&document.addEventListener){
- document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#joy .kpB');if(!b)return;e.preventDefault();if(JOY.pd)JOY.release();JOY.pid=e.pointerId;JOY.press(b.getAttribute('data-d'));JOY.sync()},true);
- const up=e=>{if(JOY.pd&&e.pointerId===JOY.pid){JOY.release();JOY.sync()}};
- document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+ document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#joy .kpB');if(!b)return;e.preventDefault();if(JOY.pd)JOY.release();JOY.pid=e.pointerId;try{JOY.rc=b.getBoundingClientRect()}catch(_){JOY.rc=null}JOY.press(b.getAttribute('data-d'));JOY.sync()},true);
+ const up=e=>{if(JOY.pd&&e.pointerId===JOY.pid){JOY.rc=null;JOY.release();JOY.sync()}};
+ const ab=e=>{if(JOY.pd&&(!e||e.pointerId==null||e.pointerId===JOY.pid)){JOY.abort();JOY.sync()}};
+ document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',ab,true);document.addEventListener('lostpointercapture',e=>{if(e.target&&e.target.closest&&e.target.closest('#joy'))ab(e)},true);
+ document.addEventListener('pointermove',e=>{if(JOY.pd&&e.pointerId===JOY.pid&&JOY.out(e.clientX,e.clientY))ab(e)},true);
+ document.addEventListener('pointerleave',e=>{if(e.target===document.documentElement)ab(e)},true);
+ if(W.addEventListener)W.addEventListener('blur',()=>ab(null));document.addEventListener('visibilitychange',()=>{if(document.hidden)ab(null)});
  document.addEventListener('contextmenu',e=>{if(e.target&&e.target.closest&&e.target.closest('#joy'))e.preventDefault()},true)}
 if(W.on)on('frame',()=>{try{if(typeof document!=='undefined'&&document.getElementById)JOY.sync()}catch(e){}});
 })(typeof window!=='undefined'?window:globalThis);
