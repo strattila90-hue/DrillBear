@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.00 – "Diorama" graphics (HD-2D)
+- **New optional look**: Settings → Display → "🎨 Diorama graphics (HD-2D)". The world is drawn as pixel art and scaled up sharply; the classic look stays the default and is unchanged. The choice is stored per device, not in the save.
+- **Diorama effects**: glow around lights, blurred top and bottom edges like a miniature model, dust, embers and spores in the air, warm colour grading and a vignette; brass-and-rivet panels on the interface.
+- **Surface**: snowy mountains in parallax layers, pine forest, a moon and sun with soft glow, a brick workshop wall; day and night follow the real clock. The camera keeps the machine near the middle of the screen, so more of the ground shows below it.
+- **Underground**: pixel-art rock for every layer, 2.5D shaft walls, glowing lava cracks in the lower mantle and D″ layer, and less darkness in the hot depths.
+- **The machine**: a copper-and-steel steam engine with a rim light, a brass steam pipe, a copper dome with two smoking chimneys, rivets and warm cabin windows at night; warmer headlight beams.
+- At the lowest graphics quality the machine keeps its classic drawing.
+
 ## v5.99 – fall distance, close camera, level badges everywhere
 - **Falling**: a large "▼ 57 m – to the bottom" readout next to the machine (yellow under 50 m, flashing red under 20 m); the dashboard brake counter shows the metres left on its drums, with the seconds in its label; the minimap moves below the red fall strip so it no longer hides it.
 - **Close camera**: underground the view is 2× closer while drilling. It zooms back out by itself on hard rock, stick-slip, hazards, lava, caves, finished tunnels or harder layers ahead, while falling, turning, winching or surfacing — and stays out for 4 s after the danger is gone. Settings → Machine & controls → "Close camera while drilling".
