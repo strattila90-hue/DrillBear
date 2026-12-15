@@ -15,5 +15,4 @@ t('mozgó rész: rossz bemenetre (NaN, végtelen) sem dob hibát; képkockánké
  const c=new Proxy({},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)}),K={PJ:{s:4,X:0,Y:0,p(){}},box(){},quad(){},mv(){},ln(){},discY(){},cylV(){},winR(){}};
  for(const [tt,sp] of[[0,0],[NaN,NaN],[Infinity,1e9],[1e6,-5]])H.dyn(c,D,K,tt,sp);
  const s=rd('js/hd2dplant.js'),i=s.indexOf(' dyn(c,t,K,tt,sp)'),j=s.indexOf('\n};',i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)))});
-t('verzió: VER 6.07, sw gyorsítótár v205',()=>{ok(/VER='6\.07'/.test(rd('index.html')));ok(/V='drillup-v205'/.test(rd('sw.js')))});
 };

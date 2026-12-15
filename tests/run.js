@@ -844,4 +844,5 @@ require('./hd604')({group,t,eq,near,ok,boot});
 require('./hd605')({group,t,eq,near,ok,boot});
 require('./hd606')({group,t,eq,near,ok,boot});
 require('./hd607')({group,t,eq,near,ok,boot});
+require('./hd608')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

@@ -45,7 +45,7 @@ t('felszín: hegy- és fenyőcsempék napszak-fokozatonként gyorsítótárazva 
  for(const l of g.sb.THEMEDATA.HSKY.L){const a=H.tile(l,.5),b=H.tile(l,.52);ok(a&&a===b,l);ok(a.tw===g.sb.THEMEDATA.HSKY.TW&&a.th>0)}
  ok(H.tile('mt',0)!==H.tile('mt',1),'nappal más, mint éjjel');ok(H.tile('mt',NaN));g.sb.THEME.set('classic');eq(Object.keys(H.tiles).length,0)});
 t('felszín: Dioráma ágak a hegyekre (complex.js), napra/holdra, fenyőkre és a téglafalra; klasszikusban a régi rajz',()=>{const ix=rd('index.html');
- ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{HSKY\.para\(V\);return\}/.test(rd('js/complex.js')));ok(/if\(orb\)HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)HSKY\.orb\(x,1,/.test(ix));
+ ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{[^}]*try\{HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}return\}/.test(rd('js/complex.js')));ok(/if\(orb\)HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)HSKY\.orb\(x,1,/.test(ix));
  ok(/if\(SKY&&window\.HSKY\)\{HSKY\.pine\(x,tx2,Yt,hh,day\);continue\}/.test(ix));ok(/HSKY\.brick\(x,x0,Y0-90\)/.test(ix)&&/else\{x\.fillStyle='#7b6a58'/.test(ix))});
 t('föld alatt: minden rétegnek pixeles csempéje van (216 képpont = 320 CSS-képpont), izzás csak az alsó köpenyben és a D″ rétegben',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,D=g.sb.THEMEDATA.HTEX,P=g.sb.P||null;const ctx=g.cv.getContext();
  for(let i=0;i<g.T.LY.length;i++){const t=X.tile(ctx,i);ok(t&&t.c,'csempe '+i);near(t.dp,D.TP/D.TS,1e-12);ok(X.tile(ctx,i)===t,'gyorsítótár '+i)}

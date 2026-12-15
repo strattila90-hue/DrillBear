@@ -74,6 +74,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.08 – Diorama surface: ground with depth
+- **Ground that goes back**: with Diorama graphics on, the surface is no longer a flat line. Behind the cut edge of the model the land runs back into the distance, hazier further away: grass with tufts, flowers, stones and bushes, a dirt road with wheel ruts and puddles, and in front of the base a concrete yard whose joints converge toward the back, with oil stains. The mountains and the forest now end at the back edge, and the trees stand at different depths.
+
 ## v6.07 – Belt machinery
 - **Detailed machines on the belt**: with Diorama graphics on, the plain dark boxes on the conveyor are replaced by machined grey steel housings with rivets, stiffening ribs, yellow-black hazard stripes, panels and dark roof plates with a thin brass edge. A feed hopper with a pressure gauge stands at the start of the belt, the crusher-screener in the middle has a hopper, an inspection window, a motor and a switch cabinet, and the head drive at the end has a chute toward the pile.
 - **Moving parts**: the crusher's flywheel and the head drive's pulley turn with the belt and are driven by a belt from the motor; ore glitters in the hoppers; signal lights are green and an amber beacon turns while working, and red when stopped.
