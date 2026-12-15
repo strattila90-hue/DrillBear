@@ -145,6 +145,45 @@ W.THEMEDATA=Object.freeze({
   CUT_M:14,CUT_A0:.18,CUT_STEPS:40// keresztmetszet: ennyi méter alatt éri el a sötétség a teljes erejét, a felszínnél ennyiszerese
  }),
  // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
+ /* v6.15 D: a jobb szélső 0–6371 km-es mélységskála (js/gauge.js) – réz-üveg műszercső. Képpontok a kijelzőn (logikai px).
+    A cső, a keret, a szegecsek, a rétegtextúrák és a feliratok egy előre megrajzolt háttérvászonra kerülnek; képkockánként csak a kapszula és a kártya. */
+ DSCALE:Object.freeze({
+  TW:16,          // a cső belső szélessége
+  RIGHT:10,       // a cső jobb széle és a kép jobb széle közti hely (benne a valós arányú csík)
+  STRIP_W:4,      // a valós arányú (lineáris) csík szélessége
+  FRAME:3,        // a rézkeret vastagsága
+  CAP_H:8,        // a felső/alsó végkupak magassága
+  TOP:50,         // a cső teteje
+  BOTTOM:64,      // a cső alja a kijelző aljától
+  MINH:11,        // a vékony (kéreg-) rétegek legkisebb magassága
+  MIN_H:160,      // ennél rövidebb cső nem jelenik meg
+  LBL_PX:9,       // a feliratok betűmérete (legalább 9 px)
+  LBL_GAP:11,     // két felirat legkisebb függőleges távolsága (alapvonaltól alapvonalig)
+  FLAG_GAP:9,     // a felirat közepe és a rekordzászló (10 px magas) legkisebb távolsága
+  LBL_W:38,       // a feliratoszlop szélessége a cső bal oldalán
+  RIV_STEP:30,    // szegecstávolság a kereten
+  CAP_W:10,       // a mélységkapszula ennyivel szélesebb a csőnél
+  CAP_HT:11,      // a kapszula magassága
+  GLOW_HZ:.8,     // a kapszula ragyogásának lüktetése (Nyugodt kép: állandó)
+  CARD_HZ:10,     // a réteg-kártya szövegének frissítése (Hz)
+  FLAG_HZ:4,      // a rekordzászló legfeljebb ennyiszer rajzolja újra a hátteret (Hz)
+  CARD_GAP:6,     // a kártya és a skála panelje közti hely
+  BRASS:Object.freeze(['#f6dc8a','#c9963a','#7a5418','#3e2a0c']), // fény → árnyék
+  // rétegtextúrák (a katalógus LY sorrendjében): [alap, sötét, világos, minta]
+  LAYERS:Object.freeze([
+   Object.freeze(['#6e4420','#3f2410','#a5703a','soil']),   // talaj: kavicsok
+   Object.freeze(['#c9a25a','#8f6c30','#ecd08e','sed']),    // üledék: homok-agyag csíkok
+   Object.freeze(['#a8a68a','#6c6a52','#d6d4b8','strata']), // üledékes kőzet: rétegzett padok
+   Object.freeze(['#c46a6a','#7c3434','#efb0a8','gran']),   // gránit: rózsaszín-szürke pöttyök
+   Object.freeze(['#4a5468','#262c3a','#7d889e','bas']),    // bazalt: sötét, hólyagüregek
+   Object.freeze(['#3c8a34','#1d4c19','#8fd070','grain']),  // felső köpeny: olivinszemcsék
+   Object.freeze(['#1f8fa8','#0c4e60','#7fe0f0','grain']),  // átmeneti zóna: ringwoodit
+   Object.freeze(['#b8501a','#6a2a0a','#f08a40','dense']),  // alsó köpeny: sűrű, sötétebb
+   Object.freeze(['#c82c16','#6e1208','#ff7a50','dense']),  // D″ réteg
+   Object.freeze(['#ff9418','#b84a00','#ffd060','flow']),   // külső mag: áramló, izzó
+   Object.freeze(['#ffe39a','#e0a040','#ffffff','glow'])    // belső mag: fehéren izzó
+  ])
+ }),
  /* v6.15 B: a hidraulikus felállító ipari darujának elhelyezése (js/hyd.js). Hosszak a gép egységében (m), képpontok a vásznon.
     A daru a terepre (HILL.E) áll; meredek helyen nem jelenik meg; a magassága a nézethez igazodik, a gém csúcsa nem lóg ki. */
  HYDC:Object.freeze({
