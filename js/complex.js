@@ -226,7 +226,7 @@ function tile(layer,day,hgt){const db=Math.round(day*8)/8,key=layer+'|'+db+'|'+h
    c.fillRect(bx+130,G*.2,9,G*.8);if(i%2===0){c.beginPath();c.moveTo(bx+150,G);c.quadraticCurveTo(bx+160,G*.6,bx+156,G*.38);c.lineTo(bx+186,G*.38);c.quadraticCurveTo(bx+182,G*.6,bx+192,G);c.fill()}
    if(i%3===1){c.fillRect(bx-20,G*.15,4,G*.85);c.fillRect(bx-60,G*.15,70,3)}}}
  CX.tiles[key]=t;return t}
-function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(Ys<40)return;
+function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(Ys<40)return;if(W.HSKY&&W.THEME&&THEME.hd()){HSKY.para(V);return}/* v6.00: Dioráma témában havas hegyek és fenyves (js/hd2dsky.js) */
  const layers=[['mt',.08,170],['ind',.22,110],['fo',.38,60]];
  for(const[l,f,hgt]of layers){const t=tile(l,day,Math.round(hgt));let off=-((V.rx*K*f)%t.tw);if(off>0)off-=t.tw;for(let ox=off;ox<w;ox+=t.tw)x.drawImage(t,ox,Ys-t.th,t.tw,t.th)}
  // ipari füst és légiakadály-fények a sziluett kéményein

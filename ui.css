@@ -964,3 +964,27 @@ html.dsk #v:not(.dr){padding-bottom:12px}
 html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!important;bottom:calc(var(--dk,64px) + 10px)!important;pointer-events:none!important}
 /* v5.97: keskeny telefonon (≤ 400 px) a rendszer-csempék felirata kiférjen („Meghajtás”, „Generátor”, ne „Megh…”) */
 @media (max-width:400px){#v .tkIc .tkSvg{width:48px}#v .tkRow{gap:6px;padding:8px!important}#v .bpc{column-gap:5px;padding:6px 5px;font-size:11.5px}#v .bpc b{width:24px;height:24px}#v .bpc b .icn{width:16px;height:16px}}
+/* ===== v6.00: „Dioráma” (HD-2D) téma – szegecselt sárgaréz és sötét acél, borostyán háttérfény. A klasszikus téma változatlan
+   (minden szabály a :root[data-theme="hd2d"] alatt; js/theme.js állítja). Színek a látványtervekből. ===== */
+:root[data-theme="hd2d"]{--bg:#0f0b07;--p:#1d150b;--tx:#f4e6c8;--mu:#b9a47c;--ac:#f4b43c;--ui-edge:rgba(244,217,146,.26);--ui-glass:rgba(22,16,10,.88);
+ --hd-brass:#c9a35c;--hd-brass-d:#7c6b49;--hd-brass-l:#f4d992;--hd-steel:#16110b;--hd-glow:rgba(255,176,64,.32);
+ --hd-rivet:radial-gradient(circle at 7px 7px,#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) 7px,#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at 7px calc(100% - 7px),#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px)}
+:root[data-theme="hd2d"] body{background:var(--bg)}
+/* felső sáv: sötét acél, sárgaréz alsó él, halvány fénycsík */
+:root[data-theme="hd2d"] #top{background:linear-gradient(#231a10,#140f09);border-bottom:2px solid var(--hd-brass-d);box-shadow:inset 0 -1px 0 rgba(244,217,146,.16),0 3px 10px rgba(0,0,0,.65)}
+:root[data-theme="hd2d"] #top .brand{color:var(--hd-brass-l)}
+/* alsó navigáció: acél sáv sárgaréz éllel; az aktív fül borostyán fényben, felső aranycsíkkal */
+:root[data-theme="hd2d"] nav{background:linear-gradient(#1f1611,#110c08);border-top:2px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.18)}
+:root[data-theme="hd2d"] #nv button{color:#a8916a}
+:root[data-theme="hd2d"] #nv button.on{color:#ffc65a;background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(255,176,64,.26),rgba(255,176,64,0) 75%);box-shadow:inset 0 2px 0 #f0a030}
+/* műszerfal-dokk */
+:root[data-theme="hd2d"] .dock{background-color:rgba(22,16,10,.95);border-top:2px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.18)}
+/* kártyák: sötét acéllemez, kettős sárgaréz keret, szegecsek a sarkokban, halvány belső fény */
+:root[data-theme="hd2d"] .card{background:var(--hd-rivet),linear-gradient(#271d12,#191209);border:1px solid var(--hd-brass-d);border-radius:9px;
+ box-shadow:inset 0 0 0 2px #110c07,inset 0 0 0 3px rgba(201,163,92,.22),inset 0 10px 18px rgba(255,190,110,.05),0 3px 9px rgba(0,0,0,.6)}
+/* elsődleges (arany) gombok: erősebb fém-él és borostyán derengés */
+:root[data-theme="hd2d"] .b,:root[data-theme="hd2d"] .mb.pri{background:linear-gradient(#ffd479,#f0a030 55%,#c97a12);box-shadow:0 3px 0 #6a3f08,0 5px 10px #0009,0 0 14px var(--hd-glow),inset 0 1px 0 #fff0c0,inset 0 0 0 1px rgba(122,74,10,.55)}
+/* másodlagos gombok: sötét acél sárgaréz kerettel */
+:root[data-theme="hd2d"] .mb:not(.pri),:root[data-theme="hd2d"] button.g{background:linear-gradient(#3a2e20,#1d160e);border:1px solid var(--hd-brass-d);box-shadow:0 4px 0 #0c0906,0 6px 10px #0009,inset 0 1px 0 rgba(244,217,146,.28)}
+/* felugró üzenet */
+:root[data-theme="hd2d"] #toast{border:1px solid var(--hd-brass-d);box-shadow:inset 0 0 0 1px rgba(244,217,146,.12),0 6px 16px rgba(0,0,0,.6)}

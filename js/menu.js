@@ -10,10 +10,10 @@ const GROUPS=[
  ['🔊','Hang és rezgés','Sound & vibration',['vol','mus','amb','hap']],
  ['🎮','Játékmenet','Gameplay',['sc','auto','abk','alp','tnl','sbx']],
  ['🛠','Gép és irányítás','Machine & controls',['snap','arc','erect','ccam','uiz']],
- ['🖥','Kijelző és grafika','Display & graphics',['q','fps','calm','rl','fcl','fs','fpsb']],
+ ['🖥','Kijelző és grafika','Display & graphics',['thm','q','fps','calm','rl','fcl','fs','fpsb']],
  ['🌐','Nyelv / Language','Language / Nyelv',['lang']],
  ['💾','Adatok és hibakeresés','Data & debugging',['save','DIAG','dbg']]];
-const keyOf=h=>{if(/I18N\.set/.test(h))return'lang';if(/SBX\.enter/.test(h))return'sbx';if(/CALM\.set/.test(h))return'calm';if(/MOB\.set\('uiz'/.test(h))return'uiz';if(/MOB\.set\('fps'/.test(h))return'fps';
+const keyOf=h=>{if(/I18N\.set/.test(h))return'lang';if(/SBX\.enter/.test(h))return'sbx';if(/CALM\.set/.test(h))return'calm';if(/THEME\.set/.test(h))return'thm';if(/MOB\.set\('uiz'/.test(h))return'uiz';if(/MOB\.set\('fps'/.test(h))return'fps';
  if(/DIAG\.show|TUT\.|ERRLOG\./.test(h))return'DIAG';if(/expSave|impSave/.test(h))return'save';if(/FS\.set/.test(h))return'fs';const m=/S\.set\.(\w+)/.exec(h);return m?m[1]:'?'};
 /* a setBody() nyers HTML-je elemekre bontva: kártyahatár, beágyazott „margin-top” sorok és a mentés-gombsor is külön elem */
 const split=raw=>{let b=raw.replace(/^\s*<div class="card"[^>]*>/,'').replace(/<button class="mb pri" onclick="showMM\(\)">[^<]*<\/button>\s*$/,'').replace(/<\/div>\s*$/,'');

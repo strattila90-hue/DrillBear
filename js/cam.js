@@ -46,7 +46,7 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
  // v5.85: a felszínen (és 20 m-ig fokozatosan) a gép a látható kép alsó részére kerül: több ég, bázis és épület látszik, kevesebb üres föld
  sf(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on))return 0;return cl(1-Math.max(0,+S.depth||0)/20,0,1)}catch(e){return 0}},
  hv:0,hvT:0,
- sfy(){const f=CAM.sf();if(!f)return 0;const n=Date.now();if(n-CAM.hvT>1000){CAM.hvT=n;try{const c=document.getElementById('cv');CAM.hv=c&&c.clientHeight?Math.max(120,c.clientHeight-(W.HUDB||0)):0}catch(e){CAM.hv=0}}return CAM.hv*.17*f*CAM.z},
+ sfy(){const f=CAM.sf();if(!f)return 0;const n=Date.now();if(n-CAM.hvT>1000){CAM.hvT=n;try{const c=document.getElementById('cv');CAM.hv=c&&c.clientHeight?Math.max(120,c.clientHeight-(W.HUDB||0)):0}catch(e){CAM.hv=0}}return CAM.hv*(W.THEME&&THEME.hd()&&W.THEMEDATA?THEMEDATA.HMACH.SURF_SFY:.17)*f*CAM.z},
  // ---- minitérkép ----
  el:null,
  ui(force){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let c=document.getElementById('mmap');
