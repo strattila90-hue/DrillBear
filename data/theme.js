@@ -92,7 +92,9 @@ W.THEMEDATA=Object.freeze({
   STEAM_N:5,STEAM_MS:2600,STEAM_RISE:2.2,STEAM_R:Object.freeze([.16,.62]),STEAM_A:.5,STEAM_C:'rgba(236,232,224,1)',// gőz a kéményekből
   CONE:'rgba(255,214,128,.3)',  // a fényszórók fénykúpja (meleg, erősebb a klasszikusnál)
   CONE0:.14,                    // a kúp hosszának ennyi részén erősödik fel (a gép teste fölött átlátszó marad)
-  SURF_SFY:.03                  // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
+  SURF_SFY:.03,                 // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
+  HOLE_A:.35,                   // v6.02: a gép lámpái ennyire oszlatják a sötétséget a gép körül (előre a fénykúp világít)
+  SURF_D:20,CONE_FWD:.5,CONE_DAY:.6 // v6.02: a felszín közelében (m) csak az előre néző (cos ≥ .5) kúp látszik; nappal 60%-kal halványabb
  }),
  // v6.00 4. szakasz: izometrikus depó (js/hd2ddepot.js) – világkoordináták méterben (x jobbra-le, y balra-le, z fel)
  HDEP:Object.freeze({
@@ -100,15 +102,16 @@ W.THEMEDATA=Object.freeze({
   PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)
   ZOOM_TALL:1.28,               // keskeny (álló) vásznon legfeljebb ennyivel nagyobb a telek, mint a szélesség (a széle kilóg, a magasság kitöltve)
   ZOOM_WIDE:1.45,               // fekvő vásznon legfeljebb ennyivel nagyobb, mint ami a magasságba fér
-  FOCUS:Object.freeze([25,23,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
-  BG:'#33471f',                 // a telken túli táj
+  FOCUS:Object.freeze([26,22,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
+  BG:'#3e5726',                 // a telken túli táj
   WS:Object.freeze([2,12,15,15,7]),// műhely: x, y, szélesség (x), mélység (y), falmagasság
   OF:Object.freeze([33,3,10,9,5]),// iroda
   YARD:Object.freeze([4,2,24,9]),// konténerudvar: x, y, szélesség, mélység (a raktártelep szintjével telik)
   CONT:Object.freeze([6,2.4,2.6]),// konténer: hossz, szélesség, magasság
   BELT:Object.freeze([17,21,41,21,1.6,1.2]),// szalag: x0, y, x1, y, szélesség, magasság (a műhelytől a darúig)
   RAIL_X:48,RAIL_W:3,           // vágány tengelye (x) és szélessége; a vonat a −y irányba (jobbra fel) indul
-  HOME_Y:22,WAG_L:6.5,LOCO_L:9, // a mozdony orra itthon, kocsihossz, mozdonyhossz
+  HOME_Y:9,WAG_L:6.5,LOCO_L:9,// a mozdony orra itthon (v6.02: a teljes szerelvény a telken áll, a kocsik a daru alatt), kocsihossz, mozdonyhossz
+  DPR_MAX:3,                    // a depóvászon legnagyobb képsűrűsége (eszköz-képpont / CSS-képpont)
   CRANE:Object.freeze([43,14,11]),// darutorony: x, y, magasság
   MACH:Object.freeze([5,32,13,6]),// a fúrógép helye a betonplaccon: x, y, hossz (x), szélesség (y)
   PAD:Object.freeze([3,30,19,11]),
@@ -129,7 +132,12 @@ W.THEMEDATA=Object.freeze({
     // törő-osztályozó gép a szalagon: x, hossz
  WIN:'#ffd27a',WIN_D:'#3a4a5a',
   LOCO:Object.freeze([['#22252b','#c8a24a'],['#c8452f','#e8d070'],['#2f6aa8','#e0a830'],['#d8dce2','#e0a830']]),// szintcsoportonként: test, díszcsík
-  NIGHT_A:.55,NIGHT:'#0a0e22',LAMP_R:5,STEAM:'rgba(236,232,224,1)',STEAM_A:.45,
+  NIGHT_A:.1,NIGHT:'#0a0e22',// v6.02 B): éjjel kevés sima sötétítés …
+  NIGHT_MUL:'#7a8ac8',          // … és holdfényes kék szorzó-színezés (a színek telítettek maradnak)
+  DAY:'#ffc070',DAY_A:.22,      // nappal: meleg, aranyos „overlay” tónus
+  POOL_R:7,POOL_A:.3,           // a lámpák fényfoltja a földön: sugár (m), erősség
+  WGLOW_R:1.6,WGLOW_A:.7,       // a világító ablakok fénye: sugár az ablakmérethez, erősség
+  LAMP_R:5,STEAM:'rgba(236,232,224,1)',STEAM_A:.45,
   OUT:'rgba(20,14,10,.85)'      // pixel-art körvonal az épületeken
  }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja

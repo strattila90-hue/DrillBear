@@ -20,7 +20,7 @@ const split=raw=>{let b=raw.replace(/^\s*<div class="card"[^>]*>/,'').replace(/<
  b=b.replace(/<\/div>\s*<div class="card"[^>]*>/g,'<br><br>').replace(/<div style="margin-top:1\dpx">([\s\S]*?<\/select>)<\/div>/g,'<br><br>$1<br><br>').replace(/<div class="row" style="margin-top:12px">/,'<br><br><div class="row">');
  return b.split(/<br><br>/).map(x=>x.trim()).filter(Boolean)};
 const conv=h=>{h=h.trim();let m;
- if(m=/^<label>\s*<input type="checkbox"([^>]*)>\s*([\s\S]*?)<\/label>$/.exec(h)){const t=m[2].trim(),i=t.search(/\s/),ic=/^[^\wÁ-ű]/.test(t)&&i>0?t.slice(0,i):'',tx=ic?t.slice(i).trim():t,k=/^(.*?)(?:[:–(]|$)/.exec(tx),title=(k&&k[1]||tx).trim(),rest=tx.slice(title.length).replace(/^[:–\s]+/,'');
+ if(m=/^<label>\s*<input type="checkbox"([^>]*)>\s*([\s\S]*?)<\/label>$/.exec(h)){const t=m[2].trim(),i=t.search(/\s/),ic=/^[^\wÁ-ű]/.test(t)&&i>0?t.slice(0,i):'',tx=ic?t.slice(i).trim():t,k=/^(.*?)(?:[:–(]|$)/.exec(tx),t0=(k&&k[1]||tx).trim(),r0=tx.slice(t0.length).replace(/^[:–\s]+/,''),/* v6.02: „Cím (rövidítés): leírás” → a zárójeles rész a címhez tartozik */pq=/^(\([^)]*\))[:–\s]+(\S[\s\S]*)$/.exec(r0),title=pq?t0+' '+pq[1]:t0,rest=pq?pq[2]:r0;
   return`<label class="mrw"><span class="mtx">${ic?'<em>'+ic+'</em>':''}<b>${title}</b>${rest?'<small>'+rest.replace(/^\(|\)$/g,'')+'</small>':''}</span><input type="checkbox"${m[1]}><i class="msw"></i></label>`}
  if(m=/^([\s\S]*?)(<select[\s\S]*<\/select>)$/.exec(h))return`<div class="mrw sel"><span class="mtx"><b>${m[1].trim()}</b></span>${m[2]}</div>`;
  if(m=/^([\s\S]*?)(<input type="range"[^>]*>)$/.exec(h))return`<div class="mrw col"><span class="mtx"><b>${m[1].trim()}</b></span>${m[2]}</div>`;

@@ -970,6 +970,8 @@ html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!impor
  --hd-brass:#c9a35c;--hd-brass-d:#7c6b49;--hd-brass-l:#f4d992;--hd-steel:#16110b;--hd-glow:rgba(255,176,64,.32);
  --hd-rivet:radial-gradient(circle at 7px 7px,#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) 7px,#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at 7px calc(100% - 7px),#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#f0cf86 0 1.4px,#6a5530 2.2px,transparent 3px)}
 :root[data-theme="hd2d"] body{background:var(--bg)}
+/* v6.02: a játékvilág vásznát a böngésző ne mossa el, ha kisebb felbontású a kijelzőnél (minőség-szabályzó, gyenge gép) – a pixel-art éles marad */
+:root[data-theme="hd2d"] #cv{image-rendering:crisp-edges;image-rendering:pixelated}
 /* felső sáv: sötét acél, sárgaréz alsó él, halvány fénycsík */
 :root[data-theme="hd2d"] #top{background:linear-gradient(#231a10,#140f09);border-bottom:2px solid var(--hd-brass-d);box-shadow:inset 0 -1px 0 rgba(244,217,146,.16),0 3px 10px rgba(0,0,0,.65)}
 :root[data-theme="hd2d"] #top .brand{color:var(--hd-brass-l)}
