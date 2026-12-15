@@ -8,10 +8,12 @@ W.THEMEDATA=Object.freeze({
  DEF:'classic',
  LS:'du_theme',                 // eszköz-szintű beállítás (localStorage), nem a mentés része
  // pixelméretezés: egy világ-képpont ennyi CSS képpont (a világ kisebb felbontásban készül, élesen nagyítva)
- PIX_CSS:1,                    // v6.03: egy világ-pixel = 1 CSS-képpont (1,5-nél a gép finom rajza maszatos volt); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
+ PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
- PIX_MAX_DP:1,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
+ PIX_MAX_DP:2,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
  MAX_BUF_PX:2.2e6,             // a világpuffer legfeljebb ennyi képpont (nagy kijelzőn is gyors)
+ VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
+ VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
  // makett-keret (tilt-shift): a látható kép felső és alsó sávja elmosódik
  TILT_TOP:.13,                 // a felső sáv a látható magasság arányában
  TILT_BOT:.11,                 // az alsó sáv (a műszerfal fölött)
@@ -88,6 +90,10 @@ W.THEMEDATA=Object.freeze({
    Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
   SEAM:3,
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
+ // v6.10 Dioráma: kőtömbös rétegek (js/hd2drock.js). L rétegenként (index.html LY): null = nincs tömb, különben
+ // [pad-osztás (m), tömbszélesség min, max (m), kontraszt 0..1, ízület-dőlés (pad-osztás arányában), perem-hullám (m), pad-szórás (arány)]
+ HROCK:Object.freeze({L:Object.freeze([null,Object.freeze([2.4,1.8,9,.85,1,.25,.5]),Object.freeze([1.9,1.6,7.5,1,1,.2,.45]),Object.freeze([3.2,1.8,6,1,1.2,.34,.6]),
+   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.28,KINK:.7,CH:3,TINT:.3,SH:.75,SHW:5,JW:2.2,HI:.6,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60}),
  // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
  HSHAFT:Object.freeze({IN:19,SET_M:6,BRACE:.4,RUNG_M:.5,FLANGE_M:4,LAD:Object.freeze([-15,-9]),CAB:Object.freeze([2,5]),PIPE:9,COL:16,COL_H:9,HZ:4,
   WOOD:Object.freeze(['#5a3a1e','#a87a48']),WOODS:'rgba(0,0,0,.45)',LADC:'#8a6238',CABC:'#1c1814',CABH:'rgba(220,220,230,.35)',PIPEC:Object.freeze(['#5e646a','#a8b0b6']),

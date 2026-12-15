@@ -74,6 +74,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.10 – Diorama rock blocks, sharper and bigger vehicle
+- **Rock blocks in the cut wall**: with Diorama graphics on, the underground layers show as cracked rock blocks: wavy bedding planes, slanted, kinked joints, some blocks grown together, a lit top edge, a shadowed underside and joint, and a slightly different tone per block. No regular brick or square pattern. Sediment gets flat slabs, sedimentary rock thin beds, granite large blocks and basalt columns; topsoil and the mantle get none.
+- **Sharper, bigger vehicle**: the Diorama world is now drawn at twice the density on phones, so the machine is no longer smeared and the moving track links are visible again. The vehicle is 30% bigger, and its tracks stay on the ground.
+
 ## v6.09 – Diorama shaft
 - **A real mine shaft**: with Diorama graphics on, vertical shafts get timber sets with cross-braces, posts along the walls, a ladder, two steel cables and a flanged pipe. Where a shaft reaches the surface it gets a concrete collar with yellow-black hazard stripes and a beam with a cable pulley above it. Everything stays fixed to the world when the camera moves.
 
