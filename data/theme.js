@@ -8,7 +8,7 @@ W.THEMEDATA=Object.freeze({
  DEF:'classic',
  LS:'du_theme',                 // eszköz-szintű beállítás (localStorage), nem a mentés része
  // pixelméretezés: egy világ-képpont ennyi CSS képpont (a világ kisebb felbontásban készül, élesen nagyítva)
- PIX_CSS:1.5,
+ PIX_CSS:1,                    // v6.03: egy világ-pixel = 1 CSS-képpont (1,5-nél a gép finom rajza maszatos volt); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
  PIX_MAX_DP:1,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
  MAX_BUF_PX:2.2e6,             // a világpuffer legfeljebb ennyi képpont (nagy kijelzőn is gyors)
@@ -60,7 +60,9 @@ W.THEMEDATA=Object.freeze({
  // föld alatti csempék és akna (js/hd2dtex.js)
  HTEX:Object.freeze({
   TP:216,TS:320,                // csempe: 216 képpont = 320 CSS-képpont (≈ 1,5 CSS-képpont / világ-pixel, mint a puffer)
-  JIT:.44,                      // a kőtömbök sarkainak elmozdítása (a cellaméret arányában)
+  // v6.03: repedéshálózat rétegenként (nincs rács): [repedések, lépés-szám, lépéshossz px, kanyargás rad, elágazás-esély, irány (null = bármerre; rad)]
+  NET:Object.freeze([null,null,Object.freeze([5,10,6,.5,.05,1.45]),Object.freeze([3,24,6,.7,.08,null]),Object.freeze([7,14,6,.35,.1,1.5]),
+   Object.freeze([4,16,6,.8,.1,null]),Object.freeze([4,16,6,.8,.1,null]),Object.freeze([6,22,5,.9,.16,null]),Object.freeze([9,22,5,.9,.2,null]),null,null]),
   PEB:Object.freeze(['#8a7a66','#6e5a48','#9a8a72','#5a4a3c','#7a6650']),// kavicsok (felszíni látványterv)
   GLOW_LY:Object.freeze([7,8]),CRACK:Object.freeze([.42,.6]),// izzó rétegek és a repedések gyakorisága
   GLOW_STROKE:Object.freeze([Object.freeze([4,'rgba(148,39,17,.55)']),Object.freeze([2.2,'#f47e22']),Object.freeze([1,'#ffd27a'])]),
@@ -70,9 +72,29 @@ W.THEMEDATA=Object.freeze({
   BACK_A:.2,                    // az akna hátsó fala ennyire veszi fel a réteg színét
   INNER:Object.freeze([Object.freeze([16,.34]),Object.freeze([8,.36])]),// belső árnyék [vonalvastagság px, átlátszatlanság]
   RIM:'rgba(255,226,180,.32)',RIM2:'rgba(255,226,180,.16)',LEDGE:.55,LEDGE_C:'rgba(40,28,20,.9)',
-  UNDER_DARK:.82,               // a föld alatti sötétítés szorzója (a köpeny izzó rétegeinél tovább csökken)
+  UNDER_DARK:.7,                // a föld alatti sötétítés szorzója (a köpeny izzó rétegeinél tovább csökken)
   HOT_LIGHT:.55,                // forró mélységben ennyivel kevesebb sötétítés (a láva világít)
   HEAT_TINT:.4                  // a forróság narancs színezése Dioráma módban ennyire erős (a klasszikushoz képest)
+ }),
+ // v6.03 C) szakasz: föld alatti részletek (js/hd2dground.js) – méterben és sprite-képpontban
+ HGND:Object.freeze({
+  PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)
+  CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
+  // rétegenként (data/catalog.js LY sorrendjében): [sűrűség, arány, 1. fajta, 2. fajta, kristály-szín]; fajta: 1 kő, 2 gyökér, 3 ősmaradvány, 4 kristály, 5 parázs
+  RULE:Object.freeze([Object.freeze([.6,.6,2,1,-1]),Object.freeze([.34,.22,3,1,-1]),Object.freeze([.26,.3,3,1,-1]),Object.freeze([.24,.4,4,1,0]),Object.freeze([.18,.45,4,1,1]),
+   Object.freeze([.2,.5,4,1,2]),Object.freeze([.24,.62,4,1,3]),Object.freeze([.2,.55,5,4,4]),Object.freeze([.22,.7,5,1,4]),null,null]),
+  ROCK:Object.freeze(['#221810','#5e4a3a','#8a7460','#b8a08a']),// kő: körvonal, alap, fény, csillanás (barnás, a talajhoz illik)
+  ROOT:Object.freeze(['#5a3a20','#3a2414']),FOS:Object.freeze(['#d8c8a0','#5a4a34','#fff2d0']),
+  // kristályok: körvonal, test, fény (ez a derengés színe is), árnyék, csillanás – ametiszt, kék, olivin, türkiz (bioszféra), izzó narancs
+  CRY:Object.freeze([Object.freeze(['#2a1440','#8a52d0','#c8a0ff','#5a2a90','#fff']),Object.freeze(['#102838','#3a8ac8','#9ad8ff','#1e5a88','#fff']),
+   Object.freeze(['#18300e','#6aa83a','#c0f080','#3a6a1e','#fff']),Object.freeze(['#0a2c2c','#2ab8a8','#8af8e8','#147a70','#fff']),Object.freeze(['#401808','#e0601a','#ffc060','#902a08','#fff4c0'])]),
+  EMBER:Object.freeze(['#5a1a08','#e8501a','#ffd070']),
+  GLOW_MAX:48,CRY_R:9,EMB_R:7,  // kristály-fények: legfeljebb ennyi, sugár (sprite-képpontban)
+  HOLE_A:.85,GLOW_A:.5,GLOW_R:1.4,PULSE:.25,PULSE_MS:900,// a sötétség kivágása, a derengés erőssége / mérete, lüktetés
+  TURF_W:96,TURF_UP:6,TURF_DN:12,TURF_ROOTS:9,// fűszegély: csík szélessége, fű fölfelé, gyökér lefelé (sprite-képpont), gyökerek száma
+  GRASS_N:Object.freeze(['#1e3a1c','#2c5426','#4a6a3a','#1a120c']),GRASS_D:Object.freeze(['#3e7a2a','#5aa03a','#a8d070','#3a2414']),// éjjel / nappal: fű, világos fű, hegy, humusz
+  FLOWER:Object.freeze(['#ffe066','#ff8aa0','#f0f0ff']),
+  CUT_M:14,CUT_A0:.18,CUT_STEPS:40// keresztmetszet: ennyi méter alatt éri el a sötétség a teljes erejét, a felszínnél ennyiszerese
  }),
  // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
  HMACH:Object.freeze({

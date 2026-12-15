@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.03 – Diorama underground
+- **Sharper machine**: with Diorama graphics on, the world is drawn at twice the resolution (one pixel per CSS pixel), so the machine's fine drawing is no longer smeared. Its lamps no longer add a glare over its front, and while drilling the headlight beam no longer whitens the machine's own drill head.
+- **Natural rock**: no more brick-like or tiled patterns underground. Sedimentary rock has wavy beds of uneven thickness, irregular joints and stylolite seams; granite is grainy with feldspar crystals and quartz veins; basalt is fine-grained with gas bubbles and cooling cracks; the mantle is granular olivine. Deep down, an irregular, branching crack network glows.
+- **Details in the rock**: stones of irregular shape, roots and fossil shells near the surface, glowing amethyst, blue, olivine and turquoise crystals in the crust and mantle, and embers deep down. A pixel grass edge with flowers and hanging roots runs along the surface.
+- **Cross-section light**: below the surface the darkness deepens gradually over the first metres, so the layers show like a cut-away model; underground is a little less dark overall.
+
 ## v6.02 – Diorama quick fixes
 - **Sharp pixels**: with Diorama graphics on, the game world is no longer blurred when the phone draws it at a lower resolution than the screen (graphics governor, weaker phones); the depot is drawn at the screen's real density, and every pixel-art pixel has the same size.
 - **Depot**: the whole train (locomotive and up to five wagons) now stands on the depot plot instead of running off its edge; the level badges name what they belong to ("Belt · 4", "Wagons · 4") and stay inside the picture.

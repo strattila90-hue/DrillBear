@@ -2,7 +2,7 @@
    • HTEX.tile(x, li): pixeles kőzetcsempe rétegenként a látványterv szerint – humusz gyökerekkel, sávos üledék kavicssorokkal,
      réteges mészkőpadok, pettyes gránit, oszlopos bazalt, kőtömbök a köpenyben, olvadt örvények a magban.
      Ugyanolyan alakú elemet ad, mint a texP() gyorsítótára ({c, dp, p}), így a meglévő kitöltés változatlanul használja.
-   • HTEX.glow(x, li): az alsó köpenyben és a D″ rétegben a kőtömbök közti repedések izzanak (külön csempe, 'lighter' keveréssel, lüktetve).
+   • HTEX.glow(x, li): az alsó köpenyben és a D″ rétegben a szabálytalan repedéshálózat egy része izzik (külön csempe, 'lighter' keveréssel, lüktetve).
    • HTEX.wall(x, A, B, lc): az akna / alagút 2,5D mélysége – hátsó fal a réteg színében, belső árnyék a falak mentén,
      világos perem és kiálló kőpárkányok a vágás szélén.
    A csempék egyszer készülnek (csak témaváltáskor újra); a képkockában nincs allokáció. Paraméterek: data/theme.js (THEMEDATA.HTEX). */
@@ -21,21 +21,24 @@ function rect(c,x,y,w,h){for(const ox of WR)for(const oy of WR){const a=x+ox,b=y
 function disc(c,cx,cy,rx,ry){for(let dy=-Math.ceil(ry);dy<=Math.ceil(ry);dy++){const q=1-(dy*dy)/(ry*ry);if(q<0)continue;const hw=Math.round(rx*Math.sqrt(q));rect(c,cx-hw,cy+dy,hw*2+1,1)}}
 function grain(c,n,s,a){for(let i=0;i<n;i++){const k=s+i*1.37;c.fillStyle=i%3?`rgba(0,0,0,${(a*(.6+fr(k)*.8)).toFixed(3)})`:`rgba(255,235,205,${(a*.7*(.6+fr(k)*.8)).toFixed(3)})`;rect(c,fr(k+.1)*TP,fr(k+.2)*TP,1,1)}}
 // kavics: sötét körvonal, tónus, bal felső fény, jobb alsó árnyék
-function pebble(c,x,y,rx,ry,col){c.fillStyle='rgba(28,18,12,.85)';disc(c,x,y+.5,rx+1,ry+1);c.fillStyle=col;disc(c,x,y,rx,ry);
+function pebble(c,x,y,rx,ry,col){/* v6.03: a kis kavicsnak nincs körvonala (keretes téglalapnak hatott), a nagynak halvány és szabálytalan */const big=rx>=2.4;if(big){c.fillStyle='rgba(28,18,12,.45)';disc(c,x+.5,y+.8,rx+.6,ry+.6)}c.fillStyle=col;disc(c,x,y,rx,ry);if(!big){c.fillStyle='rgba(0,0,0,.25)';rect(c,x+rx*.2,y+ry*.4,Math.max(1,rx),1);return}disc(c,x+(fr(x+y)-.5)*rx,y-(fr(x*2+y)*.5)*ry,rx*.6,ry*.7);
  c.fillStyle='rgba(0,0,0,.28)';disc(c,x+rx*.3,y+ry*.35,rx*.6,ry*.5);c.fillStyle='rgba(255,240,220,.38)';disc(c,x-rx*.35,y-ry*.4,Math.max(1,rx*.35),Math.max(.6,ry*.3))}
-// szabálytalan kőtömbök: elmozdított rács négyszögei (a sarkok a csempén átfordulva egyeznek)
-function corner(i,j,cw,rh,nx,ny,s){const a=((i%nx)+nx)%nx,b=((j%ny)+ny)%ny,k=s+a*31.7+b*17.3;return[i*cw+(fr(k)-.5)*cw*C.JIT,j*rh+(fr(k+.5)-.5)*rh*C.JIT]}
-function blocks(c,cw,rh,s,tint,glow){const nx=Math.round(TP/cw),ny=Math.round(TP/rh);
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const p=[corner(i,j,cw,rh,nx,ny,s),corner(i+1,j,cw,rh,nx,ny,s),corner(i+1,j+1,cw,rh,nx,ny,s),corner(i,j+1,cw,rh,nx,ny,s)],k=s+i*7.1+j*3.3;
-  for(const ox of WR)for(const oy of WR){const q=p.map(v=>[v[0]+ox,v[1]+oy]);if(q.every(v=>v[0]<-2)||q.every(v=>v[0]>TP+2)||q.every(v=>v[1]<-2)||q.every(v=>v[1]>TP+2))continue;
-   const path=()=>{c.beginPath();c.moveTo(q[0][0],q[0][1]);for(let n=1;n<4;n++)c.lineTo(q[n][0],q[n][1]);c.closePath()};
-   if(glow){// csak a repedések: néhány él izzik
-    for(let e=0;e<2;e++){if(fr(k+e*.7)>C.CRACK[glow-1])continue;const a=q[e?3:0],b=q[e?0:1],m=[(a[0]+b[0])/2+(fr(k+e)-.5)*4,(a[1]+b[1])/2+(fr(k+e+.3)-.5)*4];
-     for(const[lw,st]of C.GLOW_STROKE){c.strokeStyle=st;c.lineWidth=lw;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(m[0],m[1]);c.lineTo(b[0],b[1]);c.stroke()}}continue}
-   path();c.fillStyle=fr(k)>.5?`rgba(255,235,210,${(tint*fr(k+1)).toFixed(3)})`:`rgba(0,0,0,${(tint*1.4*fr(k+1)).toFixed(3)})`;c.fill();
-   c.strokeStyle='rgba(0,0,0,.62)';c.lineWidth=2;c.stroke();
-   c.strokeStyle='rgba(255,226,190,.2)';c.lineWidth=1;c.beginPath();c.moveTo(q[3][0]+1.5,q[3][1]-1.5);c.lineTo(q[0][0]+1.5,q[0][1]+1.5);c.lineTo(q[1][0]-1.5,q[1][1]+1.5);c.stroke();
-   c.strokeStyle='rgba(0,0,0,.32)';c.beginPath();c.moveTo(q[1][0]-1.5,q[1][1]+2);c.lineTo(q[2][0]-1.5,q[2][1]-1.5);c.lineTo(q[3][0]+2,q[3][1]-1.5);c.stroke()}}}
+// v6.03: szabálytalan repedéshálózat (a természetben nincs rács): bolyongó, elágazó töröttvonalak, a csempe szélén átfordulva.
+// A hálózat rétegenként egyszer készül; a kőzet-csempe sötét repedéseként és az izzó csempe fényes repedéseként ugyanaz rajzolódik.
+const NET=[];
+function crackNet(seed,n,steps,st,wob,br,ang){const out=[];
+ const walk=(x,y,a,k,depth)=>{const P=[[x,y]];for(let q=0;q<k;q++){a+=(fr(seed+q*1.31+x*.07)-.5)*wob;x+=Math.cos(a)*st*(.6+fr(seed+q*.7+y*.03)*.8);y+=Math.sin(a)*st*(.6+fr(seed+q*.9)*.8);P.push([x,y]);
+   if(depth<2&&fr(seed+q*2.17+depth)<br)walk(x,y,a+(fr(seed+q)>.5?1:-1)*(.6+fr(seed+q*3.1)*.7),Math.max(2,(k-q)>>1),depth+1)}out.push(P)};
+ for(let i=0;i<n;i++){const s0=seed+i*9.73;walk(fr(s0)*TP,fr(s0+.31)*TP,ang==null?fr(s0+.57)*6.2832:ang+(fr(s0+.57)-.5)*.9,steps,0)}return out}
+function strokeNet(c,net,lw,col,frac,s){c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';
+ for(let i=0;i<net.length;i++){if(frac<1&&fr(s+i*.37)>frac)continue;const P=net[i];for(const ox of WR)for(const oy of WR){c.beginPath();c.moveTo(P[0][0]+ox,P[0][1]+oy);for(let k=1;k<P.length;k++)c.lineTo(P[k][0]+ox,P[k][1]+oy);c.stroke()}}}
+function netOf(li){if(NET[li])return NET[li];const R=C.NET[li];NET[li]=R?crackNet(li*101+7,R[0],R[1],R[2],R[3],R[4],R[5]):[];return NET[li]}
+// repedés: sötét mélyedés, alatta világos perem (a fény felülről jön)
+function cracksDark(c,li){const n=netOf(li);strokeNet(c,n,2,'rgba(0,0,0,.5)',1,0);strokeNet(c,n,1,'rgba(0,0,0,.35)',1,0);c.save();c.translate(.8,1);strokeNet(c,n,1,'rgba(255,235,205,.12)',1,0);c.restore()}
+// szemcsék: n darab 1–sz képpontos folt a megadott színekkel
+function grains(c,n,s,cols,sz){for(let i=0;i<n;i++){const k=s+i*1.13;c.fillStyle=cols[i%cols.length];rect(c,fr(k)*TP,fr(k+.5)*TP,1+(fr(k+.7)*sz|0),1+(fr(k+.9)*sz*.8|0))}}
+// hullámos réteghatár (vízszintes padok helyett): y(x) két szinusz összege, a csempén átfordulva
+function bed(c,y0,amp,ph,col){c.fillStyle=col;for(let x=0;x<TP;x+=1){const y=y0+Math.sin(x/TP*6.2832+ph)*amp+Math.sin(x/TP*6.2832*3+ph*1.7)*amp*.35;rect(c,x,y,1,1)}}
 // rétegenkénti minták
 const GEN={
  0(c){grain(c,700,3,.2);c.strokeStyle='rgba(30,18,10,.55)';c.lineWidth=1;for(let r=0;r<7;r++){let x=fr(r+.1)*TP,y=fr(r+.2)*TP;c.beginPath();c.moveTo(x,y);for(let k=0;k<6;k++){x+=(fr(r*9+k)-.5)*12;y+=4+fr(r*7+k)*8;c.lineTo(x,y)}c.stroke()}
@@ -43,17 +46,27 @@ const GEN={
  1(c){// sávos üledék, kavicssorokkal (a felszíni látványterv rétegei)
   let y=0,b=0;while(y<TP){const h=10+Math.round(fr(b+.5)*16);c.fillStyle=b%2?'rgba(0,0,0,.16)':'rgba(255,220,170,.09)';for(let x=0;x<TP;x+=2){const o=Math.round(Math.sin((x/TP)*6.2832*2+b)*2);rect(c,x,y+o,2,h)}y+=h;b++}
   grain(c,600,7,.18);for(let r=0;r<6;r++){const yy=TP*(r+.3)/6;for(let i=0;i<22;i++){const k=r*50+i*1.9;if(fr(k+.9)<.3)continue;const big=fr(k+.5)>.82;pebble(c,(i+fr(k))*TP/22,yy+(fr(k+.3)-.5)*12,big?2.6+fr(k+.6)*1.6:1.2+fr(k+.6)*1.3,big?1.8+fr(k+.7):1+fr(k+.7)*.9,C.PEB[(i+r)%C.PEB.length])}}},
- 2(c){// réteges mészkőpadok: vízszintes padok, téglaszerű függőleges hasadékok, peremfény
-  let y=0,b=0;while(y<TP){const h=TP/8;c.fillStyle='rgba(0,0,0,.5)';rect(c,0,y,TP,1);c.fillStyle='rgba(255,240,215,.2)';rect(c,0,y+1,TP,1);
-   const n=4+(b%3);for(let i=0;i<n;i++){const xx=((i+(b%2)*.5)/n)*TP+(fr(b*5+i)-.5)*6;c.fillStyle='rgba(0,0,0,.45)';rect(c,xx,y+1,1,h-1);c.fillStyle='rgba(255,240,215,.14)';rect(c,xx+1,y+2,1,h-3)}y+=h;b++}grain(c,600,11,.16)},
- 3(c){// gránit: rózsaszín földpát, fehér kvarc, fekete csillám
-  grain(c,500,13,.14);for(let i=0;i<420;i++){const k=i*1.13+5,t=i%3;c.fillStyle=t===0?'rgba(226,156,146,.55)':t===1?'rgba(240,234,224,.5)':'rgba(18,14,14,.6)';rect(c,fr(k)*TP,fr(k+.5)*TP,1+(fr(k+.7)>.7?1:0),1+(fr(k+.9)>.8?1:0))}
-  blocks(c,54,54,3,.06,0)},
- 4(c){blocks(c,24,36,4,.09,0);grain(c,400,17,.15)},/* oszlopos bazalt */
- 5(c){blocks(c,36,27,5,.08,0);for(let i=0;i<160;i++){const k=i*2.1+9;c.fillStyle='rgba(168,196,96,.55)';rect(c,fr(k)*TP,fr(k+.5)*TP,1+(fr(k+.7)>.6?1:0),1)}},
- 6(c){blocks(c,36,36,6,.08,0);for(let i=0;i<90;i++){const k=i*2.9+3;c.fillStyle='rgba(110,200,190,.6)';rect(c,fr(k)*TP,fr(k+.5)*TP,1,1)}},
- 7(c){blocks(c,36,27,7,.1,0);grain(c,500,19,.14)},
- 8(c){blocks(c,27,24,8,.1,0);grain(c,500,23,.14)},
+ 2(c){// üledékes kőzet: hullámos, eltérő vastagságú rétegződés, sztilolit-varratok, rendszertelen (nem téglaszerű) hasadékok, héjtöredékek
+  let y=0,b=0;while(y<TP){const h=6+Math.round(fr(b*3.7+.5)*18);if(b%2){c.fillStyle='rgba(0,0,0,.07)';for(let x=0;x<TP;x+=3)rect(c,x,y+Math.sin(x/TP*6.2832+b)*2,3,h)}
+   bed(c,y,1.6+fr(b)*2.2,b*1.9,'rgba(0,0,0,.42)');bed(c,y+1,1.6+fr(b)*2.2,b*1.9,'rgba(255,240,215,.12)');y+=h;b++}
+  for(let i=0;i<3;i++){const y0=fr(i*5.1+2)*TP;c.fillStyle='rgba(0,0,0,.3)';for(let x=0;x<TP;x++)rect(c,x,y0+((x*7+i*13)%5<2?1:0)+Math.sin(x/TP*6.2832*2+i)*2,1,1)}
+  cracksDark(c,2);grain(c,650,11,.16);grains(c,40,61,['rgba(255,246,226,.35)','rgba(230,220,196,.3)'],2)},
+ 3(c){// gránit, gneisz: szemcsés kristályos szövet (rózsaszín földpát, fehér kvarc, fekete csillám), nagyobb földpát-kristályok, kvarcerek, néhány repedés
+  grain(c,500,13,.14);grains(c,460,5,['rgba(226,156,146,.55)','rgba(240,234,224,.5)','rgba(18,14,14,.6)'],2);
+  for(let i=0;i<34;i++){const k=i*3.3+17;c.fillStyle=i%2?'rgba(236,170,150,.42)':'rgba(250,244,236,.32)';disc(c,fr(k)*TP,fr(k+.4)*TP,1.5+fr(k+.6)*2,1+fr(k+.8)*1.5)}
+  const v=crackNet(37,2,40,5,.35,0,.4);strokeNet(c,v,2,'rgba(246,240,226,.28)',1,0);cracksDark(c,3)},
+ 4(c){// bazalt: finomszemcsés, sötét; gázhólyagok (sötét lyuk, alul világos perem), hűlési repedések (inkább függőlegesek)
+  grain(c,700,17,.15);grains(c,200,23,['rgba(0,0,0,.35)','rgba(200,210,220,.12)'],1);
+  for(let i=0;i<40;i++){const k=i*2.7+11,x=fr(k)*TP,y=fr(k+.5)*TP,r=1+fr(k+.3)*1.8;c.fillStyle='rgba(0,0,0,.55)';disc(c,x,y,r,r*.8);c.fillStyle='rgba(220,226,236,.16)';rect(c,x-r*.5,y+r*.6,Math.max(1,r),1)}
+  cracksDark(c,4)},
+ 5(c){// felső köpeny (peridotit): szemcsés olivin és piroxén, néhány repedés
+  grain(c,400,19,.12);grains(c,520,9,['rgba(168,196,96,.5)','rgba(120,150,70,.45)','rgba(30,26,20,.45)','rgba(210,220,150,.3)'],2);cracksDark(c,5)},
+ 6(c){// átmeneti zóna: sűrű, szemcsés; kékeszöld ásványszemcsék
+  grain(c,400,21,.12);grains(c,460,13,['rgba(110,200,190,.5)','rgba(60,140,140,.45)','rgba(20,24,28,.45)'],2);cracksDark(c,6)},
+ 7(c){// alsó köpeny: tömör, lassan áramló (palás) szövet és elágazó repedéshálózat – a repedések az izzó csempén világítanak
+  for(let r=0;r<10;r++)bed(c,fr(r*4.3)*TP,3+fr(r)*3,r*2.3,r%2?'rgba(255,200,150,.08)':'rgba(0,0,0,.18)');grain(c,500,19,.14);cracksDark(c,7)},
+ 8(c){// D″: sötét, izzó; sűrűbb repedéshálózat
+  for(let r=0;r<8;r++)bed(c,fr(r*6.1)*TP,4+fr(r)*3,r*1.7,r%2?'rgba(255,170,120,.08)':'rgba(0,0,0,.2)');grain(c,500,23,.14);cracksDark(c,8)},
  9(c){for(let r=0;r<14;r++){const y0=r*TP/14;c.fillStyle=r%2?'rgba(255,240,180,.22)':'rgba(70,20,0,.25)';for(let x=0;x<TP;x+=2)rect(c,x,y0+Math.round(Math.sin(x/TP*6.2832*(1+r%3)+r)*3),2,3)}},
  10(c){GEN[9](c);grain(c,500,29,.12)}
 };
@@ -62,7 +75,7 @@ const HTEX={
  flush(){HTEX.T.length=0;HTEX.G.length=0},
  mk(){const t=document.createElement('canvas');t.width=t.height=TP;return t},
  tile(x,li){let t=HTEX.T[li];if(t)return t;const f=GEN[li];if(!f||typeof document==='undefined')return null;try{const cv=HTEX.mk(),c=cv.getContext('2d');f(c);t=HTEX.T[li]={c:cv,dp:TP/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
- glow(x,li){const g=C.GLOW_LY.indexOf(li);if(g<0)return null;let t=HTEX.G[li];if(t)return t;try{const cv=HTEX.mk(),c=cv.getContext('2d');c.lineCap='round';const cw=li===7?36:27,rh=li===7?27:24;blocks(c,cw,rh,li,0,g+1);
+ glow(x,li){const g=C.GLOW_LY.indexOf(li);if(g<0)return null;let t=HTEX.G[li];if(t)return t;try{const cv=HTEX.mk(),c=cv.getContext('2d');const n=netOf(li);for(const[lw,st]of C.GLOW_STROKE)strokeNet(c,n,lw,st,C.CRACK[g],li*3.1);
   t=HTEX.G[li]={c:cv,dp:TP/TS,p:x.createPattern(cv,'repeat')};return t}catch(e){return null}},
  /* izzás a réteg csempéjével azonos igazítással: a rétegciklusban csak feljegyezzük (glowFill), és a sötétítés, a fények
     és a hő-tónus UTÁN rajzoljuk ki (glowFlush) – különben a rétegsávok és a sötétség elnyelnék. Előre lefoglalt helyek, nincs allokáció. */
