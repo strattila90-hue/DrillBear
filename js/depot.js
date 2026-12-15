@@ -139,6 +139,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
 
   let h=`<div class="dpW">${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<div class="dpSc"><canvas id="dpc" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas>`
    +`<button class="dpI" onclick="DEP.det(1)" aria-label="${L('Részletek','Details')}" title="${L('Részletek','Details')}">${ic('list')}<span>${L('Részletek','Details')}</span></button>`
+   +(W.HCAM?HCAM.btn():'')
    +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${DEP.bar()}</div>`;
   h+=`<div class="dpDet${DEP.detOpen?' on':''}" id="dpDet" onclick="if(event.target===this)DEP.det(0)"><div class="dpDb"><div class="dpDh"><b>${L('Depó – részletek','Depot – details')}</b><button class="upX" onclick="DEP.det(0)" aria-label="${L('Bezár','Close')}">✕</button></div>${c}</div></div>`;
   return h},

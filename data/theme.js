@@ -138,7 +138,7 @@ W.THEMEDATA=Object.freeze({
   MACH:Object.freeze([5,32,13,6]),// a fúrógép helye a betonplaccon: x, y, hossz (x), szélesség (y)
   PAD:Object.freeze([3,30,19,11]),
   TREES:Object.freeze([[1,44],[8,45],[24,44],[30,43],[54,40],[54,30],[53,6],[44,1],[30,1],[1,3],[1,9],[52,45]]),
-  LAMPS:Object.freeze([[20,29],[31,24],[45,26],[29,12],[18,9]]),
+  LAMPS:Object.freeze([[20,29],[31,24],[38,30],[29,12],[18,9]]),
   WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30]]),// munkások ingajárata: x0,y0 → x1,y1
   GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
   DIRT:'#8a7656',CONC:Object.freeze(['#8e8a80','#7e7a70','#a09a8e']),
@@ -160,7 +160,39 @@ W.THEMEDATA=Object.freeze({
   POOL_R:7,POOL_A:.3,           // a lámpák fényfoltja a földön: sugár (m), erősség
   WGLOW_R:1.6,WGLOW_A:.7,       // a világító ablakok fénye: sugár az ablakmérethez, erősség
   LAMP_R:5,STEAM:'rgba(236,232,224,1)',STEAM_A:.45,
-  OUT:'rgba(20,14,10,.85)'      // pixel-art körvonal az épületeken
+  OUT:'rgba(20,14,10,.85)',     // pixel-art körvonal az épületeken
+  // v6.04 D1: szórt anyag (js/hd2dbulk.js) – a szalagon, a halomban és a kocsikban a valódi rakomány színe látszik
+  MAT:Object.freeze({'Kavics':'#9a8f7e','Humusz':'#4a3424','Homok':'#d8b878','Agyag':'#a8643a','Kőszén':'#2a2622','Borostyán':'#e89a28',
+   'Mészkő':'#d6d0ba','Kősó':'#eeeae0','Vasérc':'#6a4438','Rézérc':'#3a9a7a','Gránitzúzalék':'#b89890','Ezüst':'#d8dce4','Arany':'#ffc832',
+   'Ón':'#a8aab0','Wolfram':'#5a5e66','Uránérc':'#7a9a3a','Titánérc':'#6a6a78','Nikkel':'#b0a888','Kobalt':'#3a5ac8','Platina':'#e0e2e8',
+   'Olivin (peridot)':'#8ab83a','Krómit':'#34302e','Gyémánt':'#e8f6ff','Platinacsoport-fémek':'#d0d4dc','Ringwoodit':'#3a6ad8','Wadsleyit':'#5a9a6a',
+   'Gránát':'#a8243a','Bridgmanit':'#c8a070','Ferroperiklász':'#6a5a4a','Davemaoit':'#d8d0c0','Poszt-perovszkit':'#8a5a3a','Ősi bazaltmaradék':'#3a3a44',
+   'Vas–nikkel ötvözet':'#9a9aa2','Kén':'#e8d830','Ozmium':'#7a8aa8','Szilárd vas–nikkel':'#a0a0a8','Irídium':'#d0d0d8'}),
+  MAT_DEF:'#8a7a66',            // ismeretlen anyag (a lelőréteg színe sem található)
+  SPARK_FT:1e5,                 // ennyi Ft/kg felett az anyag csillog (nemesfém, drágakő)
+  MAT_DT:.5,                    // a színek frissítése (s) – nem képkockánként
+  GRAIN_N:64,                   // a szalag rögmintája (ismétlődő, determinisztikus)
+  GRAIN_SP:.32,                 // két rög távolsága (m) teljes terhelésnél; ritkább szalagon nagyobb
+  GRAIN_SZ:Object.freeze([.3,.62]),// rögméret (m): legkisebb, legnagyobb (a törő után a fele)
+  CRUSH_K:.5,
+  PILE:Object.freeze([42.4,25.4]),// a halom közepe a szalag feje előtt (x, y)
+  PILE_R:3.1,                   // a halom legnagyobb sugara (m), tele raktártelepnél
+  REPOSE:.61,                   // természetes rézsűszög (rad, ~35°): a halom magassága = sugár · tg(φ)
+  PILE_DOTS:70,                 // szemcsék a halom felszínén (legfeljebb)
+  // v6.04 D1: forgó toronydaru markolóval – a halomból tölti a kocsikat (csak látvány; az eladás továbbra is a vonat indulásakor történik)
+  TCR:Object.freeze([44.5,31,12]),// torony: x, y, magasság
+  JIB:17,CJIB:5,                // gém és ellengém hossza (m)
+  CYC:3.4,                      // egy markolás ideje (s)
+  GRABS:4,                      // ennyi markolás tölt meg egy kocsit
+  LOAD_H:.9,                    // a kocsi rakományának púpja (m) teli kocsinál
+  DUST:'rgba(190,170,140,1)',DUST_A:.35,
+  // v6.04 D1: depókamera (js/hd2dcam.js) – gomb, csippentés, húzás, görgő; kirakodáskor és rakodáskor magától követ
+  ZMIN:1,ZMAX:3.2,ZNEAR:2,ZFOLLOW:1.7,// nagyítás: áttekintés, legnagyobb, „Közeli” gomb, követés
+  CAM_EASE:6,                   // a kamera simítása (1/s)
+  IDLE_S:6,                     // ennyi mp-ig nem követ a kamera, miután a játékos mozgatta
+  DRAG_PX:6,                    // ennyi CSS-képpont után húzás (nem koppintás)
+  TAP_MS:320,                   // dupla koppintás ideje (ms)
+  WHEEL_K:.0015                 // görgő-érzékenység
  }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja
  LY:Object.freeze([
