@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.05 – Diorama menus
+- **Pixel icons from the diorama**: with Diorama graphics on, the depot's summary and upgrade cards show small pixel-art models taken from the diorama itself (the drilling machine, the workshop, the locomotive of your level, a loaded wagon, containers, the crusher on the belt) instead of emoji.
+- **Depot summary**: machine, depot and train sit in riveted brass cards with a horizontal fill bar, as in the visual design; the train shows a green dot when it is home.
+- **Panels and headings**: section headings get a brass ornament line; secondary buttons, the upgrade window and drop-down menus get riveted brass frames, and sliders and checkboxes are amber. The classic theme is unchanged.
+
 ## v6.04 – Diorama depot: loose material and camera
 - **Loose material you can see**: with Diorama graphics on, irregular lumps run on the belt in the colour of the real cargo (copper ore green, iron ore dark red-brown, coal black, sand yellow, gold and gems glitter). They are big before the crusher and small after it, and fall from the belt head onto a cone-shaped pile, with a little dust.
 - **Pile and wagons**: the pile grows with the depot stock (its height follows the natural angle of repose). A slewing tower crane with a grab bucket loads it into the wagons one by one; each wagon shows the material it will actually carry, since the train takes the most valuable first. The train leaves with the real amount sold and comes back empty. Selling still works with one tap; this is only the picture.

@@ -192,7 +192,8 @@ W.THEMEDATA=Object.freeze({
   IDLE_S:6,                     // ennyi mp-ig nem követ a kamera, miután a játékos mozgatta
   DRAG_PX:6,                    // ennyi CSS-képpont után húzás (nem koppintás)
   TAP_MS:320,                   // dupla koppintás ideje (ms)
-  WHEEL_K:.0015                 // görgő-érzékenység
+  WHEEL_K:.0015,                // görgő-érzékenység
+  ICO_W:60,ICO_H:44             // v6.05 D2: a felület pixel-ikonjai (a dioráma mini-modelljei), képpontban
  }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja
  LY:Object.freeze([

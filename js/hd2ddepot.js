@@ -135,7 +135,7 @@ function ore(c,t,T,lb,sp){if(sp<.03)return;const b=t.BELT,n=lb>=3?2:1,len=b[2]-b
  for(let k=0;k<n;k++)for(let q=(ph%2.2);q<len;q+=2.2){if(b[0]+q>t.PROC[0]-.3&&b[0]+q<t.PROC[0]+t.PROC[1]+.3)continue;P(b[0]+q,b[1]+k*2.4+b[4]*.5,b[5]+.5);c.fillStyle=t.ORE[((q*3)|0)%3];c.fillRect(PX-s*.4,PY-s*.35,s*.8,s*.55);c.fillStyle=t.ORE[2];c.fillRect(PX-s*.25,PY-s*.35,s*.3,s*.18)}c.globalAlpha=1}
 function wagon(c,t,y,type,loaded,WL,i){const x=t.RAIL_X-1.3,l=(WL||t.WAG_L)-.6,C=type===0?t.WOOD:type===1?t.CC[0]:t.CC[1];
  box(c,x+.2,y,.3,2.2,l,.5,t.IRON);box(c,x,y,.8,2.6,l,1.6,C);vlinesL(c,x,y,.8,2.6,l,1.6,.7,'rgba(0,0,0,.25)');for(let i=0;i<4;i++){const wy=y+.8+(i%2)*1+(i<2?0:l-2.6);discX(c,x+2.61,wy,.45,.4,10,0,0,t.IRON[0]);discX(c,x+2.62,wy,.45,.15,6,0,0,t.IRON[2])}
-if(W.HBULK){HBULK.load(c,PJ,t,x,y,l,+loaded||0,i|0);return}
+if(W.HBULK&&!ICO){HBULK.load(c,PJ,t,x,y,l,+loaded||0,i|0);return}
  if(loaded){c.fillStyle=t.ORE[1];c.beginPath();mv(c,x+.2,y+.3,2.4);ln(c,x+2.4,y+.3,2.4);ln(c,x+2.4,y+l-.3,2.4);ln(c,x+.2,y+l-.3,2.4);c.closePath();c.fill();
   for(let k=0;k<8;k++){P(x+.5+hs(k)*1.6,y+.6+hs(k+9)*(l-1.2),2.6);c.fillStyle=t.ORE[k%3];c.fillRect(PX,PY,s*.5,s*.35)}}}
 const LBODY=[null,null,null,null];// a mozdony testszínei típusonként (egyszer készülnek)
@@ -277,6 +277,19 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   {css(rx+1.5,yN+t.LOCO_L,0,kk);const vx0=PX,vy0=PY;css(rx-1.5,yN+t.LOCO_L+N*WL,3,kk);hit('v',Math.min(vx0,PX),Math.min(vy0,PY),Math.abs(PX-vx0),Math.abs(PY-vy0),0);
    css(rx,Math.min(t.PH-2,yN+t.LOCO_L+N*WL*.5),3.6,kk);badge(x,'v',PX,Math.max(12,Math.min(h-12,PY)),tt)}
  }};
+// ---- v6.05 D2: pixel-art ikonok a felülethez – a dioráma saját mini-modelljei (gép, műhely, mozdony, kocsi, konténerek, törő) ----
+// egyszer készülnek (típusonként, a mozdony szintcsoportja szerint), adat-URL-ként; ha nincs vászon, üres szöveg (a hívó az emojit hagyja)
+let ICO=false;const ICN={};
+const ICB={m:[11.5,35,3,13,6,7],d:[10.5,19.5,4.5,17.5,19,11],l:[48,4.2,2.2,3,10,5.6],v:[48,3.2,1.4,2.6,6.6,3],s:[3,2.6,2.4,6,5.4,5.2],b:[5,1.3,1.8,10,3.2,4.4]};
+function icoDraw(c,t,k,lm){const I=t.IRON;
+ if(k==='m')machine(c,t);else if(k==='d')workshop(c,t,false);else if(k==='l')loco(c,t,0,lm,0,false);else if(k==='v'){ICO=true;try{wagon(c,t,0,1,1,6.6,0)}finally{ICO=false}}
+ else if(k==='s'){box(c,0,2.8,0,6,2.4,2.6,t.CC[1]);vlinesL(c,0,2.8,0,6,2.4,2.6,.5,'rgba(0,0,0,.25)');box(c,0,0,0,6,2.4,2.6,t.CC[0]);vlinesL(c,0,0,0,6,2.4,2.6,.5,'rgba(0,0,0,.25)');box(c,0,1.4,2.6,6,2.4,2.6,t.CC[2]);vlinesL(c,0,1.4,2.6,6,2.4,2.6,.5,'rgba(0,0,0,.25)')}
+ else if(k==='b'){for(let q=.5;q<10;q+=3)box(c,q,.9,0,.3,.3,1.2,I);box(c,0,.6,1.2,10,1.6,.35,I);for(let q=.6;q<9.6;q+=.9){P(q,1.4,1.6);c.fillStyle=t.ORE[(q*3|0)%3];c.fillRect(PX-s*.35,PY-s*.3,s*.7,s*.5)}
+  box(c,3,0,0,4,2.8,2.8,I);box(c,2.9,-.1,2.8,4.2,3,.25,t.BRS);discY(c,5,2.82,1.5,.9,16,.18,0,t.BRS[1]);discY(c,5,2.83,1.5,.5,12,0,0,t.BRS[0]);discY(c,5,2.84,1.5,.18,8,0,0,I[1])}}
+HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)return'';const t=D();if(k==='t')k='l';const B=ICB[k];if(!B)return'';lm=lm|0;const li=k==='l'?(lm<1?0:lm<3?1:lm<5?2:3):0,key=k+li;
+ if(ICN[key]===undefined){ICN[key]='';const W0=t.ICO_W,H0=t.ICO_H,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const c=cv.getContext&&cv.getContext('2d');if(!c||!cv.toDataURL)return'';
+  const s0=s,o0=ox,p0=oy;try{const e=B[3]+B[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+B[5]));ox=W0/2-(B[0]-B[1])*s;oy=H0/2-(B[0]+B[1])*s*.5+B[2]*s;icoDraw(c,t,k,li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0}}
+ return ICN[key]?'<img class="pxi" src="'+ICN[key]+'" width="'+t.ICO_W+'" height="'+t.ICO_H+'" alt="" aria-hidden="true">':''}catch(e){HD.err='ico: '+e.message;return''}};
 W.HDEP=HD;
 // a depó rajza: Dioráma módban az izometrikus dioráma, egyébként a meglévő (felülnézeti) rajz
 const prev=DG.paint;DG.paint=function(dt){if(HD.on()){try{HD.paint(dt);return}catch(e){HD.err=DG.err=e.message}}if(W.DT){try{DT.paint(dt)}catch(e){DT.err=DG.err=e.message}}else prev.call(DG,dt)};

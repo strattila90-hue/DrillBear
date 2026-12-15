@@ -995,3 +995,26 @@ html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!impor
 :root[data-theme="hd2d"] .dpZ svg{width:17px;height:17px}:root[data-theme="hd2d"] .dpZ:active{transform:scale(.95)}
 :root[data-theme="hd2d"] #dpc{touch-action:none!important;cursor:grab}
 :root[data-theme="hd2d"] #dpc:active{cursor:grabbing}
+/* v6.05 D2: Dioráma menük – a depó összesítője szegecselt kártyákban, a dioráma mini-modelljeivel (pixel-ikonok) és vízszintes sávval; díszített fejlécek */
+:root[data-theme="hd2d"] .pxi{image-rendering:crisp-edges;image-rendering:pixelated;display:block}
+:root[data-theme="hd2d"] .dtx{background:none;border:0;box-shadow:none;padding:2px 0 4px;align-items:stretch;gap:5px}
+:root[data-theme="hd2d"] .dtk.px{flex:1;width:auto;justify-content:flex-start;gap:1px;padding:7px 8px 9px;border-radius:9px;border:1px solid var(--hd-brass-d);background:var(--hd-rivet),linear-gradient(#2c2115,#1a130b);box-shadow:inset 0 1px 0 rgba(244,217,146,.18),inset 0 0 0 1px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.5)}
+:root[data-theme="hd2d"] .dtk.px .dtv{display:none}
+:root[data-theme="hd2d"] .dtk.px .dti{height:44px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+:root[data-theme="hd2d"] .dtk.px b{font:700 13px var(--hd-font);color:var(--hd-brass-l);text-shadow:0 1px 0 #000}
+:root[data-theme="hd2d"] .dtk.px span{font-size:11px;color:#d8c49a}
+:root[data-theme="hd2d"] .dtk.t.px #dtTt::before{content:"";display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#4cd964;box-shadow:0 0 5px #4cd964;vertical-align:1px}
+:root[data-theme="hd2d"] .dtb{width:100%;height:7px;margin-top:5px;border-radius:4px;background:#0b0805;border:1px solid #5a4a30;overflow:hidden;box-shadow:inset 0 1px 2px #000}
+:root[data-theme="hd2d"] .dtb i{display:block;height:100%;width:0;background:linear-gradient(#ffd479,#e8960f);box-shadow:0 0 6px rgba(255,180,60,.6);transition:width .35s linear}
+:root[data-theme="hd2d"] .dtx .dpipe{flex:0 0 12px;align-self:center;margin:0;height:10px}
+:root[data-theme="hd2d"] .dtx .dpipe small{display:none}
+:root[data-theme="hd2d"] .upT .ic .pxi{margin:0 auto}
+:root[data-theme="hd2d"] .upH .pxi{display:inline-block;height:34px;width:auto;vertical-align:middle}
+:root[data-theme="hd2d"] #v h3{display:flex;align-items:center;gap:8px;color:var(--hd-brass-l);text-shadow:0 1px 0 #000,0 0 10px rgba(255,176,64,.2)}
+:root[data-theme="hd2d"] #v h3::after{content:"";flex:1;height:2px;min-width:20px;background:linear-gradient(90deg,var(--hd-brass),rgba(201,163,92,0));box-shadow:0 1px 0 rgba(0,0,0,.6)}
+:root[data-theme="hd2d"] #v h3::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,var(--hd-brass-l),var(--hd-brass-d));box-shadow:0 0 0 1px #2a1d0c}
+:root[data-theme="hd2d"] .b.g,:root[data-theme="hd2d"] .mb:not(.pri){background:var(--hd-rivet),linear-gradient(#3a2e20,#1d160e)}
+:root[data-theme="hd2d"] #v select,:root[data-theme="hd2d"] .mm select{background:linear-gradient(#2a2016,#17110a);color:var(--tx);border:1px solid var(--hd-brass-d);border-radius:8px;box-shadow:inset 0 1px 0 rgba(244,217,146,.15)}
+:root[data-theme="hd2d"] input[type=range],:root[data-theme="hd2d"] input[type=checkbox]{accent-color:#f0a030}
+:root[data-theme="hd2d"] .upBox{background:var(--hd-rivet),linear-gradient(#2a1f13,#150f08);border:1px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.2),0 10px 30px rgba(0,0,0,.7)}
+:root[data-theme="hd2d"] .upH{color:var(--hd-brass-l);font-family:var(--hd-font)}
