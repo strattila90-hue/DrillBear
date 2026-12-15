@@ -17,6 +17,8 @@ const fr=s=>{const v=Math.sin(s*12.9898+78.233)*43758.5453;return v-Math.floor(v
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const HSKY={
  tiles:{},spr:{},bp:null,bpx:null,bm:null,
+ // két 'rgb(r,g,b)' szín keverése (csak csempe-készítéskor)
+ mixC(a,b,t){const A=a.match(/\d+/g),B=b.match(/\d+/g);return'rgb('+Math.round(+A[0]+(B[0]-A[0])*t)+','+Math.round(+A[1]+(B[1]-A[1])*t)+','+Math.round(+A[2]+(B[2]-A[2])*t)+')'},
  flush(){HSKY.tiles={};HSKY.bp=null;HSKY.bpx=null},
  mk(w,h){const t=document.createElement('canvas');t.width=Math.max(1,Math.round(w*C.DP));t.height=Math.max(1,Math.round(h*C.DP));const c=t.getContext('2d');c.scale(C.DP,C.DP);t.tw=w;t.th=h;return[t,c]},
  /* hegylánc: csúcsok fényes (bal) és árnyékos (jobb) oldallal, hósapkával */
@@ -27,11 +29,21 @@ const HSKY={
    c.fillStyle=shd;c.beginPath();c.moveTo(L,h);for(let q=1;q<6;q++)c.lineTo(L+(px-L)*q/6,h-(ph*q/6)+j(q,4));c.lineTo(px,py);for(let q=5;q>0;q--)c.lineTo(R-(R-px)*q/6,h-(ph*q/6)+j(q,5));c.lineTo(R,h);c.closePath();c.fill();
    // fényes bal oldal a gerincig
    c.fillStyle=lit;c.beginPath();c.moveTo(L,h);for(let q=1;q<6;q++)c.lineTo(L+(px-L)*q/6,h-(ph*q/6)+j(q,4));c.lineTo(px,py);c.lineTo(rx,py+ph*.35);c.lineTo(rx-bw*.08,py+ph*.7);c.lineTo(px-bw*.05,h);c.closePath();c.fill();
+   /* v6.13: sziklapárkányok – rövid, a lejtővel párhuzamos sötét sávok világos éllel (csak a csempe készítésekor) */
+   for(let q=0;q<C.STRATA;q++){const u=.3+.55*(q+fr(s+q*.7))/C.STRATA,yy=py+ph*u,hl=(px-L)*u,hr=(R-px)*u,a0=fr(s+q+4.1);
+    for(let sd=-1;sd<=1;sd+=2){const x1=px+sd*(sd<0?hl:hr)*(.25+.3*a0),x2=px+sd*(sd<0?hl:hr)*(.7+.25*a0),dy=ph*.05*(sd<0?1:.8);
+     c.fillStyle='rgba(0,0,0,'+C.STRATA_A+')';c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy+dy);c.lineTo(x2,yy+dy+ph*.018);c.lineTo(x1,yy+ph*.012);c.closePath();c.fill();
+     if(sd<0){c.fillStyle=C.STRATA_L;c.fillRect(Math.min(x1,x2),yy-ph*.006,Math.abs(x2-x1)*.8,ph*.006)}}}
    if(snowK<=0)continue;
    // hósapka: a csúcs alatti rész, cakkos alsó éllel
    const sy=py+ph*snowK,sl=px-(px-L)*snowK,sr=px+(R-px)*snowK;
    c.fillStyle=snowS;c.beginPath();c.moveTo(px,py);c.lineTo(sr,sy);for(let q=1;q<7;q++){const xx=sr-(sr-sl)*q/7;c.lineTo(xx,sy+(q%2?ph*.07:-ph*.02)*(.6+fr(s+q)))}c.lineTo(sl,sy);c.closePath();c.fill();
    c.fillStyle=snowL;c.beginPath();c.moveTo(px,py);c.lineTo(rx,py+ph*snowK*.9);for(let q=1;q<5;q++){const xx=rx-(rx-sl)*q/5;c.lineTo(xx,sy+(q%2?ph*.06:-ph*.015)*(.6+fr(s+q+9)))}c.lineTo(sl,sy);c.closePath();c.fill()}},
+ /* v6.13 légperspektíva: a réteg alja a párába vész (source-atop: csak a már megrajzolt képpontokon) – a csempébe sütve */
+ haze(c,l,hh,db){const A=C.HAZE_A[l];if(!(A>0))return;const q=col('HAZE',db).match(/\d+/g),  g=c.createLinearGradient(0,hh*C.HAZE_TOP,0,hh),rgb=q[0]+','+q[1]+','+q[2];g.addColorStop(0,'rgba('+rgb+',0)');g.addColorStop(1,'rgba('+rgb+','+A+')');
+  c.save();c.globalCompositeOperation='source-atop';c.fillStyle=g;c.fillRect(0,0,TW,hh);c.restore()},
+ /* v6.13 előhegyi fasor: apró fenyő-sziluettek a hegyek lábánál */
+ foot(c,hh,dk){c.fillStyle=dk;const fh=hh*C.FOOT_H;c.beginPath();c.moveTo(0,hh);for(let i=0;i<=C.FOOT;i++){const x0=i*TW/C.FOOT,t=fh*(.55+.45*fr(i*2.3+.4)),yb=hh-fh*.35*(1+Math.sin(x0*.009));c.lineTo(x0-TW/C.FOOT*.5,yb);c.lineTo(x0,yb-t)}c.lineTo(TW,hh);c.closePath();c.fill()},
  /* fenyő lépcsőzetes ágszintekkel; a fényes oldal balra */
  pineAt(c,x0,yb,th,dk,lt,tr){const tw=Math.max(1,th*.07);c.fillStyle=tr;c.fillRect(x0-tw/2,yb-th*.18,tw,th*.18);const n=4;
   /* v6.11: fogazott (tűleveles) ágszél, árnyékos alsó sáv és néhány fényes ágvég – a képkockában is allokáció nélkül */
@@ -45,13 +57,20 @@ const HSKY={
  tile(l,day){const bi=Math.round(cl(+day||0,0,1)*8),db=bi/8;let r=HSKY.tiles[l];if(!r)r=HSKY.tiles[l]={b:-1,t:null};if(r.b===bi&&r.t)return r.t;let t;
   const hh=C.H[l];let c;[t,c]=HSKY.mk(TW,hh);
   if(l==='far')HSKY.range(c,hh,11,7,.45,.9,col('farL',db),col('far',db),col('farSnow',db),col('far',db),.22);
-  else if(l==='mt')HSKY.range(c,hh,37,5,.5,.98,col('mtL',db),col('mt',db),col('snowL',db),col('snowS',db),.3);
+  else if(l==='mt'){HSKY.range(c,hh,37,5,.5,.98,col('mtL',db),col('mt',db),col('snowL',db),col('snowS',db),.3);HSKY.foot(c,hh,col('hill',db))}
+  else if(l==='wood'){ // v6.13: távoli, párás erdősáv a hegyek és a közeli fenyves között (finom parallaxis-mélység)
+   const hz=col('HAZE',db),mk=HSKY.mixC,g=mk(col('hill',db),hz,C.WOOD_MIX);c.fillStyle=g;c.beginPath();c.moveTo(0,hh);for(let x=0;x<=TW;x+=30)c.lineTo(x,hh*.7+Math.sin(x*.007+1.3)*hh*.07+Math.sin(x*.029)*hh*.03);c.lineTo(TW,hh);c.closePath();c.fill();
+   const dk=mk(col('pine',db),hz,C.WOOD_MIX),lt=mk(col('pineL',db),hz,C.WOOD_MIX),tr=mk(col('trunk',db),hz,C.WOOD_MIX);
+   for(let i=0;i<C.WOODS;i++){const s=i*5.13+.9,x0=fr(s)*TW,th=hh*(.3+fr(s+1)*.42);for(let o=-1;o<=1;o++){const xx=x0+o*TW;if(xx<-th||xx>TW+th)continue;HSKY.pineAt(c,xx,hh*.74+Math.sin(xx*.007+1.3)*hh*.07+3,th,dk,lt,tr)}}}
   else{ // fenyves domb: sötét talajsáv, előtte-mögötte fenyők
    const g=col('hill',db);c.fillStyle=g;c.beginPath();c.moveTo(0,hh);for(let x=0;x<=TW;x+=24)c.lineTo(x,hh*.62+Math.sin(x*.011)*hh*.06+Math.sin(x*.037)*hh*.03);c.lineTo(TW,hh);c.closePath();c.fill();
-   const dk=col('pine',db),lt=col('pineL',db),tr=col('trunk',db);for(let i=0;i<C.PINES;i++){const s=i*3.7+.5,x0=fr(s)*TW,th=hh*(.42+fr(s+1)*.5);for(const o of[-TW,0,TW]){const xx=x0+o;if(xx<-th||xx>TW+th)continue;HSKY.pineAt(c,xx,hh*.66+Math.sin(xx*.011)*hh*.06+4,th,dk,lt,tr)}}}
+   const dk=col('pine',db),dk2=col('pine2',db),lt=col('pineL',db),tr=col('trunk',db);for(let i=0;i<C.PINES;i++){const s=i*3.7+.5,x0=fr(s)*TW,th=hh*(.42+fr(s+1)*.5),d=fr(s+2.2)<C.PINE_VAR?dk2:dk;/* v6.13: kétféle zöld árnyalat – élőbb erdő */for(let o=-1;o<=1;o++){const xx=x0+o*TW;if(xx<-th||xx>TW+th)continue;HSKY.pineAt(c,xx,hh*.66+Math.sin(xx*.011)*hh*.06+4,th,d,lt,tr)}}}
+  HSKY.haze(c,l,hh,db);
   r.b=bi;r.t=t;return t},
  para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day==null?1:V.day;if(Ys<40)return;
-  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i];let off=-((V.rx*K*f)%t.tw);if(off>0)off-=t.tw;const y=Ys-t.th+C.DY[i];for(let ox=off;ox<w;ox+=t.tw)x.drawImage(t,ox,y,t.tw,t.th)}},
+  const zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1;
+  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i],sc=zo>=1?Math.pow(zo,C.LZ[i]-1):1,tw=t.tw*sc,th=t.th*sc;let off=-((V.rx*K*f)%tw);if(off>0)off-=tw;const y=Ys-th+C.DY[i]*sc;for(let ox=off;ox<w;ox+=tw)x.drawImage(t,ox,y,tw,th);
+   /* v6.13: a napsugár-nyalábok a távoli erdő és a közeli fenyves közé kerülnek (eddig a gép elé, ami kifakította a képet) */if(l==='wood'&&W.HWX&&HWX.rays)HWX.rays(x,w,Ys,day,V.ts)}},
  // derengés-folt (egyszer készül színenként)
  glow(rgb){let s=HSKY.spr[rgb];if(s)return s;s=document.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,'rgba('+rgb+',.55)');g.addColorStop(.4,'rgba('+rgb+',.18)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(0,0,64,64);HSKY.spr[rgb]=s;return s},

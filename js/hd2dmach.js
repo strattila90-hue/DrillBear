@@ -33,17 +33,18 @@ const HMACH={
   const r=d.RIVET;c.fillStyle=B[2];for(let rx=r[0];rx<=r[1];rx+=r[2]){c.fillRect(rx-r[5],r[3]-r[5],2*r[5],2*r[5]);c.fillRect(rx-r[5],r[4]-r[5],2*r[5],2*r[5])}
   c.restore()},
  // a kész gépréteg (képpontokban, 0..bw × 0..bh) színezése; m = a gép transzformációja (méret a peremfényhez)
- grade(c,bw,bh,m){const d=D();if(!d||!(bw>0&&bh>0))return;mk=cv(mk,bw,bh);rm=cv(rm,bw,bh);if(!mk||!rm)return;const g=mk.getContext('2d'),q=rm.getContext('2d');if(!g||!q)return;
+ /* v6.13: mask = kész sziluett-vászon (csak az alfája számít) – ekkor nincs külön maszkmásolat */
+ grade(c,bw,bh,m,mask){const d=D();if(!d||!(bw>0&&bh>0))return;if(!mask){mk=cv(mk,bw,bh);if(!mk)return}rm=cv(rm,bw,bh);if(!rm)return;const q=rm.getContext('2d');if(!q)return;
   c.save();c.setTransform(1,0,0,1,0,0);
-  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,bw,bh);g.drawImage(c.canvas,0,0,bw,bh,0,0,bw,bh);
+  if(!mask){const g=mk.getContext('2d');if(!g){c.restore();return}g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,bw,bh);g.drawImage(c.canvas,0,0,bw,bh,0,0,bw,bh)}const MK=mask||mk;
   c.globalCompositeOperation='color';c.globalAlpha=d.COL_A;c.fillStyle=d.COPPER;c.fillRect(0,0,bw,bh);
   c.globalCompositeOperation='multiply';c.globalAlpha=d.OV_A;c.fillStyle=d.WARM;c.fillRect(0,0,bw,bh);
-  c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(mk,0,0,bw,bh,0,0,bw,bh);
+  c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(MK,0,0,bw,bh,0,0,bw,bh);
   // peremfény: a maszk mínusz a lefelé tolt maszk = a felső él sávja
   const sc=Math.hypot(m.a,m.b),o=Math.max(1,Math.round(sc*d.RIM_M)),ux=m.c/(Math.hypot(m.c,m.d)||1),uy=m.d/(Math.hypot(m.c,m.d)||1);
-  q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,bw,bh);q.drawImage(mk,0,0,bw,bh,0,0,bw,bh);
+  q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,bw,bh);q.drawImage(MK,0,0,bw,bh,0,0,bw,bh);
   q.globalCompositeOperation='source-in';q.fillStyle=d.RIM;q.fillRect(0,0,bw,bh);
-  q.globalCompositeOperation='destination-out';q.drawImage(mk,0,0,bw,bh,Math.round(ux*o),Math.round(uy*o),bw,bh);
+  q.globalCompositeOperation='destination-out';q.drawImage(MK,0,0,bw,bh,Math.round(ux*o),Math.round(uy*o),bw,bh);
   c.globalCompositeOperation='lighter';c.globalAlpha=d.RIM_A;c.drawImage(rm,0,0,bw,bh,0,0,bw,bh);
   c.restore()},
  // a körvonal után, a fő vásznon (x transzformációja = m): ablakfény és gőz

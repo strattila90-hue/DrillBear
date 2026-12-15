@@ -18,7 +18,7 @@ const SH={sw:0,sv:0,t:0,cl:0,
   if(!f&&Math.abs(SH.sw)<.001&&Math.abs(SH.sv)<.01){SH.sw=0;SH.sv=0}
   NET.sw=SH.sw;NET.sv=SH.sv},
  // egy falérintés: szikra az érintett oldalon, csikorgás
- hit(sp){try{if(typeof pr!=='undefined'&&Array.isArray(pr)&&sp>.15){const side=SH.sv>0?1:-1;for(let i=0;i<3+(sp*5|0);i++)pr.push({x:S.x+side*1.7,y:S.depth-1+Math.random()*3,vx:-side*(1+Math.random()*3),vy:(Math.random()-.5)*4,l:.3+Math.random()*.4,t:'sp'})}
+ hit(sp){try{if(typeof pr!=='undefined'&&Array.isArray(pr)&&sp>.15){const side=SH.sv>0?1:-1;for(let i=0;i<3+(sp*5|0);i++)PP.s(pr,'sp',S.x+side*1.7,S.depth-1+Math.random()*3,-side*(1+Math.random()*3),(Math.random()-.5)*4,.3+Math.random()*.4)}
    if(W.clank&&Date.now()-SH.cl>350&&sp>.3){SH.cl=Date.now();clank(.15+.25*sp)}}catch(e){}}};
 W.SH=SH;
 if(W.on)on('frame',dt=>{try{SH.step(Math.min(dt,.1))}catch(e){DBG.err='shaft: '+(e.message||e)}});

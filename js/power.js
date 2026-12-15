@@ -102,7 +102,7 @@ function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S
  x.fillStyle='#8c9aa5';rr(x,x0+4,Y0-13,W2*.24,10,3);x.fill();
  const led=!S.gon?'#777':S.gf<=1e-6?'#ff3b2f':GEN.sat()<.7?'#ffb020':'#35d06a';x.fillStyle=led;x.beginPath();x.arc(x0+8,Y0-22+sh,2.5,0,7);x.fill();
  x.strokeStyle='#1b1b1d';x.lineWidth=2;x.beginPath();x.moveTo(x0+W2,Y0-20);x.quadraticCurveTo((x0+W2+V.SX(-46))/2,Y0+6,V.SX(-46),Y0-10);x.stroke();
- if(run&&V.dt>0&&g[3]!=='uran'&&Math.random()<V.dt*7*GEN.lf)pr.push({x:-64+Wm*.3+.3,y:-5.2,vx:.5,vy:-1.6,l:2.4,t:g[3]==='coal'?'s':'k'});
+ if(run&&V.dt>0&&g[3]!=='uran'&&Math.random()<V.dt*7*GEN.lf)PP.s(pr,g[3]==='coal'?'s':'k',-64+Wm*.3+.3,-5.2,.5,-1.6,2.4);
  if(run&&V.day<.6)V.lamp(x0+8,Y0-22,50,.6)}
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);
@@ -115,7 +115,7 @@ function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!s
 if(W.on){
  on('world.back',V=>{try{drawGen(V)}catch(e){}});
  // indítási ellenőrző sáv eltávolítva (felesleges animáció)
- on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)pr.push({x:V.rx+(a-V.cx)/V.K,y:V.ry+(b-V.cy)/V.K,vx:(Math.random()-.5)*1.6,vy:-1.2-Math.random()*2.2,l:1.6+Math.random()*1.4,t:ERA('d')<2?'s':'k'})}}});
+ on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)PP.s(pr,ERA('d')<2?'s':'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,(Math.random()-.5)*1.6,-1.2-Math.random()*2.2,1.6+Math.random()*1.4)}}});
  on('step',dg=>{GEN.stepped=true;GEN.step(dg)});
  on('sim',real=>{if(S.st==='idle'&&!GEN.stepped)GEN.step(Math.min(real,900));GEN.stepped=false;
   if(S.st==='idle'&&S.depth<2&&S.gon){GEN.idleT+=real;if(GEN.idleT>300){S.gon=0;msg('⚡ A generátor leállt (a bázison hosszan tétlen volt).')}}else GEN.idleT=0});

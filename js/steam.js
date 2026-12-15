@@ -30,8 +30,8 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
  wp(a,b){const d=(typeof yaw!=='undefined'&&Math.cos(yaw)<0)?-1:1,A=typeof ang!=='undefined'?ang:0,cA=Math.cos(A),sA=Math.sin(A);
   return[(typeof rx!=='undefined'?rx:S.x)+d*a*cA-b*sA,(typeof ry!=='undefined'?ry:S.depth)+d*a*sA+b*cA]},
  puff(a,b,n,o){if(typeof pr==='undefined'||!Array.isArray(pr))return;o=o||{};for(let i=0;i<n;i++){const[x,y]=STM.wp(a+(Math.random()-.5)*.3,b);const l0=(o.l||1.3)*(.7+Math.random()*.6);
-   pr.push({t:'du',x,y,vx:(o.vx||0)+(Math.random()-.5)*(o.sp||1.2),vy:(o.vy==null?-2.4:o.vy)+(Math.random()-.5)*.8,l:l0,L0:l0,r0:o.r||(3+Math.random()*3),col:o.col||'232,235,240'})}},
- spark(a,b,n){if(typeof pr==='undefined'||!Array.isArray(pr))return;for(let i=0;i<n;i++){const[x,y]=STM.wp(a,b);pr.push({t:'sp',x,y,vx:(Math.random()-.3)*5,vy:-1-Math.random()*4,l:.3+Math.random()*.4})}},
+   PP.du(pr,x,y,(o.vx||0)+(Math.random()-.5)*(o.sp||1.2),(o.vy==null?-2.4:o.vy)+(Math.random()-.5)*.8,l0,o.r||(3+Math.random()*3),o.col||'232,235,240')}},
+ spark(a,b,n){if(typeof pr==='undefined'||!Array.isArray(pr))return;for(let i=0;i<n;i++){const[x,y]=STM.wp(a,b);PP.s(pr,'sp',x,y,(Math.random()-.3)*5,-1-Math.random()*4,.3+Math.random()*.4)}},
  // ---- játékos műveletek ----
  stoke(auto){const o=STM.st();if(!o||STM.B()[2]===2)return;if(!auto){if(Date.now()-STM.sc<450)return;STM.sc=Date.now()}
   if(S.fuel<=1e-6){if(!auto)try{toast('⛽ Nincs mit a tűzre vetni – üres a tank.')}catch(e){}return}

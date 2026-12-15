@@ -42,7 +42,12 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
  // képkockánként: a zoom simítása és a jármű közepének a kép közepére tolása (az előző képkocka szöge szerint)
  step(dt){const zt=CAM.target(dt),rate=zt<.9||CAM.z<.9?Z_FAR:zt<CAM.z?Z_OUT:Z_IN;CAM.z+=(zt-CAM.z)*Math.min(1,dt*rate);if(Math.abs(zt-CAM.z)<.002)CAM.z=zt;
   let a=0,sc=1;try{a=typeof ang!=='undefined'?ang:0;sc=typeof yaw!=='undefined'?Math.cos(yaw):1}catch(e){}
-  const K=10,L=6.5*K*(1-HEAD_BIAS*Math.max(0,CAM.z-1)),/* v5.99: közelítéskor a kép közepe a fúrófej felé csúszik (több látszik a gép előtti kőzetből) */tx=L*sc*Math.cos(a),ty=L*sc*Math.sin(a)+CAM.sfy(),k=Math.min(1,dt*3.5);CAM.ox+=(tx-CAM.ox)*k;CAM.oy+=(ty-CAM.oy)*k},
+  const K=10,L=6.5*K*(1-HEAD_BIAS*Math.max(0,CAM.z-1)),/* v5.99: közelítéskor a kép közepe a fúrófej felé csúszik (több látszik a gép előtti kőzetből) */tx=L*sc*Math.cos(a),ty=L*sc*Math.sin(a)+CAM.sfy();CAM.fol(tx,ty,dt)},
+ /* v6.13: kritikusan csillapított (másodrendű) követés az elsőrendű helyett: a kamera sebessége folytonos – finoman indul és áll meg,
+    nincs túllövés (csörlő vége, lefektetés, fordulás). FOL_W ≈ a régi 3,5/s-os követés beállási ideje. Nagy ugrásnál (jelenetváltás) azonnal odaugrik. */
+ vx:0,vy:0,FOL_W:5.5,FOL_H:1/120,FOL_JUMP:4000,
+ fol(tx,ty,dt){if(!(dt>0)||!isFinite(tx)||!isFinite(ty))return;if(Math.abs(tx-CAM.ox)>CAM.FOL_JUMP||Math.abs(ty-CAM.oy)>CAM.FOL_JUMP||!isFinite(CAM.ox)||!isFinite(CAM.oy)){CAM.ox=tx;CAM.oy=ty;CAM.vx=CAM.vy=0;return}
+  const w=CAM.FOL_W,n=Math.min(12,Math.ceil(dt/CAM.FOL_H)),h=dt/n;for(let i=0;i<n;i++){CAM.vx+=(w*w*(tx-CAM.ox)-2*w*CAM.vx)*h;CAM.vy+=(w*w*(ty-CAM.oy)-2*w*CAM.vy)*h;CAM.ox+=CAM.vx*h;CAM.oy+=CAM.vy*h}},
  // v5.85: a felszínen (és 20 m-ig fokozatosan) a gép a látható kép alsó részére kerül: több ég, bázis és épület látszik, kevesebb üres föld
  sf(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on))return 0;return cl(1-Math.max(0,+S.depth||0)/20,0,1)}catch(e){return 0}},
  hv:0,hvT:0,

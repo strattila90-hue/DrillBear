@@ -74,6 +74,16 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.13 – Sharp HD-2D diorama, smoother controls, leaner main loop
+- **Sharp native resolution**: in Auto mode the Diorama world is drawn at the screen's full density. If a phone can't keep up, the resolution steps down gradually (native → 2× → 1.5×, with hysteresis), and nothing in the picture is ever switched off. Settings has a new **"Force native resolution"** switch.
+- **Pixel-art machine, one post pass**: the machine is drawn on its own pixel grid and scaled up by a whole number without smoothing, so it stays crisp. Its outline, directional cast shadow, rim light and colour grade are now combined in a single buffer with one upscale (about 5 ms less per frame). The workers at the base get the same rim light and cast shadow.
+- **Layered diorama depth**: the camera is 1.8× closer in Diorama mode. The background has four parallax layers: distant range, snowy mountains with rock ledges and a foothill tree line, a new hazy distant forest, and the near pine forest in two shades. Lower layers fade into aerial haze, and distant layers grow less when the camera zooms in, so the mountains stay visible.
+- **Cleaner light**: the sunbeams of sunny weather now fall behind the forest instead of across the machine (they washed the picture out), and the headlight cone no longer shows on the surface in full daylight, only fading in at dusk. The workshop has window frames and sills, skylights, a gutter, rim light and a cast shadow.
+- **Miniature focus**: the tilt-shift blur is made from a quarter-size buffer and frames the scene more widely, but it never reaches a protected zone around the machine and drill head, which always stay sharp.
+- **Smooth transitions**: pressing ▼ near a shaft glides the machine onto the shaft axis with a damped spring (no more slow sideways crawl), and the camera follows with a critically damped motion (no jerk when the winch finishes).
+- **Touch controls that never stick**: movement stops at once when a finger leaves the button, is cancelled, or the app loses focus; sliders don't scroll the page. Tap-to-latch (cruise control) stays: while latched, the centre turns into a red **STOP** button, and tapping it or the lit direction again stops the machine immediately.
+- **Leaner main loop**: particle pooling, cached colour strings, a ring buffer and scratch arrays cut per-frame allocation by about 22%. Saving is debounced (it runs after 2 s of quiet, at least every 30 s, and on leaving the page), and dashboard text is written only when it changes.
+
 ## v6.12 – New direction buttons, tracks back, less lag
 - **Completely new controls**: the rotary knob is gone. The control field on the left of the dashboard is filled with four big embossed brass buttons: a full-width **▲ UP** on top, **▼ DOWN** below it, and **◀ LEFT** and **▶ RIGHT** at the bottom. Every press gives a short vibration and a click, and the pressed button sinks in. **Tap** a button and the machine goes that way and keeps going (the button lights green); tap the lit button to stop, or tap another one to change direction. **Hold** a button and the machine moves only while you hold it.
 - **No duplicate "up" on the surface**: ▲ is greyed out on the surface; the way home is the HOME button.

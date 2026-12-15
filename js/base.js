@@ -42,20 +42,33 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
   if(!ls.set(KEY,JSON.stringify(S)))return 'Nem sikerült menteni (elfogyott a tárhely).';return null}};
 W.Save=Save;
 // ---------- teljesítmény-szabályozó ----------
-const Gov={mode:'a',q:2,lr:0,ema:16.7,lowT:0,highT:0,cool:0,
+/* v6.13: Auto módban a látvány sosem egyszerűsödik (Gov.q = 2, minden effekt); csak a felbontás lép lefelé fokozatosan:
+   natív DPR → 2× → 1,5× (RS), ha a simított képidő SLOW_MS fölött marad DN_MS-ig; tartósan sima futásnál (UP_MS) visszalép.
+   Ismételt le-fel váltás után egyre később lép fel (hiszterézis). Ha 1,5×-en is lassú, utolsó tartalékként 30 fps (Gov.lr ≥ 1 → MOB.half).
+   „Natív felbontás kényszerítése” (eszköz-szintű, localStorage du_nat = '1'): a felbontás mindig natív.
+   A kézi fokozatok (Turbó, Alacsony, Közepes, Magas) változatlanok. */
+const NAT_KEY='du_nat';
+const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,
+ RS:Object.freeze([0,2,1.5]),/* 0 = natív */SLOW_MS:20,FAST_MS:17.5,DN_MS:5000,UP_MS:15000,COOL_MS:3e4,LR_MAX:1,
+ natV:ls.get(NAT_KEY)==='1',
+ nat(){return Gov.natV},
+ setNat(v){Gov.natV=!!v;ls.set(NAT_KEY,v?'1':'0');if(v){Gov.rs=0;Gov.lr=0}Gov.lowT=Gov.highT=0;try{if(W.THEME&&THEME.flush)THEME.flush()}catch(e){}},
+ // teljes látvány: Auto mód vagy kényszerített natív – a felbontást a lépcső adja (THEME.pd is ezt követi)
+ full(){return Gov.natV||Gov.mode==='a'},
  init(m){Gov.setMode(m==null?'a':m)},
- setMode(m){Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?2:0;Gov.q=Gov.mode==='a'?Gov.guess():Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
- guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}if((n.maxTouchPoints||0)>0&&coarse)return 0;return ((n.deviceMemory||4)<=2||(n.hardwareConcurrency||4)<=4)?1:2},/* telefonon/táblán a legkönnyebb fokozatról indul, és csak tartósan sima futásnál lép fel *//* telefonon/táblán közepes minőségről indul, és csak tartósan sima futásnál lép fel */
+ setMode(m){Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?2:0;Gov.rs=Gov.mode==='a'&&!Gov.natV?Gov.guess():0;Gov.q=Gov.mode==='a'?2:Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
+ // indulási lépcső: telefonon/táblán 2×-ről indul (sima futásnál felvált natívra), asztalon natív
+ guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}return (n.maxTouchPoints||0)>0&&coarse?1:0},
  frame(ms){if(Gov.mode!=='a')return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
-  if(Gov.ema>22){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<19){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
-  // a legalacsonyabb fokozat alatt még kisebb belső felbontás (lr), mielőtt bármi más; tartósan sima futásnál előbb ez áll vissza
-  // v5.90: két lépcsőben (1,5 → 1 → 0,75-szörös), és fokozatosan áll vissza
-  if(Gov.lowT>1500&&Gov.q===0&&Gov.lr<2){Gov.lr++;Gov.lowT=0;Gov.ema=16.7;Gov.cool=Math.max(Gov.cool,3e4)}
-  else if(Gov.highT>12000&&Gov.lr&&Gov.cool<=0){Gov.lr--;Gov.highT=0}
-  else if(Gov.lowT>1500&&Gov.q>0){Gov.q--;Gov.lowT=0;Gov.ema=16.7;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=6e4*(1<<(Gov.dn||0))}
-  else if(Gov.highT>12000&&Gov.q<2&&Gov.cool<=0){Gov.q++;Gov.highT=0;Gov.up=1}},
+  if(Gov.ema>Gov.SLOW_MS){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<Gov.FAST_MS){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
+  const last=Gov.RS.length-1;
+  if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=16.7;
+   if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}
+   else if(Gov.lr<Gov.LR_MAX){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS)}}
+  else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr)Gov.lr--;else if(Gov.rs>0){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
- // v5.90: élesebb kép telefonon – a belső felbontás az alap és a közepes fokozaton is 1,5× (eddig 1× és 1,4×); a felbontás olcsóbb látványjavítás, mint az effektek
- dpr(d){return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])}};
+ // a vászon sűrűsége: kényszerített natív → mindig a kijelzőé; Auto → a lépcső szerint; kézi fokozat → a régi sapkák (v5.90)
+ dpr(d){if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Gov.rs];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
+ natHTML(){const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};return'<br><label><input type="checkbox" '+(Gov.natV?'checked':'')+' onchange="Gov.setNat(this.checked)"> 🔍 '+L('Natív felbontás kényszerítése (a legélesebb kép; gyenge telefonon akadhat)','Force native resolution (sharpest image; may stutter on weak phones)')+'</label>'}};
 W.Gov=Gov;
 })(typeof window!=='undefined'?window:globalThis);
