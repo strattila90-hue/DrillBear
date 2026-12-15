@@ -73,7 +73,7 @@ t('3. szakasz – gép: réz-acél adatok érvényesek; a rajzolók hibátlanok 
  for(const ts of[0,1e9,NaN,undefined])for(const lit of[true,false])H.post(c,M,ts,lit);g.sb.TBM.on=()=>false;H.props(c);H.post(c,M,0,true)});
 t('3. szakasz – bekötés: a körvonal-réteg (OUTL) Dioráma módban hívja; a gép lámpái nem kapnak halót és fényfoltot; a kúp a lámpától távolabb erősödik',()=>{const ix=rd('index.html'),fx=rd('js/hd2dfx.js');
  ok(/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null;if\(HM\)HM\.props\(c\);DOME\(c,m,bx,by\);if\(HM\)HM\.grade\(c,bw,bh,m\);/.test(ix));ok(/if\(HM\)HM\.post\(x,m,HM\.ts,HM\.lit\)\}/.test(ix));
- ok(/if\(wbx\)\{HDFX\.lt0=lt0\+1;HDFX\.lt1=LT\.length\}/.test(ix));ok(/if\(wbx&&i>=HDFX\.lt0&&i<HDFX\.lt1\)return;/.test(ix));ok(/if\(i>=HDFX\.lt0&&i<HDFX\.lt1\)continue;/.test(fx));ok(/HDFX\.lt0=HDFX\.lt1=0;/.test(fx));
+ ok(/if\(wbx\)\{HDFX\.lt0=lt0\+1;HDFX\.lt1=LT\.length\}/.test(ix));ok(/if\(wbx&&i>=HDFX\.lt0&&i<HDFX\.lt1\)return;/.test(ix));ok(/if\(HDFX\.lt1>0&&i>=HDFX\.lt0-1&&i<HDFX\.lt1\)continue;/.test(fx),'v6.03: az első fényszóró sem kap halót');ok(/HDFX\.lt0=HDFX\.lt1=0;/.test(fx));
  ok(/<script src="js\/hd2dmach\.js"><\/script>/.test(ix));ok(rd('sw.js').includes("'js/hd2dmach.js'"))});
 t('3. szakasz – felszíni kamera: Dioráma módban a gép közelebb a kép közepéhez (több látszik a rétegekből), klasszikusban változatlan',()=>{
  const g=boot(),C=g.sb.CAM,S=g.T.S;g.sb.document.getElementById=()=>({clientHeight:600});S.depth=0;C.z=1;C.hvT=-1e15;const a=C.sfy();ok(a>0);g.sb.THEME.set('hd2d');C.hvT=-1e15;const b=C.sfy();ok(b<a&&b>=0,a+' > '+b);
