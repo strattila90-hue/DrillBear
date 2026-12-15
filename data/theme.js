@@ -122,7 +122,12 @@ W.THEMEDATA=Object.freeze({
   CC:Object.freeze([['#b8432f','#8a2e20','#d8604a'],['#2f6aa8','#204c7c','#4a88c8'],['#3f8a54','#2c6a3c','#5aa870'],['#d6a21f','#a87a14','#f0c040']]),
   IRON:Object.freeze(['#2a2c30','#1a1b1e','#44474e']),RAIL:'#b0b4ba',TIE:'#5a3a22',BALLAST:'#6a645a',
   COP:Object.freeze(['#b8622c','#7a3c18','#e8a060']),COP_D:Object.freeze(['#7a4020','#4e2410','#a8643a']),BRS:Object.freeze(['#c89a34','#8a6a1a','#f0d070']),
-  ORE:Object.freeze(['#ffb030','#ff8a1a','#ffe08a']),WIN:'#ffd27a',WIN_D:'#3a4a5a',
+  ORE:Object.freeze(['#ffb030','#ff8a1a','#ffe08a']),WHEEL:Object.freeze(['#a8281c','#6a140c','#e8c060']),// mozdonykerék: perem, tárcsa, küllő
+  INSIDE:Object.freeze(['#3a2c20','#2a1e14','#5a4a34']),// a műhely belseje: padló, hátsó fal, munkaterület
+  PROC:Object.freeze([27,4]),
+  GATE:Object.freeze([5.5,10]),// a műhely kapuja a jobb falon: y-tól, y-ig (a műhely sarkától)
+    // törő-osztályozó gép a szalagon: x, hossz
+ WIN:'#ffd27a',WIN_D:'#3a4a5a',
   LOCO:Object.freeze([['#22252b','#c8a24a'],['#c8452f','#e8d070'],['#2f6aa8','#e0a830'],['#d8dce2','#e0a830']]),// szintcsoportonként: test, díszcsík
   NIGHT_A:.55,NIGHT:'#0a0e22',LAMP_R:5,STEAM:'rgba(236,232,224,1)',STEAM_A:.45,
   OUT:'rgba(20,14,10,.85)'      // pixel-art körvonal az épületeken

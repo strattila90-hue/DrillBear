@@ -74,6 +74,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.01 – isometric Diorama depot
+- **The depot as a diorama**: with Diorama graphics on, the depot is drawn as an isometric pixel-art scene. It has a brick workshop with an open gate and a lit interior, an office, a container yard that fills up with the storage level, and a conveyor with moving ore through a crusher. A crane lifts crates over the wagons, and the track carries a steam, diesel or electric locomotive with turning wheels. A copper steam drilling machine with gears stands on its pad, with workers, trees and lamps around; windows and lamps light up at night.
+- It follows the same state as before (unloading, conveyor, train trips, levels); the storage yard, conveyor, wagons and locomotive can still be tapped to upgrade. The classic look keeps the top-down depot.
+
 ## v6.00 – "Diorama" graphics (HD-2D)
 - **New optional look**: Settings → Display → "🎨 Diorama graphics (HD-2D)". The world is drawn as pixel art and scaled up sharply; the classic look stays the default and is unchanged. The choice is stored per device, not in the save.
 - **Diorama effects**: glow around lights, blurred top and bottom edges like a miniature model, dust, embers and spores in the air, warm colour grading and a vignette; brass-and-rivet panels on the interface.
