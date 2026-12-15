@@ -8,10 +8,12 @@ W.THEMEDATA=Object.freeze({
  DEF:'classic',
  LS:'du_theme',                 // eszköz-szintű beállítás (localStorage), nem a mentés része
  // pixelméretezés: egy világ-képpont ennyi CSS képpont (a világ kisebb felbontásban készül, élesen nagyítva)
- PIX_CSS:1,                    // v6.03: egy világ-pixel = 1 CSS-képpont (1,5-nél a gép finom rajza maszatos volt); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
+ PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
- PIX_MAX_DP:1,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
+ PIX_MAX_DP:2,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
  MAX_BUF_PX:2.2e6,             // a világpuffer legfeljebb ennyi képpont (nagy kijelzőn is gyors)
+ VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
+ VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
  // makett-keret (tilt-shift): a látható kép felső és alsó sávja elmosódik
  TILT_TOP:.13,                 // a felső sáv a látható magasság arányában
  TILT_BOT:.11,                 // az alsó sáv (a műszerfal fölött)
@@ -88,6 +90,22 @@ W.THEMEDATA=Object.freeze({
    Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
   SEAM:3,
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
+ // v6.10 Dioráma: véletlen időjárás a felszínen (js/hd2dweather.js). W: súlyok [nap, eső, vihar, hó]; DUR: tartam (s); TR: átúszás (s)
+ HWX:Object.freeze({W:Object.freeze([.42,.26,.14,.18]),DUR:Object.freeze([120,300]),TR:20,DT_MAX:.25,
+  VEIL:Object.freeze([.22,.38,.12]),VEIL_C:'#1e2530',VEIL_SNOW:'#c8d2e0',
+  RAYS:5,RAY_A:.07,RAY_C:'#fff2c8',RAY_X0:-.1,RAY_DX:.14,RAY_W:.07,RAY_SL:.35,RAY_MS:9000,
+  POOL:420,RAIN_N:260,STORM_N:1.6,RAIN_V:900,RAIN_L:14,RAIN_A:.55,RAIN_C:'#c8d8ec',WIND:.18,SPLASH:24,SPLASH_HZ:9,
+  SNOW_N:220,SNOW_V:45,SNOW_SW:1.3,SNOW_AMP:14,SNOW_A:.85,SNOW_C:'#f4f8ff',SNOW_UP:1/90,SNOW_DN:1/240,SNOW_H:4,
+  BOLT_P:.12,FLASH_DEC:3.2,FLASH_A:.35,FLASH_C:'#e6eeff',BOLT_SEG:9,BOLT_JIT:40,THUNDER_D:Object.freeze([.4,1.8])}),
+ // v6.10 Dioráma: a jármű koszolódása (js/hd2dmud.js). Sebességek 1/s (0..1 kosz); UP: [fúrás, haladás, állás] a föld alatt (UG_M mélység fölött);
+ // DN: tisztulás a felszínen, esőben (1+RAIN_K)-szor gyorsabb. A sávok a gép rendszerében (m): [y0, y1, átlátszóság]; X: a gép hossza
+ HMUD:Object.freeze({UG_M:2.5,UP:Object.freeze([1/60,1/150,1/900]),DN:1/300,RAIN_K:6,DT_MAX:.25,MIN:.01,DARK:'#2a2622',DARK_K:.55,DRY:'#d8cbb0',DRY_K:.55,X:Object.freeze([-14.6,3.6]),
+  BANDS:Object.freeze([Object.freeze([1,2.4,.55]),Object.freeze([.3,1,.4]),Object.freeze([-1.2,.3,.24]),Object.freeze([-5.6,-1.2,.12])]),BODY:Object.freeze([-5,.4]),
+  SPLAT_N:160,SPLAT_R:Object.freeze([.03,.12]),SPLAT_A:.55,DRIP_V:.4,DRIP_A:.5,DRIP_N:14,DRIP_W:.07}),
+ // v6.10 Dioráma: kőtömbös rétegek (js/hd2drock.js). L rétegenként (index.html LY): null = nincs tömb, különben
+ // [pad-osztás (m), tömbszélesség min, max (m), kontraszt 0..1, ízület-dőlés (pad-osztás arányában), perem-hullám (m), pad-szórás (arány)]
+ HROCK:Object.freeze({L:Object.freeze([null,Object.freeze([2.4,1.8,9,.85,1,.25,.5]),Object.freeze([1.9,1.6,7.5,1,1,.2,.45]),Object.freeze([3.2,1.8,6,1,1.2,.34,.6]),
+   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.28,KINK:.7,CH:3,TINT:.3,SH:.75,SHW:5,JW:2.2,HI:.6,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60}),
  // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
  HSHAFT:Object.freeze({IN:19,SET_M:6,BRACE:.4,RUNG_M:.5,FLANGE_M:4,LAD:Object.freeze([-15,-9]),CAB:Object.freeze([2,5]),PIPE:9,COL:16,COL_H:9,HZ:4,
   WOOD:Object.freeze(['#5a3a1e','#a87a48']),WOODS:'rgba(0,0,0,.45)',LADC:'#8a6238',CABC:'#1c1814',CABH:'rgba(220,220,230,.35)',PIPEC:Object.freeze(['#5e646a','#a8b0b6']),

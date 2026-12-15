@@ -460,6 +460,13 @@ body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
  background:radial-gradient(circle at 36% 30%,#ff9d8a 0 8%,#e2382a 30%,#9a160d 70%,#4a0905);box-shadow:0 5px 8px rgba(0,0,0,.65),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 3px #26272a,0 0 0 5px #6b6e73;transition:transform .12s cubic-bezier(.3,1.5,.5,1)}
 .joy .jK span{font-size:11px;color:rgba(255,235,230,.85);text-shadow:0 1px 1px #000}
 .joy.lat .jK{box-shadow:0 5px 8px rgba(0,0,0,.65),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 3px #26272a,0 0 0 5px #ffd23f,0 0 14px #ffd23f}
+/* v6.10: felfelé biztonsági retesz – a ▲ fölött kis lakat, tartás közben töltődő gyűrű */
+.joy .jLk{position:absolute;top:-6px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;pointer-events:none;opacity:.55;
+ background:radial-gradient(circle,#1a120a 52%,transparent 54%);box-shadow:0 0 0 1px rgba(201,162,122,.5)}
+.joy .jLk::before{content:'🔒';position:absolute;inset:0;display:grid;place-items:center;font-size:9px;filter:grayscale(1) brightness(1.4)}
+.joy.arm .jLk{opacity:1;background:radial-gradient(circle,#1a120a 52%,transparent 54%),conic-gradient(#4fd0ff calc(var(--arm,0)*360deg),rgba(79,208,255,.15) 0);box-shadow:0 0 10px rgba(79,208,255,.6)}
+.joy.arm .jU{color:#4fd0ff}
+.joy.arm .jK,.joy.lev.arm .jK{box-shadow:0 5px 8px rgba(0,0,0,.65),0 0 0 calc(1px + var(--arm,0)*5px) #4fd0ff,0 0 calc(var(--arm,0)*16px) #4fd0ff}
 .hbRow{align-items:center}
 .gauges.hudR{top:150px}
 .hbFn{grid-template-columns:1fr .9fr 1.45fr}
@@ -1018,3 +1025,4 @@ html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!impor
 :root[data-theme="hd2d"] input[type=range],:root[data-theme="hd2d"] input[type=checkbox]{accent-color:#f0a030}
 :root[data-theme="hd2d"] .upBox{background:var(--hd-rivet),linear-gradient(#2a1f13,#150f08);border:1px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.2),0 10px 30px rgba(0,0,0,.7)}
 :root[data-theme="hd2d"] .upH{color:var(--hd-brass-l);font-family:var(--hd-font)}
+

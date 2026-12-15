@@ -16,5 +16,4 @@ t('rajz: normál és rossz bemenet (NaN, 0, végtelen, fordított tartomány) �
  for(const a of[[100,300],[NaN,300],[100,NaN],[Infinity,300]]){const {c,n}=cvs();H.collar(c,...a);ok(!n.bad,String(a))}
  const {c,n}=cvs();H.seg(c,100,50,100,0,10);ok(n.c===0)});
 t('zero-GC: a rajzban nincs closure, tömb vagy összefűzött szöveg',()=>{const s=rd('js/hd2dshaft.js'),i=s.indexOf('const H={'),j=s.indexOf('W.HSHAFT=H',i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)))});
-t('verzió: VER 6.09, sw gyorsítótár v207',()=>{ok(/VER='6\.09'/.test(rd('index.html')));ok(/V='drillup-v207'/.test(rd('sw.js')))});
 };
