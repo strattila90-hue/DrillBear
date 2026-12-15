@@ -26,8 +26,11 @@ function hlines(c,x,y,z,dx,dy,dz,st,col){c.strokeStyle=col;c.lineWidth=Math.max(
 function vlinesL(c,x,y,z,dx,dy,dz,st,col){c.strokeStyle=col;c.lineWidth=Math.max(1,s*.1);c.beginPath();const Y=y+dy;for(let q=x+st;q<x+dx-.01;q+=st){mv(c,q,Y,z);ln(c,q,Y,z+dz)}c.stroke()}
 function vlinesR(c,x,y,z,dx,dy,dz,st,col){c.strokeStyle=col;c.lineWidth=Math.max(1,s*.1);c.beginPath();const X=x+dx;for(let q=y+st;q<y+dy-.01;q+=st){mv(c,X,q,z);ln(c,X,q,z+dz)}c.stroke()}
 // ablak a bal (y=const) és a jobb (x=const) falon
-function winL(c,x,y,z,w,h,f){quad(c,f,x,y,z,x+w,y,z,x+w,y,z+h,x,y,z+h)}
-function winR(c,x,y,z,w,h,f){quad(c,f,x,y,z,x,y+w,z,x,y+w,z+h,x,y,z+h)}
+function winL(c,x,y,z,w,h,f){quad(c,f,x,y,z,x+w,y,z,x+w,y,z+h,x,y,z+h);if(f===WINC)rec(x+w*.5,y,z+h*.5,w>h?w:h)}
+function winR(c,x,y,z,w,h,f){quad(c,f,x,y,z,x,y+w,z,x,y+w,z+h,x,y,z+h);if(f===WINC)rec(x,y+w*.5,z+h*.5,w>h?w:h)}
+// v6.02 B): a világító ablakok helye (x, y, z, méret) – az éjjeli színezés után ezekre kerül fény, hogy ne sötétüljenek el
+const EMX=64,EM=new Float32Array(EMX*4);let emN=0,emS=0,WINC='';
+function rec(x,y,z,r){if(emN>=EMX)return;const o=emN*4;EM[o]=x;EM[o+1]=y;EM[o+2]=z;EM[o+3]=r;emN++}
 // nyeregtető (gerinc az x tengellyel párhuzamos)
 function roof(c,x,y,z,dx,dy,r,R,wall){const ym=y+dy/2,o=.5;
  quad(c,R[1],x-o,y-o,z,x+dx+o,y-o,z,x+dx+o,ym,z+r,x-o,ym,z+r);
@@ -191,7 +194,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0],
  paint(dt){const cv=typeof $==='function'?$('#dpc'):null;if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;const t=D();
   /* v6.02: a vászon a kijelző valódi sűrűségén (a pixel-puffer kicsi, a nagyítás olcsó) – így nem mossa el a böngésző utólagos nagyítása */let d=Math.min(t.DPR_MAX,Math.max(1,+W.devicePixelRatio||1));if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   BW=w;const x=cv.getContext('2d');dt=Math.min(dt||.016,.1);const tt=DG.t+=dt,job=!!DEP.job;
-  const now=new Date(),hr=now.getHours()+now.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),lit=dk>.3;
+  WINC=t.WIN;const now=new Date(),hr=now.getHours()+now.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),lit=dk>.3;
   DG.sp+=((job?1:0)-DG.sp)*Math.min(1,dt*3.2);DG.bph+=DG.sp*dt;DG.cph=(DG.cph+dt*.07*DG.sp)%1;
   DG.fs+=(Math.min(1,DEP.stock()/Math.max(1,DEP.val('s')))-DG.fs)*Math.min(1,dt*2.5);
   const ls=lvl('s'),lb=lvl('b'),lv=lvl('v'),lm=lvl('m');
@@ -201,8 +204,8 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0],
   // vetítés: a telek (gyémánt) kitölti a vásznat
   const PW=t.PW,PH=t.PH,sw=bw/(PW+PH),shh=bh/((PW+PH)*.5+t.ZTOP);s=Math.min(shh*t.ZOOM_WIDE,sw*t.ZOOM_TALL);/* a telek kitölti a vásznat: álló vásznon a két széle, fekvőn a teteje-alja lóghat ki */const F=t.FOCUS;ox=bw/2-(F[0]-F[1])*s;oy=bh/2-(F[0]+F[1])*s*.5+F[2]*s;
   const K=HD.key;if(K[0]!==bw||K[1]!==bh||K[2]!==ls||K[3]!==lb||K[4]!==lv||K[5]!==lm||K[6]!==(lit?1:0)||!HD.L1.width){K[0]=bw;K[1]=bh;K[2]=ls;K[3]=lb;K[4]=lv;K[5]=lm;K[6]=lit?1:0;
-   const L1=HD.L1;L1.width=bw;L1.height=bh;const g=L1.getContext('2d');if(g){g.fillStyle=t.BG;g.fillRect(0,0,bw,bh);for(let i=0;i<260;i++){g.fillStyle=t.GRASS[i%3];g.fillRect(hs(i+3e3)*bw,hs(i+4e3)*bh,Math.max(1,s*.5),Math.max(1,s*.3))}staticLayer(g,t,ls,lb,lit)}}
-  const c=B.getContext('2d');if(!c)return;c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(HD.L1,0,0);
+   const L1=HD.L1;L1.width=bw;L1.height=bh;const g=L1.getContext('2d');if(g){g.fillStyle=t.BG;g.fillRect(0,0,bw,bh);for(let i=0;i<260;i++){g.fillStyle=t.GRASS[i%3];g.fillRect(hs(i+3e3)*bw,hs(i+4e3)*bh,Math.max(1,s*.5),Math.max(1,s*.3))}emN=0;staticLayer(g,t,ls,lb,lit);emS=emN}}
+  emN=emS;const c=B.getContext('2d');if(!c)return;c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(HD.L1,0,0);
   // szalag, munkások, gőz
   ore(c,t,tt,lb,DG.sp);for(let i=0;i<t.WORK.length;i++)worker(c,t,i,tt);
   {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
@@ -211,8 +214,12 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0],
   loco(c,t,yN,lm,tt,mvv);for(let i=0;i<N;i++)wagon(c,t,yN+t.LOCO_L+i*WL,wt,ld,WL);
   crane(c,t,job);for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]>=t.RAIL_X)tree(c,q[0],q[1],i)}
   // éjszaka: sötétítés, majd lámpa- és ablakfény
-  if(dk>.05){c.globalAlpha=dk*t.NIGHT_A;c.fillStyle=t.NIGHT;c.fillRect(0,0,bw,bh);c.globalAlpha=1}
-  if(lit){const a=Math.min(1,(dk-.3)*1.6);c.globalCompositeOperation='lighter';for(let i=0;i<t.LAMPS.length;i++)glow(c,t.LAMPS[i][0],t.LAMPS[i][1],3.8,t.LAMP_R,.55*a);
+  // nappal: meleg, aranyos tónus (a látványterv „délutáni” fénye); éjjel: holdfény – a színek kékesek lesznek, de telítettek maradnak
+  if(dk<.95){c.globalCompositeOperation='overlay';c.globalAlpha=(1-dk)*t.DAY_A;c.fillStyle=t.DAY;c.fillRect(0,0,bw,bh)}
+  if(dk>.05){c.globalCompositeOperation='multiply';c.globalAlpha=dk;c.fillStyle=t.NIGHT_MUL;c.fillRect(0,0,bw,bh);c.globalCompositeOperation='source-over';c.globalAlpha=dk*t.NIGHT_A;c.fillStyle=t.NIGHT;c.fillRect(0,0,bw,bh)}
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;
+  if(lit){const a=Math.min(1,(dk-.3)*1.6);c.globalCompositeOperation='lighter';for(let i=0;i<t.LAMPS.length;i++){glow(c,t.LAMPS[i][0],t.LAMPS[i][1],3.8,t.LAMP_R,.55*a);glow(c,t.LAMPS[i][0]+.6,t.LAMPS[i][1]+.6,0,t.POOL_R,t.POOL_A*a)}
+   for(let i=0;i<emN;i++){const o=i*4;glow(c,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
    const ws=t.WS;glow(c,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(c,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(c,t.RAIL_X,yN,1.8,4,.5*a);c.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra
   x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true;x.setTransform(d,0,0,d,0,0);

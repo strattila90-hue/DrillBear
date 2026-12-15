@@ -78,6 +78,8 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 - **Sharp pixels**: with Diorama graphics on, the game world is no longer blurred when the phone draws it at a lower resolution than the screen (graphics governor, weaker phones); the depot is drawn at the screen's real density, and every pixel-art pixel has the same size.
 - **Depot**: the whole train (locomotive and up to five wagons) now stands on the depot plot instead of running off its edge; the level badges name what they belong to ("Belt · 4", "Wagons · 4") and stay inside the picture.
 - **Settings**: the "Diorama graphics (HD-2D)" switch shows its full title and description again.
+- **Depot by night and day**: at night the depot is moonlit blue instead of nearly black, its windows glow and the lamps cast warm pools of light on the ground; by day it has a warm, golden tone.
+- **The machine on the surface**: its side and rear lamps no longer throw pale beams across the sky and the machine, and its lamps no longer wash it out at night; only the forward headlight beam shows, fainter by day. Underground the lights work as before.
 
 ## v6.01 – isometric Diorama depot
 - **The depot as a diorama**: with Diorama graphics on, the depot is drawn as an isometric pixel-art scene. It has a brick workshop with an open gate and a lit interior, an office, a container yard that fills up with the storage level, and a conveyor with moving ore through a crusher. A crane lifts crates over the wagons, and the track carries a steam, diesel or electric locomotive with turning wheels. A copper steam drilling machine with gears stands on its pad, with workers, trees and lamps around; windows and lamps light up at night.
