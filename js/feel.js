@@ -11,7 +11,16 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
  // ---- toast ----
  // egyszerre egy üzenet: ha az előző még friss (1,2 s-nál fiatalabb), az új sorba áll (legfeljebb 3); azonos szöveg csak meghosszabbítja
  q:[],cur:'',st:0,
- toast(t){t=String(t==null?'':t);const e=document.getElementById('toast');if(!e)return;const on=e.classList.contains('tshow');
+ /* v6.13: amíg a főmenü nyitva van, a játékbeli üzenetek szünetelnek (a legutolsó a bezárás után jelenik meg);
+    a menüből indított rendszerüzenet (frissítés, megosztás, vásárlás) FEEL.sys-szel mégis látszik – a fejléc alatt (ui.css) */
+ pend:'',sysOn:0,RESUME_MS:400,
+ mm(){return !!document.getElementById('mm')},
+ sys(t){if(typeof t==='function'){FEEL.sysOn++;try{return t()}finally{FEEL.sysOn--}}FEEL.sysOn++;try{FEEL.toast(t)}finally{FEEL.sysOn--}},
+ // a főmenü megnyitásakor: az éppen látható üzenet azonnal eltűnik, a sor kiürül
+ mmOpen(){FEEL.q.length=0;if(FEEL.qt){clearTimeout(FEEL.qt);FEEL.qt=0}if(FEEL.rt){clearTimeout(FEEL.rt);FEEL.rt=0}FEEL.hide()},
+ // bezáráskor: a szüneteltetett (legutolsó) játékbeli üzenet rövid késleltetéssel megjelenik
+ mmClose(){if(!FEEL.pend)return;const t=FEEL.pend;FEEL.pend='';if(FEEL.rt)clearTimeout(FEEL.rt);FEEL.rt=setTimeout(()=>{FEEL.rt=0;if(!FEEL.mm())FEEL.toast(t);else FEEL.pend=t},FEEL.RESUME_MS)},
+ toast(t){t=String(t==null?'':t);const e=document.getElementById('toast');if(!e)return;if(!FEEL.sysOn&&FEEL.mm()){FEEL.pend=t;return}const on=e.classList.contains('tshow');
   if(on&&t===FEEL.cur){if(Date.now()-FEEL.st<6000)FEEL.arm(t);return}/* ismételt azonos szöveg legfeljebb 6 s-ig hosszabbít */
   if(on&&Date.now()-FEEL.st<1200){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
   FEEL.show(t)},

@@ -174,6 +174,13 @@ W.THEMEDATA=Object.freeze({
   GLASS:'#5d7d94',GLINT:'#e8f4ff',GLINT_A:.7,GUTTER:'#2c2e33',GUTTER_L:'#6a6e76',// felülvilágítók, ereszcsatorna
   CHIM_B:'#6a3a26',SOOT:'#151210',PIPE:'#3a3d42',FRAME:'#2a1e14',SILL:'#8a7a66',RIVET:'#d8b070',BULB_OFF:'#6a6a60',
   WARM:'#ffb84a',WARM_A:.55,REFL:'#e8f4ff',REFL_A:.35}),     // ablak: esti meleg fény alul, nappal ferde égbolt-tükröződés
+ // v6.13: a főmenü HD-2D / taktilis steampunk megjelenése (js/mmhd.js). Színek: szálcsiszolt sárgaréz, sötét bronz/acél, meleg borostyán
+ HMM:Object.freeze({BRASS:'#D4A359',BRASS_L:'#f3d58e',BRASS_D:'#7a5420',BRONZE:'#2b2219',STEEL:'#3a3632',AMBER:'#ffb447',OK:'#7ee08a',
+  TOAST_TOP:70,                 // a főmenün a rendszerüzenet teteje a biztonsági sáv alatt (CSS-képpont) – a telemetria-fejléc alatt
+  DUST:50,DUST_LOW:14,EMBER:40,EMBER_LOW:10,STEAM:9,STEAM_LOW:3,SPARK:120,// részecskék száma (teljes / gyenge gépen)
+  STEAM_V:Object.freeze([10,22]),STEAM_R:Object.freeze([26,60]),STEAM_A:.11,STEAM_LIFE:Object.freeze([5,9]),// gőz: emelkedés (px/s), méret, átlátszóság, élettartam (s)
+  LAMP:Object.freeze([[.16,.12,.34],[.84,.1,.3],[.5,.02,.42]]),LAMP_RGB:'255,178,92',LAMP_A:.3,// függő bányalámpák: x, y (a kép arányában), sugár; meleg fény
+  EMB_TONES:8}),
  HDEP:Object.freeze({
   PW:56,PH:46,ZTOP:14,          // a telek mérete (m) és a legmagasabb elem (kémény, daru) a képkivágáshoz
   PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)

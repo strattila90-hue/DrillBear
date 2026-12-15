@@ -135,8 +135,8 @@ body.cin #fpsB{display:none!important}
 #awCard{z-index:62}
 body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none!important}
 #stoCard .sth{margin-bottom:4px}#stoCard .stk{font-size:22px}
-/* a főmenün a figyelmeztetés alul jelenik meg, hogy ne takarja a címet */
-body[data-mm="1"] #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important}
+/* v6.13: a főmenün a (rendszer-)üzenet a felső telemetria-sáv alatt, a logó fölött jelenik meg – soha nem a láblécen (a játékbeli üzenetek a menü alatt szünetelnek, js/feel.js) */
+body[data-mm="1"] #toast{top:calc(env(safe-area-inset-top,0px) + var(--mmToastTop,64px))!important;bottom:auto!important;z-index:60!important;max-width:min(88vw,400px)}
 /* fülsor: keskeny telefonon sem törik két sorba a „Műhely ●" */
 #nv button{white-space:nowrap;position:relative;padding-left:2px;padding-right:2px}
 #nv button .ok{font-size:7px;margin-left:1px;vertical-align:middle}

@@ -1,0 +1,52 @@
+'use strict';
+/* v6.13 főmenü: üzenet-takarás javítása és HD-2D / steampunk megjelenés (Z63). */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const fs=require('fs'),vm=require('vm'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
+group('Z63) v6.13: főmenü – üzenetek és HD-2D megjelenés');
+// js/feel.js egy apró, álnév-DOM-mal: a #toast és a #mm jelenléte vezérelhető, az időzítők kézzel futnak
+const feel=()=>{const timers=[];let menu=false;const cls=new Set(),attr={};
+ const toastEl={textContent:'',classList:{add:c=>cls.add(c),remove:c=>cls.delete(c),contains:c=>cls.has(c)},setAttribute:(k,v)=>{attr[k]=v},addEventListener(){}};
+ const document={readyState:'complete',getElementById:id=>id==='toast'?toastEl:id==='mm'&&menu?{}:null,addEventListener(){}};
+ const sb={document,navigator:{},Date,Math,String,setTimeout:(f,ms)=>{timers.push({f,ms});return timers.length},clearTimeout:i=>{if(timers[i-1])timers[i-1].f=null}};
+ sb.window=sb;vm.createContext(sb);vm.runInContext(rd('js/feel.js'),sb);
+ const run=ms=>{for(let i=0;i<timers.length;i++){const x=timers[i];if(x.f&&(ms==null||x.ms===ms)){const f=x.f;x.f=null;f()}}};
+ return{F:sb.FEEL,el:toastEl,shown:()=>cls.has('tshow'),open:()=>{menu=true;sb.FEEL.mmOpen()},close:()=>{menu=false;sb.FEEL.mmClose()},run,timers}};
+t('nyitott főmenünél a játékbeli üzenet nem jelenik meg, a bezárás után igen (rövid késleltetéssel)',()=>{const f=feel();
+ f.F.toast('Küldetés kész');ok(f.shown(),'menü nélkül látszik');
+ f.open();ok(!f.shown(),'a menü megnyitásakor azonnal eltűnik');eq(f.F.q.length,0,'a sor kiürül');
+ f.F.toast('Új kihívás');ok(!f.shown(),'nyitott menünél nem jelenik meg');eq(f.F.pend,'Új kihívás');
+ f.F.toast('Még egy');eq(f.F.pend,'Még egy','csak a legutolsó marad függőben');
+ f.close();ok(!f.shown(),'nem azonnal');ok(f.timers.some(x=>x.f&&x.ms===f.F.RESUME_MS),'késleltetett újramegjelenés');
+ f.run(f.F.RESUME_MS);ok(f.shown());eq(f.el.textContent,'Még egy');eq(f.F.pend,'')});
+t('rendszerüzenet (FEEL.sys) nyitott menünél is látszik; függvényt is becsomagol, hiba után sem ragad be',()=>{const f=feel();f.open();
+ f.F.sys('Frissítés keresése…');ok(f.shown());eq(f.el.textContent,'Frissítés keresése…');eq(f.F.sysOn,0);
+ const r=f.F.sys(()=>{f.F.toast('Megvetted');return 7});eq(r,7);eq(f.el.textContent,'Frissítés keresése…','friss üzenet mögé sorba áll');ok(f.F.q.includes('Megvetted'));
+ let thrown=false;try{f.F.sys(()=>{throw new Error('x')})}catch(e){thrown=true}ok(thrown);eq(f.F.sysOn,0,'a számláló visszaáll');
+ f.F.toast('játék');eq(f.F.pend,'játék','sys után a játékbeli üzenet újra szünetel');
+ f.open();f.close();f.close();ok(f.F.pend===''||f.F.pend==='játék')});
+t('bekötés: showMM/hideMM jelez a FEEL-nek, a megosztás és frissítés rendszerüzenetként megy, vásárlás a menüben is visszajelez',()=>{const h=rd('index.html'),m=rd('js/mm2.js');
+ ok(/function showMM\([^]*?FEEL\.mmOpen\(\)/.test(h));ok(/function hideMM\(\)\{[^\n]*FEEL\.mmClose\(\)/.test(h));
+ ok(/const SYST=t=>/.test(h));const s=h.slice(h.indexOf('async function share('),h.indexOf('async function share(')+1500);ok(/SYST\(/.test(s)&&!/[^.\w]toast\(/.test(s.slice(0,s.indexOf('\nfunction ')>0?s.indexOf('\nfunction '):s.length)),'share: SYST');
+ const u=h.indexOf('function upd(');ok(u>0&&/SYST\(/.test(h.slice(u,u+1500)),'upd: SYST');ok(/FEEL\.sys\(\(\)=>buy\(k\)\)/.test(m))});
+t('lábléc: az üzenet a főmenün felülre kerül (nem a FRISSÍTÉS/MEGOSZTÁS fölé), a lábléc saját réteg + biztonsági sáv',()=>{const c=rd('ui.css'),x=rd('js/mmhd.js');
+ ok(!/body\[data-mm="1"\] #toast\{top:auto/.test(c),'régi alsó szabály eltűnt');ok(/body\[data-mm="1"\] #toast\{top:calc\(env\(safe-area-inset-top[^}]*--mmToastTop[^}]*bottom:auto/.test(c));
+ ok(/#mm\.v3 \.m3f\{position:relative;z-index:\d[^}]*padding-bottom:env\(safe-area-inset-bottom/.test(x));
+ const D=boot().sb.THEMEDATA.HMM;ok(D.TOAST_TOP>=56&&D.TOAST_TOP<=96);ok(/--mmToastTop',hm\.TOAST_TOP/.test(rd('js/mm2.js')))});
+t('menü-markup: koppintható radar/plakett profil-jelvénnyel, rézcső-logó, CORE QUEST tábla, záróelemek, fúrógép-ikon, új lábléc',()=>{const g=boot();g.sb.showMM();const M=g.sb.MM2,h=M.html();
+ ok(/class="m3hl" role="button" tabindex="0" onclick="MM2\.open\('prof'\)"/.test(h),'a fejléc megnyitja a profilt');ok(/class="m3pb"/.test(h),'profil-jelvény');
+ ok(/class="m3pipe"/.test(h)&&/class="m3plq"/.test(h));eq((h.match(/class="m3lk [lr]"/g)||[]).length,2);ok(/class="m3drl"[^>]*style="left:[\d.]+%"/.test(h));
+ ok(/class="m3fb m3fu pr"[^>]*onclick="upd\(\)"/.test(h));ok(/class="m3fv"[^>]*>VERZIÓ:<b>v6\.13[^<]*• Core Quest<\/b>/.test(h),'verzió a VER-ből');ok(/m3fs pr" onclick="share\(\)"/.test(h));
+ ok(!/m3dot/.test(h),'nincs frissítés → nincs pötty');M.upd=true;const h2=M.html();ok(/m3fu pr up"/.test(h2)&&/class="m3dot"/.test(h2),'frissítésnél pulzáló keret + pötty');M.upd=false;
+ const P=rd('js/calm.js');ok(/'m3upd'/.test(P)&&/'m3dot'/.test(P),'Nyugodt kép megállítja')});
+t('fúrógép-ikon helye: 0–100 % közé szorítva, rossz bemenetre 0',()=>{const H=boot().sb.MMHD;eq(H.pos(0),0);eq(H.pos(100),100);eq(H.pos(150),100);eq(H.pos(-3),0);eq(H.pos(NaN),0);eq(H.pos('42.5'),42.5);eq(H.pos(Infinity),0)});
+t('téma-adat: sárgaréz #D4A359, befagyasztott; fájl az index.html-ben és a gyorsítótárban',()=>{const D=boot().sb.THEMEDATA.HMM;ok(Object.isFrozen(D));eq(D.BRASS,'#D4A359');ok(D.DUST_LOW<D.DUST&&D.EMBER_LOW<D.EMBER&&D.STEAM_LOW<=D.STEAM);
+ const h=rd('index.html'),s=rd('sw.js');ok(h.indexOf('js/mm2.js')<h.indexOf('js/mmhd.js'));ok(/'js\/mmhd\.js'/.test(s))});
+t('háttér-részecskék: előre lefoglalt Float32Array, a rajzban nincs foglalás; véges koordináták, korlátos darabszám',()=>{const H=boot().sb.MMHD,src=rd('js/mmhd.js');
+ const i=src.indexOf(' draw(x,cw,ch,dp,t,dt,tip,hi){'),j=src.indexOf('\n lamps(',i),b=src.slice(i,j);ok(i>0&&j>i);
+ ok(!/=>|new |\[\]|\{\}|`|\.push\(|\.splice\(|toFixed|'rgba\(/.test(b),'nincs foglalás a draw-ban');
+ const bad=[];const c={globalAlpha:1,fillStyle:'',strokeStyle:'',lineWidth:1,beginPath(){},fill(){},stroke(){},drawImage(){},
+  fillRect(...a){if(a.some(v=>!Number.isFinite(v)))bad.push('fillRect')},arc(...a){if(a.some(v=>!Number.isFinite(v)))bad.push('arc')},moveTo(...a){if(a.some(v=>!Number.isFinite(v)))bad.push('moveTo')},lineTo(...a){if(a.some(v=>!Number.isFinite(v)))bad.push('lineTo')}};
+ H.seed(800,1600,2,true);const n=H.count();const D=boot().sb.THEMEDATA.HMM;eq(n,D.DUST+D.EMBER+D.STEAM+D.SPARK);
+ for(let k=0;k<600;k++)H.draw(c,800,1600,2,k/30,1/30,[400,900],true);eq(bad.length,0,bad.join());ok(H.alive()<=n);eq(c.globalAlpha,1,'globalAlpha visszaállítva');
+ H.draw(c,800,1600,2,0,NaN,null,true);H.draw(c,800,1600,2,0,0,null,false);eq(bad.length,0);H.seed(400,800,1,false);ok(H.count()<n,'gyenge gépen kevesebb')});
+};

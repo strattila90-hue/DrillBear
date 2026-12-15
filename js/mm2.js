@@ -40,7 +40,11 @@ const IC={
  h:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M12 5.5v13M7 9h10" stroke="#2a1a08" stroke-width="1.2"/></svg>',
  t:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="3" fill="#f3a531"/><rect x="9" y="2.5" width="6" height="3.5" rx="1" fill="#ffd27a"/><path d="M8 12h8M8 16h8" stroke="#2a1a08" stroke-width="1.4"/></svg>',
  c:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M3 8l9-4.5L21 8v9l-9 4.5L3 17z"/><path d="M3 8l9 4.5L21 8M12 12.5v9" stroke="#2a1a08" stroke-width="1.3" fill="none"/></svg>',
- g:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg>'};
+ g:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg>',
+ /* v6.13: apró fúrógép a haladási csíkon, frissítés-nyíl, profil-jelvény */
+ rig:'<svg viewBox="0 0 44 22"><rect x="2" y="15" width="24" height="5" rx="2.5" fill="#3a2a1a" stroke="#1a1006"/><circle cx="6" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="14" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="22" cy="17.5" r="1.6" fill="#D4A359"/><rect x="3" y="6" width="25" height="9" rx="2" fill="#a8742c" stroke="#2a1a06"/><rect x="6" y="8" width="7" height="4" rx="1" fill="#ffd27a"/><rect x="9" y="2" width="3" height="5" fill="#5a3a14"/><path d="M28 5.5h4l10 5.5-10 5.5h-4z" fill="#cfcac0" stroke="#2a1a06"/><path d="M32 7.5l2 7M35.5 9l1.2 4" stroke="#6a5a48" stroke-width="1.1"/></svg>',
+ ref:'<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="#3a2203" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 3.5v5.2h-5.2z" fill="#3a2203"/></svg>',
+ pb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4" fill="#2a1a06"/><path d="M4.5 20.5c1.3-4 4.2-6 7.5-6s6.2 2 7.5 6z" fill="#2a1a06"/></svg>'};
 
 /* ---------- stílus (csak a #mm.v3-ra hat) ---------- */
 const CSS=`
@@ -182,7 +186,7 @@ const CSS=`
 .m3ln .m3k{height:calc(var(--u)*10);font-size:calc(var(--u)*3.8)!important}
 @media (prefers-reduced-motion:reduce){#mm.v3 *,#mm.v3 *::before,#mm.v3 *::after{animation:none!important}}
 `;
-function css(){if(typeof document==='undefined'||!document.createElement||!document.head)return;let s=document.getElementById&&document.getElementById('mm2Css');if(!s){s=document.createElement('style');s.id='mm2Css';document.head.appendChild(s)}if(s.textContent!==CSS)s.textContent=CSS}
+function css(){if(typeof document==='undefined'||!document.createElement||!document.head)return;let s=document.getElementById&&document.getElementById('mm2Css');if(!s){s=document.createElement('style');s.id='mm2Css';document.head.appendChild(s)}const c=CSS+(W.MMHD?MMHD.CSS:'');if(s.textContent!==c)s.textContent=c}
 
 /* ---------- adatok a játékállapotból ---------- */
 function data(){
@@ -197,24 +201,24 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
  const up=MM2.upd;
  return`<canvas id="mc"></canvas><div class="m3"><img class="m3hero" id="m3hero" alt="" src="assets/medve_hero.jpg" onload="MM2.place()"><div class="m3vig"></div>
 <div class="m3s">
- <div class="m3hud"><div class="m3hl"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div>
+ <div class="m3hud"><div class="m3hl" role="button" tabindex="0" onclick="MM2.open('prof')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MM2.open('prof')}" aria-label="${L('Profil és statisztika','Profile and statistics')}"><div class="m3rw"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div><span class="m3pb" aria-hidden="true">${IC.pb}</span></div>
   <div class="st m3dp"><span class="m3dl" id="m3d1">${L('MÉLYSÉG','DEPTH')}: <b>${dist(o.d)}</b></span><span class="m3dl l2" id="m3d2">${L('TALAJ','GROUND')}: <b>${esc(o.ground)}</b></span><div class="m3seg" aria-hidden="true">${seg}</div></div></div>
   <div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div></div>
- <div class="m3t"><h1 class="m3lg" aria-label="DRILL UP"><span class="mt">DRILL UP</span><span class="rv" aria-hidden="true">DRILL UP</span><span class="sc" aria-hidden="true">DRILL UP</span><span class="lv" aria-hidden="true">DRILL UP</span></h1>
-  <div class="m3sub"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div>
+ <div class="m3t"><div class="m3lw"><span class="m3pipe" aria-hidden="true"><i></i></span><h1 class="m3lg" aria-label="DRILL UP"><span class="mt">DRILL UP</span><span class="rv" aria-hidden="true">DRILL UP</span><span class="sc" aria-hidden="true">DRILL UP</span><span class="lv" aria-hidden="true">DRILL UP</span></h1></div>
+  <div class="m3plq"><div class="m3sub"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
  <div class="m3sp" id="m3sp"></div>
  <div class="m3c">
-  <button class="m3go pr" onclick="MM2.go()"><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
+  <button class="m3go pr" onclick="MM2.go()"><span class="m3lk l" aria-hidden="true"></span><span class="m3lk r" aria-hidden="true"></span><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
   <div class="m3g">
    <button class="st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>
    <button class="st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
    <button class="st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
    <button class="st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
-  <div class="st m3p" role="group"><h3>${L('ÚT A MAGIG','WAY TO THE CORE')} • ${pct(o.core)}</h3><div class="m3bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${o.core.toFixed(3)}"><i style="width:${Math.max(o.core,.4)}%"></i></div><p>${L('Rekord','Record')}: ${dist(o.mx)} (${num(RK()/1e3)} km)</p></div>
+  <div class="st m3p" role="group"><h3>${L('ÚT A MAGIG','WAY TO THE CORE')} • ${pct(o.core)}</h3><div class="m3bw"><div class="m3bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${o.core.toFixed(3)}"><i style="width:${Math.max(o.core,.4)}%"></i></div><span class="m3drl" aria-hidden="true" style="left:${W.MMHD?MMHD.pos(o.core):o.core}%">${IC.rig}</span></div><p>${L('Rekord','Record')}: ${dist(o.mx)} (${num(RK()/1e3)} km)</p></div>
   <div class="st m3e">${IC.chip}<div class="x" id="m3eq"><b>${L('FÚRÓFEJ','DRILL HEAD')}:</b> ${esc(o.eq[0])}<i>•</i>${esc(o.eq[1])}<i>•</i>${esc(o.eq[2])}</div></div>
-  <div class="m3f"><button class="st m3r pr" onclick="MM2.open('prof')" aria-label="${L('Profil / fiók','Profile / account')}">${IC.prof}</button>
-   <button class="m3v${up?' up':''}" onclick="upd()" title="${L('Frissítés keresése','Check for updates')}">${up?IC.upd:IC.ok}${ver()}<span style="opacity:.7">•</span>${up?L('Frissítés elérhető','Update available'):L('Ez a legfrissebb verzió','This is the latest version')}</button>
-   <button class="st m3r pr" onclick="share()" aria-label="${L('Megosztás','Share')}">${IC.share}</button></div>
+  <div class="m3f"><button class="m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b>${ver()} • Core Quest</b></div>
+   <button class="st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
  </div>
 </div>
 <div id="m3w"></div></div>`}
@@ -244,7 +248,7 @@ const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
  css,html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
- after(){try{css();MM2.fit('m3d1');MM2.fit('m3d2');MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()});MM2.chk()}catch(e){}},
+ after(){try{css();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fit('m3d1');MM2.fit('m3d2');MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()});MM2.chk()}catch(e){}},
  fit(id){const el=document.getElementById(id);if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7){f-=.25;el.style.fontSize=f+'px'}},
  place(){try{const sp=document.getElementById('m3sp'),h=document.getElementById('m3hero'),m=document.querySelector('#mm .m3');if(!sp||!h||!m)return;const s=sp.getBoundingClientRect(),r=m.getBoundingClientRect(),A=900/638;
   const hh=cl(s.height*1.9,r.width*.55,r.width*1.1/A),w=hh*A,top=s.top-r.top+s.height/2-hh*.52,left=(r.width-w)/2;
@@ -256,7 +260,7 @@ const MM2={upd:false,tip:null,cur:null,
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   w.innerHTML=k==='gar'?modal(L('Garázs & fejlesztés','Garage & upgrades'),IC.garage,garage()):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  close(){MM2.cur=null;const w=document.getElementById('m3w');if(w)w.innerHTML=''},
- buy(k){const b=document.getElementById('m3mb'),st=b?b.scrollTop:0;try{buy(k)}catch(e){}
+ buy(k){const b=document.getElementById('m3mb'),st=b?b.scrollTop:0;try{if(W.FEEL&&FEEL.sys)FEEL.sys(()=>buy(k));else buy(k)}catch(e){}
   // a menü újrarajzolása (pénz, felszerelés), majd a garázs ugyanott nyílik meg újra
   showMM();MM2.open('gar');const b2=document.getElementById('m3mb');if(b2)b2.scrollTop=st;const c=document.getElementById('m3p-'+k);if(c)c.classList.add('fl')},
  shop(){MM2.close();hideMM();try{tab=1;view()}catch(e){}},
@@ -265,11 +269,13 @@ const MM2={upd:false,tip:null,cur:null,
  bg:{key:'',rock:null,glow:null,parts:[],t0:0,last:0},
  draw(c,ts){const w=c.clientWidth,h=c.clientHeight;if(w<10||h<10)return;const dp=Math.min(1.5,typeof DPR==='function'?DPR():(W.devicePixelRatio||1));
   const cw=Math.round(w*dp),ch=Math.round(h*dp),B=MM2.bg;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
-  const hi=!(W.Gov&&Gov.dust&&!Gov.dust()),key=cw+'x'+ch;if(B.key!==key){B.key=key;build(cw,ch,dp);B.parts=[];seedP(cw,ch,dp,hi)}
+  const hi=!(W.Gov&&Gov.dust&&!Gov.dust()),key=cw+'x'+ch;if(B.key!==key){B.key=key;build(cw,ch,dp);B.parts=[];if(W.MMHD)MMHD.seed(cw,ch,dp,hi);else seedP(cw,ch,dp,hi)}
   const x=c.getContext('2d'),t=ts/1000,dt=B.last?Math.min(.05,(ts-B.last)/1000):.03;B.last=ts;
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(B.rock,0,0);
   x.globalCompositeOperation='lighter';/* v5.93: a teljes képernyős izzás lassan és alig pulzál (laptopon villogásnak hatott); Nyugodt képnél állandó */const cm=W.CALM&&CALM.on()?0:1;x.globalAlpha=.8+.05*cm*Math.sin(t*.6);x.drawImage(B.glow,0,0);x.globalAlpha=.24+.03*cm*Math.sin(t*.45+2);x.drawImage(B.glow,0,0);x.globalAlpha=1;
-  // szikrák a fúrófejnél
+  /* v6.13: Float32Array-részecsketár (por, parázs, gőz, szikra) – képkockánként foglalás nélkül */
+  if(W.MMHD){MMHD.draw(x,cw,ch,dp,t,dt,MM2.tip,hi);x.globalCompositeOperation='source-over';return}
+  // szikrák a fúrófejnél (tartalék út)
   const tp=MM2.tip;if(tp&&Math.random()<(hi?.9:.35))for(let i=0;i<2;i++){const a=-Math.PI*(.15+Math.random()*.75),s=(60+Math.random()*160)*dp;B.parts.push({k:2,x:tp[0]*dp,y:tp[1]*dp,vx:Math.cos(a)*s*(Math.random()<.3?-.4:1),vy:Math.sin(a)*(60+Math.random()*150)*dp,r:(.7+Math.random()*1.1)*dp,l:0,m:.35+Math.random()*.6})}
   const P=B.parts;for(let i=P.length-1;i>=0;i--){const p=P[i];
    if(p.k===0){p.x+=(p.vx+Math.sin(t*.7+p.ph)*4*dp)*dt;p.y+=p.vy*dt;if(p.y<-10){p.y=ch+10;p.x=Math.random()*cw}x.fillStyle=`rgba(210,190,165,${(p.a*(.6+.4*Math.sin(t*2+p.ph))).toFixed(3)})`;x.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}
@@ -298,7 +304,8 @@ function build(W2,H2,R){const B=MM2.bg;let seed=7;const rnd=()=>{seed=(seed*1680
  x.lineJoin=gx.lineJoin='round';x.lineCap=gx.lineCap='round';
  cr.forEach(o=>{x.strokeStyle='#0a0503';x.lineWidth=o.w*2.4;path(x,o);x.stroke()});
  cr.forEach(o=>{path(gx,o);gx.strokeStyle='rgba(255,70,10,.22)';gx.lineWidth=o.w*5;gx.stroke();gx.strokeStyle='rgba(255,120,25,.75)';gx.lineWidth=o.w*1.6;gx.stroke();gx.strokeStyle='rgba(255,225,140,.85)';gx.lineWidth=o.w*.5;gx.stroke()});
- [[.1,.9,.5],[.95,.85,.45]].forEach(([fx,fy,r])=>{const q2=gx.createRadialGradient(W2*fx,H2*fy,0,W2*fx,H2*fy,side*r*1.6);q2.addColorStop(0,'rgba(255,90,20,.2)');q2.addColorStop(1,'rgba(255,60,0,0)');gx.fillStyle=q2;gx.fillRect(0,0,W2,H2)})}
+ [[.1,.9,.5],[.95,.85,.45]].forEach(([fx,fy,r])=>{const q2=gx.createRadialGradient(W2*fx,H2*fy,0,W2*fx,H2*fy,side*r*1.6);q2.addColorStop(0,'rgba(255,90,20,.2)');q2.addColorStop(1,'rgba(255,60,0,0)');gx.fillStyle=q2;gx.fillRect(0,0,W2,H2)});
+ if(W.MMHD)MMHD.lamps(gx,W2,H2,side)}
 function ember(cw,ch,R,init){return{k:1,x:(Math.random()<.5?Math.random()*.3:.7+Math.random()*.3)*cw,y:init?ch*(.4+Math.random()*.6):ch*(.8+Math.random()*.25),vx:(Math.random()-.5)*14*R,vy:-(14+Math.random()*30)*R,r:(.8+Math.random()*1.6)*R,l:0,m:2.5+Math.random()*4,ph:Math.random()*6.28}}
 function seedP(cw,ch,R,hi){const P=MM2.bg.parts,nd=hi?50:14,ne=hi?40:10;for(let i=0;i<nd;i++)P.push({k:0,x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*6*R,vy:-(2+Math.random()*6)*R,r:(.6+Math.random()*1.6)*R,a:.15+Math.random()*.35,ph:Math.random()*6.28});for(let i=0;i<ne;i++)P.push(ember(cw,ch,R,true))}
 if(typeof addEventListener==='function')addEventListener('resize',()=>{if(MM2.on()){MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()}});
