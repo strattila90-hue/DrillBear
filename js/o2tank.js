@@ -54,7 +54,7 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
   if(O2.vent>0&&typeof pr!=='undefined'&&Array.isArray(pr)&&V.rx!=null){const k=O2.vent/.7,n=V.dt*60*(1.2+2*k);
    const sp=lw(O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05),up=[vx,vy];
    for(let i=0;i<n+Math.random()*.6;i++){const l0=.5+Math.random()*.4;
-    pr.push({t:'du',x:V.rx+(sp[0]-V.cx)/V.K,y:V.ry+(sp[1]-V.cy)/V.K,vx:up[0]*(3+Math.random()*2)+(Math.random()-.5)*1.4,vy:up[1]*(3+Math.random()*2)+(Math.random()-.5)*1.4,l:l0,L0:l0,r0:2+Math.random()*3,col:'238,242,246'})}}}};
+    PP.du(pr,V.rx+(sp[0]-V.cx)/V.K,V.ry+(sp[1]-V.cy)/V.K,up[0]*(3+Math.random()*2)+(Math.random()-.5)*1.4,up[1]*(3+Math.random()*2)+(Math.random()-.5)*1.4,l0,2+Math.random()*3,'238,242,246')}}}};
 W.O2=O2;
 if(W.on){on('frame',dt=>{try{O2.upd(dt)}catch(e){}});on('world.front',V=>{try{O2.draw(V)}catch(e){if(W.DBG)DBG.err='o2: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

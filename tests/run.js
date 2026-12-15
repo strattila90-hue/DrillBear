@@ -624,7 +624,7 @@ t('fókusz: modul betölt, a műhely-választás és az alfül-váltás kér fó
 
 t('vízbetörés (v5.93): csendes – nincs kisfilm, nincs értesítő sáv, nincs üzenet (a játék nem áll meg)',()=>{const g=boot(),C=g.sb.CUT,B=g.sb.BAN;g.T.S.set.cut=1;C.last={};g.T.EV('drv.water');ok(!C.on,'nem indult kisfilm');eq(B.txt||'','');const m0=g.T.S.log?g.T.S.log.length:0;g.sb.DRV.on('water',g.sb.DRV.st());ok(!JSON.stringify(g.T.S.log||[]).includes('Vízbetörés: nyomás'))});
 t('géptest: a rátétek a test mátrixát használják; a forgás tükrözött gépnél is helyes',()=>{const g=boot(),vm=require('vm');const r=(a,b,c,d)=>vm.runInContext('bodyRot',g.sb)({bm:{a,b,c,d}});near(r(10,0,0,10),0,1e-9);near(r(-10,0,0,10),0,1e-9);const q=Math.PI/6;near(r(10*Math.cos(q),10*Math.sin(q),-10*Math.sin(q),10*Math.cos(q)),q,1e-9);near(r(-10*Math.cos(q),-10*Math.sin(q),-10*Math.sin(q),10*Math.cos(q)),q,1e-9);
- const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/const m=BMX;if\(m\)return\[m\.a\*a\+m\.c\*b\+m\.e/.test(src));ok(/V\.bm=BMX/.test(src));ok(/bodyRot\(V\)/.test(require('fs').readFileSync(__dirname+'/../js/statgen.js','utf8')))});
+ const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/const m=BMX(?:,o=LWR\[[^\]]+\])?;if\(m\)(?:return\[|\{o\[0\]=)m\.a\*a\+m\.c\*b\+m\.e/.test(src),'lw: a test mátrixa (v6.13: gyűrűpufferbe írva)');ok(/V\.bm=BMX/.test(src));ok(/bodyRot\(V\)/.test(require('fs').readFileSync(__dirname+'/../js/statgen.js','utf8')))});
 
 t('domború hatás: a gép-rétegre (OUTL) hengeres fény-árnyék kerül, csak a gép képpontjaira, gyorsítótárazott gradiensekkel; leggyengébb minőségen kimarad',()=>{const g=boot(),vm=require('vm');ok(typeof vm.runInContext('DOME',g.sb)==='function');const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/draw\(c\);(?:\/\*[^*]*\*\/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null;if\(HM\)HM\.props\(c\);)?DOME\(c,m,bx,by\);/.test(src),'a DOME közvetlenül a gép rajza után (v6.00: Dioráma módban előtte a gép kiegészítői)');ok(/function DOME\(c,m,bx,by\)\{if\(window\.Gov&&Gov\.q<1\)return;/.test(src));ok(/source-atop/.test(src.slice(src.indexOf('function DOME'),src.indexOf('function DOME')+900)));ok(/grad\(c,'domeV3'/.test(src));ok(/grad\(c,'headV2'/.test(src)&&/grad\(c,'headR2'/.test(src)&&/grad\(c,'headS2'/.test(src),'a fúrófejnek is van domború árnyékolása')});
 group('Z18) v5.77: szabad nézelődés a világban (húzás, csippentés, görgő), tétlenség után visszaáll');
@@ -836,4 +836,5 @@ require('./hd610')({group,t,eq,near,ok,boot});
 require('./hd611')({group,t,eq,near,ok,boot});
 require('./hd612')({group,t,eq,near,ok,boot});
 require('./hd613')({group,t,eq,near,ok,boot});
+require('./perf613')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

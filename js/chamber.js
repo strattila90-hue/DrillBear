@@ -22,7 +22,7 @@ const CH={g:0,cx:0,cd:0,act:0,MAXN:60,
    const gr=x.createRadialGradient(X,Y,0,X,Y,rx);gr.addColorStop(0,'#0c0907');gr.addColorStop(.75,'#17110c');gr.addColorStop(1,'#241a12');x.fillStyle=gr;x.fill();x.lineWidth=Math.max(2,K*.28);x.strokeStyle='rgba(0,0,0,.55)';x.stroke();x.lineWidth=Math.max(1,K*.12);x.strokeStyle=lc;x.globalAlpha=.55;x.stroke();x.globalAlpha=1}
   x.restore();
   // por és omló kő a kifúrás alatt
-  if(CH.act&&CH.g<1&&typeof pr!=='undefined'&&Math.random()<V.dt*26){const a=Math.random()*6.283,g=CH.g;pr.push({x:CH.cx+Math.cos(a)*13.2*g,y:CH.cd+Math.sin(a)*3.2*g,vx:(Math.random()-.5)*1.5,vy:-.2,l:1.3,L0:1.3,r0:3+Math.random()*3,col:typeof hexRgb==='function'?hexRgb(typeof mix==='function'?mix(lc,'#d8c8b0',.4):'#b09878'):'176,152,120',t:'du'})}}};
+  if(CH.act&&CH.g<1&&typeof pr!=='undefined'&&Math.random()<V.dt*26){const a=Math.random()*6.283,g=CH.g;PP.du(pr,CH.cx+Math.cos(a)*13.2*g,CH.cd+Math.sin(a)*3.2*g,(Math.random()-.5)*1.5,-.2,1.3,3+Math.random()*3,typeof hexRgb==='function'?hexRgb(typeof mix==='function'?mix(lc,'#d8c8b0',.4):'#b09878'):'176,152,120')}}};
 W.CH=CH;
 if(typeof on==='function')on('world.back',V=>{try{CH.draw(V)}catch(e){}});
 })(typeof window!=='undefined'?window:globalThis);
