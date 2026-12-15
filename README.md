@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.14 – Steampunk main menu, no more covered footer
+- **Messages no longer cover the menu**: while the main menu is open, in-game notifications pause and any visible one disappears at once; the latest one appears shortly after the menu closes. System messages (update check, share, purchases from the menu) still show, just below the top header – never over the footer.
+- **HD-2D main menu**: dark bronze and steel plates with brushed-brass (#D4A359) frames and rivets, a copper-pipe frame with a small pressure gauge around the DRILL UP logo, a riveted CORE QUEST plaque, a full-width brass CONTINUE button with side latches, and a small drill machine riding the glowing magma bar on the "Way to the core" card.
+- **Living cave background**: slowly rising steam, dust, embers and drill sparks in a preallocated particle pool (no per-frame allocation), plus the warm glow of hanging mine lamps; fewer particles on slower devices.
+- **Clean footer**: ↻ UPDATE · VERSION · SHARE, with a safe-area margin at the bottom. When a new version is waiting, the update button gets a softly pulsing frame and a green dot (steady with Calm view).
+- **Profile at a tap**: the sonar dial and depth plaque now open the profile, marked by a small brass profile badge.
+
 ## v6.13 – Sharp HD-2D diorama, smoother controls, leaner main loop
 - **Sharp native resolution**: in Auto mode the Diorama world is drawn at the screen's full density. If a phone can't keep up, the resolution steps down gradually (native → 2× → 1.5×, with hysteresis), and nothing in the picture is ever switched off. Settings has a new **"Force native resolution"** switch.
 - **Pixel-art machine, one post pass**: the machine is drawn on its own pixel grid and scaled up by a whole number without smoothing, so it stays crisp. Its outline, directional cast shadow, rim light and colour grade are now combined in a single buffer with one upscale (about 5 ms less per frame). The workers at the base get the same rim light and cast shadow.
