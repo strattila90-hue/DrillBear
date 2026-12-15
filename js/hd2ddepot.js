@@ -10,6 +10,7 @@ const DG=W.DG,DX=W.DX;if(!DG||!DX)return;W.MODS=W.MODS||[];W.MODS.push('hd2ddepo
 const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const lvR=k=>{try{return Math.max(0,(S.bd&&S.bd[k])|0)}catch(e){return 0}};// nyers szint (0..19) – a mozdony generációihoz
 const lvl=k=>{try{return Math.min(6,Math.max(0,(S.bd&&S.bd[k])|0))}catch(e){return 0}};
 // ---- vetítés (modulszintű állapot, képkockánként nincs allokáció) ----
 let s=8,ox=0,oy=0,PX=0,PY=0;
@@ -133,13 +134,13 @@ function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();ground(c,t,PW
 function puff(c,t,x,y,z,ph,k,i){const q=(ph+k/5+i*.37)%1;P(x,y,z+q*4);c.globalAlpha=t.STEAM_A*(1-q)*(q<.1?q/.1:1);c.fillStyle=t.STEAM;c.beginPath();c.arc(PX-q*s*1.5,PY,s*(.4+q*1.4),0,7);c.fill()}
 function ore(c,t,T,lb,sp){if(sp<.03)return;const b=t.BELT,n=lb>=3?2:1,len=b[2]-b[0],ph=DG.bph*(.6+lb*.15)*4;c.globalAlpha=Math.min(1,sp*1.6);
  for(let k=0;k<n;k++)for(let q=(ph%2.2);q<len;q+=2.2){if(b[0]+q>t.PROC[0]-.3&&b[0]+q<t.PROC[0]+t.PROC[1]+.3)continue;P(b[0]+q,b[1]+k*2.4+b[4]*.5,b[5]+.5);c.fillStyle=t.ORE[((q*3)|0)%3];c.fillRect(PX-s*.4,PY-s*.35,s*.8,s*.55);c.fillStyle=t.ORE[2];c.fillRect(PX-s*.25,PY-s*.35,s*.3,s*.18)}c.globalAlpha=1}
-function wagon(c,t,y,type,loaded,WL,i){const x=t.RAIL_X-1.3,l=(WL||t.WAG_L)-.6,C=type===0?t.WOOD:type===1?t.CC[0]:t.CC[1];
- box(c,x+.2,y,.3,2.2,l,.5,t.IRON);box(c,x,y,.8,2.6,l,1.6,C);vlinesL(c,x,y,.8,2.6,l,1.6,.7,'rgba(0,0,0,.25)');for(let i=0;i<4;i++){const wy=y+.8+(i%2)*1+(i<2?0:l-2.6);discX(c,x+2.61,wy,.45,.4,10,0,0,t.IRON[0]);discX(c,x+2.62,wy,.45,.15,6,0,0,t.IRON[2])}
+function wagon(c,t,y,type,loaded,WL,i){const wa=W.HLOCO&&!ICO?-HLOCO.S/.4:0,x=t.RAIL_X-1.3,l=(WL||t.WAG_L)-.6,C=type===0?t.WOOD:type===1?t.CC[0]:t.CC[1];
+ box(c,x+.2,y,.3,2.2,l,.5,t.IRON);box(c,x,y,.8,2.6,l,1.6,C);vlinesL(c,x,y,.8,2.6,l,1.6,.7,'rgba(0,0,0,.25)');for(let i=0;i<4;i++){const wy=y+.8+(i%2)*1+(i<2?0:l-2.6);discX(c,x+2.61,wy,.45,.4,10,0,wa,t.IRON[0]);if(!ICO)spokesX(c,x+2.615,wy,.45,.3,wa,t.IRON[2]);discX(c,x+2.62,wy,.45,.15,6,0,0,t.IRON[2])}
 if(W.HBULK&&!ICO){HBULK.load(c,PJ,t,x,y,l,+loaded||0,i|0);return}
  if(loaded){c.fillStyle=t.ORE[1];c.beginPath();mv(c,x+.2,y+.3,2.4);ln(c,x+2.4,y+.3,2.4);ln(c,x+2.4,y+l-.3,2.4);ln(c,x+.2,y+l-.3,2.4);c.closePath();c.fill();
   for(let k=0;k<8;k++){P(x+.5+hs(k)*1.6,y+.6+hs(k+9)*(l-1.2),2.6);c.fillStyle=t.ORE[k%3];c.fillRect(PX,PY,s*.5,s*.35)}}}
 const LBODY=[null,null,null,null];// a mozdony testszínei típusonként (egyszer készülnek)
-function loco(c,t,y,lm,T,mv0){const li=lm<1?0:lm<3?1:lm<5?2:3,x=t.RAIL_X-1.4,l=t.LOCO_L,K=t.LOCO[li],I=t.IRON,WH=t.WHEEL,B=t.BRS;let body=LBODY[li];if(!body)body=LBODY[li]=Object.freeze([K[0],I[1],I[2]]);
+function loco(c,t,y,lm,T,mv0){if(W.HLOCO&&t.LOCOT){HLOCO.draw(c,t,KIT,y,lm);return}lm=Math.min(6,lm);const li=lm<1?0:lm<3?1:lm<5?2:3,x=t.RAIL_X-1.4,l=t.LOCO_L,K=t.LOCO[li],I=t.IRON,WH=t.WHEEL,B=t.BRS;let body=LBODY[li];if(!body)body=LBODY[li]=Object.freeze([K[0],I[1],I[2]]);
  const xs=x+2.6,ang=-(DG.t*(mv0?6:0))%6.2832;// a jobb oldal síkja (itt forognak a kerekek)
  box(c,x+.2,y,.3,2.4,l,.6,I);
  if(li===0){// gőzmozdony: füstszekrény, kazán aranyabroncsokkal, gőz- és homokdóm, tölcséres kémény, kabin, pályakotró, piros kerekek hajtórúddal
@@ -220,7 +221,7 @@ function sign(x,txt,cx,cy){x.font='700 11px Georgia,serif';const w=x.measureText
 // a vetített pont CSS-képpontban (k = puffer-képpont / CSS-képpont)
 function css(x,y,z,k){P(x,y,z);PX/=k;PY/=k}
 // v6.05: rajzeszközök a kosz- és élet-modulnak (js/hd2ddirt.js)
-const KIT={PJ,box,quad,mv,ln,cylV,puff},DIRT=()=>W.HDIRT||null;
+const KIT={PJ,box,quad,mv,ln,cylV,puff,discX,discY,spokesX,winR,winL},DIRT=()=>W.HDIRT||null;
 // ---- fő rajz ----
 const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
  on(){return !!(W.THEME&&THEME.hd()&&D())},
@@ -252,11 +253,14 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   {const G=DIRT();if(G)G.dyn(c,t,KIT,tt)}
   {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
   // vonat: a mozdony orra itthon a daru mellett, indulás a −y irányba
-  const f=T?T.f:0,ld=!!(T&&T.loaded),mvv=f>0&&f<1,WL=Math.min(t.WAG_L,(t.PH-t.HOME_Y-t.LOCO_L-.5)/N),yN=t.HOME_Y-f*(t.HOME_Y+t.LOCO_L+N*WL+24),wt=lv<2?0:lv<4?1:2;
+  const lmR=lvR('m'),LL=W.HLOCO&&t.LOCOT?HLOCO.len(lmR):t.LOCO_L,f=T?T.f:0,ld=!!(T&&T.loaded),mvv=f>0&&f<1,WL=Math.min(t.WAG_L,(t.PH-t.HOME_Y-LL-.5)/N),yN=t.HOME_Y-f*(t.HOME_Y+LL+N*WL+24),wt=lv<2?0:lv<4?1:2;
   // a kocsik töltöttsége: itthon a daru tölti (HB.wf), úton a valódi elszállított mennyiség (S.tw.kg)
   const FT=HB?(home?HB.wf:ld?Math.min(1,(+(S.tw&&S.tw.kg)||0)/capV):0):(ld?1:0);
-  {const iw=Math.min(N-1,Math.floor((HB?HB.wf:0)*N));craneState(t,t.RAIL_X,yN+t.LOCO_L+iw*WL+WL*.5,HB?HB.pileH(HB.pileR(HB.pileFrac(stk,DEP.val('s'),capV,HB.wf))):0,2.4)}
-  tower(c,t);loco(c,t,yN,lm,tt,mvv);for(let i=0;i<N;i++)wagon(c,t,yN+t.LOCO_L+i*WL,wt,HB?Math.max(0,Math.min(1,FT*N-i)):ld,WL,i);
+  {const iw=Math.min(N-1,Math.floor((HB?HB.wf:0)*N));craneState(t,t.RAIL_X,yN+LL+iw*WL+WL*.5,HB?HB.pileH(HB.pileR(HB.pileFrac(stk,DEP.val('s'),capV,HB.wf))):0,2.4)}
+  if(W.HLOCO&&t.LOCOT){HLOCO.time(tt);HLOCO.step(dt,yN,lmR,tt)}
+  tower(c,t);loco(c,t,yN,lmR,tt,mvv);for(let i=0;i<N;i++)wagon(c,t,yN+LL+i*WL,wt,HB?Math.max(0,Math.min(1,FT*N-i)):ld,WL,i);
+  if(f>0){P(t.RAIL_X,yN+LL+N*WL-.55,1.5);c.fillStyle=(tt*2|0)%2?'#ff5a3a':'#8a2a1a';c.fillRect(PX-s*.3,PY-s*.3,s*.6,s*.6)}// zárjelző a szerelvény végén
+  if(W.HLOCO&&t.LOCOT)HLOCO.fx(c,t,KIT);
   jib(c,t);for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]>=t.RAIL_X)tree(c,q[0],q[1],i)}
   // éjszaka: sötétítés, majd lámpa- és ablakfény
   // nappal: meleg, aranyos tónus (a látványterv „délutáni” fénye); éjjel: holdfény – a színek kékesek lesznek, de telítettek maradnak
@@ -275,23 +279,24 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   css(yd[0],yd[1]+yd[3],0,kk);const sL=PX;css(yd[0]+yd[2],yd[1],0,kk);const sR=PX;css(yd[0],yd[1],8,kk);const sT=PY;css(yd[0]+yd[2],yd[1]+yd[3],0,kk);const sB=PY;
   hit('s',sL,sT,sR-sL,sB-sT,0);css(yd[0]+yd[2]*.5,yd[1]+yd[3]*.5,8.5,kk);badge(x,'s',PX,Math.max(12,PY),tt);
   css(bt[0],bt[1]+bt[4],0,kk);const b0x=PX,b0y=PY;css(bt[2],bt[1],bt[5]+1,kk);hit('b',Math.min(b0x,PX),Math.min(b0y,PY)-10,Math.abs(PX-b0x),Math.abs(PY-b0y)+20,0);css((bt[0]+bt[2])/2,bt[1],bt[5]+2.6,kk);badge(x,'b',PX,PY,tt);
-  const rx=t.RAIL_X;if(f<1){css(rx+1.5,yN,0,kk);const mx0=PX,my0=PY;css(rx-1.5,yN+t.LOCO_L,4,kk);hit('m',Math.min(mx0,PX),Math.min(my0,PY),Math.abs(PX-mx0),Math.abs(PY-my0),1);
-   css(rx,yN+t.LOCO_L*.8,5.4,kk);if(PY>10)badge(x,'m',PX,PY,tt)}
-  {css(rx+1.5,yN+t.LOCO_L,0,kk);const vx0=PX,vy0=PY;css(rx-1.5,yN+t.LOCO_L+N*WL,3,kk);hit('v',Math.min(vx0,PX),Math.min(vy0,PY),Math.abs(PX-vx0),Math.abs(PY-vy0),0);
-   css(rx,Math.min(t.PH-2,yN+t.LOCO_L+N*WL*.5),3.6,kk);badge(x,'v',PX,Math.max(12,Math.min(h-12,PY)),tt)}
+  const rx=t.RAIL_X;if(f<1){css(rx+1.5,yN,0,kk);const mx0=PX,my0=PY;css(rx-1.5,yN+LL,4,kk);hit('m',Math.min(mx0,PX),Math.min(my0,PY),Math.abs(PX-mx0),Math.abs(PY-my0),1);
+   css(rx,yN+LL*.8,5.4,kk);if(PY>10)badge(x,'m',PX,PY,tt)}
+  {css(rx+1.5,yN+LL,0,kk);const vx0=PX,vy0=PY;css(rx-1.5,yN+LL+N*WL,3,kk);hit('v',Math.min(vx0,PX),Math.min(vy0,PY),Math.abs(PX-vx0),Math.abs(PY-vy0),0);
+   css(rx,Math.min(t.PH-2,yN+LL+N*WL*.5),3.6,kk);badge(x,'v',PX,Math.max(12,Math.min(h-12,PY)),tt)}
  }};
 // ---- v6.05 D2: pixel-art ikonok a felülethez – a dioráma saját mini-modelljei (gép, műhely, mozdony, kocsi, konténerek, törő) ----
 // egyszer készülnek (típusonként, a mozdony szintcsoportja szerint), adat-URL-ként; ha nincs vászon, üres szöveg (a hívó az emojit hagyja)
 let ICO=false;const ICN={};
+const ICL=[48,5,2.2,3,10,5.6];// a mozdony ikonjának befoglalója generációnként (ide íródik)
 const ICB={m:[11.5,35,3,13,6,7],d:[10.5,19.5,4.5,17.5,19,11],l:[48,4.2,2.2,3,10,5.6],v:[48,3.2,1.4,2.6,6.6,3],s:[3,2.6,2.4,6,5.4,5.2],b:[5,1.3,1.8,10,3.2,4.4]};
 function icoDraw(c,t,k,lm){const I=t.IRON;
  if(k==='m')machine(c,t);else if(k==='d')workshop(c,t,false);else if(k==='l')loco(c,t,0,lm,0,false);else if(k==='v'){ICO=true;try{wagon(c,t,0,1,1,6.6,0)}finally{ICO=false}}
  else if(k==='s'){box(c,0,2.8,0,6,2.4,2.6,t.CC[1]);vlinesL(c,0,2.8,0,6,2.4,2.6,.5,'rgba(0,0,0,.25)');box(c,0,0,0,6,2.4,2.6,t.CC[0]);vlinesL(c,0,0,0,6,2.4,2.6,.5,'rgba(0,0,0,.25)');box(c,0,1.4,2.6,6,2.4,2.6,t.CC[2]);vlinesL(c,0,1.4,2.6,6,2.4,2.6,.5,'rgba(0,0,0,.25)')}
  else if(k==='b'){for(let q=.5;q<10;q+=3)box(c,q,.9,0,.3,.3,1.2,I);box(c,0,.6,1.2,10,1.6,.35,I);for(let q=.6;q<9.6;q+=.9){P(q,1.4,1.6);c.fillStyle=t.ORE[(q*3|0)%3];c.fillRect(PX-s*.35,PY-s*.3,s*.7,s*.5)}
   box(c,3,0,0,4,2.8,2.8,I);box(c,2.9,-.1,2.8,4.2,3,.25,t.BRS);discY(c,5,2.82,1.5,.9,16,.18,0,t.BRS[1]);discY(c,5,2.83,1.5,.5,12,0,0,t.BRS[0]);discY(c,5,2.84,1.5,.18,8,0,0,I[1])}}
-HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)return'';const t=D();if(k==='t')k='l';const B=ICB[k];if(!B)return'';lm=lm|0;const li=k==='l'?(lm<1?0:lm<3?1:lm<5?2:3):0,key=k+li;
+HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)return'';const t=D();if(k==='t')k='l';const B=ICB[k];if(!B)return'';lm=lm|0;const HL=W.HLOCO&&t.LOCOT,li=k==='l'?(HL?HLOCO.tier(lm):lm<1?0:lm<3?1:lm<5?2:3):0,key=k+li;if(k==='l'&&HL){const Lt=t.LOCOT[li].L;ICL[1]=Lt*.5;ICL[4]=Lt+1;ICL[5]=t.LOCOT[li].k==='fusion'?5.4:li>=5?5:5.6}const BB=k==='l'&&HL?ICL:B;
  if(ICN[key]===undefined){ICN[key]='';const W0=t.ICO_W,H0=t.ICO_H,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const c=cv.getContext&&cv.getContext('2d');if(!c||!cv.toDataURL)return'';
-  const s0=s,o0=ox,p0=oy,j0=PJ.s;try{const e=B[3]+B[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+B[5]));ox=W0/2-(B[0]-B[1])*s;oy=H0/2-(B[0]+B[1])*s*.5+B[2]*s;PJ.s=s;icoDraw(c,t,k,li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0;PJ.s=j0}}
+  const s0=s,o0=ox,p0=oy,j0=PJ.s;try{const e=BB[3]+BB[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+BB[5]));ox=W0/2-(BB[0]-BB[1])*s;oy=H0/2-(BB[0]+BB[1])*s*.5+BB[2]*s;PJ.s=s;icoDraw(c,t,k,HL&&k==='l'?t.LOCOT[li].lm:li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0;PJ.s=j0}}
  return ICN[key]?'<img class="pxi" src="'+ICN[key]+'" width="'+t.ICO_W+'" height="'+t.ICO_H+'" alt="" aria-hidden="true">':''}catch(e){HD.err='ico: '+e.message;return''}};
 W.HDEP=HD;
 // a depó rajza: Dioráma módban az izometrikus dioráma, egyébként a meglévő (felülnézeti) rajz
