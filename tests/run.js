@@ -844,4 +844,5 @@ require('./mlay614')({group,t,eq,near,ok,boot});
 require('./hyd615')({group,t,eq,near,ok,boot});
 require('./gauge615')({group,t,eq,near,ok,boot});
 require('./know615')({group,t,eq,near,ok,boot});
+require('./susp615')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

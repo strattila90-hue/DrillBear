@@ -32,6 +32,8 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
   /* v6.15 B: újrahasznosított eredmény – képkockánként nincs új objektum (a hívó azonnal kiolvassa) */
   const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0)-bm,R=HILL._tr;R.rot=HILL.rot-Math.atan(bp);R.dy=dy;return R},
  _tr:{rot:0,dy:0},
+ // v6.15 A: a talaj egyenetlensége (m) a futómű görgőinek (js/suspbind.js)
+ bump,
  // haladás a lejtőn: sebesség- és fogyasztás-szorzó (a motor teljesítménye szerint)
  // lánctalp tapadása (μ): a meghajtás szintje szerint (nagyobb gép, szélesebb, mélyebb talpú lánctalp)
  mu(){let d=0;try{d=ERA('d')}catch(e){}return Math.min(.95,.48+.06*d)},

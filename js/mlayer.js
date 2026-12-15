@@ -110,8 +110,8 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   OO.clearRect(0,0,fw,fh);OO.drawImage(sd,0,0,fw,fh,0,0,fw,fh);OO.save();MLAY.clip(OO,fx,fy,tq+1);OO.clearRect(0,0,fw,fh);
   for(let k=0;k<nO;k++){const an=nO===8?k*Math.PI/4:k*Math.PI/2+Math.PI/4;OO.drawImage(cs,0,0,sw,sh,fx+Math.round(Math.cos(an)*tqf),fy+Math.round(Math.sin(an)*tqf),sw,sh)}OO.restore();
   F.clearRect(0,0,fw,fh);if(cast){F.globalAlpha=CA.A;F.drawImage(cs,0,0,sw,sh,fx+ox,fy+oy,sw,sh);F.globalAlpha=1}F.drawImage(oo,0,0,fw,fh,0,0,fw,fh);F.drawImage(cc,0,0,sw,sh,fx,fy,sw,sh);
-  x.save();x.setTransform(1,0,0,1,0,0);const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(ff,0,0,fw,fh,bx-fx*pk,by-fy*pk,fw*pk,fh*pk);x.imageSmoothingEnabled=sm;x.restore();
-  if(HM)HM.post(x,m,HM.ts,HM.lit);
+  x.save();x.setTransform(1,0,0,1,0,0);if(W.SUSPB)SUSPB.rotS(x,m);/* v6.15 A: bólintás */const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(ff,0,0,fw,fh,bx-fx*pk,by-fy*pk,fw*pk,fh*pk);x.imageSmoothingEnabled=sm;x.restore();
+  if(HM)HM.post(x,W.SUSPB?SUSPB.mrot(m):m,HM.ts,HM.lit);
   if(typeof OLP!=='undefined'){OLP.ox=ox;OLP.oy=oy;OLP.fx=fx;OLP.fy=fy;OLP.fw=fw;OLP.fh=fh}
   return true},
  /* a statikus test újraépítése: rajz → réz kiegészítők → sziluett → domborítás → színezés (peremfénnyel) → körvonal */

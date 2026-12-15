@@ -66,6 +66,38 @@ W.PHYSDATA=Object.freeze({
  FIXED_DT_S:1/60,           // a valós idejű fizika lépésköze, s
  CATCHUP_S:.25,             // ennél hosszabb kimaradás (háttér, alvás, offline) felzárkóztató integrálás, s
  MAX_TICKS:8,               // ennyi fix lépésnél többet egy képkocka nem futtat (spirál-védelem)
+ // v6.15 A: független futómű (core/physics/susp.js) – görgőnként rugó + csillapító, a lánc/talaj merev kontaktus-rugó
+ SUSP_WHEEL_KG:450,         // egy futógörgő a lengőkarral (rugózatlan tömeg), kg
+ SUSP_LOAD_N:6e4,           // a test súlyának egy görgőre jutó része (a rugó előfeszítése), N
+ SUSP_K_NPM:6e5,            // a tekercsrugó merevsége, N/m
+ SUSP_C_NSPM:2.4e4,         // a lengéscsillapító, N·s/m
+ SUSP_KT_NPM:6e6,           // a lánc és a talaj kontaktus-merevsége (csak nyomóerő), N/m
+ SUSP_CT_NSPM:3e4,          // a kontaktus csillapítása, N·s/m
+ SUSP_UP_M:.36,             // berugózás határa (ütköző), m – nagy terepjáró lánctalpasoknál 0,3–0,4 m
+ SUSP_DN_M:.18,             // kirugózás határa, m
+ SUSP_SUB:4,                // allépések egy fix lépésen belül (a merev kontaktus miatt: ω·dt ≈ 0,5)
+ // a test bólintása a hátsó lánctalp-támasz körül: θ'' = −ω0²·θ − 2ζω0·θ' + a·h_cg / r_g²  (a: hosszirányú gyorsulás, előre +)
+ PITCH_HZ:.55,              // saját frekvencia, Hz
+ PITCH_ZETA:.32,            // csillapítási tényező
+ PITCH_HCG_M:1.6,           // a súlypont magassága a lánctalp-sík fölött, m
+ PITCH_RG_M:3.8,            // tehetetlenségi sugár (≈ hossz / √12), m
+ PITCH_UP_RAD:.05,          // legnagyobb orr-fel bólintás (≈2,9°), rad – a test eleje ennyivel emelkedik el a futóműtől
+ PITCH_CLEAR_M:.2,          // a fúrófej alja és a talaj közti hézag nyugalomban, m – ebből az orr-le határ
+ PITCH_ARM_M:8.8,           // a hátsó támasz és a fúrófej alja közti távolság, m
+ PITCH_PIV_X_M:-10.4,       // a forgáspont (hátsó lánctalp-támasz) a gép rendszerében (a fúrófej csúcsától), m
+ PITCH_PIV_Y_M:2.1,         // a forgáspont magassága a gép rendszerében (lefelé +, a lánctalp alja), m
+ PITCH_VTAU_S:.3,           // a sebesség simítási ideje a gyorsulás becsléséhez, s
+ PITCH_ATAU_S:.12,          // a gyorsulás-becslés második simítása (a képkockánkénti helyzet-zaj ellen), s
+ PITCH_AGAIN:12,            // a játékbeli haladás léptéke: a felszíni sebesség ~1/12-e egy valódi lánctalpas gépének (0,3 vs. ~3,5 m/s),
+                            // a test tehetetlensége a valódi léptékű gyorsulással bólint (a bemenet így is AMAX-ra korlátozott)
+ PITCH_AMAX:6,              // a gyorsulás-bemenet korlátja, m/s²
+ // rögprofil (core/terrain/rocks.js): determinisztikus kövek a felszínen, a bázistól távolabb
+ ROCK_CELL_M:5.5,           // cellánként legfeljebb egy kő, m
+ ROCK_P:.62,                // egy cellában kő valószínűsége
+ ROCK_H_M:[.14,.34],        // a kő magassága, m (a görgő sugara 0,34 m; a rugóút 0,36 m)
+ ROCK_HW_M:[.3,.6],         // a kő fél szélessége, m
+ ROCK_FREE_M:40,            // a bázis körül kő nélküli sáv, m
+ ROCK_RAMP_M:40,            // ezen a távolságon nő a kövek mérete a teljesre, m
  // mélységprofilok: [mélység m, érték]
  PRESSURE_PA:[[0,0],[35e3,1e9],[410e3,13.4e9],[660e3,23.8e9],[2890e3,135.8e9],[5150e3,328.9e9],[6371e3,364e9]],
  TEMP_C:[[0,15],[35e3,900],[410e3,1500],[660e3,1700],[2890e3,3700],[5150e3,5000],[6371e3,5400]],
