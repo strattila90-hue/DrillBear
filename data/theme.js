@@ -11,6 +11,8 @@ W.THEMEDATA=Object.freeze({
  PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
  PIX_MAX_DP:2,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
+ CAST:Object.freeze({DX:.55,DY:.4,A:.34}),// v6.13: a gép vetett árnyéka – eltolás a gép egységében (jobbra-le, a fény balról-felülről), átlátszatlanság
+ SPR_DP:1.5,                   // v6.13: a gép pixel-art sprite-rácsának sűrűsége (rácspont / CSS-képpont); a világpufferhez egész szorzóval nagyítódik, simítás nélkül
  FULL_BUF_PX:9e6,              // v6.13: Auto/natív módban a világpuffer memória-biztonsági korlátja (4K táblán is elfér); a felbontást a Gov lépcsője adja
  MAX_BUF_PX:.8e6,              // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
  PIX_Q:Object.freeze([.75,1,1.15]),// v6.11/v6.12: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint (v6.12: tovább csökkentve – lag)
@@ -21,7 +23,8 @@ W.THEMEDATA=Object.freeze({
  TILT_TOP:.07,                 // a felső sáv a látható magasság arányában
  TILT_BOT:.06,                 // az alsó sáv (a műszerfal fölött)
  TILT_STEPS:5,                 // ennyi lépcsőben halványul a homály
- TILT_DS:3,                    // a homály-kép kicsinyítése (nagyobb = erősebb homály)
+ TILT_DS:4,                    // a homály-kép kicsinyítése (v6.13: negyed méret – krémesebb homály, töredék költség)
+ TILT_STOPS:8,                 // v6.13: a lágy maszk színátmenet-pontjai (a lépcsős halványítás helyett)
  TILT_A:.5,                    // a homály legnagyobb átlátszatlansága a kép szélén
  // vignetta és színtónus
  VIG_IN:.42,                   // a vignetta belső sugara (a kép átlójának arányában)

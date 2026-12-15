@@ -59,6 +59,8 @@ const HDFX={lt0:0,lt1:0,
  // meleg halo-folt (egyszer készül)
  sprite(){if(HDFX.spr)return HDFX.spr;const s=document.createElement('canvas');s.width=s.height=96;const c=s.getContext('2d'),g=c.createRadialGradient(48,48,0,48,48,48);
   g.addColorStop(0,'rgba('+P.warm+',1)');g.addColorStop(.35,'rgba('+P.warm+',.45)');g.addColorStop(1,'rgba('+P.warm+',0)');c.fillStyle=g;c.fillRect(0,0,96,96);HDFX.spr=s;return s},
+ /* a homálysáv maszkja: y0-nál TILT_A átlátszatlanság, y1 felé (1−u)^1,6 szerint halványul – csak méretváltáskor készül */
+ mask(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1),n=D.TILT_STOPS;for(let i=0;i<=n;i++){const u=i/n;gr.addColorStop(u,'rgba(0,0,0,'+(D.TILT_A*Math.pow(1-u,1.6)).toFixed(4)+')')}return gr},
  /* 2–3. a puffer a vászonra, majd halo és makett-homály. Visszaadja a valódi vászon rajzkörnyezetét (a kijelzők ide kerülnek). */
  post(cv,bx,V,LT,T){const m=cv.getContext('2d',{alpha:false}),b=bx.canvas,dpw=THEME.dpw;if(!m||!b)return null;
   const W0=b.width/dpw,H0=b.height/dpw,hv=cl(H0-((W.HUDB||0)),40,H0);
@@ -80,8 +82,10 @@ const HDFX={lt0:0,lt1:0,
     /* v6.11: csak a két homályos sávot kicsinyítjük (eddig a teljes puffert, képkockánként – ez volt az egyik fő lassító) */
     const ky=b.height/bh,t1=Math.min(bh,Math.ceil(tb*sy)+2),b0=Math.max(0,Math.floor((hp-bb)*sy)-2),b1=Math.min(bh,Math.ceil(hp*sy)+2);
     if(t1>0)g.drawImage(b,0,0,b.width,t1*ky,0,0,bw,t1);if(b1>b0)g.drawImage(b,0,b0*ky,b.width,(b1-b0)*ky,0,b0,bw,b1-b0);
-    for(let i=0;i<n;i++){const a=D.TILT_A*Math.pow(1-i/n,1.6),y0=tb*i/n,hh=tb/n;m.globalAlpha=a;m.drawImage(bl,0,y0*sy,bw,hh*sy,0,y0,cv.width,hh+1)}
-    for(let i=0;i<n;i++){const a=D.TILT_A*Math.pow(1-i/n,1.6),hh=bb/n,y0=hp-hh*(i+1);m.globalAlpha=a;m.drawImage(bl,0,y0*sy,bw,hh*sy,0,y0,cv.width,hh+1)}
+    /* v6.13: lágy maszk a kicsi képen (a lépcsős halványítás helyett folytonos, ugyanazzal a görbével), sávonként egyetlen nagyított másolás */
+    const gk=bw*7+bh*13+Math.round(tb*sy)*17+Math.round(bb*sy)*19+Math.round(hp*sy)*23;if(HDFX.tgK!==gk){HDFX.tgK=gk;HDFX.tgT=HDFX.mask(g,0,tb*sy);HDFX.tgB=HDFX.mask(g,hp*sy,(hp-bb)*sy)}
+    g.globalCompositeOperation='destination-in';if(t1>0){g.fillStyle=HDFX.tgT;g.fillRect(0,0,bw,t1)}if(b1>b0){g.fillStyle=HDFX.tgB;g.fillRect(0,b0,bw,b1-b0)}g.globalCompositeOperation='source-over';
+    m.globalAlpha=1;if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);
     m.globalAlpha=1}}
   return m}
 };
