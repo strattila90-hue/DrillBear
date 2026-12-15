@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.12 – New direction buttons, tracks back, less lag
+- **Completely new controls**: the rotary knob is gone. The control field on the left of the dashboard is filled with four big embossed brass buttons: a full-width **▲ UP** on top, **▼ DOWN** below it, and **◀ LEFT** and **▶ RIGHT** at the bottom. Every press gives a short vibration and a click, and the pressed button sinks in. **Tap** a button and the machine goes that way and keeps going (the button lights green); tap the lit button to stop, or tap another one to change direction. **Hold** a button and the machine moves only while you hold it.
+- **No duplicate "up" on the surface**: ▲ is greyed out on the surface; the way home is the HOME button.
+- **Magnetic shaft snap**: pressing ▼ on the surface near an existing shaft (within 4 m) first drives to the shaft mouth and then goes down exactly into it.
+- **Tracks are back**: the engaged fall brake retracted the running gear on the surface as well, so the tracks vanished; now this only happens underground.
+- **Less lag**: the Diorama world buffer is smaller again (0.75×, 1× or 1.15× by quality level, at most 0.8 megapixels), and slow phones automatically drop to 30 fps (Settings → frame rate: "Automatic"; a fixed 30/60 choice still wins).
+
 ## v6.11 – Rotary selector switch, closer camera, sharper background
 - **New controller: rotary selector switch**: the joystick is replaced by a brass selector knob with four positions – STOP, ▶ right, ▼ down, ◀ left. Turn it, and the machine starts only when you let go. Tap a label to jump straight there, or tap the knob to stop. **Up** has its own guarded button: the first tap opens the hazard cover, and a second tap within 3 s starts the climb. A throttle lever next to the knob sets the speed (12–100%), and the status line shows it.
 - **Fix – the machine no longer drives upright on the surface**: if you switch from DOWN to LEFT/RIGHT while the erector is raising the machine, the movement now reverses at once and the machine lies down before it drives off.
