@@ -222,7 +222,8 @@ W.THEMEDATA=Object.freeze({
    Object.freeze({lm:19,k:'fusion',L:11,R:0,B:Object.freeze(['#2a2f38','#181b21','#444b58']),T:'#40e8ff',W:Object.freeze(['#1a1b1e','#3a3c42','#40e8ff'])})]),
   LOCO_P:56,                    // füst- és gőzrészecskék (előre lefoglalt gyűrű)
   CHUFF:4,                      // gőzlöket kerékfordulatonként (kétoldali, kettős működésű henger)
-  SMOKE:Object.freeze(['rgba(238,234,226,1)','rgba(92,88,82,1)','rgba(58,56,54,1)','rgba(250,250,250,1)']),// gőz, szénfüst, dízelfüst, csapgőz
+  SMOKE:Object.freeze(['rgba(238,234,226,1)','rgba(92,88,82,1)','rgba(58,56,54,1)','rgba(250,250,250,1)','rgba(168,140,102,1)']),// gőz, szénfüst, dízelfüst, csapgőz, kerék felverte por
+  GRIME:Object.freeze([1,1,1,.85,.8,.5,.3,.15]),// a mozdony koszossága generációnként (0..1)
   SWAY:.05                      // a test oldalra billegése mozgás közben (m)
  }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja

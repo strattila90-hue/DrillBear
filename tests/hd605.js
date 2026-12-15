@@ -30,5 +30,4 @@ t('kosz, kopás, élet: regisztrálva; érvényes adatok; a telep minden szinten
   const cv=sb.document.querySelector('#dpc');cv.clientWidth=412;cv.clientHeight=520;cv.width=0;for(let i=0;i<6;i++)sb.DG.paint(.05);ok(!sb.HDEP.err,lv+' '+sb.HDEP.err);ok(!sb.DG.err,sb.DG.err)}});
 t('kosz zero-GC: a mozgó élet (zászló, targonca, kutya, füst, madarak) képkockánként nem hoz létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2ddirt.js'),i=s.indexOf(' dyn(c,t,K,tt)'),j=s.indexOf('\n};',i);ok(i>0&&j>i);
  ok(!/=>|\bnew\b|`|\[\s*\]|=\[|\+'|'\+/.test(s.slice(i,j)))});
-t('verzió: VER 6.05, sw gyorsítótár v203',()=>{ok(/VER='6\.05'/.test(rd('index.html')));ok(/V='drillup-v203'/.test(rd('sw.js')))});
 };

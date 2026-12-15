@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.06 – More detailed locomotives
+- **More detail**: riveted cabs with framed windows that glow at night, brass number plates, grab rails and steps; steam cylinders with brass rings, crosshead guides, wheel counterweights and a shine on the tyres; tenders with coal lumps, a tool box and a ladder; a pilot and buffers at the front. Diesels and electrics get doors, louvres, handrails, sprung bogies, a fuel tank, a horn, number boards and roof insulators; the shunter has an amber beacon that turns.
+- **More life**: in steam cabs the fireman shovels coal and the firebox glows; the driver leans out at low speed; brake shoes spark when the train slows; a pulse runs along the fusion locomotive's magnetic field.
+- **Dirt and dust**: dusty lower edges, soot streaks, mud spatter and soot around the chimneys and exhausts. Steam engines are the dirtiest and the fusion locomotive the cleanest. The wheels kick up dust when moving.
+
 ## v6.05 – Diorama menus
 - **Pixel icons from the diorama**: with Diorama graphics on, the depot's summary and upgrade cards show small pixel-art models taken from the diorama itself (the drilling machine, the workshop, the locomotive of your level, a loaded wagon, containers, the crusher on the belt) instead of emoji.
 - **Depot summary**: machine, depot and train sit in riveted brass cards with a horizontal fill bar, as in the visual design; the train shows a green dot when it is home.

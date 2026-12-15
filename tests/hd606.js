@@ -8,7 +8,7 @@ t('regisztrálva (index.html a depó előtt, sw.js); a generációk adatai érv�
  ok(h.indexOf('js/hd2dloco.js')>0&&h.indexOf('js/hd2dloco.js')<h.indexOf('js/hd2ddepot.js'));ok(sw.includes("'js/hd2dloco.js'"));
  const g=boot(),D=g.sb.THEMEDATA.HDEP,T=D.LOCOT,HEX=/^#[0-9a-f]{6}$/i;eq(T.length,8);eq(T[0].lm,0);ok(Object.isFrozen(T));
  for(let i=0;i<T.length;i++){const q=T[i];if(i)ok(q.lm>T[i-1].lm,'rendezett');ok(q.L>0&&q.L+5*1+.5<D.PH-D.HOME_Y,'hossz '+q.k);ok(q.R>=0&&q.R<1);for(const c of q.B)ok(HEX.test(c));for(const c of q.W)ok(HEX.test(c))}
- ok(D.LOCO_P>=8&&D.CHUFF>0&&D.SWAY>=0&&D.SMOKE.length===4)});
+ ok(D.LOCO_P>=8&&D.CHUFF>0&&D.SWAY>=0&&D.SMOKE.length>=5&&D.GRIME.length===D.LOCOT.length)});
 t('generáció a szintből: 0..19 mind lefedve, monoton; rossz bemenetre az első',()=>{const g=boot(),H=g.sb.HLOCO,T=g.sb.THEMEDATA.HDEP.LOCOT;let p=0;const seen=new Set();
  for(let lm=0;lm<=19;lm++){const k=H.tier(lm);ok(k>=p,'monoton');p=k;seen.add(k);ok(T[k].lm<=lm);eq(H.len(lm),T[k].L)}eq(seen.size,8,'mind a 8 generáció előfordul');
  for(const x of[NaN,-5,undefined,null,'x',Infinity])ok(H.tier(x)>=0&&H.tier(x)<8,String(x));eq(H.tier(NaN),0);eq(H.tier(99),7)});
@@ -27,4 +27,6 @@ t('zero-GC: a mozdony lépése és rajza képkockánként nem hoz létre closure
  const i=s.indexOf(' step(dt'),j=s.indexOf(' reset()');ok(i>0&&j>i);ok(!R.test(s.slice(i,j)),'step/draw/fx');
  const a=s.indexOf('// ---- közös elemek'),b=s.indexOf('L.time=');ok(a>0&&b>a);ok(!R.test(s.slice(a,b)),'generációk');ok(/new Float32Array\(PN\*PF\)/.test(s));
  const d=rd('js/hd2ddepot.js');ok(/HLOCO\.step\(dt,yN,lmR,tt\)/.test(d)&&/HLOCO\.fx\(c,t,KIT\)/.test(d));ok(!/t\.LOCO_L/.test(d.slice(d.indexOf('WL=Math.min(t.WAG_L'),d.indexOf('// ---- v6.05 D2'))),'a vonat hossza generációnként')});
+t('kosz és por: generációnként adott mennyiség (a gőzös a legkoszosabb), a kerekek port vernek fel; verzió: VER 6.06, sw v204',()=>{const g=boot(),D=g.sb.THEMEDATA.HDEP;for(const k of D.GRIME)ok(k>=0&&k<=1);ok(D.GRIME[0]>=D.GRIME[7]);
+ const s=rd('js/hd2dloco.js');ok(/function grime\(/.test(s)&&/emit\([^;]*,4,\.9\)/.test(s));ok(/VER='6\.06'/.test(rd('index.html')));ok(/V='drillup-v204'/.test(rd('sw.js')))});
 };
