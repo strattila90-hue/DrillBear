@@ -48,12 +48,14 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
  hv:0,hvT:0,
  sfy(){const f=CAM.sf();if(!f)return 0;const n=Date.now();if(n-CAM.hvT>1000){CAM.hvT=n;try{const c=document.getElementById('cv');CAM.hv=c&&c.clientHeight?Math.max(120,c.clientHeight-(W.HUDB||0)):0}catch(e){CAM.hv=0}}return CAM.hv*(W.THEME&&THEME.hd()&&W.THEMEDATA?THEMEDATA.HMACH.SURF_SFY:.17)*f*CAM.z},
  // ---- minitérkép ----
+ /* v6.11: bal felül; ha ott a közeli nézet / páncél kártyája látszik, alájuk kerül (csak változáskor ír a stílusba) */
+ place(c){let y=58;try{if(W.PN)for(let i=0;i<CAM.ABOVE.length;i++){const r=PN.rc(CAM.ABOVE[i]);if(r&&r.x<120&&r.y+r.h+6>y)y=r.y+r.h+6}}catch(e){}if(W.NET&&NET.falling)y+=24;if(c._py!==y){c._py=y;c.style.top=y+'px'}},ABOVE:['face','hull'],MH:64,
  el:null,
  ui(force){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let c=document.getElementById('mmap');
   if(!c){c=document.createElement('canvas');c.id='mmap';c.width=192;c.height=128;c.setAttribute('aria-label','Minitérkép – koppintásra távoli/közeli nézet');st.appendChild(c);
    c.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();CAM.toggle()})}
   CAM.el=c;const show=(typeof S!=='undefined')&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('map'))&&!document.getElementById('mm');c.style.display=show?'':'none';c.classList.toggle('far',CAM.far());return show},
- draw(){const c=CAM.el;if(!c||c.style.display==='none')return;const x=c.getContext('2d'),w=c.width,h=c.height;if(!x)return;
+ draw(){const c=CAM.el;if(!c||c.style.display==='none')return;CAM.place(c);const x=c.getContext('2d'),w=c.width,h=c.height;if(!x)return;
   const d=Math.max(0,S.depth||0),span=Math.max(240,Math.min(9000,d*2.2+160)),s=w/span,mx=S.x,md=d,X=m=>w/2+(m-mx)*s,Y=m=>h*.42+(m-md)*s;
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);
   // ég + föld

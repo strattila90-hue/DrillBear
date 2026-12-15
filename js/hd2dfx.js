@@ -75,8 +75,11 @@ const HDFX={lt0:0,lt1:0,
   // makett-homály: a kicsinyített puffer simítva, a sávokban lépcsőzetesen halványítva
   if(q>=1){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
    if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}
-   if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(g){g.imageSmoothingEnabled=true;g.drawImage(b,0,0,b.width,b.height,0,0,bw,bh);
+   if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(g){g.imageSmoothingEnabled=true;
     const sy=bh/cv.height,hp=hv*(cv.height/H0),n=D.TILT_STEPS,tb=hp*D.TILT_TOP,bb=hp*D.TILT_BOT;
+    /* v6.11: csak a két homályos sávot kicsinyítjük (eddig a teljes puffert, képkockánként – ez volt az egyik fő lassító) */
+    const ky=b.height/bh,t1=Math.min(bh,Math.ceil(tb*sy)+2),b0=Math.max(0,Math.floor((hp-bb)*sy)-2),b1=Math.min(bh,Math.ceil(hp*sy)+2);
+    if(t1>0)g.drawImage(b,0,0,b.width,t1*ky,0,0,bw,t1);if(b1>b0)g.drawImage(b,0,b0*ky,b.width,(b1-b0)*ky,0,b0,bw,b1-b0);
     for(let i=0;i<n;i++){const a=D.TILT_A*Math.pow(1-i/n,1.6),y0=tb*i/n,hh=tb/n;m.globalAlpha=a;m.drawImage(bl,0,y0*sy,bw,hh*sy,0,y0,cv.width,hh+1)}
     for(let i=0;i<n;i++){const a=D.TILT_A*Math.pow(1-i/n,1.6),hh=bb/n,y0=hp-hh*(i+1);m.globalAlpha=a;m.drawImage(bl,0,y0*sy,bw,hh*sy,0,y0,cv.width,hh+1)}
     m.globalAlpha=1}}

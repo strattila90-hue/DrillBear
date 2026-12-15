@@ -466,6 +466,37 @@ body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
 .joy .jLk::before{content:'🔒';position:absolute;inset:0;display:grid;place-items:center;font-size:9px;filter:grayscale(1) brightness(1.4)}
 .joy.arm .jLk{opacity:1;background:radial-gradient(circle,#1a120a 52%,transparent 54%),conic-gradient(#4fd0ff calc(var(--arm,0)*360deg),rgba(79,208,255,.15) 0);box-shadow:0 0 10px rgba(79,208,255,.6)}
 .joy.arm .jU{color:#4fd0ff}
+/* v6.11: forgó választókapcsoló + gázkar + fedeles FEL gomb (a régi kar helyett) */
+.joy.dial{position:relative;display:flex;align-items:center;gap:4px;width:calc(var(--jw,96px) + 30px)!important;height:var(--jw,96px)!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;filter:none!important;touch-action:none;user-select:none;-webkit-user-select:none}
+.joy.dial::before,.joy.dial::after{display:none!important;content:none!important}
+.joy.dial .dlW{position:relative;flex:none;width:var(--jw,96px);height:var(--jw,96px);border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a2016,#100b07 70%);box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 0 0 2px #0a0704}
+.joy.dial .dlS{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.joy.dial .dlB0{fill:none;stroke:#b8893a;stroke-width:4;filter:drop-shadow(0 1px 0 #ffe0a0)}
+.joy.dial .dlB1{fill:#16110b;stroke:#3a2a16;stroke-width:1.5}
+.joy.dial .dlT0 rect{fill:#e8c06a}.joy.dial .dlT1 rect{fill:#6a5232}
+.joy.dial .dlP{position:absolute;z-index:3;font-style:normal;font:800 10px/1 var(--hd-font,system-ui);color:#8a7458;text-shadow:0 1px 0 #000;padding:3px;cursor:pointer;transition:color .15s,text-shadow .15s}
+.joy.dial .d0{top:7%;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.5px}
+.joy.dial .dR{right:7%;top:50%;transform:translateY(-50%)}.joy.dial .dD{bottom:6%;left:50%;transform:translateX(-50%)}.joy.dial .dL{left:7%;top:50%;transform:translateY(-50%)}
+.joy.dial .dlP.on{color:#7cff6a;text-shadow:0 0 6px #7cff6a}.joy.dial .d0.on{color:#ffd27a;text-shadow:0 0 6px #ffb020}.joy.dial .dD.on{color:#ff9a1a;text-shadow:0 0 6px #ff9a1a}
+.joy.dial .dlK{position:absolute;z-index:2;left:22%;top:22%;width:56%;height:56%;border-radius:50%;
+ background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.28),transparent 42%),repeating-conic-gradient(#2c2c2e 0 7.5deg,#0f0f10 7.5deg 15deg);
+ box-shadow:0 5px 8px rgba(0,0,0,.75),inset 0 -3px 5px rgba(0,0,0,.6),0 0 0 2px #0a0a0a,0 0 0 3.5px #8a6a32}
+.joy.dial .dlK.anim{transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.joy.dial .dlK::before{content:'';position:absolute;left:50%;top:4%;width:12%;height:42%;margin-left:-6%;border-radius:3px;background:linear-gradient(#fff3c8,#e8b040);box-shadow:0 0 6px rgba(255,200,90,.7),0 1px 0 #000}
+.joy.dial .dlK::after{content:'';position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe9a8,#b07f2c 55%,#4a3208);box-shadow:0 1px 2px #000}
+.joy.dial .dlC{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center}
+.joy.dial .dlC span{font:800 9px/1 var(--hd-font,system-ui);color:#1a1006;text-shadow:0 1px 0 rgba(255,240,200,.6)}
+.joy.dial .dlSide{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;width:26px;flex:none}
+.joy.dial .dlG{position:relative;flex:1;width:16px;border-radius:8px;background:#0b0806;box-shadow:inset 0 2px 4px #000,0 0 0 1.5px #5a4428;cursor:ns-resize;touch-action:none}
+.joy.dial .dlGt{position:absolute;inset:3px 6px;border-radius:2px;background:repeating-linear-gradient(#2a2016 0 3px,#15100a 3px 6px)}
+.joy.dial .dlGf{position:absolute;left:3px;right:3px;bottom:3px;border-radius:5px;max-height:calc(100% - 6px);background:linear-gradient(#ffb020,#c85a10);opacity:.75}
+.joy.dial .dlGh{position:absolute;left:-5px;right:-5px;height:9px;margin-bottom:-4.5px;border-radius:3px;background:linear-gradient(#ffe7a0,#b07f2c 60%,#5a3a10);box-shadow:0 2px 3px rgba(0,0,0,.7)}
+.joy.dial .dlGl{font:800 7px/1 var(--hd-font,system-ui);color:#8a7458;font-style:normal;letter-spacing:.5px}
+.joy.dial .dlU{position:relative;width:26px;height:24px;padding:0;border:0;border-radius:5px;background:#1a1410;box-shadow:inset 0 0 0 1.5px #5a4428;overflow:hidden;cursor:pointer}
+.joy.dial .dlUt{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#4fd0ff;text-shadow:0 0 5px #4fd0ff}
+.joy.dial .dlUc{position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(45deg,#f0b020 0 4px,#1a1b1e 4px 8px);box-shadow:inset 0 0 0 1.5px #000;transform-origin:50% 0;transition:transform .2s}
+.joy.dial .dlU.open .dlUc{transform:perspective(60px) rotateX(-75deg)}.joy.dial .dlU.open{box-shadow:inset 0 0 0 1.5px #4fd0ff,0 0 8px rgba(79,208,255,.6)}
+.joy.dial .dlU.on .dlUc{transform:perspective(60px) rotateX(-75deg)}.joy.dial .dlU.on{background:#0d2a36;box-shadow:inset 0 0 0 1.5px #4fd0ff,0 0 10px #4fd0ff}
 .joy.arm .jK,.joy.lev.arm .jK{box-shadow:0 5px 8px rgba(0,0,0,.65),0 0 0 calc(1px + var(--arm,0)*5px) #4fd0ff,0 0 calc(var(--arm,0)*16px) #4fd0ff}
 .hbRow{align-items:center}
 .gauges.hudR{top:150px}
@@ -634,7 +665,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .dpBar.idle{position:static;background:transparent;border-color:rgba(107,86,54,.4);box-shadow:none}
 
 /* minitérkép: a játékkép tetején középen; koppintásra távoli/közeli nézet */
-#mmap{position:absolute;top:36px;left:calc(50% - 14px);transform:translateX(-50%);width:96px;height:64px;z-index:6;border-radius:10px;border:1.5px solid rgba(232,184,74,.75);box-shadow:0 4px 12px rgba(0,0,0,.55);background:#0e0b08;cursor:pointer;touch-action:manipulation}
+#mmap{position:absolute;top:58px;left:8px;/* v6.11: a bal felső sarokban (középen a gép útjában volt) */width:96px;height:64px;z-index:6;border-radius:10px;border:1.5px solid rgba(232,184,74,.75);box-shadow:0 4px 12px rgba(0,0,0,.55);background:#0e0b08;cursor:pointer;touch-action:manipulation}
 #mmap.fall{top:60px} /* v5.99: zuhanáskor a piros sáv alá */
 #mmap.far{border-color:#9fd8ff;box-shadow:0 0 0 2px rgba(159,216,255,.35),0 4px 12px rgba(0,0,0,.55)}
 body.cin #mmap{display:none!important}

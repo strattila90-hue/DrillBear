@@ -157,7 +157,7 @@ t('raktár-jelző: telítettség és színküszöbök (70% / 90%), felirat; üre
 t('raktár-jelző koppintás: a bázison a Depó nyílik, lent hazaindul a gép',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;X.CG.tap();eq(require('vm').runInContext('tab',X),3);
  const h=dr(null,null,30),Y=h.sb;ok(h.T.S.depth>50);Y.CG.tap();eq(h.T.S.st,'H')});
 t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,P=require('./harness').P;g.T.S.fin={};g.T.S.cg={Homok:g.T.cap()};
- X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
+ X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false,'v6.11: alapból rejtve');X.PN.set('cgo',1);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
  const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
 t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');
  ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});

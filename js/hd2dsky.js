@@ -34,8 +34,13 @@ const HSKY={
    c.fillStyle=snowL;c.beginPath();c.moveTo(px,py);c.lineTo(rx,py+ph*snowK*.9);for(let q=1;q<5;q++){const xx=rx-(rx-sl)*q/5;c.lineTo(xx,sy+(q%2?ph*.06:-ph*.015)*(.6+fr(s+q+9)))}c.lineTo(sl,sy);c.closePath();c.fill()}},
  /* fenyő lépcsőzetes ágszintekkel; a fényes oldal balra */
  pineAt(c,x0,yb,th,dk,lt,tr){const tw=Math.max(1,th*.07);c.fillStyle=tr;c.fillRect(x0-tw/2,yb-th*.18,tw,th*.18);const n=4;
-  for(let i=0;i<n;i++){const y1=yb-th*.12-th*.88*i/n,y0=y1-th*.88/n*1.45,ww=th*.34*(1-i/(n+.6));c.fillStyle=dk;c.beginPath();c.moveTo(x0-ww,y1);c.lineTo(x0,y0);c.lineTo(x0+ww,y1);c.closePath();c.fill();
-   c.fillStyle=lt;c.beginPath();c.moveTo(x0-ww,y1);c.lineTo(x0,y0);c.lineTo(x0-ww*.15,y1);c.closePath();c.fill()}},
+  /* v6.11: fogazott (tűleveles) ágszél, árnyékos alsó sáv és néhány fényes ágvég – a képkockában is allokáció nélkül */
+  const T=C.TEETH,td=th*C.TOOTH;
+  for(let i=0;i<n;i++){const y1=yb-th*.12-th*.88*i/n,y0=y1-th*.88/n*1.45,ww=th*.34*(1-i/(n+.6));c.fillStyle=dk;c.beginPath();c.moveTo(x0-ww,y1);c.lineTo(x0,y0);c.lineTo(x0+ww,y1);
+    for(let k=1;k<T*2;k++)c.lineTo(x0+ww-ww*2*k/(T*2),y1+(k%2?td:0));c.closePath();c.fill();
+   if(th>C.DETAIL_PX){c.fillStyle=C.UNDER;c.beginPath();c.moveTo(x0-ww*.86,y1-td*.6);c.lineTo(x0,y1-(y1-y0)*.3);c.lineTo(x0+ww*.86,y1-td*.6);c.lineTo(x0+ww,y1);c.lineTo(x0-ww,y1);c.closePath();c.fill()}
+   c.fillStyle=lt;c.beginPath();c.moveTo(x0-ww,y1);c.lineTo(x0,y0);c.lineTo(x0-ww*.15,y1);c.closePath();c.fill();
+   if(th>C.DETAIL_PX){for(let k=0;k<3;k++){const u=.25+k*.22;c.fillRect(x0-ww*u-td*.3,y1-(y1-y0)*(1-u)*.9,td*.9,td*.5)}}}},
  /* napszak-fokozatonként egy csempe rétegenként; csak az aktuális fokozat marad meg (a többi felszabadul) */
  tile(l,day){const bi=Math.round(cl(+day||0,0,1)*8),db=bi/8;let r=HSKY.tiles[l];if(!r)r=HSKY.tiles[l]={b:-1,t:null};if(r.b===bi&&r.t)return r.t;let t;
   const hh=C.H[l];let c;[t,c]=HSKY.mk(TW,hh);

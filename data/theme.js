@@ -11,15 +11,17 @@ W.THEMEDATA=Object.freeze({
  PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
  PIX_MIN_DP:.34,               // ennél durvábbra nem megyünk (olvashatóság)
  PIX_MAX_DP:2,                 // ennél finomabbra sem (különben nem látszik pixelesnek)
- MAX_BUF_PX:2.2e6,             // a világpuffer legfeljebb ennyi képpont (nagy kijelzőn is gyors)
+ MAX_BUF_PX:1.2e6,             // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
+ PIX_Q:Object.freeze([1,1.25,1.5]),// v6.11: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint
+ CAM_Z:1.5,CAM_ZMAX:2,                    // v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
  // makett-keret (tilt-shift): a látható kép felső és alsó sávja elmosódik
- TILT_TOP:.13,                 // a felső sáv a látható magasság arányában
- TILT_BOT:.11,                 // az alsó sáv (a műszerfal fölött)
+ TILT_TOP:.07,                 // a felső sáv a látható magasság arányában
+ TILT_BOT:.06,                 // az alsó sáv (a műszerfal fölött)
  TILT_STEPS:5,                 // ennyi lépcsőben halványul a homály
- TILT_DS:5,                    // a homály-kép kicsinyítése (nagyobb = erősebb homály)
- TILT_A:.85,                   // a homály legnagyobb átlátszatlansága a kép szélén
+ TILT_DS:3,                    // a homály-kép kicsinyítése (nagyobb = erősebb homály)
+ TILT_A:.5,                    // a homály legnagyobb átlátszatlansága a kép szélén
  // vignetta és színtónus
  VIG_IN:.42,                   // a vignetta belső sugara (a kép átlójának arányában)
  VIG_A:.42,                    // a sarkok sötétítése
@@ -50,9 +52,10 @@ W.THEMEDATA=Object.freeze({
  NIGHT_DARK:.34,               // éjszakai sötétítés (a klasszikusban .74) – a holdfényes táj látszódjon
  // felszíni háttér (js/hd2dsky.js): színpárok [éjjel, nappal] a látványtervből
  HSKY:Object.freeze({
-  TW:1200,DP:.68,               // csempe szélessége (px) és felbontása (a világ-pixelhez igazítva)
+  TW:1200,DP:2,                 // csempe szélessége (px) és felbontása (v6.11: 2 = a 2×-es világpufferhez igazítva, éles fenyves)
   L:Object.freeze(['far','mt','pine']),PF:Object.freeze([.04,.09,.3]),DY:Object.freeze([-34,0,6]),// rétegek, parallaxis, függőleges eltolás
   H:Object.freeze({far:150,mt:190,pine:78}),PINES:150,
+  TEETH:5,TOOTH:.035,DETAIL_PX:14,UNDER:'rgba(0,0,0,.22)',// v6.11 fenyő: ágszél-fogak száma, mélysége (a fa magasságához), részletek ettől a magasságtól (px), alsó árnyék
   far:['#1d3150','#9fb6cc'],farL:['#2a4466','#b3c6d8'],farSnow:['#6f86a6','#e6eef6'],
   mt:['#22385a','#5a6f8a'],mtL:['#3d5f88','#8199b6'],snowL:['#b8c8dc','#f4f8fb'],snowS:['#6f86a6','#c4d2e2'],
   hill:['#141f22','#3a5a34'],pine:['#16242a','#2f5a34'],pineL:['#24383c','#4a7a44'],trunk:['#1a1410','#4a3420'],
@@ -61,7 +64,9 @@ W.THEMEDATA=Object.freeze({
  }),
  // föld alatti csempék és akna (js/hd2dtex.js)
  HTEX:Object.freeze({
-  TP:216,TS:320,                // csempe: 216 képpont = 320 CSS-képpont (≈ 1,5 CSS-képpont / világ-pixel, mint a puffer)
+  TP:216,TS:320,Q:2,            // v6.11: Q = a csempe felbontás-szorzója (2 → 432 px; élesebb, finomabb pixelek a 2×-es pufferben)
+  MICRO:Object.freeze({MAXL:9,BLOB:26,BR:Object.freeze([.05,.16]),BA:.05,DOT:5200,DA:.16}),// v6.11: finom tónusfoltok és egy-képpontos szemcse (csak csempe-készítéskor)
+                 // csempe: 216 képpont = 320 CSS-képpont (≈ 1,5 CSS-képpont / világ-pixel, mint a puffer)
   // v6.03: repedéshálózat rétegenként (nincs rács): [repedések, lépés-szám, lépéshossz px, kanyargás rad, elágazás-esély, irány (null = bármerre; rad)]
   NET:Object.freeze([null,null,Object.freeze([5,10,6,.5,.05,1.45]),Object.freeze([3,24,6,.7,.08,null]),Object.freeze([7,14,6,.35,.1,1.5]),
    Object.freeze([4,16,6,.8,.1,null]),Object.freeze([4,16,6,.8,.1,null]),Object.freeze([6,22,5,.9,.16,null]),Object.freeze([9,22,5,.9,.2,null]),null,null]),

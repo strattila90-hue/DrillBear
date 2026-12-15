@@ -140,7 +140,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
 
  // v5.96: a bal oldali kijelzőoszlop (fúrófej-közelkép, páncél, raktár) legalsó pontja – a kazán ez alá kerül.
  // Korábban csak a páncél-kártyát nézte: telefonon (ahol az alapból rejtett) a közelképre és a raktár-jelzőre csúszott.
- leftBot(){if(!W.PN)return 0;let b=0;for(let i=0;i<LEFT_COL.length;i++){const r=PN.rc(LEFT_COL[i]);if(r&&r.x<LEFT_COL_X&&r.y+r.h>b)b=r.y+r.h}return b},
+ leftBot(){if(!W.PN)return 0;let b=0;for(let i=0;i<LEFT_COL.length;i++){const r=PN.rc(LEFT_COL[i]);if(r&&r.x<LEFT_COL_X&&r.y+r.h>b)b=r.y+r.h}/* v6.11: a minitérkép is a bal oldali oszlopban van (alatta jön a kazán) */const m=W.CAM&&CAM.el;if(m&&m.style.display!=='none'&&m._py>0&&m._py+CAM.MH>b)b=m._py+CAM.MH;return b},
  // ---- kijelző: kártya a páncél-kártya alatt ----
  hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hb=STM.leftBot(),X=6,Y=hb>0?hb+6:104,w=122,h=58;
   if(W.PN)PN.reg('kz',X,Y,w,h);

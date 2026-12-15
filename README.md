@@ -74,6 +74,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.11 – Rotary selector switch, closer camera, sharper background
+- **New controller: rotary selector switch**: the joystick is replaced by a brass selector knob with four positions – STOP, ▶ right, ▼ down, ◀ left. Turn it, and the machine starts only when you let go. Tap a label to jump straight there, or tap the knob to stop. **Up** has its own guarded button: the first tap opens the hazard cover, and a second tap within 3 s starts the climb. A throttle lever next to the knob sets the speed (12–100%), and the status line shows it.
+- **Fix – the machine no longer drives upright on the surface**: if you switch from DOWN to LEFT/RIGHT while the erector is raising the machine, the movement now reverses at once and the machine lies down before it drives off.
+- **Bigger machine on screen**: with Diorama graphics on, the camera is 1.5× closer, so the machine is clearly visible (the close-up view keeps its limit).
+- **Much less lag**: the Diorama world buffer was four times bigger than needed and drove the frame time up. It is now capped by the quality level (1.5×, 1.25× or 1×; slow phones step down automatically), the screen canvas uses the same density (1:1 copy), the full-screen glow pass is skipped in Diorama mode (it has its own light halos), and the miniature blur only processes its two bands.
+- **Cleaner screen**: the floating cargo indicator is hidden by default (the CARGO dial on the dashboard shows the same; you can turn it back on in the 👁 menu). The minimap moved from the top centre (in the machine's path) to the top-left column: close-up view → minimap → boiler panel, stacked without overlap.
+- **Workshop blueprint**: the cargo hold is now the whole lower compartment of the rear body, with a fill level and crates, instead of a thin strip.
+- **Sharper, more detailed background**: the rock texture is drawn at twice the resolution with fine grain and mottled tones, the pine forest behind the base is sharp with toothed branches and shaded tiers, and the miniature (tilt-shift) blur at the top and bottom edges is weaker and narrower.
+
 ## v6.10 – Diorama rock blocks, sharper and bigger vehicle
 - **Rock blocks in the cut wall**: with Diorama graphics on, the underground layers show as cracked rock blocks: wavy bedding planes, slanted, kinked joints, some blocks grown together, a lit top edge, a shadowed underside and joint, and a slightly different tone per block. No regular brick or square pattern. Sediment gets flat slabs, sedimentary rock thin beds, granite large blocks and basalt columns; topsoil and the mantle get none.
 - **Sharper, bigger vehicle**: the Diorama world is now drawn at twice the density on phones, so the machine is no longer smeared and the moving track links are visible again. The vehicle is 30% bigger, and its tracks stay on the ground.

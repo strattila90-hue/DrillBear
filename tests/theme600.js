@@ -16,7 +16,7 @@ t('paletta: minden rétegnek van Dioráma-színe (érvényes hex), az égbolt é
  for(const r of D.SKY.BG){ok(HEX.test(r[1])&&HEX.test(r[2])&&r[3]>0&&r[0]>0&&r[0]<1)}
  const T=g.sb.THEME;eq(T.ly(3,'#c46767'),'#c46767');T.set('hd2d');eq(T.ly(3,'#c46767'),D.LY[3]);eq(T.ly(99,'#123456'),'#123456','ismeretlen réteg: tartalék szín')});
 t('világpuffer sűrűsége: a korlátok között, a kijelzőnél nem finomabb, nagy kijelzőn korlátos méretű; rossz bemenetre véges',()=>{const g=boot(),T=g.sb.THEME,D=g.sb.THEMEDATA;
- const p=T.pd(3,400,800);near(p,1/D.PIX_CSS,1e-9);ok(p>=D.PIX_MIN_DP&&p<=D.PIX_MAX_DP);
+ const p=T.pd(3,400,800);near(p,Math.min(1/D.PIX_CSS,D.PIX_Q[g.sb.Gov?g.sb.Gov.q:2]),1e-9);ok(p>=D.PIX_MIN_DP&&p<=D.PIX_MAX_DP);
  ok(T.pd(.5,400,800)<=.5+1e-12,'alacsony dpr mellett sem finomabb');const big=T.pd(2,7680,4320);ok(7680*4320*big*big<=D.MAX_BUF_PX*1.0001,'8K kijelzőn is korlátos');
  for(const [d,w,h] of [[0,400,800],[NaN,400,800],[2,0,0],[2,NaN,NaN],[Infinity,1e9,1e9],[-1,-5,7]]){const v=T.pd(d,w,h);ok(isFinite(v)&&v>0,`pd(${d},${w},${h})=${v}`)}});
 t('world-puffer: klasszikusban nincs (a valódi vászonra rajzolunk); Dioráma módban puffer, véges sűrűséggel; 0 méretre nincs',()=>{const g=boot(),T=g.sb.THEME;eq(T.wctx(360,420,1),null);T.set('hd2d');ok(T.wctx(360,420,1)!=null);ok(isFinite(T.dpw)&&T.dpw>0);eq(T.wctx(0,420,1),null);eq(T.wctx(NaN,NaN,1),null)});
@@ -47,8 +47,8 @@ t('felszín: hegy- és fenyőcsempék napszak-fokozatonként gyorsítótárazva 
 t('felszín: Dioráma ágak a hegyekre (complex.js), napra/holdra, fenyőkre és a téglafalra; klasszikusban a régi rajz',()=>{const ix=rd('index.html');
  ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{[^}]*try\{HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}return\}/.test(rd('js/complex.js')));ok(/if\(orb\)HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)HSKY\.orb\(x,1,/.test(ix));
  ok(/if\(SKY&&window\.HSKY\)\{HSKY\.pine\(x,tx2,Yt,hh,day\);continue\}/.test(ix));ok(/HSKY\.brick\(x,x0,Y0-90\)/.test(ix)&&/else\{x\.fillStyle='#7b6a58'/.test(ix))});
-t('föld alatt: minden rétegnek pixeles csempéje van (216 képpont = 320 CSS-képpont), izzás csak az alsó köpenyben és a D″ rétegben',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,D=g.sb.THEMEDATA.HTEX,P=g.sb.P||null;const ctx=g.cv.getContext();
- for(let i=0;i<g.T.LY.length;i++){const t=X.tile(ctx,i);ok(t&&t.c,'csempe '+i);near(t.dp,D.TP/D.TS,1e-12);ok(X.tile(ctx,i)===t,'gyorsítótár '+i)}
+t('föld alatt: minden rétegnek pixeles csempéje van (216 képpont × Q = 320 CSS-képpont), izzás csak az alsó köpenyben és a D″ rétegben',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,D=g.sb.THEMEDATA.HTEX,P=g.sb.P||null;const ctx=g.cv.getContext();
+ for(let i=0;i<g.T.LY.length;i++){const t=X.tile(ctx,i);ok(t&&t.c,'csempe '+i);near(t.dp,D.TP*(D.Q||1)/D.TS,1e-12);eq(t.c.width,D.TP*(D.Q||1));ok(X.tile(ctx,i)===t,'gyorsítótár '+i)}
  for(let i=0;i<g.T.LY.length;i++)eq(!!X.glow(ctx,i),D.GLOW_LY.includes(i),'izzás '+i);eq(X.tile(ctx,99),null)});
 t('izzás-sor: legfeljebb 8 hely, nem nő; üres vagy negatív magasság kimarad; a sötétítés-kivágás után kiürül',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,c=g.cv.getContext();
  for(let i=0;i<20;i++)X.glowFill(c,7,null,0,0,100,50);eq(X.qn,8);eq(X.qL.length,8);X.glowFlush(c,0);eq(X.qd,8);X.glowHole(c,0);eq(X.qn,0);eq(X.qd,0);
