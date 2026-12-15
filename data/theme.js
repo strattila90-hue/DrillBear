@@ -100,7 +100,7 @@ W.THEMEDATA=Object.freeze({
   PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)
   ZOOM_TALL:1.28,               // keskeny (álló) vásznon legfeljebb ennyivel nagyobb a telek, mint a szélesség (a széle kilóg, a magasság kitöltve)
   ZOOM_WIDE:1.45,               // fekvő vásznon legfeljebb ennyivel nagyobb, mint ami a magasságba fér
-  FOCUS:Object.freeze([25,23,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
+  FOCUS:Object.freeze([26,22,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
   BG:'#33471f',                 // a telken túli táj
   WS:Object.freeze([2,12,15,15,7]),// műhely: x, y, szélesség (x), mélység (y), falmagasság
   OF:Object.freeze([33,3,10,9,5]),// iroda
@@ -108,7 +108,8 @@ W.THEMEDATA=Object.freeze({
   CONT:Object.freeze([6,2.4,2.6]),// konténer: hossz, szélesség, magasság
   BELT:Object.freeze([17,21,41,21,1.6,1.2]),// szalag: x0, y, x1, y, szélesség, magasság (a műhelytől a darúig)
   RAIL_X:48,RAIL_W:3,           // vágány tengelye (x) és szélessége; a vonat a −y irányba (jobbra fel) indul
-  HOME_Y:22,WAG_L:6.5,LOCO_L:9, // a mozdony orra itthon, kocsihossz, mozdonyhossz
+  HOME_Y:9,WAG_L:6.5,LOCO_L:9,// a mozdony orra itthon (v6.02: a teljes szerelvény a telken áll, a kocsik a daru alatt), kocsihossz, mozdonyhossz
+  DPR_MAX:3,                    // a depóvászon legnagyobb képsűrűsége (eszköz-képpont / CSS-képpont)
   CRANE:Object.freeze([43,14,11]),// darutorony: x, y, magasság
   MACH:Object.freeze([5,32,13,6]),// a fúrógép helye a betonplaccon: x, y, hossz (x), szélesség (y)
   PAD:Object.freeze([3,30,19,11]),

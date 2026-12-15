@@ -838,4 +838,5 @@ require('./physics')({group,t,eq,near,ok,boot});
 require('./surfpush')({group,t,eq,near,ok,boot});
 require('./view599')({group,t,eq,near,ok,boot});
 require('./theme600')({group,t,eq,near,ok,boot});
+require('./hd602')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);
