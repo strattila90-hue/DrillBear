@@ -226,7 +226,7 @@ function tile(layer,day,hgt){const db=Math.round(day*8)/8,key=layer+'|'+db+'|'+h
    c.fillRect(bx+130,G*.2,9,G*.8);if(i%2===0){c.beginPath();c.moveTo(bx+150,G);c.quadraticCurveTo(bx+160,G*.6,bx+156,G*.38);c.lineTo(bx+186,G*.38);c.quadraticCurveTo(bx+182,G*.6,bx+192,G);c.fill()}
    if(i%3===1){c.fillRect(bx-20,G*.15,4,G*.85);c.fillRect(bx-60,G*.15,70,3)}}}
  CX.tiles[key]=t;return t}
-function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(Ys<40)return;if(W.HSKY&&W.THEME&&THEME.hd()){HSKY.para(V);return}/* v6.00: Dioráma témában havas hegyek és fenyves (js/hd2dsky.js) */
+function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(Ys<40)return;if(W.HSKY&&W.THEME&&THEME.hd()){/* v6.08: a hegyek a térbeli talajsáv hátsó szélén érnek véget (js/hd2dslab.js) */const sl=W.HSLAB&&HSLAB.on?HSLAB.D:0;V.Ys=Ys-sl;try{HSKY.para(V)}finally{V.Ys=Ys}return}/* v6.00: Dioráma témában havas hegyek és fenyves (js/hd2dsky.js) */
  const layers=[['mt',.08,170],['ind',.22,110],['fo',.38,60]];
  for(const[l,f,hgt]of layers){const t=tile(l,day,Math.round(hgt));let off=-((V.rx*K*f)%t.tw);if(off>0)off-=t.tw;for(let ox=off;ox<w;ox+=t.tw)x.drawImage(t,ox,Ys-t.th,t.tw,t.th)}
  // ipari füst és légiakadály-fények a sziluett kéményein
@@ -300,6 +300,7 @@ function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.
 CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!document.createElement)return;const x=V.x,Ys=V.Ys,K=V.K||10;CX.hit=[];if(!(Ys>-300&&Ys<V.h+200))return;
  outdoor(x,V);
  const cc=V.SX(CC.x),wh=V.SX(WH.x),yd=V.SX(YARD.x),N=V.day<.55;
+ if(W.HSLAB){HSLAB.bld(x,V,CC.x,CC.x+CC.w,CC.h,12,2);HSLAB.bld(x,V,WH.x,WH.x+WH.w,WH.h,14,3)}/* v6.08: mélység (Dioráma) */
  if(cc<V.w+40&&cc+(CC.w+3)*K>-40){blit(x,V,sprite('cc',CC.w+2,CC.h+6.2,1,ccStatic,N),CC.x);ccDyn(x,V,cc,Ys,K);CX.hit.push({id:'cc',x:cc,y:Ys-CC.h*K,w:CC.w*K,h:CC.h*K})}
  if(wh<V.w+40&&wh+WH.w*K>-40){blit(x,V,sprite('wh',WH.w,WH.h+3,1,whStatic,N),WH.x);whDyn(x,V,wh,Ys,K);CX.hit.push({id:'wh',x:wh,y:Ys-WH.h*K,w:WH.w*K,h:WH.h*K})}
  if(yd<V.w+40&&yd+YARD.w*K>-40)blit(x,V,sprite('yd',YARD.w+5,5.4,1,yardStatic,N),YARD.x)};

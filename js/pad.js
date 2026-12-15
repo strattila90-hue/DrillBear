@@ -46,6 +46,7 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   R(-15.05,-17,.12,1.3,'#3c3f45');R(14.93,-17,.12,1.3,'#3c3f45');
   },
  back(V){const x=V.x,Ys=V.Ys,K=V.K||10;if(!(Ys>-260&&Ys<V.h+120))return;const sx=V.SX(PAD.X),L=V.SX(PAD.X-PAD.LEG),R=V.SX(PAD.X+PAD.LEG);if(R<-60||L>V.w+60)return;
+  if(W.HSLAB){const H=HSLAB;H.post(x,V,PAD.X-PAD.LEG,.8,16.6,6,7);H.post(x,V,PAD.X+PAD.LEG,.8,16.6,6,7);H.bld(x,V,PAD.X-15,PAD.X+15,17.6,6,7,16.6);H.bld(x,V,PAD.X-10,PAD.X+10,.5,7,6)}/* v6.08: a portáldaru hátsó lábai és gerendája, a betonlap mélysége */
   const d=(x.getTransform?x.getTransform().a:1)||1,top=Ys-K*14.5;let cv=null;try{cv=PAD._st(K,d)}catch(e){}if(cv)x.drawImage(cv,sx-16*K,Ys-17.5*K,32*K,19*K);else try{x.save();x.translate(sx,Ys);PAD._dr(x,K);x.restore()}catch(e){}
   // éjjel a fülke ablaka kivilágítva
   const night=V.day!=null&&V.day<.55;if(night){x.fillStyle='rgba(255,214,120,.8)';x.fillRect(sx-14.9*K,Ys-14.1*K,1.9*K,1.15*K);x.fillStyle='rgba(255,214,120,.12)';x.fillRect(sx-15.6*K,Ys-14.5*K,3.7*K,3*K)}

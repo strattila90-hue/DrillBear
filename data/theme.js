@@ -77,6 +77,17 @@ W.THEMEDATA=Object.freeze({
   HEAT_TINT:.4                  // a forróság narancs színezése Dioráma módban ennyire erős (a klasszikushoz képest)
  }),
  // v6.03 C) szakasz: föld alatti részletek (js/hd2dground.js) – méterben és sprite-képpontban
+ // v6.08: térbeli talajsáv a felszínen (js/hd2dslab.js) – a felszín vonala mögött hátrafelé futó terep, ferde (kabinet) vetítéssel.
+ // Színpárok [éjjel, nappal]; DEPTH_M a sáv mélysége (m), OBL a vetítés rövidülése, PAR a hátsó sor lassabb görgése (parallaxis).
+ HSLAB:Object.freeze({DEPTH_M:20,OBL:.3,DMIN:18,DMAX:84,BANDS:10,PAR:.22,LEDGE:Object.freeze([4,2,16]),LIP_H:7,ROWS:9,CELL:1.6,BASE:Object.freeze([-54,210]),ROAD:Object.freeze([.58,.8]),JOINT:6,
+  NEAR:Object.freeze(['#18300f','#3c7a24']),FAR:Object.freeze(['#2a3a44','#8eae74']),ROADC:Object.freeze(['#2a2418','#8c7452']),RUT:Object.freeze(['#17130c','#5c4830']),
+  PAD:Object.freeze(['#2a2a2c','#9a958c']),PADF:Object.freeze(['#2e3034','#b4b0a6']),JNT:Object.freeze(['#18181a','#6e6a62']),TUFT:Object.freeze(['#12260e','#3a7428']),TUFT2:Object.freeze(['#26421a','#8ccc5a']),
+  STONE:Object.freeze(['#3a3a3c','#a29e94']),STONEH:Object.freeze(['#55555a','#d8d4c8']),PUD:Object.freeze(['#22303c','#a8c8da']),OIL:Object.freeze(['#101012','#3e3a36']),BUSH:Object.freeze(['#16300f','#3e7c2c']),
+  // v6.08 2. szakasz: épületek mélysége – fajtánként [tető éjjel, tető nappal, oldalfal éjjel, oldalfal nappal]; 0 műhely, 1 tartály, 2 irányítóközpont, 3 raktár, 4 állomás, 5 energiaközpont, 6 beton, 7 sárga daru
+  BLD:Object.freeze([Object.freeze(['#2a2c30','#5a5e66','#3a2018','#7a4630']),Object.freeze(['#30383e','#a8b4bc','#262c32','#6c7880']),Object.freeze(['#2c3036','#7c848e','#24282e','#5a626c']),
+   Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
+  SEAM:3,
+  FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
  HGND:Object.freeze({
   PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)
   CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
