@@ -98,6 +98,7 @@ function office(c,t,lit){const o=t.OF,x=o[0],y=o[1],dx=o[2],dy=o[3],h=o[4];box(c
  cylV(c,x+dx+.9,y+dy+.6,0,.45,1.1,t.WOOD);cylV(c,x+dx+.9,y+dy+1.7,0,.45,1.1,t.WOOD);box(c,x+3,y+dy+.5,0,3,.6,.5,t.WOOD);box(c,x+dx+.4,y+1.2,0,1.2,1.2,1.2,t.WOOD)}
 function beltFrame(c,t,lb){const b=t.BELT,n=lb>=3?2:1;for(let k=0;k<n;k++){const y=b[1]+k*2.4;for(let q=b[0]+1;q<b[2];q+=4)box(c,q,y+.2,0,.3,.3,b[5],t.IRON);box(c,b[0],y,b[5],b[2]-b[0],b[4],.35,t.IRON);
   P(b[0],y,b[5]+.35);c.fillStyle='#14151a';c.beginPath();mv(c,b[0],y+.2,b[5]+.36);ln(c,b[2],y+.2,b[5]+.36);ln(c,b[2],y+b[4]-.2,b[5]+.36);ln(c,b[0],y+b[4]-.2,b[5]+.36);c.closePath();c.fill()}
+ if(W.HPLANT&&t.STEEL){HPLANT.static(c,t,KIT,lb);return}// v6.07: részletes gépházak (js/hd2dplant.js)
  box(c,b[2]-1,b[1]-1.4,0,3,3,2.6,t.IRON);box(c,b[0]-1.2,b[1]-.6,0,2.4,2.8,2.4,t.IRON);
  // törő-osztályozó gép a szalag közepén: vasház sárgaréz peremmel, oldalt fogaskerék, felül garat
  const px=t.PROC[0],pw=t.PROC[1];box(c,px,b[1]-.6,0,pw,b[4]+1.2,2.8,t.IRON);box(c,px-.1,b[1]-.7,2.8,pw+.2,b[4]+1.4,.25,t.BRS);box(c,px+.8,b[1]-.2,3.05,pw-1.6,b[4]+.4,.9,t.IRON);
@@ -250,6 +251,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   // v6.04: szórt anyag – színek (ritkán), daru-ciklus, halom, rögök a szalagon
   const home=!(T&&T.away),capV=Math.max(1e-6,+DEP.val('v')||0),stk=Math.max(0,+DEP.stock()||0);
   const HB=W.HBULK,N=Math.min(5,3+lv);if(HB){HB.refresh(dt,home,N,capV);HB.step(dt,home,Math.min(stk,capV)/capV,N);HB.pile(c,PJ,t,HB.pileFrac(stk,DEP.val('s'),capV,HB.wf),DG.sp,tt);HB.belt(c,PJ,t,lb,DG.sp,DG.bph*(.6+lb*.15)*4)}else ore(c,t,tt,lb,DG.sp);
+  if(W.HPLANT&&t.STEEL)HPLANT.dyn(c,t,KIT,tt,DG.sp);
   for(let i=0;i<t.WORK.length;i++)worker(c,t,i,tt);
   {const G=DIRT();if(G)G.dyn(c,t,KIT,tt)}
   {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
