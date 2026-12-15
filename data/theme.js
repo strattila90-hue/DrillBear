@@ -139,7 +139,7 @@ W.THEMEDATA=Object.freeze({
   PAD:Object.freeze([3,30,19,11]),
   TREES:Object.freeze([[1,44],[8,45],[24,44],[30,43],[54,40],[54,30],[53,6],[44,1],[30,1],[1,3],[1,9],[52,45]]),
   LAMPS:Object.freeze([[20,29],[31,24],[38,30],[29,12],[18,9]]),
-  WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30]]),// munkások ingajárata: x0,y0 → x1,y1
+  WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30],[33,28,33,36],[5,28,11,28]]),// munkások ingajárata: x0,y0 → x1,y1
   GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
   DIRT:'#8a7656',CONC:Object.freeze(['#8e8a80','#7e7a70','#a09a8e']),
   BRICK:Object.freeze(['#8a3a24','#a8482c','#6a2c1a']),ROOF:Object.freeze(['#4a4e58','#3a3d46','#5c616c']),
@@ -192,7 +192,38 @@ W.THEMEDATA=Object.freeze({
   IDLE_S:6,                     // ennyi mp-ig nem követ a kamera, miután a játékos mozgatta
   DRAG_PX:6,                    // ennyi CSS-képpont után húzás (nem koppintás)
   TAP_MS:320,                   // dupla koppintás ideje (ms)
-  WHEEL_K:.0015                 // görgő-érzékenység
+  WHEEL_K:.0015,                // görgő-érzékenység
+  ICO_W:60,ICO_H:44,            // v6.05 D2: a felület pixel-ikonjai (a dioráma mini-modelljei), képpontban
+  // v6.05: kosz, kopás, élet (js/hd2ddirt.js) – a mozdulatlan rétegbe egyszer rajzolódik; a mozgó élet képkockánként, foglalás nélkül
+  SOOT:'rgba(14,10,6,.38)',RUST:'rgba(122,52,18,.5)',OIL:'rgba(18,14,10,.42)',MUD:Object.freeze(['#5e4a32','#6e5838','#4e3c28']),
+  PUDDLE:Object.freeze(['#6a8494','#b8d2de']),MOSS:'rgba(70,96,34,.75)',WEED:Object.freeze(['#46621f','#5f7f2a','#7a9a38']),
+  ROOFP:Object.freeze(['#55595f','#3e3a34','#6a5a48']),// tetőfoltok: horgany, kátránypapír, rozsdás lemez
+  STAINS:46,CRACKS:30,WEEDS:150,GRAVEL:160,STREAKS:9,// darabszámok
+  PUDDLES:Object.freeze([[26,33,1.6],[38.5,16,1.1],[52,20,1.4],[51.5,37,1.8],[12.5,29.2,1]]),// x, y, sugár (m)
+  TRACKS:Object.freeze([[20,33.6,43,33.6],[20,35.2,43,35.2],[18.5,21,18.5,29],[19.6,21,19.6,29]]),// keréknyomok: x0,y0 → x1,y1
+  BARRELS:Object.freeze([[31,14,0],[31.9,14.3,1],[31.3,15.1,2],[24,38.6,0],[24.9,38.9,2],[25.4,38,1],[44.6,13.6,2]]),// x, y, szín (0 piros, 1 kék, 2 rozsdás)
+  DRUM:Object.freeze([['#a8321f','#7a2014','#c85a40'],['#2f5a8a','#1f3c5e','#4a7ab0'],['#7a4a26','#553018','#9a6a3a']]),
+  TIRES:Object.freeze([[27.5,36.5],[28.6,37.2]]),PALLETS:Object.freeze([[35.5,38.5],[37.2,38.6],[36.3,38.5,.3]]),
+  SCRAP:Object.freeze([40.2,39.2]),BENCH:Object.freeze([37,13.8]),FLAG:Object.freeze([30.2,10.6,7]),
+  FLAGC:Object.freeze(['#c8302a','#f2f2f2','#3a8a3a']),// zászló: piros-fehér-zöld
+  BIRDS:3,BIRD_Z:15,BIRD_R:14,  // madarak: darab, magasság, a kör sugara (m)
+  FORK:Object.freeze([19.5,18.5,27,12.5]),FORK_SP:.09,// targonca ingajárata (x0,y0 → x1,y1), sebesség (ciklus/s)
+  DOG:Object.freeze([29,29,37,25.5]),DOG_SP:.07,
+  // v6.05: mozdonygenerációk a 20 fejlesztési szinten (js/hd2dloco.js). lm: ettől a szinttől (0-tól számolva), L: hossz (m),
+  // B: test [bal, jobb, tető], T: díszcsík, W: kerék [abroncs, tárcsa, küllő/rúd], R: kerékátmérő-sugár (m) a hajtott tengelyen
+  LOCOT:Object.freeze([
+   Object.freeze({lm:0,k:'tank',L:7.6,R:.6,B:Object.freeze(['#5a643f','#414a2d','#727e55']),T:'#9a5a2a',W:Object.freeze(['#3a2a20','#7a2a1c','#c89a50'])}),
+   Object.freeze({lm:2,k:'mogul',L:10.4,R:.66,B:Object.freeze(['#26282e','#17181c','#3a3d44']),T:'#d8b050',W:Object.freeze(['#1a1b1e','#a8281c','#e8c060'])}),
+   Object.freeze({lm:5,k:'pacific',L:11.6,R:.86,B:Object.freeze(['#2f6a3a','#1f4a28','#4a8a54']),T:'#e8c868',W:Object.freeze(['#1a1b1e','#2f6a3a','#e8c868'])}),
+   Object.freeze({lm:8,k:'shunter',L:8.4,R:.5,B:Object.freeze(['#e8b020','#b08010','#ffd050']),T:'#1c1c1e',W:Object.freeze(['#1a1b1e','#3a3c42','#8a8e96'])}),
+   Object.freeze({lm:10,k:'diesel',L:10.6,R:.5,B:Object.freeze(['#c8452f','#8a2e20','#e0604a']),T:'#f2efe6',W:Object.freeze(['#1a1b1e','#3a3c42','#8a8e96'])}),
+   Object.freeze({lm:13,k:'electric',L:10.2,R:.55,B:Object.freeze(['#2f6aa8','#204c7c','#4a88c8']),T:'#f2efe6',W:Object.freeze(['#1a1b1e','#3a3c42','#8a8e96'])}),
+   Object.freeze({lm:16,k:'hs',L:11.6,R:.45,B:Object.freeze(['#e8eaee','#b8bcc4','#ffffff']),T:'#c8302a',W:Object.freeze(['#1a1b1e','#3a3c42','#8a8e96'])}),
+   Object.freeze({lm:19,k:'fusion',L:11,R:0,B:Object.freeze(['#2a2f38','#181b21','#444b58']),T:'#40e8ff',W:Object.freeze(['#1a1b1e','#3a3c42','#40e8ff'])})]),
+  LOCO_P:56,                    // füst- és gőzrészecskék (előre lefoglalt gyűrű)
+  CHUFF:4,                      // gőzlöket kerékfordulatonként (kétoldali, kettős működésű henger)
+  SMOKE:Object.freeze(['rgba(238,234,226,1)','rgba(92,88,82,1)','rgba(58,56,54,1)','rgba(250,250,250,1)']),// gőz, szénfüst, dízelfüst, csapgőz
+  SWAY:.05                      // a test oldalra billegése mozgás közben (m)
  }),
  // rétegszínek (a data/catalog.js LY sorrendjében); a klasszikus téma a LY saját színét használja
  LY:Object.freeze([
