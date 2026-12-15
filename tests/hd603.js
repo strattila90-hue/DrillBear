@@ -5,7 +5,7 @@ const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 const HEX=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 group('Z49) v6.03: Dioráma föld alatt');
 t('éles gép: a világ-pixel 1 CSS-képpont; a gép lámpái nem kapnak halót; fúrás közben a kúp nem világít a gépre (a sötétet oszlatja)',()=>{const g=boot(),D=g.sb.THEMEDATA;
- eq(D.PIX_CSS,.5);const fx=rd('js/hd2dfx.js');ok(/if\(HDFX\.lt1>0&&i>=HDFX\.lt0-1&&i<HDFX\.lt1\)continue;/.test(fx));const h=rd('index.html');ok(/if\(!dr\)for\(let i=0;i<CN\.length;i\+\+\)\{const c=CN\[i\];if\(sf&&c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\)continue;cone\(c,x,HM\.CONE\)\}/.test(h))});
+ eq(D.PIX_CSS,.5);const fx=rd('js/hd2dfx.js');ok(/if\(HDFX\.lt1>0&&i>=HDFX\.lt0-1&&i<HDFX\.lt1\)continue;/.test(fx));const h=rd('index.html');ok(/if\(!dr(?:&&x\.globalAlpha>\.01)?\)for\(let i=0;i<CN\.length;i\+\+\)\{const c=CN\[i\];if\(sf&&c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\)continue;cone\(c,x,HM\.CONE\)\}/.test(h))});
 t('kőzetminták: nincs rács (tégla, járólap) – a régi kőtömb-rajzoló eltűnt, a repedéshálózat rétegenként érvényes',()=>{const s=rd('js/hd2dtex.js'),C=boot().sb.THEMEDATA.HTEX;
  ok(!/function blocks\(|function corner\(|blocks\(c,/.test(s),'nincs kőtömb-rács');ok(!/rect\(c,xx,y\+1,1,h-1\)/.test(s),'nincs téglaszerű hasadék');eq(C.NET.length,11);
  for(let i=0;i<C.NET.length;i++){const r=C.NET[i];if(!r)continue;ok(r[0]>0&&r[1]>1&&r[2]>0&&r[3]>=0&&r[4]>=0&&r[4]<1,'NET '+i)}for(const li of C.GLOW_LY)ok(C.NET[li],'izzó rétegnek van repedéshálózata '+li)});
