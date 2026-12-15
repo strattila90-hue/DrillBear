@@ -2,6 +2,8 @@
 (function(W){
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const G=9.81;
+// v6.15 B: a talaj egyenetlensége (m) – modulszintű függvény, a tilt() nem hoz létre closure-t
+const bump=wx=>/* csak emel (rögön átbillen), soha nem süllyeszt a talajba */sm((Math.abs(wx)-40)/40)*(.04*(1+Math.sin(wx*1.1))+.02*(1+Math.sin(wx*2.9+1.3)));
 const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
  // terep magassága (m) a vízszintes x helyen
  E(x){const a=Math.abs(x);let e=0;
@@ -26,8 +28,10 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
   let lift=0;for(let k=1;k<8;k++){const xs=s0+(s1-s0)*k/8;lift=Math.max(lift,HILL.E(xs)-(y0+sl*(xs-s0)))}
   const target=on*(1-vert)*-Math.atan(sl);HILL.rot+=(target-HILL.rot)*Math.min(1,dt*9);
   // a talaj egyenetlensége (a burkolt bázistól ~40 m-re kezdődik): rögök, nyomvályúk – a gép a haladással együtt finoman bólint és ringatózik (a hely függvénye, állva nyugton van)
-  const bump=wx=>/* csak emel (rögön átbillen), soha nem süllyeszt a talajba */sm((Math.abs(wx)-40)/40)*(.04*(1+Math.sin(wx*1.1))+.02*(1+Math.sin(wx*2.9+1.3))),bm=on*(1-vert)*(bump(xa)+bump(xb))/2,bp=on*(1-vert)*(bump(xb)-bump(xa))/8.2;
-  const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0)-bm;return{rot:HILL.rot-Math.atan(bp),dy}},
+  const bm=on*(1-vert)*(bump(xa)+bump(xb))/2,bp=on*(1-vert)*(bump(xb)-bump(xa))/8.2;
+  /* v6.15 B: újrahasznosított eredmény – képkockánként nincs új objektum (a hívó azonnal kiolvassa) */
+  const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0)-bm,R=HILL._tr;R.rot=HILL.rot-Math.atan(bp);R.dy=dy;return R},
+ _tr:{rot:0,dy:0},
  // haladás a lejtőn: sebesség- és fogyasztás-szorzó (a motor teljesítménye szerint)
  // lánctalp tapadása (μ): a meghajtás szintje szerint (nagyobb gép, szélesebb, mélyebb talpú lánctalp)
  mu(){let d=0;try{d=ERA('d')}catch(e){}return Math.min(.95,.48+.06*d)},

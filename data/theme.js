@@ -145,6 +145,22 @@ W.THEMEDATA=Object.freeze({
   CUT_M:14,CUT_A0:.18,CUT_STEPS:40// keresztmetszet: ennyi méter alatt éri el a sötétség a teljes erejét, a felszínnél ennyiszerese
  }),
  // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
+ /* v6.15 B: a hidraulikus felállító ipari darujának elhelyezése (js/hyd.js). Hosszak a gép egységében (m), képpontok a vásznon.
+    A daru a terepre (HILL.E) áll; meredek helyen nem jelenik meg; a magassága a nézethez igazodik, a gém csúcsa nem lóg ki. */
+ HYDC:Object.freeze({
+  TH:16,          // a torony kívánt magassága
+  TH_MIN:9,       // ennél alacsonyabb torony már nem jelenik meg (a hidraulika egyedül állítja fel a gépet)
+  APEX:3.62,      // a gémcsúcs + jelzőlámpa magassága a torony teteje fölött
+  APEX_FLAT:1.95, // lapos tetejű (flat-top) változat: csak a fülke és a lámpája – ha a csúcsos gém nem fér el
+  LUG_UP:11.6,    // a farki emelőfül legnagyobb magassága a csukló fölött (függőleges gépnél)
+  HOOK:1.9,       // csigatest + futómacska magassága a fül fölött
+  ROPE_MIN:1,     // a kötél legkisebb hossza a futómacska és a csigatest között
+  TOP_PX:10,      // ennyi képpont hely marad a látható kép teteje és a gémcsúcs között
+  SLOPE_MAX:12,   // fok – ennél meredekebb helyen nincs daru
+  FRAME_MAX:.6,   // rad – a talpkeret legnagyobb dőlése (a terephez simul)
+  BASE_W:1.9,     // a betonalap fél szélessége
+  FADE:6          // a daru be-/kiúszásának sebessége (1/s)
+ }),
  /* v6.14: a gép három rétege (js/mlayer.js): statikus test gyorsítótárból → lánctalp → elülső mozgó réteg.
     A mozgó részek téglalapjai a gép saját egységében [x0,y0,x1,y1]; a rajz, a színezés és a körvonal képkockánként csak ezeken fut. */
  MLAY:Object.freeze({
