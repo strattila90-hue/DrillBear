@@ -76,6 +76,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 
 ## v6.08 – Diorama surface: ground with depth
 - **Ground that goes back**: with Diorama graphics on, the surface is no longer a flat line. Behind the cut edge of the model the land runs back into the distance, hazier further away: grass with tufts, flowers, stones and bushes, a dirt road with wheel ruts and puddles, and in front of the base a concrete yard whose joints converge toward the back, with oil stains. The mountains and the forest now end at the back edge, and the trees stand at different depths.
+- **Buildings with depth**: the workshop, the fuel tank, the control centre, the parts warehouse, the drilling station, the energy centre, the transformer and the test centre get a roof plane with seams and the side wall that faces the middle of the screen, shaded toward the back. The launch pad's gantry crane gets its back legs and back beam, and the pad slab gets thickness.
 
 ## v6.07 – Belt machinery
 - **Detailed machines on the belt**: with Diorama graphics on, the plain dark boxes on the conveyor are replaced by machined grey steel housings with rivets, stiffening ribs, yellow-black hazard stripes, panels and dark roof plates with a thin brass edge. A feed hopper with a pressure gauge stands at the start of the belt, the crusher-screener in the middle has a hopper, an inspection window, a motor and a switch cabinet, and the head drive at the end has a chute toward the pile.

@@ -583,6 +583,7 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
  const V={x,w,h,cx,cy,Ys,rx,ry,ts,dt,day,hr,SX,SY,lamp,GL,CN,K,dr,act,hh,zo};EV('world.back',V);
  // felszín: műhely (22×9 m), tartály, lámpaoszlop, ember (1,8 m), fák
  if(Ys>-170&&Ys<h+170){const Y0=Ys,lit=day<.55&&(!window.SRF||SRF.on('ws')),x0=SX(-46);
+  if(SKY&&window.HSLAB){HSLAB.bld(x,V,-46,-24,9,10,0);HSLAB.bld(x,V,-21,-15.4,3.2,2.6,1)}/* v6.08: az épületek mélysége (tető és oldalfal) */
   if(SKY&&window.HSKY){x.fillStyle=HSKY.brick(x,x0,Y0-90)||'#7f4a32';x.fillRect(x0,Y0-90,220,90);x.globalAlpha=.45*(1-day);x.fillStyle='#000';x.fillRect(x0,Y0-90,220,90);x.globalAlpha=1}/* v6.00: Dioráma: téglafal */
   else{x.fillStyle='#7b6a58';x.fillRect(x0,Y0-90,220,90);x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let i=0;i<22;i++){x.beginPath();x.moveTo(x0+i*10,Y0-90);x.lineTo(x0+i*10,Y0);x.stroke()}}
   x.fillStyle='#4a4d52';x.beginPath();x.moveTo(x0-8,Y0-90);for(let i=0;i<3;i++){x.lineTo(x0+30+i*80,Y0-110);x.lineTo(x0+70+i*80,Y0-90)}x.lineTo(x0+228,Y0-90);x.closePath();x.fill();

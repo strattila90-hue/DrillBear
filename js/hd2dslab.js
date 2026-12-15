@@ -16,16 +16,32 @@ function mix(a,b,u){let o='#';for(let i=0;i<3;i++)o+=h2(hx(a,i)+(hx(b,i)-hx(a,i)
 const KEYS=['ROADC','RUT','PAD','PADF','JNT','TUFT','TUFT2','STONE','STONEH','PUD','OIL','BUSH','LIP'];
 const PAL=[];
 function pal(b){if(PAL[b])return PAL[b];const t=D(),u=b/15,o={band:[]},far=mix(t.FAR[0],t.FAR[1],u),near=mix(t.NEAR[0],t.NEAR[1],u);
- for(let i=0;i<t.BANDS;i++)o.band.push(mix(far,near,i/(t.BANDS-1)));for(const k of KEYS)o[k]=mix(t[k][0],t[k][1],u);return PAL[b]=o}
+ for(let i=0;i<t.BANDS;i++)o.band.push(mix(far,near,i/(t.BANDS-1)));for(const k of KEYS)o[k]=mix(t[k][0],t[k][1],u);o.roof=[];o.side=[];o.seam=[];for(const q of t.BLD){o.roof.push(mix(q[0],q[1],u));o.side.push(mix(q[2],q[3],u));o.seam.push(mix(mix(q[0],q[1],u),'#000000',.3))}return PAL[b]=o}
 // vetítés: m méter, u mélység (0 hátul, 1 elöl) → képernyő x (a hátsó sor lassabban görög)
 function sxF(m,u,cx,rx,K,fb){return cx+(m-rx)*K*(fb+(1-fb)*u)}
-const S={err:'',D:0,top:0,on:false,
+const S={err:'',D:0,top:0,on:false,bk:15,
  // a fák mélysége (0 = elöl, 1 = hátul) a fa sorszámából; a hívó ennyivel feljebb és kisebbre rajzolja
  dep(k){const t=D();if(!t)return 0;return t.TREE_D[0]+(t.TREE_D[1]-t.TREE_D[0])*hs(+k*3.7+11)},
+ // épület mélysége: a homlokzat (m0..m1 méter, h magas) mögé hátrafelé dm méter mély test – a tetőlap és a képernyő közepe felé néző oldalfal.
+ // A homlokzatot a hívó utána rajzolja rá. Csak akkor rajzol, ha a talajsáv látszik (Dioráma, felszín). k: épületfajta (HSLAB.BLD)
+ bld(x,V,m0,m1,h,dm,k,z0){const t=D();if(!S.on||!t||!V)return;const K=V.K,cx=V.cx,rx=V.rx,Ys=V.Ys;if(!(K>0)||!Number.isFinite(K)||!Number.isFinite(m0)||!Number.isFinite(m1)||!(m1>m0)||!(h>0)||!(dm>0))return;
+  const C=PAL[S.bk]||pal(S.bk),fb=1-t.PAR,ub=Math.max(0,1-dm/t.DEPTH_M),f1=fb+(1-fb)*ub,dy=(1-ub)*S.D,i=(k|0)%t.BLD.length,
+   X0=cx+(m0-rx)*K,X1=cx+(m1-rx)*K,Ya=Ys-(z0>0&&z0<h?z0:0)*K,Yt=Ys-h*K,B0=cx+(m0-rx)*K*f1,B1=cx+(m1-rx)*K*f1,Bt=Yt-dy,Bb=Ya-dy;if(Math.max(X1,B1)<-20||Math.min(X0,B0)>V.w+20)return;
+  // oldalfal: a képernyő közepe felé néző oldal (a hátsó él a közép felé tolódik)
+  x.fillStyle=C.side[i];x.beginPath();if((X0+X1)*.5>cx){x.moveTo(X0,Yt);x.lineTo(B0,Bt);x.lineTo(B0,Bb);x.lineTo(X0,Ya)}else{x.moveTo(X1,Yt);x.lineTo(B1,Bt);x.lineTo(B1,Bb);x.lineTo(X1,Ya)}x.closePath();x.fill();
+  {const L=(X0+X1)*.5>cx,Fx=L?X0:X1,Bx=L?B0:B1;x.strokeStyle=C.seam[i];x.lineWidth=1;x.beginPath();const nh=Math.max(1,Math.floor(h/t.SEAM));for(let q=1;q<=nh;q++){const z=q/(nh+1);x.moveTo(Fx,Ya-(Ya-Yt)*z);x.lineTo(Bx,Bb-(Bb-Bt)*z)}x.stroke();
+   x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.moveTo(Fx,Yt);x.lineTo(Bx,Bt);x.lineTo(Bx,Bb);x.lineTo(Fx,Ya);x.closePath();x.globalAlpha=.6;x.fill();x.globalAlpha=1}// sorok, árnyalás a mélység felé
+  // tetőlap illesztési vonalakkal és világos első éllel
+  x.fillStyle=C.roof[i];x.beginPath();x.moveTo(X0,Yt);x.lineTo(X1,Yt);x.lineTo(B1,Bt);x.lineTo(B0,Bt);x.closePath();x.fill();
+  x.strokeStyle=C.seam[i];x.lineWidth=1;x.beginPath();const n=Math.max(1,Math.floor((m1-m0)/t.SEAM));for(let q=1;q<n;q++){const m=m0+(m1-m0)*q/n;x.moveTo(cx+(m-rx)*K,Yt);x.lineTo(cx+(m-rx)*K*f1,Bt)}x.stroke();
+  x.fillStyle='rgba(255,255,255,.22)';x.fillRect(Math.min(X0,X1),Yt-1,Math.abs(X1-X0),1);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(Math.min(B0,B1),Bt,Math.abs(B1-B0),1)},
+ // hátsó oszlop (daruláb): m-nél, dm méterrel hátrébb, w széles, h magas
+ post(x,V,m,w,h,dm,k){const t=D();if(!S.on||!t||!V)return;const K=V.K;if(!(K>0)||!Number.isFinite(K)||!Number.isFinite(m)||!(h>0)||!(dm>0))return;const C=PAL[S.bk]||pal(S.bk),fb=1-t.PAR,ub=Math.max(0,1-dm/t.DEPTH_M),f1=fb+(1-fb)*ub,dy=(1-ub)*S.D,
+  X=V.cx+(m-V.rx)*K*f1,Y=V.Ys-dy;x.fillStyle=C.side[(k|0)%t.BLD.length];x.fillRect(X-w*K*.5,Y-h*K,w*K,h*K);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(X-w*K*.5,Y-h*K,Math.max(1,w*K*.25),h*K)},
  // a sáv képpont-magassága (a rajzolás után érvényes; 0, ha nem látszik)
  draw(x,Ys,w,h,rx,cx,K,day,ts){const t=D();S.on=false;S.D=0;if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;
   const Dp=cl(t.DEPTH_M*t.OBL*K,t.DMIN,t.DMAX),top=Ys-Dp;if(Ys<-4||top>h)return;S.D=Dp;S.top=top;S.on=true;
-  const C=pal(Math.round(cl(Number.isFinite(day)?day:1,0,1)*15)),N=t.BANDS;
+  S.bk=Math.round(cl(Number.isFinite(day)?day:1,0,1)*15);const C=pal(S.bk),N=t.BANDS;
   for(let i=0;i<N;i++){const y0=top+Dp*i/N;x.fillStyle=C.band[i];x.fillRect(0,Math.floor(y0),w,Math.ceil(Dp/N)+1)}
   x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,top,w,Dp*.1);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(0,top+Dp*.1,w,Dp*.1);// árnyék a távoli erdősáv tövében
   const fb=1-t.PAR,B0=t.BASE[0],B1=t.BASE[1];

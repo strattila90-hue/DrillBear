@@ -83,6 +83,10 @@ W.THEMEDATA=Object.freeze({
   NEAR:Object.freeze(['#18300f','#3c7a24']),FAR:Object.freeze(['#2a3a44','#8eae74']),ROADC:Object.freeze(['#2a2418','#8c7452']),RUT:Object.freeze(['#17130c','#5c4830']),
   PAD:Object.freeze(['#2a2a2c','#9a958c']),PADF:Object.freeze(['#2e3034','#b4b0a6']),JNT:Object.freeze(['#18181a','#6e6a62']),TUFT:Object.freeze(['#12260e','#3a7428']),TUFT2:Object.freeze(['#26421a','#8ccc5a']),
   STONE:Object.freeze(['#3a3a3c','#a29e94']),STONEH:Object.freeze(['#55555a','#d8d4c8']),PUD:Object.freeze(['#22303c','#a8c8da']),OIL:Object.freeze(['#101012','#3e3a36']),BUSH:Object.freeze(['#16300f','#3e7c2c']),
+  // v6.08 2. szakasz: épületek mélysége – fajtánként [tető éjjel, tető nappal, oldalfal éjjel, oldalfal nappal]; 0 műhely, 1 tartály, 2 irányítóközpont, 3 raktár, 4 állomás, 5 energiaközpont, 6 beton, 7 sárga daru
+  BLD:Object.freeze([Object.freeze(['#2a2c30','#5a5e66','#3a2018','#7a4630']),Object.freeze(['#30383e','#a8b4bc','#262c32','#6c7880']),Object.freeze(['#2c3036','#7c848e','#24282e','#5a626c']),
+   Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
+  SEAM:3,
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
  HGND:Object.freeze({
   PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)

@@ -47,6 +47,7 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
    x.fillStyle='#46596b';x.beginPath();x.ellipse(15,-33,13,5,0,0,7);x.fill();x.fillRect(2,-33,26,5);
    for(let i=0;i<3;i++){const px=5+i*10;x.fillStyle='#8a4a2a';x.fillRect(px-1.5,-46,3,14);x.fillStyle='#b9622f';for(let j=0;j<3;j++)x.fillRect(px-3,-45+j*4,6,2);x.fillStyle='#222';x.fillRect(px-2,-48,4,3);if(lit&&Math.sin(V.ts/60+i*2)>.7){x.fillStyle='rgba(160,200,255,.8)';x.fillRect(px-.5,-52,1,4)}}
    x.restore()};
+  if(W.HSLAB){HSLAB.bld(x,V,wx+.4,wx+3.4,2.9,2.4,5);if(L>=2)HSLAB.bld(x,V,wx+5.2,wx+7.75,2.5,2,5)}/* v6.08: mélység */
   tf(sx+4,1);if(L>=2)tf(sx+52,.85);
   // figyelmeztető tábla
   x.fillStyle='#f0c020';x.beginPath();x.moveTo(sx+40,Y0-34);x.lineTo(sx+48,Y0-20);x.lineTo(sx+32,Y0-20);x.closePath();x.fill();x.fillStyle='#111';x.font='bold 9px Georgia';x.textAlign='center';x.fillText('⚡',sx+40,Y0-22);x.textAlign='left';
@@ -66,7 +67,7 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
    x.strokeStyle='#caa24a';x.lineWidth=2;x.beginPath();x.rect(sx+10,Y0-46,120,42);x.moveTo(sx+10,Y0-46);x.lineTo(sx+130,Y0-4);x.moveTo(sx+130,Y0-46);x.lineTo(sx+10,Y0-4);x.stroke();
    x.fillStyle='#f08a1a';for(let i=0;i<3;i++){x.beginPath();x.moveTo(sx+150+i*10,Y0-4);x.lineTo(sx+153+i*10,Y0-18);x.lineTo(sx+156+i*10,Y0-4);x.fill()}
    x.fillStyle='rgba(20,20,20,.75)';x.fillRect(sx+14,Y0-70,112,18);x.fillStyle='#ffd66e';x.font='bold 8px Georgia';x.textAlign='center';x.fillText('VIZSGÁLATI KÖZPONT – építés alatt',sx+70,Y0-58);x.textAlign='left'}
-  else{
+  else{if(W.HSLAB)HSLAB.bld(x,V,wx+1,wx+13,4.6,3,4,.8);/* v6.08: mélység */
    // utánfutó-kabin: kiemelő lábak, kerekek, vonószerkezet
    const bw=130,bh=44,bx=sx+8,by=Y0-14-bh;
    x.fillStyle='#2b2d30';for(const o of[8,bw-14])x.fillRect(bx+o,Y0-14,5,10),x.fillRect(bx+o-3,Y0-5,11,2);

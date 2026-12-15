@@ -300,6 +300,7 @@ function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.
 CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!document.createElement)return;const x=V.x,Ys=V.Ys,K=V.K||10;CX.hit=[];if(!(Ys>-300&&Ys<V.h+200))return;
  outdoor(x,V);
  const cc=V.SX(CC.x),wh=V.SX(WH.x),yd=V.SX(YARD.x),N=V.day<.55;
+ if(W.HSLAB){HSLAB.bld(x,V,CC.x,CC.x+CC.w,CC.h,12,2);HSLAB.bld(x,V,WH.x,WH.x+WH.w,WH.h,14,3)}/* v6.08: mélység (Dioráma) */
  if(cc<V.w+40&&cc+(CC.w+3)*K>-40){blit(x,V,sprite('cc',CC.w+2,CC.h+6.2,1,ccStatic,N),CC.x);ccDyn(x,V,cc,Ys,K);CX.hit.push({id:'cc',x:cc,y:Ys-CC.h*K,w:CC.w*K,h:CC.h*K})}
  if(wh<V.w+40&&wh+WH.w*K>-40){blit(x,V,sprite('wh',WH.w,WH.h+3,1,whStatic,N),WH.x);whDyn(x,V,wh,Ys,K);CX.hit.push({id:'wh',x:wh,y:Ys-WH.h*K,w:WH.w*K,h:WH.h*K})}
  if(yd<V.w+40&&yd+YARD.w*K>-40)blit(x,V,sprite('yd',YARD.w+5,5.4,1,yardStatic,N),YARD.x)};
