@@ -20,8 +20,10 @@ W.THEMEDATA=Object.freeze({
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
  // makett-keret (tilt-shift): a látható kép felső és alsó sávja elmosódik
- TILT_TOP:.07,                 // a felső sáv a látható magasság arányában
- TILT_BOT:.06,                 // az alsó sáv (a műszerfal fölött)
+ TILT_TOP:.2,                  // a felső sáv a látható magasság arányában (v6.13: .07 → .2, de a gép védett zónájáig sem ér el)
+ TILT_BOT:.16,                 // az alsó sáv (a műszerfal fölött; v6.13: .06 → .16)
+ TILT_SAFE_M:6.5,              // v6.13: a gép középpontja körül ennyi méteren belül (fel és le) mindig tűéles a kép – a sávok ide nem érnek
+ TILT_Q:8,                     // v6.13: a sávhatárok ennyi képpontos lépcsőkben követik a kamerát (ritka maszk-újraépítés)
  TILT_STEPS:5,                 // ennyi lépcsőben halványul a homály
  TILT_DS:4,                    // a homály-kép kicsinyítése (v6.13: negyed méret – krémesebb homály, töredék költség)
  TILT_STOPS:8,                 // v6.13: a lágy maszk színátmenet-pontjai (a lépcsős halványítás helyett)
@@ -57,12 +59,16 @@ W.THEMEDATA=Object.freeze({
  // felszíni háttér (js/hd2dsky.js): színpárok [éjjel, nappal] a látványtervből
  HSKY:Object.freeze({
   TW:1200,DP:2,                 // csempe szélessége (px) és felbontása (v6.11: 2 = a 2×-es világpufferhez igazítva, éles fenyves)
-  L:Object.freeze(['far','mt','pine']),PF:Object.freeze([.04,.09,.3]),DY:Object.freeze([-34,0,6]),// rétegek, parallaxis, függőleges eltolás
-  H:Object.freeze({far:150,mt:190,pine:78}),PINES:150,
+  L:Object.freeze(['far','mt','wood','pine']),PF:Object.freeze([.04,.09,.17,.3]),DY:Object.freeze([-34,0,2,6]),// rétegek, parallaxis, függőleges eltolás (v6.13: + távoli, párás erdősáv)
+  H:Object.freeze({far:150,mt:190,wood:104,pine:78}),PINES:150,WOODS:170,
+  // v6.13 dioráma-mélység: légperspektíva (a rétegek alja a párába vész; a csempébe sütve, képkockánként ingyen), sziklapárkányok, előhegyi fasor
+  LZ:Object.freeze([.3,.45,.65,.85]),// v6.13: rétegenként a kameranagyítás ennyiedik hatványa hat (a távoli réteg alig nő a közelítéssel – dioráma-mélység)
+  HAZE:['#2a3a55','#c4d3e0'],HAZE_A:Object.freeze({far:.55,mt:.34,wood:.5,pine:0}),HAZE_TOP:.25,WOOD_MIX:.42,
+  STRATA:4,STRATA_A:.2,STRATA_L:'rgba(255,255,255,.1)',FOOT:90,FOOT_H:.13,PINE_VAR:.35,
   TEETH:5,TOOTH:.035,DETAIL_PX:14,UNDER:'rgba(0,0,0,.22)',// v6.11 fenyő: ágszél-fogak száma, mélysége (a fa magasságához), részletek ettől a magasságtól (px), alsó árnyék
   far:['#1d3150','#9fb6cc'],farL:['#2a4466','#b3c6d8'],farSnow:['#6f86a6','#e6eef6'],
   mt:['#22385a','#5a6f8a'],mtL:['#3d5f88','#8199b6'],snowL:['#b8c8dc','#f4f8fb'],snowS:['#6f86a6','#c4d2e2'],
-  hill:['#141f22','#3a5a34'],pine:['#16242a','#2f5a34'],pineL:['#24383c','#4a7a44'],trunk:['#1a1410','#4a3420'],
+  hill:['#141f22','#3a5a34'],pine:['#16242a','#2f5a34'],pine2:['#122028','#27503a'],pineL:['#24383c','#4a7a44'],trunk:['#1a1410','#4a3420'],
   MOON:'#e8ecf2',MOON_GLOW:'190,210,240',SUN:'#fff1b8',SUN_GLOW:'255,214,140',
   BRICK:Object.freeze([12,6]),MORTAR:'#3a2a20',BRICKS:Object.freeze(['#7f4a32','#8a5236','#74432c','#90603e'])
  }),
@@ -158,9 +164,16 @@ W.THEMEDATA=Object.freeze({
   CONE0:.14,                    // a kúp hosszának ennyi részén erősödik fel (a gép teste fölött átlátszó marad)
   SURF_SFY:.03,                 // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
   HOLE_A:.35,                   // v6.02: a gép lámpái ennyire oszlatják a sötétséget a gép körül (előre a fénykúp világít)
-  SURF_D:20,CONE_FWD:.5,CONE_DAY:.6 // v6.02: a felszín közelében (m) csak az előre néző (cos ≥ .5) kúp látszik; nappal 60%-kal halványabb
+  SURF_D:20,CONE_FWD:.5,CONE_DAY:1 // v6.02: a felszín közelében (m) csak az előre néző (cos ≥ .5) kúp látszik; v6.13: nappal nem látszik (szürkén kimosta a tájat), szürkületben fokozatosan erősödik
  }),
  // v6.00 4. szakasz: izometrikus depó (js/hd2ddepot.js) – világkoordináták méterben (x jobbra-le, y balra-le, z fel)
+ // v6.13 Dioráma: a felszíni műhely részletei (js/hd2dws.js); W×H: a műhely mérete (CSS-képpont, mint az index.html alaprajza)
+ HWS:Object.freeze({W:220,H:90,
+  SH_C:'#0a0806',SH_LEN:.5,SH_UP:9,SH_FOOT:.55,SH_DAY:1,SH_NIGHT:.35,// vetett árnyék: hossz a falmagassághoz, a talajsáv mélysége (px), nappal/éjjel
+  AO_A:.28,AO_H:4,RIM:'#ffe2b0',RIM_A:.32,RIM_W:2,           // fal tövének sötétedése, peremfény (bal/felső él)
+  GLASS:'#5d7d94',GLINT:'#e8f4ff',GLINT_A:.7,GUTTER:'#2c2e33',GUTTER_L:'#6a6e76',// felülvilágítók, ereszcsatorna
+  CHIM_B:'#6a3a26',SOOT:'#151210',PIPE:'#3a3d42',FRAME:'#2a1e14',SILL:'#8a7a66',RIVET:'#d8b070',BULB_OFF:'#6a6a60',
+  WARM:'#ffb84a',WARM_A:.55,REFL:'#e8f4ff',REFL_A:.35}),     // ablak: esti meleg fény alul, nappal ferde égbolt-tükröződés
  HDEP:Object.freeze({
   PW:56,PH:46,ZTOP:14,          // a telek mérete (m) és a legmagasabb elem (kémény, daru) a képkivágáshoz
   PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)

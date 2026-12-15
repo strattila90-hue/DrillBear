@@ -78,7 +78,10 @@ const HDFX={lt0:0,lt1:0,
   if(q>=1){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
    if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}
    if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(g){g.imageSmoothingEnabled=true;
-    const sy=bh/cv.height,hp=hv*(cv.height/H0),n=D.TILT_STEPS,tb=hp*D.TILT_TOP,bb=hp*D.TILT_BOT;
+    const sy=bh/cv.height,k2=cv.height/H0,hp=hv*k2,n=D.TILT_STEPS,
+     /* v6.13: a sávok a gép körüli védett zónáig érhetnek (THEMEDATA.TILT_SAFE_M): a gép és a fúrófej környéke mindig tűéles; TILT_Q lépcsőben (ritka maszk-újraépítés) */
+     sz=Number.isFinite(V.cy)&&V.K>0?V.cy*zo:-1,sm=(V.K||0)*D.TILT_SAFE_M*zo,qq=D.TILT_Q,
+     tb=sz>0?Math.max(0,Math.min(hp*D.TILT_TOP,Math.floor((sz-sm)*k2/qq)*qq)):hp*D.TILT_TOP,bb=sz>0?Math.max(0,Math.min(hp*D.TILT_BOT,Math.floor((hp-(sz+sm)*k2)/qq)*qq)):hp*D.TILT_BOT;
     /* v6.11: csak a két homályos sávot kicsinyítjük (eddig a teljes puffert, képkockánként – ez volt az egyik fő lassító) */
     const ky=b.height/bh,t1=Math.min(bh,Math.ceil(tb*sy)+2),b0=Math.max(0,Math.floor((hp-bb)*sy)-2),b1=Math.min(bh,Math.ceil(hp*sy)+2);
     if(t1>0)g.drawImage(b,0,0,b.width,t1*ky,0,0,bw,t1);if(b1>b0)g.drawImage(b,0,b0*ky,b.width,(b1-b0)*ky,0,b0,bw,b1-b0);
