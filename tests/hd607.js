@@ -6,7 +6,7 @@ group('Z53) v6.07: a szalag gépei');
 const bootI=o=>{const g=boot(o),d=g.sb.document,ce=d.createElement;d.createElement=()=>Object.assign(ce(),{toDataURL:()=>'data:image/png;base64,AAAA'});return g};
 t('regisztrálva (a depó előtt, sw.js); érvényes színek; a depó a régi dobozok helyett ezt rajzolja',()=>{const h=rd('index.html'),sw=rd('sw.js'),d=rd('js/hd2ddepot.js');
  ok(h.indexOf('js/hd2dplant.js')>0&&h.indexOf('js/hd2dplant.js')<h.indexOf('js/hd2ddepot.js'));ok(sw.includes("'js/hd2dplant.js'"));
- ok(/if\(W\.HPLANT&&t\.STEEL\)\{HPLANT\.static\(c,t,KIT,lb\);return\}/.test(d)&&/HPLANT\.dyn\(c,t,KIT,tt,DG\.sp\)/.test(d));
+ ok(/if\(W\.HPLANT&&t\.STEEL\)\{(if\(!PXM\))?HPLANT\.static\(c,t,KIT,lb\);return\}/.test(d)&&/HPLANT\.dyn\(c,t,KIT,tt,DG\.sp\)/.test(d));
  const g=boot(),D=g.sb.THEMEDATA.HDEP,HEX=/^#[0-9a-f]{6}$/i;for(const k of['STEEL','STEEL_D','HAZ','SIG'])for(const c of D[k])ok(HEX.test(c),k+' '+c);ok(D.FLY_SP>0)});
 t('a depó minden szalag-szinten, munka közben és állva, közelről is hibátlanul rajzolódik',()=>{
  for(const lb of[0,3,6])for(const job of[0,1]){const g=bootI({store:{du_theme:'hd2d',du_dcam:'1'}});g.engineOn();const S=g.T.S,sb=g.sb;S.bd={s:3,b:lb,v:3,m:3};S.cg={'Kavics':500};g.T.tab=3;sb.devicePixelRatio=2;if(job)sb.DEP.start();

@@ -11,7 +11,7 @@ t('pixel-ikonok: Dioráma módban minden fajtára (gép, depó, mozdony minden s
  ok(!H.err,H.err);eq(H.ico('x',0),'','ismeretlen fajta');
  const g2=boot({store:{du_theme:'classic'}});eq(g2.sb.HDEP.ico('m',0),'')});
 t('az ikon rajza nem rontja el a depó vetítését (a lépték és az eltolás visszaáll), és a kocsi-ikon a régi ércrakást rajzolja',()=>{const s=rd('js/hd2ddepot.js');
- ok(/const s0=s,o0=ox,p0=oy,j0=PJ\.s;try\{/.test(s)&&/finally\{s=s0;ox=o0;oy=p0;PJ\.s=j0\}/.test(s));ok(/ICO=true;try\{wagon\(/.test(s)&&/if\(W\.HBULK&&!ICO\)/.test(s))});
+ ok(/const s0=s,o0=ox,p0=oy,j0=PJ\.s(,x0=PXM;PXM=false)?;try\{/.test(s)&&/finally\{s=s0;ox=o0;oy=p0;PJ\.s=j0(;PXM=x0)?\}/.test(s));ok(/ICO=true;try\{wagon\(/.test(s)&&/if\(W\.HBULK&&!ICO\)/.test(s))});
 t('depó-összesítő: Dioráma módban ikon + vízszintes sáv (élőben frissül); klasszikusban a régi tartályok változatlanok',()=>{
  for(const th of['hd2d','classic']){const g=bootI({store:{du_theme:th}});g.engineOn();const S=g.T.S;S.cg={'Kavics':300};S.dp={'Kavics':2e3};const h=g.sb.DUI.tanks();
   ok(h.includes('id="dtM"')&&h.includes('id="dtD"')&&h.includes('id="dtT"'),'azonosítók '+th);
