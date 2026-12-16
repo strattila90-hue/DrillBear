@@ -87,6 +87,15 @@ t('részecskék: a termelők a pool határán megállnak; ürítéskor a spriteo
  r.G.state='off';GP.grain(1,1,2,0,1,0);eq(GP.want(),false);eq(GP.flush({x:r.x,w:500}),false);eq(GP.ng,0,'a számláló akkor is nullázódik');
  const z=rig();z.g.frames(1);z.GP.off=true;eq(z.GP.want(),false,'kikapcsolva → C2D')});
 
+t('közös menet: ha a Pixi-gép rajzolt, a részecskék nem kapnak külön rendert/beillesztést, hanem a következő gépmenetbe kerülnek (egy render, egy drawImage, a két kivágás uniója); elavult előkészítés nem rajzolódik',()=>{
+ const r=rig(),GP=r.GP,GM=r.GM;r.g.frames(1);GP.grain(100,100,3,0,1,0);GM.drew=true;const n0=r.cnt.render,b0=r.cnt.blit;eq(GP.flush({x:r.x,w:1000}),true);
+ eq(r.cnt.render,n0,'nincs külön render');eq(r.cnt.blit,b0,'nincs külön beillesztés');ok(GP.pend);eq(GM.drew,false,'a jelző nullázódik');eq(GP.merge(r.G.app),false,'ugyanabban a képkockában még nem');
+ /* a 'frame' esemény (fc++) – a következő képkocka gépmenete az OUTL-ben, még a world.front előtt fut */GP.fc++;eq(GP.merge(r.G.app),true,'a következő képkockában igen');eq(GP.merge({}),false,'más Pixi-alkalmazás');GP.fc++;eq(GP.merge(r.G.app),false,'két képkocka után elavult');
+ ok(GP.bx0<=100-3&&GP.bx1>=100+3&&GP.by0<=97&&GP.by1>=103,'képpont-téglalap');
+ GP.grain(100,100,3,0,1,0);GM.drew=false;eq(GP.flush({x:r.x,w:1000}),true);eq(r.cnt.render,n0+1,'gép nélkül: saját menet');eq(GP.pend,false);
+ const src=rd('js/gfxmach.js');ok(/G\.app\.renderer\.render\(GMACH\.top\)/.test(src)&&/FX\.merge\(G\.app\)/.test(src)&&/if\(mgd\)\{if\(FX\.bx0<x0\)x0=FX\.bx0;/.test(src)&&/GMACH\.drew=true;/.test(src),'GMACH.render: egy render a gép + részecske színpadra, uniós kivágás');
+ eq((src.match(/drawImage\(/g)||[]).length,1,'a gépmenetben egyetlen beillesztés')});
+
 t('színek: a DFX rétegszíne rétegváltáskor szám lesz (#rrggbb, rgb()); hibás érték → alapszín; a szemcse alapszíne nem fekete',()=>{
  const GP=boot().sb.GFXP;eq(GP.num('#a0b0c0',1),0xa0b0c0);eq(GP.num('rgb(10, 20, 30)',1),0x0a141e);eq(GP.num('???',7),7);eq(GP.num(null,7),7);
  ok(Array.from(GP.N).every(v=>v>0x202020),'alapszín')});
@@ -98,5 +107,5 @@ t('szélsőértékek: NaN/Infinity pozíció, nulla méret és vászon – a ré
 
 t('zero-GC: a gép (render, tracks, headUpd, loop, off) és a részecskék (flush, grain, puff, spark) képkockánkénti útja nem foglal',()=>{
  const g=boot(),GM=g.sb.GMACH,GP=g.sb.GFXP;for(const k of ['render','tracks','headUpd','loop','off'])noGC(GM[k].toString(),'GMACH.'+k);
- noGC(GP.flush.toString().replace(/if\(W\.DFX&&DFX\.col!==GFXP\.col\)\{[^}]*\}/,''),'GFXP.flush (a színcsere csak rétegváltáskor)');for(const k of ['grain','puff','spark','want'])noGC(GP[k].toString(),'GFXP.'+k)});
+ noGC(GP.flush.toString().replace(/if\(W\.DFX&&DFX\.col!==GFXP\.col\)\{[^}]*\}/,''),'GFXP.flush (a színcsere csak rétegváltáskor)');for(const k of ['grain','puff','spark','want','merge'])noGC(GP[k].toString(),'GFXP.'+k)});
 };

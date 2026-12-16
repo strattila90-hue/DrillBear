@@ -16,7 +16,7 @@ const FRAG='precision highp float;varying vec2 vTextureCoord;uniform sampler2D u
  'float e=smoothstep(uE.x,uE.y,l);c.rgb+=uCol*(uAmt*mix(uE.z,1.,e)*c.a);gl_FragColor=c;}';
 const E0=Object.freeze({});// üres mach()-paraméter (nincs képkockánkénti foglalás)
 const UN=4;// forgóvázak legfeljebb
-const GMACH={T:{},ver:0,real:0,loading:0,force:false,on:false,mo:null,app:null,P:null,root:null,act:false,st:{frames:0,ms:0},
+const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:false,mo:null,app:null,P:null,root:null,act:false,st:{frames:0,ms:0},
  // procedurális helyettesítők (szürke, a végleges képek méretében és szerepében)
  canvas(k){const d=W.document;if(!d||!d.createElement)return null;const sz=D.PH[k],w=sz[0],h=sz[1],c=d.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext&&c.getContext('2d');if(!g)return c;const s=64/D.PPM;
@@ -70,6 +70,8 @@ const GMACH={T:{},ver:0,real:0,loading:0,force:false,on:false,mo:null,app:null,P
    ti.addChild(U.c);GMACH.U.push(U)}
   tr.addChild(ti);const mg=new P.Graphics();mg.beginFill(0xffffff);mg.drawRect(0,0,1,1);mg.endFill();GMACH.mg=mg;
   root.addChild(bd);root.addChild(tr);root.addChild(mg);
+  // közös menet: a gép gyökere + (ha van) a részecskeréteg színpada egy renderben (js/gfxfx.js merge)
+  const top=new C();top.addChild(root);GMACH.top=top;
   GMACH.M=new P.Matrix();GMACH.CX=new Float32Array(10);GMACH.CZ=new Float32Array(10);GMACH.tv=-1;
   // ironbow színtábla (data/bridge.js IRON) egyszer
   const B=W.BRIDGEDATA,S0=B&&B.IRON?B.IRON:[[0,0,0],[255,255,255]],N=64;GMACH.IR=new Float32Array(N*3);
@@ -123,9 +125,13 @@ const GMACH={T:{},ver:0,real:0,loading:0,force:false,on:false,mo:null,app:null,P
   // lánctalp + behúzás (a C2D vágótéglalapja)
   const tr=GMACH.tr,ok=GMACH.tracks(trk),dk=cl(dep*D.CLIP_DK,0,1);tr.visible=ok&&dk<1;GMACH.ti.position.set(0,-dep);
   if(dep>0){const mg=GMACH.mg;mg.position.set(D.CLIP_X0,D.CLIP_Y0+D.CLIP_DY*dk);mg.scale.set(D.CLIP_W,D.CLIP_H);tr.mask=mg;mg.visible=true}else{tr.mask=null;GMACH.mg.visible=false}
-  G.app.renderer.render(GMACH.root);
+  // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
+  const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
+  G.app.renderer.render(GMACH.top);
   // kivágás (a puffer határain belül) → a világ-puffer, ugyanoda
-  const p=D.PAD_PX,x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));if(x1-x0<1||y1-y0<1)return true;
+  const p=D.PAD_PX;let x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));
+  if(mgd){if(FX.bx0<x0)x0=FX.bx0;if(FX.by0<y0)y0=FX.by0;if(FX.bx1>x1)x1=Math.min(Wd,FX.bx1);if(FX.by1>y1)y1=Math.min(Hd,FX.by1)}
+  GMACH.drew=true;if(x1-x0<1||y1-y0<1)return true;
   const t0=W.GW?GW.now():0;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();
   if(W.GW){const dt=GW.now()-t0;GW.slowAdd(dt);GMACH.st.ms=dt}GMACH.st.frames++;GMACH.act=true;return true}
 };

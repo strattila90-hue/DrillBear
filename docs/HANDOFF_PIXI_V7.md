@@ -1,0 +1,207 @@
+# Átadás – PixiJS v7 grafikai átállás (DrillUp Core Quest)
+
+Önálló műszaki összefoglaló a munka folytatásához. Először ezt olvasd el, utána a `CLAUDE.md`-t (projektszabályzat), a `docs/PixiJS_v7_grafikai_specifikacio.md`-t (a teljes terv) és a `docs/PixiJS_v7_MVP_grafikai_lista.md`-t (a 24 kép és állapotuk).
+
+---
+
+## 1. Git-állapot
+
+| | |
+|---|---|
+| Aktív fejlesztői ág | `claude/pixi-v7-1797399306` |
+| Alapverzió a `main` ágon | **v6.15** (`index.html` `VER='6.15'`, `sw.js` `V='drillup-v213'`) |
+| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum |
+
+**Szabályok:**
+- Minden munka ezen az ágon folyik; pusholni csak ide szabad (`git push -u origin claude/pixi-v7-1797399306`).
+- **Élesítés (merge a `main`-be, verzióemelés) csak a felhasználó külön, kifejezett jóváhagyásával** („élesítsd”). Addig a `VER` és az `sw.js` `V` értéke nem változik.
+- Pull requestet csak kérésre nyiss.
+- Minden szakasz végén: tesztek + előtte–utána képek (asztali és mobil), majd megállás jóváhagyásra (`CLAUDE.md` 4–5. pont).
+- A felhasználóval magyarul kommunikálunk.
+
+---
+
+## 2. Szigorú fejlesztési szabályok (ezen a munkán)
+
+1. **Nulla foglalás a fő ciklusban.**
+   - A képkockánként futó útvonalakon (render, draw, flush, tracks, headUpd, producerek) nincs `new`, tömb- vagy objektum-literál, closure, sablonszöveg, `map`/`filter`/`slice`.
+   - Minden objektum, puffer (`Float32Array`, `Uint32Array`) és sprite felépítéskor (`build`/`boot`) készül.
+   - A Z66–Z73 tesztek `noGC` ellenőrzése a függvények forrásszövegét vizsgálja (`/=>|\bnew\b|\[\]|\{\s*\}|`…/`). Egy üres alapérték is foglal: `GMACH.mo||{}` helyett egy befagyasztott `E0` konstanst használunk.
+2. **Kétnyelvűség.**
+   - Minden látható szöveg magyarul és angolul is meglegyen: inline `L(hu,en)`, vagy a `js/i18n_en*.js` szótár.
+   - A Pixi-modulok üzenetei (pl. a lassú-eszköz tartalék oka) a `js/gfx.js`-ben kétnyelvűek.
+3. **„Nyugodt kép” mód** (`js/calm.js`, `CALM.v`):
+   - A shaderek ideje (`GWDATA.CALM_RATE = 0`) megáll.
+   - Új pulzáló `@keyframes` neve a `PULSE` listába kerül.
+4. **Offline PWA.**
+   - Minden új `js`/`data` fájl kerüljön az `index.html` szkriptlistájába **és** az `sw.js` `A` listájába.
+   - A `vendor/pixi.min.js` helyi fájl (CDN tilos), és csak `pixi` módban töltődik be dinamikusan.
+   - Az `assets/gfx/*.png` képeket a service worker **nem tölti elő**: csak a WebGL mód kéri őket, és futás közben tárolódnak.
+5. **Capacitor APK.** A `mobile/copy-web.js` az `assets/gfx` mappát bemásolja (`readdirSync(GX)`); ezt Z72 ellenőrzi.
+6. **Motorváltó és tartalék** (`js/gfx.js`, `data/gfx.js`):
+   - `localStorage` `du_gfx` = `c2d` | `pixi` (alapérték: `c2d`).
+   - `GFX.state` értékei: `off`, `load`, `run`, `lost`, `fail`; `GFX.reason` a Canvas2D-tartalék oka (`nowebgl`, `load`, `version`, `init`, `lost`, `lost-repeat`, `slow: …`).
+   - Elvesztett WebGL-környezetnél (Android WebView háttérben): szünet, majd visszaállás. Ha a környezet nem jön vissza, vagy túl gyakran vész el, a játék Canvas2D-re vált.
+   - Minden Pixi-út hiba esetén csendben a Canvas2D-rajzra esik vissza (`try/catch` → `DBG.err`).
+7. **Lassú GPU – hiszterézis** (`js/gfxworld.js` `slowAdd`/`slowTick`/`slow`, állandók a `data/gfxworld.js`-ben):
+   - A WebGL-kép beillesztésének idejét (minden Pixi-blit `GW.slowAdd(ms)`-sel jelent) a következő képkocka elején értékeli ki.
+   - **Bemelegítés** (`SLOW_WARM` = 90 képkocka): induláskor, átméretezéskor és textúracserénél (`GTX.ver` + `GMACH.ver` változása) nem mér.
+   - **Mintavágás** (`SLOW_CLAMP_MS` = 24 ms): egy GC- vagy feltöltési tüske nem rántja fel az átlagot.
+   - **Mozgóátlag** `SLOW_N` = 180 képkocka, `SLOW_K` = 0,05.
+   - **Tartás:** `SLOW_HOLD` = 240 egymást követő képkocka a `SLOW_MS` (8 ms) küszöb fölött. A számláló csak a küszöb `SLOW_LO` (75%) része alatt nullázódik.
+   - Rejtett lapon nem mér. Csak ezek után hívódik a `GFX.fail('slow: … ms')`.
+   - Mérve: szoftveres WebGL-en kb. 480 tartósan lassú képkocka után átvált, utána a képkocka-idő javul.
+8. **SI és adat.**
+   - Nincs mágikus szám: minden állandó befagyasztott `data/*.js` modulban van (`GWDATA`, `GMDATA`, `FXDATA`).
+   - A gép rendszere méterben van; a képek 64 px/m (@2x).
+
+---
+
+## 3. Elkészült PixiJS-lépések és fájlok
+
+Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
+- A Pixi a világ-puffer méretében rajzol egy saját vászonra (`GFX.view`).
+- Ebből `drawImage`-dzsel a megfelelő kivágás kerül a Canvas2D világ-pufferbe, a helyes rajzolási sorrendben.
+- A HUD, a műszerek és a vezérlőhíd Canvas2D/DOM maradnak.
+
+### 1. lépés – alapmotor (`Z71`)
+- `vendor/pixi.min.js` (v7, helyi, az `sw.js` `A` listájában), `data/gfx.js` (`GFXDATA`), `js/gfx.js` (`GFX`): motorváltó, betöltés, context-loss kezelés, rétegkonténerek (`sky, parallax, rock, shaft, machine, fx, overlay`).
+- Beállítás: jelölőnégyzet a beállítások menüben (`GFX.setHTML()`, „🧪 PixiJS motor (WebGL)”), kétnyelvű; a `GFX.set('pixi'|'c2d')` hívás menti.
+
+### 3–4. lépés – föld alatti világ (`Z72`)
+- `data/gfxworld.js` (`GWDATA`), `js/gfxtex.js` (`GTX`: textúra-betöltő + procedurális helyettesítők), `js/gfxfluid.js` (`GFL`: highp víz/láva/külső mag shader), `js/gfxworld.js` (`GW`).
+- A 11 kőzetréteg rétegenként TilingSprite, közös, egész képpontos élekkel, a világhoz rögzített csempével.
+- Ércerek (`VEINS`), járatfal-sáv (`wall_cut`), barlangok (`cave_rock`, tintázva).
+- A víz- és lávashader a barlang alakjával maszkolva, külön menetben (`cavePass`), a `js/caves.js` díszei alatt.
+- A `drawF` (`index.html`): `gwOn=GW.draw(...)`; ha a WebGL rajzolt, a Canvas2D kőzetkitöltés kimarad.
+
+### 5. lépés – a gép (`Z73`)
+- `data/gfxmach.js` (`GMDATA`), `js/gfxmach.js` (`GMACH`).
+- Csak a Dioráma TBM-gépen (`GMACH.form()`), és csak ha **mind a 8 végleges kép betöltődött** (`GMACH.ready()`; QA-hoz `GMACH.force`).
+- A Pixi rajzolja:
+  - a testet (`mach_body`, páncélszint szerinti tint);
+  - a díszítést (`mach_trim`);
+  - a koszt (`mach_dirt`, szorzó keverés, alfa = `HMUD.v`);
+  - a fenti hármat egy csoportban, a `SUSPB` bólintásával;
+  - a lánctalpat: `SimpleMesh` zárt szalag, a `track_link` UV-görgetésével az ívhossz mentén;
+  - a futógörgőket a `SUSPB.z` rugóúton, valamint a hajtó- és vezetőkereket;
+  - a forgó fejet: `head_cone` alfa-maszk + `head_flutes` TilingSprite, `tilePosition.x = SPIN.ph/2π·128`, elmosódás a `SPIN.blur` szerint.
+- **Izzás-shader:** a vágóél hőmérséklete (`S.gm.ct`) a `BRIDGEDATA.IRON` ironbow-skála **felső felére** (`GLOW_IR0` = 0,5: vörös → sárga → fehér) vetítve; erőssége = `heat`.
+- **Canvas2D rátét-mód** (`GMACH.on`): az `OUTL` → `mach()` kihagyja a testet, a pajzsot, a lánctalpat, a fejet, a harmonika-szakaszt, a `TBM.screw`/`shield` elemeket, a `BG.hullFx`-et, az `IND.finish`-t és a `MATFX.hull`-t. Marad: kazán + ollós emelő, lábak, árboc, legénység, lámpák, jelvények, sérülés, festés, érzékelő.
+- A gyökér transzformációja az `OUTL` mátrixa (`m`). A test a TBM-emelés (`TBM.L`) szerint mozog; a lánctalp nem bólint.
+
+> **`BODY_TINT`-tanulság („sötét fátyol”):** a Pixi `tint`-je **szorzó**, nem célszín. A végleges testkép már maga a sötét acél (átlag 65/255). Ha a tint is sötét (pl. `0x625d61` ≈ ×0,38), a gép szinte fekete lesz. Ezért: fehér + 12% szintszín, csatornánként ≥ `0xd0`. Ezt Z73 teszt védi. Ugyanez érvényes minden jövőbeli tintre.
+
+### 6. lépés – részecskék és közös rajzmenet (`Z73`)
+- `data/gfxfx.js` (`FXDATA`: atlasz-cellák, pool-méretek), `js/gfxfx.js` (`GFXP`), atlasz: `assets/gfx/fx_atlas.png` (256²).
+- Két `ParticleContainer`, előre lefoglalt spritekkel:
+  - normál: porfázisok + szemcsék (`GR_MAX` 128, `PF_MAX` 8);
+  - additív: szikracsíkok (`SP_MAX` 64).
+- **Termelők** – csak a lapos tömbökbe írnak, ha `GFXP.want()`:
+  - `js/drillfx.js` (`DFX.world`): `GFXP.grain` / `GFXP.puff`;
+  - `js/grind.js` (szikrák): `GFXP.spark`.
+- **Ürítés:** a `js/gfxfx.js` a `grind.js` és a `drillfx.js` **után** töltődik, így a `world.front` figyelője fut utoljára (`GFXP.flush`).
+  - A spriteok képpont-térben készülnek. A `world.front` alatt a világvászon tiszta R-skálázású (`R = canvas.width / V.w`, eltolás nélkül) – ezt mértük.
+- **Közös menet:** ha ebben a képkockában a Pixi-gép rajzolt (`GMACH.drew`), a részecskék nem kapnak külön rendert.
+  - A **következő** képkocka `GMACH.render`-je egyetlen `renderer.render(GMACH.top)` hívással rajzolja a gépet és a részecskéket (`GMACH.top` = gépgyökér + `GFXP.stage`).
+  - Egyetlen `drawImage` viszi át a két kivágás unióját.
+  - Ára: a részecskék egy képkockát késnek, és a gép rétegében vannak (a C2D-rátétek alatt).
+  - Elavult előkészítés (> 1 képkocka) nem rajzolódik (`GFXP.merge`).
+  - Ha a gép nem Pixi-n fut, a részecskék saját menetben rajzolódnak.
+- **Mérés** (szoftveres WebGL, fúrás kemény kőzetben, A/B ugyanabban a munkamenetben):
+
+  | | Külön menetek | Közös menet |
+  |---|---|---|
+  | Beillesztés / képkocka | 3 | 2 |
+  | Render / képkocka | 3 | 2 |
+  | Beillesztés ideje | 28,0 ms | 24,6 ms |
+  | Képkocka-idő | 63,4 ms | 59,2 ms |
+
+  Valódi GPU-n az arányok mások lehetnek. A valódi mobilos mérés még hátravan (lásd a 4. részt).
+
+### Képanyag (`assets/gfx/`, mind a 24 MVP-kép kész)
+- **Kőzetrétegek:** `layer_00…10_*.png` 512², körbeforduló kicsinyítéssel.
+- **Járatfal:** `wall_cut.png` 256×512 RGBA.
+- **Barlangfal:** `cave_rock.png` 512², szürke, tintázható.
+- **Ércér:** `vein_ore.png` 256². Az erek világossága adja az alfát; a keresztmetszet széle felé elhalványul; x-ben csempézhető.
+- **Zaj:** `fx_noise.png` 256², három csatorna.
+- **Géptest:** `mach_body`, `mach_trim`, `mach_dirt`: 1168×288, 64 px/m, bal felső sarok −14,6 m; −3,75 m (az OUTL-rendszerben, kinyitott lábakkal); premultiplikált kicsinyítés.
+- **Lánc és kerekek:** `track_link` 64², `wheel_road` 80², `wheel_sprocket` 96² (forgáspont és sugár a `GMDATA`-ban).
+- **Fej:** `head_cone` 192², tiszta alfa-maszk (fehér RGB, talp a bal szélen); `head_flutes` 128×64, 2 vízszintes periódus, varratmentes.
+- **Részecskék:** `fx_atlas.png` 256², cellák a `FXDATA.FR` táblában.
+- **Előfeldolgozás:** Python + Pillow, csak a munkaterületen, nem a repóban. A módszert a `docs/PixiJS_v7_MVP_grafikai_lista.md` „Előfeldolgozás” oszlopa rögzíti.
+
+---
+
+## 4. Hátralévő lépések (a specifikáció 7. pontja szerint)
+
+7. **Felszín, égbolt és a bázis épületei Pixi-re** – opcionális következő kör.
+   - Talajsáv, fűszél, hegyek, fenyők, felhők, hold.
+   - Műhely, trafó, iroda, silók, szalag, daru, fúrótorony, mozdony, munkások.
+   - Lásd `docs/PixiJS_v7_grafikai_specifikacio.md` 3–4. pont.
+   - Új képek kellenek: előbb MVP-lista és kép-promptok, a felhasználó generálja őket.
+8. **Utófeldolgozás Pixi-szűrőkkel** (HD-2D ragyogás, dőlés-élesség) – csak ha mobilon mérve tartja a 60 FPS-t.
+9. **Valós mobilos GPU-mérés.**
+   - Android WebView (APK) és mobil Chrome; 360×640, 412×915 és asztali nézet.
+   - Mérendő: a képkocka-idő, a beillesztés ideje (`GMACH.st.ms`, `GFXP.st.ms`, `GW.bl`), a rajzhívások száma (< 60), a textúramemória (< 64 MB).
+   - Ellenőrizendő, hogy a hiszterézis nem kapcsol-e le indokolatlanul. A headless szoftveres WebGL mérései **nem** reprezentatívak.
+10. **Alapértelmezett motorváltás és v7.0 élesítés** – csak külön jóváhagyással.
+    - A `du_gfx` alapértéke `pixi` legyen; a Canvas2D WebGL nélküli eszközökön megmarad.
+    - Verzióemelés: `index.html` `VER='7.0'` és `sw.js` `V`.
+    - Changelog, majd merge a `main`-be.
+
+**Ismert apróságok:**
+- A lánc a végleges kép szerint szürke acél; a Canvas2D-lánc rézszínű volt (`TRK.tint`). Igény esetén egy `GMDATA` tint igazítja.
+- Behúzott lábaknál a Canvas2D kazán fedi a test hátsó részét (jóváhagyott felosztás).
+
+---
+
+## 5. Ellenőrzés és QA
+
+```bash
+node check.js
+```
+
+```bash
+npm test
+```
+
+```bash
+node tests/par.js 4
+```
+
+```bash
+node tests/run.js Z71
+```
+
+```bash
+node tests/run.js Z72
+```
+
+```bash
+node tests/run.js Z73
+```
+
+- `node check.js`: szintaxis-ellenőrzés (jelenleg 184 szkriptblokk).
+- `npm test`: a böngésző nélküli Node-tesztek (`tests/run.js`).
+- `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 800+ teszt; jelenleg mind zöld).
+- `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet).
+- **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
+- **Böngészős QA** (Playwright, headless Chromium):
+  - Szerver indítása:
+
+    ```bash
+    python3 -m http.server 8766
+    ```
+
+  - WebGL-hez szükséges indítási argumentumok: `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`.
+  - A QA-oldalon állítsd be: `GW.slowMs=1e9` (különben a szoftveres WebGL lassúsága miatt a hiszterézis lekapcsol).
+  - A `localStorage` kulcsok: `du_gfx`, `du_theme=hd2d`, `du_intro=1`, `du_tut=1`, `du_lang`.
+  - Fúrás indítása:
+
+    ```js
+    S.depth=…;S.tn=[[-30,d,0,d]];S.tr=[['R',30]];go('R')
+    ```
+
+  - Előtte–utána: ugyanaz a jelenet `c2d` és `pixi` módban (asztali 1000×620, mobil 412×915 @2x).
+- **Tesztpad-buktató:** a Z72 rig `texP`-je rétegenként gyorsítótárazott csempét ad. Ha minden hívás új objektumot adna, a `GTX.ver` folyton nőne, és a hiszterézis örökké bemelegítene.
