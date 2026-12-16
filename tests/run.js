@@ -855,4 +855,5 @@ require('./gfxmach705')({group,t,eq,near,ok,boot});
 require('./gfxsurf707')({group,t,eq,near,ok,boot});
 require('./diag7b5')({group,t,eq,near,ok,boot});
 require('./perfc701')({group,t,eq,near,ok,boot});
+require('./ds01')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

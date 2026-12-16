@@ -1,0 +1,62 @@
+/* DrillUp – közös komponenscsaládok: gomb (.du-btn), panel (.du-panel), ikon-állapotok (.icn), számkijelzés (.du-num).
+   Csak tokeneket használ (ui/tokens.css): itt nincs beégetett szín. A szegecsek és a fémtextúra background-image rétegek
+   és box-shadow-ok – nincs extra DOM-elem és nincs futásidejű JS. A Nyugodt kép (html.calm) a fénylést statikus keretre cseréli. */
+
+/* ===== gomb ===== */
+.du-btn{
+ --btn-top:var(--c-iron-700);--btn-bot:var(--c-iron-900);--btn-edge:var(--edge-bronze);--btn-ink:var(--text-1);--btn-hi:var(--sh-hi);
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+ min-height:var(--btn-h);min-width:var(--touch-min);padding:0 18px;margin:0;box-sizing:border-box;
+ border:var(--bw) solid var(--btn-edge);border-radius:var(--radius-sm);
+ background:var(--rivets),var(--tex-brushed),linear-gradient(180deg,var(--btn-top),var(--btn-bot));
+ color:var(--btn-ink);font:700 var(--text-base)/var(--lh-tight) var(--font-display);letter-spacing:var(--track-display);
+ text-align:center;text-decoration:none;text-shadow:none;cursor:pointer;
+ box-shadow:var(--sh-sunk),var(--btn-hi),var(--sh-lo);
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+ transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.du-btn .icn{width:20px;height:20px;flex:none;vertical-align:0}
+.du-btn--primary{--btn-top:var(--c-copper-500);--btn-bot:var(--c-copper-700);--btn-edge:var(--edge-copper);--btn-ink:var(--text-on-copper);--btn-hi:var(--sh-hi-strong)}
+.du-btn--secondary{--btn-top:var(--c-iron-700);--btn-bot:var(--c-iron-900);--btn-edge:var(--edge-bronze);--btn-ink:var(--c-parchment-200)}
+.du-btn--danger{--btn-top:var(--c-redcopper-600);--btn-bot:var(--c-redcopper-800);--btn-edge:var(--c-redcopper-400);--btn-ink:var(--c-parchment-100)}
+.du-btn--block{display:flex;width:100%}
+.du-btn--compact{min-height:var(--touch-min);padding:0 var(--sp-3);font-size:var(--text-sm)}
+.du-btn--icon{padding:0;width:var(--btn-h)}
+@media (hover:hover){.du-btn:hover{border-color:var(--focus);box-shadow:var(--sh-sunk),var(--btn-hi),var(--sh-lo),var(--sh-glow)}}
+.du-btn:focus-visible{outline:none;border-color:var(--focus);box-shadow:var(--sh-sunk),var(--btn-hi),var(--sh-lo),var(--sh-glow),var(--ring)}
+.du-btn:active:not(:disabled):not([aria-disabled="true"]),.du-btn.is-pressed{transform:translateY(2px);box-shadow:var(--sh-sunk),var(--sh-press)}
+.du-btn:disabled,.du-btn[aria-disabled="true"]{
+ --btn-top:var(--c-iron-600);--btn-bot:var(--c-iron-600);--btn-edge:var(--c-iron-500);--btn-ink:var(--text-3);
+ opacity:.45;pointer-events:none;cursor:default;box-shadow:var(--sh-sunk);background:var(--tex-brushed),var(--c-iron-600)}
+html.calm .du-btn{transition:none}
+@media (prefers-reduced-motion:reduce){.du-btn{transition:none}.du-btn:active:not(:disabled){transform:none}}
+
+/* ===== panel / doboz ===== */
+.du-panel{position:relative;box-sizing:border-box;margin:0 0 var(--sp-3);
+ border:var(--bw-frame) solid var(--edge-bronze);border-radius:var(--radius-md);
+ background:var(--rivets),var(--tex-iron),var(--surface-1);color:var(--text-1);
+ font:400 var(--text-sm)/var(--lh-body) var(--font-body);box-shadow:var(--sh-panel),var(--sh-hi)}
+.du-panel__head{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--touch-min);padding:0 var(--sp-4) 0 var(--sp-5);
+ border-bottom:var(--bw) solid var(--edge-bronze);border-radius:var(--radius-md) var(--radius-md) 0 0;
+ background:var(--rivets-top),var(--tex-leather),linear-gradient(180deg,var(--c-leather-700),var(--surface-head));
+ color:var(--c-copper-300);font:700 var(--text-sm)/var(--lh-tight) var(--font-display);letter-spacing:var(--track-display);text-transform:uppercase}
+.du-panel__head .icn{width:20px;height:20px}
+.du-panel__head .du-btn{margin-left:auto}
+.du-panel__body{padding:var(--sp-4)}
+.du-panel__body>:first-child{margin-top:0}.du-panel__body>:last-child{margin-bottom:0}
+.du-panel__foot{display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) var(--sp-4);border-top:var(--bw) solid var(--c-iron-500)}
+.du-panel__foot .du-btn{flex:1}
+.du-panel--inset{border-width:var(--bw);background:var(--tex-iron),var(--surface-2);box-shadow:var(--sh-sunk)}
+
+/* ===== tipográfia ===== */
+.du-h1{font:700 var(--text-2xl)/var(--lh-tight) var(--font-display);letter-spacing:.02em;color:var(--text-1);margin:0 0 var(--sp-3)}
+.du-h2{font:700 var(--text-xl)/var(--lh-tight) var(--font-display);letter-spacing:.02em;color:var(--text-1);margin:0 0 var(--sp-2)}
+.du-h3{font:600 var(--text-lg)/var(--lh-tight) var(--font-display);color:var(--text-1);margin:0 0 var(--sp-2)}
+.du-text{font:400 var(--text-base)/var(--lh-body) var(--font-body);color:var(--text-1)}
+.du-muted{font:400 var(--text-sm)/var(--lh-body) var(--font-body);color:var(--text-2)}
+.du-num{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* ===== ikoncsalád (js/icons.js: 24×24 rács, 2 px vonal, currentColor) – normál / aktív / letiltott ===== */
+.icn{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none;overflow:visible}
+.icn .f{fill:currentColor;stroke:none}
+.icn.is-on,.is-on>.icn{color:var(--accent-hi);stroke-width:2.2}
+.icn.is-off,.is-off>.icn,[disabled]>.icn,[aria-disabled="true"]>.icn{color:var(--text-3);opacity:.6}

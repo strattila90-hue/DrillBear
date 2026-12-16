@@ -333,8 +333,7 @@ input:checked+.msw{background:linear-gradient(#f0a030,#c97a10);border-color:#ffc
 body.cin #rgBtn{display:none!important}
 body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
 /* ===== v5.21 ikonok és elrendezés ===== */
-.icn{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none;overflow:visible}
-.icn .f{fill:currentColor;stroke:none}
+/* az .icn alapszabálya: ui/components.css (ikoncsalád) */
 .dock .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px!important;line-height:1.1;padding:6px 0!important;min-height:46px!important}
 .dock .tb .icn{width:19px;height:19px}
 .dock .tb.sw{position:relative}.dock .tb.sw .led{position:absolute;top:5px;right:6px;margin:0}
@@ -603,7 +602,7 @@ body.cin .kzw{display:none!important}
 @media (prefers-reduced-motion:reduce){#toast,#toast.tshow{transition:none}#v.tin{animation:none}.b:active,.mb:active{transform:none}}
 
 /* ===== v5.55: prémium, natív app-érzetű felület ===== */
-:root{--hd-font:'Chakra Petch',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ui-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mu:#b9a98c}
+:root{--mu:#b9a98c}/* a --hd-font és a --ui-font a ui/tokens.css-ben (Zilla Slab / IBM Plex Sans) */
 html,body{overscroll-behavior:none}
 button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 #top,#nv,#v,#toast,.dock,#pnPop{-webkit-user-select:none;user-select:none}
