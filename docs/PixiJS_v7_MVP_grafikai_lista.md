@@ -220,3 +220,48 @@ A hegyek és az erdősáv 4 `TilingSprite`, a talaj 1–2 `Rope`.
 - **Az izometrikus depó-dioráma** (`hd2ddepot` / `hd2dloco` / `hd2dplant` / `hd2dbulk`, külön vászon, `DG.paint`): más vetítésű képek kellenének hozzá, és a mozdulatlan része már most gyorsítótárazott kép. Ez külön, későbbi kör (7b).
 - **A munkás-animációk** (áll / sétál / dolgozik) ugyanezért: azok a depóban vannak. A felszínen egyetlen álló alak van.
 - **A gép rátétjei** a mostani megosztás szerint, a vezérlőhíd és a HUD.
+
+## Átvett képek állapota (7. lépés, 25–35.)
+
+Mind a 11 kép az `assets/gfx/` alatt van. Az adatok (fájlnevek, méretek, erősítés, cellatábla) a `data/gfxsurf.js` befagyasztott `GSDATA` moduljában. A Z74 teszt minden PNG méretét ehhez méri.
+
+**A tint szorzó.** A szürke képek ezért `GAIN`-t kapnak: célszín × (1 / a kép átlagos világossága).
+- Ahol egy csatorna 255 fölé menne:
+  - az égbolt-rétegeknél egy additív „emelő” TilingSprite viszi a túlcsorduló részt, így a színárnyalat pontosan megmarad;
+  - másutt arányos csökkentés történik (`GSURF.gainH`).
+
+| Kép | Állapot | Előfeldolgozás |
+|---|---|---|
+| 25. `sky_ridge.png` | ✅ beépítve | 1024×512, 2 periódus. Premultiplikált LANCZOS-kicsinyítés körbeforduló kitöltéssel, színkifutás. Átlag-világosság 0,445. A felső 4 CSS px átlátszó sávot a TilingSprite kihagyja (`SKY_TILE_PAD`), hogy a REPEAT-szűrés ne húzzon vonalat. |
+| 26. `sky_treeline.png` | ✅ beépítve | 1024×256, átlag 0,361. A „wood” réteg a köd színével keverve (`SKY_HAZE_MIX`). |
+| 27. `sky_clouds.png` | ✅ beépítve | 1024×512 = 2×2 cella, egyenként 512×256 (`CLOUD_CELL`). |
+| 28. `sky_moon.png` | ✅ beépítve | A 2048-as forrás korongja (középpont 1024; 1024,3, R 845) 256²-re vágva. A külső derengés eltávolítva: azt a C2D `HSKY.orb` rajzolja (`glowOnly`). A sarlót egységsugarú sokszög-maszk adja (`MOON_HOLE`). |
+| 29. `ground_turf.png` | ✅ beépítve | 512×256, a fű teteje a 94., a talaj a 145. sorban (`TURF_GND_V`). A háló UV-ja ±1,5/256 tartalékkal indul (`UV_EPS`), hogy a REPEAT-szűrés ne húzzon vonalat. |
+| 30. `rail_track.png` | ✅ beépítve, **eltérés: 128×256** | Nem 128×64: a forrás arányát megtartottam, így a talpfa nem lapul el. A forrásban a talpfák periódusa 241 px. A vágás x = 597-től indul, a varratnál 24 px átkeveréssel. A sínfej a 3. sorban van, az alsó 35% átlátszóba fut. |
+| 31. `tree_pine.png` | ✅ beépítve | 256×512, a tartalom a 9–505. sorban; a talppont `PINE_BASE_V` = 505/512. Átlag 0,327. |
+| 32. `bld_brick.png` | ✅ beépítve | 256², varratmentes, 6 m-es csempe (`BRICK_M`). |
+| 33. `bld_panel.png` | ✅ beépítve | 256², varratmentes, átlag 0,503, 4 m-es csempe. Ezt kapja a műhelytető (`beginTextureFill`) és a depócsarnok. |
+| 34. `bld_lattice.png` | ✅ beépítve, **eltérés: 128×256** | Nem 64×128: a forrásból 3 mező, gerendától gerendáig vágva (a 9–1402. sor), így függőlegesen varratmentes. Átlag 0,416. |
+| 35. `base_parts.png` | ✅ beépítve | A feltöltött 5×5-ös webp 24 elemét egyenként vágtam ki (már átlátszók). Mind valós méretre skálázva, egységesen ≈ 60 px/m-rel (0,941 × 64 px/m). Becsomagolva 1024²-be, 2 px térközzel. A cellatábla a `GSDATA.PARTS`: `[x, y, w, h px, w m, h m]`. |
+
+**A `GSDATA.PARTS` cellái**
+
+| Cella | Hol használja a kód |
+|---|---|
+| `chimney`, `win`, `door` | Műhely (sütve). Éjjel, ha a műhely be van kapcsolva, az ablak és az ajtó meleg tint-et kap. |
+| `boiler` | Üzemanyag-tartály (sütve, ÜZEMANYAG / FUEL felirattal). |
+| `trafo` | Trafó (sütve; L ≥ 2: második ×0,85). |
+| `hopper` + `pebbles`, `loco` | Depó vonat (rakomány, ha tele). |
+| `crate`, `barrel`, `worker` | Díszek és a felszíni munkás. |
+| `silo`, `cab`, `ladder`, `cabinet`, `arch`, `rock1`/`rock2`, `hook`, `wheel`, `flood`, `vent`, `flatcar`, `caster` | Az atlaszban vannak, a kód még nem használja őket. A 7b körhöz (daru, labor, depó) és későbbi díszekhez valók. |
+
+**Sütés.** A műhely, a tartály, a trafó és a depócsarnok egy-egy `RenderTexture`-be sül. A felbontás a képernyőhöz illő lépcső (`BAKE_PPM` 12/24/48/96 px/m), legfeljebb 2× kicsinyítéssel, így a felirat éles.
+
+Újrasütés csak ezeknél történik:
+- lámpaváltás (a műhely ablakai);
+- trafószint (1 ↔ 2+);
+- nyelvváltás (feliratok);
+- sütési lépcső (nagy zoomváltás);
+- új Pixi-példány.
+
+Az újrasütés a meglévő RenderTexture-t méretezi át.

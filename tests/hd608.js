@@ -6,7 +6,7 @@ group('Z54) v6.08: térbeli talajsáv');
 const cvs=()=>{const n={c:0};const c=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{n.c++;for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad=(n.bad||0)+1},set:(o,k,v)=>(o[k]=v,true)});return{c,n}};
 t('regisztrálva; csak Dioráma módban rajzol (wbx); a hegyek a sáv hátsó szélén érnek véget, és a V.Ys visszaáll',()=>{const h=rd('index.html'),sw=rd('sw.js'),cx=rd('js/complex.js');
  ok(h.indexOf('js/hd2dslab.js')>0&&sw.includes("'js/hd2dslab.js'"));ok(/if\(wbx&&window\.HSLAB\)try\{HSLAB\.draw\(x,Ys,w,h,rx,cx,K,day,ts\)\}/.test(h));ok(/if\(window\.HSLAB\)HSLAB\.on=false;/.test(h));
- ok(/V\.Ys=Ys-sl;try\{HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}/.test(cx))});
+ ok(/V\.Ys=Ys-sl;try\{[^]*?(?:else )?HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}/.test(cx),'v7.0: a Pixi égbolt-menet ugyanebben a try-ban')});
 t('adatok: színpárok érvényesek, a mélység és a korlátok értelmesek',()=>{const g=boot(),D=g.sb.THEMEDATA.HSLAB,HEX=/^#[0-9a-f]{6}$/i;ok(Object.isFrozen(D));
  for(const k of['NEAR','FAR','ROADC','RUT','PAD','PADF','JNT','TUFT','TUFT2','STONE','STONEH','PUD','OIL','BUSH','LIP'])ok(D[k].length===2&&D[k].every(c=>HEX.test(c)),k);
  ok(D.DEPTH_M>0&&D.OBL>0&&D.OBL<1&&D.DMIN>0&&D.DMAX>D.DMIN&&D.BANDS>=2&&D.ROWS>0&&D.CELL>0&&D.PAR>=0&&D.PAR<1&&D.BASE[0]<D.BASE[1]&&D.ROAD[0]<D.ROAD[1])});

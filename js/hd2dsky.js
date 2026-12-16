@@ -75,7 +75,7 @@ const HSKY={
  glow(rgb){let s=HSKY.spr[rgb];if(s)return s;s=document.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,'rgba('+rgb+',.55)');g.addColorStop(.4,'rgba('+rgb+',.18)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(0,0,64,64);HSKY.spr[rgb]=s;return s},
  /* k: 0 = nap, 1 = hold */
- orb(x,k,px,py,r){if(k){const g=HSKY.glow(C.MOON_GLOW);x.drawImage(g,px-r*5,py-r*5,r*10,r*10);x.fillStyle=C.MOON;x.beginPath();x.arc(px,py,r,0,6.2832);x.arc(px+r*.45,py-r*.2,r*.86,6.2832,0,true);x.fill('evenodd')}
+ orb(x,k,px,py,r,glowOnly){if(k){const g=HSKY.glow(C.MOON_GLOW);x.drawImage(g,px-r*5,py-r*5,r*10,r*10);if(glowOnly)return;/* v7.0: a korongot a Pixi rajzolja (sky_moon) */x.fillStyle=C.MOON;x.beginPath();x.arc(px,py,r,0,6.2832);x.arc(px+r*.45,py-r*.2,r*.86,6.2832,0,true);x.fill('evenodd')}
   else{const g=HSKY.glow(C.SUN_GLOW);x.drawImage(g,px-r*6,py-r*6,r*12,r*12);x.fillStyle=C.SUN;x.beginPath();x.arc(px,py,r,0,6.2832);x.fill()}},
  pine(x,px,yb,hh,day){HSKY.pineAt(x,px,yb,hh*1.1,col('pine',day),col('pineL',day),col('trunk',day))},
  /* téglaminta a falhoz rögzítve (a minta a fal bal felső sarkától indul) */

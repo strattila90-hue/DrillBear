@@ -39,21 +39,21 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
   if(lit){V.lamp(sx+15,Y0-72,190*k,.95);V.GL.push({x:sx+15,y:Y0-72,r:130*k,c:'255,225,150',i:.3});const g=x.createLinearGradient(0,Y0-72,0,Y0);g.addColorStop(0,'rgba(255,235,170,.22)');g.addColorStop(1,'rgba(255,235,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(sx+12,Y0-72);x.lineTo(sx+18,Y0-72);x.lineTo(sx+60,Y0);x.lineTo(sx-30,Y0);x.fill()}
   else if(night&&Math.floor(V.ts/700)%2===0){x.fillStyle='rgba(255,230,140,.7)';x.beginPath();x.arc(sx+15,Y0-84,2.2,0,7);x.fill()}
   SRF.hit(id,sx-14,Y0-84,48,84)},
- trafo(x,V,night){const wx=14,sx=V.SX(wx),Y0=V.Ys;if(sx<-120||sx>V.w+60)return;const L=SRF.lv('tr'),lit=night&&SRF.on('tr'),k=1+.12*(L-1);
+ trafo(x,V,night){const wx=14,sx=V.SX(wx),Y0=V.Ys;if(sx<-120||sx>V.w+60)return;const L=SRF.lv('tr'),lit=night&&SRF.on('tr'),k=1+.12*(L-1),PX=!!(W.GSURF&&GSURF.gOn);/* v7.0 7. lépés: Pixi-módban a kerítés, a transzformátorok és az oszlop a js/gfxbase.js sütött képe; itt csak a szikrák, a tábla, a fények */
   // kerítéses terület + beton alap
-  x.fillStyle='#6b6e70';x.fillRect(sx-4,Y0-3,92,3);x.strokeStyle='#9aa0a4';x.lineWidth=1;x.beginPath();for(let i=0;i<=9;i++){x.moveTo(sx-2+i*10,Y0-3);x.lineTo(sx-2+i*10,Y0-26)}x.moveTo(sx-2,Y0-26);x.lineTo(sx+88,Y0-26);x.moveTo(sx-2,Y0-14);x.lineTo(sx+88,Y0-14);x.stroke();
+  if(!PX){  x.fillStyle='#6b6e70';x.fillRect(sx-4,Y0-3,92,3);x.strokeStyle='#9aa0a4';x.lineWidth=1;x.beginPath();for(let i=0;i<=9;i++){x.moveTo(sx-2+i*10,Y0-3);x.lineTo(sx-2+i*10,Y0-26)}x.moveTo(sx-2,Y0-26);x.lineTo(sx+88,Y0-26);x.moveTo(sx-2,Y0-14);x.lineTo(sx+88,Y0-14);x.stroke();}
   // transzformátor(ok)
   const tf=(ox,sc)=>{x.save();x.translate(ox,Y0-3);x.scale(sc,sc);x.fillStyle='#4f6a5a';x.fillRect(0,-26,30,24);x.fillStyle='#3e5547';for(let i=0;i<7;i++)x.fillRect(31+i*2.4,-24,1.4,20);x.fillStyle='#5f7d6b';x.fillRect(0,-26,30,3);
    x.fillStyle='#46596b';x.beginPath();x.ellipse(15,-33,13,5,0,0,7);x.fill();x.fillRect(2,-33,26,5);
    for(let i=0;i<3;i++){const px=5+i*10;x.fillStyle='#8a4a2a';x.fillRect(px-1.5,-46,3,14);x.fillStyle='#b9622f';for(let j=0;j<3;j++)x.fillRect(px-3,-45+j*4,6,2);x.fillStyle='#222';x.fillRect(px-2,-48,4,3);if(lit&&Math.sin(V.ts/60+i*2)>.7){x.fillStyle='rgba(160,200,255,.8)';x.fillRect(px-.5,-52,1,4)}}
    x.restore()};
-  if(W.HSLAB){HSLAB.bld(x,V,wx+.4,wx+3.4,2.9,2.4,5);if(L>=2)HSLAB.bld(x,V,wx+5.2,wx+7.75,2.5,2,5)}/* v6.08: mélység */
-  tf(sx+4,1);if(L>=2)tf(sx+52,.85);
+  if(!PX&&W.HSLAB){HSLAB.bld(x,V,wx+.4,wx+3.4,2.9,2.4,5);if(L>=2)HSLAB.bld(x,V,wx+5.2,wx+7.75,2.5,2,5)}/* v6.08: mélység */
+  if(!PX){tf(sx+4,1);if(L>=2)tf(sx+52,.85)}else if(lit){const T=W.GSDATA.TRAFO,pw=W.GSDATA.PARTS.trafo[4],K=V.K;x.fillStyle='rgba(160,200,255,.8)';for(let i=0;i<3;i++)if(Math.sin(V.ts/60+i*2)>.7)x.fillRect(V.SX(T.X0+T.T1+pw*T.SPARK[i])-.5,Y0-(T.SPARK_Z+.5)*K,1,4)}/* Pixi: a szikra a sütött transzformátor szigetelőin */
   // figyelmeztető tábla
   x.fillStyle='#f0c020';x.beginPath();x.moveTo(sx+40,Y0-34);x.lineTo(sx+48,Y0-20);x.lineTo(sx+32,Y0-20);x.closePath();x.fill();x.fillStyle='#111';x.font='bold 9px Georgia';x.textAlign='center';x.fillText('⚡',sx+40,Y0-22);x.textAlign='left';
   // rácsos tartóoszlop + kereszttartó + szigetelők
-  const tx=sx+96;x.strokeStyle='#5b6166';x.lineWidth=2;x.beginPath();x.moveTo(tx-5,Y0);x.lineTo(tx-1.5,Y0-92);x.moveTo(tx+5,Y0);x.lineTo(tx+1.5,Y0-92);x.stroke();x.lineWidth=1;x.beginPath();for(let i=0;i<9;i++){const y=Y0-i*10;x.moveTo(tx-5+i*.35,y);x.lineTo(tx+5-i*.35,y-10);x.moveTo(tx+5-i*.35,y);x.lineTo(tx-5+i*.35,y-10)}x.stroke();
-  x.fillStyle='#4b5055';x.fillRect(tx-14,Y0-94,28,3);x.fillStyle='#d7dde0';for(const o of[-12,0,12])x.fillRect(tx+o-1.5,Y0-91,3,6);
+  const tx=sx+96;if(!PX){x.strokeStyle='#5b6166';x.lineWidth=2;x.beginPath();x.moveTo(tx-5,Y0);x.lineTo(tx-1.5,Y0-92);x.moveTo(tx+5,Y0);x.lineTo(tx+1.5,Y0-92);x.stroke();x.lineWidth=1;x.beginPath();for(let i=0;i<9;i++){const y=Y0-i*10;x.moveTo(tx-5+i*.35,y);x.lineTo(tx+5-i*.35,y-10);x.moveTo(tx+5-i*.35,y);x.lineTo(tx-5+i*.35,y-10)}x.stroke();}
+  if(!PX){x.fillStyle='#4b5055';x.fillRect(tx-14,Y0-94,28,3);x.fillStyle='#d7dde0';for(const o of[-12,0,12])x.fillRect(tx+o-1.5,Y0-91,3,6);}
   if(L>=3){x.fillStyle='#c33';x.beginPath();x.arc(tx,Y0-98,2.4*(.6+.4*(Math.floor(V.ts/600)%2)),0,7);x.fill()}
   // fényszóró a terület fölött
   x.fillStyle='#2e3033';x.fillRect(sx+18,Y0-62,2,36);x.fillRect(sx+13,Y0-64,12,3);x.fillStyle=lit?'#fff7c8':'#7d8286';x.fillRect(sx+14,Y0-62,10,3);

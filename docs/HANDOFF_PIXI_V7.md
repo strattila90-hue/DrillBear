@@ -1,6 +1,6 @@
 # Átadás – PixiJS v7 grafikai átállás (DrillUp Core Quest)
 
-Önálló műszaki összefoglaló a munka folytatásához. Először ezt olvasd el, utána a `CLAUDE.md`-t (projektszabályzat), a `docs/PixiJS_v7_grafikai_specifikacio.md`-t (a teljes terv) és a `docs/PixiJS_v7_MVP_grafikai_lista.md`-t (a 24 kép és állapotuk).
+Önálló műszaki összefoglaló a munka folytatásához. Először ezt olvasd el, utána a `CLAUDE.md`-t (projektszabályzat), a `docs/PixiJS_v7_grafikai_specifikacio.md`-t (a teljes terv) és a `docs/PixiJS_v7_MVP_grafikai_lista.md`-t (a 24 + 11 kép és állapotuk).
 
 ---
 
@@ -10,7 +10,7 @@
 |---|---|
 | Aktív fejlesztői ág | `claude/pixi-v7-1797399306` |
 | Alapverzió a `main` ágon | **v6.15** (`index.html` `VER='6.15'`, `sw.js` `V='drillup-v213'`) |
-| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista |
+| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista → **7. lépés: felszín, égbolt, oldalnézeti bázis** |
 
 **Szabályok:**
 - Minden munka ezen az ágon folyik; pusholni csak ide szabad (`git push -u origin claude/pixi-v7-1797399306`).
@@ -26,7 +26,7 @@
 1. **Nulla foglalás a fő ciklusban.**
    - A képkockánként futó útvonalakon (render, draw, flush, tracks, headUpd, producerek) nincs `new`, tömb- vagy objektum-literál, closure, sablonszöveg, `map`/`filter`/`slice`.
    - Minden objektum, puffer (`Float32Array`, `Uint32Array`) és sprite felépítéskor (`build`/`boot`) készül.
-   - A Z66–Z73 tesztek `noGC` ellenőrzése a függvények forrásszövegét vizsgálja (`/=>|\bnew\b|\[\]|\{\s*\}|`…/`). Egy üres alapérték is foglal: `GMACH.mo||{}` helyett egy befagyasztott `E0` konstanst használunk.
+   - A Z66–Z74 tesztek `noGC` ellenőrzése a függvények forrásszövegét vizsgálja (`/=>|\bnew\b|\[\]|\{\s*\}|`…/`). Egy üres alapérték is foglal: `GMACH.mo||{}` helyett egy befagyasztott `E0` konstanst használunk.
 2. **Kétnyelvűség.**
    - Minden látható szöveg magyarul és angolul is meglegyen: inline `L(hu,en)`, vagy a `js/i18n_en*.js` szótár.
    - A Pixi-modulok üzenetei (pl. a lassú-eszköz tartalék oka) a `js/gfx.js`-ben kétnyelvűek.
@@ -119,7 +119,71 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 
   Valódi GPU-n az arányok mások lehetnek. A valódi mobilos mérés még hátravan (lásd a 4. részt).
 
-### Képanyag (`assets/gfx/`, mind a 24 MVP-kép kész)
+### 7. lépés – felszín, égbolt, oldalnézeti bázis (`Z74`)
+- **Fájlok:**
+  - `data/gfxsurf.js` (`GSDATA`): fájlok, méretek, erősítés, rétegparaméterek, a bázis méterben, `PARTS` cellatábla;
+  - `js/gfxsurf.js` (`GSURF`): betöltés, közös segédek, **égbolt-menet**;
+  - `js/gfxbase.js` (`GBASE`): **talaj/bázis-menet** és sütés.
+  - Szkriptsorrend: a `js/gfxfx.js` után; mindhárom az `sw.js` `A` listájában is.
+- **Aktiválás:** a `GSURF.want()` feltételei:
+  - futó Pixi + composite;
+  - Dioráma téma;
+  - **mind a 11 kép betöltve** (addig a régi C2D rajz marad);
+  - `Gov.q ≠ 0`.
+  - Az `index.html` képkockánként: `GSK = wbx && GSURF.want()`, majd `GSURF.sOn = gOn = false`.
+- **Égbolt-menet** (`GSURF.sky(V)`, a `complex.js` `para()`-ban a `HSKY.para` helyén, ugyanabban a `V.Ys = Ys − sl` try-ban):
+  - Rajzolja:
+    - a hold (sarló-maszk);
+    - 4 felhő (`sky_clouds` atlasz, sodródás `GSURF.t`-vel; Nyugodt képben áll);
+    - 2 hegyréteg (`sky_ridge`);
+    - 2 erdősáv (`sky_treeline`).
+  - Rétegenként: alap TilingSprite + additív **emelő** TilingSprite (a 255 fölötti erősítés) + köd-sprite **SRC_ATOP** keveréssel (csak a hegy képpontjaira kerül, az égre nem).
+  - Egy render, egy `drawImage` a sáv tetejétől `Ys`-ig.
+  - Utána a C2D `HWX.rays`.
+  - C2D marad:
+    - az égbolt színátmenete, a csillagok;
+    - a nap;
+    - a hold derengése (`HSKY.orb(..., glowOnly)`).
+- **Talaj/bázis-menet** (`GBASE.ground(x,V,hill)`):
+  - Hol fut:
+    - sík terepen a `HGND.turf` helyén;
+    - dombon a `HGFX.surf` után.
+  - Előtte `GBASE.pre` rajzolja a HSLAB-mélységdobozokat (C2D, a homlokzat mögé).
+  - Sorrend:
+    1. talajsáv-háló a domborzaton, a világhoz rögzített u-val;
+    2. depóvágány-háló (10–700 m);
+    3. sütött depócsarnok + készlet;
+    4. sütött trafó, sütött műhely, sütött tartály;
+    5. díszek, munkás;
+    6. vonat (kocsik rakománnyal, mozdony; a `depot.js` helyein);
+    7. fenyők (a C2D ciklus helyein és magasságával).
+  - Egy render, egy `drawImage`.
+  - `GSURF.gOn` alatt a C2D kihagyja:
+    - a fűszegélyt;
+    - a műhely szerkezetét (csak a lámpafények maradnak);
+    - a tartályt, a munkást és a fenyőket (`index.html`);
+    - a vágányt, a csarnokot, a készletet és a vonatot (`depot.js`);
+    - a trafó kerítését, transzformátorait, oszlopát és kereszttartóját (`surface.js`). A szikrák a sütött szigetelőkön C2D-ben maradnak, a tábla és a fények is.
+- **Sütés** (`GBASE.bake`): az épület egy `RenderTexture`-be sül.
+  - A kulcs egész szám: `GSURF.ver`, sütési lépcső, lámpa, nyelv, trafószint ≥ 2.
+  - Egyező kulcsnál azonnali kilépés. Kulcsváltáskor a meglévő textúra átméreteződik, az ideiglenes színpad felszabadul.
+  - A sütő-függvények betöltéskor készülnek (`GBASE.fWSl` stb.), a képkocka nem hoz létre closure-t.
+  - A feliratok `PIXI.Text`, `L(hu,en)`: DRILL UP MŰHELY / WORKSHOP, ÜZEMANYAG / FUEL.
+- **Ami C2D marad a felszínen:**
+  - a labor (`surface.js`);
+  - az indítóállás-daru;
+  - a fúrótorony;
+  - a lámpák és lámpaoszlopok, a légvezeték;
+  - a kattintható területek és a címkék;
+  - az izometrikus depó-dioráma (**7b**).
+  - Pixi-módban kimarad: a műhely `HWS.draw` részletei (a sütött kép helyettesíti).
+- **QA-tanulság (headless):**
+  - A REPEAT-csempék szélén a túloldali sor átszűrődik. Ezért van `SKY_TILE_PAD` és `UV_EPS`.
+  - Az alap tint csak sötétít; a világos C2D-színekhez az emelő réteg kell.
+  - A köd normál keveréssel az egész égre fátylat tett (és eltakarta a napot); ezért SRC_ATOP.
+  - A sűrű hegygerinc-kép miatt a `SKY_HMUL` 1,0.
+
+### Képanyag (`assets/gfx/`, mind a 24 + 11 MVP-kép kész)
 - **Kőzetrétegek:** `layer_00…10_*.png` 512², körbeforduló kicsinyítéssel.
 - **Járatfal:** `wall_cut.png` 256×512 RGBA.
 - **Barlangfal:** `cave_rock.png` 512², szürke, tintázható.
@@ -135,12 +199,11 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 
 ## 4. Hátralévő lépések (a specifikáció 7. pontja szerint)
 
-7. **Felszín, égbolt és a bázis épületei Pixi-re** – opcionális következő kör.
-   - Talajsáv, fűszél, hegyek, fenyők, felhők, hold.
-   - Műhely, trafó, iroda, silók, szalag, daru, fúrótorony, mozdony, munkások.
-   - Lásd `docs/PixiJS_v7_grafikai_specifikacio.md` 3–4. pont.
-   - **Az MVP-lista kész:** 11 PNG (25–35.), `docs/PixiJS_v7_MVP_grafikai_lista.md` „7. lépés” szakasz. A felhasználó generálja a képeket; kódot csak azok és a jóváhagyás után írunk.
-   - Az izometrikus depó-dioráma (`hd2ddepot` és társai) ebben a körben Canvas2D marad (7b).
+7. ~~Felszín, égbolt, oldalnézeti bázis~~ – **kész** (fent, `Z74`).
+   - **7b (nyitott):**
+     - az izometrikus depó-dioráma (`hd2ddepot` / `hd2dloco` / `hd2dplant` / `hd2dbulk`);
+     - a munkás-animációk;
+     - a labor, a daru és a fúrótorony a `bld_panel` / `bld_lattice` / `base_parts` (silo, cab, hook, ladder, flood, vent…) képekből.
 8. **Utófeldolgozás Pixi-szűrőkkel** (HD-2D ragyogás, dőlés-élesség) – csak ha mobilon mérve tartja a 60 FPS-t.
 9. **Valós mobilos GPU-mérés.**
    - Android WebView (APK) és mobil Chrome; 360×640, 412×915 és asztali nézet.
@@ -183,11 +246,15 @@ node tests/run.js Z72
 node tests/run.js Z73
 ```
 
-- `node check.js`: szintaxis-ellenőrzés (jelenleg 184 szkriptblokk).
+```bash
+node tests/run.js Z74
+```
+
+- `node check.js`: szintaxis-ellenőrzés (jelenleg 187 szkriptblokk).
 - `npm test`: a böngésző nélküli Node-tesztek (`tests/run.js`).
 - `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 800+ teszt; jelenleg mind zöld).
-- `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet).
-- **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
+- `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet, Z74 felszín + égbolt + bázis).
+- **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73), `tests/gfxsurf707.js` (Z74). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
 - **Böngészős QA** (Playwright, headless Chromium):
   - Szerver indítása:
 
@@ -204,5 +271,6 @@ node tests/run.js Z73
     S.depth=…;S.tn=[[-30,d,0,d]];S.tr=[['R',30]];go('R')
     ```
 
+  - Felszíni QA: napszak a `Date` felülírásával (az `index.html` a valós órából számol), távoli nézet: `LOOK.z=LOOK.minZ();LOOK.mark()`, depó: `S.x=60`.
   - Előtte–utána: ugyanaz a jelenet `c2d` és `pixi` módban (asztali 1000×620, mobil 412×915 @2x).
 - **Tesztpad-buktató:** a Z72 rig `texP`-je rétegenként gyorsítótárazott csempét ad. Ha minden hívás új objektumot adna, a `GTX.ver` folyton nőne, és a hiszterézis örökké bemelegítene.
