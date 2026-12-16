@@ -305,7 +305,13 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
      4. Játssz 5 percet fúrással. Ezután nyomd meg a „🎮 (c) Tartós játék” gombot, **menj vissza a fúrás nézetre** (a jelző kéri), és játssz tovább még 60 mp-ig. A jelentésben „a mért nézet látszott” közel 100% legyen.
      5. A végén másold ki a teljes jelentést (a három mérés egyben benne van), és küldd el az eszköz nevével.
      6. Ha megoldható: ugyanez a `v6.15` éles verzión, ugyanazon az eszközön, összevetésként. A v6.15 diagnosztikája csak a 6 mp-es FPS-mérést tudja: a 2–4. lépésnél nyisd meg a régi „Diagnosztika futtatása” gombot ugyanabban a helyzetben (depó, újranyitás, játék).
-10. **Alapértelmezett motorváltás és v7.0 élesítés** – csak külön jóváhagyással.
+10. ~~**Alapértelmezett motorváltás és v7.0 élesítés**~~ – **kész** (a tulajdonos jóváhagyásával, 7b-5 után). `GFXDATA.DEF='pixi'`, `VER='7.0'`, `sw.js` `V='drillup-v214'`, README changelog, merge a `main`-be.
+    - **Visszaállítási terv:**
+      1. *Csak a motor:* `data/gfx.js` `DEF:'c2d'`, és a `sw.js` `V` léptetése. Az alapérték nem íródik a `du_gfx`-be, így mindenki visszaáll Canvas2D-re, aki nem kapcsolta be kézzel a Pixit. Játékosonként: Beállítások → a PixiJS jelölőnégyzet kikapcsolása.
+      2. *Teljes v6.15:* a `v6.15` címke (`dcd4df1`) állapota. Lépései: `git revert <v7.0 merge commit>` a `main`-en, a `sw.js` `V` **előre** léptetése (`drillup-v215`, hogy a kliensek frissüljenek; a régi `v213` újrahasználata nem frissítene), majd deploy.
+      3. *Azonnali:* a Vercelen az előző (v6.15) éles deploy visszaléptetése (Instant Rollback): `drillup` projekt, `dpl_47zDrFedovpYaW2TCdXLFwGzoDSS` (`dcd4df1`, „rollback candidate”). Ez a kód visszaállításáig áthidal; a service worker a következő online indításkor kapja meg a régi fájlokat.
+    - A Canvas2D tartalék (`fail`: `nowebgl`, `load`, `version`, `init`, `lost`, `lost-repeat`, `slow`) változatlanul működik; tesztek: `Z71`.
+    - **Merge utáni elsőbbségi hibák:** (a) akadás zuhanáskor – a hibakereső és az fps-jelző 20 fps-en telítődik (`dt` 50 ms-os vágás), ezért a valós értéket a diagnosztika (c) mérése adja; (b) a HUD- és hibakereső-szöveg rálóg az fps-jelzőre.
     - A `du_gfx` alapértéke `pixi` legyen; a Canvas2D WebGL nélküli eszközökön megmarad.
     - Verzióemelés: `index.html` `VER='7.0'` és `sw.js` `V`.
     - Changelog, majd merge a `main`-be.

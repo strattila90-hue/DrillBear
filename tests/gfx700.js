@@ -31,7 +31,7 @@ const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi'},o.store||{}
  return{g,sb,G,D,cnt,L,get opts(){return opts},get cur(){return cur},restage(w,h){cur=mkStage(w,h)},tick(ms){T+=ms},get T(){return T}}};
 
 t('adatok: fagyasztott GFXDATA, alapérték c2d, helyi csomag 7-es főverzióval, MIT-licenc, 7 réteg alulról felfelé',()=>{
- const g=boot(),D=g.sb.GFXDATA;ok(Object.isFrozen(D)&&Object.isFrozen(D.LAYERS)&&Object.isFrozen(D.GL_OPT));eq(D.DEF,'c2d');eq(D.MODES.join(),'c2d,pixi');eq(D.KEY,'du_gfx');
+ const g=boot(),D=g.sb.GFXDATA;ok(Object.isFrozen(D)&&Object.isFrozen(D.LAYERS)&&Object.isFrozen(D.GL_OPT));eq(D.DEF,'pixi');eq(D.MODES.join(),'c2d,pixi');eq(D.KEY,'du_gfx');
  eq(D.LAYERS.join(),'sky,parallax,rock,shaft,machine,fx,overlay');eq(D.SRC,'vendor/pixi.min.js');
  const v=rd(D.SRC);ok(/pixi\.js - v7\.\d+\.\d+/.test(v.slice(0,200)),'7-es csomag');ok(/MIT/.test(v.slice(0,300)));ok(/MIT License/.test(rd('vendor/LICENSE-pixi.txt')));
  ['LOAD_MS','LAYOUT_MS','RES_MAX','RESTORE_MS','LOSS_MAX','LOSS_WIN_MS'].forEach(k=>ok(Number.isFinite(D[k])&&D[k]>0,k));eq(D.VER_MAJOR,7)});
@@ -42,10 +42,14 @@ t('bekötés: data/gfx.js és js/gfx.js szkript, a Pixi NEM statikus szkript; sw
  ['data/gfx.js','js/gfx.js','vendor/pixi.min.js'].forEach(f=>ok(s.includes("'"+f+"'"),'sw: '+f));
  ok(/GFX\\\.set/.test(m)&&/'fpsb','gfx'\]/.test(m),'menü-csoport')});
 
-t('alapértelmezés és hibás érték: Canvas2D, nincs betöltés, nincs Pixi-vászon; a képkocka nem csinál semmit',()=>{
- for(const st of [{},{du_gfx:'webgpu'},{du_gfx:''},{du_gfx:'PIXI'}])eq(boot({store:st}).sb.GFX.want,'c2d',JSON.stringify(st));
- const g=boot(),G=g.sb.GFX;eq(G.want,'c2d');eq(G.state,'off');eq(G.active,'c2d');let n=0;const oc=g.sb.document.createElement;g.sb.document.createElement=x=>{if(x==='script')n++;return oc(x)};
- const e=g.frames(5);eq(e.length,0);eq(n,0,'nincs szkript');eq(G.state,'off');ok(!g.sb.PIXI)});
+t('v7.0 alapértelmezés: PixiJS (hibás értéknél is); WebGL nélkül azonnal Canvas2D tartalék, szkript és üzenet nélkül; a kifejezett c2d választás kikapcsolja',()=>{
+ for(const st of [{},{du_gfx:'webgpu'},{du_gfx:''},{du_gfx:'PIXI'}])eq(boot({store:st}).sb.GFX.want,'pixi',JSON.stringify(st));
+ // WebGL nélkül: azonnal Canvas2D, a csomagot le sem tölti, üzenet nincs (nem a játékos választotta)
+ const g=boot(),G=g.sb.GFX;eq(G.want,'pixi');eq(G.active,'c2d');let n=0;const oc=g.sb.document.createElement;g.sb.document.createElement=x=>{if(x==='script')n++;const el=oc(x);if(x==='canvas'){const gc=el.getContext;el.getContext=t=>/webgl/.test(t)?null:gc.call(el,t)}return el};
+ const e=g.frames(5);eq(e.length,0);eq(n,0,'nincs szkript (nincs WebGL)');eq(G.state,'fail');eq(G.reason,'nowebgl');eq(G.active,'c2d');ok(!g.sb.PIXI);ok(!g.store.du_gfx,'az alapérték nem íródik a tárba (visszaállítható)');ok(!g.toasts.some(m=>/PixiJS/.test(m)),'nincs üzenet');
+ // WebGL-lel: a helyi csomag betöltése indul; ha nem jön meg (időtúllépés), csendben Canvas2D
+ const w=boot(),W2=w.sb.GFX;let k=0;const oc2=w.sb.document.createElement;w.sb.document.createElement=x=>{if(x==='script')k++;return oc2(x)};w.frames(2);eq(W2.state,'load');eq(k,1,'egy szkript');w.runTimers();eq(W2.state,'fail');eq(W2.reason,'load');eq(W2.active,'c2d');ok(!w.toasts.some(m=>/PixiJS/.test(m)),'nincs üzenet');
+ const c=boot({store:{du_gfx:'c2d'}}),C2=c.sb.GFX;eq(C2.want,'c2d');c.frames(5);eq(C2.state,'off');eq(C2.active,'c2d')});
 
 t('pixi mód WebGL nélkül: azonnal Canvas2D tartalék (nowebgl), a csomagot le sem tölti',()=>{
  const r=rig({gl:false});r.G.frame();eq(r.G.state,'fail');eq(r.G.reason,'nowebgl');eq(r.G.active,'c2d');eq(r.cnt.script,0);eq(r.cnt.msg,0,'indításkor csendes');
@@ -102,7 +106,7 @@ t('zero-GC: a képkocka, a tartalomszámlálás, a méretmérés és a vesztés-
 t('szövegek: magyar és angol beállítás-sor állapottal; az angol üzenet a tartaléknál',()=>{
  const h=rig();eq(h.G.setHTML().includes('PixiJS motor (WebGL)'),true);h.G.frame();ok(/– fut</.test(h.G.setHTML()));
  const e=rig({store:{du_lang:'en'},gl:false});e.G.frame();const s=e.G.setHTML();ok(/PixiJS engine \(WebGL\)/.test(s));ok(/Canvas2D fallback: nowebgl/.test(s));ok(/type="checkbox" checked/.test(s));
- const c=boot({store:{du_lang:'en'}}).sb.GFX.setHTML();ok(!/type="checkbox" checked/.test(c))});
+ const c=boot({store:{du_lang:'en'}}).sb.GFX.setHTML();ok(/type="checkbox" checked/.test(c),'v7.0: alapból bekapcsolva');const c2=boot({store:{du_lang:'en',du_gfx:'c2d'}}).sb.GFX.setHTML();ok(!/type="checkbox" checked/.test(c2),'kifejezett c2d: kikapcsolva')});
 t('világpufferbe illesztés (composite, 3–4. lépés): a Pixi-vászon NEM kerül a DOM-ba, a GFX.frame nem renderel, a méretet a GW szabja (size)',()=>{
  const r=rig({present:'composite'}),G=r.G;eq(r.sb.GFXDATA.PRESENT,'composite','alapértelmezés');G.frame();eq(G.state,'run');eq(r.cur.s.kids.length,1,'csak a #cv');
  G.lay.rock.addChild({});for(let i=0;i<5;i++){r.tick(16);G.frame()}eq(r.cnt.render,0,'a frame nem renderel');

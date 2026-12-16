@@ -6,7 +6,7 @@ const deep=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object')deep(v)});
 W.GFXDATA=deep({
  KEY:'du_gfx',                       // localStorage kulcs
  MODES:['c2d','pixi'],               // c2d = a meglévő Canvas2D rajz; pixi = PixiJS v7 WebGL réteg a #cv alatt
- DEF:'c2d',                          // alapérték (amíg a Pixi-rétegek nem érik el a Canvas2D-t)
+ DEF:'pixi',                         // v7.0: alapértelmezésben PixiJS; WebGL nélkül / hibánál magától Canvas2D. Visszaállítás: 'c2d' (a kifejezett választás a du_gfx-ben marad)
  SRC:'vendor/pixi.min.js',           // helyi csomag (PixiJS 7.4.3, MIT) – CDN nélkül, a sw.js előre gyorsítótárazza
  VER_MAJOR:7,                        // csak ezzel a főverzióval indul
  LOAD_MS:15000,                      // ennyi idő alatt be kell töltődnie, különben Canvas2D tartalék
