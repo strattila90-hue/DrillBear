@@ -17,7 +17,7 @@ const FINDS=[
  ['Gázbuborékos habkő','annyi gázbuborék van benne, hogy úszik a vízen',.9],
  ['Kéntűk','sárga kénkristályok a gázkürtő pereméről',1.4],
  ['Kimberlit-csepp','a mélyből feltört magma ritka darabja – gyémántot is rejthet',3.2]];
-const LV={on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:[],snd:0,lastX:0,lastD:0,hw:0,
+const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:[],snd:0,lastX:0,lastD:0,hw:0,
  SPD:2.2,
  // hol van láva? kürtő-tó (tölcsér), magmavezeték (a kürtő alatt), a Pokol bejáratának lávatava
  where(x,d){try{

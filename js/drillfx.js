@@ -23,7 +23,7 @@ const DUST_RGB=[236,224,204],DUST_W=.55; // a por a rétegszín és a világos k
 const VIB_SLIP=2.4,VIB_HARD=.45;    // rázkódás (px): elakadáskor a rántás csúcsa, kemény kőzetben a remegés
 const SLIP_DECAY=7,SLIP_T0=.32,SLIP_T1=.85; // a rántás lecsengése (1/s) és két rántás közti idő (s), az elakadás mértékével rövidül
 const G=new Float32Array(N_GR*GS),P=new Float32Array(N_PF*PS);
-const DFX={ck:0,gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#000','#000'],spr:null,sprC:'',
+const DFX={G,GS,ck:0,gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#000','#000'],spr:null,sprC:'',
  on(){try{return typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle'&&!(W.NET&&NET.falling)&&!(W.HYD&&HYD.on&&HYD.on())}catch(e){return false}},
  rt(){return cl((typeof rate!=='undefined'?rate:0)/14,0,1)},
  hard(){try{return W.FACE?FACE.hard():0}catch(e){return 0}},

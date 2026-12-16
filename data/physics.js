@@ -110,6 +110,36 @@ W.PHYSDATA=Object.freeze({
  ROCK_HW_M:[.3,.6],         // a kő fél szélessége, m
  ROCK_FREE_M:40,            // a bázis körül kő nélküli sáv, m
  ROCK_RAMP_M:40,            // ezen a távolságon nő a kövek mérete a teljesre, m
+ // v6.15 E: szeizmikus szonár (core/physics/seismic.js) – rétegenként (a data/catalog.js LY sorrendjében), PREM-közeli értékek
+ SEIS_VP_MPS:[300,1800,3500,6000,6800,8100,9600,12000,13700,8000,11100], // P-hullám sebessége, m/s (a külső mag folyékony: lassabb)
+ SEIS_RHO_KGM3:[1600,1900,2400,2700,2950,3380,3850,4900,5500,11000,12900], // sűrűség, kg/m³
+ SEIS_AIR:[1.2,343],        // üreg (levegő): [ρ kg/m³, vp m/s] – szinte teljes visszaverődés
+ SEIS_WATER:[1000,1480],    // föld alatti tó
+ SEIS_MAGMA:[2700,2500],    // olvadt kőzet (lávató, magmavezeték)
+ SEIS_VEIN_ZK:1.75,         // az érctelér impedanciája a befogadó kőzetéhez képest (sűrű szulfid/oxid érc)
+ SEIS_F_HZ:40,              // a szonár impulzus frekvenciája, Hz
+ SEIS_Q:180,                // kőzet jósági tényező (csillapítás: α = π·f/(Q·vp))
+ SEIS_TVG:.85,              // időfüggő erősítés: a csillapítás és a szóródás ennyi részét a vevő kompenzálja (0…1)
+ SEIS_SPEC:.06,             // a kőzet belső szemcsés visszaverődése (speckle), az R együtthatóhoz adódik
+ SEIS_PING_S:1.4,           // impulzusok közti idő (s, megjelenítési idő)
+ SEIS_SWEEP_S:1.1,          // ennyi idő alatt ér a hullámfront a hatótáv végére (s, megjelenítési idő)
+ SEIS_GLOW_TAU_S:2.6,       // az utánvilágítás (visszhangpuffer) lecsengési ideje, s
+ SEIS_FRONTS:4,             // egyszerre futó hullámfrontok (gyűrűpuffer)
+ SON_RK:1.5,                // a szonár hatótávja = SON_RK · VEIN_CELL0_M · max(1, d / VEIN_D0_M), m
+ SON_RMAX_M:600e3,          // a hatótáv felső korlátja, m
+ SON_FOV_RAD:2.1,           // a panoráma látószöge (rad, ≈ 120°)
+ // v6.15 E: determinisztikus érctelér-mező (core/terrain/veins.js)
+ VEIN_CELL0_M:24,           // a cellaméret a felszín közelében, m (mélyebben sávonként duplázódik)
+ VEIN_D0_M:40,              // az első mélységsáv alja, m (sáv b: d < VEIN_D0_M·2^(b+1))
+ VEIN_DMIN_M:6,             // ennél sekélyebben nincs ér, m
+ VEIN_DMAX_M:2890e3,        // a köpeny alja: a folyékony külső magban nincs ér, m
+ VEIN_P:.42,                // egy cellában ér valószínűsége
+ VEIN_W_K:.075,             // az ér fél vastagsága a cellamérethez képest
+ VEIN_L_K:[.45,.95],        // az ér fél hossza a cellamérethez képest
+ VEIN_G:[.45,1],            // az ér érctartalma (fokozat, 0…1)
+ VEIN_BONUS:2.5,            // az érben a réteg legjobb ásványából ennyiszer több jön (× fokozat), kg/m-ben
+ VEIN_MIN_G:.12,            // ennél gyengébb érintés nem számít érnek (hozam, üzenet)
+ VEIN_SUB:8,                // egy fúrási lépés legfeljebb ennyi mintára oszlik (a vékony ér nagy lépésnél se maradjon ki)
  // mélységprofilok: [mélység m, érték]
  PRESSURE_PA:[[0,0],[35e3,1e9],[410e3,13.4e9],[660e3,23.8e9],[2890e3,135.8e9],[5150e3,328.9e9],[6371e3,364e9]],
  TEMP_C:[[0,15],[35e3,900],[410e3,1500],[660e3,1700],[2890e3,3700],[5150e3,5000],[6371e3,5400]],
