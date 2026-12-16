@@ -1,5 +1,5 @@
 /* Drill Up – a grafikus motor (Canvas2D / PixiJS WebGL) állandói. Csak adat, fagyasztva; a motorváltó a js/gfx.js.
-   A választás eszköz-szintű (localStorage 'du_gfx'), mint a nyelv és a Nyugodt kép, nem a játékmentés része. */
+   v7.01: a választás automatikus (nincs kapcsoló az appban); a du_gfx kulcsot már nem olvassuk, csak mérésre a ?gfx=c2d URL-paraméter. */
 (function(W){
 'use strict';
 const deep=o=>{Object.values(o).forEach(v=>{if(v&&typeof v==='object')deep(v)});return Object.freeze(o)};

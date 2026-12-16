@@ -120,8 +120,16 @@ body.cin #lecBtn{display:none!important}
 #awCard .srx{background:none;border:0;color:#d8c9b2;font-size:16px;padding:2px 6px;cursor:pointer;margin-left:auto}
 #awCard .stl{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #ffffff12}
 body.cin #awCard{display:none!important}
-#fpsB{display:none;position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 54px);z-index:70;padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.6);color:#7cff6a;font:11px/1.4 monospace;pointer-events:none}
-body.cin #fpsB{display:none!important}
+/* teljesítmény-sarok (js/perf.js): a lebegő gombsor (#tlB: bottom = --hb + 34 px, 38 px magas) fölött, a HUD-riasztások alatt */
+#perfC{display:none;position:absolute;left:8px;bottom:calc(var(--hb,0px) + 80px);z-index:5;pointer-events:none;flex-direction:column;align-items:flex-start;gap:3px;max-width:min(64vw,260px)}
+#perfC.fx{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:70}
+#perfC #fpsB,#perfC #dbgP{background:rgba(0,0,0,.62);color:#7cff6a;border-radius:8px;font-family:monospace}
+#perfC #fpsB{padding:2px 7px;font-size:11px;line-height:1.4;white-space:nowrap}
+#perfC #dbgP{padding:4px 6px;font-size:9.5px;line-height:1.25;white-space:pre;overflow:hidden;max-height:40vh}
+#stage.kzR #perfC{transform:translateX(var(--kzs,170px))}
+html.uiz #stage #perfC{zoom:var(--uiz,1);bottom:calc(var(--hb,0px) / var(--uiz,1) + 80px)}
+@media (max-height:700px){#perfC #dbgP{font-size:8.5px;max-height:30vh}}
+body.cin #perfC{display:none!important}
 /* figyelmeztetés (toast): világos betű, tömör sötét háttér + arany keret – a sötét háttérben is jól olvasható */
 #toast{color:#fff4dc!important;background:rgba(28,20,12,.96)!important;border:1px solid #e8b84a!important;box-shadow:0 4px 18px rgba(0,0,0,.6);font-size:14px;line-height:1.35}
 

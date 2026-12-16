@@ -1,5 +1,5 @@
 /* Drill Up – grafikus motorváltó (PixiJS v7 átállás, 1. lépés: alapmotor és WebGL réteg).
-   GFX.want: a választott motor ('c2d' | 'pixi', localStorage du_gfx) · GFX.active: ami valóban fut
+   GFX.want: a kért motor ('pixi' automatikusan; 'c2d' csak ?gfx=c2d URL-paraméterrel) · GFX.active: ami valóban fut
    GFX.state: off | load | run | lost | fail · GFX.reason: a Canvas2D-tartalék oka (nowebgl, load, version, init, lost, lost-repeat)
    A Pixi-vászon (#gfxv) a #stage-ben közvetlenül a #cv előtt áll, így a meglévő vászon és a DOM/HUD alatta marad.
    Saját rAF nincs: a játék 'frame' eseményén renderel, és csak ha valamelyik rétegben van tartalom.
@@ -17,8 +17,10 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
  want:D.DEF,active:'c2d',state:'off',reason:'',present:D.PRESENT,
  app:null,view:null,root:null,layers:[],lay:{},
  w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,nl:0,/* az összes környezetvesztés (diagnosztika) */frames:0,user:false,
- mode(){let v=D.DEF;try{v=W.localStorage.getItem(D.KEY)||D.DEF}catch(e){}return D.MODES.indexOf(v)>=0?v:D.DEF},
- set(v){v=D.MODES.indexOf(v)>=0?v:D.DEF;GFX.want=v;GFX.user=true;try{W.localStorage.setItem(D.KEY,v)}catch(e){}
+ // v7.01: a motorválasztás automatikus, az appban nincs kapcsoló – a korábban mentett du_gfx-et (pl. 'c2d') sem vesszük figyelembe.
+ // Kivétel csak mérésre/hibakeresésre: az URL ?gfx=c2d paramétere erre a megnyitásra Canvas2D-t ad (nem íródik a tárba).
+ mode(){let v=D.DEF;try{const q=W.location&&W.location.search||'',m=/[?&]gfx=(c2d|pixi)\b/.exec(q);if(m)v=m[1]}catch(e){}return D.MODES.indexOf(v)>=0?v:D.DEF},
+ set(v){v=D.MODES.indexOf(v)>=0?v:D.DEF;GFX.want=v;GFX.user=true;/* v7.01: belső (konzol/teszt) váltás, nem mentődik – az appban nincs kapcsoló */
   if(v==='pixi'){GFX.reason='';if(GFX.state==='fail')GFX.state='off';GFX.start()}else GFX.stop()},
  // van-e használható WebGL? (próbavászon, a környezetet azonnal elengedjük)
  webgl(){const d=doc();if(!d||!d.createElement)return false;let c,g=null;
@@ -76,7 +78,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
   if(GFX.user&&typeof W.msg==='function'){try{msg(/^slow/.test(GFX.reason)?L('⚠ PixiJS: ezen az eszközön lassú a WebGL-kép beillesztése ('+GFX.reason.slice(6)+') – visszaváltás Canvas2D-re.','⚠ PixiJS: compositing the WebGL image is slow on this device ('+GFX.reason.slice(6)+') – switching back to Canvas2D.'):L('⚠ PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','⚠ PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
  note(){if(GFX.state==='run')return L('fut','running');if(GFX.state==='lost')return L('WebGL visszaállítása…','restoring WebGL…');
   if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='fail')return L('Canvas2D tartalék: ','Canvas2D fallback: ')+GFX.reason;return''},
- setHTML(){const p=GFX.want==='pixi',n=GFX.note();return`<label><input type="checkbox" ${p?'checked':''} onchange="GFX.set(this.checked?'pixi':'c2d')"> 🧪 ${L('PixiJS motor (WebGL): kísérleti – a kőzet, a járatfal, a barlangok, az érc és a folyadékok WebGL-ből','PixiJS engine (WebGL): experimental – rock, tunnel walls, caves, ore and fluids drawn with WebGL')}${n?' – '+n:''}</label>`}
+ setHTML(){const n=GFX.note(),c=GFX.want!=='pixi';return`<div data-gfx>🎨 ${L('Grafikus motor: automatikus – PixiJS (WebGL), hiba vagy lassúság esetén magától Canvas2D','Graphics engine: automatic – PixiJS (WebGL), switches to Canvas2D by itself on errors or slowness')}${c?' – '+L('Canvas2D (URL-paraméter)','Canvas2D (URL parameter)'):n?' – '+n:''}</div>`}
 };
 W.GFX=GFX;
 GFX.want=GFX.mode();

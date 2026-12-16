@@ -68,7 +68,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 
 ### 1. lépés – alapmotor (`Z71`)
 - `vendor/pixi.min.js` (v7, helyi, az `sw.js` `A` listájában), `data/gfx.js` (`GFXDATA`), `js/gfx.js` (`GFX`): motorváltó, betöltés, context-loss kezelés, rétegkonténerek (`sky, parallax, rock, shaft, machine, fx, overlay`).
-- Beállítás: jelölőnégyzet a beállítások menüben (`GFX.setHTML()`, „🧪 PixiJS motor (WebGL)”), kétnyelvű; a `GFX.set('pixi'|'c2d')` hívás menti.
+- Beállítás: jelölőnégyzet a beállítások menüben (`GFX.setHTML()`, „🧪 PixiJS motor (WebGL)”), kétnyelvű; a `GFX.set('pixi'|'c2d')` hívás menti. *(v7.01-től: nincs jelölőnégyzet, csak állapotsor; lásd a v7.01 szakaszt.)*
 
 ### 3–4. lépés – föld alatti világ (`Z72`)
 - `data/gfxworld.js` (`GWDATA`), `js/gfxtex.js` (`GTX`: textúra-betöltő + procedurális helyettesítők), `js/gfxfluid.js` (`GFL`: highp víz/láva/külső mag shader), `js/gfxworld.js` (`GW`).
@@ -307,8 +307,8 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
      6. Ha megoldható: ugyanez a `v6.15` éles verzión, ugyanazon az eszközön, összevetésként. A v6.15 diagnosztikája csak a 6 mp-es FPS-mérést tudja: a 2–4. lépésnél nyisd meg a régi „Diagnosztika futtatása” gombot ugyanabban a helyzetben (depó, újranyitás, játék).
 10. ~~**Alapértelmezett motorváltás és v7.0 élesítés**~~ – **kész** (a tulajdonos jóváhagyásával, 7b-5 után). `GFXDATA.DEF='pixi'`, `VER='7.0'`, `sw.js` `V='drillup-v214'`, README changelog, merge a `main`-be.
     - **Visszaállítási terv:**
-      1. *Csak a motor:* `data/gfx.js` `DEF:'c2d'`, és a `sw.js` `V` léptetése. Az alapérték nem íródik a `du_gfx`-be, így mindenki visszaáll Canvas2D-re, aki nem kapcsolta be kézzel a Pixit. Játékosonként: Beállítások → a PixiJS jelölőnégyzet kikapcsolása.
-      2. *Teljes v6.15:* a `v6.15-b106` címke (`dcd4df1`) állapota. Lépései: `git revert <v7.0 merge commit>` a `main`-en, a `sw.js` `V` **előre** léptetése (`drillup-v215`, hogy a kliensek frissüljenek; a régi `v213` újrahasználata nem frissítene), majd deploy.
+      1. *Csak a motor:* `data/gfx.js` `DEF:'c2d'`, és a `sw.js` `V` léptetése. Az alapérték nem íródik a `du_gfx`-be, és v7.01-től a `du_gfx`-et sem olvassuk, így mindenki visszaáll Canvas2D-re. Egy megnyitásra: `?gfx=c2d` URL-paraméter.
+      2. *Teljes v6.15:* a `v6.15-b106` címke (`dcd4df1`) állapota. Lépései: `git revert <v7.0 merge commit>` a `main`-en, a `sw.js` `V` **előre** léptetése (a v7.01 már a `drillup-v215`-öt használja, ezért `drillup-v216`, hogy a kliensek frissüljenek; a régi `v213` újrahasználata nem frissítene), majd deploy.
       3. *Azonnali:* a Vercelen az előző (v6.15) éles deploy visszaléptetése (Instant Rollback): `drillup` projekt, `dpl_47zDrFedovpYaW2TCdXLFwGzoDSS` (`dcd4df1`, „rollback candidate”). Ez a kód visszaállításáig áthidal; a service worker a következő online indításkor kapja meg a régi fájlokat.
     - A Canvas2D tartalék (`fail`: `nowebgl`, `load`, `version`, `init`, `lost`, `lost-repeat`, `slow`) változatlanul működik; tesztek: `Z71`.
     - **Merge utáni elsőbbségi hibák:** (a) akadás zuhanáskor – a hibakereső és az fps-jelző 20 fps-en telítődik (`dt` 50 ms-os vágás), ezért a valós értéket a diagnosztika (c) mérése adja; (b) a HUD- és hibakereső-szöveg rálóg az fps-jelzőre.
@@ -380,3 +380,10 @@ node tests/run.js Z75
   - Felszíni QA: napszak a `Date` felülírásával (az `index.html` a valós órából számol), távoli nézet: `LOOK.z=LOOK.minZ();LOOK.mark()`, depó: `S.x=60`.
   - Előtte–utána: ugyanaz a jelenet `c2d` és `pixi` módban (asztali 1000×620, mobil 412×915 @2x).
 - **Tesztpad-buktató:** a Z72 rig `texP`-je rétegenként gyorsítótárazott csempét ad. Ha minden hívás új objektumot adna, a `GTX.ver` folyton nőne, és a hiszterézis örökké bemelegítene.
+
+## v7.01 – automatikus motorválasztás, teljesítmény-sarok
+
+- **Nincs Pixi-kapcsoló az appban** (tulajdonosi döntés). `GFX.mode()` mindig `GFXDATA.DEF`, a mentett `du_gfx` kulcsot nem olvassa, `GFX.set()` nem ír a tárba (belső/konzol/teszt felület maradt). A Canvas2D-tartalék automatikus marad (nowebgl, load, version, init, lost, slow).
+- **Mérés kikapcsolt Pixi-vel:** csak a `?gfx=c2d` URL-paraméterrel (pl. `https://drillup-seven.vercel.app/?gfx=c2d`), arra az egy megnyitásra; nem mentődik. A Beállításokban ilyenkor „Canvas2D (URL-paraméter)” látszik.
+- **Teljesítmény-sarok** (`js/perf.js` `#perfC`): a debug-szöveg (`DBG.txt`) és az fps-jelző a `#stage` bal alján, a lebegő gombsor fölött; az fps a nyers képkockaidőből (`DBG.raw`). Teszt: Z77 (`tests/perfc701.js`).
+- Verzió: `VER='7.01'`, `sw.js` `V='drillup-v215'`. Teljes visszaállításnál ezért `drillup-v216` a következő.

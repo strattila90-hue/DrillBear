@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.01 – Debug text and FPS meter without overlap
+- **Performance corner**: the debug text (Settings → debug) is no longer drawn over the top of the game view, under the alerts and the minimap. It now sits with the FPS meter in one corner at the bottom left of the game view, above the round buttons, and covers nothing. On other tabs only the FPS line and the last error are shown.
+- **Automatic graphics engine**: the PixiJS on/off switch has been removed from Settings. The game picks the engine by itself: PixiJS (WebGL) when it works, Canvas2D after errors, repeated GPU context losses or slow compositing. Settings now only show which engine is running.
+- **Real FPS**: the FPS meter now uses the real frame time. Before, it could not show less than 20 fps, so slow scenes looked like a steady 20 fps / 50 ms.
+
 ## v7.0 – PixiJS (WebGL) graphics engine
 - **New graphics engine**: the rock layers, tunnel walls, caves, ore veins, fluids, the machine, the particles, the surface (sky, mountains, base buildings, train) and the isometric depot diorama are now drawn with PixiJS v7 (WebGL), from the bundled local copy – no CDN, works offline. It is on by default; on devices without WebGL, after repeated GPU context losses, or when compositing is measurably too slow, the game switches back to the Canvas2D renderer by itself. It can also be turned off in Settings → Display and graphics.
 - **Depot**: new wagons and locomotive art, window glow at night (dimmer with Calm view), no flash when reopening the depot after its textures were released. The depot's 12 images are now cached for offline use, so the first offline visit shows the full picture; they are uploaded to the GPU only when the depot is opened.
