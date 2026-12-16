@@ -74,6 +74,17 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v6.15 – Seismic sonar bridge, ore veins, spinning drill head, suspension
+- **Control bridge (C key or the bridge button)**: a curved seismic sonar shows the rock layers, caves, water, magma and ore veins ahead of the machine, live, with travelling wavefronts and a fading echo. Below it, an armoured thermal-camera periscope shows the spinning drill head and its sparks, coloured by the cutter-edge temperature. At the bottom, a brass-and-steel console with RPM, cutter temperature and vein gauges and warning lamps shakes gently with the RPM while drilling (still with Calm view). The floating buttons and HOME never cover the sonar or the periscope, also on small phones.
+- **Ore veins**: a deterministic vein field (the same for every world seed) runs through the rock. Drilling through a vein gives ×2.5 extra yield of the layer's best mineral; a new vein is announced with a message, a sound and a short vibration.
+- **Spinning drill head**: the head turns with the real RPM (ω = 2π·RPM/60), without the wagon-wheel effect; at high RPM it leaves a motion trail, and sparks and chips follow the cutting speed and rock hardness. Darker steel plates, polished brass and hazard stripes give the body more contrast.
+- **Independent suspension**: every road wheel has its own spring and damper; the body nods over bumps and rocks, and the springs compress visibly.
+- **Knowledge tab**: tap any log entry to open a reading card (depth, layer, date, cross-section, full text); progress rings and an Earth cross-section with your discoveries.
+- **Brass-and-glass depth scale** with a cached background (less work per frame).
+- **Erector crane on the terrain**: the hydraulic erector's crane sits on the slope instead of floating; the well column is drawn behind the machine.
+- **Three-layer machine rendering**: the static body comes from a cache, only the moving parts are redrawn each frame.
+- **Fix**: the cockpit view no longer goes blank after the screen is rebuilt.
+
 ## v6.14 – Steampunk main menu, no more covered footer
 - **Messages no longer cover the menu**: while the main menu is open, in-game notifications pause and any visible one disappears at once; the latest one appears shortly after the menu closes. System messages (update check, share, purchases from the menu) still show, just below the top header – never over the footer.
 - **HD-2D main menu**: dark bronze and steel plates with brushed-brass (#D4A359) frames and rivets, a copper-pipe frame with a small pressure gauge around the DRILL UP logo, a riveted CORE QUEST plaque, a full-width brass CONTINUE button with side latches, and a small drill machine riding the glowing magma bar on the "Way to the core" card.
