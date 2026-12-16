@@ -16,7 +16,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
  
  want:D.DEF,active:'c2d',state:'off',reason:'',present:D.PRESENT,
  app:null,view:null,root:null,layers:[],lay:{},
- w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,frames:0,user:false,
+ w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,nl:0,/* az összes környezetvesztés (diagnosztika) */frames:0,user:false,
  mode(){let v=D.DEF;try{v=W.localStorage.getItem(D.KEY)||D.DEF}catch(e){}return D.MODES.indexOf(v)>=0?v:D.DEF},
  set(v){v=D.MODES.indexOf(v)>=0?v:D.DEF;GFX.want=v;GFX.user=true;try{W.localStorage.setItem(D.KEY,v)}catch(e){}
   if(v==='pixi'){GFX.reason='';if(GFX.state==='fail')GFX.state='off';GFX.start()}else GFX.stop()},
@@ -61,7 +61,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
   if(GFX.present!=='overlay')return;/* composite: a js/gfxworld.js renderel a világ rajzában */const t=now();if(t-GFX.t>=D.LAYOUT_MS)GFX.measure(t);if(!GFX.view.parentNode||GFX.n()===0)return;
   GFX.app.renderer.render(GFX.root);GFX.frames++},
  onLost(e){if(e&&e.preventDefault)e.preventDefault();if(GFX.state!=='run'&&GFX.state!=='lost')return;const t=now();
-  GFX.state='lost';GFX.lostAt=t;GFX.loss[GFX.li]=t;GFX.li=(GFX.li+1)%GFX.loss.length;
+  GFX.state='lost';GFX.lostAt=t;GFX.nl++;GFX.loss[GFX.li]=t;GFX.li=(GFX.li+1)%GFX.loss.length;
   let k=0;for(let i=0;i<GFX.loss.length;i++)if(GFX.loss[i]>0&&t-GFX.loss[i]<=D.LOSS_WIN_MS)k++;
   if(k>D.LOSS_MAX)GFX.fail('lost-repeat')},
  // a Pixi a saját figyelőjében újraépíti a GL-állapotot; a textúrák a forrásukból töltődnek újra

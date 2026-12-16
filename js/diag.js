@@ -1,23 +1,192 @@
-/* Drill Up – beépített diagnosztika: valós eszközön futtatva megmutatja a képkockasebességet, a minőségfokozatot és az eszköz képességeit.
-   Beállítások → „Diagnosztika futtatása”. A jelentés másolható (a hibakereséshez). Nem módosítja a játékállapotot. */
+/* Drill Up – beépített diagnosztika (Beállítások → „Diagnosztika futtatása”). Nem módosítja a játékállapotot; a jelentés helyben, másolható szövegként készül.
+   v7.0 7b-5: a valós mobilos GPU-méréshez kibővítve:
+   • eszköz és GPU (személyes adat nélkül): WEBGL_debug_renderer_info → UNMASKED_RENDERER_WEBGL, tartalékként gl.RENDERER; az eszköz általános
+     OS/böngésző/modell-azonosítója (navigator.userAgentData, vagy a userAgent tisztított, verzió-főszámra kerekített része – a nyers UA nem kerül a jelentésbe);
+   • a Pixi textúramemória BECSLÉSE (nem mérés): a GPU-ra feltöltött BaseTexture-ök realWidth × realHeight × 4 bájt, mipmappel × 4/3, külön a sütött RenderTexture-ök;
+   • WebGL környezetvesztés: GFX.nl (összes), GFX.gen (helyreállítás), az utolsó óta eltelt idő; a depó (GDEP) sütése, felszabadítása;
+   • aktív rajzolómotor (Pixi WebGL / Canvas2D tartalék + ok), a lassú-GPU hiszterézis (GW), a minőség és a Nyugodt kép (CALM) állapota;
+   • képkockaidő-mérés (átlag, p95, max, akadás) négy módban: gyors (6 mp), (a) depó, (b) újranyitás a 60 mp-es felszabadítás után, (c) tartós játék.
+   A mérés csak kérésre fut (saját rAF, csak aktív mérés alatt). A képkockánkénti rész (DIAG.tick) nem foglal: előre lefoglalt Float32Array gyűrűpuffer,
+   a statisztika (rendezés, szöveg) csak a mérés végén készül. A Nyugodt kép a mérést nem befolyásolja (nincs animáció a jelzőn). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('diag');
-const DIAG={busy:false,last:null,
- caps(){const n=W.navigator||{},o={};try{o.ua=(n.userAgent||'').replace(/\s+/g,' ').slice(0,90)}catch(e){}
+// mérési paraméterek (ms, darab)
+const C=Object.freeze({
+ CAP:8192,              // a gyűrűpuffer mérete (120 Hz-en 68 mp)
+ MAX_DT:1000,           // ennél hosszabb képkocka-köz nem minta (háttérbe tett lap, alvás)
+ HITCH_MS:50,           // „akadás”: ennél hosszabb képkocka
+ POLL_MS:250,           // a várakozó állapot (depó látszik-e) ilyen sűrűn néz rá a DOM-ra
+ DUR:Object.freeze({quick:6000,depot:20000,reopen:20000,play:60000}),
+ DEP_SETTLE_MS:30000,   // (a): a depó ennyi ideig legyen nyitva a mérés előtt (a protokoll 2. lépése)
+ PLAY_DELAY_MS:3000,    // (c): a párbeszéd bezárása után ennyi idővel indul
+ REL_S:60,              // a depó felszabadítása (GDDATA.RELEASE_S, ha nincs: ez)
+ REL_SLACK_MS:10000,    // Canvas2D-ben nincs felszabadítás-jel: RELEASE_S + ennyi zárva tartás számít annak
+ MIP_K:4/3,             // a mipmap-lánc többlete
+ BPP:4,                 // RGBA8
+ MB:1048576,
+ DEP_MIN_PX:20          // a depó vászna ekkora fölött számít láthatónak
+});
+const MODES=Object.freeze(['quick','depot','reopen','play']);
+const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang==='en'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
+const pnow=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
+const r1=v=>Math.round(v*10)/10;
+const cut=(s,n)=>String(s==null?'':s).replace(/[^\x20-\x7e\u00a0-\u024f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+// előre lefoglalt pufferek (a mérés közben semmi új nem készül)
+const RING=new Float32Array(C.CAP),SORT=new Float32Array(C.CAP),K0=new Float64Array(6);
+// M: a futó mérés állapota (számok és logikai értékek; a mód neve a MODES egy eleme)
+const M={on:false,ph:0,/* 0 várakozás, 1 rögzítés */mode:'',cb:null,raf:0,lt:0,t0:0,ta:0,n:0,hk:0,pf:0,vs:0,cl:0,rel:false,r0:0,pk:0,pv:false,dur:0,lost0:0,act0:''};
+const DIAG={busy:false,last:null,res:{},hint:null,gpuInfo:null,C,RING,M,
+ // ---- eszköz (személyes adat nélkül) ----
+ dev(){const n=W.navigator||{},ua=String(n.userAgent||''),o={os:'?',br:'?',model:'',mobile:null,wv:/;\s*wv\)/.test(ua)};
+  let m=ua.match(/Android\s([\d]+)/);if(m)o.os='Android '+m[1];else if((m=ua.match(/(?:iPhone|iPad|iPod).*?OS\s(\d+)/)))o.os='iOS '+m[1];
+  else if(/Windows/.test(ua))o.os='Windows';else if(/CrOS/.test(ua))o.os='ChromeOS';else if(/Mac OS X/.test(ua))o.os='macOS';else if(/Linux/.test(ua))o.os='Linux';
+  if((m=ua.match(/SamsungBrowser\/(\d+)/)))o.br='Samsung Internet '+m[1];else if((m=ua.match(/Edg\w*\/(\d+)/)))o.br='Edge '+m[1];else if((m=ua.match(/Firefox\/(\d+)/)))o.br='Firefox '+m[1];
+  else if((m=ua.match(/Chrome\/(\d+)/)))o.br='Chrome '+m[1];else if((m=ua.match(/Version\/(\d+).*Safari/)))o.br='Safari '+m[1];
+  // Android-modell a UA-ból (csökkentett UA-ban „K” – az nem modell); egyedi azonosító (sorozatszám, build-szám) nem kerül bele
+  if((m=ua.match(/Android\s[\d.]+;\s*([^;)]+?)(?:\s+Build\/[^;)]*)?\s*[;)]/))&&m[1]&&m[1]!=='K'&&!/^[a-z]{2}[-_][a-z]{2}$/i.test(m[1]))o.model=cut(m[1],40);
+  const ud=n.userAgentData;if(ud){if(typeof ud.mobile==='boolean')o.mobile=ud.mobile;if(ud.platform&&o.os==='?')o.os=cut(ud.platform,20)}
+  const h=DIAG.hint;if(h){if(h.model)o.model=cut(h.model,40);if(h.pv&&/^Android$|^$/.test(o.os.replace(/\s\d+$/,'')))o.os=(o.os.replace(/\s\d+$/,'')||'Android')+' '+cut(h.pv,8).split('.')[0]}
+  if(o.mobile===null)o.mobile=/Mobi|Android|iPhone|iPad/.test(ua);return o},
+ // magas entrópiájú értékek (csak modell és platformverzió) – aszinkron, a jelentés megnyitásakor egyszer
+ askHint(){const ud=W.navigator&&W.navigator.userAgentData;if(DIAG.hint||!ud||typeof ud.getHighEntropyValues!=='function')return;
+  try{ud.getHighEntropyValues(['model','platformVersion']).then(v=>{DIAG.hint={model:v&&v.model||'',pv:v&&v.platformVersion||''}},()=>{})}catch(e){}},
+ // ---- GPU-név: a futó Pixi-környezetből; ha nincs, próbavászonból (azonnal elengedve – futó Pixi mellett nem nyitunk újat, mert mobilon az elvesztheti a környezetét) ----
+ gpu(){if(DIAG.gpuInfo&&DIAG.gpuInfo.src!=='none')return DIAG.gpuInfo;const G=W.GFX;let gl=G&&G.app&&G.app.renderer&&G.app.renderer.gl||null,tmp=false;
+  if(!gl&&!(G&&G.app)){const d=W.document;try{if(d&&d.createElement){const c=d.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl');tmp=!!gl}}catch(e){gl=null}}
+  const o={gpu:'',vendor:'',src:'none',v2:false};
+  if(gl){try{o.v2=typeof W.WebGL2RenderingContext!=='undefined'&&gl instanceof W.WebGL2RenderingContext}catch(e){}
+   try{const x=gl.getExtension&&gl.getExtension('WEBGL_debug_renderer_info');if(x){o.gpu=cut(gl.getParameter(x.UNMASKED_RENDERER_WEBGL),80);o.vendor=cut(gl.getParameter(x.UNMASKED_VENDOR_WEBGL),40);if(o.gpu)o.src='unmasked'}}catch(e){}
+   if(!o.gpu){try{o.gpu=cut(gl.getParameter(gl.RENDERER),80);o.vendor=cut(gl.getParameter(gl.VENDOR),40);if(o.gpu)o.src='renderer'}catch(e){}}
+   if(tmp){try{const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()}catch(e){}}}
+  DIAG.gpuInfo=o;return o},
+ // ---- becsült textúramemória (BECSLÉS: a GPU-meghajtó tényleges foglalása eltérhet) ----
+ tex(){const G=W.GFX,P=W.PIXI,o={ok:false,src:'',img:0,nImg:0,rt:0,nRt:0,mip:0,named:[]};if(!G||!G.app||!G.app.renderer||!P)return o;
+  const R=G.app.renderer,TS=R.texture,uid=R.CONTEXT_UID,seen=new Set();let list=TS&&TS.managedTextures;o.src='gpu';
+  const MM=P.MIPMAP_MODES||{};
+  const add=bt=>{if(!bt||seen.has(bt)||bt.destroyed)return;seen.add(bt);const w=+bt.realWidth||0,h=+bt.realHeight||0;if(!(w>0&&h>0))return;
+   const gt=bt._glTextures&&uid!==undefined?bt._glTextures[uid]:null;const mip=gt?!!gt.mipmap:(bt.mipmap===MM.ON||(bt.mipmap===MM.POW2&&!!bt.isPowerOfTwo));
+   let b=w*h*C.BPP;if(mip){b*=C.MIP_K;o.mip++}if(bt.framebuffer){o.rt+=b;o.nRt++}else{o.img+=b;o.nImg++}};
+  if(!list||typeof list.length!=='number'){o.src='cache';list=[];const c=P.utils&&P.utils.BaseTextureCache;if(c)for(const k in c)list.push(c[k])}
+  for(let i=0;i<list.length;i++)add(list[i]);
+  // a cache-ben nem szereplő, de ismert sütések (tartalék forrásnál)
+  const named=[];const nm=(k,rt)=>{if(!rt||!rt.baseTexture)return;const bt=rt.baseTexture,w=+bt.realWidth||0,h=+bt.realHeight||0;named.push({k,w,h,mb:w*h*C.BPP/C.MB});if(o.src==='cache')add(bt)};
+  if(W.GDEP)nm('depot',GDEP.rt);if(W.GBASE&&GBASE.B)for(const k in GBASE.B)nm(k,GBASE.B[k].rt);
+  o.named=named;o.img/=C.MB;o.rt/=C.MB;o.ok=true;return o},
+ // ---- WebGL-környezet ----
+ glst(){const G=W.GFX;if(!G)return{lost:0,gen:0,ago:-1,state:'off'};return{lost:G.nl|0,gen:G.gen|0,ago:G.lostAt>0?pnow()-G.lostAt:-1,state:G.state}},
+ // ---- depó ----
+ dep(){const D=W.GDEP;if(!D)return null;const s=D.st||{};const rt=D.rt?'active':(s.rel>0&&!D.built?'released':'none');
+  const bt=D.rt&&D.rt.baseTexture;return{rt,w:bt?+bt.realWidth||0:0,h:bt?+bt.realHeight||0:0,bms:+D.bms||0,ago:D.bat>0?Date.now()-D.bat:-1,bake:s.bake|0,rel:s.rel|0,hold:s.hold|0,fb:s.fb|0,frame:s.frame|0,real:D.real|0,nk:W.GDDATA&&GDDATA.FILES?Object.keys(GDDATA.FILES).length:0,bad:D.bad||''}},
+ // ---- motor, hiszterézis, minőség, Nyugodt kép ----
+ eng(){const G=W.GFX,GW=W.GW,GD=W.GWDATA||{};const o={want:G?G.want:'c2d',active:G?G.active:'c2d',state:G?G.state:'off',reason:G?G.reason:'',present:G?G.present:'',
+  slow:GW?{avg:+GW.bl||0,lim:+GW.slowMs||0,hold:GW.bh|0,need:GD.SLOW_HOLD|0,warm:GW.sw|0,n:GW.bn|0}:null,
+  q:W.Gov?Gov.q:'?',mode:W.Gov?Gov.mode:'?',calm:!!(W.CALM&&CALM.on&&CALM.on())};return o},
+ caps(){const n=W.navigator||{},o={};
   o.dpr=W.devicePixelRatio||1;o.scr=(W.innerWidth||0)+'×'+(W.innerHeight||0);o.mem=n.deviceMemory||'?';o.cores=n.hardwareConcurrency||'?';
   o.standalone=!!(W.NAT&&NAT.app);o.vibrate=!!n.vibrate;o.wake=!!(n.wakeLock);o.sw=!!(n.serviceWorker&&n.serviceWorker.controller);o.audio=!!(W.AudioContext||W.webkitAudioContext);
   o.q=W.Gov?Gov.q:'?';o.mode=W.Gov?Gov.mode:'?';o.persisted=(W.NAT&&NAT.persisted)===true;return o},
- // 6 mp-es mérés valódi képkockákból
- run(cb){if(DIAG.busy||typeof requestAnimationFrame==='undefined')return;DIAG.busy=true;const T=[];let last=0,t0=0;const q0=W.Gov?Gov.q:'?';
-  const step=ts=>{if(!t0)t0=ts;if(last)T.push(ts-last);last=ts;if(ts-t0<6000)requestAnimationFrame(step);else{DIAG.busy=false;T.sort((a,b)=>a-b);const n=T.length||1,avg=T.reduce((a,b)=>a+b,0)/n,p95=T[Math.floor(n*.95)]||0,mx=T[n-1]||0;
-    const r=Object.assign(DIAG.caps(),{frames:T.length,fps:Math.round(1000/Math.max(1,avg)*10)/10,avgMs:Math.round(avg*10)/10,p95Ms:Math.round(p95*10)/10,maxMs:Math.round(mx),qStart:q0,ver:typeof VER!=='undefined'?VER:'?',depth:typeof S!=='undefined'?Math.round(S.depth):0,save:(()=>{try{return Math.round((localStorage.getItem('drillup1')||'').length/1024)}catch(e){return -1}})()});
-    r.verdict=r.fps>=55?'Kiváló – sima 60 fps':r.fps>=40?'Jó':r.fps>=28?'Elfogadható – érdemes a Grafikát Alacsonyra állítani':'Lassú – állítsd a Grafikát Alacsonyra';DIAG.last=r;cb&&cb(r)}};
-  requestAnimationFrame(step)},
- text(r){r=r||DIAG.last;if(!r)return'';return`Drill Up v${r.ver} diagnosztika\nFPS: ${r.fps} (átlag ${r.avgMs} ms, 95%: ${r.p95Ms} ms, max ${r.maxMs} ms, ${r.frames} képkocka)\nMinőség: ${r.qStart} (mód: ${r.mode}) · DPR ${r.dpr} · kijelző ${r.scr}\nEszköz: ${r.cores} mag, ${r.mem} GB · ${r.ua}\nTelepített app: ${r.standalone?'igen':'nem'} · offline (SW): ${r.sw?'igen':'nem'} · rezgés: ${r.vibrate?'igen':'nem'} · képernyő-ébrentartás: ${r.wake?'igen':'nem'} · hang: ${r.audio?'igen':'nem'} · védett tároló: ${r.persisted?'igen':'nem'}\nMélység: ${r.depth} m · mentés: ${r.save} kB\nÉrtékelés: ${r.verdict}`},
- show(){if(typeof document==='undefined'||!document.body||!document.createElement||!document.getElementById)return;if(DIAG.busy)return;let m=document.getElementById('diagDlg');if(m)m.remove();m=document.createElement('div');m.id='natDlg';m.innerHTML='<div class="nd"><div class="nm" id="dgT">⏱ Mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.</div><div class="nb"><button class="b g" data-c>Bezár</button><button class="b" data-o disabled>📋 Másolás</button></div></div>';document.body.appendChild(m);
-  const T=m.querySelector('#dgT');m.querySelector('[data-c]').onclick=()=>m.remove();
-  DIAG.run(r=>{if(!m.isConnected)return;T.style.whiteSpace='pre-wrap';T.style.fontSize='12px';T.textContent=DIAG.text(r);const b=m.querySelector('[data-o]');b.disabled=false;b.onclick=async()=>{try{await navigator.clipboard.writeText(DIAG.text(r));b.textContent='✓ Másolva'}catch(e){b.textContent='Nem másolható'}}})}
+ // ---- a depó látszik-e (a #dpc vászon mérete; teszt felülírhatja) ----
+ dvis(){const d=W.document;if(!d||!d.getElementById)return false;const e=d.getElementById('dpc');return!!e&&e.isConnected!==false&&(e.clientWidth|0)>=C.DEP_MIN_PX&&(e.clientHeight|0)>=C.DEP_MIN_PX},
+ // ---- mérés ----
+ arm(mode,cb){if(M.on||MODES.indexOf(mode)<0||typeof W.requestAnimationFrame!=='function')return false;
+  M.on=true;DIAG.busy=true;M.mode=mode;M.cb=cb||null;M.ph=0;M.lt=0;M.t0=0;M.ta=0;M.n=0;M.hk=0;M.pf=0;M.vs=0;M.cl=0;M.rel=false;M.pk=0;M.pv=false;M.dur=C.DUR[mode];
+  const D=W.GDEP;M.r0=D&&D.st?D.st.rel|0:0;if(mode==='reopen'&&D&&D.st&&D.st.rel>0&&!D.rt)M.rel=true;// már felszabadult
+  M.raf=W.requestAnimationFrame(DIAG.tick);DIAG.badge();return true},
+ cancel(){if(!M.on)return;M.on=false;DIAG.busy=false;if(M.raf&&typeof W.cancelAnimationFrame==='function')W.cancelAnimationFrame(M.raf);M.raf=0;DIAG.badge()},
+ // a rögzítés kezdete: a számlálók pillanatképe (előre lefoglalt K0)
+ begin(ts){const D=W.GDEP,s=D&&D.st;M.ph=1;M.t0=ts;M.lt=0;M.n=0;M.hk=0;M.pf=0;
+  K0[0]=s?s.bake:0;K0[1]=s?s.hold:0;K0[2]=s?s.fb:0;K0[3]=s?s.rel:0;K0[4]=s?s.frame:0;K0[5]=W.GFX?GFX.nl:0},
+ // KÉPKOCKÁNKÉNT (csak aktív mérés alatt): nincs foglalás – számok, a gyűrűpuffer és a DIAG.tick maga a visszahívás
+ tick(ts){M.raf=0;if(!M.on)return;if(!(ts>=0))ts=pnow();
+  if(M.ph===0){if(M.ta===0)M.ta=ts;
+   if(M.mode==='quick')DIAG.begin(ts);
+   else if(M.mode==='play'){if(ts-M.ta>=C.PLAY_DELAY_MS)DIAG.begin(ts)}
+   else{if(ts-M.pk>=C.POLL_MS){M.pk=ts;M.pv=DIAG.dvis()}const v=M.pv;
+    if(M.mode==='depot'){if(v){if(M.vs===0)M.vs=ts;if(ts-M.vs>=C.DEP_SETTLE_MS)DIAG.begin(ts)}else M.vs=0}
+    else{const D=W.GDEP;if(!v){if(M.cl===0)M.cl=ts;if((D&&D.st&&D.st.rel>M.r0)||ts-M.cl>=DIAG.relMs()+C.REL_SLACK_MS)M.rel=true}
+     else{M.cl=0;if(M.rel)DIAG.begin(ts)}}}}
+  else{if(M.lt>0){const dt=ts-M.lt;if(dt>0&&dt<C.MAX_DT){RING[M.n%C.CAP]=dt;M.n++;if(dt>C.HITCH_MS)M.hk++}}M.lt=ts;
+   const D=W.GDEP;if(D&&D.drew)M.pf++;
+   if(ts-M.t0>=M.dur){DIAG.finish(ts);return}}
+  M.raf=W.requestAnimationFrame(DIAG.tick)},
+ relMs(){const g=W.GDDATA;return(g&&g.RELEASE_S>0?g.RELEASE_S:C.REL_S)*1e3},
+ // a mérés vége (nem képkockánkénti): rendezés, statisztika, eredmény
+ finish(ts){const n=Math.min(M.n,C.CAP),D=W.GDEP,s=D&&D.st;M.on=false;DIAG.busy=false;let sum=0;
+  for(let i=0;i<n;i++){SORT[i]=RING[i];sum+=RING[i]}const v=SORT.subarray(0,n);v.sort();
+  const avg=n?sum/n:0,p95=n?v[Math.min(n-1,Math.floor(n*.95))]:0,mx=n?v[n-1]:0;
+  const r={mode:M.mode,frames:n,fps:avg>0?r1(1000/avg):0,avgMs:r1(avg),p95Ms:r1(p95),maxMs:Math.round(mx),hitch:M.hk,durS:Math.round((ts-M.t0)/1e3),
+   pixiDep:n?Math.round(M.pf/(n+1)*100):0,dBake:s?s.bake-K0[0]:0,dHold:s?s.hold-K0[1]:0,dFb:s?s.fb-K0[2]:0,dRel:s?s.rel-K0[3]:0,dLost:(W.GFX?GFX.nl:0)-K0[5],
+   eng:W.GFX?GFX.active:'c2d',reason:W.GFX?GFX.reason:'',calm:!!(W.CALM&&CALM.on&&CALM.on()),q:W.Gov?Gov.q:'?',at:Date.now()};
+  DIAG.res[M.mode]=r;DIAG.badge();const cb=M.cb;M.cb=null;if(cb)try{cb(r)}catch(e){}return r},
+ // régi felület: 6 mp-es gyors mérés, majd a teljes jelentés-objektum
+ run(cb){return DIAG.arm('quick',q=>{const r=DIAG.report();DIAG.last=r;cb&&cb(r)})},
+ verdict(fps,lang){return fps>=55?L('Kiváló – sima 60 fps','Excellent – smooth 60 fps',lang):fps>=40?L('Jó','Good',lang):fps>=28?L('Elfogadható – érdemes a Grafikát Alacsonyra állítani','Acceptable – consider setting Graphics to Low',lang):L('Lassú – állítsd a Grafikát Alacsonyra','Slow – set Graphics to Low',lang)},
+ // a teljes jelentés adatai (kérésre)
+ report(){DIAG.askHint();const q=DIAG.res.quick;const r=Object.assign(DIAG.caps(),{dev:DIAG.dev(),gpu:DIAG.gpu(),tex:DIAG.tex(),gl:DIAG.glst(),dep:DIAG.dep(),eng:DIAG.eng(),res:DIAG.res,
+  ver:typeof W.VER!=='undefined'?W.VER:(typeof VER!=='undefined'?VER:'?'),depth:typeof S!=='undefined'&&S?Math.round(S.depth)||0:0,
+  save:(()=>{try{return Math.round((W.localStorage.getItem('drillup1')||'').length/1024)}catch(e){return -1}})()});
+  if(q){r.frames=q.frames;r.fps=q.fps;r.avgMs=q.avgMs;r.p95Ms=q.p95Ms;r.maxMs=q.maxMs;r.qStart=q.q}return r},
+ ago(ms,lang){if(!(ms>=0))return L('még nem volt','none yet',lang);const s=Math.round(ms/1e3);if(s<60)return s+L(' mp ezelőtt',' s ago',lang);const m=Math.floor(s/60);
+  return m<60?m+L(' p ',' min ',lang)+(s%60)+L(' mp ezelőtt',' s ago',lang):Math.floor(m/60)+L(' ó ',' h ',lang)+(m%60)+L(' p ezelőtt',' min ago',lang)},
+ mname(k,lang){return k==='depot'?L('(a) Depó megnyitva','(a) Depot open',lang):k==='reopen'?L('(b) Újranyitás a 60 mp-es felszabadítás után','(b) Reopen after the 60 s release',lang):k==='play'?L('(c) Tartós játék','(c) Sustained play',lang):L('Gyors mérés (6 mp)','Quick measurement (6 s)',lang)},
+ mline(k,q,lang){const nm=DIAG.mname(k,lang);if(!q)return nm+': '+L('nincs mérés','not measured',lang);
+  return nm+': '+q.fps+' fps · '+L('átlag','avg',lang)+' '+q.avgMs+' ms · p95 '+q.p95Ms+' ms · max '+q.maxMs+' ms · '+L('akadás','hitches',lang)+' (>'+C.HITCH_MS+' ms): '+q.hitch+' · '+q.frames+L(' képkocka / ',' frames / ',lang)+q.durS+' s'
+   +(k==='depot'||k==='reopen'?' · '+L('Pixi-depó képkocka','Pixi depot frames',lang)+': '+q.pixiDep+'% · '+L('sütés','bakes',lang)+' +'+q.dBake+' · '+L('tartott kép','held frames',lang)+' +'+q.dHold+' · '+L('C2D-visszaesés','C2D fallback',lang)+' +'+q.dFb:'')
+   +(q.dLost>0?' · '+L('környezetvesztés','context losses',lang)+' +'+q.dLost:'')+' · '+(q.eng==='pixi'?'Pixi WebGL':'Canvas2D')+(q.calm?' · '+L('Nyugodt kép','Calm display',lang):'')},
+ text(r,lang){r=r||DIAG.last;if(!r)return'';const T=(hu,en)=>L(hu,en,lang),yn=v=>v?T('igen','yes'):T('nem','no'),out=[];
+  out.push('Drill Up v'+r.ver+' '+T('diagnosztika','diagnostics'));
+  if(r.fps!=null)out.push('FPS: '+r.fps+' ('+T('átlag','avg')+' '+r.avgMs+' ms, 95%: '+r.p95Ms+' ms, max '+r.maxMs+' ms, '+r.frames+' '+T('képkocka','frames')+')');
+  const d=r.dev,g=r.gpu;
+  out.push('— '+T('Eszköz','Device')+' —');
+  if(d)out.push(T('Eszköz','Device')+': '+d.os+' · '+d.br+(d.model?' · '+T('modell','model')+': '+d.model:'')+' · '+(d.mobile?T('mobil','mobile'):T('asztali','desktop'))+(d.wv?' · WebView':''));
+  if(g)out.push('GPU: '+(g.gpu||T('ismeretlen','unknown'))+(g.vendor?' ('+g.vendor+')':'')+' · '+T('forrás','source')+': '+(g.src==='unmasked'?'WEBGL_debug_renderer_info':g.src==='renderer'?T('gl.RENDERER (a böngésző elrejti a pontos nevet)','gl.RENDERER (the browser masks the exact name)'):T('nincs WebGL','no WebGL'))+(g.v2?' · WebGL2':''));
+  out.push(T('Minőség','Quality')+': '+(r.qStart!=null?r.qStart:r.q)+' ('+T('mód','mode')+': '+r.mode+') · DPR '+r.dpr+' · '+T('kijelző','screen')+' '+r.scr+' · '+r.cores+T(' mag, ',' cores, ')+r.mem+' GB');
+  out.push(T('Telepített app','Installed app')+': '+yn(r.standalone)+' · offline (SW): '+yn(r.sw)+' · '+T('rezgés','vibration')+': '+yn(r.vibrate)+' · '+T('képernyő-ébrentartás','wake lock')+': '+yn(r.wake)+' · '+T('hang','audio')+': '+yn(r.audio)+' · '+T('védett tároló','persistent storage')+': '+yn(r.persisted));
+  const e=r.eng;if(e){out.push('— '+T('Rajzolómotor','Renderer')+' —');
+   const act=e.active==='pixi'?'Pixi WebGL ('+e.present+')':e.state==='fail'?T('Canvas2D tartalék – visszaváltás oka: ','Canvas2D fallback – reason: ')+(e.reason||'?'):e.want==='pixi'?'Canvas2D ('+T('Pixi állapota','Pixi state')+': '+e.state+')':'Canvas2D ('+T('a Pixi nincs bekapcsolva','Pixi not enabled')+')';
+   out.push(T('Aktív','Active')+': '+act);
+   if(e.slow)out.push(T('Lassú-GPU hiszterézis','Slow-GPU hysteresis')+': '+T('átlag','avg')+' '+r1(e.slow.avg)+' ms / '+T('határ','limit')+' '+e.slow.lim+' ms · '+T('tartás','hold')+' '+e.slow.hold+'/'+e.slow.need+' · '+T('bemelegedés','warm-up')+' '+e.slow.warm+' · '+T('minták','samples')+' '+e.slow.n);
+   out.push(T('Nyugodt kép','Calm display')+': '+(e.calm?T('be','on'):T('ki','off')))}
+  const gl=r.gl;if(gl)out.push(T('WebGL környezetvesztés','WebGL context loss')+': '+gl.lost+' · '+T('helyreállítás','restored')+': '+gl.gen+' · '+T('utolsó','last')+': '+DIAG.ago(gl.ago,lang));
+  const x=r.tex;out.push('— '+T('Pixi textúramemória (BECSLÉS, nem mért érték)','Pixi texture memory (ESTIMATED, not measured)')+' —');
+  if(!x||!x.ok)out.push(T('nincs futó Pixi-renderer','no running Pixi renderer'));
+  else{out.push(T('Becsült összesen','Estimated total')+' ≈ '+r1(x.img+x.rt)+' MB · '+T('képek','images')+': '+r1(x.img)+' MB ('+x.nImg+T(' db',' pcs')+') · '+T('sütött RenderTexture','baked RenderTexture')+': '+r1(x.rt)+' MB ('+x.nRt+T(' db',' pcs')+') · mipmap: '+x.mip+' · '+T('forrás','source')+': '+(x.src==='gpu'?T('GPU-ra feltöltött textúrák','textures uploaded to the GPU'):T('textúra-gyorsítótár','texture cache')));
+   out.push(T('Képlet','Formula')+': realWidth × realHeight × 4 B'+T(', mipmappel × 1,333',', × 1.333 with mipmaps'));
+   if(x.named.length)out.push(T('Sütések','Bakes')+': '+x.named.map(q=>q.k+' '+q.w+'×'+q.h+' ≈ '+r1(q.mb)+' MB').join(' · '))}
+  const p=r.dep;if(p){out.push('— '+T('Depó (GDEP)','Depot (GDEP)')+' —');
+   out.push(T('Sütött RenderTexture','Baked RenderTexture')+': '+(p.rt==='active'?T('aktív','active')+' ('+p.w+'×'+p.h+')':p.rt==='released'?T('felszabadítva (60 mp-cel a bezárás után)','released (60 s after closing)'):T('még nem készült','not baked yet'))+' · '+T('képek','images')+': '+p.real+'/'+p.nk);
+   out.push(T('Utolsó sütés','Last bake')+': '+(p.ago>=0?r1(p.bms)+' ms, '+DIAG.ago(p.ago,lang):T('még nem volt','none yet'))+' · '+T('sütések','bakes')+': '+p.bake+' · '+T('újrasütések','re-bakes')+': '+Math.max(0,p.bake-1)+' · '+T('felszabadítások','releases')+': '+p.rel+' · '+T('tartott képkockák','held frames')+': '+p.hold+' · '+T('C2D-visszaesés','C2D fallback')+': '+p.fb+(p.bad?' · '+T('hiba','error')+': '+p.bad:''))}
+  out.push('— '+T('Képkockaidő-mérések','Frame-time measurements')+' —');
+  for(const k of['depot','reopen','play','quick'])out.push(DIAG.mline(k,r.res&&r.res[k],lang));
+  out.push(T('Mélység','Depth')+': '+r.depth+' m · '+T('mentés','save')+': '+r.save+' kB');
+  const f=r.res&&(r.res.play||r.res.quick);if(f)out.push(T('Értékelés','Verdict')+': '+DIAG.verdict(f.fps,lang));else if(r.verdict)out.push(T('Értékelés','Verdict')+': '+r.verdict);
+  return out.join('\n')},
+ // ---- felület ----
+ // mérés közbeni jelző (másodpercenként frissül, nem képkockánként; koppintásra megszakítja a mérést)
+ badge(){const d=W.document;if(!d||!d.getElementById||!d.body||!d.createElement)return;let b=d.getElementById('diagBadge');
+  if(!M.on||M.mode==='quick'){if(b)b.remove();if(DIAG._bi){clearInterval(DIAG._bi);DIAG._bi=0}return}
+  if(!b){b=d.createElement('div');b.id='diagBadge';b.setAttribute('role','status');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:190;max-width:70vw;padding:6px 10px;border-radius:10px;background:#000c;color:#f0e6d2;font:12px/1.3 system-ui,sans-serif;border:1px solid #6b5636';
+   b.onclick=()=>{DIAG.cancel()};d.body.appendChild(b)}
+  if(!DIAG._bi&&typeof setInterval==='function')DIAG._bi=setInterval(()=>DIAG.badge(),1000);
+  const t=pnow(),nm=DIAG.mname(M.mode);let s;
+  if(M.ph===1)s=L('mérés','measuring')+' '+Math.min(Math.round(M.dur/1e3),Math.round((t-M.t0)/1e3))+'/'+Math.round(M.dur/1e3)+' s';
+  else if(M.mode==='depot')s=M.vs>0?L('a depó nyitva – a mérés indul ','depot open – measurement starts in ')+Math.max(0,Math.ceil((C.DEP_SETTLE_MS-(t-M.vs))/1e3))+' s':L('nyisd meg a depót','open the depot');
+  else if(M.mode==='reopen')s=M.rel?L('most nyisd meg újra a depót','now reopen the depot'):M.cl>0?L('várj a felszabadításra: ','waiting for the release: ')+Math.max(0,Math.ceil((DIAG.relMs()+C.REL_SLACK_MS-(t-M.cl))/1e3))+' s':L('zárd be a depót, és várj 60+ mp-et','close the depot and wait 60+ s');
+  else s=L('indul…','starting…');
+  b.textContent='⏱ '+nm+' – '+s+' · '+L('koppints a megszakításhoz','tap to cancel')},
+ show(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;let m=d.getElementById('natDlg');if(m)m.remove();
+  DIAG.askHint();m=d.createElement('div');m.id='natDlg';
+  m.innerHTML='<div class="nd" style="width:min(100%,560px)"><div class="nm" id="dgT" style="white-space:pre-wrap;font-size:12px;max-height:55vh;overflow:auto"></div>'
+   +'<div class="nb" style="flex-wrap:wrap"><button class="b g" data-m="depot"></button><button class="b g" data-m="reopen"></button><button class="b g" data-m="play"></button></div>'
+   +'<div class="nb" style="margin-top:8px"><button class="b g" data-c></button><button class="b" data-o></button></div></div>';d.body.appendChild(m);
+  const T=m.querySelector('#dgT'),bo=m.querySelector('[data-o]'),bc=m.querySelector('[data-c]');bc.textContent=L('Bezár','Close');bo.textContent='📋 '+L('Másolás','Copy');
+  const lab={depot:'🏭 '+L('(a) Depó-mérés','(a) Depot test'),reopen:'🔁 '+L('(b) Újranyitás-mérés','(b) Reopen test'),play:'🎮 '+L('(c) Tartós játék (60 mp)','(c) Sustained play (60 s)')};
+  m.querySelectorAll('[data-m]').forEach(b=>{const k=b.getAttribute('data-m');b.textContent=lab[k];b.style.flex='1 1 30%';b.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();if(DIAG.arm(k,()=>DIAG.show()))m.remove()}});
+  const fill=()=>{if(!m.isConnected)return;const r=DIAG.report();DIAG.last=r;T.textContent=(M.on&&M.mode==='quick'?'⏱ '+L('Gyors mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.','Quick measurement running (6 s)… play or drill meanwhile to measure a real load.')+'\n\n':'')+DIAG.text(r)};
+  bc.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();m.remove()};
+  bo.onclick=async()=>{try{await navigator.clipboard.writeText(DIAG.text(DIAG.report()));bo.textContent='✓ '+L('Másolva','Copied')}catch(e){bo.textContent=L('Nem másolható','Cannot copy')}};
+  if(!M.on)DIAG.arm('quick',()=>fill());fill()}
 };
 W.DIAG=DIAG;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,6 +1,6 @@
 # Átadás – PixiJS v7 grafikai átállás (DrillUp Core Quest)
 
-> **Legutóbbi folytatási pont:** `docs/FOLYTATAS_7b4.md` (7b-4 zárókör, nyitott kérdés: a diagnosztika textúramemória-bővítése).
+> **Legutóbbi folytatási pont:** `docs/FOLYTATAS_7b5.md` (7b-5: a diagnosztika bővítése kész, a valós mobilos mérés a tulajdonosnál). Előző: `docs/FOLYTATAS_7b4.md`.
 
 Önálló műszaki összefoglaló a munka folytatásához. Először ezt olvasd el, utána a `CLAUDE.md`-t (projektszabályzat), a `docs/PixiJS_v7_grafikai_specifikacio.md`-t (a teljes terv) és a `docs/PixiJS_v7_MVP_grafikai_lista.md`-t (a 24 + 11 kép és állapotuk).
 
@@ -229,6 +229,35 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 - **HU/EN és CALM:** böngészőben, éjjel, mind a négy kombinációban ellenőrizve. Az ablakfény-összeg CALM-ban pontosan 0,55-szörös (2,94 → 1,617), a depó lámpafénye is gyengébb, a feliratok a nyelvvel váltanak.
 - **Valós mobil GPU-mérés: nyitott**, csak valós eszközön végezhető (lásd 4. rész, 9. pont).
 
+### 7b-5 – diagnosztika a valós mobilos GPU-méréshez (`Z76`, `tests/diag7b5.js`)
+- **Hol:** Beállítások → „📊 Diagnosztika futtatása”. A párbeszéd azonnal mutatja a jelentést, és indít egy 6 mp-es gyors mérést (a régi viselkedés). Három mérőgomb: (a) depó, (b) újranyitás, (c) tartós játék. A „📋 Másolás” a teljes szöveget a vágólapra teszi, az aktuális nyelven (HU/EN).
+- **Eszköz és GPU, személyes adat nélkül:**
+  - GPU: `WEBGL_debug_renderer_info` → `UNMASKED_RENDERER_WEBGL`. Ha a böngésző nem adja ki, tartalékként `gl.RENDERER`; a jelentés megmondja, melyikből jött.
+  - A futó Pixi `renderer.gl`-jét olvassa. Ha nincs futó Pixi, egy próbavásznat nyit, és azonnal elengedi. Futó Pixi mellett soha nem nyit új környezetet, mert mobilon az elvehetné a Pixi környezetét.
+  - Eszköz: OS + főverzió, böngésző + főverzió, és a modell (`navigator.userAgentData` magas entrópiájú `model`, vagy az Android-UA modellneve). A csökkentett UA „K”-ja nem számít modellnek. A nyers userAgent, a build- és alverziószám nem kerül a jelentésbe (teszt őrzi).
+- **Becsült Pixi textúramemória (MB), „BECSLÉS / ESTIMATED” jelöléssel:**
+  - Forrás: a GPU-ra feltöltött textúrák (`renderer.texture.managedTextures`). Ha ez nem érhető el, a `PIXI.utils.BaseTextureCache` plusz az ismert sütések.
+  - Képlet: `realWidth × realHeight × 4 B`. Aktív mipmap esetén `× 4/3`; az aktív mipmapet a GL-textúra `mipmap` jelzője adja meg.
+  - A sütött `RenderTexture`-ök (amelyeknek `framebuffer`-e van) külön összeget kapnak. Név szerint is szerepelnek: a depó és a `GBASE.B` (csarnok, trafó, műhely, tartály, labor, …).
+- **WebGL-környezet:** `GFX.nl` (új, az összes vesztés száma), `GFX.gen` (helyreállítások), és az utolsó vesztés óta eltelt idő. Ha még nem volt vesztés, a jelentés ezt írja ki („még nem volt” / „none yet”).
+- **Depó (`GDEP`):**
+  - a sütött RenderTexture állapota: aktív (mérettel), felszabadítva 60 mp után, vagy még nem készült;
+  - az utolsó sütés ideje ms-ban (új: `GDEP.bms`, `GDEP.bat` a `bake`-ben) és mennyi ideje volt;
+  - számlálók: sütések, újrasütések, felszabadítások, tartott képkockák, C2D-visszaesés, és a betöltött képek száma (x/12).
+- **Motor:** az aktív mód (`Pixi WebGL` vagy `Canvas2D tartalék` + a visszaváltás oka); a lassú-GPU hiszterézis (`GW.bl` átlag / `slowMs` határ, a tartás `bh/SLOW_HOLD`, a bemelegedés, a minták); a minőség (`Gov.q`, mód); a Nyugodt kép állapota.
+- **Képkockaidő-mérés (átlag, p95, max, akadás > 50 ms):**
+  - Mit rögzít: a képkockák számát és a mérés idejét. A depó-módokban ezen felül a Pixi-depó képkockák arányát és a sütés-, tartás- és C2D-számlálók változását a mérés alatt. Ha közben környezetvesztés történt, azt is.
+  - (a) **Depó:** gombnyomás után a jelző azt kéri, „nyisd meg a depót”. A depó 30 mp-es folyamatos nyitva tartása után 20 mp-ig mér.
+  - (b) **Újranyitás:** a depó zárva legyen, amíg a 60 mp-es felszabadítás (`GDEP.st.rel`) megtörténik. Canvas2D-ben, ahol nincs felszabadítás-jel, 70 mp zárva tartás számít annak. Utána a jelző azt kéri, „nyisd meg újra a depót”. A mérés az újranyitás képkockájától indul, így a tartás és az újrasütés akadása is benne van.
+  - (c) **Tartós játék:** a párbeszéd bezárása után 3 mp-cel indul, és 60 mp-ig mér.
+  - A bal alsó jelző másodpercenként frissül, nem képkockánként; koppintásra megszakítja a mérést. A mérés végén a jelentés magától megnyílik.
+- **Zero-GC:** a mérés csak kérésre fut, saját rAF-fel, és a fő ciklusba nem kapcsolódik be.
+  - A képkockánkénti `DIAG.tick` és a `DIAG.begin` csak számokat ír az előre lefoglalt `Float32Array(8192)` gyűrűpufferbe, és a rAF-nek önmagát adja vissza.
+  - A rendezés (külön előre lefoglalt `Float32Array`) és a szöveg csak a mérés végén készül.
+  - A `Z76` forrásszintű noGC-teszttel őrzi.
+- **Offline, HU/EN, CALM:** nincs külső szolgáltatás. Minden felirat és jelentéssor kétnyelvű; a teszt soronként párban ellenőrzi, és hogy az angol jelentésben nincs magyar szó. Nyugodt képben a mérés ugyanúgy fut, az eredmény jelzi a módot.
+- **Böngészőben ellenőrizve (headless SwiftShader, a számok NEM eszközmérések):** a valódi Pixi 7.4.3-mal a becslés a világban és a depóban is ad értéket, a depó-sütést név szerint is; az (a) mérés a 30 mp után indul, a jelző és a párbeszéd HU/EN-ben jó, oldalhiba nincs. A (b) mód teljes 70 mp-es ciklusát a Node-teszt fedi le.
+
 ### Képanyag (`assets/gfx/`, mind a 24 + 11 MVP-kép kész)
 - **Kőzetrétegek:** `layer_00…10_*.png` 512², körbeforduló kicsinyítéssel.
 - **Járatfal:** `wall_cut.png` 256×512 RGBA.
@@ -258,7 +287,14 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
      3. 10 perc tartós játék (felszín, fúrás, depó váltogatva): FPS, és hogy a minőség-szint (`Gov.q`) visszaesik-e;
      4. a textúramemória a három helyzetben;
      5. kényszerített környezetvesztés (`WEBGL_lose_context`): helyreállás teljes képpel, ismételt vesztésnél Canvas2D.
-   - Eszköz: a beépített diagnosztika (Beállítások → „Diagnosztika futtatása”, 6 mp-es FPS-mérés, másolható jelentés) és az FPS-kijelző. A textúramemória-becslés még nincs benne; ez külön, jóváhagyandó bővítés.
+   - Eszköz: a beépített diagnosztika (7b-5, fent) és az FPS-kijelző.
+   - **Mérési protokoll a tulajdonosnak (7b-5)** – eszközönként, a `claude/pixi-v7-1797399306` ág buildjével, Pixi motorral, Dioráma témában:
+     1. Indítsd a játékot. Beállítások → „📊 Diagnosztika futtatása”. Várd meg a 6 mp-es gyors mérést, majd másold ki a jelentést (alapértékek: eszköz, GPU, motor, becsült textúramemória, környezetvesztés).
+     2. Nyomd meg a „🏭 (a) Depó-mérés” gombot, majd nyisd meg a depót. A jelző 30 mp-et számol vissza, utána 20 mp-ig mér. Közben ne lépj ki. A végén a jelentés megnyílik.
+     3. Nyomd meg a „🔁 (b) Újranyitás-mérés” gombot. Zárva maradjon a depó, amíg a jelző azt nem írja: „most nyisd meg újra a depót” (60+ mp; a RenderTexture ekkor felszabadul). Ekkor nyisd meg; 20 mp-ig mér. Figyeld és jegyezd fel, volt-e villanás (C2D-kép átvillanása) vagy akadás. A jelentésben: `C2D-visszaesés +0` és az akadások száma.
+     4. Játssz 5 percet fúrással. Ezután nyomd meg a „🎮 (c) Tartós játék” gombot, és játssz tovább még 60 mp-ig.
+     5. A végén másold ki a teljes jelentést (a három mérés egyben benne van), és küldd el az eszköz nevével.
+     6. Ha megoldható: ugyanez a `v6.15` éles verzión, ugyanazon az eszközön, összevetésként. A v6.15 diagnosztikája csak a 6 mp-es FPS-mérést tudja: a 2–4. lépésnél nyisd meg a régi „Diagnosztika futtatása” gombot ugyanabban a helyzetben (depó, újranyitás, játék).
 10. **Alapértelmezett motorváltás és v7.0 élesítés** – csak külön jóváhagyással.
     - A `du_gfx` alapértéke `pixi` legyen; a Canvas2D WebGL nélküli eszközökön megmarad.
     - Verzióemelés: `index.html` `VER='7.0'` és `sw.js` `V`.
