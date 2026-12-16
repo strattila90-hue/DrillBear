@@ -10,7 +10,7 @@
 |---|---|
 | Aktív fejlesztői ág | `claude/pixi-v7-1797399306` |
 | Alapverzió a `main` ágon | **v6.15** (`index.html` `VER='6.15'`, `sw.js` `V='drillup-v213'`) |
-| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum |
+| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista |
 
 **Szabályok:**
 - Minden munka ezen az ágon folyik; pusholni csak ide szabad (`git push -u origin claude/pixi-v7-1797399306`).
@@ -90,7 +90,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 - **Canvas2D rátét-mód** (`GMACH.on`): az `OUTL` → `mach()` kihagyja a testet, a pajzsot, a lánctalpat, a fejet, a harmonika-szakaszt, a `TBM.screw`/`shield` elemeket, a `BG.hullFx`-et, az `IND.finish`-t és a `MATFX.hull`-t. Marad: kazán + ollós emelő, lábak, árboc, legénység, lámpák, jelvények, sérülés, festés, érzékelő.
 - A gyökér transzformációja az `OUTL` mátrixa (`m`). A test a TBM-emelés (`TBM.L`) szerint mozog; a lánctalp nem bólint.
 
-> **`BODY_TINT`-tanulság („sötét fátyol”):** a Pixi `tint`-je **szorzó**, nem célszín. A végleges testkép már maga a sötét acél (átlag 65/255). Ha a tint is sötét (pl. `0x625d61` ≈ ×0,38), a gép szinte fekete lesz. Ezért: fehér + 12% szintszín, csatornánként ≥ `0xd0`. Ezt Z73 teszt védi. Ugyanez érvényes minden jövőbeli tintre.
+> **`BODY_TINT`-tanulság („sötét fátyol”):** a Pixi `tint`-je **szorzó**, nem célszín. A végleges testkép már maga a sötét acél (átlag 65/255). Ha a tint is sötét (pl. `0x625d61` ≈ ×0,38), a gép szinte fekete lesz. Ezért: fehér + 12% szintszín, csatornánként ≥ `0xd0`. Ezt Z73 teszt védi. Ugyanez érvényes minden jövőbeli tintre. A lánctagok (`LINK_TINT` `0xd9b48c`) és a kerekek (`WHEEL_TINT` `0xeee0cf`) enyhe bronz-réz szorzót kapnak; Z73 ellenőrzi, hogy meleg árnyalatúak, világosak (B ≥ 0x80), és a felépített meshekre/spritekra rákerülnek.
 
 ### 6. lépés – részecskék és közös rajzmenet (`Z73`)
 - `data/gfxfx.js` (`FXDATA`: atlasz-cellák, pool-méretek), `js/gfxfx.js` (`GFXP`), atlasz: `assets/gfx/fx_atlas.png` (256²).
@@ -139,7 +139,8 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
    - Talajsáv, fűszél, hegyek, fenyők, felhők, hold.
    - Műhely, trafó, iroda, silók, szalag, daru, fúrótorony, mozdony, munkások.
    - Lásd `docs/PixiJS_v7_grafikai_specifikacio.md` 3–4. pont.
-   - Új képek kellenek: előbb MVP-lista és kép-promptok, a felhasználó generálja őket.
+   - **Az MVP-lista kész:** 11 PNG (25–35.), `docs/PixiJS_v7_MVP_grafikai_lista.md` „7. lépés” szakasz. A felhasználó generálja a képeket; kódot csak azok és a jóváhagyás után írunk.
+   - Az izometrikus depó-dioráma (`hd2ddepot` és társai) ebben a körben Canvas2D marad (7b).
 8. **Utófeldolgozás Pixi-szűrőkkel** (HD-2D ragyogás, dőlés-élesség) – csak ha mobilon mérve tartja a 60 FPS-t.
 9. **Valós mobilos GPU-mérés.**
    - Android WebView (APK) és mobil Chrome; 360×640, 412×915 és asztali nézet.

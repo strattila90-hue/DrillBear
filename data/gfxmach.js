@@ -26,6 +26,8 @@ W.GMDATA=F({
  // lánctalp (js/vart.js track: r, cyT, láncszem-osztás; data/theme.js SUSPV)
  TRK_R:.45,TRK_CY:1.55,
  LINK_M:.868,                // egy csempe (2 láncszem) hossza a lánc mentén, m (2 × 0,434)
+ LINK_TINT:0xd9b48c,          // lánctagok: enyhe bronz-réz szorzó (a Canvas2D réz-lánc árnyalata; szorzó, ezért világos)
+ WHEEL_TINT:0xeee0cf,         // futó-, hajtó- és feszítőkerék: halványabb meleg réz, hogy a lánccal egy anyagnak hasson
  LINK_H_M:.868,              // a csempe magassága, m (a lánc sávja a csempe közepén)
  TRK_SEG:72,                 // a lánc hurokjának pontjai forgóvázanként
  TRK_SAG:.04,                // a felső szakasz belógása, m

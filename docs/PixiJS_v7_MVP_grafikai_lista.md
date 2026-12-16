@@ -115,3 +115,108 @@ A szemcséket és szikrákat a meglévő `DFX` pool vezérli, előre lefoglalt s
   - sérülésréteg (eddig a Canvas2D rajzolja ráhelyezve);
   - lámpatest (a fénycsóva amúgy is shader).
 - **Leletikonok és a vezérlőhíd díszítőelemei.**
+
+---
+
+# 7. lépés – felszín, égbolt és bázis: MVP-lista (11 PNG, 25–35.)
+
+A specifikáció 3–4. pontja kb. 60 képet ír le. Ez a lista **11 képre** szűkíti. Ehhez négy dolgot a GPU, illetve a kód vállal át:
+- **`tint`**: napszak, szint, generáció és anyag színezése;
+- **ismétlés**: `TilingSprite`, illetve a domborzatot követő `SimpleRope`;
+- **egyszerű téglalapok**: oszlop, sín, beton, kerítés, kötél, tábla. Ezek a `Texture.WHITE` tintázva, nem kép;
+- **feliratok**: Pixi `Text`, mert magyar és angol is kell.
+
+A közös előírások ugyanazok, mint fent: csak @2x, 1 m = 64 px, PNG-32, előre szorzott alfa, 2 px kifutó perem.
+
+## Méretalap (a mostani Canvas2D rajzból mérve, K = 10 px/m)
+
+| Elem | Forrás | Valós méret | @2x |
+|---|---|---|---|
+| Műhely | `index.html` (felszín) | 22 × 9 m fal + fűrészfogas tető 11 m-ig; kémény 1,4 × 6 m; 4 ablak 2,4 × 1,8 m; kapu 5,2 × 4,5 m | csempékből és alkatrészekből |
+| Üzemanyag-tartály | `index.html` | 5,6 m + 2 × 0,5 m véglap, Ø 2,6 m | 424×176 |
+| Lámpaoszlop | `surface.js`, `index.html` | 7,5–7,8 m, kar 1,6–1,8 m | oszlop: WHITE; lámpafej: 128×32 |
+| Trafóállomás | `surface.js` | kerítés 9,2 × 2,6 m; transzformátor 3 × 2,4 m, szigetelőkkel 4,8 m magas; rácsos oszlop 9,4 m, kereszttartó 2,8 m | lásd 34–35. |
+| Vizsgálati központ | `surface.js` | utánfutó 13 × 4,4 m; 2. szint modul 8 × 3 m; parabolaantenna kb. 2,6 m | csempékből és alkatrészekből |
+| Indítóállás (portáldaru) | `pad.js` | 32 × 19 m; lábak ±11,5 m, 16,6 m magasak | csempékből és alkatrészekből (egy kép 2048×1216 lenne) |
+| SG-3 fúróállomás | `rig.js` | csarnok 6 × 2,6 m; szivattyúház 3 × 1,5 m; torony 7,4–12+ m | csempékből |
+| Depó (oldalnézet) | `depot.js` | csarnok 11 × 5,4 m, tető 7,4 m-ig; vagon 3,4 × 1,8 m; mozdony 4,4 m | lásd 33. és 35. |
+| Fenyők | `index.html` | 6–12 m | 256×512 (8 m), ×0,75…1,5 |
+| Ember | `index.html` | 1,8 m | 96×128 cella |
+| Hegyek és erdősáv | `THEMEDATA.HSKY` | **képernyő-képpont** (parallaxis, nem méter): far 150, mt 190, wood 104, pine 78 px; csempe 1200 px; DP 2 | 512, illetve 256 magas |
+
+## A képek
+
+| # | Fájl | Méret (px) | Típus | Mit vált ki | Mi vezérli / mi legyen rajta |
+|---|---|---|---|---|---|
+| 25 | `sky_ridge.png` | 1024×512 | T, Cs ↔ | Mindkét hegyréteg (**far** és **mt**): egy kép, két léptékkel (0,59 és 0,74), két `tint`-tel és eltolással. | Hegygerinc-sziluett középszürkében, a hósapka és a sziklapárkány csak világosságban tér el. Alul a köd a kódból jön (függőleges színátmenet, nem kép). |
+| 26 | `sky_treeline.png` | 1024×256 | T, Cs ↔ | Mindkét erdősáv (**wood** és **pine**), két léptékkel és `tint`-tel. A `PINES` / `WOODS` fákat egyenként ma rajzoló ciklus elmarad. | Sűrű fenyves sziluettje, fogazott felső éllel, alul tömör. |
+| 27 | `sky_clouds.png` | 1024×512 | T, atlasz 2×2 | 4 felhő, egyenként 512×256. Vihar, alkony és éjszaka csak `tint` és alfa. | Lágy szélű, fehér, gomolyos felhők; háttér átlátszó. |
+| 28 | `sky_moon.png` | 256×256 | ✱ saját szín | A hold. A **nap** nem kép: az `fx_atlas` ragyogás-cellája sárgára tintázva, additív keveréssel. | Kráteres telihold, átlátszó háttérrel. A fázist a kód maszkolja, ahogy most a C2D. |
+| 29 | `ground_turf.png` | 512×256 | ✱, Cs ↔ | A felszíni talajsáv **és** a fűszél egy képben (8 × 4 m). `SimpleRope` mentén követi a dombokat (`HILL.E`). Az alja a `layer_00_talaj` (9.) csempéjébe fut. | Felső 64 px fűszél, átlátszó tetővel; alatta humusz és kavics. A sár és a nyár közti váltás `tint`. A **hóréteg** nem új kép: fehér `Rope` az `fx_noise` (23.) maszkjával. |
+| 30 | `rail_track.png` | 128×64 | ✱, Cs ↔ | A depóvágány: egy talpfa két sínnel és ágyazattal. `SimpleRope` a terepen; a csempe 1,6 m-re nyúlik, mint most. | Oldalnézet: barna talpfa, acélsín, kavicságy. |
+| 31 | `tree_pine.png` | 256×512 | T | Minden fenyő (6–12 m): léptékkel (×0,75…1,5), tükrözéssel és a 3 fenyőpaletta `tint`-jével. Forgáspont: (128, 504). | Egy fenyő középszürkében, ágszél-fogakkal, törzzsel. |
+| 32 | `bld_brick.png` | 256×256 | ✱, Cs ✣ | A műhely téglafala (22 × 9 m, `TilingSprite`). Az éjszakai sötétítés a konténer `tint`-je, nem külön fátyol. | Vörösbarna tégla, sötét fuga. Egy tégla kb. 72×32 px, 8 sor. |
+| 33 | `bld_panel.png` | 256×256 | T, Cs ✣ | **Minden fém burkolat**, mindig `tint`-tel: <br>– műhelytető (Graphics `beginTextureFill`); <br>– depócsarnok; <br>– trafóház; <br>– fúrócsarnok (piros) és szivattyúház (kék); <br>– labor-utánfutó és 2. szintű modul (fehér); <br>– vagonok és mozdony (generációnként). | Függőleges bordás trapézlemez középszürkében, finom kopással és szegecssorral. |
+| 34 | `bld_lattice.png` | 64×128 | T, Cs ↕ (↔ elforgatva) | **Minden rácsos acélszerkezet**, 1 × 2 m-es szakaszokból: <br>– trafóoszlop (9,4 m); <br>– fúrótorony (7–12+ m), a piros-fehér sávok szakaszonként váltott `tint`-tel; <br>– a portáldaru két lába (16,6 m) és 30 m-es gerendája (90°-kal elforgatva). <br>A torony elkeskenyedését a `SimplePlane` csúcsainak összehúzása adja. | Két függőleges öv, X-merevítés, átlátszó hézagok. |
+| 35 | `base_parts.png` | 1024×1024 | atlasz + adatmodul | Minden egyedi alkatrész egy lapon. Tartalmát lásd lent. | A cellák helye befagyasztott adatmodulban lesz, mint az `FXDATA.FR`. |
+
+A `base_parts.png` atlasz cellái (@2x px, a valós méretből számolva):
+
+| Cella | Méret | Felhasználás |
+|---|---|---|
+| ablak (keret + üveg) | 160×128 | műhely, labor, iroda, fúrócsarnok |
+| gördülőkapu | 336×288 | műhely, depó |
+| ajtó | 112×208 | labor, szivattyúház |
+| kémény sapkával | 96×384 | műhely |
+| üzemanyag-tartály | 432×176 | bázis (T, a „ÜZEMANYAG” felirat Pixi `Text`) |
+| transzformátor szigetelőkkel | 304×312 | trafó (L ≥ 2: második példány ×0,85) |
+| szigetelő | 24×40 | trafóoszlop kereszttartója (3×) |
+| lámpafej | 128×32 | utcai lámpák, trafó fényszóró |
+| klímaegység | 168×64 | labor teteje |
+| parabolaantenna | 168×104 | labor 3. szint (forgatva) |
+| napelem | 128×52 | labor 2. szint |
+| figyelmeztető tábla ⚡ | 104×96 | trafó |
+| mintatároló állvány | 224×168 | labor |
+| kerék Ø 1,6 m | 104×104 | utánfutó, vagon, mozdony (forgatva, T) |
+| vagon-alváz | 224×128 | depó vonat (T); a felépítmény a 33. kép |
+| mozdony | 288×176 | depó vonat (T, generációnként tint) |
+| rakomány-kupac | 208×40 | vagonok, depó készlet (ásványszínre T; töltöttség = `scale.y`) |
+| darufülke | 240×192 | portáldaru |
+| futómacska | 192×96 | portáldaru |
+| horogblokk | 64×104 | portáldaru (kötél: WHITE) |
+| ember + sisak külön | 2 × 48×128 | a felszíni munkás (1,8 m); a sisak cella T |
+| 2 kő, 2 fűcsomó | 4 × 64×64 | talaj-dekor (T) |
+
+A cellák összterülete kb. 0,5 Mpx, így bőven elfér 2 px térközzel. **Az alkatrészeket külön PNG-ként is elküldheted** a fenti méretekben: az atlaszba csomagolást és a cellatáblát én elkészítem.
+
+## Ami nem lesz kép (0 PNG)
+
+| Elem | Megoldás |
+|---|---|
+| Égbolt, napszak, köd | Színátmenet-shader (a mostani `hd2dsky` logikája); a köd 1×256-os, kódból generált textúra. |
+| Nap, eső, hó, villám | `fx_atlas` (24.): ragyogás-, szikra- és porcella tintázva, ParticleContainerben. |
+| Hóréteg a talajon | Fehér `Rope` az `fx_noise` (23.) maszkjával. |
+| Sárga-fekete veszélycsík, beton, kerítés, oszlopok, sín a felszíni gödörben, kötél, légvezeték | `Texture.WHITE` + `tint`, illetve kódból rajzolt 64×16-os csíkcsempe (indulásnál egyszer). |
+| Feliratok (DRILL UP MŰHELY, INDÍTÓÁLLÁS, VIZSGÁLATI KÖZPONT, ÜZEMANYAG) | Pixi `Text`, egyszer rajzolva, nyelvváltáskor újra (HU/EN). |
+| Ablakfény éjjel, lámpák fénye | Az `fx_atlas` ragyogása additív keveréssel és meleg `tint`-tel; az ablak üvege tintázva. |
+
+## Teljesítmény és memória
+
+| Szempont | Érték |
+|---|---|
+| Textúramemória (nyers) | kb. **10,6 MB**: 25. és 27. 2–2 MB; 26. 1 MB; 35. 4 MB; a többi együtt kb. 1,6 MB |
+| Textúramemória mipmappel | kb. 14 MB |
+| A gép- és kőzetképekkel együtt | jóval a 64 MB-os mobilkeret alatt |
+
+**Rajzolási hívások.** A statikus épületek egy-egy `RenderTexture`-be sülnek, és csak szint-, téma- vagy nyelvváltáskor sülnek újra. Képkockánként így:
+- épületenként 1 sprite;
+- egy additív fényréteg;
+- a mozgó elemek: vonat, daru, csapadék, lámpák villogása.
+
+A hegyek és az erdősáv 4 `TilingSprite`, a talaj 1–2 `Rope`.
+
+## Ebben a lépésben nem mozdul (marad Canvas2D)
+
+- **Az izometrikus depó-dioráma** (`hd2ddepot` / `hd2dloco` / `hd2dplant` / `hd2dbulk`, külön vászon, `DG.paint`): más vetítésű képek kellenének hozzá, és a mozdulatlan része már most gyorsítótárazott kép. Ez külön, későbbi kör (7b).
+- **A munkás-animációk** (áll / sétál / dolgozik) ugyanezért: azok a depóban vannak. A felszínen egyetlen álló alak van.
+- **A gép rátétjei** a mostani megosztás szerint, a vezérlőhíd és a HUD.

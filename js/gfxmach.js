@@ -62,11 +62,11 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const M=D.TRK_SEG,NV=(M+1)*2;GMACH.U=[];
   for(let u=0;u<UN;u++){const v=new Float32Array(NV*2),uv=new Float32Array(NV*2),ix=new Uint16Array(M*6);
    for(let i=0;i<M;i++){const a=i*2,o=i*6;ix[o]=a;ix[o+1]=a+1;ix[o+2]=a+2;ix[o+3]=a+1;ix[o+4]=a+3;ix[o+5]=a+2}
-   const me=new P.SimpleMesh(GMACH.T.link.tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;me.gk='link';reg(me);
+   const me=new P.SimpleMesh(GMACH.T.link.tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;me.gk='link';me.tint=D.LINK_TINT;reg(me);
    const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C()};
-   U.c.addChild(me);for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);U.c.addChild(s);U.w.push(s)}
-   U.sk=reg(GMACH.spr('sprk',D.SPRK_PIV[0]/D.PH.sprk[0],D.SPRK_PIV[1]/D.PH.sprk[1]));U.sk.scale.set(D.SPRK_R_M/D.SPRK_R_PX);U.c.addChild(U.sk);
-   U.id=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));U.id.scale.set(D.IDLER_R_M/D.ROAD_R_PX);U.c.addChild(U.id);
+   U.c.addChild(me);for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);s.tint=D.WHEEL_TINT;U.c.addChild(s);U.w.push(s)}
+   U.sk=reg(GMACH.spr('sprk',D.SPRK_PIV[0]/D.PH.sprk[0],D.SPRK_PIV[1]/D.PH.sprk[1]));U.sk.scale.set(D.SPRK_R_M/D.SPRK_R_PX);U.sk.tint=D.WHEEL_TINT;U.c.addChild(U.sk);
+   U.id=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));U.id.scale.set(D.IDLER_R_M/D.ROAD_R_PX);U.id.tint=D.WHEEL_TINT;U.c.addChild(U.id);
    ti.addChild(U.c);GMACH.U.push(U)}
   tr.addChild(ti);const mg=new P.Graphics();mg.beginFill(0xffffff);mg.drawRect(0,0,1,1);mg.endFill();GMACH.mg=mg;
   root.addChild(bd);root.addChild(tr);root.addChild(mg);

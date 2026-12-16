@@ -37,10 +37,12 @@ t('adatok: fagyasztott GMDATA/FXDATA; a 8 géprész és az fx-atlasz PNG-je a li
  const cells=[F.FR.spark,F.FR.glow,F.FR.smoke].concat(F.FR.grain,F.FR.dust);for(const c of cells)ok(c[0]>=0&&c[1]>=0&&c[0]+c[2]<=F.SIZE[0]&&c[1]+c[3]<=F.SIZE[1],'cella: '+c.join());
  eq(F.FR.grain.length,4);eq(F.FR.dust.length,4);ok(F.GR_MAX>=128&&F.SP_MAX>=55&&F.PF_MAX>=6,'a pool a DFX/GRD csúcsát fedi')});
 
-t('nincs „sötét fátyol”: a test tint-je szorzó → minden szinten csatornánként ≥ 0xd0 (a kép maga a sötét acél); az izzás-paraméterek érvényesek',()=>{
+t('nincs „sötét fátyol”: a test tint-je szorzó; a lánc és a kerekek enyhe bronz-réz tintet kapnak → minden szinten csatornánként ≥ 0xd0 (a kép maga a sötét acél); az izzás-paraméterek érvényesek',()=>{
  const D=boot().sb.GMDATA;eq(D.BODY_TINT.length,10);eq(D.HEAD_TINT.length,10);
  for(const c of D.BODY_TINT)for(const s of [16,8,0])ok(((c>>s)&255)>=0xd0,'test tint: '+c.toString(16));
- ok(D.GLOW_IR0>=0&&D.GLOW_IR0<1&&D.GLOW_E0<D.GLOW_E1&&D.GLOW_BASE>=0&&D.GLOW_BASE<=1,'izzás');ok(D.GLOW_LO_C<D.GLOW_HI_C);});
+ ok(D.GLOW_IR0>=0&&D.GLOW_IR0<1&&D.GLOW_E0<D.GLOW_E1&&D.GLOW_BASE>=0&&D.GLOW_BASE<=1,'izzás');ok(D.GLOW_LO_C<D.GLOW_HI_C);
+ const ch=c=>[(c>>16)&255,(c>>8)&255,c&255];for(const c of [D.LINK_TINT,D.WHEEL_TINT]){const [R,G,B]=ch(c);ok(R>G&&G>B,'meleg bronz-réz: '+c.toString(16));ok(B>=0x80&&R<=0xff,'enyhe szorzó')}
+ const r=rig(),GM=r.GM;r.g.frames(1);ok(GM.U&&GM.U.length,'lánc felépült');for(const U of GM.U){eq(U.me.tint,D.LINK_TINT,'lánctag');eq(U.sk.tint,D.WHEEL_TINT);eq(U.id.tint,D.WHEEL_TINT);for(const w of U.w)eq(w.tint,D.WHEEL_TINT)}});
 
 t('bekötés: szkriptsorrend (az adat a kód előtt; a gfxfx a grind/drillfx után → a világ-front végén ürít), sw.js lista, az assetek nincsenek előtöltve; OUTL / mach() / DFX / GRD ágak',()=>{
  const h=rd('index.html'),s=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"></script>');
