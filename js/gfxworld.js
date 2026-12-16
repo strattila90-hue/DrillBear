@@ -19,10 +19,10 @@ const GW={
  s:1,az:1,tx:0,ty:0,ox:0,oy:0,ppm:1,top:0,Wd:0,Hd:0,
  band:[],base:[],bs:[],bc:new Int32Array(16),coreF:null,vC:[],vM:[],vP:[],wP:[],cave:null,ce:[],cvT:0,
  CN:0,CI:new Array(64).fill(null),CX:new Float64Array(64),CD:new Float64Array(64),CRX:new Float32Array(64),CRY:new Float32Array(64),CK:new Uint8Array(64),
- bl:0,bn:0,slowMs:D.SLOW_MS,
+ bl:0,bn:0,bh:0,sa:0,sw:0,sv:-1,slowMs:D.SLOW_MS,
  LYC:new Int32Array(16),VT:new Int32Array(4),n:{band:0,vein:0,wall:0,cave:0},
  // a jelenet felépítése (egyszer egy Pixi-példányhoz; környezetváltás vagy újraindítás után újra)
- build(P){const G=W.GFX,L=G.lay;GW.P=P;GW.app=G.app;W.GTX.init(P);GW.tv=-1;GW.hd=null;GW.bn=0;GW.bl=0;
+ build(P){const G=W.GFX,L=G.lay;GW.P=P;GW.app=G.app;W.GTX.init(P);GW.tv=-1;GW.hd=null;GW.bn=0;GW.bl=0;GW.bh=0;GW.sa=0;GW.sw=D.SLOW_WARM;
   GW.band.length=GW.base.length=GW.bs.length=0;for(let i=0;i<D.LAYER_FILES.length;i++){const q=new P.Sprite(P.Texture.WHITE);q.visible=false;L.rock.addChild(q);GW.base.push(q);GW.bs.push(null);
    const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.rock.addChild(t);GW.band.push(t)}
   GW.coreF=W.GFL.make(P,'core',W.GTX.get('noise').tex);
@@ -56,10 +56,10 @@ const GW={
  // a barlangfal textúrája az alakzatba sül: textúracserénél (végleges kép betöltve) újraépül
  clearCaves(){while(GW.ce.length)GW.drop(GW.ce[GW.ce.length-1]);GW.cvT=-1e9},
  // a képkocka: true = a Pixi rajzolta a kőzetet és beillesztette a világpufferbe
- draw(x,LY,texP,St,w,h,cx,cy,rx,ry,K,s,ts,dt,hd){const G=W.GFX;GW.on=false;GW.cav=false;
+ draw(x,LY,texP,St,w,h,cx,cy,rx,ry,K,s,ts,dt,hd){const G=W.GFX;GW.on=false;GW.cav=false;GW.slowTick();
   if(!G||G.state!=='run'||G.present!=='composite'||!G.app||!W.GTX||!W.GFL||!x||!x.canvas)return false;
   const P=W.PIXI;if(GW.app!==G.app)GW.build(P);
-  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);GW.Wd=Wd;GW.Hd=Hd;
+  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;if(Wd!==GW.Wd||Hd!==GW.Hd)GW.sw=D.SLOW_WARM;G.size(Wd,Hd);GW.Wd=Wd;GW.Hd=Hd;
   const Z=W.ZM,az=Z&&Z.az>0?Z.az:1,tx=Z?Z.atx||0:0,ty=Z?Z.aty||0:0,ppm=s*az*K,ox=s*(az*(cx-rx*K)+tx),oy=s*(az*(cy-ry*K)+ty);
   if(!(ppm>0)||!Number.isFinite(ox)||!Number.isFinite(oy))return false;
   GW.s=s;GW.az=az;GW.tx=tx;GW.ty=ty;GW.ppm=ppm;GW.ox=ox;GW.oy=oy;
@@ -89,11 +89,18 @@ const GW={
   // 5) render és beillesztés a világpufferbe 1:1 (a barlangok külön menetben, a Canvas2D barlangháttér helyén: cavePass)
   G.lay.fx.visible=false;G.app.renderer.render(G.root);G.frames++;
   const t0=GW.now();x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();
-  GW.on=true;GW.cav=true;GW.slow(GW.now()-t0);return true},
+  GW.on=true;GW.cav=true;GW.slowAdd(GW.now()-t0);return true},
  now(){return W.performance&&performance.now?performance.now():Date.now()},
  // a beillesztés idejének mozgóátlaga; tartósan lassú eszközön (CPU-s visszaolvasás) a Canvas2D veszi át, az ok a beállításokban látszik
- slow(ms){if(!(ms>=0))return;GW.bn++;GW.bl=GW.bn===1?ms:GW.bl+(ms-GW.bl)*D.SLOW_K;
-  if(GW.bn>=D.SLOW_N&&GW.bl>GW.slowMs&&W.GFX&&GFX.state==='run'){const r='slow: '+GW.bl.toFixed(1)+' ms';GW.bn=0;GW.bl=0;GFX.fail(r)}},
+ // lassú eszköz: a képkocka összes beillesztési ideje (világ + gép, slowAdd) a következő képkocka elején számít (slowTick)
+ slowAdd(ms){if(ms>=0&&ms<1e6)GW.sa+=ms},
+ slowTick(){const ms=GW.sa;GW.sa=0;if(ms>0)GW.slow(ms)},
+ // egy képkocka mintája: bemelegedés (textúra-változás után) → levágott minta → mozgóátlag → tartós túllépés → Canvas2D
+ slow(ms){if(!(ms>=0))return;const v=(W.GTX?GTX.ver:0)+(W.GMACH?GMACH.ver:0);if(v!==GW.sv){GW.sv=v;GW.sw=D.SLOW_WARM}
+  if(GW.sw>0){GW.sw--;return}const d=W.document;if(d&&d.hidden)return;
+  const q=ms<D.SLOW_CLAMP_MS?ms:D.SLOW_CLAMP_MS;GW.bn++;GW.bl=GW.bn===1?q:GW.bl+(q-GW.bl)*D.SLOW_K;if(GW.bn<D.SLOW_N)return;
+  if(GW.bl>GW.slowMs)GW.bh++;else if(GW.bl<GW.slowMs*D.SLOW_LO)GW.bh=0;
+  if(GW.bh>=D.SLOW_HOLD&&W.GFX&&GFX.state==='run'){const r='slow: '+GW.bl.toFixed(1)+' ms';GW.bn=0;GW.bl=0;GW.bh=0;GFX.fail(r)}},
  // 2. menet: a barlangok (fal + tó/láva) – a js/caves.js rajza előtt hívódik, így a rétegzettség, a kőtömbök és a járatok
  // fölé, a barlangdíszek (cseppkő, kristály, kapu) alá kerülnek – ugyanaz a sorrend, mint a Canvas2D úton
  cavePass(x){const G=W.GFX;if(!GW.on||GW.n.cave<1||!G||G.state!=='run'||!G.app||!x)return false;const L=G.lay;
@@ -135,5 +142,5 @@ const GW={
 };
 W.GW=GW;
 // előtöltés: amint a Pixi fut, felépül a jelenet és elindul a végleges textúrák letöltése (az első leereszkedéskor már készen vannak)
-if(W.on)W.on('frame',()=>{const G=W.GFX;if(G&&G.state==='run'&&G.present==='composite'&&G.app&&GW.app!==G.app&&W.PIXI&&W.GTX&&W.GFL)try{GW.build(W.PIXI)}catch(e){if(W.DBG)DBG.err='gw: '+(e.message||e)}});
+if(W.on)W.on('frame',()=>{GW.slowTick();const G=W.GFX;if(G&&G.state==='run'&&G.present==='composite'&&G.app&&GW.app!==G.app&&W.PIXI&&W.GTX&&W.GFL)try{GW.build(W.PIXI)}catch(e){if(W.DBG)DBG.err='gw: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

@@ -87,8 +87,14 @@ A szemcséket és szikrákat a meglévő `DFX` pool vezérli, előre lefoglalt s
 | 9–19. `layer_00…10_*.png` | ✅ beépítve | 2048² JPG → 512² PNG, körbeforduló kicsinyítés (a szél pontosan illeszkedik). |
 | 20. `wall_cut.png` | ✅ beépítve | A szürke (128) háttér átlátszó lett (a két szélről összefüggő tartomány, 1 px-es lágy perem, színkifutás). A felső–alsó 24 sor átkeverve (függőleges csempézés). 256×512 RGBA. A teljes kőoszlop; a sáv a jobb felét használja (`GWDATA.WALL_HALF`). |
 | 23. `fx_noise.png` | ✅ beépítve | Szürke → három csatorna: R = eredeti, G = fél periódussal eltolt, B = transzponált (független torzítás x/y irányban). Átlag 128, szórás 42. 256². |
-| 21. `cave_rock.png`, 22. `vein_ore.png` | ⏳ helyettesítő | Hiányzik; amint bekerül, magától betöltődik. |
-| 24. `fx_atlas.png` | ⏳ 6. lépés | A beküldött 2048² lap (szikra, 4 szemcse, 4 robbanás-/porfázis, füst, ragyogás) valódi alfát tartalmaz. A halók „sakktábla” mintája az átlátszó képpontok RGB-maradéka, játékban nem látszik. A 6. lépésben 256×256-os atlasszá és JSON-ná csomagoljuk. |
+| 21. `cave_rock.png` | ✅ beépítve | 2048² JPG → 512² szürke RGBA (tintázható, barlangtípusonként `CAVE_TINT`). |
+| 22. `vein_ore.png` | ✅ beépítve | 2048² JPG → 256² RGBA. Az erek világossága adja az átlátszatlanságot (a meddő kőzet félig átlátszó), a keresztmetszet (y) széle felé elhalványul; x-ben csempézhető. |
+| 1–3. `mach_body/trim/dirt.png` | ✅ beépítve | 4096×1024 → 1168×288 (64 px/m, bal felső sarok −14,6 m; −3,75 m), premultiplikált kicsinyítés. A test tint-je szorzó: fehér + 12% szintszín (a kép maga a sötét acél). |
+| 4. `track_link.png` | ✅ beépítve | 2048² (2 szem, vízszintesen varratmentes) → 64². |
+| 5–6. `wheel_road.png`, `wheel_sprocket.png` | ✅ beépítve | → 80², 96²; a forgáspont és a sugár a `GMDATA`-ban mérve (hajtókerék: 48; 48,2 px, R 46 px). |
+| 7. `head_cone.png` | ✅ beépítve | A fehér sziluett tiszta alfa-maszk lett (RGB = fehér, alfa = sziluett), talp a bal szélen, függőlegesen középre; 192². |
+| 8. `head_flutes.png` | ✅ beépítve | 1450×726 JPG: a vízszintes periódus 725 px → a teljes kép 2 periódus, varratmentes → 128×64. |
+| 24. `fx_atlas.png` | ✅ beépítve | A 2048² lapból 256² atlasz; a cellák a `FXDATA.FR` táblában (a JSON helyett befagyasztott adatmodul): szikra 16×64, 4 szemcse 16², ragyogás 64², 4 porfázis 64², füst 128². |
 
 ## Ami ezzel a 24 képpel már elindítható (a specifikáció 7. pontjának 3–6. lépése)
 

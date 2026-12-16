@@ -45,7 +45,7 @@ const TBM={u:1,cu:1,lt:0,
  cog(x,cx,cy,r,ang,n){x.save();x.translate(cx,cy);x.rotate(ang);x.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,rr=i%2?r*.8:r;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();
   x.fillStyle='#9aa4ad';x.fill();x.strokeStyle=OL;x.lineWidth=.04;x.stroke();x.fillStyle='#3a4047';x.beginPath();x.arc(0,0,r*.35,0,7);x.fill();x.stroke();x.restore()},
  // hajótest + csiga (a mach() a régi test helyett hívja)
- body(x,o){const L=W.MLAY?MLAY.cur:0;if(L!==1)TBM.cu=o.main?TBM.upd(o):(o.dr?0:1);if(!VART.hull(x,o))return false;if(L!==1)TBM.screw(x,o);return true},/* v6.14: a statikus rétegben nincs állapotfrissítés és csiga */
+ body(x,o){const L=W.MLAY?MLAY.cur:0;if(L!==1)TBM.cu=o.main?TBM.upd(o):(o.dr?0:1);if(!VART.hull(x,o))return false;if(L!==1&&!(o.main&&W.GMACH&&GMACH.on))TBM.screw(x,o);return true},/* v6.14: a statikus rétegben nincs állapotfrissítés és csiga */
  // törmelékszállító csiga a test alsó csatornájában: fúráskor hátrafelé forog, kőzetdarabokkal
  screw(x,o){const ts=o.ts||0,run=o.dr&&o.act,off=run?(ts/1000*1.4)%.45:0;
   x.save();x.beginPath();x.rect(-13.0,.65,7.3,.52);x.clip();

@@ -36,6 +36,11 @@ W.GWDATA=deep({
  // önvédelem: ha a WebGL→Canvas2D beillesztés tartósan lassú (szoftveres 2D vászon, CPU-s visszaolvasás), visszaváltás Canvas2D-re
  SLOW_MS:8,                          // a beillesztés mozgóátlagának felső határa (ms; a 16,7 ms-os képkocka fele)
  SLOW_N:180,                         // ennyi képkocka után dönt (≈3 s 60 FPS-en; az indulási tüskék nem számítanak)
- SLOW_K:.05                          // a mozgóátlag súlya
+ SLOW_K:.05,                         // a mozgóátlag súlya
+ // hiszterézis (5. lépés): egy rövid GC- vagy betöltési akadás ne kapcsolja vissza a játékot Canvas2D-re
+ SLOW_CLAMP_MS:24,                   // egy képkocka mintája legfeljebb ennyi (ms) – egy 200 ms-os tüske alig mozdítja az átlagot
+ SLOW_WARM:90,                       // textúra-csere, új kép betöltése, átméretezés után ennyi képkocka nem számít
+ SLOW_HOLD:240,                      // ennyi egymást követő képkockán kell az átlagnak a határ fölött lennie (≈4 s)
+ SLOW_LO:.75                         // a tartási számláló csak a határ 75%-a alatt nullázódik (sáv: nem villog a döntés)
 });
 })(typeof window!=='undefined'?window:globalThis);

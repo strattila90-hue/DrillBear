@@ -28,7 +28,7 @@ const rig=(o={})=>{const g=boot({store:{du_gfx:'pixi'}}),sb=g.sb,P=mkP();sb.PIXI
  const imgs=[];sb.Image=class{constructor(){imgs.push(this)}};
  let T=0;sb.performance={now:()=>T};
  const x={canvas:{width:o.W||1000,height:o.H||600},ops:0,save(){},restore(){},setTransform(){},drawImage(v){if(v===G.view)cnt.blit++;T+=o.blitMs||0}};
- const texP=(c,li)=>({c:{width:320,height:320,li},dp:1});
+ const TC=[],texP=(c,li)=>TC[li]||(TC[li]={c:{width:320,height:320,li},dp:1});/* mint a játékban: rétegenként gyorsítótárazott csempe */
  const S=g.T.S,LY=g.T.LY;S.x=0;S.depth=o.depth||1200;S.tn=o.tn||[];
  // a drawF hívásával azonos paraméterek: középpont a világ (rx, ry) pontján; s = dpw·zo
  const draw=(ry,rx=0,s=1,dt=.016,ts=1000)=>sb.GW.draw(x,LY,texP,S,x.canvas.width,x.canvas.height,x.canvas.width/2,x.canvas.height/2,rx,ry,10,s,ts,dt,true);
@@ -42,12 +42,13 @@ t('adatok: fagyasztott GWDATA; a 11 réteg és a 4 kiegészítő kép neve egyez
  for(const k of ['water','lava','core']){const F=D.FLUID[k];for(const q of ['amp','speed','scale','glow','mode'])ok(Number.isFinite(F[q]),k+'.'+q)}
  ok(D.SLOW_MS>0&&D.SLOW_MS<16.7&&D.SLOW_N>=60&&D.SLOW_K>0&&D.SLOW_K<1,'lassú-eszköz küszöb')});
 
-t('végleges textúrák: a 11 kőzetréteg (512×512), a vágott fal (256×512 RGBA) és a zaj (256×256) PNG-je megvan az assets/gfx alatt; az APK bemásolja, a PWA nem tölti elő',()=>{
+t('végleges textúrák: a 11 kőzetréteg (512×512), a vágott fal (256×512 RGBA), a barlangfal (512×512), az ércér (256×256) és a zaj (256×256) PNG-je megvan az assets/gfx alatt; az APK bemásolja, a PWA nem tölti elő',()=>{
  const g=boot(),D=g.sb.GWDATA;for(const f of D.LAYER_FILES){const b=fs.readFileSync(__dirname+'/../assets/gfx/'+f);
   ok(b.slice(1,4).toString()==='PNG','PNG: '+f);eq(b.readUInt32BE(16),512,f+' szélesség');eq(b.readUInt32BE(20),512,f+' magasság');ok([2,6].includes(b[25]),f+' színtípus')}
  const png=f=>{const b=fs.readFileSync(__dirname+'/../assets/gfx/'+f);ok(b.slice(1,4).toString()==='PNG',f);return{w:b.readUInt32BE(16),h:b.readUInt32BE(20),ct:b[25]}};
  const wl=png(D.FILES.wall);eq([wl.w,wl.h,wl.ct].join(),'256,512,6','wall_cut: 256×512 RGBA');const nz=png(D.FILES.noise);eq([nz.w,nz.h].join(),'256,256','fx_noise: 256×256');
- for(const k of ['cave','vein'])ok(!fs.existsSync(__dirname+'/../assets/gfx/'+D.FILES[k]),k+': még helyettesítő');
+ /* a beküldött barlangfal (512×512) és ércér (256×256, x-ben csempe, a keresztmetszet szélén átlátszó) */const cv=png(D.FILES.cave),vn=png(D.FILES.vein);
+ eq([cv.w,cv.h,cv.ct].join(),'512,512,6','cave_rock: 512×512 RGBA');eq([vn.w,vn.h,vn.ct].join(),'256,256,6','vein_ore: 256×256 RGBA');
  const sw=rd('sw.js');ok(!/assets\/gfx\//.test(sw),'nincs előtöltve (csak a WebGL mód kéri, futás közben tárolódik)');
  const cw=rd('mobile/copy-web.js');ok(/assets\/gfx/.test(cw)&&/readdirSync\(GX\)/.test(cw),'APK: bemásolja')});
 
@@ -94,7 +95,7 @@ t('textúra-betöltő: a 11 réteg + 4 kép kérése az assets/gfx alól; sikere
  r.draw(1200);eq(r.GW.band[2].visible?r.GW.band[2].texture:r.GTX.LA[2].tex,r.GTX.LA[2].tex,'a rajzoló átvette')});
 
 t('előtöltés: amint a Pixi fut, a jelenet felépül és a letöltés indul – még az első föld alatti képkocka előtt',()=>{
- const r=rig(),gi=()=>r.imgs.filter(i=>/^assets\/gfx\//.test(i.src||'')).length;eq(gi(),0);r.g.frames(1);ok(r.GW.app===r.G.app,'felépítve');eq(gi(),15);r.g.frames(3);eq(gi(),15,'csak egyszer')});
+ const r=rig(),D=r.sb.GWDATA,mine=new Set(D.LAYER_FILES.concat(Object.values(D.FILES)).map(f=>D.DIR+f)),gi=()=>r.imgs.filter(i=>mine.has(i.src)).length;/* a gép 8 képét a js/gfxmach.js külön kéri (Z73) */eq(gi(),0);r.g.frames(1);ok(r.GW.app===r.G.app,'felépítve');eq(gi(),15);r.g.frames(3);eq(gi(),15,'csak egyszer')});
 
 t('ércerek: csak a mélységtartományban; minden látható ér középpontja a VEINS mezőben ér (at > 0); a sávmaszk a sáv határára vág',()=>{
  const r=rig();let tot=0;for(const d of [60,300,1200,9000,60000]){for(let x=-2000;x<=2000;x+=400){r.draw(d,x);const ox=r.GW.ox,oy=r.GW.oy,ppm=r.GW.ppm,seed=r.sb.VEINB.seed();
@@ -131,9 +132,20 @@ t('folyadék-shader: highp, közös zajtextúra, világhoz rögzített koordiná
  // a külső mag rétegén a shader rajta van, a frissítés a rajzban történik
  r.draw(4000000);const B=r.GW.band[r.sb.GWDATA.CORE_LI];ok(B.visible&&B.filters&&B.filters[0]===r.GW.coreF);eq(r.GW.coreF.uniforms.uTime,r.GW.t)});
 
-t('lassú eszköz: ha a beillesztés mozgóátlaga SLOW_N képkocka után SLOW_MS fölött van → Canvas2D tartalék (slow), az ok és üzenet magyarul/angolul; gyors eszközön nem kapcsol',()=>{
- const D=boot().sb.GWDATA;const a=rig({blitMs:D.SLOW_MS*2});for(let i=0;i<D.SLOW_N-1;i++)a.draw(1200);eq(a.cnt.fail,0,'még nem dönt');a.draw(1200);eq(a.cnt.fail,1);ok(/^slow: \d+\.\d ms$/.test(a.G.reason));
- const b=rig({blitMs:D.SLOW_MS*.5});for(let i=0;i<D.SLOW_N*2;i++)b.draw(1200);eq(b.cnt.fail,0);
+t('lassú eszköz (hiszterézis): bemelegítés, SLOW_N képkocka mozgóátlag, majd SLOW_HOLD képkockán át tartósan SLOW_MS fölött → Canvas2D tartalék; GC-/betöltési tüske, rövid lassulás, rejtett lap és textúracsere nem kapcsol le',()=>{
+ const D=boot().sb.GWDATA;ok(D.SLOW_WARM>0&&D.SLOW_HOLD>=60&&D.SLOW_CLAMP_MS>D.SLOW_MS&&D.SLOW_LO>0&&D.SLOW_LO<1,'adatok');
+ // tartósan lassú: a döntés a bemelegítés + az átlag feltöltése + a tartás után (a mérés egy képkockát késik: a következő rajz elején értékelődik)
+ const need=D.SLOW_WARM+D.SLOW_N-1+D.SLOW_HOLD+1;const a=rig({blitMs:D.SLOW_MS*2});for(let i=0;i<need-1;i++)a.draw(1200);eq(a.cnt.fail,0,'még nem dönt ('+(need-1)+')');a.draw(1200);eq(a.cnt.fail,1,'lekapcsol ('+need+')');ok(/^slow: \d+\.\d ms$/.test(a.G.reason));
+ const b=rig({blitMs:D.SLOW_MS*.5});for(let i=0;i<need*2;i++)b.draw(1200);eq(b.cnt.fail,0,'gyors eszköz');
+ // egyetlen óriás tüske (GC, textúra-feltöltés): a vágás (SLOW_CLAMP_MS) miatt az átlag nem ugrik a küszöb fölé tartósan
+ const c=rig({blitMs:D.SLOW_MS*.5});for(let i=0;i<need*2;i++){if(i===need)c.tick(5000);c.draw(1200)}eq(c.cnt.fail,0,'egy tüske');
+ // rövid lassulás (a tartásnál rövidebb), majd gyors: nem kapcsol, és a számláló a SLOW_LO alatt nullázódik
+ const eo={blitMs:D.SLOW_MS*2},e=rig(eo);for(let i=0;i<D.SLOW_WARM+D.SLOW_N+(D.SLOW_HOLD>>1);i++)e.draw(1200);eq(e.cnt.fail,0);ok(e.GW.bh>0,'tartás számol');
+ eo.blitMs=D.SLOW_MS*.25;for(let i=0;i<D.SLOW_N*3;i++)e.draw(1200);eq(e.GW.bh,0,'gyors szakasz nulláz');eq(e.cnt.fail,0);
+ // textúracsere (GTX.ver vagy GMACH.ver nő): újra bemelegítés
+ const f=rig({blitMs:D.SLOW_MS*2});for(let i=0;i<need-5;i++)f.draw(1200);f.GTX.ver++;for(let i=0;i<10;i++)f.draw(1200);eq(f.cnt.fail,0,'csere után újra bemelegít');
+ // rejtett lap: nem mér
+ const h=rig({blitMs:D.SLOW_MS*2});h.sb.document.hidden=true;for(let i=0;i<need*2;i++)h.draw(1200);eq(h.cnt.fail,0,'rejtett lap');
  const s=rd('js/gfx.js');ok(/lassú a WebGL-kép beillesztése/.test(s)&&/compositing the WebGL image is slow/.test(s))});
 
 t('szélsőértékek: 6371 km, 2,4× nagyítás, apró és óriás vászon – nincs NaN/Infinity a sprite-okon',()=>{
