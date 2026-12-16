@@ -7,3 +7,22 @@
 - **Mintalap:** `docs/redesign/minta.html` (`#en`, `#calm` horgonnyal angolul / Nyugodt képben); képei: `f1/minta_*.jpg`. Az app a betűcserével: `f1/app_*.jpg`.
 - **Ellenőrzés:** új tesztcsoport Z78 (`tests/ds01.js`, 7 teszt); offline próba: a cache-ben mind a 6 új betűfájl és a két új CSS, offline is betöltődnek.
 - **Még nem változott (F3):** a meglévő gombok és panelek osztályai; a közvetlenül hivatkozott régi betűk (`'Rajdhani'`, `'Chakra Petch'` – pl. a főmenü gombjai) és a vászonra írt szövegek betűje. A régi betűfájlok az F3 végén törlődnek.
+
+## F2 – ikonrendszer és az emojik kivezetése
+
+### 1. rész: ikonkészlet (kész, jóváhagyásra vár)
+
+- **Egy forrás:** `data/icons.js` (`ICONDATA.I`) – 145 ikon, csak path-adat (`s` vonal, `f` kitöltés), 24×24 rács, 2 px vonal, kerek vég. A `js/icons.js` ebből készíti betöltéskor egyszer az SVG-t (`ICN(név[, állapot])`), és ugyanebből rajzol vászonra (`ICN.draw(ctx, név, x, y, méret, szín)`, ikononként egyszer létrehozott `Path2D`, utána zero-GC). A régi 42 ikonnév változatlanul működik.
+- **Állapotok:** normál, `.is-on` (aktív, réz), `.is-off` / `[disabled]` (letiltott).
+- **Ikontábla:** `docs/redesign/ikonok.html` (`#en`), képei: `f2/ikontabla_*.jpg` – csempénként normál / aktív / letiltott / gombban / vásznon, alatta a kiváltott emojik.
+- **Leltár:** 162 különböző jel, 1849 előfordulás → 145 ikon (`ICONDATA.EMO`: minden jelnek van párja).
+- Teszt: Z79 (`tests/ds02.js`).
+
+### 2. rész: a csere módja (terv)
+
+- **HTML-sablon** (`innerHTML`-be kerülő szöveg): az emoji helyére közvetlenül `${ICN('név')}` / `'+ICN('név')+'`.
+- **Dinamikus szöveg** (toast, gépnapló, `title`/`aria-label`, vászonfelirat): `{i:név}` jelölő; a megjelenítők (toast, napló, `ICN.text` a vászonhoz) alakítják ikonná. Szöveges kimenetben (vágólapra másolt diagnosztika, hibanapló) szöveges címke.
+- **Fordítás:** a szótárkulcsokból és -értékekből kikerül az emoji (a magyar és az angol egyszerre változik); a fordító (`js/i18n.js`) átugorja a `{i:…}` jelölőket.
+- **Régi mentések:** a gépnapló (`S.log`) régi bejegyzéseiben tárolt emojit megjelenítéskor az `ICONDATA.EMO` alakítja ikonná – a mentés formátuma nem változik.
+- **Kód-megjegyzések:** az emojik onnan is kikerülnek (szöveges leírásra cserélve), hogy a bizonyító keresés a teljes forrásra 0-t adjon.
+- **Bizonyítás:** teszt – a felület forrásában (`index.html`, `ui.css`, `ui/`, `js/`, `data/`, `core/`) egyetlen emoji / piktogram sincs; kivétel csak az `ICONDATA.EMO` táblázat kulcsai (a régi mentések miatt).

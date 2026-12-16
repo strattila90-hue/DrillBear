@@ -1,0 +1,29 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrillUp – ikontábla (F2)</title>
+<link rel="stylesheet" href="../../ui/tokens.css"><link rel="stylesheet" href="../../ui/components.css">
+<style>
+body{margin:0;background:var(--bg-app);color:var(--text-1);font:400 var(--text-sm)/var(--lh-body) var(--font-body);padding:var(--sp-4)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--sp-2)}
+.t{border:var(--bw) solid var(--c-iron-500);border-radius:var(--radius-md);background:var(--tex-iron),var(--surface-1);padding:var(--sp-2);display:flex;flex-direction:column;gap:6px}
+.r{display:flex;align-items:center;gap:10px;font-size:24px;color:var(--text-1)}
+.n{font:500 var(--text-xs)/1.2 var(--font-mono);color:var(--accent-hi)}
+.e{font:400 var(--text-xs)/1.2 var(--font-body);color:var(--text-3);min-height:15px}
+canvas{width:24px;height:24px}
+.big{display:flex;gap:var(--sp-4);flex-wrap:wrap;margin:var(--sp-3) 0}
+.big .icn{width:48px;height:48px}
+</style></head><body>
+<h1 class="du-h2" id="ttl"></h1><p class="du-muted" id="sub"></p>
+<section class="du-panel"><div class="du-panel__head" id="h1"></div><div class="du-panel__body"><div class="big" id="big"></div></div></section>
+<div class="g" id="g"></div>
+<script src="../../data/icons.js"></script><script src="../../js/icons.js"></script>
+<script>
+const EN=/en/.test(location.hash),L=(h,e)=>EN?e:h,D=ICONDATA.I,E=ICONDATA.EMO,inv={};for(const k in E)(inv[E[k]]=inv[E[k]]||[]).push(k);
+const names=Object.keys(D);
+document.getElementById('ttl').textContent=L('Ikontábla – ','Icon sheet – ')+names.length+L(' ikon',' icons');
+document.getElementById('sub').textContent=L('Soronként: normál · aktív (.is-on) · letiltott (.is-off) · gombban (20 px) · vásznon (Path2D). Alatta: a kiváltott emojik.','Per tile: normal · active (.is-on) · disabled (.is-off) · in a button (20 px) · on canvas (Path2D). Below: the emoji it replaces.');
+document.getElementById('h1').innerHTML=ICN('gear')+'<span>'+L('48 px – rajzminőség','48 px – drawing quality')+'</span>';
+document.getElementById('big').innerHTML=['gear','gauge','steam','pick','loco','crane','derrick'in D?'derrick':'rig','hook','oil','volcano','core','compass','tape','scroll','hall','trophy'].map(n=>ICN(n)).join('');
+const col=getComputedStyle(document.documentElement).getPropertyValue('--c-parchment-200').trim()||'#EDE2CC';
+document.getElementById('g').innerHTML=names.map(n=>`<div class="t"><div class="r">${ICN(n)}${ICN(n,'is-on')}${ICN(n,'is-off')}<button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" aria-label="${n}">${ICN(n)}</button><canvas data-n="${n}" width="48" height="48"></canvas></div><div class="n">${n}</div><div class="e">${(inv[n]||[]).join(' ')}</div></div>`).join('');
+document.querySelectorAll('canvas[data-n]').forEach(c=>ICN.draw(c.getContext('2d'),c.dataset.n,0,0,48,col));
+</script></body></html>
