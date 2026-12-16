@@ -20,7 +20,7 @@ t('fal-darabok: világhoz rögzített rács, egész képpontos másolás (nincs 
  const LY=g.sb.LY||require('vm').runInContext('LY',g.sb);ok(!C.same(3,10,LY));ok(C.same(3,10,LY),'azonos lépték: marad');ok(!C.same(3.5,10,LY),'új lépték: újraépül');ok(!C.same(3.5,12,LY));
  const s=rd('js/hd2dchunk.js');ok(/px=Math\.round\(m\.e\+\(i\*Tc-U0\)\*sc\),py=Math\.round\(m\.f\+\(j\*Tc-V0\)\*sc\)/.test(s));ok(/cxL=P\.rx\*K-i\*Tc,cyL=P\.ry\*K-j\*Tc/.test(s),'a darab kamerája csak a világtól függ');
  ok(C.draw({getTransform:()=>({a:3,b:0,c:0,d:3,e:0,f:0})},C.P)===false,'dokumentum nélkül a közvetlen rajzolás fut');
- const h=rd('index.html');ok(/if\(wbx&&!hill&&!turbo&&window\.TCH\)/.test(h));ok(/if\(tcOn\)\{[^]*HTEX\.glowFill\(x,li,M,0,a,w,b-a,ts\)\}HTEX\.glowFlush\(x,ts\);x\.restore\(\)\}return\}/.test(h),'az izzás továbbra is képkockánként');
+ const h=rd('index.html');ok(/if\(wbx&&!hill&&!turbo&&!gwOn&&window\.TCH\)/.test(h),'v7.0: a Pixi-út (gwOn) alatt a Canvas2D darab-gyorsítótár nem fut');ok(/if\(tcOn\)\{[^]*HTEX\.glowFill\(x,li,M,0,a,w,b-a,ts\)\}HTEX\.glowFlush\(x,ts\);x\.restore\(\)\}return\}/.test(h),'az izzás továbbra is képkockánként');
  ok(/js\/hd2dchunk\.js/.test(h)&&/'js\/hd2dchunk\.js'/.test(rd('sw.js')))});
 t('tilt-shift: negyed méretű pufferből, lágy maszkkal, sávonként egyetlen másolás; a maszk csak méretváltáskor készül',()=>{const g=boot(),D=g.sb.THEMEDATA;eq(D.TILT_DS,4);ok(D.TILT_STOPS>=4);const f=rd('js/hd2dfx.js');
  ok(/if\(t1>0\)m\.drawImage\(bl,0,0,bw,tb\*sy,0,0,cv\.width,tb\);if\(b1>b0\)m\.drawImage\(bl,0,\(hp-bb\)\*sy,bw,bb\*sy,0,hp-bb,cv\.width,bb\);/.test(f));ok(/if\(HDFX\.tgK!==gk\)/.test(f));ok(!/for\(let i=0;i<n;i\+\+\)\{const a=D\.TILT_A/.test(f),'nincs lépcsős többmenetes másolás')});

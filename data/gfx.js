@@ -10,6 +10,8 @@ W.GFXDATA=deep({
  SRC:'vendor/pixi.min.js',           // helyi csomag (PixiJS 7.4.3, MIT) – CDN nélkül, a sw.js előre gyorsítótárazza
  VER_MAJOR:7,                        // csak ezzel a főverzióval indul
  LOAD_MS:15000,                      // ennyi idő alatt be kell töltődnie, különben Canvas2D tartalék
+ PRESENT:'composite',                // composite: a Pixi-kép a Canvas2D világpufferbe kerül a kőzet helyére (js/gfxworld.js);
+                                     // overlay: a Pixi-vászon a #cv alatt (későbbi lépés, ha a gép és a HUD is átköltözik)
  ID:'gfxv',                          // a Pixi-vászon azonosítója (a #stage-ben közvetlenül a #cv előtt → alatta)
  LAYOUT_MS:500,                      // méret- és helyellenőrzés gyakorisága (DOM-olvasás nem minden képkockán)
  RES_MAX:2,                          // legnagyobb renderelési felbontás (devicePixelRatio felső korlát)

@@ -14,6 +14,10 @@ const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 const miss=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]).filter(s=>!files.includes(s));
 for(const s of miss){if(!fs.existsSync(path.join(ROOT,s)))throw new Error('Hiányzó szkript: '+s);
  fs.mkdirSync(path.dirname(path.join(OUT,s)),{recursive:true});fs.copyFileSync(path.join(ROOT,s),path.join(OUT,s))}
+// a PixiJS végleges textúrái (assets/gfx/*.png): a PWA nem tölti elő őket (csak a WebGL mód kéri, majd a sw.js futás közben eltárolja),
+// az APK-ba viszont mind bekerül, hogy telepítés után hálózat nélkül is meglegyenek
+const GX=path.join(ROOT,'assets/gfx');let ngx=0;
+if(fs.existsSync(GX))for(const f of fs.readdirSync(GX)){if(!/\.png$/i.test(f))continue;const d=path.join(OUT,'assets/gfx',f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(GX,f),d);ngx++}
 // natív kiegészítés: Capacitor-mag + native-app.js a <head> elejére, és a csomag sorszáma (frissítés-ellenőrzéshez)
 const BUILD=parseInt(process.env.BUILD_NUMBER||'0',10)||0;
 fs.copyFileSync(path.join(__dirname,'node_modules/@capacitor/core/dist/capacitor.js'),path.join(OUT,'capacitor.js'));
@@ -22,4 +26,4 @@ const ix=path.join(OUT,'index.html');let h=fs.readFileSync(ix,'utf8');
 if(!/<head>/.test(h))throw new Error('index.html: nincs <head>');
 h=h.replace('<head>','<head><script src="capacitor.js"></script><script>window.APPBUILD='+BUILD+'</script><script src="native-app.js"></script>');
 fs.writeFileSync(ix,h);
-console.log('www: '+(files.length+miss.length)+' fájl'+(miss.length?' (sw.js-ből hiányzott: '+miss.join(', ')+')':''));
+console.log('www: '+(files.length+miss.length+ngx)+' fájl'+(miss.length?' (sw.js-ből hiányzott: '+miss.join(', ')+')':''));

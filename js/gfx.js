@@ -13,7 +13,7 @@ const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}}
 const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const doc=()=>W.document;
 const GFX={
- want:D.DEF,active:'c2d',state:'off',reason:'',
+ want:D.DEF,active:'c2d',state:'off',reason:'',present:D.PRESENT,
  app:null,view:null,root:null,layers:[],lay:{},
  w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,frames:0,user:false,
  mode(){let v=D.DEF;try{v=W.localStorage.getItem(D.KEY)||D.DEF}catch(e){}return D.MODES.indexOf(v)>=0?v:D.DEF},
@@ -50,12 +50,14 @@ const GFX={
  // a Pixi-vászon a #cv elé (alá); a játék a #stage-et újraépítheti, ilyenkor újra beszúrjuk
  attach(){const d=doc(),v=GFX.view;if(!d||!v||!d.getElementById)return false;const s=d.getElementById('stage'),c=d.getElementById('cv');
   if(!s||!c||c.parentNode!==s)return false;if(v.parentNode!==s||v.nextSibling!==c)s.insertBefore(v,c);return true},
- measure(t){GFX.t=t;if(!GFX.attach())return;const c=doc().getElementById('cv'),w=Math.max(1,c.clientWidth|0),h=Math.max(1,c.clientHeight|0),r=GFX.res(),R=GFX.app.renderer;
+ measure(t){GFX.t=t;if(GFX.present!=='overlay')return;if(!GFX.attach())return;const c=doc().getElementById('cv'),w=Math.max(1,c.clientWidth|0),h=Math.max(1,c.clientHeight|0),r=GFX.res(),R=GFX.app.renderer;
   if(w!==GFX.w||h!==GFX.h||R.resolution!==r){GFX.w=w;GFX.h=h;R.resolution=r;R.resize(w,h)}},
+ // composite mód: a renderelő pontosan a világpuffer képpontméretén (felbontás 1)
+ size(w,h){const R=GFX.app&&GFX.app.renderer;if(!R)return;w=Math.max(1,w|0);h=Math.max(1,h|0);if(w!==GFX.w||h!==GFX.h||R.resolution!==1){GFX.w=w;GFX.h=h;R.resolution=1;R.resize(w,h)}},
  // tartalom van-e (üres színpadot nem renderelünk – az 1. lépésben a rétegek még üresek)
  n(){let k=0;const a=GFX.layers;for(let i=0;i<a.length;i++)k+=a[i].children.length;return k},
  frame(){if(GFX.state!=='run'){if(GFX.state==='off'&&GFX.want==='pixi')GFX.start();else if(GFX.state==='lost'&&now()-GFX.lostAt>D.RESTORE_MS)GFX.fail('lost');return}
-  const t=now();if(t-GFX.t>=D.LAYOUT_MS)GFX.measure(t);if(!GFX.view.parentNode||GFX.n()===0)return;
+  if(GFX.present!=='overlay')return;/* composite: a js/gfxworld.js renderel a világ rajzában */const t=now();if(t-GFX.t>=D.LAYOUT_MS)GFX.measure(t);if(!GFX.view.parentNode||GFX.n()===0)return;
   GFX.app.renderer.render(GFX.root);GFX.frames++},
  onLost(e){if(e&&e.preventDefault)e.preventDefault();if(GFX.state!=='run'&&GFX.state!=='lost')return;const t=now();
   GFX.state='lost';GFX.lostAt=t;GFX.loss[GFX.li]=t;GFX.li=(GFX.li+1)%GFX.loss.length;
@@ -70,10 +72,10 @@ const GFX={
  stop(){GFX.drop();GFX.state='off';GFX.reason=''},
  // Canvas2D tartalék: a választás megmarad (a következő indításkor újra próbálja), az ok a beállításokban látszik
  fail(r){GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;
-  if(GFX.user&&typeof W.msg==='function'){try{msg(L('⚠ PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','⚠ PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
+  if(GFX.user&&typeof W.msg==='function'){try{msg(/^slow/.test(GFX.reason)?L('⚠ PixiJS: ezen az eszközön lassú a WebGL-kép beillesztése ('+GFX.reason.slice(6)+') – visszaváltás Canvas2D-re.','⚠ PixiJS: compositing the WebGL image is slow on this device ('+GFX.reason.slice(6)+') – switching back to Canvas2D.'):L('⚠ PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','⚠ PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
  note(){if(GFX.state==='run')return L('fut','running');if(GFX.state==='lost')return L('WebGL visszaállítása…','restoring WebGL…');
   if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='fail')return L('Canvas2D tartalék: ','Canvas2D fallback: ')+GFX.reason;return''},
- setHTML(){const p=GFX.want==='pixi',n=GFX.note();return`<label><input type="checkbox" ${p?'checked':''} onchange="GFX.set(this.checked?'pixi':'c2d')"> 🧪 ${L('PixiJS motor (WebGL): kísérleti előkészítés, a kép még nem változik','PixiJS engine (WebGL): experimental groundwork, the picture does not change yet')}${n?' – '+n:''}</label>`}
+ setHTML(){const p=GFX.want==='pixi',n=GFX.note();return`<label><input type="checkbox" ${p?'checked':''} onchange="GFX.set(this.checked?'pixi':'c2d')"> 🧪 ${L('PixiJS motor (WebGL): kísérleti – a kőzet, a járatfal, a barlangok, az érc és a folyadékok WebGL-ből','PixiJS engine (WebGL): experimental – rock, tunnel walls, caves, ore and fluids drawn with WebGL')}${n?' – '+n:''}</label>`}
 };
 W.GFX=GFX;
 GFX.want=GFX.mode();

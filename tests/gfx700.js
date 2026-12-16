@@ -9,6 +9,8 @@ const body=(s,a,b)=>{const i=s.indexOf(a),j=b?s.indexOf(b,i+a.length):s.length;o
 const noGC=(b,w)=>{b=b.replace(/catch\(\w*\)\{\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\+\s*'|'\s*\+|\.toFixed\(/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-30),m.index+20):''))};
 // kamu DOM + kamu PIXI; mode: 'ok' | 'fail' | 'v8' | 'none' (mi történik a szkript betöltésekor), gl: van-e WebGL
 const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi'},o.store||{}),dpr:o.dpr}),sb=g.sb,D=sb.document,G=sb.GFX;
+ // az 1. lépés tesztjei a különálló (overlay) megjelenítést vizsgálják; a 3–4. lépés alapja a világpufferbe illesztés (composite, Z72)
+ G.present=o.present||'overlay';
  let T=1000;sb.performance={now:()=>T};
  const cnt={script:0,render:0,resize:0,destroy:0,app:0,msg:0};let opts=null;
  const mkStage=(w,h)=>{const s={kids:[],insertBefore(v,c){if(v.parentNode)v.parentNode.removeChild(v);const i=s.kids.indexOf(c);s.kids.splice(i<0?s.kids.length:i,0,v);v.parentNode=s;v.nextSibling=c},removeChild(v){const i=s.kids.indexOf(v);if(i>=0)s.kids.splice(i,1);v.parentNode=null;v.nextSibling=null}};
@@ -101,4 +103,9 @@ t('szövegek: magyar és angol beállítás-sor állapottal; az angol üzenet a 
  const h=rig();eq(h.G.setHTML().includes('PixiJS motor (WebGL)'),true);h.G.frame();ok(/– fut</.test(h.G.setHTML()));
  const e=rig({store:{du_lang:'en'},gl:false});e.G.frame();const s=e.G.setHTML();ok(/PixiJS engine \(WebGL\)/.test(s));ok(/Canvas2D fallback: nowebgl/.test(s));ok(/type="checkbox" checked/.test(s));
  const c=boot({store:{du_lang:'en'}}).sb.GFX.setHTML();ok(!/type="checkbox" checked/.test(c))});
+t('világpufferbe illesztés (composite, 3–4. lépés): a Pixi-vászon NEM kerül a DOM-ba, a GFX.frame nem renderel, a méretet a GW szabja (size)',()=>{
+ const r=rig({present:'composite'}),G=r.G;eq(r.sb.GFXDATA.PRESENT,'composite','alapértelmezés');G.frame();eq(G.state,'run');eq(r.cur.s.kids.length,1,'csak a #cv');
+ G.lay.rock.addChild({});for(let i=0;i<5;i++){r.tick(16);G.frame()}eq(r.cnt.render,0,'a frame nem renderel');
+ const z=r.cnt.resize;G.size(640,360);eq(r.cnt.resize,z+1);eq(G.app.renderer.w,640);G.size(640,360);eq(r.cnt.resize,z+1,'változatlan méretnél nincs resize');
+ noGC(body(r.sb.GFX.size.toString(),'size'),'GFX.size')});
 };

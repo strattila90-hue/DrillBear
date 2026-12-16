@@ -22,7 +22,7 @@ Ami ebben a körben **marad Canvas2D**: a felszín, az ég, a hegyek, a bázis �
 | Maszk (M) | Szürkeárnyalatos kép, amelyet a shader olvas: fehér = teljes hatás, fekete = semmi. |
 | Forgáspont | A képen belüli pixelben (x, y), a @2x képre értve. |
 | Ideiglenes kép | Amíg a végleges kép nincs kész, a meglévő `assets/veh/*.svg` fájlokból raszterizált helyettesítő fut (a Pixi SVG-t is tud textúraként betölteni). Így a kódlépések nem várnak a grafikára. |
-| Mappa | `assets/gfx/` (a `sw.js` `A` listájába is fel kell venni). |
+| Mappa | `assets/gfx/`. A PWA **nem** tölti elő (Canvas2D módban nem kell); a WebGL mód kéri, a `sw.js` futás közben eltárolja. Az APK-ba a `mobile/copy-web.js` mindet bemásolja. |
 
 ---
 
@@ -79,6 +79,16 @@ Az `fx_atlas.png` tartalma:
 A szemcséket és szikrákat a meglévő `DFX` pool vezérli, előre lefoglalt spritekkel.
 
 ---
+
+## Átvett képek állapota (3–4. lépés)
+
+| Kép | Állapot | Előfeldolgozás |
+|---|---|---|
+| 9–19. `layer_00…10_*.png` | ✅ beépítve | 2048² JPG → 512² PNG, körbeforduló kicsinyítés (a szél pontosan illeszkedik). |
+| 20. `wall_cut.png` | ✅ beépítve | A szürke (128) háttér átlátszó lett (a két szélről összefüggő tartomány, 1 px-es lágy perem, színkifutás). A felső–alsó 24 sor átkeverve (függőleges csempézés). 256×512 RGBA. A teljes kőoszlop; a sáv a jobb felét használja (`GWDATA.WALL_HALF`). |
+| 23. `fx_noise.png` | ✅ beépítve | Szürke → három csatorna: R = eredeti, G = fél periódussal eltolt, B = transzponált (független torzítás x/y irányban). Átlag 128, szórás 42. 256². |
+| 21. `cave_rock.png`, 22. `vein_ore.png` | ⏳ helyettesítő | Hiányzik; amint bekerül, magától betöltődik. |
+| 24. `fx_atlas.png` | ⏳ 6. lépés | A beküldött 2048² lap (szikra, 4 szemcse, 4 robbanás-/porfázis, füst, ragyogás) valódi alfát tartalmaz. A halók „sakktábla” mintája az átlátszó képpontok RGB-maradéka, játékban nem látszik. A 6. lépésben 256×256-os atlasszá és JSON-ná csomagoljuk. |
 
 ## Ami ezzel a 24 képpel már elindítható (a specifikáció 7. pontjának 3–6. lépése)
 
