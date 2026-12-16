@@ -265,3 +265,157 @@ Mind a 11 kép az `assets/gfx/` alatt van. Az adatok (fájlnevek, méretek, erő
 - új Pixi-példány.
 
 Az újrasütés a meglévő RenderTexture-t méretezi át.
+
+---
+
+# 7b kör – maradék oldalnézeti építmények és az izometrikus depó: MVP-lista (12 PNG, 36–47.)
+
+## A) Oldalnézet: labor, portáldaru, fúrótorony – **0 új kép**
+
+Mindhárom a meglévő `bld_panel` (33.), `bld_lattice` (34.) és `base_parts` (35.) képekből rakható össze. A mozdulatlan részük a 7. lépés módján egyszer kész textúrába sül, a mozgó részek képkockánkénti spriteok.
+
+**Labor** (`surface.js` `SRF.lab`, 26 m, 13 m-es utánfutó, 1–3. szint) – sütés kulcsa: szint, lámpa, nyelv.
+
+| Elem | Kép |
+|---|---|
+| Test (fehér) | `bld_panel` (tint `#e9edf0`) |
+| Kék és sárga sáv | `WHITE` + tint |
+| Ablakok (4, illetve 3 a 2. szinten) | `base_parts.win` |
+| Ajtó | `cabinet` |
+| Kerekek | `wheel` (×0,5) |
+| Kitámasztó lábak, vonórúd | `WHITE` |
+| Klíma | `vent` |
+| Antenna | `WHITE` |
+| Napelemek (2. szint) | `bld_panel`, sötétkék tint |
+| Parabolaantenna (3. szint) | Graphics-ellipszis, egyszer sütve; a lassú billegés a sprite forgatása |
+| Mintatároló állvány | `WHITE` + `crate` |
+| „Építés alatt” | sárga `bld_lattice`-állvány + Graphics-bóják |
+| Felirat (VIZSGÁLATI KÖZPONT / RESEARCH CENTER) | `Text` |
+
+**Portáldaru** (`pad.js`, 2 × 16,6 m-es láb, 30 m-es gerenda) – sütés kulcsa: nyelv.
+
+| Elem | Kép |
+|---|---|
+| Lábak | `bld_lattice`, sárga tint |
+| Gerenda | `bld_lattice`, 90°-kal elforgatva |
+| Fülke | `base_parts.cab` |
+| Futómacska | `caster` |
+| Horog | `hook` |
+| Kötél | `WHITE` |
+| Veszélycsík | egyszer, kódból generált 64×16-os csempe |
+| Betonlap | `bld_panel`, szürke |
+| Tábla | `Text` |
+| Futómacska, horog | **mozgó** sprite |
+| Villogó lámpák, fülkefény | C2D (mint most) |
+
+**Fúrótorony** (`rig.js`, 56 m, szintenként magasodik) – sütés kulcsa: szint, nyelv, lámpa.
+
+| Elem | Kép |
+|---|---|
+| Fúrócsarnok | `bld_panel`, piros |
+| Szivattyúház | `bld_panel`, kék |
+| Ablakok | `win` |
+| Torony | `bld_lattice` egy 4 csúcsú `SimplePlane`-en (felfelé keskenyedik) |
+| Piros-fehér sávok | `WHITE` + tint |
+| Koronablokk | `caster` |
+| Mozgó horogblokk | `hook`, **mozgó** sprite |
+| Gőz | `fx_atlas` füst |
+| Felirat („SG-3 · típus”) | `Text` |
+| Építhető állapot | szaggatott keret, Graphics |
+
+## B) Izometrikus depó-dioráma – 12 új kép
+
+### Vetítés (minden izometrikus képre kötelező)
+
+- **2:1 dimetrikus pixel-art izometria**, a mostani `hd2ddepot.js` vetítése.
+  - A két talajtengely a vízszinteshez képest **±26,565°** (atan ½): 2 px vízszintes lépésre 1 px függőleges jut.
+  - A világ **x** tengelye a képen jobbra-le, az **y** tengelye balra-le fut; a **z** függőlegesen fel.
+- **Lépték @2x: s = 32 px/m.**
+  - A talajtengely mentén 1 m = 32 px vízszintesen + 16 px függőlegesen.
+  - Függőlegesen 1 m = 32 px.
+  - Egy dx × dy × dz méteres doboz befoglaló mérete: szélesség (dx+dy)·32 px, magasság (dx+dy)·16 + dz·32 px.
+- **Fény balról-felülről**, mint most:
+  - a teteje a legvilágosabb;
+  - a bal-elülső (y felőli) oldal középtónus;
+  - a jobb-elülső (x felőli) oldal sötét.
+  - Vetett árnyék ne legyen a képen: azt a kód rajzolja.
+- **Háttér átlátszó.**
+- **Talppont:** a kép alján, a jelzett ponton. A pontos koordinátát az előfeldolgozáskor mérem be; a vetítési szögtől való kis eltérést nyírással korrigálom.
+- **Színek:** ahol „T” áll, középszürke vagy semleges legyen (a kód tintázza). A többi saját színű.
+
+**Kép = fallap.** Az épületek falai, tetői és a konténerek nem kapnak külön izometrikus képet: dobozok, amelyek lapjaira a kód affin hálóval feszíti rá a meglévő `bld_brick`, `bld_panel` vagy egy új sík csempét, lapállásonként más tinttel. Így az izometria pontos, és a képek oldalnézetben is újra felhasználhatók.
+
+### A képek
+
+| # | Fájl | Méret (px) | Típus | Mit vált ki | Mi legyen rajta |
+|---|---|---|---|---|---|
+| 36 | `iso_ground.png` | 1024×256 | ✱, 4 cella 256², Cs ✣ | Talaj: fű, döngölt föld, betonlap (a fugákkal), zúzottkő ágyazat. A kód a gyémánt alakú telekre feszíti. | **Felülnézet, nem izometrikus**, cellánként 4 × 4 m, varratmentes. |
+| 37 | `bld_wood.png` | 256×256 | T, Cs ✣ | Az iroda faburkolata, a fa kocsi oldala, a mintatároló állvány. Az oldalnézetben is használható. | Függőleges deszkaburkolat, sík (nem izometrikus), 4 m-es csempe. |
+| 38 | `bld_roof.png` | 256×256 | T, Cs ✣ | A műhely (palaszürke) és az iroda (barna) nyeregteteje; a tint adja a színt. | Zsindely- vagy cseréptető, sík felülnézet, a sorok vízszintesek. 4 m-es csempe. |
+| 39 | `iso_belt.png` | 256×64 | ✱, Cs ↔ | A szállítószalag gumiszalagja. A futását a kód az UV eltolásával adja (Nyugodt képben áll). | Felülnézet a szalagra, hosszirányban varratmentes: fekete gumi, V-alakú bordák, 1,6 m széles. |
+| 40 | `iso_pile.png` | 256×192 | T | A szalag végén növő halom. A magasság `scale.y`, a szín az anyagé (tint). | Izometrikus, kerek kúp laza zúzottkőből, kb. 35°-os rézsűvel. Világos középszürke; a talp 2:1-es ellipszis. |
+| 41 | `iso_mach.png` | 640×480 | ✱ | A betonplacc fúrógépe (13 × 6 × ~5,5 m). Ma a `machine()` rajzolja dobozokból. | A gép **hossztengelye a világ x tengelyén**: a képen balról-fentről jobbra-le fut, 26,565°-ban. A bal-elülső hosszoldala látszik, a fúrófej jobbra-lent van. Réz és sárgaréz, lánctalppal. |
+| 42 | `iso_loco.png` | 2048×768 | ✱, 8 cella 512×384 | A mozdony 8 generációja (`HDEP.LOCOT` sorrendben). | Lásd lent. |
+| 43 | `iso_wagon.png` | 640×256 | 2 cella 320×256 | 0: acél nyitott kocsi (**T**: piros és kék a tintből); 1: fa nyitott kocsi. | Ugyanaz az állás, mint a mozdonyé. Hossz 5,9 m, szélesség 2,6 m, magasság 2,4 m. **Kerekek nélkül**, felül nyitott, üres: a rakományt a kód tölti. |
+| 44 | `iso_plant.png` | 1024×512 | ✱, 3 cella | A szalag gépei (`hd2dplant`): feladó garat (~3 × 3 × 3,5 m, 320×320), törő-osztályozó (~4 × 3 × 3 m, 384×320), hajtófej (~2,5 m³, 256×256). | Szürke acélház szegecsekkel, sárgaréz peremmel, sárga-fekete csíkkal, a szalag (x) irányában. A **lendkerék és a szíjtárcsa nélkül**: azokat a kód forgatja (`base_parts.wheel` nyírva). |
+| 45 | `iso_worker.png` | 512×256 | ✱, 8 × 2 cella, 64×128 | A depó munkásai (6 ingajárat). | Lásd lent. |
+| 46 | `iso_props.png` | 512×512 | ✱, atlasz | Lombos fa (192×256), lámpaoszlop 5 m (64×192), kerítéselem x- és y-irányban (2 × 128×96), markoló nyitva és zárva (2 × 96×96). | Izometrikus, a fenti vetítéssel. A fenyő a meglévő `tree_pine`. |
+| 47 | `iso_crate.png` | 256×128 | ✱, 2 cella 128² | Ládarakás és hordócsoport a műhely és az iroda mellé. | Izometrikus kis díszek. |
+
+**A mozdonyok (42.).**
+- Állás: a **hossztengely a világ y tengelyén** fut. A képen balról-lentről jobbra-fel emelkedik, 26,565°-ban; az **orr jobbra-fent** van. A jobb-elülső hosszoldal látszik.
+- Generációk és hosszak:
+
+  | # | Típus | Hossz |
+  |---|---|---|
+  | 0 | rozsdás tolató gőzös | 7,6 m |
+  | 1 | tenderes gőzös | 10,4 m |
+  | 2 | expressz-gőzös | 11,6 m |
+  | 3 | dízel tolató | 8,4 m |
+  | 4 | fővonali dízel | 10,6 m |
+  | 5 | villanymozdony (felengedett áramszedővel) | 10,2 m |
+  | 6 | nagysebességű | 11,6 m |
+  | 7 | fúziós lebegő | 11 m |
+
+- Szélesség 3 m, magasság ≤ 4,6 m.
+- **A hajtókerekek és a rudazat nélkül**, csak sötét kerékívekkel. Ezeket a kód forgatja, ahogy most (`base_parts.wheel` + rúd-spriteok az oldal síkjába nyírva).
+- A füst és a gőz nem kell a képre: azt az `fx_atlas` adja.
+
+**A munkások (45.).**
+- Egy kb. 1,8 m-es alak (≈ 58 px + sisak), a talppont minden cellában (32, 120).
+- 0. sor: **felénk** sétál (balra-le néz). 1. sor: **tőlünk** sétál (jobbra-fel néz). A másik két átló a vízszintes tükrözés.
+- Oszlopok:
+
+  | Oszlop | Tartalom |
+  |---|---|
+  | 0 | áll |
+  | 1–4 | séta-fázisok |
+  | 5 | lapátol |
+  | 6 | csavarkulccsal dolgozik |
+  | 7 | integet |
+
+- Narancs munkaruha, sárga sisak. A peremfény és az árnyék a kódé.
+
+**Ami nem lesz kép a depóban:**
+
+| Elem | Megoldás |
+|---|---|
+| Műhely, iroda | dobozok `bld_brick` / `bld_wood` / `bld_roof` lapokkal |
+| Konténerek | `bld_panel`, a 4 szín tint |
+| Ablakok, kapuk | `base_parts.win` / `door`, nyírva; éjjel meleg tint + additív derengés |
+| Toronydaru tornya | `bld_lattice` a két látható lapon |
+| Gém | `bld_lattice` egy függőleges síkban. A sík az elfordulással (θ) együtt forog; a 4 csúcsát képkockánként a kód számolja, foglalás nélkül. |
+| Sínek | `rail_track` a talajra feszítve |
+| Fenyők | `tree_pine` |
+| Lámpafény, ablakfény, gőz, füst | `fx_atlas` |
+| Ércrögök a szalagon | `fx_atlas` szemcse |
+| Feliratok és címkék | `Text` / C2D, mint most |
+
+### Teljesítmény és memória
+
+- Az új képek nyersen kb. **15 MB** (a 42. maga 6,3 MB), mipmappel kb. 20 MB.
+- **A depó-képek csak a depó első megnyitásakor töltődnek be.**
+- A depó mozdulatlan rétege (talaj, épületek, konténerek, fák) egy `RenderTexture`-be sül. Újrasütés csak szint-, nyelv-, lámpa- vagy méretváltáskor történik, mint most a C2D gyorsítótár.
+- Képkockánként csak a mozgó elemek frissülnek: szalag, vonat és kerekek, daru, munkások, gőz, fények.
+- A depó külön vászon (`DG`), ezért a Pixi-kép ide külön beillesztéssel kerül.
+- Pixi nélkül, illetve amíg nincs meg mind a 12 kép, a mostani C2D-dioráma marad.
