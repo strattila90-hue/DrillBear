@@ -25,7 +25,7 @@ const TX={
  vOver:'⚠ Túlterhelt szellőzés: a kipufogógáz fogyasztja a kabin oxigénjét, a motor teljesítménye csökken. Vegyél vissza a fordulatból!',
  o2Low:'⚠ Kevés a kabinlevegő: a gép lassít. Csökkentsd a terhelést, szellőztess, vagy indulj a felszín felé.',o2Crit:'🆘 Kritikus oxigénszint! A gép csak vánszorog – menj feljebb vagy állj le szellőztetni.',
  h75:'🌡 A hidraulikaolaj melegszik (75 °C fölött): csökken a nyomaték.',h95:'🔥 A hidraulika túlmelegedett (95 °C fölött): szivárog az olaj! Vegyél vissza, vagy menj haza javítani.',leak:'🛢 Hidraulikaszivárgás: a bázison javítható.',
- g300:'⚠ Metán a járatban (300 ppm fölött): nő a szellőzési terhelés.',g700:'🔥 Robbanásveszélyes gázkoncentráció (700 ppm fölött)! Csökkentsd a fordulatot, szellőztess, vagy válts elektromos üzemre.',
+ gas300:'⚠ Metán a járatban (300 ppm fölött): nő a szellőzési terhelés.',gas700:'🔥 Robbanásveszélyes gázkoncentráció (700 ppm fölött)! Csökkentsd a fordulatot, szellőztess, vagy válts elektromos üzemre.',
  ign:'💥 Gázgyulladás! A láng végigcsapott a járaton – a páncél sérült, a gáz kiégett.',wIn:'💧 Vízbetörés: nyomás alatti rétegvíz tör a járatba.',
  vented:'💨 Szellőztetés: a gáz nagy része kiszellőzött.',ventWait:'💨 A szellőztetés még tölt – várj egy kicsit.',elWarn:'⚡ Az elektromos hajtás hatásfoka romlik: forró kőzet vagy nedvesség.'};
 const EX={steam:1.25,diesel:1,turbine:.85,nuclear:0,electric:0,solar:0};

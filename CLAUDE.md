@@ -28,6 +28,8 @@
 > A régi globális nézetek (`HR` MPa-ban, `PT` GPa-ban, a katalógus MW/MJ/t egységei) a modulok és mentések kompatibilitása miatt maradnak; új fizikai kód SI-ben számoljon, és a határon váltson a `UNIT` értékeivel.
 > A `calc()` új objektumot ad; a forró ciklusban `calc(o)` írjon újrahasznosított objektumba (`mkCalc()`).
 >
+> **PixiJS v7 átállás (folyamatban, `claude/pixi-v7-1797399306` ág):** a teljes műszaki átadás – állapot, szabályok, elkészült és hátralévő lépések, tesztparancsok – a `docs/HANDOFF_PIXI_V7.md`-ben van; folytatás előtt azt olvasd el.
+>
 > A meglévő kód többi része a lapos `js/` mappában él. Az alábbi rétegzés **új kódra és érdemi átírásra** kötelező; a meglévő fájlokat ne mozgasd át külön, jóváhagyott terv nélkül (lásd 4.1 és 4.2).
 
 1. **Szétválasztás (Separation of Concerns):**

@@ -1,0 +1,54 @@
+/* data/gfxmach.js – a PixiJS fúrógép (5. lépés) állandói. CLAUDE.md 2.1 data/: csak adat, befagyasztva.
+   A gép rendszere méterben (a mach() koordinátái): x előre (+, a fej felé), y lefelé. A test keretét a TBM-lift (TBM.L) nélkül adjuk
+   meg („hajótest-rendszer”), a futómű a gép saját rendszerében marad – ugyanúgy, mint a Canvas2D rajzban (index.html mach()).
+   A 8 végleges kép @2x, 64 px/m (assets/gfx). A geometria a Dioráma C2D rajzából (js/vart.js, js/tracks.js, data/theme.js) van mérve. */
+(function(W){
+'use strict';
+const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};
+W.GMDATA=F({
+ DIR:'assets/gfx/',
+ PPM:64,                     // a végleges képek felbontása, képpont/méter
+ // a 8 végleges kép (mind kell az aktiváláshoz – addig a gép a régi Canvas2D rajz marad)
+ FILES:{body:'mach_body.png',trim:'mach_trim.png',dirt:'mach_dirt.png',link:'track_link.png',
+  road:'wheel_road.png',sprk:'wheel_sprocket.png',cone:'head_cone.png',flute:'head_flutes.png'},
+ REPEAT:{link:true,flute:true},// csempézett (UV-görgetett) képek
+ // képméretek (a helyettesítők is ekkorák; a teszt ezeket ellenőrzi a PNG-fejlécben)
+ PH:{body:[1168,288],trim:[1168,288],dirt:[1168,288],link:[64,64],road:[80,80],sprk:[96,96],cone:[192,192],flute:[128,64]},
+ PH_SEED:4242,
+ // test, díszítés, kosz: a kép bal felső sarka a hajótest-rendszerben (m)
+ BODY_X0:-14.6,BODY_Y0:-2.15,
+ // páncélszintenkénti színezés (S.u.h 0..9): a Pixi a tint-et SZORZÓKÉNT alkalmazza → fehér + 12% a szint színe (js/lvskin.js LVS.col);
+ // a kép már a végleges sötét acél, ezért nem sötétítünk tovább (a korábbi sötét tint okozta a "sötét fátylat")
+ BODY_TINT:[0xf3e9e4,0xf1eeec,0xf8f4e9,0xf6f7f8,0xf3f6f9,0xe9eaeb,0xf7fdfe,0xe6e7e8,0xf6efff,0xffefe4],
+ DIRT_MAX:.9,                // a kosz-réteg (szürke, szorzó keverés; fehér = tiszta) erőssége teljesen sáros gépen (HMUD.v = 1)
+ OUTL_TINT:0x0b0d10,         // a sötét körvonal (mint a C2D OUTL)
+ OUTL_DIRS:4,                // átlós eltolások száma
+ // lánctalp (js/vart.js track: r, cyT, láncszem-osztás; data/theme.js SUSPV)
+ TRK_R:.45,TRK_CY:1.55,
+ LINK_M:.868,                // egy csempe (2 láncszem) hossza a lánc mentén, m (2 × 0,434)
+ LINK_TINT:0xd9b48c,          // lánctagok: enyhe bronz-réz szorzó (a Canvas2D réz-lánc árnyalata; szorzó, ezért világos)
+ WHEEL_TINT:0xeee0cf,         // futó-, hajtó- és feszítőkerék: halványabb meleg réz, hogy a lánccal egy anyagnak hasson
+ LINK_H_M:.868,              // a csempe magassága, m (a lánc sávja a csempe közepén)
+ TRK_SEG:72,                 // a lánc hurokjának pontjai forgóvázanként
+ TRK_SAG:.04,                // a felső szakasz belógása, m
+ CLIP_X0:-13,CLIP_W:16,CLIP_Y0:-9,CLIP_DY:10.5,CLIP_DK:4,CLIP_H:12,// behúzott futómű: a C2D vágótéglalapja (trackDraw)
+ ROAD_PIV:[40,40.1],ROAD_R_PX:34.36,// futógörgő: a kerék közepe és sugara a képen
+ ROAD_R_M:.34,ROAD_ROT_M:.31,     // futógörgő sugara (SUSPV.W_R), forgás: trk / 0,31 rad
+ SPRK_PIV:[48,48.2],SPRK_R_PX:46, // hajtókerék: közép, fogcsúcs-sugár a képen
+ SPRK_R_M:.54,SPRK_ROT_M:.45,     // hajtókerék sugara, forgás: trk / 0,45 rad
+ IDLER_R_M:.45,IDLER_ROT_M:.46,   // vezetőkerék (elöl): a lánc ívének sugara; forgás: trk / 0,46 rad
+ // fej (js/vart.js head doboz; a löket a gép x tengelyén tolja)
+ HEAD_X0:-1.75,HEAD_Y0:-2,HEAD_W:2.45,HEAD_H:4,
+ FLUTE_TILE_M:2,             // a horony-csempe magassága a fejen, m
+ FLUTE_REV_PX:128,           // tilePosition.x = SPIN.ph / 2π · 128 (képpont)
+ FLUTE_HALF_PX:16,           // fél horony-periódus a csempén (128 px = 4 periódus)
+ FLUTE_BLUR_A:.5,            // nagy fordulaton: fél periódussal eltolt második réteg átlátszatlansága × SPIN.blur
+ // fúrófej-szintenkénti színezés (S.u.f 0..9): fehér + 30% a szint színe
+ HEAD_TINT:[0xe1c9bd,0xdcd6cf,0xeee3c9,0xeaecee,0xe2eaf1,0xc9cacd,0xebfafc,0xc1c2c4,0xe7d8ff,0xffd7ba],
+ // izzás: a vágóél hőmérséklete (S.gm.ct, °C) az ironbow skálán (data/bridge.js IRON), erőssége a hő (0..1)
+ GLOW_LO_C:150,GLOW_HI_C:1100,GLOW_MIN:.02,GLOW_E0:.2,GLOW_E1:.6,GLOW_BASE:.35,GLOW_IR0:.5, // az ironbow-skála felső fele (vörös → sárga → fehér): izzó fém, nem hőkamera-lila
+
+ // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
+ PAD_PX:4
+});
+})(typeof window!=='undefined'?window:globalThis);

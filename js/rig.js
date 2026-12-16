@@ -134,6 +134,10 @@ RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.h
   x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-38,Y0-84,96,20);x.fillStyle='#ffd66e';x.font='bold 8px Georgia';x.textAlign='center';x.fillText('SG-3 fúróállomás',sx+10,Y0-75);x.fillText('építhető · érintsd meg',sx+10,Y0-67);x.textAlign='left';
   RIG.hit={x:sx-40,y:Y0-90,w:110,h:90};return}
  const H=60+lv*14,bw=14+lv*2;
+ /* v7.0 7b: Pixi-módban a csarnok, a torony, a csigasor és a tábla a js/gfxsite.js képe; itt csak a füst, a jelzőfény, a fények és a kattintás */
+ if(W.GSITE&&GSITE.drew('rig')){x.fillStyle='rgba(120,120,130,.45)';for(let i=0;i<3;i++){const k=(V.ts/900+i/3)%1;x.beginPath();x.arc(sx+58+k*8,Y0-24-k*26,2+k*5,0,7);x.fill()}
+  x.fillStyle=Math.floor(V.ts/500)%2?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
+  if(night){V.lamp(sx,Y0-40,140,.8);V.GL.push({x:sx,y:Y0-33-H,r:26,c:'255,60,40',i:.5})}RIG.hit={x:sx-40,y:Y0-52-H,w:104,h:52+H};return}
  // fűtött fúrócsarnok (sarkvidéki kivitel) + szivattyúház
  x.fillStyle='#c73a2c';x.fillRect(sx-30,Y0-26,60,23);x.fillStyle='#e8e2d6';x.fillRect(sx-30,Y0-28,60,3);x.fillStyle=night?'#ffe08a':'#7cc6e8';for(let i=0;i<4;i++)x.fillRect(sx-24+i*14,Y0-20,8,6);
  x.fillStyle='#3d6fa8';x.fillRect(sx+32,Y0-18,30,15);x.fillStyle='#e8e2d6';x.fillRect(sx+32,Y0-20,30,2);

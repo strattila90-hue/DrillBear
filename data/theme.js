@@ -62,7 +62,9 @@ W.THEMEDATA=Object.freeze({
   L:Object.freeze(['far','mt','wood','pine']),PF:Object.freeze([.04,.09,.17,.3]),DY:Object.freeze([-34,0,2,6]),// rétegek, parallaxis, függőleges eltolás (v6.13: + távoli, párás erdősáv)
   H:Object.freeze({far:150,mt:190,wood:104,pine:78}),PINES:150,WOODS:170,
   // v6.13 dioráma-mélység: légperspektíva (a rétegek alja a párába vész; a csempébe sütve, képkockánként ingyen), sziklapárkányok, előhegyi fasor
-  LZ:Object.freeze([.3,.45,.65,.85]),// v6.13: rétegenként a kameranagyítás ennyiedik hatványa hat (a távoli réteg alig nő a közelítéssel – dioráma-mélység)
+  LZ:Object.freeze([.3,.45,.65,.85]),
+  // v7.0 7b-3: távoli kamerán (zo<FAR_ZO[0]) a hegyrétegek fokozatosan (smoothstep) alacsonyabbak, hogy a nap delelő pályája kilásson; FAR_ZO[1]-nél teljes a süllyesztés, közelről (zo>=1) változatlan
+  FAR_ZO:Object.freeze([1,.7]),FAR_DROP:Object.freeze([.42,.5,.25,0]),// v6.13: rétegenként a kameranagyítás ennyiedik hatványa hat (a távoli réteg alig nő a közelítéssel – dioráma-mélység)
   HAZE:['#2a3a55','#c4d3e0'],HAZE_A:Object.freeze({far:.55,mt:.34,wood:.5,pine:0}),HAZE_TOP:.25,WOOD_MIX:.42,
   STRATA:4,STRATA_A:.2,STRATA_L:'rgba(255,255,255,.1)',FOOT:90,FOOT_H:.13,PINE_VAR:.35,
   TEETH:5,TOOTH:.035,DETAIL_PX:14,UNDER:'rgba(0,0,0,.22)',// v6.11 fenyő: ágszél-fogak száma, mélysége (a fa magasságához), részletek ettől a magasságtól (px), alsó árnyék

@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.0 – PixiJS (WebGL) graphics engine
+- **New graphics engine**: the rock layers, tunnel walls, caves, ore veins, fluids, the machine, the particles, the surface (sky, mountains, base buildings, train) and the isometric depot diorama are now drawn with PixiJS v7 (WebGL), from the bundled local copy – no CDN, works offline. It is on by default; on devices without WebGL, after repeated GPU context losses, or when compositing is measurably too slow, the game switches back to the Canvas2D renderer by itself. It can also be turned off in Settings → Display and graphics.
+- **Depot**: new wagons and locomotive art, window glow at night (dimmer with Calm view), no flash when reopening the depot after its textures were released. The depot's 12 images are now cached for offline use, so the first offline visit shows the full picture; they are uploaded to the GPU only when the depot is opened.
+- **Diagnostics** (Settings → Run diagnostics): device and GPU name without personal data, an *estimated* GPU texture memory, WebGL context-loss counter, depot bake/release statistics, active renderer with the fallback reason, and frame-time measurements (average, p95, max, hitches) for the depot, the depot reopen and sustained play. The report is copied as text, in Hungarian or English.
+- **Fixes**: the methane warning no longer shows "undefined"; baked buildings are restored after a WebGL context loss.
+
 ## v6.15 – Seismic sonar bridge, ore veins, spinning drill head, suspension
 - **Control bridge (C key or the bridge button)**: a curved seismic sonar shows the rock layers, caves, water, magma and ore veins ahead of the machine, live, with travelling wavefronts and a fading echo. Below it, an armoured thermal-camera periscope shows the spinning drill head and its sparks, coloured by the cutter-edge temperature. At the bottom, a brass-and-steel console with RPM, cutter temperature and vein gauges and warning lamps shakes gently with the RPM while drilling (still with Calm view). The floating buttons and HOME never cover the sonar or the periscope, also on small phones.
 - **Ore veins**: a deterministic vein field (the same for every world seed) runs through the rock. Drilling through a vein gives ×2.5 extra yield of the layer's best mineral; a new vein is announced with a message, a sound and a short vibration.

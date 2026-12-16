@@ -4,7 +4,9 @@ const UP={d:2,h:3,f:3,t:2,c:2,g:2};
 /* Futtatás: node tests/run.js   (nincs külső függőség). Logikát és kivételeket ellenőriz – megjelenést, érintést, hangot nem. */
 const {boot:boot0}=require('./harness');
 // a mechanika-tesztek a régi kezdőgéppel (gőzgép, acélpáncél, acélfogas fej …) indulnak; a rozsdás 1. szintű kezdést a {rusty:1} kéri
-const boot=(o={})=>{const g=boot0(o);if(!o.store&&!o.rusty){const S=g.T.S;for(const k in UP)S.u[k]=UP[k];S.hf=S.u.f}return g};
+// rögzített világmag (gáz- és vízzsebek): a teszt-világ determinisztikus; a betöltött mentés (o.store) a saját magját tartja (7b-4)
+const {GAS_FREE_SEED}=require('./harness');
+const boot=(o={})=>{if(!o.store&&o.seed===undefined)o=Object.assign({},o,{seed:GAS_FREE_SEED});const g=boot0(o);if(!o.store&&!o.rusty){const S=g.T.S;for(const k in UP)S.u[k]=UP[k];S.hf=S.u.f}return g};
 let pass=0,fail=0;const only=process.argv[2]&&!/^\d+\/\d+$/.test(process.argv[2])?process.argv[2]:undefined;let grp='',gi=-1;const SH=(process.env.SHARD||(/^\d+\/\d+$/.test(process.argv[2]||'')?process.argv[2]:'')).split('/').map(Number);const shardOn=SH.length===2&&SH[1]>0;
 const group=n=>{grp=n;gi++;console.log('\n'+n)};
 function t(name,fn){if(only&&!grp.toLowerCase().includes(only.toLowerCase()))return;if(shardOn&&gi%SH[1]!==SH[0])return;try{fn();pass++;console.log('  ✓',name)}catch(e){fail++;console.log('  ✗',name,'→',e.message)}}
@@ -847,4 +849,9 @@ require('./know615')({group,t,eq,near,ok,boot});
 require('./susp615')({group,t,eq,near,ok,boot});
 require('./bitspin615')({group,t,eq,near,ok,boot});
 require('./bridge615')({group,t,eq,near,ok,boot});
+require('./gfx700')({group,t,eq,near,ok,boot});
+require('./gfxworld700')({group,t,eq,near,ok,boot});
+require('./gfxmach705')({group,t,eq,near,ok,boot});
+require('./gfxsurf707')({group,t,eq,near,ok,boot});
+require('./diag7b5')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

@@ -46,15 +46,16 @@ const DFX={G,GS,ck:0,gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#00
  colors(hc){if(hc===DFX.col)return;DFX.col=hc;try{DFX.C[0]=mix(hc,'#fff4dc',.6);DFX.C[1]=mix(hc,'#000000',.55);DFX.C[2]=mix(hc,'#1c120b',.8)}catch(e){DFX.C[0]=DFX.C[1]=DFX.C[2]='#6b5a44'}
   try{if(typeof document==='undefined'||!document.createElement)return;const c=DFX.spr||document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return;g.clearRect(0,0,64,64);
    const p=hc&&hc.length===7?[1,3,5].map(k=>Math.round(parseInt(hc.substr(k,2),16)*(1-DUST_W)+DUST_RGB[k>>1]*DUST_W)).join(','):'210,195,170',r=g.createRadialGradient(32,32,0,32,32,32);
-   r.addColorStop(0,'rgba('+p+',.9)');r.addColorStop(.55,'rgba('+p+',.45)');r.addColorStop(1,'rgba('+p+',0)');g.fillStyle=r;g.fillRect(0,0,64,64);DFX.spr=c}catch(e){}},
+   DFX.dC='rgb('+p+')'/* a Pixi-részecskék porszíne (js/gfxfx.js) */;r.addColorStop(0,'rgba('+p+',.9)');r.addColorStop(.55,'rgba('+p+',.45)');r.addColorStop(1,'rgba('+p+',0)');g.fillStyle=r;g.fillRect(0,0,64,64);DFX.spr=c}catch(e){}},
  world(V){if(!V||!V.lw||!V.x)return;const live=DFX.on();let any=live;if(!any)for(let i=0;i<N_GR;i++)if(G[i*GS+3]>0){any=true;break}if(!any)return;
   const x=V.x,K=V.K||10,so=W.GRD&&isFinite(GRD.st)?GRD.st:0/* a tolóhenger lökete: a fej ennyivel előrébb van */,q0=V.lw(so,0),qa=V.lw(so+1,0),qb=V.lw(so,1),ox=q0[0],oy=q0[1],ax=qa[0]-ox,ay=qa[1]-oy,bx=qb[0]-ox,by=qb[1]-oy;
   let hc='#8a7356';try{hc=layer(S.depth)[4]}catch(e){}DFX.colors(hc);
+  /* PixiJS 6. lépés: ha a részecskeréteg fut, a por és a szemcsék az atlaszból (js/gfxfx.js), itt csak a helyük kerül a poolba */const PX=!!(W.GFXP&&GFXP.want());
   // por (a szemcsék mögött)
   if(DFX.spr){for(let i=0;i<N_PF;i++){const o=i*PS;if(P[o+3]<=0)continue;const k=P[o+2]/P[o+3],r=(PF_R0+(PF_R1-PF_R0)*k)*K,a=P[o]-k*1.6,b=P[o+1]*(BORE_R*.7+k*.6);
-   x.globalAlpha=(1-k)*(live?.9:.5);x.drawImage(DFX.spr,ox+a*ax+b*bx-r,oy+a*ay+b*by-r,r*2,r*2)}x.globalAlpha=1}
+   const al=(1-k)*(live?.9:.5);if(PX){GFXP.puff(ox+a*ax+b*bx,oy+a*ay+b*by,r,al,k);continue}x.globalAlpha=al;x.drawImage(DFX.spr,ox+a*ax+b*bx-r,oy+a*ay+b*by-r,r*2,r*2)}x.globalAlpha=1}
   // szemcsék
-  for(let i=0;i<N_GR;i++){const o=i*GS,l=G[o+3];if(l<=0)continue;const a=G[o],b=G[o+1],s=G[o+4];x.globalAlpha=cl(l/.5,0,1);x.fillStyle=DFX.C[G[o+5]|0];
+  for(let i=0;i<N_GR;i++){const o=i*GS,l=G[o+3];if(l<=0)continue;const a=G[o],b=G[o+1],s=G[o+4];if(PX){GFXP.grain(ox+a*ax+b*bx,oy+a*ay+b*by,s,G[o+5],cl(l/.5,0,1),i);continue}x.globalAlpha=cl(l/.5,0,1);x.fillStyle=DFX.C[G[o+5]|0];
    x.fillRect(ox+a*ax+b*bx-s*.5,oy+a*ay+b*by-s*.5,s,s)}
   x.globalAlpha=1},
  reset(){G.fill(0);P.fill(0);DFX.env=0;DFX.acc=DFX.pacc=0}};

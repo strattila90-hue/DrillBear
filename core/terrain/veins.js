@@ -12,7 +12,7 @@ const SG=new Float64Array(8);   // az utolsó cella ere: cx, cd, ux, ud, hl, w, 
 // 32 bites egész hash → [0, 1)
 function hs(i,j,b,s,k){let h=Math.imul(i|0,0x27d4eb2d)^Math.imul(j|0,0x165667b1)^Math.imul(b+1|0,0x9e3779b1)^Math.imul(s|0,0x85ebca77)^Math.imul(k+7|0,0xc2b2ae3d);
  h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return (h>>>0)/4294967296}
-const VEINS={
+const VEINS={SG,
  r:0,id:0,b:0,       // az utolsó at() eredményének ér-választója (0…1), azonosítója és sávja
  band(d){if(!(d>=0)||!Number.isFinite(d))return 0;const q=d/K.VEIN_D0_M;return q<2?0:Math.min(30,Math.floor(Math.log2(q)))},
  cs(d){return K.VEIN_CELL0_M*Math.pow(2,VEINS.band(d))},

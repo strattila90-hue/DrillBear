@@ -75,13 +75,15 @@ const CAV={T,cache:new Map(),
    const px=cx+Math.cos(a)*c.rx*K*w*sc,py=cy+Math.sin(a)*c.ry*K*w*sc*(Math.sin(a)>0?.82:1);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()},
  draw(V){if(!V||!V.SX||V.ry==null)return;const x=V.x,K=V.K||10,w=V.w,h=V.h,F=CAV.found(),T0=(V.ts||0)/1e3,q=W.Gov?Gov.q:1;
   const x0=V.rx-(w/2)/K-80,x1=V.rx+(w/2)/K+80,d0=V.ry-(h/2)/K-60,d1=V.ry+(h/2)/K+60;if(d1<5)return;
+  /* v7.0: PixiJS módban a barlangfalak és a tó/láva itt kerülnek a világpufferbe (js/gfxworld.js cavePass) */if(W.GW&&GW.cav)try{GW.cavePass(x)}catch(e){if(W.DBG)DBG.err='gw-cave: '+(e.message||e)}
   for(const c of CAV.near(x0,x1,d0,d1)){const near=Math.hypot(c.x-S.x,c.d-S.depth)<160+c.rx;if(!F[c.id]&&!near)continue;
    const cx=V.SX(c.x),cy=V.SY(c.d),RX=c.rx*K,RY=c.ry*K;x.save();try{
    // üreg: sötét belső, a kőzet pereme kiemelve
-   CAV.blob(x,c,V,1.06);x.fillStyle='rgba(0,0,0,.35)';x.fill();
-   CAV.blob(x,c,V,1);const g=x.createRadialGradient(cx,cy-RY*.3,RX*.1,cx,cy,Math.max(RX,RY));
+   /* v7.0: PixiJS módban a barlangfal és a tó/láva a WebGL-rétegből jön (js/gfxworld.js) – itt csak a perem és a díszek */const pg=!!(W.GW&&GW.cav);
+   if(!pg){CAV.blob(x,c,V,1.06);x.fillStyle='rgba(0,0,0,.35)';x.fill()}
+   CAV.blob(x,c,V,1);if(!pg){const g=x.createRadialGradient(cx,cy-RY*.3,RX*.1,cx,cy,Math.max(RX,RY));
    const pal={art:['#2a1d14','#0d0907'],fun:['#0f2522','#050b0a'],lake:['#0c1a24','#05090c'],cry:['#1f1430','#08050d'],ali:['#141a20','#06080a'],hell:['#4a1206','#140402']}[c.t];
-   g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fill();x.strokeStyle='rgba(255,230,190,.16)';x.lineWidth=Math.max(1,K*.18);x.stroke();
+   g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fill()}x.strokeStyle='rgba(255,230,190,.16)';x.lineWidth=Math.max(1,K*.18);x.stroke();
    x.save();try{CAV.blob(x,c,V,1);x.clip();
    const fn=CAV['d_'+c.t];if(fn)fn(x,c,V,cx,cy,RX,RY,K,T0,q)}finally{x.restore()}}finally{x.restore()}}},
  // cseppkövek (közös)
@@ -103,8 +105,8 @@ const CAV={T,cache:new Map(),
   x.fillStyle='rgba(160,255,230,.7)';for(let i=0;i<(q>0?18:8);i++){const ph=(T0*.12+h1(i))%1,px=cx+(h1(i*7+c.x)-.5)*1.6*RX+Math.sin(T0+i)*K*.6,py=cy+RY*(.8-1.6*ph);x.globalAlpha=Math.sin(ph*3.14);x.fillRect(px,py,1.6,1.6)}x.globalAlpha=1;
   V.lamp&&V.lamp(cx,cy,Math.max(RX,RY)*1.1,.35)},
  d_lake(x,c,V,cx,cy,RX,RY,K,T0){CAV.stal(x,c,cx,cy,RX,RY,K,'#22313a',10);const wy=cy+RY*.15;
-  const g=x.createLinearGradient(0,wy,0,cy+RY);g.addColorStop(0,'rgba(60,140,190,.75)');g.addColorStop(1,'rgba(8,30,50,.95)');x.fillStyle=g;x.fillRect(cx-RX*1.2,wy,RX*2.4,RY*1.2);
-  x.strokeStyle='rgba(190,235,255,.55)';x.lineWidth=1;for(let i=0;i<5;i++){const yy=wy+2+i*K*.5,sh=Math.sin(T0*1.3+i)*K*2;x.globalAlpha=.6-i*.1;x.beginPath();x.moveTo(cx-RX*.8+sh,yy);x.lineTo(cx+RX*.6+sh,yy);x.stroke()}x.globalAlpha=1;
+  if(!(W.GW&&GW.cav)){/* v7.0: PixiJS módban a víz shaderből (js/gfxfluid.js) */const g=x.createLinearGradient(0,wy,0,cy+RY);g.addColorStop(0,'rgba(60,140,190,.75)');g.addColorStop(1,'rgba(8,30,50,.95)');x.fillStyle=g;x.fillRect(cx-RX*1.2,wy,RX*2.4,RY*1.2);
+  x.strokeStyle='rgba(190,235,255,.55)';x.lineWidth=1;for(let i=0;i<5;i++){const yy=wy+2+i*K*.5,sh=Math.sin(T0*1.3+i)*K*2;x.globalAlpha=.6-i*.1;x.beginPath();x.moveTo(cx-RX*.8+sh,yy);x.lineTo(cx+RX*.6+sh,yy);x.stroke()}x.globalAlpha=1}
   // csepegés
   const dp=(T0*.7)%1,dx=cx+RX*.2;x.fillStyle='rgba(200,240,255,.9)';x.fillRect(dx,cy-RY*.9+(wy-cy+RY*.9)*dp,1.5,3);if(dp>.92){x.strokeStyle='rgba(200,240,255,.6)';x.beginPath();x.ellipse(dx,wy+1,K*(dp-.9)*20,K*(dp-.9)*5,0,0,7);x.stroke()}},
  d_cry(x,c,V,cx,cy,RX,RY,K,T0,q){const n=q>0?16:9;
@@ -122,8 +124,8 @@ const CAV={T,cache:new Map(),
   V.lamp&&V.lamp(cx,cy,Math.max(RX,RY),.4)},
  d_hell(x,c,V,cx,cy,RX,RY,K,T0,q){// lávató, lávazuhatagok, obszidiánkapu izzó rúnákkal, felszálló parázs
   const ly=cy+RY*.45,pulse=.8+.2*Math.sin(T0*1.7);
-  let g=x.createLinearGradient(0,ly,0,cy+RY);g.addColorStop(0,`rgba(255,190,60,${.95*pulse})`);g.addColorStop(.3,'rgba(240,80,10,.95)');g.addColorStop(1,'rgba(90,10,0,1)');x.fillStyle=g;x.fillRect(cx-RX*1.2,ly,RX*2.4,RY);
-  x.strokeStyle='rgba(255,240,180,.6)';x.lineWidth=1.2;for(let i=0;i<6;i++){const sx=Math.sin(T0*.8+i)*K*3;x.beginPath();x.moveTo(cx-RX*.9+i*RX*.32+sx,ly+3+i%2*4);x.lineTo(cx-RX*.75+i*RX*.32+sx,ly+3+i%2*4);x.stroke()}
+  let g;if(!(W.GW&&GW.cav)){/* v7.0: PixiJS módban a lávató shaderből (js/gfxfluid.js) */g=x.createLinearGradient(0,ly,0,cy+RY);g.addColorStop(0,`rgba(255,190,60,${.95*pulse})`);g.addColorStop(.3,'rgba(240,80,10,.95)');g.addColorStop(1,'rgba(90,10,0,1)');x.fillStyle=g;x.fillRect(cx-RX*1.2,ly,RX*2.4,RY);
+  x.strokeStyle='rgba(255,240,180,.6)';x.lineWidth=1.2;for(let i=0;i<6;i++){const sx=Math.sin(T0*.8+i)*K*3;x.beginPath();x.moveTo(cx-RX*.9+i*RX*.32+sx,ly+3+i%2*4);x.lineTo(cx-RX*.75+i*RX*.32+sx,ly+3+i%2*4);x.stroke()}}
   for(const s of[-.7,.75]){const fx=cx+RX*s,fw=K*(1.4+.4*Math.sin(T0*3+s));g=x.createLinearGradient(fx-fw,0,fx+fw,0);g.addColorStop(0,'rgba(255,90,10,0)');g.addColorStop(.5,'rgba(255,170,40,.95)');g.addColorStop(1,'rgba(255,90,10,0)');x.fillStyle=g;x.fillRect(fx-fw,cy-RY,fw*2,ly-cy+RY);if(V.GL)V.GL.push({x:fx,y:(cy-RY+ly)/2,r:K*10,c:'255,110,30',i:.3})}
   // obszidiánkapu
   const gx=cx,gy=ly,GW=RX*.42,GH=RY*1.1;x.fillStyle='#120a0c';x.fillRect(gx-GW,gy-GH,GW*.32,GH);x.fillRect(gx+GW*.68,gy-GH,GW*.32,GH);

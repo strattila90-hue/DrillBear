@@ -215,7 +215,7 @@ if(W.on){
  on('frame',dt=>DEP.sync(dt));
  on('tick',()=>{DEP.clampCq();DEP.age()});
  // a felszíni jelenetben: raktár-épület, sín és a vonat (csak díszlet, a játékmenetet nem terheli)
- on('world.back',V=>{const Ys=V.Ys;if(Ys<-60||Ys>V.h+80)return;const K=V.K,x=V.x,X=V.SX;
+ on('world.back',V=>{const Ys=V.Ys;if(Ys<-60||Ys>V.h+80)return;if(W.GSURF&&GSURF.gOn)return;/* v7.0 7. lépés: a vágány, a depócsarnok, a készlet és a vonat a Pixi talaj-menetben (js/gfxbase.js) */const K=V.K,x=V.x,X=V.SX;
   const N=3+lv('v'),wl=3.4,home=30+(N+1)*wl,T=DEP.trainPhase(),pos=home+T.f*620;
   // sín
   // a sín és a vonat a terepen fut (a dombokon is), nem a lapos alapszinten
