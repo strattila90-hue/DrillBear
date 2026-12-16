@@ -80,7 +80,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   if(!dd||!dm||!cc||!cs||!qq||!sx||!ss||!sd||!oo||!ff){MLAY.st.fall++;return false}
   // 2–3. réteg: lánctalp + elülső mozgó részek (a régi sorrendben, egy pufferben)
   const D=g2(dd);if(!D){MLAY.st.fall++;return false}D.clearRect(0,0,sw,sh);D.setTransform(a,b,c,d,e,f);
-  MLAY.o=null;MLAY.cur=2;try{draw(D)}finally{MLAY.cur=0}const o=MLAY.o;if(!o){MLAY.st.fall++;MLAY.stable=0;return false}
+  MLAY.o=null;MLAY.cur=2;if(W.HEADFX)HEADFX.begin(HM);try{draw(D)}finally{MLAY.cur=0}const o=MLAY.o;if(!o){MLAY.st.fall++;MLAY.stable=0;return false}
   // a réz kiegészítők a régi sorrendben a gép után jönnek: a mozgó részekre is ráfednek (csak a meglévő képpontokra)
   if(HM){D.save();D.globalCompositeOperation='source-atop';HM.props(D);D.restore()}
   // 1. réteg: a statikus test – csak állapot- vagy méretváltozáskor
@@ -93,7 +93,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   // a mozgó réteg utófeldolgozása csak a téglalapjain: alfa-maszk, domborítás, színezés (peremfény nélkül)
   const DM=g2(dm),CC=g2(cc),CS=g2(cs),Q=g2(qq),OO=g2(oo),F=g2(ff);D.setTransform(1,0,0,1,0,0);
   DM.clearRect(0,0,sw,sh);DM.save();MLAY.clip(DM,0,0,0);DM.drawImage(dd,0,0,sw,sh,0,0,sw,sh);DM.restore();
-  D.save();MLAY.clip(D,0,0,0);if(typeof DOME==='function')DOME(D,M,0,0);if(HM)HM.grade(D,sw,sh,M,dm,true);D.restore();
+  D.save();MLAY.clip(D,0,0,0);if(typeof DOME==='function')DOME(D,M,0,0);if(HM)HM.grade(D,sw,sh,M,dm,true);/* v6.15 F: a pajzs anyaga és a forgó fej a színezés után */if(W.HEADFX)HEADFX.post(D,M);D.restore();
   // összerakás: statikus test + mozgó réteg; sziluett = statikus sziluett + a mozgó réteg alfája
   CC.clearRect(0,0,sw,sh);CC.drawImage(sx,0,0,sw,sh,0,0,sw,sh);CC.save();MLAY.clip(CC,0,0,0);CC.drawImage(dd,0,0,sw,sh,0,0,sw,sh);CC.restore();
   CS.clearRect(0,0,sw,sh);CS.drawImage(ss,0,0,sw,sh,0,0,sw,sh);CS.save();MLAY.clip(CS,0,0,0);CS.drawImage(dm,0,0,sw,sh,0,0,sw,sh);CS.globalCompositeOperation='source-in';CS.fillStyle=SIL;CS.fillRect(0,0,sw,sh);CS.restore();
@@ -119,7 +119,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   X.clearRect(0,0,sw,sh);X.setTransform(M.a,M.b,M.c,M.d,M.e,M.f);MLAY.cur=1;try{draw(X)}finally{MLAY.cur=0}
   if(HM)HM.props(X);X.setTransform(1,0,0,1,0,0);
   Sg.clearRect(0,0,sw,sh);Sg.drawImage(sx,0,0,sw,sh,0,0,sw,sh);Sg.globalCompositeOperation='source-in';Sg.fillStyle=SIL;Sg.fillRect(0,0,sw,sh);Sg.globalCompositeOperation='source-over';
-  if(typeof DOME==='function')DOME(X,M,0,0);if(HM)HM.grade(X,sw,sh,M,ss);
+  if(typeof DOME==='function')DOME(X,M,0,0);if(HM)HM.grade(X,sw,sh,M,ss);/* v6.15 F: anyagkontraszt a statikus rétegben */if(W.MATFX)MATFX.hull(X,M);
   const nO=MLAY.nO,tqf=MLAY.tqf;Dg.clearRect(0,0,fw,fh);for(let k=0;k<nO;k++){const an=nO===8?k*Math.PI/4:k*Math.PI/2+Math.PI/4;Dg.drawImage(ss,0,0,sw,sh,fx+Math.round(Math.cos(an)*tqf),fy+Math.round(Math.sin(an)*tqf),sw,sh)}
   return true},
  reset(){MLAY.ok=false;MLAY.stable=0;KL.fill(NaN);KB.fill(NaN);TQ.fill(NaN)},

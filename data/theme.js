@@ -186,6 +186,37 @@ W.THEMEDATA=Object.freeze({
  }),
  /* v6.15 B: a hidraulikus felállító ipari darujának elhelyezése (js/hyd.js). Hosszak a gép egységében (m), képpontok a vásznon.
     A daru a terepre (HILL.E) áll; meredek helyen nem jelenik meg; a magassága a nézethez igazodik, a gém csúcsa nem lóg ki. */
+ // v6.15 F: a forgó fúrófej rajza (js/headfx.js) – a kúp a VART fej-sprite geometriája (assets/veh/head*.svg), gépi méterben
+ HEADFX:Object.freeze({
+  XB:-1.5,XT:.42,XTIP:.55,RB:1.85,// a kúp alapja (x), a spirálélek vége (x), a csúcs (x), az alap sugara
+  TW:2.4,NS:14,                   // a spirál csavarodása az alaptól az él végéig (rad), mintapontok élenként
+  DMAX:.2,B0:.1,B1:.45,           // a kirajzolt fázis legfeljebb ennyi élperiódust lép képkockánként; az elmosódás kezdete…teljes értéke
+  STEEL:'#8b97a3',STEEL_A:.85,    // Dioráma-színezés után: az acél visszaállítása ('color' keverés)
+  GROOVE:'#0b0d10',GROOVE_A:.8,   // sötét horony (a kúp felülete az élek között)
+  FLANK:'#4a5560',FLANK_A:.45,    // a felső, fény felé néző oldal
+  EDGE:Object.freeze(['#101215','#a9b4bf','#eef3f7']),// az él: sötét körvonal, acél, fényes csiszolt sáv
+  EDGE_W:Object.freeze([.22,.14,.06]),
+  HOT:Object.freeze(['#3a1006','#ff6a1a','#ffd08a']),// izzó él (a hő szerint keverve)
+  TOOTH:'#f2c14e',TOOTH_D:'#4a3206',TOOTH_R:.1,TOOTH_T:Object.freeze([.1,.32,.54,.76]),// keményfém vágófogak az élen
+  NT:3,TRAIL_K:1.6,TRAIL_A:.6,    // elmosódáskor: a nyomvonal tagjai, hossza (a képkockánkénti lépés szorzója), átlátszósága
+  BLUR_C:'#97a2ad',BLUR_A:.32,    // elmosódó sáv a kúpon
+  GLINT:'#ffffff',GLINT_R:.2,GLINT_TH:.8,// csillanás: szín, méret (m), küszöb (a fényirány és az él normálisának egyezése)
+  LX:-.5,LY:-.86                  // fényirány a képen (balról-felülről)
+ }),
+ // v6.15 F: a géptest anyagai a Dioráma statikus rétegében (js/matfx.js), a réz-színezés után – gépi méterben (a hajótest-sprite szerint)
+ MATFX:Object.freeze({
+  PLATE:'#59636d',PLATE_A:.9,PLATE_M:'#6d7781',PLATE_MA:.55,// sötét edzett acél: 'color' + 'multiply'
+  HULL:Object.freeze([-13.45,-1.72,7.85,3.46]),// a lemezelt felület (x, y, szélesség, magasság)
+  GLASS:'#9cc8de',GLASS_A:.6,WINS:Object.freeze([-9.22,-1.32,3.26,1.1]),// ablakok: üveg-kék visszaállítás
+  SEAM:'#07080a',SEAM_HI:'rgba(255,255,255,.22)',SEAM_W:.05,// mély lemezillesztés: sötét vonal + fényperem
+  SEAMS_X:Object.freeze([-11.0,-7.6]),SEAMS_Y:Object.freeze([-1.38,1.3]),
+  BRASS:Object.freeze(['#4e3706','#b98a1e','#f0c95a','#fff4c4']),// csiszolt sárgaréz: árnyék, alap, fény, csillanás
+  POSTS:Object.freeze([-12.25,-9.35,-5.65]),POST_W:.17,POST_Y:Object.freeze([-1.66,1.74]),// sárgaréz oszlopok
+  RIVET_Y:Object.freeze([-1.5,1.49]),RIVET_X:Object.freeze([-12.95,-6.0,.25]),RIVET_R:.045,// szegecssorok
+  HAZ:Object.freeze(['#f5c400','#111214']),HAZ_W:.2,// veszélyjelző sáv
+  HAZ_HULL:Object.freeze([-5.94,-1.72,.19,3.46]),HAZ_SHIELD:Object.freeze([-4.72,-1.63,.29,3.25]),// a hajótest és a pajzs sávja (x, y, sz, m)
+  SH:Object.freeze([-4.8,-1.8,3.35,3.6]) // a pajzs (az elülső acél visszaállításához)
+ }),
  // v6.15 A: független futómű rajza (js/vart.js, js/suspbind.js) – a fizikai állandók a data/physics.js-ben (SUSP_*, PITCH_*, ROCK_*)
  SUSPV:Object.freeze({
   GAIN:1,          // a görgő-elmozdulás rajzolt nagysága (1 = valódi, m)

@@ -6,36 +6,42 @@
 W.MODS=W.MODS||[];W.MODS.push('bitgfx');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mx=(a,b,t)=>mix(a,b,t);
+/* v6.15 F: a fej (BG.head) gyorsítótárazott gradiensei – állandó kulcsok és modul-szintű gyártók (nincs closure képkockánként) */
+let GX=null,GH=null,GQ=0;
+const KD=[],KN=[];for(let i=0;i<24;i++)KD.push('bgD'+i);for(let i=0;i<9;i++)KN.push('bgN'+i);
+const RIM=[],RING=[];const lc=(A,q,a,b)=>A[q]||(A[q]=mx(a,b,q/8));
+function domeP(x){x.beginPath();x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.closePath()}
+function mkDome(){const g=GX.createLinearGradient(0,-1.85,0,1.85);g.addColorStop(0,GH[0]);g.addColorStop(.45,GH[1]);g.addColorStop(1,GH[2]);return g}
+function mkS1(){const g=GX.createRadialGradient(-1.15,-.7,.05,-1.0,.1,2.2);g.addColorStop(0,'rgba(255,255,255,.42)');g.addColorStop(.3,'rgba(255,255,255,.06)');g.addColorStop(.62,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');return g}
+function mkS2(){const g=GX.createLinearGradient(0,.2,0,1.85);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.38)');return g}
+function mkGl(){const g=GX.createRadialGradient(0,0,0,0,0,.65);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');return g}
+function mkNose(){const h=Math.round(GQ*8)/8,g=GX.createLinearGradient(0,-.35,0,.35);g.addColorStop(0,mx('#d6dadf','#ffb870',h));g.addColorStop(.5,mx('#9aa0a6','#ff8a2a',h));g.addColorStop(1,mx('#3b3f45','#8a3a10',h));return g}
+// lapos (színátmenet nélküli) gömb: árnyék, alap, csillanás
+function flat(x,px,py,r,col){x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.arc(px+r*.12,py+r*.15,r*1.02,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(px,py,r*.92,0,7);x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(px-r*.35,py-r*.38,r*.28,0,7);x.fill()}
 function sphere(x,px,py,r,col,q){if(q<1){x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();return}
  const g=x.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r*1.05);g.addColorStop(0,mx(col,'#ffffff',.7));g.addColorStop(.5,col);g.addColorStop(1,mx(col,'#000000',.6));x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
 const BG={sphere,
- // a fúrófej oldalnézetben. o: {sp: forgásszög, heat: 0..1.2, ht: fúrófej-szint, ts}
- head(x,o){const sp=o.sp||0,ht=o.ht|0,hx=clamp(o.heat||0,0,1),q=W.Gov?Gov.q:2,hdc=HDC[ht],wear=clamp((S.hw||0)/100,0,1);
-  const dome=()=>{x.beginPath();x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.closePath()};
-  let g=x.createLinearGradient(0,-1.85,0,1.85);g.addColorStop(0,hdc[0]);g.addColorStop(.45,hdc[1]);g.addColorStop(1,hdc[2]);dome();x.fillStyle=g;x.fill();
-  x.save();dome();x.clip();
-  if(q>=1){ // gömbölyű árnyalás: fény balról-fentről, sötét perem és alj
-   g=x.createRadialGradient(-1.15,-.7,.05,-1.0,.1,2.2);g.addColorStop(0,'rgba(255,255,255,.42)');g.addColorStop(.3,'rgba(255,255,255,.06)');g.addColorStop(.62,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(-3.3,-2,3.8,4);
-   g=x.createLinearGradient(0,.2,0,1.85);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=g;x.fillRect(-3.3,.2,3.8,1.7)}
-  if(wear>.05){x.fillStyle=`rgba(20,16,12,${wear*.35})`;x.fillRect(-3.3,-2,3.8,4)}
-  // spirálélek: kiemelkedő fogak – árnyék (jobbra-le), sötét mag, fémes él, fénycsík (balra-fel); a nézők felé fordulók vastagabbak
-  const hot=mx('#e6e9ed','#ff9a3a',hx);
-  for(let k=0;k<6;k++){const P=[];for(let s=0;s<=14;s++){const t=s/14*.95,r=1.85*Math.sqrt(1-t*t),a=sp+k*Math.PI/3+t*2.6;P.push([-1.6+1.6*t,r*Math.sin(a),Math.cos(a)])}
-   const run=(w,col,dx,dy,fn)=>{x.strokeStyle=col;x.lineCap='round';for(let s=0;s<14;s++){const a=P[s],b=P[s+1];if(a[2]<=0&&b[2]<=0)continue;const f=fn?fn((a[2]+b[2])/2):1;x.lineWidth=w*f;x.beginPath();x.moveTo(a[0]+dx,a[1]+dy);x.lineTo(b[0]+dx,b[1]+dy);x.stroke()}};
-   if(q>=1){run(.2,'rgba(0,0,0,.45)',.05,.07,c=>.6+.5*Math.max(0,c));run(.17,'#15171a',0,0,c=>.6+.5*Math.max(0,c));run(.1,hot,0,0,c=>.5+.7*Math.max(0,c));run(.035,'rgba(255,255,255,.65)',-.025,-.03,c=>Math.max(0,c))}
-   else{run(.16,'#15171a',0,0);run(.05,hot,0,0)}}
-  // vágóélek: gömbszerű, fénypontos betétek
-  const tc=mx(mx(HT[ht],'#3a3a3a',wear*.75),'#ff8a2a',hx);
-  for(let k=0;k<6;k++)[.3,.55,.78].forEach(t=>{const r=1.85*Math.sqrt(1-t*t),a=sp+k*Math.PI/3+t*2.6;if(Math.cos(a)>0){const c=Math.cos(a);x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.arc(-1.6+1.6*t+.04,r*Math.sin(a)+.05,(.1+ht*.01)*(.7+.4*c),0,7);x.fill();sphere(x,-1.6+1.6*t,r*Math.sin(a),(.1+ht*.01)*(.7+.4*c)*1.05,tc,q)}});
+ // a fúrófej oldalnézetben. o: {sp: forgásszög, heat: 0..1.2, ht: fúrófej-szint, ts, blur, adv}
+ // v6.15 F: allokációmentes – gyorsítótárazott gradiensek (állandó kulcsok, modul-szintű gyártók, closure nélkül), lapos gömbök,
+ // a spirálélek a közös HEADFX.edges rajzolóból (sötét horony + fényes acél él + fogak + csillanás, elmosódáskor nyomvonal)
+ head(x,o){const sp=o.sp||0,ht=Math.max(0,Math.min(HDC.length-1,o.ht|0)),hx=clamp(o.heat||0,0,1),q=W.Gov?Gov.q:2,wear=clamp((S.hw||0)/100,0,1),hq=Math.round(hx*8),G=typeof grad==='function';
+  GX=x;GH=HDC[ht];GQ=hx;
+  domeP(x);x.fillStyle=G?grad(x,KD[ht],mkDome):GH[1];x.fill();
+  x.save();domeP(x);x.clip();
+  if(q>=1&&G){ // gömbölyű árnyalás: fény balról-fentről, sötét perem és alj
+   x.fillStyle=grad(x,'bgS1',mkS1);x.fillRect(-3.3,-2,3.8,4);x.fillStyle=grad(x,'bgS2',mkS2);x.fillRect(-3.3,.2,3.8,1.7)}
+  if(wear>.05){x.globalAlpha=wear*.35;x.fillStyle='#14100c';x.fillRect(-3.3,-2,3.8,4);x.globalAlpha=1}
+  // sötét horony az élek között, majd az élek (HEADFX)
+  if(W.HEADFX){x.globalAlpha=.42;x.fillStyle='#0b0d10';x.fillRect(-3.3,-2,3.8,4);x.globalAlpha=1;HEADFX.edges(x,sp,o.blur||0,o.adv||0,o.heat||0,wear,1)}
   // fényfolt (csillogás) a kupola tetején
-  if(q>=1){x.save();x.translate(-1.15,-1.05);x.rotate(-.55);g=x.createRadialGradient(0,0,0,0,0,.65);g.addColorStop(0,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.ellipse(0,0,.65,.2,0,0,7);x.fill();x.restore()}
+  if(q>=1&&G){x.save();x.translate(-1.15,-1.05);x.rotate(-.55);x.fillStyle=grad(x,'bgGl',mkGl);x.beginPath();x.ellipse(0,0,.65,.2,0,0,7);x.fill();x.restore()}
   x.restore();
-  dome();x.strokeStyle=mx('#1d1f22','#ff7a1a',hx);x.lineWidth=.06+hx*.08;x.stroke();
+  domeP(x);x.strokeStyle=lc(RIM,hq,'#1d1f22','#ff7a1a');x.lineWidth=.06+hx*.08;x.stroke();
   // hátsó gyűrű: fogaskerék-szerű pengék (gömb-csavarok)
-  for(let k=0;k<6;k++){const a=sp+k*Math.PI/3+.5,yy=1.7*Math.sin(a);if(Math.cos(a)>0){const col=mx('#c4cad1','#ff8a2a',hx);sphere(x,-1.42,yy,.2,col,q);x.strokeStyle='#222';x.lineWidth=.04;x.beginPath();x.arc(-1.42,yy,.2,0,7);x.stroke();x.beginPath();x.moveTo(-1.42,yy);x.lineTo(-1.42+.17*Math.cos(sp*3),yy+.17*Math.sin(sp*3));x.stroke()}}
+  const rc=lc(RING,hq,'#c4cad1','#ff8a2a');for(let k=0;k<6;k++){const a=sp+k*Math.PI/3+.5,yy=1.7*Math.sin(a);if(Math.cos(a)>0){flat(x,-1.42,yy,.2,rc);x.strokeStyle='#222';x.lineWidth=.04;x.beginPath();x.arc(-1.42,yy,.2,0,7);x.stroke();x.beginPath();x.moveTo(-1.42,yy);x.lineTo(-1.42+.17*Math.cos(sp*3),yy+.17*Math.sin(sp*3));x.stroke()}}
   // orrkúp: hengeres árnyalás + fénycsík, mozgó barázdák
-  g=x.createLinearGradient(0,-.35,0,.35);g.addColorStop(0,mx('#d6dadf','#ffb870',hx));g.addColorStop(.5,mx('#9aa0a6','#ff8a2a',hx));g.addColorStop(1,mx('#3b3f45','#8a3a10',hx));x.fillStyle=g;x.beginPath();x.moveTo(-.1,-.35);x.lineTo(.5,0);x.lineTo(-.1,.35);x.closePath();x.fill();
-  x.strokeStyle='#2a2c30';x.lineWidth=.05;for(let k=0;k<4;k++){const f=((sp*.15+k/4)%1);x.beginPath();x.moveTo(-.1+f*.6,-.35*(1-f));x.lineTo(-.1+f*.6,.35*(1-f));x.stroke()}
+  x.fillStyle=G?grad(x,KN[hq],mkNose):'#9aa0a6';x.beginPath();x.moveTo(-.1,-.35);x.lineTo(.5,0);x.lineTo(-.1,.35);x.closePath();x.fill();
+  x.strokeStyle='#2a2c30';x.lineWidth=.05;for(let k=0;k<4;k++){const f=((sp*.15+k/4)%1+1)%1;x.beginPath();x.moveTo(-.1+f*.6,-.35*(1-f));x.lineTo(-.1+f*.6,.35*(1-f));x.stroke()}
   x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.035;x.beginPath();x.moveTo(-.08,-.22);x.lineTo(.36,-.02);x.stroke()},
  // az elülső pajzs (hengeres, gyűrűkkel és szegecsekkel) – a közeli nézethez
  shield(x,hl){const[c1,c2]=HC[hl];let g=x.createLinearGradient(0,-1.65,0,1.65);g.addColorStop(0,'#2b2e33');g.addColorStop(.08,c1);g.addColorStop(.17,'#ffffff');g.addColorStop(.26,c1);g.addColorStop(.58,c2);g.addColorStop(.86,'#2a2d33');g.addColorStop(1,'#101114');x.fillStyle=g;x.fillRect(-4.7,-1.65,3.1,3.3);

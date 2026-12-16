@@ -92,6 +92,18 @@ W.PHYSDATA=Object.freeze({
                             // a test tehetetlensége a valódi léptékű gyorsulással bólint (a bemenet így is AMAX-ra korlátozott)
  PITCH_AMAX:6,              // a gyorsulás-bemenet korlátja, m/s²
  // rögprofil (core/terrain/rocks.js): determinisztikus kövek a felszínen, a bázistól távolabb
+ // v6.15 F: a fúrófej forgása (core/physics/bitspin.js) – ω = 2π·RPM/60
+ BIT_RPM_MAX:240,           // a fordulatszám bemenet felső korlátja, 1/min
+ BIT_IDLE_RPM:18,           // haladás közben (nem fúr) a fej lassú üresjárati forgása, 1/min
+ BIT_SPIN_TAU_S:.6,         // a fej felpörgésének / kifutásának időállandója (a fej és a hajtómű tehetetlensége), s
+ BIT_R_M:1.85,              // a vágófej sugara (a vágóélek kerületi sebessége v_c = ω·R), m
+ BIT_EDGES:6,               // spirális vágóélek száma (egy élperiódus 2π/6)
+ SPARK_VC_REF_MPS:11.6,     // viszonyítási kerületi sebesség (60 1/min-nél ω·R), m/s
+ SPARK_HARD0:.25,           // ennél keményebb kőzetben pattan szikra (FACE.hard, 0…1)
+ SPARK_HEAT0:.5,            // ennél forróbb fejen az izzó élekről is pattan szikra (HEAT, 0…1,2)
+ SPARK_KMAX:1.6,            // a szikra-intenzitás felső korlátja (1 = 60 1/min, teljesen kemény kőzet)
+ CHIP_SOFT:.35,             // forgács-intenzitás puha kőzetben a kemény kőzethez képest
+ CHIP_KMAX:1.6,             // a forgács-intenzitás felső korlátja
  ROCK_CELL_M:5.5,           // cellánként legfeljebb egy kő, m
  ROCK_P:.62,                // egy cellában kő valószínűsége
  ROCK_H_M:[.14,.34],        // a kő magassága, m (a görgő sugara 0,34 m; a rugóút 0,36 m)

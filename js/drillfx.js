@@ -9,7 +9,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('drillfx');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
-const N_GR=72,GS=6;                 // szemcsék száma, mezők: a, b, va (m/s), élet (s), méret (px), árnyalat 0..2
+const N_GR=128,GS=6;                /* v6.15 F: nagyobb pool – a forgács a fordulattal és a keménységgel nő */                 // szemcsék száma, mezők: a, b, va (m/s), élet (s), méret (px), árnyalat 0..2
 const N_PF=6,PS=5;                  // porfelhők: a, b, kor (s), élettartam (s), oldal
 const BORE_R=2.2,BODY_R=1.65;       // a furat és a pajzs sugara (m) – a szemcsék a kettő közti résben folynak
 const HEAD_A=-1.4,TAIL_A=-15;       // a fej oldalának és a gép farának helye a gép tengelyén (m; a csúcs ≈ 0,6 – mint a grind.js-ben)
@@ -23,7 +23,7 @@ const DUST_RGB=[236,224,204],DUST_W=.55; // a por a rétegszín és a világos k
 const VIB_SLIP=2.4,VIB_HARD=.45;    // rázkódás (px): elakadáskor a rántás csúcsa, kemény kőzetben a remegés
 const SLIP_DECAY=7,SLIP_T0=.32,SLIP_T1=.85; // a rántás lecsengése (1/s) és két rántás közti idő (s), az elakadás mértékével rövidül
 const G=new Float32Array(N_GR*GS),P=new Float32Array(N_PF*PS);
-const DFX={gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#000','#000'],spr:null,sprC:'',
+const DFX={ck:0,gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#000','#000'],spr:null,sprC:'',
  on(){try{return typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle'&&!(W.NET&&NET.falling)&&!(W.HYD&&HYD.on&&HYD.on())}catch(e){return false}},
  rt(){return cl((typeof rate!=='undefined'?rate:0)/14,0,1)},
  hard(){try{return W.FACE?FACE.hard():0}catch(e){return 0}},
@@ -37,9 +37,10 @@ const DFX={gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#000','#000']
   if(!DFX.on()){DFX.st=0;return}
   const a=DFX.slip();if(a>.05){DFX.st-=dt;if(DFX.st<=0){DFX.env=1;DFX.st=SLIP_T1-(SLIP_T1-SLIP_T0)*a}}
   const q=W.Gov?Gov.q:2,rt=DFX.rt();if(q<=0)return;
-  DFX.acc+=dt*(SPAWN0+(SPAWN1-SPAWN0)*rt)*(q>=2?1:.5);
+  /* v6.15 F: a leváló forgács a vágóélek kerületi sebességével (ω·R) és a kőzet keménységével arányos (SPIN.chips) */
+  const ck=W.SPIN&&SPIN.om>0?SPIN.chips(DFX.hard()):rt;DFX.ck=ck;DFX.acc+=dt*(SPAWN0+(SPAWN1-SPAWN0)*ck)*(q>=2?1:.5);
   while(DFX.acc>=1){DFX.acc-=1;const o=(DFX.gn++%N_GR)*GS,s=(DFX.gn&1)?1:-1,u=(Math.sin(DFX.gn*12.9898)*43758.5453)%1,r=Math.abs(u);
-   G[o]=HEAD_A-r*.6;G[o+1]=s*(BODY_R+(BORE_R-BODY_R)*(.2+.7*r));G[o+2]=FLOW_MPS*(.6+.8*r)*(.4+.6*rt);G[o+3]=GR_LIFE*(.6+.4*r);G[o+4]=GR_PX0+r*(GR_PX1-GR_PX0);G[o+5]=(DFX.gn%3)}
+   G[o]=HEAD_A-r*.6;G[o+1]=s*(BODY_R+(BORE_R-BODY_R)*(.2+.7*r));G[o+2]=FLOW_MPS*(.6+.8*r)*(.4+.6*Math.min(1,ck));G[o+3]=GR_LIFE*(.6+.4*r);G[o+4]=(GR_PX0+r*(GR_PX1-GR_PX0))*(1+.35*cl(DFX.hard(),0,1));G[o+5]=(DFX.gn%3)}
   DFX.pacc+=dt;if(DFX.pacc>=PF_EVERY){DFX.pacc=0;const o=(DFX.pn++%N_PF)*PS;P[o]=HEAD_A+.8;P[o+1]=(DFX.pn&1)?1:-1;P[o+2]=0;P[o+3]=PF_LIFE*(.7+.5*rt)}},
  // rétegszín → 3 árnyalat és a por-sprite (csak rétegváltáskor)
  colors(hc){if(hc===DFX.col)return;DFX.col=hc;try{DFX.C[0]=mix(hc,'#fff4dc',.6);DFX.C[1]=mix(hc,'#000000',.55);DFX.C[2]=mix(hc,'#1c120b',.8)}catch(e){DFX.C[0]=DFX.C[1]=DFX.C[2]='#6b5a44'}

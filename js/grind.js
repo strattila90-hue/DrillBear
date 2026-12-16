@@ -59,11 +59,11 @@ const GRD={st:0,
   {const lt=GRD.lt||0;GRD.lt=V.ts;GRD.ph=((GRD.ph||0)+(lt?cl((V.ts-lt)/1e3,0,.1):0)*(.35+rt*.3))%1}const GPH=GRD.ph;
   if(q>0){const pc=puff(base.pk||(base.pk=`${Math.min(255,base[0]+40)},${Math.min(255,base[1]+34)},${Math.min(255,base[2]+28)}`));if(pc){for(let i=0;i<6;i++){const ph=(GPH+i/6)%1,sg=i%2?1:-1,[a,b,nx,ny]=cont(sg*(.7+ph*1.3)),d=.3+ph*.9,p=P(a+nx*d,b+ny*d),r=(.6+ph*1.6)*K;x.globalAlpha=(.55*(1-ph)*(.4+rt*.6));x.drawImage(pc,p[0]-r,p[1]-r,r*2,r*2)}x.globalAlpha=1}}
   // 6) súrlódási izzás a vágóéleken + szikrák (additív)
-  const glow=cl((heat-.3)/.8,0,1),spk=cl(Math.max(hard*1.4-.2,glow*1.2,stall?1:0),0,1)*(.4+rt*.6);
+  const glow=cl((heat-.3)/.8,0,1),spk=!F&&W.SPIN&&SPIN.om>0?/* v6.15 F: a vágóélek kerületi sebessége (ω·R) × a kőzet keménysége / a fej hője */cl(Math.max(SPIN.spark(hard,heat),stall?1:0),0,PHYSDATA.SPARK_KMAX):cl(Math.max(hard*1.4-.2,glow*1.2,stall?1:0),0,1)*(.4+rt*.6);
   x.globalCompositeOperation='lighter';
   if(glow>0){x.beginPath();const n=20;for(let i=0;i<=n;i++){const s=-.95+1.9*i/n,[a,b,nx,ny]=cont(s),p=P(a+nx*.06,b+ny*.06);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}
    const fl=.8+.2*Math.sin(T*31)*Math.sin(T*17);x.strokeStyle=CS(255,70+glow*90|0,20);x.globalAlpha=CA(.35*glow*fl);x.lineWidth=Math.max(2,K*.22);x.stroke();x.strokeStyle=CS(255,170+glow*70|0,60+glow*90|0);x.globalAlpha=CA(.55*glow*fl);x.lineWidth=Math.max(1,K*.06);x.stroke();x.globalAlpha=1}
-  if(spk>.05){const NSP=Math.round(([8,16,26][q]||16)*spk),g=9.5*K;
+  if(spk>.05){const NSP=Math.round(([10,22,34][q]||22)*spk)/* v6.15 F: legfeljebb ×1,6 (SPARK_KMAX) */,g=9.5*K;
    for(let i=0;i<NSP;i++){const per=.32+h(i+70)*.35,ph=(T/per+h(i+71))%1,cy=Math.floor(T/per+h(i+71)),sd=i*37+cy*13,s0=(h(sd)-.5)*1.8,sg=s0<0?-1:1,[a,b,nx,ny]=cont(s0);
     // kirepülés: a vágóél érintője mentén, oldalra-hátra, kis szórással
     const tx=-ny*sg,ty=nx*sg,mix2=.55+h(sd+1)*.4,dx=nx*(1-mix2)+(-nx*.2+tx)*mix2,dy=ny*(1-mix2)+(-ny*.2+ty)*mix2,o=P(a+nx*.05,b+ny*.05),o2=P(a+nx*.05+dx,b+ny*.05+dy),vx=(o2[0]-o[0]),vy=(o2[1]-o[1]),sp=(4+h(sd+2)*7),t=ph*per*1.6,t0=Math.max(0,t-.035);
