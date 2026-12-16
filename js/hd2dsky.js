@@ -67,9 +67,11 @@ const HSKY={
    const dk=col('pine',db),dk2=col('pine2',db),lt=col('pineL',db),tr=col('trunk',db);for(let i=0;i<C.PINES;i++){const s=i*3.7+.5,x0=fr(s)*TW,th=hh*(.42+fr(s+1)*.5),d=fr(s+2.2)<C.PINE_VAR?dk2:dk;/* v6.13: kétféle zöld árnyalat – élőbb erdő */for(let o=-1;o<=1;o++){const xx=x0+o*TW;if(xx<-th||xx>TW+th)continue;HSKY.pineAt(c,xx,hh*.66+Math.sin(xx*.011)*hh*.06+4,th,d,lt,tr)}}}
   HSKY.haze(c,l,hh,db);
   r.b=bi;r.t=t;return t},
+ /* a réteg léptéke a kameranagyításhoz: közelről a dioráma-mélység (zo^(LZ-1)), távolról (v7.0 7b-3) ugrásmentes süllyesztés zo=1-től */
+ lz(zo,i){if(!(zo>0))return 1;if(zo>=1)return Math.pow(zo,C.LZ[i]-1);const a=C.FAR_ZO,d=C.FAR_DROP;if(!a||!d)return 1;let t=(a[0]-zo)/Math.max(a[0]-a[1],1e-6);t=t<0?0:t>1?1:t;return 1-(d[i]||0)*t*t*(3-2*t)},
  para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day==null?1:V.day;if(Ys<40)return;
   const zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1;
-  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i],sc=zo>=1?Math.pow(zo,C.LZ[i]-1):1,tw=t.tw*sc,th=t.th*sc;let off=-((V.rx*K*f)%tw);if(off>0)off-=tw;const y=Ys-th+C.DY[i]*sc;for(let ox=off;ox<w;ox+=tw)x.drawImage(t,ox,y,tw,th);
+  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i],sc=HSKY.lz(zo,i),tw=t.tw*sc,th=t.th*sc;let off=-((V.rx*K*f)%tw);if(off>0)off-=tw;const y=Ys-th+C.DY[i]*sc;for(let ox=off;ox<w;ox+=tw)x.drawImage(t,ox,y,tw,th);
    /* v6.13: a napsugár-nyalábok a távoli erdő és a közeli fenyves közé kerülnek (eddig a gép elé, ami kifakította a képet) */if(l==='wood'&&W.HWX&&HWX.rays)HWX.rays(x,w,Ys,day,V.ts)}},
  // derengés-folt (egyszer készül színenként)
  glow(rgb){let s=HSKY.spr[rgb];if(s)return s;s=document.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);

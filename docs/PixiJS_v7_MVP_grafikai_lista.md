@@ -458,3 +458,28 @@ A képet csak a QA-lap jóváhagyása után kötöm be.
 - A gerinc alacsonyítása a kamera-nagyítás sima (smoothstep) függvénye, ugrás nélkül.
 - Közeli kamerán (zoom ≥ 1) pontosan változatlan.
 - Folytonosság-teszt: a nagyítást finom lépésekben végigléptetve egy lépésen belül sincs ugrás.
+
+## Átvett képek és megvalósítás állapota (7b-2, 7b-3)
+
+**Új depó-járművek (7b-3)** – a felhasználó két képéből, a fenti módszerrel (alfa-tisztítás, affin szögkorrekció, LANCZOS 32 px/m):
+
+| Kép | Hely | Mért élszög a korrekció után | Korrekció |
+|---|---|---|---|
+| Acél garatos kocsi | `iso_wagon.png` 0. cella (`GDDATA.WAGON[0]`) | 26,4° / 25,9° | nyújtás 1,072, nyírás −0,002 |
+| Nagysebességű mozdony | `iso_loco.png` 6. cella (`LOCO[6]`, `WHEELS[6]` 4 tengely) | 26,3° / 26,0° | nyújtás 1,025, nyírás −0,011; a beégett fényszóró-derengés eltávolítva |
+
+Mindkettő ±1°-on belül van; a rácsos QA-lap a 7b-3 átadásban.
+
+**Egyéb 7b-3 döntések:**
+- `iso_mach` (mach3): 0,88-szoros méret (`GDDATA.MACH_K`), a lenyomat közepére igazítva; a talppont nem mozdul.
+- Kerekek: a nyírt `base_parts.wheel` `WHEEL_TINT` (0xb4b0aa) szorzóval; a kocsikon is. Külön `iso_wheel.png` nem kellett.
+- `bld_wood` és `bld_roof`: a depó nem használja őket. A felszíni listába kerültek (`GSDATA`, 13 kép), RGBA-ra alakítva; a labor lépcsőjéhez és mintatárolójához, illetve a fúrócsarnok és a szivattyúház tetejéhez.
+- A depó-képek felszabadítása (60 mp) után újranyitáskor legfeljebb 1,5 mp-ig a legutóbbi kép marad (`HOLD_MS`); nincs C2D-villanás.
+
+**Oldalnézet (A rész) eltérései a tervtől:**
+- A labor és a fúrócsarnok `bld_panel` csempéje „bőr”-módszerrel kerül fel (`GSITE.skin`): alapszín + emelt csempe 0,5 alfával. A tint ugyanis csak sötétít, a fehér labor és a piros csarnok így éri el a C2D színét.
+- A fúrótorony rácsát `bld_lattice` helyett `Graphics`-vonalak rajzolják: lábak, X-merevítők, 8 mező. A csempés változat foltos és keskeny volt.
+- A koronablokk és a horogblokk egyszerű téglalap; a mozgó csigasor kötelekkel Pixi-sprite (`GSITE.block`).
+- A futómacska Pixi-téglalapokból és 4 `wheel`-ből áll; a horog `base_parts.hook`.
+- A parabolaantenna forgatása, a villogó jelzőfények és a füst C2D marad.
+- Éjjeli ablakfény: külön ADD-keverésű derengés-sprite-ok (`GTDATA.GLOW`). Nyugodt képben 0,55-szörös erejű (a fenti „felére” helyett), nem villog.

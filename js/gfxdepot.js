@@ -1,6 +1,6 @@
 /* Drill Up – az izometrikus depó-dioráma PixiJS-rétege (v7.0, 7b kör).
    Csak Dioráma témában, futó Pixi + composite mellett, a depó fülön (ott nincs világ-vászon, a közös renderer a depó méretére áll),
-   és csak ha mind a 14 kép betöltődött (a depó első megnyitásakor kéri őket); addig és hiba esetén a Canvas2D-dioráma marad.
+   és csak ha mind a 12 kép betöltődött (a depó első megnyitásakor kéri őket); addig és hiba esetén a Canvas2D-dioráma marad.
    Felépítés (a C2D depó rajzrendjét követi):
     1. MOZDULATLAN RÉTEG – egy RenderTexture-be sül (lépcsős léptékkel; újra csak lépték-, szint-, lámpa- vagy appváltáskor):
        talaj-csempék (beton, placc, földsáv, zúzottkő-ágy; világhoz rögzített UV) → hátsó fák → a C2D épületek nagy felbontású képe
@@ -22,7 +22,7 @@ const now=()=>Date.now();
 // a C2D depó képkockánként ide írja a kamera és a mozgó elemek számait (js/hd2ddepot.js), előre lefoglalva
 const PF=new Float32Array(12);// az üzem három lenyomata (sütéskor), előre lefoglalva
 const ST={s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0,calm:0};
-const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:0,drew:false,st:{bake:0,frame:0,rel:0},ST,
+const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:0,drew:false,st:{bake:0,frame:0,rel:0,hold:0,fb:0},seen:false,h0:0,pre:0,ST,
  bk:{S:0,ox:0,oy:0,w:0,h:0,key:-1},
  // ---- betöltés (egyszer, a depó első megnyitásakor) ----
  load(){const P=W.PIXI;if(!P||typeof W.Image!=='function'||GDEP.loading||GDEP.real>=NK)return 0;let n=0;
@@ -31,9 +31,15 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
    im.onerror=()=>{GDEP.loading--};im.src=D.DIR+D.FILES[k]}return n},
  ready(){return GDEP.real>=NK},
  // a depó Pixi-rétege kell-e (és indítja a betöltést)
- want(){const G=W.GFX;if(GDEP.bad||!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&W.THEME&&THEME.hd&&THEME.hd()&&H()))return false;
-  if(W.Gov&&Gov.q===0)return false;GDEP.last=now();if(!GDEP.ready()){GDEP.load();return false}
-  if(!GDEP.built||GDEP.app!==G.app){try{GDEP.build(W.PIXI)}catch(e){GDEP.bad='build: '+(e.message||e);return false}}return GDEP.built},
+ can(){const G=W.GFX;return!GDEP.bad&&!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&W.THEME&&THEME.hd&&THEME.hd()&&H())&&!(W.Gov&&Gov.q===0)},
+ want(){const G=W.GFX;if(!GDEP.can())return false;GDEP.last=now();if(!GDEP.ready()){GDEP.load();return false}
+  if(!GDEP.built||GDEP.app!==G.app){try{GDEP.build(W.PIXI)}catch(e){GDEP.bad='build: '+(e.message||e);return false}}if(GDEP.built)GDEP.seen=true;return GDEP.built},
+ // felszabadítás utáni újranyitás: amíg a (gyorsítótárból jövő) képek betöltődnek, a depó vászna a legutóbbi képet tartja
+ // (legfeljebb HOLD_MS-ig), így nem villan át a Canvas2D-rajzra és vissza; betöltés után a felépítés és a sütés is egy-egy külön, még tartott képkockára esik (nincs egyszerre nagy akadás)
+ hold(){if(!GDEP.seen||!GDEP.can()){GDEP.h0=0;return false}const t=now();
+  if(!GDEP.ready()){if(!GDEP.loading)GDEP.load();if(!GDEP.loading){GDEP.h0=0;return false}if(!GDEP.h0)GDEP.h0=t;GDEP.last=t;if(t-GDEP.h0<D.HOLD_MS){GDEP.st.hold++;return true}return false}
+  GDEP.h0=0;if(!GDEP.pre)return false;GDEP.last=t;GDEP.st.hold++;
+  try{if(GDEP.pre===1){GDEP.pre=GDEP.want()?2:0;return GDEP.pre===2}GDEP.pre=0;const Q=ST;if(Q.s>0)GDEP.bake(GDEP.pick(Q.s),Q.ls,Q.lb,Q.lit);return true}catch(e){GDEP.pre=0;return false}},
  // van-e kép a mozdony generációjához / a kocsitípushoz (különben a C2D rajzolja)
  loco(lm){const L=W.HLOCO;return!!(GDEP.built&&L&&D.LOCO[L.tier(lm)])},
  wag(type){return!!(GDEP.built&&D.WAGON[type===0?1:0])},
@@ -87,9 +93,11 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.lt=[];const LC=D.LOCO_CELL;for(let i=0;i<D.LOCO.length;i++){const q=D.LOCO[i];GDEP.lt.push(q?GDEP.sub('loco',(i%4)*LC[0]+q[0],((i/4)|0)*LC[1]+q[1],q[2],q[3]):null)}
   GDEP.lo=new P.Sprite(P.Texture.EMPTY);GDEP.lo.anchor.set(0,1);S.addChild(GDEP.lo);
   const PW2=W.GSDATA&&W.GSDATA.PARTS&&W.GSDATA.PARTS.wheel,wt=PW2?GDEP.sub('parts',PW2[0],PW2[1],PW2[2],PW2[3]):P.Texture.WHITE;GDEP.wpx=PW2?PW2[2]:16;
-  GDEP.wh=[];for(let i=0;i<4;i++){const c=new P.Container(),s=new P.Sprite(wt);s.anchor.set(.5,.5);c.addChild(s);S.addChild(c);GDEP.wh.push(c)}
-  GDEP.wa=[];const WG=D.WAGON;GDEP.wtx=[WG[0]?GDEP.sub('wagon',WG[0][0],WG[0][1],WG[0][2],WG[0][3]):null,WG[1]?GDEP.sub('wagon',WG[1][0],WG[1][1],WG[1][2],WG[1][3]):null];
-  for(let i=0;i<5;i++){const s=new P.Sprite(P.Texture.EMPTY);s.anchor.set(0,1);S.addChild(s);GDEP.wa.push(s)}
+  const wc=()=>{const c=new P.Container(),q=new P.Sprite(wt);q.anchor.set(.5,.5);q.tint=D.WHEEL_TINT;c.addChild(q);S.addChild(c);return c};
+  GDEP.wh=[];for(let i=0;i<4;i++)GDEP.wh.push(wc());
+  // kocsik, mindegyik után a saját két kereke (a következő kocsi már elé kerül)
+  GDEP.wa=[];GDEP.ww=[];const WG=D.WAGON;GDEP.wtx=[WG[0]?GDEP.sub('wagon',WG[0][0],WG[0][1],WG[0][2],WG[0][3]):null,WG[1]?GDEP.sub('wagon',WG[1][0],WG[1][1],WG[1][2],WG[1][3]):null];
+  for(let i=0;i<5;i++){const s=new P.Sprite(P.Texture.EMPTY);s.anchor.set(0,1);S.addChild(s);GDEP.wa.push(s);for(let j=0;j<D.WAG_WHEELS.length>>1;j++)GDEP.ww.push(wc())}
   for(let i=0;i<GDEP.trR.length;i++)S.addChild(GDEP.trR[i]);
   GDEP.bk.key=-1;GDEP.built=true;return true},
  // a vetítés (képpont): X = ox + (x−y)·s, Y = oy + (x+y)·s/2 − z·s
@@ -100,6 +108,8 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
  foot(sp,x0,y0,dx,dy,s,ox,oy,k){sp.position.set(ox+(x0-y0-dy)*s,oy+(x0+dx+y0+dy)*s*.5+D.FOOT_PX*k);sp.scale.set(k,k)},
  // egy álló tárgy (fa, lámpa) a talppontján, adott magassággal (m)
  up(sp,x,y,h,s,ox,oy){const k=h*s/Math.max(1,sp.texture.height);sp.position.set(ox+(x-y)*s,oy+(x+y)*s*.5);sp.scale.set(k,k)},
+ // egy forgó kerék a jármű +x oldalán (a y–z síkban): tengely (xw, wy), sugár r (m), elfordulás rot (rad)
+ whl(c,xw,wy,r,rot,s,ox,oy){const M=GDEP.M2;M.set(-s,s*.5,0,-s,ox+(xw-wy)*s,oy+(xw+wy)*s*.5-r*s);c.transform.setFromMatrix(M);const q=c.children[0],k=2*r/GDEP.wpx;q.scale.set(k,k);q.rotation=rot;c.visible=true},
  // ---- a mozdulatlan réteg sütése ----
  bakeKey(S,ls,lb,lit){return((S*8+cl(ls|0,0,7))*8+cl(lb|0,0,7))*2+(lit?1:0)},
  bake(S,ls,lb,lit){const P=GDEP.P,G=W.GFX,t=H(),B=GDEP.bk,key=GDEP.bakeKey(S,ls,lb,lit)*4+(GDEP.ver&3);if(B.key===key&&GDEP.rt)return true;
@@ -116,7 +126,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const b=t.BELT,pr=t.PROC;const F=PF;F[0]=b[0]-1.35;F[1]=b[1]-.75;F[2]=2.7;F[3]=3.1;F[4]=pr[0]-.2;F[5]=b[1]-.8;F[6]=pr[1]+.4;F[7]=b[4]+1.6;F[8]=b[2]-1.15;F[9]=b[1]-1.55;F[10]=3.3;F[11]=3.3;
   for(let i=0;i<3;i++){const o=i*4,q=GDEP.pl[i];GDEP.foot(q,F[o],F[o+1],F[o+2],F[o+3],S,ox,oy,S*(F[o+2]+F[o+3])/Math.max(1,q.texture.width))}
   for(let i=0;i<2;i++){const q=D.CRATE_AT[i],sp=GDEP.cr[i];GDEP.foot(sp,q[0],q[1],q[2],q[2],S,ox,oy,S*2*q[2]/Math.max(1,sp.texture.width))}
-  const m=t.MACH;GDEP.foot(GDEP.mach,m[0],m[1],m[2],m[3],S,ox,oy,k);
+  const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2;GDEP.foot(GDEP.mach,m[0]+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,S,ox,oy,k*mk);
   let rt=GDEP.rt;if(!rt)rt=GDEP.rt=P.RenderTexture.create({width:w,height:h});else if(rt.width!==w||rt.height!==h)rt.resize(w,h);
   G.app.renderer.render(GDEP.bstage,{renderTexture:rt,clear:true});GDEP.bspr.texture=rt;B.S=S;B.ox=ox;B.oy=oy;B.w=w;B.h=h;B.key=key;GDEP.st.bake++;return true},
  // a sütés lépcsője: a legkisebb, ami ≥ a kijelzett lépték (a minőség-szint korlátjával)
@@ -146,12 +156,13 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   // mozdony: a vágány x-én, az orr (−y vége) yN-nél; a fúziós lebeg
   {const L=W.HLOCO,li=L?L.tier(Q.lm):0,tx=GDEP.lt[li],lo=GDEP.lo,x0=t.RAIL_X-1.4,LW=D.LOCO_W,LL=Q.LL;
    if(tx&&Q.yN+LL>-30&&Q.yN<t.PH+30){lo.visible=true;lo.texture=tx;const kk=s*(LL+LW)/Math.max(1,tx.width);GDEP.foot(lo,x0,Q.yN,LW,LL,s,ox,oy,kk);if(L&&L.hov)lo.y-=L.hov*s;
-    const WL=D.WHEELS[li],n=WL.length>>1;for(let i=0;i<4;i++){const c=GDEP.wh[i];if(i>=n){c.visible=false;continue}c.visible=true;const r=WL[i*2+1],wy=Q.yN+WL[i*2]*LL,xw=x0+LW-D.WHEEL_X,M=GDEP.M2;
-     M.set(-s,s*.5,0,-s,ox+(xw-wy)*s,oy+(xw+wy)*s*.5-r*s);c.transform.setFromMatrix(M);const q=c.children[0];q.scale.set(2*r/GDEP.wpx,2*r/GDEP.wpx);q.rotation=Q.calm&&!Q.mv?0:-Q.yN/Math.max(.1,r)}}
+    const WL=D.WHEELS[li],n=WL.length>>1,st=Q.calm&&!Q.mv;for(let i=0;i<4;i++){const c=GDEP.wh[i];if(i>=n){c.visible=false;continue}const r=WL[i*2+1];GDEP.whl(c,x0+LW-D.WHEEL_X,Q.yN+WL[i*2]*LL,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}}
    else{lo.visible=false;for(let i=0;i<4;i++)GDEP.wh[i].visible=false}}
   // kocsik
-  {const wt=Q.wt,tx=GDEP.wtx[wt===0?1:0];for(let i=0;i<5;i++){const sp=GDEP.wa[i];if(!tx||i>=Q.N){sp.visible=false;continue}const y=Q.yN+Q.LL+i*Q.WL,l=Q.WL-.6;if(y>t.PH+30||y+l<-30){sp.visible=false;continue}
-    sp.visible=true;sp.texture=tx;sp.tint=wt===0?0xffffff:D.WAG_TINT[wt];GDEP.foot(sp,t.RAIL_X-1.3,y,D.WAGON_W,l,s,ox,oy,s*(l+D.WAGON_W)/Math.max(1,tx.width))}}
+  {const wt=Q.wt,tx=GDEP.wtx[wt===0?1:0],WW=D.WAG_WHEELS,nw=WW.length>>1,xw=t.RAIL_X-1.3+D.WAGON_W-D.WHEEL_X,st=Q.calm&&!Q.mv;
+   for(let i=0;i<5;i++){const sp=GDEP.wa[i],y=Q.yN+Q.LL+i*Q.WL,l=Q.WL-.6,on=!!tx&&i<Q.N&&y<=t.PH+30&&y+l>=-30;sp.visible=on;
+    for(let j=0;j<nw;j++){const c=GDEP.ww[i*nw+j];if(!on){c.visible=false;continue}const r=WW[j*2+1];GDEP.whl(c,xw,y+WW[j*2]*l,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}
+    if(!on)continue;sp.texture=tx;sp.tint=wt===0?0xffffff:D.WAG_TINT[wt];GDEP.foot(sp,t.RAIL_X-1.3,y,D.WAGON_W,l,s,ox,oy,s*(l+D.WAGON_W)/Math.max(1,tx.width))}}
   for(let i=0;i<GDEP.trR.length;i++){const q=GDEP.trR[i];GDEP.up(q,q._x,q._y,q._h,s,ox,oy)}
   // render a közös rendererrel a depó méretében, majd a vászonra
   const cw=x.canvas.width|0,ch=x.canvas.height|0;if(cw<2||ch<2)return false;G.size(cw,ch);G.app.renderer.render(GDEP.stage);G.frames++;
@@ -160,7 +171,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
  // a depó bezárása után RELEASE_S mp-cel: képek, sütés, színpadok felszabadítása (a következő megnyitáskor újra betöltődnek)
  release(){try{if(GDEP.stage)GDEP.stage.destroy({children:true});if(GDEP.bstage)GDEP.bstage.destroy({children:true});if(GDEP.rt)GDEP.rt.destroy(true);
    if(GDEP.ctex)GDEP.ctex.destroy(true);if(GDEP.tk)GDEP.tk.destroy(true);if(GDEP.gc)for(let i=0;i<GDEP.gc.length;i++)GDEP.gc[i].destroy(true);for(let i=0;i<NK;i++){const q=GDEP.T[KEYS[i]];if(q)q.destroy(true)}}catch(e){}
-  GDEP.stage=GDEP.bstage=GDEP.rt=GDEP.ctex=GDEP.gc=GDEP.tk=null;GDEP.T={};GDEP.real=0;GDEP.built=false;GDEP.bk.key=-1;GDEP.cv=null;GDEP.st.rel++},
+  GDEP.stage=GDEP.bstage=GDEP.rt=GDEP.ctex=GDEP.gc=GDEP.tk=null;GDEP.T={};GDEP.real=0;GDEP.built=false;GDEP.pre=1;GDEP.bk.key=-1;GDEP.cv=null;GDEP.st.rel++},
  tick(){if(GDEP.real>0&&!GDEP.loading&&GDEP.last>0&&now()-GDEP.last>D.RELEASE_S*1e3)GDEP.release()}
 };
 W.GDEP=GDEP;

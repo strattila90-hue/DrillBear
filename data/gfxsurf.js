@@ -8,10 +8,10 @@ const F=Object.freeze;
 W.GSDATA=F({
  DIR:'assets/gfx/',PPM:64,
  FILES:F({ridge:'sky_ridge.png',tree:'sky_treeline.png',cloud:'sky_clouds.png',moon:'sky_moon.png',turf:'ground_turf.png',rail:'rail_track.png',
-  pine:'tree_pine.png',brick:'bld_brick.png',panel:'bld_panel.png',lattice:'bld_lattice.png',parts:'base_parts.png'}),
+  pine:'tree_pine.png',brick:'bld_brick.png',panel:'bld_panel.png',lattice:'bld_lattice.png',parts:'base_parts.png',wood:'bld_wood.png',roof:'bld_roof.png'}),
  SIZE:F({ridge:F([1024,512]),tree:F([1024,256]),cloud:F([1024,512]),moon:F([256,256]),turf:F([512,256]),rail:F([128,256]),
-  pine:F([256,512]),brick:F([256,256]),panel:F([256,256]),lattice:F([128,256]),parts:F([1024,1024])}),
- REPEAT:F({ridge:1,tree:1,turf:1,rail:1,brick:1,panel:1,lattice:1}),
+  pine:F([256,512]),brick:F([256,256]),panel:F([256,256]),lattice:F([128,256]),parts:F([1024,1024]),wood:F([256,256]),roof:F([256,256])}),
+ REPEAT:F({ridge:1,tree:1,turf:1,rail:1,brick:1,panel:1,lattice:1,wood:1,roof:1}),
  // a szürke képek átlagos világossága (a nem átlátszó részen) → a tint erősítése (célszín / átlag), csatornánként 255-re vágva
  GAIN:F({ridge:1/.445,tree:1/.361,pine:1/.327,panel:1/.503,lattice:1/.416}),
  // ---- égbolt (képernyő-képpont, a THEMEDATA.HSKY rétegei szerint: far, mt, wood, pine) ----

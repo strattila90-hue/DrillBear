@@ -70,7 +70,7 @@ const GSURF={T:{},real:0,loading:0,ver:0,force:false,app:null,P:null,sOn:false,g
  sky(V){GSURF.sOn=false;const m=GSURF.mOn;GSURF.mOn=false;if(!V||!GSURF.want()||!GSURF.prep(V.x,V.zo)||!GSURF.sky0)return false;
   const w=V.w,Ys=V.Ys,K=V.K||10,rx=V.rx,day=cl(Number.isFinite(V.day)?V.day:1,0,1),zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1,C=W.THEMEDATA&&THEMEDATA.HSKY;if(!C||!(Ys>=40)||!Number.isFinite(rx))return false;
   const calm=!!(W.CALM&&CALM.on());GSURF.t+=calm?0:cl(+V.dt||0,0,.1);let top=Ys;
-  for(let i=0;i<4;i++){const l=L4[i],T=GSURF.ly[i],tw0=T.texture.width||1024,th0=T.texture.height||256,sc=zo>=1?Math.pow(zo,C.LZ[i]-1):1,th=C.H[l]*D.SKY_HMUL[i]*sc,k=th/th0,tw=tw0*k,y=Ys-th+C.DY[i]*sc;
+  for(let i=0;i<4;i++){const l=L4[i],T=GSURF.ly[i],tw0=T.texture.width||1024,th0=T.texture.height||256,sc=W.HSKY&&HSKY.lz?HSKY.lz(zo,i):zo>=1?Math.pow(zo,C.LZ[i]-1):1,th=C.H[l]*D.SKY_HMUL[i]*sc,k=th/th0,tw=tw0*k,y=Ys-th+C.DY[i]*sc;
    /* a felső PAD képpont átlátszó sor: kimarad, hogy a REPEAT-szűrés ne húzzon át az alsó (átlátszatlan) sorból vonalat */
    const pd=D.SKY_TILE_PAD,ox=-md(rx*K*C.PF[i],tw);T.x=0;T.y=y+pd;T.width=w;T.height=th-pd;T.tileScale.set(k*D.SKY_FLIP[i],k);T.tilePosition.set(ox,-pd);
    const lc=GSURF.lc[i],cc=GSURF.mix(lc[0],lc[1],day),g=D.GAIN[D.SKY_TEX[i]],U=GSURF.lu[i];T.tint=GSURF.gain(cc,g);if(y<top)top=y;

@@ -46,19 +46,21 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   R(-15.05,-17,.12,1.3,'#3c3f45');R(14.93,-17,.12,1.3,'#3c3f45');
   },
  back(V){const x=V.x,Ys=V.Ys,K=V.K||10;if(!(Ys>-260&&Ys<V.h+120))return;const sx=V.SX(PAD.X),L=V.SX(PAD.X-PAD.LEG),R=V.SX(PAD.X+PAD.LEG);if(R<-60||L>V.w+60)return;
-  if(W.HSLAB){const H=HSLAB;H.post(x,V,PAD.X-PAD.LEG,.8,16.6,6,7);H.post(x,V,PAD.X+PAD.LEG,.8,16.6,6,7);H.bld(x,V,PAD.X-15,PAD.X+15,17.6,6,7,16.6);H.bld(x,V,PAD.X-10,PAD.X+10,.5,7,6)}/* v6.08: a portáldaru hátsó lábai és gerendája, a betonlap mélysége */
-  const d=(x.getTransform?x.getTransform().a:1)||1,top=Ys-K*14.5;let cv=null;try{cv=PAD._st(K,d)}catch(e){}if(cv)x.drawImage(cv,sx-16*K,Ys-17.5*K,32*K,19*K);else try{x.save();x.translate(sx,Ys);PAD._dr(x,K);x.restore()}catch(e){}
+  const PXS=!!(W.GSITE&&GSITE.drew('pad'));/* v7.0 7b: Pixi-módban a szerkezet, a tábla, a fülke fénye és a mélységdobozok a js/gfxsite.js sütött képe */
+  if(W.HSLAB&&!PXS){const H=HSLAB;H.post(x,V,PAD.X-PAD.LEG,.8,16.6,6,7);H.post(x,V,PAD.X+PAD.LEG,.8,16.6,6,7);H.bld(x,V,PAD.X-15,PAD.X+15,17.6,6,7,16.6);H.bld(x,V,PAD.X-10,PAD.X+10,.5,7,6)}/* v6.08: a portáldaru hátsó lábai és gerendája, a betonlap mélysége */
+  const d=(x.getTransform?x.getTransform().a:1)||1,top=Ys-K*14.5;let cv=null;if(!PXS)try{cv=PAD._st(K,d)}catch(e){}if(PXS){}else if(cv)x.drawImage(cv,sx-16*K,Ys-17.5*K,32*K,19*K);else try{x.save();x.translate(sx,Ys);PAD._dr(x,K);x.restore()}catch(e){}
   // éjjel a fülke ablaka kivilágítva
-  const night=V.day!=null&&V.day<.55;if(night){x.fillStyle='rgba(255,214,120,.8)';x.fillRect(sx-14.9*K,Ys-14.1*K,1.9*K,1.15*K);x.fillStyle='rgba(255,214,120,.12)';x.fillRect(sx-15.6*K,Ys-14.5*K,3.7*K,3*K)}
+  const night=V.day!=null&&V.day<.55;if(night&&!PXS){x.fillStyle='rgba(255,214,120,.8)';x.fillRect(sx-14.9*K,Ys-14.1*K,1.9*K,1.15*K);x.fillStyle='rgba(255,214,120,.12)';x.fillRect(sx-15.6*K,Ys-14.5*K,3.7*K,3*K)}
   // villogó piros akadályjelző lámpák a gerenda végén
   const on=Math.floor(V.ts/600)%2;for(const bx of[sx-15*K,sx+15*K]){if(on){x.fillStyle='rgba(255,59,47,.22)';x.beginPath();x.arc(bx,Ys-17.2*K,K*.8,0,7);x.fill()}x.fillStyle=on?'#ff3b2f':'#6a1410';x.beginPath();x.arc(bx,Ys-17.2*K,K*.28,0,7);x.fill()}
   // tábla
-  x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px Georgia';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left';
+  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px Georgia';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
   PAD._g={L,R,top,K,sx,Ys}},
  front(V){const g=PAD._g;if(!g||!V.lw)return;const x=V.x,K=g.K,q=W.HYD&&HYD.seq,on=q&&S.depth<=.01&&PAD.at(S.x);let hx,hy;
   if(on){const t=V.lw(-11.2,0);hx=cl(t[0],g.L+K,g.R-K);hy=t[1]-K*1.45}else{hx=g.sx-K*5;hy=g.top+K*4}
   // kötél lengése: a macska mozgásával ellentétes irányba késik, csillapodva
   const w=PAD._w||(PAD._w={hx,s:0});const dx=hx-w.hx;w.hx=hx;w.s=Math.abs(dx)>K*3?0:cl(w.s*.9-dx*.5,-K*.7,K*.7);const sw=q?w.s+Math.sin(V.ts/380)*K*.03:Math.sin(V.ts/1300)*K*.05,bx=hx+sw,ty=g.top;
+  if(W.GSITE&&GSITE.hook(x,V,hx,hy,bx,ty,K))return;/* v7.0 7b: a futómacska, a kötelek és a horog Pixi-n (külön, a gép előtti menetben) */
   // futómacska: keret, kerekek a gerenda alsó övén
   x.fillStyle='#2b2d31';x.fillRect(hx-K*.9,ty-K*.05,K*1.8,K*.75);x.fillStyle='#e0a800';x.fillRect(hx-K*.9,ty-K*.05,K*1.8,K*.12);x.fillStyle='#4b5057';x.fillRect(hx-K*.6,ty+K*.7,K*1.2,K*.3);
   for(const o of[-.65,-.2,.2,.65]){x.fillStyle='#15171a';x.beginPath();x.arc(hx+o*K,ty-K*.02,K*.15,0,7);x.fill();x.fillStyle='#8b9097';x.beginPath();x.arc(hx+o*K,ty-K*.02,K*.06,0,7);x.fill()}

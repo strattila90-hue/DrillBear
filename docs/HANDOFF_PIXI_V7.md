@@ -10,7 +10,7 @@
 |---|---|
 | Aktív fejlesztői ág | `claude/pixi-v7-1797399306` |
 | Alapverzió a `main` ágon | **v6.15** (`index.html` `VER='6.15'`, `sw.js` `V='drillup-v213'`) |
-| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista → **7. lépés: felszín, égbolt, oldalnézeti bázis** |
+| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista → 7. lépés: felszín, égbolt, oldalnézeti bázis → 7b-2: izometrikus depó (`3c2bd2d`) → **7b-3: új depó-járművek, oldalnézeti sütés, ablakfény, nap** |
 
 **Szabályok:**
 - Minden munka ezen az ágon folyik; pusholni csak ide szabad (`git push -u origin claude/pixi-v7-1797399306`).
@@ -169,19 +169,39 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
   - Egyező kulcsnál azonnali kilépés. Kulcsváltáskor a meglévő textúra átméreteződik, az ideiglenes színpad felszabadul.
   - A sütő-függvények betöltéskor készülnek (`GBASE.fWSl` stb.), a képkocka nem hoz létre closure-t.
   - A feliratok `PIXI.Text`, `L(hu,en)`: DRILL UP MŰHELY / WORKSHOP, ÜZEMANYAG / FUEL.
-- **Ami C2D marad a felszínen:**
-  - a labor (`surface.js`);
-  - az indítóállás-daru;
-  - a fúrótorony;
+- **Ami C2D marad a felszínen** (a labor, a portáldaru és a fúrótorony 7b-3 óta Pixi, lásd lent):
   - a lámpák és lámpaoszlopok, a légvezeték;
   - a kattintható területek és a címkék;
-  - az izometrikus depó-dioráma (**7b**).
   - Pixi-módban kimarad: a műhely `HWS.draw` részletei (a sütött kép helyettesíti).
 - **QA-tanulság (headless):**
   - A REPEAT-csempék szélén a túloldali sor átszűrődik. Ezért van `SKY_TILE_PAD` és `UV_EPS`.
   - Az alap tint csak sötétít; a világos C2D-színekhez az emelő réteg kell.
   - A köd normál keveréssel az egész égre fátylat tett (és eltakarta a napot); ezért SRC_ATOP.
   - A sűrű hegygerinc-kép miatt a `SKY_HMUL` 1,0.
+
+### 7b-2 – izometrikus depó-dioráma (`Z75`, commit `3c2bd2d`)
+- **Fájlok:** `data/gfxdepot.js` (`GDDATA`, fagyasztott), `js/gfxdepot.js` (`GDEP`); a C2D oldal: `js/hd2ddepot.js` (`PXM` mód, `HDEP.bakeStatic`).
+- **12 kép** (`GDDATA.FILES`): `iso_ground`, `iso_belt`, `iso_pile`, `iso_mach`, `iso_loco`, `iso_wagon`, `iso_plant`, `iso_worker`, `iso_props`, `iso_crate`, `tree_pine`, `base_parts`. A depó első megnyitásakor töltődnek.
+- **Vetítés:** 2:1 izometria (26,565°), mint a C2D depóban: `X=ox+(x−y)s`, `Y=oy+(x+y)s/2−zs`. Sprite-elhelyezés a talajlenyomatból (`GDEP.foot`); a kerekek az y–z síkban (`GDEP.whl`, mátrix `(−s, s/2, 0, −s)`).
+- **Sütés:** a mozdulatlan réteg egy RenderTexture-be (lépcsős `BAKE_PPM`, újra csak lépték-, szint-, lámpa- vagy appváltáskor); képkockánként csak a mozgó elemek. `RELEASE_S` = 60 mp a depó bezárása után: a képek és a sütés felszabadul.
+- **Ami C2D marad a depóban:** ércrögök, rakomány, lendkerekek, gőz, gém, zárjelző, napszak-színezés, fények, táblák, jelvények.
+
+### 7b-3 – új depó-járművek, oldalnézeti sütés, ablakfény, nap (`Z75`)
+- **Depó:**
+  - **Acél garatos kocsi** (`iso_wagon` 0. cella) és **nagysebességű mozdony** (`iso_loco` 6. cella, `WHEELS[6]` 4 tengely). Mért élszög: kocsi 26,4° / 25,9°, mozdony 26,3° / 26,0° (cél 26,565° ± 2,5°; rácsos QA-lap).
+  - Kerekek: a kocsikon is (`WAG_WHEELS`), `WHEEL_TINT`-tel a képek árnyalatához.
+  - `mach3`: `MACH_K` = 0,88 (12%-kal kisebb), a lenyomat közepére igazítva – a talppont nem mozdul.
+  - **Villanásmentes újranyitás** (`GDEP.hold`): a 60 mp-es felszabadítás után a depó vászna a legutóbbi képet tartja, amíg a képek újra betöltődnek (legfeljebb `HOLD_MS` = 1,5 mp); a felépítés és a sütés egy-egy külön képkockára esik. Mérőszám: `GDEP.st.hold`, `GDEP.st.fb` (C2D-tartalék képkocka újranyitás után; QA-ban 0).
+  - **Lámpafény:** Pixi-módban `LAMP_GAIN` 1,3 + fejfény (`LAMP_HEAD`); Nyugodt képben `CALM_GLOW` 0,65. Nappal nincs változás.
+  - A vágány a sütött területen túl TilingSprite-tal folytatódik (`GDEP.track`, `TIE_M`, `BAR_W`…).
+- **Oldalnézeti sütés** (`data/gfxsite.js` `GTDATA`, `js/gfxsite.js` `GSITE`):
+  - A **labor** (szintenként), a **portáldaru** és a **fúrótorony** (szintenként, a torony nevével) egyszer sül a `GBASE.bake` RenderTexture-jébe; a `bld_wood` és `bld_roof` csempe 7b-3 óta a `GSDATA`-ban (13 felszíni kép).
+  - Kétnyelvű feliratok: VIZSGÁLATI KÖZPONT / RESEARCH CENTER, INDÍTÓÁLLÁS / LAUNCH PAD, `SG-3 · <név>`.
+  - Mozgó részek Pixiben: a torony csigasora (`GSITE.block`), a daru futómacskája, kötelei és horga a gép előtt (`GSITE.hook`, külön gyökér, egy `blit`).
+  - A C2D a `GSITE.drew(k)` alatt kihagyja a sütött részt (`surface.js lab()`, `pad.js back/front`, `rig.js RIG.world`); C2D marad: lámpák, villogó jelzőfények, forgó parabolaantenna, füst, kattintható területek.
+  - A sütő-függvények betöltéskor készülnek; a torony függvénye csak névváltáskor.
+- **Éjjeli ablakfény:** legfeljebb `GLOW.MAX` = 24 ADD-keverésű sprite a sütött ablakok és ajtók fölött (műhely, labor, csarnok, darufülke). Égő lámpánál meleg, leoltva halvány kék. Nyugodt képben `CALM_K` 0,55-szörös, nappal nincs. Lámpaváltáskor a labor újrasül.
+- **Nap távoli kamerán:** `HSKY.lz(zo,i)` – közelről (`zo ≥ 1`) a régi `zo^(LZ−1)`. Távolításkor `FAR_ZO` [1; 0,7] között smoothstep-pel süllyednek a hegyrétegek (`FAR_DROP` [0,42; 0,5; 0,25; 0]), hogy a delelő nap kilásson. Folytonos, ugrás nélkül (teszt: lépésenként < 0,005). A C2D (`HSKY.para`) és a Pixi (`GSURF.sky`) ugyanazt használja.
 
 ### Képanyag (`assets/gfx/`, mind a 24 + 11 MVP-kép kész)
 - **Kőzetrétegek:** `layer_00…10_*.png` 512², körbeforduló kicsinyítéssel.
@@ -200,10 +220,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 ## 4. Hátralévő lépések (a specifikáció 7. pontja szerint)
 
 7. ~~Felszín, égbolt, oldalnézeti bázis~~ – **kész** (fent, `Z74`).
-   - **7b (nyitott):**
-     - az izometrikus depó-dioráma (`hd2ddepot` / `hd2dloco` / `hd2dplant` / `hd2dbulk`);
-     - a munkás-animációk;
-     - a labor, a daru és a fúrótorony a `bld_panel` / `bld_lattice` / `base_parts` (silo, cab, hook, ladder, flood, vent…) képekből.
+   - **7b-2, 7b-3 kész** (fent). Nyitott: a mozgó depó-részletek (ércrögök, lendkerekek, gém) Pixibe vitele, ha a mérés indokolja.
 8. **Utófeldolgozás Pixi-szűrőkkel** (HD-2D ragyogás, dőlés-élesség) – csak ha mobilon mérve tartja a 60 FPS-t.
 9. **Valós mobilos GPU-mérés.**
    - Android WebView (APK) és mobil Chrome; 360×640, 412×915 és asztali nézet.
@@ -250,11 +267,15 @@ node tests/run.js Z73
 node tests/run.js Z74
 ```
 
-- `node check.js`: szintaxis-ellenőrzés (jelenleg 187 szkriptblokk).
+```bash
+node tests/run.js Z75
+```
+
+- `node check.js`: szintaxis-ellenőrzés (jelenleg 191 szkriptblokk).
 - `npm test`: a böngésző nélküli Node-tesztek (`tests/run.js`).
-- `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 800+ teszt; jelenleg mind zöld).
-- `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet, Z74 felszín + égbolt + bázis).
-- **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73), `tests/gfxsurf707.js` (Z74). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
+- `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 823 teszt; jelenleg mind zöld). A soros `npm test` alatt a `surfpush` két tesztje (U-kanyar, ívben merülés) néha `idle`-t kap: külön futtatva és a `par.js`-ben zöld, a 7b-3 változtatások előtt is így volt – sorrendfüggő, nem a grafika okozza.
+- `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet, Z74 felszín + égbolt + bázis, Z75 7b-3: depó-járművek, újranyitás, oldalnézeti sütés, ablakfény, nap).
+- **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73), `tests/gfxsurf707.js` (Z74 és Z75). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
 - **Böngészős QA** (Playwright, headless Chromium):
   - Szerver indítása:
 

@@ -27,6 +27,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   const wk=GBASE.part(P,'worker',.5,1);wk.wm=D.WORKER_X;r.addChild(wk);GBASE.dec.push(wk);
   GBASE.car=[];GBASE.load=[];const hp=D.PARTS.hopper,pp=D.PARTS.pebbles;for(let i=0;i<D.TRAIN.MAX;i++){const c=GBASE.part(P,'hopper',.5,1),q=GBASE.part(P,'pebbles',.5,1);q.tint=S.hx(D.TRAIN.LOAD_C);q.position.set(0,-hp[3]*.74);q.width=D.TRAIN.LOAD_W*hp[2];q.height=q.width*pp[3]/pp[2];q.visible=false;r.addChild(c);c.addChild(q);GBASE.car.push(c);GBASE.load.push(q)}
   GBASE.loco=GBASE.part(P,'loco',.5,1);r.addChild(GBASE.loco);
+  if(W.GSITE)GSITE.build(P,r);// 7b: labor, fúróállomás, indítóállás, ablakfény (js/gfxsite.js)
   GBASE.pine=[];for(let i=0;i<D.PINE_MAX;i++){const s=new P.Sprite(S.T.pine);s.anchor.set(.5,D.PINE_BASE_V);s.visible=false;r.addChild(s);GBASE.pine.push(s)}
   GBASE.pc=S.col('pine');GBASE.nightT=S.hx(D.TURF_NIGHT);GBASE.nightR=S.hx(D.RAIL_NIGHT);return r},
  // ---- sütés: egy épület kész textúrába (csak kulcsváltáskor) ----
@@ -74,7 +75,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  place(k,V,tint){const B=GBASE.B[k],s=B.s,K=V.K,x0=V.cx+(B.m0-V.rx)*K,w=B.wm*K;s.visible=x0+w>-20&&x0<V.w+20;if(!s.visible)return 1e9;
   s.x=x0;s.y=V.Ys-B.top*K;s.width=w;s.height=B.hm*K;s.tint=tint;return s.y},
  // a HSLAB mélység-dobozai a sütött épületek MÖGÉ (a C2D ezeket a homlokzat előtt rajzolta; GSURF.gOn alatt ott kimaradnak)
- pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;try{H.bld(x,V,-46,-24,9,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5)}catch(e){}},
+ pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;try{H.bld(x,V,-46,-24,9,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
  gy(m,V,hill){return hill&&W.HILL?V.Ys-(HILL.E(m)-HILL.e0)*V.K:V.Ys},
  // a domborzatot követő sáv: a világhoz rögzített u, függőleges kihúzás (fű, talpfa függőleges marad)
  band(Sb,V,hill,m0,m1,per,up,dn,vb){const K=V.K,N=D.MESH_MAX,v=Sb.v,uv=Sb.uv;if(!(m1>m0)){Sb.me.visible=false;return 0}
@@ -102,6 +103,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
    s.visible=GBASE.B.shed.s.visible;s.x=cx+(H.X0+q[0]-rx)*K;s.width=q[1]*K;const hz=q[3]+q[4]*f;s.y=Ys-(q[2]+hz)*K;s.height=hz*K;s.tint=S.mix(S.hx(H.STOCK_C)&0x7f7f7f,S.hx(H.STOCK_C),day)}
   for(let i=0;i<GBASE.dec.length;i++){const s=GBASE.dec[i],p=D.PARTS[s.pk],X=cx+(s.wm-rx)*K;s.visible=X>-40&&X<w+40;if(!s.visible)continue;s.x=X;s.y=Ys;s.width=p[4]*K;s.height=p[5]*K;s.tint=dn}
   top=Math.min(top,GBASE.train(V,hill,dn));
+  if(W.GSITE&&GSITE.built)top=Math.min(top,GSITE.draw(V,day,dm,GBASE.lang()));
   top=Math.min(top,GBASE.pines(V,hill,day));
   S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
  // a depó vonata (depot.js oldalnézet): kocsik + mozdony a terepen, rakomány, ha tele

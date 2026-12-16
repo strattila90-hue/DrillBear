@@ -13,7 +13,7 @@ const mkP=cnt=>{const v2=()=>({x:0,y:0,set(a,b){this.x=a;this.y=b===undefined?a:
   addChild(c){this.children.push(c);c.parent=this;return c}destroy(){cnt.destroy++}}
  class Sp extends Ct{constructor(tx){super();this.texture=tx;this.anchor=v2()}}
  class Ts extends Sp{constructor(tx,w,h){super(tx);this.width=w;this.height=h;this.tileScale=v2();this.tilePosition=v2()}}
- class Gr extends Ct{beginFill(){return this}beginTextureFill(o){this.tf=o;return this}drawRect(){return this}drawPolygon(p){this.poly=p;return this}endFill(){return this}}
+ class Gr extends Ct{beginFill(){return this}beginTextureFill(o){this.tf=o;return this}drawRect(){return this}drawPolygon(p){this.poly=p;return this}drawCircle(){return this}lineStyle(){return this}moveTo(){return this}lineTo(){return this}endFill(){return this}}
  class Tx extends Sp{constructor(s,st){super(null);this.text=s;this.style=st;cnt.text.push(s)}}
  class Buf{constructor(d){this.data=d;this.n=0}update(){this.n++}}
  class Geo{constructor(){this.b={}}addAttribute(k,d){this.b[k]=new Buf(d);return this}getBuffer(k){return this.b[k]}}
@@ -35,9 +35,9 @@ const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi',du_theme:'hd
  const V=(p={})=>Object.assign({x,w:1000,h:600,cx:500,cy:300,Ys:320,rx:0,ry:0,ts:1000,dt:.016,day:1,hr:12,K:10,zo:1,SX:m=>500+m*10},p);
  return{g,sb,P,G,cnt,imgs,mine,x,S,B,D,loadAll,V}};
 
-t('adatok: fagyasztott GSDATA; a 11 felszíni PNG a listázott @2x méretben, RGBA; az alkatrész-atlasz cellái a képen belül, átfedés nélkül; a nevek az MVP-listában',()=>{
+t('adatok: fagyasztott GSDATA; a 13 felszíni PNG (7b-3: + bld_wood, bld_roof) a listázott @2x méretben, RGBA; az alkatrész-atlasz cellái a képen belül, átfedés nélkül; a nevek az MVP-listában',()=>{
  const D=boot().sb.GSDATA,doc=rd('docs/PixiJS_v7_MVP_grafikai_lista.md');ok(Object.isFrozen(D)&&Object.isFrozen(D.PARTS)&&Object.isFrozen(D.PARTS.silo)&&Object.isFrozen(D.WS));
- eq(Object.keys(D.FILES).length,11);for(const k in D.FILES){const p=png(D.FILES[k]);eq([p.w,p.h].join(),D.SIZE[k].join(),D.FILES[k]);ok(p.ct===6,D.FILES[k]+' RGBA');ok(doc.includes('`'+D.FILES[k]+'`'),'MVP-lista: '+D.FILES[k])}
+ eq(Object.keys(D.FILES).length,13);for(const k in D.FILES){const p=png(D.FILES[k]);eq([p.w,p.h].join(),D.SIZE[k].join(),D.FILES[k]);ok(p.ct===6,D.FILES[k]+' RGBA');ok(doc.includes('`'+D.FILES[k]+'`'),'MVP-lista: '+D.FILES[k])}
  const A=D.SIZE.parts,C=Object.entries(D.PARTS);eq(C.length,24);
  for(const [k,c] of C){ok(c[0]>=0&&c[1]>=0&&c[0]+c[2]<=A[0]&&c[1]+c[3]<=A[1],'cella: '+k);ok(c[4]>0&&c[5]>0,'méret: '+k);near(c[2]/c[3],c[4]/c[5],.02,'arány: '+k)}
  for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i][1],b=C[j][1];ok(a[0]+a[2]<=b[0]||b[0]+b[2]<=a[0]||a[1]+a[3]<=b[1]||b[1]+b[3]<=a[1],'átfedés: '+C[i][0]+'/'+C[j][0])}
@@ -55,10 +55,10 @@ t('bekötés: szkriptsorrend (adat a kód előtt, a gfxsurf a gfxbase előtt, a 
  const sf=rd('js/surface.js');ok(/PX=!!\(W\.GSURF&&GSURF\.gOn\)/.test(sf)&&/if\(!PX\)\{tf\(sx\+4,1\)/.test(sf)&&/const tx=sx\+96;if\(!PX\)\{/.test(sf),'trafó: a szerkezet a sütött képből');
  ok(/glowOnly/.test(rd('js/hd2dsky.js')),'HSKY.orb: csak derengés')});
 
-t('aktiválás: csak mind a 11 kép után, futó Pixi + composite mellett, Dioráma témában; Gov.q = 0, overlay és klasszikus téma → C2D',()=>{
- const r=rig(),S=r.S;r.g.frames(1);const I=r.mine();eq(I.length,11,'11 kérés');eq(S.want(),false,'még egy kép sincs');
- for(let i=0;i<10;i++){I[i].width=I[i].height=64;I[i].onload()}eq(S.real,10);eq(S.want(),false,'10 kép: még a C2D');const v0=S.ver;I[10].onload();eq(S.real,11);eq(S.ver,v0+1);eq(S.want(),true,'11 kép: Pixi');
- I[10].onload();eq(S.real,11,'kétszeri onload nem számít');r.g.frames(1);ok(S.sky0&&r.B.r,'felépült (ég + bázis)');
+t('aktiválás: csak mind a 13 kép után, futó Pixi + composite mellett, Dioráma témában; Gov.q = 0, overlay és klasszikus téma → C2D',()=>{
+ const r=rig(),S=r.S;r.g.frames(1);const I=r.mine();eq(I.length,13,'13 kérés');eq(S.want(),false,'még egy kép sincs');
+ for(let i=0;i<12;i++){I[i].width=I[i].height=64;I[i].onload()}eq(S.real,12);eq(S.want(),false,'12 kép: még a C2D');const v0=S.ver;I[12].onload();eq(S.real,13);eq(S.ver,v0+1);eq(S.want(),true,'13 kép: Pixi');
+ I[12].onload();eq(S.real,13,'kétszeri onload nem számít');r.g.frames(1);ok(S.sky0&&r.B.r,'felépült (ég + bázis)');
  r.sb.Gov.q=0;eq(S.want(),false,'Gov.q = 0');r.sb.Gov.q=2;r.G.present='overlay';eq(S.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(S.want(),false,'Pixi leállt');
  const z=rig({store:{du_theme:'classic'}});z.loadAll();eq(z.S.real,0,'klasszikus téma: nincs letöltés');eq(z.S.want(),false)});
 
@@ -87,7 +87,7 @@ t('talaj/bázis-menet: egy render + egy beillesztés; gOn; a hálók a domborzat
  eq(B.ground(r.x,r.V({Ys:-1000}),false),false,'a felszín a képen kívül: nincs menet');eq(S.gOn,false)});
 
 t('sütés: az épületek egyszer sülnek; újra csak lámpa-, szint- és nyelvváltáskor; a felirat kétnyelvű',()=>{
- const r=rig(),S=r.S,B=r.B;r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
+ const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
  const rt=r.cnt.rt;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.3}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
  r.sb.SRF.on=()=>true;B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+1,'éjjel kigyúl a műhely ablaka: csak a műhely');
  r.sb.I18N.lang='en';B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+3,'nyelvváltás: műhely + tartály');ok(r.cnt.text.includes('DRILL UP WORKSHOP')&&r.cnt.text.includes('FUEL'),'angol felirat');
@@ -108,4 +108,50 @@ t('zero-GC: az égbolt- és a talaj/bázis-menet képkockánkénti útja (sky, g
  const g=boot(),S=g.sb.GSURF,B=g.sb.GBASE;for(const k of ['sky','blit','tx','want','moon','mix','gain','over','gainH','grey'])noGC(S[k].toString(),'GSURF.'+k);
  for(const k of ['ground','band','pines','train','put','place','gy','lang'])noGC(B[k].toString(),'GBASE.'+k);
  noGC(B.bakeAll.toString(),'GBASE.bakeAll (a sütő-függvények előre elkészülnek)');ok(/if\(B\.key===key&&B\.rt\)return B;/.test(B.bake.toString()),'sütés: korai kilépés egyező kulcsnál')});
+
+group('Z75) v7.0 7b-3: új depó-járművek, villanásmentes újranyitás, oldalnézeti sütés (labor, portáldaru, fúrótorony), ablakfény, nap');
+const T=boot().sb,DD=T.GDDATA,TD=T.GTDATA,HS=T.THEMEDATA.HSKY;
+t('adatok: fagyasztott GDDATA/GTDATA; acél garatos kocsi és nagysebességű mozdony a képen belül; kerekek, mach3 0,85–0,90, lámpafény és Nyugodt kép',()=>{
+ ok(Object.isFrozen(DD)&&Object.isFrozen(DD.WAGON)&&Object.isFrozen(TD)&&Object.isFrozen(TD.GLOW)&&Object.isFrozen(TD.LAB)&&Object.isFrozen(TD.PAD)&&Object.isFrozen(TD.RIG));
+ const wg=png(DD.FILES.wagon),lc=png(DD.FILES.loco);eq(DD.WAGON.length,2);
+ for(const b of DD.WAGON){ok(b&&b[0]>=0&&b[1]>=0&&b[0]+b[2]<=wg.w&&b[1]+b[3]<=wg.h,'kocsi a képen belül')}
+ const h=DD.LOCO[6];ok(h&&h[0]+h[2]<=512&&h[1]+h[3]<=384&&lc.w>=1024,'nagysebességű mozdony: 6. cella');
+ eq(DD.WHEELS[6].length,8,'4 tengely');for(let i=0;i<8;i+=2){ok(DD.WHEELS[6][i]>0&&DD.WHEELS[6][i]<1);ok(DD.WHEELS[6][i+1]>.1&&DD.WHEELS[6][i+1]<1)}
+ eq(DD.WAG_WHEELS.length,4);ok(DD.MACH_K>=.85&&DD.MACH_K<=.9,'mach3 10–15%-kal kisebb');
+ for(let k=0;k<3;k++)ok(((DD.WHEEL_TINT>>(k*8))&255)>=0x90,'a kerék-tint nem sötétít túl');
+ ok(DD.LAMP_GAIN>1&&DD.LAMP_GAIN<=1.5,'lámpafény: erősebb, de nem ég ki');ok(DD.CALM_GLOW>0&&DD.CALM_GLOW<1,'Nyugodt képben gyengébb');ok(DD.HOLD_MS>0&&DD.HOLD_MS<=3000);
+ ok(TD.GLOW.CALM_K>0&&TD.GLOW.CALM_K<1&&TD.GLOW.LIT_A<.6&&TD.GLOW.DIM_A<TD.GLOW.LIT_A,'ablakfény: mérsékelt, Nyugodt képben gyengébb');ok(TD.GLOW.MAX>=16)});
+t('fájlok: az új modulok az index.html-ben és az sw.js gyorsítótárában; a fa- és tetőcsempe a felszíni listában (a depó nem tölti)',()=>{
+ const ix=rd('index.html'),sw=rd('sw.js');for(const f of ['data/gfxdepot.js','js/gfxdepot.js','data/gfxsite.js','js/gfxsite.js']){ok(ix.includes('src="'+f+'"'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
+ ok(ix.indexOf('js/gfxbase.js')<ix.indexOf('js/gfxsite.js'),'a GSITE a GBASE után');const D=T.GSDATA;eq(D.FILES.wood,'bld_wood.png');eq(D.FILES.roof,'bld_roof.png');ok(!DD.FILES.wood&&!DD.FILES.roof)});
+t('zero-GC: a GSITE (draw, block, glow, g1, hook, drew), a GDEP (frame, hold) és a HSKY.lz képkockánkénti útja nem foglal',()=>{
+ const G=T.GSITE;for(const k of ['draw','block','glow','g1','hook','drew'])noGC(G[k].toString().replace(/GSITE\.fRig\(rv,nm,(false|true)\)/g,'0'),'GSITE.'+k);
+ ok(/GSITE\.rnm\[rv\]!==nm/.test(G.draw.toString()),'a torony sütő-függvénye csak névváltáskor készül');
+ noGC(T.GDEP.frame.toString(),'GDEP.frame');noGC(T.GDEP.hold.toString().replace(/'build: '\+/g,''),'GDEP.hold');noGC(T.HSKY.lz.toString(),'HSKY.lz')});
+t('nap: távoli kamerán a hegygerinc ugrásmentesen süllyed (zo = 1-nél folytonos), közelről változatlan; teljes süllyesztésnél a delelő nap a csúcsok fölött',()=>{
+ const H=T.HSKY;let mx=0;for(let i=0;i<4;i++){let p=H.lz(.3,i);for(let z=.3;z<=3;z+=.001){const v=H.lz(z,i);mx=Math.max(mx,Math.abs(v-p));ok(Number.isFinite(v)&&v>0&&v<=1+1e-9);p=v}
+  near(H.lz(1,i),1,1e-12);near(H.lz(.999999,i),1,1e-5,'balról folytonos');near(H.lz(1.5,i),Math.pow(1.5,HS.LZ[i]-1),1e-12,'közelről a régi képlet');near(H.lz(HS.FAR_ZO[1]*.8,i),1-HS.FAR_DROP[i],1e-12,'teljes süllyesztés')}
+ ok(mx<.005,'nincs ugrás: lépésenként < 0,005 ('+mx.toFixed(5)+')');ok(HS.FAR_DROP[1]>=HS.FAR_DROP[0]&&HS.FAR_DROP[3]===0,'a közeli gerinc süllyed a legjobban; a fenyves marad');
+ eq(H.lz(0,1),1);eq(H.lz(NaN,1),1);eq(H.lz(-1,1),1);
+ const sun=20+150-15;for(let i=0;i<3;i++){const l=HS.L[i];ok(HS.H[l]*(1-HS.FAR_DROP[i])-HS.DY[i]*(1-HS.FAR_DROP[i])<sun,l+': a nap a gerinc fölött')}
+ ok(/sc=W\.HSKY&&HSKY\.lz\?HSKY\.lz\(zo,i\)/.test(T.GSURF.sky.toString()),'a Pixi égbolt ugyanazt a léptéket használja')});
+t('oldalnézeti sütés: labor, portáldaru és fúrótorony egyszer sül, kétnyelvű felirattal; mozgásra nem sül újra; a C2D kihagyja, amit a Pixi rajzolt',()=>{
+ const r=rig(),S=r.S,B=r.B,G=r.sb.GSITE;r.sb.SRF.lv=k=>k==='lab'?2:1;r.sb.RIG.st().lv=2;r.loadAll();ok(G.built,'felépült');
+ B.ground(r.x,r.V(),false);ok(G.on.lab&&G.on.rig&&G.on.pad,'mind a három kirajzolva');ok(r.cnt.text.includes('VIZSGÁLATI KÖZPONT')&&r.cnt.text.includes('INDÍTÓÁLLÁS'),'magyar feliratok');
+ ok(r.cnt.text.some(s=>/^SG-3 · /.test(s)),'torony-felirat');ok(G.drew('lab')&&G.drew('rig')&&G.drew('pad'),'a C2D kihagyja');
+ const b0=S.st.bake;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.4,ts:1000+i*500}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
+ r.sb.I18N.lang='en';B.ground(r.x,r.V(),false);ok(r.cnt.text.includes('RESEARCH CENTER')&&r.cnt.text.includes('LAUNCH PAD'),'angol feliratok');r.sb.I18N.lang='hu';
+ eq(G.st.glow,0,'nappal nincs ablakfény');ok(G.rb.c.visible,'a csigasor a Pixiben');
+ S.gOn=false;ok(!G.drew('lab'),'Pixi nélkül a C2D rajzol')});
+t('éjjeli ablakfény: külön ADD-sprite-ok a sütött ablakok fölött; Nyugodt képben gyengébb; lámpaváltáskor a labor újrasül; nappal kikapcsol',()=>{
+ const r=rig(),S=r.S,B=r.B,G=r.sb.GSITE;r.sb.SRF.lv=k=>k==='lab'?2:1;let lit=true;r.sb.SRF.on=()=>lit;r.loadAll();
+ B.ground(r.x,r.V({day:0}),false);const n=G.st.glow;ok(n>=6&&n<=TD.GLOW.MAX,'ablakfény: '+n);ok(G.gl.every(q=>q.blendMode===r.P.BLEND_MODES.ADD));
+ const a0=G.gl[0].alpha;ok(a0>0&&a0<=TD.GLOW.LIT_A);r.sb.CALM.v=true;B.ground(r.x,r.V({day:0}),false);near(G.gl[0].alpha,a0*TD.GLOW.CALM_K,1e-9,'Nyugodt kép');r.sb.CALM.v=false;
+ const b0=S.st.bake;lit=false;B.ground(r.x,r.V({day:0}),false);ok(S.st.bake>b0,'lámpák le: újrasül');ok(G.gl[0].alpha<a0,'leoltva halványabb');
+ B.ground(r.x,r.V({day:1}),false);eq(G.st.glow,0,'nappal nincs');ok(G.gl.every(q=>!q.visible))});
+t('depó újranyitása a felszabadítás után: a legutóbbi kép marad (legfeljebb HOLD_MS), nincs Canvas2D-villanás; felépítés és sütés külön képkockán',()=>{
+ const r=rig(),Dp=r.sb.GDEP;eq(Dp.hold(),false,'még nem volt depó: nincs tartás');Dp.seen=true;Dp.real=0;Dp.T={};
+ ok(Dp.hold(),'képek töltése közben tart');ok(Dp.loading>0,'a betöltés elindult');const h=Dp.st.hold;ok(Dp.hold()&&Dp.st.hold===h+1);
+ Dp.h0=Dp.h0-DD.HOLD_MS-1;eq(Dp.hold(),false,'HOLD_MS után a C2D jön');r.G.state='fail';eq(Dp.hold(),false,'Pixi nélkül nincs tartás');
+ const s=rd('js/gfxdepot.js'),h2=rd('js/hd2ddepot.js');ok(/release\(\)\{[^]*?GDEP\.pre=1/.test(s),'felszabadítás után: külön felépítő képkocka');ok(/if\(W\.GDEP&&GDEP\.hold\(\)\)return;/.test(h2),'a C2D depó tart, amíg a GDEP kéri')});
 };

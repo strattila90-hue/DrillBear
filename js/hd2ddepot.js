@@ -238,7 +238,7 @@ const KIT={PJ,box,quad,mv,ln,cylV,puff,discX,discY,spokesX,winR,winL},DIRT=()=>W
 // ---- fő rajz ----
 const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
  on(){return !!(W.THEME&&THEME.hd()&&D())},
- paint(dt){const cv=typeof $==='function'?$('#dpc'):null;if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;const t=D();
+ paint(dt){const cv=typeof $==='function'?$('#dpc'):null;if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;if(W.GDEP&&GDEP.hold())return;const t=D();
   /* v6.02: a vászon a kijelző valódi sűrűségén (a pixel-puffer kicsi, a nagyítás olcsó) – így nem mossa el a böngésző utólagos nagyítása */let d=Math.min(t.DPR_MAX,Math.max(1,+W.devicePixelRatio||1));if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   BW=w;const x=cv.getContext('2d');dt=Math.min(dt||.016,.1);const tt=DG.t+=dt,job=!!DEP.job;
   WINC=t.WIN;const now=new Date(),hr=now.getHours()+now.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),lit=dk>.3;
@@ -255,7 +255,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HCAM){let ev=0,ty=NaN;if(job)ev=1;else if(W.HBULK&&HBULK.work)ev=2;else if(T&&T.loaded&&T.f<.35){ev=3;ty=t.HOME_Y-T.f*40}
    const cm=HCAM.frame(dt,t,bw,bh,k,s,ev,ty);s=s*cm.z;ox=bw/2-(cm.fx-cm.fy)*s;oy=bh/2-(cm.fx+cm.fy)*s*.5+cm.fz*s}
   PJ.s=s;
-  PXM=!!(W.GDEP&&GDEP.want());const ST=PXM?GDEP.ST:null,K=HD.key;if(!PXM&&(K[7]!==s||K[8]!==ox||K[9]!==oy||K[0]!==bw||K[1]!==bh||K[2]!==ls||K[3]!==lb||K[4]!==lv||K[5]!==lm||K[6]!==(lit?1:0)||!HD.L1.width)){K[7]=s;K[8]=ox;K[9]=oy;K[0]=bw;K[1]=bh;K[2]=ls;K[3]=lb;K[4]=lv;K[5]=lm;K[6]=lit?1:0;K[7]=s;K[8]=ox;K[9]=oy;
+  PXM=!!(W.GDEP&&GDEP.want());if(!PXM&&W.GDEP&&GDEP.seen)GDEP.st.fb++;const ST=PXM?GDEP.ST:null,K=HD.key;if(!PXM&&(K[7]!==s||K[8]!==ox||K[9]!==oy||K[0]!==bw||K[1]!==bh||K[2]!==ls||K[3]!==lb||K[4]!==lv||K[5]!==lm||K[6]!==(lit?1:0)||!HD.L1.width)){K[7]=s;K[8]=ox;K[9]=oy;K[0]=bw;K[1]=bh;K[2]=ls;K[3]=lb;K[4]=lv;K[5]=lm;K[6]=lit?1:0;K[7]=s;K[8]=ox;K[9]=oy;
    const L1=HD.L1;L1.width=bw;L1.height=bh;const g=L1.getContext('2d');if(g){g.fillStyle=t.BG;g.fillRect(0,0,bw,bh);for(let i=0;i<260;i++){g.fillStyle=t.GRASS[i%3];g.fillRect(hs(i+3e3)*bw,hs(i+4e3)*bh,Math.max(1,s*.5),Math.max(1,s*.3))}emN=0;staticLayer(g,t,ls,lb,lit);emS=emN}}
   emN=emS;const c=B.getContext('2d');if(!c)return;c.globalAlpha=1;c.globalCompositeOperation='source-over';if(PXM)c.clearRect(0,0,bw,bh);else c.drawImage(HD.L1,0,0);
   // szalag, munkások, gőz
@@ -284,7 +284,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(dk<.95){Z.globalCompositeOperation='overlay';Z.globalAlpha=(1-dk)*t.DAY_A;Z.fillStyle=t.DAY;Z.fillRect(0,0,bw,bh)}
   if(dk>.05){Z.globalCompositeOperation='multiply';Z.globalAlpha=dk;Z.fillStyle=t.NIGHT_MUL;Z.fillRect(0,0,bw,bh);Z.globalCompositeOperation='source-over';Z.globalAlpha=dk*t.NIGHT_A;Z.fillStyle=t.NIGHT;Z.fillRect(0,0,bw,bh)}
   Z.globalCompositeOperation='source-over';Z.globalAlpha=1;
-  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';for(let i=0;i<t.LAMPS.length;i++){glow(Z,t.LAMPS[i][0],t.LAMPS[i][1],3.8,t.LAMP_R,.55*a);glow(Z,t.LAMPS[i][0]+.6,t.LAMPS[i][1]+.6,0,t.POOL_R,t.POOL_A*a)}
+  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,cg=GD&&ST.calm?GD.CALM_GLOW:1,lg=GD?1+(GD.LAMP_GAIN-1)*cg:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*cg)}
    for(let i=0;i<emN;i++){const o=i*4;glow(Z,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
    const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra (Pixi-módban már rajta van)

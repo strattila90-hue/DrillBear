@@ -67,9 +67,14 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
    x.strokeStyle='#caa24a';x.lineWidth=2;x.beginPath();x.rect(sx+10,Y0-46,120,42);x.moveTo(sx+10,Y0-46);x.lineTo(sx+130,Y0-4);x.moveTo(sx+130,Y0-46);x.lineTo(sx+10,Y0-4);x.stroke();
    x.fillStyle='#f08a1a';for(let i=0;i<3;i++){x.beginPath();x.moveTo(sx+150+i*10,Y0-4);x.lineTo(sx+153+i*10,Y0-18);x.lineTo(sx+156+i*10,Y0-4);x.fill()}
    x.fillStyle='rgba(20,20,20,.75)';x.fillRect(sx+14,Y0-70,112,18);x.fillStyle='#ffd66e';x.font='bold 8px Georgia';x.textAlign='center';x.fillText('VIZSGÁLATI KÖZPONT – építés alatt',sx+70,Y0-58);x.textAlign='left'}
-  else{if(W.HSLAB)HSLAB.bld(x,V,wx+1,wx+13,4.6,3,4,.8);/* v6.08: mélység */
+  else{const PXL=!!(W.GSITE&&GSITE.drew('lab')),bw=130,bh=44,bx=sx+8,by=Y0-14-bh;
+   /* v7.0 7b: Pixi-módban a szerkezet a js/gfxsite.js sütött képe (a mélységdobozzal együtt); itt csak a fények, a jelzőfény, a forgó antenna és a kártya */
+   if(PXL){if(lit)for(let i=0;i<4;i++)V.lamp(bx+30+i*24+9,by+16,60*k,.7);
+    x.fillStyle=(window.LAB&&LAB.busy>0&&Math.floor(V.ts/200)%2)?'#6bff8a':'#456';x.beginPath();x.arc(bx+112,by-27,2.4,0,7);x.fill();
+    if(l>=3){const dx=bx+bw-12,dy=by-34;x.fillStyle='#dfe3e6';x.beginPath();x.ellipse(dx+2,dy-6,13,8,-.6+.2*Math.sin(V.ts/2500),0,7);x.fill();x.strokeStyle='#8c9399';x.lineWidth=1;x.stroke();x.strokeStyle='#4a4f54';x.beginPath();x.moveTo(dx+2,dy-6);x.lineTo(dx+8,dy-18);x.stroke();x.fillStyle='#e33';x.beginPath();x.arc(dx+8,dy-19,2,0,7);x.fill()}
+    SRF.hit('lab',sx-14,Y0-72,196,72);SRF.pill(x,V,'lab',sx+78,Y0-(l>=3?98:l>=2?92:68));return}
+   if(W.HSLAB)HSLAB.bld(x,V,wx+1,wx+13,4.6,3,4,.8);/* v6.08: mélység */
    // utánfutó-kabin: kiemelő lábak, kerekek, vonószerkezet
-   const bw=130,bh=44,bx=sx+8,by=Y0-14-bh;
    x.fillStyle='#2b2d30';for(const o of[8,bw-14])x.fillRect(bx+o,Y0-14,5,10),x.fillRect(bx+o-3,Y0-5,11,2);
    x.fillStyle='#232427';x.beginPath();x.arc(bx+bw-30,Y0-11,8,0,7);x.arc(bx+bw-44,Y0-11,8,0,7);x.fill();x.fillStyle='#666b70';x.beginPath();x.arc(bx+bw-30,Y0-11,3.5,0,7);x.arc(bx+bw-44,Y0-11,3.5,0,7);x.fill();
    x.fillStyle='#3a3d40';x.fillRect(bx-14,Y0-12,16,3);x.fillRect(bx-16,Y0-14,3,8);

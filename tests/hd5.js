@@ -27,7 +27,7 @@ t('dioráma-mélység: 4 parallaxis-réteg (+ párás erdősáv), légperspektí
  for(let i=1;i<4;i++){ok(C.PF[i]>C.PF[i-1],'közelebbi réteg gyorsabb');ok(C.LZ[i]>C.LZ[i-1],'közelebbi réteg jobban nő')}
  for(const l of C.L){const a=H.tile(l,.5);ok(a&&a===H.tile(l,.52),l);ok(C.HAZE_A[l]>=0&&C.HAZE_A[l]<1);ok(C.H[l]>0)}
  ok(C.HAZE_A.far>C.HAZE_A.mt,'a távolabbi réteg párásabb');const s=rd('js/hd2dsky.js'),p=s.slice(s.indexOf(' para(V){'),s.indexOf(' // derengés'));
- ok(/sc=zo>=1\?Math\.pow\(zo,C\.LZ\[i\]-1\):1/.test(p),'távolításkor nem nőnek a hegyek');ok(!/createLinearGradient|new |\[\]|=>/.test(p),'a parallaxis rajza nem foglal');
+ ok(/sc=HSKY\.lz\(zo,i\)/.test(p),'a réteg léptéke a HSKY.lz-ből');for(let i=0;i<4;i++){near(H.lz(2,i),Math.pow(2,C.LZ[i]-1),1e-9,'közelről változatlan');ok(H.lz(.5,i)<=1,'távolításkor nem nőnek a hegyek')}ok(!/createLinearGradient|new |\[\]|=>/.test(p),'a parallaxis rajza nem foglal');
  const sc=(zo,lz)=>zo>=1?Math.pow(zo,lz-1):1;ok(sc(1.8,C.LZ[0])<sc(1.8,C.LZ[3])&&sc(1.8,C.LZ[3])<=1);eq(sc(.5,.3),1)});
 t('műhely részletei: véges, nem foglal, állapotot visszaállít; hiányzó/rossz bemenetre nem rajzol',()=>{const g=boot(),W=g.sb.HWS,T=g.sb.THEMEDATA.HWS;ok(W&&Object.isFrozen(T));
  for(const [lit,day] of[[true,0],[false,1],[false,.4],[true,NaN]]){const c=ctx();c.globalAlpha=.8;W.draw(c,-100,400,lit,day);ok(c.n.calls>20);eq(c.bad.length,0);near(c.globalAlpha,.8,1e-9)}
