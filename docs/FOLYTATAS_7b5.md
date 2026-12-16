@@ -15,9 +15,14 @@ Részletek: `docs/HANDOFF_PIXI_V7.md` → „7b-5” szakasz és a 4. rész 9. p
 - `node tests/par.js 4`: 834 sikeres, 0 sikertelen.
 - Soros `npm test`: 834 sikeres, 0 sikertelen.
 
+## A tulajdonos első mérései (Android 17, 2506BPN68G, APK, 394×853, DPR 3,25)
+- v6.15 gyors mérés: 82,4 és 84,4 fps. **Ez a Beállítások képernyőjén mért**, ott a világ nem rajzolódik, tehát nem játék közbeni adat.
+- Képernyőképek játék közben (a verzió nincs megadva): a hibakereső mindenhol „FPS 20, dt 49–50 ms”, a jelző „20 fps · Q2 · 2×” (kézi 2-es minőség, 2×-es felbontás-sapka). Mivel mindkettő 20 fps-en telítődik, a valós sebesség **legfeljebb 20 fps**. Ezt a 7b-5 (c) mérése levágás nélkül megmutatja.
+- Erre válaszul: a (c) mérés csak a látható fúrás nézetben indul, a gyors mérés felirata jelzi, hogy menüben mér, az „offline” sor pedig az APK-ban helyesen jelenik meg.
+
 ## Nyitott (a tulajdonosnál)
 1. A valós mobilos mérés a protokoll szerint (HANDOFF 4. rész, 9. pont), lehetőleg a v6.15-ös összevetéssel.
-2. A depó 12 képe kerüljön-e az offline előtöltésbe.
+2. ~~A depó 12 képe kerüljön-e az offline előtöltésbe.~~ **Eldöntve: igen** – kész (`sw.js` `GDEP_PRE`, `Z75`), a GPU-feltöltés lusta maradt.
 3. A QA-képek jóváhagyása valós eszközön.
 4. Ezek után a reviewer (Muse) dönt a `main` merge-ről és a verzióemelésről.
 

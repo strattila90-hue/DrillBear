@@ -38,7 +38,7 @@
 4. **Offline PWA.**
    - Minden új `js`/`data` fájl kerüljön az `index.html` szkriptlistájába **és** az `sw.js` `A` listájába.
    - A `vendor/pixi.min.js` helyi fájl (CDN tilos), és csak `pixi` módban töltődik be dinamikusan.
-   - Az `assets/gfx/*.png` képeket a service worker **nem tölti elő**: csak a WebGL mód kéri őket, és futás közben tárolódnak.
+   - Az `assets/gfx/*.png` képeket a service worker **nem tölti elő**: csak a WebGL mód kéri őket, és futás közben tárolódnak. **Kivétel (7b-5, tulajdonosi döntés): a depó 12 képe** az `sw.js` `GDEP_PRE` listáján (lásd 7b-5).
 5. **Capacitor APK.** A `mobile/copy-web.js` az `assets/gfx` mappát bemásolja (`readdirSync(GX)`); ezt Z72 ellenőrzi.
 6. **Motorváltó és tartalék** (`js/gfx.js`, `data/gfx.js`):
    - `localStorage` `du_gfx` = `c2d` | `pixi` (alapérték: `c2d`).
@@ -222,7 +222,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
   - Javítás: `GFX.gen` (a helyreállítások száma, `onRestored` növeli). A `GBASE.bake` és a `GDEP.bake` a kulcs mellett ezt is összeveti, így helyreállítás után minden újrasül.
   - Böngészőben ellenőrizve (`WEBGL_lose_context`): a felszín és a depó a vesztés után teljes. `LOSS_MAX` (3) fölötti vesztés 60 mp-en belül → `fail('lost-repeat')` → Canvas2D, a játék fut tovább.
 - **Offline (PWA):**
-  - Az `sw.js` a pixi-képeket nem tölti elő (13,9 MB), hanem futás közben tárolja: minden sikeres GET a gyorsítótárba kerül.
+  - Az `sw.js` a pixi-képeket nem tölti elő (13,9 MB), hanem futás közben tárolja: minden sikeres GET a gyorsítótárba kerül. (A 7b-5 óta kivétel a depó 12 képe, ~4,8 MB: ezek előtöltve.)
   - Repülő módban ellenőrizve: a játék mindig elindul. A felszín Pixi-képei az első online indítás után megvannak.
   - A depó képei csak akkor, ha a depót online már megnyitották; különben a depó C2D-ben fut, hiba nélkül.
   - Az APK-ba (`mobile/copy-web.js`) mind a 47 kép bekerül. Mind hivatkozott, nincs fölösleges. A 7b-3 növekménye ~0,26 MB (mozdony +177 KB, kocsi +85 KB).
@@ -249,13 +249,23 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
   - Mit rögzít: a képkockák számát és a mérés idejét. A depó-módokban ezen felül a Pixi-depó képkockák arányát és a sütés-, tartás- és C2D-számlálók változását a mérés alatt. Ha közben környezetvesztés történt, azt is.
   - (a) **Depó:** gombnyomás után a jelző azt kéri, „nyisd meg a depót”. A depó 30 mp-es folyamatos nyitva tartása után 20 mp-ig mér.
   - (b) **Újranyitás:** a depó zárva legyen, amíg a 60 mp-es felszabadítás (`GDEP.st.rel`) megtörténik. Canvas2D-ben, ahol nincs felszabadítás-jel, 70 mp zárva tartás számít annak. Utána a jelző azt kéri, „nyisd meg újra a depót”. A mérés az újranyitás képkockájától indul, így a tartás és az újrasütés akadása is benne van.
-  - (c) **Tartós játék:** a párbeszéd bezárása után 3 mp-cel indul, és 60 mp-ig mér.
+  - (c) **Tartós játék:** csak akkor indul, ha a fúrás nézet látszik (`#v.dr` és `#cv`, fölötte nincs főmenü és párbeszéd), 3 mp után; 60 mp-ig mér. A jelentés kiírja, a képkockák hány %-ában látszott a mért nézet (a depó-módokban a depó, a (c)-ben a fúrás nézet).
+  - **Gyors mérés:** a Beállítások képernyőjén fut, ahol a világ nem rajzolódik, ezért nem játék közbeni adat. A felirat ezt jelzi, és az „Értékelés” csak a (c) mérésből készül. A v6.15-ös 6 mp-es mérés ugyanígy a menüt méri; a tulajdonos 82–84 fps-es v6.15-ös eredménye is ilyen.
+  - **A hibakereső FPS-e és a jobb felső fps-jelző 20 fps-en telítődik:** az `index.html` a képkockaidőt 50 ms-ra vágja (`dt=Math.min(.05,…)`), ezért mindkettő legfeljebb 20 fps-t mutat. Ha 20 fps / 50 ms látszik, a valós sebesség 20 fps vagy annál kevesebb. Ezt a diagnosztika nem vágja le (csak az 1 mp fölötti szüneteket hagyja ki).
+  - **„offline (SW)” az APK-ban:** az APK (Capacitor) szándékosan nem regisztrál service workert; minden fájl, a depó képei is, az APK-ban van. A jelentés ezt így írja ki: „az APK-ba csomagolva (SW nélkül)”.
   - A bal alsó jelző másodpercenként frissül, nem képkockánként; koppintásra megszakítja a mérést. A mérés végén a jelentés magától megnyílik.
 - **Zero-GC:** a mérés csak kérésre fut, saját rAF-fel, és a fő ciklusba nem kapcsolódik be.
   - A képkockánkénti `DIAG.tick` és a `DIAG.begin` csak számokat ír az előre lefoglalt `Float32Array(8192)` gyűrűpufferbe, és a rAF-nek önmagát adja vissza.
   - A rendezés (külön előre lefoglalt `Float32Array`) és a szöveg csak a mérés végén készül.
   - A `Z76` forrásszintű noGC-teszttel őrzi.
 - **Offline, HU/EN, CALM:** nincs külső szolgáltatás. Minden felirat és jelentéssor kétnyelvű; a teszt soronként párban ellenőrzi, és hogy az angol jelentésben nincs magyar szó. Nyugodt képben a mérés ugyanúgy fut, az eredmény jelzi a módot.
+- **Offline előtöltés – a depó 12 képe (tulajdonosi döntés):**
+  - Az `sw.js` `GDEP_PRE` listáján pontosan a `GDDATA.FILES` 12 képe szerepel (`iso_*`, `tree_pine`, `base_parts`; összesen 4 812 888 B ≈ 4,8 MB). Az alaplistán (`A`) továbbra sincs grafika.
+  - A telepítés az alaplistát atomikusan tölti; a depó-listát utána, és annak hibája nem buktatja el a telepítést. Ilyenkor a kép futás közben tárolódik, mint eddig.
+  - A GPU-ra feltöltés lusta maradt: a `GDEP.load()` csak a `want()` és a `hold()` ágában fut, vagyis a depó megnyitásakor.
+  - Teszt (`Z75`): a lista megegyezik a `GDDATA.FILES`-szal, és minden fájl létezik. A telepítés vm-ben fut le kamu `caches`-szel, kép-hibával is. A felszínen nem jön létre depó-kép és depó-textúra. A régi „nincs előtöltve” tesztek a depó-listán kívül ugyanúgy őrzik az `assets/gfx/`-et.
+  - Böngészőben ellenőrizve: telepítés után a 12 kép a tárban van, a depó a megnyitásig nem tölt fel semmit. Offline újratöltés után az első depónyitás Pixi-képpel jön (12/12, C2D-visszaesés 0).
+  - Az `sw.js` tartalma változott, a `V` nem. A böngésző a bájt-eltérés miatt telepíti az új service workert ugyanabba a gyorsítótárba; a verzióemelés a kiadással jön.
 - **Böngészőben ellenőrizve (headless SwiftShader, a számok NEM eszközmérések):** a valódi Pixi 7.4.3-mal a becslés a világban és a depóban is ad értéket, a depó-sütést név szerint is; az (a) mérés a 30 mp után indul, a jelző és a párbeszéd HU/EN-ben jó, oldalhiba nincs. A (b) mód teljes 70 mp-es ciklusát a Node-teszt fedi le.
 
 ### Képanyag (`assets/gfx/`, mind a 24 + 11 MVP-kép kész)
@@ -292,7 +302,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
      1. Indítsd a játékot. Beállítások → „📊 Diagnosztika futtatása”. Várd meg a 6 mp-es gyors mérést, majd másold ki a jelentést (alapértékek: eszköz, GPU, motor, becsült textúramemória, környezetvesztés).
      2. Nyomd meg a „🏭 (a) Depó-mérés” gombot, majd nyisd meg a depót. A jelző 30 mp-et számol vissza, utána 20 mp-ig mér. Közben ne lépj ki. A végén a jelentés megnyílik.
      3. Nyomd meg a „🔁 (b) Újranyitás-mérés” gombot. Zárva maradjon a depó, amíg a jelző azt nem írja: „most nyisd meg újra a depót” (60+ mp; a RenderTexture ekkor felszabadul). Ekkor nyisd meg; 20 mp-ig mér. Figyeld és jegyezd fel, volt-e villanás (C2D-kép átvillanása) vagy akadás. A jelentésben: `C2D-visszaesés +0` és az akadások száma.
-     4. Játssz 5 percet fúrással. Ezután nyomd meg a „🎮 (c) Tartós játék” gombot, és játssz tovább még 60 mp-ig.
+     4. Játssz 5 percet fúrással. Ezután nyomd meg a „🎮 (c) Tartós játék” gombot, **menj vissza a fúrás nézetre** (a jelző kéri), és játssz tovább még 60 mp-ig. A jelentésben „a mért nézet látszott” közel 100% legyen.
      5. A végén másold ki a teljes jelentést (a három mérés egyben benne van), és küldd el az eszköz nevével.
      6. Ha megoldható: ugyanez a `v6.15` éles verzión, ugyanazon az eszközön, összevetésként. A v6.15 diagnosztikája csak a 6 mp-es FPS-mérést tudja: a 2–4. lépésnél nyisd meg a régi „Diagnosztika futtatása” gombot ugyanabban a helyzetben (depó, újranyitás, játék).
 10. **Alapértelmezett motorváltás és v7.0 élesítés** – csak külön jóváhagyással.

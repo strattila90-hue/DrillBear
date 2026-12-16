@@ -39,8 +39,14 @@ t('(b) újranyitás-mérés: zárt depó → a 60 mp-es felszabadítás (GDEP.st
  eq(D.M.ph,0,'zárt depónál még nem mér');vis=true;ts+=300;step(ts);eq(D.M.ph,1,'újranyitáskor indul');const t1=ts;while(!r&&ts-t1<30000){ts+=16;step(ts)}ok(r);eq(r.mode,'reopen');eq(r.dRel,0,'a felszabadítás a rögzítés előtt volt');
  const {D:E,step:st2}=rig();let v2=false;E.dvis=()=>v2;E.arm('reopen');let u=0;for(let i=0;i<5000&&!E.M.rel;i++){u+=16;st2(u)}ok(E.M.rel);ok(u>=E.relMs()+E.C.REL_SLACK_MS-E.C.POLL_MS,'C2D: '+u);eq(E.relMs(),sb.GDDATA.RELEASE_S*1000)});
 
-t('(c) tartós játék: a párbeszéd bezárása után 3 mp-cel indul, 60 mp-ig rögzít; Nyugodt képben ugyanúgy mér (az eredmény jelzi a módot)',()=>{const {D,sb,run}=rig();sb.CALM.v=true;let r=null;D.arm('play',q=>r=q);
- run(0,16,200);eq(D.M.ph,1);ok(!r);run(3200,16,4000);ok(r);eq(r.durS,60);eq(r.calm,true);near(r.fps,62.5,.2);sb.CALM.v=false});
+t('(c) tartós játék: csak a látható fúrás nézetben indul (3 mp után), 60 mp-ig rögzít, a látható képkockák aránya a jelentésben; Nyugodt képben ugyanúgy mér',()=>{const {D,sb,run}=rig();let vis=false;D.wvis=()=>vis;sb.CALM.v=true;let r=null;D.arm('play',q=>r=q);
+ run(0,16,1000);eq(D.M.ph,0,'beállítások / menü: nem indul');vis=true;run(16000,16,150);eq(D.M.ph,0,'3 mp még nem telt el');run(18400,16,100);eq(D.M.ph,1);ok(!r);
+ let ts=20000,i=0;while(!r&&i++<5000){if(i===1000)vis=false;if(i===1500)vis=true;run(ts,16,1);ts+=16}ok(r);eq(r.durS,60);eq(r.calm,true);near(r.fps,62.5,.2);ok(r.inView>=85&&r.inView<=93,'látható: '+r.inView);
+ ok(D.text(D.report(),'hu').includes('a mért nézet látszott: '+r.inView+'%'));ok(D.text(D.report(),'hu').includes('Értékelés ((c) alapján)'));sb.CALM.v=false});
+t('a gyors mérés a beállítások képernyőjén fut: a felirat jelzi, és az értékelés nem ebből készül; a fúrás nézet felismerése (#v.dr + #cv, főmenü és párbeszéd nélkül)',()=>{const {D,sb,run}=rig();D.arm('quick');run(0,16,500);
+ const h=D.text(D.report(),'hu'),e=D.text(D.report(),'en');ok(h.includes('a beállítások képernyőjén – nem játék közben')&&e.includes('on the settings screen – not during play'));ok(h.includes('Értékelés: a (c) tartós játék mérése után')&&!/Kiváló/.test(h));
+ const els={v:{className:'dr'},cv:{clientWidth:400,clientHeight:800}},gi=sb.document.getElementById;sb.document.getElementById=k=>els[k]||null;ok(D.wvis());
+ els.v.className='';ok(!D.wvis(),'nem a fúrás fül');els.v.className='dr';els.mm={clientHeight:500};ok(!D.wvis(),'főmenü');delete els.mm;els.natDlg={};ok(!D.wvis(),'párbeszéd');sb.document.getElementById=gi});
 
 t('becsült textúramemória: realWidth × realHeight × 4 B, mipmappel × 4/3, a sütött RenderTexture külön; ismétlődés és megsemmisített textúra nem számít; tartalék forrás a textúra-gyorsítótár',()=>{const {D,sb}=rig();
  eq(D.tex().ok,false,'Pixi nélkül nincs becslés');
@@ -73,10 +79,15 @@ t('WebGL környezetvesztés: GFX.nl számol, GFX.gen a helyreállítás; az elte
 t('jelentés HU/EN: minden szakasz kétnyelvű; becslés-jelölés; aktív motor + visszaváltási ok, hiszterézis, Nyugodt kép; a négy mérési sor; a régi teszt-felület (caps + text) változatlan',()=>{const {D,sb}=rig(),G=sb.GFX;
  G.state='fail';G.reason='slow: 9.1 ms';G.want='pixi';sb.CALM.v=true;sb.PIXI={MIPMAP_MODES:{}};G.app=null;
  const r=D.report(),h=D.text(r,'hu'),e=D.text(r,'en');
- for(const k of['— Eszköz —','GPU:','— Rajzolómotor —','Canvas2D tartalék – visszaváltás oka: slow: 9.1 ms','Lassú-GPU hiszterézis','Nyugodt kép: be','WebGL környezetvesztés','(BECSLÉS, nem mért érték)','— Depó (GDEP) —','(a) Depó megnyitva: nincs mérés','(b) Újranyitás a 60 mp-es felszabadítás után','(c) Tartós játék','Gyors mérés (6 mp)'])ok(h.includes(k),'HU: '+k);
- for(const k of['— Device —','— Renderer —','Canvas2D fallback – reason: slow: 9.1 ms','Slow-GPU hysteresis','Calm display: on','WebGL context loss','(ESTIMATED, not measured)','— Depot (GDEP) —','(a) Depot open: not measured','(b) Reopen after the 60 s release','(c) Sustained play','Quick measurement (6 s)'])ok(e.includes(k),'EN: '+k);
+ for(const k of['— Eszköz —','GPU:','— Rajzolómotor —','Canvas2D tartalék – visszaváltás oka: slow: 9.1 ms','Lassú-GPU hiszterézis','Nyugodt kép: be','WebGL környezetvesztés','(BECSLÉS, nem mért érték)','— Depó (GDEP) —','(a) Depó megnyitva: nincs mérés','(b) Újranyitás a 60 mp-es felszabadítás után','(c) Tartós játék','Gyors mérés (6 mp, a beállítások képernyőjén'])ok(h.includes(k),'HU: '+k);
+ for(const k of['— Device —','— Renderer —','Canvas2D fallback – reason: slow: 9.1 ms','Slow-GPU hysteresis','Calm display: on','WebGL context loss','(ESTIMATED, not measured)','— Depot (GDEP) —','(a) Depot open: not measured','(b) Reopen after the 60 s release','(c) Sustained play','Quick measurement (6 s, on the settings screen'])ok(e.includes(k),'EN: '+k);
  eq(h.split('\n').length,e.split('\n').length,'soronként párban');
  ok(!/\b(nincs|mérés|átlag|képkocka|sütés)\b/.test(e),'az angol jelentésben nincs magyar szó');
  sb.CALM.v=false;G.state='off';G.reason='';G.want='c2d';sb.PIXI=undefined;
  const c=D.caps();ok(!('ua' in c),'a nyers UA nincs a képességek között');const r2=Object.assign(c,{fps:60,avgMs:16.7,p95Ms:20,maxMs:30,frames:300,qStart:2,ver:'x',depth:0,save:1,verdict:'ok'});ok(D.text(r2).includes('FPS: 60'))});
+t('offline-sor: az APK-ban (Capacitor, SW szándékosan nincs) „az APK-ba csomagolva”, böngészőben a service worker állapota; HU/EN',()=>{const {D,sb}=rig();
+ let h=D.text(D.report(),'hu');ok(h.includes('offline: SW nem'),h);sb.Capacitor={};h=D.text(D.report(),'hu');const e=D.text(D.report(),'en');
+ ok(h.includes('offline: az APK-ba csomagolva (SW nélkül)')&&e.includes('offline: bundled in the APK (no SW)'));delete sb.Capacitor;
+ sb.navigator.userAgent='Mozilla/5.0 (Linux; Android 17; 2506BPN68G Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36';
+ const d=D.dev();eq([d.os,d.model,d.wv],['Android 17','2506BPN68G',true]);ok(!D.text(D.report(),'hu').includes('CP2A'),'build-szám nincs a jelentésben')});
 };

@@ -46,7 +46,7 @@ t('adatok: fagyasztott GSDATA; a 13 felszíni PNG (7b-3: + bld_wood, bld_roof) a
 t('bekötés: szkriptsorrend (adat a kód előtt, a gfxsurf a gfxbase előtt, a gfxfx után), sw.js lista, az assetek nincsenek előtöltve; a C2D-ágak kapcsolói',()=>{
  const h=rd('index.html'),s=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"></script>');
  for(const f of ['data/gfxsurf.js','js/gfxsurf.js','js/gfxbase.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
- ok(ix('data/gfxsurf.js')<ix('js/gfxsurf.js')&&ix('js/gfxsurf.js')<ix('js/gfxbase.js')&&ix('js/gfxfx.js')<ix('data/gfxsurf.js'));ok(!/assets\/gfx\//.test(s),'nincs előtöltve');
+ ok(ix('data/gfxsurf.js')<ix('js/gfxsurf.js')&&ix('js/gfxsurf.js')<ix('js/gfxbase.js')&&ix('js/gfxfx.js')<ix('data/gfxsurf.js'));ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
  ok(/const GSK=!!\(wbx&&window\.GSURF&&GSURF\.want\(\)\);if\(window\.GSURF\)\{GSURF\.sOn=false;GSURF\.gOn=false\}/.test(h),'képkockánként nullázva');
  ok(/if\(orb&&GSK\)\{[^}]*HSKY\.orb\(x,1,mx,my,12,true\);GSURF\.moon\(mx,my,12\)\}/.test(h),'hold: C2D derengés + Pixi korong');
  ok(/GBASE\.pre\(x,V\);gsg=GBASE\.ground\(x,V,false\)/.test(h)&&/if\(!gsg&&wbx&&window\.HGND\)HGND\.turf\(/.test(h),'sík: a fűszegély helyén');
@@ -159,4 +159,21 @@ t('WebGL-környezet helyreállítása: a sütött RenderTexture-ök (épületek,
  const g0=G.gen;G.state='lost';G.onRestored();eq(G.state,'run');eq(G.gen,g0+1,'helyreállítás számlálva');B.ground(r.x,r.V(),false);ok(S.st.bake>=b0+5,'mind újrasül ('+(S.st.bake-b0)+')');const b1=S.st.bake;B.ground(r.x,r.V(),false);eq(S.st.bake,b1,'utána újra nyugalom');
  ok(/B\.g===\(G\?G\.gen\|0:0\)/.test(r.sb.GDEP.bake.toString()),'a depó sütése is a GFX.gen-hez kötött');
  G.state='run';G.loss.fill(0);for(let i=0;i<=r.sb.GFXDATA.LOSS_MAX;i++){G.state=G.state==='fail'?'fail':'run';G.onLost({preventDefault(){}})}eq(G.state,'fail','ismételt vesztés → Canvas2D');eq(G.reason,'lost-repeat')});
+t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az sw.js GDEP_PRE listáján (= GDDATA.FILES), az alaplistán (A) nincs grafika; a telepítés a kép-lista hibájától nem bukik el',()=>{
+ const vm=require('vm'),sw=rd('sw.js'),D=boot().sb.GDDATA,want=Object.keys(D.FILES).map(k=>D.DIR+D.FILES[k]).sort();eq(want.length,12);
+ // szinkron „thenable” (a tesztfuttató nem vár ígéretre): ok/hiba azonnal továbbadva
+ const F=x=>x&&typeof x.then==='function'&&'e' in x?x:P(x),P=(v,e)=>({then(f,r){try{return e?(r?F(r(e)):P(0,e)):F(f?f(v):v)}catch(x){return P(0,x)}},catch(r){return e?F(r(e)):P(v)},v,e});
+ const ev={},added=[];let fail=false;const ctx={self:{addEventListener:(k,f)=>ev[k]=f,skipWaiting(){}},clients:{claim(){}},setTimeout,
+  caches:{open:()=>P({addAll:l=>{added.push(l.slice());return fail&&l.some(x=>/assets\/gfx\//.test(x))?P(0,new Error('net')):P()}}),keys:()=>P([])}};
+ vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;',ctx);
+ eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
+ ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');
+ const inst=()=>{let pr;ev.install({waitUntil:p=>pr=p});return pr};
+ let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,2);eq(added[0],ctx.__A);eq(added[1],ctx.__G);
+ fail=true;added.length=0;r=inst();ok(!r.e,'kép-hiba mellett is sikeres telepítés');eq(added.length,2)});
+t('lusta GPU-feltöltés: az előtöltés csak a tárba tesz; a depó képei a felszínen nem töltődnek be (nincs Image, nincs textúra), csak a depó megnyitásakor (GDEP.want / hold)',()=>{
+ const r=rig(),Gd=r.sb.GDEP;r.loadAll();r.B.ground(r.x,r.V(),false);r.g.frames(30);
+ const iso=r.imgs.filter(i=>/\/iso_/.test(i.src||''));eq(iso.length,0,'a felszínen nincs depó-kép');eq(Gd.real,0);eq(Object.keys(Gd.T).length,0);eq(Gd.loading,0);
+ const src=rd('js/gfxdepot.js'),calls=(src.match(/GDEP\.load\(\)/g)||[]).length;eq(calls,2,'a GDEP.load() csak a want() és a hold() ágaiban');
+ ok(/want\(\)\{[^}]*if\(!GDEP\.ready\(\)\)\{GDEP\.load\(\)/.test(src),'want → load');ok(!/GDEP\.load\(\)/.test(rd('index.html'))&&!/GDEP\.load\(\)/.test(rd('sw.js')),'máshonnan nem')});
 };
