@@ -54,20 +54,27 @@ const ANOM={TX,AN,shadowT:0,pillT:0,
 // ---------- felfedezési napló ----------
 const CAT={scientific:TX.cSci,mythic:TX.cMyth,relic:TX.cRel},FL=[['all',TX.all],['scientific',TX.sci],['mythic',TX.myth],['relic',TX.rel]];
 const LOGB={f:'all',CAT,FL,max:60,
+ // v6.15 C: minden bejegyzés kap egy kulcsot (k: az olvasókártyához), fajtát (kind: szín, gyűrű), teljes szöveget (x) és ha ismert, felfedezési időt (tm)
  entries(){const out=[];
-  try{const g=W.GM?GM.ens():null;if(g&&W.GM)for(const m of GM.MILES)if(g.ms[m.id])out.push({cat:'scientific',ic:m.id==='kola'?'🛢':'🌍',t:m.n,sub:TX.zone,d:m.d})}catch(e){}
-  try{const an=ANOM.got();for(const a of AN)if(an[a.id])out.push({cat:a.cat,ic:a.ic,t:TX[a.id],sub:TX.found,x:TX[a.id+'T'],d:an[a.id].d})}catch(e){}
-  try{if(W.STO)for(const e of STO.DB)if(STO.has(e.id))out.push({cat:e.k==='📖'?'mythic':'scientific',ic:e.k,t:e.t,sub:TX.story+' · '+e.y,d:e.d})}catch(e){}
-  try{if(W.CAV){const F=CAV.found();for(const id in F){const tk=id==='hell'?'hell':id.split('_')[0],t=CAV.T[tk];if(t)out.push({cat:'mythic',ic:t.ic,t:t.n,sub:TX.cave,d:id==='hell'?6660:null})}}}catch(e){}
-  try{if(W.REL)for(const r of REL.list)if(REL.has(r.id))out.push({cat:'relic',ic:'🎬',t:r.n,sub:r.film,d:null})}catch(e){}
+  try{const g=W.GM?GM.ens():null;if(g&&W.GM)for(const m of GM.MILES)if(g.ms[m.id])out.push({k:'ms:'+m.id,kind:'zone',cat:'scientific',ic:m.id==='kola'?'🛢':'🌍',t:m.n,sub:TX.zone,d:m.d,x:m.id==='kola'?GM.TX.kolaT:null})}catch(e){}
+  try{const an=ANOM.got();for(const a of AN)if(an[a.id])out.push({k:'an:'+a.id,kind:'sci',cat:a.cat,ic:a.ic,t:TX[a.id],sub:TX.found,x:TX[a.id+'T'],d:an[a.id].d,tm:an[a.id].t})}catch(e){}
+  try{if(W.STO)for(const e of STO.DB)if(STO.has(e.id))out.push({k:'st:'+e.id,kind:e.k==='📖'?'myth':'sci',cat:e.k==='📖'?'mythic':'scientific',ic:e.k,t:e.t,sub:TX.story+' · '+e.y,d:e.d,x:e.s||null})}catch(e){}
+  try{if(W.CAV){const F=CAV.found();for(const id in F){const tk=id==='hell'?'hell':id.split('_')[0],t=CAV.T[tk];if(t)out.push({k:'cv:'+id,kind:'cave',cat:'mythic',ic:t.ic,t:t.n,sub:TX.cave,d:LOGB.caveD(id),x:t.t||null})}}}catch(e){}
+  try{if(W.REL)for(const r of REL.list)if(REL.has(r.id)){const tm=REL.got()[r.id];out.push({k:'rl:'+r.id,kind:'relic',cat:'relic',ic:'🎬',t:r.n,sub:r.film,d:null,x:r.t||null,tm:typeof tm==='number'&&tm>1?tm:null})}}catch(e){}
   return out.sort((a,b)=>(a.d==null?1e12:a.d)-(b.d==null?1e12:b.d))},
+ // a barlang mélysége az azonosítóból (típus_oszlop_sáv_rés): a helyek determinisztikusak; ismeretlen → null
+ caveD(id){try{if(id==='hell')return 6660;const p=String(id).split('_'),i=+p[1],j=+p[2];if(p.length<4||!Number.isFinite(i)||!Number.isFinite(j))return null;
+  const c=CAV.cell(i,j).find(q=>q.id===id);return c&&Number.isFinite(c.d)?Math.round(c.d):null}catch(e){return null}},
+ get(k){return LOGB.entries().find(e=>e.k===k)||null},
  filter(c){const e=LOGB.entries();return!c||c==='all'?e:e.filter(x=>x.cat===c)},
  count(){const e=LOGB.entries(),n={all:e.length,scientific:0,mythic:0,relic:0};for(const x of e)n[x.cat]++;return n},
  setF(c){LOGB.f=FL.some(x=>x[0]===c)?c:'all';try{if(typeof view==='function')view()}catch(e){}},
  html(){try{const n=LOGB.count(),L=LOGB.filter(LOGB.f),sh=L.slice(0,LOGB.max);
-  let o=`<div class="card lgB"><b>📒 ${TX.log}</b> <span class="mu">(${n.all})</span><div class="lgF" role="tablist">`+FL.map(([k,l])=>`<button class="lgP${LOGB.f===k?' on':''}" role="tab" aria-selected="${LOGB.f===k}" onclick="LOGB.setF('${k}')"><span>${l}</span> <i>${n[k]}</i></button>`).join('')+'</div>';
+  let o=`<div class="card lgB"><b>📒 ${TX.log}</b> <span class="mu">(${n.all})</span>`+(W.KNC?KNC.head():'')+`<div class="lgF" role="tablist">`+FL.map(([k,l])=>`<button class="lgP${LOGB.f===k?' on':''}" role="tab" aria-selected="${LOGB.f===k}" onclick="LOGB.setF('${k}')"><span>${l}</span> <i>${n[k]}</i></button>`).join('')+'</div>';
   if(!sh.length)o+=`<div class="mu">${TX.empty}</div>`;
-  for(const e of sh)o+=`<div class="lgE lg-${e.cat}"><span class="lgI">${e.ic}</span><div><b>${e.t}</b><div class="mu"><span class="lgC">${CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString('hu-HU')+' m':''}</div>${e.x?`<div class="mu">${e.x}</div>`:''}</div></div>`;
+  // v6.15 C: a bejegyzés gomb (érintéssel, egérrel, billentyűzettel nyitja az olvasókártyát – js/kncard.js); a színe a fajtából
+  for(const e of sh){const kd=W.KNOW&&KNOW.KINDS[e.kind],col=kd?kd.c:'#f0a030';
+   o+=`<button type="button" class="lgE lg-${e.cat} kn-${e.kind||'x'}" data-k="${e.k}" style="--c:${col}"><span class="lgI">${e.ic}</span><span class="lgT"><b>${e.t}</b><span class="mu"><span class="lgC">${kd?kd.n:CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString('hu-HU')+' m':''}</span>${e.x?`<span class="mu lgX">${e.x}</span>`:''}</span><span class="lgA" aria-hidden="true">›</span></button>`}
   if(L.length>sh.length)o+=`<div class="mu">+${L.length-sh.length} ${TX.more}</div>`;
   return o+'</div>'}catch(e){return''}}};
 W.ANOM=ANOM;W.LOGB=LOGB;

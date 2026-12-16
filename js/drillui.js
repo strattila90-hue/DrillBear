@@ -65,7 +65,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
   if(!on){if(b&&b.remove)b.remove();if(de.classList&&de.classList.contains('cdktc'))de.classList.remove('cdktc');return}
   if(!b){b=document.createElement('button');b.id='tlB';b.type='button';b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();CDK.tgTools()});st.appendChild(b)}
   const o=CDK.tlOpen();if(de.classList&&de.classList.contains('cdktc')===o)de.classList.toggle('cdktc',!o);if(b.classList&&b.classList.contains('on')!==o)b.classList.toggle('on',o);
-  const lab=o?L('Eszközök elrejtése','Hide tools'):L('Eszközök: film, fülke-nézet, kijelzők, tanterem','Tools: cinema, cockpit view, displays, classroom');if(b._cdk_lab!==lab){b._cdk_lab=lab;b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-expanded',String(o))}},
+  const lab=o?L('Eszközök elrejtése','Hide tools'):L('Eszközök: film, vezérlőhíd, kijelzők, tanterem','Tools: cinema, control bridge, displays, classroom');if(b._cdk_lab!==lab){b._cdk_lab=lab;b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-expanded',String(o))}},
  // telefonon a páncél-kisablak alapból rejtett (a felső sáv 🛡 és a műszerfal mutatja); kifejezett választás (👁 lista) mindig érvényes
  hullOff(){try{return !CDK.wide()&&!CDK.dsk()&&PN.ph().hull===undefined}catch(e){return false}},
  hookP(){if(!W.PN||PN._cdk)return;PN._cdk=1;const v0=PN.vis;PN.vis=function(id){try{if(id==='hull'&&W.CDK&&CDK.hullOff())return false;

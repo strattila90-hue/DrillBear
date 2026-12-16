@@ -145,6 +145,138 @@ W.THEMEDATA=Object.freeze({
   CUT_M:14,CUT_A0:.18,CUT_STEPS:40// keresztmetszet: ennyi méter alatt éri el a sötétség a teljes erejét, a felszínnél ennyiszerese
  }),
  // v6.00 3. szakasz: a gép Dioráma-rajza (js/hd2dmach.js) – gépi koordináták méterben, a gép saját rendszerében
+ /* v6.15 D: a jobb szélső 0–6371 km-es mélységskála (js/gauge.js) – réz-üveg műszercső. Képpontok a kijelzőn (logikai px).
+    A cső, a keret, a szegecsek, a rétegtextúrák és a feliratok egy előre megrajzolt háttérvászonra kerülnek; képkockánként csak a kapszula és a kártya. */
+ DSCALE:Object.freeze({
+  TW:16,          // a cső belső szélessége
+  RIGHT:10,       // a cső jobb széle és a kép jobb széle közti hely (benne a valós arányú csík)
+  STRIP_W:4,      // a valós arányú (lineáris) csík szélessége
+  FRAME:3,        // a rézkeret vastagsága
+  CAP_H:8,        // a felső/alsó végkupak magassága
+  TOP:50,         // a cső teteje
+  BOTTOM:64,      // a cső alja a kijelző aljától
+  MINH:11,        // a vékony (kéreg-) rétegek legkisebb magassága
+  MIN_H:160,      // ennél rövidebb cső nem jelenik meg
+  LBL_PX:9,       // a feliratok betűmérete (legalább 9 px)
+  LBL_GAP:11,     // két felirat legkisebb függőleges távolsága (alapvonaltól alapvonalig)
+  FLAG_GAP:9,     // a felirat közepe és a rekordzászló (10 px magas) legkisebb távolsága
+  LBL_W:38,       // a feliratoszlop szélessége a cső bal oldalán
+  RIV_STEP:30,    // szegecstávolság a kereten
+  CAP_W:10,       // a mélységkapszula ennyivel szélesebb a csőnél
+  CAP_HT:11,      // a kapszula magassága
+  GLOW_HZ:.8,     // a kapszula ragyogásának lüktetése (Nyugodt kép: állandó)
+  CARD_HZ:10,     // a réteg-kártya szövegének frissítése (Hz)
+  FLAG_HZ:4,      // a rekordzászló legfeljebb ennyiszer rajzolja újra a hátteret (Hz)
+  CARD_GAP:6,     // a kártya és a skála panelje közti hely
+  BRASS:Object.freeze(['#f6dc8a','#c9963a','#7a5418','#3e2a0c']), // fény → árnyék
+  // rétegtextúrák (a katalógus LY sorrendjében): [alap, sötét, világos, minta]
+  LAYERS:Object.freeze([
+   Object.freeze(['#6e4420','#3f2410','#a5703a','soil']),   // talaj: kavicsok
+   Object.freeze(['#c9a25a','#8f6c30','#ecd08e','sed']),    // üledék: homok-agyag csíkok
+   Object.freeze(['#a8a68a','#6c6a52','#d6d4b8','strata']), // üledékes kőzet: rétegzett padok
+   Object.freeze(['#c46a6a','#7c3434','#efb0a8','gran']),   // gránit: rózsaszín-szürke pöttyök
+   Object.freeze(['#4a5468','#262c3a','#7d889e','bas']),    // bazalt: sötét, hólyagüregek
+   Object.freeze(['#3c8a34','#1d4c19','#8fd070','grain']),  // felső köpeny: olivinszemcsék
+   Object.freeze(['#1f8fa8','#0c4e60','#7fe0f0','grain']),  // átmeneti zóna: ringwoodit
+   Object.freeze(['#b8501a','#6a2a0a','#f08a40','dense']),  // alsó köpeny: sűrű, sötétebb
+   Object.freeze(['#c82c16','#6e1208','#ff7a50','dense']),  // D″ réteg
+   Object.freeze(['#ff9418','#b84a00','#ffd060','flow']),   // külső mag: áramló, izzó
+   Object.freeze(['#ffe39a','#e0a040','#ffffff','glow'])    // belső mag: fehéren izzó
+  ])
+ }),
+ /* v6.15 B: a hidraulikus felállító ipari darujának elhelyezése (js/hyd.js). Hosszak a gép egységében (m), képpontok a vásznon.
+    A daru a terepre (HILL.E) áll; meredek helyen nem jelenik meg; a magassága a nézethez igazodik, a gém csúcsa nem lóg ki. */
+ // v6.15 F: a forgó fúrófej rajza (js/headfx.js) – a kúp a VART fej-sprite geometriája (assets/veh/head*.svg), gépi méterben
+ HEADFX:Object.freeze({
+  XB:-1.5,XT:.42,XTIP:.55,RB:1.85,// a kúp alapja (x), a spirálélek vége (x), a csúcs (x), az alap sugara
+  TW:2.4,NS:14,                   // a spirál csavarodása az alaptól az él végéig (rad), mintapontok élenként
+  DMAX:.2,B0:.1,B1:.45,           // a kirajzolt fázis legfeljebb ennyi élperiódust lép képkockánként; az elmosódás kezdete…teljes értéke
+  STEEL:'#8b97a3',STEEL_A:.85,    // Dioráma-színezés után: az acél visszaállítása ('color' keverés)
+  GROOVE:'#0b0d10',GROOVE_A:.8,   // sötét horony (a kúp felülete az élek között)
+  FLANK:'#4a5560',FLANK_A:.45,    // a felső, fény felé néző oldal
+  EDGE:Object.freeze(['#101215','#a9b4bf','#eef3f7']),// az él: sötét körvonal, acél, fényes csiszolt sáv
+  EDGE_W:Object.freeze([.22,.14,.06]),
+  HOT:Object.freeze(['#3a1006','#ff6a1a','#ffd08a']),// izzó él (a hő szerint keverve)
+  TOOTH:'#f2c14e',TOOTH_D:'#4a3206',TOOTH_R:.1,TOOTH_T:Object.freeze([.1,.32,.54,.76]),// keményfém vágófogak az élen
+  NT:3,TRAIL_K:1.6,TRAIL_A:.6,    // elmosódáskor: a nyomvonal tagjai, hossza (a képkockánkénti lépés szorzója), átlátszósága
+  BLUR_C:'#97a2ad',BLUR_A:.32,    // elmosódó sáv a kúpon
+  GLINT:'#ffffff',GLINT_R:.2,GLINT_TH:.8,// csillanás: szín, méret (m), küszöb (a fényirány és az él normálisának egyezése)
+  LX:-.5,LY:-.86                  // fényirány a képen (balról-felülről)
+ }),
+ // v6.15 F: a géptest anyagai a Dioráma statikus rétegében (js/matfx.js), a réz-színezés után – gépi méterben (a hajótest-sprite szerint)
+ MATFX:Object.freeze({
+  PLATE:'#59636d',PLATE_A:.9,PLATE_M:'#6d7781',PLATE_MA:.55,// sötét edzett acél: 'color' + 'multiply'
+  HULL:Object.freeze([-13.45,-1.72,7.85,3.46]),// a lemezelt felület (x, y, szélesség, magasság)
+  GLASS:'#9cc8de',GLASS_A:.6,WINS:Object.freeze([-9.22,-1.32,3.26,1.1]),// ablakok: üveg-kék visszaállítás
+  SEAM:'#07080a',SEAM_HI:'rgba(255,255,255,.22)',SEAM_W:.05,// mély lemezillesztés: sötét vonal + fényperem
+  SEAMS_X:Object.freeze([-11.0,-7.6]),SEAMS_Y:Object.freeze([-1.38,1.3]),
+  BRASS:Object.freeze(['#4e3706','#b98a1e','#f0c95a','#fff4c4']),// csiszolt sárgaréz: árnyék, alap, fény, csillanás
+  POSTS:Object.freeze([-12.25,-9.35,-5.65]),POST_W:.17,POST_Y:Object.freeze([-1.66,1.74]),// sárgaréz oszlopok
+  RIVET_Y:Object.freeze([-1.5,1.49]),RIVET_X:Object.freeze([-12.95,-6.0,.25]),RIVET_R:.045,// szegecssorok
+  HAZ:Object.freeze(['#f5c400','#111214']),HAZ_W:.2,// veszélyjelző sáv
+  HAZ_HULL:Object.freeze([-5.94,-1.72,.19,3.46]),HAZ_SHIELD:Object.freeze([-4.72,-1.63,.29,3.25]),// a hajótest és a pajzs sávja (x, y, sz, m)
+  SH:Object.freeze([-4.8,-1.8,3.35,3.6]) // a pajzs (az elülső acél visszaállításához)
+ }),
+ // v6.15 A: független futómű rajza (js/vart.js, js/suspbind.js) – a fizikai állandók a data/physics.js-ben (SUSP_*, PITCH_*, ROCK_*)
+ SUSPV:Object.freeze({
+  GAIN:1,          // a görgő-elmozdulás rajzolt nagysága (1 = valódi, m)
+  NW:3,            // futógörgő forgóvázanként
+  W_IN:1,          // az első/utolsó görgő távolsága a forgóváz végétől, m
+  W_Y:.2,          // a görgő agya a lánctalp tengelye alatt nyugalomban, m
+  W_R:.34,         // a görgő sugara, m
+  ARM_DX:.42,      // a lengőkar csuklója a görgő mögött, m
+  ARM_DY:-.18,     // … a lánctalp tengelyéhez képest, m
+  SPR_TOP:-.42,    // a tekercsrugó felső rögzítése a lánctalp tengelyéhez képest, m
+  SPR_DX:.18,      // a rugó felső pontja a görgő előtt, m
+  SPR_HUB:.14,     // a rugó alsó pontja a görgő agya fölött, m
+  SPR_N:9,         // menetek (cikkcakk-töréspontok)
+  SPR_W:.1,        // a menet fél szélessége, m
+  // a rugó színe az összenyomottság szerint (kirugózva → ütközőn): réz → izzó narancs
+  SPR_C:Object.freeze(['#8fa0a8','#c9a227','#d9a42a','#e8892a','#ff5a1f']),
+  ROCK:Object.freeze(['#6b5f50','#8a7c69','#3d342b','#a89a84']),// kő: test, fény, árnyék, csillanás
+  HIT_V:1.1,       // ennél gyorsabb ütközésnél (m/s) koccanás és rezgés
+  HIT_MS:260       // két koccanás között legalább, ms
+ }),
+ HYDC:Object.freeze({
+  TH:16,          // a torony kívánt magassága
+  TH_MIN:9,       // ennél alacsonyabb torony már nem jelenik meg (a hidraulika egyedül állítja fel a gépet)
+  APEX:3.62,      // a gémcsúcs + jelzőlámpa magassága a torony teteje fölött
+  APEX_FLAT:1.95, // lapos tetejű (flat-top) változat: csak a fülke és a lámpája – ha a csúcsos gém nem fér el
+  LUG_UP:11.6,    // a farki emelőfül legnagyobb magassága a csukló fölött (függőleges gépnél)
+  HOOK:1.9,       // csigatest + futómacska magassága a fül fölött
+  ROPE_MIN:1,     // a kötél legkisebb hossza a futómacska és a csigatest között
+  TOP_PX:10,      // ennyi képpont hely marad a látható kép teteje és a gémcsúcs között
+  SLOPE_MAX:12,   // fok – ennél meredekebb helyen nincs daru
+  FRAME_MAX:.6,   // rad – a talpkeret legnagyobb dőlése (a terephez simul)
+  BASE_W:1.9,     // a betonalap fél szélessége
+  FADE:6          // a daru be-/kiúszásának sebessége (1/s)
+ }),
+ /* v6.14: a gép három rétege (js/mlayer.js): statikus test gyorsítótárból → lánctalp → elülső mozgó réteg.
+    A mozgó részek téglalapjai a gép saját egységében [x0,y0,x1,y1]; a rajz, a színezés és a körvonal képkockánként csak ezeken fut. */
+ MLAY:Object.freeze({
+  ON:true,
+  LIN_Q:1/512,                  // a transzformáció kerekítése (a méret arányában): 300 px-es spriteon ≤0,3 px eltérés, lejtőn ritka újrarajzolás
+  STABLE:2,                     // ennyi változatlan képkocka után épül újra a statikus réteg (nagyítás/fordulás közben a régi, teljes út fut)
+  BOX:Object.freeze([17.4,8.6]),// a gép doboza (OUTL: -14,2…3,2 × -5,2…3,4) – a puffer mérete ebből, nem a helyzetből
+  PAD:2,                        // a mozgó téglalapok ráhagyása (sprite-képpont, élsimítás)
+  MAXR:28,                      // legfeljebb ennyi mozgó téglalap
+  DIRT_Q:32,                    // a kosz lépcsője (S.depth/2500 harminckettedei – ~78 m-enként rajzolódik újra a test)
+  WEAR_Q:50,
+  LF_Q:500,                     // a futómű-emelés lépcsője (gépegység)
+  CREW:Object.freeze([-9.3,-1.35,-5.85,-.15]),
+  SCREW:Object.freeze([-13.1,.55,-5.6,1.25]),
+  HOPPER:Object.freeze([-15.2,.5,-13.0,2.0]),
+  PLATE_X:Object.freeze([-8.95,-5.85]),PLATE_IN:1.38,PLATE_OUT:.36,
+  TRACK:Object.freeze([-12.4,-.1,-.6,2.9]),// v6.15 A: + rugóút és a bólintás ellenforgatása
+  LEGS:Object.freeze([-12.6,-1.2,-.6,2.5]),
+  JOINT:Object.freeze([-6.45,-1.65,-4.55,1.65]),
+  FRONT:Object.freeze([-4.95,-2.45,1.75,2.45]),
+  ENGINE:Object.freeze([-13.3,-2.1,-8.8,.3]),ENG_RISE:3.6,
+  MAST:Object.freeze([-8.45,-4.4,-6.5,-1.35]),
+  LAMP_R:.72,                   // a test lámpáinak (VL.P) sugara fénykörrel
+  SWEEP:Object.freeze([-13.15,-1.75,-5.9,.6]),// a lemezek (hullFx) csillanása 4+ szinten, mozgó felületi minta
+  ALL:Object.freeze([-15.3,-6.5,3.3,4.2]) // sérülés, szenzor-szikrák, izzás: az egész gép
+ }),
  HMACH:Object.freeze({
   COPPER:'#b8642c',COL_A:.55,   // a test színezése: réz árnyalat 'color' keveréssel, ennyire erős (a fényesség marad)
   WARM:'#c98a5a',OV_A:.5,       // meleg 'multiply' fátyol: sötétebb, telítettebb réz (éjjel se fakuljon ki)

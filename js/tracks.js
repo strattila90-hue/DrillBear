@@ -24,6 +24,9 @@ const SKIN=[
 const FORGE=[90000,160000,260000,400000,600000];
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
+// v6.15 A: a kovácsolt izzás színei (9 fokozat) – képkockánként nincs új szöveg
+const GLC=Object.freeze([0,1,2,3,4,5,6,7,8].map(k=>'rgb(255,'+(110+k*10)+',30)'));
+const UNITS=Object.freeze([Object.freeze([-10.9,-7.15]),Object.freeze([-5.75,-1.9])]);
 const TRK={MAT,SKIN,FORGE,
  st(){if(typeof S==='undefined'||!S)return{m:0,own:[0],sk:0,sko:[0],ash:0,lv:0};let o=S.trk;if(!o||typeof o!=='object'||Array.isArray(o))o=S.trk={};
   if(!(o.m>=0&&o.m<MAT.length))o.m=0;if(!Array.isArray(o.own))o.own=[0];if(!o.own.includes(0))o.own.push(0);if(!(o.sk>=0&&o.sk<SKIN.length))o.sk=0;if(!Array.isArray(o.sko))o.sko=[0];if(!o.sko.includes(0))o.sko.push(0);
@@ -36,7 +39,8 @@ const TRK={MAT,SKIN,FORGE,
  spd(){const m=TRK.mat();return m.sp+TRK.lvB()*.03},
  heat(){const m=TRK.mat();return m.heat+TRK.lvB()*150},
  // a két lánctalp-egység (a fúrófej csúcsától mért x, m): hátsó és első forgóváz, a csuklós szakasz alatt rés
- units(){return[[-10.9,-7.15],[-5.75,-1.9]]},
+ // v6.15 A: állandó (befagyasztott) tömb – a rajz képkockánként kérdezi, nem foglalhat
+ units(){return UNITS},
  skin(){return SKIN[TRK.st().sk]},
  // ---- vásárlás ----
  isBase(){try{return!!base()}catch(e){return false}},
@@ -108,14 +112,15 @@ const TRK={MAT,SKIN,FORGE,
   return o+'</svg>'},
  // ---- a rajzhoz: színezett lánctag-sprite és agyfedél ----
  _tc:new Map(),
- tint(lk){const m=TRK.mat(),s=TRK.skin();const col=m.col;if(!col||typeof document==='undefined')return lk;const k=col+'|'+lk.width;let c=TRK._tc.get(k);if(c)return c;
+ tint(lk){const m=TRK.mat(),s=TRK.skin();const col=m.col;if(!col||typeof document==='undefined')return lk;const TL=TRK._tl;if(TL.lk===lk&&TL.col===col&&TL.c)return TL.c;/* v6.15 A: utolsó találat – nincs kulcs-szöveg képkockánként */const k=col+'|'+lk.width;let c=TRK._tc.get(k);if(c){TL.lk=lk;TL.col=col;TL.c=c;return c}
   c=document.createElement('canvas');c.width=lk.width;c.height=lk.height;const g=c.getContext('2d');if(!g)return lk;g.drawImage(lk,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);
-  g.globalCompositeOperation='screen';g.fillStyle='rgba(40,40,40,1)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(lk,0,0);if(TRK._tc.size>30)TRK._tc.clear();TRK._tc.set(k,c);return c},
+  g.globalCompositeOperation='screen';g.fillStyle='rgba(40,40,40,1)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(lk,0,0);if(TRK._tc.size>30)TRK._tc.clear();TRK._tc.set(k,c);TL.lk=lk;TL.col=col;TL.c=c;return c},_tl:{lk:null,col:null,c:null},
  hub(x,wx,wy,r){const s=TRK.skin();if(!s.c&&TRK.st().m!==4)return;x.fillStyle=s.hub;x.beginPath();x.arc(wx,wy,r*.36,0,7);x.fill();if(s.shine){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(wx-r*.1,wy-r*.1,r*.12,0,7);x.fill()}},
  // kovácsolt izzás a lánctagokon (a futómű után, additívan)
- glow(x,pts,ts){const o=TRK.st();if(o.m!==4)return;const t=(ts||0)/1000,a0=.35+o.lv*.08;x.save();x.globalCompositeOperation='lighter';
-  for(let i=0;i<pts.length;i++){const p=pts[i],f=.5+.5*Math.sin(t*2.3+i*.9);x.fillStyle=`rgba(255,${110+f*80|0},30,${(a0*(.45+.55*f)).toFixed(3)})`;x.fillRect(p[0]-.07,p[1]-.03,.14,.06)}
-  if(TRK.flash>0){x.fillStyle=`rgba(255,140,40,${(TRK.flash*.35).toFixed(3)})`;for(const p of pts){x.beginPath();x.arc(p[0],p[1],.12,0,7);x.fill()}}x.restore()}};
+ // v6.15 A: pts = Float32Array (x, y párok), n = a párok száma (a rajz újrahasznosított pufferéből; a régi [[x,y],…] alak is működik)
+ glow(x,pts,n,ts){const o=TRK.st();if(o.m!==4)return;const fl=!!(pts&&pts.BYTES_PER_ELEMENT);if(!fl){ts=n;n=pts?pts.length:0}const t=(ts||0)/1000,a0=.35+o.lv*.08;x.save();x.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const px=fl?pts[2*i]:pts[i][0],py=fl?pts[2*i+1]:pts[i][1],f=.5+.5*Math.sin(t*2.3+i*.9);x.fillStyle=GLC[Math.round(f*8)];x.globalAlpha=a0*(.45+.55*f);x.fillRect(px-.07,py-.03,.14,.06)}x.globalAlpha=1;
+  if(TRK.flash>0){x.fillStyle='rgb(255,140,40)';x.globalAlpha=Math.min(1,TRK.flash*.35);for(let i=0;i<n;i++){x.beginPath();x.arc(fl?pts[2*i]:pts[i][0],fl?pts[2*i+1]:pts[i][1],.12,0,7);x.fill()}x.globalAlpha=1}x.restore()}};
 W.TRK=TRK;
 if(W.on){on('frame',dt=>{if(TRK.flash>0)TRK.flash=Math.max(0,TRK.flash-(dt||.016)*.5)});
  // lávában: a kovácsolt lánctalp hőtűrése a páncélt is kíméli – a láva modul ezt kérdezi (TRK.heat())

@@ -338,5 +338,9 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 ,"🦾 A hidraulikus karok éppen kitolják a gépet…":"🦾 The hydraulic arms are pushing the machine out…"
 ,"🎥 Közeli kamera fúráskor (nehéz fúrásnál, akadály előtt magától távolít)":"🎥 Close camera while drilling (zooms out by itself on hard rock and before obstacles)"
 ,"a gödör aljáig":"to the bottom"
-});W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s']]);
+,"Bezárás":"Close","Felfedezve":"Discovered","Geológiai háttér":"Geological background","Ismeretlen mélység":"Unknown depth"
+,"Felfedezések":"Discoveries","Felfedezések a Föld metszetén":"Discoveries on the Earth cross-section","Rétegmetszet":"Layer section"
+,"Mérföldkő":"Milestone","Legenda & irodalom":"Legend & literature","Relikvia":"Relic"
+/* v6.15 E: vezérlőhíd, szonár, hőkamera, érctelér */,"🧭 VEZÉRLŐHÍD · C: vissza":"🧭 CONTROL BRIDGE · C: back","🧭 Vezérlőhíd – a kezelőpult közben is működik · C vagy a gomb: vissza":"🧭 Control bridge – the control panel keeps working · C or the button: back","Vezérlőhíd":"Control bridge","Vezérlőhíd (C)":"Control bridge (C)","SZEIZMIKUS SZONÁR":"SEISMIC SONAR","HŐKAMERA · PERISZKÓP":"THERMAL CAMERA · PERISCOPE","Kőzet":"Rock","Barlang":"Cave","Víz":"Water","Magma":"Magma","Érc":"Ore","ÉR ELŐTTE":"VEIN AHEAD","BARLANG":"CAVE","VÍZ":"WATER","MAGMA":"MAGMA","HŐ":"HEAT","VÁGÓÉL":"CUTTER","ÉR":"VEIN"
+});W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s'],[/⛏ Érctelér: /,'⛏ Ore vein: '],[/ – extra hozam ×/,' – extra yield ×']]);
 })(typeof window!=='undefined'?window:globalThis);

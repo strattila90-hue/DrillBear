@@ -29,6 +29,8 @@ const LVS={NAMES,
  name(L){return NAMES[Math.max(0,Math.min(9,L|0))]},
  // a szint jellemző színe (szint-tábla, ikonok)
  col(L){return['#9a4a22','#8a7560','#c8a24a','#b8c0c8','#9fb8d0','#4a4e58','#bdeff5','#30343c','#b07cff','#ff7a1a'][Math.max(0,Math.min(9,L|0))]},
+ // v6.14: időben változó minta (csillanás, vándorló futtatás, lüktető erek) – a gép mozgó rétegébe kerül
+ anim(L){L=L|0;return L===6||L===8||L===9},
  skin(x,R,L,ts,o){o=o||{};L=Math.max(0,Math.min(9,L|0));if(L===3||!R||!R.length)return;const q=W.Gov?Gov.q:2,u=o.u||1,sd=o.seed||1,A=o.a==null?1:o.a;
   const rr=o.rr||0,clip=()=>{x.beginPath();for(const r of R){if(rr&&x.roundRect)x.roundRect(r[0],r[1],r[2],r[3],Math.min(rr,r[2]/2,r[3]/2));else x.rect(r[0],r[1],r[2],r[3])}};
   x.save();clip();x.clip();const ga=x.globalAlpha;x.globalAlpha=ga*A;

@@ -72,7 +72,7 @@ t('3. szakasz – gép: réz-acél adatok érvényesek; a rajzolók hibátlanok 
  H.props(c);H.grade(c,120,60,M);H.grade(c,0,0,M);H.grade(c,NaN,5,M);H.grade(c,50,50,{a:0,b:0,c:0,d:0,e:0,f:0});
  for(const ts of[0,1e9,NaN,undefined])for(const lit of[true,false])H.post(c,M,ts,lit);g.sb.TBM.on=()=>false;H.props(c);H.post(c,M,0,true)});
 t('3. szakasz – bekötés: a körvonal-réteg (OUTL) Dioráma módban hívja; a gép lámpái nem kapnak halót és fényfoltot; a kúp a lámpától távolabb erősödik',()=>{const ix=rd('index.html'),fx=rd('js/hd2dfx.js');
- ok(/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null;if\(HM\)HM\.props\(c\);DOME\(c,m,bx,by\);if\(HM\)HM\.grade\(c,bw,bh,m\);/.test(ix));ok(/if\(HM\)HM\.post\(x,m,HM\.ts,HM\.lit\)\}/.test(ix));
+ ok(/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null;if\(HM\)HM\.props\(c\);DOME\(c,m,bx,by\);if\(HM\)HM\.grade\(c,bw,bh,m\);/.test(ix));ok(/if\(HM\)HM\.post\(x,(?:window\.SUSPB\?SUSPB\.mrot\(m\):)?m,HM\.ts,HM\.lit\)\}/.test(ix),'v6.15 A: a fények a bólintott géppel forognak');
  ok(/if\(wbx\)\{HDFX\.lt0=lt0\+1;HDFX\.lt1=LT\.length\}/.test(ix));ok(/if\(wbx&&i>=HDFX\.lt0&&i<HDFX\.lt1\)return;/.test(ix));ok(/if\(HDFX\.lt1>0&&i>=HDFX\.lt0-1&&i<HDFX\.lt1\)continue;/.test(fx),'v6.03: az első fényszóró sem kap halót');ok(/HDFX\.lt0=HDFX\.lt1=0;/.test(fx));
  ok(/<script src="js\/hd2dmach\.js"><\/script>/.test(ix));ok(rd('sw.js').includes("'js/hd2dmach.js'"))});
 t('3. szakasz – felszíni kamera: Dioráma módban a gép közelebb a kép közepéhez (több látszik a rétegekből), klasszikusban változatlan',()=>{
@@ -83,7 +83,7 @@ t('3. szakasz – Dioráma képkocka a géppel: felszín éjjel / nappal és fú
   eq(g.frames(30,30),[],d+' m');const H=g.sb.HDFX;eq(H.lt0,0);eq(H.lt1,0)}});
 t('3. szakasz zero-GC: a gép kiegészítői, színezése és gőze képkockánként nem hoz létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2dmach.js');
  const body=(a,b)=>{const i=s.indexOf(a);ok(i>=0,a);return s.slice(i,s.indexOf(b,i+a.length))};
- for(const b of[body(' props(c){',' // a kész gépréteg'),body(' grade(c,bw,bh,m,mask){',' // a körvonal után'),body(' post(x,m,ts,lit){',' };\nW.HMACH')])ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+|\[\s*[a-z]+\s*,|=\[/.test(b),b.slice(0,40))});
+ for(const b of[body(' props(c){',' // a kész gépréteg'),body(' grade(c,bw,bh,m,mask,nor){',' // a körvonal után'),body(' post(x,m,ts,lit){',' };\nW.HMACH')])ok(!/=>|\bfunction\b|\bnew\b|`|\+'|'\+|\[\s*[a-z]+\s*,|=\[/.test(b),b.slice(0,40))});
 t('4. szakasz – izometrikus depó: Dioráma módban hibátlan minden szinten, éjjel-nappal, kirakodás és vonat közben; mind a négy kattintható terület megvan',()=>{
  for(const lv of[0,3,6])for(const job of[false,true])for(const tw of[null,'go']){const g=boot({store:{du_theme:'hd2d'}});g.engineOn();const S=g.T.S,sb=g.sb;S.cash=1e12;g.T.tab=3;S.bd={s:lv,b:lv,v:lv,m:lv};S.cg={'Kőszén':900};sb.DEP.job=job;
   if(tw){const n=g.now();S.tw={t0:n-1e3,t1:n+9e3}}g.cv.clientWidth=360;
