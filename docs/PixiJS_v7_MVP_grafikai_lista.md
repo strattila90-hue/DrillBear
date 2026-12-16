@@ -419,3 +419,42 @@ Mindhárom a meglévő `bld_panel` (33.), `bld_lattice` (34.) és `base_parts` (
 - Képkockánként csak a mozgó elemek frissülnek: szalag, vonat és kerekek, daru, munkások, gőz, fények.
 - A depó külön vászon (`DG`), ezért a Pixi-kép ide külön beillesztéssel kerül.
 - Pixi nélkül, illetve amíg nincs meg mind a 12 kép, a mostani C2D-dioráma marad.
+
+### Elfogadási feltételek (a képek átvételekor, a bekötés előtt)
+
+**Szögtűrés.** A talajélek meredekségét képenként legalább 3 hosszú élen mérem.
+- A cél 0,5 (26,565°).
+- **±1°-on belül** (meredekség 0,482–0,518) nyírással korrigálok. A nyírás legfeljebb ~1,8%-os vízszintes elcsúszás, a részleteken nem látszik.
+- **±1° és ±2,5° között** csak akkor fogadom el, ha a rácsos ellenőrző képen a varrat és a részletek is rendben vannak.
+- **±2,5° fölött** a képet újrageneráltatom: nem nyírok.
+- A felülnézeti csempéknél (36–39.) a varratmentességet 3×3-as ismétléssel ellenőrzöm.
+
+**Rácsos ellenőrző kép.** Minden izometrikus képről készül egy QA-lap a korrekció előtt és után:
+- 1 m-es, 2:1-es izometrikus rács ráfektetve;
+- a mért talppont;
+- a befoglaló doboz (dx, dy, dz).
+
+A képet csak a QA-lap jóváhagyása után kötöm be.
+
+**Munkás tükrözése (45.).** A tükrözött átlókon a fényirány és a szerszámot tartó kéz is megfordul.
+- A QA-képen külön ellenőrzöm.
+- Ha elüt, a tükrözött sorok helyett 2 külön sort kérek (a kép 512×512-re nő).
+
+**Nyírt kerekek.** Az y–z síkban álló kör vetülete pontosan egy affin ellipszis. Így a nyírt `base_parts.wheel` a vetítés szerint helyes, de a kerék rajzolt mélysége (agy, peremvastagság) nem.
+- Előtte–utána képen hagyandó jóvá.
+- Ha nem meggyőző, egy kis `iso_wheel.png` (4 forgásfázis, 128×32) pótolja.
+
+**Memória.**
+- A depó-képek a depó bezárása után 60 mp-cel felszabadulnak.
+- Gyenge GPU-n (`Gov.q` ≤ 1) a mozdonyatlasz fél felbontással töltődik (1024×384, 1,6 MB).
+- A végleges döntés a v7.0 előtti valós mobilos mérésen születik.
+
+**Éjszakai ablakfény.**
+- A derengés nem villog.
+- Nyugodt képben (CALM) az alfája a felére csökken, és nincs pulzálás.
+- Lámpaváltáskor csak az érintett épület sül újra. Ezt teszt rögzíti.
+
+**Nap láthatósága.**
+- A gerinc alacsonyítása a kamera-nagyítás sima (smoothstep) függvénye, ugrás nélkül.
+- Közeli kamerán (zoom ≥ 1) pontosan változatlan.
+- Folytonosság-teszt: a nagyítást finom lépésekben végigléptetve egy lépésen belül sincs ugrás.
