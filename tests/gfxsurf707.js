@@ -107,7 +107,7 @@ t('színek: a színhű erősítés nem fakít (arány megmarad, ≤ 255); a túl
 t('zero-GC: az égbolt- és a talaj/bázis-menet képkockánkénti útja (sky, ground, band, pines, train, put, place, bakeAll, blit, tx) nem foglal',()=>{
  const g=boot(),S=g.sb.GSURF,B=g.sb.GBASE;for(const k of ['sky','blit','tx','want','moon','mix','gain','over','gainH','grey'])noGC(S[k].toString(),'GSURF.'+k);
  for(const k of ['ground','band','pines','train','put','place','gy','lang'])noGC(B[k].toString(),'GBASE.'+k);
- noGC(B.bakeAll.toString(),'GBASE.bakeAll (a sütő-függvények előre elkészülnek)');ok(/if\(B\.key===key&&B\.rt\)return B;/.test(B.bake.toString()),'sütés: korai kilépés egyező kulcsnál')});
+ noGC(B.bakeAll.toString(),'GBASE.bakeAll (a sütő-függvények előre elkészülnek)');ok(/if\(B\.key===key&&B\.rt&&B\.g===\(G\?G\.gen\|0:0\)\)return B;/.test(B.bake.toString()),'sütés: korai kilépés egyező kulcsnál (és változatlan GL-környezetnél)')});
 
 group('Z75) v7.0 7b-3: új depó-járművek, villanásmentes újranyitás, oldalnézeti sütés (labor, portáldaru, fúrótorony), ablakfény, nap');
 const T=boot().sb,DD=T.GDDATA,TD=T.GTDATA,HS=T.THEMEDATA.HSKY;
@@ -154,4 +154,9 @@ t('depó újranyitása a felszabadítás után: a legutóbbi kép marad (legfelj
  ok(Dp.hold(),'képek töltése közben tart');ok(Dp.loading>0,'a betöltés elindult');const h=Dp.st.hold;ok(Dp.hold()&&Dp.st.hold===h+1);
  Dp.h0=Dp.h0-DD.HOLD_MS-1;eq(Dp.hold(),false,'HOLD_MS után a C2D jön');r.G.state='fail';eq(Dp.hold(),false,'Pixi nélkül nincs tartás');
  const s=rd('js/gfxdepot.js'),h2=rd('js/hd2ddepot.js');ok(/release\(\)\{[^]*?GDEP\.pre=1/.test(s),'felszabadítás után: külön felépítő képkocka');ok(/if\(W\.GDEP&&GDEP\.hold\(\)\)return;/.test(h2),'a C2D depó tart, amíg a GDEP kéri')});
+t('WebGL-környezet helyreállítása: a sütött RenderTexture-ök (épületek, oldalnézeti szerkezetek, depó) újrasülnek; ismételt vesztésnél Canvas2D',()=>{
+ const r=rig(),S=r.S,B=r.B,G=r.G;r.sb.SRF.lv=k=>k==='lab'?2:1;r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;B.ground(r.x,r.V(),false);eq(S.st.bake,b0,'nincs változás: nincs sütés');
+ const g0=G.gen;G.state='lost';G.onRestored();eq(G.state,'run');eq(G.gen,g0+1,'helyreállítás számlálva');B.ground(r.x,r.V(),false);ok(S.st.bake>=b0+5,'mind újrasül ('+(S.st.bake-b0)+')');const b1=S.st.bake;B.ground(r.x,r.V(),false);eq(S.st.bake,b1,'utána újra nyugalom');
+ ok(/B\.g===\(G\?G\.gen\|0:0\)/.test(r.sb.GDEP.bake.toString()),'a depó sütése is a GFX.gen-hez kötött');
+ G.state='run';G.loss.fill(0);for(let i=0;i<=r.sb.GFXDATA.LOSS_MAX;i++){G.state=G.state==='fail'?'fail':'run';G.onLost({preventDefault(){}})}eq(G.state,'fail','ismételt vesztés → Canvas2D');eq(G.reason,'lost-repeat')});
 };

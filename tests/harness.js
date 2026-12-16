@@ -24,5 +24,9 @@ function boot(o={}){
   frames(n,ms=16.7){const errs=[];for(let i=0;i<n;i++){sb.__now+=ms;ts+=ms;g.T.draw(ts);if(g.T.DBG.err){errs.push(g.T.DBG.err);g.T.DBG.err=''}}return errs},
   runTimers(){const t=sb.__timers.splice(0);t.forEach(f=>f())},ev:{preventDefault(){},stopPropagation(){}},ts:()=>ts};
  if(!o.erect){try{sb.__api.S.set.erect=0}catch(e){}}
+ /* o.seed: rögzített világmag (GEO.ens().seed) – a gáz- és vízzsebek ebből jönnek; véletlen mag mellett a manőver-tesztek
+    útvonalán ritkán gázgyulladás → lánc-leesés → üresjárati leállás történt (időszakos bukás a soros futásban) */
+ if(o.seed!=null){try{sb.GEO.ens().seed=o.seed}catch(e){}}
  return g}
-module.exports={boot,P,ROOT};
+const GAS_FREE_SEED=8;// -300…600 m és 0…200 m között nincs gáz- és vízzseb (tesztelt: tests/surfpush.js)
+module.exports={boot,P,ROOT,GAS_FREE_SEED};

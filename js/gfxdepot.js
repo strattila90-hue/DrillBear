@@ -112,7 +112,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
  whl(c,xw,wy,r,rot,s,ox,oy){const M=GDEP.M2;M.set(-s,s*.5,0,-s,ox+(xw-wy)*s,oy+(xw+wy)*s*.5-r*s);c.transform.setFromMatrix(M);const q=c.children[0],k=2*r/GDEP.wpx;q.scale.set(k,k);q.rotation=rot;c.visible=true},
  // ---- a mozdulatlan réteg sütése ----
  bakeKey(S,ls,lb,lit){return((S*8+cl(ls|0,0,7))*8+cl(lb|0,0,7))*2+(lit?1:0)},
- bake(S,ls,lb,lit){const P=GDEP.P,G=W.GFX,t=H(),B=GDEP.bk,key=GDEP.bakeKey(S,ls,lb,lit)*4+(GDEP.ver&3);if(B.key===key&&GDEP.rt)return true;
+ bake(S,ls,lb,lit){const P=GDEP.P,G=W.GFX,t=H(),B=GDEP.bk,key=GDEP.bakeKey(S,ls,lb,lit)*4+(GDEP.ver&3);if(B.key===key&&GDEP.rt&&B.g===(G?G.gen|0:0))return true;
   const Y0=D.BAKE_Y[0],Y1=t.PH+D.BAKE_Y[1],xmin=-Y1*S,xmax=(t.PW-Y0)*S,ymin=(Y0*.5-D.BAKE_ZTOP)*S,ymax=(t.PW+Y1)*.5*S+4,w=Math.ceil(xmax-xmin)+4,h=Math.ceil(ymax-ymin)+4,ox=-xmin+2,oy=-ymin+2;
   // 1) a C2D épületek nagy felbontásban (átlátszó háttéren)
   const cv=GDEP.cv;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');if(!g)return false;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);
@@ -128,7 +128,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   for(let i=0;i<2;i++){const q=D.CRATE_AT[i],sp=GDEP.cr[i];GDEP.foot(sp,q[0],q[1],q[2],q[2],S,ox,oy,S*2*q[2]/Math.max(1,sp.texture.width))}
   const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2;GDEP.foot(GDEP.mach,m[0]+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,S,ox,oy,k*mk);
   let rt=GDEP.rt;if(!rt)rt=GDEP.rt=P.RenderTexture.create({width:w,height:h});else if(rt.width!==w||rt.height!==h)rt.resize(w,h);
-  G.app.renderer.render(GDEP.bstage,{renderTexture:rt,clear:true});GDEP.bspr.texture=rt;B.S=S;B.ox=ox;B.oy=oy;B.w=w;B.h=h;B.key=key;GDEP.st.bake++;return true},
+  G.app.renderer.render(GDEP.bstage,{renderTexture:rt,clear:true});GDEP.bspr.texture=rt;B.S=S;B.ox=ox;B.oy=oy;B.w=w;B.h=h;B.key=key;B.g=G?G.gen|0:0;GDEP.st.bake++;return true},
  // a sütés lépcsője: a legkisebb, ami ≥ a kijelzett lépték (a minőség-szint korlátjával)
  pick(s){const L=D.BAKE_PPM,q=W.Gov&&Number.isFinite(Gov.q)?cl(Gov.q|0,0,2):2,mx=D.BAKE_MAX[q];let S=L[0];for(let i=0;i<L.length;i++){S=L[i];if(L[i]>=s)break}return Math.min(S,mx)},
  // ---- képkocka: a depó vásznára (x: 2D környezet, eszköz-képpontban) ----

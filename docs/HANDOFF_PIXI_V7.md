@@ -10,7 +10,7 @@
 |---|---|
 | Aktív fejlesztői ág | `claude/pixi-v7-1797399306` |
 | Alapverzió a `main` ágon | **v6.15** (`index.html` `VER='6.15'`, `sw.js` `V='drillup-v213'`) |
-| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista → 7. lépés: felszín, égbolt, oldalnézeti bázis → 7b-2: izometrikus depó (`3c2bd2d`) → **7b-3: új depó-járművek, oldalnézeti sütés, ablakfény, nap** |
+| Az ág commitjai a `main` fölött | 1. lépés → 3–4. lépés → 5–6. lépés → összevont rajzmenet + ez a dokumentum → lánc bronz-tint + 7. lépés MVP-lista → 7. lépés: felszín, égbolt, oldalnézeti bázis → 7b-2: izometrikus depó (`3c2bd2d`) → 7b-3: új depó-járművek, oldalnézeti sütés, ablakfény, nap (`50a151a`) → **7b-4 zárókör: tesztstabilitás, környezet-helyreállítás, offline, nyelv/CALM** |
 
 **Szabályok:**
 - Minden munka ezen az ágon folyik; pusholni csak ide szabad (`git push -u origin claude/pixi-v7-1797399306`).
@@ -203,6 +203,30 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 - **Éjjeli ablakfény:** legfeljebb `GLOW.MAX` = 24 ADD-keverésű sprite a sütött ablakok és ajtók fölött (műhely, labor, csarnok, darufülke). Égő lámpánál meleg, leoltva halvány kék. Nyugodt képben `CALM_K` 0,55-szörös, nappal nincs. Lámpaváltáskor a labor újrasül.
 - **Nap távoli kamerán:** `HSKY.lz(zo,i)` – közelről (`zo ≥ 1`) a régi `zo^(LZ−1)`. Távolításkor `FAR_ZO` [1; 0,7] között smoothstep-pel süllyednek a hegyrétegek (`FAR_DROP` [0,42; 0,5; 0,25; 0]), hogy a delelő nap kilásson. Folytonos, ugrás nélkül (teszt: lépésenként < 0,005). A C2D (`HSKY.para`) és a Pixi (`GSURF.sky`) ugyanazt használja.
 
+### 7b-4 – zárókör (`Z75`, `surfpush`)
+- **Végleges depó-vetítés: 2:1 dimetria (26,565°), 32 px/m.** A 7b-1-ben vizsgált 4:3-as változatot elvetettük. A repóban nincs 4:3-as kép: minden izometrikus elem – a 7b-3 új járművei is – ugyanarra a 2:1-es rácsra van igazítva. A talajcsempék (`iso_ground`) és a szalag (`iso_belt`) felülnézeti textúra, a 2:1-es síkra UV-vel kerül. QA-lap: minden elem egy rácson.
+- **A soros `npm test` időszakos bukásának oka (megoldva):**
+  - Nem időzítés és nem sorrendfüggés: minden `boot()` új vm-környezet, és a napszak sem számít (2, 8, 14 és 20 órára kényszerítve zöld).
+  - Az ok a **véletlen világmag** (`GEO.ens().seed`): új játéknál `Math.random` adja, ebből jönnek a gáz- és vízzsebek (`DRV.gasAt`, `waterAt`).
+  - A magok egy részénél a manőver-tesztek útvonalán (U-kanyar, ívben merülés) gázzseb van → gázgyulladás → páncélsérülés → lánc-leesés → üresjárati leállás → `idle`. Seedelt `Math.random`-mal reprodukálható: a 25-ös mag mindig elbukott.
+  - Ugyanez a hibaosztály a `Z3` (íves forduló a föld alatt) és a `Z4` (merülés ívben) manőver-tesztjeiben is előfordult.
+  - Javítás: a `harness` `boot({seed})` rögzített világmagot ad. `GAS_FREE_SEED = 8`: −300…600 m és 0…200 m között nincs gáz- és vízzseb; ezt egy teszt őrzi.
+  - A `tests/run.js` `boot` burkolója ezt **alapértelmezésként minden tesztnek** megadja; a betöltött mentés (`o.store`) a saját magját tartja.
+  - Ellenőrzés: 40 különböző `Math.random`-maggal 40/40 zöld (`surfpush`, `Z3`, `Z4`); a teljes sor 8 különböző `Math.random`-maggal 8 × 825/0; a soros `npm test` és a `par.js` zöld.
+  - Reprodukáláshoz: egy `node -r` előtöltő, amely a `vm.createContext` után seedelt `Math.random`-ot tesz a környezetbe (`SEED=<n>`).
+- **Játékhiba, amit ez felszínre hozott (javítva):** a `drivehaz.js` a metán-figyelmeztetést `gas300` / `gas700` kulccsal kérte, a szövegtábla viszont `g300` / `g700` kulcsot tartalmazott. Játékban 300 és 700 ppm fölött a figyelmeztetés helyett „undefined” jelent meg. A kulcsok egységesítve; teszt: minden `push('…')` kulcsnak van szövege.
+- **WebGL-környezet helyreállítása (javítva):**
+  - A Pixi v7 a vesztés után azonnal helyreállítja a környezetet (`ContextSystem`). A sima textúrák a forrásukból újratöltődnek, a **RenderTexture-ök tartalma viszont elvész**. A sütött épületek, a labor, a daru, a torony és a depó mozdulatlan rétege üres maradt, mert a sütési kulcs nem változott.
+  - Javítás: `GFX.gen` (a helyreállítások száma, `onRestored` növeli). A `GBASE.bake` és a `GDEP.bake` a kulcs mellett ezt is összeveti, így helyreállítás után minden újrasül.
+  - Böngészőben ellenőrizve (`WEBGL_lose_context`): a felszín és a depó a vesztés után teljes. `LOSS_MAX` (3) fölötti vesztés 60 mp-en belül → `fail('lost-repeat')` → Canvas2D, a játék fut tovább.
+- **Offline (PWA):**
+  - Az `sw.js` a pixi-képeket nem tölti elő (13,9 MB), hanem futás közben tárolja: minden sikeres GET a gyorsítótárba kerül.
+  - Repülő módban ellenőrizve: a játék mindig elindul. A felszín Pixi-képei az első online indítás után megvannak.
+  - A depó képei csak akkor, ha a depót online már megnyitották; különben a depó C2D-ben fut, hiba nélkül.
+  - Az APK-ba (`mobile/copy-web.js`) mind a 47 kép bekerül. Mind hivatkozott, nincs fölösleges. A 7b-3 növekménye ~0,26 MB (mozdony +177 KB, kocsi +85 KB).
+- **HU/EN és CALM:** böngészőben, éjjel, mind a négy kombinációban ellenőrizve. Az ablakfény-összeg CALM-ban pontosan 0,55-szörös (2,94 → 1,617), a depó lámpafénye is gyengébb, a feliratok a nyelvvel váltanak.
+- **Valós mobil GPU-mérés: nyitott**, csak valós eszközön végezhető (lásd 4. rész, 9. pont).
+
 ### Képanyag (`assets/gfx/`, mind a 24 + 11 MVP-kép kész)
 - **Kőzetrétegek:** `layer_00…10_*.png` 512², körbeforduló kicsinyítéssel.
 - **Járatfal:** `wall_cut.png` 256×512 RGBA.
@@ -226,6 +250,13 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
    - Android WebView (APK) és mobil Chrome; 360×640, 412×915 és asztali nézet.
    - Mérendő: a képkocka-idő, a beillesztés ideje (`GMACH.st.ms`, `GFXP.st.ms`, `GW.bl`), a rajzhívások száma (< 60), a textúramemória (< 64 MB).
    - Ellenőrizendő, hogy a hiszterézis nem kapcsol-e le indokolatlanul. A headless szoftveres WebGL mérései **nem** reprezentatívak.
+   - A 7b-4 kikötése szerinti forgatókönyv, eszközönként:
+     1. a depó első megnyitása (képbetöltés + sütés): a legnagyobb képkocka-idő;
+     2. a depó elhagyása, 60+ mp várakozás, újranyitás: villanás nincs (`GDEP.st.fb` = 0), a leghosszabb képkocka;
+     3. 10 perc tartós játék (felszín, fúrás, depó váltogatva): FPS, és hogy a minőség-szint (`Gov.q`) visszaesik-e;
+     4. a textúramemória a három helyzetben;
+     5. kényszerített környezetvesztés (`WEBGL_lose_context`): helyreállás teljes képpel, ismételt vesztésnél Canvas2D.
+   - Eszköz: a beépített diagnosztika (Beállítások → „Diagnosztika futtatása”, 6 mp-es FPS-mérés, másolható jelentés) és az FPS-kijelző. A textúramemória-becslés még nincs benne; ez külön, jóváhagyandó bővítés.
 10. **Alapértelmezett motorváltás és v7.0 élesítés** – csak külön jóváhagyással.
     - A `du_gfx` alapértéke `pixi` legyen; a Canvas2D WebGL nélküli eszközökön megmarad.
     - Verzióemelés: `index.html` `VER='7.0'` és `sw.js` `V`.
@@ -273,7 +304,7 @@ node tests/run.js Z75
 
 - `node check.js`: szintaxis-ellenőrzés (jelenleg 191 szkriptblokk).
 - `npm test`: a böngésző nélküli Node-tesztek (`tests/run.js`).
-- `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 823 teszt; jelenleg mind zöld). A soros `npm test` alatt a `surfpush` két tesztje (U-kanyar, ívben merülés) néha `idle`-t kap: külön futtatva és a `par.js`-ben zöld, a 7b-3 változtatások előtt is így volt – sorrendfüggő, nem a grafika okozza.
+- `node tests/par.js 4`: a teljes sor 4 folyamatban (~3 perc, 825 teszt; mind zöld). A korábbi időszakos soros bukás oka a véletlen világmag volt (7b-4, fent); a tesztvilág ma rögzített.
 - `node tests/run.js Z7x`: egy-egy csoport (Z71 alapmotor, Z72 föld alatti világ + hiszterézis, Z73 gép + részecskék + közös menet, Z74 felszín + égbolt + bázis, Z75 7b-3: depó-járművek, újranyitás, oldalnézeti sütés, ablakfény, nap).
 - **Tesztfájlok:** `tests/gfx700.js` (Z71), `tests/gfxworld700.js` (Z72), `tests/gfxmach705.js` (Z73), `tests/gfxsurf707.js` (Z74 és Z75). Ezek kamu `PIXI`-vel dolgoznak (csak állapotot tárolnak); a valódi képet a böngészős QA ellenőrzi.
 - **Böngészős QA** (Playwright, headless Chromium):

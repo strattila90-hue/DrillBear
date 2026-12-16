@@ -12,7 +12,8 @@ const D=W.GFXDATA;
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const doc=()=>W.document;
-const GFX={
+const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött RenderTexture-ök érvényessége)
+ 
  want:D.DEF,active:'c2d',state:'off',reason:'',present:D.PRESENT,
  app:null,view:null,root:null,layers:[],lay:{},
  w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,frames:0,user:false,
@@ -64,7 +65,7 @@ const GFX={
   let k=0;for(let i=0;i<GFX.loss.length;i++)if(GFX.loss[i]>0&&t-GFX.loss[i]<=D.LOSS_WIN_MS)k++;
   if(k>D.LOSS_MAX)GFX.fail('lost-repeat')},
  // a Pixi a saját figyelőjében újraépíti a GL-állapotot; a textúrák a forrásukból töltődnek újra
- onRestored(){if(GFX.state!=='lost')return;GFX.state='run';GFX.w=GFX.h=0;GFX.t=-1e9},
+ onRestored(){if(GFX.state!=='lost')return;GFX.state='run';GFX.gen++;/* a RenderTexture-ök (sütések) tartalma elveszett: a GFX.gen változása újrasütést kér */GFX.w=GFX.h=0;GFX.t=-1e9},
  drop(){const a=GFX.app,v=GFX.view;GFX.app=null;GFX.root=null;GFX.layers.length=0;GFX.lay={};GFX.view=null;GFX.w=GFX.h=0;
   if(v){try{v.removeEventListener('webglcontextlost',GFX.onLost,false);v.removeEventListener('webglcontextrestored',GFX.onRestored,false)}catch(e){}}
   if(a){try{a.destroy(true,{children:true,texture:true,baseTexture:true})}catch(e){}}

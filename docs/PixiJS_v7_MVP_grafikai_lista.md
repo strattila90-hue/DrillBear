@@ -325,6 +325,8 @@ Mindhárom a meglévő `bld_panel` (33.), `bld_lattice` (34.) és `base_parts` (
 
 ## B) Izometrikus depó-dioráma – 12 új kép
 
+> **Végleges vetítés (7b-4): 2:1 dimetria (26,565°), 32 px/m.** A 7b-1-ben felmerült 4:3-as változatot elvetettük; minden izometrikus kép – a 7b-3-ban átvett acél garatos kocsi és nagysebességű mozdony is – erre a rácsra van igazítva. A rácsos QA-lap minden elemet együtt mutat.
+
 ### Vetítés (minden izometrikus képre kötelező)
 
 - **2:1 dimetrikus pixel-art izometria**, a mostani `hd2ddepot.js` vetítése.

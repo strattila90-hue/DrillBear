@@ -4,7 +4,8 @@ module.exports=({group,t,eq,near,ok,boot})=>{
 const until=(g,f,n)=>{let errs=[];for(let i=0;i<n&&!f();i++){g.T.S.cg={};errs=errs.concat(g.frames(1,30))}return{errs}}; // a raktér ne teljen meg a hosszú fúrásban
 const fin=v=>Number.isFinite(v);
 group('Z45) v5.98: felfelé fúrás, U-kanyar, felszínre tolás');
-const up=(o={})=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=o.x===undefined?200:o.x;S.depth=o.d===undefined?30:o.d;S.tn=o.tn||[];S.tr=o.tr||[['R',S.x]];S.fuel=5e4;S.cg={};S.set.sc=o.sc||60;S.set.auto=0;S.set.arc=1;S.st='idle';return g};
+const SEED=require('./harness').GAS_FREE_SEED;
+const up=(o={})=>{const g=boot({seed:SEED}),T=g.T,S=T.S;g.engineOn();S.x=o.x===undefined?200:o.x;S.depth=o.d===undefined?30:o.d;S.tn=o.tn||[];S.tr=o.tr||[['R',S.x]];S.fuel=5e4;S.cg={};S.set.sc=o.sc||60;S.set.auto=0;S.set.arc=1;S.st='idle';return g};
 t('▲ friss kőzet alatt: a gép felfelé fúr (nem a csörlő), lassabban, mint lefelé',()=>{const g=up(),T=g.T,S=T.S,X=g.sb;T.go('U');ok(!X.WIN.on(),'nem csörlő');eq(S.st,'U');const d0=S.depth;const r=until(g,()=>S.depth<d0-2,3000);eq(r.errs,[]);ok(S.depth<d0-2,'felfelé halad: '+S.depth.toFixed(2));eq(S.mode,'drill');
  const c=require('vm').runInContext('calc()',X),u=X.UT.climb(c);ok(u.k>0&&u.k<1,'k='+u.k);ok(fin(u.eRock)&&u.eRock>0&&fin(u.eLift)&&u.eLift>0)});
 t('felfelé fúrás: a talpak tartóerejénél nehezebb gép nem halad, figyelmeztet; a szorzó a lépésben érvényesül',()=>{const g=up(),X=g.sb,K=X.PHYSDATA;let msg='';X.toast=m=>{msg=m};X.UT.wT=0;const c=require('vm').runInContext('calc()',X),F=K.GRIP_MU*K.GRIP_P_PA*K.GRIP_A_M2*K.GRIP_PADS,m0=c.m;c.m=F/K.G*1.2;const u=X.UT.climb(c);eq(u.k,0);eq(u.slip,true);ok(/feszítőtalp|gripper/.test(msg),msg);c.m=m0;
@@ -23,4 +24,8 @@ t('▲ a saját akna alján: U-kanyar (le → oldalra → fel), az ív a bázis 
 t('▲ csörlő marad: sekély akna alján, az akna közepén (alatta is járat) és kész járat alatt',()=>{for(const [o,why]of[[{x:60,d:10,tn:[[60,0,60,10]],tr:[['R',60],['D',10]]},'sekély'],[{x:60,d:60,tn:[[60,0,60,120]],tr:[['R',60],['D',60]]},'akna közepe'],[{x:60,d:40,tn:[[60,0,60,40],[60,40,90,40]],tr:[['R',60],['D',40],['R',30]],}, 'oldaljárat']]){if(why==='oldaljárat'){o.x=90}const g=up(o);g.T.go('U');const m=g.sb.UT.mode();ok(g.sb.WIN.on()||why==='oldaljárat'&&m==='drill',why+': '+m+' st='+g.T.S.st)}});
 t('angol szövegek és fájllisták',()=>{const fs=require('fs'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8'),ix=fs.readFileSync(__dirname+'/../index.html','utf8');for(const f of['js/surfpush.js','js/uturn.js'])ok(sw.includes("'"+f+"'")&&ix.includes('<script src="'+f+'"></script>'),f);
  const g=up();g.sb.I18N&&(g.sb.I18N.lang='en');let m='';g.sb.toast=s=>{m=s};g.sb.UT.wT=0;const c=require('vm').runInContext('calc()',g.sb);c.m=1e12;g.sb.UT.climb(c);ok(/gripper/.test(m),m)});
+t('determinisztikus tesztvilág: a rögzített magnál a manőver-tesztek útvonalán nincs gáz- és vízzseb; a metán-figyelmeztetés szövege megvan (nem „undefined”)',()=>{
+ const g=boot({seed:SEED}),X=g.sb,D=X.DRV;eq(X.GEO.ens().seed,SEED);for(let x=-300;x<=600;x+=10)for(let d=0;d<=200;d+=5){ok(!(D.gasAt(x,d)>0),'gáz '+x+'/'+d);ok(!(D.waterAt(x,d)>0),'víz '+x+'/'+d)}
+ const s=require('fs').readFileSync(__dirname+'/../js/drivehaz.js','utf8'),ks=[...s.matchAll(/push\('(\w+)'\)/g)].map(m=>m[1]).filter(k=>k!=='drivehaz');ok(ks.length>=8);
+ const tx=s.slice(s.indexOf('const TX='),s.indexOf('};',s.indexOf('const TX=')));for(const k of ks)ok(new RegExp('[{,\\s]'+k+":'").test(tx),'szöveg: '+k)});
 };
