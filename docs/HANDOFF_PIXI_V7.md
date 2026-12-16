@@ -1,5 +1,7 @@
 # Átadás – PixiJS v7 grafikai átállás (DrillUp Core Quest)
 
+> **Legutóbbi folytatási pont:** `docs/FOLYTATAS_7b4.md` (7b-4 zárókör, nyitott kérdés: a diagnosztika textúramemória-bővítése).
+
 Önálló műszaki összefoglaló a munka folytatásához. Először ezt olvasd el, utána a `CLAUDE.md`-t (projektszabályzat), a `docs/PixiJS_v7_grafikai_specifikacio.md`-t (a teljes terv) és a `docs/PixiJS_v7_MVP_grafikai_lista.md`-t (a 24 + 11 kép és állapotuk).
 
 ---
