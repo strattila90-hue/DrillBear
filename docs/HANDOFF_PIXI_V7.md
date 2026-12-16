@@ -308,7 +308,7 @@ Felépítés: **hibrid composite** (`GFXDATA.PRESENT='composite'`).
 10. ~~**Alapértelmezett motorváltás és v7.0 élesítés**~~ – **kész** (a tulajdonos jóváhagyásával, 7b-5 után). `GFXDATA.DEF='pixi'`, `VER='7.0'`, `sw.js` `V='drillup-v214'`, README changelog, merge a `main`-be.
     - **Visszaállítási terv:**
       1. *Csak a motor:* `data/gfx.js` `DEF:'c2d'`, és a `sw.js` `V` léptetése. Az alapérték nem íródik a `du_gfx`-be, így mindenki visszaáll Canvas2D-re, aki nem kapcsolta be kézzel a Pixit. Játékosonként: Beállítások → a PixiJS jelölőnégyzet kikapcsolása.
-      2. *Teljes v6.15:* a `v6.15` címke (`dcd4df1`) állapota. Lépései: `git revert <v7.0 merge commit>` a `main`-en, a `sw.js` `V` **előre** léptetése (`drillup-v215`, hogy a kliensek frissüljenek; a régi `v213` újrahasználata nem frissítene), majd deploy.
+      2. *Teljes v6.15:* a `v6.15-b106` címke (`dcd4df1`) állapota. Lépései: `git revert <v7.0 merge commit>` a `main`-en, a `sw.js` `V` **előre** léptetése (`drillup-v215`, hogy a kliensek frissüljenek; a régi `v213` újrahasználata nem frissítene), majd deploy.
       3. *Azonnali:* a Vercelen az előző (v6.15) éles deploy visszaléptetése (Instant Rollback): `drillup` projekt, `dpl_47zDrFedovpYaW2TCdXLFwGzoDSS` (`dcd4df1`, „rollback candidate”). Ez a kód visszaállításáig áthidal; a service worker a következő online indításkor kapja meg a régi fájlokat.
     - A Canvas2D tartalék (`fail`: `nowebgl`, `load`, `version`, `init`, `lost`, `lost-repeat`, `slow`) változatlanul működik; tesztek: `Z71`.
     - **Merge utáni elsőbbségi hibák:** (a) akadás zuhanáskor – a hibakereső és az fps-jelző 20 fps-en telítődik (`dt` 50 ms-os vágás), ezért a valós értéket a diagnosztika (c) mérése adja; (b) a HUD- és hibakereső-szöveg rálóg az fps-jelzőre.
