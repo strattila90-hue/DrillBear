@@ -847,4 +847,5 @@ require('./know615')({group,t,eq,near,ok,boot});
 require('./susp615')({group,t,eq,near,ok,boot});
 require('./bitspin615')({group,t,eq,near,ok,boot});
 require('./bridge615')({group,t,eq,near,ok,boot});
+require('./gfx700')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);
