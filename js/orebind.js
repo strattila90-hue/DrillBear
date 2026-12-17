@@ -58,6 +58,17 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
  // Canvas2D (a Pixi-világ nélkül): a világ-kontextusban (1 m = K képpont, a kamera: cx, cy, rx, ry)
  c2d(x,cx,cy,rx,ry,K,w,h){if(!ORB.ok()||!(K>0))return 0;const n=ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K),O=OD.ORES;
   for(let q=0;q<n;q++){const o=O[ORB.VO[q]],s=ORB.VS[q]*K,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K;x.drawImage(ORB.img[o[4]],o[5]*CP,o[6]*CP,CP,CP,X-s*.5,Y-s*.5,s,s)}return n},
+ /* v7.10: fényudvar a sötétség fölött (index.html, a fények után, „lighter” keveréssel): a távoli, kis zseb is kivehető.
+    Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog (Nyugodt kép mellett is ugyanaz). Nincs foglalás:
+    a meleg folt egyszer készül (gsp). */
+ gsp:null,
+ gsprite(){if(ORB.gsp)return ORB.gsp;const d=W.document;if(!d||!d.createElement)return null;const s=d.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d');if(!c)return null;
+  const g=c.createRadialGradient(32,32,0,32,32,32),R=P.GLOW_RGB;g.addColorStop(0,'rgba('+R+',1)');g.addColorStop(.45,'rgba('+R+',.4)');g.addColorStop(1,'rgba('+R+',0)');c.fillStyle=g;c.fillRect(0,0,64,64);ORB.gsp=s;return s},
+ glow(x,cx,cy,rx,ry,K,w,h){if(!(K>0)||!x)return 0;const n=ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K);if(!n)return 0;const sp=ORB.gsprite();if(!sp)return 0;
+  const a0=x.globalAlpha,op=x.globalCompositeOperation,span=Math.max(1,P.GLOW_NONE_PX-P.GLOW_FULL_PX);x.globalCompositeOperation='lighter';
+  for(let q=0;q<n;q++){const s=ORB.VS[q]*K,f=Math.min(1,Math.max(P.GLOW_FLOOR,(P.GLOW_NONE_PX-s)/span)),z=Math.max(s*P.GLOW_K,P.GLOW_MIN_PX),X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K;
+   x.globalAlpha=P.GLOW_A*f;x.drawImage(sp,X-z*.5,Y-z*.5,z,z)}
+  x.globalAlpha=a0;x.globalCompositeOperation=op;return n},
  // Pixi: 24 textúra a három atlaszból (Pixi-példányonként egyszer; a GW.build után újra)
  pixi(Px,app){if(ORB.ptex&&ORB.papp===app)return true;if(!ORB.ok()||!Px)return false;try{const B=ORB.img.map(im=>Px.BaseTexture.from(im)),O=OD.ORES,T=[];
    for(let k=0;k<O.length;k++){const o=O[k];T.push(new Px.Texture(B[o[4]],new Px.Rectangle(o[5]*CP,o[6]*CP,CP,CP)))}ORB.ptex=T;ORB.papp=app;return true}catch(e){ORB.ptex=null;return false}},

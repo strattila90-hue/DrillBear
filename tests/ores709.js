@@ -70,6 +70,25 @@ t('rajz: látható zsebek előre lefoglalt tömbökben (noGC), korlátos darabsz
  for(const c of calls){ok(c[1]%256===0&&c[2]%256===0&&c[3]===256&&c[4]===256);ok(c[7]>0&&c[7]===c[8])}
  ORB.ld=0;eq(ORB.c2d(x,180,200,0,100,15,360,420),0,'kép nélkül nem rajzol');
  ok(/background:url\(assets\/ores\/ores_upper\.webp\) 0\.000% 0%\/400% 200%/.test(ORB.icon('Kvarc',40)));eq(ORB.icon('Kavics'),'')});
+t('v7.10 finomítások: minden zseb-ásvány részaránya legalább W_MIN (arany, gyémánt, platina ~1,5%), a felső rétegekben kisebb zseb; a részarányok összege 1',()=>{
+ const g=boot(),PK=g.sb.PK,P=g.sb.ORESDATA.POCKET,G=PK.SG;ok(P.W_MIN>=.01&&P.W_MIN<=.02);ok(P.KG_MAX_TOP<P.KG_MAX);
+ for(let li=0;li<PK.NL;li++){const B=PK.BY[li];if(!B)continue;let s=0;for(let q=0;q<B.ix.length;q++){const w=B.cw[q]-(q?B.cw[q-1]:0);s+=w;if(B.ix.length*P.W_MIN<1)ok(w>=P.W_MIN-1e-12,PK.NAME[B.ix[q]]+' '+w);ok(B.kg[q]<=B.km+1e-9)}near(s,1,1e-9);
+  eq(B.km,li<=P.TOP_LI?P.KG_MAX_TOP:P.KG_MAX)}
+ const share=(li,nm)=>{const B=PK.BY[li];for(let q=0;q<B.ix.length;q++)if(PK.NAME[B.ix[q]]===nm)return B.cw[q]-(q?B.cw[q-1]:0);return 0};
+ for(const [li,nm] of [[3,'Arany'],[4,'Platina'],[5,'Gyémánt']]){const w=share(li,nm);ok(w>=.01&&w<=.02,nm+' '+w)}
+ // a cella tömege is a réteg korlátjáig
+ for(let i=0;i<40;i++)for(let j=0;j<20;j++)if(PK.cell(i,j,4)&&(G[4]|0)<=P.TOP_LI)ok(G[6]<=P.KG_MAX_TOP+1e-9);
+ // wts: határ, szélsőérték
+ const o=PK.wts([1,1e-6,1e-6],.1);near(o[1],.1,1e-12);near(o[0],.8,1e-12);const u=PK.wts([2,1,1],0);near(u[0],.5,1e-12);const v=PK.wts([1,1],.6);near(v[0]+v[1],1,1e-12)});
+t('v7.10 fényudvar: a sötétség fölött, „lighter” keveréssel, a kis (távoli) zsebnél erősebb; a rajzállapot visszaáll; foglalásmentes',()=>{
+ const g=boot(),sb=g.sb,ORB=sb.ORB,P=sb.ORESDATA.POCKET,calls=[];let ga=1,op='source-over';
+ const x={get globalAlpha(){return ga},set globalAlpha(v){ga=v},get globalCompositeOperation(){return op},set globalCompositeOperation(v){op=v},drawImage:(...a)=>calls.push([a[3],ga,op])};
+ ORB.gsp={w:64};const near1=ORB.glow(x,180,200,0,100,4,360,420),far=calls.slice();calls.length=0;ok(near1>0,'van látható zseb');
+ ok(far.every(c=>c[2]==='lighter'&&c[0]>=P.GLOW_MIN_PX-1e-9));eq(ga,1);eq(op,'source-over','visszaáll');
+ const k=ORB.glow(x,180,200,0,100,60,360,420);if(k>0){const aFar=Math.max(...far.map(c=>c[1])),aNear=Math.max(...calls.map(c=>c[1]));ok(aFar>=aNear,'távolról erősebb');ok(aNear>=P.GLOW_A*P.GLOW_FLOOR-1e-9)}
+ eq(ORB.glow(x,180,200,0,100,0,360,420),0);eq(ORB.glow(null,1,1,0,0,4,10,10),0);
+ const b=ORB.glow.toString().replace(/\/\*[\s\S]*?\*\//g,'');ok(!/=>|\bnew\b|\[\]|`|\.push\(|\.map\(/.test(b),'zero-GC');
+ const h=rd('index.html');ok(/FPM\(8\);[^\n]*if\(window\.ORB&&ORB\.ok\(\)\)try\{ORB\.glow\(x,cx,cy,rx,ry,K,w,h\)\}/.test(h),'a fények után');ok(h.indexOf("x.drawImage(dk,0,0,w,h)")<h.indexOf('ORB.glow(x,'))});
 t('listák és szövegek: index.html és sw.js (3 szkript + 3 atlasz), sorrend; angol nevek és üzenetminták; az atlaszok léteznek (WEBP)',()=>{
  const h=rd('index.html'),s=rd('sw.js');
  const o=['data/catalog.js','data/ores.js','core/terrain/pockets.js','js/veinbind.js','js/orebind.js'].map(f=>h.indexOf('<script src="'+f+'"></script>'));ok(o.every(i=>i>0));ok(o.every((v,i)=>!i||v>o[i-1]),'sorrend');

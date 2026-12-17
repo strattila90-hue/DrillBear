@@ -485,6 +485,18 @@ node tests/run.js Z75
 - Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
 - **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
 
+## v7.10 – infószalag-sor, zsebfinomítások, relikvia-sávok, kötegelt kőtömbök, (e) GPU-bontás
+
+- **(d) tulajdonosi mérés (v7.09, Xiaomi 15T Pro, Dioráma, 704 m):** alap (8. szakasz) 25,6 ms = JS 7,6 + GPU 18 ms; nyereség: kőtömbök ~4,7 ms, makett-homály ~1,9 ms, fények / műszerfal / Pixi ~0. Az 1. és a 7. (1×) szakaszban a JS 73 / 41 ms-ra ugrott (a GPU a rajzhívásokat a JS-ben várakoztatta) – ezek nem értékelhetők. Egy későbbi (c) mérésben a Gov 1,5×-re és 30 fps-re lépett, a képkocka mégis ~26 ms maradt: a költség inkább a rajzhívások száma, mint a képpontszám.
+- **Kőtömbök (`js/hd2drock.js`):** a geometria előre lefoglalt `Float32Array`-be gyűlik, majd stílusonként egy útvonal + egy kitöltés / vonal (rétegenként ~12 hívás a tömbönkénti 4–5 helyett); a tónus `THEMEDATA.HROCK.NQ` (4) alfa-fokozatra kerekítve, `CAP` tömb / réteg.
+- **(e) GPU-bontás (`js/gpub.js`):** 11 elem (tilt, hrock, rock, sky, surf, emit, mach, light, dash, dpr15, dpr1), mindegyik két alapszakasz között, 23 × 4 mp = 92 mp; nyereség = a két szomszéd alap átlaga − szakasz; JS-kiugrás (> 1,8 × alap-medián + 3 ms) jelölve, a kiugró alap a viszonyításból kimarad. A drawF-szakaszok (FPM 1–9) `GPUB.cx(x,s)`-sel némíthatók: a szakasz rajzhívásai egy néma Proxy-vászonra mennek, a játéklogika fut. A kapcsolók kulcs szerint: `GPUB.off('tilt'|'hrock'|'light'|'dash')`, a felbontás `GPUB.dpr()` a `Gov.dpr`-ben.
+- **Infószalag (`ui.css`):** állandó 20 px-es sor a `#top` és a `#v` között (flex), 12 px, egy sor, „…”; nyugalomban sötét, `.tshow`-ra sárga; a főmenüben kis rögzített címke.
+- **Zsebek:** `ORESDATA.POCKET` W_MIN (1,5%), KG_MAX_TOP (200 kg, LY1–2), fényudvar (`ORB.glow`, `'lighter'`, távoli nézetben).
+- **Relikviák (`js/relics.js`):** 12 nem átfedő mélységsáv 20 m – 6371 km, p = 1,2 / sávhossz (~70% / sáv), a Kristálytojás a belső magban, a középponttól 2 km-en belül biztos; a rajzok véletlen részletei a régi sorrendhez kötve.
+- **Tesztek:** Z87 átírva az (e)-re, Z11 új relikvia-teszt, `tests/physics.js` szalag-tesztek.
+- Verzió: `VER='7.10'`, `sw.js` `V='drillup-v224'`.
+- **Visszaállítás:** `git revert <v7.10 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v225`-re.
+
 ## v7.09 – ásványzsebek, (d) GPU-bontás
 
 - **Kiinduló tulajdonosi mérés (v7.08, Xiaomi 15T Pro, Q2, DPR 3,25, Pixi composite):** zuhanás 47,5 fps, 21,07 ms = JS 7,35 + GPU / böngésző / várakozás 13,72 ms; egyéb 46 fps, 21,76 ms = JS 7,7 + 14,06 ms. A JS már nem szűk keresztmetszet; a Depó (Pixi) 120 fps-sel fut, a Canvas2D-motor is ~21 ms – a költség a Canvas2D játéknézet GPU-oldalán van.
