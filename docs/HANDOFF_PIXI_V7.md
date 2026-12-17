@@ -442,3 +442,18 @@ node tests/run.js Z75
   - a `bitgfx.hullFx`, a `drawF` closure-jei, a `grind`/`face` még foglal.
 - Verzió: `VER='7.05'`, `sw.js` `V='drillup-v219'` (`js/fprof.js` új fájl az `A` listán).
 - **Visszaállítás:** `git revert <v7.05 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v220`-ra.
+
+## v7.06 – Diagnosztika: játék közbeni mérőablak
+
+- **Mérés közben:**
+  - a Diagnosztika (a)/(b)/(c) mérése alatt a bal felső sarokban mérőablak látszik, élő számokkal: fps, átlag, akadás, zuhanás / egyéb;
+  - **Elrejt / Mutat** gomb; a választás eszköz-szintű (`localStorage` `du_diagmin`);
+  - **Megszakít** gomb.
+- **A mérés végén:**
+  - a párbeszéd nem ugrik fel; az ablak „kész” állapotba vált;
+  - **Másolás**: vágólap-API, tartalékként rejtett szövegmező + `execCommand('copy')`;
+  - **Teljes jelentés** és **Bezár** gomb.
+- **Frissítés:** másodpercenként (nem képkockánként); nincs animáció (Nyugodt kép).
+- **Tesztek:** Z84 (`tests/diagwin705.js`).
+- Verzió: `VER='7.06'`, `sw.js` `V='drillup-v220'`.
+- **Visszaállítás:** `git revert <v7.06 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v221`-re.
