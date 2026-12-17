@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.07 – Readable notifications
+
+- The notification strip now appears at the top of every screen, menu tab and the main menu, so it no longer covers buttons at the bottom.
+- It has a bright yellow background, dark bold text twice as large as before, and long messages wrap to up to 4 lines instead of being cut off.
+- Taps pass through it; the message disappears on its own.
+
 ## v7.06 – In-game diagnostics window
 
 - During a Diagnostics measurement, a small window shows live numbers. You can hide or show it, or cancel the measurement.
