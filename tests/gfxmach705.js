@@ -48,7 +48,7 @@ t('bekötés: szkriptsorrend (az adat a kód előtt; a gfxfx a grind/drillfx ut�
  const h=rd('index.html'),s=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"></script>');
  for(const f of ['data/gfxmach.js','js/gfxmach.js','data/gfxfx.js','js/gfxfx.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
  ok(ix('data/gfxmach.js')<ix('js/gfxmach.js')&&ix('data/gfxfx.js')<ix('js/gfxfx.js'));ok(ix('js/grind.js')<ix('js/gfxfx.js')&&ix('js/drillfx.js')<ix('js/gfxfx.js'),'a gfxfx ürít utoljára');
- ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
+ ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'').replace(/const GREST_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
  ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\)/.test(h)&&/const pk=PXM\?1:PXK\(\)/.test(h)&&/if\(PXM\)try\{GMACH\.render\(x,m,T,bx,by,bw,bh\)\}catch/.test(h),'OUTL');
  ok(/PX=!!\(o\.main&&window\.GMACH&&GMACH\.on\)/.test(h),'mach(): rátét-mód');
  const d=rd('js/drillfx.js'),gr=rd('js/grind.js');ok(/const PX=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(d)&&/GFXP\.puff\(/.test(d)&&/GFXP\.grain\(/.test(d),'DFX');
