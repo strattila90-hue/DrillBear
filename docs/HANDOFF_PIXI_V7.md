@@ -457,3 +457,16 @@ node tests/run.js Z75
 - **Tesztek:** Z84 (`tests/diagwin705.js`).
 - Verzió: `VER='7.06'`, `sw.js` `V='drillup-v220'`.
 - **Visszaállítás:** `git revert <v7.06 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v221`-re.
+
+## v7.07 – Értesítő-szalag: felül, sárga, nagy betű
+
+- **`ui.css`:** egyetlen `#toast#toast` szabály (a `v6.00: „Dioráma”` szakasz előtt, mert utána csak hd2d-szabály állhat):
+  - minden képernyőn és a főmenüben felül (`top: safe-area + 6px`), `z-index:400`;
+  - sárga háttér (`#f6c453`), sötétbarna félkövér szöveg (`#1b1208`), 26 px (a korábbi 13 px kétszerese);
+  - legfeljebb 4 sor (`-webkit-line-clamp:4`), nem vág le;
+  - `pointer-events:none`: az alatta lévő gombok nyomhatók, koppintásra nem tűnik el;
+  - `display`-t nem állít, így a mozi- és felvételi mód rejtése marad.
+- **Törölve:** a v5.97 alsó elhelyezés a nem-Fúrás füleken és a Depó egysoros, levágott változata.
+- **Tesztek:** a `tests/physics.js` két értesítő-tesztje átírva.
+- Verzió: `VER='7.07'`, `sw.js` `V='drillup-v221'`.
+- **Visszaállítás:** `git revert <v7.07 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v222`-re.
