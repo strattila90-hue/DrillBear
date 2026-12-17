@@ -8,6 +8,27 @@ const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „[down] X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
 const LT=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+// a szakasz mentén egy irányban megtehető út a (cx,cd) pontból (-1: a pont nincs a szakasz kapszulájában) – NET.reach belső lépése
+const rch=(g,cx,cd,dx,dd,PD)=>{if(!NET.hit(g,cx,cd,PD))return -1;
+ if(g[0]===g[2]){const lo=Math.min(g[1],g[3]),hi=Math.max(g[1],g[3]);return dd>0?hi-cd:dd<0?cd-lo:(dx>0?g[0]+HW-cx:cx-(g[0]-HW))}
+ const lo=Math.min(g[0],g[2]),hi=Math.max(g[0],g[2]);return dx>0?hi-cx:dx<0?cx-lo:(dd>0?g[1]+HW-cd:cd-(g[1]-HW))};
+// ---------- a fékszámláló előrejelzésének (NET.eta) előre lefoglalt munkaterülete (v7.04 noGC) ----------
+// EC: a hívás állandói · ES: a pálya futó állapota · EB: a fékezés próbaállapota · EP: a pálya állapotai (d, v, bk, fin, T, fd) egymás után – mind típusos tömb (a double mezők nem dobozolódnak)
+const EMAX=3002,EP=new Float64Array(EMAX*6),EC=new Float64Array(9),ES=new Float64Array(7),EB=new Float64Array(7);
+// állapot-indexek (ES, EB: d, v, bk, fin, T, fd, vi) és az EC állandók (h, m, k, fl, vs, hc, co, db: a legutóbbi fékút)
+const D_=0,V_=1,BK_=2,FN_=3,T_=4,FD_=5,VI_=6,CH=0,CM=1,CK=2,CFL=3,CVS=4,CHC=5,CCO=6,CDB=7;
+const ePut=(i,s)=>{const o=i*6;for(let k=0;k<6;k++)EP[o+k]=s[k]};
+const eGet=(i,s)=>{const o=i*6;for(let k=0;k<6;k++)s[k]=EP[o+k];s[VI_]=0};
+// egy lépés (tgt: a kézi fék fokozata) – 0: zuhan tovább, 1: a fék megállította (rögzül), 2: földet ért (s[VI_]: a becsapódás sebessége)
+const eStep=(s,tgt)=>{const h=EC[CH],fl=EC[CFL],T=s[T_],eff=T<1?1:Math.max(.4,1-(T-1)*.5);let bk=s[BK_]+(tgt-s[BK_])*Math.min(1,h/.25);s[BK_]=bk;
+ const fin=s[FN_]+((bk>.03||tgt?1:0)-s[FN_])*Math.min(1,h/.08);s[FN_]=fin;const v=s[V_],d=s[D_];
+ const ab=bk*AB*eff;let a=G-EC[CK]*(1+.8*fin)*v*v-ab;if(v<=0&&a<0)a=0;const man=tgt>=.9&&bk>.85;let vN=Math.max(0,v+a*h);if(v>=VMIN&&vN<VMIN&&!man)vN=VMIN;
+ const dd=(v+vN)/2*h;s[T_]=Math.max(0,T+EC[CM]*ab*(v+vN)/2*h/EC[CHC]-EC[CCO]*h);
+ if(d+dd>=fl-1e-9){s[VI_]=Math.max(0,vN-2.2*clamp(bk*1.15,0,1));s[FD_]+=fl-d;s[D_]=fl;return 2}
+ s[D_]=d+dd;s[V_]=vN;s[FD_]+=dd;return man&&vN<=.05?1:0};
+const eLand=s=>s[FD_]<SAFE||s[VI_]<=EC[CVS];
+// teljes fék a pálya i. állapotából: sértetlen marad-e (EC[CDB]: a fékút)
+const eBrake=i=>{const s=EB;eGet(i,s);const d0=s[D_];for(let k=0;k<10000;k++){const r=eStep(s,1);if(r===1){EC[CDB]=s[D_]-d0;return true}if(r===2){EC[CDB]=s[D_]-d0;return eLand(s)}}EC[CDB]=s[D_]-d0;return true};
 const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)
  tol(){return VTOL[(S.u&&S.u.h)|0]||VTOL[0]},lethalV(){const hp=Math.max(0,+S.hp||0);return NET.tol()*Math.sqrt(.36+hp/55)},
@@ -15,27 +36,32 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
  CELL:32,
  cells(g,fn){const P=HW+.1,x0=Math.min(g[0],g[2])-P,x1=Math.max(g[0],g[2])+P,d0=Math.min(g[1],g[3])-P,d1=Math.max(g[1],g[3])+P,C=NET.CELL;
   const nx=Math.floor(x1/C)-Math.floor(x0/C)+1,nd=Math.floor(d1/C)-Math.floor(d0/C)+1;if(nx*nd>400)return false;
-  for(let i=Math.floor(x0/C);i<=Math.floor(x1/C);i++)for(let j=Math.floor(d0/C);j<=Math.floor(d1/C);j++)fn(i+','+j);return true},
- addStatic(g){const I=NET.idx;if(!NET.cells(g,k=>{(I.grid.get(k)||I.grid.set(k,[]).get(k)).push(g)}))I.long.push(g)},
+  for(let i=Math.floor(x0/C);i<=Math.floor(x1/C);i++)for(let j=Math.floor(d0/C);j<=Math.floor(d1/C);j++)fn(i,j);return true},
+ // v7.04 noGC: kétszintű rács (oszlop -> sor -> szakaszok), egész kulcsokkal – a keresés nem épít szöveget
+ addStatic(g){const I=NET.idx;if(!NET.cells(g,(i,j)=>{let r=I.grid.get(i);if(!r)I.grid.set(i,r=new Map());let a=r.get(j);if(!a)r.set(j,a=[]);a.push(g)}))I.long.push(g)},
  build(){const t=S.tn,I={ref:t,n:t.length,first:t[0],grid:new Map(),long:[],last:t[t.length-1]};NET.idx=I;for(let i=0;i<t.length-1;i++)NET.addStatic(t[i])},
  ensure(){const I=NET.idx,t=S.tn,n=t.length;
   if(!I||I.ref!==t||I.first!==t[0]||n<I.n||n>I.n+1)return NET.build();
   if(n===I.n+1){if(I.last)NET.addStatic(I.last);I.last=t[n-1];I.n=n}},
- each(x,d,fn){NET.ensure();const I=NET.idx,C=NET.CELL,a=I.grid.get(Math.floor(x/C)+','+Math.floor(d/C));
+ cell(x,d){const I=NET.idx,C=NET.CELL,r=I.grid.get(Math.floor(x/C));return r?r.get(Math.floor(d/C))||null:null},
+ each(x,d,fn){NET.ensure();const I=NET.idx,a=NET.cell(x,d);
   if(a)for(let i=0;i<a.length;i++)if(fn(a[i])===true)return true;
   for(let i=0;i<I.long.length;i++)if(fn(I.long[i])===true)return true;
   return I.last?fn(I.last)===true:false},
  // a szakasz kapszulája (4,4 m széles) tartalmazza-e a pontot; pad: tűrés
  hit(g,x,d,pad){const E=HW+1e-6;if(g[0]===g[2])return Math.abs(x-g[0])<=E+pad&&d>=Math.min(g[1],g[3])-pad-1e-9&&d<=Math.max(g[1],g[3])+pad+1e-9;
   if(g[1]===g[3])return Math.abs(d-g[1])<=E+pad&&x>=Math.min(g[0],g[2])-pad-1e-9&&x<=Math.max(g[0],g[2])+pad+1e-9;return false},
- free(x,d){return NET.each(x,d,g=>NET.hit(g,x,d,0))},
+ free(x,d){NET.ensure();const I=NET.idx,a=NET.cell(x,d);/* v7.04 noGC: closure nélkül (képkockánként és esés-lépésenként hívódik) */
+  if(a)for(let i=0;i<a.length;i++)if(NET.hit(a[i],x,d,0))return true;
+  for(let i=0;i<I.long.length;i++)if(NET.hit(I.long[i],x,d,0))return true;
+  return I.last?NET.hit(I.last,x,d,0):false},
  // a szabad téren belül egy irányban megtehető távolság (összefüggő járatok láncán át; 6 cm-es tűréssel)
  reach(x,d,dx,dd){const PD=.06;let cx=x,cd=d,total=0;
-  for(let it=0;it<64;it++){let best=0;
-   NET.each(cx,cd,g=>{if(!NET.hit(g,cx,cd,PD))return false;let p;
-    if(g[0]===g[2]){const lo=Math.min(g[1],g[3]),hi=Math.max(g[1],g[3]);p=dd>0?hi-cd:dd<0?cd-lo:(dx>0?g[0]+HW-cx:cx-(g[0]-HW))}
-    else{const lo=Math.min(g[0],g[2]),hi=Math.max(g[0],g[2]);p=dx>0?hi-cx:dx<0?cx-lo:(dd>0?g[1]+HW-cd:cd-(g[1]-HW))}
-    if(p>best)best=p;return false});
+  NET.ensure();const I=NET.idx;/* v7.04 noGC: closure nélkül, ugyanaz a bejárási sorrend (cella, hosszúak, utolsó) */
+  for(let it=0;it<64;it++){let best=0,p=0;const a=NET.cell(cx,cd);
+   if(a)for(let i=0;i<a.length;i++){p=rch(a[i],cx,cd,dx,dd,PD);if(p>best)best=p}
+   for(let i=0;i<I.long.length;i++){p=rch(I.long[i],cx,cd,dx,dd,PD);if(p>best)best=p}
+   if(I.last){p=rch(I.last,cx,cd,dx,dd,PD);if(p>best)best=p}
    if(best<=1e-9)break;total+=best;cx+=dx*best;cd+=dd*best}
   return total},
  floor(x,d){return d+NET.reach(x,d,0,1)},
@@ -94,32 +120,25 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
  //   brk: a fék már BE (megáll-e: safe), auto: a fékasszisztens dolgozik, imp: mp a talajig fék nélkül, dist: m a talajig, v: m/s}
  ETA_H:.02,
  eta(){if(!NET.falling||typeof S==='undefined'||!S)return null;
-  const h=NET.ETA_H,m=mass(),k=.6*A/m*PIS,fl=NET.floor(S.x,S.depth),tol=VTOL[(S.u&&S.u.h)|0]||VTOL[0],vs=.6*tol*.97,hc=NET.hcap(),co=NET.cool(),in0=clamp(+NET.bkIn||0,0,1);
+  const h=NET.ETA_H,m=mass(),fl=NET.floor(S.x,S.depth),tol=VTOL[(S.u&&S.u.h)|0]||VTOL[0],in0=clamp(+NET.bkIn||0,0,1);
   const dist=Math.max(0,fl-S.depth),v0=Math.max(0,+NET.vz||0),base={dist,v:v0};
-  if(S.set&&S.set.abk)return Object.assign(base,{auto:true,imp:v0>.5?dist/v0:null});
-  const cp=s=>({d:s.d,v:s.v,bk:s.bk,fin:s.fin,T:s.T,fd:s.fd});
-  // egy lépés (tgt: a kézi fék fokozata) – 0: zuhan tovább, 1: a fék megállította (rögzül), 2: földet ért (s.vi: a becsapódás sebessége)
-  const step=(s,tgt)=>{const eff=s.T<1?1:Math.max(.4,1-(s.T-1)*.5);s.bk+=(tgt-s.bk)*Math.min(1,h/.25);s.fin+=((s.bk>.03||tgt?1:0)-s.fin)*Math.min(1,h/.08);
-   const ab=s.bk*AB*eff;let a=G-k*(1+.8*s.fin)*s.v*s.v-ab;if(s.v<=0&&a<0)a=0;const man=tgt>=.9&&s.bk>.85;let vN=Math.max(0,s.v+a*h);if(s.v>=VMIN&&vN<VMIN&&!man)vN=VMIN;
-   const dd=(s.v+vN)/2*h;s.T=Math.max(0,s.T+m*ab*(s.v+vN)/2*h/hc-co*h);
-   if(s.d+dd>=fl-1e-9){s.vi=Math.max(0,vN-2.2*clamp(s.bk*1.15,0,1));s.fd+=fl-s.d;s.d=fl;return 2}
-   s.d+=dd;s.v=vN;s.fd+=dd;return man&&vN<=.05?1:0};
-  const landOk=s=>s.fd<SAFE||s.vi<=vs;
-  // teljes fék a megadott állapotból: sértetlen marad-e (és mennyi úton áll meg)
-  const brake=s0=>{const s=cp(s0);for(let i=0;i<10000;i++){const r=step(s,1);if(r===1)return{ok:true,db:s.d-s0.d};if(r===2)return{ok:landOk(s),db:s.d-s0.d}}return{ok:true,db:s.d-s0.d}};
-  const s0={d:S.depth,v:v0,bk:+NET.bk||0,fin:+NET.fin||0,T:+NET.bkT||0,fd:+NET.fd||0};
-  if(in0>=.9){const b=brake(s0);return Object.assign(base,{brk:true,safe:b.ok})}
-  // fék nélküli (a mostani fokozattal folytatott) pálya, legfeljebb 60 mp-ig
-  const P=[cp(s0)],s=cp(s0),N=Math.round(60/h);let imp=null,hit=null;
-  for(let i=0;i<N;i++){const r=step(s,in0);if(r===2){imp=(i+1)*h;hit=s;break}if(r===1)break;P.push(cp(s))}
-  const ok=!!hit&&landOk(hit);if(ok)return Object.assign(base,{ok:true,t:imp,imp});
-  if(!brake(P[0]).ok)return Object.assign(base,{late:true,t:0,imp});
-  let lo=0,hi=P.length-1;if(brake(P[hi]).ok){
+  if(S.set&&S.set.abk){base.auto=true;base.imp=v0>.5?dist/v0:null;return base}
+  /* v7.04 noGC: az előrejelzés (200 ms-onként) előre lefoglalt állapotokkal és a pálya Float64Array-ében számol – korábban hívásonként
+     akár 3000 állapotobjektum és sok closure készült. A képletek és a lépések sorrendje változatlan (a tesztek ugyanazt az eredményt várják). */
+  EC[CH]=h;EC[CM]=m;EC[CK]=.6*A/m*PIS;EC[CFL]=fl;EC[CVS]=.6*tol*.97;EC[CHC]=NET.hcap();EC[CCO]=NET.cool();
+  const s=ES;s[D_]=S.depth;s[V_]=v0;s[BK_]=+NET.bk||0;s[FN_]=+NET.fin||0;s[T_]=+NET.bkT||0;s[FD_]=+NET.fd||0;s[VI_]=0;
+  if(in0>=.9){ePut(0,s);base.brk=true;base.safe=eBrake(0);return base}
+  // fék nélküli (a mostani fokozattal folytatott) pálya, legfeljebb 60 mp-ig; EP: a pálya állapotai (0 = a kezdő)
+  const N=Math.min(EMAX-1,Math.round(60/h));let n=1,imp=null,hit=false;ePut(0,s);
+  for(let i=0;i<N;i++){const r=eStep(s,in0);if(r===2){imp=(i+1)*h;hit=true;break}if(r===1)break;ePut(n++,s)}
+  if(hit&&eLand(s)){base.ok=true;base.t=imp;base.imp=imp;return base}
+  if(!eBrake(0)){base.late=true;base.t=0;base.imp=imp;return base}
+  let lo=0,hi=n-1;if(eBrake(hi)){
    // a 60 mp-es ablakon túl is biztonságos: a hátralévő út egyenletes (vég)sebességgel, mínusz a fékút
-   if(!hit){const L=P[hi],b=brake(L);return Object.assign(base,{t:hi*h+Math.max(0,fl-L.d-b.db)/Math.max(1,L.v),imp:null})}
+   if(!hit){const o=hi*6;eBrake(hi);base.t=hi*h+Math.max(0,fl-EP[o]-EC[CDB])/Math.max(1,EP[o+1]);base.imp=null;return base}
    lo=hi}
-  else while(hi-lo>1){const md=(lo+hi)>>1;if(brake(P[md]).ok)lo=md;else hi=md}
-  return Object.assign(base,{t:lo*h,imp})}};
+  else while(hi-lo>1){const md=(lo+hi)>>1;if(eBrake(md))lo=md;else hi=md}
+  base.t=lo*h;base.imp=imp;return base}};
 W.NET=NET;
 // ---------- fék ----------
 // csúszkás be/ki kapcsoló: KI = szabadesés (gyors lefelé haladás, a tömeggel arányos végsebességig; a fékasszisztens a talaj előtt lassít),
