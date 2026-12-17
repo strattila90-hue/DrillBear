@@ -15,8 +15,9 @@ const fr=s=>{const v=Math.sin(s*12.9898+78.233)*43758.5453;return v-Math.floor(v
 const WR=[-TP,0,TP];
 const INNER_S=C.INNER.map(v=>'rgba(0,0,0,'+v[1]+')');
 // pontsor (vonal) és két falból zárt sokszög – modul-szintű függvények, a képkockában nincs closure
-function pline(x,P){x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)x.lineTo(P[i][0],P[i][1])}
-function ppath(x,A,B){x.beginPath();x.moveTo(A[0][0],A[0][1]);for(let i=1;i<A.length;i++)x.lineTo(A[i][0],A[i][1]);for(let i=B.length-1;i>=0;i--)x.lineTo(B[i][0],B[i][1]);x.closePath()}
+/* v7.05: n = a használt pontok száma (a hívó újrahasznosított, hosszabb tömböt adhat át – zero-GC); alapból az egész tömb */
+function pline(x,P,n){const m=n>0?n:P.length;x.beginPath();x.moveTo(P[0][0],P[0][1]);for(let i=1;i<m;i++)x.lineTo(P[i][0],P[i][1])}
+function ppath(x,A,B,n){const ma=n>0?n:A.length,mb=n>0?n:B.length;x.beginPath();x.moveTo(A[0][0],A[0][1]);for(let i=1;i<ma;i++)x.lineTo(A[i][0],A[i][1]);for(let i=mb-1;i>=0;i--)x.lineTo(B[i][0],B[i][1]);x.closePath()}
 // ---- pixeles rajzolók (a csempe szélén átfordulva, varrat nélkül)
 function rect(c,x,y,w,h){for(const ox of WR)for(const oy of WR){const a=x+ox,b=y+oy;if(a+w<0||a>TP||b+h<0||b>TP)continue;c.fillRect(rq(a),rq(b),Math.max(IQ,rq(w)),Math.max(IQ,rq(h)))}}
 function disc(c,cx,cy,rx,ry){const n=Math.ceil(ry*Q);for(let j=-n;j<=n;j++){const dy=j*IQ,q=1-(dy*dy)/(ry*ry);if(q<0)continue;const hw=rq(rx*Math.sqrt(q));rect(c,cx-hw,cy+dy,hw*2+IQ,IQ)}}
@@ -98,14 +99,14 @@ const HTEX={
   for(let i=i0;i<i1;i++){const t=HTEX.glow(x,HTEX.qL[i]);if(!t||!t.p)continue;const m=HTEX.qM[i];try{if(m&&t.p.setTransform)t.p.setTransform(m)}catch(e){}x.fillStyle=t.p;x.fillRect(0,HTEX.qY[i],HTEX.qW[i],HTEX.qH[i])}
   x.restore()},
  /* az akna / alagút belseje: A és B a két fal pontsora ([x,y]); lc a réteg (kivilágosított) színe */
- wall(x,A,B,lc){if(!A||!B||A.length<2||B.length<2)return;
-  x.save();ppath(x,A,B);x.clip();
-  x.globalAlpha=C.BACK_A;x.fillStyle=lc;ppath(x,A,B);x.fill();x.globalAlpha=1;// hátsó fal a réteg színében
-  x.lineJoin='round';for(let i=0;i<INNER_S.length;i++){x.strokeStyle=INNER_S[i];x.lineWidth=C.INNER[i][0];pline(x,A);x.stroke();pline(x,B);x.stroke()}// belső árnyék a perem alatt
+ wall(x,A,B,lc,n){if(!A||!B||A.length<2||B.length<2)return;if(n>0&&(n<2||n>A.length||n>B.length))return;const m=n>0?n:0;
+  x.save();ppath(x,A,B,m);x.clip();
+  x.globalAlpha=C.BACK_A;x.fillStyle=lc;ppath(x,A,B,m);x.fill();x.globalAlpha=1;// hátsó fal a réteg színében
+  x.lineJoin='round';for(let i=0;i<INNER_S.length;i++){x.strokeStyle=INNER_S[i];x.lineWidth=C.INNER[i][0];pline(x,A,m);x.stroke();pline(x,B,m);x.stroke()}// belső árnyék a perem alatt
   x.restore();
-  x.lineWidth=1.6;x.strokeStyle=C.RIM;pline(x,A);x.stroke();x.strokeStyle=C.RIM2;pline(x,B);x.stroke();// világos perem
+  x.lineWidth=1.6;x.strokeStyle=C.RIM;pline(x,A,m);x.stroke();x.strokeStyle=C.RIM2;pline(x,B,m);x.stroke();// világos perem
   // kiálló kőpárkányok a vágás szélén (felül világos, alul árnyék)
-  for(let s=0;s<2;s++){const P=s?B:A;for(let i=1;i<P.length-1;i+=2){const k=P[i][0]*.013+P[i][1]*.017;if(fr(k)<C.LEDGE)continue;const lw=3+fr(k+.3)*5;
+  for(let s=0;s<2;s++){const P=s?B:A,pn=m>0?m:P.length;for(let i=1;i<pn-1;i+=2){const k=P[i][0]*.013+P[i][1]*.017;if(fr(k)<C.LEDGE)continue;const lw=3+fr(k+.3)*5;
    x.fillStyle=C.LEDGE_C;x.fillRect(P[i][0]-lw/2,P[i][1]-1.5,lw,3);x.fillStyle=C.RIM;x.fillRect(P[i][0]-lw/2,P[i][1]-1.5,lw,1)}}}
 };
 W.HTEX=HTEX;

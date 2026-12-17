@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## Unreleased (branch) – falling lag, measured on the owner's phone
+
+- The automatic engine choice now measures the real cost of each frame, so it also works in the Auto 30 fps fallback and during falls.
+- Diagnostics (c) adds a per-subsystem frame breakdown, split into falling and other play.
+- Less per-frame allocation on the falling path. Every drawing call is unchanged.
+
 ## v7.04 – Smoother falling, full offline graphics
 - **Automatic engine choice by real frame time**: while you play, the game compares how fast frames arrive with the WebGL (PixiJS) engine and with Canvas2D at the same spot. If Canvas2D is clearly faster on your device, it switches to it by itself, so falls and fast movement stay smooth. The reason is shown in Diagnostics.
 - **Less memory churn while falling**: the brake-countdown forecast and the tunnel lookups no longer create garbage every frame.

@@ -22,11 +22,13 @@ const RZ={off:false,tile:null,pat:null,
  // overlay ott világosításnál ≈0,86·e, sötétítésnél ≈2·e változást ad). A rajz így sima source-over, ami a leggyorsabb.
  // v5.89: minta a vászon eszköz-felbontásán: a csempét egyszer előre felnagyítjuk (simítva), és a minta 1 texel = 1 képpont
  // leképezéssel rajzol – így futás közben nincs teljes képernyős nagyítás/szűrés (DPR 2-n ez a kitöltés ~2× olcsóbb). Ugyanúgy néz ki.
- dp(x,src,key){let s=1;try{const m=x.getTransform();s=Math.round(Math.hypot(m.a,m.b)*4)/4||1}catch(e){}const k=key+'@'+s,C=RZ._dp||(RZ._dp={});
-  if(C[k]!==undefined&&C[k].x===x)return C[k].p;let p=null;
+ dp(x,src,key){let s=1;try{const m=x.getTransform();s=Math.round(Math.hypot(m.a,m.b)*4)/4||1}catch(e){}const C=RZ._dp||(RZ._dp={});
+  /* v7.05: zero-GC találat – kulcsonként a legutóbbi (skála, vászon) bejegyzés; a régi key+'@'+s szöveg képkockánként új sztring volt */
+  const L=C[key];if(L!==undefined&&L.s===s&&L.x===x)return L.p;const k=key+'@'+s;
+  if(C[k]!==undefined&&C[k].x===x){C[key]={s,x,p:C[k].p};return C[k].p}let p=null;
   try{let c=src;if(Math.abs(s-1)>.01&&typeof DOMMatrix!=='undefined'){c=document.createElement('canvas');c.width=Math.round(src.width*s);c.height=Math.round(src.height*s);const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(src,0,0,c.width,c.height)}
    p=x.createPattern(c,'repeat');if(p&&c!==src){if(p.setTransform)p.setTransform(new DOMMatrix().scaleSelf(src.width/c.width,src.height/c.height));else p=x.createPattern(src,'repeat')}}catch(e){p=null}
-  C[k]={x,p};return p},
+  C[k]={x,p};C[key]={s,x,p};return p},
  cmb(t){if(RZ.cb!==undefined)return RZ.cb;RZ.cb=null;try{const c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d'),pt=g.createPattern(t,'repeat');
   g.globalAlpha=.55;g.fillStyle=pt;g.fillRect(0,0,320,320);g.globalAlpha=.32;g.imageSmoothingEnabled=true;g.drawImage(t,0,0,320,320);RZ.cb=c}catch(e){}return RZ.cb},
  ov(src,key){if(RZ[key]!==undefined)return RZ[key];RZ[key]=null;if(!src)return null;try{const N=src.width,M=src.height,c=document.createElement('canvas');c.width=N;c.height=M;const g=c.getContext('2d');
@@ -94,11 +96,22 @@ RZ.mach=function(V){
  x.save();x.globalCompositeOperation='lighter';const g=x.createRadialGradient(gx,gy,0,gx,gy,r);g.addColorStop(0,`rgba(255,250,235,${(.2+.1*day).toFixed(3)})`);g.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=g;x.fillRect(gx-r,gy-r,r*2,r*2);x.restore()};
 // Védőháló: bármilyen hiba esetén a vászon állapota (save/clip/transzform/keverés/átlátszóság) pontosan visszaáll,
 // így egy effekt-hiba soha nem rejtheti el a gépet vagy a világot.
-W.SAFE=function(x,fn,tag){let d=0;const hs=Object.prototype.hasOwnProperty.call(x,'save'),hr=Object.prototype.hasOwnProperty.call(x,'restore'),os=x.save,or=x.restore,ga=x.globalAlpha,gc=x.globalCompositeOperation;
- try{x.save=function(){d++;return os.call(x)};x.restore=function(){if(d>0)d--;return or.call(x)};
-  x.save();d=0;fn()}catch(e){if(typeof DBG!=='undefined')DBG.err=(tag||'fx')+': '+(e&&e.message||e)}
- finally{try{if(hs)x.save=os;else delete x.save;if(hr)x.restore=or;else delete x.restore}catch(_){}
+/* v7.05: zero-GC – a save/restore-számláló kontextusonként EGYSZER kerül fel (eddig minden hívás két új függvényt tett fel és delete-tel vett le,
+   képkockánként többször, a fő vásznon is). A számláló csak aktív SAFE alatt számol, szintenként (SFD[SFL]); egymásba ágyazott SAFE-nél a belső
+   a saját szintjén számol, és kilépéskor kiegyenlít, így a külső számát nem érinti. A viselkedés változatlan. */
+const SFD=new Int32Array(64);let SFL=0;
+function sfHook(x){if(x.__sfo)return;const os=x.save,or=x.restore;
+ x.__sfo=os;x.__sfr=or;x.save=function(){if(SFL>0)SFD[SFL]++;return os.call(x)};x.restore=function(){if(SFL>0&&SFD[SFL]>0)SFD[SFL]--;return or.call(x)}}
+W.SAFE=function(x,fn,tag){const ga=x.globalAlpha,gc=x.globalCompositeOperation;let hooked=false;
+ try{sfHook(x);hooked=true}catch(_){}
+ const or=hooked?x.__sfr:x.restore;
+ try{(hooked?x.__sfo:x.save).call(x)}catch(_){}
+ if(SFL<SFD.length-1)SFL++;SFD[SFL]=0;
+ try{fn()}catch(e){if(typeof DBG!=='undefined')DBG.err=(tag||'fx')+': '+(e&&e.message||e)}
+ finally{let d=SFD[SFL];SFD[SFL]=0;if(SFL>0)SFL--;
   try{while(d-->0)or.call(x);or.call(x);x.globalAlpha=ga;x.globalCompositeOperation=gc}catch(_){}}};
 W.RZ=RZ;
-if(W.on){on('world.back',V=>{SAFE(V.x,()=>{RZ.world(V);RZ.bld(V)},'realism')});on('world.front',V=>{SAFE(V.x,()=>{RZ.mach(V);RZ.post(V)},'realism2')})}
+// v7.05: a hallgatók rögzített függvényt adnak a SAFE-nek (képkockánként nincs új closure); a V a modulszintű RZV-ben
+let RZV=null;const rzBack=()=>{RZ.world(RZV);RZ.bld(RZV)},rzFront=()=>{RZ.mach(RZV);RZ.post(RZV)};
+if(W.on){on('world.back',V=>{RZV=V;SAFE(V.x,rzBack,'realism');RZV=null});on('world.front',V=>{RZV=V;SAFE(V.x,rzFront,'realism2');RZV=null})}
 })(typeof window!=='undefined'?window:globalThis);

@@ -44,8 +44,9 @@ W.GWDATA=deep({
  SLOW_LO:.75,                        // a tartási számláló csak a határ 75%-a alatt nullázódik (sáv: nem villog a döntés)
  // v7.04 automatikus motorválasztás a teljes képkockaidő alapján (js/gfxauto.js): a beillesztés ideje valódi GPU-n nem mutatja a
  // képkocka végi várakozást, ezért játék közben a Pixi- és a Canvas2D-képkockák idejét össze is mérjük (a Pixi közben életben marad)
- FT_N:120,                           // egy mérési ablak ennyi világ-képkocka
- FT_TRIG:1.2,                        // gyanús: a Pixi-ablak átlaga a célperiódus (MOB.period, alapból 16,7 ms) 1,2-szerese fölött
+ FT_N:60,                            // egy mérési ablak ennyi világ-képkocka (v7.05: 120 -> 60, hogy egy zuhanáson belül is döntsön)
+ FT_FPS:60,                          // v7.05: a cél képfrissítés (a 30 fps-es automatikus tartalék NEM emeli a küszöböt; csak a kézi 30 fps)
+ FT_TRIG:1.2,                        // gyanús: a Pixi-ablak átlaga a célperiódus (1000/FT_FPS, kézi 30 fps-nél 33,3 ms) 1,2-szerese fölött
  FT_HOLD:2,                          // ennyi egymást követő gyanús ablak után indul az összevető mérés
  FT_WARM:60,                         // az indulás / visszatérés utáni képkockák nem számítanak (textúra-feltöltés, sütés)
  FT_PWARM:30,                        // az összevető (Canvas2D) mérés eleje nem számít (a C2D csempék első elkészítése)
@@ -53,6 +54,7 @@ W.GWDATA=deep({
  FT_CLAMP_MS:100,                    // egy minta legfeljebb ennyi (egy óriás tüske nem dönt)
  FT_GAP_MS:250,                      // ennél hosszabb szünet (menü, háttér, depó) nem minta, csak újrakezdi az időzítést
  FT_COOL:1800,                       // sikertelen (nem gyorsabb) összevetés után ennyi világ-képkockáig nincs újabb
- FT_TRIES:2                          // egy indításon belül legfeljebb ennyi összevetés
+ FT_TRIES:2,                         // egy indításon belül legfeljebb ennyi összevetés
+ FT_PMAX:900                         // v7.05: az összevető mérés legfeljebb ennyi világ-képkockáig vár ugyanarra a helyzetre (zuhanás / egyéb), utána megszakad
 });
 })(typeof window!=='undefined'?window:globalThis);

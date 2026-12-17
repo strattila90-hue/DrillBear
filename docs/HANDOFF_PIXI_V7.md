@@ -411,3 +411,33 @@ node tests/run.js Z75
 - Nyitott (külön lépés): a képkockánkénti általános foglalások (`tunV`, `cine.post`, `brakearms`, `chunk`, `strata`) – a v6.15-ben is megvoltak; a fordulás (`js/turn3d.js`) a tünet leírására vár.
 - Verzió: `VER='7.04'`, `sw.js` `V='drillup-v218'`.
 - **Visszaállítás:** `git revert -m 1 <v7.04 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v219`-re.
+
+## v7.05-előkészítés (a `claude/determined-cray-jhhotf` ágon, verzióemelés és `main`-merge nélkül) – zuhanáskori lagg, tulajdonosi mérés alapján
+
+- **Tulajdonosi mérés (v7.04, Xiaomi 15T Pro, Mali-G925, DPR 3,25, Q2):** zuhanás 16 fps / 66 ms; Pixi „composite” maradt; (c) tartós játék 29,4 fps, átlag 34,1 ms.
+- **Gyökérok, amiért a motorválasztás nem váltott:**
+  - a `GA` küszöbe a `MOB.period()`-ot követte, az Auto mód 30 fps-es tartaléka (`MOB.half()`, `Gov.lr≥1`) ezt 33,3 ms-ra emelte, a küszöb így 40 ms lett – a tartós 34 ms soha nem indított összevetést;
+  - 30 fps-es módban a `MOB.due` minden második rAF-et kihagy, ezért a két világ-képkocka közti idő a képkocka valódi költségétől függetlenül ≥ 33 ms.
+- **Javítás (`js/gfxauto.js`):**
+  - a cél mindig 60 fps (`FT_FPS`); csak a kézi 30 fps-beállítás emeli;
+  - a minta a világ-képkockát rajzoló rAF-től a következő rAF-ig tart (`GA.raf(ts)` a `draw()` elején, a korlát előtt) – a valódi költség, korláttól függetlenül;
+  - helyzet szerinti ablakok (zuhanás / egyéb); az összevető Canvas2D-mérés csak ugyanabban a helyzetben számít, és `FT_PMAX` képkocka után megszakad (próbának nem számít);
+  - `FT_N` 120 → 60, hogy egy zuhanáson belül is döntsön.
+- **Profil (`js/fprof.js`, `FPR`):**
+  - csak a Diagnosztika (c) mérése alatt van bekötve; utána a burkolók visszacserélődnek;
+  - alrendszerenként saját (exkluzív) JS-idő, zuhanás / egyéb bontásban; képkocka-köz = JS + „GPU / böngésző / várakozás”;
+  - a `base.js` `on()` a regisztráló modul nevét jegyzi (`f._m`); a részecske-ciklust a `drawF` jelöli.
+- **noGC a zuhanás útján (a rajzhívások sorozata bitre azonos a v7.04-gyel – Z83 hívásrögzítő teszt; 6/6 pixelkép azonos):**
+  - `tunV`/`tunH` újrahasznosított pontpárokkal (`HTEX.wall` új `n` paraméter);
+  - `brakearms` és `strata` closure és tömb nélkül, színtáblával;
+  - a `cine` por 8 bites alfa-táblával;
+  - `RZ.dp` sztringkulcs nélkül;
+  - a `SAFE` a számlálót kontextusonként egyszer teszi fel.
+- **Mérés (headless, fékezett zuhanás ~42 m/s, DPR 3,25):**
+  - a motor 8 mp alatt Canvas2D-re vált (v7.04: 16 mp);
+  - foglalás Pixi 272 → 226 KB/képkocka, Canvas2D 259 → 182 KB/képkocka.
+- **Nyitott:**
+  - az elfogadás (≥ 60 fps zuhanáskor a tulajdonos telefonján) csak eszközön igazolható;
+  - a következő kör a (c) profil zuhanás-bontása alapján jön;
+  - a `bitgfx.hullFx`, a `drawF` closure-jei, a `grind`/`face` még foglal.
+- **Kiadáskor:** `VER` és `sw.js` `V` emelése (`js/fprof.js` új fájl az `A` listán).
