@@ -395,3 +395,9 @@ node tests/run.js Z75
 - Verzió: `VER='7.02'`, `sw.js` `V='drillup-v216'`.
 - **Visszaállítás:** `git revert -m 1 <v7.02 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v217`-re (különben a telepített példányok a v216-os gyorsítótárban maradnak); a `VER` maradhat `7.01`-en a revert után, a gyorsítótár-név a döntő.
 
+## v7.03 – rétegtextúrák előtöltése
+
+- `sw.js`: új `GLAY_PRE` lista (a 11 kőzetréteg-kép, = `GWDATA.LAYER_FILES`, ~5,4 MB), a depó `GDEP_PRE` listája után töltődik; a letöltési hiba nem bontja meg a telepítést.
+- Offline továbbra sincs előtöltve: `wall_cut`, `cave_rock`, `vein_ore`, `fx_noise`, a gép-, lánctalp- és kerékképek (a helyettesítő textúra marad).
+- Verzió: `VER='7.03'`, `sw.js` `V='drillup-v217'`.
+- **Visszaállítás:** `git revert -m 1 <v7.03 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v218`-ra.
