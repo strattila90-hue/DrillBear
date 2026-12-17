@@ -74,6 +74,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.03 – Offline rock layers
+- **Rock layers work offline from the first start**: the 11 rock-layer textures are now downloaded when the app installs, so the underground shows the final layer images even if you play offline right away.
+
 ## v7.02 – Premium redesign
 - **One design system**: every screen (main menu, settings, diagnostics, workshop, lab, hold, depot, knowledge log, HUD and dialogs) now uses the same bronze, copper, dark-iron, parchment and leather palette, one button family (primary / secondary / danger, with pressed and disabled states) and one panel family with leather headers and rivets.
 - **No more emoji**: all emoji and symbol characters were replaced by one hand-drawn steampunk icon set (145 icons with normal, active and disabled states), in the interface and on the canvas. Old saves still show their log entries with the new icons.
