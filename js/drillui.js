@@ -464,7 +464,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  /* széles kijelző (fekvő telefon, tablet, asztali gép): egysoros konzol */
  '@media (min-width:720px){.cdk .cTg{display:none}.cdk{--gh:96px;--jw:112px;--eh:62px;display:grid!important;grid-template-columns:minmax(320px,420px) minmax(0,600px);justify-content:center;column-gap:10px;align-items:stretch}.cdk>.lcd{display:none!important}.cdk .c-ins{grid-column:1;grid-row:1;align-self:stretch;align-items:center}.cdk .hbRow{grid-column:2;grid-row:1;margin-top:0}}'
  ].join('');(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}catch(e){}}
-if(W.on){let ga=0;on('frame',dt=>{ga+=dt||0;if(ga<.033)return;const d=ga;ga=0;try{CDK.gauges(d)}catch(e){}try{CDK.ctDraw()}catch(e){}})}
+if(W.on){let ga=0;on('frame',dt=>{ga+=dt||0;if(ga<.033)return;if(W.GPUB&&GPUB.off(4))return;/* v7.09 (d) GPU-bontás: 4. szakasz */const d=ga;ga=0;try{CDK.gauges(d)}catch(e){}try{CDK.ctDraw()}catch(e){}})}
 if(W.on)on('frame',dt=>{CDK.acc+=dt||0;if(CDK.acc<.25)return;CDK.acc=0;try{hookW();CDK.hookP();CDK.tick()}catch(e){if(W.DBG)DBG.err='drillui: '+(e.message||e)}});
 // műszerfal: [caretD]/[caretU] = nyit/csuk; tömör sávban egy érték koppintása ugyanazt teszi, mint a nagy órán (pl. FEJ -> Fúrófej-lap), különben kinyit
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;

@@ -72,7 +72,7 @@ const HDFX={lt0:0,lt1:0,
   FM(1);if(b!==cv){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=false;m.drawImage(b,0,0,cv.width,cv.height)}m.imageSmoothingEnabled=true;
   const q=HDFX.q(),k=cv.width/b.width;
   // makett-homály, 1. fele: a két homályos sáv kicsinyítve és maszkolva a kis képre (a forrás még halo nélküli)
-  FM(3);let tl=false,bw=0,bh=0,sy=0,tb=0,bb=0,hp=0,t1=0,b0=0,b1=0;const bl=q>=1?HDFX.tilt0(b,cv,V,H0,hv):null;
+  FM(3);let tl=false,bw=0,bh=0,sy=0,tb=0,bb=0,hp=0,t1=0,b0=0,b1=0;const bl=q>=1&&!(W.GPUB&&GPUB.off(1))?HDFX.tilt0(b,cv,V,H0,hv):null;/* v7.09 (d) GPU-bontás: 1. szakasz */
   if(bl){tl=true;const R=HDFX.TR;bw=R[0];bh=R[1];sy=R[2];tb=R[3];bb=R[4];hp=R[5];t1=R[6];b0=R[7];b1=R[8]}
   // halo a fényforrások körül (a világ transzformációjával, teljes felbontásban)
   /* a világ transzformációja: dpw·zo, és ha a koppintásos nagyítás (ZM) él, annak szorzója és eltolása is */
