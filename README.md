@@ -74,7 +74,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
-## Unreleased (branch) – falling lag, measured on the owner's phone
+## v7.05 – Falling lag: real frame-cost engine choice, diagnostics breakdown
 
 - The automatic engine choice now measures the real cost of each frame, so it also works in the Auto 30 fps fallback and during falls.
 - Diagnostics (c) adds a per-subsystem frame breakdown, split into falling and other play.

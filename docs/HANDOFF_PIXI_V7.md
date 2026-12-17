@@ -412,7 +412,7 @@ node tests/run.js Z75
 - Verzió: `VER='7.04'`, `sw.js` `V='drillup-v218'`.
 - **Visszaállítás:** `git revert -m 1 <v7.04 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v219`-re.
 
-## v7.05-előkészítés (a `claude/determined-cray-jhhotf` ágon, verzióemelés és `main`-merge nélkül) – zuhanáskori lagg, tulajdonosi mérés alapján
+## v7.05 – zuhanáskori lagg, tulajdonosi mérés alapján
 
 - **Tulajdonosi mérés (v7.04, Xiaomi 15T Pro, Mali-G925, DPR 3,25, Q2):** zuhanás 16 fps / 66 ms; Pixi „composite” maradt; (c) tartós játék 29,4 fps, átlag 34,1 ms.
 - **Gyökérok, amiért a motorválasztás nem váltott:**
@@ -440,4 +440,5 @@ node tests/run.js Z75
   - az elfogadás (≥ 60 fps zuhanáskor a tulajdonos telefonján) csak eszközön igazolható;
   - a következő kör a (c) profil zuhanás-bontása alapján jön;
   - a `bitgfx.hullFx`, a `drawF` closure-jei, a `grind`/`face` még foglal.
-- **Kiadáskor:** `VER` és `sw.js` `V` emelése (`js/fprof.js` új fájl az `A` listán).
+- Verzió: `VER='7.05'`, `sw.js` `V='drillup-v219'` (`js/fprof.js` új fájl az `A` listán).
+- **Visszaállítás:** `git revert <v7.05 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v220`-ra.
