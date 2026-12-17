@@ -996,15 +996,15 @@ input[type=range]{user-select:none;-webkit-user-select:none;-webkit-touch-callou
 .kpB,.pb,#bBK{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 /* ---- v7.07 (tulajdonosi kérés): az értesítő szalag MINDEN nézetben legfelül – Fúrás, Műhely, Raktár, Depó, Tudás, Menü, főmenü –,
    eltérő (világos borostyán) háttérrel, sötét szöveggel, a korábbi 13 px helyett 26 px-es (2×) betűvel. Alul eltakarta a fejlesztés gombját.
-   v7.10 (tulajdonosi kérés: túl sok helyet vett el): 16 px-es betű, szűk margó, legfeljebb 2 sor – kb. ötödnyi magasság.
-   A szöveg sortörik (nem vág le egy sorra), legfeljebb 2 sor. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
+   v7.10 (tulajdonosi kérés: legyen még kisebb, ne takarjon el semmit): állandó, 20 px-es üzenetsor a felső sáv ALATT, a lap
+   elrendezésében (nem lebeg) – a világnézet ennyivel kisebb, de semmit nem takar. Egy sor, 12 px, a végén „…”. Üzenet nélkül a felső
+   sávval egyező sötét csík; üzenetnél sárga. A főmenüben (ott nincs felső sáv) kis lebegő címke legfelül. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
    A kisfilm (body.cin) és a szerelde (body.rgOn) továbbra is elrejti: ott nincs display-felülírás. A szelektor (2,1,2) minden más
    #toast-szabálynál erősebb (a fájlban – a Dioráma-rész alatt is – és a js/drillui.js befűzött szabályánál is), ezért itt, a Dioráma-rész előtt áll. ---- */
-html:root body #toast#toast{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;
- width:max-content!important;min-width:0;max-width:min(94vw,560px)!important;max-height:calc(2.5em + 13px)!important;overflow:hidden;overflow:clip;overflow-clip-margin:content-box;box-sizing:border-box;
- padding:5px 12px!important;font-size:16px!important;line-height:1.25!important;font-weight:700;text-align:center;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:2!important;line-clamp:2;
- color:#1b1208!important;background:#f6c453!important;border:1.5px solid #fff1c4!important;border-radius:10px!important;text-shadow:none!important;
- box-shadow:0 0 0 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.75)!important;z-index:400!important;pointer-events:none!important}
+html:root body #toast#toast{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;flex:0 0 20px;height:20px!important;min-height:0;width:auto!important;max-width:none!important;max-height:20px!important;margin:0!important;box-sizing:border-box;padding:0 10px!important;font-size:12px!important;line-height:20px!important;font-weight:700;text-align:center;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important;color:transparent!important;background:#140f09!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;transition:background-color .2s,color .2s;z-index:400!important;pointer-events:none!important}
+html:root body #toast#toast.tshow{color:#1b1208!important;background:#f6c453!important}
+/* a főmenü fölött (ott nincs felső sáv és sor): kis lebegő címke legfelül */
+html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 4px)!important;left:50%!important;transform:translateX(-50%)!important;width:max-content!important;max-width:94vw!important;border-radius:8px!important}
 /* ===== v6.00: „Dioráma” (HD-2D) téma – szegecselt sárgaréz és sötét acél, borostyán háttérfény. A klasszikus téma változatlan
    (minden szabály a :root[data-theme="hd2d"] alatt; js/theme.js állítja). Színek a látványtervekből. ===== */
 :root[data-theme="hd2d"]{--bg:#0f0b07;--p:#1d150b;--tx:#f4e6c8;--mu:#b9a47c;--ac:#f4b43c;--ui-edge:rgba(244,217,146,.26);--ui-glass:rgba(22,16,10,.88);
