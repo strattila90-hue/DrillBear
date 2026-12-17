@@ -172,7 +172,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
 W.STM=STM;
 if(W.on){
  on('sim',real=>{try{if(real>=5)STM.away();else STM.step(Math.min(real,1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
- on('frame',dt=>{try{if(W.GPUB&&GPUB.off(4))return;/* v7.09 (d) GPU-bontás */STM.bt+=dt;if(STM.bt>.25){STM.bt=0;STM.btns()}STM.dt2=(STM.dt2||0)+dt;if(STM.dt2>.08){STM.dt2=0;STM.dial(performance.now())}STM.aud(Math.min(dt,.1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
+ on('frame',dt=>{try{if(W.GPUB&&GPUB.off('dash'))return;/* v7.09 (d) GPU-bontás */STM.bt+=dt;if(STM.bt>.25){STM.bt=0;STM.btns()}STM.dt2=(STM.dt2||0)+dt;if(STM.dt2>.08){STM.dt2=0;STM.dial(performance.now())}STM.aud(Math.min(dt,.1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
  on('hud',V=>{try{STM.hud(V)}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
 }
 if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.kz)PN.NAMES.kz=['{i:steam}','Kazán-kijelző'];STM.st()}catch(e){}},0);

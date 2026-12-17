@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.10 – Slim notification row, rarer relics, faster rock blocks
+
+- The notification strip is now a permanent 20 px row below the top bar: it never covers anything. Messages are one line and end with "…" when too long; the full text stays in the log.
+- Mineral pockets: gold, diamond and platinum are rarer (about 1.5%), pockets in the top layers hold at most 200 kg, and a soft glow makes pockets visible in the far view.
+- Film relics are rarer: each of the 12 has its own depth band from 20 m down to the centre of the Earth, with about a 70% chance per band. The last one, the Crystal Egg, lies in the inner core and always turns up just before the centre.
+- Diorama rock blocks are drawn in a handful of batched calls instead of several per block – the same picture, less GPU work.
+- Diagnostics (e) GPU breakdown: 92 s, eleven drawing elements (incl. rock layers, sky, surface, particles, machine, 1.5× and 1× resolution), each measured between two baseline stages so phone warm-up does not skew the result; spikes are flagged.
+
 ## v7.09 – Mineral pockets, GPU breakdown
 
 - Mineral pockets: 24 minerals drawn from three new atlases sit in pockets in the rock, placed the same way for the same world. Drill next to one to collect it into the cargo hold (up to the free space; the rest is lost). Mined pockets are remembered in the save.

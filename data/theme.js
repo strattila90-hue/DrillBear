@@ -122,7 +122,8 @@ W.THEMEDATA=Object.freeze({
  // v6.10 Dioráma: kőtömbös rétegek (js/hd2drock.js). L rétegenként (index.html LY): null = nincs tömb, különben
  // [pad-osztás (m), tömbszélesség min, max (m), kontraszt 0..1, ízület-dőlés (pad-osztás arányában), perem-hullám (m), pad-szórás (arány)]
  HROCK:Object.freeze({L:Object.freeze([null,Object.freeze([2.4,1.8,9,.85,1,.25,.5]),Object.freeze([1.9,1.6,7.5,1,1,.2,.45]),Object.freeze([3.2,1.8,6,1,1.2,.34,.6]),
-   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.28,KINK:.7,CH:3,TINT:.3,SH:.75,SHW:5,JW:2.2,HI:.6,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60}),
+   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.28,KINK:.7,CH:3,TINT:.3,SH:.75,SHW:5,JW:2.2,HI:.6,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60,
+   /* v7.10: kötegelt rajz (js/hd2drock.js) – a tömbök tónusa NQ alfa-fokozatra kerekítve, egy rétegben legfeljebb CAP tömb */NQ:4,CAP:2048}),
  // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
  HSHAFT:Object.freeze({IN:19,SET_M:6,BRACE:.4,RUNG_M:.5,FLANGE_M:4,LAD:Object.freeze([-15,-9]),CAB:Object.freeze([2,5]),PIPE:9,COL:16,COL_H:9,HZ:4,
   WOOD:Object.freeze(['#5a3a1e','#a87a48']),WOODS:'rgba(0,0,0,.45)',LADC:'#8a6238',CABC:'#1c1814',CABH:'rgba(220,220,230,.35)',PIPEC:Object.freeze(['#5e646a','#a8b0b6']),

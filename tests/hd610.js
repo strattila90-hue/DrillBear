@@ -5,7 +5,7 @@ const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z56) v6.10: kőtömbös rétegek');
 const cvs=()=>{const n={c:0};const c=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{n.c++;for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad=(n.bad||0)+1},set:(o,k,v)=>{if(typeof v==='number'&&!Number.isFinite(v))n.bad=(n.bad||0)+1;o[k]=v;return true}});return{c,n}};
 t('regisztrálva; csak Dioráma módban, turbó és domb nélkül, a rétegzettség után',()=>{const h=rd('index.html'),sw=rd('sw.js');
- ok(h.indexOf('js/hd2drock.js')>0&&sw.includes("'js/hd2drock.js'"));ok(/if\(wbx&&!turbo&&!hl&&window\.HROCK&&!\(window\.GPUB&&GPUB\.off\(3\)\)\)try\{HROCK\.draw\(x,li,a,b,w,cx,rx,ry,K,cy\)\}/.test(h),'v7.09: a (d) GPU-bontás 3. szakaszában ki');ok(h.indexOf('STRA.draw(x,li')<h.indexOf('HROCK.draw('))});
+ ok(h.indexOf('js/hd2drock.js')>0&&sw.includes("'js/hd2drock.js'"));ok(/if\(wbx&&!turbo&&!hl&&window\.HROCK&&!\(window\.GPUB&&GPUB\.off\('hrock'\)\)\)try\{HROCK\.draw\(x,li,a,b,w,cx,rx,ry,K,cy\)\}/.test(h),'v7.09: a (d) GPU-bontás 3. szakaszában ki');ok(h.indexOf('STRA.draw(x,li')<h.indexOf('HROCK.draw('))});
 t('adatok: a talajban nincs tömb; a padok nem keresztezik egymást (szórás < 1), a tömbök szélesebbek a lépésnél',()=>{const g=boot(),D=g.sb.THEMEDATA.HROCK;ok(Object.isFrozen(D));eq(D.L[0],null);
  for(let i=1;i<D.L.length;i++){const [P,w0,w1,ct,sl,am,js]=D.L[i];ok(P>0&&w0>0&&w1>w0&&ct>0&&ct<=1&&sl>=0&&am>=0&&js>=0&&js<1,'réteg '+i);ok(3*am<P*(1-js),'a perem-hullám nem éri el a szomszéd padot: '+i)}
  ok(D.MERGE>=0&&D.MERGE<1&&D.MAXR>0&&D.MAXB>0&&D.TINT>0&&D.SH>0)});
