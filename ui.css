@@ -923,8 +923,7 @@ html.cdkon #nv button .ok{top:3px!important}
  .dpW .upT .ic{grid-area:ic;font-size:24px}.dpW .upT b{grid-area:b;font-size:13px}.dpW .upT i{grid-area:i;justify-self:end}
  .dpW .upT .vv{grid-area:vv;display:block}.dpW .upT .pp{grid-area:pp;justify-self:end}
 }
-/* Depón: egysoros értesítő a jelenet tetején (nem takarja a tartályokat) */
-html.dpon body:not([data-mm="1"]) #toast{top:calc(env(safe-area-inset-top,0px) + 228px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(92vw,560px)}
+/* (v7.07: a Depó egysoros, levágott értesítője megszűnt – az értesítő minden nézetben felül, a fájl végén) */
 /* ---- v5.94 Műhely: egy képernyő, ikonos alfülek ---- */
 #v .wsT{gap:2px;margin:-6px 0 8px}
 #v .wsT button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px!important;font:700 12px/1.1 var(--ui-font)!important;letter-spacing:.01em}
@@ -988,16 +987,23 @@ html.dsk #v:not(.dr){padding-bottom:12px}
 /* v5.96: a Depó-nézet felső toast-pozíciója nyitott menünél nem érvényes (a menü alsó pozíciójával együtt a doboz a fél képernyőre nyúlt) */
 /* v5.96: a toast left:50% + translateX(-50%) mellett a „width:auto” a képernyő felére zsugorodott (telefonon ~200 px, 2–3 sor).
    max-content + felső korlát: a szöveg szélessége szerint nő; a 2 soros vágás a kitöltésbe nem lóg bele a 3. sor */
-#toast{width:max-content!important;max-width:min(86vw,560px)!important;max-height:calc(2.7em + 18px)}
-/* v5.97: a menüfüleken (Műhely, Raktár, Depó, Tudás) a felugró üzenet alul, a fülsor felett jelenik meg és átengedi a koppintást,
-   így nem takarja el és nem nyeli el az alfülsávot (Gépészet / Szerviz / …). A Fúrás fülön marad a régi helyén (koppintásra eltűnik). */
-html body[data-tab]:not([data-tab="0"]):not([data-mm="1"]) #toast{top:auto!important;bottom:calc(var(--dk,64px) + 10px)!important;pointer-events:none!important}
+/* (v7.07: a menüfüleken sem alul – tulajdonosi kérés: alul eltakarta a fejlesztés gombját; lásd a fájl végét) */
 /* v5.97: keskeny telefonon (≤ 400 px) a rendszer-csempék felirata kiférjen („Meghajtás”, „Generátor”, ne „Megh…”) */
 @media (max-width:400px){#v .tkIc .tkSvg{width:48px}#v .tkRow{gap:6px;padding:8px!important}#v .bpc{column-gap:5px;padding:6px 5px;font-size:11.5px}#v .bpc b{width:24px;height:24px}#v .bpc b .icn{width:16px;height:16px}}
 /* v6.13: csúszkák – nincs szövegkijelölés; a pult csúszkái semmilyen gesztust nem engednek a böngészőnek, a menükbeliek a függőleges görgetést igen */
 input[type=range]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
 .dock input[type=range],#dWbI,#rpmIn{touch-action:none}
 .kpB,.pb,#bBK{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+/* ---- v7.07 (tulajdonosi kérés): az értesítő szalag MINDEN nézetben legfelül – Fúrás, Műhely, Raktár, Depó, Tudás, Menü, főmenü –,
+   eltérő (világos borostyán) háttérrel, sötét szöveggel, a korábbi 13 px helyett 26 px-es (2×) betűvel. Alul eltakarta a fejlesztés gombját.
+   A szöveg sortörik (nem vág le egy sorra), legfeljebb 4 sor. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
+   A kisfilm (body.cin) és a szerelde (body.rgOn) továbbra is elrejti: ott nincs display-felülírás. A szelektor (2,1,2) minden más
+   #toast-szabálynál erősebb (a fájlban – a Dioráma-rész alatt is – és a js/drillui.js befűzött szabályánál is), ezért itt, a Dioráma-rész előtt áll. ---- */
+html:root body #toast#toast{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;
+ width:max-content!important;min-width:0;max-width:min(96vw,680px)!important;max-height:calc(5em + 28px)!important;overflow:hidden;box-sizing:border-box;
+ padding:12px 18px!important;font-size:26px!important;line-height:1.25!important;font-weight:700;text-align:center;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:4!important;line-clamp:4;
+ color:#1b1208!important;background:#f6c453!important;border:2px solid #fff1c4!important;border-radius:16px!important;text-shadow:none!important;
+ box-shadow:0 0 0 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.75)!important;z-index:400!important;pointer-events:none!important}
 /* ===== v6.00: „Dioráma” (HD-2D) téma – szegecselt sárgaréz és sötét acél, borostyán háttérfény. A klasszikus téma változatlan
    (minden szabály a :root[data-theme="hd2d"] alatt; js/theme.js állítja). Színek a látványtervekből. ===== */
 :root[data-theme="hd2d"]{--bg:#0f0b07;--p:#1d150b;--tx:#f4e6c8;--mu:#b9a47c;--ac:#f4b43c;--ui-edge:rgba(244,217,146,.26);--ui-glass:rgba(22,16,10,.88);
@@ -1052,4 +1058,3 @@ input[type=range]{user-select:none;-webkit-user-select:none;-webkit-touch-callou
 :root[data-theme="hd2d"] input[type=range],:root[data-theme="hd2d"] input[type=checkbox]{accent-color:#f0a030}
 :root[data-theme="hd2d"] .upBox{background:var(--hd-rivet),linear-gradient(#2a1f13,#150f08);border:1px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.2),0 10px 30px rgba(0,0,0,.7)}
 :root[data-theme="hd2d"] .upH{color:var(--hd-brass-l);font-family:var(--hd-font)}
-
