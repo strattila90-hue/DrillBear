@@ -485,6 +485,13 @@ node tests/run.js Z75
 - Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
 - **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
 
+## v7.11 – Dioráma kamera hátrébb
+
+- **Tulajdonosi kérés:** az alapnézet túl közeli; legyen olyan, mint a kicsinyített kép (mérce 5,6 m helyett ~9,8 m), föld alatt is.
+- `THEMEDATA.CAM_Z` 1,8 -> 1,03; `CAM_ZMAX` 2 -> 1,14. A drawF-ben Dioráma módban `zo = min(CAM.zoom()·CAM_Z, CAM_ZMAX)` – a föld alatti közeli kamera (`CAM.z` = 2) így legfeljebb 1,14×; a klasszikus nézet változatlan (`zo = CAM.zoom()`).
+- Mért mérce (394×853): felszín 5,6 -> 9,7 m, föld alatt (1,5 km) 5,0 -> 8,8 m. A nagyobb látott terület miatt több kőtömb rajzolódik (kötegelve).
+- Verzió: `VER='7.11'`, `sw.js` `V='drillup-v225'`. Visszaállítás: revert + `V` -> `drillup-v226`.
+
 ## v7.10 – infószalag-sor, zsebfinomítások, relikvia-sávok, kötegelt kőtömbök, (e) GPU-bontás
 
 - **(d) tulajdonosi mérés (v7.09, Xiaomi 15T Pro, Dioráma, 704 m):** alap (8. szakasz) 25,6 ms = JS 7,6 + GPU 18 ms; nyereség: kőtömbök ~4,7 ms, makett-homály ~1,9 ms, fények / műszerfal / Pixi ~0. Az 1. és a 7. (1×) szakaszban a JS 73 / 41 ms-ra ugrott (a GPU a rajzhívásokat a JS-ben várakoztatta) – ezek nem értékelhetők. Egy későbbi (c) mérésben a Gov 1,5×-re és 30 fps-re lépett, a képkocka mégis ~26 ms maradt: a költség inkább a rajzhívások száma, mint a képpontszám.
