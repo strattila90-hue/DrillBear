@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.08 – Finer frame breakdown, no extra world buffer
+
+- Diagnostics (c) now splits the world drawing into named sections (sky, rock layers, tunnels, surface, machine, lights, HUD) and the Diorama post-processing into its four steps.
+- In the Diorama theme the world is drawn straight onto the screen canvas, so one full-screen copy per frame and its memory are gone. The picture stays the same.
+
 ## v7.07 – Readable notifications
 
 - The notification strip now appears at the top of every screen, menu tab and the main menu, so it no longer covers buttons at the bottom.

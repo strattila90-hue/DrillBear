@@ -471,7 +471,7 @@ node tests/run.js Z75
 - Verzió: `VER='7.07'`, `sw.js` `V='drillup-v221'`.
 - **Visszaállítás:** `git revert <v7.07 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v222`-re.
 
-## v7.08 (fejlesztés alatt, nincs kiadva) – drawF / HDFX.post bontás, Dioráma puffer nélkül
+## v7.08 – drawF / HDFX.post bontás, Dioráma puffer nélkül
 
 - **Kiinduló tulajdonosi mérés (v7.07, Xiaomi 15T Pro, Q2, DPR 3,25, Pixi composite):**
   - zuhanás: 22,4 fps, 44,65 ms = JS 42,03 + várakozás 2,62 ms; ebből `drawF (maradék)` 39,32 ms;
@@ -482,3 +482,5 @@ node tests/run.js Z75
 - **Kép:** determinisztikus rögzítés (DPR 2, Canvas2D és Pixi, fúrás / zuhanás / állás): a képpontok kb. 80%-a azonos, a többi ±1, ritkán ±2–3 színérték (kerekítés).
 - **Böngésző nélküli mérés (szoftveres grafika, csak irány):** JS 73–78 → 68–70 ms/képkocka; a nagy tétel a vászon első olvasásához (makett-homály) vándorol. A telefonos szám az új bontásból jön.
 - **Tesztek:** Z85 (`tests/sect708.js`).
+- Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
+- **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
