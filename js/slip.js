@@ -11,9 +11,9 @@ const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang==='en'}
 const WARN_GAP_MS=10000,   // figyelmeztetések legfeljebb ennyi időnként
  HAP_SLIP=[20,30,20,30,20],HAP_BREAK=[80,60,160];
 const TX={
- slip:'⚠ Stick-slip: a fúrószár akadozva forog – csökkentsd a fúrási terhelést (WOB), vagy kapcsolj AUTO-ra!',
- fat:'⚠ A fúrószár kritikusan kifáradt – hamarosan eltörik! Csökkentsd a terhelést, és cseréld vagy javítsd a fejet a bázison.',
- brk:'💥 A fúrószár eltört a stick-slip rezgéstől – a fúrás leállt. Menj haza (⌂), és cseréld vagy javítsd a fúrófejet.'};
+ slip:'{i:warn} Stick-slip: a fúrószár akadozva forog – csökkentsd a fúrási terhelést (WOB), vagy kapcsolj AUTO-ra!',
+ fat:'{i:warn} A fúrószár kritikusan kifáradt – hamarosan eltörik! Csökkentsd a terhelést, és cseréld vagy javítsd a fejet a bázison.',
+ brk:'{i:blast} A fúrószár eltört a stick-slip rezgéstől – a fúrás leállt. Menj haza ({i:home}), és cseréld vagy javítsd a fúrófejet.'};
 const SSL={
  TX,
  // a legutóbbi fúrási lépés (step() tölti): a, h, kRpm, vK, wearK, torqueNm, peakNm, rpmDrop, fatPerM

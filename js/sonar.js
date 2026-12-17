@@ -4,7 +4,7 @@
      amplitúdó (core/physics/seismic.js). Az ércteléreket a core/terrain/veins.js adja (ugyanaz a mező, ami a jutalmat).
    • Hullámfrontok: SEIS_PING_S időnként indul egy; ahol a front áthalad, a cella felvillan az amplitúdójával
      (utánvilágító visszhangpuffer, exp(−dt/τ) lecsengés).
-   • Rajz: egy NB×NR képpontos ImageData (egyszer foglalva) → görbített panoráma csíkokban; körök, frontok, irányjel.
+   • Rajz: egy NB×NR képpontos ImageData (egyszer foglalva) -> görbített panoráma csíkokban; körök, frontok, irányjel.
    Zero-GC a képkockában: Float32Array / Uint8Array pufferek, előre foglalt ImageData; az üreglista csak ritkán
    (CAVE_MS, a szonár ablakának elmozdulásakor) frissül, akkor a CAV.near() foglal. */
 (function(W){

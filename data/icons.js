@@ -1,7 +1,7 @@
 /* DrillUp – ikonkészlet (adat). Egységes rács és vonal: 24×24, 2 px, kerek vonalvég és -illesztés, currentColor.
    Minden ikon CSAK path-adat: s = vonal (stroke), f = kitöltés (fill). Így ugyanaz a rajz SVG-ként (js/icons.js ICN)
    és vásznon Path2D-ként (ICN.draw) is használható – egy forrás a DOM-nak és a canvasnak.
-   EMO: a régi emoji → ikonnév megfeleltetés; csak a régi mentésekben (gépnapló) tárolt szövegek megjelenítéséhez. */
+   EMO: a régi emoji -> ikonnév megfeleltetés; csak a régi mentésekben (gépnapló) tárolt szövegek megjelenítéséhez. */
 (function(W){
 'use strict';
 // segédek (betöltéskor egyszer futnak): kör és lekerekített téglalap path-ként
@@ -113,7 +113,7 @@ const I={
  sprout:{s:'M12 21v-9M12 12c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5zM12 14.5c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2.5 5.5-6.5 5.5z'},
  microbe:{s:c(12,12,5.5)+'M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M5.6 18.4l2.5-2.5M15.9 8.1l2.5-2.5',f:c(10.5,11,1)+c(13.5,13.5,1)},
  mushroom:{s:'M3 12a9 7 0 0 1 18 0zM9.5 12v6a2.5 2.5 0 0 0 5 0v-6',f:c(9,8.5,1.1)+c(15,8,1.1)},
- bat:{s:'M12 9.5 10.5 7 9 9C7 7.5 4 7 2 8c2 1.5 2.5 4 2 6 1.5-1 3.5-1.5 5 0 1-1.5 2-2 3-2s2 .5 3 2c1.5-1.5 3.5-1 5 0-.5-2 0-4.5 2-6-2-1-5-.5-7 1L13.5 7z'},
+ bat:{s:'M10.6 7.2 11.3 8.7h1.4l.7-1.5.6 2.3c2-1.5 5-2 8.3-.5-1.4 1.4-2 3-1.8 5-1.2-1-2.8-1-3.8 0-.7-.8-1.7-.8-2.5 0L12 17l-2.2-3.2c-.8-.8-1.8-.8-2.5 0-1-1-2.6-1-3.8 0 .2-2-.4-3.6-1.8-5 3.3-1.5 6.3-1 8.3.5z'},
  ufo:{s:'M2.5 14c2.5 2 16.5 2 19 0M4 13.5C5 9 8 7 12 7s7 2 8 6.5M9 7.5 10 5h4l1 2.5M7 18l-1.5 3M17 18l1.5 3'},
  flask:{s:'M9 3h6M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.4-2.4L14 9.5V3M7.2 15h9.6'},
  micro:{s:'M7 21h11M9.5 18h6M12.5 18v-3M10 3h4l-.8 8h-2.4zM11 11v2.5h2V11M14.8 8.5a6.5 6.5 0 0 1 1.7 9.5'},
@@ -128,7 +128,7 @@ const I={
  camera:{s:R(2,7,13,10,2)+'M15 10.5l6-3.5v10l-6-3.5',f:c(6,10,1)},
  tape:{s:R(2,6,20,12,2)+c(8,12,2.2)+c(16,12,2.2)+'M8 9.8h8M6 18l1.5-2.5h9L18 18'},
  eye:{s:'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z'+c(12,12,3)},
- tele:{s:'M3 13.5l12.5-6 2 4.5-12.5 6zM15.5 7.5 17 6.8l2 4.5-1.5.7M9.5 16 7.5 21M11 15.2l2 5.8'},
+ tele:{s:'M3.9 12.7 16.7 6.3l1.6 3.4-12.8 5.6zM16.7 6.3l1.4-.7 1.7 3.6-1.5.5M4.5 14l-2 1M11.6 12.4 8 21M11.6 12.4 15.5 21M11.6 12.4V21'},
  target:{s:c(12,12,9)+c(12,12,5),f:c(12,12,1.8)},
  compass:{s:c(12,12,9)+'M15.5 8.5 13 13l-4.5 2.5L11 11z'},
  map:{s:'M3 6l6-2.5 6 2.5 6-2.5v15l-6 2.5-6-2.5-6 2.5zM9 3.5v15M15 6v15'},
@@ -150,7 +150,7 @@ const I={
  speech:{s:'M4 4.5h16v11H10l-5 4v-4H4z'},
  swords:{s:'M3 3l11 11M21 3 10 14M12.5 16.5 16 13M11.5 16.5 8 13M15 15l5 5M9 15l-5 5'},
 };
-// régi emoji → ikonnév (a mentett gépnapló régi bejegyzéseinek megjelenítéséhez; új kód nem használ emojit)
+// régi emoji -> ikonnév (a mentett gépnapló régi bejegyzéseinek megjelenítéséhez; új kód nem használ emojit)
 const EMO={'⛽':'fuel','🔩':'nut','🔥':'flame','⚡':'bolt','⛏':'pick','🔧':'wrench','🌋':'volcano','💥':'blast','🏗':'crane','🛢':'oil','🚂':'loco','📦':'box','♨':'steam','⚙':'gear',
  '🔬':'micro','🏠':'home','⌂':'home','🪝':'hook','📡':'dish','⬆':'arrU','⬇':'arrD','📼':'tape','🎬':'film','🛞':'track','🧭':'compass','🧪':'flask','🛡':'shield','💧':'drop','👁':'eye',
  '💨':'wind','☀':'sun','💡':'bulb','🪨':'rock','⏫':'hoist','⛰':'mountain','🌙':'moon','🌡':'temp','🗼':'pylon','🔁':'repeat','🌍':'globe','🌀':'vortex','📍':'pin','📊':'chart',
@@ -162,6 +162,6 @@ const EMO={'⛽':'fuel','🔩':'nut','🔥':'flame','⚡':'bolt','⛏':'pick','�
  '🫁':'o2','🔴':'dot','●':'dot','📒':'book','⏳':'timer','⬛':'stop','■':'stop','❓':'question','📅':'cal','🚜':'track','🔊':'speaker','🔈':'speaker','📳':'vibe','🐞':'bug',
  '🖥':'display','🌐':'globe','📏':'ruler','🛒':'box','🕯':'candle','🖐':'hold','🍄':'mushroom','🛸':'ufo','🦇':'bat','⚠':'warn','✔':'check','✓':'check','✅':'check','✕':'close','✖':'close',
  '★':'starF','⭐':'starF','☆':'star','▶':'play','◀':'left','▲':'up','▼':'down','▾':'caretD','▴':'caretU','▸':'caretR','→':'arr','➜':'arr','←':'arrL','↑':'arrU','↓':'arrD','↔':'hz','↕':'vt',
- '⇄':'swap','↩':'uturn','🔙':'arrL'};
+ '⇄':'swap','↩':'uturn','🔙':'arrL','⟲':'undo'};
 W.ICONDATA=Object.freeze({I:Object.freeze(I),EMO:Object.freeze(EMO)});
 })(typeof window!=='undefined'?window:globalThis);

@@ -19,7 +19,7 @@ function build(seed,a0,len,depth){const n=depth?5:8,pts=[[0,0]],kids=[];let x=0,
   if(depth<2&&i>=2&&i<n&&hash(seed+i*7.3)<.5)kids.push({at:i/n,ox:x,oy:y,c:build(seed*1.7+i*13.1,a+(hash(seed+i)>.5?1:-1)*(.45+hash(seed+i*11)*.7),len*(.5-.12*depth),depth+1)})}
  return{pts,kids}}
 function crackOf(seed,a0,len){const k=seed.toFixed(2)+'|'+a0.toFixed(2)+'|'+len.toFixed(1);let c=cache.get(k);if(!c){if(cache.size>240)cache.clear();c=build(seed,a0,len,0);cache.set(k,c)}return c}
-// egy repedés rajza p (0..1) növekedési állapotban; tr: helyi→képernyő
+// egy repedés rajza p (0..1) növekedési állapotban; tr: helyi->képernyő
 function line(x,C,p,tr,w){const m=C.pts.length-1,f=clamp(p,0,1)*m,k=Math.floor(f);if(f<=0)return;x.beginPath();let q=tr(C.pts[0][0],C.pts[0][1]);x.moveTo(q[0],q[1]);
  for(let i=1;i<=k&&i<=m;i++){q=tr(C.pts[i][0],C.pts[i][1]);x.lineTo(q[0],q[1])}
  if(k<m){const a=C.pts[k],b=C.pts[k+1],u=f-k;q=tr(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u);x.lineTo(q[0],q[1])}x.lineWidth=w;x.stroke()}

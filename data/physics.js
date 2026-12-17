@@ -26,7 +26,7 @@ W.PHYSDATA=Object.freeze({
  WOB_EXP:.8,                // optimum alatt f_WOB = (w/w_opt)^EXP
  WOB_OVER_GAIN:.3,          // optimum fölött f_WOB = 1 + GAIN·(w − w_opt)
  WOB_OVER_WEAR:4,           // optimum fölött a kopás ×(1 + WEAR·((w − w_opt)/(1 − w_opt))²)
- // kőzetelakadás (stick-slip, core/physics/stickslip.js): túlterhelés (ov) × keménység (h) × alacsony fordulat (k_rpm) → A 0..1
+ // kőzetelakadás (stick-slip, core/physics/stickslip.js): túlterhelés (ov) × keménység (h) × alacsony fordulat (k_rpm) -> A 0..1
  SLIP_R0:.3,                // r = UCS/fej-határ: ez alatt a kőzet „puha” (h = 0)
  SLIP_R1:1,                 // e fölött teljesen kemény (h = 1)
  SLIP_BASE:.25,             // A = ov·(BASE + HARD·h)·k_rpm – puha kőzetben is van enyhe elakadás
@@ -46,7 +46,7 @@ W.PHYSDATA=Object.freeze({
  SLIP_WARN_F:.75,           // figyelmeztetés: kritikus szárfáradás
  SLIP_LIFE_FALLBACK_M:1e3,  // fej-élettartam, ha a bits.js nincs betöltve, m
  // felfelé fúrás és felszínre tolás (core/physics/updrill.js, v5.98)
- //   energia: méterenként a kőzet kifúrása (e·A) mellett a gépet is emelni kell (m·g/CLIMB_EFF) → v_fel = P / (e·A + m·g/CLIMB_EFF)
+ //   energia: méterenként a kőzet kifúrása (e·A) mellett a gépet is emelni kell (m·g/CLIMB_EFF) -> v_fel = P / (e·A + m·g/CLIMB_EFF)
  //   tapadás: a fal ellen feszülő talpak súrlódása tartja a gépet: F_max = μ·p·A_talp·n_talp; ha m·g ≥ F_max, a gép megcsúszik (nem halad)
  GRIP_MU:.4,                // acél talp – kőzet súrlódási tényező
  GRIP_P_PA:35e6,            // a feszítő hidraulika legnagyobb nyomása, Pa (ipari határ ~35 MPa)

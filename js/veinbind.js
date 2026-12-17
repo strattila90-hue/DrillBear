@@ -1,10 +1,10 @@
 /* DrillUp – az érctelér-mező bekötése a fúrásba (v6.15 E).
    Az index.html step() a réteg ásványai után hívja: VEINB.drill(x0, d0, x1, d1, dist, L).
    • A lépés szakaszát legfeljebb VEIN_SUB mintára bontja (a vékony ér nagy lépésnél se maradjon ki), mintánként
-     VEINS.at() → érfokozat g. Hozam: a réteg ásványa (az ér választója szerint a legértékesebb, vagy egy másik)
+     VEINS.at() -> érfokozat g. Hozam: a réteg ásványa (az ér választója szerint a legértékesebb, vagy egy másik)
      kg/m × VEIN_BONUS × Σ g·Δs – a raktér szabad helyéig. Ugyanaz a mező, amit a szonár mutat.
    • Új ér (más azonosító) elérésekor egyszer: napló + koppanás + rezgés; statisztika: S.vein = {n, kg} (mentésben,
-     visszafelé kompatibilis: hiányzó/hibás érték → 0).
+     visszafelé kompatibilis: hiányzó/hibás érték -> 0).
    Zero-GC: nincs objektum, tömb vagy closure; a mag (seed) 2 s-onként frissül. */
 (function(W){
 'use strict';
@@ -22,7 +22,7 @@ const VB={cur:0,sd:12345,sdT:-1e9,last:0,lastKg:0,
   let kg=M[idx][1]*P.VEIN_BONUS*gs;kg=Math.max(0,Math.min(kg,VB.room()));if(!Number.isFinite(kg))kg=0;
   if(kg>0){try{if(W.DEP&&DEP.add)DEP.add(M[idx][0],kg);else S.cg[M[idx][0]]=(S.cg[M[idx][0]]||0)+kg}catch(e){}const v=VB.st();if(v)v.kg+=kg}VB.lastKg=kg;
   if(id!==VB.cur){VB.cur=id;const v=VB.st();if(v)v.n++;VB.found(M[idx][0])}return kg},
- found(name){try{if(typeof msg==='function')msg('⛏ Érctelér: '+name+' – extra hozam ×'+String(PHYSDATA.VEIN_BONUS).replace('.',','))}catch(e){}
+ found(name){try{if(typeof msg==='function')msg('{i:pick} Érctelér: '+name+' – extra hozam ×'+String(PHYSDATA.VEIN_BONUS).replace('.',','))}catch(e){}
   try{if(typeof ding==='function')ding()}catch(e){}try{if(W.FEEL&&FEEL.hap)FEEL.hap(40)}catch(e){}}
 };
 W.VEINB=VB;

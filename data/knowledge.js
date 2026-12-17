@@ -7,11 +7,11 @@ const K=(c,ic,n)=>Object.freeze({c,ic,n});
 W.KNOW=Object.freeze({
  ORDER:Object.freeze(['zone','sci','myth','cave','relic']),
  KINDS:Object.freeze({
-  zone:K('#2ee59d','🌍','Mérföldkő'),
-  sci:K('#22d3ee','🔬','Tudományos'),
-  myth:K('#ffb627','📖','Legenda & irodalom'),
-  cave:K('#6f9bff','🦇','Barlang'),
-  relic:K('#ff6b2c','🎬','Relikvia')}),
+  zone:K('#2ee59d','{i:globe}','Mérföldkő'),
+  sci:K('#22d3ee','{i:micro}','Tudományos'),
+  myth:K('#ffb627','{i:book}','Legenda & irodalom'),
+  cave:K('#6f9bff','{i:bat}','Barlang'),
+  relic:K('#ff6b2c','{i:film}','Relikvia')}),
  SCROLL_PX:10,     // ennél nagyobb ujjmozgás (px) után a koppintás görgetésnek számít: nem nyit bejegyzést
  SCROLL_MS:120,    // ha az érintés előtt ennyin (ms) belül görgetés volt (lendület megállítása), nem nyílik bejegyzés
  RING_R:15,        // a haladásgyűrű sugara (SVG egység, 40×40-es dobozban)

@@ -12,7 +12,7 @@ W.GSDATA=F({
  SIZE:F({ridge:F([1024,512]),tree:F([1024,256]),cloud:F([1024,512]),moon:F([256,256]),turf:F([512,256]),rail:F([128,256]),
   pine:F([256,512]),brick:F([256,256]),panel:F([256,256]),lattice:F([128,256]),parts:F([1024,1024]),wood:F([256,256]),roof:F([256,256])}),
  REPEAT:F({ridge:1,tree:1,turf:1,rail:1,brick:1,panel:1,lattice:1,wood:1,roof:1}),
- // a szürke képek átlagos világossága (a nem átlátszó részen) → a tint erősítése (célszín / átlag), csatornánként 255-re vágva
+ // a szürke képek átlagos világossága (a nem átlátszó részen) -> a tint erősítése (célszín / átlag), csatornánként 255-re vágva
  GAIN:F({ridge:1/.445,tree:1/.361,pine:1/.327,panel:1/.503,lattice:1/.416}),
  // ---- égbolt (képernyő-képpont, a THEMEDATA.HSKY rétegei szerint: far, mt, wood, pine) ----
  SKY_TEX:F(['ridge','ridge','tree','tree']),
@@ -32,7 +32,7 @@ W.GSDATA=F({
  RAIL_M:.8,RAIL_TOP_M:.25,RAIL_X:F([10,700]),RAIL_NIGHT:'#4a505a',
  PINE_MAX:48,PINE_BASE_V:505/512,PINE_HK:1.1,PINE_AR:.5,
  // ---- bázis (méter, a műhely bal széle −46 m; a sütött képek felbontása a BAKE_PPM egyik lépcsője) ----
- BAKE_PPM:F([12,24,48,96]),// lépcsők: a legkisebb, ami ≥ a képernyő eszköz-px/m-e (legfeljebb 2× kicsinyítés → éles felirat); zoomnál legfeljebb lépcsőnként sül újra
+ BAKE_PPM:F([12,24,48,96]),// lépcsők: a legkisebb, ami ≥ a képernyő eszköz-px/m-e (legfeljebb 2× kicsinyítés -> éles felirat); zoomnál legfeljebb lépcsőnként sül újra
  BRICK_M:6,PANEL_M:4,LATTICE_M:F([2,4]),
  WS:F({X0:-46,W:22,H:9,ROOF:11,TEETH:3,WIN_X:F([2,6,10,14]),WIN_Y:3.3,CHIM_X:1.9,SIGN:F([4,7,10,1.6]),DOOR_X:16,ROOF_C:'#4a4d52',SIGN_C:'#5a3a1e'}),
  TANK:F({X0:-21.5}),

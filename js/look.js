@@ -20,11 +20,11 @@ const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,pt
  active(){return Math.abs(LOOK.z-1)>.004||Math.abs(LOOK.px)>.5||Math.abs(LOOK.py)>.5},
  // közvetlenül egy húzás / csippentés után a felengedés ne számítson koppintásnak
  busy(){return Date.now()-LOOK.gt<350},
- // koppintás (DESK.pt egységben) → a világ rajzának egysége (ebben vannak a koppintási téglalapok)
+ // koppintás (DESK.pt egységben) -> a világ rajzának egysége (ebben vannak a koppintási téglalapok)
  map(px,py){const z=(LOOK.z||1)*(W.CAM&&CAM.z>1?CAM.z:1);return[px/z,py/z]}, // v5.99: a közeli kamera (CAM.z > 1) nagyítását is átszámolja
  // csak a Fúrás fülön, menü / fúrótorony / kisfilm / bevezető nélkül
  ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.RIG&&RIG.isOpen)return false;if(W.CIN&&CIN.on)return false;if(W.INTRO&&INTRO.on)return false;if(W.CUT&&CUT.on)return false;return true}catch(e){return false}},
- mark(){LOOK.last=LOOK.gt=Date.now();LOOK.fast=false;if(!LOOK.hinted){LOOK.hinted=true;try{if(!localStorage.getItem('drillup.lookhint')){localStorage.setItem('drillup.lookhint','1');toast('🔎 Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.')}}catch(e){}}},
+ mark(){LOOK.last=LOOK.gt=Date.now();LOOK.fast=false;if(!LOOK.hinted){LOOK.hinted=true;try{if(!localStorage.getItem('drillup.lookhint')){localStorage.setItem('drillup.lookhint','1');toast('{i:lens} Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.')}}catch(e){}}},
  // a kép „közepe” (a vászonhoz képest): vízszintesen a vászon közepe, függőlegesen a kijelzősáv fölötti rész közepe
  C(){return[LOOK.W0/2,Math.max(60,(LOOK.H0-(W.HUDB||0))/2)]},
  clampP(){LOOK.px=cl(LOOK.px,-LOOK.LIM,LOOK.LIM);LOOK.py=cl(LOOK.py,-LOOK.LIM,LOOK.LIM)},
@@ -65,7 +65,7 @@ const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,pt
   if(g.n>=2)LOOK.zoomAt(g.d/o.d,g.m[0],g.m[1]);
   LOOK.pan(g.m[0]-o.m[0],g.m[1]-o.m[1]);o.d=g.d;o.m=g.m;if(e.cancelable)e.preventDefault()},
  up(e){if(!LOOK.pts.has(e.pointerId))return;const o=LOOK.g;LOOK.pts.delete(e.pointerId);if(o&&o.go)LOOK.mark();
-  // dupla koppintás (két mozdulat nélküli, egyujjas koppintás 350 ms-on belül, közel egymáshoz) → azonnal alapállás
+  // dupla koppintás (két mozdulat nélküli, egyujjas koppintás 350 ms-on belül, közel egymáshoz) -> azonnal alapállás
   if(o&&!o.mt&&o.n===1&&!LOOK.pts.size){const n=Date.now(),p=LOOK.tp;if(p&&n-p.t<350&&Math.hypot(o.s[0]-p.x,o.s[1]-p.y)<30){LOOK.tp=null;LOOK.home()}else LOOK.tp={t:n,x:o.s[0],y:o.s[1]}}
   const g=LOOK.gest();LOOK.g=g?{n:g.n,d:g.d,m:g.m,s:g.m.slice(),go:true,mt:true}:null},
  wheel(e){if(!LOOK.ok())return;e.preventDefault();const[sx,sy]=LOOK.rel(e),dy=e.deltaMode===1?e.deltaY*16:e.deltaY;LOOK.zoomAt(Math.exp(-cl(dy,-240,240)*(e.ctrlKey?.01:.0018)),sx,sy)}

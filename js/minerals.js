@@ -1,4 +1,4 @@
-/* Drill Up – 5/A: ásványadatbázis (Tudás fül → „Ásványtár”).
+/* Drill Up – 5/A: ásványadatbázis (Tudás fül -> „Ásványtár”).
    Minden adat szabványos ásványtani / geofizikai referencia (szobahőmérséklet, légköri nyomás, ha nincs másképp jelölve).
    A mély köpenyásványok (ringwoodit, wadsleyit, bridgmanit, davemaoit) adatait külön ellenőriztem (Wikipedia/IMA, 2026-11).
    Mezők: [képlet, Mohs-keménység (szöveg), sűrűség g/cm³ (szöveg), kristályrendszer, megjegyzés]. „—” = nincs értelmezve / nem ellenőrzött. */

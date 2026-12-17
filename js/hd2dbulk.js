@@ -2,7 +2,7 @@
    kúp alakú halom nő (a magassága a természetes rézsűszögből), a forgó toronydaru markolóval rakja át a kocsikba.
    A színek a valódi rakományból jönnek: a szalagon a gép rakománya érték szerint (a kirakodás is így halad), a halomban a depó
    készlete tömeg szerint, a kocsikban érték szerint (a vonat a legdrágábbat viszi). Csak megjelenítés: a DEP logikája nem változik.
-   A rajz a js/hd2ddepot.js vetítését kapja (PJ: p(x,y,z) → X,Y; s = képpont/m; box, quad). Képkockánként nincs új objektum:
+   A rajz a js/hd2ddepot.js vetítését kapja (PJ: p(x,y,z) -> X,Y; s = képpont/m; box, quad). Képkockánként nincs új objektum:
    a színek ~0,5 mp-enként frissülnek, az árnyalatok anyagonként egyszer készülnek. */
 (function(W){
 'use strict';
@@ -11,7 +11,7 @@ const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const ss=u=>u*u*(3-2*u);
-// ---- anyagszínek: név → [sötét, alap, világos, csillog(0/1)] (egyszer, anyagonként) ----
+// ---- anyagszínek: név -> [sötét, alap, világos, csillog(0/1)] (egyszer, anyagonként) ----
 const SH=new Map();let LYM=null;
 function lyMap(){if(LYM)return LYM;LYM=new Map();try{if(typeof LY!=='undefined')for(const l of LY)for(const m of l[5])LYM.set(m[0],[l[4],m[2]])}catch(e){}return LYM}
 function hex(c){const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return null;const v=parseInt(m[1],16);return[(v>>16)&255,(v>>8)&255,v&255]}

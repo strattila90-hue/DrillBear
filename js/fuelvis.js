@@ -12,7 +12,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
   // bármely tankolás (gomb, műszer, automatikus) felismerése: a bázison hirtelen nőtt az üzemanyag
   if(FV.last!=null&&b&&S.fuel>FV.last+Math.max(.5,(typeof tank==='function'?tank():100)*.004))FV.start(S.fuel-FV.last);FV.last=S.fuel;
   // érkezés a bázisra: automatikus teletankolás
-  // csak valódi hazaútnál (▲/⌂ menet a bázison kívül) – újraindulás, betöltés, teleport nem számít érkezésnek
+  // csak valódi hazaútnál ([up]/[home] menet a bázison kívül) – újraindulás, betöltés, teleport nem számít érkezésnek
   if(!b&&(S.st==='H'||S.st==='U'))FV.trav=1;else if(!b&&S.st!=='idle')FV.trav=0;
   if(FV.trav&&b&&S.st==='idle'&&S.depth<2&&S.set&&S.set.auto){FV.trav=0;try{const tk=tank();if(S.fuel<tk*.98&&S.cash>1&&typeof fill==='function')fill(1)}catch(e){}}
   if(FV.t>0)FV.t=Math.max(0,FV.t-dt)},
@@ -26,7 +26,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
   if(FV._gc!==x||!FV._g){const g=x.createLinearGradient(0,0,18,0);g.addColorStop(0,'#8e1c14');g.addColorStop(.5,'#d8362a');g.addColorStop(1,'#7a160f');FV._g=g;FV._gc=x}x.fillStyle=FV._g;x.fillRect(0,-34,18,30);
   x.fillStyle='#f2efe6';x.fillRect(0,-26,18,5);x.fillStyle='#2a2622';x.fillRect(-1,-36,20,3);
   x.fillStyle=on?'#0b2a12':'#11160f';x.fillRect(2,-33,14,7);x.fillStyle=on?'#7dff8a':'#3a6a40';x.font='bold 5px monospace';x.textAlign='center';x.textBaseline='middle';
-  x.fillText(on?('+'+Math.round(FV.amt*Math.min(1,k*1.15))):'⛽',9,-29.4);
+  x.fillText(on?('+'+Math.round(FV.amt*Math.min(1,k*1.15))):'{i:fuel}',9,-29.4);
   // lámpa a tetején (tankolás alatt villog)
   x.fillStyle=on&&Math.floor(V.ts/180)%2?'#ffd24a':'#6a5a2a';x.beginPath();x.arc(9,-38,1.8,0,TAU);x.fill();
   // nyugalomban a tömlő feltekerve a kút oldalán

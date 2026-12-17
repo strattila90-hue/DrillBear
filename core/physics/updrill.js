@@ -7,14 +7,14 @@
      E_g   = m·g / CLIMB_EFF          a gép emelésének energiája méterenként, J/m
      k     = E_k / (E_k + E_g)        sebességszorzó a lefelé fúráshoz képest (azonos teljesítménynél)
      F_max = μ·p·A_talp·n             a talpak tartóereje, N
-     hold  = clamp(1 − m·g / F_max, 0, 1)   tartalék; 0 → a gép megcsúszik, nem halad (k = 0)
+     hold  = clamp(1 − m·g / F_max, 0, 1)   tartalék; 0 -> a gép megcsúszik, nem halad (k = 0)
      fmUp  = m·g / (CLIMB_EFF·chem)   többlet-üzemanyag méterenként, kg/m (chem = hatásfok·fűtőérték)
 
    arms – a felszínre toló oldalkarok:
      p  = m·g / (n·π·(D/2)²)          olajnyomás, Pa;  ok = p ≤ p_max
 
    surf – a felszínre tolás menete t időpontban (s): fázis 0 áttörés, 1 kitolás, 2 ledöntés, 3 karok behajlása, 4 kész;
-     lift: kitolt hossz (m, simított), tilt: dőlés a függőlegestől (rad, 0 → π/2), arm: a karok kinyitottsága 0..1, crack: repedés 0..1 */
+     lift: kitolt hossz (m, simított), tilt: dőlés a függőlegestől (rad, 0 -> π/2), arm: a karok kinyitottsága 0..1, crack: repedés 0..1 */
 (function(W){
 'use strict';
 const K=W.PHYSDATA,X=W.PHX;

@@ -1,5 +1,5 @@
 /* DrillUp Core Quest – billentyűzetes irányítás számítógépen (automatikusan aktív, nem kell bekapcsolni).
-   • W / ↑ = fel · S / ↓ = fúrás lefelé · A / ← és D / → = oldalra fúrás, a felszínen pedig haladás balra / jobbra.
+   • W / ^ = fel · S / v = fúrás lefelé · A / <- és D / -> = oldalra fúrás, a felszínen pedig haladás balra / jobbra.
    • Röviden lenyomva: a gép elindul és megy tovább (reteszel, mint a végállásba tolt kar). Ugyanazt még egyszer: állj.
    • Nyomva tartva: csak addig megy, amíg nyomod (elengedve megáll).
    • Shift + irány: lassú, pontos menet (25%-os sebesség).
@@ -29,11 +29,11 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
   if(e.code==='KeyB'){e.preventDefault();try{if(W.BK&&BK.down)BK.down()}catch(_){}return}
   if(e.code==='KeyH'){e.preventDefault();KB.cur=null;KB.joy(null);try{if(typeof lvH==='function')lvH()}catch(_){}}},
  up(e){const c=KB.cur,k=MAP[e.code];if(!c||k!==c.k)return;KB.cur=null;
-  // nyomva tartva → elengedéskor megáll; röviden lenyomva → reteszel, megy tovább
+  // nyomva tartva -> elengedéskor megáll; röviden lenyomva -> reteszel, megy tovább
   if(performance.now()-c.t>HOLD&&typeof S!=='undefined'&&S.st===c.st){KB.last=null;KB.snd(300);go('idle');KB.joy(null)}},
  // egyszeri tipp az első asztali (egeres) indításkor
  hint(){if(KB.hinted)return;KB.hinted=true;try{if(!(W.matchMedia&&matchMedia('(pointer:fine)').matches))return;if(localStorage.getItem('drillup.kbhint'))return;localStorage.setItem('drillup.kbhint','1');
-  setTimeout(()=>{try{if(typeof toast==='function')toast('⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet')}catch(_){}},2500)}catch(_){}}
+  setTimeout(()=>{try{if(typeof toast==='function')toast('{i:keys} Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet')}catch(_){}},2500)}catch(_){}}
 };
 W.KB=KB;
 if(typeof document!=='undefined'&&document.addEventListener){

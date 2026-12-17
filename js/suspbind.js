@@ -1,6 +1,6 @@
 /* DrillUp – a független futómű bekötése (v6.15 A): SUSP (core/physics/susp.js) + rögprofil (core/terrain/rocks.js) a játékhoz.
    • tick(): képkockánként egyszer (a HILL.tilt hívása mellől, index.html): a görgők alatti talaj (HILL.E + HILL.bump + ROCKS.h) a test
-     síkjához képest → SUSP.H; a gép sebessége (S.x változása) → a bólintás gyorsulás-bemenete; SUSP.update (fix lépések).
+     síkjához képest -> SUSP.H; a gép sebessége (S.x változása) -> a bólintás gyorsulás-bemenete; SUSP.update (fix lépések).
      Csak a felszínen, vízszintes gépnél él (fúrás, felállítás, függőleges gép: a futómű és a bólintás nyugalomba áll be).
    • A bólintás a kész kép forgatása a hátsó lánctalp-támasz körül (a statikus test gyorsítótára érintetlen marad):
      alpha() – a gép rendszerében (rad; orr-fel = negatív vászon-forgatás), rotM(x) – a gép rendszerében forgat (közvetlen rajz),

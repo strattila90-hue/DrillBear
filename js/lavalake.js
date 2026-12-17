@@ -28,16 +28,16 @@ const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:
  in(){return typeof S!=='undefined'&&!!LV.where(S.x,S.depth)},
  // ---- játékmenet (képkockánként) ----
  frame(dt){if(typeof S==='undefined')return;const w=LV.where(S.x,S.depth),was=LV.on;LV.on=!!w;LV.kind=w?w.k:'';LV.w=w;
-  if(LV.on&&!was){LV.banT=0;try{if(typeof msg==='function')msg('🌋 Lávába merültél: '+(w.k==='hell'?'a Pokol bejáratának lávatava':w.k==='pipe'?'a vulkán magmavezetéke':'a kürtő lávatava')+'. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.')}catch(e){}}
+  if(LV.on&&!was){LV.banT=0;try{if(typeof msg==='function')msg('{i:volcano} Lávába merültél: '+(w.k==='hell'?'a Pokol bejáratának lávatava':w.k==='pipe'?'a vulkán magmavezetéke':'a kürtő lávatava')+'. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.')}catch(e){}}
   if(!LV.on){LV.lastX=S.x;LV.lastD=S.depth;return}
   LV.banT+=dt;const mv=Math.hypot(S.x-LV.lastX,S.depth-LV.lastD);LV.lastX=S.x;LV.lastD=S.depth;
   // lelet: haladás közben átlagosan fél percenként (idő-, nem távolság-alapú, így a gyorsabb gép sem „pénzgyár”)
   if(mv>0&&mv<20&&S.st!=='idle'){LV.acc+=dt;if(LV.acc>=LV.next){LV.acc=0;LV.next=18+R()*22;LV.find()}}
   // hő: 1200 °C alatti páncélt rongál (a Pokolban a caves.js külön is)
-  try{const hl=Math.max(H[S.u.h][1],W.TRK?TRK.heat():0);if(hl<1200&&S.sbx!==1){const k=cl((1200-hl)/800,.15,1);S.hp=Math.max(1,S.hp-dt*1.6*k);LV.hw-=dt;if(LV.hw<=0){LV.hw=10;if(typeof toast==='function'){const tr=(W.I18N&&I18N.tr)||(q=>q);toast(tr('🔥 A láva olvasztja a páncélt!')+' ('+Math.round(S.hp)+'%) – '+tr('1200 °C-os páncél kell.'))}}}}catch(e){}
+  try{const hl=Math.max(H[S.u.h][1],W.TRK?TRK.heat():0);if(hl<1200&&S.sbx!==1){const k=cl((1200-hl)/800,.15,1);S.hp=Math.max(1,S.hp-dt*1.6*k);LV.hw-=dt;if(LV.hw<=0){LV.hw=10;if(typeof toast==='function'){const tr=(W.I18N&&I18N.tr)||(q=>q);toast(tr('{i:flame} A láva olvasztja a páncélt!')+' ('+Math.round(S.hp)+'%) – '+tr('1200 °C-os páncél kell.'))}}}}catch(e){}
   if(S.st!=='idle')LV.sound(dt)},
  find(){const pool=LV.kind==='pipe'&&S.depth>3000?FINDS:FINDS.slice(0,7),f=pool[Math.floor(R()*pool.length)],rw=Math.round(15000*f[2]*(1+S.depth/1500)/1000)*1000;
-  const tr=(W.I18N&&I18N.tr)||(q=>q);try{S.cash+=rw;if(typeof ding==='function')ding();if(typeof msg==='function')msg('🌋 '+tr('Lávalelet')+': '+tr(f[0])+' – '+tr(f[1])+'. +'+ft(rw),1);if(typeof toast==='function')toast('🌋 '+tr(f[0])+'! +'+ft(rw))}catch(e){}
+  const tr=(W.I18N&&I18N.tr)||(q=>q);try{S.cash+=rw;if(typeof ding==='function')ding();if(typeof msg==='function')msg('{i:volcano} '+tr('Lávalelet')+': '+tr(f[0])+' – '+tr(f[1])+'. +'+ft(rw),1);if(typeof toast==='function')toast('{i:volcano} '+tr(f[0])+'! +'+ft(rw))}catch(e){}
   LV.pop={n:tr(f[0]),t:0}},
  // mély bugyogás: rövid, lefelé csúszó szinusz-„pukkanások”
  sound(dt){LV.snd-=dt;if(LV.snd>0)return;LV.snd=.18+R()*.5;try{if(typeof AC==='undefined'||!AC||AC.state!=='running')return;const o=AC.createOscillator(),g=AC.createGain(),v=(S.set&&S.set.vol!=null?S.set.vol:60)/100*.06,f=70+R()*90;o.type='sine';o.frequency.setValueAtTime(f*1.8,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f,AC.currentTime+.12);g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.22);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.25)}catch(e){}},
@@ -65,11 +65,11 @@ const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:
   x.restore()},
  hud(V){if(!LV.on)return;const x=V.x,w=V.w,t=(V.ts||0)/1000,a=Math.min(1,LV.banT/.4);
   let T=1150;try{T=Math.round(VOL.TLAVA||1150)}catch(e){}
-  const tr=(W.I18N&&I18N.tr)||(q=>q),tx=tr('🌋 LÁVÁBAN')+' · '+T+' °C',sub=tr(LV.kind==='hell'?'a Pokol lávatava · gyors haladás, nincs kopás':LV.kind==='pipe'?'magmavezeték · gyors haladás, nincs kopás':'kürtő-tó · gyors haladás, nincs kopás');
+  const tr=(W.I18N&&I18N.tr)||(q=>q),tx=tr('{i:volcano} LÁVÁBAN')+' · '+T+' °C',sub=tr(LV.kind==='hell'?'a Pokol lávatava · gyors haladás, nincs kopás':LV.kind==='pipe'?'magmavezeték · gyors haladás, nincs kopás':'kürtő-tó · gyors haladás, nincs kopás');
   x.save();x.globalAlpha=a*(.85+.15*Math.sin(t*4));x.textAlign='center';x.font='italic 11px Georgia';const sw=x.measureText(sub).width;x.font='bold 15px Georgia';const bw=Math.max(x.measureText(tx).width,sw,120)+40,by=Math.round((V.hv||V.h)*.66);
   x.fillStyle='rgba(60,12,0,.82)';x.strokeStyle='rgba(255,140,40,.9)';x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(w/2-bw/2,by,bw,44,10):x.rect(w/2-bw/2,by,bw,44);x.fill();x.stroke();
   x.fillStyle='#ffd08a';x.fillText(tx,w/2,by+20);x.font='italic 11px Georgia';x.fillStyle='#ffb070';x.fillText(sub,w/2,by+36);x.restore();
-  const p=LV.pop;if(p){p.t+=V.dt||.016;if(p.t>2.6)LV.pop=null;else{const u=p.t/2.6;x.save();x.globalAlpha=Math.min(1,(1-u)*2);x.font='bold 18px Georgia';x.textAlign='center';x.fillStyle='#fff0c0';x.shadowColor='rgba(255,140,30,.9)';x.shadowBlur=14;x.fillText('✦ '+p.n,w/2,(V.hv||V.h)*.42-u*30);x.restore()}}}
+  const p=LV.pop;if(p){p.t+=V.dt||.016;if(p.t>2.6)LV.pop=null;else{const u=p.t/2.6;x.save();x.globalAlpha=Math.min(1,(1-u)*2);x.font='bold 18px Georgia';x.textAlign='center';x.fillStyle='#fff0c0';x.shadowColor='rgba(255,140,30,.9)';x.shadowBlur=14;x.fillText('{i:glint} '+p.n,w/2,(V.hv||V.h)*.42-u*30);x.restore()}}}
 };
 W.LAVA=LV;
 if(W.on){on('frame',dt=>{try{LV.frame(Math.min(+dt||0,.25))}catch(e){if(W.DBG)DBG.err='lava: '+(e.message||e)}});

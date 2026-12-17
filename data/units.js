@@ -4,13 +4,13 @@
 (function(W){
 'use strict';
 W.UNIT=Object.freeze({
- KW:1e3,      // kW → W
- MW:1e6,      // MW → W
- MJ:1e6,      // MJ → J (MJ/kg → J/kg, MJ/m³ → J/m³)
- MPA:1e6,     // MPa → Pa
- GPA:1e9,     // GPa → Pa
- TONNE:1e3,   // t → kg
- HOUR:3600,   // h → s
- RPM:2*Math.PI/60 // fordulat/perc → rad/s
+ KW:1e3,      // kW -> W
+ MW:1e6,      // MW -> W
+ MJ:1e6,      // MJ -> J (MJ/kg -> J/kg, MJ/m³ -> J/m³)
+ MPA:1e6,     // MPa -> Pa
+ GPA:1e9,     // GPa -> Pa
+ TONNE:1e3,   // t -> kg
+ HOUR:3600,   // h -> s
+ RPM:2*Math.PI/60 // fordulat/perc -> rad/s
 });
 })(typeof window!=='undefined'?window:globalThis);

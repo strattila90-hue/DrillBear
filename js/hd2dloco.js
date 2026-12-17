@@ -1,6 +1,6 @@
 /* Drill Up – v6.05 Dioráma depó: élethű mozdonyok a mozdony mind a 20 fejlesztési szintjén, nyolc generációban
-   (data/theme.js HDEP.LOCOT): rozsdás tolató gőzös → tenderes gőzös → expressz-gőzös → dízel tolató → fővonali dízel →
-   villanymozdony → nagysebességű → fúziós lebegő. Mozgás: a kerekek és a rudazat a megtett úttal forognak (szög = út / sugár),
+   (data/theme.js HDEP.LOCOT): rozsdás tolató gőzös -> tenderes gőzös -> expressz-gőzös -> dízel tolató -> fővonali dízel ->
+   villanymozdony -> nagysebességű -> fúziós lebegő. Mozgás: a kerekek és a rudazat a megtett úttal forognak (szög = út / sugár),
    a gőzlöket a kerékfordulathoz kötött (CHUFF / fordulat), induláskor a hengercsapokból gőz sziszeg, a dízel füstje a
    gyorsítással sűrűsödik, a hűtőventilátorok forognak, az áramszedő szikrázik, a test billeg, a fúziós gép lebeg.
    A füst és a gőz előre lefoglalt gyűrűben (Float32Array) él, a világban marad (a vonat után húzódik). Képkockánként nincs foglalás.

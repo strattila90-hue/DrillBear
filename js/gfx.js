@@ -39,7 +39,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
    try{GFX.init()}catch(e){GFX.fail('init: '+(e&&e.message||e))}})},
  init(){const P=W.PIXI,d=doc(),v=d.createElement('canvas');v.id=D.ID;v.setAttribute('aria-hidden','true');
   const st=v.style;st.position='absolute';st.left='0';st.top='0';st.width='100%';st.height='100%';st.pointerEvents='none';st.display='block';
-  // a saját figyelők a Pixi ContextSystem-é mellett: preventDefault → a böngésző visszaadhatja a környezetet
+  // a saját figyelők a Pixi ContextSystem-é mellett: preventDefault -> a böngésző visszaadhatja a környezetet
   v.addEventListener('webglcontextlost',GFX.onLost,false);v.addEventListener('webglcontextrestored',GFX.onRestored,false);
   GFX.view=v;
   const app=new P.Application({view:v,width:1,height:1,backgroundAlpha:0,antialias:false,autoDensity:false,autoStart:false,sharedTicker:false,
@@ -75,10 +75,10 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
  stop(){GFX.drop();GFX.state='off';GFX.reason=''},
  // Canvas2D tartalék: a választás megmarad (a következő indításkor újra próbálja), az ok a beállításokban látszik
  fail(r){GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;
-  if(GFX.user&&typeof W.msg==='function'){try{msg(/^slow/.test(GFX.reason)?L('⚠ PixiJS: ezen az eszközön lassú a WebGL-kép beillesztése ('+GFX.reason.slice(6)+') – visszaváltás Canvas2D-re.','⚠ PixiJS: compositing the WebGL image is slow on this device ('+GFX.reason.slice(6)+') – switching back to Canvas2D.'):L('⚠ PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','⚠ PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
+  if(GFX.user&&typeof W.msg==='function'){try{msg(/^slow/.test(GFX.reason)?L('{i:warn} PixiJS: ezen az eszközön lassú a WebGL-kép beillesztése ('+GFX.reason.slice(6)+') – visszaváltás Canvas2D-re.','{i:warn} PixiJS: compositing the WebGL image is slow on this device ('+GFX.reason.slice(6)+') – switching back to Canvas2D.'):L('{i:warn} PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','{i:warn} PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
  note(){if(GFX.state==='run')return L('fut','running');if(GFX.state==='lost')return L('WebGL visszaállítása…','restoring WebGL…');
   if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='fail')return L('Canvas2D tartalék: ','Canvas2D fallback: ')+GFX.reason;return''},
- setHTML(){const n=GFX.note(),c=GFX.want!=='pixi';return`<div data-gfx>🎨 ${L('Grafikus motor: automatikus – PixiJS (WebGL), hiba vagy lassúság esetén magától Canvas2D','Graphics engine: automatic – PixiJS (WebGL), switches to Canvas2D by itself on errors or slowness')}${c?' – '+L('Canvas2D (URL-paraméter)','Canvas2D (URL parameter)'):n?' – '+n:''}</div>`}
+ setHTML(){const n=GFX.note(),c=GFX.want!=='pixi';return`<div data-gfx>{i:palette} ${L('Grafikus motor: automatikus – PixiJS (WebGL), hiba vagy lassúság esetén magától Canvas2D','Graphics engine: automatic – PixiJS (WebGL), switches to Canvas2D by itself on errors or slowness')}${c?' – '+L('Canvas2D (URL-paraméter)','Canvas2D (URL parameter)'):n?' – '+n:''}</div>`}
 };
 W.GFX=GFX;
 GFX.want=GFX.mode();

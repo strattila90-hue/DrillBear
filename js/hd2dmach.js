@@ -1,6 +1,6 @@
 /* Drill Up – v6.00 Dioráma (HD-2D) téma, 3. szakasz: a gép réz-acél gőzgép külseje.
    A klasszikus téma rajzát nem érinti: csak a gép körvonal-rétegén (OUTL, index.html) dolgozik, és csak hd2d módban.
-   - props(c): sárgaréz gőzcső karimákkal, rézdóm két kéménnyel, szegecssorok (gépi koordinátában, a test része → körvonalat kap)
+   - props(c): sárgaréz gőzcső karimákkal, rézdóm két kéménnyel, szegecssorok (gépi koordinátában, a test része -> körvonalat kap)
    - grade(c,bw,bh,m): réz színezés + meleg fátyol a gép képpontjain (a maszk megmarad), felső peremfény
    - post(x,m,ts,lit): a körvonal után: meleg ablakfény éjjel és gőz a kéményekből (ezek nem kapnak sötét körvonalat)
    Zero-GC: a segédvásznak újrahasznosulnak, színek és számok a data/theme.js THEMEDATA.HMACH alatt. */

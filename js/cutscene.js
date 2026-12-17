@@ -2,7 +2,7 @@
    Események: ismeretlen barlang (kristály / tó / gomba / ősi rom / idegen lelet), mélységi anomália, a Pokol kapuja,
    kőzetkitörés (gm.burst), gázgyulladás (drv.ign), vízbetörés (drv.water).
    • A kisfilm alatt a játék szimulációja SZÜNETEL (a gép nem sérül tovább, nem fúr tovább), utána pontosan onnan folytatódik.
-   • Koppintásra / ⏭ gombbal azonnal kihagyható.  Beállítás: S.set.cut (0 = kikapcsolva).
+   • Koppintásra / [skip] gombbal azonnal kihagyható.  Beállítás: S.set.cut (0 = kikapcsolva).
    • v5.85: a fúrás közbeni lassított felvétel (1/8×) alapból nem jelenik meg; S.set.slowmo = 1 kapcsolja vissza.
    • Ugyanaz a fajta esemény legfeljebb 90 s-onként, bármely kisfilm legfeljebb 15 s-onként játszódik le (ne legyen tolakodó).
    A közös filmes segédeket (CUT.fx) a bevezető animáció (intro.js) is használja. */
@@ -57,7 +57,7 @@ const FX={
 };
 
 // ---------- a kisfilmek ----------
-const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'⚠ KŐZETKITÖRÉS',ign:'💥 GÁZGYULLADÁS',water:'💧 VÍZBETÖRÉS',slow:'● LASSÍTOTT FELVÉTEL'};
+const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'{i:warn} KŐZETKITÖRÉS',ign:'{i:blast} GÁZGYULLADÁS',water:'{i:drop} VÍZBETÖRÉS',slow:'{i:dot} LASSÍTOTT FELVÉTEL'};
 const SC={
  // ---- barlang / anomália: a fal megreped, áttörés, majd a lámpafény feltárja az üreget ----
  cave:{d:7,f(x,w,h,t,o){const dep=o.dep||0;
@@ -176,7 +176,7 @@ const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAn
  // a szimuláció szüneteltetése: a sim() a kisfilm alatt csak az órát lépteti (S.t), így utána nem „pótol" időt
  hold(){try{const o=W.sim;if(typeof o!=='function'||o._cut)return;const nw=function(){if(CUT.on){try{S.t=Date.now()}catch(e){}return}return o.apply(this,arguments)};nw._cut=1;W.sim=nw}catch(e){}},
  play(k,o){if(!CUT.can(k))return false;CUT.hold();const n=Date.now();CUT.last[k]=n;if(!CUT.first[k])CUT.first[k]=n;CUT.lastAny=n;CUT.on=true;CUT.k=k;CUT.o=Object.assign({dep:(typeof S!=='undefined'?S.depth||0:0)},o||{});CUT.snd={};CUT.t0=performance.now();
-  const el=document.createElement('div');el.id='cutOv';el.innerHTML='<canvas id="cutCv"></canvas><div id="cutSub"></div><button id="cutSkip" aria-label="Kihagyás">⏭</button>';document.body.appendChild(el);CUT.el=el;CUT.cv=el.querySelector('canvas');
+  const el=document.createElement('div');el.id='cutOv';el.innerHTML='<canvas id="cutCv"></canvas><div id="cutSub"></div><button id="cutSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);CUT.el=el;CUT.cv=el.querySelector('canvas');
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(performance.now()-CUT.t0>400)CUT.end()});
   const sub=el.querySelector('#cutSub');if(sub){sub.textContent=L(CUT.o.txt||'');setTimeout(()=>{try{sub.classList.add('in')}catch(e){}},SC[k]===SC.cave||k==='hell'?1900:900)}
   try{if(W.FEEL)FEEL.hap([20,40,20])}catch(e){}

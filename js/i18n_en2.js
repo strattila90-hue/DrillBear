@@ -4,12 +4,12 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "ÜZEM.":"FUEL","PORG.":"DUST",
 "Közeli":"Close-up","Áttekintés":"Overview",
 "HASZNÁLATBAN":"IN USE",
-"🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.":"🛑 The emergency brake stopped the machine – the struts lock it in the shaft. ▲ or ⌂: back up to the surface · ▼: release.",
-"▼ A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).":"▼ The brake struts let go – the machine is falling again (switch the FALL BRAKE ON to stop).",
-"⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.":"⚠ Free fall! The automatic brake assist slows down near the floor; switch the FALL BRAKE ON to stop the machine completely in the shaft.",
-"⚠ SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.":"⚠ FREE FALL! Switch the FALL BRAKE ON – the struts stop the machine and lock it in the shaft.",
-"⭐ Csillag a GitHubon":"⭐ Star on GitHub",
-"📋 Beillesztés":"📋 Paste",
+"{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.",
+"{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).":"{i:down} The brake struts let go – the machine is falling again (switch the FALL BRAKE ON to stop).",
+"{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.":"{i:warn} Free fall! The automatic brake assist slows down near the floor; switch the FALL BRAKE ON to stop the machine completely in the shaft.",
+"{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.":"{i:warn} FREE FALL! Switch the FALL BRAKE ON – the struts stop the machine and lock it in the shaft.",
+"{i:starF} Csillag a GitHubon":"{i:starF} Star on GitHub",
+"{i:clip} Beillesztés":"{i:clip} Paste",
 "Az előadás csak álló gépnél indul.":"The lecture only starts while the machine is standing still.",
 "Kemény, ellenálló – a folyók legömbölyítik.":"Hard and resistant – rivers round it off.",
 "Nem ásvány: elbomlott növényi maradék a talajban.":"Not a mineral: decomposed plant matter in the soil.",
@@ -52,9 +52,9 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "A láva felszíne gyorsan kihűl és kérget alkot; a kéreg alatt a láva lávacsőben folyhat tovább, szinte hőveszteség nélkül.":"The surface of lava cools quickly and forms a crust; beneath it the lava can keep flowing through a lava tube with almost no heat loss.",
 "Obszidián: gyorsan lehűlt, kristálytalan vulkáni üveg. A habkő gázzal teli, kis sűrűségű, ezért úszik a vízen.":"Obsidian: rapidly cooled, crystal-free volcanic glass. Pumice is full of gas and has a low density, so it floats on water.",
 "Az 1815-ös Tambora-kitörés (VEI 7) a légkörbe jutott kéngázok miatt az 1816-os „nyár nélküli évet” okozta.":"The 1815 Tambora eruption (VEI 7) caused the 1816 “year without a summer” through the sulphur gases it released into the atmosphere.",
-"🏔 A pálya széle – tovább nem lehet menni a felszínen.":"🏔 The edge of the map – you cannot go further on the surface.",
-"🌋 Túl forró – jobb páncél és fúrófej kell!":"🌋 Too hot – you need a better armor and drill bit!",
-"🛡 A páncélod és a fúrófejed bírja a lávát – lemehetsz a vulkán kürtőjébe.":"🛡 Your armor and drill bit can take the lava – you can descend into the volcano’s vent.",
+"{i:mountain} A pálya széle – tovább nem lehet menni a felszínen.":"{i:mountain} The edge of the map – you cannot go further on the surface.",
+"{i:volcano} Túl forró – jobb páncél és fúrófej kell!":"{i:volcano} Too hot – you need a better armor and drill bit!",
+"{i:shield} A páncélod és a fúrófejed bírja a lávát – lemehetsz a vulkán kürtőjébe.":"{i:shield} Your armor and drill bit can take the lava – you can descend into the volcano’s vent.",
 "Nukleáris Mk2 (gyorsneutronos)":"Nuclear Mk2 (fast neutron)",
 "Nukleáris Mk3 (a fizika határán)":"Nuclear Mk3 (at the limits of physics)",
 "Plutónium-239 és mikroműanyag: az atomkísérletek (1945-től) nyoma.":"Plutonium-239 and microplastics: traces of nuclear testing (from 1945).",
@@ -82,10 +82,10 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "A gázolaj energiasűrűsége majdnem a duplája a szénének; a dízelmotor hatásfoka kb. 35–40%.":"Diesel has almost twice the energy density of coal; a diesel engine is about 35–40% efficient.",
 "1 kg dúsított urán (3–5% U-235) hasadási energiája kb. 160 000-szer akkora, mint 1 kg szén. Ezért maradhat egy atomtengeralattjáró hónapokig víz alatt.":"The fission energy of 1 kg of enriched uranium (3–5% U-235) is about 160,000 times that of 1 kg of coal. That is why a nuclear submarine can stay underwater for months.",
 "Elfogyott az üzemanyag a felszínen.":"Out of fuel on the surface.",
-"📦 A raktér megtelt – indulj haza (🏠) eladni!":"📦 The hold is full – head for the surface to sell!",
+"{i:box} A raktér megtelt – indulj haza ({i:home}) eladni!":"{i:box} The hold is full – head for the surface to sell!",
 "A páncél a hőtől és a nyomástól elvesztette a védőképességét.":"The armor has lost its protection due to heat and pressure.",
-"🏠 A bázison vagy – a Depóban kirakodhatod és eladhatod a rakományt.":"🏠 You are at base – you can unload and sell the cargo in the Depot.",
-"⛽ Kevés az üzemanyag az induláshoz – menj vissza a bázisra tankolni (⌂).":"⛽ Not enough fuel to set off – go back to base to refuel.",
+"{i:home} A bázison vagy – a Depóban kirakodhatod és eladhatod a rakományt.":"{i:home} You are at base – you can unload and sell the cargo in the Depot.",
+"{i:fuel} Kevés az üzemanyag az induláshoz – menj vissza a bázisra tankolni ({i:home}).":"{i:fuel} Not enough fuel to set off – go back to base to refuel.",
 "Kutat csak a bázison lehet építeni.":"A well can only be built at base.",
 "Még nincs begyűjthető termelés.":"No production to collect yet."
 });
@@ -126,7 +126,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT,{
 "Üzemanyag és rakomány":"Fuel and cargo","Földrengés-hullámok":"Seismic waves","Pályafutásod":"Your career","Eddigi munkád számokban":"Your work so far, in numbers","Vulkánok":"Volcanoes","Tudtad?":"Did you know?","Tanterem":"Classroom","A Drill Up gép és a Föld":"The DrillUp machine and the Earth",
 "Rövid előadás a gépedről, a lejtők fizikájáról, a Föld rétegeiről, a vulkánokról és a lejátszott valós eseményekről. Koppints bárhová a kilépéshez.":"A short lecture about your machine, the physics of slopes, the Earth’s layers, volcanoes and the real events you have played through. Tap anywhere to exit.",
 "A P-hullám (nyomás) gyorsabb, az S-hullám (nyírás) lassabb, és folyadékon nem megy át. Ebből derítették ki a 20. század elején, hogy a Föld magja folyékony, belül szilárd maggal.":"The P-wave (pressure) is faster, the S-wave (shear) is slower and cannot pass through liquid. This is how, in the early 20th century, it was found that the Earth’s core is liquid with a solid inner core.",
-"📲 Telepítéshez: ":"📲 To install: ","Megosztás ⎋ → Főképernyőhöz adás":"Share ⎋ → Add to Home Screen","Szivárgás – tartsd a 🔧 gombot":"Leak – hold the 🔧 button","Túl magas – tartsd a ♨ gombot":"Too high – hold the ♨ button","Hideg – etesd a tüzet 🔥":"Cold – feed the fire 🔥","Melegszik…":"Warming up…","Optimális – teljes teljesítmény":"Optimal – full power","g/cm³ · rendszer:":"g/cm³ · crystal system:"
+"{i:install} Telepítéshez: ":"{i:install} To install: ","Megosztás {i:share} {i:arr} Főképernyőhöz adás":"Share {i:share} {i:arr} Add to Home Screen","Szivárgás – tartsd a {i:wrench} gombot":"Leak – hold the {i:wrench} button","Túl magas – tartsd a {i:steam} gombot":"Too high – hold the {i:steam} button","Hideg – etesd a tüzet {i:flame}":"Cold – feed the fire {i:flame}","Melegszik…":"Warming up…","Optimális – teljes teljesítmény":"Optimal – full power","g/cm³ · rendszer:":"g/cm³ · crystal system:"
 });
 W.I18N_LONG=W.I18N_LONG.concat([
  [/Teljesítmény: ([^ ]+) MW, hatásfok (\d+)%\. A gép tömege kb\. ([^ ]+) tonna\. Lejtőn a szükséges erő F = m·g·\(gördülési ellenállás \+ meredekség\): minél nehezebb a gép és minél meredekebb a lejtő, annál több teljesítmény kell – ezért lassul a gyengébb gép a dombon\./,'Power: $1 MW, efficiency $2%. The machine weighs about $3 tonnes. On a slope the required force is F = m·g·(rolling resistance + gradient): the heavier the machine and the steeper the slope, the more power is needed – that is why a weaker machine slows down on a hill.'],
@@ -138,22 +138,22 @@ W.I18N_LONG=W.I18N_LONG.concat([
  [/A Föld rétegei · /,'Layers of the Earth · '],
  [/Rekordmélységed ([^ ]+) m, összesen ([^ ]+) métert fúrtál, (\d+) alkalommal tértél vissza a bázisra, és (.+?) aktív játékidőt töltöttél a gép mellett\./,'Your record depth is $1 m; you have drilled $2 metres in total, returned to base $3 times and spent $4 of active play time with the machine.']
 ]);
-W.I18N_LONG=W.I18N_LONG.concat([[/▶ JOBBRA/g,'▶ RIGHT'],[/◀ BALRA/g,'◀ LEFT'],[/▲ FEL(?![A-Za-zÀ-ž])/g,'▲ UP'],[/▼ LE(?![A-Za-zÀ-ž])/g,'▼ DOWN'],[/ · HAZA/g,' · TO SURFACE'],[/ · ⚡ GYORSVISSZATÉRÉS/g,' · ⚡ FAST RETURN']]);
-W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – várj reggelig \(kb\. (\d+:\d+)\)\./,'🌙 The solar panels produce nothing at night – wait until morning (about $1).'],[/☀ Napelemes tartalék-hajtás: üzemanyag nélkül is mozoghatsz a felszínen \(lassan, csak nappal\)\./,'☀ Solar backup drive: you can move on the surface even without fuel (slowly, daytime only).']]);
+W.I18N_LONG=W.I18N_LONG.concat([[/\{i:play\} JOBBRA/g,'{i:play} RIGHT'],[/\{i:left\} BALRA/g,'{i:left} LEFT'],[/\{i:up\} FEL(?![A-Za-zÀ-ž])/g,'{i:up} UP'],[/\{i:down\} LE(?![A-Za-zÀ-ž])/g,'{i:down} DOWN'],[/ · HAZA/g,' · TO SURFACE'],[/ · \{i:bolt\} GYORSVISSZATÉRÉS/g,' · {i:bolt} FAST RETURN']]);
+W.I18N_LONG=W.I18N_LONG.concat([[/\{i:moon\} Éjszaka a napelemek nem termelnek – várj reggelig \(kb\. (\d+:\d+)\)\./,'{i:moon} The solar panels produce nothing at night – wait until morning (about $1).'],[/\{i:sun\} Napelemes tartalék-hajtás: üzemanyag nélkül is mozoghatsz a felszínen \(lassan, csak nappal\)\./,'{i:sun} Solar backup drive: you can move on the surface even without fuel (slowly, daytime only).']]);
 })(typeof window!=='undefined'?window:globalThis);
 /* v5.69: nagy kijelző, HAZA gomb, Hamuúr, mélységi hangulat */
 (function(W){'use strict';W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "HAZA":"HOME","HAZA!":"HOME!","ÚTON HAZA":"HEADING HOME","vissza a bázisra":"back to base","koppints: megállás":"tap to stop",
 "kevés üzemanyag / sérült páncél":"low fuel / damaged armor","ideje visszafordulni":"time to turn back",
-"⛰ A gerincen a Hamuúr áll, magasba tartott, izzó gyűrűvel. Mióta vár itt? És mire?":"⛰ The Ash Lord stands on the ridge, a glowing ring held high. How long has he waited here? And for what?",
-"ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD","● LASSÍTOTT FELVÉTEL":"● SLOW MOTION",
+"{i:mountain} A gerincen a Hamuúr áll, magasba tartott, izzó gyűrűvel. Mióta vár itt? És mire?":"{i:mountain} The Ash Lord stands on the ridge, a glowing ring held high. How long has he waited here? And for what?",
+"ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD","{i:dot} LASSÍTOTT FELVÉTEL":"{i:dot} SLOW MOTION",
 "Lassított felvétel: a vágóélek egyenként harapnak a kőzetbe.":"Slow motion: the cutters bite into the rock one by one.","Ezredmásodpercek alatt: a forgács szétrepül, a szikrák kihunynak.":"In milliseconds: the chips fly apart, the sparks die out.","Közelről: a fúrófej minden fordulattal csak milliméternyit halad.":"Up close: with each turn the bit advances only a millimetre.","Így még sosem láttad: a kőzet porrá őrlődik a vágóélek alatt.":"You've never seen it like this: the rock is ground to dust under the cutters.",
-"🌋 LÁVÁBAN":"🌋 IN LAVA","a Pokol lávatava · gyors haladás, nincs kopás":"the lava lake of Hell · fast progress, no wear","magmavezeték · gyors haladás, nincs kopás":"magma conduit · fast progress, no wear","kürtő-tó · gyors haladás, nincs kopás":"vent lake · fast progress, no wear",
-"🕳 A barlang mennyezete – a barlangban maradsz. A felszínre a ⌂ HAZA gomb visz.":"🕳 The cave ceiling – you stay in the cave. The ⌂ HOME button takes you to the surface.",
-"🔥 A láva olvasztja a páncélt!":"🔥 The lava is melting your armor!","1200 °C-os páncél kell.":"you need 1200 °C armor.",
-"🌋 Lávába merültél: a kürtő lávatava. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"🌋 You plunged into lava: the vent's lava lake. Molten rock – fast progress, no wear, rare volcanic finds.",
-"🌋 Lávába merültél: a vulkán magmavezetéke. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"🌋 You plunged into lava: the volcano's magma conduit. Molten rock – fast progress, no wear, rare volcanic finds.",
-"🌋 Lávába merültél: a Pokol bejáratának lávatava. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"🌋 You plunged into lava: the lava lake of the Gate of Hell. Molten rock – fast progress, no wear, rare volcanic finds.",
+"{i:volcano} LÁVÁBAN":"{i:volcano} IN LAVA","a Pokol lávatava · gyors haladás, nincs kopás":"the lava lake of Hell · fast progress, no wear","magmavezeték · gyors haladás, nincs kopás":"magma conduit · fast progress, no wear","kürtő-tó · gyors haladás, nincs kopás":"vent lake · fast progress, no wear",
+"{i:cave} A barlang mennyezete – a barlangban maradsz. A felszínre a {i:home} HAZA gomb visz.":"{i:cave} The cave ceiling – you stay in the cave. The {i:home} HOME button takes you to the surface.",
+"{i:flame} A láva olvasztja a páncélt!":"{i:flame} The lava is melting your armor!","1200 °C-os páncél kell.":"you need 1200 °C armor.",
+"{i:volcano} Lávába merültél: a kürtő lávatava. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"{i:volcano} You plunged into lava: the vent's lava lake. Molten rock – fast progress, no wear, rare volcanic finds.",
+"{i:volcano} Lávába merültél: a vulkán magmavezetéke. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"{i:volcano} You plunged into lava: the volcano's magma conduit. Molten rock – fast progress, no wear, rare volcanic finds.",
+"{i:volcano} Lávába merültél: a Pokol bejáratának lávatava. Olvadt kőzet – gyors haladás, nincs kopás, ritka vulkáni leletek.":"{i:volcano} You plunged into lava: the lava lake of the Gate of Hell. Molten rock – fast progress, no wear, rare volcanic finds.",
 "Pele könnye":"Pele's tears","Pele haja":"Pele's hair","Olivin-kristály (peridot)":"Olivine crystal (peridot)","Obszidián-gömb":"Obsidian sphere","Lávabomba":"Lava bomb","Gázbuborékos habkő":"Bubbly pumice","Kéntűk":"Sulfur needles","Kimberlit-csepp":"Kimberlite droplet",
 "Lávalelet":"Lava find",
 "apró, csepp alakú vulkáni üveg – a levegőben megdermedt lávacsepp":"tiny drop-shaped volcanic glass – a lava droplet frozen in mid-air",
@@ -237,31 +237,31 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Egy tündekirálynő ezer évig várt egy halandóra, és mégis őt választotta. Van, amiért megéri várni. Például a hűlő páncélra.":"An elf princess waited a thousand years for a mortal, and chose him anyway. Some things are worth the wait. Cooling armor, for one.",
 "Felszerelve":"Installed","Birtokolt · nincs készleten":"Owned · none in stock","Birtokolt ·":"Owned ·","átl. kopás":"avg. wear","nincs készleten":"none in stock",
 
-"⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet":"⌨ Keyboard: W A S D (or arrows) – drill and drive · Shift: slow · Space: stop · H: home · +/−: zoom, 0: default view",
+"{i:keys} Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet":"{i:keys} Keyboard: W A S D (or arrows) – drill and drive · Shift: slow · Space: stop · H: home · +/−: zoom, 0: default view",
 "Szabadesés közben nem irányítható – kapcsold BE a ZUHANÓFÉKET!":"Cannot steer during free fall – switch the FALL BRAKE ON!",
 "Zuhanófék be/ki":"Fall brake on/off",
-"💧 VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.":"💧 WATER INRUSH! An aquifer broke through the wall – pump it out or pull back.",
-"⛰ Kapaszkodás: meredek":"⛰ Climbing: steep",
+"{i:drop} VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.":"{i:drop} WATER INRUSH! An aquifer broke through the wall – pump it out or pull back.",
+"{i:mountain} Kapaszkodás: meredek":"{i:mountain} Climbing: steep",
 "a gép lassan felkúszik – a meghajtás fejlesztése gyorsítja":"the machine crawls up slowly – upgrading the drive makes it faster",
 "Irányváltókar: húzd az irányba; a kitérés a sebesség, végállásban marad":"Control lever: drag toward a direction; the deflection sets the speed, at the end stop it latches",
-"Lánctalp":"Tracks","Acél lánctalp":"Steel tracks","Gyári, hegesztett szénacél lánctagok.":"Factory welded carbon-steel track links.","Mangánacél":"Manganese steel","Ütésálló, keményedő Hadfield-acél – kőzúzókban is ezt használják.":"Impact-resistant, work-hardening Hadfield steel – the same used in rock crushers.","Gumibetétes kompozit":"Rubber-padded composite","Acélmag, gumi talpbetét: csendes, jól tapad, kíméli a terepet.":"Steel core with rubber pads: quiet, grippy and gentle on the ground.","Titán-kerámia":"Titanium-ceramic","Titánötvözet lánctagok kerámia kopófelülettel – könnyű és szinte kophatatlan.":"Titanium-alloy links with a ceramic wear face – light and nearly wear-proof.","Tűzhegy lángjában kovácsolt":"Forged in the Fire Mountain's flame","A Hamuúr ajándéka. Fekete fém, izzó erezet – a láva sem árt neki.":"The Ash Lord's gift. Black metal with glowing veins – not even lava harms it.","Gyári":"Factory","Sivatagi homok":"Desert sand","Katonai olíva":"Military olive","Króm":"Chrome","Versenypiros":"Racing red","Izzó hamu":"Glowing ash","A lánctalpat csak a bázison lehet cserélni.":"Tracks can only be changed at base.","Előbb az előző anyagot kell beszerezni.":"Get the previous material first.","Új lánctalp":"New tracks","Kovácsolni csak a bázison lehet.":"Forging is only possible at base.","Lánctalp átkovácsolva":"Tracks reforged","Lánctalp kinézet":"Track look","A Hamuúr ajándéka":"The Ash Lord's gift","Tűzhegy lángjában kovácsolt lánctalp":"Tracks forged in the Fire Mountain's flame","felszerelve. A Műhely → Lánctalp fülön tovább kovácsolható.":"installed. They can be forged further on the Workshop → Tracks tab.","Kinézet":"Look","két lánctalp-egység (hátsó és első forgóváz)":"two track units (rear and front bogie)","Tapadás":"Traction","Kopás":"Wear","Sebesség":"Speed","Hőtűrés":"Heat tolerance","Összetétel":"Composition","Felszerel":"Install","Csak ajándékba":"Gift only","a Tűzhegy titka":"the Fire Mountain's secret","Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…":"Someone on the ridge before the Fire Mountain might give it to you…","tapadás":"traction","sebesség":"speed","Kovácsolás a Tűzhegy lángjában":"Forging in the Fire Mountain's flame","Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.":"Each level: +2% traction, −4% wear, +3% speed, +150 °C heat tolerance.","Átkovácsolás":"Reforge","Tökéletesre kovácsolva":"Forged to perfection","megvan":"owned","Anyagcsere és kovácsolás csak a bázison.":"Material changes and forging only at base.","⚔ A Hamuúr útját állja a gépnek!":"⚔ The Ash Lord blocks the machine's path!","HATÁSTALAN!":"NO EFFECT!","a pajzs elnyelte a csapást":"the shield absorbed the blow","🎁 A HAMUÚR AJÁNDÉKA":"🎁 THE ASH LORD'S GIFT","Felszerelve · a Műhely → Lánctalp fülön tovább kovácsolható":"Installed · forge them further on the Workshop → Tracks tab","🧑‍🚀 Fülke-nézet – a kezelőpult közben is működik · C vagy a gomb: vissza":"🧑‍🚀 Cockpit view – the control panel still works · C or the button: back","Fülke-nézet":"Cockpit view","Fülke-nézet (C)":"Cockpit view (C)","FÜLKE-NÉZET":"COCKPIT VIEW","C: vissza":"C: back","PÁNCÉL":"ARMOR","ÜZEMANYAG":"FUEL","HŐTERHELÉS":"HEAT LOAD","RAKTÉR":"CARGO","LÁVA":"LAVA","BARLANG":"CAVE","MOTOR":"ENGINE","FÚRÁS":"DRILL","ÁLL":"STOP","▼ LE":"▼ DOWN","▲ FEL":"▲ UP","SEB":"SPD","MAG":"CORE","GÉP":"MACHINE","HŐ":"HEAT","NYOM":"PRES","ÜZEM":"FUEL","PÁNC":"ARMR","RAKT":"CARG","TÉRKÉP":"MAP","MÉLYSÉG":"DEPTH","TALAJRADAR:":"GROUND RADAR:","AKTÍV":"ACTIVE","RÉTEGZŐDÉS:":"STRATA:","KŐZETES":"ROCKY","FÚRÓFEJ KOPÁS:":"BIT WEAR:","dőlésszög":"inclination","előrehaladás":"advance","GÁZBETÖRÉS: KOCKÁZAT ALACSONY":"GAS INRUSH: RISK LOW","HIDRAULIKA NYOMÁS:":"HYDRAULIC PRESSURE:",
-"🔧 Mindent rendbe":"🔧 Fix everything",
+"Lánctalp":"Tracks","Acél lánctalp":"Steel tracks","Gyári, hegesztett szénacél lánctagok.":"Factory welded carbon-steel track links.","Mangánacél":"Manganese steel","Ütésálló, keményedő Hadfield-acél – kőzúzókban is ezt használják.":"Impact-resistant, work-hardening Hadfield steel – the same used in rock crushers.","Gumibetétes kompozit":"Rubber-padded composite","Acélmag, gumi talpbetét: csendes, jól tapad, kíméli a terepet.":"Steel core with rubber pads: quiet, grippy and gentle on the ground.","Titán-kerámia":"Titanium-ceramic","Titánötvözet lánctagok kerámia kopófelülettel – könnyű és szinte kophatatlan.":"Titanium-alloy links with a ceramic wear face – light and nearly wear-proof.","Tűzhegy lángjában kovácsolt":"Forged in the Fire Mountain's flame","A Hamuúr ajándéka. Fekete fém, izzó erezet – a láva sem árt neki.":"The Ash Lord's gift. Black metal with glowing veins – not even lava harms it.","Gyári":"Factory","Sivatagi homok":"Desert sand","Katonai olíva":"Military olive","Króm":"Chrome","Versenypiros":"Racing red","Izzó hamu":"Glowing ash","A lánctalpat csak a bázison lehet cserélni.":"Tracks can only be changed at base.","Előbb az előző anyagot kell beszerezni.":"Get the previous material first.","Új lánctalp":"New tracks","Kovácsolni csak a bázison lehet.":"Forging is only possible at base.","Lánctalp átkovácsolva":"Tracks reforged","Lánctalp kinézet":"Track look","A Hamuúr ajándéka":"The Ash Lord's gift","Tűzhegy lángjában kovácsolt lánctalp":"Tracks forged in the Fire Mountain's flame","felszerelve. A Műhely {i:arr} Lánctalp fülön tovább kovácsolható.":"installed. They can be forged further on the Workshop {i:arr} Tracks tab.","Kinézet":"Look","két lánctalp-egység (hátsó és első forgóváz)":"two track units (rear and front bogie)","Tapadás":"Traction","Kopás":"Wear","Sebesség":"Speed","Hőtűrés":"Heat tolerance","Összetétel":"Composition","Felszerel":"Install","Csak ajándékba":"Gift only","a Tűzhegy titka":"the Fire Mountain's secret","Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…":"Someone on the ridge before the Fire Mountain might give it to you…","tapadás":"traction","sebesség":"speed","Kovácsolás a Tűzhegy lángjában":"Forging in the Fire Mountain's flame","Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.":"Each level: +2% traction, −4% wear, +3% speed, +150 °C heat tolerance.","Átkovácsolás":"Reforge","Tökéletesre kovácsolva":"Forged to perfection","megvan":"owned","Anyagcsere és kovácsolás csak a bázison.":"Material changes and forging only at base.","{i:swords} A Hamuúr útját állja a gépnek!":"{i:swords} The Ash Lord blocks the machine's path!","HATÁSTALAN!":"NO EFFECT!","a pajzs elnyelte a csapást":"the shield absorbed the blow","{i:gift} A HAMUÚR AJÁNDÉKA":"{i:gift} THE ASH LORD'S GIFT","Felszerelve · a Műhely {i:arr} Lánctalp fülön tovább kovácsolható":"Installed · forge them further on the Workshop {i:arr} Tracks tab","{i:helm}‍{i:helm} Fülke-nézet – a kezelőpult közben is működik · C vagy a gomb: vissza":"{i:helm}‍{i:helm} Cockpit view – the control panel still works · C or the button: back","Fülke-nézet":"Cockpit view","Fülke-nézet (C)":"Cockpit view (C)","FÜLKE-NÉZET":"COCKPIT VIEW","C: vissza":"C: back","PÁNCÉL":"ARMOR","ÜZEMANYAG":"FUEL","HŐTERHELÉS":"HEAT LOAD","RAKTÉR":"CARGO","LÁVA":"LAVA","BARLANG":"CAVE","MOTOR":"ENGINE","FÚRÁS":"DRILL","ÁLL":"STOP","{i:down} LE":"{i:down} DOWN","{i:up} FEL":"{i:up} UP","SEB":"SPD","MAG":"CORE","GÉP":"MACHINE","HŐ":"HEAT","NYOM":"PRES","ÜZEM":"FUEL","PÁNC":"ARMR","RAKT":"CARG","TÉRKÉP":"MAP","MÉLYSÉG":"DEPTH","TALAJRADAR:":"GROUND RADAR:","AKTÍV":"ACTIVE","RÉTEGZŐDÉS:":"STRATA:","KŐZETES":"ROCKY","FÚRÓFEJ KOPÁS:":"BIT WEAR:","dőlésszög":"inclination","előrehaladás":"advance","GÁZBETÖRÉS: KOCKÁZAT ALACSONY":"GAS INRUSH: RISK LOW","HIDRAULIKA NYOMÁS:":"HYDRAULIC PRESSURE:",
+"{i:wrench} Mindent rendbe":"{i:wrench} Fix everything",
 "pénz nem elég mindenre – a páncél és a tank előbb":"not enough money for all – armor and tank first",
 "csak a bázison":"only at the base",
-"🔧 A szerviz csak a bázison (a felszínen) érhető el.":"🔧 Service is only available at the base (on the surface).",
-"✔ Minden rendben – nincs mit javítani.":"✔ All good – nothing to fix.",
-"🔧 Szerviz kész:":"🔧 Service done:",
+"{i:wrench} A szerviz csak a bázison (a felszínen) érhető el.":"{i:wrench} Service is only available at the base (on the surface).",
+"{i:check} Minden rendben – nincs mit javítani.":"{i:check} All good – nothing to fix.",
+"{i:wrench} Szerviz kész:":"{i:wrench} Service done:",
 "pénz híján kimaradt:":"skipped for lack of money:",
-"💸 Nincs elég pénzed a szervizre.":"💸 Not enough money for the service.",
+"{i:coin} Nincs elég pénzed a szervizre.":"{i:coin} Not enough money for the service.",
 "Későbbi anyagok":"Later materials",
-"kopás 0% – új állapot ✔":"wear 0% – like new ✔",
+"kopás 0% – új állapot {i:check}":"wear 0% – like new {i:check}",
 "figyelmet kér":"needs attention",
 "fúrófej kopás":"bit wear",
 "lánctalp kopás":"track wear",
 "generátor":"generator",
-"📼 Mi történt? – koppints":"📼 What happened? – tap",
-"📼 A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.":"📼 The black box recorded what happened – press the “What happened?” button.",
-"🔎 Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.":"🔎 Look around: drag to pan sideways and up/down, pinch or scroll to zoom – after 5 s the camera returns by itself.",
+"{i:tape} Mi történt? – koppints":"{i:tape} What happened? – tap",
+"{i:tape} A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.":"{i:tape} The black box recorded what happened – press the “What happened?” button.",
+"{i:lens} Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.":"{i:lens} Look around: drag to pan sideways and up/down, pinch or scroll to zoom – after 5 s the camera returns by itself.",
 "Kezelőgombok mérete":"Control button size",
 "Automatikus (telefonon nagyobb)":"Automatic (larger on phones)",
 "Normál (eredeti)":"Normal (original)",
@@ -305,14 +305,14 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Ősi idegen acél":"Ancient alien steel",
 "Fúziós generátor":"Fusion generator",
 "Ősmag-generátor":"Primordial-core generator",
-"🔩 Új, 10 szintes fejlesztési ágak! A géped az 1. szintre (rozsdatemető) esett vissza és hazaért a bázisra – a pénzed, a járatok és a gyűjtemény megmaradt.":"🔩 New 10-level upgrade branches! Your machine dropped back to level 1 (scrapyard) and returned to base – your money, tunnels and collection are kept."
-});W.I18N_LONG=W.I18N_LONG.concat([[/🔎 Lelet: /,'🔎 Find: '],[/Térj vissza a bázisra ([\d\s ]+)-szer/,'Return to base $1 times']]);
+"{i:nut} Új, 10 szintes fejlesztési ágak! A géped az 1. szintre (rozsdatemető) esett vissza és hazaért a bázisra – a pénzed, a járatok és a gyűjtemény megmaradt.":"{i:nut} New 10-level upgrade branches! Your machine dropped back to level 1 (scrapyard) and returned to base – your money, tunnels and collection are kept."
+});W.I18N_LONG=W.I18N_LONG.concat([[/\{i:lens\} Lelet: /,'{i:lens} Find: '],[/Térj vissza a bázisra ([\d\s ]+)-szer/,'Return to base $1 times']]);
 })(typeof window!=='undefined'?window:globalThis);
 // v5.90: angol módban magyarul maradt szövegek (automatikus végigjátszás találta)
 (function(W){'use strict';W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Főmenü":"Main menu",
-"▶ Játék folytatása":"▶ Continue game",
-"iPhone: Safari → Megosztás → Főképernyőhöz adás. Androidon a böngésző menüjéből telepíthető.":"iPhone: Safari → Share → Add to Home Screen. On Android, install it from the browser menu.",
+"{i:play} Játék folytatása":"{i:play} Continue game",
+"iPhone: Safari {i:arr} Megosztás {i:arr} Főképernyőhöz adás. Androidon a böngésző menüjéből telepíthető.":"iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.",
 "Automatikus visszafordulás a tartalék-határnál":"Automatic turnaround at the reserve limit",
 "A fúrás a lap bezárása után is „fut\": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.":"Drilling keeps “running” after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out halfway, the machine is lost and you have to start over.",
 "Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).":"When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).",
@@ -330,17 +330,17 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Hipotetikus szuperkemény":"Hypothetical superhard",
 "NYOMÁS · HŐMÉRSÉKLET":"PRESSURE · TEMPERATURE",
 "RAKTÁR · FÚRÓFEJ":"CARGO · DRILL BIT",
-"⚠ Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.":"⚠ Weight on bit (WOB) too high – the bit wears fast! Reduce it or switch to AUTO.",
-"⚠ Stick-slip: a fúrószár akadozva forog – csökkentsd a fúrási terhelést (WOB), vagy kapcsolj AUTO-ra!":"⚠ Stick-slip: the drill string is sticking – reduce the weight on bit (WOB) or switch to AUTO!",
-"⚠ A fúrószár kritikusan kifáradt – hamarosan eltörik! Csökkentsd a terhelést, és cseréld vagy javítsd a fejet a bázison.":"⚠ The drill string is critically fatigued – it will break soon! Reduce the load and replace or repair the bit at base.",
-"💥 A fúrószár eltört a stick-slip rezgéstől – a fúrás leállt. Menj haza (⌂), és cseréld vagy javítsd a fúrófejet.":"💥 The drill string broke from stick-slip vibration – drilling stopped. Go home (⌂) and replace or repair the drill bit.",
-"⏸ Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.":"⏸ While you were away the weight on bit (WOB) was automatic – your manual setting is active again."
-,"🦾 A hidraulikus karok éppen kitolják a gépet…":"🦾 The hydraulic arms are pushing the machine out…"
-,"🎥 Közeli kamera fúráskor (nehéz fúrásnál, akadály előtt magától távolít)":"🎥 Close camera while drilling (zooms out by itself on hard rock and before obstacles)"
+"{i:warn} Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.":"{i:warn} Weight on bit (WOB) too high – the bit wears fast! Reduce it or switch to AUTO.",
+"{i:warn} Stick-slip: a fúrószár akadozva forog – csökkentsd a fúrási terhelést (WOB), vagy kapcsolj AUTO-ra!":"{i:warn} Stick-slip: the drill string is sticking – reduce the weight on bit (WOB) or switch to AUTO!",
+"{i:warn} A fúrószár kritikusan kifáradt – hamarosan eltörik! Csökkentsd a terhelést, és cseréld vagy javítsd a fejet a bázison.":"{i:warn} The drill string is critically fatigued – it will break soon! Reduce the load and replace or repair the bit at base.",
+"{i:blast} A fúrószár eltört a stick-slip rezgéstől – a fúrás leállt. Menj haza ({i:home}), és cseréld vagy javítsd a fúrófejet.":"{i:blast} The drill string broke from stick-slip vibration – drilling stopped. Go home ({i:home}) and replace or repair the drill bit.",
+"{i:pause} Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.":"{i:pause} While you were away the weight on bit (WOB) was automatic – your manual setting is active again."
+,"{i:piston} A hidraulikus karok éppen kitolják a gépet…":"{i:piston} The hydraulic arms are pushing the machine out…"
+,"{i:camera} Közeli kamera fúráskor (nehéz fúrásnál, akadály előtt magától távolít)":"{i:camera} Close camera while drilling (zooms out by itself on hard rock and before obstacles)"
 ,"a gödör aljáig":"to the bottom"
 ,"Bezárás":"Close","Felfedezve":"Discovered","Geológiai háttér":"Geological background","Ismeretlen mélység":"Unknown depth"
 ,"Felfedezések":"Discoveries","Felfedezések a Föld metszetén":"Discoveries on the Earth cross-section","Rétegmetszet":"Layer section"
 ,"Mérföldkő":"Milestone","Legenda & irodalom":"Legend & literature","Relikvia":"Relic"
-/* v6.15 E: vezérlőhíd, szonár, hőkamera, érctelér */,"🧭 VEZÉRLŐHÍD · C: vissza":"🧭 CONTROL BRIDGE · C: back","🧭 Vezérlőhíd – a kezelőpult közben is működik · C vagy a gomb: vissza":"🧭 Control bridge – the control panel keeps working · C or the button: back","Vezérlőhíd":"Control bridge","Vezérlőhíd (C)":"Control bridge (C)","SZEIZMIKUS SZONÁR":"SEISMIC SONAR","HŐKAMERA · PERISZKÓP":"THERMAL CAMERA · PERISCOPE","Kőzet":"Rock","Barlang":"Cave","Víz":"Water","Magma":"Magma","Érc":"Ore","ÉR ELŐTTE":"VEIN AHEAD","BARLANG":"CAVE","VÍZ":"WATER","MAGMA":"MAGMA","HŐ":"HEAT","VÁGÓÉL":"CUTTER","ÉR":"VEIN"
-});W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s'],[/⛏ Érctelér: /,'⛏ Ore vein: '],[/ – extra hozam ×/,' – extra yield ×']]);
+/* v6.15 E: vezérlőhíd, szonár, hőkamera, érctelér */,"{i:compass} VEZÉRLŐHÍD · C: vissza":"{i:compass} CONTROL BRIDGE · C: back","{i:compass} Vezérlőhíd – a kezelőpult közben is működik · C vagy a gomb: vissza":"{i:compass} Control bridge – the control panel keeps working · C or the button: back","Vezérlőhíd":"Control bridge","Vezérlőhíd (C)":"Control bridge (C)","SZEIZMIKUS SZONÁR":"SEISMIC SONAR","HŐKAMERA · PERISZKÓP":"THERMAL CAMERA · PERISCOPE","Kőzet":"Rock","Barlang":"Cave","Víz":"Water","Magma":"Magma","Érc":"Ore","ÉR ELŐTTE":"VEIN AHEAD","BARLANG":"CAVE","VÍZ":"WATER","MAGMA":"MAGMA","HŐ":"HEAT","VÁGÓÉL":"CUTTER","ÉR":"VEIN"
+});W.I18N_LONG=W.I18N_LONG.concat([[/\{i:bolt\} Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'{i:bolt} New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s'],[/\{i:pick\} Érctelér: /,'{i:pick} Ore vein: '],[/ – extra hozam ×/,' – extra yield ×']]);
 })(typeof window!=='undefined'?window:globalThis);

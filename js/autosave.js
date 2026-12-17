@@ -1,5 +1,5 @@
 /* Drill Up v6.13 – késleltetett (debounced) automatikus mentés.
-   A régi fix 5 mp-es mentés mozgás közben is futott (JSON + localStorage a fő szálon → apró akadás).
+   A régi fix 5 mp-es mentés mozgás közben is futott (JSON + localStorage a fő szálon -> apró akadás).
    Most: a mentés akkor fut, ha a gép legalább IDLE_MS óta áll és az előző mentés óta eltelt MIN_MS;
    folyamatos mozgás közben legfeljebb MAX_MS-enként (hogy összeomláskor se vesszen el sok haladás).
    Háttérbe kerüléskor / lap bezárásakor azonnal ment (visibilitychange, pagehide).

@@ -1,6 +1,6 @@
 /* DrillUp – raktár-jelző a játéktéren (v5.94): rajzolt csille, amely a raktér telítettségével együtt telik meg.
-   Zöld → sárga (≥ 70%) → piros (≥ 90%); 90% fölött a keret lassan lüktet (Nyugodt képnél nem). Tele raktérnél „TELE · HAZA”.
-   Koppintás: a bázison a Depó nyílik meg, máshol hazaindul a gép (ugyanaz, mint a HAZA gomb). A 👁 menüből elrejthető (PN 'cgo').
+   Zöld -> sárga (≥ 70%) -> piros (≥ 90%); 90% fölött a keret lassan lüktet (Nyugodt képnél nem). Tele raktérnél „TELE · HAZA”.
+   Koppintás: a bázison a Depó nyílik meg, máshol hazaindul a gép (ugyanaz, mint a HAZA gomb). A [eye] menüből elrejthető (PN 'cgo').
    A páncél-kijelző mellé igazodik (ha az rejtve, a bal felső sarokba). Rajzolás allokáció nélkül: a feliratok csak változáskor épülnek újra. */
 (function(W){
 'use strict';
@@ -42,5 +42,5 @@ if(typeof document!=='undefined'&&document.addEventListener){let dn=null;
  document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;
   const r=e.target.getBoundingClientRect(),px=W.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left,py=W.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top;
-  if(W.PN&&PN.at&&PN.at(px,py))return;/* a ✕ bezáró gomb elsőbbséget kap */if(CG.hit(px,py)){e.stopPropagation();CG.tap()}},true)}
+  if(W.PN&&PN.at&&PN.at(px,py))return;/* a x bezáró gomb elsőbbséget kap */if(CG.hit(px,py)){e.stopPropagation();CG.tap()}},true)}
 })(typeof window!=='undefined'?window:globalThis);

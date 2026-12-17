@@ -3,7 +3,7 @@
    panelillesztések, szegecsek, sárgaréz szegélyek, zománctáblák, talajárnyék; nappal tükröződő üveg, éjjel meleg ablakfény.
    Az épületek statikus része napszakonként (nappal/éjjel) EGYSZER, gyorsítótárba rajzolódik (méterben, px/m skálán);
    képkockánként csak a mozgó elemek: radar, monitorok, futódaru, targonca, villogók, füst, ventilátorok (sima kitöltések, nincs shadowBlur/filter).
-   Funkció: Irányítóközpont → küldetések (napi/heti kihívások); Alkatrészraktár → Raktár nézet. */
+   Funkció: Irányítóközpont -> küldetések (napi/heti kihívások); Alkatrészraktár -> Raktár nézet. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('complex');
@@ -307,8 +307,8 @@ CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!
 
 // ---------- funkció: kártya ----------
 function card(id){if(typeof document==='undefined'||!document.getElementById)return;let c=document.getElementById('cxCard');if(!c){c=document.createElement('div');c.id='cxCard';document.body.appendChild(c)}
- let h='';if(id==='cc'){const q=W.QS&&QS.html?QS.html():'';h=`<div class="srh"><b>🛰 Irányítóközpont</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">✕</button></div><div class="mu">Küldetések és feladatok: a napi és heti kihívások állása. Teljesítéskor a jutalom automatikusan jár.</div><div class="cxq">${q}</div>`}
- else{h=`<div class="srh"><b>📦 Alkatrészraktár</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">✕</button></div><div class="mu">Alkatrészek és nyersanyagok: a rakomány, a készletek és az eladás.</div><div class="row" style="margin-top:8px"><button class="b" onclick="document.getElementById('cxCard').style.display='none';tab=2;view()">📦 Raktár megnyitása</button></div>`}
+ let h='';if(id==='cc'){const q=W.QS&&QS.html?QS.html():'';h=`<div class="srh"><b>{i:radio} Irányítóközpont</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Küldetések és feladatok: a napi és heti kihívások állása. Teljesítéskor a jutalom automatikusan jár.</div><div class="cxq">${q}</div>`}
+ else{h=`<div class="srh"><b>{i:box} Alkatrészraktár</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Alkatrészek és nyersanyagok: a rakomány, a készletek és az eladás.</div><div class="row" style="margin-top:8px"><button class="b" onclick="document.getElementById('cxCard').style.display='none';tab=2;view()">{i:box} Raktár megnyitása</button></div>`}
  c.innerHTML=h;c.style.display='block';try{beep(560,.05,.05,'triangle')}catch(e){}}
 CX.card=card;CX.lib={R,F,hazard,rivets,bolt,sprite,blit,OL,mixC,lg,hg,srnd,gshadow,ao,clad,corr,brick,glass,win,plaque,pipeH,pipeV,rail,cornice};W.CX=CX;
 if(W.on){on('world.sky',V=>{try{para(V)}catch(e){if(W.DBG)DBG.err='complex-sky: '+(e.message||e)}});on('world.back',V=>{try{CX.world(V)}catch(e){if(W.DBG)DBG.err='complex: '+(e.message||e)}})}

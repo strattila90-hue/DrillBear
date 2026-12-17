@@ -1,8 +1,8 @@
 /* Drill Up – a felszín PixiJS-rétege (v7.0, 7. lépés), 1/2: betöltés, közös segédek és az ÉGBOLT-menet.
    Hibrid, mint a kőzet és a gép: a Pixi a Canvas2D világpufferrel azonos képpontméretben, ugyanazzal a kamerával rajzol
    (gyökér: nagyítás s·ZM.az, eltolás s·ZM.atx/aty; a gyerekek a C2D rajz CSS-képpontjaiban), majd a sáv drawImage-dzsel a pufferbe kerül.
-   Égbolt-menet (a HSKY.para helyén, complex.js): hold (sarló-maszk) → 4 felhő → távoli és közeli hegy (sky_ridge, két lépték, tint)
-   → két erdősáv (sky_treeline) – rétegenként köddel. Az égbolt színátmenete, a csillagok, a nap és a hold derengése C2D marad.
+   Égbolt-menet (a HSKY.para helyén, complex.js): hold (sarló-maszk) -> 4 felhő -> távoli és közeli hegy (sky_ridge, két lépték, tint)
+   -> két erdősáv (sky_treeline) – rétegenként köddel. Az égbolt színátmenete, a csillagok, a nap és a hold derengése C2D marad.
    A talaj- és bázis-menet a js/gfxbase.js. Csak Dioráma témában, futó Pixi + composite mellett, és csak ha mind a 11 kép betöltődött.
    Képkockánként nincs foglalás: minden sprite, puffer és szín egyszer készül; képkockánként csak számok változnak. */
 (function(W){
@@ -37,7 +37,7 @@ const GSURF={T:{},real:0,loading:0,ver:0,force:false,app:null,P:null,sOn:false,g
  // közös előkészítés egy menethez: Pixi-példány, méret, transzformáció
  prep(x,zo){const G=W.GFX,P=W.PIXI;if(!x||!x.canvas||!G||!G.app||!P)return false;if(GSURF.app!==G.app&&!GSURF.boot(P))return false;
   const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);GSURF.Wd=Wd;GSURF.Hd=Hd;return GSURF.tx(zo)},
- // a kész kép sávja (CSS-képpont y0..y1) → a világ-puffer, ugyanoda
+ // a kész kép sávja (CSS-képpont y0..y1) -> a világ-puffer, ugyanoda
  blit(x,root,y0,y1){const G=W.GFX;root.scale.set(GSURF.k,GSURF.k);root.position.set(GSURF.e,GSURF.f);G.app.renderer.render(root);G.frames++;
   const a=Math.max(0,Math.floor(GSURF.k*y0+GSURF.f)),b=Math.min(GSURF.Hd,Math.ceil(GSURF.k*y1+GSURF.f));if(b-a<1)return;
   const t0=W.GW?GW.now():0;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,a,GSURF.Wd,b-a,0,a,GSURF.Wd,b-a);x.restore();

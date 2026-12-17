@@ -16,7 +16,7 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
  auto(){if(INTRO.on||INTRO.done())return;try{if((typeof S!=='undefined'&&(S.max>30||S.depth>5))||localStorage.getItem('du_tut')==='1'){INTRO.mark();return}}catch(e){}
   if(!document.getElementById('cv')||document.getElementById('mm'))return;INTRO.start()},
  start(){if(INTRO.on||typeof document==='undefined')return;INTRO.on=true;INTRO.t0=performance.now();INTRO.snd={};try{aInit()}catch(e){}
-  const el=document.createElement('div');el.id='introOv';el.innerHTML='<canvas id="introCv"></canvas><div id="introSub"></div><button id="introSkip" aria-label="Kihagyás">Kihagyás ⏭</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
+  const el=document.createElement('div');el.id='introOv';el.innerHTML='<canvas id="introCv"></canvas><div id="introSub"></div><button id="introSkip" aria-label="Kihagyás">Kihagyás {i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
   el.querySelector('#introSkip').addEventListener('click',e=>{e.stopPropagation();INTRO.end()});
   const loop=ts=>{if(!INTRO.on)return;try{INTRO.frame(ts)}catch(e){if(W.DBG)DBG.err='intro: '+(e.message||e);INTRO.end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)},
  end(){if(!INTRO.on)return;INTRO.on=false;INTRO.mark();const el=INTRO.el;INTRO.el=null;if(el){el.classList.add('out');setTimeout(()=>{try{el.remove()}catch(e){}},500)}},
@@ -50,7 +50,7 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
   INTRO.once('s1',()=>{if(typeof beep==='function')beep(220,.6,.04,'sine')})},
  // ---- 2–4) a bázison: séta, beszállás, indítás, felállás ----
  s2(x,w,h,t){const K=Math.min(w/16,h/12,30),gy=h*.64,mx=w*.5+K*6.6,day=cl((t-6)/10,0,1);/* a gép középen, álló telefonon is nagy */
-  // filmes kameraállások (vágásokkal): nagytotál → a legénység követése → alsó gépállás az ajtónál → kipufogó-közeli → totál → drámai felállás → becsapódó ráközelítés
+  // filmes kameraállások (vágásokkal): nagytotál -> a legénység követése -> alsó gépállás az ajtónál -> kipufogó-közeli -> totál -> drámai felállás -> becsapódó ráközelítés
   const p0=ease(cl((t-6.3)/3.6,0,1)),wx0=-K*1.5+(mx-K*8.6+K*1.5)*p0;let z=1,fx=w*.5,fy=h*.5,ro=0,shk=0;
   if(t<9){z=1+(t-6)*.03}else if(t<11.4){z=2.1;fx=wx0+K*.8;fy=gy-K*1.4}else if(t<14){z=2.5+(t-11.4)*.06;fx=mx-K*8.6;fy=gy-K*2.6;ro=-.035}
   else if(t<16.6){z=2.8-(t-14)*.15;fx=mx-K*11.2;fy=gy-K*5;shk=1.6}else if(t<19){z=1.15+(t-16.6)*.03;fy=h*.52;shk=.8}

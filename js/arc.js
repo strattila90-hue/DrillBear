@@ -1,12 +1,12 @@
 /* Drill Up – íves forduló a föld alatt.
    Eddig: föld alatt irányt váltani csak kifúrt forgókamrában lehetett (a gép megállt, kamrát fúrt, ott megfordult).
-   Most: a merőleges irányváltás (fel/le ↔ jobbra/balra) ívben történik: a gép a megadott sugarú negyedkört fúrja végig,
+   Most: a merőleges irányváltás (fel/le <-> jobbra/balra) ívben történik: a gép a megadott sugarú negyedkört fúrja végig,
    közben folyamatosan fordul – a kanyar a járat része marad, és a gép teste az ív érintője szerint áll.
    • Az ív a meglévő, tengely-irányú adatmodellen fut: az ív sok rövid vízszintes/függőleges szakaszra van bontva (lépcsőzetesen),
      ezért a mentések, a visszaút (S.tr), a járathálózat és az esés-fizika változatlanul működnek; a 4,4 m széles járatban a lépcső simának látszik.
-   • Megfordulás (balra↔jobbra, fel↔le) továbbra is forgókamrát kíván (chamber.js), a meglévő kamrák és járatok érvényesek.
+   • Megfordulás (balra<->jobbra, fel<->le) továbbra is forgókamrát kíván (chamber.js), a meglévő kamrák és járatok érvényesek.
    • Ha a gép előtt már kész járat van (szabad haladás), vagy kamrában áll, vagy a felszín közelében van, a régi viselkedés marad.
-   • Alapból KI (a játék a régi, függőleges fúrást használja); Beállítások → „Íves forduló és merülés" (S.set.arc === 1) kapcsolja be. */
+   • Alapból KI (a játék a régi, függőleges fúrást használja); Beállítások -> „Íves forduló és merülés" (S.set.arc === 1) kapcsolja be. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('arc');
@@ -31,7 +31,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   const legs=dive?ARC.legs(cur,s,ARC.RD,ARC.ND):ARC.legs(cur,s,ARC.R,ARC.N);let up=0;for(const l of legs)if(l[0]==='U')up+=l[1];
   if(up>0&&up>S.depth-1.5)return null;                                                     // a felszín közelében nincs hely az ívre
   ARC.pl={legs,i:0,rem:legs[0][1],tgt:s,cur};
-  if(!ARC.told){ARC.told=1;try{msg(dive?'↪ A gép ívben merül a földbe – a hátulja nem emelkedik fel.':'↪ Íves forduló: a gép '+ARC.R+' m sugarú ívben fúrja át magát a kanyaron – nem kell forgókamra.',true)}catch(e){}}
+  if(!ARC.told){ARC.told=1;try{msg(dive?'{i:arc} A gép ívben merül a földbe – a hátulja nem emelkedik fel.':'{i:arc} Íves forduló: a gép '+ARC.R+' m sugarú ívben fúrja át magát a kanyaron – nem kell forgókamra.',true)}catch(e){}}
   return legs[0][0]}catch(e){if(W.DBG)DBG.err='arc: '+(e.message||e);ARC.pl=null;return null}},
  // a step() a lépéshossz korlátozására hívja (egy szakasz végén megáll, hogy az ív pontos legyen)
  cap(d){const p=ARC.pl;return p?Math.min(d,Math.max(1e-6,p.rem)):d},

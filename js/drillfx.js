@@ -42,7 +42,7 @@ const DFX={G,GS,ck:0,gn:0,pn:0,acc:0,pacc:0,env:0,st:0,t:0,col:'',C:['#000','#00
   while(DFX.acc>=1){DFX.acc-=1;const o=(DFX.gn++%N_GR)*GS,s=(DFX.gn&1)?1:-1,u=(Math.sin(DFX.gn*12.9898)*43758.5453)%1,r=Math.abs(u);
    G[o]=HEAD_A-r*.6;G[o+1]=s*(BODY_R+(BORE_R-BODY_R)*(.2+.7*r));G[o+2]=FLOW_MPS*(.6+.8*r)*(.4+.6*Math.min(1,ck));G[o+3]=GR_LIFE*(.6+.4*r);G[o+4]=(GR_PX0+r*(GR_PX1-GR_PX0))*(1+.35*cl(DFX.hard(),0,1));G[o+5]=(DFX.gn%3)}
   DFX.pacc+=dt;if(DFX.pacc>=PF_EVERY){DFX.pacc=0;const o=(DFX.pn++%N_PF)*PS;P[o]=HEAD_A+.8;P[o+1]=(DFX.pn&1)?1:-1;P[o+2]=0;P[o+3]=PF_LIFE*(.7+.5*rt)}},
- // rétegszín → 3 árnyalat és a por-sprite (csak rétegváltáskor)
+ // rétegszín -> 3 árnyalat és a por-sprite (csak rétegváltáskor)
  colors(hc){if(hc===DFX.col)return;DFX.col=hc;try{DFX.C[0]=mix(hc,'#fff4dc',.6);DFX.C[1]=mix(hc,'#000000',.55);DFX.C[2]=mix(hc,'#1c120b',.8)}catch(e){DFX.C[0]=DFX.C[1]=DFX.C[2]='#6b5a44'}
   try{if(typeof document==='undefined'||!document.createElement)return;const c=DFX.spr||document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return;g.clearRect(0,0,64,64);
    const p=hc&&hc.length===7?[1,3,5].map(k=>Math.round(parseInt(hc.substr(k,2),16)*(1-DUST_W)+DUST_RGB[k>>1]*DUST_W)).join(','):'210,195,170',r=g.createRadialGradient(32,32,0,32,32,32);

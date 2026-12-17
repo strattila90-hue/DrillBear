@@ -18,11 +18,18 @@
 - **Leltár:** 162 különböző jel, 1849 előfordulás → 145 ikon (`ICONDATA.EMO`: minden jelnek van párja).
 - Teszt: Z79 (`tests/ds02.js`).
 
-### 2. rész: a csere módja (terv)
+### 2. rész: az emojik cseréje (kész, jóváhagyásra vár)
 
-- **HTML-sablon** (`innerHTML`-be kerülő szöveg): az emoji helyére közvetlenül `${ICN('név')}` / `'+ICN('név')+'`.
-- **Dinamikus szöveg** (toast, gépnapló, `title`/`aria-label`, vászonfelirat): `{i:név}` jelölő; a megjelenítők (toast, napló, `ICN.text` a vászonhoz) alakítják ikonná. Szöveges kimenetben (vágólapra másolt diagnosztika, hibanapló) szöveges címke.
-- **Fordítás:** a szótárkulcsokból és -értékekből kikerül az emoji (a magyar és az angol egyszerre változik); a fordító (`js/i18n.js`) átugorja a `{i:…}` jelölőket.
-- **Régi mentések:** a gépnapló (`S.log`) régi bejegyzéseiben tárolt emojit megjelenítéskor az `ICONDATA.EMO` alakítja ikonná – a mentés formátuma nem változik.
-- **Kód-megjegyzések:** az emojik onnan is kikerülnek (szöveges leírásra cserélve), hogy a bizonyító keresés a teljes forrásra 0-t adjon.
-- **Bizonyítás:** teszt – a felület forrásában (`index.html`, `ui.css`, `ui/`, `js/`, `data/`, `core/`) egyetlen emoji / piktogram sincs; kivétel csak az `ICONDATA.EMO` táblázat kulcsai (a régi mentések miatt).
+- **Egy jelölő, egy megjelenítő:** a forrásban minden emoji és piktogram (▲▼▶■●✕✓→ is) helyén `{i:név}` jelölő áll; 1865 előfordulás, kb. 140 fájlban: 1516 jelölő a szövegekben, a többi kód-megjegyzés volt. A megjelenítés egy helyen, a `js/i18n.js`-ben (a szöveg-rétegben) történik, ezért a modulokat nem kellett egyenként átírni:
+  - **felület (DOM):** szinkron `MutationObserver` – még a festés előtt – a szövegcsomópontot (angolul előbb lefordítja, aztán) szöveg + SVG-ikon darabokra bontja; az ikon-elem ikononként egyszer készül, utána klónozás. `option` / `textarea` / `title` alatt és a `title` / `aria-label` / `placeholder` / `alt` attribútumban szöveges címke lesz belőle (`I18N.plain`: OK, X, !, ->, vagy semmi).
+  - **vászon:** a `fillText` / `strokeText` / `measureText` bővítése: a jelölő helyén `ICN.draw` rajzol, a betűmérethez és a kitöltőszínhez igazodva, az igazítás a teljes sorra számol. A darabolás és a szélességek szövegenként/betűtípusonként gyorsítótárban (Float32Array): állandó feliratnál a rajzolás nem foglal memóriát. Jelölő nélküli szövegnél egyetlen `indexOf` az ára.
+  - **sima szöveg** (debug-panel hibasora, frissítési kérdés a mobil héjban): címke a jelölő helyett; a vágólapra másolt diagnosztika eleve jelölőmentes.
+- **Fordítás:** a szótárak kulcsai és értékei ugyanazzal az átalakítással változtak (magyar és angol egyszerre), a fordítási minták (regex) is; a szótár betöltéskor a jelölő nélküli párokat is felveszi. Mellékhatásként megjavult az F0-ban talált hiba (a „Közeli kamera fúráskor” sor angolul): a forrásban és a szótárban eltérő láthatatlan emoji-változatjel (U+FE0F) okozta.
+- **Régi mentések:** a gépnapló régi bejegyzéseiben tárolt emojit a DOM-réteg megjelenítéskor ikonná alakítja (`I18N.legacy`, az `ICONDATA.EMO` táblázattal); a mentés formátuma nem változik.
+- **CSS:** a joystick lakat-jele és a Műhely lenyitható sorainak nyila maszkolt SVG-ikon (`mask: url(data:image/svg+xml…)`), a megállító felirat négyzete CSS-jel; az elforgatási kérésből a jel kimaradt.
+- **Kód-megjegyzések:** a megjegyzésekben a jel helyén `[név]` vagy ASCII-nyíl (`->`).
+- **Ikonfinomítás:** `bat` (denevér) és `tele` (távcső) újrarajzolva; az ikontábla képei frissítve (`f2/ikontabla_*.jpg`).
+- **Bizonyítás:** `tests/ds03.js` (Z80, 9 teszt) – a felület forrásában (`index.html`, `privacy.html`, `ui.css`, `ui/`, `js/`, `data/`, `core/`, `mobile/shim/native-app.js`) 0 emoji / piktogram, kivétel csak az `ICONDATA.EMO` kulcsai; minden jelölő létező ikonra mutat (1500+ jelölő); címke, régi mentés, fordítás, vászon (ikonhely, igazítás, gyorsítótár, zero-GC rajzolási ág), DOM-réteg, CSS. Böngészős ellenőrzés: mind a 21 képernyő (és a Beállítások fülei) magyarul és angolul – a látható szövegben és a `title` / `aria-label` attribútumokban 0 nyers jelölő és 0 emoji, 0 konzolhiba.
+- **Teljesítmény:** a megfigyelő most magyarul is fut. 10 s fúrás alatt (headless Chromium, asztali CPU – nem eszközös mérés) összesen 5,2 ms magyarul és 13 ms angolul, azaz képkockánként kb. 0,01–0,02 ms. A fő ciklusban nincs új foglalás; a fúróállomás változatlan tartalmat nem ír újra (`setHTML` gyorsítótár).
+- **Összevetés:** `f2/osszevetes_{hu,en,hu2,en2}.jpg` – előtte (v7.01) és utána, 394×853.
+- Kívül maradt (nem a felület része, nem töltődik be): a gyökérben heverő régi másolatok (`blueprint.js`, `power.js`, `tunnels.js`, `run.js`), a dokumentáció és a `fomenu/` prototípus. A tesztfájlok leíró címeiben a nyilak maradtak; csak a bukó ellenőrzések váltak jelölősre.

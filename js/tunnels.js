@@ -6,7 +6,7 @@
 W.MODS=W.MODS||[];W.MODS.push('tunnels');
 const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[5,7,8.5,10,14,20,28,40,60,90],VMIN=1.6,SAFE=3;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „▼ X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
+const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „[down] X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
 const LT=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)
@@ -56,15 +56,15 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
  // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
  vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* ▼-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
-  msg(rel?'▼ A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'⚠ SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
- // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – ▲/⌂: a csörlő a felúton a felszínre húzza, ▼: elengedi
+ begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+  msg(rel?'{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
+ // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]/[home]: a csörlő a felúton a felszínre húzza, [down]: elengedi
  grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
-  msg('🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
+  msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
  slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
  crash(v){const tol=VTOL[S.u.h],dmg=NET.fd<SAFE?0:Math.max(0,Math.pow(v/tol,2)-.36)*55;NET.shake=clamp(v/tol,0,1);
-  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);msg('💥 Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
-  else if(v>2){msg('⬇ Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
+  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
+  else if(v>2){msg('{i:arrD} Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
   if(S.hp<=0){if(window.DMG)DMG.explode('A gép a becsapódástól szétroncsolódott, a pajzs nem bírta.',{k:'impact',v,tol,fd:NET.fd||0,bk:W.BK&&BK.on?1:0});else strand('A gép a becsapódástól összeroppant.')}},
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte
  physics(dt){if(!S)return false;
@@ -126,7 +126,7 @@ W.NET=NET;
 // BE = a karok behúzva: a gép lefékez és rögzül az aknában. Koppintás vagy B billentyű vált.
 const BK={held:false,on:false,lv:0,drag:null,
  // régi (vízszintes) kapcsoló – a fedélzeti konzol nélküli elrendezéshez
- btn(){return `<button id="bBK" class="pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'🛑'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
+ btn(){return `<button id="bBK" class="pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'{i:brake}'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
  // v5.85: függőleges ipari tolókar – lent KI, fent BE (teljes fék, megáll az aknában), közte arányos fékerő; koppintás = BE/KI
  sld(){const p=Math.round(BK.lv*100);return `<div id="bBK" class="bkV${BK.on?' bkon':''}${BK.lv>0?' bkp':''}" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="${BK.txt()}" aria-label="Zuhanófék: húzd fel = erősebb fék, fent = BE (megáll); koppintás = be/ki" style="--v:${BK.lv}" onpointerdown="BK.sd(event)" onkeydown="BK.key(event)"><span class="bkT">${BK.lng()?'FALL<br>BRAKE':'ZUHANÓ<br>FÉK'}</span><i class="bkR" aria-hidden="true"><i class="bkF"></i><i class="bkN"></i><i class="bkH"></i></i><b class="bkS">${BK.txt()}</b></div>`},
  lng(){return !!(W.I18N&&I18N.lang==='en')},
@@ -173,14 +173,14 @@ if(W.on){
    // egysoros sáv a játéktér tetején, a HUD-kártyák fölött: sebesség, talajig, zuhanófék és hő
    const X0=8,W2=w-16,Y0=30,H2=20,dist=Math.max(0,NET.floor(S.x,S.depth)-S.depth),ds=dist>=1e3?(dist/1e3).toFixed(1).replace('.',',')+' km':Math.round(dist)+' m';
    x.fillStyle='rgba(10,8,6,.92)';rr(x,X0,Y0,W2,H2,7);x.fill();x.strokeStyle=Math.sin(V.ts/110)>0?'#ff3b2f':'#7a1a12';x.lineWidth=1.4;x.stroke();
-   x.textBaseline='middle';x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff6a4a';x.fillText('⚠ '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
+   x.textBaseline='middle';x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff6a4a';x.fillText('{i:warn} '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
    x.font='10px Georgia';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);
    x.font='9px Georgia';x.fillStyle='#bfb09a';const bx=X0+W2-182;x.fillText('ZUHANÓFÉK',bx,Y0+H2/2+.5);x.fillText('HŐ',bx+112,Y0+H2/2+.5);
    x.fillStyle='#2a2118';x.fillRect(bx+54,Y0+7,54,6);x.fillRect(bx+126,Y0+7,48,6);x.fillStyle='#ffb020';x.fillRect(bx+54,Y0+7,54*NET.bk,6);x.fillStyle=NET.bkT>1?'#ff3b2f':'#f0a030';x.fillRect(bx+126,Y0+7,48*Math.min(1,NET.bkT),6);x.textBaseline='alphabetic'
-   /* v5.99: nagy, jól olvasható „▼ 57 m” a gép mellett (a gép a kép közepén áll): 50 m alatt sárga, 20 m alatt pirosan villog */
+   /* v5.99: nagy, jól olvasható „[down] 57 m” a gép mellett (a gép a kép közepén áll): 50 m alatt sárga, 20 m alatt pirosan villog */
    {const fx=V.w/2+FALL_TAG_DX,fy=V.h/2-FALL_TAG_DY,warm=dist<FALL_RED_M?(Math.sin(V.ts/90)>0?'#ff3b2f':'#ffd0c8'):dist<FALL_YEL_M?'#ffc23a':'#f4ecdc';
-    x.font='800 26px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('▼ '+ds).width;
-    x.fillStyle='rgba(10,8,6,.82)';rr(x,fx-8,fy-19,tw+16,52,9);x.fill();x.strokeStyle=warm;x.lineWidth=1.6;x.stroke();x.fillStyle=warm;x.fillText('▼ '+ds,fx,fy+1);
+    x.font='800 26px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('{i:down} '+ds).width;
+    x.fillStyle='rgba(10,8,6,.82)';rr(x,fx-8,fy-19,tw+16,52,9);x.fill();x.strokeStyle=warm;x.lineWidth=1.6;x.stroke();x.fillStyle=warm;x.fillText('{i:down} '+ds,fx,fy+1);
     x.font='700 10px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#d8c8a8';x.fillText(LT('a gödör aljáig','to the bottom'),fx+2,fy+23);x.textBaseline='alphabetic'}}
   if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});

@@ -1,7 +1,7 @@
 /* Drill Up – folyadék-shader a PixiJS föld alatti réteghez (3–4. lépés): tó (víz), pokol-barlang (láva), külső mag (folyó fém).
    Egy közös zajtextúra (fx_noise) két, egymással szemben úszó mintavétele torzít és fényt ad. A minta a VILÁGHOZ rögzített
    (méterben számol: uOrigin = a világ (0 m, 0 m) pontja képpontban, uPPM = képpont / méter), így görgetéskor és nagyításkor
-   nem csúszik. uMode 0: a szín a shaderből (felszín → mélység színátmenet, csillogás, izzás); uMode 1: a bemeneti kép torzítása + izzás.
+   nem csúszik. uMode 0: a szín a shaderből (felszín -> mélység színátmenet, csillogás, izzás); uMode 1: a bemeneti kép torzítása + izzás.
    Nyugodt kép: a hívó nem lépteti az időt (GWDATA.CALM_RATE = 0) – a kép áll. */
 (function(W){
 'use strict';

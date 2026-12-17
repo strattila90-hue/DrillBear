@@ -19,7 +19,7 @@ function pal(){if(IR)return IR;const b=BD();if(!b)return null;const S0=b.IRON,N=
 function glow(){if(GL||typeof document==='undefined'||!document.createElement)return GL;const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return null;
  const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,220,150,.5)');r.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=r;g.fillRect(0,0,64,64);GL=c;return GL}
 const PERI={lo:0,hi:1,ct:20,rt:15,sLo:'',sHi:'',sCt:'',vLo:NaN,vHi:NaN,vCt:NaN,
- // hőmérséklet → paletta-szín
+ // hőmérséklet -> paletta-szín
  col(T){const P=pal();if(!P)return '#888';const u=cl((T-PERI.lo)/Math.max(PERI.hi-PERI.lo,1e-6),0,1);return P[Math.round(u*(P.length-1))]},
  temps(){const b0=BD();let d=0,ct=20,rt=15;try{d=Math.max(0,S.depth||0)}catch(e){}try{rt=W.GM&&GM.tempC?GM.tempC(d):15}catch(e){}try{ct=S.gm&&Number.isFinite(S.gm.ct)?S.gm.ct:rt}catch(e){}
   PERI.rt=Number.isFinite(rt)?rt:15;PERI.ct=Number.isFinite(ct)?Math.max(ct,PERI.rt):PERI.rt;PERI.lo=Math.max(-40,PERI.rt-b0.PER_LO_C);PERI.hi=Math.max(PERI.rt+b0.PER_HI_C,PERI.ct+b0.PER_CT_C);

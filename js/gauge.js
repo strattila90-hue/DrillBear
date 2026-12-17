@@ -10,7 +10,7 @@ W.MODS=W.MODS||[];W.MODS.push('gauge');
 const SHORT=['Talaj','Üledék','Üledékes kőzet','Gránit-kéreg','Bazalt-kéreg','Felső köpeny','Átmeneti zóna','Alsó köpeny','D″ réteg','Külső mag','Belső mag'];
 const TICK=['3 m','400 m','4 km','20 km','35 km','410 km','660 km','2700 km','2890 km','5150 km'];
 const RULER_L=64,RULER_LBL=26; // v5.96: a skála hátterének szélessége a jobb széltől; az alsó felirat + keret helye a HAZA gomb fölött
-const GG_XGAP=10,GG_XGAP_MINW=600; // v5.96: a réteg-kártya bezáró ✕-e (r=9) ne lógjon a skála feliratira (keskeny kijelzőn a középső minitérkép miatt nincs eltolás)
+const GG_XGAP=10,GG_XGAP_MINW=600; // v5.96: a réteg-kártya bezáró x-e (r=9) ne lógjon a skála feliratira (keskeny kijelzőn a középső minitérkép miatt nincs eltolás)
 const R6=6371e3,TAU=Math.PI*2,AVOID=['sz','lab'],LBL_FONT='bold 9px system-ui,"Segoe UI",Roboto,sans-serif';
 const cl=(v,a,b)=>v<a?a:v>b?b:v,DS=()=>W.THEMEDATA&&W.THEMEDATA.DSCALE;
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
@@ -135,7 +135,7 @@ const GG={
  // a réteg-kártya: név, mélység, hőmérséklet/nyomás. A szöveg legfeljebb CARD_HZ-szer (vagy rétegváltáskor) épül újra.
  card(x,V,D,d,i,my,ts){const L=LY[i],y0=G.y0,y1=G.y1,bx=G.bx;
   if(K.i!==i||ts-K.t>=1000/D.CARD_HZ){const T=W.VOL?VOL.tm(S.x,d,lerp(TT,d)):lerp(TT,d),Pg=lerp(PT,d);K.i=i;K.t=ts;
-   K.l0=SHORT[i]||L[0];K.l1=d<1?'Felszín':GG.fd(d)+' mélyen';K.l2='🌡 '+Math.round(T)+' °C · '+(Pg<1?Math.round(Pg*1000)+' MPa':Pg.toFixed(Pg<10?1:0).replace('.',',')+' GPa');
+   K.l0=SHORT[i]||L[0];K.l1=d<1?'Felszín':GG.fd(d)+' mélyen';K.l2='{i:temp} '+Math.round(T)+' °C · '+(Pg<1?Math.round(Pg*1000)+' MPa':Pg.toFixed(Pg<10?1:0).replace('.',',')+' GPa');
    x.font='bold 11px "Chakra Petch",system-ui,sans-serif';let m=x.measureText(K.l0).width;x.font='11px system-ui,"Segoe UI",Roboto,sans-serif';m=Math.max(m,x.measureText(K.l1).width);x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';m=Math.max(m,x.measureText(K.l2).width);K.w=m+26}
   const bw2=K.w,bh=3*13+8,right=G.px0-D.CARD_GAP;let by=Math.min(Math.max(my-bh/2,y0-10),y1+14-bh),bxx=right-(V.w>=GG_XGAP_MINW?GG_XGAP:0)-bw2;
   for(let a=0;a<AVOID.length;a++){const id=AVOID[a],q=W.PN?PN.rc(id):(id==='sz'&&W.SZ&&SZ.rect?SZ.rect(V):null);if(q&&bxx<q.x+q.w+4&&bxx+bw2>q.x-4&&by<q.y+q.h+4&&by+bh>q.y-4){const dn=q.y+q.h+6;by=dn+bh<=y1+14?dn:Math.max(y0-10,q.y-bh-6)}}

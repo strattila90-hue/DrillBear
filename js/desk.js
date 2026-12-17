@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – nagy kijelző (laptop, asztali gép, nagy tábla) és kezdőbarát hazatérés.
    • DESK.ds(w,h): a világ ÉS a vászonra rajzolt kijelzők nagyítása a játéktér méretéből (telefonon 1, 1920×1080-on ~1,5, 4K-n 2).
      Így nagy képernyőn a gép, a terep és a feliratok arányosan nagyobbak, és a teljes felbontást kihasználja a rajz.
-   • DESK.pt(px): koppintás-koordináta (CSS px) → a rajz saját (nagyított) koordinátája. Minden vászon-találatvizsgálat ezt használja.
+   • DESK.pt(px): koppintás-koordináta (CSS px) -> a rajz saját (nagyított) koordinátája. Minden vászon-találatvizsgálat ezt használja.
    • --uis CSS-változó: a kezelőpult, a műszerek és a gombok nagyítása (CSS zoom) ugyanígy az ablakméretből.
    • HAZA gomb: nagy, feliratos gomb a játéktéren, amikor a gép nincs a bázison. Első ránézésre érthető (ikon + „HAZA” + mit csinál),
      kevés üzemanyagnál / sérült páncélnál lüktet és figyelmeztet. A meglévő Felszín-kart (lvH) kapcsolja, a játéklogika nem változik. */

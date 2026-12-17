@@ -10,7 +10,7 @@
      T      = μ·WOB·D/3  [N·m]      peak = T·(1 + SWING·A)     rpmDrop = RPM_DROP·A
      fatPerM = A² / (FAT_LIFE_FRAC · élettartam)  [1/m], ha A > A_MIN, különben 0
 
-   Automata WOB mellett ov = 0 → A = 0: minden szorzó 1, nincs fáradás (a játékmenet változatlan). */
+   Automata WOB mellett ov = 0 -> A = 0: minden szorzó 1, nincs fáradás (a játékmenet változatlan). */
 (function(W){
 'use strict';
 const K=W.PHYSDATA,X=W.PHX;

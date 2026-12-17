@@ -13,7 +13,7 @@ const ERRLOG={
  send(){const r=ERRLOG.report(),n=typeof navigator!=='undefined'?navigator:{};
   const done=()=>{try{toast(en()?'Error report copied – nothing was sent anywhere.':'Hibajelentés kimásolva – sehová nem lett elküldve.')}catch(e){}};
   try{if(n.clipboard&&n.clipboard.writeText){n.clipboard.writeText(r).then(done,()=>{if(n.share)n.share({text:r})});return r}if(n.share){n.share({text:r});return r}}catch(e){}done();return r},
- setHtml(){return`<button class="b g" style="width:100%" onclick="ERRLOG.send()">📋 ${en()?'Copy error report (stays on device)':'Hibajelentés másolása (csak az eszközön marad)'}</button>`}
+ setHtml(){return`<button class="b g" style="width:100%" onclick="ERRLOG.send()">{i:clip} ${en()?'Copy error report (stays on device)':'Hibajelentés másolása (csak az eszközön marad)'}</button>`}
 };
 W.ERRLOG=ERRLOG;
 if(typeof addEventListener==='function'){addEventListener('error',e=>ERRLOG.add((e.message||'')+' '+((e.filename||'').split('/').pop())+':'+e.lineno));addEventListener('unhandledrejection',e=>ERRLOG.add('promise: '+e.reason))}

@@ -14,7 +14,7 @@ const TNL={OPTS,
   const keep=[];let gone=0,len=0;for(const g of S.tn){if(TNL.age(g)>=1){gone++;len+=Math.abs(g[2]-g[0])+Math.abs(g[3]-g[1])}else keep.push(g)}
   if(!gone)return 0;S.tn=keep;
   if(S.lamps&&S.lamps.length&&W.NET)S.lamps=S.lamps.filter(l=>NET.free(l[0],l[1]));
-  msg('🌱 A föld benőtte a régi járatokat: '+gone+' szakasz ('+nf(len,0)+' m) eltűnt.');return gone}};
+  msg('{i:sprout} A föld benőtte a régi járatokat: '+gone+' szakasz ('+nf(len,0)+' m) eltűnt.');return gone}};
 W.TNL=TNL;
 if(W.on)on('tick',()=>TNL.step());
 })(typeof window!=='undefined'?window:globalThis);

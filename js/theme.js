@@ -38,7 +38,7 @@ const THEME={
   try{if(!THEME.buf){THEME.buf=document.createElement('canvas');THEME.bx=null}const b=THEME.buf;if(b.width!==bw||b.height!==bh){b.width=bw;b.height=bh}
    if(!THEME.bx)THEME.bx=b.getContext('2d',{alpha:false});if(!THEME.bx)return null;THEME.dpw=bw/w;return THEME.bx}catch(e){return null}},
  ly(i,c){return (THEME.hd()&&D.LY[i])||c},
- setHTML(){return`<label><input type="checkbox" ${THEME.hd()?'checked':''} onchange="THEME.set(this.checked?'hd2d':'classic')"> 🎨 ${L('Dioráma grafika (HD-2D): pixeles világ, térbeli fények, makett-hatás','Diorama graphics (HD-2D): pixel world, spatial lighting, miniature effect')}</label>`}
+ setHTML(){return`<label><input type="checkbox" ${THEME.hd()?'checked':''} onchange="THEME.set(this.checked?'hd2d':'classic')"> {i:palette} ${L('Dioráma grafika (HD-2D): pixeles világ, térbeli fények, makett-hatás','Diorama graphics (HD-2D): pixel world, spatial lighting, miniature effect')}</label>`}
 };
 W.THEME=THEME;
 THEME.apply();

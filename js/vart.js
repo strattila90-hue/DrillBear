@@ -37,7 +37,7 @@ const OL='#1a1712';
 /* v6.15 A: a lánctalp rajzának újrahasznosított pufferei (zero-GC) */
 const UNITS0=[[-10.9,-7.15],[-5.75,-1.9]],GMAX=96,GPB=new Float32Array(2*GMAX),PO=new Float32Array(4),CX=new Float32Array(8),CZ=new Float32Array(8),CM=new Float32Array(8);let CN=0;
 const clp=(v,a,b)=>v<a?a:v>b?b:v;
-// a lánc s ívhossznyi pontja → PO = [x, y, szög, q] (q ≥ 0: felső szakasz, -1: ív, -2: alsó szakasz)
+// a lánc s ívhossznyi pontja -> PO = [x, y, szög, q] (q ≥ 0: felső szakasz, -1: ív, -2: alsó szakasz)
 function pos(s0,xr,xf,L2,Pm,r,cyT){let q=((s0%Pm)+Pm)%Pm;if(q<L2){PO[0]=xr+q;PO[1]=cyT-r;PO[2]=0;PO[3]=q;return}q-=L2;
  if(q<Math.PI*r){const a=-Math.PI/2+q/r;PO[0]=xf+r*Math.cos(a);PO[1]=cyT+r*Math.sin(a);PO[2]=a+Math.PI/2;PO[3]=-1;return}q-=Math.PI*r;
  if(q<L2){PO[0]=xf-q;PO[1]=cyT+r;PO[2]=Math.PI;PO[3]=-2;return}q-=L2;const a=Math.PI/2+q/r;PO[0]=xr+r*Math.cos(a);PO[1]=cyT+r*Math.sin(a);PO[2]=a+Math.PI/2;PO[3]=-1}
@@ -60,7 +60,7 @@ const VART={
  light(x,ox,oy){return draw(x,{f:'light',x0:ox-.05,y0:oy-.05,w:.9,h:.85})},
  // fúrófej: 8 előre rajzolt fázis egy 60°-os (6 vágóél) periódusra
  head(x,o){const P=Math.PI/3,ph=(((o.sp||0)%P)+P)%P,f=Math.floor(ph/P*8)%8,a={f:'head'+f,x0:-1.75,y0:-2,w:2.45,h:4};
-  // izzó fém: a hő szerint a csúcs felől sötétvörös → narancs → sárgás fehér (feketetest-sugárzás), csak a fej festett pixelein
+  // izzó fém: a hő szerint a csúcs felől sötétvörös -> narancs -> sárgás fehér (feketetest-sugárzás), csak a fej festett pixelein
   // v5.88: fázisonként csak két izzó változat (közepes és fehéren izzó), átúsztatva – korábban mind a 9 hőfokozat külön
   // ~1 MB-os képet kapott (8 fázis × 9 = 72), és hűlés/melegedés közben folyamatosan újak készültek (akadozás mélyen)
   const sc=Math.min(160,Math.max(8,scl(x))),u=cl((o.heat||0)-.3,0,.9)/.9,c=o.ht!=null&&W.LVS?skn(a,sc,Math.max(0,Math.min(9,o.ht|0))):spr(a.f,a.w,a.h,sc);if(!c)return false;x.drawImage(c,a.x0,a.y0,a.w,a.h);
@@ -91,7 +91,7 @@ const VART={
   // a két forgóváz közti csuklós híd (a test alatt)
   {const a=units[0][1],b=units[1][0];x.fillStyle='#24221f';x.fillRect(a-.1,cyT-.5,b-a+.2,.34);x.strokeStyle=OL;x.lineWidth=.05;x.strokeRect(a-.1,cyT-.5,b-a+.2,.34);x.fillStyle='#4a4741';x.beginPath();x.arc((a+b)/2,cyT-.33,.13,0,7);x.fill()}
   for(let ui=0;ui<units.length;ui++){const xr=units[ui][0],xf=units[ui][1],L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=Math.max(12,Math.round(Pm/sp0)),sp=Pm/N;
-   // a görgők helye és elmozdulása → a lánc alsó szakaszának töréspontjai (a forgóváz végein 0)
+   // a görgők helye és elmozdulása -> a lánc alsó szakaszának töréspontjai (a forgóváz végein 0)
    CX[0]=xr;CZ[0]=0;for(let i=0;i<NW;i++){const k=wk+i;CX[i+1]=xr+TV.W_IN+i*(L2-2*TV.W_IN)/Math.max(1,NW-1);const z=W.SUSPB?SUSPB.z(k)*G:0;CZ[i+1]=Number.isFinite(z)?z:0;CM[i]=W.SUSP&&k<SUSP.n?SUSP.comp(k):.41}
    CX[NW+1]=xf;CZ[NW+1]=0;CN=NW+2;
    // alváz-gerenda

@@ -5,7 +5,7 @@
 W.MODS=W.MODS||[];W.MODS.push('appshell');
 const d=typeof document!=='undefined'?document:null;
 const NAT=W.NAT=W.NAT||{app:false};
-// ---- rezgés (Beállítások: S.set.hap === 0 → ki)
+// ---- rezgés (Beállítások: S.set.hap === 0 -> ki)
 NAT.hap=p=>{try{if(typeof S!=='undefined'&&S.set&&S.set.hap===0)return;if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 // ---- saját párbeszédablak
 NAT.ask=(msg,ok,fn,cancel)=>{if(!d||!d.body||!d.getElementById||!d.createElement){return fn&&fn()}
@@ -26,7 +26,7 @@ NAT.back=()=>{try{if(W.CIN&&CIN.on){CIN.exit();return true}
  if(W.ZM&&ZM.t>1){ZM.t=1;return true}}catch(e){}return false};
 // ---- iOS: nincs beforeinstallprompt, ezért rövid tipp (egyszer)
 NAT.iosHint=()=>{try{const ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios||NAT.app||navigator.standalone)return;if(localStorage.getItem('du_ios_hint'))return;
- localStorage.setItem('du_ios_hint','1');const b=d.createElement('div');b.id='iosHint';b.innerHTML='📲 Telepítéshez: <b>Megosztás ⎋ → Főképernyőhöz adás</b><button aria-label="Bezár">✕</button>';b.querySelector('button').onclick=()=>b.remove();d.body.appendChild(b);setTimeout(()=>b.remove(),14000)}catch(e){}};
+ localStorage.setItem('du_ios_hint','1');const b=d.createElement('div');b.id='iosHint';b.innerHTML='{i:install} Telepítéshez: <b>Megosztás {i:share} {i:arr} Főképernyőhöz adás</b><button aria-label="Bezár">{i:close}</button>';b.querySelector('button').onclick=()=>b.remove();d.body.appendChild(b);setTimeout(()=>b.remove(),14000)}catch(e){}};
 if(d)setTimeout(NAT.iosHint,5000);
 W.addEventListener&&W.addEventListener('appinstalled',()=>{try{NAT.app=true;if(typeof ip!=='undefined')ip=null}catch(e){}});
 // ---- háttérben: a hang áll (akku), visszatéréskor folytatódik (a játék saját visibilitychange-e a többit intézi)

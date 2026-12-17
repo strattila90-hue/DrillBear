@@ -32,10 +32,10 @@ const RT={
   while(true){const t=h.pop();if(!t)break;const[dd,k]=t;if(dd>dist.get(k)+1e-9)continue;if(pos.get(k)[1]<=E){goal=k;break}
    for(const[n,l,dir]of adj.get(k)){const nd=dd+l;if(!dist.has(n)||nd<dist.get(n)-1e-9){dist.set(n,nd);prev.set(n,[k,l,dir]);h.push(n,nd)}}}
   if(goal===null)return null;
-  const moves=[];for(let k=goal;k!==src;){const[p,l,dir]=prev.get(k);moves.push([dir,l]);k=p}moves.reverse(); // gép → felszín (a haladás iránya)
+  const moves=[];for(let k=goal;k!==src;){const[p,l,dir]=prev.get(k);moves.push([dir,l]);k=p}moves.reverse(); // gép -> felszín (a haladás iránya)
   const pre=[];const odd=sn.pd-S.depth,odx=sn.px-S.x;if(Math.abs(odx)>E)pre.push([odx>0?'R':'L',Math.abs(odx)]);if(Math.abs(odd)>E)pre.push([odd>0?'D':'U',Math.abs(odd)]);
   return pre.concat(moves)},
- // a visszaút-verem (S.tr): bázis → gép irányú lépések; a hazaút ennek a megfordítása
+ // a visszaút-verem (S.tr): bázis -> gép irányú lépések; a hazaút ennek a megfordítása
  // közvetlen akna: a gép helyétől egyenesen fel a felszínre (új járat), majd a felszínen a bázisig. Csak akkor, ha a fej minden
  // rétegen áthatol és az üzemanyag bőven elég. A becsült fúrási fogyasztás: rétegenként c.fr / fúrási sebesség.
  digPlan(){if(S.depth<=E)return null;const cap=window.BIT?BIT.cap():HD[S.u.f][1],d0=S.depth;let fuel=0,ok=true;
@@ -52,8 +52,8 @@ const RT={
   // közvetlen akna, ha jóval rövidebb a bejárt (vagy a hálózaton talált) útnál
   const dg=RT.digPlan();if(dg&&dg.len<best*.85&&S.fuel>dg.fuel*1.25+(window.calc?calc().fr*20:0)&&Math.abs(S.x)>=0){
    const sf=Math.abs(S.x)>E?[[S.x>0?'R':'L',Math.abs(S.x)]]:[];S.tr=sf.concat([['D',S.depth,'x']]);
-   msg('🧭 Legrövidebb hazaút: egyenes akna a felszínre, '+nf(dg.len,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:dg.len,dig:1}}
-  if(net&&neuN<old-1e-6){S.tr=net;msg('🧭 Legrövidebb hazaút: '+nf(neuN,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:neuN}}
+   msg('{i:compass} Legrövidebb hazaút: egyenes akna a felszínre, '+nf(dg.len,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:dg.len,dig:1}}
+  if(net&&neuN<old-1e-6){S.tr=net;msg('{i:compass} Legrövidebb hazaút: '+nf(neuN,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:neuN}}
   return null}};
 W.RT=RT;
 })(typeof window!=='undefined'?window:globalThis);

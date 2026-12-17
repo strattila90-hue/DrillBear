@@ -11,7 +11,7 @@
 W.MODS=W.MODS||[];W.MODS.push('hazhud');
 const num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 const TX={rock:'Kőzetütés-kockázat',conv:'Falösszenyomódás',gas:'Gáz',water:'Vízbetörés',hyd:'Hidraulika',leak:'Hidraulikaszivárgás',vent:'Koppints a szellőztetéshez',strip:'Veszélyjelzők'};
-const IC={rock:'⚠',conv:'◫',gas:'☁',water:'💧'};
+const IC={rock:'{i:warn}',conv:'{i:squeeze}',gas:'{i:cloud}',water:'{i:drop}'};
 const HZH={TX,HZ:10,acc:0,last:'',writes:0,
  // lámpa-szintek a megadott küszöbökkel: 0 = rejtett, 1 = figyelmeztetés, 2 = kritikus, 'w' = víz (cián)
  lamps(v){const rb=num(v.rockBurstRisk,0),cv=num(v.convergencePct,0),gp=num(v.gasPPM,0),wi=num(v.waterInflowLpm,0);
@@ -23,7 +23,7 @@ const HZH={TX,HZ:10,acc:0,last:'',writes:0,
  paused(){return W.GM?GM.paused():false},
  // 10 Hz-es ütemező: true, ha most kell frissíteni
  due(dt){const p=1/HZH.HZ;HZH.acc+=num(dt,0);if(HZH.acc+1e-9<p)return false;HZH.acc=Math.min(p,Math.max(0,HZH.acc-p));return true},
- // állapot → DOM, csak változáskor
+ // állapot -> DOM, csak változáskor
  upd(force){const v=HZH.vals(),L=HZH.lamps(v),H=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate),sh=!!(W.ANOM&&ANOM.shadow()),s=HZH.sig(L,H,sh);
   const dom=HZH.ensure();if(!force&&s===HZH.last&&!dom.fresh)return false;HZH.last=s;HZH.writes++;HZH.render(dom,L,H,sh);return true},
  ensure(){const o={fresh:false};if(typeof document==='undefined'||typeof document.getElementById!=='function')return o;

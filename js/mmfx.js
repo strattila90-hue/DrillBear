@@ -4,7 +4,7 @@
     • közép: fúrófej-kamera – a tüskés sárga fúrófej forog az alagútban, szikrák, dőlésszög-legyező, előrehaladás-számláló, fúrófej-kopás,
     • jobb fent: RPM és TEMP mutatós műszer, villogó figyelmeztetés, GÁZBETÖRÉS-kockázat; jobb lent: HIDRAULIKA + hátsó kamera a két lánctalppal,
     • alul: kezelőpult botkormánnyal, két kezelő (sárga és világoskék kobakban) izzó körvonallal, hátulról.
-   Széles kijelzőn a fülke balra, a menü jobbra kerül (ui.css: html.mmw). A régi hero() helyére lép (index.html: heroTick → hero). A minőség-szabályzót (Gov) követi. */
+   Széles kijelzőn a fülke balra, a menü jobbra kerül (ui.css: html.mmw). A régi hero() helyére lép (index.html: heroTick -> hero). A minőség-szabályzót (Gov) követi. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mmfx');

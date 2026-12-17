@@ -22,12 +22,12 @@ const SOL={hr:null,msgT:0,
   if(!SOL.can(m))return false;
   const tp=S.tr.at(-1);let mm=m;if(m==='H'){if(!tp){S.st='idle';S.mode='';return true}mm=OP[tp[0]]}
   if(mm!=='L'&&mm!=='R')return false;
-  if(!SOL.sun()){S.st='idle';S.mode='';if(SOL.msgT<=0){SOL.msgT=5;try{toast('🌙 Éjszaka a napelemek nem termelnek – várj reggelig (kb. '+SOL.wake()+').')}catch(e){}}return true}
+  if(!SOL.sun()){S.st='idle';S.mode='';if(SOL.msgT<=0){SOL.msgT=5;try{toast('{i:moon} Éjszaka a napelemek nem termelnek – várj reggelig (kb. '+SOL.wake()+').')}catch(e){}}return true}
   let c=null;try{c=calc()}catch(e){}
   const dx=DV[mm][0],back=tp&&tp[0]===OP[mm];let dist=SOL.speed(c)*dt;if(back)dist=Math.min(dist,tp[1]);
   S.mode='travel';S.x+=dx*dist;
   if(back){tp[1]-=dist;if(tp[1]<1e-6)S.tr.pop()}else if(dist>0){if(tp&&tp[0]===mm)tp[1]+=dist;else S.tr.push([mm,dist])}
-  if(!SOL.told){SOL.told=1;try{msg('☀ Napelemes tartalék-hajtás: üzemanyag nélkül is mozoghatsz a felszínen (lassan, csak nappal).',true)}catch(e){}}
+  if(!SOL.told){SOL.told=1;try{msg('{i:sun} Napelemes tartalék-hajtás: üzemanyag nélkül is mozoghatsz a felszínen (lassan, csak nappal).',true)}catch(e){}}
   return true},
  tickMsg(dt){if(SOL.msgT>0)SOL.msgT-=dt}
 };

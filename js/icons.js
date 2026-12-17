@@ -1,5 +1,5 @@
 /* DrillUp Core Quest – saját rajzolású ikonkészlet (24×24 rács, 2 px vonal, currentColor).
-   ICN(név[, osztály]) → inline SVG szöveg. Az emoji-ikonokat váltja: minden eszközön egyforma, éles, a szövegszínt követi.
+   ICN(név[, osztály]) -> inline SVG szöveg. Az emoji-ikonokat váltja: minden eszközön egyforma, éles, a szövegszínt követi.
    A lebegő vásznon lévő gombokat (filmes mód, kijelzők, fúróállomás, világítás, tanterem) is ez rendezi sorba, hogy ne takarják egymást. */
 (function(W){
 'use strict';

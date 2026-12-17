@@ -27,7 +27,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
  st:{frames:0,hit:0,build:0,fall:0},
  /* a rétegezett út feltételei: pajzsos (TBM) gép képekből, Dioráma pixel-art út */
  use(){const t=T();return !!(t&&t.ON&&!MLAY.off&&W.TBM&&TBM.on&&TBM.on()&&W.VART&&VART.ok&&VART.ok()&&VART.ok2&&VART.ok2()&&typeof document!=='undefined')},
- /* mozgó téglalap a gép egységében → sprite-képpont (a 4 sarok burkolója, ráhagyással, a pufferre vágva) */
+ /* mozgó téglalap a gép egységében -> sprite-képpont (a 4 sarok burkolója, ráhagyással, a pufferre vágva) */
  add(x0,y0,x1,y1,sw,sh,pad){if(MLAY.n>=NR)return;const a=M.a,b=M.b,c=M.c,d=M.d,e=M.e,f=M.f;
   let X=a*x0+c*y0+e,Y=b*x0+d*y0+f,mx=X,Mx=X,my=Y,My=Y;
   X=a*x1+c*y0+e;Y=b*x1+d*y0+f;if(X<mx)mx=X;if(X>Mx)Mx=X;if(Y<my)my=Y;if(Y>My)My=Y;
@@ -114,7 +114,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   if(HM)HM.post(x,W.SUSPB?SUSPB.mrot(m):m,HM.ts,HM.lit);
   if(typeof OLP!=='undefined'){OLP.ox=ox;OLP.oy=oy;OLP.fx=fx;OLP.fy=fy;OLP.fw=fw;OLP.fh=fh}
   return true},
- /* a statikus test újraépítése: rajz → réz kiegészítők → sziluett → domborítás → színezés (peremfénnyel) → körvonal */
+ /* a statikus test újraépítése: rajz -> réz kiegészítők -> sziluett -> domborítás -> színezés (peremfénnyel) -> körvonal */
  build(draw,sw,sh,fw,fh,fx,fy,tq,HM){const sx=CV.sx,ss=CV.ss,sd=CV.sd,X=g2(sx),Sg=g2(ss),Dg=g2(sd);if(!X||!Sg||!Dg)return false;
   X.clearRect(0,0,sw,sh);X.setTransform(M.a,M.b,M.c,M.d,M.e,M.f);MLAY.cur=1;try{draw(X)}finally{MLAY.cur=0}
   if(HM)HM.props(X);X.setTransform(1,0,0,1,0,0);

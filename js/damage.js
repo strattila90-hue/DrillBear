@@ -1,12 +1,12 @@
 /* Drill Up – sérülés, roncsolódás, robbanás, teljes újrakezdés és emlékhely (sírkő).
    S.dm = {t:láncleesett, c:repedt fej(ütés), m:olvadás 0..1, pend:{rec,why,t}}   S.tb = [{d:rekordmélység,t:idő,why}]
    A horpadás a páncél-állapotból (S.hp) következik, ezért javítással (hp=100) magától eltűnik.
-   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) → szúrólángok → detonáció → a játék NULLÁRÓL indul, csak a sírkő marad. */
+   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> szúrólángok -> detonáció -> a játék NULLÁRÓL indul, csak a sírkő marad. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('damage');
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a);
-const DUR={jet:1.8,end:6.2},TOMB_X=-50.5,HULL_PCT_R=13; // v5.96: a % jobb széle a bezáró ✕ (r=9) előtt
+const DUR={jet:1.8,end:6.2},TOMB_X=-50.5,HULL_PCT_R=13; // v5.96: a % jobb széle a bezáró x (r=9) előtt
 const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
  st(){const d=S.dm=(S.dm&&typeof S.dm==='object')?S.dm:{};d.t=d.t?1:0;d.c=d.c?1:0;d.m=cl(+d.m||0,0,1);return d},
  dent(){return cl((100-(S.hp==null?100:S.hp))/100,0,1)},
@@ -29,11 +29,11 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(S.hp>=99.9){if(D.t||D.c||D.m){D.t=0;D.c=0;D.m=0}DMG.lastHp=100;DMG.P.length=0;return}
   const hp=S.hp,dh=DMG.lastHp-hp;DMG.lastHp=hp;
   // ütés / hirtelen sérülés: repedt fej, lehullott lánc
-  if(dh>6){D.c=1;if(!D.t&&Math.random()<.5+dh/30){D.t=1;msg('⛓ Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.')}DMG.spawn('spark',R(-9,-2),R(-1.6,1.4),14)}
+  if(dh>6){D.c=1;if(!D.t&&Math.random()<.5+dh/30){D.t=1;msg('{i:chain} Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.')}DMG.spawn('spark',R(-9,-2),R(-1.6,1.4),14)}
   const r=DMG.heatR();DMG.hot=r;
   if(r>.88){D.m=cl(D.m+(r-.88)*dt*.06,0,1)}
   // lánc: rossz állapotban mozgás közben leesik
-  if(!D.t&&hp<40&&(S.st==='L'||S.st==='R')&&Math.random()<dt*.06*(1-hp/40)){D.t=1;msg('⛓ Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.');DMG.spawn('spark',-10,1.8,10)}
+  if(!D.t&&hp<40&&(S.st==='L'||S.st==='R')&&Math.random()<dt*.06*(1-hp/40)){D.t=1;msg('{i:chain} Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.');DMG.spawn('spark',-10,1.8,10)}
   // látványelemek
   const d=DMG.dent(),run=S.st!=='idle';
   if(d>.28&&Math.random()<dt*(2+d*9))DMG.spawn('smoke',R(-10.5,-3),-1.5,1);
@@ -82,9 +82,9 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    else if(p.k==='spark'){x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(255,${230-u*100|0},120,${1-u})`;x.lineWidth=.045;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.05,p.y-p.vy*.05);x.stroke();x.globalCompositeOperation='source-over'}
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
- explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése (📼 Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
+ explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
   DMG.B={t:0,x:S.x,d:S.depth,f:(typeof hf!=='undefined'&&hf<0)?-1:1,deb:[],puf:[],sp:[],jets:[[R(-9,-3),-1.5,-1.57+R(-.5,.5)],[R(-10,-4),1.4,1.57+R(-.5,.5)],[-.4,R(-.7,.7),R(-.4,.4)]],blast:0};
-  S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg('🔥 A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
+  S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg('{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
  snd(){try{if(!AC||!S.set.vol)return;const t=AC.currentTime,v=S.set.vol/100,len=2.4,b=AC.createBuffer(1,AC.sampleRate*len|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2.2);
   const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(90,t+len);const g=AC.createGain();g.gain.value=.9*v;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
   const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(24,t+1.2);og.gain.setValueAtTime(.8*v,t);og.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+1.4)}catch(e){}},
@@ -109,11 +109,11 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(W.NET){NET.falling=false;NET.vz=0;NET.shake=0}try{W.BIT&&BIT.reset();W.DEP&&DEP.reset()}catch(e){}
   try{if(window.Save&&Save.fill){}}catch(e){}
   try{save()}catch(e){}try{view()}catch(e){}
-  msg('🪦 Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(W.BB&&BB.get())setTimeout(()=>{try{msg('📼 A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
+  msg('{i:skull} Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(W.BB&&BB.get())setTimeout(()=>{try{msg('{i:tape} A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
  // ---- rajzolás a világban
  world(V){const x=V.x,tb=S.tb;DMG.tombR=null;
   // sírkő a műhely mellett, a felszínen
-  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: 📼 Mi történt? (blackbox.js) */}}
+  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: [tape] Mi történt? (blackbox.js) */}}
   // a robbanás a világban (a gép helyén)
   const B=DMG.B;if(B){const sx=V.SX(B.x-6*B.f),sy=V.SY(B.d),K=V.K;x.save();x.translate(sx,sy);DMG.blast(x,B,K,V);x.restore()}},
  tomb(x,sx,Y0,V,tb){const last=tb[tb.length-1],best=tb.reduce((a,b)=>Math.max(a,b.d||0),0),day=V.day==null?1:V.day;x.save();x.translate(sx,Y0);
@@ -132,7 +132,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   // tábla az előző rekordokkal
   if(tb.length>1||true){x.fillStyle='#4a3a24';x.fillRect(34,-18,2,18);x.fillStyle='#6b5434';x.fillRect(30,-30,44,13);x.strokeStyle='#2a2013';x.lineWidth=.8;x.strokeRect(30,-30,44,13);x.fillStyle='#f0e6cc';x.font='4.4px Georgia';x.textAlign='left';
    x.fillText('Előző rekord: '+DMG.fd(last.d||0),32,-24);x.fillText('Eddig '+tb.length+'× tört össze',32,-19)}
-  if(W.BB&&BB.get()){x.fillStyle='#ffe2a0';x.font='bold 5px Georgia';x.textAlign='center';x.fillText('📼 Mi történt? – koppints',24,9)}
+  if(W.BB&&BB.get()){x.fillStyle='#ffe2a0';x.font='bold 5px Georgia';x.textAlign='center';x.fillText('{i:tape} Mi történt? – koppints',24,9)}
   x.restore()},
  fd(m){m=+m||0;return m>=1000?(m/1000).toFixed(m>=1e5?0:2).replace('.',',')+' km':Math.round(m)+' m'},
  blast(x,B,K,V){const t=B.t;

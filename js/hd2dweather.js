@@ -1,7 +1,7 @@
 /* Drill Up – v6.10 Dioráma: véletlen időjárás a felszínen. Napsütés (nappal fénynyalábok, éjjel derült ég), eső, vihar
    (szél, sűrű eső, villám és mennydörgés) és havazás (a talajon megmaradó hóréteg) váltja egymást véletlenszerűen;
    egy-egy időjárás DUR másodpercig tart, a váltás TR másodperc alatt átúszik. Csak a felszín fölött látszik (a felszín
-   vonaláig), a föld alatt semmi. Az eső a gépről lemossa a sarat (HWX.wet → js/hd2dmud.js). Nyugodt képnél (CALM) nincs
+   vonaláig), a föld alatt semmi. Az eső a gépről lemossa a sarat (HWX.wet -> js/hd2dmud.js). Nyugodt képnél (CALM) nincs
    villanás. Képkockánként nincs foglalás: a csapadék előre lefoglalt Float32Array-ben él. Adatok: THEMEDATA.HWX. */
 (function(W){
 'use strict';
@@ -15,7 +15,7 @@ function pool(n){if(P&&P.length>=n*4)return P;P=new Float32Array(n*4);for(let i=
 const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
  // az időjárás erőssége (0..1) a váltást is figyelembe véve
  k(i){return (H.cur===i?1-H.f:0)+(H.nxt===i?H.f:0)},
- // mennyire esik (a sár lemosásához): eső 1, vihar 1,4 → korlátozva 1
+ // mennyire esik (a sár lemosásához): eső 1, vihar 1,4 -> korlátozva 1
  wet(){return cl(H.k(RAIN)+1.4*H.k(STORM),0,1)},
  kind(){return ['sun','rain','storm','snow'][H.nxt>=0&&H.f>.5?H.nxt:H.cur]},
  // következő időjárás súlyozott véletlennel (nem ugyanaz, mint a mostani)

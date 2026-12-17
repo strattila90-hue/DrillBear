@@ -16,7 +16,7 @@ W.GWDATA=deep({
  CORE_LI:9,                          // a külső mag rétege (folyó fém shaderrel)
  // vágott járatfal-sáv a járat két oldalán (világ-képpontban, K = 10 px/m mellett; a járat fél szélessége 22)
  TUN_HALF:22, WALL_IN:4, WALL_W:7, WALL_A:.85, WALL_DARK:.62,
- WALL_HALF:true,                     // a wall_cut.png a teljes kőoszlop: a sáv a jobb felét használja (közép → szakadozott külső perem)
+ WALL_HALF:true,                     // a wall_cut.png a teljes kőoszlop: a sáv a jobb felét használja (közép -> szakadozott külső perem)
  TUN_MAX:48,                         // egyszerre látható járatszakaszok legfeljebb (sávkészlet: 2 / szakasz)
  // ércerek a világban (core/terrain/veins.js szakaszai)
  VEIN_MAX:64, VEIN_A:[.35,.9],       // átlátszóság a fokozat (g) szerint
@@ -33,7 +33,7 @@ W.GWDATA=deep({
  },
  CALM_RATE:0,                        // Nyugodt kép: a shaderek ideje áll (0) – nincs hullámzás és lüktetés
  DT_MAX:.1,                          // egy képkocka legfeljebb ennyi időt léptet a shaderekben (háttérből visszatérve nincs ugrás)
- // önvédelem: ha a WebGL→Canvas2D beillesztés tartósan lassú (szoftveres 2D vászon, CPU-s visszaolvasás), visszaváltás Canvas2D-re
+ // önvédelem: ha a WebGL->Canvas2D beillesztés tartósan lassú (szoftveres 2D vászon, CPU-s visszaolvasás), visszaváltás Canvas2D-re
  SLOW_MS:8,                          // a beillesztés mozgóátlagának felső határa (ms; a 16,7 ms-os képkocka fele)
  SLOW_N:180,                         // ennyi képkocka után dönt (≈3 s 60 FPS-en; az indulási tüskék nem számítanak)
  SLOW_K:.05,                         // a mozgóátlag súlya

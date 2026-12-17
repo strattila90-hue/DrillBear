@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – csörlős felhúzás (WIN).
-   A föld alól a gép nem fúr / nem fordul felfelé, és nem járja végig a bejárt utat: a ⌂ (Felszín) vagy a ▲ gombra
+   A föld alól a gép nem fúr / nem fordul felfelé, és nem járja végig a bejárt utat: a [home] (Felszín) vagy a [up] gombra
    a mentődaru leengedi a drótkötelet, a horog a gép farkát fogja meg, és a gépet ott, ahol van, függőlegesen, orral lefelé lógva
-   felhúzza a terep felszínére (dombon is). Fent a daru a hidraulikus felállítóval vízszintesre forgatja és lefekteti; a ⌂ innen a felszínen vezet haza.
+   felhúzza a terep felszínére (dombon is). Fent a daru a hidraulikus felállítóval vízszintesre forgatja és lefekteti; a [home] innen a felszínen vezet haza.
    • A csörlőt a bázis hajtja: nem fogy üzemanyag; az idő a távolsággal nő (3–10 s).
    • A rakomány a gépen marad (a Depóban eladható). A bejárt alagutak megmaradnak.
    • Rajz: két szálas acélkötél a farok fölött egyenesen felfelé (a daru gerendájáig, vagy a kép tetejéig), horog, csigatest. */
@@ -22,7 +22,7 @@ const WIN={seq:null,
   // a gép a horgon orral lefelé lóg: a "D" irány képe (függőleges, a fej lent)
   S.tr=[['U',S.depth]];S.st='H';S.mode='';if(W.HYD)HYD.pose=1;
   try{aInit()}catch(e){}WIN.snd(dur/1000);
-  try{toast('🪝 Csörlő: a mentődaru drótkötele a farkánál fogva felhúzza a gépet a felszínre…')}catch(e){}
+  try{toast('{i:hook} Csörlő: a mentődaru drótkötele a farkánál fogva felhúzza a gépet a felszínre…')}catch(e){}
   return true}catch(e){WIN.seq=null;return false}},
  snd(d){try{if(typeof hiss==='function')hiss(.35);if(typeof clank==='function')clank(.55);if(W.MX&&MX.hum)MX.hum(70,120,Math.min(9,d),.1,9,.2)}catch(e){}},
  // a step() elején hívja: igaz = a csörlő mozgatja a gépet
@@ -46,7 +46,7 @@ const WIN={seq:null,
  // a felszíni hazaút (a lefektetés előtt beállítva, így megszakítás / újratöltés után is megvan)
  trail(){const X=W.PAD?PAD.X:0,d=S.x-X;S.tr=Math.abs(d)>.5?[[d>0?'R':'L',Math.abs(d)]]:[]},
  done(){WIN.post=0;WIN.trail();const d=S.x-(W.PAD?PAD.X:0);S.st='idle';S.mode='';
-  try{msg(S.tr.length?'🪝 A gép a felszínen – a ⌂ innen a felszínen vezet haza ('+Math.round(Math.abs(d))+' m).':'☀ Hazaértél a bázisra!')}catch(e){}},
+  try{msg(S.tr.length?'{i:hook} A gép a felszínen – a {i:home} innen a felszínen vezet haza ('+Math.round(Math.abs(d))+' m).':'{i:sun} Hazaértél a bázisra!')}catch(e){}},
  // rajz: kötél a farok fölött függőlegesen fel (a daru gerendájáig, ha látszik), horog a farkon
  draw(V){const q=WIN.seq;if(!q||!V.lw)return;const x=V.x,K=V.K||10,t=V.lw(-13.5,0),top=-20;
   x.save();x.lineCap='round';

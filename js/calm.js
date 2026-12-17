@@ -27,7 +27,7 @@ const CALM={
   if(CALM.st.parentNode!==document.head||document.head.lastChild!==CALM.st)document.head.appendChild(CALM.st)},
  set(v){CALM.v=!!v;try{W.localStorage.setItem(CALM.KEY,CALM.v?'1':'0')}catch(e){}CALM.apply()},
  frame(dt){CALM._t+=dt||0;if(CALM._t<1)return;CALM._t=0;if(CALM.on())CALM.apply()},
- setHTML(){const c=CALM.on();return`<label><input type="checkbox" ${c?'checked':''} onchange="CALM.set(this.checked)"> 🕯 ${L('Nyugodt kép: villogó és pulzáló effektek kikapcsolása','Calm display: turn off flashing and pulsing effects')}</label>`}
+ setHTML(){const c=CALM.on();return`<label><input type="checkbox" ${c?'checked':''} onchange="CALM.set(this.checked)"> {i:candle} ${L('Nyugodt kép: villogó és pulzáló effektek kikapcsolása','Calm display: turn off flashing and pulsing effects')}</label>`}
 };
 W.CALM=CALM;
 // a „kevesebb mozgás” ágak a kapcsolót is kövessék

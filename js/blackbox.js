@@ -1,8 +1,8 @@
-/* DrillUp Core Quest – fekete doboz: „📼 Mi történt?” – leírja, HOGYAN és MIÉRT pusztult el (vagy veszett el) a gép.
+/* DrillUp Core Quest – fekete doboz: „[tape] Mi történt?” – leírja, HOGYAN és MIÉRT pusztult el (vagy veszett el) a gép.
    • Felvétel: másodpercenként egy minta (mélység, páncél, üzemanyag, hő- és nyomásterhelés, zuhanás, fék) az utolsó 90 mp-ről – csak memóriában.
    • A végzetes pillanatban (DMG.explode: robbanás / NET.crash: becsapódás / strand: üzemanyag) a felvétel lefagy és jelentés készül:
      mi történt, hogyan vezetett oda (idővonal, grafikon, az utolsó üzenetek), miért (a kiváltó ok számokkal), és mit tegyél legközelebb.
-   • A jelentés a mentésbe kerül (S.bb – az újrakezdést is túléli). Utána a Fúrás nézet tetején „📼 Mi történt?” gomb jelenik meg,
+   • A jelentés a mentésbe kerül (S.bb – az újrakezdést is túléli). Utána a Fúrás nézet tetején „[tape] Mi történt?” gomb jelenik meg,
      amíg meg nem nézed; később a Tudás fülön is elérhető.
    A jelentés szövege magyar vagy angol (I18N.lang szerint). */
 (function(W){
@@ -34,7 +34,7 @@ const BB={buf:[],acc:0,MAX:90,
  analyze(r){const I=r.info||{},u=r.u||{},out={title:'',what:'',how:[],why:[],tips:[]};const sh=(typeof H!=='undefined'&&H[u.h])||null,nx=(typeof H!=='undefined'&&H[(u.h|0)+1])||null;
   const at=L(fm(r.d)+' mélyen',' at '+fm(r.d)+' depth'),dur=r.ov&&r.ov.s?r.ov.s:0;
   if(r.k==='heat'){const tR=I.hT?I.Tm/I.hT:0,pR=I.hP?I.P/I.hP:0,hot=tR>=pR;
-   out.title=L('💥 A gép felrobbant – '+(hot?'túlhevült':'összenyomta a nyomás'),'💥 The machine exploded – '+(hot?'it overheated':'crushed by pressure'));
+   out.title=L('{i:blast} A gép felrobbant – '+(hot?'túlhevült':'összenyomta a nyomás'),'{i:blast} The machine exploded – '+(hot?'it overheated':'crushed by pressure'));
    out.what=L('A páncél '+at+' elvesztette a védőképességét, a gép felrobbant.','The armor lost its protection'+at+' and the machine exploded.');
    out.why.push(L('Ott a kőzet '+n0(I.Tm)+' °C forró és '+fP(I.P)+' nyomású volt, a páncélod ('+(sh?sh[0]:'?')+') legfeljebb '+n0(I.hT)+' °C-ot és '+fP(I.hP)+'-t bír.',
     'The rock there was '+n0(I.Tm)+' °C hot at '+fP(I.P)+', your armor ('+(sh?sh[0]:'?')+') withstands at most '+n0(I.hT)+' °C and '+fP(I.hP)+'.'));
@@ -42,11 +42,11 @@ const BB={buf:[],acc:0,MAX:90,
     'The '+(hot?'heat':'pressure')+' exceeded the limit by '+Math.round(Math.max(tR,pR)*100-100)+'% – the bigger the overload, the faster the armor wears.'));
    if(dur)out.how.push(L('A páncél az utolsó '+dur+' mp-ben folyamatosan túlterhelt volt (HŐTERHELÉS piros), ez alatt '+r.ov.hp+'%-ot veszített.','The armor was overloaded for the last '+dur+' s (HEAT LOAD red) and lost '+r.ov.hp+'% meanwhile.'));
    if(r.hp0<95)out.how.push(L('Már sérülten érkeztél: másfél perccel előtte a páncél csak '+n0(r.hp0)+'%-os volt.','You arrived already damaged: 90 s earlier the armor was at '+n0(r.hp0)+'% only.'));
-   out.tips.push(L('Ha a HŐTERHELÉS sáv pirosba fordul, azonnal fordulj vissza (⌂) – a páncél csak addig bírja.','When the HEAT LOAD bar turns red, head back at once (⌂) – the armor only lasts so long.'));
+   out.tips.push(L('Ha a HŐTERHELÉS sáv pirosba fordul, azonnal fordulj vissza ({i:home}) – a páncél csak addig bírja.','When the HEAT LOAD bar turns red, head back at once ({i:home}) – the armor only lasts so long.'));
    if(nx)out.tips.push(L('Fejleszd a páncélt a műhelyben: a következő ('+nx[0]+') '+n0(nx[1])+' °C-ot és '+fP(nx[2])+'-t bír.','Upgrade the armor in the Workshop: the next one ('+nx[0]+') withstands '+n0(nx[1])+' °C and '+fP(nx[2])+'.'));
    if(r.hp0<95)out.tips.push(L('Indulás előtt javíttasd 100%-ra a páncélt a műhelyben.','Repair the armor to 100% in the Workshop before you set out.'))}
   else if(r.k==='impact'){const v=+I.v||0,tol=+I.tol||0;
-   out.title=L('💥 A gép szétroncsolódott – túl gyors becsapódás','💥 The machine was wrecked – impact too fast');
+   out.title=L('{i:blast} A gép szétroncsolódott – túl gyors becsapódás','{i:blast} The machine was wrecked – impact too fast');
    out.what=L('Szabadesés után '+v.toFixed(1).replace('.',',')+' m/s sebességgel csapódtál be '+at+'; a váz és a pajzs nem bírta, a gép felrobbant.','After a free fall you hit the ground at '+v.toFixed(1)+' m/s'+at+'; the frame and armor gave in and the machine exploded.');
    out.why.push(L('A páncélod ('+(sh?sh[0]:'?')+') kb. '+tol+' m/s becsapódást visel el sérülés nélkül – a sebességed ennek '+Math.round(tol?v/tol*100:0)+'%-a volt.','Your armor ('+(sh?sh[0]:'?')+') survives about '+tol+' m/s without damage – your speed was '+Math.round(tol?v/tol*100:0)+'% of that.'));
    if(I.fd)out.why.push(L('A zuhanás '+fm(I.fd)+' hosszú volt.','The fall was '+fm(I.fd)+' long.'));
@@ -57,15 +57,15 @@ const BB={buf:[],acc:0,MAX:90,
    if(!r.abk)out.tips.push(L('Kapcsold be a beállításokban az automata fékasszisztenst: a talaj közelében magától lassít.','Turn on the automatic brake assist in Settings: it slows down near the ground by itself.'));
    if(nx)out.tips.push(L('Erősebb páncéllal ('+nx[0]+') nagyobb becsapódást is túlélsz.','A stronger armor ('+nx[0]+') survives harder impacts.'))}
   else if(r.k==='fuel'){
-   out.title=L('⛽ A gép elveszett – kifogyott az üzemanyag','⛽ The machine was lost – out of fuel');
+   out.title=L('{i:fuel} A gép elveszett – kifogyott az üzemanyag','{i:fuel} The machine was lost – out of fuel');
    out.what=L('Az üzemanyag '+at+' elfogyott; a gép a mélyben ragadt, a rakomány és a fejlesztések odavesztek (a pénzed megmaradt).','The fuel ran out'+at+'; the machine got stuck in the depths, cargo and upgrades were lost (your money was kept).');
    if(r.need>0)out.why.push(L('A visszaúthoz kb. '+n0(r.need)+' egységnyi üzemanyag kellett volna.','The way back would have needed about '+n0(r.need)+' units of fuel.'));
    const s=r.smp||[],f0=s.length?s[0].fu:0;if(f0>0)out.how.push(L('Másfél perccel előtte még '+n0(f0)+' egység volt a tartályban – a fúrás és a menet elfogyasztotta.','90 s earlier there were still '+n0(f0)+' units in the tank – drilling and driving used it up.'));
    if(!r.auto)out.how.push(L('Az automatikus visszatérés ki volt kapcsolva, így a gép nem fordult vissza a tartalék-határnál.','Automatic return was off, so the machine did not turn back at the reserve limit.'));
-   out.tips.push(L('Figyeld az ÜZEMANYAG kijelzőt: ha a visszaúthoz szükséges mennyiség közelébe ér, indulj haza (⌂).','Watch the FUEL display: when it nears what the way back needs, head home (⌂).'));
+   out.tips.push(L('Figyeld az ÜZEMANYAG kijelzőt: ha a visszaúthoz szükséges mennyiség közelébe ér, indulj haza ({i:home}).','Watch the FUEL display: when it nears what the way back needs, head home ({i:home}).'));
    if(!r.auto)out.tips.push(L('Kapcsold be a beállításokban az automatikus visszatérést – a tartalék-határnál magától hazaindul.','Turn on automatic return in Settings – it heads home by itself at the reserve limit.'));
    out.tips.push(L('Nagyobb tartály a műhelyben: hosszabb utakat bírsz ki.','A bigger tank in the Workshop lets you make longer trips.'))}
-  else{out.title=L('💥 A gép elpusztult','💥 The machine was destroyed');out.what=L(esc(r.why)+' ('+fm(r.d)+')',esc(r.why)+' ('+fm(r.d)+')')}
+  else{out.title=L('{i:blast} A gép elpusztult','{i:blast} The machine was destroyed');out.what=L(esc(r.why)+' ('+fm(r.d)+')',esc(r.why)+' ('+fm(r.d)+')')}
   if(r.k!=='fuel'){out.how.push(L('Mindent elvesztettél, a játék elölről indult. A rekordmélységed ('+fm(r.rec)+') a felszíni emlékhelyen olvasható.','You lost everything and the game restarted. Your record depth ('+fm(r.rec)+') is on the memorial at the surface.'))}
   return out},
  // ---- megjelenítés ----
@@ -75,28 +75,28 @@ const BB={buf:[],acc:0,MAX:90,
   const show=r.k==='heat';return`<svg viewBox="0 0 ${W0} ${H0}" width="100%" style="background:#0e0b07;border:1px solid #4a3a24;border-radius:8px;margin:6px 0" role="img" aria-label="${L('grafikon','chart')}">
    <line x1="0" x2="${W0}" y1="${Y(100,0,100)}" y2="${Y(100,0,100)}" stroke="#333" stroke-dasharray="3 3"/>
    ${line(p=>Y(p.hp,0,100),'#59d65a')}${show?line(p=>Y(Math.min(2,p.r),0,2),'#ff8a30'):''}${line(p=>Y(-p.d,-dMax,-dMin),'#4fb4ff')}${r.k==='fuel'?line(p=>Y(p.fu,0,Math.max(1,s[0].fu)),'#e8c040'):''}</svg>
-   <div class="mu" style="font-size:11px">${L('Utolsó','Last')} ${Math.round((t1-t0)/1000)} ${L('mp','s')}: <span style="color:#59d65a">■ ${L('páncél','armor')}</span> · <span style="color:#4fb4ff">■ ${L('mélység (lefelé)','depth (down)')}</span>${show?` · <span style="color:#ff8a30">■ ${L('hőterhelés','heat load')}</span>`:''}${r.k==='fuel'?` · <span style="color:#e8c040">■ ${L('üzemanyag','fuel')}</span>`:''}</div>`},
+   <div class="mu" style="font-size:11px">${L('Utolsó','Last')} ${Math.round((t1-t0)/1000)} ${L('mp','s')}: <span style="color:#59d65a">{i:stop} ${L('páncél','armor')}</span> · <span style="color:#4fb4ff">{i:stop} ${L('mélység (lefelé)','depth (down)')}</span>${show?` · <span style="color:#ff8a30">{i:stop} ${L('hőterhelés','heat load')}</span>`:''}${r.k==='fuel'?` · <span style="color:#e8c040">{i:stop} ${L('üzemanyag','fuel')}</span>`:''}</div>`},
  html(){const r=BB.get();if(!r)return'';const a=BB.analyze(r),dt=new Date(r.t);
-  return`<h3>📼 ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(EN()?'en-GB':'hu-HU')} · ${fm(r.d)}</span><br><button class="bbOpen" onclick="BB.open()">📼 ${L('Mi történt?','What happened?')}</button></div>`},
+  return`<h3>{i:tape} ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(EN()?'en-GB':'hu-HU')} · ${fm(r.d)}</span><br><button class="bbOpen" onclick="BB.open()">{i:tape} ${L('Mi történt?','What happened?')}</button></div>`},
  report(r){const a=BB.analyze(r),li=x=>x.length?'<ul style="margin:4px 0 8px 18px;padding:0">'+x.map(t=>'<li style="margin:3px 0">'+esc(t)+'</li>').join('')+'</ul>':'';
-  return`<button class="bbX" onclick="BB.close()" aria-label="${L('Bezár','Close')}">✕</button><h3 style="margin:0 28px 6px 0">📼 ${L('Mi történt?','What happened?')}</h3>
+  return`<button class="bbX" onclick="BB.close()" aria-label="${L('Bezár','Close')}">{i:close}</button><h3 style="margin:0 28px 6px 0">{i:tape} ${L('Mi történt?','What happened?')}</h3>
   <div style="font-weight:bold;color:#ffcf6a;margin-bottom:4px">${esc(a.title)}</div><div>${esc(a.what)}</div>
   ${BB.chart(r)}
-  ${a.how.length?`<h4 style="margin:8px 0 2px">🎞 ${L('Hogyan történt','How it happened')}</h4>${li(a.how)}`:''}
-  ${a.why.length?`<h4 style="margin:8px 0 2px">🔍 ${L('Miért','Why')}</h4>${li(a.why)}`:''}
-  ${a.tips.length?`<h4 style="margin:8px 0 2px">💡 ${L('Legközelebb','Next time')}</h4>${li(a.tips)}`:''}
+  ${a.how.length?`<h4 style="margin:8px 0 2px">{i:film} ${L('Hogyan történt','How it happened')}</h4>${li(a.how)}`:''}
+  ${a.why.length?`<h4 style="margin:8px 0 2px">{i:lens} ${L('Miért','Why')}</h4>${li(a.why)}`:''}
+  ${a.tips.length?`<h4 style="margin:8px 0 2px">{i:bulb} ${L('Legközelebb','Next time')}</h4>${li(a.tips)}`:''}
   ${r.log&&r.log.length?`<details><summary class="mu">${L('Az utolsó üzenetek','Last messages')}</summary><div class="mu" style="font-size:11px">${r.log.map(esc).join('<br>')}</div></details>`:''}
   <div style="text-align:center;margin-top:10px"><button onclick="BB.close()">${L('Értem','Got it')}</button></div>`},
  open(){const r=BB.get();if(!r||typeof document==='undefined'||!document.createElement)return false;let m=document.getElementById&&document.getElementById('bbM');
   if(!m){m=document.createElement('div');m.id='bbM';m.className='upM';m.setAttribute&&m.setAttribute('role','dialog');if(m.addEventListener)m.addEventListener('click',e=>{if(e.target===m)BB.close()});m.style.zIndex='9600';m.style.paddingBottom='calc(74px + env(safe-area-inset-bottom))';document.body.appendChild(m)}
   m.innerHTML='<div class="upBox" style="position:relative;max-height:calc(100% - 8px)">'+BB.report(r)+'</div>';m.style.display='flex';r.seen=1;try{save()}catch(e){}BB.ui();return true},
  close(){try{const m=document.getElementById('bbM');if(m)m.style.display='none'}catch(e){}},
- // a „📼 Mi történt?” gomb a Fúrás nézetben, amíg a jelentést meg nem nézted
+ // a „[tape] Mi történt?” gomb a Fúrás nézetben, amíg a jelentést meg nem nézted
  ui(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;const r=BB.get(),on=!!(r&&!r.seen&&(typeof tab==='undefined'||tab===0)&&!document.getElementById('mm')&&!(W.DMG&&DMG.B));
   let b=document.getElementById('bbB');if(!on){if(b)b.style.display='none';return}
   if(!b){b=document.createElement('button');b.id='bbB';b.type='button';b.addEventListener('click',e=>{e.stopPropagation();BB.open()});document.body.appendChild(b);
    const st=document.createElement('style');st.textContent='#bbB{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 158px);transform:translateX(-50%);z-index:8600;padding:9px 16px;border-radius:22px;border:1px solid #e8b84a;background:linear-gradient(#5a3a12,#2a1a08);color:#ffe2a0;font:bold 15px var(--hd-font);box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 0 rgba(232,184,74,.6);animation:bbP 1.8s infinite}@keyframes bbP{70%{box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 12px rgba(232,184,74,0)}}#bbM .bbX{position:absolute;right:10px;top:8px;background:none;border:0;color:#e8d9b8;font-size:20px}';(document.head||document.body).appendChild(st)}
-  b.textContent='📼 '+L('Mi történt?','What happened?');b.style.display='block'}
+  b.textContent='{i:tape} '+L('Mi történt?','What happened?');b.style.display='block'}
 };
 W.BB=BB;
 // koppintás a sírkőre (felszín, a műhely mellett): a legutóbbi jelentés megnyitása

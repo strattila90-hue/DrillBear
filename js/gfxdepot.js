@@ -3,9 +3,9 @@
    és csak ha mind a 12 kép betöltődött (a depó első megnyitásakor kéri őket); addig és hiba esetén a Canvas2D-dioráma marad.
    Felépítés (a C2D depó rajzrendjét követi):
     1. MOZDULATLAN RÉTEG – egy RenderTexture-be sül (lépcsős léptékkel; újra csak lépték-, szint-, lámpa- vagy appváltáskor):
-       talaj-csempék (beton, placc, földsáv, zúzottkő-ágy; világhoz rögzített UV) → hátsó fák → a C2D épületek nagy felbontású képe
-       (HDEP.bakeStatic: kerítés, konténerudvar, iroda, sín, műhely, szalagváz, kosz, toronydaru) → lámpaoszlopok → üzem (garat, törő,
-       hajtófej) → ládák → fúrógép → első fák.
+       talaj-csempék (beton, placc, földsáv, zúzottkő-ágy; világhoz rögzített UV) -> hátsó fák -> a C2D épületek nagy felbontású képe
+       (HDEP.bakeStatic: kerítés, konténerudvar, iroda, sín, műhely, szalagváz, kosz, toronydaru) -> lámpaoszlopok -> üzem (garat, törő,
+       hajtófej) -> ládák -> fúrógép -> első fák.
     2. KÉPKOCKÁNKÉNT – fű háttér, a sütött réteg (eltolva, nagyítva), halom, szalag (UV-görgetés), munkások (8 fázis, 4 irány, vetett árnyék),
        mozdony (forgó kerekekkel) és kocsik, a vágányon túli fák. Egy render, egy drawImage a depó vásznára.
    A C2D a Pixi-kép fölé rajzolja a finom mozgó részeket (ércrögök, rakomány, lendkerekek, gőz, gém, zárjelző), a napszak-színezést,

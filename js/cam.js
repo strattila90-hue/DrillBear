@@ -2,7 +2,7 @@
    • Alapfókusz: a jármű KÖZEPE van a kép közepén (nem a fúrófej csúcsa) – a kamera simán követi az irányt és a dőlést.
    • Távolabbi nézet: a minitérképre koppintva (vagy CAM.toggle()) a világ nagyobb területe látszik (0,55×), a kijelzők normál méretűek maradnak.
    • Minitérkép: a bázis, a felszín, a bejárt járatok, a felfedezett barlangok és a gép helye; ~4×/s frissül (olcsó).
-   Beállítás: S.set.far (1 = távoli nézet), a 👁 menüből elrejthető ('map'). */
+   Beállítás: S.set.far (1 = távoli nézet), a [eye] menüből elrejthető ('map'). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('cam');
@@ -38,7 +38,7 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
  far(){try{return S.set&&S.set.far===1}catch(e){return false}},
  // a rajzoló ezt kérdezi: a világ kicsinyítése (1 = normál)
  zoom(){return CAM.z},
- toggle(){try{S.set.far=CAM.far()?0:1;if(W.FEEL)FEEL.hap(10);toast(CAM.far()?'🔭 Távoli nézet':'🎯 Közeli nézet')}catch(e){}CAM.ui(true)},
+ toggle(){try{S.set.far=CAM.far()?0:1;if(W.FEEL)FEEL.hap(10);toast(CAM.far()?'{i:tele} Távoli nézet':'{i:target} Közeli nézet')}catch(e){}CAM.ui(true)},
  // képkockánként: a zoom simítása és a jármű közepének a kép közepére tolása (az előző képkocka szöge szerint)
  step(dt){const zt=CAM.target(dt),rate=zt<.9||CAM.z<.9?Z_FAR:zt<CAM.z?Z_OUT:Z_IN;CAM.z+=(zt-CAM.z)*Math.min(1,dt*rate);if(Math.abs(zt-CAM.z)<.002)CAM.z=zt;
   let a=0,sc=1;try{a=typeof ang!=='undefined'?ang:0;sc=typeof yaw!=='undefined'?Math.cos(yaw):1}catch(e){}
@@ -82,5 +82,5 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
 };
 W.CAM=CAM;
 if(W.on){let mt=0,ut=0;on('frame',dt=>{try{CAM.step(Math.min(dt||.016,.1));ut+=dt;if(ut>.5){ut=0;CAM.ui()}mt+=dt;if(mt>.25){mt=0;CAM.draw()}}catch(e){if(W.DBG)DBG.err='cam: '+(e.message||e)}})}
-if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.map)PN.NAMES.map=['🗺','Minitérkép']}catch(e){}},0);
+if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.map)PN.NAMES.map=['{i:map}','Minitérkép']}catch(e){}},0);
 })(typeof window!=='undefined'?window:globalThis);

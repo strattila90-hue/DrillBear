@@ -1,4 +1,4 @@
-/* DrillUp Core Quest – lánctalp-fejlesztés (Műhely → Lánctalp fül) és a kettéosztott futómű.
+/* DrillUp Core Quest – lánctalp-fejlesztés (Műhely -> Lánctalp fül) és a kettéosztott futómű.
    • A gépnek két lánctalp-egysége van (hátsó és első forgóváz), a csuklós szakasz alatt réssel – a rajz (vart.js) ezt kérdezi le: TRK.units().
    • Összetétel (anyag): tapadás, kopásállóság, felszíni sebesség, hőtűrés. Sorban vásárolható; a Tűzhegy lángjában kovácsolt lánctalpat
      nem lehet megvenni: a Hamuúr adja ajándékba (TRK.gift()), utána a Műhelyben öt szinten tovább kovácsolható.
@@ -45,40 +45,40 @@ const TRK={MAT,SKIN,FORGE,
  // ---- vásárlás ----
  isBase(){try{return!!base()}catch(e){return false}},
  disc(){return W.SRF?SRF.disc('ws'):1},
- buy(i){const o=TRK.st(),m=MAT[i];if(!m||m.ash)return;if(o.own.includes(i)){o.m=i;TRK.done('🛞 '+tr('Felszerelve')+': '+tr(m.n));return}
+ buy(i){const o=TRK.st(),m=MAT[i];if(!m||m.ash)return;if(o.own.includes(i)){o.m=i;TRK.done('{i:track} '+tr('Felszerelve')+': '+tr(m.n));return}
   if(!TRK.isBase())return toast(tr('A lánctalpat csak a bázison lehet cserélni.'));const p=Math.round(m.p*TRK.disc());if(S.cash<p)return toast(tr('Nincs elég pénzed.'));
-  if(i>0&&!o.own.includes(i-1))return toast(tr('Előbb az előző anyagot kell beszerezni.'));S.cash-=p;o.own.push(i);o.m=i;S.tk=0;TRK.done('🛞 '+tr('Új lánctalp')+': '+tr(m.n))},
+  if(i>0&&!o.own.includes(i-1))return toast(tr('Előbb az előző anyagot kell beszerezni.'));S.cash-=p;o.own.push(i);o.m=i;S.tk=0;TRK.done('{i:track} '+tr('Új lánctalp')+': '+tr(m.n))},
  forge(){const o=TRK.st();if(!o.ash||o.lv>=FORGE.length)return;if(!TRK.isBase())return toast(tr('Kovácsolni csak a bázison lehet.'));const p=Math.round(FORGE[o.lv]*TRK.disc());if(S.cash<p)return toast(tr('Nincs elég pénzed.'));
-  S.cash-=p;o.lv++;o.m=4;TRK.flash=1;TRK.done('🔥 '+tr('Lánctalp átkovácsolva')+' · '+o.lv+'/'+FORGE.length)},
- skinSet(i){const o=TRK.st(),s=SKIN[i];if(!s)return;if(s.ash&&!o.ash)return;if(!o.sko.includes(i)){const p=s.p||0;if(S.cash<p)return toast(tr('Nincs elég pénzed.'));S.cash-=p;o.sko.push(i)}o.sk=i;TRK.done('🎨 '+tr('Lánctalp kinézet')+': '+tr(s.n))},
+  S.cash-=p;o.lv++;o.m=4;TRK.flash=1;TRK.done('{i:flame} '+tr('Lánctalp átkovácsolva')+' · '+o.lv+'/'+FORGE.length)},
+ skinSet(i){const o=TRK.st(),s=SKIN[i];if(!s)return;if(s.ash&&!o.ash)return;if(!o.sko.includes(i)){const p=s.p||0;if(S.cash<p)return toast(tr('Nincs elég pénzed.'));S.cash-=p;o.sko.push(i)}o.sk=i;TRK.done('{i:palette} '+tr('Lánctalp kinézet')+': '+tr(s.n))},
  done(m){try{msg(m)}catch(e){}try{if(W.clank)clank(.5)}catch(e){}try{save()}catch(e){}try{view()}catch(e){}},
  // ---- a Hamuúr ajándéka ----
  gift(){const o=TRK.st();if(o.ash)return false;o.ash=1;if(!o.own.includes(4))o.own.push(4);o.m=4;if(!o.sko.includes(5))o.sko.push(5);o.sk=5;S.tk=0;TRK.flash=1;
-  try{msg('🎁 '+tr('A Hamuúr ajándéka')+': '+tr('Tűzhegy lángjában kovácsolt lánctalp')+' – '+tr('felszerelve. A Műhely → Lánctalp fülön tovább kovácsolható.'))}catch(e){}try{save()}catch(e){}return true},
+  try{msg('{i:gift} '+tr('A Hamuúr ajándéka')+': '+tr('Tűzhegy lángjában kovácsolt lánctalp')+' – '+tr('felszerelve. A Műhely {i:arr} Lánctalp fülön tovább kovácsolható.'))}catch(e){}try{save()}catch(e){}return true},
  // ---- műhely-fül ----
  html(){const o=TRK.st(),b=TRK.isBase(),k=TRK.disc(),m=TRK.mat(),sk=TRK.skin(),pc=v=>Math.round((v-1)*100);
-  let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya → nincs görgetés) */
+  let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya -> nincs görgetés) */
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
-  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b>${W.LVB?LVB.html({lv:o.m+1,max:MAT.length,tag:(()=>{try{const wv=W.WEAR?Math.round(WEAR.tk()*100):0;return L2('kopás','wear')+' '+wv+'%'}catch(e){return ''}})(),k:(()=>{try{const wv=W.WEAR?WEAR.tk():0;return wv>.6?'bad':wv>.3?'warn':'ok'}catch(e){return ''}})(),cls:'tkLvb'}):''}<span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot ✔'):''}</span></div>
+  let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>{i:track} ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b>${W.LVB?LVB.html({lv:o.m+1,max:MAT.length,tag:(()=>{try{const wv=W.WEAR?Math.round(WEAR.tk()*100):0;return L2('kopás','wear')+' '+wv+'%'}catch(e){return ''}})(),k:(()=>{try{const wv=W.WEAR?WEAR.tk():0;return wv>.6?'bad':wv>.3?'warn':'ok'}catch(e){return ''}})(),cls:'tkLvb'}):''}<span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot {i:check}'):''}</span></div>
   <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
   if(W.WEAR&&!wNew)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
   let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
-   let btn;if(cur)btn=`<button class="b" disabled>✔ ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
-   else if(q.ash)btn=`<button class="b" disabled>🔒 ${tr('Csak ajándékba')}</button>`;else btn=`<button class="b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
+   let btn;if(cur)btn=`<button class="b" disabled>{i:check} ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
+   else if(q.ash)btn=`<button class="b" disabled>{i:lock} ${tr('Csak ajándékba')}</button>`;else btn=`<button class="b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
    const row=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
    <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopásarány')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
    if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))rows+=row;else{later+=row;nl++}});
   h+=`<div class="tkList">${rows}</div>`;
   h+='<div class="tkMore">';
-  if(later)h+=BP.acc('tlater',`🔒 <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
+  if(later)h+=BP.acc('tlater',`{i:lock} <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
   if(o.ash){const nx=FORGE[o.lv],p=nx?Math.round(nx*k):0;
-   h+=`<div class="card tkForge"><b>🔥 ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
-   ${nx?`<button class="b g" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} ✔</b></div>`}</div>`}
+   h+=`<div class="card tkForge"><b>{i:flame} ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
+   ${nx?`<button class="b g" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} {i:check}</b></div>`}</div>`}
   const skH=`<div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
-   return`<button class="tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'✔':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
-  h+=W.BP&&BP.acc?BP.acc('skin',`🎨 <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
+   return`<button class="tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'{i:check}':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
+  h+=W.BP&&BP.acc?BP.acc('skin',`{i:palette} <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
   h+='</div>';
   if(!b)h+=`<div class="mu bad">${tr('Anyagcsere és kovácsolás csak a bázison.')}</div>`;
   return h},

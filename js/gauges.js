@@ -3,7 +3,7 @@
    háttérlemez nélkül, a felirat domború rézbetű; a kör mindig a lehető legnagyobb, így nincs üres hézag.
    Üzemanyag (szintjelző cső), nyomás, hőmérséklet, raktár, motor (fordulat), generátor (terhelés). A számlapok egyszer, előre rajzolódnak
    (méretváltáskor újra), képkockánként csak a mutató mozog – rugózva, mechanikusan, járó motornál enyhe remegéssel.
-   Érintés: motor → be/ki, generátor → be/ki, üzemanyag → tankolás a bázison, raktár → Raktár panel, nyomás/hőmérséklet → Adatok panel. */
+   Érintés: motor -> be/ki, generátor -> be/ki, üzemanyag -> tankolás a bázison, raktár -> Raktár panel, nyomás/hőmérséklet -> Adatok panel. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gauges');
@@ -13,14 +13,14 @@ const safe=f=>{try{const v=f();return isFinite(v)?v:0}catch(e){return 0}};
 // műszerek: típus, felirat, értékfüggvény (0..1), skála-feliratok, piros zóna kezdete (0..1), kijelzett érték szövege
 const DEF=[
  {k:'fuel',t:'tube',lab:'ÜZEMANYAG',sh:'ÜZEM.',v:()=>safe(()=>S.fuel/Math.max(1e-9,tank())),warnLow:.15},
- {k:'spg',t:'tube',lab:'PORGEN.',sh:'PORG.',c:['#0b3350','#7fd8ff'],v:()=>safe(()=>W.SPG?cl(S.fuel/SPG.goal(),0,1)*(SPG.glow>.05||SPG.need()?1:0):0),lamp:()=>safe(()=>W.SPG&&SPG.glow>.05?1:0),tap:()=>{try{const p=W.SPG?Math.round(cl(S.fuel/SPG.goal(),0,1)*100):0;toast(W.SPG&&SPG.need()?'🌀 Porszemcse-generátor: tölt, '+p+'% – utána a gép magától indul.':'🌀 Porszemcse-generátor: pihen (csak akkor dolgozik, ha minden üzemanyag elfogyott).')}catch(e){}}},
+ {k:'spg',t:'tube',lab:'PORGEN.',sh:'PORG.',c:['#0b3350','#7fd8ff'],v:()=>safe(()=>W.SPG?cl(S.fuel/SPG.goal(),0,1)*(SPG.glow>.05||SPG.need()?1:0):0),lamp:()=>safe(()=>W.SPG&&SPG.glow>.05?1:0),tap:()=>{try{const p=W.SPG?Math.round(cl(S.fuel/SPG.goal(),0,1)*100):0;toast(W.SPG&&SPG.need()?'{i:vortex} Porszemcse-generátor: tölt, '+p+'% – utána a gép magától indul.':'{i:vortex} Porszemcse-generátor: pihen (csak akkor dolgozik, ha minden üzemanyag elfogyott).')}catch(e){}}},
  {k:'pres',t:'round',rim:'steel',lab:'NYOMÁS',unit:'MPa',v:()=>safe(()=>lg(lerp(PT,Math.max(0,S.depth))*1000,360000)),sc:['0','10','1k','100k'],sp:[0,lg(10,360000),lg(1000,360000),lg(1e5,360000)],red:.82},
  {k:'temp',t:'round',rim:'brass',lab:'HŐMÉRSÉKLET',unit:'°C',v:()=>safe(()=>{const d=Math.max(0,S.depth);const T=W.VOL?VOL.tm(S.x,d,lerp(TT,d)):lerp(TT,d);return Math.sqrt(Math.max(0,T)/6000)}),sc:['0','200','1500','6000'],sp:[0,Math.sqrt(200/6000),Math.sqrt(1500/6000),1],red:.78},
  {k:'cargo',t:'olive',lab:'RAKTÁR',v:()=>safe(()=>{const c=W.DEP&&DEP.room?1-DEP.room()/Math.max(1,cap()):cargoKg()/Math.max(1,cap());return c}),red:.88},
  {k:'eng',t:'round',rim:'steel',lab:'MOTOR',unit:'×1000/p',v:()=>safe(()=>W.ENG?ENG.rpm/1.25:0),sc:['0','1','2','3'],red:.84,tap:()=>W.PW&&PW.toggleEng()},
  {k:'bit',t:'olive',lab:'FÚRÓFEJ',v:()=>safe(()=>(S.hw||0)/100),red:.8,tap:()=>{try{shT('head')}catch(e){}}},
  {k:'gen',t:'olive',lab:'GENERÁTOR',v:()=>safe(()=>W.GEN&&GEN.running()?cl(GEN.lf,0,1):0),red:.9,lamp:()=>safe(()=>W.GEN&&GEN.running()?1:0),tap:()=>W.PW&&PW.toggleGen()}];
-const K=k=>DEF.find(d=>d.k===k);K('fuel').tap=()=>{try{if(typeof base==='function'&&base())fill(1);else toast('⛽ Tankolni a bázison lehet (⌂).')}catch(e){}};
+const K=k=>DEF.find(d=>d.k===k);K('fuel').tap=()=>{try{if(typeof base==='function'&&base())fill(1);else toast('{i:fuel} Tankolni a bázison lehet ({i:home}).')}catch(e){}};
 K('cargo').tap=()=>{try{shT('store')}catch(e){}};K('pres').tap=K('temp').tap=()=>{try{shT('info')}catch(e){}};
 const GAU={DEF,val:{},vel:{},faces:{},key:'',
  ui(keys,cls){const L=keys?keys.map(k=>DEF.find(d=>d.k===k)).filter(Boolean):DEF;return`<div class="gauges ${cls||''}">`+L.map(d=>`<canvas class="gi gi-${d.t}" data-k="${d.k}" role="button" aria-label="${d.lab}"></canvas>`).join('')+'</div>'}};

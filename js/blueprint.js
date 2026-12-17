@@ -69,11 +69,11 @@ function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min
 function svc(){const b=base(),d=calc(),dis=b?'':'disabled',pc=v=>Math.max(0,Math.min(100,Math.round(v)));
  const row=(ic,l,st,p,btns)=>`<div class="wsR"><div class="wsRl"><b>${ic} ${l}</b><span class="mu">${st}</span><i class="wsRb"><i style="width:${pc(p)}%"></i></i></div><div class="wsRb2">${btns}</div></div>`;
  let h=b?'':'<div class="card bad">A fejlesztés és a szerviz csak a bázison (a felszínen) érhető el.</div>';
- h+=`<div class="card wsS">`+row('⛽',`Tankolás <small class="mu">(${d.f.n}, ${ft(d.f.p*(W.SRF?SRF.disc('fu'):1))}/kg)</small>`,`${fk(S.fuel)} / ${fk(tank())}`,S.fuel/tank()*100,`<button class="b g" ${dis} onclick="fill(.25)">+25%</button><button class="b" ${dis} onclick="fill(1)">Tele</button>`);
- if(W.GEN){const g=GN[S.u.g],f=F[g[3]];if(g[4])h+=row('⚡',`Generátor <small class="mu">(${f.n}, ${ft(f.p)}/kg)</small>`,`${fk(S.gf)} / ${fk(g[4])}`,S.gf/g[4]*100,`<button class="b g" ${dis} onclick="GEN.fill(.25)">+25%</button><button class="b" ${dis} onclick="GEN.fill(1)">Tele</button>`)}
- return h+row('🔧','Páncél',`${nf(S.hp,1)}%`,S.hp,`<button class="b" ${b&&S.hp<100?'':'disabled'} onclick="repair()">Javítás – ${ft(BP.armC())}</button>`)+'</div>'}
+ h+=`<div class="card wsS">`+row('{i:fuel}',`Tankolás <small class="mu">(${d.f.n}, ${ft(d.f.p*(W.SRF?SRF.disc('fu'):1))}/kg)</small>`,`${fk(S.fuel)} / ${fk(tank())}`,S.fuel/tank()*100,`<button class="b g" ${dis} onclick="fill(.25)">+25%</button><button class="b" ${dis} onclick="fill(1)">Tele</button>`);
+ if(W.GEN){const g=GN[S.u.g],f=F[g[3]];if(g[4])h+=row('{i:bolt}',`Generátor <small class="mu">(${f.n}, ${ft(f.p)}/kg)</small>`,`${fk(S.gf)} / ${fk(g[4])}`,S.gf/g[4]*100,`<button class="b g" ${dis} onclick="GEN.fill(.25)">+25%</button><button class="b" ${dis} onclick="GEN.fill(1)">Tele</button>`)}
+ return h+row('{i:wrench}','Páncél',`${nf(S.hp,1)}%`,S.hp,`<button class="b" ${b&&S.hp<100?'':'disabled'} onclick="repair()">Javítás – ${ft(BP.armC())}</button>`)+'</div>'}
 const pips=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s class="${n<=i?'on':''}${n===i?' cur':''}"></s>`;return o};
-const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)}</b> → <b style="color:var(--c)">${nf(b)}</b> ${u}${d>0?` <span class="ok">(+${nf(d)}${p!==null?' · +'+p+'%':''})</span>`:''}`};
+const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)}</b> {i:arr} <b style="color:var(--c)">${nf(b)}</b> ${u}${d>0?` <span class="ok">(+${nf(d)}${p!==null?' · +'+p+'%':''})</span>`:''}`};
 // összevető tábla: a p.st() „ · ”-tal tagolt értékeit a p.lab címkékkel párosítja
 const vals=(p,e)=>String(p.st(e)).split(' · ');
 function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>'+L('Most','Now')+'</th>'+(b?'<th>'+L('Következő','Next')+'</th>':'')+'</tr>';
@@ -88,25 +88,25 @@ const dots=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s${n<=i?' class="on"':''
 // ---- gyorsszerviz: minden javítás / tankolás egy gombbal (a Műhely minden alfülén) ----
 BP.armC=()=>(100-S.hp)*2e3*ARMK()*(W.SRF?SRF.disc('ws'):1);
 BP.svcList=function(){const L=[],add=(k,ic,l,need,c,fn,tab)=>{if(need)L.push({k,ic,l,c:Math.max(0,Math.round(c)),fn,tab})};
- try{add('h','🛡','páncél '+Math.round(S.hp)+'%',S.hp<99.95,BP.armC(),()=>repair(),'k')}catch(e){}
- try{const f=calc().f,miss=tank()-S.fuel;add('t','⛽','tank '+Math.round(S.fuel/tank()*100)+'%',miss>tank()*.005,miss*f.p*(W.SRF?SRF.disc('fu'):1),()=>fill(1),'k')}catch(e){}
- try{if(W.BIT&&BIT.rc)add('f','🔩','fúrófej kopás '+Math.round(S.hw)+'%',S.hw>.5,BIT.rc(),()=>BIT.repair(-1),'f')}catch(e){}
- try{if(W.WEAR)add('l','🛞','lánctalp kopás '+Math.round(WEAR.tk())+'%',WEAR.tk()>.5,WEAR.cost(),()=>WEAR.repair(),'l')}catch(e){}
- try{if(W.GEN){const g=GN[S.u.g];if(g&&g[4]){const fu=F[g[3]];add('g','⚡','generátor '+Math.round(S.gf/g[4]*100)+'%',g[4]-S.gf>g[4]*.005,(g[4]-S.gf)*fu.p,()=>GEN.fill(1),'k')}}}catch(e){}
+ try{add('h','{i:shield}','páncél '+Math.round(S.hp)+'%',S.hp<99.95,BP.armC(),()=>repair(),'k')}catch(e){}
+ try{const f=calc().f,miss=tank()-S.fuel;add('t','{i:fuel}','tank '+Math.round(S.fuel/tank()*100)+'%',miss>tank()*.005,miss*f.p*(W.SRF?SRF.disc('fu'):1),()=>fill(1),'k')}catch(e){}
+ try{if(W.BIT&&BIT.rc)add('f','{i:nut}','fúrófej kopás '+Math.round(S.hw)+'%',S.hw>.5,BIT.rc(),()=>BIT.repair(-1),'f')}catch(e){}
+ try{if(W.WEAR)add('l','{i:track}','lánctalp kopás '+Math.round(WEAR.tk())+'%',WEAR.tk()>.5,WEAR.cost(),()=>WEAR.repair(),'l')}catch(e){}
+ try{if(W.GEN){const g=GN[S.u.g];if(g&&g[4]){const fu=F[g[3]];add('g','{i:bolt}','generátor '+Math.round(S.gf/g[4]*100)+'%',g[4]-S.gf>g[4]*.005,(g[4]-S.gf)*fu.p,()=>GEN.fill(1),'k')}}}catch(e){}
  return L};
 // minden tétel sorban (páncél, tank, fúrófej, lánctalp, generátor) – ami a pénzből kijön; egyetlen összegző üzenet
-BP.fixAll=function(){if(!base())return toast('🔧 A szerviz csak a bázison (a felszínen) érhető el.');const L=BP.svcList();if(!L.length)return toast('✔ Minden rendben – nincs mit javítani.');
+BP.fixAll=function(){if(!base())return toast('{i:wrench} A szerviz csak a bázison (a felszínen) érhető el.');const L=BP.svcList();if(!L.length)return toast('{i:check} Minden rendben – nincs mit javítani.');
  const c0=S.cash,done=[],t0=W.toast;try{W.toast=()=>{};for(const it of L){const m=S.cash;try{it.fn()}catch(e){}if(S.cash<m-.5||!BP.svcList().some(q=>q.k===it.k))done.push(it.ic)}}finally{W.toast=t0}
  const sp=Math.round(c0-S.cash),left=BP.svcList();try{if(W.hiss)hiss(.25)}catch(e){}
- toast(done.length?'🔧 Szerviz kész: '+done.join(' ')+' – '+ft(sp)+(left.length?' · pénz híján kimaradt: '+left.map(q=>q.ic).join(' '):''):'💸 Nincs elég pénzed a szervizre.');view()};
+ toast(done.length?'{i:wrench} Szerviz kész: '+done.join(' ')+' – '+ft(sp)+(left.length?' · pénz híján kimaradt: '+left.map(q=>q.ic).join(' '):''):'{i:coin} Nincs elég pénzed a szervizre.');view()};
 BP.qs=function(){const L=BP.svcList();if(!L.length)return'';const b=base(),tot=L.reduce((a,q)=>a+q.c,0);
- return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="b wsQb" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">🔧 Mindent rendbe<small>${ft(tot)}</small></button></div>`};
+ return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="b wsQb" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe<small>${ft(tot)}</small></button></div>`};
 // figyelmet kérő alfülek: pont a fül nevén (ne kelljen végigkattintgatni)
 BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;return a};
 // összecsukható kártya: egyszerre egy van nyitva, az állapot az újrarajzolást is túléli
 BP.op=null;BP.tg=function(el){const k=el.getAttribute('data-k');if(el.open)BP.op=k;else if(BP.op===k)BP.op=null;if(el.open&&W.document){try{document.querySelectorAll('details.wsx[open]').forEach(d=>{if(d!==el)d.open=false})}catch(e){}}};
 BP.acc=function(k,sum,body,lb){return`<details class="card wsx" data-k="${k}" ontoggle="BP.tg(this)"${BP.op===k?' open':''}><summary${lb?' class="hasLvb"':''}>${sum}</summary>${body}</details>`};
-// egy kártyás modul-HTML (<div class="card">fejléc…</div>) → összecsukható; a „Megnyitás” belső lenyitó feleslegessé válik
+// egy kártyás modul-HTML (<div class="card">fejléc…</div>) -> összecsukható; a „Megnyitás” belső lenyitó feleslegessé válik
 BP.wrap=function(html,k,bdg){const t=String(html||'').trim(),O='<div class="card">';if(!t.startsWith(O)||!t.endsWith('</div>'))return t;let body=t.slice(O.length,-6);
  const m=body.search(/<br|<div|<details|<button|<table|<p[ >]/),sum=m>0?body.slice(0,m):body,rest=m>0?body.slice(m).replace(/^<br\s*\/?>/,''):'';
  const r2=rest.replace(/<details([^>]*)>\s*<summary([^>]*)>\s*Megnyitás\s*<\/summary>/g,'<details$1 open><summary class="wsxH">Megnyitás</summary>');
@@ -124,10 +124,10 @@ BP.html=function(){const b=base(),p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0],
  if(BP.sub==='f')return tabs+BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join('');
  if(BP.sub==='m')return tabs+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join('');
  const chips=BP.parts.map((q,k)=>{const li=S.u[q.k]||0,lm=q.t().length-1;return`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}</b><span>${q.s}</span><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></button>`}).join('');
- const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">${ic('up')}${L('Fejlesztés','Upgrade')} – ${ft(price)}</button>${!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:''}`:`<div class="mu ok bpm"><b>${L('Maximális szint','Maximum level')} ✔</b></div>`;
+ const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">${ic('up')}${L('Fejlesztés','Upgrade')} – ${ft(price)}</button>${!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:''}`:`<div class="mu ok bpm"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
  return tabs+`<div class="bpg"><div class="bpL"><div class="bpw">${svg()}<div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div><div class="bpcs">${chips}</div></div>
  <div class="bpd" style="--c:${p.c}"><div class="bph"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)}</span></div><div class="bpp">${pips(i,mx)}</div>
- <div class="bpnm"><div><small>${L('Most','Now')}</small><b>${t[i][0]}</b></div>${nx?`<div class="ar">→</div><div><small>${L('Következő','Next')}</small><b class="nx">${nx[0]}</b></div>`:''}</div>
+ <div class="bpnm"><div><small>${L('Most','Now')}</small><b>${t[i][0]}</b></div>${nx?`<div class="ar">{i:arr}</div><div><small>${L('Következő','Next')}</small><b class="nx">${nx[0]}</b></div>`:''}</div>
  ${cmpTable(p,t[i],nx)}${cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:''}
  <div class="mu bpfx">${p.fx}</div>${btn}</div></div>`};
 const st=document.createElement('style');st.textContent=`
@@ -163,8 +163,8 @@ const st=document.createElement('style');st.textContent=`
 .wsQb{flex:none;margin:0!important;padding:7px 12px!important;display:flex;flex-direction:column;align-items:center;line-height:1.15;background:linear-gradient(#ffcd5a,#e8860f)!important;color:#2a1604!important;font-weight:700}.wsQb small{font-size:11px;font-weight:700}.wsQb:disabled{opacity:.45}
 .wsS{padding:6px 12px}.wsR{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,220,170,.08)}.wsR:last-child{border-bottom:0}.wsRl{flex:1;min-width:0}.wsRl b{display:block;font-size:14px}.wsRl b small{font-weight:400;font-size:11px}.wsRl .mu{font-size:12px}
 .wsRb{display:block;height:5px;border-radius:3px;background:#2a231c;margin-top:4px;overflow:hidden}.wsRb i{display:block;height:100%;background:linear-gradient(90deg,#c97a1a,#ffb347)}.wsRb2{display:flex;gap:6px;flex:none}.wsRb2 .b{margin:0;padding:8px 10px;white-space:nowrap}
-.wsx{padding:0;margin-bottom:6px!important}.wsx>summary{list-style:none;cursor:pointer;padding:10px 34px 10px 12px;position:relative}.wsx>summary::-webkit-details-marker{display:none}.wsx>summary::after{content:'▸';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#ffb02e;font-size:16px;transition:transform .2s}
-.wsx[open]>summary::after{transform:translateY(-50%) rotate(90deg)}.wsx[open]{padding-bottom:10px}.wsx>:not(summary){margin-left:12px;margin-right:12px}.wsxH{display:none}.bpbuy{width:100%;margin-top:10px!important;background:linear-gradient(#ffcd5a,#e8860f)!important;color:#2a1604!important}.bpbuy:disabled{opacity:.45}
+.wsx{padding:0;margin-bottom:6px!important}.wsx>summary{list-style:none;cursor:pointer;padding:10px 34px 10px 12px;position:relative}.wsx>summary::-webkit-details-marker{display:none}.wsx>summary::after{content:'';position:absolute;right:12px;top:50%;width:14px;height:14px;margin-top:-7px;background:#ffb02e;-webkit-mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22undefined%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M9.5%206.5v11L16%2012z%22%2F%3E%3C%2Fsvg%3E) center/contain no-repeat;mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22undefined%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20stroke%3D%22none%22%20d%3D%22M9.5%206.5v11L16%2012z%22%2F%3E%3C%2Fsvg%3E) center/contain no-repeat;transition:transform .2s}
+.wsx[open]>summary::after{transform:rotate(90deg)}.wsx[open]{padding-bottom:10px}.wsx>:not(summary){margin-left:12px;margin-right:12px}.wsxH{display:none}.bpbuy{width:100%;margin-top:10px!important;background:linear-gradient(#ffcd5a,#e8860f)!important;color:#2a1604!important}.bpbuy:disabled{opacity:.45}
 `;
 (document.head||document.body).appendChild(st);
 })(typeof window!=='undefined'?window:globalThis);

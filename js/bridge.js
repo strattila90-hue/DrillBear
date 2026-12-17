@@ -90,7 +90,7 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
   x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=2;for(let i=1;i<6;i++){const px=Math.round(w*i/6)+.5;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke()}
   x.fillStyle=b.RIVET;for(let i=0;i<6;i++)for(let k=0;k<Math.ceil(h/40);k++){x.globalAlpha=.35;x.beginPath();x.arc(Math.round(w*i/6)+7,20+k*40,1.6,0,TAU);x.fill()}x.globalAlpha=1;
   // fejléc
-  x.fillStyle='rgba(10,14,18,.75)';const lab=tr('🧭 VEZÉRLŐHÍD · C: vissza');x.font='bold 11px "Chakra Petch",system-ui,sans-serif';const lw=x.measureText(lab).width+18;x.fillRect(8,6,lw,22);x.fillStyle='#9fe8b0';x.textBaseline='middle';x.fillText(lab,17,17);
+  x.fillStyle='rgba(10,14,18,.75)';const lab=tr('{i:compass} VEZÉRLŐHÍD · C: vissza');x.font='bold 11px "Chakra Petch",system-ui,sans-serif';const lw=x.measureText(lab).width+18;x.fillRect(8,6,lw,22);x.fillStyle='#9fe8b0';x.textBaseline='middle';x.fillText(lab,17,17);
   // szonár keret (sárgaréz) + felirat + jelmagyarázat
   const sx=L[0],sy=L[1],sw=L[2],sh=L[3];if(sw>40&&sh>30&&W.SON){x.save();SON.clip(x,sx+6,sy+6,sw-12,sh-12);x.lineWidth=12;x.strokeStyle=b.BRASS[0];x.stroke();x.lineWidth=8;x.strokeStyle=b.BRASS[1];x.stroke();x.lineWidth=2;x.strokeStyle=b.BRASS[3];x.globalAlpha=.6;x.stroke();x.globalAlpha=1;x.restore();
    BRG.T[0]=tr('SZEIZMIKUS SZONÁR');for(let i=0;i<b.LEG.length;i++)BRG.T[1+i]=tr(b.LEG[i]);x.font='bold 10px "Chakra Petch",system-ui,sans-serif';for(let i=0;i<6;i++)TW[i]=x.measureText(BRG.T[i]).width}

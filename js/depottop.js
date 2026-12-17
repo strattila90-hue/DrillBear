@@ -1,7 +1,7 @@
 /* DrillUp – a depó felülnézetben (v5.97). A DG.paint helyére lép (az oldalnézeti rajz helyett), ugyanazokkal az állapotokkal:
    DG.sp (kirakodás indul/áll, simítva), DG.bph (szalag), DG.cph (csarnokdaru-ciklus), DG.fs (silók töltöttsége), DEP.trainPhase() (vonat).
-   Elrendezés felülről (méterben, valós méretekkel): csarnok a géppel és futódaruval → szállítószalag → silók + rakodócsúszda →
-   két vágány (a vonat a csúszda alatt áll, jobbra indul) → konténerkikötő gumikerekes kapudaruval és kamionsávval → raktárudvar, iroda, parkoló.
+   Elrendezés felülről (méterben, valós méretekkel): csarnok a géppel és futódaruval -> szállítószalag -> silók + rakodócsúszda ->
+   két vágány (a vonat a csúszda alatt áll, jobbra indul) -> konténerkikötő gumikerekes kapudaruval és kamionsávval -> raktárudvar, iroda, parkoló.
    A gép (depotmach.js) a mozdonnyal azonos hosszú. Széles vásznon a jelenet magassága, keskenyen (telefon) a szélessége a mérvadó.
    Teljesítmény: a mozdulatlan réteg (talaj, utak, vágány, épületek, konténerhalmok, parkoló) gyorsítótárazott kép, csak átméretezéskor /
    szintváltáskor épül újra; képkockánként csak a mozgó elemek rajzolódnak, új objektum nélkül. Kattintható: silók, szalag, mozdony, kocsik. */
@@ -162,7 +162,7 @@ const DT={err:'',L1:null,key:[0,0,0,0,0,0,0],
   const N=3+lv,LL=LOCO_M[lm],home=Y.chX+WAG_M*.5,trainL=LL+N*WAG_M,xL=home+T.f*(Y.WM-home+trainL+10),mv=T.f>0&&T.f<1,rev=T.p>=.6,wt=lv<2?0:lv<4?1:2;
   for(let i=0;i<N;i++){const X=xL-(i+1)*WAG_M;if(X>Y.WM||X+WAG_L<0)continue;wagon(x,X,Y.tr2,wt,!!T.loaded,i)}
   if(xL<Y.WM)loco(x,xL,Y.tr2,lm,LL,t,mv,rev,lowq);
-  // jelzők: áll → piros, indul → zöld, visszatér → sárga
+  // jelzők: áll -> piros, indul -> zöld, visszatér -> sárga
   {const sc=T.f<=0&&!T.away?'#ff4a3a':(T.away&&!rev?'#5ef08a':'#ffd24a');R(x,hl[0]+hl[2]+1,Y.tr2+2.2,.5,.5,'#1a1b1f');x.fillStyle=sc;x.beginPath();x.arc(hl[0]+hl[2]+1.25,Y.tr2+2.45,.4,0,7);x.arc(Y.WM-6,Y.tr2+2.45,.4,0,7);x.fill()}
   // ---- kikötő: kapudaruk (macska mozog, néha konténerrel), vontatók a sávban, targonca ----
   const lvP=ls+lv+lb,nC=Math.min(3,1+(lvP>5)+(lvP>10)),b0=Y.blk[0],span=Y.lane-b0[1]+6;

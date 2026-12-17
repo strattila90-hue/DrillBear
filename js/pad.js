@@ -1,7 +1,7 @@
 /* Drill Up – indítóállás (fúróplatform) a bázison, portáldaruval.
    Lefelé fúrni csak az indítóállásról lehet: ha a gép ráállt, a portáldaru horga megfogja a gép farkát, a platform közepére (a kútfejre)
    húzza, és a hidraulikus felállítóval együtt fúrási helyzetbe emeli. A felszínre is csak itt lehet kijönni (új aknán felfelé fúrva);
-   a hazaút (⌂) amúgy is ide vezet, ahol a daru visszafekteti a gépet a platformra.
+   a hazaút ([home]) amúgy is ide vezet, ahol a daru visszafekteti a gépet a platformra.
    A rajz: betonlap a kútfejjel, sárga-fekete szegély, „INDÍTÓÁLLÁS” tábla, két sárga daruláb, gerenda, futómacska, kötél és horog. */
 (function(W){
 'use strict';
@@ -12,9 +12,9 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
  // fúrás indítása a felszínen: csak az indítóállásról
  // nyitott világ: bárhol lehet fúrni (a gép beépített hidraulikus felállítója mindenhol felállítja; a platformon a daru segít)
  canDrill(){return true},
- refuse(){const d=PAD.X-S.x;try{toast('🏗 Fúrni csak az indítóállásról lehet: állj rá a platformra ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m), ott a daru fúrási helyzetbe emeli a gépet.')}catch(e){}},
- noSurf(){try{if(W.ARC)ARC.pl=null}catch(e){}if(Date.now()-PAD.told<4000)return;PAD.told=Date.now();const d=PAD.X-S.x;try{toast('🏗 A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m)'+(S.tr.length?', vagy menj haza (⌂).':'.'))}catch(e){}},
- // a vízszintes elmozdulás a hazaút-listába is bekerül (így a ⌂ pontosan visszatalál)
+ refuse(){const d=PAD.X-S.x;try{toast('{i:crane} Fúrni csak az indítóállásról lehet: állj rá a platformra ('+(d>0?'jobbra {i:play} ':'{i:left} balra ')+Math.round(Math.abs(d))+' m), ott a daru fúrási helyzetbe emeli a gépet.')}catch(e){}},
+ noSurf(){try{if(W.ARC)ARC.pl=null}catch(e){}if(Date.now()-PAD.told<4000)return;PAD.told=Date.now();const d=PAD.X-S.x;try{toast('{i:crane} A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá ('+(d>0?'jobbra {i:play} ':'{i:left} balra ')+Math.round(Math.abs(d))+' m)'+(S.tr.length?', vagy menj haza ({i:home}).':'.'))}catch(e){}},
+ // a vízszintes elmozdulás a hazaút-listába is bekerül (így a [home] pontosan visszatalál)
  shift(d){if(!d)return;S.x+=d;const k=d>0?'R':'L',o=d>0?'L':'R',a=Math.abs(d),tp=S.tr.at(-1);
   if(tp&&tp[0]===k)tp[1]+=a;else if(tp&&tp[0]===o){tp[1]-=a;if(tp[1]<-1e-9){S.tr.pop();S.tr.push([k,-tp[1]])}else if(tp[1]<1e-6)S.tr.pop()}else S.tr.push([k,a])},
  // felállítás közben a daru a platform közepére húzza a gépet

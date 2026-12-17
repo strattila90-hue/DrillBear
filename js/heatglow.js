@@ -6,7 +6,7 @@ const HGL={
  // 0..1.2: mennyire izzik a páncél (jobb páncél = később kezd izzani)
  // pillanatnyi érték (a környezet hője alapján) – a rajz a hőtehetetlenséges gs()-t használja
  g(ry,hl){const T=HGL.T(ry),tol=TOL[cl(hl|0,0,5)];return cl((T/tol-.38)/.62,0,1.2)},
- // a páncél hőtehetetlensége: láva közelében gyorsan felizzik (~1 s), eltávolodva lassan hűl ki (~25 s, sárgásfehér → narancs → sötétvörös)
+ // a páncél hőtehetetlensége: láva közelében gyorsan felizzik (~1 s), eltávolodva lassan hűl ki (~25 s, sárgásfehér -> narancs -> sötétvörös)
  cur:0,lt:0,
  gs(ry,hl){const t=(W.performance&&performance.now)?performance.now():Date.now(),tg=HGL.g(ry,hl);
   if(t!==HGL.lt){const dt=HGL.lt?Math.min(.25,Math.max(0,(t-HGL.lt)/1e3)):1;HGL.lt=t;const k=tg>HGL.cur?1-Math.exp(-dt/1.1):1-Math.exp(-dt/(HGL.cur>.6?14:24));HGL.cur+=(tg-HGL.cur)*k;if(HGL.cur<.003)HGL.cur=0}

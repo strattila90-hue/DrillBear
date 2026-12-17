@@ -197,16 +197,16 @@ const R={list:REL,
  drill(dist){try{if(!(dist>0)||typeof S==='undefined'||!S||S.depth<=0)return;const d=S.depth;
   for(const r of REL){if(d<r.z[0]||d>r.z[1]||R.has(r.id))continue;if(Math.random()<r.p*dist){R.find(r.id);break}}}catch(e){}},
  find(id){const r=REL.find(q=>q.id===id);if(!r||R.has(id))return false;R.got()[id]=Date.now();
-  try{ding&&ding()}catch(e){}try{msg('🎬 FILMES RELIKVIA: '+r.n+' – a Dicsőségfalra került!',true)}catch(e){}
-  const n=R.count();for(const[k,rw]of MS)if(n===k){S.cash+=rw;try{msg('🏆 '+k+' relikvia a falon! Jutalom: '+ft(rw),true)}catch(e){}}
+  try{ding&&ding()}catch(e){}try{msg('{i:film} FILMES RELIKVIA: '+r.n+' – a Dicsőségfalra került!',true)}catch(e){}
+  const n=R.count();for(const[k,rw]of MS)if(n===k){S.cash+=rw;try{msg('{i:trophy} '+k+' relikvia a falon! Jutalom: '+ft(rw),true)}catch(e){}}
   R.card(id);return true},
  card(id){try{const r=REL.find(q=>q.id===id);if(!r||typeof document==='undefined'||!document.body)return;let c=document.getElementById('relCard');if(!c){c=document.createElement('div');c.id='relCard';document.body.appendChild(c)}
-  c.innerHTML=`<div class="rcIn"><div class="rcK">🎬 ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="b g" onclick="REL.close()">Tovább fúrok</button><button class="b" onclick="REL.close();tab=4;view()">🏛 Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
+  c.innerHTML=`<div class="rcIn"><div class="rcK">{i:film} ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="b g" onclick="REL.close()">Tovább fúrok</button><button class="b" onclick="REL.close();tab=4;view()">{i:hall} Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
  close(){const c=document.getElementById('relCard');if(c)c.style.display='none'},
  open(id){R.card(id)},
  give(id){return R.find(id)},
  html(){try{const n=R.count(),next=MS.find(m=>m[0]>n);
-  let h=`<h3>🏛 Dicsőségfal – filmes relikviák</h3><div class="card relHd"><b>${n} / ${REL.length}</b> relikvia a falon${next?` · következő jutalom ${next[0]}-nál: <b>${ft(next[1])}</b>`:' · <b>a fal teljes!</b>'}<div class="bar"><i style="width:${n/REL.length*100}%"></i></div><div class="mu">Fúrás közben ritkán kerülnek elő a földből kitalált filmek rekvizitumai. Mindegyik egyedi: egyszer lehet megtalálni.</div></div><div class="relWall">`;
+  let h=`<h3>{i:hall} Dicsőségfal – filmes relikviák</h3><div class="card relHd"><b>${n} / ${REL.length}</b> relikvia a falon${next?` · következő jutalom ${next[0]}-nál: <b>${ft(next[1])}</b>`:' · <b>a fal teljes!</b>'}<div class="bar"><i style="width:${n/REL.length*100}%"></i></div><div class="mu">Fúrás közben ritkán kerülnek elő a földből kitalált filmek rekvizitumai. Mindegyik egyedi: egyszer lehet megtalálni.</div></div><div class="relWall">`;
   for(const r of REL){const f=R.has(r.id);h+=f?`<button class="relFr" onclick="REL.open('${r.id}')"><img src="${R.img(r.id)}" alt=""><b>${r.n}</b><small>${r.film.split(' (')[0]}</small></button>`:`<div class="relFr lk"><div class="relQ">?</div><b>Ismeretlen relikvia</b><small>${fd(r.z[0])} – ${fd(r.z[1])} között keresd</small></div>`}
   return h+'</div>'}catch(e){return''}}};
 W.REL=R;

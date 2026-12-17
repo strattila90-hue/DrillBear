@@ -17,7 +17,7 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
  grain(x,y,s,sh,a,i){if(GFXP.ng>=D.GR_MAX||!(Number.isFinite(x)&&Number.isFinite(y)&&s>0))return;const o=GFXP.ng++*GS,G=GFXP.GR;G[o]=x;G[o+1]=y;G[o+2]=s;G[o+3]=sh;G[o+4]=a;G[o+5]=i},
  puff(x,y,r,a,k){if(GFXP.np>=D.PF_MAX||!(Number.isFinite(x)&&Number.isFinite(y)&&r>0))return;const o=GFXP.np++*PS,P=GFXP.PF;P[o]=x;P[o+1]=y;P[o+2]=r;P[o+3]=a;P[o+4]=k},
  spark(x0,y0,x1,y1,w,g,b,a){if(GFXP.ns>=D.SP_MAX||!(Number.isFinite(x0)&&Number.isFinite(y0)&&Number.isFinite(x1)&&Number.isFinite(y1)&&w>0))return;const o=GFXP.ns++*SS,S=GFXP.SP;S[o]=x0;S[o+1]=y0;S[o+2]=x1;S[o+3]=y1;S[o+4]=w;S[o+5]=g;S[o+6]=b;S[o+7]=a},
- // '#rrggbb' / 'rgb(r,g,b)' → szám (csak rétegváltáskor)
+ // '#rrggbb' / 'rgb(r,g,b)' -> szám (csak rétegváltáskor)
  num(c,d){if(typeof c!=='string')return d;if(c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);return Number.isFinite(v)?v:d}
   const m=/(\d+)\D+(\d+)\D+(\d+)/.exec(c);return m?((+m[1]&255)<<16)|((+m[2]&255)<<8)|(+m[3]&255):d},
  build(P){const G=W.GFX;GFXP.P=P;GFXP.app=G.app;
@@ -36,7 +36,7 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
  flush(V){const ng=GFXP.ng,np=GFXP.np,ns=GFXP.ns,mg=!!(W.GMACH&&GMACH.drew);GFXP.ng=GFXP.np=GFXP.ns=0;if(W.GMACH)GMACH.drew=false;GFXP.pend=false;
   if(!ng&&!np&&!ns)return false;const G=W.GFX,x=V&&V.x;if(!G||!G.app||!x||!x.canvas||!GFXP.want())return false;
   const Wd=x.canvas.width|0,Hd=x.canvas.height|0,R=V.w>0?Wd/V.w:1;if(Wd<2||Hd<2||!(R>0))return false;
-  // befoglaló téglalap (felhasználói tér) → képpont
+  // befoglaló téglalap (felhasználói tér) -> képpont
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const GR=GFXP.GR,PF=GFXP.PF,SP=GFXP.SP;
   for(let i=0;i<ng;i++){const o=i*GS,r=GR[o+2]*D.GR_K;if(GR[o]-r<x0)x0=GR[o]-r;if(GR[o]+r>x1)x1=GR[o]+r;if(GR[o+1]-r<y0)y0=GR[o+1]-r;if(GR[o+1]+r>y1)y1=GR[o+1]+r}
   for(let i=0;i<np;i++){const o=i*PS,r=PF[o+2]*D.PF_K;if(PF[o]-r<x0)x0=PF[o]-r;if(PF[o]+r>x1)x1=PF[o]+r;if(PF[o+1]-r<y0)y0=PF[o+1]-r;if(PF[o+1]+r>y1)y1=PF[o+1]+r}

@@ -19,15 +19,15 @@ const PNT={T,
  mach(x){try{const e=PNT.find('s',PNT.st().s);if(e[0]==='nincs'||!PNT.has('s',e[0]))return;const y=-.22,h=.12,x0=-12.2,x1=-5.6;x.save();
   if(e[3]==='hazard'){x.fillStyle='#1b1c1f';x.fillRect(x0,y,x1-x0,h);x.fillStyle='#f0c040';for(let px=x0;px<x1;px+=.5){x.beginPath();x.moveTo(px,y+h);x.lineTo(px+.14,y);x.lineTo(Math.min(px+.3,x1),y);x.lineTo(Math.min(px+.16,x1),y+h);x.closePath();x.fill()}}
   else{x.fillStyle=e[3];x.fillRect(x0,y,x1-x0,h)}x.restore()}catch(x_){}},
- buy(g,id){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('🎨 A műhely csak a bázison érhető el.');const e=PNT.find(g,id),o=PNT.st(),key=g+':'+e[0];
-  if(e[2]&&o.own.indexOf(key)<0){if(S.cash<e[2])return toast('Nincs elég pénzed.');S.cash-=e[2];o.own.push(key);try{msg('🎨 Megvetted: '+e[1])}catch(x){}}
+ buy(g,id){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('{i:palette} A műhely csak a bázison érhető el.');const e=PNT.find(g,id),o=PNT.st(),key=g+':'+e[0];
+  if(e[2]&&o.own.indexOf(key)<0){if(S.cash<e[2])return toast('Nincs elég pénzed.');S.cash-=e[2];o.own.push(key);try{msg('{i:palette} Megvetted: '+e[1])}catch(x){}}
   o[g]=e[0];try{view()}catch(x){}},
  cnt(){const o=PNT.st();let n=0,t=0;for(const g in T)for(const e of T[g]){t++;if(!e[2]||o.own.indexOf(g+':'+e[0])>=0)n++}return[n,t]}, // v5.99: feloldott / összes elem (a szint-jelvényhez)
  html(){const o=PNT.st(),b=(()=>{try{return!!base()}catch(e){return false}})();
   const grp=(g,tt)=>`<div class="mu" style="margin-top:8px"><b>${tt}</b></div>`+T[g].map(e=>{const sel=o[g]===e[0],own=!e[2]||o.own.indexOf(g+':'+e[0])>=0,
    lab=e[1]+(e[2]&&!own?' – '+e[2].toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft':'');
-   return`<button class="b" style="width:100%;margin-top:4px;${sel?'':'background:#2a211a;color:#e8dcc6;text-shadow:none;box-shadow:none;border:1px solid #4a3a2a'}" ${b?'':'disabled'} onclick="PNT.buy('${g}','${e[0]}')">${sel?'✔ ':''}${lab}</button>`}).join('');
-  return`<div class="card">🎨 <b>Testreszabás</b><details style="margin-top:6px"><summary class="mu">Megnyitás</summary>${b?'':'<div class="mu bad">Csak a bázison.</div>'}${grp('c','Festés')}${grp('s','Díszcsík')}${grp('l','Fényszóró színe')}</details></div>`}};
+   return`<button class="b" style="width:100%;margin-top:4px;${sel?'':'background:#2a211a;color:#e8dcc6;text-shadow:none;box-shadow:none;border:1px solid #4a3a2a'}" ${b?'':'disabled'} onclick="PNT.buy('${g}','${e[0]}')">${sel?'{i:check} ':''}${lab}</button>`}).join('');
+  return`<div class="card">{i:palette} <b>Testreszabás</b><details style="margin-top:6px"><summary class="mu">Megnyitás</summary>${b?'':'<div class="mu bad">Csak a bázison.</div>'}${grp('c','Festés')}${grp('s','Díszcsík')}${grp('l','Fényszóró színe')}</details></div>`}};
 W.PNT=PNT;
 if(W.BP)BP.extras.push(()=>PNT.html());
 })(typeof window!=='undefined'?window:globalThis);

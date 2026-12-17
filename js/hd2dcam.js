@@ -15,7 +15,7 @@ const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
  uz:1,ufx:26,ufy:22,           // a játékos saját nézete (ide tér vissza a követés után)
  s0:1,k:1,bw:0,bh:0,PW:56,PH:46,ok:false,last:-1e9,sup:0,mode:'',IX:0,IY:0,
  hd(){return !!(W.THEME&&THEME.hd&&THEME.hd()&&D())},
- // képernyő-eltolás (puffer-képpont) → világ-eltolás (m) a talaj síkjában: x−y = dx/s, x+y = 2dy/s
+ // képernyő-eltolás (puffer-képpont) -> világ-eltolás (m) a talaj síkjában: x−y = dx/s, x+y = 2dy/s
  inv(dx,dy,s){s=Math.max(1e-6,+s||0);const a=dx/s,b=2*dy/s;C.IX=fin((a+b)/2,0);C.IY=fin((b-a)/2,0)},
  clampF(){C.fx=cl(fin(C.fx,C.ufx),0,C.PW);C.fy=cl(fin(C.fy,C.ufy),0,C.PH);C.ufx=cl(fin(C.ufx,26),0,C.PW);C.ufy=cl(fin(C.ufy,22),0,C.PH)},
  // nagyítás egy képpont körül (CSS-képpont a vászon bal felső sarkától): a pont alatti világpont a helyén marad
@@ -26,7 +26,7 @@ const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
  pan(dx,dy){if(!C.ok)return;C.inv(fin(dx,0)*C.k,fin(dy,0)*C.k,C.s0*C.z);C.fx=C.ufx=C.fx-C.IX;C.fy=C.ufy=C.fy-C.IY;C.clampF();C.touch()},
  touch(){C.last=Date.now();C.label()},
  near(){return C.uz>1.05},
- // a gomb: közeli ↔ áttekintés
+ // a gomb: közeli <-> áttekintés
  toggle(){const t=D();if(!t)return;if(C.near()){C.uz=t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1]}else{C.uz=t.ZNEAR;C.ufx=C.fx;C.ufy=C.fy}ls('du_dcam',C.near()?'1':'0');C.last=Date.now();C.label()},
  btn(){if(!C.hd())return'';const n=C.near(),ic=W.ICN?ICN(n?'zout':'zin'):'';return`<button class="dpZ" id="dpZ" onclick="HCAM.toggle()" aria-label="${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}">${ic}<span>${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}</span></button>`},
  label(){try{const b=document.getElementById('dpZ');if(!b)return;const n=C.near(),tx=n?L('Áttekintés','Overview'):L('Közeli','Close-up');if(b.dataset.n!==(n?'1':'0')){b.dataset.n=n?'1':'0';b.innerHTML=(W.ICN?ICN(n?'zout':'zin'):'')+'<span>'+tx+'</span>';b.setAttribute('aria-label',tx)}}catch(e){}},

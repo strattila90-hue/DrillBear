@@ -23,7 +23,7 @@ const SPIN={
  step(dt,rpm){if(!(dt>0)||!Number.isFinite(dt))return;const t=SPIN.omega(rpm),tau=Math.max(K.BIT_SPIN_TAU_S,1e-3);
   SPIN.om=X.clamp(X.fin(SPIN.om+(t-SPIN.om)*dt/(tau+dt),0),0,SPIN.omega(K.BIT_RPM_MAX));
   const th=SPIN.th+SPIN.om*dt;SPIN.th=X.fin(th-TAU*Math.floor(th/TAU),0)},
- // valós idő → fix lépések; visszaadja a lefutott lépések számát
+ // valós idő -> fix lépések; visszaadja a lefutott lépések számát
  update(realDt,rpm){SPIN.acc+=X.clamp(X.fin(realDt,0),0,K.CATCHUP_S);const F=K.FIXED_DT_S;let n=0;
   while(SPIN.acc>=F&&n<K.MAX_TICKS){SPIN.step(F,rpm);SPIN.acc-=F;n++}if(SPIN.acc>=F)SPIN.acc=0;return n},
  // képkockánként (rdt = a képkocka valós ideje, s): a kirajzolt fázis és az elmosódás

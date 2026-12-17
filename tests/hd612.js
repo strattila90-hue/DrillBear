@@ -5,7 +5,7 @@ const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z58) v6.12: irány-gombblokk, lánctalp, teljesítmény');
 const drv=g=>{const S=g.T.S;g.engineOn();S.fuel=900;S.depth=0;S.x=0;S.set.erect=0;return S};
 t('irány-gombblokk: ▲ teljes szélességben, alatta ▼, alul ◀ ▶ (dombornyomott gombok); angolul is',()=>{const g=boot(),J=g.sb.JOY,u=J.ui();ok(/class="joy kpad" id="joy"/.test(u));
- const o=[...u.matchAll(/data-d="(\w)"/g)].map(m=>m[1]).join('');eq(o,'UDLR');ok(/<b>▲<\/b><span>FEL<\/span>/.test(u));
+ const o=[...u.matchAll(/data-d="(\w)"/g)].map(m=>m[1]).join('');eq(o,'UDLR');ok(/<b>\{i:up\}<\/b><span>FEL<\/span>/.test(u));
  const c=rd('ui.css');ok(/grid-template-areas:"u u" "d d" "l r"/.test(c));ok(/\.joy\.kpad \.kpB\.dn\{transform:translateY\(3px\)/.test(c));ok(!/goBtn/.test(c+rd('js/joy.js')))});
 t('koppintás: indul és megy tovább; a világító gombra koppintva megáll; másik gomb = irányváltás',()=>{const g=boot(),J=g.sb.JOY,S=drv(g);
  J.press('R');J.release();eq(S.st,'R');g.frames(20);ok(S.x>0);eq(J.act(),'R');J.press('L');J.release();eq(S.st,'L');J.press('L');J.release();eq(S.st,'idle');eq(J.act(),null)});

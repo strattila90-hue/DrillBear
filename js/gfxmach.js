@@ -2,9 +2,9 @@
    veszélycsíkos díszítést (saját színnel), a koszt (szorzó keverés, átlátszatlanság = HMUD.v), a lánctalpat (a láncszem-csempe UV-görgetése
    a lánc ívhossza mentén, a görgők a SUSP rugóútján) és a forgó fejet (head_cone maszk + head_flutes csempe, tilePosition.x = SPIN.ph/2π·128,
    nagy fordulaton elmosódás, a vágóél hőmérséklete szerinti izzás-shader). A C2D a gép többi részét (legénység, lámpák, árboc, kazán, lábak,
-   tolólapok, sérülés, festés, jelvények) változatlanul rajzolja fölé: OUTL → GMACH.on alatt a mach() kihagyja a testet, a pajzsot, a lánctalpat és a fejet.
+   tolólapok, sérülés, festés, jelvények) változatlanul rajzolja fölé: OUTL -> GMACH.on alatt a mach() kihagyja a testet, a pajzsot, a lánctalpat és a fejet.
    Csak akkor kapcsol be, ha mind a 8 végleges kép betöltődött (addig a gép a régi Canvas2D rajz); a helyettesítők csak a QA-hoz (GMACH.force).
-   A gép rendszere: a gyökér transzformációja az OUTL mátrixa (m, gépi méter → a világ-puffer képpontja); a test a SUSP bólintásával forog
+   A gép rendszere: a gyökér transzformációja az OUTL mátrixa (m, gépi méter -> a világ-puffer képpontja); a test a SUSP bólintásával forog
    (SUSPB.alpha a piv/pivY körül), a lánctalp nem. Képkockánként nincs foglalás: minden objektum, puffer és szín egyszer készül. */
 (function(W){
 'use strict';
@@ -45,7 +45,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  build(P){const G=W.GFX;GMACH.init(P);GMACH.app=G.app;GMACH.load();const C=P.Container,k=1/D.PPM;
   const root=new C(),bd=new C(),hull=new C(),tr=new C(),ti=new C();GMACH.root=root;GMACH.bd=bd;GMACH.hull=hull;GMACH.tr=tr;GMACH.ti=ti;GMACH.sp=[];
   const reg=s=>{GMACH.sp.push(s);return s};
-  // test: körvonal (sötét, eltolt másolatok) → test (színezve) → díszítés → kosz (szorzó)
+  // test: körvonal (sötét, eltolt másolatok) -> test (színezve) -> díszítés -> kosz (szorzó)
   GMACH.ol=[];for(let i=0;i<D.OUTL_DIRS*2;i++){const s=reg(GMACH.spr(i<D.OUTL_DIRS?'body':'trim',0,0));s.tint=D.OUTL_TINT;s.scale.set(k);hull.addChild(s);GMACH.ol.push(s)}
   GMACH.body=reg(GMACH.spr('body',0,0));GMACH.trim=reg(GMACH.spr('trim',0,0));GMACH.dirt=reg(GMACH.spr('dirt',0,0));GMACH.dirt.blendMode=P.BLEND_MODES.MULTIPLY;
   for(const s of[GMACH.body,GMACH.trim,GMACH.dirt]){s.scale.set(k);s.position.set(D.BODY_X0,D.BODY_Y0);hull.addChild(s)}
@@ -77,7 +77,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const B=W.BRIDGEDATA,S0=B&&B.IRON?B.IRON:[[0,0,0],[255,255,255]],N=64;GMACH.IR=new Float32Array(N*3);
   for(let i=0;i<N;i++){const q=i/(N-1)*(S0.length-1),j=Math.min(S0.length-2,Math.floor(q)),f=q-j;for(let c=0;c<3;c++)GMACH.IR[i*3+c]=(S0[j][c]+(S0[j+1][c]-S0[j][c])*f)/255}
   return root},
- // a láncszalag pontja: s ívhossz → (PX, PY, PT érintőszög) a vart.js pos() / offAt() szerint
+ // a láncszalag pontja: s ívhossz -> (PX, PY, PT érintőszög) a vart.js pos() / offAt() szerint
  loop(s0,xr,xf,L2,Pm,r,cy){const Q=GMACH.Q;let q=((s0%Pm)+Pm)%Pm;
   if(q<L2){Q[0]=xr+q;Q[1]=cy-r+D.TRK_SAG*Math.sin(Math.PI*q/L2);Q[2]=0;return}q-=L2;
   if(q<Math.PI*r){const a=-Math.PI/2+q/r;Q[0]=xf+r*Math.cos(a);Q[1]=cy+r*Math.sin(a);Q[2]=a+Math.PI/2;return}q-=Math.PI*r;
@@ -128,7 +128,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
   G.app.renderer.render(GMACH.top);
-  // kivágás (a puffer határain belül) → a világ-puffer, ugyanoda
+  // kivágás (a puffer határain belül) -> a világ-puffer, ugyanoda
   const p=D.PAD_PX;let x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));
   if(mgd){if(FX.bx0<x0)x0=FX.bx0;if(FX.by0<y0)y0=FX.by0;if(FX.bx1>x1)x1=Math.min(Wd,FX.bx1);if(FX.by1>y1)y1=Math.min(Hd,FX.by1)}
   GMACH.drew=true;if(x1-x0<1||y1-y0<1)return true;

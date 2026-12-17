@@ -5,10 +5,10 @@
    generátor, HYD · MŰVELETEK: szonda, felszín, zuhanófék), E) alsó navigáció (változatlan).
    Riasztási rendszer: a meglévő jelzések (WRN előrejelzés, HZH veszélylámpák, hidraulika, páncél, fúrófej, fordulat, oxigén, üzemanyag, raktár)
    egy prioritásos listában: kritikus > túlmelegedés > nyomás > üzemanyag > meghibásodás > egyéb. A legsúlyosabb a felső sávban, a lista
-   a rendszerállapot-gombra koppintva. Művelet csak a játék meglévő függvényeivel és csak koppintásra történik (⌂ haza, fék BE, szellőztetés, tankolás).
-   v5.84 (nagyobb játéktér): a műszerfal egysoros, tömör sávvá csukható (alacsony kijelzőn alapból az – a ▾ gomb nyitja, a választás megmarad),
-   a játéktér kerek eszközgombjai (🎬 fülke 👁 🎓) egyetlen eszközgomb mögé kerülnek, vékonyabb a felső sáv és a HAZA gomb,
-   a páncél-kisablak pedig – mert a felső sáv és a műszerfal már mutatja – telefonon alapból rejtett (a 👁 Kijelzők listából visszakapcsolható).
+   a rendszerállapot-gombra koppintva. Művelet csak a játék meglévő függvényeivel és csak koppintásra történik ([home] haza, fék BE, szellőztetés, tankolás).
+   v5.84 (nagyobb játéktér): a műszerfal egysoros, tömör sávvá csukható (alacsony kijelzőn alapból az – a [caretD] gomb nyitja, a választás megmarad),
+   a játéktér kerek eszközgombjai ([film] fülke [eye] [cap]) egyetlen eszközgomb mögé kerülnek, vékonyabb a felső sáv és a HAZA gomb,
+   a páncél-kisablak pedig – mert a felső sáv és a műszerfal már mutatja – telefonon alapból rejtett (a [eye] Kijelzők listából visszakapcsolható).
    Semmilyen játékszabályt, gazdaságot, fizikát vagy mentést nem módosít – csak olvas, és a meglévő kezelőket köti át. */
 (function(W){
 'use strict';
@@ -26,7 +26,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  h6(k){const g=GN[k];return g?`<h6 class="cH">${L(g[0],g[1])}</h6>`:''},
  grp(k,html){return`<div class="cGrp c-${k}">${CDK.h6(k)}${html}</div>`},
  ins(){const D=W.GAU?GAU.DEF:[],mi=CDK.mini(),iv=k=>`<div class="dIv" id="dIv_${k}" data-k="${k}" onclick="void 0"><i></i><small>${L(SH[k][0],SH[k][1])}</small><span></span></div>`;
-  return`<div class="cGrp c-ins${mi?' mini':''}" id="cIns">${CDK.h6('ins')}<button type="button" class="cTg" id="cTg" aria-expanded="${!mi}" aria-label="${CDK.tgLab(mi)}">${mi?'▾':'▴'}</button>${CDK.ctr()}<div class="dGr hudI">`+PAIR.map(([a,b])=>{const da=D.find(q=>q.k===a),db=D.find(q=>q.k===b);if(!da||!db)return'';
+  return`<div class="cGrp c-ins${mi?' mini':''}" id="cIns">${CDK.h6('ins')}<button type="button" class="cTg" id="cTg" aria-expanded="${!mi}" aria-label="${CDK.tgLab(mi)}">${mi?'{i:caretD}':'{i:caretU}'}</button>${CDK.ctr()}<div class="dGr hudI">`+PAIR.map(([a,b])=>{const da=D.find(q=>q.k===a),db=D.find(q=>q.k===b);if(!da||!db)return'';
    return`<div class="dIn" data-k="${a}"><canvas class="dG" data-k="${a}" data-b="${b}" role="button" aria-label="${da.lab} · ${db.lab}" onclick="void 0"></canvas>${iv(a)}${iv(b)}</div>`}).join('')+'</div></div>'},
  // v5.87: mechanikus mélységszámláló (görgős dobok) és fékszámláló (hány mp múlva kell a zuhanóféket BE kapcsolni); v5.90: egymás alatt, a két kettős óra mellett
  ctr(){return`<div class="dCt" id="dCt"><div class="dCw"><div class="dOd" id="dOd" role="img" aria-label="${L('Mélységszámláló','Depth counter')}"><canvas id="dOdC"></canvas></div>`
@@ -54,9 +54,9 @@ const CDK={vis:false,acc:0,A:[],open:false,
  mini(){if(CDK.wide())return false;try{const v=S.set&&S.set.insMini;if(v===true||v===false)return v}catch(e){}return(W.innerHeight||900)<700},
  tgLab(mi){return mi?L('Műszerfal kinyitása (nagy órák)','Expand instruments (large gauges)'):L('Műszerfal összecsukása (több hely a játéknak)','Collapse instruments (more room for the game)')},
  tgIns(){const mi=!CDK.mini();try{S.set.insMini=mi;if(typeof save==='function')save()}catch(e){}
-  try{const g=document.getElementById('cIns'),b=document.getElementById('cTg');if(g&&g.classList)g.classList.toggle('mini',mi);if(b){b.textContent=mi?'▾':'▴';b.setAttribute('aria-expanded',String(!mi));b.setAttribute('aria-label',CDK.tgLab(mi))}}catch(e){}
+  try{const g=document.getElementById('cIns'),b=document.getElementById('cTg');if(g&&g.classList)g.classList.toggle('mini',mi);if(b){b.textContent=mi?'{i:caretD}':'{i:caretU}';b.setAttribute('aria-expanded',String(!mi));b.setAttribute('aria-label',CDK.tgLab(mi))}}catch(e){}
   try{if(W.FEEL)FEEL.hap(8)}catch(e){}CDK.tick();if(!mi)try{CDK.gauges(1,true)}catch(e){}},
- // a játéktér kerek eszközgombjai egy gomb mögött (telefonon); a helyzetfüggő gombok (🗼 fúróállomás, 💡 világítás) mindig látszanak
+ // a játéktér kerek eszközgombjai egy gomb mögött (telefonon); a helyzetfüggő gombok ([pylon] fúróállomás, [bulb] világítás) mindig látszanak
  dsk(){try{const de=typeof document!=='undefined'&&document.documentElement;return !!(de&&de.classList&&de.classList.contains('dsk'))}catch(e){return false}},
  tlOn(){return !CDK.dsk()&&!CDK.wide()},
  tlOpen(){try{return !!(S.set&&S.set.tlo)}catch(e){return false}},
@@ -66,7 +66,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
   if(!b){b=document.createElement('button');b.id='tlB';b.type='button';b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();CDK.tgTools()});st.appendChild(b)}
   const o=CDK.tlOpen();if(de.classList&&de.classList.contains('cdktc')===o)de.classList.toggle('cdktc',!o);if(b.classList&&b.classList.contains('on')!==o)b.classList.toggle('on',o);
   const lab=o?L('Eszközök elrejtése','Hide tools'):L('Eszközök: film, vezérlőhíd, kijelzők, tanterem','Tools: cinema, control bridge, displays, classroom');if(b._cdk_lab!==lab){b._cdk_lab=lab;b.setAttribute('aria-label',lab);b.title=lab;b.setAttribute('aria-expanded',String(o))}},
- // telefonon a páncél-kisablak alapból rejtett (a felső sáv 🛡 és a műszerfal mutatja); kifejezett választás (👁 lista) mindig érvényes
+ // telefonon a páncél-kisablak alapból rejtett (a felső sáv [shield] és a műszerfal mutatja); kifejezett választás ([eye] lista) mindig érvényes
  hullOff(){try{return !CDK.wide()&&!CDK.dsk()&&PN.ph().hull===undefined}catch(e){return false}},
  hookP(){if(!W.PN||PN._cdk)return;PN._cdk=1;const v0=PN.vis;PN.vis=function(id){try{if(id==='hull'&&W.CDK&&CDK.hullOff())return false;
    /* v5.85: a felszínen a minitérkép és a réteg-kártya nem takarja a bázist (föld alatt újra látszanak) */if((id==='map'||id==='gg')&&W.CDK&&CDK.vis&&CDK.surf()&&!CDK.dsk())return false}catch(e){}return v0.apply(this,arguments)};
@@ -90,47 +90,47 @@ const CDK={vis:false,acc:0,A:[],open:false,
  loadData(){try{const c=CDK.calc();if(!c||typeof LY==='undefined'||typeof HR==='undefined')return null;const li=LY.indexOf(c.L),hd=HR[li],cp=W.BIT&&BIT.cap?BIT.cap():(typeof HD!=='undefined'&&HD[S.u.f]?HD[S.u.f][1]:0);
   if(!(hd>0)||!(cp>0))return null;const r=hd/cp;return{r,s:r>1?2:r>.8?1:0}}catch(e){return null}},
  // a mozgás állapota a joystick alatt
- jText(){try{if(W.WIN&&WIN.on&&WIN.on())return L('🪝 CSÖRLŐ · felhúzás','🪝 WINCH · hoisting');if(W.NET&&NET.falling)return L('⚠ SZABADESÉS','⚠ FREE FALL');
-  if(S.st==='H')return L('⌂ HAZA · automatikus','⌂ HOME · automatic');if(!S.st||S.st==='idle')return CDK.surf()?(typeof base==='function'&&base()?L('■ ÁLL · BÁZIS','■ STOPPED · BASE'):L('■ ÁLL · FELSZÍN','■ STOPPED · SURFACE')):L('■ ÁLL','■ STOPPED');
-  const n={U:L('▲ FEL','▲ UP'),D:L('▼ LE','▼ DOWN'),L:L('◀ BALRA','◀ LEFT'),R:L('▶ JOBBRA','▶ RIGHT')}[S.st]||S.st;
+ jText(){try{if(W.WIN&&WIN.on&&WIN.on())return L('{i:hook} CSÖRLŐ · felhúzás','{i:hook} WINCH · hoisting');if(W.NET&&NET.falling)return L('{i:warn} SZABADESÉS','{i:warn} FREE FALL');
+  if(S.st==='H')return L('{i:home} HAZA · automatikus','{i:home} HOME · automatic');if(!S.st||S.st==='idle')return CDK.surf()?(typeof base==='function'&&base()?L('{i:stop} ÁLL · BÁZIS','{i:stop} STOPPED · BASE'):L('{i:stop} ÁLL · FELSZÍN','{i:stop} STOPPED · SURFACE')):L('{i:stop} ÁLL','{i:stop} STOPPED');
+  const n={U:L('{i:up} FEL','{i:up} UP'),D:L('{i:down} LE','{i:down} DOWN'),L:L('{i:left} BALRA','{i:left} LEFT'),R:L('{i:play} JOBBRA','{i:play} RIGHT')}[S.st]||S.st;
   const J=W.JOY,gs=J&&J.gas?J.gas():1,pct=gs<1?' · '+L('gáz ','gas ')+Math.round(gs*100)+'%':'';
   return n+(S.mode==='drill'?L(' · fúrás',' · drilling'):'')+pct}catch(e){return''}},
  // a felső állapotsáv adatai
  stData(){const now=new Date(),hr=now.getHours()+now.getMinutes()/60,day=cl(Math.sin((hr-6)/12*Math.PI)*3+.35,0,1);
   const d=Math.max(0,num(S.depth,0)),x=num(S.x,0),hp=cl(num(S.hp,100),0,100);
-  return{time:(day>.5?'☀ ':'🌙 ')+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
+  return{time:(day>.5?'{i:sun} ':'{i:moon} ')+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
    depth:CDK.surf()?L('felszín','surface'):d>=1000?dec(d/1000,d>=1e5?0:d>=1e4?1:2)+' km':(d<10?dec(d,1):String(Math.round(d)))+' m',x:(typeof nf==='function'?nf(x,0):String(Math.round(x)))+' m',hp:Math.round(hp)+'%',hs:hp>60?0:hp>30?1:2}},
  // ---------- riasztások ----------
  alarms(){const A=[];if(typeof S==='undefined')return A;const add=(id,cat,lv,ic,t,d,act,al)=>{if(lv>0)A.push({id,cat,lv,ic,t,d:d||'',act:act||null,al:al||''})};
-  const deep=num(S.depth,0)>0||(S.tr&&S.tr.length>0),home=deep&&S.st!=='H'?()=>{try{go('H')}catch(e){}}:null,hl=L('⌂ Haza','⌂ Home');
+  const deep=num(S.depth,0)>0||(S.tr&&S.tr.length>0),home=deep&&S.st!=='H'?()=>{try{go('H')}catch(e){}}:null,hl=L('{i:home} Haza','{i:home} Home');
   const mmss=s=>s>=120?L('kb. '+Math.round(s/60)+' perc','about '+Math.round(s/60)+' min'):L('kb. '+Math.ceil(s)+' mp','about '+Math.ceil(s)+' s');
-  try{if(W.WRN){const f=WRN.fall();if(f)add('fall','crit',3,'💥',f.dead?L('Halálos zuhanás','Lethal fall'):L('Veszélyes zuhanás','Dangerous fall'),
-    dec(f.v,1)+' m/s · '+L('halálos ','lethal ')+dec(f.lv,1)+L(' m/s fölött',' m/s and above'),()=>{try{if(W.BK)BK.set(true)}catch(e){}},L('🛑 Fék BE','🛑 Brake ON'));
-   const h=WRN.heat();if(h)add('heat',h.hot?'heat':'pres',h.ttl<30?3:h.ttl<180?2:1,h.hot?'🔥':'🗜',h.hot?L('Túlhevülés','Overheating'):L('Túl nagy nyomás','Pressure too high'),
+  try{if(W.WRN){const f=WRN.fall();if(f)add('fall','crit',3,'{i:blast}',f.dead?L('Halálos zuhanás','Lethal fall'):L('Veszélyes zuhanás','Dangerous fall'),
+    dec(f.v,1)+' m/s · '+L('halálos ','lethal ')+dec(f.lv,1)+L(' m/s fölött',' m/s and above'),()=>{try{if(W.BK)BK.set(true)}catch(e){}},L('{i:brake} Fék BE','{i:brake} Brake ON'));
+   const h=WRN.heat();if(h)add('heat',h.hot?'heat':'pres',h.ttl<30?3:h.ttl<180?2:1,h.hot?'{i:flame}':'{i:press}',h.hot?L('Túlhevülés','Overheating'):L('Túl nagy nyomás','Pressure too high'),
     L('a páncél '+mmss(h.ttl)+' múlva felmond','armor fails in '+mmss(h.ttl)),home,hl);
-   const u=WRN.fuel();if(u)add('fuel','fuel',u.short?3:2,'⛽',u.short?L('Nem elég üzemanyag a visszaútra','Not enough fuel for the way back'):L('Csak a visszaútra elég üzemanyag','Fuel only covers the way back'),'',home,hl)}}catch(e){}
+   const u=WRN.fuel();if(u)add('fuel','fuel',u.short?3:2,'{i:fuel}',u.short?L('Nem elég üzemanyag a visszaútra','Not enough fuel for the way back'):L('Csak a visszaútra elég üzemanyag','Fuel only covers the way back'),'',home,hl)}}catch(e){}
   // üzemanyagszint (a műszer saját küszöbe: 15%)
   try{if(!A.some(a=>a.id==='fuel')){const fr=typeof tank==='function'?S.fuel/Math.max(1e-9,tank()):1;
-   if(fr<.15)add('fuelLow','fuel',fr<.05?2:1,'⛽',L('Alacsony üzemanyagszint','Low fuel level'),Math.round(fr*100)+'%',typeof base==='function'&&base()&&typeof fill==='function'?()=>{try{fill(1)}catch(e){}}:null,L('⛽ Tankolás','⛽ Refuel'))}}catch(e){}
+   if(fr<.15)add('fuelLow','fuel',fr<.05?2:1,'{i:fuel}',L('Alacsony üzemanyagszint','Low fuel level'),Math.round(fr*100)+'%',typeof base==='function'&&base()&&typeof fill==='function'?()=>{try{fill(1)}catch(e){}}:null,L('{i:fuel} Tankolás','{i:fuel} Refuel'))}}catch(e){}
   // páncél (ugyanazok a színhatárok, mint a páncél-kijelzőn)
-  try{const hp=num(S.hp,100);if(hp<=30)add('hp',num(S.depth,0)>0?'crit':'fault',num(S.depth,0)>0?3:2,'🛡',L('Páncél kritikus','Armor critical'),Math.round(hp)+'% · '+L('javítás a Műhelyben','repair in the Workshop'),home,hl);
-   else if(hp<=60)add('hp','fault',1,'🛡',L('Sérült páncél','Damaged armor'),Math.round(hp)+'% · '+L('javítás a Műhelyben','repair in the Workshop'))}catch(e){}
+  try{const hp=num(S.hp,100);if(hp<=30)add('hp',num(S.depth,0)>0?'crit':'fault',num(S.depth,0)>0?3:2,'{i:shield}',L('Páncél kritikus','Armor critical'),Math.round(hp)+'% · '+L('javítás a Műhelyben','repair in the Workshop'),home,hl);
+   else if(hp<=60)add('hp','fault',1,'{i:shield}',L('Sérült páncél','Damaged armor'),Math.round(hp)+'% · '+L('javítás a Műhelyben','repair in the Workshop'))}catch(e){}
   // geológiai veszélyek és hidraulika (a veszélyjelző lámpák adataiból, ugyanazokkal a küszöbökkel)
   try{if(W.HZH){const v=HZH.vals(),Ls=HZH.lamps(v),T=HZH.TX||{};for(const l of Ls){if(!l.lv)continue;
-    if(l.k==='rock')add('rock','pres',l.lv===2?3:2,'⚠',L(T.rock||'Kőzetütés-kockázat','Rock burst risk'),l.txt);
-    else if(l.k==='conv')add('conv','pres',l.lv===2?3:2,'◫',L(T.conv||'Falösszenyomódás','Wall convergence'),l.txt);
-    else if(l.k==='gas')add('gas','other',l.lv===2?3:2,'☁',L('Gáz','Gas'),l.txt+' ppm',W.DRV&&DRV.vent?()=>{try{DRV.vent()}catch(e){}}:null,L('💨 Szellőztetés','💨 Ventilate'));
+    if(l.k==='rock')add('rock','pres',l.lv===2?3:2,'{i:warn}',L(T.rock||'Kőzetütés-kockázat','Rock burst risk'),l.txt);
+    else if(l.k==='conv')add('conv','pres',l.lv===2?3:2,'{i:squeeze}',L(T.conv||'Falösszenyomódás','Wall convergence'),l.txt);
+    else if(l.k==='gas')add('gas','other',l.lv===2?3:2,'{i:cloud}',L('Gáz','Gas'),l.txt+' ppm',W.DRV&&DRV.vent?()=>{try{DRV.vent()}catch(e){}}:null,L('{i:wind} Szellőztetés','{i:wind} Ventilate'));
     /* v5.93: vízbetörés nem riaszt (a kis HUD-jelző mutatja) */}
-   const hy=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate);if(hy.lv||hy.leak)add('hyd','fault',hy.lv===2||hy.leak?2:1,'🛢',hy.leak?L('Hidraulika: szivárgás / túlhevülés','Hydraulics: leak / overheating'):L('Hidraulika meleg','Hydraulics hot'),hy.t+' °C');
-   const o2=v.oxygenPct;if(typeof o2==='number'&&isFinite(o2)){if(o2<10)add('o2','crit',3,'🫁',L('Oxigén kritikus','Oxygen critical'),Math.round(o2)+'%');else if(o2<30)add('o2','other',2,'🫁',L('Kevés oxigén','Low oxygen'),Math.round(o2)+'%')}}}catch(e){}
+   const hy=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate);if(hy.lv||hy.leak)add('hyd','fault',hy.lv===2||hy.leak?2:1,'{i:oil}',hy.leak?L('Hidraulika: szivárgás / túlhevülés','Hydraulics: leak / overheating'):L('Hidraulika meleg','Hydraulics hot'),hy.t+' °C');
+   const o2=v.oxygenPct;if(typeof o2==='number'&&isFinite(o2)){if(o2<10)add('o2','crit',3,'{i:o2}',L('Oxigén kritikus','Oxygen critical'),Math.round(o2)+'%');else if(o2<30)add('o2','other',2,'{i:o2}',L('Kevés oxigén','Low oxygen'),Math.round(o2)+'%')}}}catch(e){}
   // fúrófej és fordulat
-  try{const w=num(S.hw,0);if(w>=60)add('bit','fault',w>=95?3:w>=80?2:1,'⛏',L('Fúrófej kopás','Drill bit wear'),Math.round(w)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}catch(e){}
-  try{if(W.RPM&&RPM.ov&&RPM.ov()>0&&S.st!=='idle'&&S.mode==='drill')add('rpm','fault',2,'⚙',L('Túl nagy fordulat','RPM too high'),L('a fúrófej gyorsan kopik – csökkentsd a fordulatot','the bit wears fast – lower the RPM'))}catch(e){}
+  try{const w=num(S.hw,0);if(w>=60)add('bit','fault',w>=95?3:w>=80?2:1,'{i:pick}',L('Fúrófej kopás','Drill bit wear'),Math.round(w)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}catch(e){}
+  try{if(W.RPM&&RPM.ov&&RPM.ov()>0&&S.st!=='idle'&&S.mode==='drill')add('rpm','fault',2,'{i:gear}',L('Túl nagy fordulat','RPM too high'),L('a fúrófej gyorsan kopik – csökkentsd a fordulatot','the bit wears fast – lower the RPM'))}catch(e){}
   // v5.93: kőzetelakadás (stick-slip) és szárfáradás
-  try{if(W.SSL){const sa=SSL.last.a,f=SSL.f();if(sa>=PHYSDATA.SLIP_WARN_A&&S.st!=='idle'&&S.mode==='drill')add('slip','fault',2,'⟲',L('Stick-slip: a fúrószár akadozik','Stick-slip: drill string sticking'),L('csökkentsd a WOB-ot, vagy kapcsolj AUTO-ra','reduce WOB or switch to AUTO'),W.WOB?()=>{try{WOB.setAuto(true)}catch(e){}}:null,'AUTO');
-   if(f>=PHYSDATA.SLIP_WARN_F)add('ssf','fault',f>=.9?3:2,'🔩',L('Fúrószár-fáradás','Drill string fatigue'),Math.round(f*100)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}}catch(e){}
+  try{if(W.SSL){const sa=SSL.last.a,f=SSL.f();if(sa>=PHYSDATA.SLIP_WARN_A&&S.st!=='idle'&&S.mode==='drill')add('slip','fault',2,'{i:undo}',L('Stick-slip: a fúrószár akadozik','Stick-slip: drill string sticking'),L('csökkentsd a WOB-ot, vagy kapcsolj AUTO-ra','reduce WOB or switch to AUTO'),W.WOB?()=>{try{WOB.setAuto(true)}catch(e){}}:null,'AUTO');
+   if(f>=PHYSDATA.SLIP_WARN_F)add('ssf','fault',f>=.9?3:2,'{i:nut}',L('Fúrószár-fáradás','Drill string fatigue'),Math.round(f*100)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}}catch(e){}
   // raktár
-  try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo'),f=d?num(d.v(),0):0;if(f>=.999)add('cargo','other',1,'📦',L('A raktár megtelt','Cargo hold full'),L('kirakodás a Depóban','unload at the Depot'))}catch(e){}
+  try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo'),f=d?num(d.v(),0):0;if(f>=.999)add('cargo','other',1,'{i:box}',L('A raktár megtelt','Cargo hold full'),L('kirakodás a Depóban','unload at the Depot'))}catch(e){}
   A.sort((a,b)=>b.lv-a.lv||CAT[a.cat][0]-CAT[b.cat][0]);return A},
  worst(A){return A&&A.length?A[0].lv:0},
  catName(k){const c=CAT[k];return c?L(c[1],c[2]):k},
@@ -138,7 +138,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- DOM ----------
  strip(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return null;let s=document.getElementById('dSt');
   if(!s){const t=document.getElementById('top');if(!t)return null;s=document.createElement('div');s.id='dSt';s.setAttribute('role','status');
-   s.innerHTML='<span class="dS dT"></span><span class="dS dD"><i>↕</i><b></b></span><span class="dS dX"><i>↔</i><b></b></span><span class="dS dA"><i>🛡</i><b></b></span><button type="button" class="dS dAl" id="dAl"><i></i><b></b></button>';
+   s.innerHTML='<span class="dS dT"></span><span class="dS dD"><i>{i:vt}</i><b></b></span><span class="dS dX"><i>{i:hz}</i><b></b></span><span class="dS dA"><i>{i:shield}</i><b></b></span><button type="button" class="dS dAl" id="dAl"><i></i><b></b></button>';
    /* v5.94: az állapotsor a fejléc része (egy sor; több hely a játéktérnek) */const rg=t.querySelector('.rg');if(rg)t.insertBefore(s,rg);else t.parentNode.insertBefore(s,t.nextSibling);const b=s.querySelector('#dAl');if(b)b.addEventListener('click',e=>{e.stopPropagation();CDK.toggleA()})}
   return s},
  // írás csak változáskor; az utolsó értéket az elem maga őrzi (a nézet újrarajzolásakor új elem = új írás)
@@ -164,7 +164,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  toggleA(){CDK.open=!CDK.open;if(CDK.open)CDK.renderA();else{const p=document.getElementById('almP');if(p)p.remove()}},
  renderA(){if(typeof document==='undefined'||!document.createElement)return;let p=document.getElementById('almP');if(!CDK.vis){if(p)p.remove();CDK.open=false;return}
   if(!p){p=document.createElement('div');p.id='almP';p.setAttribute('role','dialog');p.addEventListener('click',e=>{e.stopPropagation();const b=e.target&&e.target.closest&&e.target.closest('[data-a]');if(b)CDK.act(+b.getAttribute('data-a'));else if(e.target&&e.target.closest&&e.target.closest('.aX'))CDK.toggleA()});document.body.appendChild(p)}
-  const A=CDK.A,h=`<div class="aH"><b>${L('Rendszerállapot','System status')}</b><button type="button" class="aX" aria-label="${L('Bezár','Close')}">✕</button></div>`+(A.length?A.map((a,i)=>`<div class="aR l${a.lv}"><span class="aI">${a.ic}</span><div class="aT"><small>${CDK.catName(a.cat)}</small><b>${a.t}</b>${a.d?`<span>${a.d}</span>`:''}</div>${a.act?`<button type="button" class="aB" data-a="${i}">${a.al}</button>`:''}</div>`).join(''):`<div class="aR l0"><span class="aI">✔</span><div class="aT"><b>${L('Minden rendszer rendben','All systems normal')}</b></div></div>`);
+  const A=CDK.A,h=`<div class="aH"><b>${L('Rendszerállapot','System status')}</b><button type="button" class="aX" aria-label="${L('Bezár','Close')}">{i:close}</button></div>`+(A.length?A.map((a,i)=>`<div class="aR l${a.lv}"><span class="aI">${a.ic}</span><div class="aT"><small>${CDK.catName(a.cat)}</small><b>${a.t}</b>${a.d?`<span>${a.d}</span>`:''}</div>${a.act?`<button type="button" class="aB" data-a="${i}">${a.al}</button>`:''}</div>`).join(''):`<div class="aR l0"><span class="aI">{i:check}</span><div class="aT"><b>${L('Minden rendszer rendben','All systems normal')}</b></div></div>`);
   if(p._h!==h){p._h=h;p.innerHTML=h}}
 };
 W.CDK=CDK;
@@ -220,12 +220,12 @@ function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;cons
  x.strokeStyle='rgba(255,90,60,.9)';const yl=Math.round(bot-hh*.15)+.5;x.beginPath();x.moveTo(5,yl);x.lineTo(5+fw,yl);x.stroke();
  x.fillStyle='rgba(255,255,255,.1)';x.fillRect(6,top,3,hh);x.fillStyle='#3a2c18';x.fillRect(gx-2,top,2,hh);
  if(t.gl>.5||t.act){x.fillStyle='#7fd8ff';x.shadowColor='#7fd8ff';x.shadowBlur=6;x.beginPath();x.arc(gx+gw/2,top+4,2.4,0,TAU);x.fill();x.shadowBlur=0}
- const lb=document.getElementById('dTkV');if(lb){const v=t.act?'🌀 '+Math.round(t.g*100)+'%':'⛽ '+Math.round(t.f*100)+'%';if(lb._v!==v){lb._v=v;lb.textContent=v}const cc=t.act?'#9fe6ff':t.low?'#ff8a6a':'#f0e2c4';if(lb._c!==cc){lb._c=cc;lb.style.color=cc}}}
+ const lb=document.getElementById('dTkV');if(lb){const v=t.act?'{i:vortex} '+Math.round(t.g*100)+'%':'{i:fuel} '+Math.round(t.f*100)+'%';if(lb._v!==v){lb._v=v;lb.textContent=v}const cc=t.act?'#9fe6ff':t.low?'#ff8a6a':'#f0e2c4';if(lb._c!==cc){lb._c=cc;lb.style.color=cc}}}
 CDK.gDraw=gDraw2;CDK.g2an=g2an;CDK.tkDraw=tkDraw;
 // ---------- v5.87: mechanikus számlálók – görgős dobok, mint egy régi kilométeróra ----------
-// Mélységszámláló: 7 dob (méter), a legkisebb folyamatosan gördül, a nagyobbak csak az alattuk lévők 9→0 átfordulásakor (valódi számlálómű).
+// Mélységszámláló: 7 dob (méter), a legkisebb folyamatosan gördül, a nagyobbak csak az alattuk lévők 9->0 átfordulásakor (valódi számlálómű).
 // Fékszámláló: zuhanás közben a NET.eta() előrejelzéséből: hány mp múlva kell legkésőbb a zuhanóféket BE kapcsolni, hogy a gép ne csapódjon be
-// (1 mp tartalék a reakcióra – a korai fékezés nem árt: a karok megállítják és rögzítik a gépet az aknában, ▼ elengedi). 3-2-1 hangjelzés, „MOST!” villogás; koppintás zuhanás közben = fék BE. Csak olvas, a fizikát nem módosítja.
+// (1 mp tartalék a reakcióra – a korai fékezés nem árt: a karok megállítják és rögzítik a gépet az aknában, [down] elengedi). 3-2-1 hangjelzés, „MOST!” villogás; koppintás zuhanás közben = fék BE. Csak olvas, a fizikát nem módosítja.
 const CT={eta:null,et:0,beep:99,now:false,MARGIN:1,od:'',bc:''};
 // az i. dob (0 = legkisebb helyiérték) számjegye és gördülési hányada (0..1)
 function odDig(v,n){const o=[];v=Math.max(0,+v||0);for(let i=0;i<n;i++){const p=Math.pow(10,i),d=Math.floor(v/p)%10;let f;if(i===0)f=v-Math.floor(v);else{const r=v%p;f=r>p-1?r-(p-1):0}o.push([d,cl(f,0,1)])}return o}
@@ -346,7 +346,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .hbRow{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:5px!important;align-items:stretch!important;margin-top:6px;pointer-events:auto}',
  '.cdk .cMov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.cdk .joy.lev{width:var(--jw,90px);height:var(--jw,90px)}.cdk .cMov{justify-content:stretch!important;align-items:stretch!important}.cdk .joy.kpad{width:calc(var(--jw,90px) + 34px)!important;height:auto!important;min-height:var(--jw,90px);flex:1 1 auto}.cdk .cMov .kpad~.jSt{display:none}',
  '.cdk .jSt{max-width:calc(var(--jw,90px) + 8px);min-height:14px;padding:1px 6px;border-radius:7px;background:#0d0a07;border:1px solid #3a2c18;font:700 10px/12px var(--hd-font);color:#e8d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}',
- '.cdk .jSt.stop{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;min-height:22px;line-height:20px;border-color:#a33a2a;background:linear-gradient(#2a1410,#160a07);box-shadow:inset 0 1px 0 rgba(255,140,110,.18),0 0 6px rgba(255,80,50,.25)}.cdk .jSt.stop::before{content:"■ " attr(data-stop) " · ";color:#ff6a55}.cdk .jSt.stop:active{transform:translateY(1px)}',
+ '.cdk .jSt.stop{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;min-height:22px;line-height:20px;border-color:#a33a2a;background:linear-gradient(#2a1410,#160a07);box-shadow:inset 0 1px 0 rgba(255,140,110,.18),0 0 6px rgba(255,80,50,.25)}.cdk .jSt.stop::before{content:attr(data-stop) " · ";color:#ff6a55;padding-left:12px;background:linear-gradient(#ff6a55,#ff6a55) 0 50%/8px 8px no-repeat}.cdk .jSt.stop:active{transform:translateY(1px)}',
  '.cdk .hbSide{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:7px!important;height:auto!important;min-width:0;max-width:none!important}',
  /* v5.90: FÚRÁS és SZONDA egy sorban (hibrid sáv) */
  '.cdk .hbR1{display:flex;gap:5px;min-width:0}.cdk .hbR1>.c-drl{flex:1 1 auto;min-width:0}',
@@ -405,7 +405,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.bkV.on .bkR{box-shadow:inset 0 0 0 2px #0a0806,0 0 0 1px #ffb020,0 0 10px rgba(255,160,32,.6)}.bkV:focus-visible .bkR{outline:2px solid #ffe0a0;outline-offset:2px}',
  /* egységes gombméret: a játéktér kerek gombjai mind 40 px, sárgaréz peremmel */
  '#stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn,#stage #tlB,#stage .stmb{width:40px!important;height:40px!important;border:1.5px solid #8a6424!important;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)!important}',
- /* eszközgomb: a 🎬 fülke 👁 🎓 gombok mögötte; zárva csak ez az egy kerek gomb látszik */
+ /* eszközgomb: a [film] fülke [eye] [cap] gombok mögötte; zárva csak ez az egy kerek gomb látszik */
  '#stage #tlB{position:absolute;left:8px;bottom:calc(var(--hb,0px) + 34px);z-index:6;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #8a6424;background:rgba(12,13,15,.78);color:#f0e2c4;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)}',
  '#stage #tlB .icn{width:20px;height:20px}#stage #tlB.on{border-color:#e0b860;color:#ffe0a0;background:#2a2015;box-shadow:0 0 8px rgba(224,184,96,.55)}',
  'html.cdktc #stage #cinBtn,html.cdktc #stage #ckBtn,html.cdktc #stage #pnBtn,html.cdktc #stage #lecBtn,html.cdktc #pnPop{display:none!important}',
@@ -427,7 +427,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  ].join('');(document.head||document.body).appendChild(st)}catch(e){}}
 if(W.on){let ga=0;on('frame',dt=>{ga+=dt||0;if(ga<.033)return;const d=ga;ga=0;try{CDK.gauges(d)}catch(e){}try{CDK.ctDraw()}catch(e){}})}
 if(W.on)on('frame',dt=>{CDK.acc+=dt||0;if(CDK.acc<.25)return;CDK.acc=0;try{hookW();CDK.hookP();CDK.tick()}catch(e){if(W.DBG)DBG.err='drillui: '+(e.message||e)}});
-// műszerfal: ▾/▴ = nyit/csuk; tömör sávban egy érték koppintása ugyanazt teszi, mint a nagy órán (pl. FEJ → Fúrófej-lap), különben kinyit
+// műszerfal: [caretD]/[caretU] = nyit/csuk; tömör sávban egy érték koppintása ugyanazt teszi, mint a nagy órán (pl. FEJ -> Fúrófej-lap), különben kinyit
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest('#cTg')){e.preventDefault();e.stopPropagation();CDK.tgIns();return}
  if(t.closest('#dTk')){e.preventDefault();e.stopPropagation();CDK.tkTap(e);return}

@@ -1,7 +1,7 @@
 /* DrillUp – v6.13 főmenü: HD-2D / taktilis steampunk réteg a js/mm2.js fölött.
    • MMHD.CSS: szálcsiszolt sárgaréz (#D4A359) keretek és szegecsek sötét bronz/acél lemezeken, rézcső-keretes logó,
      CORE QUEST tábla, oldalsó záróelemes FOLYTATÁS gomb, izzó magma-haladáscsík fúrógép-ikonnal, profil-jelvény,
-     tiszta lábléc (↻ FRISSÍTÉS · VERZIÓ · MEGOSZTÁS; elérhető frissítésnél pulzáló keret és jelzőpötty).
+     tiszta lábléc ([refresh] FRISSÍTÉS · VERZIÓ · MEGOSZTÁS; elérhető frissítésnél pulzáló keret és jelzőpötty).
    • Háttér-részecskék előre lefoglalt Float32Array-ben (por, parázs, gőz, szikra) – a rajzban nincs foglalás:
      a színek előre elkészült szövegek, az átlátszóság globalAlpha. Függő bányalámpák meleg fénye a háttér egyszeri rétegében.
    Adatok: THEMEDATA.HMM. */
@@ -71,7 +71,7 @@ MMHD.CSS=`
  border:1px solid #D4A359!important;box-shadow:inset 0 1px 0 rgba(255,228,170,.22),inset 0 -2px 0 rgba(0,0,0,.55),inset 0 0 0 calc(var(--u)*.45) rgba(20,14,8,.85),inset 0 0 0 calc(var(--u)*.6) rgba(212,163,89,.32),0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.7)}
 #mm.v3 .m3b svg,#mm.v3 .m3e svg{filter:drop-shadow(0 0 calc(var(--u)*1.4) rgba(255,170,60,.55))}
 #mm.v3 .m3b span{color:#f6ead2}
-/* fejléc: sárgaréz gyűrűs radar, plakett, profil-jelvény (az egész bal blokk megérinthető → profil) */
+/* fejléc: sárgaréz gyűrűs radar, plakett, profil-jelvény (az egész bal blokk megérinthető {i:arr} profil) */
 #mm.v3 .m3hl{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:calc(var(--u)*7)}
 #mm.v3 .m3hl:focus-visible{outline:2px solid #ffcf6a;outline-offset:3px}
 #mm.v3 .m3hl:active{filter:brightness(1.12)}
@@ -106,7 +106,7 @@ MMHD.CSS=`
 .m3bw .m3bar i{background:radial-gradient(ellipse at 30% 50%,rgba(255,240,180,.55),transparent 60%),linear-gradient(90deg,#7a1a04,#d2400c 35%,#ff8a1c 75%,#ffd37a);background-size:100% 100%;box-shadow:0 0 12px rgba(255,110,20,.75),0 0 4px rgba(255,200,90,.8);animation:m3lava 2.6s ease-in-out infinite}
 .m3drl{position:absolute;top:50%;z-index:2;width:calc(var(--u)*11);height:calc(var(--u)*5.4);transform:translate(-62%,-56%);pointer-events:none;filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,150,40,.7)) drop-shadow(0 1px 1px #000)}
 .m3drl svg{width:100%;height:100%;display:block}
-/* lábléc: ↻ FRISSÍTÉS · VERZIÓ · MEGOSZTÁS – saját réteg, a navigációs sáv fölött */
+/* lábléc: {i:refresh} FRISSÍTÉS · VERZIÓ · MEGOSZTÁS – saját réteg, a navigációs sáv fölött */
 #mm.v3 .m3s{padding-bottom:calc(var(--u)*1.6)}
 #mm.v3 .m3f{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*.6);padding-bottom:env(safe-area-inset-bottom,0px)}
 #mm.v3 .m3fb{display:flex!important;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);height:calc(var(--u)*11);padding:0 calc(var(--u)*1.8)!important;overflow:visible;border-radius:calc(var(--u)*1.8);

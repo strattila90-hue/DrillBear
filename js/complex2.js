@@ -7,7 +7,7 @@
 W.MODS=W.MODS||[];W.MODS.push('complex2');
 const ST={x:143,w:15,h:8.6},EN={x:161,w:22,h:10.5};
 const CREW={
- DEF:{m:{n:'Gépész',e:'🔧',c:5e5,fx:'páncéljavítás −20%'},f:{n:'Üzemanyag-mester',e:'⛽',c:4e5,fx:'üzemanyagár −10%'},g:{n:'Geológus',e:'🪨',c:1.5e6,fx:'SG-3 magminták +25%'}},
+ DEF:{m:{n:'Gépész',e:'{i:wrench}',c:5e5,fx:'páncéljavítás −20%'},f:{n:'Üzemanyag-mester',e:'{i:fuel}',c:4e5,fx:'üzemanyagár −10%'},g:{n:'Geológus',e:'{i:rock}',c:1.5e6,fx:'SG-3 magminták +25%'}},
  st(){const c=S.crew=(S.crew&&typeof S.crew==='object')?S.crew:{};for(const k in CREW.DEF)c[k]=c[k]?1:0;return c},
  has(k){try{return !!CREW.st()[k]}catch(e){return false}},
  mul(id){return id==='ws'&&CREW.has('m')?.8:id==='fu'&&CREW.has('f')?.9:1},
@@ -142,13 +142,13 @@ function world(V){if(typeof S==='undefined'||!W.CX||!CX.lib||typeof document==='
  if(s<V.w+40&&s+(ST.w+8)*K>-40){L.blit(x,V,L.sprite('st',ST.w+7,ST.h+2.4,1,stStatic,N),ST.x);stDyn(x,V,s,Ys,K);hits.push({id:'st',x:s,y:Ys-ST.h*K,w:ST.w*K,h:ST.h*K})}
  if(e<V.w+40&&e+EN.w*K>-40){L.blit(x,V,L.sprite('en',EN.w,EN.h+4.4,1,enStatic,N),EN.x);enDyn(x,V,e,Ys,K);hits.push({id:'en',x:e,y:Ys-EN.h*K,w:EN.w*K,h:EN.h*K})}}
 function card(id){if(typeof document==='undefined'||!document.getElementById)return;let c=document.getElementById('cxCard');if(!c){c=document.createElement('div');c.id='cxCard';document.body.appendChild(c)}
- const X='<button class="srx" aria-label="Bezár" onclick="document.getElementById(\'cxCard\').style.display=\'none\'">✕</button>';let h='';
- if(id==='st'){h=`<div class="srh"><b>👷 Személyzeti épület</b>${X}</div><div class="mu">Öltözők, pihenő, étkező és irodák. Itt veszed fel a szakembereket – egyszeri díj, tartós előny.</div>`;
-  for(const k in CREW.DEF){const d=CREW.DEF[k],has=CREW.has(k);h+=`<div class="cxr"><span><b>${d.e} ${d.n}</b><small>${d.fx}</small></span>${has?'<em class="ok">✔ felvéve</em>':`<button class="b" ${S.cash>=d.c?'':'disabled'} onclick="CREW.hire('${k}')&&CX2.card('st')">Felvétel · ${nf(d.c,0)} Ft</button>`}</div>`}}
- else{const g=W.GN&&GN[S.u.g],gon=!!S.gon,tl=W.SRF?SRF.lv('tr'):1;h=`<div class="srh"><b>⚡ Energetikai központ</b>${X}</div><div class="mu">Generátorház, transzformátorok, tartalék energia: a bázis áramellátása és világítása.</div>
-  <div class="cxr"><span><b>🔌 Generátor</b><small>${g?g[0]+' · '+g[1]+' kW':'–'} · tank ${W.GN?Math.round(S.gf/Math.max(1,g[4])*100):0}%</small></span><button class="b" onclick="PW.toggleGen();CX2.card('en')">${gon?'Leállítás':'Indítás'}</button></div>
-  <div class="cxr"><span><b>🗼 Trafóállomás</b><small>${tl}. szint ${'★'.repeat(tl)}</small></span>${tl<3?`<button class="b" onclick="SRF.up('tr');CX2.card('en')">Fejlesztés · ${nf(SRF.cost('tr'),0)} Ft</button>`:'<em class="ok">max</em>'}</div>
-  <div class="cxr"><span><b>💡 Bázisvilágítás</b><small>minden lámpa és épület</small></span><button class="b" onclick="SRF.all();CX2.card('en')">Be / ki</button></div>`}
+ const X='<button class="srx" aria-label="Bezár" onclick="document.getElementById(\'cxCard\').style.display=\'none\'">{i:close}</button>';let h='';
+ if(id==='st'){h=`<div class="srh"><b>{i:helmet} Személyzeti épület</b>${X}</div><div class="mu">Öltözők, pihenő, étkező és irodák. Itt veszed fel a szakembereket – egyszeri díj, tartós előny.</div>`;
+  for(const k in CREW.DEF){const d=CREW.DEF[k],has=CREW.has(k);h+=`<div class="cxr"><span><b>${d.e} ${d.n}</b><small>${d.fx}</small></span>${has?'<em class="ok">{i:check} felvéve</em>':`<button class="b" ${S.cash>=d.c?'':'disabled'} onclick="CREW.hire('${k}')&&CX2.card('st')">Felvétel · ${nf(d.c,0)} Ft</button>`}</div>`}}
+ else{const g=W.GN&&GN[S.u.g],gon=!!S.gon,tl=W.SRF?SRF.lv('tr'):1;h=`<div class="srh"><b>{i:bolt} Energetikai központ</b>${X}</div><div class="mu">Generátorház, transzformátorok, tartalék energia: a bázis áramellátása és világítása.</div>
+  <div class="cxr"><span><b>{i:plug} Generátor</b><small>${g?g[0]+' · '+g[1]+' kW':'–'} · tank ${W.GN?Math.round(S.gf/Math.max(1,g[4])*100):0}%</small></span><button class="b" onclick="PW.toggleGen();CX2.card('en')">${gon?'Leállítás':'Indítás'}</button></div>
+  <div class="cxr"><span><b>{i:pylon} Trafóállomás</b><small>${tl}. szint ${'{i:starF}'.repeat(tl)}</small></span>${tl<3?`<button class="b" onclick="SRF.up('tr');CX2.card('en')">Fejlesztés · ${nf(SRF.cost('tr'),0)} Ft</button>`:'<em class="ok">max</em>'}</div>
+  <div class="cxr"><span><b>{i:bulb} Bázisvilágítás</b><small>minden lámpa és épület</small></span><button class="b" onclick="SRF.all();CX2.card('en')">Be / ki</button></div>`}
  c.innerHTML=h;c.style.display='block';try{beep(560,.05,.05,'triangle')}catch(e){}}
 const CX2={card,ST,EN};W.CX2=CX2;
 if(W.on)on('world.back',V=>{hook();try{world(V)}catch(e){if(W.DBG)DBG.err='complex2: '+(e.message||e)}});

@@ -11,7 +11,7 @@ const CH={g:0,cx:0,cd:0,act:0,MAXN:60,
   if(!turning){if(CH.act&&CH.g<1)CH.g=Math.max(0,CH.g-dt*.5);if(CH.g<=0)CH.act=0;return CH.g>=.999?1:0}
   if(!CH.act||Math.abs(CH.cx-S.x)>3||Math.abs(CH.cd-S.depth)>3){CH.act=1;CH.cx=S.x;CH.cd=S.depth;CH.g=0}
   CH.g=Math.min(1,CH.g+dt/2.6);
-  if(CH.g>=1){CH.list().push([+S.x.toFixed(2),+S.depth.toFixed(2)]);if(typeof msg==='function')msg('⛏ Forgókamra kifúrva – itt a gép meg tud fordulni.');CH.act=0}
+  if(CH.g>=1){CH.list().push([+S.x.toFixed(2),+S.depth.toFixed(2)]);if(typeof msg==='function')msg('{i:pick} Forgókamra kifúrva – itt a gép meg tud fordulni.');CH.act=0}
   const a=(CH.g-.3)/.7;return a<=0?0:a>=1?1:a*a*(3-2*a)},
  draw(V){if(typeof S==='undefined')return;const x=V.x,K=V.K,L=CH.list(),vis=[];
   for(const c of L){const X=V.SX(c[0]),Y=V.SY(c[1]);if(X>-14*K&&X<V.w+14*K&&Y>-6*K&&Y<V.h+6*K)vis.push([X,Y,1,c[0],c[1]])}
