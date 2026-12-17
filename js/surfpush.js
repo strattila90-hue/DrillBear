@@ -79,7 +79,7 @@ const SFP={seq:null,
     x.fillStyle='#3a3c41';x.beginPath();x.arc(ex,ey,Math.max(1.5,K*.22),0,TAU);x.fill();x.beginPath();x.arc(px,py-.2*K,Math.max(1.5,K*.2),0,TAU);x.fill()}
    x.globalAlpha=1;
    // olajnyomás-címke a távolabbi oldalon
-   const bar=Math.round(q.p/1e5),lx=hx+far*(PAD_X[1]+1)*K,ly=hy-2.2*K,txt=L('Olajnyomás','Oil pressure')+': '+bar+' bar';x.font='bold '+Math.max(9,Math.min(13,K*.9))+'px system-ui,sans-serif';const tw=x.measureText(txt).width;
+   const bar=Math.round(q.p/1e5),lx=hx+far*(PAD_X[1]+1)*K,ly=hy-2.2*K,txt=L('Olajnyomás','Oil pressure')+': '+bar+' bar';x.font='bold '+Math.max(9,Math.min(13,K*.9))+'px "IBM Plex Sans",system-ui,sans-serif';const tw=x.measureText(txt).width;
    x.globalAlpha=O.arm;x.fillStyle='rgba(10,8,6,.72)';x.fillRect(far>0?lx:lx-tw-10,ly-12,tw+10,17);x.fillStyle=q.ok?'#ffd27a':'#ff7a5a';x.textAlign='left';x.fillText(txt,(far>0?lx:lx-tw-10)+5,ly+1);x.globalAlpha=1}
   x.restore()},
  // a világ hátterében: a kráterek (lyuk + kidobott föld pereme)

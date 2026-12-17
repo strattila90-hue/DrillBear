@@ -56,6 +56,6 @@ try{if(typeof document!=='undefined'&&document.createElement&&(document.head||do
 #hydM.wa{opacity:1;color:#ffd27a;border-color:#d9a032}#hydM.wa .hzB i{background:#f0a030}
 #hydM.cr{opacity:1;color:#ff9a86;border-color:#e5533a}#hydM.cr .hzB i{background:#e5533a}#hydM.lk s{display:inline-block}
 @media(max-width:400px){#hzS{gap:3px;left:6px;bottom:6px;max-width:calc(100% - 96px)}#hzS .hzL{padding:0 4px 0 3px;font-size:10px}#hydM{padding:1px 3px}#hydM .hzB{width:12px}}
-@media(prefers-reduced-motion:reduce){#hzS .hzL.cr{animation:none}}`;(document.head||document.body).appendChild(st)}}catch(e){}
+@media(prefers-reduced-motion:reduce){#hzS .hzL.cr{animation:none}}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}}catch(e){}
 if(W.on)on('frame',dt=>{try{HZH.frame(dt)}catch(e){try{DBG.err='hazhud: '+(e.message||e)}catch(_){}}});
 })(typeof window!=='undefined'?window:globalThis);

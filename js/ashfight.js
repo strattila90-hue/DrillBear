@@ -79,7 +79,7 @@ try{if(typeof toast==='function')toast(tr('{i:swords} A Hamuúr útját állja a
    else{x.globalCompositeOperation='source-over';x.fillStyle=`rgba(70,60,58,${(p.l*.35).toFixed(3)})`;x.beginPath();x.arc(sx,sy,K*p.r*(2-p.l),0,7);x.fill()}}
   x.restore();
   // „HATÁSTALAN!” felirat a becsapódás fölött
-  const tx=AF.txt;if(tx){{const sx=V.SX(tx.x),sy=V.Ys-(tx.e+1.5+tx.a*1.2)*K,al=cl(Math.min(tx.a*5,(2.2-tx.a)*2),0,1);x.save();x.globalAlpha=al;x.textAlign='center';x.font='900 22px Georgia';x.lineWidth=5;x.strokeStyle='rgba(5,10,20,.85)';x.strokeText(tr('HATÁSTALAN!'),sx,sy);x.fillStyle='#bfe6ff';x.fillText(tr('HATÁSTALAN!'),sx,sy);x.font='bold 12px Georgia';x.strokeText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.fillStyle='#e8f6ff';x.fillText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.restore()}}},
+  const tx=AF.txt;if(tx){{const sx=V.SX(tx.x),sy=V.Ys-(tx.e+1.5+tx.a*1.2)*K,al=cl(Math.min(tx.a*5,(2.2-tx.a)*2),0,1);x.save();x.globalAlpha=al;x.textAlign='center';x.font='900 22px "Zilla Slab",Georgia,serif';x.lineWidth=5;x.strokeStyle='rgba(5,10,20,.85)';x.strokeText(tr('HATÁSTALAN!'),sx,sy);x.fillStyle='#bfe6ff';x.fillText(tr('HATÁSTALAN!'),sx,sy);x.font='bold 12px "Zilla Slab",Georgia,serif';x.strokeText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.fillStyle='#e8f6ff';x.fillText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.restore()}}},
  // a Hamuúr parametrikus alakja (a talpa a (0,0) pontban, előre = +x)
  fig(x,P,t,day,s){const night=1-day,pulse=.6+.4*Math.sin(t*2.1),red=P.red||0,R='#ff2a10';
   const C=c=>{if(!red)return c;try{const a=parseInt(c.slice(1),16),b=parseInt(R.slice(1),16),m=(sh)=>Math.round(((a>>sh)&255)*(1-red)+((b>>sh)&255)*red);return`rgb(${m(16)},${m(8)},${m(0)})`}catch(e){return c}};
@@ -131,8 +131,8 @@ try{if(typeof toast==='function')toast(tr('{i:swords} A Hamuúr útját állja a
   x.save();x.globalAlpha=f;const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(60,18,6,.95)');g.addColorStop(1,'rgba(20,6,4,.96)');x.fillStyle=g;x.strokeStyle='#ff8a30';x.lineWidth=2;x.shadowColor='rgba(255,100,20,.8)';x.shadowBlur=24;
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();x.shadowBlur=0;x.stroke();
   const sw=(b.a*.6)%1.4;const sg=x.createLinearGradient(bx+bw*(sw-.3),0,bx+bw*sw,0);sg.addColorStop(0,'rgba(255,200,120,0)');sg.addColorStop(.5,'rgba(255,200,120,.18)');sg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=sg;x.fillRect(bx,by,bw,bh);
-  x.textAlign='center';x.fillStyle='#ffb050';x.font='bold 12px Georgia';x.fillText(tr('{i:gift} A HAMUÚR AJÁNDÉKA'),w/2,by+22);x.fillStyle='#fff0d8';x.font='bold 19px Georgia';x.fillText(tr('Tűzhegy lángjában kovácsolt lánctalp'),w/2,by+48);
-  x.fillStyle='#e8c89a';x.font='12px Georgia';x.fillText(tr('Felszerelve · a Műhely {i:arr} Lánctalp fülön tovább kovácsolható'),w/2,by+72);x.restore()}};
+  x.textAlign='center';x.fillStyle='#ffb050';x.font='bold 12px "Zilla Slab",Georgia,serif';x.fillText(tr('{i:gift} A HAMUÚR AJÁNDÉKA'),w/2,by+22);x.fillStyle='#fff0d8';x.font='bold 19px "Zilla Slab",Georgia,serif';x.fillText(tr('Tűzhegy lángjában kovácsolt lánctalp'),w/2,by+48);
+  x.fillStyle='#e8c89a';x.font='12px "Zilla Slab",Georgia,serif';x.fillText(tr('Felszerelve · a Műhely {i:arr} Lánctalp fülön tovább kovácsolható'),w/2,by+72);x.restore()}};
 W.AF=AF;
 if(W.on){on('frame',dt=>{try{AF.tick(+dt||.016)}catch(e){if(W.DBG)DBG.err='hamuúr-harc: '+(e.message||e)}});
  // a világ-transzformációt a world.front rétegben jegyezzük fel, a rajz a hud rétegben készül (az éjszakai sötétítés és a vászon-kijelzők fölött)

@@ -1,0 +1,79 @@
+/* DrillUp – képernyőnkénti finomítás (újradizájn F3). Réteg: screens (a ds fölött). Csak elrendezés és képernyő-specifikus
+   kiigazítás; szín, betű, keret, árnyék a tokenekből (ui/tokens.css) jön – hex / rgb literál itt sincs. */
+@layer screens{
+
+/* --- Betűméret-padló -------------------------------------------------------------------------------------------
+   Általános felület: legalább --text-xs (12px). HUD-műszer apró címkéi: legalább --text-2xs (11px).
+   A listát a docs/redesign/README.md F3 része szerinti mérés (minden képernyő, 394x853 és 360x640) adta. */
+
+/* HUD: műszercímkék, mértékegységek, kis kijelzők */
+#cIns h6.cH,#v h6.cH,.cGrp h6.cH,
+#joy .kpB span,
+#dRp small,#dLv,#dLv .dLd b,#dWb small,#dWb .dWbL,#dWbM,
+#spN,#spN u,
+.rkL,.rkT,.rkB,.rkV span,#swMV,#swGV,
+#bBK .bkT,#bBK .bkS,
+#dTk b,#dTkV,
+#hydM b,#hydM .hzV,
+#kzW .kzt,#kzW .kzl span,#kzW .kzl em,#kzFL,#kzS,#kzW .kzs,
+#hzS .hzL span{font-size:var(--text-2xs)}
+
+/* Általános felület */
+#nv .nl,
+#m3mb small,.m3sg small,#mm .mtx small,#mm .mfoot,
+#rgShop .rgPn small,#rgShop .rgPn b,#rgShop b,#rgShop .mu,
+#v .wsQi,#v .b small,#v .bpo,#v .bpo b,#v small,#v .lvn,#v .lvb b,#v .lvb em,#v em.warn,#v em.ok,
+#v .bgk,#v .bgu,#v .bgn,#v .tkS small,#v .tkMini,#v .tkSw small,
+#dtx .dtv em,#dtx .lvc,#dtx .dtk span,#dtMt,#dtDt,#dtTt,
+#upS .upT b,#upS .lvb b,#upS .lvb em,#upS .vv,#upS .pp,
+#v .knTot span,#v .knR span,#v .relFr b,#v .relFr small,
+#upM small,#upM .nx small,#upM .upV small,
+.bpnm small,.bpc small.lvn{font-size:var(--text-xs)}
+
+/* --- Főmenü: az „Indulás / Folytatás” hősgomb a primary gombcsalád nagy változata ------------------------------ */
+#mm .m3go{padding:0;animation:none}
+#mm .m3go .m3gi{background:none;box-shadow:none}
+#mm .m3go .m3gi::after{display:none}
+#mm .m3go .t{color:var(--text-on-copper);text-shadow:none;-webkit-text-stroke:0;font-family:var(--font-display);letter-spacing:var(--track-display)}
+#mm .m3go .t svg{filter:none}
+#mm .m3go .s{color:var(--text-on-copper);text-shadow:none;font-family:var(--font-body)}
+#mm .m3go .m3lk{display:none}
+
+/* --- Fúróállomás (rig) panel: a gombcsalád magasabb gombjai keskeny kijelzőn is elférjenek ---------------------- */
+#rgOv .rgCtl .du-btn{min-width:0;padding:0 var(--sp-2);font-size:var(--text-sm);line-height:var(--lh-tight);white-space:normal}
+#rgOv .rgCtl .du-btn--icon,#rgOv .rgCtl #rgZm{flex:none;width:var(--touch-min)}
+#rgOv .rgCtl:not(.rgSl){flex-wrap:wrap}#rgOv .rgCtl .b,#rgOv .rgCtl #rgTrip{flex:1 1 40%}
+#rgOv .rgTop{border-radius:0}
+#rgOv .rgSl{display:grid;grid-template-columns:auto var(--touch-min) minmax(0,1fr) var(--touch-min);gap:var(--sp-2) var(--sp-2)}
+#rgOv .rgSl .du-btn{width:var(--touch-min);padding:0}
+
+/* --- Érintési célok (≥ --touch-min = 44px). Ahol a látható méret a sűrű HUD miatt kisebb, ott láthatatlan
+   párnázás + negatív margó adja a 44px-es találati felületet, az elrendezés nem mozdul. ---------------------------- */
+summary{min-height:var(--touch-min);box-sizing:border-box}
+.stMore>summary{min-height:var(--touch-min)}
+select,input[type=range]:not(#dWbI){min-height:var(--touch-min)}
+#mm a.m3k{min-height:var(--touch-min)}
+#dWbM{position:relative;cursor:pointer}#dWbM::after{content:"";position:absolute;inset:-15px -2px}
+#dWbI{box-sizing:content-box;padding-block:6px;margin-block:-6px}
+.dtx .dpipe::after{content:"";position:absolute;inset:-15px max(-4px,calc((100% - var(--touch-min)) / 2))}
+.cdk .c-ins.mini .dIv{position:relative}.cdk .c-ins.mini .dIv::after{content:"";position:absolute;inset:-6px 0}
+#dWbI{min-width:var(--touch-min)}
+label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;align-items:center;gap:var(--sp-2);min-height:var(--touch-min)}
+
+/* --- Műszerfal ki/becsukó füle: a v7.01 kis „fül” mérete a fejlécsorban (a családgomb mérete a műszerre lógna);
+   a 44px-es találati felületet a láthatatlan ::after adja ------------------------------------------------------- */
+.cdk .cTg.du-btn{width:46px;min-width:46px;height:20px;min-height:0;padding:0}
+.cdk .cTg.du-btn .icn{width:14px;height:14px}
+.cdk .cTg::after{inset:-12px -4px}
+.cdk .c-ins.mini .cTg.du-btn{width:34px;min-width:34px;height:32px}
+.cdk .c-ins.mini .cTg.du-btn .icn{width:18px;height:18px}
+.cdk .c-ins.mini .cTg::after{inset:-6px -7px}
+@media (max-width:380px){.cdk .c-ins.mini .cTg.du-btn{width:30px;min-width:30px}}
+
+/* --- Összecsukott műszer-lapkák: a felirat 11px-es padlóval keskeny kijelzőn kiszorítaná az értéket; ≤380px-en a
+   felirat helyett ikon áll (a teljes név az aria-labelben) ------------------------------------------------------- */
+.dIv .dIvI{display:none}
+.dIv small b{font:inherit}
+@media (max-width:380px){.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .c-ins.mini .dIv .dIvI .icn{width:13px;height:13px}}
+
+}

@@ -78,7 +78,7 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
   // a gép
   const px=X(mx),py=Y(md),bl=Math.floor(Date.now()/400)%2;x.fillStyle=bl?'#fff3c0':'#ffc65a';x.beginPath();x.arc(px,py,4,0,7);x.fill();x.strokeStyle='#1a1208';x.lineWidth=1.5;x.stroke();
   // lépték
-  const m=span>3000?1000:span>800?200:50,lw=m*s;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(6,h-7,lw,2);x.font='bold 15px system-ui,sans-serif';x.fillText((m>=1000?m/1000+' km':m+' m'),8+lw,h-3)}
+  const m=span>3000?1000:span>800?200:50,lw=m*s;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(6,h-7,lw,2);x.font='bold 15px "IBM Plex Sans",system-ui,sans-serif';x.fillText((m>=1000?m/1000+' km':m+' m'),8+lw,h-3)}
 };
 W.CAM=CAM;
 if(W.on){let mt=0,ut=0;on('frame',dt=>{try{CAM.step(Math.min(dt||.016,.1));ut+=dt;if(ut>.5){ut=0;CAM.ui()}mt+=dt;if(mt>.25){mt=0;CAM.draw()}}catch(e){if(W.DBG)DBG.err='cam: '+(e.message||e)}})}

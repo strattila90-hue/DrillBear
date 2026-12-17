@@ -15,7 +15,7 @@ const CK={on:false,cv:null,lt:0,day:1,hinted:0,
   else if(CK.cv)CK.cv.style.display='none';try{if(W.clk)clk(on?620:420)}catch(e){}},
  mk(){const st=document.getElementById('stage');if(!st)return;let c=CK.cv;if(!c){c=document.createElement('canvas');c.id='ckv';CK.cv=c}if(c.parentNode!==st||!c.isConnected)st.appendChild(c);c.style.display='block'},
  btn(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let b=document.getElementById('ckBtn');
-  if(!b){b=document.createElement('button');b.id='ckBtn';b.setAttribute('aria-label',tr('Vezérlőhíd'));b.title=tr('Vezérlőhíd (C)');b.onpointerdown=e=>{e.preventDefault();e.stopPropagation()};b.onclick=e=>{e.preventDefault();e.stopPropagation();CK.toggle()};st.appendChild(b)}
+  if(!b){b=document.createElement('button');b.id='ckBtn';b.className='du-btn du-btn--secondary du-btn--round';b.setAttribute('aria-label',tr('Vezérlőhíd'));b.title=tr('Vezérlőhíd (C)');b.onpointerdown=e=>{e.preventDefault();e.stopPropagation()};b.onclick=e=>{e.preventDefault();e.stopPropagation();CK.toggle()};st.appendChild(b)}
   const show=typeof tab!=='undefined'&&tab===0&&!(W.CIN&&CIN.on);b.style.display=show?'':'none';b.classList.toggle('on',CK.on)},
  // ---- képkocka ----
  frame(dt){if(!CK.on)return;if(typeof tab!=='undefined'&&tab!==0){CK.toggle(false);return}const c=CK.cv;if(!c)return;

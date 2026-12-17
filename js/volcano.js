@@ -166,10 +166,10 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
  // ---- képernyő-kijelző: közelség, tudományos tény, belépési feltétel
  hud(V){const s=VOL.near;if(W.AF&&AF.st)return;if(!s||typeof S==='undefined'||S.depth>40)return;const x=V.x,w=V.w,d=Math.abs(S.x-s.x),bw=Math.min(w-24,340),bx=(w-bw)/2,ok=VOL.gearOk();
   const fact=FACTS[Math.floor(VOL.t/9)%FACTS.length];
-  x.save();x.font='11px Georgia';const words=fact.split(' '),lines=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>bw-20){lines.push(cur);cur=wd}else cur=tt}lines.push(cur);const L=lines.slice(0,3);
+  x.save();x.font='11px "Zilla Slab",Georgia,serif';const words=fact.split(' '),lines=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>bw-20){lines.push(cur);cur=wd}else cur=tt}lines.push(cur);const L=lines.slice(0,3);
   const bh=44+L.length*13+4,by=Math.max(40,(V.h||600)-bh-50);x.fillStyle='rgba(26,12,6,.82)';x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,bh,9);else x.rect(bx,by,bw,bh);x.fill();x.strokeStyle='rgba(255,140,40,.7)';x.lineWidth=1;x.stroke();
-  x.fillStyle='#ffb050';x.font='bold 12px Georgia';x.textAlign='left';x.fillText('{i:volcano} '+s.name+' – '+s.type,bx+9,by+16);
-  x.font='11px Georgia';x.fillStyle='#e8d8c0';x.fillText('Távolság: '+Math.round(d)+' m · láva ≈ '+TLAVA+' °C',bx+9,by+31);
+  x.fillStyle='#ffb050';x.font='bold 12px "Zilla Slab",Georgia,serif';x.textAlign='left';x.fillText('{i:volcano} '+s.name+' – '+s.type,bx+9,by+16);
+  x.font='11px "Zilla Slab",Georgia,serif';x.fillStyle='#e8d8c0';x.fillText('Távolság: '+Math.round(d)+' m · láva ≈ '+TLAVA+' °C',bx+9,by+31);
   x.fillStyle=ok?'#6fe08a':'#ff7a60';x.textAlign='right';x.fillText((ok?'{i:check} ':'{i:close} ')+'páncél ≥1200 °C, fej ≥ gyémánt',bx+bw-9,by+31);x.textAlign='left';
   x.fillStyle='#d8c9b0';L.forEach((l,i)=>x.fillText(l,bx+9,by+48+i*13));x.restore()},
  // ---- Tudás fül

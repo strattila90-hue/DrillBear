@@ -1,12 +1,21 @@
 /* DrillUp – közös komponenscsaládok: gomb (.du-btn), panel (.du-panel), ikon-állapotok (.icn), számkijelzés (.du-num).
    Csak tokeneket használ (ui/tokens.css): itt nincs beégetett szín. A szegecsek és a fémtextúra background-image rétegek
    és box-shadow-ok – nincs extra DOM-elem és nincs futásidejű JS. A Nyugodt kép (html.calm) a fénylést statikus keretre cseréli. */
+/* ===== alapréteg (dsbase – a régi stílusok ALATT): elrendezés-alapértékek. Ha a régi kód elrendezést ad (abszolút pozíció,
+   rejtés osztállyal, térköz, szélesség), az nyer; a kinézet (ds réteg) viszont mindig a dizájnrendszeré. ===== */
+@layer dsbase{
+.du-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);margin:0}
+.du-btn--block{display:flex;width:100%}
+.du-btn--nav{flex-direction:column;gap:2px}
+.du-tile{position:relative;margin:0}
+}
+@layer ds{
+
 
 /* ===== gomb ===== */
 .du-btn{
  --btn-top:var(--c-iron-700);--btn-bot:var(--c-iron-900);--btn-edge:var(--edge-bronze);--btn-ink:var(--text-1);--btn-hi:var(--sh-hi);
- position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
- min-height:var(--btn-h);min-width:var(--touch-min);padding:0 18px;margin:0;box-sizing:border-box;
+ min-height:var(--btn-h);min-width:var(--touch-min);padding:0 18px;box-sizing:border-box;
  border:var(--bw) solid var(--btn-edge);border-radius:var(--radius-sm);
  background:var(--rivets),var(--tex-brushed),linear-gradient(180deg,var(--btn-top),var(--btn-bot));
  color:var(--btn-ink);font:700 var(--text-base)/var(--lh-tight) var(--font-display);letter-spacing:var(--track-display);
@@ -18,7 +27,6 @@
 .du-btn--primary{--btn-top:var(--c-copper-500);--btn-bot:var(--c-copper-700);--btn-edge:var(--edge-copper);--btn-ink:var(--text-on-copper);--btn-hi:var(--sh-hi-strong)}
 .du-btn--secondary{--btn-top:var(--c-iron-700);--btn-bot:var(--c-iron-900);--btn-edge:var(--edge-bronze);--btn-ink:var(--c-parchment-200)}
 .du-btn--danger{--btn-top:var(--c-redcopper-600);--btn-bot:var(--c-redcopper-800);--btn-edge:var(--c-redcopper-400);--btn-ink:var(--c-parchment-100)}
-.du-btn--block{display:flex;width:100%}
 .du-btn--compact{min-height:var(--touch-min);padding:0 var(--sp-3);font-size:var(--text-sm)}
 .du-btn--icon{padding:0;width:var(--btn-h)}
 @media (hover:hover){.du-btn:hover{border-color:var(--focus);box-shadow:var(--sh-sunk),var(--btn-hi),var(--sh-lo),var(--sh-glow)}}
@@ -27,8 +35,40 @@
 .du-btn:disabled,.du-btn[aria-disabled="true"]{
  --btn-top:var(--c-iron-600);--btn-bot:var(--c-iron-600);--btn-edge:var(--c-iron-500);--btn-ink:var(--text-3);
  opacity:.45;pointer-events:none;cursor:default;box-shadow:var(--sh-sunk);background:var(--tex-brushed),var(--c-iron-600)}
+/* bekapcsolt / kiválasztott állapot (régi jelölők is: .on, .sel, aria-pressed / aria-selected) */
+.du-btn.on,.du-btn.is-on,.du-btn.sel,.du-btn[aria-pressed="true"],.du-btn[aria-selected="true"]{--btn-edge:var(--edge-copper);--btn-ink:var(--accent-hi);box-shadow:var(--sh-sunk),var(--btn-hi),inset 0 -3px 0 var(--accent)}
+.du-btn--primary.on,.du-btn--primary.is-on{--btn-ink:var(--text-on-copper)}
+/* kicsi gombok szegecs nélkül (44 px-en a szegecs zsúfolt) */
+.du-btn--compact,.du-btn--icon,.du-btn--round,.du-btn--tab,.du-btn--nav{background:var(--tex-brushed),linear-gradient(180deg,var(--btn-top),var(--btn-bot))}
+.du-btn--icon.du-btn--compact{width:var(--touch-min);min-width:var(--touch-min)}
+.du-btn--icon .icn,.du-btn--round .icn{width:22px;height:22px}
+/* kerek, a játéktér fölött lebegő ikongomb */
+.du-btn--round{width:var(--touch-min);height:var(--touch-min);min-height:var(--touch-min);padding:0;border-radius:50%;
+ background:var(--tex-brushed),radial-gradient(circle at 50% 30%,var(--c-iron-500),var(--c-iron-900) 75%);--btn-ink:var(--c-copper-300)}
+/* fül / szegmens (Műhely-fülek, szűrők, Beállítások fülei) */
+.du-btn--tab{--btn-top:var(--c-iron-800);--btn-bot:var(--c-iron-900);--btn-edge:var(--c-iron-500);--btn-ink:var(--text-2);--btn-hi:var(--sh-hi);
+ min-height:var(--touch-min);padding:0 var(--sp-3);font:600 var(--text-sm)/var(--lh-tight) var(--font-display);letter-spacing:var(--track-display)}
+/* alsó navigációs sáv: ikon + felirat, a kiválasztott réz */
+.du-btn--nav{--btn-ink:var(--text-3);min-height:var(--btn-h);padding:var(--sp-1) 2px;border:0;border-radius:0;
+ background:none;box-shadow:none;font:600 var(--text-xs)/1 var(--font-body);letter-spacing:0}
+.du-btn--nav.on{--btn-ink:var(--accent-hi);background:linear-gradient(180deg,var(--accent),var(--accent)) top/60% 3px no-repeat;box-shadow:none}
+.du-btn--nav:active:not(:disabled){transform:translateY(1px);box-shadow:none}
 html.calm .du-btn{transition:none}
 @media (prefers-reduced-motion:reduce){.du-btn{transition:none}.du-btn:active:not(:disabled){transform:none}}
+
+/* ===== csempe: kártyaszerű, kiválasztható elem (depó-épület, alkatrész, napló-bejegyzés, relikvia) ===== */
+.du-tile{box-sizing:border-box;min-height:var(--touch-min);color:var(--text-1);font:400 var(--text-sm)/var(--lh-body) var(--font-body);
+ border:var(--bw) solid var(--c-iron-500);border-radius:var(--radius-md);background:var(--tex-iron),var(--surface-2);box-shadow:var(--sh-sunk),var(--sh-hi);
+ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-shadow:none;transition:border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.du-tile.on,.du-tile.sel,.du-tile.is-on{border-color:var(--edge-copper);box-shadow:var(--sh-sunk),var(--sh-hi),inset 0 0 0 1px var(--accent)}
+.du-tile:active{transform:translateY(1px)}
+.du-tile:focus-visible{outline:none;box-shadow:var(--sh-sunk),var(--ring)}
+@media (hover:hover){.du-tile:hover{border-color:var(--edge-bronze)}}
+.du-tile:disabled{opacity:.45;pointer-events:none}
+/* ===== műszerfal-kezelőszerv (irányblokk, kar, kapcsoló, fékszámláló): a műszer maga a forma, itt csak érintés és fókusz ===== */
+.du-ctl{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.du-ctl:focus-visible{outline:none;box-shadow:var(--ring)}
+html.calm .du-tile{transition:none}
 
 /* ===== panel / doboz ===== */
 .du-panel{position:relative;box-sizing:border-box;margin:0 0 var(--sp-3);
@@ -47,6 +87,20 @@ html.calm .du-btn{transition:none}
 .du-panel__foot .du-btn{flex:1}
 .du-panel--inset{border-width:var(--bw);background:var(--tex-iron),var(--surface-2);box-shadow:var(--sh-sunk)}
 
+/* ===== a régi dobozok és modálok ugyanebbe a családba (egy forrás: a fenti panel-tokenek) =====
+   .card: tartalmi doboz; .m3m / .upBox / .dpDb / .kncC / #cxCard: modál; a fejlécük a panel-fejléc (bőr, szegecs, réz felirat) */
+.card,.m3m,.upBox,.dpDb,.kncC,#cxCard{border:var(--bw-frame) solid var(--edge-bronze);border-radius:var(--radius-md);
+ background:var(--rivets),var(--tex-iron),var(--surface-1);color:var(--text-1);box-shadow:var(--sh-panel),var(--sh-hi)}
+.card{padding:var(--sp-3) var(--sp-4);font-family:var(--font-body)}
+.card .card{border-width:var(--bw);background:var(--tex-iron),var(--surface-2);box-shadow:var(--sh-sunk)}
+.card.bad{border-color:var(--c-redcopper-400)}
+.card.on{border-color:var(--edge-copper)}
+.m3mh,.upH,.dpDh,.kncH,#cxCard .srh,#rgOv .rgTop{border-bottom:var(--bw) solid var(--edge-bronze);border-radius:var(--radius-md) var(--radius-md) 0 0;
+ background:var(--rivets-top),var(--tex-leather),linear-gradient(180deg,var(--c-leather-700),var(--surface-head));
+ color:var(--c-copper-300);font-family:var(--font-display);letter-spacing:var(--track-display)}
+/* modális háttér-takarás */
+.m3w{background:var(--scrim)}
+
 /* ===== tipográfia ===== */
 .du-h1{font:700 var(--text-2xl)/var(--lh-tight) var(--font-display);letter-spacing:.02em;color:var(--text-1);margin:0 0 var(--sp-3)}
 .du-h2{font:700 var(--text-xl)/var(--lh-tight) var(--font-display);letter-spacing:.02em;color:var(--text-1);margin:0 0 var(--sp-2)}
@@ -60,3 +114,4 @@ html.calm .du-btn{transition:none}
 .icn .f{fill:currentColor;stroke:none}
 .icn.is-on,.is-on>.icn{color:var(--accent-hi);stroke-width:2.2}
 .icn.is-off,.is-off>.icn,[disabled]>.icn,[aria-disabled="true"]>.icn{color:var(--text-3);opacity:.6}
+}

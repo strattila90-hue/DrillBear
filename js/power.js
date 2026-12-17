@@ -61,18 +61,18 @@ W.GEN=GEN;
 
 // ================= KEZELŐFELÜLET =================
 const PW={t:0,
- dock(){return `<button id="swM" class="tb sw lv" onclick="PW.toggleEng()" aria-label="Motor be/ki"><i class="led"></i><b class="lvr"></b><span>Motor</span></button><button id="swG" class="tb sw lv" onclick="PW.toggleGen()" aria-label="Generátor be/ki"><i class="led"></i><b class="lvr"></b><span>Gen.</span></button>`},
+ dock(){return `<button id="swM" class="du-ctl tb sw lv" onclick="PW.toggleEng()" aria-label="Motor be/ki"><i class="led"></i><b class="lvr"></b><span>Motor</span></button><button id="swG" class="du-ctl tb sw lv" onclick="PW.toggleGen()" aria-label="Generátor be/ki"><i class="led"></i><b class="lvr"></b><span>Gen.</span></button>`},
  toggleEng(){aInit();if(S.en){ENG.stop()}else if(!ENG.start(1))toast('{i:fuel} Nincs üzemanyag a motor indításához.');PW.live()},
  toggleGen(){GEN.toggle()},
  live(){const m=$('#swM'),g=$('#swG');
-  if(m){m.className='tb sw lv '+(!S.en?'':(ENG.ready()?'run':'start'));m.style.setProperty('--p',Math.round(clamp(ENG.rpm,0,1)*100)+'%')}
-  if(g){const cap=GN[S.u.g][4],bad=S.gon&&S.gf<=1e-6;g.className='tb sw lv '+(bad?'bad':GEN.running()?(GEN.sat()<.7?'start':'run'):'');g.style.setProperty('--p',Math.round(clamp(S.gf/cap,0,1)*100)+'%')}},
+  if(m){m.className='du-ctl tb sw lv '+(!S.en?'':(ENG.ready()?'run':'start'));m.style.setProperty('--p',Math.round(clamp(ENG.rpm,0,1)*100)+'%')}
+  if(g){const cap=GN[S.u.g][4],bad=S.gon&&S.gf<=1e-6;g.className='du-ctl tb sw lv '+(bad?'bad':GEN.running()?(GEN.sat()<.7?'start':'run'):'');g.style.setProperty('--p',Math.round(clamp(S.gf/cap,0,1)*100)+'%')}},
  info(it){return it('Motor',S.en?(ENG.ready()?'be · terhelés '+Math.round(ENG.ld*100)+'%':'indul…'):'ki')+it('Generátor',(S.gon?(S.gf>1e-6?'be · '+Math.round(GEN.sat()*100)+'% ell.':'üres'):'ki')+' · '+fk(S.gf))}};
 W.PW=PW;
 const st=document.createElement('style');st.textContent=`.tb.sw{position:relative;overflow:hidden;white-space:nowrap}.tb.sw .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:4px;box-shadow:inset 0 0 2px #000}
 .tb.sw.run .led{background:#35d06a;box-shadow:0 0 6px #35d06a}.tb.sw.start .led{background:#ffb020;box-shadow:0 0 6px #ffb020;animation:swb .45s infinite}.tb.sw.bad .led{background:#ff3b2f;box-shadow:0 0 6px #ff3b2f}
 .tb.sw::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#35d06a;opacity:.85}@keyframes swb{50%{opacity:.25}}`;
-(document.head||document.body).appendChild(st);
+(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
 
 // ================= HANGOK (lustán létrehozott, saját csomópontok) =================
 let AU=null,wasLit=false;
@@ -107,9 +107,9 @@ function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);
  x.fillStyle='rgba(10,8,6,.86)';rr(x,cx-104,y0,208,starting?56:28,8);x.fill();x.strokeStyle='#f0a030';x.lineWidth=1;x.stroke();
- x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';
+ x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';
  if(starting){x.fillStyle='#f0a030';x.fillText('INDÍTÁSI ELLENŐRZÉS',cx-96,y0+13);
-  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'{i:check}':Math.round(v*100)+'%',cx+70,yy+6)})}
+  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'{i:check}':Math.round(v*100)+'%',cx+70,yy+6)})}
  else{x.fillStyle='#35d06a';x.textAlign='center';x.fillText('{i:check} KÉSZ – FÚRÁS',cx,y0+18)}
  x.restore()}
 if(W.on){

@@ -31,7 +31,7 @@ const ST={
   return r.map(x=>`<div class="stl"><span class="mu">${x[0]}</span> <b>${x[1]}</b></div>`).join('')},
  card(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;const a=ST.ss().aw;if(!a)return;
   let c=d.getElementById('awCard');if(!c){c=d.createElement('div');c.id='awCard';d.body.appendChild(c)}
-  c.innerHTML=`<div class="srh"><span>{i:moon}</span><b>Távollétedben</b><button class="srx" aria-label="Bezár" onclick="ST.closeCard()">{i:close}</button></div>${ST.awayHtml(a)}<button class="b g" style="width:100%;margin-top:8px" onclick="ST.closeCard()">Rendben</button>`;
+  c.innerHTML=`<div class="srh"><span>{i:moon}</span><b>Távollétedben</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="ST.closeCard()">{i:close}</button></div>${ST.awayHtml(a)}<button class="du-btn du-btn--secondary b g" style="width:100%;margin-top:8px" onclick="ST.closeCard()">Rendben</button>`;
   c.style.display='block'},
  closeCard(){const d=W.document;const c=d&&d.getElementById&&d.getElementById('awCard');if(c)c.style.display='none'},
  days(t){return Math.floor((Date.now()-t)/DAY)},
@@ -47,7 +47,7 @@ const ST={
    row('Rekordmélység',km(mx))+row('Összes fúrt mélység',km(o.dm))+row('Összes bevétel',GLfm(o.ce))+row('Összes kiadás',GLfm(o.cs))+row('Legnagyobb egyszeri bevétel',GLfm(o.bs))+
    row('Bázisra visszatérések',ST.num(o.tr))+row('Játékidő (aktív)',ST.dur(pt))+row('Gyűjtött beszámolók',(Array.isArray(S.sty)?S.sty.length:0)+(W.STO?'/'+STO.DB.length:''))+row('Játék kezdete',ST.days(o.t0)+' napja')+
    row('Utolsó mentés-export',o.exp?ST.days(o.exp)+' napja':'még nem volt')+
-   (nb?`<div class="mu" style="color:#e8b84a;margin-top:4px">{i:warn} Érdemes exportálni a mentést (Beállítások).</div>`:'')+
+   (nb?`<div class="mu" style="color:var(--accent);margin-top:4px">{i:warn} Érdemes exportálni a mentést (Beállítások).</div>`:'')+
    (o.aw?`<div style="margin-top:8px"><b>Utolsó távollét</b>${ST.awayHtml(o.aw)}</div>`:'')+`</details></div>`}};
 function GLfm(n){return W.GL?GL.fm(n):Math.round(n).toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft'}
 W.ST=ST;

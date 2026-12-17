@@ -65,8 +65,8 @@ const TRK={MAT,SKIN,FORGE,
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
   let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
-   let btn;if(cur)btn=`<button class="b" disabled>{i:check} ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
-   else if(q.ash)btn=`<button class="b" disabled>{i:lock} ${tr('Csak ajándékba')}</button>`;else btn=`<button class="b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
+   let btn;if(cur)btn=`<button class="du-btn du-btn--primary b" disabled>{i:check} ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="du-btn du-btn--primary b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
+   else if(q.ash)btn=`<button class="du-btn du-btn--primary b" disabled>{i:lock} ${tr('Csak ajándékba')}</button>`;else btn=`<button class="du-btn du-btn--secondary b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
    const row=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
    <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopásarány')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
    if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))rows+=row;else{later+=row;nl++}});
@@ -75,9 +75,9 @@ const TRK={MAT,SKIN,FORGE,
   if(later)h+=BP.acc('tlater',`{i:lock} <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
   if(o.ash){const nx=FORGE[o.lv],p=nx?Math.round(nx*k):0;
    h+=`<div class="card tkForge"><b>{i:flame} ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
-   ${nx?`<button class="b g" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} {i:check}</b></div>`}</div>`}
+   ${nx?`<button class="du-btn du-btn--secondary b g" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} {i:check}</b></div>`}</div>`}
   const skH=`<div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
-   return`<button class="tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'{i:check}':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
+   return`<button class="du-btn du-btn--tab tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'{i:check}':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
   h+=W.BP&&BP.acc?BP.acc('skin',`{i:palette} <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
   h+='</div>';
   if(!b)h+=`<div class="mu bad">${tr('Anyagcsere és kovácsolás csak a bázison.')}</div>`;

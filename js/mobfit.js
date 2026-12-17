@@ -36,14 +36,14 @@ W.MOB=MOB;
 if(typeof document!=='undefined'&&document.createElement){try{const st=document.createElement('style');st.textContent=
  /* a játéktér fölött nincs háttér-elmosás (mozgó vászon fölött drága); helyette kicsit sötétebb háttér */
  '#top,#toast,.dock,#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb,#relCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
- '#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb{background-color:rgba(10,12,14,.74)!important}'+
+ '#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb{background-color:rgba(10,12,14,.74)}'+
  /* joystick: a gomb saját rétegen mozog (nem festi újra a kart), a drága árnyék-szűrő helyett egyszerű árnyék; a lángcsík szélessége nem animálódik képkockánként */
  '.joy{filter:none!important;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.5)}.joy .jK{will-change:transform}.kzf i{transition:none!important}'+
  /* kezelőpult-méret (telefonon); a gombok alsó távolsága a pult valós magasságához igazodik */
  'html.uiz .dock.hudB,html.uiz .gauges.hudR,html.uiz #stage #cinBtn,html.uiz #stage #ckBtn,html.uiz #stage #pnBtn,html.uiz #stage #rgBtn,html.uiz #stage #lgBtn,html.uiz #stage #lecBtn,html.uiz #stage .stmb,html.uiz #homeBig{zoom:var(--uiz,1)}'+
  'html.uiz #stage #cinBtn,html.uiz #stage #ckBtn,html.uiz #stage #pnBtn,html.uiz #stage #rgBtn,html.uiz #stage #lgBtn,html.uiz #stage #lecBtn,html.uiz #stage .stmb{bottom:calc(var(--hb,0px) / var(--uiz,1) + 34px)!important}'+
  'html.uiz #homeBig{bottom:calc(var(--hb,0px) / var(--uiz,1) + 14px)}';
- (document.head||document.body).appendChild(st)}catch(e){}}
+ (document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}catch(e){}}
 if(W.addEventListener)W.addEventListener('resize',()=>{MOB.z0=null;try{MOB.apply()}catch(e){}});
 if(W.on){let t=1;on('frame',dt=>{t+=dt||0;if(t<.5)return;t=0;try{MOB.apply()}catch(e){}})}
 })(typeof window!=='undefined'?window:globalThis);

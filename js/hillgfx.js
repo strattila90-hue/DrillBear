@@ -106,12 +106,12 @@ const HG={
  anc(V){if(!HG.say||!W.HILL||!V.SX){HG.ap=null;return}const K=V.K,X0=HG.sx!=null?HG.sx:LX,px=V.SX(X0),gy=V.Ys-(HILL.E(X0)-(HILL.e0||0))*K;try{HG.ap=V.x.getTransform().transformPoint({x:px,y:gy-(HG.sh!=null?HG.sh:11.6)*K})}catch(e){HG.ap=null}},
  bubble(V){const b=HG.say;if(!b||typeof S==='undefined'||S.depth>=2)return;let ax=V.w*.7,ay=V.h*.25;try{if(HG.ap){const q=V.x.getTransform().inverse().transformPoint(HG.ap);ax=q.x;ay=q.y}}catch(e){}
   const x=V.x,w=V.w,tr=(W.I18N&&I18N.tr)||(s=>s),txt=tr(b.t),f=Math.min(1,b.a/.4,(b.life-b.a)/.6);if(f<=0)return;
-  x.save();x.globalAlpha=f;x.font='italic 14px Georgia';const mw=Math.min(340,w*.7),words=txt.split(' '),ln=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>mw-24&&cur){ln.push(cur);cur=wd}else cur=tt}if(cur)ln.push(cur);
+  x.save();x.globalAlpha=f;x.font='italic 14px "Zilla Slab",Georgia,serif';const mw=Math.min(340,w*.7),words=txt.split(' '),ln=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>mw-24&&cur){ln.push(cur);cur=wd}else cur=tt}if(cur)ln.push(cur);
   const lh=18;ax=Math.max(190,Math.min(V.w-210,ax));ay=Math.max(ln.length*lh+60,Math.min((V.hv||V.h)*.55,ay));const bw=Math.min(mw,Math.max(...ln.map(l=>x.measureText(l).width))+26),bh=ln.length*lh+34;let bx=ax-bw/2,by=ay-bh-14-(1-f)*8;bx=Math.max(170,Math.min(w-bw-190,bx));if(by<112)by=112;let side=0;if(HG.sx!=null&&ay-bh-16<112){side=1;by=Math.max(112,Math.min((V.hv||V.h)-bh-16,ay-bh*.15));bx=ax+70;if(bx+bw>w-150){bx=ax-70-bw;side=-1}}/* a térdelő Hamuúr feje mellett */
   const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(34,14,10,.92)');g.addColorStop(1,'rgba(14,6,6,.94)');x.fillStyle=g;x.strokeStyle='rgba(255,140,50,.75)';x.lineWidth=1.5;
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,10):x.rect(bx,by,bw,bh);x.fill();x.stroke();
   if(side){const ex=side>0?bx:bx+bw,ty=Math.max(by+14,Math.min(by+bh-14,ay));x.beginPath();x.moveTo(ex,ty-8);x.lineTo(ex-side*16,ty);x.lineTo(ex,ty+8);x.closePath();x.fill();x.beginPath();x.moveTo(ex,ty-8);x.lineTo(ex-side*16,ty);x.lineTo(ex,ty+8);x.stroke()}else{const tx=Math.max(bx+14,Math.min(bx+bw-14,ax));x.beginPath();x.moveTo(tx-8,by+bh-.5);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh-.5);x.closePath();x.fill();x.beginPath();x.moveTo(tx-8,by+bh);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh);x.stroke();}
-  x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff9a4a';x.fillText(tr('HAMUÚR'),bx+13,by+17);x.font='italic 14px Georgia';x.fillStyle='#ffe6c8';
+  x.textAlign='left';x.font='bold 11px "Zilla Slab",Georgia,serif';x.fillStyle='#ff9a4a';x.fillText(tr('HAMUÚR'),bx+13,by+17);x.font='italic 14px "Zilla Slab",Georgia,serif';x.fillStyle='#ffe6c8';
   /* a szöveg már le van fordítva: a vászon-fordító ne nyúljon hozzá újra */
   for(let i=0;i<ln.length;i++)x.fillText(ln[i],bx+13,by+36+i*lh);x.restore()}
 };

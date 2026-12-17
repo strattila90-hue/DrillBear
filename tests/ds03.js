@@ -55,5 +55,5 @@ t('sima szöveges kimenet: a debug-panel hibasora és a vágólapra másolt diag
  ok(/function setHTML\(el,h\)\{if\(el&&el\._h!==h\)\{el\._h=h;el\.innerHTML=h\}\}/.test(rd('js/rig.js')))});
 t('CSS: a joystick lakat-jele és az elforgatási kérés emoji nélkül (maszkolt SVG-ikon / szöveg)',()=>{const c=rd('ui.css');ok(/\.joy \.jLk::before\{content:'';[^}]*mask:url\("data:image\/svg\+xml/.test(c));ok(/content:"Fordítsd álló helyzetbe/.test(c));
  // JS-be ágyazott stíluslapban sem marad jelölő a content: mezőben (azt a böngésző nem alakítja ikonná)
- const bad=UI().filter(f=>/content:[^;}]{0,16}\{i:/.test(rd(f)));eq(bad,[]);ok(/\.wsx>summary::after\{content:'';[^}]*mask:url\(data:image\/svg\+xml/.test(rd('js/blueprint.js')))});
+ const bad=UI().filter(f=>/content:[^;}]{0,16}\{i:/.test(rd(f)));eq(bad,[]);ok(/\.wsx>summary::after\{content:'';[^}]*mask:var\(--mask-caret\)/.test(rd('js/blueprint.js')));ok(/--mask-caret:url\("data:image\/svg\+xml/.test(rd('ui/tokens.css')),'F3: a nyíl-maszk a tokenekben')});
 };

@@ -66,10 +66,10 @@ const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:
  hud(V){if(!LV.on)return;const x=V.x,w=V.w,t=(V.ts||0)/1000,a=Math.min(1,LV.banT/.4);
   let T=1150;try{T=Math.round(VOL.TLAVA||1150)}catch(e){}
   const tr=(W.I18N&&I18N.tr)||(q=>q),tx=tr('{i:volcano} LÁVÁBAN')+' · '+T+' °C',sub=tr(LV.kind==='hell'?'a Pokol lávatava · gyors haladás, nincs kopás':LV.kind==='pipe'?'magmavezeték · gyors haladás, nincs kopás':'kürtő-tó · gyors haladás, nincs kopás');
-  x.save();x.globalAlpha=a*(.85+.15*Math.sin(t*4));x.textAlign='center';x.font='italic 11px Georgia';const sw=x.measureText(sub).width;x.font='bold 15px Georgia';const bw=Math.max(x.measureText(tx).width,sw,120)+40,by=Math.round((V.hv||V.h)*.66);
+  x.save();x.globalAlpha=a*(.85+.15*Math.sin(t*4));x.textAlign='center';x.font='italic 11px "Zilla Slab",Georgia,serif';const sw=x.measureText(sub).width;x.font='bold 15px "Zilla Slab",Georgia,serif';const bw=Math.max(x.measureText(tx).width,sw,120)+40,by=Math.round((V.hv||V.h)*.66);
   x.fillStyle='rgba(60,12,0,.82)';x.strokeStyle='rgba(255,140,40,.9)';x.lineWidth=1.5;x.beginPath();x.roundRect?x.roundRect(w/2-bw/2,by,bw,44,10):x.rect(w/2-bw/2,by,bw,44);x.fill();x.stroke();
-  x.fillStyle='#ffd08a';x.fillText(tx,w/2,by+20);x.font='italic 11px Georgia';x.fillStyle='#ffb070';x.fillText(sub,w/2,by+36);x.restore();
-  const p=LV.pop;if(p){p.t+=V.dt||.016;if(p.t>2.6)LV.pop=null;else{const u=p.t/2.6;x.save();x.globalAlpha=Math.min(1,(1-u)*2);x.font='bold 18px Georgia';x.textAlign='center';x.fillStyle='#fff0c0';x.shadowColor='rgba(255,140,30,.9)';x.shadowBlur=14;x.fillText('{i:glint} '+p.n,w/2,(V.hv||V.h)*.42-u*30);x.restore()}}}
+  x.fillStyle='#ffd08a';x.fillText(tx,w/2,by+20);x.font='italic 11px "Zilla Slab",Georgia,serif';x.fillStyle='#ffb070';x.fillText(sub,w/2,by+36);x.restore();
+  const p=LV.pop;if(p){p.t+=V.dt||.016;if(p.t>2.6)LV.pop=null;else{const u=p.t/2.6;x.save();x.globalAlpha=Math.min(1,(1-u)*2);x.font='bold 18px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillStyle='#fff0c0';x.shadowColor='rgba(255,140,30,.9)';x.shadowBlur=14;x.fillText('{i:glint} '+p.n,w/2,(V.hv||V.h)*.42-u*30);x.restore()}}}
 };
 W.LAVA=LV;
 if(W.on){on('frame',dt=>{try{LV.frame(Math.min(+dt||0,.25))}catch(e){if(W.DBG)DBG.err='lava: '+(e.message||e)}});

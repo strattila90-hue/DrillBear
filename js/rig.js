@@ -131,7 +131,7 @@ RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.h
  const g=RIG.st(),lv=g.lv,night=V.day<.55;
  x.fillStyle='#e9f1f7';x.fillRect(sx-40,Y0-3,120,3);
  if(!lv){x.strokeStyle='#ffb02e';x.lineWidth=2;x.setLineDash([5,4]);x.strokeRect(sx-26,Y0-60,64,57);x.setLineDash([]);
-  x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-38,Y0-84,96,20);x.fillStyle='#ffd66e';x.font='bold 8px Georgia';x.textAlign='center';x.fillText('SG-3 fúróállomás',sx+10,Y0-75);x.fillText('építhető · érintsd meg',sx+10,Y0-67);x.textAlign='left';
+  x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-38,Y0-84,96,20);x.fillStyle='#ffd66e';x.font='bold 8px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3 fúróállomás',sx+10,Y0-75);x.fillText('építhető · érintsd meg',sx+10,Y0-67);x.textAlign='left';
   RIG.hit={x:sx-40,y:Y0-90,w:110,h:90};return}
  const H=60+lv*14,bw=14+lv*2;
  /* v7.0 7b: Pixi-módban a csarnok, a torony, a csigasor és a tábla a js/gfxsite.js képe; itt csak a füst, a jelzőfény, a fények és a kattintás */
@@ -151,7 +151,7 @@ RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.h
  x.fillStyle='#555';x.fillRect(sx-6,Y0-30-H,12,5);x.fillStyle='#9aa3ad';x.beginPath();x.arc(sx-3,Y0-28-H,1.6,0,7);x.arc(sx+3,Y0-28-H,1.6,0,7);x.fill();x.fillStyle=Math.floor(V.ts/500)%2?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
  if(night){V.lamp(sx,Y0-40,140,.8);V.GL.push({x:sx,y:Y0-33-H,r:26,c:'255,60,40',i:.5})}
  // felirat
- x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-32,Y0-48-H,64,13);x.fillStyle='#ffe28a';x.font='bold 8px Georgia';x.textAlign='center';x.fillText('SG-3 · '+RIGS[lv-1][0],sx,Y0-39-H);x.textAlign='left';
+ x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-32,Y0-48-H,64,13);x.fillStyle='#ffe28a';x.font='bold 8px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3 · '+RIGS[lv-1][0],sx,Y0-39-H);x.textAlign='left';
  RIG.hit={x:sx-40,y:Y0-52-H,w:104,h:52+H}};
 
 // ================= fedőréteg (állomás nézet) =================
@@ -166,7 +166,7 @@ const PARTS=[['#9aa3ad','Forgófej / felső hajtás','Ezen át jut a nagynyomás
  ['#c9ced6','Stabilizátor','Lapátjai a lyukfalhoz támaszkodnak, így a fúrás egyenes marad.'],
  ['#ff9a3a','Turbina (turbófúró)','Az iszapáram forgatja a fejet – Kolán így fúrtak: a csőszál nem forgott, csak a fej.'],
  ['#ffe14a','Átmenet / fejcsatlakozó','Eltérő menetű részeket köt össze; a fúrófej ebbe csavarodik.']];
-function infoHTML(){return'<div class="rgIh"><b>{i:book} Fúrószál és fúrófejek</b><button class="rgX" id="rgInfoX" aria-label="Bezár">{i:close}</button></div><div class="rgIb">'+
+function infoHTML(){return'<div class="rgIh"><b>{i:book} Fúrószál és fúrófejek</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact rgX" id="rgInfoX" aria-label="Bezár">{i:close}</button></div><div class="rgIb">'+
  '<h4>A fúrószál felépítése (felülről lefelé)</h4>'+PARTS.map(p=>`<div class="rgPt"><i style="background:${p[0]}"></i><div><b>${p[1]}</b><small>${p[2]}</small></div></div>`).join('')+
  '<h4>Fúrófejek</h4><div class="rgBits"><figure><img src="assets/rig/tricone0.svg" alt=""><figcaption><b>Háromgörgős</b><small>Forgó görgőkön keményfém betétek zúzzák a kőzetet. Kemény, töredezett kőzetben megbízható.</small></figcaption></figure>'+
  '<figure><img src="assets/rig/pdc0.svg" alt=""><figcaption><b>PDC gyémánt</b><small>Polikristályos gyémánt lapkák nyírják a kőzetet. Puha és közepes kőzetben gyorsabb, de a hő és a kemény kőzet koptatja.</small></figcaption></figure></div>'+
@@ -176,10 +176,10 @@ function infoHTML(){return'<div class="rgIh"><b>{i:book} Fúrószál és fúróf
 RIG.info=function(){if(!ov)return;let d=$('rgInfo');if(!d){d=document.createElement('div');d.id='rgInfo';ov.appendChild(d)}d.innerHTML=infoHTML();d.style.display='flex';$('rgInfoX').onclick=()=>{d.style.display='none'}};
 function ensureUI(){if(ov)return true;if(typeof document==='undefined'||!document.createElement||!document.body||!document.getElementById)return false;
  ov=document.createElement('div');ov.id='rgOv';
- ov.innerHTML='<div class="rgTop"><b>{i:pylon} SG-3 fúróállomás</b><span id="rgLv"></span><button class="rgX" id="rgX" aria-label="Bezár">{i:close}</button></div>'+
+ ov.innerHTML='<div class="rgTop"><b>{i:pylon} SG-3 fúróállomás</b><span id="rgLv"></span><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact rgX" id="rgX" aria-label="Bezár">{i:close}</button></div>'+
   '<canvas id="rgc"></canvas>'+
-  '<div class="rgCtl"><button class="b" id="rgGo"></button><button class="b" id="rgAdd"></button><button class="rgB" id="rgTrip">{i:hoist} Fejcsere</button><button class="rgB" id="rgZm">{i:lens}</button></div>'+
-  '<div class="rgCtl rgSl"><span>Terhelés</span><button class="rgB" data-a="wob-">−</button><b id="rgWob"></b><button class="rgB" data-a="wob+">+</button><span>Iszap</span><button class="rgB" data-a="q-">−</button><b id="rgQ"></b><button class="rgB" data-a="q+">+</button></div>'+
+  '<div class="rgCtl"><button class="du-btn du-btn--primary b" id="rgGo"></button><button class="du-btn du-btn--primary b" id="rgAdd"></button><button class="du-btn du-btn--secondary du-btn--compact rgB" id="rgTrip">{i:hoist} Fejcsere</button><button class="du-btn du-btn--secondary du-btn--compact rgB" id="rgZm">{i:lens}</button></div>'+
+  '<div class="rgCtl rgSl"><span>Terhelés</span><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="wob-">−</button><b id="rgWob"></b><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="wob+">+</button><span>Iszap</span><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="q-">−</button><b id="rgQ"></b><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="q+">+</button></div>'+
   '<div class="rgShop" id="rgShop"></div><div class="rgFoot" id="rgFoot"></div>';
  document.body.appendChild(ov);cv=$('rgc');cx=cv.getContext('2d');
  ov.addEventListener('click',e=>{const t=e.target.closest?e.target.closest('button'):e.target;if(!t||!ov.contains(t))return;try{t.blur()}catch(_){}const g=RIG.st(),a=t.dataset&&t.dataset.a,id=t.id;
@@ -200,10 +200,10 @@ function syncUI(){if(!ov)return;const g=RIG.st(),R=RIG.rig(),m=R[4];
  setHTML($('rgAdd'),'{i:nut} Felcsavar '+m+'× '+PT[g.sel].sh);const busy=RIG.ph==='trip'||RIG.mk>0;$('rgGo').disabled=!!g.lv&&busy;$('rgAdd').disabled=!g.lv||busy;$('rgTrip').disabled=!g.lv||!g.p.length||busy;
  $('rgZm').classList.toggle('on',!!RIG.zMan);
  setHTML($('rgWob'),g.wob+' t');setHTML($('rgQ'),g.q+' l/s');
- let sh='';for(const k in PT){const P=PT[k];sh+=`<div class="rgP${g.sel===k?' on':''}" style="--pc:${P.col}"><button class="rgPn" data-a="S${k}"><i></i>${P.n}<small>${P.F} t · ${P.kg} kg/cső · <b>${g.inv[k]} db</b></small></button><button class="rgB" data-a="B${k}1" ${S.cash<P.c?'disabled':''}>+1</button><button class="rgB" data-a="B${k}10" ${S.cash<P.c*10?'disabled':''}>+10</button><button class="rgB" data-a="B${k}50" ${S.cash<P.c*50?'disabled':''}>+50</button></div>`}
+ let sh='';for(const k in PT){const P=PT[k];sh+=`<div class="rgP${g.sel===k?' on':''}" style="--pc:${P.col}"><button class="du-btn du-btn--secondary du-btn--compact rgPn" data-a="S${k}"><i></i>${P.n}<small>${P.F} t · ${P.kg} kg/cső · <b>${g.inv[k]} db</b></small></button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}1" ${S.cash<P.c?'disabled':''}>+1</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}10" ${S.cash<P.c*10?'disabled':''}>+10</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}50" ${S.cash<P.c*50?'disabled':''}>+50</button></div>`}
  sh+=`<div class="mu">Ár csövenként (12 m): Alu ${nf(PT.a.c,0)} Ft · Acél ${nf(PT.s.c,0)} Ft · Titán ${nf(PT.t.c,0)} Ft</div>`;setHTML($('rgShop'),sh);
- const nx=g.lv<RIGS.length?`<button class="b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
- setHTML($('rgFoot'),(g.lv?nx:'')+(g.lv?`<button class="rgB on" id="rgBit">{i:pick} Fej: ${BITS[g.bt].sh}${g.bt!==g.bi?' (cserénél)':''}</button>`:'')+(g.lv>=2?`<button class="rgB${g.auto?' on':''}" id="rgAuto">{i:repeat} Auto-felcsavarás ${g.auto?'be':'ki'}</button>`:'')+`<button class="rgB" id="rgInfo2">{i:book} Fúrószál</button><button class="rgB${RIG.zAuto?' on':''}" id="rgZa">{i:camera} Auto-zoom ${RIG.zAuto?'be':'ki'}</button>`)}
+ const nx=g.lv<RIGS.length?`<button class="du-btn du-btn--primary b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
+ setHTML($('rgFoot'),(g.lv?nx:'')+(g.lv?`<button class="du-btn du-btn--secondary du-btn--compact rgB on" id="rgBit">{i:pick} Fej: ${BITS[g.bt].sh}${g.bt!==g.bi?' (cserénél)':''}</button>`:'')+(g.lv>=2?`<button class="du-btn du-btn--secondary du-btn--compact rgB${g.auto?' on':''}" id="rgAuto">{i:repeat} Auto-felcsavarás ${g.auto?'be':'ki'}</button>`:'')+`<button class="du-btn du-btn--secondary du-btn--compact rgB" id="rgInfo2">{i:book} Fúrószál</button><button class="du-btn du-btn--secondary du-btn--compact rgB${RIG.zAuto?' on':''}" id="rgZa">{i:camera} Auto-zoom ${RIG.zAuto?'be':'ki'}</button>`)}
 RIG.open=function(){if(!ensureUI())return;RIG.preload();RIG.isOpen=true;ov.style.display='flex';try{document.body.classList.add('rgOn')}catch(e){}fit();uiKey='';syncUI();lt=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  const g=RIG.st();if(!g.lv)RIG.lastMsg='Építsd fel az állomást, vegyél csöveket, és csavard fel az elsőt a fúrófejjel.'};
 RIG.close=function(){RIG.isOpen=false;RIG.resume=0;if(RIG.ph==='drill')RIG.ph='idle';if(ov)ov.style.display='none';try{document.body.classList.remove('rgOn')}catch(e){}cancelAnimationFrame(raf);RIG.save()};
@@ -236,7 +236,7 @@ function surface(x,ts,dt,w,TH,GY,HX,sm,td,g,R,n,drill){
  // dízel-áramfejlesztő ház kipufogóval, iszapszivattyú-ház dugattyúkkal (bal)
  const gx=Math.max(4,HX-bw-104);x.fillStyle='#2f5f8f';x.fillRect(gx,GY-26,46,26);x.fillStyle='#f1ece2';x.fillRect(gx-2,GY-29,50,4);x.fillStyle='#1d3f63';for(let i=0;i<4;i++)x.fillRect(gx+5+i*10,GY-19,6,8);
  x.fillStyle='#3a3d42';x.fillRect(gx+36,GY-44,5,16);puff(gx+38,GY-45,dt,true,drill?'70,70,78':'150,150,160');
- x.fillStyle='#fff';x.font='bold 7px Georgia';x.fillText('ДИЗЕЛЬ',gx+4,GY-3);
+ x.fillStyle='#fff';x.font='bold 7px "Zilla Slab",Georgia,serif';x.fillText('ДИЗЕЛЬ',gx+4,GY-3);
  const px=gx+50;x.fillStyle='#c73a2c';x.fillRect(px,GY-22,40,22);x.fillStyle='#f1ece2';x.fillRect(px-2,GY-25,44,4);x.fillStyle='#fff';x.fillText('НАСОС',px+5,GY-3);
  for(let i=0;i<3;i++){const st=drill?Math.sin(ts/90+i*2.09)*3:0;x.fillStyle='#8a929c';x.fillRect(px+6+i*11,GY-18,3,8+st);x.fillStyle='#3a3d42';x.fillRect(px+4+i*11,GY-11+st,7,3)}
  // alépítmény (fúrópadló), rácsozat
@@ -278,7 +278,7 @@ function surface(x,ts,dt,w,TH,GY,HX,sm,td,g,R,n,drill){
  x.fillStyle='#34373d';x.fillRect(HX-14,FY-3,28,3);
  // rakpart (V-ajtó) és csőállvány a raktárkészlettel
  const rx=HX+bw+46,rw=Math.max(40,w-rx-6),cw3=rw/3;x.strokeStyle='#6b727c';x.lineWidth=2;x.beginPath();x.moveTo(HX+bw+4,FY+2);x.lineTo(rx,GY-6);x.stroke();
- x.fillStyle='#5a4632';x.fillRect(rx,GY-4,rw,3);x.fillRect(rx+4,GY-4,2,4);x.fillRect(rx+rw-6,GY-4,2,4);let ci=0;x.font='bold 8px Georgia';x.textAlign='center';
+ x.fillStyle='#5a4632';x.fillRect(rx,GY-4,rw,3);x.fillRect(rx+4,GY-4,2,4);x.fillRect(rx+rw-6,GY-4,2,4);let ci=0;x.font='bold 8px "Zilla Slab",Georgia,serif';x.textAlign='center';
  for(const k in PT){const c=Math.min(12,Math.ceil(g.inv[k]/5)),bx=rx+ci*cw3+2;for(let j=0;j<c;j++){x.fillStyle=j%2?PT[k].dk:PT[k].col;x.fillRect(bx,GY-7-j*3,cw3-4,2.6)}x.fillStyle=g.sel===k?'#fff':'rgba(255,255,255,.65)';x.fillText(g.inv[k],bx+cw3/2-2,GY-11-c*3);ci++}x.textAlign='left';
  if(RIG.mk>0){const t=Math.min(1,(1-RIG.mk/1.2)*1.6),ppx=lerp(rx+20,HX,t),ang=lerp(-1.2,0,t);x.save();x.translate(ppx,lerp(GY-6,FY,t));x.rotate(ang);x.fillStyle=PT[g.p[0]].col;x.fillRect(-2,-R[4]*L*sm,4,R[4]*L*sm);x.restore()}
  // rázószita (vibrál fúráskor, hulló furadék) és iszapmedence gőzzel
@@ -338,7 +338,7 @@ function draw(ts,dt){const x=cx,w=CW,h=CH,g=RIG.st(),R=RIG.rig(),lv=g.lv,n=g.p.l
  x.fillStyle='#eef6fb';x.fillRect(0,GY,w,TH-GY);x.fillStyle='#cfe3ee';x.fillRect(0,GY,w,3);
  const sm=(TH*.78)/78,td=lv?(g.d-n*L):0,drill=RIG.ph==='drill';
  if(lv){surface(x,ts,dt,w,TH,GY,HX,sm,td,g,R,n,drill)}
- else{x.fillStyle='#ffb02e';x.setLineDash([6,5]);x.strokeStyle='#ffb02e';x.lineWidth=2;x.strokeRect(HX-50,GY-80,100,78);x.setLineDash([]);x.fillStyle='#fff';x.font='bold 12px Georgia';x.textAlign='center';x.fillText('Építési terület',HX,GY-40);x.font='10px Georgia';x.fillText('Kola-típusú mélyfúró állomás',HX,GY-25);x.textAlign='left'}
+ else{x.fillStyle='#ffb02e';x.setLineDash([6,5]);x.strokeStyle='#ffb02e';x.lineWidth=2;x.strokeRect(HX-50,GY-80,100,78);x.setLineDash([]);x.fillStyle='#fff';x.font='bold 12px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('Építési terület',HX,GY-40);x.font='10px "Zilla Slab",Georgia,serif';x.fillText('Kola-típusú mélyfúró állomás',HX,GY-25);x.textAlign='left'}
  snow(x,dt,w,GY);
  // ---------- föld alatti nézet (kamerával)
  const BY=TH,BH=h-TH,maxD=Math.max(300,g.d*1.12,lv?Math.min(R[6],Math.max(g.d,1000)):1000);
@@ -382,13 +382,13 @@ function draw(ts,dt){const x=cx,w=CW,h=CH,g=RIG.st(),R=RIG.rig(),lv=g.lv,n=g.p.l
   const bb=my+g.d/top*mh;x.fillStyle='#fff';x.beginPath();x.moveTo(mx+mw+1,bb);x.lineTo(mx+mw+7,bb-4);x.lineTo(mx+mw+7,bb+4);x.fill();if(g.best>g.d){x.fillStyle='#ffd23f';x.fillRect(mx-2,my+g.best/top*mh,mw+4,1.5)}
   // ablak-jelző
   x.strokeStyle='#fff';x.lineWidth=1;x.strokeRect(mx-1.5,my+Math.max(0,dTop)/top*mh,mw+3,Math.max(2,(dBot-Math.max(0,dTop))/top*mh));
-  x.font='8px Georgia';x.fillStyle='rgba(255,255,255,.8)';x.fillText('0',mx+mw+9,my+6);x.fillText(fmt(top/1e3)+' km',mx+mw+9,my+mh)}
+  x.font='8px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('0',mx+mw+9,my+6);x.fillText(fmt(top/1e3)+' km',mx+mw+9,my+mh)}
  // mélység-jelölők a lyuk mellett
- {x.font='9px Georgia';x.fillStyle='rgba(255,255,255,.85)';const step=[1,2,5,10,25,50,100,250,500,1000,2500].find(v=>v*s>=46)||5e3;for(let m=Math.max(0,Math.ceil(dTop/step)*step);m<=dBot;m+=step){const y=Yd(m);if(y<BY+8)continue;x.fillRect(HX+hw+3,y,6,1);x.fillText(fmt(m)+' m',HX+hw+11,y+3)}}
+ {x.font='9px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.85)';const step=[1,2,5,10,25,50,100,250,500,1000,2500].find(v=>v*s>=46)||5e3;for(let m=Math.max(0,Math.ceil(dTop/step)*step);m<=dBot;m+=step){const y=Yd(m);if(y<BY+8)continue;x.fillRect(HX+hw+3,y,6,1);x.fillText(fmt(m)+' m',HX+hw+11,y+3)}}
  // ---------- műszerfal
  {const pw=Math.min(190,w*.48),px=w-pw-6,py=BY+6;x.fillStyle='rgba(8,10,20,.72)';x.fillRect(px,py,pw,188);x.strokeStyle='rgba(255,255,255,.18)';x.strokeRect(px+.5,py+.5,pw-1,187);
-  const Z=zone(g.d),T=temp(g.d),ld=RIG.load(0,RIG.ph==='drill');let y=py+14;x.font='bold 10px Georgia';
-  const row=(lab,val,col)=>{x.fillStyle='rgba(255,255,255,.72)';x.font='10px Georgia';x.fillText(lab,px+7,y,pw*.5);x.fillStyle=col||'#fff';x.font='bold 11px Georgia';x.textAlign='right';x.fillText(val,px+pw-7,y,pw*.5);x.textAlign='left';y+=13};
+  const Z=zone(g.d),T=temp(g.d),ld=RIG.load(0,RIG.ph==='drill');let y=py+14;x.font='bold 10px "Zilla Slab",Georgia,serif';
+  const row=(lab,val,col)=>{x.fillStyle='rgba(255,255,255,.72)';x.font='10px "Zilla Slab",Georgia,serif';x.fillText(lab,px+7,y,pw*.5);x.fillStyle=col||'#fff';x.font='bold 11px "Zilla Slab",Georgia,serif';x.textAlign='right';x.fillText(val,px+pw-7,y,pw*.5);x.textAlign='left';y+=13};
   const bar2=(v,c)=>{bar(x,px+7,y-9,pw-14,v,c);y+=5};
   row('Mélység',fmt(g.d,1)+' m','#7fe9ff');row('Rekord',fmt(g.best,0)+' m','#ffd23f');row('Talp-hőmérséklet',fmt(T,0)+' °C',T>150?'#ff7a4a':'#fff');
   row('Horogterhelés',fmt(ld.hook,0)+' / '+R[1]+' t',ld.hook>R[1]*.9?'#ff8a2e':'#fff');bar2(ld.hook/R[1],uCol(ld.hook/R[1]));
@@ -396,25 +396,25 @@ function draw(ts,dt){const x=cx,w=CW,h=CH,g=RIG.st(),R=RIG.rig(),lv=g.lv,n=g.p.l
   row('Kopás · '+BITS[g.bi].sh,Math.round(g.bw)+'%');bar2(g.bw/100,uCol(g.bw/100));
   row('Csőfáradás',Math.round(g.fa*100)+'%');bar2(g.fa,uCol(g.fa));
   row('Furadék',Math.round(g.cu*100)+'% · kell '+fmt(RIG.need(),0)+' l/s',g.q<RIG.need()?'#ff8a2e':'#3ee07a');bar2(g.cu,uCol(g.cu));
-  row('Turbina',fmt(RIG.rpm(),0)+' 1/perc');if(g.wob>.85*RIG.bha()){x.fillStyle='#ff4a3a';x.font='bold 10px Georgia';x.fillText('{i:warn} Kihajlás: túl nagy terhelés a BHA-hoz',px+7,py+196-24,pw-14)}row('Fúrási sebesség',fmt(RIG.rop,2)+' m/s');
-  x.fillStyle='rgba(255,255,255,.55)';x.font='8px Georgia';x.fillText(Z[2],px+7,py+183,pw-14);
+  row('Turbina',fmt(RIG.rpm(),0)+' 1/perc');if(g.wob>.85*RIG.bha()){x.fillStyle='#ff4a3a';x.font='bold 10px "Zilla Slab",Georgia,serif';x.fillText('{i:warn} Kihajlás: túl nagy terhelés a BHA-hoz',px+7,py+196-24,pw-14)}row('Fúrási sebesség',fmt(RIG.rop,2)+' m/s');
+  x.fillStyle='rgba(255,255,255,.55)';x.font='8px "Zilla Slab",Georgia,serif';x.fillText(Z[2],px+7,py+183,pw-14);
   // magláda (utolsó 16 minta) + mélység–idő görbe
   const qy=py+194;if(qy+58<h){x.fillStyle='rgba(8,10,20,.72)';x.fillRect(px,qy,pw,58);x.strokeStyle='rgba(255,255,255,.18)';x.strokeRect(px+.5,qy+.5,pw-1,57);
-   x.fillStyle='rgba(255,255,255,.72)';x.font='9px Georgia';x.fillText('Magláda',px+7,qy+12);x.textAlign='right';x.fillText(fmt(g.core)+' minta',px+pw-7,qy+12);x.textAlign='left';
+   x.fillStyle='rgba(255,255,255,.72)';x.font='9px "Zilla Slab",Georgia,serif';x.fillText('Magláda',px+7,qy+12);x.textAlign='right';x.fillText(fmt(g.core)+' minta',px+pw-7,qy+12);x.textAlign='left';
    const cw=(pw-14)/16;for(let i=0;i<16;i++){const c=g.cs[i];const bx=px+7+i*cw;x.fillStyle='rgba(255,255,255,.08)';x.fillRect(bx,qy+16,cw-2,12);if(c!==undefined){x.fillStyle=GZ[+c][4];x.fillRect(bx,qy+16,cw-2,12);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(bx,qy+16,cw-2,2);if(i===g.cs.length-1){x.strokeStyle='#fff';x.strokeRect(bx-.5,qy+15.5,cw-1,13)}}}
    const H2=RIG.hist;if(H2.length>1){const mn=Math.min(...H2),mx=Math.max(...H2,mn+1);x.strokeStyle='#7fe9ff';x.lineWidth=1.3;x.beginPath();H2.forEach((v,i)=>{const X=px+7+i/(H2.length-1)*(pw-14),Y=qy+52-(v-mn)/(mx-mn)*18;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()}
    else{x.fillStyle='rgba(255,255,255,.4)';x.fillText('mélység–idő görbe fúráskor',px+7,qy+48)}}}
  // állapotsor
  {let st=!lv?'':RIG.ph==='drill'?'{i:play} Fúrás':RIG.ph==='trip'?'{i:hoist} Kiemelés / visszaengedés '+Math.round(RIG.trip*100)+'%':RIG.mk>0?'{i:nut} Csőcsatlakoztatás…':(n&&g.d<n*L-1e-6)?'{i:pause} Áll':'{i:nut} Új cső kell';
   const sp=Math.max(0,n*L-g.d);if(lv&&RIG.ph==='drill')st+=' · a szakaszból hátra '+fmt(sp,1)+' m';
-  x.font='bold 11px Georgia';const tw=Math.min(w-12,x.measureText(st).width+16);if(st){x.fillStyle='rgba(8,10,20,.78)';x.fillRect(6,6,tw,18);x.fillStyle='#fff';x.fillText(st,14,19,w-28)}
-  if(RIG.lastMsg){x.font='10px Georgia';x.fillStyle='rgba(8,10,20,.72)';x.fillRect(6,27,w-12,17);x.fillStyle='#ffe9a8';x.fillText(RIG.lastMsg,12,39,w-24)}}
+  x.font='bold 11px "Zilla Slab",Georgia,serif';const tw=Math.min(w-12,x.measureText(st).width+16);if(st){x.fillStyle='rgba(8,10,20,.78)';x.fillRect(6,6,tw,18);x.fillStyle='#fff';x.fillText(st,14,19,w-28)}
+  if(RIG.lastMsg){x.font='10px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(8,10,20,.72)';x.fillRect(6,27,w-12,17);x.fillStyle='#ffe9a8';x.fillText(RIG.lastMsg,12,39,w-24)}}
  if(RIG.flash>0){x.fillStyle=`rgba(255,40,40,${RIG.flash*.35})`;x.fillRect(-20,-20,w+40,h+40)}}
 
 // ---- bekötés a játékba
 if(W.on){on('world.back',V=>{try{RIG.world(V)}catch(e){DBG.err='rig: '+(e.message||e)}});
  on('frame',()=>{try{if(typeof document==='undefined'||!document.getElementById)return;const b=document.getElementById('rgBtn');if(b){const sh=!RIG.isOpen&&RIG.vis;if(b.style.display!==(sh?'block':'none'))b.style.display=sh?'block':'none'}}catch(e){}});
- on('world.front',V=>{RIG.vis=V.Ys>-120&&V.Ys<V.h+60&&!(W.CIN&&CIN.on);try{if(RIG.vis&&!document.getElementById('rgBtn')){const st=document.getElementById('stage');if(st&&document.createElement){const b=document.createElement('button');b.id='rgBtn';b.setAttribute('aria-label','SG-3 fúróállomás');b.textContent='{i:pylon}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();RIG.open()};st.appendChild(b)}}}catch(e){}})}
+ on('world.front',V=>{RIG.vis=V.Ys>-120&&V.Ys<V.h+60&&!(W.CIN&&CIN.on);try{if(RIG.vis&&!document.getElementById('rgBtn')){const st=document.getElementById('stage');if(st&&document.createElement){const b=document.createElement('button');b.id='rgBtn';b.className='du-btn du-btn--secondary du-btn--round';b.setAttribute('aria-label','SG-3 fúróállomás');b.textContent='{i:pylon}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();RIG.open()};st.appendChild(b)}}}catch(e){}})}
 if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv'||!RIG.hit)return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;if(W.LOOK&&LOOK.busy())return;
   const r=e.target.getBoundingClientRect(),px0=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py0=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top),[px,py]=W.LOOK?LOOK.map(px0,py0):[px0,py0],H=RIG.hit;if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h)RIG.open()},true)}

@@ -28,7 +28,7 @@ const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
  near(){return C.uz>1.05},
  // a gomb: közeli <-> áttekintés
  toggle(){const t=D();if(!t)return;if(C.near()){C.uz=t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1]}else{C.uz=t.ZNEAR;C.ufx=C.fx;C.ufy=C.fy}ls('du_dcam',C.near()?'1':'0');C.last=Date.now();C.label()},
- btn(){if(!C.hd())return'';const n=C.near(),ic=W.ICN?ICN(n?'zout':'zin'):'';return`<button class="dpZ" id="dpZ" onclick="HCAM.toggle()" aria-label="${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}">${ic}<span>${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}</span></button>`},
+ btn(){if(!C.hd())return'';const n=C.near(),ic=W.ICN?ICN(n?'zout':'zin'):'';return`<button class="du-btn du-btn--secondary du-btn--compact dpZ" id="dpZ" onclick="HCAM.toggle()" aria-label="${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}">${ic}<span>${n?L('Áttekintés','Overview'):L('Közeli','Close-up')}</span></button>`},
  label(){try{const b=document.getElementById('dpZ');if(!b)return;const n=C.near(),tx=n?L('Áttekintés','Overview'):L('Közeli','Close-up');if(b.dataset.n!==(n?'1':'0')){b.dataset.n=n?'1':'0';b.innerHTML=(W.ICN?ICN(n?'zout':'zin'):'')+'<span>'+tx+'</span>';b.setAttribute('aria-label',tx)}}catch(e){}},
  // képkockánként (js/hd2ddepot.js): a célnézet (követés vagy a játékos nézete) felé simít; ev: 0 semmi, 1 kirakodás, 2 rakodás, 3 induló vonat (ty: a mozdony y-ja)
  frame(dt,t,bw,bh,k,s0,ev,ty){C.ok=true;C.bw=bw;C.bh=bh;C.k=k>0?k:1;C.s0=s0>0?s0:1;C.PW=t.PW;C.PH=t.PH;C.fz=t.FOCUS[2];

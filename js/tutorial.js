@@ -19,11 +19,11 @@ const TUT={i:0,on:false,
  start(){if(!TUT.ok())return;TUT.i=0;TUT.on=true;TUT.draw()},
  draw(){if(!TUT.ok())return;let b=document.getElementById('tutBox');if(!b){b=document.createElement('div');b.id='tutBox';document.body.appendChild(b)}
   const s=ST[TUT.i],e=en(),last=TUT.i===ST.length-1;
-  b.innerHTML=`<div class="tth"><b>${e?s[1]:s[0]}</b><small>${TUT.i+1}/${ST.length}</small></div><div class="ttb">${e?s[3]:s[2]}</div><div class="ttr"><button class="tts" onclick="TUT.skip()">${e?'Skip':'Kihagyás'}</button><button class="ttn" onclick="TUT.next()">${last?(e?'Done':'Kész'):(e?'Next {i:play}':'Tovább {i:play}')}</button></div>`;b.style.display='block'},
+  b.innerHTML=`<div class="tth"><b>${e?s[1]:s[0]}</b><small>${TUT.i+1}/${ST.length}</small></div><div class="ttb">${e?s[3]:s[2]}</div><div class="ttr"><button class="du-btn du-btn--secondary du-btn--compact tts" onclick="TUT.skip()">${e?'Skip':'Kihagyás'}</button><button class="du-btn du-btn--primary du-btn--compact ttn" onclick="TUT.next()">${last?(e?'Done':'Kész'):(e?'Next {i:play}':'Tovább {i:play}')}</button></div>`;b.style.display='block'},
  next(){if(TUT.i>=ST.length-1)return TUT.skip();TUT.i++;TUT.draw()},
  skip(){TUT.on=false;TUT.mark();try{const b=document.getElementById('tutBox');if(b)b.style.display='none'}catch(e){}},
  steps:ST.length,
- setHtml(){return`<button class="b g" style="width:100%" onclick="TUT.start()">{i:cap} ${en()?'Replay the tutorial':'Bemutató újra'}</button>`},
+ setHtml(){return`<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="TUT.start()">{i:cap} ${en()?'Replay the tutorial':'Bemutató újra'}</button>`},
  tick(){if(TUT.on||TUT.done()||!TUT.ok())return;if(W.INTRO&&(INTRO.on||!INTRO.done()))return;/* előbb a bevezető animáció */if(document.getElementById('mm')||!document.getElementById('cv'))return;TUT.start()}
 };
 W.TUT=TUT;

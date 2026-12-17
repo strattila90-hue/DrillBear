@@ -103,7 +103,7 @@ const DRV={TX,EX,rnd:Math.random,
  // ---- a kért nevű állapot-nézet ----
  driveState(){const g=DRV.st();let fp=100;try{fp=cl(S.fuel/Math.max(1e-9,tank())*100,0,100)}catch(e){}return{driveMode:DRV.mode(),throttlePct:Math.round(DRV.thr()*100),fuelPct:fp,oxygenPct:g.o2,ventilationLoadPct:g.vl,hydraulicTempC:g.ht,hydraulicLeakRate:g.lk}},
  info(it){try{const g=DRV.st(),m=DRV.mode();return it(TX.drive,'<span>'+TX['m_'+m]+'</span> · ×'+DRV.pf().toFixed(2))+it(TX.vent,Math.round(g.vl)+'% · '+TX.o2+' '+Math.round(g.o2)+'%')+it(TX.hyd,Math.round(g.ht)+' °C'+(g.lk>0.01?' · {i:oil} '+Math.round(g.lk*100)+'%':''))+it(TX.gas,Math.round(g.gp)+' ppm · {i:drop} '+Math.round(g.wi)+' L/min')+
-  `<div style="grid-column:1/-1" class="row"><button class="b g" onclick="DRV.toggleEl()">${g.el?TX.cbBtn:TX.elBtn}</button><button class="b g" onclick="DRV.vent()">${TX.ventBtn}</button></div>`}catch(e){return''}}
+  `<div style="grid-column:1/-1" class="row"><button class="du-btn du-btn--secondary b g" onclick="DRV.toggleEl()">${g.el?TX.cbBtn:TX.elBtn}</button><button class="du-btn du-btn--secondary b g" onclick="DRV.vent()">${TX.ventBtn}</button></div>`}catch(e){return''}}
 };
 W.DRV=DRV;
 if(W.on)on('sim',real=>{try{DRV.live(real)}catch(e){try{DBG.err='drivehaz: '+(e.message||e)}catch(_){}}});

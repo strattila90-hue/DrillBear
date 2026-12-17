@@ -29,8 +29,8 @@ const CG={r:{x:0,y:0,w:PW,h:PH},on:false,pct:-1,txt:'',sub:'',lang:'',
   x.strokeStyle='#c9a26a';x.lineWidth=1.6;x.lineJoin='round';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+bw,cy);x.lineTo(cx+bw-ins,cy+bh);x.lineTo(cx+ins,cy+bh);x.closePath();x.stroke();
   x.fillStyle='#2a2118';x.strokeStyle='#c9a26a';x.lineWidth=1.3;for(let i=0;i<2;i++){x.beginPath();x.arc(cx+9+i*12,cy+bh+4,3.2,0,6.283);x.fill();x.stroke()}
   // szöveg
-  x.textAlign='left';x.fillStyle=lv?COL[lv]:'#f2eadb';x.font='bold 15px "Chakra Petch",Rajdhani,sans-serif';x.fillText(CG.txt,X+44,Y+19);
-  x.fillStyle=lv===2?COL[2]:'#a89a84';x.font='bold 8.5px "Chakra Petch",Rajdhani,sans-serif';x.fillText(CG.sub,X+44,Y+32);
+  x.textAlign='left';x.fillStyle=lv?COL[lv]:'#f2eadb';x.font='bold 15px "JetBrains Mono",ui-monospace,monospace';x.fillText(CG.txt,X+44,Y+19);
+  x.fillStyle=lv===2?COL[2]:'#a89a84';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillText(CG.sub,X+44,Y+32);
   x.restore()},
  hit(px,py){const r=CG.r;return CG.on&&px>=r.x&&px<=r.x+PW&&py>=r.y&&py<=r.y+PH},
  tap(){try{if(typeof base==='function'&&base()){tab=3;view();return}if(S.st!=='H'&&typeof lvH==='function')lvH(null)}catch(e){}}

@@ -46,7 +46,7 @@ const STO={DB:BYID,cur:null,Q:[],gap:0,show:true,
   if(W.CIN&&CIN.on){if(!CIN.lec)CIN.caption(e);return}
   if(typeof document==='undefined'||!document.body||!document.createElement||!document.getElementById){return}
   let c=document.getElementById('stoCard');if(!c){c=document.createElement('div');c.id='stoCard';document.body.appendChild(c)}
-  c.innerHTML=`<div class="sth" onclick="STO.tg()"><span class="stk">${e.k}</span><div><div class="stm">{i:scroll} Beszámoló · ${e.y} · ${STO.fd(e.d)}</div><b>${e.t}</b></div><button class="srx" aria-label="Bezár" onclick="STO.close()">{i:close}</button></div><div class="stb" id="stoBody">${e.s}</div>`;
+  c.innerHTML=`<div class="sth" onclick="STO.tg()"><span class="stk">${e.k}</span><div><div class="stm">{i:scroll} Beszámoló · ${e.y} · ${STO.fd(e.d)}</div><b>${e.t}</b></div><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="STO.close()">{i:close}</button></div><div class="stb" id="stoBody">${e.s}</div>`;
   c.style.display='block';c.classList.remove('out');c.classList.remove('open');clearTimeout(STO._t);STO._t=setTimeout(STO.close,7000)},
  tg(){try{const c=document.getElementById('stoCard');if(c){c.classList.toggle('open');clearTimeout(STO._t);if(c.classList.contains('open'))STO._t=setTimeout(STO.close,20000)}}catch(e){}},
  close(){STO.cur=null;if(typeof document==='undefined'||!document.getElementById)return;const c=document.getElementById('stoCard');if(c)c.style.display='none'},

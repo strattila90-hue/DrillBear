@@ -16,11 +16,11 @@ const PN={NAMES,R:[],H:[],L:{},bt:0,
  draw(x,V){const cin=W.CIN&&CIN.on;PN.H=[];if(!cin){x.save();for(const r of PN.R){const cx=r.x+r.w-1,cy=r.y+1;x.fillStyle='rgba(10,8,6,.62)';x.strokeStyle='rgba(232,184,74,.75)';x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,9,0,7);x.fill();x.stroke();x.strokeStyle='#f2e2c2';x.lineWidth=1.8;/* visszafogott sárgaréz bezáró gomb */x.lineCap='round';x.beginPath();x.moveTo(cx-3.4,cy-3.4);x.lineTo(cx+3.4,cy+3.4);x.moveTo(cx+3.4,cy-3.4);x.lineTo(cx-3.4,cy+3.4);x.stroke();PN.H.push({id:r.id,x:cx-20,y:cy-20,w:40,h:40})}x.restore()}PN.R=[]},
  badge(){if(typeof document==='undefined'||!document.getElementById)return;const b=document.getElementById('pnBtn');if(!b)return;const n=PN.nHidden();b.dataset.n=n?String(n):'';},
  btn(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st||document.getElementById('pnBtn'))return;
-  const b=document.createElement('button');b.id='pnBtn';b.setAttribute('aria-label','Kijelzők');b.textContent='{i:eye}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();PN.pop()};st.appendChild(b);PN.badge()},
+  const b=document.createElement('button');b.id='pnBtn';b.className='du-btn du-btn--secondary du-btn--round';b.setAttribute('aria-label','Kijelzők');b.textContent='{i:eye}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();PN.pop()};st.appendChild(b);PN.badge()},
  pop(keep){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let p=document.getElementById('pnPop');
   if(p&&!keep){p.remove();return}if(!p&&keep)return;if(!p){p=document.createElement('div');p.id='pnPop';st.appendChild(p)}
-  let h='<div class="pnh">Kijelzők</div>';for(const k in NAMES){const on=PN.vis(k);h+=`<button class="pnr${on?' on':''}" onpointerdown="event.stopPropagation();PN.set('${k}',${on?0:1})"><span>${NAMES[k][0]} ${NAMES[k][1]}</span><i>${on?'látszik':'rejtve'}</i></button>`}
-  h+=`<button class="pnr all" onpointerdown="event.stopPropagation();PN.all()">Mind látszik</button>`;p.innerHTML=h},
+  let h='<div class="pnh">Kijelzők</div>';for(const k in NAMES){const on=PN.vis(k);h+=`<button class="du-btn du-btn--tab pnr${on?' on':''}" onpointerdown="event.stopPropagation();PN.set('${k}',${on?0:1})"><span>${NAMES[k][0]} ${NAMES[k][1]}</span><i>${on?'látszik':'rejtve'}</i></button>`}
+  h+=`<button class="du-btn du-btn--tab pnr all" onpointerdown="event.stopPropagation();PN.all()">Mind látszik</button>`;p.innerHTML=h},
  all(){const o=PN.ph();for(const k in NAMES)o[k]=0;PN.badge();PN.pop(true)},
  step(dt){PN.bt+=dt;if(PN.bt>.6){PN.bt=0;PN.btn()}}
 };

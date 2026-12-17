@@ -21,7 +21,7 @@ const WEAR={prevX:null,
  html(){const t=WEAR.tk(),c=WEAR.cost(),b=(()=>{try{return!!base()}catch(e){return false}})();
   if(t<.05)return`<div class="card">{i:track} <b>Lánctalp</b> <span class="mu">kopás 0% – új állapot {i:check}</span></div>`;/* nincs mit felújítani: egy sor */
   return`<div class="card">{i:track} <b>Lánctalp</b><div class="mu">Kopás <b class="${t>=90?'bad':''}">${t.toFixed(1).replace('.',',')}%</b> · tapadás ${Math.round(WEAR.mf()*100)}%-a az újnak</div><div class="lad">${typeof lad==='function'?lad(1-t/100,0):''}</div>
-  <button class="b g" style="width:100%" ${b&&t>0&&S.cash>=c?'':'disabled'} onclick="WEAR.repair()">Felújítás – ${c.toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')} Ft</button>${b?'':'<div class="mu">Csak a bázison.</div>'}</div>`}};
+  <button class="du-btn du-btn--secondary b g" style="width:100%" ${b&&t>0&&S.cash>=c?'':'disabled'} onclick="WEAR.repair()">Felújítás – ${c.toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')} Ft</button>${b?'':'<div class="mu">Csak a bázison.</div>'}</div>`}};
 W.WEAR=WEAR;
 if(W.on)on('step',()=>{try{WEAR.step()}catch(e){DBG.err='wear: '+(e.message||e)}});
 // a tapadás a meglévő HILL.mu-n át hat; a HILL a modulok után tölthet be, ezért lazán kötünk

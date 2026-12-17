@@ -79,7 +79,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(p.out.length)return{t:p.cash>0?'{i:loco} Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')':'{i:loco} Elszállítás – '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
   return{t:'Nincs mit kirakodni vagy eladni',dis:1,k:'none'}},
  allOk(){return base()&&S.st==='idle'&&!DEP.job&&(sum(S.cg)>1e-6||sum(S.fin)>0)},
- bar(){const a=DEP.act(),al=DEP.allOk();return`<div class="dpBar${a.dis&&!al?' idle':''}">${al?'<button class="b g" id="dpAll" onclick="DEP.all()">{i:arrD}{i:loco} Kirakodás és eladás</button>':''}<button class="b ${a.k==='sell'||a.k==='start'?'':'g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
+ bar(){const a=DEP.act(),al=DEP.allOk();return`<div class="dpBar${a.dis&&!al?' idle':''}">${al?'<button class="du-btn du-btn--secondary b g" id="dpAll" onclick="DEP.all()">{i:arrD}{i:loco} Kirakodás és eladás</button>':''}<button class="du-btn b ${a.k==='sell'||a.k==='start'?'du-btn--primary':'du-btn--secondary g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
  // ---------- eladás: vonat ----------
  trainAway(){return !!S.tw&&now()<S.tw.t1},
  plan(){ // a vonat a legértékesebb (Ft/kg) anyagot viszi előre, a kapacitásig
@@ -123,7 +123,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(p<.4)return{f:e(p/.4),loaded:true,away:true,p};if(p<.6)return{f:1,loaded:false,away:true,p};return{f:e(1-(p-.6)/.4),loaded:false,away:true,p}},
  holdCard(){const u=DEP.used(),c=cap(),cz=sum(S.cq),b=base(),has=sum(S.cg)>1e-6||sum(S.fin)>0;
   return`<div class="card">{i:box} <b>A gép raktára</b><div class="mu">Foglalt hely: <span id="dtUse">${fk(u)} / ${fk(c)}</span>${cz>0?` · tömörítve: ${fk(cz)} (−${Math.round((1-CVAL)*100)}% érték)`:''}</div>${W.DUI&&tab==3?DUI.rows():`<div class="bar"><i style="width:${Math.min(100,u/c*100)}%"></i></div>`}
-  <div class="row"><button class="b" ${b&&S.st==='idle'&&has?'':'disabled'} onclick="DEP.${DEP.job?'stop':'start'}()">${DEP.job?'{i:stop} Megállít':'{i:arrD} Kirakodás'}</button><button class="b g" style="flex:.6" ${S.st==='idle'&&sum(S.cg)>sum(S.cq)+1e-6?'':'disabled'} onclick="DEP.compress()">{i:press} Tömörítés</button></div>${b?'':'<div class="mu">Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.</div>'}</div>`},
+  <div class="row"><button class="du-btn du-btn--primary b" ${b&&S.st==='idle'&&has?'':'disabled'} onclick="DEP.${DEP.job?'stop':'start'}()">${DEP.job?'{i:stop} Megállít':'{i:arrD} Kirakodás'}</button><button class="du-btn du-btn--secondary b g" style="flex:.6" ${S.st==='idle'&&sum(S.cg)>sum(S.cq)+1e-6?'':'disabled'} onclick="DEP.compress()">{i:press} Tömörítés</button></div>${b?'':'<div class="mu">Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.</div>'}</div>`},
  html(){
   DEP.age();const b=base(),sk=DEP.stock(),cs=val('s'),away=DEP.trainAway(),p=DEP.plan();let rows='',tot=0;
   for(const n in S.dp){const kg=S.dp[n];if(kg<=0)continue;const bb=bp(n);if(bb==null)continue;const q=DEP.q(n),u=price(n,bb)*q;tot+=kg*u;rows+=`<tr><td>${W.DUI?'<i class="dtc" style="background:hsl('+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0)+',55%,52%)"></i>':''}${n}</td><td>${fk(kg)}</td><td>${Math.round(q*100)}%</td><td>${ft(u)}/kg</td><td>${ft(kg*u)}</td></tr>`}
@@ -138,10 +138,10 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   c+=`<div class="stp">③ Eladás vonattal</div><div class="card">{i:loco} <b>Tehervonat</b><div class="mu" id="dpt">${away?'Úton… visszaér: '+left+' mp':'Várakozik a depónál'} · ${nf(val('v'))} kg/út · ${val('m')} mp/kör</div>${tot>p.cash+1?`<div class="mu">A vonat a legdrágább anyagot viszi előre; a maradék ${ft(tot-p.cash)} értékű készlet a következő útra vár.</div>`:''}<div class="mu">A pénz a vonat indulásakor megérkezik. Úton lévő vonat mellett is bányászhatsz.</div></div>`;
 
   let h=`<div class="dpW">${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<div class="dpSc"><canvas id="dpc" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas>`
-   +`<button class="dpI" onclick="DEP.det(1)" aria-label="${L('Részletek','Details')}" title="${L('Részletek','Details')}">${ic('list')}<span>${L('Részletek','Details')}</span></button>`
+   +`<button class="du-btn du-btn--secondary du-btn--compact dpI" onclick="DEP.det(1)" aria-label="${L('Részletek','Details')}" title="${L('Részletek','Details')}">${ic('list')}<span>${L('Részletek','Details')}</span></button>`
    +(W.HCAM?HCAM.btn():'')
    +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${DEP.bar()}</div>`;
-  h+=`<div class="dpDet${DEP.detOpen?' on':''}" id="dpDet" onclick="if(event.target===this)DEP.det(0)"><div class="dpDb"><div class="dpDh"><b>${L('Depó – részletek','Depot – details')}</b><button class="upX" onclick="DEP.det(0)" aria-label="${L('Bezár','Close')}">{i:close}</button></div>${c}</div></div>`;
+  h+=`<div class="dpDet${DEP.detOpen?' on':''}" id="dpDet" onclick="if(event.target===this)DEP.det(0)"><div class="dpDb"><div class="dpDh"><b>${L('Depó – részletek','Depot – details')}</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact upX" onclick="DEP.det(0)" aria-label="${L('Bezár','Close')}">{i:close}</button></div>${c}</div></div>`;
   return h},
  // a „Részletek” lap (a ① kirakodás, ② készlet, ③ vonat kártyái); nyitva marad újrarajzoláskor is
  detOpen:false,
@@ -171,7 +171,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   const bx=w*.04,bw=w*.18,bh=h*.34,by=gy-bh,used=Math.min(1,DEP.used()/cap());
   x.fillStyle='#575b63';x.fillRect(bx,by,bw,bh);x.fillStyle='#3b3d42';x.fillRect(bx,by,bw,8);x.fillStyle='#6a6e77';for(let i=1;i<4;i++)x.fillRect(bx+i*bw/4-1,by+8,2,bh-8);
   x.fillStyle='#8a6a3a';const fh=(bh-14)*used;x.fillRect(bx+4,by+10+(bh-14)-fh,bw-8,fh);
-  x.fillStyle='rgba(255,236,160,'+(.25+dk*.5)+')';x.fillRect(bx+bw*.15,by+bh*.28,bw*.2,6);x.fillStyle='#e8ecf5';x.font='11px sans-serif';x.fillText('Gép',bx+6,by-5);
+  x.fillStyle='rgba(255,236,160,'+(.25+dk*.5)+')';x.fillRect(bx+bw*.15,by+bh*.28,bw*.2,6);x.fillStyle='#e8ecf5';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.fillText('Gép',bx+6,by-5);
   // szalag + vödrök + por
   const x0=bx+bw,y0=gy-h*.06,x1=w*.52,y1=gy-h*.34;x.save();x.strokeStyle='#26282c';x.lineWidth=11;x.lineCap='round';x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();
   x.strokeStyle='#4a4d54';x.lineWidth=7;x.setLineDash([6,6]);x.lineDashOffset=-DEP.ph*40;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();x.setLineDash([]);

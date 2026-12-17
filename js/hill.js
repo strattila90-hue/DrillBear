@@ -49,7 +49,7 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
   rv=cl(rv,0,1.6);HILL.cr=cr;const rf=g<0?Math.max(.3,res/rr):res/rr;HILL.sl=g;HILL.mu_=mu;return{v:rv,f:rf,g,s:sl,mu,cr}},
  // szükséges motorteljesítmény 1 m/s-os emelkedéshez
  needMW(x,dx){const g=HILL.gAvg(x,1)*Math.sign(dx||1);if(g<=0)return 0;return massKg()*G*(.1+g)/.28/1e6},
- hud(V){if(typeof S==='undefined'||S.depth>2)return;const g=HILL.g(S.x),e=HILL.E(S.x);if(Math.abs(g)<.03&&e<3)return;const x=V.x;x.save();const t=`{i:mountain} ${Math.round(e)} m · lejtő ${Math.round(Math.abs(g)*100)}% (${Math.round(Math.atan(Math.abs(g))*57.3)}°) · tapadás ${Math.round(HILL.mu()*100)}%`;x.font='11px Georgia';const w=x.measureText(t).width+14;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(6,32,w,20);x.fillStyle=Math.abs(g)>.3?'#ffb060':'#fff';x.fillText(t,13,46);x.restore()}
+ hud(V){if(typeof S==='undefined'||S.depth>2)return;const g=HILL.g(S.x),e=HILL.E(S.x);if(Math.abs(g)<.03&&e<3)return;const x=V.x;x.save();const t=`{i:mountain} ${Math.round(e)} m · lejtő ${Math.round(Math.abs(g)*100)}% (${Math.round(Math.atan(Math.abs(g))*57.3)}°) · tapadás ${Math.round(HILL.mu()*100)}%`;x.font='11px "Zilla Slab",Georgia,serif';const w=x.measureText(t).width+14;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(6,32,w,20);x.fillStyle=Math.abs(g)>.3?'#ffb060':'#fff';x.fillText(t,13,46);x.restore()}
 };
 function massKg(){try{return typeof mass==='function'?mass():1e5}catch(e){return 1e5}}
 W.HILL=HILL;

@@ -23,7 +23,7 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
  dirOf(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U')},
  buzz(ms){try{if(W.navigator&&navigator.vibrate&&!(typeof S!=='undefined'&&S.set&&S.set.vib===false))navigator.vibrate(ms||10)}catch(_){}},
  tick(f){try{if(typeof beep==='function')beep(f||900,.02,.035,'square')}catch(_){}},
- btn(d){return'<button type="button" class="kpB" data-d="'+d+'" aria-label="'+L(NM[d][0],NM[d][1])+'"><b>'+ARW[d]+'</b><span>'+L(NM[d][0],NM[d][1])+'</span></button>'},
+ btn(d){return'<button type="button" class="du-ctl kpB" data-d="'+d+'" aria-label="'+L(NM[d][0],NM[d][1])+'"><b>'+ARW[d]+'</b><span>'+L(NM[d][0],NM[d][1])+'</span></button>'},
  ui(){return'<div class="joy kpad" id="joy" role="group" aria-label="'+L('Irány: koppintás = indul és megy, újra = állj; nyomva tartva csak amíg nyomod','Direction: tap = go and keep going, tap again = stop; hold = only while held')+'">'+
   JOY.btn('U')+JOY.btn('D')+JOY.btn('L')+JOY.btn('R')+'</div>'},
  lbl(){},flush(){},arm(){},place(){},

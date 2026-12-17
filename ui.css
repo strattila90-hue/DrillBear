@@ -591,7 +591,7 @@ body.cin .kzw{display:none!important}
 
 /* ===== v5.52: teljesítmény – a mozgó játékkép fölött nincs elmosott háttér (telefonon képkockánként újraszámolná) ===== */
 #stage *,#toast,#stoCard,#srfCard,#awCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)!important}
+#cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)}
 
 /* ===== v5.55: natív app-érzet ===== */
 #toast{display:block!important;visibility:hidden;opacity:0;transform:translate(-50%,-14px)!important;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .26s;pointer-events:none;border-radius:14px!important}
@@ -613,9 +613,9 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 #v{line-height:1.45}
 /* fejléc: a pénz a fő adat, a gombok kerek, keret nélküli ikon-gombok */
 #hd{font-size:16px!important;font-weight:700;color:#ffd27a!important;letter-spacing:.01em}
-#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:rgba(255,255,255,.07)!important;display:inline-grid;place-items:center;position:relative}
+#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;border:0;box-shadow:none;background:rgba(255,255,255,.07);display:inline-grid;place-items:center;position:relative}
 #top .tbn::after{content:'';position:absolute;inset:-4px}
-#top .tbn:active{transform:scale(.92)!important;background:rgba(255,255,255,.14)!important}
+#top .tbn:active{transform:scale(.92);background:rgba(255,255,255,.14)}
 #top .brand{font-size:14px!important;letter-spacing:.02em}
 /* alsó navigáció: az aktív fül ikonja mögött pirula, értesítő pötty az ikonhoz igazítva */
 #nv button{font-size:11px!important;font-weight:600;letter-spacing:.2px;color:#b8a78a}
@@ -629,7 +629,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 /* felugró kártyák bezáró gombja: visszafogott sárgaréz szellem-gomb nagy érintési felülettel */
 #stoCard .srx,#srfCard .srx,#awCard .srx{width:32px!important;height:32px!important;background:rgba(0,0,0,.42)!important;color:#f2e2c2!important;border:1px solid rgba(232,184,74,.65)!important;font-size:14px!important;position:relative}
 #stoCard .srx::after,#srfCard .srx::after,#awCard .srx::after{content:'';position:absolute;inset:-8px}
-.kzx{background:rgba(0,0,0,.42)!important;border:1px solid rgba(232,184,74,.7)!important;color:#f2e2c2!important}
+.kzx{background:rgba(0,0,0,.42);border:1px solid rgba(232,184,74,.7);color:#f2e2c2}
 /* menü lábléc: nagyobb érintési felület */
 .mlinks a,.mlinks button{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
 
@@ -637,11 +637,11 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .stRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}.stRow>span{color:#d8c7a6}.stRow b{font-size:16px;color:#ffe2a8}.stRow small{font-size:12px;color:#b9a98c;font-weight:400}
 .stSub{font-size:13px;color:#d8c7a6;margin-top:6px}.stSub b{color:#ffe2a8}
 .stMore{margin-top:8px;border-top:1px solid rgba(255,220,160,.1);padding-top:6px}.stMore>summary{list-style:none;cursor:pointer;font-size:12.5px;color:#e8b84a;font-weight:600;padding:4px 0;min-height:28px;display:flex;align-items:center;gap:6px}
-.stMore>summary::-webkit-details-marker{display:none}.stMore>summary::before{content:'›';display:inline-block;transition:transform .18s;font-size:16px}.stMore[open]>summary::before{transform:rotate(90deg)}.stMore .mu{font-size:12.5px;line-height:1.5}
+.stMore>summary::-webkit-details-marker{display:none}.stMore>summary::before{content:'';display:inline-block;width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--mask-caret) center/contain no-repeat;mask:var(--mask-caret) center/contain no-repeat;transition:transform .18s}.stMore[open]>summary::before{transform:rotate(90deg)}.stMore .mu{font-size:12.5px;line-height:1.5}
 /* Tudás: tömörebb relikviarács (3 oszlop), visszafogott ismeretlen keretek */
 .relWall{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 .relFr.lk{border:1px solid rgba(184,134,50,.28)!important;box-shadow:none!important;padding:5px 5px 7px!important}
-.relFr.lk .relQ{font-size:26px!important}.relFr b{font-size:11.5px!important}.relFr small{font-size:9.5px!important}
+.relFr.lk .relQ{font-size:26px!important}.relFr b{font-size:11.5px}.relFr small{font-size:9.5px}
 /* Depó: a meg nem vehető csempe ára halványabb */
 .upT:not(.ok) .pp{opacity:.6}
 /* alsó kezelőpult: olvashatóbb apró feliratok (háttér nélkül, ahogy kérted) */
@@ -651,7 +651,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .bpt th:not(:first-child),.bpt td:not(:first-child){text-align:right}
 .bpt td{font-variant-numeric:tabular-nums;font-size:13.5px}
 /* Műhely: a fejlesztés gomb a görgethető terület aljához tapad, amíg a kártya látszik (mindig elérhető) */
-.bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08!important}
+.bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08}
 
 /* Depó: tétlen műveleti sáv nem tapad a tartalomra (nem takar), visszafogott */
 .dpBar.idle{position:static;background:transparent;border-color:rgba(107,86,54,.4);box-shadow:none}
@@ -972,7 +972,7 @@ html.dpon body:not([data-mm="1"]) #toast{top:calc(env(safe-area-inset-top,0px) +
 #v .tkList{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}#v .tkList .tkRow{margin:0}
 #v .tkH{margin:8px 0 6px}
 @media (min-width:900px){#v .tkList{display:grid}#v .tkHero{grid-template-columns:200px 1fr}}
-#v .bpbuy{position:static;box-shadow:0 3px 0 #7a4a08!important}
+#v .bpbuy{position:static;box-shadow:0 3px 0 #7a4a08}
 /* a beállítások vízszintesen görgethető fülsora: halvány szél jelzi, hogy van még */
 .mset.v2 .mtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
 /* v5.94 audit: a letiltott gomb ne tűnjön aktívnak (az arany szín szürkébe vált) */

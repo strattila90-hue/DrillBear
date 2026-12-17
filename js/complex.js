@@ -54,7 +54,7 @@ function win(c,x,y,w,h,N,cols,rows,o){o=o||{};F(c,x-.12,y-.12,w+.24,h+.24,o.fr||
 function plaque(c,x,y,w,h,bg,txt,fs,fg,N,dy){dy=dy||0;F(c,x-.1,y-.1,w+.2,h+.2,lg(c,y-.1,y+h+.1,['#f3d48c','#b88a3c','#7a5520']));c.fillStyle=lg(c,y,y+h,bg);c.fillRect(x,y,w,h);
  c.fillStyle='rgba(255,255,255,.18)';c.fillRect(x,y,w,h*.42);c.strokeStyle='rgba(255,240,200,.45)';c.lineWidth=.035;c.strokeRect(x+.1,y+.08,w-.2,h-.16);
  for(const bx of[x+.12,x+w-.12])bolt(c,bx,y+h/2,.05);
- c.font=`bold ${fs}px Georgia`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='rgba(0,0,0,.55)';c.fillText(txt,x+w/2+.04,y+h/2+.05+dy);c.fillStyle=N?'#fff6d8':fg;c.fillText(txt,x+w/2,y+h/2+dy);c.textBaseline='alphabetic'}
+ c.font=`bold ${fs}px "Zilla Slab",Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='rgba(0,0,0,.55)';c.fillText(txt,x+w/2+.04,y+h/2+.05+dy);c.fillStyle=N?'#fff6d8':fg;c.fillText(txt,x+w/2,y+h/2+dy);c.textBaseline='alphabetic'}
 // cső (vízszintes vagy függőleges) hengeres árnyalással, karimákkal
 function pipeH(c,x0,x1,y,d,col,fl){c.fillStyle=lg(c,y-d/2,y+d/2,[col[0],col[1],col[2]]);c.fillRect(x0,y-d/2,x1-x0,d);F(c,x0,y-d*.32,x1-x0,d*.12,'rgba(255,255,255,.35)');
  if(fl)for(let q=x0+fl/2;q<x1;q+=fl){F(c,q-.06,y-d*.62,.12,d*1.24,col[2]);F(c,q-.06,y-d*.62,.04,d*1.24,'rgba(255,255,255,.3)')}}
@@ -85,7 +85,7 @@ function ccStatic(c,N){const w=CC.w,h=CC.h;
  F(c,.7,-.85,3.6,.15,'#8d939b');F(c,.7,-.85,3.6,.04,'rgba(255,255,255,.5)');
  // előtető konzolokkal + cirill felirat a homlokán
  F(c,.6,-4.25,3.8,.42,lg(c,-4.25,-3.83,['#4a525c','#1e2329']));F(c,.6,-4.25,3.8,.05,'#c79a48');F(c,.6,-3.83,3.8,.08,'rgba(0,0,0,.4)');
- c.font='.27px Georgia';c.textAlign='center';c.fillStyle=N?'#ffe8b0':'#bfe1ff';c.fillText('ДИСПЕТЧЕРСКАЯ',2.5,-3.95);
+ c.font='.27px "Zilla Slab",Georgia,serif';c.textAlign='center';c.fillStyle=N?'#ffe8b0':'#bfe1ff';c.fillText('ДИСПЕТЧЕРСКАЯ',2.5,-3.95);
  F(c,2.3,-3.83,.4,.1,N?'#fff3c0':'#9aa1aa');
  // recepció ablaksor
  F(c,4.9,-3.45,10,2.3,'#1a1e24');for(let i=0;i<4;i++)win(c,5.3+i*2.35,-3.15,2,1.7,N,2,1,{blind:.25,sill:0});
@@ -171,7 +171,7 @@ function whStatic(c,N){const w=WH.w,h=WH.h,cut=12;
  F(c,10.7,-3.25,.45,.18,'#2b3036');F(c,10.75,-3.08,.35,.08,N?'#fff2c0':'#c9ced3');
  // zsalus szellőzők
  for(const vx of[.8,10.2]){F(c,vx,-8.85,1.1,.65,'#2b3036');for(let q=-8.8;q<-8.25;q+=.11){F(c,vx+.05,q,1,.06,'#6a727c');F(c,vx+.05,q+.06,1,.02,'rgba(0,0,0,.5)')}}
- plaque(c,.8,-10.2,10.4,1.2,['#f09a3a','#c25e10'],'ALKATRÉSZRAKTÁR',.58,'#16181b',0,-.16);c.font='.24px Georgia';c.textAlign='center';c.fillStyle='#3a1e06';c.fillText('СКЛАД ЗАПЧАСТЕЙ',6,-9.12);
+ plaque(c,.8,-10.2,10.4,1.2,['#f09a3a','#c25e10'],'ALKATRÉSZRAKTÁR',.58,'#16181b',0,-.16);c.font='.24px "Zilla Slab",Georgia,serif';c.textAlign='center';c.fillStyle='#3a1e06';c.fillText('СКЛАД ЗАПЧАСТЕЙ',6,-9.12);
  // belső: magas polcrendszer ládákkal, hordókkal, raklapokon
  const cols=['#c7742a','#3c6e9e','#7b8a3a','#a33a2a','#c9a24a','#5d6670'];
  for(let r=0;r<3;r++){const y=-1-r*3.1;for(let b=0;b<3;b++){const bx=cut+1+b*5.6;
@@ -207,7 +207,7 @@ function yardStatic(c,N){const cs=[['#c9562a','#7a2e14','МЕДВЕ'],['#2f6fb0'
   for(const ex of[x,x+w-.25]){F(c,ex,y,.25,h,dk);F(c,ex+.04,y+.04,.17,.17,'#1d2025');F(c,ex+.04,y+h-.21,.17,.17,'#1d2025')}
   for(const lx of[x+w-1.1,x+w-.7]){F(c,lx,y+.25,.06,h-.5,'#c9ced3');F(c,lx-.06,y+h*.55,.18,.12,'#5a6068')}
   for(let i=0;i<3;i++){const rx=x+.8+srnd(seed+i)*(w-2.4);c.fillStyle=lg(c,y+.3,y+h*.7,['rgba(120,55,20,.45)','rgba(120,55,20,0)']);c.fillRect(rx,y+.25,.14,h*.5)}
-  if(t){c.font='bold .42px Georgia';c.textAlign='center';c.fillStyle='rgba(0,0,0,.35)';c.fillText(t,x+w/2-.4+.04,y+h/2+.19);c.fillStyle='rgba(255,255,255,.85)';c.fillText(t,x+w/2-.4,y+h/2+.15)}
+  if(t){c.font='bold .42px "Zilla Slab",Georgia,serif';c.textAlign='center';c.fillStyle='rgba(0,0,0,.35)';c.fillText(t,x+w/2-.4+.04,y+h/2+.19);c.fillStyle='rgba(255,255,255,.85)';c.fillText(t,x+w/2-.4,y+h/2+.15)}
   c.lineWidth=.06;c.strokeStyle=OL;c.strokeRect(x,y,w,h)};
  box(7,-2.6,6.1,2.6,cs[0][0],cs[0][1],cs[0][2],1);box(13.3,-2.6,6.1,2.6,cs[1][0],cs[1][1],cs[1][2],5);box(9.5,-5.2,6.1,2.6,cs[2][0],cs[2][1],cs[2][2],9);box(14.8,-5.2,4.9,2.6,cs[3][0],cs[3][1],cs[3][2],13);
  // hordók
@@ -307,8 +307,8 @@ CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!
 
 // ---------- funkció: kártya ----------
 function card(id){if(typeof document==='undefined'||!document.getElementById)return;let c=document.getElementById('cxCard');if(!c){c=document.createElement('div');c.id='cxCard';document.body.appendChild(c)}
- let h='';if(id==='cc'){const q=W.QS&&QS.html?QS.html():'';h=`<div class="srh"><b>{i:radio} Irányítóközpont</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Küldetések és feladatok: a napi és heti kihívások állása. Teljesítéskor a jutalom automatikusan jár.</div><div class="cxq">${q}</div>`}
- else{h=`<div class="srh"><b>{i:box} Alkatrészraktár</b><button class="srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Alkatrészek és nyersanyagok: a rakomány, a készletek és az eladás.</div><div class="row" style="margin-top:8px"><button class="b" onclick="document.getElementById('cxCard').style.display='none';tab=2;view()">{i:box} Raktár megnyitása</button></div>`}
+ let h='';if(id==='cc'){const q=W.QS&&QS.html?QS.html():'';h=`<div class="srh"><b>{i:radio} Irányítóközpont</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Küldetések és feladatok: a napi és heti kihívások állása. Teljesítéskor a jutalom automatikusan jár.</div><div class="cxq">${q}</div>`}
+ else{h=`<div class="srh"><b>{i:box} Alkatrészraktár</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Alkatrészek és nyersanyagok: a rakomány, a készletek és az eladás.</div><div class="row" style="margin-top:8px"><button class="du-btn du-btn--primary b" onclick="document.getElementById('cxCard').style.display='none';tab=2;view()">{i:box} Raktár megnyitása</button></div>`}
  c.innerHTML=h;c.style.display='block';try{beep(560,.05,.05,'triangle')}catch(e){}}
 CX.card=card;CX.lib={R,F,hazard,rivets,bolt,sprite,blit,OL,mixC,lg,hg,srnd,gshadow,ao,clad,corr,brick,glass,win,plaque,pipeH,pipeV,rail,cornice};W.CX=CX;
 if(W.on){on('world.sky',V=>{try{para(V)}catch(e){if(W.DBG)DBG.err='complex-sky: '+(e.message||e)}});on('world.back',V=>{try{CX.world(V)}catch(e){if(W.DBG)DBG.err='complex: '+(e.message||e)}})}

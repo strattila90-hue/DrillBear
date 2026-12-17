@@ -70,11 +70,11 @@ const LOGB={f:'all',CAT,FL,max:60,
  count(){const e=LOGB.entries(),n={all:e.length,scientific:0,mythic:0,relic:0};for(const x of e)n[x.cat]++;return n},
  setF(c){LOGB.f=FL.some(x=>x[0]===c)?c:'all';try{if(typeof view==='function')view()}catch(e){}},
  html(){try{const n=LOGB.count(),L=LOGB.filter(LOGB.f),sh=L.slice(0,LOGB.max);
-  let o=`<div class="card lgB"><b>{i:book} ${TX.log}</b> <span class="mu">(${n.all})</span>`+(W.KNC?KNC.head():'')+`<div class="lgF" role="tablist">`+FL.map(([k,l])=>`<button class="lgP${LOGB.f===k?' on':''}" role="tab" aria-selected="${LOGB.f===k}" onclick="LOGB.setF('${k}')"><span>${l}</span> <i>${n[k]}</i></button>`).join('')+'</div>';
+  let o=`<div class="card lgB"><b>{i:book} ${TX.log}</b> <span class="mu">(${n.all})</span>`+(W.KNC?KNC.head():'')+`<div class="lgF" role="tablist">`+FL.map(([k,l])=>`<button class="du-btn du-btn--tab lgP${LOGB.f===k?' on':''}" role="tab" aria-selected="${LOGB.f===k}" onclick="LOGB.setF('${k}')"><span>${l}</span> <i>${n[k]}</i></button>`).join('')+'</div>';
   if(!sh.length)o+=`<div class="mu">${TX.empty}</div>`;
   // v6.15 C: a bejegyzés gomb (érintéssel, egérrel, billentyűzettel nyitja az olvasókártyát – js/kncard.js); a színe a fajtából
   for(const e of sh){const kd=W.KNOW&&KNOW.KINDS[e.kind],col=kd?kd.c:'#f0a030';
-   o+=`<button type="button" class="lgE lg-${e.cat} kn-${e.kind||'x'}" data-k="${e.k}" style="--c:${col}"><span class="lgI">${e.ic}</span><span class="lgT"><b>${e.t}</b><span class="mu"><span class="lgC">${kd?kd.n:CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString('hu-HU')+' m':''}</span>${e.x?`<span class="mu lgX">${e.x}</span>`:''}</span><span class="lgA" aria-hidden="true">›</span></button>`}
+   o+=`<button type="button" class="du-tile lgE lg-${e.cat} kn-${e.kind||'x'}" data-k="${e.k}" style="--c:${col}"><span class="lgI">${e.ic}</span><span class="lgT"><b>${e.t}</b><span class="mu"><span class="lgC">${kd?kd.n:CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString('hu-HU')+' m':''}</span>${e.x?`<span class="mu lgX">${e.x}</span>`:''}</span><span class="lgA" aria-hidden="true">›</span></button>`}
   if(L.length>sh.length)o+=`<div class="mu">+${L.length-sh.length} ${TX.more}</div>`;
   return o+'</div>'}catch(e){return''}}};
 W.ANOM=ANOM;W.LOGB=LOGB;
@@ -86,6 +86,6 @@ try{if(typeof document!=='undefined'&&document.createElement&&(document.head||do
 .lgP i{font-style:normal;opacity:.7;font-variant-numeric:tabular-nums}.lgP.on{background:#f0a030;color:#1b1208;border-color:#f0a030}
 .lgE{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #3a2c20}.lgI{font-size:18px;line-height:1.2;width:22px;text-align:center}
 .lgC{font-variant:small-caps;letter-spacing:.03em}.lg-scientific .lgC{color:#7fd8ff}.lg-mythic .lgC{color:#e0a0ff}.lg-relic .lgC{color:#f0c060}
-@media(prefers-reduced-motion:reduce){#anPill{transition:none}}`;(document.head||document.body).appendChild(st)}}catch(e){}
+@media(prefers-reduced-motion:reduce){#anPill{transition:none}}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}}catch(e){}
 if(W.on)on('sim',real=>{try{ANOM.live(real)}catch(e){try{DBG.err='deepanom: '+(e.message||e)}catch(_){}}});
 })(typeof window!=='undefined'?window:globalThis);

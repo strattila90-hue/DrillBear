@@ -72,21 +72,21 @@ const BB={buf:[],acc:0,MAX:90,
  chart(r){const s=r.smp||[];if(s.length<2)return'';const W0=300,H0=90,t0=s[0].t,t1=s[s.length-1].t||t0+1,X=t=>((t-t0)/Math.max(1,t1-t0)*W0).toFixed(1);
   const dMax=Math.max(1,...s.map(p=>p.d)),dMin=Math.min(...s.map(p=>p.d)),Y=(v,a,b)=>(H0-(b>a?(v-a)/(b-a):.5)*(H0-6)-3).toFixed(1);
   const line=(f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${s.map(p=>X(p.t)+','+f(p)).join(' ')}"/>`;
-  const show=r.k==='heat';return`<svg viewBox="0 0 ${W0} ${H0}" width="100%" style="background:#0e0b07;border:1px solid #4a3a24;border-radius:8px;margin:6px 0" role="img" aria-label="${L('grafikon','chart')}">
+  const show=r.k==='heat';return`<svg viewBox="0 0 ${W0} ${H0}" width="100%" style="background:var(--bg-app);border:var(--bw) solid var(--edge-bronze);border-radius:var(--radius-md);margin:6px 0" role="img" aria-label="${L('grafikon','chart')}">
    <line x1="0" x2="${W0}" y1="${Y(100,0,100)}" y2="${Y(100,0,100)}" stroke="#333" stroke-dasharray="3 3"/>
    ${line(p=>Y(p.hp,0,100),'#59d65a')}${show?line(p=>Y(Math.min(2,p.r),0,2),'#ff8a30'):''}${line(p=>Y(-p.d,-dMax,-dMin),'#4fb4ff')}${r.k==='fuel'?line(p=>Y(p.fu,0,Math.max(1,s[0].fu)),'#e8c040'):''}</svg>
-   <div class="mu" style="font-size:11px">${L('Utolsó','Last')} ${Math.round((t1-t0)/1000)} ${L('mp','s')}: <span style="color:#59d65a">{i:stop} ${L('páncél','armor')}</span> · <span style="color:#4fb4ff">{i:stop} ${L('mélység (lefelé)','depth (down)')}</span>${show?` · <span style="color:#ff8a30">{i:stop} ${L('hőterhelés','heat load')}</span>`:''}${r.k==='fuel'?` · <span style="color:#e8c040">{i:stop} ${L('üzemanyag','fuel')}</span>`:''}</div>`},
+   <div class="mu" style="font-size:var(--text-xs)">${L('Utolsó','Last')} ${Math.round((t1-t0)/1000)} ${L('mp','s')}: <span style="color:#59d65a">{i:stop} ${L('páncél','armor')}</span> · <span style="color:#4fb4ff">{i:stop} ${L('mélység (lefelé)','depth (down)')}</span>${show?` · <span style="color:#ff8a30">{i:stop} ${L('hőterhelés','heat load')}</span>`:''}${r.k==='fuel'?` · <span style="color:#e8c040">{i:stop} ${L('üzemanyag','fuel')}</span>`:''}</div>`},
  html(){const r=BB.get();if(!r)return'';const a=BB.analyze(r),dt=new Date(r.t);
-  return`<h3>{i:tape} ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(EN()?'en-GB':'hu-HU')} · ${fm(r.d)}</span><br><button class="bbOpen" onclick="BB.open()">{i:tape} ${L('Mi történt?','What happened?')}</button></div>`},
+  return`<h3>{i:tape} ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(EN()?'en-GB':'hu-HU')} · ${fm(r.d)}</span><br><button class="du-btn du-btn--secondary bbOpen" onclick="BB.open()">{i:tape} ${L('Mi történt?','What happened?')}</button></div>`},
  report(r){const a=BB.analyze(r),li=x=>x.length?'<ul style="margin:4px 0 8px 18px;padding:0">'+x.map(t=>'<li style="margin:3px 0">'+esc(t)+'</li>').join('')+'</ul>':'';
-  return`<button class="bbX" onclick="BB.close()" aria-label="${L('Bezár','Close')}">{i:close}</button><h3 style="margin:0 28px 6px 0">{i:tape} ${L('Mi történt?','What happened?')}</h3>
-  <div style="font-weight:bold;color:#ffcf6a;margin-bottom:4px">${esc(a.title)}</div><div>${esc(a.what)}</div>
+  return`<button class="du-btn du-btn--secondary du-btn--icon du-btn--compact bbX" onclick="BB.close()" aria-label="${L('Bezár','Close')}">{i:close}</button><h3 style="margin:0 28px 6px 0">{i:tape} ${L('Mi történt?','What happened?')}</h3>
+  <div style="font-weight:bold;color:var(--accent-hi);margin-bottom:4px">${esc(a.title)}</div><div>${esc(a.what)}</div>
   ${BB.chart(r)}
   ${a.how.length?`<h4 style="margin:8px 0 2px">{i:film} ${L('Hogyan történt','How it happened')}</h4>${li(a.how)}`:''}
   ${a.why.length?`<h4 style="margin:8px 0 2px">{i:lens} ${L('Miért','Why')}</h4>${li(a.why)}`:''}
   ${a.tips.length?`<h4 style="margin:8px 0 2px">{i:bulb} ${L('Legközelebb','Next time')}</h4>${li(a.tips)}`:''}
-  ${r.log&&r.log.length?`<details><summary class="mu">${L('Az utolsó üzenetek','Last messages')}</summary><div class="mu" style="font-size:11px">${r.log.map(esc).join('<br>')}</div></details>`:''}
-  <div style="text-align:center;margin-top:10px"><button onclick="BB.close()">${L('Értem','Got it')}</button></div>`},
+  ${r.log&&r.log.length?`<details><summary class="mu">${L('Az utolsó üzenetek','Last messages')}</summary><div class="mu" style="font-size:var(--text-xs)">${r.log.map(esc).join('<br>')}</div></details>`:''}
+  <div style="text-align:center;margin-top:10px"><button class="du-btn du-btn--secondary" onclick="BB.close()">${L('Értem','Got it')}</button></div>`},
  open(){const r=BB.get();if(!r||typeof document==='undefined'||!document.createElement)return false;let m=document.getElementById&&document.getElementById('bbM');
   if(!m){m=document.createElement('div');m.id='bbM';m.className='upM';m.setAttribute&&m.setAttribute('role','dialog');if(m.addEventListener)m.addEventListener('click',e=>{if(e.target===m)BB.close()});m.style.zIndex='9600';m.style.paddingBottom='calc(74px + env(safe-area-inset-bottom))';document.body.appendChild(m)}
   m.innerHTML='<div class="upBox" style="position:relative;max-height:calc(100% - 8px)">'+BB.report(r)+'</div>';m.style.display='flex';r.seen=1;try{save()}catch(e){}BB.ui();return true},
@@ -94,8 +94,8 @@ const BB={buf:[],acc:0,MAX:90,
  // a „[tape] Mi történt?” gomb a Fúrás nézetben, amíg a jelentést meg nem nézted
  ui(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;const r=BB.get(),on=!!(r&&!r.seen&&(typeof tab==='undefined'||tab===0)&&!document.getElementById('mm')&&!(W.DMG&&DMG.B));
   let b=document.getElementById('bbB');if(!on){if(b)b.style.display='none';return}
-  if(!b){b=document.createElement('button');b.id='bbB';b.type='button';b.addEventListener('click',e=>{e.stopPropagation();BB.open()});document.body.appendChild(b);
-   const st=document.createElement('style');st.textContent='#bbB{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 158px);transform:translateX(-50%);z-index:8600;padding:9px 16px;border-radius:22px;border:1px solid #e8b84a;background:linear-gradient(#5a3a12,#2a1a08);color:#ffe2a0;font:bold 15px var(--hd-font);box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 0 rgba(232,184,74,.6);animation:bbP 1.8s infinite}@keyframes bbP{70%{box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 12px rgba(232,184,74,0)}}#bbM .bbX{position:absolute;right:10px;top:8px;background:none;border:0;color:#e8d9b8;font-size:20px}';(document.head||document.body).appendChild(st)}
+  if(!b){b=document.createElement('button');b.id='bbB';b.className='du-btn du-btn--secondary';b.type='button';b.addEventListener('click',e=>{e.stopPropagation();BB.open()});document.body.appendChild(b);
+   const st=document.createElement('style');st.textContent='#bbB{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 158px);transform:translateX(-50%);z-index:8600;padding:9px 16px;border-radius:22px;border:1px solid #e8b84a;background:linear-gradient(#5a3a12,#2a1a08);color:#ffe2a0;font:bold 15px var(--hd-font);box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 0 rgba(232,184,74,.6);animation:bbP 1.8s infinite}@keyframes bbP{70%{box-shadow:0 4px 18px rgba(0,0,0,.6),0 0 0 12px rgba(232,184,74,0)}}#bbM .bbX{position:absolute;right:10px;top:8px;background:none;border:0;color:#e8d9b8;font-size:20px}';(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}
   b.textContent='{i:tape} '+L('Mi történt?','What happened?');b.style.display='block'}
 };
 W.BB=BB;

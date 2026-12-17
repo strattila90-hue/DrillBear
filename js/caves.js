@@ -131,7 +131,7 @@ const CAV={T,cache:new Map(),
   const gx=cx,gy=ly,GW=RX*.42,GH=RY*1.1;x.fillStyle='#120a0c';x.fillRect(gx-GW,gy-GH,GW*.32,GH);x.fillRect(gx+GW*.68,gy-GH,GW*.32,GH);
   x.beginPath();x.moveTo(gx-GW*1.08,gy-GH);x.quadraticCurveTo(gx,gy-GH*1.45,gx+GW*1.08,gy-GH);x.lineTo(gx+GW*1.08,gy-GH*.88);x.quadraticCurveTo(gx,gy-GH*1.25,gx-GW*1.08,gy-GH*.88);x.closePath();x.fill();
   g=x.createRadialGradient(gx,gy-GH*.45,K,gx,gy-GH*.45,GW);g.addColorStop(0,`rgba(255,120,30,${.75*pulse})`);g.addColorStop(1,'rgba(80,0,0,.9)');x.fillStyle=g;x.fillRect(gx-GW*.68,gy-GH,GW*1.36,GH);
-  x.fillStyle=`rgba(255,80,30,${.6+.4*Math.sin(T0*4)})`;x.font=`bold ${Math.max(8,K*1.2|0)}px Georgia`;x.textAlign='center';const R='ᚱᚢᚾᛖᛋᛏᛟᚾ';
+  x.fillStyle=`rgba(255,80,30,${.6+.4*Math.sin(T0*4)})`;x.font=`bold ${Math.max(8,K*1.2|0)}px "Zilla Slab",Georgia,serif`;x.textAlign='center';const R='ᚱᚢᚾᛖᛋᛏᛟᚾ';
   for(let i=0;i<5;i++){x.fillText(R[i%R.length],gx-GW*.84,gy-GH*(.85-i*.17));x.fillText(R[(i+3)%R.length],gx+GW*.84,gy-GH*(.85-i*.17))}x.textAlign='left';
   if(V.GL){V.GL.push({x:gx,y:gy-GH*.4,r:K*16,c:'255,90,20',i:.4*pulse});V.GL.push({x:cx,y:ly,r:K*24,c:'255,120,30',i:.35})}
   // felszálló parázs

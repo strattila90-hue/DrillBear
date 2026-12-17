@@ -126,7 +126,7 @@ W.NET=NET;
 // BE = a karok behúzva: a gép lefékez és rögzül az aknában. Koppintás vagy B billentyű vált.
 const BK={held:false,on:false,lv:0,drag:null,
  // régi (vízszintes) kapcsoló – a fedélzeti konzol nélküli elrendezéshez
- btn(){return `<button id="bBK" class="pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'{i:brake}'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
+ btn(){return `<button id="bBK" class="du-ctl pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'{i:brake}'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
  // v5.85: függőleges ipari tolókar – lent KI, fent BE (teljes fék, megáll az aknában), közte arányos fékerő; koppintás = BE/KI
  sld(){const p=Math.round(BK.lv*100);return `<div id="bBK" class="bkV${BK.on?' bkon':''}${BK.lv>0?' bkp':''}" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="${BK.txt()}" aria-label="Zuhanófék: húzd fel = erősebb fék, fent = BE (megáll); koppintás = be/ki" style="--v:${BK.lv}" onpointerdown="BK.sd(event)" onkeydown="BK.key(event)"><span class="bkT">${BK.lng()?'FALL<br>BRAKE':'ZUHANÓ<br>FÉK'}</span><i class="bkR" aria-hidden="true"><i class="bkF"></i><i class="bkN"></i><i class="bkH"></i></i><b class="bkS">${BK.txt()}</b></div>`},
  lng(){return !!(W.I18N&&I18N.lang==='en')},
@@ -150,7 +150,7 @@ const BK={held:false,on:false,lv:0,drag:null,
  key(e){const k=e&&e.key;if(k==='ArrowUp'||k==='ArrowRight'){e.preventDefault();BK.setLv(BK.lv+.1)}else if(k==='ArrowDown'||k==='ArrowLeft'){e.preventDefault();BK.setLv(BK.lv-.1)}else if(k===' '||k==='Enter'){e.preventDefault();BK.down()}}};
 if(typeof document!=='undefined'&&document.addEventListener){document.addEventListener('pointermove',e=>{if(BK.drag)BK.mv(e)},true);document.addEventListener('pointerup',e=>{if(BK.drag)BK.en(e)},true);document.addEventListener('pointercancel',e=>{if(BK.drag)BK.en(e)},true)}
 W.BK=BK;
-const st=document.createElement('style');st.textContent=`.pb.brk{background:linear-gradient(#6a4a12,#3a2808)}.pb.brk.on{box-shadow:0 5px 0 #14120f,0 0 14px #ffb020,inset 0 0 12px #ffb020}#bBK .bkSw{position:relative;flex:none;width:28px;height:14px;border-radius:7px;background:#1a1410;box-shadow:inset 0 1px 3px #000,0 0 0 1px #5a4520}#bBK .bkSw i{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:linear-gradient(#d8d2c4,#8a8478);transition:left .15s}#bBK.bkon .bkSw{background:#5a1a10;box-shadow:inset 0 1px 3px #000,0 0 6px #ff6a3a}#bBK.bkon .bkSw i{left:16px;background:linear-gradient(#ffd07a,#e0802a)}#bBK .bkS{font:800 9px var(--hd-font);color:#cdb98e;min-width:16px}#bBK.bkon .bkS{color:#ffb020}`;(document.head||document.body).appendChild(st);
+const st=document.createElement('style');st.textContent=`.pb.brk{background:linear-gradient(#6a4a12,#3a2808)}.pb.brk.on{box-shadow:0 5px 0 #14120f,0 0 14px #ffb020,inset 0 0 12px #ffb020}#bBK .bkSw{position:relative;flex:none;width:28px;height:14px;border-radius:7px;background:#1a1410;box-shadow:inset 0 1px 3px #000,0 0 0 1px #5a4520}#bBK .bkSw i{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:linear-gradient(#d8d2c4,#8a8478);transition:left .15s}#bBK.bkon .bkSw{background:#5a1a10;box-shadow:inset 0 1px 3px #000,0 0 6px #ff6a3a}#bBK.bkon .bkSw i{left:16px;background:linear-gradient(#ffd07a,#e0802a)}#bBK .bkS{font:800 9px var(--hd-font);color:#cdb98e;min-width:16px}#bBK.bkon .bkS{color:#ffb020}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
 // ---------- hangok: fékcsikorgás, szél ----------
 let AU=null;
 function aud(){if(typeof AC==='undefined'||!AC)return;if(!AU){AU={};AU.so=AC.createOscillator();AU.so.type='sawtooth';AU.sf=AC.createBiquadFilter();AU.sf.type='bandpass';AU.sf.frequency.value=1800;AU.sf.Q.value=6;AU.sg=AC.createGain();AU.sg.gain.value=0;AU.so.connect(AU.sf);AU.sf.connect(AU.sg);AU.sg.connect(AC.destination);AU.so.start()}
@@ -173,15 +173,15 @@ if(W.on){
    // egysoros sáv a játéktér tetején, a HUD-kártyák fölött: sebesség, talajig, zuhanófék és hő
    const X0=8,W2=w-16,Y0=30,H2=20,dist=Math.max(0,NET.floor(S.x,S.depth)-S.depth),ds=dist>=1e3?(dist/1e3).toFixed(1).replace('.',',')+' km':Math.round(dist)+' m';
    x.fillStyle='rgba(10,8,6,.92)';rr(x,X0,Y0,W2,H2,7);x.fill();x.strokeStyle=Math.sin(V.ts/110)>0?'#ff3b2f':'#7a1a12';x.lineWidth=1.4;x.stroke();
-   x.textBaseline='middle';x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff6a4a';x.fillText('{i:warn} '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
-   x.font='10px Georgia';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);
-   x.font='9px Georgia';x.fillStyle='#bfb09a';const bx=X0+W2-182;x.fillText('ZUHANÓFÉK',bx,Y0+H2/2+.5);x.fillText('HŐ',bx+112,Y0+H2/2+.5);
+   x.textBaseline='middle';x.textAlign='left';x.font='bold 11px "Zilla Slab",Georgia,serif';x.fillStyle='#ff6a4a';x.fillText('{i:warn} '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
+   x.font='10px "Zilla Slab",Georgia,serif';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);
+   x.font='9px "Zilla Slab",Georgia,serif';x.fillStyle='#bfb09a';const bx=X0+W2-182;x.fillText('ZUHANÓFÉK',bx,Y0+H2/2+.5);x.fillText('HŐ',bx+112,Y0+H2/2+.5);
    x.fillStyle='#2a2118';x.fillRect(bx+54,Y0+7,54,6);x.fillRect(bx+126,Y0+7,48,6);x.fillStyle='#ffb020';x.fillRect(bx+54,Y0+7,54*NET.bk,6);x.fillStyle=NET.bkT>1?'#ff3b2f':'#f0a030';x.fillRect(bx+126,Y0+7,48*Math.min(1,NET.bkT),6);x.textBaseline='alphabetic'
    /* v5.99: nagy, jól olvasható „[down] 57 m” a gép mellett (a gép a kép közepén áll): 50 m alatt sárga, 20 m alatt pirosan villog */
    {const fx=V.w/2+FALL_TAG_DX,fy=V.h/2-FALL_TAG_DY,warm=dist<FALL_RED_M?(Math.sin(V.ts/90)>0?'#ff3b2f':'#ffd0c8'):dist<FALL_YEL_M?'#ffc23a':'#f4ecdc';
-    x.font='800 26px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('{i:down} '+ds).width;
+    x.font='800 26px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('{i:down} '+ds).width;
     x.fillStyle='rgba(10,8,6,.82)';rr(x,fx-8,fy-19,tw+16,52,9);x.fill();x.strokeStyle=warm;x.lineWidth=1.6;x.stroke();x.fillStyle=warm;x.fillText('{i:down} '+ds,fx,fy+1);
-    x.font='700 10px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#d8c8a8';x.fillText(LT('a gödör aljáig','to the bottom'),fx+2,fy+23);x.textBaseline='alphabetic'}}
+    x.font='700 10px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#d8c8a8';x.fillText(LT('a gödör aljáig','to the bottom'),fx+2,fy+23);x.textBaseline='alphabetic'}}
   if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }

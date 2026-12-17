@@ -16,7 +16,7 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
  auto(){if(INTRO.on||INTRO.done())return;try{if((typeof S!=='undefined'&&(S.max>30||S.depth>5))||localStorage.getItem('du_tut')==='1'){INTRO.mark();return}}catch(e){}
   if(!document.getElementById('cv')||document.getElementById('mm'))return;INTRO.start()},
  start(){if(INTRO.on||typeof document==='undefined')return;INTRO.on=true;INTRO.t0=performance.now();INTRO.snd={};try{aInit()}catch(e){}
-  const el=document.createElement('div');el.id='introOv';el.innerHTML='<canvas id="introCv"></canvas><div id="introSub"></div><button id="introSkip" aria-label="Kihagyás">Kihagyás {i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
+  const el=document.createElement('div');el.id='introOv';el.innerHTML='<canvas id="introCv"></canvas><div id="introSub"></div><button class="du-btn du-btn--secondary du-btn--compact" id="introSkip" aria-label="Kihagyás">Kihagyás {i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
   el.querySelector('#introSkip').addEventListener('click',e=>{e.stopPropagation();INTRO.end()});
   const loop=ts=>{if(!INTRO.on)return;try{INTRO.frame(ts)}catch(e){if(W.DBG)DBG.err='intro: '+(e.message||e);INTRO.end();return}requestAnimationFrame(loop)};requestAnimationFrame(loop)},
  end(){if(!INTRO.on)return;INTRO.on=false;INTRO.mark();const el=INTRO.el;INTRO.el=null;if(el){el.classList.add('out');setTimeout(()=>{try{el.remove()}catch(e){}},500)}},
@@ -46,7 +46,7 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
   // fúrási vonal a felszíntől a magig
   const L=cl((t-1.5)/3.5,0,1);x.strokeStyle='#ffd27a';x.lineWidth=3;x.setLineDash([6,5]);x.beginPath();x.moveTo(cx,cy-R);x.lineTo(cx,cy-R+R*L);x.stroke();x.setLineDash([]);
   x.fillStyle='#ffd27a';x.beginPath();x.arc(cx,cy-R+R*L,5,0,7);x.fill();x.restore();
-  x.textAlign='center';x.fillStyle='#f3d48a';x.font=`bold ${Math.round(Math.min(w,h)*.075)}px Georgia`;x.globalAlpha=cl(Math.min(t/1.2,(5.2-t)/.7),0,1);x.fillText('DRILLUP',cx,h*.12);x.font=`${Math.round(Math.min(w,h)*.032)}px Georgia`;x.fillStyle='#e8dcc4';x.fillText('CORE QUEST · 6371 km',cx,h*.12+Math.min(w,h)*.05);x.globalAlpha=1;x.textAlign='left';
+  x.textAlign='center';x.fillStyle='#f3d48a';x.font=`bold ${Math.round(Math.min(w,h)*.075)}px "Zilla Slab",Georgia,serif`;x.globalAlpha=cl(Math.min(t/1.2,(5.2-t)/.7),0,1);x.fillText('DRILLUP',cx,h*.12);x.font=`${Math.round(Math.min(w,h)*.032)}px "Zilla Slab",Georgia,serif`;x.fillStyle='#e8dcc4';x.fillText('CORE QUEST · 6371 km',cx,h*.12+Math.min(w,h)*.05);x.globalAlpha=1;x.textAlign='left';
   INTRO.once('s1',()=>{if(typeof beep==='function')beep(220,.6,.04,'sine')})},
  // ---- 2–4) a bázison: séta, beszállás, indítás, felállás ----
  s2(x,w,h,t){const K=Math.min(w/16,h/12,30),gy=h*.64,mx=w*.5+K*6.6,day=cl((t-6)/10,0,1);/* a gép középen, álló telefonon is nagy */
@@ -121,9 +121,9 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
   // műszerfal: három analóg műszer + mélységszámláló
   const dy=h*.6;g=x.createLinearGradient(0,dy,0,h);g.addColorStop(0,'#3a2a18');g.addColorStop(1,'#120c07');x.fillStyle=g;x.fillRect(0,dy,w,h-dy);x.fillStyle='#9a7232';x.fillRect(0,dy,w,3);
   const gR=Math.min(w*.095,h*.08);[[.13,'NYOMÁS',.55+.08*Math.sin(t*3)],[.87,'FORDULAT',.7+.05*Math.sin(t*7)]].forEach(([fx,lab,v])=>{const gx=w*fx,gyy=dy+h*.12;x.fillStyle='#b8862f';x.beginPath();x.arc(gx,gyy,gR,0,7);x.fill();x.fillStyle='#f4ead2';x.beginPath();x.arc(gx,gyy,gR*.84,0,7);x.fill();
-   const a=Math.PI*.75+Math.PI*1.5*v;x.strokeStyle='#1b1410';x.lineWidth=2.5;x.beginPath();x.moveTo(gx,gyy);x.lineTo(gx+Math.cos(a)*gR*.7,gyy+Math.sin(a)*gR*.7);x.stroke();x.fillStyle='#e8d9b8';x.font=`bold ${Math.max(9,gR*.28|0)}px Georgia`;x.textAlign='center';x.fillText(lab,gx,gyy+gR+12)});
+   const a=Math.PI*.75+Math.PI*1.5*v;x.strokeStyle='#1b1410';x.lineWidth=2.5;x.beginPath();x.moveTo(gx,gyy);x.lineTo(gx+Math.cos(a)*gR*.7,gyy+Math.sin(a)*gR*.7);x.stroke();x.fillStyle='#e8d9b8';x.font=`bold ${Math.max(9,gR*.28|0)}px "Zilla Slab",Georgia,serif`;x.textAlign='center';x.fillText(lab,gx,gyy+gR+12)});
   const dw=Math.min(w*.46,h*.3),dh=Math.min(h*.07,dw*.26),dx=w/2-dw/2,dyy=dy+h*.08;x.fillStyle='#0b0f0a';x.fillRect(dx,dyy,dw,dh);x.strokeStyle='#9a7232';x.lineWidth=2;x.strokeRect(dx,dyy,dw,dh);
-  x.fillStyle='#7cf09a';x.font=`bold ${Math.round(dh*.52)}px ui-monospace,monospace`;x.textAlign='center';x.fillText((depth<1000?depth.toFixed(1)+' m':(depth/1000).toFixed(2)+' km'),w/2,dyy+dh*.72);x.fillStyle='#e8d9b8';x.font=`bold ${Math.max(9,dh*.3|0)}px Georgia`;x.fillText('MÉLYSÉG',w/2,dyy-6);x.textAlign='left';
+  x.fillStyle='#7cf09a';x.font=`bold ${Math.round(dh*.52)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.fillText((depth<1000?depth.toFixed(1)+' m':(depth/1000).toFixed(2)+' km'),w/2,dyy+dh*.72);x.fillStyle='#e8d9b8';x.font=`bold ${Math.max(9,dh*.3|0)}px "Zilla Slab",Georgia,serif`;x.fillText('MÉLYSÉG',w/2,dyy-6);x.textAlign='left';
   INTRO.once('fps',()=>{if(typeof scr==='function')scr(1.2,700,180,.5);if(W.MX&&MX.hum)MX.hum(45,70,8,.1,10)})}
 };
 W.INTRO=INTRO;

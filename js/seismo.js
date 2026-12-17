@@ -44,8 +44,8 @@ const SZ={buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
  pickup(i){return toast('A szonda véglegesen a talajban marad.');const g=GEO.ens(),s=g.sz.sens[i];if(!s)return;if(GEO.dist(S.x,S.depth,s[0],s[1])>60)return toast('Menj a szenzor 60 m-es közelébe!');g.sz.sens.splice(i,1);g.sz.stock++;msg('{i:pin} Szenzor felvéve.');view()},
  html(){const g=GEO.ens(),l=g.sz.lv,b=base(),nx=l<3?COST[l+1]:0;
   let h=`<div class="card">{i:dish} <b>Szeizmográf</b> <span class="mu">${l}/3</span><div class="mu">${l?`Érzékelési sugár: <b>${RNG[l]} km</b> (a gépnél és a szenzoroknál). Az élő görbe a fúrónézet jobb felső sarkában látható.`:'Rengéseket észlel, és előre jelzi az érkezésüket – a hullámsebesség a játékban lelassított (P: 1 km/s, S: 0,57 km/s).'}</div>
-  ${l<3?`<button class="b" style="width:100%" ${b&&S.cash>=nx?'':'disabled'} onclick="SZ.buy()">${l?'Fejlesztés ('+RNG[l+1]+' km)':'Telepítés (2 km)'} – ${ft(nx)}</button>`:'<div class="mu">Maximális szint.</div>'}`;
-  if(l){h+=`<div class="mu" style="margin-top:8px">Szenzorok: <b>${g.sz.sens.length}</b> kihelyezve · <b>${g.sz.stock}</b> készleten</div><button class="b g" style="width:100%" ${b&&S.cash>=SCOST?'':'disabled'} onclick="SZ.buySensor()">Szenzor vásárlása – ${ft(SCOST)}</button><button class="b g" style="width:100%" ${g.sz.stock&&S.depth>=10?'':'disabled'} onclick="SZ.place()">{i:pin} Szonda kihelyezése (a gép karjával)</button>`;
+  ${l<3?`<button class="du-btn du-btn--primary b" style="width:100%" ${b&&S.cash>=nx?'':'disabled'} onclick="SZ.buy()">${l?'Fejlesztés ('+RNG[l+1]+' km)':'Telepítés (2 km)'} – ${ft(nx)}</button>`:'<div class="mu">Maximális szint.</div>'}`;
+  if(l){h+=`<div class="mu" style="margin-top:8px">Szenzorok: <b>${g.sz.sens.length}</b> kihelyezve · <b>${g.sz.stock}</b> készleten</div><button class="du-btn du-btn--secondary b g" style="width:100%" ${b&&S.cash>=SCOST?'':'disabled'} onclick="SZ.buySensor()">Szenzor vásárlása – ${ft(SCOST)}</button><button class="du-btn du-btn--secondary b g" style="width:100%" ${g.sz.stock&&S.depth>=10?'':'disabled'} onclick="SZ.place()">{i:pin} Szonda kihelyezése (a gép karjával)</button>`;
    g.sz.sens.forEach((s,i)=>{const d=GEO.dist(S.x,S.depth,s[0],s[1]);h+=`<div class="mu">#${i+1}: ${nf(s[1])} m mélyen · ${nf(d/1000,2)} km-re</div>`});
    h+=g.sz.log.length?`<div class="mu" style="margin-top:8px"><b>Utolsó rengések</b> (összesen ${g.sz.cnt})</div>`+g.sz.log.map(e=>`<div class="mu">M${e.M.toFixed(1)} · ${nf(e.r/1000,1)} km · ${e.n} · intenzitás ${e.I.toFixed(1)}</div>`).join(''):'<div class="mu">Még nem volt rengés.</div>'}
   return h+'</div>'},
@@ -53,7 +53,7 @@ const SZ={buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
  hud(V){const l=SZ.lv();if(!l||(W.PN&&!PN.vis('sz')))return;const x=V.x,w=120,h=38,px=V.w-w-32,py=44;if(W.PN)PN.reg('sz',px,py,w,h);x.save();x.globalAlpha=.92;x.fillStyle='rgba(8,14,12,.82)';GEO.rr(x,px,py,w,h,7);x.fill();x.strokeStyle='#2f6b4a';x.lineWidth=1;x.stroke();
   x.beginPath();x.rect(px+3,py+11,w-6,h-14);x.clip();x.strokeStyle='#3ee08a';x.lineWidth=1.3;x.beginPath();const sx=(w-6)/(N-1),cy=py+11+(h-14)/2,am=(h-14)/2-1;
   for(let i=0;i<N;i++){const X=px+3+i*sx,Y=cy-SZ.buf[i]*am;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();x.restore();
-  x.save();x.font='bold 8px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#7fe0a8';x.textAlign='left';x.fillText('SZEIZMOGRÁF · '+RNG[l]+' km',px+6,py+9);
+  x.save();x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#7fe0a8';x.textAlign='left';x.fillText('SZEIZMOGRÁF · '+RNG[l]+' km',px+6,py+9);
   const e=SZ.eta();if(e.s!==null||e.p!==null){x.textAlign='right';x.fillStyle=e.p!==null?'#ffd23c':'#ff7a5a';x.fillText(e.p!==null?'P '+e.p.toFixed(1)+' mp':'S '+e.s.toFixed(1)+' mp',px+w-5,py+9)}
   x.restore()}};
 W.SZ=SZ;

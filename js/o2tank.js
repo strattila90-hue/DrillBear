@@ -49,7 +49,7 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
   x.strokeStyle='#1a1b1e';x.lineWidth=Math.max(.8,r*.16);x.beginPath();x.moveTo(nx+r*1.0,r*.3);x.quadraticCurveTo(nx+r*1.3,r*1.6,nx+r*2.6,r*1.4);x.stroke();
   x.restore();
   // felirat a képernyőn mindig olvashatóan (nem tükrözve)
-  if(r>4){const c=[p0[0]+ux*len*.49,p0[1]+uy*len*.49];x.save();x.translate(c[0],c[1]);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "Chakra Petch",system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}
+  if(r>4){const c=[p0[0]+ux*len*.49,p0[1]+uy*len*.49];x.save();x.translate(c[0],c[1]);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}
   // lefúvás: fehér, gyorsan táguló felhő a szelepcsonkból (a gép helyi „felfelé” irányában)
   if(O2.vent>0&&typeof pr!=='undefined'&&Array.isArray(pr)&&V.rx!=null){const k=O2.vent/.7,n=V.dt*60*(1.2+2*k);
    const sp=lw(O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05),up=[vx,vy];

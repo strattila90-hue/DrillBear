@@ -110,7 +110,7 @@ MMHD.CSS=`
 #mm.v3 .m3s{padding-bottom:calc(var(--u)*1.6)}
 #mm.v3 .m3f{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*.6);padding-bottom:env(safe-area-inset-bottom,0px)}
 #mm.v3 .m3fb{display:flex!important;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);height:calc(var(--u)*11);padding:0 calc(var(--u)*1.8)!important;overflow:visible;border-radius:calc(var(--u)*1.8);
- font:700 calc(var(--u)*3.5)/1 'Chakra Petch','Rajdhani',system-ui,sans-serif!important;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;min-width:0}
+ font:700 calc(var(--u)*3.5)/1 var(--font-display)!important;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;min-width:0}
 #mm.v3 .m3fb svg{flex:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}#mm.v3 .m3fb>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #mm.v3 .m3fu{position:relative;color:#3a2203!important;text-shadow:0 1px 0 rgba(255,240,200,.5);border:1px solid #2a1a05!important;
  background:radial-gradient(circle at calc(var(--u)*1.6) 50%,#fff0c4 0 calc(var(--u)*.38),#5a3a0c calc(var(--u)*.55),transparent calc(var(--u)*.75)),radial-gradient(circle at calc(100% - var(--u)*1.6) 50%,#fff0c4 0 calc(var(--u)*.38),#5a3a0c calc(var(--u)*.55),transparent calc(var(--u)*.75)),
@@ -122,8 +122,8 @@ MMHD.CSS=`
 @keyframes m3dot{50%{transform:scale(1.25);box-shadow:0 0 calc(var(--u)*3) #b4ffbe}}
 #mm.v3 .m3fs{color:#f3e2c0!important}
 #mm.v3 .m3fs svg{filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,170,60,.5))}
-.m3fv{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);text-align:center;font:700 calc(var(--u)*3.3)/1 'Chakra Petch','Rajdhani',system-ui,sans-serif;letter-spacing:.06em;color:#D4A359;text-shadow:0 1px 0 #000;white-space:nowrap}
-.m3fv b{font:600 calc(var(--u)*3.6)/1 'Rajdhani',system-ui,sans-serif;letter-spacing:.02em;color:#e6dccb}
+.m3fv{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);text-align:center;font:700 max(var(--text-xs),calc(var(--u)*3.3))/1 var(--font-display);letter-spacing:.06em;color:#D4A359;text-shadow:0 1px 0 #000;white-space:nowrap}
+.m3fv b{font:600 max(var(--text-xs),calc(var(--u)*3.6))/1 var(--font-body);letter-spacing:.02em;color:#e6dccb}
 `;
 W.MMHD=MMHD;
 })(typeof window!=='undefined'?window:globalThis);

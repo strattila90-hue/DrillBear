@@ -61,7 +61,7 @@ const KNC={TX,on:false,cur:null,el:null,last:null,dn:null,scT:-1e9,
   let meta=d!=null?`{i:pin} <b>${esc(fdm(d))}</b> <span>${TX.deep}</span>`:`{i:pin} <span>${TX.noD}</span>`;if(li>=0)meta+=` · <span>${TX.layer}</span>: <span>${esc(LY[li][0])}</span>`;
   if(e.tm){try{meta+=` · {i:cal} <span>${TX.found}</span>: ${new Date(e.tm).toLocaleDateString(W.I18N&&I18N.lang==='en'?'en-GB':'hu-HU')}`}catch(x){}}
   let bg='';try{if(li>=0&&typeof LE!=='undefined'&&LE[li])bg=`<div class="kncBg"><b>${TX.bg}</b><p>${esc(LE[li])}</p></div>`}catch(x){}
-  return `<div class="kncC" style="--c:${kd.c}"><button type="button" class="kncX" aria-label="${TX.close}" title="${TX.close}">{i:close}</button>`+
+  return `<div class="kncC" style="--c:${kd.c}"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact kncX" aria-label="${TX.close}" title="${TX.close}">{i:close}</button>`+
    `<div class="kncH"><span class="kncI">${esc(e.ic)}</span><div class="kncHt"><span class="kncK">${kd.ic} <span>${esc(kd.n)}</span></span><h4 id="kncT">${esc(e.t)}</h4>${e.sub?`<div class="kncS">${esc(e.sub)}</div>`:''}</div></div>`+
    `<div class="kncM">${meta}</div>`+(K?KNC.ladder(d,K):'')+`<div class="kncLs"><span>0</span><span>6371 km</span></div>`+
    (e.x?`<p class="kncP">${esc(e.x)}</p>`:'')+bg+'</div>'},
@@ -112,5 +112,5 @@ try{if(typeof document!=='undefined'&&document.createElement&&(document.head||do
 .kncC h4{margin:4px 0 2px;font:700 17px/1.2 var(--hd-font);color:#fff}.kncS{font-size:12px;color:#d8c9b2}
 .kncM{margin:10px 0 6px;font-size:12.5px;color:#f6dc8a}.knL{display:block;width:100%;height:22px}.kncLs{display:flex;justify-content:space-between;font-size:10px;color:#bfae96;margin-top:1px}
 .kncP{margin:10px 0 0;font-size:14px;line-height:1.5}.kncBg{margin-top:10px;padding:8px 10px;border-radius:8px;background:#0f0b08;border-left:3px solid var(--c);font-size:12.5px;line-height:1.45;color:#e6d8c2}.kncBg p{margin:4px 0 0}
-@media(prefers-reduced-motion:reduce){#knc{transition:none}}`;(document.head||document.body).appendChild(st)}}catch(e){}
+@media(prefers-reduced-motion:reduce){#knc{transition:none}}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}}catch(e){}
 })(typeof window!=='undefined'?window:globalThis);

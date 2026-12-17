@@ -27,7 +27,7 @@ const LEC={on:false,i:-1,list:[],bt:0,
  next(){if(!LEC.list.length)return;LEC.i=(LEC.i+1)%LEC.list.length;CIN.caption(LEC.list[LEC.i])},
  step(dt){if(!LEC.on)return;if(!CIN.on){LEC.on=false;return}if(!CIN.cap)LEC.next()},
  btn(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let b=document.getElementById('lecBtn');
-  const show=typeof S!=='undefined'&&S.st==='idle'&&!(W.CIN&&CIN.on);if(!b&&show){b=document.createElement('button');b.id='lecBtn';b.setAttribute('aria-label','Tanterem – előadás');b.textContent='{i:cap}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();LEC.start()};st.appendChild(b)}if(b)b.style.display=show?'block':'none'}
+  const show=typeof S!=='undefined'&&S.st==='idle'&&!(W.CIN&&CIN.on);if(!b&&show){b=document.createElement('button');b.id='lecBtn';b.className='du-btn du-btn--secondary du-btn--round';b.setAttribute('aria-label','Tanterem – előadás');b.textContent='{i:cap}';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();LEC.start()};st.appendChild(b)}if(b)b.style.display=show?'block':'none'}
 };
 W.LEC=LEC;
 if(W.on)on('frame',dt=>{try{LEC.bt+=dt;if(LEC.bt>.5){LEC.bt=0;LEC.btn()}LEC.step(Math.min(dt,.1))}catch(e){DBG.err='lecture: '+(e.message||e)}});

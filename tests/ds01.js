@@ -29,9 +29,9 @@ t('színek a specifikáció szerint (réz, kovácsoltvas, vörösréz, letiltott
  const lit=cmp.replace(/\/\*[\s\S]*?\*\//g,'').match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/g);ok(!lit,'a komponens-CSS-ben nincs beégetett szín: '+(lit||[]).join(' '))});
 
 t('.du-btn: közös alap (4 px sarok, 48 px magas, 0 18px belső margó, manipulation, 8 px ikonköz, 20 px currentColor ikon, display-betű .05em) és 3 változat',()=>{
- const b=(cmp.match(/\.du-btn\{([\s\S]*?)\}/)||[])[1]||'';
+ const b=(cmp.slice(cmp.indexOf('@layer ds{')).match(/\.du-btn\{([\s\S]*?)\}/)||[])[1]||'';
  ok(/border-radius:var\(--radius-sm\)/.test(b)&&v('radius-sm')==='4px','sarok');ok(/min-height:var\(--btn-h\)/.test(b));ok(/padding:0 18px/.test(b));ok(/touch-action:manipulation/.test(b));
- ok(/gap:var\(--sp-2\)/.test(b)&&v('sp-2')==='8px');ok(/var\(--font-display\)/.test(b)&&/letter-spacing:var\(--track-display\)/.test(b));
+ ok(/@layer dsbase\{\n\.du-btn\{[^}]*gap:var\(--sp-2\)/.test(cmp)&&v('sp-2')==='8px');ok(/var\(--font-display\)/.test(b)&&/letter-spacing:var\(--track-display\)/.test(b));
  ok(/background:var\(--rivets\),var\(--tex-brushed\),linear-gradient/.test(b),'szegecs + fémtextúra csak háttérrétegekkel');ok(/box-shadow:var\(--sh-sunk\),var\(--btn-hi\),var\(--sh-lo\)/.test(b));
  ok(/\.du-btn \.icn\{width:20px;height:20px/.test(cmp));ok(/stroke:currentColor/.test(cmp));
  const vr=(n,re)=>{const m=new RegExp('\\.du-btn--'+n+'\\{([^}]*)\\}').exec(cmp);ok(m&&re.every(r=>r.test(m[1])),n)};
@@ -53,7 +53,9 @@ t('.du-panel család: fejléc (bőr, display-betű, ≥ 44 px), keret, vas hátt
  ok(/\.du-panel__body\{padding:var\(--sp-4\)\}/.test(cmp));ok(/\.du-num\{[^}]*font-variant-numeric:tabular-nums/.test(cmp));
  ok(/\.icn\.is-on/.test(cmp)&&/\.icn\.is-off/.test(cmp)&&/\[disabled\]>\.icn/.test(cmp));ok(/^\.icn\{/m.test(cmp)&&!/^\.icn\{/m.test(rd('ui.css')),'az ikon-alap egy helyen')});
 
-t('bekötés: tokens.css a ui.css előtt, components.css utána (felülírhat); mindkettő az sw.js előtöltésében; a mintalap a tokenekből dolgozik',()=>{
- const h=rd('index.html'),a=h.indexOf('href="ui/tokens.css"'),b=h.indexOf('href="ui.css"'),c=h.indexOf('href="ui/components.css"');ok(a>0&&a<b&&b<c,'sorrend');
+t('bekötés: tokens.css a ui.css előtt, components.css utána; F3: rétegsorrend dsbase < legacy (régi ui.css) < ds < screens – a dizájnrendszer a szelektor erősségétől függetlenül felülír; sw.js; mintalap',()=>{
+ const h=rd('index.html'),a=h.indexOf('href="ui/tokens.css"'),b=h.indexOf('@import url("ui.css") layer(legacy)'),c=h.indexOf('href="ui/components.css"'),d=h.indexOf('href="ui/screens.css"');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
+ ok(h.indexOf('@layer dsbase,legacy,ds,screens;')>0&&h.indexOf('@layer dsbase,legacy,ds,screens;')<a,'rétegsorrend a fej elején');ok(!/href="ui\.css"/.test(h),'a ui.css csak rétegben');
+ const cm=rd('ui/components.css');ok(/@layer dsbase\{/.test(cm)&&/@layer ds\{/.test(cm));ok(/^\/\*[\s\S]*?\*\/\s*@layer screens\{/.test(rd('ui/screens.css')));
  const sw=rd('sw.js');ok(sw.includes("'ui/tokens.css'")&&sw.includes("'ui/components.css'"));const m=rd('docs/redesign/minta.html');ok(m.includes('../../ui/tokens.css')&&m.includes('../../ui/components.css'))});
 };

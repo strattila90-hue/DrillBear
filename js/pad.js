@@ -54,7 +54,7 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   // villogó piros akadályjelző lámpák a gerenda végén
   const on=Math.floor(V.ts/600)%2;for(const bx of[sx-15*K,sx+15*K]){if(on){x.fillStyle='rgba(255,59,47,.22)';x.beginPath();x.arc(bx,Ys-17.2*K,K*.8,0,7);x.fill()}x.fillStyle=on?'#ff3b2f':'#6a1410';x.beginPath();x.arc(bx,Ys-17.2*K,K*.28,0,7);x.fill()}
   // tábla
-  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px Georgia';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
+  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
   PAD._g={L,R,top,K,sx,Ys}},
  front(V){const g=PAD._g;if(!g||!V.lw)return;const x=V.x,K=g.K,q=W.HYD&&HYD.seq,on=q&&S.depth<=.01&&PAD.at(S.x);let hx,hy;
   if(on){const t=V.lw(-11.2,0);hx=cl(t[0],g.L+K,g.R-K);hy=t[1]-K*1.45}else{hx=g.sx-K*5;hy=g.top+K*4}

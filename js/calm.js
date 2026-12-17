@@ -24,7 +24,7 @@ const CALM={
   try{if(document.documentElement&&document.documentElement.classList)document.documentElement.classList.toggle('calm',on)}catch(e){}
   if(!on){if(CALM.st&&CALM.st.parentNode)CALM.st.parentNode.removeChild(CALM.st);return}
   if(!CALM.st){CALM.st=document.createElement('style');CALM.st.id='calmCss';CALM.st.textContent=CSS}
-  if(CALM.st.parentNode!==document.head||document.head.lastChild!==CALM.st)document.head.appendChild(CALM.st)},
+  if(CALM.st.parentNode!==document.head||document.head.lastChild!==CALM.st)document.head.appendChild(typeof LAYER==='function'?LAYER(CALM.st):CALM.st)},
  set(v){CALM.v=!!v;try{W.localStorage.setItem(CALM.KEY,CALM.v?'1':'0')}catch(e){}CALM.apply()},
  frame(dt){CALM._t+=dt||0;if(CALM._t<1)return;CALM._t=0;if(CALM.on())CALM.apply()},
  setHTML(){const c=CALM.on();return`<label><input type="checkbox" ${c?'checked':''} onchange="CALM.set(this.checked)"> {i:candle} ${L('Nyugodt kép: villogó és pulzáló effektek kikapcsolása','Calm display: turn off flashing and pulsing effects')}</label>`}
