@@ -1,13 +1,13 @@
 /* DrillUp – a fúrógép felülnézetben (v5.97), a felülnézeti depóhoz (depottop.js).
    Ugyanazokból a fejlesztési adatokból rajzol, mint az oldalnézeti mach(): páncél színe (HC[S.u.h] / festés), merevítőgyűrűk (ERA('h')),
-   fúrófej (HDC/HT[S.u.f]), meghajtás (ERA('d'): gőzkazán → dízel → villany), lánctalp anyaga (TRK.mat), sérülés (S.hp).
+   fúrófej (HDC/HT[S.u.f]), meghajtás (ERA('d'): gőzkazán -> dízel -> villany), lánctalp anyaga (TRK.mat), sérülés (S.hp).
    Koordináták méterben: x a hossztengely (hátul −12,2 … fúrócsúcs +0,5), y keresztben. A depóban a mozdonnyal arányos (MACH_LEN_M).
    Fő ciklus: a mozdulatlan gép egy gyorsítótárazott kép (csak fejlesztéskor / napszakváltáskor rajzolódik újra); képkockánként csak a füst és a villogó. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotmach');
 const X0=-12.4,X1=.7,Y0=-2.85,Y1=3.4,  // a rajz befoglalója (m), az árnyékkal együtt
- NATIVE_LEN_M=12.7,                  // a gép rajzának hossza (hátsó perem → fúrócsúcs)
+ NATIVE_LEN_M=12.7,                  // a gép rajzának hossza (hátsó perem -> fúrócsúcs)
  SPR_PAD=2,                          // képpont-ráhagyás a gyorsítótárazott kép szélén
  RING_MAX=6,RING_SPAN_M=2.3,         // merevítőgyűrűk: legfeljebb 6, a pajzs elején 2,3 m-en
  SMOKE_N=4,SMOKE_PERIOD_MS=2200,     // gőzkazán füstje

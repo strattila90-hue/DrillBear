@@ -12,12 +12,12 @@ W.GFXDATA=deep({
  LOAD_MS:15000,                      // ennyi idő alatt be kell töltődnie, különben Canvas2D tartalék
  PRESENT:'composite',                // composite: a Pixi-kép a Canvas2D világpufferbe kerül a kőzet helyére (js/gfxworld.js);
                                      // overlay: a Pixi-vászon a #cv alatt (későbbi lépés, ha a gép és a HUD is átköltözik)
- ID:'gfxv',                          // a Pixi-vászon azonosítója (a #stage-ben közvetlenül a #cv előtt → alatta)
+ ID:'gfxv',                          // a Pixi-vászon azonosítója (a #stage-ben közvetlenül a #cv előtt -> alatta)
  LAYOUT_MS:500,                      // méret- és helyellenőrzés gyakorisága (DOM-olvasás nem minden képkockán)
  RES_MAX:2,                          // legnagyobb renderelési felbontás (devicePixelRatio felső korlát)
  GL_OPT:{alpha:true,antialias:false,depth:false,stencil:true,failIfMajorPerformanceCaveat:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'},
  RESTORE_MS:8000,                    // elvesztett WebGL-környezet: ennyi ideig várunk a visszaállásra, utána Canvas2D
- LOSS_MAX:3,                         // ennyi környezetvesztés LOSS_WIN_MS-on belül → Canvas2D (instabil eszköz)
+ LOSS_MAX:3,                         // ennyi környezetvesztés LOSS_WIN_MS-on belül -> Canvas2D (instabil eszköz)
  LOSS_WIN_MS:60000,
  // rétegek alulról felfelé (a specifikáció 7.3. pontja); a HUD és a vezérlőhíd a #cv-n / DOM-ban marad
  LAYERS:['sky','parallax','rock','shaft','machine','fx','overlay']

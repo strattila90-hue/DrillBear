@@ -1,6 +1,6 @@
 /* Drill Up – PixiJS textúra-nyilvántartás és betöltő (3–4. lépés).
    Minden kulcshoz előbb helyettesítő textúra tartozik; a GTX.load() megpróbálja betölteni az assets/gfx/ alatti végleges
-   @2x PNG-t, és ha megvan, kicseréli (GTX.ver nő → a rajzoló a következő képkockán átveszi). Hiányzó fájl: marad a helyettesítő.
+   @2x PNG-t, és ha megvan, kicseréli (GTX.ver nő -> a rajzoló a következő képkockán átveszi). Hiányzó fájl: marad a helyettesítő.
    Kőzetrétegek helyettesítője: a Canvas2D ugyanazon csempéje (texP: klasszikus vagy Dioráma), így a két út képe egyezik.
    Procedurális helyettesítők (szürke, tintázható, varrat nélküli): wall (vágott fal), cave (barlangfal), vein (érc), noise (zaj).
    Bejegyzés: {tex, real, ppm (végleges: képpont/méter), src (helyettesítő forrása), tw (helyettesítő csempe világméretben)} */
@@ -22,7 +22,7 @@ const GTX={
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const o=(y*w+x)*4;let r=128,gg=128,b=128,a=255;
    if(k==='noise'){r=fbm(x/w*8,y/h*8,8,S)*255;gg=fbm(x/w*8+3.7,y/h*8+1.3,8,S+9)*255;b=fbm(x/w*4,y/h*4,4,S+17)*255}
    else if(k==='cave'){const n=fbm(x/w*6,y/h*6,6,S+31),q=hh(x,y,S+5)>.985?60:0;r=gg=b=Math.min(255,70+n*120+q)}
-   else if(k==='wall'){// x: 0 = a járat felőli (tömörödött, sötétebb) oldal → kifelé elhalványul; y: vízszintes fúrónyomok
+   else if(k==='wall'){// x: 0 = a járat felőli (tömörödött, sötétebb) oldal -> kifelé elhalványul; y: vízszintes fúrónyomok
     const u=x/(w-1),sc=.5+.5*Math.sin(y/h*Math.PI*2*16+fbm(0,y/h*4,4,S+41)*6),n=fbm(x/w*4,y/h*8,4,S+43);
     r=gg=b=Math.min(255,90+sc*40+n*60);a=Math.round(255*Math.pow(1-u,1.6))}
    else if(k==='vein'){// x: az ér hossza mentén csempézhető; y: keresztmetszet. Érces kép: elágazó erecskék (fehér, tintázva = ásványszín),

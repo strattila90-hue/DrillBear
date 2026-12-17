@@ -221,13 +221,13 @@ const BT={s:'',b:'',v:'',m:''},BL={s:-1,b:-1,v:-1,m:-1},BN={s:'',b:'',v:'',m:''}
 let BW=1e4;// a vászon szélessége (CSS-képpont): a jelvény nem lóghat ki
 function bname(k){return k==='s'?L('Raktár','Yard'):k==='b'?L('Szalag','Belt'):k==='v'?L('Vagonok','Wagons'):L('Mozdony','Loco')}
 function badge(x,k,cx,cy,t){let l=1,can=false;try{l=DEP.lvl(k)+1;can=DEP.gain(k)&&S.cash>=DEP.pAt(k,DEP.lvl(k)+1)}catch(e){}
- const nm=bname(k);if(BL[k]!==l||BN[k]!==nm){BL[k]=l;BN[k]=nm;BT[k]=nm+' · '+l}const pu=can?(Math.sin(t*5)+1)/2:0;x.font='bold 10px sans-serif';const bw=x.measureText(BT[k]).width+(can?22:14),bh=16;cx=Math.max(bw/2+3,Math.min(BW-bw/2-3,cx));
+ const nm=bname(k);if(BL[k]!==l||BN[k]!==nm){BL[k]=l;BN[k]=nm;BT[k]=nm+' · '+l}const pu=can?(Math.sin(t*5)+1)/2:0;x.font='bold 10px "IBM Plex Sans",system-ui,sans-serif';const bw=x.measureText(BT[k]).width+(can?22:14),bh=16;cx=Math.max(bw/2+3,Math.min(BW-bw/2-3,cx));
  x.fillStyle='rgba(24,18,12,.94)';x.beginPath();if(x.roundRect)x.roundRect(cx-bw/2,cy-bh/2,bw,bh,8);else x.rect(cx-bw/2,cy-bh/2,bw,bh);x.fill();
  x.strokeStyle=can?(pu>.5?'rgba(110,235,140,.95)':'rgba(110,235,140,.6)'):'rgba(222,178,92,.95)';x.lineWidth=1.4;x.stroke();
  x.fillStyle=can?'#8ff0a8':'#ffe3a0';x.textBaseline='middle';x.textAlign='left';x.fillText(BT[k],cx-bw/2+6,cy+.5);
  if(can){x.fillStyle='#6eeb8c';const ax=cx+bw/2-8;x.beginPath();x.moveTo(ax,cy-4.5-pu);x.lineTo(ax+4,cy-pu);x.lineTo(ax-4,cy-pu);x.fill();x.fillRect(ax-1.2,cy-pu,2.4,3.6)}
  hit(k,cx-Math.max(bw/2,22),cy-16,Math.max(bw,44),32,2)}
-function sign(x,txt,cx,cy){x.font='700 11px Georgia,serif';const w=x.measureText(txt).width+14;x.fillStyle='#3a2414';x.fillRect(cx-w/2,cy-9,w,18);x.strokeStyle='#c8a24a';x.lineWidth=1.5;x.strokeRect(cx-w/2+1,cy-8,w-2,16);
+function sign(x,txt,cx,cy){x.font='700 11px "Zilla Slab",Georgia,serif';const w=x.measureText(txt).width+14;x.fillStyle='#3a2414';x.fillRect(cx-w/2,cy-9,w,18);x.strokeStyle='#c8a24a';x.lineWidth=1.5;x.strokeRect(cx-w/2+1,cy-8,w-2,16);
  x.fillStyle='#ffe3a0';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+.5)}
 // a vetített pont CSS-képpontban (k = puffer-képpont / CSS-képpont)
 function css(x,y,z,k){P(x,y,z);PX/=k;PY/=k}

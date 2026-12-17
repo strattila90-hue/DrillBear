@@ -183,7 +183,7 @@ t('audit: tömeg 0-nál „0 kg” (nem „0 g”), negatív előjeles; a mp/kö
  const fs=require('fs');ok(/'s\/round'/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(!/s\/lap/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(/RULER_W/.test(fs.readFileSync(__dirname+'/../js/dread.js','utf8')))});
 t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a filmes feliratoknál',()=>{const fs=require('fs'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');const L=c.split('\n').filter(l=>/Georgia/.test(l));ok(L.every(l=>/#introSub|#cutSub|#top \.brand|#v \.ttl/.test(l)),L.map(l=>l.slice(0,40)).join(' | '));
  for(const f of fs.readdirSync(__dirname+'/../js')){const s=fs.readFileSync(__dirname+'/../js/'+f,'utf8');for(const l of s.split('\n'))if(/font:[^;'"`]*Georgia/.test(l)&&!/\.font\s*=/.test(l))ok(false,f+': '+l.slice(0,60))}
- ok(/--hd-font:'Chakra Petch'/.test(c))});
+ ok(/--hd-font:var\(--font-display\)/.test(fs.readFileSync(__dirname+'/../ui/tokens.css','utf8')),'újradizájn F1: a címbetű a tokenekből (Zilla Slab)')});
 
 
 group('Z40) v5.95: méretarányos depó-járművek, valósághű lánctalp, hibajavítások');
@@ -193,9 +193,9 @@ t('lánctalp-előnézet: hajtó lánckerék fogakkal, feszítőkerék, egységen
  for(let i=0;i<T.MAT.length;i++)for(let k=0;k<T.SKIN.length;k++){const h=T.svg(i,k,3,k%2);ok(/^<svg viewBox="0 0 220 84"/.test(h));ok(!/NaN|undefined/.test(h),i+'/'+k);
   eq((h.match(/r="6" fill="#2c2a26"/g)||[]).length,8,'futógörgők');eq((h.match(/r="3.2" fill="#2c2a26"/g)||[]).length,2,'tartógörgő');eq((h.match(/stroke-dasharray="2.2 1.9"/g)||[]).length,2,'lánckerék-fogak');eq((h.match(/stroke-dasharray="2.6 3.4"/g)||[]).length,4,'bordák')}});
 t('Lánctalp fül: új lánctalpnál nincs külön kopás-kártya (a fejlécben áll), a két összecsukható sor egy rácsban; angolul is',()=>{const g=boot(),T=g.sb.TRK,S=g.T.S,vm=require('vm');if(!T||!g.sb.WEAR)return;S.depth=0;S.x=0;
- vm.runInContext('WEAR.tk=()=>0',g.sb);let h=T.html();ok(/kopás 0% – új állapot ✔/.test(h.slice(0,h.indexOf('tkStats'))));ok(!/🛞 <b>Lánctalp<\/b>/.test(h));ok(/class="tkMore"/.test(h));
+ vm.runInContext('WEAR.tk=()=>0',g.sb);let h=T.html();ok(/kopás 0% – új állapot \{i:check\}/.test(h.slice(0,h.indexOf('tkStats'))));ok(!/\{i:track\} <b>Lánctalp<\/b>/.test(h));ok(/class="tkMore"/.test(h));
  vm.runInContext('WEAR.tk=()=>40',g.sb);h=T.html();ok(!/új állapot/.test(h.slice(0,h.indexOf('tkStats'))));
- eq(vm.runInContext('(window.I18N_DICT||{})["kopás 0% – új állapot ✔"]',g.sb),'wear 0% – like new ✔')});
+ eq(vm.runInContext('(window.I18N_DICT||{})["kopás 0% – új állapot {i:check}"]',g.sb),'wear 0% – like new {i:check}')});
 t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fejléc nem tolja le a lapot',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  ok(/button\.b:disabled,\.mb:disabled,\.tb:disabled\{text-shadow:none\}/.test(c));ok(/#v>h3:first-child\{margin-top:0\}/.test(c))});
 

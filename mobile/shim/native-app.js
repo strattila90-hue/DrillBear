@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – csak a natív appban (Android APK / iOS) betöltött kiegészítés.
    A copy-web.js illeszti be a www/index.html elejére, a weboldalra NEM kerül.
    - Frissítés gomb: a GitHub legújabb kiadásából letölti az új játék-csomagot (web-bN.zip) és újraindul vele (mentés megmarad);
-     ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény → Android telepítő)
+     ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény -> Android telepítő)
    - automatikus frissítés (v6.04: gyorsítva): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti
      az új csomagot, és azonnal átvált rá, amint a gép áll (nem fúr, nem rakodik) – vagy amikor az app a háttérbe kerül
    - kényszerített frissítés: a kiadásban lévő policy-w<minWeb>-a<minApk>.txt szerint a túl régi csomag/app nem indul frissítés nélkül
@@ -34,14 +34,14 @@ async function newest(){
   else if(m=/^policy-w(\d+)-a(\d+)\.txt$/.exec(n)){minWeb=+m[1];minApk=+m[2]}}
  return best&&Object.assign(best,{apk,minWeb,minApk,sum:sums[best.n]||''});
 }
-// az app (APK) saját sorszáma; régi app (a bővítmény előtti) → 0
+// az app (APK) saját sorszáma; régi app (a bővítmény előtti) -> 0
 async function nativeCode(){if(!APK||!android())return 0;try{return +(await APK.info()).versionCode||0}catch(e){return 0}}
 NA.native=0;nativeCode().then(v=>NA.native=v);
 
 // --- teljes képernyős, nem bezárható ablak a kötelező frissítéshez ---
 function wall(title,body,btns){let o=document.getElementById('updWall');if(!o){o=document.createElement('div');o.id='updWall';
   o.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,6,4,.94);color:#f3e7d2;font:15px Georgia,serif;text-align:center';document.body.appendChild(o)}
- o.innerHTML='<div style="max-width:340px"><div style="font-size:42px;margin-bottom:8px">⬆</div><b style="font-size:20px;color:#ffc65a">'+title+'</b><p id="updMsg" style="opacity:.9;line-height:1.45">'+body+'</p><div style="display:flex;flex-direction:column;gap:10px">'+
+ o.innerHTML='<div style="max-width:340px"><div style="font-size:42px;margin-bottom:8px">{i:arrU}</div><b style="font-size:20px;color:#ffc65a">'+title+'</b><p id="updMsg" style="opacity:.9;line-height:1.45">'+body+'</p><div style="display:flex;flex-direction:column;gap:10px">'+
   (btns||[]).map((b,i)=>'<button data-i="'+i+'" style="padding:14px;border-radius:12px;border:0;font:700 15px Georgia,serif;'+(i?'background:#3a3129;color:#f3e7d2':'background:linear-gradient(#ffcd5a,#e8860f);color:#2a1604')+'">'+b[0]+'</button>').join('')+'</div></div>';
  o.querySelectorAll('button').forEach(el=>el.onclick=()=>btns[+el.dataset.i][1]());return o}
 const wmsg=m=>{const e=document.getElementById('updMsg');if(e)e.textContent=m};
@@ -88,13 +88,13 @@ NA.update=async()=>{
  if(busy)return;busy=true;
  try{
   say(t('Keresés…','Searching…'));
-  const best=await newest();if(!best)return say(t('✔ Ez a legfrissebb verzió.','✔ You have the latest version.'));
+  const best=await newest();if(!best)return say(t('{i:check} Ez a legfrissebb verzió.','{i:check} You have the latest version.'));
   if(await enforce(best))return;
-  if(best.n>NA.build){say(t('⬇ Új verzió letöltése…','⬇ Downloading the new version…'));await applyWeb(best);return}
+  if(best.n>NA.build){say(t('{i:arrD} Új verzió letöltése…','{i:arrD} Downloading the new version…'));await applyWeb(best);return}
   const nc=await nativeCode();
-  if(nc&&best.apk&&nc<best.n&&typeof W.NAT==='object'&&W.NAT.ask)W.NAT.ask(t('A játék a legfrissebb. Az app (APK) is frissíthető (b'+nc+' → b'+best.n+'). Telepíted?','The game is up to date. The app (APK) can be updated too (b'+nc+' → b'+best.n+'). Install it?'),t('Telepítés','Install'),()=>NA.apk(best.apk));
-  else say(t('✔ Ez a legfrissebb verzió.','✔ You have the latest version.'));
- }catch(e){const w=why(e);say('⚠ '+t('A frissítés nem sikerült','Update failed')+' – '+w);
+  if(nc&&best.apk&&nc<best.n&&typeof W.NAT==='object'&&W.NAT.ask)W.NAT.ask(t('A játék a legfrissebb. Az app (APK) is frissíthető (b'+nc+' -> b'+best.n+'). Telepíted?','The game is up to date. The app (APK) can be updated too (b'+nc+' -> b'+best.n+'). Install it?'),t('Telepítés','Install'),()=>NA.apk(best.apk));
+  else say(t('{i:check} Ez a legfrissebb verzió.','{i:check} You have the latest version.'));
+ }catch(e){const w=why(e);say('{i:warn} '+t('A frissítés nem sikerült','Update failed')+' – '+w);
   try{if(android()&&typeof W.NAT==='object'&&W.NAT.ask)W.NAT.ask(t('A gyors frissítés nem sikerült ('+w+'). Letöltöd a teljes appot (APK)? A mentésed megmarad.','The quick update failed ('+w+'). Download the full app (APK)? Your save is kept.'),t('Letöltés','Download'),()=>NA.apk())}catch(_){}}
  finally{busy=false}
 };
@@ -106,7 +106,7 @@ const EVERY=5*60e3;// GitHub: névtelenül 60 lekérdezés/óra/IP – 5 percenk
 const safe=()=>{try{const G=typeof S==='object'&&S;/* a játék állapota (S: a játék globális let-je) */return !!G&&(G.st==='idle'||G.st==='dead')&&!(W.DEP&&W.DEP.job)&&!document.getElementById('updWall')}catch(e){return false}};
 let applying=false;
 function applySafe(){if(!pending||!UPD||applying)return;if(!safe()){setTimeout(applySafe,5e3);return}
- applying=true;const p=pending;say(t('⬆ Új verzió – frissítés…','⬆ New version – updating…'));
+ applying=true;const p=pending;say(t('{i:arrU} Új verzió – frissítés…','{i:arrU} New version – updating…'));
  setTimeout(()=>{try{if(typeof W.save==='function')W.save()}catch(e){}pending=null;UPD.set({id:p.id}).catch(()=>{pending=p;applying=false})},1500)}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 async function autoUpd(force){

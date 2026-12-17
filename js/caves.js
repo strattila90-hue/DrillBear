@@ -12,17 +12,17 @@ W.MODS=W.MODS||[];W.MODS.push('caves');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,h1=n=>{const s=Math.sin(n*12.9898+78.233)*43758.5453;return s-Math.floor(s)};
 const CW=320,BAND=[0,600,2500,3000,12000,60000];
 const T={
- art:{n:'Ősi barlangrajzos üreg',ic:'🖐',d:[20,600],rx:[16,28],ry:[7,11],p:.20,rw:2.5e4,
+ art:{n:'Ősi barlangrajzos üreg',ic:'{i:hold}',d:[20,600],rx:[16,28],ry:[7,11],p:.20,rw:2.5e4,
   t:'Kormos tenyérlenyomatok és ismeretlen állatalakok a falon – valaki már járt itt, évezredekkel ezelőtt.'},
- fun:{n:'Világító gombás barlang',ic:'🍄',d:[60,2500],rx:[18,34],ry:[8,13],p:.17,rw:6e4,
+ fun:{n:'Világító gombás barlang',ic:'{i:mushroom}',d:[60,2500],rx:[18,34],ry:[8,13],p:.17,rw:6e4,
   t:'Biolumineszcens gombák kékeszöld fénye – teljes sötétségben élő, ismeretlen ökoszisztéma.'},
- lake:{n:'Föld alatti tó',ic:'💧',d:[150,3000],rx:[24,42],ry:[9,14],p:.13,rw:9e4,
+ lake:{n:'Föld alatti tó',ic:'{i:drop}',d:[150,3000],rx:[24,42],ry:[9,14],p:.13,rw:9e4,
   t:'Tükörsima, jéghideg víz egy elzárt üregben – talán évmilliók óta nem látott napfényt.'},
- cry:{n:'Idegen kristálybarlang',ic:'💎',d:[400,12000],rx:[18,36],ry:[9,16],p:.16,rw:2.5e5,
+ cry:{n:'Idegen kristálybarlang',ic:'{i:crystal}',d:[400,12000],rx:[18,36],ry:[9,16],p:.16,rw:2.5e5,
   t:'Ibolya és türkiz kristályok, amelyek maguktól derengenek – egyetlen ismert ásvánnyal sem egyeznek.'},
- ali:{n:'Ismeretlen fémszerkezet',ic:'🛸',d:[15000,60000],rx:[26,40],ry:[10,15],p:.10,rw:5e6,
+ ali:{n:'Ismeretlen fémszerkezet',ic:'{i:ufo}',d:[15000,60000],rx:[26,40],ry:[10,15],p:.10,rw:5e6,
   t:'Sima, varratmentes fémfal a kőzetben, ritmikusan villanó fényekkel. Ki – és mikor – építette?'},
- hell:{n:'A Pokol bejárata',ic:'🔥',rw:5e7,
+ hell:{n:'A Pokol bejárata',ic:'{i:flame}',rw:5e7,
   t:'Óriási üreg lávatóval és izzó obszidiánkapuval – a legendák szerint innen nincs visszaút. Te mégis itt vagy.'}
 };
 const CAV={T,cache:new Map(),
@@ -53,7 +53,7 @@ const CAV={T,cache:new Map(),
  check(){if(typeof S==='undefined'||!(S.depth>3))return;const F=CAV.found();for(const c of CAV.near(S.x-2,S.x+2,S.depth-2,S.depth+2)){if(F[c.id]||!CAV.inside(c,S.x,S.depth))continue;F[c.id]=1;
    const t=T[c.t],rw=Math.round((t.rw||0)*(1+S.depth/3000)/1000)*1000;S.cash+=rw;
    try{if(typeof ding==='function')ding();if(W.FEEL)FEEL.hap(c.t==='hell'?[30,60,30,60,90]:[18,40,18]);}catch(e){}
-   try{msg((c.t==='hell'?'🔥🔥 ':'')+t.ic+' Felfedezés: '+t.n+' ('+Math.round(c.d)+' m) – '+t.t+(rw?' Jutalom: +'+ft(rw)+'.':''),1)}catch(e){}
+   try{msg((c.t==='hell'?'{i:flame}{i:flame} ':'')+t.ic+' Felfedezés: '+t.n+' ('+Math.round(c.d)+' m) – '+t.t+(rw?' Jutalom: +'+ft(rw)+'.':''),1)}catch(e){}
    try{toast(t.ic+' '+t.n+'! +'+ft(rw))}catch(e){}
    try{if(W.CUT)CUT.play(c.t==='hell'?'hell':'cave',{t:c.t,n:t.n,ic:t.ic,txt:t.t,dep:c.d})}catch(e){}}},
  count(){return Object.keys(CAV.found()).length},
@@ -64,9 +64,9 @@ const CAV={T,cache:new Map(),
   while(s<240){const n=s+.5;if(!CAV.inside(c,x+dx*n,d+dd*n))break;s=n}return s},
  // a Pokol bejáratában a hőség sebzi a gyengébb páncélt
  heat(dt){if(typeof S==='undefined'||!(S.depth>6000)||S.sbx===1)return;const H=CAV.hell();if(!CAV.inside(H,S.x,S.depth))return;const lv=ERA('h'),k=Math.max(0,1-lv/4);if(k<=0)return;
-  S.hp=Math.max(1,S.hp-dt*2.2*k);CAV.hw=(CAV.hw||0)-dt;if(CAV.hw<=0){CAV.hw=12;try{toast('🔥 Pokoli hőség – a páncél olvad! ('+Math.round(S.hp)+'%) Erősebb páncéllal biztonságos.')}catch(e){}}},
+  S.hp=Math.max(1,S.hp-dt*2.2*k);CAV.hw=(CAV.hw||0)-dt;if(CAV.hw<=0){CAV.hw=12;try{toast('{i:flame} Pokoli hőség – a páncél olvad! ('+Math.round(S.hp)+'%) Erősebb páncéllal biztonságos.')}catch(e){}}},
  // Tudás fül: napló
- html(){const F=CAV.found(),ids=Object.keys(F);let h=`<h3>🕳 Felfedezett barlangok (${ids.length})</h3>`;
+ html(){const F=CAV.found(),ids=Object.keys(F);let h=`<h3>{i:cave} Felfedezett barlangok (${ids.length})</h3>`;
   if(!ids.length)return h+'<div class="mu">Még nem fúrtál bele ismeretlen üregbe. Fúrás közben a mélyben barlangok, föld alatti tavak, idegen kristályok – és a legenda szerint ~6,7 km mélyen maga a Pokol bejárata – várnak.</div>';
   const cnt={};for(const id of ids){const k=id==='hell'?'hell':id.split('_')[0];cnt[k]=(cnt[k]||0)+1}
   for(const k in T)if(cnt[k])h+=`<div class="card"><div class="stRow"><span>${T[k].ic} ${T[k].n}</span><b>×${cnt[k]}</b></div><span class="mu">${T[k].t}</span></div>`;return h},
@@ -131,7 +131,7 @@ const CAV={T,cache:new Map(),
   const gx=cx,gy=ly,GW=RX*.42,GH=RY*1.1;x.fillStyle='#120a0c';x.fillRect(gx-GW,gy-GH,GW*.32,GH);x.fillRect(gx+GW*.68,gy-GH,GW*.32,GH);
   x.beginPath();x.moveTo(gx-GW*1.08,gy-GH);x.quadraticCurveTo(gx,gy-GH*1.45,gx+GW*1.08,gy-GH);x.lineTo(gx+GW*1.08,gy-GH*.88);x.quadraticCurveTo(gx,gy-GH*1.25,gx-GW*1.08,gy-GH*.88);x.closePath();x.fill();
   g=x.createRadialGradient(gx,gy-GH*.45,K,gx,gy-GH*.45,GW);g.addColorStop(0,`rgba(255,120,30,${.75*pulse})`);g.addColorStop(1,'rgba(80,0,0,.9)');x.fillStyle=g;x.fillRect(gx-GW*.68,gy-GH,GW*1.36,GH);
-  x.fillStyle=`rgba(255,80,30,${.6+.4*Math.sin(T0*4)})`;x.font=`bold ${Math.max(8,K*1.2|0)}px Georgia`;x.textAlign='center';const R='ᚱᚢᚾᛖᛋᛏᛟᚾ';
+  x.fillStyle=`rgba(255,80,30,${.6+.4*Math.sin(T0*4)})`;x.font=`bold ${Math.max(8,K*1.2|0)}px "Zilla Slab",Georgia,serif`;x.textAlign='center';const R='ᚱᚢᚾᛖᛋᛏᛟᚾ';
   for(let i=0;i<5;i++){x.fillText(R[i%R.length],gx-GW*.84,gy-GH*(.85-i*.17));x.fillText(R[(i+3)%R.length],gx+GW*.84,gy-GH*(.85-i*.17))}x.textAlign='left';
   if(V.GL){V.GL.push({x:gx,y:gy-GH*.4,r:K*16,c:'255,90,20',i:.4*pulse});V.GL.push({x:cx,y:ly,r:K*24,c:'255,120,30',i:.35})}
   // felszálló parázs

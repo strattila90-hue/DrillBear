@@ -23,7 +23,7 @@ const AF={SC:1.3,st:null,gone:0,fa:1,sh:0,P:[],ban:null,
  ends(){const f=AF.face();return f>0?[S.x-13.6,S.x+.4]:[S.x-.4,S.x+13.6]},
  target(){const[a,b]=AF.ends(),fromR=LX>=(a+b)/2;return fromR?{lx:b+4.4,ix:b-1.1,dir:-1}:{lx:a-4.4,ix:a+1.1,dir:1}},
  start(){const g=AF.target();AF.st={t:0,lx:g.lx,ix:g.ix,dir:g.dir,said:0,gift:0,hit:0,txt:null,life:8};
-try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépnek!'))}catch(e){}},
+try{if(typeof toast==='function')toast(tr('{i:swords} A Hamuúr útját állja a gépnek!'))}catch(e){}},
  tick(dt){if(typeof S==='undefined'||!W.HILL)return;dt=Math.min(.05,dt||.016);AF.sh=Math.max(0,AF.sh-dt*2.2);
   AF.P=AF.P.filter(p=>(p.l-=dt)>0);for(const p of AF.P){p.x+=p.vx*dt;p.e+=p.ve*dt;p.ve-=(p.g||0)*dt;p.vx*=1-.6*dt}
   if(AF.txt){AF.txt.a+=dt;if(AF.txt.a>2.2)AF.txt=null}
@@ -42,7 +42,7 @@ try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépne
    try{if(W.clank)clank(1);if(W.hiss)hiss(.4)}catch(e){}try{if(navigator.vibrate&&S.set&&S.set.hap!==0)navigator.vibrate([60,40,90])}catch(e){}}
   if(t>T.rec&&t<T.hurt&&Math.random()<dt*14){const hx=s.lx+(Math.random()-.5)*1.4,he=E(s.lx)+3+Math.random()*2.4;AF.P.push({k:'rd',x:hx,e:he,vx:(Math.random()-.5)*3,ve:1+Math.random()*3,g:4,l:.5+Math.random()*.4})}
   if(t>=T.kneel&&!s.said){s.said=1;AF.dust(s.lx+s.dir*1.6,0,10);const txt=W.HGFX?HGFX.next():'…';s.txt=txt;s.life=Math.max(7,3+txt.length*.075);
-   if(W.HGFX){HGFX.say={t:txt,a:0,life:s.life};HGFX.sx=s.lx;HGFX.sh=6.3*AF.SC}try{if(typeof msg==='function')msg('🗣 '+tr('Hamuúr')+': „'+tr(txt)+'”')}catch(e){}}
+   if(W.HGFX){HGFX.say={t:txt,a:0,life:s.life};HGFX.sx=s.lx;HGFX.sh=6.3*AF.SC}try{if(typeof msg==='function')msg('{i:speech} '+tr('Hamuúr')+': „'+tr(txt)+'”')}catch(e){}}
   if(s.said&&!s.gift&&t>=T.kneel+1.6){s.gift=1;if(W.TRK&&TRK.gift()){AF.ban={a:0,life:6};try{if(W.clank)clank(.4)}catch(e){}}}
   const tEnd=T.kneel+s.life;if(t>tEnd&&Math.random()<dt*40){AF.P.push({k:'em',x:s.lx+(Math.random()-.5)*2.4,e:E(s.lx)+Math.random()*5,vx:(Math.random()-.5)*.8,ve:1+Math.random()*2.2,l:1.2+Math.random()})}
   if(t>tEnd+2.6)AF.end(1)},
@@ -79,7 +79,7 @@ try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépne
    else{x.globalCompositeOperation='source-over';x.fillStyle=`rgba(70,60,58,${(p.l*.35).toFixed(3)})`;x.beginPath();x.arc(sx,sy,K*p.r*(2-p.l),0,7);x.fill()}}
   x.restore();
   // „HATÁSTALAN!” felirat a becsapódás fölött
-  const tx=AF.txt;if(tx){{const sx=V.SX(tx.x),sy=V.Ys-(tx.e+1.5+tx.a*1.2)*K,al=cl(Math.min(tx.a*5,(2.2-tx.a)*2),0,1);x.save();x.globalAlpha=al;x.textAlign='center';x.font='900 22px Georgia';x.lineWidth=5;x.strokeStyle='rgba(5,10,20,.85)';x.strokeText(tr('HATÁSTALAN!'),sx,sy);x.fillStyle='#bfe6ff';x.fillText(tr('HATÁSTALAN!'),sx,sy);x.font='bold 12px Georgia';x.strokeText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.fillStyle='#e8f6ff';x.fillText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.restore()}}},
+  const tx=AF.txt;if(tx){{const sx=V.SX(tx.x),sy=V.Ys-(tx.e+1.5+tx.a*1.2)*K,al=cl(Math.min(tx.a*5,(2.2-tx.a)*2),0,1);x.save();x.globalAlpha=al;x.textAlign='center';x.font='900 22px "Zilla Slab",Georgia,serif';x.lineWidth=5;x.strokeStyle='rgba(5,10,20,.85)';x.strokeText(tr('HATÁSTALAN!'),sx,sy);x.fillStyle='#bfe6ff';x.fillText(tr('HATÁSTALAN!'),sx,sy);x.font='bold 12px "Zilla Slab",Georgia,serif';x.strokeText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.fillStyle='#e8f6ff';x.fillText(tr('a pajzs elnyelte a csapást'),sx,sy+17);x.restore()}}},
  // a Hamuúr parametrikus alakja (a talpa a (0,0) pontban, előre = +x)
  fig(x,P,t,day,s){const night=1-day,pulse=.6+.4*Math.sin(t*2.1),red=P.red||0,R='#ff2a10';
   const C=c=>{if(!red)return c;try{const a=parseInt(c.slice(1),16),b=parseInt(R.slice(1),16),m=(sh)=>Math.round(((a>>sh)&255)*(1-red)+((b>>sh)&255)*red);return`rgb(${m(16)},${m(8)},${m(0)})`}catch(e){return c}};
@@ -92,7 +92,7 @@ try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépne
   // köpeny
   const wv=Math.sin(t*1.3),flow=(s&&s.t>T.draw&&s.t<T.leap)?1.6:0;x.fillStyle=C('#0b090b');x.beginPath();x.moveTo(-.75,sy-.2);x.bezierCurveTo(-1.9-flow,sy+1,-2.6+wv*.3-flow,hipY+.6,-3.1+wv*.5-flow*1.4,Math.min(-.1,hipY+2.7));
   for(let i=0;i<6;i++){const u=i/5;x.lineTo(-3.1+wv*.5-flow*1.4+u*3.2+(i%2?.25:-.1),Math.min(0,hipY+2.7)+(i%2?-.5:0)+Math.sin(t*3+i)*.12)}x.lineTo(.2,Math.min(-.1,hipY+2.7));x.lineTo(.6,sy);x.closePath();x.fill();
-  // lábak: állva → féltérd (hátsó térd a földön, első láb előre, talp a földön)
+  // lábak: állva -> féltérd (hátsó térd a földön, első láb előre, talp a földön)
   const L=(a,b)=>[lerp(a[0],b[0],kn),lerp(a[1],b[1],kn)];
   const bk=L([-.5,-1.45],[.05,-.28]),bf=L([-.5,0],[-1.45,-.12]),fk=L([.5,-1.45],[1.75,hipY+.02]),ff=L([.48,0],[1.85,0]);
   limb([-.45,hipY],bk,bf,.5,mid);limb([.45,hipY],fk,ff,.55);
@@ -115,7 +115,7 @@ try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépne
   poly([[-.42,sy],[.42,sy],[.5,sy-.65],[.36,sy-1.15],[-.36,sy-1.15],[-.5,sy-.65]],'#141114');
   x.fillStyle=C(dark);for(let i=0;i<7;i++){const bx=-.42+i*.14,hh=.45+(i===3?.55:i%2?.15:.3);x.beginPath();x.moveTo(bx-.06,sy-1.1);x.lineTo(bx,sy-1.1-hh);x.lineTo(bx+.06,sy-1.1);x.closePath();x.fill()}
   x.save();x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,${110+60*pulse|0},30,${.6+.35*night})`;x.fillRect(-.05,sy-.72,.3,.07);x.fillRect(.3,sy-.72,.14,.07);x.restore();
-  // első kar a karddal: váll → könyök → kéz a szög (a) irányában; a=0 lefelé, π/2 előre, π felfelé
+  // első kar a karddal: váll -> könyök -> kéz a szög (a) irányában; a=0 lefelé, π/2 előre, π felfelé
   const a=P.a,d=[Math.sin(a),Math.cos(a)],sh=[.95,sy+.3],el=[sh[0]+d[0]*1.05+.12,sh[1]+d[1]*1.05+.1],hd=[sh[0]+d[0]*2.05,sh[1]+d[1]*2.05];
   limb(sh,el,hd,.46);x.fillStyle=C('#1d191d');x.beginPath();x.arc(hd[0],hd[1],.27,0,7);x.fill();
   if(P.sw){x.save();x.translate(hd[0],hd[1]);x.rotate(Math.atan2(d[1],d[0])-Math.PI/2);AF.sword(x,pulse,C,1);x.restore()}
@@ -131,8 +131,8 @@ try{if(typeof toast==='function')toast(tr('⚔ A Hamuúr útját állja a gépne
   x.save();x.globalAlpha=f;const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(60,18,6,.95)');g.addColorStop(1,'rgba(20,6,4,.96)');x.fillStyle=g;x.strokeStyle='#ff8a30';x.lineWidth=2;x.shadowColor='rgba(255,100,20,.8)';x.shadowBlur=24;
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();x.shadowBlur=0;x.stroke();
   const sw=(b.a*.6)%1.4;const sg=x.createLinearGradient(bx+bw*(sw-.3),0,bx+bw*sw,0);sg.addColorStop(0,'rgba(255,200,120,0)');sg.addColorStop(.5,'rgba(255,200,120,.18)');sg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=sg;x.fillRect(bx,by,bw,bh);
-  x.textAlign='center';x.fillStyle='#ffb050';x.font='bold 12px Georgia';x.fillText(tr('🎁 A HAMUÚR AJÁNDÉKA'),w/2,by+22);x.fillStyle='#fff0d8';x.font='bold 19px Georgia';x.fillText(tr('Tűzhegy lángjában kovácsolt lánctalp'),w/2,by+48);
-  x.fillStyle='#e8c89a';x.font='12px Georgia';x.fillText(tr('Felszerelve · a Műhely → Lánctalp fülön tovább kovácsolható'),w/2,by+72);x.restore()}};
+  x.textAlign='center';x.fillStyle='#ffb050';x.font='bold 12px "Zilla Slab",Georgia,serif';x.fillText(tr('{i:gift} A HAMUÚR AJÁNDÉKA'),w/2,by+22);x.fillStyle='#fff0d8';x.font='bold 19px "Zilla Slab",Georgia,serif';x.fillText(tr('Tűzhegy lángjában kovácsolt lánctalp'),w/2,by+48);
+  x.fillStyle='#e8c89a';x.font='12px "Zilla Slab",Georgia,serif';x.fillText(tr('Felszerelve · a Műhely {i:arr} Lánctalp fülön tovább kovácsolható'),w/2,by+72);x.restore()}};
 W.AF=AF;
 if(W.on){on('frame',dt=>{try{AF.tick(+dt||.016)}catch(e){if(W.DBG)DBG.err='hamuúr-harc: '+(e.message||e)}});
  // a világ-transzformációt a world.front rétegben jegyezzük fel, a rajz a hud rétegben készül (az éjszakai sötétítés és a vászon-kijelzők fölött)

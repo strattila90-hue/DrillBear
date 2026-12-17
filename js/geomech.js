@@ -21,10 +21,10 @@ const PROF=[[0,15,.1],[500,25,15],[KOLA,180,331],[15e3,200,400],[35e3,650,1e3],[
 const TX={
  b0:'Talaj és üledékek',b1:'Felső kontinentális kéreg',b2:'Alsó kéreg és Moho',b3:'Felső köpeny és asztenoszféra',b4:'Köpeny-átmeneti zóna',b5:'Alsó köpeny és D″ határ',b6:'Folyékony külső mag',b7:'Szilárd belső mag és a Föld középpontja',
  kola:'Kola SG-3 mélységi rekord',kolaT:'Elérted a Kola SG-3 mélységét: innen a kőzet képlékenyebb és forróbb, a fúrófej gyorsabban kopik.',
- zone:'Új mélységi zóna',rbW:'⚠ Kőzetütés-veszély: nagy feszültség a rideg kőzetben. Csökkentsd a fordulatot vagy állj meg!',
- rbB:'💥 Kőzetütés! A kőzet robbanásszerűen leválik – a páncél sérült, a járat összeszűkült.',
- cv30:'🪨 A járat fala összenyomódik: nő a haladási ellenállás.',cv75:'⛔ Erős szorulás: a járat fala rászorul a gépre. Haladj tovább friss kőzetbe vagy menj haza.',
- pdcHot:'🔥 A PDC-lapkák túlhevültek (650–700 °C fölött): gyorsan kopnak. Csökkentsd a fordulatot!',
+ zone:'Új mélységi zóna',rbW:'{i:warn} Kőzetütés-veszély: nagy feszültség a rideg kőzetben. Csökkentsd a fordulatot vagy állj meg!',
+ rbB:'{i:blast} Kőzetütés! A kőzet robbanásszerűen leválik – a páncél sérült, a járat összeszűkült.',
+ cv30:'{i:rock} A járat fala összenyomódik: nő a haladási ellenállás.',cv75:'{i:ban} Erős szorulás: a járat fala rászorul a gépre. Haladj tovább friss kőzetbe vagy menj haza.',
+ pdcHot:'{i:flame} A PDC-lapkák túlhevültek (650–700 °C fölött): gyorsan kopnak. Csökkentsd a fordulatot!',
  telem:'Kőzetmechanika',risk:'Kőzetütés-kockázat',conv:'Falösszenyomódás',drag:'Haladási ellenállás',cut:'Vágóél',rock:'Kőzet',
  c0:'görgős (acélfogas)',c1:'görgős TCI (keményfém betétes)',c2:'PDC (polikristályos gyémánt)',c3:'gyémántimpregnált',c4:'hibrid (PDC + görgő)',c5:'hipotetikus szuperkemény'};
 // a 8 mélységi sáv
@@ -88,7 +88,7 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   let move=0;if(GM.lastD!=null&&drill)move=Math.abs(d-GM.lastD)+Math.abs(num(S.x,0)-GM.lastX);GM.lastD=d;GM.lastX=num(S.x,0);if(move>500)move=0;
   return{d,li,ucs,r,ld,rpm,drill,moving,move,base:b,hw:num(S.hw,0),tier:ERA('f'),wi:S.gm&&S.gm.wi||0}},
  live(real){if(typeof S==='undefined'||!S||GM.paused())return;const g=GM.ens(),e=GM.env();const ev=GM.step(g,Math.min(num(real,0),1),e);
-  for(const m of GM.miles(e.d))if(!g.ms[m.id]){g.ms[m.id]=Date.now();try{msg((m.id==='kola'?'🛢 '+TX.kolaT:'🌍 '+TX.zone+': '+m.n)+' ('+Math.round(m.d).toLocaleString('hu-HU')+' m)',1)}catch(x){}emit('gm.mile',m)}
+  for(const m of GM.miles(e.d))if(!g.ms[m.id]){g.ms[m.id]=Date.now();try{msg((m.id==='kola'?'{i:oil} '+TX.kolaT:'{i:globe} '+TX.zone+': '+m.n)+' ('+Math.round(m.d).toLocaleString('hu-HU')+' m)',1)}catch(x){}emit('gm.mile',m)}
   for(const k of ev)GM.on(k,g);GM.flags.ev=ev},
  on(k,g){try{if(k==='rbWarn'){msg(TX.rbW);if(W.alarm3)alarm3()}
   else if(k==='burst'){const dmg=g.lastBurst||5;if(!(S.sbx===1))S.hp=Math.max(5,Math.min(S.hp,S.hp-dmg));S.st='idle';S.mode='';msg(TX.rbB+' (−'+Math.round(dmg)+'%)');if(W.scr)scr(.6,140,40,.9,1)}
@@ -101,7 +101,7 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
  geoState(){const g=GM.ens(),d=Math.max(0,num(S.depth,0));return{depthM:d,lithostaticMPa:GM.pressMPa(d),rockTempC:GM.tempC(d),gasPPM:num(g.gp,0),waterInflowLpm:num(g.wi,0),rockBurstRisk:g.rb,rockBurstCooldownS:g.rbc,convergencePct:g.cv}},
  wearState(){const g=GM.ens();return{bitWearPct:cl(num(S.hw,0),0,100),cutterTempC:g.ct,fatiguePct:g.fa,hullIntegrityPct:cl(num(S.hp,100),0,100),boreDragFactor:GM.drag(g,g.wi)}},
  // ---- kijelzés (Adatok panel, fúrófej panel) ----
- info(it){try{const g=GM.ens(),d=S.depth,b=GM.band(d);return it(TX.telem,b.n)+it(TX.rock,Math.round(GM.tempC(d))+' °C · '+GM.fmtP(GM.pressMPa(d)))+it(TX.risk,Math.round(g.rb*100)+'%'+(g.rbc>0?' · ⏳'+Math.ceil(g.rbc)+' s':''))+it(TX.conv,Math.round(g.cv)+'% · ×'+GM.drag(g,g.wi).toFixed(2))}catch(e){return''}},
+ info(it){try{const g=GM.ens(),d=S.depth,b=GM.band(d);return it(TX.telem,b.n)+it(TX.rock,Math.round(GM.tempC(d))+' °C · '+GM.fmtP(GM.pressMPa(d)))+it(TX.risk,Math.round(g.rb*100)+'%'+(g.rbc>0?' · {i:timer}'+Math.ceil(g.rbc)+' s':''))+it(TX.conv,Math.round(g.cv)+'% · ×'+GM.drag(g,g.wi).toFixed(2))}catch(e){return''}},
  headLine(){try{const g=GM.ens(),t=ERA('f'),th=GM.thermal(g.ct,t);return`<div class="mu">${TX.cut}: <b class="${th.x>0?'bad':''}">${Math.round(g.ct)} °C</b> · ${TX['c'+t]} · ×${GM.wearMul().toFixed(2)} kopás</div>`}catch(e){return''}},
  fmtP(m){return m>=1000?(m/1000).toFixed(m>=1e4?0:2)+' GPa':(m<10?m.toFixed(1):Math.round(m))+' MPa'}
 };

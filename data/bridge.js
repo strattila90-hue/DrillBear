@@ -39,10 +39,10 @@ W.BRIDGEDATA=F({
  BRASS:['#4e3706','#9a7418','#d6a93a','#fff0b8'],
  RIVET:'#c9a24a',GLASS:'rgba(140,220,255,.08)',
  HAZ:['#f5c400','#111214'],
- // hőkamera (ironbow) paletta: hideg → forró
+ // hőkamera (ironbow) paletta: hideg -> forró
  IRON:[[0,0,10],[40,0,90],[120,0,140],[200,40,90],[240,110,20],[255,190,40],[255,250,200]],
  IRON_N:64,
- // a periszkóp nézete (gépi méter → képpont): a fej a rés jobb harmadában
+ // a periszkóp nézete (gépi méter -> képpont): a fej a rés jobb harmadában
  PER_HEAD_X:.66,PER_R_K:.4,
  PER_LO_C:90,PER_HI_C:140,PER_CT_C:160, // a hőskála: kőzet − 90 °C … max(kőzet + 140, vágóél + 160)
  PER_BODY_C:45,PER_SHIELD_C:20,    // a géptest a kőzetnél ennyivel melegebb, a pajzs még ennyivel (°C)

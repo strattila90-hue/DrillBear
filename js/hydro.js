@@ -20,24 +20,24 @@ const HY={
  inside(f,x,d){return Math.abs(x-f.x)<=f.wd/2&&Math.abs(d-f.d)<=f.th/2},
  price(f){const n=f.gas?'Földgáz':'Kőolaj',b=f.gas?PG:PO;return typeof price==='function'?price(n,b):b},
  found(f,how){const h=GEO.ens().hy;if(h.found[f.id])return false;h.found[f.id]=1;delete h.sus[f.id];if(W.ding)try{ding()}catch(e){}
-  msg('🛢 '+f.n+' felfedezve ('+how+'): '+nf(f.d)+' m mélyen, becsült készlet '+fk(f.res)+'.');if(f.gas&&window.NET)NET.shake=Math.max(NET.shake,.3);return true},
+  msg('{i:oil} '+f.n+' felfedezve ('+how+'): '+nf(f.d)+' m mélyen, becsült készlet '+fk(f.res)+'.');if(f.gas&&window.NET)NET.shake=Math.max(NET.shake,.3);return true},
  // kút
  cost(f){return 1.5e6+f.d*2500},
- build(id){const g=GEO.ens(),f=HY.byId(id);if(!f||!g.hy.found[id]||g.hy.w[id])return;if(!base())return toast('Kutat csak a bázison lehet építeni.');if(!GEO.pay(HY.cost(f)))return toast('Nincs elég pénz.');g.hy.w[id]={t0:Date.now(),rem:f.res};msg('🛢 Kút épült: '+f.n+' ('+nf(f.d)+' m).');view()},
+ build(id){const g=GEO.ens(),f=HY.byId(id);if(!f||!g.hy.found[id]||g.hy.w[id])return;if(!base())return toast('Kutat csak a bázison lehet építeni.');if(!GEO.pay(HY.cost(f)))return toast('Nincs elég pénz.');g.hy.w[id]={t0:Date.now(),rem:f.res};msg('{i:oil} Kút épült: '+f.n+' ('+nf(f.d)+' m).');view()},
  acc(id){const g=GEO.ens(),w=g.hy.w[id],f=HY.byId(id);if(!w||!f)return 0;const h=Math.max(0,Math.min(CAPH,(Date.now()-w.t0)/3600e3));return Math.min(w.rem,f.res*RATE*3600e3*h)},
  collect(){if(!base())return toast('Begyűjtés csak a bázison.');const g=GEO.ens();let kg=0,cash=0;for(const id in g.hy.w){const f=HY.byId(id),a=HY.acc(id);if(!f||a<=0)continue;const w=g.hy.w[id];w.rem-=a;w.t0=Date.now();kg+=a;cash+=a*HY.price(f)*NET_}
-  if(cash<=0)return toast('Még nincs begyűjthető termelés.');S.cash+=cash;msg('🛢 Begyűjtve: '+fk(kg)+' → '+ft(cash)+' (15% működési költség levonva).');view()},
+  if(cash<=0)return toast('Még nincs begyűjthető termelés.');S.cash+=cash;msg('{i:oil} Begyűjtve: '+fk(kg)+' {i:arr} '+ft(cash)+' (15% működési költség levonva).');view()},
  tick(){if(S.depth<=0)return;const g=GEO.ens();
   for(const f of HY.near(S.x,500))if(HY.inside(f,S.x,S.depth))HY.found(f,'átfúrva');
-  for(const s of GEO.sources())for(const f of HY.near(s.x,s.r)){if(g.hy.found[f.id]||g.hy.sus[f.id])continue;if(GEO.dist(s.x,s.d,f.x,f.d)<=s.r){g.hy.sus[f.id]=1;msg('📡 Szeizmikus anomália ('+s.n+'): feltételezett '+(f.gas?'gáz':'olaj')+'tároló ~'+nf(Math.round(f.d*(.9+f.q*.2)/100)*100)+' m mélyen.',1)}}},
+  for(const s of GEO.sources())for(const f of HY.near(s.x,s.r)){if(g.hy.found[f.id]||g.hy.sus[f.id])continue;if(GEO.dist(s.x,s.d,f.x,f.d)<=s.r){g.hy.sus[f.id]=1;msg('{i:dish} Szeizmikus anomália ('+s.n+'): feltételezett '+(f.gas?'gáz':'olaj')+'tároló ~'+nf(Math.round(f.d*(.9+f.q*.2)/100)*100)+' m mélyen.',1)}}},
  // a labor-minta megerősít
  confirm(x,d,rad){for(const f of HY.near(x,rad))if(GEO.dist(x,d,f.x,f.d)<=rad)HY.found(f,'labor-minta')},
- html(){const g=GEO.ens(),h=g.hy,b=base();let o=`<div class="card">🛢 <b>Olaj- és gázmezők</b><div class="mu">Fúrj át egy mezőn, vagy szeizmikus anomália / labor-minta jelzi. Megtalált mezőre kutat építhetsz: passzív termelés (24 órányi gyűlik fel), a bázison gyűjthető be.</div>`;
+ html(){const g=GEO.ens(),h=g.hy,b=base();let o=`<div class="card">{i:oil} <b>Olaj- és gázmezők</b><div class="mu">Fúrj át egy mezőn, vagy szeizmikus anomália / labor-minta jelzi. Megtalált mezőre kutat építhetsz: passzív termelés (24 órányi gyűlik fel), a bázison gyűjthető be.</div>`;
   const ids=Object.keys(h.found),sus=Object.keys(h.sus);
   for(const id of ids){const f=HY.byId(id);if(!f)continue;const w=h.w[id],a=w?HY.acc(id):0,dx=f.x-S.x;
-   o+=`<div class="mu" style="margin-top:6px">${f.gas?'💨':'🛢'} <b>${f.n}</b> · ${nf(f.d)} m mélyen (${nf(f.th)} m vastag) · ${dx>=0?'+':''}${nf(dx)} m a géptől<br>Készlet: ${fk(w?w.rem:f.res)} · ${ft(HY.price(f))}/kg${w?`<br>Kút: felgyűlt ${fk(a)} ≈ ${ft(a*HY.price(f)*NET_)}`:''}</div>`+(w?'':`<button class="b g" style="width:100%" ${b&&S.cash>=HY.cost(f)?'':'disabled'} onclick="HY.build('${id}')">Kút építése – ${ft(HY.cost(f))}</button>`)}
-  if(Object.keys(h.w).length)o+=`<button class="b" style="width:100%;margin-top:6px" ${b?'':'disabled'} onclick="HY.collect()">⛽ Begyűjtés és eladás</button>`;
-  for(const id of sus){const f=HY.byId(id);if(f)o+=`<div class="mu">❓ Gyanús szerkezet: ~${nf(Math.round(f.d*(.9+f.q*.2)/100)*100)} m mélyen, ${nf(Math.abs(f.x-S.x))} m-re ${f.x>=S.x?'jobbra':'balra'} – fúrj oda vagy vegyél labor-mintát!</div>`}
+   o+=`<div class="mu" style="margin-top:6px">${f.gas?'{i:wind}':'{i:oil}'} <b>${f.n}</b> · ${nf(f.d)} m mélyen (${nf(f.th)} m vastag) · ${dx>=0?'+':''}${nf(dx)} m a géptől<br>Készlet: ${fk(w?w.rem:f.res)} · ${ft(HY.price(f))}/kg${w?`<br>Kút: felgyűlt ${fk(a)} ≈ ${ft(a*HY.price(f)*NET_)}`:''}</div>`+(w?'':`<button class="du-btn du-btn--secondary b g" style="width:100%" ${b&&S.cash>=HY.cost(f)?'':'disabled'} onclick="HY.build('${id}')">Kút építése – ${ft(HY.cost(f))}</button>`)}
+  if(Object.keys(h.w).length)o+=`<button class="du-btn du-btn--primary b" style="width:100%;margin-top:6px" ${b?'':'disabled'} onclick="HY.collect()">{i:fuel} Begyűjtés és eladás</button>`;
+  for(const id of sus){const f=HY.byId(id);if(f)o+=`<div class="mu">{i:question} Gyanús szerkezet: ~${nf(Math.round(f.d*(.9+f.q*.2)/100)*100)} m mélyen, ${nf(Math.abs(f.x-S.x))} m-re ${f.x>=S.x?'jobbra':'balra'} – fúrj oda vagy vegyél labor-mintát!</div>`}
   if(!ids.length&&!sus.length)o+='<div class="mu" style="margin-top:6px">Még nincs ismert mező. Fúrj vízszintesen 1–6 km mélyen, szeizmográffal és szenzorokkal.</div>';
   return o+'</div>'}};
 W.HY=HY;

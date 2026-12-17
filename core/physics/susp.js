@@ -5,7 +5,7 @@
      mozgás:     m·z'' = N − F0 − m·g0 − k·z − c·v,        z ∈ [−DN, UP] (ütközők)
    A test bólintása a hátsó lánctalp-támasz körül (orr-fel +):
      θ'' = −ω0²·θ − 2ζ·ω0·θ' + a·h_cg / r_g²,   a = G·(d(v̄)/dt)~,  v̄ = a sebesség τ időállandójú simítása, ~ = második simítás,
-       G = PITCH_AGAIN (a játék lassított haladási léptéke → valódi léptékű gyorsulás), |a| ≤ AMAX
+       G = PITCH_AGAIN (a játék lassított haladási léptéke -> valódi léptékű gyorsulás), |a| ≤ AMAX
      kimenet: θ_ki = L·tanh(θ/L)  (progresszív ütköző; L = UP_RAD, illetve orr-le atan(CLEAR/ARM) – a fej nem ér a talajba)
    Fix lépés (FIXED_DT_S) akkumulátorral; egy lépésen belül SUSP_SUB allépés (merev kontaktus). Minden kimenet véges és korlátozott. */
 (function(W){
@@ -39,7 +39,7 @@ const SUSP={
     vz+=(N-F0-k*z-c*vz)/m*h;z+=vz*h;
     if(z>UP){z=UP;if(vz>0){if(vz>SUSP.hitV)SUSP.hitV=Math.min(vz,20);vz=0}}else if(z<-DN){z=-DN;if(vz<0){if(-vz>SUSP.hitV)SUSP.hitV=Math.min(-vz,20);vz=0}}}
    SUSP.Z[i]=X.fin(z,0);SUSP.V[i]=X.clamp(X.fin(vz,0),-20,20)}},
- // valós idő → fix lépések (akkumulátor); visszaadja a lefutott lépések számát
+ // valós idő -> fix lépések (akkumulátor); visszaadja a lefutott lépések számát
  update(realDt,v,on){SUSP.acc+=X.clamp(X.fin(realDt,0),0,K.CATCHUP_S);const F=K.FIXED_DT_S;let n=0;
   while(SUSP.acc>=F&&n<K.MAX_TICKS){SUSP.step(F,v,on);SUSP.acc-=F;n++}if(SUSP.acc>=F)SUSP.acc=0;return n}
 };

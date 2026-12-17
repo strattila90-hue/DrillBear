@@ -21,7 +21,7 @@ const ENG={rpm:0,hyd:0,ld:0,cr:0,phase:'off',idleT:0,flash:0,burst:0,inited:fals
  // valós idejű (nem időgyorsított) frissítés a szimuláció elején
  update(real){ENG.init();
   if(!S.en){if(ENG.rpm>0){ENG.rpm=Math.max(0,ENG.rpm-real/1.6);ENG.hyd=Math.max(0,ENG.hyd-real/1.2);ENG.phase=ENG.rpm>0?'stop':'off'}else ENG.phase='off';ENG.ld*=Math.pow(.2,Math.min(real,5));return}
-  if(S.fuel<=1e-6&&!emerg()){S.en=0;ENG.phase='stop';if(!(typeof emStock==='function'&&emStock()>0)){msg('⚙ A motor leállt: nincs üzemanyag.');alarm3()}if(W.NET)NET.slip();return}
+  if(S.fuel<=1e-6&&!emerg()){S.en=0;ENG.phase='stop';if(!(typeof emStock==='function'&&emStock()>0)){msg('{i:gear} A motor leállt: nincs üzemanyag.');alarm3()}if(W.NET)NET.slip();return}
   if(ENG.phase==='crank'){ENG.cr+=real;ENG.rpm=Math.min(.18,ENG.cr*.3);if(ENG.cr>=.8){ENG.phase='run';ENG.burst=1;ENG.snd('ignite')}}
   else{ENG.phase='run';const tgt=1-.12*Math.max(0,ENG.ld-.8);ENG.rpm+=(tgt-ENG.rpm)*(1-Math.exp(-real*1.1));ENG.hyd+=((ENG.rpm>.5?1:0)-ENG.hyd)*(1-Math.exp(-real*1.3))}
   if(ENG.phase==='run'&&!ENG.wasReady&&ENG.ready()){ENG.wasReady=1;ENG.flash=1;ENG.snd('ready')}
@@ -29,7 +29,7 @@ const ENG={rpm:0,hyd:0,ld:0,cr:0,phase:'off',idleT:0,flash:0,burst:0,inited:fals
    const before=ENG.idleT;ENG.idleT+=real;const t=Math.max(0,Math.min(real,120-before));
    if(t>0)S.fuel=Math.max(0,S.fuel-calc().fr*.04*t);
    ENG.ld+=(.08-ENG.ld)*Math.min(1,real*2);
-   if(ENG.idleT>120){S.en=0;ENG.phase='stop';ENG.wasReady=0;msg('⚙ A motor leállt (üresjárati időkorlát).');ENG.snd('stop')}
+   if(ENG.idleT>120){S.en=0;ENG.phase='stop';ENG.wasReady=0;msg('{i:gear} A motor leállt (üresjárati időkorlát).');ENG.snd('stop')}
   }else ENG.idleT=0},
  // terhelés: a munka növeli; az üzemanyag-szorzó csak fúrásnál módosít (a haladás fogyasztása fizikai, azt nem szorozzuk)
  work(c,o){const cf=clamp(cargoKg()/cap(),0,1);let ld,fuel=1;
@@ -53,26 +53,26 @@ const GEN={lf:.2,idleT:0,stepped:false,
  mult(){return 1-.10*(1-.85*GEN.sat())}, // a hajtómotor teljesítmény-szorzója: generátor nélkül a segédberendezések a motort terhelik
  step(dg){if(!GEN.running())return;const g=GN[S.u.g];GEN.lf=clamp(GEN.demand()/g[1],.2,1);
   S.gf-=g[1]*GEN.lf/(g[2]*F[g[3]].e*1000)*dg;
-  if(S.gf<=1e-6){S.gf=0;S.gon=0;msg('⚡ A generátor üzemanyaga elfogyott – leállt.');alarm3()}},
- toggle(){aInit();if(!S.gon){if(S.gf<=1e-6)return toast('⚡ Üres a generátor tankja – tankold a Műhelyben.');S.gon=1;GEN.idleT=0;msg('⚡ Generátor bekapcsolva.');clank(.25);hiss(.15)}else{S.gon=0;msg('⚡ Generátor kikapcsolva.');clank(.2)}PW.live()},
+  if(S.gf<=1e-6){S.gf=0;S.gon=0;msg('{i:bolt} A generátor üzemanyaga elfogyott – leállt.');alarm3()}},
+ toggle(){aInit();if(!S.gon){if(S.gf<=1e-6)return toast('{i:bolt} Üres a generátor tankja – tankold a Műhelyben.');S.gon=1;GEN.idleT=0;msg('{i:bolt} Generátor bekapcsolva.');clank(.25);hiss(.15)}else{S.gon=0;msg('{i:bolt} Generátor kikapcsolva.');clank(.2)}PW.live()},
  fill(p){if(!base())return;const g=GN[S.u.g],f=F[g[3]],add=Math.min(g[4]-S.gf,g[4]*p),x=Math.min(add,S.cash/f.p);if(x<=0)return;S.gf+=x;S.cash-=x*f.p;view()},
- afterBuy(k){if(k!=='g')return;const o=GN[S.u.g-1],n=GN[S.u.g];if(o&&o[3]!==n[3]){S.cash+=S.gf*F[o[3]].p*.8;S.gf=0;S.gon=0;msg('⚡ Új generátor-üzemanyag ('+F[n[3]].n+'): tankold újra.')}if(S.gf>n[4])S.gf=n[4]}};
+ afterBuy(k){if(k!=='g')return;const o=GN[S.u.g-1],n=GN[S.u.g];if(o&&o[3]!==n[3]){S.cash+=S.gf*F[o[3]].p*.8;S.gf=0;S.gon=0;msg('{i:bolt} Új generátor-üzemanyag ('+F[n[3]].n+'): tankold újra.')}if(S.gf>n[4])S.gf=n[4]}};
 W.GEN=GEN;
 
 // ================= KEZELŐFELÜLET =================
 const PW={t:0,
- dock(){return `<button id="swM" class="tb sw lv" onclick="PW.toggleEng()" aria-label="Motor be/ki"><i class="led"></i><b class="lvr"></b><span>Motor</span></button><button id="swG" class="tb sw lv" onclick="PW.toggleGen()" aria-label="Generátor be/ki"><i class="led"></i><b class="lvr"></b><span>Gen.</span></button>`},
- toggleEng(){aInit();if(S.en){ENG.stop()}else if(!ENG.start(1))toast('⛽ Nincs üzemanyag a motor indításához.');PW.live()},
+ dock(){return `<button id="swM" class="du-ctl tb sw lv" onclick="PW.toggleEng()" aria-label="Motor be/ki"><i class="led"></i><b class="lvr"></b><span>Motor</span></button><button id="swG" class="du-ctl tb sw lv" onclick="PW.toggleGen()" aria-label="Generátor be/ki"><i class="led"></i><b class="lvr"></b><span>Gen.</span></button>`},
+ toggleEng(){aInit();if(S.en){ENG.stop()}else if(!ENG.start(1))toast('{i:fuel} Nincs üzemanyag a motor indításához.');PW.live()},
  toggleGen(){GEN.toggle()},
  live(){const m=$('#swM'),g=$('#swG');
-  if(m){m.className='tb sw lv '+(!S.en?'':(ENG.ready()?'run':'start'));m.style.setProperty('--p',Math.round(clamp(ENG.rpm,0,1)*100)+'%')}
-  if(g){const cap=GN[S.u.g][4],bad=S.gon&&S.gf<=1e-6;g.className='tb sw lv '+(bad?'bad':GEN.running()?(GEN.sat()<.7?'start':'run'):'');g.style.setProperty('--p',Math.round(clamp(S.gf/cap,0,1)*100)+'%')}},
+  if(m){m.className='du-ctl tb sw lv '+(!S.en?'':(ENG.ready()?'run':'start'));m.style.setProperty('--p',Math.round(clamp(ENG.rpm,0,1)*100)+'%')}
+  if(g){const cap=GN[S.u.g][4],bad=S.gon&&S.gf<=1e-6;g.className='du-ctl tb sw lv '+(bad?'bad':GEN.running()?(GEN.sat()<.7?'start':'run'):'');g.style.setProperty('--p',Math.round(clamp(S.gf/cap,0,1)*100)+'%')}},
  info(it){return it('Motor',S.en?(ENG.ready()?'be · terhelés '+Math.round(ENG.ld*100)+'%':'indul…'):'ki')+it('Generátor',(S.gon?(S.gf>1e-6?'be · '+Math.round(GEN.sat()*100)+'% ell.':'üres'):'ki')+' · '+fk(S.gf))}};
 W.PW=PW;
 const st=document.createElement('style');st.textContent=`.tb.sw{position:relative;overflow:hidden;white-space:nowrap}.tb.sw .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:4px;box-shadow:inset 0 0 2px #000}
 .tb.sw.run .led{background:#35d06a;box-shadow:0 0 6px #35d06a}.tb.sw.start .led{background:#ffb020;box-shadow:0 0 6px #ffb020;animation:swb .45s infinite}.tb.sw.bad .led{background:#ff3b2f;box-shadow:0 0 6px #ff3b2f}
 .tb.sw::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:#35d06a;opacity:.85}@keyframes swb{50%{opacity:.25}}`;
-(document.head||document.body).appendChild(st);
+(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
 
 // ================= HANGOK (lustán létrehozott, saját csomópontok) =================
 let AU=null,wasLit=false;
@@ -107,10 +107,10 @@ function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);
  x.fillStyle='rgba(10,8,6,.86)';rr(x,cx-104,y0,208,starting?56:28,8);x.fill();x.strokeStyle='#f0a030';x.lineWidth=1;x.stroke();
- x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.textAlign='left';
+ x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';
  if(starting){x.fillStyle='#f0a030';x.fillText('INDÍTÁSI ELLENŐRZÉS',cx-96,y0+13);
-  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'✔':Math.round(v*100)+'%',cx+70,yy+6)})}
- else{x.fillStyle='#35d06a';x.textAlign='center';x.fillText('✔ KÉSZ – FÚRÁS',cx,y0+18)}
+  [['MOTOR',p.m],['HIDR.',p.h],['FÚRÓ',p.f]].forEach(([n,v],i)=>{const yy=y0+25+i*10;x.fillStyle='#bfb09a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.fillText(n,cx-96,yy+6);x.fillStyle='#2a2118';x.fillRect(cx-56,yy,120,6);x.fillStyle=v>=1?'#35d06a':'#f0a030';x.fillRect(cx-56,yy,120*v,6);x.fillStyle=v>=1?'#35d06a':'#7a6a55';x.fillText(v>=1?'{i:check}':Math.round(v*100)+'%',cx+70,yy+6)})}
+ else{x.fillStyle='#35d06a';x.textAlign='center';x.fillText('{i:check} KÉSZ – FÚRÁS',cx,y0+18)}
  x.restore()}
 if(W.on){
  on('world.back',V=>{try{drawGen(V)}catch(e){}});
@@ -118,7 +118,7 @@ if(W.on){
  on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)PP.s(pr,ERA('d')<2?'s':'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,(Math.random()-.5)*1.6,-1.2-Math.random()*2.2,1.6+Math.random()*1.4)}}});
  on('step',dg=>{GEN.stepped=true;GEN.step(dg)});
  on('sim',real=>{if(S.st==='idle'&&!GEN.stepped)GEN.step(Math.min(real,900));GEN.stepped=false;
-  if(S.st==='idle'&&S.depth<2&&S.gon){GEN.idleT+=real;if(GEN.idleT>300){S.gon=0;msg('⚡ A generátor leállt (a bázison hosszan tétlen volt).')}}else GEN.idleT=0});
+  if(S.st==='idle'&&S.depth<2&&S.gon){GEN.idleT+=real;if(GEN.idleT>300){S.gon=0;msg('{i:bolt} A generátor leállt (a bázison hosszan tétlen volt).')}}else GEN.idleT=0});
  on('frame',dt=>{ENG.flash=Math.max(0,ENG.flash-dt/.9);PW.t+=dt;if(PW.t>=.08){PW.t=0;try{audio()}catch(e){}}});
 }
 })(typeof window!=='undefined'?window:globalThis);

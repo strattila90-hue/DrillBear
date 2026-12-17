@@ -1,5 +1,5 @@
 /* Drill Up – rozsdás alkatrészek hangja: az 1–2. szintű (rozsdatemető / foltozott) alkatrészek mozgás közben recsegnek-nyikorognak.
-   Fúrófej → fémes sikoly, hajtás → nyikorgó csapágy, páncél → recsegő lemez (stick-slip), tartály/raktér → kongó nyögés.
+   Fúrófej -> fémes sikoly, hajtás -> nyikorgó csapágy, páncél -> recsegő lemez (stick-slip), tartály/raktér -> kongó nyögés.
    Minél több és minél rozsdásabb alkatrész, annál gyakoribb. A WebAudio-t csak az első felhasználói érintés után indítja a játék (AC). */
 (function(W){
 'use strict';

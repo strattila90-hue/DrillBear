@@ -17,7 +17,7 @@ W.GMDATA=F({
  PH_SEED:4242,
  // test, díszítés, kosz: a kép bal felső sarka a hajótest-rendszerben (m)
  BODY_X0:-14.6,BODY_Y0:-2.15,
- // páncélszintenkénti színezés (S.u.h 0..9): a Pixi a tint-et SZORZÓKÉNT alkalmazza → fehér + 12% a szint színe (js/lvskin.js LVS.col);
+ // páncélszintenkénti színezés (S.u.h 0..9): a Pixi a tint-et SZORZÓKÉNT alkalmazza -> fehér + 12% a szint színe (js/lvskin.js LVS.col);
  // a kép már a végleges sötét acél, ezért nem sötétítünk tovább (a korábbi sötét tint okozta a "sötét fátylat")
  BODY_TINT:[0xf3e9e4,0xf1eeec,0xf8f4e9,0xf6f7f8,0xf3f6f9,0xe9eaeb,0xf7fdfe,0xe6e7e8,0xf6efff,0xffefe4],
  DIRT_MAX:.9,                // a kosz-réteg (szürke, szorzó keverés; fehér = tiszta) erőssége teljesen sáros gépen (HMUD.v = 1)
@@ -46,7 +46,7 @@ W.GMDATA=F({
  // fúrófej-szintenkénti színezés (S.u.f 0..9): fehér + 30% a szint színe
  HEAD_TINT:[0xe1c9bd,0xdcd6cf,0xeee3c9,0xeaecee,0xe2eaf1,0xc9cacd,0xebfafc,0xc1c2c4,0xe7d8ff,0xffd7ba],
  // izzás: a vágóél hőmérséklete (S.gm.ct, °C) az ironbow skálán (data/bridge.js IRON), erőssége a hő (0..1)
- GLOW_LO_C:150,GLOW_HI_C:1100,GLOW_MIN:.02,GLOW_E0:.2,GLOW_E1:.6,GLOW_BASE:.35,GLOW_IR0:.5, // az ironbow-skála felső fele (vörös → sárga → fehér): izzó fém, nem hőkamera-lila
+ GLOW_LO_C:150,GLOW_HI_C:1100,GLOW_MIN:.02,GLOW_E0:.2,GLOW_E1:.6,GLOW_BASE:.35,GLOW_IR0:.5, // az ironbow-skála felső fele (vörös -> sárga -> fehér): izzó fém, nem hőkamera-lila
 
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
  PAD_PX:4

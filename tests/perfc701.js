@@ -24,11 +24,11 @@ t('PF.show: a #perfC a #stage-be kerül (fps + debug-szöveg egy oszlopban); dep
  const {sb,PF,T}=pf();const D0=sb.document;try{
   const {d,by}=dom(true);sb.document=d;T.S.set.fpsb=1;T.S.set.dbg=1;T.DBG.txt='FPS 30  33.3 ms\nst idle';T.DBG.err='';PF.show();
   const c=by.perfC;ok(c,'létrejött');ok(c.parentNode===by.stage,'a #stage-ben');eq(c.className,'');eq(c.style.display,'flex');eq(by.dbgP.style.display,'block');ok(/^FPS 30/.test(by.dbgP.textContent));ok(/ fps · Q\d/.test(by.fpsB.textContent));
-  T.DBG.err='hiba x';PF.show();ok(/⚠ hiba x$/.test(by.dbgP.textContent),'hibasor');
+  T.DBG.err='hiba x';PF.show();ok(/! hiba x$/.test(by.dbgP.textContent),'hibasor');
   T.S.set.dbg=0;PF.show();eq(by.dbgP.style.display,'none');eq(by.fpsB.style.display,'block');
   T.S.set.fpsb=0;PF.show();eq(c.style.display,'none','mindkettő ki → rejtve');
   const e=dom(false);sb.document=e.d;T.S.set.fpsb=1;T.S.set.dbg=1;T.DBG.err='';PF.show();const c2=e.by.perfC;ok(c2.parentNode===e.d.body,'a body-ban');eq(c2.className,'fx');eq(e.by.dbgP.style.display,'none','más fülön a (nem frissülő) világ-szöveg rejtve');
-  T.DBG.err='hiba y';PF.show();eq(e.by.dbgP.textContent,'⚠ hiba y')}finally{sb.document=D0;T.DBG.err=''}});
+  T.DBG.err='hiba y';PF.show();eq(e.by.dbgP.textContent,'! hiba y')}finally{sb.document=D0;T.DBG.err=''}});
 
 t('CSS: a sarok a lebegő gombsor fölött, érintést nem fog, mozis módban rejtve; a régi jobb felső fixed #fpsB szabály megszűnt',()=>{const c=rd('ui.css');
  ok(/#perfC\{[^}]*position:absolute;[^}]*bottom:calc\(var\(--hb,0px\) \+ 80px\)[^}]*pointer-events:none/.test(c),'#perfC');ok(/body\.cin #perfC\{display:none!important\}/.test(c));

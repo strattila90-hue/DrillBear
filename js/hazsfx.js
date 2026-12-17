@@ -2,9 +2,9 @@
    • A játék meglévő AudioContext-jét használja (az első érintéskor indul); egyetlen, egyszer legyártott 1,5 s-os fehérzaj-puffer,
      képkockánként nincs foglalás. Minden hang rövid, a csomópontok a lejátszás végén (onended) leválnak.
    • Jelzések (lehűlési idővel): kőzetütés-veszély (≥ 0,75: sávszűrt reccs 900 Hz/90 ms + 75 Hz-es puffanás, 2,5 s), kőzetütés
-     (115→32 Hz-es zuhanó szinusz 240 ms + 700→120 Hz-es aluláteresztett zajlöket 280 ms), falösszenyomódás (> 30%: 58/61 Hz-es
-     elhangolt háromszög-nyögés, 5 s → ≥ 75%: 650 Hz-es fémes súrlódás, 3 s), gáz (≥ 300 ppm: 1400/1100 Hz-es kettős sípolás, 3,5 s →
-     ≥ 700 ppm: gyors 1800 Hz-es hármas sípolás + 2600 Hz fölötti sziszegés, 1,8 s), hidraulika (75–95 °C: szelep-sziszegés 1800 Hz, 5 s →
+     (115->32 Hz-es zuhanó szinusz 240 ms + 700->120 Hz-es aluláteresztett zajlöket 280 ms), falösszenyomódás (> 30%: 58/61 Hz-es
+     elhangolt háromszög-nyögés, 5 s -> ≥ 75%: 650 Hz-es fémes súrlódás, 3 s), gáz (≥ 300 ppm: 1400/1100 Hz-es kettős sípolás, 3,5 s ->
+     ≥ 700 ppm: gyors 1800 Hz-es hármas sípolás + 2600 Hz fölötti sziszegés, 1,8 s), hidraulika (75–95 °C: szelep-sziszegés 1800 Hz, 5 s ->
      95 °C fölött éles gőz/olaj-sziszegés 2600 Hz, 2,5 s).
    • Rezgés: csak ha van navigator.vibrate, a játék aktív (nincs főmenü, nem rejtett a lap), nincs „kevesebb mozgás” beállítás és a
      Beállításokban engedélyezett (S.set.hap ≠ 0); legfeljebb 1,5 s-onként.
@@ -13,7 +13,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('hazsfx');
 const num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
-// jelzés → lehűlés (s), rezgésminta
+// jelzés -> lehűlés (s), rezgésminta
 const CUE={rbWarn:{cd:2.5,hap:[25,40,25]},burst:{cd:.5,hap:[90,40,50]},groan:{cd:5,hap:null},pinch:{cd:3,hap:[25,40,25]},
  gasWarn:{cd:3.5,hap:[20,60,20]},gasCrit:{cd:1.8,hap:[20,60,20]},hydWarn:{cd:5,hap:null},hydCrit:{cd:2.5,hap:[30,40,30]}};
 const HSFX={CUE,MAXV:4,voices:0,act:[],last:{},lastHap:-1e9,buf:null,acc:0,now:null,
@@ -21,7 +21,7 @@ const HSFX={CUE,MAXV:4,voices:0,act:[],last:{},lastHap:-1e9,buf:null,acc:0,now:n
  ctx(){try{return typeof AC!=='undefined'&&AC?AC:null}catch(e){return null}},
  vol(){try{return Math.max(0,Math.min(1,num(S.set.vol,60)/100))}catch(e){return 0}},
  active(){try{if(typeof document!=='undefined'&&document.hidden)return false;if(W.GM&&GM.paused())return false;return true}catch(e){return false}},
- // állapot → kívánt jelzések (a magasabb fokozat kiváltja az alacsonyabbat)
+ // állapot -> kívánt jelzések (a magasabb fokozat kiváltja az alacsonyabbat)
  cues(v){const o=[];const rb=num(v.rockBurstRisk,0),cv=num(v.convergencePct,0),gp=num(v.gasPPM,0),ht=num(v.hydraulicTempC,35);
   if(rb>=.75)o.push('rbWarn');if(cv>=75)o.push('pinch');else if(cv>30)o.push('groan');if(gp>=700)o.push('gasCrit');else if(gp>=300)o.push('gasWarn');
   if(ht>95)o.push('hydCrit');else if(ht>75)o.push('hydWarn');return o},

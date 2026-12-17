@@ -1,7 +1,7 @@
 /* DrillUp – a depó felülnézetben (v5.97). A DG.paint helyére lép (az oldalnézeti rajz helyett), ugyanazokkal az állapotokkal:
    DG.sp (kirakodás indul/áll, simítva), DG.bph (szalag), DG.cph (csarnokdaru-ciklus), DG.fs (silók töltöttsége), DEP.trainPhase() (vonat).
-   Elrendezés felülről (méterben, valós méretekkel): csarnok a géppel és futódaruval → szállítószalag → silók + rakodócsúszda →
-   két vágány (a vonat a csúszda alatt áll, jobbra indul) → konténerkikötő gumikerekes kapudaruval és kamionsávval → raktárudvar, iroda, parkoló.
+   Elrendezés felülről (méterben, valós méretekkel): csarnok a géppel és futódaruval -> szállítószalag -> silók + rakodócsúszda ->
+   két vágány (a vonat a csúszda alatt áll, jobbra indul) -> konténerkikötő gumikerekes kapudaruval és kamionsávval -> raktárudvar, iroda, parkoló.
    A gép (depotmach.js) a mozdonnyal azonos hosszú. Széles vásznon a jelenet magassága, keskenyen (telefon) a szélessége a mérvadó.
    Teljesítmény: a mozdulatlan réteg (talaj, utak, vágány, épületek, konténerhalmok, parkoló) gyorsítótárazott kép, csak átméretezéskor /
    szintváltáskor épül újra; képkockánként csak a mozgó elemek rajzolódnak, új objektum nélkül. Kattintható: silók, szalag, mozdony, kocsik. */
@@ -116,13 +116,13 @@ const HP=[];for(let i=0;i<12;i++)HP.push({k:'',x:0,y:0,w:0,h:0,z:0});let hpN=0;
 function hit(k,x,y,w,h,z){if(hpN>=HP.length)return;const o=HP[hpN++];o.k=k;o.x=x;o.y=y;o.w=w;o.h=h;o.z=z;DX.hits.push(o)}
 const BT={s:'',b:'',v:'',m:''},BL={s:-1,b:-1,v:-1,m:-1};
 function badge(x,k,cx,cy,t){let l=1,can=false;try{l=DEP.lvl(k)+1;can=DEP.gain(k)&&!!SV()&&S.cash>=DEP.pAt(k,DEP.lvl(k)+1)}catch(e){}
- if(BL[k]!==l){BL[k]=l;BT[k]='Lv '+l}const pulse=can?(Math.sin(t*5)+1)/2:0;x.font='bold 9.5px sans-serif';const tw=x.measureText(BT[k]).width+(can?12:6),bw=tw+10,bh=15;
+ if(BL[k]!==l){BL[k]=l;BT[k]='Lv '+l}const pulse=can?(Math.sin(t*5)+1)/2:0;x.font='bold 9.5px "IBM Plex Sans",system-ui,sans-serif';const tw=x.measureText(BT[k]).width+(can?12:6),bw=tw+10,bh=15;
  x.save();x.translate(cx,cy);x.fillStyle='rgba(0,0,0,.3)';rr(x,-bw/2+.8,-bh/2+1.4,bw,bh,7.5);x.fill();x.fillStyle='rgba(24,20,16,.94)';rr(x,-bw/2,-bh/2,bw,bh,7.5);x.fill();
  x.strokeStyle=can?(pulse>.5?'rgba(110,235,140,.95)':'rgba(110,235,140,.6)'):'rgba(222,178,92,.9)';x.lineWidth=1.2;x.stroke();
  x.fillStyle=can?'#8ff0a8':'#ffe3a0';x.textBaseline='middle';x.textAlign='left';x.fillText(BT[k],-bw/2+5,.5);
  if(can){x.fillStyle='#6eeb8c';const ax=bw/2-9;x.beginPath();x.moveTo(ax,-4.2-pulse);x.lineTo(ax+4,.4-pulse);x.lineTo(ax-4,.4-pulse);x.fill();x.fillRect(ax-1.2,.4-pulse,2.4,3.6)}x.restore();
  hit(k,cx-Math.max(bw/2,22),cy-Math.max(bh/2,16),Math.max(bw,44),Math.max(bh,32),2)}
-function tag(x,txt,cx,cy){x.font='700 11px "Chakra Petch",system-ui,sans-serif';const w=x.measureText(txt).width+12;x.fillStyle='rgba(20,16,12,.82)';rr(x,cx-w/2,cy-8,w,16,8);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke();x.fillStyle='#ffe3a0';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+.5)}
+function tag(x,txt,cx,cy){x.font='700 11px "JetBrains Mono",ui-monospace,monospace';const w=x.measureText(txt).width+12;x.fillStyle='rgba(20,16,12,.82)';rr(x,cx-w/2,cy-8,w,16,8);x.fill();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=1;x.stroke();x.fillStyle='#ffe3a0';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cx,cy+.5)}
 // ---- éjszakai fény (előre elkészített sprite) ----
 let GLOW=null;function glowSpr(){if(GLOW||!W.document||!document.createElement)return GLOW;try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return null;const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,236,190,1)');q.addColorStop(.25,'rgba(255,214,140,.55)');q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.fillRect(0,0,64,64);GLOW=c}catch(e){}return GLOW}
 function glow(x,gx,gy,r,a){const s=glowSpr();if(!s||a<=0)return;x.globalAlpha=Math.min(1,a);x.drawImage(s,gx-r,gy-r,r*2,r*2);x.globalAlpha=1}
@@ -162,7 +162,7 @@ const DT={err:'',L1:null,key:[0,0,0,0,0,0,0],
   const N=3+lv,LL=LOCO_M[lm],home=Y.chX+WAG_M*.5,trainL=LL+N*WAG_M,xL=home+T.f*(Y.WM-home+trainL+10),mv=T.f>0&&T.f<1,rev=T.p>=.6,wt=lv<2?0:lv<4?1:2;
   for(let i=0;i<N;i++){const X=xL-(i+1)*WAG_M;if(X>Y.WM||X+WAG_L<0)continue;wagon(x,X,Y.tr2,wt,!!T.loaded,i)}
   if(xL<Y.WM)loco(x,xL,Y.tr2,lm,LL,t,mv,rev,lowq);
-  // jelzők: áll → piros, indul → zöld, visszatér → sárga
+  // jelzők: áll -> piros, indul -> zöld, visszatér -> sárga
   {const sc=T.f<=0&&!T.away?'#ff4a3a':(T.away&&!rev?'#5ef08a':'#ffd24a');R(x,hl[0]+hl[2]+1,Y.tr2+2.2,.5,.5,'#1a1b1f');x.fillStyle=sc;x.beginPath();x.arc(hl[0]+hl[2]+1.25,Y.tr2+2.45,.4,0,7);x.arc(Y.WM-6,Y.tr2+2.45,.4,0,7);x.fill()}
   // ---- kikötő: kapudaruk (macska mozog, néha konténerrel), vontatók a sávban, targonca ----
   const lvP=ls+lv+lb,nC=Math.min(3,1+(lvP>5)+(lvP>10)),b0=Y.blk[0],span=Y.lane-b0[1]+6;

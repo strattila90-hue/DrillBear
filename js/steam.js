@@ -1,8 +1,8 @@
-/* Drill Up – kazán és gőzrendszer (fejleszthető: Műhely → „Kazán és gőzrendszer").
-   • Tűz + nyomás: a kazán tüzét kézzel kell etetni (🔥 gomb); a nyomás a tűzből és a terhelésből adódik. Túl kevés nyomás: lassabb gép,
-     túl sok: a szelepet kell nyitni (♨ gomb, nyomva tartva) – különben a páncél sérül, végül a kazán megreped (szivárgás).
+/* Drill Up – kazán és gőzrendszer (fejleszthető: Műhely -> „Kazán és gőzrendszer").
+   • Tűz + nyomás: a kazán tüzét kézzel kell etetni ([flame] gomb); a nyomás a tűzből és a terhelésből adódik. Túl kevés nyomás: lassabb gép,
+     túl sok: a szelepet kell nyitni ([steam] gomb, nyomva tartva) – különben a páncél sérül, végül a kazán megreped (szivárgás).
    • Hallható gép: a „csuffogás" üteme és hangereje a terheléssel és a nyomással változik; a szelep sípol és sziszeg.
-   • Helyszíni javítás (🔧 gomb nyomva tartva): a szivárgás és a leesett lánc a mélyben is megjavítható; a kazán szintjével gyorsabban.
+   • Helyszíni javítás ([wrench] gomb nyomva tartva): a szivárgás és a leesett lánc a mélyben is megjavítható; a kazán szintjével gyorsabban.
    • Látvány: nyomásmérő, lengőkar/lendkerék a gép tetején, gőzfelhők a szelepből, szivárgásból és a kéményből.
    Állapot: S.kz = {p: nyomás (1,0 = névleges), f: tűz 0..1, lk: szivárgás}; S.u.b = kazán-szint. Hiányzó mező pótolódik.
    Offline / hosszú szünet után (≥5 s egy lépésben) semmi sem romlik: a tűz és a nyomás biztonságos értékre áll. */
@@ -34,10 +34,10 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
  spark(a,b,n){if(typeof pr==='undefined'||!Array.isArray(pr))return;for(let i=0;i<n;i++){const[x,y]=STM.wp(a,b);PP.s(pr,'sp',x,y,(Math.random()-.3)*5,-1-Math.random()*4,.3+Math.random()*.4)}},
  // ---- játékos műveletek ----
  stoke(auto){const o=STM.st();if(!o||STM.B()[2]===2)return;if(!auto){if(Date.now()-STM.sc<450)return;STM.sc=Date.now()}
-  if(S.fuel<=1e-6){if(!auto)try{toast('⛽ Nincs mit a tűzre vetni – üres a tank.')}catch(e){}return}
+  if(S.fuel<=1e-6){if(!auto)try{toast('{i:fuel} Nincs mit a tűzre vetni – üres a tank.')}catch(e){}return}
   o.f=cl(o.f+.28,0,1);STM.spark(-6.8,.9,6);STM.puff(-11.15,-2.4,2,{col:'90,90,95',vy:-1.8,r:3,l:1.6});try{clank(auto?.09:.18)}catch(e){}if(!auto&&W.navigator&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
  // automata üzemmód (S.kz.au): magától tüzel és szelepet nyit – a gép felügyelet nélkül (a háttérben, offline) is egyenletesen megy
- auto(v){const o=STM.st();if(!o)return;o.au=v==null?(o.au?0:1):(v?1:0);try{beep(o.au?760:420,.05,.04,'sine');toast(o.au?'🤖 Kazán: AUTOMATA üzem – magától tüzel és szelepet nyit.':'✋ Kazán: kézi üzem.')}catch(e){}try{STM.ui(true)}catch(e){}},
+ auto(v){const o=STM.st();if(!o)return;o.au=v==null?(o.au?0:1):(v?1:0);try{beep(o.au?760:420,.05,.04,'sine');toast(o.au?'{i:auto} Kazán: AUTOMATA üzem – magától tüzel és szelepet nyit.':'{i:hold} Kazán: kézi üzem.')}catch(e){}try{STM.ui(true)}catch(e){}},
  ventDown(){const o=STM.st();if(!o)return;STM.held=1;o.p=Math.max(0,o.p-.05);try{aInit()}catch(e){}},
  ventUp(){STM.held=0},
  repDown(){STM.rh=1;try{aInit()}catch(e){}},
@@ -52,7 +52,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   const Pt=en?o.f*(1.45-.4*L):o.f*.25;o.p+=(Pt-o.p)*cl(dt*.45,0,1);
   // szivárgás: nyomás- és üzemanyag-veszteség, gőzsugár; az intelligens vezérlő magától lezárja
   if(o.lk){o.p=Math.max(0,o.p-.06*dt);if(S.fuel>0)S.fuel*=1-.0003*dt;STM.pf-=dt;if(STM.pf<=0){STM.pf=.18;STM.puff(-6.2,.6,1,{vy:-1.6,sp:1.6,r:2.5,l:.9,col:'210,215,225'})}
-   if(B[4]){STM.sl+=dt;if(STM.sl>10){STM.sl=0;o.lk=0;try{msg('🤖 Az intelligens kazánvezérlő lezárta a szivárgást.',true)}catch(e){}}}else STM.sl=0}
+   if(B[4]){STM.sl+=dt;if(STM.sl>10){STM.sl=0;o.lk=0;try{msg('{i:auto} Az intelligens kazánvezérlő lezárta a szivárgást.',true)}catch(e){}}}else STM.sl=0}
   else STM.sl=0;
   // szelepek: kézi (nyomva tartva), biztonsági túlnyomás-szelep, nyomásszabályozó
   STM.ast=(STM.ast||0)-dt;if(o.au&&en&&B[2]<2&&o.f<.42&&!o.lk&&STM.ast<=0){STM.ast=1.1;STM.stoke(true)}
@@ -62,15 +62,15 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   if(vent>0&&o.p>.05){o.p=Math.max(0,o.p-vent*dt);STM.vl+=(1-STM.vl)*Math.min(1,dt*10);if(Math.random()<dt*14)STM.puff(-9.4,-2.4,1,{vy:-3.2,sp:1.4,r:4+Math.random()*3,l:1.5})}
   else STM.vl+=(0-STM.vl)*Math.min(1,dt*6);
   // túlnyomás: figyelmeztetés, sérülés, repedés (csak biztonsági szelep nélkül lehetséges)
-  if(o.p>1.05&&B[1]<1){STM.al-=dt;if(STM.al<=0){STM.al=1.4;try{beep(1100,.12,.07,'square')}catch(e){}if(!STM.warned){STM.warned=1;try{toast('♨ Túl magas a kazánnyomás – nyisd a szelepet (♨ gomb, nyomva tartva)!')}catch(e){}}}}
+  if(o.p>1.05&&B[1]<1){STM.al-=dt;if(STM.al<=0){STM.al=1.4;try{beep(1100,.12,.07,'square')}catch(e){}if(!STM.warned){STM.warned=1;try{toast('{i:steam} Túl magas a kazánnyomás – nyisd a szelepet ({i:steam} gomb, nyomva tartva)!')}catch(e){}}}}
   if(o.p<.95)STM.warned=0;
   if(o.p>1.25&&B[1]<1&&S.hp>5)S.hp=Math.max(5,S.hp-(o.p-1.25)*6*dt);
-  if(o.p>=1.4&&B[1]<1){o.p=.5;o.lk=1;if(S.hp>5)S.hp=Math.max(5,S.hp-6);STM.puff(-8,-1.5,10,{vy:-3,sp:4,r:6,l:1.6});STM.spark(-8,-1.5,12);try{msg('💥 A kazán megrepedt a túlnyomástól! Szivárog – javítsd (🔧 gomb), és tarts szelepet.',true);alarm3&&alarm3()}catch(e){}}
+  if(o.p>=1.4&&B[1]<1){o.p=.5;o.lk=1;if(S.hp>5)S.hp=Math.max(5,S.hp-6);STM.puff(-8,-1.5,10,{vy:-3,sp:4,r:6,l:1.6});STM.spark(-8,-1.5,12);try{msg('{i:blast} A kazán megrepedt a túlnyomástól! Szivárog – javítsd ({i:wrench} gomb), és tarts szelepet.',true);alarm3&&alarm3()}catch(e){}}
   // kémény: a nyomással és a terheléssel arányos füst
   if(en&&Math.random()<dt*(2+8*L*o.p)){STM.puff(-11.15,-2.4,1,{vy:-2.2,sp:.8,r:3,l:1.8,col:o.f>.5?'150,150,155':'80,80,86'})}
   // helyszíni javítás: nyomva tartva fut az idő, elengedve gyorsan visszacsúszik
   const nd=STM.need();if(STM.rh&&nd>0){STM.rp+=dt;STM.rcl=(STM.rcl||0)-dt;if(STM.rcl<=0){STM.rcl=.45;try{clank(.14)}catch(e){}STM.spark(-6.2,.6,3)}
-   if(STM.rp>=nd){STM.rp=0;if(o.lk){o.lk=0;try{msg('🔧 A szivárgást elzártad a mélyben is.',true)}catch(e){}}else if(STM.chain()){try{DMG.st().t=0;msg('🔧 A láncot visszatetted – a gép újra teljes sebességgel megy.',true)}catch(e){}}}}
+   if(STM.rp>=nd){STM.rp=0;if(o.lk){o.lk=0;try{msg('{i:wrench} A szivárgást elzártad a mélyben is.',true)}catch(e){}}else if(STM.chain()){try{DMG.st().t=0;msg('{i:wrench} A láncot visszatetted – a gép újra teljes sebességgel megy.',true)}catch(e){}}}}
   else STM.rp=Math.max(0,STM.rp-dt*2)},
  // hosszú szünet / háttérben futás után: biztonságos állapot
  away(){const o=STM.st();if(!o)return;o.f=Math.max(o.f,.6);o.p=cl(o.p,.3,.95);STM.held=0;STM.rh=0;STM.rp=0},
@@ -85,10 +85,10 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   if(run&&STM.ch<=0){const L=STM.load(),pw=.4+.6*cl(o.p/.8,0,1);STM.ch=(.62-.4*L)*(ERA('d')>=2?.8:1);
    A.ch.fl.frequency.setValueAtTime((ERA('d')>=2?150:230)+130*L*pw,t);A.ch.g.gain.cancelScheduledValues(t);A.ch.g.gain.setValueAtTime(0,t);A.ch.g.gain.linearRampToValueAtTime((.1+.2*L)*pw*v,t+.025);A.ch.g.gain.exponentialRampToValueAtTime(.001,t+.16)}
   else if(!run&&STM.ch<=0)STM.ch=.3},
- // ---- kezelőfelület: kerek gombok a játéktér bal alsó részén (a 🎬 👁 📖 🎓 gombok után, 184 px-től) ----
+ // ---- kezelőfelület: kerek gombok a játéktér bal alsó részén (a [film] [eye] [book] [cap] gombok után, 184 px-től) ----
  btns(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;if(STM.ui())return;
-  if(!document.getElementById('stmF')){const mk=(id,ic,lab,l)=>{const b=document.createElement('button');b.id=id;b.className='stmb';b.setAttribute('aria-label',lab);b.textContent=ic;b.style.left=l+'px';st.appendChild(b);return b};
-   const f=mk('stmF','🔥','Tüzelés',184),v=mk('stmV','♨','Szelep (nyomva tartva)',228),r=mk('stmR','🔧','Javítás (nyomva tartva)',272);
+  if(!document.getElementById('stmF')){const mk=(id,ic,lab,l)=>{const b=document.createElement('button');b.id=id;b.className='du-btn du-btn--secondary du-btn--icon du-btn--compact stmb';b.setAttribute('aria-label',lab);b.textContent=ic;b.style.left=l+'px';st.appendChild(b);return b};
+   const f=mk('stmF','{i:flame}','Tüzelés',184),v=mk('stmV','{i:steam}','Szelep (nyomva tartva)',228),r=mk('stmR','{i:wrench}','Javítás (nyomva tartva)',272);
    const ev=(b,dn,up)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(x){}dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();up()}))};
    ev(f,()=>STM.stoke(),()=>{});ev(v,()=>STM.ventDown(),()=>STM.ventUp());ev(r,()=>STM.repDown(),()=>STM.repUp())}
   const on=STM.active()&&!(W.CIN&&CIN.on),o=STM.st(),B=STM.B(),f=document.getElementById('stmF'),v=document.getElementById('stmV'),r=document.getElementById('stmR');
@@ -98,9 +98,9 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
  W:null,
  ui(force){if(typeof document==='undefined'||!document.getElementById)return false;const st=document.getElementById('stage');if(!st)return false;let w=document.getElementById('kzW');
   if(!w){w=document.createElement('div');w.id='kzW';w.className='kzw';
-   w.innerHTML='<div class="kzh"><span class="kzt">♨ KAZÁN</span><b id="kzP">–</b><button class="kzx" aria-label="Bezár">✕</button></div>'+
+   w.innerHTML='<div class="kzh"><span class="kzt">{i:steam} KAZÁN</span><b id="kzP">–</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact kzx" aria-label="Bezár">{i:close}</button></div>'+
     '<div class="kzb"><canvas id="kzD" width="128" height="128"></canvas><div class="kzr"><div class="kzl"><span>TŰZ</span><em id="kzFL"></em></div><div class="kzf"><i id="kzF"></i></div><div class="kzs" id="kzS"></div></div></div>'+
-    '<div class="kzbt"><button id="kzBF" class="kzk"><span>🔥</span>Tüzel</button><button id="kzBV" class="kzk"><span>♨</span>Szelep</button><button id="kzBR" class="kzk"><span>🔧</span>Javít</button><button id="kzBA" class="kzk kza"><i></i>AUTO</button></div>';
+    '<div class="kzbt"><button id="kzBF" class="du-btn du-btn--secondary du-btn--compact kzk"><span>{i:flame}</span>Tüzel</button><button id="kzBV" class="du-btn du-btn--secondary du-btn--compact kzk"><span>{i:steam}</span>Szelep</button><button id="kzBR" class="du-btn du-btn--secondary du-btn--compact kzk"><span>{i:wrench}</span>Javít</button><button id="kzBA" class="du-btn du-btn--secondary du-btn--compact kzk kza"><i></i>AUTO</button></div>';
    st.appendChild(w);
    const ev=(id,dn,up)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('dn');dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();b.classList.remove('dn');up&&up()}))};
    ev('kzBF',()=>STM.stoke());ev('kzBV',()=>STM.ventDown(),()=>STM.ventUp());ev('kzBR',()=>STM.repDown(),()=>STM.repUp());ev('kzBA',()=>STM.auto());
@@ -115,7 +115,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
   document.getElementById('kzF').style.width=Math.round(o.f*100)+'%';
   const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL._s!==fl){FL._s=fl;FL.textContent=fl}
-  const hot=o.p>1.05&&B[1]<1,hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:hot?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2||o.au?'Melegszik…':'Hideg – tüzelj 🔥','#6cc4ff']:['Optimális – teljes teljesítmény','#7cf09a'];
+  const hot=o.p>1.05&&B[1]<1,hint=o.lk?['Szivárgás – tartsd a {i:wrench} gombot','#ff5a45']:hot?['Túl magas – tartsd a {i:steam} gombot','#ff9a30']:o.p<.45?[B[2]===2||o.au?'Melegszik…':'Hideg – tüzelj {i:flame}','#6cc4ff']:['Optimális – teljes teljesítmény','#7cf09a'];
   const Sx=document.getElementById('kzS');if(Sx._s!==hint[0]){Sx._s=hint[0];Sx.textContent=hint[0]}Sx.style.color=hint[1];/* a forrásszöveghez hasonlít (angolul a DOM már a fordítást tartalmazza) */
   w.classList.toggle('alarm',!!(hot||o.lk));
   const bF=document.getElementById('kzBF'),bV=document.getElementById('kzBV'),bR=document.getElementById('kzBR'),bA=document.getElementById('kzBA'),flt=STM.faults();
@@ -131,9 +131,9 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   g=x.createRadialGradient(-R*.2,-R*.25,R*.05,0,0,R*.8);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#d9ceb4');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.8,0,7);x.fill();
   const A0=Math.PI*.75,AS=Math.PI*1.5,ang=f=>A0+AS*f;
   x.lineWidth=R*.09;x.strokeStyle='#cf3b2a';x.beginPath();x.arc(0,0,R*.66,ang(1.05/1.5),ang(1));x.stroke();x.strokeStyle='#3f9a4c';x.beginPath();x.arc(0,0,R*.66,ang(.6/1.5),ang(1/1.5));x.stroke();
-  x.strokeStyle='#2a2118';x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(R*.2)+'px "Chakra Petch",system-ui,sans-serif';
+  x.strokeStyle='#2a2118';x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(R*.2)+'px "JetBrains Mono",ui-monospace,monospace';
   for(let i=0;i<=24;i+=2){const a=ang(i/24),big=i%8===0;x.lineWidth=big?R*.045:R*.025;x.beginPath();x.moveTo(Math.cos(a)*R*.76,Math.sin(a)*R*.76);x.lineTo(Math.cos(a)*R*(big?.6:.68),Math.sin(a)*R*(big?.6:.68));x.stroke();if(big)x.fillText(String(i),Math.cos(a)*R*.46,Math.sin(a)*R*.46)}
-  x.font=Math.round(R*.15)+'px system-ui,sans-serif';x.fillText('bar',0,R*.42);
+  x.font=Math.round(R*.15)+'px "IBM Plex Sans",system-ui,sans-serif';x.fillText('bar',0,R*.42);
   const a=ang(v);x.save();x.rotate(a);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=R*.06;x.shadowOffsetY=R*.03;x.fillStyle='#1b1410';x.beginPath();x.moveTo(-R*.14,-R*.035);x.lineTo(R*.72,0);x.lineTo(-R*.14,R*.035);x.closePath();x.fill();x.restore();
   g=x.createRadialGradient(-R*.03,-R*.03,0,0,0,R*.12);g.addColorStop(0,'#f2d38a');g.addColorStop(1,'#6a4612');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.11,0,7);x.fill();
   x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.ellipse(-R*.2,-R*.35,R*.45,R*.2,-.5,0,7);x.fill()},
@@ -145,12 +145,12 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
  hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hb=STM.leftBot(),X=6,Y=hb>0?hb+6:104,w=122,h=58;
   if(W.PN)PN.reg('kz',X,Y,w,h);
   const hot=o.p>1.05&&B[1]<1,bl=(hot||o.lk)&&Math.floor(V.ts/280)%2===0;x.save();x.fillStyle='rgba(8,10,12,.97)';x.strokeStyle=bl?'#ff4a3a':'rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill();x.stroke();
-  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 9px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#cdbfa8';x.fillText('♨ KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px "Chakra Petch",system-ui,sans-serif';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
+  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#cdbfa8';x.fillText('{i:steam} KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
   const bx=X+8,bw=w-16;x.fillStyle='#2a2118';x.fillRect(bx,Y+19,bw,6);const pw=bw*cl(o.p/1.5,0,1);x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#5ab0e8':'#58e07c';x.fillRect(bx,Y+19,pw,6);
   x.fillStyle='rgba(255,255,255,.85)';x.fillRect(bx+bw/1.5-.5,Y+17,1,10); // névleges határ
-  x.fillStyle='#bfb09a';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.textAlign='left';x.fillText(B[2]===2?'TŰZ · AUTO':'TŰZ',bx,Y+37);x.fillStyle='#2a2118';x.fillRect(bx+(B[2]===2?52:24),Y+31,bw-(B[2]===2?52:24),6);x.fillStyle=o.f<.2?'#ff5a45':'#ff9a30';x.fillRect(bx+(B[2]===2?52:24),Y+31,(bw-(B[2]===2?52:24))*o.f,6);
-  if(STM.faults()){x.textAlign='right';x.font='11px system-ui,"Segoe UI",Roboto,sans-serif';x.fillStyle='#fff';x.fillText((o.lk?'💧':'')+(STM.chain()?'⛓':''),X+w-8,Y+38)}
-  {const hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:o.p>1.05&&B[1]<1?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2?'Melegszik…':'Hideg – etesd a tüzet 🔥','#5ab0e8']:['Optimális – teljes teljesítmény','#58e07c'];x.textAlign='left';x.font='9px system-ui,"Segoe UI",Roboto,sans-serif';x.fillStyle=hint[1];x.fillText(hint[0],bx,Y+52)}
+  x.fillStyle='#bfb09a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='left';x.fillText(B[2]===2?'TŰZ · AUTO':'TŰZ',bx,Y+37);x.fillStyle='#2a2118';x.fillRect(bx+(B[2]===2?52:24),Y+31,bw-(B[2]===2?52:24),6);x.fillStyle=o.f<.2?'#ff5a45':'#ff9a30';x.fillRect(bx+(B[2]===2?52:24),Y+31,(bw-(B[2]===2?52:24))*o.f,6);
+  if(STM.faults()){x.textAlign='right';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle='#fff';x.fillText((o.lk?'{i:drop}':'')+(STM.chain()?'{i:chain}':''),X+w-8,Y+38)}
+  {const hint=o.lk?['Szivárgás – tartsd a {i:wrench} gombot','#ff5a45']:o.p>1.05&&B[1]<1?['Túl magas – tartsd a {i:steam} gombot','#ff9a30']:o.p<.45?[B[2]===2?'Melegszik…':'Hideg – etesd a tüzet {i:flame}','#5ab0e8']:['Optimális – teljes teljesítmény','#58e07c'];x.textAlign='left';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle=hint[1];x.fillText(hint[0],bx,Y+52)}
   x.restore()},
  // ---- látvány a gép testén (helyi méter-koordináták): lendkerék + lengőkar + nyomásmérő ----
  mach(x,o){const k=S.kz;if(!k)return;const act=o.act,ph=o.ph||0,ts=o.ts||0,run=S.en?1:0,a=act?ph*6:(run?ts/240:0),lv=STM.lv(),p=k.p;
@@ -168,12 +168,12 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   // szelep-kerék (a magasabb szintű kazánon biztonsági szelep: piros sapka)
   x.fillStyle=lv>=1?'#c0392b':'#8a8d92';x.beginPath();x.arc(-9.4,-2.12,.12,0,7);x.fill();
   x.restore()},
- afterBuy(k){if(k!=='b')return;try{const B=STM.B();msg('♨ Új kazán: '+B[0]+'.',true)}catch(e){}}};
+ afterBuy(k){if(k!=='b')return;try{const B=STM.B();msg('{i:steam} Új kazán: '+B[0]+'.',true)}catch(e){}}};
 W.STM=STM;
 if(W.on){
  on('sim',real=>{try{if(real>=5)STM.away();else STM.step(Math.min(real,1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
  on('frame',dt=>{try{STM.bt+=dt;if(STM.bt>.25){STM.bt=0;STM.btns()}STM.dt2=(STM.dt2||0)+dt;if(STM.dt2>.08){STM.dt2=0;STM.dial(performance.now())}STM.aud(Math.min(dt,.1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
  on('hud',V=>{try{STM.hud(V)}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
 }
-if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.kz)PN.NAMES.kz=['♨','Kazán-kijelző'];STM.st()}catch(e){}},0);
+if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.kz)PN.NAMES.kz=['{i:steam}','Kazán-kijelző'];STM.st()}catch(e){}},0);
 })(typeof window!=='undefined'?window:globalThis);

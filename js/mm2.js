@@ -48,7 +48,7 @@ const IC={
 
 /* ---------- stílus (csak a #mm.v3-ra hat) ---------- */
 const CSS=`
-#mm.v3{padding:0!important;display:block!important;overflow:hidden!important;background:#0d0a08;font-family:'Rajdhani','Chakra Petch',system-ui,sans-serif;color:#efe9df}
+#mm.v3{padding:0!important;display:block!important;overflow:hidden!important;background:#0d0a08;font-family:var(--font-body);color:#efe9df}
 #mm.v3 #mc{position:absolute;inset:0;width:100%;height:100%;opacity:1}
 #mm.v3 button:not(.st):not(.m3go){background:none}
 #mm.v3 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -84,8 +84,8 @@ const CSS=`
 @keyframes m3spin{to{transform:rotate(360deg)}}
 @keyframes m3blip{0%,100%{opacity:0}8%{opacity:1}40%{opacity:.15}}
 .m3dp{margin-left:calc(var(--u)*-2.6);padding:calc(var(--u)*1.2) calc(var(--u)*2.4) calc(var(--u)*1.2) calc(var(--u)*3.6);min-width:0;flex:1;max-width:calc(var(--u)*66);clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - var(--u)*3) 100%,0 100%);border-radius:calc(var(--u)*1.2) calc(var(--u)*1.2) 0 calc(var(--u)*1.2)}
-.m3dl{display:block;font:700 calc(var(--u)*3.6)/1.08 'Rajdhani',system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9e2d6;text-shadow:0 1px 0 #000}
-.m3dl.l2{font-size:calc(var(--u)*3.05);color:#cfc5b6;margin-top:calc(var(--u)*.3)}
+.m3dl{display:block;font:700 calc(var(--u)*3.6)/1.08 var(--font-body);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9e2d6;text-shadow:0 1px 0 #000}
+.m3dl.l2{font-size:max(var(--text-xs),calc(var(--u)*3.05));color:#cfc5b6;margin-top:calc(var(--u)*.3)}
 .m3dl b{color:#ffcf6a;font-weight:700}.m3dl.l2 b{color:#efe6d6}
 .m3seg{display:flex;gap:calc(var(--u)*.55);margin-top:calc(var(--u)*1);height:calc(var(--u)*1.5);width:78%}
 .m3seg span{flex:1;transform:skewX(-28deg);background:#2b2622;border:1px solid #000}
@@ -93,10 +93,10 @@ const CSS=`
 .m3seg span.sc{animation:m3sp 1.4s ease-in-out infinite}@keyframes m3sp{50%{filter:brightness(1.45)}}
 .m3co{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.3) calc(var(--u)*2.2);height:calc(var(--u)*8.6)}
 .m3co svg{width:calc(var(--u)*4.8);height:calc(var(--u)*4.8);filter:drop-shadow(0 0 4px rgba(255,190,60,.5))}
-.m3co b{font:700 calc(var(--u)*3.8)/1 'Rajdhani',system-ui,sans-serif;color:#ffcf6a;text-shadow:0 0 8px rgba(255,170,40,.35),0 1px 0 #000;white-space:nowrap}
+.m3co b{font:700 calc(var(--u)*3.8)/1 var(--font-body);color:#ffcf6a;text-shadow:0 0 8px rgba(255,170,40,.35),0 1px 0 #000;white-space:nowrap}
 .m3t{position:relative;text-align:center;margin-top:calc(var(--u)*5.5);user-select:none;z-index:1}
 .m3t::before{content:"";position:absolute;left:-10%;right:-10%;top:-10%;bottom:-18%;z-index:-1;background:radial-gradient(closest-side,rgba(8,5,3,.62),rgba(8,5,3,.35) 60%,transparent);pointer-events:none}
-.m3lg{position:relative;display:inline-block;margin:0;font:900 calc(var(--u)*14.6)/.95 'Orbitron','Chakra Petch',system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap}
+.m3lg{position:relative;display:inline-block;margin:0;font:900 calc(var(--u)*14.6)/.95 var(--font-display);letter-spacing:.01em;white-space:nowrap}
 .m3lg>span{display:block}
 .m3lg span,.m3sub span{text-shadow:none!important}
 .m3lg .mt{color:transparent;-webkit-text-stroke:calc(var(--u)*.35) #1c1915;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(180deg,#f2f1ec 0%,#c8c6c0 22%,#8d8a84 44%,#5d5a55 50%,#a19d96 60%,#d3cfc6 74%,#7a756d 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(var(--u)*.5) 0 #0e0c0a) drop-shadow(0 calc(var(--u)*1.1) 0 #2b2620) drop-shadow(0 0 calc(var(--u)*2.4) rgba(255,110,20,.45))}
@@ -108,40 +108,40 @@ const CSS=`
 .m3lg::after{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:30%;background:radial-gradient(50% 60% at 50% 50%,rgba(255,110,20,.45),transparent 70%);filter:blur(calc(var(--u)*1.8));z-index:-1;animation:m3lava 3.2s ease-in-out infinite}
 .m3sub{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);margin-top:calc(var(--u)*2.6)}
 .m3sub::before,.m3sub::after{content:"";height:calc(var(--u)*.55);flex:0 1 calc(var(--u)*13);border-radius:9px;background:linear-gradient(90deg,transparent,#c99232 30%,#ffe3a0 50%,#c99232 70%,transparent);box-shadow:0 0 8px rgba(255,180,60,.5)}
-.m3sub span{white-space:nowrap;font:800 calc(var(--u)*6)/1 'Orbitron','Chakra Petch',system-ui,sans-serif;letter-spacing:.16em;margin-right:-.16em;color:transparent;background:linear-gradient(180deg,#fff6d6 0%,#f7cf74 35%,#d08a24 60%,#ffd98a 80%,#a86812 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 #3a2508) drop-shadow(0 0 calc(var(--u)*1.6) rgba(255,160,40,.45))}
-.m3tag{margin-top:calc(var(--u)*3.2);font:700 calc(var(--u)*4.7)/1.1 'Rajdhani',system-ui,sans-serif;letter-spacing:.02em;color:#f4efe6;text-shadow:0 2px 4px #000,0 0 10px rgba(0,0,0,.9)}
+.m3sub span{white-space:nowrap;font:800 calc(var(--u)*6)/1 var(--font-display);letter-spacing:.16em;margin-right:-.16em;color:transparent;background:linear-gradient(180deg,#fff6d6 0%,#f7cf74 35%,#d08a24 60%,#ffd98a 80%,#a86812 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 #3a2508) drop-shadow(0 0 calc(var(--u)*1.6) rgba(255,160,40,.45))}
+.m3tag{margin-top:calc(var(--u)*3.2);font:700 calc(var(--u)*4.7)/1.1 var(--font-body);letter-spacing:.02em;color:#f4efe6;text-shadow:0 2px 4px #000,0 0 10px rgba(0,0,0,.9)}
 .m3sp{flex:1;min-height:calc(var(--u)*6)}
 .m3c{display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
-.m3go{position:relative;display:block;width:100%;padding:calc(var(--u)*.95)!important;border-radius:calc(var(--u)*2);background:linear-gradient(160deg,#fff0bf 0%,#d9a446 18%,#7e5212 38%,#f5cf7a 55%,#9a6514 76%,#ffe3a0 100%)!important;box-shadow:0 0 0 1px #2a1a05,0 0 calc(var(--u)*4) rgba(255,170,40,.45),0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.7);animation:m3pulse 2.4s ease-in-out infinite}
+.m3go{position:relative;display:block;width:100%;padding:calc(var(--u)*.95);border-radius:calc(var(--u)*2);background:linear-gradient(160deg,#fff0bf 0%,#d9a446 18%,#7e5212 38%,#f5cf7a 55%,#9a6514 76%,#ffe3a0 100%);box-shadow:0 0 0 1px #2a1a05,0 0 calc(var(--u)*4) rgba(255,170,40,.45),0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.7);animation:m3pulse 2.4s ease-in-out infinite}
 @keyframes m3pulse{50%{box-shadow:0 0 0 1px #2a1a05,0 0 calc(var(--u)*8) rgba(255,180,50,.75),0 calc(var(--u)*1.2) calc(var(--u)*3) rgba(0,0,0,.7)}}
 .m3go .m3gi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);border-radius:calc(var(--u)*1.3);height:calc(var(--u)*17.6);overflow:hidden;
  background:radial-gradient(circle at calc(var(--u)*2.2) calc(var(--u)*2.2),#ffe9b0 0 calc(var(--u)*.45),#5a3a0c calc(var(--u)*.65),transparent calc(var(--u)*.85)),radial-gradient(circle at calc(100% - var(--u)*2.2) calc(var(--u)*2.2),#ffe9b0 0 calc(var(--u)*.45),#5a3a0c calc(var(--u)*.65),transparent calc(var(--u)*.85)),radial-gradient(circle at calc(var(--u)*2.2) calc(100% - var(--u)*2.2),#ffe9b0 0 calc(var(--u)*.45),#5a3a0c calc(var(--u)*.65),transparent calc(var(--u)*.85)),radial-gradient(circle at calc(100% - var(--u)*2.2) calc(100% - var(--u)*2.2),#ffe9b0 0 calc(var(--u)*.45),#5a3a0c calc(var(--u)*.65),transparent calc(var(--u)*.85)),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),linear-gradient(180deg,#b9842e 0%,#8b5d1a 45%,#6b440f 55%,#8a5a16 100%);
  box-shadow:inset 0 2px 0 rgba(255,240,200,.5),inset 0 -3px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(60,35,5,.8)}
 .m3go .m3gi::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.28),transparent);animation:m3shine 3.6s ease-in-out infinite}
 @keyframes m3shine{0%,55%{left:-40%}100%{left:110%}}
-.m3go .t{display:flex;align-items:center;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*8.2)/1 'Chakra Petch','Rajdhani',system-ui,sans-serif;letter-spacing:.03em;color:#ffd86b;text-shadow:0 calc(var(--u)*.35) 0 #3d2504,0 0 calc(var(--u)*2.5) rgba(255,200,80,.55);-webkit-text-stroke:calc(var(--u)*.15) #4a2d06}
+.m3go .t{display:flex;align-items:center;gap:calc(var(--u)*2.2);font:700 calc(var(--u)*8.2)/1 var(--font-display);letter-spacing:.03em;color:#ffd86b;text-shadow:0 calc(var(--u)*.35) 0 #3d2504,0 0 calc(var(--u)*2.5) rgba(255,200,80,.55);-webkit-text-stroke:calc(var(--u)*.15) #4a2d06}
 .m3go .t svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);filter:drop-shadow(0 calc(var(--u)*.35) 0 #3d2504)}
-.m3go .s{font:600 calc(var(--u)*3.55)/1 'Rajdhani',system-ui,sans-serif;color:#fbe9c5;text-shadow:0 1px 2px #2a1703}
+.m3go .s{font:600 calc(var(--u)*3.55)/1 var(--font-body);color:#fbe9c5;text-shadow:0 1px 2px #2a1703}
 .m3go:active .in{box-shadow:inset 0 3px 10px rgba(0,0,0,.55),inset 0 0 0 1px rgba(60,35,5,.8)}
 .m3g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u)*2.4)}
 .m3b{display:flex;align-items:center;gap:calc(var(--u)*2.4);height:calc(var(--u)*13.8);padding:0 calc(var(--u)*3)!important;text-align:left;min-width:0}
 .m3b svg{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*7);filter:drop-shadow(0 0 calc(var(--u)*1.2) rgba(255,150,30,.45))}
-.m3b span{min-width:0;font:700 calc(var(--u)*4.5)/1.02 'Chakra Petch','Rajdhani',system-ui,sans-serif;letter-spacing:.02em;color:#f3ede3;text-shadow:0 1px 0 #000;text-transform:uppercase}
+.m3b span{min-width:0;font:700 calc(var(--u)*4.5)/1.02 var(--font-display);letter-spacing:.02em;color:#f3ede3;text-shadow:0 1px 0 #000;text-transform:uppercase}
 .m3p{padding:calc(var(--u)*2.6) calc(var(--u)*5) calc(var(--u)*2.4);text-align:center}
-.m3p h3{margin:0;font:700 calc(var(--u)*4.7)/1 'Chakra Petch','Rajdhani',system-ui,sans-serif;color:#ffcf6a;letter-spacing:.03em;text-shadow:0 0 calc(var(--u)*1.6) rgba(255,170,40,.4)}
+.m3p h3{margin:0;font:700 calc(var(--u)*4.7)/1 var(--font-display);color:#ffcf6a;letter-spacing:.03em;text-shadow:0 0 calc(var(--u)*1.6) rgba(255,170,40,.4)}
 .m3bar{position:relative;height:calc(var(--u)*3.2);margin:calc(var(--u)*2.2) 0 calc(var(--u)*1.8);border-radius:99px;background:#0d0c0b;border:1px solid #4a4540;box-shadow:inset 0 2px 4px rgba(0,0,0,.8);overflow:hidden}
 .m3bar i{position:absolute;left:0;top:0;bottom:0;min-width:calc(var(--u)*2.4);border-radius:99px;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 calc(var(--u)*1.3),transparent calc(var(--u)*1.3) calc(var(--u)*2.6)),linear-gradient(180deg,#ffe08a,#f39b1f 55%,#b2600c);background-size:calc(var(--u)*3.68) 100%,100% 100%;box-shadow:0 0 10px rgba(255,160,40,.6);animation:m3str 1s linear infinite}
 .m3bar i::after{content:"";position:absolute;right:0;top:-30%;bottom:-30%;width:calc(var(--u)*1.2);background:#fff3c8;filter:blur(2px);opacity:.85}
 @keyframes m3str{to{background-position:calc(var(--u)*3.68) 0,0 0}}
-.m3p p{margin:0;font:600 calc(var(--u)*3.8)/1 'Rajdhani',system-ui,sans-serif;color:#d9d0c3}
+.m3p p{margin:0;font:600 calc(var(--u)*3.8)/1 var(--font-body);color:#d9d0c3}
 .m3e{display:flex;align-items:center;gap:calc(var(--u)*2);min-height:calc(var(--u)*8.4);padding:calc(var(--u)*1.3) calc(var(--u)*3.4);border-radius:calc(var(--u)*1.3)}
 .m3e svg{flex:none;width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)}
-.m3e .x{font:600 calc(var(--u)*3.45)/1.12 'Rajdhani',system-ui,sans-serif;color:#e6dfd3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.m3e .x{font:600 calc(var(--u)*3.45)/1.12 var(--font-body);color:#e6dfd3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .m3e .x i{font-style:normal;color:#f3a531;margin:0 .3em}
 .m3f{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--u)*.6)}
 .m3r{width:calc(var(--u)*11.6);height:calc(var(--u)*11.6);border-radius:calc(var(--u)*2);display:grid!important;place-items:center;flex:none;padding:0!important}
 .m3r svg{width:calc(var(--u)*6);height:calc(var(--u)*6)}
-.m3v{display:flex;align-items:center;gap:calc(var(--u)*1.4);font:600 calc(var(--u)*3.5)/1 'Rajdhani',system-ui,sans-serif!important;color:#cfc6b8!important;text-shadow:0 1px 2px #000;padding:calc(var(--u)*1.5)!important}
+.m3v{display:flex;align-items:center;gap:calc(var(--u)*1.4);font:600 calc(var(--u)*3.5)/1 var(--font-body)!important;color:#cfc6b8!important;text-shadow:0 1px 2px #000;padding:calc(var(--u)*1.5)!important}
 .m3v svg{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}.m3v.up{color:#ffcf6a!important}
 /* modál */
 .m3w{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--u)*3);background:rgba(5,3,2,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -150,43 +150,43 @@ const CSS=`
 @keyframes m3in{from{transform:translateY(8%) scale(.98);opacity:0}}
 .m3mh{display:flex;align-items:center;gap:calc(var(--u)*2.4);padding:calc(var(--u)*3.4) calc(var(--u)*4) calc(var(--u)*2.6);border-bottom:1px solid #4d463e}
 .m3mh svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}
-.m3mh h2{flex:1;margin:0;font:700 calc(var(--u)*5.6)/1 'Chakra Petch','Rajdhani',system-ui,sans-serif;letter-spacing:.04em;color:#ffcf6a;text-transform:uppercase;text-shadow:0 0 10px rgba(255,170,40,.35)}
-.m3x{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:calc(var(--u)*1.6);display:grid!important;place-items:center;font:700 calc(var(--u)*5)/1 'Rajdhani',sans-serif!important;color:#e8dccb!important;background:linear-gradient(#3b3836,#1e1d1c)!important;border:1px solid #5a534a!important}
-.m3mb{padding:calc(var(--u)*3.2) calc(var(--u)*4) calc(var(--u)*4.2);overflow:auto;font:500 calc(var(--u)*4)/1.35 'Rajdhani',system-ui,sans-serif;color:#e4dccf;scrollbar-width:thin;scrollbar-color:#7a5a2c transparent}
+.m3mh h2{flex:1;margin:0;font:700 calc(var(--u)*5.6)/1 var(--font-display);letter-spacing:.04em;color:#ffcf6a;text-transform:uppercase;text-shadow:0 0 10px rgba(255,170,40,.35)}
+.m3x{width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:calc(var(--u)*1.6);display:grid;place-items:center;font:700 calc(var(--u)*5)/1 var(--font-body);color:#e8dccb;background:linear-gradient(#3b3836,#1e1d1c);border:1px solid #5a534a}
+.m3mb{padding:calc(var(--u)*3.2) calc(var(--u)*4) calc(var(--u)*4.2);overflow:auto;font:500 calc(var(--u)*4)/1.35 var(--font-body);color:#e4dccf;scrollbar-width:thin;scrollbar-color:#7a5a2c transparent}
 .m3mb p{margin:0}.m3mb p+p{margin-top:.6em}
 .m3ac{display:flex;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*4)}
-.m3k{flex:1;height:calc(var(--u)*11);border-radius:calc(var(--u)*1.6);font:700 calc(var(--u)*4.4)/1 'Chakra Petch','Rajdhani',sans-serif!important;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(180deg,#45423f,#252322)!important;border:1px solid #5d564c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.5);color:#eee5d6!important;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.4em}
-.m3k.gd{color:#3a2203!important;border-color:#2a1a05!important;background:linear-gradient(180deg,#ffe39a,#e0a33c 45%,#b5741c)!important;box-shadow:inset 0 1px 0 #fff3c8,0 0 12px rgba(255,170,40,.4),0 3px 8px rgba(0,0,0,.5)}
-.m3k.dg{color:#fff1e8!important;border-color:#5a1608!important;background:linear-gradient(180deg,#d9502c,#8c2410)!important}
+.m3k{flex:1;height:calc(var(--u)*11);border-radius:calc(var(--u)*1.6);font:700 calc(var(--u)*4.4)/1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(180deg,#45423f,#252322);border:1px solid #5d564c;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.5);color:#eee5d6;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.4em}
+.m3k.gd{color:#3a2203;border-color:#2a1a05;background:linear-gradient(180deg,#ffe39a,#e0a33c 45%,#b5741c);box-shadow:inset 0 1px 0 #fff3c8,0 0 12px rgba(255,170,40,.4),0 3px 8px rgba(0,0,0,.5)}
+.m3k.dg{color:#fff1e8;border-color:#5a1608;background:linear-gradient(180deg,#d9502c,#8c2410)}
 .m3k:disabled{filter:grayscale(.9) brightness(.6);cursor:not-allowed}
-.m3k.sm{flex:none;height:calc(var(--u)*8.6);padding:0 calc(var(--u)*3)!important;font-size:calc(var(--u)*3.6)!important}
-.m3wl{display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--u)*3);font:600 calc(var(--u)*3.8)/1 'Rajdhani',sans-serif;color:#b9ada0}.m3wl b{color:#ffcf6a;font-size:1.15em}
-.m3nt{margin:0 0 calc(var(--u)*3);padding:calc(var(--u)*2.2) calc(var(--u)*3);border-radius:calc(var(--u)*1.4);background:rgba(255,120,40,.1);border:1px solid #7a4a22;color:#ffc48a;font:600 calc(var(--u)*3.6)/1.25 'Rajdhani',sans-serif}
+.m3k.sm{flex:none;height:calc(var(--u)*8.6);padding:0 calc(var(--u)*3);font-size:calc(var(--u)*3.6)}
+.m3wl{display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--u)*3);font:600 calc(var(--u)*3.8)/1 var(--font-body);color:#b9ada0}.m3wl b{color:#ffcf6a;font-size:1.15em}
+.m3nt{margin:0 0 calc(var(--u)*3);padding:calc(var(--u)*2.2) calc(var(--u)*3);border-radius:calc(var(--u)*1.4);background:rgba(255,120,40,.1);border:1px solid #7a4a22;color:#ffc48a;font:600 calc(var(--u)*3.6)/1.25 var(--font-body)}
 .m3pt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:calc(var(--u)*1.6) calc(var(--u)*3);align-items:center;padding:calc(var(--u)*3);border-radius:calc(var(--u)*1.6);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.2));border:1px solid #47413a}
 .m3pt+.m3pt{margin-top:calc(var(--u)*2.4)}
 .m3pt .m3ic{width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);border-radius:calc(var(--u)*1.6);display:grid;place-items:center;background:radial-gradient(circle,#3a2c18,#14110d);border:1px solid #6a4c22;box-shadow:inset 0 0 10px rgba(255,150,40,.25)}
 .m3pt .m3ic svg{width:70%;height:70%}
-.m3pt h4{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 calc(var(--u)*3.2)/1.1 'Chakra Petch','Rajdhani',sans-serif;color:#b9ada0;letter-spacing:.06em;text-transform:uppercase}
-.m3pt .nm{margin-top:calc(var(--u)*.6);font:700 calc(var(--u)*4.3)/1.1 'Rajdhani',sans-serif;color:#f6efe2}
-.m3pt .sx{font:500 calc(var(--u)*3.3)/1.2 'Rajdhani',sans-serif;color:#b9ada0}.m3pt .sx b{color:#7ed66f;font-weight:700}
+.m3pt h4{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 max(var(--text-xs),calc(var(--u)*3.2))/1.1 var(--font-display);color:#b9ada0;letter-spacing:.06em;text-transform:uppercase}
+.m3pt .nm{margin-top:calc(var(--u)*.6);font:700 calc(var(--u)*4.3)/1.1 var(--font-body);color:#f6efe2}
+.m3pt .sx{font:500 max(var(--text-xs),calc(var(--u)*3.3))/1.2 var(--font-body);color:#b9ada0}.m3pt .sx b{color:#7ed66f;font-weight:700}
 .m3lv{grid-column:1 / -1;display:flex;gap:calc(var(--u)*.7)}
 .m3lv span{flex:1;height:calc(var(--u)*1.7);border-radius:2px;background:#24201c;border:1px solid #000}
 .m3lv span.on{background:linear-gradient(180deg,#ffe08a,#e8901c);box-shadow:0 0 5px rgba(255,160,40,.55)}
 .m3up{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*1)}
-.m3up small{font:600 calc(var(--u)*3.2)/1 'Rajdhani',sans-serif;color:#ffcf6a;text-align:center;white-space:nowrap}
+.m3up small{font:600 calc(var(--u)*3.2)/1 var(--font-body);color:#ffcf6a;text-align:center;white-space:nowrap}
 .m3pt.fl{animation:m3fl .7s ease}@keyframes m3fl{30%{border-color:#ffcf6a;box-shadow:0 0 18px rgba(255,180,60,.55)}}
 .m3qs{font-size:calc(var(--u)*3.8)}.m3qs .card{background:rgba(0,0,0,.25)!important;border:1px solid #47413a!important;border-radius:calc(var(--u)*1.6)!important;margin:0!important}
 .m3pf{display:flex;align-items:center;gap:calc(var(--u)*4);margin-bottom:calc(var(--u)*3)}
 .m3av{width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#4a3418,#15110c);border:2px solid #b07a24;box-shadow:0 0 14px rgba(255,170,40,.35)}.m3av svg{width:60%;height:60%}
 .m3sg{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2)}
 .m3sg div{padding:calc(var(--u)*2.4);border-radius:calc(var(--u)*1.4);background:rgba(0,0,0,.25);border:1px solid #47413a}
-.m3sg small{display:block;font:600 calc(var(--u)*3)/1 'Rajdhani',sans-serif;color:#b9ada0;text-transform:uppercase;letter-spacing:.05em}
-.m3sg b{display:block;margin-top:calc(var(--u)*1.2);font:700 calc(var(--u)*4.4)/1 'Rajdhani',sans-serif;color:#ffcf6a}
+.m3sg small{display:block;font:600 calc(var(--u)*3)/1 var(--font-body);color:#b9ada0;text-transform:uppercase;letter-spacing:.05em}
+.m3sg b{display:block;margin-top:calc(var(--u)*1.2);font:700 calc(var(--u)*4.4)/1 var(--font-body);color:#ffcf6a}
 .m3ln{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2);margin-top:calc(var(--u)*3)}
-.m3ln .m3k{height:calc(var(--u)*10);font-size:calc(var(--u)*3.8)!important}
+.m3ln .m3k{height:calc(var(--u)*10);font-size:calc(var(--u)*3.8)}
 @media (prefers-reduced-motion:reduce){#mm.v3 *,#mm.v3 *::before,#mm.v3 *::after{animation:none!important}}
 `;
-function css(){if(typeof document==='undefined'||!document.createElement||!document.head)return;let s=document.getElementById&&document.getElementById('mm2Css');if(!s){s=document.createElement('style');s.id='mm2Css';document.head.appendChild(s)}const c=CSS+(W.MMHD?MMHD.CSS:'');if(s.textContent!==c)s.textContent=c}
+function css(){if(typeof document==='undefined'||!document.createElement||!document.head)return;let s=document.getElementById&&document.getElementById('mm2Css');if(!s){s=document.createElement('style');s.id='mm2Css';document.head.appendChild(s)}const c='@layer legacy{'+CSS+(W.MMHD?MMHD.CSS:'')+'}';if(s.textContent!==c)s.textContent=c}
 
 /* ---------- adatok a játékállapotból ---------- */
 function data(){
@@ -208,48 +208,48 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
   <div class="m3plq"><div class="m3sub"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
  <div class="m3sp" id="m3sp"></div>
  <div class="m3c">
-  <button class="m3go pr" onclick="MM2.go()"><span class="m3lk l" aria-hidden="true"></span><span class="m3lk r" aria-hidden="true"></span><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
+  <button class="du-btn du-btn--primary m3go pr" onclick="MM2.go()"><span class="m3lk l" aria-hidden="true"></span><span class="m3lk r" aria-hidden="true"></span><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
   <div class="m3g">
-   <button class="st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>
-   <button class="st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
-   <button class="st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
-   <button class="st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
+   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>
+   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
+   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
+   <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <div class="st m3p" role="group"><h3>${L('ÚT A MAGIG','WAY TO THE CORE')} • ${pct(o.core)}</h3><div class="m3bw"><div class="m3bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${o.core.toFixed(3)}"><i style="width:${Math.max(o.core,.4)}%"></i></div><span class="m3drl" aria-hidden="true" style="left:${W.MMHD?MMHD.pos(o.core):o.core}%">${IC.rig}</span></div><p>${L('Rekord','Record')}: ${dist(o.mx)} (${num(RK()/1e3)} km)</p></div>
   <div class="st m3e">${IC.chip}<div class="x" id="m3eq"><b>${L('FÚRÓFEJ','DRILL HEAD')}:</b> ${esc(o.eq[0])}<i>•</i>${esc(o.eq[1])}<i>•</i>${esc(o.eq[2])}</div></div>
-  <div class="m3f"><button class="m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
+  <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
    <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b>${ver()} • Core Quest</b></div>
-   <button class="st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
+   <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
  </div>
 </div>
 <div id="m3w"></div></div>`}
 
 /* ---------- modálok ---------- */
 const PARTS=[['f','Fúrófej','Drill head'],['d','Meghajtás','Drive'],['h','Páncél','Armor'],['t','Üzemanyagtartály','Fuel tank'],['c','Raktér','Cargo hold'],['g','Áramfejlesztő','Generator']];
-function modal(title,icon,body,center){return`<div class="m3w${center?' ce':''}" onclick="if(event.target===this)MM2.close()"><div class="st m3m" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="m3mh">${icon}<h2>${title}</h2><button class="m3x pr" onclick="MM2.close()" aria-label="${L('Bezárás','Close')}">✕</button></div><div class="m3mb" id="m3mb">${body}</div></div></div>`}
+function modal(title,icon,body,center){return`<div class="m3w${center?' ce':''}" onclick="if(event.target===this)MM2.close()"><div class="st m3m" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="m3mh">${icon}<h2>${title}</h2><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact m3x pr" onclick="MM2.close()" aria-label="${L('Bezárás','Close')}">{i:close}</button></div><div class="m3mb" id="m3mb">${body}</div></div></div>`}
 function garage(){const b=g(()=>base(),false);let h=`<div class="m3wl"><span>${L('Egyenleg','Balance')}</span><b>${money(S.cash)}</b></div>`;
  if(!b)h+=`<p class="m3nt">${L('Fejleszteni csak a bázison lehet – előbb térj haza a felszínre.','Upgrades are only possible at the base – return to the surface first.')}</p>`;
  for(const[k,hu,en]of PARTS){const u=typeof U!=='undefined'&&U[k];if(!u)continue;const a=u[1],f=u[2],i=cl(S.u[k]|0,0,a.length-1),cur=a[i],nx=a[i+1],p=nx?nx[nx.length-1]:0;
-  h+=`<div class="m3pt" id="m3p-${k}"><div class="m3ic">${IC[k]}</div><div style="min-width:0"><h4>${L(hu,en)} · ${L(i+1+'. szint',`level ${i+1}`)}</h4><div class="nm">${esc(nm(cur[0]))}</div><div class="sx">${esc(g(()=>f(cur),''))}${nx?` → <b>${esc(nm(nx[0]))}</b>`:''}</div></div>
-   <div class="m3up">${nx?`<button class="m3k gd sm pr" onclick="MM2.buy('${k}')" ${b&&S.cash>=p?'':'disabled'}>${L('Fejlesztés','Upgrade')}</button><small>${money(p)}</small>`:`<small style="color:#7ed66f">${L('MAX SZINT','MAX LEVEL')}</small>`}</div>
+  h+=`<div class="m3pt" id="m3p-${k}"><div class="m3ic">${IC[k]}</div><div style="min-width:0"><h4>${L(hu,en)} · ${L(i+1+'. szint',`level ${i+1}`)}</h4><div class="nm">${esc(nm(cur[0]))}</div><div class="sx">${esc(g(()=>f(cur),''))}${nx?` {i:arr} <b>${esc(nm(nx[0]))}</b>`:''}</div></div>
+   <div class="m3up">${nx?`<button class="du-btn du-btn--primary m3k gd sm pr" onclick="MM2.buy('${k}')" ${b&&S.cash>=p?'':'disabled'}>${L('Fejlesztés','Upgrade')}</button><small>${money(p)}</small>`:`<small style="color:var(--ok)">${L('MAX SZINT','MAX LEVEL')}</small>`}</div>
    <div class="m3lv">${a.map((_,j)=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div>`}
- return h+`<div class="m3ac"><button class="m3k pr" onclick="MM2.shop()">${IC.garage}${L('Teljes műhely','Full workshop')}</button></div>`}
+ return h+`<div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.shop()">${IC.garage}${L('Teljes műhely','Full workshop')}</button></div>`}
 function missions(){const q=W.QS&&QS.html?g(()=>QS.html(),''):'';return q?`<div class="m3qs">${q}</div>`:`<p>${L('A küldetések a bázis Irányítóközpontjában is láthatók.','Missions are also shown in the base Control Centre.')}</p>`}
 function profile(){const o=data(),ss=W.ST&&ST.ss?g(()=>ST.ss(),{}):{},pt=+ss.pt||0,hh=Math.floor(pt/3600),mm=Math.floor(pt%3600/60);
- const inst=W.NAT&&NAT.app?'':(typeof ip!=='undefined'&&ip?`<button class="m3k pr" onclick="ip.prompt()">⬇ ${L('Telepítés','Install')}</button>`:'');
- return`<div class="m3pf"><div class="m3av">${IC.prof}</div><div><div style="font:700 calc(var(--u)*6)/1 'Chakra Petch',sans-serif;color:#f6efe2">M.E.D.V.E.</div><div style="color:#b9ada0;margin-top:.3em">${L('Fúrógép-kezelő','Drill operator')}</div></div></div>
+ const inst=W.NAT&&NAT.app?'':(typeof ip!=='undefined'&&ip?`<button class="du-btn du-btn--secondary m3k pr" onclick="ip.prompt()">{i:arrD} ${L('Telepítés','Install')}</button>`:'');
+ return`<div class="m3pf"><div class="m3av">${IC.prof}</div><div><div style="font:700 calc(var(--u)*6)/1 var(--font-display);color:var(--text-1)">M.E.D.V.E.</div><div style="color:var(--text-2);margin-top:.3em">${L('Fúrógép-kezelő','Drill operator')}</div></div></div>
  <div class="m3sg"><div><small>${L('Rekord','Record')}</small><b>${dist(o.mx)}</b></div><div><small>${L('Út a magig','Way to the core')}</small><b>${pct(o.core)}</b></div>
   <div><small>${L('Összes fúrás','Total drilled')}</small><b>${dist(+ss.dm||0)}</b></div><div><small>${L('Összes bevétel','Total income')}</small><b>${money(+ss.ce||0)}</b></div>
   <div><small>${L('Hazatérések','Returns home')}</small><b>${num(+ss.tr||0)}</b></div><div><small>${L('Játékidő','Play time')}</small><b>${hh} ${L('ó','h')} ${mm} ${L('p','min')}</b></div></div>
- <div class="m3ln"><button class="m3k pr" onclick="upd()">⟳ ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">🔒 ${L('Adatvédelem','Privacy')}</a><button class="m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillUp','_blank','noopener')">★ GitHub</button></div>`}
-function confirmNew(){return`<p>${L('Biztosan új játékot kezdesz?','Start a new game?')}</p><p style="color:#b9ada0">${L('A mentés törlődik: a rekord','Your save will be deleted: the record')} (<b style="color:#ffcf6a">${dist(data().mx)}</b>), ${L('a pénz','the money')} (<b style="color:#ffcf6a">${money(S.cash)}</b>) ${L('és a gép fejlesztései. Ez nem vonható vissza.','and all machine upgrades. This cannot be undone.')}</p>
- <div class="m3ac"><button class="m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="m3k dg pr" onclick="MM2.reset()">${L('Új játék','New game')}</button></div>`}
+ <div class="m3ln"><button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a><button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillUp','_blank','noopener')">{i:starF} GitHub</button></div>`}
+function confirmNew(){return`<p>${L('Biztosan új játékot kezdesz?','Start a new game?')}</p><p style="color:var(--text-2)">${L('A mentés törlődik: a rekord','Your save will be deleted: the record')} (<b style="color:var(--accent-hi)">${dist(data().mx)}</b>), ${L('a pénz','the money')} (<b style="color:var(--accent-hi)">${money(S.cash)}</b>) ${L('és a gép fejlesztései. Ez nem vonható vissza.','and all machine upgrades. This cannot be undone.')}</p>
+ <div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="du-btn du-btn--danger m3k dg pr" onclick="MM2.reset()">${L('Új játék','New game')}</button></div>`}
 
 const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
  css,html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
  after(){try{css();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fit('m3d1');MM2.fit('m3d2');MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()});MM2.chk()}catch(e){}},
- fit(id){const el=document.getElementById(id);if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7){f-=.25;el.style.fontSize=f+'px'}},
+ fit(id){const el=document.getElementById(id);if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
  place(){try{const sp=document.getElementById('m3sp'),h=document.getElementById('m3hero'),m=document.querySelector('#mm .m3');if(!sp||!h||!m)return;const s=sp.getBoundingClientRect(),r=m.getBoundingClientRect(),A=900/638;
   const hh=cl(s.height*1.9,r.width*.55,r.width*1.1/A),w=hh*A,top=s.top-r.top+s.height/2-hh*.52,left=(r.width-w)/2;
   Object.assign(h.style,{width:Math.round(w)+'px',left:Math.round(left)+'px',top:Math.round(top)+'px'});

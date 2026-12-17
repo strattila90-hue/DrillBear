@@ -1,6 +1,6 @@
-/* Drill Up – beépített diagnosztika (Beállítások → „Diagnosztika futtatása”). Nem módosítja a játékállapotot; a jelentés helyben, másolható szövegként készül.
+/* Drill Up – beépített diagnosztika (Beállítások -> „Diagnosztika futtatása”). Nem módosítja a játékállapotot; a jelentés helyben, másolható szövegként készül.
    v7.0 7b-5: a valós mobilos GPU-méréshez kibővítve:
-   • eszköz és GPU (személyes adat nélkül): WEBGL_debug_renderer_info → UNMASKED_RENDERER_WEBGL, tartalékként gl.RENDERER; az eszköz általános
+   • eszköz és GPU (személyes adat nélkül): WEBGL_debug_renderer_info -> UNMASKED_RENDERER_WEBGL, tartalékként gl.RENDERER; az eszköz általános
      OS/böngésző/modell-azonosítója (navigator.userAgentData, vagy a userAgent tisztított, verzió-főszámra kerekített része – a nyers UA nem kerül a jelentésbe);
    • a Pixi textúramemória BECSLÉSE (nem mérés): a GPU-ra feltöltött BaseTexture-ök realWidth × realHeight × 4 bájt, mipmappel × 4/3, külön a sütött RenderTexture-ök;
    • WebGL környezetvesztés: GFX.nl (összes), GFX.gen (helyreállítás), az utolsó óta eltelt idő; a depó (GDEP) sütése, felszabadítása;
@@ -170,7 +170,7 @@ const DIAG={busy:false,last:null,res:{},hint:null,gpuInfo:null,C,RING,M,
  // mérés közbeni jelző (másodpercenként frissül, nem képkockánként; koppintásra megszakítja a mérést)
  badge(){const d=W.document;if(!d||!d.getElementById||!d.body||!d.createElement)return;let b=d.getElementById('diagBadge');
   if(!M.on||M.mode==='quick'){if(b)b.remove();if(DIAG._bi){clearInterval(DIAG._bi);DIAG._bi=0}return}
-  if(!b){b=d.createElement('div');b.id='diagBadge';b.setAttribute('role','status');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:190;max-width:70vw;padding:6px 10px;border-radius:10px;background:#000c;color:#f0e6d2;font:12px/1.3 system-ui,sans-serif;border:1px solid #6b5636';
+  if(!b){b=d.createElement('div');b.id='diagBadge';b.setAttribute('role','status');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:190;max-width:70vw;padding:6px 10px;border-radius:10px;background:#000c;color:#f0e6d2;font:12px/1.3 "IBM Plex Sans",system-ui,sans-serif;border:1px solid #6b5636';
    b.onclick=()=>{DIAG.cancel()};d.body.appendChild(b)}
   if(!DIAG._bi&&typeof setInterval==='function')DIAG._bi=setInterval(()=>DIAG.badge(),1000);
   const t=pnow(),nm=DIAG.mname(M.mode);let s;
@@ -178,18 +178,18 @@ const DIAG={busy:false,last:null,res:{},hint:null,gpuInfo:null,C,RING,M,
   else if(M.mode==='depot')s=M.vs>0?L('a depó nyitva – a mérés indul ','depot open – measurement starts in ')+Math.max(0,Math.ceil((C.DEP_SETTLE_MS-(t-M.vs))/1e3))+' s':L('nyisd meg a depót','open the depot');
   else if(M.mode==='reopen')s=M.rel?L('most nyisd meg újra a depót','now reopen the depot'):M.cl>0?L('várj a felszabadításra: ','waiting for the release: ')+Math.max(0,Math.ceil((DIAG.relMs()+C.REL_SLACK_MS-(t-M.cl))/1e3))+' s':L('zárd be a depót, és várj 60+ mp-et','close the depot and wait 60+ s');
   else s=M.vs>0?L('fúrás nézet – a mérés indul ','drill view – measurement starts in ')+Math.max(0,Math.ceil((C.PLAY_DELAY_MS-(t-M.vs))/1e3))+' s':L('menj vissza a fúrás nézetre','go back to the drill view');
-  b.textContent='⏱ '+nm+' – '+s+' · '+L('koppints a megszakításhoz','tap to cancel')},
+  b.textContent='{i:timer} '+nm+' – '+s+' · '+L('koppints a megszakításhoz','tap to cancel')},
  show(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;let m=d.getElementById('natDlg');if(m)m.remove();
   DIAG.askHint();m=d.createElement('div');m.id='natDlg';
   m.innerHTML='<div class="nd" style="width:min(100%,560px)"><div class="nm" id="dgT" style="white-space:pre-wrap;font-size:12px;max-height:55vh;overflow:auto"></div>'
-   +'<div class="nb" style="flex-wrap:wrap"><button class="b g" data-m="depot"></button><button class="b g" data-m="reopen"></button><button class="b g" data-m="play"></button></div>'
-   +'<div class="nb" style="margin-top:8px"><button class="b g" data-c></button><button class="b" data-o></button></div></div>';d.body.appendChild(m);
-  const T=m.querySelector('#dgT'),bo=m.querySelector('[data-o]'),bc=m.querySelector('[data-c]');bc.textContent=L('Bezár','Close');bo.textContent='📋 '+L('Másolás','Copy');
-  const lab={depot:'🏭 '+L('(a) Depó-mérés','(a) Depot test'),reopen:'🔁 '+L('(b) Újranyitás-mérés','(b) Reopen test'),play:'🎮 '+L('(c) Tartós játék (60 mp)','(c) Sustained play (60 s)')};
-  m.querySelectorAll('[data-m]').forEach(b=>{const k=b.getAttribute('data-m');b.textContent=lab[k];b.style.flex='1 1 30%';b.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();if(DIAG.arm(k,()=>DIAG.show()))m.remove()}});
-  const fill=()=>{if(!m.isConnected)return;const r=DIAG.report();DIAG.last=r;T.textContent=(M.on&&M.mode==='quick'?'⏱ '+L('Gyors mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.','Quick measurement running (6 s)… play or drill meanwhile to measure a real load.')+'\n\n':'')+DIAG.text(r)};
+   +'<div class="nb" style="flex-wrap:wrap"><button class="du-btn du-btn--secondary b g" data-m="depot"></button><button class="du-btn du-btn--secondary b g" data-m="reopen"></button><button class="du-btn du-btn--secondary b g" data-m="play"></button></div>'
+   +'<div class="nb" style="margin-top:8px"><button class="du-btn du-btn--secondary b g" data-c></button><button class="du-btn du-btn--primary b" data-o></button></div></div>';d.body.appendChild(m);
+  const T=m.querySelector('#dgT'),bo=m.querySelector('[data-o]'),bc=m.querySelector('[data-c]');bc.textContent=L('Bezár','Close');bo.textContent='{i:clip} '+L('Másolás','Copy');
+  const lab={depot:'{i:factory} '+L('(a) Depó-mérés','(a) Depot test'),reopen:'{i:repeat} '+L('(b) Újranyitás-mérés','(b) Reopen test'),play:'{i:pad} '+L('(c) Tartós játék (60 mp)','(c) Sustained play (60 s)')};
+  m.querySelectorAll('[data-m]').forEach(b=>{const k=b.getAttribute('data-m');b.textContent=lab[k];b.style.flex='1 1 100%';b.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();if(DIAG.arm(k,()=>DIAG.show()))m.remove()}});
+  const fill=()=>{if(!m.isConnected)return;const r=DIAG.report();DIAG.last=r;T.textContent=(M.on&&M.mode==='quick'?'{i:timer} '+L('Gyors mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.','Quick measurement running (6 s)… play or drill meanwhile to measure a real load.')+'\n\n':'')+DIAG.text(r)};
   bc.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();m.remove()};
-  bo.onclick=async()=>{try{await navigator.clipboard.writeText(DIAG.text(DIAG.report()));bo.textContent='✓ '+L('Másolva','Copied')}catch(e){bo.textContent=L('Nem másolható','Cannot copy')}};
+  bo.onclick=async()=>{try{await navigator.clipboard.writeText(DIAG.text(DIAG.report()));bo.textContent='{i:check} '+L('Másolva','Copied')}catch(e){bo.textContent=L('Nem másolható','Cannot copy')}};
   if(!M.on)DIAG.arm('quick',()=>fill());fill()}
 };
 W.DIAG=DIAG;

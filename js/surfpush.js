@@ -22,7 +22,7 @@ const O={},A={},SIDES=[-1,1];                       // újrahasznosított kimene
 const SFP={seq:null,
  on(){return !!SFP.seq},
  ground(x){try{return Math.max(0,W.TER?TER.ground(x):0)}catch(e){return 0}}, // dombon a járat nem mehet 0 fölé: ott a 0 a felszín
- // a step után: felfelé haladva elérte a felszínt, nem az indítóállásnál és nem a saját aknáján visszafelé → indul
+ // a step után: felfelé haladva elérte a felszínt, nem az indítóállásnál és nem a saját aknáján visszafelé -> indul
  check(){try{if(SFP.seq||typeof S==='undefined'||S.st!=='U')return;const tp=S.tr.at(-1);if(tp&&tp[0]==='D')return; /* a saját aknáján visszafelé (csörlő/visszaút) nem; a friss áttörés utolsó centijei „haladás” módban is lehetnek */if(W.PAD&&PAD.at(S.x))return;
   const g=SFP.ground(S.x);if(S.depth<=g+SURF_EPS)SFP.start()}catch(e){if(W.DBG)DBG.err='surfpush: '+(e.message||e)}},
  // az indítóállás „csak ott lehet kijönni” szabálya helyett: bárhol kijöhet (v5.98)
@@ -31,7 +31,7 @@ const SFP={seq:null,
   SFP.seq={t0:Date.now(),x0:S.x,g,side,p:A.pPa,ok:A.ok};S.sfp={x0:S.x,g,side};S.depth=g;S.st='H';S.mode='';S.tr=[];
   try{if(W.ARC)ARC.pl=null}catch(e){}
   try{if(typeof hiss==='function')hiss(.4);if(typeof clank==='function')clank(.7);if(W.MX&&MX.hum)MX.hum(55,95,UPD.TOTAL_S,.12,9,.2);if(navigator.vibrate)navigator.vibrate([30,60,30,60,80])}catch(e){}
-  try{toast(A.ok?L('⛏ Áttörés! A hidraulikus oldalkarok kitolják a gépet a felszínre…','⛏ Breakthrough! The hydraulic side arms push the machine out onto the surface…'):L('⚠ Áttörés – a gép túl nehéz a karoknak, lassan, túlterhelve tolják ki…','⚠ Breakthrough – the machine is too heavy for the arms, they push it out slowly, overloaded…'))}catch(e){}
+  try{toast(A.ok?L('{i:pick} Áttörés! A hidraulikus oldalkarok kitolják a gépet a felszínre…','{i:pick} Breakthrough! The hydraulic side arms push the machine out onto the surface…'):L('{i:warn} Áttörés – a gép túl nehéz a karoknak, lassan, túlterhelve tolják ki…','{i:warn} Breakthrough – the machine is too heavy for the arms, they push it out slowly, overloaded…'))}catch(e){}
   return true},
  // a step() elején: igaz = a felszínre tolás mozgatja a gépet
  step(){if(typeof S==='undefined')return false;const q=SFP.seq;
@@ -48,7 +48,7 @@ const SFP={seq:null,
   try{if(W.HYD){HYD.pose=0;if(HYD.seq)HYD.seq=null}}catch(e){}
   if(W.WIN)WIN.trail();else S.tr=[];S.st='idle';S.mode='';
   try{if(typeof clank==='function')clank(.5);if(navigator.vibrate)navigator.vibrate(40)}catch(e){}
-  try{const d=Math.abs(S.x-(W.PAD?PAD.X:0));msg(L('☀ A gép a felszínen – a ⌂ innen a felszínen vezet haza (','☀ The machine is on the surface – ⌂ now leads home over the surface (')+Math.round(d)+' m).')}catch(e){}},
+  try{const d=Math.abs(S.x-(W.PAD?PAD.X:0));msg(L('{i:sun} A gép a felszínen – a {i:home} innen a felszínen vezet haza (','{i:sun} The machine is on the surface – {i:home} now leads home over the surface (')+Math.round(d)+' m).')}catch(e){}},
  // a kirajzoláshoz: a gép szöge, tájolása és függőleges eltolása (m, lefelé pozitív)
  ang(){const q=SFP.seq;if(!q)return 0;return -q.side*(Math.PI/2-O.tilt)},
  fc(){const q=SFP.seq;return q?q.side:1},
@@ -79,7 +79,7 @@ const SFP={seq:null,
     x.fillStyle='#3a3c41';x.beginPath();x.arc(ex,ey,Math.max(1.5,K*.22),0,TAU);x.fill();x.beginPath();x.arc(px,py-.2*K,Math.max(1.5,K*.2),0,TAU);x.fill()}
    x.globalAlpha=1;
    // olajnyomás-címke a távolabbi oldalon
-   const bar=Math.round(q.p/1e5),lx=hx+far*(PAD_X[1]+1)*K,ly=hy-2.2*K,txt=L('Olajnyomás','Oil pressure')+': '+bar+' bar';x.font='bold '+Math.max(9,Math.min(13,K*.9))+'px system-ui,sans-serif';const tw=x.measureText(txt).width;
+   const bar=Math.round(q.p/1e5),lx=hx+far*(PAD_X[1]+1)*K,ly=hy-2.2*K,txt=L('Olajnyomás','Oil pressure')+': '+bar+' bar';x.font='bold '+Math.max(9,Math.min(13,K*.9))+'px "IBM Plex Sans",system-ui,sans-serif';const tw=x.measureText(txt).width;
    x.globalAlpha=O.arm;x.fillStyle='rgba(10,8,6,.72)';x.fillRect(far>0?lx:lx-tw-10,ly-12,tw+10,17);x.fillStyle=q.ok?'#ffd27a':'#ff7a5a';x.textAlign='left';x.fillText(txt,(far>0?lx:lx-tw-10)+5,ly+1);x.globalAlpha=1}
   x.restore()},
  // a világ hátterében: a kráterek (lyuk + kidobott föld pereme)

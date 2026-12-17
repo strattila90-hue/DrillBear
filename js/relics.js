@@ -80,7 +80,7 @@ const D={
   x.fillStyle='#5b6470';x.fillRect(190,86,24,6);x.beginPath();x.moveTo(212,74);x.lineTo(236,86);x.lineTo(212,104);x.closePath();x.fillStyle=LG(x,212,74,236,104,[[0,'#b8c0cc'],[1,'#4a525e']]);x.fill();x.stroke();P(x,[[218,82],[230,87],[218,93]],LG(x,218,82,230,93,[[0,'#ffe9a8'],[1,'#c97a1a']]),'#222',.8);
   // hajtóművek
   for(const ey of[64,112]){x.fillStyle=LG(x,0,ey,0,ey+22,[[0,'#7d8692'],[1,'#2e343c']]);x.fillRect(14,ey,34,22);x.strokeStyle='#14181e';x.strokeRect(14,ey,34,22);x.fillStyle='#14181e';x.fillRect(10,ey+3,6,16);x.save();x.globalCompositeOperation='lighter';x.fillStyle=LG(x,10,0,-24,0,[[0,'rgba(120,200,255,.95)'],[1,'rgba(120,200,255,0)']]);x.beginPath();x.moveTo(10,ey+4);x.lineTo(-26,ey+11);x.lineTo(10,ey+18);x.fill();x.restore();x.strokeStyle='#14181e';x.beginPath();x.moveTo(30,ey+22);x.lineTo(44,98-(ey<90?0:-0));x.stroke()}
-  x.font='bold 8px Georgia';x.fillStyle='#d4cfc4';x.fillText('VK-7',120,95);x.fillStyle='#e8b84a';C(x,198,96,1.6,'#e8b84a')},
+  x.font='bold 8px "Zilla Slab",Georgia,serif';x.fillStyle='#d4cfc4';x.fillText('VK-7',120,95);x.fillStyle='#e8b84a';C(x,198,96,1.6,'#e8b84a')},
  // 5) Segéd-drón „Pötty” (gömb test, nagy objektív, lebegő hajtómű)
  dron(x){bg(x,'#2e3a3a');shadow(x,120,150,40,5);
   x.save();x.globalCompositeOperation='lighter';x.fillStyle=RG(x,120,138,0,40,[[0,'rgba(120,220,255,.6)'],[1,'rgba(120,220,255,0)']]);x.fillRect(70,100,100,70);x.restore();
@@ -93,7 +93,7 @@ const D={
   for(const sg of[-1,1]){x.strokeStyle='#6a6256';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(120+sg*46,90);x.quadraticCurveTo(120+sg*62,104,120+sg*54,118);x.stroke();C(x,120+sg*54,120,5,'#b8b0a0','#3a3428',1.5)}
   // antenna + jelzőfény
   x.strokeStyle='#3a3428';x.lineWidth=2;x.beginPath();x.moveTo(140,32);x.lineTo(152,10);x.stroke();C(x,153,9,3.6,'#ff4a3a');x.save();x.globalCompositeOperation='lighter';C(x,153,9,10,RG(x,153,9,0,10,[[0,'rgba(255,90,70,.8)'],[1,'rgba(255,90,70,0)']]));x.restore();
-  x.fillStyle='rgba(60,40,20,.5)';x.beginPath();x.ellipse(98,106,6,3,.5,0,PI2);x.fill();x.fillStyle='#c4552a';x.fillRect(86,86,16,5);x.font='bold 5px Georgia';x.fillStyle='#fff';x.fillText('P-07',88,90.4)},
+  x.fillStyle='rgba(60,40,20,.5)';x.beginPath();x.ellipse(98,106,6,3,.5,0,PI2);x.fill();x.fillStyle='#c4552a';x.fillRect(86,86,16,5);x.font='bold 5px "Zilla Slab",Georgia,serif';x.fillStyle='#fff';x.fillText('P-07',88,90.4)},
  // 6) Atom-pisztoly (art deco sugárpisztoly üvegcsöves tekerccsel)
  pisztoly(x){bg(x,'#3a2a2a');shadow(x,120,148,80,6);x.save();x.translate(120,92);x.rotate(-.08);x.translate(-120,-92);
   // markolat
@@ -151,7 +151,7 @@ const D={
   x.save();x.beginPath();x.ellipse(120,80,40,32,0,0,PI2);x.clip();x.fillStyle=LG(x,80,0,160,0,[[0,'rgba(120,180,255,.5)'],[.5,'rgba(255,255,255,0)'],[1,'rgba(255,120,180,.35)']]);x.fillRect(80,48,80,64);x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(106,64,13,6,-.6,0,PI2);x.fill();x.restore();
   x.fillStyle='#c8ccd2';for(const sg of[-1,1]){x.fillRect(120+sg*58-5,72,10,18);rv(x,120+sg*58,76,2)}
   x.strokeStyle='#e8e8e8';x.lineWidth=4;x.beginPath();x.moveTo(168,34);x.lineTo(178,14);x.stroke();C(x,179,12,3.5,'#d24a3a');
-  x.fillStyle='#d24a3a';x.fillRect(80,100,18,8);x.fillStyle='#fff';x.font='bold 6px Georgia';x.fillText('ORBIT',82,106)},
+  x.fillStyle='#d24a3a';x.fillRect(80,100,18,8);x.fillStyle='#fff';x.font='bold 6px "Zilla Slab",Georgia,serif';x.fillText('ORBIT',82,106)},
  // 11) Kristálytojás (ismeretlen eredetű, belső fénnyel, gyökér-karmok közt)
  tojas(x){bg(x,'#2a2038');x.fillStyle=RG(x,120,86,4,90,[[0,'rgba(120,255,230,.35)'],[1,'rgba(120,255,230,0)']]);x.fillRect(0,0,CW,CH);shadow(x,120,150,50,6);
   for(const sg of[-1,1])for(let i=0;i<3;i++){x.strokeStyle=`rgba(${40+i*10},${30+i*8},${20},1)`;x.lineWidth=7-i*1.6;x.lineCap='round';x.beginPath();x.moveTo(120+sg*(20+i*14),150);x.bezierCurveTo(120+sg*(48+i*10),128-i*8,120+sg*(54+i*6),96-i*10,120+sg*(30+i*4),82-i*14);x.stroke()}
@@ -163,7 +163,7 @@ const D={
  // 12) Filmtekercs + csapótábla (a „Kincses Barlang” forgatásáról)
  tekercs(x){bg(x,'#34302a');shadow(x,122,152,84,6);
   // csapótábla
-  x.save();x.translate(152,114);x.rotate(.08);x.fillStyle='#161616';x.fillRect(-52,-4,104,52);x.strokeStyle='#000';x.strokeRect(-52,-4,104,52);x.fillStyle='#e8e4d8';x.font='bold 8px Georgia';x.fillText('FELVÉTEL 27',-46,12);x.font='7px Georgia';x.fillText('RENDEZŐ: A. VÁRADI',-46,26);x.fillText('OPERATŐR: L. MÉSZÁROS',-46,38);
+  x.save();x.translate(152,114);x.rotate(.08);x.fillStyle='#161616';x.fillRect(-52,-4,104,52);x.strokeStyle='#000';x.strokeRect(-52,-4,104,52);x.fillStyle='#e8e4d8';x.font='bold 8px "Zilla Slab",Georgia,serif';x.fillText('FELVÉTEL 27',-46,12);x.font='7px "Zilla Slab",Georgia,serif';x.fillText('RENDEZŐ: A. VÁRADI',-46,26);x.fillText('OPERATŐR: L. MÉSZÁROS',-46,38);
   x.save();x.rotate(-.34);x.translate(-52,-24);x.fillStyle='#161616';x.fillRect(0,0,104,16);x.beginPath();for(let i=0;i<8;i++){const bx=i*13;x.fillStyle=i%2?'#161616':'#f2f2f2';x.beginPath();x.moveTo(bx,0);x.lineTo(bx+13,0);x.lineTo(bx+8,16);x.lineTo(bx-5,16);x.closePath();x.fill()}x.strokeStyle='#000';x.strokeRect(0,0,104,16);x.restore();x.restore();
   // tekercs
   C(x,70,76,52,LG(x,24,24,116,128,[[0,'#d8dce0'],[.5,'#7e858c'],[1,'#3a4046']]),'#14181c',2);C(x,70,76,42,'#1a1e22');for(let i=0;i<6;i++){const a=i/6*PI2+.3;C(x,70+Math.cos(a)*24,76+Math.sin(a)*24,10,'#7a8088','#14181c',1.2);C(x,70+Math.cos(a)*24,76+Math.sin(a)*24,7,'#0a0c0e')}C(x,70,76,10,LG(x,60,66,80,86,[[0,'#fff'],[1,'#5a6066']]),'#14181c',1.5);C(x,70,76,3.5,'#14181c');
@@ -197,17 +197,17 @@ const R={list:REL,
  drill(dist){try{if(!(dist>0)||typeof S==='undefined'||!S||S.depth<=0)return;const d=S.depth;
   for(const r of REL){if(d<r.z[0]||d>r.z[1]||R.has(r.id))continue;if(Math.random()<r.p*dist){R.find(r.id);break}}}catch(e){}},
  find(id){const r=REL.find(q=>q.id===id);if(!r||R.has(id))return false;R.got()[id]=Date.now();
-  try{ding&&ding()}catch(e){}try{msg('🎬 FILMES RELIKVIA: '+r.n+' – a Dicsőségfalra került!',true)}catch(e){}
-  const n=R.count();for(const[k,rw]of MS)if(n===k){S.cash+=rw;try{msg('🏆 '+k+' relikvia a falon! Jutalom: '+ft(rw),true)}catch(e){}}
+  try{ding&&ding()}catch(e){}try{msg('{i:film} FILMES RELIKVIA: '+r.n+' – a Dicsőségfalra került!',true)}catch(e){}
+  const n=R.count();for(const[k,rw]of MS)if(n===k){S.cash+=rw;try{msg('{i:trophy} '+k+' relikvia a falon! Jutalom: '+ft(rw),true)}catch(e){}}
   R.card(id);return true},
  card(id){try{const r=REL.find(q=>q.id===id);if(!r||typeof document==='undefined'||!document.body)return;let c=document.getElementById('relCard');if(!c){c=document.createElement('div');c.id='relCard';document.body.appendChild(c)}
-  c.innerHTML=`<div class="rcIn"><div class="rcK">🎬 ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="b g" onclick="REL.close()">Tovább fúrok</button><button class="b" onclick="REL.close();tab=4;view()">🏛 Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
+  c.innerHTML=`<div class="rcIn"><div class="rcK">{i:film} ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="du-btn du-btn--secondary b g" onclick="REL.close()">Tovább fúrok</button><button class="du-btn du-btn--primary b" onclick="REL.close();tab=4;view()">{i:hall} Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
  close(){const c=document.getElementById('relCard');if(c)c.style.display='none'},
  open(id){R.card(id)},
  give(id){return R.find(id)},
  html(){try{const n=R.count(),next=MS.find(m=>m[0]>n);
-  let h=`<h3>🏛 Dicsőségfal – filmes relikviák</h3><div class="card relHd"><b>${n} / ${REL.length}</b> relikvia a falon${next?` · következő jutalom ${next[0]}-nál: <b>${ft(next[1])}</b>`:' · <b>a fal teljes!</b>'}<div class="bar"><i style="width:${n/REL.length*100}%"></i></div><div class="mu">Fúrás közben ritkán kerülnek elő a földből kitalált filmek rekvizitumai. Mindegyik egyedi: egyszer lehet megtalálni.</div></div><div class="relWall">`;
-  for(const r of REL){const f=R.has(r.id);h+=f?`<button class="relFr" onclick="REL.open('${r.id}')"><img src="${R.img(r.id)}" alt=""><b>${r.n}</b><small>${r.film.split(' (')[0]}</small></button>`:`<div class="relFr lk"><div class="relQ">?</div><b>Ismeretlen relikvia</b><small>${fd(r.z[0])} – ${fd(r.z[1])} között keresd</small></div>`}
+  let h=`<h3>{i:hall} Dicsőségfal – filmes relikviák</h3><div class="card relHd"><b>${n} / ${REL.length}</b> relikvia a falon${next?` · következő jutalom ${next[0]}-nál: <b>${ft(next[1])}</b>`:' · <b>a fal teljes!</b>'}<div class="bar"><i style="width:${n/REL.length*100}%"></i></div><div class="mu">Fúrás közben ritkán kerülnek elő a földből kitalált filmek rekvizitumai. Mindegyik egyedi: egyszer lehet megtalálni.</div></div><div class="relWall">`;
+  for(const r of REL){const f=R.has(r.id);h+=f?`<button class="du-tile relFr" onclick="REL.open('${r.id}')"><img src="${R.img(r.id)}" alt=""><b>${r.n}</b><small>${r.film.split(' (')[0]}</small></button>`:`<div class="relFr lk"><div class="relQ">?</div><b>Ismeretlen relikvia</b><small>${fd(r.z[0])} – ${fd(r.z[1])} között keresd</small></div>`}
   return h+'</div>'}catch(e){return''}}};
 W.REL=R;
 })(typeof window!=='undefined'?window:globalThis);

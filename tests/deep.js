@@ -124,7 +124,7 @@ t('hibás anomália-adatok szűrése betöltéskor',()=>{const g=boot(),S=g.T.S,
 
 group('AN2) Felfedezési napló: kategóriák és szűrés');
 t('a bejegyzések kategóriát kapnak: scientific / mythic / relic, és szűrhetők',()=>{const g=boot(),S=g.T.S,L=g.sb.LOGB,A=g.sb.ANOM;S.gm={ms:{kola:1,b1:1}};A.find('bio',3000);S.cav={hell:1,'cry_1_2_0':1};S.rel={};S.rel[g.sb.REL.list[0].id]=1;
- const sto=g.sb.STO;const lit=sto.DB.find(e=>e.k==='📖'),real=sto.DB.find(e=>e.k!=='📖');S.sty=[lit.id,real.id];
+ const sto=g.sb.STO;const lit=sto.DB.find(e=>e.k==='{i:book}'),real=sto.DB.find(e=>e.k!=='{i:book}');S.sty=[lit.id,real.id];
  const E=L.entries(),c=k=>E.filter(e=>e.cat===k).map(e=>e.t);ok(c('scientific').includes('Kola SG-3 mélységi rekord'));ok(c('scientific').includes('Felső kontinentális kéreg'));ok(c('scientific').includes('Mélységi bioszféra'));ok(c('scientific').includes(real.t));
  ok(c('mythic').includes('A Pokol bejárata')&&c('mythic').includes(g.sb.CAV.T.cry.n)&&c('mythic').includes(lit.t));eq(c('relic'),[g.sb.REL.list[0].n]);
  for(const k of['scientific','mythic','relic'])ok(L.filter(k).every(e=>e.cat===k));eq(L.filter('all').length,E.length);const n=L.count();eq(n.all,n.scientific+n.mythic+n.relic)});

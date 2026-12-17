@@ -76,9 +76,9 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
    x.fillStyle=b.BRASS[2];x.beginPath();x.arc(kx+Math.cos(ka)*kl,ky+Math.sin(ka)*kl,5,0,TAU);x.fill()}x.restore()},
  // a kijelzett szövegek – csak értékváltozáskor épülnek újra (a képkocka nem fűz össze szöveget)
  txt(D,R,fz){const dv=D<1000?Math.round(D*10)/10:Math.round(D/10)/100;if(dv!==BRG.vD){BRG.vD=dv;BRG.sD=D<1000?dv.toFixed(1)+' m':dv.toFixed(2)+' km'}
-  const rv=Math.round(R);if(rv!==BRG.vR){BRG.vR=rv;BRG.sR='R '+(rv<1000?rv+' m':(rv/1000).toFixed(rv<1e4?1:0)+' km')}if(fz!==BRG.vF){BRG.vF=fz;BRG.sF='bold '+fz+'px "Courier New",monospace'}},
+  const rv=Math.round(R);if(rv!==BRG.vR){BRG.vR=rv;BRG.sR='R '+(rv<1000?rv+' m':(rv/1000).toFixed(rv<1e4?1:0)+' km')}if(fz!==BRG.vF){BRG.vF=fz;BRG.sF='bold '+fz+'px "JetBrains Mono",ui-monospace,monospace'}},
  // a szonár felirata és jelmagyarázata a képernyő tetején (a szövegek a build()-ben, lefordítva)
- legend(x){const b=BD(),sx=L[0]+6,sy=L[1]+6,sw=L[2]-12;if(sw<80)return;const ty=SON.yTop(sy,L[3]-12,.5)+4;x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.textBaseline='top';
+ legend(x){const b=BD(),sx=L[0]+6,sy=L[1]+6,sw=L[2]-12;if(sw<80)return;const ty=SON.yTop(sy,L[3]-12,.5)+4;x.font='bold 10px "JetBrains Mono",ui-monospace,monospace';x.textBaseline='top';
   x.fillStyle='rgba(0,0,0,.55)';x.fillRect(sx+10,ty-2,TW[0]+10,15);x.textAlign='left';x.fillStyle=b.BRASS[2];x.fillText(BRG.T[0],sx+15,ty);
   let tw0=0;for(let i=0;i<b.LEG.length;i++)tw0+=TW[1+i]+24;const row2=tw0>sw-TW[0]-40,ly=row2?ty+17:ty;if(tw0>sw-20)return;let lx=sx+sw-12;x.textAlign='right';for(let i=b.LEG.length-1;i>=0;i--){const t=BRG.T[1+i],tw=TW[1+i];x.fillStyle='rgba(0,0,0,.55)';x.fillRect(lx-tw-16,ly-2,tw+20,15);x.fillStyle='rgba(230,240,255,.9)';x.fillText(t,lx,ly);lx-=tw+4;x.fillStyle=b.LEG_C[i];x.fillRect(lx-9,ly+1,9,9);lx-=20}x.textAlign='left'},
  needle(x,cx,cy,r,v,warn){const a=Math.PI*.75+v*Math.PI*1.5;x.strokeStyle=warn?'#ff5a3a':'#ffd060';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*r*.78,cy+Math.sin(a)*r*.78);x.stroke();
@@ -90,15 +90,15 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
   x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=2;for(let i=1;i<6;i++){const px=Math.round(w*i/6)+.5;x.beginPath();x.moveTo(px,0);x.lineTo(px,h);x.stroke()}
   x.fillStyle=b.RIVET;for(let i=0;i<6;i++)for(let k=0;k<Math.ceil(h/40);k++){x.globalAlpha=.35;x.beginPath();x.arc(Math.round(w*i/6)+7,20+k*40,1.6,0,TAU);x.fill()}x.globalAlpha=1;
   // fejléc
-  x.fillStyle='rgba(10,14,18,.75)';const lab=tr('🧭 VEZÉRLŐHÍD · C: vissza');x.font='bold 11px "Chakra Petch",system-ui,sans-serif';const lw=x.measureText(lab).width+18;x.fillRect(8,6,lw,22);x.fillStyle='#9fe8b0';x.textBaseline='middle';x.fillText(lab,17,17);
+  x.fillStyle='rgba(10,14,18,.75)';const lab=tr('{i:compass} VEZÉRLŐHÍD · C: vissza');x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';const lw=x.measureText(lab).width+18;x.fillRect(8,6,lw,22);x.fillStyle='#9fe8b0';x.textBaseline='middle';x.fillText(lab,17,17);
   // szonár keret (sárgaréz) + felirat + jelmagyarázat
   const sx=L[0],sy=L[1],sw=L[2],sh=L[3];if(sw>40&&sh>30&&W.SON){x.save();SON.clip(x,sx+6,sy+6,sw-12,sh-12);x.lineWidth=12;x.strokeStyle=b.BRASS[0];x.stroke();x.lineWidth=8;x.strokeStyle=b.BRASS[1];x.stroke();x.lineWidth=2;x.strokeStyle=b.BRASS[3];x.globalAlpha=.6;x.stroke();x.globalAlpha=1;x.restore();
-   BRG.T[0]=tr('SZEIZMIKUS SZONÁR');for(let i=0;i<b.LEG.length;i++)BRG.T[1+i]=tr(b.LEG[i]);x.font='bold 10px "Chakra Petch",system-ui,sans-serif';for(let i=0;i<6;i++)TW[i]=x.measureText(BRG.T[i]).width}
+   BRG.T[0]=tr('SZEIZMIKUS SZONÁR');for(let i=0;i<b.LEG.length;i++)BRG.T[1+i]=tr(b.LEG[i]);x.font='bold 10px "JetBrains Mono",ui-monospace,monospace';for(let i=0;i<6;i++)TW[i]=x.measureText(BRG.T[i]).width}
   // periszkóp-rés páncélkerete + veszélyjelző sávok a két végén
   const px=L[4],py=L[5],pw=L[6],ph=L[7];if(pw>40&&ph>20){x.fillStyle=b.STEEL[3];x.fillRect(px,py,pw,ph);x.fillStyle=b.STEEL[1];x.fillRect(px+2,py+2,pw-4,5);x.fillStyle=b.STEEL[0];x.fillRect(px+2,py+ph-7,pw-4,5);
    for(let s=0;s<2;s++){const hx=s?px+pw-7:px;x.save();x.beginPath();x.rect(hx,py,7,ph);x.clip();x.fillStyle=b.HAZ[0];x.fillRect(hx,py,7,ph);x.fillStyle=b.HAZ[1];for(let yy=py-8;yy<py+ph;yy+=10){x.beginPath();x.moveTo(hx,yy);x.lineTo(hx+7,yy-6);x.lineTo(hx+7,yy-1);x.lineTo(hx,yy+5);x.closePath();x.fill()}x.restore()}
    x.fillStyle=b.RIVET;for(let i=0;i<8;i++){const rx2=px+12+i*(pw-24)/7;x.beginPath();x.arc(rx2,py+4,1.8,0,TAU);x.fill();x.beginPath();x.arc(rx2,py+ph-4,1.8,0,TAU);x.fill()}
-   x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.fillStyle=b.BRASS[2];x.textBaseline='bottom';x.fillText(tr('HŐKAMERA · PERISZKÓP'),px+12,py-1)}
+   x.font='bold 10px "JetBrains Mono",ui-monospace,monospace';x.fillStyle=b.BRASS[2];x.textBaseline='bottom';x.fillText(tr('HŐKAMERA · PERISZKÓP'),px+12,py-1)}
   BRG.CN=BRG.panel(L[10],L[11],dpr);return c},
  // a pult teste (sárgaréz keret, acéllap, szegecsek, műszerlapok, lámpafoglalatok)
  panel(cw,ch,dpr){if(cw<40||ch<20||typeof document==='undefined')return null;const b=BD(),c=document.createElement('canvas');c.width=Math.round((cw+8)*dpr);c.height=Math.round((ch+8)*dpr);const x=c.getContext('2d');if(!x)return null;x.scale(dpr,dpr);x.translate(4,4);
@@ -109,8 +109,8 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
   const G=BRG.geom(cw,ch),r=G[5],gy=G[4],lab=['RPM',tr('VÁGÓÉL'),tr('ÉR')];
   for(let i=0;i<3;i++){const gx=G[1+i];if(gx<0)continue;x.fillStyle=b.BRASS[1];x.beginPath();x.arc(gx,gy,r+3,0,TAU);x.fill();x.fillStyle='#0d0f12';x.beginPath();x.arc(gx,gy,r,0,TAU);x.fill();
    x.strokeStyle='#d8dde2';x.lineWidth=1;for(let k=0;k<=10;k++){const a=Math.PI*.75+k/10*Math.PI*1.5;x.beginPath();x.moveTo(gx+Math.cos(a)*r*.8,gy+Math.sin(a)*r*.8);x.lineTo(gx+Math.cos(a)*r*.93,gy+Math.sin(a)*r*.93);x.stroke()}
-   x.fillStyle='#c9ced6';x.font='bold '+Math.max(7,Math.round(r*.3))+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(lab[i],gx,gy+r*.52)}
-  const lg=G[0]?3:2;x.font='bold '+Math.max(6,Math.round(Math.min(ch*.08,G[8]*.16)))+'px Arial';x.textAlign='center';x.textBaseline='top';
+   x.fillStyle='#c9ced6';x.font='bold '+Math.max(7,Math.round(r*.3))+'px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(lab[i],gx,gy+r*.52)}
+  const lg=G[0]?3:2;x.font='bold '+Math.max(6,Math.round(Math.min(ch*.08,G[8]*.16)))+'px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='center';x.textBaseline='top';
   for(let i=0;i<5;i++){const lx=G[6]+i*(G[8]+lg);x.fillStyle='#1b1e22';x.fillRect(lx,G[7],G[8],G[9]);x.strokeStyle=b.BRASS[1];x.lineWidth=1;x.strokeRect(lx+.5,G[7]+.5,G[8]-1,G[9]-1);
    x.fillStyle=b.LAMP_C[i];x.globalAlpha=.25;x.fillRect(lx+1,G[7]+1,G[8]-2,G[9]-2);x.globalAlpha=1;if(G[0]){x.fillStyle='#c9ced6';x.fillText(tr(b.LAMPS[i]),lx+G[8]/2,G[7]+G[9]+2)}}
   x.fillStyle='#0a0f0a';x.fillRect(G[10],G[11]-ch*.14,G[13],ch*.4);x.strokeStyle=b.BRASS[1];x.strokeRect(G[10]+.5,G[11]-ch*.14+.5,G[13]-1,ch*.4-1);

@@ -12,7 +12,7 @@ const UI_DT=.2,        // a pult frissítése ennyi másodpercenként (nem minde
  OVER_WARN=.1,         // ennyivel az optimum fölött figyelmeztet
  HAP_MS=[30,40,30];    // rezgésminta a figyelmeztetéshez
 const AWAY_NOTE_S=60,   // ennél hosszabb távollét után jelzi, hogy a terhelés automata volt
- TX_AWAY='⏸ Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.';
+ TX_AWAY='{i:pause} Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.';
 const W_MIN=.1;        // a kézi terhelés alsó határa: 0 mellett a gép „fúrna”, de nem haladna (beragadás visszajelzés nélkül)
 const WOB={
  // a legutóbbi fúrási lépés (step() tölti): v, r, wOpt, w, fWob, wearK, wobN, wobMaxN
@@ -39,10 +39,10 @@ const WOB={
  upd(force){if(typeof document==='undefined'||typeof document.getElementById!=='function')return;const b=document.getElementById('dWbV');if(!b)return;
   const l=WOB.last,a=WOB.auto(),wv=a?l.wOpt:WOB.w(),ov=wv-l.wOpt;let mx=l.wobMaxN;
   if(!(mx>0)){try{mx=PHYSDATA.WOB_THRUST_FRAC*mass()*PHYSDATA.G}catch(e){mx=0}} // még nem fúrt: a gép tömegéből
-  WOB.put(b,'v',String(Math.round(wv*mx/1e3)));  // N → kN csak itt, a kijelzőn
+  WOB.put(b,'v',String(Math.round(wv*mx/1e3)));  // N -> kN csak itt, a kijelzőn
   WOB.put(document.getElementById('dWbM'),'m',a?'AUTO':L('KÉZI','MAN'));
   const i=document.getElementById('dWbI');if(i&&(force||a))WOB.put(i,'i',String(Math.round(wv*100)),'value');
-  // stick-slip jelző: magasság = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m → kN·m) a súgóban
+  // stick-slip jelző: magasság = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m -> kN·m) a súgóban
   const dg=typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle',sl=W.SSL?SSL.last:null,sa=sl&&dg?sl.a:0,/* audit: álló gépnél a legutóbbi érték nem világít */sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','height');
   const sk=sa>=PHYSDATA.SLIP_WARN_A?' sl2':sa>0?' sl1':'';
   if(sl){const se=document.getElementById('dWbS');if(se)WOB.put(se,'t',L('Stick-slip','Stick-slip')+' '+Math.round(sa*100)+'% · '+L('nyomaték','torque')+' '+nf(sl.torqueNm/1e3,1)+'–'+nf(sl.peakNm/1e3,1)+' kN·m'+(W.SSL?' · '+L('szárfáradás','string fatigue')+' '+Math.round(SSL.f()*100)+'%':''),'title')}
@@ -50,7 +50,7 @@ const WOB={
  // figyelmeztetés: kézi túlterhelés fúrás közben (hang + rezgés, eseményalapon)
  _warn:0,
  check(){if(typeof S==='undefined'||WOB.auto()||S.mode!=='drill'||S.st==='idle')return;if(WOB.over()<=OVER_WARN)return;const n=Date.now();if(n-WOB._warn<WARN_GAP_MS)return;WOB._warn=n;
-  try{if(typeof msg==='function')msg('⚠ Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.')}catch(e){}
+  try{if(typeof msg==='function')msg('{i:warn} Túl nagy fúrási terhelés (WOB) – a fúrófej gyorsan kopik! Csökkentsd, vagy kapcsolj AUTO-ra.')}catch(e){}
   try{if(typeof beep==='function')beep(520,.12,.1,'sawtooth')}catch(e){}try{if(W.NAT&&NAT.hap)NAT.hap(HAP_MS)}catch(e){}},
  frame(dt){WOB._t+=dt||0;if(WOB._t<UI_DT)return;WOB._t=0;WOB.check();WOB.upd(false)}
 };
@@ -60,6 +60,6 @@ if(typeof document!=='undefined'&&document.head&&typeof document.createElement==
  +'.cdk .dWb small{font-size:7.5px;letter-spacing:.05em;color:#a89070;cursor:pointer}.cdk .dWb #dWbM{padding:0 3px;border:1px solid #5a4a32;border-radius:3px}.cdk .dWb.au #dWbM{color:#8fdc8f;border-color:#3d6b3d}'
  +'.cdk .dWb input{flex:1;min-width:30px;width:auto;height:14px;margin:0;accent-color:#c9a24a}.cdk .dWb.au input{opacity:.55}.cdk .dWb b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8;min-width:22px;text-align:right}'
  +'.cdk .dWbS{position:relative;display:inline-block;width:5px;height:14px;border:1px solid #4a3a28;border-radius:2px;background:#0b0806;overflow:hidden}.cdk .dWbS>i{position:absolute;left:0;right:0;bottom:0;height:0;background:#e9c46a}.cdk .dWb.sl2 .dWbS>i{background:#ff5a3a}.cdk .dWb.sl2 .dWbS{animation:dWbSh .12s linear infinite}@keyframes dWbSh{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}@media (prefers-reduced-motion:reduce){.cdk .dWb.sl2 .dWbS{animation:none}}'+'.cdk .dWb.ov{border-color:#a33}.cdk .dWb.ov b{color:#ff8a6a}.cdk .dWb.ov input{accent-color:#e33}.cdk .dWb.lo b{color:#e9c46a}';
- document.head.appendChild(st)}catch(e){}}
+ document.head.appendChild(typeof LAYER==='function'?LAYER(st):st)}catch(e){}}
 if(typeof on==='function')on('frame',dt=>WOB.frame(dt));
 })(typeof window!=='undefined'?window:globalThis);

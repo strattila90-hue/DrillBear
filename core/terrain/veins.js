@@ -9,7 +9,7 @@
 'use strict';
 const K=W.PHYSDATA;
 const SG=new Float64Array(8);   // az utolsó cella ere: cx, cd, ux, ud, hl, w, g, r
-// 32 bites egész hash → [0, 1)
+// 32 bites egész hash -> [0, 1)
 function hs(i,j,b,s,k){let h=Math.imul(i|0,0x27d4eb2d)^Math.imul(j|0,0x165667b1)^Math.imul(b+1|0,0x9e3779b1)^Math.imul(s|0,0x85ebca77)^Math.imul(k+7|0,0xc2b2ae3d);
  h^=h>>>15;h=Math.imul(h,0x2c1b3c6d);h^=h>>>12;h=Math.imul(h,0x297a2d39);h^=h>>>15;return (h>>>0)/4294967296}
 const VEINS={SG,

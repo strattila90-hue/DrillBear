@@ -1,7 +1,7 @@
 /* Drill Up – indítóállás (fúróplatform) a bázison, portáldaruval.
    Lefelé fúrni csak az indítóállásról lehet: ha a gép ráállt, a portáldaru horga megfogja a gép farkát, a platform közepére (a kútfejre)
    húzza, és a hidraulikus felállítóval együtt fúrási helyzetbe emeli. A felszínre is csak itt lehet kijönni (új aknán felfelé fúrva);
-   a hazaút (⌂) amúgy is ide vezet, ahol a daru visszafekteti a gépet a platformra.
+   a hazaút ([home]) amúgy is ide vezet, ahol a daru visszafekteti a gépet a platformra.
    A rajz: betonlap a kútfejjel, sárga-fekete szegély, „INDÍTÓÁLLÁS” tábla, két sárga daruláb, gerenda, futómacska, kötél és horog. */
 (function(W){
 'use strict';
@@ -12,9 +12,9 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
  // fúrás indítása a felszínen: csak az indítóállásról
  // nyitott világ: bárhol lehet fúrni (a gép beépített hidraulikus felállítója mindenhol felállítja; a platformon a daru segít)
  canDrill(){return true},
- refuse(){const d=PAD.X-S.x;try{toast('🏗 Fúrni csak az indítóállásról lehet: állj rá a platformra ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m), ott a daru fúrási helyzetbe emeli a gépet.')}catch(e){}},
- noSurf(){try{if(W.ARC)ARC.pl=null}catch(e){}if(Date.now()-PAD.told<4000)return;PAD.told=Date.now();const d=PAD.X-S.x;try{toast('🏗 A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m)'+(S.tr.length?', vagy menj haza (⌂).':'.'))}catch(e){}},
- // a vízszintes elmozdulás a hazaút-listába is bekerül (így a ⌂ pontosan visszatalál)
+ refuse(){const d=PAD.X-S.x;try{toast('{i:crane} Fúrni csak az indítóállásról lehet: állj rá a platformra ('+(d>0?'jobbra {i:play} ':'{i:left} balra ')+Math.round(Math.abs(d))+' m), ott a daru fúrási helyzetbe emeli a gépet.')}catch(e){}},
+ noSurf(){try{if(W.ARC)ARC.pl=null}catch(e){}if(Date.now()-PAD.told<4000)return;PAD.told=Date.now();const d=PAD.X-S.x;try{toast('{i:crane} A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá ('+(d>0?'jobbra {i:play} ':'{i:left} balra ')+Math.round(Math.abs(d))+' m)'+(S.tr.length?', vagy menj haza ({i:home}).':'.'))}catch(e){}},
+ // a vízszintes elmozdulás a hazaút-listába is bekerül (így a [home] pontosan visszatalál)
  shift(d){if(!d)return;S.x+=d;const k=d>0?'R':'L',o=d>0?'L':'R',a=Math.abs(d),tp=S.tr.at(-1);
   if(tp&&tp[0]===k)tp[1]+=a;else if(tp&&tp[0]===o){tp[1]-=a;if(tp[1]<-1e-9){S.tr.pop();S.tr.push([k,-tp[1]])}else if(tp[1]<1e-6)S.tr.pop()}else S.tr.push([k,a])},
  // felállítás közben a daru a platform közepére húzza a gépet
@@ -54,7 +54,7 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   // villogó piros akadályjelző lámpák a gerenda végén
   const on=Math.floor(V.ts/600)%2;for(const bx of[sx-15*K,sx+15*K]){if(on){x.fillStyle='rgba(255,59,47,.22)';x.beginPath();x.arc(bx,Ys-17.2*K,K*.8,0,7);x.fill()}x.fillStyle=on?'#ff3b2f':'#6a1410';x.beginPath();x.arc(bx,Ys-17.2*K,K*.28,0,7);x.fill()}
   // tábla
-  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px Georgia';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
+  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
   PAD._g={L,R,top,K,sx,Ys}},
  front(V){const g=PAD._g;if(!g||!V.lw)return;const x=V.x,K=g.K,q=W.HYD&&HYD.seq,on=q&&S.depth<=.01&&PAD.at(S.x);let hx,hy;
   if(on){const t=V.lw(-11.2,0);hx=cl(t[0],g.L+K,g.R-K);hy=t[1]-K*1.45}else{hx=g.sx-K*5;hy=g.top+K*4}

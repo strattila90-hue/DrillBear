@@ -38,7 +38,7 @@ const HX={err:'',
   q(c,t.SOOT,x,y+dy,0,x+dx,y+dy,0,x+dx,y+dy,.9,x,y+dy,.5);q(c,t.SOOT,x+dx,y,0,x+dx,y+dy,0,x+dx,y+dy,.7,x+dx,y,1);
   for(let i=0;i<t.STREAKS;i++){const u=hs(i*3.1+x)*dx,l=1+hs(i*5.3+y)*h*.6,w=.12+hs(i*7.7)*.2;q(c,i%3?t.RUST:t.SOOT,x+u,y+dy,h,x+u+w,y+dy,h,x+u+w*.6,y+dy,h-l,x+u,y+dy,h-l*.9)}
   for(let i=0;i<5;i++){const v=hs(i*4.4+dx)*dy,l=1+hs(i*6.2)*h*.5;q(c,t.RUST,x+dx,y+v,h,x+dx,y+v+.18,h,x+dx,y+v+.12,h-l,x+dx,y+v,h-l)}c.globalAlpha=1},
- // a tető elülső síkja: (u: 0..1 hossz, v: 0..1 a gerinctől az ereszig) → pontok, foltok és moha
+ // a tető elülső síkja: (u: 0..1 hossz, v: 0..1 a gerinctől az ereszig) -> pontok, foltok és moha
  roof(c,t,K,x,y,z,dx,dy,r){const ym=y+dy/2,o=.5;
   for(let i=0;i<7;i++){const u=hs(i*2.3+x),v=.15+hs(i*3.7+y)*.6,w=.08+hs(i*5.1)*.12,h=.12+hs(i*6.3)*.2;const X0=x-o+u*(dx+2*o),X1=X0+w*dx,Y0=ym+v*(dy/2+o),Y1=Y0+h*(dy/2+o),Z0=z+r-v*r,Z1=z+r-(v+h)*r;
    K.quad(c,t.ROOFP[i%3],X0,Y0,Z0,X1,Y0,Z0,X1,Y1,Z1,X0,Y1,Z1)}

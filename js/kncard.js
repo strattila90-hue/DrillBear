@@ -3,7 +3,7 @@
      (megtalált / összes) és egy Föld-keresztmetszet a felfedezések pöttyeivel (a sugár a mélységskálával azonos létrán, GG.pos).
    • Olvasókártya: a naplóbejegyzés (button.lgE[data-k]) koppintásra/kattintásra/Enterre modálisan nyílik: ikon, cím, fajta,
      mélység + réteg + dátum, kis réteg-metszet jelölővel, teljes szöveg és a réteg geológiai háttere (LE).
-     Bezárás: ✕, Esc, vagy koppintás a kártyán kívüli sötét háttérre (ha a koppintás ott is kezdődött).
+     Bezárás: x, Esc, vagy koppintás a kártyán kívüli sötét háttérre (ha a koppintás ott is kezdődött).
    • Görgetésvédelem: ha a lista görgetése közben ért véget az érintés (az ujj KNOW.SCROLL_PX-nél többet mozdult, vagy
      az érintés alatt vagy előtte KNOW.SCROLL_MS-on belül görgetés volt), a bejegyzés nem nyílik meg.
    Egyetlen, delegált figyelő a dokumentumon (a Tudás fül innerHTML-je minden view()-nál újraépül). Paraméterek: data/knowledge.js. */
@@ -26,7 +26,7 @@ const KNC={TX,on:false,cur:null,el:null,last:null,dn:null,scT:-1e9,
  stats(E){const K=KD(),st={};if(!K)return st;for(const k of K.ORDER)st[k]=[0,0];E=E||(W.LOGB?LOGB.entries():[]);
   try{if(W.GM)st.zone[1]=GM.MILES.length}catch(e){}
   try{if(W.ANOM)st.sci[1]+=ANOM.AN.length}catch(e){}
-  try{if(W.STO)for(const e of STO.DB){if(e.k==='📖')st.myth[1]++;else st.sci[1]++}}catch(e){}
+  try{if(W.STO)for(const e of STO.DB){if(e.k==='{i:book}')st.myth[1]++;else st.sci[1]++}}catch(e){}
   try{if(W.CAV)st.cave[1]=Object.keys(CAV.T).length}catch(e){}
   try{if(W.REL)st.relic[1]=REL.list.length}catch(e){}
   const ct={};for(const e of E){if(!st[e.kind])continue;if(e.kind==='cave'){const tk=e.k.slice(3)==='hell'?'hell':e.k.slice(3).split('_')[0];if(ct[tk])continue;ct[tk]=1}st[e.kind][0]++}
@@ -58,10 +58,10 @@ const KNC={TX,on:false,cur:null,el:null,last:null,dn:null,scT:-1e9,
   return o+'</svg>'},
  card(e){const K=KD(),kd=K&&K.KINDS[e.kind]||{c:'#f0a030',ic:e.ic,n:''},d=e.d!=null&&isFinite(e.d)?e.d:null,li=d!=null?layerAt(d):-1;
   // minden fordítandó szó külön szövegcsomópont (a DOM-fordító egész csomópontot cserél)
-  let meta=d!=null?`📍 <b>${esc(fdm(d))}</b> <span>${TX.deep}</span>`:`📍 <span>${TX.noD}</span>`;if(li>=0)meta+=` · <span>${TX.layer}</span>: <span>${esc(LY[li][0])}</span>`;
-  if(e.tm){try{meta+=` · 📅 <span>${TX.found}</span>: ${new Date(e.tm).toLocaleDateString(W.I18N&&I18N.lang==='en'?'en-GB':'hu-HU')}`}catch(x){}}
+  let meta=d!=null?`{i:pin} <b>${esc(fdm(d))}</b> <span>${TX.deep}</span>`:`{i:pin} <span>${TX.noD}</span>`;if(li>=0)meta+=` · <span>${TX.layer}</span>: <span>${esc(LY[li][0])}</span>`;
+  if(e.tm){try{meta+=` · {i:cal} <span>${TX.found}</span>: ${new Date(e.tm).toLocaleDateString(W.I18N&&I18N.lang==='en'?'en-GB':'hu-HU')}`}catch(x){}}
   let bg='';try{if(li>=0&&typeof LE!=='undefined'&&LE[li])bg=`<div class="kncBg"><b>${TX.bg}</b><p>${esc(LE[li])}</p></div>`}catch(x){}
-  return `<div class="kncC" style="--c:${kd.c}"><button type="button" class="kncX" aria-label="${TX.close}" title="${TX.close}">✕</button>`+
+  return `<div class="kncC" style="--c:${kd.c}"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact kncX" aria-label="${TX.close}" title="${TX.close}">{i:close}</button>`+
    `<div class="kncH"><span class="kncI">${esc(e.ic)}</span><div class="kncHt"><span class="kncK">${kd.ic} <span>${esc(kd.n)}</span></span><h4 id="kncT">${esc(e.t)}</h4>${e.sub?`<div class="kncS">${esc(e.sub)}</div>`:''}</div></div>`+
    `<div class="kncM">${meta}</div>`+(K?KNC.ladder(d,K):'')+`<div class="kncLs"><span>0</span><span>6371 km</span></div>`+
    (e.x?`<p class="kncP">${esc(e.x)}</p>`:'')+bg+'</div>'},
@@ -112,5 +112,5 @@ try{if(typeof document!=='undefined'&&document.createElement&&(document.head||do
 .kncC h4{margin:4px 0 2px;font:700 17px/1.2 var(--hd-font);color:#fff}.kncS{font-size:12px;color:#d8c9b2}
 .kncM{margin:10px 0 6px;font-size:12.5px;color:#f6dc8a}.knL{display:block;width:100%;height:22px}.kncLs{display:flex;justify-content:space-between;font-size:10px;color:#bfae96;margin-top:1px}
 .kncP{margin:10px 0 0;font-size:14px;line-height:1.5}.kncBg{margin-top:10px;padding:8px 10px;border-radius:8px;background:#0f0b08;border-left:3px solid var(--c);font-size:12.5px;line-height:1.45;color:#e6d8c2}.kncBg p{margin:4px 0 0}
-@media(prefers-reduced-motion:reduce){#knc{transition:none}}`;(document.head||document.body).appendChild(st)}}catch(e){}
+@media(prefers-reduced-motion:reduce){#knc{transition:none}}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}}catch(e){}
 })(typeof window!=='undefined'?window:globalThis);

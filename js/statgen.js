@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – statikus porszemcse-generátor (SPG): beépített végső tartalék a gép tetején.
    Ha MINDEN üzemanyag elfogyott (üres tank, a raktárban nincs elégethető anyag, és a bázison sem lehet tankolni),
    a generátor elektrosztatikusan magába szívja a levegő / a járat porszemcséit, és nagyon kevés üzemanyagot állít elő belőlük.
-   Így a gép soha nem ragad be végleg: rövid szakaszokban (töltés → kis mozgás → töltés) haza lehet vánszorogni.
+   Így a gép soha nem ragad be végleg: rövid szakaszokban (töltés -> kis mozgás -> töltés) haza lehet vánszorogni.
    • Töltés: a tank 1,5%-áig (RES), kb. 0,06%/s valós időben – lassú, de biztos.
    • Ha a gép menet közben fogy ki, a generátor megállítja (nem vész el a mélyben), és feltöltés után magától folytatja az utat.
    • Rajz: kis henger a gép tetején; működés közben a környező por spirálban beáramlik, a tekercs kéken derengve izzik.
@@ -22,10 +22,10 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
  on(){return SPG.need()},
  // a gép menet közben kifogyott: megállítja, és megjegyzi az irányt (feltöltés után folytatja). true = lekezelte (nincs elveszés)
  hold(m){if(SPG.other())return false;SPG.res=m&&m!=='idle'?m:SPG.res;S.st='idle';S.mode='';
-  if(!SPG.told||Date.now()-SPG.told>20000){SPG.told=Date.now();try{msg('🌀 Elfogyott minden üzemanyag – a statikus porszemcse-generátor a levegő porából gyűjt egy kevés üzemanyagot. Töltés után a gép magától továbbindul.',true)}catch(e){}}
+  if(!SPG.told||Date.now()-SPG.told>20000){SPG.told=Date.now();try{msg('{i:vortex} Elfogyott minden üzemanyag – a statikus porszemcse-generátor a levegő porából gyűjt egy kevés üzemanyagot. Töltés után a gép magától továbbindul.',true)}catch(e){}}
   return true},
  // gombnyomás üres tankkal: ha a generátor dolgozik, elfogadja az irányt (töltés után indul)
- queue(s){if(!SPG.need())return false;SPG.res=s;const p=Math.round(cl(S.fuel/SPG.goal(),0,1)*100);try{toast('🌀 Porszemcse-generátor tölt: '+p+'% – utána indul a gép.')}catch(e){}return true},
+ queue(s){if(!SPG.need())return false;SPG.res=s;const p=Math.round(cl(S.fuel/SPG.goal(),0,1)*100);try{toast('{i:vortex} Porszemcse-generátor tölt: '+p+'% – utána indul a gép.')}catch(e){}return true},
  // valós idejű lépés: termelés + folytatás
  sim(real){if(!(real>0))return;real=Math.min(real,3600);
   if(SPG.need()){const g=SPG.goal();S.fuel=Math.min(g,S.fuel+SPG.tk()*SPG.RATE*real);SPG.glow=1}else SPG.glow=Math.max(0,SPG.glow-real*.8);
@@ -56,8 +56,8 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
    // apró kisülés
    if(Math.sin(T*23)>.6){x.strokeStyle=`rgba(190,235,255,${.8*on})`;x.lineWidth=Math.max(.5,r*.07);x.beginPath();x.moveTo(top[0]-r*.3,top[1]);x.lineTo(top[0]+r*.05,top[1]-r*.35);x.lineTo(top[0]-r*.05,top[1]-r*.5);x.lineTo(top[0]+r*.3,top[1]-r*.85);x.stroke()}}
   x.restore()},
- // Műhely → Karbantartás kártya
- card(){const p=Math.round(cl(S.fuel/SPG.goal(),0,1)*100);return`<div class="card">🌀 <b>Statikus porszemcse-generátor</b> (beépített tartalék)<br><span class="mu">Ha minden üzemanyag elfogyott, a levegő porszemcséiből nagyon kevés üzemanyagot gyűjt (a tank ${Math.round(SPG.RES*100*10)/10}%-áig), így a gép sosem ragad be. ${SPG.need()?'Most dolgozik: '+p+'%':'Most pihen.'}</span></div>`}
+ // Műhely -> Karbantartás kártya
+ card(){const p=Math.round(cl(S.fuel/SPG.goal(),0,1)*100);return`<div class="card">{i:vortex} <b>Statikus porszemcse-generátor</b> (beépített tartalék)<br><span class="mu">Ha minden üzemanyag elfogyott, a levegő porszemcséiből nagyon kevés üzemanyagot gyűjt (a tank ${Math.round(SPG.RES*100*10)/10}%-áig), így a gép sosem ragad be. ${SPG.need()?'Most dolgozik: '+p+'%':'Most pihen.'}</span></div>`}
 };
 W.SPG=SPG;
 if(W.on){on('sim',r=>{try{SPG.sim(r)}catch(e){}});on('world.front',V=>{try{if(!V.menu)SPG.draw(V)}catch(e){}})}

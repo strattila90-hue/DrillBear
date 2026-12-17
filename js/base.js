@@ -16,7 +16,7 @@ const clone=v=>v==null||typeof v!=='object'?v:JSON.parse(JSON.stringify(v));
 function fill(t,d){for(const k in d){if(t[k]===undefined||t[k]===null)t[k]=clone(d[k]);else if(isObj(d[k])&&isObj(t[k]))fill(t[k],d[k])}return t}
 // migrációk: MIG[n] az n. verzióról az n+1-edikre emel (idempotens)
 const MIG={1:o=>{o.u=isObj(o.u)?o.u:{};if(o.u.f==null)o.u.f=0;if(typeof o.st!=='string'||o.st.length>1)o.st='idle';if(!Array.isArray(o.tr))o.tr=[];if(!Array.isArray(o.tn))o.tn=[];if(o.depth>0&&!o.tr.length)o.tr=[['D',o.depth]]}};
-// v5.88 (6→7): új, 10 szintes fejlesztési ágak – „mindenki újrakezdi”: minden gép-alkatrész az 1. szintre (rozsdatemető) esik,
+// v5.88 (6->7): új, 10 szintes fejlesztési ágak – „mindenki újrakezdi”: minden gép-alkatrész az 1. szintre (rozsdatemető) esik,
 // a gép hazakerül a bázisra, a fúrófej-raktár kiürül; a pénz, a járatok, a gyűjtemény és a bázis-épületek (u.b) megmaradnak
 MIG[6]=o=>{const u=isObj(o.u)?o.u:{};o.u=Object.assign({},u,{d:0,h:0,f:0,t:0,c:0,g:0});o.hf=0;o.hw=0;o.hs=[];o.depth=0;o.x=0;o.tr=[];o.st='idle';o.hp=100;
  if(typeof o.fuel==='number')o.fuel=Math.min(o.fuel,300);if(typeof o.gf==='number')o.gf=Math.min(o.gf,80);o.lvReset=1};
@@ -43,8 +43,8 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
 W.Save=Save;
 // ---------- teljesítmény-szabályozó ----------
 /* v6.13: Auto módban a látvány sosem egyszerűsödik (Gov.q = 2, minden effekt); csak a felbontás lép lefelé fokozatosan:
-   natív DPR → 2× → 1,5× (RS), ha a simított képidő SLOW_MS fölött marad DN_MS-ig; tartósan sima futásnál (UP_MS) visszalép.
-   Ismételt le-fel váltás után egyre később lép fel (hiszterézis). Ha 1,5×-en is lassú, utolsó tartalékként 30 fps (Gov.lr ≥ 1 → MOB.half).
+   natív DPR -> 2× -> 1,5× (RS), ha a simított képidő SLOW_MS fölött marad DN_MS-ig; tartósan sima futásnál (UP_MS) visszalép.
+   Ismételt le-fel váltás után egyre később lép fel (hiszterézis). Ha 1,5×-en is lassú, utolsó tartalékként 30 fps (Gov.lr ≥ 1 -> MOB.half).
    „Natív felbontás kényszerítése” (eszköz-szintű, localStorage du_nat = '1'): a felbontás mindig natív.
    A kézi fokozatok (Turbó, Alacsony, Közepes, Magas) változatlanok. */
 const NAT_KEY='du_nat';
@@ -67,8 +67,8 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,
    else if(Gov.lr<Gov.LR_MAX){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS)}}
   else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr)Gov.lr--;else if(Gov.rs>0){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
- // a vászon sűrűsége: kényszerített natív → mindig a kijelzőé; Auto → a lépcső szerint; kézi fokozat → a régi sapkák (v5.90)
+ // a vászon sűrűsége: kényszerített natív -> mindig a kijelzőé; Auto -> a lépcső szerint; kézi fokozat -> a régi sapkák (v5.90)
  dpr(d){if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Gov.rs];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
- natHTML(){const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};return'<br><label><input type="checkbox" '+(Gov.natV?'checked':'')+' onchange="Gov.setNat(this.checked)"> 🔍 '+L('Natív felbontás kényszerítése (a legélesebb kép; gyenge telefonon akadhat)','Force native resolution (sharpest image; may stutter on weak phones)')+'</label>'}};
+ natHTML(){const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};return'<br><label><input type="checkbox" '+(Gov.natV?'checked':'')+' onchange="Gov.setNat(this.checked)"> {i:lens} '+L('Natív felbontás kényszerítése (a legélesebb kép; gyenge telefonon akadhat)','Force native resolution (sharpest image; may stutter on weak phones)')+'</label>'}};
 W.Gov=Gov;
 })(typeof window!=='undefined'?window:globalThis);

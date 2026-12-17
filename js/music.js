@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – háttérzene: eredeti, generatív kalandfilm-/kutatóállomás-hangulatú zene (Web Audio, nincs hangfájl).
    Rétegek: vonós pad, tekergő basszusriff, timpani + shaker, marimba-arpeggiók, rézfúvós-szerű motívumok.
    A zene a játék állapotát követi: a felszínen/álló gépnél szelíd, fúrásnál lendületes, mélyen sötétebb és lassabban lüktet.
-   Önálló Zene-hangerő (S.set.mus, 0–100); a hangmotor (AC) és a zajpuffer (NB) a játéké. Nincs hangkörnyezet / ki van kapcsolva → nem csinál semmit.
+   Önálló Zene-hangerő (S.set.mus, 0–100); a hangmotor (AC) és a zajpuffer (NB) a játéké. Nincs hangkörnyezet / ki van kapcsolva -> nem csinál semmit.
    A zenei terv (MUS.plan) tiszta függvény: ugyanabból a magból ugyanaz a ütem – tesztelhető. */
 (function(W){
 'use strict';

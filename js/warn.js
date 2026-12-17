@@ -1,9 +1,9 @@
 /* DrillUp Core Quest – életmentő előrejelzés: MIELŐTT a gép elpusztulna, egy vízszintes figyelmeztető sáv mondja meg, mennyi időd van és mit tegyél.
-   • 🔥 Túlterhelés (hő / nyomás a páncél határa fölött): visszaszámlálás „a páncél kb. N mp múlva felmond”. Koppintás: ⌂ haza.
+   • [flame] Túlterhelés (hő / nyomás a páncél határa fölött): visszaszámlálás „a páncél kb. N mp múlva felmond”. Koppintás: [home] haza.
      (A páncél csak menet / fúrás közben fogy, a játék képlete szerint: (0,02 + 0,2·túllépés) % játék-mp-enként, a gyorsított idővel valós mp-re váltva –
-     hazafelé (⌂) az idő valós, így ott a páncél lassabban fogy.)
-   • 💥 Zuhanás: ha a zuhanófék KI van és a sebesség közelít ahhoz, amelynél a becsapódás a mostani páncélállapotnál halálos. Koppintás: fék BE.
-   • ⛽ Üzemanyag (ha az automatikus visszatérés ki van kapcsolva): ha a tartály már csak a visszaútra elég. Koppintás: ⌂ haza.
+     hazafelé ([home]) az idő valós, így ott a páncél lassabban fogy.)
+   • [blast] Zuhanás: ha a zuhanófék KI van és a sebesség közelít ahhoz, amelynél a becsapódás a mostani páncélállapotnál halálos. Koppintás: fék BE.
+   • [fuel] Üzemanyag (ha az automatikus visszatérés ki van kapcsolva): ha a tartály már csak a visszaútra elég. Koppintás: [home] haza.
    A sáv a Fúrás nézetben, menü / kisfilm / robbanás nélkül látszik; legfeljebb 4×/mp frissül, és csak ha a szöveg változik. */
 (function(W){
 'use strict';
@@ -19,23 +19,23 @@ const WRN={cur:null,acc:0,last:'',
  // a játék gyorsított ideje (sim(): a fúrás S.set.sc-szeres, a menet legfeljebb 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben
  k(){try{if((W.NET&&NET.falling)||S.st==='H')return 1;const sc=Math.max(1,+(S.set&&S.set.sc)||1);return S.mode==='travel'?Math.min(sc,3):sc}catch(e){return 1}},
  // a legsürgősebb figyelmeztetés (vagy null)
- pick(){const f=WRN.fall();if(f)return{k:'fall',lv:3,t:f.dead?L('💥 HALÁLOS ZUHANÁS – '+dec(f.v)+' m/s! Kapcsold BE a ZUHANÓFÉKET (koppints ide vagy B)','💥 LETHAL FALL – '+dec(f.v)+' m/s! Switch the FALL BRAKE ON (tap here or B)')
-   :L('⚠ Veszélyes zuhanás: '+dec(f.v)+' m/s – '+dec(f.lv)+' m/s fölött halálos. Fék BE: koppints ide','⚠ Dangerous fall: '+dec(f.v)+' m/s – lethal above '+dec(f.lv)+' m/s. Brake ON: tap here')};
-  const h=WRN.heat();if(h&&h.ttl<180){const s=Math.ceil(h.ttl);return{k:'heat',lv:s<30?3:2,t:L((h.hot?'🔥 TÚLHEVÜLÉS':'🗜 TÚL NAGY NYOMÁS')+' – a páncél kb. '+s+' mp múlva felmond! Fordulj vissza: koppints ide (⌂)',
-   (h.hot?'🔥 OVERHEATING':'🗜 PRESSURE TOO HIGH')+' – the armor fails in about '+s+' s! Turn back: tap here (⌂)')}}
-  const u=WRN.fuel();if(u)return{k:'fuel',lv:u.short?3:2,t:u.short?L('⛽ Az üzemanyag már nem elég a visszaútra! Indulj haza most: koppints ide (⌂)','⛽ Fuel is no longer enough for the way back! Head home now: tap here (⌂)')
-   :L('⛽ Az üzemanyag már csak a visszaútra elég – indulj haza: koppints ide (⌂)','⛽ Fuel only covers the way back – head home: tap here (⌂)')};
+ pick(){const f=WRN.fall();if(f)return{k:'fall',lv:3,t:f.dead?L('{i:blast} HALÁLOS ZUHANÁS – '+dec(f.v)+' m/s! Kapcsold BE a ZUHANÓFÉKET (koppints ide vagy B)','{i:blast} LETHAL FALL – '+dec(f.v)+' m/s! Switch the FALL BRAKE ON (tap here or B)')
+   :L('{i:warn} Veszélyes zuhanás: '+dec(f.v)+' m/s – '+dec(f.lv)+' m/s fölött halálos. Fék BE: koppints ide','{i:warn} Dangerous fall: '+dec(f.v)+' m/s – lethal above '+dec(f.lv)+' m/s. Brake ON: tap here')};
+  const h=WRN.heat();if(h&&h.ttl<180){const s=Math.ceil(h.ttl);return{k:'heat',lv:s<30?3:2,t:L((h.hot?'{i:flame} TÚLHEVÜLÉS':'{i:press} TÚL NAGY NYOMÁS')+' – a páncél kb. '+s+' mp múlva felmond! Fordulj vissza: koppints ide ({i:home})',
+   (h.hot?'{i:flame} OVERHEATING':'{i:press} PRESSURE TOO HIGH')+' – the armor fails in about '+s+' s! Turn back: tap here ({i:home})')}}
+  const u=WRN.fuel();if(u)return{k:'fuel',lv:u.short?3:2,t:u.short?L('{i:fuel} Az üzemanyag már nem elég a visszaútra! Indulj haza most: koppints ide ({i:home})','{i:fuel} Fuel is no longer enough for the way back! Head home now: tap here ({i:home})')
+   :L('{i:fuel} Az üzemanyag már csak a visszaútra elég – indulj haza: koppints ide ({i:home})','{i:fuel} Fuel only covers the way back – head home: tap here ({i:home})')};
   return null},
  // koppintás a sávra: a figyelmeztetéshez illő mentő lépés
- act(){const w=WRN.cur;if(!w)return false;try{if(w.k==='fall'){if(W.BK){BK.set(true);try{toast(L('🛑 Zuhanófék BE','🛑 Fall brake ON'))}catch(e){}}return true}
+ act(){const w=WRN.cur;if(!w)return false;try{if(w.k==='fall'){if(W.BK){BK.set(true);try{toast(L('{i:brake} Zuhanófék BE','{i:brake} Fall brake ON'))}catch(e){}}return true}
   if(typeof S!=='undefined'&&S.st!=='H'&&typeof go==='function'){go('H');return true}}catch(e){}return false},
  ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.CIN&&CIN.on)return false;if(W.DMG&&DMG.B)return false;if(W.RIG&&RIG.isOpen)return false;return true}catch(e){return false}},
  ui(){const w=WRN.ok()?WRN.pick():null;WRN.cur=w;if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;let b=document.getElementById('wrnB');
   if(!w){if(b&&b.style.display!=='none')b.style.display='none';WRN.last='';return}
-  if(!b){b=document.createElement('button');b.id='wrnB';b.type='button';b.setAttribute('aria-live','assertive');b.addEventListener('click',e=>{e.stopPropagation();WRN.act();WRN.ui()});document.body.appendChild(b);
-   const st=document.createElement('style');st.textContent='#wrnB{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 158px);z-index:8700;margin:0 auto;width:min(94vw,520px);padding:9px 12px;border-radius:12px;border:2px solid #ffb02e;background:rgba(70,14,6,.92);color:#fff3dc;font:bold 14px/1.3 var(--hd-font);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}#wrnB.l3{border-color:#ff3b2f;background:rgba(110,8,4,.95);animation:wrnP .8s infinite}@keyframes wrnP{50%{box-shadow:0 0 22px 4px rgba(255,59,47,.75)}}@media (prefers-reduced-motion:reduce){#wrnB.l3{animation:none}}';(document.head||document.body).appendChild(st)}
+  if(!b){b=document.createElement('button');b.id='wrnB';b.className='du-btn du-btn--danger';b.type='button';b.setAttribute('aria-live','assertive');b.addEventListener('click',e=>{e.stopPropagation();WRN.act();WRN.ui()});document.body.appendChild(b);
+   const st=document.createElement('style');st.textContent='#wrnB{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 158px);z-index:8700;margin:0 auto;width:min(94vw,520px);padding:9px 12px;border-radius:12px;border:2px solid #ffb02e;background:rgba(70,14,6,.92);color:#fff3dc;font:bold 14px/1.3 var(--hd-font);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}#wrnB.l3{border-color:#ff3b2f;background:rgba(110,8,4,.95);animation:wrnP .8s infinite}@keyframes wrnP{50%{box-shadow:0 0 22px 4px rgba(255,59,47,.75)}}@media (prefers-reduced-motion:reduce){#wrnB.l3{animation:none}}';(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}
   /* ha a vízbetörés-sáv (#wBan) is látszik, alá kerül – ne takarják egymást */let top='';try{const wb=document.getElementById('wBan');if(wb&&wb.getBoundingClientRect){const r=wb.getBoundingClientRect();if(r.height>0&&wb.classList&&wb.classList.contains('on'))top=Math.round(r.bottom+6)+'px'}}catch(e){}if(b.style.top!==top)b.style.top=top;
-  const sig=w.lv+w.t;if(sig!==WRN.last){WRN.last=sig;b.textContent=w.t;b.className=w.lv>=3?'l3':''}if(b.style.display!=='block')b.style.display='block'}
+  const sig=w.lv+w.t;if(sig!==WRN.last){WRN.last=sig;b.textContent=w.t;b.className='du-btn du-btn--danger'+(w.lv>=3?' l3':'')}if(b.style.display!=='block')b.style.display='block'}
 };
 W.WRN=WRN;
 if(W.on)on('frame',dt=>{WRN.acc+=dt||0;if(WRN.acc<.25)return;WRN.acc=0;try{WRN.ui()}catch(e){if(W.DBG)DBG.err='warn: '+(e.message||e)}});

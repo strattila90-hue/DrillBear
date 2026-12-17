@@ -88,7 +88,7 @@ body.cin #top,body.cin #nv,body.cin .dock,body.cin #cinBtn,body.cin #toast,body.
 #cinBtn{position:absolute;left:8px;bottom:34px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font-size:18px;padding:0;cursor:pointer;backdrop-filter:blur(3px)}
 body.cin #top,body.cin #nv,body.cin .dock,body.cin #cinBtn,body.cin #toast,body.cin #srfCard,body.cin #stoCard,body.cin #sh{display:none!important}
 
-/* kijelzők: 👁 gomb és lista */
+/* kijelzők: [eye] gomb és lista */
 #pnBtn{position:absolute;left:52px;bottom:34px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font-size:17px;padding:0;cursor:pointer;backdrop-filter:blur(3px)}
 #pnBtn[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;right:-3px;top:-3px;min-width:15px;height:15px;border-radius:8px;background:#e8742a;color:#fff;font:bold 10px/15px var(--ui-font);text-align:center}
 #pnPop{position:absolute;left:8px;bottom:78px;z-index:7;width:min(86%,290px);padding:8px;border-radius:12px;background:linear-gradient(#262018f2,#14100cf2);border:1px solid #6b5636;box-shadow:0 8px 24px rgba(0,0,0,.6);color:#f0e6d2;font:13px var(--ui-font)}
@@ -145,7 +145,7 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 #stoCard .sth{margin-bottom:4px}#stoCard .stk{font-size:22px}
 /* v6.13: a főmenün a (rendszer-)üzenet a felső telemetria-sáv alatt, a logó fölött jelenik meg – soha nem a láblécen (a játékbeli üzenetek a menü alatt szünetelnek, js/feel.js) */
 body[data-mm="1"] #toast{top:calc(env(safe-area-inset-top,0px) + var(--mmToastTop,64px))!important;bottom:auto!important;z-index:60!important;max-width:min(88vw,400px)}
-/* fülsor: keskeny telefonon sem törik két sorba a „Műhely ●" */
+/* fülsor: keskeny telefonon sem törik két sorba a „Műhely [dot]" */
 #nv button{white-space:nowrap;position:relative;padding-left:2px;padding-right:2px}
 #nv button .ok{font-size:7px;margin-left:1px;vertical-align:middle}
 @media (max-width:380px){#nv button{font-size:12px}}
@@ -154,7 +154,7 @@ body[data-mm="1"] #toast{top:calc(env(safe-area-inset-top,0px) + var(--mmToastTo
 .pb.brk b{font-size:24px}
 .pb.brk .bl{font:800 13px var(--hd-font);letter-spacing:.6px;color:#ffe9b0;text-shadow:0 1px 0 #000}
 
-/* kazán: kerek gombok a játéktér alján (a 🎬 és 👁 mellett) */
+/* kazán: kerek gombok a játéktér alján (a [film] és [eye] mellett) */
 .stmb{position:absolute;bottom:34px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.55);color:#fff;font-size:17px;padding:0;cursor:pointer;backdrop-filter:blur(3px);touch-action:none;user-select:none;-webkit-user-select:none}
 .stmb.on{box-shadow:0 0 12px #9fd8ff;border-color:#9fd8ff}.stmb.hot{border-color:#f0b83a;box-shadow:0 0 10px #f0b83a}.stmb.low{border-color:#ff5a45}
 #stmR{background:conic-gradient(#58e07c var(--p,0%),rgba(10,12,14,.55) 0)}
@@ -168,7 +168,7 @@ body.cin .stmb{display:none!important}
 .dpFlow b{color:#ffd66b}.dpUp>summary{cursor:pointer;list-style:none;padding:4px 0}.dpUp>summary::-webkit-details-marker{display:none}
 .dpUp[open]>summary{margin-bottom:6px}
 
-/* Depó: átfolyó tartályok (gép → depó → vonat) */
+/* Depó: átfolyó tartályok (gép -> depó -> vonat) */
 .dtx{display:flex;align-items:flex-end;justify-content:space-between;gap:2px;padding:12px 8px 10px;margin:4px 0 10px;border-radius:16px;background:linear-gradient(#241b12,#17110c);border:1px solid #5d4a30;box-shadow:inset 0 0 22px rgba(0,0,0,.5),0 3px 10px rgba(0,0,0,.35)}
 .dtk{display:flex;flex-direction:column;align-items:center;gap:3px;width:25%;min-width:0;text-align:center}
 .dtk b{font-size:12px;color:#e8d9b8;font-weight:600;white-space:nowrap}.dtk span{font-size:10.5px;color:#b9a581;white-space:nowrap}
@@ -285,7 +285,7 @@ input:checked+.msw{background:linear-gradient(#f0a030,#c97a10);border-color:#ffc
 .upH{font-size:18px;margin-bottom:2px}.upH u{text-decoration:none;color:#ffd66b;font-size:14px;margin-left:6px}
 .upV{display:flex;align-items:center;justify-content:space-around;margin:10px 0;gap:6px}.upV>div{text-align:center}.upV small{display:block;color:#b9a581;font-size:11px}.upV b{font-size:19px;color:#fff3d0}.upV em{display:block;font-style:normal;font-size:11px;color:#b9a581}.upV .nx b{color:#8ff0a8}.upV .arr{font-size:20px;color:#d8982f}
 .upP{margin-top:10px;border-top:1px solid #3a2c18;padding-top:6px}.upP small{color:#b9a581}.upR{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:#cdb98e}.upR b{color:#e8d9b8}
-/* v5.18 – játék közbeni kártyák: kisebb, áttetsző, jól látható piros ✕ */
+/* v5.18 – játék közbeni kártyák: kisebb, áttetsző, jól látható piros x */
 #stoCard,#srfCard,#awCard{max-height:min(26vh,190px)!important;width:min(86vw,360px)!important;opacity:.93;padding:7px 10px 8px!important;font-size:12px!important;line-height:1.35!important;pointer-events:auto}
 #stoCard .stb,#srfCard .stb{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #stoCard .srx,#srfCard .srx,#awCard .srx{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#d62f27!important;color:#fff!important;border:2px solid #fff!important;font-size:15px!important;line-height:1;padding:0!important;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.6)}
@@ -295,7 +295,7 @@ input:checked+.msw{background:linear-gradient(#f0a030,#c97a10);border-color:#ffc
 #tutBox .ttr{display:flex;justify-content:space-between;margin-top:8px}#tutBox button{min-height:38px;padding:0 16px;border-radius:9px;border:1px solid #8a6a3a;background:#2a2218;color:#f0e6d2;font:inherit;cursor:pointer}#tutBox .ttn{background:#c7862b;color:#1a1208;font-weight:700}
 /* v5.18 – telefon fekvő helyzetben a kezelőpult elfoglalná a képernyőt: forgatási kérés (a játék álló nézetre készült) */
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
- body::after{content:"↻  Fordítsd álló helyzetbe a telefont\A Rotate your phone to portrait";white-space:pre-line;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0806;color:#f0e6d2;font:700 20px/1.6 var(--ui-font)}
+ body::after{content:"Fordítsd álló helyzetbe a telefont\A Rotate your phone to portrait";white-space:pre-line;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0806;color:#f0e6d2;font:700 20px/1.6 var(--ui-font)}
 }
 #iosHint{bottom:auto!important;top:64px}#iosHint button{width:28px;height:28px;border-radius:50%;background:#d62f27!important;color:#fff!important;border:2px solid #fff!important;font-size:14px;padding:0;top:50%!important;transform:translateY(-50%)}
 /* v5.18 – az alsó fül-sor nem ugrál: egyenlő szélesség, a „bázison” pont nem tolja odébb a szomszédokat */
@@ -304,7 +304,7 @@ input:checked+.msw{background:linear-gradient(#f0a030,#c97a10);border-color:#ffc
 @media (max-width:380px){#nv button{font-size:11px}}
 #nv button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}#nv .ni{font-style:normal;font-size:17px}#nv .nl{font-size:11px;white-space:nowrap}@media (max-width:380px){#nv .nl{font-size:10px}}
 
-/* v5.18: a Beszámoló alapból összecsukott (csak cím + ✕), koppintásra kinyílik – nem takarja a gépet */
+/* v5.18: a Beszámoló alapból összecsukott (csak cím + x), koppintásra kinyílik – nem takarja a gépet */
 #stoCard:not(.open) .stb{display:none}
 #stoCard .sth{cursor:pointer}
 #stoCard:not(.open) .sth{margin-bottom:0}
@@ -333,8 +333,7 @@ input:checked+.msw{background:linear-gradient(#f0a030,#c97a10);border-color:#ffc
 body.cin #rgBtn{display:none!important}
 body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
 /* ===== v5.21 ikonok és elrendezés ===== */
-.icn{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em;flex:none;overflow:visible}
-.icn .f{fill:currentColor;stroke:none}
+/* az .icn alapszabálya: ui/components.css (ikoncsalád) */
 .dock .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px!important;line-height:1.1;padding:6px 0!important;min-height:46px!important}
 .dock .tb .icn{width:19px;height:19px}
 .dock .tb.sw{position:relative}.dock .tb.sw .led{position:absolute;top:5px;right:6px;margin:0}
@@ -468,13 +467,13 @@ body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
  background:radial-gradient(circle at 36% 30%,#ff9d8a 0 8%,#e2382a 30%,#9a160d 70%,#4a0905);box-shadow:0 5px 8px rgba(0,0,0,.65),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 3px #26272a,0 0 0 5px #6b6e73;transition:transform .12s cubic-bezier(.3,1.5,.5,1)}
 .joy .jK span{font-size:11px;color:rgba(255,235,230,.85);text-shadow:0 1px 1px #000}
 .joy.lat .jK{box-shadow:0 5px 8px rgba(0,0,0,.65),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 3px #26272a,0 0 0 5px #ffd23f,0 0 14px #ffd23f}
-/* v6.10: felfelé biztonsági retesz – a ▲ fölött kis lakat, tartás közben töltődő gyűrű */
+/* v6.10: felfelé biztonsági retesz – a [up] fölött kis lakat, tartás közben töltődő gyűrű */
 .joy .jLk{position:absolute;top:-6px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:2;pointer-events:none;opacity:.55;
  background:radial-gradient(circle,#1a120a 52%,transparent 54%);box-shadow:0 0 0 1px rgba(201,162,122,.5)}
-.joy .jLk::before{content:'🔒';position:absolute;inset:0;display:grid;place-items:center;font-size:9px;filter:grayscale(1) brightness(1.4)}
+.joy .jLk::before{content:'';position:absolute;inset:5px;background:#e8dcc4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM8 11V8a4 4 0 0 1 8 0v3M12 15v2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM8 11V8a4 4 0 0 1 8 0v3M12 15v2'/%3E%3C/svg%3E") center/contain no-repeat}
 .joy.arm .jLk{opacity:1;background:radial-gradient(circle,#1a120a 52%,transparent 54%),conic-gradient(#4fd0ff calc(var(--arm,0)*360deg),rgba(79,208,255,.15) 0);box-shadow:0 0 10px rgba(79,208,255,.6)}
 .joy.arm .jU{color:#4fd0ff}
-/* v6.12: irány-gombblokk – a pult bal mezőjét kitöltő dombornyomott gombok (▲ teljes szélességben, alatta ▼, alul ◀ ▶) */
+/* v6.12: irány-gombblokk – a pult bal mezőjét kitöltő dombornyomott gombok ([up] teljes szélességben, alatta [down], alul [left] [play]) */
 .joy.kpad{position:relative;display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1.1fr 1fr 1fr;grid-template-areas:"u u" "d d" "l r";gap:6px;padding:5px;
  border-radius:12px!important;background:linear-gradient(#1c140b,#0e0a06)!important;border:1px solid #3a2a16!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.8)!important;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
 .joy.kpad::before,.joy.kpad::after{display:none!important;content:none!important}
@@ -592,7 +591,7 @@ body.cin .kzw{display:none!important}
 
 /* ===== v5.52: teljesítmény – a mozgó játékkép fölött nincs elmosott háttér (telefonon képkockánként újraszámolná) ===== */
 #stage *,#toast,#stoCard,#srfCard,#awCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)!important}
+#cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)}
 
 /* ===== v5.55: natív app-érzet ===== */
 #toast{display:block!important;visibility:hidden;opacity:0;transform:translate(-50%,-14px)!important;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .26s;pointer-events:none;border-radius:14px!important}
@@ -603,7 +602,7 @@ body.cin .kzw{display:none!important}
 @media (prefers-reduced-motion:reduce){#toast,#toast.tshow{transition:none}#v.tin{animation:none}.b:active,.mb:active{transform:none}}
 
 /* ===== v5.55: prémium, natív app-érzetű felület ===== */
-:root{--hd-font:'Chakra Petch',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ui-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mu:#b9a98c}
+:root{--mu:#b9a98c}/* a --hd-font és a --ui-font a ui/tokens.css-ben (Zilla Slab / IBM Plex Sans) */
 html,body{overscroll-behavior:none}
 button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 #top,#nv,#v,#toast,.dock,#pnPop{-webkit-user-select:none;user-select:none}
@@ -614,9 +613,9 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 #v{line-height:1.45}
 /* fejléc: a pénz a fő adat, a gombok kerek, keret nélküli ikon-gombok */
 #hd{font-size:16px!important;font-weight:700;color:#ffd27a!important;letter-spacing:.01em}
-#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:rgba(255,255,255,.07)!important;display:inline-grid;place-items:center;position:relative}
+#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;border:0;box-shadow:none;background:rgba(255,255,255,.07);display:inline-grid;place-items:center;position:relative}
 #top .tbn::after{content:'';position:absolute;inset:-4px}
-#top .tbn:active{transform:scale(.92)!important;background:rgba(255,255,255,.14)!important}
+#top .tbn:active{transform:scale(.92);background:rgba(255,255,255,.14)}
 #top .brand{font-size:14px!important;letter-spacing:.02em}
 /* alsó navigáció: az aktív fül ikonja mögött pirula, értesítő pötty az ikonhoz igazítva */
 #nv button{font-size:11px!important;font-weight:600;letter-spacing:.2px;color:#b8a78a}
@@ -630,7 +629,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 /* felugró kártyák bezáró gombja: visszafogott sárgaréz szellem-gomb nagy érintési felülettel */
 #stoCard .srx,#srfCard .srx,#awCard .srx{width:32px!important;height:32px!important;background:rgba(0,0,0,.42)!important;color:#f2e2c2!important;border:1px solid rgba(232,184,74,.65)!important;font-size:14px!important;position:relative}
 #stoCard .srx::after,#srfCard .srx::after,#awCard .srx::after{content:'';position:absolute;inset:-8px}
-.kzx{background:rgba(0,0,0,.42)!important;border:1px solid rgba(232,184,74,.7)!important;color:#f2e2c2!important}
+.kzx{background:rgba(0,0,0,.42);border:1px solid rgba(232,184,74,.7);color:#f2e2c2}
 /* menü lábléc: nagyobb érintési felület */
 .mlinks a,.mlinks button{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
 
@@ -638,11 +637,11 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .stRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}.stRow>span{color:#d8c7a6}.stRow b{font-size:16px;color:#ffe2a8}.stRow small{font-size:12px;color:#b9a98c;font-weight:400}
 .stSub{font-size:13px;color:#d8c7a6;margin-top:6px}.stSub b{color:#ffe2a8}
 .stMore{margin-top:8px;border-top:1px solid rgba(255,220,160,.1);padding-top:6px}.stMore>summary{list-style:none;cursor:pointer;font-size:12.5px;color:#e8b84a;font-weight:600;padding:4px 0;min-height:28px;display:flex;align-items:center;gap:6px}
-.stMore>summary::-webkit-details-marker{display:none}.stMore>summary::before{content:'›';display:inline-block;transition:transform .18s;font-size:16px}.stMore[open]>summary::before{transform:rotate(90deg)}.stMore .mu{font-size:12.5px;line-height:1.5}
+.stMore>summary::-webkit-details-marker{display:none}.stMore>summary::before{content:'';display:inline-block;width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--mask-caret) center/contain no-repeat;mask:var(--mask-caret) center/contain no-repeat;transition:transform .18s}.stMore[open]>summary::before{transform:rotate(90deg)}.stMore .mu{font-size:12.5px;line-height:1.5}
 /* Tudás: tömörebb relikviarács (3 oszlop), visszafogott ismeretlen keretek */
 .relWall{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 .relFr.lk{border:1px solid rgba(184,134,50,.28)!important;box-shadow:none!important;padding:5px 5px 7px!important}
-.relFr.lk .relQ{font-size:26px!important}.relFr b{font-size:11.5px!important}.relFr small{font-size:9.5px!important}
+.relFr.lk .relQ{font-size:26px!important}.relFr b{font-size:11.5px}.relFr small{font-size:9.5px}
 /* Depó: a meg nem vehető csempe ára halványabb */
 .upT:not(.ok) .pp{opacity:.6}
 /* alsó kezelőpult: olvashatóbb apró feliratok (háttér nélkül, ahogy kérted) */
@@ -652,7 +651,7 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .bpt th:not(:first-child),.bpt td:not(:first-child){text-align:right}
 .bpt td{font-variant-numeric:tabular-nums;font-size:13.5px}
 /* Műhely: a fejlesztés gomb a görgethető terület aljához tapad, amíg a kártya látszik (mindig elérhető) */
-.bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08!important}
+.bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08}
 
 /* Depó: tétlen műveleti sáv nem tapad a tartalomra (nem takar), visszafogott */
 .dpBar.idle{position:static;background:transparent;border-color:rgba(107,86,54,.4);box-shadow:none}
@@ -973,7 +972,7 @@ html.dpon body:not([data-mm="1"]) #toast{top:calc(env(safe-area-inset-top,0px) +
 #v .tkList{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}#v .tkList .tkRow{margin:0}
 #v .tkH{margin:8px 0 6px}
 @media (min-width:900px){#v .tkList{display:grid}#v .tkHero{grid-template-columns:200px 1fr}}
-#v .bpbuy{position:static;box-shadow:0 3px 0 #7a4a08!important}
+#v .bpbuy{position:static;box-shadow:0 3px 0 #7a4a08}
 /* a beállítások vízszintesen görgethető fülsora: halvány szél jelzi, hogy van még */
 .mset.v2 .mtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
 /* v5.94 audit: a letiltott gomb ne tűnjön aktívnak (az arany szín szürkébe vált) */

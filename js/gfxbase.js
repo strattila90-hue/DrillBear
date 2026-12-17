@@ -1,6 +1,6 @@
 /* Drill Up – a felszín PixiJS-rétege (v7.0, 7. lépés), 2/2: a TALAJ- és BÁZIS-menet (a C2D fűszegély helyén, a járatok előtt).
-   Sorrend: talajsáv (ground_turf, a domborzatot követő háló, a világhoz rögzített UV) → depóvágány (rail_track, ugyanígy, 10–700 m)
-   → depócsarnok + készlet → trafó → műhely → üzemanyag-tartály → díszek, munkás → vonat (mozdony, kocsik, rakomány) → fenyők.
+   Sorrend: talajsáv (ground_turf, a domborzatot követő háló, a világhoz rögzített UV) -> depóvágány (rail_track, ugyanígy, 10–700 m)
+   -> depócsarnok + készlet -> trafó -> műhely -> üzemanyag-tartály -> díszek, munkás -> vonat (mozdony, kocsik, rakomány) -> fenyők.
    A mozdulatlan épületek egyszer sülnek kész textúrába (RenderTexture, a képernyőhöz illő BAKE_PPM-lépcső px/m-rel): újra csak szint- (trafó), lámpa- (műhely)
    vagy nyelvváltáskor (feliratok, HU/EN), illetve új Pixi-példánynál. Képkockánként épületenként 1 sprite, a tint a napszak.
    A C2D a fényeket, a kattintható területeket, a táblákat, a szikrákat és a jelzőfényeket továbbra is maga rajzolja (GSURF.gOn alatt

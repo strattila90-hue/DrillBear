@@ -21,10 +21,10 @@ t('statisztika: fajtánként megtalált ≤ összes; a barlangok típusonként s
  const g2=boot(),s2=g2.sb.KNC.stats([]);for(const k of K.ORDER)eq(s2[k][0],0)});
 
 t('a napló bejegyzései gombok (data-k), a fejlécben 5 gyűrű és a Föld-metszet pöttyei; nincs NaN az SVG-ben',()=>{const {sb}=full(),h=sb.LOGB.html(),E=sb.LOGB.entries();
- eq((h.match(/<button type="button" class="lgE /g)||[]).length,Math.min(E.length,sb.LOGB.max));ok(/class="knH"/.test(h)&&/class="knE"/.test(h));eq((h.match(/class="knR"/g)||[]).length,5);
+ eq((h.match(/<button type="button" class="(?:du-tile )?lgE /g)||[]).length,Math.min(E.length,sb.LOGB.max));ok(/class="knH"/.test(h)&&/class="knE"/.test(h));eq((h.match(/class="knR"/g)||[]).length,5);
  const dots=(h.match(/stroke="#0b0806"/g)||[]).length;eq(dots,E.filter(e=>e.d!=null).length,'pötty minden ismert mélységű felfedezésnek');ok(!/NaN|Infinity|undefined/.test(h),'nincs NaN');
  // a szűrők tovább működnek
- sb.LOGB.f='relic';const hr=sb.LOGB.html();eq((hr.match(/class="lgE /g)||[]).length,3);sb.LOGB.f='all'});
+ sb.LOGB.f='relic';const hr=sb.LOGB.html();eq((hr.match(/class="(?:du-tile )?lgE /g)||[]).length,3);sb.LOGB.f='all'});
 
 t('olvasókártya: cím, fajta, mélység + réteg, dátum, teljes szöveg, geológiai háttér; ismeretlen mélységnél is ép; a szöveg escape-elve',()=>{const {sb}=full(),E=sb.LOGB.entries();
  for(const e of E){const c=sb.KNC.card(e);ok(c.includes('kncX'),e.k);ok(!/NaN|undefined/.test(c),e.k+': nincs NaN')}

@@ -1,9 +1,9 @@
 /* Drill Up – v6.12: IRÁNYGOMB-BLOKK (a forgó választókapcsoló / joystick helyett).
-   A pult bal oldali mezőjét négy dombornyomott gomb tölti ki: felül ▲ FEL teljes szélességben, alatta ▼ LE, legalul ◀ és ▶.
+   A pult bal oldali mezőjét négy dombornyomott gomb tölti ki: felül [up] FEL teljes szélességben, alatta [down] LE, legalul [left] és [play].
    • Koppintás: a gép arra indul, és megy tovább (rögzítve); a világító gombra koppintva megáll; másik gombra = irányváltás.
    • Nyomva tartás (HOLD_MS-nél tovább): csak addig halad, amíg nyomod – elengedve megáll (mint a billentyűzeten).
    • Minden lenyomás rövid rezgés (haptika) és kattanás; a lenyomott gomb besüllyed.
-   • A felszínen a ▲ halvány és nem indít (a hazaút a HAZA gomb). ▼ a felszínen: ha SNAP_M méteren belül van meglévő akna,
+   • A felszínen a [up] halvány és nem indít (a hazaút a HAZA gomb). [down] a felszínen: ha SNAP_M méteren belül van meglévő akna,
      a gép mágnesesen az akna tengelyére siklik (v6.13: kritikusan csillapított rugó, fix időlépésben, megfordulás és
      oldalmenet nélkül), miközben a hidraulikus felállító már függőlegesbe emeli; lefelé csak a tengelyen indul.
    • A régi API megmaradt (JOY.dir, lat, drag, k, go, center, put, vis, lbl, el, dirOf, place), a billentyűzet is ezt használja. */
@@ -11,7 +11,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('joy');
 const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
-const ARW={U:'▲',D:'▼',L:'◀',R:'▶'},NM={U:['FEL','UP'],D:['LE','DOWN'],L:['BALRA','LEFT'],R:['JOBBRA','RIGHT']},DS='UDLR';
+const ARW={U:'{i:up}',D:'{i:down}',L:'{i:left}',R:'{i:play}'},NM={U:['FEL','UP'],D:['LE','DOWN'],L:['BALRA','LEFT'],R:['JOBBRA','RIGHT']},DS='UDLR';
 const surf=()=>{try{return S.depth<=.5}catch(e){return true}};
 const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_OK:.35,
  GL_W:4.5/* rad/s – a rávezető rugó sajátfrekvenciája (~1 s alatt simul be) */,GL_VMAX:3.5/* m/s */,GL_H:1/120/* s – belső lépés */,GL_EPS:.002/* m */,GL_SETTLE:2/* s – ennél hosszabb lépésnél azonnal a tengelyen */,gl:null,
@@ -23,7 +23,7 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
  dirOf(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U')},
  buzz(ms){try{if(W.navigator&&navigator.vibrate&&!(typeof S!=='undefined'&&S.set&&S.set.vib===false))navigator.vibrate(ms||10)}catch(_){}},
  tick(f){try{if(typeof beep==='function')beep(f||900,.02,.035,'square')}catch(_){}},
- btn(d){return'<button type="button" class="kpB" data-d="'+d+'" aria-label="'+L(NM[d][0],NM[d][1])+'"><b>'+ARW[d]+'</b><span>'+L(NM[d][0],NM[d][1])+'</span></button>'},
+ btn(d){return'<button type="button" class="du-ctl kpB" data-d="'+d+'" aria-label="'+L(NM[d][0],NM[d][1])+'"><b>'+ARW[d]+'</b><span>'+L(NM[d][0],NM[d][1])+'</span></button>'},
  ui(){return'<div class="joy kpad" id="joy" role="group" aria-label="'+L('Irány: koppintás = indul és megy, újra = állj; nyomva tartva csak amíg nyomod','Direction: tap = go and keep going, tap again = stop; hold = only while held')+'">'+
   JOY.btn('U')+JOY.btn('D')+JOY.btn('L')+JOY.btn('R')+'</div>'},
  lbl(){},flush(){},arm(){},place(){},
@@ -43,14 +43,14 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
   const w=JOY.GL_W;let x=S.x,v=g.v;if(dt>=JOY.GL_SETTLE){x=g.x;v=0}/* hosszú kimaradás (felzárkózás): a rugó rég beállt volna */else for(let i=0,n=Math.ceil(dt/JOY.GL_H),h=dt/n;i<n;i++){v+=(w*w*(g.x-x)-2*w*v)*h;if(v>JOY.GL_VMAX)v=JOY.GL_VMAX;else if(v<-JOY.GL_VMAX)v=-JOY.GL_VMAX;x+=v*h}
   if(!isFinite(x)||!isFinite(v)){x=g.x;v=0}const done=Math.abs(g.x-x)<JOY.GL_EPS&&Math.abs(v)<.05;if(done)x=g.x;
   const d=x-S.x;if(W.PAD&&PAD.shift)PAD.shift(d);else S.x=x;g.v=done?0:v;if(done){S.x=g.x;JOY.gl=null;return false}return true},
- // az éppen „világító” irány: amerre a gép a gombok miatt halad (aknára gurulás közben a ▼)
+ // az éppen „világító” irány: amerre a gép a gombok miatt halad (aknára gurulás közben a [down])
  act(){let st='idle';try{st=S.st}catch(e){}if(JOY.snapX!=null||JOY.gl)return'D';return JOY.dir&&st!=='idle'&&st!=='H'?JOY.dir:null},
  // gomb lenyomása
  press(d){if(!d||!ARW[d])return;JOY.pd=d;JOY.t0=Date.now();JOY.stopTap=false;
   if(d==='U'&&surf()){JOY.pd=null;JOY.buzz(30);try{toast(L('A felszínen nincs FEL – a hazaút: HAZA gomb','No UP on the surface – use the HOME button'))}catch(_){}return}
   if(JOY.act()===d){JOY.stopTap=true;JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.tick(600);JOY.buzz(8);return}
   JOY.tick(d==='U'?1100:860);JOY.buzz(14);JOY.drive(d)},
- // felengedés: hosszan nyomva → megáll; rövid koppintás → megy tovább
+ // felengedés: hosszan nyomva -> megáll; rövid koppintás -> megy tovább
  release(){const d=JOY.pd;JOY.pd=null;JOY.pid=null;if(!d||JOY.stopTap){JOY.stopTap=false;return}
   if(Date.now()-JOY.t0>JOY.HOLD_MS&&JOY.act()===d){JOY.snapX=null;JOY.gl=null;JOY.go(null);JOY.buzz(6)}},
  /* v6.13: megszakítás (beragadás ellen): ha az ujj lecsúszik a gombról, a böngésző elveszi az érintést (pointercancel,

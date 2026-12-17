@@ -12,12 +12,12 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const hx=(c,i)=>parseInt(c.slice(1+i*2,3+i*2),16);
 const h2=v=>{v=Math.round(cl(v,0,255));return(v<16?'0':'')+v.toString(16)};
 function mix(a,b,u){let o='#';for(let i=0;i<3;i++)o+=h2(hx(a,i)+(hx(b,i)-hx(a,i))*u);return o}
-// színek napszak-fokozatonként (egyszer): sávok (hátul párás → elöl telített), és a részletek színei
+// színek napszak-fokozatonként (egyszer): sávok (hátul párás -> elöl telített), és a részletek színei
 const KEYS=['ROADC','RUT','PAD','PADF','JNT','TUFT','TUFT2','STONE','STONEH','PUD','OIL','BUSH','LIP'];
 const PAL=[];
 function pal(b){if(PAL[b])return PAL[b];const t=D(),u=b/15,o={band:[]},far=mix(t.FAR[0],t.FAR[1],u),near=mix(t.NEAR[0],t.NEAR[1],u);
  for(let i=0;i<t.BANDS;i++)o.band.push(mix(far,near,i/(t.BANDS-1)));for(const k of KEYS)o[k]=mix(t[k][0],t[k][1],u);o.roof=[];o.side=[];o.seam=[];for(const q of t.BLD){o.roof.push(mix(q[0],q[1],u));o.side.push(mix(q[2],q[3],u));o.seam.push(mix(mix(q[0],q[1],u),'#000000',.3))}return PAL[b]=o}
-// vetítés: m méter, u mélység (0 hátul, 1 elöl) → képernyő x (a hátsó sor lassabban görög)
+// vetítés: m méter, u mélység (0 hátul, 1 elöl) -> képernyő x (a hátsó sor lassabban görög)
 function sxF(m,u,cx,rx,K,fb){return cx+(m-rx)*K*(fb+(1-fb)*u)}
 const S={err:'',D:0,top:0,on:false,bk:15,
  // a fák mélysége (0 = elöl, 1 = hátul) a fa sorszámából; a hívó ennyivel feljebb és kisebbre rajzolja
@@ -65,7 +65,7 @@ const S={err:'',D:0,top:0,on:false,bk:15,
   for(let i=0;i<N;i++){const y0=top+Dp*i/N;x.fillStyle=C.band[i];x.fillRect(0,Math.floor(y0),w,Math.ceil(Dp/N)+1)}
   x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,top,w,Dp*.1);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(0,top+Dp*.1,w,Dp*.1);// árnyék a távoli erdősáv tövében
   const fb=1-t.PAR,B0=t.BASE[0],B1=t.BASE[1];
-  // vetítés: m méter, u mélység (0 hátul, 1 elöl) → képernyő x (a hátsó sor lassabban görög)
+  // vetítés: m méter, u mélység (0 hátul, 1 elöl) -> képernyő x (a hátsó sor lassabban görög)
   // földút keréknyomokkal (a bázison kívül), majd a betonplacc
   {const r0=t.ROAD[0],r1=t.ROAD[1],ya=top+Dp*r0,yb=top+Dp*r1;x.fillStyle=C.ROADC;x.fillRect(0,ya,w,yb-ya);x.fillStyle=C.RUT;for(let k=0;k<2;k++){const yy=ya+(yb-ya)*(.28+k*.42);x.fillRect(0,yy,w,Math.max(1,Dp*.03))}}
   {const xa=sxF(B0,0,cx,rx,K,fb),xb=sxF(B1,0,cx,rx,K,fb),xc=sxF(B1,1,cx,rx,K,fb),xd=sxF(B0,1,cx,rx,K,fb);if(xc>-50&&xa<w+50){x.fillStyle=C.PAD;x.beginPath();x.moveTo(xa,top);x.lineTo(xb,top);x.lineTo(xc,Ys);x.lineTo(xd,Ys);x.closePath();x.fill();

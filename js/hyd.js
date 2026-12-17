@@ -2,8 +2,8 @@
    A gép vízszintesen halad a felszínen, a fúráshoz viszont függőlegesen kell állnia. Ezt egy beépített hidraulikus berendezés oldja meg:
    szállító-felállító (mint a rakétáknál és fúrótornyoknál): az orr (fúrófej) csapágyblokkban csuklik, két hidraulikus munkahenger a gép közepét tolja, egy megjelenő ipari daru kötele a farkat húzza – lassan, látható hidraulikával,
    gőz- és olajfüsttel, hanggal –, majd a fúrás indul. Felszínre érve, ha a gép vízszintesen indulna tovább, ugyanez visszafelé: lefekteti magát.
-   • Föld alatt (vagy ha már függőleges) nincs várakozás. A mozgás a felállítás alatt áll; a ⬛ (állj) gombbal sem szakad meg: a gép nem marad félig felállva.
-   • Beállítások → „Hidraulikus felállító" (S.set.erect === 0 → a régi viselkedés: a gép azonnal, lassan billen).
+   • Föld alatt (vagy ha már függőleges) nincs várakozás. A mozgás a felállítás alatt áll; a [stop] (állj) gombbal sem szakad meg: a gép nem marad félig felállva.
+   • Beállítások -> „Hidraulikus felállító" (S.set.erect === 0 -> a régi viselkedés: a gép azonnal, lassan billen).
    • Pose nincs mentve: a betöltött játékban a felszínen vízszintes, föld alatt függőleges. */
 (function(W){
 'use strict';
@@ -20,7 +20,7 @@ const HYD={pose:null,seq:null,told:0,A:null,
  // a lábak kinyúlása 0..1 (előbb ereszkednek, a végén visszahúzódnak)
  legs(){const q=HYD.seq;if(!q)return 0;const p=q.p;return q.dir>0?cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1)):cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1))},
  start(dir){const a0=HYD.cur();HYD.CR.has=false;HYD.seq={dir,a0,ca:0,ct:0,cw:NaN,cth:0,cfl:false,t0:Date.now(),dur:(dir>0?TE:TL)*(.35+.65*(dir>0?1-a0/(Math.PI/2):a0/(Math.PI/2))),p:0,pu:0};S.mode='';
-  if(!HYD.told){HYD.told=1;try{toast(dir>0?'🛠 Hidraulikus felállító: a gép függőlegesre áll fúráshoz…':'🛠 A gép lefekszik a hidraulikán…')}catch(e){}}
+  if(!HYD.told){HYD.told=1;try{toast(dir>0?'{i:hammer} Hidraulikus felállító: a gép függőlegesre áll fúráshoz…':'{i:hammer} A gép lefekszik a hidraulikán…')}catch(e){}}
   try{aInit()}catch(e){}HYD.snd(true);try{clank(.3)}catch(e){}HYD.steam(6)},
  finish(){const q=HYD.seq;HYD.pose=q.dir>0?1:0;HYD.seq=null;HYD.snd(false);try{clank(.25)}catch(e){}HYD.steam(8)},
  steam(n){try{if(W.STM&&STM.puff)STM.puff(-9,1.3,n,{vy:-.8,sp:2.6,r:5,l:1.4,col:'225,228,232'})}catch(e){}},
@@ -52,7 +52,7 @@ const HYD={pose:null,seq:null,told:0,A:null,
  gy(V,px){const Y=V.Ys;if(!W.HILL||!(V.K>0)||!Number.isFinite(px))return Y;const y=Y-(HILL.E(V.rx+(px-V.cx)/V.K)-HILL.e0)*V.K;return Number.isFinite(y)?y:Y},
  // a talpkeret dőlése (rad) a két végpont alatti talajból, korlátozva; sík talajon 0
  frameRot(ga,gb,dx,mx){if(!(Math.abs(dx)>1e-6))return 0;const r=Math.atan((gb-ga)/dx);return Number.isFinite(r)?cl(r,-mx,mx):0},
- // képernyőpont → a (px,py) körül fr szöggel elforgatott keret saját rendszere (újrahasznosított kimenet)
+ // képernyőpont -> a (px,py) körül fr szöggel elforgatott keret saját rendszere (újrahasznosított kimenet)
  loc(p,px,py,fr,out){const c=Math.cos(fr),s=Math.sin(fr),dx=p[0]-px,dy=p[1]-py;out[0]=px+dx*c+dy*s;out[1]=py-dx*s+dy*c;return out},
  _o:[0,0],_t:[0,0],
  // a daru helye és magassága (HYD.CR, újrahasznosítva). ok: most elfér; has: volt már érvényes helyzet (elhalványuláshoz)

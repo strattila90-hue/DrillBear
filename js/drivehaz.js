@@ -1,14 +1,14 @@
 /* DrillUp Core Quest – hajtáslánc mélyben, kabinlevegő és szellőzés, gáz- és vízzsebek (DRV). A geomech.js-re épül (S.gm).
    • driveMode a meglévő hajtásszintből: gőz (0–1), dízel (2), gázturbina (3), nukleáris (4–6); napelemes a felszíni tartalék-hajtásnál;
      „elektromos” a játékos kapcsolójára (akkumulátoros/generátoros hajtás: nincs helyi kipufogógáz, égésű gépen 70% nyomaték).
-   • throttlePct = a fúrófej-fordulat csúszkája (RPM 20–120 → 0–100%). fuelPct = tank töltöttsége.
+   • throttlePct = a fúrófej-fordulat csúszkája (RPM 20–120 -> 0–100%). fuelPct = tank töltöttsége.
    • Dízel/gőz/turbina: föld alatt a kipufogógáz a fordulattal és a mélységgel (zártsággal) növeli a ventilationLoadPct-t;
      85% fölött az oxygenPct 0,3–1,0 %/s-mal fogy, és a teljesítmény 20–50%-kal csökken.
    • Elektromos/nukleáris: nincs kipufogógáz, de 120 °C fölötti kőzetben vagy vízbetörésnél 15–35% hatásfok-veszteség (a jobb páncél szigetel, felezi).
    • Hidraulika: 35–75 °C névleges; 75–95 °C között 5–15% nyomaték-veszteség; 95 °C fölött nő a hydraulicLeakRate (a bázison javítódik).
    • Gáz (gasPPM): üledékes és kéregbeli zsebekben, vetőzónákban (a mentés magjából, determinisztikusan). ≥ 300 ppm figyelmeztetés és
      nagyobb szellőzési terhelés; ≥ 700 ppm gyújtásveszély gyors fúrásnál, forró vágóélnél vagy kipufogógáznál – fordulatcsökkentés,
-     szellőztetés (💨) vagy elektromos üzem csökkenti. A gyulladás kontrollált (páncél ≥ 5%), sosem végzetes.
+     szellőztetés ([wind]) vagy elektromos üzem csökkenti. A gyulladás kontrollált (páncél ≥ 5%), sosem végzetes.
    • Víz (waterInflowLpm): töredezett kéreg zsebeiben, nyomás-arányos. Hűti a vágóélt és a hidraulikát, de növeli az ellenállást és
      az elektromos hajtás nedvesség-veszteségét.
    • Levegő: a felszínen gyorsan, föld alatt (kis szellőzési terhelésnél) lassan töltődik. Alacsony O₂ figyelmeztet és lassít – nincs azonnali halál.
@@ -20,14 +20,14 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 const TX={
  m_steam:'gőz',m_diesel:'dízel',m_turbine:'gázturbina',m_nuclear:'nukleáris',m_electric:'elektromos',m_solar:'napelemes',
  drive:'Hajtás',vent:'Szellőzés',o2:'Kabinlevegő',hyd:'Hidraulika',gas:'Gáz',water:'Vízbetörés',
- elOn:'⚡ Elektromos üzem bekapcsolva: nincs kipufogógáz, de kisebb a nyomaték.',elOff:'⛽ Égésű üzem: teljes nyomaték, de föld alatt kipufogógáz.',
- elBtn:'⚡ Elektromos üzem',cbBtn:'⛽ Égésű üzem',ventBtn:'💨 Szellőztetés',
- vOver:'⚠ Túlterhelt szellőzés: a kipufogógáz fogyasztja a kabin oxigénjét, a motor teljesítménye csökken. Vegyél vissza a fordulatból!',
- o2Low:'⚠ Kevés a kabinlevegő: a gép lassít. Csökkentsd a terhelést, szellőztess, vagy indulj a felszín felé.',o2Crit:'🆘 Kritikus oxigénszint! A gép csak vánszorog – menj feljebb vagy állj le szellőztetni.',
- h75:'🌡 A hidraulikaolaj melegszik (75 °C fölött): csökken a nyomaték.',h95:'🔥 A hidraulika túlmelegedett (95 °C fölött): szivárog az olaj! Vegyél vissza, vagy menj haza javítani.',leak:'🛢 Hidraulikaszivárgás: a bázison javítható.',
- gas300:'⚠ Metán a járatban (300 ppm fölött): nő a szellőzési terhelés.',gas700:'🔥 Robbanásveszélyes gázkoncentráció (700 ppm fölött)! Csökkentsd a fordulatot, szellőztess, vagy válts elektromos üzemre.',
- ign:'💥 Gázgyulladás! A láng végigcsapott a járaton – a páncél sérült, a gáz kiégett.',wIn:'💧 Vízbetörés: nyomás alatti rétegvíz tör a járatba.',
- vented:'💨 Szellőztetés: a gáz nagy része kiszellőzött.',ventWait:'💨 A szellőztetés még tölt – várj egy kicsit.',elWarn:'⚡ Az elektromos hajtás hatásfoka romlik: forró kőzet vagy nedvesség.'};
+ elOn:'{i:bolt} Elektromos üzem bekapcsolva: nincs kipufogógáz, de kisebb a nyomaték.',elOff:'{i:fuel} Égésű üzem: teljes nyomaték, de föld alatt kipufogógáz.',
+ elBtn:'{i:bolt} Elektromos üzem',cbBtn:'{i:fuel} Égésű üzem',ventBtn:'{i:wind} Szellőztetés',
+ vOver:'{i:warn} Túlterhelt szellőzés: a kipufogógáz fogyasztja a kabin oxigénjét, a motor teljesítménye csökken. Vegyél vissza a fordulatból!',
+ o2Low:'{i:warn} Kevés a kabinlevegő: a gép lassít. Csökkentsd a terhelést, szellőztess, vagy indulj a felszín felé.',o2Crit:'{i:sos} Kritikus oxigénszint! A gép csak vánszorog – menj feljebb vagy állj le szellőztetni.',
+ h75:'{i:temp} A hidraulikaolaj melegszik (75 °C fölött): csökken a nyomaték.',h95:'{i:flame} A hidraulika túlmelegedett (95 °C fölött): szivárog az olaj! Vegyél vissza, vagy menj haza javítani.',leak:'{i:oil} Hidraulikaszivárgás: a bázison javítható.',
+ gas300:'{i:warn} Metán a járatban (300 ppm fölött): nő a szellőzési terhelés.',gas700:'{i:flame} Robbanásveszélyes gázkoncentráció (700 ppm fölött)! Csökkentsd a fordulatot, szellőztess, vagy válts elektromos üzemre.',
+ ign:'{i:blast} Gázgyulladás! A láng végigcsapott a járaton – a páncél sérült, a gáz kiégett.',wIn:'{i:drop} Vízbetörés: nyomás alatti rétegvíz tör a járatba.',
+ vented:'{i:wind} Szellőztetés: a gáz nagy része kiszellőzött.',ventWait:'{i:wind} A szellőztetés még tölt – várj egy kicsit.',elWarn:'{i:bolt} Az elektromos hajtás hatásfoka romlik: forró kőzet vagy nedvesség.'};
 const EX={steam:1.25,diesel:1,turbine:.85,nuclear:0,electric:0,solar:0};
 const GZ=[0,.18,.28,.12,.06],WZ=[0,.15,.22,.18];
 const DRV={TX,EX,rnd:Math.random,
@@ -102,8 +102,8 @@ const DRV={TX,EX,rnd:Math.random,
  o2f(){try{return cl(DRV.st().o2/100,0,1)}catch(e){return 1}},
  // ---- a kért nevű állapot-nézet ----
  driveState(){const g=DRV.st();let fp=100;try{fp=cl(S.fuel/Math.max(1e-9,tank())*100,0,100)}catch(e){}return{driveMode:DRV.mode(),throttlePct:Math.round(DRV.thr()*100),fuelPct:fp,oxygenPct:g.o2,ventilationLoadPct:g.vl,hydraulicTempC:g.ht,hydraulicLeakRate:g.lk}},
- info(it){try{const g=DRV.st(),m=DRV.mode();return it(TX.drive,'<span>'+TX['m_'+m]+'</span> · ×'+DRV.pf().toFixed(2))+it(TX.vent,Math.round(g.vl)+'% · '+TX.o2+' '+Math.round(g.o2)+'%')+it(TX.hyd,Math.round(g.ht)+' °C'+(g.lk>0.01?' · 🛢 '+Math.round(g.lk*100)+'%':''))+it(TX.gas,Math.round(g.gp)+' ppm · 💧 '+Math.round(g.wi)+' L/min')+
-  `<div style="grid-column:1/-1" class="row"><button class="b g" onclick="DRV.toggleEl()">${g.el?TX.cbBtn:TX.elBtn}</button><button class="b g" onclick="DRV.vent()">${TX.ventBtn}</button></div>`}catch(e){return''}}
+ info(it){try{const g=DRV.st(),m=DRV.mode();return it(TX.drive,'<span>'+TX['m_'+m]+'</span> · ×'+DRV.pf().toFixed(2))+it(TX.vent,Math.round(g.vl)+'% · '+TX.o2+' '+Math.round(g.o2)+'%')+it(TX.hyd,Math.round(g.ht)+' °C'+(g.lk>0.01?' · {i:oil} '+Math.round(g.lk*100)+'%':''))+it(TX.gas,Math.round(g.gp)+' ppm · {i:drop} '+Math.round(g.wi)+' L/min')+
+  `<div style="grid-column:1/-1" class="row"><button class="du-btn du-btn--secondary b g" onclick="DRV.toggleEl()">${g.el?TX.cbBtn:TX.elBtn}</button><button class="du-btn du-btn--secondary b g" onclick="DRV.vent()">${TX.ventBtn}</button></div>`}catch(e){return''}}
 };
 W.DRV=DRV;
 if(W.on)on('sim',real=>{try{DRV.live(real)}catch(e){try{DBG.err='drivehaz: '+(e.message||e)}catch(_){}}});

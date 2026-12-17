@@ -1,0 +1,60 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DrillUp – dizájnrendszer mintalap (F1)</title>
+<link rel="stylesheet" href="../../ui/tokens.css"><link rel="stylesheet" href="../../ui/components.css">
+<style>
+/* csak a mintalap elrendezése – a komponensek a ui/ fájlokból jönnek */
+body{margin:0;background:var(--bg-app);color:var(--text-1);font:400 var(--text-base)/var(--lh-body) var(--font-body);padding:var(--sp-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-bottom:var(--sp-3);align-items:center}
+.lab{font:500 var(--text-xs)/1.35 var(--font-mono);color:var(--text-3);width:100%;margin:var(--sp-2) 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.kv{display:flex;justify-content:space-between;padding:var(--sp-2) 0;border-bottom:var(--bw) solid var(--c-iron-500)}
+</style></head><body>
+<h1 class="du-h1">DrillUp – Core Quest</h1>
+<p class="du-muted" id="lead"></p>
+
+<section class="du-panel"><div class="du-panel__head" id="h1"></div><div class="du-panel__body">
+ <div class="lab">--text-2xl / xl / lg / base / sm / xs · Zilla Slab · IBM Plex Sans · JetBrains Mono</div>
+ <div class="du-h1">Árvíztűrő tükörfúrógép</div><div class="du-h2">ŐRÜLT ÜTVEFÚRÓ — 6 371 km</div><div class="du-h3">Fúrófej-katalógus · Drill bits</div>
+ <div class="du-text">Fúrás közben a fej melegszik: 412 °C · 18,6 MPa · ±0,5 m.</div>
+ <div class="du-muted">Másodlagos szöveg a szövegtörzs-betűvel, 14 px, 1,45 sortáv.</div>
+ <div class="kv"><span id="k1"></span><b class="du-num">0 001 284,5 m</b></div>
+ <div class="kv"><span id="k2"></span><b class="du-num">1 111 111 Ft</b></div>
+</div></section>
+
+<section class="du-panel"><div class="du-panel__head" id="h2"></div><div class="du-panel__body">
+ <div class="lab">.du-btn--primary · normál / fókusz / lenyomott / letiltott</div>
+ <div class="row"><button class="du-btn du-btn--primary" data-i="play" data-t="start"></button><button class="du-btn du-btn--primary" data-i="gear" data-t="upgrade" style="box-shadow:var(--sh-sunk),var(--sh-hi-strong),var(--sh-lo),var(--sh-glow),var(--ring);border-color:var(--focus)"></button></div>
+ <div class="row"><button class="du-btn du-btn--primary is-pressed" data-i="refresh" data-t="pressed"></button><button class="du-btn du-btn--primary" disabled data-i="lock" data-t="disabled"></button></div>
+ <div class="lab">.du-btn--secondary</div>
+ <div class="row"><button class="du-btn du-btn--secondary" data-i="share" data-t="share"></button><button class="du-btn du-btn--secondary is-pressed" data-t="pressed"></button><button class="du-btn du-btn--secondary" disabled data-t="disabled"></button></div>
+ <div class="lab">.du-btn--danger</div>
+ <div class="row"><button class="du-btn du-btn--danger" data-t="newgame"></button><button class="du-btn du-btn--danger is-pressed" data-t="pressed"></button><button class="du-btn du-btn--danger" disabled data-t="disabled"></button></div>
+ <div class="lab">--compact (44 px) · --icon (48×48) · --block</div>
+ <div class="row"><button class="du-btn du-btn--secondary du-btn--compact" data-t="cancel"></button><button class="du-btn du-btn--secondary du-btn--icon" data-i="gear" aria-label="gear"></button><button class="du-btn du-btn--primary du-btn--icon" data-i="play" aria-label="play"></button><button class="du-btn du-btn--secondary du-btn--icon" disabled data-i="refresh" aria-label="refresh"></button></div>
+ <button class="du-btn du-btn--primary du-btn--block" data-i="play" data-t="continue"></button>
+</div></section>
+
+<section class="du-panel"><div class="du-panel__head" id="h3"></div><div class="du-panel__body">
+ <p class="du-text" id="ng"></p>
+ <div class="du-panel du-panel--inset"><div class="du-panel__body"><div class="kv"><span id="k3"></span><b class="du-num">1 284,5 m</b></div><div class="kv" style="border:0"><span id="k4"></span><b class="du-num">250 000 Ft</b></div></div></div>
+</div><div class="du-panel__foot"><button class="du-btn du-btn--secondary" data-t="cancel"></button><button class="du-btn du-btn--danger" data-t="newgame"></button></div></section>
+
+<section class="du-panel"><div class="du-panel__head" id="h4"></div><div class="du-panel__body">
+ <div class="lab">.icn · normál / .is-on / .is-off</div><div class="row" id="ics" style="font-size:24px"></div>
+</div></section>
+<script src="../../js/icons.js"></script>
+<script>
+const EN=/en/.test(location.hash),T={
+ start:['Indulás','Start'],upgrade:['Fejlesztés','Upgrade'],pressed:['Lenyomva','Pressed'],disabled:['Letiltva','Disabled'],share:['Megosztás','Share'],
+ newgame:['Új játék','New game'],cancel:['Mégse','Cancel'],continue:['Folytatás','Continue']};
+const L=(h,e)=>EN?e:h;
+if(/calm/.test(location.hash))document.documentElement.classList.add('calm');
+document.getElementById('lead').textContent=L('Mintalap: tokenek, betűk, gombok, panelek, ikonállapotok – ui/tokens.css + ui/components.css','Specimen: tokens, fonts, buttons, panels, icon states – ui/tokens.css + ui/components.css')+(document.documentElement.classList.contains('calm')?L(' · Nyugodt kép',' · Calm display'):'');
+const head=(id,ic,hu,en)=>document.getElementById(id).innerHTML=ICN(ic)+'<span>'+L(hu,en)+'</span>';
+head('h1','book','Tipográfia','Typography');head('h2','gear','Gombok','Buttons');head('h3','refresh','Új játék','New game');head('h4','core','Ikonállapotok','Icon states');
+document.getElementById('k1').textContent=L('Mélység','Depth');document.getElementById('k2').textContent=L('Pénz','Money');
+document.getElementById('k3').textContent=L('Rekord','Record');document.getElementById('k4').textContent=L('Pénz','Money');
+document.getElementById('ng').textContent=L('A mentés törlődik: a rekord, a pénz és minden gépfejlesztés. Ez nem vonható vissza.','Your save will be deleted: the record, the money and all machine upgrades. This cannot be undone.');
+document.querySelectorAll('[data-t],[data-i]').forEach(b=>{const t=b.dataset.t?L(...T[b.dataset.t]):'';b.innerHTML=(b.dataset.i?ICN(b.dataset.i):'')+(t?'<span>'+t+'</span>':'')});
+document.getElementById('ics').innerHTML=['gear','play','refresh','share','lock'].map(n=>ICN(n)+ICN(n,'is-on')+ICN(n,'is-off')).join(' ');
+</script></body></html>

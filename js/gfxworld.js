@@ -1,7 +1,7 @@
 /* Drill Up – PixiJS föld alatti réteg (v7.0, 3–4. lépés): kőzetrétegek, ércerek, vágott járatfal-sáv, barlangfal, víz/láva/folyó mag.
    Hibrid összeillesztés: a Pixi a Canvas2D világpufferrel AZONOS képpontméretben és UGYANAZZAL a kamerával (s = dpw·zo, ZM nagyítás:
    az, atx, aty) rajzol, majd a kép a kőzet helyére kerül a Canvas2D világba (drawImage 1:1, egységmátrixszal). Így a rajzsorrend
-   (kőzet → rétegzettség/kőtömbök/izzás → járatok → barlangdíszek → gép → HUD) és a Dioráma utófeldolgozás változatlan.
+   (kőzet -> rétegzettség/kőtömbök/izzás -> járatok -> barlangdíszek -> gép -> HUD) és a Dioráma utófeldolgozás változatlan.
    Tűéles illeszkedés: minden határ egész képpontra kerekítve, a szomszédos rétegek ugyanazt a kerekített élt használják (nincs rés,
    nincs átfedés); a csempék eltolása a világ (0 m, 0 m) pontjához rögzített, a csempemérettel maradékolva (float-pontosság mélyen is).
    Zero-GC: minden sprite előre lefoglalt készletből; képkockánként csak számok változnak. Új barlang megjelenésekor épül egy alakzat.
@@ -69,7 +69,7 @@ const GW={
   const top=Math.max(0,Math.round(oy));GW.top=top;let nb=0;
   for(let li=0;li<GW.band.length&&li<LY.length;li++){const B=GW.band[li],l=LY[li],a=Math.min(Hd,Math.max(top,Math.round(oy+l[1]*ppm))),b=Math.min(Hd,Math.max(top,Math.round(oy+l[2]*ppm)));
    const Q=GW.base[li];if(b<=a){B.visible=false;Q.visible=false;continue}
-   // alapszín (a Canvas2D-vel azonos: THEME.ly), alatta nincs rés; a szöveg→szám átváltás csak színváltáskor
+   // alapszín (a Canvas2D-vel azonos: THEME.ly), alatta nincs rés; a szöveg->szám átváltás csak színváltáskor
    const cs=W.THEME&&THEME.ly?THEME.ly(li,l[4]):l[4];if(cs!==GW.bs[li]){GW.bs[li]=cs;GW.bc[li]=hx(cs)}Q.visible=true;Q.tint=GW.bc[li];Q.x=0;Q.y=a;Q.width=Wd;Q.height=b-a;
    const e0=W.GTX.LA[li],e=W.GTX.layer(li,e0&&e0.real?null:texP(x,li));if(!e||!e.tex){B.visible=false;continue}
    if(B.texture!==e.tex){B.texture=e.tex}
@@ -95,7 +95,7 @@ const GW={
  // lassú eszköz: a képkocka összes beillesztési ideje (világ + gép, slowAdd) a következő képkocka elején számít (slowTick)
  slowAdd(ms){if(ms>=0&&ms<1e6)GW.sa+=ms},
  slowTick(){const ms=GW.sa;GW.sa=0;if(ms>0)GW.slow(ms)},
- // egy képkocka mintája: bemelegedés (textúra-változás után) → levágott minta → mozgóátlag → tartós túllépés → Canvas2D
+ // egy képkocka mintája: bemelegedés (textúra-változás után) -> levágott minta -> mozgóátlag -> tartós túllépés -> Canvas2D
  slow(ms){if(!(ms>=0))return;const v=(W.GTX?GTX.ver:0)+(W.GMACH?GMACH.ver:0);if(v!==GW.sv){GW.sv=v;GW.sw=D.SLOW_WARM}
   if(GW.sw>0){GW.sw--;return}const d=W.document;if(d&&d.hidden)return;
   const q=ms<D.SLOW_CLAMP_MS?ms:D.SLOW_CLAMP_MS;GW.bn++;GW.bl=GW.bn===1?q:GW.bl+(q-GW.bl)*D.SLOW_K;if(GW.bn<D.SLOW_N)return;

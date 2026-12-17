@@ -1,6 +1,6 @@
 /* DrillUp – raktár-jelző a játéktéren (v5.94): rajzolt csille, amely a raktér telítettségével együtt telik meg.
-   Zöld → sárga (≥ 70%) → piros (≥ 90%); 90% fölött a keret lassan lüktet (Nyugodt képnél nem). Tele raktérnél „TELE · HAZA”.
-   Koppintás: a bázison a Depó nyílik meg, máshol hazaindul a gép (ugyanaz, mint a HAZA gomb). A 👁 menüből elrejthető (PN 'cgo').
+   Zöld -> sárga (≥ 70%) -> piros (≥ 90%); 90% fölött a keret lassan lüktet (Nyugodt képnél nem). Tele raktérnél „TELE · HAZA”.
+   Koppintás: a bázison a Depó nyílik meg, máshol hazaindul a gép (ugyanaz, mint a HAZA gomb). A [eye] menüből elrejthető (PN 'cgo').
    A páncél-kijelző mellé igazodik (ha az rejtve, a bal felső sarokba). Rajzolás allokáció nélkül: a feliratok csak változáskor épülnek újra. */
 (function(W){
 'use strict';
@@ -29,8 +29,8 @@ const CG={r:{x:0,y:0,w:PW,h:PH},on:false,pct:-1,txt:'',sub:'',lang:'',
   x.strokeStyle='#c9a26a';x.lineWidth=1.6;x.lineJoin='round';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+bw,cy);x.lineTo(cx+bw-ins,cy+bh);x.lineTo(cx+ins,cy+bh);x.closePath();x.stroke();
   x.fillStyle='#2a2118';x.strokeStyle='#c9a26a';x.lineWidth=1.3;for(let i=0;i<2;i++){x.beginPath();x.arc(cx+9+i*12,cy+bh+4,3.2,0,6.283);x.fill();x.stroke()}
   // szöveg
-  x.textAlign='left';x.fillStyle=lv?COL[lv]:'#f2eadb';x.font='bold 15px "Chakra Petch",Rajdhani,sans-serif';x.fillText(CG.txt,X+44,Y+19);
-  x.fillStyle=lv===2?COL[2]:'#a89a84';x.font='bold 8.5px "Chakra Petch",Rajdhani,sans-serif';x.fillText(CG.sub,X+44,Y+32);
+  x.textAlign='left';x.fillStyle=lv?COL[lv]:'#f2eadb';x.font='bold 15px "JetBrains Mono",ui-monospace,monospace';x.fillText(CG.txt,X+44,Y+19);
+  x.fillStyle=lv===2?COL[2]:'#a89a84';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillText(CG.sub,X+44,Y+32);
   x.restore()},
  hit(px,py){const r=CG.r;return CG.on&&px>=r.x&&px<=r.x+PW&&py>=r.y&&py<=r.y+PH},
  tap(){try{if(typeof base==='function'&&base()){tab=3;view();return}if(S.st!=='H'&&typeof lvH==='function')lvH(null)}catch(e){}}
@@ -42,5 +42,5 @@ if(typeof document!=='undefined'&&document.addEventListener){let dn=null;
  document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;
   const r=e.target.getBoundingClientRect(),px=W.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left,py=W.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top;
-  if(W.PN&&PN.at&&PN.at(px,py))return;/* a ✕ bezáró gomb elsőbbséget kap */if(CG.hit(px,py)){e.stopPropagation();CG.tap()}},true)}
+  if(W.PN&&PN.at&&PN.at(px,py))return;/* a x bezáró gomb elsőbbséget kap */if(CG.hit(px,py)){e.stopPropagation();CG.tap()}},true)}
 })(typeof window!=='undefined'?window:globalThis);

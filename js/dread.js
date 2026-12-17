@@ -42,12 +42,12 @@ const DR={eyes:null,eT:6,ping:0,pT:4,tgt:null,tT:0,ban:null,lastMax:-1,
    /* a jobb szélen álló mélységvonalzó (js/gauge.js: bal széle w−64) elé – ne takarják egymást */if((V.h||h)-114>=160&&px>w-RULER_W-26)px=Math.max(46,w-RULER_W-26);
    const p=.55+.45*Math.sin(t*3.2),d=DR.tgt.dist;x.save();x.translate(px,py);x.globalAlpha=.55+.35*p;x.fillStyle='rgba(6,20,18,.75)';x.strokeStyle=`rgba(120,255,210,${.6+.4*p})`;x.lineWidth=2;x.beginPath();x.arc(0,0,17,0,7);x.fill();x.stroke();
    x.rotate(a);x.fillStyle='rgba(140,255,220,.9)';x.beginPath();x.moveTo(24,0);x.lineTo(17,-6);x.lineTo(17,6);x.closePath();x.fill();x.rotate(-a);
-   x.fillStyle='#bfffea';x.font='bold 18px "Chakra Petch",system-ui,sans-serif';x.textAlign='center';x.fillText('?',0,6);x.font='bold 10px "Chakra Petch",system-ui,sans-serif';x.fillStyle='rgba(200,255,235,.9)';x.fillText('~'+(d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'),0,31);x.restore()}
+   x.fillStyle='#bfffea';x.font='bold 18px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('?',0,6);x.font='bold 10px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='rgba(200,255,235,.9)';x.fillText('~'+(d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1)+' km'),0,31);x.restore()}
   // rekord-felirat
   const mx=S.max||0;if(DR.lastMax<0)DR.lastMax=mx;if(mx>DR.lastMax){const hit=MS.filter(m=>m>DR.lastMax&&m<=mx).pop();DR.lastMax=mx;if(hit&&!(W.CIN&&CIN.on))DR.ban={m:hit,t:0}}
   const b=DR.ban;if(b){b.t+=V.dt||.016;const D=3.4,u=b.t/D;if(u>=1)DR.ban=null;else{const a=Math.min(1,b.t/.35,(D-b.t)/.6),sc=1+.12*Math.max(0,1-b.t/.35),y=h*.3;
    x.save();x.globalAlpha=a;x.textAlign='center';x.translate(w/2,y);x.scale(sc,sc);const g=x.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.62)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-w/2,-38,w,62);
-   x.font='bold 12px "Chakra Petch",system-ui,sans-serif';x.fillStyle='#ffd98a';x.fillText('ÚJ MÉLYSÉGI REKORD',0,-16);x.font='900 34px "Chakra Petch",system-ui,sans-serif';x.shadowColor='rgba(255,170,40,.9)';x.shadowBlur=18;x.fillStyle='#ffe2a0';
+   x.font='bold 12px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#ffd98a';x.fillText('ÚJ MÉLYSÉGI REKORD',0,-16);x.font='900 34px "JetBrains Mono",ui-monospace,monospace';x.shadowColor='rgba(255,170,40,.9)';x.shadowBlur=18;x.fillStyle='#ffe2a0';
    x.fillText(typeof fd==='function'?fd(b.m).replace(/ \(.*\)$/,''):(b.m+' m'),0,16);x.restore()}}}
 };
 W.DREAD=DR;

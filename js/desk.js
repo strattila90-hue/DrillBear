@@ -1,7 +1,7 @@
 /* DrillUp Core Quest – nagy kijelző (laptop, asztali gép, nagy tábla) és kezdőbarát hazatérés.
    • DESK.ds(w,h): a világ ÉS a vászonra rajzolt kijelzők nagyítása a játéktér méretéből (telefonon 1, 1920×1080-on ~1,5, 4K-n 2).
      Így nagy képernyőn a gép, a terep és a feliratok arányosan nagyobbak, és a teljes felbontást kihasználja a rajz.
-   • DESK.pt(px): koppintás-koordináta (CSS px) → a rajz saját (nagyított) koordinátája. Minden vászon-találatvizsgálat ezt használja.
+   • DESK.pt(px): koppintás-koordináta (CSS px) -> a rajz saját (nagyított) koordinátája. Minden vászon-találatvizsgálat ezt használja.
    • --uis CSS-változó: a kezelőpult, a műszerek és a gombok nagyítása (CSS zoom) ugyanígy az ablakméretből.
    • HAZA gomb: nagy, feliratos gomb a játéktéren, amikor a gép nincs a bázison. Első ránézésre érthető (ikon + „HAZA” + mit csinál),
      kevés üzemanyagnál / sérült páncélnál lüktet és figyelmeztet. A meglévő Felszín-kart (lvH) kapcsolja, a játéklogika nem változik. */
@@ -22,7 +22,7 @@ const DESK={s:1,u:1,
   const away=S.depth>1.5||(typeof base==='function'&&!base());return !!away}catch(e){return false}},
  urg(){try{const fmax=typeof T!=='undefined'&&T[S.u.t]?T[S.u.t][1]:800,fl=S.fuel/fmax,hp=S.hp/100;if(fl<.15||hp<.25)return 2;if(fl<.3||hp<.45)return 1}catch(e){}return 0},
  ui(){const st=document.getElementById('stage');if(!st)return;let b=document.getElementById('homeBig');
-  if(!b){b=document.createElement('button');b.id='homeBig';b.type='button';
+  if(!b){b=document.createElement('button');b.id='homeBig';b.className='du-btn du-btn--primary';b.type='button';
    b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hR" d="M4 15 16 5l12 10"/><path class="hW" d="M8 13v13h16V13"/><path class="hD" d="M14 26v-7h4v7"/><path class="hA" d="M16 30v-8m-3.5 3 3.5-3.5 3.5 3.5"/></svg><span class="hT"><b>HAZA</b><small>vissza a bázisra</small></span>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{if(typeof lvH==='function')lvH(e)}catch(_){}DESK.paint(true)});
    st.appendChild(b);DESK.el=b}

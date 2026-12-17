@@ -2,7 +2,7 @@
    Események: ismeretlen barlang (kristály / tó / gomba / ősi rom / idegen lelet), mélységi anomália, a Pokol kapuja,
    kőzetkitörés (gm.burst), gázgyulladás (drv.ign), vízbetörés (drv.water).
    • A kisfilm alatt a játék szimulációja SZÜNETEL (a gép nem sérül tovább, nem fúr tovább), utána pontosan onnan folytatódik.
-   • Koppintásra / ⏭ gombbal azonnal kihagyható.  Beállítás: S.set.cut (0 = kikapcsolva).
+   • Koppintásra / [skip] gombbal azonnal kihagyható.  Beállítás: S.set.cut (0 = kikapcsolva).
    • v5.85: a fúrás közbeni lassított felvétel (1/8×) alapból nem jelenik meg; S.set.slowmo = 1 kapcsolja vissza.
    • Ugyanaz a fajta esemény legfeljebb 90 s-onként, bármely kisfilm legfeljebb 15 s-onként játszódik le (ne legyen tolakodó).
    A közös filmes segédeket (CUT.fx) a bevezető animáció (intro.js) is használja. */
@@ -28,9 +28,9 @@ const FX={
  flash(x,w,h,a,c){if(a<=0)return;x.fillStyle=c||'#fff';x.globalAlpha=cl(a,0,1);x.fillRect(0,0,w,h);x.globalAlpha=1},
  // címkártya (bal felső, a letterbox alatt): nagy, ritkított betűk + vékony vonal + alcím
  title(x,w,h,b,txt,sub,a,col){if(a<=0)return;const s=Math.min(w,h),fs=Math.round(cl(s*.07,18,40)),X=Math.max(16,w*.06),Y=b+fs*1.35;x.save();x.globalAlpha=cl(a,0,1);x.textAlign='left';
-  x.font=`bold ${fs}px Georgia,serif`;x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=10;x.fillStyle=col||'#f3d48a';const tw=x.measureText(txt).width;x.fillText(txt,X+(1-a)*-20,Y);
+  x.font=`bold ${fs}px "Zilla Slab",Georgia,serif`;x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=10;x.fillStyle=col||'#f3d48a';const tw=x.measureText(txt).width;x.fillText(txt,X+(1-a)*-20,Y);
   x.shadowBlur=0;x.fillStyle=col||'#f3d48a';x.fillRect(X,Y+fs*.28,Math.min(tw,w-2*X)*cl(a*1.4,0,1),2);
-  if(sub){x.font=`600 ${Math.round(fs*.42)}px ui-monospace,monospace`;x.fillStyle='rgba(240,228,200,.9)';x.fillText(sub,X,Y+fs*.95)}x.restore()},
+  if(sub){x.font=`600 ${Math.round(fs*.42)}px "JetBrains Mono",ui-monospace,monospace`;x.fillStyle='rgba(240,228,200,.9)';x.fillText(sub,X,Y+fs*.95)}x.restore()},
  // a játék saját géprajza (mach) – az origó a fúrófej, a test balra nyúlik (~13 K)
  mach(x,K,t,o){o=o||{};try{if(typeof mach!=='function')return;x.save();x.beginPath();x.rect(-K*13.8,-K*2.6,K*15.4,K*5.2);x.clip();/* a géprajz a világhoz tartozó kötelet/árnyékot is rajzol – csak a gép maradjon */x.scale(K,K);
   mach(x,{ts:t*1000,ph:t*.6,sp:o.sp!=null?o.sp:t*9,sk:3.2,dr:o.dr!==false,act:true,lit2:true,lw:()=>[0,0],GL:[],lamp:()=>{},dep:o.dep||0,heat:o.heat||0,ht:(typeof S!=='undefined'&&S.u?S.u.f:0),stroke:0,trk:t*.3,pv:0,grip:1,hyd:o.hyd||.2,alarm:o.alarm});x.restore()}catch(e){try{x.restore()}catch(_){}}},
@@ -57,7 +57,7 @@ const FX={
 };
 
 // ---------- a kisfilmek ----------
-const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'⚠ KŐZETKITÖRÉS',ign:'💥 GÁZGYULLADÁS',water:'💧 VÍZBETÖRÉS',slow:'● LASSÍTOTT FELVÉTEL'};
+const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'{i:warn} KŐZETKITÖRÉS',ign:'{i:blast} GÁZGYULLADÁS',water:'{i:drop} VÍZBETÖRÉS',slow:'{i:dot} LASSÍTOTT FELVÉTEL'};
 const SC={
  // ---- barlang / anomália: a fal megreped, áttörés, majd a lámpafény feltárja az üreget ----
  cave:{d:7,f(x,w,h,t,o){const dep=o.dep||0;
@@ -87,7 +87,7 @@ const SC={
    else if(ty==='fun'){for(let i=0;i<13;i++){const bx=cx-rx*.8+rx*1.6*h1(i+40),by=cy+ry*(.5+.3*h1(i+41)),s=K*(.5+h1(i+42)*1.1),g=.4+.4*Math.sin(u*2.5+i);x.fillStyle=`rgba(80,255,200,${g})`;x.beginPath();x.ellipse(bx,by-s*1.4,s,s*.55,0,Math.PI,0);x.fill();x.fillStyle=`rgba(200,255,230,${g*.6})`;x.fillRect(bx-s*.12,by-s*1.4,s*.24,s*1.4)}
     for(let i=0;i<24;i++){const ph=(u*.15+h1(i+50))%1;x.fillStyle=`rgba(140,255,210,${.6*(1-ph)})`;x.fillRect(cx-rx*.8+rx*1.6*h1(i+51)+Math.sin(u+i)*K,cy+ry*.6-ph*ry*1.2,2,2)}}
    else if(ty==='art'){x.globalCompositeOperation='source-over';for(let i=0;i<5;i++){const bx=cx-rx*.55+i*rx*.28,ch=ry*(.9+.15*h1(i)),by=cy+ry*.62;x.fillStyle='#4a3a28';x.fillRect(bx-K*.45,by-ch,K*.9,ch);x.fillStyle='#5c4a34';x.fillRect(bx-K*.65,by-ch,K*1.3,K*.35);x.fillRect(bx-K*.65,by-K*.35,K*1.3,K*.35)}
-    x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,190,90,${.35+.4*p})`;x.font=`bold ${Math.round(K*.8)}px Georgia`;x.textAlign='center';const gl='ᚠᚢᚦᚨᚱᚲᚷᚹ';for(let i=0;i<4;i++)x.fillText(gl[(i*3)%8]+gl[(i*5+1)%8],cx-rx*.41+i*rx*.28,cy);x.textAlign='left'}
+    x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,190,90,${.35+.4*p})`;x.font=`bold ${Math.round(K*.8)}px "Zilla Slab",Georgia,serif`;x.textAlign='center';const gl='ᚠᚢᚦᚨᚱᚲᚷᚹ';for(let i=0;i<4;i++)x.fillText(gl[(i*3)%8]+gl[(i*5+1)%8],cx-rx*.41+i*rx*.28,cy);x.textAlign='left'}
    else{ // idegen lelet / ismeretlen jel: fekete monolit cián rúnákkal, lüktető gyűrű
     x.globalCompositeOperation='source-over';const mx=cx+rx*.2,my=cy+ry*.6,mh=ry*1.05;x.fillStyle='#050608';x.fillRect(mx-K*.9,my-mh,K*1.8,mh);x.globalCompositeOperation='lighter';
     x.fillStyle=`rgba(90,230,255,${.4+.5*p})`;for(let i=0;i<7;i++)x.fillRect(mx-K*.35+((i*7)%3)*K*.3,my-mh+K*(.7+i*.9),K*.22,K*.5);
@@ -161,7 +161,7 @@ SC.slow={d:5.6,f(x,w,h,t,o){const sl=t/8,z=(1.55+Math.min(1,t/5)*.9)*CUT.pz(w,h)
  x.restore();
  // „kamera” keret: REC, 1/8×, időkód
  const b=Math.round(h*.115);x.save();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;const m=18,cl2=22;for(const[cx,cy,sx,sy]of[[m,b+m,1,1],[w-m,b+m,-1,1],[m,h-b-m,1,-1],[w-m,h-b-m,-1,-1]]){x.beginPath();x.moveTo(cx,cy+sy*cl2);x.lineTo(cx,cy);x.lineTo(cx+sx*cl2,cy);x.stroke()}
- x.font='bold 13px ui-monospace,Menlo,monospace';x.textAlign='right';x.fillStyle=Math.sin(t*5)>0?'#ff3b2f':'rgba(255,59,47,.25)';x.beginPath();x.arc(w-m-104,b+m+22,5,0,7);x.fill();x.fillStyle='#fff';x.fillText('REC · 1/8×',w-m-8,b+m+27);
+ x.font='bold 13px "JetBrains Mono",ui-monospace,monospace';x.textAlign='right';x.fillStyle=Math.sin(t*5)>0?'#ff3b2f':'rgba(255,59,47,.25)';x.beginPath();x.arc(w-m-104,b+m+22,5,0,7);x.fill();x.fillStyle='#fff';x.fillText('REC · 1/8×',w-m-8,b+m+27);
  x.textAlign='left';x.fillStyle='rgba(255,255,255,.75)';const fr=Math.floor(t*240);x.fillText('00:00:'+String(Math.floor(fr/240*8)%60).padStart(2,'0')+':'+String(fr%240).padStart(3,'0'),m+8,h-b-m-8);x.restore()}};
 SC.anom=SC.cave;
 
@@ -176,7 +176,7 @@ const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAn
  // a szimuláció szüneteltetése: a sim() a kisfilm alatt csak az órát lépteti (S.t), így utána nem „pótol" időt
  hold(){try{const o=W.sim;if(typeof o!=='function'||o._cut)return;const nw=function(){if(CUT.on){try{S.t=Date.now()}catch(e){}return}return o.apply(this,arguments)};nw._cut=1;W.sim=nw}catch(e){}},
  play(k,o){if(!CUT.can(k))return false;CUT.hold();const n=Date.now();CUT.last[k]=n;if(!CUT.first[k])CUT.first[k]=n;CUT.lastAny=n;CUT.on=true;CUT.k=k;CUT.o=Object.assign({dep:(typeof S!=='undefined'?S.depth||0:0)},o||{});CUT.snd={};CUT.t0=performance.now();
-  const el=document.createElement('div');el.id='cutOv';el.innerHTML='<canvas id="cutCv"></canvas><div id="cutSub"></div><button id="cutSkip" aria-label="Kihagyás">⏭</button>';document.body.appendChild(el);CUT.el=el;CUT.cv=el.querySelector('canvas');
+  const el=document.createElement('div');el.id='cutOv';el.innerHTML='<canvas id="cutCv"></canvas><div id="cutSub"></div><button class="du-btn du-btn--secondary du-btn--compact" id="cutSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);CUT.el=el;CUT.cv=el.querySelector('canvas');
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(performance.now()-CUT.t0>400)CUT.end()});
   const sub=el.querySelector('#cutSub');if(sub){sub.textContent=L(CUT.o.txt||'');setTimeout(()=>{try{sub.classList.add('in')}catch(e){}},SC[k]===SC.cave||k==='hell'?1900:900)}
   try{if(W.FEEL)FEEL.hap([20,40,20])}catch(e){}
@@ -197,7 +197,7 @@ W.CUT=CUT;
 // vízszintes értesítő sáv (szöveg, nem kisfilm): a képernyő teljes szélességében, minden HUD-elem fölött, ~6 mp-ig; a játék nem áll meg
 const BAN={txt:'',t0:0,D:6000,tm:0,
  el(){try{let e=document.getElementById('wBan');if(!e&&document.createElement&&document.body){e=document.createElement('div');e.id='wBan';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.appendChild(e);
-   const st=document.createElement('style');st.textContent='#wBan{position:fixed;left:0;right:0;top:22vh;z-index:9500;pointer-events:none;padding:9px 14px;text-align:center;font:700 14px/1.35 var(--hd-font);color:#e8f6ff;background:rgba(6,14,24,.9);border-top:2px solid var(--c,#4fb4ff);border-bottom:2px solid var(--c,#4fb4ff);box-shadow:0 0 18px rgba(79,180,255,.35);opacity:0;transform:scaleY(.6);transition:opacity .25s,transform .25s}#wBan.on{opacity:1;transform:none}';(document.head||document.body).appendChild(st)}return e}catch(e){return null}},
+   const st=document.createElement('style');st.textContent='#wBan{position:fixed;left:0;right:0;top:22vh;z-index:9500;pointer-events:none;padding:9px 14px;text-align:center;font:700 14px/1.35 var(--hd-font);color:#e8f6ff;background:rgba(6,14,24,.9);border-top:2px solid var(--c,#4fb4ff);border-bottom:2px solid var(--c,#4fb4ff);box-shadow:0 0 18px rgba(79,180,255,.35);opacity:0;transform:scaleY(.6);transition:opacity .25s,transform .25s}#wBan.on{opacity:1;transform:none}';(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}return e}catch(e){return null}},
  show(t,c){BAN.txt=t;BAN.t0=Date.now();const e=BAN.el();if(!e)return;try{e.textContent=W.I18N?I18N.tr(t):t;if(e.style&&e.style.setProperty)e.style.setProperty('--c',c||'#4fb4ff');e.classList.add('on');clearTimeout(BAN.tm);BAN.tm=setTimeout(()=>{try{e.classList.remove('on')}catch(_){}BAN.txt=''},BAN.D)}catch(_){}},
  // a képkocka-kampó csak a lejárt sávot takarítja (a rajz HTML, nem a vásznon)
  draw(){if(BAN.txt&&Date.now()-BAN.t0>BAN.D){BAN.txt='';try{const e=document.getElementById('wBan');if(e)e.classList.remove('on')}catch(_){}}}};

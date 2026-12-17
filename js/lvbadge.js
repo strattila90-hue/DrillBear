@@ -42,5 +42,5 @@ if(typeof document!=='undefined'&&document.createElement){const st=document.crea
 .wsx>summary.hasLvb{display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:4px}.wsx>summary .lvb{margin-left:auto}
 .bpc .lvn{margin-left:auto;font:800 10px var(--hd-font,system-ui);color:#ffd27a;opacity:.9}.bpc.sel .lvn{color:#2a1604;background:#ffb347;border-radius:6px;padding:0 4px}
 .upT .lvb{gap:4px;font-size:9.5px}.upT .lvb .lvs{width:34px;height:4px}
-`;(document.head||document.documentElement).appendChild(st)}
+`;(document.head||document.documentElement).appendChild(typeof LAYER==='function'?LAYER(st):st)}
 })(typeof window!=='undefined'?window:globalThis);
