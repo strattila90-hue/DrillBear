@@ -484,3 +484,12 @@ node tests/run.js Z75
 - **Tesztek:** Z85 (`tests/sect708.js`).
 - Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
 - **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
+
+## v7.09 – ásványzsebek, (d) GPU-bontás
+
+- **Kiinduló tulajdonosi mérés (v7.08, Xiaomi 15T Pro, Q2, DPR 3,25, Pixi composite):** zuhanás 47,5 fps, 21,07 ms = JS 7,35 + GPU / böngésző / várakozás 13,72 ms; egyéb 46 fps, 21,76 ms = JS 7,7 + 14,06 ms. A JS már nem szűk keresztmetszet; a Depó (Pixi) 120 fps-sel fut, a Canvas2D-motor is ~21 ms – a költség a Canvas2D játéknézet GPU-oldalán van.
+- **(d) GPU-bontás (`js/gpub.js`, `js/diag.js` 'gpu' mód):** 8 × 6 mp (alap, makett-homály ki, fények + sötétség ki, HROCK ki, műszerfal-vásznak ki, Pixi-beillesztés ki, felbontás 1×, alap újra); a kirajzolt játék-képkockák köze és JS-ideje szakaszonként (1 mp bemelegedés kihagyva), nyereség = alap − szakasz, sodródás = alap a végén − az elején. A mérés alatt `Gov.frame` és a `GA` motorválasztás áll. Kapcsolók: `GPUB.off(k)` az `index.html`-ben, a `js/hd2dfx.js`, `js/base.js`, `js/drillui.js`, `js/gauges.js`, `js/steam.js` fájlokban.
+- **Ásványzsebek:** `data/ores.js` (24 ásvány, 3 atlasz `assets/ores/*.webp`, 256 px-es cellák, `tools/ores_atlas.py`), `core/terrain/pockets.js` (`PK`: 18 m-es cellák, hash, ár^−0,5 ritkaság, a réteg hozamához igazított tömeg), `js/orebind.js` (`ORB`: gyűjtés a `step()`-ben friss kőzetben, `S.pk` / `S.pkm` mentés, Canvas2D `drawImage`, Pixi-sprite-készlet a `GW.pockets`-ben; Dioráma módban a Canvas2D rajzol a HROCK fölé). 13 új ásvány 0 kg/m-rel a `data/catalog.js`-ben (csak zsebből); a `veinbind` és a `lab` csak hozamos ásványt választ.
+- **Tesztek:** Z86 (`tests/ores709.js`), Z87 (`tests/gpub709.js`).
+- Verzió: `VER='7.09'`, `sw.js` `V='drillup-v223'`.
+- **Visszaállítás:** `git revert <v7.09 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v224`-re. A mentésben maradó `S.pk` / `S.pkm` a régi kódot nem zavarja.

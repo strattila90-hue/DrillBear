@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.09 – Mineral pockets, GPU breakdown
+
+- Mineral pockets: 24 minerals drawn from three new atlases sit in pockets in the rock, placed the same way for the same world. Drill next to one to collect it into the cargo hold (up to the free space; the rest is lost). Mined pockets are remembered in the save.
+- 13 new minerals (quartz, calcite, limonite, gypsum, bauxite, pyrite, galena, chalcopyrite, fluorite, native copper, amethyst, kyanite, corundum) come only from pockets, each in its geologically correct layer, with its own price. They appear in the Knowledge tab with an icon and the note "only in mineral pockets".
+- Diagnostics (d) GPU breakdown: a 48 s run in the drill view switches off one drawing element at a time (tilt-shift, lights and darkness, Diorama rock blocks, dashboard canvases, Pixi composite, 1× resolution) and reports what each one costs per frame on your device.
+
 ## v7.08 – Finer frame breakdown, no extra world buffer
 
 - Diagnostics (c) now splits the world drawing into named sections (sky, rock layers, tunnels, surface, machine, lights, HUD) and the Diorama post-processing into its four steps.
