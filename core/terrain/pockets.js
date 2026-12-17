@@ -23,10 +23,15 @@ const PK={SG,ok:false,P:null,
   for(let li=0;li<n;li++){const ix=[];for(let k=0;k<O.length;k++)if(O[k][3].indexOf(li)>=0)ix.push(k);
    if(!ix.length){PK.BY.push(null);continue}
    const ftm=LY[li][5].reduce((a,x)=>a+x[1]*bk(x)*x[2],0);let lg=0,pmin=Infinity;for(const k of ix){lg+=Math.log(PK.PR[k]);pmin=Math.min(pmin,PK.PR[k])}const ref=Math.exp(lg/ix.length);
-   const w=ix.map(k=>Math.pow(PK.PR[k]/pmin,-P.RARE_EXP)),ws=w.reduce((a,b)=>a+b,0),cw=new Float64Array(ix.length),kg=new Float64Array(ix.length);let acc=0;
-   for(let q=0;q<ix.length;q++){acc+=w[q]/ws;cw[q]=q===ix.length-1?1:acc;const p=PK.PR[ix[q]],v=ftm*P.M_EQ*Math.pow(p/ref,P.VAL_EXP);kg[q]=cl(v/p,P.KG_MIN,P.KG_MAX)}
-   PK.BY.push({ix:Int16Array.from(ix),cw,kg})}
+   const w=PK.wts(ix.map(k=>Math.pow(PK.PR[k]/pmin,-P.RARE_EXP)),P.W_MIN||0),cw=new Float64Array(ix.length),kg=new Float64Array(ix.length),km=PK.kmax(li);let acc=0;
+   for(let q=0;q<ix.length;q++){acc+=w[q];cw[q]=q===ix.length-1?1:acc;const p=PK.PR[ix[q]],v=ftm*P.M_EQ*Math.pow(p/ref,P.VAL_EXP);kg[q]=cl(v/p,P.KG_MIN,km)}
+   PK.BY.push({ix:Int16Array.from(ix),cw,kg,km})}
   PK.ok=true;return true},
+ // v7.10: a réteg legnagyobb zsebtömege (a felső rétegekben kisebb)
+ kmax(li){const P=PK.P;return P.KG_MAX_TOP>0&&li<=(P.TOP_LI|0)?Math.min(P.KG_MAX,P.KG_MAX_TOP):P.KG_MAX},
+ /* v7.10: részarányok (összeg 1) alsó határral: a határ alá esők pontosan wmin-t kapnak, a többi arányosan osztozik a maradékon */
+ wts(w,wmin){const n=w.length,o=new Float64Array(n),fl=new Uint8Array(n);if(!(wmin>0)||wmin*n>=1){const s=w.reduce((a,b)=>a+b,0);for(let i=0;i<n;i++)o[i]=w[i]/s;return o}
+  for(let it=0;it<n;it++){let rest=1,s=0;for(let i=0;i<n;i++)if(fl[i])rest-=wmin;else s+=w[i];let ch=false;for(let i=0;i<n;i++){o[i]=fl[i]?wmin:w[i]/s*rest;if(!fl[i]&&o[i]<wmin){fl[i]=1;ch=true}}if(!ch)break}return o},
  // a mélység rétege (−1: a felszín fölött / a Föld középpontján túl)
  layer(d){if(!(d>=0))return -1;for(let i=0;i<PK.NL;i++)if(d<PK.LB1[i])return i;return -1},
  // az (i, j) cella zsebe az SG-be (s: a világ magja); false, ha a cellában nincs zseb
@@ -34,7 +39,7 @@ const PK={SG,ok:false,P:null,
   const r=R[0]+(R[1]-R[0])*hs(i,j,s,3,sa),d=(j+.2+.6*hs(i,j,s,2,sa))*cs;if(d-r<P.DMIN_M)return false;const li=PK.layer(d);if(li<0)return false;const B=PK.BY[li];if(!B)return false;
   const u=hs(i,j,s,4,sa);let q=0;while(q<B.cw.length-1&&u>B.cw[q])q++;const k=r/R[1];
   SG[0]=(i+.2+.6*hs(i,j,s,1,sa))*cs;SG[1]=d;SG[2]=r;SG[3]=B.ix[q];SG[4]=li;SG[5]=(Math.imul(i|0,73856093)^Math.imul(j|0,19349663)^Math.imul((s|0)+1,83492791))|0;
-  SG[6]=cl(B.kg[q]*k*k,P.KG_MIN,P.KG_MAX);return true},
+  SG[6]=cl(B.kg[q]*k*k,P.KG_MIN,B.km);return true},
  // a (px, pd) pont távolsága az (x0, d0)–(x1, d1) szakasztól, m
  dseg(px,pd,x0,d0,x1,d1){const ux=x1-x0,ud=d1-d0,L2=ux*ux+ud*ud;let t=L2>1e-12?((px-x0)*ux+(pd-d0)*ud)/L2:0;t=t<0?0:t>1?1:t;const ex=px-x0-t*ux,ed=pd-d0-t*ud;return Math.sqrt(ex*ex+ed*ed)}
 };

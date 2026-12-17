@@ -996,13 +996,14 @@ input[type=range]{user-select:none;-webkit-user-select:none;-webkit-touch-callou
 .kpB,.pb,#bBK{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 /* ---- v7.07 (tulajdonosi kérés): az értesítő szalag MINDEN nézetben legfelül – Fúrás, Műhely, Raktár, Depó, Tudás, Menü, főmenü –,
    eltérő (világos borostyán) háttérrel, sötét szöveggel, a korábbi 13 px helyett 26 px-es (2×) betűvel. Alul eltakarta a fejlesztés gombját.
-   A szöveg sortörik (nem vág le egy sorra), legfeljebb 4 sor. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
+   v7.10 (tulajdonosi kérés: túl sok helyet vett el): 16 px-es betű, szűk margó, legfeljebb 2 sor – kb. ötödnyi magasság.
+   A szöveg sortörik (nem vág le egy sorra), legfeljebb 2 sor. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
    A kisfilm (body.cin) és a szerelde (body.rgOn) továbbra is elrejti: ott nincs display-felülírás. A szelektor (2,1,2) minden más
    #toast-szabálynál erősebb (a fájlban – a Dioráma-rész alatt is – és a js/drillui.js befűzött szabályánál is), ezért itt, a Dioráma-rész előtt áll. ---- */
 html:root body #toast#toast{top:calc(env(safe-area-inset-top,0px) + 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;
- width:max-content!important;min-width:0;max-width:min(96vw,680px)!important;max-height:calc(5em + 28px)!important;overflow:hidden;box-sizing:border-box;
- padding:12px 18px!important;font-size:26px!important;line-height:1.25!important;font-weight:700;text-align:center;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:4!important;line-clamp:4;
- color:#1b1208!important;background:#f6c453!important;border:2px solid #fff1c4!important;border-radius:16px!important;text-shadow:none!important;
+ width:max-content!important;min-width:0;max-width:min(94vw,560px)!important;max-height:calc(2.5em + 13px)!important;overflow:hidden;overflow:clip;overflow-clip-margin:content-box;box-sizing:border-box;
+ padding:5px 12px!important;font-size:16px!important;line-height:1.25!important;font-weight:700;text-align:center;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:2!important;line-clamp:2;
+ color:#1b1208!important;background:#f6c453!important;border:1.5px solid #fff1c4!important;border-radius:10px!important;text-shadow:none!important;
  box-shadow:0 0 0 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.75)!important;z-index:400!important;pointer-events:none!important}
 /* ===== v6.00: „Dioráma” (HD-2D) téma – szegecselt sárgaréz és sötét acél, borostyán háttérfény. A klasszikus téma változatlan
    (minden szabály a :root[data-theme="hd2d"] alatt; js/theme.js állítja). Színek a látványtervekből. ===== */

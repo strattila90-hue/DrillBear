@@ -44,10 +44,20 @@ const POCKET=Object.freeze({
  M_EQ:20,            // egy közepes zseb értéke ennyi méternyi fúrás hozamának felel meg a rétegben
  VAL_EXP:.25,        // a drágább ásvány zsebe ennyiszer értékesebb: (ár / a réteg mértani középára)^VAL_EXP
  RARE_EXP:.5,        // ritkaság: a választási súly (ár / a réteg legolcsóbb zseb-ásványa)^−RARE_EXP
+ W_MIN:.015,         // v7.10: egy ásvány részaránya a rétegén belül legalább ennyi (arany, gyémánt, platina ~1,5%)
  KG_MIN:.05,         // egy zseb tömegének korlátai, kg (a raktér kicsi a játék elején)
  KG_MAX:350,
+ KG_MAX_TOP:200,     // v7.10: a felső rétegekben (LY ≤ TOP_LI) kisebb zseb – a kezdő raktér 600 kg
+ TOP_LI:2,
  MINED_MAX:6000,     // ennyi kibányászott zseb azonosítója marad a mentésben (a legrégebbi esik ki)
  VIS_MAX:64,         // egyszerre legfeljebb ennyi látható zseb (sprite-készlet mérete)
+ GLOW_K:1.8,         // v7.10: fényudvar a sötétség fölött – átmérője a zseb képének ennyiszerese, legalább GLOW_MIN_PX
+ GLOW_MIN_PX:26,
+ GLOW_A:.5,          // a fényudvar erőssége kis (távoli) zsebnél; a kép méretével GLOW_FULL_PX és GLOW_NONE_PX között GLOW_FLOOR-ig halványul
+ GLOW_FULL_PX:30,
+ GLOW_NONE_PX:90,
+ GLOW_FLOOR:.25,
+ GLOW_RGB:'255,214,140',
  SALT:0x5bd1e995     // a zsebmező hash-sója (más mező, mint az érctelér)
 });
 const ORESDATA={ATLAS,ORES,POCKET,CELL_PX:256,COLS:4,ROWS:2,
