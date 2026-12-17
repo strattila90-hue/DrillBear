@@ -697,7 +697,7 @@ t('kezelőgomb-méret: automatikusan telefonon nagyobb, kézzel állítható, ko
  S.set.uiz=1.12;near(M.z(),1.12,1e-9);S.set.uiz=5;eq(M.z(),1.5);S.set.uiz=.1;eq(M.z(),.8);delete S.set.uiz;near(M.z(),1.15,1e-9);vm.runInContext('window.CDK=window.__cdk',W);
  const h=require('vm').runInContext('setBody()',g.sb);ok(/Kezelőgombok mérete/.test(h)&&/MOB\.set\('uiz'/.test(h)&&/Képfrissítés/.test(h)&&/MOB\.set\('fps'/.test(h),'választók');ok(/value="a"[^>]*>Automatikus|selected value="a"/.test(h))});
 t('a játéktér fölött nincs háttér-elmosás, a pult méretezése CSS zoommal; a modul gyorsítótárazva, a rajzolóciklus a korláton át megy',()=>{const fs=require('fs'),R=__dirname+'/../',m=fs.readFileSync(R+'js/mobfit.js','utf8'),sw=fs.readFileSync(R+'sw.js','utf8'),ix=fs.readFileSync(R+'index.html','utf8');
- ok(/backdrop-filter:none!important/.test(m)&&/\.dock/.test(m));ok(/zoom:var\(--uiz/.test(m));ok(sw.includes("'js/mobfit.js'"));ok(/requestAnimationFrame\(draw\);if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(ix))});
+ ok(/backdrop-filter:none!important/.test(m)&&/\.dock/.test(m));ok(/zoom:var\(--uiz/.test(m));ok(sw.includes("'js/mobfit.js'"));ok(/requestAnimationFrame\(draw\);(?:if\(window\.GA\)GA\.raf\(ts\);\/\*[^*]*\*\/)?if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(ix))});
 group('Z24) v5.83: a Fúrás képernyő fedélzeti vezérlőfelülete');
 t('a pultban minden korábbi kezelőszerv benne van, csoportokba rendezve; a négy fő műszer a műszerfalon, nincs külön jobb oldali oszlop',()=>{const g=boot(),vm=require('vm');ok(g.sb.CDK);const h=vm.runInContext('vDrill()',g.sb);
  for(const re of [/class="con dock hudB cdk"/,/id="joy"/,/id="jSt"/,/id="dRpm"/,/id="dLbI"/,/id="dBw"/,/id="dTk"/,/id="swM"[^>]*PW\.toggleEng\(\)/,/id="swG"[^>]*PW\.toggleGen\(\)/,/id="hydSlot"/,/id="bSP"[^>]*SP\.deploy/,/id="bBK"[^>]*BK\.sd\(event\)/,/class="hbFn cGrp cOps"/])ok(re.test(h),String(re));
@@ -856,5 +856,5 @@ require('./gfxsurf707')({group,t,eq,near,ok,boot});
 require('./diag7b5')({group,t,eq,near,ok,boot});
 require('./perfc701')({group,t,eq,near,ok,boot});
 require('./ds01')({group,t,eq,near,ok,boot});
-require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});
+require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

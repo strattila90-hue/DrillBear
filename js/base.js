@@ -5,7 +5,7 @@
 W.MODS=W.MODS||[];W.MODS.push('base');
 // ---------- eseménykampók ----------
 W.HK=W.HK||{};
-W.on=(e,f)=>{(W.HK[e]=W.HK[e]||[]).push(f)};
+W.on=(e,f)=>{/* v7.05: a regisztráló modul neve a Diagnosztika profiljához (js/fprof.js) */if(typeof f==='function'&&f._m===undefined){try{const m=W.MODS;f._m=m&&m.length?m[m.length-1]:''}catch(x){}}(W.HK[e]=W.HK[e]||[]).push(f)};
 W.off=(e,f)=>{const h=W.HK[e];if(h){const i=h.indexOf(f);if(i>=0)h.splice(i,1)}};
 // ---------- mentés ----------
 const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=7;

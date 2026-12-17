@@ -23,7 +23,7 @@ t('lassú Pixi, de a Canvas2D sem gyorsabb (a jelenet nehéz, nem a beillesztés
  r.run(D.FT_COOL+need(D)+D.FT_PWARM+D.FT_N,30,28);eq(GA.tries,2);eq(GA.ph,2,'több összevetés nincs');eq(G.state,'run');r.run(need(D)*3,30,10);eq(cnt.fail,0,'a keret után sem')});
 t('gyors Pixi nem indít mérést; a célperiódus a 30 fps-es módot is követi; tüske, szünet és rejtett lap nem dönt',()=>{
  const a=rig();a.run(need(a.D)*4,17,10);eq(a.G.state,'run');eq(a.GA.n<a.D.FT_N,true);eq(a.cnt.fail,0);
- const b=rig({period:1000/30});b.run(need(b.D)*4,36,10);eq(b.G.state,'run','30 fps-es célnál a 36 ms nem gyanús');
+ const b=rig();b.g.T.S.set.fps=30;/* v7.05: csak a KÉZI 30 fps emeli a célt (az Auto tartaléka nem – lásd Z83) */b.run(need(b.D)*4,36,10);eq(b.G.state,'run','30 fps-es célnál a 36 ms nem gyanús');
  const c=rig();for(let i=0;i<need(c.D)*4;i++){c.GA.sample(i%40===0?5000:17,true)}eq(c.G.state,'run','a szünet (menü, háttér) nem minta');
  const d=rig();for(let i=0;i<need(d.D)*2;i++)d.GA.sample(i%20===0?60:16,true);eq(d.G.state,'run','szórványos tüskék: az átlag a küszöb alatt');
  const e=rig();e.sb.document.hidden=true;e.run(need(e.D)*3,40,10);eq(e.G.state,'run','rejtett lap');

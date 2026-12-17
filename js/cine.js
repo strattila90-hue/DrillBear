@@ -4,6 +4,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('cine');
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a);
+const MOTC=[],motc=a=>{const i=a>0?(a<1?Math.round(a*255):255):0;return MOTC[i]||(MOTC[i]='rgba(255,226,170,'+(i/255)+')')};
 const CIN={on:false,k:0,cap:null,capT:0,hint:0,vg:null,vgW:0,vgH:0,vgS:0,gr:null,mote:[],bt:0,t0:0,
  q(){return W.Gov?Gov.q:2},
  rl(){return typeof S!=='undefined'&&S.set&&S.set.rl===0?0:1},
@@ -31,8 +32,8 @@ const CIN={on:false,k:0,cap:null,capT:0,hint:0,vg:null,vgW:0,vgH:0,vgS:0,gr:null
    if(q>=2||cin){ // por a fényben
     const dark=cl((1-day)*.9+(ry>2?.7:0),0,1);
     if(dark>.05){if(CIN.mote.length<(q>=2?34:16)){CIN.mote.push({x:R(0,w),y:R(0,h),vx:R(-6,6),vy:R(-4,3),r:R(.6,1.7),p:R(0,6.3)})}
-     x.save();x.globalCompositeOperation='lighter';for(const m of CIN.mote){m.x+=(m.vx+Math.sin(ts/1300+m.p)*4)*dt;m.y+=(m.vy+Math.cos(ts/1700+m.p)*3)*dt;if(m.x<-4)m.x=w+4;else if(m.x>w+4)m.x=-4;if(m.y<-4)m.y=h+4;else if(m.y>h+4)m.y=-4;
-      const a=.16*dark*(.5+.5*Math.sin(ts/900+m.p));x.fillStyle=`rgba(255,226,170,${a})`;x.beginPath();x.arc(m.x,m.y,m.r,0,7);x.fill()}x.restore()}}
+     /* v7.05: zero-GC – index-ciklus (nincs iterátor); a szín a 8 bites alfa szerinti, egyszer elkészülő táblából (MOTC; a vászon úgyis 8 bitre kerekít) */x.save();x.globalCompositeOperation='lighter';for(let mi=0;mi<CIN.mote.length;mi++){const m=CIN.mote[mi];m.x+=(m.vx+Math.sin(ts/1300+m.p)*4)*dt;m.y+=(m.vy+Math.cos(ts/1700+m.p)*3)*dt;if(m.x<-4)m.x=w+4;else if(m.x>w+4)m.x=-4;if(m.y<-4)m.y=h+4;else if(m.y>h+4)m.y=-4;
+      const a=.16*dark*(.5+.5*Math.sin(ts/900+m.p));x.fillStyle=motc(a);x.beginPath();x.arc(m.x,m.y,m.r,0,7);x.fill()}x.restore()}}
    if(q>=2||cin&&q>=1){const g=CIN.grain(),ox=R(0,96)|0,oy=R(0,96)|0;x.save();x.globalAlpha=cin?.07:.045;
     // v5.89: overlay helyett előre kevert (áttetsző fehér/fekete) szemcse, egyetlen mintás kitöltéssel – ~40 drága overlay-rajz helyett
     const go=W.RZ&&RZ.ov?RZ.ov(g,'grainO'):null;if(go){const gp=RZ.dp(x,go,'grain');x.translate(-ox,-oy);x.fillStyle=gp;x.fillRect(0,0,w+96,h+96)}
