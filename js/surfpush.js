@@ -28,7 +28,7 @@ const SFP={seq:null,
  // az indítóállás „csak ott lehet kijönni” szabálya helyett: bárhol kijöhet (v5.98)
  allowed(){return true},
  start(){const g=SFP.ground(S.x),side=(W.PAD?(S.x>=PAD.X?1:-1):1);let mass=0;try{mass=calc().m}catch(e){}UPD.arms(A,mass);
-  SFP.seq={t0:Date.now(),x0:S.x,g,side,p:A.pPa,ok:A.ok};S.sfp={x0:S.x,g,side};S.depth=g;S.st='H';S.mode='';S.tr=[];
+  SFP.seq={t0:Date.now(),x0:S.x,g,side,p:A.pPa,ok:A.ok};S.sfp={x0:S.x,g,side};try{UPD.surf(O,0)}catch(e){}/* v7.12: a kimenet az első lépés előtt is véges (ang, dy) */S.depth=g;S.st='H';S.mode='';S.tr=[];
   try{if(W.ARC)ARC.pl=null}catch(e){}
   try{if(typeof hiss==='function')hiss(.4);if(typeof clank==='function')clank(.7);if(W.MX&&MX.hum)MX.hum(55,95,UPD.TOTAL_S,.12,9,.2);if(navigator.vibrate)navigator.vibrate([30,60,30,60,80])}catch(e){}
   try{toast(A.ok?L('{i:pick} Áttörés! A hidraulikus oldalkarok kitolják a gépet a felszínre…','{i:pick} Breakthrough! The hydraulic side arms push the machine out onto the surface…'):L('{i:warn} Áttörés – a gép túl nehéz a karoknak, lassan, túlterhelve tolják ki…','{i:warn} Breakthrough – the machine is too heavy for the arms, they push it out slowly, overloaded…'))}catch(e){}
