@@ -47,7 +47,7 @@ const GA={ph:0,// 0: figyel (Pixi) · 1: összevető mérés (Canvas2D) · 2: k�
   if(GA.cm<=GA.pm*D.FT_GAIN){GA.ph=2;GA.res='slow: '+L('képkocka','frame')+' Pixi '+GA.pm.toFixed(1)+' ms / Canvas2D '+GA.cm.toFixed(1)+' ms'+(GA.psit?L(' (zuhanás)',' (falling)'):'');G.state='run';G.fail(GA.res);return}
   G.state='run';GA.ph=GA.tries>=D.FT_TRIES?2:0;GA.cool=D.FT_COOL;GA.warm=D.FT_WARM},
  // a draw() elejéről, MINDEN rAF-nél (a kihagyottaknál is): ha az előző rAF világ-képkockát rajzolt, annak költsége = a két rAF közti idő
- raf(ts){GA.rafOn=true;if(GA.pend){GA.pend=0;GA.sample(ts-GA.pts,GA.px,GA.sit)}GA.pts=ts},
+ raf(ts){GA.rafOn=true;if(W.GPUB&&GPUB.on){GA.pend=0;GA.pts=ts;return}/* v7.09: a (d) GPU-bontás alatt nincs motorváltás */if(GA.pend){GA.pend=0;GA.sample(ts-GA.pts,GA.px,GA.sit)}GA.pts=ts},
  // a 'world.front' eseményből: ebben a rAF-ben világ-képkocka készült
  front(){const N=W.NET;GA.px=!!(W.GW&&GW.on);GA.sit=N&&N.falling?1:0;if(GA.rafOn){GA.pend=1;return}GA.tick()},
  // tartalék (ha a draw() nem hívja a GA.raf-ot): a két világ-képkocka közti idő

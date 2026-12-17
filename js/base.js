@@ -59,7 +59,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,
  setMode(m){Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?2:0;Gov.rs=Gov.mode==='a'&&!Gov.natV?Gov.guess():0;Gov.q=Gov.mode==='a'?2:Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
  // indulási lépcső: telefonon/táblán 2×-ről indul (sima futásnál felvált natívra), asztalon natív
  guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}return (n.maxTouchPoints||0)>0&&coarse?1:0},
- frame(ms){if(Gov.mode!=='a')return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
+ frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;/* v7.09: a (d) GPU-bontás alatt a minőség nem lép */Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
   if(Gov.ema>Gov.SLOW_MS){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<Gov.FAST_MS){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
   const last=Gov.RS.length-1;
   if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=16.7;
@@ -68,7 +68,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,
   else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr)Gov.lr--;else if(Gov.rs>0){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
  // a vászon sűrűsége: kényszerített natív -> mindig a kijelzőé; Auto -> a lépcső szerint; kézi fokozat -> a régi sapkák (v5.90)
- dpr(d){if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Gov.rs];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
+ dpr(d){if(W.GPUB&&GPUB.off(6))return Math.min(d,1);/* v7.09 (d) GPU-bontás: 6. szakasz */if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Gov.rs];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
  natHTML(){const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};return'<br><label><input type="checkbox" '+(Gov.natV?'checked':'')+' onchange="Gov.setNat(this.checked)"> {i:lens} '+L('Natív felbontás kényszerítése (a legélesebb kép; gyenge telefonon akadhat)','Force native resolution (sharpest image; may stutter on weak phones)')+'</label>'}};
 W.Gov=Gov;
 })(typeof window!=='undefined'?window:globalThis);

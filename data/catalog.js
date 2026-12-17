@@ -14,11 +14,12 @@ const HD=[['Csorba rozsdás fogas fúrófej (rozsdatemető)',60,0],['Foltozott, 
 // fúrási sebesség-szorzó a fúrófej szintje szerint (a 4–9. szint a régi 1+0,35·i lépcső), és a páncéljavítás szorzója
 const HSP=[.55,.7,.85,1,1.35,1.7,2.05,2.4,2.75,3.3];
 // réteg: név, tól m, ig m, keménység MJ/m³, szín, [ásvány, kg/m, Ft/kg]
+/* v7.09: a 0 kg/m-es ásványok (a sor végén) csak ásványzsebből jönnek (data/ores.js, core/terrain/pockets.js) – a folyamatos fúrási hozamban és az érctelérekben nem szerepelnek */
 const LY=[['Talaj (humusz, kavics)',0,3,10,'#7f4e1f',[['Kavics',200,15],['Humusz',100,5]]],
-['Üledék (homok, agyag)',3,400,40,'#be964e',[['Homok',500,8],['Agyag',300,20],['Kőszén',80,45],['Borostyán',.02,4e5]]],
-['Üledékes kőzet (mészkő, homokkő)',400,4e3,90,'#a9a98b',[['Mészkő',400,12],['Kősó',100,60],['Vasérc',60,55],['Rézérc',.8,3500]]],
-['Gránit és gneisz (felső kéreg)',4e3,2e4,150,'#c46767',[['Gránitzúzalék',300,25],['Ezüst',.03,3e5],['Arany',.002,3e7],['Ón',.5,9e3],['Wolfram',.1,2e4],['Uránérc',.05,14e3]]],
-['Bazalt és gabbró (alsó kéreg)',2e4,35e3,250,'#485165',[['Titánérc',5,3e3],['Nikkel',3,6e3],['Kobalt',1,18e3],['Platina',.003,28e6]]],
+['Üledék (homok, agyag)',3,400,40,'#be964e',[['Homok',500,8],['Agyag',300,20],['Kőszén',80,45],['Borostyán',.02,4e5],['Limonit',0,70],['Bauxit (gibbsit)',0,150]]],
+['Üledékes kőzet (mészkő, homokkő)',400,4e3,90,'#a9a98b',[['Mészkő',400,12],['Kősó',100,60],['Vasérc',60,55],['Rézérc',.8,3500],['Kalcit',0,800],['Gipsz',0,300],['Pirit',0,1500],['Galenit',0,2500]]],
+['Gránit és gneisz (felső kéreg)',4e3,2e4,150,'#c46767',[['Gránitzúzalék',300,25],['Ezüst',.03,3e5],['Arany',.002,3e7],['Ón',.5,9e3],['Wolfram',.1,2e4],['Uránérc',.05,14e3],['Kvarc',0,2000],['Kalkopirit',0,4000],['Fluorit',0,6000],['Kianit',0,9000],['Korund (rubin)',0,2e5]]],
+['Bazalt és gabbró (alsó kéreg)',2e4,35e3,250,'#485165',[['Titánérc',5,3e3],['Nikkel',3,6e3],['Kobalt',1,18e3],['Platina',.003,28e6],['Termésréz',0,4500],['Ametiszt',0,25000]]],
 ['Felső köpeny (peridotit)',35e3,410e3,400,'#398231',[['Olivin (peridot)',100,500],['Krómit',10,2500],['Gyémánt',.003,4e7],['Platinacsoport-fémek',.01,3e7]]],
 ['Átmeneti zóna (ringwoodit)',410e3,660e3,600,'#1f8da5',[['Ringwoodit',200,1500],['Wadsleyit',150,1200],['Gránát',20,8e3]]],
 ['Alsó köpeny (bridgmanit)',660e3,2700e3,800,'#c34c15',[['Bridgmanit',300,4e3],['Ferroperiklász',100,3e3],['Davemaoit',2,1.5e5]]],

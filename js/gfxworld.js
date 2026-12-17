@@ -17,10 +17,10 @@ const CT=['art','fun','lake','cry','ali','hell'];
 const GW={
  on:false,cav:false,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
  s:1,az:1,tx:0,ty:0,ox:0,oy:0,ppm:1,top:0,Wd:0,Hd:0,
- band:[],base:[],bs:[],bc:new Int32Array(16),coreF:null,vC:[],vM:[],vP:[],wP:[],cave:null,ce:[],cvT:0,
+ band:[],base:[],bs:[],pP:[],bc:new Int32Array(16),coreF:null,vC:[],vM:[],vP:[],wP:[],cave:null,ce:[],cvT:0,
  CN:0,CI:new Array(64).fill(null),CX:new Float64Array(64),CD:new Float64Array(64),CRX:new Float32Array(64),CRY:new Float32Array(64),CK:new Uint8Array(64),
  bl:0,bn:0,bh:0,sa:0,sw:0,sv:-1,slowMs:D.SLOW_MS,
- LYC:new Int32Array(16),VT:new Int32Array(4),n:{band:0,vein:0,wall:0,cave:0},
+ LYC:new Int32Array(16),VT:new Int32Array(4),n:{band:0,vein:0,wall:0,cave:0,pock:0},
  // a jelenet felépítése (egyszer egy Pixi-példányhoz; környezetváltás vagy újraindítás után újra)
  build(P){const G=W.GFX,L=G.lay;GW.P=P;GW.app=G.app;W.GTX.init(P);GW.tv=-1;GW.hd=null;GW.bn=0;GW.bl=0;GW.bh=0;GW.sa=0;GW.sw=D.SLOW_WARM;
   GW.band.length=GW.base.length=GW.bs.length=0;for(let i=0;i<D.LAYER_FILES.length;i++){const q=new P.Sprite(P.Texture.WHITE);q.visible=false;L.rock.addChild(q);GW.base.push(q);GW.bs.push(null);
@@ -29,6 +29,7 @@ const GW={
   GW.vC.length=GW.vM.length=GW.vP.length=0;const per=Math.ceil(D.VEIN_MAX/3);
   for(let k=0;k<3;k++){const c=new P.Container(),m=new P.Graphics();m.beginFill(0xffffff).drawRect(0,0,1,1).endFill();c.mask=m;L.rock.addChild(m);L.rock.addChild(c);GW.vC.push(c);GW.vM.push(m);
    const pool=[];for(let i=0;i<per;i++){const v=new P.TilingSprite(P.Texture.WHITE,1,1);v.anchor.set(.5,.5);v.visible=false;c.addChild(v);pool.push(v)}GW.vP.push(pool)}
+  /* v7.09: ásványzsebek (js/orebind.js) – előre lefoglalt sprite-készlet a telérek fölött */GW.pP.length=0;if(W.ORB){const c=new P.Container();L.rock.addChild(c);for(let i=0;i<ORESDATA.POCKET.VIS_MAX;i++){const q=new P.Sprite(P.Texture.WHITE);q.anchor.set(.5,.5);q.visible=false;c.addChild(q);GW.pP.push(q)}}
   GW.wP.length=0;for(let i=0;i<D.TUN_MAX*2;i++){const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.shaft.addChild(t);GW.wP.push(t)}
   GW.cave=new Map();GW.ce.length=0;GW.cTex=null;GW.cvT=-1e9;GW.CN=0;
   for(let i=0;i<4;i++)GW.VT[i]=hx(D.VEIN_TINT[i]);W.GTX.load();return true},
@@ -81,6 +82,7 @@ const GW={
   GW.n.band=nb;
   // 2) ércerek (core/terrain/veins.js) – sávonként külön, a sáv mélységtartományára vágva
   GW.veins(LY,Wd,Hd,top);
+  GW.pockets(Wd,Hd,top,hd);
   // 3) vágott járatfal-sáv a járatok mentén (a Canvas2D járatbelső és perem erre kerül)
   GW.walls(LY,St,K,top);
   // 4) barlangok: fal + tó/láva shader
@@ -106,6 +108,11 @@ const GW={
  cavePass(x){const G=W.GFX;if(!GW.on||GW.n.cave<1||!G||G.state!=='run'||!G.app||!x)return false;const L=G.lay;
   L.rock.visible=false;L.shaft.visible=false;L.fx.visible=true;G.app.renderer.render(G.root);L.rock.visible=true;L.shaft.visible=true;L.fx.visible=false;
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();return true},
+ // v7.09: a látható ásványzsebek (js/orebind.js ORB.vis – előre lefoglalt tömbök) a sprite-készletre; foglalás nélkül
+ pockets(Wd,Hd,top,hd){const p=GW.pP,O=W.ORB;let u=0;
+  if(O&&p.length&&!hd&&O.pixi(GW.P,GW.app)){/* Dioráma módban a kőtömbös rétegek (HROCK) fölé a Canvas2D rajzolja */const ppm=GW.ppm,ox=GW.ox,oy=GW.oy,n=O.vis((0-ox)/ppm,(Wd-ox)/ppm,(top-oy)/ppm,(Hd-oy)/ppm),T=O.ptex;
+   for(let q=0;q<n&&u<p.length;q++){const v=p[u++],z=O.VS[q]*ppm,t=T[O.VO[q]];if(v.texture!==t)v.texture=t;v.visible=true;v.x=ox+O.VX[q]*ppm;v.y=oy+O.VD[q]*ppm;v.width=z;v.height=z}}
+  GW.n.pock=u;for(let i=u;i<p.length;i++)if(p[i].visible)p[i].visible=false},
  veins(LY,Wd,Hd,top){const V=W.VEINS,K=W.PHYSDATA;let nv=0;for(let k=0;k<3;k++){GW.vC[k].visible=false;const p=GW.vP[k];for(let i=0;i<p.length;i++)p[i].visible=false}
   if(!V||!K){GW.n.vein=0;return}const ox=GW.ox,oy=GW.oy,ppm=GW.ppm,X0=(0-ox)/ppm,X1=(Wd-ox)/ppm,D0=Math.max(K.VEIN_DMIN_M,(top-oy)/ppm),D1=Math.min(K.VEIN_DMAX_M,(Hd-oy)/ppm);
   if(D1<=D0){GW.n.vein=0;return}const seed=W.VEINB&&VEINB.seed?VEINB.seed():12345,SG=V.SG,T=W.GTX.get('vein'),th=T.tex.height||128,tw=T.tex.width||128;

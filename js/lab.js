@@ -11,7 +11,7 @@ const LAB={busy:0,t:0,
  lv(){return GEO.ens().lab.lv},
  take(){const g=GEO.ens(),L=g.lab;if(L.lv<1)return toast('Nincs labor.');if(S.depth<1)return toast('Mintát a föld alatt lehet venni.');if(LAB.busy>0)return;if(!GEO.pay(SAMPLE))return toast('Egy minta '+ft(SAMPLE)+'.');
   const li=Math.max(0,LY.findIndex(l=>S.depth<l[2])),l=LY[li]||LY.at(-1),pw=l[5].reduce((a,x)=>a+x[1],0);
-  const comp=l[5].map(x=>({n:x[0],p:x[1]/pw*100,kg:x[1]})).sort((a,b)=>b.p-a.p);
+  const comp=l[5].filter(x=>x[1]>0).map(x=>({n:x[0],p:x[1]/pw*100,kg:x[1]})).sort((a,b)=>b.p-a.p);
   const s={li,d:S.depth,x:S.x,seed:Math.floor(Math.random()*1e9),T:lerp(TT,S.depth),P:lerp(PT,S.depth),hr:HR[li],lv:L.lv,comp:L.lv>=2?comp.map(c=>({n:c.n,p:c.p})):null,t:Date.now()};
   if(L.lv>=3){const fs=HY.near(S.x,1500).map(f=>({f,dd:GEO.dist(S.x,S.depth,f.x,f.d)})).filter(o=>o.dd<=1500).sort((a,b)=>a.dd-b.dd);
    if(fs.length){const o=fs[0];s.hc={gas:o.f.gas,dd:Math.round(o.dd),right:o.f.x>=S.x,deeper:o.f.d>=S.depth};if(o.dd<=250)HY.found(o.f,'labor-minta')}}
@@ -20,7 +20,7 @@ const LAB={busy:0,t:0,
  buy(){const g=GEO.ens(),l=g.lab.lv;if(l>=3)return;if(!base())return toast('Csak a bázison.');if(!GEO.pay(COST[l+1]))return toast('Nincs elég pénz.');g.lab.lv=l+1;msg('{i:micro} Geológiai labor '+g.lab.lv+'. szint.');view()},
  // mintakép: szemcsés textúra az ásványok arányában
  paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){x.fillStyle='#5c6a7a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='center';x.fillText('Nincs minta',w/2,h/2);x.textAlign='left';return}
-  const r=GEO.rng(s.seed),l=LY[s.li]||LY[0],mins=s.comp||l[5].map(c=>({n:c[0],p:100/l[5].length}));let tot=0;const wt=mins.map(m=>Math.max(.6,Math.sqrt(m.p)));wt.forEach(v=>tot+=v);
+  const r=GEO.rng(s.seed),l=LY[s.li]||LY[0],mins=s.comp||l[5].filter(c=>c[1]>0).map(c=>({n:c[0],p:100/l[5].length}));let tot=0;const wt=mins.map(m=>Math.max(.6,Math.sqrt(m.p)));wt.forEach(v=>tot+=v);
   x.fillStyle=l[4];x.globalAlpha=.55;x.fillRect(0,0,w,h);x.globalAlpha=1;
   for(let i=0;i<150;i++){let u=r()*tot,k=0;while(k<wt.length-1&&u>wt[k]){u-=wt[k];k++}const cx=r()*w,cy=r()*h,rx=3+r()*12,ry=3+r()*10,a=r()*3.14;x.fillStyle=col(mins[k].n,r()>.5);x.beginPath();x.ellipse(cx,cy,rx,ry,a,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1;x.stroke()}
   const g=x.createRadialGradient(w/2,h/2,h*.25,w/2,h/2,h*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,w,h);
