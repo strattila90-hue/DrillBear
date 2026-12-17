@@ -18,7 +18,7 @@ const VB={cur:0,sd:12345,sdT:-1e9,last:0,lastKg:0,
   const sd=VB.seed(),dm=(d0+d1)*.5,w=VEINS.cs(dm)*P.VEIN_W_K,n=Math.max(1,Math.min(P.VEIN_SUB,Math.ceil(dist/Math.max(w,1e-6))));let gs=0,r=0,id=0;
   for(let i=0;i<n;i++){const t=(i+.5)/n,g=VEINS.at(x0+(x1-x0)*t,d0+(d1-d0)*t,sd);if(g>P.VEIN_MIN_G){gs+=g*dist/n;r=VEINS.r;id=VEINS.id}}
   if(!(gs>0)){VB.cur=0;return 0}VB.last=gs/dist;
-  const M=L[5];let best=0;for(let k=1;k<M.length;k++)if(M[k][2]>M[best][2])best=k;const idx=r<.6?best:Math.min(M.length-1,Math.floor((r-.6)/.4*M.length));
+  const M=L[5];let ny=0;while(ny<M.length&&M[ny][1]>0)ny++;if(!ny)return 0;/* v7.09: csak a hozamot adó ásványok (a 0 kg/m-es zseb-ásványok a sor végén, js/orebind.js) */let best=0;for(let k=1;k<ny;k++)if(M[k][2]>M[best][2])best=k;const idx=r<.6?best:Math.min(ny-1,Math.floor((r-.6)/.4*ny));
   let kg=M[idx][1]*P.VEIN_BONUS*gs;kg=Math.max(0,Math.min(kg,VB.room()));if(!Number.isFinite(kg))kg=0;
   if(kg>0){try{if(W.DEP&&DEP.add)DEP.add(M[idx][0],kg);else S.cg[M[idx][0]]=(S.cg[M[idx][0]]||0)+kg}catch(e){}const v=VB.st();if(v)v.kg+=kg}VB.lastKg=kg;
   if(id!==VB.cur){VB.cur=id;const v=VB.st();if(v)v.n++;VB.found(M[idx][0])}return kg},

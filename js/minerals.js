@@ -42,7 +42,21 @@ const D={
 'Kén':['S','1,5–2,5','2,07','rombos','Vulkáni; kénsav alapanyaga.'],
 'Ozmium':['Os','7','22,59','hexagonális','A legsűrűbb elem.'],
 'Szilárd vas–nikkel':['Fe + Ni','—','12,8–13,1 (a mag adata)','—','A belső mag; ~5150 km-től szilárd.'],
-'Irídium':['Ir','6,5','22,56','köbös','A K–Pg határréteg jellegzetes eleme.']};
+'Irídium':['Ir','6,5','22,56','köbös','A K–Pg határréteg jellegzetes eleme.'],
+// v7.09: csak ásványzsebben előforduló ásványok (data/ores.js, core/terrain/pockets.js)
+'Kvarc':['SiO₂','7','2,65','trigonális','A kéreg leggyakoribb ásványa; rezgőkvarc az elektronikában.'],
+'Kalcit':['CaCO₃','3','2,71','trigonális','A mészkő és a márvány fő ásványa; erős kettőstörés.'],
+'Limonit':['FeO(OH)·nH₂O','4–5,5','2,7–4,3','amorf (ásványkeverék)','Vas-hidroxidok keveréke; rozsdabarna mállási kéreg.'],
+'Gipsz':['CaSO₄·2H₂O','2','2,32','monoklin','Bepárlódó tengerek üledéke; körömmel karcolható.'],
+'Bauxit (gibbsit)':['Al(OH)₃','2,5–3','2,34','monoklin','A bauxit fő ásványa, az alumínium érce; trópusi mállás terméke.'],
+'Pirit':['FeS₂','6–6,5','5,0','köbös','„Bolondok aranya”; kocka alakú kristályok.'],
+'Galenit':['PbS','2,5–2,75','7,4–7,6','köbös','Az ólom fő érce; gyakran ezüsttartalmú.'],
+'Kalkopirit':['CuFeS₂','3,5–4','4,1–4,3','tetragonális','A réz legfontosabb érce.'],
+'Fluorit':['CaF₂','4','3,18','köbös','Ultraibolya fényben gyakran fluoreszkál.'],
+'Termésréz':['Cu','2,5–3','8,96','köbös','Fémes, elemi réz bazaltüregekben.'],
+'Ametiszt':['SiO₂ (Fe-tartalmú kvarc)','7','2,65','trigonális','Lila kvarcváltozat; a színt vas és természetes sugárzás adja.'],
+'Kianit':['Al₂SiO₅','4,5–7 (irányfüggő)','3,53–3,65','triklin','Nagy nyomású metamorf kőzetek jelzőásványa; keménysége irányfüggő.'],
+'Korund (rubin)':['Al₂O₃','9','3,95–4,10','trigonális','A gyémánt után a legkeményebb; krómtól vörös (rubin).']};
 const KN={D,
  get(n){return D[n]||null},
  // melyik rétegben fordul elő
@@ -51,7 +65,7 @@ const KN={D,
  known(){const s=new Set();for(const l of LY)if(S.max>=l[1])for(const x of l[5])s.add(x[0]);return s},
  html(){const k=KN.known(),names=[...k];let h=`<h3>Ásványtár (${names.length}/${[...new Set(LY.flatMap(l=>l[5].map(x=>x[0])))].length})</h3><div class="mu" style="margin-bottom:6px">Szabványos referenciaértékek. A kristályrendszer és a sűrűség a tiszta ásványra vonatkozik; a kőzetek és keverékek jelölve.</div>`;
   for(const l of LY){if(S.max<l[1])continue;for(const x of l[5]){const d=D[x[0]];if(!d)continue;const m=KN.mohs(d[1]);
-   h+=`<div class="card" style="border-left:6px solid ${l[4]}"><b>${x[0]}</b> <span class="mu">${d[0]}</span><br><span class="mu">Keménység (Mohs): <b>${d[1]}</b>${m?` <i style="display:inline-block;vertical-align:middle;width:${Math.round(m*9)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hi))"></i>`:''} · sűrűség: <b>${d[2]}</b> g/cm³ · rendszer: <b>${d[3]}</b><br>${d[4]}<br>Réteg: ${l[0]} · ${nf(x[1]*(x[1]<1?1000:1),x[1]<1?1:0)} ${x[1]<1?'g':'kg'}/m · ${ft(x[2])}/kg</span></div>`}}
+   h+=`<div class="card" style="border-left:6px solid ${l[4]}">${W.ORB?ORB.icon(x[0],40):''}<b>${x[0]}</b> <span class="mu">${d[0]}</span><br><span class="mu">Keménység (Mohs): <b>${d[1]}</b>${m?` <i style="display:inline-block;vertical-align:middle;width:${Math.round(m*9)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hi))"></i>`:''} · sűrűség: <b>${d[2]}</b> g/cm³ · rendszer: <b>${d[3]}</b><br>${d[4]}<br>Réteg: ${l[0]} · ${x[1]>0?nf(x[1]*(x[1]<1?1000:1),x[1]<1?1:0)+' '+(x[1]<1?'g':'kg')+'/m':'csak ásványzsebben'} · ${ft(x[2])}/kg</span></div>`}}
   return h}};
 W.KN=KN;
 })(typeof window!=='undefined'?window:globalThis);

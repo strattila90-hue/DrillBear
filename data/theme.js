@@ -367,7 +367,7 @@ W.THEMEDATA=Object.freeze({
    'Ón':'#a8aab0','Wolfram':'#5a5e66','Uránérc':'#7a9a3a','Titánérc':'#6a6a78','Nikkel':'#b0a888','Kobalt':'#3a5ac8','Platina':'#e0e2e8',
    'Olivin (peridot)':'#8ab83a','Krómit':'#34302e','Gyémánt':'#e8f6ff','Platinacsoport-fémek':'#d0d4dc','Ringwoodit':'#3a6ad8','Wadsleyit':'#5a9a6a',
    'Gránát':'#a8243a','Bridgmanit':'#c8a070','Ferroperiklász':'#6a5a4a','Davemaoit':'#d8d0c0','Poszt-perovszkit':'#8a5a3a','Ősi bazaltmaradék':'#3a3a44',
-   'Vas–nikkel ötvözet':'#9a9aa2','Kén':'#e8d830','Ozmium':'#7a8aa8','Szilárd vas–nikkel':'#a0a0a8','Irídium':'#d0d0d8'}),
+   'Vas–nikkel ötvözet':'#9a9aa2','Kén':'#e8d830','Ozmium':'#7a8aa8','Szilárd vas–nikkel':'#a0a0a8','Irídium':'#d0d0d8','Kvarc':'#e6e2da','Kalcit':'#efe6cf','Limonit':'#8a5a2a','Gipsz':'#f2eee6','Bauxit (gibbsit)':'#b0603a','Pirit':'#c9b25a','Galenit':'#6e7278','Kalkopirit':'#b8923a','Fluorit':'#7ec8a8','Termésréz':'#b8643a','Ametiszt':'#8a5ab0','Kianit':'#5a7ec0','Korund (rubin)':'#b0283a'}),
   MAT_DEF:'#8a7a66',            // ismeretlen anyag (a lelőréteg színe sem található)
   SPARK_FT:1e5,                 // ennyi Ft/kg felett az anyag csillog (nemesfém, drágakő)
   MAT_DT:.5,                    // a színek frissítése (s) – nem képkockánként
