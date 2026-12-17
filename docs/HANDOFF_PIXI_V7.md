@@ -401,3 +401,13 @@ node tests/run.js Z75
 - Offline továbbra sincs előtöltve: `wall_cut`, `cave_rock`, `vein_ore`, `fx_noise`, a gép-, lánctalp- és kerékképek (a helyettesítő textúra marad).
 - Verzió: `VER='7.03'`, `sw.js` `V='drillup-v217'`.
 - **Visszaállítás:** `git revert -m 1 <v7.03 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v218`-ra.
+
+## v7.04 – teljes grafika előtöltve, motorválasztás képkockaidő alapján, noGC a zuhanásban
+
+- `sw.js`: `GREST_PRE` – a maradék 24 kép; a `GDEP_PRE` + `GLAY_PRE` + `GREST_PRE` együtt pontosan a teljes `assets/gfx/` mappa (Z82 előtti teszt a `tests/gfxsurf707.js`-ben).
+- **Zuhanáskori akadás – mért gyökérok** (headless, relatív): a Pixi „composite” út képkockánként 2 Pixi-rendert és WebGL→Canvas2D visszamásolást (teljes képernyő + a gép kivágása) végez; a rajzolási munka ~3,5× a Canvas2D-é, zuhanáskor nincs többletmunka (a gyors képmozgás miatt ott látszik). A régi lassú-figyelő (`GW.slow`) csak a `drawImage` hívás idejét méri, valódi GPU-n a várakozás a képkocka végén jelentkezik.
+- `js/gfxauto.js` (`GA`): a világ-képkockák közti valós időt méri; ha a Pixi-ablakok (`FT_N`) átlaga `FT_HOLD`-szor a célperiódus `FT_TRIG`-szerese fölött van, `GFX.state='probe'` (a Pixi él, de minden Pixi-ág kimarad) és ugyanott Canvas2D-vel mér; ha az legalább `FT_GAIN`-nyit gyorsabb: `GFX.fail('slow: képkocka Pixi X ms / Canvas2D Y ms')`, különben vissza, `FT_COOL` várakozás, legfeljebb `FT_TRIES` összevetés. Adatok: `data/gfxworld.js` `FT_*`.
+- `js/tunnels.js` noGC: `NET.eta()` előre lefoglalt `Float64Array` munkaterülettel (eredménye bitre azonos a v7.03-aséval – Z82 referencia-teszt); a járatrács kétszintű `Map` egész kulcsokkal; `NET.free` / `NET.reach` closure nélkül.
+- Nyitott (külön lépés): a képkockánkénti általános foglalások (`tunV`, `cine.post`, `brakearms`, `chunk`, `strata`) – a v6.15-ben is megvoltak; a fordulás (`js/turn3d.js`) a tünet leírására vár.
+- Verzió: `VER='7.04'`, `sw.js` `V='drillup-v218'`.
+- **Visszaállítás:** `git revert -m 1 <v7.04 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v219`-re.

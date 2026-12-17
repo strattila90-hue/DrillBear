@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.04 – Smoother falling, full offline graphics
+- **Automatic engine choice by real frame time**: while you play, the game compares how fast frames arrive with the WebGL (PixiJS) engine and with Canvas2D at the same spot. If Canvas2D is clearly faster on your device, it switches to it by itself, so falls and fast movement stay smooth. The reason is shown in Diagnostics.
+- **Less memory churn while falling**: the brake-countdown forecast and the tunnel lookups no longer create garbage every frame.
+- **All graphics work offline from the first start**: every texture (walls, caves, ore veins, the machine, particles, surface and base) is now downloaded when the app installs.
+
 ## v7.03 – Offline rock layers
 - **Rock layers work offline from the first start**: the 11 rock-layer textures are now downloaded when the app installs, so the underground shows the final layer images even if you play offline right away.
 

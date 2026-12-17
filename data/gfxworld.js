@@ -41,6 +41,18 @@ W.GWDATA=deep({
  SLOW_CLAMP_MS:24,                   // egy képkocka mintája legfeljebb ennyi (ms) – egy 200 ms-os tüske alig mozdítja az átlagot
  SLOW_WARM:90,                       // textúra-csere, új kép betöltése, átméretezés után ennyi képkocka nem számít
  SLOW_HOLD:240,                      // ennyi egymást követő képkockán kell az átlagnak a határ fölött lennie (≈4 s)
- SLOW_LO:.75                         // a tartási számláló csak a határ 75%-a alatt nullázódik (sáv: nem villog a döntés)
+ SLOW_LO:.75,                        // a tartási számláló csak a határ 75%-a alatt nullázódik (sáv: nem villog a döntés)
+ // v7.04 automatikus motorválasztás a teljes képkockaidő alapján (js/gfxauto.js): a beillesztés ideje valódi GPU-n nem mutatja a
+ // képkocka végi várakozást, ezért játék közben a Pixi- és a Canvas2D-képkockák idejét össze is mérjük (a Pixi közben életben marad)
+ FT_N:120,                           // egy mérési ablak ennyi világ-képkocka
+ FT_TRIG:1.2,                        // gyanús: a Pixi-ablak átlaga a célperiódus (MOB.period, alapból 16,7 ms) 1,2-szerese fölött
+ FT_HOLD:2,                          // ennyi egymást követő gyanús ablak után indul az összevető mérés
+ FT_WARM:60,                         // az indulás / visszatérés utáni képkockák nem számítanak (textúra-feltöltés, sütés)
+ FT_PWARM:30,                        // az összevető (Canvas2D) mérés eleje nem számít (a C2D csempék első elkészítése)
+ FT_GAIN:.8,                         // Canvas2D-re vált, ha annak átlaga legfeljebb a Pixi-átlag 80%-a (legalább 20% nyereség)
+ FT_CLAMP_MS:100,                    // egy minta legfeljebb ennyi (egy óriás tüske nem dönt)
+ FT_GAP_MS:250,                      // ennél hosszabb szünet (menü, háttér, depó) nem minta, csak újrakezdi az időzítést
+ FT_COOL:1800,                       // sikertelen (nem gyorsabb) összevetés után ennyi világ-képkockáig nincs újabb
+ FT_TRIES:2                          // egy indításon belül legfeljebb ennyi összevetés
 });
 })(typeof window!=='undefined'?window:globalThis);

@@ -49,7 +49,7 @@ t('végleges textúrák: a 11 kőzetréteg (512×512), a vágott fal (256×512 R
  const wl=png(D.FILES.wall);eq([wl.w,wl.h,wl.ct].join(),'256,512,6','wall_cut: 256×512 RGBA');const nz=png(D.FILES.noise);eq([nz.w,nz.h].join(),'256,256','fx_noise: 256×256');
  /* a beküldött barlangfal (512×512) és ércér (256×256, x-ben csempe, a keresztmetszet szélén átlátszó) */const cv=png(D.FILES.cave),vn=png(D.FILES.vein);
  eq([cv.w,cv.h,cv.ct].join(),'512,512,6','cave_rock: 512×512 RGBA');eq([vn.w,vn.h,vn.ct].join(),'256,256,6','vein_ore: 256×256 RGBA');
- const sw=rd('sw.js');ok(!/assets\/gfx\//.test(sw.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (csak a WebGL mód kéri, futás közben tárolódik; kivétel a depó 12 képe)');
+ const sw=rd('sw.js');ok(!/assets\/gfx\//.test(sw.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'').replace(/const GREST_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (csak a WebGL mód kéri, futás közben tárolódik; kivétel a depó 12 képe)');
  const cw=rd('mobile/copy-web.js');ok(/assets\/gfx/.test(cw)&&/readdirSync\(GX\)/.test(cw),'APK: bemásolja')});
 
 t('bekötés: szkriptsorrend, sw.js, drawF (gwOn → a Canvas2D kőzetkitöltés kimarad, minden más marad), barlang-menet a js/caves.js-ben',()=>{
