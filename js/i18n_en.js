@@ -784,6 +784,8 @@ window.I18N_DICT={
 "Gyors megfordulás": "Quick turnaround",
 "a jármű azonnal tükröződik, nem pörög és nem kell forgókamra": "the vehicle mirrors instantly, does not spin and needs no turning chamber",
 "Íves forduló és merülés": "Curved turn and dive",
+"Rácsos irányítás: íves fordulók (fél-U, szűk ív, teljes U), koppintásos célzás, helybenfordulás": "Grid steering: curved turns (half-U, tight arc, full U), tap-to-target, pivot turn",
+"Rácsháló megjelenítése": "Show grid",
 "kísérleti, alapból ki": "experimental, off by default",
 "Hidraulikus felállító a felszínen": "Hydraulic erector on the surface",
 "a gép függőlegesre áll fúráshoz": "the machine stands upright for drilling",

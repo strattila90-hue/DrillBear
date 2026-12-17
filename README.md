@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.12 – Grid steering, curved turns, tap-to-target, pivot turn
+
+- An invisible grid now covers the whole world (4.5 m cells). The shaft axis and the surface are grid lines, layer boundaries map to grid rows, and mineral pocket centres sit on grid nodes, so you can steer onto them exactly. Settings → "Show grid" draws it faintly around the machine.
+- Underground turns follow the grid: changing to a perpendicular direction while moving swings through a 90° half-U arc (9 m radius), starting from standstill uses a tight 4.5 m arc, and reversing while moving makes a full U turn. Drilling down from the surface still starts straight.
+- Tap a block near the machine underground: a faint beam and the planned arc appear, and the machine drives there by itself (straight, arc, straight) and stops on the target. The arrow buttons take over at any time. A faint arrow ahead of the machine shows where it is heading.
+- On the surface the machine turns on the spot like a tracked vehicle: the body pivots smoothly over about 1.3 s, the two tracks run in opposite directions, and dust and small stones fly from under them.
+- Settings → "Grid steering" switches all of this off (the old controls come back); the old experimental "Curved turn and dive" option still works and takes priority when enabled.
+
 ## v7.11 – Wider camera
 
 - The Diorama camera now starts about 1.75× further back, at the surface and underground (the scale bar shows ~9.7 m instead of 5.6 m), so more of the world around the machine is visible. Pinch to zoom still works.

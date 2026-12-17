@@ -17,7 +17,7 @@ function cylY(F,cx,cz,y0,y1,r,seg,col){for(let i=0;i<seg;i++){const a0=i/seg*6.2
 function build(c1,c2,hdc,lit){const F=[],A=hx(c1),B=hx(c2),G=hx('#2a2c30'),DK=hx('#15181c'),HD=hx(hdc||'#8c9199');
  // lánctalpak
  for(const s of[1,-1]){const z0=s>0?1.05:-1.75,z1=s>0?1.75:-1.05;box(F,-12,-3.8,-2.05,-1.05,z0,z1,G);
-  for(let x=-11.7;x<-4;x+=.55){const z=s>0?1.76:-1.76;F.push({p:[[x,-1.95,z],[x,-1.2,z],[x+.2,-1.2,z],[x+.2,-1.95,z]],n:[0,0,s],col:DK,b:.02})}
+  /* v7.12: a lánctalpszemek a rajzban (draw) mozognak – helybenforduláskor a két oldal ellentétesen */
   F.push({p:[[-11.6,-1.7,s*1.77],[-11.6,-1.4,s*1.77],[-11.3,-1.4,s*1.77],[-11.3,-1.7,s*1.77]],n:[0,0,s],col:HD,b:.03})}
  // váz + kupola
  box(F,-12.2,-5.6,-1.1,1.9,-1.3,1.3,A,{});
@@ -39,13 +39,15 @@ function build(c1,c2,hdc,lit){const F=[],A=hx(c1),B=hx(c2),G=hx('#2a2c30'),DK=hx
  for(const s of[1,-1]){const z=s*1.84;F.push({p:[[-3.6,-.95,z],[-3.6,.95,z],[-2.6,.95,z],[-2.6,-.95,z]],n:[0,0,s],col:hx('#0b1014'),b:.05});for(let i=0;i<4;i++){F.push({p:[[-5.45,.35+i*.4-.1,s*1.95],[-5.45,.35+i*.4+.1,s*1.95],[-5.2,.35+i*.4+.1,s*1.95],[-5.2,.35+i*.4-.1,s*1.95]],n:[0,0,s],col:hx('#ff8a1e'),b:.06})}}
  // fej alapkorong (kúp tövének takarása)
  return F}
-const cache={};
+const cache={},TDK=hx('#15181c');
 function model(hl,ht,lit){const k=hl+'|'+ht+'|'+(lit?1:0);if(cache[k])return cache[k];const hc=(typeof HC!=='undefined'&&HC[hl])||['#9fb6c0','#6f8794'],hdc=(typeof HDC!=='undefined'&&HDC[ht])||'#8c9199';return cache[k]=build(hc[0],hc[1],hdc,lit)}
 function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw),sn=Math.sin(yaw),F=model(o.hl|0,o.ht|0,o.lit),out=[];
  const rot=(X,Y,Z)=>[X*cs-Z*sn,Y,X*sn+Z*cs];
  const add=(f,extra)=>{const P=f.p.map(q=>rot(q[0],q[1],q[2])),N=rot(f.n[0],f.n[1],f.n[2]);let cx=0,cy=0,cz=0;P.forEach(q=>{cx+=q[0];cy+=q[1];cz+=q[2]});cx/=P.length;cy/=P.length;cz/=P.length;
   if(N[0]*(0-cx)+N[1]*(0-cy)+N[2]*(D-cz)<=0)return;out.push({P,N,col:f.col,z:cz+(f.b||0),glass:f.glass,line:f.line})};
  F.forEach(f=>add(f));
+ /* v7.12: lánctalpszemek – o.tp (m) a futás fázisa; a két oldal ellentétes irányba fut (helybenfordulás, js/gridnav.js) */
+ const tp=Number.isFinite(+o.tp)?+o.tp:0;for(const s of[1,-1]){const z=s*1.76,off=((s*tp)%.55+.55)%.55;for(let X=-11.7+off;X<-4;X+=.55)add({p:[[X,-1.95,z],[X,-1.2,z],[X+.2,-1.2,z],[X+.2,-1.95,z]],n:[0,0,s],col:TDK,b:.02})}
  // fúrófej kúp + élek (forgó)
  const R=1.9,X0=-1.6,XA=.65,seg=14,sp=o.sp||0,hdc=hx((typeof HDC!=='undefined'&&HDC[o.ht|0])||'#8c9199'),dark=hx('#3a3d42');
  for(let i=0;i<seg;i++){const a0=sp+i/seg*6.2832,a1=sp+(i+1)/seg*6.2832,am=(a0+a1)/2;const p=[[XA,0,0],[X0,R*Math.sin(a0),R*Math.cos(a0)],[X0,R*Math.sin(a1),R*Math.cos(a1)]];

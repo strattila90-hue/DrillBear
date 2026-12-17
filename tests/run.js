@@ -268,7 +268,7 @@ t('páncél/legénység/remegés: a MX állapotgép halad, a rajzok és hangok k
 
 t('3D fordulás: a modell minden szögben, minden fejszinten kivétel nélkül rajzol; a fordulás közben a játék hibátlanul fut',()=>{const g=lg(),S=g.T.S;ok(!!g.sb.T3);const x=g.sb.document?null:null;g.T.tab=0;for(const d of['L','R','D','U','L'])for(let h=0;h<3;h++){S.u.f=UP.f+(h*2);g.T.go(d);eq(g.frames(25,40),[])}});
 
-t('forgókamra: föld alatt a fordulás csak kifúrt kamrában történik (idő + mentés), a felszínen nem kell',()=>{const g=lg(),S=g.T.S,C=g.sb.CH;ok(!!C);S.set.snap=0;S.depth=500;S.x=0;S.tr=[['D',500]];g.T.go('R');g.frames(40,30);const n0=C.list().length;g.T.go('L');eq(g.frames(10,30),[]);ok(C.act===1&&C.g<.5,'ásás indul g='+C.g);g.frames(200,30);ok(C.list().length===n0+1,'kamra kész');ok(C.at(S.x,S.depth),'van kamra');ok(g.T.S.ch.length>=1);g.T.save();
+t('forgókamra: föld alatt a fordulás csak kifúrt kamrában történik (idő + mentés), a felszínen nem kell',()=>{const g=lg(),S=g.T.S,C=g.sb.CH;ok(!!C);S.set.snap=0;S.set.grid=0;/* v7.12: rácsos irányításnál menet közben teljes U-ív; ez a régi (kamrás) út */S.depth=500;S.x=0;S.tr=[['D',500]];g.T.go('R');g.frames(40,30);const n0=C.list().length;g.T.go('L');eq(g.frames(10,30),[]);ok(C.act===1&&C.g<.5,'ásás indul g='+C.g);g.frames(200,30);ok(C.list().length===n0+1,'kamra kész');ok(C.at(S.x,S.depth),'van kamra');ok(g.T.S.ch.length>=1);g.T.save();
  const g2=boot({store:g.store});ok(g2.sb.CH.list().length>=1,'a kamra mentésből visszajön');
  const h=lg(),H=h.T.S;H.depth=0;H.x=0;h.T.go('R');h.frames(30,30);h.T.go('L');h.frames(80,30);eq(h.sb.CH.list().length,0)});
 
@@ -472,7 +472,7 @@ t('hosszú szünet utáni lépés (away): semmi sem romlik, biztonságos állapo
 t('a kazán nem akasztja meg a játékot: fuzz-szerű kezelés után minden érték véges',()=>{const{S,M,st}=kz();M.st();for(let i=0;i<300;i++){M.held=Math.random()<.3?1:0;M.rh=Math.random()<.2?1:0;if(Math.random()<.2)M.sc=0,M.stoke();S.u.b=i%5;st(Math.random()*.3,3)}ok(isFinite(S.kz.p)&&isFinite(S.kz.f)&&S.kz.p>=0&&S.kz.f>=0&&S.kz.f<=1&&S.hp>=5)});
 
 group('Z3) Íves forduló a föld alatt');
-const arcG=(o)=>{const g=boot(),T=g.T,S=T.S;S.depth=60;S.x=0;S.tn=[[0,0,0,60]];S.tr=[['D',60]];S.st='idle';S.fuel=900;S.set.sc=60;S.cg={};S.en=1;S.set.arc=(o&&o.arc===0)?0:1;S.ahd='D';return g};
+const arcG=(o)=>{const g=boot(),T=g.T,S=T.S;S.depth=60;S.x=0;S.tn=[[0,0,0,60]];S.tr=[['D',60]];S.st='idle';S.fuel=900;S.set.sc=60;S.cg={};S.en=1;S.set.arc=(o&&o.arc===0)?0:1;if(o&&o.arc===0)S.set.grid=0;S.ahd='D';return g};
 t('merőleges irányváltás föld alatt: ívben, kamra nélkül; a végén új irányban halad, a járat összefüggő',()=>{const g=arcG(),T=g.T,S=T.S,A=g.sb.ARC;T.go('D');g.frames(5,30);const ch0=S.ch?S.ch.length:0,d0=S.depth,x0=S.x;T.go('R');ok(!!A.pl,'terv van');ok(S.st==='D','az első szakasz a régi irány');const r=until(g,()=>!A.pl&&S.st==='R',6000);eq(r.errs,[]);ok(!A.pl&&S.st==='R','befejezte: '+S.st);ok(Math.abs((S.x-x0)-12)<.3,'dx '+(S.x-x0));ok(Math.abs((S.depth-d0)-12)<.3,'dy '+(S.depth-d0));eq(S.ch?S.ch.length:0,ch0,'nem fúrt kamrát');
  const tn=S.tn;for(let i=1;i<tn.length;i++){ok(Math.hypot(tn[i][0]-tn[i-1][2],tn[i][1]-tn[i-1][3])<2.3,'szakadás @'+i)}ok(tn.length>=8,'az ív több szakaszból áll: '+tn.length)});
 t('az ív érintője: kanyar közben a gép szöge 0 és 90° között van, a végén visszaáll a régi tájolásra',()=>{const g=arcG(),T=g.T,A=g.sb.ARC;T.go('D');g.frames(5,30);T.go('R');let mid=null;for(let i=0;i<4000&&A.pl;i++){g.frames(1,30);if(A.pl&&A.pl.i===A.pl.legs.length>>1)mid=A.hd()}ok(mid&&mid.fc===1&&mid.ang>.3&&mid.ang<1.3,'középen '+JSON.stringify(mid));until(g,()=>!A.pl,6000);g.frames(400,30);eq(A.hd(),null)});
@@ -862,5 +862,5 @@ require('./gfxsurf707')({group,t,eq,near,ok,boot});
 require('./diag7b5')({group,t,eq,near,ok,boot});
 require('./perfc701')({group,t,eq,near,ok,boot});
 require('./ds01')({group,t,eq,near,ok,boot});
-require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});
+require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});require('./grid712')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

@@ -36,9 +36,9 @@ const PK={SG,ok:false,P:null,
  layer(d){if(!(d>=0))return -1;for(let i=0;i<PK.NL;i++)if(d<PK.LB1[i])return i;return -1},
  // az (i, j) cella zsebe az SG-be (s: a világ magja); false, ha a cellában nincs zseb
  cell(i,j,s){if(!PK.ok)return false;const P=PK.P,sa=P.SALT|0;if(hs(i,j,s,0,sa)>=P.P)return false;const cs=P.CELL_M,R=P.R_M;
-  const r=R[0]+(R[1]-R[0])*hs(i,j,s,3,sa),d=(j+.2+.6*hs(i,j,s,2,sa))*cs;if(d-r<P.DMIN_M)return false;const li=PK.layer(d);if(li<0)return false;const B=PK.BY[li];if(!B)return false;
+  const r=R[0]+(R[1]-R[0])*hs(i,j,s,3,sa),gc=W.GRIDDATA&&W.GRIDDATA.CELL_M>0?W.GRIDDATA.CELL_M:0,d0=(j+.2+.6*hs(i,j,s,2,sa))*cs,d=gc?Math.round(d0/gc)*gc:d0;/* v7.12: a zseb közepe rácscsomópont (data/grid.js) – a szakaszos fúrással pontosan célozható */if(d-r<P.DMIN_M)return false;const li=PK.layer(d);if(li<0)return false;const B=PK.BY[li];if(!B)return false;
   const u=hs(i,j,s,4,sa);let q=0;while(q<B.cw.length-1&&u>B.cw[q])q++;const k=r/R[1];
-  SG[0]=(i+.2+.6*hs(i,j,s,1,sa))*cs;SG[1]=d;SG[2]=r;SG[3]=B.ix[q];SG[4]=li;SG[5]=(Math.imul(i|0,73856093)^Math.imul(j|0,19349663)^Math.imul((s|0)+1,83492791))|0;
+  SG[0]=(i+.2+.6*hs(i,j,s,1,sa))*cs;if(gc)SG[0]=Math.round(SG[0]/gc)*gc;SG[1]=d;SG[2]=r;SG[3]=B.ix[q];SG[4]=li;SG[5]=(Math.imul(i|0,73856093)^Math.imul(j|0,19349663)^Math.imul((s|0)+1,83492791))|0;
   SG[6]=cl(B.kg[q]*k*k,P.KG_MIN,B.km);return true},
  // a (px, pd) pont távolsága az (x0, d0)–(x1, d1) szakasztól, m
  dseg(px,pd,x0,d0,x1,d1){const ux=x1-x0,ud=d1-d0,L2=ux*ux+ud*ud;let t=L2>1e-12?((px-x0)*ux+(pd-d0)*ud)/L2:0;t=t<0?0:t>1?1:t;const ex=px-x0-t*ux,ed=pd-d0-t*ud;return Math.sqrt(ex*ex+ed*ed)}

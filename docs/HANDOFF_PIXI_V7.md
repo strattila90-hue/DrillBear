@@ -485,6 +485,18 @@ node tests/run.js Z75
 - Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
 - **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
 
+## v7.12 – képzeletbeli rácsháló, íves fordulók, koppintásos célzás, helybenfordulás
+
+- **Új fájlok:** `data/grid.js` (`GRIDDATA`: `CELL_M` 4,5 m, `R_TIGHT_M` 4,5, `R_HALF_M` 9, `R_U_M` 9, `PIVOT_S` 1,35 s, koppintási küszöbök, átlátszóságok), `core/terrain/grid.js` (`GRID`: tiszta, Node alatt is fut – `snap/next/appr/ci`, rétegsorok `lay/layerAt/lrow/row`, ívtervező `plan(o,x,d,cur,mv,tx,td)` újrahasznosított objektumba, `path/qarc/upath` előre lefoglalt `Float32Array`-be, `uside`), `js/gridnav.js` (`GRN`: célzás-állapotgép, `cap/after/sync` pontos megállás, `yaw` helybenfordulás, `dust`, `draw`, `tap` + pointer-figyelők a `#cv`-n). Mind az `index.html`-ben és az `sw.js` `A` listájában.
+- **Ívek (`js/arc.js` `ggo/gplan`):** menet közben merőleges váltás -> nekifutás a következő csomópontig (`a1`), majd fél-U (R 9); állóhelyből szűk ív (R 4,5); menet közben visszafordulás -> teljes U (két negyedív, vízszintesen lefelé, függőlegesen a bázis felé); felszínről lefelé egyenes; állóhelyből hátra a régi viselkedés. A régi kísérleti ív (`S.set.arc = 1`) bekapcsolva elsőbbséget kap (a `UT.R()` is a régi sugarat adja).
+- **Koppintás:** föld alatt (2,5 m alatt) a gép közelében (≤ 14 cella) – a cél csomópontra kerül; az út egyenes – (megállás) – ív – egyenes; a `step()` a `ARC.cap/after` horgon át pontosan a fordulópontban és a célban áll meg (`GRN.sync` az ív végét a szimuláción belül kezeli). Bármely kézi irányparancs (`go()` nem a `GRN`-től) leállítja a célzást. Elakadásnál (tele raktér, üzemanyag) 2 mp után leáll.
+- **Felszíni helybenfordulás:** `GRN.yaw` smootherstep-pel `PIVOT_S` alatt fordít (közben a gép áll), a talpfázis `GRN.tp` a sebesség-profillal halad; `js/turn3d.js` a lánctalpszemeket `o.tp` szerint ellentétesen mozgatja; por és kő (`PP.du`) a két talp alól ellentétes irányba (Nyugodt kép: fele por, kő nélkül).
+- **Zsebek:** `core/terrain/pockets.js` a zseb középpontját (x, d) csomópontra igazítja.
+- **Beállítások:** „Rácsos irányítás …” (`S.set.grid`, alapból be), „Rácsháló megjelenítése” (`S.set.gridv`, alapból ki) – a „Gép és irányítás” fülön; angol szövegek az `i18n_en.js`-ben.
+- **Javítás:** `js/surfpush.js` – a felszínre tolás kimenete (`ang`, `dy`) az első lépés előtt is véges.
+- **Tesztek:** Z88 (`tests/grid712.js`, 13 teszt); a régi kamrás / ív-kikapcsolás tesztek `S.set.grid = 0`-val futnak.
+- Verzió: `VER='7.12'`, `sw.js` `V='drillup-v226'`. Visszaállítás: revert + `V` -> `drillup-v227`, vagy játékon belül a „Rácsos irányítás” kikapcsolása.
+
 ## v7.11 – Dioráma kamera hátrébb
 
 - **Tulajdonosi kérés:** az alapnézet túl közeli; legyen olyan, mint a kicsinyített kép (mérce 5,6 m helyett ~9,8 m), föld alatt is.

@@ -9,7 +9,7 @@ const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
 const GROUPS=[
  ['{i:speaker}','Hang és rezgés','Sound & vibration',['vol','mus','amb','hap']],
  ['{i:pad}','Játékmenet','Gameplay',['sc','auto','abk','alp','tnl','sbx']],
- ['{i:hammer}','Gép és irányítás','Machine & controls',['snap','arc','erect','ccam','uiz']],
+ ['{i:hammer}','Gép és irányítás','Machine & controls',['snap','arc','grid','gridv','erect','ccam','uiz']],
  ['{i:display}','Kijelző és grafika','Display & graphics',['thm','q','fps','calm','rl','fcl','fs','fpsb','gfx']],
  ['{i:globe}','Nyelv / Language','Language / Nyelv',['lang']],
  ['{i:disk}','Adatok és hibakeresés','Data & debugging',['save','DIAG','dbg']]];
