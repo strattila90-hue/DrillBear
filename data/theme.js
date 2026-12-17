@@ -16,7 +16,7 @@ W.THEMEDATA=Object.freeze({
  FULL_BUF_PX:9e6,              // v6.13: Auto/natív módban a világpuffer memória-biztonsági korlátja (4K táblán is elfér); a felbontást a Gov lépcsője adja
  MAX_BUF_PX:.8e6,              // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
  PIX_Q:Object.freeze([.75,1,1.15]),// v6.11/v6.12: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint (v6.12: tovább csökkentve – lag)
- CAM_Z:1.8,CAM_ZMAX:2,                    // v6.13: 1,5 -> 1,8 (nagyobb gép a képen); v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
+ CAM_Z:1.03,CAM_ZMAX:1.14,                // v7.11: föld alatt is ~1,75× hátrébb (a közeli kamera 2× helyett legfeljebb 1,14×); (tulajdonosi kérés: az alapnézet hátrébb, mint a kicsinyített képen – a mérce 5,6 m helyett ~9,8 m): 1,8 -> 1,03; v6.13: 1,5 -> 1,8 (nagyobb gép a képen); v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
  // makett-keret (tilt-shift): a látható kép felső és alsó sávja elmosódik

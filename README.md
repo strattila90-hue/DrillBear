@@ -74,6 +74,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.11 – Wider camera
+
+- The Diorama camera now starts about 1.75× further back, at the surface and underground (the scale bar shows ~9.7 m instead of 5.6 m), so more of the world around the machine is visible. Pinch to zoom still works.
+
 ## v7.10 – Slim notification row, rarer relics, faster rock blocks
 
 - The notification strip is now a permanent 20 px row below the top bar: it never covers anything. Messages are one line and end with "…" when too long; the full text stays in the log.
