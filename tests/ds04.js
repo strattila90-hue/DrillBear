@@ -79,4 +79,10 @@ t('kettős HUD-műszer a valóságban: rajzol, a második hívás változatlan �
 t('fúróállomás-csapok: egy közös találati kezelő a legközelebbi csapot választja (~44px-es kör), nincs csaponkénti onclick',()=>{const s=rd('js/blueprint.js');
  ok(/const PIN_HIT=35;/.test(s),'PIN_HIT');ok(/onclick="BP\.hit\(event\)"/.test(s),'svg-kezelő');ok(!/class="pin\$\{sel\(p\.k\)\}"[^>]*onclick/.test(s),'csaponkénti onclick');
  ok(/data-k="\$\{p\.k\}" data-x="\$\{cx\}" data-y="\$\{cy\}"/.test(s),'csap-adatok');ok(!/d%3D%22undefined%22/.test(s),'hibás maszk-útvonal')});
+
+t('F4: az angol felületen nem marad magyar felirat (a záró ellenőrzésben talált hiányok); a darabár „/db” nem csonkul',()=>{const I=boot({store:{du_lang:'en'}}).sb.I18N;
+ eq(I.tr('Mai'),'Today');eq(I.tr('Heti'),'This week');eq(I.tr('napi 1/3 · heti 2/2'),'daily 1/3 · weekly 2/2');eq(I.tr('Ismeretlen relikvia'),'Unknown relic');
+ eq(I.tr('Közeli kamera fúráskor'),'Close camera while drilling');eq(I.tr('nehéz fúrásnál, akadály előtt magától távolít'),'zooms out by itself on hard rock and before obstacles');
+ eq(I.tr('Csere, javítás és vásárlás csak a bázison.'),'Swapping, repair and purchase only at the base.');ok(/^\$800\/pc$/.test(I.tr('800 Ft/db')),I.tr('800 Ft/db'));
+ const H=boot().sb.I18N;eq(H.tr('Mai'),'Mai','magyarul változatlan')});
 };
