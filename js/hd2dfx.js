@@ -13,6 +13,8 @@ const rgb=s=>'rgb('+s+')';
 const C_DUST=rgb(P.dust),C_EMB=rgb(P.ember),C_EMBH=rgb(P.emberHi),C_SPORE=rgb(P.spore),
  C_DAY=rgb(P.gradeDay),C_NIGHT=rgb(P.gradeNight),C_DEEP=rgb(P.gradeDeep),C_VIG0='rgba('+P.vig+',0)',C_VIG1='rgba('+P.vig+',1)';
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
+/* v7.08: Diagnosztika-szakaszjelölő (js/fprof.js, 1. csatorna) – mérésen kívül egyetlen feltétel */
+const FM=k=>{const F=W.FPR;if(F&&F.on)F.mark(1,k)};
 const fr=s=>{const v=Math.sin(s*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
 // részecske-fajták
 const K_DUST=0,K_EMB=1,K_SPORE=2;
@@ -61,36 +63,44 @@ const HDFX={lt0:0,lt1:0,
   g.addColorStop(0,'rgba('+P.warm+',1)');g.addColorStop(.35,'rgba('+P.warm+',.45)');g.addColorStop(1,'rgba('+P.warm+',0)');c.fillStyle=g;c.fillRect(0,0,96,96);HDFX.spr=s;return s},
  /* a homálysáv maszkja: y0-nál TILT_A átlátszatlanság, y1 felé (1−u)^1,6 szerint halványul – csak méretváltáskor készül */
  mask(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1),n=D.TILT_STOPS;for(let i=0;i<=n;i++){const u=i/n;gr.addColorStop(u,'rgba(0,0,0,'+(D.TILT_A*Math.pow(1-u,1.6)).toFixed(4)+')')}return gr},
- /* 2–3. a puffer a vászonra, majd halo és makett-homály. Visszaadja a valódi vászon rajzkörnyezetét (a kijelzők ide kerülnek). */
+ /* 2–3. a puffer a vászonra, majd halo és makett-homály. Visszaadja a valódi vászon rajzkörnyezetét (a kijelzők ide kerülnek).
+    v7.08: ha a világ már magán a vásznon készült (THEME.wctx, azonos méret), nincs másolás; a makett-homály forrása (a kicsinyített sávok)
+    ezért a halo ELŐTT készül – így a képpontok ugyanazok, mint a pufferes úton (ott a puffert a halo nem érintette) */
  post(cv,bx,V,LT,T){const m=cv.getContext('2d',{alpha:false}),b=bx.canvas,dpw=THEME.dpw;if(!m||!b)return null;
   const W0=b.width/dpw,H0=b.height/dpw,hv=cl(H0-((W.HUDB||0)),40,H0);
-  HDFX.pre(bx,V,T,W0,H0,hv);
-  m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=false;m.drawImage(b,0,0,cv.width,cv.height);m.imageSmoothingEnabled=true;
+  FM(0);HDFX.pre(bx,V,T,W0,H0,hv);
+  FM(1);if(b!==cv){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=false;m.drawImage(b,0,0,cv.width,cv.height)}m.imageSmoothingEnabled=true;
   const q=HDFX.q(),k=cv.width/b.width;
+  // makett-homály, 1. fele: a két homályos sáv kicsinyítve és maszkolva a kis képre (a forrás még halo nélküli)
+  FM(3);let tl=false,bw=0,bh=0,sy=0,tb=0,bb=0,hp=0,t1=0,b0=0,b1=0;const bl=q>=1?HDFX.tilt0(b,cv,V,H0,hv):null;
+  if(bl){tl=true;const R=HDFX.TR;bw=R[0];bh=R[1];sy=R[2];tb=R[3];bb=R[4];hp=R[5];t1=R[6];b0=R[7];b1=R[8]}
   // halo a fényforrások körül (a világ transzformációjával, teljes felbontásban)
   /* a világ transzformációja: dpw·zo, és ha a koppintásos nagyítás (ZM) él, annak szorzója és eltolása is */
-  const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,zm=W.ZM&&ZM.az>0&&isFinite(ZM.az)?ZM:null,s=k*dpw*zo,zz=zm?zm.az:1;
+  FM(2);const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,zm=W.ZM&&ZM.az>0&&isFinite(ZM.az)?ZM:null,s=k*dpw*zo,zz=zm?zm.az:1;
   if(q>=1&&LT&&LT.length){m.setTransform(s*zz,0,0,s*zz,zm?s*zm.atx:0,zm?s*zm.aty:0);m.globalCompositeOperation='screen';const sp=HDFX.sprite();
    for(let i=0;i<LT.length;i++){if(HDFX.lt1>0&&i>=HDFX.lt0-1&&i<HDFX.lt1)continue;/* v6.03: a gép lámpái (az első fényszóró is) nem kapnak halót – a gép elejét elmosta */const l=LT[i],r=l.r*D.BLOOM_R,a=cl(l.i*D.BLOOM_A,0,1);if(a<.01)continue;m.globalAlpha=a;m.drawImage(sp,l.x-r,l.y-r,r*2,r*2)}
    m.globalAlpha=1;m.globalCompositeOperation='source-over';m.setTransform(1,0,0,1,0,0)}
   HDFX.lt0=HDFX.lt1=0;// a gép lámpáinak tartománya képkockánként újra beállítódik (index.html, VL.light)
-  // makett-homály: a kicsinyített puffer simítva, a sávokban lépcsőzetesen halványítva
-  if(q>=1){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
-   if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}
-   if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(g){g.imageSmoothingEnabled=true;
-    const sy=bh/cv.height,k2=cv.height/H0,hp=hv*k2,n=D.TILT_STEPS,
-     /* v6.13: a sávok a gép körüli védett zónáig érhetnek (THEMEDATA.TILT_SAFE_M): a gép és a fúrófej környéke mindig tűéles; TILT_Q lépcsőben (ritka maszk-újraépítés) */
-     sz=Number.isFinite(V.cy)&&V.K>0?V.cy*zo:-1,sm=(V.K||0)*D.TILT_SAFE_M*zo,qq=D.TILT_Q,
-     tb=sz>0?Math.max(0,Math.min(hp*D.TILT_TOP,Math.floor((sz-sm)*k2/qq)*qq)):hp*D.TILT_TOP,bb=sz>0?Math.max(0,Math.min(hp*D.TILT_BOT,Math.floor((hp-(sz+sm)*k2)/qq)*qq)):hp*D.TILT_BOT;
-    /* v6.11: csak a két homályos sávot kicsinyítjük (eddig a teljes puffert, képkockánként – ez volt az egyik fő lassító) */
-    const ky=b.height/bh,t1=Math.min(bh,Math.ceil(tb*sy)+2),b0=Math.max(0,Math.floor((hp-bb)*sy)-2),b1=Math.min(bh,Math.ceil(hp*sy)+2);
-    if(t1>0)g.drawImage(b,0,0,b.width,t1*ky,0,0,bw,t1);if(b1>b0)g.drawImage(b,0,b0*ky,b.width,(b1-b0)*ky,0,b0,bw,b1-b0);
-    /* v6.13: lágy maszk a kicsi képen (a lépcsős halványítás helyett folytonos, ugyanazzal a görbével), sávonként egyetlen nagyított másolás */
-    const gk=bw*7+bh*13+Math.round(tb*sy)*17+Math.round(bb*sy)*19+Math.round(hp*sy)*23;if(HDFX.tgK!==gk){HDFX.tgK=gk;HDFX.tgT=HDFX.mask(g,0,tb*sy);HDFX.tgB=HDFX.mask(g,hp*sy,(hp-bb)*sy)}
-    g.globalCompositeOperation='destination-in';if(t1>0){g.fillStyle=HDFX.tgT;g.fillRect(0,0,bw,t1)}if(b1>b0){g.fillStyle=HDFX.tgB;g.fillRect(0,b0,bw,b1-b0)}g.globalCompositeOperation='source-over';
-    m.globalAlpha=1;if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);
-    m.globalAlpha=1}}
-  return m}
+  // makett-homály, 2. fele: sávonként egyetlen nagyított másolás a vászonra
+  FM(3);if(tl){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);m.globalAlpha=1}
+  if(b===cv){if(THEME.sv){m.restore();THEME.sv=0}m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=true}/* a kijelzők ugyanabból az állapotból indulnak, mint a pufferes úton */
+  return m},
+ TR:new Float64Array(9),// a makett-homály méretei a két fél között (nincs képkockánkénti foglalás)
+ /* makett-homály, 1. fele: a kicsinyített puffer simítva, a sávokban halványítva – a kis kép (vagy null) */
+ tilt0(b,cv,V,H0,hv){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
+  if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}
+  if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(!g)return null;g.imageSmoothingEnabled=true;
+  const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,sy=bh/cv.height,k2=cv.height/H0,hp=hv*k2,
+   /* v6.13: a sávok a gép körüli védett zónáig érhetnek (THEMEDATA.TILT_SAFE_M): a gép és a fúrófej környéke mindig tűéles; TILT_Q lépcsőben (ritka maszk-újraépítés) */
+   sz=Number.isFinite(V.cy)&&V.K>0?V.cy*zo:-1,sm=(V.K||0)*D.TILT_SAFE_M*zo,qq=D.TILT_Q,
+   tb=sz>0?Math.max(0,Math.min(hp*D.TILT_TOP,Math.floor((sz-sm)*k2/qq)*qq)):hp*D.TILT_TOP,bb=sz>0?Math.max(0,Math.min(hp*D.TILT_BOT,Math.floor((hp-(sz+sm)*k2)/qq)*qq)):hp*D.TILT_BOT;
+  /* v6.11: csak a két homályos sávot kicsinyítjük (eddig a teljes puffert, képkockánként – ez volt az egyik fő lassító) */
+  const ky=b.height/bh,t1=Math.min(bh,Math.ceil(tb*sy)+2),b0=Math.max(0,Math.floor((hp-bb)*sy)-2),b1=Math.min(bh,Math.ceil(hp*sy)+2);
+  if(t1>0)g.drawImage(b,0,0,b.width,t1*ky,0,0,bw,t1);if(b1>b0)g.drawImage(b,0,b0*ky,b.width,(b1-b0)*ky,0,b0,bw,b1-b0);
+  /* v6.13: lágy maszk a kicsi képen (a lépcsős halványítás helyett folytonos, ugyanazzal a görbével), sávonként egyetlen nagyított másolás */
+  const gk=bw*7+bh*13+Math.round(tb*sy)*17+Math.round(bb*sy)*19+Math.round(hp*sy)*23;if(HDFX.tgK!==gk){HDFX.tgK=gk;HDFX.tgT=HDFX.mask(g,0,tb*sy);HDFX.tgB=HDFX.mask(g,hp*sy,(hp-bb)*sy)}
+  g.globalCompositeOperation='destination-in';if(t1>0){g.fillStyle=HDFX.tgT;g.fillRect(0,0,bw,t1)}if(b1>b0){g.fillStyle=HDFX.tgB;g.fillRect(0,b0,bw,b1-b0)}g.globalCompositeOperation='source-over';
+  const R=HDFX.TR;R[0]=bw;R[1]=bh;R[2]=sy;R[3]=tb;R[4]=bb;R[5]=hp;R[6]=t1;R[7]=b0;R[8]=b1;return bl}
 };
 // a nagyítás (LOOK) a világ léptékét is változtatja – a részecskék a kamerával így mozognak együtt
 function LOOK_Z(V){const z=W.LOOK&&W.LOOK.zo;return z>0&&isFinite(z)?z:1}

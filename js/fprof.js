@@ -16,13 +16,20 @@ const C=Object.freeze({
  DEPTH:32,      // a hívási verem mélysége
  HITCH_MS:50,   // akadás
  MAX_DT:1000,   // ennél hosszabb köz nem minta (háttér, menü)
- TOP:10,        // a jelentésben helyzetenként ennyi legdrágább egység
+ TOP:14,        // a jelentésben helyzetenként ennyi legdrágább egység (v7.08: 10-ről 14-re, a drawF-szakaszok miatt)
  MIN_MS:.05     // ennél kisebb átlagos saját idő nem kerül a listába
 });
 // mért metódusok: [objektum neve, metódus]; a globális függvények külön (sim, drawF, chunk)
 const METH=Object.freeze([['GW','draw'],['GMACH','render'],['CIN','post'],['HF','post'],['HF','lights'],['HDFX','post'],['T3','draw'],['GRD','world'],['STRA','draw'],['VL','light'],
  ['HWS','draw'],['HSLAB','draw'],['HROCK','draw'],['MM2','draw'],['TCH','draw'],['HILL','frame'],['RZ','post'],['GSURF','draw'],['GMACH','draw']]);
 const GLOB=Object.freeze(['sim','drawF','chunk']);
+/* v7.08: szakaszjelölők – 0. csatorna: a drawF felső szintje (index.html FPM(k)), 1. csatorna: a HDFX.post lépései (js/hd2dfx.js).
+   Egy szakasz a következő jelölőig (vagy a függvény végéig) tart; a benne hívott mért egységek saját ideje levonódik belőle. */
+const SECS=Object.freeze([Object.freeze(['drawF: előkészítés / setup','drawF: ég / sky','drawF: kőzetrétegek / rock layers','drawF: alagutak / tunnels','drawF: felszín / surface',
+  'drawF: tájolás + kibocsátás + fúrófront / heading + emitters + bit face','drawF: gép / machine','drawF: fények + sötétség / lights + darkness','drawF: hőtónus / heat tint',
+  'drawF: utófeldolgozás-hívás / post call','drawF: kijelzők / HUD']),
+ Object.freeze(['HDFX: részecskék + tónus + vignetta / particles + grade + vignette','HDFX: puffer-másolás / buffer copy','HDFX: bloom','HDFX: makett-homály / tilt-shift'])]);
+const SID=[new Int32Array(SECS[0].length),new Int32Array(SECS[1].length)],SK=new Int32Array(2);// SK: a csatorna nyitott szakaszának veremmélysége (0 = nincs)
 const EVS=Object.freeze(['world.back','world.front','frame']);
 const SELF=new Float64Array(C.MAXS*2),// [helyzet*MAXS + egység] saját idő (ms) összege
  FR=new Float64Array(2),JF=new Float64Array(2),IV=new Float64Array(2),JS=new Float64Array(2),HK=new Float64Array(2),NP=new Float64Array(2),MX=new Float64Array(2),
@@ -42,19 +49,24 @@ const FPR={on:false,C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:
  frame(){const t=FPR.now(),N=W.NET;if(FPR.lt>0){const dt=t-FPR.lt;if(dt>0&&dt<C.MAX_DT){const b=FPR.b;FR[b]++;IV[b]+=dt;if(dt>C.HITCH_MS)HK[b]++;if(dt>MX[b])MX[b]=dt}}
   FPR.lt=t;FPR.b=N&&N.falling?1:0;JF[FPR.b]++},
  parts(n){if(FPR.on)NP[FPR.b]+=n},
+ // szakaszjelölő: lezárja a csatorna előző szakaszát (ha még ugyanazon a mélységen nyitva van), és megnyitja a k-adikat
+ mark(c,k){if(!FPR.on)return;const d=SK[c];if(d>0&&FPR.sp===d)FPR.leave();FPR.enter(SID[c][k]);SK[c]=FPR.sp},
  // ---- bekötés (mérés indulásakor egyszer) ----
  // minden argumentum továbbmegy (a GW.draw 15-öt kap); az apply(this, arguments) átadás V8-ban nem készít tömböt
- wrap(f,i){const P=FPR;return function(){if(!P.on)return f.apply(this,arguments);P.enter(i);try{return f.apply(this,arguments)}finally{P.leave()}}},
- put(o,k,nm){const f=o&&o[k];if(typeof f!=='function'||f.__fpr)return;const w=FPR.wrap(f,FPR.slot(nm));w.__fpr=1;o[k]=w;FPR.undo.push([o,k,f,w])},
+ // c: a függvény végén lezárandó szakasz-csatorna (drawF: 0, HDFX.post: 1; −1 = nincs)
+ /* a végén a verem a belépéskori mélységre áll vissza (a nyitva maradt szakasz – vagy egy kivétel miatt bent ragadt szint – is lezárul) */
+ wrap(f,i,c){const P=FPR;return function(){if(!P.on)return f.apply(this,arguments);const s0=P.sp;P.enter(i);if(c>=0)SK[c]=0;try{return f.apply(this,arguments)}finally{if(c>=0)SK[c]=0;while(P.on&&P.sp>s0+1)P.leave();P.leave()}}},
+ put(o,k,nm,c){const f=o&&o[k];if(typeof f!=='function'||f.__fpr)return;const w=FPR.wrap(f,FPR.slot(nm),c==null?-1:c);w.__fpr=1;o[k]=w;FPR.undo.push([o,k,f,w])},
  install(){if(FPR.undo.length)return;
-  for(let i=0;i<GLOB.length;i++)FPR.put(W,GLOB[i],GLOB[i]==='drawF'?'drawF (maradék / rest)':GLOB[i]);
-  for(let i=0;i<METH.length;i++){const m=METH[i];FPR.put(W[m[0]],m[1],m[0]+'.'+m[1])}
+  for(let i=0;i<GLOB.length;i++)FPR.put(W,GLOB[i],GLOB[i]==='drawF'?'drawF (maradék / rest)':GLOB[i],GLOB[i]==='drawF'?0:-1);
+  for(let i=0;i<METH.length;i++){const m=METH[i];FPR.put(W[m[0]],m[1],m[0]+'.'+m[1],m[0]==='HDFX'&&m[1]==='post'?1:-1)}
+  for(let c=0;c<2;c++)for(let k=0;k<SECS[c].length;k++)SID[c][k]=FPR.slot(SECS[c][k]);
   const H=W.HK||{};for(let e=0;e<EVS.length;e++){const a=H[EVS[e]];if(!a)continue;for(let j=0;j<a.length;j++){const f=a[j];if(typeof f!=='function'||f.__fpr)continue;
    const w=FPR.wrap(f,FPR.slot(EVS[e]+':'+(f._m||'?')));w.__fpr=1;w._m=f._m;a[j]=w;FPR.undo.push([a,j,f,w])}}
   FPR.top=FPR.slot('sim');FPR.PART=FPR.slot('részecskék / particles')},
  uninstall(){const u=FPR.undo;for(let i=u.length-1;i>=0;i--){const q=u[i];if(Array.isArray(q[0])){const a=q[0],j=a.indexOf(q[3]);if(j>=0)a[j]=q[2]}else if(q[0][q[1]]===q[3])q[0][q[1]]=q[2]}FPR.undo=[]},
- start(){FPR.install();SELF.fill(0);FR.fill(0);JF.fill(0);IV.fill(0);JS.fill(0);HK.fill(0);NP.fill(0);MX.fill(0);FPR.sp=0;FPR.b=0;FPR.lt=0;FPR.res=null;FPR.on=true},
- stop(){if(!FPR.on&&!FPR.undo.length)return FPR.res;FPR.on=false;FPR.sp=0;FPR.res=FPR.result();FPR.uninstall();return FPR.res},
+ start(){FPR.install();SELF.fill(0);FR.fill(0);JF.fill(0);IV.fill(0);JS.fill(0);HK.fill(0);NP.fill(0);MX.fill(0);SK.fill(0);FPR.sp=0;FPR.b=0;FPR.lt=0;FPR.res=null;FPR.on=true},
+ stop(){if(!FPR.on&&!FPR.undo.length)return FPR.res;FPR.on=false;FPR.sp=0;SK.fill(0);FPR.res=FPR.result();FPR.uninstall();return FPR.res},
  // ---- eredmény (a mérés végén) ----
  result(){const r1=v=>Math.round(v*100)/100,out=[];let half=false;try{half=!!(W.MOB&&MOB.half&&MOB.half())}catch(e){}
   for(let b=0;b<2;b++){const n=FR[b],nj=JF[b];if(!n||!nj){out.push(null);continue}const iv=IV[b]/n,js=JS[b]/nj,top=[];
@@ -67,6 +79,7 @@ const FPR={on:false,C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:
    o.push(nm+': '+q.fps+' fps · '+T('képkocka-köz','frame interval')+' '+q.ivMs+' ms = JS '+q.jsMs+' ms + '+T('GPU / böngésző / várakozás','GPU / browser / wait')+' '+q.waitMs+' ms · max '+q.maxMs+' ms · '+T('akadás','hitches')+' (>'+C.HITCH_MS+' ms): '+q.hitch+' · '+T('részecske','particles')+' ≈ '+q.parts+' · '+q.frames+' '+T('képkocka','frames'));
    if(q.top.length)o.push('  '+T('JS saját idő / képkocka','JS self time / frame')+': '+q.top.map(e=>e.k+' '+e.ms).join(' · '))};
   one(T('Zuhanás','Falling'),r.fall);one(T('Egyéb játék','Other play'),r.other);
+  o.push(T('Olvasat: a vászon első olvasása a képkockában (pl. makett-homály) a böngésző addig felgyűlt rajzmunkáját is kivárja – a nagy tétel ott jelenik meg, nem feltétlenül ott keletkezik.','Reading: the first canvas read in a frame (e.g. tilt-shift) also waits for the browser’s queued drawing work – a large item shows up there, not necessarily where it originates.'));
   if(r.half)o.push(T('Megjegyzés: a mérés végén az Auto mód 30 fps-es tartaléka aktív volt – a „várakozás” a korlát kivárását is tartalmazza.','Note: the Auto 30 fps fallback was active at the end – “wait” includes waiting for the cap.'));
   return o}
 };
