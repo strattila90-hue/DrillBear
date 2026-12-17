@@ -470,3 +470,15 @@ node tests/run.js Z75
 - **Tesztek:** a `tests/physics.js` két értesítő-tesztje átírva.
 - Verzió: `VER='7.07'`, `sw.js` `V='drillup-v221'`.
 - **Visszaállítás:** `git revert <v7.07 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v222`-re.
+
+## v7.08 (fejlesztés alatt, nincs kiadva) – drawF / HDFX.post bontás, Dioráma puffer nélkül
+
+- **Kiinduló tulajdonosi mérés (v7.07, Xiaomi 15T Pro, Q2, DPR 3,25, Pixi composite):**
+  - zuhanás: 22,4 fps, 44,65 ms = JS 42,03 + várakozás 2,62 ms; ebből `drawF (maradék)` 39,32 ms;
+  - egyéb: 22,9 fps, 43,62 ms = JS 29,44 + várakozás 14,19 ms; `HDFX.post` 13,72 ms + `drawF (maradék)` 11,08 ms;
+  - Gov: felbontás-lépcső 2 (1,5× sűrűség) és 30 fps-es tartalék – a legnagyobb visszavétel mellett is lassú.
+- **`js/fprof.js` szakaszjelölők:** `FPR.mark(c,k)`; 0. csatorna = a `drawF` 11 szakasza (`FPM(k)` az `index.html`-ben), 1. csatorna = a `HDFX.post` 4 lépése (`FM(k)` a `js/hd2dfx.js`-ben). A burkoló a végén a belépési mélységre állítja a vermet (kivétel, korai visszatérés). `TOP` 10-ről 14-re. Új olvasati megjegyzés a jelentésben: a vászon első olvasása a felgyűlt rajzmunkát is kivárja.
+- **Dioráma puffer nélkül:** `THEME.wctx(w,h,dp,cv)` azonos méretnél a vászon kontextusát adja (a puffer felszabadul) – Dioráma módban ez a szokásos eset, így elmarad a képkockánkénti teljes képernyős 1:1 másolás. A `HDFX.post` a makett-homály forrását (`HDFX.tilt0`) a halo ELŐTT készíti, a kijelzők előtt `restore` + alapállapot; a világ köré `save` (`THEME.sv` jelző, kivétel után a következő képkocka zárja).
+- **Kép:** determinisztikus rögzítés (DPR 2, Canvas2D és Pixi, fúrás / zuhanás / állás): a képpontok kb. 80%-a azonos, a többi ±1, ritkán ±2–3 színérték (kerekítés).
+- **Böngésző nélküli mérés (szoftveres grafika, csak irány):** JS 73–78 → 68–70 ms/képkocka; a nagy tétel a vászon első olvasásához (makett-homály) vándorol. A telefonos szám az új bontásból jön.
+- **Tesztek:** Z85 (`tests/sect708.js`).

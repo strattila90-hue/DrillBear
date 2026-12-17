@@ -33,8 +33,12 @@ const THEME={
   const gq=W.Gov&&Gov.q>=0&&Gov.q<=2?Gov.q|0:2;p=Math.min(p,D.PIX_Q[gq]);
   const a=(+w)*(+h)*p*p;if(a>D.MAX_BUF_PX&&isFinite(a))p*=Math.sqrt(D.MAX_BUF_PX/a);return p>0&&isFinite(p)?p:1},
  /* a világ rajzolási célja Dioráma módban (null = klasszikus: a valódi vászonra rajzolunk) */
- wctx(w,h,dp){if(!THEME.hd()||!(w>0)||!(h>0)||typeof document==='undefined'||!document.createElement)return null;
+ /* v7.08: ha a puffer pontosan akkora lenne, mint a kijelző vászna (cv) – Dioráma módban ez a szokásos eset –, nincs külön puffer:
+    a világ közvetlenül a vászonra készül, így elmarad a képkockánkénti teljes képernyős 1:1 másolás (és a puffer memóriája) */
+ sv:0,// v7.08: a vásznon nyitott világ-mentés (save) jelzője – kivétel után a következő képkocka zárja
+ wctx(w,h,dp,cv){if(!THEME.hd()||!(w>0)||!(h>0)||typeof document==='undefined'||!document.createElement)return null;
   const p=THEME.pd(dp,w,h),bw=Math.max(1,Math.round(w*p)),bh=Math.max(1,Math.round(h*p));
+  if(cv&&cv.width===bw&&cv.height===bh&&cv.getContext){const c=cv.getContext('2d',{alpha:false});if(c){if(THEME.buf){THEME.buf=null;THEME.bx=null}THEME.dpw=bw/w;return c}}
   try{if(!THEME.buf){THEME.buf=document.createElement('canvas');THEME.bx=null}const b=THEME.buf;if(b.width!==bw||b.height!==bh){b.width=bw;b.height=bh}
    if(!THEME.bx)THEME.bx=b.getContext('2d',{alpha:false});if(!THEME.bx)return null;THEME.dpw=bw/w;return THEME.bx}catch(e){return null}},
  ly(i,c){return (THEME.hd()&&D.LY[i])||c},
