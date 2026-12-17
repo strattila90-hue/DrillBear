@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.06 – In-game diagnostics window
+
+- During a Diagnostics measurement, a small window shows live numbers. You can hide or show it, or cancel the measurement.
+- When the measurement ends, the window offers Copy, Full report and Close. No dialog pops up over the game.
+
 ## v7.05 – Falling lag: real frame-cost engine choice, diagnostics breakdown
 
 - The automatic engine choice now measures the real cost of each frame, so it also works in the Auto 30 fps fallback and during falls.
