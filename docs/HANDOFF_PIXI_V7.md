@@ -387,3 +387,11 @@ node tests/run.js Z75
 - **Mérés kikapcsolt Pixi-vel:** csak a `?gfx=c2d` URL-paraméterrel (pl. `https://drillup-seven.vercel.app/?gfx=c2d`), arra az egy megnyitásra; nem mentődik. A Beállításokban ilyenkor „Canvas2D (URL-paraméter)” látszik.
 - **Teljesítmény-sarok** (`js/perf.js` `#perfC`): a debug-szöveg (`DBG.txt`) és az fps-jelző a `#stage` bal alján, a lebegő gombsor fölött; az fps a nyers képkockaidőből (`DBG.raw`). Teszt: Z77 (`tests/perfc701.js`).
 - Verzió: `VER='7.01'`, `sw.js` `V='drillup-v215'`. Teljes visszaállításnál ezért `drillup-v216` a következő.
+
+## v7.02 – prémium újradizájn (F0–F4)
+
+- Dizájnrendszer (`ui/tokens.css`, `ui/components.css`, `ui/screens.css`, kaszkádrétegek: `dsbase, legacy, ds, screens`; `js/csslayer.js` `LAYER()`), saját ikonkészlet (`data/icons.js`, `js/icons.js`, `{i:név}` jelölők), három saját betű; részletek: `docs/redesign/README.md`.
+- A grafikus motor (Pixi / Canvas2D) nem változott; a 6. pont (zuhanáskori lag) nincs ebben a kiadásban.
+- Verzió: `VER='7.02'`, `sw.js` `V='drillup-v216'`.
+- **Visszaállítás:** `git revert -m 1 <v7.02 merge commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v217`-re (különben a telepített példányok a v216-os gyorsítótárban maradnak); a `VER` maradhat `7.01`-en a revert után, a gyorsítótár-név a döntő.
+

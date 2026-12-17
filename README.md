@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.02 – Premium redesign
+- **One design system**: every screen (main menu, settings, diagnostics, workshop, lab, hold, depot, knowledge log, HUD and dialogs) now uses the same bronze, copper, dark-iron, parchment and leather palette, one button family (primary / secondary / danger, with pressed and disabled states) and one panel family with leather headers and rivets.
+- **No more emoji**: all emoji and symbol characters were replaced by one hand-drawn steampunk icon set (145 icons with normal, active and disabled states), in the interface and on the canvas. Old saves still show their log entries with the new icons.
+- **New fonts, bundled for offline use**: Zilla Slab (headings and buttons), IBM Plex Sans (text) and JetBrains Mono (numbers), with Hungarian accents.
+- **Readability and touch**: text is at least 12 px (11 px only for the tiny HUD gauge labels) and every tap target is at least 44×44 px.
+- **New HUD instrument**: the pressure | temperature and cargo | bit gauges are real dials – bronze case, parchment face, tapered needle and a glass glint. Calm view turns the glint and lamp glow off.
+- **English**: the last Hungarian leftovers in the English interface were translated; the per-piece price now reads "/pc".
+
 ## v7.01 – Debug text and FPS meter without overlap
 - **Performance corner**: the debug text (Settings → debug) is no longer drawn over the top of the game view, under the alerts and the minimap. It now sits with the FPS meter in one corner at the bottom left of the game view, above the round buttons, and covers nothing. On other tabs only the FPS line and the last error are shown.
 - **Automatic graphics engine**: the PixiJS on/off switch has been removed from Settings. The game picks the engine by itself: PixiJS (WebGL) when it works, Canvas2D after errors, repeated GPU context losses or slow compositing. Settings now only show which engine is running.
