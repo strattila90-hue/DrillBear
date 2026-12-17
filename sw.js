@@ -3,7 +3,10 @@ const V='drillup-v216',A=['./','index.html','data/units.js','data/physics.js','d
 // Csak a fájlok kerülnek a tárba; a GPU-ra feltöltés továbbra is lusta (GDEP.load a depó megnyitásakor). Külön lista: ha egy kép letöltése elakad,
 // az alap-előtöltés (A) akkor is sikeres, a kép pedig futás közben tárolódik (a fetch-ág minden sikeres GET-et eltesz).
 const GDEP_PRE=['assets/gfx/iso_ground.png','assets/gfx/iso_belt.png','assets/gfx/iso_pile.png','assets/gfx/iso_mach.png','assets/gfx/iso_loco.png','assets/gfx/iso_wagon.png','assets/gfx/iso_plant.png','assets/gfx/iso_worker.png','assets/gfx/iso_props.png','assets/gfx/iso_crate.png','assets/gfx/tree_pine.png','assets/gfx/base_parts.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A).then(()=>c.addAll(GDEP_PRE).catch(()=>{})))));
+// v7.03 (tulajdonosi döntés): a 11 kőzetréteg-textúra (~5,4 MB, = data/gfxworld.js LAYER_FILES) is előtöltve, így offline első indításkor is
+// a végleges rétegkép jön (enélkül a GTX.load képkérései offline elbuknak, és a helyettesítő csempe marad). Külön lista, a depóéval azonos okból.
+const GLAY_PRE=['assets/gfx/layer_00_talaj.png','assets/gfx/layer_01_uledek.png','assets/gfx/layer_02_uledekes_kozet.png','assets/gfx/layer_03_granit.png','assets/gfx/layer_04_bazalt.png','assets/gfx/layer_05_peridotit.png','assets/gfx/layer_06_ringwoodit.png','assets/gfx/layer_07_bridgmanit.png','assets/gfx/layer_08_d2.png','assets/gfx/layer_09_kulso_mag.png','assets/gfx/layer_10_belso_mag.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A).then(()=>c.addAll(GDEP_PRE).catch(()=>{})).then(()=>c.addAll(GLAY_PRE).catch(()=>{})))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('message',e=>{if(e.data=='skip')self.skipWaiting()});
 // hálózat-először, de gyenge/akadozó hálózatnál (2,5 s után) a tárolt példány jön – a letöltés a háttérben frissíti a tárat

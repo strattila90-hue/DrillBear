@@ -46,7 +46,7 @@ t('adatok: fagyasztott GSDATA; a 13 felszíni PNG (7b-3: + bld_wood, bld_roof) a
 t('bekötés: szkriptsorrend (adat a kód előtt, a gfxsurf a gfxbase előtt, a gfxfx után), sw.js lista, az assetek nincsenek előtöltve; a C2D-ágak kapcsolói',()=>{
  const h=rd('index.html'),s=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"></script>');
  for(const f of ['data/gfxsurf.js','js/gfxsurf.js','js/gfxbase.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
- ok(ix('data/gfxsurf.js')<ix('js/gfxsurf.js')&&ix('js/gfxsurf.js')<ix('js/gfxbase.js')&&ix('js/gfxfx.js')<ix('data/gfxsurf.js'));ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
+ ok(ix('data/gfxsurf.js')<ix('js/gfxsurf.js')&&ix('js/gfxsurf.js')<ix('js/gfxbase.js')&&ix('js/gfxfx.js')<ix('data/gfxsurf.js'));ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
  ok(/const GSK=!!\(wbx&&window\.GSURF&&GSURF\.want\(\)\);if\(window\.GSURF\)\{GSURF\.sOn=false;GSURF\.gOn=false\}/.test(h),'képkockánként nullázva');
  ok(/if\(orb&&GSK\)\{[^}]*HSKY\.orb\(x,1,mx,my,12,true\);GSURF\.moon\(mx,my,12\)\}/.test(h),'hold: C2D derengés + Pixi korong');
  ok(/GBASE\.pre\(x,V\);gsg=GBASE\.ground\(x,V,false\)/.test(h)&&/if\(!gsg&&wbx&&window\.HGND\)HGND\.turf\(/.test(h),'sík: a fűszegély helyén');
@@ -165,12 +165,16 @@ t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az
  const F=x=>x&&typeof x.then==='function'&&'e' in x?x:P(x),P=(v,e)=>({then(f,r){try{return e?(r?F(r(e)):P(0,e)):F(f?f(v):v)}catch(x){return P(0,x)}},catch(r){return e?F(r(e)):P(v)},v,e});
  const ev={},added=[];let fail=false;const ctx={self:{addEventListener:(k,f)=>ev[k]=f,skipWaiting(){}},clients:{claim(){}},setTimeout,
   caches:{open:()=>P({addAll:l=>{added.push(l.slice());return fail&&l.some(x=>/assets\/gfx\//.test(x))?P(0,new Error('net')):P()}}),keys:()=>P([])}};
- vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;',ctx);
+ vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;this.__L=GLAY_PRE;',ctx);
  eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
  ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');
  const inst=()=>{let pr;ev.install({waitUntil:p=>pr=p});return pr};
- let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,2);eq(added[0],ctx.__A);eq(added[1],ctx.__G);
- fail=true;added.length=0;r=inst();ok(!r.e,'kép-hiba mellett is sikeres telepítés');eq(added.length,2)});
+ let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,3);eq(added[0],ctx.__A);eq(added[1],ctx.__G);eq(added[2],ctx.__L);
+ fail=true;added.length=0;r=inst();ok(!r.e,'kép-hiba mellett is sikeres telepítés');eq(added.length,3,'a depó hibája után a réteglista is sorra kerül')});
+t('offline előtöltés (v7.03, tulajdonosi döntés): a 11 kőzetréteg-textúra az sw.js GLAY_PRE listáján (= GWDATA.LAYER_FILES), mind létezik',()=>{
+ const vm=require('vm'),sw=rd('sw.js'),D=boot().sb.GWDATA,want=D.LAYER_FILES.map(f=>D.DIR+f);eq(want.length,11);
+ const ctx={self:{addEventListener(){}},clients:{},caches:{}};vm.runInNewContext(sw+';this.__L=GLAY_PRE;',ctx);
+ eq(ctx.__L.slice(),want,'pontosan a rétegképek, sorrendben');for(const f of ctx.__L)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f)});
 t('lusta GPU-feltöltés: az előtöltés csak a tárba tesz; a depó képei a felszínen nem töltődnek be (nincs Image, nincs textúra), csak a depó megnyitásakor (GDEP.want / hold)',()=>{
  const r=rig(),Gd=r.sb.GDEP;r.loadAll();r.B.ground(r.x,r.V(),false);r.g.frames(30);
  const iso=r.imgs.filter(i=>/\/iso_/.test(i.src||''));eq(iso.length,0,'a felszínen nincs depó-kép');eq(Gd.real,0);eq(Object.keys(Gd.T).length,0);eq(Gd.loading,0);
