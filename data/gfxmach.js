@@ -48,6 +48,9 @@ W.GMDATA=F({
  // izzás: a vágóél hőmérséklete (S.gm.ct, °C) az ironbow skálán (data/bridge.js IRON), erőssége a hő (0..1)
  GLOW_LO_C:150,GLOW_HI_C:1100,GLOW_MIN:.02,GLOW_E0:.2,GLOW_E1:.6,GLOW_BASE:.35,GLOW_IR0:.5, // az ironbow-skála felső fele (vörös -> sárga -> fehér): izzó fém, nem hőkamera-lila
 
+ // v7.13 B: a fordulási 3D modell (js/turn3d.js) a festett géphez igazodik: alapszín a festett acélból (mach_body 80./20. percentilis,
+ // szorozva a páncélszint BODY_TINT-jével), hossz a festett test átlátszatlan szélessége (−14,52 … +0,70 m) / a 3D modellé (−12,2 … +0,65 m)
+ T3_PAL:['#7c7e80','#323436'],T3_SX:1.184,
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
  PAD_PX:4
 });

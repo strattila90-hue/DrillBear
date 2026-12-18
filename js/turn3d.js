@@ -40,9 +40,9 @@ function build(c1,c2,hdc,lit){const F=[],A=hx(c1),B=hx(c2),G=hx('#2a2c30'),DK=hx
  // fej alapkorong (kúp tövének takarása)
  return F}
 const cache={},TDK=hx('#15181c');
-function model(hl,ht,lit){const k=hl+'|'+ht+'|'+(lit?1:0);if(cache[k])return cache[k];const hc=(typeof HC!=='undefined'&&HC[hl])||['#9fb6c0','#6f8794'],hdc=(typeof HDC!=='undefined'&&HDC[ht])||'#8c9199';return cache[k]=build(hc[0],hc[1],hdc,lit)}
-function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw),sn=Math.sin(yaw),F=model(o.hl|0,o.ht|0,o.lit),out=[];
- const rot=(X,Y,Z)=>[X*cs-Z*sn,Y,X*sn+Z*cs];
+function model(hl,ht,lit,pm){const k=hl+'|'+ht+'|'+(lit?1:0)+(pm?'|p':'');if(cache[k])return cache[k];const hc=(pm&&W.GM2&&GM2.pal?GM2.pal(hl):null)||(typeof HC!=='undefined'&&HC[hl])||['#9fb6c0','#6f8794'],/* v7.13 B: festett gépnél a festett acél színe */hdc=(typeof HDC!=='undefined'&&HDC[ht])||'#8c9199';return cache[k]=build(hc[0],hc[1],hdc,lit)}
+function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw),sn=Math.sin(yaw),F=model(o.hl|0,o.ht|0,o.lit,!!o.pm),out=[],SX=o.sx>0?o.sx:1;/* v7.13 B: a festett géppel azonos hossz */
+ const rot=(X,Y,Z)=>[X*SX*cs-Z*sn,Y,X*SX*sn+Z*cs];
  const add=(f,extra)=>{const P=f.p.map(q=>rot(q[0],q[1],q[2])),N=rot(f.n[0],f.n[1],f.n[2]);let cx=0,cy=0,cz=0;P.forEach(q=>{cx+=q[0];cy+=q[1];cz+=q[2]});cx/=P.length;cy/=P.length;cz/=P.length;
   if(N[0]*(0-cx)+N[1]*(0-cy)+N[2]*(D-cz)<=0)return;out.push({P,N,col:f.col,z:cz+(f.b||0),glass:f.glass,line:f.line})};
  F.forEach(f=>add(f));

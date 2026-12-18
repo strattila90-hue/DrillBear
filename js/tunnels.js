@@ -64,7 +64,7 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
    if(I.last){p=rch(I.last,cx,cd,dx,dd,PD);if(p>best)best=p}
    if(best<=1e-9)break;total+=best;cx+=dx*best;cd+=dd*best}
   return total},
- floor(x,d){return d+NET.reach(x,d,0,1)},
+ floor(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c&&c>t)return c+NET.reach(x,c,0,1)}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt járat) */return t},
  openBelow(x,d){return NET.free(x,d+.05)},
  // a mozgás irányában mennyi szabad tér van közvetlenül előtte (0 = kőzet: fúrni kell)
  ahead(x,d,dx,dd){const nx=x+dx*.05,nd=d+dd*.05;if(!NET.free(nx,nd))return 0;return .05+NET.reach(nx,nd,dx,dd)},
@@ -82,7 +82,8 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
  // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
  vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+ begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+  if(q==='cave'){msg(W.CAVG&&CAVG.wet(S.x,S.depth)?'{i:drop} A gép a tóba merül – lassan süllyed a fenékre.':'{i:cave} A barlangban nincs alatta talaj – a gép a barlang aljára zuhan! A ZUHANÓFÉK itt is fékez.');if(!(W.CAVG&&CAVG.wet(S.x,S.depth))&&W.alarm3)alarm3();return}
   msg(rel?'{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
  // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]/[home]: a csörlő a felúton a felszínre húzza, [down]: elengedi
  grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
@@ -94,7 +95,8 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   if(S.hp<=0){if(window.DMG)DMG.explode('A gép a becsapódástól szétroncsolódott, a pajzs nem bírta.',{k:'impact',v,tol,fd:NET.fd||0,bk:W.BK&&BK.on?1:0});else strand('A gép a becsapódástól összeroppant.')}},
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte
  physics(dt){if(!S)return false;
-  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&NET.openBelow(S.x,S.depth))NET.begin();else{NET.settle(dt);return false}}
+  if(W.CAVG)CAVG.tick(dt);
+  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}}
   const m=mass(),k=.6*A/m*PIS,d0=S.depth;let left=dt;
   while(left>1e-9&&NET.falling){const h=Math.min(left,.02);left-=h;
    const fl=NET.floor(S.x,S.depth),dist=fl-S.depth,eff=NET.bkT<1?1:Math.max(.4,1-(NET.bkT-1)*.5);let tgt=clamp(+NET.bkIn||0,0,1);/* v5.85: fokozatos (0..1) kézi fék a függőleges csúszkáról */
@@ -106,7 +108,7 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
    // 1. fokozat: rácsszárnyak – gyorsan nyílnak, a légellenállást növelik (v²); 2. fokozat: súrlódó kitámasztók blokkolásgátlóval (~9 Hz, átlagban változatlan fékerő)
    NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
    const ab=NET.bk*AB*eff*(NET.vz>4&&NET.bk>.5?1+.12*Math.sin(NET.asp):1);let a=G-k*(1+.8*NET.fin)*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
-   const man=NET.bkIn>=.9&&NET.bk>.85;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
+   const cav=!!(W.CAVG&&CAVG.cur&&CAVG.inAir(S.x,S.depth)),man=NET.bkIn>=.9&&NET.bk>.85&&!cav/* v7.13 C: a barlang közepén a karok nem foghatnak falat */;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;if(cav){if(CAVG.wet(S.x,S.depth))vN=CAVG.water(NET.vz,h);/* tó: lassú süllyedés */else if(vN<VMIN)vN=VMIN/* a fék lassít, de a levegőben nem állhat meg */}const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
    NET.bkT=Math.max(0,NET.bkT+m*ab*(NET.vz+vN)/2*h/NET.hcap()-NET.cool()*h);
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}

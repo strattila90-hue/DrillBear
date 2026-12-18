@@ -74,6 +74,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.13 – One machine look, cave gravity, drill-speed cap, diagnostic log
+
+- The machine looks the same on both graphics engines: when the phone falls back from PixiJS to Canvas2D, Canvas2D now draws the same painted machine (body, trim, dirt, outline, spinning bit) instead of the old armour colour, so the armour no longer flickers. The turning 3D model uses the same painted steel colour and the same length.
+- The phone remembers the engine decision (Canvas2D after a slow PixiJS measurement) for 3 days; a new version or a different display measures again. Settings → "Graphics engine (manual override)": Auto / PixiJS / Canvas2D, plus a "Re-measure engine" button.
+- Caves have gravity: the machine falls to the cave floor whatever direction it was moving, drives along the floor, and sinks slowly in underground lakes. The fall brake and impact damage rules apply as in shafts; the brake arms cannot grip in the middle of a cave. Going home (or back up along your own path) the winch holds the machine.
+- Drill speed: cuttings removal caps the speed after all multipliers. The best bit now drills about 1 m/s in the top layers instead of ~3 m/s; starter bits are unchanged, and expensive bits keep their advantage in hard rock.
+- Diagnostic log: Settings → "Diagnostic log" (also from the Diagnostics window) shows a continuous log since start (engine choice and switches, fps drops and hitches, resolution steps, surface redraws, cache rebuilds, turns, caves and gravity, machine look, errors) with timestamps and elapsed time, and copies it with one button. It contains no personal data.
+- Returning to the surface, the sky caches are built ahead (one layer per frame below 160 m) and lost canvases are rebuilt.
+
 ## v7.12 – Grid steering, curved turns, tap-to-target, pivot turn
 
 - An invisible grid now covers the whole world (4.5 m cells). The shaft axis and the surface are grid lines, layer boundaries map to grid rows, and mineral pocket centres sit on grid nodes, so you can steer onto them exactly. Settings → "Show grid" draws it faintly around the machine.

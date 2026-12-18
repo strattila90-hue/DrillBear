@@ -49,13 +49,13 @@ group('Z31) v5.92: behatolási sebesség (ROP) fúrási terheléssel (WOB) – t
 const ropOld=(vPow,hsp,r,k)=>Math.min(3,vPow/((.55+.9*Math.min(r,1.15))/hsp))*k;
 t('ROP.rate normál eset: automata terhelésnél (w = w_opt) a régi képletet adja, f_WOB = 1, nincs kopás-többlet',()=>{const X=boot().sb,o={};
  for(const[ucs,cap,hsp,k,vp]of[[80,120,1,1,.5],[350,300,1.35,.8,2],[1,500,1.7,1.2,9],[2200,2000,2.4,.6,.02],[4000,5000,3.3,1,40]]){
-  X.ROP.rate(o,vp,hsp,ucs*1e6,cap*1e6,6e4,-1,k);eq(o.fWob,1);eq(o.wearK,1);eq(o.w,o.wOpt);rel(o.v,ropOld(vp,hsp,ucs/cap,k),'v '+ucs+'/'+cap)}});
+  X.ROP.rate(o,vp,hsp,ucs*1e6,cap*1e6,6e4,-1,k);eq(o.fWob,1);eq(o.wearK,1);eq(o.w,o.wOpt);rel(o.vRaw,ropOld(vp,hsp,ucs/cap,k),'v '+ucs+'/'+cap);eq(o.v,X.ROP.sat(o.vRaw,o.vLim),'v7.13: a szorzók után a furadék-kihordási korlát')}});
 t('ROP.rate optimális terhelés: puha kőzetben nagyobb, keményben kisebb, a határok között',()=>{const X=boot().sb,K=X.PHYSDATA,o={};
  X.ROP.rate(o,1,1,1e6,500e6,5e4,-1,1);near(o.wOpt,.75-.35*.002,1e-12);X.ROP.rate(o,1,1,500e6,500e6,5e4,-1,1);near(o.wOpt,.4,1e-12);X.ROP.rate(o,1,1,600e6,500e6,5e4,-1,1);eq(o.wOpt,.35,'alsó határ');
  X.ROP.rate(o,1,1,1e12,1e6,5e4,-1,1);eq(o.wOpt,K.WOB_OPT_LO);ok(Number.isFinite(o.v))});
 t('ROP.rate kézi terhelés: kevesebb → lassabb (nincs kopás-többlet), több → kicsit gyorsabb, de sokkal gyorsabban kopik',()=>{const X=boot().sb,o={};
- const a=X.ROP.rate(o,1,1,300e6,500e6,5e4,-1,1).v;X.ROP.rate(o,1,1,300e6,500e6,5e4,o.wOpt/2,1);near(o.v,a*Math.pow(.5,.8),1e-12);eq(o.wearK,1);
- X.ROP.rate(o,1,1,300e6,500e6,5e4,1,1);ok(o.v>a&&o.v<a*1.2,'kis nyereség');ok(o.wearK>4,'nagy kopás: '+o.wearK);near(o.wearK,5,1e-12,'w=1 → 1+4·1²')});
+ const a=X.ROP.rate(o,1,1,300e6,500e6,5e4,-1,1).vRaw;X.ROP.rate(o,1,1,300e6,500e6,5e4,o.wOpt/2,1);near(o.vRaw,a*Math.pow(.5,.8),1e-12);eq(o.wearK,1);
+ X.ROP.rate(o,1,1,300e6,500e6,5e4,1,1);ok(o.vRaw>a&&o.vRaw<a*1.2,'kis nyereség');ok(o.wearK>4,'nagy kopás: '+o.wearK);near(o.wearK,5,1e-12,'w=1 → 1+4·1²')});
 t('ROP.rate WOB newtonban: w · 0,6 · m · g',()=>{const X=boot().sb,o={};X.ROP.rate(o,1,1,100e6,500e6,4e4,.5,1);near(o.wobMaxN,.6*4e4*9.81,1e-9);near(o.wobN,.5*.6*4e4*9.81,1e-9)});
 t('ROP.rate 0-ás bemenetek: w = 0, 0 fordulat (k = 0), 0 teljesítmény, 0 fej-szint, 0 határ, 0 tömeg – v = 0 vagy véges, nincs NaN',()=>{const X=boot().sb,o={},F=()=>{for(const k of['v','r','wOpt','w','fWob','wearK','wobN','wobMaxN'])ok(Number.isFinite(o[k]),k+'='+o[k])};
  X.ROP.rate(o,1,1,100e6,500e6,5e4,0,1);F();eq(o.v,0);X.ROP.rate(o,1,1,100e6,500e6,5e4,-1,0);F();eq(o.v,0);X.ROP.rate(o,0,1,100e6,500e6,5e4,-1,1);F();eq(o.v,0);
