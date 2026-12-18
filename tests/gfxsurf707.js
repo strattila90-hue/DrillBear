@@ -55,12 +55,12 @@ t('bekötés: szkriptsorrend (adat a kód előtt, a gfxsurf a gfxbase előtt, a 
  const sf=rd('js/surface.js');ok(/PX=!!\(W\.GSURF&&GSURF\.gOn\)/.test(sf)&&/if\(!PX\)\{tf\(sx\+4,1\)/.test(sf)&&/const tx=sx\+96;if\(!PX\)\{/.test(sf),'trafó: a szerkezet a sütött képből');
  ok(/glowOnly/.test(rd('js/hd2dsky.js')),'HSKY.orb: csak derengés')});
 
-t('aktiválás: csak mind a 13 kép után, futó Pixi + composite mellett, Dioráma témában; Gov.q = 0, overlay és klasszikus téma → C2D',()=>{
+t('aktiválás: csak mind a 13 kép után, futó Pixi + composite mellett, Dioráma témában (v7.14: mindig, Gov.q = 0-n is); overlay / leállt Pixi → nincs',()=>{
  const r=rig(),S=r.S;r.g.frames(1);const I=r.mine();eq(I.length,13,'13 kérés');eq(S.want(),false,'még egy kép sincs');
  for(let i=0;i<12;i++){I[i].width=I[i].height=64;I[i].onload()}eq(S.real,12);eq(S.want(),false,'12 kép: még a C2D');const v0=S.ver;I[12].onload();eq(S.real,13);eq(S.ver,v0+1);eq(S.want(),true,'13 kép: Pixi');
  I[12].onload();eq(S.real,13,'kétszeri onload nem számít');r.g.frames(1);ok(S.sky0&&r.B.r,'felépült (ég + bázis)');
- r.sb.Gov.q=0;eq(S.want(),false,'Gov.q = 0');r.sb.Gov.q=2;r.G.present='overlay';eq(S.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(S.want(),false,'Pixi leállt');
- const z=rig({store:{du_theme:'classic'}});z.loadAll();eq(z.S.real,0,'klasszikus téma: nincs letöltés');eq(z.S.want(),false)});
+ r.sb.Gov.q=0;eq(S.want(),true,'v7.14: Gov.q = 0 is Pixi');r.sb.Gov.q=2;r.G.present='overlay';eq(S.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(S.want(),false,'Pixi leállt');
+ const z=rig({store:{du_theme:'classic'}});z.loadAll();eq(z.S.real,13,'v7.14: a régi klasszikus beállítás sem tiltja – mindenki Dioráma');ok(z.g.store.du_theme==null,'a du_theme kulcs törölve')});
 
 t('égbolt-menet: egy render + egy beillesztés; sOn; a hegy/erdő csempe a C2D parallaxisával; a felhők a Nyugodt képben állnak; a hold csak ha a C2D jelezte',()=>{
  const r=rig(),S=r.S,D=r.D,C=r.sb.THEMEDATA.HSKY;r.loadAll();const n0=r.cnt.render,b0=r.cnt.blit,V=r.V({rx:37.5});

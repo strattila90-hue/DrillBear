@@ -34,7 +34,7 @@ t('THEME.wctx: azonos méretű vászonnál maga a vászon (nincs puffer, a régi
  const p=T.pd(1,360,420),own={};const cv={width:Math.round(360*p),height:Math.round(420*p),getContext:(k,o)=>(own.o=o,own)};
  eq(T.wctx(360,420,1,cv),own);eq(T.buf,null,'a puffer felszabadul');eq(T.bx,null);eq(own.o&&own.o.alpha,false,'átlátszatlan');near(T.dpw,cv.width/360,1e-12);
  cv.width+=1;const c2=T.wctx(360,420,1,cv);ok(c2!==own&&T.buf!=null,'eltérő méret: puffer');
- T.set('classic');eq(T.wctx(360,420,1,cv),null,'klasszikusban nincs')});
+ T.set('classic');ok(T.wctx(360,420,1,cv)!=null,'v7.14: a classic kérés is Dioráma marad')});
 t('HDFX.post a vásznon: nincs önmagára másolás; a makett-homály forrása a halo előtt készül; a végén restore + ugyanaz a kiinduló állapot a kijelzőknek; pufferrel a régi út',()=>{
  const g=boot({store:{du_theme:'hd2d'}}),sb=g.sb,H=sb.HDFX,TH=sb.THEME;TH.dpw=1;sb.Gov.q=2;
  const run=same=>{const r=rec(),cv={width:300,height:300},m=new Proxy(r.x,{get:(o,k)=>k==='canvas'?cv:Reflect.get(o,k)});cv.getContext=()=>m;

@@ -1,10 +1,10 @@
-/* Drill Up – grafikus motorváltó (PixiJS v7 átállás, 1. lépés: alapmotor és WebGL réteg).
-   GFX.want: a kért motor ('pixi' automatikusan; 'c2d' csak ?gfx=c2d URL-paraméterrel) · GFX.active: ami valóban fut
-   GFX.state: off | load | run | lost | fail | probe (v7.04: összevető Canvas2D-mérés, js/gfxauto.js) · GFX.reason: a Canvas2D-tartalék oka (nowebgl, load, version, init, lost, lost-repeat)
-   A Pixi-vászon (#gfxv) a #stage-ben közvetlenül a #cv előtt áll, így a meglévő vászon és a DOM/HUD alatta marad.
-   Saját rAF nincs: a játék 'frame' eseményén renderel, és csak ha valamelyik rétegben van tartalom.
-   Elvesztett WebGL-környezet (Android WebView háttérbe tételkor): szünet, majd visszaállás; ha nem jön vissza
-   RESTORE_MS alatt, vagy LOSS_WIN_MS alatt több mint LOSS_MAX-szor vész el, Canvas2D-re vált. */
+/* Drill Up – a grafikus motor: kizárólag PixiJS (v7.14, tulajdonosi döntés: a Canvas2D játékmotor megszűnt).
+   GFX.state: off | load | run | lost | fail · GFX.reason: a hiba oka (nowebgl, load, version, init, lost, lost-repeat, frame)
+   A Pixi a világpufferbe rajzol („composite”); a vászon és a DOM/HUD változatlan. Saját rAF nincs (a játék 'frame' eseménye).
+   Elvesztett WebGL-környezet (Android WebView háttérbe tételkor): szünet, majd visszaállás (a sütések újraépülnek, GFX.gen).
+   Ha a környezet RESTORE_MS alatt nem jön vissza, LOSS_WIN_MS alatt több mint LOSS_MAX-szor vész el, vagy a WebGL el sem indul:
+   NINCS csendes Canvas2D-tartalék – „A játékhoz WebGL kell” képernyő (HU/EN) jelenik meg „Újrapróbálás” gombbal.
+   Indításkor egyszer törli a megszűnt motorválasztó tárolt kulcsait (du_gfxdec, du_gfxman – v7.13). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gfx');
@@ -14,14 +14,13 @@ const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const doc=()=>W.document;
 const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött RenderTexture-ök érvényessége)
  
- want:D.DEF,active:'c2d',state:'off',reason:'',present:D.PRESENT,
+ want:D.DEF,active:'none',/* v7.14: 'pixi' ha fut, különben 'none' (nincs Canvas2D-motor) */state:'off',reason:'',present:D.PRESENT,
  app:null,view:null,root:null,layers:[],lay:{},
  w:0,h:0,t:0,lostAt:0,loss:[0,0,0,0,0,0,0,0],li:0,nl:0,/* az összes környezetvesztés (diagnosztika) */frames:0,user:false,
- // v7.01: a motorválasztás automatikus, az appban nincs kapcsoló – a korábban mentett du_gfx-et (pl. 'c2d') sem vesszük figyelembe.
- // Kivétel csak mérésre/hibakeresésre: az URL ?gfx=c2d paramétere erre a megnyitásra Canvas2D-t ad (nem íródik a tárba).
- mode(){let v=D.DEF;try{const q=W.location&&W.location.search||'',m=/[?&]gfx=(c2d|pixi)\b/.exec(q);if(m)v=m[1]}catch(e){}return D.MODES.indexOf(v)>=0?v:D.DEF},
- set(v){v=D.MODES.indexOf(v)>=0?v:D.DEF;GFX.want=v;GFX.user=true;/* v7.01: belső (konzol/teszt) váltás, nem mentődik – az appban nincs kapcsoló */
-  if(v==='pixi'){GFX.reason='';if(GFX.state==='fail')GFX.state='off';GFX.start()}else GFX.stop()},
+ mode(){return'pixi'},/* v7.14: nincs Canvas2D-mód (az URL ?gfx= paramétere sem ad Canvas2D-t) */
+ set(){GFX.retry()},/* v7.14: csak Pixi – a régi hívók (konzol/teszt) újrapróbálást kérnek */
+ // Újrapróbálás (a WebGL-hiány képernyő gombja): a hiba törlése, a képernyő bezárása, új indítás
+ retry(){GFX.want='pixi';GFX.user=true;GFX.reason='';if(GFX.state==='fail')GFX.state='off';GFX.scr(false);GFX.start()},
  // van-e használható WebGL? (próbavászon, a környezetet azonnal elengedjük)
  webgl(){const d=doc();if(!d||!d.createElement)return false;let c,g=null;
   try{c=d.createElement('canvas');g=c.getContext('webgl2',D.GL_OPT)||c.getContext('webgl',D.GL_OPT)||c.getContext('experimental-webgl',D.GL_OPT)}catch(e){g=null}
@@ -62,7 +61,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
  frame(){if(GFX.state!=='run'){if(GFX.state==='off'&&GFX.want==='pixi')GFX.start();else if(GFX.state==='lost'&&now()-GFX.lostAt>D.RESTORE_MS)GFX.fail('lost');return}
   if(GFX.present!=='overlay')return;/* composite: a js/gfxworld.js renderel a világ rajzában */const t=now();if(t-GFX.t>=D.LAYOUT_MS)GFX.measure(t);if(!GFX.view.parentNode||GFX.n()===0)return;
   GFX.app.renderer.render(GFX.root);GFX.frames++},
- onLost(e){if(e&&e.preventDefault)e.preventDefault();if(GFX.state!=='run'&&GFX.state!=='lost'&&GFX.state!=='probe')return;/* v7.04: az összevető mérés (probe) közben is: a mérés megszakad */const t=now();
+ onLost(e){if(e&&e.preventDefault)e.preventDefault();if(GFX.state!=='run'&&GFX.state!=='lost')return;const t=now();
   GFX.state='lost';GFX.lostAt=t;GFX.nl++;GFX.loss[GFX.li]=t;GFX.li=(GFX.li+1)%GFX.loss.length;
   let k=0;for(let i=0;i<GFX.loss.length;i++)if(GFX.loss[i]>0&&t-GFX.loss[i]<=D.LOSS_WIN_MS)k++;
   if(k>D.LOSS_MAX)GFX.fail('lost-repeat')},
@@ -71,16 +70,28 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
  drop(){const a=GFX.app,v=GFX.view;GFX.app=null;GFX.root=null;GFX.layers.length=0;GFX.lay={};GFX.view=null;GFX.w=GFX.h=0;
   if(v){try{v.removeEventListener('webglcontextlost',GFX.onLost,false);v.removeEventListener('webglcontextrestored',GFX.onRestored,false)}catch(e){}}
   if(a){try{a.destroy(true,{children:true,texture:true,baseTexture:true})}catch(e){}}
-  if(v&&v.parentNode){try{v.parentNode.removeChild(v)}catch(e){}}GFX.active='c2d'},
+  if(v&&v.parentNode){try{v.parentNode.removeChild(v)}catch(e){}}GFX.active='none'},
  stop(){GFX.drop();GFX.state='off';GFX.reason=''},
- // Canvas2D tartalék: a választás megmarad (a következő indításkor újra próbálja), az ok a beállításokban látszik
- fail(r){GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;
-  if(GFX.user&&typeof W.msg==='function'){try{msg(/^slow/.test(GFX.reason)?L('{i:warn} PixiJS: ezen az eszközön lassú a WebGL-kép beillesztése ('+GFX.reason.slice(6)+') – visszaváltás Canvas2D-re.','{i:warn} PixiJS: compositing the WebGL image is slow on this device ('+GFX.reason.slice(6)+') – switching back to Canvas2D.'):L('{i:warn} PixiJS/WebGL nem indult ('+GFX.reason+') – a Canvas2D rajz marad.','{i:warn} PixiJS/WebGL did not start ('+GFX.reason+') – staying on Canvas2D.'))}catch(e){}}},
+ // végleges hiba: nincs Canvas2D-tartalék – a WebGL-hiány képernyő (HU/EN) „Újrapróbálás” gombbal
+ fail(r){GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;GFX.scr(true)},
  note(){if(GFX.state==='run')return L('fut','running');if(GFX.state==='lost')return L('WebGL visszaállítása…','restoring WebGL…');
-  if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='probe')return L('összevető mérés (Canvas2D)…','comparison measurement (Canvas2D)…');if(GFX.state==='fail')return L('Canvas2D tartalék: ','Canvas2D fallback: ')+GFX.reason;return''},
- setHTML(){const n=GFX.note(),c=GFX.want!=='pixi';return`<div data-gfx>{i:palette} ${L('Grafikus motor: automatikus – PixiJS (WebGL), hiba vagy lassúság esetén magától Canvas2D','Graphics engine: automatic – PixiJS (WebGL), switches to Canvas2D by itself on errors or slowness')}${c?' – '+L('Canvas2D (URL-paraméter)','Canvas2D (URL parameter)'):n?' – '+n:''}</div>`}
+  if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='fail')return L('nem indult: ','did not start: ')+GFX.reason;return''},
+ setHTML(){const n=GFX.note();return`<div data-gfx>{i:palette} ${L('Grafikus motor: PixiJS (WebGL)','Graphics engine: PixiJS (WebGL)')}${n?' – '+n:''}</div>`},
+ // a WebGL-hiány képernyő (#glDlg): megjelenítés / bezárás; a szöveg a nyelvhez igazodik, a gomb a GFX.retry()
+ scr(on){const d=doc();if(!d||!d.getElementById||!d.createElement)return null;let m=d.getElementById('glDlg');
+  if(!on){if(m&&m.remove)m.remove();return null}if(m)return m;if(!d.body||!d.body.appendChild)return null;
+  m=d.createElement('div');m.id='glDlg';m.setAttribute('role','alertdialog');
+  m.style.cssText='position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:#0d0b09;padding:16px;color:#f0e6d2;text-align:center';
+  m.innerHTML='<div style="max-width:420px"><div style="font:700 22px/1.3 var(--font-display,serif);margin-bottom:10px" data-t></div><div style="font:15px/1.45 sans-serif;opacity:.85;margin-bottom:16px" data-d></div>'
+   +'<button type="button" class="du-btn du-btn--primary b" data-r></button><div style="font:12px/1.4 monospace;opacity:.6;margin-top:12px" data-c></div></div>';
+  d.body.appendChild(m);const q=k=>m.querySelector?m.querySelector(k):null,T=q('[data-t]'),Dd=q('[data-d]'),R=q('[data-r]'),C=q('[data-c]');
+  if(T)T.textContent=L('A játékhoz WebGL kell','The game needs WebGL');
+  if(Dd)Dd.textContent=L('A grafikus motor (PixiJS) nem tudott elindulni ezen az eszközön. Frissítsd a böngészőt vagy a WebView-t, kapcsold be a hardveres gyorsítást, majd próbáld újra.','The graphics engine (PixiJS) could not start on this device. Update the browser or WebView, enable hardware acceleration, then try again.');
+  if(R){R.textContent=L('Újrapróbálás','Retry');R.onclick=()=>GFX.retry()}if(C)C.textContent=L('ok: ','reason: ')+GFX.reason;return m}
 };
 W.GFX=GFX;
 GFX.want=GFX.mode();
+/* v7.14: a megszűnt motorválasztó (v7.13) tárolt döntése és kézi beállítása egyszer törlődik – így a korábban Canvas2D-re állt telefon is Pixivel indul */
+try{if(W.localStorage){let k=0;for(const n of D.OLD_KEYS)if(localStorage.getItem(n)!=null){localStorage.removeItem(n);k++}GFX.cleaned=k}}catch(e){}
 if(W.on)on('frame',()=>{try{GFX.frame()}catch(e){GFX.fail('frame: '+(e&&e.message||e))}});
 })(typeof window!=='undefined'?window:globalThis);

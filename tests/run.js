@@ -862,5 +862,5 @@ require('./gfxsurf707')({group,t,eq,near,ok,boot});
 require('./diag7b5')({group,t,eq,near,ok,boot});
 require('./perfc701')({group,t,eq,near,ok,boot});
 require('./ds01')({group,t,eq,near,ok,boot});
-require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});require('./grid712')({group,t,eq,near,ok,boot});require('./v713')({group,t,eq,near,ok,boot});
+require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});require('./grid712')({group,t,eq,near,ok,boot});require('./v713')({group,t,eq,near,ok,boot});require('./v714')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

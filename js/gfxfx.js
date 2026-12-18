@@ -12,7 +12,7 @@ const GS=6,PS=5,SS=8;
 const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,T:null,
  GR:new Float32Array(D.GR_MAX*GS),PF:new Float32Array(D.PF_MAX*PS),SP:new Float32Array(D.SP_MAX*SS),ng:0,np:0,ns:0,
  col:null,N:new Uint32Array([0x6b5a44,0x6b5a44,0x6b5a44]),dN:0xd8cbb4,st:{frames:0,ms:0,n:0,merged:0},off:false,pend:false,pendF:-9,fc:0,bx0:0,by0:0,bx1:0,by1:0,
- want(){if(GFXP.off||!GFXP.ok)return false;const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app===GFXP.app&&!(W.Gov&&Gov.q===0))},
+ want(){if(GFXP.off||!GFXP.ok)return false;const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app===GFXP.app)},
  // termelők: csak a lapos tömbökbe írnak (a C2D felhasználói térben, képpontban)
  grain(x,y,s,sh,a,i){if(GFXP.ng>=D.GR_MAX||!(Number.isFinite(x)&&Number.isFinite(y)&&s>0))return;const o=GFXP.ng++*GS,G=GFXP.GR;G[o]=x;G[o+1]=y;G[o+2]=s;G[o+3]=sh;G[o+4]=a;G[o+5]=i},
  puff(x,y,r,a,k){if(GFXP.np>=D.PF_MAX||!(Number.isFinite(x)&&Number.isFinite(y)&&r>0))return;const o=GFXP.np++*PS,P=GFXP.PF;P[o]=x;P[o+1]=y;P[o+2]=r;P[o+3]=a;P[o+4]=k},

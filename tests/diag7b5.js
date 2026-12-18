@@ -76,14 +76,14 @@ t('WebGL környezetvesztés: GFX.nl számol, GFX.gen a helyreállítás; az elte
  sb.GDEP.st.bake=3;sb.GDEP.st.rel=1;sb.GDEP.bms=34.25;sb.GDEP.bat=require('vm').runInContext('Date.now()',sb)-62000;sb.GDEP.rt=null;sb.GDEP.built=false;const p=D.dep();eq([p.rt,p.bake,p.rel],['released',3,1]);
  const h=D.text(D.report(),'hu'),e=D.text(D.report(),'en');ok(h.includes('felszabadítva (60 mp-cel a bezárás után)')&&h.includes('újrasütések: 2')&&h.includes('34.3 ms, 1 p 2 mp ezelőtt'),h);ok(e.includes('released (60 s after closing)')&&e.includes('re-bakes: 2')&&e.includes('1 min 2 s ago'))});
 
-t('jelentés HU/EN: minden szakasz kétnyelvű; becslés-jelölés; aktív motor + visszaváltási ok, hiszterézis, Nyugodt kép; a négy mérési sor; a régi teszt-felület (caps + text) változatlan',()=>{const {D,sb}=rig(),G=sb.GFX;
+t('jelentés HU/EN: minden szakasz kétnyelvű; becslés-jelölés; aktív motor + hiba oka, beillesztés-mérés (v7.14: nincs visszaváltás), Nyugodt kép; a négy mérési sor; a régi teszt-felület (caps + text) változatlan',()=>{const {D,sb}=rig(),G=sb.GFX;
  G.state='fail';G.reason='slow: 9.1 ms';G.want='pixi';sb.CALM.v=true;sb.PIXI={MIPMAP_MODES:{}};G.app=null;
  const r=D.report(),h=D.text(r,'hu'),e=D.text(r,'en');
- for(const k of['— Eszköz —','GPU:','— Rajzolómotor —','Canvas2D tartalék – visszaváltás oka: slow: 9.1 ms','Lassú-GPU hiszterézis','Nyugodt kép: be','WebGL környezetvesztés','(BECSLÉS, nem mért érték)','— Depó (GDEP) —','(a) Depó megnyitva: nincs mérés','(b) Újranyitás a 60 mp-es felszabadítás után','(c) Tartós játék','Gyors mérés (6 mp, a beállítások képernyőjén'])ok(h.includes(k),'HU: '+k);
- for(const k of['— Device —','— Renderer —','Canvas2D fallback – reason: slow: 9.1 ms','Slow-GPU hysteresis','Calm display: on','WebGL context loss','(ESTIMATED, not measured)','— Depot (GDEP) —','(a) Depot open: not measured','(b) Reopen after the 60 s release','(c) Sustained play','Quick measurement (6 s, on the settings screen'])ok(e.includes(k),'EN: '+k);
+ for(const k of['— Eszköz —','GPU:','— Rajzolómotor —','PixiJS nem indult – ok: slow: 9.1 ms','Pixi-beillesztés (csak mérés, nincs motorváltás)','Nyugodt kép: be','WebGL környezetvesztés','(BECSLÉS, nem mért érték)','— Depó (GDEP) —','(a) Depó megnyitva: nincs mérés','(b) Újranyitás a 60 mp-es felszabadítás után','(c) Tartós játék','Gyors mérés (6 mp, a beállítások képernyőjén'])ok(h.includes(k),'HU: '+k);
+ for(const k of['— Device —','— Renderer —','PixiJS did not start – reason: slow: 9.1 ms','Pixi compositing (measurement only, no engine switch)','Calm display: on','WebGL context loss','(ESTIMATED, not measured)','— Depot (GDEP) —','(a) Depot open: not measured','(b) Reopen after the 60 s release','(c) Sustained play','Quick measurement (6 s, on the settings screen'])ok(e.includes(k),'EN: '+k);
  eq(h.split('\n').length,e.split('\n').length,'soronként párban');
  ok(!/\b(nincs|mérés|átlag|képkocka|sütés)\b/.test(e),'az angol jelentésben nincs magyar szó');
- sb.CALM.v=false;G.state='off';G.reason='';G.want='c2d';sb.PIXI=undefined;
+ sb.CALM.v=false;G.state='off';G.reason='';sb.PIXI=undefined;
  const c=D.caps();ok(!('ua' in c),'a nyers UA nincs a képességek között');const r2=Object.assign(c,{fps:60,avgMs:16.7,p95Ms:20,maxMs:30,frames:300,qStart:2,ver:'x',depth:0,save:1,verdict:'ok'});ok(D.text(r2).includes('FPS: 60'))});
 t('offline-sor: az APK-ban (Capacitor, SW szándékosan nincs) „az APK-ba csomagolva”, böngészőben a service worker állapota; HU/EN',()=>{const {D,sb}=rig();
  let h=D.text(D.report(),'hu');ok(h.includes('offline: SW nem'),h);sb.Capacitor={};h=D.text(D.report(),'hu');const e=D.text(D.report(),'en');

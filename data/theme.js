@@ -4,8 +4,8 @@
 (function(W){
 'use strict';
 W.THEMEDATA=Object.freeze({
- KEYS:Object.freeze(['classic','hd2d']),
- DEF:'classic',
+ KEYS:Object.freeze(['hd2d']),     // v7.14 (tulajdonosi döntés): a Klasszikus téma megszűnt – mindenki Diorámát kap
+ DEF:'hd2d',
  LS:'du_theme',                 // eszköz-szintű beállítás (localStorage), nem a mentés része
  // pixelméretezés: egy világ-képpont ennyi CSS képpont (a világ kisebb felbontásban készül, élesen nagyítva)
  PIX_CSS:.5,                   // v6.10: egy világ-pixel = 0,5 CSS-képpont (telefonon 2× sűrűség: a gép éles, nem maszatos); a kőzet-csempék és a részletek saját, durvább pixelrácsa marad
@@ -16,6 +16,9 @@ W.THEMEDATA=Object.freeze({
  FULL_BUF_PX:9e6,              // v6.13: Auto/natív módban a világpuffer memória-biztonsági korlátja (4K táblán is elfér); a felbontást a Gov lépcsője adja
  MAX_BUF_PX:.8e6,              // a világpuffer legfeljebb ennyi képpont (v6.11: 2,2 M helyett – telefonon lagot okozott)
  PIX_Q:Object.freeze([.75,1,1.15]),// v6.11/v6.12: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint (v6.12: tovább csökkentve – lag)
+ /* v7.14: a legalacsonyabb minőség (Gov.q = 0) látványprofilja – a kis felbontás felskálázási homályát élénkebb kép ellensúlyozza.
+    Csak a rajz léptéke és színe változik; a kőzetek játékbeli mérete és a réteghatárok nem. */
+ LOQ:Object.freeze({SAT:1.45,LIT:1.06,PAT:1.6,OUTL:1.7,WALL_A:1.3,WALL_DK:.7,POCK:1.3,RIM:'#ffd96a',RIM_W:.09}),
  CAM_Z:1.03,CAM_ZMAX:1.14,                // v7.11: föld alatt is ~1,75× hátrébb (a közeli kamera 2× helyett legfeljebb 1,14×); (tulajdonosi kérés: az alapnézet hátrébb, mint a kicsinyített képen – a mérce 5,6 m helyett ~9,8 m): 1,8 -> 1,03; v6.13: 1,5 -> 1,8 (nagyobb gép a képen); v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél

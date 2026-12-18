@@ -14,7 +14,7 @@ t('beállítás-felirat: a régi formák változatlanok („Cím: leírás”, �
  eq(row('Nyugodt kép: villogó effektek kikapcsolása'),['Nyugodt kép','villogó effektek kikapcsolása']);
  eq(row('Közeli nézet a fúrófejről (kisablak fúrás közben)'),['Közeli nézet a fúrófejről','kisablak fúrás közben']);
  eq(row('Élethű effektek – vignetta'),['Élethű effektek','vignetta']);eq(row('FPS-kijelző'),['FPS-kijelző',null]);
- const s=rd('js/theme.js');ok(/Dioráma grafika \(HD-2D\): /.test(s)&&/Diorama graphics \(HD-2D\): /.test(s))});
+ ok(rd('js/theme.js').includes('setHTML(){return\'\'}'),'v7.14: a téma-sor megszűnt (csak Dioráma)')});
 t('éles pixelek: Dioráma módban a játékvászon nem mosódik el (pixelated), a klasszikus téma vászna érintetlen',()=>{const css=rd('ui.css');
  ok(/:root\[data-theme="hd2d"\] #cv\{[^}]*image-rendering:pixelated/.test(css));ok(!/^#cv\{[^}]*image-rendering/m.test(css),'klasszikus #cv változatlan')});
 // a depó rajza egy kitalált vászonnal; a puffer és a vászon mérete visszaolvasható
