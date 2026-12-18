@@ -116,6 +116,8 @@ W.THEMEDATA=Object.freeze({
   RAYS:5,RAY_A:.07,RAY_C:'#fff2c8',RAY_X0:-.1,RAY_DX:.14,RAY_W:.07,RAY_SL:.35,RAY_MS:9000,
   POOL:420,RAIN_N:260,STORM_N:1.6,RAIN_V:900,RAIN_L:14,RAIN_A:.55,RAIN_C:'#c8d8ec',WIND:.18,SPLASH:24,SPLASH_HZ:9,
   SNOW_N:220,SNOW_V:45,SNOW_SW:1.3,SNOW_AMP:14,SNOW_A:.85,SNOW_C:'#f4f8ff',SNOW_UP:1/90,SNOW_DN:1/240,SNOW_H:4,
+  /* v7.16: a hósáv a nyitott aknák fölött kimarad (képpontban a járatfal szélessége), a felszínen dolgozó gép körül letaposott */
+  SNOW_HOLE_PX:24,SNOW_FEATHER_PX:12,SNOW_HOLE_D:1.5,SNOW_HOLES:8,SNOW_TRAMPLE:.35,SNOW_TRAMPLE_M:5,SNOW_TRAMPLE_RY:3,
   BOLT_P:.12,FLASH_DEC:3.2,FLASH_A:.35,FLASH_C:'#e6eeff',BOLT_SEG:9,BOLT_JIT:40,THUNDER_D:Object.freeze([.4,1.8])}),
  // v6.10 Dioráma: a jármű koszolódása (js/hd2dmud.js). Sebességek 1/s (0..1 kosz); UP: [fúrás, haladás, állás] a föld alatt (UG_M mélység fölött);
  // DN: tisztulás a felszínen, esőben (1+RAIN_K)-szor gyorsabb. A sávok a gép rendszerében (m): [y0, y1, átlátszóság]; X: a gép hossza
