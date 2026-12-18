@@ -27,7 +27,7 @@ t('épületek mélysége: minden épület hívja (műhely, tartály, irányító
  for(const V2 of[{K:NaN,cx:0,rx:0,Ys:0,w:1},{K:Infinity,cx:0,rx:0,Ys:0,w:1},null]){const {c,n}=cvs();H.bld(c,V2,-1,1,1,1,0);H.post(c,V2,0,1,1,1,0);ok(!n.bad)}
  const s=rd('js/hd2dslab.js');for(const [a,b] of[[' bld(x,V',' // hátsó oszlop'],[' post(x,V',' // a sáv képpont']]){const i=s.indexOf(a),j=s.indexOf(b,i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)),a)}});
 t('párkányok, perem, fénytócsa: bekötve (csak Dioráma, domb nélkül), rossz bemenetre nem ad ki nem véges számot',()=>{const h=rd('index.html'),g=boot(),H=g.sb.HSLAB;
- ok(/if\(wbx&&!hill&&window\.HSLAB\)try\{HSLAB\.cut\(x,LY,SY,Ys,w,h,rx,cx,K\)\}/.test(h));ok(/if\(wbx&&window\.HSLAB\)HSLAB\.lip\(x,Ys,w,rx,cx,K,day\)/.test(h));ok(/if\(wbx&&window\.HSLAB\)HSLAB\.pool\(x,lp\+13,1-day\)/.test(h));
+ ok(/if\(wbx&&!hill&&!wchB&&window\.HSLAB\)try\{HSLAB\.cut\(x,LY,SY,Ys,w,h,rx,cx,K\)\}/.test(h),'v7.15: a B-darabkészletnél a sütött kép adja');ok(/if\(wbx&&window\.HSLAB\)HSLAB\.lip\(x,Ys,w,rx,cx,K,day\)/.test(h));ok(/if\(wbx&&window\.HSLAB\)HSLAB\.pool\(x,lp\+13,1-day\)/.test(h));
  const LY=[[0,0,3],[0,3,40],[0,40,400]],SY=m=>300+m*10;H.draw(cvs().c,300,412,915,0,206,10,1,0);
  for(const [Ys,rx,K,sy] of[[300,0,10,SY],[300,260,10,SY],[NaN,0,10,SY],[300,NaN,10,SY],[300,0,0,SY],[300,0,Infinity,SY],[300,0,10,()=>NaN],[300,0,10,null]]){const {c,n}=cvs();H.cut(c,LY,sy,Ys,412,915,rx,206,K);H.lip(c,Ys,412,rx,206,K,1);H.pool(c,206,.8);H.pool(c,NaN,1);H.pool(c,206,NaN);ok(!n.bad,String([Ys,rx,K]))}
  const {c,n}=cvs();H.cut(c,null,SY,300,412,915,0,206,10);ok(n.c===0)});

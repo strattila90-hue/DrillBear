@@ -30,7 +30,7 @@ MSG[C_.GADEC]=['Motorválasztás eredménye: {s}','Engine decision: {s}'];
 MSG[C_.HITCH]=['Akadás: {a} ms-os képkocka{b}','Hitch: {a} ms frame{b}'];
 MSG[C_.FPS]=['Fps-esés: {a} fps (1 mp átlag, cél {b}){s}','Fps drop: {a} fps (1 s average, target {b}){s}'];
 MSG[C_.RS]=['Felbontás-lépcső: {b} -> {a}','Resolution step: {b} -> {a}'];
-MSG[C_.LR]=['30 fps-es szint: {b} -> {a}','30 fps level: {b} -> {a}'];
+MSG[C_.LR]=['Takarékos szint (Auto képfrissítésnél 30 fps): {b} -> {a}','Saver level (30 fps with automatic frame rate): {b} -> {a}'];
 MSG[C_.Q]=['Grafikai minőség: {b} -> {a}','Graphics quality: {b} -> {a}'];
 MSG[C_.ERR]=['HIBA: {s}{a}','ERROR: {s}{a}'];
 MSG[C_.TURN]=['Fordulás: {s} {a}{b}','Turn: {s} {a}{b}'];
@@ -47,6 +47,7 @@ MSG[C_.VIEW]=['Állapot: {s} ({a} m)','State: {s} ({a} m)'];
 MSG[C_.PREWARM]=['Előre-építés: {s} ({a} m, {b} ms)','Prewarm: {s} ({a} m, {b} ms)'];
 MSG[C_.NOTE]=['{s}','{s}'];
 MSG[C_.LOST]=['GÉPVESZTÉS ({a} m): {s}','MACHINE LOST ({a} m): {s}'];
+const KL=Object.freeze({fuel:'üzemanyag/fuel',impact:'becsapódás/impact',heat:'hő-nyomás/heat-pressure',lava:'láva/lava',other:'egyéb/other'});
 MSG[C_.PROF]=['Képkocka-bontás ({s}): {a} fps, JS {b} ms/képkocka','Frame breakdown ({s}): {a} fps, JS {b} ms/frame'];
 MSG[C_.PROFU]=['   · {s}: {a} ms/képkocka','   · {s}: {a} ms/frame'];
 MSG[C_.ARRIVE]=['Érkezés a felszínre: leghosszabb képkocka {a} ms ({b} képkocka mérve)','Arrival at the surface: longest frame {a} ms ({b} frames measured)'];
@@ -96,7 +97,10 @@ const DLOG={C:Object.freeze(C_),N,
  // v7.14: a cél képfrissítés (fps) – a képkocka-korlát, vagy korlát nélkül a mért legjobb ablak (legalább 60)
  target(){let f=60;try{if(W.MOB&&MOB.fps)f=MOB.fps()}catch(e){}if(f>0)return f;const h=DLOG.P.hz;return h>=60?h:60},
  // v7.14: gépvesztés (index.html strand) – ritka esemény, a szöveg az ok
- lost(why,d){DLOG.add(C_.LOST,Math.round(+d||0),0,String(why||'?'))},
+ /* v7.15: az ok kategóriája (k) és becsapódásnál a sebesség (v, m/s) és a páncél tűrése (tol, m/s) is – a robbanás (DMG.explode) ágából is hívódik */
+ lost(why,d,k,v,tol){const L=KL[k]||'';let s=String(why||'?');if(L)s='['+L+'] '+s;const vv=+v;if(vv>0&&isFinite(vv))s+=' (v '+(Math.round(vv*10)/10)+' m/s'+(+tol>0?', tűrés/tolerance '+(Math.round(+tol*10)/10)+' m/s':'')+')';DLOG.add(C_.LOST,Math.round(+d||0),0,s)},
+ // v7.15: strand() szövegéből az ok kategóriája (a régi hívók k nélkül jönnek)
+ kind(why){const w=String(why||'');return /üzemanyag/i.test(w)?'fuel':/becsapód/i.test(w)?'impact':/páncél|hő|nyomás/i.test(w)?'heat':'other'},
  // v7.14: fps-esésnél önműködő képkocka-bontás (FPR) – indítás / zárás és naplózás
  profStart(t){const F=W.FPR,P=DLOG.P;if(!F||F.on||P.pe>0||(W.DIAG&&DIAG.busy)||t-P.pt<D.PROF_GAP_MS&&P.pt>0)return false;try{F.start();P.pe=t+D.PROF_MS;P.pt=t;return true}catch(e){return false}},
  profEnd(){const F=W.FPR,P=DLOG.P;P.pe=0;if(!F||(W.DIAG&&DIAG.busy))return;/* közben a Diagnosztika átvette a profilozót: az övé marad */let r=null;try{r=F.stop()}catch(e){r=null}if(!r)return;
@@ -137,7 +141,7 @@ const DLOG={C:Object.freeze(C_),N,
   const pv=W.GRN&&GRN.piv?1:0;if(pv!==P.piv){P.piv=pv;DLOG.add(C_.TURN,pv,0,'PIVOT')}
   const cg=W.CAVG;if(cg){const c=cg.cid|0;if(c!==P.cave){DLOG.add(C_.CAVE,c||P.cave,Math.round(S_.depth||0),c?cg.ct+' be/enter':'ki/exit');P.cave=c}}
   const fl=(W.NET&&NET.falling?1:0)|(cg&&cg.fall?2:0)|(cg&&cg.sink?4:0);if(fl!==P.fall){
-   DLOG.add(C_.GRAV,Math.round(S_.depth||0),W.NET?Math.round((NET.vz||0)*10)/10:0,fl&2?'barlangi esés/cave fall':fl&4?'süllyedés tóban/lake sink':fl&1?'zuhanás/fall':P.fall?'földet ért/landed':'nyugalom/rest');P.fall=fl}
+   DLOG.add(C_.GRAV,Math.round(S_.depth||0),W.NET?Math.round(((fl?NET.vz:NET.lv)||0)*10)/10:0,/* v7.15: földet érésnél a becsapódás pillanatának sebessége (NET.lv) */fl&2?'barlangi esés/cave fall':fl&4?'süllyedés tóban/lake sink':fl&1?'zuhanás/fall':P.fall?'földet ért/landed':'nyugalom/rest');P.fall=fl}
   const gm=W.GMACH?GMACH.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':'régi rajz/legacy drawing')}
   const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&mv.u3>.001?1:0;if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
   const h=S_.u?S_.u.h|0:0;if(h!==P.h){if(P.h>=0)DLOG.add(C_.ARMOR,h,P.h,'');P.h=h}

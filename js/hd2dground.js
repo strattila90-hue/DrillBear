@@ -70,16 +70,17 @@ const HGND={
   const cell=C.CELL,q=C.PIX,ps=Math.max(1,Math.round(q*zs))/zs;// a sprite egy képpontja egész puffer-képpont
   const m0=rx+(0-cx)/K,m1=rx+(w-cx)/K,d0=Math.max(C.MIN_D,ry+(top-cy)/K),d1=ry+(h-cy)/K;if(d1<=d0)return;
   const i0=Math.floor(m0/cell)-1,i1=Math.floor(m1/cell)+1,j0=Math.floor(d0/cell)-1,j1=Math.floor(d1/cell)+1;if((i1-i0)*(j1-j0)>C.MAX_CELLS)return;
-  const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;let li=0;
+  const sm=x?x.imageSmoothingEnabled:false;if(x)x.imageSmoothingEnabled=false;let li=0;/* v7.15: x = null: csak a fények helyét gyűjti (a kép a sütött darabokból jön) */
   for(let j=j0;j<=j1;j++){const dc=(j+.5)*cell;if(dc<C.MIN_D)continue;while(li>0&&dc<LYv[li][1])li--;while(li<LYv.length-1&&dc>=LYv[li][2])li++;
    const R=C.RULE[li];if(!R)continue;
    for(let i=i0;i<=i1;i++){const r=h2(i,j,1);if(r>R[0])continue;const t=h2(i,j,2),md=(j+fr(i*3.7+j)*.8+.1)*cell,mm=(i+fr(j*2.9+i)*.8+.1)*cell;if(md<C.MIN_D)continue;
     let sp=null,ci=-1;const kind=t<R[1]?R[2]:R[3];
     if(kind===1)sp=S.bould[(i+j*3&0x7fffffff)%3];else if(kind===2)sp=S.root[(i&1)];else if(kind===3)sp=S.fos[0];else if(kind===4){ci=R[4];sp=S.cry[ci]}else if(kind===5)sp=S.emb;
     if(!sp)continue;const sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,ww=sp.width*ps,hh=sp.height*ps;if(sx+ww<0||sx-ww>w||sy+hh<top||sy-hh>h)continue;
-    const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;x.drawImage(sp,X,Y,ww,hh);
+    if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;x.drawImage(sp,X,Y,ww,hh)}
     if((kind===4||kind===5)&&gN<C.GLOW_MAX){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=kind===4?1:.8;GI[gN]=kind===4?ci:-1;gN++}}}
-  x.imageSmoothingEnabled=sm},
+  if(x)x.imageSmoothingEnabled=sm},
+ ok(){return!!sprites()},
  /* a sötétítő rétegben (destination-out módban) kivágja a kristályok fényét */
  hole(d,a){if(!gN)return;const s=gspr();if(!s)return;const ga=d.globalAlpha;for(let i=0;i<gN;i++){const o=i*4,r=GX[o+2];d.globalAlpha=C.HOLE_A*GX[o+3]*(a==null?1:a);d.drawImage(s,GX[o]-r,GX[o+1]-r,r*2,r*2)}d.globalAlpha=ga},
  /* halvány, lüktető derengés ('lighter' módban hívandó) */

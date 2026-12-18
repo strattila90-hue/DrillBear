@@ -485,6 +485,19 @@ node tests/run.js Z75
 - Verzió: `VER='7.08'`, `sw.js` `V='drillup-v222'`.
 - **Visszaállítás:** `git revert <v7.08 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v223`-ra.
 
+## v7.15 – mélyzóna sütött darabokból, célhoz igazított minőség-szabályozó, gépvesztés oka
+
+- **Mérés és leltár (böngésző nélkül, mély zuhanás, Q2, DPR 3,25):** a mélyben képkockánként kb. 10 000 Canvas2D-útvonal-parancs rajzolta újra a mozdulatlan részeket (HROCK ~6800 `lineTo`, STRA, HGND, ORB, járatfal + `chunk` törmelék), a Pixi-kép pedig 2–3-szor másolódik a pufferbe (GW, GMACH+GFXP). A tulajdonosi feltevés (a puffer GPU-feltöltése) helyett a fő tétel a képkockánkénti útvonal-raszterezés és JS – ezért a darab-sütés jött előbb, nem a járatrajz Pixi-átírása.
+- **Új: `data/wchunk.js` (`WCHDATA`), `js/wchunk.js` (`WCH`):** két, világhoz rögzített darabkészlet (`SZ` 512 puffer-képpont, legfeljebb 14 + 14 darab). A = rétegenként `STRA` + `HROCK`; B = `HSLAB.cut` + `ORB.c2d` + `HGND.decor` + `tunLoop` (a drawF sorrendjében, az izzó repedések a kettő között maradnak). A darab ugyanazokkal a rajzfüggvényekkel, saját kamerával készül; képkockánként csak a látható darabok másolódnak (egész képpontra, simítás nélkül). Feltétel: GW fut, Dioráma-puffer, nincs domb/Turbó, a felszín `SURF_PX`-szel a kép fölött, a lámpamodul (`LMP`) fut, a GPU-bontás nem.
+- **Újrasütés:** lépték / K / minőség / réteglista / `THEME.lo()` -> a készlet; B-nél a járattörmelék színe (`lcc`, a kamera rétege), `ORB.ok`, a kitermelt zsebek száma, `HGND.ok`. Járat: a legutóbbi `LASTN` szakasz képkockánként (nyújtás, új szakasz -> csak a környező darab, `TUN_PAD`), a teljes lista `SCAN_MS`-onként (ellenőrzőösszeg -> B kiürül; `TNL.fade` `FADE_Q` lépcsőnként -> az érintett darab). Közös sütési keret `BUILD_MS`; hiányzó látható darabnál az adott képkockában a régi közvetlen rajz fut.
+- **`index.html`:** a járatciklus a `tunLoop(x,ox,oy,K,w,h,lcc,gl,lamp,wbx)` függvénybe került (a drawF és a darab ugyanazt hívja); `wchA` / `wchB` kapuk; `HGND.decor(null,…)` csak a kristályfények helyét gyűjti (`js/hd2dground.js`, új `HGND.ok()`).
+- **Kép:** a régi és az új út eltérése (átlag 4,4 színérték, az élek ≤ 1 képpont) ugyanakkora, mint két egymást követő képkockáé az animáció miatt (3,8).
+- **Böngésző nélküli mérés (szoftveres grafika, csak irány):** JS 48,5 -> 35,5 ms/képkocka, a makett-homály várakozása 18,9 -> 7,7 ms. A fennmaradó nagy tételek: GW.draw és GMACH.render (Pixi-render + másolás), a gép Canvas2D-része, a fények és az utóeffektek.
+- **Minőség-szabályozó (`js/base.js` `Gov`):** a küszöbök a célidőből (`Gov.per()`: `MOB.fps()`, kijelző saját frissítésénél `DLOG.P.hz`, legalább 60) × `SLOW_K` 1,2 / `FAST_K` 1,05 – 60-as célnál a régi 20 / 17,5 ms; a takarékos szint (`lr`, 30 fps-es rajzolás) csak `S.set.fps == null` mellett lép, rögzített frissítésnél lenullázódik (`Gov.lrOk()`); 0 / negatív / NaN / ≥ 1 s képkocka nem számít. Napló: „Takarékos szint (Auto képfrissítésnél 30 fps)”.
+- **Gépvesztés oka:** `DMG.explode` -> `DLOG.lost(why,d,k,v,tol)` (becsapódás / hő-nyomás / láva / üzemanyag / egyéb, sebesség és tűrés), `strand` -> `DLOG.kind(why)`; `NET.lv` a becsapódás sebessége, a „földet ért” sor ezt írja (eddig a már nullázott `NET.vz`-t).
+- **Tesztek:** Z99–Z101 (`tests/v715.js`).
+- Verzió: `VER='7.15'`, `sw.js` `V='drillup-v229'`. Visszaállítás: revert + `V` -> `drillup-v230`; a darabok futás közben kikapcsolhatók: `WCH.off=true`.
+
 ## v7.14 – a Canvas2D játékmotor kivezetése (tulajdonosi döntés), csak PixiJS
 
 - **Törölve:** `js/gfxauto.js` (GA), `js/gfxmem.js` (GMEM), `js/c2dmach.js` (GM2), a `js/gfxworld.js` lassúság miatti lekapcsolása (a `GW.slow` csak mér), a `data/gfxworld.js` `FT_*` állandói, `SLOW_HOLD`, `SLOW_LO`. `GFXDATA.MODES=['pixi']`; a `GFX.set()` csak újrapróbál; `GFX.active` `'pixi'` vagy `'none'`.
