@@ -125,6 +125,10 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 #nv .du-btn--nav{padding-inline:0;min-width:0;overflow:hidden}
 #nv .du-btn--nav .ok{overflow:hidden}
 @media (max-width:419.98px){#nv .nl{letter-spacing:-.04em;max-width:100%}}
+/* v7.16: keskeny kijelzőn a felső sávban csak „DrillUp” (a pénzösszeg ne vágja le a logót) */
+@media (max-width:419.98px){#top .brand .brQ{display:none}}
+/* v7.16: a depó csempefelirata (Szállító-szalag) keskeny kijelzőn a lágy kötőjelnél törhet */
+@media (max-width:419.98px){#upS .upT b{white-space:normal;overflow-wrap:normal;hyphens:manual;line-height:1.1}}
 /* v7.16: az üzemanyag-kijelző felirata (ikon + 100%) ne lógjon ki a tartályból */
 .cdk .enR .dTk{flex:0 0 44px}
 .cdk .enR .dTk #dTkV{white-space:nowrap;letter-spacing:-.02em}

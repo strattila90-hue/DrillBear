@@ -4,6 +4,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotscene');
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const NAMES={s:'Raktártelep',b:'Szállítószalag',v:'Vagonok',m:'Mozdony'},ICON={s:'{i:crane}',b:'{i:gear}',v:'{i:wagon}',m:'{i:loco}'};
 const money=v=>{try{return ft(v)}catch(e){return String(Math.round(v))+' Ft'}};
 const SHORT_FT=1e7;   // a csempén e fölött rövid alak („210 Mrd Ft”), hogy kiférjen
@@ -19,7 +20,7 @@ document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc')retur
 
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 function tile(k){const l=DEP.lvl(k),B=DEP.BLD[k],p=price(k),can=DEP.gain(k),ok=can&&S.cash>=p;
- return`<button class="du-tile upT${ok?' ok':''}" onclick="DX.open('${k}')"><span class="ic">${pic(k)}</span><b>${NAMES[k]}</b><i>${window.LVB?LVB.html({lv:l+1,max:MAXLV+1}):`Lv ${l+1}${l>=MAXLV?' MAX':''}`}</i><span class="vv">${vt(k,DEP.vAt(k,l))}</span><span class="pp">${can?(ok?'{i:arrU} ':'')+moneyS(p):'maximum'}</span></button>`}
+ return`<button class="du-tile upT${ok?' ok':''}" onclick="DX.open('${k}')"><span class="ic">${pic(k)}</span><b>${NAMES[k].replace(/ószalag$/,L('ó\u00ADszalag','ószalag'))}</b><i>${window.LVB?LVB.html({lv:l+1,max:MAXLV+1}):`Lv ${l+1}${l>=MAXLV?' MAX':''}`}</i><span class="vv">${vt(k,DEP.vAt(k,l))}</span><span class="pp">${can?(ok?'{i:arrU} ':'')+moneyS(p):'maximum'}</span></button>`}
 DX.strip=function(){try{return`<div class="upS" id="upS">${['s','b','v','m'].map(tile).join('')}</div>`}catch(e){return''}};
 function modal(k){
  const l=DEP.lvl(k),B=DEP.BLD[k],can=DEP.gain(k),p=price(k),ok=can&&S.cash>=p,atBase=typeof base==='function'?base():true;
