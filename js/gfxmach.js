@@ -38,7 +38,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  ready(){return GMACH.real>=NK},
  // a képek a Dioráma TBM-gépet ábrázolják (VART második készlet + TBM forma)
  form(){return!!(W.VART&&VART.ok&&VART.ok()&&VART.ok2&&VART.ok2()&&W.TBM&&TBM.on&&TBM.on())},
- want(){const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&(GMACH.force||GMACH.ready())&&GMACH.form()&&!(W.Gov&&Gov.q===0))},
+ want(){const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&(GMACH.force||GMACH.ready())&&GMACH.form())},
  spr(k,ax,ay){const s=new GMACH.P.Sprite(GMACH.T[k].tex);s.anchor.set(ax,ay);s.gk=k;return s},
  // felépítés (egyszer, illetve új Pixi-alkalmazásnál): a lánc-pont puffere és a jelenet
  boot(P){GMACH.Q=new Float32Array(3);return GMACH.build(P)},
@@ -135,6 +135,12 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const t0=W.GW?GW.now():0;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();
   if(W.GW){const dt=GW.now()-t0;GW.slowAdd(dt);GMACH.st.ms=dt}GMACH.st.frames++;GMACH.act=true;return true}
 };
+/* v7.14: a festett páncél színpárja a páncélszinthez (a fordulási 3D modellnek és az elölnézetnek) – a megszűnt js/c2dmach.js-ből; szintenként egyszer készül.
+   GMACH.cur: a legutóbbi képkocka gépképe (2 = Pixi-festett, 0 = régi rajz); az index.html OUTL írja. */
+GMACH.cur=0;GMACH.PAL=[];
+GMACH.pal=function(hl){const i=Math.max(0,Math.min(9,hl|0));let p=GMACH.PAL[i];if(p)return p;if(!D||!D.BODY_TINT||!D.T3_PAL)return null;const t=D.BODY_TINT[i],
+ m=c=>{const v=parseInt(c.slice(1),16),r=(v>>16&255)*(t>>16&255)/255,g=(v>>8&255)*(t>>8&255)/255,b=(v&255)*(t&255)/255;return'#'+((1<<24)|(r<<16)|(g<<8)|(b|0)).toString(16).slice(1)};
+ p=GMACH.PAL[i]=[m(D.T3_PAL[0]),m(D.T3_PAL[1])];return p};
 W.GMACH=GMACH;
 // előtöltés: amint a Pixi fut, a 8 kép betöltése elindul (a gép csak mind a 8 után vált)
 if(W.on)W.on('frame',()=>{const G=W.GFX;if(G&&G.state==='run'&&G.present==='composite'&&G.app&&GMACH.app!==G.app&&W.PIXI)try{GMACH.boot(W.PIXI)}catch(e){if(W.DBG)DBG.err='gmach: '+(e.message||e)}});

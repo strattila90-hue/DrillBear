@@ -28,6 +28,8 @@ W.PHYSDATA=Object.freeze({
  // v7.13 C: barlangi gravitáció (core/terrain/cavefloor.js, js/cavegrav.js). A barlang ellipszis; a fenék az ellipszis alsó íve.
  CAVE_FALL_MIN_M:.6,        // ennél nagyobb rés a gép és a barlang feneke közt: szabadesés (kisebbnél a gép a fenékre ereszkedik)
  CAVE_FLOOR_EPS_M:.05,      // a gép a fenék fölött ennyivel áll (az ellipszis belsejében marad, így az üregben halad, nem fúr)
+ TRAIL_TOL_M:1.5,          // v7.14: a visszaút-verem (S.tr) tömörítésének tűrése, m – a durvább lépcső ennyire térhet el a finom úttól (a járat fél-szélessége 2,2 m)
+ TRAIL_TAIL_N:96,          // v7.14: ív végén a verem utolsó ennyi eleme tömörül (egy fél-U 2×32 eleme belefér)
  CAVE_SNAP_V_MS:4,          // a fenékre ereszkedés / felkapaszkodás sebessége kis résnél, m/s
  CAVE_WALK_SLOPE:1,         // a fenéken járható legnagyobb lejtés (dz/dx = 1 -> 45°); meredekebb falnál a gép fúr
  LAKE_SURF_K:.15,           // a tó vízszintje: d_víz = d_közép + K·ry (mint a rajz, js/caves.js d_lake)

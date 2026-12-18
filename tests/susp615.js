@@ -91,7 +91,7 @@ t('betöltés és bekötés: index.html + sw.js listák, a tick a HILL.tilt mell
  const i=f=>h.indexOf('<script src="'+f+'"></script>');for(const f of['core/terrain/rocks.js','core/physics/susp.js','js/suspbind.js']){ok(i(f)>0,f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  ok(i('data/physics.js')<i('core/terrain/rocks.js')&&i('core/terrain/rocks.js')<i('core/physics/susp.js')&&i('core/physics/susp.js')<i('js/suspbind.js')&&i('js/tracks.js')<i('js/suspbind.js'),'sorrend');
  ok(/HILL\.tilt\(dt,S\.x,fc,ry,ang\);if\(window\.SUSPB\)SUSPB\.tick\(dt,S\.x,fc,ry,ang\)/.test(h),'tick');ok(/SUSPB\.cur=1;try\{if\(window\.SAFE\)SAFE\(x,\(\)=>OUTL\(x,c=>mach\(c,mo\)\)/.test(h),'cur a fő gép körül');
- eq((h.match(/SUSPB\.rotS\(x,m\)/g)||[]).length,2,'OUTL + OUTLpx');ok(/SUSPB\.rotS\(x,m\)/.test(ml),'MLAY');ok(/SUSPB\.rotM\(x\)/.test(h),'Gov.q=0');
+ eq((h.match(/SUSPB\.rotS\(x,m\)/g)||[]).length,2,'OUTL + OUTLpx');ok(/SUSPB\.rotS\(x,m\)/.test(ml),'MLAY');ok(!/function OUTL\(x,draw\)\{if\(window\.Gov&&Gov\.q===0\)/.test(h),'v7.14: a Gov.q=0 gyorsút (rotM) megszűnt – a q=0 is a teljes úton (rotS) forog');
  eq((h.match(/HM\.post\(x,window\.SUSPB\?SUSPB\.mrot\(m\):m,/g)||[]).length,2);ok(/HM\.post\(x,W\.SUSPB\?SUSPB\.mrot\(m\):m,/.test(ml));
  ok(/function trackDraw\(x,o\)\{const a=window\.SUSPB\?SUSPB\.alpha\(\):0;[\s\S]{0,140}x\.rotate\(-a\)/.test(h),'a lánctalp ellenforgat')});
 };

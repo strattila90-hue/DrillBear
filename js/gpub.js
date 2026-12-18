@@ -7,7 +7,7 @@
    • Elemek (GPUB.off(kulcs) a bekötési helyeken, ill. GPUB.cx(x, s) a drawF szakaszjelölőinél – a szakasz rajzhívásai egy néma vászonra mennek,
      a játéklogika közben fut): makett-homály, kőtömbök, kőzetrétegek, ég, felszín + alagutak, kibocsátás + részecskék, gép, fények,
      műszerfal-vásznak, felbontás 1,5× és 1×.
-   • A mérés alatt az automatikus minőségállítás (Gov) és a motorválasztás (GA) nem lép; a végén minden visszaáll.
+   • A mérés alatt az automatikus minőségállítás (Gov) nem lép; a végén minden visszaáll.
    • Szakaszonként az első WARM_MS (pl. a felbontásváltás utáni átméretezés) nem minta.
    Képkockánként nincs foglalás: előre lefoglalt típusos tömbök; a néma vászon egyszer készül, a metódusnevek vizsgálata gyorsítótárazott;
    a statisztika és a szöveg csak a végén. Indítás és kijelzés: js/diag.js ('gpu' mód, a Diagnosztika ablakából). */

@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.14 – PixiJS only, sharper low quality, cleaner tunnels
+
+- The game now draws with PixiJS (WebGL) only. The automatic engine switch, the Canvas2D fallback engine and the manual engine override are gone, and so is the Classic theme: everyone gets the Diorama look. Old engine and theme settings are cleared once at start; saves are unchanged.
+- Without WebGL the game shows a clear "The game needs WebGL" screen with a Retry button instead of silently falling back. Lost WebGL contexts are still waited for and rebuilt.
+- The lowest graphics quality now also runs on PixiJS at the smallest resolution, with a stronger look to make up for the upscaling: more saturated rock colours, larger rock patterns, thicker machine outline, stronger tunnel walls and highlighted mineral pockets. Rock sizes and layer boundaries do not change.
+- Curved turns no longer leave dozens of tiny end walls inside the tunnel: an arc is drawn as one smooth band, and the way-home path is compacted after each turn (same route length and fuel, within the 4.4 m tunnel). Older saves are compacted once.
+- Diagnostic log: fps drops are judged against your frame-rate target (120, 60 or 30), a drop records a 3 s frame breakdown, machine losses and their cause are logged, the arrival-at-surface frame is measured correctly, state flicker during turns is merged into one line with a turn summary, and timestamps are fixed.
+
 ## v7.13 – One machine look, cave gravity, drill-speed cap, diagnostic log
 
 - The machine looks the same on both graphics engines: when the phone falls back from PixiJS to Canvas2D, Canvas2D now draws the same painted machine (body, trim, dirt, outline, spinning bit) instead of the old armour colour, so the armour no longer flickers. The turning 3D model uses the same painted steel colour and the same length.

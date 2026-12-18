@@ -12,10 +12,10 @@ t('pixel-ikonok: Dioráma módban minden fajtára (gép, depó, mozdony minden s
  const g2=boot({store:{du_theme:'classic'}});eq(g2.sb.HDEP.ico('m',0),'')});
 t('az ikon rajza nem rontja el a depó vetítését (a lépték és az eltolás visszaáll), és a kocsi-ikon a régi ércrakást rajzolja',()=>{const s=rd('js/hd2ddepot.js');
  ok(/const s0=s,o0=ox,p0=oy,j0=PJ\.s(,x0=PXM;PXM=false)?;try\{/.test(s)&&/finally\{s=s0;ox=o0;oy=p0;PJ\.s=j0(;PXM=x0)?\}/.test(s));ok(/ICO=true;try\{wagon\(/.test(s)&&/if\(W\.HBULK&&!ICO\)/.test(s))});
-t('depó-összesítő: Dioráma módban ikon + vízszintes sáv (élőben frissül); klasszikusban a régi tartályok változatlanok',()=>{
- for(const th of['hd2d','classic']){const g=bootI({store:{du_theme:th}});g.engineOn();const S=g.T.S;S.cg={'Kavics':300};S.dp={'Kavics':2e3};const h=g.sb.DUI.tanks();
+t('depó-összesítő: Dioráma módban ikon + vízszintes sáv (élőben frissül); v7.14: a régi klasszikus beállítás mellett is',()=>{
+ for(const th of['hd2d','classic']){const g=bootI({store:{du_theme:th}});/* v7.14: a régi 'classic' érték is Dioráma */g.engineOn();const S=g.T.S;S.cg={'Kavics':300};S.dp={'Kavics':2e3};const h=g.sb.DUI.tanks();
   ok(h.includes('id="dtM"')&&h.includes('id="dtD"')&&h.includes('id="dtT"'),'azonosítók '+th);
-  if(th==='hd2d'){ok(h.includes('class="dtk m px"'),'px');ok(h.includes('id="dtMb"')&&h.includes('class="dti"'))}else{ok(!h.includes('dtb')&&!h.includes('pxi'),'klasszikus')}}
+  ok(h.includes('class="dtk m px"'),'px '+th);ok(h.includes('id="dtMb"')&&h.includes('class="dti"'),th)}
  ok(/const bb=q\(id\+'b'\);if\(bb\)bb\.style\.width=v\+'%'/.test(rd('js/depotui.js')))});
 t('fejlesztő csempék és ablak: Dioráma módban a dioráma mini-modellje, klasszikusban az emoji',()=>{
  const g=bootI({store:{du_theme:'hd2d'}});g.engineOn();const h=g.sb.DX.strip();ok((h.match(/class="pxi"/g)||[]).length===4,'4 ikon');

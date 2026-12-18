@@ -1,10 +1,10 @@
-/* DrillUp – grafikai téma: „Klasszikus” vagy „Dioráma” (HD-2D), v6.00.
-   • Eszköz-szintű beállítás, mint a nyelv vagy a Nyugodt kép: localStorage 'du_theme' ('classic' | 'hd2d'); a mentés nem változik.
+/* DrillUp – grafikai téma: „Dioráma” (HD-2D), v6.00. v7.14 (tulajdonosi döntés): a Klasszikus téma megszűnt, nincs témaválasztó;
+   a régi 'du_theme' kulcs induláskor egyszer törlődik (a mentés nem változik).
    • A lap gyökerén data-theme="…" – a ui.css [data-theme="hd2d"] szabályai ebből dolgoznak (a klasszikus stílus érintetlen).
    • Dioráma módban a játékvilág egy kisebb felbontású pufferbe készül (THEME.wctx), amit a js/hd2dfx.js élesen (pixelesen) nagyít fel
      a valódi vászonra; a kijelzők, feliratok utána, teljes felbontásban kerülnek rá. Így minden meglévő rajzoló modul pixeles lesz,
      egyetlen modul átírása nélkül.
-   • THEME.ly(i, c): a réteg színe az aktív témában (a data/theme.js LY palettája; klasszikusban a katalógus saját színe).
+   • THEME.ly(i, c): a réteg színe (a data/theme.js LY palettája; ha nincs, a katalógus saját színe).
    Paraméterek: data/theme.js (THEMEDATA). */
 (function(W){
 'use strict';
@@ -13,14 +13,14 @@ const D=W.THEMEDATA;
 const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const valid=k=>D.KEYS.indexOf(k)>=0;
-const read=()=>{try{const v=W.localStorage&&W.localStorage.getItem(D.LS);return valid(v)?v:D.DEF}catch(e){return D.DEF}};
+const read=()=>{try{if(W.localStorage&&W.localStorage.getItem(D.LS)!=null)W.localStorage.removeItem(D.LS)}catch(e){}return D.DEF};/* v7.14: mindig Dioráma */
 const THEME={
  cur:read(),
  dpw:1,          // a világpuffer képpontsűrűsége (puffer-képpont / CSS képpont)
  buf:null,bx:null,
  hd(){return THEME.cur==='hd2d'},
  get(){return THEME.cur},
- set(k){THEME.cur=valid(k)?k:D.DEF;try{W.localStorage.setItem(D.LS,THEME.cur)}catch(e){}THEME.apply();THEME.flush()},
+ set(k){THEME.cur=valid(k)?k:D.DEF;THEME.apply();THEME.flush()},/* v7.14: csak 'hd2d' érvényes; nem íródik a tárba */
  apply(){try{const r=typeof document!=='undefined'&&document.documentElement;if(r&&r.dataset)r.dataset.theme=THEME.cur}catch(e){}},
  // váltáskor minden témafüggő gyorsítótár ürül (a következő képkocka újrarajzolja)
  flush(){THEME.buf=null;THEME.bx=null;try{if(typeof TEXL!=='undefined'&&TEXL&&TEXL.length!=null)TEXL.length=0}catch(e){}if(W.HDFX&&HDFX.flush)HDFX.flush();if(W.HSKY&&HSKY.flush)HSKY.flush();if(W.HTEX&&HTEX.flush)HTEX.flush()},
@@ -41,8 +41,18 @@ const THEME={
   if(cv&&cv.width===bw&&cv.height===bh&&cv.getContext){const c=cv.getContext('2d',{alpha:false});if(c){if(THEME.buf){THEME.buf=null;THEME.bx=null}THEME.dpw=bw/w;return c}}
   try{if(!THEME.buf){THEME.buf=document.createElement('canvas');THEME.bx=null}const b=THEME.buf;if(b.width!==bw||b.height!==bh){b.width=bw;b.height=bh}
    if(!THEME.bx)THEME.bx=b.getContext('2d',{alpha:false});if(!THEME.bx)return null;THEME.dpw=bw/w;return THEME.bx}catch(e){return null}},
- ly(i,c){return (THEME.hd()&&D.LY[i])||c},
- setHTML(){return`<label><input type="checkbox" ${THEME.hd()?'checked':''} onchange="THEME.set(this.checked?'hd2d':'classic')"> {i:palette} ${L('Dioráma grafika (HD-2D): pixeles világ, térbeli fények, makett-hatás','Diorama graphics (HD-2D): pixel world, spatial lighting, miniature effect')}</label>`}
+ /* v7.14: legalacsonyabb minőség (Gov.q = 0): élénkebb, telítettebb rétegszín (THEMEDATA.LOQ) – rétegenként gyorsítótárazva, képkockánként nincs foglalás */
+ lo(){return!!(W.Gov&&Gov.q===0&&D.LOQ)},
+ LYB:[],LYS:[],
+ ly(i,c){const b=(THEME.hd()&&D.LY[i])||c;if(!THEME.lo())return b;if(THEME.LYB[i]===b)return THEME.LYS[i];const s=THEME.sat(b,D.LOQ.SAT,D.LOQ.LIT);THEME.LYB[i]=b;THEME.LYS[i]=s;return s},
+ /* '#rrggbb' telítettsége ×f, világossága ×l (HSL-ben, korlátozva); rossz bemenetre változatlan */
+ sat(hex,f,l){if(typeof hex!=='string'||!/^#[0-9a-fA-F]{6}$/.test(hex))return hex;const v=parseInt(hex.slice(1),16);let r=(v>>16&255)/255,g=(v>>8&255)/255,b=(v&255)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),L0=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+  if(d>1e-9){s=L0>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}
+  const F=+f>0&&isFinite(f)?+f:1,Lf=+l>0&&isFinite(l)?+l:1;s=cl(s*F,0,1);const Lq=cl(L0*Lf,0,1);
+  const q=Lq<.5?Lq*(1+s):Lq+s-Lq*s,p=2*Lq-q,hu=t=>{t=t<0?t+1:t>1?t-1:t;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+  const R=s>0?hu(h+1/3):Lq,G=s>0?hu(h):Lq,B=s>0?hu(h-1/3):Lq,o=x=>('0'+Math.round(cl(x,0,1)*255).toString(16)).slice(-2);return'#'+o(R)+o(G)+o(B)},
+ setHTML(){return''}/* v7.14: nincs témaválasztó (csak Dioráma) */
 };
 W.THEME=THEME;
 THEME.apply();

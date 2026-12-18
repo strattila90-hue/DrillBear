@@ -31,7 +31,7 @@ const GSURF={T:{},real:0,loading:0,ver:0,force:false,app:null,P:null,sOn:false,g
    im.onload=()=>{GSURF.loading--;try{if(GSURF.T[k])return;GSURF.T[k]=GSURF.mk(P,im,!!D.REPEAT[k]);GSURF.real++;GSURF.ver++}catch(err){}};
    im.onerror=()=>{GSURF.loading--};im.src=D.DIR+D.FILES[k]}return n},
  ready(){return GSURF.real>=NK},
- want(){const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&GSURF.ready()&&W.THEME&&THEME.hd&&THEME.hd()&&!(W.Gov&&Gov.q===0))},
+ want(){const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&GSURF.ready()&&W.THEME&&THEME.hd&&THEME.hd())},
  // a világ-puffer transzformációja (index.html: dpw·zo, majd ZM.apply) – számokban, foglalás nélkül
  tx(zo){const Z=W.ZM,s=((W.THEME&&THEME.dpw)||1)*(zo>0&&Number.isFinite(zo)?zo:1),az=Z&&Z.az>0?Z.az:1;GSURF.k=s*az;GSURF.e=s*(Z?Z.atx||0:0);GSURF.f=s*(Z?Z.aty||0:0);return GSURF.k>0&&Number.isFinite(GSURF.e)&&Number.isFinite(GSURF.f)},
  // közös előkészítés egy menethez: Pixi-példány, méret, transzformáció

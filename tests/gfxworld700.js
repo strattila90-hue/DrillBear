@@ -132,21 +132,11 @@ t('folyadék-shader: highp, közös zajtextúra, világhoz rögzített koordiná
  // a külső mag rétegén a shader rajta van, a frissítés a rajzban történik
  r.draw(4000000);const B=r.GW.band[r.sb.GWDATA.CORE_LI];ok(B.visible&&B.filters&&B.filters[0]===r.GW.coreF);eq(r.GW.coreF.uniforms.uTime,r.GW.t)});
 
-t('lassú eszköz (hiszterézis): bemelegítés, SLOW_N képkocka mozgóátlag, majd SLOW_HOLD képkockán át tartósan SLOW_MS fölött → Canvas2D tartalék; GC-/betöltési tüske, rövid lassulás, rejtett lap és textúracsere nem kapcsol le',()=>{
- const D=boot().sb.GWDATA;ok(D.SLOW_WARM>0&&D.SLOW_HOLD>=60&&D.SLOW_CLAMP_MS>D.SLOW_MS&&D.SLOW_LO>0&&D.SLOW_LO<1,'adatok');
- // tartósan lassú: a döntés a bemelegítés + az átlag feltöltése + a tartás után (a mérés egy képkockát késik: a következő rajz elején értékelődik)
- const need=D.SLOW_WARM+D.SLOW_N-1+D.SLOW_HOLD+1;const a=rig({blitMs:D.SLOW_MS*2});for(let i=0;i<need-1;i++)a.draw(1200);eq(a.cnt.fail,0,'még nem dönt ('+(need-1)+')');a.draw(1200);eq(a.cnt.fail,1,'lekapcsol ('+need+')');ok(/^slow: \d+\.\d ms$/.test(a.G.reason));
- const b=rig({blitMs:D.SLOW_MS*.5});for(let i=0;i<need*2;i++)b.draw(1200);eq(b.cnt.fail,0,'gyors eszköz');
- // egyetlen óriás tüske (GC, textúra-feltöltés): a vágás (SLOW_CLAMP_MS) miatt az átlag nem ugrik a küszöb fölé tartósan
- const c=rig({blitMs:D.SLOW_MS*.5});for(let i=0;i<need*2;i++){if(i===need)c.tick(5000);c.draw(1200)}eq(c.cnt.fail,0,'egy tüske');
- // rövid lassulás (a tartásnál rövidebb), majd gyors: nem kapcsol, és a számláló a SLOW_LO alatt nullázódik
- const eo={blitMs:D.SLOW_MS*2},e=rig(eo);for(let i=0;i<D.SLOW_WARM+D.SLOW_N+(D.SLOW_HOLD>>1);i++)e.draw(1200);eq(e.cnt.fail,0);ok(e.GW.bh>0,'tartás számol');
- eo.blitMs=D.SLOW_MS*.25;for(let i=0;i<D.SLOW_N*3;i++)e.draw(1200);eq(e.GW.bh,0,'gyors szakasz nulláz');eq(e.cnt.fail,0);
- // textúracsere (GTX.ver vagy GMACH.ver nő): újra bemelegítés
- const f=rig({blitMs:D.SLOW_MS*2});for(let i=0;i<need-5;i++)f.draw(1200);f.GTX.ver++;for(let i=0;i<10;i++)f.draw(1200);eq(f.cnt.fail,0,'csere után újra bemelegít');
- // rejtett lap: nem mér
- const h=rig({blitMs:D.SLOW_MS*2});h.sb.document.hidden=true;for(let i=0;i<need*2;i++)h.draw(1200);eq(h.cnt.fail,0,'rejtett lap');
- const s=rd('js/gfx.js');ok(/lassú a WebGL-kép beillesztése/.test(s)&&/compositing the WebGL image is slow/.test(s))});
+t('v7.14: lassú beillesztés csak mérés – bemelegítés, SLOW_N képkocka mozgóátlag, levágott tüske; tartósan lassú eszközön sincs motorváltás',()=>{
+ const D=boot().sb.GWDATA;ok(D.SLOW_WARM>0&&D.SLOW_CLAMP_MS>D.SLOW_MS&&D.SLOW_HOLD===undefined&&D.SLOW_LO===undefined,'adatok (a tartás/hiszterézis megszűnt)');
+ const need=D.SLOW_WARM+D.SLOW_N+200;const a=rig({blitMs:D.SLOW_MS*3});for(let i=0;i<need;i++)a.draw(1200);eq(a.cnt.fail,0,'tartósan lassú: nincs váltás');ok(a.GW.bl>D.SLOW_MS,'de mér: '+a.GW.bl);
+ ok(a.GW.bl<=D.SLOW_CLAMP_MS,'levágott minta');
+ const h=rig({blitMs:D.SLOW_MS*2});h.sb.document.hidden=true;for(let i=0;i<need;i++)h.draw(1200);eq(h.cnt.fail,0,'rejtett lap');eq(h.GW.bn,0,'rejtett lapon nem mér')});
 
 t('szélsőértékek: 6371 km, 2,4× nagyítás, apró és óriás vászon – nincs NaN/Infinity a sprite-okon',()=>{
  const fin=v=>Number.isFinite(v);for(const [W,H] of [[2,2],[320,180],[3840,2160]])for(const d of [0.5,6371000,6370999.99]){const r=rig({W,H,tn:[[0,d-50,0,d],[-30,d,0,d]]});r.sb.ZM.az=2.4;r.draw(d,0,3);

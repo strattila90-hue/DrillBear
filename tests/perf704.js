@@ -3,38 +3,14 @@
    (NET.eta előre lefoglalt munkaterülettel, a járatrács egész kulcsokkal, NET.free / NET.reach closure nélkül). */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
-group('Z82) v7.04: zuhanáskori akadás – motorválasztás képkockaidő alapján, noGC a zuhanás útján');
+group('Z82) v7.04: zuhanáskori akadás – noGC a zuhanás útján (v7.14: a motorválasztó megszűnt)');
 const noGC=(b,w)=>{b=b.replace(/catch\(\w*\)\{\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\+\s*'|'\s*\+|\.toFixed\(|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(|Object\.assign/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-30),m.index+30):''))};
-// GA egy kamu GFX-szel: csak az állapotot és a tartalék hívását figyeljük
-const rig=(o={})=>{const g=boot(),sb=g.sb,GA=sb.GA,D=sb.GWDATA,G=sb.GFX,cnt={fail:0,why:''};
- G.state='run';G.fail=r=>{cnt.fail++;cnt.why=r;G.state='fail'};if(o.period!=null)sb.MOB.period=()=>o.period;
- Object.assign(GA,{ph:0,last:0,n:0,sum:0,warm:D.FT_WARM,hold:0,cool:0,tries:0,pm:0,cm:0,res:''});
- // n világ-képkocka: Pixi-képkocka, ha a motor fut; az összevető mérés alatt Canvas2D
- const run=(n,pxMs,c2Ms)=>{for(let i=0;i<n;i++){const px=G.state==='run';GA.sample(px?pxMs:c2Ms,px)}};
- return{g,sb,GA,D,G,cnt,run}};
-const need=D=>D.FT_WARM+D.FT_N*D.FT_HOLD;
-t('lassú Pixi, gyorsabb Canvas2D: gyanús ablakok → összevető mérés (a Pixi életben marad, state=probe) → végleges Canvas2D-tartalék, az ok a két mért átlaggal',()=>{
- const r=rig(),{GA,D,G,cnt}=r;ok(D.FT_N>=60&&D.FT_HOLD>=2&&D.FT_GAIN>0&&D.FT_GAIN<1&&D.FT_TRIG>1&&D.FT_CLAMP_MS<D.FT_GAP_MS,'adatok');
- r.run(need(D)-1,30,18);eq(G.state,'run','még figyel');r.run(1,30,18);eq(G.state,'probe','összevető mérés indul');eq(cnt.fail,0);
- r.run(D.FT_PWARM+D.FT_N-1,30,18);eq(cnt.fail,0,'még mér');r.run(1,30,18);eq(cnt.fail,1,'Canvas2D-re vált');
- ok(/^slow: képkocka Pixi 30\.0 ms \/ Canvas2D 18\.0 ms$/.test(cnt.why),cnt.why);eq(GA.ph,2,'ebben az indításban nem mér többet')});
-t('lassú Pixi, de a Canvas2D sem gyorsabb (a jelenet nehéz, nem a beillesztés): vissza a Pixire, várakozás, legfeljebb FT_TRIES összevetés',()=>{
- const r=rig(),{GA,D,G,cnt}=r;r.run(need(D)+D.FT_PWARM+D.FT_N,30,28);eq(cnt.fail,0);eq(G.state,'run','vissza a Pixire');eq(GA.tries,1);eq(GA.cool,D.FT_COOL);
- r.run(D.FT_COOL+need(D)+D.FT_PWARM+D.FT_N,30,28);eq(GA.tries,2);eq(GA.ph,2,'több összevetés nincs');eq(G.state,'run');r.run(need(D)*3,30,10);eq(cnt.fail,0,'a keret után sem')});
-t('gyors Pixi nem indít mérést; a célperiódus a 30 fps-es módot is követi; tüske, szünet és rejtett lap nem dönt',()=>{
- const a=rig();a.run(need(a.D)*4,17,10);eq(a.G.state,'run');eq(a.GA.n<a.D.FT_N,true);eq(a.cnt.fail,0);
- const b=rig();b.g.T.S.set.fps=30;/* v7.05: csak a KÉZI 30 fps emeli a célt (az Auto tartaléka nem – lásd Z83) */b.run(need(b.D)*4,36,10);eq(b.G.state,'run','30 fps-es célnál a 36 ms nem gyanús');
- const c=rig();for(let i=0;i<need(c.D)*4;i++){c.GA.sample(i%40===0?5000:17,true)}eq(c.G.state,'run','a szünet (menü, háttér) nem minta');
- const d=rig();for(let i=0;i<need(d.D)*2;i++)d.GA.sample(i%20===0?60:16,true);eq(d.G.state,'run','szórványos tüskék: az átlag a küszöb alatt');
- const e=rig();e.sb.document.hidden=true;e.run(need(e.D)*3,40,10);eq(e.G.state,'run','rejtett lap');
- const f=rig();f.run(need(f.D)-5,40,10);f.run(1,0,0);f.G.state='lost';f.run(3,40,10);f.G.state='run';f.run(need(f.D)-10,40,10);eq(f.G.state,'run','a kiesés újraindítja a figyelést')});
-t('az összevető mérés megszakad, ha közben elvész a WebGL-környezet (onLost a probe állapotban is fogad); a beállítás-szöveg HU/EN',()=>{
- const r=rig(),{GA,D,G,cnt}=r;r.run(need(D),30,18);eq(G.state,'probe');G.state='lost';r.run(5,30,18);eq(GA.ph,0,'vissza a figyeléshez');eq(cnt.fail,0);
- const s=rd('js/gfx.js');ok(/state!=='run'&&GFX\.state!=='lost'&&GFX\.state!=='probe'\)return/.test(s),'onLost');ok(/összevető mérés \(Canvas2D\)…','comparison measurement \(Canvas2D\)…'/.test(s))});
-t('bekötés és noGC: a js/gfxauto.js a gfxworld után töltődik, az sw.js listáján; a minta-ág nem foglal; a Pixi-ágak a state==="run"-hoz kötöttek',()=>{
- const h=rd('index.html'),sw=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"');ok(ix('js/gfxauto.js')>ix('js/gfxworld.js')&&ix('js/gfxworld.js')>0);ok(sw.includes("'js/gfxauto.js'"));
- const g=boot(),GA=g.sb.GA;noGC(GA.sample.toString(),'GA.sample');noGC(GA.tick.toString(),'GA.tick');noGC(GA.period.toString(),'GA.period');
- ok(/G\.state==='run'/.test(rd('js/gfxmach.js'))&&/state==='run'/.test(h),'a Pixi-ágak csak run állapotban');ok(/on\('world\.front'/.test(rd('js/gfxauto.js')))});
+// v7.14 (tulajdonosi döntés): a Canvas2D játékmotor megszűnt – a v7.04-es automatikus motorválasztó (js/gfxauto.js) törölve
+t('v7.14: nincs motorválasztó – a js/gfxauto.js törölve, nincs GA, a lassú Pixi-képkocka nem vált motort; a draw() nem hív GA-t',()=>{
+ const h=rd('index.html'),sw=rd('sw.js');ok(!fs.existsSync(__dirname+'/../js/gfxauto.js'),'a fájl törölve');ok(!/gfxauto/.test(h)&&!/gfxauto/.test(sw),'listák');
+ ok(!/GA\.raf|window\.GA\b/.test(h),'a draw() nem hív GA-t');const g=boot();eq(g.sb.GA,undefined,'nincs GA');
+ const G=g.sb.GFX;let f=0;G.state='run';const of=G.fail;G.fail=r=>{f++};for(let i=0;i<2000;i++)g.sb.GW.slow(40);eq(f,0,'tartósan lassú beillesztés sem vált motort');G.fail=of;
+ ok(/G\.state==='run'/.test(rd('js/gfxmach.js'))&&/state==='run'/.test(h),'a Pixi-ágak csak run állapotban')});
 // ---------- NET: rács, keresés, előrejelzés ----------
 const shaft=(tn,o={})=>{const g=boot();g.engineOn();const S=g.T.S;S.tn=tn;S.fuel=800;S.set.sc=1;S.set.abk=o.abk===undefined?1:o.abk;S.depth=o.d||0;S.x=o.x||0;S.tr=o.tr||(S.depth>0?[['D',S.depth]]:[]);S.cg={};g.sb.NET.idx=null;return g};
 t('járatrács egész kulcsokkal: NET.free / floor / ahead ugyanazt adja, mint a teljes (rács nélküli) keresés – vízszintes, függőleges, hosszú és utolsó szakasz',()=>{

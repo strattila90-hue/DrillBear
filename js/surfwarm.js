@@ -30,9 +30,10 @@ const SWARM={K,away:false,k:0,arr:0,amx:0,nb:0,nl:0,dayV:1,dayT:-1e9,
   if(SWARM.away&&up&&d<K.PREWARM_M&&d>.5){const L=SWARM.layers();if(L&&W.HSKY&&W.THEME&&THEME.hd&&THEME.hd()){const day=SWARM.day(t);
     // képkockánként legfeljebb egy hiányzó réteg
     for(let n=0;n<L.length;n++){const l=L[SWARM.k%L.length];SWARM.k++;if(SWARM.miss(l,day)){SWARM.build(l,day,'pre');break}}}}
-  // érkezés: az első felszíni képkockák legnagyobb költsége (DBG.raw) a naplóba
+  // érkezés: az első felszíni képkockák közül a leghosszabb (valódi képkocka-idő) a naplóba
   if(SWARM.away&&d<=.5){SWARM.away=false;SWARM.arr=K.ARRIVE_N;SWARM.amx=0;if(W.DLOG)DLOG.add(DLOG.C.SURF,0,0,'hazatérés – felszín/arrival – surface')}
-  if(SWARM.arr>0){const raw=W.DBG&&Number.isFinite(DBG.raw)?DBG.raw:0;if(raw>SWARM.amx)SWARM.amx=raw;SWARM.arr--;if(SWARM.arr===0&&W.DLOG)DLOG.add(DLOG.C.SURF,Math.round(SWARM.amx),0,'az érkezés utáni leghosszabb képkocka/longest frame after arrival')}},
+  /* v7.14: a valódi képkocka-idő (két kirajzolt képkocka közti idő, DLOG.P.dt) – a DBG.raw itt mindig 0 volt */
+  if(SWARM.arr>0){const raw=W.DLOG&&DLOG.P&&DLOG.P.dt>0?DLOG.P.dt:0;if(raw>SWARM.amx)SWARM.amx=raw;SWARM.arr--;if(SWARM.arr===0&&W.DLOG)DLOG.add(DLOG.C.ARRIVE,Math.round(SWARM.amx*10)/10,K.ARRIVE_N,'')}},
  // a felszínen (a rajz előtt) az elveszett vásznú csempék pótlása; ritkítva (nem minden képkockán)
  heal(t){if(typeof S==='undefined'||!S||S.depth>2||!W.HSKY||!W.HSKY.tiles)return;if(t-SWARM.ht<500)return;SWARM.ht=t;const L=SWARM.layers();if(!L)return;
   for(let i=0;i<L.length;i++){const r=W.HSKY.tiles[L[i]];if(r&&r.t&&SWARM.lost(r.t)){r.b=-1;SWARM.nl++;if(W.DLOG)DLOG.add(DLOG.C.CACHE,0,0,'elveszett vászon/lost canvas: '+L[i])}}},

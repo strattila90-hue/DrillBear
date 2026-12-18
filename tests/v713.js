@@ -65,32 +65,20 @@ t('noGC és bekötés: a képkockánkénti barlang-ágak nem foglalnak; HAZA / s
  const c=cave(g,'fun'),S=g.T.S;put(g,c,c.x,c.d,'H');S.tr=[['D',c.d]];ok(!C.should(),'HAZA: tart');S.st='U';ok(!C.should(),'saját úton fel: tart');S.st='L';ok(C.should(),'oldalra: esik');
  ok(/core\/terrain\/cavefloor\.js/.test(rd('sw.js'))&&/js\/cavegrav\.js/.test(rd('sw.js'))&&/js\/cavegrav\.js/.test(rd('index.html')),'listák')});
 
-group('Z92) v7.13: egységes gépkép – a Canvas2D ugyanazt a 8 festett képet rajzolja, motor-emlék és kézi felülbírálás, fordulási modell');
-t('GM2: Canvas2D festett gép – sütés páncélszintenként, render a világ-pufferbe; képek nélkül / Pixi mellett nem rajzol; noGC a képkockában',()=>{
- const g=boot(),G=g.sb.GM2,D=g.sb.GMDATA;ok(G&&D,'modul');const im={width:1168,height:288},sq={width:192,height:192},fl={width:128,height:64};
- G.n=0;ok(!G.ready(),'képek nélkül nem kész');G.im={body:im,trim:im,dirt:im,cone:sq,flute:fl};G.n=5;G.loading=true;ok(G.ready());
- const x=g.sb.document.createElement('canvas').getContext('2d'),m={a:10,b:0,c:0,d:10,e:200,f:300};g.T.S.u.h=8;
- ok(G.render(x,m,1.6),'rajzolt');const f0=G.st.frames;ok(G.render(x,m,1.6));eq(G.st.frames,f0+1);const k8=G.hk;g.T.S.u.h=3;G.render(x,m,1.6);ok(G.hk!==k8,'új páncélszint -> új sütés');
- ok(G.render(x,{a:0,b:0,c:0,d:0,e:0,f:0},NaN)||true,'0 mátrix nem tör');eq(G.render(null,m,1),false);
- const src=rd('js/c2dmach.js');const r=src.slice(src.indexOf(' render(x,m,T)'),src.indexOf('\n};'));noGC(r.replace(/try\{[^}]*\}catch\(e\)\{\}/g,'').replace(/typeof W\.trackDraw0==='function'/,''),'GM2.render');
- const h=src.slice(src.indexOf(' headDraw('),src.indexOf(' // a festett páncél'));noGC(h.replace(/if\(!c\)\{[^}]*\}/,'').replace(/if\(!GM2\.pat\)\{[^}]*\}[^}]*\}/,''),'GM2.headDraw');
- const ix=rd('index.html');ok(/CXM=!PXM&&!!\(window\.GM2&&GM2\.want\(\)\)/.test(ix)&&/else if\(CXM\)try\{GM2\.render\(x,m,T\)\}/.test(ix),'OUTL-bekötés');ok(/if\(PXA\)\{GMACH\.on=true/.test(ix),'a C2D rátétek ugyanúgy kimaradnak')});
-t('festett páncél színe (3D fordulómodell, elölnézet): acélszürke minden szinten (nem a régi lila), szélső és hibás szint is véges; a 3D modell hossza a festett géphez igazodik',()=>{
- const g=boot(),G=g.sb.GM2,D=g.sb.GMDATA;for(const l of[0,5,8,9,-1,99,NaN]){const p=G.pal(l);ok(Array.isArray(p)&&/^#[0-9a-f]{6}$/.test(p[0])&&/^#[0-9a-f]{6}$/.test(p[1]),String(l)+': '+p);
+group('Z92) v7.13: egységes gépkép – festett páncélszín, fordulási modell (v7.14: a Canvas2D gép és a motor-emlék megszűnt)');
+t('v7.14: a Canvas2D festett gép (js/c2dmach.js) és a motor-emlék (js/gfxmem.js) törölve – nincs GM2/GMEM, az OUTL csak a Pixi-gépet ismeri',()=>{
+ const fs=require('fs');for(const f of['js/c2dmach.js','js/gfxmem.js'])ok(!fs.existsSync(__dirname+'/../'+f),'törölve: '+f);
+ const ix=rd('index.html'),sw=rd('sw.js');ok(!/c2dmach|gfxmem|GM2\.|GMEM\./.test(ix),'index.html');ok(!/c2dmach|gfxmem/.test(sw),'sw.js');
+ const g=boot();ok(g.sb.GM2===undefined&&g.sb.GMEM===undefined,'nincs globális');ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\),PXA=PXM;if\(window\.GMACH\)GMACH\.cur=PXM\?2:0;/.test(ix),'OUTL-bekötés');ok(/if\(PXA\)\{GMACH\.on=true/.test(ix),'a C2D rátétek ugyanúgy kimaradnak')});
+t('festett páncél színe (GMACH.pal, 3D fordulómodell, elölnézet): acélszürke minden szinten (nem a régi lila), szélső és hibás szint is véges; gyorsítótár; a 3D modell hossza a festett géphez igazodik',()=>{
+ const g=boot(),G=g.sb.GMACH,D=g.sb.GMDATA;for(const l of[0,5,8,9,-1,99,NaN]){const p=G.pal(l);ok(Array.isArray(p)&&/^#[0-9a-f]{6}$/.test(p[0])&&/^#[0-9a-f]{6}$/.test(p[1]),String(l)+': '+p);
   const v=parseInt(p[0].slice(1),16),r=v>>16&255,gg=v>>8&255,b=v&255;ok(Math.max(r,gg,b)-Math.min(r,gg,b)<24,'acélszürke: '+p[0])}
- ok(G.pal(8)[0]!=='#c9a2ff','nem a régi lila HC szín');near(D.T3_SX,(0.70+14.52)/(0.65+12.2),.01,'hossz-arány');
- const t3=rd('js/turn3d.js');ok(/GM2\.pal\(hl\)/.test(t3)&&/X\*SX\*cs/.test(t3),'T3: festett szín és hossz');ok(/pm:!!\(window\.GM2&&GM2\.cur>0\)/.test(rd('index.html')),'T3 hívás')});
-t('GMEM: a döntés megjegyzése, lejárat, verzió- és kijelzőváltás, kézi felülbírálás, újramérés; hibás érték -> Auto',()=>{
- const g=boot(),M=g.sb.GMEM,G=g.sb.GFX;ok(M,'modul');M.forget();eq(M.read(),null);M.save('slow: teszt');const r=M.read();ok(r&&r.eng==='c2d','megjegyezve');ok(!/Mozilla|userAgent|name|mail/i.test(JSON.stringify(r)),'nincs személyes adat');
- ok(M.read(Date.now()+4*864e5)===null,'3 nap után lejár');M.apply(false);eq(G.want,'c2d');eq(M.src,'mem');
- const st=JSON.parse(g.sb.localStorage.getItem('du_gfxdec'));st.v='0.1';g.sb.localStorage.setItem('du_gfxdec',JSON.stringify(st));eq(M.read(),null,'más verzió');M.save('x');st.ctx='1x1@9/a';st.v=M.ver();g.sb.localStorage.setItem('du_gfxdec',JSON.stringify(st));eq(M.read(),null,'más kijelző');
- M.setMan('c2d');eq(M.man(),'c2d');eq(G.want,'c2d');eq(M.src,'man');M.setMan('pixi');eq(G.want,'pixi');eq(g.sb.GA.ph,2,'kézi Pixi: nincs lassúság miatti váltás');
- M.setMan('xyz');eq(M.man(),'a');M.save('slow');M.remeasure();eq(M.read(),null,'újramérés törli');eq(G.want,'pixi');eq(g.sb.GA.ph,0);
- g.sb.localStorage.setItem('du_gfxdec','{rossz json');eq(M.read(),null);g.sb.localStorage.setItem('du_gfxdec','null');eq(M.read(),null);
- ok(/GMEM\.setHTML\(\)/.test(rd('index.html'))&&/js\/gfxmem\.js/.test(rd('sw.js'))&&/js\/c2dmach\.js/.test(rd('sw.js')),'beállítás és listák')});
-t('a motorváltás nem vált gépképet: a GM2.cur 2 (Pixi) és 1 (Canvas2D) is festett; a napló rögzíti a gépkép-váltást',()=>{
- const g=boot(),D=g.sb.DLOG,G=g.sb.GM2;g.frames(2);D.clear();let tt=1e7;for(const c of[2,1,0]){G.cur=c;D.poll(tt+=16)}const s=D.text(false);
- ok(/Gépkép: festett\/painted \(Pixi\)/.test(s)&&/Gépkép: festett\/painted \(Canvas2D\)/.test(s)&&/Gépkép: régi rajz/.test(s),s.split('\n').slice(7).join(' | '))});
+ ok(G.pal(8)[0]!=='#c9a2ff','nem a régi lila HC szín');ok(G.pal(8)===G.pal(8),'szintenként gyorsítótárazva (nincs foglalás)');near(D.T3_SX,(0.70+14.52)/(0.65+12.2),.01,'hossz-arány');
+ const t3=rd('js/turn3d.js');ok(/GMACH\.pal\(hl\)/.test(t3)&&/X\*SX\*cs/.test(t3),'T3: festett szín és hossz');ok(/pm:!!\(window\.GMACH&&GMACH\.cur>0\)/.test(rd('index.html')),'T3 hívás');
+ ok(/GMACH\.cur>0&&GMACH\.pal\(hl\)\)\|\|HC\[hl\]/.test(rd('index.html')),'front(): festett szín, tartalék a HC')});
+t('a napló rögzíti a gépkép-váltást: GMACH.cur 2 (Pixi festett) / 0 (régi rajz, pl. lánctalp-gép kikapcsolva)',()=>{
+ const g=boot(),D=g.sb.DLOG,G=g.sb.GMACH;g.frames(2);D.clear();let tt=1e7;for(const c of[2,0]){G.cur=c;D.poll(tt+=16)}const s=D.text(false);
+ ok(/Gépkép: festett\/painted \(Pixi\)/.test(s)&&/Gépkép: régi rajz/.test(s),s.split('\n').slice(7).join(' | '))});
 
 group('Z93) v7.13: felszín előre-építése hazatéréskor és a felszín-újrarajzolás naplózása');
 const fakeSky=g=>{const b=[],H={tiles:{},tile(l,day){b.push(l);const r=H.tiles[l]||(H.tiles[l]={b:-1,t:null});r.b=Math.round(Math.min(1,Math.max(0,day))*8);r.t={getContext:()=>({isContextLost:()=>!!r.lost})};return r.t}};g.sb.HSKY=H;g.sb.THEME.hd=()=>true;return{H,b}};

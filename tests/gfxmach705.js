@@ -54,11 +54,11 @@ t('bekötés: szkriptsorrend (az adat a kód előtt; a gfxfx a grind/drillfx ut�
  const d=rd('js/drillfx.js'),gr=rd('js/grind.js');ok(/const PX=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(d)&&/GFXP\.puff\(/.test(d)&&/GFXP\.grain\(/.test(d),'DFX');
  ok(/const PXS=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(gr)&&/GFXP\.spark\(X0,Y0,X1,Y1,/.test(gr),'GRD szikrák')});
 
-t('aktiválás: csak mind a 8 végleges kép után (vagy QA-kényszerrel), futó Pixi + composite mellett, a Dioráma TBM-gépen; Gov.q = 0 és C2D-mód kikapcsol',()=>{
+t('aktiválás: csak mind a 8 végleges kép után (vagy QA-kényszerrel), futó Pixi + composite mellett, a Dioráma TBM-gépen (v7.14: Gov.q = 0-n is); overlay / leállt Pixi kikapcsol',()=>{
  const r=rig(),GM=r.GM;GM.form=()=>true;r.g.frames(1);ok(GM.app===r.G.app,'felépült');const MI=r.imgs.filter(i=>/assets\/gfx\/(mach|track|wheel|head)/.test(i.src||''));eq(MI.length,8,'8 kérés');
  eq(GM.want(),false,'még egy kép sincs');for(let i=0;i<7;i++){MI[i].width=MI[i].height=64;MI[i].onload()}eq(GM.real,7);eq(GM.want(),false,'7 kép: még a C2D');
  const v0=GM.ver;MI[7].onload();eq(GM.real,8);eq(GM.ver,v0+1);eq(GM.want(),true,'8 kép: Pixi');MI[7].onload();eq(GM.real,8,'kétszeri onload nem számít');
- r.sb.Gov.q=0;eq(GM.want(),false,'Gov.q = 0');r.sb.Gov.q=2;r.G.present='overlay';eq(GM.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(GM.want(),false,'Pixi leállt');
+ r.sb.Gov.q=0;eq(GM.want(),true,'v7.14: Gov.q = 0 is Pixi');r.sb.Gov.q=2;r.G.present='overlay';eq(GM.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(GM.want(),false,'Pixi leállt');
  const z=rig();z.GM.form=()=>true;z.g.frames(1);eq(z.GM.want(),false);z.GM.force=true;eq(z.GM.want(),true,'QA-kényszer');z.GM.form=()=>false;eq(z.GM.want(),false,'nem TBM-gép')});
 
 t('a lánc íve: a szalag zárt, folytonos (felső ív, első görgő, alsó ív a rugóúttal, hátsó görgő); a rugóút-interpoláció a végeken 0',()=>{

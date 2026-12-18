@@ -8,7 +8,7 @@ W.HK=W.HK||{};
 W.on=(e,f)=>{/* v7.05: a regisztráló modul neve a Diagnosztika profiljához (js/fprof.js) */if(typeof f==='function'&&f._m===undefined){try{const m=W.MODS;f._m=m&&m.length?m[m.length-1]:''}catch(x){}}(W.HK[e]=W.HK[e]||[]).push(f)};
 W.off=(e,f)=>{const h=W.HK[e];if(h){const i=h.indexOf(f);if(i>=0)h.splice(i,1)}};
 // ---------- mentés ----------
-const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=7;
+const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=8;/* v7.14: 7 -> 8 – a visszaút-verem egyszeri tömörítése (MIG[7]); az adatszerkezet nem változik */
 const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{W.localStorage.removeItem(k)}catch(e){}}};
 const isObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const clone=v=>v==null||typeof v!=='object'?v:JSON.parse(JSON.stringify(v));
@@ -21,6 +21,8 @@ const MIG={1:o=>{o.u=isObj(o.u)?o.u:{};if(o.u.f==null)o.u.f=0;if(typeof o.st!=='
 MIG[6]=o=>{const u=isObj(o.u)?o.u:{};o.u=Object.assign({},u,{d:0,h:0,f:0,t:0,c:0,g:0});o.hf=0;o.hw=0;o.hs=[];o.depth=0;o.x=0;o.tr=[];o.st='idle';o.hp=100;
  if(typeof o.fuel==='number')o.fuel=Math.min(o.fuel,300);if(typeof o.gf==='number')o.gf=Math.min(o.gf,80);o.lvReset=1};
 function addMig(from,fn){const prev=MIG[from];MIG[from]=prev?o=>{prev(o);fn(o)}:fn}
+/* v7.14 (7 -> 8): a régi, tömörítetlen visszaút-verem EGYSZER tömörül (ismételt tömörítés vándorolhatna – ezért nem minden betöltéskor) */
+MIG[7]=o=>{if(Array.isArray(o.tr)&&W.TPACK)try{TPACK.all(o.tr)}catch(e){}};
 function migrate(o,from){for(let v=from;v<VER;v++)if(MIG[v])MIG[v](o)}
 const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
  load(init,san){let raw=ls.get(KEY),obj=null,src='new';

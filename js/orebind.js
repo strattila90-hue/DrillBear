@@ -57,7 +57,10 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
  ok(){return ORB.ld>=OD.ATLAS.length},
  // Canvas2D (a Pixi-világ nélkül): a világ-kontextusban (1 m = K képpont, a kamera: cx, cy, rx, ry)
  c2d(x,cx,cy,rx,ry,K,w,h){if(!ORB.ok()||!(K>0))return 0;const n=ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K),O=OD.ORES;
-  for(let q=0;q<n;q++){const o=O[ORB.VO[q]],s=ORB.VS[q]*K,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K;x.drawImage(ORB.img[o[4]],o[5]*CP,o[6]*CP,CP,CP,X-s*.5,Y-s*.5,s,s)}return n},
+  /* v7.14: legalacsonyabb minőségen (THEMEDATA.LOQ) a zseb nagyobb és meleg peremet kap – a felskálázott képen is kiemelkedik */
+  const LQ=W.THEME&&THEME.lo&&THEME.lo()?W.THEMEDATA.LOQ:null,zf=LQ?LQ.POCK:1;if(LQ){x.strokeStyle=LQ.RIM}
+  for(let q=0;q<n;q++){const o=O[ORB.VO[q]],s=ORB.VS[q]*K*zf,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K;x.drawImage(ORB.img[o[4]],o[5]*CP,o[6]*CP,CP,CP,X-s*.5,Y-s*.5,s,s);
+   if(LQ&&s>=3){x.lineWidth=Math.max(1,s*LQ.RIM_W);x.beginPath();x.arc(X,Y,s*.5,0,6.2832);x.stroke()}}return n},
  /* v7.10: fényudvar a sötétség fölött (index.html, a fények után, „lighter” keveréssel): a távoli, kis zseb is kivehető.
     Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog (Nyugodt kép mellett is ugyanaz). Nincs foglalás:
     a meleg folt egyszer készül (gsp). */

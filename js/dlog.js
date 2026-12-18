@@ -6,7 +6,10 @@
    A képkockánkénti figyelés (poll) primitív értékeket hasonlít össze – nem foglal. */
 (function(W){
 'use strict';
-const D=W.DLOGDATA||{N:2048,SN:160,HITCH_MS:50,FPS_LOW:50,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000};
+/* v7.14: az fps-határ a cél képfrissítéshez igazodik (FPS_FRAC × cél: 120 -> 100, 60 -> 50, 30 -> 25); a cél a képkocka-korlát (MOB.fps),
+   korlát nélkül (0 = a kijelző saját frissítése) a mért legjobb 1 mp-es ablak, 30-asra kerekítve (legalább 60).
+   PROF_*: fps-esésnél önműködő 3 mp-es alrendszer-bontás (FPR), legfeljebb PROF_GAP_MS-onként; a Diagnosztika (c) mérése alatt nem indul. */
+const D=W.DLOGDATA||{N:2048,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
@@ -17,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -25,12 +28,12 @@ MSG[C_.GSTATE]=['Pixi-állapot: {s}','Pixi state: {s}'];
 MSG[C_.GAPH]=['Motorválasztó fázis: {a} ({s})','Engine chooser phase: {a} ({s})'];
 MSG[C_.GADEC]=['Motorválasztás eredménye: {s}','Engine decision: {s}'];
 MSG[C_.HITCH]=['Akadás: {a} ms-os képkocka{b}','Hitch: {a} ms frame{b}'];
-MSG[C_.FPS]=['Fps-esés: {a} fps (1 mp átlag){s}','Fps drop: {a} fps (1 s average){s}'];
+MSG[C_.FPS]=['Fps-esés: {a} fps (1 mp átlag, cél {b}){s}','Fps drop: {a} fps (1 s average, target {b}){s}'];
 MSG[C_.RS]=['Felbontás-lépcső: {b} -> {a}','Resolution step: {b} -> {a}'];
 MSG[C_.LR]=['30 fps-es szint: {b} -> {a}','30 fps level: {b} -> {a}'];
 MSG[C_.Q]=['Grafikai minőség: {b} -> {a}','Graphics quality: {b} -> {a}'];
 MSG[C_.ERR]=['HIBA: {s}{a}','ERROR: {s}{a}'];
-MSG[C_.TURN]=['Fordulás: {s} {a}','Turn: {s} {a}'];
+MSG[C_.TURN]=['Fordulás: {s} {a}{b}','Turn: {s} {a}{b}'];
 MSG[C_.CAVE]=['Barlang: {s} (#{a}, {b} m)','Cave: {s} (#{a}, {b} m)'];
 MSG[C_.GRAV]=['Gravitáció: {s} ({a} m, {b} m/s)','Gravity: {s} ({a} m, {b} m/s)'];
 MSG[C_.MODEL]=['Gépkép: {s}','Machine look: {s}'];
@@ -43,6 +46,10 @@ MSG[C_.EMEM]=['Motor-emlék: {s}','Engine memory: {s}'];
 MSG[C_.VIEW]=['Állapot: {s} ({a} m)','State: {s} ({a} m)'];
 MSG[C_.PREWARM]=['Előre-építés: {s} ({a} m, {b} ms)','Prewarm: {s} ({a} m, {b} ms)'];
 MSG[C_.NOTE]=['{s}','{s}'];
+MSG[C_.LOST]=['GÉPVESZTÉS ({a} m): {s}','MACHINE LOST ({a} m): {s}'];
+MSG[C_.PROF]=['Képkocka-bontás ({s}): {a} fps, JS {b} ms/képkocka','Frame breakdown ({s}): {a} fps, JS {b} ms/frame'];
+MSG[C_.PROFU]=['   · {s}: {a} ms/képkocka','   · {s}: {a} ms/frame'];
+MSG[C_.ARRIVE]=['Érkezés a felszínre: leghosszabb képkocka {a} ms ({b} képkocka mérve)','Arrival at the surface: longest frame {a} ms ({b} frames measured)'];
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
 const DLOG={C:Object.freeze(C_),N,
@@ -63,12 +70,14 @@ const DLOG={C:Object.freeze(C_),N,
  // --- szöveg (csak másoláskor) ---
  p2(v){return(v<10?'0':'')+v},
  clock(ms){const d=new Date(DLOG.w0+ms),p=DLOG.p2,m=d.getMilliseconds();return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+'.'+(m<10?'00':m<100?'0':'')+m},
- since(ms){const s=Math.max(0,ms)/1e3,m=Math.floor(s/60),r=s-m*60;return '+'+(m<10?'0':'')+m+':'+(r<10?'0':'')+r.toFixed(1)},
+ /* v7.14: tizedmásodpercre kerekítve egész számokkal (a régi „+03:010.0” / „+00:60.0” hiba nélkül); 100 perc fölött is helyes */
+ since(ms){const ds=Math.round((ms>0&&isFinite(ms)?ms:0)/100),m=Math.floor(ds/600),r=ds-m*600,sc=Math.floor(r/10);return '+'+(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc+'.'+(r-sc*10)},
  span(ms){const s=Math.round(Math.max(0,ms)/1e3),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=DLOG.p2;return(h?h+':'+p(m):String(m))+':'+p(r)},
  num(v){return!isFinite(v)?'?':Math.abs(v)>=100||v===Math.round(v)?String(Math.round(v)):v.toFixed(Math.abs(v)<1?2:1)},
  line(k,en){const j=DLOG.at(k),m=MSG[C[j]]||['#{a}','#{a}'],s=STR[X[j]]||'',ci=en?1:0;let a=DLOG.num(A[j]);
   let b=DLOG.num(B[j]);if(C[j]===C_.HITCH)b=B[j]>1?(en?' (worst of '+Math.round(B[j])+' within 1 s)':' (a legnagyobb '+Math.round(B[j])+' közül, 1 mp-en belül)'):'';
-  if(C[j]===C_.ERR)a=A[j]>1?' (x'+Math.round(A[j])+')':'';else if(C[j]===C_.TURN)a=A[j]?LAB.ev[ci]:LAB.end[ci];
+  if(C[j]===C_.ERR)a=A[j]>1?' (x'+Math.round(A[j])+')':'';else if(C[j]===C_.TURN){a=A[j]?LAB.ev[ci]:LAB.end[ci];b=!A[j]&&B[j]>0?(en?' – '+Math.round(B[j])+' state changes merged':' – '+Math.round(B[j])+' állapotváltás összevonva'):''}
+  else if(C[j]===C_.FPS)b=DLOG.num(B[j]);
   else if(C[j]===C_.FPS&&!s)a=DLOG.num(A[j]);
   return '['+DLOG.clock(T[j])+'] '+DLOG.since(T[j])+'  '+m[ci].replace('{a}',a).replace('{b}',b).replace('{s}',s)},
  text(en){if(en==null)en=DLOG.en();const L=(h,e)=>en?e:h,d=DLOG.dur(),o=[];
@@ -78,9 +87,21 @@ const DLOG={C:Object.freeze(C_),N,
   o.push(L('Bejegyzések: ','Entries: ')+DLOG.n+(DLOG.drop?L(' (a legrégebbi ',' (oldest ')+DLOG.drop+L(' felülírva)',' overwritten)'):'')+' / '+N);
   let g='';try{const G=W.GFX;g=(G?G.active+'/'+G.state:'?')+(W.Gov?' rs '+Gov.rs+' lr '+Gov.lr+' q '+Gov.q:'')+(W.DBG?' · '+Math.round(DBG.fps)+' fps':'')}catch(e){}
   o.push(L('Most: ','Now: ')+g);
+  {const tc=DLOG.turns();o.push(L('Fordulások: ','Turns: ')+'ARC '+tc[0]+' · GRID '+tc[1]+' · PIVOT '+tc[2]+L(' (összevont állapotváltás: ',' (merged state changes: ')+tc[3]+')')}
   o.push(L('(Személyes adatot nem tartalmaz.)','(Contains no personal data.)'));o.push('');
   for(let k=0;k<DLOG.n;k++)o.push(DLOG.line(k,en));return o.join('\n')},
  en(){try{return!!(W.I18N&&I18N.lang==='en')}catch(e){return false}},
+ // v7.14: a fordulások összesítője: [ARC, GRID, PIVOT indulások, összevont állapotváltások] (csak másoláskor számol)
+ turns(){const o=[0,0,0,0],a=intern('ARC'),g=intern('GRID'),p=intern('PIVOT');for(let k=0;k<DLOG.n;k++){const j=DLOG.at(k);if(C[j]!==C_.TURN)continue;if(A[j]){if(X[j]===a)o[0]++;else if(X[j]===g)o[1]++;else if(X[j]===p)o[2]++}else o[3]+=B[j]}return o},
+ // v7.14: a cél képfrissítés (fps) – a képkocka-korlát, vagy korlát nélkül a mért legjobb ablak (legalább 60)
+ target(){let f=60;try{if(W.MOB&&MOB.fps)f=MOB.fps()}catch(e){}if(f>0)return f;const h=DLOG.P.hz;return h>=60?h:60},
+ // v7.14: gépvesztés (index.html strand) – ritka esemény, a szöveg az ok
+ lost(why,d){DLOG.add(C_.LOST,Math.round(+d||0),0,String(why||'?'))},
+ // v7.14: fps-esésnél önműködő képkocka-bontás (FPR) – indítás / zárás és naplózás
+ profStart(t){const F=W.FPR,P=DLOG.P;if(!F||F.on||P.pe>0||(W.DIAG&&DIAG.busy)||t-P.pt<D.PROF_GAP_MS&&P.pt>0)return false;try{F.start();P.pe=t+D.PROF_MS;P.pt=t;return true}catch(e){return false}},
+ profEnd(){const F=W.FPR,P=DLOG.P;P.pe=0;if(!F||(W.DIAG&&DIAG.busy))return;/* közben a Diagnosztika átvette a profilozót: az övé marad */let r=null;try{r=F.stop()}catch(e){r=null}if(!r)return;
+  for(const key of['fall','other']){const q=r[key];if(!q||!(q.frames>0))continue;DLOG.add(C_.PROF,Math.round(q.fps*10)/10,Math.round(q.jsMs*10)/10,key==='fall'?'zuhanás/falling':'egyéb/other');
+   DLOG.add(C_.PROFU,Math.round(q.waitMs*10)/10,0,'GPU / böngésző / várakozás – GPU / browser / wait');const tp=q.top||[];for(let i=0;i<tp.length&&i<D.PROF_TOP;i++)DLOG.add(C_.PROFU,Math.round(tp[i].ms*100)/100,0,tp[i].k)}},
  copy(btn){const txt=DLOG.text(),en=DLOG.en(),ok=()=>{if(btn)btn.textContent=en?'Copied':'Másolva'},bad=()=>{if(btn)btn.textContent=en?'Cannot copy – select the text':'Nem másolható – jelöld ki a szöveget'};
   const fb=()=>{const d=W.document;try{const ta=d.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0';d.body.appendChild(ta);ta.select();const r=d.execCommand&&d.execCommand('copy');ta.remove();if(r)ok();else bad()}catch(e){bad()}};
   try{const c=W.navigator&&W.navigator.clipboard;if(c&&c.writeText)c.writeText(txt).then(ok,fb);else fb()}catch(e){fb()}return txt},
@@ -96,31 +117,31 @@ const DLOG={C:Object.freeze(C_),N,
   bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
  setHTML(){return '<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="DLOG.show()">{i:clip} Diagnosztikai napló (megnyitás, másolás)</button>'},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
- P:{ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:''},
+ P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:''},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
-  if(P.lt>0){const dt=t-P.lt;if(dt>=D.GAP_MS){/* szünet: nem akadás */}else if(dt>D.HITCH_MS)DLOG.hitch(dt,t);
-   if(dt<D.GAP_MS){P.fn++;P.fw+=dt;if(P.fw>=D.FPS_WIN_MS){const f=1e3*P.fn/P.fw;if(f<D.FPS_LOW&&t-P.fl>=D.FPS_GAP_MS){P.fl=t;DLOG.add(C_.FPS,Math.round(f),0,'')}P.fn=0;P.fw=0}}}
-  P.lt=t;
+  if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
+   if(dt<D.GAP_MS){P.fn++;P.fw+=dt;if(P.fw>=D.FPS_WIN_MS){const f=1e3*P.fn/P.fw,hz=Math.round(f/30)*30;if(hz>P.hz&&hz<=240)P.hz=hz;const tg=DLOG.target();
+    if(f<tg*D.FPS_FRAC&&t-P.fl>=D.FPS_GAP_MS){P.fl=t;DLOG.add(C_.FPS,Math.round(f),tg,'');DLOG.profStart(t)}P.fn=0;P.fw=0}}}
+  P.lt=t;if(P.pe>0&&t>=P.pe)DLOG.profEnd();
   const G=W.GFX;if(G){if(G.active!==P.ga){P.ga=G.active;DLOG.add(C_.ENGINE,0,0,G.active+(G.reason?' ('+G.reason+')':''))}
    if(G.state!==P.gs){P.gs=G.state;DLOG.add(C_.GSTATE,0,0,G.state)}}
-  const GA=W.GA;if(GA){if(GA.ph!==P.gph){P.gph=GA.ph;DLOG.add(C_.GAPH,GA.ph,0,GA.ph===0?'figyel/watch':GA.ph===1?'összevetés/probe':'kész/done')}
-   if(GA.res&&GA.res!==P.res){P.res=GA.res;DLOG.add(C_.GADEC,0,0,GA.res)}}
   const V=W.Gov;if(V){if(V.rs!==P.rs){if(P.rs>=0||V.rs)DLOG.add(C_.RS,V.rs,P.rs<0?0:P.rs,'');P.rs=V.rs}
    if(V.lr!==P.lr){if(P.lr>=0||V.lr)DLOG.add(C_.LR,V.lr,P.lr<0?0:P.lr,'');P.lr=V.lr}
    if(V.q!==P.q){if(P.q>=0)DLOG.add(C_.Q,V.q,P.q,'');P.q=V.q}}
   const B=W.DBG;if(B&&B.err&&B.err!==P.err){P.err=B.err;DLOG.err(B.err)}
   const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
-  const ar=W.ARC&&ARC.pl?1:0;if(ar!==P.arc){P.arc=ar;DLOG.add(C_.TURN,ar,0,'ARC')}
-  const gn=W.GRN&&GRN.act?1:0;if(gn!==P.grn){P.grn=gn;DLOG.add(C_.TURN,gn,0,'GRID')}
+  /* v7.14: fordulás közben az állapot (L/D) váltakozása nem kerül külön sorba – a fordulás végén egy számláló (b) jelzi */
+  const ar=W.ARC&&ARC.pl?1:0;if(ar!==P.arc){P.arc=ar;DLOG.add(C_.TURN,ar,ar?0:P.vc,'ARC');if(!ar)P.vc=0}
+  const gn=W.GRN&&GRN.act?1:0;if(gn!==P.grn){P.grn=gn;DLOG.add(C_.TURN,gn,gn?0:P.vc,'GRID');if(!gn)P.vc=0}
   const pv=W.GRN&&GRN.piv?1:0;if(pv!==P.piv){P.piv=pv;DLOG.add(C_.TURN,pv,0,'PIVOT')}
   const cg=W.CAVG;if(cg){const c=cg.cid|0;if(c!==P.cave){DLOG.add(C_.CAVE,c||P.cave,Math.round(S_.depth||0),c?cg.ct+' be/enter':'ki/exit');P.cave=c}}
   const fl=(W.NET&&NET.falling?1:0)|(cg&&cg.fall?2:0)|(cg&&cg.sink?4:0);if(fl!==P.fall){
    DLOG.add(C_.GRAV,Math.round(S_.depth||0),W.NET?Math.round((NET.vz||0)*10)/10:0,fl&2?'barlangi esés/cave fall':fl&4?'süllyedés tóban/lake sink':fl&1?'zuhanás/fall':P.fall?'földet ért/landed':'nyugalom/rest');P.fall=fl}
-  const gm=W.GM2?GM2.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':gm===1?'festett/painted (Canvas2D)':'régi rajz/legacy drawing')}
+  const gm=W.GMACH?GMACH.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':'régi rajz/legacy drawing')}
   const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&mv.u3>.001?1:0;if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
   const h=S_.u?S_.u.h|0:0;if(h!==P.h){if(P.h>=0)DLOG.add(C_.ARMOR,h,P.h,'');P.h=h}
-  if(S_.st!==P.st){P.st=S_.st;DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st))}}
+  if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st))}}
 };
 DLOG.add(C_.START,0,0,'');
 W.DLOG=DLOG;

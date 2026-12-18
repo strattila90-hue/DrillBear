@@ -16,6 +16,7 @@ const md=(a,m)=>m>0?((a%m)+m)%m:0;
 const CT=['art','fun','lake','cry','ali','hell'];
 const GW={
  on:false,cav:false,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
+ pf:1,wa:1,wd:1,/* v7.14: alacsony minőségű látványprofil: mintalépték, falerősség, falsötétítés */
  s:1,az:1,tx:0,ty:0,ox:0,oy:0,ppm:1,top:0,Wd:0,Hd:0,
  band:[],base:[],bs:[],pP:[],bc:new Int32Array(16),coreF:null,vC:[],vM:[],vP:[],wP:[],cave:null,ce:[],cvT:0,
  CN:0,CI:new Array(64).fill(null),CX:new Float64Array(64),CD:new Float64Array(64),CRX:new Float32Array(64),CRY:new Float32Array(64),CK:new Uint8Array(64),
@@ -66,6 +67,8 @@ const GW={
   GW.s=s;GW.az=az;GW.tx=tx;GW.ty=ty;GW.ppm=ppm;GW.ox=ox;GW.oy=oy;
   const calm=!!(W.CALM&&CALM.on());GW.t+=Math.min(Math.max(+dt||0,0),D.DT_MAX)*(calm?D.CALM_RATE:1);
   const SM=P.SCALE_MODES,tv=W.GTX.ver,hdc=hd!==GW.hd;
+  /* v7.14: legalacsonyabb minőség – nagyobb kőzetminta, erősebb járatfal (THEMEDATA.LOQ); a réteghatárok és a világ-méretek nem változnak */
+  const LQ=W.THEME&&THEME.lo&&THEME.lo()?W.THEMEDATA.LOQ:null;GW.pf=LQ?LQ.PAT:1;GW.wa=LQ?LQ.WALL_A:1;GW.wd=LQ?LQ.WALL_DK:1;
   // 1) rétegsávok – közös, kerekített élek
   const top=Math.max(0,Math.round(oy));GW.top=top;let nb=0;
   for(let li=0;li<GW.band.length&&li<LY.length;li++){const B=GW.band[li],l=LY[li],a=Math.min(Hd,Math.max(top,Math.round(oy+l[1]*ppm))),b=Math.min(Hd,Math.max(top,Math.round(oy+l[2]*ppm)));
@@ -76,7 +79,7 @@ const GW={
    if(B.texture!==e.tex){B.texture=e.tex}
    if((hdc||tv!==GW.tv)&&!e.real&&e.tex.baseTexture)e.tex.baseTexture.scaleMode=hd?SM.NEAREST:SM.LINEAR;
    B.visible=true;B.x=0;B.y=a;B.width=Wd;B.height=b-a;nb++;
-   let k,tw;if(e.real){k=ppm/D.PPM;tw=e.tex.width*k}else{k=s*az/((e.tex.width||1)/(e.tw||320));tw=e.tw*s*az}
+   let k,tw;if(e.real){k=ppm/D.PPM;tw=e.tex.width*k}else{k=s*az/((e.tex.width||1)/(e.tw||320));tw=e.tw*s*az}k*=GW.pf;tw*=GW.pf;
    B.tileScale.set(k,k);B.tilePosition.set(Math.round(md(ox,tw)),Math.round(md(oy-a,tw)));
    if(li===D.CORE_LI){if(!B.filters)B.filters=[GW.coreF];W.GFL.set(GW.coreF,ox,oy,ppm,GW.t,0,1,W.GTX.get('noise').tex)}}
   GW.n.band=nb;
@@ -92,8 +95,10 @@ const GW={
   G.lay.fx.visible=false;G.app.renderer.render(G.root);G.frames++;
   const t0=GW.now();x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();
   GW.on=true;GW.cav=true;GW.slowAdd(GW.now()-t0);return true},
+ /* v7.14: szín (0xRRGGBB) sötétítése f-szeresre – egész műveletek, nincs foglalás */
+ dk(c,f){if(!(f<1)||!(f>=0))return c;return(((c>>16&255)*f)<<16)|(((c>>8&255)*f)<<8)|((c&255)*f|0)},
  now(){return W.performance&&performance.now?performance.now():Date.now()},
- // a beillesztés idejének mozgóátlaga; tartósan lassú eszközön (CPU-s visszaolvasás) a Canvas2D veszi át, az ok a beállításokban látszik
+ // a beillesztés idejének mozgóátlaga (Diagnosztika; v7.14: csak mérés)
  // lassú eszköz: a képkocka összes beillesztési ideje (világ + gép, slowAdd) a következő képkocka elején számít (slowTick)
  slowAdd(ms){if(ms>=0&&ms<1e6)GW.sa+=ms},
  slowTick(){const ms=GW.sa;GW.sa=0;if(ms>0)GW.slow(ms)},
@@ -101,8 +106,7 @@ const GW={
  slow(ms){if(!(ms>=0))return;const v=(W.GTX?GTX.ver:0)+(W.GMACH?GMACH.ver:0);if(v!==GW.sv){GW.sv=v;GW.sw=D.SLOW_WARM}
   if(GW.sw>0){GW.sw--;return}const d=W.document;if(d&&d.hidden)return;
   const q=ms<D.SLOW_CLAMP_MS?ms:D.SLOW_CLAMP_MS;GW.bn++;GW.bl=GW.bn===1?q:GW.bl+(q-GW.bl)*D.SLOW_K;if(GW.bn<D.SLOW_N)return;
-  if(GW.bl>GW.slowMs)GW.bh++;else if(GW.bl<GW.slowMs*D.SLOW_LO)GW.bh=0;
-  if(GW.bh>=D.SLOW_HOLD&&W.GFX&&GFX.state==='run'){const r='slow: '+GW.bl.toFixed(1)+' ms';GW.bn=0;GW.bl=0;GW.bh=0;GFX.fail(r)}},
+  /* v7.14: csak mérés (Diagnosztika) – lassúság miatt nincs motorváltás (a Canvas2D játékmotor megszűnt) */},
  // 2. menet: a barlangok (fal + tó/láva) – a js/caves.js rajza előtt hívódik, így a rétegzettség, a kőtömbök és a járatok
  // fölé, a barlangdíszek (cseppkő, kristály, kapu) alá kerülnek – ugyanaz a sorrend, mint a Canvas2D úton
  cavePass(x){const G=W.GFX;if(!GW.on||GW.n.cave<1||!G||G.state!=='run'||!G.app||!x)return false;const L=G.lay;
@@ -131,8 +135,8 @@ const GW={
  walls(LY,St,K,top){const p=GW.wP;for(let i=0;i<p.length;i++)p[i].visible=false;const tn=St&&St.tn;if(!tn||!tn.length){GW.n.wall=0;return}
   const T=W.GTX.get('wall'),tex=T.tex,tw=tex.width||128,th=tex.height||256,ppm=GW.ppm,ox=GW.ox,oy=GW.oy,pk=ppm/K,Wd=GW.Wd,Hd=GW.Hd,
    wIn=(D.TUN_HALF-D.WALL_IN)*pk,wid=(D.WALL_IN+D.WALL_W)*pk,sc=wid/tw,L=th*sc,TN=W.TNL;if(wid<1){GW.n.wall=0;return}let u=0;
-  for(let q=0;q<tn.length&&u+1<p.length;q++){const t=tn[q];if(!t)continue;const x1=ox+t[0]*ppm,y1=oy+t[1]*ppm,x2=ox+t[2]*ppm,y2=oy+t[3]*ppm,al=(TN&&TN.fade?TN.fade(t):1)*D.WALL_A;if(!(al>0))continue;
-   const md2=(t[1]+t[3])*.5,c=GW.lyTint(LY,md2);
+  for(let q=0;q<tn.length&&u+1<p.length;q++){const t=tn[q];if(!t)continue;const x1=ox+t[0]*ppm,y1=oy+t[1]*ppm,x2=ox+t[2]*ppm,y2=oy+t[3]*ppm,al=Math.min(1,(TN&&TN.fade?TN.fade(t):1)*D.WALL_A*GW.wa);if(!(al>0))continue;
+   const md2=(t[1]+t[3])*.5,c=GW.dk(GW.lyTint(LY,md2),GW.wd);
    if(t[1]===t[3]){if(y1<top-wid-wIn||y1>Hd+wid+wIn)continue;const a=Math.max(-wid,Math.min(x1,x2)),b=Math.min(Wd+wid,Math.max(x1,x2));if(b-a<1)continue;
     let v=p[u++];GW.ws(v,tex,a,y1-wIn,-Math.PI/2,b-a,sc,md(ox-a,L),c,al,wid);v=p[u++];GW.ws(v,tex,b,y1+wIn,Math.PI/2,b-a,sc,md(b-ox,L),c,al,wid)}
    else if(t[0]===t[2]){if(x1<-wid-wIn||x1>Wd+wid+wIn)continue;const a=Math.max(top,Math.min(y1,y2)),b=Math.min(Hd+wid,Math.max(y1,y2));if(b-a<1)continue;
