@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.15 – Faster deep falls, honest quality steps, machine-loss causes
+
+- Deep underground, the still parts of the picture (rock layering, rock blocks, ledges, mineral pockets, embedded details and tunnel walls) are now drawn once into world-anchored tiles and reused every frame, instead of being redrawn from thousands of drawing commands. The image is the same; falling and driving deep should cost much less per frame. Near the surface, in hills and in Turbo the old drawing runs as before.
+- The automatic quality governor now follows your frame-rate target: with "Display refresh" on a 120 Hz screen, 55 fps counts as slow and 125 fps as fast (before, everything above 57 fps counted as fast). The saver level (30 fps drawing) only switches on with the automatic frame-rate setting, and the log now says so.
+- Diagnostic log: when the machine explodes (impact, heat and pressure, lava) the loss and its cause are logged, with the impact speed and the armour's tolerance; landing lines show the real impact speed.
+
 ## v7.14 – PixiJS only, sharper low quality, cleaner tunnels
 
 - The game now draws with PixiJS (WebGL) only. The automatic engine switch, the Canvas2D fallback engine and the manual engine override are gone, and so is the Classic theme: everyone gets the Diorama look. Old engine and theme settings are cleared once at start; saves are unchanged.

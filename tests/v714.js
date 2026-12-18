@@ -108,7 +108,7 @@ t('fps-esésnél önműködő 3 mp-es képkocka-bontás (FPR): bejegyzés helyze
  {const ps=D.poll.toString(),fr=ps.slice(0,ps.indexOf('const G=W.GFX'));noGC(fr.replace(/DLOG\.add\([^)]*\)/g,''),'poll (képkocka-idő, fps-határ, bontás-zárás)');noGC(D.target.toString(),'target')}});
 t('gépvesztés és oka, érkezési képkocka (valódi képkocka-idő), fordulás közbeni állapotváltás összevonva + fordulás-összesítő sor',()=>{
  const g=boot(),D=g.sb.DLOG,S=g.T.S;D.clear();D.lost('Elfogyott az üzemanyag.',1234.4);ok(/GÉPVESZTÉS \(1234 m\): Elfogyott az üzemanyag\./.test(D.text(false)));ok(/MACHINE LOST \(1234 m\)/.test(D.text(true)));
- ok(/function strand\(why\)\{if\(window\.DLOG\)try\{DLOG\.lost\(why,S\.depth\)\}/.test(rd('index.html')),'strand bekötve');
+ ok(/function strand\(why\)\{if\(window\.DLOG\)try\{DLOG\.lost\(why,S\.depth,DLOG\.kind\(why\)\)\}/.test(rd('index.html')),'strand bekötve (v7.15: az ok kategóriájával)');
  const W=g.sb.SWARM;ok(/DLOG\.P\.dt>0\?DLOG\.P\.dt:0/.test(rd('js/surfwarm.js'))&&!/DBG\.raw/.test(rd('js/surfwarm.js').replace(/\/\*[\s\S]*?\*\//g,'')),'érkezés: valódi képkocka-idő');
  D.clear();let tt=1e6;D.P.lt=0;S.st='idle';D.poll(tt+=16);g.sb.ARC.pl={legs:[['L',1]],i:0,rem:1};for(let i=0;i<10;i++){S.st=i%2?'L':'D';D.poll(tt+=16)}g.sb.ARC.pl=null;S.st='L';D.poll(tt+=16);
  const s=D.text(false);ok(/Fordulás: ARC vége – 10 állapotváltás összevonva/.test(s),s.split('\n').slice(7).join(' | '));ok(/Fordulások: ARC 1 · GRID 0 · PIVOT 0 \(összevont állapotváltás: 10\)/.test(s));

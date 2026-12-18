@@ -64,7 +64,7 @@ t('rajz: látható zsebek előre lefoglalt tömbökben (noGC), korlátos darabsz
  eq(ORB.vis(0,0,0,10),0);eq(ORB.vis(NaN,1,0,1),0);eq(ORB.vis(-1e6,1e6,0,1e6),0,'túl nagy ablak: semmi');
  noGC(ORB.vis.toString(),'ORB.vis');noGC(ORB.c2d.toString(),'ORB.c2d');noGC(sb.PK.cell.toString(),'PK.cell');noGC(sb.PK.dseg.toString(),'PK.dseg');noGC(sb.GW.pockets.toString(),'GW.pockets');
  const w=rd('js/gfxworld.js');ok(w.indexOf('GW.veins(LY,Wd,Hd,top);')<w.indexOf('GW.pockets(Wd,Hd,top,hd);'));ok(w.includes('!hd&&O.pixi('));
- const h=rd('index.html');ok(h.includes('if(window.ORB&&(!gwOn||wbx))try{ORB.c2d(x,cx,cy,rx,ry,K,w,h)}'));
+ const h=rd('index.html');ok(h.includes('if(window.ORB&&(!gwOn||wbx)&&!wchB)try{ORB.c2d(x,cx,cy,rx,ry,K,w,h)}'),'v7.15: a B-darabkészletnél a sütött kép adja');
  // Canvas2D: a betöltött atlaszból rajzol (cellánként 256 px)
  const calls=[];ORB.ld=3;ORB.img=[{a:0},{a:1},{a:2}];const x={drawImage:(...a)=>calls.push(a)};const k=ORB.c2d(x,180,200,0,100,15,360,420);eq(calls.length,k);
  for(const c of calls){ok(c[1]%256===0&&c[2]%256===0&&c[3]===256&&c[4]===256);ok(c[7]>0&&c[7]===c[8])}
