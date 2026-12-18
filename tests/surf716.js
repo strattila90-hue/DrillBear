@@ -29,4 +29,12 @@ t('Diagnosztika (f) öblítő bontás: módként indítható, a mérés alatt ö
  const g=boot(),D=g.sb.DIAG,F=g.sb.FPR;ok(D.mname('flush','hu').includes('Öblítő'));ok(D.mname('flush','en').includes('Flushed'));
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../js/diag.js','utf8');ok(/data-m="flush"/.test(src)&&/flush:60000/.test(src));
  F.fl=true;F.fx={getImageData(){}};D.cancel();ok(F.fl===true||F.fl===false);vm.runInContext("DIAG.arm('flush')",g.sb);D.cancel();ok(F.fl===false&&F.fx===null,'leállításkor kikapcsol')});
+t('fúrófej: nincs repedés (a sérülés-rajzban nincs izzó repedés és hiányzó darab), csiszolt fém térhatás: árnyalás (MULTIPLY) + fényél (ADD) a kúp alakjára sütve, egyszer, újrahasznált vásznakkal',()=>{
+ const fs=require('fs'),dm=fs.readFileSync(__dirname+'/../js/damage.js','utf8'),gm=fs.readFileSync(__dirname+'/../js/gfxmach.js','utf8');
+ ok(!/repedt|crk/.test(dm),'damage.js: nincs fej-repedés');ok(/cs\.blendMode=P\.BLEND_MODES\.MULTIPLY/.test(gm)&&/gl\.blendMode=P\.BLEND_MODES\.ADD/.test(gm)&&/GMACH\.shade\(\)/.test(gm));
+ const g=boot(),D=g.sb.GMDATA,G=g.sb.GMACH;for(const k of['HEAD_SHADE','HEAD_GLOSS']){const a=D[k];ok(Array.isArray(a)&&a.length>2,k);for(let i=0;i<a.length;i++){ok(a[i][1]>=0&&a[i][1]<=1,k+' érték');ok(a[i][0]>=0&&a[i][0]<=1&&(!i||a[i][0]>a[i-1][0]),k+' növekvő')}}
+ ok(D.HEAD_BASE_SH[1]>0&&D.HEAD_BASE_SH[1]<1&&D.HEAD_TIP_GL[1]>=0&&D.HEAD_TIP_GL[1]<=1);
+ eq(G.shade(),false,'Pixi nélkül nem sül, nem dob');
+ const tx=s=>({src:s,baseTexture:{n:0,update(){this.n++}}});G.P={Texture:{from:tx}};G.T.cone={src:{width:192,height:192},tex:null};let ok1=false;try{ok1=G.shade()}catch(e){ok1='hiba: '+e.message}
+ if(ok1===true){const t0=G.ht[0],c0=G.hc[0];ok(t0&&G.ht[1]);G.shade();ok(G.ht[0]===t0&&G.hc[0]===c0,'újrasütéskor ugyanaz a textúra/vászon');eq(t0.baseTexture.n,1,'frissítés')}else ok(ok1===false,String(ok1))});
 };

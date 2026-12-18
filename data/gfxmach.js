@@ -39,6 +39,12 @@ W.GMDATA=F({
  IDLER_R_M:.45,IDLER_ROT_M:.46,   // vezetőkerék (elöl): a lánc ívének sugara; forgás: trk / 0,46 rad
  // fej (js/vart.js head doboz; a löket a gép x tengelyén tolja)
  HEAD_X0:-1.75,HEAD_Y0:-2,HEAD_W:2.45,HEAD_H:4,
+ // csiszolt fém térhatás (a kúp alakjára sütve, betöltéskor): a fej tengelye x, a keresztmetszet y (0 fent .. 1 lent);
+ // árnyalás (MULTIPLY, fényerő 0..1, felülről jövő fény hengeres profillal), fényél (ADD, átlátszatlanság), tő-árnyék a kúp alapján
+ HEAD_SHADE:[[0,.38],[.12,.85],[.27,1],[.45,.88],[.68,.55],[.88,.32],[1,.22]],
+ HEAD_GLOSS:[[0,0],[.19,0],[.26,.7],[.29,.9],[.33,.45],[.42,0],[.78,0],[.85,.16],[.9,0],[1,0]],
+ HEAD_BASE_SH:[.18,.55],    // a kúp tövénél (x 0..18%) sötétedés: hossz-arány, legnagyobb mélység
+ HEAD_TIP_GL:[.55,.35],     // a fényél a csúcs felé (x 55%-tól) halványul, a csúcson ennyi marad
  FLUTE_TILE_M:2,             // a horony-csempe magassága a fejen, m
  FLUTE_REV_PX:128,           // tilePosition.x = SPIN.ph / 2π · 128 (képpont)
  FLUTE_HALF_PX:16,           // fél horony-periódus a csempén (128 px = 4 periódus)

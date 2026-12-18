@@ -96,7 +96,7 @@ t('közös menet: ha a Pixi-gép rajzolt, a részecskék nem kapnak külön rend
  ok(GP.bx0<=100-3&&GP.bx1>=100+3&&GP.by0<=97&&GP.by1>=103,'képpont-téglalap');
  GP.grain(100,100,3,0,1,0);GM.drew=false;eq(GP.flush({x:r.x,w:1000}),true);eq(r.cnt.render,n0+1,'gép nélkül: saját menet');eq(GP.pend,false);
  const src=rd('js/gfxmach.js');ok(/G\.app\.renderer\.render\(GMACH\.top\)/.test(src)&&/FX\.merge\(G\.app\)/.test(src)&&/if\(mgd\)\{if\(FX\.bx0<x0\)x0=FX\.bx0;/.test(src)&&/GMACH\.drew=true;/.test(src),'GMACH.render: egy render a gép + részecske színpadra, uniós kivágás');
- eq((src.match(/drawImage\(/g)||[]).length,1,'a gépmenetben egyetlen beillesztés')});
+ eq((src.slice(src.indexOf(' render(x,m,T')).match(/drawImage\(/g)||[]).length,1,'a gépmenetben egyetlen beillesztés (a fej-árnyalás sütése betöltéskor, a menetén kívül)')});
 
 t('színek: a DFX rétegszíne rétegváltáskor szám lesz (#rrggbb, rgb()); hibás érték → alapszín; a szemcse alapszíne nem fekete',()=>{
  const GP=boot().sb.GFXP;eq(GP.num('#a0b0c0',1),0xa0b0c0);eq(GP.num('rgb(10, 20, 30)',1),0x0a141e);eq(GP.num('???',7),7);eq(GP.num(null,7),7);
