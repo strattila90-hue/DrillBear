@@ -29,8 +29,9 @@ W.GSDATA=F({
  SKY_PAD:8,                      // a beillesztett sáv alja a felszín alatt (képernyő-képpont)
  // ---- talaj, vágány, fenyők (méter) ----
  TURF_M:F([4.8,2.4]),TURF_GND_V:145/256,TURF_STEP_PX:6,MESH_MAX:640,TURF_NIGHT:'#3a4250',
- RAIL_M:.8,RAIL_TOP_M:.25,RAIL_X:F([10,700]),RAIL_NIGHT:'#4a505a',
- PINE_MAX:48,PINE_BASE_V:505/512,PINE_HK:1.1,PINE_AR:.5,
+ RAIL_M:.8,RAIL_TOP_M:.25,RAIL_X:F([10,800]),RAIL_NIGHT:'#4a505a',
+ PINE_MAX:48,PINE_FREE:F([-54,280]),// fenyő nélküli sáv (m): a bázis és a depólánc (= index.html fenyőciklus)
+ PINE_BASE_V:505/512,PINE_HK:1.1,PINE_AR:.5,
  // ---- bázis (méter, a műhely bal széle −46 m; a sütött képek felbontása a BAKE_PPM egyik lépcsője) ----
  BAKE_PPM:F([12,24,48,96]),// lépcsők: a legkisebb, ami ≥ a képernyő eszköz-px/m-e (legfeljebb 2× kicsinyítés -> éles felirat); zoomnál legfeljebb lépcsőnként sül újra
  BRICK_M:6,PANEL_M:4,LATTICE_M:F([2,4]),
@@ -45,8 +46,18 @@ W.GSDATA=F({
  // v7.16 F3b: a bázis sávjának 2D csempéi (render/surfbake.js): zóna (m; fenyő nélküli sáv), a látható tartomány a zóna széleitől
  // ennyi méterre maradjon (a szomszéd fenyők miatt), csempe-szélesség (eszköz-px), csempék száma, nagyítás-tűrés, ég- és talajtartalék (m),
  // a vonatképek fölötti tartalék a rakománynak (a kocsi magasságának arányában); K_REF: a világ px/m-e (index.html K)
- SBAKE:F({ZONE:F([-54,210]),EDGE_M:F([4,5]),MARGIN_PX:20,K_REF:10,TILE_PX:512,MAX_T:8,TOL:.08,UP_M:30,DN_M:2,UP_PAD:.5,TR_TOP:.5}),
- TRAIN:F({WL:3.4,LOCO_K:1.3,GAP:.15,HOME0:30,RUN:620,WHEEL_UP:.15,MAX:24,LOAD_W:.8,LOAD_C:'#c8a070'}),
+ SBAKE:F({ZONE:F([-54,280]),EDGE_M:F([4,5]),MARGIN_PX:20,K_REF:10,TILE_PX:512,MAX_T:8,TOL:.08,UP_M:30,DN_M:2,UP_PAD:.5,TR_TOP:.5}),
+ // v7.16 F4: olajtartály az SG-3 fúróállomás mellett (m): középvonal, átmérő, palásttest-magasság, kupola, talapzat; cső a kútfejhez (z, vastagság),
+ // töltőkar a vágány fölé; F5: a depólánc a meglévő épületek mögött, fizikai sorrendben: rakodógép -> garat -> szalag -> konténerudvar -> daru -> kocsik -> mozdony
+ OIL:F({X:49,D:3.4,H:5,DOME:.5,BASE:F([.3,.4]),C:'#9aa0a6',BAND:F([1.4,3.6]),BAND_C:'#c99a2e',RIB_C:'#6d7278',LAD:F([1.2,.35]),
+  PIPE:F([50.7,53,.6,.24]),PIPE_C:'#5d6268',VALVE_C:'#b8362c',ARM:F([51.4,3.2,1.6,.18]),BOX:F([46.4,7.2]),SIGN:.5}),
+ YARD:F({LD:F({X:192,BODY:F([-1.8,1.1,3.6,1.5]),CAB:F([-1.4,2.6,1.8,1.6]),WH:F([-1.1,1.3,.75]),ARM:F([1.4,1.6,3.3,.9]),BUCKET:F([3.1,.15,1.4,1.1]),C:'#d9a521',CAB_C:'#3d4249',WIN_C:'#8fb4c8'}),
+  HOP:F({X:199.5,TOP:4.8,W:3.6,NECK:1.1,Z_NECK:2.4,LEGS:F([-1.5,1.5]),C:'#7d838a',RIM_C:'#c99a2e'}),
+  BELT:F({X0:200.4,Z0:2,X1:215.2,Z1:8.3,TH:.32,LEGS:F([.3,.55,.8]),C:'#3b3f45',ROLL_C:'#8a9097'}),
+  CY:F({X0:214.6,BOX:F([6.06,2.59]),STACK:F([F([0,0,0]),F([0,1,1]),F([0,2,2]),F([6.3,0,3]),F([6.3,1,4]),F([12.6,0,1])]),COL:F(['#b0452f','#2f6d8a','#c58a2a','#4e7a3a','#7a7f86']),RIB:.45}),
+  CR:F({X0:234,X1:246,H:12.5,LEG:.6,BEAM:F([-1.5,15,1.1]),C:'#d4a017',TROL:F([241.5,1.8,.9]),HOOK_Z:5.2,LOAD_C:'#2f6d8a',SIGN:F([3.4,1,'#1e2127','#ffe28a'])}),
+  BAKE:F([F([188,26.5]),F([213.5,34])]),TOP:15}),
+ TRAIN:F({WL:3.4,LOCO_K:1.3,GAP:.15,HOME0:238,RUN:460,WHEEL_UP:.15,MAX:24,LOAD_W:.8,LOAD_C:'#c8a070'}),
  // a base_parts.png cellái: x, y, w, h (képpont), szélesség, magasság (m)
  PARTS:F({
   silo:F([2,2,262,422,4.346,7.0]),chimney:F([268,2,154,361,2.56,6.0]),boiler:F([426,2,397,287,6.6,4.771]),trafo:F([2,428,283,267,4.7,4.434]),

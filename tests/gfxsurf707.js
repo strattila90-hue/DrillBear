@@ -89,12 +89,12 @@ t('talaj/bázis-menet: egy render + egy beillesztés; gOn; a hálók a domborzat
  ok(B.B.ws.s.visible&&B.B.tank.s.visible&&B.B.trafo.s.visible,'épületek');near(B.B.ws.s.x,V.cx+(D.WS.X0-1)*V.K,1e-9);near(B.B.ws.s.y+B.B.ws.s.height,V.Ys,1e-9,'a talajon áll');
  B.ground(r.x,r.V({day:0}),false);ok(B.B.ws.s.tint<B.B.trafo.s.tint&&B.B.trafo.s.tint<0xffffff,'éjjel: a téglafal sötétebb, a fém épületek csak enyhén (mint a C2D)');
  ok(B.n.pine>0,'fenyők');ok(B.pine.slice(0,B.n.pine).every(s=>Number.isFinite(s.x)&&Number.isFinite(s.y)&&s.height>0));ok(B.pine.slice(B.n.pine).every(s=>!s.visible),'a maradék rejtve');
- const R=r.V({rx:60});B.ground(r.x,R,false);ok(B.rail.me.visible,'depóvágány 10–700 m');ok(B.car.some(c=>c.visible)||B.loco.visible,'vonat a depóban');
+ const R=r.V({rx:r.sb.GSDATA.TRAIN.HOME0+8});/* v7.16 F5: a vonat otthona a depóláncnál */B.ground(r.x,R,false);ok(B.rail.me.visible,'depóvágány');ok(B.car.some(c=>c.visible)||B.loco.visible,'vonat a depóban');
  const z=r.V({rx:3000});B.ground(r.x,z,false);eq(B.rail.me.visible,false,'a vágány 700 m-en túl nem látszik');
  eq(B.ground(r.x,r.V({Ys:-1000}),false),false,'a felszín a képen kívül: nincs menet');eq(S.gOn,false)});
 
 t('sütés: az épületek egyszer sülnek; újra csak lámpa-, szint- és nyelvváltáskor; a felirat kétnyelvű',()=>{
- const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
+ const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;r.sb.GYARD=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75; a v7.16 F4/F5 depólánc (GYARD) külön: Z108 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
  const rt=r.cnt.rt;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.3}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
  r.sb.SRF.on=()=>true;B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+1,'éjjel kigyúl a műhely ablaka: csak a műhely');
  r.sb.I18N.lang='en';B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+3,'nyelvváltás: műhely + tartály');ok(r.cnt.text.includes('DRILL UP WORKSHOP')&&r.cnt.text.includes('FUEL'),'angol felirat');

@@ -82,4 +82,22 @@ t('v7.16 F3 K3: a daru futómacskája és a torony csigasora áll (nincs időfü
  const fs=require('fs'),R=__dirname+'/../',pd=fs.readFileSync(R+'js/pad.js','utf8'),gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'js/rig.js','utf8');
  const fr=pd.slice(pd.indexOf(' front(V){'));ok(/on=false/.test(fr.slice(0,300))&&/sw=0/.test(fr),'daru parkol, nincs lengés');ok(!/PAD\._w/.test(pd),'nincs lengés-állapot');
  ok(/f=\.55\/\* v7\.16 K3/.test(gs),'Pixi csigasor fix');ok(/const tb=Y0-30-H\*\.55;/.test(rg),'C2D csigasor fix')});
+t('v7.16 F4/F5: olajtartály az SG-3 mellett, a depólánc fizikai sorrendben a meglévő épületek mögött (rakodógép -> garat -> szalag -> konténerudvar -> daru -> kocsik -> mozdony), fenyőmentes sáv, sütött zóna',()=>{
+ const g=boot(),D=g.sb.GSDATA,O=D.OIL,Y=D.YARD,T=D.TRAIN,GT=g.sb.GTDATA;ok(O&&Y&&g.sb.GYARD,'adat és modul');
+ const lab=GT.LAB.X+GT.LAB.BASE[0]+GT.LAB.BASE[1],rig=GT.RIG.X+GT.RIG.GND[0];ok(O.X-O.D/2>lab&&O.X+O.D/2<rig,'a tartály a labor és az SG-3 között: '+lab+' < '+O.X+' < '+rig);ok(O.PIPE[0]<=O.X+O.D/2+.01&&O.PIPE[1]>rig,'cső a kútfej-csarnokig');
+ const ld=Y.LD.X+Y.LD.BUCKET[0]+Y.LD.BUCKET[2],hp0=Y.HOP.X-Y.HOP.W/2,hp1=Y.HOP.X+Y.HOP.W/2,cy0=Y.CY.X0,cy1=Y.CY.X0+Math.max(...Y.CY.STACK.map(s=>s[0]))+Y.CY.BOX[0];
+ ok(Y.LD.X>=183,'a lánc az energiaközpont (161–183 m) mögött');ok(ld<hp0,'rakodógép -> garat');ok(Y.BELT.X0>=Y.HOP.X-Y.HOP.NECK/2&&Y.BELT.X0<=hp1,'a szalag a garat alól indul');
+ ok(Y.BELT.X1>=cy0&&Y.BELT.Z1>Y.CY.BOX[1]*3,'a szalag a konténerek fölé ér');ok(cy1<Y.CR.X0+Y.CR.LEG,'konténerudvar -> daru');ok(T.HOME0>=Y.CR.X0&&T.HOME0<Y.CR.X1,'a kocsik a daru alatt');
+ const N=3,pos=T.HOME0+(N+1)*T.WL;ok(pos>Y.CR.X1-2&&pos<=275,'mozdony elöl, kb. 260 m: '+pos);
+ for(let i=0;i<Y.BAKE.length;i++){const b=Y.BAKE[i];ok(b[1]>0&&b[1]*96<=4096,'szelet-szélesség a textúrakorlát alatt')}ok(Y.BAKE[0][0]<=Y.LD.X+Y.LD.BODY[0]&&Y.BAKE[1][0]+Y.BAKE[1][1]>=Y.CR.X0+Y.CR.BEAM[0]+Y.CR.BEAM[1],'a szeletek lefedik a láncot');
+ const Z=D.SBAKE.ZONE,PF=D.PINE_FREE;ok(PF[0]===Z[0]&&PF[1]===Z[1],'a sütött zóna = fenyőmentes sáv');ok(Z[1]>=pos+D.SBAKE.EDGE_M[1],'a mozdony a sütött zónán belül');
+ ok(T.HOME0+T.RUN+(T.MAX+1)*T.WL<=D.RAIL_X[1]+T.MAX*T.WL,'a vonat a vágányon indul');
+ const fs=require('fs'),R=__dirname+'/../',ix=fs.readFileSync(R+'index.html','utf8'),sw=fs.readFileSync(R+'sw.js','utf8'),gb=fs.readFileSync(R+'js/gfxbase.js','utf8'),gy=fs.readFileSync(R+'render/gfxyard.js','utf8');
+ ok(ix.includes('<script src="render/gfxyard.js"></script>')&&sw.includes("'render/gfxyard.js'"),'listák');ok(/PFR=\(window\.GSDATA&&GSDATA\.PINE_FREE\)/.test(ix)&&/m>PFR\[0\]&&m<PFR\[1\]/.test(ix)&&/m>D\.PINE_FREE\[0\]&&m<D\.PINE_FREE\[1\]/.test(gb),'C2D és Pixi fenyők ugyanazt a sávot hagyják ki');
+ ok(gb.indexOf('GYARD.build(P,r)')<gb.indexOf('GBASE.car=[]'),'a depólánc a vonat mögött');ok(/L\('OLAJ','OIL'\)/.test(gy)&&/L\('DEPÓ','DEPOT'\)/.test(gy),'HU/EN feliratok');
+ const dr=gy.slice(gy.indexOf(' draw(V,tint,lg)'),gy.indexOf('// a sütő-függvények'));ok(!/`|=>|\bnew\b|\[\]|\.push\(|function/.test(dr),'draw(): nincs foglalás');ok(!/\bts\b|BLK|Date\.now|performance/.test(gy),'mozdulatlan, nem villog');
+ eq(g.sb.GYARD.draw({K:10},0xffffff,0),1e9,'felépítés nélkül nem rajzol');
+ ok(/TR\.HOME0/.test(fs.readFileSync(R+'js/depot.js','utf8')),'a C2D vonat is az új otthonból indul')});
+t('v7.16: az indítóállás képen kívül nem hagy elavult horoghelyet (a daru horga nem lebeg máshol)',()=>{
+ const g=boot(),P=g.sb.PAD;P._g={L:0,R:1,top:0,K:10,sx:0,Ys:0};P.back({x:{},Ys:1e5,h:800,K:10,SX:m=>m,w:400});eq(P._g,null)});
 };

@@ -25,6 +25,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   r.addChild(GBASE.B.trafo.s);r.addChild(GBASE.B.ws.s);r.addChild(GBASE.B.tank.s);
   GBASE.dec=[];for(let i=0;i<D.DECOR.length;i++){const s=GBASE.part(P,D.DECOR[i][0],.5,1);s.wm=D.DECOR[i][1];r.addChild(s);GBASE.dec.push(s)}
   const wk=GBASE.part(P,'worker',.5,1);wk.wm=D.WORKER_X;r.addChild(wk);GBASE.dec.push(wk);
+  if(W.GYARD)GYARD.build(P,r);// v7.16 F4/F5: olajtartály, depólánc (render/gfxyard.js) – a vonat mögött
   GBASE.car=[];GBASE.load=[];const hp=D.PARTS.hopper,pp=D.PARTS.pebbles;for(let i=0;i<D.TRAIN.MAX;i++){const c=GBASE.part(P,'hopper',.5,1),q=GBASE.part(P,'pebbles',.5,1);q.tint=S.hx(D.TRAIN.LOAD_C);q.position.set(0,-hp[3]*.74);q.width=D.TRAIN.LOAD_W*hp[2];q.height=q.width*pp[3]/pp[2];q.visible=false;r.addChild(c);c.addChild(q);GBASE.car.push(c);GBASE.load.push(q)}
   GBASE.loco=GBASE.part(P,'loco',.5,1);r.addChild(GBASE.loco);
   if(W.GSITE)GSITE.build(P,r);// 7b: labor, fúróállomás, indítóállás, ablakfény (js/gfxsite.js)
@@ -107,6 +108,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   {const H=D.SHED,s=GBASE.stock,q=H.STOCK;let f=0;try{f=Math.min(1,W.DEP?DEP.stock()/DEP.val('s'):0)}catch(e){}if(!(f>=0))f=0;
    s.visible=GBASE.B.shed.s.visible;s.x=cx+(H.X0+q[0]-rx)*K;s.width=q[1]*K;const hz=q[3]+q[4]*f;s.y=Ys-(q[2]+hz)*K;s.height=hz*K;s.tint=S.mix(S.hx(H.STOCK_C)&0x7f7f7f,S.hx(H.STOCK_C),day)}
   for(let i=0;i<GBASE.dec.length;i++){const s=GBASE.dec[i],p=D.PARTS[s.pk],X=cx+(s.wm-rx)*K;s.visible=X>-40&&X<w+40;if(!s.visible)continue;s.x=X;s.y=Ys;s.width=p[4]*K;s.height=p[5]*K;s.tint=dn}
+  if(W.GYARD&&GYARD.built)top=Math.min(top,GYARD.draw(V,dm,GBASE.lang()));
   top=Math.min(top,GBASE.train(V,hill,dn));
   if(W.GSITE&&GSITE.built)top=Math.min(top,GSITE.draw(V,day,dm,GBASE.lang()));
   top=Math.min(top,GBASE.pines(V,hill,day));return top},
@@ -121,7 +123,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  // fenyők: ugyanaz a hely, magasság és mélység, mint a C2D ciklusban (index.html), csak a kép más
  pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;
   const tint=S.gainH(S.mix(GBASE.pc[0],GBASE.pc[1],day),D.GAIN.pine);
-  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length;k++){const m=k*11+rnd(k)*6;if(m>-54&&m<210)continue;const Em=H?H.E(m):0;
+  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
    if(W.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;let tx=cx+(m-rx)*K,hh=60+rnd(k+5)*60,Yt=Ys-(Em-(H?H.e0:0))*K;
    if(!hill&&SL&&SL.on&&TS){const dq=SL.dep(k);Yt-=dq*SL.D;hh*=1-.3*dq;tx=cx+(m-rx)*K*(1-TS.PAR*dq)}
    const ph=hh*D.PINE_HK;if(tx<-ph||tx>w+ph)continue;const s=GBASE.pine[u++];s.visible=true;s.x=tx;s.y=Yt;s.height=ph;s.width=ph*D.PINE_AR;s.tint=tint;if(Yt-ph<top)top=Yt-ph}
