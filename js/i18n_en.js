@@ -779,7 +779,6 @@ window.I18N_DICT={
 "Automatikus visszafordulás és tankolás": "Automatic return and refueling",
 "Automata fékasszisztens": "Automatic brake assist",
 "szabadesésnél": "during free fall",
-"Automata lámpatelepítés új járatokban": "Automatic lamp placement in new tunnels",
 "után": "after",
 "Gyors megfordulás": "Quick turnaround",
 "a jármű azonnal tükröződik, nem pörög és nem kell forgókamra": "the vehicle mirrors instantly, does not spin and needs no turning chamber",

@@ -24,7 +24,7 @@ const WCH={off:false,on:false,n:0,bt:0,nb:0,/* bt / nb: a képkockában sütésr
  P:{sc:1,e:0,f:0,w:0,h:0,cx:0,cy:0,rx:0,ry:0,K:1,Ys:0,LY:null,lcc:'',cy0:0},
  /* képkocka eleje: igaz, ha ebben a képkockában a darabok használhatók; a kamera adatai a P-be (nincs foglalás) */
  frame(x,dp,w,h,cx,cy,rx,ry,K,Ys,LY){WCH.on=false;if(WCH.off||!x||!LY||!(K>0)||!(dp>0)||!(Ys<D.SURF_PX)||typeof document==='undefined'||!document.createElement)return false;
-  if(W.GPUB&&GPUB.on)return false;if(!W.LMP)return false;/* a járatlámpák fényét a js/lamps.js adja – nélküle a régi út */if(typeof W.tunLoop!=='function')return false;
+  if(W.GPUB&&GPUB.on)return false;if(typeof W.tunLoop!=='function')return false;
   const Z=W.ZM,az=Z&&Z.az>0?Z.az:1,P=WCH.P;P.sc=dp*az;P.e=Z?dp*(Z.atx||0):0;P.f=Z?dp*(Z.aty||0):0;
   if(!(P.sc>0)||!isFinite(P.e)||!isFinite(P.f))return false;P.w=w;P.h=h;P.cx=cx;P.cy=cy;P.rx=rx;P.ry=ry;P.K=K;P.Ys=Ys;P.LY=LY;
   WCH.n++;WCH.bt=0;WCH.nb=0;WCH.track();WCH.on=true;return true},

@@ -20,6 +20,8 @@ const MIG={1:o=>{o.u=isObj(o.u)?o.u:{};if(o.u.f==null)o.u.f=0;if(typeof o.st!=='
 // a gép hazakerül a bázisra, a fúrófej-raktár kiürül; a pénz, a járatok, a gyűjtemény és a bázis-épületek (u.b) megmaradnak
 MIG[6]=o=>{const u=isObj(o.u)?o.u:{};o.u=Object.assign({},u,{d:0,h:0,f:0,t:0,c:0,g:0});o.hf=0;o.hw=0;o.hs=[];o.depth=0;o.x=0;o.tr=[];o.st='idle';o.hp=100;
  if(typeof o.fuel==='number')o.fuel=Math.min(o.fuel,300);if(typeof o.gf==='number')o.gf=Math.min(o.gf,80);o.lvReset=1};
+/* v7.16: a 3 -> 4 lépésből a járatlámpák kiosztása megszűnt; a fékasszisztens alapértéke marad */
+MIG[3]=o=>{if(o.set&&typeof o.set==='object'&&o.set.abk==null)o.set.abk=1};
 function addMig(from,fn){const prev=MIG[from];MIG[from]=prev?o=>{prev(o);fn(o)}:fn}
 /* v7.14 (7 -> 8): a régi, tömörítetlen visszaút-verem EGYSZER tömörül (ismételt tömörítés vándorolhatna – ezért nem minden betöltéskor) */
 MIG[7]=o=>{if(Array.isArray(o.tr)&&W.TPACK)try{TPACK.all(o.tr)}catch(e){}};

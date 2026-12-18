@@ -48,7 +48,7 @@ W.ENG=ENG;
 const GEN={lf:.2,idleT:0,stepped:false,
  g(){return GN[S.u.g]},
  running(){return !!S.gon&&S.gf>1e-6},
- demand(){return 25+(S.mode==='drill'?40:0)+(S.depth>2?15:0)+Math.min(60,.05*(S.lamps?S.lamps.length:0))}, // kW – a későbbi fázisok további fogyasztókkal bővítik
+ demand(){return 25+(S.mode==='drill'?40:0)+(S.depth>2?15:0)}, // kW – a későbbi fázisok további fogyasztókkal bővítik
  sat(){return GEN.running()?Math.min(1,GN[S.u.g][1]/GEN.demand()):0},
  mult(){return 1-.10*(1-.85*GEN.sat())}, // a hajtómotor teljesítmény-szorzója: generátor nélkül a segédberendezések a motort terhelik
  step(dg){if(!GEN.running())return;const g=GN[S.u.g];GEN.lf=clamp(GEN.demand()/g[1],.2,1);
