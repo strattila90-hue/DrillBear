@@ -59,7 +59,7 @@ const coreVal=d=>Math.round(2e3*Math.pow(1+d/1e3,2.2));
 
 const RIG={PT,RIGS,GZ,MS,BITS,L,temp,zone,hotF,hist:[],ht:0,isOpen:false,ph:'idle',mk:0,trip:0,tripD:0,shake:0,flash:0,fall:null,zt:0,zAuto:1,rop:0,lastMsg:'',
  st(){const g=S.rg=(S.rg&&typeof S.rg==='object')?S.rg:{};const n=(k,a,b,d)=>{g[k]=(typeof g[k]==='number'&&isFinite(g[k]))?cl(g[k],a,b):d};
-  n('lv',0,RIGS.length,0);g.lv|=0;g.p=typeof g.p==='string'?g.p.replace(/[^ast]/g,'').slice(0,1400):'';n('d',0,g.p.length*L,0);
+  n('lv',0,RIGS.length,0);g.lv|=0;if(W.FREEZE&&FREEZE.RIG&&g.lv<1)g.lv=1;/* v7.16 K4: fix fúróállomás */g.p=typeof g.p==='string'?g.p.replace(/[^ast]/g,'').slice(0,1400):'';n('d',0,g.p.length*L,0);
   g.inv=(g.inv&&typeof g.inv==='object')?g.inv:{};for(const k in PT)g.inv[k]=Math.floor(cl(+g.inv[k]||0,0,1e5));
   if(!PT[g.sel])g.sel='a';n('bw',0,100,0);n('fa',0,1,0);n('cu',0,1,0);n('wob',2,30,6);n('q',10,70,25);g.auto=g.auto?1:0;
   if(!BITS[g.bt])g.bt='t';if(!BITS[g.bi])g.bi='t';g.cs=typeof g.cs==='string'?g.cs.replace(/[^0-6]/g,'').slice(-16):'';n('best',0,2e4,0);n('core',0,1e6,0);n('lost',0,1e6,0);n('ms',0,MS.length,0);g.ms|=0;return g},
@@ -73,7 +73,7 @@ const RIG={PT,RIGS,GZ,MS,BITS,L,temp,zone,hotF,hist:[],ht:0,isOpen:false,ph:'idl
  rpm(){return RIG.st().q*9},
  // ---- műveletek
  msg(t){RIG.lastMsg=t;try{msg(t,1)}catch(e){}if(!RIG.isOpen)try{toast(t)}catch(e){}},
- build(){const g=RIG.st();if(g.lv>=RIGS.length)return false;const c=RIGS[g.lv][7];if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}
+ build(){const g=RIG.st();if(W.FREEZE&&FREEZE.RIG){RIG.msg(FREEZE.TXT.RIG);return false}if(g.lv>=RIGS.length)return false;const c=RIGS[g.lv][7];if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}
   S.cash-=c;g.lv++;RIG.msg(g.lv===1?'{i:pylon} Felépült az SG-3 fúróállomás ('+RIGS[0][0]+').':'{i:arrU} Új torony: '+RIGS[g.lv-1][0]+' – horog '+RIGS[g.lv-1][1]+' t, '+RIGS[g.lv-1][4]+' cső/gyertya.');RIG.beep(660,.15);RIG.save();return true},
  buy(k,n){const g=RIG.st();if(!PT[k]||!(n>0))return false;const c=PT[k].c*n;if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}S.cash-=c;g.inv[k]+=n;RIG.beep(520,.05);RIG.save();return true},
  canAdd(){const g=RIG.st(),R=RIG.rig(),k=g.sel,m=R[4];if(!g.lv)return'Előbb építsd fel a fúróállomást.';
@@ -202,7 +202,7 @@ function syncUI(){if(!ov)return;const g=RIG.st(),R=RIG.rig(),m=R[4];
  setHTML($('rgWob'),g.wob+' t');setHTML($('rgQ'),g.q+' l/s');
  let sh='';for(const k in PT){const P=PT[k];sh+=`<div class="rgP${g.sel===k?' on':''}" style="--pc:${P.col}"><button class="du-btn du-btn--secondary du-btn--compact rgPn" data-a="S${k}"><i></i>${P.n}<small>${P.F} t · ${P.kg} kg/cső · <b>${g.inv[k]} db</b></small></button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}1" ${S.cash<P.c?'disabled':''}>+1</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}10" ${S.cash<P.c*10?'disabled':''}>+10</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}50" ${S.cash<P.c*50?'disabled':''}>+50</button></div>`}
  sh+=`<div class="mu">Ár csövenként (12 m): Alu ${nf(PT.a.c,0)} Ft · Acél ${nf(PT.s.c,0)} Ft · Titán ${nf(PT.t.c,0)} Ft</div>`;setHTML($('rgShop'),sh);
- const nx=g.lv<RIGS.length?`<button class="du-btn du-btn--primary b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
+ const nx=W.FREEZE&&FREEZE.RIG?'<span class="mu">'+FREEZE.TXT.RIG+'</span>':g.lv<RIGS.length?`<button class="du-btn du-btn--primary b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
  setHTML($('rgFoot'),(g.lv?nx:'')+(g.lv?`<button class="du-btn du-btn--secondary du-btn--compact rgB on" id="rgBit">{i:pick} Fej: ${BITS[g.bt].sh}${g.bt!==g.bi?' (cserénél)':''}</button>`:'')+(g.lv>=2?`<button class="du-btn du-btn--secondary du-btn--compact rgB${g.auto?' on':''}" id="rgAuto">{i:repeat} Auto-felcsavarás ${g.auto?'be':'ki'}</button>`:'')+`<button class="du-btn du-btn--secondary du-btn--compact rgB" id="rgInfo2">{i:book} Fúrószál</button><button class="du-btn du-btn--secondary du-btn--compact rgB${RIG.zAuto?' on':''}" id="rgZa">{i:camera} Auto-zoom ${RIG.zAuto?'be':'ki'}</button>`)}
 RIG.open=function(){if(!ensureUI())return;RIG.preload();RIG.isOpen=true;ov.style.display='flex';try{document.body.classList.add('rgOn')}catch(e){}fit();uiKey='';syncUI();lt=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  const g=RIG.st();if(!g.lv)RIG.lastMsg='Építsd fel az állomást, vegyél csöveket, és csavard fel az elsőt a fúrófejjel.'};

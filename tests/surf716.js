@@ -49,4 +49,12 @@ t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a 
  for(const f of['js/complex.js','js/complex2.js','js/rig.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
 t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
  const g=boot(),S=g.T.S;S.depth=0;S.x=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín');S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
+t('v7.16 F3 K1/K4: felszíni épületek, labor és depó fül befagyasztva (szint és hatás marad, nincs pénzlevonás), fix SG-3 torony, a fúrószár (cső) vehető; HU/EN',()=>{
+ const g=boot(),S=g.T.S,sb=g.sb,F=sb.FREEZE;ok(F.SURF&&F.DEPOT&&F.RIG);g.engineOn&&g.engineOn();S.depth=0;S.x=0;S.st='idle';S.cash=1e12;S.bl={ws:2,fu:3,tr:1,on:{}};S.bd={s:5,b:3,v:2,m:1};
+ const R=sb.SRF,D=sb.DEP;const d0=R.disc('ws');R.up('ws');eq(R.lv('ws'),2,'műhely szint marad');eq(R.disc('ws'),d0,'hatás marad');eq(R.cost('ws'),0);eq(R.cost('lab'),0);eq(S.cash,1e12);
+ const bd=JSON.stringify(S.bd);D.upgrade('s');D.upgradeMax('b',50);eq(JSON.stringify(S.bd),bd,'depó szintek maradnak');eq(D.gain('s'),false);eq(S.cash,1e12);
+ const lab0=sb.GEO.ens().lab.lv;sb.LAB.buy();eq(sb.GEO.ens().lab.lv,lab0);eq(S.cash,1e12);
+ S.rg={lv:3};const RG=sb.RIG;eq(RG.st().lv,3,'elért toronyszint marad');eq(RG.build(),false);eq(RG.st().lv,3);S.rg={lv:0};eq(RG.st().lv,1,'fix állomás');ok(RG.buy('t',2)&&RG.st().inv.t>=2,'fúrószár vehető');
+ const en=sb.I18N_DICT;for(const k of['LOCK','TAG','RIG'])ok(typeof en[F.TXT[k]]==='string'&&en[F.TXT[k]].length>3,'EN: '+k);
+ const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('data/freeze.js')&&sw.includes('data/freeze.js'))});
 };
