@@ -18,6 +18,21 @@ W.PHYSDATA=Object.freeze({
  ROP_A0:.55,                // alap-ellenállás (puha kőzetben is ennyi a fej „terhe”)
  ROP_A1:.9,                 // a keménységi arány súlya
  ROP_R_MAX:1.15,            // a keménységi arány felső korlátja a képletben
+ // v7.13: furadék-kihordási korlát – a szorzók UTÁN, lágy telítődéssel: v = v_n / (1 + (v_n/V_lim)^N)^(1/N)
+ // V_lim puha kőzetben (UCS ≤ ROP_UCS_SOFT_PA) ROP_V_SOFT, kemény kőzetben (UCS ≥ ROP_UCS_HARD_PA) V_DRILL_MAX, köztük log-lineárisan.
+ // Puha, laza rétegben a furadék kihordása és a falstabilitás korlátoz, nem a fej keménysége; a lassú (kezdő) fúrást gyakorlatilag nem érinti.
+ ROP_V_SOFT:1,              // a furadék-kihordási korlát puha kőzetben, m/s
+ ROP_UCS_SOFT_PA:5e6,       // eddig puha a kőzet (talaj, üledék), Pa
+ ROP_UCS_HARD_PA:250e6,     // innen kemény (gránit és lejjebb): a korlát V_DRILL_MAX, Pa
+ ROP_SAT_N:4,               // a telítődés élessége (nagyobb = élesebb könyök)
+ // v7.13 C: barlangi gravitáció (core/terrain/cavefloor.js, js/cavegrav.js). A barlang ellipszis; a fenék az ellipszis alsó íve.
+ CAVE_FALL_MIN_M:.6,        // ennél nagyobb rés a gép és a barlang feneke közt: szabadesés (kisebbnél a gép a fenékre ereszkedik)
+ CAVE_FLOOR_EPS_M:.05,      // a gép a fenék fölött ennyivel áll (az ellipszis belsejében marad, így az üregben halad, nem fúr)
+ CAVE_SNAP_V_MS:4,          // a fenékre ereszkedés / felkapaszkodás sebessége kis résnél, m/s
+ CAVE_WALK_SLOPE:1,         // a fenéken járható legnagyobb lejtés (dz/dx = 1 -> 45°); meredekebb falnál a gép fúr
+ LAKE_SURF_K:.15,           // a tó vízszintje: d_víz = d_közép + K·ry (mint a rajz, js/caves.js d_lake)
+ LAKE_VT_MS:1.2,            // lassú süllyedés a tóban: a víz közegellenállása ennyire fékezi (végsebesség), m/s
+ LAKE_TAU_S:.8,             // a süllyedési sebesség beállási időállandója a vízben, s
  // fúrási terhelés (WOB): a gép súlyának hidraulikusan a fejre nyomható része; w = WOB/WOB_max ∈ [0,1]
  WOB_THRUST_FRAC:.6,        // WOB_max = ennyi · m · g
  WOB_OPT_HI:.75,            // w_opt = clamp(HI − SLOPE·r, LO, HI): puha kőzetben nagyobb, keményben kisebb optimum
