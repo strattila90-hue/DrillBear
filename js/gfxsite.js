@@ -98,7 +98,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   const sg=A.SIGN,zs=z0+H+2.2;R(c,P,X(-sg[0]/2),Y(zs+sg[1]),sg[0],sg[1],S.hx(sg[2]));GB().text(c,P,'SG-3 · '+nm,X(0),Y(zs+sg[1]/2),sg[1]*.62,sg[3])}},
  // ---- képkocka: a három építmény a talaj/bázis-menetben (a GBASE.ground hívja a vonat után); a tető y-a (CSS px) ----
  draw(V,day,tint,lg){const S=G0(),Bs=GB(),K=V.K,on=GSITE.on;on.lab=on.rig=on.pad=false;GSITE.rb.c.visible=false;let top=1e9;if(!GSITE.built)return top;
-  const base=(S.ver*4+Bs.pick(K))*64,night=day<D.GLOW.DAY_ON;
+  const base=(S.ver*4+Bs.pick(K))*64,night=day<D.GLOW.DAY_ON&&!(W.SFL&&SFL.cur);
   // labor
   let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}GSITE.lv.lab=l;const lab=GB().B.lab;
   if(l>=1){let lt=night;try{lt=lt&&SRF.on('lab')}catch(e){}const A=D.LAB,F=GSITE.fL[(Math.min(l,3)-1)*2+(lt?1:0)];
@@ -115,7 +115,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   rb.c.visible=true;for(let i=0;i<2;i++){const q=rb.k[i];q.x=x0+A.CABLE[i]*K;q.y=V.Ys-zc*K;q.width=Math.max(1,A.CABLE_W*K);q.height=Math.max(0,(zc-zt)*K);q.tint=tint}
   const b=rb.b,B=A.BLOCK;b.x=x0-B[0]/2*K;b.y=V.Ys-zt*K;b.width=B[0]*K;b.height=B[1]*K},
  // éjjeli ablakfény: a sütött ablakok fölött, ADD keveréssel (nappal nincs; Nyugodt képben gyengébb)
- glow(V,day){const G=D.GLOW,n0=cl((G.DAY_ON-day)/(G.DAY_ON*.5),0,1),ck=W.CALM&&CALM.v?G.CALM_K:1;GSITE.ng=0;
+ glow(V,day){const G=D.GLOW,n0=W.SFL&&SFL.cur?0:cl((G.DAY_ON-day)/(G.DAY_ON*.5),0,1),ck=W.CALM&&CALM.v?G.CALM_K:1;GSITE.ng=0;
   if(n0>0){let ws=false,lb=false;try{ws=!W.SRF||SRF.on('ws');lb=!W.SRF||SRF.on('lab')}catch(e){}const w=SD.WS,pw=SD.PARTS.win;
    if(GB().B.ws.s.visible){for(let i=0;i<w.WIN_X.length;i++)GSITE.g1(V,w.X0+w.WIN_X[i]+1.2,w.WIN_Y+pw[5]/2,pw[4],pw[5],ws,n0*ck);const dp=SD.PARTS.door;GSITE.g1(V,w.X0+w.DOOR_X+dp[4]/2,dp[5]*.45,dp[4]*.7,dp[5]*.7,ws,n0*ck*.6)}
    if(GSITE.on.lab){const A=D.LAB,zt=A.Z0+A.BH,Wn=A.WIN;for(let i=0;i<Wn[2];i++)GSITE.g1(V,A.X+A.BX+Wn[0]+i*Wn[1]+Wn[3]/2,zt-.9-Wn[4]/2,Wn[3],Wn[4],lb,n0*ck);

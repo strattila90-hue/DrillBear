@@ -95,7 +95,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);
   void y2;
   // sütött épületek
-  let lit=day<.55;try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);
+  let lit=day<.55&&!(W.SFL&&SFL.cur);try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);
   /* a C2D csak a téglafalat sötétíti éjjel (NIGHT_K); a fém épületeket alig (NIGHT_K_MET) */
   const dm=S.grey(1-D.NIGHT_K_MET*(1-day));for(let i=0;i<BK.length;i++)top=Math.min(top,GBASE.place(BK[i],V,BK[i]==='ws'?dn:dm));
   // depó: készlet (a C2D helyén), díszek, munkás

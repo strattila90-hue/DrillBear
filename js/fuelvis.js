@@ -28,7 +28,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
   x.fillStyle=on?'#0b2a12':'#11160f';x.fillRect(2,-33,14,7);x.fillStyle=on?'#7dff8a':'#3a6a40';x.font='bold 5px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
   x.fillText(on?('+'+Math.round(FV.amt*Math.min(1,k*1.15))):'{i:fuel}',9,-29.4);
   // lámpa a tetején (tankolás alatt villog)
-  x.fillStyle=on&&Math.floor(V.ts/180)%2?'#ffd24a':'#6a5a2a';x.beginPath();x.arc(9,-38,1.8,0,TAU);x.fill();
+  x.fillStyle=on&&(W.BLK?BLK(V.ts,180):Math.floor(V.ts/180)%2)?'#ffd24a':'#6a5a2a';x.beginPath();x.arc(9,-38,1.8,0,TAU);x.fill();
   // nyugalomban a tömlő feltekerve a kút oldalán
   if(!on){x.lineCap='round';x.lineJoin='round';x.strokeStyle='#121212';x.lineWidth=2.6;for(let i=0;i<3;i++){x.beginPath();x.ellipse(21,-14,3+i*.6,6+i*.8,0,-Math.PI/2,Math.PI/2);x.stroke()}
    x.fillStyle='#2b2b2b';x.fillRect(18,-24,5,5)}

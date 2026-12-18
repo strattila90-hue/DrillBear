@@ -25,7 +25,7 @@ const mkP=cnt=>{const v2=()=>({x:0,y:0,set(a,b){this.x=a;this.y=b===undefined?a:
   Rectangle:function(x,y,w,h){this.x=x;this.y=y;this.width=w;this.height=h},
   Matrix:class{constructor(){this.a=1;this.d=1}scale(a,b){this.a*=a;this.d*=b;return this}},
   BLEND_MODES:{MULTIPLY:2,ADD:1,SRC_ATOP:23},WRAP_MODES:{REPEAT:10497},DRAW_MODES:{TRIANGLES:4,TRIANGLE_STRIP:5}}};
-const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi',du_theme:'hd2d'},o.store||{})}),sb=g.sb,_sk=(sb.SKB&&!o.bake?(sb.SKB.on=false):0)/* v7.16 F1: ezek a tesztek a régi Pixi égbolt-menetet (tartalék út) vizsgálják; a sütött eget a Z108 és a bake:1 */,cnt={render:0,bake:0,blit:0,rt:0,rs:0,destroy:0,text:[]},P=mkP(cnt);sb.PIXI=P;const G=sb.GFX;
+const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi',du_theme:'hd2d'},o.store||{})}),sb=g.sb,_sk=(sb.SKB&&!o.bake?(sb.SKB.on=false):0),_sl=(sb.SFL&&!o.slo?(sb.SFL.on=false):0)/* v7.16 F2: a régi felszíni világítás útja (A/B kapcsoló) *//* v7.16 F1: ezek a tesztek a régi Pixi égbolt-menetet (tartalék út) vizsgálják; a sütött eget a Z108 és a bake:1 */,cnt={render:0,bake:0,blit:0,rt:0,rs:0,destroy:0,text:[]},P=mkP(cnt);sb.PIXI=P;const G=sb.GFX;
  Object.assign(G,{state:'run',present:'composite',view:{width:0,height:0},app:{renderer:{render(c,op){if(op&&op.renderTexture)cnt.bake++;else cnt.render++}}}});G.size=()=>{};
  const imgs=[];sb.Image=class{constructor(){imgs.push(this)}};
  const x={canvas:{width:1000,height:600},save(){},restore(){},setTransform(){},drawImage(v){if(v===G.view)cnt.blit++}};

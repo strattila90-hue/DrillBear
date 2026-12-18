@@ -37,4 +37,16 @@ t('fúrófej: nincs repedés (a sérülés-rajzban nincs izzó repedés és hiá
  eq(G.shade(),false,'Pixi nélkül nem sül, nem dob');
  const tx=s=>({src:s,baseTexture:{n:0,update(){this.n++}}});G.P={Texture:{from:tx}};G.T.cone={src:{width:192,height:192},tex:null};let ok1=false;try{ok1=G.shade()}catch(e){ok1='hiba: '+e.message}
  if(ok1===true){const t0=G.ht[0],c0=G.hc[0];ok(t0&&G.ht[1]);G.shade();ok(G.ht[0]===t0&&G.hc[0]===c0,'újrasütéskor ugyanaz a textúra/vászon');eq(t0.baseTexture.n,1,'frissítés')}else ok(ok1===false,String(ok1))});
+t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a felszínen), A/B kapcsoló, villogók állnak, sötétítés foglalás nélkül, véges bemenetek',()=>{
+ const g=boot(),F=g.sb.SFL,D=g.sb.THEMEDATA.HMACH.SURF_D;ok(F&&F.on);eq(F.frame(0,0),true);eq(F.frame(D+1,0),false,'mélyen a gép');eq(F.frame(0,D+1),false,'mélyen a kamera');eq(F.frame(NaN,undefined),true,'hibás bemenet = felszín');
+ F.frame(0,0);eq(F.blink(1234,600),0,'felszínen nem villog');F.frame(500,500);ok(F.blink(600,600)===1&&F.blink(0,600)===0,'mélyen villog');F.on=false;eq(F.frame(0,0),false,'A/B: régi világítás');F.on=true;
+ let n=0,fr=0;const x={save(){},restore(){},set globalCompositeOperation(v){},set globalAlpha(v){ok(v>=0&&v<=1)},set fillStyle(v){ok(typeof v==='string')},fillRect(){fr++},beginPath(){},moveTo(){},lineTo(){n++},closePath(){},fill(){fr++}};
+ ok(F.dark(x,400,800,300,.2,.34,.3,null,0));ok(fr>=2,'ég + föld: '+fr);fr=0;F.dark(x,400,800,300,1,.34,.3,null,0);eq(fr,1,'nappal csak a föld alatti');
+ const hp=new Float32Array(70).fill(300);fr=0;F.dark(x,400,800,300,0,.34,.3,hp,0);eq(fr,2);ok(n>=138);eq(F.dark(null),false);
+ const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surflight.js','utf8');ok(!/`|=>|\bnew\b|\[\]/.test(src.slice(src.indexOf(' dark('),src.indexOf('W.SFL='))),'dark(): nincs foglalás');
+ const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('render/surflight.js')&&sw.includes('render/surflight.js'));
+ ok(/const slo=window\.SFL\?SFL\.frame\(S\.depth,ry\):false;/.test(ix)&&/if\(!slo&&px>-r/.test(ix)&&/lit:!slo\}/.test(ix)&&/if\(slo\)\{SFL\.dark\(/.test(ix),'bekötés');
+ for(const f of['js/complex.js','js/complex2.js','js/rig.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
+t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
+ const g=boot(),S=g.T.S;S.depth=0;S.x=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín');S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
 };
