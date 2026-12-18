@@ -57,4 +57,29 @@ t('v7.16 F3 K1/K4: felszíni épületek, labor és depó fül befagyasztva (szin
  S.rg={lv:3};const RG=sb.RIG;eq(RG.st().lv,3,'elért toronyszint marad');eq(RG.build(),false);eq(RG.st().lv,3);S.rg={lv:0};eq(RG.st().lv,1,'fix állomás');ok(RG.buy('t',2)&&RG.st().inv.t>=2,'fúrószár vehető');
  const en=sb.I18N_DICT;for(const k of['LOCK','TAG','RIG'])ok(typeof en[F.TXT[k]]==='string'&&en[F.TXT[k]].length>3,'EN: '+k);
  const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('data/freeze.js')&&sw.includes('data/freeze.js'))});
+t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi út, kulcs, LRU-hely, képkockánként legfeljebb egy sütés, foglalásmentes rajz; listák',()=>{
+ const g=boot(),sb=g.sb,B=sb.SBK,C=sb.GSDATA.SBAKE;ok(B&&B.on&&C);ok(C.ZONE[0]<C.ZONE[1]&&C.K_REF>0&&C.MAX_T>=2&&C.TILE_PX>=64&&C.TOL>0);
+ const V={K:C.K_REF,rx:60,cx:180,w:360,day:1,Ys:300,zo:1};const x={drawImage(){},fillRect(){}};
+ eq(B.ground(null,V,false),false,'nincs vászon');eq(B.ground(x,null,false),false,'nincs nézet');
+ B.on=false;eq(B.ground(x,V,false),false,'A/B: régi út');eq(B.act,false);B.on=true;
+ const V2=Object.assign({},V,{K:C.K_REF*1.5});eq(B.ground(x,V2,false),false,'más nagyítás: régi út');
+ const V3=Object.assign({},V,{rx:C.ZONE[0]});eq(B.ground(x,V3,false),false,'zóna bal szélén: régi út');
+ const V4=Object.assign({},V,{rx:C.ZONE[1]});eq(B.ground(x,V4,false),false,'zóna jobb szélén: régi út');ok(!B.act);
+ // kulcs: napszak-lépcső és nyelv szerint változik, egész szám
+ const k0=B.key(0),k1=B.key(31);ok(Number.isInteger(k0)&&Number.isInteger(k1)&&k0!==k1,'napszak');ok(Number.isFinite(B.key(NaN|0)));
+ // LRU-hely
+ B.T.length=0;for(let i=0;i<3;i++)B.T.push({i:-1,key:-1,use:i+1});B.T[1].i=5;ok(B.slot(5)===B.T[1],'meglévő');ok(B.slot(9)===B.T[0],'legrégebben használt');
+ B.drop();ok(B.T.every(o=>o.i===-1&&o.key===-1));B.T.length=0;
+ // sík zóna domb nélkül
+ ok(B.isFlat()===true||B.isFlat()===false);
+ const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surfbake.js','utf8'),gd=src.slice(src.indexOf(' ground(x,V,hill)'),src.indexOf('W.SBK='));
+ ok(!/`|=>|\bnew\b|\[\]|\.push\(|function/.test(gd),'ground(): nincs foglalás');
+ ok(/budget=1/.test(gd)&&/if\(budget>0\)\{budget--;/.test(gd),'képkockánként legfeljebb egy sütés');
+ const gb=fs.readFileSync(__dirname+'/../js/gfxbase.js','utf8');ok(/if\(W\.SBK&&SBK\.ground\(x,V,hill\)\)\{S\.gOn=true;return true\}/.test(gb)&&/lay\(V,hill\)\{/.test(gb),'bekötés: GBASE.ground előbb a sütött utat próbálja');
+ const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('<script src="render/surfbake.js"></script>')&&sw.includes("'render/surfbake.js'"));
+ ok(/\['SBK','ground'\]/.test(fs.readFileSync(__dirname+'/../js/fprof.js','utf8')))});
+t('v7.16 F3 K3: a daru futómacskája és a torony csigasora áll (nincs időfüggő lengés/emelés)',()=>{
+ const fs=require('fs'),R=__dirname+'/../',pd=fs.readFileSync(R+'js/pad.js','utf8'),gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'js/rig.js','utf8');
+ const fr=pd.slice(pd.indexOf(' front(V){'));ok(/on=false/.test(fr.slice(0,300))&&/sw=0/.test(fr),'daru parkol, nincs lengés');ok(!/PAD\._w/.test(pd),'nincs lengés-állapot');
+ ok(/f=\.55\/\* v7\.16 K3/.test(gs),'Pixi csigasor fix');ok(/const tb=Y0-30-H\*\.55;/.test(rg),'C2D csigasor fix')});
 };

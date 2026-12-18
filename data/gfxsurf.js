@@ -42,6 +42,10 @@ W.GSDATA=F({
  WORKER_X:-24.2,DECOR:F([F(['crate',-48.8]),F(['barrel',-47.4])]),
  LIT_WIN:'#ffd070',LIT_DOOR:'#ffe0a0',NIGHT_K:.45,NIGHT_K_MET:.2,// a C2D éjszakai fátyla a műhelyfalon (.45·(1−nappal))
  // vonat (depot.js oldalnézete): kocsi 3,4 m, mozdony 1,3× hosszabb, a kerék alja a vágány fölött
+ // v7.16 F3b: a bázis sávjának 2D csempéi (render/surfbake.js): zóna (m; fenyő nélküli sáv), a látható tartomány a zóna széleitől
+ // ennyi méterre maradjon (a szomszéd fenyők miatt), csempe-szélesség (eszköz-px), csempék száma, nagyítás-tűrés, ég- és talajtartalék (m),
+ // a vonatképek fölötti tartalék a rakománynak (a kocsi magasságának arányában); K_REF: a világ px/m-e (index.html K)
+ SBAKE:F({ZONE:F([-54,210]),EDGE_M:F([4,5]),MARGIN_PX:20,K_REF:10,TILE_PX:512,MAX_T:8,TOL:.08,UP_M:30,DN_M:2,UP_PAD:.5,TR_TOP:.5}),
  TRAIN:F({WL:3.4,LOCO_K:1.3,GAP:.15,HOME0:30,RUN:620,WHEEL_UP:.15,MAX:24,LOAD_W:.8,LOAD_C:'#c8a070'}),
  // a base_parts.png cellái: x, y, w, h (képpont), szélesség, magasság (m)
  PARTS:F({

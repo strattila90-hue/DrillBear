@@ -111,7 +111,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   {const A=D.PAD;Bs.bake('pad',base+(night?1:0)+lg*2,A.X-A.W/2,A.TOP,A.W,A.TOP+A.BELOW,night?GSITE.fPl:GSITE.fPd);top=Math.min(top,Bs.place('pad',V,tint));on.pad=GB().B.pad.s.visible}
   GSITE.glow(V,day);return top},
  // a csigasor (rig.js: tb = Ys − 30 − H·f px, f = 0,45 + 0,2·sin(ts/2000) fúrás közben, különben 0,55)
- block(V,lv,tint){const A=D.RIG,K=V.K,H=A.H0+A.HK*lv,dr=W.RIG&&RIG.ph==='drill',f=dr?.45+.2*Math.sin((V.ts||0)/2000):.55,zt=3+H*f,zc=A.TOWER_Z+H+.2,x0=V.cx+(A.X-V.rx)*K,rb=GSITE.rb;
+ block(V,lv,tint){const A=D.RIG,K=V.K,H=A.H0+A.HK*lv,f=.55/* v7.16 K3: a csigasor áll */,zt=3+H*f,zc=A.TOWER_Z+H+.2,x0=V.cx+(A.X-V.rx)*K,rb=GSITE.rb;
   rb.c.visible=true;for(let i=0;i<2;i++){const q=rb.k[i];q.x=x0+A.CABLE[i]*K;q.y=V.Ys-zc*K;q.width=Math.max(1,A.CABLE_W*K);q.height=Math.max(0,(zc-zt)*K);q.tint=tint}
   const b=rb.b,B=A.BLOCK;b.x=x0-B[0]/2*K;b.y=V.Ys-zt*K;b.width=B[0]*K;b.height=B[1]*K},
  // éjjeli ablakfény: a sütött ablakok fölött, ADD keveréssel (nappal nincs; Nyugodt képben gyengébb)

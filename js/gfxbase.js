@@ -85,8 +85,13 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   for(let j=i;j<N;j++){const o=j*4,p=(i-1)*4;v[o]=v[p];v[o+1]=v[p+1];v[o+2]=v[p+2];v[o+3]=v[p+3];uv[o]=uv[p];uv[o+1]=uv[p+1];uv[o+2]=uv[p+2];uv[o+3]=uv[p+3]}
   Sb.vb.update();Sb.ub.update();Sb.me.visible=true;if(yb>GBASE.yb)GBASE.yb=yb;return ym},
  // a talaj- és bázis-menet: true = a Pixi rajzolta (a C2D fűszegély, épületszerkezet, vágány, vonat és fenyők kimarad)
- ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r||!S.prep(x,V.zo))return false;const K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
+ ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r)return false;const K=V.K||10,Ys=V.Ys,rx=V.rx;
   if(!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys+D.TURF_M[1]*K<0||Ys-20*K>V.h)return false;
+  /* v7.16 F3: a bázis sávja előre sütött 2D csempékből (render/surfbake.js) – Pixi-render és visszaolvasás nélkül */if(W.SBK&&SBK.ground(x,V,hill)){S.gOn=true;return true}
+  if(!S.prep(x,V.zo))return false;const top=GBASE.lay(V,hill);
+  S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
+ // az elrendezés (a sütés is ezt használja): a talaj, a vágány, az épületek, a vonat és a fenyők helye; a tető y-a (CSS px)
+ lay(V,hill){const S=G0(),K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
   const day=S.cl(Number.isFinite(V.day)?V.day:1,0,1),dn=S.grey(1-D.NIGHT_K*(1-day)),mL=rx-(cx+20)/K,mR=rx+(w-cx+20)/K;let top=Ys;GBASE.yb=Ys;
   // talaj
   const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);
@@ -104,8 +109,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   for(let i=0;i<GBASE.dec.length;i++){const s=GBASE.dec[i],p=D.PARTS[s.pk],X=cx+(s.wm-rx)*K;s.visible=X>-40&&X<w+40;if(!s.visible)continue;s.x=X;s.y=Ys;s.width=p[4]*K;s.height=p[5]*K;s.tint=dn}
   top=Math.min(top,GBASE.train(V,hill,dn));
   if(W.GSITE&&GSITE.built)top=Math.min(top,GSITE.draw(V,day,dm,GBASE.lang()));
-  top=Math.min(top,GBASE.pines(V,hill,day));
-  S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
+  top=Math.min(top,GBASE.pines(V,hill,day));return top},
  // a depó vonata (depot.js oldalnézet): kocsik + mozdony a terepen, rakomány, ha tele
  train(V,hill,dn){const T=D.TRAIN;let N=3,Ph=null;try{N=3+(W.DEP?DEP.lv('v'):0);Ph=W.DEP?DEP.trainPhase():null}catch(e){}N=Math.min(N,GBASE.car.length);
   const f=Ph&&Number.isFinite(Ph.f)?Ph.f:0,wl=T.WL,pos=T.HOME0+(N+1)*wl+f*T.RUN,ld=!!(Ph&&Ph.loaded),hp=D.PARTS.hopper,lp=D.PARTS.loco;let nc=0;GBASE.tp=1e9;
