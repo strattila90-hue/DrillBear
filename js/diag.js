@@ -17,7 +17,7 @@ const C=Object.freeze({
  MAX_DT:1000,           // ennél hosszabb képkocka-köz nem minta (háttérbe tett lap, alvás)
  HITCH_MS:50,           // „akadás”: ennél hosszabb képkocka
  POLL_MS:250,           // a várakozó állapot (depó látszik-e) ilyen sűrűn néz rá a DOM-ra
- DUR:Object.freeze({quick:6000,depot:20000,reopen:20000,play:60000,gpu:(W.GPUB&&W.GPUB.DUR>0?W.GPUB.DUR:92000)}),/* gpu: (e) GPU-bontás, 23 × 4 mp (js/gpub.js) */
+ DUR:Object.freeze({quick:6000,depot:20000,reopen:20000,play:60000,flush:60000,gpu:(W.GPUB&&W.GPUB.DUR>0?W.GPUB.DUR:92000)}),/* gpu: (e) GPU-bontás, 23 × 4 mp (js/gpub.js) */
  DEP_SETTLE_MS:30000,   // (a): a depó ennyi ideig legyen nyitva a mérés előtt (a protokoll 2. lépése)
  PLAY_DELAY_MS:3000,    // (c): a fúrás nézet ennyi ideje látszódjon (párbeszéd és főmenü nélkül), mielőtt a rögzítés indul
  REL_S:60,              // a depó felszabadítása (GDDATA.RELEASE_S, ha nincs: ez)
@@ -27,7 +27,7 @@ const C=Object.freeze({
  MB:1048576,
  DEP_MIN_PX:20          // a depó vászna ekkora fölött számít láthatónak
 });
-const MODES=Object.freeze(['quick','depot','reopen','play','gpu']);const PLAYV=m=>m==='play'||m==='gpu';/* a fúrás nézetben futó mérések */
+const MODES=Object.freeze(['quick','depot','reopen','play','gpu','flush']);const PLAYV=m=>m==='play'||m==='gpu'||m==='flush';/* v7.16: (f) öblítő bontás – mint a (c), de minden egység a saját GPU-idejével (js/fprof.js FPR.fl) *//* a fúrás nézetben futó mérések */
 const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang==='en'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
 const pnow=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const r1=v=>Math.round(v*10)/10;
@@ -98,11 +98,11 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   M.on=true;DIAG.busy=true;DIAG.done=null;M.sum=0;M.mode=mode;M.cb=cb||null;M.ph=0;M.lt=0;M.t0=0;M.ta=0;M.n=0;M.hk=0;M.pf=0;M.vs=0;M.cl=0;M.rel=false;M.pk=0;M.pv=false;M.vf=0;M.dur=C.DUR[mode];
   const D=W.GDEP;M.r0=D&&D.st?D.st.rel|0:0;if(mode==='reopen'&&D&&D.st&&D.st.rel>0&&!D.rt)M.rel=true;// már felszabadult
   M.raf=W.requestAnimationFrame(DIAG.tick);DIAG.badge();return true},
- cancel(){if(!M.on)return;M.on=false;if(W.FPR)try{FPR.stop()}catch(e){}if(W.GPUB)GPUB.stop();DIAG.done=null;DIAG.busy=false;if(M.raf&&typeof W.cancelAnimationFrame==='function')W.cancelAnimationFrame(M.raf);M.raf=0;DIAG.badge()},
+ cancel(){if(!M.on)return;M.on=false;if(W.FPR)try{FPR.stop();FPR.fl=false;FPR.fx=null}catch(e){}if(W.GPUB)GPUB.stop();DIAG.done=null;DIAG.busy=false;if(M.raf&&typeof W.cancelAnimationFrame==='function')W.cancelAnimationFrame(M.raf);M.raf=0;DIAG.badge()},
  // a rögzítés kezdete: a számlálók pillanatképe (előre lefoglalt K0)
  begin(ts){const D=W.GDEP,s=D&&D.st;M.ph=1;M.t0=ts;M.lt=0;M.n=0;M.hk=0;M.pf=0;M.vf=0;
   K0[0]=s?s.bake:0;K0[1]=s?s.hold:0;K0[2]=s?s.fb:0;K0[3]=s?s.rel:0;K0[4]=s?s.frame:0;K0[5]=W.GFX?GFX.nl:0;
-  if(M.mode==='play'&&W.FPR)try{FPR.start()}catch(e){}if(M.mode==='gpu'&&W.GPUB)GPUB.start();/* v7.05: alrendszer-profil, zuhanás / egyéb bontásban (js/fprof.js) */},
+  if((M.mode==='play'||M.mode==='flush')&&W.FPR)try{FPR.fl=M.mode==='flush';FPR.start()}catch(e){}if(M.mode==='gpu'&&W.GPUB)GPUB.start();/* v7.05: alrendszer-profil, zuhanás / egyéb bontásban (js/fprof.js) */},
  // KÉPKOCKÁNKÉNT (csak aktív mérés alatt): nincs foglalás – számok, a gyűrűpuffer és a DIAG.tick maga a visszahívás
  tick(ts){M.raf=0;if(!M.on)return;if(!(ts>=0))ts=pnow();
   if(M.ph===0){if(M.ta===0)M.ta=ts;
@@ -118,7 +118,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   M.raf=W.requestAnimationFrame(DIAG.tick)},
  relMs(){const g=W.GDDATA;return(g&&g.RELEASE_S>0?g.RELEASE_S:C.REL_S)*1e3},
  // a mérés vége (nem képkockánkénti): rendezés, statisztika, eredmény
- finish(ts){const n=Math.min(M.n,C.CAP),D=W.GDEP,s=D&&D.st;M.on=false;DIAG.busy=false;let sum=0,prof=null;if(M.mode==='play'&&W.FPR)try{prof=FPR.stop()}catch(e){prof=null}const gpub=M.mode==='gpu'&&W.GPUB?GPUB.stop():null;
+ finish(ts){const n=Math.min(M.n,C.CAP),D=W.GDEP,s=D&&D.st;M.on=false;DIAG.busy=false;let sum=0,prof=null;if((M.mode==='play'||M.mode==='flush')&&W.FPR)try{prof=FPR.stop()}catch(e){prof=null}if(W.FPR){FPR.fl=false;FPR.fx=null}const gpub=M.mode==='gpu'&&W.GPUB?GPUB.stop():null;
   for(let i=0;i<n;i++){SORT[i]=RING[i];sum+=RING[i]}const v=SORT.subarray(0,n);v.sort();
   const avg=n?sum/n:0,p95=n?v[Math.min(n-1,Math.floor(n*.95))]:0,mx=n?v[n-1]:0;
   const r={mode:M.mode,frames:n,fps:avg>0?r1(1000/avg):0,avgMs:r1(avg),p95Ms:r1(p95),maxMs:Math.round(mx),hitch:M.hk,durS:Math.round((ts-M.t0)/1e3),
@@ -135,7 +135,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   if(q){r.frames=q.frames;r.fps=q.fps;r.avgMs=q.avgMs;r.p95Ms=q.p95Ms;r.maxMs=q.maxMs;r.qStart=q.q}return r},
  ago(ms,lang){if(!(ms>=0))return L('még nem volt','none yet',lang);const s=Math.round(ms/1e3);if(s<60)return s+L(' mp ezelőtt',' s ago',lang);const m=Math.floor(s/60);
   return m<60?m+L(' p ',' min ',lang)+(s%60)+L(' mp ezelőtt',' s ago',lang):Math.floor(m/60)+L(' ó ',' h ',lang)+(m%60)+L(' p ezelőtt',' min ago',lang)},
- mname(k,lang){return k==='depot'?L('(a) Depó megnyitva','(a) Depot open',lang):k==='reopen'?L('(b) Újranyitás a 60 mp-es felszabadítás után','(b) Reopen after the 60 s release',lang):k==='play'?L('(c) Tartós játék','(c) Sustained play',lang):k==='gpu'?L('(e) GPU-bontás','(e) GPU breakdown',lang):L('Gyors mérés (6 mp, a beállítások képernyőjén – nem játék közben)','Quick measurement (6 s, on the settings screen – not during play)',lang)},
+ mname(k,lang){return k==='flush'?L('(f) Öblítő bontás (felszín, depó)','(f) Flushed breakdown (surface, depot)',lang):k==='depot'?L('(a) Depó megnyitva','(a) Depot open',lang):k==='reopen'?L('(b) Újranyitás a 60 mp-es felszabadítás után','(b) Reopen after the 60 s release',lang):k==='play'?L('(c) Tartós játék','(c) Sustained play',lang):k==='gpu'?L('(e) GPU-bontás','(e) GPU breakdown',lang):L('Gyors mérés (6 mp, a beállítások képernyőjén – nem játék közben)','Quick measurement (6 s, on the settings screen – not during play)',lang)},
  mline(k,q,lang){const nm=DIAG.mname(k,lang);if(!q)return nm+': '+L('nincs mérés','not measured',lang);
   return nm+': '+q.fps+' fps · '+L('átlag','avg',lang)+' '+q.avgMs+' ms · p95 '+q.p95Ms+' ms · max '+q.maxMs+' ms · '+L('akadás','hitches',lang)+' (>'+C.HITCH_MS+' ms): '+q.hitch+' · '+q.frames+L(' képkocka / ',' frames / ',lang)+q.durS+' s'
    +(k==='depot'||k==='reopen'?' · '+L('Pixi-depó képkocka','Pixi depot frames',lang)+': '+q.pixiDep+'% · '+L('sütés','bakes',lang)+' +'+q.dBake+' · '+L('tartott kép','held frames',lang)+' +'+q.dHold+' · '+L('C2D-visszaesés','C2D fallback',lang)+' +'+q.dFb:'')
@@ -165,8 +165,9 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
    out.push(T('Sütött RenderTexture','Baked RenderTexture')+': '+(p.rt==='active'?T('aktív','active')+' ('+p.w+'×'+p.h+')':p.rt==='released'?T('felszabadítva (60 mp-cel a bezárás után)','released (60 s after closing)'):T('még nem készült','not baked yet'))+' · '+T('képek','images')+': '+p.real+'/'+p.nk);
    out.push(T('Utolsó sütés','Last bake')+': '+(p.ago>=0?r1(p.bms)+' ms, '+DIAG.ago(p.ago,lang):T('még nem volt','none yet'))+' · '+T('sütések','bakes')+': '+p.bake+' · '+T('újrasütések','re-bakes')+': '+Math.max(0,p.bake-1)+' · '+T('felszabadítások','releases')+': '+p.rel+' · '+T('tartott képkockák','held frames')+': '+p.hold+' · '+T('C2D-visszaesés','C2D fallback')+': '+p.fb+(p.bad?' · '+T('hiba','error')+': '+p.bad:''))}
   out.push('— '+T('Képkockaidő-mérések','Frame-time measurements')+' —');
-  for(const k of['depot','reopen','play','gpu','quick'])out.push(DIAG.mline(k,r.res&&r.res[k],lang));
+  for(const k of['depot','reopen','play','gpu','flush','quick'])out.push(DIAG.mline(k,r.res&&r.res[k],lang));
   const pf=r.res&&r.res.play&&r.res.play.prof;if(pf&&W.FPR){out.push('— '+T('(c) bontás: zuhanás / egyéb (JS saját idő, ms / képkocka)','(c) breakdown: falling / other (JS self time, ms / frame)')+' —');const pl=FPR.lines(pf,T);for(let i=0;i<pl.length;i++)out.push(pl[i])}
+  {const pq=r.res&&r.res.flush&&r.res.flush.prof;if(pq&&W.FPR){out.push('— '+T('(f) öblítő bontás: minden egység a saját GPU-idejével (ms / képkocka; a mérés maga lassít)','(f) flushed breakdown: every unit with its own GPU time (ms / frame; the measurement itself slows the game)')+' —');const pl=FPR.lines(pq,T);for(let i=0;i<pl.length;i++)out.push(pl[i])}}
   const gb=r.res&&r.res.gpu&&r.res.gpu.gpub;if(gb&&W.GPUB){out.push('— '+T('(e) GPU-bontás: rajzelemek kikapcsolva, két alapszakasz között, 4 mp-enként (játék-képkocka, ms)','(e) GPU breakdown: drawing elements switched off between two baseline stages, 4 s each (game frame, ms)')+' —');const gl=GPUB.lines(gb,lang);for(let i=0;i<gl.length;i++)out.push(gl[i])}
   out.push(T('Mélység','Depth')+': '+r.depth+' m · '+T('mentés','save')+': '+r.save+' kB');
   const f=r.res&&r.res.play;if(f)out.push(T('Értékelés ((c) alapján)','Verdict (based on (c))')+': '+DIAG.verdict(f.fps,lang));else if(r.res&&r.res.quick)out.push(T('Értékelés: a (c) tartós játék mérése után (a gyors mérés nem játék közben fut)','Verdict: after the (c) sustained-play measurement (the quick measurement does not run during play)'));else if(r.verdict)out.push(T('Értékelés','Verdict')+': '+r.verdict);
@@ -224,10 +225,10 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
  show(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;let m=d.getElementById('natDlg');if(m)m.remove();
   DIAG.askHint();m=d.createElement('div');m.id='natDlg';
   m.innerHTML='<div class="nd" style="width:min(100%,560px)"><div class="nm" id="dgT" style="white-space:pre-wrap;font-size:12px;max-height:55vh;overflow:auto"></div>'
-   +'<div class="nb" style="flex-wrap:wrap"><button class="du-btn du-btn--secondary b g" data-m="depot"></button><button class="du-btn du-btn--secondary b g" data-m="reopen"></button><button class="du-btn du-btn--secondary b g" data-m="play"></button><button class="du-btn du-btn--secondary b g" data-m="gpu"></button></div>'
+   +'<div class="nb" style="flex-wrap:wrap"><button class="du-btn du-btn--secondary b g" data-m="depot"></button><button class="du-btn du-btn--secondary b g" data-m="reopen"></button><button class="du-btn du-btn--secondary b g" data-m="play"></button><button class="du-btn du-btn--secondary b g" data-m="gpu"></button><button class="du-btn du-btn--secondary b g" data-m="flush"></button></div>'
    +'<div class="nb" style="margin-top:8px"><button class="du-btn du-btn--secondary b g" data-c></button><button class="du-btn du-btn--secondary b g" data-lg></button><button class="du-btn du-btn--primary b" data-o></button></div></div>';d.body.appendChild(m);
   const T=m.querySelector('#dgT'),bo=m.querySelector('[data-o]'),bc=m.querySelector('[data-c]');bc.textContent=L('Bezár','Close');const bl=m.querySelector('[data-lg]');if(bl){bl.textContent=L('Napló','Log');bl.onclick=()=>{if(W.DLOG)DLOG.show()}};bo.textContent='{i:clip} '+L('Másolás','Copy');
-  const lab={depot:'{i:factory} '+L('(a) Depó-mérés','(a) Depot test'),reopen:'{i:repeat} '+L('(b) Újranyitás-mérés','(b) Reopen test'),play:'{i:pad} '+L('(c) Tartós játék (60 mp)','(c) Sustained play (60 s)'),gpu:'{i:gear} '+L('(e) GPU-bontás (92 mp, a fúrás nézetben)','(e) GPU breakdown (92 s, in the drill view)')};
+  const lab={depot:'{i:factory} '+L('(a) Depó-mérés','(a) Depot test'),reopen:'{i:repeat} '+L('(b) Újranyitás-mérés','(b) Reopen test'),play:'{i:pad} '+L('(c) Tartós játék (60 mp)','(c) Sustained play (60 s)'),gpu:'{i:gear} '+L('(e) GPU-bontás (92 mp, a fúrás nézetben)','(e) GPU breakdown (92 s, in the drill view)'),flush:'{i:timer} '+L('(f) Öblítő bontás (60 mp, a felszínen)','(f) Flushed breakdown (60 s, on the surface)')};
   m.querySelectorAll('[data-m]').forEach(b=>{const k=b.getAttribute('data-m');b.textContent=lab[k];b.style.flex='1 1 100%';b.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();if(DIAG.arm(k))m.remove()}});
   const fill=()=>{if(!m.isConnected)return;const r=DIAG.report();DIAG.last=r;T.textContent=(M.on&&M.mode==='quick'?'{i:timer} '+L('Gyors mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.','Quick measurement running (6 s)… play or drill meanwhile to measure a real load.')+'\n\n':'')+DIAG.text(r)};
   bc.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();m.remove()};

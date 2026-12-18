@@ -25,7 +25,7 @@ W.GSDATA=F({
  CLOUD_A:F([.3,.8]),CLOUD_TINT:F(['#56607a','#ffffff']),
  // hold: korong + sarló-maszk (a C2D HSKY.orb arányai: belső kör eltolás .45, −.2, sugár .86); a derengést a C2D adja
  SKY_TILE_PAD:4,UV_EPS:1.5/256,// a REPEAT-csempék szélén ne szűrődjön át a túloldali sor (felső kitöltés CSS px-ben, háló-UV tartalék)
- MOON_HOLE:F([.45,-.2,.86]),MOON_SEG:40,
+ MOON_HOLE:F([.45,-.2,.86]),MOON_SEG:40,MOON_R:12,// v7.16: a sütött holdsarló sugara (CSS px, = index.html holdméret)
  SKY_PAD:8,                      // a beillesztett sáv alja a felszín alatt (képernyő-képpont)
  // ---- talaj, vágány, fenyők (méter) ----
  TURF_M:F([4.8,2.4]),TURF_GND_V:145/256,TURF_STEP_PX:6,MESH_MAX:640,TURF_NIGHT:'#3a4250',
