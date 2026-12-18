@@ -27,6 +27,9 @@ function boot(o={}){
  /* o.seed: rögzített világmag (GEO.ens().seed) – a gáz- és vízzsebek ebből jönnek; véletlen mag mellett a manőver-tesztek
     útvonalán ritkán gázgyulladás → lánc-leesés → üresjárati leállás történt (időszakos bukás a soros futásban) */
  if(o.seed!=null){try{sb.GEO.ens().seed=o.seed}catch(e){}}
+ /* v7.16: a tiszta vezérlőhíd (PN.CLEAN) elrejti a kisablakokat; a régi tesztek a kisablakok gépezetét vizsgálják, ezért alapból
+    kikapcsolva futnak. A tiszta módot boot({clean:1}) kéri (Z106). */
+ if(!o.clean){try{if(sb.PN)sb.PN.CLEAN=false}catch(e){}}
  return g}
 const GAS_FREE_SEED=8;// -300…600 m és 0…200 m között nincs gáz- és vízzseb (tesztelt: tests/surfpush.js)
 module.exports={boot,P,ROOT,GAS_FREE_SEED};

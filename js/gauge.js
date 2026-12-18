@@ -107,7 +107,7 @@ const GG={
   c.strokeStyle='#1c1206';c.lineWidth=1;c.stroke();c.fillStyle='#120c06';rr(c,x+4,y+2.5,cw-8,ch-5,(ch-5)/2);c.fill();
   c.fillStyle='#fff4c8';c.fillRect(x+5,y+ch/2-.75,cw-10,1.5);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(x+ch/2,y+1,cw-ch,1);
   c.fillStyle=B[3];c.beginPath();c.arc(x+2.3,y+ch/2,1,0,TAU);c.arc(x+cw-2.3,y+ch/2,1,0,TAU);c.fill()},
- draw(V){const x=V.x;if(typeof S==='undefined'||typeof LY==='undefined'||!x)return;const D=DS();if(!D)return;const d=Math.max(0,typeof ry==='number'&&Number.isFinite(ry)?ry:(Number.isFinite(S.depth)?S.depth:0));
+ draw(V){const x=V.x;if(W.PN&&!PN.vis('gg'))return;if(typeof S==='undefined'||typeof LY==='undefined'||!x)return;const D=DS();if(!D)return;const d=Math.max(0,typeof ry==='number'&&Number.isFinite(ry)?ry:(Number.isFinite(S.depth)?S.depth:0));
   const g=GG.geo(V,D);if(!(g.H>=D.MIN_H)||!(g.w>0))return;const H=g.H,bx=g.bx,TW=D.TW,y0=g.y0,ts=Number.isFinite(V.ts)?V.ts:0;
   // rekord: a zászló képpontja (egész), ha mélyebben jártunk már, mint most
   const best=Number.isFinite(S.max)?S.max:0,fy=best>0.5?Math.round(y0+GG.pos(best,H).p*H):-1;

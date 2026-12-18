@@ -10,7 +10,7 @@ W.MODS=W.MODS||[];W.MODS.push('cockpit');
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 const CK={on:false,cv:null,lt:0,day:1,hinted:0,
  // ---- ki/be ----
- toggle(v){const on=v==null?!CK.on:!!v;if(on===CK.on)return;CK.on=on;try{document.body.classList.toggle('ckon',on)}catch(e){}
+ toggle(v){const on=(v==null?!CK.on:!!v)&&!(W.PN&&PN.CLEAN)/* v7.16: tiszta vezérlőhíd – a vezérlőhíd (szonár, periszkóp) nem kapcsolható be */;if(on===CK.on)return;CK.on=on;try{document.body.classList.toggle('ckon',on)}catch(e){}
   if(on){CK.mk();CK.lt=0;try{if(typeof toast==='function'&&!CK.hinted){CK.hinted=1;toast(tr('{i:compass} Vezérlőhíd – a kezelőpult közben is működik · C vagy a gomb: vissza'))}}catch(e){}}
   else if(CK.cv)CK.cv.style.display='none';try{if(W.clk)clk(on?620:420)}catch(e){}},
  mk(){const st=document.getElementById('stage');if(!st)return;let c=CK.cv;if(!c){c=document.createElement('canvas');c.id='ckv';CK.cv=c}if(c.parentNode!==st||!c.isConnected)st.appendChild(c);c.style.display='block'},

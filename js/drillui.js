@@ -35,15 +35,15 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- v5.85: a teljes pult (az index.html vDrill hívja) ----------
  // MŰSZERFAL (számlálók + 2 kettős óra: NYOMÁS|HŐ, RAKTÁR|FEJ) · MOZGÁS (joystick) | FÚRÁS (automata fordulat, terhelés) + MŰVELETEK (szonda) · ENERGIA (2-az-1-ben tartály, MOTOR és GENERÁTOR billenőkapcsoló, HYD) | ZUHANÓFÉK (függőleges tolókar)
  // v5.90: tömör pult – a képernyő ~24%-a (korábban ~40%)
- dock(){return CDK.ins()+`<div class="hbRow"><div class="cMov">${W.JOY?JOY.ui():''}${CDK.jst()}</div><div class="hbSide"><div class="hbR1">`
+ dock(){return CDK.ins()+(W.STM&&STM.kbtn?STM.kbtn():'')+`<div class="hbRow"><div class="cMov">${W.JOY?JOY.ui():''}${CDK.jst()}</div><div class="hbSide"><div class="hbR1">`
   +CDK.grp('drl',`<div class="dDr"><span class="dRp" id="dRp" title="${L('Automata fordulatszám: a kőzet biztonságos határa alatt','Automatic RPM: below the safe limit of the rock')}"><small>AUTO</small><b id="dRpm">–</b><small>rpm</small></span>${CDK.load()}</div>${W.WOB?WOB.chip():''}`)
   +`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div></div>`
-  +CDK.grp('en',`<div class="enR">${CDK.tank()}${CDK.rk('swM',L('MOTOR','ENGINE'),'PW.toggleEng()',L('Motor be/ki','Engine on/off'))}${CDK.rk('swG',L('GENER.','GENER.'),'PW.toggleGen()',L('Generátor be/ki','Generator on/off'))}<span id="hydSlot" class="hydSlot"></span></div>`)
+  +CDK.grp('en',`<div class="enR">${CDK.tank()}${CDK.rk('swM',L('MOT.','ENG.'),'PW.toggleEng()',L('Motor be/ki','Engine on/off'))}${CDK.rk('swG',L('GEN.','GEN.'),'PW.toggleGen()',L('Generátor be/ki','Generator on/off'))}<span id="hydSlot" class="hydSlot"></span></div>`)
   +`</div><div class="cGrp c-brk">${W.BK&&BK.sld?BK.sld():''}</div></div>`},
  // billenőkapcsoló: a meglévő PW kezelő és állapot (PW.live a #swM / #swG osztályát frissíti: run / start / bad)
- rk(id,lab,fn,al){return`<button id="${id}" class="du-ctl tb sw lv" type="button" onclick="${fn}" aria-label="${al}"><small class="rkL">${lab}</small><i class="rkP" aria-hidden="true"><i class="rkK"><i class="rkT">I</i><i class="rkB">O</i></i></i><b class="rkV"><i class="led"></i><span id="${id}V"></span></b></button>`},
- rkTxt(){const o={m:'',g:''};try{o.m=!S.en?L('KI','OFF'):(W.ENG&&ENG.ready&&ENG.ready()?L('BE ','ON ')+Math.round(cl(num(ENG.ld,0),0,1)*100)+'%':L('INDUL','START'))}catch(e){}
-  try{o.g=!S.gon?L('KI','OFF'):(S.gf>1e-6?L('BE ','ON ')+Math.round(cl(num(W.GEN&&GEN.sat?GEN.sat():0,0),0,1)*100)+'%':L('ÜRES','EMPTY'))}catch(e){}return o},
+ rk(id,lab,fn,al){return`<button id="${id}" class="du-ctl tb sw lv" type="button" onclick="${fn}" aria-label="${al}" title="${al}"><small class="rkL">${lab}</small><i class="rkP" aria-hidden="true"><i class="rkK"><i class="rkT">I</i><i class="rkB">O</i></i></i><b class="rkV"><i class="led"></i><span id="${id}V"></span></b></button>`},
+ rkTxt(){const o={m:'',g:''};try{o.m=!S.en?L('KI','OFF'):(W.ENG&&ENG.ready&&ENG.ready()?''+Math.round(cl(num(ENG.ld,0),0,1)*100)+'%':L('IND.','STRT'))}catch(e){}
+  try{o.g=!S.gon?L('KI','OFF'):(S.gf>1e-6?''+Math.round(cl(num(W.GEN&&GEN.sat?GEN.sat():0,0),0,1)*100)+'%':L('ÜRES','EMPT'))}catch(e){}return o},
  // üzemanyag + porgenerátor egy kijelzőben (bal: üzemanyag, jobb: porgenerátor töltése); a két érték a műszerek saját adatfüggvényéből
  tank(){return`<button type="button" class="du-ctl dTk" id="dTk" aria-label="${L('Üzemanyag és porgenerátor: bal oldal = tankolás, jobb oldal = porgenerátor','Fuel and dust generator: left = refuel, right = dust generator')}"><canvas id="dTkC"></canvas><b id="dTkV"></b></button>`},
  tkData(){const D=W.GAU?GAU.DEF:[],f=D.find(q=>q.k==='fuel'),g=D.find(q=>q.k==='spg');let fv=0,gv=0,gl=0,act=false;try{fv=cl(num(f&&f.v(),0),0,1)}catch(e){}try{gv=cl(num(g&&g.v(),0),0,1);gl=g&&g.lamp?num(g.lamp(),0):0}catch(e){}

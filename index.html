@@ -746,7 +746,7 @@ if(ry<1&&dir!='D'){angT=0;faceT=hf}const _ah=window.ARC?ARC.hd():null;if(_ah){an
  // kijelzők
  if(!(window.CDK&&CDK.top())){x.font='bold 12px "JetBrains Mono",ui-monospace,monospace';const dTx=`{i:vt} ${fd(ry)} · {i:hz} ${nf(rx,0)} m`,dTw=Math.ceil(x.measureText(dTx).width)+16;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(w-6-dTw,6,dTw,22);x.fillStyle='#fff';x.textAlign='right';x.fillText(dTx,w-12,22);x.textAlign='left';
  x.fillStyle='rgba(0,0,0,.55)';x.fillRect(6,6,74,22);x.fillStyle='#fff';x.font='12px system-ui,"Segoe UI",Roboto,sans-serif';x.fillText((day>.5?'{i:sun} ':'{i:moon} ')+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),12,22);}/* v5.83: az óra és a mélység a felső állapotsávban */
- x.fillStyle='#fff';x.fillRect(10,hv-14,100,2);x.fillRect(10,hv-18,2,10);x.fillRect(108,hv-18,2,10);x.font='10px system-ui,"Segoe UI",Roboto,sans-serif';{const lm=10*ds/zo;/* a 100 képpontos lépték valódi hossza (nagyítással együtt változik) */x.fillText((lm>=9.95?String(Math.round(lm)):lm.toFixed(1).replace('.',','))+' m',44,hv-20)}
+ if(!(window.PN&&PN.CLEAN)){/* v7.16: tiszta vezérlőhíd – nincs léptékvonal */x.fillStyle='#fff';x.fillRect(10,hv-14,100,2);x.fillRect(10,hv-18,2,10);x.fillRect(108,hv-18,2,10);x.font='10px system-ui,"Segoe UI",Roboto,sans-serif';{const lm=10*ds/zo;/* a 100 képpontos lépték valódi hossza (nagyítással együtt változik) */x.fillText((lm>=9.95?String(Math.round(lm)):lm.toFixed(1).replace('.',','))+' m',44,hv-20)}}
 
  }
  if(!cinOn){const h0=V.h;V.h=hv;V.hv=hv;try{EV('hud',V);EV('hud2',V)}finally{V.h=h0}}

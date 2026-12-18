@@ -34,7 +34,7 @@ t('lábléc: az üzenet a főmenün felülre kerül (nem a FRISSÍTÉS/MEGOSZTÁ
  const D=boot().sb.THEMEDATA.HMM;ok(D.TOAST_TOP>=56&&D.TOAST_TOP<=96);ok(/--mmToastTop',hm\.TOAST_TOP/.test(rd('js/mm2.js')))});
 t('menü-markup: koppintható radar/plakett profil-jelvénnyel, rézcső-logó, CORE QUEST tábla, záróelemek, fúrógép-ikon, új lábléc',()=>{const g=boot();g.sb.showMM();const M=g.sb.MM2,h=M.html();
  ok(/class="m3hl" role="button" tabindex="0" onclick="MM2\.open\('prof'\)"/.test(h),'a fejléc megnyitja a profilt');ok(/class="m3pb"/.test(h),'profil-jelvény');
- ok(/class="m3pipe"/.test(h)&&/class="m3plq"/.test(h));eq((h.match(/class="m3lk [lr]"/g)||[]).length,2);ok(/class="m3drl"[^>]*style="left:[\d.]+%"/.test(h));
+ ok(/class="m3pipe"/.test(h)&&/class="m3plq"/.test(h));eq((h.match(/class="m3lk [lr]"/g)||[]).length,2);ok(!/class="m3drl"/.test(h),'v7.16: az „Út a magig” sáv kikerült a főmenüből (tulajdonosi döntés)');
  ok(/class="[^"]*\bm3fb m3fu pr"[^>]*onclick="upd\(\)"/.test(h));ok(/class="m3fv"[^>]*>VERZIÓ:<b>v\d+\.\d+[^<]*• Core Quest<\/b>/.test(h),'verzió a VER-ből');ok(/m3fs pr" onclick="share\(\)"/.test(h));
  ok(!/m3dot/.test(h),'nincs frissítés → nincs pötty');M.upd=true;const h2=M.html();ok(/m3fu pr up"/.test(h2)&&/class="m3dot"/.test(h2),'frissítésnél pulzáló keret + pötty');M.upd=false;
  const P=rd('js/calm.js');ok(/'m3upd'/.test(P)&&/'m3dot'/.test(P),'Nyugodt kép megállítja')});

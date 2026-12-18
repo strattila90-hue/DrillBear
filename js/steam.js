@@ -14,7 +14,10 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 W.BL=[['Kézi kazán',0,0,5,0,0],['Biztonsági szelepes kazán',1,0,4,0,4e5],['Nyomásszabályozós kazán',2,1,3,0,8e6],['Automata tüzelésű kazán',2,2,2,0,1.2e8],['Intelligens kazánvezérlő',2,2,1,1,2e9]];
 const LEFT_COL=['face','hull','cgo'],LEFT_COL_X=240; // a bal oldali kijelzőoszlop kártyái (x < LEFT_COL_X px)
 const BAR=16; // 1,0 névleges nyomás = 16 bar (kijelzés)
-const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst:0,
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+/* v7.16: jelzőgomb-küszöbök (névleges nyomás arányában) – riasztás: túlnyomás szelep nélkül, szivárgás, lánchiba; jelzés: szelep kellene / kézi tüzelés kell */
+const KZ_HOT=1.05,KZ_HI=1.0,KZ_LOWF=.2;
+const STM={op:0,ka:-1,held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst:0,
  st(){if(typeof S==='undefined'||!S)return null;let o=S.kz;if(!o||typeof o!=='object'||Array.isArray(o))o=S.kz={};
   const n=(k,v)=>{if(!isFinite(o[k]))o[k]=v};n('p',.7);n('f',.6);o.lk=o.lk?1:0;o.au=o.au===undefined?1:(o.au?1:0);o.p=cl(o.p,0,1.5);o.f=cl(o.f,0,1);
   if(S.u&&typeof S.u==='object'&&!isFinite(S.u.b))S.u.b=0;return o},
@@ -94,6 +97,17 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   const on=STM.active()&&!(W.CIN&&CIN.on),o=STM.st(),B=STM.B(),f=document.getElementById('stmF'),v=document.getElementById('stmV'),r=document.getElementById('stmR');
   f.style.display=on&&B[2]<2?'':'none';v.style.display=on?'':'none';r.style.display=on&&STM.faults()?'':'none';
   if(o){v.classList.toggle('hot',o.p>1.0);v.classList.toggle('on',!!STM.held);f.classList.toggle('low',o.f<.2);const nd=STM.need();r.style.setProperty('--p',(nd>0?Math.round(100*cl(STM.rp/nd,0,1)):0)+'%')}},
+ // v7.16 (tulajdonosi döntés): a kazánpanel nem foglal állandó helyet; a műszerfal szélén egy jelzőgomb nyitja/zárja.
+ // 0 = minden rendben (csendes), 1 = teendő (szelep / tüzelés), 2 = riasztás (túlnyomás, szivárgás, lánchiba)
+ alert(){const o=STM.st();if(!o||!STM.active())return 0;const B=STM.B();
+  if(o.lk||STM.chain()||(o.p>KZ_HOT&&B[1]<1))return 2;
+  if(o.p>KZ_HI&&!o.au&&B[1]<2)return 1;if(S.en&&B[2]<2&&!o.au&&o.f<KZ_LOWF)return 1;return 0},
+ kbtn(){return`<button type="button" class="du-btn du-btn--secondary du-btn--compact kzBt" id="kzBt" aria-expanded="false" aria-label="${L('Kazán kezelőfelülete (Tüzel, Szelep, AUTO)','Boiler controls (Stoke, Valve, AUTO)')}" onclick="STM.toggle()"><span class="icn">{i:steam}</span><span class="kzBl">${L('KAZÁN','BOILER')}</span></button>`},
+ toggle(v){STM.op=v==null?(STM.op?0:1):(v?1:0);if(!STM.op){STM.held=0;STM.rh=0}try{beep(STM.op?700:420,.05,.04,'sine')}catch(e){}STM.ui(true)},
+ open(){return W.PN&&PN.CLEAN?!!STM.op:!(W.PN&&!PN.vis('kz'))},
+ kupd(){if(typeof document==='undefined'||!document.getElementById)return;const b=document.getElementById('kzBt');if(!b)return;const a=STM.alert(),op=STM.op?1:0,k=a*2+op;if(b._k===k)return;b._k=k;
+  b.classList.toggle('kzA',a===2);b.classList.toggle('kzN',a===1);b.classList.toggle('on',!!op);b.setAttribute('aria-expanded',op?'true':'false');
+  b.title=a===2?L('Kazán: beavatkozás kell!','Boiler: action needed!'):a===1?L('Kazán: figyelj rá','Boiler: needs attention'):L('Kazán: rendben','Boiler: OK')},
  // ---- kazánablak: kijelző + vezérlő egyetlen, sárgaréz keretes ablakban (nyomásmérő, tűz-sáv, állapot, Tüzel / Szelep / Javítás / AUTO) ----
  W:null,
  ui(force){if(typeof document==='undefined'||!document.getElementById)return false;const st=document.getElementById('stage');if(!st)return false;let w=document.getElementById('kzW');
@@ -104,10 +118,10 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
    st.appendChild(w);
    const ev=(id,dn,up)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('dn');dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();b.classList.remove('dn');up&&up()}))};
    ev('kzBF',()=>STM.stoke());ev('kzBV',()=>STM.ventDown(),()=>STM.ventUp());ev('kzBR',()=>STM.repDown(),()=>STM.repUp());ev('kzBA',()=>STM.auto());
-   const cx=w.querySelector('.kzx');cx.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});cx.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{PN.set('kz',0)}catch(x){}STM.ui(true)})}
-  STM.W=w;const o=STM.st(),B=STM.B(),on=!!o&&STM.active()&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('kz'));
+   const cx=w.querySelector('.kzx');cx.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});cx.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(W.PN&&PN.CLEAN){STM.toggle(0);return}try{PN.set('kz',0)}catch(x){}STM.ui(true)})}
+  STM.W=w;const o=STM.st(),B=STM.B(),on=!!o&&STM.active()&&!(W.CIN&&CIN.on)&&STM.open();STM.kupd();
   for(const id of['stmF','stmV','stmR']){const b=document.getElementById(id);if(b)b.style.display='none'}
-  w.style.display=on?'':'none';if(!on){STM.held=0;STM.rh=0;return true}/* rejtett ablaknál a nyomva tartott szelep/javítás nem ragadhat be */
+  w.style.display=on?'':'none';if(!on){STM.held=0;STM.rh=0;if(st.classList.contains('kzR'))st.classList.remove('kzR');return true}/* rejtett ablaknál a nyomva tartott szelep/javítás nem ragadhat be */
   // hely: a páncél-kijelző alatt (a játéktér bal oldalán)
   try{const cv=document.getElementById('cv'),hb=STM.leftBot();const ds=W.DESK?DESK.s||1:1,top=Math.round(((cv?cv.offsetTop:0)+(hb>0?hb*ds+8:104))/ds);/* nagy kijelzőn a panel a vásznas kijelzőkkel együtt nő (zoom: --dss) */if(w._t!==top){w._t=top;w.style.top=top+'px'}
    // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
