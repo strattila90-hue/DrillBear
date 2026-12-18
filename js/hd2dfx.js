@@ -72,22 +72,22 @@ const HDFX={lt0:0,lt1:0,
   FM(1);if(b!==cv){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=false;m.drawImage(b,0,0,cv.width,cv.height)}m.imageSmoothingEnabled=true;
   const q=HDFX.q(),k=cv.width/b.width;
   // makett-homály, 1. fele: a két homályos sáv kicsinyítve és maszkolva a kis képre (a forrás még halo nélküli)
-  FM(3);let tl=false,bw=0,bh=0,sy=0,tb=0,bb=0,hp=0,t1=0,b0=0,b1=0;const bl=q>=1&&!(W.GPUB&&GPUB.off('tilt'))?HDFX.tilt0(b,cv,V,H0,hv):null;/* v7.09 (d) GPU-bontás: 1. szakasz */
+  FM(3);let tl=false,bw=0,bh=0,sy=0,tb=0,bb=0,hp=0,t1=0,b0=0,b1=0;const fx=W.FXG,tOn=q>=1&&!(W.GPUB&&GPUB.off('tilt'))&&!(fx&&fx.tiltOff());/* v7.16: egy 1 képpontos olvasás a homály előtt – a böngésző addig felgyűlt rajzmunkájának kivárása így külön sorba kerül (Diagnosztika, effekt-őr), nem a homályéba; a teljes munka nem nő, csak előbb történik */if(tOn&&HDFX.blx){FM(4);if(fx)fx.b();HDFX.blx.drawImage(b,0,0,1,1,0,0,1,1);if(fx)fx.we();FM(3)}if(fx)fx.b();const bl=tOn?HDFX.tilt0(b,cv,V,H0,hv):null;if(fx)fx.e(0);/* v7.09 (d) GPU-bontás: 1. szakasz */
   if(bl){tl=true;const R=HDFX.TR;bw=R[0];bh=R[1];sy=R[2];tb=R[3];bb=R[4];hp=R[5];t1=R[6];b0=R[7];b1=R[8]}
   // halo a fényforrások körül (a világ transzformációjával, teljes felbontásban)
   /* a világ transzformációja: dpw·zo, és ha a koppintásos nagyítás (ZM) él, annak szorzója és eltolása is */
   FM(2);const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,zm=W.ZM&&ZM.az>0&&isFinite(ZM.az)?ZM:null,s=k*dpw*zo,zz=zm?zm.az:1;
-  if(q>=1&&LT&&LT.length){m.setTransform(s*zz,0,0,s*zz,zm?s*zm.atx:0,zm?s*zm.aty:0);m.globalCompositeOperation='screen';const sp=HDFX.sprite();
+  if(fx)fx.b();if(q>=1&&LT&&LT.length&&!(fx&&fx.bloomOff())){m.setTransform(s*zz,0,0,s*zz,zm?s*zm.atx:0,zm?s*zm.aty:0);m.globalCompositeOperation='screen';const sp=HDFX.sprite();
    for(let i=0;i<LT.length;i++){if(HDFX.lt1>0&&i>=HDFX.lt0-1&&i<HDFX.lt1)continue;/* v6.03: a gép lámpái (az első fényszóró is) nem kapnak halót – a gép elejét elmosta */const l=LT[i],r=l.r*D.BLOOM_R,a=cl(l.i*D.BLOOM_A,0,1);if(a<.01)continue;m.globalAlpha=a;m.drawImage(sp,l.x-r,l.y-r,r*2,r*2)}
-   m.globalAlpha=1;m.globalCompositeOperation='source-over';m.setTransform(1,0,0,1,0,0)}
+   m.globalAlpha=1;m.globalCompositeOperation='source-over';m.setTransform(1,0,0,1,0,0)}if(fx)fx.e(1);
   HDFX.lt0=HDFX.lt1=0;// a gép lámpáinak tartománya képkockánként újra beállítódik (index.html, VL.light)
   // makett-homály, 2. fele: sávonként egyetlen nagyított másolás a vászonra
-  FM(3);if(tl){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);m.globalAlpha=1}
+  FM(3);if(fx)fx.b();if(tl){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);m.globalAlpha=1}if(fx){fx.e(0);fx.end()}
   if(b===cv){if(THEME.sv){m.restore();THEME.sv=0}m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=true}/* a kijelzők ugyanabból az állapotból indulnak, mint a pufferes úton */
   return m},
  TR:new Float64Array(9),// a makett-homály méretei a két fél között (nincs képkockánkénti foglalás)
  /* makett-homály, 1. fele: a kicsinyített puffer simítva, a sávokban halványítva – a kis kép (vagy null) */
- tilt0(b,cv,V,H0,hv){const bw=Math.max(8,Math.round(b.width/D.TILT_DS)),bh=Math.max(8,Math.round(b.height/D.TILT_DS));
+ tilt0(b,cv,V,H0,hv){const ds=D.TILT_DS*(W.FXG?FXG.tiltK():1)/* v7.16: az effekt-őr visszavett szintje */,bw=Math.max(8,Math.round(b.width/ds)),bh=Math.max(8,Math.round(b.height/ds));
   if(!HDFX.bl){HDFX.bl=document.createElement('canvas');HDFX.blx=null}const bl=HDFX.bl;if(bl.width!==bw||bl.height!==bh){bl.width=bw;bl.height=bh}
   if(!HDFX.blx)HDFX.blx=bl.getContext('2d');const g=HDFX.blx;if(!g)return null;g.imageSmoothingEnabled=true;
   const zo=V.zo>0&&isFinite(V.zo)?V.zo:1,sy=bh/cv.height,k2=cv.height/H0,hp=hv*k2,

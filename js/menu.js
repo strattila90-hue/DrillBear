@@ -14,7 +14,7 @@ const GROUPS=[
  ['{i:globe}','Nyelv / Language','Language / Nyelv',['lang']],
  ['{i:disk}','Adatok és hibakeresés','Data & debugging',['save','DIAG','dbg']]];
 const keyOf=h=>{if(/I18N\.set/.test(h))return'lang';if(/SBX\.enter/.test(h))return'sbx';if(/CALM\.set/.test(h))return'calm';if(/THEME\.set/.test(h))return'thm';if(/GFX\.set|data-gfx/.test(h))return'gfx';if(/MOB\.set\('uiz'/.test(h))return'uiz';if(/MOB\.set\('fps'/.test(h))return'fps';
- if(/DIAG\.show|DLOG\.|TUT\.|ERRLOG\./.test(h))return'DIAG';if(/expSave|impSave/.test(h))return'save';if(/FS\.set/.test(h))return'fs';const m=/S\.set\.(\w+)/.exec(h);return m?m[1]:'?'};
+ if(/DIAG\.show|DLOG\.|FXG\.|TUT\.|ERRLOG\./.test(h))return'DIAG';if(/expSave|impSave/.test(h))return'save';if(/FS\.set/.test(h))return'fs';const m=/S\.set\.(\w+)/.exec(h);return m?m[1]:'?'};
 /* a setBody() nyers HTML-je elemekre bontva: kártyahatár, beágyazott „margin-top” sorok és a mentés-gombsor is külön elem */
 const split=raw=>{let b=raw.replace(/^\s*<div class="card"[^>]*>/,'').replace(/<button class="du-btn du-btn--primary mb pri" onclick="showMM\(\)">[^<]*<\/button>\s*$/,'').replace(/<\/div>\s*$/,'');
  b=b.replace(/<\/div>\s*<div class="card"[^>]*>/g,'<br><br>').replace(/<div style="margin-top:1\dpx">([\s\S]*?<\/select>)<\/div>/g,'<br><br>$1<br><br>').replace(/<div class="row" style="margin-top:12px">/,'<br><br><div class="row">');

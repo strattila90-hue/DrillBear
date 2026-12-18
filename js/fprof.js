@@ -27,8 +27,8 @@ const GLOB=Object.freeze(['sim','drawF','chunk']);
    Egy szakasz a következő jelölőig (vagy a függvény végéig) tart; a benne hívott mért egységek saját ideje levonódik belőle. */
 const SECS=Object.freeze([Object.freeze(['drawF: előkészítés / setup','drawF: ég / sky','drawF: kőzetrétegek / rock layers','drawF: alagutak / tunnels','drawF: felszín / surface',
   'drawF: tájolás + kibocsátás + fúrófront / heading + emitters + bit face','drawF: gép / machine','drawF: fények + sötétség / lights + darkness','drawF: hőtónus / heat tint',
-  'drawF: utófeldolgozás-hívás / post call','drawF: kijelzők / HUD']),
- Object.freeze(['HDFX: részecskék + tónus + vignetta / particles + grade + vignette','HDFX: puffer-másolás / buffer copy','HDFX: bloom','HDFX: makett-homály / tilt-shift'])]);
+  'drawF: utófeldolgozás-hívás / post call','drawF: kijelzők / HUD','drawF: gép rajza / machine body']),
+ Object.freeze(['HDFX: részecskék + tónus + vignetta / particles + grade + vignette','HDFX: puffer-másolás / buffer copy','HDFX: bloom','HDFX: makett-homály / tilt-shift','HDFX: felgyűlt rajzmunka kivárása / pending raster wait'])]);
 const SID=[new Int32Array(SECS[0].length),new Int32Array(SECS[1].length)],SK=new Int32Array(2);// SK: a csatorna nyitott szakaszának veremmélysége (0 = nincs)
 const EVS=Object.freeze(['world.back','world.front','frame']);
 const SELF=new Float64Array(C.MAXS*2),// [helyzet*MAXS + egység] saját idő (ms) összege
