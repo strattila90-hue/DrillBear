@@ -165,9 +165,11 @@ SC.slow={d:5.6,f(x,w,h,t,o){const sl=t/8,z=(1.55+Math.min(1,t/5)*.9)*CUT.pz(w,h)
  x.textAlign='left';x.fillStyle='rgba(255,255,255,.75)';const fr=Math.floor(t*240);x.fillText('00:00:'+String(Math.floor(fr/240*8)%60).padStart(2,'0')+':'+String(fr%240).padStart(3,'0'),m+8,h-b-m-8);x.restore()}};
 SC.anom=SC.cave;
 
-const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAny:0,snd:{},fx:FX,SC,TT,
+/* v7.16 (tulajdonosi döntés): nincs kisfilm – barlangba érve vagy váratlan eseménynél (kőzetkitörés, gázgyulladás, anomália, Pokol) a játék
+   megy tovább; a felfedezés üzenete, jutalma és hangja megmarad. A jelenetek kódja megmarad, de OFF mellett egyik sem indul. */
+const CUT={OFF:true,gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAny:0,snd:{},fx:FX,SC,TT,
  pz(w,h){return h>w*1.2?1.35:1},/* álló telefonon közelebbi kép az alagútban */
- enabled(){try{return !(S.set&&S.set.cut===0)}catch(e){return true}},
+ enabled(){if(CUT.OFF)return false;try{return !(S.set&&S.set.cut===0)}catch(e){return true}},
  once(k,f){if(CUT.snd[k])return;CUT.snd[k]=1;try{f()}catch(e){}},
  can(k){if(!SC[k]||CUT.on||typeof document==='undefined'||!document.body||!document.createElement)return false;if(!CUT.enabled())return false;if(W.INTRO&&INTRO.on)return false;
   try{if(document.hidden||document.getElementById('mm'))return false}catch(e){return false}const n=Date.now(),cd=CUT.CD[k]||90000;if(n-(CUT.last[k]||0)<cd||n-CUT.lastAny<15000)return false;if(CUT.first[k]&&n-CUT.first[k]<cd)return false;return true},

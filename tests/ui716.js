@@ -66,4 +66,9 @@ t('kazán: a gomb jelez gáznyomásnál, a panel megnyitása és bezárása nem 
 t('alsó sor és üzemanyag-kijelző: a feliratok a gombon belül maradnak (szabályok megvannak, csak tokenek)',()=>{
  const css=R('ui/screens.css');ok(/#nv \.du-btn--nav\{padding-inline:0;min-width:0;overflow:hidden\}/.test(css));ok(/\.cdk \.enR \.dTk\{flex:0 0 44px\}/.test(css));
  ok(/\.cdk \.dWb\.au>input\{display:none\}/.test(css),'AUTO WOB mellett a tiltott csúszka nem foglal sort')});
+t('nincs kisfilm (tulajdonosi döntés): barlangba érve és váratlan eseménynél sem indul; a felfedezés üzenete és jutalma megmarad; a beállítás-gomb sem látszik',()=>{
+ const g=boot({clean:1}),C=g.sb.CUT,S=g.T.S;ok(C.OFF===true);S.set.cut=1;C.last={};C.lastAny=0;C.first={};
+ for(const k of['cave','hell','anom','burst','ign','water','slow'])ok(!C.can(k),k+': nem indul');eq(C.play('cave',{txt:'x'}),false);ok(!C.on,'a szimuláció nem áll meg');
+ ok(/window\.CUT&&!CUT\.OFF\?`<button[^`]*Kisfilmek váratlan eseményeknél/.test(R('index.html')),'a hatástalan kapcsoló rejtve');
+ ok(/toast\(t\.ic\+' '\+t\.n\+'! \+'\+ft\(rw\)\)/.test(R('js/caves.js'))&&/S\.cash\+=rw/.test(R('js/caves.js')),'felfedezés: jutalom és értesítés marad')});
 };
