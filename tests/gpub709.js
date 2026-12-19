@@ -47,7 +47,7 @@ t('kapcsolók a játékban: kőtömbök, makett-homály, gép-szakasz némítva 
  for(let k=1;k<=9;k++)ok(h.includes(' FPM('+k+');if(window.GPUB&&GPUB.on)x=GPUB.cx(x,'+k+');'),'FPM '+k);
  ok(/MOB\.due\(ts\)\)return;[^\n]*const gpq=window\.GPUB&&GPUB\.on&&window\.performance\?\(GPUB\.frame\(ts\),performance\.now\(\)\):0;/.test(h));ok(h.includes(';if(gpq)GPUB.js(performance.now()-gpq)}catch(e){'));
  for(const f of ['js/drillui.js','js/gauges.js','js/steam.js'])ok(rd(f).includes("if(W.GPUB&&GPUB.off('dash'))return;"),f);
- ok(rd('js/hd2dfx.js').includes("q>=1&&!(W.GPUB&&GPUB.off('tilt'))?HDFX.tilt0("));const b=rd('js/base.js');ok(b.includes('dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}')&&b.includes("frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;"))});
+ ok(rd('js/hd2dfx.js').includes("tOn=q>=1&&!(W.GPUB&&GPUB.off('tilt'))&&!(fx&&fx.tiltOff())")&&rd('js/hd2dfx.js').includes("const bl=tOn?HDFX.tilt0("),'v7.16: a homály a GPU-bontás és az effekt-őr kapcsolója mögött');const b=rd('js/base.js');ok(b.includes('dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}')&&b.includes("frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;"))});
 t('Diagnosztika: (e) gomb, a fúrás nézetre vár, 92 mp mérés, élő szakasz-kijelzés, jelentés-szakasz HU/EN; megszakításkor és a végén minden visszaáll',()=>{
  const {D,sb,run}=rig(),G=sb.GPUB;D.wvis=()=>true;ok(D.arm('gpu'));let ts=run(0,16,10);eq(D.M.ph,0,'a fúrás nézetre vár');
  ts=run(ts,16,200);eq(D.M.ph,1);eq(G.on,true);let p=D.panel('hu');ok(p.lines.some(l=>/^Szakasz 1\/23: alap/.test(l)),p.lines.join('|'));

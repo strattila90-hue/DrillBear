@@ -1,5 +1,5 @@
 /* Drill Up – sérülés, roncsolódás, robbanás, teljes újrakezdés és emlékhely (sírkő).
-   S.dm = {t:láncleesett, c:repedt fej(ütés), m:olvadás 0..1, pend:{rec,why,t}}   S.tb = [{d:rekordmélység,t:idő,why}]
+   S.dm = {t:láncleesett, c:ütés-sérülés (szikrázik; a fej rajza ép marad), m:olvadás 0..1, pend:{rec,why,t}}   S.tb = [{d:rekordmélység,t:idő,why}]
    A horpadás a páncél-állapotból (S.hp) következik, ezért javítással (hp=100) magától eltűnik.
    A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> szúrólángok -> detonáció -> a játék NULLÁRÓL indul, csak a sírkő marad. */
 (function(W){
@@ -28,7 +28,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(DMG.B){DMG.boom(dt);return}
   if(S.hp>=99.9){if(D.t||D.c||D.m){D.t=0;D.c=0;D.m=0}DMG.lastHp=100;DMG.P.length=0;return}
   const hp=S.hp,dh=DMG.lastHp-hp;DMG.lastHp=hp;
-  // ütés / hirtelen sérülés: repedt fej, lehullott lánc
+  // ütés / hirtelen sérülés: szikrázó sérülés, lehullott lánc
   if(dh>6){D.c=1;if(!D.t&&Math.random()<.5+dh/30){D.t=1;msg('{i:chain} Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.')}DMG.spawn('spark',R(-9,-2),R(-1.6,1.4),14)}
   const r=DMG.heatR();DMG.hot=r;
   if(r>.88){D.m=cl(D.m+(r-.88)*dt*.06,0,1)}
@@ -68,12 +68,6 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    if(m>.02){x.save();x.globalCompositeOperation='lighter';const g=x.createLinearGradient(0,-1.5,0,1.5);g.addColorStop(0,`rgba(255,90,20,${m*.55})`);g.addColorStop(.5,`rgba(255,200,90,${m*.45})`);g.addColorStop(1,`rgba(255,120,30,${m*.5})`);x.fillStyle=g;x.fillRect(-12,-1.5,10.4,3);x.restore();
     x.fillStyle=`rgba(255,150,40,${.5+.4*m})`;for(let k=0;k<Math.floor(m*7)+1;k++){const bx=-11.4+rnd(k+60)*9.2,L=.2+m*.9*(.5+.5*Math.sin(ts/700+k*1.7)),by=1.45;x.fillRect(bx-.04,by,.08,L);x.beginPath();x.arc(bx,by+L,.075,0,7);x.fill()}
     x.fillStyle='rgba(30,22,16,.75)';for(let k=0;k<Math.floor(m*9);k++){x.beginPath();x.ellipse(-11.2+rnd(k+90)*9,(rnd(k+95)-.5)*2.6,.22+rnd(k+99)*.2,.13,0,0,7);x.fill()}}
-   // repedt, lekopott fúrófej: izzó repedések + hiányzó darab
-   const hw=clamp01((S.hw||0)/100);const crk=cl(Math.max(D.c?.7:0,(hw-.72)/.28),0,1);
-   if(crk>.05){x.save();x.beginPath();x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.closePath();x.clip();
-    x.strokeStyle='rgba(8,8,10,.9)';x.lineWidth=.07;x.beginPath();x.moveTo(-.1,-.1);x.lineTo(-.7,-.55);x.lineTo(-1.0,-.45);x.lineTo(-1.6,-1.2);x.moveTo(-.7,-.55);x.lineTo(-.9,.15);x.lineTo(-1.5,.5);x.lineTo(-1.7,1.3);if(crk>.5){x.moveTo(-.1,-.1);x.lineTo(-.5,.5);x.lineTo(-.3,1.0)}x.stroke();
-    x.strokeStyle=`rgba(255,${140+60*Math.sin(ts/200)|0},60,${.35+crk*.4})`;x.lineWidth=.025;x.stroke();
-    if(crk>.8){x.fillStyle='#0c0d10';x.beginPath();x.moveTo(-.2,-.9);x.lineTo(-.65,-1.15);x.lineTo(-.9,-.55);x.lineTo(-.55,-.35);x.closePath();x.fill()}x.restore()}
    x.restore()}
   // részecskék (füst, láng, szikra, olvadt csepp)
   if(DMG.P.length){x.save();for(const p of DMG.P){const u=p.l/p.L;

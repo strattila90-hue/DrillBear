@@ -29,16 +29,26 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   else if(k==='flute'){g.fillStyle='#55585e';g.fillRect(0,0,w,h);g.strokeStyle='#e8ecf0';g.lineWidth=6;for(let i=-1;i<5;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32+24,h);g.stroke()}}
   return c},
  mk(P,src,rep){const t=P.Texture.from(src);if(rep&&t.baseTexture&&P.WRAP_MODES)t.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;return t},
- init(P){GMACH.P=P;for(let i=0;i<NK;i++){const k=KEYS[i];if(GMACH.T[k])continue;const c=GMACH.canvas(k);GMACH.T[k]={tex:c?GMACH.mk(P,c,!!D.REPEAT[k]):P.Texture.WHITE,real:false}}return GMACH},
+ init(P){GMACH.P=P;for(let i=0;i<NK;i++){const k=KEYS[i];if(GMACH.T[k])continue;const c=GMACH.canvas(k);GMACH.T[k]={tex:c?GMACH.mk(P,c,!!D.REPEAT[k]):P.Texture.WHITE,real:false,src:c}}return GMACH},
  // a 8 végleges kép betöltése (egyszer); hiányzó fájlnál a gép a Canvas2D rajz marad
  load(){const P=GMACH.P;if(!P||typeof W.Image!=='function'||GMACH.loading||GMACH.real)return 0;let n=0;
   for(let i=0;i<NK;i++){const k=KEYS[i],im=new W.Image();n++;GMACH.loading++;
-   im.onload=()=>{GMACH.loading--;try{const e=GMACH.T[k];if(e.real)return;e.tex=GMACH.mk(P,im,!!D.REPEAT[k]);e.real=true;GMACH.real++;GMACH.ver++}catch(err){}};
+   im.onload=()=>{GMACH.loading--;try{const e=GMACH.T[k];if(e.real)return;e.tex=GMACH.mk(P,im,!!D.REPEAT[k]);e.src=im;e.real=true;GMACH.real++;GMACH.ver++}catch(err){}};
    im.onerror=()=>{GMACH.loading--};im.src=D.DIR+D.FILES[k]}return n},
  ready(){return GMACH.real>=NK},
  // a képek a Dioráma TBM-gépet ábrázolják (VART második készlet + TBM forma)
  form(){return!!(W.VART&&VART.ok&&VART.ok()&&VART.ok2&&VART.ok2()&&W.TBM&&TBM.on&&TBM.on())},
  want(){const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app&&W.PIXI&&(GMACH.force||GMACH.ready())&&GMACH.form())},
+ // csiszolt fém: a kúp alakjából (alfa) árnyalás- és fényél-kép; új kúpképnél (ver) újrasül, a vásznak és textúrák maradnak
+ shade(){const P=GMACH.P,e=GMACH.T.cone,d=W.document;if(!P||!e||!e.src||!d||!d.createElement)return false;const sw=e.src.width|0,sh=e.src.height|0;if(sw<2||sh<2)return false;
+  if(!GMACH.hc){GMACH.hc=[d.createElement('canvas'),d.createElement('canvas')];GMACH.ht=[null,null]}
+  for(let j=0;j<2;j++){const c=GMACH.hc[j];c.width=sw;c.height=sh;const g=c.getContext&&c.getContext('2d');if(!g)return false;g.clearRect(0,0,sw,sh);g.globalCompositeOperation='source-over';g.drawImage(e.src,0,0);g.globalCompositeOperation='source-in';
+   const st=j?D.HEAD_GLOSS:D.HEAD_SHADE,gr=g.createLinearGradient(0,0,0,sh);for(let i=0;i<st.length;i++){const v=st[i][1];if(j)gr.addColorStop(st[i][0],'rgba(255,255,255,'+v+')');else{const q=Math.round(cl(v,0,1)*255);gr.addColorStop(st[i][0],'rgb('+q+','+q+','+q+')')}}
+   g.fillStyle=gr;g.fillRect(0,0,sw,sh);g.globalCompositeOperation='source-atop';
+   if(j){const t=D.HEAD_TIP_GL,lg=g.createLinearGradient(sw*t[0],0,sw,0);lg.addColorStop(0,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.globalAlpha=1-t[1];g.fillStyle=lg;g.fillRect(sw*t[0],0,sw,sh);g.globalAlpha=1}
+   else{const b=D.HEAD_BASE_SH,lg=g.createLinearGradient(0,0,sw*b[0],0);lg.addColorStop(0,'rgba(0,0,0,'+b[1]+')');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,sw*b[0],sh)}
+   g.globalCompositeOperation='source-over';if(GMACH.ht[j]&&GMACH.ht[j].baseTexture)GMACH.ht[j].baseTexture.update();else GMACH.ht[j]=P.Texture.from(c)}
+  if(GMACH.cs)GMACH.cs.texture=GMACH.ht[0];if(GMACH.gl)GMACH.gl.texture=GMACH.ht[1];return true},
  spr(k,ax,ay){const s=new GMACH.P.Sprite(GMACH.T[k].tex);s.anchor.set(ax,ay);s.gk=k;return s},
  // felépítés (egyszer, illetve új Pixi-alkalmazásnál): a lánc-pont puffere és a jelenet
  boot(P){GMACH.Q=new Float32Array(3);return GMACH.build(P)},
@@ -53,8 +63,8 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const hd=new C(),fc=new C();GMACH.head=hd;GMACH.fc=fc;
   const ts=D.FLUTE_TILE_M/D.PH.flute[1];GMACH.fts=ts;
   GMACH.fl=[];for(let i=0;i<2;i++){const t=new P.TilingSprite(GMACH.T.flute.tex,D.HEAD_W,D.HEAD_H);t.gk='flute';t.position.set(D.HEAD_X0,D.HEAD_Y0);t.tileScale.set(ts);fc.addChild(t);GMACH.fl.push(t);reg(t)}
-  const cm=reg(GMACH.spr('cone',0,0)),cs=reg(GMACH.spr('cone',0,0));for(const s of[cm,cs]){s.position.set(D.HEAD_X0,D.HEAD_Y0);s.width=D.HEAD_W;s.height=D.HEAD_H}
-  hd.addChild(cm);fc.mask=cm;hd.addChild(fc);cs.blendMode=P.BLEND_MODES.MULTIPLY;hd.addChild(cs);GMACH.cs=cs;hull.addChild(hd);
+  const cm=reg(GMACH.spr('cone',0,0)),cs=GMACH.spr('cone',0,0),gl=GMACH.spr('cone',0,0);for(const s of[cm,cs,gl]){s.position.set(D.HEAD_X0,D.HEAD_Y0);s.width=D.HEAD_W;s.height=D.HEAD_H}
+  hd.addChild(cm);fc.mask=cm;hd.addChild(fc);cs.blendMode=P.BLEND_MODES.MULTIPLY;hd.addChild(cs);gl.blendMode=P.BLEND_MODES.ADD;hd.addChild(gl);GMACH.cs=cs;GMACH.gl=gl;GMACH.shade();hull.addChild(hd);
   GMACH.gu=new Float32Array(3);GMACH.ge=new Float32Array([D.GLOW_E0,D.GLOW_E1,D.GLOW_BASE]);
   GMACH.gf=new P.Filter(undefined,FRAG,{uCol:GMACH.gu,uAmt:0,uE:GMACH.ge});GMACH.gfa=[GMACH.gf];
   bd.addChild(hull);
@@ -84,7 +94,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(q<L2){Q[0]=xf-q;Q[1]=cy+r-GMACH.off(Q[0]);Q[2]=Math.PI;return}q-=L2;const a=Math.PI/2+q/r;Q[0]=xr+r*Math.cos(a);Q[1]=cy+r*Math.sin(a);Q[2]=a+Math.PI/2},
  off(lx){const X=GMACH.CX,Z=GMACH.CZ,n=GMACH.CN;if(n<2||lx<=X[0]||lx>=X[n-1])return 0;for(let i=1;i<n;i++)if(lx<=X[i]){const a=X[i-1],b=X[i];return b>a?Z[i-1]+(Z[i]-Z[i-1])*(lx-a)/(b-a):Z[i]}return 0},
  tex(){if(GMACH.tv===GMACH.ver)return;GMACH.tv=GMACH.ver;const L=GMACH.sp;for(let i=0;i<L.length;i++){const s=L[i],t=GMACH.T[s.gk].tex;if(s.texture!==t)s.texture=t}
-  const cm=GMACH.fc.mask,cs=GMACH.cs;for(const s of[cm,cs]){s.width=D.HEAD_W;s.height=D.HEAD_H}},
+  GMACH.shade();const cm=GMACH.fc.mask,cs=GMACH.cs,gl=GMACH.gl;for(const s of[cm,cs,gl]){s.width=D.HEAD_W;s.height=D.HEAD_H}},
  // a lánctalp képkockánként: szalag-háló pontjai és UV-ja, görgők, kerekek (helyben írt pufferek)
  tracks(trk){const TV=W.THEMEDATA&&THEMEDATA.SUSPV,units=W.TRK&&TRK.units?TRK.units():null;if(!TV||!units)return false;
   const r=D.TRK_R,cy=D.TRK_CY,M=D.TRK_SEG,h=D.LINK_H_M/2,NW=Math.min(4,TV.NW),wy0=cy+TV.W_Y;let wk=0;

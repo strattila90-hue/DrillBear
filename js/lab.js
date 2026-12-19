@@ -17,7 +17,7 @@ const LAB={busy:0,t:0,
    if(fs.length){const o=fs[0];s.hc={gas:o.f.gas,dd:Math.round(o.dd),right:o.f.x>=S.x,deeper:o.f.d>=S.depth};if(o.dd<=250)HY.found(o.f,'labor-minta')}}
   HY.confirm(S.x,S.depth,L.lv>=3?250:80);
   L.last=s;L.n++;LAB.busy=1.4;LAB.t=0;msg('{i:micro} Mintavétel: '+l[0]+' ('+nf(S.depth)+' m).',1);if(tab===1)view()},
- buy(){const g=GEO.ens(),l=g.lab.lv;if(l>=3)return;if(!base())return toast('Csak a bázison.');if(!GEO.pay(COST[l+1]))return toast('Nincs elég pénz.');g.lab.lv=l+1;msg('{i:micro} Geológiai labor '+g.lab.lv+'. szint.');view()},
+ buy(){const g=GEO.ens(),l=g.lab.lv;if(l>=3)return;if(W.FREEZE&&FREEZE.SURF)return toast(FREEZE.TXT.LOCK);if(!base())return toast('Csak a bázison.');if(!GEO.pay(COST[l+1]))return toast('Nincs elég pénz.');g.lab.lv=l+1;msg('{i:micro} Geológiai labor '+g.lab.lv+'. szint.');view()},
  // mintakép: szemcsés textúra az ásványok arányában
  paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){x.fillStyle='#5c6a7a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='center';x.fillText('Nincs minta',w/2,h/2);x.textAlign='left';return}
   const r=GEO.rng(s.seed),l=LY[s.li]||LY[0],mins=s.comp||l[5].filter(c=>c[1]>0).map(c=>({n:c[0],p:100/l[5].length}));let tot=0;const wt=mins.map(m=>Math.max(.6,Math.sqrt(m.p)));wt.forEach(v=>tot+=v);
@@ -32,7 +32,7 @@ const LAB={busy:0,t:0,
     if(s.comp)h+='<br>'+s.comp.slice(0,6).map(c=>{const d=KN.get(c.n);return `<span style="color:${col(c.n,1)}">{i:stop}</span> ${c.n}: ${c.p>=1?nf(c.p,1)+'%':c.p>=1e-3?nf(c.p*1e4)+' ppm':nf(c.p*1e7)+' ppb'}${d?' · '+d[2]+' g/cm³':''}`}).join('<br>');
     if(s.lv>=3)h+='<br>'+(s.hc?`${s.hc.gas?'{i:wind} Gáz':'{i:oil} Olaj'}-jelzés: ${nf(s.hc.dd)} m-re, ${s.hc.right?'jobbra':'balra'}, ${s.hc.deeper?'mélyebben':'feljebb'}.`:'Nincs szénhidrogén-jel 1,5 km-en belül.');
     h+='</div>'}}
-  if(l<3)h+=`<button class="du-btn du-btn--secondary b g" style="width:100%;margin-top:6px" ${b&&S.cash>=nx?'':'disabled'} onclick="LAB.buy()">${l?'Fejlesztés':'Labor beszerzése'} – ${ft(nx)}</button>`;
+  if(l<3&&W.FREEZE&&FREEZE.SURF)h+='<div class="mu">'+FREEZE.TXT.LOCK+'</div>';else if(l<3)h+=`<button class="du-btn du-btn--secondary b g" style="width:100%;margin-top:6px" ${b&&S.cash>=nx?'':'disabled'} onclick="LAB.buy()">${l?'Fejlesztés':'Labor beszerzése'} – ${ft(nx)}</button>`;
   return h+'</div>'},
  frame(dt){if(LAB.busy>0)LAB.busy=Math.max(0,LAB.busy-dt);if(typeof tab!=='undefined'&&tab===1){const c=$('#labc');if(!c||!c.getContext)return;const w=c.clientWidth|0,h=c.clientHeight|0;if(w<20)return;const d=W.Gov?Gov.dpr(W.devicePixelRatio||1):1;if(c.width!==(w*d|0)){c.width=w*d|0;c.height=h*d|0;LAB.drawn=0}
    if(LAB.busy>0||!LAB.drawn){const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);LAB.paintSample(x,w,h,GEO.ens().lab.last,LAB.busy);LAB.drawn=LAB.busy>0?0:1}}},

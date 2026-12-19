@@ -59,7 +59,7 @@ const coreVal=d=>Math.round(2e3*Math.pow(1+d/1e3,2.2));
 
 const RIG={PT,RIGS,GZ,MS,BITS,L,temp,zone,hotF,hist:[],ht:0,isOpen:false,ph:'idle',mk:0,trip:0,tripD:0,shake:0,flash:0,fall:null,zt:0,zAuto:1,rop:0,lastMsg:'',
  st(){const g=S.rg=(S.rg&&typeof S.rg==='object')?S.rg:{};const n=(k,a,b,d)=>{g[k]=(typeof g[k]==='number'&&isFinite(g[k]))?cl(g[k],a,b):d};
-  n('lv',0,RIGS.length,0);g.lv|=0;g.p=typeof g.p==='string'?g.p.replace(/[^ast]/g,'').slice(0,1400):'';n('d',0,g.p.length*L,0);
+  n('lv',0,RIGS.length,0);g.lv|=0;if(W.FREEZE&&FREEZE.RIG&&g.lv<1)g.lv=1;/* v7.16 K4: fix fúróállomás */g.p=typeof g.p==='string'?g.p.replace(/[^ast]/g,'').slice(0,1400):'';n('d',0,g.p.length*L,0);
   g.inv=(g.inv&&typeof g.inv==='object')?g.inv:{};for(const k in PT)g.inv[k]=Math.floor(cl(+g.inv[k]||0,0,1e5));
   if(!PT[g.sel])g.sel='a';n('bw',0,100,0);n('fa',0,1,0);n('cu',0,1,0);n('wob',2,30,6);n('q',10,70,25);g.auto=g.auto?1:0;
   if(!BITS[g.bt])g.bt='t';if(!BITS[g.bi])g.bi='t';g.cs=typeof g.cs==='string'?g.cs.replace(/[^0-6]/g,'').slice(-16):'';n('best',0,2e4,0);n('core',0,1e6,0);n('lost',0,1e6,0);n('ms',0,MS.length,0);g.ms|=0;return g},
@@ -73,7 +73,7 @@ const RIG={PT,RIGS,GZ,MS,BITS,L,temp,zone,hotF,hist:[],ht:0,isOpen:false,ph:'idl
  rpm(){return RIG.st().q*9},
  // ---- műveletek
  msg(t){RIG.lastMsg=t;try{msg(t,1)}catch(e){}if(!RIG.isOpen)try{toast(t)}catch(e){}},
- build(){const g=RIG.st();if(g.lv>=RIGS.length)return false;const c=RIGS[g.lv][7];if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}
+ build(){const g=RIG.st();if(W.FREEZE&&FREEZE.RIG){RIG.msg(FREEZE.TXT.RIG);return false}if(g.lv>=RIGS.length)return false;const c=RIGS[g.lv][7];if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}
   S.cash-=c;g.lv++;RIG.msg(g.lv===1?'{i:pylon} Felépült az SG-3 fúróállomás ('+RIGS[0][0]+').':'{i:arrU} Új torony: '+RIGS[g.lv-1][0]+' – horog '+RIGS[g.lv-1][1]+' t, '+RIGS[g.lv-1][4]+' cső/gyertya.');RIG.beep(660,.15);RIG.save();return true},
  buy(k,n){const g=RIG.st();if(!PT[k]||!(n>0))return false;const c=PT[k].c*n;if(S.cash<c){RIG.msg('Nincs elég pénz ('+nf(c,0)+' Ft).');return false}S.cash-=c;g.inv[k]+=n;RIG.beep(520,.05);RIG.save();return true},
  canAdd(){const g=RIG.st(),R=RIG.rig(),k=g.sel,m=R[4];if(!g.lv)return'Előbb építsd fel a fúróállomást.';
@@ -128,7 +128,7 @@ W.RIG=RIG;
 // ================= rajz: kis torony a felszíni bázison =================
 RIG.hit=null;
 RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.hit=null;if(!(Y0>-190&&Y0<V.h+260))return;const sx=V.SX(WX);if(sx<-120||sx>V.w+120)return;
- const g=RIG.st(),lv=g.lv,night=V.day<.55;
+ const g=RIG.st(),lv=g.lv,night=V.day<.55&&V.lit!==false;
  x.fillStyle='#e9f1f7';x.fillRect(sx-40,Y0-3,120,3);
  if(!lv){x.strokeStyle='#ffb02e';x.lineWidth=2;x.setLineDash([5,4]);x.strokeRect(sx-26,Y0-60,64,57);x.setLineDash([]);
   x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-38,Y0-84,96,20);x.fillStyle='#ffd66e';x.font='bold 8px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3 fúróállomás',sx+10,Y0-75);x.fillText('építhető · érintsd meg',sx+10,Y0-67);x.textAlign='left';
@@ -136,7 +136,7 @@ RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.h
  const H=60+lv*14,bw=14+lv*2;
  /* v7.0 7b: Pixi-módban a csarnok, a torony, a csigasor és a tábla a js/gfxsite.js képe; itt csak a füst, a jelzőfény, a fények és a kattintás */
  if(W.GSITE&&GSITE.drew('rig')){x.fillStyle='rgba(120,120,130,.45)';for(let i=0;i<3;i++){const k=(V.ts/900+i/3)%1;x.beginPath();x.arc(sx+58+k*8,Y0-24-k*26,2+k*5,0,7);x.fill()}
-  x.fillStyle=Math.floor(V.ts/500)%2?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
+  x.fillStyle=(W.BLK?BLK(V.ts,500):Math.floor(V.ts/500)%2)?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
   if(night){V.lamp(sx,Y0-40,140,.8);V.GL.push({x:sx,y:Y0-33-H,r:26,c:'255,60,40',i:.5})}RIG.hit={x:sx-40,y:Y0-52-H,w:104,h:52+H};return}
  // fűtött fúrócsarnok (sarkvidéki kivitel) + szivattyúház
  x.fillStyle='#c73a2c';x.fillRect(sx-30,Y0-26,60,23);x.fillStyle='#e8e2d6';x.fillRect(sx-30,Y0-28,60,3);x.fillStyle=night?'#ffe08a':'#7cc6e8';for(let i=0;i<4;i++)x.fillRect(sx-24+i*14,Y0-20,8,6);
@@ -146,9 +146,9 @@ RIG.world=function(V){if(typeof S==='undefined')return;const x=V.x,Y0=V.Ys;RIG.h
  x.lineWidth=1;x.strokeStyle='rgba(220,226,232,.8)';x.beginPath();for(let i=0;i<8;i++){const t0=i/8,t1=(i+1)/8,y0=Y0-26-H*t0,y1=Y0-26-H*t1,a0=lerp(bw,3,t0),a1=lerp(bw,3,t1);x.moveTo(sx-a0,y0);x.lineTo(sx+a1,y1);x.moveTo(sx+a0,y0);x.lineTo(sx-a1,y1)}x.stroke();
  for(let i=0;i<4;i++){const t=(i*2+1)/8,y=Y0-26-H*t,a=lerp(bw,3,t);x.fillStyle=i%2?'#f4f4f4':'#e2352a';x.fillRect(sx-a,y-2,a*2,4)}
  x.fillStyle='#d8392d';x.fillRect(sx-4,Y0-24,8,6);x.fillStyle='#b3261e';x.fillRect(sx-4,Y0-18,8,4);
- x.strokeStyle='rgba(30,32,36,.8)';x.lineWidth=.7;const tb=Y0-30-H*(RIG.ph==='drill'?.45+.2*Math.sin(V.ts/2000):.55);x.beginPath();x.moveTo(sx-2,Y0-28-H);x.lineTo(sx-2,tb);x.moveTo(sx+2,Y0-28-H);x.lineTo(sx+2,tb);x.stroke();x.fillStyle='#ffb02e';x.fillRect(sx-4,tb,8,6);
+ x.strokeStyle='rgba(30,32,36,.8)';x.lineWidth=.7;const tb=Y0-30-H*.55;/* v7.16 K3: a csigasor áll */x.beginPath();x.moveTo(sx-2,Y0-28-H);x.lineTo(sx-2,tb);x.moveTo(sx+2,Y0-28-H);x.lineTo(sx+2,tb);x.stroke();x.fillStyle='#ffb02e';x.fillRect(sx-4,tb,8,6);
  x.fillStyle='rgba(120,120,130,.45)';for(let i=0;i<3;i++){const k=(V.ts/900+i/3)%1;x.beginPath();x.arc(sx+58+k*8,Y0-24-k*26,2+k*5,0,7);x.fill()}
- x.fillStyle='#555';x.fillRect(sx-6,Y0-30-H,12,5);x.fillStyle='#9aa3ad';x.beginPath();x.arc(sx-3,Y0-28-H,1.6,0,7);x.arc(sx+3,Y0-28-H,1.6,0,7);x.fill();x.fillStyle=Math.floor(V.ts/500)%2?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
+ x.fillStyle='#555';x.fillRect(sx-6,Y0-30-H,12,5);x.fillStyle='#9aa3ad';x.beginPath();x.arc(sx-3,Y0-28-H,1.6,0,7);x.arc(sx+3,Y0-28-H,1.6,0,7);x.fill();x.fillStyle=(W.BLK?BLK(V.ts,500):Math.floor(V.ts/500)%2)?'#ff3b30':'#7a1a14';x.beginPath();x.arc(sx,Y0-33-H,2.6,0,7);x.fill();
  if(night){V.lamp(sx,Y0-40,140,.8);V.GL.push({x:sx,y:Y0-33-H,r:26,c:'255,60,40',i:.5})}
  // felirat
  x.fillStyle='rgba(16,18,24,.82)';x.fillRect(sx-32,Y0-48-H,64,13);x.fillStyle='#ffe28a';x.font='bold 8px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3 · '+RIGS[lv-1][0],sx,Y0-39-H);x.textAlign='left';
@@ -202,7 +202,7 @@ function syncUI(){if(!ov)return;const g=RIG.st(),R=RIG.rig(),m=R[4];
  setHTML($('rgWob'),g.wob+' t');setHTML($('rgQ'),g.q+' l/s');
  let sh='';for(const k in PT){const P=PT[k];sh+=`<div class="rgP${g.sel===k?' on':''}" style="--pc:${P.col}"><button class="du-btn du-btn--secondary du-btn--compact rgPn" data-a="S${k}"><i></i>${P.n}<small>${P.F} t · ${P.kg} kg/cső · <b>${g.inv[k]} db</b></small></button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}1" ${S.cash<P.c?'disabled':''}>+1</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}10" ${S.cash<P.c*10?'disabled':''}>+10</button><button class="du-btn du-btn--secondary du-btn--compact rgB" data-a="B${k}50" ${S.cash<P.c*50?'disabled':''}>+50</button></div>`}
  sh+=`<div class="mu">Ár csövenként (12 m): Alu ${nf(PT.a.c,0)} Ft · Acél ${nf(PT.s.c,0)} Ft · Titán ${nf(PT.t.c,0)} Ft</div>`;setHTML($('rgShop'),sh);
- const nx=g.lv<RIGS.length?`<button class="du-btn du-btn--primary b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
+ const nx=W.FREEZE&&FREEZE.RIG?'<span class="mu">'+FREEZE.TXT.RIG+'</span>':g.lv<RIGS.length?`<button class="du-btn du-btn--primary b" id="rgUp" ${S.cash<RIGS[g.lv][7]?'disabled':''}>{i:arrU} ${RIGS[g.lv][0]} · ${nf(RIGS[g.lv][7],0)} Ft</button>`:'<span class="ok">Legerősebb torony</span>';
  setHTML($('rgFoot'),(g.lv?nx:'')+(g.lv?`<button class="du-btn du-btn--secondary du-btn--compact rgB on" id="rgBit">{i:pick} Fej: ${BITS[g.bt].sh}${g.bt!==g.bi?' (cserénél)':''}</button>`:'')+(g.lv>=2?`<button class="du-btn du-btn--secondary du-btn--compact rgB${g.auto?' on':''}" id="rgAuto">{i:repeat} Auto-felcsavarás ${g.auto?'be':'ki'}</button>`:'')+`<button class="du-btn du-btn--secondary du-btn--compact rgB" id="rgInfo2">{i:book} Fúrószál</button><button class="du-btn du-btn--secondary du-btn--compact rgB${RIG.zAuto?' on':''}" id="rgZa">{i:camera} Auto-zoom ${RIG.zAuto?'be':'ki'}</button>`)}
 RIG.open=function(){if(!ensureUI())return;RIG.preload();RIG.isOpen=true;ov.style.display='flex';try{document.body.classList.add('rgOn')}catch(e){}fit();uiKey='';syncUI();lt=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
  const g=RIG.st();if(!g.lv)RIG.lastMsg='Építsd fel az állomást, vegyél csöveket, és csavard fel az elsőt a fúrófejjel.'};

@@ -17,22 +17,22 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
  lv(id){if(id==='lab'){try{return GEO.ens().lab.lv|0}catch(e){return 0}}return SRF.st()[id]},
  on(id){return !!SRF.st().on[id]},
  disc(id){return id==='ws'?1-.15*(SRF.lv('ws')-1):id==='fu'?1-.1*(SRF.lv('fu')-1):id==='tr'?1-.2*(SRF.lv('tr')-1):1},
- cost(id){if(id==='lab'){try{return window.LAB&&SRF.lv('lab')<3?[0,8e5,1.2e7,2e8][SRF.lv('lab')+1]:0}catch(e){return 0}}const l=SRF.lv(id);return l<3?UP[id][l]:0},
+ cost(id){if(window.FREEZE&&FREEZE.SURF)return 0;if(id==='lab'){try{return window.LAB&&SRF.lv('lab')<3?[0,8e5,1.2e7,2e8][SRF.lv('lab')+1]:0}catch(e){return 0}}const l=SRF.lv(id);return l<3?UP[id][l]:0},
  toggle(id){const o=SRF.st().on;o[id]=o[id]?0:1;try{beep(o[id]?880:520,.06,.05,'square')}catch(e){}toast((o[id]?'{i:bulb} Világítás be: ':'{i:moon} Világítás ki: ')+(INFO[id]?INFO[id].n:'utcai lámpa'));try{save()}catch(e){}},
- up(id){if(typeof base==='function'&&!base())return toast('Fejleszteni csak a bázison lehet.');
+ up(id){if(window.FREEZE&&FREEZE.SURF)return toast(FREEZE.TXT.LOCK);if(typeof base==='function'&&!base())return toast('Fejleszteni csak a bázison lehet.');
   if(id==='lab'){if(window.LAB)LAB.buy();SRF.card=null;SRF.showCard(id);return}
   const l=SRF.lv(id),c=SRF.cost(id);if(!c)return;if(S.cash<c)return toast('Nincs elég pénz ('+nf(c,0)+' Ft).');S.cash-=c;SRF.st()[id]=l+1;msg((INFO[id].e)+' '+INFO[id].n+' fejlesztve: '+(l+1)+'. szint – '+INFO[id].eff(l+1));try{beep(660,.12,.06,'triangle');setTimeout(()=>beep(990,.18,.06,'triangle'),110)}catch(e){}try{save()}catch(e){}SRF.showCard(id)},
  showCard(id){if(typeof sheetT!=='undefined'&&sheetT)return;if(typeof document==='undefined'||!document.getElementById||!document.body||!document.createElement)return;let c=document.getElementById('srfCard');if(!c){c=document.createElement('div');c.id='srfCard';document.body.appendChild(c)}
   const I=INFO[id],l=SRF.lv(id),cs=SRF.cost(id),on=SRF.on(id),stars='{i:starF}'.repeat(l)+'{i:star}'.repeat(3-l);
-  const nx=l<3?`<div class="mu">Következő szint: ${I.eff(l+1)}</div>`:'<div class="mu ok">Maximális szint</div>';
+  const fz=!!(window.FREEZE&&FREEZE.SURF),nx=fz?'<div class="mu">'+FREEZE.TXT.LOCK+'</div>':l<3?`<div class="mu">Következő szint: ${I.eff(l+1)}</div>`:'<div class="mu ok">Maximális szint</div>';
   c.innerHTML=`<div class="srh"><b>${I.e} ${I.n}</b><span class="srs">${stars}</span><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="SRF.close()">{i:close}</button></div><div class="mu">${I.ds}</div><div class="srv">Most: <b>${I.eff(l)}</b></div>${nx}
-   <div class="row" style="margin-top:8px"><button class="du-btn du-btn--primary b" onclick="SRF.toggle('${id}');SRF.showCard('${id}')">${on?'{i:moon} Világítás ki':'{i:bulb} Világítás be'}</button>${l<3||id==='lab'&&cs?`<button class="du-btn du-btn--secondary b g" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
+   <div class="row" style="margin-top:8px">${!fz&&(l<3||id==='lab'&&cs)?`<button class="du-btn du-btn--secondary b g" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
   c.style.display='block';SRF.card=id;clearTimeout(SRF._ct);SRF._ct=setTimeout(SRF.close,14000)},
  close(){if(typeof document==='undefined'||!document.getElementById)return;const c=document.getElementById('srfCard');if(c)c.style.display='none';SRF.card=null},
  hit(id,x,y,w,h,k){SRF.H.push({id,x,y,w,h,k})},
- tap(px,py){if(window.PN&&PN.at(px,py))return false;if(window.CAM&&CAM.z<.99)return false;if(window.ZM&&(ZM.t>1||ZM.z>1.02||ZM.on(px,py)))return false;const k=window.LOOK?LOOK.z:1,[ux,uy]=window.LOOK?LOOK.map(px,py):[px,py];for(let i=SRF.H.length-1;i>=0;i--){const r=SRF.H[i];/* a világ-téglalapok a rajz egységében; a feliratok a kijelzőn (nagyítva a helyük skálázódik, a méretük nem) */const hit=r.k==='pill'?Math.abs(px-(r.x+r.w/2)*k)<=r.w/2&&Math.abs(py-(r.y+12)*k)<=12:ux>=r.x&&ux<=r.x+r.w&&uy>=r.y&&uy<=r.y+r.h;if(hit){if(r.k==='pill')SRF.showCard(r.id);else SRF.toggle(r.id);return true}}return false},
+ tap(px,py){if(window.PN&&PN.at(px,py))return false;if(window.CAM&&CAM.z<.99)return false;if(window.ZM&&(ZM.t>1||ZM.z>1.02||ZM.on(px,py)))return false;const k=window.LOOK?LOOK.z:1,[ux,uy]=window.LOOK?LOOK.map(px,py):[px,py];for(let i=SRF.H.length-1;i>=0;i--){const r=SRF.H[i];/* a világ-téglalapok a rajz egységében; a feliratok a kijelzőn (nagyítva a helyük skálázódik, a méretük nem) */const hit=r.k==='pill'?Math.abs(px-(r.x+r.w/2)*k)<=r.w/2&&Math.abs(py-(r.y+12)*k)<=12:ux>=r.x&&ux<=r.x+r.w&&uy>=r.y&&uy<=r.y+r.h;if(hit){if(r.k==='pill')SRF.showCard(r.id);else if(!(window.SFL&&SFL.on))SRF.toggle(r.id);return true}}return false},
  // ---- rajz
- pill(x,V,id,px,py){const l=SRF.lv(id),t=INFO[id].e+' '+INFO[id].n+' '+'{i:starF}'.repeat(Math.max(l,0))+(l<3?' {i:arrU}':'');x.save();x.font='bold 9px "Zilla Slab",Georgia,serif';const w=x.measureText(t).width+12;x.restore();py=Math.max(py,18);SRF.Q.push({t,w,px,py,max:l>=3});SRF.hit(id,px-w/2-2,py-12,w+4,24,'pill')},
+ pill(x,V,id,px,py){const l=SRF.lv(id),t=INFO[id].e+' '+INFO[id].n+' '+'{i:starF}'.repeat(Math.max(l,0))+(l<3&&!(window.FREEZE&&FREEZE.SURF)?' {i:arrU}':'');x.save();x.font='bold 9px "Zilla Slab",Georgia,serif';const w=x.measureText(t).width+12;x.restore();py=Math.max(py,18);SRF.Q.push({t,w,px,py,max:l>=3||!!(window.FREEZE&&FREEZE.SURF)});SRF.hit(id,px-w/2-2,py-12,w+4,24,'pill')},
  drawPills(x){if((window.ZM&&ZM.z>1.02)||(window.CAM&&CAM.z<.99)){SRF.Q=[];return}const k=window.LOOK?LOOK.z:1;for(const q0 of SRF.Q){const q=k===1?q0:Object.assign({},q0,{px:q0.px*k,py:q0.py*k}),cw=(x.canvas&&(x.canvas.clientWidth||x.canvas.width))||390,px=Math.min(Math.max(q.px,q.w/2+6),Math.max(q.w/2+6,cw-40-q.w/2));x.save();x.font='bold 9px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(12,14,16,.78)';x.strokeStyle=q.max?'#e8b84a':'rgba(255,255,255,.4)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(px-q.w/2,q.py-8,q.w,16,8):x.rect(px-q.w/2,q.py-8,q.w,16);x.fill();x.stroke();x.fillStyle='#f4ecd8';x.textAlign='center';x.fillText(q.t,px,q.py+3.5);x.restore()}SRF.Q=[]},
  lampPost(x,V,id,wx,night){const sx=V.SX(wx),Y0=V.Ys;if(sx<-60||sx>V.w+60)return;const lit=night&&SRF.on(id),k=1+.12*(SRF.lv('tr')-1);
   x.fillStyle='#2e3033';x.fillRect(sx-1.5,Y0-78,3,78);x.fillRect(sx-4,Y0,8,3);x.fillRect(sx-1.5,Y0-79,18,3);x.fillStyle=lit?'#fff3b0':'#8a8f93';x.fillRect(sx+10,Y0-76,10,4);
@@ -54,7 +54,7 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
   // rácsos tartóoszlop + kereszttartó + szigetelők
   const tx=sx+96;if(!PX){x.strokeStyle='#5b6166';x.lineWidth=2;x.beginPath();x.moveTo(tx-5,Y0);x.lineTo(tx-1.5,Y0-92);x.moveTo(tx+5,Y0);x.lineTo(tx+1.5,Y0-92);x.stroke();x.lineWidth=1;x.beginPath();for(let i=0;i<9;i++){const y=Y0-i*10;x.moveTo(tx-5+i*.35,y);x.lineTo(tx+5-i*.35,y-10);x.moveTo(tx+5-i*.35,y);x.lineTo(tx-5+i*.35,y-10)}x.stroke();}
   if(!PX){x.fillStyle='#4b5055';x.fillRect(tx-14,Y0-94,28,3);x.fillStyle='#d7dde0';for(const o of[-12,0,12])x.fillRect(tx+o-1.5,Y0-91,3,6);}
-  if(L>=3){x.fillStyle='#c33';x.beginPath();x.arc(tx,Y0-98,2.4*(.6+.4*(Math.floor(V.ts/600)%2)),0,7);x.fill()}
+  if(L>=3){x.fillStyle='#c33';x.beginPath();x.arc(tx,Y0-98,2.4*(.6+.4*(window.BLK?BLK(V.ts,600):Math.floor(V.ts/600)%2)),0,7);x.fill()}
   // fényszóró a terület fölött
   x.fillStyle='#2e3033';x.fillRect(sx+18,Y0-62,2,36);x.fillRect(sx+13,Y0-64,12,3);x.fillStyle=lit?'#fff7c8':'#7d8286';x.fillRect(sx+14,Y0-62,10,3);
   if(lit){V.lamp(sx+19,Y0-58,150*k,.9);V.GL.push({x:sx+19,y:Y0-58,r:110*k,c:'255,240,190',i:.28})}
@@ -70,7 +70,7 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
   else{const PXL=!!(W.GSITE&&GSITE.drew('lab')),bw=130,bh=44,bx=sx+8,by=Y0-14-bh;
    /* v7.0 7b: Pixi-módban a szerkezet a js/gfxsite.js sütött képe (a mélységdobozzal együtt); itt csak a fények, a jelzőfény, a forgó antenna és a kártya */
    if(PXL){if(lit)for(let i=0;i<4;i++)V.lamp(bx+30+i*24+9,by+16,60*k,.7);
-    x.fillStyle=(window.LAB&&LAB.busy>0&&Math.floor(V.ts/200)%2)?'#6bff8a':'#456';x.beginPath();x.arc(bx+112,by-27,2.4,0,7);x.fill();
+    x.fillStyle=(window.LAB&&LAB.busy>0&&(window.SFL&&SFL.cur?1:Math.floor(V.ts/200)%2))?'#6bff8a':'#456';x.beginPath();x.arc(bx+112,by-27,2.4,0,7);x.fill();
     if(l>=3){const dx=bx+bw-12,dy=by-34;x.fillStyle='#dfe3e6';x.beginPath();x.ellipse(dx+2,dy-6,13,8,-.6+.2*Math.sin(V.ts/2500),0,7);x.fill();x.strokeStyle='#8c9399';x.lineWidth=1;x.stroke();x.strokeStyle='#4a4f54';x.beginPath();x.moveTo(dx+2,dy-6);x.lineTo(dx+8,dy-18);x.stroke();x.fillStyle='#e33';x.beginPath();x.arc(dx+8,dy-19,2,0,7);x.fill()}
     SRF.hit('lab',sx-14,Y0-72,196,72);SRF.pill(x,V,'lab',sx+78,Y0-(l>=3?98:l>=2?92:68));return}
    if(W.HSLAB)HSLAB.bld(x,V,wx+1,wx+13,4.6,3,4,.8);/* v6.08: mélység */
@@ -86,7 +86,7 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
    // ajtó + lépcső
    x.fillStyle='#4c5a66';x.fillRect(bx+6,by+10,16,bh-12);x.fillStyle='#d8dde0';x.fillRect(bx+16,by+26,3,2);x.fillStyle='#3a3d40';for(let i=0;i<3;i++)x.fillRect(bx-2-i*5,Y0-14+i*4,6,2);
    // tető: klíma, antenna, jelzőfény
-   x.fillStyle='#8d9499';x.fillRect(bx+70,by-9,26,9);x.fillStyle='#5b6166';for(let i=0;i<4;i++)x.fillRect(bx+73+i*6,by-7,3,5);x.strokeStyle='#4a4f54';x.lineWidth=1.5;x.beginPath();x.moveTo(bx+112,by);x.lineTo(bx+112,by-26);x.stroke();x.fillStyle=(window.LAB&&LAB.busy>0&&Math.floor(V.ts/200)%2)?'#6bff8a':'#456';x.beginPath();x.arc(bx+112,by-27,2.4,0,7);x.fill();
+   x.fillStyle='#8d9499';x.fillRect(bx+70,by-9,26,9);x.fillStyle='#5b6166';for(let i=0;i<4;i++)x.fillRect(bx+73+i*6,by-7,3,5);x.strokeStyle='#4a4f54';x.lineWidth=1.5;x.beginPath();x.moveTo(bx+112,by);x.lineTo(bx+112,by-26);x.stroke();x.fillStyle=(window.LAB&&LAB.busy>0&&(window.SFL&&SFL.cur?1:Math.floor(V.ts/200)%2))?'#6bff8a':'#456';x.beginPath();x.arc(bx+112,by-27,2.4,0,7);x.fill();
    // felirat
    x.fillStyle='#17446f';x.fillRect(bx+26,by-17,92,12);x.fillStyle='#fff';x.font='bold 7.5px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('VIZSGÁLATI KÖZPONT',bx+72,by-8.5);x.textAlign='left';
    // 2. szint: ráépített modul + napelemek
@@ -99,8 +99,8 @@ const SRF={Q:[],H:[],pills:[],card:null,seen:0,
   if(l<1){SRF.hit('lab',sx+8,Y0-72,150,72);SRF.pill(x,V,'lab',sx+70,Y0-84)}},
  frame(V){if(typeof S==='undefined')return;SRF.H=[];SRF.Q=[];try{SRF.btn(V)}catch(e){}
   // naplemente: egyszeri útmutató
-  if(V.day<.55&&!SRF.seen&&V.Ys>-100){SRF.seen=1;toast('{i:moon} Beesteledett – érintsd meg az épületet vagy a lámpát a világításhoz.')}
-  const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;const night=V.day<.55;
+  if(V.day<.55&&V.lit!==false&&!SRF.seen&&V.Ys>-100){SRF.seen=1;toast('{i:moon} Beesteledett – érintsd meg az épületet vagy a lámpát a világításhoz.')}
+  const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;const night=V.day<.55&&V.lit!==false;
   SRF.lampPost(x,V,'lp1',9,night);SRF.lampPost(x,V,'lp2',47,night);
   SRF.trafo(x,V,night);SRF.lab(x,V,night);
   // légvezeték: trafó -> lámpák, labor

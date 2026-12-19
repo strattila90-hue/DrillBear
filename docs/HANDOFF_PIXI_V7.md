@@ -564,3 +564,15 @@ node tests/run.js Z75
 - **Tesztek:** Z86 (`tests/ores709.js`), Z87 (`tests/gpub709.js`).
 - Verzió: `VER='7.09'`, `sw.js` `V='drillup-v223'`.
 - **Visszaállítás:** `git revert <v7.09 squash commit>` a `main`-en, és a `sw.js` `V` léptetése `drillup-v224`-re. A mentésben maradó `S.pk` / `S.pkm` a régi kódot nem zavarja.
+
+## v7.16 – felszín és depó előre sütve, befagyasztott fejlesztések, festett relikviaképek
+
+- **Ég:** `render/skybake.js` (`SKB`) – kisütött égsáv, foglalásmentes ég és domb (`hpN` Float32Array-nézet).
+- **Felszíni világítás ki:** `render/surflight.js` (`SFL`).
+- **Befagyasztás (K1/K4):** `data/freeze.js` (`FREEZE`) – a felszíni épületek és a depó fül elért szintje marad, csak a fúrószár fejleszthető; fix SG-3 torony, szakaszos fúrás csőcserével.
+- **Bázis-csempék:** `render/surfbake.js` (`SBK`) – `TILE_M` 20 m-es csempék, kemény kulcs (`key()`), elavult csempe a cseréig rajzolódik, képkockánként legfeljebb egy sütés; daru és csigasor áll (K3).
+- **Depólánc:** `render/gfxyard.js` (`GYARD`) – olajtartály és depó a `GBASE.bake` útján; `data/gfxsurf.js` `OIL`, `YARD`, `TRAIN.HOME0` 238.
+- **Relikviák:** `assets/relics/<id>.webp` (12 db, 720×510) a vászonrajzok helyett; `REL.img(id)` az útvonalat adja.
+- **Böngésző nélküli mérés (szoftveres grafika, csak irány):** felszín 35,4 -> 4,6 ms/képkocka. Nyitott: barlang 10,9 ms, depó fül 25 ms, 120 fps és a 0,6 ms-os keret a telefonos Diagnosztika (f) méréssel.
+- **Tesztek:** Z102–Z109.
+- Verzió: `VER='7.16'`, `sw.js` `V='drillup-v230'`. Visszaállítás: revert + `V` -> `drillup-v231`.

@@ -43,7 +43,7 @@ const IC={
  g:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg>',
  /* v6.13: apró fúrógép a haladási csíkon, frissítés-nyíl, profil-jelvény */
  rig:'<svg viewBox="0 0 44 22"><rect x="2" y="15" width="24" height="5" rx="2.5" fill="#3a2a1a" stroke="#1a1006"/><circle cx="6" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="14" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="22" cy="17.5" r="1.6" fill="#D4A359"/><rect x="3" y="6" width="25" height="9" rx="2" fill="#a8742c" stroke="#2a1a06"/><rect x="6" y="8" width="7" height="4" rx="1" fill="#ffd27a"/><rect x="9" y="2" width="3" height="5" fill="#5a3a14"/><path d="M28 5.5h4l10 5.5-10 5.5h-4z" fill="#cfcac0" stroke="#2a1a06"/><path d="M32 7.5l2 7M35.5 9l1.2 4" stroke="#6a5a48" stroke-width="1.1"/></svg>',
- ref:'<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="#3a2203" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 3.5v5.2h-5.2z" fill="#3a2203"/></svg>',
+ ref:'<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 3.5v5.2h-5.2z" fill="currentColor"/></svg>',
  pb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4" fill="#2a1a06"/><path d="M4.5 20.5c1.3-4 4.2-6 7.5-6s6.2 2 7.5 6z" fill="#2a1a06"/></svg>'};
 
 /* ---------- stílus (csak a #mm.v3-ra hat) ---------- */
@@ -214,8 +214,7 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
-  <div class="st m3p" role="group"><h3>${L('ÚT A MAGIG','WAY TO THE CORE')} • ${pct(o.core)}</h3><div class="m3bw"><div class="m3bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${o.core.toFixed(3)}"><i style="width:${Math.max(o.core,.4)}%"></i></div><span class="m3drl" aria-hidden="true" style="left:${W.MMHD?MMHD.pos(o.core):o.core}%">${IC.rig}</span></div><p>${L('Rekord','Record')}: ${dist(o.mx)} (${num(RK()/1e3)} km)</p></div>
-  <div class="st m3e">${IC.chip}<div class="x" id="m3eq"><b>${L('FÚRÓFEJ','DRILL HEAD')}:</b> ${esc(o.eq[0])}<i>•</i>${esc(o.eq[1])}<i>•</i>${esc(o.eq[2])}</div></div>
+  <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Garázsban) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
    <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b>${ver()} • Core Quest</b></div>
    <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>

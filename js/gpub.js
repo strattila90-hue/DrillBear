@@ -31,7 +31,7 @@ const EL=Object.freeze([
  ['sky','ég és háttér ki','sky and background off',1<<1,0],
  ['surf','felszín és alagutak ki','surface and tunnels off',(1<<3)|(1<<4),0],
  ['emit','kibocsátás, részecskék, fúrófront ki','emitters, particles, bit face off',1<<5,0],
- ['mach','gép ki','machine off',1<<6,0],
+ ['mach','gép ki','machine off',(1<<6)|(1<<11),0],
  ['light','fények + sötétség ki','lights + darkness off',0,0],
  ['dash','műszerfal-vásznak ki','dashboard canvases off',0,0],
  ['dpr15','felbontás 1,5×','resolution 1.5×',0,1.5],

@@ -76,4 +76,65 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .dIv small b{font:inherit}
 @media (max-width:380px){.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .c-ins.mini .dIv .dIvI .icn{width:13px;height:13px}}
 
+
+/* --- v7.16 B: levágott feliratok, egységes gombbelső (360–394 px, HU/EN) ------------------------------------------
+   1. A Beállítások fülei telefonon tördelődnek (eddig vízszintesen kicsúsztak a képből).
+   2. A legördülő sor a címke alá kerül, teljes szélességben (a „Képfrissítés” választéka levágódott).
+   3. Az Adatok fül három gombja egymás alatt, teljes szélességben (az ikon rácsúszott a szövegre).
+   4. Ikon és felirat térköze minden szöveges gombon ugyanaz (--sp-2). */
+@media (max-width:759.98px){
+ .mset.v2 .mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow:visible}
+ .mset.v2 .mtabs button{flex:1 1 auto;min-width:0;justify-content:center;white-space:normal;text-align:center;padding:var(--sp-2) var(--sp-3)}
+ .mset.v2 .mrw.sel{flex-wrap:wrap;gap:var(--sp-2)}
+ .mset.v2 .mrw.sel .mtx{flex:1 1 100%}
+ .mset.v2 .mrw.sel select{max-width:none;width:100%}
+}
+.mset.v2 .row:has(> .du-btn.b.g){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+.mset.v2 .row > .du-btn.b.g{width:100%;justify-content:flex-start;white-space:normal;text-align:left}
+.du-btn:not(.du-btn--nav):not(.du-btn--round):not(.du-btn--icon){gap:var(--sp-2)}
+.du-btn .icn{flex:none}
+/* v7.16 (tulajdonosi döntés): tiszta vezérlőhíd – a kerek eszközgombok sora (eszközök, film, vezérlőhíd, kijelzők, fúróállomás, világítás, tanterem) nem jelenik meg */
+#tlB,#cinBtn,#ckBtn,#pnBtn,#rgBtn,#lgBtn,#lecBtn{display:none!important}
+/* v7.16 (tulajdonosi döntés): a kazánpanel helyett egy jelzőgomb a műszerfal felső szélén. Csendes, ha minden rendben;
+   jelzés (kzN) és riasztás (kzA) színnel; a villogás a Nyugodt képben kikapcsol (calm.js PULSE: kzBk), a szín marad. */
+.cdk .kzBt{position:absolute;top:calc(var(--sp-1) * -1);right:68px;z-index:3;height:20px;min-height:0;min-width:0;padding:0 var(--sp-2);gap:var(--sp-1);border-radius:var(--radius-sm);font:700 var(--text-2xs)/1 var(--hd-font);white-space:nowrap;opacity:.7;letter-spacing:.02em}
+.cdk .kzBt .icn{font-size:var(--text-2xs)}
+.cdk .kzBt.on{opacity:1;border-color:var(--accent)}
+.cdk .kzBt.kzN{opacity:1;--btn-ink:var(--c-gauge-amber);--btn-edge:var(--c-gauge-amber);color:var(--c-gauge-amber);border-color:var(--c-gauge-amber)}
+.cdk .kzBt.kzA{opacity:1;--btn-top:var(--c-redcopper-400);--btn-bot:var(--c-redcopper-800);--btn-edge:var(--c-gauge-red);--btn-ink:var(--c-parchment-100);color:var(--c-parchment-100);border-color:var(--c-gauge-red);animation:kzBk .9s steps(2) infinite}
+@keyframes kzBk{50%{box-shadow:0 0 10px var(--c-gauge-red)}}
+/* v7.16: keskeny kijelzőn a FÚRÁS blokk sorokba tördel, hogy a terhelés-sáv és a WOB-csúszka ne lógjon a SZONDA fölé.
+   AUTO WOB mellett a (tiltott) csúszka rejtve, az érték látszik; KÉZI módban a csúszka külön sorban. */
+@media (max-width:419.98px){
+.cdk .c-drl{row-gap:var(--sp-1)}
+.cdk .dDr{flex-wrap:wrap;row-gap:var(--sp-1)}
+.cdk .dDr>.dRp{flex:1 1 100%;justify-content:center}
+.cdk .dDr>.dLd{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:var(--sp-1)}
+.cdk .dDr>.dLd .dLb{flex:1 1 auto;min-width:0}
+.cdk .dDr>.dLd #dLv{min-width:0}
+.cdk .dWb{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-1);row-gap:var(--sp-1);white-space:nowrap}
+.cdk .dWb>.dWbL{grid-area:1/1}
+.cdk .dWb>#dWbM{grid-area:1/2}
+.cdk .dWb>.dWbS{grid-area:1/4}
+.cdk .dWb>#dWbV{grid-area:2/1;justify-self:end;min-width:0}
+.cdk .dWb>small:last-of-type{grid-area:2/2/3/5;justify-self:start}
+.cdk .dWb>input{grid-area:3/1/4/5;width:100%;min-width:0;min-height:0;height:14px;padding:0}
+.cdk .dWb.au>input{display:none}
+}
+/* v7.16: az alsó sor feliratai (pl. Knowledge, Műhely) és a teendő-jelző pötty a gombon belül maradnak 360–394 px-en */
+#nv .du-btn--nav{padding-inline:0;min-width:0;overflow:hidden}
+#nv .du-btn--nav .ok{overflow:hidden}
+@media (max-width:419.98px){#nv .nl{letter-spacing:-.04em;max-width:100%}}
+/* v7.16: keskeny kijelzőn a felső sávban csak „DrillUp” (a pénzösszeg ne vágja le a logót) */
+@media (max-width:419.98px){#top .brand .brQ{display:none}}
+/* v7.16: a depó csempefelirata (Szállító-szalag) keskeny kijelzőn a lágy kötőjelnél törhet */
+@media (max-width:419.98px){#upS .upT b{white-space:normal;overflow-wrap:normal;hyphens:manual;line-height:1.1}}
+/* v7.16: az üzemanyag-kijelző felirata (ikon + 100%) ne lógjon ki a tartályból */
+.cdk .enR .dTk{flex:0 0 44px}
+.cdk .enR .dTk #dTkV{white-space:nowrap;letter-spacing:-.02em}
+/* v7.16: a kazán felugró kezelőfelülete – szélesebb, a bezáró gomb a fejléc sorában, nem takarja a nyomásértéket és a TŰZ feliratot */
+#stage .kzw{width:212px}
+#kzW .kzh{padding:var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3)}
+#kzW .kzx{position:static;flex:none;width:32px;height:28px;min-width:0;min-height:0;padding:0}
+#kzW .kzh b{white-space:nowrap}
 }

@@ -21,28 +21,30 @@ const C=Object.freeze({
 });
 // mért metódusok: [objektum neve, metódus]; a globális függvények külön (sim, drawF, chunk)
 const METH=Object.freeze([['GW','draw'],['GMACH','render'],['CIN','post'],['HF','post'],['HF','lights'],['HDFX','post'],['T3','draw'],['GRD','world'],['STRA','draw'],['VL','light'],
- ['HWS','draw'],['HSLAB','draw'],['HROCK','draw'],['MM2','draw'],['TCH','draw'],['HILL','frame'],['RZ','post'],['GSURF','draw'],['GMACH','draw']]);
+ ['HWS','draw'],['HSLAB','draw'],['HROCK','draw'],['MM2','draw'],['TCH','draw'],['HILL','frame'],['RZ','post'],['GSURF','draw'],['GMACH','draw'],
+ ['GSURF','sky'],['SKB','sky'],['GBASE','pre'],['GBASE','ground'],['GSITE','hook'],['SBK','ground'],['SBK','yard']]);/* v7.16: a felszín és a depó menetei külön (F1–F5 mérése) */
 const GLOB=Object.freeze(['sim','drawF','chunk']);
 /* v7.08: szakaszjelölők – 0. csatorna: a drawF felső szintje (index.html FPM(k)), 1. csatorna: a HDFX.post lépései (js/hd2dfx.js).
    Egy szakasz a következő jelölőig (vagy a függvény végéig) tart; a benne hívott mért egységek saját ideje levonódik belőle. */
 const SECS=Object.freeze([Object.freeze(['drawF: előkészítés / setup','drawF: ég / sky','drawF: kőzetrétegek / rock layers','drawF: alagutak / tunnels','drawF: felszín / surface',
   'drawF: tájolás + kibocsátás + fúrófront / heading + emitters + bit face','drawF: gép / machine','drawF: fények + sötétség / lights + darkness','drawF: hőtónus / heat tint',
-  'drawF: utófeldolgozás-hívás / post call','drawF: kijelzők / HUD']),
- Object.freeze(['HDFX: részecskék + tónus + vignetta / particles + grade + vignette','HDFX: puffer-másolás / buffer copy','HDFX: bloom','HDFX: makett-homály / tilt-shift'])]);
+  'drawF: utófeldolgozás-hívás / post call','drawF: kijelzők / HUD','drawF: gép rajza / machine body']),
+ Object.freeze(['HDFX: részecskék + tónus + vignetta / particles + grade + vignette','HDFX: puffer-másolás / buffer copy','HDFX: bloom','HDFX: makett-homály / tilt-shift','HDFX: felgyűlt rajzmunka kivárása / pending raster wait'])]);
 const SID=[new Int32Array(SECS[0].length),new Int32Array(SECS[1].length)],SK=new Int32Array(2);// SK: a csatorna nyitott szakaszának veremmélysége (0 = nincs)
 const EVS=Object.freeze(['world.back','world.front','frame']);
 const SELF=new Float64Array(C.MAXS*2),// [helyzet*MAXS + egység] saját idő (ms) összege
  FR=new Float64Array(2),JF=new Float64Array(2),IV=new Float64Array(2),JS=new Float64Array(2),HK=new Float64Array(2),NP=new Float64Array(2),MX=new Float64Array(2),
  ST=new Float64Array(C.DEPTH),CH=new Float64Array(C.DEPTH),SL=new Int32Array(C.DEPTH);
-const FPR={on:false,C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:0,PART:-1,res:null,
+const FPR={on:false,fl:false,fx:null,topN:0,/* v7.16: a jelentés hossza mérő szkriptből bővíthető *//* v7.16 öblítő mód (fl): minden egység határán a világ-vászon felgyűlt rajzmunkája kivárásra kerül (1 képpont visszaolvasás), így az egység a saját GPU-idejét is tartalmazza – csak mérésre, a játék sebességét rontja */C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:0,PART:-1,res:null,
  undo:[],// [cél, kulcs, eredeti, burkoló] négyesek – csak start/stop (nem képkockánként)
+ flush(){try{FPR.fx.getImageData(0,0,1,1)}catch(e){FPR.fx=null}},
  now(){const p=W.performance;return p&&p.now?p.now():Date.now()},
  slot(nm){let i=FPR.names.indexOf(nm);if(i>=0)return i;if(FPR.ns>=C.MAXS)return C.MAXS-1;i=FPR.ns++;FPR.names[i]=nm;return i},
  // ---- képkockánként (csak aktív mérés alatt): számok, előre lefoglalt tömbök ----
  enter(i){if(!FPR.on)return;const p=FPR.sp;if(p>=C.DEPTH){FPR.sp++;return}
   if(p===0&&i===FPR.top)FPR.frame();
-  ST[p]=FPR.now();CH[p]=0;SL[p]=i;FPR.sp=p+1},
- leave(){if(!FPR.on||FPR.sp<=0)return;const p=--FPR.sp;if(p>=C.DEPTH)return;const el=FPR.now()-ST[p];
+  if(FPR.fl&&FPR.fx)FPR.flush();ST[p]=FPR.now();CH[p]=0;SL[p]=i;FPR.sp=p+1},
+ leave(){if(!FPR.on||FPR.sp<=0)return;const p=--FPR.sp;if(p>=C.DEPTH)return;if(FPR.fl&&FPR.fx)FPR.flush();const el=FPR.now()-ST[p];
   SELF[FPR.b*C.MAXS+SL[p]]+=el-CH[p];if(p>0)CH[p-1]+=el;else JS[FPR.b]+=el},
  // képkocka-határ: a sim() hívása (képkockánként egyszer, a rajzolás előtt)
  // az előző képkocka ideje az előző képkocka helyzetébe kerül (FR/IV), a most induló képkocka JS-ideje az új helyzetbe (JF/JS/SELF/NP)
@@ -72,7 +74,7 @@ const FPR={on:false,C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:
   for(let b=0;b<2;b++){const n=FR[b],nj=JF[b];if(!n||!nj){out.push(null);continue}const iv=IV[b]/n,js=JS[b]/nj,top=[];
    for(let i=0;i<FPR.ns;i++){const v=SELF[b*C.MAXS+i]/nj;if(v>=C.MIN_MS)top.push({k:FPR.names[i],ms:r1(v)})}
    top.sort((p,q)=>q.ms-p.ms);
-   out.push({frames:n,fps:iv>0?Math.round(10000/iv)/10:0,ivMs:r1(iv),jsMs:r1(js),waitMs:r1(Math.max(0,iv-js)),hitch:HK[b],maxMs:Math.round(MX[b]),parts:Math.round(NP[b]/nj),top:top.slice(0,C.TOP)})}
+   out.push({frames:n,fps:iv>0?Math.round(10000/iv)/10:0,ivMs:r1(iv),jsMs:r1(js),waitMs:r1(Math.max(0,iv-js)),hitch:HK[b],maxMs:Math.round(MX[b]),parts:Math.round(NP[b]/nj),top:top.slice(0,FPR.topN||C.TOP)})}
   return{other:out[0],fall:out[1],half}},
  // a jelentés sorai (DIAG.text-ből)
  lines(r,T){const o=[];if(!r)return o;const one=(nm,q)=>{if(!q){o.push(nm+': '+T('nem volt ilyen képkocka','no such frames'));return}

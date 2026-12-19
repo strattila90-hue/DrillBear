@@ -25,6 +25,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   r.addChild(GBASE.B.trafo.s);r.addChild(GBASE.B.ws.s);r.addChild(GBASE.B.tank.s);
   GBASE.dec=[];for(let i=0;i<D.DECOR.length;i++){const s=GBASE.part(P,D.DECOR[i][0],.5,1);s.wm=D.DECOR[i][1];r.addChild(s);GBASE.dec.push(s)}
   const wk=GBASE.part(P,'worker',.5,1);wk.wm=D.WORKER_X;r.addChild(wk);GBASE.dec.push(wk);
+  if(W.GYARD)GYARD.build(P,r);// v7.16 F4/F5: olajtartály, depólánc (render/gfxyard.js) – a vonat mögött
   GBASE.car=[];GBASE.load=[];const hp=D.PARTS.hopper,pp=D.PARTS.pebbles;for(let i=0;i<D.TRAIN.MAX;i++){const c=GBASE.part(P,'hopper',.5,1),q=GBASE.part(P,'pebbles',.5,1);q.tint=S.hx(D.TRAIN.LOAD_C);q.position.set(0,-hp[3]*.74);q.width=D.TRAIN.LOAD_W*hp[2];q.height=q.width*pp[3]/pp[2];q.visible=false;r.addChild(c);c.addChild(q);GBASE.car.push(c);GBASE.load.push(q)}
   GBASE.loco=GBASE.part(P,'loco',.5,1);r.addChild(GBASE.loco);
   if(W.GSITE)GSITE.build(P,r);// 7b: labor, fúróállomás, indítóállás, ablakfény (js/gfxsite.js)
@@ -85,8 +86,13 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   for(let j=i;j<N;j++){const o=j*4,p=(i-1)*4;v[o]=v[p];v[o+1]=v[p+1];v[o+2]=v[p+2];v[o+3]=v[p+3];uv[o]=uv[p];uv[o+1]=uv[p+1];uv[o+2]=uv[p+2];uv[o+3]=uv[p+3]}
   Sb.vb.update();Sb.ub.update();Sb.me.visible=true;if(yb>GBASE.yb)GBASE.yb=yb;return ym},
  // a talaj- és bázis-menet: true = a Pixi rajzolta (a C2D fűszegély, épületszerkezet, vágány, vonat és fenyők kimarad)
- ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r||!S.prep(x,V.zo))return false;const K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
+ ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r)return false;const K=V.K||10,Ys=V.Ys,rx=V.rx;
   if(!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys+D.TURF_M[1]*K<0||Ys-20*K>V.h)return false;
+  /* v7.16 F3: a bázis sávja előre sütött 2D csempékből (render/surfbake.js) – Pixi-render és visszaolvasás nélkül */if(W.SBK&&SBK.ground(x,V,hill)){S.gOn=true;return true}
+  if(!S.prep(x,V.zo))return false;const top=GBASE.lay(V,hill);
+  S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
+ // az elrendezés (a sütés is ezt használja): a talaj, a vágány, az épületek, a vonat és a fenyők helye; a tető y-a (CSS px)
+ lay(V,hill){const S=G0(),K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
   const day=S.cl(Number.isFinite(V.day)?V.day:1,0,1),dn=S.grey(1-D.NIGHT_K*(1-day)),mL=rx-(cx+20)/K,mR=rx+(w-cx+20)/K;let top=Ys;GBASE.yb=Ys;
   // talaj
   const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);
@@ -95,17 +101,17 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);
   void y2;
   // sütött épületek
-  let lit=day<.55;try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);
+  let lit=day<.55&&!(W.SFL&&SFL.cur);try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);
   /* a C2D csak a téglafalat sötétíti éjjel (NIGHT_K); a fém épületeket alig (NIGHT_K_MET) */
   const dm=S.grey(1-D.NIGHT_K_MET*(1-day));for(let i=0;i<BK.length;i++)top=Math.min(top,GBASE.place(BK[i],V,BK[i]==='ws'?dn:dm));
   // depó: készlet (a C2D helyén), díszek, munkás
   {const H=D.SHED,s=GBASE.stock,q=H.STOCK;let f=0;try{f=Math.min(1,W.DEP?DEP.stock()/DEP.val('s'):0)}catch(e){}if(!(f>=0))f=0;
    s.visible=GBASE.B.shed.s.visible;s.x=cx+(H.X0+q[0]-rx)*K;s.width=q[1]*K;const hz=q[3]+q[4]*f;s.y=Ys-(q[2]+hz)*K;s.height=hz*K;s.tint=S.mix(S.hx(H.STOCK_C)&0x7f7f7f,S.hx(H.STOCK_C),day)}
   for(let i=0;i<GBASE.dec.length;i++){const s=GBASE.dec[i],p=D.PARTS[s.pk],X=cx+(s.wm-rx)*K;s.visible=X>-40&&X<w+40;if(!s.visible)continue;s.x=X;s.y=Ys;s.width=p[4]*K;s.height=p[5]*K;s.tint=dn}
+  if(W.GYARD&&GYARD.built)top=Math.min(top,GYARD.draw(V,dm,GBASE.lang()));
   top=Math.min(top,GBASE.train(V,hill,dn));
   if(W.GSITE&&GSITE.built)top=Math.min(top,GSITE.draw(V,day,dm,GBASE.lang()));
-  top=Math.min(top,GBASE.pines(V,hill,day));
-  S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
+  top=Math.min(top,GBASE.pines(V,hill,day));return top},
  // a depó vonata (depot.js oldalnézet): kocsik + mozdony a terepen, rakomány, ha tele
  train(V,hill,dn){const T=D.TRAIN;let N=3,Ph=null;try{N=3+(W.DEP?DEP.lv('v'):0);Ph=W.DEP?DEP.trainPhase():null}catch(e){}N=Math.min(N,GBASE.car.length);
   const f=Ph&&Number.isFinite(Ph.f)?Ph.f:0,wl=T.WL,pos=T.HOME0+(N+1)*wl+f*T.RUN,ld=!!(Ph&&Ph.loaded),hp=D.PARTS.hopper,lp=D.PARTS.loco;let nc=0;GBASE.tp=1e9;
@@ -117,7 +123,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  // fenyők: ugyanaz a hely, magasság és mélység, mint a C2D ciklusban (index.html), csak a kép más
  pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;
   const tint=S.gainH(S.mix(GBASE.pc[0],GBASE.pc[1],day),D.GAIN.pine);
-  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length;k++){const m=k*11+rnd(k)*6;if(m>-54&&m<210)continue;const Em=H?H.E(m):0;
+  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
    if(W.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;let tx=cx+(m-rx)*K,hh=60+rnd(k+5)*60,Yt=Ys-(Em-(H?H.e0:0))*K;
    if(!hill&&SL&&SL.on&&TS){const dq=SL.dep(k);Yt-=dq*SL.D;hh*=1-.3*dq;tx=cx+(m-rx)*K*(1-TS.PAR*dq)}
    const ph=hh*D.PINE_HK;if(tx<-ph||tx>w+ph)continue;const s=GBASE.pine[u++];s.visible=true;s.x=tx;s.y=Yt;s.height=ph;s.width=ph*D.PINE_AR;s.tint=tint;if(Yt-ph<top)top=Yt-ph}

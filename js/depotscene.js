@@ -4,6 +4,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotscene');
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const NAMES={s:'Raktártelep',b:'Szállítószalag',v:'Vagonok',m:'Mozdony'},ICON={s:'{i:crane}',b:'{i:gear}',v:'{i:wagon}',m:'{i:loco}'};
 const money=v=>{try{return ft(v)}catch(e){return String(Math.round(v))+' Ft'}};
 const SHORT_FT=1e7;   // a csempén e fölött rövid alak („210 Mrd Ft”), hogy kiférjen
@@ -19,17 +20,17 @@ document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc')retur
 
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 function tile(k){const l=DEP.lvl(k),B=DEP.BLD[k],p=price(k),can=DEP.gain(k),ok=can&&S.cash>=p;
- return`<button class="du-tile upT${ok?' ok':''}" onclick="DX.open('${k}')"><span class="ic">${pic(k)}</span><b>${NAMES[k]}</b><i>${window.LVB?LVB.html({lv:l+1,max:MAXLV+1}):`Lv ${l+1}${l>=MAXLV?' MAX':''}`}</i><span class="vv">${vt(k,DEP.vAt(k,l))}</span><span class="pp">${can?(ok?'{i:arrU} ':'')+moneyS(p):'maximum'}</span></button>`}
+ return`<button class="du-tile upT${ok?' ok':''}" onclick="DX.open('${k}')"><span class="ic">${pic(k)}</span><b>${NAMES[k].replace(/ószalag$/,L('ó\u00ADszalag','ószalag'))}</b><i>${window.LVB?LVB.html({lv:l+1,max:MAXLV+1}):`Lv ${l+1}${l>=MAXLV?' MAX':''}`}</i><span class="vv">${vt(k,DEP.vAt(k,l))}</span><span class="pp">${can?(ok?'{i:arrU} ':'')+moneyS(p):W.FREEZE&&FREEZE.DEPOT?FREEZE.TXT.TAG:'maximum'}</span></button>`}
 DX.strip=function(){try{return`<div class="upS" id="upS">${['s','b','v','m'].map(tile).join('')}</div>`}catch(e){return''}};
 function modal(k){
  const l=DEP.lvl(k),B=DEP.BLD[k],can=DEP.gain(k),p=price(k),ok=can&&S.cash>=p,atBase=typeof base==='function'?base():true;
  let pre='';for(let i=1;i<=3;i++){const n=l+i;if(n>MAXLV)break;pre+=`<div class="upR"><span>Lv ${n+1}</span><b>${vt(k,DEP.vAt(k,n))}</b><span>${money(DEP.pAt(k,n))}</span></div>`}
  return`<div class="upBox"><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact upX" onclick="DX.close()">{i:close}</button><div class="upH">${pic(k)} <b>${NAMES[k]}</b> <u>Lv ${l+1}</u></div><div class="mu">${B.d}</div>
- <div class="upV"><div><small>Most</small><b>${vt(k,DEP.vAt(k,l))}</b></div><div class="arr">{i:arr}</div><div class="nx"><small>Lv ${l+2}</small><b>${can?vt(k,DEP.vAt(k,l+1)):'–'}</b></div></div>
- <div class="mu">Ár: <b>${can?money(p):'–'}</b> · pénzed: ${money(S.cash)}</div>
- <div class="row"><button class="du-btn du-btn--primary b" ${ok&&atBase?'':'disabled'} onclick="DEP.upgrade('${k}')">{i:arrU} +1 szint</button><button class="du-btn du-btn--secondary b g" ${ok&&atBase?'':'disabled'} onclick="DEP.upgradeMax('${k}',100)">{i:arrU}{i:arrU} Amennyire telik</button></div>
- ${!atBase?'<div class="mu bad">Fejleszteni csak a bázison lehet ({i:home}).</div>':!can?'<div class="mu"><b>MAX</b> – elérted a legmagasabb szintet (Lv 20).</div>':ok?'':'<div class="mu bad">Nincs elég pénzed a következő szinthez.</div>'}
- ${pre?`<div class="upP"><small>Következő szintek</small>${pre}</div>`:''}</div>`}
+ <div class="upV"><div><small>Most</small><b>${vt(k,DEP.vAt(k,l))}</b></div>${W.FREEZE&&FREEZE.DEPOT?'':`<div class="arr">{i:arr}</div><div class="nx"><small>Lv ${l+2}</small><b>${can?vt(k,DEP.vAt(k,l+1)):'–'}</b></div>`}</div>
+ ${W.FREEZE&&FREEZE.DEPOT?'':`<div class="mu">Ár: <b>${can?money(p):'–'}</b> · pénzed: ${money(S.cash)}</div>`}
+ ${W.FREEZE&&FREEZE.DEPOT?'<div class="mu"><b>'+FREEZE.TXT.LOCK+'</b></div>':`<div class="row"><button class="du-btn du-btn--primary b" ${ok&&atBase?'':'disabled'} onclick="DEP.upgrade('${k}')">{i:arrU} +1 szint</button><button class="du-btn du-btn--secondary b g" ${ok&&atBase?'':'disabled'} onclick="DEP.upgradeMax('${k}',100)">{i:arrU}{i:arrU} Amennyire telik</button></div>`}
+ ${W.FREEZE&&FREEZE.DEPOT?'':!atBase?'<div class="mu bad">Fejleszteni csak a bázison lehet ({i:home}).</div>':!can?'<div class="mu"><b>MAX</b> – elérted a legmagasabb szintet (Lv 20).</div>':ok?'':'<div class="mu bad">Nincs elég pénzed a következő szinthez.</div>'}
+ ${pre&&!(W.FREEZE&&FREEZE.DEPOT)?`<div class="upP"><small>Következő szintek</small>${pre}</div>`:''}</div>`}
 const byId=id=>{try{return document.getElementById?document.getElementById(id):document.querySelector('#'+id)}catch(e){return null}};
 DX.open=function(k){if(!DEP.BLD[k])return;DX.openK=k;try{let m=byId('upM');if(!m&&document.createElement){m=document.createElement('div');m.id='upM';m.className='upM';if(m.addEventListener)m.addEventListener('click',e=>{if(e.target===m)DX.close()});document.body.appendChild(m)}if(m){m.innerHTML=modal(k);m.style.display='flex'}}catch(e){DX.err='open: '+e.message}};
 DX.close=function(){DX.openK=null;try{const m=byId('upM');if(m)m.style.display='none'}catch(e){}};

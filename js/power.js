@@ -48,7 +48,7 @@ W.ENG=ENG;
 const GEN={lf:.2,idleT:0,stepped:false,
  g(){return GN[S.u.g]},
  running(){return !!S.gon&&S.gf>1e-6},
- demand(){return 25+(S.mode==='drill'?40:0)+(S.depth>2?15:0)+Math.min(60,.05*(S.lamps?S.lamps.length:0))}, // kW – a későbbi fázisok további fogyasztókkal bővítik
+ demand(){return 25+(S.mode==='drill'?40:0)+(S.depth>2?15:0)}, // kW – a későbbi fázisok további fogyasztókkal bővítik
  sat(){return GEN.running()?Math.min(1,GN[S.u.g][1]/GEN.demand()):0},
  mult(){return 1-.10*(1-.85*GEN.sat())}, // a hajtómotor teljesítmény-szorzója: generátor nélkül a segédberendezések a motort terhelik
  step(dg){if(!GEN.running())return;const g=GN[S.u.g];GEN.lf=clamp(GEN.demand()/g[1],.2,1);
@@ -103,7 +103,7 @@ function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S
  const led=!S.gon?'#777':S.gf<=1e-6?'#ff3b2f':GEN.sat()<.7?'#ffb020':'#35d06a';x.fillStyle=led;x.beginPath();x.arc(x0+8,Y0-22+sh,2.5,0,7);x.fill();
  x.strokeStyle='#1b1b1d';x.lineWidth=2;x.beginPath();x.moveTo(x0+W2,Y0-20);x.quadraticCurveTo((x0+W2+V.SX(-46))/2,Y0+6,V.SX(-46),Y0-10);x.stroke();
  if(run&&V.dt>0&&g[3]!=='uran'&&Math.random()<V.dt*7*GEN.lf)PP.s(pr,g[3]==='coal'?'s':'k',-64+Wm*.3+.3,-5.2,.5,-1.6,2.4);
- if(run&&V.day<.6)V.lamp(x0+8,Y0-22,50,.6)}
+ if(run&&V.day<.6&&V.lit!==false)V.lamp(x0+8,Y0-22,50,.6)}
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);
  x.fillStyle='rgba(10,8,6,.86)';rr(x,cx-104,y0,208,starting?56:28,8);x.fill();x.strokeStyle='#f0a030';x.lineWidth=1;x.stroke();

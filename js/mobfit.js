@@ -30,7 +30,7 @@ const MOB={acc:0,last:0,z0:null,
  // a Beállítások lapra
  setHTML(){let s={};try{s=S.set||{}}catch(e){}const u=s.uiz==null?'a':String(s.uiz),f=s.fps==null?'a':+s.fps,o=(v,n,c)=>`<option ${c===v?'selected':''} value="${v}">${n}</option>`;
   return`<div style="margin-top:10px">Kezelőgombok mérete<select onchange="MOB.set('uiz',this.value==='a'?'a':+this.value)">${o('a',L('Automatikus','Automatic'),u)}${o('0.9',L('Kisebb','Smaller'),u)}${o('1','Normál (eredeti)',u)}${o('1.15',L('Nagy','Large'),u)}${o('1.25','Extra nagy',u)}</select></div>
-  <div style="margin-top:10px">Képfrissítés<select onchange="MOB.set('fps',this.value==='a'?null:+this.value)">${o('a',L('Automatikus (lassú telefonon 30 fps)','Automatic (30 fps on slow phones)'),String(f))}${o('60','60 fps (ajánlott, sima)',String(f))}${o('30','30 fps (akkumulátorkímélő)',String(f))}${o('0','A kijelző maximuma (120 Hz+: sok munka)',String(f))}</select></div>`}
+  <div style="margin-top:10px">Képfrissítés <small style="display:block;font-weight:400;opacity:.8">${L('Automatikus: lassú telefonon 30 fps. 60 fps: ajánlott, sima. 30 fps: akkumulátorkímélő. Kijelző saját: 120 Hz+, sok munka.','Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.')}</small><select onchange="MOB.set('fps',this.value==='a'?null:+this.value)">${o('a',L('Automatikus','Automatic'),String(f))}${o('60','60 fps',String(f))}${o('30',L('30 fps (kímélő)','30 fps (saver)'),String(f))}${o('0',L('Kijelző saját (120 Hz+)','Display native (120 Hz+)'),String(f))}</select></div>`}
 };
 W.MOB=MOB;
 if(typeof document!=='undefined'&&document.createElement){try{const st=document.createElement('style');st.textContent=

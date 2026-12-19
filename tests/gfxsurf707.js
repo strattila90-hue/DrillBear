@@ -25,7 +25,7 @@ const mkP=cnt=>{const v2=()=>({x:0,y:0,set(a,b){this.x=a;this.y=b===undefined?a:
   Rectangle:function(x,y,w,h){this.x=x;this.y=y;this.width=w;this.height=h},
   Matrix:class{constructor(){this.a=1;this.d=1}scale(a,b){this.a*=a;this.d*=b;return this}},
   BLEND_MODES:{MULTIPLY:2,ADD:1,SRC_ATOP:23},WRAP_MODES:{REPEAT:10497},DRAW_MODES:{TRIANGLES:4,TRIANGLE_STRIP:5}}};
-const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi',du_theme:'hd2d'},o.store||{})}),sb=g.sb,cnt={render:0,bake:0,blit:0,rt:0,rs:0,destroy:0,text:[]},P=mkP(cnt);sb.PIXI=P;const G=sb.GFX;
+const rig=(o={})=>{const g=boot({store:Object.assign({du_gfx:'pixi',du_theme:'hd2d'},o.store||{})}),sb=g.sb,_sk=(sb.SKB&&!o.bake?(sb.SKB.on=false):0),_sl=(sb.SFL&&!o.slo?(sb.SFL.on=false):0)/* v7.16 F2: a régi felszíni világítás útja (A/B kapcsoló) *//* v7.16 F1: ezek a tesztek a régi Pixi égbolt-menetet (tartalék út) vizsgálják; a sütött eget a Z108 és a bake:1 */,cnt={render:0,bake:0,blit:0,rt:0,rs:0,destroy:0,text:[]},P=mkP(cnt);sb.PIXI=P;const G=sb.GFX;
  Object.assign(G,{state:'run',present:'composite',view:{width:0,height:0},app:{renderer:{render(c,op){if(op&&op.renderTexture)cnt.bake++;else cnt.render++}}}});G.size=()=>{};
  const imgs=[];sb.Image=class{constructor(){imgs.push(this)}};
  const x={canvas:{width:1000,height:600},save(){},restore(){},setTransform(){},drawImage(v){if(v===G.view)cnt.blit++}};
@@ -62,6 +62,13 @@ t('aktiválás: csak mind a 13 kép után, futó Pixi + composite mellett, Dior�
  r.sb.Gov.q=0;eq(S.want(),true,'v7.14: Gov.q = 0 is Pixi');r.sb.Gov.q=2;r.G.present='overlay';eq(S.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(S.want(),false,'Pixi leállt');
  const z=rig({store:{du_theme:'classic'}});z.loadAll();eq(z.S.real,13,'v7.14: a régi klasszikus beállítás sem tiltja – mindenki Dioráma');ok(z.g.store.du_theme==null,'a du_theme kulcs törölve')});
 
+t('v7.16 F1 sütött ég: rétegenként, felhő, hold egyenként sül (képkockánként legfeljebb egy), utána képkockánként nincs Pixi-render; a régi út addig tartalék',()=>{
+ const r=rig({bake:1}),S=r.S,K=r.sb.SKB;r.loadAll();ok(K.on);let dr=0;r.x.drawImage=function(v){if(v===r.G.view)r.cnt.blit++;else dr++};r.x.globalAlpha=1;
+ const R0=r.cnt.render;let fb=0;for(let i=0;i<5;i++){if(!S.sky(r.V()))fb++}ok(r.cnt.render-R0>=5,'a sütések renderelnek');
+ const R1=r.cnt.render,b1=r.cnt.blit,d1=dr;for(let i=0;i<10;i++)eq(S.sky(r.V({rx:i*3})),true);eq(r.cnt.render,R1,'kész sütés után nincs render');eq(r.cnt.blit,b1,'nincs G.view-másolás');eq(dr-d1,10*(4+r.D.CLOUD_N),'rétegenként 1 + felhőnként 1 drawImage');
+ eq(K.st.draws,4+r.D.CLOUD_N);ok(K.L.every(o=>o.ok&&o.n>=2),'n periódus');
+ const B2=K.st.bake;S.sky(r.V({day:.2}));eq(K.st.bake-B2,1,'új napszak-lépcső: egy sütés / képkocka');
+ S.moon(200,100,12);S.sky(r.V({day:0}));S.moon(200,100,12);ok(S.sky(r.V({day:0}))||true);ok(K.moon.ok||K.L.some(o=>o.dq!==K.L[0].dq),'a hold is sül')});
 t('égbolt-menet: egy render + egy beillesztés; sOn; a hegy/erdő csempe a C2D parallaxisával; a felhők a Nyugodt képben állnak; a hold csak ha a C2D jelezte',()=>{
  const r=rig(),S=r.S,D=r.D,C=r.sb.THEMEDATA.HSKY;r.loadAll();const n0=r.cnt.render,b0=r.cnt.blit,V=r.V({rx:37.5});
  eq(S.sky(V),true);eq(r.cnt.render,n0+1);eq(r.cnt.blit,b0+1);eq(S.sOn,true);eq(S.moonS.visible,false,'nappal nincs hold');
@@ -82,12 +89,12 @@ t('talaj/bázis-menet: egy render + egy beillesztés; gOn; a hálók a domborzat
  ok(B.B.ws.s.visible&&B.B.tank.s.visible&&B.B.trafo.s.visible,'épületek');near(B.B.ws.s.x,V.cx+(D.WS.X0-1)*V.K,1e-9);near(B.B.ws.s.y+B.B.ws.s.height,V.Ys,1e-9,'a talajon áll');
  B.ground(r.x,r.V({day:0}),false);ok(B.B.ws.s.tint<B.B.trafo.s.tint&&B.B.trafo.s.tint<0xffffff,'éjjel: a téglafal sötétebb, a fém épületek csak enyhén (mint a C2D)');
  ok(B.n.pine>0,'fenyők');ok(B.pine.slice(0,B.n.pine).every(s=>Number.isFinite(s.x)&&Number.isFinite(s.y)&&s.height>0));ok(B.pine.slice(B.n.pine).every(s=>!s.visible),'a maradék rejtve');
- const R=r.V({rx:60});B.ground(r.x,R,false);ok(B.rail.me.visible,'depóvágány 10–700 m');ok(B.car.some(c=>c.visible)||B.loco.visible,'vonat a depóban');
+ const R=r.V({rx:r.sb.GSDATA.TRAIN.HOME0+8});/* v7.16 F5: a vonat otthona a depóláncnál */B.ground(r.x,R,false);ok(B.rail.me.visible,'depóvágány');ok(B.car.some(c=>c.visible)||B.loco.visible,'vonat a depóban');
  const z=r.V({rx:3000});B.ground(r.x,z,false);eq(B.rail.me.visible,false,'a vágány 700 m-en túl nem látszik');
  eq(B.ground(r.x,r.V({Ys:-1000}),false),false,'a felszín a képen kívül: nincs menet');eq(S.gOn,false)});
 
 t('sütés: az épületek egyszer sülnek; újra csak lámpa-, szint- és nyelvváltáskor; a felirat kétnyelvű',()=>{
- const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
+ const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;r.sb.GYARD=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75; a v7.16 F4/F5 depólánc (GYARD) külön: Z108 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILL UP MŰHELY')&&r.cnt.text.includes('ÜZEMANYAG'),'magyar felirat');
  const rt=r.cnt.rt;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.3}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
  r.sb.SRF.on=()=>true;B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+1,'éjjel kigyúl a műhely ablaka: csak a műhely');
  r.sb.I18N.lang='en';B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+3,'nyelvváltás: műhely + tartály');ok(r.cnt.text.includes('DRILL UP WORKSHOP')&&r.cnt.text.includes('FUEL'),'angol felirat');

@@ -1,4 +1,4 @@
-/* Drill Up – a kifúrt járatok idővel benőnek: az idősödő szakaszok elhalványulnak, majd eltűnnek (a lámpáikkal együtt).
+/* Drill Up – a kifúrt járatok idővel benőnek: az idősödő szakaszok elhalványulnak, majd eltűnnek.
    Az időt a szakasz 5. eleme (g[4], utolsó fúrás/bővítés ideje) tárolja; hiányzó érték (régi mentés) = most (türelmi idő).
    Törlés csak a bázison történik, így a gép sosem reked a mélyben egy eltűnt járat miatt. Beállítás: S.set.tnl (perc; 0 = soha; alap 120). */
 (function(W){
@@ -13,7 +13,6 @@ const TNL={OPTS,
  step(){if(TNL.life()<=0||!S.tn.length)return 0;if(!base()||S.st!=='idle')return 0;
   const keep=[];let gone=0,len=0;for(const g of S.tn){if(TNL.age(g)>=1){gone++;len+=Math.abs(g[2]-g[0])+Math.abs(g[3]-g[1])}else keep.push(g)}
   if(!gone)return 0;S.tn=keep;
-  if(S.lamps&&S.lamps.length&&W.NET)S.lamps=S.lamps.filter(l=>NET.free(l[0],l[1]));
   msg('{i:sprout} A föld benőtte a régi járatokat: '+gone+' szakasz ('+nf(len,0)+' m) eltűnt.');return gone}};
 W.TNL=TNL;
 if(W.on)on('tick',()=>TNL.step());

@@ -7,7 +7,11 @@ const NAMES={face:['{i:lens}','Közeli nézet a fúrófejről'],sz:['{i:dish}','
 const PN={NAMES,R:[],H:[],L:{},bt:0,
  ph(){return(S.set.ph&&typeof S.set.ph==='object')?S.set.ph:(S.set.ph={})},
  /* v6.11: a raktár-jelző alapból rejtve (a műszerfal RAKTÁR órája mutatja); a [eye] menüből visszakapcsolható */
- vis(id){try{const v=PN.ph()[id];return v==null?!PN.OFF[id]:!v}catch(e){return true}},OFF:{cgo:1},
+ /* v7.16 (tulajdonosi döntés): tiszta vezérlőhíd – a fúrás képernyőjén csak az alsó navigációs sor és a műszerfal marad; a kisablakok
+    (közeli nézet, szeizmográf, mintamonitor, mélységoszlop, páncél, raktár, minitérkép) nem jelennek meg. A kazán-panel sem foglal helyet:
+    a műszerfal KAZÁN jelzőgombja nyitja (STM.toggle). Kivétel (KEEP): a beszámoló-kártyák alkalmi felugró elemek, nem állandó kijelzők. */
+ CLEAN:true,KEEP:Object.freeze({sto:1}),
+ vis(id){if(PN.CLEAN&&!PN.KEEP[id])return false;try{const v=PN.ph()[id];return v==null?!PN.OFF[id]:!v}catch(e){return true}},OFF:{cgo:1},
  nHidden(){let n=0;try{for(const k in NAMES)if(!PN.vis(k))n++}catch(e){}return n},
  set(id,v){if(!NAMES[id])return;PN.ph()[id]=v?0:1;try{beep(v?700:420,.05,.04,'sine')}catch(e){}PN.badge();PN.pop(true)},
  reg(id,x,y,w,h){PN.R.push({id,x,y,w,h});PN.L[id]={x,y,w,h,t:Date.now()}},

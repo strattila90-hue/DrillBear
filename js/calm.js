@@ -11,7 +11,7 @@
 W.MODS=W.MODS||[];W.MODS.push('calm');
 const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
 // pulzáló, villogó, izzó, rázkódó animációk (a nevek a ui.css, az index.html és a modulok stílusaiból)
-const PULSE=['bbP','bgcg','bgld','bgmo','dBcP','duiP','glow','pl','hbPulse','hglow','hzP','kzAl','lvKk','mmGlow','mmPulse','mmSh','mmShine',
+const PULSE=['bbP','bgcg','bgld','bgmo','dBcP','duiP','glow','pl','hbPulse','hglow','hzP','kzAl','kzBk','lvKk','mmGlow','mmPulse','mmSh','mmShine',
  'm3blip','m3sp','m3lava','m3pulse','m3shine','m3rum','m3upd','m3dot','swb','wrnP','dWbSh'];
 const CSS=PULSE.map(n=>'@keyframes '+n+'{}').join('');
 const CALM={

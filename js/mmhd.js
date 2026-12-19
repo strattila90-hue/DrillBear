@@ -108,11 +108,11 @@ MMHD.CSS=`
 .m3drl svg{width:100%;height:100%;display:block}
 /* lábléc: {i:refresh} FRISSÍTÉS · VERZIÓ · MEGOSZTÁS – saját réteg, a navigációs sáv fölött */
 #mm.v3 .m3s{padding-bottom:calc(var(--u)*1.6)}
-#mm.v3 .m3f{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*.6);padding-bottom:env(safe-area-inset-bottom,0px)}
+#mm.v3 .m3f{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:calc(var(--u)*1.6) calc(var(--u)*2.4);/* v7.16: két teljes fél szélességű gomb, alattuk a verzió (360 px-en a feliratok nem vágódnak le) */margin-top:calc(var(--u)*.6);padding-bottom:env(safe-area-inset-bottom,0px)}
 #mm.v3 .m3fb{display:flex!important;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);height:calc(var(--u)*11);padding:0 calc(var(--u)*1.8)!important;overflow:visible;border-radius:calc(var(--u)*1.8);
  font:700 calc(var(--u)*3.5)/1 var(--font-display)!important;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;min-width:0}
-#mm.v3 .m3fb svg{flex:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}#mm.v3 .m3fb>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-#mm.v3 .m3fu{position:relative;color:#3a2203!important;text-shadow:0 1px 0 rgba(255,240,200,.5);border:1px solid #2a1a05!important;
+#mm.v3 .m3fb svg{flex:none;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4)}#mm.v3 .m3fb>span{min-width:0;overflow:visible}#mm.v3 .m3fu{grid-column:1;grid-row:1}#mm.v3 .m3fs{grid-column:2;grid-row:1}#mm.v3 .m3fv{grid-column:1/-1;grid-row:2;text-align:center}
+/* v7.16: az arany Frissítés gomb csak akkor, ha új verzió érhető el – különben a Folytatás/Indulás marad a legerősebb elem */#mm.v3 .m3fu.up{position:relative;color:#3a2203!important;text-shadow:0 1px 0 rgba(255,240,200,.5);border:1px solid #2a1a05!important;
  background:radial-gradient(circle at calc(var(--u)*1.6) 50%,#fff0c4 0 calc(var(--u)*.38),#5a3a0c calc(var(--u)*.55),transparent calc(var(--u)*.75)),radial-gradient(circle at calc(100% - var(--u)*1.6) 50%,#fff0c4 0 calc(var(--u)*.38),#5a3a0c calc(var(--u)*.55),transparent calc(var(--u)*.75)),
   repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(180deg,#fbe3a4,#D4A359 45%,#8a5a1c)!important;
  box-shadow:inset 0 1px 0 #fff3c8,inset 0 -2px 0 rgba(60,30,0,.45),0 0 calc(var(--u)*2.4) rgba(255,170,40,.3),0 3px 8px rgba(0,0,0,.55)}
@@ -120,7 +120,7 @@ MMHD.CSS=`
 @keyframes m3upd{50%{box-shadow:inset 0 1px 0 #fff3c8,inset 0 -2px 0 rgba(60,30,0,.45),0 0 0 calc(var(--u)*.8) rgba(126,224,138,.75),0 0 calc(var(--u)*5) rgba(255,190,60,.85),0 3px 8px rgba(0,0,0,.55)}}
 .m3fu .m3dot{position:absolute;right:calc(var(--u)*-1);top:calc(var(--u)*-1);width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;background:#7ee08a;border:1px solid #0e2a12;box-shadow:0 0 calc(var(--u)*1.8) #7ee08a;animation:m3dot 1.6s ease-in-out infinite}
 @keyframes m3dot{50%{transform:scale(1.25);box-shadow:0 0 calc(var(--u)*3) #b4ffbe}}
-#mm.v3 .m3fs{color:#f3e2c0!important}
+#mm.v3 .m3fs,#mm.v3 .m3fu{color:#f3e2c0!important}/* v7.16: a Frissítés ikonja a szöveg színét követi (a sötét, fix színű ikon a sötét gombon eltűnt) */
 #mm.v3 .m3fs svg{filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,170,60,.5))}
 .m3fv{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);text-align:center;font:700 max(var(--text-xs),calc(var(--u)*3.3))/1 var(--font-display);letter-spacing:.06em;color:#D4A359;text-shadow:0 1px 0 #000;white-space:nowrap}
 .m3fv b{font:600 max(var(--text-xs),calc(var(--u)*3.6))/1 var(--font-body);letter-spacing:.02em;color:#e6dccb}

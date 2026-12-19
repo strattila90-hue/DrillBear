@@ -35,6 +35,16 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   for(let i=0;i<t.RAYS;i++){const a0=t.RAY_X0+i*t.RAY_DX+Math.sin(tt/t.RAY_MS+i)*.02,a1=a0+t.RAY_W*(.6+.4*hs(i+3));
    x.globalAlpha=sa*(.5+.5*hs(i*1.7));x.beginPath();x.moveTo(w*a0,0);x.lineTo(w*a1,0);x.lineTo(w*(a1+t.RAY_SL),yb);x.lineTo(w*(a0+t.RAY_SL),yb);x.closePath();x.fill()}
   x.globalAlpha=ga;x.globalCompositeOperation=op},
+ /* v7.16: a hósáv takarása 0..1 egy képernyő-x-nél: a nyitott aknák (a felszínről induló függőleges járatok és a felszín közelében fúró gép) fölött
+    nincs hó, a szélén lágyan (SNOW_FEATHER_PX) jön vissza; a felszínen dolgozó gép körül letaposott (SNOW_TRAMPLE). Foglalás nélkül: HX előre lefoglalt. */
+ HX:new Float32Array(16),hn:0,mx:NaN,mw:0,
+ holes(V,t){let n=0;const HX=H.HX,mx=Math.min(t.SNOW_HOLES,HX.length);H.mx=NaN;H.mw=0;
+  const K=V.K,ox=Number.isFinite(V.cx)&&Number.isFinite(V.rx)&&K>0?V.cx-V.rx*K:NaN;if(!Number.isFinite(ox)){H.hn=0;return 0}
+  try{const tn=typeof S!=='undefined'&&S.tn,w=V.w||0;if(tn)for(let i=0;i<tn.length&&n<mx;i++){const a=tn[i];if(a[0]!==a[2]||Math.min(a[1],a[3])>t.SNOW_HOLE_D||Math.max(a[1],a[3])<=0)continue;const X=a[0]*K+ox;if(X>-40&&X<w+40)HX[n++]=X}
+   if(typeof S!=='undefined'&&Number.isFinite(V.ry)&&V.ry>-1&&V.ry<t.SNOW_TRAMPLE_RY){H.mx=V.cx;H.mw=t.SNOW_TRAMPLE_M*K;if(V.ry>.05&&n<mx)HX[n++]=V.cx}}catch(e){}
+  H.hn=n;return n},
+ cover(px,n,t){let c=1;const HX=H.HX,hw=t.SNOW_HOLE_PX,f=t.SNOW_FEATHER_PX;for(let i=0;i<n;i++){const d=Math.abs(px-HX[i]);if(d<hw+f){const u=d<=hw?0:(d-hw)/f;if(u<c)c=u}}
+  if(H.mw>0){const d=Math.abs(px-H.mx);if(d<H.mw){const v=t.SNOW_TRAMPLE+(1-t.SNOW_TRAMPLE)*(d/H.mw)*(d/H.mw);if(v<c)c=v}}return c},
  // a világ elülső rétegére (index.html 'world.front'): V = {x,w,h,Ys,day,ts}
  draw(V){const t=D();if(!t||!V||!V.x)return;const x=V.x,w=V.w,Ys=V.Ys,day=Number.isFinite(V.day)?cl(V.day,0,1):1;if(!(w>0)||!Number.isFinite(Ys)||Ys<=4)return;
   const yb=Math.min(Ys,V.h||Ys),r=H.k(RAIN),s=H.k(STORM),n=H.k(SNOW),u=H.k(SUN),ts=Number.isFinite(V.ts)?V.ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation,lw=x.lineWidth;
@@ -51,7 +61,7 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   if(n>.01){const N=Math.floor(t.SNOW_N*n),p=pool(t.POOL),tt=ts/1000;x.globalAlpha=t.SNOW_A*n;x.fillStyle=t.SNOW_C;
    for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*t.SNOW_V*p[o+2]/yb)%1)*yb,xx=((p[o]*w+Math.sin(tt*t.SNOW_SW+p[o+3])*t.SNOW_AMP)%w+w)%w,z=p[o+2]>1.1?2:1.4;x.fillRect(xx,yy,z,z)}}
   // hóréteg a talajon
-  if(H.snow>.02&&Ys<(V.h||1e9)){x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,Ys+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,Ys-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0))));x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
+  if(H.snow>.02&&Ys<(V.h||1e9)){const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,Ys+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,Ys-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
   // villám: villanás és cikcakkos csatorna a felhőtől a felszínig
   if(H.fl>.02){const calm=!!(W.CALM&&CALM.on());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;x.fillRect(0,0,w,yb)}
    if(H.fl>.35){const bx=H.bx*w,seg=t.BOLT_SEG;x.globalCompositeOperation='lighter';for(let pass=0;pass<2;pass++){x.globalAlpha=(pass?1:.35)*H.fl;x.strokeStyle=t.FLASH_C;x.lineWidth=pass?1.8:6;x.beginPath();x.moveTo(bx,0);

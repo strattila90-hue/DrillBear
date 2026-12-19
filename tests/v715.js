@@ -47,7 +47,7 @@ group('Z101) v7.15: mélyzóna – világhoz rögzített, előre sütött darabo
 // hívásrögzítő vászon: drawImage-k és egyéb hívások; a darab-vásznak külön azonosítóval
 const rcv=()=>{const log=[];let id=0;const mkx=cv=>new Proxy({globalAlpha:1,imageSmoothingEnabled:true,globalCompositeOperation:'source-over'},{get:(o,k)=>k in o?o[k]:k==='canvas'?cv:(...a)=>{log.push([cv.id,k,a]);return undefined},set:(o,k,v)=>{o[k]=v;return true}});
  const mk=()=>{const cv={id:++id,width:0,height:0};const c=mkx(cv);cv.getContext=()=>c;return cv};return{log,mk}};
-const wrig=(o={})=>{const g=boot(),sb=g.sb,W=sb.WCH,S=g.T.S,R=rcv();sb.document.createElement=()=>R.mk();sb.LMP=sb.LMP||{};const calls=[];
+const wrig=(o={})=>{const g=boot(),sb=g.sb,W=sb.WCH,S=g.T.S,R=rcv();sb.document.createElement=()=>R.mk();const calls=[];
  const rec=nm=>(...a)=>{calls.push([nm,a])};sb.STRA={draw:rec('STRA')};sb.HROCK={draw:rec('HROCK')};sb.HSLAB=Object.assign({},sb.HSLAB,{cut:rec('HSLAB')});sb.ORB=Object.assign({},sb.ORB,{c2d:rec('ORB'),ok:()=>true,set:new Set()});
  sb.HGND=Object.assign({},sb.HGND,{decor:rec('HGND'),ok:()=>true});const tl=sb.tunLoop;sb.tunLoop=(...a)=>{calls.push(['TUN',a])};W.off=false;W.flush();W.A.kN=W.B.kN=0;
  S.tn=o.tn||[[0,0,0,3000,Date.now()]];sb.GPUB=null;const x=R.mk().getContext();
@@ -58,7 +58,7 @@ t('feltételek: mélyben, Pixi-világgal igaz; felszín közelében, kikapcsolva
  r.W.off=true;ok(!r.fr(1500),'kikapcsolva');r.W.off=false;r.sb.GPUB={on:true};ok(!r.fr(1500),'GPU-bontás alatt');r.sb.GPUB=null;
  ok(!r.W.frame(r.x,0,375,700,187,350,0,1500,10,-1e4,r.LY),'dp=0');ok(!r.W.frame(r.x,1.15,375,700,187,350,0,1500,0,-1e4,r.LY),'K=0');
  ok(!r.W.frame(r.x,NaN,375,700,187,350,0,1500,10,-1e4,r.LY),'NaN');ok(!r.W.frame(r.x,1.15,375,700,187,350,0,1500,10,NaN,r.LY),'Ys NaN');
- ok(!r.W.frame(null,1.15,375,700,187,350,0,1500,10,-1e4,r.LY),'nincs vászon');const L=r.sb.LMP;r.sb.LMP=null;ok(!r.fr(1500),'lámpamodul nélkül a régi út');r.sb.LMP=L});
+ ok(!r.W.frame(null,1.15,375,700,187,350,0,1500,10,-1e4,r.LY),'nincs vászon');ok(r.fr(1500),'v7.16: lámpamodul nélkül is a darabos út')});
 t('STABLE képkocka után sül és másol; az A-készlet rétegenként STRA + HROCK, a B-készlet HSLAB -> ORB -> HGND -> járat sorrendben, a darab saját kamerájával',()=>{
  const r=wrig(),W=r.W,D=r.sb.WCHDATA;for(let i=0;i<D.STABLE;i++){r.fr(1500);eq(W.draw(r.x,W.A),false,'lépték-várakozás '+i)}
  r.fr(1500);r.calls.length=0;eq(W.draw(r.x,W.A),true,'A kész');ok(W.A.map.size>=1);ok(r.calls.every(c=>c[0]==='STRA'||c[0]==='HROCK'),'csak STRA/HROCK');ok(r.calls.some(c=>c[0]==='HROCK'));

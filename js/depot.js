@@ -97,11 +97,11 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   msg('{i:loco} A vonat elindult ('+fk(p.kg)+')'+(p.cash>0?' – kifizetve: '+ft(p.cash):' – az árát már a kirakodáskor megkaptad'));toast(p.cash>0?'{i:loco} Eladva: '+ft(p.cash):'{i:loco} Elszállítva: '+fk(p.kg));if(W.beep){beep(180,.5,.18,'sawtooth');setTimeout(()=>beep(240,.4,.14,'sawtooth'),280)}
   DEP.refresh()},
  // ---------- épületek ----------
- upgrade(k){const B=BLD[k];if(!B)return;if(!base())return toast('Fejleszteni csak a bázison lehet.');const l=lv(k);if(l>=MAXL)return;if(!DEP.gain(k))return toast('Maximális szint (Lv 20).');const p=pAt(k,l+1);if(S.cash<p)return toast('Nincs elég pénzed.');
+ upgrade(k){const B=BLD[k];if(!B)return;if(!base())return toast('Fejleszteni csak a bázison lehet.');const l=lv(k);if(l>=MAXL)return;if(W.FREEZE&&FREEZE.DEPOT)return toast(FREEZE.TXT.LOCK);if(!DEP.gain(k))return toast('Maximális szint (Lv 20).');const p=pAt(k,l+1);if(S.cash<p)return toast('Nincs elég pénzed.');
   S.cash-=p;S.bd[k]=l+1;msg('{i:crane} '+B.n+' fejlesztve: Lv '+(l+2)+' – '+nf(vAt(k,l+1))+' '+B.u);if(W.clank)clank(.6);DEP.refresh();DEP.upRefresh()},
  // annyi szint, amennyire telik (legfeljebb n)
  upgradeMax(k,n){let c=0;while(c<(n||50)&&lv(k)<MAXL&&base()&&DEP.gain(k)&&S.cash>=pAt(k,lv(k)+1)){const l=lv(k),p=pAt(k,l+1);S.cash-=p;S.bd[k]=l+1;c++}if(c){const B=BLD[k];msg('{i:crane} '+B.n+': +'+c+' szint {i:arr} Lv '+(lv(k)+1)+' – '+nf(val(k))+' '+B.u);if(W.clank)clank(.6);DEP.refresh();DEP.upRefresh()}else if(!base())toast('Fejleszteni csak a bázison lehet.');else toast('Nincs elég pénzed.')},
- vAt,pAt,lvl:lv,gain(k){const l=lv(k);if(l>=MAXL)return false;const a=vAt(k,l),b=vAt(k,l+1);return k==='m'?b<a-1e-9:b>a},upRefresh(){if(W.DX&&DX.refresh)DX.refresh()},
+ vAt,pAt,lvl:lv,gain(k){if(W.FREEZE&&FREEZE.DEPOT)return false;const l=lv(k);if(l>=MAXL)return false;const a=vAt(k,l),b=vAt(k,l+1);return k==='m'?b<a-1e-9:b>a},upRefresh(){if(W.DX&&DX.refresh)DX.refresh()},
  // ---------- reset, mentés ----------
  reset(){S.cq={}; DEP.job=false}, // a gép elvesztésekor a rakomány (és tömörítése) elvész; a depó, a vonat, az épületek megmaradnak
  sanitize(o){
@@ -216,7 +216,7 @@ if(W.on){
  on('tick',()=>{DEP.clampCq();DEP.age()});
  // a felszíni jelenetben: raktár-épület, sín és a vonat (csak díszlet, a játékmenetet nem terheli)
  on('world.back',V=>{const Ys=V.Ys;if(Ys<-60||Ys>V.h+80)return;if(W.GSURF&&GSURF.gOn)return;/* v7.0 7. lépés: a vágány, a depócsarnok, a készlet és a vonat a Pixi talaj-menetben (js/gfxbase.js) */const K=V.K,x=V.x,X=V.SX;
-  const N=3+lv('v'),wl=3.4,home=30+(N+1)*wl,T=DEP.trainPhase(),pos=home+T.f*620;
+  const TR=W.GSDATA&&GSDATA.TRAIN,N=3+lv('v'),wl=TR?TR.WL:3.4,home=(TR?TR.HOME0:238)+(N+1)*wl,T=DEP.trainPhase(),pos=home+T.f*(TR?TR.RUN:460);
   // sín
   // a sín és a vonat a terepen fut (a dombokon is), nem a lapos alapszinten
   const H=W.HILL,gy=m=>Ys-(H?H.E(m)-H.e0:0)*K,ga=m=>H?Math.atan(H.g(m)):0;
