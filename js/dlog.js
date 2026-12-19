@@ -20,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -52,6 +52,7 @@ MSG[C_.PROF]=['Képkocka-bontás ({s}): {a} fps, JS {b} ms/képkocka','Frame bre
 MSG[C_.PROFU]=['   · {s}: {a} ms/képkocka','   · {s}: {a} ms/frame'];
 MSG[C_.ARRIVE]=['Érkezés a felszínre: leghosszabb képkocka {a} ms ({b} képkocka mérve)','Arrival at the surface: longest frame {a} ms ({b} frames measured)'];
 MSG[C_.FXG]=['Effekt-őr: {s} ({a} ms/képkocka; határ {b} ms)','Effect guard: {s} ({a} ms/frame; limit {b} ms)'];
+MSG[C_.RG]=['Rajzmunka-őr: {s} (felgyűlt rajzmunka {a} ms/képkocka; határ {b} ms)','Raster guard: {s} (pending raster work {a} ms/frame; limit {b} ms)'];MSG[C_.RGT]=['Rajzmunka-őr: {s} (képkocka a próba előtt {b} ms, alatta {a} ms)','Raster guard: {s} (frame time before the trial {b} ms, during it {a} ms)'];/* v7.18: a próba eredménye – a két képkockaidő, nem a határ *//* v7.18: a világkép visszavehető rétegei (js/fxguard.js) */
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
 const DLOG={C:Object.freeze(C_),N,

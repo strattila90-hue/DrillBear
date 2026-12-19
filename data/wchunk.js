@@ -1,16 +1,23 @@
-/* DrillUp – v7.15: a világhoz rögzített, előre sütött darabok (js/wchunk.js) állandói. */
+/* DrillUp – v7.15: a világhoz rögzített, előre sütött darabok (js/wchunk.js) állandói. v7.18: kapacitás a látható darabszámhoz, C-készlet. */
 (function(W){
 'use strict';
 W.WCHDATA=Object.freeze({
  SZ:512,          // egy darab oldala (világpuffer-képpont)
- MAX_A:14,        // A-készlet (rétegzettség, kőtömbök): legfeljebb ennyi darab a memóriában (1 darab = SZ² × 4 bájt ≈ 1 MB)
+ MAX_A:14,        // A-készlet (rétegzettség, kőtömbök): legalább ennyi darab fér el (1 darab = SZ² × 4 bájt ≈ 1 MB); v7.18: a látható darabszámhoz nő, lásd MEM_CH
  MAX_B:14,        // B-készlet (párkány, zsebek, beágyazott részletek, járatok)
+ MAX_C:14,        // v7.18: C-készlet (csak a járatok, a felszín közelében, ahol az A/B nem fut)
+ MEM_CH:64,       // v7.18: az egyszerre használt készletek darabjainak összesített felső korlátja (≈ 64 MB). Natív felbontáson (DPR 3,25,
+                  // 1281×2408-as puffer) egy készletnek 24 látható darab kell; a régi fix 14-es korlát mellett a látható darabok egymást
+                  // ürítették ki (mérve: álló gépnél ~100 sütés/s) – ez volt a v7.17-es telefonos összeomlás oka. Ha a látható rész így sem
+                  // fér el, a készlet abban a képkockában nem süt (közvetlen rajz), nem pörög.
+ POOL_MAX:4,      // v7.18: ennyi szabad darab-vászon marad tartalékban; a többi felszabadul (0×0)
  STABLE:6,        // ennyi azonos léptékű képkocka után kezd sütni (nagyítás-animáció alatt a közvetlen rajz fut)
- BUILD_MS:4,      // képkockánkénti közös sütési keret (ms, a két készletre), ha látható darab hiányzik (legalább egy mindig elkészül); előre sütés csak sütés nélküli képkockában, egy darab
+ BUILD_MS:4,      // képkockánkénti közös sütési keret (ms, a készletekre), ha látható darab hiányzik (legalább egy mindig elkészül); előre sütés csak sütés nélküli képkockában, egy darab
  MARGIN:256,      // az előre sütött sáv szélessége (világpuffer-képpont)
- SURF_PX:-240,    // csak ha a felszín ennyivel a kép teteje fölött van (CSS-képpont) – a felszíni rajz sorrendje változatlan
+ SURF_PX:-240,    // A/B csak ha a felszín ennyivel a kép teteje fölött van (CSS-képpont) – a felszíni rajz sorrendje változatlan; fölötte a C-készlet (csak járatok)
  TUN_PAD:80,      // egy járatszakasz változásakor ekkora ráhagyással (CSS-képpont) sül újra a környező darab (fal, homlokfal, törmelék)
  LASTN:4,         // a legutóbbi ennyi járatszakaszt képkockánként összeveti (a fúrás a végét nyújtja)
+ SHIFT_N:8,       // v7.18: a járatlista elejéről (3000-es korlát, S.tn.shift) képkockánként legfeljebb ennyi lekerült szakaszt követ célzottan; több esetén a járatkészletek kiürülnek
  SCAN_MS:2000,    // ennyi időnként a teljes járatlista ellenőrzőösszege és az öregedés (TNL.fade) lépcsője
  FADE_Q:32        // az öregedő járat átlátszóságának lépcsői (újrasütés csak lépcsőváltáskor)
 });

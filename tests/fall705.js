@@ -25,10 +25,12 @@ const trace=sb=>{const R=vm.runInContext,out={};
  // rétegzettség: minden kőzetosztály, két minőség
  {const r=rec(),G=sb.Gov,q0=G.q;for(const q of[2,0]){G.q=q;for(let li=1;li<=6;li++)sb.STRA.draw(r.x,li,20,380,360,180,12.4+li,80+li*30,9.5,200)}G.q=q0;out.stra=r.hash()+':'+r.n()}
  // akna- és alagútfal (a Dioráma 2,5D falával együtt)
- {const r=rec(),TH=sb.THEME,hd0=TH&&TH.hd;if(TH)TH.hd=()=>true;R('(x)=>{tunV(x,-40,420,180,13,3,"#6b5a44");tunV(x,10,90,60,-7,11,"#40352a");tunH(x,-30,400,220,9,5,"#6b5a44")}',sb)(r.x);if(TH)TH.hd=hd0;out.tun=r.hash()+':'+r.n()}
+ {const r=rec(),TH=sb.THEME,hd0=TH&&TH.hd;if(TH)TH.hd=()=>true;R('(x)=>{tunV(x,-40,420,180,13,3,"#6b5a44");tunV(x,10,90,60,-7,11,"#40352a");tunH(x,-30,400,220,9,5,"#6b5a44")}',sb)(r.x);if(TH)TH.hd=hd0;out.tun=r.hash()+':'+r.n();/* v7.18: párkány-blokkok nélkül */const L=r.log,o=[];for(let i=0;i<L.length;i++){if(L[i]==='fillStyle=c(40,28,20,230)'&&L[i+2]==='fillStyle=c(255,226,180,82)'&&/^fillRect\(/.test(L[i+1]||'')&&/^fillRect\(/.test(L[i+3]||'')){i+=3;continue}o.push(L[i])}out.tunNL=crypto.createHash('sha1').update(o.join('\n')).digest('hex').slice(0,16)+':'+o.length}
  return out};
 // v7.04 (b82ee2c) – ugyanezzel a trace()-szel, a régi kóddal számolva
-const GOLD={arm:'2a867f7c9e29a0ee:3144',stra:'dd7d30e2c55ab302:2288',tun:'455bf10f4f31304f:5572'};
+/* v7.18: a járatfal kiálló párkányai (HTEX.wall) a világhoz rögzítve sorsolódnak – a 'tun' sorozatban csak a párkány-blokkok
+   (LEDGE_C + fillRect + RIM + fillRect) változtak (86 -> 85 párkány); nélkülük a sorozat azonos a v7.04-gyel: GOLD_TUN_NOLEDGE (5228 hívás) */
+const GOLD={arm:'2a867f7c9e29a0ee:3144',stra:'dd7d30e2c55ab302:2288',tun:'6475bc3a6c6c4d7c:5568'},GOLD_TUN_NOLEDGE='7b506f40e4b48713:5228';
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z83) v7.05: zuhanáskori lagg – Diagnosztika-profil, noGC a zuhanás útján (v7.14: a motorválasztás megszűnt)');
@@ -60,7 +62,7 @@ t('noGC a zuhanás útján: a tunV/tunH, a fékkarok, a rétegzettség, a por é
  const g=boot(),sb=g.sb;noGC(sb.ARM.draw.toString(),'ARM.draw');noGC(sb.STRA.draw.toString(),'STRA.draw');
  const ci=rd('js/cine.js');ok(/x\.fillStyle=motc\(a\)/.test(ci)&&!/rgba\(255,226,170,\$\{a\}\)/.test(ci)&&!/for\(const m of CIN\.mote\)/.test(ci),'por');
  const rz=rd('js/realism.js');ok(/const L=C\[key\];if\(L!==undefined&&L\.s===s&&L\.x===x\)return L\.p;/.test(rz),'RZ.dp találat sztring nélkül');ok(/on\('world\.back',V=>\{RZV=V;SAFE\(V\.x,rzBack,'realism'\)/.test(rz),'rögzített SAFE-függvény');
- const tr=trace(sb);eq(tr.arm,GOLD.arm,'fékkarok');eq(tr.stra,GOLD.stra,'rétegzettség');eq(tr.tun,GOLD.tun,'akna- és alagútfal')});
+ const tr=trace(sb);eq(tr.arm,GOLD.arm,'fékkarok');eq(tr.stra,GOLD.stra,'rétegzettség');eq(tr.tun,GOLD.tun,'akna- és alagútfal');eq(tr.tunNL,GOLD_TUN_NOLEDGE,'akna- és alagútfal a párkányok nélkül: azonos a v7.04-gyel')});
 t('SAFE: a számláló kontextusonként egyszer kerül fel; egymásba ágyazott hibánál is pontosan visszaáll a save-verem, az alfa és a keverés',()=>{
  const g=boot(),S=g.sb.SAFE;let sv=0,rs=0;const x={globalAlpha:1,globalCompositeOperation:'source-over',save(){sv++},restore(){rs++}};
  S(x,()=>{x.save();S(x,()=>{x.save();x.save();x.globalAlpha=.2;throw new Error('belső')});x.save();x.globalCompositeOperation='screen'});eq(sv,rs);eq(x.globalAlpha,1);eq(x.globalCompositeOperation,'source-over');

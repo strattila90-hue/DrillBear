@@ -74,6 +74,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.18 – Frame-rate collapse fix (pre-baked tunnels, raster guard)
+
+- Fixed a frame-rate collapse (5–13 fps) on high-resolution phones: deep underground, at native resolution, the pre-baked world tiles did not all fit in their cache and kept pushing each other out, so the same tiles were redrawn about 100 times a second. The cache now holds every tile that is visible on screen (memory-capped), and nothing is redrawn while you stand still.
+- Near the surface the tunnels and shafts are now also pre-baked (they were redrawn every frame with the new wall texture). They look the same as before; while a tile is being prepared for the first time a plain dark fill shows for a frame or two, then the textured wall returns.
+- Tunnel wall ledges no longer reshuffle when the camera moves.
+- The automatic quality governor now also reacts to very slow frames (200 ms and more) and lowers the resolution; before, such frames were ignored and the game could stay stuck at low fps.
+- New raster guard: if the world picture keeps the graphics chip busy for too long, it first removes the tunnel wall texture, then the loose tunnel debris, tries whether this helps, keeps the change only if the frame time improves, and restores it later. Every step is written to the diagnostic log in Hungarian and English. It does not touch gameplay or the Calm view setting.
+- When you zoom in and look up at the surface, the machine is no longer redrawn nine times off-screen (this was the 20 ms machine-drawing spike).
+
 ## v7.17 – Painted scene pictures
 
 - The workshop is a painted building; at night its four windows and the brass lamp above the door glow, and the sign still reads in your language.

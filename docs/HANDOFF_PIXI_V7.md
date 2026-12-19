@@ -589,3 +589,36 @@ node tests/run.js Z75
 - **Varratok kicsinyítés után** (szél ↔ szomszéd oszlop aránya): sziluett 0,98×, út 0,84×, járatfal 1,06× / 1,07×, csillagok üres szél.
 - **Teszt:** Z111 (`tests/scene717.js`). Verzió: `VER='7.17'`, `sw.js` `V='drillup-v231'`.
 - **Visszaállítás:** `SCN.on=false` futás közben a régi rajzra vált; véglegesen `git revert` a v7.17 squash commitra és `V` léptetése.
+
+## v7.18 – képfrissítés-zuhanás javítása (darab-kapacitás, C-készlet, rajzmunka-őr, gép-rajz vágása)
+
+- **Ok (telefon, v7.17, 09:07–09:52):** natív felbontáson (DPR 3,25, 1281×2408-as puffer) készletenként legfeljebb 24 darab látszik, a WCH fix 14 + 14-es kapacitása kevés volt. A látható darabok egymást ürítették ki: álló gépnél 5 mp alatt 531 sütés és 531 kiürítés (~100 sütés/s), és minden képkockában közvetlen rajzra is esett. A szabályzó (Gov) 09:07:34-kor natívra lépett, és onnan nem lépett vissza, mert a `draw()` csak a 200 ms alatti képkockákat adta át a `Gov.frame`-nek (5 fps ≈ 200 ms). A v7.17-es járatfal-minta (`SCN.tun`) minden élő és sütött járatrajzot nehezebbé tett.
+- **Kapacitás (`js/wchunk.js`, `data/wchunk.js`):**
+  - A kapacitás a látható darabszámhoz igazodik: `nv + nc + nr + 2`, legalább `MAX_*`, legfeljebb `MEM_CH/2` (C-nél `MEM_CH`).
+  - Látható darab nem ürül ki: az `alloc` null-t ad, ha csak az ebben a képkockában használt darabok maradtak.
+  - `WCH.over`: ha a látható rész a memória-korlátba sem fér, a készlet nem süt, a hívó közvetlenül, mintával rajzol.
+  - `MEM_CH:64` darab × 512² × 4 B ≈ 64 MB felső korlát. A tartalék-vásznakból legfeljebb `POOL_MAX` marad meg, a többi 0×0 (`trim`).
+- **C-készlet (felszín közelében, `Ys ≥ SURF_PX`):**
+  - Csak a járatok sülnek, a felszíni vonal alatt, ugyanazzal a vágással, mint a közvetlen rajzé. Mélyben a C, fönt az A/B szabadul fel.
+  - Átmeneti egyszínű tartalék (`SCN.fb`) csak akkor, ha a készlet léptéke már állandó (`WCH.rdy`), és a darab a következő képkockákban elkészül. Kamera-mozgás (CAM/LOOK nagyítás) közben a mintás élő rajz marad.
+- **3000-es járatlista:** a `push+shift` eltolást a `WCH.shift` felismeri (`SHIFT_N` előre mentett hivatkozás), így nem ürül minden új szakasznál a B/C. Ha nem tudja párosítani, üríti.
+- **Falpárkányok (`js/hd2dtex.js`):** a `HTEX.wall` párkányai eddig képernyő-koordinátából és a helyi pontindex páratlanságából sorsolódtak. Ezért mozgáskor újrasorsolódtak, és a sütött darab más párkányt kapott, mint az élő rajz (levágásnak látszott a darabhatáron). Most `HTEX.o(ox,oy)` (a `tunLoop` állítja) és az 5 px-es járatrács indexe dönt.
+- **Szabályzó vakfolt (`index.html` `draw()`):** a `Gov.frame` most az 1000 ms alatti képkockákat kapja (az 1 mp feletti háttér-szünetet továbbra sem).
+- **Rajzmunka-őr (`js/fxguard.js`, `data/fxguard.js` `W_*`):**
+  - Ha a felgyűlt világ-rajzmunka tartósan a határ fölött van (`N_OVER·wK` képkocka), sorban visszavesz egy lépést: járatfal-minta (`SCN.cut`), majd közvetlen járattörmelék (`TNLT`).
+  - Mindkét lépés próbával jár. Csak akkor marad meg, ha a képkockaidő legalább `IMPROVE`-szorosára javul; különben „nem ez volt az ok”, és visszaáll (`wbad`).
+  - Hiszterézis: `W_HOLD_MS` tartás, majd `W_RESTORE_MS` tartósan alacsony várakozás után visszaállít, és a következő lépés `wK`-szor (legfeljebb `W_BACK_MAX`) később jöhet.
+  - Minden lépés a naplóba kerül HU/EN nyelven (`DLOG.C.RG`). A próba eredménye külön kódon (`RGT`) a két képkockaidővel.
+  - Nem nyúl a játékmenethez, a Nyugodt képhez és a mentéshez; képkockánként nem foglal memóriát.
+- **Gép-rajz kiugrása (09:50:25, `drawF: gép rajza` 20,7 ms):** nagyítva felnézve a gép részben vagy egészen a képen kívül esett, az `OUTL` mégis 9 teljes méretű másolatot (8 körvonal + test) és a körvonal-vásznak raszterét készítette (Q2-n 2× nagyításnál 2,78 Mpx/képkocka, a képernyő 4,2-szerese). Most a befoglaló téglalap a vászonra vágódik (+T+2 px). A képen kívüli gépnél 8×8-as láthatatlan téglalap jön, az `olC` nem zsugorodik. Bólintás (`SUSPB.alpha`) közben nincs vágás. Csak a Pixi-úton.
+- **Mérés (fej nélküli Chromium, szoftveres raszter – csak arány, a telefon dönt):** `tools/perf/world.js`, `tools/perf/chunks_vs_live.js`.
+  - Mélyben, 700 m, natív: v7.17 5 mp alatt 779 sütés / 779 kiürítés → v7.18: 0 / 0; kőzetrétegek JS 15,6 → 4,5 ms.
+  - A tulajdonos helyzete (48 m, 2× nagyítás, a felszín a képen):
+    - felgyűlt rajzmunka natív 37,0 → 27,6 ms, Q-lépcsővel 14,4 → 10,1 ms;
+    - gép rajza 27,8 → 10,1 ms (natív), 11,7 → 5,0 ms (Q).
+- **Képi egyezés (`docs/perf/v718_*.jpg`; élő = v7.17-es út, darab = v7.18):**
+  - Felszín és felszínközel, 0,4–3× nagyítás: varrat és levágás nincs. Az eltérés 0,4×-nél ≤ 3%, 3×-nél 0%, és csak 1 px-es vonalak élsimítása. A tartalék a darab elkészülte után nem rajzol.
+  - Mélyben 0,4×-nél régi (v7.15 óta) eltérés: élőben a `HROCK.draw` a `MAXR`/`MAXB` korláton kilép (nincs kőtömb-körvonal), a 512 px-es darabban rajzol. A v7.17 ezt felbontásfüggően váltogatta; nem módosítva.
+- **Ismert, nem módosított:** a `drawF` réteg-kitöltésénél képkockánként `new DOMMatrix`, az `OUTL`-ban `x.getTransform()` (foglalás a fő ciklusban; régi).
+- **Tesztek:** Z112 (`tests/v718.js`). A `tests/fall705.js` járatfal-ujjlenyomata frissítve (`tun`), és a párkányok nélküli sorozat továbbra is azonos a v7.04-gyel (`GOLD_TUN_NOLEDGE`). Verzió: `VER='7.18'`, `sw.js` `V='drillup-v232'`.
+- **Visszaállítás:** futás közben `WCH.off=true` (élő rajz), `FXG.reset()` (őr-lépések vissza). Véglegesen `git revert` és `V` → `drillup-v233`.

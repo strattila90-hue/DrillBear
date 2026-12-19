@@ -99,6 +99,8 @@ const HTEX={
   for(let i=i0;i<i1;i++){const t=HTEX.glow(x,HTEX.qL[i]);if(!t||!t.p)continue;const m=HTEX.qM[i];try{if(m&&t.p.setTransform)t.p.setTransform(m)}catch(e){}x.fillStyle=t.p;x.fillRect(0,HTEX.qY[i],HTEX.qW[i],HTEX.qH[i])}
   x.restore()},
  /* az akna / alagút belseje: A és B a két fal pontsora ([x,y]); lc a réteg (kivilágosított) színe */
+ /* v7.18: a járatok világ-origója képpontban (a tunLoop állítja be, rajz előtt) – a párkányok sorsolásához */
+ ox:0,oy:0,o(ox,oy){HTEX.ox=Number.isFinite(ox)?ox:0;HTEX.oy=Number.isFinite(oy)?oy:0},
  wall(x,A,B,lc,n){if(!A||!B||A.length<2||B.length<2)return;if(n>0&&(n<2||n>A.length||n>B.length))return;const m=n>0?n:0;
   x.save();ppath(x,A,B,m);x.clip();
   x.globalAlpha=C.BACK_A;x.fillStyle=lc;ppath(x,A,B,m);x.fill();x.globalAlpha=1;// hátsó fal a réteg színében
@@ -106,7 +108,9 @@ const HTEX={
   x.restore();
   x.lineWidth=1.6;x.strokeStyle=C.RIM;pline(x,A,m);x.stroke();x.strokeStyle=C.RIM2;pline(x,B,m);x.stroke();// világos perem
   // kiálló kőpárkányok a vágás szélén (felül világos, alul árnyék)
-  for(let s=0;s<2;s++){const P=s?B:A,pn=m>0?m:P.length;for(let i=1;i<pn-1;i+=2){const k=P[i][0]*.013+P[i][1]*.017;if(fr(k)<C.LEDGE)continue;const lw=3+fr(k+.3)*5;
+  /* v7.18: a párkány helye a világhoz rögzítve (HTEX.o: a tunLoop origója; a fal pontjai az 5 px-es járatrácson ülnek): eddig a képernyő-koordinátából
+     és a helyi pontindex páratlanságából sorsolódott – mozgáskor újrasorsolódott, és a sütött darab (saját origó) más párkányt kapott, mint az élő rajz */
+  for(let s=0;s<2;s++){const P=s?B:A,pn=m>0?m:P.length,vt=Math.abs(P[pn-1][1]-P[0][1])>=Math.abs(P[pn-1][0]-P[0][0]);for(let i=1;i<pn-1;i++){const wx=P[i][0]-HTEX.ox,wy=P[i][1]-HTEX.oy;if(!(Math.round((vt?wy:wx)/5)&1))continue;const k=wx*.013+wy*.017;if(fr(k)<C.LEDGE)continue;const lw=3+fr(k+.3)*5;
    x.fillStyle=C.LEDGE_C;x.fillRect(P[i][0]-lw/2,P[i][1]-1.5,lw,3);x.fillStyle=C.RIM;x.fillRect(P[i][0]-lw/2,P[i][1]-1.5,lw,1)}}}
 };
 W.HTEX=HTEX;

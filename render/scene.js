@@ -10,7 +10,10 @@
 W.MODS=W.MODS||[];W.MODS.push('scene');
 const D=W.SCNDATA,KEYS=Object.keys(D.FILES),NK=KEYS.length;
 const md=(a,m)=>m>0?((a%m)+m)%m:0;
-const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:0,oy:0,st:{tun:0,stars:0},
+const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:0,oy:0,st:{tun:0,stars:0,fb:0},
+ /* v7.18: fb = átmeneti tartalékrajz (a sütött járatdarab még nem kész / nagyításváltás): a járat egyszínű, a darab elkészülte után a minta visszajön;
+    cut = a rajzmunka-őr (js/fxguard.js) visszavette a járatfal-mintát (naplózva, visszaállítható) */
+ fb:0,cut:0,
  // a képek betöltése (egyszer); a hiba nem ismétlődik
  load(){if(!D||typeof W.Image!=='function'||SCN.loading||SCN.n>=NK)return 0;let c=0;
   for(let i=0;i<NK;i++){const k=KEYS[i];if(SCN.I[k])continue;const im=new W.Image();SCN.I[k]=im;im.ok=false;c++;SCN.loading++;
@@ -37,7 +40,7 @@ const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:
   g.drawImage(im,0,0);g.globalAlpha=1-D.TUN.DARK;g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.globalAlpha=1;
   const p=x.createPattern?x.createPattern(c,'repeat'):null;if(!p)return null;SCN.pat=p;SCN.cl=c;return p},
  // a már felépített útvonal kitöltése a mintával (a minta a világhoz rögzítve: eltolás az origóval, lépték a csempe méretével)
- tun(x){if(!SCN.on)return false;const p=SCN.pat||SCN.mkPat(x);if(!p)return false;const s=D.TUN.PX/(SCN.cl.width||512),L=D.TUN.PX;
+ tun(x){if(!SCN.on||SCN.cut)return false;if(SCN.fb){SCN.st.fb++;return false}const p=SCN.pat||SCN.mkPat(x);if(!p)return false;const s=D.TUN.PX/(SCN.cl.width||512),L=D.TUN.PX;
   x.save();x.translate(md(SCN.ox,L),md(SCN.oy,L));x.scale(s,s);x.fillStyle=p;x.fill();x.restore();SCN.st.tun++;return true},
  // ---- műhely (GBASE sütés): true = a festett kép került a konténerbe ----
  ws(c,P,X,Y,lit,txt){if(!SCN.ok('ws'))return false;const w=D.WS,a=new P.Sprite(P.Texture.from(SCN.I.ws));a.position.set(X(w.X0),Y(w.H));a.width=w.W;a.height=w.H;c.addChild(a);

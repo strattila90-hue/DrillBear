@@ -94,7 +94,7 @@ t('a kristályfények helye a sütött kép mellett is gyűlik (HGND.decor(null)
 t('képkockánként nincs foglalás a frame / draw (másolás) / track útvonalán; a drawF a tunLoop()-ot hívja, a régi rajz A/B nélkül változatlanul fut',()=>{
  const src=rd('js/wchunk.js'),body=nm=>{const i=src.indexOf('\n '+nm+'(');ok(i>=0,nm);let j=src.indexOf('{',i),d=0,k=j;for(;k<src.length;k++){if(src[k]==='{')d++;else if(src[k]==='}'){d--;if(!d)break}}return src.slice(i,k+1)};
  for(const nm of['frame','draw','track','snap','SY','key']){const b=body(nm).replace(/\/\*[\s\S]*?\*\//g,'').replace(/catch\(\w*\)\{\}/g,'').replace(/'[^'\n]*'/g,"''");const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,nm+': foglalás ('+(m&&m[0])+')')}
- const ix=rd('index.html');ok(/function tunLoop\(x,ox,oy,K,w,h,lcc,gl,lamp,wbx\)/.test(ix));ok(/if\(!wchB\)\{x\.save\(\);x\.beginPath\(\);x\.rect\(0,Math\.max\(0,Ys\),w,h\);x\.clip\(\);tunLoop\(x,ox,oy,K,w,h,lcc,gl,lamp,wbx\)\}/.test(ix));
+ const ix=rd('index.html');ok(/function tunLoop\(x,ox,oy,K,w,h,lcc,gl,lamp,wbx\)/.test(ix));ok(/x\.save\(\);x\.beginPath\(\);x\.rect\(0,Math\.max\(0,Ys\),w,h\);x\.clip\(\);tunLoop\(x,ox,oy,K,w,h,lcc,gl,lamp,wbx\)\}/.test(ix)&&/tnD=!wchB&&!wchC/.test(ix),'v7.18: a közvetlen járatrajz csak B- és C-darab nélkül');
  ok(/!wchA&&window\.STRA/.test(ix)&&/!wchA&&window\.HROCK/.test(ix)&&/!wchB&&window\.HSLAB/.test(ix)&&/&&!wchB\)try\{ORB\.c2d/.test(ix));
  ok(/data\/wchunk\.js/.test(ix)&&/js\/wchunk\.js/.test(ix));const sw=rd('sw.js');ok(/'data\/wchunk\.js','js\/wchunk\.js'/.test(sw));
  const g=boot();g.T.S.depth=1500;g.T.S.tn=[[0,0,0,1500,1]];for(let i=0;i<5;i++)g.T.drawF(1000+i*16);ok(true,'drawF fut')});
