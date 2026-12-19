@@ -86,6 +86,8 @@ html.calm .du-tile{transition:none}
 .du-panel__foot{display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4) var(--sp-4);border-top:var(--bw) solid var(--c-iron-500)}
 .du-panel__foot .du-btn{flex:1}
 .du-panel--inset{border-width:var(--bw);background:var(--tex-iron),var(--surface-2);box-shadow:var(--sh-sunk)}
+/* v7.17: festett 9-szeletes panelkeret (assets/scene/panel_frame.webp, 2046×1246, sarok 320 kép-px): sárgaréz keret, egyszínű sötét közép; a szélek ismétlődnek */
+.du-panel:not(.du-panel--inset),.m3m,.upBox,.dpDb,.kncC,#cxCard{border-style:solid;border-width:12px;border-image:url('../assets/scene/panel_frame.webp') 320 fill / 22px / 8px round}
 
 /* ===== a régi dobozok és modálok ugyanebbe a családba (egy forrás: a fenti panel-tokenek) =====
    .card: tartalmi doboz; .m3m / .upBox / .dpDb / .kncC / #cxCard: modál; a fejlécük a panel-fejléc (bőr, szegecs, réz felirat) */
