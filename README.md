@@ -74,6 +74,16 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.16 – Pre-baked surface and depot, frozen upgrades, painted relics
+
+- The surface is much cheaper to draw: the sky band, the hills and the base buildings with the station are drawn once into fixed-width tiles and reused every frame, and the surface lighting pass is gone. In the software-GPU test the surface went from about 35 ms to under 5 ms per frame.
+- The depot chain (oil tank next to the drill tower, the depot behind the existing buildings) is part of the baked surface picture, in its physical order.
+- Surface building and depot upgrades are frozen at the level you already reached: nobody loses anything, but only the drill rod can be upgraded further. The drill tower is fixed; segmented drilling with pipe changes stays. The crane and the tower pulley no longer move.
+- Tunnel lamps are removed completely (building, setting and the lamps themselves). The drill bit is clean polished metal with depth shading, without cracks.
+- Control bridge: the minimap and the right depth column are gone; the bottom navigation, the dashboard and the HOME button stay. A boiler alert button, readable labels, no cutscenes on cave entry.
+- The snow layer leaves open shafts uncovered; the step and save are more fault-tolerant; an effect guard and saver-level hysteresis keep the frame rate steadier.
+- The twelve film relics now use painted pictures instead of the old canvas drawings; they are cached for offline play.
+
 ## v7.15 – Faster deep falls, honest quality steps, machine-loss causes
 
 - Deep underground, the still parts of the picture (rock layering, rock blocks, ledges, mineral pockets, embedded details and tunnel walls) are now drawn once into world-anchored tiles and reused every frame, instead of being redrawn from thousands of drawing commands. The image is the same; falling and driving deep should cost much less per frame. Near the surface, in hills and in Turbo the old drawing runs as before.
