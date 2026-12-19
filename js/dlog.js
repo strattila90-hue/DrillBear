@@ -20,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -30,6 +30,8 @@ MSG[C_.GADEC]=['Motorválasztás eredménye: {s}','Engine decision: {s}'];
 MSG[C_.HITCH]=['Akadás: {a} ms-os képkocka{b}','Hitch: {a} ms frame{b}'];
 MSG[C_.FPS]=['Fps-esés: {a} fps (1 mp átlag, cél {b}){s}','Fps drop: {a} fps (1 s average, target {b}){s}'];
 MSG[C_.RS]=['Felbontás-lépcső: {b} -> {a}','Resolution step: {b} -> {a}'];
+/* v7.19 K0: induláskor és változáskor – a kijelző DPR-je és a felbontás-szabályozó legkisebb lépcsője (1 = legfeljebb 2×, 0 = natív) */
+MSG[C_.RSCAP]=['Felbontás-felső határ: legkisebb lépcső {a}, DPR {s}','Resolution cap: lowest step {a}, DPR {s}'];
 MSG[C_.LR]=['Takarékos szint (Auto képfrissítésnél 30 fps): {b} -> {a}','Saver level (30 fps with automatic frame rate): {b} -> {a}'];
 MSG[C_.Q]=['Grafikai minőség: {b} -> {a}','Graphics quality: {b} -> {a}'];
 MSG[C_.ERR]=['HIBA: {s}{a}','ERROR: {s}{a}'];
@@ -147,7 +149,7 @@ const DLOG={C:Object.freeze(C_),N,
   const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made}
   let hm=null;try{hm=W.performance&&W.performance.memory}catch(e){hm=null}if(hm&&hm.usedJSHeapSize>0)DLOG.add(C_.ST_HEAP,Math.round(hm.usedJSHeapSize/1048576),Math.round((hm.jsHeapSizeLimit||0)/1048576),'')},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
- P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1},
+ P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
   if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
@@ -158,7 +160,9 @@ const DLOG={C:Object.freeze(C_),N,
    if(G.state!==P.gs){P.gs=G.state;DLOG.add(C_.GSTATE,0,0,G.state)}}
   const V=W.Gov;if(V){if(V.rs!==P.rs){if(P.rs>=0||V.rs)DLOG.add(C_.RS,V.rs,P.rs<0?0:P.rs,'');P.rs=V.rs}
    if(V.lr!==P.lr){if(P.lr>=0||V.lr)DLOG.add(C_.LR,V.lr,P.lr<0?0:P.lr,'');P.lr=V.lr}
-   if(V.q!==P.q){if(P.q>=0)DLOG.add(C_.Q,V.q,P.q,'');P.q=V.q}}
+   if(V.q!==P.q){if(P.q>=0)DLOG.add(C_.Q,V.q,P.q,'');P.q=V.q}
+   if(V.rsMin){const rm=V.rsMin(),dp=Math.round((+W.devicePixelRatio||1)*100)/100,au=V.mode==='a',k=rm+(V.natV?2:0)+(au?0:4)+Math.round(dp*100)*8;
+    if(k!==P.rc){P.rc=k;DLOG.add(C_.RSCAP,rm,0,dp+' – '+(V.natV?'natív felbontás kényszerítve (kézi beállítás) / native resolution forced (manual setting)':!au?'kézi minőségi fokozat / manual quality level':rm?'natív tiltva, legfeljebb 2× / native blocked, at most 2×':'natív engedve / native allowed'))/* csak változáskor (ritka): a DPR két tizedessel, a szövegtárba legfeljebb néhány új elem kerül */}}}
   const B=W.DBG;if(B&&B.err&&B.err!==P.err){P.err=B.err;DLOG.err(B.err)}
   const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
   /* v7.14: fordulás közben az állapot (L/D) váltakozása nem kerül külön sorba – a fordulás végén egy számláló (b) jelzi */

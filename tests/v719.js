@@ -60,5 +60,41 @@ t('a felugró ablak (#natDlg, pl. Diagnosztika) a biztonságos sávon belül mar
  const c=rd('ui.css');ok(/#natDlg\{align-items:flex-start;overflow-y:auto;[^}]*padding:calc\(env\(safe-area-inset-top,0px\) \+ 16px\)[^}]*env\(safe-area-inset-bottom,0px\)/.test(c));
  ok(/#natDlg \.nd\{margin:auto;/.test(c),'rövid ablak középen')});
 
+/* v7.19 K0 javítás: a telefonos naplók szerint mindkét összeomlást a natív felbontásra (0-s lépcső) lépés előzte meg – a depó gyors
+   képkockái miatt a szabályozó felvitte a felbontást, a játéktérre visszatérve a 2D-s vászon elvesztette a grafikus gyorsítást */
+const phone=(sb,dpr,touch)=>{sb.devicePixelRatio=dpr;const n=Object.assign({},sb.navigator||{});n.maxTouchPoints=touch?5:0;sb.navigator=n;sb.matchMedia=q=>({matches:!!touch&&/coarse/.test(q)})};
+const run=(G,ms,n,world)=>{for(let i=0;i<n;i++){if(world)G.wf=1;G.tick(ms)}};
+t('DPR 3,25-ös érintőképernyőn Auto módban tartósan gyors játéktérnél a lépcső nem megy 1 alá; a vászon legfeljebb 2×',()=>{
+ const{sb}=mk(),G=sb.Gov;phone(sb,3.25,true);G.setNat(false);G.setMode('a');eq(G.tch,true);eq(G.rsMin(),1);eq(G.rs,1,'indulás 2×-en');
+ G.rs=2;G.cool=0;run(G,4,40000,true);eq(G.rs,1,'gyors játéktér: 2 -> 1, de nem 0');eq(G.dpr(3.25),2,'legfeljebb 2×');
+ G.rs=0;eq(G.dpr(3.25),2,'kívülről 0-ra állítva is 2× marad');G.wf=1;G.tick(4);eq(G.rs,1,'a következő játékteres képkocka visszaállítja')});
+
+t('depó és menük: játéktér nélküli gyors képkockák nem emelik (és nem is csökkentik) a felbontást; a gyors szakasz számlálója nullázódik',()=>{
+ const{sb}=mk(),G=sb.Gov;phone(sb,1,false);G.setNat(false);G.setMode('a');eq(G.rsMin(),0);G.rs=2;G.cool=0;
+ run(G,4,40000,false);eq(G.rs,2,'depóban 160 mp gyors képkocka: nincs lépés');run(G,60,4000,false);eq(G.rs,2,'lassú depós képkocka sem lép');
+ G.highT=0;run(G,4,2000,true);ok(G.highT>0);G.tick(4);eq(G.highT,0,'egy depós képkocka nullázza a gyors szakaszt');
+ run(G,4,40000,true);eq(G.rs,0,'asztali gépen (DPR 1) a játékteres gyors szakasz továbbra is natívig léptet')});
+
+t('asztali működés és határesetek: DPR 2-es érintőképernyőn és egérrel natív engedett; kézi natív és kézi fokozat változatlan; lassú játéktér lefelé léptet',()=>{
+ const{sb}=mk(),G=sb.Gov;phone(sb,2,true);G.setNat(false);G.setMode('a');eq(G.rsMin(),0,'DPR 2 nem nagyobb a határnál');
+ phone(sb,3,false);G.setMode('a');eq(G.tch,false);eq(G.rsMin(),0,'egérrel / érintés nélkül nincs határ');eq(G.rs,0);
+ phone(sb,3.25,true);G.setMode('a');G.setNat(true);eq(G.rsMin(),0);eq(G.dpr(3.25),3.25,'kézi natív: a kijelzőé');G.setNat(false);
+ G.setMode('2');eq(G.rsMin(),0);eq(G.dpr(3.25),2,'kézi fokozat: a régi sapka');
+ G.setMode('a');G.rs=1;G.lowT=0;run(G,60,200,true);eq(G.rs,2,'lassú játéktér: 1 -> 2');
+ sb.devicePixelRatio=NaN;eq(G.rsMin(),0,'hibás DPR -> 1, nincs határ');ok(isFinite(G.dpr(3.25)))});
+
+t('bekötés: a draw() a Gov.tick-et hívja (két helyen), a drawF a játéktér rajzolásakor jelez; napló: DPR és felbontás-felső határ HU/EN',()=>{
+ const ix=rd('index.html');eq((ix.match(/Gov\.tick\(/g)||[]).length,2);ok(!/Gov\.frame\(/.test(ix),'a draw nem hívja közvetlenül');
+ ok(/if\(W0<10\)return;if\(window\.Gov\)Gov\.wf=1;/.test(ix),'a jelzés a korai kilépések után');
+ const{sb}=mk(),G=sb.Gov,D=sb.DLOG;phone(sb,3.25,true);G.setNat(false);G.setMode('a');D.P.rc=-1;D.poll(100);
+ ok(/Felbontás-felső határ: legkisebb lépcső 1, DPR 3\.25 – natív tiltva, legfeljebb 2×/.test(D.text(false)),D.text(false).slice(-400));
+ ok(/Resolution cap: lowest step 1, DPR 3\.25 – .*native blocked, at most 2×/.test(D.text(true)));
+ const n=()=>(D.text(false).match(/Felbontás-felső határ/g)||[]).length,a=n();D.poll(200);eq(n(),a,'változás nélkül nem ismétlődik');
+ G.setNat(true);D.poll(300);eq(n(),a+1);ok(/natív felbontás kényszerítve/.test(D.text(false)));G.setNat(false)});
+
+t('diagnosztika: a „Képfrissítés” sor a valós beállítást mutatja (Auto: a kijelző saját frekvenciáján), nem mindig „60 fps”',()=>{
+ const dg=rd('js/diag.js');ok(/Auto – a kijelző saját frekvenciáján/.test(dg)&&/Auto – at the display rate/.test(dg));ok(/fps-es korlát/.test(dg)&&/cap:W\.MOB&&MOB\.fps\?MOB\.fps\(\)/.test(dg),'a tényleges korlát a MOB.fps()-ből');ok(/rögzített 60 fps/.test(dg)&&/fixed 60 fps/.test(dg));
+ ok(!/T\('60 fps','60 fps'\)/.test(dg),'a régi, mindig 60-at mondó felirat eltűnt');ok(/natív tiltva, legfeljebb 2×/.test(dg))});
+
 t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
 };

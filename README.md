@@ -77,6 +77,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ## v7.19 (in progress) – Diagnostics for the surface frame-rate collapse
 
 - The v7.18 phone test still collapsed (4–10 fps) on the surface after a 30 km trip, in sandbox mode. Before any fix, the diagnostic log now writes a state snapshot every 60 s, when the HOME lift starts and on arrival at the base: number and total length of tunnel segments, pre-baked tiles in use, save size, spare tile canvases, particles, lights, weather, machine position and normal/sandbox mode (Hungarian and English). The fix follows the phone measurement.
+- Measurement result (phone, normal mode): nothing accumulates (live canvases 106–202, JS heap 26–30 MB). Both collapses came 1.5–2 min after the automatic quality governor first stepped up to native resolution (DPR 3.25); a healthy session never did. The governor learned from fast depot/menu frames, where the 2D world is not drawn. Fix: on touch devices in Auto mode with DPR above 2 the governor stops at 2×, and only frames that draw the world count. The manual "Force native resolution" setting is unchanged. The log shows the DPR and the active cap at start; the diagnostics' frame-rate line now shows the real setting.
 - The full plan for v7.19–v7.21 (tunnel collapse, crane HOME, report clipboard, day counter, deadline, save slots) is in `docs/TERV_v719.md`.
 
 ## v7.18 – Frame-rate collapse fix (pre-baked tunnels, raster guard)

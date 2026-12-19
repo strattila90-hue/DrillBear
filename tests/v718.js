@@ -98,7 +98,7 @@ t('a közvetlen járattörmelék lépése csak az élő rajzot érinti (TNLT), a
 
 /* ---- minőség-szabályzó ---- */
 t('a minőség-szabályzó a 200–1000 ms-os képkockákat is megkapja (eddig < 200 ms): 5 fps-es összeomlásnál natívról visszalép',()=>{
- const ix=rd('index.html');ok(/if\(gts&&ts-gts<1000&&window\.Gov&&!hf0\)Gov\.frame\(ts-gts\);/.test(ix));
+ const ix=rd('index.html');ok(/if\(gts&&ts-gts<1000&&window\.Gov&&!hf0\)Gov\.tick\(ts-gts\);/.test(ix));
  const g=boot(),G=g.sb.Gov;g.T.S.set.fps=null;G.setNat(false);G.setMode('a');G.rs=0;G.lr=0;G.cool=0;for(let i=0;i<40;i++)G.frame(210);ok(G.rs>=1,'visszalépett: rs='+G.rs);
  const G2=boot().sb.Gov;G2.setNat(false);G2.setMode('a');G2.rs=0;for(let i=0;i<40;i++)G2.frame(1200);eq(G2.rs,0,'az 1 s feletti szünet nem számít')});
 t('gép-rajz (OUTL, 20,7 ms-os kiugrás): a képen kívüli gépnél nincs teljes méretű körvonal-másolat; kilógó gépnél a téglalap a vászonra vágva; a képen belül és bólintás közben változatlan',()=>{

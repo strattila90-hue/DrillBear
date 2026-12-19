@@ -20,6 +20,6 @@ t('gombállapot csak változáskor íródik a DOM-ba; a képkockánkénti sync z
 t('lánctalp: a felszínen a behúzott zuhanófék nem húzza be a futóművet (a föld alatt igen)',()=>{const h=rd('index.html');ok(/dep\+=\(\(\(ry>2\.5\|\|\(window\.NET&&NET\.bk>\.05&&ry>\.6\)\)\?1:0\)-dep\)/.test(h))});
 t('teljesítmény: kisebb világpuffer (0,75 / 1 / 1,15×); lassú telefonon automatikus 30 fps, a szabályozó a munkaidőt méri',()=>{const g=boot(),D=g.sb.THEMEDATA,M=g.sb.MOB,G=g.sb.Gov,S=g.T.S;eq(D.PIX_Q.join(),'0.75,1,1.15');ok(D.MAX_BUF_PX<=8e5);
  S.set.fps=undefined;G.mode='a';G.lr=0;eq(M.fps(),60);G.lr=1;eq(M.fps(),30);ok(M.half());S.set.fps=60;eq(M.fps(),60,'kézi 60 fps marad');S.set.fps=undefined;G.mode=1;eq(M.fps(),60,'kézi minőségnél nincs');
- ok(/if\(hf0&&pf0&&window\.Gov\)Gov\.frame\(Math\.max\(8,\(pf0\.now\(\)-t00\)\*1\.3\)\)/.test(rd('index.html')))});
+ ok(/if\(hf0&&pf0&&window\.Gov\)Gov\.tick\(Math\.max\(8,\(pf0\.now\(\)-t00\)\*1\.3\)\)/.test(rd('index.html')))});
 t('verzió: VER 7.19, sw gyorsítótár v233 (v7.19 K0: állapotkép-napló a felszíni összeomlás méréséhez)',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
 };

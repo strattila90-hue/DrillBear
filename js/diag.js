@@ -82,7 +82,9 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
  eng(){const G=W.GFX,GW=W.GW,GD=W.GWDATA||{};const o={want:G?G.want:'pixi',active:G?G.active:'none',state:G?G.state:'off',reason:G?G.reason:'',present:G?G.present:'',
   slow:GW?{avg:+GW.bl||0,lim:+GW.slowMs||0,warm:GW.sw|0,n:GW.bn|0}:null,/* v7.14: csak mérés – lassúság miatt nincs motorváltás */
   q:W.Gov?Gov.q:'?',mode:W.Gov?Gov.mode:'?',calm:!!(W.CALM&&CALM.on&&CALM.on()),
-  half:!!(W.MOB&&MOB.half&&MOB.half()),lr:W.Gov?Gov.lr|0:0,rs:W.Gov?Gov.rs|0:0};return o},
+  half:!!(W.MOB&&MOB.half&&MOB.half()),lr:W.Gov?Gov.lr|0:0,rs:W.Gov?Gov.rs|0:0,
+  /* v7.19 K0: a képfrissítés valós beállítása (Auto / 60 / 30 / kijelző saját) és a mért kijelző-frekvencia; a felbontás legkisebb lépcsője */
+  fs:(()=>{try{const f=S.set&&S.set.fps;return f==null?'a':+f}catch(e){return'a'}})(),cap:W.MOB&&MOB.fps?MOB.fps():60,hz:W.DLOG&&DLOG.P?+DLOG.P.hz||0:0,rm:W.Gov&&Gov.rsMin?Gov.rsMin():0};return o},
  caps(){const n=W.navigator||{},o={};
   o.dpr=W.devicePixelRatio||1;o.scr=(W.innerWidth||0)+'×'+(W.innerHeight||0);o.mem=n.deviceMemory||'?';o.cores=n.hardwareConcurrency||'?';
   o.standalone=!!(W.NAT&&NAT.app);o.vibrate=!!n.vibrate;o.wake=!!(n.wakeLock);o.sw=!!(n.serviceWorker&&n.serviceWorker.controller);o.apk=!!W.Capacitor;o.audio=!!(W.AudioContext||W.webkitAudioContext);
@@ -153,7 +155,8 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
    const act=e.active==='pixi'?'Pixi WebGL ('+e.present+')':e.state==='fail'?T('PixiJS nem indult – ok: ','PixiJS did not start – reason: ')+(e.reason||'?'):'PixiJS ('+T('állapot','state')+': '+e.state+')';
    out.push(T('Aktív','Active')+': '+act);
    if(e.slow)out.push(T('Pixi-beillesztés (csak mérés, nincs motorváltás)','Pixi compositing (measurement only, no engine switch)')+': '+T('átlag','avg')+' '+r1(e.slow.avg)+' ms / '+T('figyelmeztető határ','warning level')+' '+e.slow.lim+' ms · '+T('bemelegedés','warm-up')+' '+e.slow.warm+' · '+T('minták','samples')+' '+e.slow.n);
-   out.push(T('Képfrissítés','Frame rate')+': '+(e.half?T('Auto – 30 fps-es tartalék aktív','Auto – 30 fps fallback active'):T('60 fps','60 fps'))+' · '+T('felbontás-lépcső','resolution step')+' '+e.rs+' · 30 fps '+T('szint','level')+' '+e.lr);
+   const hz=e.hz>0?' ('+e.hz+' Hz)':'';/* v7.19 K0: eddig Auto módban is „60 fps” állt, pedig az Auto a kijelző saját frekvenciáján rajzol */
+   out.push(T('Képfrissítés','Frame rate')+': '+(e.half?T('Auto – 30 fps-es tartalék aktív','Auto – 30 fps fallback active'):e.fs==='a'||e.fs==null?(e.cap>0?T('Auto – '+e.cap+' fps-es korlát','Auto – '+e.cap+' fps cap'):T('Auto – a kijelző saját frekvenciáján','Auto – at the display rate')+hz):e.fs===0?T('kijelző saját','display native')+hz:e.fs===30?T('rögzített 30 fps','fixed 30 fps'):T('rögzített 60 fps','fixed 60 fps'))+' · '+T('felbontás-lépcső','resolution step')+' '+e.rs+(e.rm>0?' ('+T('legkisebb','lowest')+' '+e.rm+': '+T('natív tiltva, legfeljebb 2×','native blocked, at most 2×')+')':'')+' · 30 fps '+T('szint','level')+' '+e.lr);
    out.push(T('Nyugodt kép','Calm display')+': '+(e.calm?T('be','on'):T('ki','off')))}
   const gl=r.gl;if(gl)out.push(T('WebGL környezetvesztés','WebGL context loss')+': '+gl.lost+' · '+T('helyreállítás','restored')+': '+gl.gen+' · '+T('utolsó','last')+': '+DIAG.ago(gl.ago,lang));
   const x=r.tex;out.push('— '+T('Pixi textúramemória (BECSLÉS, nem mért érték)','Pixi texture memory (ESTIMATED, not measured)')+' —');
