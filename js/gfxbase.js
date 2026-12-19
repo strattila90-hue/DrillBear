@@ -19,7 +19,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   const me=new P.SimpleMesh(tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;return{me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord')}},
  part(P,k,ax,ay){const s=new P.Sprite(G0().sub('parts',D.PARTS[k]));s.anchor.set(ax,ay);s.pk=k;return s},
  build(P){const C=P.Container,r=new C(),S=G0();GBASE.r=r;GBASE.P=P;
-  GBASE.turf=GBASE.strip(P,S.T.turf);GBASE.rail=GBASE.strip(P,S.T.rail);r.addChild(GBASE.turf.me);r.addChild(GBASE.rail.me);
+  GBASE.turf=GBASE.strip(P,S.T.turf);GBASE.rail=GBASE.strip(P,S.T.rail);GBASE.road=GBASE.strip(P,P.Texture.WHITE);GBASE.road.me.visible=false;GBASE.roadT=null;r.addChild(GBASE.turf.me);r.addChild(GBASE.road.me);r.addChild(GBASE.rail.me);
   GBASE.B={};for(const k of BK){const s=new P.Sprite(P.Texture.WHITE);s.visible=false;GBASE.B[k]={s,key:-1,rt:null,m0:0,top:0,wm:1,hm:1};}
   r.addChild(GBASE.B.shed.s);GBASE.stock=new P.Sprite(P.Texture.WHITE);GBASE.stock.tint=S.hx(D.SHED.STOCK_C);r.addChild(GBASE.stock);
   r.addChild(GBASE.B.trafo.s);r.addChild(GBASE.B.ws.s);r.addChild(GBASE.B.tank.s);
@@ -44,6 +44,8 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  text(c,P,str,x,y,hm,fillC){const ppm=GBASE.ppm,t=new P.Text(str,{fontFamily:D.FONT,fontSize:Math.round(hm*ppm),fontWeight:'bold',fill:fillC||'#ffffff',stroke:'#1a1410',strokeThickness:Math.max(1,Math.round(hm*ppm*.12))});
   t.anchor.set(.5,.5);t.position.set(x,y);t.scale.set(1/ppm,1/ppm);c.addChild(t);return t},
  fWS(lit){return(c,P,m0,top)=>{const S=G0(),w=D.WS,X=m=>m-m0,Y=z=>top-z,x0=w.X0,pg=D.GAIN.panel;
+  /* v7.17: a festett műhelykép (render/scene.js), éjjel a fényréteggel; a felirat a kép fatábláján (HU/EN) */
+  if(W.SCN&&SCN.ws(c,P,X,Y,lit,(tx,ty,hm)=>GBASE.text(c,P,L('DRILL UP MŰHELY','DRILL UP WORKSHOP'),tx,ty,hm)))return;
   GBASE.pt(c,P,'chimney',X(x0+w.CHIM_X),Y(w.H),1);
   GBASE.tile(c,P,'brick',X(x0),Y(w.H),w.W,w.H,D.BRICK_M);
   const g=new P.Graphics(),M=new P.Matrix();M.scale(D.PANEL_M/(S.T.panel.width||256),D.PANEL_M/(S.T.panel.width||256));
@@ -85,6 +87,9 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
    v[o]=x;v[o+1]=y-up;v[o+2]=x;v[o+3]=y+dn;uv[o]=u;uv[o+1]=D.UV_EPS;uv[o+2]=u;uv[o+3]=vb-D.UV_EPS;if(y-up<ym)ym=y-up;if(y+dn>yb)yb=y+dn;if(mm>=m1){i++;break}}
   for(let j=i;j<N;j++){const o=j*4,p=(i-1)*4;v[o]=v[p];v[o+1]=v[p+1];v[o+2]=v[p+2];v[o+3]=v[p+3];uv[o]=uv[p];uv[o+1]=uv[p+1];uv[o+2]=uv[p+2];uv[o+3]=uv[p+3]}
   Sb.vb.update();Sb.ub.update();Sb.me.visible=true;if(yb>GBASE.yb)GBASE.yb=yb;return ym},
+ roadBand(V,hill,mL,mR,day){const R=W.SCNDATA&&SCNDATA.ROAD,Sb=GBASE.road,S=G0();if(!Sb)return;if(!R||!W.SCN||!SCN.ok('road')){Sb.me.visible=false;return}
+  if(!GBASE.roadT){const P=GBASE.P,t=P.Texture.from(SCN.I.road);if(t.baseTexture&&P.WRAP_MODES)t.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GBASE.roadT=t;Sb.me.texture=t;GBASE.roadN=S.hx(R.NIGHT)}
+  const th=R.M[1]*V.K,a=Math.max(mL,R.X[0]),b=Math.min(mR,R.X[1]);if(!(b>a)){Sb.me.visible=false;return}GBASE.band(Sb,V,hill,a,b,R.M[0],th*R.GND_V,th*(1-R.GND_V),1);Sb.me.tint=S.mix(GBASE.roadN,0xffffff,day)},
  // a talaj- és bázis-menet: true = a Pixi rajzolta (a C2D fűszegély, épületszerkezet, vágány, vonat és fenyők kimarad)
  ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r)return false;const K=V.K||10,Ys=V.Ys,rx=V.rx;
   if(!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys+D.TURF_M[1]*K<0||Ys-20*K>V.h)return false;
@@ -97,6 +102,8 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   // talaj
   const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);
   top=Math.min(top,y1);
+  // v7.17: földút a bázis előtt (render/scene.js képe; amíg nincs meg, nincs út)
+  GBASE.roadBand(V,hill,mL,mR,day);
   // vágány
   const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);
   void y2;

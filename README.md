@@ -74,6 +74,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.17 – Painted scene pictures
+
+- The workshop is a painted building; at night its four windows and the brass lamp above the door glow, and the sign still reads in your language.
+- New sky details: a mining skyline in the middle distance, painted clouds and a soft star field at night (the stars do not twinkle).
+- Tunnels show stone walls with wooden and iron bracing instead of a flat dark fill, fixed to the world as you drive.
+- A dirt road runs in front of the base, and panels and dialogs have a brass frame with a plain dark inside.
+- All new pictures are cached for offline play.
+
 ## v7.16 – Pre-baked surface and depot, frozen upgrades, painted relics
 
 - The surface is much cheaper to draw: the sky band, the hills and the base buildings with the station are drawn once into fixed-width tiles and reused every frame, and the surface lighting pass is gone. In the software-GPU test the surface went from about 35 ms to under 5 ms per frame.

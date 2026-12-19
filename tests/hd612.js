@@ -21,5 +21,5 @@ t('lánctalp: a felszínen a behúzott zuhanófék nem húzza be a futóművet (
 t('teljesítmény: kisebb világpuffer (0,75 / 1 / 1,15×); lassú telefonon automatikus 30 fps, a szabályozó a munkaidőt méri',()=>{const g=boot(),D=g.sb.THEMEDATA,M=g.sb.MOB,G=g.sb.Gov,S=g.T.S;eq(D.PIX_Q.join(),'0.75,1,1.15');ok(D.MAX_BUF_PX<=8e5);
  S.set.fps=undefined;G.mode='a';G.lr=0;eq(M.fps(),60);G.lr=1;eq(M.fps(),30);ok(M.half());S.set.fps=60;eq(M.fps(),60,'kézi 60 fps marad');S.set.fps=undefined;G.mode=1;eq(M.fps(),60,'kézi minőségnél nincs');
  ok(/if\(hf0&&pf0&&window\.Gov\)Gov\.frame\(Math\.max\(8,\(pf0\.now\(\)-t00\)\*1\.3\)\)/.test(rd('index.html')))});
-t('verzió: VER 7.16, sw gyorsítótár v230 (v7.16 kiadás: felszín és depó előre sütve, befagyasztott fejlesztések, festett relikviaképek)',()=>{ok(/VER='7\.16'/.test(rd('index.html')));ok(/V='drillup-v230'/.test(rd('sw.js')))});
+t('verzió: VER 7.17, sw gyorsítótár v231 (v7.17 kiadás: festett jelenetképek – műhely, égbolt, csillagok, járatfal, út, panelkeret)',()=>{ok(/VER='7\.17'/.test(rd('index.html')));ok(/V='drillup-v231'/.test(rd('sw.js')))});
 };
