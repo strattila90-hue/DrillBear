@@ -42,5 +42,19 @@ t('bekötés: a mentés mérete (Save.len), a tartalék vászon (WCH.pn), a fén
  const dl=rd('js/dlog.js');ok(/if\(t-P\.sn>=D\.SNAP_MS\)DLOG\.snap\('',t\)/.test(dl));ok(/SNAP_MS:60000/.test(dl));
  ok(sb.DLOG.C.ST_TN>sb.DLOG.C.RGT,'új kódok a meglévők után')});
 
+t('vászon-nyilvántartás: élő vásznak, képpontok (MP), új vásznak az előző állapotkép óta; a halottak helyben kiesnek; JS-memória',()=>{
+ const{sb,S,D}=mk();const R=D.CVR;ok(R&&Array.isArray(R.refs),'DLOG.CVR');S.tn=[];
+ const live=(w,h)=>{const o={width:w,height:h};return{deref:()=>o}},dead={deref:()=>undefined};
+ R.on=true;R.refs.length=0;R.made=10;R.last=4;R.refs.push(live(512,512),dead,live(128,128),live(0,0),dead);
+ const c=D.cvs();eq(c[0],3);eq(c[1],512*512+128*128);eq(R.refs.length,3,'a halottak kiestek');
+ sb.performance=sb.performance||{};const om=sb.performance.memory;sb.performance.memory={usedJSHeapSize:50*1048576,jsHeapSizeLimit:512*1048576};
+ D.snap('',5);const h=lines(sb,false).join('\n'),e=lines(sb,true).join('\n');sb.performance.memory=om;
+ ok(/vásznak: élő 3, összesen 0\.30? MP/.test(h),h.slice(-500));ok(/új vásznak: 6 az előző állapotkép óta, 10 a felvétel eleje óta/.test(h));eq(R.last,10);
+ ok(/canvases: 3 alive, 0\.30? MP in total/.test(e));ok(/new canvases: 6 since the previous snapshot, 10 since the recording started/.test(e));
+ ok(/JS-memória 50 MB \(korlát 512 MB\)/.test(h)||!sb.performance.memory,h.slice(-300));
+ R.on=false;const n0=(sb.DLOG.text(false).match(/vásznak: élő/g)||[]).length;D.snap('',6);eq((sb.DLOG.text(false).match(/vásznak: élő/g)||[]).length,n0,'nyilvántartás nélkül nincs vászon-sor');
+ const dl=rd('js/dlog.js');ok(/Document\.prototype\.createElement=function/.test(dl));ok(/new W\.WeakRef\(e\)/.test(dl),'gyenge hivatkozás: nem tartja életben a vásznat');
+ const ix=rd('index.html');ok(ix.indexOf('js/dlog.js')>0&&ix.indexOf('js/dlog.js')<ix.indexOf('js/wchunk.js'),'a dlog.js a vásznat készítő modulok előtt töltődik')});
+
 t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
 };

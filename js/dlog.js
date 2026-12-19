@@ -20,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -60,6 +60,10 @@ MSG[C_.ST_CH]=['   · sütött darabok: mélyben (A+B) {a}, felszín közelében
 MSG[C_.ST_SV]=['   · mentés {a} KB, tartalék darab-vászon {b}','   · save {a} KB, spare chunk canvases {b}'];
 MSG[C_.ST_FX]=['   · részecskék {a}, fények {b}, időjárás: {s}','   · particles {a}, lights {b}, weather: {s}'];
 MSG[C_.ST_POS]=['   · gép x {a} m, mélység {b} m, {s}','   · machine x {a} m, depth {b} m, {s}'];
+/* v7.19 K0: a lassú állapot az app újraindításával megszűnik (telefonos mérés) – a futó appban halmozódik fel. A vásznak élete és a JS-memória: */
+MSG[C_.ST_CV]=['   · vásznak: élő {a}, összesen {b} MP','   · canvases: {a} alive, {b} MP in total'];
+MSG[C_.ST_CVN]=['   · új vásznak: {a} az előző állapotkép óta, {b} a felvétel eleje óta','   · new canvases: {a} since the previous snapshot, {b} since the recording started'];
+MSG[C_.ST_HEAP]=['   · JS-memória {a} MB (korlát {b} MB)','   · JS memory {a} MB (limit {b} MB)'];
 const WXL=Object.freeze(['napsütés/sun','eső/rain','vihar/storm','havazás/snow']);
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
@@ -139,7 +143,9 @@ const DLOG={C:Object.freeze(C_),N,
   let np=-1;try{if(typeof pr!=='undefined'&&pr)np=pr.length}catch(e){np=-1}
   let B=null;try{B=typeof DBG!=='undefined'?DBG:W.DBG}catch(e){B=null}const X_=W.HWX;let wx=-1;if(X_&&typeof X_.cur==='number')wx=X_.nxt>=0&&X_.f>.5?X_.nxt:X_.cur;
   DLOG.add(C_.ST_FX,np,B&&B.ltn>=0?B.ltn:-1,wx>=0&&wx<4?WXL[wx]:'-');
-  let sb=false;try{sb=!!(W.SBX&&SBX.on())}catch(e){sb=false}DLOG.add(C_.ST_POS,Math.round(+S_.x||0),Math.round(+S_.depth||0),sb?'sandbox':'normál mód/normal mode')},
+  let sb=false;try{sb=!!(W.SBX&&SBX.on())}catch(e){sb=false}DLOG.add(C_.ST_POS,Math.round(+S_.x||0),Math.round(+S_.depth||0),sb?'sandbox':'normál mód/normal mode');
+  const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made}
+  let hm=null;try{hm=W.performance&&W.performance.memory}catch(e){hm=null}if(hm&&hm.usedJSHeapSize>0)DLOG.add(C_.ST_HEAP,Math.round(hm.usedJSHeapSize/1048576),Math.round((hm.jsHeapSizeLimit||0)/1048576),'')},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
  P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
@@ -172,6 +178,14 @@ const DLOG={C:Object.freeze(C_),N,
 };
 DLOG.add(C_.START,0,0,'');
 W.DLOG=DLOG;
+/* v7.19 K0: vászon-nyilvántartás – minden létrehozott <canvas> és OffscreenCanvas gyenge hivatkozással (WeakRef); csak létrehozáskor fut
+   (képkockánként nem), az állapotkép (60 mp) számolja össze az élőket és a képpontjaikat. A dlog.js a rajzoló modulok előtt töltődik be. */
+const CVR=DLOG.CVR={refs:[],made:0,last:0,on:false};
+try{if(typeof W.WeakRef==='function'&&W.Document&&W.Document.prototype&&W.Document.prototype.createElement){const ce=W.Document.prototype.createElement;
+ W.Document.prototype.createElement=function(t,o){const e=ce.apply(this,arguments);try{if(typeof t==='string'&&(t==='canvas'||t.toLowerCase()==='canvas')){CVR.made++;CVR.refs.push(new W.WeakRef(e))}}catch(x){}return e};CVR.on=true;
+ if(typeof W.OffscreenCanvas==='function'){const OC=W.OffscreenCanvas,F=function(w,h){const c=new OC(w,h);try{CVR.made++;CVR.refs.push(new W.WeakRef(c))}catch(x){}return c};F.prototype=OC.prototype;W.OffscreenCanvas=F}}}catch(e){CVR.on=false}
+/* élő vásznak és képpontjaik; a tömb helyben tömörödik (nincs új tömb) */
+DLOG.cvs=()=>{const r=CVR.refs;let n=0,px=0,k=0;for(let i=0;i<r.length;i++){const v=r[i].deref();if(!v)continue;r[k++]=r[i];n++;const p=(v.width|0)*(v.height|0);if(p>0)px+=p}r.length=k;return[n,px]};
 if(W.addEventListener){try{W.addEventListener('error',e=>{try{DLOG.err((e&&e.message||'error')+' @'+((e&&e.filename||'').split('/').pop())+':'+(e&&e.lineno))}catch(x){}});
  W.addEventListener('unhandledrejection',e=>{try{DLOG.err('promise: '+String(e&&e.reason).slice(0,100))}catch(x){}})}catch(e){}}
 const doc=W.document;let hid=0;
