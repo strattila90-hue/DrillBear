@@ -58,7 +58,7 @@ t('v7.16 F3 K1/K4: felszíni épületek, labor és depó fül befagyasztva (szin
  const en=sb.I18N_DICT;for(const k of['LOCK','TAG','RIG'])ok(typeof en[F.TXT[k]]==='string'&&en[F.TXT[k]].length>3,'EN: '+k);
  const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('data/freeze.js')&&sw.includes('data/freeze.js'))});
 t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi út, kulcs, LRU-hely, képkockánként legfeljebb egy sütés, foglalásmentes rajz; listák',()=>{
- const g=boot(),sb=g.sb,B=sb.SBK,C=sb.GSDATA.SBAKE;ok(B&&B.on&&C);ok(C.ZONE[0]<C.ZONE[1]&&C.K_REF>0&&C.MAX_T>=2&&C.TILE_PX>=64&&C.TOL>0);
+ const g=boot(),sb=g.sb,B=sb.SBK,C=sb.GSDATA.SBAKE;ok(B&&B.on&&C);ok(C.ZONE[0]<C.ZONE[1]&&C.K_REF>0&&C.MAX_T>=2&&C.TILE_M>0&&C.TILE_M*C.K_REF*3<=2048&&C.TOL>0);
  const V={K:C.K_REF,rx:60,cx:180,w:360,day:1,Ys:300,zo:1};const x={drawImage(){},fillRect(){}};
  eq(B.ground(null,V,false),false,'nincs vászon');eq(B.ground(x,null,false),false,'nincs nézet');
  B.on=false;eq(B.ground(x,V,false),false,'A/B: régi út');eq(B.act,false);B.on=true;
@@ -66,15 +66,16 @@ t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi 
  const V3=Object.assign({},V,{rx:C.ZONE[0]});eq(B.ground(x,V3,false),false,'zóna bal szélén: régi út');
  const V4=Object.assign({},V,{rx:C.ZONE[1]});eq(B.ground(x,V4,false),false,'zóna jobb szélén: régi út');ok(!B.act);
  // kulcs: napszak-lépcső és nyelv szerint változik, egész szám
- const k0=B.key(0),k1=B.key(31);ok(Number.isInteger(k0)&&Number.isInteger(k1)&&k0!==k1,'napszak');ok(Number.isFinite(B.key(NaN|0)));
+ const k0=B.key();ok(Number.isInteger(k0)&&k0>=0,'szerkezeti kulcs');g.sb.I18N&&(g.sb.I18N.lang='en');ok(B.key()!==k0,'nyelvváltás: új kulcs');g.sb.I18N&&(g.sb.I18N.lang='hu');
+ B.k=2;ok(B.old({dq:3,k:2},4),'más napszak-lépcső: elavult');ok(!B.old({dq:3,k:2.05},3),'kis nagyításeltérés: jó');ok(B.old({dq:3,k:2.6},3),'nagy nagyításeltérés: elavult');
  // LRU-hely
- B.T.length=0;for(let i=0;i<3;i++)B.T.push({i:-1,key:-1,use:i+1});B.T[1].i=5;ok(B.slot(5)===B.T[1],'meglévő');ok(B.slot(9)===B.T[0],'legrégebben használt');
- B.drop();ok(B.T.every(o=>o.i===-1&&o.key===-1));B.T.length=0;
+ B.T.length=0;for(let i=0;i<3;i++)B.T.push({i:-1,hk:-1,dq:-1,k:0,use:i+1});B.T[1].i=5;ok(B.slot(5)===B.T[1],'meglévő');ok(B.slot(9)===B.T[0],'legrégebben használt');
+ B.drop();ok(B.T.every(o=>o.i===-1&&o.hk===-1));B.T.length=0;
  // sík zóna domb nélkül
  ok(B.isFlat()===true||B.isFlat()===false);
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surfbake.js','utf8'),gd=src.slice(src.indexOf(' ground(x,V,hill)'),src.indexOf('W.SBK='));
  ok(!/`|=>|\bnew\b|\[\]|\.push\(|function/.test(gd),'ground(): nincs foglalás');
- ok(/budget=1/.test(gd)&&/if\(budget>0\)\{budget--;/.test(gd),'képkockánként legfeljebb egy sütés');
+ ok(/budget=1/.test(gd)&&/if\(budget>0\)\{budget--;/.test(gd),'képkockánként legfeljebb egy sütés');ok(/SBK\.twm=C\.TILE_M/.test(gd)&&!/SBK\.drop\(\)/.test(gd),'nagyításváltáskor nem dob el csempét (a régi rajzol, amíg az új elkészül)');
  const gb=fs.readFileSync(__dirname+'/../js/gfxbase.js','utf8');ok(/if\(W\.SBK&&SBK\.ground\(x,V,hill\)\)\{S\.gOn=true;return true\}/.test(gb)&&/lay\(V,hill\)\{/.test(gb),'bekötés: GBASE.ground előbb a sütött utat próbálja');
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('<script src="render/surfbake.js"></script>')&&sw.includes("'render/surfbake.js'"));
  ok(/\['SBK','ground'\]/.test(fs.readFileSync(__dirname+'/../js/fprof.js','utf8')))});

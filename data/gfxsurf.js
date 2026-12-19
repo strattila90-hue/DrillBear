@@ -44,9 +44,9 @@ W.GSDATA=F({
  LIT_WIN:'#ffd070',LIT_DOOR:'#ffe0a0',NIGHT_K:.45,NIGHT_K_MET:.2,// a C2D éjszakai fátyla a műhelyfalon (.45·(1−nappal))
  // vonat (depot.js oldalnézete): kocsi 3,4 m, mozdony 1,3× hosszabb, a kerék alja a vágány fölött
  // v7.16 F3b: a bázis sávjának 2D csempéi (render/surfbake.js): zóna (m; fenyő nélküli sáv), a látható tartomány a zóna széleitől
- // ennyi méterre maradjon (a szomszéd fenyők miatt), csempe-szélesség (eszköz-px), csempék száma, nagyítás-tűrés, ég- és talajtartalék (m),
+ // ennyi méterre maradjon (a szomszéd fenyők miatt), csempe-szélesség (m, a nagyítástól független), csempék száma, nagyítás-tűrés, ég- és talajtartalék (m),
  // a vonatképek fölötti tartalék a rakománynak (a kocsi magasságának arányában); K_REF: a világ px/m-e (index.html K)
- SBAKE:F({ZONE:F([-54,280]),EDGE_M:F([4,5]),MARGIN_PX:20,K_REF:10,TILE_PX:512,MAX_T:8,TOL:.08,UP_M:30,DN_M:2,UP_PAD:.5,TR_TOP:.5}),
+ SBAKE:F({ZONE:F([-54,280]),EDGE_M:F([4,5]),MARGIN_PX:20,K_REF:10,TILE_M:20,MAX_T:8,TOL:.08,UP_M:30,DN_M:2,UP_PAD:.5,TR_TOP:.5}),
  // v7.16 F4: olajtartály az SG-3 fúróállomás mellett (m): középvonal, átmérő, palásttest-magasság, kupola, talapzat; cső a kútfejhez (z, vastagság),
  // töltőkar a vágány fölé; F5: a depólánc a meglévő épületek mögött, fizikai sorrendben: rakodógép -> garat -> szalag -> konténerudvar -> daru -> kocsik -> mozdony
  OIL:F({X:49,D:3.4,H:5,DOME:.5,BASE:F([.3,.4]),C:'#9aa0a6',BAND:F([1.4,3.6]),BAND_C:'#c99a2e',RIB_C:'#6d7278',LAD:F([1.2,.35]),
