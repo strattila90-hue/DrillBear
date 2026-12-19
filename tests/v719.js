@@ -96,5 +96,29 @@ t('diagnosztika: a „Képfrissítés” sor a valós beállítást mutatja (Aut
  const dg=rd('js/diag.js');ok(/Auto – a kijelző saját frekvenciáján/.test(dg)&&/Auto – at the display rate/.test(dg));ok(/fps-es korlát/.test(dg)&&/cap:W\.MOB&&MOB\.fps\?MOB\.fps\(\)/.test(dg),'a tényleges korlát a MOB.fps()-ből');ok(/rögzített 60 fps/.test(dg)&&/fixed 60 fps/.test(dg));
  ok(!/T\('60 fps','60 fps'\)/.test(dg),'a régi, mindig 60-at mondó felirat eltűnt');ok(/natív tiltva, legfeljebb 2×/.test(dg))});
 
+/* v7.19 K0, 2. kör (tulajdonosi jóváhagyás): az (f) nem olvas vissza a játéktér-vászonról; a mérések a naplóban; vászon-újraépítő gomb */
+t('(f) öblítés: a játéktér-vászonról nincs getImageData – 1×1-es segédvásznon át olvas (a kivárás megmarad)',()=>{
+ const{sb}=mk(),F=sb.FPR,c={w:0,d:0,g:0};const cv={width:10,height:10};F.fx={canvas:cv,getImageData:()=>{c.w++}};
+ F.sx={drawImage:(v,...a)=>{c.d++;eq(v,cv);eq(a.join(),'0,0,1,1,0,0,1,1')},getImageData:()=>{c.g++}};
+ F.flush();F.flush();eq(c.w,0,'a játéktér-vásznat nem olvassa vissza');eq(c.d,2);eq(c.g,2);
+ F.fx={getImageData:()=>{c.w++}};F.flush();eq(F.fx,null,'vászon nélkül kikapcsol');eq(c.w,0);
+ const fp=rd('js/fprof.js');ok(/willReadFrequently:true/.test(fp));ok(!/FPR\.fx\.getImageData/.test(fp))});
+
+t('a Diagnosztika méréseinek indulása, vége és megszakítása a naplóban (melyik mérés, HU/EN)',()=>{
+ const{sb}=mk(),D=sb.DLOG,G=sb.DIAG;sb.requestAnimationFrame=()=>1;sb.cancelAnimationFrame=()=>{};
+ ok(G.arm('gpu'));G.begin(1000);ok(/Diagnosztika: mérés indul – \(e\) GPU-bontás \/ \(e\) GPU breakdown/.test(D.text(false)),D.text(false).slice(-300));
+ G.finish(93000);ok(/Diagnosztika: mérés vége – \(e\) GPU-bontás .*\(\d+(\.\d+)? fps, \d+ képkocka\)/.test(D.text(false)),D.text(false).slice(-300));
+ ok(/Diagnostics: measurement ends – \(e\) GPU-bontás \/ \(e\) GPU breakdown/.test(D.text(true)));
+ ok(G.arm('flush'));G.cancel();ok(/Diagnosztika: mérés megszakítva – \(f\) öblítő bontás/.test(D.text(false)));
+ const n=D.n;G.cancel();eq(D.n,n,'nem futó mérés megszakítása nem ír')});
+
+t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket, fúrás nézetben a látható vásznat is újraépíti; naplózza; automatikusan nem fut',()=>{
+ const{g,sb}=mk(),D=sb.DLOG,G=sb.DIAG,vm=require('vm');let fl=0;const of=sb.THEME.flush;sb.THEME.flush=()=>{fl++;of()};
+ vm.runInContext('tab=0',sb);const w=G.rebuild();eq(fl,1);eq(sb.THEME.buf,null);eq(w,true,'fúrás nézetben a #cv is');
+ ok(/Diagnosztika: játéktér-vászon újraépítve \(világpuffer, effekt-pufferek, látható vászon/.test(D.text(false)),D.text(false).slice(-200));
+ vm.runInContext('tab=3',sb);eq(G.rebuild(),false);ok(/újraépítve \(világpuffer, effekt-pufferek \/ world buffer, effect buffers\)/.test(D.text(false)));vm.runInContext('tab=0',sb);sb.THEME.flush=of;
+ const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
+ eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
+
 t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
 };

@@ -37,7 +37,12 @@ const SELF=new Float64Array(C.MAXS*2),// [helyzet*MAXS + egység] saját idő (m
  ST=new Float64Array(C.DEPTH),CH=new Float64Array(C.DEPTH),SL=new Int32Array(C.DEPTH);
 const FPR={on:false,fl:false,fx:null,topN:0,/* v7.16: a jelentés hossza mérő szkriptből bővíthető *//* v7.16 öblítő mód (fl): minden egység határán a világ-vászon felgyűlt rajzmunkája kivárásra kerül (1 képpont visszaolvasás), így az egység a saját GPU-idejét is tartalmazza – csak mérésre, a játék sebességét rontja */C,SELF,FR,JF,IV,JS,HK,NP,MX,names:[],sp:0,b:0,lt:0,top:0,ns:0,PART:-1,res:null,
  undo:[],// [cél, kulcs, eredeti, burkoló] négyesek – csak start/stop (nem képkockánként)
- flush(){try{FPR.fx.getImageData(0,0,1,1)}catch(e){FPR.fx=null}},
+ /* v7.19 K0: a játéktér-vászonról nem olvas vissza közvetlenül – a 2026-12-19-i telefonos naplóban az (f) ismételt getImageData-hívásai után a
+    játéktér tartósan lassú maradt (a böngésző a visszaolvasott vásznat grafikus gyorsítás nélkülire teheti). Egy 1×1-es segédvászonra másol egy
+    képpontot, és azt olvassa vissza: a felgyűlt rajzmunka kivárása megmarad, a visszaolvasás a segédvásznat éri */
+ sx:null,
+ scr(){if(!FPR.sx){const d=W.document;if(!d||!d.createElement)return null;const c=d.createElement('canvas');c.width=c.height=1;FPR.sx=c.getContext('2d',{willReadFrequently:true})}return FPR.sx},
+ flush(){try{const s=FPR.scr(),v=FPR.fx&&FPR.fx.canvas;if(!s||!v){FPR.fx=null;return}s.drawImage(v,0,0,1,1,0,0,1,1);s.getImageData(0,0,1,1)}catch(e){FPR.fx=null}},
  now(){const p=W.performance;return p&&p.now?p.now():Date.now()},
  slot(nm){let i=FPR.names.indexOf(nm);if(i>=0)return i;if(FPR.ns>=C.MAXS)return C.MAXS-1;i=FPR.ns++;FPR.names[i]=nm;return i},
  // ---- képkockánként (csak aktív mérés alatt): számok, előre lefoglalt tömbök ----

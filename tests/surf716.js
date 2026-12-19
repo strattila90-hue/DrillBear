@@ -19,9 +19,9 @@ t('a world.sky esemény objektuma képkockánként ugyanaz (nincs objektum-liter
  const g=boot(),K=g.sb.SKB;ok(K.SKV&&typeof K.SKV==='object');let seen=null,same=true;g.sb.HK=g.sb.HK||{};
  const h=V=>{if(seen&&seen!==V)same=false;seen=V};vm.runInContext('on',g.sb)('world.sky',h);g.engineOn();g.frames(20);ok(seen===K.SKV,'SKV');ok(same,'ugyanaz')});
 t('öblítő mérés: bekapcsolva minden egység határán 1 képpont visszaolvasás, kikapcsolva egy sem',()=>{
- const g=boot(),F=g.sb.FPR;let n=0;F.fx={getImageData(){n++}};F.fl=true;F.on=true;F.enter(F.slot('teszt'));F.leave();F.on=false;eq(n,2);
+ const g=boot(),F=g.sb.FPR;let n=0;/* v7.19 K0: a visszaolvasás egy 1×1-es segédvászonról (F.sx), nem a játéktér-vászonról */F.sx={drawImage(){},getImageData(){n++}};F.fx={canvas:{},getImageData(){throw new Error('a játéktér-vásznat nem olvashatja')}};F.fl=true;F.on=true;F.enter(F.slot('teszt'));F.leave();F.on=false;eq(n,2);
  F.fl=false;n=0;F.on=true;F.enter(F.slot('teszt'));F.leave();F.on=false;eq(n,0);
- F.fl=true;F.fx={getImageData(){throw new Error('x')}};F.on=true;F.enter(F.slot('teszt'));F.leave();F.on=false;ok(F.fx===null,'hibánál kikapcsol');F.fl=false});
+ F.fl=true;F.sx={drawImage(){throw new Error('x')},getImageData(){}};F.on=true;F.enter(F.slot('teszt'));F.leave();F.on=false;ok(F.fx===null,'hibánál kikapcsol');F.fl=false});
 t('a felszín menetei külön mért egységek; a sütött ég az sw.js és az index.html listáján',()=>{
  const fs=require('fs'),R=__dirname+'/../';const f=fs.readFileSync(R+'js/fprof.js','utf8');ok(/\['SKB','sky'\]/.test(f)&&/\['GBASE','ground'\]/.test(f)&&/\['GSITE','hook'\]/.test(f));
  ok(fs.readFileSync(R+'sw.js','utf8').includes("'render/skybake.js'"));ok(fs.readFileSync(R+'index.html','utf8').includes('<script src="render/skybake.js"></script>'))});

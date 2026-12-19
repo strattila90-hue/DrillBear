@@ -20,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -31,6 +31,11 @@ MSG[C_.HITCH]=['Akadás: {a} ms-os képkocka{b}','Hitch: {a} ms frame{b}'];
 MSG[C_.FPS]=['Fps-esés: {a} fps (1 mp átlag, cél {b}){s}','Fps drop: {a} fps (1 s average, target {b}){s}'];
 MSG[C_.RS]=['Felbontás-lépcső: {b} -> {a}','Resolution step: {b} -> {a}'];
 /* v7.19 K0: induláskor és változáskor – a kijelző DPR-je és a felbontás-szabályozó legkisebb lépcsője (1 = legfeljebb 2×, 0 = natív) */
+/* v7.19 K0: a Diagnosztika mérései a naplóban – melyik mérés és mikor (az (f) visszaolvasása a 2026-12-19-i naplóban összemosódott egy összeomlással) */
+MSG[C_.DGB]=['Diagnosztika: mérés indul – {s}','Diagnostics: measurement starts – {s}'];
+MSG[C_.DGE]=['Diagnosztika: mérés vége – {s} ({a} fps, {b} képkocka)','Diagnostics: measurement ends – {s} ({a} fps, {b} frames)'];
+MSG[C_.DGX]=['Diagnosztika: mérés megszakítva – {s}','Diagnostics: measurement cancelled – {s}'];
+MSG[C_.DGR]=['Diagnosztika: játéktér-vászon újraépítve ({s})','Diagnostics: world canvas rebuilt ({s})'];
 MSG[C_.RSCAP]=['Felbontás-felső határ: legkisebb lépcső {a}, DPR {s}','Resolution cap: lowest step {a}, DPR {s}'];
 MSG[C_.LR]=['Takarékos szint (Auto képfrissítésnél 30 fps): {b} -> {a}','Saver level (30 fps with automatic frame rate): {b} -> {a}'];
 MSG[C_.Q]=['Grafikai minőség: {b} -> {a}','Graphics quality: {b} -> {a}'];
@@ -66,6 +71,7 @@ MSG[C_.ST_POS]=['   · gép x {a} m, mélység {b} m, {s}','   · machine x {a} 
 MSG[C_.ST_CV]=['   · vásznak: élő {a}, összesen {b} MP','   · canvases: {a} alive, {b} MP in total'];
 MSG[C_.ST_CVN]=['   · új vásznak: {a} az előző állapotkép óta, {b} a felvétel eleje óta','   · new canvases: {a} since the previous snapshot, {b} since the recording started'];
 MSG[C_.ST_HEAP]=['   · JS-memória {a} MB (korlát {b} MB)','   · JS memory {a} MB (limit {b} MB)'];
+const DGN=Object.freeze({quick:'gyors mérés / quick test',depot:'(a) depó / (a) depot',reopen:'(b) újranyitás / (b) reopen',play:'(c) tartós játék / (c) sustained play',gpu:'(e) GPU-bontás / (e) GPU breakdown',flush:'(f) öblítő bontás / (f) flushed breakdown'});
 const WXL=Object.freeze(['napsütés/sun','eső/rain','vihar/storm','havazás/snow']);
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
@@ -137,6 +143,8 @@ const DLOG={C:Object.freeze(C_),N,
   bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
  setHTML(){return '<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="DLOG.show()">{i:clip} Diagnosztikai napló (megnyitás, másolás)</button>'},
  /* v7.19 K0: állapotkép (ritka: 60 mp-enként és eseménykor) – a járatlista egyszeri bejárása, foglalás nélkül; tag: állandó szöveg */
+ /* v7.19 K0: a Diagnosztika hívja (nem képkockánként): k = 'b' indul, 'e' vége, 'x' megszakítva, 'r' vászon-újraépítés */
+ diag(k,mode,a,b){const n=DGN[mode]||'?';if(k==='b')DLOG.add(C_.DGB,0,0,n);else if(k==='e')DLOG.add(C_.DGE,+a||0,+b||0,n);else if(k==='x')DLOG.add(C_.DGX,0,0,n);else if(k==='r')DLOG.add(C_.DGR,0,0,mode==='w'?'világpuffer, effekt-pufferek, látható vászon / world buffer, effect buffers, visible canvas':'világpuffer, effekt-pufferek / world buffer, effect buffers')},
  snap(tag,t){const P=DLOG.P;P.sn=t>0?t:now();const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
   const tn=Array.isArray(S_.tn)?S_.tn:null;let n=0,len=0;if(tn)for(let i=0;i<tn.length;i++){const g=tn[i];if(!g)continue;n++;const d=Math.abs(g[2]-g[0])+Math.abs(g[3]-g[1]);if(d>0&&isFinite(d))len+=d}
   DLOG.add(C_.ST_TN,n,Math.round(len),tag||'');
