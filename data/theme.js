@@ -292,9 +292,10 @@ W.THEMEDATA=Object.freeze({
   COP:Object.freeze(['#6a3418','#b8622c','#e8a060','#ffd8a0']),// réz: árnyék, alap, fény, csillanás
   BRS:Object.freeze(['#5a4410','#b08a2a','#e6c45a','#fff0b0']),// sárgaréz
   IRON:'#2a2622',
-  DOME:Object.freeze([-9.75,-1.95,.46]),// gőzdóm: középpont x, talp y, sugár
-  STACKS:Object.freeze([Object.freeze([-9.95,-2.35,-3.15,.11]),Object.freeze([-9.5,-2.35,-2.95,.09])]),// kémények: x, alj, tető, félszélesség
-  PIPE:Object.freeze([-9.3,-2.12,-6.05,-1.7,.08]),// sárgaréz gőzcső: kezdet x, magasság y, vég x, leágazás alja y, félvastagság
+  DOME:Object.freeze([-9.75,-1.73,.46]),// gőzdóm: középpont x, talp y (v7.16: a festett test tetején, -1,73), sugár
+  STACKS:Object.freeze([Object.freeze([-9.95,-2.13,-2.93,.11]),Object.freeze([-9.5,-2.13,-2.73,.09])]),// kémények: x, alj, tető, félszélesség
+  PIPE:Object.freeze([-9.3,-1.81,-6.05,-1.7,.08]),// v7.16: a cső a tetőn fekszik (−1,81 + 0,08 = −1,73)
+  // sárgaréz gőzcső: kezdet x, magasság y, vég x, leágazás alja y, félvastagság
   FLANGE:1.05,                  // karimák távolsága a csövön (m)
   RIVET:Object.freeze([-13,-6,.38,-1.78,1.18,.045]),// szegecssorok: x-tól, x-ig, lépés, felső y, alsó y, sugár
   WIN:Object.freeze([-9.05,-1.15,3.05,.9]),// kabinablakok együtt (x, y, szélesség, magasság)

@@ -33,8 +33,14 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  // a 8 végleges kép betöltése (egyszer); hiányzó fájlnál a gép a Canvas2D rajz marad
  load(){const P=GMACH.P;if(!P||typeof W.Image!=='function'||GMACH.loading||GMACH.real)return 0;let n=0;
   for(let i=0;i<NK;i++){const k=KEYS[i],im=new W.Image();n++;GMACH.loading++;
-   im.onload=()=>{GMACH.loading--;try{const e=GMACH.T[k];if(e.real)return;e.tex=GMACH.mk(P,im,!!D.REPEAT[k]);e.src=im;e.real=true;GMACH.real++;GMACH.ver++}catch(err){}};
+   im.onload=()=>{GMACH.loading--;try{const e=GMACH.T[k];if(e.real)return;e.tex=GMACH.mk(P,im,!!D.REPEAT[k]);e.src=im;e.real=true;GMACH.real++;GMACH.ver++;GMACH.clipTrim()}catch(err){}};
    im.onerror=()=>{GMACH.loading--};im.src=D.DIR+D.FILES[k]}return n},
+ /* v7.16: a díszítés (rézcsövek, sínek, konzolok) csak a festett test sziluettjén belül látszik – a csuklós szakasz keskenyebb
+    derekán, a vágófej fölött és alul eddig kilógott a testből. Egyszer, betöltéskor: díszítés × a test alfája (destination-in). */
+ clipTrim(){const b=GMACH.T.body,t=GMACH.T.trim,d=W.document;if(!b||!t||!b.real||!t.real||t.clip||!GMACH.P||!d||!d.createElement)return false;
+  const w=t.src.width|0,h=t.src.height|0;if(w<2||h<2)return false;const c=d.createElement('canvas');c.width=w;c.height=h;const g=c.getContext&&c.getContext('2d');if(!g)return false;
+  g.drawImage(t.src,0,0);g.globalCompositeOperation='destination-in';g.drawImage(b.src,0,0,w,h);g.globalCompositeOperation='source-over';
+  t.tex=GMACH.mk(GMACH.P,c,false);t.src=c;t.clip=true;GMACH.ver++;return true},
  ready(){return GMACH.real>=NK},
  // a képek a Dioráma TBM-gépet ábrázolják (VART második készlet + TBM forma)
  form(){return!!(W.VART&&VART.ok&&VART.ok()&&VART.ok2&&VART.ok2()&&W.TBM&&TBM.on&&TBM.on())},

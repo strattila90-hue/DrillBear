@@ -56,8 +56,11 @@ const TBM={u:1,cu:1,lt:0,
   // kiürítő garat: fúráskor kihulló kőzet a farokból
   if(run){for(let i=0;i<10;i++){const t=((ts/1000*1.1+h(i)*1.7)%1),px=-13.5-t*1.3,py=.78+t*t*.9+(h(i+2)-.5)*.25;x.globalAlpha=1-t*.7;x.fillStyle=i%3?col:'#4a3c2c';const z=.08+h(i+4)*.1;x.fillRect(px-z/2,py-z/2,z,z)}x.globalAlpha=1}},
  // motortér: behúzva a test belsejében (rács mögött), a felszínen hidraulikus emelőn kiemelkedik és „lélegzik”
- engine(x,o){const u=TBM.cu,ts=o.ts||0,tier=ERA('d'),br=u*.05*Math.sin(ts/520),rise=u*1.7+br,s=.62,top=-1.35-u*3.6;
-  x.save();x.beginPath();x.rect(-12.15,top,2.55,.15-top);x.clip();
+ engine(x,o){const u=TBM.cu,ts=o.ts||0,tier=ERA('d'),G=W.GMDATA,PX=!!(W.GMACH&&GMACH.on&&G),
+  /* v7.16: a festett (Pixi) testen a motor a tetőre ül (alja = a tető síkja), a tető alatti rész (emelő, rudak) a testben marad;
+     a lélegzés csak lefelé mozdít, így nem nyílik rés a tető fölött */
+  br=PX?u*G.ENG_BREATH*(Math.sin(ts/520)-1)*.5:u*.05*Math.sin(ts/520),rise=u*(PX?G.ENG_RISE:1.7)+br,s=.62,top=-1.35-u*3.6,cb=PX?G.ROOF_Y:.15;
+  x.save();x.beginPath();x.rect(-12.15,top,2.55,Math.max(0,cb-top));x.clip();
   if(u>.02){x.lineCap='round';[-11.7,-10.05].forEach((ax,i)=>{TBM.rod(x,ax,.1,ax,.1-rise+.05,.16,'#5a626b');TBM.rod(x,ax,.1-rise*.45,ax,.1-rise+.05,.09,'#eef2f5')});
    // ollós emelő
    x.strokeStyle='#d8a020';x.lineWidth=.06;const n=3,hh=rise/n;for(let k=0;k<n;k++){const y=.1-k*hh;x.beginPath();x.moveTo(-11.4,y);x.lineTo(-10.35,y-hh);x.moveTo(-10.35,y);x.lineTo(-11.4,y-hh);x.stroke()}}
@@ -69,7 +72,7 @@ const TBM={u:1,cu:1,lt:0,
   // rács a behúzott motor előtt
   if(u<.6){x.globalAlpha=1-u/.6;x.strokeStyle='#2a2f35';x.lineWidth=.06;for(let i=0;i<9;i++){const px=-12.05+i*.29;x.beginPath();x.moveTo(px,-1.3);x.lineTo(px,.1);x.stroke()}x.globalAlpha=1}
   // csapóajtók (a tetőn, kifelé nyílnak)
-  const door=(hx,dir)=>{x.save();x.translate(hx,-1.72);x.rotate(-dir*u*1.75);TBM.box(x,dir>0?0:-1.27,-.09,1.27,.12,TBM.steel(x,-.09,.03));x.fillStyle='#e9eef2';for(let i=0;i<4;i++)x.fillRect((dir>0?.12:-1.15)+i*.3,-.06,.05,.05);x.restore()};
+  const da=PX?G.DOOR_OPEN:1.75,dl=PX?G.DOOR_L:1.27,door=(hx,dir)=>{x.save();x.translate(hx,-1.72);x.rotate(-dir*u*da);/* v7.16: festett testen a nyitott ajtó laposan a tetőn fekszik (nem áll ki karként), és nem nyúlik túl a test sarkán */TBM.box(x,dir>0?0:-dl,-.09,dl,.12,TBM.steel(x,-.09,.03));x.fillStyle='#e9eef2';for(let i=0;i<4;i++)x.fillRect((dir>0?.12:-dl+.12)+i*dl*.236,-.06,.05,.05);x.restore()};
   door(-12.15,1);door(-9.6,-1)},
  // műszerárboc a kabin tetején
  mast(x,o){const u=TBM.cu;if(u<.03)return;const ts=o.ts||0,br=.04*Math.sin(ts/650),H=u*1.65+br*u,bx=-7.55,by=-1.72;

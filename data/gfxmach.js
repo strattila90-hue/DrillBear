@@ -57,6 +57,12 @@ W.GMDATA=F({
  // v7.13 B: a fordulási 3D modell (js/turn3d.js) a festett géphez igazodik: alapszín a festett acélból (mach_body 80./20. percentilis,
  // szorozva a páncélszint BODY_TINT-jével), hossz a festett test átlátszatlan szélessége (−14,52 … +0,70 m) / a 3D modellé (−12,2 … +0,65 m)
  T3_PAL:['#7c7e80','#323436'],T3_SX:1.184,
+ // v7.16: a festett test (mach_body) teteje a hajótest-rendszerben (m); a felszíni motor erre ül (js/tbm.js engine)
+ ROOF_Y:-1.73,
+ ENG_RISE:1.83,              // a kiemelt motor emelése: a motor alja (0,1 − emelés) = a tető síkja
+ ENG_BREATH:.05,             // a motor „lélegzése” (m), csak lefelé
+ DOOR_OPEN:Math.PI,          // a tetőajtók nyitási szöge festett testen: laposan a tetőre fordulnak
+ DOOR_L:.9,                  // a tetőajtó hossza festett testen (m): kinyitva sem nyúlik a test bal sarkán túl (−13,05)
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
  PAD_PX:4
 });

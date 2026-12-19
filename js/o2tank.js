@@ -6,8 +6,15 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('o2tank');
-const TAU=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpontok, magasság, sugár (méter)
+const TAU=Math.PI*2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),STRAP=Object.freeze([.18,.8]),SGN=Object.freeze([-1,1]),
+ rr=(x,a,b,w,h,q)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,q);else x.rect(a,b,w,h)};
+/* v7.16: a palack a kabinablakok alatti oldallemezen ül (eddig az ablakok előtt lebegett): hátlap, két körbefutó, a testhez csavarozott
+   acélpánt, lefelé-jobbra vetett árnyék (fény balról-fentről), és a gép körvonalával egyező sötét kontúr. */
+const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpontok, magasság, sugár (méter)
+ OL:'#0b0d10',OLK:.045,OL0:1.2,OL1:3, // körvonal: szín (mint a gép OUTL), vastagság = K · OLK képpont, korlátok
+ SHC:'rgba(0,0,0,.42)',SH_D:.32,  // vetett árnyék: szín, eltolás a sugár arányában (le és jobbra)
+ PL:'#2b2e33',                    // hátlap (a testhez csavarozott tartólemez)
+ _gr:null,_gk:0,                  // a test színátmenete sugáranként gyorsítótárazva (nincs képkockánkénti foglalás)
  t:25+Math.random()*30,vent:0,p:1,
  // következő csere 40–90 mp múlva; a lefúvás ~0,7 mp
  upd(dt){if(typeof S==='undefined')return;const under=S.depth>2;
@@ -19,10 +26,16 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
   // helyi rendszer: u a palack tengelye (a farok felől az orr felé), v „felfelé” (a test teteje felé)
   const ux=dx/len,uy=dy/len,vl=Math.hypot(o[0]-p0[0],o[1]-p0[1])||1,vx=(o[0]-p0[0])/vl,vy=(o[1]-p0[1])/vl,r=px(O2.R);
   x.save();x.transform(ux,uy,vx,vy,p0[0],p0[1]);
-  // árnyék + kompozit test félgömb végekkel
-  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.roundRect?x.roundRect(1,-r+2,len,r*2,r):x.rect(1,-r+2,len,r*2);x.fill();
-  let g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#5b6067');g.addColorStop(.35,'#2f3338');g.addColorStop(1,'#141619');
-  x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(0,-r,len,r*2,r):x.rect(0,-r,len,r*2);x.fill();x.strokeStyle='#0c0d0f';x.lineWidth=.8;x.stroke();
+  // a helyi rendszerben +y a gép „felfelé” iránya: a fény felülről jön, az árnyék lefelé (−y) és előre (+x) esik
+  const ol=cl(K*O2.OLK,O2.OL0,O2.OL1);
+  // hátlap: a testhez csavarozott tartólemez (a palack ezen ül), négy csavarral
+  x.fillStyle=O2.PL;rr(x,-r*.35,-r*1.32,len+r*.7,r*2.64,r*.18);x.fill();x.strokeStyle=O2.OL;x.lineWidth=ol;x.stroke();
+  x.fillStyle='#8d9299';for(let i=0;i<4;i++){x.beginPath();x.arc(i&1?len+r*.15:-r*.15,SGN[i>>1]*r*1.12,Math.max(.7,r*.09),0,TAU);x.fill()}
+  // vetett árnyék a hátlapon
+  x.fillStyle=O2.SHC;rr(x,r*O2.SH_D*.6,-r-r*O2.SH_D,len,r*2,r);x.fill();
+  // kompozit test félgömb végekkel (felül világos)
+  if(!O2._gr||O2._gk!==r){const g0=x.createLinearGradient(0,-r,0,r);g0.addColorStop(0,'#141619');g0.addColorStop(.65,'#2f3338');g0.addColorStop(1,'#5b6067');O2._gr=g0;O2._gk=r}
+  let g=O2._gr;x.fillStyle=g;rr(x,0,-r,len,r*2,r);x.fill();x.strokeStyle=O2.OL;x.lineWidth=ol;x.stroke();
   // szénszálas tekercselés (ferde vonalak)
   x.save();x.clip();x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=Math.max(.5,r*.09);for(let i=-r*2;i<len+r*2;i+=r*.55){x.beginPath();x.moveTo(i,-r);x.lineTo(i+r*1.2,r);x.stroke()}
   x.strokeStyle='rgba(0,0,0,.25)';for(let i=-r*2;i<len+r*2;i+=r*.55){x.beginPath();x.moveTo(i+r*1.2,-r);x.lineTo(i,r);x.stroke()}
@@ -32,9 +45,11 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
   // csillogás
   x.fillStyle='rgba(255,255,255,.16)';x.fillRect(r*.6,-r*.72,len-r*1.2,r*.18);
   // acélpántok csavarokkal
-  for(const t of[.16,.8]){const sx=len*t;x.fillStyle='#8d9299';x.fillRect(sx-r*.16,-r*1.08,r*.32,r*2.16);x.fillStyle='#d6d9dd';x.beginPath();x.arc(sx,-r*1.08,Math.max(.8,r*.12),0,TAU);x.arc(sx,r*1.08,Math.max(.8,r*.12),0,TAU);x.fill()}
+  // (v7.16: a pánt túlnyúlik a palackon, és csavaros füllel a hátlaphoz rögzül; kontúr, mint a test)
+  for(let j=0;j<2;j++){const sx=len*STRAP[j];x.fillStyle='#8d9299';x.fillRect(sx-r*.17,-r*1.22,r*.34,r*2.44);x.strokeStyle=O2.OL;x.lineWidth=ol*.75;x.strokeRect(sx-r*.17,-r*1.22,r*.34,r*2.44);
+   x.fillStyle='#c3c8ce';x.fillRect(sx-r*.17,-r*.04,r*.34,r*.08);x.fillStyle='#d6d9dd';x.beginPath();x.arc(sx,-r*1.1,Math.max(.8,r*.11),0,TAU);x.fill();x.beginPath();x.arc(sx,r*1.1,Math.max(.8,r*.11),0,TAU);x.fill()}
   // réz nyak + szelepfej az orr felőli végén
-  const nx=len;g=x.createLinearGradient(0,-r*.5,0,r*.5);g.addColorStop(0,'#ffe09a');g.addColorStop(.5,'#b07f2c');g.addColorStop(1,'#5a3e12');
+  const nx=len;if(!O2._gn||O2._gnk!==r){const g1=x.createLinearGradient(0,-r*.5,0,r*.5);g1.addColorStop(0,'#5a3e12');g1.addColorStop(.5,'#b07f2c');g1.addColorStop(1,'#ffe09a');O2._gn=g1;O2._gnk=r}g=O2._gn;
   x.fillStyle=g;x.fillRect(nx-r*.1,-r*.28,r*.55,r*.56);x.fillRect(nx+r*.4,-r*.42,r*.6,r*.84);
   // kézikerék
   x.strokeStyle='#b52a1c';x.lineWidth=Math.max(.8,r*.12);x.beginPath();x.moveTo(nx+r*.7,-r*.42);x.lineTo(nx+r*.7,-r*.95);x.stroke();
@@ -49,7 +64,7 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
   x.strokeStyle='#1a1b1e';x.lineWidth=Math.max(.8,r*.16);x.beginPath();x.moveTo(nx+r*1.0,r*.3);x.quadraticCurveTo(nx+r*1.3,r*1.6,nx+r*2.6,r*1.4);x.stroke();
   x.restore();
   // felirat a képernyőn mindig olvashatóan (nem tükrözve)
-  if(r>4){const c=[p0[0]+ux*len*.49,p0[1]+uy*len*.49];x.save();x.translate(c[0],c[1]);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}
+  if(r>4){x.save();x.translate(p0[0]+ux*len*.49,p0[1]+uy*len*.49);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}
   // lefúvás: fehér, gyorsan táguló felhő a szelepcsonkból (a gép helyi „felfelé” irányában)
   if(O2.vent>0&&typeof pr!=='undefined'&&Array.isArray(pr)&&V.rx!=null){const k=O2.vent/.7,n=V.dt*60*(1.2+2*k);
    const sp=lw(O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05),up=[vx,vy];
