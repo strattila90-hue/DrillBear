@@ -103,7 +103,9 @@ body.cin #pnBtn,body.cin #pnPop{display:none!important}
 
 /* natív párbeszédablak és iOS tipp */
 #natDlg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;animation:ndIn .15s ease-out}
-#natDlg .nd{width:min(100%,340px);padding:18px;border-radius:16px;background:linear-gradient(#2a2420,#171310);border:1px solid #6b5636;box-shadow:0 12px 40px rgba(0,0,0,.7);color:#f0e6d2}
+/* v7.19: a magas ablak (pl. Diagnosztika) ne lógjon a telefon állapot- és navigációs sávja alá: a biztonságos sávon belül marad, és görgethető; ha elfér, középen áll (margin:auto) */
+#natDlg{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 16px)}
+#natDlg .nd{margin:auto;width:min(100%,340px);padding:18px;border-radius:16px;background:linear-gradient(#2a2420,#171310);border:1px solid #6b5636;box-shadow:0 12px 40px rgba(0,0,0,.7);color:#f0e6d2}
 #natDlg .nm{font-size:16px;line-height:1.4;margin-bottom:16px}
 #natDlg .nb{display:flex;gap:10px}#natDlg .nb .b{flex:1;padding:12px}
 @keyframes ndIn{from{opacity:0}to{opacity:1}}

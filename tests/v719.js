@@ -56,5 +56,9 @@ t('vászon-nyilvántartás: élő vásznak, képpontok (MP), új vásznak az el�
  const dl=rd('js/dlog.js');ok(/Document\.prototype\.createElement=function/.test(dl));ok(/new W\.WeakRef\(e\)/.test(dl),'gyenge hivatkozás: nem tartja életben a vásznat');
  const ix=rd('index.html');ok(ix.indexOf('js/dlog.js')>0&&ix.indexOf('js/dlog.js')<ix.indexOf('js/wchunk.js'),'a dlog.js a vásznat készítő modulok előtt töltődik')});
 
+t('a felugró ablak (#natDlg, pl. Diagnosztika) a biztonságos sávon belül marad és görgethető; ha elfér, középen áll',()=>{
+ const c=rd('ui.css');ok(/#natDlg\{align-items:flex-start;overflow-y:auto;[^}]*padding:calc\(env\(safe-area-inset-top,0px\) \+ 16px\)[^}]*env\(safe-area-inset-bottom,0px\)/.test(c));
+ ok(/#natDlg \.nd\{margin:auto;/.test(c),'rövid ablak középen')});
+
 t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
 };
