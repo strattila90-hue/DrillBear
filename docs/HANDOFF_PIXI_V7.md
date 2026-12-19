@@ -576,3 +576,16 @@ node tests/run.js Z75
 - **Böngésző nélküli mérés (szoftveres grafika, csak irány):** felszín 35,4 -> 4,6 ms/képkocka. Nyitott: barlang 10,9 ms, depó fül 25 ms, 120 fps és a 0,6 ms-os keret a telefonos Diagnosztika (f) méréssel.
 - **Tesztek:** Z102–Z109.
 - Verzió: `VER='7.16'`, `sw.js` `V='drillup-v230'`. Visszaállítás: revert + `V` -> `drillup-v231`.
+
+## v7.17 – festett jelenetképek (Gemini-sorozat)
+
+- **Adat és betöltő:** `data/scene.js` (`SCNDATA`: fájlok, méretek, a műhelykép helye méterben, csillag-, járat- és útparaméterek), `render/scene.js` (`SCN`: egyszeri betöltés, `ok(k)`; amíg egy kép nincs meg, a régi rajz marad). A 8 kép `assets/scene/*.webp`, az `sw.js` alap-listáján (offline).
+- **Égbolt:** `sky_mine.webp` a közeli hegy-réteg (`HSKY` 'mt', index 1) textúrája, szürkére normálva (átlag-világosság .445, a `GAIN.ridge` konvenciója); `sky_clouds.webp` 2×2-es atlasz a csíkból, lágy oldalszélekkel; a cserét `SCN.sky()` végzi új Pixi-példánynál is, a `SKB` újrasüti.
+- **Csillagok:** az `index.html` égbolt-ágában `SCN.stars()` (csíkkép, `(1 − nappal)·0,9` átlátszóság, áll); kép nélkül a régi 60 pont.
+- **Műhely:** `GBASE.fWS` → `SCN.ws()` (festett kép, éjjel `ws_light.webp`), a felirat a fatáblán (HU/EN); a C2D lámpafény `SCN.wsX/wsZ` helyein. A kép betöltése `GSURF.ver`-t léptet (újrasütés).
+- **Járatfal:** `tunH`, `tunV`, `capD`, `TNJ` kitöltése `SCN.tun(x)` (a csempe sötétítve, 88 világ-px, `SCN.o(ox,oy)` origóhoz rögzítve; save/translate/scale/restore, foglalás nélkül); a kép betöltése `WCH.flush()`.
+- **Út:** `GBASE.roadBand` – `road.webp` sáv a talajsávon, `ROAD.X` −58…12 m, 16 × 2 m-es ismétlés, felső szegély a talajszinten.
+- **Panelkeret:** `ui/components.css` – `.du-panel:not(.du-panel--inset)` és a modálcsalád 9-szeletes `border-image` (`panel_frame.webp`, 2046×1246, körbevágva, nem nyújtva; szelet 320 kép-px, 22 px széles, 8 px kifelé, `fill`, `round`).
+- **Varratok kicsinyítés után** (szél ↔ szomszéd oszlop aránya): sziluett 0,98×, út 0,84×, járatfal 1,06× / 1,07×, csillagok üres szél.
+- **Teszt:** Z111 (`tests/scene717.js`). Verzió: `VER='7.17'`, `sw.js` `V='drillup-v231'`.
+- **Visszaállítás:** `SCN.on=false` futás közben a régi rajzra vált; véglegesen `git revert` a v7.17 squash commitra és `V` léptetése.
