@@ -26,7 +26,7 @@ function addMig(from,fn){const prev=MIG[from];MIG[from]=prev?o=>{prev(o);fn(o)}:
 /* v7.14 (7 -> 8): a régi, tömörítetlen visszaút-verem EGYSZER tömörül (ismételt tömörítés vándorolhatna – ezért nem minden betöltéskor) */
 MIG[7]=o=>{if(Array.isArray(o.tr)&&W.TPACK)try{TPACK.all(o.tr)}catch(e){}};
 function migrate(o,from){for(let v=from;v<VER;v++)if(MIG[v])MIG[v](o)}
-const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
+const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,len:0,
  load(init,san){let raw=ls.get(KEY),obj=null,src='new';
   if(raw!==null){try{obj=JSON.parse(raw);if(!isObj(obj))throw 0;src='main'}catch(e){ls.set('drillup1_corrupt',raw);obj=null}}
   if(!obj){for(const b of [BAK,BAK2]){const s=ls.get(b);if(!s)continue;try{const o=JSON.parse(s);if(isObj(o)){obj=o;src=b;break}}catch(e){}}}
@@ -34,7 +34,7 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
   if(obj&&rv<VER){const pk=KEY+'_pre_v'+rv;if(ls.get(pk)===null)ls.set(pk,raw!==null&&src==='main'?raw:JSON.stringify(obj));migrate(obj,rv)}
   const S=fill(obj||{},init());S.v=VER;if(san)san(S,init);Save.info={src,from:rv};return S},
  save(S){if(!S||!isFinite(S.cash)||!isFinite(S.depth)||!isFinite(S.fuel)){Save.err='Sérült játékállapot – a mentést kihagytam';return false}
-  let str;try{str=JSON.stringify(S)}catch(e){Save.err='A mentés nem készíthető el';return false}
+  let str;try{str=JSON.stringify(S)}catch(e){Save.err='A mentés nem készíthető el';return false}Save.len=str.length;/* v7.19 K0: a mentés mérete az állapotkép-naplóhoz (js/dlog.js) */
   if(!ls.set(KEY,str)){ls.del(BAK2);ls.del(BAK);ls.del('drillup1_corrupt');if(!ls.set(KEY,str)){Save.err='A mentés nem sikerült (elfogyott a tárhely)';return false}}
   const now=Date.now();if(S.sbx!==1&&now-Save.lastBak>6e5){/* sandboxban a tartalékok a normál játékot őrzik */Save.lastBak=now;const old=ls.get(BAK);if(old)ls.set(BAK2,old);ls.set(BAK,str)}
   Save.err=null;return true},

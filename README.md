@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.19 (in progress) – Diagnostics for the surface frame-rate collapse
+
+- The v7.18 phone test still collapsed (4–10 fps) on the surface after a 30 km trip, in sandbox mode. Before any fix, the diagnostic log now writes a state snapshot every 60 s, when the HOME lift starts and on arrival at the base: number and total length of tunnel segments, pre-baked tiles in use, save size, spare tile canvases, particles, lights, weather, machine position and normal/sandbox mode (Hungarian and English). The fix follows the phone measurement.
+- The full plan for v7.19–v7.21 (tunnel collapse, crane HOME, report clipboard, day counter, deadline, save slots) is in `docs/TERV_v719.md`.
+
 ## v7.18 – Frame-rate collapse fix (pre-baked tunnels, raster guard)
 
 - Fixed a frame-rate collapse (5–13 fps) on high-resolution phones: deep underground, at native resolution, the pre-baked world tiles did not all fit in their cache and kept pushing each other out, so the same tiles were redrawn about 100 times a second. The cache now holds every tile that is visible on screen (memory-capped), and nothing is redrawn while you stand still.

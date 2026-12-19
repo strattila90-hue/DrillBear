@@ -1,0 +1,46 @@
+'use strict';
+/* v7.19 K0: állapotkép a diagnosztikai naplóban (js/dlog.js DLOG.snap) – a v7.18-as telefonos teszt felszíni összeomlásának méréséhez.
+   60 mp-enként, HAZA indulásakor és a bázisra érkezéskor: járatszakaszok száma és összhossza, sütött darabok (A+B, C), mentésméret,
+   tartalék darab-vászon, részecskék, fények, időjárás, a gép helye, sandbox vagy normál mód. HU/EN szöveg, a szövegtár nem telik meg. */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
+group('Z113) v7.19 K0: állapotkép-napló (járatok, sütött darabok, mentés, részecskék, fények, időjárás, mód)');
+const lines=(sb,en)=>sb.DLOG.text(!!en).split('\n');
+const mk=()=>{const g=boot(),sb=g.sb,S=g.T.S;sb.DLOG.clear();return{g,sb,S,D:sb.DLOG}};
+
+t('a sorok szövege HU és EN: járatszám és összhossz, darabok, mentés, részecskék, fények, időjárás, mód',()=>{
+ const{sb,S,D}=mk();S.tn=[[0,0,0,8586,1],[0,8586,-270,8586,1],[5,10,5,10,1]];S.x=12.4;S.depth=0;
+ if(sb.HWX)sb.HWX.set(1);D.snap(' (HAZA/home)',1000);
+ const h=lines(sb,false).join('\n'),e=lines(sb,true).join('\n');
+ ok(/Állapotkép \(HAZA\/home\): járatok 3 szakasz, 8856 m összesen/.test(h),h.slice(-700));
+ ok(/sütött darabok: mélyben \(A\+B\) \d+, felszín közelében \(C\) \d+/.test(h));ok(/mentés -?\d+ KB, tartalék darab-vászon -?\d+/.test(h));
+ ok(/részecskék -?\d+, fények -?\d+, időjárás: eső\/rain/.test(h),h.slice(-300));ok(/gép x 12 m, mélység 0 m, normál mód\/normal mode/.test(h));
+ ok(/State snapshot \(HAZA\/home\): tunnels 3 segments, 8856 m in total/.test(e));ok(/baked chunks: deep \(A\+B\)/.test(e));ok(/save -?\d+ KB, spare chunk canvases/.test(e));
+ ok(/particles -?\d+, lights -?\d+, weather: eső\/rain/.test(e));ok(/machine x 12 m, depth 0 m/.test(e))});
+
+t('sandboxban a mód „sandbox”; hiányzó vagy hibás szakasz nem rontja el (üres lista, NaN, null)',()=>{
+ const{sb,S,D}=mk();S.tn=[null,[0,0,NaN,5,1],[1,1,1,4,1]];sb.SBX={on:()=>true};D.snap('',10);const h=lines(sb,false).join('\n');
+ ok(/járatok 2 szakasz, 3 m összesen/.test(h),h.slice(-500));ok(/, sandbox$/m.test(h));
+ S.tn=[];D.snap('',20);ok(/járatok 0 szakasz, 0 m összesen/.test(lines(sb,false).join('\n')))});
+
+t('időzítés: 60 mp-enként egy állapotkép; HAZA indulásakor és a bázisra érkezéskor azonnal',()=>{
+ const{sb,S,D}=mk();const n=()=>(sb.DLOG.text(false).match(/Állapotkép/g)||[]).length;S.st='idle';S.x=0;S.depth=500;
+ D.P.sn=0;D.P.bs=-1;D.poll(100);const a=n();D.poll(30000);eq(n(),a,'30 mp-nél még nincs újabb');D.poll(60200);eq(n(),a+1,'60 mp után egy');
+ S.st='H';D.poll(60300);eq(n(),a+2,'HAZA indulásakor');ok(/Állapotkép \(HAZA\/home\)/.test(sb.DLOG.text(false)));
+ S.st='idle';S.depth=0;S.x=10;D.poll(60400);eq(n(),a+3,'a bázisra érkezéskor');ok(/Állapotkép \(bázis\/base\)/.test(sb.DLOG.text(false)));
+ D.poll(60500);D.poll(61000);eq(n(),a+3,'a bázison állva nem ismétlődik')});
+
+t('a szövegtár nem telik meg: az {s} mindig állandó szöveg (sok állapotkép után is ugyanannyi internált szöveg)',()=>{
+ const{sb,S,D}=mk();S.tn=[[0,0,0,10,1]];D.snap('',1);D.snap(' (HAZA/home)',2);D.snap(' (bázis/base)',3);const t0=sb.DLOG.text(false).length;
+ const before=sb.DLOG.n;for(let i=0;i<200;i++){S.x=i*7.3;S.tn.push([i,i,i,i+3,1]);D.snap('',1000+i)}
+ ok(sb.DLOG.n>before);ok(!/…/.test(sb.DLOG.text(false).slice(t0)),'nincs betelt-jel')});
+
+t('bekötés: a mentés mérete (Save.len), a tartalék vászon (WCH.pn), a fények száma (DBG.ltn) – foglalás nélküli számértékek',()=>{
+ const{g,sb}=mk();ok(typeof sb.WCH.pn==='function'&&sb.WCH.pn()>=0);ok('len' in sb.Save);
+ const b=rd('js/base.js');ok(/str=JSON\.stringify\(S\)\}catch\(e\)\{[^}]*\}Save\.len=str\.length;/.test(b),'a meglévő szövegből, új stringify nélkül');
+ const ix=rd('index.html');ok(/DBG\.ltn=LT\.length;/.test(ix));ok(/const DBG=\{[^}]*ltn:-1\}/.test(ix));
+ const dl=rd('js/dlog.js');ok(/if\(t-P\.sn>=D\.SNAP_MS\)DLOG\.snap\('',t\)/.test(dl));ok(/SNAP_MS:60000/.test(dl));
+ ok(sb.DLOG.C.ST_TN>sb.DLOG.C.RGT,'új kódok a meglévők után')});
+
+t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
+};

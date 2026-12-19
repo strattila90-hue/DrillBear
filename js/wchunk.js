@@ -48,6 +48,8 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   else if(T.id===2){ok=ok&&P.lcc===T.kLc;T.kLc=P.lcc}
   T.kSc=P.sc;T.kK=P.K;T.kQ=q;T.kLY=P.LY;T.kLo=lo;return ok},
  /* a szabad vásznak tartaléka legfeljebb POOL_MAX; a többi felszabadul (a böngésző visszaveheti a GPU-memóriát) */
+ /* v7.19 K0: a szabad darab-vásznak száma (állapotkép-napló) */
+ pn(){return POOL.length},
  trim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}},
  free(T,k){const t=T.map.get(k);if(!t)return;T.map.delete(k);POOL.push(t)},
  clear(T){T.map.forEach(t=>{POOL.push(t)});T.map.clear();WCH.st.flush++;WCH.trim()},

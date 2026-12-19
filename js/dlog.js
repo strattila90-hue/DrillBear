@@ -9,7 +9,7 @@
 /* v7.14: az fps-határ a cél képfrissítéshez igazodik (FPS_FRAC × cél: 120 -> 100, 60 -> 50, 30 -> 25); a cél a képkocka-korlát (MOB.fps),
    korlát nélkül (0 = a kijelző saját frissítése) a mért legjobb 1 mp-es ablak, 30-asra kerekítve (legalább 60).
    PROF_*: fps-esésnél önműködő 3 mp-es alrendszer-bontás (FPR), legfeljebb PROF_GAP_MS-onként; a Diagnosztika (c) mérése alatt nem indul. */
-const D=W.DLOGDATA||{N:2048,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3};
+const D=W.DLOGDATA||{N:2048,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
@@ -20,7 +20,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -53,6 +53,14 @@ MSG[C_.PROFU]=['   · {s}: {a} ms/képkocka','   · {s}: {a} ms/frame'];
 MSG[C_.ARRIVE]=['Érkezés a felszínre: leghosszabb képkocka {a} ms ({b} képkocka mérve)','Arrival at the surface: longest frame {a} ms ({b} frames measured)'];
 MSG[C_.FXG]=['Effekt-őr: {s} ({a} ms/képkocka; határ {b} ms)','Effect guard: {s} ({a} ms/frame; limit {b} ms)'];
 MSG[C_.RG]=['Rajzmunka-őr: {s} (felgyűlt rajzmunka {a} ms/képkocka; határ {b} ms)','Raster guard: {s} (pending raster work {a} ms/frame; limit {b} ms)'];MSG[C_.RGT]=['Rajzmunka-őr: {s} (képkocka a próba előtt {b} ms, alatta {a} ms)','Raster guard: {s} (frame time before the trial {b} ms, during it {a} ms)'];/* v7.18: a próba eredménye – a két képkockaidő, nem a határ *//* v7.18: a világkép visszavehető rétegei (js/fxguard.js) */
+/* v7.19 K0: állapotkép – 60 mp-enként, HAZA indulásakor és a bázisra érkezéskor; a felhalmozódó állapot (járatok, sütött darabok, mentés,
+   részecskék, fények) menete és a sandbox–normál különbség a naplóból olvasható. Az {s} mindig állandó szöveg (nem tölti meg a szövegtárat). */
+MSG[C_.ST_TN]=['Állapotkép{s}: járatok {a} szakasz, {b} m összesen','State snapshot{s}: tunnels {a} segments, {b} m in total'];
+MSG[C_.ST_CH]=['   · sütött darabok: mélyben (A+B) {a}, felszín közelében (C) {b}','   · baked chunks: deep (A+B) {a}, near the surface (C) {b}'];
+MSG[C_.ST_SV]=['   · mentés {a} KB, tartalék darab-vászon {b}','   · save {a} KB, spare chunk canvases {b}'];
+MSG[C_.ST_FX]=['   · részecskék {a}, fények {b}, időjárás: {s}','   · particles {a}, lights {b}, weather: {s}'];
+MSG[C_.ST_POS]=['   · gép x {a} m, mélység {b} m, {s}','   · machine x {a} m, depth {b} m, {s}'];
+const WXL=Object.freeze(['napsütés/sun','eső/rain','vihar/storm','havazás/snow']);
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
 const DLOG={C:Object.freeze(C_),N,
@@ -122,8 +130,18 @@ const DLOG={C:Object.freeze(C_),N,
   bc.textContent=L('Másolás','Copy');br.textContent=L('Frissítés','Refresh');bx.textContent=L('Bezár','Close');
   bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
  setHTML(){return '<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="DLOG.show()">{i:clip} Diagnosztikai napló (megnyitás, másolás)</button>'},
+ /* v7.19 K0: állapotkép (ritka: 60 mp-enként és eseménykor) – a járatlista egyszeri bejárása, foglalás nélkül; tag: állandó szöveg */
+ snap(tag,t){const P=DLOG.P;P.sn=t>0?t:now();const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
+  const tn=Array.isArray(S_.tn)?S_.tn:null;let n=0,len=0;if(tn)for(let i=0;i<tn.length;i++){const g=tn[i];if(!g)continue;n++;const d=Math.abs(g[2]-g[0])+Math.abs(g[3]-g[1]);if(d>0&&isFinite(d))len+=d}
+  DLOG.add(C_.ST_TN,n,Math.round(len),tag||'');
+  const H=W.WCH;DLOG.add(C_.ST_CH,H?H.A.map.size+H.B.map.size:-1,H&&H.C?H.C.map.size:-1,'');
+  const sv=W.Save&&Save.len>0?Math.round(Save.len/1024):-1;DLOG.add(C_.ST_SV,sv,H&&H.pn?H.pn():-1,'');
+  let np=-1;try{if(typeof pr!=='undefined'&&pr)np=pr.length}catch(e){np=-1}
+  let B=null;try{B=typeof DBG!=='undefined'?DBG:W.DBG}catch(e){B=null}const X_=W.HWX;let wx=-1;if(X_&&typeof X_.cur==='number')wx=X_.nxt>=0&&X_.f>.5?X_.nxt:X_.cur;
+  DLOG.add(C_.ST_FX,np,B&&B.ltn>=0?B.ltn:-1,wx>=0&&wx<4?WXL[wx]:'-');
+  let sb=false;try{sb=!!(W.SBX&&SBX.on())}catch(e){sb=false}DLOG.add(C_.ST_POS,Math.round(+S_.x||0),Math.round(+S_.depth||0),sb?'sandbox':'normál mód/normal mode')},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
- P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:''},
+ P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
   if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
@@ -147,7 +165,10 @@ const DLOG={C:Object.freeze(C_),N,
   const gm=W.GMACH?GMACH.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':'régi rajz/legacy drawing')}
   const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&mv.u3>.001?1:0;if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
   const h=S_.u?S_.u.h|0:0;if(h!==P.h){if(P.h>=0)DLOG.add(C_.ARMOR,h,P.h,'');P.h=h}
-  if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st))}}
+  if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st));if(S_.st==='H')DLOG.snap(' (HAZA/home)',t)}
+  /* v7.19 K0: állapotkép a bázisra érkezéskor és 60 mp-enként */
+  const bs=typeof base==='function'&&base()?1:0;if(bs!==P.bs){if(bs&&P.bs===0)DLOG.snap(' (bázis/base)',t);P.bs=bs}
+  if(t-P.sn>=D.SNAP_MS)DLOG.snap('',t)}
 };
 DLOG.add(C_.START,0,0,'');
 W.DLOG=DLOG;

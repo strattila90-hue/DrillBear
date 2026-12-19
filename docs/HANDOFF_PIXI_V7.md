@@ -622,3 +622,10 @@ node tests/run.js Z75
 - **Ismert, nem módosított:** a `drawF` réteg-kitöltésénél képkockánként `new DOMMatrix`, az `OUTL`-ban `x.getTransform()` (foglalás a fő ciklusban; régi).
 - **Tesztek:** Z112 (`tests/v718.js`). A `tests/fall705.js` járatfal-ujjlenyomata frissítve (`tun`), és a párkányok nélküli sorozat továbbra is azonos a v7.04-gyel (`GOLD_TUN_NOLEDGE`). Verzió: `VER='7.18'`, `sw.js` `V='drillup-v232'`.
 - **Visszaállítás:** futás közben `WCH.off=true` (élő rajz), `FXG.reset()` (őr-lépések vissza). Véglegesen `git revert` és `V` → `drillup-v233`.
+
+## v7.19 K0 – a felszíni összeomlás mérése (folyamatban)
+
+- **Kiindulás:** a v7.18-as telefonos teszt (sandbox, Auto, 1,5×) a 30 km-es út után a felszínen (Tűzhegy → bázis) 4–10 fps-re esett; felgyűlt rajzmunka 58–66 ms/képkocka. A rajzmunka-őr két lépése nem érte el az okot. Fej nélkül nem állítható elő (eső, sár, vulkán, 30 km-es aknák kizárva: `tools/perf/surf.js`).
+- **Állapotkép-napló** (`js/dlog.js` `DLOG.snap`, kódok `ST_TN`…`ST_POS`): 60 mp-enként (`SNAP_MS`), HAZA indulásakor és a bázisra érkezéskor. Járatszakaszok száma és összhossza, darabok (A+B, C), mentés (`Save.len`, a meglévő mentés-szövegből), tartalék vászon (`WCH.pn()`), részecskék (`pr`), fények (`DBG.ltn`), időjárás, x, mélység, sandbox/normál. Az `{s}` mindig állandó szöveg (a szövegtár nem telik meg).
+- **Teszt:** Z113 (`tests/v719.js`). Verzió: `VER='7.19'`, `sw.js` `V='drillup-v233'`.
+- **Következő lépés:** telefonos (e) GPU-bontás és (f) Öblítő bontás, normál módban és sandboxban; a javítás a megtalált rétegre. A teljes terv: `docs/TERV_v719.md`.

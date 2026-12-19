@@ -118,7 +118,7 @@ t('járatfal-párkányok (HTEX.wall) a világhoz rögzítve: eltolt origónál (
   return R.log.filter(l=>l[1]==='fillRect').map(l=>[+(l[2][0]-ox).toFixed(6),+(l[2][1]-oy).toFixed(6),+l[2][2].toFixed(6)])};
  const a=run(0,0),b=run(-337.25,-1024.5),c=run(812.5,-6.75);ok(a.length>2,'van párkány: '+a.length);eq(JSON.stringify(b),JSON.stringify(a),'eltolt origó');eq(JSON.stringify(c),JSON.stringify(a));
  const ix=require('fs').readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');ok(/function tunLoop\(x,ox,oy,K,w,h,lcc,gl,lamp,wbx\)\{if\(window\.SCN\)SCN\.o\(ox,oy\);if\(window\.HTEX&&HTEX\.o\)HTEX\.o\(ox,oy\);/.test(ix),'a tunLoop beállítja az origót')});
-t('verzió és listák: VER 7.18, sw drillup-v232; a kapacitás és a C-készlet állandói fagyasztva',()=>{
- ok(/VER='7\.18'/.test(rd('index.html')));ok(/drillup-v232/.test(rd('sw.js')));const Dd=D();ok(Object.isFrozen(Dd));ok(Dd.MEM_CH>=48&&Dd.MAX_C>0&&Dd.POOL_MAX>=0&&Dd.SHIFT_N>0);
+t('listák: a kapacitás és a C-készlet állandói fagyasztva',()=>{
+ /* v7.19: a változatszámot a hd612 / v719 ellenőrzi */const Dd=D();ok(Object.isFrozen(Dd));ok(Dd.MEM_CH>=48&&Dd.MAX_C>0&&Dd.POOL_MAX>=0&&Dd.SHIFT_N>0);
  const F=boot().sb.FXGDATA;ok(Object.isFrozen(F.W_STEPS)&&F.W_LOW<1&&F.W_HOLD_MS>F.SETTLE_MS&&F.W_RESTORE_MS>0&&F.W_BACK_MAX>=2)});
 };
