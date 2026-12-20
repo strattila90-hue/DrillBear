@@ -4,6 +4,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "ÜZEM.":"FUEL","PORG.":"DUST",
 "Közeli":"Close-up","Áttekintés":"Overview",
 "HASZNÁLATBAN":"IN USE",
+"{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.":"{i:brake} Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.",
 "{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.",
 "{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).":"{i:down} The brake struts let go – the machine is falling again (switch the FALL BRAKE ON to stop).",
 "{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.":"{i:warn} Free fall! The automatic brake assist slows down near the floor; switch the FALL BRAKE ON to stop the machine completely in the shaft.",

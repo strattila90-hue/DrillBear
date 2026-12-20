@@ -14,7 +14,7 @@
    CVP_*: vászon-gyorsítás próba – friss, eldobható vásznakon, visszaolvasás nélkül; alap indulás után CVP_BASE_MS-mal, utána a rajzmunka-őr
    jelzésekor legfeljebb CVP_GAP_MS-onként; CVP_S1 forrás-, CVP_S2 célvászon-oldal (képpont), CVP_N rajz körönként, CVP_R kör (a legkisebb idő számít) */
 const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,HSNAP_MS:10000,
- CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3,CX_LOG:32,CVM_TOP:3};
+ CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3,CX_LOG:32,CVM_TOP:3,CVP_SLOW_MS:3,CVP_FAST_K:.25};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
@@ -25,7 +25,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58,ACCD:59};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -100,6 +100,9 @@ MSG[C_.ST_CX]=['   · 2D-környezet: {a} vesztés, {b} visszaállítás; a ját�
 MSG[C_.CVPW]=['   · kifejezett willReadFrequently:false vásznon: 2D rajz {a} ms (indításkori alap {b} ms)','   · on an explicit willReadFrequently:false canvas: 2D drawing {a} ms (baseline at start {b} ms)'];
 /* v7.22 M3: az előző állapotkép óta létrehozott vásznak forrásonként (a legtöbbet létrehozó CVM_TOP forrás) */
 MSG[C_.ST_CVM]=['   · új vásznak forrása {s}: {a} db az előző állapotkép óta','   · new canvas source {s}: {a} since the previous snapshot'];
+/* v7.23 F3: a Chrome dokumentumszintű gyorsítás-tiltása – az alap (beállítás nélküli) próbavászon lassú, a willReadFrequently:false gyors */
+MSG[C_.ACCD]=['Chrome dokumentumszintű gyorsítás-tiltás észlelve: beállítás nélküli vásznon 2D rajz {a} ms, willReadFrequently:false vásznon {b} ms{s}',
+ 'Chrome document-wide acceleration switch-off detected: 2D drawing {a} ms on a canvas without the setting, {b} ms with willReadFrequently:false{s}'];
 MSG[C_.ST_HEAP]=['   · JS-memória {a} MB (korlát {b} MB)','   · JS memory {a} MB (limit {b} MB)'];
 const DGN=Object.freeze({quick:'gyors mérés / quick test',depot:'(a) depó / (a) depot',reopen:'(b) újranyitás / (b) reopen',play:'(c) tartós játék / (c) sustained play',gpu:'(e) GPU-bontás / (e) GPU breakdown',flush:'(f) öblítő bontás / (f) flushed breakdown'});
 const CVBS=Object.freeze({lr:'takarékos szint / saver level',rs:'felbontás-lépcső / resolution step',q:'grafikai minőség / graphics quality',zoom:'nagyítás / zoom'});
@@ -210,7 +213,8 @@ const DLOG={C:Object.freeze(C_),N,
   const mk=(w,h)=>{const c=d.createElement('canvas');c.width=w;c.height=h;cs.push(c);return c};
   let r=null;CVR.tag='D2 próba/probe';
   try{const src=mk(S1,S1),dst=mk(S2,S2),snk=mk(1,1),dg=mk(S2,S2);CVR.tag='';
-   const sx=src.getContext('2d'),dx=dst.getContext('2d'),kx=snk.getContext('2d'),gx=dg.getContext('2d');if(!sx||!dx||!kx||!gx)return null;
+   /* v7.23 F3: az alap változat a js/cv2d.js burkolóját megkerülve, beállítás nélkül kéri a 2D-környezetet (ez mutatja a tiltást) */
+   const G2=c=>W.CV2D&&CV2D.raw?CV2D.raw(c):c.getContext('2d'),sx=G2(src),dx=G2(dst),kx=G2(snk),gx=G2(dg);if(!sx||!dx||!kx||!gx)return null;
    // állandó forráskép: színátmenet és foltok (a próba minden futásnál ugyanazt rajzolja)
    const gr=sx.createLinearGradient(0,0,S1,S1);gr.addColorStop(0,'#6b4a2a');gr.addColorStop(1,'#c9a56a');sx.fillStyle=gr;sx.fillRect(0,0,S1,S1);
    for(let i=0;i<24;i++){sx.fillStyle=i&1?'rgba(0,0,0,.25)':'rgba(255,255,255,.2)';sx.beginPath();sx.arc((i*37)%S1,(i*53)%S1,8+(i%5)*4,0,6.2832);sx.fill()}
@@ -229,7 +233,8 @@ const DLOG={C:Object.freeze(C_),N,
   finally{CVR.tag='';for(let i=0;i<cs.length;i++){try{cs[i].width=cs[i].height=0}catch(e){}}}
   if(!r||!isFinite(r.d2))return null;Q.n++;
   if(kind==='base'){Q.base=true;Q.b2=r.d2;Q.bg=r.gl;Q.bw=r.dw;DLOG.add(C_.CVP,r.d2,r.gl,'alap, indításkor / baseline at start');DLOG.add(C_.CVPW,r.dw,r.dw,'')}
-  else{DLOG.add(C_.CVP,r.d2,r.gl,kind==='rg'?'rajzmunka-őr jelzése / raster guard alert':'kézi / manual');DLOG.add(C_.CVP0,Q.b2,Q.bg,'');DLOG.add(C_.CVPW,r.dw,Q.bw,'')}
+  else{DLOG.add(C_.CVP,r.d2,r.gl,kind==='rg'?'rajzmunka-őr jelzése / raster guard alert':'kézi / manual');DLOG.add(C_.CVP0,Q.b2,Q.bg,'');DLOG.add(C_.CVPW,r.dw,Q.bw,'');
+   if(r.d2>=D.CVP_SLOW_MS&&r.dw>=0&&r.dw<=r.d2*D.CVP_FAST_K)DLOG.add(C_.ACCD,r.d2,r.dw,W.CV2D&&CV2D.on?' – a játék vásznai (js/cv2d.js) gyorsítva maradnak / the game canvases stay accelerated':' – a js/cv2d.js burkoló NEM fut / the js/cv2d.js wrapper is NOT active')}
   let gb=-1,fw=-1;try{const g=W.GW;if(g&&g.bn>0&&isFinite(g.bl))gb=Math.round(g.bl*100)/100}catch(e){}try{const f=W.FXG;if(f&&isFinite(f.w))fw=Math.round(f.w*10)/10}catch(e){}
   DLOG.add(C_.CVPG,gb,fw,'');return r},
  snap(tag,t){const P=DLOG.P;P.sn=t>0?t:now();const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;

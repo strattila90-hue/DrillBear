@@ -4,7 +4,11 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('tunnels');
-const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[5,7,8.5,10,14,20,28,40,60,90],VMIN=1.6,SAFE=3;
+const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[5,7,8.5,10,14,20,28,40,60,90],VMIN=1.6,SAFE=3,
+ /* v7.23 (a): lefelé menet bekapcsolt zuhanófékkel – utazósebesség (m/s), a leszálló-pálya lassulásának tartaléka (a legrosszabb, felhevült fék
+    lassulásának hányada), a sebességszabályozás erősítése (1/s) és az előretekintés ideje (s, a fék felfutási késése); EMIN: a fék legkisebb hatásfoka (felhevülve) – a 2026-12-20-i 1383 m-es
+    gépvesztésnél a fékasszisztens a hűvös fékkel számolt, a fék a zuhanás végére a legkisebb hatásfokra hevült */
+ VDN=20,DN_K=.5,DN_P=4,DN_LAG=.4,EMIN=.4;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „[down] X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
 const LT=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
@@ -82,10 +86,13 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
  vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+ begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;NET.dn=q!=='cave'&&S.st==='D';S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
   if(q==='cave'){msg(W.CAVG&&CAVG.wet(S.x,S.depth)?'{i:drop} A gép a tóba merül – lassan süllyed a fenékre.':'{i:cave} A barlangban nincs alatta talaj – a gép a barlang aljára zuhan! A ZUHANÓFÉK itt is fékez.');if(!(W.CAVG&&CAVG.wet(S.x,S.depth))&&W.alarm3)alarm3();return}
+  if(NET.dnB(false)){msg('{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.');return}
   msg(rel?'{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
  // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]/[home]: a csörlő a felúton a felszínre húzza, [down]: elengedi
+ /* v7.23 (a): lefelé indított zuhanás bekapcsolt fékkel (a barlang levegőjében nem) */
+ dn:false,dnB(cav){return !!(NET.dn&&typeof S!=='undefined'&&S&&S.st==='D'&&NET.bkIn>=.9&&!cav)},
  grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
   msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
  slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
@@ -99,16 +106,21 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}}
   const m=mass(),k=.6*A/m*PIS,d0=S.depth;let left=dt;
   while(left>1e-9&&NET.falling){const h=Math.min(left,.02);left-=h;
-   const fl=NET.floor(S.x,S.depth),dist=fl-S.depth,eff=NET.bkT<1?1:Math.max(.4,1-(NET.bkT-1)*.5);let tgt=clamp(+NET.bkIn||0,0,1);/* v5.85: fokozatos (0..1) kézi fék a függőleges csúszkáról */
-   if(S.set.abk){const vl=Math.min(6,VTOL[S.u.h]*.5),avail=Math.max(1,AB*eff-G),need=NET.vz>vl?(NET.vz*NET.vz-vl*vl)/(2*Math.max(.3,dist)):0;
-    if(!NET.assist&&need>.3*avail)NET.assist=true;
+   const fl=NET.floor(S.x,S.depth),dist=fl-S.depth,eff=NET.bkT<1?1:Math.max(EMIN,1-(NET.bkT-1)*.5);let tgt=clamp(+NET.bkIn||0,0,1);/* v5.85: fokozatos (0..1) kézi fék a függőleges csúszkáról */
+   const cav=!!(W.CAVG&&CAVG.cur&&CAVG.inAir(S.x,S.depth)),dnB=NET.dnB(cav);
+   if(dnB){/* v7.23 (a): lefelé indított gép, bekapcsolt fék – nem rögzít: a sebesség a leszálló-pályán (a legrosszabb fékkel is megállítható), legfeljebb VDN */
+    const vl=Math.min(6,VTOL[S.u.h]*.5),aw=Math.max(1,AB*EMIN-G)*DN_K,vd=Math.min(VDN,Math.sqrt(vl*vl+2*aw*Math.max(0,dist-NET.vz*DN_LAG)))/* DN_LAG: a fék felfutási késésének idejére előre néz */;
+    tgt=clamp((G-k*(1+.8*NET.fin)*NET.vz*NET.vz+DN_P*(NET.vz-vd))/(AB*eff),0,1)}
+   else if(S.set.abk){const vl=Math.min(6,VTOL[S.u.h]*.5),avail=Math.max(1,AB*eff-G),need=NET.vz>vl?(NET.vz*NET.vz-vl*vl)/(2*Math.max(.3,dist)):0;
+    /* v7.23: a beavatkozás kezdete a legrosszabb (felhevült, EMIN) fékkel számolt lassulásból – hosszú zuhanásnál a fék a végére felhevül */
+    if(!NET.assist&&need>.3*Math.max(1,AB*EMIN-G))NET.assist=true;
     if(NET.assist)tgt=Math.max(tgt,clamp((NET.vz>vl?need*1.15+G-k*NET.vz*NET.vz:G-k*NET.vz*NET.vz)/(AB*eff),0,1));
     const vm=NET.vmax(m);if(NET.vz>vm)tgt=Math.max(tgt,clamp((G-k*NET.vz*NET.vz+3)/(AB*eff),0,1))} // sebességkorlátozó: a tonnatömeggel arányos végsebességnél nem gyorsul tovább
    NET.bk+=(tgt-NET.bk)*Math.min(1,h/.25);
    // 1. fokozat: rácsszárnyak – gyorsan nyílnak, a légellenállást növelik (v²); 2. fokozat: súrlódó kitámasztók blokkolásgátlóval (~9 Hz, átlagban változatlan fékerő)
    NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
    const ab=NET.bk*AB*eff*(NET.vz>4&&NET.bk>.5?1+.12*Math.sin(NET.asp):1);let a=G-k*(1+.8*NET.fin)*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
-   const cav=!!(W.CAVG&&CAVG.cur&&CAVG.inAir(S.x,S.depth)),man=NET.bkIn>=.9&&NET.bk>.85&&!cav/* v7.13 C: a barlang közepén a karok nem foghatnak falat */;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;if(cav){if(CAVG.wet(S.x,S.depth))vN=CAVG.water(NET.vz,h);/* tó: lassú süllyedés */else if(vN<VMIN)vN=VMIN/* a fék lassít, de a levegőben nem állhat meg */}const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
+   const man=NET.bkIn>=.9&&NET.bk>.85&&!cav&&!dnB/* v7.13 C: a barlang közepén a karok nem foghatnak falat; v7.23 (a): lefelé menetben nem rögzít */;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;if(cav){if(CAVG.wet(S.x,S.depth))vN=CAVG.water(NET.vz,h);/* tó: lassú süllyedés */else if(vN<VMIN)vN=VMIN/* a fék lassít, de a levegőben nem állhat meg */}const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
    NET.bkT=Math.max(0,NET.bkT+m*ab*(NET.vz+vN)/2*h/NET.hcap()-NET.cool()*h);
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}
@@ -124,6 +136,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  eta(){if(!NET.falling||typeof S==='undefined'||!S)return null;
   const h=NET.ETA_H,m=mass(),fl=NET.floor(S.x,S.depth),tol=VTOL[(S.u&&S.u.h)|0]||VTOL[0],in0=clamp(+NET.bkIn||0,0,1);
   const dist=Math.max(0,fl-S.depth),v0=Math.max(0,+NET.vz||0),base={dist,v:v0};
+  if(in0>=.9&&NET.dnB(!!(W.CAVG&&CAVG.cur&&CAVG.inAir(S.x,S.depth)))){base.auto=true;base.dn=true;base.imp=v0>.5?dist/v0:null;return base}/* v7.23 (a): szabályozott leszállás */
   if(S.set&&S.set.abk){base.auto=true;base.imp=v0>.5?dist/v0:null;return base}
   /* v7.04 noGC: az előrejelzés (200 ms-onként) előre lefoglalt állapotokkal és a pálya Float64Array-ében számol – korábban hívásonként
      akár 3000 állapotobjektum és sok closure készült. A képletek és a lépések sorrendje változatlan (a tesztek ugyanazt az eredményt várják). */

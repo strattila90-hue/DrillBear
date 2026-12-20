@@ -23,7 +23,7 @@ const CIN={on:false,k:0,cap:null,capT:0,hint:0,vg:null,vgW:0,vgH:0,vgS:0,gr:null
    if(CIN.cap){CIN.capT+=dt;if(CIN.capT>CIN.dur(CIN.cap)){CIN.cap=null;if(W.STO&&STO.cur&&STO.cur.id)STO.cur=null}}
    if(CIN.hint>0)CIN.hint=Math.max(0,CIN.hint-dt/5)}},
  vgC(w,h,s,k){k=k||.5;if(CIN.vg&&CIN.vgW===w&&CIN.vgH===h&&CIN.vgS===s&&CIN.vgK===k)return CIN.vg;const c=CIN.vg||(CIN.vg=document.createElement('canvas'));CIN.vgK=k;c.width=Math.max(2,Math.round(w*k));c.height=Math.max(2,Math.round(h*k));const g=c.getContext('2d'),r=g.createRadialGradient(c.width/2,c.height/2,Math.min(c.width,c.height)*.28,c.width/2,c.height/2,Math.hypot(c.width,c.height)*.55);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(0,0,0,${s})`);g.fillStyle=r;g.fillRect(0,0,c.width,c.height);CIN.vgW=w;CIN.vgH=h;CIN.vgS=s;return c},
- grain(){if(CIN.gr)return CIN.gr;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),d=g.createImageData(96,96);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);return CIN.gr=c},
+ grain(){if(CIN.gr)return CIN.gr;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d',{willReadFrequently:true})/* v7.23 F2: az RZ.ov visszaolvassa */,d=g.createImageData(96,96);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);return CIN.gr=c},
  post(x,w,h,ts,dt,day,ry){const q=CIN.q(),k=CIN.k,cin=CIN.on;
   if(CIN.rl()&&q>=1||cin){
    // v5.89: teljes minőségen a vignetta a vászon eszköz-felbontásán tárolódik, így 1:1 másolás (a fél felbontásúnak 4×-es, simított nagyítása ~3× drágább volt)

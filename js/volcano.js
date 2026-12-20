@@ -52,6 +52,12 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
      visszafelé haladva a szakaszok x-tartományát összegezzük; ha bármelyik a forró zónán át vezet, zár */
   for(let i=tr.length-1;i>=0;i--){const t=tr[i];if(!t||(t[0]!=='L'&&t[0]!=='R'))break;x+=(t[0]==='R'?-1:1)*Math.max(0,+t[1]||0);if(x<a)a=x;if(x>b)b=x}
   if(a===b||!Number.isFinite(a+b))return null;for(const s of SITES)if(b>s.x-HOT&&a<s.x+HOT)return s;return null},
+ /* v7.23: HAZA a pálya szélénél – a felszíni út (a nyom végétől az első U/D bejegyzésig tartó vízszintes szakaszok) a szélen (EDGE) túlra
+    vezethet (mélyben, 3 m alatt a szél nem érvényes); a felszínen a szél minden lépésben megállította a gépet (H -> idle villogás).
+    Ilyenkor a szakaszok egyetlen, egyenes szakasszá vonódnak össze a felszíni út kezdőpontjáig. Igaz, ha változtatott a nyomon. */
+ edgeH(){if(typeof S==='undefined'||!(S.depth<3))return false;const tr=S.tr;if(!tr||!tr.length)return false;let x=+S.x,out=false,i=tr.length-1;
+  for(;i>=0;i--){const t=tr[i];if(!t||(t[0]!=='L'&&t[0]!=='R'))break;x+=(t[0]==='R'?-1:1)*Math.max(0,+t[1]||0);if(Math.abs(x)>EDGE+1e-6)out=true}
+  if(!out||!Number.isFinite(x)||!Number.isFinite(+S.x))return false;const d=S.x-x;tr.length=i+1;if(Math.abs(d)>1e-6)tr.push([d>0?'R':'L',Math.abs(d)]);return true},
  sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');
   if(typeof toast==='function')toast('{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!')},
  nearest(x){let b=null,bd=1e9;for(const s of SITES){const d=Math.abs(x-s.x);if(d<bd){bd=d;b=s}}return[b,bd]},

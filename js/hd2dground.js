@@ -18,7 +18,7 @@ function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;r
 function px(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x|0,y|0,w|0||1,h|0||1)}
 function blob(g,cx,cy,rx,ry,col){g.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const q=1-(dy*dy)/(ry*ry+.01);if(q<0)continue;const hw=Math.round(rx*Math.sqrt(q));g.fillRect(cx-hw,cy+dy,hw*2+1,1)}}
 // kő: szabálytalan sokszög (nem ovális), alul-jobbra árnyék, felül-balra keskeny fény; a színe a kőzetbe olvad
-function boulder(seed,P){const w=18,h=13,c=mk(w,h),g=c.getContext('2d');if(!g)return c;const n=9,cx=9,cy=7,V=[];
+function boulder(seed,P){const w=18,h=13,c=mk(w,h),g=c.getContext('2d',{willReadFrequently:true})/* v7.23 F2: visszaolvasott vászon (élesítés) */;if(!g)return c;const n=9,cx=9,cy=7,V=[];
  for(let i=0;i<n;i++){const a=i/n*6.2832,r=.72+fr(seed*7.3+i)*.36;V.push([cx+Math.cos(a)*7.4*r,cy+Math.sin(a)*5.2*r])}
  const poly=(dx,dy,sc)=>{g.beginPath();for(let i=0;i<n;i++){const x=cx+(V[i][0]-cx)*sc+dx,y=cy+(V[i][1]-cy)*sc+dy;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
  g.imageSmoothingEnabled=false;poly(0,0,1.08);g.fillStyle=P[0];g.fill();poly(0,0,1);g.fillStyle=P[1];g.fill();

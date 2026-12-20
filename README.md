@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.23 – Fix for the surface frame-rate collapse, safe shaft descent, HOME at the map edge
+- Surface collapse: the v7.22 phone measurement showed that, after the collapse, Chrome draws every canvas created without the `willReadFrequently` setting in software (8.9–15.6 ms for the probe), while canvases with an explicit `willReadFrequently: false` stay GPU-accelerated (0–0.1 ms). This is a document-wide, one-way Chrome switch. The new `js/cv2d.js` (loaded first) gives every 2D canvas of the game and of Pixi an explicit setting, so the switch no longer affects them. The three canvases that are read back get `willReadFrequently: true`.
+- Diagnostic log: "Chrome document-wide acceleration switch-off detected" when the probe without the setting is slow but the explicit one is fast.
+- Shafts: if you started the machine downwards and the FALL BRAKE is on, the brake no longer locks the machine in the shaft. It slows the descent (at most 20 m/s), sets the machine down at the bottom without damage, and drilling continues downwards. If the fall did not start from a downward command, the brake still stops and locks the machine as before.
+- Fall-brake assistant: it now plans with the hot (weakest) brake, so long falls land safely (on 20 Dec a machine was lost at 1383 m at 44.6 m/s).
+- HOME at the map edge: if the surface route back led beyond the map edge (x ±1150 m), HOME started and stopped every frame; now the surface stretch is straightened first.
+
 ## v7.22 – Measurement round for the surface collapse, HOME check on the whole surface route
 - Diagnostic log: lost and restored 2D canvas contexts (`contextlost` / `contextrestored`) are logged with the creating file and a running count; each state snapshot shows the totals and whether the play-area canvas context is intact.
 - The canvas acceleration probe also measures 2D drawing on canvases created with an explicit `willReadFrequently: false` setting (Chrome's document-wide acceleration switch-off only affects canvases without this setting).
