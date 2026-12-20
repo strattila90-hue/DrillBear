@@ -5,7 +5,7 @@
      ZMIN_TOT (0,5×; a kirajzolt terület legfeljebb a normál nézet 4-szerese); gyenge minőségen a régi, szigorúbb határ (közepes 0,5×, alap 0,6×)
      marad. Távoli nézetben (0,55×) így alig lehet tovább távolítani, közeli kamerában (2×) 0,25×-ig. Legnagyobb közelítés 3×.
      LOOK.cz = a ténylegesen kirajzolt kameraszorzó (az index.html drawF() írja; Dioráma módban CAM_Z-vel és CAM_ZMAX-szal), előtte CAM.zoom().
-   • v7.19: a húzás legfeljebb PAN_K (1) képernyőnyire viheti a képet a géptől (a látható képhez mérve, LIM felső korláttal) – mélyről a felszín
+   • v7.19: a húzás legfeljebb PAN_K (1,5; tulajdonosi döntés) képernyőnyire viheti a képet a géptől (a látható képhez mérve, LIM felső korláttal) – mélyről a felszín
      nem húzható be, így a felszíni darabkészlet nem töltődik fel a mélyben. A távoli tájékozódásra a minitérkép való.
    • Billentyűzet: + / − nagyít / távolít, 0: azonnal vissza alapállásba.
    • Dupla koppintás a világon: azonnal vissza alapállásba (nem kell kivárni az 5 mp-et).
@@ -18,7 +18,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('look');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
-const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,PAN_K:1,ZMIN_TOT:.5,cz:0,pts:new Map(),g:null,hinted:false,fast:false,tp:null,R0:160,R1:450,
+const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,PAN_K:1.5,ZMIN_TOT:.5,cz:0,pts:new Map(),g:null,hinted:false,fast:false,tp:null,R0:160,R1:450,
  // a legnagyobb távolítás: összesítve (kamera × nézelődés) legalább ZMIN_TOT, gyengébb minőségen a régi, szigorúbb határ (kitávolítva sokkal nagyobb terület rajzolódik);
  // legfeljebb 1 (a nézelődés magától sosem nagyít); hibás kameraérték -> 1
  minZ(){const q=W.Gov&&Gov.q!=null?Gov.q:2,f=q>=2?.4:q===1?.5:.6,t=f>LOOK.ZMIN_TOT?f:LOOK.ZMIN_TOT;let c=LOOK.cz;if(!(c>1e-6&&c<1e6))try{c=W.CAM&&CAM.zoom?+CAM.zoom():1}catch(e){c=1}if(!(c>1e-6&&c<1e6))c=1;const m=t/c;return m<1?m:1},

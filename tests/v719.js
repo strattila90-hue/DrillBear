@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.19, sw drillup-v237',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v237'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.19, sw drillup-v238',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v238'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -222,16 +222,16 @@ t('határesetek: nincs eladható anyag, NaN és 0 kg-os készlet – nincs kivé
 t('angol szövegek és a jelvény helye a depó fülön',()=>{
  const g=boot(),en=g.sb.I18N_DICT;for(const k of['Vonat indítása – eladás','Vonat indítása – elszállítás','A depó tele – a vonat úton','A depó tele – nincs eladható anyag'])ok(typeof en[k]==='string'&&en[k].length>3,'EN: '+k);
  ok(/html\.dpon #perfC\.fx\{bottom:auto;top:calc\(env\(safe-area-inset-top,0px\) \+ 275px\);left:20px\}/.test(rd('ui.css')))});
-group('Z116) v7.19: kamera-korlát – a húzás legfeljebb 1 képernyő, a távolítás összesítve legalább 0,5×');
+group('Z116) v7.19: kamera-korlát – a húzás legfeljebb 1,5 képernyő, a távolítás összesítve legalább 0,5×');
 const lk=()=>{const g=boot(),L=g.sb.LOOK,C=g.sb.CAM,G=g.sb.Gov;L.reset();L.W0=400;L.H0=700;L.zo=1;L.z=1;L.cz=0;C.z=1;G.q=2;return{g,L,C,G}};
-t('egy képernyőnél tovább húzva a kép a határon áll meg, mindkét irányban; kicsinyítve a határ világegységben nő, képernyőben 1 marad',()=>{
- const{L}=lk();eq(L.PAN_K,1);eq(L.ZMIN_TOT,.5);L.pan(5000,-5000);eq(L.px,400);eq(L.py,-700);L.pan(-20000,20000);eq(L.px,-400);eq(L.py,700);
- L.reset();L.zo=.5;L.pan(5000,5000);eq(L.px,800);eq(L.py,1400);near(L.px*L.zo,L.W0,1e-9,'képernyőben egy');
- L.reset();L.zo=2;L.pan(5000,5000);eq(L.px,200);eq(L.py,350);L.reset();L.zo=1;L.pan(100,-50);eq(L.px,100);eq(L.py,-50,'a határon belül változatlan')});
+t('1,5 képernyőnél tovább húzva a kép a határon áll meg, mindkét irányban; kicsinyítve a határ világegységben nő, képernyőben 1,5 marad',()=>{
+ const{L}=lk();eq(L.PAN_K,1.5);eq(L.ZMIN_TOT,.5);L.pan(5000,-5000);eq(L.px,600);eq(L.py,-1050);L.pan(-20000,20000);eq(L.px,-600);eq(L.py,1050);
+ L.reset();L.zo=.5;L.pan(5000,5000);eq(L.px,1200);eq(L.py,2100);near(L.px*L.zo,1.5*L.W0,1e-9,'képernyőben 1,5');
+ L.reset();L.zo=2;L.pan(5000,5000);eq(L.px,300);eq(L.py,525);L.reset();L.zo=1;L.pan(100,-50);eq(L.px,100);eq(L.py,-50,'a határon belül változatlan')});
 t('W0 = H0 = 0 (első képkocka előtt): a LIM érvényes; NaN / Infinity bemenet után a kamera véges',()=>{
  const{L}=lk();L.W0=0;L.H0=0;L.pan(1e5,-1e5);eq(L.px,L.LIM);eq(L.py,-L.LIM);
- L.reset();L.W0=400;L.H0=700;L.zo=NaN;L.pan(1e5,0);eq(L.px,400,'hibás zo -> 1');L.zo=1;
- L.reset();L.pan(NaN,Infinity);eq(L.px,0);eq(L.py,700);ok(isFinite(L.px)&&isFinite(L.py));
+ L.reset();L.W0=400;L.H0=700;L.zo=NaN;L.pan(1e5,0);eq(L.px,600,'hibás zo -> 1');L.zo=1;
+ L.reset();L.pan(NaN,Infinity);eq(L.px,0);eq(L.py,1050);ok(isFinite(L.px)&&isFinite(L.py));
  L.reset();const z=L.z;L.zoomAt(NaN,10,10);eq(L.z,z);L.zoomAt(0,10,10);eq(L.z,z);L.zoomAt(-2,10,10);eq(L.z,z);
  L.zoomAt(1.5,NaN,Infinity);ok(isFinite(L.px)&&isFinite(L.py)&&isFinite(L.z)&&isFinite(L.zo));L.zoomAt(Infinity,10,10);eq(L.z,L.MAX);ok(isFinite(L.px)&&isFinite(L.py))});
 t('összesített kicsinyítés: normál 0,5, távoli nézet (0,55×) 0,5/0,55, közeli kamera (2×) 0,25; gyenge minőségen a szigorúbb régi határ',()=>{
@@ -243,7 +243,7 @@ t('a ténylegesen kirajzolt kameraszorzó (LOOK.cz, Dioráma: CAM_ZMAX) számít
  L.cz=NaN;near(L.minZ(),.5/1.71,1e-12,'hibás cz -> CAM.zoom()');L.cz=0;C.z=1;L.reset();
  ok(/LOOK\.zo=zo;LOOK\.W0=W0;LOOK\.H0=H0;LOOK\.cz=zo\/Math\.max\(1e-6,ds\*LOOK\.z\)/.test(rd('index.html')))});
 t('a képkocka tartja a határt (forgatás / átméretezés / távoli nézet után), és visszahozza a távolítást a határig',()=>{
- const{L,C}=lk();L.pan(300,600);L.last=Date.now();L.W0=200;L.H0=300;L.frame(.016);eq(L.px,200);eq(L.py,300);
+ const{L,C}=lk();L.pan(500,900);eq(L.px,500);eq(L.py,900);L.last=Date.now();L.W0=200;L.H0=300;L.frame(.016);eq(L.px,300);eq(L.py,450);
  C.z=.55;L.z=.5;L.last=Date.now();for(let i=0;i<120;i++)L.frame(.05);ok(L.z>.5/.55-.002&&L.z<=.5/.55+1e-9,'a határig visszajön');L.z=NaN;L.frame(.016);ok(isFinite(L.z));C.z=1;L.reset()});
 t('noGC: a clampP, a minZ és a frame forrásában nincs foglalás; a mellékhatás leírva',()=>{
  const{L}=lk();for(const f of['clampP','minZ','frame']){const src=String(L[f]);ok(!/=>|\bnew\b|\[\]|\{\}/.test(src),f)}
