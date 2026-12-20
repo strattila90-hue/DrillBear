@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.19, sw drillup-v234',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v234'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.19, sw drillup-v235',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v235'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
