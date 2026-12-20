@@ -657,7 +657,7 @@ t('billentyűzet: + / − nagyít a kép közepe körül, 0 vissza; a súgó és
 t('felfedező-jelölés: csak nézelődés közben, a 160–450 m-es körzet fel nem fedezett üregei',()=>{const g=boot(),L=g.sb.LOOK,S=g.T.S;S.x=0;S.depth=300;const P=require('./harness').P();
  g.sb.CAV.near=()=>[{id:'a',x:0,d:500,rx:20,ry:10},{id:'b',x:0,d:350,rx:20,ry:10},{id:'c',x:0,d:1000,rx:20,ry:10},{id:'d',x:20,d:520,rx:20,ry:10}];g.sb.CAV.found=()=>({d:1});
  const V={x:P,K:10,w:400,h:600,rx:0,ry:300,SX:m=>200+m*10,SY:m=>300+(m-300)*10,ts:0};L.reset();eq(L.marks(V),0,'alapállásban nincs jel');L.zo=.25*((g.sb.DESK&&g.sb.DESK.s)||1);L.z=.25;L.px=1;g.sb.ZM.z=1;g.sb.CAM.z=1;eq(L.marks(V),1,'csak az a: b túl közel, c túl messze, d már felfedezett');L.reset()});
-t('gyengébb minőségen kevésbé lehet kitávolítani (kevesebb rajzolnivaló)',()=>{const g=boot(),L=g.sb.LOOK,G=g.sb.Gov;const q0=G.q;G.q=2;eq(L.minZ(),.4);G.q=1;eq(L.minZ(),.5);G.q=0;eq(L.minZ(),.6);L.reset();L.z=.4;L.last=Date.now();L.frame(.1);ok(L.z>.4,'a határig visszajön');G.q=q0;L.reset()});
+t('gyengébb minőségen kevésbé lehet kitávolítani (kevesebb rajzolnivaló)',()=>{const g=boot(),L=g.sb.LOOK,G=g.sb.Gov;const q0=G.q;g.sb.CAM.z=1;/* v7.19: összesítve legalább 0,5× (ZMIN_TOT) */G.q=2;eq(L.minZ(),.5);G.q=1;eq(L.minZ(),.5);G.q=0;eq(L.minZ(),.6);G.q=2;L.reset();L.z=.4;L.last=Date.now();L.frame(.1);ok(L.z>.4,'a határig visszajön');G.q=q0;L.reset()});
 group('Z20) v5.79: fekete doboz – „📼 Mi történt?”: hogyan és miért pusztult el a gép');
 t('robbanás hőtől: a jelentés rögzíti az okot és a számokat, túléli az újrakezdést, a Tudás fülön elérhető',()=>{const g=boot(),vm=require('vm'),B=g.sb.BB,D=g.sb.DMG;let S=g.T.S;ok(B&&D);
  S.depth=2300;S.x=40;S.max=2400;S.hp=60;for(let i=0;i<5;i++){S.hp-=8;B.tick(1.01)}eq(B.buf.length,5);
