@@ -74,6 +74,11 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(!b)return{t:'{i:home} Menj a bázisra',dis:1,k:'x'};
   if(S.st!=='idle'&&!DEP.job)return{t:'{i:hold} Állítsd meg a gépet',dis:1,k:'x'};
   if(DEP.job)return{t:'{i:stop} Megállít – '+fk(sum(S.cg))+' maradt'+(DEP.paid>0?' · +'+ft(DEP.paid):''),dis:0,k:'stop',fn:()=>{DEP.auto=false;DEP.stop()}};
+  /* v7.19: teli depónál, rakománnyal a gépen a fő gomb a vonatot indítja (kényszerített eladás) – eddig ilyenkor is „Kirakodás” maradt,
+     ami azonnal leállt, és eladni csak a „Kirakodás és eladás” gombbal lehetett */
+  if(has&&DEP.stock()>=val('s')-1e-6){if(away)return{t:'{i:loco} A depó tele – a vonat úton… '+Math.max(0,Math.ceil((S.tw.t1-now())/1e3))+' mp',dis:1,k:'away'};
+   if(p.out.length)return{t:p.cash>0?'{i:loco} Vonat indítása – eladás '+ft(p.cash)+' ('+fk(p.kg)+')':'{i:loco} Vonat indítása – elszállítás '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
+   return{t:'A depó tele – nincs eladható anyag',dis:1,k:'none'}}
   if(has)return{t:'{i:arrD} Kirakodás – '+fk(sum(S.cg)),dis:0,k:'start',fn:()=>DEP.start()};
   if(away)return{t:'{i:loco} Úton… '+Math.max(0,Math.ceil((S.tw.t1-now())/1e3))+' mp',dis:1,k:'away'};
   if(p.out.length)return{t:p.cash>0?'{i:loco} Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')':'{i:loco} Elszállítás – '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};

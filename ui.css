@@ -125,6 +125,8 @@ body.cin #awCard{display:none!important}
 /* teljesítmény-sarok (js/perf.js): a lebegő gombsor (#tlB: bottom = --hb + 34 px, 38 px magas) fölött, a HUD-riasztások alatt */
 #perfC{display:none;position:absolute;left:8px;bottom:calc(var(--hb,0px) + 80px);z-index:5;pointer-events:none;flex-direction:column;align-items:flex-start;gap:3px;max-width:min(64vw,260px)}
 #perfC.fx{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:70}
+/* v7.19: a depó fülön a teljesítmény-jelvény a depó-jelenet képére kerül (felülről mérve; eddig a gombsoron eltakarta a „Kirakodás és eladás” feliratát) */
+html.dpon #perfC.fx{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 275px);left:20px}
 #perfC #fpsB,#perfC #dbgP{background:rgba(0,0,0,.62);color:#7cff6a;border-radius:8px;font-family:monospace}
 #perfC #fpsB{padding:2px 7px;font-size:11px;line-height:1.4;white-space:nowrap}
 #perfC #dbgP{padding:4px 6px;font-size:9.5px;line-height:1.25;white-space:pre;overflow:hidden;max-height:40vh}

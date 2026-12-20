@@ -86,6 +86,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
   - the (e) GPU breakdown has two new stages, "Pixi world off" and "baked tiles off" (108 s in total); the pre-baked tiles now stay on during the breakdown, so it measures the real render path;
   - the raster guard tries the same two switches once per session, for 2.5 s each, logs whether the frame time improved and always restores them.
 - Depot upgrades are open again (storage yard, conveyor, wagons, locomotive): at level 1 the 5 t storage yard could not take the machine's cargo, so drilling stopped. Surface buildings and the drilling tower stay frozen.
+- When the depot is full and the machine still carries cargo, the main depot button now starts the train (sell), instead of an unload that stops at once. The performance badge no longer covers the depot buttons.
 - The full plan for v7.19–v7.21 (tunnel collapse, crane HOME, report clipboard, day counter, deadline, save slots) is in `docs/TERV_v719.md`.
 
 ## v7.18 – Frame-rate collapse fix (pre-baked tunnels, raster guard)
