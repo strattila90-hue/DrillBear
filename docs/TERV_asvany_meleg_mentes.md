@@ -1,7 +1,7 @@
 # Terv: ásványeloszlás, melegedés, mentésméret (felderítés és terv, kód nélkül)
 
 Állapot: kapuőri jóváhagyásra vár. Kódot csak jóváhagyás után írok.
-Forrás: a 120 Hz-es átvételi mérés naplója (46:39, 2026-12-20, sw v239) és Straszi két észrevétele.
+Forrás: a 120 Hz-es átvételi mérés naplója (46:39, 2026-12-20, sw v239), Straszi két észrevétele és az ásványok alakjáról szóló visszajelzése.
 A három pont külön is jóváhagyható.
 
 ## 1. Mentésméret: nem hízik kontrollálatlanul
@@ -57,7 +57,66 @@ A három pont külön is jóváhagyható.
   - A 120 fps-es elvárást nem sérti, mert mozgás közben teljes sebesség marad.
 - R2: kevesebb vászon-csere (a járatdarabok újrahasznosítása). Csak ha a mérés szerint ez is számít.
 
-## 3. Ásványeloszlás: természetesebb, csoportos elrendezés
+## 3. Ásványzsebek: természetesebb alak és elrendezés, és ami „nem tűnik el”
+
+Straszi visszajelzése (2026-12-20): „Az ásványok kinézete jó, de a formája túl szabályos, nem olyan, mint a valóságban, pl. karmolásnyom vagy repedés stb., és nem is tűnik el mindegyik.” A kép (az ásvány textúrája) marad, az alak és az eloszlás változik.
+
+**Kompatibilitás (Straszi döntése):** „jelenleg csak én játszom rajta … a mentés nem baj, és a járatok sem, mert teszt az egész.” Az új mező tehát a meglévő játékokra is érvényes, régi-mentés kímélő átmenet nem kell.
+- A kibányászott zsebek listája (`S.pk`) az új formátumra ürül.
+- Az egyszeri átállás (`ORB.migrate`, `S.pkm`) újra lefut az új mezőre, csak jelöléssel, raktér nélkül. Így a már kifúrt járatokban nem jelenik meg új zseb.
+
+### 3.0 Miért nem tűnik el mindegyik (felderítés, kód nélkül)
+
+Mérés a harnessben, mozgástípusonként. Kódtól függetlenül négy útvonal: egyenes le, bal-jobb, íves fordulók, visszafordulás a saját járatban.
+- **Ahol a gép útja eléri a zsebet** (a középpont r + 2,2 m-en belül): a 69 ilyen zsebből mind a 69 kibányászódott. A gyűjtés működik.
+- **Barlang és láva:** a zsebmező nem zárja ki őket. 6 km × 3 km-en 27 780 zsebből 54 (0,2%) barlang levegőjében, 178 (0,6%) lávában van. Ezek sosem bányászhatók ki, de ritkák.
+- **A fő ok: a kép nagyobb, mint a gyűjtési kör.** Mérve:
+  - a zseb képének sugara 1,15·r (r = 1,1–1,9 m);
+  - a rajzolt járat fele 2,2 m, a fal pereme 2,9 m-ig ér (`data/gfxworld.js` `TUN_HALF` 22 px, `WALL_W` 7 px, 10 px/m);
+  - a gyűjtési határ viszont csak r + 2,2 m a járat tengelyétől.
+
+  Így van egy sáv, ahol a zseb képe belelóg a járat falába vagy peremébe, de a zseb nem lesz kibányászva.
+- **Rácsos fúrásnál ez rendszeres.** A zseb rácscsomóponton ül. Ha a gép a szomszédos rácsvonalon, 4,5 m-re halad el mellette:
+  - a gyűjtési határ legfeljebb 4,1 m, tehát a zseb sosem bányászódik ki;
+  - a kép és a falperem 4,2–5,1 m-ig ér, tehát a sugarak 64%-ánál a zseb képe a falba lóg.
+
+  A szemnek ez úgy néz ki, mintha a gép „átment rajta, és bent maradt”.
+
+**Javítás (A6):** a gyűjtés és a kép ugyanazt a geometriát használja (lásd lent). Ami a rajzolt járatba vagy a falperembe ér, az eltűnik. Ami megmarad, az teljes egészében a falperemen kívül van, tehát sosem lóg a járatba. A barlangi és lávás zsebek nem keletkeznek (A7).
+
+### 3.1 Alak: repedés, karmolás, fészek (A5)
+
+Egy zseb nem egy kerek kép, hanem **rövid, szabálytalan törött vonal** (2–8 szakasz). Minden szakaszra ugyanaz az ásványtextúra kerül, a szakasz irányába forgatva és nyújtva. Az egymásba érő, ellipszissé nyújtott képek folytonos, cikcakkos csíkot adnak. A kép tehát marad, csak a forma lesz természetes.
+
+Alakfajták (a valóságban: telér-repedés, karcos csíkozás, üregkitöltő fészek):
+
+| Fajta | Arány | Felépítés |
+|---|---|---|
+| **Repedés** | ~50% | Fő irány tetszőleges, kissé a rétegzéshez (vízszinteshez) húzva. 3–6 szakasz, egyenként 1,2–2,5 m, szakaszonként ±25° törés. 30% eséllyel egy oldalág 1–2 szakasszal. Vastagság 0,3–0,9 m, a végek felé vékonyodik. Teljes hossz kb. 4–10 m. |
+| **Karmolás** | ~30% | 2–4 párhuzamos, rövid csík (2–4 m, ±8° eltérés), 0,6–1,0 m-re egymástól, kissé elcsúsztatva. Vékony (0,25–0,5 m). |
+| **Fészek** | ~20% | 3–5 kisebb, egymásba csúszó folt, szabálytalan halom. Ez áll a mostani kerek zsebhez a legközelebb, de már nem kör. |
+
+Egyéb szabályok:
+- **Rácshoz igazítás (v7.12-es döntés):** a zseb horgonypontja (a középső csúcsa) rácscsomóponton ül, így a rácsos fúrással továbbra is pontosan célozható.
+- **Tömeg:** a zseb teljes tömege ugyanaz, mint most (`PK` kg-képlete, r helyett a hosszal × vastagsággal arányos méretszorzó). A szakaszok a hosszuk × vastagságuk arányában osztoznak rajta.
+- **Opcionális, Straszi kérésére:** az alakfajta függhet az ásványtól (fémek inkább repedés, drágakövek inkább fészek). Alapból ugyanaz a súlyozás minden ásványnál.
+
+### 3.2 Gyűjtés szakaszonként (A6)
+
+**Szabály:** egy zsebszakasz kibányászott, ha a fúrás szakaszának távolsága tőle ≤ `CUT_M` + a zsebszakasz fél vastagsága.
+- `CUT_M` = a rajzolt járat falperemének távolsága a tengelytől (2,9 m). A `data/gfxworld.js` `TUN_HALF` és `WALL_W` értékéből és a `K` méretarányból számolódik, nem új szám.
+- A távolság két szakasz távolsága: 0, ha metszik egymást, különben a négy pont–szakasz távolság minimuma. Új, foglalásmentes `PK.dss()` függvény.
+
+**Csak az tűnik el, ami a járatba ér.** Ha egy 8 m-es repedést keresztben átfúr a gép, a két vége a falban marad, ahogy a valóságban is. A begyűjtött rész tömege a szakaszok arányában kerül a raktérbe. Az üzenet zsebenként egyszer szól, mint most.
+
+**Alternatíva Straszi döntésére:** ha a zsebnek bármely része a járatba ér, az egész zseb eltűnik és teljes tömeggel jön. Ez egyszerűbb, de kevésbé természetes. **Ajánlott a szakaszonkénti.**
+
+**Mentés:** `S.pk` = [zsebazonosító, szakasz-bitmaszk] párok, laposan egy egész számos tömbben.
+- Ugyanúgy legfeljebb `MINED_MAX` zseb, a legrégebbi esik ki.
+- A teljesen kibányászott zseb maszkja csupa 1.
+- Pár zsebenként kb. 14 bájt. 6000 zseb legfeljebb kb. 84 kB, de egy szokásos játékban néhány száz zseb, néhány kB.
+
+### 3.3 Elrendezés: vidékek és csoportok (A1–A4, változatlanul javasolva) és kizárás (A7)
 
 **Miért egyforma most:** a zsebmező (`core/terrain/pockets.js`, `data/ores.js`) „rácsos véletlen”:
 - a világ 18 m-es cellákra oszlik (`CELL_M`), cellánként legfeljebb egy zseb, 50% eséllyel (`P`);
@@ -65,47 +124,69 @@ A három pont külön is jóváhagyható.
 
 Emiatt a zsebek közt mindig nagyjából egyforma a távolság: nincs csoport és nincs üres szakasz. A szem ezt rácsnak látja.
 
-**Javasolt új mező** (determinisztikus, a világ magjából, mentés nélkül; a gazdaság nem változik):
-- **A1 – ércvidékek:** nagy léptékű, lágy zajtérkép (kb. 150 m-es cellák, simított értékzaj). A zseb-gyakoriságot 0 és kb. 2,5-szörös közt szorozza: lesznek gazdag vidékek és szinte üres szakaszok. **Az átlagos sűrűség ugyanannyi marad, mint most** (a szorzó várható értéke 1), így a bevétel és a játékmenet egyensúlya nem változik.
+**Új mező** (determinisztikus, a világ magjából, mentés nélkül; az átlagos gazdaság nem változik):
+- **A1 – ércvidékek:** nagy léptékű, lágy zajtérkép (kb. 150 m-es cellák, simított értékzaj). A zseb-gyakoriságot 0 és kb. 2,5-szörös közt szorozza: lesznek gazdag vidékek és szinte üres szakaszok. Az átlagos sűrűség ugyanannyi marad (a szorzó várható értéke 1).
 - **A2 – csoportok:** a 18 m-es cellában egy csoport-középpont van, körülötte 1–4 zseb szóródik, 4–7 m-es szórással.
-  - A csoport mérete a vidék gazdagságától függ, a cellahatáron át is szóródhat.
-  - A zsebek a fúrási rácsra igazodnak, mint most (v7.12-es döntés: a rácsos fúrással pontosan célozhatók), és egy rácspontra csak egy zseb kerül.
-- **A3 – ásványtársulás:** egy csoporton belül a zsebek kb. 70%-a ugyanaz az ásvány, a többi a réteg szokásos súlyozásával jön. Így egy csoport egy „lelőhely”, ahogy a természetben is.
-- **A4 – szélesebb szórás:** a csoport-középpont a cella teljes területén lehet (0–1, nem 0,2–0,8). A rács-érzet így eltűnik.
-- Változatlan marad:
+  - A csoport mérete a vidék gazdagságától függ.
+  - A horgonypontok rácsra igazodnak, és egy rácspontra csak egy zseb kerül.
+- **A3 – ásványtársulás:** egy csoporton belül a zsebek kb. 70%-a ugyanaz az ásvány; a többi a réteg szokásos súlyozásával jön.
+- **A4 – szélesebb szórás:** a csoport-középpont a cella teljes területén lehet (0–1, nem 0,2–0,8).
+- **A7 – kizárás:** nem keletkezik zseb, amelynek horgonypontja barlang levegőjében (`CAVG.inAir`) vagy lávában (`LV.where`) van. A barlangfal-közeli zsebek maradnak: ott a fúrás eléri őket.
+- **Változatlan marad:**
   - a rétegek és az ásványok rétegbeli súlyai;
-  - a zsebek tömege;
   - a sekély határ (`DMIN_M`);
-  - a látható zsebek legnagyobb száma (`VIS_MAX` 64; ha a gazdag vidéken kevés, 96-ra emelhető).
+  - a fényudvar: zsebenként egy, a súlypontban, a kiterjedéshez méretezve.
 
-**Kompatibilitás:**
-- A kibányászott zsebek azonosítói a mentésben maradnak. Az új mezőben a zsebek máshol lesznek, ezért egy régi azonosító véletlenül egy új zsebet is „kibányászottnak” jelölhet. Ez ritka és ártalmatlan.
-- A már kifúrt járatok mentén lévő zsebek a meglévő szabály szerint (`TUN_R_M`) eleve kibányászottnak számítanak, így a régi járatokban nem jelennek meg új zsebek.
-- **Kérdés Straszinak:** az új eloszlás a meglévő játékokra is érvényes legyen (ajánlott), vagy csak új játéknál?
+### 3.4 Rajz és teljesítmény
 
-**Tesztek (`tests/`, új csoport):**
-- Determinisztikus: ugyanaz a mag ugyanazt a mezőt adja.
-- Az átlagos sűrűség és az átlagos érték 1 km²-en ±10%-on belül a mostanival.
-- Van csoportosulás: a legközelebbi szomszéd távolságának eloszlása szórtabb, mint most (pl. a 20%-os és 80%-os percentilis aránya nagyobb), és vannak 60 m-nél nagyobb üres foltok.
-- Egy rácsponton legfeljebb egy zseb van, és minden zseb rácsponton ül.
-- A3: egy csoporton belül a leggyakoribb ásvány aránya legalább 60%.
-- Szélső értékek: NaN vagy végtelen koordináta, 0 mélység, a Föld középpontja: nincs zseb, nincs hiba.
-- noGC: a `cell()` és a keresés nem foglal.
+- **`ORB.vis()`** szakaszokat gyűjt előre lefoglalt tömbökbe:
+  - x, d, hossz, szög, vastagság, ásvány;
+  - legfeljebb `VIS_MAX` (64) zseb × legfeljebb 8 szakasz = 512.
+- **Pixi (`GW.pockets`):** a sprite-készlet egyszer 512 sprite-ra bővül. Szakaszonként egy forgatott, nyújtott sprite: `rotation`, `width` = hossz + vastagság, `height` = vastagság.
+- **Canvas2D (`ORB.c2d`, tartalék és Dioráma):** `setTransform` + `drawImage` szakaszonként.
+  - Az LQ-perem (`THEMEDATA.LOQ`) elforgatott ellipszis lesz.
+  - A látható szakaszok száma jellemzően 50–200.
+- **noGC:** a cella-generálás, a keresés és a rajz nem foglal. A szakaszok egy előre lefoglalt `Float64Array`-be kerülnek, mint most az `SG`.
+- **Költség:** cellánként legfeljebb 4 zseb × 8 szakasz hash-sel és néhány trigonometriai hívással. Ha kell, egy kis LRU-gyorsítótár (előre lefoglalt) tartja a látható cellákat. A 120 fps-es követelményt a mérő-APK-val ellenőrzöm.
 
-**Teljesítmény:** cellánként legfeljebb 4 zseb, a keresés egy cellával szélesebb sávban fut. Ez néhányszor annyi hash-számolás, foglalás nélkül, elhanyagolható.
+### 3.5 Tesztek (`tests/`, új csoport)
 
-**Érintett fájlok:**
-- `data/ores.js` (új állandók: vidék-cella, szorzó-tartomány, csoportméret, szórás, társulási arány);
-- `core/terrain/pockets.js` (a mező);
-- `js/orebind.js` (a keresés cellánként több zsebet néz);
-- tesztek.
+- **Determinisztikus:** ugyanaz a mag ugyanazt a mezőt és ugyanazokat a szakaszokat adja.
+- **Sűrűség és érték:** az átlagos zsebsűrűség és az átlagos érték 1 km²-en ±10%-on belül a mostanival.
+- **Alak:**
+  - minden fajta előfordul nagyjából a megadott arányban;
+  - a szakaszok hossza, vastagsága és a teljes kiterjedés a megadott határok közt van;
+  - a horgonypont rácscsomóponton ül, egy rácspontra legfeljebb egy zseb jut.
+- **Csoportosulás:** a legközelebbi szomszéd távolságának eloszlása szórtabb, mint most, és vannak 60 m-nél nagyobb üres foltok.
+- **Társulás (A3):** egy csoporton belül a leggyakoribb ásvány aránya legalább 60%.
+- **A6, a fő hiba ellen, véletlen útvonalakon** (egyenes, ív, rácsos, visszafordulás): fúrás után **nincs olyan meg nem bányászott szakasz**, amelynek képe a rajzolt járatba vagy a falperembe ér.
+- **A6, rácsos eset:** a szomszédos rácsvonalon (4,5 m) elhaladva a járatba érő szakaszok eltűnnek, a többi megmarad, és mind a falperemen kívül van.
+- **Tömeg:** a szakaszok tömegének összege = a zseb tömege. Részleges gyűjtésnél a raktérbe a kibányászott rész kerül.
+- **A7:** barlang levegőjében és lávában nincs zsebhorgony.
+- **Mentés:**
+  - az `S.pk` párok visszatöltve ugyanazt adják;
+  - hibás vagy régi formátum esetén üres lista és újrajelölés a járatok mentén.
+- **Szélső értékek:** NaN vagy végtelen koordináta, 0 mélység, a Föld középpontja: nincs zseb, nincs hiba.
+- **noGC:** a `cell()`, a `vis()` és a `PK.dss()` nem foglal.
 
-Új fájl nem kell, látható szöveg nem változik.
+### 3.6 Érintett fájlok
+
+- `data/ores.js`: új állandók:
+  - alakfajták aránya, szakaszszám, hossz, vastagság, törésszög, ág-esély;
+  - vidék-cella, szorzó-tartomány, csoportméret, szórás, társulási arány.
+- `core/terrain/pockets.js`: a mező, a szakaszok, a `PK.dss()`.
+- `js/orebind.js`: szakaszonkénti gyűjtés, új `S.pk`, `vis()`, `c2d()`, fényudvar.
+- `js/gfxworld.js`: a sprite-készlet mérete, forgatott sprite-ok.
+- `index.html`: a VER-emelés.
+- `sw.js`: a `V` emelése.
+- Tesztek, `docs/HANDOFF_PIXI_V7.md`.
+
+Új fájl nem kell. Új látható szöveg nem kell: az üzenetek a régiek.
 
 ## 4. Sorrend (javaslat)
 
 1. Kapuőri és tulajdonosi jóváhagyás: melyik pont, milyen sorrendben.
-2. A 3. pont (ásványok), ha Straszi az ásványokat kéri előbb.
+2. A 3. pont (ásványok: alak, szakaszonkénti gyűjtés, elrendezés), ha Straszi az ásványokat kéri előbb. Döntendő: szakaszonkénti (ajánlott) vagy egész-zsebes gyűjtés, és az alakfajta függjön-e az ásványtól.
 3. A H1–H2 mérés beépítése (melegedés), mérő-APK, telefonos mérés 120 és 60 fps-en.
 4. A mérés alapján R1 (és ha kell, R2).
 5. M1 (mentés-kerekítés), ha kéri.
@@ -115,4 +196,5 @@ Továbbra is nyitott, külön körökben:
 - az eső lejtéskövetése;
 - a barlangi tó J1, J2 és J4 javítása.
 
-Main merge és élesítés csak Straszi kifejezett jóváhagyásával.
+Main merge: Straszi jóváhagyásával kész (2026-12-20, main = 7436d92, v7.19, sw v239). A Pages és a main Mobile build zöld.
+A további merge-ek és élesítések is csak Straszi kifejezett jóváhagyásával.
