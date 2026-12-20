@@ -1,7 +1,7 @@
 # Terv: a barlangi tó hibái (felderítés és javítási terv, kód nélkül)
 
 Állapot: kapuőri jóváhagyásra vár. Kódot csak a terv jóváhagyása után írok.
-Forrás: a 135-ös mérés naplója (+23:36 – +24:33, tó #36132, 1192–1207 m) és videója.
+Forrás: a 134-es APK-val készült mérés naplója (a kamera-korlát 1 képernyős változata; a barlangi logikát nem érinti) (+23:36 – +24:33, tó #36132, 1192–1207 m) és videója.
 Ez a terv csak a barlangi tóról szól. Az eső lejtéskövetése és a D2 próba 0 / 0 ms-os alapértéke külön kör (lásd a 6. pontot).
 
 ## 1. Mit mutatott a mérés
@@ -41,7 +41,7 @@ Két erős gyanú:
 - **(a) A barlang-keresés egyetlen tárolt barlangja és a 0,4 mp-es újrakeresés (`LOOK_S`).** Ha a gép a fenék alá kerül, a barlang 0,4 mp-ig „elvész”. A ciklus ideje ezzel egyezik.
 - **(b) Felfelé indított íves forduló a barlangban.** A videón a gép függőlegesre áll, és megjelenik az üzenet, hogy felfelé csak a saját úton lehet. Ilyenkor a forduló felemeli a gépet, az esés visszaejti, és ez ismétlődik.
 
-A pontos ok megtalálásához a 135-ös mentés kellene (a „Mentés exportálása” gombbal): a tó és a járatok ott pontosan megvannak. A mentés csak játékállapot, személyes adatot nem tartalmaz.
+A pontos ok megtalálásához a mérés játékának mentése kellene (a „Mentés exportálása” gombbal, a jelenlegi játékból, bármelyik APK-ról): a tó és a járatok ott pontosan megvannak. A mentés csak játékállapot, személyes adatot nem tartalmaz.
 
 ## 3. Javítási terv (jóváhagyás után)
 
@@ -58,7 +58,7 @@ Mindegyik pont a meglévő rétegekben marad (`js/cavegrav.js`, `js/tunnels.js`,
 
 **J3 – a barlang fenekéről le lehet fúrni (L3)**
 - A `settle()` nem húzza vissza a gépet, ha a játékos lefelé fúr (`S.st === 'D'`). A fenék alá érve a gép a saját járatában fúr tovább.
-- **Tulajdonosi döntés kell:** szándékos volt-e, hogy a barlangból lefelé nem lehet kifúrni? A meglévő teszt csak azt várja, hogy a lefelé fúró gép a fenékre essen, a kifúrást nem tiltja.
+- **Tulajdonosi döntés (2026-12-20):** igen, a barlang fenekéről le lehessen fúrni.
 
 **J4 – pontos napló (L4)**
 - A barlangi esés jelzői földet éréskor nullázódnak. A napló így csak valódi esést ír.
@@ -92,7 +92,7 @@ Mindegyik pont a meglévő rétegekben marad (`js/cavegrav.js`, `js/tunnels.js`,
 
 ## 7. Sorrend
 
-1. A terv jóváhagyása, a J3-as döntéssel.
-2. A 135-ös mentés alapján a J5 okának pontos megkeresése (kódváltozás nélkül), rövid jelentés.
+1. A terv kapuőri jóváhagyása (a J3-as tulajdonosi döntés megvan).
+2. A mérés játékának exportált mentése alapján a J5 okának pontos megkeresése (kódváltozás nélkül), rövid jelentés.
 3. J1–J5 javítás, tesztek, `node check.js`, `node tests/par.js 2`, commit az ágra, mérő-APK.
 4. A K0 összeomlás-mérés ettől függetlenül fut: 120 Hz, Grafika Auto, élethű effektek nélkül, az elején (c) méréssel és gyors teszttel.
