@@ -37,10 +37,10 @@ const ORES=Object.freeze([
 const POCKET=Object.freeze({
  CELL_M:18,          // a zsebmező cellamérete, m (minden mélységben azonos: a zseb a géphez mért célpont, nem a réteghez)
  P:.5,               // egy cellában zseb valószínűsége
- R_M:Object.freeze([1.1,1.9]), // a zseb sugara, m (a kép átmérője SPR_K·r)
- SPR_K:2.3,          // a kép átmérője a sugárhoz képest
+ R_M:Object.freeze([1.1,1.9]), // a zseb méret-változója, m (v7.20: az alak méretszorzója r / R_REF; a tömeg (r/R_M[1])²)
+ SPR_K:2.3,          // a fényudvar alapmérete a méret-változóhoz képest (v7.20 előtt a kerek kép átmérője)
  DMIN_M:5,           // ennél sekélyebben nincs zseb (a zseb teteje is ez alatt), m
- TUN_R_M:2.2,        // a járat fél szélessége (4,4 m-es járat): ennél közelebb a zseb közepéhez = kibányászva, m
+ TUN_R_M:2.2,        // a járat fél szélessége (4,4 m-es járat), m (v7.20: a gyűjtés a CUT_M falperemig)
  M_EQ:20,            // egy közepes zseb értéke ennyi méternyi fúrás hozamának felel meg a rétegben
  VAL_EXP:.25,        // a drágább ásvány zsebe ennyiszer értékesebb: (ár / a réteg mértani középára)^VAL_EXP
  RARE_EXP:.5,        // ritkaság: a választási súly (ár / a réteg legolcsóbb zseb-ásványa)^−RARE_EXP
@@ -49,7 +49,7 @@ const POCKET=Object.freeze({
  KG_MAX:350,
  KG_MAX_TOP:200,     // v7.10: a felső rétegekben (LY ≤ TOP_LI) kisebb zseb – a kezdő raktér 600 kg
  TOP_LI:2,
- MINED_MAX:6000,     // ennyi kibányászott zseb azonosítója marad a mentésben (a legrégebbi esik ki)
+ MINED_MAX:6000,     // ennyi (részben) kibányászott zseb marad a mentésben (S.pk: [azonosító, szakasz-maszk] párok; a legrégebbi esik ki)
  VIS_MAX:64,         // egyszerre legfeljebb ennyi látható zseb (sprite-készlet mérete)
  GLOW_K:1.8,         // v7.10: fényudvar a sötétség fölött – átmérője a zseb képének ennyiszerese, legalább GLOW_MIN_PX
  GLOW_MIN_PX:26,
@@ -58,9 +58,47 @@ const POCKET=Object.freeze({
  GLOW_NONE_PX:90,
  GLOW_FLOOR:.25,
  GLOW_RGB:'255,214,140',
- SALT:0x5bd1e995     // a zsebmező hash-sója (más mező, mint az érctelér)
+ SALT:0x5bd1e995,    // a zsebmező hash-sója (más mező, mint az érctelér)
+ /* v7.20 (docs/TERV_asvany_meleg_mentes.md 3.): természetes alak és elrendezés.
+    A1 ércvidék: REG_M rácsú lágy értékzaj -> szorzó 0…REG_MAX (várható értéke 1: az átlagos sűrűség = P zseb / cella).
+    A2 csoport: a cellában CLU_P0·szorzó eséllyel egy csoport, 1…CLU_MAX zsebbel (a gazdag vidéken nagyobb); a zsebek a csoport-
+    középpont körül CLU_SIG_M szórással, a cellán belül (tükrözve), rácscsomóponton, csomópontonként legfeljebb egy.
+    A3 társulás: a csoport zsebeinek ASSOC része a vezető ásvány (a többi és a peremi más réteg a réteg súlyozásával).
+    A4 a csoport-középpont a cella teljes területén. A7 barlang levegőjében és lávában nincs zseb (js/orebind.js PK.setExcl). */
+ REG_M:150,          // az ércvidék-zaj rácsa, m
+ REG_MAX:2,          // a vidék-szorzó felső határa (alsó 0; kétszeres simítás -> sok üres és sok gazdag folt)
+ CLU_MAX:4,          // egy csoport legfeljebb ennyi zseb
+ CLU_SIG_M:Object.freeze([4,6]), // a csoporton belüli szórás, m
+ ASSOC:.7,           // a csoporton belül ennyi a vezető ásvány aránya
+ /* A5 alak: törött vonal szakaszokkal (zsebenként legfeljebb SEG_MAX); méretszorzó = r / R_REF (r ∈ R_M, a tömeg (r/R_M[1])² – mint eddig).
+    Repedés: SEG_N_SIDE szakasz a horgony két oldalán, hossz CR_L_M, törés ±CR_BEND_DEG, vastagság CR_T_M (a végek felé CR_TAPER-rel
+    vékonyodik), CR_BR_P eséllyel 1–2 szakaszos oldalág CR_BR_DEG szögben. Karmolás: SC_N párhuzamos, 2 szakaszos csík, hossz SC_L_M,
+    távolság SC_GAP_M, vastagság SC_T_M, a réteges (b) ásványnál közel vízszintes (±SC_FLAT_DEG). Fészek: NE_N folt NE_R_M sugáron belül. */
+ R_REF:1.5,
+ SEG_MAX:8,
+ SEG_N_SIDE:Object.freeze([1,3]),
+ CR_L_M:Object.freeze([1.2,2.5]), CR_BEND_DEG:25, CR_T_M:Object.freeze([.45,1.1]), CR_TAPER:.45, CR_BR_P:.3, CR_BR_DEG:Object.freeze([30,60]),
+ SC_N:Object.freeze([2,4]), SC_L_M:Object.freeze([2,4]), SC_GAP_M:Object.freeze([.6,1]), SC_T_M:Object.freeze([.35,.65]), SC_SKEW_DEG:8, SC_KINK_DEG:6, SC_FLAT_DEG:10,
+ NE_N:Object.freeze([3,5]), NE_R_M:1.5, NE_L_M:Object.freeze([.6,1.2]), NE_T_M:Object.freeze([.9,1.6]),
+ EXT_M:11,           // egy zsebszakasz kép-széle legfeljebb ennyire a horgonytól (a keresési ráhagyás), m – teszt ellenőrzi
+ /* A6 gyűjtés: egy zsebszakasz kibányászott, ha a fúrás szakasza CUT_M + CUT_TK·vastagság távolságon belül halad: CUT_M a rajzolt
+    járat falperemének távolsága a tengelytől = (GWDATA.TUN_HALF 22 + WALL_W 7 képpont) / 10 képpont/m; CUT_TK = √2/2 (a szakasz
+    képének sarka). Így a megmaradó szakasz képe sosem lóg a járatba. */
+ CUT_M:2.9,
+ CUT_TK:.7072,
+ /* rajz: a szakasz egymásba érő képek lánca (a kép kerek tárgy – nem nyújtjuk el): darabszám felfelé kerekítve L / (PC_STEP·t), legfeljebb PC_MAX,
+    egy darab hossza L/k + t (átfedés). Egyszerre legfeljebb PIECE_MAX darab (sprite-készlet). */
+ PC_STEP:1.1, PC_MAX:6, PIECE_MAX:1024,
+ PC_MIN_PX:6,        // kis méretnél (távoli nézet) egy darab legalább ennyi képpont a képernyőn: kevesebb darab, ugyanaz a csík
+ CACHE:1024          // a zsebcellák gyorsítótára (kétutas, előre lefoglalt), cella
 });
-const ORESDATA={ATLAS,ORES,POCKET,CELL_PX:256,COLS:4,ROWS:2,
+/* v7.20: az alakfajta ásvány szerint (Straszi döntése): v = telér (repedés), b = réteges (karmolás), n = fészek / gumó.
+   SHAPE_W[osztály] = [repedés, karmolás, fészek] súlyok. */
+const SHAPE_W=Object.freeze({v:Object.freeze([.7,.15,.15]),b:Object.freeze([.15,.7,.15]),n:Object.freeze([.15,.15,.7])});
+const SHAPE_OF=Object.freeze({quartz:'v',calcite:'v',limonite:'n',gypsum:'b',halite:'b',gibbsite:'n',pyrite:'v',galena:'v',chalcopyrite:'v',
+ fluorite:'v',copper:'v',silver:'v',gold:'v',amethyst:'n',garnet:'n',kyanite:'b',olivine:'n',corundum:'n',diamond:'n',ringwoodite:'b',
+ bridgmanite:'b',platinum:'n',iridium:'n',osmium:'n'});
+const ORESDATA={ATLAS,ORES,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
  /* az új ásványok képlete, sűrűsége (t/m³) és felhasználása a raktár és a rétegnapló MI-táblájához (index.html) */
  MI:Object.freeze({'Kvarc':['SiO₂',2.65,'optika, elektronika (rezgőkvarc)'],'Kalcit':['CaCO₃',2.71,'optika, mész, töltőanyag'],
   'Limonit':['FeO(OH)·nH₂O',3.6,'vasérc, okker festékföld'],'Gipsz':['CaSO₄·2H₂O',2.32,'gipszkarton, vakolat'],'Bauxit (gibbsit)':['Al(OH)₃',2.34,'alumínium'],

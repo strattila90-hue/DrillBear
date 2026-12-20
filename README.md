@@ -74,6 +74,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.20 – Natural mineral pockets, rest frame rate, heat log, smaller saves
+- Mineral pockets are no longer round: each is a short irregular streak drawn from the mineral's picture – a crack (veins: gold, silver, copper, quartz…), parallel scratch marks (bedded: halite, gypsum, kyanite…) or a nest of nodules (limonite, amethyst, diamond, platinum…).
+- Pockets come in clusters inside ore districts, with rich areas and empty stretches; a cluster is mostly one mineral. Average density and value are unchanged.
+- Drilling collects only the part of a pocket that reaches the drawn tunnel or its wall rim; the rest stays in the rock. A pocket picture never overlaps a tunnel without being mined (the old "pocket that does not disappear").
+- No pocket in cave air or lava.
+- Rest frame rate: when nothing moves for 1.5 s the world is drawn at 30 fps; the first touch restores full speed.
+- Diagnostic log: battery temperature, charge and Android thermal status every minute (Android app), frames drawn and the share at rest.
+- Saves round tunnel coordinates to centimetres: about half the size.
+
 ## v7.19 (in progress) – Diagnostics for the surface frame-rate collapse
 
 - The v7.18 phone test still collapsed (4–10 fps) on the surface after a 30 km trip, in sandbox mode. Before any fix, the diagnostic log now writes a state snapshot every 60 s, when the HOME lift starts and on arrival at the base: number and total length of tunnel segments, pre-baked tiles in use, save size, spare tile canvases, particles, lights, weather, machine position and normal/sandbox mode (Hungarian and English). The fix follows the phone measurement.

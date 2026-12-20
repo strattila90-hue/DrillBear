@@ -11,15 +11,25 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mobfit');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang==='en'?en:hu;
-const MOB={acc:0,last:0,z0:null,
+/* v7.20 R1 (docs/TERV_asvany_meleg_mentes.md 2.): nyugalmi képfrissítés. Ha a kép nem változik – a gép áll (S.st 'idle'), nem zuhan,
+   nincs íves forduló, rácsos célzás, filmjelenet vagy diagnosztikai mérés, és REST.IDLE_MS óta nem mozdult és nem érkezett érintés,
+   egér, görgő vagy billentyű –, a világ legfeljebb REST.FPS-sel rajzolódik; az első mozdulatra azonnal visszavált. A fizika a fix
+   lépéssel fut tovább, csak a rajzolás ritkul (melegedés: állva a GPU a másodperc 65–80%-ában dolgozott). H2: a rajzolt képkockák
+   száma (MOB.fr) és ebből a nyugalmiak (MOB.frR) – a napló percenkénti állapotképe olvassa és nullázza. */
+const REST=Object.freeze({FPS:30,IDLE_MS:1500});
+const MOB={acc:0,last:0,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
+ rest(ts){let t=+ts;if(!(t>0))t=0;try{if(S.st!=='idle'||(W.NET&&NET.falling)||(W.ARC&&ARC.pl)||(W.GRN&&GRN.act)||(W.CIN&&CIN.on)||(W.DIAG&&DIAG.busy)){MOB.mvT=t;return false}}catch(e){return false}
+  if(MOB.mvT>t||MOB.inT>t){MOB.mvT=t;MOB.inT=t}return t-MOB.mvT>=REST.IDLE_MS&&t-MOB.inT>=REST.IDLE_MS},
+ // a bemenet ideje (érintés, egér, görgő, billentyű): az első mozdulatra azonnal teljes képfrissítés
+ poke(){try{MOB.inT=W.performance&&performance.now?performance.now():0}catch(e){}},
  fps(){try{const r=S.set&&S.set.fps;if(r==null&&MOB.half())return 30;const v=+r;return v===0?0:v===30?30:60}catch(e){return 60}},
  /* v6.12: automatikus képfrissítés (alapbeállítás): ha a minőség-szabályozó már a legalacsonyabb fokozat alá is lelépett (lassú telefon),
     a világ 30 fps-sel rajzolódik (fele annyi munka); a fizika fix lépésben fut tovább. Ilyenkor a szabályozó a valódi munkaidőt méri (draw). */
  half(){try{return S.set.fps==null&&!!W.Gov&&Gov.mode==='a'&&Gov.lr>=1}catch(e){return false}},
  // egy képkocka ideje (ms); 0 = nincs korlát
- period(){const f=MOB.fps();return f>0?1000/f:0},
+ period(){let f=MOB.fps();if(MOB.rs)f=f>0?Math.min(f,REST.FPS):REST.FPS;return f>0?1000/f:0},
  // a rajzolóciklus elején: rajzoljon-e most (időgyűjtős – a kihagyott idő nem vész el)
- due(ts){const p=MOB.period();if(!p)return true;const d=MOB.last?ts-MOB.last:p;MOB.last=ts;if(!(d>=0&&d<1000)){MOB.acc=p;}else MOB.acc=Math.min(MOB.acc+d,p*3);if(MOB.acc<p-1.5)return false;MOB.acc-=p;return true},
+ due(ts){const r=MOB.rest(ts),ch=r!==MOB.rs;MOB.rs=r;const p=MOB.period();if(!p){MOB.fr++;return true}if(ch){MOB.acc=p;MOB.last=ts}/* váltáskor azonnal rajzol, torlódás nélkül */const d=MOB.last?ts-MOB.last:p;MOB.last=ts;if(!(d>=0&&d<1000)){MOB.acc=p;}else MOB.acc=Math.min(MOB.acc+d,p*3);if(MOB.acc<p-1.5)return false;MOB.acc-=p;MOB.fr++;if(MOB.rs)MOB.frR++;return true},
  coarse(){try{return !!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){return false}},
  /* telefonon nagyobb (a szélességhez igazítva, hogy a pult elemei kiférjenek): 427 px-en ≈1,15×, 371 px alatt 1× */
  auto(){/* v5.83: a fedélzeti konzol (drillui.js) eleve telefonra méretezett – nagy joystick, egyforma órák, ≥42 px-es gombok –, így alapból nincs nagyítás */if(W.CDK)return 1;const w=W.innerWidth||0,h=W.innerHeight||0;if(!MOB.coarse()||!(w>0)||w>560||h<640)return 1;return Math.round(cl(w/371,1,1.15)*100)/100},
@@ -33,6 +43,7 @@ const MOB={acc:0,last:0,z0:null,
   <div style="margin-top:10px">Képfrissítés <small style="display:block;font-weight:400;opacity:.8">${L('Automatikus: lassú telefonon 30 fps. 60 fps: ajánlott, sima. 30 fps: akkumulátorkímélő. Kijelző saját: 120 Hz+, sok munka.','Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.')}</small><select onchange="MOB.set('fps',this.value==='a'?null:+this.value)">${o('a',L('Automatikus','Automatic'),String(f))}${o('60','60 fps',String(f))}${o('30',L('30 fps (kímélő)','30 fps (saver)'),String(f))}${o('0',L('Kijelző saját (120 Hz+)','Display native (120 Hz+)'),String(f))}</select></div>`}
 };
 W.MOB=MOB;
+if(typeof document!=='undefined'&&document.addEventListener){try{const pk=()=>MOB.poke(),o={capture:true,passive:true};for(const ev of['pointerdown','pointermove','wheel','keydown','touchstart'])document.addEventListener(ev,pk,o)}catch(e){}}
 if(typeof document!=='undefined'&&document.createElement){try{const st=document.createElement('style');st.textContent=
  /* a játéktér fölött nincs háttér-elmosás (mozgó vászon fölött drága); helyette kicsit sötétebb háttér */
  '#top,#toast,.dock,#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb,#relCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+

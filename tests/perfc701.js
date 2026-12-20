@@ -17,7 +17,7 @@ t('a debug-szöveg nem a vászonra kerül: a drawF a DBG.txt-be írja, 0,25 s-on
 
 t('az fps a nyers képkockaidőből: 100 ms → ~10 fps (a vágott dt-ből 20 lenne), friss indításból 16,7 ms → ~60 fps; alvás (≥ 1 s) nem minta',()=>{
  const {g,T,PF}=pf();g.frames(200,100);near(T.DBG.raw,100,.01);near(PF.fps(),10,1);ok(T.DBG.fps<12,'DBG.fps: '+T.DBG.fps);
- const B=pf();B.g.frames(300,16.7);near(B.PF.fps(),60,2);const r=T.DBG.raw;g.frames(1,5000);eq(T.DBG.raw,r,'5 s-os szünet nem írja felül');
+ const B=pf();B.sb.DIAG.busy=true;/* v7.20: mérés közben nincs nyugalmi 30 fps (R1) */B.g.frames(300,16.7);near(B.PF.fps(),60,2);const r=T.DBG.raw;g.frames(1,5000);eq(T.DBG.raw,r,'5 s-os szünet nem írja felül');
  ok(/typeof DBG!=='undefined'\?DBG:W\.DBG/.test(rd('js/perf.js')),'a perf.js a globális const DBG-t éri el (nem window-tulajdonság)')});
 
 t('PF.show: a #perfC a #stage-be kerül (fps + debug-szöveg egy oszlopban); depó/más fül (nincs #stage) → body, .fx, csak az fps és a hibasor',()=>{

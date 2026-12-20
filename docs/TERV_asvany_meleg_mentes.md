@@ -1,6 +1,14 @@
 # Terv: ásványeloszlás, melegedés, mentésméret (felderítés és terv, kód nélkül)
 
-Állapot: kapuőri jóváhagyásra vár. Kódot csak jóváhagyás után írok.
+Állapot: **elkészült (v7.20, sw v240)**, kapuőri jóváhagyással (2026-12-20) és Straszi döntéseivel: szakaszonkénti gyűjtés, alak ásvány szerint.
+A jóváhagyott kör: a 3. fejezet (ásványzsebek), a melegedésből a H1–H2 hőnapló és az R1 nyugalmi 30 fps, a mentésből az M1 kerekítés.
+Tesztek: Z86 (átírva az új modellre), Z118 (ásványok), Z119 (melegedés), Z120 (mentés). A telefonos mérés még hátravan.
+
+Eltérések a tervtől (megvalósításkor):
+- A vidék-szorzó tartománya 0–2 (nem 0–2,5): kétszeres simítással is pontosan 1 a várható értéke, és sok az üres és a gazdag folt.
+- A csoport a saját cellájában marad (tükrözéssel): így a rácscsomópontok cellánként egyediek, és egy csomópontra legfeljebb egy zseb jut.
+- A szakasz képe nem egy nyújtott kép, hanem egymásba érő, enyhén nyújtott képek lánca: a kép kerek tárgy, nyújtva elkenődne.
+- Az R1 a diagnosztikai mérés, a filmjelenet, az íves forduló és a rácsos célzás alatt sem lép életbe. Nyugalomban a minőségszabályzó a munkaidőből tanul, a napló fps-célja 30 (nincs hamis fps-esés vagy minőségvesztés).
 Forrás: a 120 Hz-es átvételi mérés naplója (46:39, 2026-12-20, sw v239), Straszi két észrevétele és az ásványok alakjáról szóló visszajelzése.
 A három pont külön is jóváhagyható.
 

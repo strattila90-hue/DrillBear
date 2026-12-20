@@ -33,8 +33,13 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,len:0,
   const rv=obj?(obj.v||1):VER;
   if(obj&&rv<VER){const pk=KEY+'_pre_v'+rv;if(ls.get(pk)===null)ls.set(pk,raw!==null&&src==='main'?raw:JSON.stringify(obj));migrate(obj,rv)}
   const S=fill(obj||{},init());S.v=VER;if(san)san(S,init);Save.info={src,from:rv};return S},
+ /* v7.20 M1 (docs/TERV_asvany_meleg_mentes.md 1.): a járatlista (S.tn) szakaszai mentéskor centiméterre, az időbélyegük egészre
+    kerekítve (eddig 17 jegy: kb. 85–100 bájt / szakasz, egy ARC-forduló kb. 1,5 KB). A futó állapot nem változik, csak a mentett szöveg;
+    a formátum ugyanaz (régi mentés betöltődik). Mentéskor fut (2 mp-cel a megállás után, legfeljebb 30 mp-enként), nem a képkocka-ciklusban. */
+ rnd(k,v){if(k!=='tn'||!Array.isArray(v)||!this||this.tn!==v||!('cash' in this))return v;const o=new Array(v.length);
+  for(let i=0;i<v.length;i++){const g=v[i];if(!Array.isArray(g)){o[i]=g;continue}const r=new Array(g.length);for(let j=0;j<g.length;j++){const x=g[j];r[j]=typeof x!=='number'||!isFinite(x)?x:j<4?Math.round(x*100)/100:Math.round(x)}o[i]=r}return o},
  save(S){if(!S||!isFinite(S.cash)||!isFinite(S.depth)||!isFinite(S.fuel)){Save.err='Sérült játékállapot – a mentést kihagytam';return false}
-  let str;try{str=JSON.stringify(S)}catch(e){Save.err='A mentés nem készíthető el';return false}Save.len=str.length;/* v7.19 K0: a mentés mérete az állapotkép-naplóhoz (js/dlog.js) */
+  let str;try{str=JSON.stringify(S,Save.rnd)}catch(e){Save.err='A mentés nem készíthető el';return false}Save.len=str.length;/* v7.19 K0: a mentés mérete az állapotkép-naplóhoz (js/dlog.js) */
   if(!ls.set(KEY,str)){ls.del(BAK2);ls.del(BAK);ls.del('drillup1_corrupt');if(!ls.set(KEY,str)){Save.err='A mentés nem sikerült (elfogyott a tárhely)';return false}}
   const now=Date.now();if(S.sbx!==1&&now-Save.lastBak>6e5){/* sandboxban a tartalékok a normál játékot őrzik */Save.lastBak=now;const old=ls.get(BAK);if(old)ls.set(BAK2,old);ls.set(BAK,str)}
   Save.err=null;return true},

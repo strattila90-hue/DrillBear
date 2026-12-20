@@ -30,7 +30,7 @@ const GW={
   GW.vC.length=GW.vM.length=GW.vP.length=0;const per=Math.ceil(D.VEIN_MAX/3);
   for(let k=0;k<3;k++){const c=new P.Container(),m=new P.Graphics();m.beginFill(0xffffff).drawRect(0,0,1,1).endFill();c.mask=m;L.rock.addChild(m);L.rock.addChild(c);GW.vC.push(c);GW.vM.push(m);
    const pool=[];for(let i=0;i<per;i++){const v=new P.TilingSprite(P.Texture.WHITE,1,1);v.anchor.set(.5,.5);v.visible=false;c.addChild(v);pool.push(v)}GW.vP.push(pool)}
-  /* v7.09: ásványzsebek (js/orebind.js) – előre lefoglalt sprite-készlet a telérek fölött */GW.pP.length=0;if(W.ORB){const c=new P.Container();L.rock.addChild(c);for(let i=0;i<ORESDATA.POCKET.VIS_MAX;i++){const q=new P.Sprite(P.Texture.WHITE);q.anchor.set(.5,.5);q.visible=false;c.addChild(q);GW.pP.push(q)}}
+  /* v7.09: ásványzsebek (js/orebind.js) – előre lefoglalt sprite-készlet a telérek fölött */GW.pP.length=0;if(W.ORB){const c=new P.Container();L.rock.addChild(c);/* v7.20: darabok (ORB.vis – a szakaszok képláncai) */for(let i=0;i<ORESDATA.POCKET.PIECE_MAX;i++){const q=new P.Sprite(P.Texture.WHITE);q.anchor.set(.5,.5);q.visible=false;c.addChild(q);GW.pP.push(q)}}
   GW.wP.length=0;for(let i=0;i<D.TUN_MAX*2;i++){const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.shaft.addChild(t);GW.wP.push(t)}
   GW.cave=new Map();GW.ce.length=0;GW.cTex=null;GW.cvT=-1e9;GW.CN=0;
   for(let i=0;i<4;i++)GW.VT[i]=hx(D.VEIN_TINT[i]);W.GTX.load();return true},
@@ -114,8 +114,9 @@ const GW={
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();return true},
  // v7.09: a látható ásványzsebek (js/orebind.js ORB.vis – előre lefoglalt tömbök) a sprite-készletre; foglalás nélkül
  pockets(Wd,Hd,top,hd){const p=GW.pP,O=W.ORB;let u=0;
-  if(O&&p.length&&!hd&&O.pixi(GW.P,GW.app)){/* Dioráma módban a kőtömbös rétegek (HROCK) fölé a Canvas2D rajzolja */const ppm=GW.ppm,ox=GW.ox,oy=GW.oy,n=O.vis((0-ox)/ppm,(Wd-ox)/ppm,(top-oy)/ppm,(Hd-oy)/ppm),T=O.ptex;
-   for(let q=0;q<n&&u<p.length;q++){const v=p[u++],z=O.VS[q]*ppm,t=T[O.VO[q]];if(v.texture!==t)v.texture=t;v.visible=true;v.x=ox+O.VX[q]*ppm;v.y=oy+O.VD[q]*ppm;v.width=z;v.height=z}}
+  if(O&&p.length&&!hd&&O.pixi(GW.P,GW.app)){/* Dioráma módban a kőtömbös rétegek (HROCK) fölé a Canvas2D rajzolja */const ppm=GW.ppm,ox=GW.ox,oy=GW.oy,n=O.vis((0-ox)/ppm,(Wd-ox)/ppm,(top-oy)/ppm,(Hd-oy)/ppm,ppm/(GW.s||1)),T=O.ptex;
+   for(let q=0;q<n&&u<p.length;q++){const v=p[u++],t=T[O.VO[q]];if(v.texture!==t)v.texture=t;v.visible=true;v.x=ox+O.VX[q]*ppm;v.y=oy+O.VD[q]*ppm;v.rotation=O.VA[q];
+    /* v7.20: forgatott, enyhén nyújtott darab; minden második tükrözve (a scale közvetlenül: a width/height a régi előjelet vinné tovább) */v.scale.set(O.VW[q]*ppm/(t.orig.width||1),O.VF[q]*O.VH[q]*ppm/(t.orig.height||1))}}
   GW.n.pock=u;for(let i=u;i<p.length;i++)if(p[i].visible)p[i].visible=false},
  veins(LY,Wd,Hd,top){const V=W.VEINS,K=W.PHYSDATA;let nv=0;for(let k=0;k<3;k++){GW.vC[k].visible=false;const p=GW.vP[k];for(let i=0;i<p.length;i++)p[i].visible=false}
   if(!V||!K){GW.n.vein=0;return}const ox=GW.ox,oy=GW.oy,ppm=GW.ppm,X0=(0-ox)/ppm,X1=(Wd-ox)/ppm,D0=Math.max(K.VEIN_DMIN_M,(top-oy)/ppm),D1=Math.min(K.VEIN_DMAX_M,(Hd-oy)/ppm);

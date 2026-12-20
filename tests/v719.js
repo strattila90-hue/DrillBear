@@ -37,7 +37,7 @@ t('a szövegtár nem telik meg: az {s} mindig állandó szöveg (sok állapotké
 
 t('bekötés: a mentés mérete (Save.len), a tartalék vászon (WCH.pn), a fények száma (DBG.ltn) – foglalás nélküli számértékek',()=>{
  const{g,sb}=mk();ok(typeof sb.WCH.pn==='function'&&sb.WCH.pn()>=0);ok('len' in sb.Save);
- const b=rd('js/base.js');ok(/str=JSON\.stringify\(S\)\}catch\(e\)\{[^}]*\}Save\.len=str\.length;/.test(b),'a meglévő szövegből, új stringify nélkül');
+ const b=rd('js/base.js');ok(/str=JSON\.stringify\(S,Save\.rnd\)\}catch\(e\)\{[^}]*\}Save\.len=str\.length;/.test(b),'a meglévő szövegből, új stringify nélkül (v7.20: a kerekítő replacerrel)');
  const ix=rd('index.html');ok(/DBG\.ltn=LT\.length;/.test(ix));ok(/const DBG=\{[^}]*ltn:-1\}/.test(ix));
  const dl=rd('js/dlog.js');ok(/if\(t-P\.sn>=D\.SNAP_MS\)DLOG\.snap\('',t\)/.test(dl));ok(/SNAP_MS:60000/.test(dl));
  ok(sb.DLOG.C.ST_TN>sb.DLOG.C.RGT,'új kódok a meglévők után')});
@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.19, sw drillup-v239',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v239'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.20, sw drillup-v240 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.20'/.test(rd('index.html')));ok(/V='drillup-v240'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */

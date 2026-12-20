@@ -83,7 +83,7 @@ t('fúrás egy hosszú aknában: a vég nyújtása csak a vég környékét süt
 t('kulcsváltás: lépték (nagyítás) mindkét készletet, a járattörmelék színe és a zsebek kitermelése csak a B-t üríti',()=>{
  const r=wrig(),W=r.W,D=r.sb.WCHDATA;const run=n=>{for(let i=0;i<n;i++){r.fr(1500);W.P.lcc=r.lc||'#abc';W.draw(r.x,W.A);W.draw(r.x,W.B)}};run(D.STABLE+3);
  ok(W.A.map.size&&W.B.map.size);r.lc='#def';r.fr(1500);W.P.lcc='#def';W.draw(r.x,W.A);W.draw(r.x,W.B);ok(W.A.map.size>0,'A marad');eq(W.B.map.size,0,'B kiürül (szín)');
- run(D.STABLE+3);r.sb.ORB.set.add(5);r.fr(1500);W.P.lcc=r.lc;W.draw(r.x,W.B);eq(W.B.map.size,0,'B kiürül (kitermelt zseb)');
+ run(D.STABLE+3);r.sb.ORB.mver++;/* v7.20: a zsebszakasz-változás számlálója (a rig az ORB másolatát adja) */r.fr(1500);W.P.lcc=r.lc;W.draw(r.x,W.B);eq(W.B.map.size,0,'B kiürül (kitermelt zseb)');
  run(D.STABLE+3);r.fr(1500,1.3);W.draw(r.x,W.A);W.draw(r.x,W.B);eq(W.A.map.size+W.B.map.size,0,'lépték: mindkettő')});
 t('sütési keret és memória: lassú sütésnél a hiányzó látható darab közvetlen rajzra vált (nincs hiányos kép); a darabszám a korlát alatt marad',()=>{
  const r=wrig(),W=r.W,D=r.sb.WCHDATA;let t0=0;r.sb.performance={now:()=>(t0+=50)};for(let i=0;i<D.STABLE;i++){r.fr(1500);W.draw(r.x,W.A)}

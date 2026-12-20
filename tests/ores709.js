@@ -17,15 +17,17 @@ t('adat és katalógus: 24 ásvány, mind a saját LY-sorában (név, ár), a 11
  for(const k in OD.MI)ok(sb.KN.get(k),k+' az Ásványtárban')});
 t('zsebmező: determinisztikus (ugyanaz a mag -> ugyanaz), réteghez illő ásvány, korlátos méret és tömeg; DMIN alatt; más mag -> más mező',()=>{
  const g=boot(),PK=g.sb.PK,P=g.sb.ORESDATA.POCKET,G=PK.SG,LY=g.T.LY;ok(PK.ok);
- const dump=s=>{const a=[];for(let i=-15;i<15;i++)for(let j=0;j<40;j++)if(PK.cell(i,j,s))a.push(G[0].toFixed(6),G[1].toFixed(6),G[3],G[5]);return a.join(',')};
+ /* v7.20: cellánként 0…CLU_MAX zsebből álló csoport (az első zseb az SG-ben, a többi PK.get-tel) */
+ const each=(i,j,s,f)=>{const n=PK.cell(i,j,s),c=PK.cs;for(let p=0;p<n;p++){PK.get(c,p);f()}return n};
+ const dump=s=>{const a=[];for(let i=-15;i<15;i++)for(let j=0;j<40;j++)each(i,j,s,()=>a.push(G[0].toFixed(6),G[1].toFixed(6),G[3],G[5]));return a.join(',')};
  const a=dump(7),b=dump(7),c=dump(8);eq(a,b);ok(a!==c,'más mag');ok(a.length>0);
- let n=0,tot=0,ids=new Set();for(let i=-40;i<40;i++)for(let j=0;j<60;j++){tot++;if(!PK.cell(i,j,99))continue;n++;
-  ok(G[2]>=P.R_M[0]-1e-9&&G[2]<=P.R_M[1]+1e-9);ok(G[1]-G[2]>=P.DMIN_M-1e-9,'DMIN');ok(G[6]>=P.KG_MIN&&G[6]<=P.KG_MAX&&Number.isFinite(G[6]));
-  const li=G[4]|0;ok(G[1]>=LY[li][1]&&G[1]<LY[li][2],'a középpont a rétegben');ok(g.sb.ORESDATA.ORES[G[3]][3].includes(li),'az ásvány ebbe a rétegbe való');
-  ok(G[0]>=i*P.CELL_M&&G[0]<(i+1)*P.CELL_M);ids.add(G[5])}
- ok(n/tot>.3&&n/tot<.55,'sűrűség '+(n/tot).toFixed(2));eq(ids.size,n,'egyedi azonosítók');
+ let n=0,tot=0,ids=new Set();for(let i=-40;i<40;i++)for(let j=0;j<60;j++){tot++;n+=each(i,j,99,()=>{
+  ok(G[2]>=P.R_M[0]-1e-9&&G[2]<=P.R_M[1]+1e-9);ok(G[1]>=P.DMIN_M-1e-9,'DMIN');ok(G[6]>=P.KG_MIN&&G[6]<=P.KG_MAX&&Number.isFinite(G[6]));
+  const li=G[4]|0;ok(G[1]>=LY[li][1]&&G[1]<LY[li][2],'a horgony a rétegben');ok(g.sb.ORESDATA.ORES[G[3]][3].includes(li),'az ásvány ebbe a rétegbe való');
+  ok(G[0]>=i*P.CELL_M-1e-9&&G[0]<(i+1)*P.CELL_M,'a csoport a cellában');ids.add(G[5])})}
+ ok(n/tot>.3&&n/tot<.6,'sűrűség (zseb / cella) '+(n/tot).toFixed(2));eq(ids.size,n,'egyedi azonosítók');
  // mélyen is: minden zseb-ásványos rétegben van zseb, a felszín és a mag közepe után nincs
- for(let li=1;li<LY.length;li++){if(!PK.BY[li])continue;const j=Math.floor((LY[li][1]+LY[li][2])/2/P.CELL_M);let f=0;for(let i=0;i<40;i++)if(PK.cell(i,j,3)&&PK.cell(i,j,3)&&(G[4]|0)===li)f++;ok(f>0,LY[li][0]+' zsebei')}
+ for(let li=1;li<LY.length;li++){if(!PK.BY[li])continue;const j=Math.floor((LY[li][1]+LY[li][2])/2/P.CELL_M);let f=0;for(let i=0;i<80;i++)each(i,j,3,()=>{if((G[4]|0)===li)f++});ok(f>0,LY[li][0]+' zsebei')}
  ok(!PK.cell(0,-3,1)&&!PK.cell(0,1e7,1),'a felszín fölött / a Föld középpontján túl nincs zseb');eq(PK.layer(NaN),-1);eq(PK.layer(-1),-1)});
 t('ritkaság és érték: a drágább ásvány ritkább (súly ∝ ár^−RARE_EXP), a súlyok összege 1, a zseb értéke a réteg hozamához igazodik',()=>{
  const g=boot(),PK=g.sb.PK,P=g.sb.ORESDATA.POCKET;
@@ -36,20 +38,22 @@ t('ritkaság és érték: a drágább ásvány ritkább (súly ∝ ár^−RARE_E
  const val=li=>{const B=PK.BY[li];let v=0;for(let q=0;q<B.ix.length;q++)v+=(B.cw[q]-(q?B.cw[q-1]:0))*B.kg[q]*PK.PR[B.ix[q]];return v};ok(val(3)>val(1)&&val(10)>val(3))});
 t('gyűjtés: a fúrás szakasza a zseb közelében a raktérbe teszi (helyig), egyszer; a meglévő járatban nincs; hibás bemenetre 0; régi mentés: a járatok menti zsebek kibányászottak',()=>{
  const g=boot({seed:5}),sb=g.sb,S=g.T.S,ORB=sb.ORB,PK=sb.PK,G=PK.SG,P=sb.ORESDATA.POCKET;S.cg={};S.cq={};
- let fi=-1,fj=-1;for(let i=0;i<30&&fi<0;i++)for(let j=1;j<20;j++)if(PK.cell(i,j,ORB.seed())&&(G[4]|0)===1){fi=i;fj=j;break}ok(fi>=0);
- PK.cell(fi,fj,ORB.seed());const x=G[0],d=G[1],id=G[5]|0,nm=PK.NAME[G[3]|0],kg=G[6];
- eq(ORB.drill(x+P.R_M[1]+P.TUN_R_M+.5,d-5,x+P.R_M[1]+P.TUN_R_M+.5,d+5),0,'messze: semmi');
- const got=ORB.drill(x,d-3,x,d-1.5);ok(got>0,'a zseb fölött');near(S.cg[nm],Math.min(kg,got),1e-9);ok(ORB.mined(id));ok(S.pk.includes(id));
- eq(ORB.drill(x,d-3,x,d+3),0,'másodszor nem');
+ /* v7.20: szakaszonkénti gyűjtés (A6): a horgonyon át fúrva a falperemig érő szakaszok kibányászottak, a tömeg a részük szerint */
+ const s0=ORB.seed();let fi=-1,fj=-1,fp=0;for(let i=0;i<60&&fi<0;i++)for(let j=1;j<20&&fi<0;j++){const n=PK.cell(i,j,s0);for(let p=0;p<n;p++){PK.get(PK.cs,p);if((G[4]|0)===1){fi=i;fj=j;fp=p;break}}}ok(fi>=0);
+ PK.cell(fi,fj,s0);const q=PK.get(PK.cs,fp),x=G[0],d=G[1],id=G[5]|0,nm=PK.NAME[G[3]|0],kg=G[6],b4=q*4,far=Math.max(x-PK.PB[b4],PK.PB[b4+1]-x)+P.CUT_M+.5;
+ eq(ORB.drill(x+far,d-5,x+far,d+5),0,'messze: semmi');
+ const got=ORB.drill(x,d-3,x,d-1.5);ok(got>0,'a horgony fölött');ok(got<=kg+1e-9);near(S.cg[nm],got,1e-9);ok(ORB.mined(id));ok(S.pk.includes(id));eq(S.pkv,2);
+ eq(ORB.drill(x,d-3,x,d-1.5),0,'másodszor nem');
  for(const v of [NaN,Infinity,-Infinity])eq(ORB.drill(v,1,2,3),0);eq(ORB.drill(0,0,1e7,1e7),0,'óriás lépés: nincs bejárás');
  // raktér: ami nem fér, elvész
- let fi2=-1,fj2=-1;for(let i=fi+1;i<60&&fi2<0;i++)for(let j=1;j<20;j++)if(PK.cell(i,j,ORB.seed())&&G[6]>1){fi2=i;fj2=j;break}
- PK.cell(fi2,fj2,ORB.seed());const x2=G[0],d2=G[1],k2=G[6];S.cg={'Homok':g.T.cap()-.5};const got2=ORB.drill(x2,d2-3,x2,d2);near(got2,Math.min(.5,k2),1e-9,'csak a szabad hely');
- // régi mentés (S.pkm nélkül): a járatok menti zsebek kibányászottak
- const g2=boot({seed:5}),S2=g2.T.S,O2=g2.sb.ORB;S2.tn=[[x,d-3,x,d+3,1]];S2.pk=undefined;S2.pkm=undefined;O2.ref=null;O2.sync();eq(S2.pkm,1);ok(O2.mined(id),'átállás');
- // hibás mentés -> üres, a túl hosszú lista levágva
- S2.pk=[1,'x',2.5,null,3];O2.sync();eq(S2.pk.join(),'1,3');S2.pk=new Array(P.MINED_MAX+10).fill(0).map((_,i)=>i);O2.sync();eq(S2.pk.length,P.MINED_MAX);ok(!O2.mined(0)&&O2.mined(P.MINED_MAX+9));
- O2.mark(-5);eq(S2.pk.length,P.MINED_MAX,'FIFO');ok(O2.mined(-5)&&!O2.mined(10))});
+ let fi2=-1,fj2=-1,fp2=0;for(let i=fi+1;i<90&&fi2<0;i++)for(let j=1;j<20&&fi2<0;j++){const n=PK.cell(i,j,s0);for(let p=0;p<n;p++){PK.get(PK.cs,p);if(G[6]>1){fi2=i;fj2=j;fp2=p;break}}}
+ PK.cell(fi2,fj2,s0);PK.get(PK.cs,fp2);const x2=G[0],d2=G[1];S.cg={'Homok':g.T.cap()-.5};const got2=ORB.drill(x2,d2-3,x2,d2);ok(got2>0&&got2<=.5+1e-9,'csak a szabad hely '+got2);
+ // régi mentés (S.pkv nélkül): üres lista, a járatok menti zsebek kibányászottak
+ const g2=boot({seed:5}),S2=g2.T.S,O2=g2.sb.ORB;S2.tn=[[x,d-3,x,d+3,1]];S2.pk=[id];S2.pkv=undefined;S2.pkm=1;O2.ref=null;O2.sync();eq(S2.pkm,1);eq(S2.pkv,2);ok(O2.mined(id),'átállás');
+ // hibás párok kiesnek, a túl hosszú lista levágva (FIFO)
+ S2.pk=[1,3,'x',1,2.5,1,7,0,9,5];O2.ref=null;O2.sync();eq(S2.pk.join(),'1,3,9,5');
+ S2.pk=[];for(let i=0;i<P.MINED_MAX+10;i++)S2.pk.push(i,1);O2.ref=null;O2.sync();eq(S2.pk.length,2*P.MINED_MAX);ok(!O2.mined(0)&&O2.mined(P.MINED_MAX+9));
+ for(let i=0;i<300;i++)O2.mark(-5-i,1);ok(S2.pk.length<=2*(P.MINED_MAX+256),'FIFO');ok(O2.mined(-5)&&!O2.mined(10));O2.mark(-5,4);eq(O2.mask(-5),5,'szakasz-maszk bővül')});
 t('step(): a 0 kg/m-es ásvány nem ad háttérhozamot, az érctelér csak hozamos ásványt választ; a lépés hívja az ORB.drill-t (csak friss kőzetben)',()=>{
  const h=rd('index.html');ok(h.includes("c.L[5].forEach(x=>{if(!(x[1]>0))return;"));ok(/VEINB\.drill\(x0,d0,S\.x,S\.depth,dist,c\.L\);[^\n]*if\(!inL&&window\.ORB\)ORB\.drill\(x0,d0,S\.x,S\.depth\);/.test(h));
  const v=rd('js/veinbind.js');ok(/while\(ny<M\.length&&M\[ny\]\[1\]>0\)ny\+\+;if\(!ny\)return 0;/.test(v));ok(v.includes('Math.min(ny-1,'));
@@ -60,14 +64,14 @@ t('step(): a 0 kg/m-es ásvány nem ad háttérhozamot, az érctelér csak hozam
  const sumNew=Object.keys(S.cg).filter(k=>nw.has(k)).reduce((a,k)=>a+S.cg[k],0),pk=(S.pk||[]).length;ok(pk>0||sumNew===0,'új ásvány csak zsebből')});
 t('rajz: látható zsebek előre lefoglalt tömbökben (noGC), korlátos darabszám; Pixi-sprite-készlet a telérek után, Dioráma módban Canvas2D; ikon az Ásványtárban',()=>{
  const g=boot(),sb=g.sb,ORB=sb.ORB,P=sb.ORESDATA.POCKET;
- const n=ORB.vis(-200,200,0,400);ok(n>0&&n<=P.VIS_MAX);for(let q=0;q<n;q++){ok(Number.isFinite(ORB.VX[q])&&ORB.VS[q]>0&&ORB.VO[q]>=0&&ORB.VO[q]<24)}
+ const n=ORB.vis(-200,200,0,400);ok(n>0&&n<=P.PIECE_MAX&&ORB.gn>0&&ORB.gn<=P.VIS_MAX);for(let q=0;q<n;q++){ok(Number.isFinite(ORB.VX[q]+ORB.VA[q])&&ORB.VW[q]>0&&ORB.VH[q]>0&&ORB.VW[q]<=ORB.VH[q]*(1+P.PC_STEP)+1e-9+2*P.CR_L_M[1]&&ORB.VO[q]>=0&&ORB.VO[q]<24&&Math.abs(ORB.VF[q])===1)}
  eq(ORB.vis(0,0,0,10),0);eq(ORB.vis(NaN,1,0,1),0);eq(ORB.vis(-1e6,1e6,0,1e6),0,'túl nagy ablak: semmi');
- noGC(ORB.vis.toString(),'ORB.vis');noGC(ORB.c2d.toString(),'ORB.c2d');noGC(sb.PK.cell.toString(),'PK.cell');noGC(sb.PK.dseg.toString(),'PK.dseg');noGC(sb.GW.pockets.toString(),'GW.pockets');
+ noGC(ORB.vis.toString(),'ORB.vis');noGC(ORB.c2d.toString(),'ORB.c2d');noGC(sb.PK.cell.toString(),'PK.cell');noGC(sb.PK.dseg.toString(),'PK.dseg');noGC(sb.PK.dss.toString(),'PK.dss');noGC(sb.PK.slot.toString(),'PK.slot');noGC(sb.GW.pockets.toString(),'GW.pockets');
  const w=rd('js/gfxworld.js');ok(w.indexOf('GW.veins(LY,Wd,Hd,top);')<w.indexOf('GW.pockets(Wd,Hd,top,hd);'));ok(w.includes('!hd&&O.pixi('));
  const h=rd('index.html');ok(h.includes('if(window.ORB&&(!gwOn||wbx)&&!wchB)try{ORB.c2d(x,cx,cy,rx,ry,K,w,h)}'),'v7.15: a B-darabkészletnél a sütött kép adja');
- // Canvas2D: a betöltött atlaszból rajzol (cellánként 256 px)
- const calls=[];ORB.ld=3;ORB.img=[{a:0},{a:1},{a:2}];const x={drawImage:(...a)=>calls.push(a)};const k=ORB.c2d(x,180,200,0,100,15,360,420);eq(calls.length,k);
- for(const c of calls){ok(c[1]%256===0&&c[2]%256===0&&c[3]===256&&c[4]===256);ok(c[7]>0&&c[7]===c[8])}
+ // Canvas2D: a betöltött atlaszból rajzol (cellánként 256 px), forgatva, a darab képe nem nyúlik el túlzottan
+ const calls=[];let sv=0,rs=0;ORB.ld=3;ORB.img=[{a:0},{a:1},{a:2}];const x={drawImage:(...a)=>calls.push(a),save:()=>sv++,restore:()=>rs++,translate(){},rotate(){},scale(){}};const k=ORB.c2d(x,180,200,0,100,15,360,420);eq(calls.length,k);eq(sv,k);eq(rs,k);
+ for(const c of calls){ok(c[1]%256===0&&c[2]%256===0&&c[3]===256&&c[4]===256);ok(c[7]>0&&c[8]>0&&c[7]/c[8]<=1+(2*P.CR_L_M[1]*P.SEG_N_SIDE[1])/(P.PC_STEP*P.CR_T_M[0]*(1-P.CR_TAPER)*P.R_M[0]/P.R_REF)/P.PC_MAX+1e-6,'arány '+c[7]/c[8]);ok(Math.abs(c[5]+c[7]/2)<1e-9&&Math.abs(c[6]+c[8]/2)<1e-9,'középre')}
  ORB.ld=0;eq(ORB.c2d(x,180,200,0,100,15,360,420),0,'kép nélkül nem rajzol');
  ok(/background:url\(assets\/ores\/ores_upper\.webp\) 0\.000% 0%\/400% 200%/.test(ORB.icon('Kvarc',40)));eq(ORB.icon('Kavics'),'')});
 t('v7.10 finomítások: minden zseb-ásvány részaránya legalább W_MIN (arany, gyémánt, platina ~1,5%), a felső rétegekben kisebb zseb; a részarányok összege 1',()=>{

@@ -43,7 +43,7 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  rdy(T){return T.kN>=D.STABLE},
  lo(){try{return W.THEME&&THEME.lo&&THEME.lo()?1:0}catch(e){return 0}},
  orbOk(){try{return W.ORB&&ORB.ok()?1:0}catch(e){return 0}},
- orbN(){try{return W.ORB&&ORB.set?ORB.set.size|0:0}catch(e){return 0}},
+ orbN(){try{return W.ORB?ORB.mver|0:0}catch(e){return 0}},/* v7.20: a zsebszakaszok változás-számlálója */
  hgOk(){try{return W.HGND&&HGND.ok&&HGND.ok()?1:0}catch(e){return 0}},
  /* a készlet tartalma ettől függ – bármelyik változik, a készlet minden darabja újra sül */
  same(T){const P=WCH.P,q=W.Gov?Gov.q:2,lo=WCH.lo();let ok=Math.abs(P.sc-T.kSc)<1e-9&&P.K===T.kK&&q===T.kQ&&P.LY===T.kLY&&lo===T.kLo;
