@@ -5,6 +5,7 @@
    • A fenéken halad: vízszintes mozgásnál a fenék a járható lejtésig szabad tér, a gép követi a fenék ívét.
    • Tóban (lake) a víztükör alatt lassan süllyed (LAKE_VT_MS); a víz a becsapódást is felfogja.
    • A felúton (HAZA, vagy visszafelé a saját útján) a csörlő tartja – ott nincs gravitáció, hogy haza lehessen jutni.
+   • Lefelé fúráskor és íves forduló alatt a fenékre nem húz vissza: a fenékről le lehet fúrni (v7.19 J3).
    • A Pokol bejárata (lávató, js/lavalake.js) kimarad: ott a láva saját szabályai érvényesek.
    noGC: a barlang-keresés (CAV.near, foglal) ritkítva fut (elmozdulás vagy idő szerint), képkockánként csak számolás van. */
 (function(W){
@@ -36,7 +37,10 @@ const CAVG={cur:null,cid:0,ct:'',lx:NaN,ld:NaN,lt:0,t:0,fall:0,sink:0,told:0,
  should(){if(typeof S==='undefined'||!(S.depth>3)||CAVG.held())return false;const g=CAVG.gapAt(S.x,S.depth);return g===g&&g-P().CAVE_FLOOR_EPS_M>P().CAVE_FALL_MIN_M},
  // kis rés: a fenékre ereszkedik / felkapaszkodik (a visszaút-verembe is beírja); felfelé (nem a saját útján) nem halad
  settle(dt){if(typeof S==='undefined'||!(S.depth>3)||!W.NET)return false;
-  if(CAVG.held())return false;const g=CAVG.gapAt(S.x,S.depth);if(g!==g)return false;
+  if(CAVG.held())return false;
+  /* v7.19 J3 (tulajdonosi döntés): lefelé fúráskor és íves forduló alatt (felfelé eső szakaszát kivéve) nem húz vissza a fenékre – különben a fenék alá fúrt
+     lyukból 4 m/s-mal visszahúzná, a NET.physics D-ben a saját lyukába ejtené, és ez képkockánként ismétlődne (esés-hurok, álló forduló, apró járatdarabok) */
+  if(S.st==='D'||(W.ARC&&ARC.pl&&S.st!=='U'))return false;const g=CAVG.gapAt(S.x,S.depth);if(g!==g)return false;
   if(S.st==='U'){S.st='idle';S.mode='';const n=Date.now();if(n-CAVG.told>3000){CAVG.told=n;try{toast('{i:cave} A barlangban a gravitáció lehúz – felfelé csak a saját utadon ({i:home} HAZA) juthatsz.')}catch(e){}}}
   const e=g-P().CAVE_FLOOR_EPS_M;if(Math.abs(e)<.005)return false;const st=P().CAVE_SNAP_V_MS*dt,dd=e>0?Math.min(e,st):Math.max(e,-st);
   S.depth+=dd;if(W.NET.trail)W.NET.trail(dd>0?'D':'U',Math.abs(dd));if(S.depth>S.max)S.max=S.depth;return true},

@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.19, sw drillup-v238',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v238'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.19, sw drillup-v239',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v239'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -248,4 +248,23 @@ t('a képkocka tartja a határt (forgatás / átméretezés / távoli nézet ut�
 t('noGC: a clampP, a minZ és a frame forrásában nincs foglalás; a mellékhatás leírva',()=>{
  const{L}=lk();for(const f of['clampP','minZ','frame']){const src=String(L[f]);ok(!/=>|\bnew\b|\[\]|\{\}/.test(src),f)}
  const h=rd('js/look.js');ok(/PAN_K/.test(h)&&/ZMIN_TOT/.test(h)&&/minitérkép/.test(h))});
+group('Z117) v7.19 J3: a barlang fenekéről le lehet fúrni – nincs esés-hurok, az íves forduló végigmegy, a járatlista nem hízik');
+/* a 2026-12-20-i telefonos mérés (kristálybarlang #22268): a fenék alá fúrt lyukból a CAVG.settle visszahúzott, a NET.physics D-ben visszaejtette */
+const cry=g=>g.sb.CAV.near(-6000,6000,100,3000).find(k=>k.t==='cry');
+const onFloor=(d,arc)=>{const g=boot(),S=g.T.S,c=cry(g),F=g.sb.CFL;S.u.d=d;g.engineOn();S.fuel=1e9;S.sbx=1;S.set.cut=0;S.set.arc=arc?1:0;S.set.abk=1;
+ const x=c.x+3,f0=F.floor(c,x);S.x=x;S.depth=f0-.05;S.st='idle';S.ahd='D';S.tr=[['D',S.depth]];S.tn=[];S.hp=100;g.sb.CAVG.reset();g.sb.NET.falling=false;g.sb.NET.vz=0;g.sb.ARC.pl=null;
+ g.frames(5,33.3);return{g,S,c,x,f0,N:g.sb.NET,A:g.sb.ARC}};
+const fallN=(o,n)=>{let fb=0,pf=false;for(let i=0;i<n;i++){o.g.frames(1,33.3);const f=!!o.N.falling;if(f&&!pf)fb++;pf=f}return fb};
+t('lefelé fúrás a fenékről gyenge, közepes és erős fúróval: 10 mp alatt nincs szabadesés, a gép halad, a járatlista legfeljebb 20 darabbal nő',()=>{
+ for(const d of[3,5,7]){const o=onFloor(d,0),S=o.S;ok(o.c,'van kristálybarlang');o.g.T.go('D');const fb=fallN(o,300);
+  eq(fb,0,'d='+d+': esések');ok(S.depth-o.f0>1,'d='+d+': lefelé haladt '+(S.depth-o.f0).toFixed(2)+' m');ok(S.tn.length<=20,'d='+d+': járatdarabok '+S.tn.length);ok(isFinite(S.depth)&&isFinite(S.x))}});
+t('íves forduló a fenékről (függőlegesből balra): nincs szabadesés; közepes fúróval 10 mp alatt véget ér, gyenge fúróval is halad',()=>{
+ {const o=onFloor(5,1),S=o.S;o.g.T.go('L');ok(o.A.pl,'ív indult');const fb=fallN(o,300);eq(fb,0,'esések');ok(!o.A.pl,'a forduló véget ért');ok(o.x-S.x>5,'balra haladt '+(o.x-S.x).toFixed(1)+' m');ok(S.tn.length<=40,'járatdarabok '+S.tn.length)}
+ {const o=onFloor(3,1),S=o.S;o.g.T.go('L');const fb=fallN(o,300);eq(fb,0,'gyenge: esések');ok(S.depth-o.f0>1,'gyenge: haladt '+(S.depth-o.f0).toFixed(2)+' m')}});
+t('a saját lyuka fölött álló gép: a lyukba egyszer esik, utána fúr, nincs ciklus; felfelé eső ív-szakaszon a régi szabály marad',()=>{
+ const o=onFloor(5,0),S=o.S;o.g.T.go('D');o.g.frames(8,33.3);o.g.T.go('idle');o.g.frames(20,33.3);const d1=S.depth;o.g.T.go('D');const fb=fallN(o,300);
+ ok(fb<=1,'esések: '+fb);ok(S.depth-d1>1,'fúr tovább');
+ const p=onFloor(3,1),C=p.g.sb.CAVG;p.S.depth=p.f0+.2;p.S.st='L';p.A.pl={legs:[['L',1],['D',1]],i:0,rem:1,tgt:'D',cur:'L'};eq(C.settle(1/60),false,'lefelé ívben nem húz vissza');near(p.S.depth,p.f0+.2,1e-12);
+ p.A.pl={legs:[['L',1],['U',1]],i:1,rem:1,tgt:'U',cur:'L'};p.S.st='U';p.S.tr=[['L',3]];C.settle(1/60);eq(p.S.st,'idle','felfelé eső ív-szakasz: a barlang megállítja (régi szabály)');p.A.pl=null;
+ p.S.st='idle';p.S.depth=p.f0+.2;ok(C.settle(1/60)&&p.S.depth<p.f0+.2,'álló gépet a fenékre húz (régi szabály)')});
 };
