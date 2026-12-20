@@ -74,6 +74,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.21 – Hill gate by depth, HOME at the volcano
+- Deep underground away from the base, the pre-baked world tiles, the tunnel cache and the rock-slab layer work again. Until now the hill check ignored depth, so outside the −280…330 m band they were switched off at every depth and the world was clipped with the hill outline every frame. Now the hill only counts when it can be on screen: its lowest possible screen position (`Ys + (e0 + 2 m)·K`) is not above the surface band limit. Near the surface and on hills nothing changes (pixel comparison: `tools/perf/hillgate.js`).
+- HOME on the far side of the volcano without the right armour no longer starts and stops in a loop: it does not start, and a message says to drill down and pass beneath the volcano (Hungarian and English). If HOME reaches the hot zone on the way, the machine stops with the same message.
+- Diagnostic log: the HOME state snapshot is written at most every 10 s.
+- The cause of the lasting slowdown after the surface collapse is still open; this build is for the next phone test.
+
 ## v7.20 – Natural mineral pockets, rest frame rate, heat log, smaller saves
 - Mineral pockets are no longer round: each is a short irregular streak drawn from the mineral's picture – a crack (veins: gold, silver, copper, quartz…), parallel scratch marks (bedded: halite, gypsum, kyanite…) or a nest of nodules (limonite, amethyst, diamond, platinum…).
 - Pockets come in clusters inside ore districts, with rich areas and empty stretches; a cluster is mostly one mineral. Average density and value are unchanged.

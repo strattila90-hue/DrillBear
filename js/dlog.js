@@ -13,7 +13,7 @@
    CVS_*: vászon-mérleg forrásonként (legfeljebb CVS_MAX forrásfájl, a pillanatképben a CVS_TOP legnagyobb), változás után CVB_MS-mal később;
    CVP_*: vászon-gyorsítás próba – friss, eldobható vásznakon, visszaolvasás nélkül; alap indulás után CVP_BASE_MS-mal, utána a rajzmunka-őr
    jelzésekor legfeljebb CVP_GAP_MS-onként; CVP_S1 forrás-, CVP_S2 célvászon-oldal (képpont), CVP_N rajz körönként, CVP_R kör (a legkisebb idő számít) */
-const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,
+const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,HSNAP_MS:10000,
  CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
@@ -226,7 +226,7 @@ const DLOG={C:Object.freeze(C_),N,
   const Hh=W.HEAT;if(Hh){if(Hh.ok){const k=Hh.st+1;DLOG.add(C_.ST_HT,Hh.temp,Hh.lvl,(Hh.plug?THP:THS)[k>=0&&k<THS.length?k:0])}else DLOG.add(C_.ST_HT0,0,0,Hh.av?'még nincs mérés / no reading yet':'nem mérhető (böngésző vagy régi app) / not measurable (browser or old app)')}
   const M=W.MOB;if(M&&M.fr>=0){const tt=P.sn,el=P.frT>0?Math.round((tt-P.frT)/1e3):0;P.frT=tt;DLOG.add(C_.ST_FR,M.fr,el,'');DLOG.add(C_.ST_FRR,M.frR,M.fr>0?Math.round(100*M.frR/M.fr):0,M.REST?M.REST.FPS+' fps':'-');M.fr=0;M.frR=0}},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
- P:{rr:0,frT:0,hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1,az:0,cbT:0,cbS:'',cpT:0},
+ P:{rr:0,frT:0,hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1,az:0,cbT:0,cbS:'',cpT:0,hs:-1e9},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
   {const rr=W.MOB&&MOB.rs?1:0;if(rr!==P.rr){P.rr=rr;P.fn=0;P.fw=0}}/* v7.20 R1: nyugalmi váltáskor új fps-ablak (nincs hamis fps-esés) */
@@ -259,7 +259,7 @@ const DLOG={C:Object.freeze(C_),N,
   const gm=W.GMACH?GMACH.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':'régi rajz/legacy drawing')}
   const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&mv.u3>.001?1:0;if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
   const h=S_.u?S_.u.h|0:0;if(h!==P.h){if(P.h>=0)DLOG.add(C_.ARMOR,h,P.h,'');P.h=h}
-  if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st));if(S_.st==='H')DLOG.snap(' (HAZA/home)',t)}
+  if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st));if(S_.st==='H'&&!(t-P.hs<D.HSNAP_MS))/* v7.21 P2: a HAZA-állapotkép legfeljebb 10 mp-enként */{P.hs=t;DLOG.snap(' (HAZA/home)',t)}}
   /* v7.19 K0: állapotkép a bázisra érkezéskor és 60 mp-enként */
   const bs=typeof base==='function'&&base()?1:0;if(bs!==P.bs){if(bs&&P.bs===0)DLOG.snap(' (bázis/base)',t);P.bs=bs}
   if(t-P.sn>=D.SNAP_MS)DLOG.snap('',t)}

@@ -1,4 +1,6 @@
-# v7.20 telefonos próba (2026-12-20, 8:28) – kiértékelés és terv (kód nélkül)
+# v7.20 telefonos próba (2026-12-20, 8:28) – kiértékelés és terv
+
+> **Állapot:** kapuőri jóváhagyás után megvalósítva a v7.21-ben: P1 és P2 az (a) változattal. P3 nyitott, telefonos próba következik. Main merge csak sikeres próba után, Straszi jóváhagyásával.
 
 ## 1. Mit mutat a mérés
 
@@ -36,7 +38,7 @@ Ez nem magyarázza meg, mi indítja a tartós lassulást (x 0-nál is volt), de 
 
 A gép a felszínen x 1040 m-en állt. A HAZA balra, a vulkán felé indul. A `VOL.frame` a forró zónában (`HOT` 40 m) megfelelő páncél nélkül visszatolja x 1040,5-re és `idle`-re állítja. Így 0,3–1 mp-enként H <-> idle váltakozik, és minden H-indulás 14 soros HAZA-állapotképet ír a naplóba. A gép csak úgy jutott haza, hogy lefúrt és a föld alatt ment el a vulkán alatt.
 
-## 4. Javasolt kör (jóváhagyásra, kód még nincs)
+## 4. Javasolt kör (jóváhagyva, megvalósítva a v7.21-ben)
 
 - **P1 – domb-kapu mélységgel (a talált rétegre szabva).** `hill` csak akkor igaz, ha a domb a képen lehet: `HILL.vis(...)` és `Ys + HILL.e0·K > WCHDATA.SURF_PX`. Mélyben így az A/B, a `TCH` és a vágás nélküli réteg-rajz a bázistól távol is fut. A felszíni sávban a dombon (C a dombon) nem változik semmi; az külön kör, mert a C-készlet vágása sík felszínt feltételez.
   - Teszt: `hill` hamis x 955 / 300 m-en, igaz x 955 / 30 m-en; a fej nélküli próba x 955 / 300 m-en `WCH.on`; képernyőkép-összevetés, hogy a domb széle és a rétegek nem változnak.

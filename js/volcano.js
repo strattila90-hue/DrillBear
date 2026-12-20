@@ -44,6 +44,14 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
    const vol=(S.set&&S.set.vol!=null?S.set.vol:60)/100,tgt=AC.state==='running'?Math.min(.9,I*1.6+burst*.5)*vol:0;
    VOL._ra.g.gain.setTargetAtTime(tgt,AC.currentTime,.25);VOL._ra.lp.frequency.setTargetAtTime(60+I*90+burst*80,AC.currentTime,.2);
    if(burst&&typeof toast==='function'&&!VOL._tm){VOL._tm=1;toast('{i:volcano} Földrengés-moraj – a magma közel van…')}}catch(e){}},
+ /* v7.21 P2: a HAZA a felszínen a visszaút-verem utolsó szakaszát fordítva járja be. Ha ez a szakasz (a felszín közelében, S.depth < 3)
+    megfelelő páncél és fúrófej nélkül a vulkán forró zónájába (HOT) vezetne, a frame() úgyis visszatolná a gépet – ilyenkor a HAZA nem indul
+    (azelőtt H <-> idle hurok lett, 2026-12-20-i napló). Visszaadja a vulkánt, vagy null-t. */
+ blockH(){if(typeof S==='undefined'||!(S.depth<3)||VOL.gearOk())return null;const tr=S.tr,t=tr&&tr.length?tr[tr.length-1]:null;
+  if(!t||(t[0]!=='L'&&t[0]!=='R'))return null;const len=Math.max(0,+t[1]||0),x0=S.x,x1=S.x+(t[0]==='R'?-len:len),a=Math.min(x0,x1),b=Math.max(x0,x1);
+  if(!Number.isFinite(a+b))return null;for(const s of SITES)if(b>s.x-HOT&&a<s.x+HOT)return s;return null},
+ sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');
+  if(typeof toast==='function')toast('{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!')},
  nearest(x){let b=null,bd=1e9;for(const s of SITES){const d=Math.abs(x-s.x);if(d<bd){bd=d;b=s}}return[b,bd]},
  // ---- játékszabályok: pálya széle, forró zóna belépési feltétele
  frame(dt){if(typeof S==='undefined')return;VOL.t+=dt;VOL.msgT=Math.max(0,VOL.msgT-dt);
@@ -51,8 +59,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
   VOL.rumble(dt,s,d);
   if(VOL.near&&S.depth<5){const v=VOL.ens();if(!v.s[s.id]){v.s[s.id]=1;if(typeof msg==='function')msg('{i:volcano} Vulkáni zóna: '+s.name+' ('+s.type+'). A Tudás fülön megtalálod a tudnivalókat.');if(typeof toast==='function')toast('{i:volcano} '+s.name+' – '+s.type)}}
   if(S.depth<3&&Math.abs(S.x)>EDGE){S.x=Math.sign(S.x)*EDGE;if(S.st!=='idle'){S.st='idle';S.mode=''}if(VOL.msgT<=0){VOL.msgT=4;if(typeof toast==='function')toast('{i:mountain} A pálya széle – tovább nem lehet menni a felszínen.')}}
-  if(S.depth<3&&d<HOT){if(!VOL.gearOk()){const sg=Math.sign(S.x-s.x)||1;S.x=s.x+sg*(HOT+.5);if(S.st!=='idle'){S.st='idle';S.mode=''}
-    if(VOL.msgT<=0){VOL.msgT=5;if(typeof msg==='function')msg('{i:volcano} Túl forró! A láva ≈'+TLAVA+' °C. Ide csak Szintetikus gyémánt (vagy jobb) páncéllal és legalább Gyémántimpregnált fúrófejjel lehet bemenni.');if(typeof toast==='function')toast('{i:volcano} Túl forró – jobb páncél és fúrófej kell!')}}
+  if(S.depth<3&&d<HOT){if(!VOL.gearOk()){const sg=Math.sign(S.x-s.x)||1,wasH=S.st==='H';S.x=s.x+sg*(HOT+.5);if(S.st!=='idle'){S.st='idle';S.mode=''}
+    if(wasH&&VOL.msgT<=0){VOL.msgT=5;VOL.sayH()}else if(VOL.msgT<=0){VOL.msgT=5;if(typeof msg==='function')msg('{i:volcano} Túl forró! A láva ≈'+TLAVA+' °C. Ide csak Szintetikus gyémánt (vagy jobb) páncéllal és legalább Gyémántimpregnált fúrófejjel lehet bemenni.');if(typeof toast==='function')toast('{i:volcano} Túl forró – jobb páncél és fúrófej kell!')}}
    else if(!VOL.okShown){VOL.okShown=1;if(typeof msg==='function')msg('{i:shield} A páncélod és a fúrófejed bírja a lávát – lemehetsz a vulkán kürtőjébe.')}}
   // kitöréskor és a kürtőnél: részecskék (kővel, lávabombával, hamuval)
   for(const st of SITES){const dx=Math.abs(S.x-st.x);if(dx>260||S.depth>40)continue;const e=VOL.e(st),n=dt*(8+60*e);let q=n;while(q>0){if(Math.random()<Math.min(1,q)&&VOL.vp.length<260){const a=(Math.random()-.5)*PIT*1.6,hv=12+Math.random()*(10+28*e);VOL.vp.push({x:st.x+a,y:0,vx:(Math.random()-.5)*(5+14*e),vy:-hv,l:1,t:'b',r:.25+Math.random()*(.4+.5*e)})}q--}

@@ -16,6 +16,12 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
  gAvg(x,face){const L=8;return(HILL.E(x)-HILL.E(x-L*face))/(L*face)},
  // látható-e valamilyen domborzat a [x0,x1] tartományban (vagy el van tolva a viszonyítási szint)
  vis(x0,x1){if(Math.abs(HILL.e0)>.05)return true;if(x1<330&&x0>-280)return false;return true},
+ /* v7.21 P1: a domb a képen lehet-e. A vis() csak a vízszintes sávot nézi, ezért a bázistól 330 m-nél messzebb minden mélységben igaz volt,
+    és a drawF a sütött darabokat (A/B/C), a TCH-t és a domb-vágás nélküli réteg-rajzot ott mindig kikapcsolta. A terep csak emel (E ≥ 0),
+    így a felszín legmélyebb lehetséges képernyő-helye Ys + e0·K; ha ez DEEP_M ráhagyással is a lim (CSS-képpont, a WCHDATA.SURF_PX) fölött
+    van, a domb nem látszik. Hibás bemenetnél a régi viselkedés (látszik). */
+ DEEP_M:2,
+ seen(Ys,K,lim){if(!Number.isFinite(Ys)||!(K>0)||!Number.isFinite(lim))return true;const e0=Number.isFinite(HILL.e0)?Math.max(0,HILL.e0):0;return Ys+(e0+HILL.DEEP_M)*K>=lim},
  zone(x){return cl((Math.abs(x)-760)/160,0,1)},
  // frissítés minden képkockán: a felszínen a viszonyítási szint követi a terepet, föld alatt befagy
  frame(dt,rx,ry){if(typeof S==='undefined')return;if(S.depth<.5&&ry<.6&&!(W.WIN&&WIN.seq)){/* csörlőzés közben a viszonyítási szint befagy */const t=HILL.E(rx),k=Math.min(1,dt*10);HILL.e0+=(t-HILL.e0)*k;if(Math.abs(t-HILL.e0)<.002)HILL.e0=t;S.e0=+HILL.e0.toFixed(3)}
