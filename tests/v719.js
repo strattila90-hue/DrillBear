@@ -120,5 +120,89 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.19, sw drillup-v233',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v233'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.19, sw drillup-v234',()=>{ok(/VER='7\.19'/.test(rd('index.html')));ok(/V='drillup-v234'/.test(rd('sw.js')))});
+
+/* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
+   H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
+group('Z114) v7.19 K0 D-kör: WCH külön mérése, vászon-gyorsítás próba, vászon-mérleg, (e) pix/wch, rajzmunka-őr diagnosztikai lépései');
+
+t('D1: a profilozó a sütött darabokat külön méri (WCH.frame, WCH.draw, WCH.paint) – a mérés végén az eredeti függvények visszaállnak',()=>{
+ const{sb}=mk(),F=sb.FPR,W=sb.WCH,o=[W.frame,W.draw,W.paint];F.start();ok(W.frame.__fpr&&W.draw.__fpr&&W.paint.__fpr,'burkolva');
+ ok(F.names.includes('WCH.frame')&&F.names.includes('WCH.draw')&&F.names.includes('WCH.paint'));F.stop();eq(W.frame,o[0]);eq(W.draw,o[1]);eq(W.paint,o[2])});
+
+/* hamis vászon: minden hívást rögzít; tiltott hívás (visszaolvasás, WebGL-környezet) külön listába */
+const fk=()=>{const L={n:0,cs:[],ops:[],bad:[]};const mkc=()=>{const cv={id:++L.n,width:0,height:0};
+  const cx=new Proxy({},{get:(o,k)=>{if(k==='canvas')return cv;if(k==='getImageData')return()=>{L.bad.push('getImageData')};if(k==='createLinearGradient'||k==='createRadialGradient')return()=>({addColorStop(){}});
+   if(typeof k!=='string')return undefined;return(...a)=>{L.ops.push([cv.id,k,a[0]&&a[0].id!==undefined?a[0].id:null])}},set:()=>true});
+  cv.getContext=t=>{if(t!=='2d'){L.bad.push('getContext:'+t);return null}return cx};cv.toDataURL=()=>{L.bad.push('toDataURL')};cv.toBlob=()=>{L.bad.push('toBlob')};L.cs.push(cv);return cv};return{L,mkc}};
+const prig=()=>{const{sb,D}=mk(),d=sb.document,oc=d.createElement,oh=d.hidden,G=sb.GFX,os=G.state,ov=G.view,op=sb.performance,ot=sb.setTimeout,F=fk();let T=1000;
+ d.createElement=()=>F.mkc();sb.performance={now:()=>(T+=.25)};sb.setTimeout=null;G.state='run';G.view={id:'pixi',width:900,height:700};
+ const done=()=>{d.createElement=oc;d.hidden=oh;G.state=os;G.view=ov;sb.performance=op;sb.setTimeout=ot;if(sb.DIAG)sb.DIAG.busy=false};
+ return{sb,D,F,G,adv:ms=>{T+=ms},done}};
+
+t('D2: vászon-gyorsítás próba – csak friss, eldobható vásznak; getImageData / toDataURL / toBlob és új WebGL-környezet sehol; a Pixi-vászon csak forrás',()=>{
+ const{sb,D,F,done}=prig();try{const r=D.cvpRun('base');ok(r&&r.d2>0&&r.gl>0,JSON.stringify(r));eq(F.L.bad,[],'tiltott hívás');eq(F.L.cs.length,4,'négy friss vászon');
+  ok(F.L.cs.every(c=>c.width===0&&c.height===0),'a végén mind eldobva');
+  const pix=F.L.ops.filter(o=>o[2]==='pixi');ok(pix.length>0&&pix.every(o=>o[1]==='drawImage'),'a Pixi-vászon csak drawImage-forrás');
+  const sink=F.L.cs.find(c=>c.width===0&&F.L.ops.some(o=>o[0]===c.id&&o[1]==='drawImage'&&o[2]===F.L.cs[1].id));ok(sink,'a célvászon végrehajtását rajzolási lánc (nyelővászon) kényszeríti');
+  ok(/Vászon-gyorsítás próba \(alap, indításkor \/ baseline at start\): 2D rajz [\d.]+ ms, WebGL->2D másolás [\d.]+ ms/.test(D.text(false)),D.text(false).slice(-400));
+  ok(/Canvas acceleration probe \(alap, indításkor \/ baseline at start\): 2D drawing [\d.]+ ms, WebGL->2D copy [\d.]+ ms/.test(D.text(true)));
+  ok(/játékbeli Pixi-beillesztés \(JS-idő\) -?[\d.]+ ms\/képkocka, felgyűlt rajzmunka -?[\d.]+ ms\/képkocka/.test(D.text(false)));
+  const r2=D.cvpRun('rg');ok(r2);ok(/Vászon-gyorsítás próba \(rajzmunka-őr jelzése \/ raster guard alert\)/.test(D.text(false)));
+  ok(new RegExp('az indításkori alap: 2D rajz '+r.d2.toFixed(r.d2<1?2:1).replace('.','\\.')+' ms').test(D.text(false)),D.text(false).slice(-300));ok(/baseline at start: 2D drawing/.test(D.text(true)))}finally{done()}});
+
+t('D2: a 2D rajz és a WebGL->2D másolás külön érték; nem futó Pixi mellett a WebGL-rész -1 (nem mérhető), a 2D mérés megmarad',()=>{
+ const{sb,D,F,G,done}=prig();try{G.state='off';const r=D.cvpRun('base');ok(r&&r.d2>0);eq(r.gl,-1);ok(!F.L.ops.some(o=>o[2]==='pixi'),'a Pixi-vászonhoz nem nyúl');
+  ok(/2D rajz [\d.]+ ms, WebGL->2D másolás -1 ms/.test(D.text(false)));eq(F.L.bad,[])}finally{done()}});
+
+t('D2: ütemezés – alap 20 mp-cel azután, hogy a Pixi fut és a világ kirajzolódott; utána csak a rajzmunka-őr jelzésére, percenként legfeljebb egyszer; (c)/(e) mérés alatt és háttérben nem',()=>{
+ const{sb,D,F,G,adv,done}=prig();try{ok(!D.cvp('rg'),'alap nélkül nincs őr-próba');G.view.width=1;D.P.cpT=0;D.poll(100);D.poll(30000);eq(D.Q.base,false,'a főmenüben (1×1-es Pixi-vászon) nem indul');eq(D.P.cpT,0);G.view.width=900;D.poll(1000);eq(D.Q.base,false);D.poll(15000);eq(D.Q.base,false,'20 mp előtt nem');D.poll(21500);eq(D.Q.base,true,'alap megvolt');
+  const n=()=>(D.text(false).match(/Vászon-gyorsítás próba/g)||[]).length,a=n();ok(!D.cvp('rg'),'percen belül nem');adv(61000);sb.DIAG.busy=true;ok(!D.cvp('rg'),'mérés alatt nem');sb.DIAG.busy=false;
+  sb.document.hidden=true;ok(!D.cvp('rg'),'háttérben nem');sb.document.hidden=false;ok(D.cvp('rg'));eq(n(),a+1);ok(!D.cvp('rg'));
+  const fx=rd('js/fxguard.js');ok(/pending world raster work \(not an effect; raster guard\)'\)\}catch\(e\)\{\}\s*\/\*[^*]*\*\/try\{if\(W\.DLOG&&DLOG\.cvp\)DLOG\.cvp\('rg'\)\}catch\(e\)\{\}\}/.test(fx),'a rajzmunka-őr jelzése indítja');
+  const dl=rd('js/dlog.js').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/getImageData|toDataURL|toBlob|convertToBlob/.test(dl),'a dlog.js sehol nem olvas vissza');ok(!/getContext\('webgl/.test(dl),'új WebGL-környezet nincs');ok(/W\.setTimeout\(run,0\)/.test(dl),'a képkockán kívül')}finally{done()}});
+
+t('D3: vászon-forrás a létrehozó fájlból (hívási verem, csak létrehozáskor); címke a próbának; túl sok forrásnál „?”',()=>{
+ const{sb,D}=mk(),R=D.CVR;eq(R.nm[R.who()],'v719.js','a hívó fájl (a dlog.js kimarad)');R.tag='D2 próba/probe';eq(R.nm[R.who()],'D2 próba/probe');R.tag='';
+ const n0=R.nm.length;for(let i=0;i<80;i++)R.id('f'+i+'.js');eq(R.nm.length,sb.DLOG.CVR.an.length,'legfeljebb CVS_MAX forrás');eq(R.id('tul.js'),0);eq(R.nm[0],'?');ok(n0>=1)});
+
+t('D3: vászon-mérleg forrásonként (darab, MP), a legtöbb képpontot foglaló 5 forrás sorrendben – a pillanatképben és a változás után 2 mp-cel',()=>{
+ const{sb,S,D}=mk(),R=D.CVR,on=R.on;S.tn=[];const live=(w,h)=>{const o={width:w,height:h};return{deref:()=>o}},dead={deref:()=>undefined};
+ try{R.on=true;R.refs.length=0;R.src.length=0;const iw=R.id('wchunk.js'),it=R.id('theme.js'),ip=R.id('pixi.min.js');
+  const add=(r,i)=>{R.refs.push(r);R.src.push(i)};add(live(512,512),iw);add(live(512,512),iw);add(dead,it);add(live(1000,1000),it);add(live(512,512),iw);add(live(64,64),ip);
+  const c=D.cvs();eq(c[0],5);eq(R.refs.length,5);eq(R.src.length,5,'a forrás-tömb együtt tömörödik');eq(R.an[iw],3);eq(R.ap[it],1e6);
+  D.cvbal('takarékos szint / saver level');const h=D.text(false),e=D.text(true);
+  ok(/Vászon-mérleg \(takarékos szint \/ saver level után\): élő 5, összesen 1\.8 MP/.test(h),h.slice(-500));ok(/Canvas balance \(after takarékos szint \/ saver level\): 5 alive/.test(e));
+  const a=h.indexOf('vászon-forrás theme.js: 1 db, 1 MP'),b=h.search(/vászon-forrás wchunk\.js: 3 db, 0\.80? MP/);ok(a>0&&b>a,'MP szerint csökkenő sorrend');ok(/canvas source pixi\.min\.js: 1 alive/.test(e));
+  /* változás után 2 mp-cel (addigra az új vásznak létrejönnek): takarékos szint */
+  const G=sb.Gov,cnt=()=>(D.text(false).match(/Vászon-mérleg/g)||[]).length,k0=cnt();D.P.lr=G.lr;D.poll(5000);G.lr=G.lr?0:1;D.poll(5100);eq(cnt(),k0,'azonnal még nem');D.poll(7200);eq(cnt(),k0+1);ok(/Vászon-mérleg \(takarékos szint/.test(D.text(false)));
+  /* nagyítás: 25 %-nál nagyobb lépés */
+  const oz=sb.ZM;sb.ZM={az:1};D.P.az=0;D.poll(8000);sb.ZM.az=1.1;D.poll(8100);D.poll(10500);eq(cnt(),k0+1,'kis nagyítás: nincs');sb.ZM.az=1.6;D.poll(10600);D.poll(12700);eq(cnt(),k0+2);ok(/Vászon-mérleg \(nagyítás \/ zoom után\)/.test(D.text(false)));sb.ZM=oz;
+  D.snap('',13000);ok(/vásznak: élő \d+[\s\S]*vászon-forrás/.test(D.text(false).slice(-600)),'a pillanatképben is')}finally{R.on=on}});
+
+t('D4: (e) GPU-bontás – „Pixi-világ ki” és „sütött darabok ki” szakasz a felbontás-szakaszok előtt; a sütött darabok az (e) alatt is futnak; HU/EN',()=>{
+ const g=boot(),G=g.sb.GPUB,k=G.EL.map(e=>e[0]);ok(k.indexOf('pix')>0&&k.indexOf('wch')===k.indexOf('pix')+1&&k.indexOf('dpr15')===k.indexOf('wch')+1,k.join());
+ eq(G.name(k.indexOf('pix'),'hu'),'Pixi-világ ki (render + beillesztés; a 2D rajzol, darabok nélkül)');eq(G.name(k.indexOf('wch'),'en'),'baked chunks off (live drawing)');
+ G.start();G.at((2*k.indexOf('wch')+1)*4000+10);ok(G.off('wch')&&!G.off('pix'));G.stop();
+ const ix=rd('index.html');ok(/GFX\.state==='run'&&!\(window\.GPUB&&GPUB\.off\('pix'\)\)&&!\(window\.FXG&&FXG\.wd&&FXG\.wd\('pix'\)\)/.test(ix),'a Pixi-világ feltétele');
+ const wc=rd('js/wchunk.js');ok(/if\(W\.GPUB&&GPUB\.off\('wch'\)\)return false;if\(W\.FXG&&FXG\.wd&&FXG\.wd\('wch'\)\)return false;/.test(wc));ok(!/if\(W\.GPUB&&GPUB\.on\)return false/.test(wc),'nem a teljes bontás alatt');
+ ok(/\(e\) GPU-bontás \(108 mp/.test(rd('js/diag.js'))&&/\(e\) GPU breakdown \(108 s/.test(rd('js/diag.js')))});
+
+/* rajzmunka-őr modell (mint a Z112-ben): alap + felgyűlt rajzmunka; 'hlp' kulcs esetén a próba alatt a rajzmunka eltűnik */
+const fxw2=()=>{const g=boot(),sb=g.sb,F=sb.FXG,S=g.T.S;S.set.fps=0;sb.DLOG.P.hz=120;F.reset();sb.DLOG.clear();return{g,sb,F}};
+const wf2=(F,hlp,n,see)=>{for(let i=0;i<n;i++){const w=hlp&&F.wd(hlp)?0:60;F.wait(w);F.end(6+w);if(see)see(6+w)}};
+t('D5: a rajzmunka-őr a játékbeli lépések után kipróbálja a sütött darabok és a Pixi-világ kikapcsolását – csak naplóz, a próba végén mindig visszaáll, egyszer fut',()=>{
+ const{sb,F}=fxw2(),D=sb.FXGDATA,iw=D.W_STEPS.indexOf('wch'),ip=D.W_STEPS.indexOf('pix');ok(iw>=2&&ip===iw+1,'a játékbeli lépések után');
+ let sw=0,sp=0;wf2(F,null,6000,()=>{if(F.wd('wch'))sw++;if(F.wd('pix'))sp++});ok(sw>10&&sp>10,'mindkét próba lefutott: '+sw+'/'+sp);
+ eq(F.won[iw],0);eq(F.won[ip],0);eq(F.wbad[iw],1);eq(F.wbad[ip],1);ok(!F.wd('wch')&&!F.wd('pix'));
+ const x=sb.DLOG.text(false),e=sb.DLOG.text(true);ok(/Rajzmunka-őr: diag\. próba: sütött darabok ki \(élő rajz\)/.test(x),x.slice(-900));ok(/darabok nélkül nem javult, visszaállítva [^\n]*\(képkocka a próba előtt [\d.]+ ms, alatta [\d.]+ ms\)/.test(x));
+ ok(/diag\. próba: Pixi-világ ki \(Canvas2D rajzol\)/.test(x));ok(/Pixi-világ nélkül nem javult, visszaállítva/.test(x));ok(/Raster guard: diag\. próba: Pixi-világ ki[^\n]*\/ diag\. trial: Pixi world off \(Canvas2D draws\)/.test(e),e.slice(-600));
+ const n=(sb.DLOG.text(false).match(/diag\. próba/g)||[]).length;wf2(F,null,3000);eq((sb.DLOG.text(false).match(/diag\. próba/g)||[]).length,n,'nem fut újra')});
+
+t('D5: ha a próba alatt a képkockaidő javul, akkor is azonnal visszaáll (nincs megtartás) – a napló „JAVULT” sort ír; reset() után újra futhat',()=>{
+ const{sb,F}=fxw2(),D=sb.FXGDATA,iw=D.W_STEPS.indexOf('wch');let on=0,maxRun=0,run=0;
+ wf2(F,'wch',6000,fm=>{if(F.wd('wch')){on++;run+=fm;if(run>maxRun)maxRun=run}else run=0});ok(on>0);ok(maxRun<=D.SETTLE_MS+70,'a próba legfeljebb SETTLE_MS-ig tart (játékidő, ms): '+maxRun);
+ eq(F.won[iw],0,'javulás után is visszaállt');eq(F.wbad[iw],1);ok(/darabok nélkül JAVULT, visszaállítva/.test(sb.DLOG.text(false)),sb.DLOG.text(false).slice(-600));ok(/IMPROVED without chunks, restored/.test(sb.DLOG.text(true)));
+ F.reset();eq(F.wbad[iw],0);const s=rd('js/fxguard.js');ok(/if\(WDI\[i\]\)\{FXG\.won\[i\]=0;FXG\.wbad\[i\]=1;FXG\.wapply\(\);FXG\.wlog\(i,FXG\.fe<=FXG\.wtF\*D\.IMPROVE\?4:5,FXG\.fe,FXG\.wtF\);return\}/.test(s))});
+
 };

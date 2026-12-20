@@ -10,11 +10,17 @@ W.MODS=W.MODS||[];W.MODS.push('fxguard');
 const D=W.FXGDATA,NE=2,TILT=0,BLOOM=1;
 const NM=Object.freeze(['makett-homály/tilt-shift','bloom']);
 /* v7.18: a rajzmunka-őr lépései (FXGDATA.W_STEPS sorrendjében) és naplószövegeik (HU / EN; a DLOG RG-sora) */
-const WS=D.W_STEPS||Object.freeze(['tun','deb']),NW=WS.length;
-const WTX=Object.freeze([Object.freeze(['járatfal-minta visszavéve / tunnel wall texture reduced','közvetlen járattörmelék visszavéve / live tunnel debris reduced']),
- Object.freeze(['járatfal-minta megtartva, a képkockaidő javult / tunnel texture kept, frame time improved','járattörmelék megtartva, a képkockaidő javult / tunnel debris kept, frame time improved']),
- Object.freeze(['járatfal-minta visszaállítva, nem ez volt az ok / tunnel texture restored, not the cause','járattörmelék visszaállítva, nem ez volt az ok / tunnel debris restored, not the cause']),
- Object.freeze(['járatfal-minta visszaállítva, a rajzmunka tartósan alacsony / tunnel texture restored, raster work stays low','járattörmelék visszaállítva, a rajzmunka tartósan alacsony / tunnel debris restored, raster work stays low'])]);
+const WS=D.W_STEPS||Object.freeze(['tun','deb']),NW=WS.length,WDG=D.W_DIAG||Object.freeze([]);
+/* v7.19 K0 D5: lépésenként diagnosztikai-e (csak napló, mindig visszaáll) */
+const WDI=new Uint8Array(NW);for(let i=0;i<NW;i++)WDI[i]=WDG.indexOf(WS[i])>=0?1:0;
+/* naplószövegek kulcs szerint: [0] lépés indul, [1] megtartva, [2] visszaállítva – nem ez volt, [3] visszaállítva – tartósan alacsony,
+   v7.19 K0 D5 (diagnosztikai lépés): [4] a próba alatt javult – visszaállítva, [5] nem javult – visszaállítva */
+const WTK=Object.freeze({
+ tun:Object.freeze(['járatfal-minta visszavéve / tunnel wall texture reduced','járatfal-minta megtartva, a képkockaidő javult / tunnel texture kept, frame time improved','járatfal-minta visszaállítva, nem ez volt az ok / tunnel texture restored, not the cause','járatfal-minta visszaállítva, a rajzmunka tartósan alacsony / tunnel texture restored, raster work stays low']),
+ deb:Object.freeze(['közvetlen járattörmelék visszavéve / live tunnel debris reduced','járattörmelék megtartva, a képkockaidő javult / tunnel debris kept, frame time improved','járattörmelék visszaállítva, nem ez volt az ok / tunnel debris restored, not the cause','járattörmelék visszaállítva, a rajzmunka tartósan alacsony / tunnel debris restored, raster work stays low']),
+ wch:Object.freeze(['diag. próba: sütött darabok ki (élő rajz) / diag. trial: baked chunks off (live drawing)','','','','diag. próba: darabok nélkül JAVULT, visszaállítva / diag. trial: IMPROVED without chunks, restored','diag. próba: darabok nélkül nem javult, visszaállítva / diag. trial: no gain without chunks, restored']),
+ pix:Object.freeze(['diag. próba: Pixi-világ ki (Canvas2D rajzol) / diag. trial: Pixi world off (Canvas2D draws)','','','','diag. próba: Pixi-világ nélkül JAVULT, visszaállítva / diag. trial: IMPROVED without Pixi world, restored','diag. próba: Pixi-világ nélkül nem javult, visszaállítva / diag. trial: no gain without Pixi world, restored'])});
+const WTX=Object.freeze(WS.map(k=>WTK[k]||Object.freeze([k,k,k,k,k,k])));
 const now=()=>{try{return W.performance?performance.now():Date.now()}catch(e){return 0}};
 const FXG={TILT,BLOOM,NM,
  lv:new Uint8Array(NE),     // 0 teljes, 1 visszavett, 2 ki (bloom: 1 = ki)
@@ -36,9 +42,11 @@ const FXG={TILT,BLOOM,NM,
  wait(d){if(d>=0&&d<1e3){FXG.w+=(d-FXG.w)*D.EMA_A;FXG.wOk=true}},
  /* v7.18: a rajzmunka-őr állapota a rajzolók felé */
  deb(){return FXG.won[1]===1},
+ /* v7.19 K0 D5: diagnosztikai próba fut-e az adott lépésre ('wch': js/wchunk.js frame(), 'pix': index.html GW.draw feltétele) */
+ wd(k){const i=WS.indexOf(k);return i>=0&&FXG.won[i]===1},
  /* a lépések érvényesítése: a járatfal-minta a render/scene.js-ben (SCN.cut) – váltáskor a járatot tartalmazó sütött darabok újrasülnek */
  wapply(){const c=FXG.won[0]?1:0;try{if(W.SCN&&SCN.cut!==c){SCN.cut=c;if(W.WCH&&WCH.tunFlush)WCH.tunFlush()}}catch(e){}},
- wlog(i,k,a,b){try{if(W.DLOG&&DLOG.add&&DLOG.C.RG)DLOG.add(k===1||k===2?DLOG.C.RGT:DLOG.C.RG,Math.round(a*10)/10,Math.round(b*10)/10,WTX[k][i])}catch(e){}},
+ wlog(i,k,a,b){try{if(W.DLOG&&DLOG.add&&DLOG.C.RG)DLOG.add(k===1||k===2||k>=4?DLOG.C.RGT:DLOG.C.RG,Math.round(a*10)/10,Math.round(b*10)/10,WTX[i][k])}catch(e){}},
  /* képkockánként (ha a felgyűlt rajzmunka ebben a képkockában mérve lett): lépés, megtartás / visszaállítás – hiszterézissel.
     Igaz = ebben a képkockában lépett (új próba indult). */
  wstep(fm,h){if(FXG.wHold>0)FXG.wHold-=fm;
@@ -60,6 +68,8 @@ const FXG={TILT,BLOOM,NM,
   const wok=FXG.wOk;FXG.wOk=false;
   /* v7.18: a rajzmunka-őr próbája (egyszerre csak egy próba fut: effekt vagy világréteg) */
   if(FXG.wtr>=0){if(fm>0&&fm<1e3)FXG.wtT+=fm;if(FXG.wtT<D.SETTLE_MS)return;const i=FXG.wtr;FXG.wtr=-1;
+   /* v7.19 K0 D5: diagnosztikai lépés – az eredménytől függetlenül azonnal visszaáll, és a munkamenetben nem fut újra (csak napló) */
+   if(WDI[i]){FXG.won[i]=0;FXG.wbad[i]=1;FXG.wapply();FXG.wlog(i,FXG.fe<=FXG.wtF*D.IMPROVE?4:5,FXG.fe,FXG.wtF);return}
    if(FXG.fe<=FXG.wtF*D.IMPROVE){FXG.wHold=D.W_HOLD_MS;FXG.wlog(i,1,FXG.fe,FXG.wtF)}else{FXG.won[i]=0;FXG.wbad[i]=1;FXG.wapply();FXG.wlog(i,2,FXG.fe,FXG.wtF)}
    return}
   if(FXG.tr>=0){if(fm>0&&fm<1e3)FXG.trT+=fm;if(FXG.trT<D.SETTLE_MS)return;const i=FXG.tr;FXG.tr=-1;
@@ -67,7 +77,8 @@ const FXG={TILT,BLOOM,NM,
    else{FXG.lv[i]=FXG.trL;FXG.bad[i]=1;FXG.log(i,'visszaállítva, nem ez volt a lassulás oka (felgyűlt rajzmunka) / restored, not the cause (pending raster work)',FXG.fe,FXG.trF)}
    return}
   const h=FXG.half();
-  if(FXG.w>h&&t-FXG.wT>D.WAIT_LOG_MS){FXG.wT=t;try{if(W.DLOG&&DLOG.add)DLOG.add(DLOG.C.FXG,Math.round(FXG.w*10)/10,Math.round(h*10)/10,'világkép felgyűlt rajzmunkája (nem effekt; rajzmunka-őr) / pending world raster work (not an effect; raster guard)')}catch(e){}}
+  if(FXG.w>h&&t-FXG.wT>D.WAIT_LOG_MS){FXG.wT=t;try{if(W.DLOG&&DLOG.add)DLOG.add(DLOG.C.FXG,Math.round(FXG.w*10)/10,Math.round(h*10)/10,'világkép felgyűlt rajzmunkája (nem effekt; rajzmunka-őr) / pending world raster work (not an effect; raster guard)')}catch(e){}
+   /* v7.19 K0 D2: vászon-gyorsítás próba (js/dlog.js; percenként legfeljebb egyszer, a képkockán kívül, a (c)/(e) mérés alatt nem) */try{if(W.DLOG&&DLOG.cvp)DLOG.cvp('rg')}catch(e){}}
   if(wok&&fm>0&&fm<1e3&&FXG.wstep(fm,h))return;
   for(let i=0;i<NE;i++){if(FXG.bad[i]||FXG.lv[i]>=D.MAXL[i]){FXG.over[i]=0;continue}
    if(FXG.ms[i]>h){if(++FXG.over[i]>=D.N_OVER){FXG.over[i]=0;FXG.tr=i;FXG.trT=0;FXG.trF=FXG.fe;FXG.trL=FXG.lv[i];const c=FXG.ms[i];FXG.lv[i]++;FXG.ms[i]=0;

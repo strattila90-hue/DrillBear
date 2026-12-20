@@ -53,9 +53,9 @@ const wrig=(o={})=>{const g=boot(),sb=g.sb,W=sb.WCH,S=g.T.S,R=rcv();sb.document.
  S.tn=o.tn||[[0,0,0,3000,Date.now()]];sb.GPUB=null;const x=R.mk().getContext();
  const LY=sb.LY||g.T.LY;const fr=(ry,dp)=>{const ok=W.frame(x,dp||1.15,375,700,187.5,350,0,ry,10,350-ry*10,LY);W.P.lcc='#abc';return ok};
  return{g,sb,W,S,R,calls,x,fr,LY,tl}};
-t('feltételek: mélyben, Pixi-világgal igaz; felszín közelében, kikapcsolva, GPU-bontás alatt, 0 / NaN / Infinity bemenetnél hamis',()=>{
+t('feltételek: mélyben, Pixi-világgal igaz; felszín közelében, kikapcsolva, a GPU-bontás „sütött darabok ki” szakaszában, 0 / NaN / Infinity bemenetnél hamis',()=>{
  const r=wrig();ok(r.fr(1500),'mélyben');eq(r.W.on,true);ok(!r.fr(10),'a felszín a képen');
- r.W.off=true;ok(!r.fr(1500),'kikapcsolva');r.W.off=false;r.sb.GPUB={on:true};ok(!r.fr(1500),'GPU-bontás alatt');r.sb.GPUB=null;
+ r.W.off=true;ok(!r.fr(1500),'kikapcsolva');r.W.off=false;r.sb.GPUB={on:true,off:k=>false};ok(r.fr(1500),'v7.19 K0 D4: a GPU-bontás alatt is fut');r.sb.GPUB={on:true,off:k=>k==='wch'};ok(!r.fr(1500),'a GPU-bontás „sütött darabok ki” szakaszában nem');r.sb.GPUB=null;
  ok(!r.W.frame(r.x,0,375,700,187,350,0,1500,10,-1e4,r.LY),'dp=0');ok(!r.W.frame(r.x,1.15,375,700,187,350,0,1500,0,-1e4,r.LY),'K=0');
  ok(!r.W.frame(r.x,NaN,375,700,187,350,0,1500,10,-1e4,r.LY),'NaN');ok(!r.W.frame(r.x,1.15,375,700,187,350,0,1500,10,NaN,r.LY),'Ys NaN');
  ok(!r.W.frame(null,1.15,375,700,187,350,0,1500,10,-1e4,r.LY),'nincs vászon');ok(r.fr(1500),'v7.16: lámpamodul nélkül is a darabos út')});

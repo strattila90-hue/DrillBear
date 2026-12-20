@@ -6,7 +6,7 @@
      (a túlterhelt GPU a rajzhívásokat a JS-ben várakoztatja), a szakasz „nem értékelhető” jelölést kap.
    • Elemek (GPUB.off(kulcs) a bekötési helyeken, ill. GPUB.cx(x, s) a drawF szakaszjelölőinél – a szakasz rajzhívásai egy néma vászonra mennek,
      a játéklogika közben fut): makett-homály, kőtömbök, kőzetrétegek, ég, felszín + alagutak, kibocsátás + részecskék, gép, fények,
-     műszerfal-vásznak, felbontás 1,5× és 1×.
+     műszerfal-vásznak, v7.19 K0: Pixi-világ, sütött darabok, felbontás 1,5× és 1×.
    • A mérés alatt az automatikus minőségállítás (Gov) nem lép; a végén minden visszaáll.
    • Szakaszonként az első WARM_MS (pl. a felbontásváltás utáni átméretezés) nem minta.
    Képkockánként nincs foglalás: előre lefoglalt típusos tömbök; a néma vászon egyszer készül, a metódusnevek vizsgálata gyorsítótárazott;
@@ -34,6 +34,10 @@ const EL=Object.freeze([
  ['mach','gép ki','machine off',(1<<6)|(1<<11),0],
  ['light','fények + sötétség ki','lights + darkness off',0,0],
  ['dash','műszerfal-vásznak ki','dashboard canvases off',0,0],
+ /* v7.19 K0 D4: a Pixi-világ (render + beillesztés a világpufferbe) és a sütött darabok (js/wchunk.js) külön szakaszban.
+    A 'pix' alatt a Canvas2D rajzolja a kőzetet, és a sütött darabok sem futnak (a darabok a Pixi-kőzetre kerülnek) – a 'wch' alatt a Pixi fut, a darabok helyett élő rajz */
+ ['pix','Pixi-világ ki (render + beillesztés; a 2D rajzol, darabok nélkül)','Pixi world off (render + composite; 2D draws, no chunks)',0,0],
+ ['wch','sütött darabok ki (élő rajz)','baked chunks off (live drawing)',0,0],
  ['dpr15','felbontás 1,5×','resolution 1.5×',0,1.5],
  ['dpr1','felbontás 1×','resolution 1×',0,1]].map(Object.freeze));
 // a szakaszok: alap, elem, alap, elem, …, alap

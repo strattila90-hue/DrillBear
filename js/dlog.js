@@ -9,7 +9,12 @@
 /* v7.14: az fps-határ a cél képfrissítéshez igazodik (FPS_FRAC × cél: 120 -> 100, 60 -> 50, 30 -> 25); a cél a képkocka-korlát (MOB.fps),
    korlát nélkül (0 = a kijelző saját frissítése) a mért legjobb 1 mp-es ablak, 30-asra kerekítve (legalább 60).
    PROF_*: fps-esésnél önműködő 3 mp-es alrendszer-bontás (FPR), legfeljebb PROF_GAP_MS-onként; a Diagnosztika (c) mérése alatt nem indul. */
-const D=W.DLOGDATA||{N:2048,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000};
+/* v7.19 K0 D2/D3: N 2048 -> 4096 (a 32 perces telefonos napló a fordulat előtti részt már felülírta volna a vászon-mérleg soraival);
+   CVS_*: vászon-mérleg forrásonként (legfeljebb CVS_MAX forrásfájl, a pillanatképben a CVS_TOP legnagyobb), változás után CVB_MS-mal később;
+   CVP_*: vászon-gyorsítás próba – friss, eldobható vásznakon, visszaolvasás nélkül; alap indulás után CVP_BASE_MS-mal, utána a rajzmunka-őr
+   jelzésekor legfeljebb CVP_GAP_MS-onként; CVP_S1 forrás-, CVP_S2 célvászon-oldal (képpont), CVP_N rajz körönként, CVP_R kör (a legkisebb idő számít) */
+const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,
+ CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
@@ -20,7 +25,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -70,8 +75,18 @@ MSG[C_.ST_POS]=['   · gép x {a} m, mélység {b} m, {s}','   · machine x {a} 
 /* v7.19 K0: a lassú állapot az app újraindításával megszűnik (telefonos mérés) – a futó appban halmozódik fel. A vásznak élete és a JS-memória: */
 MSG[C_.ST_CV]=['   · vásznak: élő {a}, összesen {b} MP','   · canvases: {a} alive, {b} MP in total'];
 MSG[C_.ST_CVN]=['   · új vásznak: {a} az előző állapotkép óta, {b} a felvétel eleje óta','   · new canvases: {a} since the previous snapshot, {b} since the recording started'];
+/* v7.19 K0 D3: vászon-mérleg forrásonként (a vászon létrehozásakor a hívó fájl neve, egyszer) – a pillanatképben és a takarékos szint,
+   a felbontás-lépcső, a grafikai minőség és a nagyítás változása után CVB_MS-mal */
+MSG[C_.ST_CVS]=['   · vászon-forrás {s}: {a} db, {b} MP','   · canvas source {s}: {a} alive, {b} MP'];
+MSG[C_.CVB]=['Vászon-mérleg ({s} után): élő {a}, összesen {b} MP','Canvas balance (after {s}): {a} alive, {b} MP in total'];
+/* v7.19 K0 D2: vászon-gyorsítás próba – friss, eldobható vásznakon (a játéktér egyetlen vásznáról sincs visszaolvasás, getImageData sehol);
+   a 2D rajz és a WebGL->2D másolás külön, mindkettő a legkisebb idő CVP_R körből; -1 = nem mérhető (pl. nem fut a Pixi) */
+MSG[C_.CVP]=['Vászon-gyorsítás próba ({s}): 2D rajz {a} ms, WebGL->2D másolás {b} ms','Canvas acceleration probe ({s}): 2D drawing {a} ms, WebGL->2D copy {b} ms'];
+MSG[C_.CVP0]=['   · az indításkori alap: 2D rajz {a} ms, WebGL->2D másolás {b} ms','   · baseline at start: 2D drawing {a} ms, WebGL->2D copy {b} ms'];
+MSG[C_.CVPG]=['   · játékbeli Pixi-beillesztés (JS-idő) {a} ms/képkocka, felgyűlt rajzmunka {b} ms/képkocka','   · in-game Pixi composite (JS time) {a} ms/frame, pending raster work {b} ms/frame'];
 MSG[C_.ST_HEAP]=['   · JS-memória {a} MB (korlát {b} MB)','   · JS memory {a} MB (limit {b} MB)'];
 const DGN=Object.freeze({quick:'gyors mérés / quick test',depot:'(a) depó / (a) depot',reopen:'(b) újranyitás / (b) reopen',play:'(c) tartós játék / (c) sustained play',gpu:'(e) GPU-bontás / (e) GPU breakdown',flush:'(f) öblítő bontás / (f) flushed breakdown'});
+const CVBS=Object.freeze({lr:'takarékos szint / saver level',rs:'felbontás-lépcső / resolution step',q:'grafikai minőség / graphics quality',zoom:'nagyítás / zoom'});
 const WXL=Object.freeze(['napsütés/sun','eső/rain','vihar/storm','havazás/snow']);
 // a kódok 'jó' szövegei (állandók – nem foglalnak)
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
@@ -145,6 +160,50 @@ const DLOG={C:Object.freeze(C_),N,
  /* v7.19 K0: állapotkép (ritka: 60 mp-enként és eseménykor) – a járatlista egyszeri bejárása, foglalás nélkül; tag: állandó szöveg */
  /* v7.19 K0: a Diagnosztika hívja (nem képkockánként): k = 'b' indul, 'e' vége, 'x' megszakítva, 'r' vászon-újraépítés */
  diag(k,mode,a,b){const n=DGN[mode]||'?';if(k==='b')DLOG.add(C_.DGB,0,0,n);else if(k==='e')DLOG.add(C_.DGE,+a||0,+b||0,n);else if(k==='x')DLOG.add(C_.DGX,0,0,n);else if(k==='r')DLOG.add(C_.DGR,0,0,mode==='w'?'világpuffer, effekt-pufferek, látható vászon / world buffer, effect buffers, visible canvas':'világpuffer, effekt-pufferek / world buffer, effect buffers')},
+ /* ---- v7.19 K0 D3: vászon-mérleg ---- */
+ cvq(t,s){if(!CVR.on)return;DLOG.P.cbT=(t>0?t:now())+D.CVB_MS;DLOG.P.cbS=s},
+ cvbal(s){if(!CVR.on||!DLOG.cvs)return;const c=DLOG.cvs();DLOG.add(C_.CVB,c[0],Math.round(c[1]/1e5)/10,s||'');DLOG.cvtop()},
+ /* a legtöbb képpontot foglaló CVS_TOP forrás (a cvs() után; előre lefoglalt tömbök, rendezés és foglalás nélkül) */
+ cvtop(){const an=CVR.an,ap=CVR.ap,pk=CVR.pk,m=CVR.nm.length;pk.fill(0);
+  for(let q=0;q<D.CVS_TOP;q++){let bi=-1,bv=-1;for(let i=0;i<m;i++){if(pk[i]||!an[i])continue;if(ap[i]>bv){bv=ap[i];bi=i}}if(bi<0)break;pk[bi]=1;DLOG.add(C_.ST_CVS,an[bi],Math.round(ap[bi]/1e5)/10,CVR.nm[bi])}},
+ /* ---- v7.19 K0 D2: vászon-gyorsítás próba ----
+    Mit mér: mennyibe kerül egy FRISS 2D vászonra kiadott rajzmunka végrehajtása (2D), ill. a futó Pixi WebGL-vásznának egy darabja
+    egy friss 2D vászonra (WebGL->2D). A Chrome a 2D vászon rajzparancsait halasztva hajtja végre; a végrehajtást itt nem visszaolvasás,
+    hanem rajzolási lánc kényszeríti: a mért vásznat egy 1×1-es friss nyelővászonra másoljuk (forrásként használva a böngészőnek a
+    felgyűlt munkát végre kell hajtania). Gyorsított vásznon ez a parancsok átadása a GPU-nak (olcsó), gyorsítás nélküli vásznon a
+    raszterezés a fő szálon fut le, a WebGL-kép pedig GPU->CPU másolással jön át (drága) – az indításkori alaphoz mért ugrás ezt mutatja.
+    Biztonság: minden vászon friss, eldobható, független (a végén width = 0); getImageData / toBlob / toDataURL sehol; a játéktér,
+    a világpuffer és az effekt-pufferek egyikét sem használja; a Pixi-vászon csak forrás (ugyanaz a művelet, mint a GW.draw beillesztése,
+    egy kisebb darabbal), új WebGL-környezetet nem nyit (futó Pixi mellett mobilon a Pixi elveszítheti a sajátját, vö. js/diag.js gpu()).
+    A (c)/(e) mérés alatt és háttérben nem fut; a futás a képkockán kívül (setTimeout), percenként legfeljebb egyszer. */
+ Q:{base:false,b2:-1,bg:-1,pend:false,lt:-1e9,n:0},
+ cvp(kind){const Q=DLOG.Q,t=now(),d=W.document;if(Q.pend)return false;if(kind!=='base'&&(!Q.base||t-Q.lt<D.CVP_GAP_MS))return false;
+  if(W.DIAG&&DIAG.busy)return false;if(!d||!d.createElement||d.hidden)return false;Q.pend=true;Q.lt=t;
+  const run=()=>{Q.pend=false;try{DLOG.cvpRun(kind)}catch(e){}};if(typeof W.setTimeout==='function')W.setTimeout(run,0);else run();return true},
+ cvpRun(kind){const Q=DLOG.Q,d=W.document;if(!d||!d.createElement||d.hidden||(W.DIAG&&DIAG.busy))return null;const S1=D.CVP_S1,S2=D.CVP_S2,cs=[];
+  const mk=(w,h)=>{const c=d.createElement('canvas');c.width=w;c.height=h;cs.push(c);return c};
+  let r=null;CVR.tag='D2 próba/probe';
+  try{const src=mk(S1,S1),dst=mk(S2,S2),snk=mk(1,1),dg=mk(S2,S2);CVR.tag='';
+   const sx=src.getContext('2d'),dx=dst.getContext('2d'),kx=snk.getContext('2d'),gx=dg.getContext('2d');if(!sx||!dx||!kx||!gx)return null;
+   // állandó forráskép: színátmenet és foltok (a próba minden futásnál ugyanazt rajzolja)
+   const gr=sx.createLinearGradient(0,0,S1,S1);gr.addColorStop(0,'#6b4a2a');gr.addColorStop(1,'#c9a56a');sx.fillStyle=gr;sx.fillRect(0,0,S1,S1);
+   for(let i=0;i<24;i++){sx.fillStyle=i&1?'rgba(0,0,0,.25)':'rgba(255,255,255,.2)';sx.beginPath();sx.arc((i*37)%S1,(i*53)%S1,8+(i%5)*4,0,6.2832);sx.fill()}
+   // előkészítés a mérés előtt: a forrás rajza lefut, a cél- és nyelővásznak tárhelye létrejön (az első használat költsége nem számít)
+   kx.drawImage(src,0,0,1,1,0,0,1,1);dx.fillRect(0,0,1,1);kx.drawImage(dst,0,0,1,1,0,0,1,1);gx.fillRect(0,0,1,1);kx.drawImage(dg,0,0,1,1,0,0,1,1);
+   let t2=Infinity;for(let k=0;k<D.CVP_R;k++){const t0=now();
+    for(let i=0;i<D.CVP_N;i++){const a=(i+k*D.CVP_N)*.37,c=Math.cos(a)*1.5,s=Math.sin(a)*1.5;dx.setTransform(c,s,-s,c,S2/2,S2/2);dx.globalAlpha=.6;dx.drawImage(src,-S1/2,-S1/2)}
+    dx.setTransform(1,0,0,1,0,0);dx.globalAlpha=1;kx.drawImage(dst,0,0,1,1,0,0,1,1);const e=now()-t0;if(e<t2)t2=e}
+   let tg=-1;const G=W.GFX,v=G&&G.state==='run'?G.view:null;
+   if(v&&v.width>=2&&v.height>=2){const w=Math.min(S2,v.width|0),h=Math.min(S2,v.height|0);tg=Infinity;
+    for(let k=0;k<D.CVP_R;k++){const t0=now();gx.drawImage(v,0,0,w,h,0,0,w,h);kx.drawImage(dg,0,0,1,1,0,0,1,1);const e=now()-t0;if(e<tg)tg=e}}
+   r={d2:Math.round(t2*100)/100,gl:tg>=0&&isFinite(tg)?Math.round(tg*100)/100:-1}}
+  catch(e){r=null}
+  finally{CVR.tag='';for(let i=0;i<cs.length;i++){try{cs[i].width=cs[i].height=0}catch(e){}}}
+  if(!r||!isFinite(r.d2))return null;Q.n++;
+  if(kind==='base'){Q.base=true;Q.b2=r.d2;Q.bg=r.gl;DLOG.add(C_.CVP,r.d2,r.gl,'alap, indításkor / baseline at start')}
+  else{DLOG.add(C_.CVP,r.d2,r.gl,kind==='rg'?'rajzmunka-őr jelzése / raster guard alert':'kézi / manual');DLOG.add(C_.CVP0,Q.b2,Q.bg,'')}
+  let gb=-1,fw=-1;try{const g=W.GW;if(g&&g.bn>0&&isFinite(g.bl))gb=Math.round(g.bl*100)/100}catch(e){}try{const f=W.FXG;if(f&&isFinite(f.w))fw=Math.round(f.w*10)/10}catch(e){}
+  DLOG.add(C_.CVPG,gb,fw,'');return r},
  snap(tag,t){const P=DLOG.P;P.sn=t>0?t:now();const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
   const tn=Array.isArray(S_.tn)?S_.tn:null;let n=0,len=0;if(tn)for(let i=0;i<tn.length;i++){const g=tn[i];if(!g)continue;n++;const d=Math.abs(g[2]-g[0])+Math.abs(g[3]-g[1]);if(d>0&&isFinite(d))len+=d}
   DLOG.add(C_.ST_TN,n,Math.round(len),tag||'');
@@ -154,10 +213,10 @@ const DLOG={C:Object.freeze(C_),N,
   let B=null;try{B=typeof DBG!=='undefined'?DBG:W.DBG}catch(e){B=null}const X_=W.HWX;let wx=-1;if(X_&&typeof X_.cur==='number')wx=X_.nxt>=0&&X_.f>.5?X_.nxt:X_.cur;
   DLOG.add(C_.ST_FX,np,B&&B.ltn>=0?B.ltn:-1,wx>=0&&wx<4?WXL[wx]:'-');
   let sb=false;try{sb=!!(W.SBX&&SBX.on())}catch(e){sb=false}DLOG.add(C_.ST_POS,Math.round(+S_.x||0),Math.round(+S_.depth||0),sb?'sandbox':'normál mód/normal mode');
-  const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made}
+  const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made;DLOG.cvtop()}
   let hm=null;try{hm=W.performance&&W.performance.memory}catch(e){hm=null}if(hm&&hm.usedJSHeapSize>0)DLOG.add(C_.ST_HEAP,Math.round(hm.usedJSHeapSize/1048576),Math.round((hm.jsHeapSizeLimit||0)/1048576),'')},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
- P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1},
+ P:{hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1,az:0,cbT:0,cbS:'',cpT:0},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
   if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
@@ -166,11 +225,17 @@ const DLOG={C:Object.freeze(C_),N,
   P.lt=t;if(P.pe>0&&t>=P.pe)DLOG.profEnd();
   const G=W.GFX;if(G){if(G.active!==P.ga){P.ga=G.active;DLOG.add(C_.ENGINE,0,0,G.active+(G.reason?' ('+G.reason+')':''))}
    if(G.state!==P.gs){P.gs=G.state;DLOG.add(C_.GSTATE,0,0,G.state)}}
-  const V=W.Gov;if(V){if(V.rs!==P.rs){if(P.rs>=0||V.rs)DLOG.add(C_.RS,V.rs,P.rs<0?0:P.rs,'');P.rs=V.rs}
-   if(V.lr!==P.lr){if(P.lr>=0||V.lr)DLOG.add(C_.LR,V.lr,P.lr<0?0:P.lr,'');P.lr=V.lr}
-   if(V.q!==P.q){if(P.q>=0)DLOG.add(C_.Q,V.q,P.q,'');P.q=V.q}
+  const V=W.Gov;if(V){if(V.rs!==P.rs){if(P.rs>=0||V.rs)DLOG.add(C_.RS,V.rs,P.rs<0?0:P.rs,'');if(P.rs>=0)DLOG.cvq(t,CVBS.rs);P.rs=V.rs}
+   if(V.lr!==P.lr){if(P.lr>=0||V.lr)DLOG.add(C_.LR,V.lr,P.lr<0?0:P.lr,'');if(P.lr>=0)DLOG.cvq(t,CVBS.lr);P.lr=V.lr}
+   if(V.q!==P.q){if(P.q>=0){DLOG.add(C_.Q,V.q,P.q,'');DLOG.cvq(t,CVBS.q)}P.q=V.q}
    if(V.rsMin){const rm=V.rsMin(),dp=Math.round((+W.devicePixelRatio||1)*100)/100,au=V.mode==='a',k=rm+(V.natV?2:0)+(au?0:4)+Math.round(dp*100)*8;
     if(k!==P.rc){P.rc=k;DLOG.add(C_.RSCAP,rm,0,dp+' – '+(V.natV?'natív felbontás kényszerítve (kézi beállítás) / native resolution forced (manual setting)':!au?'kézi minőségi fokozat / manual quality level':rm?'natív tiltva, legfeljebb 2× / native blocked, at most 2×':'natív engedve / native allowed'))/* csak változáskor (ritka): a DPR két tizedessel, a szövegtárba legfeljebb néhány új elem kerül */}}}
+  /* v7.19 K0 D3: nagyításváltás (25 %-nál nagyobb lépés) -> vászon-mérleg; a mérleg a változás után CVB_MS-mal (addigra az új vásznak létrejönnek) */
+  {const Z=W.ZM,az=Z&&Z.az>0?+Z.az:0;if(az>0){if(!(P.az>0))P.az=az;else if(Math.abs(az/P.az-1)>D.CVB_ZOOM){P.az=az;DLOG.cvq(t,CVBS.zoom)}}}
+  if(P.cbT>0&&t>=P.cbT){P.cbT=0;DLOG.cvbal(P.cbS)}
+  /* v7.19 K0 D2: a vászon-gyorsítás alapmérése egyszer, CVP_BASE_MS-mal azután, hogy a Pixi fut és a játékvilág már kirajzolódott
+     (a Pixi-vászon valódi méretű – a főmenüben 1×1-es, ott a WebGL->2D rész nem volna mérhető) */
+  if(!DLOG.Q.base&&G&&G.state==='run'&&G.view&&G.view.width>=2&&G.view.height>=2){if(!(P.cpT>0))P.cpT=t+D.CVP_BASE_MS;else if(t>=P.cpT&&DLOG.cvp('base'))P.cpT=t+D.CVP_GAP_MS}
   const B=W.DBG;if(B&&B.err&&B.err!==P.err){P.err=B.err;DLOG.err(B.err)}
   const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
   /* v7.14: fordulás közben az állapot (L/D) váltakozása nem kerül külön sorba – a fordulás végén egy számláló (b) jelzi */
@@ -192,12 +257,22 @@ DLOG.add(C_.START,0,0,'');
 W.DLOG=DLOG;
 /* v7.19 K0: vászon-nyilvántartás – minden létrehozott <canvas> és OffscreenCanvas gyenge hivatkozással (WeakRef); csak létrehozáskor fut
    (képkockánként nem), az állapotkép (60 mp) számolja össze az élőket és a képpontjaikat. A dlog.js a rajzoló modulok előtt töltődik be. */
-const CVR=DLOG.CVR={refs:[],made:0,last:0,on:false};
+const CVR=DLOG.CVR={refs:[],made:0,last:0,on:false,
+ /* v7.19 K0 D3: a vászon forrása (a létrehozó fájl neve – a hívási veremből, csak létrehozáskor); src[i] a refs[i]-hez tartozó forrás indexe */
+ src:[],nm:['?'],ix:new Map([['?',0]]),an:new Int32Array(D.CVS_MAX),ap:new Float64Array(D.CVS_MAX),pk:new Uint8Array(D.CVS_MAX),tag:'',
+ id(f){let i=CVR.ix.get(f);if(i!==undefined)return i;if(CVR.nm.length>=D.CVS_MAX)return 0;i=CVR.nm.length;CVR.nm.push(f);CVR.ix.set(f,i);return i},
+ /* a verem első, nem a dlog.js-ből jövő sora: a fájlnév (Chrome: „at f (…/js/wchunk.js:12:3)”, Firefox: „f@…/js/wchunk.js:12:3”);
+    a lap beágyazott szkriptje (URL „/”-re végződik) index.html */
+ who(){if(CVR.tag)return CVR.id(CVR.tag);let s='';try{s=String(new Error().stack||'')}catch(e){s=''}const L=s.split('\n');
+  for(let i=0;i<L.length;i++){const m=/([^\/\s()@]*?)(?:\?[^\s()@]*)?:\d+:\d+\)?\s*$/.exec(L[i]);if(!m)continue;const f=m[1]||'index.html';if(f==='dlog.js')continue;return CVR.id(f)}return 0}};
 try{if(typeof W.WeakRef==='function'&&W.Document&&W.Document.prototype&&W.Document.prototype.createElement){const ce=W.Document.prototype.createElement;
- W.Document.prototype.createElement=function(t,o){const e=ce.apply(this,arguments);try{if(typeof t==='string'&&(t==='canvas'||t.toLowerCase()==='canvas')){CVR.made++;CVR.refs.push(new W.WeakRef(e))}}catch(x){}return e};CVR.on=true;
- if(typeof W.OffscreenCanvas==='function'){const OC=W.OffscreenCanvas,F=function(w,h){const c=new OC(w,h);try{CVR.made++;CVR.refs.push(new W.WeakRef(c))}catch(x){}return c};F.prototype=OC.prototype;W.OffscreenCanvas=F}}}catch(e){CVR.on=false}
+ W.Document.prototype.createElement=function(t,o){const e=ce.apply(this,arguments);try{if(typeof t==='string'&&(t==='canvas'||t.toLowerCase()==='canvas')){const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(e));CVR.src.push(w)}}catch(x){}return e};CVR.on=true;
+ if(typeof W.OffscreenCanvas==='function'){const OC=W.OffscreenCanvas,F=function(w,h){const c=new OC(w,h);try{const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(c));CVR.src.push(w)}catch(x){}return c};F.prototype=OC.prototype;W.OffscreenCanvas=F}}}catch(e){CVR.on=false}
 /* élő vásznak és képpontjaik; a tömb helyben tömörödik (nincs új tömb) */
-DLOG.cvs=()=>{const r=CVR.refs;let n=0,px=0,k=0;for(let i=0;i<r.length;i++){const v=r[i].deref();if(!v)continue;r[k++]=r[i];n++;const p=(v.width|0)*(v.height|0);if(p>0)px+=p}r.length=k;return[n,px]};
+/* v7.19 K0 D3: forrásonként is (CVR.an darab, CVR.ap képpont); a forrás-tömb a refs-szel együtt tömörödik */
+DLOG.cvs=()=>{const r=CVR.refs,sr=CVR.src,an=CVR.an,ap=CVR.ap;an.fill(0);ap.fill(0);let n=0,px=0,k=0;
+ for(let i=0;i<r.length;i++){const v=r[i].deref();if(!v)continue;const si=(sr[i]|0)<D.CVS_MAX?sr[i]|0:0;r[k]=r[i];sr[k]=si;k++;n++;an[si]++;const p=(v.width|0)*(v.height|0);if(p>0){px+=p;ap[si]+=p}}
+ r.length=k;sr.length=k;return[n,px]};
 if(W.addEventListener){try{W.addEventListener('error',e=>{try{DLOG.err((e&&e.message||'error')+' @'+((e&&e.filename||'').split('/').pop())+':'+(e&&e.lineno))}catch(x){}});
  W.addEventListener('unhandledrejection',e=>{try{DLOG.err('promise: '+String(e&&e.reason).slice(0,100))}catch(x){}})}catch(e){}}
 const doc=W.document;let hid=0;

@@ -22,7 +22,9 @@ const C=Object.freeze({
 // mért metódusok: [objektum neve, metódus]; a globális függvények külön (sim, drawF, chunk)
 const METH=Object.freeze([['GW','draw'],['GMACH','render'],['CIN','post'],['HF','post'],['HF','lights'],['HDFX','post'],['T3','draw'],['GRD','world'],['STRA','draw'],['VL','light'],
  ['HWS','draw'],['HSLAB','draw'],['HROCK','draw'],['MM2','draw'],['TCH','draw'],['HILL','frame'],['RZ','post'],['GSURF','draw'],['GMACH','draw'],
- ['GSURF','sky'],['SKB','sky'],['GBASE','pre'],['GBASE','ground'],['GSITE','hook'],['SBK','ground'],['SBK','yard']]);/* v7.16: a felszín és a depó menetei külön (F1–F5 mérése) */
+ ['GSURF','sky'],['SKB','sky'],['GBASE','pre'],['GBASE','ground'],['GSITE','hook'],['SBK','ground'],['SBK','yard'],
+ ['WCH','frame'],['WCH','draw'],['WCH','paint']]);/* v7.16: a felszín és a depó menetei külön (F1–F5 mérése) */
+/* v7.19 K0 D1: a sütött darabok (js/wchunk.js) külön – eddig a „kőzetrétegek” szakaszban látszottak; WCH.draw = a látható darabok másolása, WCH.paint = a sütés (a draw-ból levonódik) */
 const GLOB=Object.freeze(['sim','drawF','chunk']);
 /* v7.08: szakaszjelölők – 0. csatorna: a drawF felső szintje (index.html FPM(k)), 1. csatorna: a HDFX.post lépései (js/hd2dfx.js).
    Egy szakasz a következő jelölőig (vagy a függvény végéig) tart; a benne hívott mért egységek saját ideje levonódik belőle. */

@@ -14,7 +14,8 @@
    • Újrasütés: lépték (nagyítás, felbontás), minőség, réteglista, alacsony-minőségű profil változásakor az egész készlet;
      a B/C-készletnél a járattörmelék színe (a kamera rétege), a B-nél a zsebek (kitermelés) és a részlet-képek betöltése is. Járatváltozáskor
      (fúrás, új szakasz, öregedési lépcső, v7.18: a lista elejéről lekerült szakasz) csak az érintett darabok. A kristályfények helyét a drawF közvetlenül gyűjti.
-   • A/B csak mélyben (a felszín SURF_PX-szel a kép fölött), C fölötte; domb és Turbó nélkül, ha a Pixi-világ fut; a Diagnosztika GPU-bontása alatt nem.
+   • A/B csak mélyben (a felszín SURF_PX-szel a kép fölött), C fölötte; domb és Turbó nélkül, ha a Pixi-világ fut; a Diagnosztika GPU-bontásának
+     „sütött darabok ki” szakaszában és a rajzmunka-őr diagnosztikai próbája alatt nem (v7.19 K0).
    • Képkockánként nincs foglalás (a darab-vásznak újrahasznosulnak; foglalás csak sütéskor / kiürítéskor). */
 (function(W){
 'use strict';
@@ -29,7 +30,9 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  P:{sc:1,e:0,f:0,w:0,h:0,cx:0,cy:0,rx:0,ry:0,K:1,Ys:0,LY:null,lcc:'',cy0:0},
  /* képkocka eleje: igaz, ha ebben a képkockában az A/B-darabok használhatók (mélyben); WCH.onC: a C-készlet (felszín közelében); a kamera adatai a P-be (nincs foglalás) */
  frame(x,dp,w,h,cx,cy,rx,ry,K,Ys,LY){WCH.on=false;WCH.onC=false;WCH.over=false;if(WCH.off||!x||!LY||!(K>0)||!(dp>0)||!Number.isFinite(Ys)||typeof document==='undefined'||!document.createElement)return false;
-  if(W.GPUB&&GPUB.on)return false;if(typeof W.tunLoop!=='function')return false;
+  /* v7.19 K0 D4/D5: az (e) GPU-bontás alatt is fut (a bontás a valódi renderutat méri), csak a 'wch' szakaszban, ill. a rajzmunka-őr
+     diagnosztikai próbája alatt nem (eddig a teljes GPU-bontás alatt ki volt kapcsolva) */
+  if(W.GPUB&&GPUB.off('wch'))return false;if(W.FXG&&FXG.wd&&FXG.wd('wch'))return false;if(typeof W.tunLoop!=='function')return false;
   const Z=W.ZM,az=Z&&Z.az>0?Z.az:1,P=WCH.P;P.sc=dp*az;P.e=Z?dp*(Z.atx||0):0;P.f=Z?dp*(Z.aty||0):0;
   if(!(P.sc>0)||!isFinite(P.e)||!isFinite(P.f))return false;P.w=w;P.h=h;P.cx=cx;P.cy=cy;P.rx=rx;P.ry=ry;P.K=K;P.Ys=Ys;P.LY=LY;
   WCH.n++;WCH.bt=0;WCH.nb=0;WCH.track();const deep=Ys<D.SURF_PX;
