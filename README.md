@@ -74,6 +74,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.22 – Measurement round for the surface collapse, HOME check on the whole surface route
+- Diagnostic log: lost and restored 2D canvas contexts (`contextlost` / `contextrestored`) are logged with the creating file and a running count; each state snapshot shows the totals and whether the play-area canvas context is intact.
+- The canvas acceleration probe also measures 2D drawing on canvases created with an explicit `willReadFrequently: false` setting (Chrome's document-wide acceleration switch-off only affects canvases without this setting).
+- Each state snapshot lists the files that created the most new canvases since the previous snapshot.
+- HOME at the volcano: the check now covers every horizontal stretch of the surface route back to the last vertical one, not only the last stretch (the start/stop flicker at the map edge, x ≈ 1150 m).
+- No other change; this build is for the next phone test.
+
 ## v7.21 – Hill gate by depth, HOME at the volcano
 - Deep underground away from the base, the pre-baked world tiles, the tunnel cache and the rock-slab layer work again. Until now the hill check ignored depth, so outside the −280…330 m band they were switched off at every depth and the world was clipped with the hill outline every frame. Now the hill only counts when it can be on screen: its lowest possible screen position (`Ys + (e0 + 2 m)·K`) is not above the surface band limit. Near the surface and on hills nothing changes (pixel comparison: `tools/perf/hillgate.js`).
 - HOME on the far side of the volcano without the right armour no longer starts and stops in a loop: it does not start, and a message says to drill down and pass beneath the volcano (Hungarian and English). If HOME reaches the hot zone on the way, the machine stops with the same message.

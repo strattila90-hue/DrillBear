@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.21, sw drillup-v241 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.21'/.test(rd('index.html')));ok(/V='drillup-v241'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.22, sw drillup-v242 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.22'/.test(rd('index.html')));ok(/V='drillup-v242'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -141,7 +141,7 @@ const prig=()=>{const{sb,D}=mk(),d=sb.document,oc=d.createElement,oh=d.hidden,G=
  return{sb,D,F,G,adv:ms=>{T+=ms},done}};
 
 t('D2: vászon-gyorsítás próba – csak friss, eldobható vásznak; getImageData / toDataURL / toBlob és új WebGL-környezet sehol; a Pixi-vászon csak forrás',()=>{
- const{sb,D,F,done}=prig();try{const r=D.cvpRun('base');ok(r&&r.d2>0&&r.gl>0,JSON.stringify(r));eq(F.L.bad,[],'tiltott hívás');eq(F.L.cs.length,4,'négy friss vászon');
+ const{sb,D,F,done}=prig();try{const r=D.cvpRun('base');ok(r&&r.d2>0&&r.gl>0,JSON.stringify(r));eq(F.L.bad,[],'tiltott hívás');eq(F.L.cs.length,7,'hét friss vászon (v7.22 M2: +3 willReadFrequently:false)');
   ok(F.L.cs.every(c=>c.width===0&&c.height===0),'a végén mind eldobva');
   const pix=F.L.ops.filter(o=>o[2]==='pixi');ok(pix.length>0&&pix.every(o=>o[1]==='drawImage'),'a Pixi-vászon csak drawImage-forrás');
   const sink=F.L.cs.find(c=>c.width===0&&F.L.ops.some(o=>o[0]===c.id&&o[1]==='drawImage'&&o[2]===F.L.cs[1].id));ok(sink,'a célvászon végrehajtását rajzolási lánc (nyelővászon) kényszeríti');
@@ -178,7 +178,7 @@ t('D3: vászon-mérleg forrásonként (darab, MP), a legtöbb képpontot foglal�
   const G=sb.Gov,cnt=()=>(D.text(false).match(/Vászon-mérleg/g)||[]).length,k0=cnt();D.P.lr=G.lr;D.poll(5000);G.lr=G.lr?0:1;D.poll(5100);eq(cnt(),k0,'azonnal még nem');D.poll(7200);eq(cnt(),k0+1);ok(/Vászon-mérleg \(takarékos szint/.test(D.text(false)));
   /* nagyítás: 25 %-nál nagyobb lépés */
   const oz=sb.ZM;sb.ZM={az:1};D.P.az=0;D.poll(8000);sb.ZM.az=1.1;D.poll(8100);D.poll(10500);eq(cnt(),k0+1,'kis nagyítás: nincs');sb.ZM.az=1.6;D.poll(10600);D.poll(12700);eq(cnt(),k0+2);ok(/Vászon-mérleg \(nagyítás \/ zoom után\)/.test(D.text(false)));sb.ZM=oz;
-  D.snap('',13000);ok(/vásznak: élő \d+[\s\S]*vászon-forrás/.test(D.text(false).slice(-600)),'a pillanatképben is')}finally{R.on=on}});
+  D.snap('',13000);ok(/vásznak: élő \d+[\s\S]*vászon-forrás/.test(D.text(false).slice(-1500)),'a pillanatképben is (v7.22: utána M3 és 2D-környezet sorok)')}finally{R.on=on}});
 
 t('D4: (e) GPU-bontás – „Pixi-világ ki” és „sütött darabok ki” szakasz a felbontás-szakaszok előtt; a sütött darabok az (e) alatt is futnak; HU/EN',()=>{
  const g=boot(),G=g.sb.GPUB,k=G.EL.map(e=>e[0]);ok(k.indexOf('pix')>0&&k.indexOf('wch')===k.indexOf('pix')+1&&k.indexOf('dpr15')===k.indexOf('wch')+1,k.join());

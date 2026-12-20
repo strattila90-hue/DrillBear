@@ -47,9 +47,11 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
  /* v7.21 P2: a HAZA a felszínen a visszaút-verem utolsó szakaszát fordítva járja be. Ha ez a szakasz (a felszín közelében, S.depth < 3)
     megfelelő páncél és fúrófej nélkül a vulkán forró zónájába (HOT) vezetne, a frame() úgyis visszatolná a gépet – ilyenkor a HAZA nem indul
     (azelőtt H <-> idle hurok lett, 2026-12-20-i napló). Visszaadja a vulkánt, vagy null-t. */
- blockH(){if(typeof S==='undefined'||!(S.depth<3)||VOL.gearOk())return null;const tr=S.tr,t=tr&&tr.length?tr[tr.length-1]:null;
-  if(!t||(t[0]!=='L'&&t[0]!=='R'))return null;const len=Math.max(0,+t[1]||0),x0=S.x,x1=S.x+(t[0]==='R'?-len:len),a=Math.min(x0,x1),b=Math.max(x0,x1);
-  if(!Number.isFinite(a+b))return null;for(const s of SITES)if(b>s.x-HOT&&a<s.x+HOT)return s;return null},
+ blockH(){if(typeof S==='undefined'||!(S.depth<3)||VOL.gearOk())return null;const tr=S.tr;if(!tr||!tr.length)return null;let x=+S.x,a=x,b=x;
+  /* v7.22: a felszíni út a nyom végétől az első függőleges (U/D) bejegyzésig tartó összes vízszintes szakasz, nem csak az utolsó –
+     visszafelé haladva a szakaszok x-tartományát összegezzük; ha bármelyik a forró zónán át vezet, zár */
+  for(let i=tr.length-1;i>=0;i--){const t=tr[i];if(!t||(t[0]!=='L'&&t[0]!=='R'))break;x+=(t[0]==='R'?-1:1)*Math.max(0,+t[1]||0);if(x<a)a=x;if(x>b)b=x}
+  if(a===b||!Number.isFinite(a+b))return null;for(const s of SITES)if(b>s.x-HOT&&a<s.x+HOT)return s;return null},
  sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');
   if(typeof toast==='function')toast('{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!')},
  nearest(x){let b=null,bd=1e9;for(const s of SITES){const d=Math.abs(x-s.x);if(d<bd){bd=d;b=s}}return[b,bd]},

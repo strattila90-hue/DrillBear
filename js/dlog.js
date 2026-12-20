@@ -14,7 +14,7 @@
    CVP_*: vászon-gyorsítás próba – friss, eldobható vásznakon, visszaolvasás nélkül; alap indulás után CVP_BASE_MS-mal, utána a rajzmunka-őr
    jelzésekor legfeljebb CVP_GAP_MS-onként; CVP_S1 forrás-, CVP_S2 célvászon-oldal (képpont), CVP_N rajz körönként, CVP_R kör (a legkisebb idő számít) */
 const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,HSNAP_MS:10000,
- CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3};
+ CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3,CX_LOG:32,CVM_TOP:3};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
@@ -25,7 +25,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -90,6 +90,16 @@ MSG[C_.ST_HT]=['   · akkumulátor {a} °C, töltöttség {b}%, hőállapot: {s}
 MSG[C_.ST_HT0]=['   · akkumulátor-hő: {s}','   · battery temperature: {s}'];
 MSG[C_.ST_FR]=['   · rajzolt képkockák {a} ({b} mp alatt)','   · frames drawn {a} (in {b} s)'];
 MSG[C_.ST_FRR]=['   · ebből nyugalmi {a} ({b}%), nyugalmi korlát {s}','   · of which at rest {a} ({b}%), rest cap {s}'];
+/* v7.22 M1: 2D-vászon környezetvesztése és visszaállása (contextlost / contextrestored) – a létrehozáskor bekötött és a lapon lévő
+   vásznakon; az első CX_LOG esemény külön sorban, utána csak a számlálók (állapotképben) */
+MSG[C_.CXL]=['2D-vászon környezete elveszett ({s}): {a}. vesztés, eddig {b} visszaállítás','2D canvas context lost ({s}): loss #{a}, {b} restores so far'];
+MSG[C_.CXR]=['2D-vászon környezete visszaállt ({s}): {b}. visszaállítás, eddig {a} vesztés','2D canvas context restored ({s}): restore #{b}, {a} losses so far'];
+MSG[C_.ST_CX]=['   · 2D-környezet: {a} vesztés, {b} visszaállítás; a játéktér vászna: {s}','   · 2D context: {a} losses, {b} restores; the play-area canvas: {s}'];
+/* v7.22 M2: a próba második változata kifejezett willReadFrequently:false beállítással (a Chrome dokumentumszintű gyorsítás-tiltása
+   csak a beállítás nélküli vásznakra hat) */
+MSG[C_.CVPW]=['   · kifejezett willReadFrequently:false vásznon: 2D rajz {a} ms (indításkori alap {b} ms)','   · on an explicit willReadFrequently:false canvas: 2D drawing {a} ms (baseline at start {b} ms)'];
+/* v7.22 M3: az előző állapotkép óta létrehozott vásznak forrásonként (a legtöbbet létrehozó CVM_TOP forrás) */
+MSG[C_.ST_CVM]=['   · új vásznak forrása {s}: {a} db az előző állapotkép óta','   · new canvas source {s}: {a} since the previous snapshot'];
 MSG[C_.ST_HEAP]=['   · JS-memória {a} MB (korlát {b} MB)','   · JS memory {a} MB (limit {b} MB)'];
 const DGN=Object.freeze({quick:'gyors mérés / quick test',depot:'(a) depó / (a) depot',reopen:'(b) újranyitás / (b) reopen',play:'(c) tartós játék / (c) sustained play',gpu:'(e) GPU-bontás / (e) GPU breakdown',flush:'(f) öblítő bontás / (f) flushed breakdown'});
 const CVBS=Object.freeze({lr:'takarékos szint / saver level',rs:'felbontás-lépcső / resolution step',q:'grafikai minőség / graphics quality',zoom:'nagyítás / zoom'});
@@ -172,6 +182,10 @@ const DLOG={C:Object.freeze(C_),N,
  cvq(t,s){if(!CVR.on)return;DLOG.P.cbT=(t>0?t:now())+D.CVB_MS;DLOG.P.cbS=s},
  cvbal(s){if(!CVR.on||!DLOG.cvs)return;const c=DLOG.cvs();DLOG.add(C_.CVB,c[0],Math.round(c[1]/1e5)/10,s||'');DLOG.cvtop()},
  /* a legtöbb képpontot foglaló CVS_TOP forrás (a cvs() után; előre lefoglalt tömbök, rendezés és foglalás nélkül) */
+ /* v7.22 M3: az előző állapotkép óta létrehozott vásznak forrásonként – a legtöbbet létrehozó CVM_TOP forrás, utána nullázás (nincs foglalás) */
+ cvnew(){const mk=CVR.mk,pm=CVR.pm,m=CVR.nm.length;pm.fill(0);
+  for(let j=0;j<D.CVM_TOP;j++){let bi=-1;for(let i=0;i<m&&i<D.CVS_MAX;i++)if(!pm[i]&&mk[i]>0&&(bi<0||mk[i]>mk[bi]))bi=i;if(bi<0)break;pm[bi]=1;DLOG.add(C_.ST_CVM,mk[bi],0,CVR.nm[bi])}
+  mk.fill(0)},
  cvtop(){const an=CVR.an,ap=CVR.ap,pk=CVR.pk,m=CVR.nm.length;pk.fill(0);
   for(let q=0;q<D.CVS_TOP;q++){let bi=-1,bv=-1;for(let i=0;i<m;i++){if(pk[i]||!an[i])continue;if(ap[i]>bv){bv=ap[i];bi=i}}if(bi<0)break;pk[bi]=1;DLOG.add(C_.ST_CVS,an[bi],Math.round(ap[bi]/1e5)/10,CVR.nm[bi])}},
  /* ---- v7.19 K0 D2: vászon-gyorsítás próba ----
@@ -184,7 +198,11 @@ const DLOG={C:Object.freeze(C_),N,
     a világpuffer és az effekt-pufferek egyikét sem használja; a Pixi-vászon csak forrás (ugyanaz a művelet, mint a GW.draw beillesztése,
     egy kisebb darabbal), új WebGL-környezetet nem nyit (futó Pixi mellett mobilon a Pixi elveszítheti a sajátját, vö. js/diag.js gpu()).
     A (c)/(e) mérés alatt és háttérben nem fut; a futás a képkockán kívül (setTimeout), percenként legfeljebb egyszer. */
- Q:{base:false,b2:-1,bg:-1,pend:false,lt:-1e9,n:0},
+ Q:{base:false,b2:-1,bg:-1,bw:-1,pend:false,lt:-1e9,n:0},
+ /* a 2D-rajz időzítése: CVP_R kör × CVP_N elforgatott rajz a célvászonra, majd a célvászon 1×1-es nyelőre (a legkisebb idő, ms) */
+ cvt(src,dx,dst,kx,S1,S2){let t2=Infinity;for(let k=0;k<D.CVP_R;k++){const t0=now();
+   for(let i=0;i<D.CVP_N;i++){const a=(i+k*D.CVP_N)*.37,c=Math.cos(a)*1.5,s=Math.sin(a)*1.5;dx.setTransform(c,s,-s,c,S2/2,S2/2);dx.globalAlpha=.6;dx.drawImage(src,-S1/2,-S1/2)}
+   dx.setTransform(1,0,0,1,0,0);dx.globalAlpha=1;kx.drawImage(dst,0,0,1,1,0,0,1,1);const e=now()-t0;if(e<t2)t2=e}return t2},
  cvp(kind){const Q=DLOG.Q,t=now(),d=W.document;if(Q.pend)return false;if(kind!=='base'&&(!Q.base||t-Q.lt<D.CVP_GAP_MS))return false;
   if(W.DIAG&&DIAG.busy)return false;if(!d||!d.createElement||d.hidden)return false;Q.pend=true;Q.lt=t;
   const run=()=>{Q.pend=false;try{DLOG.cvpRun(kind)}catch(e){}};if(typeof W.setTimeout==='function')W.setTimeout(run,0);else run();return true},
@@ -198,18 +216,20 @@ const DLOG={C:Object.freeze(C_),N,
    for(let i=0;i<24;i++){sx.fillStyle=i&1?'rgba(0,0,0,.25)':'rgba(255,255,255,.2)';sx.beginPath();sx.arc((i*37)%S1,(i*53)%S1,8+(i%5)*4,0,6.2832);sx.fill()}
    // előkészítés a mérés előtt: a forrás rajza lefut, a cél- és nyelővásznak tárhelye létrejön (az első használat költsége nem számít)
    kx.drawImage(src,0,0,1,1,0,0,1,1);dx.fillRect(0,0,1,1);kx.drawImage(dst,0,0,1,1,0,0,1,1);gx.fillRect(0,0,1,1);kx.drawImage(dg,0,0,1,1,0,0,1,1);
-   let t2=Infinity;for(let k=0;k<D.CVP_R;k++){const t0=now();
-    for(let i=0;i<D.CVP_N;i++){const a=(i+k*D.CVP_N)*.37,c=Math.cos(a)*1.5,s=Math.sin(a)*1.5;dx.setTransform(c,s,-s,c,S2/2,S2/2);dx.globalAlpha=.6;dx.drawImage(src,-S1/2,-S1/2)}
-    dx.setTransform(1,0,0,1,0,0);dx.globalAlpha=1;kx.drawImage(dst,0,0,1,1,0,0,1,1);const e=now()-t0;if(e<t2)t2=e}
+   const t2=DLOG.cvt(src,dx,dst,kx,S1,S2);
+   /* v7.22 M2: ugyanez kifejezett willReadFrequently:false vásznakon (külön, friss forrás-, cél- és nyelővászon) */
+   let tw=-1;{const o={willReadFrequently:false};CVR.tag='D2 próba/probe';const s2=mk(S1,S1),d2=mk(S2,S2),k2=mk(1,1);CVR.tag='';
+    const sy=s2.getContext('2d',o),dy=d2.getContext('2d',o),ky=k2.getContext('2d',o);
+    if(sy&&dy&&ky){sy.drawImage(src,0,0);ky.drawImage(s2,0,0,1,1,0,0,1,1);dy.fillRect(0,0,1,1);ky.drawImage(d2,0,0,1,1,0,0,1,1);tw=DLOG.cvt(s2,dy,d2,ky,S1,S2)}}
    let tg=-1;const G=W.GFX,v=G&&G.state==='run'?G.view:null;
    if(v&&v.width>=2&&v.height>=2){const w=Math.min(S2,v.width|0),h=Math.min(S2,v.height|0);tg=Infinity;
     for(let k=0;k<D.CVP_R;k++){const t0=now();gx.drawImage(v,0,0,w,h,0,0,w,h);kx.drawImage(dg,0,0,1,1,0,0,1,1);const e=now()-t0;if(e<tg)tg=e}}
-   r={d2:Math.round(t2*100)/100,gl:tg>=0&&isFinite(tg)?Math.round(tg*100)/100:-1}}
+   r={d2:Math.round(t2*100)/100,gl:tg>=0&&isFinite(tg)?Math.round(tg*100)/100:-1,dw:tw>=0&&isFinite(tw)?Math.round(tw*100)/100:-1}}
   catch(e){r=null}
   finally{CVR.tag='';for(let i=0;i<cs.length;i++){try{cs[i].width=cs[i].height=0}catch(e){}}}
   if(!r||!isFinite(r.d2))return null;Q.n++;
-  if(kind==='base'){Q.base=true;Q.b2=r.d2;Q.bg=r.gl;DLOG.add(C_.CVP,r.d2,r.gl,'alap, indításkor / baseline at start')}
-  else{DLOG.add(C_.CVP,r.d2,r.gl,kind==='rg'?'rajzmunka-őr jelzése / raster guard alert':'kézi / manual');DLOG.add(C_.CVP0,Q.b2,Q.bg,'')}
+  if(kind==='base'){Q.base=true;Q.b2=r.d2;Q.bg=r.gl;Q.bw=r.dw;DLOG.add(C_.CVP,r.d2,r.gl,'alap, indításkor / baseline at start');DLOG.add(C_.CVPW,r.dw,r.dw,'')}
+  else{DLOG.add(C_.CVP,r.d2,r.gl,kind==='rg'?'rajzmunka-őr jelzése / raster guard alert':'kézi / manual');DLOG.add(C_.CVP0,Q.b2,Q.bg,'');DLOG.add(C_.CVPW,r.dw,Q.bw,'')}
   let gb=-1,fw=-1;try{const g=W.GW;if(g&&g.bn>0&&isFinite(g.bl))gb=Math.round(g.bl*100)/100}catch(e){}try{const f=W.FXG;if(f&&isFinite(f.w))fw=Math.round(f.w*10)/10}catch(e){}
   DLOG.add(C_.CVPG,gb,fw,'');return r},
  snap(tag,t){const P=DLOG.P;P.sn=t>0?t:now();const S_=typeof S!=='undefined'?S:W.S;if(!S_)return;
@@ -221,7 +241,10 @@ const DLOG={C:Object.freeze(C_),N,
   let B=null;try{B=typeof DBG!=='undefined'?DBG:W.DBG}catch(e){B=null}const X_=W.HWX;let wx=-1;if(X_&&typeof X_.cur==='number')wx=X_.nxt>=0&&X_.f>.5?X_.nxt:X_.cur;
   DLOG.add(C_.ST_FX,np,B&&B.ltn>=0?B.ltn:-1,wx>=0&&wx<4?WXL[wx]:'-');
   let sb=false;try{sb=!!(W.SBX&&SBX.on())}catch(e){sb=false}DLOG.add(C_.ST_POS,Math.round(+S_.x||0),Math.round(+S_.depth||0),sb?'sandbox':'normál mód/normal mode');
-  const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made;DLOG.cvtop()}
+  const R=DLOG.CVR;if(R&&R.on&&DLOG.cvs){const c=DLOG.cvs();DLOG.add(C_.ST_CV,c[0],Math.round(c[1]/1e5)/10,'');DLOG.add(C_.ST_CVN,R.made-R.last,R.made,'');R.last=R.made;DLOG.cvtop();DLOG.cvnew()}
+  {const X=DLOG.CX;let cs='nincs / none';try{const c=W.document&&W.document.getElementById?W.document.getElementById('cv'):null;const x=c&&c.getContext?c.getContext('2d',{alpha:false}):null;
+   if(x&&typeof x.isContextLost==='function')cs=x.isContextLost()?'elveszett / lost':'ép / intact';else if(x)cs='nem mérhető / not measurable'}catch(e){cs='nem mérhető / not measurable'}
+   DLOG.add(C_.ST_CX,X.lost,X.rest,cs)}
   let hm=null;try{hm=W.performance&&W.performance.memory}catch(e){hm=null}if(hm&&hm.usedJSHeapSize>0)DLOG.add(C_.ST_HEAP,Math.round(hm.usedJSHeapSize/1048576),Math.round((hm.jsHeapSizeLimit||0)/1048576),'');
   const Hh=W.HEAT;if(Hh){if(Hh.ok){const k=Hh.st+1;DLOG.add(C_.ST_HT,Hh.temp,Hh.lvl,(Hh.plug?THP:THS)[k>=0&&k<THS.length?k:0])}else DLOG.add(C_.ST_HT0,0,0,Hh.av?'még nincs mérés / no reading yet':'nem mérhető (böngésző vagy régi app) / not measurable (browser or old app)')}
   const M=W.MOB;if(M&&M.fr>=0){const tt=P.sn,el=P.frT>0?Math.round((tt-P.frT)/1e3):0;P.frT=tt;DLOG.add(C_.ST_FR,M.fr,el,'');DLOG.add(C_.ST_FRR,M.frR,M.fr>0?Math.round(100*M.frR/M.fr):0,M.REST?M.REST.FPS+' fps':'-');M.fr=0;M.frR=0}},
@@ -271,14 +294,24 @@ W.DLOG=DLOG;
 const CVR=DLOG.CVR={refs:[],made:0,last:0,on:false,
  /* v7.19 K0 D3: a vászon forrása (a létrehozó fájl neve – a hívási veremből, csak létrehozáskor); src[i] a refs[i]-hez tartozó forrás indexe */
  src:[],nm:['?'],ix:new Map([['?',0]]),an:new Int32Array(D.CVS_MAX),ap:new Float64Array(D.CVS_MAX),pk:new Uint8Array(D.CVS_MAX),tag:'',
+ /* v7.22 M3: forrásonként az előző állapotkép óta létrehozott vásznak (mk), a kiválasztás jelzője (pm); M1: a bekötött vásznak forrása (wm) */
+ mk:new Int32Array(D.CVS_MAX),pm:new Uint8Array(D.CVS_MAX),wm:typeof W.WeakMap==='function'?new W.WeakMap():null,
  id(f){let i=CVR.ix.get(f);if(i!==undefined)return i;if(CVR.nm.length>=D.CVS_MAX)return 0;i=CVR.nm.length;CVR.nm.push(f);CVR.ix.set(f,i);return i},
  /* a verem első, nem a dlog.js-ből jövő sora: a fájlnév (Chrome: „at f (…/js/wchunk.js:12:3)”, Firefox: „f@…/js/wchunk.js:12:3”);
     a lap beágyazott szkriptje (URL „/”-re végződik) index.html */
  who(){if(CVR.tag)return CVR.id(CVR.tag);let s='';try{s=String(new Error().stack||'')}catch(e){s=''}const L=s.split('\n');
   for(let i=0;i<L.length;i++){const m=/([^\/\s()@]*?)(?:\?[^\s()@]*)?:\d+:\d+\)?\s*$/.exec(L[i]);if(!m)continue;const f=m[1]||'index.html';if(f==='dlog.js')continue;return CVR.id(f)}return 0}};
+/* v7.22 M1: 2D-környezet vesztése / visszaállása. A létrehozott vásznakra a létrehozáskor kerül egy közös (nem vásznanként új) figyelő;
+   a lapon lévő, nem createElement-tel készült vásznak (pl. a játéktér #cv vászna, amely innerHTML-ből jön) eseménye a dokumentum
+   elfogó (capture) szakaszában érkezik – a kettő nem számol kétszer (wm). Csak esemény esetén fut, képkockánként nem. */
+const CX=DLOG.CX={lost:0,rest:0,n:0,
+ ev(e){try{const v=e&&e.target,lo=e.type==='contextlost';if(lo)CX.lost++;else CX.rest++;if(CX.n>=D.CX_LOG)return;CX.n++;
+  const w=v&&CVR.wm?CVR.wm.get(v):undefined;const s=w!==undefined?CVR.nm[w]||'?':v&&v.id?'#'+v.id:'lap/page';DLOG.add(lo?C_.CXL:C_.CXR,CX.lost,CX.rest,s)}catch(x){}},
+ doc(e){try{const v=e&&e.target;if(v&&CVR.wm&&CVR.wm.has(v))return;CX.ev(e)}catch(x){}}};
+CVR.cx=(c,w)=>{if(!c||!c.addEventListener)return;if(CVR.wm)CVR.wm.set(c,w);c.addEventListener('contextlost',CX.ev);c.addEventListener('contextrestored',CX.ev)};
 try{if(typeof W.WeakRef==='function'&&W.Document&&W.Document.prototype&&W.Document.prototype.createElement){const ce=W.Document.prototype.createElement;
- W.Document.prototype.createElement=function(t,o){const e=ce.apply(this,arguments);try{if(typeof t==='string'&&(t==='canvas'||t.toLowerCase()==='canvas')){const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(e));CVR.src.push(w)}}catch(x){}return e};CVR.on=true;
- if(typeof W.OffscreenCanvas==='function'){const OC=W.OffscreenCanvas,F=function(w,h){const c=new OC(w,h);try{const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(c));CVR.src.push(w)}catch(x){}return c};F.prototype=OC.prototype;W.OffscreenCanvas=F}}}catch(e){CVR.on=false}
+ W.Document.prototype.createElement=function(t,o){const e=ce.apply(this,arguments);try{if(typeof t==='string'&&(t==='canvas'||t.toLowerCase()==='canvas')){const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(e));CVR.src.push(w);CVR.mk[w]++;CVR.cx(e,w)}}catch(x){}return e};CVR.on=true;
+ if(typeof W.OffscreenCanvas==='function'){const OC=W.OffscreenCanvas,F=function(w,h){const c=new OC(w,h);try{const w=CVR.who();CVR.made++;CVR.refs.push(new W.WeakRef(c));CVR.src.push(w);CVR.mk[w]++;CVR.cx(c,w)}catch(x){}return c};F.prototype=OC.prototype;W.OffscreenCanvas=F}}}catch(e){CVR.on=false}
 /* élő vásznak és képpontjaik; a tömb helyben tömörödik (nincs új tömb) */
 /* v7.19 K0 D3: forrásonként is (CVR.an darab, CVR.ap képpont); a forrás-tömb a refs-szel együtt tömörödik */
 DLOG.cvs=()=>{const r=CVR.refs,sr=CVR.src,an=CVR.an,ap=CVR.ap;an.fill(0);ap.fill(0);let n=0,px=0,k=0;
@@ -287,6 +320,7 @@ DLOG.cvs=()=>{const r=CVR.refs,sr=CVR.src,an=CVR.an,ap=CVR.ap;an.fill(0);ap.fill
 if(W.addEventListener){try{W.addEventListener('error',e=>{try{DLOG.err((e&&e.message||'error')+' @'+((e&&e.filename||'').split('/').pop())+':'+(e&&e.lineno))}catch(x){}});
  W.addEventListener('unhandledrejection',e=>{try{DLOG.err('promise: '+String(e&&e.reason).slice(0,100))}catch(x){}})}catch(e){}}
 const doc=W.document;let hid=0;
+if(doc&&doc.addEventListener)try{doc.addEventListener('contextlost',CX.doc,true);doc.addEventListener('contextrestored',CX.doc,true)}catch(e){}
 if(doc&&doc.addEventListener)try{doc.addEventListener('visibilitychange',()=>{const t=now();if(doc.hidden){hid=t;DLOG.add(C_.VIS,0,0,'háttérbe/hidden')}else{DLOG.add(C_.VIS,hid?Math.round((t-hid)/100)/10:0,0,'előtérbe/visible');hid=0;DLOG.P.lt=0}})}catch(e){}
 if(W.on)on('frame',()=>{try{DLOG.poll(now())}catch(e){}});
 })(typeof window!=='undefined'?window:globalThis);
