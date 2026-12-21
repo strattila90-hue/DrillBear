@@ -27,11 +27,9 @@ const TBM={u:1,cu:1,lt:0,
   else if(TBM.mv&&u===tg){TBM.mv=0;if(typeof clank==='function')clank(.5);if(typeof hiss==='function')setTimeout(()=>{try{hiss(.22)}catch(e){}},120)}}catch(e){}},
  // a kiereszkedő futómű hidraulikus lábai (a test koordinátáiban; L = kiemelés m-ben)
  legs(x,o,L){if(!(L>.01))return;const ts=o.ts||0,G=W.GMDATA;
-  /* v7.25: futómű-váz – a két lánctalp-egységet összeköti, a lábak (a középső is) erre a vázra ülnek; csak rajz, a körvonal és az ütközés nem változik */
-  if(G&&G.LEG_X){const U=W.TRK&&TRK.units?TRK.units():null;if(U&&U.length){const C=G.FRAME_COL,fy=G.FRAME_Y+L,a=U[0][0],b=U[U.length-1][1],pw=G.FRAME_PAD[0],ph=G.FRAME_PAD[1];
-   x.fillStyle=C[2];x.fillRect(a-.03,fy-.03,b-a+.06,G.FRAME_H+.06);x.fillStyle=C[0];x.fillRect(a,fy,b-a,G.FRAME_H);x.fillStyle=C[1];x.fillRect(a,fy,b-a,.05);
-   for(let i=0;i<G.LEG_X.length;i++){const lx=G.LEG_X[i];x.fillStyle=C[2];x.fillRect(lx-pw/2-.03,fy-ph-.03,pw+.06,ph+.06);x.fillStyle=C[0];x.fillRect(lx-pw/2,fy-ph,pw,ph);x.fillStyle=C[1];x.fillRect(lx-pw/2,fy-ph,pw,.04)}}}
-  const LX=G&&G.LEG_X||TBM.LX;for(let li=0;li<LX.length;li++){const lx=LX[li];const top=1.62,bot=1.22+L;if(bot<=top+.05)continue;const bl=Math.min(.7,(bot-top)*.5);
+  /* v7.25 (hibrid terv): sárvédő a lánctalp felett, rajta rácsos futómű-váz egy darabban; a lábak (a középső is) a felső övre ülnek. Csak rajz (nincs foglalás) */
+  let bot0=NaN;if(G&&G.LEG_X){const U=W.TRK&&TRK.units?TRK.units():null;if(U&&U.length)bot0=TBM.truss(x,G,U,L)}
+  const LX=G&&G.LEG_X||TBM.LX;for(let li=0;li<LX.length;li++){const lx=LX[li];const top=1.62,bot=Number.isFinite(bot0)?bot0:1.22+L;if(bot<=top+.05)continue;const bl=Math.min(.7,(bot-top)*.5);
    // csuklós felső tartó a hajótesten
    x.fillStyle='#2a2d32';x.beginPath();if(x.roundRect)x.roundRect(lx-.34,top-.12,.68,.26,.06);else x.rect(lx-.34,top-.12,.68,.26);x.fill();
    // henger (barrel) + krómozott dugattyúrúd
@@ -43,6 +41,25 @@ const TBM={u:1,cu:1,lt:0,
    // nyomótömlő (a mozgás alatt áramló olaj)
    x.strokeStyle='#141416';x.lineWidth=.07;x.beginPath();x.moveTo(lx+.22,top+.05);x.quadraticCurveTo(lx+.45,top+bl*.5,lx+.22,top+bl-.05);x.stroke();
    if(TBM.mv){x.setLineDash([.08,.16]);x.lineDashOffset=-ts/160;x.strokeStyle='rgba(255,170,40,.75)';x.lineWidth=.035;x.stroke();x.setLineDash([])}}},
+ // v7.25: sárvédő + rácsos futómű-váz + takarólemezek + talpbakok; visszaadja a lábak alsó végét (a felső öv teteje), vagy NaN-t, ha nincs váz
+ truss(x,G,U,L){const C=G.FRAME_COL,R=.45,yb=G.TRK_TOP+L-.02,ff=G.FENDER_H,fi=G.FENDER_IN,cw=G.TRUSS_CW;
+  // sárvédő lemez egységenként (a végein lejt a lánctalp íve felé)
+  for(let u=0;u<U.length;u++){const a=U[u][0]-R,b=U[u][1]+R;x.beginPath();x.moveTo(a,yb+R*.55);x.lineTo(a+fi,yb-ff);x.lineTo(b-fi,yb-ff);x.lineTo(b,yb+R*.55);x.lineTo(b-.06,yb+R*.55);x.lineTo(b-fi,yb);x.lineTo(a+fi,yb);x.lineTo(a+.06,yb+R*.55);x.closePath();
+   x.fillStyle=C[3];x.fill();x.strokeStyle=C[2];x.lineWidth=.04;x.stroke();x.fillStyle=C[1];x.fillRect(a+fi,yb-ff,b-a-2*fi,.035)}
+  const yl=yb-ff,yt=Math.max(G.BODY_BOT,yl-G.TRUSS_H),hh=yl-yt;if(hh<G.TRUSS_MIN)return NaN;
+  const a=U[0][0]-R+G.TRUSS_IN,b=U[U.length-1][1]+R-G.TRUSS_IN,n=Math.max(1,Math.round((b-a)/G.TRUSS_BAY)),bw=(b-a)/n;
+  // átlós merevítők (X mezőnként), utána a függőleges rudak és az övek – körvonallal, acél
+  x.lineCap='butt';for(let k=0;k<2;k++){x.strokeStyle=k?C[0]:C[2];x.lineWidth=k?cw*.62:cw*.62+.05;x.beginPath();
+   for(let i=0;i<n;i++){const p=a+i*bw,q=p+bw;x.moveTo(p,yt+cw);x.lineTo(q,yl-cw);x.moveTo(q,yt+cw);x.lineTo(p,yl-cw)}x.stroke()}
+  for(let i=0;i<=n;i++){const p=a+i*bw;x.fillStyle=C[2];x.fillRect(p-cw/2-.025,yt,cw+.05,hh);x.fillStyle=C[0];x.fillRect(p-cw/2,yt,cw,hh)}
+  x.fillStyle=C[2];x.fillRect(a-.03,yt-.025,b-a+.06,cw+.05);x.fillRect(a-.03,yl-cw-.025,b-a+.06,cw+.05);x.fillStyle=C[0];x.fillRect(a,yt,b-a,cw);x.fillRect(a,yl-cw,b-a,cw);
+  x.fillStyle=C[1];x.fillRect(a,yt,b-a,.035);x.fillRect(a,yl-cw,b-a,.03);
+  // takarólemez a váz két végén (terhelés-burkolat), szegecsekkel
+  const pl=Math.min(G.PLATE_L,bw);for(let e=0;e<2;e++){const p=e?b-pl:a;x.fillStyle=C[2];x.fillRect(p-.02,yt-.02,pl+.04,hh+.04);x.fillStyle=C[3];x.fillRect(p,yt,pl,hh);x.fillStyle=C[1];x.fillRect(p,yt,pl,.04);
+   x.fillStyle=C[2];for(let r=0;r<3;r++){x.fillRect(p+.1+r*(pl-.26)/2,yt+.1,.06,.06);x.fillRect(p+.1+r*(pl-.26)/2,yl-.16,.06,.06)}}
+  // talpbak a lábak alatt a felső övön
+  const pw=G.LEG_PAD[0],ph=G.LEG_PAD[1];for(let i=0;i<G.LEG_X.length;i++){const lx=G.LEG_X[i];x.fillStyle=C[2];x.fillRect(lx-pw/2-.03,yt-ph-.03,pw+.06,ph+.06);x.fillStyle=C[0];x.fillRect(lx-pw/2,yt-ph,pw,ph);x.fillStyle=C[1];x.fillRect(lx-pw/2,yt-ph,pw,.04)}
+  return yt-ph+.06},
  steel(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#eef2f5');g.addColorStop(.2,'#c3cbd2');g.addColorStop(.6,'#8e98a1');g.addColorStop(1,'#3a4148');return g},
  box(x,a,b,w,hh,f,lw){x.fillStyle=f;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,hh,Math.min(.06,w/3,hh/3));else x.rect(a,b,w,hh);x.fill();x.strokeStyle=OL;x.lineWidth=lw||.045;x.stroke()},
  rod(x,a,b,c,d,w,col){x.strokeStyle=OL;x.lineWidth=w+.05;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.strokeStyle=col||'#e3e7eb';x.lineWidth=w;x.stroke()},

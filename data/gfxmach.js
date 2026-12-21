@@ -65,12 +65,21 @@ W.GMDATA=F({
  DOOR_L:.9,                  // a tetőajtó hossza festett testen (m): kinyitva sem nyúlik a test bal sarkán túl (−13,05)
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
  PAD_PX:4,
- // v7.25: kiereszkedő futómű (js/tbm.js legs) – a hidraulikus lábak x-e (m), és a futómű-váz, amely a két lánctalp-egységet összeköti:
- // a lábak a vázra ülnek (a középső is, amely a két egység közötti résbe ér). A váz a lánctalp körvonalán belül marad (y a hajótest-rendszerben, + TBM.L).
+ // v7.25 (Straszi hibrid látványterve): kiereszkedő futómű (js/tbm.js legs). A két lánctalp-egység felett sárvédő lemez, rajta rácsos futómű-váz
+ // egy darabban; a hidraulikus lábak (a középső is, amely a két egység közötti rés fölé esik) a váz felső övére, talpbakra ülnek; a váz két végén takarólemez.
+ // y a hajótest-rendszerben (+ TBM.L); minden a test és a lánctalp körvonalán belül marad – csak rajz, az ütközés és a járat-körvonal nem változik.
  LEG_X:[-9.7,-6.5,-3.3],
- FRAME_Y:1.14,               // a váz-gerenda teteje (a lánctalp teteje 1,1; a lábak alsó csuklója 1,22)
- FRAME_H:.22,                // a gerenda magassága (< a lánctalp átmérője, 0,9)
- FRAME_PAD:[.62,.16],        // talpbak a lábak alatt: szélesség, magasság a gerenda fölött (m)
- FRAME_COL:['#2c3035','#5c636b','#16181b']// gerenda, felső él, körvonal (acél, mint a lábak)
+ TRK_TOP:1.1,                // a lánctalp teteje (TRK_CY 1,55 − sugár 0,45)
+ BODY_BOT:1.8,               // a festett test alja: a váz felső öve ennél nem lehet feljebb (behúzás közben a váz lapul)
+ FENDER_H:.14,               // sárvédő lemez vastagsága a lánctalp felett
+ FENDER_IN:.5,               // a sárvédő végeinek lejtése (m) a lánctalp íve felett
+ TRUSS_H:.56,                // a rácsos váz legnagyobb magassága (övtől övig)
+ TRUSS_MIN:.18,              // ennél alacsonyabb helyen csak a sárvédő látszik (behúzás közben)
+ TRUSS_BAY:1.15,             // mezőhossz (a függőleges rudak távolsága)
+ TRUSS_CW:.12,               // az övek és a rudak vastagsága
+ TRUSS_IN:.35,               // a váz végeinek beljebb húzása a lánctalp végeihez képest
+ PLATE_L:1.0,                // takarólemez a váz két végén (hossz)
+ LEG_PAD:[.62,.14],          // talpbak a lábak alatt a felső övön: szélesség, magasság
+ FRAME_COL:['#2c3035','#5c636b','#16181b','#3a3f46']// acél: rúd, élfény, körvonal, lemez
 });
 })(typeof window!=='undefined'?window:globalThis);
