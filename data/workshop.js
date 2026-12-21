@@ -8,7 +8,7 @@ W.WSDATA=F({
  // a rajz kerete (m) és a forrásvászon felbontása (képpont/m) – az SVG-réteg viewBox-a 360 egység széles (a csapok és a találati kör ehhez méretezve)
  X0:-15.0,X1:1.2,Y0:-4.75,Y1:5.1,PPM:40,VB_W:360,
  // a festett képek (a játékkal közös fájlok, offline gyorsítótárban)
- IMG:F({body:'assets/gfx/mach_body.png',trim:'assets/gfx/mach_trim.png',cone:'assets/gfx/head_cone.png',boiler:'assets/veh/boiler.svg'}),
+ IMG:F({body:'assets/gfx/mach_body.png',trim:'assets/gfx/mach_trim.png',cone:'assets/gfx/head_cone.png',road:'assets/gfx/wheel_road.png',sprk:'assets/gfx/wheel_sprocket.png',boiler:'assets/veh/boiler.svg'}),
  BODY:F([-14.6,-2.15,18.25,4.5]),     // mach_body/mach_trim: bal felső sarok, szélesség, magasság (m) – data/gfxmach.js BODY_X0/Y0, 1168×288 px / 64 px/m
  HEAD:F([-1.75,-2,2.45,4]),           // head_cone – data/gfxmach.js HEAD_X0, HEAD_Y0, HEAD_W, HEAD_H
  BOILER:F([-12.45,-4.6,3.2,3.15]),    // assets/veh/boiler.svg – js/vart.js ART.boiler
@@ -26,12 +26,12 @@ W.WSDATA=F({
  // A generátor a gépen belül, a leghátsó alsó rekeszben; a tank mellette, a kazán alatt; a raktér az elülső blokk belseje.
  ZONES:F([F(['f',-1.62,-2.3,1.3,2.3]),F(['l',-11.6,1.78,-1.2,5.1]),F(['g',-15.0,.55,-12.2,1.78]),F(['t',-12.2,.55,-9.36,1.78]),
   F(['cab',-9.22,-1.5,-6.0,.55]),F(['c',-4.4,-1.3,-2.2,1.6]),F(['d',-15.0,-4.9,-9.33,.55])]),
- // sík kitöltés: a festett kép (elmosott) világossága 3 fokozatban (a test saját eloszlásának 35. és 75. percentilisénél) – a panelek elválnak, a részletek eltűnnek
- SHADE:F([.66,.84,1]),SH_Q:F([.35,.75]),
- BLUR:3,                 // a világosság elmosása vonalkeresés előtt (dobozszűrő-menetek, 1 képpont sugár) – az apró részletek nem adnak vonalat
- INK:F([.1,.26]),       // vonal: az élerősség (0..1) ennél kezd látszani, ennél teljes
- INK_K:.34,              // a vonal színe: a zóna színének ennyiszerese (sötét tus, nem fehér izzás)
- DIM:.55,                // a nem kiválasztott csoportok fényereje
+ DIM:.62,                // a nem kiválasztott csoportok fényereje (Straszi mintaképe: minden rész izzik a saját színében, a kiválasztott erősebben)
+ // izzó vonalrajz (Straszi mintaképe): a festett kép élei (Sobel) a zóna színében, halvány testkitöltéssel
+ FILL:.12,               // a testfelület halvány kitöltése, kiválasztva ennek kétszerese
+ E_REF:90,               // élerősség-skála (0..255-ös fényességen): ennél erősebb él = teljes fény
+ E_GAM:.75,              // élgörbe (kisebb = több finom vonal látszik)
+ CORE:.35,               // a kiválasztott csoport erős élei ennyire fehérednek (izzó mag)
  CAB_K:.6,               // a kabin (nem fejleszthető) állandó fényereje
  WEAR_DARK:'#3a2416',    // a kopás felé sötétedő szín (kiégett, sötét fém)
  WEAR_K:.7,              // 100%-os kopásnál ennyire sötétedik

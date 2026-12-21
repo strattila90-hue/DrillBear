@@ -106,7 +106,7 @@ BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g
  const keys=BP.keys(),tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),p=BP.part(BP.sel),n=keys.indexOf(p.k)+1;
  /* v7.25: modul-kártya – szám, sík ikon (data/wscards.js), fő érték, név, szint és szintsáv, állapot % (a meghajtásnak nincs: nincs kitalált százalék) */
  const C=W.WSCARDS,en=L(0,1),fv=(u,v)=>u==='kg'?fk(v):nf(v)+' '+u;
- const chip=(q,k,li,lm,val,stp)=>{const sl=C&&C.ST[q.k]?C.ST[q.k][en]:'';return`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}${stp!=null?' – '+stp+'% '+sl:''}"><span class="bpk"><i class="bpn">${k+1}</i><em class="bpv">${val}</em></span><svg class="bpi" viewBox="1 3 30 26" aria-hidden="true">${C?C.ICON[q.k]||'':''}</svg><span class="bpnm2">${q.s}</span><span class="bplv"><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></span><small class="bpst">${stp!=null?`<span class="bpsv">${stp}%</span> ${sl}`:'&nbsp;'}</small></button>`};
+ const chip=(q,k,li,lm,val,stp)=>{const sl=C&&C.ST[q.k]?C.ST[q.k][en]:'';return`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}${stp!=null?' – '+stp+'% '+sl:''}"><span class="bpk"><i class="bpn">${k+1}</i><em class="bpv">${val}</em></span><svg class="bpi" viewBox="1 3 30 26" aria-hidden="true">${C?C.ICON[q.k]||'':''}</svg><span class="bpnm2">${q.s}</span><span class="bplv"><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></span><small class="bpst">${stp!=null?`<span class="bpsv">${stp}%</span><i class="bpsl"> ${sl}</i>`:'&nbsp;'}</small></button>`};
  const pv=q=>{const t=q.t(),i=S.u[q.k]||0;let v='';try{v=fv(q.u,q.v(t[i]))}catch(e){}let c=null;try{const d=q.cond&&q.cond();if(d&&Number.isFinite(d.p))c=Math.round(Math.max(0,Math.min(100,d.p)))}catch(e){}return chip(q,BP.parts.indexOf(q),i,t.length-1,v,c)};
  let chips=BP.parts.map(pv).join('');if(W.TRK){const o=TRK.st();let w=0;try{w=W.WEAR?Math.round(Math.max(0,Math.min(100,WEAR.tk()))):0}catch(e){}chips+=chip(BP.trk,BP.parts.length,o.m,TRK.MAT.length-1,'+'+Math.round((TRK.spd()-1)*100)+'% '+L('seb.','spd'),w)}
  if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);/* a vásznak a beillesztés után festődnek */
@@ -201,21 +201,24 @@ const st=document.createElement('style');st.textContent=`
 #v.wsv .bpbox .wm{fill:#0c1116;stroke:#3a2416;stroke-width:.8}
 #v.wsv .bpbox .lvl .lb{fill:rgba(255,255,255,.07);stroke:var(--c);stroke-opacity:.35;stroke-width:.6}#v.wsv .bpbox .lvl .lf{fill:var(--c);opacity:.5}#v.wsv .bpbox .lvl.sel .lf{opacity:.95}
 #v.wsv .bpo{right:14px;bottom:13px;min-width:0;width:auto;padding:2px 7px;z-index:2}#v.wsv .bpo .bps{width:100%}
-/* v7.25 kártyasor: telefonon 4 + 3 kártya két sorban, széles képernyőn mind a 7 egy sorban; sík ikon, szám, fő érték, név, szintsáv, állapot % */
-#v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
-@media (min-width:600px){#v.wsv .wsG .bpcs{grid-template-columns:repeat(7,minmax(0,1fr))}}
-#v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:44px;height:auto;padding:3px 5px;text-align:left;white-space:nowrap;overflow:hidden;
+/* v7.25 kártyasor (Straszi): mind a 7 kártya egy sorban, görgetés nélkül – szám, a kártyát kitöltő sík ikon, szint és szintsáv, állapot %;
+   a név, a fő érték és az állapot neve a felolvasóban (aria-label) és a kiválasztott modul sorában; széles képernyőn ezek is látszanak */
+#v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}
+#v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:44px;height:auto;padding:3px 3px 3px;text-align:center;white-space:nowrap;overflow:hidden;
  border:1.5px solid color-mix(in srgb,var(--c) 55%,#3a3128)!important;background:linear-gradient(170deg,#262019,#16120f)!important}
 #v.wsv .wsG .bpk{display:flex;align-items:center;gap:4px;min-width:0}
 #v.wsv .wsG .bpn{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 12px/1 var(--font-mono,monospace);font-style:normal;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+#v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2,#v.wsv .wsG .bpsl{display:none}
 #v.wsv .wsG .bpv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;font:600 12px/1.2 var(--ui-font,system-ui);font-style:normal;color:#d9ccb4}
 /* az ikon kitölti a kártya szélességét (Straszi kérése) */
-#v.wsv .wsG .bpi{display:block;width:100%;height:auto;max-height:64px;margin:2px 0}
-#v.wsv .wsG .bpnm2{display:block;overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 var(--hd-font);color:#efe3cc;text-align:center}
-#v.wsv .wsG .bplv{display:flex;align-items:center;gap:4px}#v.wsv .wsG .bpc small.lvn{flex:none;margin:0;font-size:12px;line-height:1.2;opacity:.85}
-#v.wsv .wsG .bpc small.bpdt{flex:1;display:flex;gap:1px;margin:0;opacity:1}#v.wsv .wsG .bpdt s{flex:1;height:4px;border-radius:1px;background:#3a3128}#v.wsv .wsG .bpdt s.on{background:var(--c)}
-#v.wsv .wsG .bpc small.bpst{margin:0;font-size:12px;line-height:1.2;opacity:.85;text-align:center;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpsv{color:var(--c);font-weight:700}
+#v.wsv .wsG .bpi{display:block;width:100%;height:auto;max-height:64px;margin:1px 0}
+#v.wsv .wsG .bpnm2{overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 var(--hd-font);color:#efe3cc;text-align:center}
+#v.wsv .wsG .bplv{display:flex;flex-direction:column;align-items:stretch;gap:2px}#v.wsv .wsG .bpc small.lvn{flex:none;margin:0;font-size:12px;line-height:1.2;opacity:.85}
+#v.wsv .wsG .bpc small.bpdt{display:flex;gap:1px;margin:0;opacity:1}#v.wsv .wsG .bpdt s{flex:1;height:4px;border-radius:1px;background:#3a3128}#v.wsv .wsG .bpdt s.on{background:var(--c)}
+#v.wsv .wsG .bpc small.bpst{margin:1px 0 0;font-size:12px;line-height:1.2;text-align:center;overflow:hidden;text-overflow:ellipsis}
+#v.wsv .wsG .bpsv{color:var(--c);font-weight:700}#v.wsv .wsG .bpsl{font-style:normal;opacity:.85}
 #v.wsv .wsG .bpc.sel .lvn,#v.wsv .wsG .bpc .lvn{background:none;color:#e9dcc0;padding:0;font:700 12px/1.2 var(--font-mono,monospace)}
+@media (min-width:600px){#v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2{display:block}#v.wsv .wsG .bpsl{display:inline}#v.wsv .wsG .bpc{padding:4px 6px;text-align:left}}
 /* a ui/components.css .du-tile.sel (rétegen kívüli) borostyán kerete helyett a modul színe – ez a stílus a LAYER() rétegében van, ezért !important */
 #v.wsv .wsG .bpc.sel{border-color:var(--c)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,#262019),#16120f)!important;box-shadow:0 0 0 1px var(--c) inset,0 0 12px color-mix(in srgb,var(--c) 55%,transparent)!important}
 #v.wsv .wsG .bpc.sel .bpn{background:var(--c);color:#14100a}
@@ -226,7 +229,7 @@ const st=document.createElement('style');st.textContent=`
 #v.wsv .bpbuy{flex:none;width:auto;min-width:112px;min-height:44px;margin:0!important;padding:5px 10px;font-size:14px;line-height:1.15}
 #v.wsv .bpbuy span{display:flex;flex-direction:column;align-items:flex-start}#v.wsv .bpbuy small{font-size:12px;font-weight:700}
 #v.wsv .bpmax{flex:none;font-size:12.5px}
-#v.wsv .bpx{margin-top:4px}#v.wsv .bpx>summary{min-height:32px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#e9c98a;font-size:13px;list-style:none}#v.wsv .bpx>summary::-webkit-details-marker{display:none}
+#v.wsv .bpx{margin-top:2px}#v.wsv .bpx>summary{min-height:32px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#e9c98a;font-size:13px;list-style:none}#v.wsv .bpx>summary::-webkit-details-marker{display:none}
 #v.wsv .bpx>summary::before{content:'';width:10px;height:10px;background:var(--accent,#e9c98a);-webkit-mask:var(--mask-caret) center/contain no-repeat;mask:var(--mask-caret) center/contain no-repeat;transition:transform .2s}#v.wsv .bpx[open]>summary::before{transform:rotate(90deg)}
 #v.wsv .wsG .bpt{font-size:12.5px;margin:2px 0 0;table-layout:fixed}#v.wsv .wsG .bpt td,#v.wsv .wsG .bpt th{padding:2px 4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpt td:first-child,#v.wsv .wsG .bpt th:first-child{width:30%}
 #v.wsv .wsG .bpcd{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:0 8px;margin-top:4px;font-size:12px}#v.wsv .wsG .bpcd .bar{grid-row:1;grid-column-start:2;height:5px}#v.wsv .wsG .bpcd b{grid-column-start:3;grid-row:1}#v.wsv .wsG .bpcd .bpfix{grid-column-start:4;grid-row:1;width:auto;margin:0!important;white-space:nowrap}#v.wsv .wsG .bpcd.fx{grid-template-columns:auto minmax(30px,1fr) auto auto}#v.wsv .wsG .bpm{margin-top:2px;font-size:12px}
@@ -236,7 +239,7 @@ const st=document.createElement('style');st.textContent=`
 /* gyorsszerviz: egy sor, a gomb a jobb szélen */
 #v.wsv .wsQ{margin:0 0 6px;padding:4px 6px 4px 10px}#v.wsv .wsQc{font-size:12px}
 #v.wsv .wsQb{flex-direction:row;gap:6px;min-height:44px;padding:6px 10px}#v.wsv .wsQb small{font-size:12px}
-@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}#v.wsv .wsG .bpw{padding:20px 7px 7px}#v.wsv .wsG .bpd{padding:4px 8px}#v.wsv .bpx>summary{min-height:28px}}
+@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}#v.wsv .wsG .bpw{padding:19px 6px 6px}#v.wsv .bpbox{width:92%;margin:0 auto}#v.wsv .wsG .bpi{max-height:26px}#v.wsv .wsG .bpc small.bpst{margin:0}#v.wsv .bph{gap:6px}#v.wsv .bpbuy{min-height:44px;padding:3px 10px}#v.wsv .wsG .bpd{padding:4px 8px}#v.wsv .bpx>summary{min-height:28px}}
 @media (min-width:900px){#v.wsv .wsG>.bpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
 `;
 (document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
