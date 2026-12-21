@@ -295,3 +295,35 @@ Döntések: 1–4. kérdés „igen”. A lemezek a talp- és tetőoldalon vanna
   - behúzva minden lemez- és láncpont ≤ 2,2 m a tengelytől, mind a 6 szinten;
   - a kazán, a kémények és az árboc befoglalója és a látható lemezdarabok metszete üres;
   - a rajzsorrend: a lemez réteg-indexe kisebb a felépítményénél.
+
+---
+
+## 12. A 2. lépés eredménye (tiszta fizika és tesztek, 2026-12-21)
+
+**Fájlok** (még nincsenek bekötve, az `index.html` és az `sw.js` listája a 3. lépésben bővül):
+- `data/blade.js` (`LKDATA`);
+- `core/terrain/cutprof.js` (`CUTP`);
+- `core/physics/blade.js` (`LKP`);
+- tesztek: `tests/v726.js` (Z140, 14 teszt).
+
+**Eltérések a tervtől, méréssel indokolva:**
+
+1. **A lemez hossza a teljes test, 14,5 m (nem 12 m).** A húrmodellben a test belső éle a két vég közelében is benyomul a falba: R4,5-nél már 0,5 m-re az orrtól ~0,8 m-t. A 12 m-es lemez ott nem mart volna, és a gép megakadt volna.
+2. **Szög szerinti sarló-profil helyett 10 cm-es bitrács fordulónként.**
+   - A középpont körüli szögprofil R4,5-nél nem működik: a benyomulás (4,44 m + 2,2 m) túlnyúlik az ív középpontján, és a nekifutó egyenes mellett is benyomul.
+   - A rácsban egy cella csak akkor kimart, ha a lemez téglalapja egy pillanatban teljesen lefedte. Így teljesül a „csak ahol a lánc végigment” szabály, ezt teszt méri.
+   - A belső lemez pontjai legfeljebb `CUT_TOL_M = 0,15 m`-re lehetnek a szabad tér mögött: ez a lánc fogmélysége, és nagyobb a cella átlójánál.
+3. **A rekordok száma `CUT_MAX = 24` (nem 64).** Egy R9-es forduló mentése 1,25 kB, egy U-fordulóé 2,2 kB (futamhossz-kódolás), így a felső korlát ~50 kB. A tervbeli 13 kB-os becslés a szögprofilra szólt.
+4. **A belső oldal a fordulás irányából adódik**, és a teljes forduló alatt állandó. A test közepének helyzetéből számolva R4,5-nél átfordult volna.
+
+**Mért értékek** (valódi körív-pályán, fix 1/60 s-os lépéssel, puha kőzet 5 MPa, 0. szint):
+
+| Forduló | Idő / egyenes | Lépések | Belső kinyúlás | Külső kinyúlás | Kimart mélység | Ütközés |
+|---|---|---|---|---|---|---|
+| R9 menet közben | 1,63× | 119 | 0,33 m | 0,84 m | 3,69 m | 0 |
+| R4,5 állóhelyből | 1,93× | 96 | 0,35 m | 0,89 m | 4,55 m | 0 |
+| U (2 × R9) | 1,44× | 176 | 0,34 m | 1,00 m (korlát) | 3,90 m | 0 |
+
+- A külső rés nagyobb a tervbeli 0,68 / 0,05 / 0,78 m-nél: az a mérés csak a kör középpontjától kifelé eső pontokat nézte, ez a mérés a teljes lemezt. A külső lemez a falig nyúlik 5 cm tartalékkal, legfeljebb 1 m-ig.
+- Kemény kőzetben (120 MPa) lassabb; a határ tízszeresén (600 MPa) is véges idő alatt végigér.
+- A hat irány mindegyikén (lefelé jobbra és balra, vízszintesen jobbra és balra, lefelé és felfelé) ütközés nélkül végigér: R9 menet közben, R4,5 állóhelyből.
