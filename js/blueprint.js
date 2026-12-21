@@ -3,71 +3,46 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('blueprint');
-const X=m=>326+24*m,Y=m=>124+24*m;
+/* v7.24 F: a modulok színe a műhelyrajzzal közös (data/workshop.js WSDATA.COL) */
+const pc=(k,f)=>(W.WSDATA&&W.WSDATA.COL&&W.WSDATA.COL[k])||f;
 const PIN_HIT=35;// csap-találati sugár rajzegységben (a rajz ~0,64-szeres méretén ~44px átmérő)
 const BP={sel:'d',sub:'g',parts:[],extras:[],
  tab(s){BP.sub=s;if(W.FOC)FOC.ask('top');view()},
  register(p){BP.parts.push(p)},
- pick(k){BP.sel=k;if(W.FOC)FOC.ask('.bpd');view()},
+ pick(k){if(k==='l'&&!W.TRK)return;BP.sel=k;if(W.FOC)FOC.ask('.bpd');view()},
  // érintés a rajzon: a legközelebbi csap (PIN_HIT sugarú, ~44px-es találati kör), így az egymásba érő körök sem tévesztenek
  hit(ev){try{const sv=ev.currentTarget,m=sv&&sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(m.inverse());
   let best=null,bd=PIN_HIT*PIN_HIT;sv.querySelectorAll('g.pin').forEach(g=>{const dx=q.x-(+g.dataset.x),dy=q.y-(+g.dataset.y),d=dx*dx+dy*dy;if(d<=bd){bd=d;best=g}});if(best)BP.pick(best.dataset.k)}catch(e){}},
- buy(){buy(BP.sel)},
+ buy(){const k=BP.sel;if(W.BPD)BPD.mark(k);buy(k)},/* v7.24 F: a rajz egyszer felvillantja a fejlesztett csoportot */
  pct(p){const t=p.t();return Math.round(S.u[p.k]/(t.length-1)*100)}};
 W.BP=BP;
-BP.register({k:'d',lab:['Teljesítmény','Hatásfok','Üzemanyag'],n:'Meghajtás',t:()=>D,st:e=>`${e[1]} MW · η ${Math.round(e[2]*100)}% · ${F[e[3]].n}`,fx:'Fúrási és haladási teljesítmény, üzemanyagfajta.',s:'Meghajtás',c:'#ff9a3c',u:'MW',v:e=>e[1],cond:()=>null,pin:[26,40],at:[X(-10.6),Y(-1.9)]});
-BP.register({k:'h',lab:['Hőtűrés','Nyomástűrés','Tömeg'],n:'Páncél és pajzs',t:()=>H,st:e=>`${e[1]} °C · ${e[2]} GPa · ${e[3]} t`,fx:'Mélységi hő- és nyomástűrés.',s:'Páncél',c:'#6fb4ff',u:'°C',v:e=>e[1],cond:()=>({l:'Páncél állapota',p:S.hp}),pin:[196,24],at:[X(-3.2),Y(-1.6)]});
-BP.register({k:'f',lab:['Kőzetszilárdság-határ'],n:'Fúrófej',t:()=>HD,st:e=>`kőzetszilárdság-határ ${e[1]} MPa`,fx:'Milyen kemény kőzet bontható.',s:'Fúrófej',c:'#ff5f6d',u:'MPa',v:e=>e[1],cond:()=>({l:'Fúrófej élessége',p:W.BIT?100-S.hw:100}),pin:[322,24],at:[X(-.8),Y(-1.5)]});
-BP.register({k:'t',lab:['Kapacitás'],n:'Üzemanyagtartály',t:()=>T,st:e=>fk(e[1]),fx:'Hatótáv egy tankolással.',s:'Tank',c:'#ffd23c',u:'kg',v:e=>e[1],cond:()=>({l:'Tank töltöttsége',p:S.fuel/tank()*100}),pin:[96,158],at:[X(-10.7),Y(.9)]});
-BP.register({k:'c',lab:['Kapacitás'],n:'Raktér',t:()=>C,st:e=>fk(e[1]),fx:'Egy úton hazahozható rakomány.',s:'Raktér',c:'#5fd68a',u:'kg',v:e=>e[1],cond:()=>({l:'Raktér telítettsége',p:(W.DEP?DEP.used():cargoKg())/cap()*100}),pin:[196,158],at:[X(-7.5),Y(.9)]});
-BP.register({k:'g',lab:['Teljesítmény','Üzemanyag','Tank'],n:'Áramfejlesztő (felszíni)',t:()=>W.GN||[['–']],st:e=>e[1]?`${e[1]} kW · ${F[e[3]].n} · tank ${fk(e[4])}`:'–',fx:'Világítás, a hajtómotor tehermentesítése (+~9% fúrási teljesítmény).',s:'Generátor',c:'#c78bff',u:'kW',v:e=>e[1]||0,cond:()=>{const g=W.GN&&GN[S.u.g];return g&&g[4]?{l:'Generátor-tank',p:S.gf/g[4]*100}:null},pin:[150,172],at:[62,160]});
-const sel=k=>BP.sel===k?' sel':'',col=k=>(BP.parts.find(p=>p.k===k)||{}).c||'#7fc8ff';
-function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min(1,S.fuel/tank())),cg=Math.max(0,Math.min(1,(W.DEP?DEP.used():cargoKg())/cap()));
- const R=(m,n,w,h,r=2)=>`<rect x="${X(m).toFixed(1)}" y="${Y(n).toFixed(1)}" width="${(w*24).toFixed(1)}" height="${(h*24).toFixed(1)}" rx="${r}"/>`,C=(m,n,r)=>`<circle cx="${X(m).toFixed(1)}" cy="${Y(n).toFixed(1)}" r="${r}"/>`,L=(a,b,c,d)=>`M${X(a).toFixed(1)} ${Y(b).toFixed(1)}L${X(c).toFixed(1)} ${Y(d).toFixed(1)}`;
- let s=`<svg viewBox="0 0 360 236" xmlns="http://www.w3.org/2000/svg" onclick="BP.hit(event)" role="img" aria-label="A gép gépészeti rajza"><defs><pattern id="bpg" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d9a35a" stroke-opacity=".10"/></pattern><pattern id="bpg5" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#d9a35a" stroke-opacity=".16"/></pattern></defs><rect width="360" height="236" fill="url(#bpg)"/><rect width="360" height="236" fill="url(#bpg5)"/><text x="8" y="14" class="ttl">M.E.D.V.E. // MŰSZAKI ÁTTEKINTÉS</text>`+
- `<path class="dm" d="M246 17H352M246 13v8M352 13v8"/><text x="299" y="11" class="tt" text-anchor="middle">12,7 m</text>`;
- // ---- állandó váz: hátsó henger, karimák, ablakok, nyílás, korlát, antenna, tömlők, csuklós szakasz ----
- s+=`<g class="ln">${R(-12.2,-1.5,6.6,3,4)}<path d="${L(-12.2,-1.58,-12.2,1.58)}${L(-9.6,-1.58,-9.6,1.58)}${L(-5.7,-1.58,-5.7,1.58)}"/><path class="dash" d="${L(-12,-1.38,-5.8,-1.38)}${L(-12,1.31,-5.8,1.31)}" stroke-dasharray="1 5"/>`;
- for(let i=0;i<3;i++)s+=R(-9.1+i*1.05,-1.2,.95,.9,3)+`<path class="glass" d="${L(-9.1+i*1.05+.15,-.35,-9.1+i*1.05+.5,-1.1)}"/>`;
- s+=R(-10.75,-.12,1.2,.78,2)+`<path d="${L(-9.82,.2,-9.64,.2)}"/>`+R(-10,.1,.7,.8,2)+C(-9.7,-.65,5.8);
- s+=`<path d="${L(-9.2,-1.95,-6,-1.95)}${L(-9.2,-1.5,-9.2,-1.95)}${L(-8.1,-1.5,-8.1,-1.95)}${L(-7,-1.5,-7,-1.95)}${L(-6,-1.5,-6,-1.95)}${L(-5.9,-1.5,-5.9,-2.75)}"/>${C(-5.9,-2.78,2)}<path d="M${X(-7.95)} ${Y(-1.5)}a8 8 0 0 1 ${(.34*24).toFixed(1)} 0"/>`;
- s+=`<path d="M${X(-9.9)} ${Y(-1.62)}C${X(-9.6)} ${Y(-2.3)} ${X(-8.5)} ${Y(-2.3)} ${X(-8.2)} ${Y(-1.8)}M${X(-9.9)} ${Y(-1.62)}C${X(-9.6)} ${Y(-2.5)} ${X(-6.8)} ${Y(-2.5)} ${X(-6.5)} ${Y(-1.8)}"/>`;
- // stabilizátor-lapok (behúzva): dugattyúk + csuklós lap
- for(const sg of[-1,1]){s+=R(-8.78,sg<0?-1.9:1.76,2.8,.28,2)+`<path d="${L(-8.2,sg*1.78,-8.2,sg*1.55)}${L(-6.5,sg*1.78,-6.5,sg*1.55)}"/>`}
- // csuklós szakasz: nyomóhengerek + harmonika
- s+=R(-5.6,-1.5,.9,3,1)+`<path d="${L(-5.15,-1.5,-5.15,1.5)}${L(-4.9,-1.5,-4.9,1.5)}"/>`;for(const yy of[-1.15,-.45,.45,1.15])s+=R(-6.3,yy-.13,.8,.26,1);
- // lánctalp: ovális, láncszemek, hajtókerék (fogak), útgörgők, feszítőkerék
- for(const[ua,ub]of[[-10.85,-7.1],[-5.75,-1.75]]){s+=R(ua,1.1,ub-ua,.9,10.8)+`<path class="dash" d="${L(ua+.45,1.1,ub-.45,1.1)}${L(ua+.45,2,ub-.45,2)}" stroke-dasharray="2 2.4"/>`;
-  // v5.95: kapaszkodó-bordák a lánc külső élén, 4 futógörgő, tartógörgő, feszítőkerék-agy
-  let gp='';for(let q=ua+.5;q<ub-.5;q+=.22)gp+=L(q,1.1,q,.98)+L(q,2,q,2.12);s+=`<path d="${gp}"/>`;
-  for(let i=0;i<4;i++)s+=C(ua+1.05+i*(ub-ua-2.1)/3,1.74,5);s+=C((ua+ub)/2,1.28,2.4)+C(ub-.45,1.55,7.7)+C(ub-.45,1.55,2.6)}
- s+=C(-10.4,1.55,7.6)+C(-10.4,1.55,3);let tp='';for(let k=0;k<9;k++){const a=k*Math.PI*2/9;tp+=`M${(X(-10.4)+7.6*Math.cos(a)).toFixed(1)} ${(Y(1.55)+7.6*Math.sin(a)).toFixed(1)}l${(3.4*Math.cos(a)).toFixed(1)} ${(3.4*Math.sin(a)).toFixed(1)}`}s+=`<path d="${tp}"/></g>`;
- // hátsó szerszámkészlet: vonóhorog, csörlő, kalapács-kar, szár-állvány, tartalék tárcsák, gázpalackok, láda
- s+=`<g class="ln">${R(-12.62,-.95,.4,1.95,2)}<path d="M${X(-12.78)} ${Y(-.1)}a4 4 0 0 0 0 ${(.3*24).toFixed(1)}"/>${R(-13.18,-.84,.62,.44,2)}<path d="${L(-13.05,-.84,-13.05,-.4)}${L(-12.9,-.84,-12.9,-.4)}${L(-12.75,-.84,-12.75,-.4)}"/>`+
-  `<path d="${L(-11.9,-1.5,-12.45,-2.12)}${L(-12.45,-2.12,-13.25,-1.68)}"/>${R(-13.35,-1.72,.2,.34,1)}<path d="${L(-13.3,-1.38,-13.2,-1.1)}"/>`+
-  [0,1,2,3].map(i=>`<path d="${L(-11.75,-1.66-i*.045,-9.45,-1.66-i*.045)}"/>`).join('')+
-  [0,1,2].map(i=>C(-12.9,.65+i*.28,4)).join('')+R(-12.5,.28,.14,.72,2)+R(-12.33,.28,.14,.72,2)+R(-12.78,.82,.55,.34,2)+R(-6.0,.05,.14,.4,2)+`<path d="${L(-6.5,-.55,-6.5,.52)}"/></g>`;
- // ---- alkatrész-csoportok (színesek; a kijelölt kiemelve) ----
- s+=`<g class="part${sel('d')}"><g class="ln">`+(tier<2?R(-11.8,-2.1,2.4,1.1,12)+R(-11.5,-3.4,.7,1.3,1)+C(-10.5,-1.55,5)+`<path d="${L(-11.2,-2.1,-11.2,-1)}${L(-10.2,-2.1,-10.2,-1)}"/>`:tier<4?R(-11.8,-2,2.5,1.2,3)+(tier==3?C(-10.6,-1.3,13):'')+`<path d="${L(-11.5,-1.95,-11.5,-.85)}${L(-11,-1.95,-11,-.85)}${L(-10.5,-1.95,-10.5,-.85)}${L(-9.9,-2.9,-9.9,-2)}"/>`:R(-11.9,-2.2,2.7,1.3,15.6)+C(-10.55,-1.55,8)+`<path d="${L(-10.55,-1.55,-10.55,-2.1)}${L(-10.55,-1.55,-10,-1.2)}${L(-10.55,-1.55,-11.1,-1.2)}"/>`+(tier>4?`<ellipse cx="${X(-11.3)}" cy="${Y(-1.55)}" rx="3" ry="15"/><ellipse cx="${X(-9.7)}" cy="${Y(-1.55)}" rx="3" ry="15"/>`:''))
-  +C(-11.4,.8,11)+C(-11.4,.8,4)+`<path d="${L(-11.7,.1,-10.6,.1)}${L(-11.7,.27,-10.6,.27)}${L(-11.7,.44,-10.6,.44)}${L(-11.7,.61,-10.6,.61)}"/></g></g>`;
- s+=`<g class="part${sel('h')}"><g class="ln">`+R(-4.7,-1.65,3.1,3.3,3);for(let i=0;i<ex;i++)s+=`<path d="${L(-1.9-i*.5,-1.65,-1.9-i*.5,1.65)}"/>`;
- for(let i=0;i<7;i+=2)s+=R(-4.7,-1.65+i*.47,.3,.47,0);s+=R(-4.2,-1.2,1.2,2.4,2)+R(-4,-1.05,.3,2.1,0)+R(-3.5,-1.05,.3,2.1,0)+C(-1.9,-1.33,4)+C(-1.9,1.32,4)+`<path class="dash" d="${L(-4.2,-1.52,-1.7,-1.52)}${L(-4.2,1.45,-1.7,1.45)}" stroke-dasharray="1 4"/></g></g>`;
- s+=`<g class="part${sel('f')}"><g class="ln"><path class="fl" d="M${X(-1.6)} ${Y(-1.85)}A38.4 44.4 0 0 1 ${X(-1.6)} ${Y(1.85)}Z"/>`;
- for(const sg of[-1,1]){let sp0='';for(let k=0;k<3;k++){const a0=(k-1)*.9*sg;sp0+=`M${X(-1.6)} ${Y(1.7*Math.sin(a0+sg*.4))}Q${X(-.9)} ${Y(1.1*Math.sin(a0+sg*.4))} ${X(-.15)} ${Y(.12*sg*(k-1)||0)}`}s+=`<path d="${sp0}"/>`}
- for(const[t,yy]of[[.3,-1.5],[.3,1.5],[.55,-1.05],[.55,1.05],[.78,-.65],[.78,.65]])s+=C(-1.6+1.6*t,yy,2.6);
- for(const yy of[-1.2,-.4,.4,1.2])s+=C(-1.42,yy,3.4);
- s+=`<path d="M${X(-.1)} ${Y(-.35)}L${X(.5)} ${Y(0)}L${X(-.1)} ${Y(.35)}Z"/></g></g>`;
- s+=`<g class="part${sel('t')}"><rect class="ln dash" x="${X(-11.8).toFixed(1)}" y="${Y(.35).toFixed(1)}" width="${(2.2*24).toFixed(1)}" height="22" rx="10"/><rect class="lv" x="${(X(-11.8)+2).toFixed(1)}" y="${(Y(.35)+3).toFixed(1)}" width="${((2.2*24-4)*tk).toFixed(1)}" height="16" rx="7"/></g>`;
- /* v6.11: a raktér a hátsó test teljes alsó rekesze (eddig egy vékony csík volt a lánctalp fölött): keret, töltöttség, ládák */
- {const x0=X(-9.25),y0=Y(-.02),bw=3.45*24,bh=1.02*24,fw=(bw-6)*cg;s+=`<g class="part${sel('c')}"><rect class="ln dash" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3"/>`+
-  `<rect class="lv" x="${(x0+3).toFixed(1)}" y="${(y0+3).toFixed(1)}" width="${fw.toFixed(1)}" height="${(bh-6).toFixed(1)}" rx="2" opacity=".55"/><g class="ln">`;
-  for(let i=0;i<4;i++){const cx=x0+6+i*19.5,cy=y0+bh-15;s+=`<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="14" height="11" rx="1"/><path d="M${cx.toFixed(1)} ${cy.toFixed(1)}l14 11M${(cx+14).toFixed(1)} ${cy.toFixed(1)}l-14 11"/>`}
-  s+=`</g></g>`}
- s+=`<g class="part${sel('g')}"><rect class="ln dash" x="8" y="166" width="50" height="36" rx="4"/><rect class="ln" x="13" y="177" width="40" height="19" rx="2"/><path class="ln" d="M21 177V170h6v7M34 187h6l-3 4h5l-7 7 2-5h-5z"/></g>`;
- 
- const top=['d','h','f'],XS={d:X(-10.5),h:X(-3.2),f:X(-.6),t:X(-10.7),c:X(-7.5),g:33};
- BP.parts.forEach((p,n)=>{const up=top.includes(p.k),cx=Math.max(14,Math.min(346,XS[p.k]||40+n*50)),cy=up?31:222;s+=`<g class="pin${sel(p.k)}" style="--c:${p.c}" data-k="${p.k}" data-x="${cx}" data-y="${cy}"><circle cx="${cx}" cy="${cy}" r="10"/><text x="${cx}" y="${cy+4}">${n+1}</text><circle class="hit" cx="${cx}" cy="${cy}" r="${PIN_HIT}"/></g>`});
- // (a kiválasztott alkatrész neve a kártyán áll; a jobb alsó sarokban a gép fejlettsége)
+BP.register({k:'d',lab:['Teljesítmény','Hatásfok','Üzemanyag'],n:'Meghajtás',t:()=>D,st:e=>`${e[1]} MW · η ${Math.round(e[2]*100)}% · ${F[e[3]].n}`,fx:'Fúrási és haladási teljesítmény, üzemanyagfajta.',s:'Meghajtás',c:pc('d','#ff9a3c'),u:'MW',v:e=>e[1],cond:()=>null});
+BP.register({k:'h',lab:['Hőtűrés','Nyomástűrés','Tömeg'],n:'Páncél és pajzs',t:()=>H,st:e=>`${e[1]} °C · ${e[2]} GPa · ${e[3]} t`,fx:'Mélységi hő- és nyomástűrés.',s:'Páncél',c:pc('h','#6fb4ff'),u:'°C',v:e=>e[1],cond:()=>({l:'Páncél állapota',p:S.hp})});
+BP.register({k:'f',lab:['Kőzetszilárdság-határ'],n:'Fúrófej',t:()=>HD,st:e=>`kőzetszilárdság-határ ${e[1]} MPa`,fx:'Milyen kemény kőzet bontható.',s:'Fúrófej',c:pc('f','#ff5f6d'),u:'MPa',v:e=>e[1],cond:()=>({l:'Fúrófej élessége',p:W.BIT?100-S.hw:100})});
+BP.register({k:'t',lab:['Kapacitás'],n:'Üzemanyagtartály',t:()=>T,st:e=>fk(e[1]),fx:'Hatótáv egy tankolással.',s:'Tank',c:pc('t','#ffd23c'),u:'kg',v:e=>e[1],cond:()=>({l:'Tank töltöttsége',p:S.fuel/tank()*100})});
+BP.register({k:'c',lab:['Kapacitás'],n:'Raktér',t:()=>C,st:e=>fk(e[1]),fx:'Egy úton hazahozható rakomány.',s:'Raktér',c:pc('c','#5fd68a'),u:'kg',v:e=>e[1],cond:()=>({l:'Raktér telítettsége',p:(W.DEP?DEP.used():cargoKg())/cap()*100})});
+BP.register({k:'g',lab:['Teljesítmény','Üzemanyag','Tank'],n:'Áramfejlesztő (felszíni)',t:()=>W.GN||[['–']],st:e=>e[1]?`${e[1]} kW · ${F[e[3]].n} · tank ${fk(e[4])}`:'–',fx:'Világítás, a hajtómotor tehermentesítése (+~9% fúrási teljesítmény).',s:'Generátor',c:pc('g','#c78bff'),u:'kW',v:e=>e[1]||0,cond:()=>{const g=W.GN&&GN[S.u.g];return g&&g[4]?{l:'Generátor-tank',p:S.gf/g[4]*100}:null}});
+const sel=k=>BP.sel===k?' sel':'';
+/* v7.24 F: a lánctalp a rajz 7. egysége (saját alfüle is van; itt kijelölhető, a panel a kopást, a felújítást és a következő anyagot mutatja) */
+BP.trk={k:'l',n:'Lánctalp',s:'Lánctalp',c:pc('l','#3fdc8c')};
+BP.keys=()=>BP.parts.map(p=>p.k).concat(W.TRK?['l']:[]);
+BP.part=k=>k==='l'?(W.TRK?BP.trk:null):BP.parts.find(p=>p.k===k);
+const trs=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
+/* v7.24 F: a szerkezeti rajz – két vászon (js/bpdraw.js: a játékbeli gép körvonala, zónánként a modul színében) és fölöttük ez az SVG-réteg:
+   töltöttség (tank, raktér, generátor), sérülésjelek (páncél), kopásjelek (fúrófej, lánctalp), számozott csapok vezetővonallal a modulra */
+function svg(){const D=W.WSDATA,B=W.BPD;if(!D||!B)return'';const st=B.st(BP.sel),f=v=>v.toFixed(1),X=B.vx,Y=B.vy,m=B.vx(1)-B.vx(0),keys=BP.keys();
+ let s=`<svg viewBox="0 0 ${D.VB_W} ${f(B.vh())}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" onclick="BP.hit(event)" role="img" aria-label="${L('A gép szerkezeti rajza','Machine structure drawing')}">`;
+ const bar=(k,x0,x1,y,v)=>`<g class="lvl${sel(k)}" style="--c:${pc(k,'#fff')}"><rect class="lb" x="${f(X(x0))}" y="${f(Y(y))}" width="${f(X(x1)-X(x0))}" height="${f(m*.16)}" rx="1.5"/><rect class="lf" x="${f(X(x0))}" y="${f(Y(y))}" width="${f((X(x1)-X(x0))*Math.max(0,Math.min(1,v||0)))}" height="${f(m*.16)}" rx="1.5"/></g>`;
+ const G=D.GEN;s+=bar('t',-13.1,-10.75,2.04,st.fuel)+bar('c',-9.9,-7.25,2.04,st.cargo);if(W.GN&&GN[S.u.g]&&GN[S.u.g][4])s+=bar('g',G[0]+.2,G[0]+G[2]-.2,G[1]+G[3]-.34,st.gen);
+ // kopásjelek: hiányzó vágóélek a fúrófejen, ritkuló láncszemek a lánctalpon
+ if(st.hw>=D.WEAR_MARK){const H=D.HEAD,x0=H[0]+.15,x1=H[0]+H[2],n=1+Math.min(3,Math.floor((st.hw-D.WEAR_MARK)/15));for(let i=0;i<n;i++){const t=.3+i*.18,sg=i%2?1:-1,x=x0+(x1-x0)*t,y=sg*1.85*(1-t);s+=`<rect class="wm" x="${f(X(x)-m*.14)}" y="${f(Y(y)-m*.14)}" width="${f(m*.28)}" height="${f(m*.28)}" transform="rotate(35 ${f(X(x))} ${f(Y(y))})"/>`}}
+ if(st.tk>=D.WEAR_MARK){const cy=D.TRK_CY+D.TRK_DROP-D.TRK_R,n=1+Math.min(2,Math.floor((st.tk-D.WEAR_MARK)/20));for(const u of D.TRK_UNITS)for(let i=0;i<n;i++){const x=u[0]+(u[1]-u[0])*(.25+i*.3);s+=`<rect class="wm" x="${f(X(x))}" y="${f(Y(cy)-m*.12)}" width="${f(m*.38)}" height="${f(m*.24)}"/>`}}
+ // sérülésjelek a géptesten: minden megkezdett DMG_STEP % egy repedés
+ if(st.hp<99.5){const n=Math.min(D.DMG_MAX,Math.ceil((100-st.hp)/D.DMG_STEP));let d='';for(let i=0;i<n;i++){const a=D.DMG_AT[i],x=X(a[0]),y=Y(a[1]);d+=`M${f(x-7)} ${f(y-6)}l4 4l-3 3l5 2l-2 4l4 3`}s+=`<path class="dmg" d="${d}"/>`}
+ // számozott csapok: a szám = a modulsor száma; egy közös találati kezelő (BP.hit) a legközelebbit választja
+ for(const q of D.PINS){const p=BP.part(q[0]);if(!p)continue;const n=keys.indexOf(p.k)+1,cx=f(X(q[1])),cy=f(Y(q[2])),ax=f(X(q[3])),ay=f(Y(q[4]));
+  const bad=(p.k==='h'&&st.hp<99.5)||(p.k==='f'&&st.hw>=D.WEAR_MARK)||(p.k==='l'&&st.tk>=D.WEAR_MARK);
+  s+=`<g class="pin${sel(p.k)}${bad?' warn':''}" style="--c:${p.c}" data-k="${p.k}" data-x="${cx}" data-y="${cy}"><path class="ld" d="M${cx} ${cy}L${cx} ${f(+cy+(ay-cy)*.45)}L${ax} ${ay}"/><circle class="an" cx="${ax}" cy="${ay}" r="2.2"/><circle class="pc" cx="${cx}" cy="${cy}" r="${D.PIN_R}"/><text x="${cx}" y="${cy}" dy=".36em" font-size="${D.PIN_FONT}">${n}</text>${bad?`<circle class="wb" cx="${f(+cx+D.PIN_R*.75)}" cy="${f(+cy-D.PIN_R*.75)}" r="4.5"/>`:''}</g>`}
  return s+'</svg>'}
 // karbantartás: egy kártyában, soronként (állapot balra, gombok jobbra) – kevesebb görgetés
 function svc(){const b=base(),d=calc(),dis=b?'':'disabled',pc=v=>Math.max(0,Math.min(100,Math.round(v)));
@@ -80,14 +55,15 @@ const pips=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s class="${n<=i?'on':''}
 const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)}</b> {i:arr} <b style="color:var(--c)">${nf(b)}</b> ${u}${d>0?` <span class="ok">(+${nf(d)}${p!==null?' · +'+p+'%':''})</span>`:''}`};
 // összevető tábla: a p.st() „ · ”-tal tagolt értékeit a p.lab címkékkel párosítja
 const vals=(p,e)=>String(p.st(e)).split(' · ');
-function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>'+L('Most','Now')+'</th>'+(b?'<th>'+L('Következő','Next')+'</th>':'')+'</tr>';
+function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>'+L('Most','Now')+'</th>'+(b?'<th>{i:arr} '+L('Következő','Next')+'</th>':'')+'</tr>'+
+ /* v7.24 F: a típusnév a táblázat első sora (a külön Most/Következő sor helyett – tömörebb panel) */'<tr><td>'+L('Típus','Type')+'</td><td>'+cur[0]+'</td>'+(b?'<td class="nx">'+nx[0]+'</td>':'')+'</tr>';
  a.forEach((v,k)=>{h+=`<tr><td>${lab[k]||''}</td><td>${v}</td>${b?`<td class="nx">${b[k]||''}</td>`:''}</tr>`});return h+'</table>'}
 // alfül: f = fúrófej, l = lánctalp, p = haladás (a Tudás fülön), m = modulok (felszerelés)
 const cat=f=>{const s=String(f);return /BIT\./.test(s)?'f':/WEAR\./.test(s)&&W.TRK?'l':/\b(STO|ST|QS|GL)\.html/.test(s)?'p':'m'};
 const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang==='en'?en:hu}catch(e){return hu}};
 const ic=n=>W.ICN?ICN(n):'';
 // alkatrész-ikonok (rajzolt, js/icons.js)
-const PIC={d:'engine',h:'shield',f:'drill',t:'fuel',c:'box',g:'bolt'};
+const PIC={d:'engine',h:'shield',f:'drill',t:'fuel',c:'box',g:'bolt',l:'track'};
 const dots=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s${n<=i?' class="on"':''}></s>`;return o};
 // ---- gyorsszerviz: minden javítás / tankolás egy gombbal (a Műhely minden alfülén) ----
 BP.armC=()=>(100-S.hp)*2e3*ARMK()*(W.SRF?SRF.disc('ws'):1);
@@ -120,20 +96,37 @@ BP.wrap=function(html,k,bdg){const t=String(html||'').trim(),O='<div class="card
 // a Haladás-kártyák (beszámolók, pályafutás, kihívások, mérföldkövek) a Tudás fül tetején, összecsukva
 BP.prog=function(){try{const h=BP.extras.filter(f=>cat(f)==='p').map((f,i)=>BP.wrap(f(),'p'+i)).join('');return h?`<h3 class="kgH">${L('Haladás','Progress')}</h3>`+h:''}catch(e){return''}};
 const SUBS=[['g','gear','Gépészet','Engine'],['k','wrench','Szerviz','Service'],['f','drill','Fúrófej','Drill bits'],['l','track','Lánctalp','Tracks'],['m','grid','Modulok','Modules']];
-BP.html=function(){const b=base(),p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0],t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),cd=p.cond?p.cond():null,n=BP.parts.indexOf(p)+1;
- if(BP.sub==='l'&&!W.TRK)BP.sub='g';
- const at=BP.attn(),tabs=`<div class="wsT" role="tablist">${SUBS.filter(x=>x[0]!=='l'||W.TRK).map(([k,ik,hu,en])=>`<button role="tab" aria-selected="${BP.sub===k}" class="du-btn du-btn--tab${BP.sub===k?' on':''}" onclick="BP.tab('${k}')">${ic(ik)}<span>${L(hu,en)}</span>${at[k]&&BP.sub!==k?`<i class="wsDot" aria-label="${L('figyelmet kér','needs attention')}"></i>`:''}</button>`).join('')}</div>`+BP.qs();
- if(BP.sub==='k')return tabs+svc();
- if(BP.sub==='l'&&W.TRK)return tabs+TRK.html();
- if(BP.sub==='f')return tabs+BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join('');
- if(BP.sub==='m')return tabs+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join('');
- const chips=BP.parts.map((q,k)=>{const li=S.u[q.k]||0,lm=q.t().length-1;return`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}</b><span>${q.s}</span><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></button>`}).join('');
- const btn=nx?`<button class="du-btn du-btn--primary b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">${ic('up')}${L('Fejlesztés','Upgrade')} – ${ft(price)}</button>${!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:''}`:`<div class="mu ok bpm"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
- return tabs+`<div class="bpg"><div class="bpL"><div class="bpw">${svg()}<div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div><div class="bpcs">${chips}</div></div>
- <div class="bpd" style="--c:${p.c}"><div class="bph"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)}</span></div><div class="bpp">${pips(i,mx)}</div>
- <div class="bpnm"><div><small>${L('Most','Now')}</small><b>${t[i][0]}</b></div>${nx?`<div class="ar">{i:arr}</div><div><small>${L('Következő','Next')}</small><b class="nx">${nx[0]}</b></div>`:''}</div>
- ${cmpTable(p,t[i],nx)}${cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:''}
- <div class="mu bpfx">${p.fx}</div>${btn}</div></div>`};
+BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g';if(!BP.part(BP.sel))BP.sel='d';
+ const tabs=`<div class="wsT" role="tablist">${SUBS.filter(x=>x[0]!=='l'||W.TRK).map(([k,ik,hu,en])=>`<button role="tab" aria-selected="${BP.sub===k}" class="du-btn du-btn--tab${BP.sub===k?' on':''}" onclick="BP.tab('${k}')">${ic(ik)}<span>${L(hu,en)}</span>${at[k]&&BP.sub!==k?`<i class="wsDot" aria-label="${L('figyelmet kér','needs attention')}"></i>`:''}</button>`).join('')}</div>`+BP.qs();
+ /* v7.24 F: a fülek és a gyorsszerviz állnak, alattuk a tartalom (#v.wsv: a Gépészet görgetés nélkül kitölti a helyet, a listák belül görgetnek) */
+ const body=(h,c)=>tabs+`<div class="wsB${c?' '+c:''}">${h}</div>`;
+ if(BP.sub==='k')return body(svc());
+ if(BP.sub==='l'&&W.TRK)return body(TRK.html());
+ if(BP.sub==='f')return body(BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join(''));
+ if(BP.sub==='m')return body(BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join(''));
+ const keys=BP.keys(),tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),p=BP.part(BP.sel),n=keys.indexOf(p.k)+1;
+ const chip=(q,k,li,lm)=>`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}<i class="bpn">${k+1}</i></b><span>${q.s}</span><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></button>`;
+ let chips=BP.parts.map((q,k)=>chip(q,k,S.u[q.k]||0,q.t().length-1)).join('');if(W.TRK){const o=TRK.st();chips+=chip(BP.trk,BP.parts.length,o.m,TRK.MAT.length-1)}
+ if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);/* a vásznak a beillesztés után festődnek */
+ const draw=`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}"><canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${svg()}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`;
+ return body(`<div class="bpg"><div class="bpL">${draw}<div class="bpcs">${chips}</div></div>${p.k==='l'?trkPanel(n,b):partPanel(p,n,b)}</div>`,'wsG')};
+const head=(p,n,lvl,pp,btn)=>`<div class="bph"><div class="bphL"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${lvl}</span><div class="bpp">${pp}</div></div>${btn}</div>`;
+const upBtn=(on,fn,lab,price)=>`<button class="du-btn du-btn--primary b bpbuy" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?`<small>${ft(price)}</small>`:''}</span></button>`;
+const maxB=()=>`<div class="bpmax ok"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
+function partPanel(p,n,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,cd=p.cond?p.cond():null;
+ const btn=nx?upBtn(b&&S.cash>=price,'BP.buy()',L('Fejlesztés','Upgrade'),price):maxB();
+ const why=nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';
+ return`<div class="bpd" style="--c:${p.c}">${head(p,n,L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`),pips(i,mx),btn)}${cmpTable(p,t[i],nx)}${cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:''}${why}<div class="mu bpfx">${p.fx}</div></div>`}
+/* a lánctalp panelje: a következő anyag (js/tracks.js MAT), kopás és felújítás (js/wear.js); a kinézet és a kovácsolás a Lánctalp fülön marad */
+function trkPanel(n,b){const o=TRK.st(),M=TRK.MAT,m=M[o.m],ni=o.m+1,q=M[ni]&&!(M[ni].ash&&!o.ash)?M[ni]:null,own=!!q&&o.own.includes(ni),price=q?Math.round(q.p*TRK.disc()):0,
+  w=W.WEAR?Math.max(0,Math.min(100,WEAR.tk())):0,wc=W.WEAR?WEAR.cost():0,P=v=>Math.round(v*100),p=BP.trk;
+ const row=(l,a,c)=>`<tr><td>${l}</td><td>${a}</td>${q?`<td class="nx">${c}</td>`:''}</tr>`;
+ const tb=`<table class="bpt"><tr><th></th><th>${L('Most','Now')}</th>${q?`<th>{i:arr} ${L('Következő','Next')}</th>`:''}</tr>`+row(L('Típus','Type'),trs(m.n),q?trs(q.n):'')+
+  row(L('Tapadás','Grip'),'+'+Math.round((TRK.mu()-1)*100)+'%',q?'+'+P(q.mu)+'%':'')+row(L('Kopásarány','Wear rate'),Math.round(TRK.wr()*100)+'%',q?P(q.wr)+'%':'')+
+  row(L('Sebesség','Speed'),'+'+Math.round((TRK.spd()-1)*100)+'%',q?'+'+P(q.sp-1)+'%':'')+row(L('Hőtűrés','Heat tolerance'),TRK.heat()+' °C',q?q.heat+' °C':'')+'</table>';
+ const btn=q?(own?upBtn(b,`TRK.buy(${ni})`,L('Felszerel','Fit'),null):upBtn(b&&S.cash>=price,`TRK.buy(${ni})`,L('Fejlesztés','Upgrade'),price)):maxB();
+ const fix=w>0?`<button class="du-btn du-btn--secondary b bpfix" ${b&&S.cash>=wc?'':'disabled'} onclick="WEAR.repair();view()">${ic('wrench')}${L('Felújítás','Refurbish')} – ${ft(wc)}</button>`:'';
+ return`<div class="bpd" style="--c:${p.c}">${head(p,n,L(`${o.m+1}/${M.length}. szint`,`Level ${o.m+1}/${M.length}`),pips(o.m,M.length-1),btn)}${tb}<div class="bpcd${fix?' fx':''}"><span>${L('Lánctalp kopása','Track wear')}</span><b>${Math.round(w)}%</b><div class="bar bpb"><i style="width:${w}%"></i></div>${fix}</div>${q&&!b?`<div class="mu bad bpm">${L('Cserélni csak a bázison lehet.','Swapping only at base.')}</div>`:''}<div class="mu bpfx">${L('Kinézet, festés és kovácsolás:','Look, paint and forging:')} <button class="du-btn du-btn--secondary du-btn--compact bplk" onclick="BP.tab('l')">${ic('track')}${L('Lánctalp fül','Tracks tab')}</button></div></div>`}
 const st=document.createElement('style');st.textContent=`
 .wsT{display:flex;gap:4px;margin:-4px 0 10px;border-bottom:1px solid #4a3a28}.wsT button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9a585;font:700 14px var(--hd-font);padding:10px 4px 8px;cursor:pointer}.wsT button.on{color:#ffc65a;border-bottom-color:#ffb02e}
 .bpw{position:relative;border-radius:12px;padding:10px;margin-bottom:8px;background:
@@ -169,6 +162,65 @@ const st=document.createElement('style');st.textContent=`
 .wsRb{display:block;height:5px;border-radius:3px;background:#2a231c;margin-top:4px;overflow:hidden}.wsRb i{display:block;height:100%;background:linear-gradient(90deg,#c97a1a,#ffb347)}.wsRb2{display:flex;gap:6px;flex:none}.wsRb2 .b{margin:0;padding:8px 10px;white-space:nowrap}
 .wsx{padding:0;margin-bottom:6px!important}.wsx>summary{list-style:none;cursor:pointer;padding:10px 34px 10px 12px;position:relative}.wsx>summary::-webkit-details-marker{display:none}.wsx>summary::after{content:'';position:absolute;right:12px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--accent);-webkit-mask:var(--mask-caret) center/contain no-repeat;mask:var(--mask-caret) center/contain no-repeat;transition:transform .2s}
 .wsx[open]>summary::after{transform:rotate(90deg)}.wsx[open]{padding-bottom:10px}.wsx>:not(summary){margin-left:12px;margin-right:12px}.wsxH{display:none}.bpbuy{width:100%;margin-top:10px!important;background:linear-gradient(#ffcd5a,#e8860f);color:#2a1604}.bpbuy:disabled{opacity:.45}
+/* v7.24 F: Műhely – a fülek és a gyorsszerviz állnak, alattuk a tartalom görög; a Gépészet tetején a rajz teljes szélességben, a saját arányában (a kép az elsődleges) */
+#v.wsv{display:flex;flex-direction:column;overflow:hidden}
+#v.wsv>.wsT,#v.wsv>.wsQ{flex:none}
+#v.wsv>.wsB{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#v.wsv .wsG>.bpg{display:flex;flex-direction:column;gap:6px}
+#v.wsv .wsG .bpL{display:flex;flex-direction:column;gap:6px}
+#v.wsv .wsG .bpw{flex:none;position:relative;margin:0;padding:22px 9px 9px}
+#v.wsv .bpbox{position:relative;width:100%;aspect-ratio:var(--ar,1.75);border-radius:7px;overflow:hidden;
+ background:linear-gradient(rgba(110,160,220,.08) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(110,160,220,.08) 1px,transparent 1px) 0 0/16px 16px,radial-gradient(ellipse at 50% 45%,#16202a,#0a0f14 78%);
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 0 22px rgba(0,0,0,.7)}
+/* sarokjelek a rács belső sarkaiban */
+#v.wsv .bpbox::after{content:'';position:absolute;inset:6px;pointer-events:none;--k:rgba(150,190,230,.45);
+ background:linear-gradient(var(--k),var(--k)) 0 0/12px 1px,linear-gradient(var(--k),var(--k)) 0 0/1px 12px,linear-gradient(var(--k),var(--k)) 100% 0/12px 1px,linear-gradient(var(--k),var(--k)) 100% 0/1px 12px,
+  linear-gradient(var(--k),var(--k)) 0 100%/12px 1px,linear-gradient(var(--k),var(--k)) 0 100%/1px 12px,linear-gradient(var(--k),var(--k)) 100% 100%/12px 1px,linear-gradient(var(--k),var(--k)) 100% 100%/1px 12px;background-repeat:no-repeat}
+/* címtábla: sárgaréz lemez a keret tetején */
+.bpTt{position:absolute;left:50%;top:3px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 44px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ padding:1px 16px;font:700 12px/16px var(--hd-font);letter-spacing:.08em;color:#2a1a08;text-shadow:0 1px 0 rgba(255,230,180,.45);
+ background:linear-gradient(#f0cf8e,#b98540 55%,#8f6128);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,8px 100%);box-shadow:inset 0 1px 0 rgba(255,240,200,.6)}
+#v.wsv .bpbox>canvas,#v.wsv .bpbox>svg{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;margin:0;background:none;box-shadow:none;border-radius:0}
+#v.wsv .bpbox>canvas{object-fit:contain;pointer-events:none}
+#v.wsv .bpcvS{filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 8px var(--g))}
+#v.wsv .bpcvS.fl{animation:bpdFl .7s ease-out 1}
+@keyframes bpdFl{0%{opacity:1;filter:brightness(2.4) drop-shadow(0 0 14px var(--g))}100%{filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 8px var(--g))}}
+#v.wsv .bpbox .pin{cursor:pointer}#v.wsv .bpbox .pin .pc{fill:#141a20;stroke:#9aa3ab;stroke-width:1.5}
+#v.wsv .bpbox .pin text{fill:#d4dadf;font-weight:700;font-family:var(--font-mono,monospace);text-anchor:middle;pointer-events:none}
+#v.wsv .bpbox .pin .ld{stroke:#9aa3ab;stroke-width:1;opacity:.55;fill:none;stroke-linejoin:round}#v.wsv .bpbox .pin .an{fill:#9aa3ab;stroke:none;opacity:.8}
+#v.wsv .bpbox .pin.sel .pc{fill:var(--c);stroke:#fff6e0;stroke-width:1.6;filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 7px var(--c))}#v.wsv .bpbox .pin.sel text{fill:#14100a}
+#v.wsv .bpbox .pin.sel .ld{stroke:var(--c);opacity:1;stroke-width:1.4;filter:drop-shadow(0 0 2px var(--c))}#v.wsv .bpbox .pin.sel .an{fill:var(--c);opacity:1}
+#v.wsv .bpbox .pin .wb{fill:#ff4a3a;stroke:#12171c;stroke-width:1.2}
+#v.wsv .bpbox .dmg{stroke:#ff4a3a;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px rgba(255,74,58,.85))}
+#v.wsv .bpbox .wm{fill:#0c1116;stroke:#3a2416;stroke-width:.8}
+#v.wsv .bpbox .lvl .lb{fill:rgba(255,255,255,.07);stroke:var(--c);stroke-opacity:.35;stroke-width:.6}#v.wsv .bpbox .lvl .lf{fill:var(--c);opacity:.5}#v.wsv .bpbox .lvl.sel .lf{opacity:.95}
+#v.wsv .bpo{right:14px;bottom:13px;min-width:0;width:auto;padding:2px 7px;z-index:2}#v.wsv .bpo .bps{width:100%}
+/* modulsor: hét egység egy sorban (ikon, szám, szint) – a név a részletpanelen és a felolvasóban (aria-label); a többi hely a rajzé */
+#v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}
+#v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 2px;text-align:center}
+#v.wsv .wsG .bpc b{position:relative;width:26px;height:26px;grid-row:auto}#v.wsv .wsG .bpc b .icn{width:16px;height:16px}
+#v.wsv .wsG .bpc .bpn{position:absolute;left:-6px;top:-6px;min-width:15px;height:15px;border-radius:8px;background:#12171c;color:var(--c);font:700 12px/15px var(--font-mono,monospace);font-style:normal;box-shadow:inset 0 0 0 1px var(--c)}
+#v.wsv .wsG .bpc.sel .bpn{background:var(--c);color:#14100a}
+#v.wsv .wsG .bpc>span,#v.wsv .wsG .bpc small.bpdt{display:none}
+#v.wsv .wsG .bpc small.lvn{margin:0;font-size:12px;line-height:1.1}
+#v.wsv .wsG .bpc.sel{box-shadow:0 0 0 1px var(--c) inset,0 0 10px color-mix(in srgb,var(--c) 40%,transparent);border-color:var(--c)}
+/* részletpanel: név, szint és a fejlesztés gomb egy sorban; Most -> Következő táblázat; állapot */
+#v.wsv .wsG .bpd{flex:none;padding:8px 10px}
+#v.wsv .bph{display:flex;align-items:center;gap:8px}#v.wsv .bphL{flex:1;min-width:0}
+#v.wsv .bphL{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}#v.wsv .bphL b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}#v.wsv .bphL>span{font-size:12px;color:#b9a585;white-space:nowrap}#v.wsv .bphL .bpp{flex-basis:100%;margin:5px 0 0}
+#v.wsv .bpbuy{flex:none;width:auto;min-width:112px;min-height:44px;margin:0!important;padding:5px 10px;font-size:14px;line-height:1.15}
+#v.wsv .bpbuy span{display:flex;flex-direction:column;align-items:flex-start}#v.wsv .bpbuy small{font-size:12px;font-weight:700}
+#v.wsv .bpmax{flex:none;font-size:12.5px}
+#v.wsv .wsG .bpt{font-size:12.5px;margin:4px 0 0;table-layout:fixed}#v.wsv .wsG .bpt td,#v.wsv .wsG .bpt th{padding:1px 4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpt td:first-child,#v.wsv .wsG .bpt th:first-child{width:30%}
+#v.wsv .wsG .bpcd{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:0 8px;margin-top:4px;font-size:12px}#v.wsv .wsG .bpcd .bar{grid-column:auto;grid-row:1;grid-column-start:2;height:5px}#v.wsv .wsG .bpcd b{grid-column-start:3;grid-row:1}#v.wsv .wsG .bpcd .bpfix{grid-column-start:4;grid-row:1;width:auto;margin:0!important;white-space:nowrap}#v.wsv .wsG .bpcd.fx{grid-template-columns:auto minmax(30px,1fr) auto auto}#v.wsv .wsG .bpm{margin-top:2px;font-size:12px}
+#v.wsv .wsG .bpfx{margin-top:4px;font-size:12px;line-height:1.3}
+#v.wsv .bpfix{min-height:44px;padding:4px 10px}
+#v.wsv .bplk{margin:0 0 0 6px!important;min-height:44px;padding:4px 10px}
+/* gyorsszerviz: egy sor, a gomb a jobb szélen */
+#v.wsv .wsQ{margin:0 0 6px;padding:4px 6px 4px 10px}#v.wsv .wsQc{font-size:12px}
+#v.wsv .wsQb{flex-direction:row;gap:6px;min-height:44px;padding:6px 10px}#v.wsv .wsQb small{font-size:12px}
+@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}}
+@media (min-width:900px){#v.wsv .wsG>.bpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
 `;
 (document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
 })(typeof window!=='undefined'?window:globalThis);
