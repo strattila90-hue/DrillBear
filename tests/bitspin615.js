@@ -27,7 +27,7 @@ t('felpörgés: első rendű tehetetlenség (τ); állandósult ω = cél, rpm()
  for(let i=0;i<60*10;i++)SP.step(F,60);near(SP.om,TAU,1e-6);near(SP.rpm(),60,1e-4);near(SP.vc(),TAU*K.BIT_R_M,1e-5);ok(SP.th>=0&&SP.th<TAU);
  // a fázis pontosan ω-val halad: 1 s alatt 1 fordulat (60 1/min)
  const th0=SP.th;for(let i=0;i<60;i++)SP.step(F,60);{const d=((SP.th-th0)%TAU+TAU)%TAU;ok(Math.min(d,TAU-d)<1e-3,'1 fordulat/s: '+d)};
- for(let i=0;i<60*10;i++)SP.step(F,0);ok(SP.om<1e-6,'lecsengett');for(const dt of[0,-1,NaN,Infinity]){const o=SP.om,th=SP.th;SP.step(dt,120);eq(SP.om,o);eq(SP.th,th)}});
+ /* v7.25.1: a kifutás τ-ja BIT_SPIN_TAU_DOWN_S (1,8 s) – 40 s alatt cseng le 1e-6 alá */for(let i=0;i<60*40;i++)SP.step(F,0);ok(SP.om<1e-6,'lecsengett');for(const dt of[0,-1,NaN,Infinity]){const o=SP.om,th=SP.th;SP.step(dt,120);eq(SP.om,o);eq(SP.th,th)}});
 
 t('akkumulátor: fix lépések, legfeljebb MAX_TICKS képkockánként; 0 / NaN / negatív / 7 nap valós idő',()=>{const {SP,K}=fresh();
  eq(SP.update(.1,60),6);ok(SP.acc<K.FIXED_DT_S);eq(SP.update(0,60),0);eq(SP.update(NaN,60),0);eq(SP.update(-3,60),0);

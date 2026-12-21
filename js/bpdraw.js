@@ -17,16 +17,17 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
  hex(c){const m=/^#([0-9a-f]{6})$/i.exec(String(c||''));if(!m)return[255,255,255];const n=parseInt(m[1],16);return[(n>>16)&255,(n>>8)&255,n&255]},
  mix(a,b,k){k=cl(+k||0,0,1);return[Math.round(a[0]+(b[0]-a[0])*k),Math.round(a[1]+(b[1]-a[1])*k),Math.round(a[2]+(b[2]-a[2])*k)]},
  /* az állapot, amit a rajz mutat: kiválasztás, kopás (%), páncél (%), töltöttség (0..1) */
- st(sel){const o={sel:sel||'d',hw:0,tk:0,hp:100,fuel:1,cargo:0,gen:1};
+ st(sel){const o={sel:sel||'d',hw:0,tk:0,hp:100,fuel:1,cargo:0,gen:1,lf:0,lh:0,ll:0};
+  /* v7.25.1: a fúrófej, a páncél és a lánctalp szintje (a kitöltés szintszíne, data/lvcol.js) */try{if(W.LVT){o.lf=LVT.level(0);o.lh=LVT.level(1);o.ll=LVT.level(2)}}catch(e){}
   try{o.hw=cl(+S.hw||0,0,100)}catch(e){}try{o.tk=W.WEAR?cl(+WEAR.tk()||0,0,100):0}catch(e){}try{o.hp=cl(Number.isFinite(+S.hp)?+S.hp:100,0,100)}catch(e){}
   try{o.fuel=cl(S.fuel/tank(),0,1)||0}catch(e){}try{o.cargo=cl((W.DEP?DEP.used():cargoKg())/cap(),0,1)||0}catch(e){}
   try{const g=W.GN&&GN[S.u.g];o.gen=g&&g[4]?cl(S.gf/g[4],0,1)||0:1}catch(e){}return o},
  /* a zóna színe az állapotból: a fúrófej és a lánctalp a kopással sötétedik */
- col(k,st){const d=D(),c=BPD.hex(d&&d.COL[k]),dk=BPD.hex(d&&d.WEAR_DARK),K=d?d.WEAR_K:.7;
+ col(k,st){const d=D(),L=W.LVT,lc=L&&st&&(k==='f'||k==='h'||k==='l')?L.fill(k,k==='f'?st.lf:k==='h'?st.lh:st.ll):null,c=BPD.hex(lc||(d&&d.COL[k])),dk=BPD.hex(d&&d.WEAR_DARK),K=d?d.WEAR_K:.7;
   if(k==='f')return BPD.mix(c,dk,K*cl((st&&st.hw||0)/100,0,1));if(k==='l')return BPD.mix(c,dk,K*cl((st&&st.tk||0)/100,0,1));return c},
  /* fényerő: kiválasztott 1, kabin állandó, a többi halvány */
  lum(k,st){const d=D();if(st&&k===st.sel)return 1;if(k==='cab')return d?d.CAB_K:.6;return d?d.DIM:.3},
- key(st){return[st.sel,Math.round(st.hw),Math.round(st.tk)].join('|')},
+ key(st){return[st.sel,Math.round(st.hw),Math.round(st.tk),st.lf,st.lh,st.ll].join('|')},
  /* képek betöltése egyszer; ha mind megjött (vagy hibázott), elkészül a forrás és a rajz frissül */
  load(){if(BPD.busy||BPD.ready||typeof Image==='undefined'||typeof document==='undefined')return;const d=D();if(!d)return;BPD.busy=true;
   const ks=Object.keys(d.IMG);let left=ks.length;const done=()=>{if(--left>0)return;BPD.busy=false;try{BPD.build()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}BPD.paint()};

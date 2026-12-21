@@ -47,6 +47,7 @@ const TBM={u:1,cu:1,lt:0,
   for(let u=0;u<U.length;u++){const a=U[u][0]-R,b=U[u][1]+R;x.beginPath();x.moveTo(a,yb+R*.55);x.lineTo(a+fi,yb-ff);x.lineTo(b-fi,yb-ff);x.lineTo(b,yb+R*.55);x.lineTo(b-.06,yb+R*.55);x.lineTo(b-fi,yb);x.lineTo(a+fi,yb);x.lineTo(a+.06,yb+R*.55);x.closePath();
    x.fillStyle=C[3];x.fill();x.strokeStyle=C[2];x.lineWidth=.04;x.stroke();x.fillStyle=C[1];x.fillRect(a+fi,yb-ff,b-a-2*fi,.035)}
   const yl=yb-ff,yt=Math.max(G.BODY_BOT,yl-G.TRUSS_H),hh=yl-yt;if(hh<G.TRUSS_MIN)return NaN;
+  /* v7.25.1: a váz behúzáskor / kiengedéskor fokozatosan tűnik el / jelenik meg (nem ugrik) */const ga=x.globalAlpha,fa=Math.min(1,(hh-G.TRUSS_MIN)/Math.max(G.TRUSS_MIN,1e-3));x.globalAlpha=ga*fa;
   const a=U[0][0]-R+G.TRUSS_IN,b=U[U.length-1][1]+R-G.TRUSS_IN,n=Math.max(1,Math.round((b-a)/G.TRUSS_BAY)),bw=(b-a)/n;
   // átlós merevítők (X mezőnként), utána a függőleges rudak és az övek – körvonallal, acél
   x.lineCap='butt';for(let k=0;k<2;k++){x.strokeStyle=k?C[0]:C[2];x.lineWidth=k?cw*.62:cw*.62+.05;x.beginPath();
@@ -59,14 +60,16 @@ const TBM={u:1,cu:1,lt:0,
    x.fillStyle=C[2];for(let r=0;r<3;r++){x.fillRect(p+.1+r*(pl-.26)/2,yt+.1,.06,.06);x.fillRect(p+.1+r*(pl-.26)/2,yl-.16,.06,.06)}}
   // talpbak a lábak alatt a felső övön
   const pw=G.LEG_PAD[0],ph=G.LEG_PAD[1];for(let i=0;i<G.LEG_X.length;i++){const lx=G.LEG_X[i];x.fillStyle=C[2];x.fillRect(lx-pw/2-.03,yt-ph-.03,pw+.06,ph+.06);x.fillStyle=C[0];x.fillRect(lx-pw/2,yt-ph,pw,ph);x.fillStyle=C[1];x.fillRect(lx-pw/2,yt-ph,pw,.04)}
-  return yt-ph+.06},
+  /* v7.25.1: hőizzás (GLW, 3. elem) az öveken, a rudakon és a talpbakokon – ADD keverés, előre kész színszöveg */
+  const gw=W.GLW?GLW.A[3]:0;if(gw>0){const go=x.globalCompositeOperation;x.globalCompositeOperation='lighter';x.globalAlpha=ga*fa*gw;x.fillStyle=GLW.css(3);x.fillRect(a,yt,b-a,cw);x.fillRect(a,yl-cw,b-a,cw);for(let i=0;i<=n;i++)x.fillRect(a+i*bw-cw/2,yt,cw,hh);for(let i=0;i<G.LEG_X.length;i++)x.fillRect(G.LEG_X[i]-pw/2,yt-ph,pw,ph);x.globalCompositeOperation=go}
+  x.globalAlpha=ga;return yt-ph+.06},
  steel(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#eef2f5');g.addColorStop(.2,'#c3cbd2');g.addColorStop(.6,'#8e98a1');g.addColorStop(1,'#3a4148');return g},
  box(x,a,b,w,hh,f,lw){x.fillStyle=f;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,hh,Math.min(.06,w/3,hh/3));else x.rect(a,b,w,hh);x.fill();x.strokeStyle=OL;x.lineWidth=lw||.045;x.stroke()},
  rod(x,a,b,c,d,w,col){x.strokeStyle=OL;x.lineWidth=w+.05;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.strokeStyle=col||'#e3e7eb';x.lineWidth=w;x.stroke()},
  cog(x,cx,cy,r,ang,n){x.save();x.translate(cx,cy);x.rotate(ang);x.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*6.283,rr=i%2?r*.8:r;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();
   x.fillStyle='#9aa4ad';x.fill();x.strokeStyle=OL;x.lineWidth=.04;x.stroke();x.fillStyle='#3a4047';x.beginPath();x.arc(0,0,r*.35,0,7);x.fill();x.stroke();x.restore()},
  // hajótest + csiga (a mach() a régi test helyett hívja)
- body(x,o){const L=W.MLAY?MLAY.cur:0;if(L!==1)TBM.cu=o.main?TBM.upd(o):(o.dr?0:1);if(!VART.hull(x,o))return false;if(L!==1&&!(o.main&&W.GMACH&&GMACH.on))TBM.screw(x,o);return true},/* v6.14: a statikus rétegben nincs állapotfrissítés és csiga */
+ body(x,o){const L=W.MLAY?MLAY.cur:0;if(L!==1)TBM.cu=o.main?TBM.upd(o):(o.dr?0:1);if(!VART.hull(x,o))return false;if(L!==1&&!(o.main&&W.GMACH&&GMACH.on)&&!(o.main&&W.GRM))TBM.screw(x,o);return true}/* v7.25.1: a fő gépen a csigát a GRM rajzolja (js/grindmech.js) */,/* v6.14: a statikus rétegben nincs állapotfrissítés és csiga */
  // törmelékszállító csiga a test alsó csatornájában: fúráskor hátrafelé forog, kőzetdarabokkal
  screw(x,o){const ts=o.ts||0,run=o.dr&&o.act,off=run?(ts/1000*1.4)%.45:0;
   x.save();x.beginPath();x.rect(-13.0,.65,7.3,.52);x.clip();
@@ -126,7 +129,7 @@ const TBM={u:1,cu:1,lt:0,
   [-1,1].forEach(sg=>{const y0=sg*1.6,y1=sg*(1.78+e);[-3.75,-2.55].forEach(px=>{TBM.box(x,px-.12,sg>0?1.5:-1.72,.24,.22,'#3a4047',.035);TBM.rod(x,px,y0,px,y1,.08,'#eef2f5')});
    TBM.box(x,-3.95,sg>0?y1:y1-.13,1.6,.13,run&&Math.sin(ts/280)>.6?'#6a5a3a':'#2f3136',.04);
    x.setLineDash([.1,.2]);x.lineDashOffset=-ts/220;x.strokeStyle=`rgba(255,170,40,${run?.7:.25})`;x.lineWidth=.04;x.beginPath();x.moveTo(-4.4,sg*1.45);x.lineTo(-3.75,y0);x.stroke();x.setLineDash([])})},
- post(x,o){TBM.mast(x,o)}
+ post(x,o){/* v7.25.1: daráló, csiga, kihordás (a festett test fölött) */if(W.GRM&&(!W.MLAY||MLAY.cur!==1))try{GRM.draw(x,o)}catch(e){if(W.DBG)DBG.err='grm: '+(e.message||e)}TBM.mast(x,o)}
 };
 W.TBM=TBM;
 })(typeof window!=='undefined'?window:globalThis);

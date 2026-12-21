@@ -75,6 +75,12 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.25.1 – Heat glow, level colours, retraction into the bore, mechanical grinding
+- Heat glow on every structural element (drill head, body and armour, tracks, undercarriage frame), driven by the TEMP gauge (the drill head also by the cutter temperature). It starts at 525 °C and reaches full strength at 1300 °C. Each element warms and cools with its own inertia (head fastest, body slowest). Calm view: half strength, no shimmer.
+- Level colours: the drill head and the armour have 10 materials (scrapyard rust → patched → riveted brass → steel → titanium → tungsten carbide → diamond → nano carbon weave → iridescent alloy → molten alien steel), the tracks 5 (worn rusty → manganese → rubber composite → titanium ceramic → Fire Mountain forged). The whole painted body takes the armour colour, and the head flutes take the drill-head colour. The top levels have a special effect: slow iridescence and a pulsing molten glow, static in Calm view. The Workshop drawing uses the same table and shows the material name.
+- While drilling, falling and turning, everything that sticks out stays inside the 2.2 m bore radius: the push plates are limited to 0.28 m of travel, and the brake-arm pads stop at the wall.
+- Rotation and grinding are drawn as one drive train from the real head speed: two counter-rotating toothed crusher rollers behind the shield, a chute, an auger in the lower channel whose flights carry the chips back, and a tail hopper where they fall out. Chip output follows the drilled volume. On stop the head spins down more slowly (1.8 s) and the crusher and auger slow with it.
+
 ## v7.25 – Truss undercarriage, flat-colour workshop drawing
 - In game: when the machine stands on its legs on the surface, a one-piece truss frame joins both track units. Fender plates sit over the tracks, cover plates at both ends, and every leg (the middle one too) stands on a pad on the top chord. Collisions are unchanged.
 - Workshop → Engine: the structure drawing is now flat-coloured with few lines. Body steel blue, boiler and roof copper, cabin amber with three windows, drill head orange, undercarriage and tracks green. The generator sits inside the body at the rear. Pins 1–7 appear once each.

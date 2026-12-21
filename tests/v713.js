@@ -70,9 +70,10 @@ t('v7.14: a Canvas2D festett gép (js/c2dmach.js) és a motor-emlék (js/gfxmem.
  const fs=require('fs');for(const f of['js/c2dmach.js','js/gfxmem.js'])ok(!fs.existsSync(__dirname+'/../'+f),'törölve: '+f);
  const ix=rd('index.html'),sw=rd('sw.js');ok(!/c2dmach|gfxmem|GM2\.|GMEM\./.test(ix),'index.html');ok(!/c2dmach|gfxmem/.test(sw),'sw.js');
  const g=boot();ok(g.sb.GM2===undefined&&g.sb.GMEM===undefined,'nincs globális');ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\),PXA=PXM;if\(window\.GMACH\)GMACH\.cur=PXM\?2:0;/.test(ix),'OUTL-bekötés');ok(/if\(PXA\)\{GMACH\.on=true/.test(ix),'a C2D rátétek ugyanúgy kimaradnak')});
-t('festett páncél színe (GMACH.pal, 3D fordulómodell, elölnézet): acélszürke minden szinten (nem a régi lila), szélső és hibás szint is véges; gyorsítótár; a 3D modell hossza a festett géphez igazodik',()=>{
+t('festett páncél színe (GMACH.pal, 3D fordulómodell, elölnézet): v7.25.1 óta a páncélszint anyagszíne (LVCOL, Straszi 2. döntése), szélső és hibás szint is véges; gyorsítótár; a 3D modell hossza a festett géphez igazodik',()=>{
  const g=boot(),G=g.sb.GMACH,D=g.sb.GMDATA;for(const l of[0,5,8,9,-1,99,NaN]){const p=G.pal(l);ok(Array.isArray(p)&&/^#[0-9a-f]{6}$/.test(p[0])&&/^#[0-9a-f]{6}$/.test(p[1]),String(l)+': '+p);
-  const v=parseInt(p[0].slice(1),16),r=v>>16&255,gg=v>>8&255,b=v&255;ok(Math.max(r,gg,b)-Math.min(r,gg,b)<24,'acélszürke: '+p[0])}
+  const C=g.sb.LVCOL,i=Math.max(0,Math.min(9,l|0)),t=C.MAT[i].mul,q=parseInt(D.T3_PAL[0].slice(1),16),v=parseInt(p[0].slice(1),16);for(const sh of[16,8,0])ok(Math.abs((v>>sh&255)-Math.floor((q>>sh&255)*(t>>sh&255)/255))<=1,'a szint anyagszíne ('+l+'): '+p[0])}
+ ok(G.pal(0)[0]!==G.pal(6)[0],'a szintek különböznek')
  ok(G.pal(8)[0]!=='#c9a2ff','nem a régi lila HC szín');ok(G.pal(8)===G.pal(8),'szintenként gyorsítótárazva (nincs foglalás)');near(D.T3_SX,(0.70+14.52)/(0.65+12.2),.01,'hossz-arány');
  const t3=rd('js/turn3d.js');ok(/GMACH\.pal\(hl\)/.test(t3)&&/X\*SX\*cs/.test(t3),'T3: festett szín és hossz');ok(/pm:!!\(window\.GMACH&&GMACH\.cur>0\)/.test(rd('index.html')),'T3 hívás');
  ok(/GMACH\.cur>0&&GMACH\.pal\(hl\)\)\|\|HC\[hl\]/.test(rd('index.html')),'front(): festett szín, tartalék a HC')});

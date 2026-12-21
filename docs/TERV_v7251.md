@@ -1,7 +1,7 @@
 # v7.25.1 terv – izzás-felkészítés, szintszínek, minden kilógó rész behúzása, mechanikus forgás és darálás
 
 Forrás: Straszi döntése, 2026-12-21 (`drillup-v7251-izzas-behuzas-forgas-blokk-2026-12-21.md`). Alap: APK #147 (`6d7784b`, VER 7.25, `drillup-v247`). Arra épül, nem írja újra.
-Állapot: terv, kapuőri jóváhagyásra és Straszi döntésére vár. Kód még nincs.
+Állapot: a kapuőr jóváhagyta (Straszi döntései 1–5), kódolva: VER 7.25.1, sw `drillup-v248`, tesztek Z137 (`tests/v7251.js`). Telefonos próbára vár; main merge és élesítés csak Straszi kifejezett jóváhagyásával.
 
 ## Mi készül el ebben a körben, melyik verzióban, mi nem lesz éles
 

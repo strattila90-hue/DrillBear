@@ -112,6 +112,7 @@ W.PHYSDATA=Object.freeze({
  // v6.15 F: a fúrófej forgása (core/physics/bitspin.js) – ω = 2π·RPM/60
  BIT_RPM_MAX:240,           // a fordulatszám bemenet felső korlátja, 1/min
  BIT_IDLE_RPM:18,           // haladás közben (nem fúr) a fej lassú üresjárati forgása, 1/min
+ BIT_SPIN_TAU_DOWN_S:1.8,     // v7.25.1: kifutás megálláskor (a hajtás elenged, csak a súrlódás fékez) – lassú, fokozatos lassulás, s
  BIT_SPIN_TAU_S:.6,         // a fej felpörgésének / kifutásának időállandója (a fej és a hajtómű tehetetlensége), s
  BIT_R_M:1.85,              // a vágófej sugara (a vágóélek kerületi sebessége v_c = ω·R), m
  BIT_EDGES:6,               // spirális vágóélek száma (egy élperiódus 2π/6)

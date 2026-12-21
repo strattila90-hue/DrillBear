@@ -56,23 +56,38 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
    g.globalCompositeOperation='source-over';if(GMACH.ht[j]&&GMACH.ht[j].baseTexture)GMACH.ht[j].baseTexture.update();else GMACH.ht[j]=P.Texture.from(c)}
   if(GMACH.cs)GMACH.cs.texture=GMACH.ht[0];if(GMACH.gl)GMACH.gl.texture=GMACH.ht[1];return true},
  spr(k,ax,ay){const s=new GMACH.P.Sprite(GMACH.T[k].tex);s.anchor.set(ax,ay);s.gk=k;return s},
+ /* v7.25.1: szintszín – a festett test (páncélszint) és a fej hornyainak (fúrófej-szint) képe a szint anyagszínére festve ('color' keverés:
+    a festés világossága és részletei maradnak, az árnyalat a szinté). Csak szintváltáskor / képbetöltéskor sül újra, képkockánként nincs költsége. */
+ recol(k,dst,j,css,rep){const P=GMACH.P,e=GMACH.T[k],d=W.document,C=W.LVCOL;if(!P||!e||!e.src||!d||!d.createElement||!css)return false;const sw=e.src.width|0,sh=e.src.height|0;if(sw<2||sh<2)return false;
+  if(!GMACH.rc)GMACH.rc=[d.createElement('canvas'),d.createElement('canvas')];const c=GMACH.rc[j];c.width=sw;c.height=sh;const g=c.getContext&&c.getContext('2d');if(!g)return false;
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,sw,sh);g.drawImage(e.src,0,0);g.globalCompositeOperation='color';g.globalAlpha=C&&Number.isFinite(C.RECOL_A)?C.RECOL_A:.7;g.fillStyle=css;g.fillRect(0,0,sw,sh);
+  g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(e.src,0,0);g.globalCompositeOperation='source-over';
+  const t=GMACH.T[dst];if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(P,c,rep),src:c,rc:true};return true},
+ // a szint- és képállapot kulcsa; változáskor újrafest, és a két sprite-csoport textúráját közvetlenül cseréli
+ lvTex(){const LV=W.LVT;if(!LV)return;const kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8);if(kk===GMACH.rk)return;GMACH.rk=kk;
+  if(GMACH.recol('body','bodyL',0,LV.fill('h',LV.lv[1]),false)&&GMACH.body)GMACH.body.texture=GMACH.T.bodyL.tex;
+  if(GMACH.recol('flute','fluteL',1,LV.fill('f',LV.lv[0]),true))for(let i=0;i<GMACH.fl.length;i++)GMACH.fl[i].texture=GMACH.T.fluteL.tex},
  // felépítés (egyszer, illetve új Pixi-alkalmazásnál): a lánc-pont puffere és a jelenet
  boot(P){GMACH.Q=new Float32Array(3);return GMACH.build(P)},
- build(P){const G=W.GFX;GMACH.init(P);GMACH.app=G.app;GMACH.load();const C=P.Container,k=1/D.PPM;
+ build(P){const G=W.GFX;GMACH.init(P);GMACH.app=G.app;GMACH.load();GMACH.rk=-1;for(const[a,b]of[['body','bodyL'],['flute','fluteL']])if(!GMACH.T[b])GMACH.T[b]={tex:GMACH.T[a].tex,src:null,rc:false};const C=P.Container,k=1/D.PPM;
   const root=new C(),bd=new C(),hull=new C(),tr=new C(),ti=new C();GMACH.root=root;GMACH.bd=bd;GMACH.hull=hull;GMACH.tr=tr;GMACH.ti=ti;GMACH.sp=[];
   const reg=s=>{GMACH.sp.push(s);return s};
   // test: körvonal (sötét, eltolt másolatok) -> test (színezve) -> díszítés -> kosz (szorzó)
   GMACH.ol=[];for(let i=0;i<D.OUTL_DIRS*2;i++){const s=reg(GMACH.spr(i<D.OUTL_DIRS?'body':'trim',0,0));s.tint=D.OUTL_TINT;s.scale.set(k);hull.addChild(s);GMACH.ol.push(s)}
-  GMACH.body=reg(GMACH.spr('body',0,0));GMACH.trim=reg(GMACH.spr('trim',0,0));GMACH.dirt=reg(GMACH.spr('dirt',0,0));GMACH.dirt.blendMode=P.BLEND_MODES.MULTIPLY;
-  for(const s of[GMACH.body,GMACH.trim,GMACH.dirt]){s.scale.set(k);s.position.set(D.BODY_X0,D.BODY_Y0);hull.addChild(s)}
+  GMACH.body=reg(GMACH.spr('bodyL',0,0));GMACH.trim=reg(GMACH.spr('trim',0,0));GMACH.dirt=reg(GMACH.spr('dirt',0,0));GMACH.dirt.blendMode=P.BLEND_MODES.MULTIPLY;
+  /* v7.25.1: szintfény (LVT.add) és hőizzás (GLW) – a test képe ADD keveréssel, láthatatlan, ha nincs rá szükség */
+  GMACH.bad=reg(GMACH.spr('body',0,0));GMACH.bgl=reg(GMACH.spr('body',0,0));GMACH.bad.blendMode=P.BLEND_MODES.ADD;GMACH.bgl.blendMode=P.BLEND_MODES.ADD;GMACH.bad.visible=GMACH.bgl.visible=false;
+  for(const s of[GMACH.body,GMACH.trim,GMACH.dirt,GMACH.bad,GMACH.bgl]){s.scale.set(k);s.position.set(D.BODY_X0,D.BODY_Y0);hull.addChild(s)}
   // fej: horony-csempe (+ elmosódás) a kúp maszkján, fölötte a kúp árnyalása; izzás-szűrő
   const hd=new C(),fc=new C();GMACH.head=hd;GMACH.fc=fc;
   const ts=D.FLUTE_TILE_M/D.PH.flute[1];GMACH.fts=ts;
-  GMACH.fl=[];for(let i=0;i<2;i++){const t=new P.TilingSprite(GMACH.T.flute.tex,D.HEAD_W,D.HEAD_H);t.gk='flute';t.position.set(D.HEAD_X0,D.HEAD_Y0);t.tileScale.set(ts);fc.addChild(t);GMACH.fl.push(t);reg(t)}
+  GMACH.fl=[];for(let i=0;i<2;i++){const t=new P.TilingSprite(GMACH.T.flute.tex,D.HEAD_W,D.HEAD_H);t.gk='fluteL';t.position.set(D.HEAD_X0,D.HEAD_Y0);t.tileScale.set(ts);fc.addChild(t);GMACH.fl.push(t);reg(t)}
   const cm=reg(GMACH.spr('cone',0,0)),cs=GMACH.spr('cone',0,0),gl=GMACH.spr('cone',0,0);for(const s of[cm,cs,gl]){s.position.set(D.HEAD_X0,D.HEAD_Y0);s.width=D.HEAD_W;s.height=D.HEAD_H}
-  hd.addChild(cm);fc.mask=cm;hd.addChild(fc);cs.blendMode=P.BLEND_MODES.MULTIPLY;hd.addChild(cs);gl.blendMode=P.BLEND_MODES.ADD;hd.addChild(gl);GMACH.cs=cs;GMACH.gl=gl;GMACH.shade();hull.addChild(hd);
+  hd.addChild(cm);fc.mask=cm;hd.addChild(fc);cs.blendMode=P.BLEND_MODES.MULTIPLY;hd.addChild(cs);gl.blendMode=P.BLEND_MODES.ADD;hd.addChild(gl);GMACH.cs=cs;GMACH.gl=gl;
+  /* v7.25.1: a fej szintfénye (ADD) */const ha=reg(GMACH.spr('cone',0,0));ha.position.set(D.HEAD_X0,D.HEAD_Y0);ha.width=D.HEAD_W;ha.height=D.HEAD_H;ha.blendMode=P.BLEND_MODES.ADD;ha.visible=false;hd.addChild(ha);GMACH.ha=ha;GMACH.shade();hull.addChild(hd);
   GMACH.gu=new Float32Array(3);GMACH.ge=new Float32Array([D.GLOW_E0,D.GLOW_E1,D.GLOW_BASE]);
   GMACH.gf=new P.Filter(undefined,FRAG,{uCol:GMACH.gu,uAmt:0,uE:GMACH.ge});GMACH.gfa=[GMACH.gf];
+  /* v7.25.1: a lánctalp hőizzása (saját egyenruha-tömb) */GMACH.tu=new Float32Array(3);GMACH.tf=new P.Filter(undefined,FRAG,{uCol:GMACH.tu,uAmt:0,uE:GMACH.ge});GMACH.tfa=[GMACH.tf];
   bd.addChild(hull);
   // lánctalp: forgóvázanként egy zárt szalag-háló (láncszem-csempe), futógörgők, hajtókerék, vezetőkerék
   const M=D.TRK_SEG,NV=(M+1)*2;GMACH.U=[];
@@ -80,7 +95,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
    for(let i=0;i<M;i++){const a=i*2,o=i*6;ix[o]=a;ix[o+1]=a+1;ix[o+2]=a+2;ix[o+3]=a+1;ix[o+4]=a+3;ix[o+5]=a+2}
    const me=new P.SimpleMesh(GMACH.T.link.tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;me.gk='link';me.tint=D.LINK_TINT;reg(me);
    const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C()};
-   U.c.addChild(me);for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);s.tint=D.WHEEL_TINT;U.c.addChild(s);U.w.push(s)}
+   U.c.addChild(me);/* v7.25.1: a lánc szintfénye – ugyanaz a geometria (a pufferek közösek), ADD keverés */U.ma=null;if(P.Mesh&&P.MeshMaterial){const ma=new P.Mesh(me.geometry,new P.MeshMaterial(GMACH.T.link.tex));ma.gk='link';ma.blendMode=P.BLEND_MODES.ADD;ma.visible=false;reg(ma);U.c.addChild(ma);U.ma=ma}for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);s.tint=D.WHEEL_TINT;U.c.addChild(s);U.w.push(s)}
    U.sk=reg(GMACH.spr('sprk',D.SPRK_PIV[0]/D.PH.sprk[0],D.SPRK_PIV[1]/D.PH.sprk[1]));U.sk.scale.set(D.SPRK_R_M/D.SPRK_R_PX);U.sk.tint=D.WHEEL_TINT;U.c.addChild(U.sk);
    U.id=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));U.id.scale.set(D.IDLER_R_M/D.ROAD_R_PX);U.id.tint=D.WHEEL_TINT;U.c.addChild(U.id);
    ti.addChild(U.c);GMACH.U.push(U)}
@@ -116,11 +131,16 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
    for(let i=0;i<4;i++){const s=U.w[i];if(i>=NW){s.visible=false;continue}s.visible=true;s.position.set(X[i+1],wy0-Z[i+1]);s.rotation=trk/D.ROAD_ROT_M}
    U.sk.position.set(xr,cy);U.sk.rotation=trk/D.SPRK_ROT_M;U.id.position.set(xf,cy);U.id.rotation=trk/D.IDLER_ROT_M;wk+=NW}
   return true},
+ // v7.25.1: a lánctalp szintszíne (lánc + kerekek), szintfénye és hőizzása (a szűrő csak izzáskor van fent)
+ trkTint(){const LV=W.LVT,m=LV?LV.mul[2]:D.LINK_TINT,w=LV?LV.mul[2]:D.WHEEL_TINT,a=LV?LV.a[2]:0,ad=LV?LV.add[2]:0;
+  for(let u=0;u<UN;u++){const U=GMACH.U[u];if(!U)continue;U.me.tint=m;U.sk.tint=w;U.id.tint=w;for(let i=0;i<U.w.length;i++)U.w[i].tint=w;const ma=U.ma;if(ma){ma.visible=a>.01;if(ma.visible){ma.tint=ad;ma.alpha=a}}}
+  const g=W.GLW?GLW.A[2]:0;if(g>0){const h=GLW.hex(2),t=GMACH.tu;t[0]=(h>>16&255)/255;t[1]=(h>>8&255)/255;t[2]=(h&255)/255;GMACH.tf.uniforms.uAmt=g;GMACH.tr.filters=GMACH.tfa}else if(GMACH.tr.filters)GMACH.tr.filters=null},
  // a fej: forgás (csempe-görgetés), elmosódás, színezés, izzás
  headUpd(stroke,ht,heat){const H=GMACH.head,SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0,ts=GMACH.fts;
-  H.position.set(Number.isFinite(stroke)?stroke:0,0);const x0=ph/TAU*D.FLUTE_REV_PX*ts,tn=D.HEAD_TINT[cl(ht|0,0,9)];
+  H.position.set(Number.isFinite(stroke)?stroke:0,0);const x0=ph/TAU*D.FLUTE_REV_PX*ts,LV=W.LVT,tn=LV?(GMACH.T.fluteL&&GMACH.T.fluteL.rc?0xffffff:LV.mul[0]):D.HEAD_TINT[cl(ht|0,0,9)];
+  if(GMACH.ha){const a=LV?LV.a[0]:0;GMACH.ha.visible=a>.01;if(a>.01){GMACH.ha.tint=LV.add[0];GMACH.ha.alpha=a}}
   const a=GMACH.fl[0],b=GMACH.fl[1];a.tilePosition.x=x0;a.tint=tn;b.tilePosition.x=x0+D.FLUTE_HALF_PX*ts;b.tint=tn;b.alpha=bl*D.FLUTE_BLUR_A;b.visible=bl>.01;
-  const hv=Number.isFinite(heat)?cl(heat,0,1):0;if(hv>D.GLOW_MIN){let ct=0;try{ct=Number.isFinite(S.gm.ct)?S.gm.ct:0}catch(e){}
+  const gw=W.GLW&&GLW.A[0]>0?GLW.A[0]:0,hv=Math.max(Number.isFinite(heat)?cl(heat,0,1):0,gw);if(hv>D.GLOW_MIN){let ct=0;try{ct=Number.isFinite(S.gm.ct)?S.gm.ct:0}catch(e){}if(W.GLW&&GLW.TE[0]>ct)ct=GLW.TE[0];
    const u=cl((ct-D.GLOW_LO_C)/(D.GLOW_HI_C-D.GLOW_LO_C),0,1),j=Math.round((D.GLOW_IR0+u*(1-D.GLOW_IR0))*63)*3,g=GMACH.gu;g[0]=GMACH.IR[j];g[1]=GMACH.IR[j+1];g[2]=GMACH.IR[j+2];
    GMACH.gf.uniforms.uAmt=hv;H.filters=GMACH.gfa}else H.filters=null},
  // a gép kirajzolása a Pixi-nézetbe és a kivágás beillesztése a világ-pufferbe (OUTL hívja: m a gép mátrixa, T a körvonal, b* a kivágás)
@@ -133,13 +153,14 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const al=W.SUSPB?SUSPB.alpha():0,bd=GMACH.bd;if(al){const px=SUSPB.piv(),py=SUSPB.pivY();bd.position.set(px,py);bd.pivot.set(px,py);bd.rotation=al}else{bd.position.set(0,0);bd.pivot.set(0,0);bd.rotation=0}
   GMACH.hull.position.set(0,-LF);
   // test: színezés a páncélszint szerint, kosz, körvonal (képpontban T, a gép rendszerében T/s)
-  let hl=0,hf=0;try{hl=S.u.h|0;hf=o.ht!=null?o.ht|0:S.u.f|0}catch(e){}GMACH.body.tint=D.BODY_TINT[cl(hl,0,9)];
+  let hl=0,hf=0;try{hl=S.u.h|0;hf=o.ht!=null?o.ht|0:S.u.f|0}catch(e){}const LV=W.LVT;if(LV){LV.upd((o.ts||0)/1000,hf);GMACH.lvTex()}GMACH.body.tint=LV?(GMACH.T.bodyL&&GMACH.T.bodyL.rc?0xffffff:LV.mul[1]):D.BODY_TINT[cl(hl,0,9)];
+  /* v7.25.1: szintfény és hőizzás a testen (ADD) */{const a=LV?LV.a[1]:0,b=GMACH.bad;b.visible=a>.01;if(b.visible){b.tint=LV.add[1];b.alpha=a}const g=W.GLW?GLW.A[1]:0,q=GMACH.bgl;q.visible=g>0;if(q.visible){q.tint=GLW.hex(1);q.alpha=g}}
   const dv=W.HMUD&&Number.isFinite(HMUD.v)?HMUD.v:0;GMACH.dirt.alpha=cl(dv,0,1)*D.DIRT_MAX;GMACH.dirt.visible=GMACH.dirt.alpha>.01;
   const sc=Math.hypot(m.a,m.b)||1,q=(Number.isFinite(T)?T:1.5)/sc;
   for(let i=0;i<GMACH.ol.length;i++){const d=i%D.OUTL_DIRS,an=Math.PI/4+d*Math.PI/2;GMACH.ol[i].position.set(D.BODY_X0+Math.cos(an)*q,D.BODY_Y0+Math.sin(an)*q)}
   GMACH.headUpd(o.stroke,hf,o.heat);
   // lánctalp + behúzás (a C2D vágótéglalapja)
-  const tr=GMACH.tr,ok=GMACH.tracks(trk),dk=cl(dep*D.CLIP_DK,0,1);tr.visible=ok&&dk<1;GMACH.ti.position.set(0,-dep);
+  const tr=GMACH.tr,ok=GMACH.tracks(trk),dk=cl(dep*D.CLIP_DK,0,1);GMACH.trkTint();tr.visible=ok&&dk<1;GMACH.ti.position.set(0,-dep);
   if(dep>0){const mg=GMACH.mg;mg.position.set(D.CLIP_X0,D.CLIP_Y0+D.CLIP_DY*dk);mg.scale.set(D.CLIP_W,D.CLIP_H);tr.mask=mg;mg.visible=true}else{tr.mask=null;GMACH.mg.visible=false}
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
@@ -154,7 +175,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
 /* v7.14: a festett páncél színpárja a páncélszinthez (a fordulási 3D modellnek és az elölnézetnek) – a megszűnt js/c2dmach.js-ből; szintenként egyszer készül.
    GMACH.cur: a legutóbbi képkocka gépképe (2 = Pixi-festett, 0 = régi rajz); az index.html OUTL írja. */
 GMACH.cur=0;GMACH.PAL=[];
-GMACH.pal=function(hl){const i=Math.max(0,Math.min(9,hl|0));let p=GMACH.PAL[i];if(p)return p;if(!D||!D.BODY_TINT||!D.T3_PAL)return null;const t=D.BODY_TINT[i],
+GMACH.pal=function(hl){const i=Math.max(0,Math.min(9,hl|0));let p=GMACH.PAL[i];if(p)return p;if(!D||!D.BODY_TINT||!D.T3_PAL)return null;const t=W.LVCOL?W.LVCOL.MAT[i].mul:D.BODY_TINT[i],
  m=c=>{const v=parseInt(c.slice(1),16),r=(v>>16&255)*(t>>16&255)/255,g=(v>>8&255)*(t>>8&255)/255,b=(v&255)*(t&255)/255;return'#'+((1<<24)|(r<<16)|(g<<8)|(b|0)).toString(16).slice(1)};
  p=GMACH.PAL[i]=[m(D.T3_PAL[0]),m(D.T3_PAL[1])];return p};
 W.GMACH=GMACH;

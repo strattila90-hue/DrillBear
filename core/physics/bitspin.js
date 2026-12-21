@@ -20,7 +20,7 @@ const SPIN={
  vc(){return X.fin(SPIN.om*K.BIT_R_M,0)},
  reset(){SPIN.om=0;SPIN.th=0;SPIN.acc=0;SPIN.ph=0;SPIN.blur=0;SPIN.adv=0;SPIN.d=0},
  // egy fix lépés: rpm – a hajtás célfordulata (1/min)
- step(dt,rpm){if(!(dt>0)||!Number.isFinite(dt))return;const t=SPIN.omega(rpm),tau=Math.max(K.BIT_SPIN_TAU_S,1e-3);
+ step(dt,rpm){if(!(dt>0)||!Number.isFinite(dt))return;const t=SPIN.omega(rpm),/* v7.25.1: kifutás (a hajtás elenged) lassabb, mint a felpörgés */tau=Math.max(t<SPIN.om&&K.BIT_SPIN_TAU_DOWN_S>0?K.BIT_SPIN_TAU_DOWN_S:K.BIT_SPIN_TAU_S,1e-3);
   SPIN.om=X.clamp(X.fin(SPIN.om+(t-SPIN.om)*dt/(tau+dt),0),0,SPIN.omega(K.BIT_RPM_MAX));
   const th=SPIN.th+SPIN.om*dt;SPIN.th=X.fin(th-TAU*Math.floor(th/TAU),0)},
  // valós idő -> fix lépések; visszaadja a lefutott lépések számát

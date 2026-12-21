@@ -30,7 +30,8 @@ const trace=sb=>{const R=vm.runInContext,out={};
 // v7.04 (b82ee2c) – ugyanezzel a trace()-szel, a régi kóddal számolva
 /* v7.18: a járatfal kiálló párkányai (HTEX.wall) a világhoz rögzítve sorsolódnak – a 'tun' sorozatban csak a párkány-blokkok
    (LEDGE_C + fillRect + RIM + fillRect) változtak (86 -> 85 párkány); nélkülük a sorozat azonos a v7.04-gyel: GOLD_TUN_NOLEDGE (5228 hívás) */
-const GOLD={arm:'2a867f7c9e29a0ee:3144',stra:'dd7d30e2c55ab302:2288',tun:'6475bc3a6c6c4d7c:5568'},GOLD_TUN_NOLEDGE='7b506f40e4b48713:5228';
+/* v7.25.1: a fékkar betétje a furat falánál (BORE_R) megáll – új arany a karra, a hívások száma változatlan */
+const GOLD={arm:'806bf39d2d19c69a:3144',stra:'dd7d30e2c55ab302:2288',tun:'6475bc3a6c6c4d7c:5568'},GOLD_TUN_NOLEDGE='7b506f40e4b48713:5228';
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z83) v7.05: zuhanáskori lagg – Diagnosztika-profil, noGC a zuhanás útján (v7.14: a motorválasztás megszűnt)');

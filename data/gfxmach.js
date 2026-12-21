@@ -68,6 +68,9 @@ W.GMDATA=F({
  // v7.25 (Straszi hibrid látványterve): kiereszkedő futómű (js/tbm.js legs). A két lánctalp-egység felett sárvédő lemez, rajta rácsos futómű-váz
  // egy darabban; a hidraulikus lábak (a középső is, amely a két egység közötti rés fölé esik) a váz felső övére, talpbakra ülnek; a váz két végén takarólemez.
  // y a hajótest-rendszerben (+ TBM.L); minden a test és a lánctalp körvonalán belül marad – csak rajz, az ütközés és a járat-körvonal nem változik.
+ /* v7.25.1: a furat sugara (a behúzott gép burkolója, |y| ennyin belül) és a falnak feszülő tolólap legnagyobb kitolása:
+    1,55 (henger) + 0,28 + 0,28 (lap) + 0,07 (a lap billegése) = 2,18 m < 2,2 m */
+ BORE_R:2.2,PUSH_EXT_MAX:.28,
  LEG_X:[-9.7,-6.5,-3.3],
  TRK_TOP:1.1,                // a lánctalp teteje (TRK_CY 1,55 − sugár 0,45)
  BODY_BOT:1.8,               // a festett test alja: a váz felső öve ennél nem lehet feljebb (behúzás közben a váz lapul)

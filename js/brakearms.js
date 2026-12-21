@@ -12,6 +12,7 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
 const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek érintkezési pontjai (képpont) és irányai: x, y, kifelé x/y, tengely x/y */,
  // a, a gép hossztengelye menti hely (méter, a faroktól az orr felé negatív), b: oldal
  AT:[-2.2,-5.6],
+ PAD_OUT:.2,// a betét + a fogak kinyúlása a teleszkóp végén túl (bt + 0,08 m)
  // rácsszárnyak helye a tengely mentén (a farok felé, a test szélén)
  FIN:[-7.6,-9.4],
  upd(dt){const n=W.NET,t=n?cl(n.bk*1.15,0,1):0;ARM.pe=ARM.e;ARM.e+=(t-ARM.e)*Math.min(1,dt*9);
@@ -40,7 +41,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
     x.restore();ARM.pin(x,r,pxm(.06,K));ARM.pin(x,b2,pxm(.06,K))}
    // ---- 2. fokozat: futómű-típusú kitámasztók ----
    if(e>.03)for(let ai=0;ai<ARM.AT.length;ai++){const a0=ARM.AT[ai],
-          th=(8+17*e)*Math.PI/180,Lm=1.0+.7*e-ab*.05*e,bb=1.5,
+          th=(8+17*e)*Math.PI/180,bb=1.5,/* v7.25.1: a betét fogai a furat falánál (BORE_R) állnak meg, azon túl nem nyúlnak */Lm=Math.min(1.0+.7*e-ab*.05*e,((W.GMDATA&&GMDATA.BORE_R>0?GMDATA.BORE_R:2.2)-bb-ARM.PAD_OUT)/Math.max(Math.sin(th),1e-3)),
           h=lw(a0,sg*bb),p=lw(a0-Lm*Math.cos(th),sg*(bb+Lm*Math.sin(th))),c=LP(h,p,.5),
           dx=p[0]-h[0],dy=p[1]-h[1],ln=Math.hypot(dx,dy)||1,nx=-dy/ln*sg,ny=dx/ln*sg,s0=lw(a0+.85,sg*1.45),mid=LP(h,p,.42),sm=LP(s0,mid,.55);
     // hidraulikus munkahenger a testtől a teleszkóp közepéig

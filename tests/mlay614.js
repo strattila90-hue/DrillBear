@@ -27,7 +27,7 @@ t('a statikus test időtől és mozgástól független (lánctalp, fúrófej, l�
  eq(A.join('\n'),B.join('\n'),nm+': a statikus menet nem függ az időtől és a mozgástól')}});
 t('a futómű minden mozgó alkatrésze a mozgó rétegben: lánctalp, futómű-lábak, csiga, tolólapok, legénység',()=>{const R=rig({L:1.1}),sb=R.sb,calls={};
  const spy=(o,k,n)=>{const f=o[k];o[k]=function(){calls[n+sb.MLAY.cur]=(calls[n+sb.MLAY.cur]||0)+1;return f.apply(this,arguments)}};
- spy(sb,'trackDraw','trk');spy(sb.TBM,'legs','legs');spy(sb.TBM,'screw','screw');spy(sb.BG,'crew','crew');spy(sb.TBM,'engine','eng');spy(sb.TBM,'post','mast');
+ spy(sb,'trackDraw','trk');spy(sb.TBM,'legs','legs');/* v7.25.1: a fő gépen a csiga helyett a darálás mechanikus rajza (GRM.draw) */if(sb.GRM)spy(sb.GRM,'draw','screw');else spy(sb.TBM,'screw','screw');spy(sb.BG,'crew','crew');spy(sb.TBM,'engine','eng');spy(sb.TBM,'post','mast');
  R.run(1);R.run(2);for(const n of ['trk','legs','screw','crew','eng','mast']){ok(!calls[n+'1'],n+': nincs a statikus rétegben');ok(calls[n+'2']>0,n+': a mozgó rétegben van')}
  const a=R.run(2,{trk:.5}),b=R.run(2,{trk:2.5});ok(a.join()!==b.join(),'a lánctalp-fázis a mozgó rétegben változik')});
 t('a régi rajz (MLAY.cur 0) változatlan: ugyanaz a sorrend, mint rétegek nélkül',()=>{const R=rig();const A=R.run(0);delete R.sb.MLAY.cur;const sv=R.sb.MLAY;R.sb.MLAY=undefined;let B;try{const x=rec();R.sb.mach(x,R.mo());B=x.L}finally{R.sb.MLAY=sv}
