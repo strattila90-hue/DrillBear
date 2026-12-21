@@ -1,5 +1,5 @@
 'use strict';
-/* v7.09 (d) → v7.10 (e) GPU-bontás (js/gpub.js + js/diag.js 'gpu' mód): 11 rajzelem (v7.19 K0: 13, +Pixi-világ, +sütött darabok), mindegyik két alapszakasz között (27 × 4 mp);
+/* v7.09 (d) → v7.10 (e) GPU-bontás (js/gpub.js + js/diag.js 'gpu' mód): 11 rajzelem (v7.19 K0: 13, +Pixi-világ, +sütött darabok; v7.23.2: 16, +3 kőzet-alszakasz), mindegyik két alapszakasz között (33 × 4 mp);
    a nyereség a két szomszéd alaphoz mérve; JS-kiugrás jelölése; drawF-szakaszok némítása néma vászonnal; a minőségállítás és a motorválasztás áll. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
@@ -8,23 +8,23 @@ const noGC=(b,w)=>{b=b.replace(/\/\*[\s\S]*?\*\//g,'').replace(/catch\(\w*\)\{\}
 const rig=()=>{const g=boot(),sb=g.sb,D=sb.DIAG;let cb=null;sb.requestAnimationFrame=f=>{cb=f;return 1};sb.cancelAnimationFrame=()=>{cb=null};
  const run=(t0,dt,n,each)=>{let ts=t0;for(let i=0;i<n;i++){const f=cb;cb=null;if(!f)return ts;f(ts);if(each)each(ts);ts+=dt}return ts};return{g,sb,D,run}};
 const SM=4000;
-t('szakaszok: 27 × 4 mp, páros = alap, páratlan = elem; off(kulcs) és dpr() csak a futó elem szakaszában; a végén minden visszaáll',()=>{
- const g=boot(),G=g.sb.GPUB;eq(G.EL.length,13);eq(G.ST.length,27);eq(G.DUR,108000);eq(g.sb.DIAG.C.DUR.gpu,G.DUR);
- for(let k=0;k<27;k+=2)eq(G.ST[k][3],-1,'alap '+k);ok(!G.off('tilt')&&G.dpr()===0,'nem fut');
- G.start();for(let k=0;k<27;k++){G.at(k*SM+10);eq(G.k,k);const e=k%2?(k-1)/2:-1;eq(G.cur(),e);for(let i=0;i<13;i++)eq(G.off(G.EL[i][0]),i===e,k+'/'+i)}
- G.at(5*SM+10);ok(G.off('rock'));G.at(23*SM+10);eq(G.dpr(),1.5);eq(g.sb.Gov.dpr(3.25),1.5);G.at(25*SM+10);eq(G.dpr(),1);eq(g.sb.Gov.dpr(3.25),1);
- G.at(1e7);eq(G.k,26);G.at(NaN);eq(G.k,26);G.stop();eq(G.on,false);eq(G.k,-1);ok(!G.off('dpr1'));eq(G.dpr(),0);eq(G.stop(),null)});
+t('szakaszok: 33 × 4 mp, páros = alap, páratlan = elem; off(kulcs) és dpr() csak a futó elem szakaszában; a végén minden visszaáll',()=>{
+ const g=boot(),G=g.sb.GPUB;eq(G.EL.length,16);eq(G.ST.length,33);eq(G.DUR,132000);eq(g.sb.DIAG.C.DUR.gpu,G.DUR);
+ for(let k=0;k<33;k+=2)eq(G.ST[k][3],-1,'alap '+k);ok(!G.off('tilt')&&G.dpr()===0,'nem fut');
+ G.start();for(let k=0;k<33;k++){G.at(k*SM+10);eq(G.k,k);const e=k%2?(k-1)/2:-1;eq(G.cur(),e);for(let i=0;i<16;i++)eq(G.off(G.EL[i][0]),i===e,k+'/'+i)}
+ G.at(5*SM+10);ok(G.off('rock'));G.at(29*SM+10);eq(G.dpr(),1.5);eq(g.sb.Gov.dpr(3.25),1.5);G.at(31*SM+10);eq(G.dpr(),1);eq(g.sb.Gov.dpr(3.25),1);
+ G.at(1e7);eq(G.k,32);G.at(NaN);eq(G.k,32);G.stop();eq(G.on,false);eq(G.k,-1);ok(!G.off('dpr1'));eq(G.dpr(),0);eq(G.stop(),null)});
 t('mérés: szomszéd-alap nyereség (a sodródás nem torzít), JS-kiugrás jelölése, átlag, p95, bemelegedés; üres és hibás bemenet',()=>{
- const g=boot(),G=g.sb.GPUB;G.start();const per=[],js=[];for(let k=0;k<27;k++){per.push(k%2?20+k-4:20+k);js.push(4)}js[7]=30;/* a 4. elem (szakasz 7) JS-kiugrás */js[8]=30;/* és utána egy alap is */
- for(let k=0;k<27;k++){G.at(k*SM);let ts=k*SM+1;G.frame(ts);G.at(k*SM+300);ts+=per[k];G.frame(ts);/* bemelegedés */
+ const g=boot(),G=g.sb.GPUB;G.start();const per=[],js=[];for(let k=0;k<33;k++){per.push(k%2?20+k-4:20+k);js.push(4)}js[7]=30;/* a 4. elem (szakasz 7) JS-kiugrás */js[8]=30;/* és utána egy alap is */
+ for(let k=0;k<33;k++){G.at(k*SM);let ts=k*SM+1;G.frame(ts);G.at(k*SM+300);ts+=per[k];G.frame(ts);/* bemelegedés */
   G.at(k*SM+900);for(let i=0;i<60;i++){ts+=per[k];G.frame(ts);G.js(js[k])}G.frame(ts+400)}
- const r=G.stop();eq(r.st.length,27);eq(r.el.length,13);for(let k=0;k<27;k++){near(r.st[k].avg,per[k],1e-9);eq(r.st[k].n,60)}
+ const r=G.stop();eq(r.st.length,33);eq(r.el.length,16);for(let k=0;k<33;k++){near(r.st[k].avg,per[k],1e-9);eq(r.st[k].n,60)}
  near(r.el[0].ref,21,1e-9,'(20+22)/2');near(r.el[0].gain,4,1e-9,'sodródó alap mellett is pontos');ok(!r.el[0].bad);
  ok(r.st[7].jsx&&r.st[8].jsx&&!r.st[6].jsx);ok(r.el[3].bad,'kiugró elem');near(r.el[4].ref,30,1e-9,'kiugró alap kimarad: csak a 10. szakasz');
- near(r.drift,26,1e-9);eq(r.bjs,4);
+ near(r.drift,32,1e-9);eq(r.bjs,4);
  const H=G.lines(r,'hu');ok(/^Alap \(a nem kiugró alapszakaszok átlaga\): /.test(H[0]));ok(/^Alapszakaszok sorban .*: 20 \/ 22 \/ 24 \/ 26 \/ 28! \/ /.test(H[1]),H[1]);
  ok(H.some(l=>/^1\. makett-homály ki: 17 ms .*szomszéd alap 21 ms · nyereség: \+4 ms$/.test(l)),H.join('\n'));ok(H.some(l=>/^4\. ég és háttér ki: .*nem értékelhető/.test(l)));
- const E=G.lines(r,'en');ok(/^Baseline \(mean/.test(E[0])&&E.some(l=>/^13\. resolution 1×: .*gain: \+4 ms/.test(l)),E.join('\n'));
+ const E=G.lines(r,'en');ok(/^Baseline \(mean/.test(E[0])&&E.some(l=>/^16\. resolution 1×: .*gain: \+4 ms/.test(l)),E.join('\n'));
  G.start();G.frame(NaN);G.js(-1);G.js(Infinity);const z=G.stop();eq(z.base,0);ok(z.el.every(s=>s.n===0&&s.gain===0&&s.bad));ok(G.lines(z,'hu').some(l=>/nincs minta/.test(l)));
  for(const f of['frame','js','at','off','warm','cur','dpr','cx'])noGC(G[f].toString(),'GPUB.'+f)});
 t('szakasz-némítás (cx): a futó elem szakaszaiban a néma vászon (rajzhívás nem jut át, a tulajdonságok és a visszatérési értékek használhatók), máshol a valódi',()=>{
@@ -48,16 +48,16 @@ t('kapcsolók a játékban: kőtömbök, makett-homály, gép-szakasz némítva 
  ok(/MOB\.due\(ts\)\)return;[^\n]*const gpq=window\.GPUB&&GPUB\.on&&window\.performance\?\(GPUB\.frame\(ts\),performance\.now\(\)\):0;/.test(h));ok(h.includes(';if(gpq)GPUB.js(performance.now()-gpq)}catch(e){'));
  for(const f of ['js/drillui.js','js/gauges.js','js/steam.js'])ok(rd(f).includes("if(W.GPUB&&GPUB.off('dash'))return;"),f);
  ok(rd('js/hd2dfx.js').includes("tOn=q>=1&&!(W.GPUB&&GPUB.off('tilt'))&&!(fx&&fx.tiltOff())")&&rd('js/hd2dfx.js').includes("const bl=tOn?HDFX.tilt0("),'v7.16: a homály a GPU-bontás és az effekt-őr kapcsolója mögött');const b=rd('js/base.js');ok(b.includes('dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}')&&b.includes("frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;"))});
-t('Diagnosztika: (e) gomb, a fúrás nézetre vár, 108 mp mérés, élő szakasz-kijelzés, jelentés-szakasz HU/EN; megszakításkor és a végén minden visszaáll',()=>{
+t('Diagnosztika: (e) gomb, a fúrás nézetre vár, 132 mp mérés, élő szakasz-kijelzés, jelentés-szakasz HU/EN; megszakításkor és a végén minden visszaáll',()=>{
  const {D,sb,run}=rig(),G=sb.GPUB;D.wvis=()=>true;ok(D.arm('gpu'));let ts=run(0,16,10);eq(D.M.ph,0,'a fúrás nézetre vár');
- ts=run(ts,16,200);eq(D.M.ph,1);eq(G.on,true);let p=D.panel('hu');ok(p.lines.some(l=>/^Szakasz 1\/27: alap/.test(l)),p.lines.join('|'));
- ts=run(ts,16,SM/16+60,x=>G.frame(x));p=D.panel('en');ok(p.lines.some(l=>/^Stage 2\/27: tilt-shift off/.test(l)),p.lines.join('|'));ok(G.off('tilt'));
- ts=run(ts,16,108000/16,x=>G.frame(x));eq(D.M.on,false);eq(G.on,false);ok(!G.off('tilt'));
- const r=D.res.gpu;ok(r&&r.gpub&&r.gpub.st.length===27&&r.gpub.el.length===13);ok(r.gpub.st.every(s=>s.n>150),'minden szakaszban van minta');
- p=D.panel('hu');ok(p.done&&p.lines.some(l=>/^Alap: /.test(l)),p.lines.join('|'));const tx=D.text(D.report(),'hu');ok(/\(e\) GPU-bontás: \d/.test(tx));ok(/— \(e\) GPU-bontás: rajzelemek kikapcsolva/.test(tx));ok(/13\. felbontás 1×: /.test(tx));
+ ts=run(ts,16,200);eq(D.M.ph,1);eq(G.on,true);let p=D.panel('hu');ok(p.lines.some(l=>/^Szakasz 1\/33: alap/.test(l)),p.lines.join('|'));
+ ts=run(ts,16,SM/16+60,x=>G.frame(x));p=D.panel('en');ok(p.lines.some(l=>/^Stage 2\/33: tilt-shift off/.test(l)),p.lines.join('|'));ok(G.off('tilt'));
+ ts=run(ts,16,132000/16,x=>G.frame(x));eq(D.M.on,false);eq(G.on,false);ok(!G.off('tilt'));
+ const r=D.res.gpu;ok(r&&r.gpub&&r.gpub.st.length===33&&r.gpub.el.length===16);ok(r.gpub.st.every(s=>s.n>150),'minden szakaszban van minta');
+ p=D.panel('hu');ok(p.done&&p.lines.some(l=>/^Alap: /.test(l)),p.lines.join('|'));const tx=D.text(D.report(),'hu');ok(/\(e\) GPU-bontás: \d/.test(tx));ok(/— \(e\) GPU-bontás: rajzelemek kikapcsolva/.test(tx));ok(/16\. felbontás 1×: /.test(tx));
  ok(/— \(e\) GPU breakdown: drawing elements switched off/.test(D.text(D.report(),'en')));
  ok(D.arm('gpu'));ts=run(ts,16,250);eq(G.on,true);G.at(5*SM+10);ok(G.off('rock'));D.cancel();eq(G.on,false);ok(!G.off('rock'));
- const s=rd('js/diag.js');ok(s.includes('data-m="gpu"'));ok(s.includes("'(e) GPU-bontás (108 mp, a fúrás nézetben)'"))});
+ const s=rd('js/diag.js');ok(s.includes('data-m="gpu"'));ok(s.includes("'(e) GPU-bontás (132 mp, a fúrás nézetben)'"))});
 t('listák: js/gpub.js az index.html-ben a js/diag.js előtt, és az sw.js gyorsítótár-listájában',()=>{
  const h=rd('index.html'),s=rd('sw.js');ok(h.includes('<script src="js/gpub.js"></script><script src="js/diag.js"></script>'));ok(s.includes("'js/gpub.js','js/diag.js',"))});
 };

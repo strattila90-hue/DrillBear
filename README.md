@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.23.2 – Measurement build for the 120 fps fall (step 1a)
+- Diagnostics, (e) GPU breakdown: the 2D work of the rock layers on top of the Pixi rock is now split into three extra stages: strata and rock blocks, glowing cracks, and set B (ledge, pockets, embedded details, tunnels) with decor. Each stage switches its part off completely, without the live fallback drawing.
+- The breakdown now takes 132 s instead of 108 s (33 stages of 4 s). The numbering of the existing stages is unchanged.
+- No gameplay change; this build is for the next phone measurement (plan: docs/TERV_zuhanas120.md).
+
 ## v7.23.1 – HOME from beyond the map edge, underground
 - HOME from underground beyond the map edge (x ±1150 m): the crane used to pull the machine straight up where it was, and the edge limit stopped it about 2 m below the surface and threw it to x 1150. Now the machine first drives back along its tunnel; the crane takes over once it is inside the edge, so it surfaces normally, and a second HOME drives home along the surface, as everywhere else.
 - No direct shaft is planned home from beyond the edge (there is no surface there).

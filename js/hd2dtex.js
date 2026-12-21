@@ -89,7 +89,7 @@ const HTEX={
  /* izzás a réteg csempéjével azonos igazítással: a rétegciklusban csak feljegyezzük (glowFill), és a sötétítés, a fények
     és a hő-tónus UTÁN rajzoljuk ki (glowFlush) – különben a rétegsávok és a sötétség elnyelnék. Előre lefoglalt helyek, nincs allokáció. */
  qn:0,qL:new Int8Array(8),qM:[null,null,null,null,null,null,null,null],qY:new Float32Array(8),qH:new Float32Array(8),qW:new Float32Array(8),
- glowFill(x,li,mtx,x0,y0,w,h){if(C.GLOW_LY.indexOf(li)<0||HTEX.qn>=8||!(h>0))return;const i=HTEX.qn++;HTEX.qL[i]=li;HTEX.qM[i]=mtx;HTEX.qY[i]=y0;HTEX.qH[i]=h;HTEX.qW[i]=w},
+ glowFill(x,li,mtx,x0,y0,w,h){if(W.GPUB&&GPUB.off('glow'))return;/* v7.23.2 (e) 1a: izzó repedések ki */if(C.GLOW_LY.indexOf(li)<0||HTEX.qn>=8||!(h>0))return;const i=HTEX.qn++;HTEX.qL[i]=li;HTEX.qM[i]=mtx;HTEX.qY[i]=y0;HTEX.qH[i]=h;HTEX.qW[i]=w},
  qd:0,
  glowFlush(x,ts){const n=HTEX.qn;if(HTEX.qd>=n)return;const g=C.GLOW_A*HTEX.pulse(ts);for(let p=0;p<C.GLOW_PASS;p++)HTEX.paint(x,HTEX.qd,n,g,'lighter');HTEX.qd=n},
  /* a föld alatti sötétítő rétegből (index.html: d2) kivágjuk a repedéseket – a láva saját fénye; utána a sor kiürül */

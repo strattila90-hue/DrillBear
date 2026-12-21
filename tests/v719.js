@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.23.1, sw drillup-v244 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.23\.1'/.test(rd('index.html')));ok(/V='drillup-v244'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.23.2, sw drillup-v245 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.23\.2'/.test(rd('index.html')));ok(/V='drillup-v245'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -186,7 +186,7 @@ t('D4: (e) GPU-bontás – „Pixi-világ ki” és „sütött darabok ki” sz
  G.start();G.at((2*k.indexOf('wch')+1)*4000+10);ok(G.off('wch')&&!G.off('pix'));G.stop();
  const ix=rd('index.html');ok(/GFX\.state==='run'&&!\(window\.GPUB&&GPUB\.off\('pix'\)\)&&!\(window\.FXG&&FXG\.wd&&FXG\.wd\('pix'\)\)/.test(ix),'a Pixi-világ feltétele');
  const wc=rd('js/wchunk.js');ok(/if\(W\.GPUB&&GPUB\.off\('wch'\)\)return false;if\(W\.FXG&&FXG\.wd&&FXG\.wd\('wch'\)\)return false;/.test(wc));ok(!/if\(W\.GPUB&&GPUB\.on\)return false/.test(wc),'nem a teljes bontás alatt');
- ok(/\(e\) GPU-bontás \(108 mp/.test(rd('js/diag.js'))&&/\(e\) GPU breakdown \(108 s/.test(rd('js/diag.js')))});
+ ok(/\(e\) GPU-bontás \(132 mp/.test(rd('js/diag.js'))&&/\(e\) GPU breakdown \(132 s/.test(rd('js/diag.js')))});
 
 /* rajzmunka-őr modell (mint a Z112-ben): alap + felgyűlt rajzmunka; 'hlp' kulcs esetén a próba alatt a rajzmunka eltűnik */
 const fxw2=()=>{const g=boot(),sb=g.sb,F=sb.FXG,S=g.T.S;S.set.fps=0;sb.DLOG.P.hz=120;F.reset();sb.DLOG.clear();return{g,sb,F}};

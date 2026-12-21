@@ -6,7 +6,8 @@
      (a túlterhelt GPU a rajzhívásokat a JS-ben várakoztatja), a szakasz „nem értékelhető” jelölést kap.
    • Elemek (GPUB.off(kulcs) a bekötési helyeken, ill. GPUB.cx(x, s) a drawF szakaszjelölőinél – a szakasz rajzhívásai egy néma vászonra mennek,
      a játéklogika közben fut): makett-homály, kőtömbök, kőzetrétegek, ég, felszín + alagutak, kibocsátás + részecskék, gép, fények,
-     műszerfal-vásznak, v7.19 K0: Pixi-világ, sütött darabok, felbontás 1,5× és 1×.
+     műszerfal-vásznak, v7.23.2 (Zuhanás 120, 1a): a kőzet-szakasz 2D munkája három részre bontva (rétegzettség + kőtömbök, izzó repedések,
+     B-készlet + díszek), v7.19 K0: Pixi-világ, sütött darabok, felbontás 1,5× és 1×.
    • A mérés alatt az automatikus minőségállítás (Gov) nem lép; a végén minden visszaáll.
    • Szakaszonként az első WARM_MS (pl. a felbontásváltás utáni átméretezés) nem minta.
    Képkockánként nincs foglalás: előre lefoglalt típusos tömbök; a néma vászon egyszer készül, a metódusnevek vizsgálata gyorsítótárazott;
@@ -34,6 +35,12 @@ const EL=Object.freeze([
  ['mach','gép ki','machine off',(1<<6)|(1<<11),0],
  ['light','fények + sötétség ki','lights + darkness off',0,0],
  ['dash','műszerfal-vásznak ki','dashboard canvases off',0,0],
+ /* v7.23.2 (docs/TERV_zuhanas120.md 1a): a kőzet-szakasz (drawF 2.) Pixi-kőzet fölötti 2D munkája részenként – teljesen ki, élő tartalékrajz nélkül.
+    strat: az A-készlet (rétegzettség STRA + kőtömbök HROCK; sütött darab vagy élő rajz); glow: az izzó repedések (HTEX: sorba vétel, kirajzolás, kivágás);
+    deco: a B-készlet (párkány, zsebek, beágyazott részletek, járatok) és tartalékai (HSLAB.cut, ORB.c2d, élő járatrajz; a HGND csak a fényhelyeket gyűjti) */
+ ['strat','rétegzettség + kőtömbök ki (sütött A-készlet vagy élő rajz)','strata + rock blocks off (baked set A or live drawing)',0,0],
+ ['glow','izzó repedések ki','glowing cracks off',0,0],
+ ['deco','B-készlet (párkány, zsebek, részletek, járatok) + díszek ki','set B (ledge, pockets, details, tunnels) + decor off',0,0],
  /* v7.19 K0 D4: a Pixi-világ (render + beillesztés a világpufferbe) és a sütött darabok (js/wchunk.js) külön szakaszban.
     A 'pix' alatt a Canvas2D rajzolja a kőzetet, és a sütött darabok sem futnak (a darabok a Pixi-kőzetre kerülnek) – a 'wch' alatt a Pixi fut, a darabok helyett élő rajz */
  ['pix','Pixi-világ ki (render + beillesztés; a 2D rajzol, darabok nélkül)','Pixi world off (render + composite; 2D draws, no chunks)',0,0],

@@ -114,4 +114,24 @@ t('a régi hiba utáni állapotból (x 1150, 2 m) és a szélen belülről (x 60
 t('a szél-jelző nem ragad be: más parancs vagy zuhanás törli, a csörlőt nem indítja',()=>{
  const g=boot(),S=g.T.S,V=g.sb.VOL;S.x=2092;S.depth=53;S.tr=[['D',53],['R',2092]];S.fuel=1e5;g.engineOn();g.frames(2);g.T.go('H');eq(V.he,1);g.frames(3);g.T.go('idle');g.frames(2);eq(V.he,0,'megállítva törlődik');
  ok(!(g.sb.WIN&&g.sb.WIN.on()),'nem csörlőz')});
+group('Z129) v7.23.2 (Zuhanás 120, 1a): az (e) GPU-bontás kőzet-alszakaszai – rétegzettség + kőtömbök, izzó repedések, B-készlet + díszek');
+t('három új elem a műszerfal és a Pixi-világ között, HU/EN névvel; a régi szakaszok sorszáma nem változik; 33 × 4 mp',()=>{
+ const g=boot(),G=g.sb.GPUB,k=G.EL.map(e=>e[0]);eq(k.join(),'tilt,hrock,rock,sky,surf,emit,mach,light,dash,strat,glow,deco,pix,wch,dpr15,dpr1');
+ eq(G.name(k.indexOf('strat'),'hu'),'rétegzettség + kőtömbök ki (sütött A-készlet vagy élő rajz)');eq(G.name(k.indexOf('glow'),'en'),'glowing cracks off');
+ eq(G.name(k.indexOf('deco'),'en'),'set B (ledge, pockets, details, tunnels) + decor off');eq(G.DUR,132000);eq(g.sb.DIAG.C.DUR.gpu,132000);
+ for(const e of['strat','glow','deco']){const i=k.indexOf(e);eq(G.EL[i][3],0,e+': nem drawF-szakasz');eq(G.EL[i][4],0,e+': nincs felbontás-korlát')}});
+t('a játékban (Dioráma, föld alatt): a szakaszában az elem teljesen kimarad – élő tartalékrajz sem fut –, hiba nélkül; a végén minden visszaáll',()=>{
+ const g=boot({store:{du_theme:'hd2d'}}),sb=g.sb,G=sb.GPUB,S=g.T.S,vm=require('vm');S.depth=420;S.x=40;S.st='idle';g.frames(6);
+ const cnt={};const spy=(o,f,key)=>{if(!o||typeof o[f]!=='function')return null;const f0=o[f];o[f]=function(){cnt[key]=(cnt[key]||0)+1;return f0.apply(this,arguments)};return()=>{o[f]=f0}};
+ const un=[spy(sb.STRA,'draw','stra'),spy(sb.HROCK,'draw','hrock'),spy(sb.HTEX,'paint','glow'),spy(sb.HSLAB,'cut','cut')].filter(Boolean);
+ const run=n=>{for(const q in cnt)cnt[q]=0;vm.runInContext("DBG.err=''",sb);g.frames(n);return vm.runInContext('DBG.err',sb)||''};
+ let er=run(5);ok(!er,er);ok(cnt.stra>0&&cnt.hrock>0,'alapból fut a rétegzettség és a kőtömb: '+JSON.stringify(cnt));ok(cnt.cut>0,'és a vágott perem');
+ const gl0=cnt.glow||0,k=G.EL.map(e=>e[0]),at=e=>G.at((2*k.indexOf(e)+1)*4000+1500);
+ G.start();at('strat');er=run(5);ok(!er,er);eq(cnt.stra||0,0,'nincs rétegzettség');eq(cnt.hrock||0,0,'nincs kőtömb');ok(cnt.cut>0,'a B-rész fut');
+ at('glow');er=run(5);ok(!er,er);eq(cnt.glow||0,0,'nincs izzás-kirajzolás');eq(sb.HTEX.qn,0,'üres a sor');ok(cnt.stra>0,'a rétegzettség fut');
+ at('deco');er=run(5);ok(!er,er);eq(cnt.cut||0,0,'nincs vágott perem');ok(cnt.stra>0&&cnt.hrock>0,'az A-rész fut');
+ G.stop();er=run(5);ok(!er,er);ok(cnt.stra>0&&cnt.hrock>0&&cnt.cut>0,'visszaállt: '+JSON.stringify(cnt));if(gl0>0)ok(cnt.glow>0,'az izzás is');
+ un.forEach(f=>f());
+ const ix=rd('index.html');ok(ix.includes(",wchA=!!(window.GPUB&&GPUB.off('strat'))")&&ix.includes("const wchB=!!(window.GPUB&&GPUB.off('deco'))"),'a bekötési helyek');
+ ok(rd('js/hd2dtex.js').includes("glowFill(x,li,mtx,x0,y0,w,h){if(W.GPUB&&GPUB.off('glow'))return;"))});
 };
