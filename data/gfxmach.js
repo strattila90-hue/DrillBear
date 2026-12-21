@@ -64,6 +64,13 @@ W.GMDATA=F({
  DOOR_OPEN:Math.PI,          // a tetőajtók nyitási szöge festett testen: laposan a tetőre fordulnak
  DOOR_L:.9,                  // a tetőajtó hossza festett testen (m): kinyitva sem nyúlik a test bal sarkán túl (−13,05)
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
- PAD_PX:4
+ PAD_PX:4,
+ // v7.25: kiereszkedő futómű (js/tbm.js legs) – a hidraulikus lábak x-e (m), és a futómű-váz, amely a két lánctalp-egységet összeköti:
+ // a lábak a vázra ülnek (a középső is, amely a két egység közötti résbe ér). A váz a lánctalp körvonalán belül marad (y a hajótest-rendszerben, + TBM.L).
+ LEG_X:[-9.7,-6.5,-3.3],
+ FRAME_Y:1.14,               // a váz-gerenda teteje (a lánctalp teteje 1,1; a lábak alsó csuklója 1,22)
+ FRAME_H:.22,                // a gerenda magassága (< a lánctalp átmérője, 0,9)
+ FRAME_PAD:[.62,.16],        // talpbak a lábak alatt: szélesség, magasság a gerenda fölött (m)
+ FRAME_COL:['#2c3035','#5c636b','#16181b']// gerenda, felső él, körvonal (acél, mint a lábak)
 });
 })(typeof window!=='undefined'?window:globalThis);

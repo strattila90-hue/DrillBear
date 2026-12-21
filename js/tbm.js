@@ -20,14 +20,18 @@ const TBM={u:1,cu:1,lt:0,
   const u0=TBM.u;TBM.u+=(tg-TBM.u)*Math.min(1,dt*1.6);if(Math.abs(tg-TBM.u)<.002)TBM.u=tg;
   if(o.main){const e=TBM.u*TBM.u*(3-2*TBM.u);TBM.L=e*TBM.LIFT;TBM.snd(tg,u0,TBM.u)}return TBM.u},
  // a felszínen a futómű hidraulikusan kiereszkedik: a test ennyivel (m) emelkedik a lánctalp fölé
- LIFT:1.6,L:0,tg0:-1,mv:0,
+ LIFT:1.6,L:0,tg0:-1,mv:0,LX:[-9.7,-6.5,-3.3],/* tartalék, ha nincs data/gfxmach.js */
  // hidraulika-hangok: indításkor szelepnyitás-sziszegés + szivattyú-búgás (kinyitáskor emelkedő, behúzáskor ereszkedő), a végén reteszelő csattanás
  snd(tg,u0,u){try{const now=Date.now();if(TBM.tg0<0){TBM.tg0=tg;return}
   if(tg!==TBM.tg0){TBM.tg0=tg;if(Math.abs(tg-u)>.05){TBM.mv=1;if(typeof hiss==='function')hiss(.45);if(W.MX&&MX.hum)MX.hum(tg?48:96,tg?104:46,1.8,.11,7);if(W.MX&&MX.tone)MX.tone('sine',tg?180:260,tg?260:150,.5,.05,900,.15)}}
   else if(TBM.mv&&u===tg){TBM.mv=0;if(typeof clank==='function')clank(.5);if(typeof hiss==='function')setTimeout(()=>{try{hiss(.22)}catch(e){}},120)}}catch(e){}},
  // a kiereszkedő futómű hidraulikus lábai (a test koordinátáiban; L = kiemelés m-ben)
- legs(x,o,L){if(!(L>.01))return;const ts=o.ts||0;
-  for(const lx of[-9.7,-6.5,-3.3]){const top=1.62,bot=1.22+L;if(bot<=top+.05)continue;const bl=Math.min(.7,(bot-top)*.5);
+ legs(x,o,L){if(!(L>.01))return;const ts=o.ts||0,G=W.GMDATA;
+  /* v7.25: futómű-váz – a két lánctalp-egységet összeköti, a lábak (a középső is) erre a vázra ülnek; csak rajz, a körvonal és az ütközés nem változik */
+  if(G&&G.LEG_X){const U=W.TRK&&TRK.units?TRK.units():null;if(U&&U.length){const C=G.FRAME_COL,fy=G.FRAME_Y+L,a=U[0][0],b=U[U.length-1][1],pw=G.FRAME_PAD[0],ph=G.FRAME_PAD[1];
+   x.fillStyle=C[2];x.fillRect(a-.03,fy-.03,b-a+.06,G.FRAME_H+.06);x.fillStyle=C[0];x.fillRect(a,fy,b-a,G.FRAME_H);x.fillStyle=C[1];x.fillRect(a,fy,b-a,.05);
+   for(let i=0;i<G.LEG_X.length;i++){const lx=G.LEG_X[i];x.fillStyle=C[2];x.fillRect(lx-pw/2-.03,fy-ph-.03,pw+.06,ph+.06);x.fillStyle=C[0];x.fillRect(lx-pw/2,fy-ph,pw,ph);x.fillStyle=C[1];x.fillRect(lx-pw/2,fy-ph,pw,.04)}}}
+  const LX=G&&G.LEG_X||TBM.LX;for(let li=0;li<LX.length;li++){const lx=LX[li];const top=1.62,bot=1.22+L;if(bot<=top+.05)continue;const bl=Math.min(.7,(bot-top)*.5);
    // csuklós felső tartó a hajótesten
    x.fillStyle='#2a2d32';x.beginPath();if(x.roundRect)x.roundRect(lx-.34,top-.12,.68,.26,.06);else x.rect(lx-.34,top-.12,.68,.26);x.fill();
    // henger (barrel) + krómozott dugattyúrúd

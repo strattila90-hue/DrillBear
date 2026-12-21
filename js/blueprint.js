@@ -33,10 +33,10 @@ const trs=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 function svg(){const D=W.WSDATA,B=W.BPD;if(!D||!B)return'';const st=B.st(BP.sel),f=v=>v.toFixed(1),X=B.vx,Y=B.vy,m=B.vx(1)-B.vx(0),keys=BP.keys();
  let s=`<svg viewBox="0 0 ${D.VB_W} ${f(B.vh())}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" onclick="BP.hit(event)" role="img" aria-label="${L('A gép szerkezeti rajza','Machine structure drawing')}">`;
  const bar=(k,x0,x1,y,v)=>`<g class="lvl${sel(k)}" style="--c:${pc(k,'#fff')}"><rect class="lb" x="${f(X(x0))}" y="${f(Y(y))}" width="${f(X(x1)-X(x0))}" height="${f(m*.16)}" rx="1.5"/><rect class="lf" x="${f(X(x0))}" y="${f(Y(y))}" width="${f((X(x1)-X(x0))*Math.max(0,Math.min(1,v||0)))}" height="${f(m*.16)}" rx="1.5"/></g>`;
- const G=D.GEN;s+=bar('t',-13.1,-10.75,2.04,st.fuel)+bar('c',-9.9,-7.25,2.04,st.cargo);if(W.GN&&GN[S.u.g]&&GN[S.u.g][4])s+=bar('g',G[0]+.2,G[0]+G[2]-.2,G[1]+G[3]-.34,st.gen);
+ const hasG=!!(W.GN&&GN[S.u.g]&&GN[S.u.g][4]),bv={t:st.fuel,c:st.cargo,g:st.gen};for(const b of D.BARS)if(b[0]!=='g'||hasG)s+=bar(b[0],b[1],b[2],b[3],bv[b[0]]);
  // kopásjelek: hiányzó vágóélek a fúrófejen, ritkuló láncszemek a lánctalpon
  if(st.hw>=D.WEAR_MARK){const H=D.HEAD,x0=H[0]+.15,x1=H[0]+H[2],n=1+Math.min(3,Math.floor((st.hw-D.WEAR_MARK)/15));for(let i=0;i<n;i++){const t=.3+i*.18,sg=i%2?1:-1,x=x0+(x1-x0)*t,y=sg*1.85*(1-t);s+=`<rect class="wm" x="${f(X(x)-m*.14)}" y="${f(Y(y)-m*.14)}" width="${f(m*.28)}" height="${f(m*.28)}" transform="rotate(35 ${f(X(x))} ${f(Y(y))})"/>`}}
- if(st.tk>=D.WEAR_MARK){const cy=D.TRK_CY+D.TRK_DROP-D.TRK_R,n=1+Math.min(2,Math.floor((st.tk-D.WEAR_MARK)/20));for(const u of D.TRK_UNITS)for(let i=0;i<n;i++){const x=u[0]+(u[1]-u[0])*(.25+i*.3);s+=`<rect class="wm" x="${f(X(x))}" y="${f(Y(cy)-m*.12)}" width="${f(m*.38)}" height="${f(m*.24)}"/>`}}
+ if(st.tk>=D.WEAR_MARK){const gq=B.geo(),cy=gq.cy-gq.r,n=1+Math.min(2,Math.floor((st.tk-D.WEAR_MARK)/20));for(const u of gq.units)for(let i=0;i<n;i++){const x=u[0]+(u[1]-u[0])*(.25+i*.3);s+=`<rect class="wm" x="${f(X(x))}" y="${f(Y(cy)-m*.12)}" width="${f(m*.38)}" height="${f(m*.24)}"/>`}}
  // sérülésjelek a géptesten: minden megkezdett DMG_STEP % egy repedés
  if(st.hp<99.5){const n=Math.min(D.DMG_MAX,Math.ceil((100-st.hp)/D.DMG_STEP));let d='';for(let i=0;i<n;i++){const a=D.DMG_AT[i],x=X(a[0]),y=Y(a[1]);d+=`M${f(x-7)} ${f(y-6)}l4 4l-3 3l5 2l-2 4l4 3`}s+=`<path class="dmg" d="${d}"/>`}
  // számozott csapok: a szám = a modulsor száma; egy közös találati kezelő (BP.hit) a legközelebbit választja
@@ -51,7 +51,6 @@ function svc(){const b=base(),d=calc(),dis=b?'':'disabled',pc=v=>Math.max(0,Math
  h+=`<div class="card wsS">`+row('{i:fuel}',`Tankolás <small class="mu">(${d.f.n}, ${ft(d.f.p*(W.SRF?SRF.disc('fu'):1))}/kg)</small>`,`${fk(S.fuel)} / ${fk(tank())}`,S.fuel/tank()*100,`<button class="du-btn du-btn--secondary b g" ${dis} onclick="fill(.25)">+25%</button><button class="du-btn du-btn--primary b" ${dis} onclick="fill(1)">Tele</button>`);
  if(W.GEN){const g=GN[S.u.g],f=F[g[3]];if(g[4])h+=row('{i:bolt}',`Generátor <small class="mu">(${f.n}, ${ft(f.p)}/kg)</small>`,`${fk(S.gf)} / ${fk(g[4])}`,S.gf/g[4]*100,`<button class="du-btn du-btn--secondary b g" ${dis} onclick="GEN.fill(.25)">+25%</button><button class="du-btn du-btn--primary b" ${dis} onclick="GEN.fill(1)">Tele</button>`)}
  return h+row('{i:wrench}','Páncél',`${nf(S.hp,1)}%`,S.hp,`<button class="du-btn du-btn--primary b" ${b&&S.hp<100?'':'disabled'} onclick="repair()">Javítás – ${ft(BP.armC())}</button>`)+'</div>'}
-const pips=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s class="${n<=i?'on':''}${n===i?' cur':''}"></s>`;return o};
 const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)}</b> {i:arr} <b style="color:var(--c)">${nf(b)}</b> ${u}${d>0?` <span class="ok">(+${nf(d)}${p!==null?' · +'+p+'%':''})</span>`:''}`};
 // összevető tábla: a p.st() „ · ”-tal tagolt értékeit a p.lab címkékkel párosítja
 const vals=(p,e)=>String(p.st(e)).split(' · ');
@@ -105,19 +104,26 @@ BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g
  if(BP.sub==='f')return body(BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join(''));
  if(BP.sub==='m')return body(BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join(''));
  const keys=BP.keys(),tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),p=BP.part(BP.sel),n=keys.indexOf(p.k)+1;
- const chip=(q,k,li,lm)=>`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}"><b>${ic(PIC[q.k]||'gear')}<i class="bpn">${k+1}</i></b><span>${q.s}</span><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></button>`;
- let chips=BP.parts.map((q,k)=>chip(q,k,S.u[q.k]||0,q.t().length-1)).join('');if(W.TRK){const o=TRK.st();chips+=chip(BP.trk,BP.parts.length,o.m,TRK.MAT.length-1)}
+ /* v7.25: modul-kártya – szám, sík ikon (data/wscards.js), fő érték, név, szint és szintsáv, állapot % (a meghajtásnak nincs: nincs kitalált százalék) */
+ const C=W.WSCARDS,en=L(0,1),fv=(u,v)=>u==='kg'?fk(v):nf(v)+' '+u;
+ const chip=(q,k,li,lm,val,stp)=>{const sl=C&&C.ST[q.k]?C.ST[q.k][en]:'';return`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}${stp!=null?' – '+stp+'% '+sl:''}"><span class="bpk"><i class="bpn">${k+1}</i><em class="bpv">${val}</em></span><svg class="bpi" viewBox="1 3 30 26" aria-hidden="true">${C?C.ICON[q.k]||'':''}</svg><span class="bpnm2">${q.s}</span><span class="bplv"><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></span><small class="bpst">${stp!=null?`<span class="bpsv">${stp}%</span> ${sl}`:'&nbsp;'}</small></button>`};
+ const pv=q=>{const t=q.t(),i=S.u[q.k]||0;let v='';try{v=fv(q.u,q.v(t[i]))}catch(e){}let c=null;try{const d=q.cond&&q.cond();if(d&&Number.isFinite(d.p))c=Math.round(Math.max(0,Math.min(100,d.p)))}catch(e){}return chip(q,BP.parts.indexOf(q),i,t.length-1,v,c)};
+ let chips=BP.parts.map(pv).join('');if(W.TRK){const o=TRK.st();let w=0;try{w=W.WEAR?Math.round(Math.max(0,Math.min(100,WEAR.tk()))):0}catch(e){}chips+=chip(BP.trk,BP.parts.length,o.m,TRK.MAT.length-1,'+'+Math.round((TRK.spd()-1)*100)+'% '+L('seb.','spd'),w)}
  if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);/* a vásznak a beillesztés után festődnek */
  const draw=`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}"><canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${svg()}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`;
  return body(`<div class="bpg"><div class="bpL">${draw}<div class="bpcs">${chips}</div></div>${p.k==='l'?trkPanel(n,b):partPanel(p,n,b)}</div>`,'wsG')};
-const head=(p,n,lvl,pp,btn)=>`<div class="bph"><div class="bphL"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${lvl}</span><div class="bpp">${pp}</div></div>${btn}</div>`;
+/* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
+BP.dx=false;
+const head=(p,n,lvl,btn)=>`<div class="bph"><div class="bphL"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${lvl}</span></div>${btn}</div>`;
 const upBtn=(on,fn,lab,price)=>`<button class="du-btn du-btn--primary b bpbuy" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?`<small>${ft(price)}</small>`:''}</span></button>`;
 const maxB=()=>`<div class="bpmax ok"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
+const det=h=>`<details class="bpx"${BP.dx?' open':''} ontoggle="BP.dx=this.open"><summary>${L('Részletek','Details')}</summary>${h}</details>`;
+const lvt=(i,mx,nx)=>L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)+(nx?` {i:arr} <em class="nx">${i+2}/${mx+1}</em>`:'');
 function partPanel(p,n,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,cd=p.cond?p.cond():null;
  const btn=nx?upBtn(b&&S.cash>=price,'BP.buy()',L('Fejlesztés','Upgrade'),price):maxB();
  const why=nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';
- return`<div class="bpd" style="--c:${p.c}">${head(p,n,L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`),pips(i,mx),btn)}${cmpTable(p,t[i],nx)}${cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:''}${why}<div class="mu bpfx">${p.fx}</div></div>`}
-/* a lánctalp panelje: a következő anyag (js/tracks.js MAT), kopás és felújítás (js/wear.js); a kinézet és a kovácsolás a Lánctalp fülön marad */
+ return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(i,mx,nx),btn)}${why}${det(cmpTable(p,t[i],nx)+(cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'')+`<div class="mu bpfx">${p.fx}</div>`)}</div>`}
+/* a lánctalp sora: a következő anyag (js/tracks.js MAT), kopás és felújítás (js/wear.js); a kinézet és a kovácsolás a Lánctalp fülön marad */
 function trkPanel(n,b){const o=TRK.st(),M=TRK.MAT,m=M[o.m],ni=o.m+1,q=M[ni]&&!(M[ni].ash&&!o.ash)?M[ni]:null,own=!!q&&o.own.includes(ni),price=q?Math.round(q.p*TRK.disc()):0,
   w=W.WEAR?Math.max(0,Math.min(100,WEAR.tk())):0,wc=W.WEAR?WEAR.cost():0,P=v=>Math.round(v*100),p=BP.trk;
  const row=(l,a,c)=>`<tr><td>${l}</td><td>${a}</td>${q?`<td class="nx">${c}</td>`:''}</tr>`;
@@ -126,7 +132,7 @@ function trkPanel(n,b){const o=TRK.st(),M=TRK.MAT,m=M[o.m],ni=o.m+1,q=M[ni]&&!(M
   row(L('Sebesség','Speed'),'+'+Math.round((TRK.spd()-1)*100)+'%',q?'+'+P(q.sp-1)+'%':'')+row(L('Hőtűrés','Heat tolerance'),TRK.heat()+' °C',q?q.heat+' °C':'')+'</table>';
  const btn=q?(own?upBtn(b,`TRK.buy(${ni})`,L('Felszerel','Fit'),null):upBtn(b&&S.cash>=price,`TRK.buy(${ni})`,L('Fejlesztés','Upgrade'),price)):maxB();
  const fix=w>0?`<button class="du-btn du-btn--secondary b bpfix" ${b&&S.cash>=wc?'':'disabled'} onclick="WEAR.repair();view()">${ic('wrench')}${L('Felújítás','Refurbish')} – ${ft(wc)}</button>`:'';
- return`<div class="bpd" style="--c:${p.c}">${head(p,n,L(`${o.m+1}/${M.length}. szint`,`Level ${o.m+1}/${M.length}`),pips(o.m,M.length-1),btn)}${tb}<div class="bpcd${fix?' fx':''}"><span>${L('Lánctalp kopása','Track wear')}</span><b>${Math.round(w)}%</b><div class="bar bpb"><i style="width:${w}%"></i></div>${fix}</div>${q&&!b?`<div class="mu bad bpm">${L('Cserélni csak a bázison lehet.','Swapping only at base.')}</div>`:''}<div class="mu bpfx">${L('Kinézet, festés és kovácsolás:','Look, paint and forging:')} <button class="du-btn du-btn--secondary du-btn--compact bplk" onclick="BP.tab('l')">${ic('track')}${L('Lánctalp fül','Tracks tab')}</button></div></div>`}
+ return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(o.m,M.length-1,q),btn)}${q&&!b?`<div class="mu bad bpm">${L('Cserélni csak a bázison lehet.','Swapping only at base.')}</div>`:''}${det(tb+`<div class="bpcd${fix?' fx':''}"><span>${L('Lánctalp kopása','Track wear')}</span><b>${Math.round(w)}%</b><div class="bar bpb"><i style="width:${w}%"></i></div>${fix}</div><div class="mu bpfx">${L('Kinézet, festés és kovácsolás:','Look, paint and forging:')} <button class="du-btn du-btn--secondary du-btn--compact bplk" onclick="BP.tab('l')">${ic('track')}${L('Lánctalp fül','Tracks tab')}</button></div>`)}</div>`}
 const st=document.createElement('style');st.textContent=`
 .wsT{display:flex;gap:4px;margin:-4px 0 10px;border-bottom:1px solid #4a3a28}.wsT button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9a585;font:700 14px var(--hd-font);padding:10px 4px 8px;cursor:pointer}.wsT button.on{color:#ffc65a;border-bottom-color:#ffb02e}
 .bpw{position:relative;border-radius:12px;padding:10px;margin-bottom:8px;background:
@@ -195,31 +201,42 @@ const st=document.createElement('style');st.textContent=`
 #v.wsv .bpbox .wm{fill:#0c1116;stroke:#3a2416;stroke-width:.8}
 #v.wsv .bpbox .lvl .lb{fill:rgba(255,255,255,.07);stroke:var(--c);stroke-opacity:.35;stroke-width:.6}#v.wsv .bpbox .lvl .lf{fill:var(--c);opacity:.5}#v.wsv .bpbox .lvl.sel .lf{opacity:.95}
 #v.wsv .bpo{right:14px;bottom:13px;min-width:0;width:auto;padding:2px 7px;z-index:2}#v.wsv .bpo .bps{width:100%}
-/* modulsor: hét egység egy sorban (ikon, szám, szint) – a név a részletpanelen és a felolvasóban (aria-label); a többi hely a rajzé */
-#v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}
-#v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 2px;text-align:center}
-#v.wsv .wsG .bpc b{position:relative;width:26px;height:26px;grid-row:auto}#v.wsv .wsG .bpc b .icn{width:16px;height:16px}
-#v.wsv .wsG .bpc .bpn{position:absolute;left:-6px;top:-6px;min-width:15px;height:15px;border-radius:8px;background:#12171c;color:var(--c);font:700 12px/15px var(--font-mono,monospace);font-style:normal;box-shadow:inset 0 0 0 1px var(--c)}
+/* v7.25 kártyasor: telefonon 4 + 3 kártya két sorban, széles képernyőn mind a 7 egy sorban; sík ikon, szám, fő érték, név, szintsáv, állapot % */
+#v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0}
+@media (min-width:600px){#v.wsv .wsG .bpcs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+#v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:44px;height:auto;padding:3px 5px;text-align:left;white-space:nowrap;overflow:hidden;
+ border:1.5px solid color-mix(in srgb,var(--c) 55%,#3a3128)!important;background:linear-gradient(170deg,#262019,#16120f)!important}
+#v.wsv .wsG .bpk{display:flex;align-items:center;gap:4px;min-width:0}
+#v.wsv .wsG .bpn{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 12px/1 var(--font-mono,monospace);font-style:normal;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+#v.wsv .wsG .bpv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;font:600 12px/1.2 var(--ui-font,system-ui);font-style:normal;color:#d9ccb4}
+/* az ikon kitölti a kártya szélességét (Straszi kérése) */
+#v.wsv .wsG .bpi{display:block;width:100%;height:auto;max-height:64px;margin:2px 0}
+#v.wsv .wsG .bpnm2{display:block;overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 var(--hd-font);color:#efe3cc;text-align:center}
+#v.wsv .wsG .bplv{display:flex;align-items:center;gap:4px}#v.wsv .wsG .bpc small.lvn{flex:none;margin:0;font-size:12px;line-height:1.2;opacity:.85}
+#v.wsv .wsG .bpc small.bpdt{flex:1;display:flex;gap:1px;margin:0;opacity:1}#v.wsv .wsG .bpdt s{flex:1;height:4px;border-radius:1px;background:#3a3128}#v.wsv .wsG .bpdt s.on{background:var(--c)}
+#v.wsv .wsG .bpc small.bpst{margin:0;font-size:12px;line-height:1.2;opacity:.85;text-align:center;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpsv{color:var(--c);font-weight:700}
+#v.wsv .wsG .bpc.sel .lvn,#v.wsv .wsG .bpc .lvn{background:none;color:#e9dcc0;padding:0;font:700 12px/1.2 var(--font-mono,monospace)}
+/* a ui/components.css .du-tile.sel (rétegen kívüli) borostyán kerete helyett a modul színe – ez a stílus a LAYER() rétegében van, ezért !important */
+#v.wsv .wsG .bpc.sel{border-color:var(--c)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,#262019),#16120f)!important;box-shadow:0 0 0 1px var(--c) inset,0 0 12px color-mix(in srgb,var(--c) 55%,transparent)!important}
 #v.wsv .wsG .bpc.sel .bpn{background:var(--c);color:#14100a}
-#v.wsv .wsG .bpc>span,#v.wsv .wsG .bpc small.bpdt{display:none}
-#v.wsv .wsG .bpc small.lvn{margin:0;font-size:12px;line-height:1.1}
-#v.wsv .wsG .bpc.sel{box-shadow:0 0 0 1px var(--c) inset,0 0 10px color-mix(in srgb,var(--c) 40%,transparent);border-color:var(--c)}
-/* részletpanel: név, szint és a fejlesztés gomb egy sorban; Most -> Következő táblázat; állapot */
-#v.wsv .wsG .bpd{flex:none;padding:8px 10px}
-#v.wsv .bph{display:flex;align-items:center;gap:8px}#v.wsv .bphL{flex:1;min-width:0}
-#v.wsv .bphL{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}#v.wsv .bphL b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}#v.wsv .bphL>span{font-size:12px;color:#b9a585;white-space:nowrap}#v.wsv .bphL .bpp{flex-basis:100%;margin:5px 0 0}
+/* a kiválasztott modul sora: név, szint (most -> következő) és a fejlesztés gomb; a táblázat a „Részletek” lenyitóban */
+#v.wsv .wsG .bpd{flex:none;padding:7px 10px}
+#v.wsv .bph{display:flex;align-items:center;gap:8px}#v.wsv .bphL{flex:1;min-width:0;display:flex;flex-direction:column}
+#v.wsv .bphL b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c)}#v.wsv .bphL>span{font-size:12px;color:#b9a585;white-space:nowrap}#v.wsv .bphL>span .nx{color:#ffc65a;font-style:normal;font-weight:700}
 #v.wsv .bpbuy{flex:none;width:auto;min-width:112px;min-height:44px;margin:0!important;padding:5px 10px;font-size:14px;line-height:1.15}
 #v.wsv .bpbuy span{display:flex;flex-direction:column;align-items:flex-start}#v.wsv .bpbuy small{font-size:12px;font-weight:700}
 #v.wsv .bpmax{flex:none;font-size:12.5px}
-#v.wsv .wsG .bpt{font-size:12.5px;margin:4px 0 0;table-layout:fixed}#v.wsv .wsG .bpt td,#v.wsv .wsG .bpt th{padding:1px 4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpt td:first-child,#v.wsv .wsG .bpt th:first-child{width:30%}
-#v.wsv .wsG .bpcd{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:0 8px;margin-top:4px;font-size:12px}#v.wsv .wsG .bpcd .bar{grid-column:auto;grid-row:1;grid-column-start:2;height:5px}#v.wsv .wsG .bpcd b{grid-column-start:3;grid-row:1}#v.wsv .wsG .bpcd .bpfix{grid-column-start:4;grid-row:1;width:auto;margin:0!important;white-space:nowrap}#v.wsv .wsG .bpcd.fx{grid-template-columns:auto minmax(30px,1fr) auto auto}#v.wsv .wsG .bpm{margin-top:2px;font-size:12px}
+#v.wsv .bpx{margin-top:4px}#v.wsv .bpx>summary{min-height:32px;display:flex;align-items:center;gap:6px;cursor:pointer;color:#e9c98a;font-size:13px;list-style:none}#v.wsv .bpx>summary::-webkit-details-marker{display:none}
+#v.wsv .bpx>summary::before{content:'';width:10px;height:10px;background:var(--accent,#e9c98a);-webkit-mask:var(--mask-caret) center/contain no-repeat;mask:var(--mask-caret) center/contain no-repeat;transition:transform .2s}#v.wsv .bpx[open]>summary::before{transform:rotate(90deg)}
+#v.wsv .wsG .bpt{font-size:12.5px;margin:2px 0 0;table-layout:fixed}#v.wsv .wsG .bpt td,#v.wsv .wsG .bpt th{padding:2px 4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v.wsv .wsG .bpt td:first-child,#v.wsv .wsG .bpt th:first-child{width:30%}
+#v.wsv .wsG .bpcd{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:0 8px;margin-top:4px;font-size:12px}#v.wsv .wsG .bpcd .bar{grid-row:1;grid-column-start:2;height:5px}#v.wsv .wsG .bpcd b{grid-column-start:3;grid-row:1}#v.wsv .wsG .bpcd .bpfix{grid-column-start:4;grid-row:1;width:auto;margin:0!important;white-space:nowrap}#v.wsv .wsG .bpcd.fx{grid-template-columns:auto minmax(30px,1fr) auto auto}#v.wsv .wsG .bpm{margin-top:2px;font-size:12px}
 #v.wsv .wsG .bpfx{margin-top:4px;font-size:12px;line-height:1.3}
 #v.wsv .bpfix{min-height:44px;padding:4px 10px}
 #v.wsv .bplk{margin:0 0 0 6px!important;min-height:44px;padding:4px 10px}
 /* gyorsszerviz: egy sor, a gomb a jobb szélen */
 #v.wsv .wsQ{margin:0 0 6px;padding:4px 6px 4px 10px}#v.wsv .wsQc{font-size:12px}
 #v.wsv .wsQb{flex-direction:row;gap:6px;min-height:44px;padding:6px 10px}#v.wsv .wsQb small{font-size:12px}
-@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}}
+@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}#v.wsv .wsG .bpw{padding:20px 7px 7px}#v.wsv .wsG .bpd{padding:4px 8px}#v.wsv .bpx>summary{min-height:28px}}
 @media (min-width:900px){#v.wsv .wsG>.bpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
 `;
 (document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st);
