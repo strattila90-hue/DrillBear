@@ -19,8 +19,15 @@ W.TSTDATA=F({
  EL:F([F(['f',0,1.6,.85]),F(['top',.3,1.8,.8]),F(['body',.6,2.0,.7]),F(['frame',1.0,1.7,.6]),F(['trk',1.3,1.5,.45])]),
  // az elemek sávjai a befoglaló téglalapban: [kulcs, u0, v0, u1, v1] – elsőbbségi sorrendben, ami kimarad, a test
  BANDS:F([F(['trk',0,.82,1,1]),F(['f',.84,0,1,.82]),F(['frame',0,.7,1,.82]),F(['top',0,0,.84,.26])]),
- COL_PX:3,               // olvadáskor a kép ilyen széles oszlopokra bomlik (képpont), oszloponként saját csepp-zajjal
- DRIP_K:.45,             // a csepp-zaj súlya (0: egyenletes roskadás, 1: erős csíkok)
+ COL_PX:5,               // olvadáskor a kép ilyen széles oszlopokra bomlik (képpont), oszloponként saját csepp-zajjal
+ DRIP_K:.35,             // a csepp-zaj súlya (0: egyenletes roskadás, 1: erős csíkok)
+ NOISE_SPAN:10,           // a csepp-zaj ennyi oszloponként vált (köztük simítva) – nem csíkos, hanem hullámzó roskadás
+ NOISE_JIT:.1,           // oszloponkénti apró eltérés a simított zajon
+ TINT_A0:.16,TINT_A1:.34,// az izzás-réteg átlátszatlansága az olvadás elején és teljes olvadásnál (foltos hőtérkép, nem egyszínű)
+ HOT_BLOBS:22,           // a hőtérkép forró foltjainak száma
+ DRIP_MIN:.62,           // e zaj felett az oszlop tetejéről izzó csepp-csík fut le a tócsába
+ DRIP_A:.55,
+ PUD_W:256,PUD_H:40,     // a tócsa előre rajzolt képe (képpont): sötét kéreg, izzó mag, hűlő foltok – nem egyszínű ellipszis             // a csepp-csík legnagyobb átlátszatlansága
  SQUASH:.75,             // teljes olvadásnál az oszlop magassága ennyivel lapul
  // töredékek (28): [u0, v0, u1, v1] – gépház és kémény 6, test 6×2, fej 2, futómű-váz 4, lánctalp-egységek 2×2
  FRAG:F([
