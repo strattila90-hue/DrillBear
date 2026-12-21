@@ -53,6 +53,13 @@ W.LKDATA=F({
  SPAN_MAX:1600,     // a kimart cellák rajza: rekordonként legfeljebb ennyi sor-futam (előre lefoglalva)
  REDRAW_S:.1,       // a kimart rajz legfeljebb ilyen sűrűn épül újra (forduló közben 10 Hz, utána soha)
  CYL_A_M:[-13.4,-10.6,-7.0,-4.2,-1.4], // az 5 henger helye a test mentén (az orrtól, m); a tetőoldalon a felépítmény alatt nem látszik
+ FC_HYS:.05,        // v7.26.1: a gép arca (tükrözése) a húr ennyi vízszintes összetevőjénél vált
+ BAR_W_M:1.0,        // v7.26.1: a penge rajzolt szélessége (a külső éltől befelé; behúzva a test élét takarja) – csak rajz
+ CYL_IN_M:1.1,      // a hengerek tövének helye a test élétől befelé (m)
+ END_N:6,           // a penge lekerekített végének pontjai
+ RIVET_M:1.3,       // szegecsek távolsága
+ TOOTH_M:.4,        // a lánc fogainak távolsága
+ TOOTH_H_M:.2,      // a fogak magassága (a fogmélység, CUT_TOL_M körül)
  BUCKET_M:.8,       // a vedersor-lánc kanalainak távolsága (~30 m-es hurok, ~37 kanál)
  CHAIN_V:1.4,       // a lánc látható sebessége teljes fordulatszámon (m/s)
  GRIND_S:.28,       // a marás sivításának ismétlése (s)

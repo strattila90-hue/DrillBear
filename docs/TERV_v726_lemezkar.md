@@ -367,3 +367,11 @@ Döntések: 1–4. kérdés „igen”. A lemezek a talp- és tetőoldalon vanna
 - `node check.js`: OK.
 - `node tests/par.js 4`: 1216 sikeres, 0 sikertelen.
 - Soros `npm test`: 1216 sikeres, 0 sikertelen.
+
+## 15. v7.26.1 – javítás a telefonos próba után (2026-12-21)
+A tulajdonos videója szerint a fordulók előtt kilengés volt, és a gép nem maradt a járatban. A lemez kinézete sem hasonlított a referenciaképre.
+1. **Kilengés – két tájolás-forrás váltakozott.** A kanyar elején és végén a rajz hol a régi ív orr-irányát (`ARC.hd`), hol a lemezkar húrját kapta. A húr tengelyirányú helyzetben null volt, és a kettő között rugós simítás (`sm2`) lendült. Most a forduló elejétől addig, amíg a farok is ki nem ér az ívből, egyetlen forrás van: a merev test húrja a pályán (`PDLG.pose`, `LK.pose`). A szög simítás nélkül, pontosan érvényesül (`index.html`: `if(_lk){ang=angT}`). Az arc (tükrözés) hiszterézissel vált (`FC_HYS`).
+2. **A gép kiesett a járatból – szabadesés a lépcsős íven.** Vízszintesből lefelé fordulva a lépcsős ív egy lefelé lépésénél a `NET.physics` nyitott aljat látott, mert a vízszintes járat alsó fele 2,2 m. A gép a járat aljára zuhant, és lecsúszott a forduló pályájáról (a videóban a „Szabadesés!” felirat a „LE · fordul” közben). Íves terv mellett (`NET.arcHeld`) a lefelé lépés nem indít szabadesést; barlangban a régi szabály marad.
+3. **Holtpont a forduló végén.** Ha a behúzott lemez síkja egy kőzetzugba ért, a kinyúlás mindig 0-ra vágódott, így a lánc sosem mart, és 3 s után beragadás-megszakítás jött. A lánc fogai behúzva is fogmélységig (`CUT_TOL_M`) helyben marnak.
+4. **Láncfűrész-penge rajz (referenciakép).** Sötét acél penge lekerekített végekkel (`BAR_W_M` 1,0 m), a két végén forgó lánckerék, középen rézvezeték, szegecsek. A külső élen a lánc fogai mozognak; maráskor izzó narancs él, fékezéskor a fékhő színe. A hengerek rézcsövesek, krómrúddal. Csak a rajz változott, a fizikai lemez (`PLATE_T_M`) nem.
+5. Ellenőrzés: mind a 8 fordulóirány végigér; vízszintesből lefelé nincs szabadesés, nincs megszakítás, a gép a pályán marad. Új tesztcsoport: Z142.

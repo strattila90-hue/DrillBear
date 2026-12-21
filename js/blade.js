@@ -14,7 +14,7 @@
 W.MODS=W.MODS||[];W.MODS.push('lk');
 const D=W.LKDATA,K_=W.LKP,C=W.CUTP,G=W.PDLG,TAU=Math.PI*2;
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
-const cl=(v,a,b)=>v<a?a:v>b?b:v,fin=Number.isFinite;
+const cl=(v,a,b)=>v<a?a:v>b?b:v,fin=Number.isFinite,LWD=(x,w,K)=>{x.lineWidth=Math.max(1,w*K)};
 const VX={L:-1,R:1,U:0,D:0},VY={L:0,R:0,U:-1,D:1},LRUD='LRUD';
 const HOT=[];for(let i=0;i<16;i++){const h=i/15;HOT.push('rgb('+Math.round(120+135*h)+','+Math.round(60+50*(1-h))+',30)')}
 const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false,off:false,ld:false,S0:null,pl:null,R:0,kv:1,v:0,tt:0,cut0:0,ore0:0,stuck:0,rec:-1,
@@ -49,7 +49,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
   const sd=K_.side(VX[pl.cur],VY[pl.cur],VX[pl.tgt],VY[pl.tgt]);if(!sd)return false;e.sd=sd;
   const a1=pl.a1|0;let sa=D.EXT_M;for(let j=0;j<a1;j++)sa+=+pl.legs[j][1];e.sArc=sa;e.sAE=LK.Lc[n-1]-D.EXT_M;e.sEnd=e.sAE+D.L_M+D.TAIL_M;e.rec=-1;
   G.locate(LK.P,LK.Lc,n,+S.x,+S.depth,LK.T2);if(LK.T2[1]>D.OFF_M)return false;
-  LK.pl=pl;LK.R=+(pl.R||(W.ARC&&ARC.R))||0;LK.still=!a1&&LK.R>0&&LK.R<=D.R_STILL_M+1e-6;LK.st.s=LK.T2[0];LK.on=true;LK.arm=true;LK.off=false;LK.tt=0;LK.kMin=1;LK.stuck=0;LK.rec=-1;
+  LK.pl=pl;LK.R=+(pl.R||(W.ARC&&ARC.R))||0;LK.still=!a1&&LK.R>0&&LK.R<=D.R_STILL_M+1e-6;LK.st.s=LK.T2[0];LK.on=true;LK.arm=true;LK.gx=true;LK.fcL=pl.tgt==='L'?-1:pl.tgt==='R'?1:pl.cur==='L'?-1:1;LK.off=false;LK.tt=0;LK.kMin=1;LK.stuck=0;LK.rec=-1;
   if(!LK.told&&!S.lkm){LK.told=true;try{S.lkm=1;msg(L('{i:arc} Lemezkar: kanyarban a belső lemez vedersor-lánca kimarja a kőzetet, a külső lemez a falnak támaszkodva tol – a gép csak akkor lép tovább, ha a teste elfér.','{i:arc} Plate arm: in a turn the bucket chain of the inner plate mills the rock and the outer plate pushes off the wall – the machine only moves on once its body fits.'),true)}catch(e){}}
   return true},
  // a kimart rekord a tényleges indulásnál (a doboz az indulástól a farok kiéréséig)
@@ -58,7 +58,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  abort(why){if(!LK.on)return;if(LK.arm){LK.kill();return}LK.last.ab=why|0;K_.abort(LK.st);LK.env.rec=-1},
  // azonnali vég (zuhanás, új terv, betöltés): a lemezek behúzva, a fázisgép 0-ban, a kimart profil megmarad
  kill(){const st=LK.st,was=LK.on&&!LK.arm;st.ph=0;st.sub=0;st.eIn=0;st.eOut=0;st.op=0;st.chain=0;st.pIn=0;st.pOut=0;st.kv=1;st.sMax=Infinity;
-  LK.on=false;LK.arm=false;LK.pl=null;LK.kv=1;if(LK.env)LK.env.rec=-1;if(was)LK.done()},
+  LK.on=false;LK.arm=false;LK.pl=null;LK.gx=false;LK.kv=1;if(LK.env)LK.env.rec=-1;if(was)LK.done()},
  // egy forduló vége: összesítő (diagnosztika és napló) – fordulónként egyszer, nem a főhurokban
  done(){const st=LK.st,o=LK.last;o.R=LK.R;o.t=LK.tt;o.maxIn=st.maxIn;o.maxOut=st.maxOut;o.wait=st.wait;o.steps=st.steps;o.kMin=LK.kMin;o.n++;
   o.cells=LK.rec>=0&&C.U[LK.rec]?C.count(LK.rec):0;o.depth=LK.rec>=0?K_.depth(LK.env,LK.rec):0;
@@ -87,10 +87,16 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
   if(st.ph===2&&st.sMax<=st.s&&st.cut===LK.cut0&&Math.abs(st.eIn-LK.eIn0)<1e-6){LK.stuck+=dt;if(LK.stuck>D.STUCK_S){LK.stuck=0;LK.abort(4)}}else LK.stuck=0;LK.eIn0=st.eIn;
   if(st.cut!==LK.cut0){LK.cut0=st.cut;if(LK.rec>=0){C.touch(LK.rec,Date.now());LK.DIRTY[LK.rec]=1}
    if(W.ORB&&ORB.chain&&st.eIn>0){const o=st.o,sd=e.sd,px=-o[5]*sd,py=o[4]*sd,b=D.HALF_W_M+st.eIn;try{ORB.chain(o[0]-o[4]*D.L_M+px*b,o[1]-o[5]*D.L_M+py*b,o[0]+px*b,o[1]+py*b,D.ORE_REACH_M)}catch(err){}}}},
- /* a kirajzolás tájolása (index.html: a gép szöge és arca) – a húr iránya; null, ha nincs forduló vagy tengelyirányú */
- pz:{ang:0,fc:1},
- pose(){const st=LK.st;if(!LK.on||LK.arm||LK.off||st.ph===0||(W.NET&&NET.falling))return null;const hx=st.o[4],hy=st.o[5],z=LK.pz;if(Math.abs(hx*hy)<.02)return null;
-  if(hx>=0){z.ang=Math.atan2(hy,hx);z.fc=1}else{z.ang=Math.atan2(-hy,-hx);z.fc=-1}return z},
+ /* a kirajzolás tájolása (index.html: a gép szöge és arca) – a merev test húrja a pályán: az orr az s ívhosszon, a farok L-lel hátrébb
+    (PDLG.pose). Egyetlen forrás a kanyar elejétől addig, amíg a farok is ki nem ér az ívből: nincs váltás az ARC.hd orr-iránya és a húr között
+    (v7.26.1: a váltás és a rugós simítás adta a kanyar előtti és utáni kilengést). A pálya elhagyásakor (OFF_M), zuhanáskor: null */
+ pz:{ang:0,fc:1},gx:false,fcL:1,PO:new Float64Array(6),TM:new Float64Array(4),
+ pose(){if(!LK.gx||(W.NET&&NET.falling)||typeof S==='undefined')return null;const e=LK.env;if(!e||e.n<3){LK.gx=false;return null}
+  G.locate(LK.P,LK.Lc,e.n,+S.x,+S.depth,LK.T2);const s=LK.T2[0];if(!(LK.T2[1]<=D.OFF_M)||!fin(s)){LK.gx=false;return null}
+  if(s-D.L_M>e.sAE){LK.gx=false;return null}/* a farok is kiért az ívből: a gép egyenes, a szokásos tájolás */
+  G.pose(LK.P,LK.Lc,e.n,s,D.L_M,LK.PO,LK.TM);const hx=LK.PO[4],hy=LK.PO[5],z=LK.pz;if(!fin(hx)||!fin(hy)||hx*hx+hy*hy<1e-6)return null;
+  /* az arc (tükrözés) csak határozott vízszintes összetevőnél vált: függőleges húrnál a kerekítési előjel nem villogtatja (hiszterézis) */
+  const fc=hx>D.FC_HYS?1:hx<-D.FC_HYS?-1:LK.fcL;LK.fcL=fc;z.fc=fc;z.ang=fc>0?Math.atan2(hy,hx):Math.atan2(-hy,-hx);return z},
  // ---- képkockánként: hang, lánc, behúzás álló gépnél, öregedés ----
  frame(dt){if(!(dt>0)||!LK.boot())return;if(LK.pend)LK.pending();const st=LK.st,fall=!!(W.NET&&NET.falling);if(dt>.1)dt=.1;
   if(LK.on&&st.ph===3&&S.st==='idle'&&!fall){K_.tick(st,LK.env,dt);if(st.ph===0)LK.done()}
@@ -121,15 +127,30 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  cuts(){const w=W.WSDATA;if(w&&w.BOILER&&w.MAST){const b=w.BOILER,m=w.MAST,c=[b[0],b[0]+b[2],m[0]-m[3],m[0]+m[3]];if(c[0]>c[2]){const t0=c[0],t1=c[1];c[0]=c[2];c[1]=c[3];c[2]=t0;c[3]=t1}return c}return D.ROOF_CUT},
  inCut(a){const r=LK.RS;for(let i=0;i<LK.rn;i++)if(a>=r[i*2]&&a<=r[i*2+1])return false;return true},
  /* az oldal (σ: +1 talp, −1 tető) lemeze e kinyúlással: henger, lemez, lánc és kanalak; hot 0..1 (fékhő), cut: marás (izzó fogak) */
- plate(V,sg,e,hot,cut){const x=V.x,lw=V.lw,K=V.K||8,T=D.PLATE_T_M,b0=sg*(D.HALF_W_M-T+e),b1=sg*(D.HALF_W_M+e),roof=sg<0,ns=roof?LK.rn:1;
-  // hidraulikus hengerek a testtől a lemez belső lapjáig (csak ha a lemez kint van)
-  if(e>T*.5){const A=D.CYL_A_M;for(let i=0;i<A.length;i++){const a=A[i];if(roof&&LK.inCut(a))continue;let p=lw(a,sg*1.3);const ax=p[0],ay=p[1];p=lw(a,b0);const bx=p[0],by=p[1];
-    x.strokeStyle='#2b2e33';x.lineWidth=Math.max(1,.2*K);x.beginPath();x.moveTo(ax,ay);x.lineTo((ax+bx)/2,(ay+by)/2);x.stroke();x.strokeStyle='#dfe3e8';x.lineWidth=Math.max(1,.08*K);x.beginPath();x.moveTo((ax+bx)/2,(ay+by)/2);x.lineTo(bx,by);x.stroke()}}
-  for(let si=0;si<ns;si++){const a0=roof?LK.RS[si*2]:-D.L_M,a1=roof?LK.RS[si*2+1]:0;if(!(a1-a0>.05))continue;
-   x.fillStyle='#3a3f46';x.beginPath();let p=lw(a0,b0);x.moveTo(p[0],p[1]);p=lw(a1,b0);x.lineTo(p[0],p[1]);p=lw(a1,b1);x.lineTo(p[0],p[1]);p=lw(a0,b1);x.lineTo(p[0],p[1]);x.closePath();x.fill();
-   x.strokeStyle=hot>.2?HOT[Math.round(cl(hot,0,1)*15)]:'#8d949c';x.lineWidth=Math.max(1,(hot>.2?.1:.05)*K);x.beginPath();p=lw(a0,b1);x.moveTo(p[0],p[1]);p=lw(a1,b1);x.lineTo(p[0],p[1]);x.stroke();
-   // a vedersor-lánc kanalai a külső élen, a lánc sebességével
-   x.fillStyle=cut?'#ffb347':hot>.4?'#ffe0a0':'#b8bcc2';const B=D.BUCKET_M;for(let a=a0+((LK.ch-a0)%B+B)%B;a<a1-.2;a+=B){x.beginPath();p=lw(a,b1);x.moveTo(p[0],p[1]);p=lw(a+.3,b1);x.lineTo(p[0],p[1]);p=lw(a+.22,b1+sg*.12);x.lineTo(p[0],p[1]);p=lw(a+.05,b1+sg*.12);x.lineTo(p[0],p[1]);x.closePath();x.fill()}}},
+ /* v7.26.1: a lemez láncfűrész-penge formában (a tulajdonos referenciaképe): sötét acél, lekerekített végű penge a test hosszanti élén,
+    a két végén lánckerék (a lánc sebességével forog), középen rézvezeték, szegecsek; a külső élen a vedersor-lánc fogai – maráskor izzó
+    narancs, fékezéskor a fékhő színe. A hengerek (rézcső + krómrúd) a testtől a penge belső éléig. Csak rajz: a fizikai lemez (PLATE_T_M) változatlan */
+ plate(V,sg,e,hot,cut){const x=V.x,lw=V.lw,K=V.K||8,b1=sg*(D.HALF_W_M+e),bw=D.BAR_W_M,b0=b1-sg*bw,bm=(b0+b1)/2,r=bw/2,roof=sg<0,ns=roof?LK.rn:1;
+  let p;
+  // hidraulikus hengerek: a testtől (b = HALF_W − CYL_IN) a penge belső éléig
+  {const A=D.CYL_A_M,ba=sg*(D.HALF_W_M-D.CYL_IN_M);for(let i=0;i<A.length;i++){const a=A[i];if(roof&&LK.inCut(a))continue;p=lw(a,ba);const ax=p[0],ay=p[1];p=lw(a,b0+sg*r*.3);const bx=p[0],by=p[1],mx=ax+(bx-ax)*.55,my=ay+(by-ay)*.55;
+    x.strokeStyle='#1a1410';LWD(x,.42,K);x.beginPath();x.moveTo(ax,ay);x.lineTo(mx,my);x.stroke();x.strokeStyle='#9a6232';LWD(x,.3,K);x.beginPath();x.moveTo(ax,ay);x.lineTo(mx,my);x.stroke();
+    x.strokeStyle='#e3e7ec';LWD(x,.13,K);x.beginPath();x.moveTo(mx,my);x.lineTo(bx,by);x.stroke();x.fillStyle='#c98a4a';x.beginPath();x.arc(ax,ay,Math.max(1,.2*K),0,TAU);x.fill()}}
+  for(let si=0;si<ns;si++){const a0=roof?LK.RS[si*2]:-D.L_M,a1=roof?LK.RS[si*2+1]:0;if(!(a1-a0>2*r+.1))continue;const c0=a0+r,c1=a1-r;
+   // a penge teste: stadion (két félkör + két egyenes), helyi méterben, a képernyőre lw-vel
+   x.beginPath();p=lw(c0,b1);x.moveTo(p[0],p[1]);p=lw(c1,b1);x.lineTo(p[0],p[1]);
+   for(let k=1;k<=D.END_N;k++){const t=Math.PI*k/D.END_N;p=lw(c1+r*Math.sin(t),bm+(b1-bm)*Math.cos(t));x.lineTo(p[0],p[1])}
+   p=lw(c0,b0);x.lineTo(p[0],p[1]);for(let k=1;k<=D.END_N;k++){const t=Math.PI*k/D.END_N;p=lw(c0-r*Math.sin(t),bm-(b1-bm)*Math.cos(t));x.lineTo(p[0],p[1])}x.closePath();
+   if(cut){x.strokeStyle='rgba(255,120,30,.35)';LWD(x,.55,K);x.stroke()}
+   x.fillStyle='#25272b';x.fill();x.strokeStyle=hot>.2?HOT[Math.round(cl(hot,0,1)*15)]:cut?'#ff9a3c':'#0c0d0f';LWD(x,hot>.2||cut?.14:.08,K);x.stroke();
+   // rézvezeték és szegecsek a penge közepén
+   x.strokeStyle='#7a4c26';LWD(x,.16,K);x.beginPath();p=lw(c0,bm);x.moveTo(p[0],p[1]);p=lw(c1,bm);x.lineTo(p[0],p[1]);x.stroke();
+   x.fillStyle='#b9824c';const rv=Math.max(1,.07*K);for(let a=c0+1;a<c1-.6;a+=D.RIVET_M){p=lw(a,bm+(b1-bm)*.55);x.beginPath();x.arc(p[0],p[1],rv,0,TAU);x.fill();p=lw(a,bm-(b1-bm)*.55);x.beginPath();x.arc(p[0],p[1],rv,0,TAU);x.fill()}
+   // lánckerekek a két végen: tárcsa, agy, három küllő (a lánc útjával forog)
+   const rr=Math.max(2,r*.72*K),ph=LK.ch/(r*.72);for(let q=0;q<2;q++){p=lw(q?c1:c0,bm);const cx=p[0],cy=p[1];x.fillStyle='#3d2a1c';x.beginPath();x.arc(cx,cy,rr,0,TAU);x.fill();x.strokeStyle='#c07a3a';LWD(x,.07,K);x.stroke();
+    x.strokeStyle='#8f5a2c';LWD(x,.06,K);x.beginPath();const ca=q?c1:c0,rl=r*.6;for(let k=0;k<3;k++){const t=ph+k*TAU/3;x.moveTo(cx,cy);p=lw(ca+Math.cos(t)*rl,bm+Math.sin(t)*rl);x.lineTo(p[0],p[1])}x.stroke();x.fillStyle='#d9a066';x.beginPath();x.arc(cx,cy,rr*.25,0,TAU);x.fill()}
+   // a lánc fogai a külső élen (kifelé mutató ék), a lánc sebességével
+   x.fillStyle=cut?'#ffb347':hot>.4?'#ffe0a0':'#9ea4ab';const B=D.TOOTH_M,th=D.TOOTH_H_M*sg;for(let a=c0+((LK.ch-c0)%B+B)%B;a<c1-.1;a+=B){x.beginPath();p=lw(a,b1);x.moveTo(p[0],p[1]);p=lw(a+B*.55,b1);x.lineTo(p[0],p[1]);p=lw(a+B*.15,b1+th);x.lineTo(p[0],p[1]);x.closePath();x.fill()}}},
  /* zuhanáskor: a fal távolsága (m) – a fékfizikával egyezően (js/tunnels.js NET.physics): aknában a furat fala (HW − HALF_W), a barlang
     üregében (CAVG.cur) nincs fal a lemez előtt: −1 (nincs fék a falon, LKP.brake). Egy fékrendszer: a rajz nem dönt külön az érintkezésről */
  gap(){return W.CAVG&&CAVG.cur?-1:K_.brake(D.HW_M-D.HALF_W_M,D)},

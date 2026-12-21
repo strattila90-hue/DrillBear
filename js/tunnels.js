@@ -70,6 +70,10 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   return total},
  floor(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c&&c>t)return c+NET.reach(x,c,0,1)}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt járat) */return t},
  openBelow(x,d){return NET.free(x,d+.05)},
+ /* v7.26.1: íves forduló közben (ARC.pl) a lépcsős ív lefelé lépése nem szabadesés: a gép a kanyar pályáján halad, a vízszintes járat alsó fele
+    (a furat fél szélessége) nem üres tér alatta. Enélkül a vízszintesből lefelé forduló gép 2,2 m-t zuhant a járat aljára, és lecsúszott a pályáról.
+    A barlangi gravitáció (CAVG) ettől független; a barlangban a lemezkar sem indul (js/blade.js) */
+ arcHeld(){return !!(W.ARC&&ARC.pl&&!(W.CAV&&CAV.edge&&CAV.edge(S.x,S.depth)))},
  // a mozgás irányában mennyi szabad tér van közvetlenül előtte (0 = kőzet: fúrni kell)
  ahead(x,d,dx,dd){const nx=x+dx*.05,nd=d+dd*.05;if(!NET.free(nx,nd))return 0;return .05+NET.reach(nx,nd,dx,dd)},
  // ---------- a megtett út beírása a visszaút-vermébe ----------
@@ -103,7 +107,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte
  physics(dt){if(!S)return false;
   if(W.CAVG)CAVG.tick(dt);
-  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}}
+  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&!NET.arcHeld()&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}}
   const m=mass(),k=.6*A/m*PIS,d0=S.depth;let left=dt;
   while(left>1e-9&&NET.falling){const h=Math.min(left,.02);left-=h;
    const fl=NET.floor(S.x,S.depth),dist=fl-S.depth,eff=NET.bkT<1?1:Math.max(EMIN,1-(NET.bkT-1)*.5);let tgt=clamp(+NET.bkIn||0,0,1);/* v5.85: fokozatos (0..1) kézi fék a függőleges csúszkáról */

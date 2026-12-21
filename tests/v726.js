@@ -150,10 +150,41 @@ t('Műhely-kártya HU/EN, vásárlás (S.pdl, a régi lapát szintje), diagnoszt
  S.cash=2e5;S.depth=0;S.x=0;S.st='idle';LK.buy();eq(S.pdl,1);near(S.cash,5e4,1e-6);LK.buy();eq(S.pdl,1,'nincs elég pénz');
  const out=[];LK.last.n=1;LK.last.R=9;LK.dtext(out,(a,b)=>a);ok(out.join('\n').includes('Lemezkar')&&/Utolsó forduló: R 9/.test(out.join('\n')));const oe=[];LK.dtext(oe,(a,b)=>b);ok(/Plate arm/.test(oe.join('\n')));
  ok(/LK\.dtext\(out,T\)/.test(rd('js/diag.js')));const DL=sb.DLOG;ok(DL&&DL.C.LKT&&DL.C.LKX&&DL.C.LKC);DL.add(DL.C.LKT,9,31.5,'');ok(/Lemezkar-forduló: R 9 m, 32 s|Lemezkar-forduló: R 9 m, 31\.5 s/.test(DL.line(DL.n-1,false)));ok(/Plate-arm turn/.test(DL.line(DL.n-1,true)))});
-t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26, drillup-v250',()=>{
+t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26.1, drillup-v251',()=>{
  const g=boot(),LK=g.sb.LK,nc=f=>body(f).replace(/catch\((e|err)\)\{\}/g,'catch(e){0}');for(const k of['cap','sync','post','envUp','pose','frame','back','front','plate','gap','rebuild','inCut','abort','go'])noGC(nc(LK[k]).replace(/LK\.begin\(pl\)/,''),'LK.'+k);
  const ix=rd('index.html'),sw=rd('sw.js'),F=['data/blade.js','core/terrain/cutprof.js','core/physics/blade.js','js/blade.js'];
  ok(ix.includes('<script src="core/physics/paddle.js"></script><script src="data/blade.js"></script><script src="core/terrain/cutprof.js"></script><script src="core/physics/blade.js"></script><script src="js/blade.js"></script>'));
- for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _ah=(window.LK&&LK.pose())'));
- ok(/VER='7\.26'/.test(ix));ok(sw.includes("V='drillup-v250'"));ok(g.sb.MODS.includes('lk'))});
+ for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _lk=window.LK?LK.pose():null,_ah=_lk')&&ix.includes('if(_lk){ang=angT;window._vA=0}'));
+ ok(/VER='7\.26\.1'/.test(ix));ok(sw.includes("V='drillup-v251'"));ok(g.sb.MODS.includes('lk'))});
+group('Z142) v7.26.1 lemezkar – javítás: egyetlen tájolás-forrás (nincs kilengés), nincs szabadesés a lépcsős íven, holtpont-mentes marás, láncfűrész-penge rajz');
+// vízszintes járatból fordul (a = a menetirány, b = az új irány); a forduló végéig figyeli a zuhanást, a megszakítást, a pályától való távolságot és a tájolást
+function hturn(a,b,d){const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;
+ S.tn=[[0,0,0,d],[0,d,30*vx,d]];S.tr=[['D',d],[a,30]];S.x=30*vx;S.depth=d;S.st='idle';S.fuel=1e6;S.set.sc=60;S.cg={};S.set.grid=1;S.set.arc=0;g.sb.on('step',()=>{S.cg={}});
+ T.go(a);g.frames(10,30);T.go(b);const r={g,S,A,LK,ab:[],falls:0,used:0,maxOff:0,gaps:0,jump:0,n:0,errs:[]};const ab0=LK.abort;LK.abort=w=>{r.ab.push(w);return ab0(w)};let pa=null,seenNull=false;
+ for(let i=0;i<6000&&(A.pl||LK.on||i<5);i++){const e=g.frames(1,30);for(const x of e)r.errs.push(x);if(N.falling)r.falls++;if(LK.on&&!LK.arm)r.used=1;if(LK.on)r.maxOff=Math.max(r.maxOff,LK.T2[1]);
+  const z=LK.pose();if(z){if(seenNull&&pa!==null)r.gaps++;r.n++;const v=z.ang+(z.fc<0?Math.PI:0);if(pa!==null){const dd=Math.abs(((v-pa)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);if(dd>r.jump)r.jump=dd}pa=v}else if(pa!==null)seenNull=true}
+ r.last=LK.last;return r}
+t('vízszintesből lefelé (jobbra és balra menetből): nincs szabadesés a lépcsős íven, nincs megszakítás, a gép a pályán marad, a forduló végigér és mar',()=>{
+ for(const a of['R','L']){const r=hturn(a,'D',150),tag=a+'>D';eq(r.errs.length,0,tag+' hibák');eq(r.falls,0,tag+': nincs szabadesés (a járat alsó fele nem üres tér a gép alatt)');eq(r.used,1,tag+': a lemezkar dolgozott');
+  eq(JSON.stringify(r.ab),'[]',tag+': nincs megszakítás (sem pályaelhagyás, sem beragadás)');ok(r.maxOff<=.05,tag+': a pályán marad '+r.maxOff);ok(!r.A.pl&&!r.LK.on,tag+': végigért');ok(r.last.depth>2,tag+': mart '+r.last.depth)}});
+t('tájolás: a kanyar elejétől a farok kiéréséig egyetlen forrás (a húr), szakadás nélkül; lépésenként kis szögváltozás; utána null (a szokásos tájolás)',()=>{
+ const r=hturn('R','D',150);ok(r.n>100,'pózok '+r.n);eq(r.gaps,0,'nincs ki-be kapcsolás (a régi orr-irány és a húr nem váltakozik)');ok(r.jump<.2,'legnagyobb szögugrás egy képkockán (60× gyorsítás) '+r.jump.toFixed(3));eq(r.LK.pose(),null,'a forduló után null');
+ const g=boot(),LK=g.sb.LK;eq(LK.pose(),null,'forduló nélkül null');const ix=rd('index.html');ok(ix.includes('if(_lk){ang=angT;window._vA=0}'),'a húr szöge simítás nélkül (nincs túllendülés)')});
+t('NET.arcHeld: íves terv mellett a lefelé lépés nem indít szabadesést; terv nélkül igen; barlangban (CAV.edge) a régi szabály',()=>{
+ const g=boot(),S=g.T.S,N=g.sb.NET,A=g.sb.ARC;g.engineOn();S.tn=[[0,0,0,100],[0,100,30,100]];S.tr=[['D',100],['R',30]];S.x=30;S.depth=100;S.st='D';
+ A.pl={legs:[['D',.5]],i:0,rem:.5,tgt:'D',cur:'R'};eq(N.arcHeld(),true);N.physics(1/60);eq(N.falling,false,'íven nem zuhan');
+ const ce=g.sb.CAV.edge;g.sb.CAV.edge=()=>true;eq(N.arcHeld(),false,'barlangban a régi szabály');g.sb.CAV.edge=ce;
+ A.pl=null;eq(N.arcHeld(),false);N.physics(1/60);eq(N.falling,true,'terv nélkül a nyitott alj szabadesés (változatlan)')});
+t('marás holtpont nélkül: ha a behúzott lemez síkja kőzetzugba ér, a lánc fogmélységig (CUT_TOL_M) helyben mar; szabad térben a kinyúlás változatlan',()=>{
+ const st=LKP.mk(),Hw=D.HALF_W_M,env={D,sd:1,rec:-1,free:(x,y)=>y<Hw-.15};st.o[0]=0;st.o[1]=0;st.o[4]=1;st.o[5]=0;st.eIn=.05;st.lastS=NaN;LKP.plates(st,env,0);near(st.eIn,.05,1e-12,'fogmélységen belül megmarad');
+ st.eIn=.4;st.lastS=NaN;LKP.plates(st,env,0);near(st.eIn,D.CUT_TOL_M,1e-12,'legfeljebb fogmélység');const e2={D,sd:1,rec:-1,free:()=>true};st.eIn=.3;st.lastS=NaN;LKP.plates(st,e2,0);near(st.eIn,.3,1e-12,'szabad térben változatlan');
+ st.eIn=0;st.lastS=NaN;LKP.plates(st,env,0);eq(st.eIn,0,'0-ás bemenet: 0')});
+t('penge-rajz (referenciakép): lekerekített penge, két forgó lánckerék, szegecsek, fogak a külső élen; maráskor izzó él; nincs NaN, noGC',()=>{
+ const g=boot(),LK=g.sb.LK,DD=g.sb.LKDATA;let arcs=0,fills=0,bad=0;const cols=new Set();const x={set fillStyle(v){cols.add(v)},get fillStyle(){return''},set strokeStyle(v){cols.add(v)},get strokeStyle(){return''},lineWidth:1,beginPath(){},closePath(){},stroke(){},fill(){fills++},
+  moveTo(a,b){if(!isFinite(a)||!isFinite(b))bad++},lineTo(a,b){if(!isFinite(a)||!isFinite(b))bad++},arc(a,b,r){arcs++;if(!isFinite(a)||!isFinite(r))bad++}};
+ LK.plate({x,lw:(a,b)=>[a*8,b*8],K:8},1,.3,0,true);ok(arcs>=2+5+8,'lánckerekek, hengertövek, szegecsek: '+arcs);ok(fills>30,'fogak '+fills);ok(cols.has('#ffb347')&&cols.has('rgba(255,120,30,.35)'),'maráskor izzó fogak és él');eq(bad,0,'véges koordináták');
+ for(const k of['BAR_W_M','CYL_IN_M','END_N','RIVET_M','TOOTH_M','TOOTH_H_M','FC_HYS'])ok(DD[k]>0,k);noGC(body(LK.plate),'LK.plate');noGC(body(LK.pose),'LK.pose')});
+t('arc (tükrözés) hiszterézissel: közel függőleges húrnál a korábbi arc marad; határozott vízszintes összetevőnél vált',()=>{
+ const g=boot(),LK=g.sb.LK,DD=g.sb.LKDATA,S=g.T.S;S.depth=100;S.x=0;const n=g.sb.PDLG.build(LK.P,LK.Lc,0,80,[['D',20],['L',20]],0);LK.env.n=n;LK.env.sAE=1e9;LK.gx=true;LK.fcL=1;
+ S.x=0;S.depth=99;let z=LK.pose();eq(z&&z.fc,1,'függőleges: a korábbi arc');near(z.ang,Math.PI/2,1e-9);S.x=-15;S.depth=100;z=LK.pose();eq(z&&z.fc,-1,'balra húr: vált');ok(isFinite(z.ang))});
 };
