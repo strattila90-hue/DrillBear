@@ -42,7 +42,7 @@ t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat
  BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
  const v=(m[0].match(/class="bpv">([^<]*)</)||[])[1]||'';ok(/MW/.test(v),'MW: '+v);ok(!/%/.test(v),'nincs %: '+v);
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
-t('bekötés: szkriptsor, sw, VER 7.25.1 és drillup-v248 (a v7.25 sorai megmaradtak)',()=>{
+t('bekötés: szkriptsor, sw, VER 7.25.2 és drillup-v249 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER\s*=\s*'7\.25\.1'/.test(rd('index.html')),'VER 7.25.1');ok(rd('sw.js').includes("V='drillup-v248'"),'sw v248')});
+ ok(/VER\s*=\s*'7\.25\.2'/.test(rd('index.html')),'VER 7.25.2');ok(rd('sw.js').includes("V='drillup-v249'"),'sw v249')});
 };
