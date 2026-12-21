@@ -75,6 +75,11 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.25 – Truss undercarriage, flat-colour workshop drawing
+- In game: when the machine stands on its legs on the surface, a one-piece truss frame joins both track units. Fender plates sit over the tracks, cover plates at both ends, and every leg (the middle one too) stands on a pad on the top chord. Collisions are unchanged.
+- Workshop → Engine: the structure drawing is now flat-coloured with few lines. Body steel blue, boiler and roof copper, cabin amber with three windows, drill head orange, undercarriage and tracks green. The generator sits inside the body at the rear. Pins 1–7 appear once each.
+- The module cards are simple flat icons, all 7 in one row without scrolling. The drive card shows MW and level.
+
 ## v7.24 – Map edge, cube fix, side-grinder paddle, brake sparks, watermark
 - Map edge (surface only, x ±1150 m): amber warning from 150 m, red from 50 m, a post and a barrier; the machine stops exactly on the line without damage and can turn back at once. Underground there is no limit, and HOME works from beyond the edge.
 - Fast drilling: the emptied "cube" no longer shows ahead of the drill head. The tunnel drawing now ends at the displayed head; collection, saving and collisions are unchanged.

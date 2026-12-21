@@ -17,6 +17,6 @@ t('kijelzők: a raktár-jelző alapból rejtve (visszakapcsolható); a minitérk
  ok(/#mmap\{position:absolute;top:58px;left:8px;/.test(rd('ui.css')));const C=g.sb.CAM,el={style:{},_py:0};C.place(el);eq(el.style.top,'58px');eq(el._py,58);
  ok(/const m=W\.CAM&&CAM\.el;if\(m&&m\.style\.display!=='none'&&m\._py>0&&m\._py\+CAM\.MH>b\)b=m\._py\+CAM\.MH/.test(rd('js/steam.js')))});
 /* v7.24 F: a régi SVG-rajz helyett a játékbeli gép körvonala (js/bpdraw.js); a raktér a test egy zónája, a töltöttség a rekesz alatti sáv */
-t('műhely: a raktér a rajzon a saját zónája, a töltöttség sávja széles és kijelölve kiemelt',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;B.sel='c';const h=B.html(),m=h.match(/<g class="lvl sel" style="--c:[^"]+"><rect class="lb" x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/);ok(m,'raktér-sáv');ok(+m[1]>=40,m&&m[1]);eq(g.sb.BPD.zone(-7.5,1.2),'c','raktér-zóna')});
+t('műhely: a raktér a rajzon a saját zónája, a töltöttség sávja széles és kijelölve kiemelt',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;B.sel='c';const h=B.html(),m=h.match(/<g class="lvl sel" style="--c:[^"]+"><rect class="lb" x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/);ok(m,'raktér-sáv');ok(+m[1]>=40,m&&m[1]);eq(g.sb.BPD.zone(-3,0),'c','raktér-zóna')});
 t('háttér: kétszeres felbontású kőzetcsempe finom részletekkel, éles fenyves, enyhébb makett-homály',()=>{const D=boot().sb.THEMEDATA;eq(D.HTEX.Q,2);ok(D.HTEX.MICRO.DOT>0);eq(D.HSKY.DP,2);ok(D.HSKY.TEETH>0);ok(D.TILT_A<=.5&&D.TILT_TOP<=.25&&D.TILT_SAFE_M>0)});
 };

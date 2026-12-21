@@ -1,7 +1,13 @@
-# v7.25 terv – Műhely: egyszerű, sík színes gép-rajz, tartószerkezet, kártyasor (TERV, kód nélkül)
+# v7.25 terv – Műhely: egyszerű, sík színes gép-rajz, tartószerkezet, kártyasor
 
 Forrás: Straszi 2026-12-21-i végleges grafikai dizájnterve (`drillup-grafikai-dizajn-terv-2026-12-21.md`, két mintakép: sík színes és izzó változat).
-Állapot: terv, kapuőri jóváhagyásra és Straszi döntésére vár. Kód még nincs.
+Állapot: kapuőri jóváhagyás után kódolva (v7.25, sw `drillup-v247`), telefonos próbára vár. A main merge és az élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után jön.
+
+**Eltérések a tervtől (Straszi későbbi döntései):**
+- Kártyasor: telefonon is **7 kártya egy sorban**, görgetés nélkül (a terv 4+3-ja helyett). A kártyán a szám, az ikon, a szint és a pöttysor látszik; a név és az állapotfelirat 600 px felett.
+- Futómű: a **hibrid látványterv** szerint. Sárvédő lemez a lánctalpak felett, rajta egy darabban rácsos váz (X merevítők, függőleges rudak, két öv), a két végén takarólemez, a lábak talpbakon a felső övön; a középső láb a két egység közötti rés felett a vázon áll. A váz csak a felszíni kiemeléskor (`TBM.L`) látszik; behúzva csak a sárvédő. Rajz, foglalás nélkül; az ütközési körvonal változatlan.
+- Műhely-rajz: a hibrid kép alsó fele szerint sík színekkel, a futóművet a játék saját rajzával (`TBM.legs`) teszi a rajzra. A hátsó test acélkék, a kazán és a tető réz, a generátor (6) és a tank (4) a test alsó hátsó részében. A kopás csak árnyal (`WEAR_K` 0,45), a fej narancs marad.
+- A meghajtás kártyáján MW és szint látszik, kitalált % nélkül.
 
 ## Mi készül el ebben a körben, melyik verzióban, mi nem lesz éles
 
@@ -153,3 +159,4 @@ A mintaképen kétszer szerepel az 5 és a 7, a 4-es pedig hiányzik. A tervben 
 5. Kopott fúrófej és lánctalp sötétebb; „Mindent rendbe” után a rajz frissül.
 6. A kártyák és a fejlesztés gomb görgetés nélkül elérhetők; a „Részletek” lenyílik.
 7. A játékban a gép alatt látszik a váz, a középső láb rajta áll; zuhanás és fúrás közben nincs akadás.
+8. A kártyasor 7 kártyája egy sorban fér el (álló telefonon is), nincs vízszintes görgetés.

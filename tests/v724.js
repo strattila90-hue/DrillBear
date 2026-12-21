@@ -162,7 +162,7 @@ group('Z135) v7.24 F: Műhely – élő, színes szerkezeti rajz (data/workshop.
 t('színek: a modulok, a kártyák és a csapok egy forrásból; pontosan egy kijelölt csap; a kijelölt zóna teljes fényű, a többi halvány; zónák a helyükön',()=>{
  const g=boot(),sb=g.sb,D=sb.WSDATA,B=sb.BPD,BP=sb.BP;ok(D&&B,'betölt');
  for(const p of BP.parts)eq(p.c,D.COL[p.k],'szín: '+p.k);eq(BP.trk.c,D.COL.l);
- eq(B.zone(0,0),'f');eq(B.zone(-11,-3),'d');eq(B.zone(-11,1),'t');eq(B.zone(-7,1),'c');eq(B.zone(-14,3),'g');eq(B.zone(-8,2.4),'l');eq(B.zone(-7,-1),'cab');eq(B.zone(-4,-1),'h');eq(B.zone(NaN,1),'h');
+ eq(B.zone(0,0),'f');eq(B.zone(-11,-3),'d');eq(B.zone(-11,1),'t');eq(B.zone(-3,0),'c');eq(B.zone(-13.5,1),'g');eq(B.zone(-8,2.4),'l');eq(B.zone(-7,-1),'cab');eq(B.zone(-5.5,0),'h');eq(B.zone(-12,-1),'h');eq(B.zone(NaN,1),'h');
  const st=B.st('f');eq(B.lum('f',st),1);eq(B.lum('d',st),D.DIM);eq(B.lum('cab',st),D.CAB_K);
  for(const k of BP.keys()){BP.sel=k;const h=BP.html(),i0=h.indexOf('<svg viewBox'),sv=h.slice(i0,h.indexOf('</svg>',i0));eq((sv.match(/class="pin sel/g)||[]).length,1,'egy kijelölt csap: '+k);
   ok(new RegExp('class="pin sel[^"]*" style="--c:'+BP.part(k).c+'" data-k="'+k+'"').test(sv),'a kijelölt csap a modul színében: '+k);ok(h.includes('--g:'+BP.part(k).c),'ragyogás színe: '+k)}
@@ -179,6 +179,6 @@ t('HU/EN címtábla és felirat; a fejlesztés felvillantja a csoportot (Nyugodt
  const e=boot({store:{du_lang:'en'}});h=e.sb.BP.html();ok(h.includes('M.E.D.V.E. // TECHNICAL OVERVIEW')&&h.includes('Progress')&&h.includes('Machine structure drawing'),'angol');
  const S=g.T.S;S.cash=1e9;S.depth=0;S.x=0;BP.sel='t';const u=S.u.t;BP.buy();eq(S.u.t,u+1,'fejlesztés');eq(g.sb.BPD.flashK,'t');ok(g.sb.BPD.flash>0);
  const src=rd('js/bpdraw.js');ok(src.includes("calm=!!(W.CALM&&CALM.on())")&&src.includes('!calm&&BPD.flash'),'Nyugodt kép: nincs felvillanás');ok(rd('js/calm.js').includes("'bpdFl'"),'PULSE lista');
- ok(rd('index.html').includes('<script src="data/workshop.js"></script><script src="js/bpdraw.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/workshop.js','js/bpdraw.js','js/blueprint.js'"));
+ ok(rd('index.html').includes('<script src="data/workshop.js"></script><script src="js/bpdraw.js"></script><script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/workshop.js','js/bpdraw.js','data/wscards.js','js/blueprint.js'"));
  ok(!/requestAnimationFrame|setInterval/.test(src),'nem fut a fő ciklusban')});
 };

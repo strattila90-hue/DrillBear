@@ -690,6 +690,11 @@ node tests/run.js Z75
   - **blockH** (`js/volcano.js`): a nyom végétől az első U/D bejegyzésig minden L/R szakasz x-tartománya számít.
   - **Külön lelet (nincs javítva):** a 2026-12-20-i napló x ≈ 1150 m-es 1 képkockás H -> idle villogása a pálya széle (`EDGE`=1150): a nyomban a szélen túli `R` szakasz (mélyben, 3 m alatt a szél nem érvényes), a HAZA arra indulna, a szél minden lépésben megállítja. Felszerelés nélkül v7.22-ben már a vulkán-üzenet jön; jó felszereléssel a villogás megmarad. A „pici D bejegyzés” feltevés téves (a `RT.home` a felszínen a vegyes nyomot összevonja).
   - Tesztek: Z123, Z124 (`tests/v722.js`). VER 7.22, sw `drillup-v242`.
+- **v7.25 (kapuőri jóváhagyás, terv: `docs/TERV_v725.md`; Straszi hibrid látványterve):**
+  - Futómű-váz: `TBM.truss` (`js/tbm.js`, a `TBM.legs` hívja). Paraméterek: `data/gfxmach.js` `GMDATA` (`LEG_X`, `TRK_TOP`, `BODY_BOT`, `FENDER_*`, `TRUSS_*`, `PLATE_L`, `LEG_PAD`, `FRAME_COL`). Csak C2D rajz foglalás nélkül; a lábak alsó vége a felső öv. Behúzás közben (`TRUSS_MIN` alatt) csak a sárvédő látszik.
+  - Műhely-rajz: `js/bpdraw.js` sík színekkel (elmosás, 3 fokozat percentilisből, Sobel-vonal), a futómű `TBM.legs`-szel kerül a rajzra. A zónák a `data/workshop.js`-ben vannak (hátsó test `h`, generátor/tank a test hátsó alsó részén), `WEAR_K` 0,45.
+  - Kártyák: `data/wscards.js` (`WSCARDS`: sík ikonok, HU/EN állapotfeliratok), 7 egy sorban; a részletek a „Részletek” lenyílóban.
+  - Tesztek: Z136 (`tests/v725.js`); a Z135 és a hd611 a zónákhoz és a szkriptsorhoz igazítva. VER 7.25, sw `drillup-v247`.
 - **v7.24 (kapuőri jóváhagyás, terv: `docs/TERV_v724.md`; Straszi döntései):**
   - A2 pályaszél csak a felszínen: `data/edge.js` (`EDGEDATA`), `js/edge.js` (`EDG`: jelzés, pontos megállás a `step`-ben `EDG.cap`, merülő ív a határ közelében nem indul – `EDG.arcOk` a `js/arc.js`-ben). A `js/volcano.js` `EDGE` az adatból jön.
   - B kocka: `js/tntrim.js` (`TNT`) – a járatrajz a megjelenített fejnél ér véget (tunLoop, `WCH.trim`, `GW.walls`). Csak megjelenítés.
