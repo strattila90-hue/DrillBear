@@ -1,6 +1,6 @@
 # v7.26 terv – multifunkciós lemezkar (vedersor-lánccal maró, toló és fékező oldallemez)
 
-Állapot: **terv, kód nincs.** Kapuőri jóváhagyásra vár (CLAUDE.md 4.1 és 5.1). Merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
+Állapot: **jóváhagyva (2026-12-21), a négy kérdésre „igen”, az 11. pont feltételeivel.** Sorrend: előbb a zuhanáskori 30 fps-es tartalék javítása (v7.25.2 F1, külön jelentés), utána a lemezkar 2. lépése (tiszta fizika és tesztek). Merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
 Alap: Straszi jóváhagyott látványterve (2026-12-21) – a gép mindkét oldalán, a test teljes hosszában futó lemezkar, a külső élén vedersor-lánccal.
 Kiváltja: a v7.24 C oldalmaró lapátot (kis marótárcsa és támasztótalp, előre kiszámolt kimart sáv).
 
@@ -245,3 +245,53 @@ A naplóba (dlog) fordulónként egy összesítő sor kerül.
 5. **Külön észrevétel, nem része ennek a tervnek:**
    - A beküldött diagnosztikában a zuhanás 33,5 fps, a mérés közbeni képkockán „30 fps-es tartalék aktív” látszik. Az Auto minőség zuhanás közben 30 fps-re váltott, ami ütközik a 120 fps-es zuhanás szabállyal.
    - *Ajánlás: külön, kis javító körben vizsgáljam meg a lemezkar előtt.*
+
+---
+
+## 11. A kapuőri feltételek (beépítve, 2026-12-21)
+
+Döntések: 1–4. kérdés „igen”. A lemezek a talp- és tetőoldalon vannak. A két lemez fékez, a rácsszárnyak maradnak. A verzió v7.26 (`drillup-v250`), a v7.25.2 tetején. Puha kőzetben az R9-es forduló ~1,6× idejű, a végső hangolás a telefonos próba után.
+
+**F1 – Szabad tér a lemez teljes körvonalára.**
+- A lépés-engedély próbapontjai: a test körvonala (24 pont) **és** mindkét lemez külső körvonala a kinyúlással együtt (lemezenként 2 hosszanti él × 8 pont + a 4 sarok).
+- Minden pont ≥ 5 cm-rel a szabad téren belül van.
+- A belső lemez külső élét, ahol a lánc fut, a mart tér határa adja; a lemez végei a lánc görgőin túl sem lóghatnak kőzetbe.
+- A külső lemez csak a falig nyúlik: a kinyúlását a falig mért rés korlátozza, ≥ 5 cm-es tartalékkal. A tolóerő ezen a tartalékon át, érintkezési nyomásként hat; a lemez nem hatol be a kőzetbe.
+- Teszt: minden elfogadott pózban a 24 + 2×20 próbapont szabad.
+
+**F2 – R4,5-ös indulás állóhelyből, nekifutás nélkül.**
+- Ott nincs 2 m-es lassító közelítés: a gép áll, a lemezek **helyben** nyílnak ki (`OPEN_S`). A 2. fázis az első lépéstől a nulla sebességről indul.
+- Az első lépések a 2°-os határon futnak (~0,16 m orr-előrehaladás lépésenként).
+- A belső lemez a 0. lépésben már érintkezik: a sarló a farok felőli oldalon a gép mellől indul.
+- A külső rés itt csak 0,05 m, ezért a toló lemez szinte azonnal falat fog. Ha a rés a 2 cm-es kinyúlási minimum alatt van, a lemez nem nyúlik ki: csak a nyomása épül fel, a fal felé nem mozdul.
+- Teszt: álló gépből indított R4,5 mind a négy irányban. Ellenőrzi, hogy a közelítési fázis kimarad, az első lépés ≤2°, nincs ütközés, és a forduló véges időben befejeződik.
+
+**F3 – A kimart profilok korlátja és öregedése.**
+- Legfeljebb `CUT_MAX = 64` rekord. Ha betelik, a legrégebbi esik ki, de sosem az, amelyikben vagy amelyik mellett (≤ 20 m) a gép éppen áll.
+- Minden rekordnak időbélyege van (mint a járatoknál a `g[4]`), az utolsó marás idejével. A rekord a járatokkal együtt, ugyanazzal a szabállyal öregszik (`TNL.life()`, `S.set.tnl`):
+  - halványul;
+  - törlődni csak a bázison törlődik (`TNL.step`), így a gép sosem reked egy eltűnt kimart rész miatt.
+- A mentés felső korlátja így ~64 × 200 B ≈ 13 kB, és nem nő tovább.
+- Teszt:
+  - 65. rekord → a legrégebbi kiesik, a közeli nem;
+  - öregedés: a bázison eltűnik, a mélyben nem;
+  - `tnl = 0` (soha) → marad, de a darabszám-korlát érvényes.
+
+**F4 – A kimart ásvány begyűjtése: duplázás és ingyen termelés nélkül.**
+- A lemezkar **nem termel rétegbevételt.** A fúrási jövedelem (réteg-ásvány, érctelér) csak a fúrófej útjából jön, mint eddig. A sarló kőzete törmelék, a darálón és a csigán át a meddőbe megy.
+- **Ásványzsebek:** ha a vedersor-lánc ténylegesen keresztülmegy egy zsebe, az a meglévő nyilvántartáson át gyűlik be (`ORB`: `S.pk` szakasz-maszk). Ugyanaz a szabály érvényes, mint a fúrásnál: csak friss kőzetben, a raktér szabad helyéig, és egy zseb egy szakasza csak egyszer.
+- Ami már kimart vagy fúrt térben van, abból nincs újabb bevétel. Üresen járó láncból sincs.
+- Teszt:
+  - egy R9-es forduló rétegbevétele 0;
+  - a lánc útjába eső zseb begyűjtődik;
+  - ugyanabban a sarlóban kétszer fordulva másodszorra nincs bevétel;
+  - a lánc mellett (> 0,3 m) lévő zseb nem gyűlik be.
+
+**F5 – A tetőoldali lemez nem takarja a felépítményt.**
+- A tetőoldali lemez a kazán, a kémények és az árboc **mögött** (rajzsorrendben alattuk) fut, a hossza mentén megszakítás nélkül.
+- A felépítmény kivágásaiban a lemez és a lánc nem látszik. A lemez nem rajzolódik a felépítmény kontúrja fölé: a kivágást a `WSDATA` felépítmény-mérete adja, amit a teszt is használ.
+- Behúzva a lemez külső éle a 2,2 m-es furaton belül van; a meglévő 2,15 m-es testkörvonal is ennyi.
+- Teszt (mérve, nem csak szövegben):
+  - behúzva minden lemez- és láncpont ≤ 2,2 m a tengelytől, mind a 6 szinten;
+  - a kazán, a kémények és az árboc befoglalója és a látható lemezdarabok metszete üres;
+  - a rajzsorrend: a lemez réteg-indexe kisebb a felépítményénél.
