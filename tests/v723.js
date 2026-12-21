@@ -84,4 +84,34 @@ t('jó felszereléssel x 1150-ről [R 1200, L 50] nyommal: a HAZA elindul a báz
  const{g,S}=edgeRig(1150,[['R',1200],['L',50]],true);g.engineOn();g.frames(2);g.toasts.length=0;g.T.go('H');eq(S.st,'H');g.frames(200);
  eq(S.st,'H','nem állt meg');ok(S.x<1050,'a bázis felé: '+S.x.toFixed(2));ok(!g.toasts.some(x=>/pálya széle/.test(x)),'nincs pálya-széle üzenet');
  ok(/if\(s=='H'&&window\.VOL&&VOL\.edgeH\)VOL\.edgeH\(\);.{0,120}if\(s=='H'&&window\.VOL&&VOL\.blockH&&VOL\.blockH\(\)\)/.test(rd('index.html')),'go(): az egyenesítés a vulkán-ellenőrzés előtt')});
+group('Z128) v7.23.1: HAZA a pálya szélén túlról, föld alól – nincs ugrás a szélre és megállás 2 m-en; a csörlő a szélen belül vesz át');
+/* telefonos napló 127:21: x 2092 m / 53 m-ről a HAZA 2 m-rel a felszín alatt megállt (a csörlő a szélen túl húzta fel, a szél-korlát x 1150-re lökte) */
+const heRun=(x,d,tr)=>{const g=boot(),S=g.T.S,V=g.sb.VOL;S.x=x;S.depth=d;S.st='idle';S.mode='';S.tr=tr;S.tn=[];S.fuel=1e5;V.gearOk=()=>true;V.msgT=0;g.engineOn();g.frames(2);g.toasts.length=0;
+ const r={g,S,V,maxJump:0,shallowOut:false,stops:[],presses:0};
+ for(;r.presses<3;){g.T.go('H');r.presses++;let ps=S.st,px=S.x;
+  for(let i=0;i<6000;i++){g.frames(1);r.maxJump=Math.max(r.maxJump,Math.abs(S.x-px));px=S.x;if(S.depth>0&&S.depth<3&&Math.abs(S.x)>V.EDGE)r.shallowOut=true;
+   if(S.st!==ps){if(S.st==='idle')r.stops.push([+S.x.toFixed(1),+S.depth.toFixed(2)]);ps=S.st}if(S.st==='idle'&&!(g.sb.WIN&&g.sb.WIN.on()))break}
+  if(!S.tr.length&&S.depth<.01)break}
+ return r};
+
+t('x 2092 / 53 m, a telefonos nyom [D33,R2654,D20,L595]: a gép a föld alatt jön vissza, a felszínre a szélen belül ér, és a második HAZA hazaviszi',()=>{
+ const r=heRun(2092,53,[['D',33],['R',2654],['D',20],['L',595]]);
+ ok(r.stops.length>=1&&r.stops[0][1]<.01,'az első megállás a felszínen van, nem 2 m-en: '+JSON.stringify(r.stops));
+ ok(Math.abs(r.stops[0][0])<=r.V.EDGE,'a szélen belül ér fel: '+JSON.stringify(r.stops));
+ ok(r.maxJump<40,'nincs ugrás a szélre (legnagyobb lépés '+r.maxJump.toFixed(1)+' m)');ok(!r.shallowOut,'sekélyen sosem jár a szélen túl');
+ eq(r.S.depth,0);ok(Math.abs(r.S.x)<1,'hazaért: x '+r.S.x.toFixed(2));ok(r.presses<=2,'két gombnyomás, mint a szélen belül: '+r.presses);
+ ok(!r.g.toasts.some(x=>/pálya széle/.test(x)),'nincs pálya-széle üzenet')});
+
+t('x 2092 / 53 m, egyszerű nyom [D53,R2092] és a bal szél (−2092): ugyanígy hazaér; a szélen túl nincs egyenes akna-terv',()=>{
+ for(const sg of [1,-1]){const r=heRun(2092*sg,53,[['D',53],[sg>0?'R':'L',2092]]);
+  ok(r.stops[0][1]<.01&&Math.abs(r.stops[0][0])<=r.V.EDGE,'felszín a szélen belül ('+sg+'): '+JSON.stringify(r.stops));ok(r.maxJump<40,'nincs ugrás ('+sg+')');ok(Math.abs(r.S.x)<1&&r.S.depth===0,'hazaért ('+sg+')')}
+ const g=boot(),S=g.T.S;S.x=2092;S.depth=53;S.tr=[['D',53],['R',2092]];S.fuel=1e5;const n=g.sb.RT.home();ok(!(n&&n.dig),'nincs egyenes akna a szélen túlról')});
+
+t('a régi hiba utáni állapotból (x 1150, 2 m) és a szélen belülről (x 600, 40 m) a HAZA változatlanul a csörlővel indul és hazaér',()=>{
+ for(const [x,d] of [[1150,2],[600,40]]){const r=heRun(x,d,[['D',d],['R',x]]);ok(Math.abs(r.S.x)<1&&r.S.depth===0,'hazaért '+x+'/'+d+': '+r.S.x.toFixed(1));eq(r.V.he,0,'nincs függő szél-jelző')}
+ const g=boot(),S=g.T.S,V=g.sb.VOL;S.x=600;S.depth=40;ok(!V.hOut(),'a szélen belül nem kerüli ki a csörlőt');S.x=2000;S.depth=0;ok(!V.hOut(),'a felszínen nem');S.x=2000;S.depth=40;ok(V.hOut()&&V.he===1,'a szélen túl, mélyben igen')});
+
+t('a szél-jelző nem ragad be: más parancs vagy zuhanás törli, a csörlőt nem indítja',()=>{
+ const g=boot(),S=g.T.S,V=g.sb.VOL;S.x=2092;S.depth=53;S.tr=[['D',53],['R',2092]];S.fuel=1e5;g.engineOn();g.frames(2);g.T.go('H');eq(V.he,1);g.frames(3);g.T.go('idle');g.frames(2);eq(V.he,0,'megállítva törlődik');
+ ok(!(g.sb.WIN&&g.sb.WIN.on()),'nem csörlőz')});
 };

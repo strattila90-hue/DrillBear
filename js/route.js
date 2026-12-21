@@ -50,7 +50,7 @@ const RT={
    const dv=fwd.reduce((a,t)=>a+(t[0]==='D'?t[1]:t[0]==='U'?-t[1]:0),0);const hv=fwd.reduce((a,t)=>a+(t[0]==='R'?t[1]:t[0]==='L'?-t[1]:0),0);if(Math.abs(dv-S.depth)<=.5&&Math.abs(hv-S.x)<=.5)net=fwd}
   const old=RT.trailLen(S.tr),neuN=net?RT.trailLen(net):old,best=Math.min(old,neuN);
   // közvetlen akna, ha jóval rövidebb a bejárt (vagy a hálózaton talált) útnál
-  const dg=RT.digPlan();if(dg&&dg.len<best*.85&&S.fuel>dg.fuel*1.25+(window.calc?calc().fr*20:0)&&Math.abs(S.x)>=0){
+  /* v7.23.1: a pálya szélén túl nincs felszín – onnan nincs egyenes akna */const dg=W.VOL&&VOL.EDGE&&Math.abs(S.x)>VOL.EDGE?null:RT.digPlan();if(dg&&dg.len<best*.85&&S.fuel>dg.fuel*1.25+(window.calc?calc().fr*20:0)&&Math.abs(S.x)>=0){
    const sf=Math.abs(S.x)>E?[[S.x>0?'R':'L',Math.abs(S.x)]]:[];S.tr=sf.concat([['D',S.depth,'x']]);
    msg('{i:compass} Legrövidebb hazaút: egyenes akna a felszínre, '+nf(dg.len,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:dg.len,dig:1}}
   if(net&&neuN<old-1e-6){S.tr=net;msg('{i:compass} Legrövidebb hazaút: '+nf(neuN,0)+' m (a bejárt '+nf(old,0)+' m helyett).');return{old,neu:neuN}}

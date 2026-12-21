@@ -74,6 +74,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.23.1 – HOME from beyond the map edge, underground
+- HOME from underground beyond the map edge (x ±1150 m): the crane used to pull the machine straight up where it was, and the edge limit stopped it about 2 m below the surface and threw it to x 1150. Now the machine first drives back along its tunnel; the crane takes over once it is inside the edge, so it surfaces normally, and a second HOME drives home along the surface, as everywhere else.
+- No direct shaft is planned home from beyond the edge (there is no surface there).
+- No other change; this build is for a short phone test.
+
 ## v7.23 – Fix for the surface frame-rate collapse, safe shaft descent, HOME at the map edge
 - Surface collapse: the v7.22 phone measurement showed that, after the collapse, Chrome draws every canvas created without the `willReadFrequently` setting in software (8.9–15.6 ms for the probe), while canvases with an explicit `willReadFrequently: false` stay GPU-accelerated (0–0.1 ms). This is a document-wide, one-way Chrome switch. The new `js/cv2d.js` (loaded first) gives every 2D canvas of the game and of Pixi an explicit setting, so the switch no longer affects them. The three canvases that are read back get `willReadFrequently: true`.
 - Diagnostic log: "Chrome document-wide acceleration switch-off detected" when the probe without the setting is slow but the explicit one is fast.

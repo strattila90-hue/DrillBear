@@ -2,7 +2,7 @@
 (function(W){
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const rn=n=>((Math.sin(n*127.1)*43758.5)%1+1)%1;
-const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=1150;
+const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=1150,HE_M=5;
 const SITES=[
  {id:'R',x:1000,kind:'strato',name:'Tűzhegy',type:'rétegvulkán (sztratovulkán)',per:23,erup:8,off:3,wind:1},
  {id:'L',x:-1000,kind:'shield',name:'Lávapajzs',type:'pajzsvulkán',per:31,erup:12,off:11,wind:-1}];
@@ -58,11 +58,18 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
  edgeH(){if(typeof S==='undefined'||!(S.depth<3))return false;const tr=S.tr;if(!tr||!tr.length)return false;let x=+S.x,out=false,i=tr.length-1;
   for(;i>=0;i--){const t=tr[i];if(!t||(t[0]!=='L'&&t[0]!=='R'))break;x+=(t[0]==='R'?-1:1)*Math.max(0,+t[1]||0);if(Math.abs(x)>EDGE+1e-6)out=true}
   if(!out||!Number.isFinite(x)||!Number.isFinite(+S.x))return false;const d=S.x-x;tr.length=i+1;if(Math.abs(d)>1e-6)tr.push([d>0?'R':'L',Math.abs(d)]);return true},
+ /* v7.23.1: HAZA a pálya szélén túlról (föld alatt) – a csörlő ott függőlegesen húzná fel a gépet, de a szélen túl nincs felszín:
+    3 m-nél a szél-korlát a gépet a szélre lökte és megállította. Ilyenkor a csörlő helyett a gép a föld alatt, a nyomon jön vissza,
+    és a csörlő csak a szélen belül (EDGE − HE_M) veszi át. Igaz = a csörlőt most ki kell hagyni. */
+ he:0,
+ hOut(){if(typeof S==='undefined'||!(S.depth>0)||!(Math.abs(+S.x)>EDGE))return false;VOL.he=1;return true},
+ heTick(){if(!VOL.he)return;if(typeof S==='undefined'||S.st!=='H'||!(S.depth>0)){VOL.he=0;return}
+  if(Math.abs(S.x)<=EDGE-HE_M&&!(W.NET&&NET.falling)&&W.WIN&&WIN.start())VOL.he=0},
  sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');
   if(typeof toast==='function')toast('{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!')},
  nearest(x){let b=null,bd=1e9;for(const s of SITES){const d=Math.abs(x-s.x);if(d<bd){bd=d;b=s}}return[b,bd]},
  // ---- játékszabályok: pálya széle, forró zóna belépési feltétele
- frame(dt){if(typeof S==='undefined')return;VOL.t+=dt;VOL.msgT=Math.max(0,VOL.msgT-dt);
+ frame(dt){if(typeof S==='undefined')return;VOL.t+=dt;VOL.msgT=Math.max(0,VOL.msgT-dt);VOL.heTick();
   const[s,d]=VOL.nearest(S.x);VOL.near=d<450?s:null;
   VOL.rumble(dt,s,d);
   if(VOL.near&&S.depth<5){const v=VOL.ens();if(!v.s[s.id]){v.s[s.id]=1;if(typeof msg==='function')msg('{i:volcano} Vulkáni zóna: '+s.name+' ('+s.type+'). A Tudás fülön megtalálod a tudnivalókat.');if(typeof toast==='function')toast('{i:volcano} '+s.name+' – '+s.type)}}
