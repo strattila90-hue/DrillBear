@@ -100,7 +100,7 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){const t=T.map.get(WCH.key(i,j));if(!t)continue;x.drawImage(t.cv,Math.round(P.e+(i*Tc-U0)*sc),Math.round(P.f+(j*Tc-V0)*sc));WCH.st.blit++}
   x.imageSmoothingEnabled=sm;x.restore();return true},
  /* a járatlista változásainak követése: a legutóbbi LASTN szakasz képkockánként, a teljes lista (és az öregedés lépcsője) SCAN_MS-onként */
- TR:{arr:null,n:0,L:new Float64Array(4*(D.LASTN|0||4)),scan:0,cs:NaN,m:0,n0:0,qf:new Uint8Array(0),F:new Array(D.SHIFT_N|0||8).fill(null)},
+ TR:{ton:false,tk:-1,tx:0,ty:0,arr:null,n:0,L:new Float64Array(4*(D.LASTN|0||4)),scan:0,cs:NaN,m:0,n0:0,qf:new Uint8Array(0),F:new Array(D.SHIFT_N|0||8).fill(null)},
  invT(T,x0,d0,x1,d1){if(!T.map.size)return;const K=T.kK,sc=T.kSc;if(!(K>0)||!(sc>0))return;const Tc=D.SZ/sc,p=D.TUN_PAD;
   const i0=Math.floor((Math.min(x0,x1)*K-p)/Tc),i1=Math.floor((Math.max(x0,x1)*K+p)/Tc),j0=Math.floor((Math.min(d0,d1)*K-p)/Tc),j1=Math.floor((Math.max(d0,d1)*K+p)/Tc);
   if((i1-i0+1)*(j1-j0+1)>T.max*4){WCH.clear(T);return}for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)WCH.free(T,WCH.key(i,j));WCH.st.inv++},
@@ -116,7 +116,8 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   R.n=Math.max(0,R.n-s);const n0=R.n0|0;if(n0>s)R.qf.copyWithin(0,s,n0);R.n0=Math.max(0,n0-s);R.m=Math.max(0,(R.m|0)-s);R.cs=NaN;WCH.st.shift++;return true},
  track(){const S_=W.S||(typeof S!=='undefined'?S:null),tn=S_&&S_.tn;if(!Array.isArray(tn))return;const R=WCH.TR,N=D.LASTN|0||4;
   if(tn===R.arr&&tn.length)WCH.shift(tn);const n=tn.length;
-  if(tn!==R.arr||n<R.n){R.arr=tn;WCH.clear(WCH.B);WCH.clear(WCH.C);WCH.snap(tn);R.cs=NaN;R.m=0;R.n0=0;return}
+  if(tn!==R.arr||n<R.n){R.arr=tn;WCH.clear(WCH.B);WCH.clear(WCH.C);WCH.snap(tn);R.cs=NaN;R.m=0;R.n0=0;WCH.trim(tn,n);return}
+  WCH.trim(tn,n);
   for(let k=Math.max(0,R.n-N);k<n;k++){const t=tn[k];if(!t)continue;const q=k-(R.n-N),o=q*4;
    if(k<R.n&&q>=0){if(R.L[o]===+t[0]&&R.L[o+1]===+t[1]&&R.L[o+2]===+t[2]&&R.L[o+3]===+t[3])continue;
     /* fúrás: a szakasz eleje marad, a vége nyúlik (index.html step, route.js) – csak a régi és az új vég közötti sáv (+ ráhagyás: homlokfal, törmelék) sül újra,
@@ -126,6 +127,13 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
    if(k>0&&k>=R.n){const p=tn[k-1];if(p){WCH.inv(+p[2],+p[3],+p[2],+p[3])}}/* új szakasz: az előző vége (homlokfal -> folytatás) is változik */
    WCH.inv(+t[0],+t[1],+t[2],+t[3])}
   WCH.snap(tn);const t=now();if(t-R.scan<D.SCAN_MS)return;R.scan=t;WCH.scan(tn)},
+ /* v7.24 B: a járatrajz vágása (js/tntrim.js) a megjelenített fúrófejnél – ha a vágás helye változik, a régi és az új vágási ponttól
+    a lista végéig tartó szakaszok darabjai újra sülnek (nagy sebességnél az ív sok apró szakaszán át is). Nincs foglalás. */
+ trim(tn,n){const T=W.TNT,R=WCH.TR;if(!T)return;const on=!!T.on,k=on?T.k:-1;if(on===R.ton&&k===R.tk&&(!on||(T.ex===R.tx&&T.ey===R.ty)))return;
+  if(on||R.ton){const k0=Math.max(0,Math.min(R.ton?R.tk:n,on?k:n));let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;
+   for(let q=k0;q<n;q++){const g=tn[q];if(!g)continue;a=Math.min(a,g[0],g[2]);b=Math.max(b,g[0],g[2]);c=Math.min(c,g[1],g[3]);d=Math.max(d,g[1],g[3])}
+   if(a<=b&&c<=d)WCH.inv(a,c,b,d)}
+  R.ton=on;R.tk=k;R.tx=T.ex;R.ty=T.ey},
  /* teljes ellenőrzés: koordináta-összeg (váratlan szerkesztés -> a B/C-készlet kiürül) és az öregedés lépcsője szakaszonként */
  scan(tn){const R=WCH.TR,n=tn.length,FQ=D.FADE_Q,N=D.LASTN|0||4,m1=R.m|0,m2=Math.max(0,n-N);
   if(R.qf.length<n){const a=new Uint8Array(Math.max(64,n*2));a.fill(255);a.set(R.qf.subarray(0,Math.min(R.qf.length,R.n0|0)));R.qf=a}

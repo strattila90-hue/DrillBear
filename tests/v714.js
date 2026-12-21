@@ -84,7 +84,7 @@ t('a lépcsős ív rajza: apró folytatódó szakasz -> TNJ (két korong), homlo
  S.tn=tn;S.tr=[['D',283]];S.x=x;S.depth=y+3;let cap=0,tj=0;const c0=vm.runInContext('capD',sb),j0=vm.runInContext('TNJ',sb);
  vm.runInContext('(a,b)=>{capD=a;TNJ=b}',sb)((...a)=>{cap++;return c0(...a)},(...a)=>{tj++;return j0(...a)});eq(g.frames(3),[]);
  ok(tj>0,'TNJ: '+tj);ok(cap>0&&cap<=3*2,'capD csak a valódi végeken: '+cap+' (3 képkocka)');vm.runInContext('(a,b)=>{capD=a;TNJ=b}',sb)(c0,j0);
- const ix=rd('index.html');ok(!/S\.tn\.forEach\(/.test(ix),'nincs forEach-closure a járatciklusban');ok(/for\(let ti=0;ti<S\.tn\.length;ti\+\+\)\{const t=S\.tn\[ti\],nt=S\.tn\[ti\+1\],cont=TNCONT\(t,nt\)/.test(ix))});
+ const ix=rd('index.html');ok(!/S\.tn\.forEach\(/.test(ix),'nincs forEach-closure a járatciklusban');ok(/for\(let ti=0;ti<(S\.tn\.length|tnN);ti\+\+\)\{const t=S\.tn\[ti\],nt=(S\.tn\[ti\+1\]|TNNX\(S\.tn,ti\)),(tr=[^,]+,)?cont=(!tr&&)?TNCONT\(t,nt\)/.test(ix),'járatciklus: TNCONT a következő szakaszra (v7.24: vágás tnN/tr, sáv-átlépés TNNX)')});
 t('noGC: capD előre lefoglalt CAPP (Float64Array 34) tömbbel, TNJ és TNCONT nem foglal; a rajz hibátlan 0-s, NaN és óriás bemenetre',()=>{
  const ix=rd('index.html');ok(/const CAPP=new Float64Array\(34\);/.test(ix));const cd=fnBody(ix,'capD');ok(!/P=\[\]|\.forEach\(|P\.push\(/.test(cd),'capD: nincs tömb / forEach');
  noGC(fnBody(ix,'TNJ'),'TNJ');noGC(fnBody(ix,'TNCONT'),'TNCONT');

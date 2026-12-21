@@ -1,6 +1,6 @@
 # TERV – v7.24 kör (csak terv, kód nélkül)
 
-Állapot: kapuőri jóváhagyásra és Straszi döntésére vár. Kód csak ezután készül.
+Állapot: A–E jóváhagyva és elkészült az ágon (A2 változat). Az F (Műhely) új kérés: terv, kapuőri jóváhagyásra vár, kód még nincs. A 6. szakasz (Föld középpontja) csak rögzített terv, ebben a körben nincs kód.
 
 ## Mi készül ebben a körben, és mi nem lesz éles
 
@@ -42,6 +42,8 @@ A v7.24 a v7.23.2-re épül, így az 1a diagnosztikai szakaszok is benne lesznek
 **A2:** a határ csak a felszínen érvényes, mint most; föld alatt csak jelzés van.
 
 A terv A1-re készül. A2-nél az A.3 föld alatti része kimarad.
+
+**Döntés (2026-12-21, kapuőri jóváhagyással): A2.** A határ csak a felszínen él (x ±1150 m): 150 m-től borostyán, 50 m-től vörös jelzés, határoszlop és sorompó, Nyugodt képben villogás nélkül; a gép pontosan a vonalon áll meg, kár és büntetés nélkül, befelé azonnal indul. Föld alatt nincs határ és nincs megállás; a HAZA a határon túlról is működik. Az ok a 6. szakaszban.
 
 ### A.1 Jelzés (felszínen és föld alatt ugyanúgy)
 
@@ -221,3 +223,84 @@ Merge és élesítés csak sikeres telefonos próba után, Straszi kifejezett j�
 - PixiJS-only;
 - telefonos mérés dönt;
 - a felszíni összeomlás nem térhet vissza.
+
+---
+
+## 6. Későbbi kör: a Föld középpontja és a túloldal (csak rögzített terv, nincs kód)
+
+Straszi terve (2026-12-21): a játékos lefúr a Föld középpontjáig, ott a játék megfordul, és onnan felfelé fúr. A túloldali felszínen csak depó és építhető bázis van, vulkán nincs; az innenső oldal vulkánja marad. Ezért a föld alatti haladás szabad és messzire vezethet: föld alatt nincs oldalhatár (ezért lett A2).
+
+Kötöttségek, amikor ez a kör sorra kerül (külön, jóváhagyott tervvel):
+
+- a 120 fps zuhanás közben követelmény változatlan, a képkocka költsége iránytól független – a „Zuhanás 120” munka érvényes marad;
+- a középpont után a gravitáció, a zuhanás, az akna és a HAZA iránya fordul – ez logika, nem rajzköltség;
+- a túloldali felszín, depó és bázis ugyanazokból a sütött darabokból rajzolódik, tükrözve, vulkán nélkül;
+- a felszínrajz okozta sekély föld alatti lassulás a túloldali felszín közelében is jelentkezne: a sekély-kör javításának mindkét oldalt le kell fednie;
+- a világ iránya egyetlen kapcsoló, nem két külön játék.
+
+---
+
+## F. Műhely: élő, színes szerkezeti rajz (új kérés 2026-12-21 – TERV, kód nélkül)
+
+**Cél:** a Gépészet alfül közepe a látványterv alsó, színes szerkezeti rajza legyen: izzó vonalrajz sötét rácson, a játékbeli gép körvonalával, a gép tényleges állapotával. A fejlettség-százalék és a modulszintek maradnak, a Műhely görgetés nélküli, a fejlesztés egyszerűbb.
+
+### F.1 A rajz
+
+- **Forma:** SVG marad (DOM, csak `view()`-nál épül újra; a fő ciklusban nincs költség; a `viewBox` miatt minden méreten éles). A geometria a játékbeli gép koordinátáiban (gépi méter, a test −14,5…+0,7 m, ugyanaz, mint a `drawF` `lw(a,b)`), a körvonalakat a játékbeli rajz pontjaiból veszem át: hátsó henger, kazándóm kéményekkel, kabinablakok, árboc, csuklós szakasz, homlokpajzs, fúrókúp, két lánctalp-egység.
+- **Csoportok és színek** (egy helyen, `data/workshop.js`; a kártyák `--c` színe is innen jön, így a rajz és a kártya mindig egyezik):
+
+  | Rajzcsoport | Modul | Szín |
+  |---|---|---|
+  | kazán, kémények, gőzcső | Meghajtás (d) | réz |
+  | generátor | Áramfejlesztő (g) | réz |
+  | kabin, ablakok | – (nem fejleszthető) | borostyán |
+  | géptest, páncéllemezek, árboc | Páncél (h) | acélkék |
+  | fúrókúp, vágóélek | Fúrófej (f) | narancssárga |
+  | lánctalp, görgők, futómű | Lánctalp (TRK) | zöldes |
+  | tank | Üzemanyagtartály (t) | **kérdés** – javaslat: réz (a kazán ellátása) |
+  | raktér | Raktér (c) | **kérdés** – javaslat: acélkék (a géptest része) |
+
+- **Kiemelés:** a kiválasztott csoport teljes fényerő, vastagabb vonal és saját színű ragyogás; a többi kb. 35%-os. Modulváltáskor (csap, kártya, gomb) a kiemelés azonnal követi. Nyugodt képben a ragyogás állandó, nincs villanás.
+- **Számozott jelölések:** kerek számcsapok vezetővonallal a modulra mutatnak; a szám egyezik a kártya számával. A ~44 px-es közös találati kezelő marad.
+- **Kopás és sérülés a rajzon:**
+  - fúrófej (`S.hw`): a kopással sötétedő, kiégett narancs; 50% fölött hiányzó vágóélek;
+  - lánctalp (`WEAR.tk()`): sötétebb zöld, ritkuló láncszemek;
+  - páncél (`S.hp` < 100): vörös sérülésjelek a lemezen, és a figyelmeztető ikon a csapon;
+  - tank, raktér, generátor: a töltöttségi sáv marad.
+  - A „Mindent rendbe” (és minden egyes javítás) után a `view()` újrarajzol, a rajz a friss állapotot mutatja.
+
+### F.2 Elrendezés görgetés nélkül (360×640 és 394×853, HU/EN)
+
+Felülről lefelé: alfülek → gyorsszerviz-sáv (csak ha kell, egy sor) → **a rajz, a képernyő közepén, a maradék magasságot kitöltve** (a fejlettség-sávval a sarkában) → számozott, színjelölt modulsor (szint „3/10”, és jelzés, ha a fejlesztés megfizethető) → tömör részletpanel: név és szintpöttyök, Most → Következő minden értékkel két oszlopban, állapotsáv, és a mindig látható „Fejlesztés – ár” gomb. A betűpadló (12 px) és a 44 px-es célok maradnak; a hosszú magyarázó sor rövidül, de nem tűnik el.
+
+**Egyszerűbb fejlesztés:** a csapra vagy a kártyára koppintás kiválaszt, egy koppintás fejleszt; a gomb a panel alján mindig ugyanott van, görgetés nélkül. Fejlesztés után a kiválasztás marad, a rajz a frissített csoportot egyszer felvillantja (Nyugodt képben nem).
+
+**Kérdés:** a többi alfül (Szerviz, Fúrófej, Lánctalp, Modulok) is legyen görgetés nélküli? Javaslat: a Szerviz igen; a Fúrófej, Lánctalp és Modulok lista összecsukott kártyákkal fér el, és ha 360×640-en mégsem, csak a lista görgessen belül, a fülek és a szervizsáv álljanak.
+
+**Kérdés:** a lánctalp nem a Gépészet-alkatrészek része, hanem saját alfül. Javaslat: a rajzon a lánctalp is kijelölhető (7. csap); ilyenkor a részletpanel a lánctalp kopását, javítását és fejlesztését mutatja (ugyanazok a hívások, mint a Lánctalp fülön).
+
+### F.3 Fájlok
+
+- `data/workshop.js` (új): színek, átlátszóságok, kopási küszöbök, méretek – nincs bűvös szám a kódban;
+- `js/bpdraw.js` (új): a szerkezeti rajz SVG-je az állapotból (csoportok, kopás, csapok);
+- `js/blueprint.js`: az elrendezés, a modulsor és a részletpanel; a régi rajzfüggvény kikerül;
+- `index.html`, `sw.js`: a két új fájl a listákban; `js/i18n_en2.js` vagy `L(hu,en)` az új feliratokhoz.
+
+### F.4 Tesztek
+
+- a csoportszín = a kártya `--c` színe minden modulnál;
+- kiválasztás: pontosan egy kiemelt csoport, és modulváltáskor követi;
+- a kopás 0% és 80% között eltérő színt és jelölést ad; sérült páncélnál van jel, épnél nincs; a „Mindent rendbe” után a rajz az új állapotot mutatja;
+- 0-ás, NaN és szélső állapot (hw 100, hp 0, üres tank) mellett nincs hiba;
+- böngészős mérés 360×640 és 394×853, HU/EN: a Gépészet alfül nem görget, nincs 12 px alatti betű és 44 px alatti cél;
+- a meglévő Z81 (dizájncsalád, csapválasztó) zöld marad.
+
+### F.5 Teljesítmény
+
+A rajz csak megnyitáskor és állapotváltáskor (vásárlás, javítás, kiválasztás) épül. A játék fő ciklusát nem érinti; a 120 fps-es zuhanás-követelményre nincs hatása.
+
+### F.6 Melyik verzióba
+
+- **Javaslat:** F a v7.24-be, a mostani APK helyett egy közös APK-val. Egy telefonos próba fedi az A–F-et, így ez a leggyorsabb út az élesig. Az ára, hogy a v7.24 próbája a Műhely elkészültéig vár.
+- **Másik út:** a v7.24 APK most megy próbára; az F utána v7.25 lesz, külön APK-val és próbával.
+

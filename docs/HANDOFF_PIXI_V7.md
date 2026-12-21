@@ -690,6 +690,14 @@ node tests/run.js Z75
   - **blockH** (`js/volcano.js`): a nyom végétől az első U/D bejegyzésig minden L/R szakasz x-tartománya számít.
   - **Külön lelet (nincs javítva):** a 2026-12-20-i napló x ≈ 1150 m-es 1 képkockás H -> idle villogása a pálya széle (`EDGE`=1150): a nyomban a szélen túli `R` szakasz (mélyben, 3 m alatt a szél nem érvényes), a HAZA arra indulna, a szél minden lépésben megállítja. Felszerelés nélkül v7.22-ben már a vulkán-üzenet jön; jó felszereléssel a villogás megmarad. A „pici D bejegyzés” feltevés téves (a `RT.home` a felszínen a vegyes nyomot összevonja).
   - Tesztek: Z123, Z124 (`tests/v722.js`). VER 7.22, sw `drillup-v242`.
+- **v7.24 (kapuőri jóváhagyás, terv: `docs/TERV_v724.md`; Straszi döntései):**
+  - A2 pályaszél csak a felszínen: `data/edge.js` (`EDGEDATA`), `js/edge.js` (`EDG`: jelzés, pontos megállás a `step`-ben `EDG.cap`, merülő ív a határ közelében nem indul – `EDG.arcOk` a `js/arc.js`-ben). A `js/volcano.js` `EDGE` az adatból jön.
+  - B kocka: `js/tntrim.js` (`TNT`) – a járatrajz a megjelenített fejnél ér véget (tunLoop, `WCH.trim`, `GW.walls`). Csak megjelenítés.
+  - C oldalmaró lapát: `data/paddle.js`, `core/physics/paddle.js` (`PDLG`, tiszta), `js/paddle.js` (`PDL`, fprof sáv `pdl`). Húrhelyzet: `PDL.pose()` a `_ah` előtt; tengelyirányban null (különben a tájolás π-t fordulna, és a `tl` zár lassítaná az ívet). A kimart sáv `S.tn` bejegyzés 6. elemmel (`1`), a fúrt fej-szakasz ELÉ szúrva; `TNNX` (index.html) a rajzban átlép rajta, a `TNT` is. Mentésformátum nem változott (a 6. elem opcionális).
+  - D fékszikra: `js/brakefx.js` (`BFX`), `NET.bkP` súrlódási teljesítmény, `ARM.PC` betét-érintkezési pontok; Nyugodt kép: 30%, nincs villódzás, nincs ABS-villanás.
+  - E: vízjel (főmenü, Menü fül, Beállítások), `LICENSE` (A változat), `THIRD_PARTY.md`, README jelvény.
+  - Ismert, nem javított: az ív kijáratánál az utolsó vízszintes lépcső „haladás” módban fut (az előző függőleges szakasz ±2,2 m-es sávja szabadnak számít), így ott kis bevágás marad, és a gép a sáv széléig egy lépésben ugrik.
+  - Tesztek: Z130–Z134 (`tests/v724.js`); a v714 járatciklus-regex és a Z3 lánc-folytonosság a sávra igazítva. VER 7.24, sw `drillup-v246`.
 - **v7.23.2 – „Zuhanás 120”, 1a mérőkör (kapuőri jóváhagyás, terv: `docs/TERV_zuhanas120.md`):**
   - Az (e) GPU-bontás (`js/gpub.js`) három új eleme a `dash` és a `pix` között: `strat` (az A-készlet: `STRA` + `HROCK`, sütött darab vagy élő rajz – `index.html`: a `wchA` igaznak számít), `glow` (`HTEX.glowFill` nem vesz sorba, így a kirajzolás és a kivágás is kimarad), `deco` (a `wchB` igaznak számít: a B-készlet, a `HSLAB.cut`, az `ORB.c2d` és az élő járatrajz kimarad; a `HGND.decor` csak a fényhelyeket gyűjti). Élő tartalékrajz egyiknél sem fut.
   - 33 × 4 mp = 132 mp (`DIAG.C.DUR.gpu`, a gomb felirata HU/EN). A régi szakaszok sorszáma változatlan, a felbontás-szakaszok a 29. és a 31. szakaszba kerültek.

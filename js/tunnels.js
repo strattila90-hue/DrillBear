@@ -33,7 +33,7 @@ const eStep=(s,tgt)=>{const h=EC[CH],fl=EC[CFL],T=s[T_],eff=T<1?1:Math.max(.4,1-
 const eLand=s=>s[FD_]<SAFE||s[VI_]<=EC[CVS];
 // teljes fék a pálya i. állapotából: sértetlen marad-e (EC[CDB]: a fékút)
 const eBrake=i=>{const s=EB;eGet(i,s);const d0=s[D_];for(let k=0;k<10000;k++){const r=eStep(s,1);if(r===1){EC[CDB]=s[D_]-d0;return true}if(r===2){EC[CDB]=s[D_]-d0;return eLand(s)}}EC[CDB]=s[D_]-d0;return true};
-const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
+const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,bkP:0/* v7.24 D: a fék súrlódási teljesítménye (W) – csak a szikrák olvassák */,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)
  tol(){return VTOL[(S.u&&S.u.h)|0]||VTOL[0]},lethalV(){const hp=Math.max(0,+S.hp||0);return NET.tol()*Math.sqrt(.36+hp/55)},
  // ---------- gyors keresés: 32 m-es rács (az utolsó, éppen növekvő szakasz és a nagyon hosszúak külön listában) ----------
@@ -121,7 +121,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
    NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
    const ab=NET.bk*AB*eff*(NET.vz>4&&NET.bk>.5?1+.12*Math.sin(NET.asp):1);let a=G-k*(1+.8*NET.fin)*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
    const man=NET.bkIn>=.9&&NET.bk>.85&&!cav&&!dnB/* v7.13 C: a barlang közepén a karok nem foghatnak falat; v7.23 (a): lefelé menetben nem rögzít */;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;if(cav){if(CAVG.wet(S.x,S.depth))vN=CAVG.water(NET.vz,h);/* tó: lassú süllyedés */else if(vN<VMIN)vN=VMIN/* a fék lassít, de a levegőben nem állhat meg */}const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
-   NET.bkT=Math.max(0,NET.bkT+m*ab*(NET.vz+vN)/2*h/NET.hcap()-NET.cool()*h);
+   NET.bkP=m*ab*(NET.vz+vN)/2;NET.bkT=Math.max(0,NET.bkT+NET.bkP*h/NET.hcap()-NET.cool()*h);
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}
   const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}

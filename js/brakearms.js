@@ -9,7 +9,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('brakearms');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
-const ARM={e:0,pe:0,f:0,pf:0,
+const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek érintkezési pontjai (képpont) és irányai: x, y, kifelé x/y, tengely x/y */,
  // a, a gép hossztengelye menti hely (méter, a faroktól az orr felé negatív), b: oldal
  AT:[-2.2,-5.6],
  // rácsszárnyak helye a tengely mentén (a farok felé, a test szélén)
@@ -26,7 +26,7 @@ const ARM={e:0,pe:0,f:0,pf:0,
  pin(x,p,r){x.fillStyle='#1d1f22';x.beginPath();x.arc(p[0],p[1],r+.7,0,TAU);x.fill();x.fillStyle='#aeb3b9';x.beginPath();x.arc(p[0],p[1],r,0,TAU);x.fill();x.fillStyle='#d9a63a';x.beginPath();x.arc(p[0],p[1],r*.4,0,TAU);x.fill()},
  /* v7.05: zero-GC – a köztes pontok egy 64 elemű, újrahasznosított [x,y] gyűrűből jönnek (egy szakaszban legfeljebb ~20 él egyszerre),
     a segédfüggvények modulszintűek (nincs képkockánkénti closure), a ciklusok indexesek, a hőszínek egyszer elkészülő táblából. A rajz változatlan. */
- draw(V){const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=n?cl((n.bkT||0)/1.5,0,1):0,ab=ARM.abs(),
+ draw(V){ARM.pn=0;const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=n?cl((n.bkT||0)/1.5,0,1):0,ab=ARM.abs(),
    o0=lw(0,0),o1=lw(1,0),o0x=o0[0],o0y=o0[1],axl=Math.hypot(o1[0]-o0x,o1[1]-o0y)||1;AX[0]=(o1[0]-o0x)/axl;AX[1]=(o1[1]-o0y)/axl;
   x.save();x.lineCap='round';x.lineJoin='round';
   for(let si=0;si<2;si++){const sg=si?1:-1,q=lw(0,sg),ql=Math.hypot(q[0]-o0x,q[1]-o0y)||1;OUT[0]=(q[0]-o0x)/ql;OUT[1]=(q[1]-o0y)/ql;
@@ -59,7 +59,8 @@ const ARM={e:0,pe:0,f:0,pf:0,
     x.fillStyle=hot>.4?'#ffe0a0':'#b8bcc2';for(let i=-3;i<=3;i++){const u=i*bw*.27;x.beginPath();const a=PT(u-.05,bt),b=PT(u,bt+.08),c2=PT(u+.05,bt);x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineTo(c2[0],c2[1]);x.fill()}
     if(hot>.3){const g=PT(0,bt*.5);x.fillStyle=hotGlow(hot);x.beginPath();x.arc(g[0],g[1],pxm(.6,K),0,TAU);x.fill()}
     // blokkolásgátló: a betét felvillan a nyomáscsúcson
-    if(ab>.85&&n&&n.vz>8){const g=PT(0,bt+.05);x.fillStyle='rgba(255,220,140,.6)';x.beginPath();x.arc(g[0],g[1],pxm(.14,K),0,TAU);x.fill()}
+    {const pc=ARM.pn*6,g=PT(0,bt+.08),P=ARM.PC;if(pc<P.length){P[pc]=g[0];P[pc+1]=g[1];P[pc+2]=OUT[0];P[pc+3]=OUT[1];P[pc+4]=AX[0];P[pc+5]=AX[1];ARM.pn++}}// v7.24 D: a szikrák innen indulnak
+    if(ab>.85&&n&&n.vz>8&&!(W.CALM&&CALM.on())/* v7.24 D: Nyugodt képnél nincs felvillanás */){const g=PT(0,bt+.05);x.fillStyle='rgba(255,220,140,.6)';x.beginPath();x.arc(g[0],g[1],pxm(.14,K),0,TAU);x.fill()}
     ARM.pin(x,p,pxm(.06,K));ARM.pin(x,h,pxm(.08,K))}}
   x.restore()}};
 // ---- zero-GC segédek (v7.05) ----

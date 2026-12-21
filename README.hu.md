@@ -8,7 +8,7 @@
 
 <p align="center">
 
-[![License: MIT](https://img.shields.io/github/license/strattila90-hue/DrillUp)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-c0392b)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/commits)
 [![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/releases/latest)
 [![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp)
@@ -72,7 +72,8 @@ Sima JavaScript, HTML5 canvas és CSS – nincs keretrendszer, nincs csomagoló,
 Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRIBUTING.md](CONTRIBUTING.md). A `good first issue` címkéjű feladatok jó kezdőpontok.
 
 ## Licenc / közreműködők
-[MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
+© 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
+A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: Strasszer Attila.
 
 ## v5.96 – HUD-javítások, egységes műszerfal-betű
 - A kazán-panel a közelkép / páncél / raktár kártyák alá kerül (telefonon eddig eltakarta őket).

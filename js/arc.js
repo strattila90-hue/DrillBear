@@ -32,6 +32,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   if(W.CH&&CH.at(S.x,S.depth))return null;                                           // kamrában a régi gyors fordulás
   const legs=dive?ARC.legs(cur,s,ARC.RD,ARC.ND):ARC.legs(cur,s,ARC.R,ARC.N);let up=0;for(const l of legs)if(l[0]==='U')up+=l[1];
   if(up>0&&up>S.depth-1.5)return null;                                                     // a felszín közelében nincs hely az ívre
+  if(dive&&W.EDG&&!EDG.arcOk(S.x,legs,cur))return null;                                  // v7.24 A2: a merülő ív sekély része a felszíni határon túlra érne – egyenes merülés
   ARC.pl={legs,i:0,rem:legs[0][1],tgt:s,cur};
   if(!ARC.told){ARC.told=1;try{msg(dive?'{i:arc} A gép ívben merül a földbe – a hátulja nem emelkedik fel.':'{i:arc} Íves forduló: a gép '+ARC.R+' m sugarú ívben fúrja át magát a kanyaron – nem kell forgókamra.',true)}catch(e){}}
   return legs[0][0]}catch(e){if(W.DBG)DBG.err='arc: '+(e.message||e);ARC.pl=null;return null}},

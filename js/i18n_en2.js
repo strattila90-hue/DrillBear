@@ -349,5 +349,6 @@ W.I18N_DICT=Object.assign(W.I18N_DICT,{
 "A fejlesztés lezárva – az elért szint megmarad.":"Upgrades are closed – the level you reached stays.","Vonat indítása – eladás":"Start the train – sell","Vonat indítása – elszállítás":"Start the train – haul away","A depó tele – a vonat úton":"Depot full – the train is away","A depó tele – nincs eladható anyag":"Depot full – nothing to sell","befagyasztva":"frozen","a fal teljes!":"the wall is complete!",
 "Fix fúróállomás – a torony nem fejleszthető, csak a fúrószár (csőtípus).":"Fixed drilling station – the tower cannot be upgraded, only the drill rod (pipe type).",
 "{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!":"{i:volcano} HOME cannot start: the volcano's hot zone blocks the surface route. Drill down and pass beneath the volcano!",
-"{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!":"{i:volcano} HOME: drill down and pass beneath the volcano!"});
+"{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!":"{i:volcano} HOME: drill down and pass beneath the volcano!",
+"Fejlesztő: Strasszer Attila · © 2026":"Developer: Strasszer Attila · © 2026"});
 })(typeof window!=='undefined'?window:globalThis);

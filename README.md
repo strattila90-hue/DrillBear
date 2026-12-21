@@ -8,7 +8,7 @@
 
 <p align="center">
 
-[![License: MIT](https://img.shields.io/github/license/strattila90-hue/DrillUp)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-c0392b)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/commits)
 [![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/releases/latest)
 [![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp)
@@ -69,10 +69,18 @@ Vanilla JavaScript, HTML5 canvas and CSS – no framework, no bundler, no runtim
 Bug reports, ideas and pull requests are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are a good place to start.
 
 ## License / credits
-Released under the [MIT License](LICENSE). All game content and the film relics are original and fictional. Developer: strattila90.
+© 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE).
+Releases before v7.23 were published under the MIT License. Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). All game content and the film relics are original and fictional. Developer: Strasszer Attila.
 
 ---
 ⭐ If you like it, please give it a star — it really helps!
+
+## v7.24 – Map edge, cube fix, side-grinder paddle, brake sparks, watermark
+- Map edge (surface only, x ±1150 m): amber warning from 150 m, red from 50 m, a post and a barrier; the machine stops exactly on the line without damage and can turn back at once. Underground there is no limit, and HOME works from beyond the edge.
+- Fast drilling: the emptied "cube" no longer shows ahead of the drill head. The tunnel drawing now ends at the displayed head; collection, saving and collisions are unchanged.
+- Side-grinder paddle (Workshop → Modules, base level free): in a turn the machine takes a chord pose, the inner grinder cuts a band and the outer hydraulics brace it, so the tail stays in the drilled path. In rock harder than the paddle limit the turn slows down but always finishes. Levels 1–5: 120–2000 MPa.
+- Brake pads glow and throw sparks in proportion to the friction power. In Calm view: 30% of the sparks and no flicker.
+- Watermark "Developer: Strasszer Attila · © 2026", proprietary licence (all rights reserved; earlier releases stay MIT), THIRD_PARTY.md.
 
 ## v7.23.2 – Measurement build for the 120 fps fall (step 1a)
 - Diagnostics, (e) GPU breakdown: the 2D work of the rock layers on top of the Pixi rock is now split into three extra stages: strata and rock blocks, glowing cracks, and set B (ledge, pockets, embedded details, tunnels) with decor. Each stage switches its part off completely, without the live fallback drawing.

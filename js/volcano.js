@@ -2,7 +2,7 @@
 (function(W){
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const rn=n=>((Math.sin(n*127.1)*43758.5)%1+1)%1;
-const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=1150,HE_M=5;
+const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=(W.EDGEDATA&&W.EDGEDATA.X_M)||1150/* v7.24: data/edge.js */,HE_M=5;
 const SITES=[
  {id:'R',x:1000,kind:'strato',name:'Tűzhegy',type:'rétegvulkán (sztratovulkán)',per:23,erup:8,off:3,wind:1},
  {id:'L',x:-1000,kind:'shield',name:'Lávapajzs',type:'pajzsvulkán',per:31,erup:12,off:11,wind:-1}];

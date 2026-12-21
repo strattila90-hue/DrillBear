@@ -136,7 +136,8 @@ const GW={
  walls(LY,St,K,top){const p=GW.wP;for(let i=0;i<p.length;i++)p[i].visible=false;const tn=St&&St.tn;if(!tn||!tn.length){GW.n.wall=0;return}
   const T=W.GTX.get('wall'),tex=T.tex,tw=tex.width||128,th=tex.height||256,ppm=GW.ppm,ox=GW.ox,oy=GW.oy,pk=ppm/K,Wd=GW.Wd,Hd=GW.Hd,
    wIn=(D.TUN_HALF-D.WALL_IN)*pk,wid=(D.WALL_IN+D.WALL_W)*pk,sc=wid/tw,L=th*sc,TN=W.TNL;if(wid<1){GW.n.wall=0;return}let u=0;
-  for(let q=0;q<tn.length&&u+1<p.length;q++){const t=tn[q];if(!t)continue;const x1=ox+t[0]*ppm,y1=oy+t[1]*ppm,x2=ox+t[2]*ppm,y2=oy+t[3]*ppm,al=Math.min(1,(TN&&TN.fade?TN.fade(t):1)*D.WALL_A*GW.wa);if(!(al>0))continue;
+  const TT=W.TNT,tOn=!!(TT&&TT.on),tN=tOn?Math.min(tn.length,TT.k+1):tn.length;/* v7.24 B: a falsáv is a megjelenített fúrófejnél ér véget (js/tntrim.js) */
+  for(let q=0;q<tN&&u+1<p.length;q++){const t=tn[q];if(!t)continue;const tr=tOn&&q===TT.k,x1=ox+t[0]*ppm,y1=oy+t[1]*ppm,x2=ox+(tr?TT.ex:t[2])*ppm,y2=oy+(tr?TT.ey:t[3])*ppm,al=Math.min(1,(TN&&TN.fade?TN.fade(t):1)*D.WALL_A*GW.wa);if(!(al>0))continue;
    const md2=(t[1]+t[3])*.5,c=GW.dk(GW.lyTint(LY,md2),GW.wd);
    if(t[1]===t[3]){if(y1<top-wid-wIn||y1>Hd+wid+wIn)continue;const a=Math.max(-wid,Math.min(x1,x2)),b=Math.min(Wd+wid,Math.max(x1,x2));if(b-a<1)continue;
     let v=p[u++];GW.ws(v,tex,a,y1-wIn,-Math.PI/2,b-a,sc,md(ox-a,L),c,al,wid);v=p[u++];GW.ws(v,tex,b,y1+wIn,Math.PI/2,b-a,sc,md(b-ox,L),c,al,wid)}
