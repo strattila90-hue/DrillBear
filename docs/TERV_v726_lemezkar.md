@@ -1,0 +1,247 @@
+# v7.26 terv – multifunkciós lemezkar (vedersor-lánccal maró, toló és fékező oldallemez)
+
+Állapot: **terv, kód nincs.** Kapuőri jóváhagyásra vár (CLAUDE.md 4.1 és 5.1). Merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
+Alap: Straszi jóváhagyott látványterve (2026-12-21) – a gép mindkét oldalán, a test teljes hosszában futó lemezkar, a külső élén vedersor-lánccal.
+Kiváltja: a v7.24 C oldalmaró lapátot (kis marótárcsa és támasztótalp, előre kiszámolt kimart sáv).
+
+---
+
+## 0. Mit jelent a „két oldal” a játék 2D nézetében
+
+A játék függőleges metszetben mutatja a gépet (x vízszintes, mélység lefelé). A fordulás ebben a síkban történik, ezért a gép két **oldala** ebben a síkban:
+- a **talpoldal** (a lánctalpak felőli hosszanti él),
+- a **tetőoldal** (a kazán, az árboc felőli hosszanti él).
+
+Forduláskor a kanyar irányától függ, melyik a belső (maró) és melyik a külső (toló) lemez. Lefelé haladva jobbra fordulva például a talpoldal kerül belülre, balra fordulva a tetőoldal.
+A látványterv felülnézete (bal alsó kép) 3D-s szemléltetés. A játékban a két lemez a gép két hosszanti élén jelenik meg, mint a fő képen és a jobb alsó képen. → **1. kérdés a kapuőrnek.**
+
+---
+
+## 1. Geometria (mérve, a meglévő húrmodellel)
+
+A számításhoz a meglévő `core/physics/paddle.js` húrmodelljét használtam, nem becslést:
+- az orr és a farok is a fúrt pályán van, a test merev, egyenes;
+- L = 14,5 m, a test félszélessége 2,15 m, a furat félszélessége 2,2 m;
+- a pálya valódi körív, egyenes nekifutással és kifutással;
+- a lépés legfeljebb 0,25 m orr-előrehaladás vagy 2° elfordulás, a kettő közül a kisebb.
+
+| Forduló | Ívhossz | Legnagyobb benyomulás a belső falba (kimarandó mélység) | A belső lemez szükséges kinyúlása lépésenként (+5 cm szabad tér) | A külső falig mért legnagyobb rés (toló kinyúlás) | Kimart sarló területe | Lépésszám (nekifutással, kifutással) |
+|---|---|---|---|---|---|---|
+| R9 (fél-U, menet közben) | 14,14 m | **3,47 m** (az ív kezdete után ~15 m-rel) | **0,22 m** | **0,68 m** | ~42 m² | 123 |
+| R4,5 (szűk, állóhelyből) | 7,07 m | **4,44 m** | **0,27 m** (itt a 2°-os határ köt: ~0,16 m orr-lépés) | **0,05 m** | ~46 m² | 97 |
+| U-forduló (2 × R9 negyedív) | 28,27 m | **3,62 m** | **0,22 m** | **0,78 m** | ~71 m² | 180 |
+
+**Következtetések:**
+- A **sarló 3,5–4,4 m mély**. A lemez ennyire nem nyúlhat ki, és nem is kell. A belső lemez a test oldalához képest csak **0,22–0,27 m-rel** jár előrébb. A mélység lépésről lépésre gyűlik össze: a gép oldalra „bemarja magát”, ahogy a vedersor-lánc egy kis szelettel a test előtt halad.
+- **Kinyúlási határok (javaslat):**
+  - belső lemez: **0,6 m**, ami 2× tartalék, így gyorsabban is lehet marni;
+  - külső lemez: **1,0 m**, ami az U-forduló 0,78 m-ét fedi.
+- Egyenes fúrásban mindkét lemez a test körvonalán belül van: a külső felülete a 2,15 m-es félszélességen, ez 5 cm-rel a 2,2 m-es furaton belül van.
+
+**A lemezkar szerkezete** (adat a `data/blade.js`-ben):
+- **lemez:** 12,0 m hosszú (a hátsó rekesztől a pajzs mögéig), 0,35 m vastag;
+- **vedersor-lánc:** a külső élen fut végtelenítve, 0,4 m-es osztással, 0,8 m-enként kanál fogakkal, a két végén görgővel;
+- **hidraulika:** oldalanként 5 hidraulikus henger, mindegyik a futómű vázának egy csomópontjához csatlakozik (FRAME/LEG_X), a lemezt párhuzamos csuklós rúd tartja;
+- **törmelék:** a lemez csatornáján a daráló és a csiga felé halad (a meglévő GRM daráló és csiga, `js/grindmech.js`).
+
+---
+
+## 2. Működés forduláskor (állapotgép, `LK.ph`)
+
+| Fázis | Mi történik | Vége |
+|---|---|---|
+| 0 Behúzva | egyenes fúrás: a lemezek a körvonalon belül, nincs lassítás | az ív terve elkészül (ARC.pl) |
+| 1 Közelítés | a gép az ív előtt `APPR_M` (2 m) alatt `V_APPR` (0,6×) sebességre lassul; a lemezek `OPEN_S` (0,6 s) alatt kinyílnak | az első lépés, amelynél a szabad tér 5 cm alá menne (érintkezés) |
+| 2 Fordulás | lépésenként: (a) a következő lépés pózának kiszámítása (≤0,25 m, ≤2°); (b) **szabad-tér ellenőrzés**: a következő póz test-körvonala ≥5 cm-rel a szabad téren belül van-e (járat ∪ kimart sarló); (c) ha **nem**, a gép **áll**, a belső lemez tolódik a fal felé (legfeljebb 0,6 m), a lánc mar; (d) ha **igen**, a gép a lépést megteszi | a farok kiér az ívből, plusz `TAIL_M` (1 m) |
+| 3 Kifutás | nyomásleengedés (0,3 s) → a lánc lepörög (1,2 s) → behúzás (0,6 s) → a sebesség fokozatosan visszaáll (1,5 s) | behúzva, 1,0× sebesség |
+
+**Belső lemez (maró):**
+- **Előtolás:** a fal felé `v_f = A' / ℓ_érintkezés`. Itt `A'` a lánc 2D-s marási teljesítménye (m²/s), `ℓ_érintkezés` a lemez kőzettel érintkező hossza.
+- **Marási sebesség:** `A' = A0[szint] · clamp(határ / σ_kőzet, MIN_K, 1)`. `σ` a réteg nyomószilárdsága (HR, MPa), a határ a lemezkar szintjének kőzethatára. A MIN_K = 0,15 alsó határ miatt kemény kőzetben is mar, csak lassan: **lassul, de nem áll meg végleg**.
+- **Haladás:** a gép csak akkor lép tovább, ha a szabad tér már megvan. A sebességet tehát a kimart mennyiség és a keménység együtt adja.
+- **Kalibrálás:** az `A0` táblát úgy hangolom, hogy a 0. szinten, puha kőzetben (5 MPa) egy R9-es forduló ideje az ugyanilyen hosszú egyenes fúrás ~1,6-szorosa legyen (a mostani 0,6-os kanyar-tényezőnek megfelelően).
+
+**Külső lemez (toló):**
+- A falig kinyúlik (R9: ≤0,68 m, U: ≤0,78 m), utána `p_ki` nyomással tol.
+- Az erő 5 hengeren oszlik el: `F = p · π·d²/4 · 5`, ahol d = 0,12 m (PDLDATA.PISTON_D_M).
+- A nyomás `NOM_P[szint]`-ig fut fel (12–40 MPa, a mostani szinttábla).
+- A diagnosztika hengerenkénti erőt is mutat.
+
+**Belső nyomás:** `p_be = NOM_P · clamp(σ / határ, 0,2, 1)`. Kemény kőzetben a lemez teljes nyomással nyomódik a falnak.
+
+---
+
+## 3. A kimart járat írása érintkezés alapján (`core/terrain/cutprof.js`, CUTP)
+
+Új adatszerkezet: **sarló-profil fordulónként.** Nincs előre kiszámolt, érintkezés nélkül megjelenő járatrész.
+
+**Felépítés:**
+- Egy rekord adatai: az ív középpontja `(cx, cy)`, a sugár `R`, a kezdőszög és a forgásirány, valamint `NB = 64` szögtartomány-cella. A szögtartomány az ívnél szélesebb (−30° … 120°), mert a test farka a nekifutó egyenesen is benyomul.
+- Cellánként egy érték: **`rb[k]` – a kimart határ sugara** (Float32Array). Alapértéke „nincs kimarva”.
+
+**Szabad tér:**
+- Szabad a pont, ha a meglévő járatban (S.tn kapszulák) van, **vagy** ha valamelyik rekord szögtartományában `rb(φ) ≤ r ≤ R`.
+- Ez a középpont körüli polárkoordinátás próba olcsó: 1 atan2, 1 gyök, 1 tömbolvasás.
+
+**Írás:**
+- Minden fordulási lépésben a belső lemez vágóéle egy szakasz.
+- Cellánként a középpontból induló sugár metszi a vágóélt, ott `rb[k] = min(rb[k], r_metszés)`.
+- **Csak ott tűnik el kőzet, ahol a lánc ténylegesen végigment:** a vágóél aktuális helyén, a lánc szélességével (0,3 m).
+
+**Teszt-invariánsok:**
+- a kimart terület minden pontja ≤0,3 m-re van a lánc valamelyik rögzített helyzetétől;
+- a közelítés alatt nincs kimart cella.
+
+**Összefésülés a járathálózattal:**
+- `NET.free/hit/reach/floor/ahead` a CUTP rekordjait is nézi.
+- A rekord befoglaló téglalapja a meglévő NET.idx rácsba kerül, így a lekérdezés csak a közeli rekordokat vizsgálja.
+
+**Rajz (PixiJS):**
+- Rekordonként egy előre lefoglalt SimpleMesh-sáv: 2·(NB+1) csúcs, a rb-határtól a belső falig.
+- A csúcsok helye Float32Array-ben frissül, csak ha a profil változott: forduláskor legfeljebb 10 Hz-cel, utána soha.
+- A járat textúrája ugyanaz, mint a járatoké (SCN.tun).
+
+**Régi mentések:**
+- A v7.24 C lapát kimart sávjai (S.tn 6. eleme = 1) változatlanul betöltődnek és rajzolódnak. Új ilyen sáv nem keletkezik.
+- A régi `S.pdl` szint a lemezkar szintje lesz (ugyanaz a 6 szint, ár és kőzethatár; a név „Lemezkar” lesz).
+
+---
+
+## 4. Fordulás, zuhanási fékezés, behúzás – egy rendszerben
+
+**Zuhanás – egy fékrendszer, nincs két egymással versengő:**
+- A fékerő, a hő és a blokkolásgátló **marad a NET-ben** (tunnels.js: `NET.bk`, `AB`, `bkT`, fékasszisztens), változatlan számokkal.
+- A lemezkar a fék **szerve**: a négy teleszkópos fékkar rajza helyett a két hosszú lemez nyomódik kifelé az akna falához. A kinyúlás a fal távolságáig tart, legfeljebb 1,0 m.
+- A fékező élek a fék hőjétől (`NET.bkT`) izzanak, a súrlódási teljesítménytől (`NET.bkP`) szikráznak. A meglévő GLW-izzás és fékszikra marad, csak a lemezek élén jelenik meg.
+- A rácsszárnyak (1. fokozat) maradnak. → **2. kérdés a kapuőrnek.**
+- Barlangban, ha a fal 1,0 m-nél messzebb van, a lemez nem ér falat, nincs fékerő. A mostani szabály is ez („a barlang közepén a karok nem foghatnak falat”).
+
+**Zuhanás forduló közben:** a marás azonnal leáll, a fázisgép 0-ba lép, a lemezek fékként kifelé nyomódnak. A kimart profil megmarad.
+
+**Behúzás egyenesben:** a test és a lemez körvonala ≤2,2 m a tengelytől. Ez a v7.25.1 4. döntése, teszt is méri.
+
+---
+
+## 5. Mentés, megszakítás, meglévő járat, kemény kőzet
+
+**Mentés kanyar közben:**
+- Ma az ív terve (ARC.pl) nem mentődik: visszatöltés után a gép a lépcsős ív aktuális szakaszán egyenesen megy tovább.
+- Új mentett mezők:
+  - **`S.apl`:** az ív terve (lábak, index, maradék, cél, nekifutás, R, következő);
+  - **`S.lka`:** a lemezkar fázisa, a kinyúlások és a nyomások;
+  - **`S.lk`:** a sarló-profilok.
+- Profil-tárolás: `[cx, cy, R, φ0, irány, „rb” cm-ben, base36-ban]`, fordulónként ~130–200 B. A mostani mentés 51 kB.
+- Betöltéskor, ha a gép 1,2 m-nél messzebb van a terv pályájától (sérült vagy régi mentés), a terv elvetődik, a lemezek behúzódnak, és a régi viselkedés marad.
+- Visszafelé kompatibilis: a hiányzó mezők üresek.
+
+**Megszakítás:**
+- **Megállás:** a gép áll, a lemezek kint maradnak, a nyomás tart.
+- **Új irány vagy HAZA:** az ív terve megszűnik. A lemezek akkor húzódnak be, amikor a test a szabad térben elfér; visszafelé, a megtett úton ez mindig teljesül.
+- **Zuhanás:** lásd a 4. pontot.
+
+**Meglévő járat vagy kimart sarló:**
+- A szabad-tér ellenőrzés a meglévőt szabadnak látja. Nincs új marás, a lánc üresen jár.
+- Csak a közelítési lassítás marad.
+
+**Kemény kőzet:**
+- A lassulás a fenti képlet szerint, MIN_K = 0,15 alsó határral.
+- Ha a kőzet a lemezkar határánál keményebb, a diagnosztika és egy egyszeri üzenet jelzi (HU/EN), de a gép nem áll le.
+
+---
+
+## 6. Fájlok
+
+| Fájl | Szerep |
+|---|---|
+| `data/blade.js` (új, `LKDATA`) | lemez- és láncméret, kinyúlási határok, lépéshatárok, `A0`, szintek (a PDLDATA LV-ből), időzítések |
+| `core/physics/blade.js` (új, `LKP`) | tiszta: lépésméret, szabad-tér ellenőrzés, belső előtolás, nyomások, erőeloszlás, sebességtényező |
+| `core/terrain/cutprof.js` (új, `CUTP`) | sarló-profil rekordok: írás, szabad-tér próba, mentés-kódolás |
+| `js/blade.js` (új, `LK`) | bekötés: állapotgép, ARC, NET, fék, mentés, Műhely-kártya, HU/EN |
+| `render/bladegfx.js` (új) | PixiJS: két lemez, lánc, kanalak, 5+5 henger a vázig, szikra és izzás; a sarló-mesh |
+| `core/physics/paddle.js` | marad: a húrgeometriát (`pose`, `at`, `tail`, `dseg`) a lemezkar is használja; a `need/cover` (előre kiszámolt sáv) kikerül |
+| `js/paddle.js`, `data/paddle.js` | kiváltja a `js/blade.js` és a `data/blade.js`; a régi sávok rajza és az `S.pdl` olvasása marad |
+| `js/brakearms.js` | a 4 teleszkóp rajza a lemezekre cserélődik (2. kérdés), a rácsszárnyak maradnak |
+| `js/tunnels.js` | a `free/hit/reach/floor/ahead` a CUTP-t is nézi; a fékfizika változatlan |
+| `js/arc.js` | az ív terve mentődik (`S.apl`); a lépés a lemezkar engedélyéig vár |
+| `index.html` | `step()`: a lemezkar-engedély és a sebességtényező; mentés és betöltés |
+| `js/diag.js` | új blokk (7. pont) |
+| `js/i18n_en2.js` | új szövegek angolul |
+| `index.html` és `sw.js` listák | az új fájlok a `core/physics/paddle.js` után, a sorrendben; VER és V emelése kiadáskor |
+
+---
+
+## 7. Diagnosztika (Menü → Diagnosztika, új „Lemezkar” blokk és naplósor)
+
+Mért értékek (élőben és az utolsó fordulóra):
+- ívsugár (m);
+- legnagyobb benyomulás (m, tervezett és kimart);
+- lemezkinyúlás befelé és kifelé (m);
+- kimart mélység (m) és terület (m²);
+- hidraulikus nyomás befelé és kifelé (MPa), hengerenkénti erő (kN);
+- sebességtényező (0,15–1), várakozási idő marásra (s), lépésszám.
+
+A naplóba (dlog) fordulónként egy összesítő sor kerül.
+
+---
+
+## 8. Teljesítmény
+
+- **Fordulási lépés:** a következő póz körülbelül 24 mintapontja × szabad-tér próba (a közeli kapszulák a NET.idx rácsból, plusz 1–2 polárpróba), és a profil 64 cellájának sugár–szakasz metszése. Lépésenként néhány ezer művelet, ≪0,1 ms.
+- **Foglalás:** a fő ciklusban nincs, minden puffer (Float32Array) előre lefoglalt.
+  - A rekordkészlet induláskor 256 rekordnyi, betöltéskor bővülhet, ciklus közben soha.
+  - A mesh-pufferek rekordonként egyszer készülnek.
+- **Rajz:** a 2 lemez, a 2 lánc és a 10 henger egy-egy PixiJS konténer, előre elkészítve. A lánc mozgása textúra-eltolás (TilingSprite), mint a lánctalpnál. A sarló-mesh-ek a képernyőn kívül kimaradnak.
+- **Motor:** csak PixiJS, Canvas2D tartalék-rajz nincs.
+- **Szövegek:** minden új szöveg HU és EN.
+
+---
+
+## 9. Tesztek (Z139, `tests/v726.js`)
+
+1. **Geometria** R9, R4,5, U esetén:
+   - legnagyobb benyomulás 3,47 / 4,44 / 3,62 m (±5 cm);
+   - a szükséges belső kinyúlás ≤0,6 m;
+   - a külső rés ≤1,0 m.
+2. **Mind a négy fordulási irány:**
+   - lefelé haladva balra és jobbra;
+   - vízszintesen haladva lefelé és felfelé (felfelé csak, ha van hely);
+   - mindkét haladási irányban, tükrözve.
+   - A test körvonala minden elfogadott pózban ≥5 cm-rel a szabad téren belül van.
+3. **U-forduló:** két negyedív, folyamatos marás, a kimart profil két rekordban.
+4. **Lépéshatár:** minden elfogadott lépés ≤0,25 m és ≤2°.
+5. **Csak érintkezésre mar:**
+   - a közelítés alatt nincs kimart cella;
+   - minden kimart pont ≤0,3 m-re van a lánc egy rögzített helyzetétől;
+   - lemezkar nélkül (kinyúlás 0) nincs kimart cella.
+6. **Sebesség:**
+   - keményebb kőzetben hosszabb forduló;
+   - 10× határon is véges idő (nem áll meg);
+   - puha kőzetben a fordulási idő a kalibrált sávban van.
+7. **Kifutás:** a behúzás csak a farok + 1 m után indul; a fázisok sorrendje: nyomásleengedés → lepörgés → behúzás → sebesség-visszaállás.
+8. **Behúzott állapot:** egyenes fúrásban kinyúlás 0, a rajz ≤2,2 m a tengelytől, nincs lassítás.
+9. **Zuhanási fékezés:**
+   - a lemezek kifelé nyomódnak;
+   - a fékerő és a hő azonos a mostani NET-modellel (egy rendszer);
+   - forduló közbeni zuhanásnál a marás leáll;
+   - barlangban 1 m-nél messzebbi falnál nincs fék.
+10. **Mentés kanyar közben:**
+    - mentés → visszatöltés → a forduló ugyanott folytatódik (póz, profil, fázis);
+    - sérült terv esetén biztonságos visszaesés;
+    - régi mentés (v7.24 C sávok, `S.pdl`) betöltődik.
+11. **Megszakítás:** megállás, HAZA, új irány.
+12. **Meglévő járat:** nincs új marás, nincs lassítás a közelítésen túl.
+13. **Zero-GC** a lépés-, képkocka- és rajzfüggvényekben.
+14. **Szélsőértékek:** 0/NaN/∞ bemenetekre véges kimenet.
+15. **HU/EN szövegek; bekötés** (index.html és sw.js sorrend).
+
+---
+
+## 10. Kérdések a kapuőrnek, ajánlással
+
+1. **A két oldal 2D-ben:** a lemezek a talp- és a tetőoldalon (a gép két hosszanti élén) legyenek, mint a látványterv fő képén? *Ajánlás: igen. A tetőoldali lemez a kazán és az árboc mögött (alatta) fut, azokat nem takarja.*
+2. **Fékezés:** a négy teleszkópos fékkar rajza helyett a két lemez fékezzen, a rácsszárnyak maradjanak? *Ajánlás: igen – egy fékrendszer, a fizika változatlan.*
+3. **Verzió és ág:** v7.26, `drillup-v250`, külön ágon a v7.25.2 tetején. Így a v7.25.2 (Tesztüzem, sárga sáv, katalógus) a lemezkartól függetlenül beolvasztható. *Ajánlás: igen.* A v7.25.2-ben a kanyar 0,6-os lassítása a lemezkar megérkezéséig marad.
+4. **Kalibrálás:** a 0. szinten, puha kőzetben egy R9-es forduló az egyenes fúrás ~1,6-szorosáig tartson? *Ajánlás: igen, a végső értéket a telefonos próba után hangoljuk.*
+5. **Külön észrevétel, nem része ennek a tervnek:**
+   - A beküldött diagnosztikában a zuhanás 33,5 fps, a mérés közbeni képkockán „30 fps-es tartalék aktív” látszik. Az Auto minőség zuhanás közben 30 fps-re váltott, ami ütközik a 120 fps-es zuhanás szabállyal.
+   - *Ajánlás: külön, kis javító körben vizsgáljam meg a lemezkar előtt.*
