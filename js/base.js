@@ -90,7 +90,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
   const last=Gov.RS.length-1,rm=Gov.rsMin();if(!Gov.natV&&Gov.rs<rm)Gov.rs=rm;
   if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=pm;
    if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}
-   else if(lok&&Gov.lr<Gov.LR_MAX){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS*(1<<Gov.lrN));Gov.lrN=Math.min(Gov.LR_BK,Gov.lrN+1)}}
+   else if(lok&&Gov.lr<Gov.LR_MAX&&!(W.NET&&NET.falling)/* v7.25.2 F1: zuhanás közben nem lép a 30 fps-es tartalékra */){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS*(1<<Gov.lrN));Gov.lrN=Math.min(Gov.LR_BK,Gov.lrN+1)}}
   else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr){/* v7.16: csak ha a teljes célhoz is bőven belefér (különben a 30-as cél miatt mindig „gyors” lenne -> ki-be kapcsolgatás) */if(Gov.ema<Gov.per(true)*Gov.HYST_K)Gov.lr--}else if(Gov.rs>rm){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
  // a vászon sűrűsége: kényszerített natív -> mindig a kijelzőé; Auto -> a lépcső szerint; kézi fokozat -> a régi sapkák (v5.90)

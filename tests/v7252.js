@@ -93,4 +93,20 @@ t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.25.2 és drillup-v249',()=
  ok(/VER\s*=\s*'7\.25\.2'/.test(h),'VER 7.25.2');ok(sw.includes("V='drillup-v249'"),'sw v249')});
 t('szövegek: a Tesztüzem feliratai magyarul és angolul',()=>{const g=sbx(),T=g.sb.TST;T.enter();const hu=T.ctl('d');ok(/Szint le/.test(hu)&&/Szint fel/.test(hu)&&/Hőpróba/.test(hu));
  g.sb.I18N.lang='en';const en=T.ctl('d');ok(/Level down/.test(en)&&/Level up/.test(en)&&/Heat test/.test(en));g.sb.I18N.lang='hu'});
+
+group('Z139) v7.25.2 F1: zuhanás közben nincs 30 fps-es tartalék (120 fps zuhanás közben)');
+const govF=()=>{const g=boot(),sb=g.sb,G=sb.Gov,S=g.T.S;S.set.fps=null;G.setNat(false);G.setMode('a');G.rs=G.RS.length-1;G.lr=0;G.cool=0;sb.DLOG.P.hz=120;return{g,sb,G,S}};
+t('takarékos szinten (lr 1) zuhanás közben a rajzolás korlát nélküli (MOB.half hamis, MOB.fps 0), a zuhanás végén visszaáll 30-ra',()=>{
+ const a=govF();a.G.lr=1;ok(a.sb.MOB.half(),'előtte 30 fps');eq(a.sb.MOB.fps(),30);
+ a.sb.NET.falling=true;ok(!a.sb.MOB.half(),'zuhanás: nincs tartalék');eq(a.sb.MOB.fps(),0,'a kijelző saját frekvenciája');near(a.sb.MOB.period(),0,1e-9);near(a.G.per(),1000/120,1e-9,'a cél 120 fps');
+ a.sb.NET.falling=false;ok(a.sb.MOB.half(),'utána újra 30 fps');eq(a.G.lr,1,'a szint megmaradt')});
+t('zuhanás közben lassú képkockákból sem lép a 30 fps-es tartalékra; zuhanás nélkül igen (régi viselkedés)',()=>{
+ const a=govF();a.sb.NET.falling=true;for(let i=0;i<3000;i++)a.G.frame(30);eq(a.G.lr,0,'zuhanás: nem lép');
+ a.sb.NET.falling=false;a.G.cool=0;for(let i=0;i<3000;i++)a.G.frame(30);eq(a.G.lr,1,'zuhanás nélkül lép')});
+t('rögzített képfrissítés (60/30/0) zuhanás közben változatlan; a valós zuhanás (NET.begin) alatt MOB.half hamis',()=>{
+ for(const f of[60,30,0]){const a=govF();a.S.set.fps=f;a.sb.NET.falling=true;eq(a.sb.MOB.fps(),f,'fps='+f)}
+ const b=govF();b.G.lr=1;const S=b.S;S.depth=200;S.x=0;b.sb.NET.begin();ok(b.sb.NET.falling,'zuhan');ok(!b.sb.MOB.half(),'nincs tartalék');b.sb.NET.grip();ok(b.sb.MOB.half(),'megfogva: újra tartalék')});
+t('bekötés: a feltétel a MOB.half-ban és a Gov.frame lépésében; noGC',()=>{
+ const m=rd('js/mobfit.js'),b=rd('js/base.js');ok(/half\(\)\{try\{return S\.set\.fps==null&&!!W\.Gov&&Gov\.mode==='a'&&Gov\.lr>=1&&!\(W\.NET&&NET\.falling\)\}/.test(m));
+ ok(/Gov\.lr<Gov\.LR_MAX&&!\(W\.NET&&NET\.falling\)/.test(b));const g=boot();noGC(g.sb.MOB.half.toString(),'MOB.half');noGC(g.sb.Gov.frame.toString(),'Gov.frame')});
 };

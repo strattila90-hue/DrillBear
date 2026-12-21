@@ -206,3 +206,22 @@
 - 120 fps zuhanás közben.
 - Main merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
 - Minden kör végén zárójelentés, utána megállás.
+
+## F1 javító kör: 30 fps-es tartalék zuhanás közben (2026-12-21)
+
+- **Tünet (telefonos mérés, 120 Hz, DPR 3,25):**
+  - zuhanás 33,5 fps;
+  - a Diagnosztika szerint „Auto – 30 fps-es tartalék aktív”;
+  - tartós játék 53,3 fps, átlag 18,8 ms.
+- **Ok:** az Auto mód szabályozója (`Gov.frame`, `js/base.js`) a kijelző frekvenciájához mér.
+  - 120 Hz-en a cél 8,33 ms, a „lassú” küszöb 10 ms.
+  - A 18,8 ms-os átlag tartósan e fölött van, ezért a szabályozó lépésenként lement: előbb a legkisebb felbontásra (1,5×), majd a takarékos szintre (`Gov.lr = 1`).
+  - Ott a `MOB.half()` minden képkockát 30 fps-re korlátoz, a zuhanást is.
+  - A visszalépéshez a munkaidőnek 0,75 × 8,33 ≈ 6,3 ms alá kellene esnie, ezért ezen a telefonon a tartalék a játék végéig bekapcsolva maradt.
+- **Javítás (`MOB.half()` és `Gov.frame`):**
+  - zuhanás közben (`NET.falling`) a 30 fps-es tartalék nem érvényes, a rajzolás a kijelző saját frekvenciáján fut;
+  - zuhanás közben a szabályozó nem lép a takarékos szintre;
+  - a szint megmarad, a zuhanás végén a 30 fps-es korlát visszaáll;
+  - a rögzített képfrissítés (60/30/kijelző saját) változatlan.
+- **Tesztek:** Z139 (4 teszt, `tests/v7252.js`).
+- **Nyitott kérdés, Straszi döntése:** a takarékos szint zuhanáson kívül továbbra is a kijelző célidejéhez mér. 120 Hz-en egy 50–53 fps-t bíró telefon is 30 fps-re lép. Javaslat: a 30 fps-es lépés a 60 fps-es célhoz mérjen (lassú: > 20 ms; kilépés: < 12,5 ms). Ez a meglévő Z102-es tesztet is módosítja, ezért külön jóváhagyást kér.

@@ -25,7 +25,9 @@ const MOB={acc:0,last:0,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
  fps(){try{const r=S.set&&S.set.fps;if(r==null&&MOB.half())return 30;const v=+r;return v===0?0:v===30?30:60}catch(e){return 60}},
  /* v6.12: automatikus képfrissítés (alapbeállítás): ha a minőség-szabályozó már a legalacsonyabb fokozat alá is lelépett (lassú telefon),
     a világ 30 fps-sel rajzolódik (fele annyi munka); a fizika fix lépésben fut tovább. Ilyenkor a szabályozó a valódi munkaidőt méri (draw). */
- half(){try{return S.set.fps==null&&!!W.Gov&&Gov.mode==='a'&&Gov.lr>=1}catch(e){return false}},
+ /* v7.25.2 F1: zuhanás közben a 30 fps-es tartalék nem érvényes (álló szabály: 120 fps zuhanás közben) – a takarékos szint megmarad,
+    és a zuhanás végén visszaáll; zuhanás közben a szabályozó nem is lép rá (Gov.frame) */
+ half(){try{return S.set.fps==null&&!!W.Gov&&Gov.mode==='a'&&Gov.lr>=1&&!(W.NET&&NET.falling)}catch(e){return false}},
  // egy képkocka ideje (ms); 0 = nincs korlát
  period(){let f=MOB.fps();if(MOB.rs)f=f>0?Math.min(f,REST.FPS):REST.FPS;return f>0?1000/f:0},
  // a rajzolóciklus elején: rajzoljon-e most (időgyűjtős – a kihagyott idő nem vész el)
