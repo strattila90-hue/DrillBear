@@ -1,6 +1,6 @@
 # TERV – v7.24 kör (csak terv, kód nélkül)
 
-Állapot: A–E jóváhagyva és elkészült az ágon (A2 változat). Az F (Műhely) új kérés: terv, kapuőri jóváhagyásra vár, kód még nincs. A 6. szakasz (Föld középpontja) csak rögzített terv, ebben a körben nincs kód.
+Állapot: A–E jóváhagyva és elkészült az ágon (A2 változat). F (Műhely): Straszi jóváhagyta a v7.24-be; a rajz a mintakép szerint elkészült (keret, címtábla, színes izzó körvonal, csapok, kopás/sérülés); a 3×2-es modulsor és a régi stílusú panel a mintakép szerint még hátravan. A 6. szakasz (Föld középpontja) csak rögzített terv, ebben a körben nincs kód.
 
 ## Mi készül ebben a körben, és mi nem lesz éles
 

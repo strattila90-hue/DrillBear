@@ -81,6 +81,7 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 - Side-grinder paddle (Workshop → Modules, base level free): in a turn the machine takes a chord pose, the inner grinder cuts a band and the outer hydraulics brace it, so the tail stays in the drilled path. In rock harder than the paddle limit the turn slows down but always finishes. Levels 1–5: 120–2000 MPa.
 - Brake pads glow and throw sparks in proportion to the friction power. In Calm view: 30% of the sparks and no flicker.
 - Watermark "Developer: Strasszer Attila · © 2026", proprietary licence (all rights reserved; earlier releases stay MIT), THIRD_PARTY.md.
+- Workshop → Engine: a live, colour-coded structure drawing of the machine in a brass frame ("M.E.D.V.E. // TECHNICAL OVERVIEW"), traced from the in-game machine art. The selected module glows in its own colour and the others are dimmed; numbered pins (1–7, tracks included) select modules. A worn drill head and worn tracks look darker, a damaged armour shows cracks, and the drawing updates after "Fix everything". Upgrading flashes the module once (not in Calm view).
 
 ## v7.23.2 – Measurement build for the 120 fps fall (step 1a)
 - Diagnostics, (e) GPU breakdown: the 2D work of the rock layers on top of the Pixi rock is now split into three extra stages: strata and rock blocks, glowing cracks, and set B (ledge, pockets, embedded details, tunnels) with decor. Each stage switches its part off completely, without the live fallback drawing.

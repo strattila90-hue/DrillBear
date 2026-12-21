@@ -157,4 +157,28 @@ t('zuhanáskor a fék az elsőbb (a lapát visszahúzódik); felszíni merülő 
  const ix=rd('index.html');ok(ix.includes('<script src="js/brakefx.js"></script><script src="data/paddle.js"></script><script src="core/physics/paddle.js"></script><script src="js/paddle.js"></script>'));
  ok(ix.includes('const _ah=(window.PDL&&PDL.pose())')&&ix.includes('if(window.PDL&&PDL.kv<1&&!trav)dist*=PDL.kv;'));const sw=rd('sw.js');ok(['data/paddle.js','core/physics/paddle.js','js/paddle.js'].every(f=>sw.includes("'"+f+"'")));
  ok(sb.MODS.includes('pdl'),'saját sáv a képkocka-mérőben (modulnév: pdl)');ok(!/document|canvas|AudioContext/.test(rd('core/physics/paddle.js')),'a mag tiszta')});
+
+group('Z135) v7.24 F: Műhely – élő, színes szerkezeti rajz (data/workshop.js, js/bpdraw.js, js/blueprint.js)');
+t('színek: a modulok, a kártyák és a csapok egy forrásból; pontosan egy kijelölt csap; a kijelölt zóna teljes fényű, a többi halvány; zónák a helyükön',()=>{
+ const g=boot(),sb=g.sb,D=sb.WSDATA,B=sb.BPD,BP=sb.BP;ok(D&&B,'betölt');
+ for(const p of BP.parts)eq(p.c,D.COL[p.k],'szín: '+p.k);eq(BP.trk.c,D.COL.l);
+ eq(B.zone(0,0),'f');eq(B.zone(-11,-3),'d');eq(B.zone(-11,1),'t');eq(B.zone(-7,1),'c');eq(B.zone(-14,3),'g');eq(B.zone(-8,2.4),'l');eq(B.zone(-7,-1),'cab');eq(B.zone(-4,-1),'h');eq(B.zone(NaN,1),'h');
+ const st=B.st('f');eq(B.lum('f',st),1);eq(B.lum('d',st),D.DIM);eq(B.lum('cab',st),D.CAB_K);
+ for(const k of BP.keys()){BP.sel=k;const h=BP.html(),i0=h.indexOf('<svg viewBox'),sv=h.slice(i0,h.indexOf('</svg>',i0));eq((sv.match(/class="pin sel/g)||[]).length,1,'egy kijelölt csap: '+k);
+  ok(new RegExp('class="pin sel[^"]*" style="--c:'+BP.part(k).c+'" data-k="'+k+'"').test(sv),'a kijelölt csap a modul színében: '+k);ok(h.includes('--g:'+BP.part(k).c),'ragyogás színe: '+k)}
+ eq(new Set(D.PINS.map(q=>q[0])).size,D.PINS.length,'csaponként egy modul');for(const q of D.PINS)ok(q[1]>D.X0&&q[1]<D.X1&&q[2]>D.Y0&&q[2]<D.Y1,'csap a rajzon belül: '+q[0])});
+t('kopás és sérülés: a kopott fúrófej és lánctalp sötétebb, sérülésjel csak sérült páncélnál, a javítás után eltűnik; szélsőértékek biztonságosak',()=>{
+ const g=boot(),sb=g.sb,S=g.T.S,B=sb.BPD,BP=sb.BP;S.hw=0;const a=B.col('f',B.st('f'));S.hw=80;const b=B.col('f',B.st('f'));ok(b[0]<a[0]&&b[1]<a[1],'kopott fúrófej sötétebb');
+ const l0=B.col('l',{tk:0}),l1=B.col('l',{tk:100});ok(l1[1]<l0[1],'kopott lánctalp sötétebb');
+ BP.sel='d';S.hp=100;ok(!/class="dmg"/.test(BP.html()),'ép páncél: nincs jel');S.hp=55;const h=BP.html();ok(/class="dmg"/.test(h)&&/class="pin warn/.test(h),'sérült páncél: repedés és jelzés a csapon');
+ S.hp=100;ok(!/class="dmg"/.test(BP.html()),'javítás után eltűnik');
+ S.hw=NaN;S.hp=-50;S.fuel=-1;let o=B.st('d');ok([o.hw,o.hp,o.fuel,o.cargo,o.gen].every(Number.isFinite),'NaN/negatív bemenet: véges');eq(o.hp,0);S.hp=1e9;S.hw=1e9;o=B.st('d');eq(o.hp,100);eq(o.hw,100);
+ const c=B.col('f',{hw:1e9});ok(c.every(v=>v>=0&&v<=255),'szín 0..255');eq(B.hex('rossz').join(),'255,255,255');ok(Number.isFinite(B.vx(0))&&Number.isFinite(B.vh()))});
+t('HU/EN címtábla és felirat; a fejlesztés felvillantja a csoportot (Nyugodt képben nem villog); bekötés: szkriptsor, sw, PULSE',()=>{
+ const g=boot(),BP=g.sb.BP;let h=BP.html();ok(h.includes('M.E.D.V.E. // MŰSZAKI ÁTTEKINTÉS')&&h.includes('Fejlettség')&&h.includes('A gép szerkezeti rajza'));
+ const e=boot({store:{du_lang:'en'}});h=e.sb.BP.html();ok(h.includes('M.E.D.V.E. // TECHNICAL OVERVIEW')&&h.includes('Progress')&&h.includes('Machine structure drawing'),'angol');
+ const S=g.T.S;S.cash=1e9;S.depth=0;S.x=0;BP.sel='t';const u=S.u.t;BP.buy();eq(S.u.t,u+1,'fejlesztés');eq(g.sb.BPD.flashK,'t');ok(g.sb.BPD.flash>0);
+ const src=rd('js/bpdraw.js');ok(src.includes("calm=!!(W.CALM&&CALM.on())")&&src.includes('!calm&&BPD.flash'),'Nyugodt kép: nincs felvillanás');ok(rd('js/calm.js').includes("'bpdFl'"),'PULSE lista');
+ ok(rd('index.html').includes('<script src="data/workshop.js"></script><script src="js/bpdraw.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/workshop.js','js/bpdraw.js','js/blueprint.js'"));
+ ok(!/requestAnimationFrame|setInterval/.test(src),'nem fut a fő ciklusban')});
 };
