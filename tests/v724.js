@@ -126,39 +126,12 @@ t('szélső bemenetek: üres terv, hibás pont, 0-ás sugár; sebességtényező
  eq(G.k(60,30,.15),1);near(G.k(60,80,.15),.75,1e-12);eq(G.k(60,4000,.15),.15,'soha nem áll meg');eq(G.k(60,0,.15),1);eq(G.k(0,100,.15),.15);eq(G.k(60,NaN,.15),1);eq(G.k(2000,1500,.15),1);
  near(G.force(20,.12)/1e3,226.2,.1);eq(G.force(0,.12),0);eq(G.force(NaN,.12),0);
  eq(D.LV.length,6);eq(D.LV.map(l=>l[2]),[60,120,300,500,900,2000]);eq(D.LV.map(l=>l[4]),[0,1.5e5,5e5,1e7,2.5e8,8e9])});
-const gturn=(dirs,d,o={})=>{const g=boot(),T=g.T,S=T.S,A=g.sb.ARC,P=g.sb.PDL,G=g.sb.PDLG,D=g.sb.PDLDATA;if(o.lv!=null)S.pdl=o.lv;if(o.lim)P.lim=()=>o.lim;g.engineOn();S.depth=d;S.x=0;S.tn=[[0,0,0,d]];S.tr=[['D',d]];S.st='idle';S.fuel=1e6;S.set.sc=60;S.cg={};S.ahd='D';
- S.set.grid=o.old?0:1;S.set.arc=o.old?1:0;g.sb.on('step',()=>{S.cg={}});T.go(dirs[0]);g.frames(40,30);T.go(dirs[1]);const r={g,S,A,P,R:A.pl&&(A.pl.R||A.R),n0:S.tn.length,pose:0,minK:1,t:0,pts:[],PP:null};const Q=new Float64Array(200);
- for(let i=0;i<9000&&(A.pl||P.on||i<5);i++){g.frames(1,30);r.t++;if(!P.on)continue;r.pose++;r.minK=Math.min(r.minK,P.kv);if(!r.PP)r.PP=Array.from(P.P.slice(0,P.n*2));if(i%4)continue;const q=G.outline(P.O,D.L_M,D.HALF_W_M,D.HEAD_M,D.EDGE_N,Q);for(let j=0;j<q;j++)r.pts.push(Q[j*2],Q[j*2+1])}
- r.bad=0;for(let k=0;k<r.pts.length;k+=2){let md=1e9;for(const t of S.tn)md=Math.min(md,G.dseg(t[0],t[1],t[2],t[3],r.pts[k],r.pts[k+1]));const PP=r.PP||[];for(let q=2;q+3<PP.length-2;q+=2)md=Math.min(md,G.dseg(PP[q],PP[q+1],PP[q+2],PP[q+3],r.pts[k],r.pts[k+1]));if(md>D.HW_M+D.TOL_M)r.bad++}
- return r};
-t('játékban: rácsos fél-U (R 9) lefelé menetből jobbra és balra, fölfelé menetből; a régi ív (R 12): húrhelyzet, a test végig a fúrt járatban; a sáv 1–4 szakasz; a kanyar véget ér',()=>{
- for(const[dirs,d,o]of[[['D','R'],61,{}],[['D','L'],61,{}],[['U','R'],140,{}],[['D','R'],61,{old:1}]]){const r=gturn(dirs,d,o);const tag=dirs.join('>')+(o.old?' (régi ív)':'');
-  ok(r.R>0,tag+': ív '+r.R);ok(r.pose>50,tag+': húrhelyzet '+r.pose);eq(r.bad,0,tag+': a test a fúrt járatban');ok(r.P.last.segs>=1&&r.P.last.segs<=4,tag+': sáv '+r.P.last.segs);ok(!r.P.on&&!r.A.pl,tag+': véget ért');
-  ok(r.pose&&r.g.sb.PDL.last.need>0)}
- const r=gturn(['D','R'],61);const pz=r.P.pose();eq(pz,null,'a farok kiérése után nincs húrhelyzet (a régi tájolás)')});
-t('kimart sáv a járatlistában: a 6. elem (1) jelzi, a fúrt fej-szakasz elé kerül – a fúrt lánc összefüggő, a fej az utolsó, a rajz átlép a sávon (TNNX); tengelyirányban a szokásos tájolás; a szűk ív pontosan a csomópontban ér véget',()=>{
- const r=gturn(['D','R'],61),S=r.S,vm=require('vm');const B=S.tn.filter(t=>t[5]===1),C=S.tn.filter(t=>t[5]!==1);eq(B.length,r.P.last.segs,'minden sáv jelölt');ok(B.length>=1);
- for(let i=1;i<C.length;i++)ok(Math.hypot(C[i][0]-C[i-1][2],C[i][1]-C[i-1][3])<2.3,'fúrt lánc szakadás @'+i);ok(S.tn[S.tn.length-1][5]!==1,'a fej-szakasz az utolsó');
- const NX=vm.runInContext('TNNX',r.g.sb),L3=[[0,0,0,5],[9,9,9,12,0,1],[9,12,9,14,0,1],[0,5,0,8]];eq(NX(L3,0),L3[3],'átlép a sávokon');eq(NX(L3,1),null,'a sávnak nincs folytatása');eq(NX(L3,3),undefined);
- const P=r.P;P.on=true;P.hx=0;P.hy=1;eq(P.pose(),null,'függőleges húr: a szokásos tájolás (nincs fc-váltás)');P.hx=-.6;P.hy=.8;const z=P.pose();eq(z.fc,-1);near(z.ang,Math.atan2(-.8,.6),1e-12);P.on=false;
- const g=boot(),T=g.T,Z=T.S,A=g.sb.ARC;g.engineOn();Z.depth=63;Z.x=0;Z.tn=[[0,0,0,63]];Z.tr=[['D',63]];Z.st='idle';Z.fuel=900;Z.set.sc=60;Z.cg={};Z.ahd='D';Z.set.grid=1;Z.set.arc=0;g.sb.on('step',()=>{Z.cg={}});
- /* v7.25.2: kanyarban lassabb (TURN_K) – az ív egy képkocka közben is véget érhet, ezért a végpontot abban a fix lépésben mérjük, amelyben az ív véget ér */let ex=null;g.sb.on('step',()=>{if(ex===null&&A.pl===null&&Z.x<-1)ex=[Z.x,Z.depth]});
- T.go('L');eq(A.pl.R,4.5);for(let i=0;i<6000&&A.pl;i++)g.frames(1,30);ok(ex,'az ív véget ért');near(ex[0],-4.5,.05,'szűk ív állóhelyből: a csomópontban');near(ex[1],67.5,.05)});
-t('a lapát határánál keményebb kőzet: lassabb, de befejezi (61 m, 5 MPa, 2 MPa-ra vett határ: k = 0,6 · 0,4); a határon belül is lassabb (v7.25.2: TURN_K); Nyugodt kép halkabb, kevesebb szikra',()=>{
- const a=gturn(['D','R'],61,{lim:2}),b=gturn(['D','R'],61,{});const TK=g0().sb.PDLDATA.TURN_K;near(a.minK,Math.max(.15,TK*.4),1e-6,'k = 0,6 · 2/5');near(b.minK,TK,1e-6,'puha kőzetben is lassabb (TURN_K)');ok(a.t>b.t,'lassabb: '+a.t+' > '+b.t);ok(!a.P.on&&!a.A.pl,'befejezte');eq(a.bad,0,'a test lassan is a járatban');
- const g=boot(),S=g.T.S,P=g.sb.PDL;S.depth=500;P.on=true;P.nb=1;P.B[4]=0;P.s=1;P.sOut=99;P.n=0;ok(g.sb.PDLG.k(P.lim(),80,g.sb.PDLDATA.MIN_K)===.75,'500 m-en (80 MPa) a 0. szint 0,75-ös');
- const src=rd('js/paddle.js');ok(!/CALM|calm/.test(src)&&g.sb.PDLDATA.CALM_K===undefined,'v7.25.2: egyféle szikra és hang (nincs Nyugodt kép)')});
-t('zuhanáskor a fék az elsőbb (a lapát visszahúzódik); felszíni merülő ívnél nincs lapát; alapszint ingyenes, régi mentésben 0; Műhely-kártya HU/EN; vásárlás; zero-GC; bekötés',()=>{
- const g=boot(),sb=g.sb,P=sb.PDL,S=g.T.S;eq(P.lv(),0,'régi / új mentés: 0. szint');P.on=true;P.o=1;sb.NET.falling=true;P.step(.016);ok(!P.on,'zuhanás: vége');P.frame(.2);ok(P.o<.01,'azonnal visszahúzódik');sb.NET.falling=false;
- const pl={legs:[['R',3],['D',3]],i:0,rem:3,tgt:'D',cur:'R'};S.depth=1;S.x=0;ok(!P.begin(pl),'merülő ív (felszín közelében): nincs lapát');
- let h=P.html();ok(/Oldalmaró lapát/.test(h)&&/Alap hidraulikus lapát/.test(h)&&/60 MPa/.test(h)&&/Edzett acél marólapát/.test(h));
- const e=boot({store:{du_lang:'en'}});h=e.sb.PDL.html();ok(/Side-grinder paddle/.test(h)&&/Basic hydraulic paddle/.test(h)&&/Upgrade/.test(h),'angol kártya');
- S.cash=2e5;S.depth=0;S.x=0;S.st='idle';P.buy();eq(S.pdl,1,'vásárlás');near(S.cash,5e4,1e-6);P.buy();eq(S.pdl,1,'nincs elég pénz');
- g.T.save();const r=boot({store:{drillup1:g.store.drillup1}});eq(r.T.S.pdl,1,'mentésben megmarad');
- const nc=f=>f.toString().replace(/catch\(e\)\{\}/g,'catch(e){0}');noGC(nc(P.step).replace(/PDL\.push\([^)]*\)/,''),'PDL.step');noGC(nc(P.frame),'PDL.frame (az üres catch-ág nem foglal)');noGC(nc(P.draw),'PDL.draw');noGC(sb.PDLG.pose.toString(),'PDLG.pose');noGC(sb.PDLG.tail.toString(),'PDLG.tail');noGC(sb.PDLG.locate.toString(),'PDLG.locate');
- const ix=rd('index.html');ok(ix.includes('<script src="js/brakefx.js"></script><script src="data/paddle.js"></script><script src="core/physics/paddle.js"></script><script src="js/paddle.js"></script>'));
- ok(ix.includes('const _ah=(window.PDL&&PDL.pose())')&&ix.includes('if(window.PDL&&PDL.kv<1&&!trav)dist*=PDL.kv;'));const sw=rd('sw.js');ok(['data/paddle.js','core/physics/paddle.js','js/paddle.js'].every(f=>sw.includes("'"+f+"'")));
- ok(sb.MODS.includes('pdl'),'saját sáv a képkocka-mérőben (modulnév: pdl)');ok(!/document|canvas|AudioContext/.test(rd('core/physics/paddle.js')),'a mag tiszta')});
+/* v7.26: a játékbeli lapát-teszteket (húrhelyzet, kimart sáv, lassítás, fék, kártya) a lemezkar váltotta fel – tests/v726.js Z141.
+   Itt marad: a régi kimart sávok (t[5] === 1) a régi mentésekből továbbra is rajzolódnak (TNNX), a tiszta geometria (PDLG) és az adat (PDLDATA) betölt. */
+t('v7.26: a lapátot a lemezkar váltotta fel – a js/paddle.js nem töltődik be; a régi kimart sávok (6. elem = 1) rajza változatlan (TNNX), a PDLG és a PDLDATA marad',()=>{
+ const g=boot(),sb=g.sb,vm=require('vm');ok(!sb.PDL,'nincs PDL');ok(sb.PDLG&&sb.PDLDATA&&sb.LK,'PDLG, PDLDATA, LK');const ix=rd('index.html');ok(!ix.includes('<script src="js/paddle.js"></script>'));
+ const NX=vm.runInContext('TNNX',sb),L3=[[0,0,0,5],[9,9,9,12,0,1],[9,12,9,14,0,1],[0,5,0,8]];eq(NX(L3,0),L3[3],'átlép a sávokon');eq(NX(L3,1),null,'a sávnak nincs folytatása');eq(NX(L3,3),undefined);
+ const S=g.T.S;S.tn=[[0,0,0,60],[0,60,3,60,0,1],[0,60,0,70]];eq(g.frames(5),[],'régi sávos mentés rajza hiba nélkül');ok(!/document|canvas|AudioContext/.test(rd('core/physics/paddle.js')),'a mag tiszta')});
 
 group('Z135) v7.24 F: Műhely – élő, színes szerkezeti rajz (data/workshop.js, js/bpdraw.js, js/blueprint.js)');
 t('színek: a modulok, a kártyák és a csapok egy forrásból; pontosan egy kijelölt csap; a kijelölt zóna teljes fényű, a többi halvány; zónák a helyükön',()=>{

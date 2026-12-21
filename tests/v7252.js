@@ -77,20 +77,14 @@ t('fúrófej-katalógus: a gép jelenlegi fejformája (head_cone maszk + head_fl
  ok(!/tricone|clipPath id="[^"]+"><path d="M28 17H41/.test(a),'a régi görgős rajz kikerült');ok(/bgsparks/.test(z)&&!/bgsparks/.test(a),'szikra csak a használt fejen');ok(/ molten/.test(z),'a legfelső szint olvadt');
  ok(B._svg(3,80,false).includes('feTurbulence'),'kopás: rozsda és kosz');ok(/@keyframes bgfl/.test(rd('js/bits.js'))&&/prefers-reduced-motion:reduce\)\{\.bgfl/.test(rd('js/bits.js')),'forgó hornyok, kevesebb mozgásnál állnak')});
 
-// ---- lapát: egyenesben behúzva, kanyarban lassít, darál és tol (Straszi, 2026-12-21) ----
-t('lapát: egyenes fúrásban behúzva (nincs rajz, nincs lassítás); kanyarban, amíg dolgozik, mindig lassabb (TURN_K, puha kőzetben is), keményben még lassabb, de nem áll meg',()=>{
- const g=boot(),sb=g.sb,P=sb.PDL,D=sb.PDLDATA,S=g.T.S;P.end(true);P.o=0;sb.ARC.pl=null;for(let i=0;i<30;i++){P.step(1/30);P.frame(1/30)}eq(P.o,0,'egyenesben zárva');eq(P.kv,1,'egyenesben teljes sebesség');
- let n=0;const x={};for(const k of['fillRect','arc','beginPath','fill','moveTo','lineTo','stroke','save','restore','translate','rotate'])x[k]=()=>{n++};P.draw({x,lw:(a,b)=>[a,b],K:8,ts:0});eq(n,0,'behúzva nem rajzol');
- ok(D.TURN_K>D.MIN_K&&D.TURN_K<1,'TURN_K '+D.TURN_K);S.depth=50;P.on=true;P.nb=1;P.B[4]=0;P.sOut=99;P.n=0;
- const kv=sig=>{const k=sb.PDLG.k(P.lim(),sig,D.MIN_K);return Math.max(D.MIN_K,D.TURN_K*k)};near(kv(1),D.TURN_K,1e-9,'puha kőzet');ok(kv(200)<D.TURN_K&&kv(1e6)>=D.MIN_K,'kemény kőzet: lassabb, de nem áll meg');
- ok(/PDL\.kv=gr\?Math\.max\(D\.MIN_K,D\.TURN_K\*G\.k\(/.test(rd('js/paddle.js')),'bekötve a lapát lépésébe');P.end(true)});
+// ---- lapát: v7.26-tól a lemezkar (tests/v726.js Z141: egyenesben behúzva, kanyarban lassít, mar és tol) ----
 
 // ---- bekötés és verzió ----
-t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.25.2 és drillup-v249',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
+t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26 és drillup-v250',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  const ix=f=>h.indexOf('src="'+f+'"');ok(ix('core/physics/grindmech.js')<ix('data/testmode.js')&&ix('data/testmode.js')<ix('core/physics/meltdown.js')&&ix('core/physics/meltdown.js')<ix('js/testmode.js')&&ix('js/testmode.js')<ix('js/meltfx.js'),'sorrend');
  ok(ix('core/physics/guard.js')<ix('core/physics/meltdown.js'),'PHX a MELT előtt');
- ok(/VER\s*=\s*'7\.25\.2'/.test(h),'VER 7.25.2');ok(sw.includes("V='drillup-v249'"),'sw v249')});
+ ok(/VER\s*=\s*'7\.26'/.test(h),'VER 7.26');ok(sw.includes("V='drillup-v250'"),'sw v250')});
 t('szövegek: a Tesztüzem feliratai magyarul és angolul',()=>{const g=sbx(),T=g.sb.TST;T.enter();const hu=T.ctl('d');ok(/Szint le/.test(hu)&&/Szint fel/.test(hu)&&/Hőpróba/.test(hu));
  g.sb.I18N.lang='en';const en=T.ctl('d');ok(/Level down/.test(en)&&/Level up/.test(en)&&/Heat test/.test(en));g.sb.I18N.lang='hu'});
 

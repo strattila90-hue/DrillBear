@@ -327,3 +327,43 @@ Döntések: 1–4. kérdés „igen”. A lemezek a talp- és tetőoldalon vanna
 - A külső rés nagyobb a tervbeli 0,68 / 0,05 / 0,78 m-nél: az a mérés csak a kör középpontjától kifelé eső pontokat nézte, ez a mérés a teljes lemezt. A külső lemez a falig nyúlik 5 cm tartalékkal, legfeljebb 1 m-ig.
 - Kemény kőzetben (120 MPa) lassabb; a határ tízszeresén (600 MPa) is véges idő alatt végigér.
 - A hat irány mindegyikén (lefelé jobbra és balra, vízszintesen jobbra és balra, lefelé és felfelé) ütközés nélkül végigér: R9 menet közben, R4,5 állóhelyből.
+
+---
+
+## 13. A 3. lépés eredménye (bekötés a játékba, 2026-12-21)
+
+**Új és módosított fájlok:**
+- `js/blade.js` (új, `LK`): állapotgép a játékciklusban, mentés, rajz, fék, Műhely-kártya, diagnosztika;
+- `index.html`: `step()`-ben `LK.cap(dist, dt, back)` (a régi `PDL.kv` helyett), a gép tájolása `LK.pose()`; szkriptsor: a `js/paddle.js` helyett `data/blade.js`, `core/terrain/cutprof.js`, `core/physics/blade.js`, `js/blade.js`; `VER` 7.26;
+- `sw.js`: ugyanez a lista, `drillup-v250`;
+- `js/brakearms.js`: `ARM.tele` kapcsoló – lemezkarral a négy teleszkóp nem rajzolódik, a rácsszárnyak és a fékfizika változatlan;
+- `js/orebind.js`: `ORB.chain()` – a lánc 0,3 m-es sávja, ugyanazzal a nyilvántartással (F4);
+- `js/dlog.js`: három naplósor fordulónként; `js/diag.js`: „Lemezkar” blokk;
+- `data/blade.js`: a bekötés állandói (`EXT_M`, `OFF_M`, `MIN_D_M`, `R_STILL_M`, `STUCK_S`, `ORE_REACH_M`, rajz-állandók, `ROOF_CUT`);
+- tesztek: `tests/v726.js` Z141 (10 teszt); a v7.24 C játékbeli lapát-tesztjei és a v7.25.2 lapát-tesztje kiváltva (a régi sávok rajza, a PDLG és a PDLDATA tesztje marad).
+
+**Mért értékek a valódi játékciklusban** (legjobb fúrófej, 61 m, puha kőzet, 0. szint):
+
+| Forduló | Lépések | Belső kinyúlás | Kimart mélység | Ütközés |
+|---|---|---|---|---|
+| R9 lefelé, jobbra | 138 | 0,36 m | 3,75 m | 0 |
+| R9 lefelé, balra | 139 | 0,37 m | 3,76 m | 0 |
+| R9 felfelé menetből | 232 | 0,40 m | 3,92 m | 0 |
+| Régi ív (R12) | 164 | 0,37 m | 2,68 m | 0 |
+| R4,5 állóhelyből | – | – | > 4 m | 0 |
+
+**Eltérések a tervtől, indokkal:**
+1. **A lánc a lemez végein fogmélységnyit (0,15 m) túlmar.** A lépcsős (valódi) pályán a merev lemez farok felőli vége a kőzetbe ért, és az a cella sosem maródott ki, mert a vég átlógott rajta – a forduló beragadt. A lánc a lánckerekek körül fordul, így ez a valóságnak is megfelel. A Z140 téglalap-ellenőrzése ezzel a tűréssel mér.
+2. **Beragadás-őr:** ha a gép vár, és a belső lemez 3 s-ig sem nem nyúlik, sem nem mar, a forduló megszakad, és a gép a régi módon szabadon halad tovább. Így a gép soha nem reked be.
+3. **A CUTP nem kerül a globális `NET.free`-be.** A kimart sarló csak a forduló szabad tere és rajza. A szabad haladás és a zuhanás a régi járathálózaton marad (különben a szabad haladás a kimart részeken ki-be kapcsolna).
+4. **Rajz:** a lemezek és a kimart cellák a világ 2D rétegében rajzolódnak (`world.back` / `world.front`), ugyanott, ahol a régi fékkarok és a lapát; a kimart cellák a járatbelső kitöltésével (`SCN.tun`). Külön `render/bladegfx.js` Pixi-réteg nem készült.
+5. **Mentés kanyar közben:** az ív terve (`S.apl`) és a kimart rekordok (`S.lk`) mentődnek. Betöltéskor a terv csak érvényes mezőkkel és meglévő járatban kezdődő ívvel áll vissza, különben elvetődik. A fázisgép elölről indul (nyitás, majd a szabad tér ellenőrzése), a kimart profil megmarad. Az állapot (`S.lka`) külön nem mentődik.
+6. **Offline felzárkózás:** egy fix lépés legfeljebb egy fordulási lépés (≤ 0,25 m), ezért a kanyarban töltött offline idő kevesebb utat ad; a kanyar után a szokásos.
+7. **Barlangban (`CAV.edge`) nincs lemezkar-forduló.** A barlang üregében nincs fal, amit a lánc marhatna, és amelynek a külső lemez nekitámaszkodhatna. Ott a régi ív fut (a v7.19 „íves forduló a fenékről” viselkedése változatlan).
+8. **A fékező lemez érintkezése a fékfizikából jön, nem a rajz tapogatásából.** Egy fékrendszer van (`NET`, `js/tunnels.js`). Aknában a lemez a furat faláig nyúlik (`HW − HALF_W`), ott izzik és szikrázik. A barlang üregében (`CAVG.cur`) a lemez teljesen kinyúlik, de nem ér falat. A lemez addig marad kint, amíg a fékkar (`ARM.e`), mint a régi teleszkópoknál. Oldalanként két szikrapont (`ARM.PC`), összesen négy.
+9. **Audit:** a sebesség számítása `dt = 0` mellett nem oszt (a `LK.v` 0). Szélsőértékek (6371 km mélység, `S.pdl` a tartományon kívül, 0-s és végtelen kőzetszilárdság) véges eredményt adnak. A fő ciklusban nincs foglalás (Z141 noGC-teszt).
+
+## 14. Ellenőrzés (2026-12-21)
+- `node check.js`: OK.
+- `node tests/par.js 4`: 1216 sikeres, 0 sikertelen.
+- Soros `npm test`: 1216 sikeres, 0 sikertelen.

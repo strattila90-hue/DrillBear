@@ -25,7 +25,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58,ACCD:59};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58,ACCD:59,LKT:60,LKX:61,LKC:62};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -46,6 +46,10 @@ MSG[C_.LR]=['Takarékos szint (Auto képfrissítésnél 30 fps): {b} -> {a}','Sa
 MSG[C_.Q]=['Grafikai minőség: {b} -> {a}','Graphics quality: {b} -> {a}'];
 MSG[C_.ERR]=['HIBA: {s}{a}','ERROR: {s}{a}'];
 MSG[C_.TURN]=['Fordulás: {s} {a}{b}','Turn: {s} {a}{b}'];
+/* v7.26: a lemezkar fordulónkénti összesítője (js/blade.js LK.done); {s} = '!' megszakított forduló */
+MSG[C_.LKT]=['Lemezkar-forduló{s}: R {a} m, {b} s','Plate-arm turn{s}: R {a} m, {b} s'];
+MSG[C_.LKX]=['   · lemez befelé {a} m, kifelé {b} m','   · plate in {a} m, out {b} m'];
+MSG[C_.LKC]=['   · kimart mélység {a} m, legkisebb sebességtényező {b}','   · cut depth {a} m, lowest speed factor {b}'];
 MSG[C_.CAVE]=['Barlang: {s} (#{a}, {b} m)','Cave: {s} (#{a}, {b} m)'];
 MSG[C_.GRAV]=['Gravitáció: {s} ({a} m, {b} m/s)','Gravity: {s} ({a} m, {b} m/s)'];
 MSG[C_.MODEL]=['Gépkép: {s}','Machine look: {s}'];

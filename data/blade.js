@@ -13,7 +13,7 @@ W.LKDATA=F({
  PLATE_T_M:.35,     // a lemez vastagsága (behúzva a test körvonalán belül fekszik)
  CUT_TOL_M:.15,     // a lemez pontjai legfeljebb ennyire lehetnek a szabad tér mögött: a lánc fogai (a kimart cella átlója .1·√2 alatt)
  EXT_IN_MAX_M:.6,   // a belső (maró) lemez legnagyobb kinyúlása – a szükséges 0,22–0,27 m kétszerese
- EXT_OUT_MAX_M:1,   // a külső (toló, fékező) lemez legnagyobb kinyúlása – az U-forduló 0,78 m-es rését fedi
+ EXT_OUT_MAX_M:1.1, // a külső (toló, fékező) lemez legnagyobb kinyúlása – a mért legnagyobb rés 1,00 m (U-forduló) + tartalék
  EXT_OUT_MIN_M:.02, // ennél kisebb résnél a külső lemez nem mozdul, csak a nyomása épül fel
  CLR_M:.05,         // a test és a lemezek körül legalább ennyi szabad tér (Straszi: 5 cm)
  STEP_M:.25,        // egy fordulási lépés: legfeljebb ennyi orr-előrehaladás …
@@ -42,6 +42,23 @@ W.LKDATA=F({
  RAMP_S:1.5,        // a sebesség fokozatos visszaállása
  N_CYL:5,           // hidraulikus henger oldalanként (a futómű vázcsomópontjaihoz)
  PISTON_D_M:.12,    // a henger dugattyúátmérője
+ // ---- bekötés (js/blade.js, 3. lépés) ----
+ EXT_M:16,          // a pálya meghosszabbítása az ív előtt és után (a farok a nekifutáson, az orr a kifutáson) – data/paddle.js EXT_M
+ OFF_M:1.2,         // ha az orr ennél messzebb kerül a tervezett pályától, a forduló megszakad (más irány, HAZA, sérült mentés)
+ MIN_D_M:2.5,       // a felszín közelében (merülő ív) nincs lemezkar (js/arc.js MINDEPTH)
+ R_STILL_M:4.5,     // ekkora vagy kisebb sugarú, nekifutás nélküli ív: állóhelyből indul (rácsos szűk ív, F2)
+ STUCK_S:3,         // ha a gép vár, de a belső lemez ennyi ideig sem nem nyúlik tovább, sem új cellát nem mar, a forduló megszakad (a gép nem reked be)
+ ORE_REACH_M:.3,    // F4: ásványzseb csak a lánc ennyire lévő útjából gyűlik be (friss, ténylegesen kimart kőzetben)
+ PATH_MAX:200,      // a forduló pályájának legnagyobb pontszáma (2 × 16 lépcső + nekifutás + kifutás)
+ SPAN_MAX:1600,     // a kimart cellák rajza: rekordonként legfeljebb ennyi sor-futam (előre lefoglalva)
+ REDRAW_S:.1,       // a kimart rajz legfeljebb ilyen sűrűn épül újra (forduló közben 10 Hz, utána soha)
+ CYL_A_M:[-13.4,-10.6,-7.0,-4.2,-1.4], // az 5 henger helye a test mentén (az orrtól, m); a tetőoldalon a felépítmény alatt nem látszik
+ BUCKET_M:.8,       // a vedersor-lánc kanalainak távolsága (~30 m-es hurok, ~37 kanál)
+ CHAIN_V:1.4,       // a lánc látható sebessége teljes fordulatszámon (m/s)
+ GRIND_S:.28,       // a marás sivításának ismétlése (s)
+ SPARK_HZ:38,       // szikra/s a láncnál teljes erővel
+ ROOF_PAD_M:.1,     // F5: a tetőoldali lemez ennyivel a felépítmény (kazán, kémények, árboc) befoglalóján kívül szakad meg
+ ROOF_CUT:[-12.45,-9.25,-8.29,-7.61], // tartalék, ha a data/workshop.js (WSDATA.BOILER, MAST) hiányzik: [a0, a1, a2, a3]
  /* szintek: [név HU, név EN, kőzethatár MPa, névleges nyomás MPa, ár] – a régi S.pdl szint ugyanezt jelenti; a 0. szint ingyenes */
  LV:[
   ['Alap hidraulikus lemezkar','Basic hydraulic plate arm',60,12,0],

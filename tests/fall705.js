@@ -63,7 +63,7 @@ t('noGC a zuhanás útján: a tunV/tunH, a fékkarok, a rétegzettség, a por é
  const g=boot(),sb=g.sb;noGC(sb.ARM.draw.toString(),'ARM.draw');noGC(sb.STRA.draw.toString(),'STRA.draw');
  /* v7.25.2: a cine por és a realism réteg (RZ) az Élethű effektekkel megszűnt – a zuhanás útján nincs is rajzuk */
  const ci=rd('js/cine.js');ok(!/motc|CIN\.mote|rgba\(255,226,170/.test(ci),'por: nincs');ok(!require('fs').existsSync(__dirname+'/../js/realism.js')&&!/realism\.js/.test(rd('index.html')),'RZ: nincs');ok(typeof sb.SAFE==='function'&&require('fs').existsSync(__dirname+'/../js/safe.js'),'SAFE megmaradt (js/safe.js)');
- const tr=trace(sb);eq(tr.arm,GOLD.arm,'fékkarok');eq(tr.stra,GOLD.stra,'rétegzettség');eq(tr.tun,GOLD.tun,'akna- és alagútfal');eq(tr.tunNL,GOLD_TUN_NOLEDGE,'akna- és alagútfal a párkányok nélkül: azonos a v7.04-gyel')});
+ const _t=sb.ARM.tele;sb.ARM.tele=true;const tr=trace(sb);sb.ARM.tele=_t;eq(tr.arm,GOLD.arm,'fékkarok');eq(tr.stra,GOLD.stra,'rétegzettség');eq(tr.tun,GOLD.tun,'akna- és alagútfal');eq(tr.tunNL,GOLD_TUN_NOLEDGE,'akna- és alagútfal a párkányok nélkül: azonos a v7.04-gyel')});
 t('SAFE: a számláló kontextusonként egyszer kerül fel; egymásba ágyazott hibánál is pontosan visszaáll a save-verem, az alfa és a keverés',()=>{
  const g=boot(),S=g.sb.SAFE;let sv=0,rs=0;const x={globalAlpha:1,globalCompositeOperation:'source-over',save(){sv++},restore(){rs++}};
  S(x,()=>{x.save();S(x,()=>{x.save();x.save();x.globalAlpha=.2;throw new Error('belső')});x.save();x.globalCompositeOperation='screen'});eq(sv,rs);eq(x.globalAlpha,1);eq(x.globalCompositeOperation,'source-over');

@@ -166,6 +166,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   const p=r.dep;if(p){out.push('— '+T('Depó (GDEP)','Depot (GDEP)')+' —');
    out.push(T('Sütött RenderTexture','Baked RenderTexture')+': '+(p.rt==='active'?T('aktív','active')+' ('+p.w+'×'+p.h+')':p.rt==='released'?T('felszabadítva (60 mp-cel a bezárás után)','released (60 s after closing)'):T('még nem készült','not baked yet'))+' · '+T('képek','images')+': '+p.real+'/'+p.nk);
    out.push(T('Utolsó sütés','Last bake')+': '+(p.ago>=0?r1(p.bms)+' ms, '+DIAG.ago(p.ago,lang):T('még nem volt','none yet'))+' · '+T('sütések','bakes')+': '+p.bake+' · '+T('újrasütések','re-bakes')+': '+Math.max(0,p.bake-1)+' · '+T('felszabadítások','releases')+': '+p.rel+' · '+T('tartott képkockák','held frames')+': '+p.hold+' · '+T('C2D-visszaesés','C2D fallback')+': '+p.fb+(p.bad?' · '+T('hiba','error')+': '+p.bad:''))}
+  if(W.LK&&LK.dtext)try{LK.dtext(out,T)}catch(e){}/* v7.26: lemezkar */
   out.push('— '+T('Képkockaidő-mérések','Frame-time measurements')+' —');
   for(const k of['depot','reopen','play','gpu','flush','quick'])out.push(DIAG.mline(k,r.res&&r.res[k],lang));
   const pf=r.res&&r.res.play&&r.res.play.prof;if(pf&&W.FPR){out.push('— '+T('(c) bontás: zuhanás / egyéb (JS saját idő, ms / képkocka)','(c) breakdown: falling / other (JS self time, ms / frame)')+' —');const pl=FPR.lines(pf,T);for(let i=0;i<pl.length;i++)out.push(pl[i])}

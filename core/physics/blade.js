@@ -89,7 +89,7 @@ const LKP={
  plates(st,env,grow){const D=env.D,o=st.o,Q=st.Q,sd=env.sd;if(st.s===st.lastS&&st.eIn===st.lastE)return;
   if(st.eIn>0)st.eIn=LKP.fit(env,o,sd,0,st.eIn,0,D.CUT_TOL_M,Q);
   const hi=grow?D.EXT_OUT_MAX_M*st.op:st.eOut,eo=LKP.fit(env,o,-sd,0,hi,D.CLR_M,0,Q);st.eOut=eo<D.EXT_OUT_MIN_M?0:eo;
-  if(st.eIn>0&&env.rec>=0&&W.CUTP){const n=W.CUTP.carve(env.rec,o[0],o[1],o[4],o[5],sd,-D.L_M,0,D.HALF_W_M-D.PLATE_T_M,D.HALF_W_M+st.eIn);st.cut+=n;if(n)st.lastE=NaN}
+  if(st.eIn>0&&env.rec>=0&&W.CUTP){const n=W.CUTP.carve(env.rec,o[0],o[1],o[4],o[5],sd,-D.L_M-D.CUT_TOL_M,D.CUT_TOL_M,D.HALF_W_M-D.PLATE_T_M,D.HALF_W_M+st.eIn);/* a lánc a lemez végein a lánckerekek körül fordul: a kanalak a végeken is fogmélységnyit marnak (különben a végen átlógó cella sosem maródik ki, és a merev lemez nem nyúlhat tovább) */st.cut+=n;if(n)st.lastE=NaN}
   if(st.eIn>st.maxIn)st.maxIn=st.eIn;if(st.eOut>st.maxOut)st.maxOut=st.eOut;st.lastS=st.s;st.lastE=st.eIn},
  // kifutás: nyomásleengedés, majd lánclepörgés, majd behúzás, majd sebesség-visszaállás
  exit(st,env,dt){const D=env.D,g=G();st.sMax=Infinity;st.t+=dt;g.pose(env.P,env.Lc,env.n,st.s,D.L_M,st.o,st.tmp);

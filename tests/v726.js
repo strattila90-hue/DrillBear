@@ -1,7 +1,7 @@
 'use strict';
 /* v7.26 – multifunkciós lemezkar, 2. lépés: tiszta fizika (core/physics/blade.js, core/terrain/cutprof.js, data/blade.js) – docs/TERV_v726_lemezkar.md.
    A tesztek valódi körív-pályán futtatják a fordulót (a fix lépés 1/60 s), böngésző nélkül. */
-module.exports=({group,t,eq,near,ok})=>{
+module.exports=({group,t,eq,near,ok,boot})=>{
 const R_=__dirname+'/../';
 const noGC=(b,w)=>{b=b.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');b=b.replace(/catch\s*\(\w*\)\s*\{\s*\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\+\s*'|'\s*\+|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-40),m.index+20):''))};
 const body=f=>{const s=f.toString();return s.slice(s.indexOf('{'))};
@@ -53,7 +53,7 @@ t('U-forduló (2 × R9): végigér, a kimart mélység a benyomulás körül (3,
 t('csak érintkezésre mar: a közelítés alatt nincs kimart cella; minden kimart cella egy rögzített lemezhelyzet téglalapjában van; 0 kinyúlással nincs marás',()=>{
  const r=run(9,1,{rects:true});eq(r.cellsBeforeContact,0);const R=r.rects,C=CUTP,c=D.CELL_M,i=r.env.rec,sd=r.env.sd;let bad=0,chk=0;
  for(let cj=0;cj<C.H[i];cj+=3)for(let ci=0;ci<C.W[i];ci+=3){if(!C.get(i,ci,cj))continue;chk++;const x=C.X0[i]+(ci+.5)*c,y=C.Y0[i]+(cj+.5)*c;let hit=false;
-  for(let k=0;k<R.length&&!hit;k+=5){const dx=x-R[k],dy=y-R[k+1],hx=R[k+2],hy=R[k+3],a=dx*hx+dy*hy,b=dx*(-hy*sd)+dy*(hx*sd);if(a>=-D.L_M-1e-6&&a<=1e-6&&b>=D.HALF_W_M-D.PLATE_T_M-1e-6&&b<=D.HALF_W_M+R[k+4]+1e-6)hit=true}if(!hit)bad++}
+  for(let k=0;k<R.length&&!hit;k+=5){const dx=x-R[k],dy=y-R[k+1],hx=R[k+2],hy=R[k+3],a=dx*hx+dy*hy,b=dx*(-hy*sd)+dy*(hx*sd);if(a>=-D.L_M-D.CUT_TOL_M-1e-6&&a<=D.CUT_TOL_M+1e-6/* a lánc a végeken fogmélységnyit mar */&&b>=D.HALF_W_M-D.PLATE_T_M-1e-6&&b<=D.HALF_W_M+R[k+4]+1e-6)hit=true}if(!hit)bad++}
  ok(chk>300,'mintázott cellák '+chk);eq(bad,0,'rögzített lemezhelyzeten kívüli cella');
  CUTP.reset();const j=CUTP.add(-5,-5,5,5,0);eq(CUTP.carve(j,0,0,0,1,1,-D.L_M,0,D.HALF_W_M,D.HALF_W_M),0,'0 kinyúlás');eq(CUTP.count(j),0);
  const z=run(9,1,{v:0,tmax:5});eq(z.cells,0,'marási teljesítmény nélkül nincs marás');ok(!z.done&&Number.isFinite(z.st.eIn)&&z.st.eIn===0)});
@@ -87,4 +87,73 @@ t('zero-GC: a fix lépés (tick, exit, plates) és a segédfüggvények, a kimar
  for(const k of['tick','exit','plates','ds','body','plate','clear','bodyOK','plateBad','fit','contact','k','rate','pIn','force','brake','intrude','dpath','side'])noGC(body(LKP[k]),'LKP.'+k);
  for(const k of['free','carve','get','set','dist','touch','age','del'])noGC(body(CUTP[k]),'CUTP.'+k);
  ok(!/document|window\.|canvas|S\.\w/.test(require('fs').readFileSync(R_+'core/physics/blade.js','utf8').replace(/\/\*[\s\S]*?\*\//g,'')),'nincs DOM / S');ok(!/document|canvas|\bS\.\w/.test(require('fs').readFileSync(R_+'core/terrain/cutprof.js','utf8').replace(/\/\*[\s\S]*?\*\//g,'')))});
+
+// ==================== 3. lépés: bekötés a játékba (js/blade.js, LK) ====================
+group('Z141) v7.26 lemezkar – 3. lépés: bekötés (forduló a játékban, mentés, rajz, fék, kártya, napló, verzió)');
+const rd=f=>require('fs').readFileSync(R_+f,'utf8');
+/* egy forduló a valódi játékciklusban (index.html step() -> LK.cap, ARC): a legjobb fúrófejjel, időgyorsítással; minden elfogadott pózban a test szabad */
+function gturn(dirs,d,o){o=o||{};const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,LP=g.sb.LKP,PG2=g.sb.PDLG,DD=g.sb.LKDATA;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();
+ S.depth=d;S.x=0;S.tn=[[0,0,0,d]];S.tr=[['D',d]];S.st='idle';S.fuel=1e6;S.set.sc=60;S.cg={};S.ahd='D';S.set.grid=o.old?0:1;S.set.arc=o.old?1:0;
+ let cg=0;g.sb.on('step',()=>{for(const k in S.cg)cg+=S.cg[k];S.cg={}});let ore=0;if(o.ore){const oc=g.sb.ORB.chain;g.sb.ORB.chain=function(){ore++;return oc.apply(this,arguments)}}
+ if(dirs[0])T.go(dirs[0]);g.frames(40,30);const s0=S.x;T.go(dirs[1]);const r={g,S,A,LK,R:A.pl&&(A.pl.R||A.R),still:LK.still,ph:'',viol:0,poses:0,errs:[],ore:0,moveOpen:0};
+ const Q=new Float64Array(64),o2=new Float64Array(6),tmp=new Float64Array(2);let px=S.x,py=S.depth;
+ for(let i=0;i<9000&&(A.pl||LK.on||i<5);i++){const e=g.frames(1,30);for(const x of e)r.errs.push(x);const st=LK.st;if(r.ph.slice(-1)!==''+st.ph)r.ph+=st.ph;
+  if(LK.on&&!LK.arm&&LK.still)r.still=true;if(st.ph===1&&LK.still)r.moveOpen+=Math.hypot(S.x-px,S.depth-py);px=S.x;py=S.depth;
+  if(LK.on&&!LK.arm&&st.ph>0&&st.ph<3){r.poses++;PG2.pose(LK.env.P,LK.env.Lc,LK.env.n,st.s,DD.L_M,o2,tmp);if(!LP.bodyOK(LK.env,o2,Q))r.viol++}}
+ r.cg=cg;r.ore=ore;r.last=LK.last;return r}
+t('játékban: rácsos fél-ív R9 lefelé jobbra és balra, a régi ív (R12): végigér, minden pózban a test szabad térben, a kimart mélység ~3,7 m, a belső lemez ≤0,6 m',()=>{
+ for(const[dirs,d,o]of[[['D','R'],61,{}],[['D','L'],61,{}],[['D','R'],61,{old:1}]]){const r=gturn(dirs,d,o),tag=dirs.join('>')+(o.old?' (régi ív)':''),L1=r.last;
+  ok(r.R>0,tag+': ív');ok(r.poses>100,tag+': pózok '+r.poses);eq(r.viol,0,tag+': ütközés');eq(r.errs,[],tag+': hiba');ok(!r.LK.on&&!r.A.pl,tag+': véget ért');eq(L1.n,1,tag+': egy forduló');eq(L1.ab,0,tag+': nem szakadt meg');
+  ok(L1.maxIn>.2&&L1.maxIn<=D.EXT_IN_MAX_M,tag+': befelé '+L1.maxIn.toFixed(2));ok(L1.maxOut<=D.EXT_OUT_MAX_M,tag+': kifelé');ok(L1.depth>(o.old?2.3:3.4)&&L1.depth<4.1,tag+': mélység '+L1.depth.toFixed(2));ok(L1.cells>1000);ok(/^1?23/.test(r.ph.replace(/^0/,'')),tag+': fázisok '+r.ph);
+  eq(r.LK.pose(),null,'a forduló után a szokásos tájolás')}});
+t('F2: szűk ív (R4,5) állóhelyből: a közelítés kimarad, a lemezek helyben nyílnak (a gép nem mozdul), végigér ütközés nélkül',()=>{
+ const r=gturn([null,'L'],63,{});eq(r.R,4.5);ok(r.still,'állóhelyből');eq(r.moveOpen,0,'nyitás alatt áll');eq(r.viol,0);ok(!r.LK.on&&!r.A.pl);eq(r.last.ab,0);ok(r.last.depth>4,'mélység '+r.last.depth.toFixed(2))});
+t('F4: a lemezkar nem termel rétegbevételt (csak a fúrófej útja); ásványzseb csak friss marásnál, a lánc 0,3 m-es sávjából (ORB.chain)',()=>{
+ const src=rd('js/blade.js').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/S\.cg\b|DEP\.add|VEINB|FD\.forEach/.test(src),'nincs rétegbevétel a lemezkarban');ok(/ORB\.chain\(/.test(src)&&/st\.cut!==LK\.cut0/.test(src),'zseb csak új cellánál');
+ ok(/chain\(x0,d0,x1,d1,r\)\{[^}]*ORB\.scan\(x0,d0,x1,d1,ORB\.seed\(\),true,r\)/.test(rd('js/orebind.js')),'ugyanaz a nyilvántartás (S.pk), szűkebb sáv');eq(D.ORE_REACH_M,.3);
+ const r=gturn(['D','R'],61,{ore:1});ok(r.ore>10,'hívás friss marásnál: '+r.ore);ok(r.ore<=r.last.steps*40,'nem minden lépésben')});
+t('megszakítás: zuhanáskor azonnal behúz (a marás leáll, a profil marad); felszín közelében nincs lemezkar; elvetett tervvel nem próbálkozik újra; más irány -> kifutás',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,S=g.T.S;LK.boot();S.depth=61;S.x=0;S.st='R';const pl={legs:[['D',2],['R',2],['D',2]],i:0,rem:2,tgt:'R',cur:'D',R:9};ok(LK.begin(pl),'indul');LK.go();LK.st.eIn=.3;LK.st.op=1;
+ sb.NET.falling=true;ok(!LK.sync(false));eq(LK.st.eIn,0);eq(LK.st.ph,0);ok(!LK.on);sb.NET.falling=false;
+ S.depth=1.5;ok(!LK.begin({legs:[['D',3],['R',3]],i:0,rem:3,tgt:'R',cur:'D'}),'felszín közelében nincs');
+ S.depth=61;S.x=0;sb.ARC.pl=pl;LK.sync(false);ok(LK.on&&LK.seen===pl);LK.go();LK.st.ph=2;S.x=50;LK.sync(false);eq(LK.st.ph,3,'messze a pályától: kifutás');ok(LK.off,'nincs húrhelyzet');eq(LK.pose(),null);const P0=LK.P[2];LK.sync(false);eq(LK.seen,pl,'ugyanazt a tervet nem kezdi újra');eq(LK.P[2],P0);sb.ARC.pl=null;
+ S.x=0;ok(LK.begin(pl));LK.go();LK.st.ph=2;sb.ARC.pl=null;LK.sync(false);eq(LK.st.ph,3,'terv nélkül, az ív előtt: kifutás');eq(LK.st.sMax,Infinity,'a gép szabad');
+ ok(LK.begin(pl));LK.go();LK.st.ph=2;sb.ARC.pl=pl;LK.sync(true);eq(LK.st.ph,3,'visszafelé: kifutás')});
+t('mentés: a kimart rekordok (S.lk) és az ív terve (S.apl) oda-vissza; hibás terv elvetve; régi mentés (S.pdl, S.lk nélkül) betölt',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,C2=sb.CUTP,S=g.T.S;LK.boot();const i=C2.add(0,60,10,70,Date.now(),0,0);C2.carve(i,5,69,0,1,1,-5,0,0,2);const n0=C2.count(i);ok(n0>100);
+ S.depth=61;S.x=0;S.st='D';S.tn=[[0,0,0,62]];sb.ARC.pl={legs:[['D',2],['R',2],['D',2]],i:0,rem:1.5,tgt:'R',cur:'D',a1:0,R:9};S.pdl=2;g.T.save();const sv=JSON.parse(g.store.drillup1);ok(Array.isArray(sv.lk)&&sv.lk.length===1);ok(sv.apl&&sv.apl.legs.length===3);
+ const h=boot({store:{drillup1:g.store.drillup1}});h.sb.LK.boot();h.sb.LK.frame(.016);eq(h.sb.CUTP.n,1);eq(h.sb.CUTP.count(0),n0,'azonos cellák');eq(h.T.S.pdl,2);ok(h.sb.ARC.pl&&h.sb.ARC.pl.rem===1.5,'a terv visszaállt');ok(h.sb.LK.on,'a forduló folytatódik');
+ const bad=JSON.parse(g.store.drillup1);bad.apl={legs:[['X',2]],i:0,rem:1,tgt:'R',cur:'D'};const b=boot({store:{drillup1:JSON.stringify(bad)}});b.sb.LK.boot();b.sb.LK.frame(.016);eq(b.sb.ARC.pl,null,'hibás terv elvetve');ok(!b.sb.LK.on);
+ const far=JSON.parse(g.store.drillup1);far.x=30;far.tn=[[0,0,0,62]];const f=boot({store:{drillup1:JSON.stringify(far)}});f.sb.LK.boot();f.sb.LK.frame(.016);eq(f.sb.ARC.pl,null,'a gép nincs a pályán: elvetve');
+ const old=JSON.parse(g.store.drillup1);delete old.lk;delete old.apl;old.pdl=1;const o2=boot({store:{drillup1:JSON.stringify(old)}});o2.sb.LK.boot();eq(o2.sb.CUTP.n,0);eq(o2.T.S.pdl,1);eq(o2.sb.LK.lv(),1)});
+t('öregedés: a kimart rekord a járatokkal együtt, csak a bázison, álló gépnél törlődik; a rajz-futamok is eltűnnek',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,C2=sb.CUTP,S=g.T.S;LK.boot();const i=C2.add(0,60,10,70,1,0,0);C2.carve(i,5,69,0,1,1,-5,0,0,2);LK.rebuild(i);ok(LK.SN[i]>0);S.set.tnl=1;
+ S.depth=80;S.st='idle';LK.tick();eq(C2.n,1,'a mélyben marad');S.depth=0;S.x=0;LK.tick();eq(C2.n,0,'a bázison törlődik');ok(LK.DIRTY[i]);LK.back({x:new Proxy({},{get:()=>()=>{}}),K:8,cx:0,cy:0,rx:0,ry:0,w:10,h:10,ts:1e6});eq(LK.SN[i],0)});
+t('rajz: behúzva nincs lemez; a kimart cellák a járatbelső kitöltésével; F5: a tetőoldali lemez a kazán és az árboc alatt megszakad (WSDATA)',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,W2=sb.WSDATA;LK.boot();let n=0;const x=new Proxy({},{get:(o,k)=>k==='canvas'?{}:()=>{n++}});LK.st.op=0;LK.st.eIn=0;LK.st.eOut=0;sb.NET.falling=false;
+ LK.front({x,lw:(a,b)=>[a,b],K:8,cx:0,cy:0,rx:0,ry:0});eq(n,0,'behúzva nem rajzol');
+ const RS=LK.RS,cut=[[W2.BOILER[0],W2.BOILER[0]+W2.BOILER[2]],[W2.MAST[0]-W2.MAST[3],W2.MAST[0]+W2.MAST[3]]];ok(LK.rn>=2&&LK.rn<=3,'darabok '+LK.rn);let tot=0;
+ for(let k=0;k<LK.rn;k++){const a=RS[k*2],b=RS[k*2+1];ok(b>a);tot+=b-a;for(const c of cut)ok(b<=c[0]||a>=c[1],'a darab nem fedi a felépítményt: '+a.toFixed(2)+'..'+b.toFixed(2))}ok(tot>9,'a lemez nagyobb része látszik: '+tot.toFixed(1));
+ const o=new Float64Array(8);eq(LK.roofSegs(14.5,[-12,-9,-8,-7],0,o),3);eq(Array.from(o.slice(0,6)),[-14.5,-12,-9,-8,-7,0]);eq(LK.roofSegs(14.5,[],0,o),1);
+ // rajzolt lemez: a tetőoldalon (b < 0) egyetlen pont sem esik a kivágásba
+ const P=[];const rx={get:(o2,k)=>k==='moveTo'||k==='lineTo'?(a,b)=>P.push([a,b]):()=>{}};LK.st.op=1;LK.st.eIn=.3;LK.st.eOut=.5;LK.env.sd=1;LK.st.o[4]=1;LK.st.o[5]=0;
+ LK.plate({x:new Proxy({},rx),lw:(a,b)=>[a,b],K:8},-1,.5,0,false);ok(P.length>20);for(const p of P)if(p[1]<0)for(const c of cut)ok(!(p[0]>c[0]+.01&&p[0]<c[1]-.01),'tetőpont a kivágásban: '+p[0]);
+ const src=rd('js/blade.js');ok(/SCN\.tun\(x\)/.test(src)&&/'#0e0a07'/.test(src),'a járatbelső kitöltése')});
+t('fék: zuhanáskor a két lemez a falnak nyomódik (a négy teleszkóp helyett, ARM.tele = false), a betétpontokból szikra (ARM.PC); a fékfizika a NET-ben',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,A=sb.ARM,S=g.T.S;LK.boot();eq(A.tele,false);S.depth=100;S.x=0;S.tn=[[0,0,0,200]];sb.NET.falling=true;A.e=1;let n=0;const x=new Proxy({},{get:()=>()=>{n++}});
+ LK.front({x,lw:(a,b)=>[S.x+b,S.depth+a],K:1,cx:0,cy:0,rx:0,ry:0});ok(n>20,'rajzol');ok(A.pn>=2,'szikrapontok '+A.pn);near(LK.gap(),D.HW_M-D.HALF_W_M,1e-12,'akna: a furat fala');
+ sb.CAVG.cur={t:'x'};eq(LK.gap(),-1,'barlang üregében nincs fal: nincs fék a falon (mint a NET)');sb.CAVG.cur=null;sb.NET.falling=false;
+ ok(/if\(e>\.03&&ARM\.tele!==false\)/.test(rd('js/brakearms.js')),'a teleszkóp rajza kapcsolható, a rácsszárny marad')});
+t('Műhely-kártya HU/EN, vásárlás (S.pdl, a régi lapát szintje), diagnosztika-blokk és naplósorok',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,S=g.T.S;let h=LK.html();ok(/Lemezkar/.test(h)&&/Alap hidraulikus lemezkar/.test(h)&&/60 MPa/.test(h)&&/5 henger/.test(h));
+ const e=boot({store:{du_lang:'en'}});h=e.sb.LK.html();ok(/Plate arm/.test(h)&&/Basic hydraulic plate arm/.test(h)&&/Upgrade/.test(h)&&/cylinders/.test(h),'angol');
+ S.cash=2e5;S.depth=0;S.x=0;S.st='idle';LK.buy();eq(S.pdl,1);near(S.cash,5e4,1e-6);LK.buy();eq(S.pdl,1,'nincs elég pénz');
+ const out=[];LK.last.n=1;LK.last.R=9;LK.dtext(out,(a,b)=>a);ok(out.join('\n').includes('Lemezkar')&&/Utolsó forduló: R 9/.test(out.join('\n')));const oe=[];LK.dtext(oe,(a,b)=>b);ok(/Plate arm/.test(oe.join('\n')));
+ ok(/LK\.dtext\(out,T\)/.test(rd('js/diag.js')));const DL=sb.DLOG;ok(DL&&DL.C.LKT&&DL.C.LKX&&DL.C.LKC);DL.add(DL.C.LKT,9,31.5,'');ok(/Lemezkar-forduló: R 9 m, 32 s|Lemezkar-forduló: R 9 m, 31\.5 s/.test(DL.line(DL.n-1,false)));ok(/Plate-arm turn/.test(DL.line(DL.n-1,true)))});
+t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26, drillup-v250',()=>{
+ const g=boot(),LK=g.sb.LK,nc=f=>body(f).replace(/catch\((e|err)\)\{\}/g,'catch(e){0}');for(const k of['cap','sync','post','envUp','pose','frame','back','front','plate','gap','rebuild','inCut','abort','go'])noGC(nc(LK[k]).replace(/LK\.begin\(pl\)/,''),'LK.'+k);
+ const ix=rd('index.html'),sw=rd('sw.js'),F=['data/blade.js','core/terrain/cutprof.js','core/physics/blade.js','js/blade.js'];
+ ok(ix.includes('<script src="core/physics/paddle.js"></script><script src="data/blade.js"></script><script src="core/terrain/cutprof.js"></script><script src="core/physics/blade.js"></script><script src="js/blade.js"></script>'));
+ for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _ah=(window.LK&&LK.pose())'));
+ ok(/VER='7\.26'/.test(ix));ok(sw.includes("V='drillup-v250'"));ok(g.sb.MODS.includes('lk'))});
 };

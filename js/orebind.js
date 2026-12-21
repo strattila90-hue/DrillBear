@@ -43,7 +43,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
  /* a szakasz menti zsebszakaszok (A6): kibányászott, ha a fúrás szakasza CUT_M + CUT_TK·t távolságon belül halad (a rajzolt járat
     falpereméig) – ami megmarad, annak képe sosem lóg a járatba. take = true -> gyűjtés (a kibányászott rész tömege, zsebenként egy
     üzenet), false -> csak jelölés. Legfeljebb 40 000 cella egy hívásban (nagy felzárkóztató lépés). */
- scan(x0,d0,x1,d1,s,take){if(!Number.isFinite(x0+d0+x1+d1))return 0;const cs=P.CELL_M,m=P.EXT_M+P.CUT_M,C=P.CUT_M,TK=P.CUT_TK;
+ scan(x0,d0,x1,d1,s,take,cut){if(!Number.isFinite(x0+d0+x1+d1))return 0;const C=cut>0&&Number.isFinite(cut)?cut:P.CUT_M/* v7.26 F4: a lemezkar lánca keskenyebb sávot gyűjt */,cs=P.CELL_M,m=P.EXT_M+C,TK=P.CUT_TK;
   const i0=Math.floor((Math.min(x0,x1)-m)/cs),i1=Math.floor((Math.max(x0,x1)+m)/cs),j0=Math.floor((Math.max(0,Math.min(d0,d1))-m)/cs),j1=Math.floor((Math.max(d0,d1)+m)/cs);
   if((i1-i0+1)*(j1-j0+1)>4e4)return 0;let got=0;const ax=Math.min(x0,x1)-C,bx=Math.max(x0,x1)+C,ad=Math.min(d0,d1)-C,bd=Math.max(d0,d1)+C;
   for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const n=PK.cell(i,j,s);if(!n)continue;const c=PK.cs;
@@ -63,6 +63,9 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
   try{if(typeof ding==='function')ding()}catch(e){}try{if(W.FEEL&&FEEL.hap)FEEL.hap(k>0?35:80)}catch(e){}},
  // a step()-ből: a fúrás szakasza friss kőzetben
  drill(x0,d0,x1,d1){if(!W.PK||!PK.ok||!ORB.sync())return 0;return ORB.scan(x0,d0,x1,d1,ORB.seed(),true)},
+ /* v7.26 F4: a lemezkar vedersor-lánca (js/blade.js) – csak akkor hívódik, ha a lánc ebben a lépésben friss kőzetet mart ki; a zseb a lánc
+    r méteres sávjából gyűlik be, ugyanazzal a nyilvántartással (S.pk): egy zseb egy szakasza egyszer, a raktér szabad helyéig */
+ chain(x0,d0,x1,d1,r){if(!W.PK||!PK.ok||!ORB.sync()||!(r>0))return 0;return ORB.scan(x0,d0,x1,d1,ORB.seed(),true,r)},
  /* ---- látható zsebdarabok (képkockánként, foglalás nélkül) a (x0..x1, d0..d1) méteres ablakban ----
     v7.20: a ki nem bányászott szakaszok egymásba érő képek láncaként (a kép kerek tárgy, nem nyújtjuk el): darabszám
     felfelé kerekítve L / (PC_STEP·t) ≤ PC_MAX, egy darab L/k + t hosszú és t magas, a szakasz irányába forgatva, minden második tükrözve.
