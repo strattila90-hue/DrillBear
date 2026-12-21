@@ -12,7 +12,7 @@ const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set
 const SBX={
  on(){try{return typeof S!=='undefined'&&!!S&&S.sbx===1}catch(e){return false}},
  // a sandbox-világ kiinduló állapota: minden fejlesztés a csúcson
- fresh(){const n=init();n.sbx=1;try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
+ fresh(){const n=init();n.sbx=1;/* v7.25.2: a mentés-verzió is beíródik – nélküle betöltéskor minden régi migráció lefutott (v5.88: a gép 1. szintre esett, „Új, 10 szintes fejlesztési ágak!” sáv) */try{n.v=W.Save?Save.VER:n.v}catch(e){}try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
   try{n.fuel=T[n.u.t][1]}catch(e){n.fuel=1e6}n.kz={p:.8,f:.8,lk:0,au:1};return n},
  enter(){if(SBX.on())return;try{save()}catch(e){}const cur=ls.get(KEY);if(cur!==null&&!ls.set(MAIN,cur))return toast('{i:warn} Nem sikerült félretenni a mentést (tárhely).');
   const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();try{st.set=JSON.parse(JSON.stringify(S.set))}catch(e){}/* a beállítások (grafika, nyelv…) átkerülnek */
