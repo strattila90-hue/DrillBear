@@ -104,6 +104,7 @@ t('v7.25.2: a szikrák száma egyféle (nincs Nyugodt kép); „kevesebb mozgás
  ok(rd('js/brakearms.js').includes("&&!(W.NAT&&NAT.reduced&&NAT.reduced())/* v7.25.2"),'ABS-felvillanás „kevesebb mozgás” mellett nincs');
  noGC(B.emit.toString(),'BFX.emit');noGC(B.step.toString(),'BFX.step');noGC(src,'BFX.world');
  const ix=rd('index.html');ok(ix.indexOf('src="js/brakearms.js"')<ix.indexOf('src="js/brakefx.js"')&&ix.indexOf('src="js/brakefx.js"')<ix.indexOf('src="js/gfxfx.js"'),'a karok után, a Pixi-ürítés előtt');ok(rd('sw.js').includes("'js/brakefx.js'"))});
+const g0=()=>boot();
 group('Z134) v7.24 C: oldalmaró lapát – húrhelyzet, kimart sáv, a farok nem ütközik kőzetnek, lassabb kanyar kemény kőzetben, ingyenes alapszint');
 const arcLegs=(c,s2,R,N)=>{const L=[];for(let k=1;k<=N;k++){const p0=(k-1)/N*Math.PI/2,p1=k/N*Math.PI/2;L.push([c,R*(Math.sin(p1)-Math.sin(p0))],[s2,R*(Math.cos(p0)-Math.cos(p1))])}return L};
 const sweep=(G,D,legs,maxSeg)=>{const P=new Float64Array(400),Lc=new Float64Array(200),n=G.build(P,Lc,0,500,legs,D.EXT_M),o=new Float64Array(6),T2=new Float64Array(2),Q=new Float64Array(2*(2*(D.EDGE_N+1)+1)),R=new Float64Array(4*4000),B=new Float64Array(5*16);
@@ -141,9 +142,10 @@ t('kimart sáv a járatlistában: a 6. elem (1) jelzi, a fúrt fej-szakasz elé 
  const NX=vm.runInContext('TNNX',r.g.sb),L3=[[0,0,0,5],[9,9,9,12,0,1],[9,12,9,14,0,1],[0,5,0,8]];eq(NX(L3,0),L3[3],'átlép a sávokon');eq(NX(L3,1),null,'a sávnak nincs folytatása');eq(NX(L3,3),undefined);
  const P=r.P;P.on=true;P.hx=0;P.hy=1;eq(P.pose(),null,'függőleges húr: a szokásos tájolás (nincs fc-váltás)');P.hx=-.6;P.hy=.8;const z=P.pose();eq(z.fc,-1);near(z.ang,Math.atan2(-.8,.6),1e-12);P.on=false;
  const g=boot(),T=g.T,Z=T.S,A=g.sb.ARC;g.engineOn();Z.depth=63;Z.x=0;Z.tn=[[0,0,0,63]];Z.tr=[['D',63]];Z.st='idle';Z.fuel=900;Z.set.sc=60;Z.cg={};Z.ahd='D';Z.set.grid=1;Z.set.arc=0;g.sb.on('step',()=>{Z.cg={}});
- T.go('L');eq(A.pl.R,4.5);for(let i=0;i<6000&&A.pl;i++)g.frames(1,30);near(Z.x,-4.5,.05,'szűk ív állóhelyből: a csomópontban');near(Z.depth,67.5,.05)});
-t('a lapát határánál keményebb kőzet: lassabb, de befejezi (61 m, 5 MPa, 2 MPa-ra vett határ: k = 0,4); a határon belül teljes sebesség; Nyugodt kép halkabb, kevesebb szikra',()=>{
- const a=gturn(['D','R'],61,{lim:2}),b=gturn(['D','R'],61,{});near(a.minK,.4,1e-9,'k = 2/5');eq(b.minK,1,'teljes sebesség');ok(a.t>b.t,'lassabb: '+a.t+' > '+b.t);ok(!a.P.on&&!a.A.pl,'befejezte');eq(a.bad,0,'a test lassan is a járatban');
+ /* v7.25.2: kanyarban lassabb (TURN_K) – az ív egy képkocka közben is véget érhet, ezért a végpontot abban a fix lépésben mérjük, amelyben az ív véget ér */let ex=null;g.sb.on('step',()=>{if(ex===null&&A.pl===null&&Z.x<-1)ex=[Z.x,Z.depth]});
+ T.go('L');eq(A.pl.R,4.5);for(let i=0;i<6000&&A.pl;i++)g.frames(1,30);ok(ex,'az ív véget ért');near(ex[0],-4.5,.05,'szűk ív állóhelyből: a csomópontban');near(ex[1],67.5,.05)});
+t('a lapát határánál keményebb kőzet: lassabb, de befejezi (61 m, 5 MPa, 2 MPa-ra vett határ: k = 0,6 · 0,4); a határon belül is lassabb (v7.25.2: TURN_K); Nyugodt kép halkabb, kevesebb szikra',()=>{
+ const a=gturn(['D','R'],61,{lim:2}),b=gturn(['D','R'],61,{});const TK=g0().sb.PDLDATA.TURN_K;near(a.minK,Math.max(.15,TK*.4),1e-6,'k = 0,6 · 2/5');near(b.minK,TK,1e-6,'puha kőzetben is lassabb (TURN_K)');ok(a.t>b.t,'lassabb: '+a.t+' > '+b.t);ok(!a.P.on&&!a.A.pl,'befejezte');eq(a.bad,0,'a test lassan is a járatban');
  const g=boot(),S=g.T.S,P=g.sb.PDL;S.depth=500;P.on=true;P.nb=1;P.B[4]=0;P.s=1;P.sOut=99;P.n=0;ok(g.sb.PDLG.k(P.lim(),80,g.sb.PDLDATA.MIN_K)===.75,'500 m-en (80 MPa) a 0. szint 0,75-ös');
  const src=rd('js/paddle.js');ok(!/CALM|calm/.test(src)&&g.sb.PDLDATA.CALM_K===undefined,'v7.25.2: egyféle szikra és hang (nincs Nyugodt kép)')});
 t('zuhanáskor a fék az elsőbb (a lapát visszahúzódik); felszíni merülő ívnél nincs lapát; alapszint ingyenes, régi mentésben 0; Műhely-kártya HU/EN; vásárlás; zero-GC; bekötés',()=>{

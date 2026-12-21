@@ -80,6 +80,7 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 - Calm view and the Lifelike effects switch are gone: every effect works one way, and performance is handled by Auto quality. Flashing and shaking follow the phone's "reduce motion" setting.
 - Removed with the Lifelike effects: the rock texture, haze and contact shadow (`js/realism.js`), the industrial material layer (`js/industrial.js`) and the film effects of `js/cine.js` (vignette, grain, dust).
 - The drill-bit catalogue shows the machine's real head (cone and flutes, as it spins in the game) in each level's material colour.
+- Side-grinder paddle: in straight drilling everything stays retracted inside the bore; in a turn the paddle opens, the inner arm grinds and the outer arm pushes, and the machine always slows down while it works (0.6× in soft rock, slower in hard rock, never stopping).
 - Fix: a new Sandbox world no longer drops to level 1 with the "New 10-level upgrade branches" banner.
 
 ## v7.25.1 – Heat glow, level colours, retraction into the bore, mechanical grinding

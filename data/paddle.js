@@ -21,6 +21,7 @@ W.PDLDATA=F({
  PRESS_S:.4,        // a túloldali nyomás felfutása
  PISTON_D_M:.12,    // a toló henger átmérője
  MIN_K:.15,         // keményebb kőzetben a kanyar legfeljebb erre lassul, de nem áll meg
+ TURN_K:.6,         // v7.25.2 (Straszi): kanyarban, amíg a lapát dolgozik (marás, tolás), a gép mindig lassabb – puha kőzetben is; a kőzet-tényező erre szorzódik (alsó határ MIN_K)
  GRIND_S:.28,       // a marás sivításának ismétlése (s)
  SPARK_HZ:38,       // szikra/s a marófejnél teljes erővel
  /* szintek: [név HU, név EN, kőzethatár MPa, névleges nyomás MPa, ár] – a 0. szint mindenkinek ingyenes, régi mentésben is ez */

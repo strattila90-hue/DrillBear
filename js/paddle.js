@@ -51,7 +51,7 @@ const PDL={on:false,P:new Float64Array(PMAX*2),Lc:new Float64Array(PMAX),n:0,s:0
   // marás: az első szakasz aktiválásától a farok kiéréséig, ha van sáv
   const gr=PDL.nb>0&&s>=PDL.B[4]-.5&&s<=PDL.sOut;PDL.grind=gr?1:0;
   let sig=0;try{const Ln=layer(S.depth),i=LY.indexOf(Ln);sig=+HR[i]||0}catch(e){sig=0}
-  PDL.sig=sig;PDL.kv=gr?G.k(PDL.lim(),sig,D.MIN_K):1;if(g)PDL.gT=0},
+  PDL.sig=sig;PDL.kv=gr?Math.max(D.MIN_K,D.TURN_K*G.k(PDL.lim(),sig,D.MIN_K)):1;if(g)PDL.gT=0},
  /* a kimart sáv egy szakasza az S.tn végére (a fúrás a következő lépésben új szakaszt kezd – a régi fúrási út változatlan) */
  push(x1,y1,x2,y2){if(!Array.isArray(S.tn))return;const r=v=>Math.round(v*100)/100,tn=S.tn,n=tn.length,h=tn[n-1],e=[r(x1),r(y1),r(x2),r(y2),Date.now(),1];
   /* a 6. elem (1) jelzi a kimart sávot (régi mentés / régi verzió: figyelmen kívül marad). A fúrt fej-szakasz ELÉ kerül, ha az a gépnél végződik:

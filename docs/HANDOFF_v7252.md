@@ -122,6 +122,8 @@
 - 3. Fúrófej-katalógus: a gép valódi feje (`head_cone` maszk és `head_flutes` csempe), a szint `LVCOL` anyagszínével (`a55b4b0`).
 - 4. Z138 (`tests/v7252.js`, 18 teszt), VER 7.25.2, `drillup-v249` (`724f246`).
 
+- 5. Straszi a 2,2 m-es kérdésre: egyenes fúrásban minden behúzva (így volt: a lapát csak ívben nyílik, utána 0,3 s alatt zár, zuhanáskor azonnal); kanyarban a gép lassul, a belső kar darál, a külső tol – a 2,2 m-es határ kanyarban nem köti a lapátot. Új: `PDLDATA.TURN_K` 0,6 – marás közben puha kőzetben is lassabb a kanyar (eddig csak a lapát kőzethatáránál keményebben).
+
 ## HÁTRAVAN (sorrendben) – az alábbi 1–7. pont elkészült, lásd fent
 
 1. **Olvadás-kép finomítása**

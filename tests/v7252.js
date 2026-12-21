@@ -77,6 +77,14 @@ t('fúrófej-katalógus: a gép jelenlegi fejformája (head_cone maszk + head_fl
  ok(!/tricone|clipPath id="[^"]+"><path d="M28 17H41/.test(a),'a régi görgős rajz kikerült');ok(/bgsparks/.test(z)&&!/bgsparks/.test(a),'szikra csak a használt fejen');ok(/ molten/.test(z),'a legfelső szint olvadt');
  ok(B._svg(3,80,false).includes('feTurbulence'),'kopás: rozsda és kosz');ok(/@keyframes bgfl/.test(rd('js/bits.js'))&&/prefers-reduced-motion:reduce\)\{\.bgfl/.test(rd('js/bits.js')),'forgó hornyok, kevesebb mozgásnál állnak')});
 
+// ---- lapát: egyenesben behúzva, kanyarban lassít, darál és tol (Straszi, 2026-12-21) ----
+t('lapát: egyenes fúrásban behúzva (nincs rajz, nincs lassítás); kanyarban, amíg dolgozik, mindig lassabb (TURN_K, puha kőzetben is), keményben még lassabb, de nem áll meg',()=>{
+ const g=boot(),sb=g.sb,P=sb.PDL,D=sb.PDLDATA,S=g.T.S;P.end(true);P.o=0;sb.ARC.pl=null;for(let i=0;i<30;i++){P.step(1/30);P.frame(1/30)}eq(P.o,0,'egyenesben zárva');eq(P.kv,1,'egyenesben teljes sebesség');
+ let n=0;const x={};for(const k of['fillRect','arc','beginPath','fill','moveTo','lineTo','stroke','save','restore','translate','rotate'])x[k]=()=>{n++};P.draw({x,lw:(a,b)=>[a,b],K:8,ts:0});eq(n,0,'behúzva nem rajzol');
+ ok(D.TURN_K>D.MIN_K&&D.TURN_K<1,'TURN_K '+D.TURN_K);S.depth=50;P.on=true;P.nb=1;P.B[4]=0;P.sOut=99;P.n=0;
+ const kv=sig=>{const k=sb.PDLG.k(P.lim(),sig,D.MIN_K);return Math.max(D.MIN_K,D.TURN_K*k)};near(kv(1),D.TURN_K,1e-9,'puha kőzet');ok(kv(200)<D.TURN_K&&kv(1e6)>=D.MIN_K,'kemény kőzet: lassabb, de nem áll meg');
+ ok(/PDL\.kv=gr\?Math\.max\(D\.MIN_K,D\.TURN_K\*G\.k\(/.test(rd('js/paddle.js')),'bekötve a lapát lépésébe');P.end(true)});
+
 // ---- bekötés és verzió ----
 t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.25.2 és drillup-v249',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
