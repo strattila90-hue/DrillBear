@@ -116,7 +116,13 @@
 - Nincs `pageerror`.
 - Próbaszkript: `/tmp/.../v7252/probe2.js`. A scratchpadben van, nem a repóban; szükség esetén újraírandó.
 
-## HÁTRAVAN (sorrendben)
+## ELKÉSZÜLT A FOLYTATÓ KÖRBEN (2026-12-21)
+- 1. Olvadás képe: 5 px-es oszlopok, simított (10 oszloponként váltó) csepp-zaj, foltos hőtérkép az egyszínű narancs helyett, csepp-csíkok, foltos tócsa (`9a3dd3f`).
+- 2. Sárga sáv: az oka az volt, hogy az új Sandbox-világot (`SBX.fresh`) mentés-verzió nélkül írta a játék, ezért betöltéskor a v5.88-as migráció 1. szintre ejtette a gépet, és kiírta a sávot. Most a `SBX.fresh` beírja a verziót, és Sandboxban a sáv nem jelenik meg (`da84787`).
+- 3. Fúrófej-katalógus: a gép valódi feje (`head_cone` maszk és `head_flutes` csempe), a szint `LVCOL` anyagszínével (`a55b4b0`).
+- 4. Z138 (`tests/v7252.js`, 18 teszt), VER 7.25.2, `drillup-v249` (`724f246`).
+
+## HÁTRAVAN (sorrendben) – az alábbi 1–7. pont elkészült, lásd fent
 
 1. **Olvadás-kép finomítása**
    - Az oszlopszeletes roskadás túl egyenletesen narancs, „csíkos” hatású.

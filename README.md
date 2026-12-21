@@ -75,6 +75,13 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v7.25.2 – Workshop test mode, Calm view and Lifelike effects removed
+- Test mode in the Workshop (Sandbox only): free level up / level down for every part and the tracks, and a heat slider from 0 to 1300 °C that makes the real machine glow at once. At the end of the slider the machine melts (white glow, then each part slumps in its own time with mottled heat and drips into a glowing puddle) and explodes into 28 pieces that fly, spin, bounce and cool inside the hall. Exit or Restore reloads the Sandbox from before test mode; your saved game is never touched.
+- Calm view and the Lifelike effects switch are gone: every effect works one way, and performance is handled by Auto quality. Flashing and shaking follow the phone's "reduce motion" setting.
+- Removed with the Lifelike effects: the rock texture, haze and contact shadow (`js/realism.js`), the industrial material layer (`js/industrial.js`) and the film effects of `js/cine.js` (vignette, grain, dust).
+- The drill-bit catalogue shows the machine's real head (cone and flutes, as it spins in the game) in each level's material colour.
+- Fix: a new Sandbox world no longer drops to level 1 with the "New 10-level upgrade branches" banner.
+
 ## v7.25.1 – Heat glow, level colours, retraction into the bore, mechanical grinding
 - Heat glow on every structural element (drill head, body and armour, tracks, undercarriage frame), driven by the TEMP gauge (the drill head also by the cutter temperature). It starts at 525 °C and reaches full strength at 1300 °C. Each element warms and cools with its own inertia (head fastest, body slowest). Calm view: half strength, no shimmer.
 - Level colours: the drill head and the armour have 10 materials (scrapyard rust → patched → riveted brass → steel → titanium → tungsten carbide → diamond → nano carbon weave → iridescent alloy → molten alien steel), the tracks 5 (worn rusty → manganese → rubber composite → titanium ceramic → Fire Mountain forged). The whole painted body takes the armour colour, and the head flutes take the drill-head colour. The top levels have a special effect: slow iridescence and a pulsing molten glow, static in Calm view. The Workshop drawing uses the same table and shows the material name.

@@ -1,7 +1,7 @@
 # v7.25.2 terv – Tesztüzem a Műhelyben (szintváltás, hőcsúszka, olvadás és robbanás), a CALM és az Élethű effektek kapcsoló törlése
 
 Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arra épül, nem írja újra.
-Állapot: terv, kapuőri jóváhagyásra vár. Kód még nincs.
+Állapot: elkészült a `claude/youthful-edison-bod1f3` ágon (VER 7.25.2, `drillup-v249`, Z138), telefonos próbára és Straszi jóváhagyására vár; merge és élesítés csak utána.
 
 ## Mi készül el ebben a körben, melyik verzióban, mi nem lesz éles
 
@@ -104,7 +104,7 @@ Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arr
   - Minden `W.CALM&&CALM.on()` ág a nem tompított viselkedésre vált, 34 fájlban.
   - A `CALM_K` jellegű adatállandók törlődnek: `data/glow.js`, `data/grindmech.js`, `data/paddle.js`, `data/gfx*.js`.
   - Az izzás, a szintszín, a darálás, a fékszikra és a menü-csillogás egyféleképpen működik.
-- **Élethű effektek:** a `js/realism.js`, `js/industrial.js` és `js/cine.js` mindig fut, ha az Auto minőség engedi (`Gov.q ≥ 1`), ahogy eddig is ettől függött. Gyenge telefonon az Auto minőség kapcsolja le, mint eddig.
+- **Élethű effektek (Straszi 6. döntése: teljes törlés):** a `js/realism.js` (kőzettextúra, pára, érintkezési árnyék) és a `js/industrial.js` (anyagréteg) törlődik, a `js/cine.js` filmeffektjei (vignetta, szemcse, por) kikerülnek. A `SAFE` rajz-őr megmarad, a `js/safe.js`-be költözik. A teljesítményt az Auto minőség szabályozza.
 - **A mentés nem törik el:**
   - A régi mentésben maradt `S.set.rl` mezőt a játék betölti és figyelmen kívül hagyja; a mentés-formátum nem változik.
   - A `du_calm` localStorage-kulcsot induláskor egyszer, `try/catch`-ben törli.
