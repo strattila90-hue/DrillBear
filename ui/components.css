@@ -1,6 +1,6 @@
 /* DrillUp – közös komponenscsaládok: gomb (.du-btn), panel (.du-panel), ikon-állapotok (.icn), számkijelzés (.du-num).
    Csak tokeneket használ (ui/tokens.css): itt nincs beégetett szín. A szegecsek és a fémtextúra background-image rétegek
-   és box-shadow-ok – nincs extra DOM-elem és nincs futásidejű JS. A Nyugodt kép (html.calm) a fénylést statikus keretre cseréli. */
+   és box-shadow-ok – nincs extra DOM-elem és nincs futásidejű JS. A „kevesebb mozgás” rendszerbeállítás a fénylést statikus keretre cseréli. */
 /* ===== alapréteg (dsbase – a régi stílusok ALATT): elrendezés-alapértékek. Ha a régi kód elrendezést ad (abszolút pozíció,
    rejtés osztállyal, térköz, szélesség), az nyer; a kinézet (ds réteg) viszont mindig a dizájnrendszeré. ===== */
 @layer dsbase{
@@ -53,7 +53,6 @@
  background:none;box-shadow:none;font:600 var(--text-xs)/1 var(--font-body);letter-spacing:0}
 .du-btn--nav.on{--btn-ink:var(--accent-hi);background:linear-gradient(180deg,var(--accent),var(--accent)) top/60% 3px no-repeat;box-shadow:none}
 .du-btn--nav:active:not(:disabled){transform:translateY(1px);box-shadow:none}
-html.calm .du-btn{transition:none}
 @media (prefers-reduced-motion:reduce){.du-btn{transition:none}.du-btn:active:not(:disabled){transform:none}}
 
 /* ===== csempe: kártyaszerű, kiválasztható elem (depó-épület, alkatrész, napló-bejegyzés, relikvia) ===== */
@@ -68,7 +67,7 @@ html.calm .du-btn{transition:none}
 /* ===== műszerfal-kezelőszerv (irányblokk, kar, kapcsoló, fékszámláló): a műszer maga a forma, itt csak érintés és fókusz ===== */
 .du-ctl{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .du-ctl:focus-visible{outline:none;box-shadow:var(--ring)}
-html.calm .du-tile{transition:none}
+@media (prefers-reduced-motion:reduce){.du-tile{transition:none}}
 
 /* ===== panel / doboz ===== */
 .du-panel{position:relative;box-sizing:border-box;margin:0 0 var(--sp-3);

@@ -1,6 +1,6 @@
 /* Drill Up – v7.24 A2: a pálya felszíni oldalhatára – jelzés és pontos megállás (adatok: data/edge.js).
    • Csak a felszínen (S.depth < SURF_M): 150 m-től borostyán, 50 m-től vörös jelző a raktár-jelző alatt; a határon „fordulj vissza”.
-     A jelző nem villog és nem lüktet (Nyugodt képnél sem).
+     A jelző nem villog és nem lüktet .
    • A felszínen határoszlop és vörös-fehér sorompó x ±X_M-nél (a világban, csak ha a képen van).
    • Pontos megállás: a mozgáslépés (index.html step) vízszintes hossza kifelé legfeljebb a határig tart – a gép a vonalon áll meg,
      sérülés, büntetés és üzemanyag-veszteség nélkül; befelé (és függőlegesen) azonnal indulhat. A volcano.js visszarántása biztonsági háló marad.

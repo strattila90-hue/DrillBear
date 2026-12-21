@@ -32,6 +32,6 @@ W.GTDATA=F({
   BANDS:F(['#e2352a','#f4f4f4']),BAND_H:.4,FLOOR:F([-.4,.8,1.8,.6,'#d8392d']),CROWN:F([1.2,.5,'#555555']),
   BLOCK:F([.8,.6,'#ffb02e']),CABLE:F([-.2,.2]),CABLE_W:.07,CABLE_C:'#1e2024',SIGN:F([6.4,1.3,'#101218','#ffe28a'])}),
  // ---- éjjeli ablakfény: külön ablak-sprite a sütésben + enyhe additív derengés képkockánként ----
- GLOW:F({MAX:24,PX:64,LIT_C:'#ffc070',DIM_C:'#7890c8',LIT_A:.42,DIM_A:.14,CALM_K:.55,R:1.6,DAY_ON:.55})
+ GLOW:F({MAX:24,PX:64,LIT_C:'#ffc070',DIM_C:'#7890c8',LIT_A:.42,DIM_A:.14,R:1.6,DAY_ON:.55})
 });
 })(typeof window!=='undefined'?window:globalThis);

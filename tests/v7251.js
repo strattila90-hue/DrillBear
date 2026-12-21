@@ -23,13 +23,13 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const dE=(a,b)=>{const p=rgb(a),q=rgb(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
 
 group('Z137) v7.25.1: hőizzás, szintszínek, behúzás a furatba, a forgás és a darálás mechanikája');
-t('izzás (GLOWP): 525 °C alatt nincs, 1300 °C felett teljes, köztük fokozatos; NaN/∞ biztos; Nyugodt kép felez',()=>{
+t('izzás (GLOWP): 525 °C alatt nincs, 1300 °C felett teljes, köztük fokozatos; NaN/∞ biztos; a lüktetés korlátos',()=>{
  const sb=boot().sb,P=sb.GLOWP,K=sb.GLOWDATA;ok(P&&K,'betölt');
- eq(P.amt(20,false),0);eq(P.amt(524,false),0);eq(P.amt(K.T_DRAPER_C,false),0);near(P.amt(1300,false),K.AMT_MAX,1e-9);near(P.amt(5000,false),K.AMT_MAX,1e-9);
- let pv=0;for(let T=525;T<=1300;T+=25){const a=P.amt(T,false);ok(a>=pv-1e-12,'monoton '+T);pv=a}ok(P.amt(900,false)>0&&P.amt(900,false)<K.AMT_MAX,'köztes');
- near(P.amt(1000,true),P.amt(1000,false)*K.CALM_K,1e-9);eq(P.shim(3.3,1,true),1);ok(Math.abs(P.shim(3.3,1,false)-1)<=K.SHIM_A+1e-9,'lüktetés korlátos');
- for(const v of[NaN,Infinity,-Infinity,undefined,null,'x']){ok(Number.isFinite(P.amt(v,false))&&Number.isFinite(P.col(v))&&Number.isFinite(P.lag(v,v,v,v)),'véges: '+v)}
- eq(P.amt(NaN,false),0);ok(P.col(0)>=K.IR0-1e-9&&P.col(9999)<=1+1e-9,'színskála IR0…1');
+ eq(P.amt(20),0);eq(P.amt(524),0);eq(P.amt(K.T_DRAPER_C),0);near(P.amt(1300),K.AMT_MAX,1e-9);near(P.amt(5000),K.AMT_MAX,1e-9);
+ let pv=0;for(let T=525;T<=1300;T+=25){const a=P.amt(T);ok(a>=pv-1e-12,'monoton '+T);pv=a}ok(P.amt(900)>0&&P.amt(900)<K.AMT_MAX,'köztes');
+ eq(K.CALM_K,undefined,'v7.25.2: nincs Nyugodt kép');ok(Math.abs(P.shim(3.3,1)-1)<=K.SHIM_A+1e-9,'lüktetés korlátos');
+ for(const v of[NaN,Infinity,-Infinity,undefined,null,'x']){ok(Number.isFinite(P.amt(v))&&Number.isFinite(P.col(v))&&Number.isFinite(P.lag(v,v,v,v)),'véges: '+v)}
+ eq(P.amt(NaN),0);ok(P.col(0)>=K.IR0-1e-9&&P.col(9999)<=1+1e-9,'színskála IR0…1');
  noGC(P.amt.toString()+P.g.toString()+P.col.toString()+P.shim.toString()+P.lag.toString(),'GLOWP')});
 t('izzás (GLOWP.lag): hőtehetetlenség – egy τ alatt nagyjából félúton, nem ugrik; dt = 0 nem változtat; nagy dt korlátos',()=>{
  const P=boot().sb.GLOWP;let T=20;for(let i=0;i<60;i++)T=P.lag(T,1200,1/60,2);ok(T>200&&T<1000,'1 s / τ 2 s után köztes: '+T.toFixed(0));
@@ -50,8 +50,8 @@ t('szintszínek: a játék (LVT) és a Műhely-rajz (BPD) ugyanabból a tábláb
  for(let lv=0;lv<10;lv++){eq(L.fill('h',lv),C.MAT[lv].fill);eq(L.fill('f',lv),C.MAT[lv].fill);eq(JSON.stringify(B.col('h',{lh:lv,lf:0,ll:0})),JSON.stringify(B.hex(C.MAT[lv].fill)))}
  for(let m=0;m<5;m++)eq(L.fill('l',m),C.TRK[m].fill);
  ok(L.name('h',0)&&L.name('l',4),'anyagnév HU/EN');
- sb.CALM.set(true);try{S.u.h=9;S.u.f=8;L.upd(1.234);eq(L.lv[1],9);eq(L.mul[1],C.MAT[9].mul);near(L.a[1],C.MAT[9].a,1e-6);eq(L.add[0],C.MAT[8].add)}finally{sb.CALM.set(false)}
- let mv=0;for(let k=0;k<40;k++){L.upd(k*.25);mv=Math.max(mv,Math.abs(L.a[1]-C.MAT[9].a))}ok(mv>1e-3,'nem Nyugodt képben lüktet');
+ S.u.h=9;S.u.f=8;L.upd(1.234);eq(L.lv[1],9);eq(L.mul[1],C.MAT[9].mul);ok(Math.abs(L.a[1]-C.MAT[9].a)<=C.MAT[9].a*C.FX_A+1e-6,'lüktetés korlátos');
+ let mv=0;for(let k=0;k<40;k++){L.upd(k*.25);mv=Math.max(mv,Math.abs(L.a[1]-C.MAT[9].a))}ok(mv>1e-3,'lüktet');
  noGC(L.upd.toString(),'LVT.upd')});
 t('behúzás: a tolólap és a fékkar a furat sugarán (BORE_R) belül; behúzott gép burka |y| ≤ BORE_R',()=>{
  const g=boot(),sb=g.sb,G=sb.GMDATA;ok(G.BORE_R===2.2&&G.PUSH_EXT_MAX>0,'adat');ok(1.55+G.PUSH_EXT_MAX+.28+.07<=G.BORE_R,'tolólap: henger + kitolás + lap + billegés ≤ BORE_R');

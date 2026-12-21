@@ -3,7 +3,7 @@
    • GA (v7.14: törölve, a tesztjei kikerültek): a küszöb nem követi az Auto mód 30 fps-es tartalékát; a minta a képkocka valódi költsége (rAF -> következő rAF);
      helyzet szerinti (zuhanás / egyéb) ablakok és összevetés; a tulajdonosi eset (Auto 30 fps-es tartalék, ~34 ms) most dönt.
    • FPR: a Diagnosztika (c) mérésének alrendszer-profilja (saját idő, zuhanás / egyéb bontás), a jelentés HU/EN.
-   • noGC a zuhanás útján: tunV/tunH, brakearms, strata, cine (por), RZ.dp, SAFE – a rajzhívások sorozata azonos a v7.04-gyel
+   • noGC a zuhanás útján: tunV/tunH, brakearms, strata, SAFE (a cine por és az RZ.dp v7.25.2-ben megszűnt) – a rajzhívások sorozata azonos a v7.04-gyel
      (hívásrögzítő kamu-kontextus; a színek 8 bites értékre normalizálva, mert a vászon úgyis 8 bitre kerekít). */
 const crypto=require('crypto'),vm=require('vm');
 // ---- hívásrögzítő kontextus: minden metódushívás és stílus-beállítás egy listába; a számok 12 értékes jegyre, a színek 8 bitre ----
@@ -48,7 +48,7 @@ t('FPR: saját (exkluzív) idők, a beágyazott hívás a szülőből levonódik
  noGC(F.enter.toString(),'FPR.enter');noGC(F.leave.toString(),'FPR.leave');noGC(F.frame.toString(),'FPR.frame');noGC(F.parts.toString(),'FPR.parts')});
 t('Diagnosztika: a (c) mérés profilt indít és zár; a jelentés a 30 fps-es tartalékot is mutatja, motorválasztás nélkül (v7.14), HU/EN',()=>{
  const g=boot(),sb=g.sb,Dg=sb.DIAG;ok(sb.GA===undefined,'nincs GA');sb.Gov.mode='a';sb.Gov.lr=1;
- const r={ver:'t',res:{play:{fps:30,avgMs:33,p95Ms:40,maxMs:60,hitch:1,frames:10,durS:60,pixiDep:0,inView:100,dLost:0,eng:'pixi',calm:false,q:2,prof:{fall:{frames:5,fps:20,ivMs:50,jsMs:20,waitMs:30,hitch:2,maxMs:80,parts:150,top:[{k:'GW.draw',ms:12}]},other:null,half:true}}},eng:Dg.eng(),depth:0,save:1};
+ const r={ver:'t',res:{play:{fps:30,avgMs:33,p95Ms:40,maxMs:60,hitch:1,frames:10,durS:60,pixiDep:0,inView:100,dLost:0,eng:'pixi',q:2,prof:{fall:{frames:5,fps:20,ivMs:50,jsMs:20,waitMs:30,hitch:2,maxMs:80,parts:150,top:[{k:'GW.draw',ms:12}]},other:null,half:true}}},eng:Dg.eng(),depth:0,save:1};
  const hu=Dg.text(r,'hu'),en=Dg.text(r,'en');
  ok(!/Automatikus motorválasztás/.test(hu)&&!/Automatic engine choice/.test(en),'nincs motorválasztás-sor');ok(/Auto – 30 fps-es tartalék aktív/.test(hu));ok(/\(c\) bontás: zuhanás \/ egyéb/.test(hu)&&/Zuhanás: 20 fps/.test(hu)&&/GW\.draw 12/.test(hu));
  ok(/Auto – 30 fps fallback active/.test(en)&&/Falling: 20 fps/.test(en)&&/Other play: no such frames/.test(en));
@@ -61,8 +61,8 @@ t('noGC a zuhanás útján: a tunV/tunH, a fékkarok, a rétegzettség, a por é
  const h=rd('index.html'),body=n=>{const i=h.indexOf('function '+n+'(');return h.slice(i,h.indexOf('\nfunction ',i+10))};
  for(const n of['tunV','tunH']){const b=body(n);ok(!/\.push\(|\.forEach\(|=>|\[\]/.test(b),n)}
  const g=boot(),sb=g.sb;noGC(sb.ARM.draw.toString(),'ARM.draw');noGC(sb.STRA.draw.toString(),'STRA.draw');
- const ci=rd('js/cine.js');ok(/x\.fillStyle=motc\(a\)/.test(ci)&&!/rgba\(255,226,170,\$\{a\}\)/.test(ci)&&!/for\(const m of CIN\.mote\)/.test(ci),'por');
- const rz=rd('js/realism.js');ok(/const L=C\[key\];if\(L!==undefined&&L\.s===s&&L\.x===x\)return L\.p;/.test(rz),'RZ.dp találat sztring nélkül');ok(/on\('world\.back',V=>\{RZV=V;SAFE\(V\.x,rzBack,'realism'\)/.test(rz),'rögzített SAFE-függvény');
+ /* v7.25.2: a cine por és a realism réteg (RZ) az Élethű effektekkel megszűnt – a zuhanás útján nincs is rajzuk */
+ const ci=rd('js/cine.js');ok(!/motc|CIN\.mote|rgba\(255,226,170/.test(ci),'por: nincs');ok(!require('fs').existsSync(__dirname+'/../js/realism.js')&&!/realism\.js/.test(rd('index.html')),'RZ: nincs');ok(typeof sb.SAFE==='function'&&require('fs').existsSync(__dirname+'/../js/safe.js'),'SAFE megmaradt (js/safe.js)');
  const tr=trace(sb);eq(tr.arm,GOLD.arm,'fékkarok');eq(tr.stra,GOLD.stra,'rétegzettség');eq(tr.tun,GOLD.tun,'akna- és alagútfal');eq(tr.tunNL,GOLD_TUN_NOLEDGE,'akna- és alagútfal a párkányok nélkül: azonos a v7.04-gyel')});
 t('SAFE: a számláló kontextusonként egyszer kerül fel; egymásba ágyazott hibánál is pontosan visszaáll a save-verem, az alfa és a keverés',()=>{
  const g=boot(),S=g.sb.SAFE;let sv=0,rs=0;const x={globalAlpha:1,globalCompositeOperation:'source-over',save(){sv++},restore(){rs++}};

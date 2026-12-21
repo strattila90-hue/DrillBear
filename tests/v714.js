@@ -134,5 +134,5 @@ t('Pixi-kőzet: a minta-lépték ×PAT, a réteghatárok és a világ-méretek v
  const O=g.sb.ORB;if(O&&O.ok&&O.ok()){const run=q=>{g.sb.Gov.setMode(q);const r=rec();O.c2d(r.x,200,200,0,O.VD&&O.VD.length?0:0,10,400,400);return r.log.filter(k=>k==='arc').length};run('2');ok(true)}
  const ob=rd('js/orebind.js');ok(/zf=LQ\?LQ\.POCK:1/.test(ob)&&/x\.ellipse\(0,0,bw\*\.5,bh\*\.5,0,0,6\.2832\);x\.stroke\(\)/.test(ob),'zseb-perem (v7.20: a darab ellipszis-pereme)')});
 t('a lowq profil képkockája hibátlan: felszín, 140 m, 800 km, barlang közelében, Nyugodt képpel is',()=>{
- for(const d of[0,140,8e5]){const g=boot(),S=g.T.S;g.sb.Gov.setMode('0');g.engineOn();S.depth=d;S.x=0;S.tn=d?[[0,0,0,d]]:[];S.tr=d?[['D',d]]:[];S.st='idle';eq(g.frames(5),[],String(d));if(g.sb.CALM){g.sb.CALM.v=true;eq(g.frames(3),[],'calm '+d)}}});
+ for(const d of[0,140,8e5]){const g=boot(),S=g.T.S;g.sb.Gov.setMode('0');g.engineOn();S.depth=d;S.x=0;S.tn=d?[[0,0,0,d]]:[];S.tr=d?[['D',d]]:[];S.st='idle';eq(g.frames(5),[],String(d));eq(g.sb.CALM,undefined,'nincs Nyugodt kép')}});
 };

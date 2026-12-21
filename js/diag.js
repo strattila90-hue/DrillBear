@@ -4,10 +4,10 @@
      OS/böngésző/modell-azonosítója (navigator.userAgentData, vagy a userAgent tisztított, verzió-főszámra kerekített része – a nyers UA nem kerül a jelentésbe);
    • a Pixi textúramemória BECSLÉSE (nem mérés): a GPU-ra feltöltött BaseTexture-ök realWidth × realHeight × 4 bájt, mipmappel × 4/3, külön a sütött RenderTexture-ök;
    • WebGL környezetvesztés: GFX.nl (összes), GFX.gen (helyreállítás), az utolsó óta eltelt idő; a depó (GDEP) sütése, felszabadítása;
-   • a rajzolómotor (PixiJS; ha nem indult, az oka), a Pixi-beillesztés mért ideje (GW, csak mérés), a minőség és a Nyugodt kép (CALM) állapota;
+   • a rajzolómotor (PixiJS; ha nem indult, az oka), a Pixi-beillesztés mért ideje (GW, csak mérés), a minőség állapota (v7.25.2: a Nyugodt kép megszűnt);
    • képkockaidő-mérés (átlag, p95, max, akadás) négy módban: gyors (6 mp), (a) depó, (b) újranyitás a 60 mp-es felszabadítás után, (c) tartós játék.
    A mérés csak kérésre fut (saját rAF, csak aktív mérés alatt). A képkockánkénti rész (DIAG.tick) nem foglal: előre lefoglalt Float32Array gyűrűpuffer,
-   a statisztika (rendezés, szöveg) csak a mérés végén készül. A Nyugodt kép a mérést nem befolyásolja (nincs animáció a jelzőn). */
+   a statisztika (rendezés, szöveg) csak a mérés végén készül. A jelzőn nincs animáció. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('diag');
@@ -78,10 +78,10 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
  // ---- depó ----
  dep(){const D=W.GDEP;if(!D)return null;const s=D.st||{};const rt=D.rt?'active':(s.rel>0&&!D.built?'released':'none');
   const bt=D.rt&&D.rt.baseTexture;return{rt,w:bt?+bt.realWidth||0:0,h:bt?+bt.realHeight||0:0,bms:+D.bms||0,ago:D.bat>0?Date.now()-D.bat:-1,bake:s.bake|0,rel:s.rel|0,hold:s.hold|0,fb:s.fb|0,frame:s.frame|0,real:D.real|0,nk:W.GDDATA&&GDDATA.FILES?Object.keys(GDDATA.FILES).length:0,bad:D.bad||''}},
- // ---- motor, hiszterézis, minőség, Nyugodt kép ----
+ // ---- motor, hiszterézis, minőség ----
  eng(){const G=W.GFX,GW=W.GW,GD=W.GWDATA||{};const o={want:G?G.want:'pixi',active:G?G.active:'none',state:G?G.state:'off',reason:G?G.reason:'',present:G?G.present:'',
   slow:GW?{avg:+GW.bl||0,lim:+GW.slowMs||0,warm:GW.sw|0,n:GW.bn|0}:null,/* v7.14: csak mérés – lassúság miatt nincs motorváltás */
-  q:W.Gov?Gov.q:'?',mode:W.Gov?Gov.mode:'?',calm:!!(W.CALM&&CALM.on&&CALM.on()),
+  q:W.Gov?Gov.q:'?',mode:W.Gov?Gov.mode:'?',
   half:!!(W.MOB&&MOB.half&&MOB.half()),lr:W.Gov?Gov.lr|0:0,rs:W.Gov?Gov.rs|0:0,
   /* v7.19 K0: a képfrissítés valós beállítása (Auto / 60 / 30 / kijelző saját) és a mért kijelző-frekvencia; a felbontás legkisebb lépcsője */
   fs:(()=>{try{const f=S.set&&S.set.fps;return f==null?'a':+f}catch(e){return'a'}})(),cap:W.MOB&&MOB.fps?MOB.fps():60,hz:W.DLOG&&DLOG.P?+DLOG.P.hz||0:0,rm:W.Gov&&Gov.rsMin?Gov.rsMin():0};return o},
@@ -125,7 +125,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   const avg=n?sum/n:0,p95=n?v[Math.min(n-1,Math.floor(n*.95))]:0,mx=n?v[n-1]:0;
   const r={mode:M.mode,frames:n,fps:avg>0?r1(1000/avg):0,avgMs:r1(avg),p95Ms:r1(p95),maxMs:Math.round(mx),hitch:M.hk,durS:Math.round((ts-M.t0)/1e3),
    pixiDep:n?Math.round(M.pf/(n+1)*100):0,inView:M.mode==='quick'?-1:n?Math.min(100,Math.round(M.vf/(n+1)*100)):0,dBake:s?s.bake-K0[0]:0,dHold:s?s.hold-K0[1]:0,dFb:s?s.fb-K0[2]:0,dRel:s?s.rel-K0[3]:0,dLost:(W.GFX?GFX.nl:0)-K0[5],
-   eng:W.GFX?GFX.active:'none',reason:W.GFX?GFX.reason:'',calm:!!(W.CALM&&CALM.on&&CALM.on()),q:W.Gov?Gov.q:'?',prof,gpub,at:Date.now()};
+   eng:W.GFX?GFX.active:'none',reason:W.GFX?GFX.reason:'',q:W.Gov?Gov.q:'?',prof,gpub,at:Date.now()};
   if(W.DLOG&&DLOG.diag)try{DLOG.diag('e',M.mode,r.fps,r.frames)}catch(e){}DIAG.res[M.mode]=r;if(M.mode!=='quick')DIAG.done={mode:M.mode};DIAG.badge();const cb=M.cb;M.cb=null;if(cb)try{cb(r)}catch(e){}return r},
  // régi felület: 6 mp-es gyors mérés, majd a teljes jelentés-objektum
  run(cb){return DIAG.arm('quick',q=>{const r=DIAG.report();DIAG.last=r;cb&&cb(r)})},
@@ -141,7 +141,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
  mline(k,q,lang){const nm=DIAG.mname(k,lang);if(!q)return nm+': '+L('nincs mérés','not measured',lang);
   return nm+': '+q.fps+' fps · '+L('átlag','avg',lang)+' '+q.avgMs+' ms · p95 '+q.p95Ms+' ms · max '+q.maxMs+' ms · '+L('akadás','hitches',lang)+' (>'+C.HITCH_MS+' ms): '+q.hitch+' · '+q.frames+L(' képkocka / ',' frames / ',lang)+q.durS+' s'
    +(k==='depot'||k==='reopen'?' · '+L('Pixi-depó képkocka','Pixi depot frames',lang)+': '+q.pixiDep+'% · '+L('sütés','bakes',lang)+' +'+q.dBake+' · '+L('tartott kép','held frames',lang)+' +'+q.dHold+' · '+L('C2D-visszaesés','C2D fallback',lang)+' +'+q.dFb:'')
-   +(q.inView>=0?' · '+L('a mért nézet látszott','measured view visible',lang)+': '+q.inView+'%':'')+(q.dLost>0?' · '+L('környezetvesztés','context losses',lang)+' +'+q.dLost:'')+' · '+(q.eng==='pixi'?'Pixi WebGL':'Canvas2D')+(q.calm?' · '+L('Nyugodt kép','Calm display',lang):'')},
+   +(q.inView>=0?' · '+L('a mért nézet látszott','measured view visible',lang)+': '+q.inView+'%':'')+(q.dLost>0?' · '+L('környezetvesztés','context losses',lang)+' +'+q.dLost:'')+' · '+(q.eng==='pixi'?'Pixi WebGL':'Canvas2D')},
  text(r,lang){r=r||DIAG.last;if(!r)return'';const T=(hu,en)=>L(hu,en,lang),yn=v=>v?T('igen','yes'):T('nem','no'),out=[];
   out.push('Drill Up v'+r.ver+' '+T('diagnosztika','diagnostics'));
   if(r.fps!=null)out.push('FPS: '+r.fps+' ('+T('átlag','avg')+' '+r.avgMs+' ms, 95%: '+r.p95Ms+' ms, max '+r.maxMs+' ms, '+r.frames+' '+T('képkocka','frames')+')');
@@ -156,8 +156,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
    out.push(T('Aktív','Active')+': '+act);
    if(e.slow)out.push(T('Pixi-beillesztés (csak mérés, nincs motorváltás)','Pixi compositing (measurement only, no engine switch)')+': '+T('átlag','avg')+' '+r1(e.slow.avg)+' ms / '+T('figyelmeztető határ','warning level')+' '+e.slow.lim+' ms · '+T('bemelegedés','warm-up')+' '+e.slow.warm+' · '+T('minták','samples')+' '+e.slow.n);
    const hz=e.hz>0?' ('+e.hz+' Hz)':'';/* v7.19 K0: eddig Auto módban is „60 fps” állt, pedig az Auto a kijelző saját frekvenciáján rajzol */
-   out.push(T('Képfrissítés','Frame rate')+': '+(e.half?T('Auto – 30 fps-es tartalék aktív','Auto – 30 fps fallback active'):e.fs==='a'||e.fs==null?(e.cap>0?T('Auto – '+e.cap+' fps-es korlát','Auto – '+e.cap+' fps cap'):T('Auto – a kijelző saját frekvenciáján','Auto – at the display rate')+hz):e.fs===0?T('kijelző saját','display native')+hz:e.fs===30?T('rögzített 30 fps','fixed 30 fps'):T('rögzített 60 fps','fixed 60 fps'))+' · '+T('felbontás-lépcső','resolution step')+' '+e.rs+(e.rm>0?' ('+T('legkisebb','lowest')+' '+e.rm+': '+T('natív tiltva, legfeljebb 2×','native blocked, at most 2×')+')':'')+' · 30 fps '+T('szint','level')+' '+e.lr);
-   out.push(T('Nyugodt kép','Calm display')+': '+(e.calm?T('be','on'):T('ki','off')))}
+   out.push(T('Képfrissítés','Frame rate')+': '+(e.half?T('Auto – 30 fps-es tartalék aktív','Auto – 30 fps fallback active'):e.fs==='a'||e.fs==null?(e.cap>0?T('Auto – '+e.cap+' fps-es korlát','Auto – '+e.cap+' fps cap'):T('Auto – a kijelző saját frekvenciáján','Auto – at the display rate')+hz):e.fs===0?T('kijelző saját','display native')+hz:e.fs===30?T('rögzített 30 fps','fixed 30 fps'):T('rögzített 60 fps','fixed 60 fps'))+' · '+T('felbontás-lépcső','resolution step')+' '+e.rs+(e.rm>0?' ('+T('legkisebb','lowest')+' '+e.rm+': '+T('natív tiltva, legfeljebb 2×','native blocked, at most 2×')+')':'')+' · 30 fps '+T('szint','level')+' '+e.lr);}
   const gl=r.gl;if(gl)out.push(T('WebGL környezetvesztés','WebGL context loss')+': '+gl.lost+' · '+T('helyreállítás','restored')+': '+gl.gen+' · '+T('utolsó','last')+': '+DIAG.ago(gl.ago,lang));
   const x=r.tex;out.push('— '+T('Pixi textúramemória (BECSLÉS, nem mért érték)','Pixi texture memory (ESTIMATED, not measured)')+' —');
   if(!x||!x.ok)out.push(T('nincs futó Pixi-renderer','no running Pixi renderer'));
@@ -178,7 +177,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
  // ---- felület ----
  // ---- játék közbeni mérőablak (v7.05+): a mérés alatt élő számokkal, elrejthető; a mérés végén Másolás / Teljes jelentés / Bezár ----
  // Másodpercenként frissül (nem képkockánként). Elrejtve csak egy kis sáv marad (a választás eszköz-szintű: localStorage du_diagmin).
- // A Nyugodt kép nem érinti: nincs animáció.
+ // Nincs animáció.
  min:null,
  isMin(){if(DIAG.min===null){try{DIAG.min=W.localStorage&&W.localStorage.getItem('du_diagmin')==='1'}catch(e){DIAG.min=false}}return!!DIAG.min},
  setMin(v){DIAG.min=!!v;try{W.localStorage&&W.localStorage.setItem('du_diagmin',v?'1':'0')}catch(e){}DIAG.badge()},

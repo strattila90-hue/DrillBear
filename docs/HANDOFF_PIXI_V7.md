@@ -32,9 +32,8 @@
 2. **Kétnyelvűség.**
    - Minden látható szöveg magyarul és angolul is meglegyen: inline `L(hu,en)`, vagy a `js/i18n_en*.js` szótár.
    - A Pixi-modulok üzenetei (pl. a lassú-eszköz tartalék oka) a `js/gfx.js`-ben kétnyelvűek.
-3. **„Nyugodt kép” mód** (`js/calm.js`, `CALM.v`):
-   - A shaderek ideje (`GWDATA.CALM_RATE = 0`) megáll.
-   - Új pulzáló `@keyframes` neve a `PULSE` listába kerül.
+3. **„Kevesebb mozgás”** (v7.25.2-től; a „Nyugodt kép” mód és a `js/calm.js` megszűnt):
+   - Villogás és rázkódás a telefon rendszerbeállítását követi (`NAT.reduced()`); minden más effekt egyféleképp fut.
 4. **Offline PWA.**
    - Minden új `js`/`data` fájl kerüljön az `index.html` szkriptlistájába **és** az `sw.js` `A` listájába.
    - A `vendor/pixi.min.js` helyi fájl (CDN tilos), és csak `pixi` módban töltődik be dinamikusan.

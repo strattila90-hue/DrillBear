@@ -23,7 +23,7 @@ W.BRIDGEDATA=F({
  NB:72,NR:44,                     // a szonár nyalábjai × távolság-cellái (a visszhangpuffer mérete)
  BEAMS_PER_FRAME:6,               // képkockánként ennyi nyaláb mintavétele
  CAVE_MS:1500,                    // az üregek listájának frissítése (ms; csak ha a szonár ablaka elmozdult)
- SHAKE_PX:2.2,                    // a pult rázkódása 120 1/min-en, fúrás közben (px); „Nyugodt kép” módban 0
+ SHAKE_PX:2.2,                    // a pult rázkódása 120 1/min-en, fúrás közben (px); „kevesebb mozgás” beállításnál 0
  SHAKE_HZ:[37,61],                // a rázkódás két frekvenciája (1/s)
  // anyagok színei a szonáron [r, g, b] és a jelmagyarázat
  K_ROCK:0,K_CAVE:1,K_WATER:2,K_MAGMA:3,K_VEIN:4,K_SKY:5,

@@ -2,7 +2,7 @@
    • Felül: ívelt panoráma szonárképernyő (js/sonar.js) sárgaréz kerettel és jelmagyarázattal.
    • Alatta: páncélozott periszkóp / hőkamera-rés (js/periscope.js) – a forgó fej és a szikrák hőképe.
    • Alul középen: sárgaréz-acél vezérlőpult (fordulatszám-, vágóél- és visszhang-műszer, jelzőlámpák, mélység, kar),
-     amely fúrás közben az RPM-mel arányosan, finoman rázkódik; „Nyugodt kép” módban mozdulatlan.
+     amely fúrás közben az RPM-mel arányosan, finoman rázkódik; „kevesebb mozgás” beállításnál mozdulatlan.
    • Elrendezés (lay): a lebegő HUD-gombok (BRIDGEDATA.HUD_SEL – a HAZA gomb is) helyét LAYOUT_MS-onként megméri, és a
      szonárt meg a rést a legfelső alsó gomb fölé teszi (PAD réssel); a pult a gombok közti legszélesebb sávba kerül.
    • Rajz: a fal, a keretek, a feliratok és a pult teste gyorsítótárban (csak méret- vagy elrendezés-változáskor épül);
@@ -49,15 +49,15 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
   if(W.SON){SON.step(dt,X,D,st,now);SON.draw(x,L[0]+6,L[1]+6,L[2]-12,L[3]-12);BRG.legend(x)}
   if(W.PERI)PERI.draw(x,L[4]+7,L[5]+7,L[6]-14,L[7]-14,BRG.t);
   BRG.console(x,dt,D,st);
-  // riasztás: vörös keret (Nyugodt képben állandó, nem lüktet)
-  let alarm=false;try{alarm=S.hp<30||!!(W.LAVA&&LAVA.on)}catch(e){}if(alarm){const calm=W.CALM&&CALM.on&&CALM.on();x.strokeStyle='#ff2a10';x.globalAlpha=calm?.6:.35+.3*Math.sin(BRG.t*6);x.lineWidth=6;x.strokeRect(3,3,w-6,BRG.hv-6);x.globalAlpha=1}},
+  // riasztás: vörös keret („kevesebb mozgás” beállításnál állandó, nem lüktet)
+  let alarm=false;try{alarm=S.hp<30||!!(W.LAVA&&LAVA.on)}catch(e){}if(alarm){const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());x.strokeStyle='#ff2a10';x.globalAlpha=calm?.6:.35+.3*Math.sin(BRG.t*6);x.lineWidth=6;x.strokeRect(3,3,w-6,BRG.hv-6);x.globalAlpha=1}},
  // a pult geometriája (széles / keskeny mód) – PG: [mód, g0x, g1x, g2x, gy, gr, lx0, ly, lw, lh, dx, dy1, dy2, dw, kx, ky]
  geom(cw,ch){const g=PG,wide=cw>=BD().CON_WIDE;g[0]=wide?1:0;
   if(wide){g[5]=Math.min(ch*.34,cw*.075);g[1]=cw*.11;g[2]=cw*.27;g[3]=cw*.43;g[4]=ch*.44;g[6]=cw*.53;g[7]=ch*.12;g[9]=ch*.13;g[8]=(cw*.86-g[6])/5-3;g[10]=g[6];g[11]=ch*.6;g[12]=ch*.8;g[13]=cw*.86-g[6];g[14]=cw*.93;g[15]=ch*.82}
   else{g[5]=Math.min(ch*.3,cw*.12);g[1]=cw*.16;g[2]=cw*.43;g[3]=-1;g[4]=ch*.5;g[6]=cw*.6;g[7]=ch*.12;g[9]=Math.max(5,ch*.09);g[8]=(cw*.95-g[6])/5-2;g[10]=cw*.6;g[11]=ch*.5;g[12]=ch*.74;g[13]=cw*.36;g[14]=-1;g[15]=0}return g},
  // ---- a pult (gyorsítótárazott test + mozgó részek) ----
  console(x,dt,D,st){const b=BD(),cx=L[8],cy=L[9],cw=L[10],ch=L[11];if(cw<40||ch<20)return;const g=BRG.geom(cw,ch);
-  let drill=false;try{drill=S.mode==='drill'&&st!=='idle'}catch(e){}const rpm=W.SPIN?SPIN.rpm():0,calm=W.CALM&&CALM.on&&CALM.on();
+  let drill=false;try{drill=S.mode==='drill'&&st!=='idle'}catch(e){}const rpm=W.SPIN?SPIN.rpm():0,calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());/* v7.25.2: rázkódás és villogás a telefon „kevesebb mozgás” beállítása szerint */
   const a=calm||!drill?0:b.SHAKE_PX*cl(rpm/120,0,1.6),sx=a*.5*(Math.sin(BRG.t*b.SHAKE_HZ[0])+Math.sin(BRG.t*b.SHAKE_HZ[1]*.7)),sy=a*.5*(Math.sin(BRG.t*b.SHAKE_HZ[1])+Math.sin(BRG.t*b.SHAKE_HZ[0]*1.3));
   BRG.sx=sx;BRG.sy=sy;x.save();x.translate(sx,sy);
   if(BRG.CN)x.drawImage(BRG.CN,cx-4,cy-4,cw+8,ch+8);

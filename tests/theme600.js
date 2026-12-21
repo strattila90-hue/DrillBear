@@ -22,9 +22,9 @@ const run=(store,setup)=>{const g=boot({store});g.engineOn();const S=g.T.S;setup
 t('Dioráma módban a képkocka hibátlan: felszín éjjel, fúrás 140 m, forró mélység 800 km, biolumineszcens zóna; a klasszikus is',()=>{
  for(const th of['hd2d','classic'])for(const d of[0,140,500e3,8e5]){const g=run({du_theme:th},(g,S)=>{S.x=0;S.depth=d;S.tn=d?[[0,0,0,d]]:[];S.tr=d?[['D',d]]:[];S.fuel=5e4;S.st=d?'D':'idle'});
   const e=g.frames(40,30);eq(e,[],th+' '+d+' m');if(th==='hd2d'){const H=g.sb.HDFX;ok(H.kind>=0,'részecske-fajta '+d);for(let i=0;i<H.p.length;i++)ok(isFinite(H.p[i]),'véges részecske')}}});
-t('részecskék: a készlet előre lefoglalt (nem nő), Nyugodt képnél és gyenge gépen kevesebb; forró mélyben parázs, a 410–660 km-es zónában spóra, felszínen por',()=>{
+t('részecskék: a készlet előre lefoglalt (nem nő), gyenge gépen kevesebb; forró mélyben parázs, a 410–660 km-es zónában spóra, felszínen por',()=>{
  const g=run({du_theme:'hd2d'}),H=g.sb.HDFX,D=g.sb.THEMEDATA,len=H.p.length;eq(len,D.PART_N*6);eq(H.n(),D.PART_N);
- g.sb.CALM.set(true);ok(H.n()<D.PART_N);g.sb.CALM.set(false);
+ const hq=H.q;H.q=()=>0;ok(H.n()<D.PART_N,'gyenge gépen kevesebb');H.q=hq;eq(g.sb.CALM,undefined,'nincs Nyugodt kép');
  eq(H.env(140,20),0);eq(H.env(800e3,1826),1);eq(H.env(500e3,1500),1,'a forróság erősebb');eq(H.env(500e3,300),2);eq(H.env(NaN,NaN),0);
  const S=g.T.S;S.depth=8e5;S.tn=[[0,0,0,8e5]];S.tr=[['D',8e5]];g.frames(60,30);eq(H.p.length,len,'a készlet mérete változatlan')});
 t('téma-váltás menet közben: a gyorsítótárak ürülnek, a következő képkocka hibátlan; a ui.css szabályai csak a Dioráma témára vonatkoznak',()=>{const g=run({});g.frames(5,30);g.sb.THEME.set('hd2d');eq(g.frames(10,30),[]);g.sb.THEME.set('classic');eq(g.frames(10,30),[]);

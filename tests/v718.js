@@ -89,7 +89,7 @@ t('hiszterézis: a megtartott lépés legalább W_HOLD_MS-ig marad, csak tartós
 t('az őr nem lép, ha a felgyűlt rajzmunka a határon belül van, vagy nem mérték (makett-homály ki); a Nyugodt kép és a játékállapot érintetlen; reset() visszaállít',()=>{
  const {g,sb,F}=fxw(60);wf(sb,F,8,3,0,3000);eq(F.won[0]+F.won[1],0,'határon belül');
  for(let i=0;i<3000;i++)F.end(80);eq(F.won[0]+F.won[1],0,'mérés nélkül nem lép');
- const calm=sb.CALM?sb.CALM.on():null,S=g.T.S,c0=S.cash,d0=S.depth;wf(sb,F,6,60,55,1500);eq(F.won[0],1);eq(sb.CALM?sb.CALM.on():null,calm,'Nyugodt kép változatlan');eq(S.cash,c0);eq(S.depth,d0);
+ const S=g.T.S,c0=S.cash,d0=S.depth;wf(sb,F,6,60,55,1500);eq(F.won[0],1);eq(sb.CALM,undefined,'nincs Nyugodt kép');eq(S.cash,c0);eq(S.depth,d0);
  ok(F.any());F.reset();eq(F.won[0],0);eq(sb.SCN.cut,0);ok(/visszaállítva a játékos kérésére/.test(sb.DLOG.text(false)))});
 t('a közvetlen járattörmelék lépése csak az élő rajzot érinti (TNLT), a sütött darabot nem; noGC: az őr útvonalán nincs foglalás',()=>{
  const ix=rd('index.html');ok(/if\(!TNLT&&rg\(gi,kk\+8\)>\.5\)/.test(ix)&&/if\(!TNLT&&rg\(gi,kk\+8\)>\.55\)/.test(ix));ok(/TNLT=window\.FXG&&FXG\.deb&&FXG\.deb\(\)\?1:0;/.test(ix));

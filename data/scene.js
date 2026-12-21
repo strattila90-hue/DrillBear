@@ -16,7 +16,7 @@ W.SCNDATA=F({
   LAMP:F([.768,.387])}),// a sárgaréz lámpa az ajtó fölött
  // ---- égbolt: a bányasziluett a közeli hegy-réteg (HSKY 'mt', index 1) helyén, ugyanazzal a tint-erősítéssel (átlag-világosság .445) ----
  MINE_LAYER:1,
- // ---- csillagok: a C2D 60 pontja helyett a sütött csíkkép (CSS px), éjjel ((1 − nappal)·A) átlátszósággal; áll (Nyugodt kép) ----
+ // ---- csillagok: a C2D 60 pontja helyett a sütött csíkkép (CSS px), éjjel ((1 − nappal)·A) átlátszósággal ----
  STARS:F({H:230,TOP:260,A:.9}),
  // ---- járatfal: a járat belseje (eddig egyszínű #0e0a07) a kő-ácsolat csempével; a világhoz rögzítve, sötétítve ----
  TUN:F({PX:88,DARK:.5}),// a csempe mérete világ-képpontban (K = 10 px/m mellett 8,8 m); a sötétítés (0 = fekete, 1 = eredeti)

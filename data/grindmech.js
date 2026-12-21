@@ -11,7 +11,7 @@ W.GRMDATA=F({
  // daráló: betekintő nyílás a pajzs mögött [x, y, w, h], két ellentétesen forgó fogas henger (közép x, y; sugár; fogszám)
  CR_WIN:[-3.85,-.62,1.6,1.24],
  CR_ROLL:[[-3.41,-.05],[-2.69,-.05]],CR_R:.32,CR_N:10,
- CR_DMAX:.4,CR_DMAX_CALM:.25,// a kirajzolt fázislépés korlátja (fogperiódus / képkocka) – nincs kocsikerék-hatás
+ CR_DMAX:.4,// a kirajzolt fázislépés korlátja (fogperiódus / képkocka) – nincs kocsikerék-hatás
  // a törmelék útja (sokszögvonal): daráló rés -> lejtő -> csiga-csatorna eleje -> csiga vége -> farok-garat
  PATH:[[-3.05,.22],[-3.05,.72],[-5.6,.91],[-13.0,.91],[-13.45,1.0]],
  CH:[-13.0,.66,7.3,.5],// a csiga-csatorna (a festett test alsó sávja) [x, y, w, h]
@@ -24,7 +24,6 @@ W.GRMDATA=F({
  RATE_MIN:.6,          // fúrás közben legalább ennyi darab / s (lassú kőzetben is látszik az út)
  RATE_MAX:6,
  OMEGA_MIN:.3,         // ez alatti fej-ω-nál (rad/s) nem keletkezik új darab
- CHIP_S:[.07,.15],     // a darabok mérete (m)
- CALM_K:.5             // Nyugodt kép: darabszám-szorzó
+ CHIP_S:[.07,.15]      // a darabok mérete (m)
 });
 })(typeof window!=='undefined'?window:globalThis);

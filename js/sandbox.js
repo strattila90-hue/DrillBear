@@ -17,7 +17,7 @@ const SBX={
  enter(){if(SBX.on())return;try{save()}catch(e){}const cur=ls.get(KEY);if(cur!==null&&!ls.set(MAIN,cur))return toast('{i:warn} Nem sikerült félretenni a mentést (tárhely).');
   const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();try{st.set=JSON.parse(JSON.stringify(S.set))}catch(e){}/* a beállítások (grafika, nyelv…) átkerülnek */
   W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(st));try{location.reload()}catch(e){}},
- exit(){if(!SBX.on())return;let main=ls.get(MAIN);try{ls.set(SBX_K,JSON.stringify(S))}catch(e){}
+ exit(){if(!SBX.on())return;let main=ls.get(MAIN);/* v7.25.2: Tesztüzemből kilépve a Tesztüzem előtti Sandbox-állapot marad meg (a szintpróba, a hő és a robbanás nem) */try{ls.set(SBX_K,W.TST&&TST.on&&TST.pre?TST.pre:JSON.stringify(S))}catch(e){}
   try{if(main!==null){const m=JSON.parse(main);m.set=JSON.parse(JSON.stringify(S.set));main=JSON.stringify(m)}}catch(e){}
   if(main!==null&&!ls.set(KEY,main))return toast('{i:warn} Nem sikerült visszaállítani a normál játékot (tárhely) – a sandbox nyitva marad.');
   W.SAVE_LOCK=1;if(main===null)ls.del(KEY);ls.del(MAIN);try{location.reload()}catch(e){}},

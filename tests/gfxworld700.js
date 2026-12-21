@@ -38,7 +38,7 @@ t('adatok: fagyasztott GWDATA; a 11 réteg és a 4 kiegészítő kép neve egyez
  const g=boot(),D=g.sb.GWDATA,doc=rd('docs/PixiJS_v7_MVP_grafikai_lista.md');ok(Object.isFrozen(D)&&Object.isFrozen(D.FLUID.water)&&Object.isFrozen(D.LAYER_FILES));
  eq(D.LAYER_FILES.length,11);eq(D.LAYER_FILES.length,g.T.LY.length,'minden rétegnek egy kép');
  for(const f of D.LAYER_FILES.concat(Object.values(D.FILES)))ok(doc.includes('`'+f+'`'),'MVP-lista: '+f);
- eq(D.DIR,'assets/gfx/');eq(D.PPM,64);eq(D.CALM_RATE,0);ok(D.DT_MAX>0&&D.DT_MAX<=.25);
+ eq(D.DIR,'assets/gfx/');eq(D.PPM,64);eq(D.CALM_RATE,undefined,'v7.25.2: Nyugodt kép megszűnt');ok(D.DT_MAX>0&&D.DT_MAX<=.25);
  for(const k of ['water','lava','core']){const F=D.FLUID[k];for(const q of ['amp','speed','scale','glow','mode'])ok(Number.isFinite(F[q]),k+'.'+q)}
  ok(D.SLOW_MS>0&&D.SLOW_MS<16.7&&D.SLOW_N>=60&&D.SLOW_K>0&&D.SLOW_K<1,'lassú-eszköz küszöb')});
 
@@ -127,8 +127,8 @@ t('folyadék-shader: highp, közös zajtextúra, világhoz rögzített koordiná
  const r=rig(),Fl=r.sb.GFL;ok(/^precision highp float;/.test(Fl.FRAG));ok(/uniform sampler2D uNoise;/.test(Fl.FRAG)&&/uOrigin/.test(Fl.FRAG)&&/uPPM/.test(Fl.FRAG));
  r.draw(1200);const f=Fl.make(r.P,'lava',r.GTX.get('noise').tex),o=f.uniforms.uOrigin;Fl.set(f,10,20,30,4,5,6,null);ok(f.uniforms.uOrigin===o);eq(Array.from(o).join(),'10,20');eq(f.uniforms.uTime,4);
  noGC(body(r.sb.GFL.set.toString(),'set'),'GFL.set');
- const C=r.sb.CALM;C.v=false;const t0=r.GW.t;r.draw(1200,0,1,.02);near(r.GW.t-t0,.02,1e-12);r.draw(1200,0,1,5);near(r.GW.t-t0,.02+r.sb.GWDATA.DT_MAX,1e-12,'DT_MAX-ra vágva');
- C.v=true;const t1=r.GW.t;for(let i=0;i<10;i++)r.draw(1200,0,1,.016);eq(r.GW.t,t1,'Nyugodt kép: áll');C.v=false;r.draw(1200,0,1,-1);eq(r.GW.t,t1,'negatív dt nem léptet vissza');
+ const t0=r.GW.t;r.draw(1200,0,1,.02);near(r.GW.t-t0,.02,1e-12);r.draw(1200,0,1,5);near(r.GW.t-t0,.02+r.sb.GWDATA.DT_MAX,1e-12,'DT_MAX-ra vágva');
+ const t1=r.GW.t;for(let i=0;i<10;i++)r.draw(1200,0,1,.016);near(r.GW.t-t1,.16,1e-9,'mindig halad (nincs Nyugodt kép)');const t2=r.GW.t;r.draw(1200,0,1,-1);eq(r.GW.t,t2,'negatív dt nem léptet vissza');
  // a külső mag rétegén a shader rajta van, a frissítés a rajzban történik
  r.draw(4000000);const B=r.GW.band[r.sb.GWDATA.CORE_LI];ok(B.visible&&B.filters&&B.filters[0]===r.GW.coreF);eq(r.GW.coreF.uniforms.uTime,r.GW.t)});
 

@@ -69,7 +69,7 @@ const GSURF={T:{},real:0,loading:0,ver:0,force:false,app:null,P:null,sOn:false,g
  // az égbolt-menet: true = a Pixi rajzolta a hegyeket, az erdősávot, a felhőket és a holdat (a HSKY.para kimarad)
  sky(V){GSURF.sOn=false;const m=GSURF.mOn;GSURF.mOn=false;/* v7.16 F1: előre kisütött égsáv (render/skybake.js) – képkockánként nincs Pixi-render és visszamásolás */if(V&&W.SKB&&GSURF.want()&&SKB.sky(V,m))return true;if(!V||!GSURF.want()||!GSURF.prep(V.x,V.zo)||!GSURF.sky0)return false;
   const w=V.w,Ys=V.Ys,K=V.K||10,rx=V.rx,day=cl(Number.isFinite(V.day)?V.day:1,0,1),zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1,C=W.THEMEDATA&&THEMEDATA.HSKY;if(!C||!(Ys>=40)||!Number.isFinite(rx))return false;
-  const calm=!!(W.CALM&&CALM.on());GSURF.t+=calm?0:cl(+V.dt||0,0,.1);let top=Ys;
+  GSURF.t+=cl(+V.dt||0,0,.1);let top=Ys;
   for(let i=0;i<4;i++){const l=L4[i],T=GSURF.ly[i],tw0=T.texture.width||1024,th0=T.texture.height||256,sc=W.HSKY&&HSKY.lz?HSKY.lz(zo,i):zo>=1?Math.pow(zo,C.LZ[i]-1):1,th=C.H[l]*D.SKY_HMUL[i]*sc,k=th/th0,tw=tw0*k,y=Ys-th+C.DY[i]*sc;
    /* a felső PAD képpont átlátszó sor: kimarad, hogy a REPEAT-szűrés ne húzzon át az alsó (átlátszatlan) sorból vonalat */
    const pd=D.SKY_TILE_PAD,ox=-md(rx*K*C.PF[i],tw);T.x=0;T.y=y+pd;T.width=w;T.height=th-pd;T.tileScale.set(k*D.SKY_FLIP[i],k);T.tilePosition.set(ox,-pd);

@@ -48,10 +48,10 @@ t('kazán: normál állapotban csendes (0), gáznyomásnál riaszt (2), szelep/t
  o.au=1;o.p=1.02;eq(STM.alert(),0,'AUTO üzemben a szelepet a vezérlés nyitja');
  S.depth=0;S.st='idle';S.en=0;o.p=1.3;o.au=0;eq(STM.alert(),0,'álló gép: nincs jelzés')});
 
-t('kazán-jelzőgomb: felirata HU/EN, a jelzést színosztály hordozza; a villogás a Nyugodt kép PULSE-listáján van',()=>{
+t('kazán-jelzőgomb: felirata HU/EN, a jelzést színosztály hordozza; a villogás a „kevesebb mozgás” PULSE-listáján van',()=>{
  const g=boot(),STM=g.sb.STM;const b=STM.kbtn();ok(/id="kzBt"/.test(b)&&/KAZÁN/.test(b)&&/onclick="STM\.toggle\(\)"/.test(b));
  g.sb.I18N.lang='en';ok(/BOILER/.test(STM.kbtn()));g.sb.I18N.lang='hu';
- ok(/'kzBk'/.test(R('js/calm.js')),'Nyugodt kép: villogás nélkül');const css=R('ui/screens.css');ok(/\.kzBt\.kzA\{[^}]*animation:kzBk/.test(css)&&/\.kzBt\.kzN\{/.test(css))});
+ ok(/'kzBk'/.test(R('js/appshell.js')),'kevesebb mozgás: villogás nélkül');const css=R('ui/screens.css');ok(/\.kzBt\.kzA\{[^}]*animation:kzBk/.test(css)&&/\.kzBt\.kzN\{/.test(css))});
 
 t('kazán: a gomb jelez gáznyomásnál, a panel megnyitása és bezárása nem hagy nyomot (rejtett ablak, nincs beragadt szelep, nincs eltolás)',()=>{
  const g=boot({clean:1}),sb=g.sb,STM=sb.STM,S=g.T.S;const D=fakeDom(sb.document);const btn=D.mk('button','kzBt');

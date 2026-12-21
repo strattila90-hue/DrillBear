@@ -8,7 +8,7 @@
      A túloldali nyomás PRESS_S alatt fut fel a szint névleges nyomására. Zuhanáskor a fék az elsőbb: a lapát azonnal visszahúzódik.
    • Keményebb kőzetben, mint a lapát határa, a kanyar lassabb (legfeljebb MIN_K-szoros), de nem áll meg.
    • Hang: nyitáskor sziszegés, rögzüléskor koppanás, marás közben a kőzet keménységével erősödő sivítás; szikra a marófejnél (js/brakefx.js
-     készlete). Nyugodt képnél nincs villódzás, a szikrák CALM_K része, halkabb hang.
+     készlete).
    • Szintek (S.pdl, régi mentésben 0): a Műhely -> Modulok kártyán. Képkockánként és lépésenként nincs foglalás. */
 (function(W){
 'use strict';
@@ -65,17 +65,17 @@ const PDL={on:false,P:new Float64Array(PMAX*2),Lc:new Float64Array(PMAX),n:0,s:0
   if(!want&&A&&A.pl&&!fall){want=true}
   const o0=PDL.o,p0=PDL.p;if(fall)PDL.o=Math.max(0,PDL.o-dt/.12);else PDL.o=want?Math.min(1,PDL.o+dt/D.OPEN_S):Math.max(0,PDL.o-dt/D.CLOSE_S);
   PDL.p=want&&PDL.o>=1?Math.min(1,PDL.p+dt/D.PRESS_S):Math.max(0,PDL.p-dt/D.CLOSE_S);
-  const calm=!!(W.CALM&&CALM.on()),vk=calm?.5:1;
+  const vk=1;
   if(o0<.02&&PDL.o>=.02){try{hiss(.18*vk)}catch(e){}}
   if(p0<1&&PDL.p>=1&&!PDL.lockS){PDL.lockS=true;try{clank(.42*vk)}catch(e){}}
   if(PDL.grind&&PDL.o>.5&&S.st!=='idle'){PDL.gT-=dt;const hard=cl((PDL.sig||0)/Math.max(1,PDL.lim()),0,2);
    if(PDL.gT<=0){PDL.gT=D.GRIND_S;try{scr(D.GRIND_S*1.1,2400+1400*Math.min(1,hard),900+500*Math.min(1,hard),(.08+.14*Math.min(1.5,hard))*vk,0)}catch(e){}}
-   PDL.spA+=dt*D.SPARK_HZ*(calm?D.CALM_K:1)*(.4+.6*Math.min(1,hard))}else PDL.spA=0},
+   PDL.spA+=dt*D.SPARK_HZ*(.4+.6*Math.min(1,hard))}else PDL.spA=0},
  /* world.front: a két kar (a fékkarok csuklóinál), a marófej és a toló henger; szikra a marófejnél */
  draw(V){const o=PDL.o;if(o<.02||!V||!V.lw||!V.x)return;const x=V.x,lw=V.lw,K=V.K||8,a0=(W.ARM&&ARM.AT?ARM.AT[1]:-5.6),
    z0=lw(a0,0),zx=z0[0],zy=z0[1],z1=lw(a0+1,0),ux=z1[0]-zx,uy=z1[1]-zy,ul=Math.hypot(ux,uy)||1,z2=lw(a0,1),bx=z2[0]-zx,by=z2[1]-zy,bl=Math.hypot(bx,by)||1;
   // a belső oldal: ahol (irány × oldal) előjele a kanyar irányával egyezik
-  const cr=(ux/ul)*(by/bl)-(uy/ul)*(bx/bl),inner=(cr>0)===(PDL.turn>0)?1:-1,t=(V.ts||0)/1000,calm=!!(W.CALM&&CALM.on());
+  const cr=(ux/ul)*(by/bl)-(uy/ul)*(bx/bl),inner=(cr>0)===(PDL.turn>0)?1:-1,t=(V.ts||0)/1000;
   x.save();x.lineCap='round';x.lineJoin='round';
   for(let sd=-1;sd<=1;sd+=2){const isIn=sd===inner,ext=isIn?1.15*o:(.7+.5*PDL.p)*o,b0=1.55,h=lw(a0,sd*b0),hX=h[0],hY=h[1],e=lw(a0-1.2*o,sd*(b0+ext)),eX=e[0],eY=e[1],
     m=lw(a0+.9,sd*1.45),mX=m[0],mY=m[1];
@@ -84,12 +84,12 @@ const PDL={on:false,P:new Float64Array(PMAX*2),Lc:new Float64Array(PMAX),n:0,s:0
    x.strokeStyle='#dfe3e8';x.lineWidth=Math.max(1,.07*K);x.beginPath();x.moveTo((mX+hX+eX)/3+(mX-(hX+eX)/2)*0,(mY+hY+eY)/3);x.lineTo((hX+eX)/2,(hY+eY)/2);x.stroke();
    x.strokeStyle='#40454c';x.lineWidth=Math.max(1,.28*K);x.beginPath();x.moveTo(hX,hY);x.lineTo(eX,eY);x.stroke();
    if(isIn){// marófej: forgó tárcsa fogakkal, marás közben izzó él
-    const r=.48*K,rot=calm?0:t*(PDL.grind?22:4);x.fillStyle='#3a3d42';x.beginPath();x.arc(eX,eY,r,0,TAU);x.fill();
+    const r=.48*K,rot=t*(PDL.grind?22:4);x.fillStyle='#3a3d42';x.beginPath();x.arc(eX,eY,r,0,TAU);x.fill();
     x.fillStyle=PDL.grind?'#ffb347':'#b8bcc2';for(let i=0;i<8;i++){const a=rot+i*TAU/8,c=Math.cos(a),s2=Math.sin(a);x.beginPath();x.arc(eX+c*r,eY+s2*r,Math.max(1,.09*K),0,TAU);x.fill()}
     x.fillStyle='#d9a63a';x.beginPath();x.arc(eX,eY,Math.max(1,.12*K),0,TAU);x.fill();
     if(PDL.grind){x.fillStyle='rgba(255,170,60,.28)';x.beginPath();x.arc(eX,eY,r*1.35,0,TAU);x.fill();
      // kőpor
-     x.fillStyle='rgba(150,120,90,.22)';for(let i=0;i<3;i++){const a=i*2.1+(calm?0:t*1.7);x.beginPath();x.arc(eX+Math.cos(a)*r*1.2,eY+Math.sin(a)*r*1.2,r*(.5+.15*i),0,TAU);x.fill()}
+     x.fillStyle='rgba(150,120,90,.22)';for(let i=0;i<3;i++){const a=i*2.1+t*1.7;x.beginPath();x.arc(eX+Math.cos(a)*r*1.2,eY+Math.sin(a)*r*1.2,r*(.5+.15*i),0,TAU);x.fill()}
      // szikra a BFX készletébe (világ-méter)
      while(PDL.spA>=1&&W.BFX&&V.K>0){PDL.spA-=1;const wx=V.rx+(eX-V.cx)/V.K,wy=V.ry+(eY-V.cy)/V.K,dx=(bx/bl)*sd,dy=(by/bl)*sd,sp=2+Math.random()*4,tx=-uy/ul,ty=ux/ul,q=(Math.random()*2-1)*3;
       BFX.add(wx,wy,dx*sp+(ux/ul)*q,dy*sp+(uy/ul)*q-1.5,.2+Math.random()*.35)}}}

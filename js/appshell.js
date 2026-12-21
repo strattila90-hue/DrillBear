@@ -32,7 +32,22 @@ W.addEventListener&&W.addEventListener('appinstalled',()=>{try{NAT.app=true;if(t
 // ---- háttérben: a hang áll (akku), visszatéréskor folytatódik (a játék saját visibilitychange-e a többit intézi)
 if(d)d.addEventListener('visibilitychange',()=>{try{if(typeof AC!=='undefined'&&AC){if(d.hidden){if(AC.state==='running'&&AC.suspend)AC.suspend()}else if(AC.state!=='running'&&AC.resume)AC.resume()}}catch(e){}});
 // ---- csökkentett mozgás
-NAT.reduced=()=>{try{return W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* v7.25.2: a telefon saját „kevesebb mozgás” beállítása (nincs játékbeli tompító mód – Straszi 5. döntése): villogásnál és rázkódásnál számít.
+   A MediaQueryList egyszer készül (a hívás képkockánként sem foglal). A megszűnt Nyugodt kép tárolt kulcsa (du_calm) egyszer törlődik. */
+const RMQ=(()=>{try{return W.matchMedia?W.matchMedia('(prefers-reduced-motion: reduce)'):null}catch(e){return null}})();
+NAT.reduced=()=>!!(RMQ&&RMQ.matches);
+try{if(W.localStorage)W.localStorage.removeItem('du_calm')}catch(e){}
+/* a villogó / pulzáló / rázkódó CSS-animációk „kevesebb mozgás” mellett állóképre váltanak: ugyanazzal a névvel üres @keyframes a <head>
+   végén (a későbbi definíció nyer), a jelzés színe marad. Új villogó @keyframes nevét ide vedd fel. Forgó / haladást jelző animációk maradnak. */
+NAT.PULSE=['bbP','bgcg','bgld','bgmo','dBcP','duiP','glow','pl','hbPulse','hglow','hzP','kzAl','kzBk','lvKk','mmGlow','mmPulse','mmSh','mmShine',
+ 'm3blip','m3sp','m3lava','m3pulse','m3shine','m3rum','m3upd','m3dot','swb','wrnP','dWbSh','bpdFl'];
+let rmSt=null,rmT=0;
+NAT.rmApply=()=>{try{const h=d&&d.head;if(!h||!d.createElement)return;const on=NAT.reduced();
+ if(!on){if(rmSt&&rmSt.parentNode)rmSt.parentNode.removeChild(rmSt);return}
+ if(!rmSt){rmSt=d.createElement('style');rmSt.id='rmCss';rmSt.textContent=NAT.PULSE.map(n=>'@keyframes '+n+'{}').join('')}
+ if(rmSt.parentNode!==h||h.lastChild!==rmSt)h.appendChild(typeof LAYER==='function'?LAYER(rmSt):rmSt)}catch(e){}};
+try{NAT.rmApply();if(RMQ&&RMQ.addEventListener)RMQ.addEventListener('change',NAT.rmApply)}catch(e){}
+if(W.on)on('frame',dt=>{rmT+=dt||0;if(rmT<1)return;rmT=0;if(NAT.reduced())NAT.rmApply()});
 // ---- esemény-rezgések
 if(W.on)on('frame',()=>{});
 const wrap=(o,k,pat)=>{if(o&&typeof o[k]==='function'&&!o[k].__h){const f=o[k];o[k]=function(){NAT.hap(pat);return f.apply(this,arguments)};o[k].__h=1}};

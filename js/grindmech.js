@@ -2,7 +2,7 @@
    Egy hajtáslánc a fej valódi szögsebességéből (SPIN.om, tehetetlenséggel – megálláskor együtt lassul):
      fej (headfx: spirálélek, fogak) -> daráló: két ellentétesen forgó fogas henger a pajzs mögötti betekintő nyílásban ->
      lejtő -> csiga a test alsó csatornájában (a menetek a csiga fázisával haladnak, a darabok a menetek között ülnek) -> farok-garat, kihullás.
-   A darabok keletkezése a kifúrt térfogatárammal arányos (ROP · homlokfelület). Nyugodt kép: fele annyi darab, nincs elmosódás, kisebb fázislépés.
+   A darabok keletkezése a kifúrt térfogatárammal arányos (ROP · homlokfelület).
    Zero-GC: az állapot egy előre lefoglalt Float32Array, a pontok egy 2 elemű pufferben; képkockánként nincs objektum, tömb vagy closure. */
 (function(W){
 'use strict';
@@ -13,19 +13,19 @@ const GRM={st:null,
  // fúr-e most a gép (a csiga csak ekkor kap új darabot)
  drilling(){try{return S.mode==='drill'&&S.st!=='idle'}catch(e){return false}},
  // képkockánként (dt s)
- upd(dt){const s=GRM.ens();if(!s)return;const P=W.GRMP,calm=!!(W.CALM&&CALM.on()),om=W.SPIN&&Number.isFinite(SPIN.om)?SPIN.om:0;
+ upd(dt){const s=GRM.ens();if(!s)return;const P=W.GRMP,om=W.SPIN&&Number.isFinite(SPIN.om)?SPIN.om:0;
   let rop=0;try{rop=W.WOB&&WOB.last?+WOB.last.v:0}catch(e){}const A=W.PHYSDATA?PHYSDATA.FACE_AREA_M2:1.13;
-  P.step(s,dt,om,P.rate(rop,A,GRM.drilling())*(calm?K.CALM_K:1));P.vis(s,dt,om,calm?K.CR_DMAX_CALM:K.CR_DMAX)},
+  P.step(s,dt,om,P.rate(rop,A,GRM.drilling()));P.vis(s,dt,om,K.CR_DMAX)},
  // fogas henger: középpont, sugár, fogszám, szög
  cog(x,cx,cy,r,n,a){x.save();x.translate(cx,cy);x.rotate(a);x.beginPath();for(let i=0;i<n*2;i++){const t=i/(n*2)*TAU,q=i%2?r*.78:r;x.lineTo(Math.cos(t)*q,Math.sin(t)*q)}x.closePath();
   x.fillStyle='#8d969f';x.fill();x.strokeStyle='#15161a';x.lineWidth=.035;x.stroke();x.fillStyle='#3a4047';x.beginPath();x.arc(0,0,r*.32,0,TAU);x.fill();
   x.strokeStyle='#c9d0d6';x.lineWidth=.03;x.beginPath();x.moveTo(0,0);x.lineTo(r*.3,0);x.stroke();x.restore()},
  // a rajz a gép hajótest-rendszerében (TBM.post hívja, a test után, a festett Pixi-test fölött is)
- draw(x,o){const s=GRM.ens();if(!s||!o||!o.main)return;const P=W.GRMP,calm=!!(W.CALM&&CALM.on()),Wn=K.CR_WIN,R=K.CR_ROLL,ch=K.CH,pa=K.PATH;
+ draw(x,o){const s=GRM.ens();if(!s||!o||!o.main)return;const P=W.GRMP,Wn=K.CR_WIN,R=K.CR_ROLL,ch=K.CH,pa=K.PATH;
   x.save();x.lineCap='round';x.lineJoin='round';
   // 1. daráló: betekintő nyílás, két fogas henger (ellentétes irány), elmosódás nagy fordulaton
   x.fillStyle='#101114';x.strokeStyle='#5a6068';x.lineWidth=.06;x.beginPath();if(x.roundRect)x.roundRect(Wn[0],Wn[1],Wn[2],Wn[3],.12);else x.rect(Wn[0],Wn[1],Wn[2],Wn[3]);x.fill();x.stroke();
-  x.save();x.clip();const ph=s[4],bl=calm?0:s[5];
+  x.save();x.clip();const ph=s[4],bl=s[5];
   GRM.cog(x,R[0][0],R[0][1],K.CR_R,K.CR_N,ph);GRM.cog(x,R[1][0],R[1][1],K.CR_R,K.CR_N,-ph+Math.PI/K.CR_N);
   if(bl>.02){x.globalAlpha=.45*bl;x.fillStyle='#8d969f';for(let i=0;i<2;i++){x.beginPath();x.arc(R[i][0],R[i][1],K.CR_R*.92,0,TAU);x.fill()}x.globalAlpha=1}
   x.restore();

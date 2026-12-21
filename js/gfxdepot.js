@@ -22,7 +22,7 @@ const now=()=>Date.now();
 const pn=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};// a sütés ideje (diagnosztika: GDEP.bms ms, GDEP.bat időpont)
 // a C2D depó képkockánként ide írja a kamera és a mozgó elemek számait (js/hd2ddepot.js), előre lefoglalva
 const PF=new Float32Array(12);// az üzem három lenyomata (sütéskor), előre lefoglalva
-const ST={s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0,calm:0};
+const ST={s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0};
 const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:0,drew:false,st:{bake:0,frame:0,rel:0,hold:0,fb:0},bms:0,bat:0,seen:false,h0:0,pre:0,ST,
  bk:{S:0,ox:0,oy:0,w:0,h:0,key:-1},
  // ---- betöltés (egyszer, a depó első megnyitásakor) ----
@@ -148,8 +148,8 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const k=s/D.PPM;
   // halom
   {const p=GDEP.pile,r=Q.pr,hh=Q.ph,P0=t.PILE;if(r>.05){const rx=r*s*1.414,ry=rx*.5,c=D.PILE;p.visible=true;p.position.set(ox+(P0[0]-P0[1])*s,oy+(P0[0]+P0[1])*s*.5+ry);p.scale.set(rx*2/c[2],(ry+hh*s)/c[3])}else p.visible=false}
-  // szalag (UV-görgetés; Nyugodt képben áll)
-  {const b=t.BELT,n=Q.lb>=3?2:1,u=Q.calm?0:Q.bp;GDEP.plane(GDEP.bpl,s,ox,oy,b[5]+.36);for(let i=0;i<2;i++){const q=GDEP.belt[i];q.visible=i<n;if(i>=n)continue;q.position.set(b[0],b[1]+i*2.4+.2);q.width=b[2]-b[0];q.height=b[4]-.4;q.tilePosition.set(u,0)}}
+  // szalag (UV-görgetés)
+  {const b=t.BELT,n=Q.lb>=3?2:1,u=Q.bp;GDEP.plane(GDEP.bpl,s,ox,oy,b[5]+.36);for(let i=0;i<2;i++){const q=GDEP.belt[i];q.visible=i<n;if(i>=n)continue;q.position.set(b[0],b[1]+i*2.4+.2);q.width=b[2]-b[0];q.height=b[4]-.4;q.tilePosition.set(u,0)}}
   // munkások: ugyanaz az ingajárat, mint a C2D-ben; a haladás iránya adja a sort és a tükrözést
   {const tt=Q.tt,WH=D.WK_H*s/D.WK_PX,sk=D.WK_SH_K;for(let i=0;i<GDEP.wk.length;i++){const w=t.WORK[i],a=tt*.35+i*1.7,u=(Math.sin(a)+1)/2,dir=Math.cos(a)>=0?1:-1,x0=w[0]+(w[2]-w[0])*u,y0=w[1]+(w[3]-w[1])*u,
     dx=(w[2]-w[0])*dir,dy=(w[3]-w[1])*dir,sx=dx-dy,sy=dx+dy,row=sy>0?0:1,fl=row===0?(sx>0?-1:1):(sx<0?-1:1),fr=row*D.WK_FR+(((tt*D.WK_FPS+i*3)|0)%D.WK_FR),X=ox+(x0-y0)*s,Y=oy+(x0+y0)*s*.5,sp=GDEP.wk[i],sh=GDEP.ws[i];
@@ -157,10 +157,10 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   // mozdony: a vágány x-én, az orr (−y vége) yN-nél; a fúziós lebeg
   {const L=W.HLOCO,li=L?L.tier(Q.lm):0,tx=GDEP.lt[li],lo=GDEP.lo,x0=t.RAIL_X-1.4,LW=D.LOCO_W,LL=Q.LL;
    if(tx&&Q.yN+LL>-30&&Q.yN<t.PH+30){lo.visible=true;lo.texture=tx;const kk=s*(LL+LW)/Math.max(1,tx.width);GDEP.foot(lo,x0,Q.yN,LW,LL,s,ox,oy,kk);if(L&&L.hov)lo.y-=L.hov*s;
-    const WL=D.WHEELS[li],n=WL.length>>1,st=Q.calm&&!Q.mv;for(let i=0;i<4;i++){const c=GDEP.wh[i];if(i>=n){c.visible=false;continue}const r=WL[i*2+1];GDEP.whl(c,x0+LW-D.WHEEL_X,Q.yN+WL[i*2]*LL,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}}
+    const WL=D.WHEELS[li],n=WL.length>>1,st=false;for(let i=0;i<4;i++){const c=GDEP.wh[i];if(i>=n){c.visible=false;continue}const r=WL[i*2+1];GDEP.whl(c,x0+LW-D.WHEEL_X,Q.yN+WL[i*2]*LL,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}}
    else{lo.visible=false;for(let i=0;i<4;i++)GDEP.wh[i].visible=false}}
   // kocsik
-  {const wt=Q.wt,tx=GDEP.wtx[wt===0?1:0],WW=D.WAG_WHEELS,nw=WW.length>>1,xw=t.RAIL_X-1.3+D.WAGON_W-D.WHEEL_X,st=Q.calm&&!Q.mv;
+  {const wt=Q.wt,tx=GDEP.wtx[wt===0?1:0],WW=D.WAG_WHEELS,nw=WW.length>>1,xw=t.RAIL_X-1.3+D.WAGON_W-D.WHEEL_X,st=false;
    for(let i=0;i<5;i++){const sp=GDEP.wa[i],y=Q.yN+Q.LL+i*Q.WL,l=Q.WL-.6,on=!!tx&&i<Q.N&&y<=t.PH+30&&y+l>=-30;sp.visible=on;
     for(let j=0;j<nw;j++){const c=GDEP.ww[i*nw+j];if(!on){c.visible=false;continue}const r=WW[j*2+1];GDEP.whl(c,xw,y+WW[j*2]*l,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}
     if(!on)continue;sp.texture=tx;sp.tint=wt===0?0xffffff:D.WAG_TINT[wt];GDEP.foot(sp,t.RAIL_X-1.3,y,D.WAGON_W,l,s,ox,oy,s*(l+D.WAGON_W)/Math.max(1,tx.width))}}

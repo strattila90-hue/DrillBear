@@ -92,5 +92,5 @@
  --hd-font:var(--font-display);
  --ui-font:var(--font-body);
 }
-/* Nyugodt kép: fénylés és csillanás nélkül (a komponensek ezt a tokent használják) */
-html.calm{--sh-glow:0 0 0 2px var(--focus)}
+/* „Kevesebb mozgás” (a telefon beállítása): fénylés és csillanás nélkül (a komponensek ezt a tokent használják) */
+@media (prefers-reduced-motion:reduce){:root{--sh-glow:0 0 0 2px var(--focus)}}

@@ -31,8 +31,7 @@ W.GWDATA=deep({
   lava:{top:.45,c0:'#ffbe3c',c1:'#5a0a00',hi:'#fff0b4',a0:.95,a1:1,amp:3.5,speed:.025,scale:7,glow:.55,mode:0},
   core:{amp:5,speed:.012,scale:40,glow:.35,hi:'#ffd890',mode:1}
  },
- CALM_RATE:0,                        // Nyugodt kép: a shaderek ideje áll (0) – nincs hullámzás és lüktetés
- DT_MAX:.1,                          // egy képkocka legfeljebb ennyi időt léptet a shaderekben (háttérből visszatérve nincs ugrás)
+  DT_MAX:.1,                          // egy képkocka legfeljebb ennyi időt léptet a shaderekben (háttérből visszatérve nincs ugrás)
  // a Pixi-kép beillesztési idejének mérése (Diagnosztika); v7.14: lassúság miatt nincs motorváltás – a Canvas2D játékmotor megszűnt
  SLOW_MS:8,                          // a beillesztés mozgóátlagának felső határa (ms; a 16,7 ms-os képkocka fele)
  SLOW_N:180,                         // ennyi képkocka után ad átlagot (≈3 s 60 FPS-en; az indulási tüskék nem számítanak)

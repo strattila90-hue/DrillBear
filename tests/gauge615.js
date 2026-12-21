@@ -8,7 +8,7 @@ const D=sb=>sb.THEMEDATA.DSCALE;
 const mkCtx=(w,log)=>{const o={canvas:{width:w,height:w}};return new Proxy(o,{get(t,k){if(k in t)return t[k];
   if(k==='measureText')return()=>({width:50});if(k==='createLinearGradient'||k==='createRadialGradient')return()=>({addColorStop(){}});
   return(...a)=>{if(log&&k==='drawImage')log.di.push(t.globalAlpha)}},set(t,k,v){t[k]=v;return true}})};
-const setup=(o={})=>{const g=boot(),sb=g.sb,st={n:0};
+const setup=(o={})=>{const g=boot('rm' in o?{rm:o.rm}:{}),sb=g.sb,st={n:0};
  sb.OffscreenCanvas=function(w,h){st.n++;this.width=w;this.height=h;const c=mkCtx(w);this.getContext=()=>c};
  vm.runInContext('S.depth='+(o.d||0)+';S.max='+(o.max||0)+';try{ry='+(o.d||0)+'}catch(e){}',sb);
  const log={di:[]},V={x:mkCtx(o.w||400,log),w:o.w||400,h:o.h||800,ts:0};return{g,sb,GG:sb.GG,V,log,st}};
@@ -37,9 +37,9 @@ t('háttér-gyorsítótár: csak méret-, lépték- vagy rekordváltáskor épü
  const b=C.builds;V.w=360;V.ts+=16;GG.draw(V);eq(C.builds,b+1,'átméretezés: újraépítés');ok(st.n>cvs,'új vászonméret');
  const b2=C.builds;for(let f=0;f<60;f++){V.ts+=16;GG.draw(V)}eq(C.builds,b2,'nyugalomban nincs építés')});
 
-t('Nyugodt kép: a kapszula ragyogása állandó; kikapcsolva lüktet',()=>{const {GG,sb,V,log}=setup({d:3e5,max:0});
- const alphas=on=>{run(sb,'CALM.v='+on);const r=new Set();for(let f=0;f<90;f++){V.ts=f*37;log.di.length=0;GG.draw(V);for(const a of log.di)if(a!==undefined&&a!==1)r.add(a.toFixed(4))}return r};
- const c=alphas(true);eq(c.size,1,'egyetlen ragyogás-érték');ok(c.has('0.7000'));ok(alphas(false).size>5,'lüktet');run(sb,'CALM.v=false')});
+t('„kevesebb mozgás” (a telefon beállítása): a kapszula ragyogása állandó; kikapcsolva lüktet',()=>{const {GG,sb,V,log}=setup({d:3e5,max:0,rm:false});
+ const alphas=on=>{sb.__rmq.matches=on;const r=new Set();for(let f=0;f<90;f++){V.ts=f*37;log.di.length=0;GG.draw(V);for(const a of log.di)if(a!==undefined&&a!==1)r.add(a.toFixed(4))}return r};
+ const c=alphas(true);eq(c.size,1,'egyetlen ragyogás-érték');ok(c.has('0.7000'));ok(alphas(false).size>5,'lüktet')});
 
 t('szélső értékek: 0 m, 6371 km, NaN mélység és kis vászon – nincs kivétel, a kis vásznon nem rajzol',()=>{const {GG,sb,V}=setup();
  for(const d of[0,6371e3,'NaN','Infinity',-5]){run(sb,'S.depth='+d+';S.max='+d+';try{ry=S.depth}catch(e){}');V.ts+=500;GG.draw(V)}ok(GG.C.ok);

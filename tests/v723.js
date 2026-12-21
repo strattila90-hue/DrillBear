@@ -31,9 +31,9 @@ t('F1: OffscreenCanvas 2D is; a burkoló nélküli környezetben (Node) nem dob;
 
 t('F2: a visszaolvasott vásznak kifejezett willReadFrequently:true beállítással készülnek',()=>{
  ok(/function boulder\(seed,P\)\{const w=18,h=13,c=mk\(w,h\),g=c\.getContext\('2d',\{willReadFrequently:true\}\)/.test(rd('js/hd2dground.js')),'hd2dground kő');
- ok(/const N=160,c=document\.createElement\('canvas'\);c\.width=c\.height=N;const g=c\.getContext&&c\.getContext\('2d',\{willReadFrequently:true\}\)/.test(rd('js/realism.js')),'realism csempe');
- ok(/grain\(\)\{if\(CIN\.gr\)return CIN\.gr;const c=document\.createElement\('canvas'\);c\.width=c\.height=96;const g=c\.getContext\('2d',\{willReadFrequently:true\}\)/.test(rd('js/cine.js')),'cine szemcse');
- const n=(rd('js/realism.js')+rd('js/hd2dground.js')+rd('js/cine.js')).match(/getImageData/g).length;eq(n,2,'nincs új visszaolvasás')});
+ /* v7.25.2: a realism csempe és a cine filmszemcse az Élethű effektekkel megszűnt – a visszaolvasásuk is */
+ ok(!require('fs').existsSync(__dirname+'/../js/realism.js'),'realism.js törölve');ok(!/getImageData|grain\(\)/.test(rd('js/cine.js')),'cine: nincs szemcse');
+ const n=(rd('js/hd2dground.js')+rd('js/cine.js')).match(/getImageData/g).length;eq(n,1,'nincs új visszaolvasás')});
 
 t('F3: ha az alap (beállítás nélküli) próbavászon lassú, a willReadFrequently:false gyors → „gyorsítás-tiltás észlelve” sor, HU/EN; gyors alapnál nincs',()=>{
  const g=boot(),sb=g.sb,DL=sb.DLOG;let T=1000;sb.performance={now:()=>T};const slow={v:0};

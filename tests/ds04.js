@@ -49,7 +49,7 @@ t('vászon-betűk: minden betűsor a három saját család egyikével kezdődik;
 
 t('rétegek: tokens < ui.css (legacy) < components (ds) < screens; minden befecskendezett <style> a LAYER()-en át a legacy rétegbe kerül',()=>{const h=rd('index.html');
  ok(h.includes('@layer dsbase,legacy,ds,screens;'),'rétegsorrend');const a=h.indexOf('ui/tokens.css'),b=h.indexOf('@import url("ui.css") layer(legacy)'),c=h.indexOf('ui/components.css'),d=h.indexOf('ui/screens.css');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
- ok(h.indexOf('js/csslayer.js')>0&&h.indexOf('js/csslayer.js')<h.indexOf('js/calm.js'),'csslayer korán töltődik');ok(rd('sw.js').includes("'js/csslayer.js'")&&rd('sw.js').includes("'ui/screens.css'"),'sw előtöltés');
+ ok(h.indexOf('js/csslayer.js')>0&&h.indexOf('js/csslayer.js')<h.indexOf('js/appshell.js'),'csslayer korán töltődik');ok(rd('sw.js').includes("'js/csslayer.js'")&&rd('sw.js').includes("'ui/screens.css'"),'sw előtöltés');
  const bad=[];for(const f of ls('js',/\.js$/)){const s=rd(f);if(/createElement\((['"])style\1\)/.test(s)&&!/LAYER\(/.test(s)&&!/@layer legacy\{/.test(s))bad.push(f)}eq(bad,[]);
  const sb=boot().sb;ok(typeof sb.LAYER==='function','LAYER globális')});
 
@@ -66,12 +66,13 @@ t('betűpadló a forrásban: soron belüli stílusban nincs 12px alatti betű; a
 t('kettős HUD-műszer: statikus réteg gyorsítótárból; a képkockánkénti ág nem hoz létre színátmenetet, vásznat, tömböt vagy objektumot',()=>{const s=rd('js/drillui.js');
  const fn=n=>{const i=s.indexOf('function '+n+'(');ok(i>=0,n);const j=s.indexOf('\nfunction ',i+10);return s.slice(i,j<0?s.length:j)};
  const dyn=fn('gDraw2')+fn('needle2');
- ok(!/create(Linear|Radial)Gradient|createElement|new |\[\s*[^\]]|\{\s*[a-z]+\s*:/.test(dyn.replace(/GD\.face\[fid\]=\{k:fk,c:gFace2\(da,db,w,h,dp\),g:gGlass2\(w,h,dp,calm\)\}/,'').replace(/GD\.(face|key)\[fid\]/g,'').replace(/FN\[[^\]]*\]/g,'')),'allokáció a képkockánkénti ágban');
+ ok(!/create(Linear|Radial)Gradient|createElement|new |\[\s*[^\]]|\{\s*[a-z]+\s*:/.test(dyn.replace(/GD\.face\[fid\]=\{k:fk,c:gFace2\(da,db,w,h,dp\),g:gGlass2\(w,h,dp\)\}/,'').replace(/GD\.(face|key)\[fid\]/g,'').replace(/FN\[[^\]]*\]/g,'')),'allokáció a képkockánkénti ágban');
  ok(/const GG=\{px:0,py:0,R:0\}/.test(s)&&/function g2Geo\(w,h\)\{[^}]*return GG\}/.test(s),'újrahasznosított geometria');
- ok(/GD\.face\[fid\]\.k!==fk/.test(s)&&/\(calm\?'c':''\)/.test(s),'a gyorsítótár kulcsa a nyugodt képet is tartalmazza');
- const g=fn('gGlass2');ok(/if\(!calm\)\{/.test(g),'nyugodt képben nincs üveg-csillanás');ok(/if\(!calm\)\{x\.shadowColor=lc/.test(fn('gDraw2')),'nyugodt képben nincs lámpa-izzás');
+ /* v7.25.2: a Nyugodt kép megszűnt – az üveg-csillanás és a lámpa-izzás mindig rajzolódik, a kulcsban nincs calm-jel */
+ ok(/GD\.face\[fid\]\.k!==fk/.test(s)&&!/calm/.test(s),'a gyorsítótár kulcsa: méret és nyelv');
+ ok(/x\.shadowColor=lc;x\.shadowBlur=5/.test(fn('gDraw2')),'lámpa-izzás');
  ok(/getPropertyValue\(n\)/.test(s)&&/--c-bronze-300/.test(fn('palRead')),'színek a tokenekből');
- ok(/function glass\(x,cx,cy,r\)\{if\(W\.CALM&&CALM\.on\(\)\)return;/.test(rd('js/gauges.js')),'a kerek műszerek üvege is kikapcsol nyugodt képben')});
+ ok(/function glass\(x,cx,cy,r\)\{const g=x\.createLinearGradient/.test(rd('js/gauges.js'))&&!/CALM/.test(rd('js/gauges.js')),'a kerek műszerek üvege mindig rajzolódik')});
 
 t('kettős HUD-műszer a valóságban: rajzol, a második hívás változatlan értékkel nem rajzol újra, nyugodt képben új felület készül',()=>{const g=boot();const sb=g.sb;
  ok(sb.CDK&&typeof sb.CDK.gauges==='function','CDK.gauges');let threw=null;try{sb.CDK.gauges(.05);sb.CDK.gauges(.05)}catch(e){threw=e}ok(!threw,threw&&threw.message)});

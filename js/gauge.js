@@ -16,7 +16,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,DS=()=>W.THEMEDATA&&W.THEMEDATA.DSCALE;
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 // a „kevesebb mozgás” rendszerbeállítás: a MediaQueryList egyszer készül, képkockánként csak a .matches olvasódik
 let MQ=null;try{MQ=W.matchMedia?W.matchMedia('(prefers-reduced-motion: reduce)'):null}catch(e){MQ=null}
-const calm=()=>!!((W.CALM&&CALM.on())||(MQ&&MQ.matches));
+const calm=()=>!!(MQ&&MQ.matches);/* v7.25.2: csak a telefon „kevesebb mozgás” beállítása (a Nyugodt kép megszűnt) */
 // vászon a gyorsítótárhoz: OffscreenCanvas, ha van; különben rejtett <canvas>; Node alatt nincs (közvetlen rajz)
 function mkCanvas(w,h){try{if(typeof OffscreenCanvas==='function')return new OffscreenCanvas(w,h)}catch(e){}
  try{if(typeof document!=='undefined'&&document.createElement){const c=document.createElement('canvas');if(c&&c.getContext){c.width=w;c.height=h;return c}}}catch(e){}return null}
@@ -125,7 +125,7 @@ const GG={
   x.fillStyle='rgba(255,255,255,.16)';x.fillRect(bx,ly,TW,lh-1);x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1;x.strokeRect(bx+.5,ly+.5,TW-1,Math.max(1,lh-2));
   // a valós arányú csík jelölője
   x.fillStyle='#fff';x.fillRect(bx+TW+D.FRAME+1,y0+Math.min(1,d/R6)*H-.7,D.STRIP_W+2,1.4);
-  // mélységkapszula: ragyogás (Nyugodt kép: állandó) + test
+  // mélységkapszula: ragyogás („kevesebb mozgás” beállításnál állandó) + test
   if(C.spS!==s)GG.sprite(s,D);
   const ga=calm()?.7:.55+.3*Math.sin(ts/1000*TAU*D.GLOW_HZ),cx=bx+TW/2;
   if(C.gw){x.globalAlpha=ga;x.drawImage(C.gw,cx-C.gw.width/s/2,my-C.gw.height/s/2,C.gw.width/s,C.gw.height/s);x.globalAlpha=1}

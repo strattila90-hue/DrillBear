@@ -2,7 +2,7 @@
    és az éjjeli ablakfény. A GBASE talaj/bázis-menetébe épül (a vonat után, a fenyők előtt):
     – a három építmény mozdulatlan része egyszer sül kész textúrába (GBASE.bake: kulcs = lépcső, szint, lámpa, nyelv), képkockánként 1 sprite;
     – a fúrótorony csigasora (horogblokk + két kötél) képkockánként mozog a toronyban;
-    – az ablakok fölött enyhe additív derengés (ADD keverés, előre lefoglalt spritek; Nyugodt képben visszafogott, nappal nincs).
+    – az ablakok fölött enyhe additív derengés (ADD keverés, előre lefoglalt spritek; nappal nincs).
    A portáldaru futómacskája, kötelei és horga a gép ELŐTT van (a C2D-ben a world.front-ban), ezért külön, kis menetben rajzolódik
    (GSITE.hook: egy render, egy sáv-drawImage). A C2D a lámpákat, a villogó jelzőfényeket, a forgó parabolaantennát, a füstöt,
    a kattintható területeket és a táblácskákat továbbra is maga rajzolja; a szerkezetet GSITE.drew(k) alatt kihagyja.
@@ -114,8 +114,8 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
  block(V,lv,tint){const A=D.RIG,K=V.K,H=A.H0+A.HK*lv,f=.55/* v7.16 K3: a csigasor áll */,zt=3+H*f,zc=A.TOWER_Z+H+.2,x0=V.cx+(A.X-V.rx)*K,rb=GSITE.rb;
   rb.c.visible=true;for(let i=0;i<2;i++){const q=rb.k[i];q.x=x0+A.CABLE[i]*K;q.y=V.Ys-zc*K;q.width=Math.max(1,A.CABLE_W*K);q.height=Math.max(0,(zc-zt)*K);q.tint=tint}
   const b=rb.b,B=A.BLOCK;b.x=x0-B[0]/2*K;b.y=V.Ys-zt*K;b.width=B[0]*K;b.height=B[1]*K},
- // éjjeli ablakfény: a sütött ablakok fölött, ADD keveréssel (nappal nincs; Nyugodt képben gyengébb)
- glow(V,day){const G=D.GLOW,n0=W.SFL&&SFL.cur?0:cl((G.DAY_ON-day)/(G.DAY_ON*.5),0,1),ck=W.CALM&&CALM.v?G.CALM_K:1;GSITE.ng=0;
+ // éjjeli ablakfény: a sütött ablakok fölött, ADD keveréssel (nappal nincs)
+ glow(V,day){const G=D.GLOW,n0=W.SFL&&SFL.cur?0:cl((G.DAY_ON-day)/(G.DAY_ON*.5),0,1),ck=1;GSITE.ng=0;
   if(n0>0){let ws=false,lb=false;try{ws=!W.SRF||SRF.on('ws');lb=!W.SRF||SRF.on('lab')}catch(e){}const w=SD.WS,pw=SD.PARTS.win;
    if(GB().B.ws.s.visible){for(let i=0;i<w.WIN_X.length;i++)GSITE.g1(V,w.X0+w.WIN_X[i]+1.2,w.WIN_Y+pw[5]/2,pw[4],pw[5],ws,n0*ck);const dp=SD.PARTS.door;GSITE.g1(V,w.X0+w.DOOR_X+dp[4]/2,dp[5]*.45,dp[4]*.7,dp[5]*.7,ws,n0*ck*.6)}
    if(GSITE.on.lab){const A=D.LAB,zt=A.Z0+A.BH,Wn=A.WIN;for(let i=0;i<Wn[2];i++)GSITE.g1(V,A.X+A.BX+Wn[0]+i*Wn[1]+Wn[3]/2,zt-.9-Wn[4]/2,Wn[3],Wn[4],lb,n0*ck);

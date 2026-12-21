@@ -1,7 +1,7 @@
 /* Drill Up – v6.10 Dioráma: véletlen időjárás a felszínen. Napsütés (nappal fénynyalábok, éjjel derült ég), eső, vihar
    (szél, sűrű eső, villám és mennydörgés) és havazás (a talajon megmaradó hóréteg) váltja egymást véletlenszerűen;
    egy-egy időjárás DUR másodpercig tart, a váltás TR másodperc alatt átúszik. Csak a felszín fölött látszik (a felszín
-   vonaláig), a föld alatt semmi. Az eső a gépről lemossa a sarat (HWX.wet -> js/hd2dmud.js). Nyugodt képnél (CALM) nincs
+   vonaláig), a föld alatt semmi. Az eső a gépről lemossa a sarat (HWX.wet -> js/hd2dmud.js). „Kevesebb mozgás” rendszerbeállításnál nincs
    villanás. Képkockánként nincs foglalás: a csapadék előre lefoglalt Float32Array-ben él. Adatok: THEMEDATA.HWX. */
 (function(W){
 'use strict';
@@ -63,7 +63,7 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   // hóréteg a talajon
   if(H.snow>.02&&Ys<(V.h||1e9)){const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,Ys+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,Ys-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
   // villám: villanás és cikcakkos csatorna a felhőtől a felszínig
-  if(H.fl>.02){const calm=!!(W.CALM&&CALM.on());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;x.fillRect(0,0,w,yb)}
+  if(H.fl>.02){const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;x.fillRect(0,0,w,yb)}
    if(H.fl>.35){const bx=H.bx*w,seg=t.BOLT_SEG;x.globalCompositeOperation='lighter';for(let pass=0;pass<2;pass++){x.globalAlpha=(pass?1:.35)*H.fl;x.strokeStyle=t.FLASH_C;x.lineWidth=pass?1.8:6;x.beginPath();x.moveTo(bx,0);
     for(let i=1;i<=seg;i++)x.lineTo(bx+(hs(H.bs*7+i)-.5)*t.BOLT_JIT*(i<seg?1:0),yb*i/seg);x.stroke()}}
    x.globalCompositeOperation='source-over'}

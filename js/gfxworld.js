@@ -65,7 +65,7 @@ const GW={
   const Z=W.ZM,az=Z&&Z.az>0?Z.az:1,tx=Z?Z.atx||0:0,ty=Z?Z.aty||0:0,ppm=s*az*K,ox=s*(az*(cx-rx*K)+tx),oy=s*(az*(cy-ry*K)+ty);
   if(!(ppm>0)||!Number.isFinite(ox)||!Number.isFinite(oy))return false;
   GW.s=s;GW.az=az;GW.tx=tx;GW.ty=ty;GW.ppm=ppm;GW.ox=ox;GW.oy=oy;
-  const calm=!!(W.CALM&&CALM.on());GW.t+=Math.min(Math.max(+dt||0,0),D.DT_MAX)*(calm?D.CALM_RATE:1);
+  GW.t+=Math.min(Math.max(+dt||0,0),D.DT_MAX);
   const SM=P.SCALE_MODES,tv=W.GTX.ver,hdc=hd!==GW.hd;
   /* v7.14: legalacsonyabb minőség – nagyobb kőzetminta, erősebb járatfal (THEMEDATA.LOQ); a réteghatárok és a világ-méretek nem változnak */
   const LQ=W.THEME&&THEME.lo&&THEME.lo()?W.THEMEDATA.LOQ:null;GW.pf=LQ?LQ.PAT:1;GW.wa=LQ?LQ.WALL_A:1;GW.wd=LQ?LQ.WALL_DK:1;

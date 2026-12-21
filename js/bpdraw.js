@@ -84,8 +84,8 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
   for(let i=0,j=0;i<n;i++,j+=4){const a=A[i],e=E[i];if(a===0&&e<.01)continue;const z=Z[i],o=z*9+Q[i]*3,u=z*3,P=SEL[z]?pt:pb;
    P[j]=CF[o]+(CI[u]-CF[o])*e;P[j+1]=CF[o+1]+(CI[u+1]-CF[o+1])*e;P[j+2]=CF[o+2]+(CI[u+2]-CF[o+2])*e;P[j+3]=Math.max(a,e*255)}
   gb.putImageData(ib,0,0);gt.putImageData(it,0,0);BPD.lk=BPD.key(st);
-  const calm=!!(W.CALM&&CALM.on()),fl=!calm&&BPD.flash&&Date.now()-BPD.flash<(d.FLASH_MS||700)&&BPD.flashK===st.sel;ct.classList.toggle('fl',!!fl);if(fl)BPD.flash=0},
- /* fejlesztés után: a következő kifestés egyszer felvillantja a csoportot (Nyugodt képben nem) */
+  /* v7.25.2: a felvillanás a telefon „kevesebb mozgás” beállítását követi */const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced()),fl=!calm&&BPD.flash&&Date.now()-BPD.flash<(d.FLASH_MS||700)&&BPD.flashK===st.sel;ct.classList.toggle('fl',!!fl);if(fl)BPD.flash=0},
+ /* fejlesztés után: a következő kifestés egyszer felvillantja a csoportot („kevesebb mozgás” beállításnál nem) */
  mark(k){BPD.flash=Date.now();BPD.flashK=k},
  /* koordináta-átváltás az SVG-réteghez (viewBox: VB_W egység széles) */
  vx(x){const d=D();return(x-d.X0)*d.VB_W/(d.X1-d.X0)},

@@ -67,7 +67,7 @@ function oliveFace(x,w,h,d){const{cx,cy,R,r}=geo(w,h);bezel(x,cx,cy,R,'brass',d.
  x.strokeStyle='#1d1a16';for(let i=0;i<=10;i++){const a=Math.PI+Math.PI*i/10,l=i%5?r*.12:r*.22;x.lineWidth=i%5?.7:1.3;x.beginPath();x.moveTo(cx+Math.cos(a)*r*.95,cy+Math.sin(a)*r*.95);x.lineTo(cx+Math.cos(a)*(r*.95-l),cy+Math.sin(a)*(r*.95-l));x.stroke()}
  x.strokeStyle='#8a6424';x.lineWidth=Math.max(1,r*.05);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.stroke();
  if(d._lum){x.save();x.beginPath();x.arc(cx,cy,r,Math.PI,TAU);x.closePath();x.clip();lumDots(x,cx,cy,r,Math.PI,TAU,2,.7);x.restore()}glass(x,cx,cy,r);labelPlate(x,w,h,d)}
-function glass(x,cx,cy,r){if(W.CALM&&CALM.on())return;/* nyugodt kép: nincs üveg-csillanás */const g=x.createLinearGradient(cx-r,cy-r,cx+r*.3,cy+r*.3);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.45,'rgba(255,255,255,.04)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,Math.PI*.9,Math.PI*1.9);x.fill();
+function glass(x,cx,cy,r){const g=x.createLinearGradient(cx-r,cy-r,cx+r*.3,cy+r*.3);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.45,'rgba(255,255,255,.04)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,Math.PI*.9,Math.PI*1.9);x.fill();
  // domború üveg: vékony, ívelt csillanás felül és halvány visszfény jobbra lent
  x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=Math.max(.8,r*.05);x.lineCap='round';x.beginPath();x.arc(cx,cy,r*.86,Math.PI*1.18,Math.PI*1.42);x.stroke();
  x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=Math.max(.6,r*.04);x.beginPath();x.arc(cx,cy,r*.9,Math.PI*.12,Math.PI*.38);x.stroke()}
@@ -95,7 +95,7 @@ function needle(x,cx,cy,a,len,col,w){x.save();x.translate(cx+1,cy+1.6);x.rotate(
  const g=x.createRadialGradient(cx-1,cy-1,0,cx,cy,w*2.2);g.addColorStop(0,'#eee');g.addColorStop(1,'#2a2a2a');x.fillStyle=g;x.beginPath();x.arc(cx,cy,w*2,0,TAU);x.fill();x.fillStyle='#b8261c';x.beginPath();x.arc(cx,cy,w*.8,0,TAU);x.fill()}
 function lamp(x,px,py,r,on,col){const g=x.createRadialGradient(px-r*.3,py-r*.3,0,px,py,r);g.addColorStop(0,on?'#fff':'#bbb');g.addColorStop(.35,on?col:'#3a3a3a');g.addColorStop(1,on?'#3a0a05':'#111');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill();x.strokeStyle='#888';x.lineWidth=.8;x.stroke();
  if(on){x.fillStyle=col.replace('rgb','rgba').replace(')',',.25)');x.beginPath();x.arc(px,py,r*2.2,0,TAU);x.fill()}}
-function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min((W.DESK&&DESK.u>1)?3:2,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen; telefonon legfeljebb 2× (3× sűrűségen is éles, de feleannyi pixel) */,key=w+'x'+h+'@'+dp+(lum?'L':'')+(W.CALM&&CALM.on()?'c':'');
+function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min((W.DESK&&DESK.u>1)?3:2,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen; telefonon legfeljebb 2× (3× sűrűségen is éles, de feleannyi pixel) */,key=w+'x'+h+'@'+dp+(lum?'L':'');
  if(cv._k!==key){cv._k=key;cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const f=document.createElement('canvas');f.width=cv.width;f.height=cv.height;const fx=f.getContext('2d');fx.scale(dp,dp);
   (d.t==='round'?roundFace:d.t==='olive'?oliveFace:tubeFace)(fx,w,h,d);cv._f=f;cv._sig=''}
  // rugózott mutató (valódi időlépéssel, a képkockaszámtól független) + remegés járó motornál
@@ -119,7 +119,7 @@ const TR={k:0,els:null,et:0,
  step(dt,ts){TR.hook();let t=0;try{if(S.depth>2&&W.VOL&&VOL.sh>.05)t=Math.min(1,VOL.sh)}catch(e){}TR.k=Math.max(t,TR.k-dt/1.8);
   if(typeof document==='undefined'||!document.querySelectorAll)return;
   if(!TR.els||ts-TR.et>1000){TR.et=ts;TR.els=[...document.querySelectorAll('.dock.hudB .hbSide,.gauges.hudR')]}
-  if(TR.rm===undefined){TR.rm=false;try{const mq=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(mq){TR.rm=mq.matches;mq.addEventListener&&mq.addEventListener('change',e=>{TR.rm=e.matches})}}catch(e){}}const red=TR.rm||!!(W.CALM&&CALM.on());/* v5.93: Nyugodt kép – nincs műszerfal-remegés */
+  if(TR.rm===undefined){TR.rm=false;try{const mq=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(mq){TR.rm=mq.matches;mq.addEventListener&&mq.addEventListener('change',e=>{TR.rm=e.matches})}}catch(e){}}const red=!!TR.rm;/* v7.25.2: a műszerfal-remegés csak a telefon „kevesebb mozgás” beállításánál marad el */
   const k=red?0:TR.k;for(const el of TR.els){if(k<.01){if(el._tr){el._tr=0;el.style.translate='';el.style.rotate=''}continue}
    el._tr=1;const ph=ts/1000*TAU,dx=(Math.sin(ph*13.1)+.5*Math.sin(ph*29.7))*.8*k,dy=(Math.sin(ph*17.3+1)+.5*Math.sin(ph*23.9))*.6*k;
    el.style.translate=dx.toFixed(2)+'px '+dy.toFixed(2)+'px';el.style.rotate=(Math.sin(ph*11.7)*.3*k).toFixed(3)+'deg'}}};

@@ -1,5 +1,5 @@
 /* DrillUp – raktár-jelző a játéktéren (v5.94): rajzolt csille, amely a raktér telítettségével együtt telik meg.
-   Zöld -> sárga (≥ 70%) -> piros (≥ 90%); 90% fölött a keret lassan lüktet (Nyugodt képnél nem). Tele raktérnél „TELE · HAZA”.
+   Zöld -> sárga (≥ 70%) -> piros (≥ 90%); 90% fölött a keret lassan lüktet („kevesebb mozgás” beállításnál nem). Tele raktérnél „TELE · HAZA”.
    Koppintás: a bázison a Depó nyílik meg, máshol hazaindul a gép (ugyanaz, mint a HAZA gomb). A [eye] menüből elrejthető (PN 'cgo').
    A páncél-kijelző mellé igazodik (ha az rejtve, a bal felső sarokba). Rajzolás allokáció nélkül: a feliratok csak változáskor épülnek újra. */
 (function(W){
@@ -18,7 +18,7 @@ const CG={r:{x:0,y:0,w:PW,h:PH},on:false,pct:-1,txt:'',sub:'',lang:'',
  draw(V){CG.on=false;if(typeof S==='undefined'||(W.CIN&&CIN.on)||(W.PN&&!PN.vis('cgo')))return;const x=V.x,f=CG.fill(),lv=CG.lvl(f);CG.label(f);
   const hr=W.PN?PN.rc('hull'):null,fr=W.PN?PN.rc('face'):null;let X=GAP,Y=fr?fr.y+fr.h+GAP:58;if(hr){X=hr.x+hr.w+GAP;Y=hr.y}
   const r=CG.r;r.x=X;r.y=Y;CG.on=true;if(W.PN)PN.reg('cgo',X,Y,PW,PH);
-  const calm=W.CALM&&CALM.on(),pul=lv===2&&!calm?.55+.45*Math.sin((V.ts||0)/320):1;
+  const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced()),pul=lv===2&&!calm?.55+.45*Math.sin((V.ts||0)/320):1;
   x.save();x.fillStyle='rgba(8,10,12,.62)';x.strokeStyle=EDGE[lv];x.lineWidth=lv===2?1.6:1;x.beginPath();x.roundRect?x.roundRect(X,Y,PW,PH,6):x.rect(X,Y,PW,PH);x.fill();x.globalAlpha=pul;x.stroke();x.globalAlpha=1;
   // csille: trapéz alakú teknő, benne a rakomány (alulról tölt), két kerék
   const cx=X+7,cy=Y+8,bw=30,bh=18,ins=5;

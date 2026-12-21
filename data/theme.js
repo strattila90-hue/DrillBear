@@ -40,7 +40,7 @@ W.THEMEDATA=Object.freeze({
  BLOOM_A:.24,                  // átlátszatlanság a fény erősségének arányában
  // lebegő részecskék (por, parázs, spóra)
  PART_N:72,                    // a készlet mérete (előre lefoglalt)
- PART_LOW:.45,                 // gyenge gépen / Nyugodt képnél ennyi hányaduk látszik
+ PART_LOW:.45,                 // gyenge gépen ennyi hányaduk látszik
  HOT_C:600,                    // e hőmérséklet fölött (°C) parázs repül
  // színek a látványtervekből
  PAL:Object.freeze({
@@ -172,7 +172,7 @@ W.THEMEDATA=Object.freeze({
   RIV_STEP:30,    // szegecstávolság a kereten
   CAP_W:10,       // a mélységkapszula ennyivel szélesebb a csőnél
   CAP_HT:11,      // a kapszula magassága
-  GLOW_HZ:.8,     // a kapszula ragyogásának lüktetése (Nyugodt kép: állandó)
+  GLOW_HZ:.8,     // a kapszula ragyogásának lüktetése („kevesebb mozgás” beállításnál állandó)
   CARD_HZ:10,     // a réteg-kártya szövegének frissítése (Hz)
   FLAG_HZ:4,      // a rekordzászló legfeljebb ennyiszer rajzolja újra a hátteret (Hz)
   CARD_GAP:6,     // a kártya és a skála panelje közti hely

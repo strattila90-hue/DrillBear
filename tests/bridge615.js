@@ -78,11 +78,11 @@ t('elrendezés: 360×640, 412×915 és asztali nézeten a szonár és a periszk�
   BR.lay(w,hv,R,n,out);ok(!hit(out,R,n),'véletlen '+k);for(let i=0;i<12;i++)ok(fin(out[i]))}
  for(const [w,hv] of[[NaN,0],[0,NaN],[Infinity,-5],[10,10]]){BR.lay(w,hv,new Float32Array(4),0,out);for(let i=0;i<12;i++)ok(fin(out[i]),'hibás méret: '+w+'×'+hv+' ['+i+']')}});
 
-t('pult: fúrás közben az RPM-mel arányosan rázkódik, „Nyugodt kép” módban és álló gépnél mozdulatlan; a műszerek, lámpák, kijelzők lefutnak',()=>{const {g,sb}=fresh(),BR=sb.BRG,S=g.T.S;BR.L.set([10,34,380,120,10,160,380,90,40,260,300,90]);
- S.mode='drill';S.st='R';sb.SPIN.om=sb.SPIN.omega(120);let calm=false;sb.CALM.on=()=>calm;let mx=0;for(let i=0;i<40;i++){BR.t=i*.031;const r=rec();BR.console(r.x,1/30,300,'R');mx=Math.max(mx,Math.hypot(BR.sx,BR.sy))}
+t('pult: fúrás közben az RPM-mel arányosan rázkódik, „kevesebb mozgás” beállításnál és álló gépnél mozdulatlan; a műszerek, lámpák, kijelzők lefutnak',()=>{const {g,sb}=fresh(),BR=sb.BRG,S=g.T.S;BR.L.set([10,34,380,120,10,160,380,90,40,260,300,90]);
+ S.mode='drill';S.st='R';sb.SPIN.om=sb.SPIN.omega(120);let calm=false;const nr=sb.NAT.reduced;sb.NAT.reduced=()=>calm;let mx=0;for(let i=0;i<40;i++){BR.t=i*.031;const r=rec();BR.console(r.x,1/30,300,'R');mx=Math.max(mx,Math.hypot(BR.sx,BR.sy))}
  ok(mx>.5&&mx<=sb.BRIDGEDATA.SHAKE_PX*1.6+1e-9,'rázkódás: '+mx.toFixed(2));
  sb.SPIN.om=sb.SPIN.omega(30);let m30=0;for(let i=0;i<40;i++){BR.t=i*.031;BR.console(rec().x,1/30,300,'R');m30=Math.max(m30,Math.hypot(BR.sx,BR.sy))}ok(m30<mx,'kisebb fordulat → kisebb rázkódás');
- calm=true;for(let i=0;i<20;i++){BR.t=i*.05;BR.console(rec().x,1/30,300,'R');eq(BR.sx,0);eq(BR.sy,0)}calm=false;S.st='idle';BR.console(rec().x,1/30,300,'idle');eq(BR.sx,0,'álló gép');
+ calm=true;for(let i=0;i<20;i++){BR.t=i*.05;BR.console(rec().x,1/30,300,'R');eq(BR.sx,0);eq(BR.sy,0)}calm=false;sb.NAT.reduced=nr;S.st='idle';BR.console(rec().x,1/30,300,'idle');eq(BR.sx,0,'álló gép');
  const r=rec();sb.SPIN.om=sb.SPIN.omega(90);S.st='R';BR.console(r.x,1/30,300,'R');ok(r.n.fillText>=2&&r.n.stroke>=2,'kijelző + mutatók: '+JSON.stringify(r.n));const s0=BR.sD;BR.console(rec().x,1/30,300,'R');ok(BR.sD===s0,'a szöveg nem épül újra változatlan értéknél');
  eq(BR.geom(500,90)[0],1);eq(BR.geom(200,90)[0],0,'keskeny: kompakt mód');eq(BR.geom(200,90)[3],-1,'kompakt: 2 műszer')});
 

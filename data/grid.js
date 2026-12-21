@@ -22,7 +22,7 @@ W.GRIDDATA=Object.freeze({
  PATH_MAX:72,           // az előnézeti útvonal legtöbb pontja (előre lefoglalt puffer)
  PIVOT_S:1.35,          // a felszíni helybenfordulás ideje, s
  TRK_V:3.2,             // a lánctalpszemek látszó sebessége fordulás közben, m/s
- DUST_HZ:34,            // porfelverődés üteme fordulás közben, 1/s (a Nyugodt kép felezi)
+ DUST_HZ:34,            // porfelverődés üteme fordulás közben, 1/s
  PREV_A:.55,            // az előnézeti vonalsugár és ívek átlátszósága
  ARROW_A:.5,            // az irányjelző nyíl átlátszósága
  GRIDV_CELLS:7,         // a látható rácsháló sugara a gép körül (cella), ha be van kapcsolva

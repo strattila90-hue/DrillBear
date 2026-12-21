@@ -90,7 +90,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
    x.save();x.translate(X,Y);x.rotate(ORB.VA[q]);if(ORB.VF[q]<0)x.scale(1,-1);x.drawImage(ORB.img[o[4]],o[5]*CP,o[6]*CP,CP,CP,-bw*.5,-bh*.5,bw,bh);
    if(LQ&&bh>=3){x.lineWidth=Math.max(1,bh*LQ.RIM_W);x.beginPath();x.ellipse(0,0,bw*.5,bh*.5,0,0,6.2832);x.stroke()}x.restore()}return n},
  /* v7.10: fényudvar a sötétség fölött (index.html, a fények után, „lighter” keveréssel): a távoli, kis zseb is kivehető.
-    Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog (Nyugodt kép mellett is ugyanaz). Nincs foglalás:
+    Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog. Nincs foglalás:
     a meleg folt egyszer készül (gsp). */
  gsp:null,
  gsprite(){if(ORB.gsp)return ORB.gsp;const d=W.document;if(!d||!d.createElement)return null;const s=d.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d');if(!c)return null;

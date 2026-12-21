@@ -85,8 +85,8 @@ t('vízjel HU/EN a főmenüben, a Menü fülön és a Beállítások alján; hal
  for(const f of['README.md','README.hu.md']){const r=rd(f);ok(r.includes('license-All%20rights%20reserved')&&r.includes('© 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE).')&&!r.includes('License: MIT'),f)}
  const T=rd('THIRD_PARTY.md');ok(/PixiJS v7\.4\.3/.test(T)&&/MIT License/.test(T)&&T.includes('Mathew Groves'))});
 
-group('Z133) v7.24 D: fékbetét-izzás és szikrák – a súrlódási teljesítménnyel arányos, Nyugodt képnél 30% és nincs villódzás');
-const fall=(lv,calm)=>{const g=boot();g.engineOn();const S=g.T.S,N=g.sb.NET,B=g.sb.BFX;if(calm)g.sb.CALM.v=true;S.tn=[[0,0,0,900]];S.fuel=800;S.set.abk=0;S.tr=[];S.cg={};S.st='idle';N.begin();
+group('Z133) v7.24 D: fékbetét-izzás és szikrák – a súrlódási teljesítménnyel arányos; „kevesebb mozgás” (telefon) mellett nincs villódzás');
+const fall=lv=>{const g=boot();g.engineOn();const S=g.T.S,N=g.sb.NET,B=g.sb.BFX;S.tn=[[0,0,0,900]];S.fuel=800;S.set.abk=0;S.tr=[];S.cg={};S.st='idle';N.begin();
  const r={g,N,B,mxP:0,mxK:0,drawn:0,bad:0};for(let i=0;i<200;i++){g.frames(1);if(i===60&&lv!=null)g.sb.BK.setLv(lv);r.mxP=Math.max(r.mxP,N.bkP);r.mxK=Math.max(r.mxK,B.kv);r.drawn=Math.max(r.drawn,B.st.drawn);
   for(let j=0;j<B.P.length;j++)if(!Number.isFinite(B.P[j]))r.bad++}return r};
 t('erősség: k = log10(P/P0)/DEC, 0 és 1 közé szorítva; 0-ás, kis, hibás bemenet 0; szélsőérték 1',()=>{
@@ -96,12 +96,12 @@ t('fékezett zuhanás: a súrlódási teljesítmény (P = m·a·v) szikrát ad m
  const r=fall(1);ok(r.mxP>1e6,'P '+r.mxP);ok(r.mxK>.3,'k '+r.mxK);ok(r.B.st.emit>5,'kibocsátás '+r.B.st.emit);eq(r.g.sb.ARM.pn,4,'négy érintkezési pont');eq(r.bad,0,'véges értékek');ok(r.drawn>0,'rajzolt '+r.drawn);
  const z=fall(null);eq(z.B.st.emit,0,'fék nélkül nincs szikra');
  const g=boot(),B=g.sb.BFX;g.sb.NET.bkP=5e7;g.sb.NET.falling=false;g.sb.ARM.e=1;g.sb.ARM.pn=4;eq(B.emit(.1,{K:10,rx:0,ry:0,cx:0,cy:0}),0,'nem zuhan: nincs')});
-t('Nyugodt kép: a szikrák 30%-a, villódzás nélkül; az ABS-felvillanás is elmarad; zero-GC',()=>{
+t('v7.25.2: a szikrák száma egyféle (nincs Nyugodt kép); „kevesebb mozgás” mellett villódzás és ABS-felvillanás nélkül; zero-GC',()=>{
  const g=boot(),B=g.sb.BFX,N=g.sb.NET,A=g.sb.ARM,V={K:10,rx:0,ry:0,cx:0,cy:0};N.falling=true;N.vz=30;N.bkP=3.2e7;A.e=1;A.pn=4;
- B.clear();B.st.emit=0;for(let i=0;i<100;i++)B.emit(.01,V);const full=B.st.emit;g.sb.CALM.v=true;B.clear();B.st.emit=0;for(let i=0;i<100;i++)B.emit(.01,V);const calm=B.st.emit;
- ok(full>=100&&Math.abs(calm/full-.3)<.03,'30%: '+calm+' / '+full);
- const src=B.world.toString();ok(/if\(!calm\)a\*=/.test(src),'villódzás csak Nyugodt kép nélkül');ok(!/Math\.random/.test(src),'a rajzban nincs véletlen (villódzás a magból)');
- ok(rd('js/brakearms.js').includes("!(W.CALM&&CALM.on())/* v7.24 D"),'ABS-felvillanás Nyugodt képnél nincs');
+ B.clear();B.st.emit=0;for(let i=0;i<100;i++)B.emit(.01,V);const full=B.st.emit;const nr=g.sb.NAT.reduced;g.sb.NAT.reduced=()=>true;ok(B.calm(),'követi a telefont');B.clear();B.st.emit=0;for(let i=0;i<100;i++)B.emit(.01,V);const rm=B.st.emit;g.sb.NAT.reduced=nr;
+ ok(full>=100&&Math.abs(rm-full)<=2,'egyféle szikraszám: '+rm+' / '+full);eq(g.sb.FXDATA.BK.CALM_K,undefined);
+ const src=B.world.toString();ok(/if\(!calm\)a\*=/.test(src)&&/calm\(\)\{return !!\(W\.NAT&&NAT\.reduced&&NAT\.reduced\(\)\)\}/.test(rd('js/brakefx.js')),'villódzás csak „kevesebb mozgás” nélkül');ok(!/Math\.random/.test(src),'a rajzban nincs véletlen (villódzás a magból)');
+ ok(rd('js/brakearms.js').includes("&&!(W.NAT&&NAT.reduced&&NAT.reduced())/* v7.25.2"),'ABS-felvillanás „kevesebb mozgás” mellett nincs');
  noGC(B.emit.toString(),'BFX.emit');noGC(B.step.toString(),'BFX.step');noGC(src,'BFX.world');
  const ix=rd('index.html');ok(ix.indexOf('src="js/brakearms.js"')<ix.indexOf('src="js/brakefx.js"')&&ix.indexOf('src="js/brakefx.js"')<ix.indexOf('src="js/gfxfx.js"'),'a karok után, a Pixi-ürítés előtt');ok(rd('sw.js').includes("'js/brakefx.js'"))});
 group('Z134) v7.24 C: oldalmaró lapát – húrhelyzet, kimart sáv, a farok nem ütközik kőzetnek, lassabb kanyar kemény kőzetben, ingyenes alapszint');
@@ -145,7 +145,7 @@ t('kimart sáv a járatlistában: a 6. elem (1) jelzi, a fúrt fej-szakasz elé 
 t('a lapát határánál keményebb kőzet: lassabb, de befejezi (61 m, 5 MPa, 2 MPa-ra vett határ: k = 0,4); a határon belül teljes sebesség; Nyugodt kép halkabb, kevesebb szikra',()=>{
  const a=gturn(['D','R'],61,{lim:2}),b=gturn(['D','R'],61,{});near(a.minK,.4,1e-9,'k = 2/5');eq(b.minK,1,'teljes sebesség');ok(a.t>b.t,'lassabb: '+a.t+' > '+b.t);ok(!a.P.on&&!a.A.pl,'befejezte');eq(a.bad,0,'a test lassan is a járatban');
  const g=boot(),S=g.T.S,P=g.sb.PDL;S.depth=500;P.on=true;P.nb=1;P.B[4]=0;P.s=1;P.sOut=99;P.n=0;ok(g.sb.PDLG.k(P.lim(),80,g.sb.PDLDATA.MIN_K)===.75,'500 m-en (80 MPa) a 0. szint 0,75-ös');
- const src=rd('js/paddle.js');ok(src.includes('D.SPARK_HZ*(calm?D.CALM_K:1)')&&src.includes('vk=calm?.5:1'),'Nyugodt kép: 30% szikra, halkabb')});
+ const src=rd('js/paddle.js');ok(!/CALM|calm/.test(src)&&g.sb.PDLDATA.CALM_K===undefined,'v7.25.2: egyféle szikra és hang (nincs Nyugodt kép)')});
 t('zuhanáskor a fék az elsőbb (a lapát visszahúzódik); felszíni merülő ívnél nincs lapát; alapszint ingyenes, régi mentésben 0; Műhely-kártya HU/EN; vásárlás; zero-GC; bekötés',()=>{
  const g=boot(),sb=g.sb,P=sb.PDL,S=g.T.S;eq(P.lv(),0,'régi / új mentés: 0. szint');P.on=true;P.o=1;sb.NET.falling=true;P.step(.016);ok(!P.on,'zuhanás: vége');P.frame(.2);ok(P.o<.01,'azonnal visszahúzódik');sb.NET.falling=false;
  const pl={legs:[['R',3],['D',3]],i:0,rem:3,tgt:'D',cur:'R'};S.depth=1;S.x=0;ok(!P.begin(pl),'merülő ív (felszín közelében): nincs lapát');
@@ -178,7 +178,7 @@ t('HU/EN címtábla és felirat; a fejlesztés felvillantja a csoportot (Nyugodt
  const g=boot(),BP=g.sb.BP;let h=BP.html();ok(h.includes('M.E.D.V.E. // MŰSZAKI ÁTTEKINTÉS')&&h.includes('Fejlettség')&&h.includes('A gép szerkezeti rajza'));
  const e=boot({store:{du_lang:'en'}});h=e.sb.BP.html();ok(h.includes('M.E.D.V.E. // TECHNICAL OVERVIEW')&&h.includes('Progress')&&h.includes('Machine structure drawing'),'angol');
  const S=g.T.S;S.cash=1e9;S.depth=0;S.x=0;BP.sel='t';const u=S.u.t;BP.buy();eq(S.u.t,u+1,'fejlesztés');eq(g.sb.BPD.flashK,'t');ok(g.sb.BPD.flash>0);
- const src=rd('js/bpdraw.js');ok(src.includes("calm=!!(W.CALM&&CALM.on())")&&src.includes('!calm&&BPD.flash'),'Nyugodt kép: nincs felvillanás');ok(rd('js/calm.js').includes("'bpdFl'"),'PULSE lista');
+ const src=rd('js/bpdraw.js');ok(src.includes("const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced())")&&src.includes('!calm&&BPD.flash'),'kevesebb mozgás: nincs felvillanás');ok(rd('js/appshell.js').includes("'bpdFl'"),'PULSE lista');
  ok(rd('index.html').includes('<script src="data/workshop.js"></script><script src="js/bpdraw.js"></script><script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/workshop.js','js/bpdraw.js','data/wscards.js','js/blueprint.js'"));
  ok(!/requestAnimationFrame|setInterval/.test(src),'nem fut a fő ciklusban')});
 };

@@ -15,6 +15,8 @@ function boot(o={}){
  const sb={document:doc,localStorage:ls,navigator:{hardwareConcurrency:8,deviceMemory:8},devicePixelRatio:o.dpr||1,AudioContext:function(){return P()},requestAnimationFrame(){},setInterval(){return 0},
   setTimeout(f){sb.__timers.push(f);return sb.__timers.length},clearTimeout(){},addEventListener(){},location:{href:'',reload(){sb.__reloaded=1}},confirm:()=>true,
   __timers:[],__now:o.now||1.7e12,URL:{createObjectURL:()=>'blob:x',revokeObjectURL(){}},Blob:function(){},FileReader:function(){},console};
+ /* v7.25.2: o.rm = a telefon „kevesebb mozgás” beállítása (élő MediaQueryList-csonk: sb.__rmq.matches futás közben állítható) */
+ if('rm' in o){sb.__rmq={matches:!!o.rm,addEventListener(){}};sb.matchMedia=q=>/reduced-motion/.test(q)?sb.__rmq:{matches:false,addEventListener(){}}}
  sb.window=sb;vm.createContext(sb);vm.runInContext('Date.now=()=>__now',sb);
  const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),re=/<script(?:\s+src="([^"]+)")?\s*>([\s\S]*?)<\/script>/g;let m;
  while(m=re.exec(html)){if(m[1]&&o.skip&&o.skip.includes(m[1]))continue;vm.runInContext(m[1]?fs.readFileSync(path.join(ROOT,m[1]),'utf8'):m[2],sb,{filename:m[1]||'index.html'})}

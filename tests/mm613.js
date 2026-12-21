@@ -37,7 +37,7 @@ t('menü-markup: koppintható radar/plakett profil-jelvénnyel, rézcső-logó, 
  ok(/class="m3pipe"/.test(h)&&/class="m3plq"/.test(h));eq((h.match(/class="m3lk [lr]"/g)||[]).length,2);ok(!/class="m3drl"/.test(h),'v7.16: az „Út a magig” sáv kikerült a főmenüből (tulajdonosi döntés)');
  ok(/class="[^"]*\bm3fb m3fu pr"[^>]*onclick="upd\(\)"/.test(h));ok(/class="m3fv"[^>]*>VERZIÓ:<b>v\d+\.\d+[^<]*• Core Quest<\/b>/.test(h),'verzió a VER-ből');ok(/m3fs pr" onclick="share\(\)"/.test(h));
  ok(!/m3dot/.test(h),'nincs frissítés → nincs pötty');M.upd=true;const h2=M.html();ok(/m3fu pr up"/.test(h2)&&/class="m3dot"/.test(h2),'frissítésnél pulzáló keret + pötty');M.upd=false;
- const P=rd('js/calm.js');ok(/'m3upd'/.test(P)&&/'m3dot'/.test(P),'Nyugodt kép megállítja')});
+ const P=rd('js/appshell.js');ok(/'m3upd'/.test(P)&&/'m3dot'/.test(P),'kevesebb mozgás megállítja')});
 t('fúrógép-ikon helye: 0–100 % közé szorítva, rossz bemenetre 0',()=>{const H=boot().sb.MMHD;eq(H.pos(0),0);eq(H.pos(100),100);eq(H.pos(150),100);eq(H.pos(-3),0);eq(H.pos(NaN),0);eq(H.pos('42.5'),42.5);eq(H.pos(Infinity),0)});
 t('téma-adat: sárgaréz #D4A359, befagyasztott; fájl az index.html-ben és a gyorsítótárban',()=>{const D=boot().sb.THEMEDATA.HMM;ok(Object.isFrozen(D));eq(D.BRASS,'#D4A359');ok(D.DUST_LOW<D.DUST&&D.EMBER_LOW<D.EMBER&&D.STEAM_LOW<=D.STEAM);
  const h=rd('index.html'),s=rd('sw.js');ok(h.indexOf('js/mm2.js')<h.indexOf('js/mmhd.js'));ok(/'js\/mmhd\.js'/.test(s))});

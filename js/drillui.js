@@ -182,7 +182,7 @@ function g2arc(x,G,r,s,v0,v1){const a=g2an(s,v0),b=g2an(s,v1);x.beginPath();x.ar
 // Kettős műszer (újradizájn F3): bronz tok szegecsekkel, pergamen számlap tustinta skálával, kúpos mutató, üveg-csillanás.
 // Minden statikus réteg (tok, számlap, skála, felirat; illetve agy + üveg) méretenként egyszer készül el, gyorsítótárból
 // rajzolódik; a képkockánként futó ág csak a mutatót, a lámpát és az értéket rajzolja – objektum- és szöveg-allokáció nélkül.
-// A színek a ui/tokens.css tokenjeiből jönnek (a felület újraépítésekor olvasva). Nyugodt képben nincs csillanás és lámpa-izzás.
+// A színek a ui/tokens.css tokenjeiből jönnek (a felület újraépítésekor olvasva).
 const FN=[],FNL='700 11px "JetBrains Mono",ui-monospace,monospace';for(let i=0;i<=2;i++)FN[i]='700 '+(11+i*.5)+'px "JetBrains Mono",ui-monospace,monospace';
 const PAL={};
 function tok(n,f){try{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f}catch(e){return f}}
@@ -216,9 +216,9 @@ function gFace2(da,db,w,h,dp){const c=document.createElement('canvas');c.width=M
  x.strokeStyle=PAL.b7;x.beginPath();x.moveTo(G.px+.5,G.py+7);x.lineTo(G.px+.5,h-7);x.stroke();
  return c}
 // fedőréteg: mutatóagy (sárgaréz) és – ha nincs nyugodt kép – üveg-csillanás a számlap bal felső részén
-function gGlass2(w,h,dp,calm){const c=document.createElement('canvas');c.width=Math.round(w*dp);c.height=Math.round(h*dp);const x=c.getContext('2d');if(!x)return c;x.scale(dp,dp);
+function gGlass2(w,h,dp){const c=document.createElement('canvas');c.width=Math.round(w*dp);c.height=Math.round(h*dp);const x=c.getContext('2d');if(!x)return c;x.scale(dp,dp);
  const G=g2Geo(w,h),RW=G.R+5;
- if(!calm){x.save();x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.clip();
+ {x.save();x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.clip();
   let g=x.createLinearGradient(G.px-RW,G.py-RW,G.px+RW*.2,G.py-RW*.1);g.addColorStop(0,'rgba(255,255,255,.42)');g.addColorStop(.5,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=g;x.beginPath();x.ellipse(G.px-RW*.35,G.py-RW*.72,RW*.85,RW*.32,-.38,0,TAU);x.fill();
   x.globalAlpha=.18;x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.arc(G.px,G.py,RW-2.5,Math.PI*1.08,Math.PI*1.42);x.stroke();x.restore()}
@@ -231,8 +231,8 @@ function needle2(x,G,a,len,col){const ca=Math.cos(a),sa=Math.sin(a),tl=len*.2,bw
   x.moveTo(G.px+ox+ca*len,G.py+oy+sa*len);x.lineTo(G.px+ox-sa*bw,G.py+oy+ca*bw);x.lineTo(G.px+ox-ca*tl-sa*bw*1.3,G.py+oy-sa*tl+ca*bw*1.3);
   x.lineTo(G.px+ox-ca*tl+sa*bw*1.3,G.py+oy-sa*tl-ca*bw*1.3);x.lineTo(G.px+ox+sa*bw,G.py+oy-ca*bw);x.closePath();x.fill()}}
 function gDraw2(cv,da,db,va,vb,oa,ob,force){const r=cv.getBoundingClientRect();if(!(r.width>4&&r.height>4))return;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=r.width,h=r.height,W2=Math.round(w*dp),H2=Math.round(h*dp);
- const calm=!!(W.CALM&&CALM.on()),fid=da.k+'|'+db.k,fk=fid+':'+W2+'x'+H2+':'+(EN()?1:0)+(calm?'c':'');if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;force=true}
- if(!GD.face[fid]||GD.face[fid].k!==fk){GD.face[fid]={k:fk,c:gFace2(da,db,w,h,dp),g:gGlass2(w,h,dp,calm)};force=true}
+ const fid=da.k+'|'+db.k,fk=fid+':'+W2+'x'+H2+':'+(EN()?1:0);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;force=true}
+ if(!GD.face[fid]||GD.face[fid].k!==fk){GD.face[fid]={k:fk,c:gFace2(da,db,w,h,dp),g:gGlass2(w,h,dp)};force=true}
  const key=va.toFixed(3)+'|'+vb.toFixed(3)+'|'+oa.t+'|'+oa.s+'|'+ob.t+'|'+ob.s;if(!force&&GD.key[fid]===key)return;GD.key[fid]=key;
  const x=cv.getContext('2d');if(!x)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W2,H2);x.drawImage(GD.face[fid].c,0,0);x.setTransform(dp,0,0,dp,0,0);
  const G=g2Geo(w,h);
@@ -240,7 +240,7 @@ function gDraw2(cv,da,db,va,vb,oa,ob,force){const r=cv.getBoundingClientRect();i
   needle2(x,G,a,G.R-2,o.s>=2?PAL.rd:PAL.ink);
   // állapotlámpa a saját felső sarkában (nyugodt képben izzás nélkül)
   const lc=o.s>=2?PAL.rd:o.s===1?PAL.am:PAL.ok,lx=s?w-11:11;x.fillStyle=PAL.ink;x.beginPath();x.arc(lx,11,4.4,0,TAU);x.fill();
-  x.fillStyle=lc;if(!calm){x.shadowColor=lc;x.shadowBlur=5}x.beginPath();x.arc(lx,11,3.2,0,TAU);x.fill();x.shadowBlur=0;
+  x.fillStyle=lc;x.shadowColor=lc;x.shadowBlur=5;x.beginPath();x.arc(lx,11,3.2,0,TAU);x.fill();x.shadowBlur=0;
   // érték a saját fél alján: 11–12px, keskenyebb helyen vízszintesen sűrítve (maxWidth), nem kisebb betűvel
   x.font=FN[w<100?0:2];x.fillStyle=o.s>=2?PAL.rd:o.s===1?PAL.am:PAL.p2;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(o.t,G.px+(s?1:-1)*w/4+(s?-2:2),h-7,w/2-14)}
  x.setTransform(1,0,0,1,0,0);x.drawImage(GD.face[fid].g,0,0)}

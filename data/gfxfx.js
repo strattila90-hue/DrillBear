@@ -24,7 +24,6 @@ W.FXDATA=F({
   P0_W:1e5,                  // ez alatt a súrlódási teljesítmény alatt nincs szikra (W)
   DEC:2.5,                   // ennyi nagyságrend a teljes erősségig (1e5 W -> ~3e7 W)
   RATE:110,                  // szikra/s teljes erősségnél, az összes betét együtt
-  CALM_K:.3,                 // Nyugodt képnél a szikrák ennyied része
   E_MIN:.6,                  // a kitámasztó nyitottsága, amelytől a betét a falon van
   V_MIN:1,                   // ennél lassabb zuhanásnál nincs szikra (m/s)
   LIFE0:.25, LIFE1:.75,      // élettartam (s)
@@ -35,7 +34,7 @@ W.FXDATA=F({
   W_M:.035,                  // a szikracsík vastagsága (m)
   TRAIL_S:.035,              // a csík hossza: a képernyőhöz mért sebesség ennyi másodpercnyi útja
   EMB:.55,                   // az élet ennyied részétől kihűlő parázs
-  FLK:.35,                   // villódzás mélysége (Nyugodt képnél 0)
+  FLK:.35,                   // villódzás mélysége („kevesebb mozgás” beállításnál 0)
   RAMP:16                    // a C2D színlépcsők száma
  }
 });

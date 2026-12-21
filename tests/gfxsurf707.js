@@ -77,7 +77,7 @@ t('égbolt-menet: egy render + egy beillesztés; sOn; a hegy/erdő csempe a C2D 
  for(const ch of [16,8,0]){const c=S.mix(S.lc[1][0],S.lc[1][1],1),want=Math.round((c>>ch&255)*D.GAIN.ridge);eq((T.tint>>ch&255)+(U.visible?(U.tint>>ch&255):0),Math.min(510,want),'alap + emelő = a teljes erősítés')}near(T.tilePosition.x,-S.md(37.5*10*C.PF[1],D.SIZE.ridge[0]*k),1e-9,'parallaxis');
  eq(S.ly[0].tileScale.x<0,true,'a távoli gerinc tükrözve');ok(S.ly.every(l=>Number.isFinite(l.tint)&&l.tint>=0&&l.tint<=0xffffff),'tint');
  const c0=S.cs[0].x;S.sky(r.V({rx:37.5,dt:.05}));ok(S.cs[0].x!==c0,'sodródik');
- r.sb.CALM.on=()=>true;const c1=S.cs[0].x;S.sky(r.V({rx:37.5,dt:.05}));eq(S.cs[0].x,c1,'Nyugodt kép: áll');
+ const c1=S.cs[0].x;S.sky(r.V({rx:37.5,dt:.05}));ok(S.cs[0].x!==c1,'v7.25.2: mindig sodródik (nincs Nyugodt kép)');
  S.moon(200,100,12);S.sky(r.V({day:0}));eq(S.moonS.visible,true);eq(S.moonS.x,200);eq(S.moonS.width,24);eq(S.moonM.scale.x,12,'a sarló-maszk a holddal');S.sky(r.V({day:0}));eq(S.moonS.visible,false,'a jelzés képkockánként törlődik');
  const p=S.moonM.children;void p;ok(S.cs.every(c=>c.alpha>0&&c.alpha<=1));r.G.state='off';eq(S.sky(r.V()),false);eq(S.sOn,false,'Pixi nélkül a C2D rajzol')});
 
@@ -126,8 +126,8 @@ t('adatok: fagyasztott GDDATA/GTDATA; acél garatos kocsi és nagysebességű mo
  eq(DD.WHEELS[6].length,8,'4 tengely');for(let i=0;i<8;i+=2){ok(DD.WHEELS[6][i]>0&&DD.WHEELS[6][i]<1);ok(DD.WHEELS[6][i+1]>.1&&DD.WHEELS[6][i+1]<1)}
  eq(DD.WAG_WHEELS.length,4);ok(DD.MACH_K>=.85&&DD.MACH_K<=.9,'mach3 10–15%-kal kisebb');
  for(let k=0;k<3;k++)ok(((DD.WHEEL_TINT>>(k*8))&255)>=0x90,'a kerék-tint nem sötétít túl');
- ok(DD.LAMP_GAIN>1&&DD.LAMP_GAIN<=1.5,'lámpafény: erősebb, de nem ég ki');ok(DD.CALM_GLOW>0&&DD.CALM_GLOW<1,'Nyugodt képben gyengébb');ok(DD.HOLD_MS>0&&DD.HOLD_MS<=3000);
- ok(TD.GLOW.CALM_K>0&&TD.GLOW.CALM_K<1&&TD.GLOW.LIT_A<.6&&TD.GLOW.DIM_A<TD.GLOW.LIT_A,'ablakfény: mérsékelt, Nyugodt képben gyengébb');ok(TD.GLOW.MAX>=16)});
+ ok(DD.LAMP_GAIN>1&&DD.LAMP_GAIN<=1.5,'lámpafény: erősebb, de nem ég ki');eq(DD.CALM_GLOW,undefined,'v7.25.2: Nyugodt kép megszűnt');ok(DD.HOLD_MS>0&&DD.HOLD_MS<=3000);
+ ok(TD.GLOW.CALM_K===undefined&&TD.GLOW.LIT_A<.6&&TD.GLOW.DIM_A<TD.GLOW.LIT_A,'ablakfény: mérsékelt');ok(TD.GLOW.MAX>=16)});
 t('fájlok: az új modulok az index.html-ben és az sw.js gyorsítótárában; a fa- és tetőcsempe a felszíni listában (a depó nem tölti)',()=>{
  const ix=rd('index.html'),sw=rd('sw.js');for(const f of ['data/gfxdepot.js','js/gfxdepot.js','data/gfxsite.js','js/gfxsite.js']){ok(ix.includes('src="'+f+'"'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  ok(ix.indexOf('js/gfxbase.js')<ix.indexOf('js/gfxsite.js'),'a GSITE a GBASE után');const D=T.GSDATA;eq(D.FILES.wood,'bld_wood.png');eq(D.FILES.roof,'bld_roof.png');ok(!DD.FILES.wood&&!DD.FILES.roof)});
@@ -153,7 +153,7 @@ t('oldalnézeti sütés: labor, portáldaru és fúrótorony egyszer sül, kétn
 t('éjjeli ablakfény: külön ADD-sprite-ok a sütött ablakok fölött; Nyugodt képben gyengébb; lámpaváltáskor a labor újrasül; nappal kikapcsol',()=>{
  const r=rig(),S=r.S,B=r.B,G=r.sb.GSITE;r.sb.SRF.lv=k=>k==='lab'?2:1;let lit=true;r.sb.SRF.on=()=>lit;r.loadAll();
  B.ground(r.x,r.V({day:0}),false);const n=G.st.glow;ok(n>=6&&n<=TD.GLOW.MAX,'ablakfény: '+n);ok(G.gl.every(q=>q.blendMode===r.P.BLEND_MODES.ADD));
- const a0=G.gl[0].alpha;ok(a0>0&&a0<=TD.GLOW.LIT_A);r.sb.CALM.v=true;B.ground(r.x,r.V({day:0}),false);near(G.gl[0].alpha,a0*TD.GLOW.CALM_K,1e-9,'Nyugodt kép');r.sb.CALM.v=false;
+ const a0=G.gl[0].alpha;ok(a0>0&&a0<=TD.GLOW.LIT_A);B.ground(r.x,r.V({day:0}),false);near(G.gl[0].alpha,a0,1e-9,'egyféle fény (nincs Nyugodt kép)');
  const b0=S.st.bake;lit=false;B.ground(r.x,r.V({day:0}),false);ok(S.st.bake>b0,'lámpák le: újrasül');ok(G.gl[0].alpha<a0,'leoltva halványabb');
  B.ground(r.x,r.V({day:1}),false);eq(G.st.glow,0,'nappal nincs');ok(G.gl.every(q=>!q.visible))});
 t('depó újranyitása a felszabadítás után: a legutóbbi kép marad (legfeljebb HOLD_MS), nincs Canvas2D-villanás; felépítés és sütés külön képkockán',()=>{

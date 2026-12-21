@@ -96,7 +96,7 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 /* v7.16 (tulajdonosi döntés): tiszta vezérlőhíd – a kerek eszközgombok sora (eszközök, film, vezérlőhíd, kijelzők, fúróállomás, világítás, tanterem) nem jelenik meg */
 #tlB,#cinBtn,#ckBtn,#pnBtn,#rgBtn,#lgBtn,#lecBtn{display:none!important}
 /* v7.16 (tulajdonosi döntés): a kazánpanel helyett egy jelzőgomb a műszerfal felső szélén. Csendes, ha minden rendben;
-   jelzés (kzN) és riasztás (kzA) színnel; a villogás a Nyugodt képben kikapcsol (calm.js PULSE: kzBk), a szín marad. */
+   jelzés (kzN) és riasztás (kzA) színnel; a villogás „kevesebb mozgás” mellett kikapcsol (appshell.js NAT.PULSE: kzBk), a szín marad. */
 .cdk .kzBt{position:absolute;top:calc(var(--sp-1) * -1);right:68px;z-index:3;height:20px;min-height:0;min-width:0;padding:0 var(--sp-2);gap:var(--sp-1);border-radius:var(--radius-sm);font:700 var(--text-2xs)/1 var(--hd-font);white-space:nowrap;opacity:.7;letter-spacing:.02em}
 .cdk .kzBt .icn{font-size:var(--text-2xs)}
 .cdk .kzBt.on{opacity:1;border-color:var(--accent)}

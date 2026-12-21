@@ -22,8 +22,7 @@ W.PDLDATA=F({
  PISTON_D_M:.12,    // a toló henger átmérője
  MIN_K:.15,         // keményebb kőzetben a kanyar legfeljebb erre lassul, de nem áll meg
  GRIND_S:.28,       // a marás sivításának ismétlése (s)
- SPARK_HZ:38,       // szikra/s a marófejnél teljes erővel (Nyugodt képnél CALM_K része)
- CALM_K:.3,
+ SPARK_HZ:38,       // szikra/s a marófejnél teljes erővel
  /* szintek: [név HU, név EN, kőzethatár MPa, névleges nyomás MPa, ár] – a 0. szint mindenkinek ingyenes, régi mentésben is ez */
  LV:[
   ['Alap hidraulikus lapát','Basic hydraulic paddle',60,12,0],

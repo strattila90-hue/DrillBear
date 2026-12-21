@@ -58,10 +58,8 @@ W.GDDATA=F({
  // munkások: iso_worker 8 × 2 cella (64×128), talppont (32,120); 0. sor felénk (balra-le), 1. sor tőlünk (jobbra-fel), a másik két átló tükrözve
  WK_CELL:F([64,128]),WK_FOOT:F([32,120]),WK_H:1.9,WK_PX:64,WK_FR:8,WK_FPS:9,
  WK_SH_A:.26,WK_SH_K:.55,WK_SH_SKEW:-1.1,// vetett árnyék: átlátszóság, a hossz a figura magasságához, ferdeség (rad; a fény balról-felülről)
- // fények és Nyugodt kép
+ // fények
  LAMP_GAIN:1.3,                // éjjel a lámpaoszlop-sprite (festett, nem világító lámpatest) fényét ennyivel erősebbre vesszük a C2D-s szinthez
  LAMP_HEAD:F([3.7,.9,.45]),    // a lámpatest saját derengése: magasság (m), sugár (m), erősség
- CALM_GLOW:.65,                // Nyugodt képben a többlet-fény ennyiszerese
- CALM_RATE:0                   // Nyugodt képben a szalag és a kerekek animációja áll
-});
+  });
 })(typeof window!=='undefined'?window:globalThis);

@@ -61,7 +61,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
     if(hot>.3){const g=PT(0,bt*.5);x.fillStyle=hotGlow(hot);x.beginPath();x.arc(g[0],g[1],pxm(.6,K),0,TAU);x.fill()}
     // blokkolásgátló: a betét felvillan a nyomáscsúcson
     {const pc=ARM.pn*6,g=PT(0,bt+.08),P=ARM.PC;if(pc<P.length){P[pc]=g[0];P[pc+1]=g[1];P[pc+2]=OUT[0];P[pc+3]=OUT[1];P[pc+4]=AX[0];P[pc+5]=AX[1];ARM.pn++}}// v7.24 D: a szikrák innen indulnak
-    if(ab>.85&&n&&n.vz>8&&!(W.CALM&&CALM.on())/* v7.24 D: Nyugodt képnél nincs felvillanás */){const g=PT(0,bt+.05);x.fillStyle='rgba(255,220,140,.6)';x.beginPath();x.arc(g[0],g[1],pxm(.14,K),0,TAU);x.fill()}
+    if(ab>.85&&n&&n.vz>8&&!(W.NAT&&NAT.reduced&&NAT.reduced())/* v7.25.2: „kevesebb mozgás” (telefon) mellett nincs felvillanás */){const g=PT(0,bt+.05);x.fillStyle='rgba(255,220,140,.6)';x.beginPath();x.arc(g[0],g[1],pxm(.14,K),0,TAU);x.fill()}
     ARM.pin(x,p,pxm(.06,K));ARM.pin(x,h,pxm(.08,K))}}
   x.restore()}};
 // ---- zero-GC segédek (v7.05) ----

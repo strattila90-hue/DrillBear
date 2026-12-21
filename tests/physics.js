@@ -136,19 +136,18 @@ group('Z36) v5.93: audit, Nyugodt kép, fülekre bontott beállítások, csendes
 t('audit: álló gépnél a WOB-sor stick-slip jelzője nem világít (a legutóbbi érték ellenére)',()=>{const g=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},120),X=g.sb,S=g.T.S,D=X.document,E={},el=id=>E[id]||(E[id]={id,className:'',textContent:'',title:'',value:'',style:{}});
  const gi=D.getElementById;D.getElementById=el;try{ok(X.SSL.last.a>0,'fúrás közben van elakadás');X.WOB.upd(false);ok(/sl[12]/.test(E.dWb.className),'fúrás közben jelez: '+E.dWb.className);
   S.st='idle';S.mode='';X.SSL.last.a=1;X.WOB.upd(false);ok(!/sl[12]/.test(E.dWb.className),'álló gépnél nem: '+E.dWb.className);eq(E.dWbSI.style.height,'0%')}finally{D.getElementById=gi}});
-t('Nyugodt kép: eszköz-szintű kapcsoló (du_calm, nem a mentésben), a „kevesebb mozgás” ágak követik; alapból ki',()=>{const g=boot(),X=g.sb,S=g.T.S;ok(X.CALM);eq(X.CALM.on(),false);
- X.CALM.set(true);eq(X.CALM.on(),true,'be');eq(g.store.du_calm,'1');ok(!('calm' in S.set),'a mentés változatlan');g.frames(70,1000/60);if(X.NAT&&X.NAT.reduced)eq(X.NAT.reduced(),true,'NAT.reduced');
- ok(/CALM\.set/.test(X.CALM.setHTML())&&/checked/.test(X.CALM.setHTML()));const h=boot({store:{du_calm:'1'}});eq(h.sb.CALM.on(),true,'újraindítás után');h.sb.CALM.set(false);eq(h.store.du_calm,'0');eq(h.sb.CALM.on(),false);
- eq(boot({store:{du_calm:'x'}}).sb.CALM.on(),false,'hibás érték = ki');
- const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/calm.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/calm.js'"))});
+t('v7.25.2: a Nyugodt kép megszűnt – nincs kapcsoló, a régi du_calm kulcs törlődik; villogás és rázkódás a telefon „kevesebb mozgás” beállítását követi',()=>{
+ const g=boot({store:{du_calm:'1'}}),X=g.sb;eq(X.CALM,undefined,'nincs CALM');ok(!('du_calm' in g.store),'a régi kulcs törölve');eq(X.NAT.reduced(),false,'rendszerbeállítás nélkül ki');g.frames(70,1000/60);
+ const r=boot({rm:true});eq(r.sb.NAT.reduced(),true,'telefon: kevesebb mozgás');r.sb.__rmq.matches=false;eq(r.sb.NAT.reduced(),false,'élőben követi');
+ const fs=require('fs');ok(!fs.existsSync(__dirname+'/../js/calm.js'));ok(!fs.readFileSync(__dirname+'/../index.html','utf8').includes('js/calm.js'));ok(!fs.readFileSync(__dirname+'/../sw.js','utf8').includes('js/calm.js'))});
 t('beállítások (v5.93): fülek, minden vezérlő pontosan egyszer, a Sandbox nem a Nyelv alatt; a fülváltó és a háttér-vászon',()=>{const g=boot({menu:true}),X=g.sb,vm=require('vm'),raw=vm.runInContext('setBody()',g.sb),h=X.MNU.set(raw);
  ok(/class="mset v2"/.test(h)&&/class="mtabs"/.test(h));const tabs=(h.match(/role="tab"/g)||[]).length,secs=(h.match(/class="msec/g)||[]).length;ok(tabs>=6&&tabs===secs,'fülek: '+tabs+'/'+secs);eq((h.match(/class="msec on"/g)||[]).length,1);
- for(const k of['S.set.vol','S.set.mus','S.set.sc','S.set.auto','S.set.abk','S.set.fcl','S.set.tnl','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.rl','S.set.hap','DIAG.show','TUT.start','ERRLOG.send','S.set.dbg','Gov.setMode','expSave','impSave','I18N.set','SBX.enter',"MOB.set('uiz'","MOB.set('fps'",'CALM.set'])eq(h.split(k).length-1,raw.split(k).length-1,'egyszer: '+k);
+ for(const k of['S.set.vol','S.set.mus','S.set.sc','S.set.auto','S.set.abk','S.set.fcl','S.set.tnl','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.hap','DIAG.show','TUT.start','ERRLOG.send','S.set.dbg','Gov.setMode','expSave','impSave','I18N.set','SBX.enter',"MOB.set('uiz'","MOB.set('fps'"])eq(h.split(k).length-1,raw.split(k).length-1,'egyszer: '+k);
  const lang=h.slice(h.indexOf('data-p="4"'));ok(!/SBX\.enter/.test(lang.slice(0,lang.indexOf('</section>'))),'a Sandbox nem a Nyelv fülön');
  ok(!/Egyéb|Other/.test(h),'nincs besorolatlan elem');const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/sub=='set'\?'':'<canvas id="mc"><\/canvas>'/.test(src),'a beállítások mögött nincs élő vászon')});
 t('vízbetörés: a jelenség (hűtés, ellenállás) megmarad, csak a szöveges riasztás és a sáv tűnt el',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),c=fs.readFileSync(__dirname+'/../js/cutscene.js','utf8');
  ok(!/add\('water'/.test(d));ok(!/on\('drv\.water'/.test(c));const X=boot().sb;ok(typeof X.DRV.waterAt==='function')});
-t('bloom (v5.93): képkockánként frissül, nincs 3 képkockás lépcső és tárolt nagy kép',()=>{const r=require('fs').readFileSync(__dirname+'/../js/realism.js','utf8');ok(!/RZ\.bn/.test(r)&&!/RZ\.big/.test(r))});
+t('bloom (v5.93 -> v7.25.2): az élethű réteg (js/realism.js) az Élethű effektekkel megszűnt – nincs tárolt nagy kép sem',()=>{ok(!require('fs').existsSync(__dirname+'/../js/realism.js'));eq(boot().sb.RZ,undefined)});
 
 group('Z37) v5.94: kompakt játékképernyő és raktár-jelző');
 t('raktár-jelző: telítettség és színküszöbök (70% / 90%), felirat; üres és túltöltött raktér is véges',()=>{const g=boot(),X=g.sb,S=g.T.S,C=X.CG;ok(C);

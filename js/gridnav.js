@@ -23,7 +23,6 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
  piv:0,pu:0,pf:0,pt:0,tp:0,
  on(){try{return !!W.GRID&&!!GD()&&S.set.grid!==0}catch(e){return false}},
  gv(){try{return S.set.gridv===1}catch(e){return false}},
- calm(){try{return !!(W.CALM&&CALM.on&&CALM.on())}catch(e){return false}},
  // a js/arc.js rács-ága kérdezi: a következő ív kényszerített sugara (0: a helyzet szerinti)
  takeR(){const r=GRN.R;GRN.R=0;return r},
  cancel(){GRN.act=0;GRN.stage=ST_NONE;GRN.nB=0;GRN.R=0;GRN.issued=0},
@@ -60,10 +59,10 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
   GRN.tp+=dt*g.TRK_V*sp*(GRN.pt>GRN.pf?1:-1);if(u>=1){GRN.piv=0;return GRN.pt}return GRN.pf+(GRN.pt-GRN.pf)*s},
  // por és kő a lánctalpak alól fordulás közben (a hívó: index.html, a meglévő fordulási por helyén); a két talp ellentétes irányba szór
  dc:'',
- dust(pr,lw,rx,ry,cx,cy,K,dt){if(!W.PP||!GRN.piv)return;if(!GRN.dc){try{GRN.dc=hexRgb(mix(layer(Math.max(ry,0))[4],'#d8c8b0',.5))}catch(e){GRN.dc='176,152,120'}}const col=GRN.dc;const g=GD(),hz=g.DUST_HZ*(GRN.calm()?.5:1);if(Math.random()>=dt*hz)return;
+ dust(pr,lw,rx,ry,cx,cy,K,dt){if(!W.PP||!GRN.piv)return;if(!GRN.dc){try{GRN.dc=hexRgb(mix(layer(Math.max(ry,0))[4],'#d8c8b0',.5))}catch(e){GRN.dc='176,152,120'}}const col=GRN.dc;const g=GD(),hz=g.DUST_HZ;if(Math.random()>=dt*hz)return;
   const fr=Math.random()<.5,q=lw(fr?-4.2-Math.random()*1.6:-10.2-Math.random()*1.6,2.0),vx=(fr?1:-1)*(GRN.pt>GRN.pf?1:-1)*(1.2+Math.random()*1.6);
   PP.du(pr,rx+(q[0]-cx)/K,ry+(q[1]-cy)/K,vx,-.4-Math.random()*.9,1.2,2.2+Math.random()*2.6,col);
-  if(!GRN.calm()&&Math.random()<.35)PP.du(pr,rx+(q[0]-cx)/K,ry+(q[1]-cy)/K,vx*1.6,-1.6-Math.random()*1.4,.55,.5+Math.random()*.6,'70,58,44')},
+  if(Math.random()<.35)PP.du(pr,rx+(q[0]-cx)/K,ry+(q[1]-cy)/K,vx*1.6,-1.6-Math.random()*1.4,.55,.5+Math.random()*.6,'70,58,44')},
  // a rajz (index.html drawF, a fények után): irányjelző nyíl, a célzás vonalsugara és íve, a látható rácsháló
  draw(x,V){const v=GRN.v;v[0]=V.cx;v[1]=V.cy;v[2]=V.rx;v[3]=V.ry;v[4]=V.K;v[5]=V.zo;if(!GRN.on())return;
   const g=GD(),K=V.K,cx=V.cx,cy=V.cy,rx=V.rx,ry=V.ry,C=GRID.C(),ga=x.globalAlpha,lw0=x.lineWidth;

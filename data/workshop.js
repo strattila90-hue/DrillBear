@@ -47,6 +47,6 @@ W.WSDATA=F({
  PINS:F([F(['d',-14.3,-3.6,-11.4,-3.0]),F(['h',-5.6,-3.95,-5.3,-1.55]),F(['f',.6,-3.1,-.2,-.9]),F(['t',-12.4,4.55,-10.9,1.15]),
   F(['c',-2.6,-3.95,-3.3,-.6]),F(['g',-14.4,3.3,-13.4,1.15]),F(['l',-8.4,4.55,-8.6,3.55])]),
  PIN_R:12,PIN_FONT:13,   // a csap sugara és száma (viewBox-egység; 360 egység ≈ a rajz szélessége)
- FLASH_MS:700            // fejlesztés után egyszeri felvillanás (Nyugodt képben nincs)
+ FLASH_MS:700            // fejlesztés után egyszeri felvillanás („kevesebb mozgás” beállításnál nincs)
 });
 })(typeof window!=='undefined'?window:globalThis);

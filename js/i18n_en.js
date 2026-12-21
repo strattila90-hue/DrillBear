@@ -789,8 +789,6 @@ window.I18N_DICT={
 "Hidraulikus felállító a felszínen": "Hydraulic erector on the surface",
 "a gép függőlegesre áll fúráshoz": "the machine stands upright for drilling",
 "kisablak fúrás közben": "small window while drilling",
-"Élethű effektek": "Lifelike effects",
-"vignetta, filmszemcse, por a fényben – a Grafika-beállítást követi": "vignette, film grain, dust in the light – follows the Graphics setting",
 "Teljes képernyő": "Full screen",
 "állapotsor elrejtése – bekapcsoláskor a rendszer üzenetet mutat": "hide the status bar – the system shows a message when enabled",
 "Hibakereső mód": "Debug mode",

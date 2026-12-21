@@ -4,8 +4,8 @@
      k = clamp(log10(P / P0_W) / DEC, 0, 1); a kibocsátás k · RATE szikra/s, az összes betét között körben elosztva.
    • A szikrák a fal (világ) rendszerében repülnek, méterben: a zuhanási sebesség egy részét viszik lefelé (a géphez képest
      visszamaradnak), a faltól befelé és a betét mentén szóródnak, a gravitáció húzza, a légellenállás fékezi őket.
-   • Szín: fehér-sárga -> narancs -> kihűlő vörös parázs (az élet EMB részétől halványul). Nyugodt képnél nincs villódzás, és a
-     szikrák CALM_K része jelenik meg.
+   • Szín: fehér-sárga -> narancs -> kihűlő vörös parázs (az élet EMB részétől halványul). A telefon „kevesebb mozgás” beállításánál
+     nincs villódzás (v7.25.2: a Nyugodt kép megszűnt).
    • Rajz: ha a Pixi részecskeréteg fut (GFXP.want), az atlasz szikracsíkjával (GFXP.spark), egyébként Canvas2D vonalakkal.
    • Zero-GC: előre lefoglalt Float32Array pool, előre elkészített színsztringek, képkockánként nincs foglalás. */
 (function(W){
@@ -19,11 +19,11 @@ for(let i=0;i<D.RAMP;i++){const h=i/(D.RAMP-1),g=h>.5?150+(h-.5)*2*95:50+h*2*100
 const BFX={P:new Float32Array(D.N*FS),n:0,head:0,acc:0,ci:0,kv:0,st:{emit:0,drawn:0},
  /* erősség a súrlódási teljesítményből (W) – tiszta függvény */
  k(P){if(!(P>D.P0_W))return 0;const v=Math.log10(P/D.P0_W)/D.DEC;return v===v?cl(v,0,1):0},
- calm(){return!!(W.CALM&&CALM.on())},
+ calm(){return !!(W.NAT&&NAT.reduced&&NAT.reduced())},// v7.25.2: csak a villódzást kapcsolja (a telefon „kevesebb mozgás” beállítása)
  /* kibocsátás: dt (s), rx/ry/cx/cy/K a képernyő-leképezés (képpont -> méter) */
  emit(dt,V){const n=W.NET,A=W.ARM;BFX.kv=0;if(!n||!n.falling||!A||!(A.e>=D.E_MIN)||!(A.pn>0)||!(n.vz>D.V_MIN))return 0;
   const k=BFX.k(+n.bkP||0);BFX.kv=k;if(!(k>0))return 0;
-  BFX.acc+=k*D.RATE*(BFX.calm()?D.CALM_K:1)*dt;let m=0;const K=V.K,P=BFX.P,PC=A.PC,np=A.pn;
+  BFX.acc+=k*D.RATE*dt;let m=0;const K=V.K,P=BFX.P,PC=A.PC,np=A.pn;
   while(BFX.acc>=1&&m<D.N){BFX.acc-=1;m++;const c=(BFX.ci++%np)*6,i=BFX.head;BFX.head=(BFX.head+1)%D.N;if(BFX.n<D.N)BFX.n++;
    const o=i*FS,u=(Math.random()-.5)*.8,ox=PC[c+2],oy=PC[c+3],ax=PC[c+4],ay=PC[c+5],vo=D.VOUT0+Math.random()*(D.VOUT1-D.VOUT0),va=(Math.random()*2-1)*D.VAX;
    P[o]=V.rx+(PC[c]+ax*u*K-V.cx)/K;P[o+1]=V.ry+(PC[c+1]+ay*u*K-V.cy)/K;

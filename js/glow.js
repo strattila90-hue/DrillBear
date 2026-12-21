@@ -1,7 +1,7 @@
 /* Drill Up – v7.25.1: a gép szerkezeti elemeinek hőizzása (bekötés). A képletek: core/physics/glow.js (GLOWP), az adatok: data/glow.js.
    • Hőforrás: a TEMP műszer értéke (calc().Tm – mélységi hő, lávában és vulkán mellett VOL.tm), a fejnél a vágóél hőmérséklete (S.gm.ct) is.
    • Elemek: 0 fej, 1 test és páncél, 2 lánctalp, 3 futómű-váz – mind saját hőtehetetlenséggel, fokozatosan izzik (525 °C felett).
-   • Nyugodt kép: fele erősség, nincs lüktetés. GLW.force(T) diagnosztikai horog (nem mentődik): bármely hőfok kipróbálható; NaN = ki.
+   • GLW.snap(T) (v7.25.2, Tesztüzem): azonnal T °C minden elemen. GLW.force(T) diagnosztikai horog (nem mentődik): bármely hőfok kipróbálható; NaN = ki.
    • Zero-GC: az állapot előre lefoglalt Float32Array; a színek (Pixi-szám és CSS-szöveg) egyszer, betöltéskor készülnek.
    Kimenet: GLW.A[i] erősség (0…AMT_MAX), GLW.hex(i) / GLW.css(i) szín; a rajzolók (js/gfxmach.js, js/tbm.js) olvassák. */
 (function(W){
@@ -16,11 +16,13 @@ for(let i=0;i<NC;i++){const q=i/(NC-1)*(IR.length-1),j=Math.min(IR.length-2,Math
 const GLW={TE:new Float32Array(N).fill(K.T_AMB_C),A:new Float32Array(N),C:new Float32Array(N),fT:NaN,tm:K.T_AMB_C,co:null,on:false,
  // diagnosztika: kényszerített környezeti hőmérséklet (°C); NaN / null = a valódi érték
  force(t){GLW.fT=t==null?NaN:+t;return GLW.fT},
+ /* v7.25.2 Tesztüzem: azonnali hőfok – a környezet kényszerítve, és minden elem rögtön ezen a hőn (a hőtehetetlenség kimarad); NaN / null = ki */
+ snap(t){const P=W.GLOWP,v=GLW.force(t);if(!P||!Number.isFinite(v))return v;let any=false;for(let i=0;i<N;i++){GLW.TE[i]=P.T(v);const a=P.amt(GLW.TE[i]);GLW.A[i]=a>K.MIN?a:0;GLW.C[i]=P.col(GLW.TE[i]);if(GLW.A[i]>0)any=true}GLW.on=any;GLW.tm=v;return v},
  // a környezeti hőmérséklet (°C) a TEMP műszer forrásából
  env(){if(Number.isFinite(GLW.fT))return GLW.fT;let t=K.T_AMB_C;try{if(typeof calc==='function'&&typeof mkCalc==='function'){if(!GLW.co)GLW.co=mkCalc();const c=calc(GLW.co);if(c&&Number.isFinite(c.Tm))t=c.Tm}}catch(e){}return t},
  // képkockánként: dt (s), ts (s)
- upd(dt,ts){const P=W.GLOWP;if(!P)return;const calm=!!(W.CALM&&CALM.on()),te=GLW.env();GLW.tm=te;let ct=te;try{if(S.gm&&Number.isFinite(S.gm.ct)&&S.gm.ct>ct)ct=S.gm.ct}catch(e){}
-  let any=false;for(let i=0;i<N;i++){GLW.TE[i]=P.lag(GLW.TE[i],i===0?ct:te,dt,K.TAU_S[i]);const a=P.amt(GLW.TE[i],calm)*P.shim(ts,i,calm);GLW.A[i]=a>K.MIN?a:0;GLW.C[i]=P.col(GLW.TE[i]);if(GLW.A[i]>0)any=true}
+ upd(dt,ts){const P=W.GLOWP;if(!P)return;const te=GLW.env();GLW.tm=te;let ct=te;try{if(!Number.isFinite(GLW.fT)&&S.gm&&Number.isFinite(S.gm.ct)&&S.gm.ct>ct)ct=S.gm.ct}catch(e){}
+  let any=false;for(let i=0;i<N;i++){GLW.TE[i]=P.lag(GLW.TE[i],i===0?ct:te,dt,K.TAU_S[i]);const a=P.amt(GLW.TE[i])*P.shim(ts,i);GLW.A[i]=a>K.MIN?a:0;GLW.C[i]=P.col(GLW.TE[i]);if(GLW.A[i]>0)any=true}
   GLW.on=any},
  // a betöltött / új játékban azonnal a környezet hőmérséklete (nincs „felmelegedés” induláskor)
  reset(){const t=GLW.env();for(let i=0;i<N;i++){GLW.TE[i]=t;GLW.A[i]=0}},

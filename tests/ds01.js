@@ -44,7 +44,7 @@ t('.du-btn állapotok: fókuszgyűrű, lenyomva translateY(2px) + mély belső �
  ok(/\.du-btn:focus-visible\{[^}]*var\(--ring\)/.test(cmp),'fókusz');ok(/\.du-btn:active[^{]*\{transform:translateY\(2px\);box-shadow:var\(--sh-sunk\),var\(--sh-press\)\}/.test(cmp),'lenyomva');
  eq(v('sh-press'),'inset 0 3px 6px rgba(0,0,0,.7)');
  const d=(cmp.match(/\.du-btn:disabled,\.du-btn\[aria-disabled="true"\]\{([\s\S]*?)\}/)||[])[1]||'';ok(/--btn-top:var\(--c-iron-600\)/.test(d)&&/opacity:\.45/.test(d)&&/pointer-events:none/.test(d)&&/box-shadow:var\(--sh-sunk\)/.test(d),'letiltva, fényél nélkül');
- ok(/html\.calm\{--sh-glow:0 0 0 2px var\(--focus\)\}/.test(tok),'CALM: statikus keret a fénylés helyett');ok(/html\.calm \.du-btn\{transition:none\}/.test(cmp));
+ ok(/@media \(prefers-reduced-motion:reduce\)\{:root\{--sh-glow:0 0 0 2px var\(--focus\)\}\}/.test(tok),'kevesebb mozgás: statikus keret a fénylés helyett');ok(/@media \(prefers-reduced-motion:reduce\)\{\.du-btn\{transition:none\}/.test(cmp));ok(!/html\.calm/.test(tok+cmp),'nincs Nyugodt kép');
  ok(/\.du-btn--compact\{min-height:var\(--touch-min\)/.test(cmp));ok(/min-width:var\(--touch-min\)/.test(cmp))});
 
 t('.du-panel család: fejléc (bőr, display-betű, ≥ 44 px), keret, vas háttértextúra, egységes belső margó, lábléc; ikonállapotok (normál / .is-on / .is-off)',()=>{

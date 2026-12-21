@@ -20,7 +20,7 @@ W.GSDATA=F({
  SKY_FLIP:F([-1,1,1,-1]),        // vízszintes tükrözés rétegenként (a két hegy- és erdőréteg ne legyen azonos)
  SKY_COL:F(['farL','mtL','pine','pine']),SKY_HAZE_MIX:F([0,0,.42,0]),// színkulcs a HSKY palettából; a távoli erdő a párába keveredik
  HAZE_TOP:.25,                   // a köd a réteg ennyiedik magasságától lefelé erősödik (HSKY.HAZE_A rétegenként)
- // felhők: 2×2-es atlasz, a C2D ellipszisek helyén (Ys − 110 − i·22), lassú sodródással (Nyugodt képnél áll)
+ // felhők: 2×2-es atlasz, a C2D ellipszisek helyén (Ys − 110 − i·22), lassú sodródással
  CLOUD_N:4,CLOUD_CELL:F([512,256]),CLOUD_W:150,CLOUD_Y0:110,CLOUD_DY:22,CLOUD_GAP:170,CLOUD_PAR:.1,CLOUD_V:2.5,
  CLOUD_A:F([.3,.8]),CLOUD_TINT:F(['#56607a','#ffffff']),
  // hold: korong + sarló-maszk (a C2D HSKY.orb arányai: belső kör eltolás .45, −.2, sugár .86); a derengést a C2D adja

@@ -1,7 +1,7 @@
 /* data/lvcol.js – v7.25.1: szintszínek (fúrófej, páncél, lánctalp). CLAUDE.md 2.1 data/: csak adat, befagyasztva.
    Egy tábla a játéknak (Pixi: mul = szorzó a festett képen, add + a = hozzáadott fény) és a Műhely-rajznak (fill = sík kitöltés).
    Alacsony szinten tompa, rozsdás, kopott; feljebb egyre tisztább, erősebb; a legfelső szinten különleges anyaghatás (fx).
-   fx: 0 nincs, 1 lassú színjátszás (irizáló), 2 vándorló izzó erek (olvadt / kovácsolt fém). Nyugodt képben az fx áll. */
+   fx: 0 nincs, 1 lassú színjátszás (irizáló), 2 vándorló izzó erek (olvadt / kovácsolt fém). */
 (function(W){
 'use strict';
 const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};

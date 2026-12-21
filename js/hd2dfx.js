@@ -23,8 +23,7 @@ const HDFX={lt0:0,lt1:0,
  vg:null,vgK:-1,vgX:null,bl:null,blx:null,spr:null,
  flush(){HDFX.vg=null;HDFX.vgK=-1;HDFX.vgX=null;HDFX.bl=null;HDFX.blx=null;HDFX.kind=-1},
  q(){return W.Gov?Gov.q:2},
- calm(){return !!(W.CALM&&CALM.on())},
- n(){return Math.round(N*((HDFX.calm()||HDFX.q()<=0)?D.PART_LOW:1))},
+ n(){return Math.round(N*((HDFX.q()<=0)?D.PART_LOW:1))},
  // a környezet: felszín, föld alatt, forró mélység, biolumineszcens zóna
  env(ry,T){if(T>D.HOT_C)return K_EMB;if(typeof LY!=='undefined'&&LY[6]&&ry>=LY[6][1]&&ry<LY[6][2])return K_SPORE;return K_DUST},
  spawn(i,w,h,k,anyY){const p=HDFX.p,o=i*F,s=HDFX.seed++;p[o]=fr(s)*w;p[o+5]=fr(s+.5);
@@ -39,11 +38,11 @@ const HDFX={lt0:0,lt1:0,
   const k=sky&&V.ry<1?K_DUST:HDFX.env(V.ry,T),n=HDFX.n(),p=HDFX.p,KZ=(V.K||1)*(LOOK_Z(V));
   if(k!==HDFX.kind){HDFX.kind=k;for(let i=0;i<N;i++)HDFX.spawn(i,w,hv,k,true);HDFX.lx=V.rx;HDFX.ly=V.ry}
   let sx=(HDFX.lx-V.rx)*KZ,sy=(HDFX.ly-V.ry)*KZ;HDFX.lx=V.rx;HDFX.ly=V.ry;if(!(Math.abs(sx)<200&&Math.abs(sy)<200)){sx=0;sy=0}
-  const hot=k===K_EMB,col=hot?C_EMB:k===K_SPORE?C_SPORE:C_DUST,life=hot?1.6:6,ts=V.ts||0,calm=HDFX.calm();
+  const hot=k===K_EMB,col=hot?C_EMB:k===K_SPORE?C_SPORE:C_DUST,life=hot?1.6:6,ts=V.ts||0;
   x.globalCompositeOperation=hot||k===K_SPORE?'lighter':'source-over';x.fillStyle=col;
   for(let i=0;i<n;i++){const o=i*F;p[o]+=p[o+2]*dt+sx;p[o+1]+=p[o+3]*dt+sy;p[o+4]+=dt/life;
    if(p[o+4]>=1||p[o]<-8||p[o]>w+8||p[o+1]<-8||p[o+1]>hv+8){HDFX.spawn(i,w,hv,k,false);continue}
-   const lf=p[o+4],fade=lf<.15?lf/.15:lf>.75?(1-lf)/.25:1,tw=calm?1:.65+.35*Math.sin(ts*.004+p[o+5]*40);
+   const lf=p[o+4],fade=lf<.15?lf/.15:lf>.75?(1-lf)/.25:1,tw=.65+.35*Math.sin(ts*.004+p[o+5]*40);
    const a=fade*tw*(hot?.9:k===K_SPORE?.7:sky&&day>.5?.35:.45);if(a<=.02)continue;x.globalAlpha=a;
    const z=Math.max(1,Math.round((hot?1.6:1.2+p[o+5])*dpw)),X=Math.round(p[o]*dpw),Y=Math.round(p[o+1]*dpw);x.fillRect(X,Y,z,z);
    if(hot&&p[o+5]>.6){x.fillStyle=C_EMBH;x.fillRect(X,Y,Math.max(1,z-1),Math.max(1,z-1));x.fillStyle=col}}

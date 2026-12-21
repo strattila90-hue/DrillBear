@@ -14,7 +14,6 @@ W.GLOWDATA=F({
  GAMMA:1.5,           // a = g^γ · AMT_MAX
  AMT_MAX:.85,
  MIN:.02,             // ez alatt nincs izzó réteg (nincs GPU-költség)
- CALM_K:.5,           // Nyugodt kép: erősség-szorzó, lüktetés nélkül
  SHIM_A:.06,SHIM_HZ:.7,// lassú lüktetés (nem villog)
  IR0:.5               // a színskála (ironbow) felső felétől: vörös -> sárga -> fehér
 });

@@ -277,14 +277,14 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HLOCO&&t.LOCOT)HLOCO.fx(c,t,KIT);
   jib(c,t);if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]>=t.RAIL_X)tree(c,q[0],q[1],i)}
   // v7.0 (7b): Pixi-mód – a Pixi-kép (mozdulatlan réteg + nagy mozgó elemek), fölé a C2D puffer; a színezés és a fények a kész képre
-  let Z=c;if(PXM){ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;ST.calm=W.CALM&&CALM.v?1:0;
+  let Z=c;if(PXM){ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;
    if(!HB){ST.pr=0;ST.ph=0}if(GDEP.frame(x)){x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true;x.setTransform(n,0,0,n,0,0);Z=x}else{GDEP.bad='frame';x.setTransform(1,0,0,1,0,0);x.fillStyle=t.BG;x.fillRect(0,0,cv.width,cv.height);x.drawImage(B,0,0,bw*n,bh*n);x.setTransform(n,0,0,n,0,0);Z=x}}
   // éjszaka: sötétítés, majd lámpa- és ablakfény
   // nappal: meleg, aranyos tónus (a látványterv „délutáni” fénye); éjjel: holdfény – a színek kékesek lesznek, de telítettek maradnak
   if(dk<.95){Z.globalCompositeOperation='overlay';Z.globalAlpha=(1-dk)*t.DAY_A;Z.fillStyle=t.DAY;Z.fillRect(0,0,bw,bh)}
   if(dk>.05){Z.globalCompositeOperation='multiply';Z.globalAlpha=dk;Z.fillStyle=t.NIGHT_MUL;Z.fillRect(0,0,bw,bh);Z.globalCompositeOperation='source-over';Z.globalAlpha=dk*t.NIGHT_A;Z.fillStyle=t.NIGHT;Z.fillRect(0,0,bw,bh)}
   Z.globalCompositeOperation='source-over';Z.globalAlpha=1;
-  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,cg=GD&&ST.calm?GD.CALM_GLOW:1,lg=GD?1+(GD.LAMP_GAIN-1)*cg:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*cg)}
+  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*cg)}
    for(let i=0;i<emN;i++){const o=i*4;glow(Z,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
    const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra (Pixi-módban már rajta van)
