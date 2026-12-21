@@ -62,7 +62,7 @@ const MELT={N,ST,
  rest(){const S=MELT.S;for(let i=0;i<N;i++)if(!S[i*ST+7])return false;return true},
  // a töredékek mozgási energiája (J/kg összegben) – a tesztek a lecsengést nézik
  ke(){const S=MELT.S;let e=0;for(let i=0;i<N;i++){const o=i*ST;e+=.5*(S[o+2]*S[o+2]+S[o+3]*S[o+3])}return e},
- reset(){MELT.t=-1;MELT.acc=0;MELT.armed=0;MELT.S.fill(0)}
+ reset(){MELT.t=-1;MELT.acc=0;MELT.armed=0;const A=MELT.S;A.fill(0)}
 };
 W.MELT=MELT;
 })(typeof window!=='undefined'?window:globalThis);

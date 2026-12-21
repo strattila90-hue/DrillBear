@@ -1,7 +1,7 @@
 /* Drill Up – v7.25.2: a Műhely Tesztüzeme (Straszi 2026-12-21, docs/TERV_v7252.md; adatok: data/testmode.js).
    • Csak Sandbox módban (SBX.on()) érhető el; éles játékban nincs gomb, és a modul semmit nem csinál.
    • Belépéskor a Sandbox-világ egyszer elmentődik, utána a mentés tiltva (W.SAVE_LOCK) – a Tesztüzem állapota sosem kerül mentésbe.
-   • Szintváltás ingyen (▲ / ▼): minden alkatrész és a lánctalp, a legalsó és a legfelső szintig; pénz nem változik.
+   • Szintváltás ingyen (fel / le): minden alkatrész és a lánctalp, a legalsó és a legfelső szintig; pénz nem változik.
    • Hőcsúszka 0–1300 °C: a gép azonnal azon a hőn izzik (GLW.snap). A végponton (HOLD_S után) indul az olvadás és a robbanás
      (core/physics/meltdown.js, rajz: js/meltfx.js) – csak a Műhely valódi gépnézetében.
    • Kilépés / Visszaállítás: az oldal újratölt a belépés előtti mentésből (mint a SBX.enter/exit); a normál játék mentését nem érinti.
@@ -48,16 +48,16 @@ const TST={on:false,T:D.T_AMB_C,hold:0,pre:null,ph:0,shown:NaN,bt:0,
  // ---- felület ----
  // belépő gomb a Műhely modul-sorában (csak Sandboxban, és ha még nincs bekapcsolva)
  btn(){if(!TST.can()||TST.on)return'';return`<button class="du-btn du-btn--secondary b tstIn" onclick="TST.enter()">${ic('flask')}<span>${L('Tesztüzem','Test mode')}<small>${L('ingyenes szintváltás, hőpróba','free levels, heat test')}</small></span></button>`},
- // a fejlesztés gomb helyén: ▲ Szint fel / ▼ Szint le, alatta a hőcsúszka
+ // a fejlesztés gomb helyén: Szint fel / Szint le, alatta a hőcsúszka
  ctl(k){if(!TST.on)return'';const q=TST.lvOf(k),b=TST.busy(),ph=b?MELT.phase(MELT.t):0;
   if(ph===4||ph===3)return`<div class="tstC"><button class="du-btn du-btn--primary b tstR" onclick="TST.exit()">${ic('undo')}<span>${L('Visszaállítás','Restore')}</span></button></div>`;
   const pc=v=>(v/D.T_MAX*100).toFixed(2)+'%';let mk='';for(const m of D.MARKS)mk+=`<i class="tstM" style="left:${pc(m[0])}"><b>${m[0]} °C</b>${L(m[1],m[2])}</i>`;
-  return`<div class="tstC"><div class="tstLv"><button class="du-btn du-btn--secondary b" ${q[0]>0&&!b?'':'disabled'} onclick="TST.lv(-1)">▼ ${L('Szint le','Level down')}</button><button class="du-btn du-btn--primary b" ${q[0]<q[1]&&!b?'':'disabled'} onclick="TST.lv(1)">▲ ${L('Szint fel','Level up')}</button></div>`+
+  return`<div class="tstC"><div class="tstLv"><button class="du-btn du-btn--secondary b" ${q[0]>0&&!b?'':'disabled'} onclick="TST.lv(-1)">${ic('down')}<span>${L('Szint le','Level down')}</span></button><button class="du-btn du-btn--primary b" ${q[0]<q[1]&&!b?'':'disabled'} onclick="TST.lv(1)">${ic('up')}<span>${L('Szint fel','Level up')}</span></button></div>`+
    `<div class="tstHt"><div class="tstHl"><span>${ic('flame')} ${L('Hőpróba','Heat test')}</span><b id="tstTv">${Math.round(b?MELT.temp(MELT.t):TST.T)} °C</b></div><input id="tstH" type="range" min="${D.T_MIN}" max="${D.T_MAX}" step="${D.T_STEP}" value="${TST.T}" ${b?'disabled':''} oninput="TST.heat(this.value)" aria-label="${L('Hőmérséklet','Temperature')}"><div class="tstMk">${mk}</div>`+
    `<div class="mu tstNt">${L('A csúszka végén (1300 °C) a gép megolvad és felrobban – csak itt, a Műhelyben. A mentett játékot nem érinti.','At the end of the slider (1300 °C) the machine melts and explodes – only here in the Workshop. Your saved game is not affected.')}</div></div></div>`},
  // felső sáv: „TESZTÜZEM” jelvény + Kilépés
  badge(){if(typeof document==='undefined'||!document.getElementById)return;let b=$('tstB');
-  if(TST.on&&!b){const t=$('top');if(!t)return;b=document.createElement('span');b.id='tstB';b.className='tstB';b.innerHTML=`${ic('flask')} ${L('TESZTÜZEM','TEST MODE')} <button class="tstX" onclick="TST.exit()">${L('Kilépés','Exit')}</button>`;
+  if(TST.on&&!b){const t=$('top');if(!t)return;b=document.createElement('span');b.id='tstB';b.className='tstB';b.innerHTML=`${ic('flask')} ${L('TESZTÜZEM','TEST MODE')} <button class="du-btn du-btn--compact tstX" onclick="TST.exit()">${L('Kilépés','Exit')}</button>`;
    const br=t.querySelector&&t.querySelector('.brand');if(br&&br.after)br.after(b);else t.appendChild(b)}
   else if(!TST.on&&b&&b.remove)b.remove()}
 };

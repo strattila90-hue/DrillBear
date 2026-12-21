@@ -507,7 +507,7 @@ function mach(x,o){const{ts,ph,sp,sk,dr,act,lit2,lw,GL,lamp,dep,heat,ht,stroke}=
  if(TB);else if(ART2)VART.gear(x,sp);else{x.save();x.translate(-11.4,.8);x.rotate(sp*.3);x.fillStyle='#b9bec4';for(let i=0;i<10;i++){x.rotate(Math.PI/5);x.fillRect(-.07,-.62,.14,.22)}x.beginPath();x.arc(0,0,.48,0,7);x.fill();x.fillStyle='#333';x.beginPath();x.arc(0,0,.16,0,7);x.fill();x.restore();}
  x.fillStyle=act&&Math.sin(ts/120)>0?'#ff9a1a':'#6a3b0c';x.beginPath();x.arc(-6.8,-1.6,.22,0,7);x.fill()}
  if(mD&&TB)TBM.post(x,o);if(window.PNT){if(MLc===2){x.save();x.globalCompositeOperation='source-atop';PNT.mach(x);x.restore()}else PNT.mach(x)}/* v6.14: a mozgó rétegen csak a már kirajzolt képpontokra (a régi sorrend: a festés a korábbi mozgó részekre is ráfed) */if(window.VL)VL.mach(x,{lit:lit2,ts});if(mD&&window.DMG)DMG.mach(x,{ts});if(mD&&window.SP)SP.mach(x,{ts});
- /* v7.25.2: az „ipari” anyagréteg (js/industrial.js) az Élethű effektekkel együtt megszűnt (Straszi 6. döntése) */
+ /* v7.25.2: az „ipari” anyagréteg (industrial.js) az Élethű effektekkel együtt megszűnt (Straszi 6. döntése) */
  if(LF)x.translate(0,LF)
 }
 function headBasic(x,o){const{sp,heat,ht}=o,hdc=HDC[ht];let g;
