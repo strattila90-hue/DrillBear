@@ -30,7 +30,20 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest gameplay" width="300"></p>
 
 ## Screenshots
-<p><img src="docs/screenshot-menu.png" alt="Main menu" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling through the sedimentary rock, with the cargo indicator and the boiler panel" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen: flow tanks, scene, upgrade tiles" width="240"></p>
+<p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Starting a dive from the launch pad: instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen: machine, depot and train cards, the isometric yard and upgrade tiles" width="240"></p>
+
+## What's new (v7.27 – v7.30)
+<p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
+
+- **Articulated machine** (v7.27–v7.29): a two-part body with a flexible joint and a friction shield; it turns on the spot in 3D and steers through curves.
+- **Tutorial for new players** (v7.28): 9 short steps in Hungarian and English, each one highlights the button it talks about.
+- **Clearer controls** (v7.28): the Depot button blinks when the hold is full, HOME is also available underground, and every window has the same red close button.
+- **Calm machine** (v7.30): the machine no longer trembles while driving – only a slow, barely visible sway (max 0.5 px). Jolts from hard rock and stick-slip remain. With the phone's "reduce motion" setting there is no shake at all.
+- **The crew climbs back in first** (v7.30): while the crew is outside, a start command calls them back. They run back, climb the ladder, the door shuts, then the machine sets off in the last direction you pressed. Stop cancels it; HOME works at once.
+- **Fall-brake LED** (v7.30): a lamp on the BRAKE lever – green when the brake is on, amber when partly pulled, dark when off. The "lethal fall" warning only appears when the brake is fully off.
+- **Realistic meltdown in test mode** (v7.30): the heat moves from the drill head backwards, thin parts melt first, the heavy body later, the tracks last. Glowing drops gather, break off, fall and splash into a puddle that keeps growing. The explosion comes only after the full melt.
+
+<p><img src="docs/brake-led.png" alt="The fall-brake lever with its LED: amber, partly pulled (50%)" width="90"></p>
 
 ## Features
 - **Real scale**: soil → crust → mantle → outer core → inner core, with realistic layer thicknesses (layer map on the right).
@@ -74,6 +87,14 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 
 ---
 ⭐ If you like it, please give it a star — it really helps!
+
+## v7.30 – Calm machine, crew boards first, brake LED, dripping meltdown
+- Machine tremor replaced by a slow sway (max 0.5 px, 1.5–2 Hz); hard-rock and stick-slip jolts stay; none with "reduce motion".
+- While the crew is outside, a start command first calls them back (up to 8 s); stop cancels it, HOME works immediately, emergencies keep the fast return.
+- Damage and sensor locks now really block driving commands while they are busy (they were never applied before).
+- "Lethal fall" warning only with the fall brake fully off; LED on the BRAKE lever (green / amber / dark, no blinking).
+- Workshop test mode: a ~14 s gradual meltdown with a heat front from the drill head backwards, per-column glow, dripping metal, splashes and a growing puddle.
+- Note: v7.29 shipped with its three new switches turned **on** (its commit message said off).
 
 ## v7.25.2 – Workshop test mode, Calm view and Lifelike effects removed
 - Test mode in the Workshop (Sandbox only): free level up / level down for every part and the tracks, and a heat slider from 0 to 1300 °C that makes the real machine glow at once. At the end of the slider the machine melts (white glow, then each part slumps in its own time with mottled heat and drips into a glowing puddle) and explodes into 28 pieces that fly, spin, bounce and cool inside the hall. Exit or Restore reloads the Sandbox from before test mode; your saved game is never touched.

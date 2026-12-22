@@ -30,7 +30,20 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
 
 ## Képernyőképek
-<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás az üledékes kőzetben, raktár-jelzővel és kazánpanellel" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A Depó egy képernyőn: átfolyó tartályok, jelenet, fejlesztés-csempék" width="240"></p>
+<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Indulás a kilövőállásról: műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn: gép-, depó- és vonatkártya, izometrikus telep és fejlesztési csempék" width="240"></p>
+
+## Újdonságok (v7.27 – v7.30)
+<p><img src="docs/meltdown-hu.jpg" alt="Műhely Tesztüzem: a gép a fúrófejtől hátrafelé fokozatosan olvad, az izzó fém a növekvő tócsába csepeg" width="560"></p>
+
+- **Csuklós gép** (v7.27–v7.29): kétrészes test hajlékony csuklóval és dörzspajzzsal; térben fordul helyben, ívben kanyarodik.
+- **Tutorial kezdőknek** (v7.28): 9 rövid lépés magyarul és angolul, mindegyik kiemeli a gombot, amiről szól.
+- **Átláthatóbb kezelés** (v7.28): tele raktérnél villog a Depó gomb, a föld alatt is van HAZA gomb, minden ablakon egyforma piros bezárógomb.
+- **Nyugodt gép** (v7.30): menet közben nem remeg a gép, csak lassan, alig láthatóan ring (legfeljebb 0,5 px). A kemény kőzet és a kőzetelakadás rándításai megmaradnak. A telefon „kevesebb mozgás” beállításánál semmi nem rázkódik.
+- **Előbb visszaszáll a legénység** (v7.30): ha a legénység kint van, az indítás visszahívja őket. Visszafutnak, felmásznak a létrán, becsukódik az ajtó, és csak utána indul a gép az utoljára nyomott irányba. A STOP törli; a HAZA azonnal működik.
+- **LED a zuhanóféken** (v7.30): visszajelző lámpa a FÉK karon – zöld, ha be van kapcsolva, borostyán, ha részben húzott, sötét, ha ki van kapcsolva. A „halálos zuhanás” figyelmeztetés csak teljesen kikapcsolt féknél jelenik meg.
+- **Élethű olvadás a Tesztüzemben** (v7.30): a hő a fúrófejtől halad hátrafelé, előbb a vékony részek olvadnak, később a nehéz test, végül a lánctalp. Az izzó cseppek összegyűlnek, leszakadnak, lehullnak és a folyton növő tócsába csobbannak. A robbanás csak a teljes olvadás után jön.
+
+<p><img src="docs/brake-led-hu.png" alt="A zuhanófék karja a LED-del: borostyán, részben húzva (50%)" width="90"></p>
 
 ## Jellemzők
 - **Valós léptékek**: talaj → kéreg → köpeny → külső mag → belső mag, a rétegek valósághű vastagságával (jobb oldali rétegtérkép).
@@ -74,6 +87,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 © 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
 A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: Strasszer Attila.
+
+## v7.30 – nyugodt gép, előbb beszáll a legénység, LED a féken, csepegő olvadás
+- A gép remegése helyett lassú ringás (legfeljebb 0,5 px, 1,5–2 Hz); a kemény kőzet és a kőzetelakadás rándításai maradnak; „kevesebb mozgásnál” semmi.
+- Ha a legénység kint van, az indítás előbb visszahívja őket (legfeljebb 8 mp); a STOP törli, a HAZA azonnal működik, vészhelyzetben marad a gyors visszatérés.
+- A sérülés- és szenzorzár most valóban tiltja a menetparancsokat, amíg dolgozik (korábban nem lépett életbe).
+- „Halálos zuhanás” figyelmeztetés csak teljesen KI zuhanófékkel; LED a FÉK karon (zöld / borostyán / sötét, nem villog).
+- Műhely Tesztüzem: kb. 14 mp-es fokozatos olvadás – a hőfront a fúrófejtől hátrafelé halad, oszloponkénti izzás, csepegő fém, fröccs és növő tócsa.
+- Helyesbítés: a v7.29 a három új kapcsolóval **bekapcsolva** került ki (a commit üzenete tévesen kikapcsoltat írt).
 
 ## v5.96 – HUD-javítások, egységes műszerfal-betű
 - A kazán-panel a közelkép / páncél / raktár kártyák alá kerül (telefonon eddig eltakarta őket).
