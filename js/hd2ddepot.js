@@ -289,7 +289,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(dk<.95){Z.globalCompositeOperation='overlay';Z.globalAlpha=(1-dk)*t.DAY_A;Z.fillStyle=t.DAY;Z.fillRect(0,0,bw,bh)}
   if(dk>.05){Z.globalCompositeOperation='multiply';Z.globalAlpha=dk;Z.fillStyle=t.NIGHT_MUL;Z.fillRect(0,0,bw,bh);Z.globalCompositeOperation='source-over';Z.globalAlpha=dk*t.NIGHT_A;Z.fillStyle=t.NIGHT;Z.fillRect(0,0,bw,bh)}
   Z.globalCompositeOperation='source-over';Z.globalAlpha=1;
-  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*cg)}
+  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*lg)/* v7.31: a „cg” nem létezett – éjjel Pixi-módban hibát dobott, és a régi felülnézet ugrott be (Straszi telefonja) */}
    for(let i=0;i<emN;i++){const o=i*4;glow(Z,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
    const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra (Pixi-módban már rajta van)
