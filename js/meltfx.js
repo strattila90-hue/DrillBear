@@ -2,7 +2,7 @@
    a valódi gépen, nem a műszaki rajzon). Fizika: core/physics/meltdown.js (MELT), adatok: data/testmode.js (TSTDATA).
    • Nézet: a játék saját géprajza (OUTL + mach, PixiJS-géppel) egy rejtett vászonra, gépi méter-koordinátákban (WSDATA keret, PPM képpont/m),
      onnan a látható #tstC vászonra; a szint és az izzás (GLW) azonnal látszik. Nyugalomban VIEW_FPS-sel frissül, változáskor rögtön.
-   • Olvadás: induláskor a gép képe befagy; a befoglaló téglalap oszlopokra bomlik (COL_PX), oszloponként az elemek (fej, gépház, test, váz,
+   • Olvadás (v7.30: fokozatos – a hő a fejtől hátrafelé terjed, a vékony részek előbb; a megolvadó részek alján izzó csepp gyűlik, leszakad, a tócsába csobban): induláskor a gép képe befagy; a befoglaló téglalap oszlopokra bomlik (COL_PX), oszloponként az elemek (fej, gépház, test, váz,
      lánctalp) a saját idejükkel roskadnak (MELT.slump), csepp-zajjal; fehér, majd narancs izzás; alatta nő az olvadt fémtócsa.
    • Robbanás (BOOM_S): villanás és lökéshullám, a megroskadt gép képe 28 töredékre esik (TSTDATA.FRAG), a töredékek MELT szerint repülnek,
      forognak, pattannak, csúsznak és kihűlnek; szikra és füst. A kamera távolodik (ZOOM_OUT), a csarnok falai látszanak.
@@ -60,18 +60,29 @@ const MFX={dirty:1,vt:0,live:null,lx:null,src:null,sx:null,work:null,wx:null,frz
    rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,hot?'rgba(255,236,170,.85)':'rgba(70,16,8,.7)');rg.addColorStop(1,hot?'rgba(255,200,90,0)':'rgba(70,16,8,0)');x.fillStyle=rg;x.fillRect(px-r,py-r,2*r,2*r)}},
  // a megroskadt gép a munkavászonra (t: fázisidő); tócsa-adat: átlagos roskadás
  meltDraw(t){const x=MFX.wx,b=MFX.bb,cw=D.COL_PX,w=MFX.work.width,h=MFX.work.height;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);
-  let top=b[3],sum=0;for(let c=0;c<MFX.nc;c++){const sx=MFX.cs[c],n=MFX.cn[c];for(let j=0;j<4;j++){const o=c*12+j*3,sh=MFX.seg[o+1];if(sh<=0)continue;const m=MELT.mf(MFX.seg[o+2],t);sum+=m;
+  let top=b[3],sum=0;for(let c=0;c<MFX.nc;c++){const sx=MFX.cs[c],n=MFX.cn[c],u=(c+.5)/MFX.nc;for(let j=0;j<4;j++){const o=c*12+j*3,sh=MFX.seg[o+1];if(sh<=0)continue;const m=MELT.mf(MFX.seg[o+2],t,u);sum+=m;
    MELT.slump(MFX.seg[o],sh,b[3],m,n,OS);if(OS[1]<.5)continue;x.drawImage(MFX.src,sx,MFX.seg[o],cw,sh,sx,OS[0],cw,OS[1]);if(OS[0]<top)top=OS[0]}}
   MFX.top=top;const av=MFX.avg=MFX.nc?sum/(MFX.nc*4):0;
   // izzás (csak a gép képpontjain): rövid fehér villanás, majd a foltos hőtérkép (alul forróbb), az olvadással erősödve – nem egyszínű narancs
-  const wk=cl(t/D.WHITE_S,0,1);x.globalCompositeOperation='source-atop';
-  if(t<D.WHITE_S){x.globalAlpha=.1+.3*wk*(1-wk);x.fillStyle='#fff4c8';x.fillRect(0,0,w,h)}
-  if(MFX.heat){x.globalAlpha=(D.TINT_A0+(D.TINT_A1-D.TINT_A0)*cl(av/.6,0,1))*(t<D.WHITE_S?wk:1);x.drawImage(MFX.heat,0,0)}
+  // v7.30: oszloponkénti izzás – a hőfront a fejtől hátrafelé halad (MELT.glow), nem egyszerre izzik fel az egész gép
+  x.globalCompositeOperation='source-atop';
+  if(MFX.heat)for(let c=0;c<MFX.nc;c++){const u=(c+.5)/MFX.nc,gl=MELT.glow(u,t);if(gl<.01)continue;const m=MELT.mf(MFX.seg[c*12+5],t,u);x.globalAlpha=cl(gl*(D.TINT_A0+(D.TINT_A1-D.TINT_A0)*cl(m/.6,0,1)+D.GLOW_A),0,.75);x.drawImage(MFX.heat,MFX.cs[c],0,cw,h,MFX.cs[c],0,cw,h)}
   x.globalCompositeOperation='source-over';
   // csepp-csíkok: a leginkább folyó oszlopok tetejéről izzó fém fut le a talajig (a tócsába)
-  if(t>=D.WHITE_S){x.fillStyle='#ffb04a';const dw=Math.max(1,cw*.4);for(let c=0;c<MFX.nc;c++){const n=MFX.cn[c];if(n<D.DRIP_MIN)continue;const o=c*12,m=MELT.mf(MFX.seg[o+2],t);if(m<.15)continue;
+  if(t>=D.WHITE_S){x.fillStyle='#ffb04a';const dw=Math.max(1,cw*.4);for(let c=0;c<MFX.nc;c++){const n=MFX.cn[c];if(n<D.DRIP_MIN)continue;const o=c*12,m=MELT.mf(MFX.seg[o+2],t,(c+.5)/MFX.nc);if(m<.15)continue;
    MELT.slump(MFX.seg[o],MFX.seg[o+1],b[3],m,n,OS);const y=OS[0]+OS[1]*.3,l=(b[3]-y)*cl(m*1.4,0,1);if(l<2)continue;x.globalAlpha=D.DRIP_A*cl((n-D.DRIP_MIN)/(1-D.DRIP_MIN)+.3,0,1)*cl(m*2,0,1);x.fillRect(MFX.cs[c]+(cw-dw)/2,y,dw,l)}}
-  x.globalAlpha=1},
+  x.globalAlpha=1;MFX.dripDraw(x)},
+ // v7.30: csepegő fém – a megolvadó részek alján csepp gyűlik, leszakad és a tócsába esik (MELT.drip / dripStep); dt s, t fázisidő
+ drips(dt,t){if(!(dt>0)||!MFX.cs)return;const b=MFX.bb,cw=D.COL_PX,g=D.G*PPM;MELT.dripStep(dt,b[3],g);if(t<D.WHITE_S)return;
+  for(let c=0;c<MFX.nc;c++){const u=(c+.5)/MFX.nc;let best=-1,bm=0;for(let j=0;j<3;j++){const o=c*12+j*3;if(MFX.seg[o+1]<=0)continue;const m=MELT.mf(MFX.seg[o+2],t,u),e=D.EL[MFX.seg[o+2]|0],k=e?m/Math.max(e[3],1e-6):0;if(k>D.DRIP_ON&&k<D.DRIP_OFF&&k*(1-k)>bm){bm=k*(1-k);best=j}}
+   if(best<0)continue;MFX.dk=(MFX.dk+1)|0;if(MELT.h01(MFX.dk,91)>=D.DRIP_RATE*dt*4*bm)continue;const o=c*12+best*3,m=MELT.mf(MFX.seg[o+2],t,u);MELT.slump(MFX.seg[o],MFX.seg[o+1],b[3],m,MFX.cn[c],OS);
+   const y=OS[0]+OS[1];if(y>=b[3]-2)continue;MELT.drip(MFX.cs[c]+cw*(.2+.6*MELT.h01(MFX.dk,93)),y,D.DRIP_R0+(D.DRIP_R1-D.DRIP_R0)*MELT.h01(MFX.dk,97))}},
+ dk:0,
+ dripDraw(x){const P=MELT.DP;for(let i=0;i<D.DRIP_N;i++){const o=i*6,st=P[o+4];if(st===0)continue;const px=P[o],py=P[o+1],r=P[o+3],a=P[o+5];
+   if(st===1){const k=cl(a/D.DRIP_GROW_S,0,1),rr=r*(.35+.65*k);x.fillStyle='#e8661e';x.beginPath();x.moveTo(px-rr*.7,py);x.quadraticCurveTo(px,py+rr*2.6*k,px+rr*.7,py);x.fill();x.fillStyle='#ffd27a';x.beginPath();x.arc(px,py+rr*1.3*k,rr*.55,0,6.2832);x.fill()}
+   else if(st===2){const st2=1+Math.min(2.2,P[o+2]*.006);x.fillStyle='#ff9a2e';x.beginPath();if(x.ellipse)x.ellipse(px,py,r,r*st2,0,0,6.2832);else x.arc(px,py,r,0,6.2832);x.fill();x.fillStyle='#fff1b8';x.beginPath();x.arc(px,py+r*.3,r*.5,0,6.2832);x.fill()}
+   else{const k=cl(a/D.SPLASH_S,0,1);x.globalAlpha=1-k;x.fillStyle='#ffb04a';x.beginPath();if(x.ellipse)x.ellipse(px,py-.5,r*(1.2+2.4*k),r*.6,0,0,6.2832);else x.arc(px,py,r*(1+k),0,6.2832);x.fill();
+    x.fillRect(px-r*(1+3*k),py-r*(1+5*k)+k*k*r*4,1.2,1.2);x.fillRect(px+r*(1+3*k),py-r*(1+4*k)+k*k*r*4,1.2,1.2);x.globalAlpha=1}}},
  // robbanás: a megroskadt kép befagy, 28 töredék a befoglaló téglalapból (a roskadt felső széltől a talajig)
  boom(){const b=MFX.bb,w=MFX.work.width,h=MFX.work.height,d=W.WSDATA,f=MFX.frz.getContext('2d'),hx=MFX.hot.getContext('2d');
   f.clearRect(0,0,w,h);f.drawImage(MFX.work,0,0);hx.clearRect(0,0,w,h);hx.drawImage(MFX.work,0,0);hx.globalCompositeOperation='source-atop';hx.globalAlpha=.85;if(MFX.heat)hx.drawImage(MFX.heat,0,0);else{hx.fillStyle='#ff9a30';hx.fillRect(0,0,w,h)}hx.globalAlpha=1;hx.globalCompositeOperation='source-over';
@@ -84,7 +95,7 @@ const MFX={dirty:1,vt:0,live:null,lx:null,src:null,sx:null,work:null,wx:null,frz
  // képkocka (dt s): rejtett munka mindig (a robbanás akkor is a helyén indul, ha a nézet épp nem látszik), rajz csak látható vásznon
  frame(dt){if(!W.TST||!TST.on)return;const busy=W.MELT&&MELT.t>=0,t=busy?MELT.t:-1;
   if(!busy){MFX.vt+=dt;if(MFX.dirty||MFX.vt>=1/D.VIEW_FPS){const c=MFX.cv();if(!c)return;MFX.vt=0;const nb=MFX.dirty;MFX.dirty=0;if(MFX.render(Date.now())&&(nb||!MFX.ok))MFX.bbox()}}
-  else{if(!MFX.cs)MFX.begin();if(!MFX.cs)return;if(t<D.BOOM_S)MFX.meltDraw(t);else if(!MELT.armed)MFX.boom();MFX.parts(dt,t)}
+  else{if(!MFX.cs)MFX.begin();if(!MFX.cs)return;if(t<D.BOOM_S){MFX.drips(Math.min(dt,D.MAX_DT),t);MFX.meltDraw(t)}else if(!MELT.armed)MFX.boom();MFX.parts(dt,t)}
   const c=MFX.cv();if(c)MFX.paint(c,t)},
  cv(){const d=doc();if(!d||!d.getElementById)return null;const c=d.getElementById('tstC');if(!c||!c.getContext)return null;return c},
  // szikra és füst (m, s)
@@ -102,7 +113,7 @@ const MFX={dirty:1,vt:0,live:null,lx:null,src:null,sx:null,work:null,wx:null,frz
   const k=s/PPM,ix=d.X0*s+ox,iy=d.Y0*s+oy;
   if(t<0){if(MFX.live)x.drawImage(MFX.live,ix,iy,MFX.live.width*k,MFX.live.height*k);return}
   // tócsa: sötét kéreg, rajta az izzó fém (a hővel halványul)
-  const ht=t<D.BOOM_S?1:MELT.heat(t),pw=(MFX.bb[2]-MFX.bb[0])*k*.5*(.15+.9*cl((MFX.avg||0)/.6,0,1)),pcx=ix+(MFX.bb[0]+MFX.bb[2])/2*k,ph=Math.max(2,pw*.07);
+  const ht=t<D.BOOM_S?1:MELT.heat(t),pw=(MFX.bb[2]-MFX.bb[0])*k*.5*(.15+.9*cl((MFX.avg||0)/.6,0,1)+Math.min(D.PUD_DRIP_MAX,(W.MELT?MELT.dl:0)*D.PUD_DRIP)),pcx=ix+(MFX.bb[0]+MFX.bb[2])/2*k,ph=Math.max(2,pw*.07);
   if(t>=D.WHITE_S&&pw>1&&x.ellipse){x.fillStyle='#2e221a';x.beginPath();x.ellipse(pcx,gyp,pw,ph,0,0,6.2832);x.fill();if(MFX.pud){x.globalAlpha=ht;x.drawImage(MFX.pud,pcx-pw*.95,gyp-ph*.85,pw*1.9,ph*1.7)}x.globalAlpha=1}
   if(t<D.BOOM_S){x.drawImage(MFX.work,ix,iy,MFX.work.width*k,MFX.work.height*k);return}
   // töredékek

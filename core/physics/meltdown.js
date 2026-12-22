@@ -2,7 +2,8 @@
    Tiszta, determinisztikus, allokációmentes: nincs DOM, vászon, hang vagy játékállapot. Idő s, hossz m, sebesség m/s, hő °C.
    Fázisok (t = a csúszka végpontja óta eltelt idő):
      1 fehér izzás  0 … WHITE_S       a kijelzett hő 1300 °C-ról MELT_T_C-ig nő
-     2 olvadás      WHITE_S … BOOM_S  elemenként: m(t) = smooth(clamp((t − WHITE_S − kezdés) / időtartam, 0, 1)) · roskadás
+     2 olvadás      WHITE_S … BOOM_S  elemenként és oszloponként: m(t, u) = smooth(clamp((t − WHITE_S − kezdés − FRONT_S·(1 − u)) / időtartam, 0, 1)) · roskadás
+                                      (v7.30: a hő a fejtől hátrafelé terjed; csepegő fém: gyűlés, esés v' = v + g·dt, fröccs)
      3 robbanás     BOOM_S …          a töredékek ballisztikusan repülnek: v' = v + g·dt, x' = x + v·dt, egyszer pattannak (BOUNCE),
                                       a csarnok falairól és mennyezetéről WALL_E-vel visszaverődnek,
                                       a talajon csúsznak (a = −μ·g), megállnak (REST_V alatt)
@@ -32,7 +33,23 @@ const MELT={N,ST,
  // elem indexe kulcsból (D.EL sorrend); ismeretlen = test
  ei(k){for(let i=0;i<D.EL.length;i++)if(D.EL[i][0]===k)return i;return 2},
  // az elem roskadása 0…roskadás (a t a fázisidő)
- mf(i,t){const e=D.EL[i|0]||D.EL[2];t=X.fin(t,-1);const k=cl((t-D.WHITE_S-e[1])/Math.max(e[2],1e-6),0,1);return sm(k)*e[3]},
+ // v7.30: u (0 hátul … 1 a fej csúcsa) – a hőfront a fejtől hátrafelé FRONT_S alatt ér végig; u nélkül a fej ideje
+ mf(i,t,u){const e=D.EL[i|0]||D.EL[2];t=X.fin(t,-1);u=cl(X.fin(u,1),0,1);const k=cl((t-D.WHITE_S-e[1]-D.FRONT_S*(1-u))/Math.max(e[2],1e-6),0,1);return sm(k)*e[3]},
+ // v7.30: egy oszlop izzása 0…1 – a front odaérésétől GLOW_S alatt (a fej azonnal kezd)
+ glow(u,t){t=X.fin(t,-1);u=cl(X.fin(u,1),0,1);if(t<0)return 0;return sm(cl((t-D.FRONT_S*(1-u))/Math.max(D.GLOW_S,1e-6),0,1))},
+ // ---- v7.30: csepegő fém (képpontban; a hívó adja a talajt és a nehézségi gyorsulást képpont/s²-ben) ----
+ // csepp-tár: cseppenként x, y, vy, r, állapot (0 szabad, 1 gyűlik, 2 esik, 3 fröccsen), kor
+ DP:new Float32Array(D.DRIP_N*6),dl:0,
+ drip(x,y,r){x=X.fin(x,NaN);y=X.fin(y,NaN);if(!Number.isFinite(x)||!Number.isFinite(y))return -1;const P=MELT.DP;for(let i=0;i<D.DRIP_N;i++){const o=i*6;if(P[o+4]!==0)continue;
+  P[o]=x;P[o+1]=y;P[o+2]=0;P[o+3]=cl(r,.5,D.DRIP_R1*2);P[o+4]=1;P[o+5]=0;return i}return -1},
+ dripStep(dt,gy,g){dt=cl(dt,0,D.MAX_DT);if(!(dt>0))return;gy=X.fin(gy,0);g=Math.max(0,X.fin(g,0));const P=MELT.DP;
+  for(let i=0;i<D.DRIP_N;i++){const o=i*6,st=P[o+4];if(st===0)continue;P[o+5]+=dt;
+   if(st===1){if(P[o+5]>=D.DRIP_GROW_S){P[o+4]=2;P[o+5]=0;P[o+2]=0}}
+   else if(st===2){P[o+2]+=g*dt;P[o+1]+=P[o+2]*dt;if(P[o+1]>=gy){P[o+1]=gy;P[o+4]=3;P[o+5]=0;MELT.dl++}}
+   else if(P[o+5]>=D.SPLASH_S){P[o+4]=0;P[o+5]=0}
+   if(!Number.isFinite(P[o+1])||!Number.isFinite(P[o+2])){P[o+4]=0;P[o+1]=gy;P[o+2]=0}}},
+ // aktív cseppek száma (tesztekhez, rajzhoz)
+ drips(){const P=MELT.DP;let n=0;for(let i=0;i<D.DRIP_N;i++)if(P[i*6+4]!==0)n++;return n},
  // a pont (u, v a befoglaló téglalapban) eleme – D.BANDS elsőbbségi sorrendben
  band(u,v){u=X.fin(u,0);v=X.fin(v,0);for(let i=0;i<D.BANDS.length;i++){const b=D.BANDS[i];if(u>=b[1]&&u<b[3]&&v>=b[2]&&v<b[4])return MELT.ei(b[0])}return MELT.ei('body')},
  // egy oszlop-szelet roskadása: felső szél y0, magasság h (m vagy px – arányos), talaj gy, roskadás m, oszlop-zaj n (0…1)
@@ -62,7 +79,7 @@ const MELT={N,ST,
  rest(){const S=MELT.S;for(let i=0;i<N;i++)if(!S[i*ST+7])return false;return true},
  // a töredékek mozgási energiája (J/kg összegben) – a tesztek a lecsengést nézik
  ke(){const S=MELT.S;let e=0;for(let i=0;i<N;i++){const o=i*ST;e+=.5*(S[o+2]*S[o+2]+S[o+3]*S[o+3])}return e},
- reset(){MELT.t=-1;MELT.acc=0;MELT.armed=0;const A=MELT.S;A.fill(0)}
+ reset(){MELT.t=-1;MELT.acc=0;MELT.armed=0;const A=MELT.S;A.fill(0);MELT.DP.fill(0);MELT.dl=0}
 };
 W.MELT=MELT;
 })(typeof window!=='undefined'?window:globalThis);
