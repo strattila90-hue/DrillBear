@@ -3,7 +3,7 @@
      ezért a festés, a kosz és a fordulás térbeli képe is érvényes rá). A két szegecselt lemez (az ablakok és az orr régi kijelzője helyén) a
      mach_body.png része, így a szint színét is megkapja; HATCH.sheet('plate' | 'nose') adja a forrásukat.
    • HATCH.world ('world.front'): a felszínen IDLE_S állás után nyílik az ajtó, két ember létrán leszáll, és a gép körül időzik
-     (nézik, vakarják a fejüket, dohányoznak, integetnek). Ha a gép elindul, visszafutnak; ez az irányítást nem késlelteti.
+     (nézik, vakarják a fejüket, dohányoznak, integetnek). Ha a játékos indítana, a gép megvárja őket (v7.30: futva vissza, létrán fel, ajtó be; legfeljebb CALL_MAX_S); a HAZA és a megálló azonnal megy, vészhelyzetben gyors a visszaszállás.
    Csak rajz és hang: a szimulációt és a mentést nem érinti. Képkockánként nincs foglalás. HATCHDATA.ON = false: a v7.27 rajza. */
 (function(W){
 'use strict';
@@ -12,20 +12,30 @@ W.MODS=W.MODS||[];W.MODS.push('hatch');
 /* állapotok: 0 bent, 1 kilép, 2 létrán le, 3 kint, 4 vissza a létrához, 5 létrán fel */
 const NP=10;/* testtartás: 0–3 karok (felső, alsó × 2), 4–7 lábak, 8 fejbillentés, 9 sisak */
 const man=i=>({i,s:0,t:0,a:D.X,b:D.Y+D.RY,k:0,at:0,f:1/* arc: +1 az orr felé */,v:1/* 0 oldalról, 1 háttal, 2 szemből */,v1:1,tw:0,ph:i*1.7,p:new Float64Array(NP),q:new Float64Array(NP),al:1,cig:0,drag:0,sm:0});
-const H=W.HATCH={off:0,idle:0,open:0/* 0 csukva … 1 nyitva */,ph:0/* 0 zárva, 1 kint a legénység, 2 visszaszállás */,t:0,back:0,al:1,M:[man(0),man(1)],mx:new Float64Array(6),wx:0,wy:0,P:new Float32Array(D.PUFF*4),pn:0,
+const H=W.HATCH={off:0,wr:0/* a go() már burkolva */,idle:0,call:0/* 1: a játékos visszahívta, a gép vár */,pend:''/* a várakozó irányparancs */,seen:-1e9/* az utolsó rajzolt képkocka (performance.now) */,open:0/* 0 csukva … 1 nyitva */,ph:0/* 0 zárva, 1 kint a legénység, 2 visszaszállás */,t:0,back:0,al:1,M:[man(0),man(1)],mx:new Float64Array(6),wx:0,wy:0,P:new Float32Array(D.PUFF*4),pn:0,
  on(){return!!(D.ON&&!H.off)},
  /* állhat-e kint a legénység ebben a képkockában */
  calm(V){if(typeof S==='undefined'||S.st!=='idle'||!(S.depth<=D.DEPTH_M)||S.win||S.sfp)return false;const m=V.bm;if(!m||!(Math.abs(m.b)<Math.abs(m.a)*D.TILT))return false;
   if(!W.TBM||!(TBM.L>=D.LIFT)||(W.JTN&&JTN.act))return false;const n=W.NET;if(n&&n.falling)return false;
   return!((W.DMG&&DMG.gone&&DMG.gone())||(W.CUT&&CUT.on)||(W.CIN&&CIN.on)||(W.AF&&AF.st)||(W.HYD&&HYD.on&&HYD.on())||(W.SFP&&SFP.on&&SFP.on())||(W.WIN&&WIN.on&&WIN.on()))},
- reset(){for(let i=0;i<2;i++){const m=H.M[i];m.s=0;m.t=0;m.k=0;m.at=0;m.cig=0;m.drag=0;m.a=D.X;m.b=D.Y+D.RY;m.v=m.v1=1;m.tw=0;m.al=1}H.ph=0;H.t=0;H.back=0;H.al=1;H.idle=0},
+ now(){try{return W.performance&&performance.now?performance.now():Date.now()}catch(e){return 0}},
+ /* kint van-e (vagy éppen kiszáll) a legénység, és látja-e a játékos */
+ out(){return H.on()&&H.ph!==0&&!(H.ph===2&&!H.call)/* gyors visszaszállás közben (a gép már megy) nincs várakozás */&&H.now()-H.seen<D.LIVE_S*1e3},
+ /* v7.30: irányparancs, amíg kint vannak: true = a parancsot a HATCH kezeli (a gép vár). Az 'idle' és a HAZA ('H') azonnal megy. */
+ want(s){if(s==='idle'||s==='H'||!s){H.pend='';return false}if(!H.out()){H.pend='';return false}
+  const fresh=!H.pend;H.pend=s;if(!H.call){H.call=1;if(H.ph===1){H.ph=2;H.back=0;for(let i=0;i<2;i++){const m=H.M[i];m.cig=0;if(m.s===3)m.s=4;else if(m.s===2)m.s=5;else if(m.s===1)m.s=0}}}
+  if(fresh)try{if(typeof toast==='function')toast('{i:home} A legénység visszaszáll…')}catch(e){}return true},
+ fire(d){try{if(typeof go==='function')go(d)}catch(e){if(W.DBG)DBG.err='hatch: '+(e.message||e)}},
+ reset(){for(let i=0;i<2;i++){const m=H.M[i];m.s=0;m.t=0;m.k=0;m.at=0;m.cig=0;m.drag=0;m.a=D.X;m.b=D.Y+D.RY;m.v=m.v1=1;m.tw=0;m.al=1}H.ph=0;H.t=0;H.back=0;H.al=1;H.idle=0;H.call=0},
  snd(o){try{if(o){if(typeof hiss==='function')hiss(.3)}if(typeof clank==='function')clank(.3)}catch(e){}},
  /* egy lépés; ok: a gép nyugodtan áll a felszínen */
  step(dt,ok){if(!(dt>0))return;if(dt>.1)dt=.1;
+  if(H.call&&!ok)H.call=0;/* vészhelyzet (zuhanás, csörlő, a gép mégis elindult): a gyors visszaszállás */
+  if(H.ph===0&&H.pend&&H.open<=0){const d=H.pend;H.pend='';H.fire(d)}/* bent vannak, az ajtó csukva: indul a gép */
   if(H.ph===0){H.idle=ok?H.idle+dt:0;if(ok&&H.idle>=D.IDLE_S){H.ph=1;H.t=0;H.snd(1)}}
-  if(H.ph===1&&!ok){H.ph=2;H.back=0;for(let i=0;i<2;i++){const m=H.M[i];m.cig=0;if(m.s===3)m.s=4;else if(m.s===2)m.s=5;else if(m.s===1)m.s=0}}
+  if(H.ph===1&&(!ok||H.call)){H.ph=2;H.back=0;for(let i=0;i<2;i++){const m=H.M[i];m.cig=0;if(m.s===3)m.s=4;else if(m.s===2)m.s=5;else if(m.s===1)m.s=0}}
   if(H.ph===1){H.open=Math.min(1,H.open+dt/D.OPEN_S);H.t+=dt}
-  if(H.ph===2){H.back+=dt;if(H.back>D.BACK_S-D.FADE_S)H.al=cl((D.BACK_S-H.back)/D.FADE_S,0,1);if((H.M[0].s===0&&H.M[1].s===0)||H.back>=D.BACK_S)H.reset()}
+  if(H.ph===2){H.back+=dt;const lim=H.call?D.CALL_MAX_S:D.BACK_S;if(H.back>lim-D.FADE_S)H.al=cl((lim-H.back)/D.FADE_S,0,1);if((H.M[0].s===0&&H.M[1].s===0)||H.back>=lim)H.reset()}
   if(H.ph===0&&H.open>0){H.open=Math.max(0,H.open-dt/D.SHUT_S);if(H.open===0)H.snd(0)}
   for(let i=0;i<2;i++)H.move(H.M[i],dt)},
  move(m,dt){const g=D.GROUND[m.i],sill=H.sill();m.t+=dt;
@@ -36,8 +46,8 @@ const H=W.HATCH={off:0,idle:0,open:0/* 0 csukva … 1 nyitva */,ph:0/* 0 zárva,
    if(n==='walk'){const d=A[2]-m.a,st=D.WALK*dt;m.f=d<0?-1:1;H.view(m,0);if(Math.abs(d)<=st){m.a=A[2];done=true}else m.a+=m.f*st;m.ph+=dt*D.WALK*4.6}
    else{done=m.at>=A[1];if(n==='look'||(n==='scratch'&&m.i===1))H.view(m,1);else if(n==='wave')H.view(m,2);else{H.view(m,0);m.f=m.a>-6?-1:1}}
    m.cig=n==='smoke'?1:0;m.act=n;if(done){m.k++;m.at=0;if(m.k>=L.length)m.k=D.LOOP}}
-  else if(m.s===4){const d=D.X-m.a,st=D.RUN*dt;m.f=d<0?-1:1;H.view(m,0);m.ph+=dt*16;if(Math.abs(d)<=st){m.a=D.X;m.s=5}else m.a+=m.f*st}
-  else if(m.s===5){H.view(m,1);m.b-=D.CLIMB_IN*dt;m.ph+=dt*22;if(m.b<=sill){m.b=sill;m.s=0}}
+  else if(m.s===4){const d=D.X-m.a,st=(H.call?D.CALL_RUN:D.RUN)*dt;m.f=d<0?-1:1;H.view(m,0);m.ph+=dt*(H.call?11:16);if(Math.abs(d)<=st){m.a=D.X;m.s=5}else m.a+=m.f*st}
+  else if(m.s===5){H.view(m,1);m.b-=(H.call?D.CALL_CLIMB:D.CLIMB_IN)*dt;m.ph+=dt*(H.call?12:22);if(m.b<=sill){m.b=sill;m.s=0}}
   if(m.v!==m.v1){m.tw+=dt/D.TURN_S;if(m.tw>=.5)m.v=m.v1}else if(m.tw>0){m.tw+=dt/D.TURN_S;if(m.tw>=1)m.tw=0}
   if(m.s)H.pose(m,dt)},
  view(m,v){if(m.v1!==v){m.v1=v;if(m.tw<=0||m.tw>=.5)m.tw=1e-3}},
@@ -61,7 +71,7 @@ const H=W.HATCH={off:0,idle:0,open:0/* 0 csukva … 1 nyitva */,ph:0/* 0 zárva,
   if(sw>0){x.drawImage(sp.inn,-D.RX,-D.RY,2*D.RX,2*D.RY)}
   const k=Math.abs(c)<.05?(c<0?-.05:.05):c;x.translate(-D.RX,0);/* a szárny éle: a vastagsága a nyílással látszik */if(n>.05){x.save();x.translate(.1*n,0);x.scale(k,1+.05*n);x.drawImage(sp.edge,0,-D.RY,2*D.RX,2*D.RY);x.restore()}
   x.scale(k,1+.05*n);x.drawImage(c<0?sp.back:sp.door,0,-D.RY,2*D.RX,2*D.RY);if(c>0){x.translate(D.RX,0);x.rotate(ss(p/D.WHEEL_T)*TAU*1.25);const r=D.WHEEL_R+.05;x.drawImage(sp.wheel,-r,-r,2*r,2*r)}x.restore()},
- world(V){if(!H.on())return;const m=V.bm,mx=H.mx,K=V.K||1;H.step(V.dt,H.calm(V));if(H.ph===0)return;
+ world(V){if(!H.on())return;if(!H.wr)H.wrap();H.seen=H.now();const m=V.bm,mx=H.mx,K=V.K||1;H.step(V.dt,H.calm(V));if(H.ph===0)return;
   if(m){mx[0]=m.a;mx[1]=m.b;mx[2]=m.c;mx[3]=m.d;mx[4]=m.e;mx[5]=m.f;H.wx=V.rx+(m.e-V.cx)/K;H.wy=V.ry+(m.f-V.cy)/K}/* fordulás közben (nincs gépi rendszer) az utolsó hely, a világhoz rögzítve */
   else{mx[4]=V.cx+(H.wx-V.rx)*K;mx[5]=V.cy+(H.wy-V.ry)*K}
   const x=V.x;x.save();x.transform(mx[0],mx[1],mx[2],mx[3],mx[4],mx[5]);x.globalAlpha=H.al;x.lineCap='round';x.lineJoin='round';H.ladder(x);
@@ -129,5 +139,8 @@ H.spr=sprites;H.sheet=k=>sprites()?sp[k]:null;
 /* bekötés: a legénység rajza helyett az ajtó; a palack az ajtó mellé kerül */
 if(D.ON){if(W.BG&&BG.crew){const old=BG.crew;BG.crew=function(x,o){if(H.on())H.hull(x,o);else old(x,o)}}
  if(W.O2&&O2.A0!==undefined){O2.A0=D.O2[0];O2.A1=D.O2[1];O2.B=D.O2[2];O2.R=D.O2[3]}}
+/* v7.30: amíg kint a legénység, az indítás csak visszahívja őket; a gép utánuk magától indul (HAZA és megálló azonnal) */
+/* a go() az index.html fő szkriptjében születik, e fájl után: a burkolás az első rajzolt képkockánál történik (egyszer) */
+H.wrap=()=>{if(H.wr||typeof W.go!=='function')return;const g0=W.go;W.go=function(s){if(H.want(s))return;return g0.apply(this,arguments)};H.wr=1};
 if(W.on)on('world.front',V=>{try{H.world(V)}catch(e){H.reset();H.off=1;if(W.DBG)DBG.err='hatch: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

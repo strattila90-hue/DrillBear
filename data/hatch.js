@@ -24,6 +24,10 @@ W.HATCHDATA=F({
  GAP_S:1.5,                  // a második ennyivel később indul
  STEP_S:.45,CLIMB:1.75,WALK:1.35,// kilépés ideje; létra és séta sebessége (gépi m/s)
  RUN:9,CLIMB_IN:9,BACK_S:.85,FADE_S:.18,// indulásnál: futás, létra, a teljes visszaszállás korlátja, eltűnés
+ // v7.30: ha a játékos indítana, amíg kint vannak, a gép megvárja őket: futva vissza, létrán fel, ajtó be, és csak utána indul
+ CALL_RUN:3.2,CALL_CLIMB:2.2,// visszahíváskor: futás és létramászás sebessége (gépi m/s)
+ CALL_MAX_S:8,              // a várakozás felső korlátja (s): utána a legénység bent van, a gép indul
+ LIVE_S:.5,                 // ha a legénységet ennyi ideje nem rajzolta a játék (másik lap), nincs várakozás
  POSE_K:11,TURN_S:.16,       // a testtartás simítása (1/s), megfordulás ideje
  LADDER:.34,RUNG:.3,         // létra szélessége, fokainak távolsága
  /* teendők: [mit, mp, hely]. walk: séta a helyre; look: háttal a gépet nézi; eye: oldalról nézi; scratch: vakarja a fejét;

@@ -144,7 +144,7 @@ W.I18N_LONG=W.I18N_LONG.concat([[/\{i:moon\} Éjszaka a napelemek nem termelnek 
 })(typeof window!=='undefined'?window:globalThis);
 /* v5.69: nagy kijelző, HAZA gomb, Hamuúr, mélységi hangulat */
 (function(W){'use strict';W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
-"HAZA":"HOME","HAZA!":"HOME!","ÚTON HAZA":"HEADING HOME","vissza a bázisra":"back to base","tele a raktér":"hold full","koppints: megállás":"tap to stop",
+"HAZA":"HOME","HAZA!":"HOME!","ÚTON HAZA":"HEADING HOME","vissza a bázisra":"back to base","tele a raktér":"hold full","{i:home} A legénység visszaszáll…":"{i:home} The crew is climbing back in…","koppints: megállás":"tap to stop",
 "kevés üzemanyag / sérült páncél":"low fuel / damaged armor","ideje visszafordulni":"time to turn back",
 "{i:mountain} A gerincen a Hamuúr áll, magasba tartott, izzó gyűrűvel. Mióta vár itt? És mire?":"{i:mountain} The Ash Lord stands on the ridge, a glowing ring held high. How long has he waited here? And for what?",
 "ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD","{i:dot} LASSÍTOTT FELVÉTEL":"{i:dot} SLOW MOTION",
