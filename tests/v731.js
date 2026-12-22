@@ -31,11 +31,11 @@ t('a Műhely ürítőkapuja (v7.31, Straszi: „a fúrógép tolatva álljon rá
  run(D.DUMP_MIN_S+D.DOOR_S*2+D.GATE_S+.5,false);ok(K.gate<1);run(D.MOVE_S+D.GATE_S,false);eq(K.gate,0,'leengedve');eq(K.ph,0);
  const hd=rd('js/hd2ddepot.js');ok(/HSHED\.dyn\(c,t,KIT,tt,m,m\[0\]\+MOX,W\.DOCK\?DOCK\.door:0,W\.DOCK\?DOCK\.dump:0,W\.DOCK\?DOCK\.gate:0\)/.test(hd));ok(!/DOCKDATA[^;]*SHED|DK\.SHED/.test(hd),'a külön ürítő szín megszűnt')});
 t('FDRY: hevítés -> csapolás -> az üst a formák fölé -> öntés -> vissza; formánként hő 1 … 0, üres forma −1; hibás bemenetre véges; nem foglal',()=>{const g=boot(),F=g.sb.FDRY,D=g.sb.DOCKDATA,C=D.CYCLE_S;
- const seq=[];for(let u=0;u<1;u+=.01){const p=F.at(C*3+u*C);if(seq[seq.length-1]!==p)seq.push(p);ok(F.k>=0&&F.k<=1);ok(Number.isFinite(F.y))}eq(seq.join(''),'01234');
+ const seq=[];for(let u=0;u<1;u+=.01){const p=F.at(C*3+u*C);if(seq[seq.length-1]!==p)seq.push(p);ok(F.k>=0&&F.k<=1);ok(Number.isFinite(F.s))}eq(seq.join(''),'01234');
  let pours=0;for(let u=0;u<1;u+=.002){F.at(u*C+C);if(F.pour>=0){pours++;ok(F.pour<D.MOLDS);ok(F.tilt>.25)}}ok(pours>0,'önt');
  eq(F.heat(0,0),-1,'az elején üres');const tp=C*(D.PH[2]+(D.PH[3]-D.PH[2])/D.POUR_PER);near(F.heat(F.mold(0,0),tp+.01),1,.01,'frissen öntött');near(F.heat(F.mold(0,0),tp+D.COOL_S*.5),.5,.02,'félig hűlt');
  {const h=F.heat(F.mold(0,0),tp+D.COOL_S*.9);ok(h>=0&&h<.2,'majdnem kihűlt: '+h)}for(let i=0;i<D.MOLDS;i++){const h=F.heat(i,1e5);ok(h>=0&&h<=1,'hő '+i)}
- for(const v of[NaN,Infinity,-Infinity,-5]){F.at(v);ok(Number.isFinite(F.y)&&Number.isFinite(F.k)&&Number.isFinite(F.tilt));const h=F.heat(2,v);ok(h===-1||(h>=0&&h<=1))}
+ for(const v of[NaN,Infinity,-Infinity,-5]){F.at(v);ok(Number.isFinite(F.s)&&Number.isFinite(F.k)&&Number.isFinite(F.tilt));const h=F.heat(2,v);ok(h===-1||(h>=0&&h<=1))}
  noGC(F.at,'FDRY.at');noGC(F.heat,'FDRY.heat');noGC(F.mold,'FDRY.mold')});
 t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry.js – az index.html-ben a js/hd2dplant.js után, az sw.js listájában; a rajz nem foglal; VER 7.31, drillup-v257',()=>{const g=boot(),h=rd('index.html'),sw=rd('sw.js'),F=['data/depotdock.js','js/depotdock.js','js/hd2dshed.js','js/hd2dfoundry.js'];
  let last=h.indexOf('src="js/hd2dplant.js"');ok(last>0);for(const f of F){const i=h.indexOf('src="'+f+'"');ok(i>last,'sorrend: '+f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}ok(last<h.indexOf('src="js/hd2ddepot.js"'));

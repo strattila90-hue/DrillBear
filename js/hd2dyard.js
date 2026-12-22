@@ -12,8 +12,8 @@ const DASH=[0,0],NODASH=[];// előre foglalt szaggatás-minták
 const G={
  ground(c,t,K,px){const D=W.GROUNDDATA;if(!D||!K)return;const J=K.PJ,R=D.ROAD,RC=D.ROAD_C,x1=px?t.PW:R[2],y0=R[1],y1=R[1]+R[3];
   // vízelvezető árok a betonudvar alján, rácsokkal
-  K.quad(c,'#3e3c38',2,D.GUTTER_Y-.18,0,44,D.GUTTER_Y-.18,0,44,D.GUTTER_Y+.18,0,2,D.GUTTER_Y+.18,0);
-  c.strokeStyle='rgba(160,156,148,.55)';c.lineWidth=1;c.beginPath();for(let x=3;x<44;x+=2.2){K.mv(c,x,D.GUTTER_Y-.18,.01);K.ln(c,x+.9,D.GUTTER_Y-.18,.01);K.mv(c,x,D.GUTTER_Y+.18,.01);K.ln(c,x+.9,D.GUTTER_Y+.18,.01)}c.stroke();
+  const gx=D.GUTTER_X1;K.quad(c,'#3e3c38',2,D.GUTTER_Y-.18,0,gx,D.GUTTER_Y-.18,0,gx,D.GUTTER_Y+.18,0,2,D.GUTTER_Y+.18,0);
+  c.strokeStyle='rgba(160,156,148,.55)';c.lineWidth=1;c.beginPath();for(let x=3;x<gx-1;x+=2.2){K.mv(c,x,D.GUTTER_Y-.18,.01);K.ln(c,x+.9,D.GUTTER_Y-.18,.01);K.mv(c,x,D.GUTTER_Y+.18,.01);K.ln(c,x+.9,D.GUTTER_Y+.18,.01)}c.stroke();
   // út: aszfalt, padka, foltok, keréknyom, felezővonal; rámpa a placcról
   const A=D.RAMP;K.quad(c,RC[0],A[0],A[1],0,A[0]+A[2],A[1],0,A[0]+A[2],y0,0,A[0],y0,0);
   K.quad(c,'#7a7466',R[0]-.3,y0-.25,0,x1,y0-.25,0,x1,y1+.25,0,R[0]-.3,y1+.25,0);K.quad(c,RC[0],R[0],y0,0,x1,y0,0,x1,y1,0,R[0],y1,0);

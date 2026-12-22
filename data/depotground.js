@@ -29,6 +29,7 @@ W.GROUNDDATA=F({
  // ---- talaj: keréknyomok a földsávon, aknafedlapok, vízelvezető ----
  RUTS:F([44.5,45.5]),     // keréknyomok x-e a vágány melletti földsávon
  MANHOLES:F([F([24,16]),F([27,28]),F([6,28.5]),F([28,36])]),
- GUTTER_Y:42.2            // a betonudvar alsó szélén vízelvezető árok
+ GUTTER_Y:42.2,           // a betonudvar alsó szélén vízelvezető árok …
+ GUTTER_X1:30.5           // … eddig (utána az öntöde formasora)
 });
 })(typeof window!=='undefined'?window:globalThis);

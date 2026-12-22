@@ -21,13 +21,13 @@ W.DOCKDATA=F({
  // ---- vas-öntöde (js/hd2dfoundry.js) ----
  FDRY:F([31,34,8,7,5.2]),            // csarnok (a telek üres, alsó részén, a placc és a vágány között): x, y, dx, dy, falmagasság
  STACK:F([32.3,35.2,1.2,11]),      // kémény: x, y, oldal, magasság
- FURN:F([41.3,35.4,1.25,4.2]),       // kemence (álló henger): x, y, sugár, magasság; a csapolócsőr a +x oldalon, az üst alatta vár
- MOLD0:F([42.2,36.9]),MOLD_D:F([1.5,.9,.5]),MOLD_STEP:1.05,// első forma (x, y), forma mérete (dx, dy, dz), osztás y-ban
- GANTRY:F([40.8,45.2,34.6,43.4,5]),// futódaru: két sín x-e, y-tartomány, magasság
+ MOLD0:F([32.2,42]),MOLD_D:F([.9,1.4,.5]),MOLD_STEP:1.2,// v7.31 csapolás: a formasor a csarnok előtt, x mentén: első forma (x, y), mérete (dx, dy, dz), osztás x-ben
+ GANTRY:F([41.45,43.85,31.6,40.6,5]),// futódaru a formasor fölött, x mentén: két sín y-ja, x-tartomány, magasság
+ PARK_X:40,         // a futódaru üstjének helye két öntés között (az olvasztó csatornája felől veszi át a fémet)
  LADLE:F([.55,.75,2.6]),             // üst: sugár, magasság, függési magasság (alja)
  FOCUS_UNL:F([22,17]),// kirakodáskor a kamera ide közelít (a gép és a Műhely ürítőkapuja)
- CYCLE_S:16,        // egy öntési ciklus
- PH:F([.40,.52,.60,.88]),// a ciklus határai: hevítés -> csapolás -> az üst a formák fölé -> öntés -> vissza
+ CYCLE_S:24,        // egy öntési ciklus = a csapolás ciklusa (TAPDATA.PH_S összege; a teszt ellenőrzi)
+ PH:F([.5625,.62,.70,.92]),// a ciklus határai: csapolás (nyitás, folyás, zárás) -> az üst megtelik -> a formák fölé -> öntés -> vissza
  MOLDS:6,POUR_PER:2,// formák száma, ciklusonként ennyit önt
  COOL_S:48,         // ennyi alatt hűl ki egy öntecs (izzó sárga -> vörös -> szürke vas)
  SPARKS:18,         // szikrák a csapolásnál és az öntésnél
