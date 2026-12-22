@@ -30,7 +30,18 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
 
 ## Képernyőképek
-<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Indulás a kilövőállásról: műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn: gép-, depó- és vonatkártya, izometrikus telep és fejlesztési csempék" width="240"></p>
+<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Indulás a kilövőállásról: műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"></p>
+
+## Újdonságok a v7.31-ben – megújult Depó
+<p><img src="docs/tapping-hu.jpg" alt="Csapolás az öntödében: megnyílik a csapolónyílás, a fehér-sárga fém a csatornán az üstökbe folyik, a nyílást lezárják, a fém kihűl és kérgesedik" width="560"></p>
+
+- **Csapolás az öntödében**: 24 másodpercenként kifúrják az olvasztó csapolónyílását, és szikraesővel tör elő a fehér-sárga vas. Tűzálló csatornában folyik az üstök felé, a tetején úszó salakot egy gát visszatartja és a salakteknőbe vezeti. A fém színe a valódi hőmérsékletét követi (Newton-hűlés 1480 °C-ról): fehér-sárga mag, narancsra, majd vörösre hűlő szélek, sötét kéreg, amelynek repedései még izzanak. Füst, hőremegés, éjjel pedig az izzó fém világítja meg a telepet.
+- **A Depóval együtt fejlődik**: a raktártelep szintjével nagyobb olvasztó, hosszabb csatorna és 1, 2 vagy 3 üst. A futódaru ezután a kokillákba önti a vasat.
+- **A gép tolatva áll rá a Műhelyre**: merülés után a fúrógép a Műhely ürítőkapujához tolat, felmegy a redőny, és az érc a garatba ömlik.
+- **Összekötött telep**: két vágány kitérővel a teljes képernyőn át, út szintbeli átjáróval, járdák, szalaghíd az öntödéig, vízelvezető árok és aknafedlapok.
+- **Egyetlen depónézet**: a régi felülnézet megszűnt – a Depó már csak izometrikus, 3D-szerű kép, és az Alapnézetből csak nagyítani lehet.
+
+<p><img src="docs/depot-unload-hu.jpg" alt="A fúrógép tolatva áll a Műhely ürítőkapujához" width="420"></p>
 
 ## Újdonságok (v7.27 – v7.30)
 <p><img src="docs/meltdown-hu.jpg" alt="Műhely Tesztüzem: a gép a fúrófejtől hátrafelé fokozatosan olvad, az izzó fém a növekvő tócsába csepeg" width="560"></p>
@@ -87,6 +98,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 © 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
 A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: Strasszer Attila.
+
+## v7.31 – megújult Depó, csapolás az öntödében
+- Depó: a felülnézet törölve, az Alapnézetből csak nagyítani lehet; rajzhibánál az egyszerűbb izometrikus tartalékrajz jön, nem a régi nézet.
+- Éjszakai javítás: a Pixi-lámpafény nem létező változója miatt telefonon éjjel a felülnézet ugrott be.
+- A gép tolatva áll a Műhely ürítőkapujához (redőny, rácsos garat, ömlő érc); vasöntöde olvasztóval, futódaruval és kokillákkal.
+- Telep: két vágány kitérővel a teljes képernyőn át, út és szintbeli átjáró, járdák, szalaghíd, árok és aknafedlapok.
+- Csapolási ciklus (nyitás, folyás, zárás, hűlés) hőmérséklet szerinti színekkel, kéreggel és izzó repedésekkel, salakleválással, üstökkel; a szikrák, a füst és a fények előre létrehozott készletből, képkockánkénti foglalás nélkül; a raktártelep szintjével fejlődik.
+- Az „Elszállítás” gomb angolul is lefordítva.
 
 ## v7.30 – nyugodt gép, előbb beszáll a legénység, LED a féken, csepegő olvadás
 - A gép remegése helyett lassú ringás (legfeljebb 0,5 px, 1,5–2 Hz); a kemény kőzet és a kőzetelakadás rándításai maradnak; „kevesebb mozgásnál” semmi.

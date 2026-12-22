@@ -766,6 +766,7 @@ window.I18N_DICT={
 "{i:arrD}{i:loco} Kirakodás és eladás": "{i:arrD}{i:loco} Unload and sell",
 "Kirakodás és eladás": "Unload and sell",
 "Eladás": "Sell",
+"Elszállítás": "Ship out",
 "Tömörítés": "Compress",
 "relikvia a falon": "relic on the wall",
 "következő jutalom": "next reward",
