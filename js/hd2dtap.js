@@ -45,8 +45,8 @@ const HT={G,geo,lightCanvas,front,level,
    J.p(D.LADLE_X,y,.25+D.LADLE_H);c.fillStyle='#141210';c.beginPath();c.ellipse(J.X,J.Y,D.LADLE_R*J.s*1.2,D.LADLE_R*J.s*.6,0,0,6.2832);c.fill()}},
  dyn(c,t,K,tt,ls,px,dk){const D=W.TAPDATA,T=W.TAP;if(!K||!geo(ls))return;T.at(tt);const J=K.PJ,C=D.COL,fx=G.fx,w=D.RUN_W,fl=T.flow,s=J.s,rm=!!(W.NAT&&NAT.reduced&&NAT.reduced());
   // csapolónyílás: kifúrják (sötét -> izzó), folyáskor fehér-sárga, záráskor agyagdugó
-  if(T.p<3){const o=T.open,hw=.12+.12*o;J.p(fx,G.hy,G.hz);c.fillStyle=T.p===0&&fl<.02?'#3a1a10':C[T.col(T.temp(0,0))];c.globalAlpha=.4+.6*Math.max(o,fl);
-   c.beginPath();c.ellipse(J.X,J.Y,hw*s*1.3,hw*s*.9,0,0,6.2832);c.fill();c.globalAlpha=1;if(T.p===2){c.fillStyle='#6a4a34';c.globalAlpha=T.k;c.beginPath();c.ellipse(J.X,J.Y,hw*s*1.3,hw*s*.9,0,0,6.2832);c.fill();c.globalAlpha=1}}
+  if(T.p<3){const o=T.open,hw=.14+.16*o;J.p(fx,G.hy,G.hz);if(T.p===0){c.fillStyle=C[3];c.globalAlpha=.5*o;c.beginPath();c.ellipse(J.X,J.Y,hw*s*1.8,hw*s*1.3,0,0,6.2832);c.fill()}// a kifúrt nyílás körül izzik a tűzálló anyag
+   c.fillStyle=T.p===0&&fl<.02?C[4]:C[T.col(T.temp(0,0))];c.globalAlpha=.4+.6*Math.max(o,fl);c.beginPath();c.ellipse(J.X,J.Y,hw*s*1.3,hw*s*.9,0,0,6.2832);c.fill();c.globalAlpha=1;if(T.p===2){c.fillStyle='#6a4a34';c.globalAlpha=T.k;c.beginPath();c.ellipse(J.X,J.Y,hw*s*1.3,hw*s*.9,0,0,6.2832);c.fill();c.globalAlpha=1}}
   // a kitörő sugár: a nyílásból a csatorna elejére
   if(fl>.01){const y1=G.yS+.45,z1=zr(y1)+.02;for(let k=0;k<2;k++){c.strokeStyle=k?C[0]:C[2];c.lineWidth=Math.max(1,s*(k?.16:.34)*(.4+.6*fl));c.beginPath();K.mv(c,fx,G.hy,G.hz);K.ln(c,fx,G.hy+.18,G.hz-.12);K.ln(c,fx,y1-.1,z1+.15);K.ln(c,fx,y1,z1);c.stroke()}}
   // a fém a csatornában: szakaszonként szél és mag (hő szerint), kéreg izzó repedésekkel, salak a gát előtt, fényes csíkok

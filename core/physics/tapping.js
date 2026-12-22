@@ -50,7 +50,7 @@ const TAP={CYC,
  active(n){n=Math.max(1,fin(+n,1)|0);if(TAP.p===1)return Math.min(n-1,Math.floor(TAP.k*n));if(TAP.p===2&&TAP.flow>.05)return n-1;if(TAP.p===0&&TAP.flow>.05)return 0;return -1},
  // i. szikra t-kor a nyílásnál (x0, y0, z0): o[0..3] = x, y, z, élet (1 friss … 0 kihunyt; 0 = nem látszik). A nyílás a +y felé néz.
  spark(i,t,x0,y0,z0,o){t=Math.max(0,fin(+t,0));const L0=D.SPARK_LIFE_S[0],L1=D.SPARK_LIFE_S[1],life=L0+(L1-L0)*hs(i+1),ph=hs(i+2)*life,c=(t+ph)/life,m=Math.floor(c),tau=(c-m)*life;
-  const st=t-tau;TAP.at(st);const on=TAP.flow*(.35+.65*TAP.open);TAP.at(t);if(!(hs(i*7+m*13)<on)){o[0]=x0;o[1]=y0;o[2]=z0;o[3]=0;return o}
+  const st=t-tau;TAP.at(st);const on=Math.max(TAP.flow*(.35+.65*TAP.open),TAP.p===0?TAP.open*.4:0);/* nyitáskor a lándzsa már szikrázik */TAP.at(t);if(!(hs(i*7+m*13)<on)){o[0]=x0;o[1]=y0;o[2]=z0;o[3]=0;return o}
   const v=D.SPARK_V[0]+(D.SPARK_V[1]-D.SPARK_V[0])*hs(i+3+m*5),a=(hs(i+4+m*3)-.5)*2.2,el=.15+hs(i+5+m)*.9,vh=v*Math.cos(el),vz=v*Math.sin(el);
   o[0]=x0+Math.sin(a)*vh*tau;o[1]=y0+Math.cos(a)*vh*tau;o[2]=Math.max(0,z0+vz*tau-D.G_MS2*tau*tau*.5);o[3]=cl(1-tau/life,0,1);return o},
  // i. füstfolt t-kor a pont fölött: o = x, y, z, élet (1..0), sugár (m); erősség a folyammal
