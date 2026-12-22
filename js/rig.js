@@ -330,7 +330,7 @@ function bha(x,ts,HX,by,s,hw,cwid,g){const drill=RIG.ph==='drill',rot=drill?ts*R
   x.fillStyle='rgba(255,240,180,.4)';x.beginPath();x.arc(0,2,br*1.35,0,Math.PI);x.fill()}
  x.restore()}
 function draw(ts,dt){const x=cx,w=CW,h=CH,g=RIG.st(),R=RIG.rig(),lv=g.lv,n=g.p.length;
- x.setTransform(dp,0,0,dp,0,0);x.fillStyle='#0b0812';x.fillRect(0,0,w,h);let shx=0,shy=0;if(RIG.shake>0){shx=(Math.random()-.5)*10*RIG.shake;shy=(Math.random()-.5)*10*RIG.shake;x.translate(shx,shy)}
+ x.setTransform(dp,0,0,dp,0,0);x.fillStyle='#0b0812';x.fillRect(0,0,w,h);let shx=0,shy=0;if(RIG.shake>0&&!(W.NAT&&NAT.reduced&&NAT.reduced())/* v7.30: „kevesebb mozgás” – nincs rázás */){shx=(Math.random()-.5)*10*RIG.shake;shy=(Math.random()-.5)*10*RIG.shake;x.translate(shx,shy)}
  const TH=Math.round(Math.min(h*.44,250)),GY=TH-20,HX=Math.round(w*.34);
  // ---------- felszín (élethű modell: alépítmény, BOP, torony, csigasor, csörlő, top drive, iszaprendszer, dízelház)
  x.drawImage(sky(w,TH),0,0,w,TH);

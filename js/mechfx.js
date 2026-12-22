@@ -19,6 +19,9 @@ const MX={cl:0,pc:0,snd:{},
   if(!tg&&old>.999&&c<.999)MX.sound('unlock');
   if(!tg&&old>.4&&c<=.4)MX.sound('retr-out')},
  // finom, a motor fordulatától és a szinttől függő remegés (méterben)
+ /* v7.30: lassú ringás a motorremegés helyett; e: 0…1 (motor / fúrás erőssége). Képpontban, az újrahasznált MX.sw tömbbe ír (nincs foglalás). */
+ sw:new Float64Array(2),
+ sway(ts,e){const o=MX.sw,D=W.SWAYDATA;o[0]=0;o[1]=0;if(!D||!(e>0)||!Number.isFinite(ts))return o;const k=Math.min(1,e),A=D.PX*k*Math.SQRT1_2,t=ts/1e3;o[0]=A*Math.sin(2*Math.PI*D.HZ_X*t);o[1]=A*Math.sin(2*Math.PI*D.HZ_Y*t+D.PH);return o},
  jit(ts){if(!W.ENG||ENG.rpm<.15)return[0,0];const A=.03*ENG.rpm*(1+.6*ENG.ld)*[1.6,1.35,1.1,1,.7,.5,.4][ERA('d')]*(S.st==='idle'?.55:1);
   return[(Math.sin(ts/23)*.6+Math.sin(ts/37+1)*.4)*A,(Math.sin(ts/19+2)*.5+Math.sin(ts/41)*.5)*A*.7]},
  // ---------- hangok (WebAudio; a játék saját AC/NB csomópontjaival) ----------
