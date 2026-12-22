@@ -2,7 +2,7 @@
    • [flame] Túlterhelés (hő / nyomás a páncél határa fölött): visszaszámlálás „a páncél kb. N mp múlva felmond”. Koppintás: [home] haza.
      (A páncél csak menet / fúrás közben fogy, a játék képlete szerint: (0,02 + 0,2·túllépés) % játék-mp-enként, a gyorsított idővel valós mp-re váltva –
      hazafelé ([home]) az idő valós, így ott a páncél lassabban fogy.)
-   • [blast] Zuhanás: ha a zuhanófék KI van és a sebesség közelít ahhoz, amelynél a becsapódás a mostani páncélállapotnál halálos. Koppintás: fék BE.
+   • [blast] Zuhanás: ha a zuhanófék teljesen KI van (v7.30: részben húzott karnál sincs) és a sebesség közelít ahhoz, amelynél a becsapódás a mostani páncélállapotnál halálos. Koppintás: fék BE.
    • [fuel] Üzemanyag (ha az automatikus visszatérés ki van kapcsolva): ha a tartály már csak a visszaútra elég. Koppintás: [home] haza.
    A sáv a Fúrás nézetben, menü / kisfilm / robbanás nélkül látszik; legfeljebb 4×/mp frissül, és csak ha a szöveg változik. */
 (function(W){
@@ -13,7 +13,7 @@ const WRN={cur:null,acc:0,last:'',
  // hő / nyomás: túllépés (0 = a határon belül) és a hátralévő idő (mp) a páncél felmondásáig
  heat(){if(typeof S==='undefined'||!(S.depth>0))return null;let c,h;try{c=calc();h=H[S.u.h]}catch(e){return null}if(!c||!h)return null;
   const r=Math.max(c.Tm/h[1],c.P/h[2])-1;if(!(r>0)||S.st==='idle')return null;/* állva a páncél nem fogy */const rate=.02+r*.2,ttl=Math.max(0,(+S.hp||0)/(rate*WRN.k()));return{r,rate,ttl,hot:c.Tm/h[1]>=c.P/h[2]}},
- fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.on))return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75)return null;return{v,lv,dead:v>=lv}},
+ fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.lv>0)/* v7.30: csak teljesen KI fékkel (részben húzott karnál sem) */)return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75)return null;return{v,lv,dead:v>=lv}},
  fuel(){if(typeof S==='undefined'||!(S.depth>0)||S.st==='H'||(S.set&&S.set.auto)||(W.WIN&&WIN.on&&WIN.on()))return null;let need=0;try{need=calc().need}catch(e){return null}
   if(!(need>0)||S.fuel>need*1.25)return null;return{need,fu:+S.fuel||0,short:S.fuel<need}},
  // a játék gyorsított ideje (sim(): a fúrás S.set.sc-szeres, a menet legfeljebb 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben

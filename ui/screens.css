@@ -161,4 +161,10 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .m3x .icn,.srx .icn,.upX .icn,.kzx .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
 #kzW .kzx{width:32px;height:32px;min-width:32px;min-height:32px}
 #kzW .kzx .icn{width:22px;height:22px}
+
+/* v7.30 (Straszi): visszajelző LED a zuhanófék karján – KI: sötét, részben húzva: borostyán, BE: zöld; nem villog */
+.bkV .bkT{display:inline-flex;align-items:center;gap:4px}
+.bkV .bkL{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-redcopper-800);box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.55)}
+.bkV.bkp .bkL{background:var(--warn);box-shadow:0 0 6px var(--warn),0 0 0 1px rgba(0,0,0,.55)}
+.bkV.bkon .bkL{background:var(--ok);box-shadow:0 0 7px var(--ok),0 0 0 1px rgba(0,0,0,.55)}
 }
