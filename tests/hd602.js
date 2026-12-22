@@ -15,7 +15,7 @@ t('beállítás-felirat: a régi formák változatlanok („Cím: leírás”, �
  eq(row('Közeli nézet a fúrófejről (kisablak fúrás közben)'),['Közeli nézet a fúrófejről','kisablak fúrás közben']);
  eq(row('Élethű effektek – vignetta'),['Élethű effektek','vignetta']);eq(row('FPS-kijelző'),['FPS-kijelző',null]);
  ok(rd('js/theme.js').includes('setHTML(){return\'\'}'),'v7.14: a téma-sor megszűnt (csak Dioráma)')});
-t('éles pixelek: Dioráma módban a játékvászon nem mosódik el (pixelated), a klasszikus téma vászna érintetlen',()=>{const css=rd('ui.css');
+t('éles pixelek: Dioráma módban a játékvászon nem mosódik el (pixelated), a klasszikus téma vászna érintetlen',()=>{const css=require('./css').legacy();
  ok(/:root\[data-theme="hd2d"\] #cv\{[^}]*image-rendering:pixelated/.test(css));ok(!/^#cv\{[^}]*image-rendering/m.test(css),'klasszikus #cv változatlan')});
 // a depó rajza egy kitalált vászonnal; a puffer és a vászon mérete visszaolvasható
 const paint=(store,dpr,cw,ch,lv)=>{const g=boot({store});g.engineOn();const S=g.T.S,sb=g.sb;S.cash=1e12;g.T.tab=3;S.bd={s:lv,b:lv,v:lv,m:lv};sb.devicePixelRatio=dpr;

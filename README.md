@@ -32,7 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Starting a dive from the launch pad: instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen: machine, depot and train cards, the isometric yard and upgrade tiles" width="240"></p>
 
-## What's new (v7.27 – v7.30)
+## What's new (v7.27 – v7.31)
+
+- **10 languages** (v7.31): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The flag button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
+- **Larger text** (v7.31): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
 <p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
 
 - **Articulated machine** (v7.27–v7.29): a two-part body with a flexible joint and a friction shield; it turns on the spot in 3D and steers through curves.
@@ -61,10 +64,10 @@ python3 -m http.server 8000      # then open http://localhost:8000
 npm test                         # node tests/run.js  (headless; no browser needed)
 node tests/par.js 2              # full test run on 2 processes (~3 min)
 ```
-Structure: `index.html` (core + inline script) · `js/*.js` (feature modules, loaded as plain script tags) · `ui.css` · `sw.js` (service worker, network-first; bump the cache name `V` and add new files to `A`) · `manifest.webmanifest` · `tests/`.
+Structure: `index.html` (core + inline script) · `js/*.js` (feature modules, loaded as plain script tags) · `ui/` (look: tokens, components, screens) · `lang/` (language packs) · `sw.js` (service worker, network-first; bump the cache name `V` and add new files to `A`) · `manifest.webmanifest` · `tests/`.
 
 ### Localization
-`js/i18n.js` is a translation layer: when the language is English it replaces visible text (DOM text, labels, text drawn on canvas) using the dictionary in `js/i18n_en.js` (`"hungarian text": "English text"`). Texts that are not in the dictionary stay Hungarian. To add a string: add it to the dictionary and reload. The language is stored in `localStorage` (`du_lang`), not in the save.
+`js/i18n.js` is a translation layer: when the language is English it replaces visible text (DOM text, labels, text drawn on canvas) using the dictionary in `lang/en.js` (`"hungarian text": "English text"`). Texts that are not in the dictionary stay Hungarian. To add a string: add it to the dictionary and reload. The language is stored in `localStorage` (`du_lang`), not in the save.
 
 ## Save data
 Stored in the browser's local storage. Menu → Settings → Data: **export / import** your save regularly.

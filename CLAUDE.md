@@ -8,7 +8,12 @@
   1. vedd fel az `index.html` szkriptlistájába,
   2. vedd fel az `sw.js` `A` gyorsítótár-listájába,
   3. kiadáskor emeld az `sw.js` `V` és az `index.html` `VER` értékét.
-- **Szövegek:** a játék magyarul íródott; az angol a `js/i18n_en.js` / `js/i18n_en2.js` szótárból jön (`"magyar": "English"`). Új látható szövegnél mindkettőt add meg.
+- **Szövegek:** a játék magyarul íródott; az angol a `lang/en.js` szótárból jön (`"magyar": "English"`), a többi nyelv (`lang/de.js`, `sk`, `cs`, `uk`, `ar`, `zh`, `ja`, `hi`) az angolból (`"English": "Deutsch"`). Csak a kiválasztott nyelv fájlja töltődik be (`js/i18n_load.js`). Új látható szövegnél a magyar és az angol mellett **mind a 8 nyelvet** add meg; a `tests/i18n731.js` hibát jelez, ha egy nyelvből hiányzik egy szöveg. Kódban a nyelv vizsgálata `I18N.lang!=='hu'` (nem `==='en'`). Új nyelv: egy sor a `data/langs.js`-ben + `lang/<kód>.js` + `sw.js` `LANG_PRE`.
+- **Felület (v7.31):** a kinézet a `ui/` mappában van, képernyőnként külön fájlban – előbb ott keresd, ne a `js/`-ben:
+  - `ui/tokens.css` – színek, betűk, méretek, szegecs és fémtextúra (itt változtatva az egész játék követi); `ui/components.css` – gomb (`.du-btn`), panel, csempe kinézete;
+  - `ui/theme/` – alap, nyelvi betűk (`fonts-lang.css`), szövegillesztés a leghosszabb nyelvhez (`textfit.css`);
+  - `ui/components/` – közös elemek (gombok, üzenetszalag, nyelvválasztó); `ui/screens/` – `mainmenu`, `hud` (Fúrás), `depot`, `workshop`, `knowledge`, `settings`, `topbar` stílusa, illetve a `.js` párjuk a tartalommal.
+  - A `legacy` réteg fájljainak sorrendje (`index.html` `@import`) számít. Modul ne injektáljon stílust, ha van hozzá képernyőfájl.
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
   - `npm test` – böngésző nélküli Node-tesztek (`tests/run.js`)
@@ -80,5 +85,5 @@ Minden új mechanikánál (pl. új fúrófej, iszapnyomás-rendszer, rézsű-rel
    - az adatstruktúrát és a pontos SI képleteket,
    - az edge case-eket és a teljesítményhatást.
 2. **Tiszta fizika + teszt.** Csak `core/physics/` és `data/` réteg; UI-t, grafikát nem érintesz. Tesztek a `tests/` alá: normál eset, 0-ás bemenet, maximális terhelés. `npm test` zöld.
-3. **Bekötés.** Megjelenítés (műszerek, HUD), hang és haptika eseményalapon. A fő ciklusban nincs allokáció. Új látható szöveg magyarul és angolul (`js/i18n_en*.js`).
+3. **Bekötés.** Megjelenítés (műszerek, HUD), hang és haptika eseményalapon. A fő ciklusban nincs allokáció. Új látható szöveg minden nyelven (`lang/*.js`).
 4. **Audit (self-critique).** Nézd át a kódot a 2–4. pont szerint: rejtett `NaN`/`Infinity`, mértékegység-eltérés, GC-tüske a 60 FPS-es ciklusban, sérült meglévő funkció. Csak a talált hibákat listázd és javítsd; a végén `node check.js` és `npm test`.

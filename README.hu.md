@@ -32,7 +32,10 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 ## Képernyőképek
 <p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Indulás a kilövőállásról: műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn: gép-, depó- és vonatkártya, izometrikus telep és fejlesztési csempék" width="240"></p>
 
-## Újdonságok (v7.27 – v7.30)
+## Újdonságok (v7.27 – v7.31)
+
+- **10 nyelv** (v7.31): a magyar és az angol mellett német, szlovák, cseh, ukrán, arab, kínai, japán és hindi. A választó zászlós gombja a főmenü jobb felső sarkában van. Az angol mód magyarul maradt feliratai is le vannak fordítva.
+- **Nagyobb szövegek** (v7.31): a menük és panelek betűje legalább 13, a műszercímkéké legalább 12 képpont (csak a mérőórákra és a depó térképére festett feliratok kisebbek), és a leghosszabb nyelven is kiférnek.
 <p><img src="docs/meltdown-hu.jpg" alt="Műhely Tesztüzem: a gép a fúrófejtől hátrafelé fokozatosan olvad, az izzó fém a növekvő tócsába csepeg" width="560"></p>
 
 - **Csuklós gép** (v7.27–v7.29): kétrészes test hajlékony csuklóval és dörzspajzzsal; térben fordul helyben, ívben kanyarodik.
@@ -61,10 +64,10 @@ python3 -m http.server 8000      # majd http://localhost:8000
 npm test                         # node tests/run.js  (böngésző nélkül)
 node tests/par.js 2              # teljes tesztfutás 2 folyamaton (~3 perc)
 ```
-Felépítés: `index.html` (mag + inline szkript) · `js/*.js` (funkciómodulok, sima script-tagek) · `ui.css` · `sw.js` (service worker, hálózat-első; új fájlnál bővítsd az `A` listát és emeld a `V` gyorsítótár-nevet) · `manifest.webmanifest` · `tests/`.
+Felépítés: `index.html` (mag + inline szkript) · `js/*.js` (funkciómodulok, sima script-tagek) · `ui/` (kinézet: színek, közös elemek, képernyők) · `lang/` (nyelvcsomagok) · `sw.js` (service worker, hálózat-első; új fájlnál bővítsd az `A` listát és emeld a `V` gyorsítótár-nevet) · `manifest.webmanifest` · `tests/`.
 
 ### Lokalizáció
-A `js/i18n.js` fordítási réteg: angol nyelvnél a megjelenő szöveget (DOM-szöveg, címkék, vászonra rajzolt feliratok) a `js/i18n_en.js` szótára alapján cseréli (`"magyar szöveg": "English text"`). Ami nincs a szótárban, magyarul marad. Új szöveg: vedd fel a szótárba. A nyelv a `localStorage`-ban van (`du_lang`), nem a mentésben.
+A `js/i18n.js` fordítási réteg: angol nyelvnél a megjelenő szöveget (DOM-szöveg, címkék, vászonra rajzolt feliratok) a `lang/en.js` szótára alapján cseréli (`"magyar szöveg": "English text"`). Ami nincs a szótárban, magyarul marad. Új szöveg: vedd fel a szótárba. A nyelv a `localStorage`-ban van (`du_lang`), nem a mentésben.
 
 ## Mentés
 A böngésző helyi tárolójában. Menü → Beállítások → Adatok: rendszeresen **exportáld / importáld** a mentést.
@@ -87,6 +90,13 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 © 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
 A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: Strasszer Attila.
+
+## v7.31 – tíz nyelv, zászlós nyelvválasztó, nagyobb szövegek, szétválasztott felület
+
+- Nyolc új nyelvcsomag (`lang/`), csak a kiválasztott töltődik be; hálózat nélkül is lehet váltani. A saját betűk a közép-európai, cirill, arab és hindi jeleket is tartalmazzák; a kínai és a japán a készülék betűjével jelenik meg.
+- Nyelvválasztó lekerekített, fémes, szegecselt gombokkal a főmenüben és a Beállításokban.
+- Nagyobb betűk; a hosszú feliratok tördelődnek, nem csonkulnak. A garázs-kártyákon a gomb a szöveg alá került.
+- Fejlesztőknek: a kinézet képernyőnként külön fájlban van az `ui/` mappában (a 117 KB-os `ui.css` megszűnt).
 
 ## v7.30 – nyugodt gép, előbb beszáll a legénység, LED a féken, csepegő olvadás
 - A gép remegése helyett lassú ringás (legfeljebb 0,5 px, 1,5–2 Hz); a kemény kőzet és a kőzetelakadás rándításai maradnak; „kevesebb mozgásnál” semmi.

@@ -1,0 +1,92 @@
+/* DrillUp – felső sáv (#top) és alsó fülsor (#nv). A HTML-jük: index.html és nav(). */
+#top{padding:8px 14px;background:var(--p);border-bottom:2px solid var(--l);display:flex;justify-content:space-between;gap:8px;font-size:13px}
+/* v6.15 C: 360 px-en nagy pénzösszegnél se lógjon ki a felső sáv (a nézet kiszélesedne, a jobb szélső gombok és a modális x kikerülne): a márkanév levágódik */
+#top .brand{min-width:0;flex:0 1 auto;overflow:hidden}
+#top .brand-ic{flex:none}
+#top .rg{flex:none}
+nav{display:flex;background:var(--p);border-top:2px solid var(--l);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:12px 0;font:inherit;font-size:11px}
+nav button.on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
+.wmk{color:var(--mu);font-size:11px;opacity:.5;text-align:center;margin-top:6px;letter-spacing:.02em;pointer-events:none}
+#top{text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.65)}
+/* áttetsző (üveg) panelek */
+#top{background:rgba(36,28,21,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#top .tbn{min-width:42px;min-height:38px;padding:8px 12px;border-radius:10px;border:1px solid var(--ui-edge);font-size:17px;box-shadow:0 2px 0 var(--ui-edge-dark)}
+#top .tbn:active{transform:translateY(2px);box-shadow:none}
+body.cin #top,body.cin #nv{display:none!important}
+body.cin #top,body.cin #nv{display:none!important}
+/* fülsor: keskeny telefonon sem törik két sorba a „Műhely [dot]" */
+#nv button{white-space:nowrap;position:relative;padding-left:2px;padding-right:2px}
+#nv button .ok{font-size:7px;margin-left:1px;vertical-align:middle}
+@media (max-width:380px){#nv button{font-size:12px}}
+/* v5.18 – az alsó fül-sor nem ugrál: egyenlő szélesség, a „bázison” pont nem tolja odébb a szomszédokat */
+#nv{display:flex}
+#nv button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:clip;padding-left:1px;padding-right:1px}
+#nv button .ok{position:absolute;top:5px;right:3px;margin:0}
+@media (max-width:380px){#nv button{font-size:11px}}
+#nv button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+#nv .ni{font-style:normal;font-size:17px}
+#nv .nl{font-size:11px;white-space:nowrap}
+@media (max-width:380px){#nv .nl{font-size:10px}}
+#nv .ni{display:block;line-height:0;margin:0 auto 3px}
+#nv .ni .icn{width:22px;height:22px}
+#nv button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 10px}
+#nv button.on .ni .icn{stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(255,176,32,.55))}
+#top .brand{font-size:15px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+#top .brand-ic{width:18px;height:18px;color:#ffb02e}
+#top .tbn .icn{width:20px;height:20px}
+/* ===== v5.36 kis kijelzők (≤400 px széles / alacsony): nem lóg ki, nem vágódik le semmi ===== */
+#hd{white-space:nowrap}
+@media (max-width:340px){#top .brand{font-size:14px;gap:4px}#top .brand .icn{width:18px;height:18px}}
+#nv button,#top button{transition:transform .09s ease,filter .09s ease}
+#nv button:active,#top button:active{transform:scale(.96);filter:brightness(.9)}
+#nv button{touch-action:manipulation}
+#top,#nv{-webkit-user-select:none;user-select:none}
+#nv,#hd{font-family:var(--ui-font)}
+#top .brand{font-family:Georgia,'Palatino Linotype',serif}
+#hd{font-variant-numeric:tabular-nums}
+/* fejléc: a pénz a fő adat, a gombok kerek, keret nélküli ikon-gombok */
+#hd{font-size:16px!important;font-weight:700;color:#ffd27a!important;letter-spacing:.01em}
+#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;border:0;box-shadow:none;background:rgba(255,255,255,.07);display:inline-grid;place-items:center;position:relative}
+#top .tbn::after{content:'';position:absolute;inset:-4px}
+#top .tbn:active{transform:scale(.92);background:rgba(255,255,255,.14)}
+#top .brand{font-size:14px!important;letter-spacing:.02em}
+/* alsó navigáció: az aktív fül ikonja mögött pirula, értesítő pötty az ikonhoz igazítva */
+#nv button{font-size:11px!important;font-weight:600;letter-spacing:.2px;color:#b8a78a}
+#nv button.on{color:#ffc65a}
+#nv button .ni{display:inline-grid;place-items:center;min-width:52px;height:28px;border-radius:15px;margin-bottom:2px;transition:background .18s ease}
+#nv button.on .ni{background:rgba(255,170,40,.18)}
+#nv button::before{display:none!important}
+#nv button .ok{top:4px!important;right:calc(50% - 22px)!important;width:8px;height:8px;border-radius:50%;font-size:0!important;background:#6dff8a;box-shadow:0 0 0 2px #1a140e}
+/* v5.62 – Depó: ürítés közben a kifizetés azonnali; a fejléc pénzösszege zölden felvillan, amikor jóváírás érkezik */
+#hd.cashUp{animation:cashUp .65s ease-out}
+@media (prefers-reduced-motion:reduce){#hd.cashUp{animation:none}}
+html.dsk #top,html.dsk #nv{zoom:var(--uis,1)}
+/* v5.94: kompakt játékképernyő – játék közben (html.cdkon) egy soros fejléc (állapotsor beköltözik) és csak ikonos navigáció */
+html.cdkon #top{min-height:0;padding:3px 8px;align-items:center;gap:8px;flex-wrap:nowrap}
+html.cdkon #top .rg{gap:6px;flex:none}
+html.cdkon #top .tbn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+html.cdkon #hd{font-size:15px!important}
+#top #dSt{flex:1 1 auto;min-width:0;background:none;border:0;box-shadow:none;padding:0;gap:8px;overflow:hidden;font-size:12.5px}
+#top #dSt .dS{flex:none}
+#top #dSt .dAl{min-height:30px;padding:0 9px}
+html.cdkon #nv button{padding:5px 0 6px!important}
+html.cdkon #nv .nl{display:none}
+html.cdkon #nv button .ni{margin-bottom:0;height:32px}
+html.cdkon #nv button .ok{top:3px!important}
+@media (max-width:899px){html.cdkon #top .brand{font-size:0!important;gap:0}html.cdkon #top .brand-ic{width:22px;height:22px}}
+@media (max-width:560px){
+ #top #dSt .dT,#top #dSt .dX{display:none}
+ #top #dSt{gap:6px;font-size:12px}
+ #top #dSt .dD,#top #dSt .dA{padding-left:6px}
+ #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
+ html.cdkon #hd{font-size:14px!important}
+}
+/* felső sáv: sötét acél, sárgaréz alsó él, halvány fénycsík */
+:root[data-theme="hd2d"] #top{background:linear-gradient(#231a10,#140f09);border-bottom:2px solid var(--hd-brass-d);box-shadow:inset 0 -1px 0 rgba(244,217,146,.16),0 3px 10px rgba(0,0,0,.65)}
+:root[data-theme="hd2d"] #top .brand{color:var(--hd-brass-l)}
+/* alsó navigáció: acél sáv sárgaréz éllel; az aktív fül borostyán fényben, felső aranycsíkkal */
+:root[data-theme="hd2d"] nav{background:linear-gradient(#1f1611,#110c08);border-top:2px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.18)}
+:root[data-theme="hd2d"] #nv button{color:#a8916a}
+:root[data-theme="hd2d"] #nv button.on{color:#ffc65a;background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(255,176,64,.26),rgba(255,176,64,0) 75%);box-shadow:inset 0 2px 0 #f0a030}
+@keyframes cashUp{0%{color:#7dff8a;text-shadow:0 0 10px rgba(125,255,138,.8);transform:scale(1.06)}100%{color:inherit;text-shadow:none;transform:none}}

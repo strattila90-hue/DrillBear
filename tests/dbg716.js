@@ -19,7 +19,7 @@ t('felület: a Műhely Gépészet füle angolul rövid, a depó szalagcsempe mag
  const h=fs.readFileSync(R+'index.html','utf8');ok(/DrillUp<span class="brQ"> Core Quest<\/span><\/b>/.test(h),'logó szakasz');
  ok(/@media \(max-width:419\.98px\)\{#top \.brand \.brQ\{display:none\}\}/.test(fs.readFileSync(R+'ui/screens.css','utf8')),'keskeny: rövid logó');
  ok(/#upS \.upT b\{white-space:normal;overflow-wrap:normal;hyphens:manual/.test(fs.readFileSync(R+'ui/screens.css','utf8')),'keskeny: depó csempefelirat törhet');
- const k=fs.readFileSync(R+'js/kncard.js','utf8');ok(/\.knR span\{[^}]*overflow-wrap:normal/.test(k)&&!/\.knR span\{[^}]*anywhere/.test(k),'gyűrűfelirat nem törik szó közben')});
+ const k=fs.readFileSync(R+'ui/screens/knowledge.css','utf8');ok(/\.knR span\{[^}]*overflow-wrap:normal/.test(k)&&!/\.knR span\{[^}]*anywhere/.test(k),'gyűrűfelirat nem törik szó közben')});
 t('depó csempe: magyarul lágy kötőjellel, angolul változatlan forrásszöveg (a DOM-fordítás egyezik)',()=>{
  const g=boot(),sb=g.sb;const h=vm.runInContext("DX.strip()",sb);ok(h.includes('Szállító\u00ADszalag'),'HU');
  vm.runInContext("I18N.lang='en'",sb);const e=vm.runInContext("DX.strip()",sb);vm.runInContext("I18N.lang='hu'",sb);ok(e.includes('<b>Szállítószalag</b>'),'EN forrás')});

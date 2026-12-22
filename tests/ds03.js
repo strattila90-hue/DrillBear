@@ -6,13 +6,13 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),ROOT=path.join(__di
 const ls=d=>fs.readdirSync(path.join(ROOT,d)).filter(f=>/\.(js|css)$/.test(f)).map(f=>d+'/'+f);
 const walk=d=>fs.readdirSync(path.join(ROOT,d),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):/\.js$/.test(e.name)?[d+'/'+e.name]:[]);
 // a felület forrása: oldalak, stíluslapok, szkriptek, adatok, fizikai mag, a mobil héj kiegészítője
-const UI=()=>['index.html','lang/en.js','privacy.html','ui.css','mobile/shim/native-app.js'].concat(ls('ui'),ls('js'),ls('data'),walk('core'));
+const UI=()=>['index.html','lang/en.js','privacy.html','mobile/shim/native-app.js'].concat(ls('ui'),ls('ui/theme'),ls('ui/components'),ls('ui/screens'),ls('lang'),ls('js'),ls('data'),walk('core'));
 // emoji és piktogram: a teljes Emoji-blokk, Misc Symbols / Dingbats, nyilak, műszaki jelek, geometriai formák (▲▼▶■●…)
 const EMOJI=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u27F0-\u27FF\u2B00-\u2BFF\u2300-\u23FF\u2190-\u21FF\u25A0-\u25FF\u2122\u2139\uFE0F]/gu;
 // az egyetlen kivétel: a régi mentések emojijait ikonná fordító táblázat (ICONDATA.EMO) kulcsai
 const noEMO=(f,s)=>f==='data/icons.js'?s.replace(/const EMO=\{[\s\S]*?\};/,''):s;
 group('Z80) Újradizájn F2: emoji-mentes felület – jelölők, egy központi megjelenítő');
-t('bizonyítás: a felület forrásában (index.html, privacy.html, ui.css, ui/, js/, data/, core/, mobil héj) 0 emoji / piktogram; kivétel csak az ICONDATA.EMO kulcsai',()=>{
+t('bizonyítás: a felület forrásában (index.html, privacy.html, ui/, lang/, js/, data/, core/, mobil héj) 0 emoji / piktogram; kivétel csak az ICONDATA.EMO kulcsai',()=>{
  const files=UI();ok(files.length>150,'fájlok: '+files.length);const hit=[];
  for(const f of files){const s=noEMO(f,rd(f));const m=s.match(EMOJI);if(m)hit.push(f+': '+[...new Set(m)].join(''))}
  eq(hit,[],'emoji maradt');const e=rd('data/icons.js').match(/const EMO=\{[\s\S]*?\};/);ok(e&&(e[0].match(EMOJI)||[]).length>=160,'az EMO-táblázat megvan (régi mentések)')});
@@ -53,7 +53,7 @@ t('DOM-réteg: szinkron megfigyelő (a festés előtt), jelölő → SVG; option
 t('sima szöveges kimenet: a debug-panel hibasora és a vágólapra másolt diagnosztika jelölő nélküli; a fúróállomás nem írja újra változatlan tartalmát',()=>{
  ok(/'\\n! '\+String\(D\.err\)/.test(rd('js/perf.js')),'debug-panel hibasora: ! jel');const d=rd('js/diag.js'),tx=d.slice(d.indexOf('text(r,lang)'),d.indexOf('text(r,lang)')+3000);ok(tx.length>100&&!/\{i:/.test(tx),'DIAG.text');
  ok(/function setHTML\(el,h\)\{if\(el&&el\._h!==h\)\{el\._h=h;el\.innerHTML=h\}\}/.test(rd('js/rig.js')))});
-t('CSS: a joystick lakat-jele és az elforgatási kérés emoji nélkül (maszkolt SVG-ikon / szöveg)',()=>{const c=rd('ui.css');ok(/\.joy \.jLk::before\{content:'';[^}]*mask:url\("data:image\/svg\+xml/.test(c));ok(/content:"Fordítsd álló helyzetbe/.test(c));
+t('CSS: a joystick lakat-jele és az elforgatási kérés emoji nélkül (maszkolt SVG-ikon / szöveg)',()=>{const c=require('./css').legacy();ok(/\.joy \.jLk::before\{content:'';[^}]*mask:url\("data:image\/svg\+xml/.test(c));ok(/content:"Fordítsd álló helyzetbe/.test(c));
  // JS-be ágyazott stíluslapban sem marad jelölő a content: mezőben (azt a böngésző nem alakítja ikonná)
- const bad=UI().filter(f=>/content:[^;}]{0,16}\{i:/.test(rd(f)));eq(bad,[]);ok(/\.wsx>summary::after\{content:'';[^}]*mask:var\(--mask-caret\)/.test(rd('js/blueprint.js')));ok(/--mask-caret:url\("data:image\/svg\+xml/.test(rd('ui/tokens.css')),'F3: a nyíl-maszk a tokenekben')});
+ const bad=UI().filter(f=>/content:[^;}]{0,16}\{i:/.test(rd(f)));eq(bad,[]);ok(/\.wsx>summary::after\{content:'';[^}]*mask:var\(--mask-caret\)/.test(rd('ui/screens/workshop.css')));ok(/--mask-caret:url\("data:image\/svg\+xml/.test(rd('ui/tokens.css')),'F3: a nyíl-maszk a tokenekben')});
 };

@@ -5,7 +5,7 @@ module.exports=({group,t,eq,ok,boot})=>{
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),ex=f=>fs.existsSync(path.join(ROOT,f));
 const ls=(d,re)=>fs.readdirSync(path.join(ROOT,d)).filter(f=>re.test(f)).map(f=>d+'/'+f);
 const SRC=()=>['index.html'].concat(ls('js',/\.js$/));
-const CSS=()=>['ui.css'].concat(ls('ui',/\.css$/));
+const CSS=()=>['ui','ui/theme','ui/components','ui/screens'].flatMap(d=>ls(d,/\.css$/));
 const FAM=/^"(JetBrains Mono|IBM Plex Sans|Zilla Slab)"/;
 // egy szabály törzse a stíluslapból (a legelső előfordulás)
 const block=(s,head)=>{const i=s.indexOf(head);if(i<0)return null;let d=0,j=s.indexOf('{',i);for(let k=j;k<s.length;k++){if(s[k]==='{')d++;else if(s[k]==='}'&&--d===0)return s.slice(j+1,k)}return null};
@@ -24,9 +24,9 @@ t('a gombvariánsok a dizájnrendszerben: primary / secondary / danger, compact 
 
 t('a régi stílus nem írja felül !important-tal a családgombok kinézetét (főmenü, felső sáv, oldalsáv, labor, fúrófej-vásárlás)',()=>{
  const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');const bad=[];
- const rules=[['js/mm2.js',/(^|\n)\.m3go\{[^}]*\}/],['js/mm2.js',/(^|\n)\.m3x\{[^}]*\}/],['js/mm2.js',/(^|\n)\.m3k\{[^}]*\}/],['js/mm2.js',/\.m3k\.gd\{[^}]*\}/],['js/mm2.js',/\.m3k\.dg\{[^}]*\}/],
-  ['ui.css',/#top \.tbn\{width:40px[^}]*\}/],['ui.css',/\n\.kzx\{background[^}]*\}/],['ui.css',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,\.stmb\{[^}]*\}/],['js/blueprint.js',/\.wsQb\{[^}]*\}/],['js/blueprint.js',/\.bpbuy\{[^}]*\}/],['js/mobfit.js',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,\.stmb\{[^}]*\}/]];
- for(const[f,re]of rules){const m=strip(rd(f)).match(re);if(!m){bad.push(f+': hiányzik '+re);continue}
+ const rules=[['ui/screens/mainmenu.css',/(^|\n)\.m3go\{[^}]*\}/],['ui/screens/mainmenu.css',/(^|\n)\.m3x\{[^}]*\}/],['ui/screens/mainmenu.css',/(^|\n)\.m3k\{[^}]*\}/],['ui/screens/mainmenu.css',/\.m3k\.gd\{[^}]*\}/],['ui/screens/mainmenu.css',/\.m3k\.dg\{[^}]*\}/],
+  [':legacy',/#top \.tbn\{width:40px[^}]*\}/],[':legacy',/\n\.kzx\{background[^}]*\}/],[':legacy',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,\.stmb\{[^}]*\}/],['ui/screens/workshop.css',/\.wsQb\{[^}]*\}/],['ui/screens/workshop.css',/\.bpbuy\{[^}]*\}/],['js/mobfit.js',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,\.stmb\{[^}]*\}/]];
+ for(const[f,re]of rules){const m=strip(f===':legacy'?require('./css').legacy():rd(f)).match(re);if(!m){bad.push(f+': hiányzik '+re);continue}
   const v=m[0].match(/(?:^|[{;])(background(?:-color)?|border(?:-color)?|color|box-shadow|border-radius|font)\s*:[^;}]*!important/g);if(v)bad.push(f+': '+v.join(' '))}
  eq(bad,[]);
  // a festékbolt gombja sem visz be saját színt soron belül
@@ -47,8 +47,8 @@ t('vászon-betűk: minden betűsor a három saját család egyikével kezdődik;
 }
  eq(bad,[]);ok(/LBL_FONT='bold 11px "IBM Plex Sans"/.test(rd('js/gauge.js')),'mélységskála-címke 11px')});
 
-t('rétegek: tokens < ui.css (legacy) < components (ds) < screens; minden befecskendezett <style> a LAYER()-en át a legacy rétegbe kerül',()=>{const h=rd('index.html');
- ok(h.includes('@layer dsbase,legacy,ds,screens;'),'rétegsorrend');const a=h.indexOf('ui/tokens.css'),b=h.indexOf('@import url("ui.css") layer(legacy)'),c=h.indexOf('ui/components.css'),d=h.indexOf('ui/screens.css');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
+t('rétegek: tokens < legacy fájlok < components (ds) < screens; minden befecskendezett <style> a LAYER()-en át a legacy rétegbe kerül',()=>{const h=rd('index.html');
+ ok(h.includes('@layer dsbase,legacy,ds,screens;'),'rétegsorrend');const a=h.indexOf('ui/tokens.css'),b=h.indexOf('@import url("ui/theme/base.css") layer(legacy)'),c=h.indexOf('ui/components.css'),d=h.indexOf('ui/screens.css');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
  ok(h.indexOf('js/csslayer.js')>0&&h.indexOf('js/csslayer.js')<h.indexOf('js/appshell.js'),'csslayer korán töltődik');ok(rd('sw.js').includes("'js/csslayer.js'")&&rd('sw.js').includes("'ui/screens.css'"),'sw előtöltés');
  const bad=[];for(const f of ls('js',/\.js$/)){const s=rd(f);if(/createElement\((['"])style\1\)/.test(s)&&!/LAYER\(/.test(s)&&!/@layer legacy\{/.test(s))bad.push(f)}eq(bad,[]);
  const sb=boot().sb;ok(typeof sb.LAYER==='function','LAYER globális')});
@@ -59,7 +59,7 @@ t('ui/screens.css: csak tokenek (nincs hex / rgb literál), minden szabály a sc
 
 t('betűpadló a forrásban: soron belüli stílusban nincs 12px alatti betű; a régi !important-os 12px alatti betűk sem írják felül a padlót',()=>{const bad=[];
  for(const f of SRC()){const s=rd(f);for(const m of s.matchAll(/style="[^"]*font(?:-size)?:[^";]*?\b(\d+(?:\.\d+)?)px/g))if(+m[1]<12)bad.push(f+': '+m[0].slice(0,80))}
- eq(bad,[]);ok(!/\.relFr b\{font-size:11\.5px!important\}/.test(rd('ui.css')),'relFr');
+ eq(bad,[]);ok(!/\.relFr b\{font-size:11\.5px!important\}/.test(require('./css').legacy()),'relFr');
  // a főmenü illesztője (MM2.fit) sem zsugorít 12px alá
  ok(/f>b\*\.7&&f>12\.25/.test(rd('js/mm2.js')),'MM2.fit padló')});
 

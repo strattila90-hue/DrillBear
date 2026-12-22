@@ -20,7 +20,7 @@ t('depó-összesítő: Dioráma módban ikon + vízszintes sáv (élőben friss�
 t('fejlesztő csempék és ablak: Dioráma módban a dioráma mini-modellje, klasszikusban az emoji',()=>{
  const g=bootI({store:{du_theme:'hd2d'}});g.engineOn();const h=g.sb.DX.strip();ok((h.match(/class="pxi"/g)||[]).length===4,'4 ikon');
  const g2=boot({store:{du_theme:'classic'}});g2.engineOn();const h2=g2.sb.DX.strip();ok(!h2.includes('pxi')&&h2.includes('{i:crane}')&&h2.includes('{i:loco}'))});
-t('CSS: az új szabályok csak a Dioráma témára vonatkoznak; a pixel-ikon éles',()=>{const css=rd('ui.css'),i=css.indexOf('/* v6.05 D2');ok(i>0);
+t('CSS: az új szabályok csak a Dioráma témára vonatkoznak; a pixel-ikon éles',()=>{const css=require('./css').legacy(),i=css.indexOf('/* v6.05 D2');ok(i>0);
  const tail=css.slice(i).split('\n').filter(l=>l.trim()&&!l.startsWith('/*'));for(const l of tail)ok(l.startsWith(':root[data-theme="hd2d"]'),l.slice(0,60));
  ok(/\.pxi\{image-rendering:crisp-edges;image-rendering:pixelated/.test(css))});
 t('kosz, kopás, élet: regisztrálva; érvényes adatok; a telep minden szinten, éjjel-nappal, közelről is hibátlanul rajzolódik',()=>{const h=rd('index.html'),sw=rd('sw.js');ok(h.includes('<script src="js/hd2ddirt.js"></script>')&&sw.includes("'js/hd2ddirt.js'"));

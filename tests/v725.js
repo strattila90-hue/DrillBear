@@ -38,11 +38,11 @@ t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat
  const g=boot(),sb=g.sb,BP=sb.BP,C=sb.WSCARDS;ok(C&&C.ICON&&C.ST,'betölt');
  for(const k of BP.keys())ok(C.ICON[k]&&/var\(--c\)/.test(C.ICON[k]),'ikon a modul színében: '+k);
  for(const k in C.ST){const s=C.ST[k];ok(s&&s[0]&&s[1],'HU/EN: '+k)}
- const js=rd('js/blueprint.js');ok(/\.bpcs\{[^}]*repeat\(7/.test(js),'7 oszlop');
+ const js=rd('ui/screens/workshop.css')+rd('js/blueprint.js');ok(/\.bpcs\{[^}]*repeat\(7/.test(js),'7 oszlop');
  BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
  const v=(m[0].match(/class="bpv">([^<]*)</)||[])[1]||'';ok(/MW/.test(v),'MW: '+v);ok(!/%/.test(v),'nincs %: '+v);
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
-t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v256 (a v7.25 sorai megmaradtak)',()=>{
+t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v257 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER\s*=\s*'7\.30'/.test(rd('index.html')),'VER 7.26');ok(rd('sw.js').includes("V='drillup-v256'"),'sw v251')});
+ ok(/VER\s*=\s*'7\.31'/.test(rd('index.html')),'VER 7.26');ok(rd('sw.js').includes("V='drillup-v257'"),'sw v251')});
 };

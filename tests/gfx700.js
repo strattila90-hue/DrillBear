@@ -37,7 +37,7 @@ t('adatok: fagyasztott GFXDATA, alapérték pixi (v7.14: egyetlen mód), helyi c
  ['LOAD_MS','LAYOUT_MS','RES_MAX','RESTORE_MS','LOSS_MAX','LOSS_WIN_MS'].forEach(k=>ok(Number.isFinite(D[k])&&D[k]>0,k));eq(D.VER_MAJOR,7)});
 
 t('bekötés: data/gfx.js és js/gfx.js szkript, a Pixi NEM statikus szkript; sw.js gyorsítótárazza (offline + APK); beállítás a Kijelző és grafika csoportban',()=>{
- const h=rd('index.html'),s=rd('sw.js'),m=rd('js/menu.js');ok(/<script src="data\/gfx\.js"><\/script>/.test(h));ok(/<script src="js\/gfx\.js"><\/script>/.test(h));
+ const h=require('./css').page(),s=rd('sw.js'),m=rd('js/menu.js');ok(/<script src="data\/gfx\.js"><\/script>/.test(h));ok(/<script src="js\/gfx\.js"><\/script>/.test(h));
  ok(!/<script src="vendor\/pixi/.test(h),'nem töltődik be Canvas2D módban');ok(h.indexOf('data/gfx.js')<h.indexOf('js/gfx.js'));ok(/GFX\.setHTML\(\)/.test(h));
  ['data/gfx.js','js/gfx.js','vendor/pixi.min.js'].forEach(f=>ok(s.includes("'"+f+"'"),'sw: '+f));
  ok(/GFX\\\.set/.test(m)&&/'fpsb','gfx'\]/.test(m),'menü-csoport')});

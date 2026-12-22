@@ -25,6 +25,6 @@ t('irányblokk: lecsúszó ujj, pointercancel, fókuszvesztés → azonnal megá
  J.press('R');J.release();eq(S.st,'R','rendes koppintás továbbra is rögzít');ok(!J.abort(),'a rögzített menetet nem állítja le a fókuszvesztés');
  J.rc={left:10,right:110,top:10,bottom:50};ok(!J.out(60,30));ok(!J.out(110+J.SLOP-1,30));ok(J.out(110+J.SLOP+1,30));ok(J.out(60,-20));
  const s=rd('js/joy.js');for(const k of ["'pointercancel',ab","'lostpointercapture'","'pointermove'","'pointerleave'","'blur'","'visibilitychange'"])ok(s.includes(k),k)});
-t('érintés: a pult gombjai és csúszkái gesztus nélkül (touch-action), szövegkijelölés nélkül; a menük csúszkái görgethetők',()=>{const c=rd('ui.css');ok(/input\[type=range\]\{user-select:none;-webkit-user-select:none;[^}]*touch-action:pan-y\}/.test(c));ok(/\.dock input\[type=range\],#dWbI,#rpmIn\{touch-action:none\}/.test(c));
- ok(/\.joy\{[^}]*touch-action:none/.test(c));ok(/\.pb,\.dock,\.tb\{touch-action:none/.test(rd('index.html')))});
+t('érintés: a pult gombjai és csúszkái gesztus nélkül (touch-action), szövegkijelölés nélkül; a menük csúszkái görgethetők',()=>{const c=require('./css').legacy();ok(/input\[type=range\]\{user-select:none;-webkit-user-select:none;[^}]*touch-action:pan-y\}/.test(c));ok(/\.dock input\[type=range\],#dWbI,#rpmIn\{touch-action:none\}/.test(c));
+ ok(/\.joy\{[^}]*touch-action:none/.test(c));ok(/\.pb,\.dock,\.tb\{touch-action:none/.test(require('./css').page()))});
 };

@@ -14,7 +14,7 @@ t('teljesítmény: a világpuffer sűrűsége a minőség-szint szerint korláto
  const h=rd('index.html');ok(/const dp=window\.THEME&&window\.HDFX&&THEME\.hd\(\)\?THEME\.pd\(DPR\(\),cv\.clientWidth,cv\.clientHeight\|\|300\)/.test(h));
  ok(!require('fs').existsSync(__dirname+'/../js/realism.js'),'v7.25.2: az élethű réteg (teljes képes kicsinyítés) megszűnt');ok(!/g\.drawImage\(b,0,0,b\.width,b\.height,0,0,bw,bh\)/.test(rd('js/hd2dfx.js')),'a makett-homály csak a sávokat kicsinyíti')});
 t('kijelzők: a raktár-jelző alapból rejtve (visszakapcsolható); a minitérkép bal felül, a kazán alá igazodik',()=>{const g=boot(),P=g.sb.PN,S=g.T.S;S.set.ph={};ok(!P.vis('cgo'));ok(P.vis('map'));P.set('cgo',1);ok(P.vis('cgo'));P.all();ok(P.vis('cgo'));
- ok(/#mmap\{position:absolute;top:58px;left:8px;/.test(rd('ui.css')));const C=g.sb.CAM,el={style:{},_py:0};C.place(el);eq(el.style.top,'58px');eq(el._py,58);
+ ok(/#mmap\{position:absolute;top:58px;left:8px;/.test(require('./css').legacy()));const C=g.sb.CAM,el={style:{},_py:0};C.place(el);eq(el.style.top,'58px');eq(el._py,58);
  ok(/const m=W\.CAM&&CAM\.el;if\(m&&m\.style\.display!=='none'&&m\._py>0&&m\._py\+CAM\.MH>b\)b=m\._py\+CAM\.MH/.test(rd('js/steam.js')))});
 /* v7.24 F: a régi SVG-rajz helyett a játékbeli gép körvonala (js/bpdraw.js); a raktér a test egy zónája, a töltöttség a rekesz alatti sáv */
 t('műhely: a raktér a rajzon a saját zónája, a töltöttség sávja széles és kijelölve kiemelt',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;B.sel='c';const h=B.html(),m=h.match(/<g class="lvl sel" style="--c:[^"]+"><rect class="lb" x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/);ok(m,'raktér-sáv');ok(+m[1]>=40,m&&m[1]);eq(g.sb.BPD.zone(-3,0),'c','raktér-zóna')});

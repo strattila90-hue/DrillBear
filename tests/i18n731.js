@@ -1,0 +1,37 @@
+/* v7.31: nyelvcsomagok, zászlós nyelvválasztó, szétválasztott felület */
+'use strict';
+module.exports=({group,t,eq,ok,boot})=>{
+const fs=require('fs'),path=require('path'),vm=require('vm'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),ex=f=>fs.existsSync(path.join(ROOT,f));
+const sbx=files=>{const w={};w.window=w;vm.createContext(w);for(const f of files)vm.runInContext(rd(f),w);return w};
+const LD=sbx(['data/langs.js']).LANGDATA,TR=LD.LIST.map(l=>l.k).filter(k=>k!=='hu'&&k!=='en'),PK={},UN={};for(const k of TR){const w=sbx(['lang/'+k+'.js']);PK[k]=w.I18N_PACK;UN[k]=w.I18N_UNITS}
+const ph=s=>(s.match(/\{(?:\d|i:\w+)\}/g)||[]).sort().join(' ');
+group('Z150) v7.31: nyelvcsomagok, nyelvválasztó, szétválasztott felület');
+
+t('10 nyelv: saját név, számformátum, zászló; a választott nyelv fájlja létezik',()=>{eq(LD.LIST.map(l=>l.k).sort(),['ar','cs','de','en','hi','hu','ja','sk','uk','zh']);
+ for(const l of LD.LIST){ok(l.n&&l.loc&&/^</.test(l.flag),l.k);ok(l.k==='hu'||ex('lang/'+l.k+'.js'),l.k)}});
+
+t('minden nyelvben minden szöveg megvan, üres fordítás nincs',()=>{const all=new Set();for(const k of TR)for(const x in PK[k])all.add(x);ok(all.size>2000,'szövegek: '+all.size);
+ const bad=[];for(const k of TR)for(const x of all)if(!(typeof PK[k][x]==='string'&&PK[k][x].trim()))bad.push(k+': '+x.slice(0,60));eq(bad.slice(0,20),[])});
+
+t('a helyőrzők ({0}, {i:ikon}) a fordításban is megvannak; a pénznem nem Ft',()=>{const bad=[];for(const k of TR)for(const x in PK[k]){if(ph(x)!==ph(PK[k][x]))bad.push(k+': '+x.slice(0,60));if(/(^|[\s\d])Ft\b/.test(PK[k][x]))bad.push(k+' Ft: '+x.slice(0,60))}eq(bad.slice(0,20),[])});
+
+t('fordító: pontos egyezés, sablon, összetett felirat, ismeretlen és üres szöveg',()=>{const w=sbx(['js/i18n_tr.js']),M=w.I18N_TR.make({'Depot':'Depo','Drill':'Bohrer','level {0}':'Stufe {0}'},{loc:'de-DE'}),f=typeof M==='function'?M:M.tr;
+ eq(f('Depot'),'Depo');eq(f('level 3'),'Stufe 3');eq(f('Depot · Drill'),'Depo · Bohrer');eq(f('Xyzzy'),'Xyzzy');eq(f(''),'');eq(f(f('Depot')),'Depo')});
+
+t('a kiválasztott nyelv érvényesül a játékban; hiányzó vagy hibás beállításnál angol',()=>{
+ const g=boot({store:{du_lang:'de'}}),I=g.sb.I18N;eq(I.lang,'de');eq(I.tr('Műhely'),'Werkstatt');eq(I.tr('Beállítások'),'Einstellungen');ok(!/Ft/.test(I.tr('1 000 Ft')));
+ eq(boot({store:{du_lang:'xx'}}).sb.I18N.lang,'en');const h=boot({store:{du_lang:'hu'}}).sb.I18N;eq(h.lang,'hu');eq(h.tr('Műhely'),'Műhely')});
+
+t('nyelvválasztó: 10 gomb zászlóval és saját névvel, a jelenlegi kijelölve; ugyanarra koppintva nincs újratöltés, ismeretlen kód nem vált',()=>{
+ const g=boot({store:{du_lang:'sk'}}),L=g.sb.LANGUI,h=L.grid();eq((h.match(/<button/g)||[]).length,10);eq((h.match(/<svg/g)||[]).length,10);eq((h.match(/aria-pressed="true"/g)||[]).length,1);
+ ok(/lang="sk" aria-pressed="true"/.test(h));ok(L.btn('x').includes('SK'));let n=0;g.sb.I18N.set=()=>{n++};eq(L.pick('sk'),false);eq(L.pick('zz'),false);eq(n,0);eq(L.pick('ja'),true);eq(n,1)});
+
+t('offline: minden nyelvfájl és betű az előtöltő listákban van, a hivatkozott betűfájlok léteznek; a mobil csomag is viszi',()=>{const sw=rd('sw.js');for(const k of TR)ok(sw.includes("'lang/"+k+".js'"),k);
+ const c=rd('ui/theme/fonts-lang.css');for(const m of c.matchAll(/url\(\.\.\/\.\.\/([^)]+)\)/g)){ok(ex(m[1]),m[1]);ok(sw.includes("'"+m[1]+"'"),'sw: '+m[1])}ok(/LANG_PRE/.test(rd('mobile/copy-web.js')))});
+
+t('szétválasztott felület: az index.html-ben nincs stílusszabály, a ui.css megszűnt; minden képernyőnek saját stílusfájlja van és az sw is előtölti',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=require('./css').files();
+ ok(!ex('ui.css'),'ui.css');const st=[...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1].replace(/@layer [^;{]*;|@import [^;]*;/g,'').trim()).join('');eq(st,'');
+ for(const n of['hud','depot','workshop','knowledge','settings','mainmenu','topbar'])ok(F.includes('ui/screens/'+n+'.css'),n);for(const f of F){ok(ex(f),f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
+ for(const f of['settings','mainmenu','store','knowledge','menu'])ok(h.includes('<script src="ui/screens/'+f+'.js"></script>')&&sw.includes("'ui/screens/"+f+".js'"),f);
+ for(const f of['js/mm2.js','js/mmhd.js','js/blueprint.js','js/kncard.js','js/deepanom.js'])ok(!/createElement\('style'\)/.test(rd(f)),f)});
+};

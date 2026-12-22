@@ -40,7 +40,7 @@ t('szélsőérték: 0, negatív, NaN, Infinity képkockaidő és költség nem r
  const {F}=fx(120);for(const v of[0,-1,NaN,Infinity,1e9]){F.b();F.e(0);F.end(v)}ok(isFinite(F.fe)&&isFinite(F.ms[0])&&isFinite(F.ms[1]));eq(F.lv[0],0)});
 t('bekötés: a homály és a bloom FXG-mérés alatt, visszavett homály kisebb homály-képpel, a post végén FXG.end; index/sw lista; napló kód',()=>{
  const s=rd('js/hd2dfx.js');ok(/fx\.tiltOff\(\)/.test(s)&&/fx\.bloomOff\(\)/.test(s)&&/FXG\.tiltK\(\)/.test(s)&&/fx\.end\(/.test(s));
- const h=rd('index.html'),w=rd('sw.js');for(const f of['data/fxguard.js','js/fxguard.js']){ok(h.includes('<script src="'+f+'">'),f);ok(w.includes("'"+f+"'"),f)}ok(/FXG\.setHTML\(\)/.test(h));
+ const h=require('./css').page(),w=rd('sw.js');for(const f of['data/fxguard.js','js/fxguard.js']){ok(h.includes('<script src="'+f+'">'),f);ok(w.includes("'"+f+"'"),f)}ok(/FXG\.setHTML\(\)/.test(h));
  const g=boot();ok(g.sb.DLOG.C.FXG>0)});
 t('noGC: az FXG.b/e/end útvonalon nincs foglalás (nincs tömb-, objektum-literál, new, closure)',()=>{
  const s=rd('js/fxguard.js'),m=s.match(/ b\(\)\{[\s\S]*?\n reset\(\)/);ok(m);const body=m[0].replace(/'[^']*'/g,"''");

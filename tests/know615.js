@@ -39,7 +39,7 @@ t('görgetésvédelem: billentyűzet nyit; elmozdult ujj, érintés alatti vagy 
  K.scT=1000-M/2;ok(!K.tap({detail:1,clientX:100,clientY:200},1100),'lendületes görgetés megállítása');K.scT=1000-M-5;ok(K.tap({detail:1,clientX:100,clientY:200},1100),'régebbi görgetés nem zavar');
  K.dn=null;K.scT=-1e9;ok(K.tap({detail:1,clientX:5,clientY:5},10),'pointerdown nélkül');ok(K.tap(null,0))});
 
-t('bezárás: ✕, Esc és a háttérre koppintás (ha ott is kezdődött) – a kódban; kontrasztos fajtaszínek (≥ 4,5:1 a sötét háttéren)',()=>{const s=rd('js/kncard.js'),{sb}=full(),K=sb.KNOW;
+t('bezárás: ✕, Esc és a háttérre koppintás (ha ott is kezdődött) – a kódban; kontrasztos fajtaszínek (≥ 4,5:1 a sötét háttéren)',()=>{const s=rd('js/kncard.js')+rd('ui/screens/knowledge.css'),{sb}=full(),K=sb.KNOW;
  ok(/ev\.target===el\)\{if\(KNC\.bdn!==false\)KNC\.close\(\)/.test(s),'háttér');ok(/closest\('\.kncX'\)\)KNC\.close\(\)/.test(s),'✕');ok(/ev\.key==='Escape'/.test(s),'Esc');ok(/\.kncX\{[^}]*width:44px;height:44px/.test(s),'44 px-es ✕');
  ok(!/@keyframes/.test(s),'nincs pulzáló animáció');ok(/prefers-reduced-motion/.test(s));
  const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},bg=L('#1d1611');

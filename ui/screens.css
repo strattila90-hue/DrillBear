@@ -3,7 +3,7 @@
 @layer screens{
 
 /* --- Betűméret-padló -------------------------------------------------------------------------------------------
-   Általános felület: legalább --text-xs (12px). HUD-műszer apró címkéi: legalább --text-2xs (11px).
+   Általános felület: legalább --text-xs (13px). HUD-műszer apró címkéi: legalább --text-2xs (12px).
    A listát a docs/redesign/README.md F3 része szerinti mérés (minden képernyő, 394x853 és 360x640) adta. */
 
 /* HUD: műszercímkék, mértékegységek, kis kijelzők */

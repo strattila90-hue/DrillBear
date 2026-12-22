@@ -151,7 +151,7 @@ t('ütemezés ~10 Hz, és a DOM csak változáskor íródik; a főmenü alatt ne
 t('élő játék: mélyen, veszélyek mellett a HUD-frissítés hiba nélkül fut; LLSVP alatt a kijelzés torzul',()=>{const g=deepG(12e3),S=g.T.S,H=g.sb.HZH;S.gm={rb:.8,cv:80,gp:800,wi:50,ht:99,lk:.3};const L=H.lamps(H.vals());ok(L.every(l=>l.lv>0));g.T.go('D');eq(g.frames(120),[]);
  g.sb.ANOM.shadowT=5;ok(H.sig(L,H.hyd(99,.3),true)!==H.sig(L,H.hyd(99,.3),false))});
 t('stílus: nincs backdrop-filter / elmosás / gradiens; „kevesebb mozgás” tisztelve; a sáv kisebb, mint a jobb oldali műszeroszlop melletti hely',()=>{const c=fs.readFileSync(ROOT+'/js/hazhud.js','utf8'),css=c.slice(c.indexOf('st.textContent'));ok(!/backdrop-filter\s*:|blur\(|gradient\(/.test(css));ok(/prefers-reduced-motion:reduce/.test(css));ok(/tabular-nums/.test(css));
- const u=fs.readFileSync(ROOT+'/ui.css','utf8'),m=u.match(/\.gauges\.hudR\{position:absolute;right:(\d+)px;[^}]*width:(\d+)px/);ok(m);const occ=+m[1]+ +m[2];for(const x of css.matchAll(/max-width:calc\(100% - (\d+)px\)/g))ok(+x[1]>=occ+4,'sáv-tartalék '+x[1]+' ≥ '+(occ+4))});
+ const u=require('./css').legacy(),m=u.match(/\.gauges\.hudR\{position:absolute;right:(\d+)px;[^}]*width:(\d+)px/);ok(m);const occ=+m[1]+ +m[2];for(const x of css.matchAll(/max-width:calc\(100% - (\d+)px\)/g))ok(+x[1]>=occ+4,'sáv-tartalék '+x[1]+' ≥ '+(occ+4))});
 
 group('SFX1) Veszély-hangok és rezgés');
 t('küszöb → jelzés: a magasabb fokozat kiváltja az alacsonyabbat',()=>{const X=boot().sb.HSFX,c=v=>X.cues(v);eq(c({}),[]);eq(c({rockBurstRisk:.74,convergencePct:30,gasPPM:299,hydraulicTempC:75}),[]);

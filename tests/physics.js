@@ -144,7 +144,7 @@ t('beállítások (v5.93): fülek, minden vezérlő pontosan egyszer, a Sandbox 
  ok(/class="mset v2"/.test(h)&&/class="mtabs"/.test(h));const tabs=(h.match(/role="tab"/g)||[]).length,secs=(h.match(/class="msec/g)||[]).length;ok(tabs>=6&&tabs===secs,'fülek: '+tabs+'/'+secs);eq((h.match(/class="msec on"/g)||[]).length,1);
  for(const k of['S.set.vol','S.set.mus','S.set.sc','S.set.auto','S.set.abk','S.set.fcl','S.set.tnl','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.hap','DIAG.show','TUT.start','ERRLOG.send','S.set.dbg','Gov.setMode','expSave','impSave','I18N.set','SBX.enter',"MOB.set('uiz'","MOB.set('fps'"])eq(h.split(k).length-1,raw.split(k).length-1,'egyszer: '+k);
  const lang=h.slice(h.indexOf('data-p="4"'));ok(!/SBX\.enter/.test(lang.slice(0,lang.indexOf('</section>'))),'a Sandbox nem a Nyelv fülön');
- ok(!/Egyéb|Other/.test(h),'nincs besorolatlan elem');const src=require('fs').readFileSync(__dirname+'/../index.html','utf8');ok(/sub=='set'\?'':'<canvas id="mc"><\/canvas>'/.test(src),'a beállítások mögött nincs élő vászon')});
+ ok(!/Egyéb|Other/.test(h),'nincs besorolatlan elem');const src=require('./css').page();ok(/sub=='set'\?'':'<canvas id="mc"><\/canvas>'/.test(src),'a beállítások mögött nincs élő vászon')});
 t('vízbetörés: a jelenség (hűtés, ellenállás) megmarad, csak a szöveges riasztás és a sáv tűnt el',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),c=fs.readFileSync(__dirname+'/../js/cutscene.js','utf8');
  ok(!/add\('water'/.test(d));ok(!/on\('drv\.water'/.test(c));const X=boot().sb;ok(typeof X.DRV.waterAt==='function')});
 t('bloom (v5.93 -> v7.25.2): az élethű réteg (js/realism.js) az Élethű effektekkel megszűnt – nincs tárolt nagy kép sem',()=>{ok(!require('fs').existsSync(__dirname+'/../js/realism.js'));eq(boot().sb.RZ,undefined)});
@@ -158,7 +158,7 @@ t('raktár-jelző koppintás: a bázison a Depó nyílik, lent hazaindul a gép'
 t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,P=require('./harness').P;g.T.S.fin={};g.T.S.cg={Homok:g.T.cap()};
  X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false,'v6.11: alapból rejtve');X.PN.set('cgo',1);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
  const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
-t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');
+t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=require('./css').legacy();
  ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
 group('Z38) v5.94: Depó egy képernyőn');
 t('Depó: jelenet, tartályok, csempék és fő gomb egy keretben; a hosszú kártyák a Részletek lapon; azonosítók megvannak',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;S.fin={};S.cg={Homok:g.T.cap()*.5};const h=X.DEP.html();
@@ -168,7 +168,7 @@ t('Depó Részletek lap: nyit/zár/vált, újrarajzolás után is nyitva marad; 
  X.DEP.det(1);eq(X.DEP.detOpen,true);ok(/dpDet on/.test(X.DEP.html()));X.DEP.det();eq(X.DEP.detOpen,false);S.x=900;ok(/class="dpNB"/.test(X.DEP.html()))});
 t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya és a CSS megvan',()=>{const g=boot(),X=g.sb,S=g.T.S;require('vm').runInContext("I18N.lang='en'",X);S.x=900;const h=X.DEP.html();
  ok(/Details/.test(h));ok(/only at base/.test(h));ok(/Stored material loses/.test(h));require('vm').runInContext("I18N.lang='hu'",X);
- const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
+ const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),c=require('./css').legacy();ok(/tab==3&&window\.DEP\?'dp1'/.test(ix));ok(/#v\.dp1\{/.test(c));ok(/\.dpDet\.on\{display:flex\}/.test(c))});
 
 group('Z39) v5.94: Műhely egy képernyőn és design audit');
 t('Műhely: 5 ikonos alfül, a Gépészet két blokkra bontva (tervrajz + alkatrészek | kiválasztott kártya), szintpöttyök',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='g';B.sel='d';const h=B.html();
@@ -180,7 +180,7 @@ t('Műhely angolul: alfül- és szintfeliratok; a lánctalp kopásaránya nem ke
  if(g.sb.TRK){const t2=g.sb.TRK.html();ok(/Kopásarány/.test(t2),'K');ok(/kopásarány \d+%/.test(t2),'k');ok(/class="tkList"/.test(t2),'list')}});
 t('audit: tömeg 0-nál „0 kg” (nem „0 g”), negatív előjeles; a mp/kör angolul s/round; a „?” jelölő a vonalzó előtt áll meg',()=>{const g=boot(),fk=g.T.fk||require('vm').runInContext('fk',g.sb);eq(fk(0),'0 kg');eq(fk(NaN),'0 kg');ok(/ g$/.test(fk(.5)));ok(/^−/.test(fk(-2)));
  const fs=require('fs');ok(/'s\/round'/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(!/s\/lap/.test(fs.readFileSync(__dirname+'/../js/i18n.js','utf8')));ok(/RULER_W/.test(fs.readFileSync(__dirname+'/../js/dread.js','utf8')))});
-t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a filmes feliratoknál',()=>{const fs=require('fs'),c=fs.readFileSync(__dirname+'/../ui.css','utf8');const L=c.split('\n').filter(l=>/Georgia/.test(l));ok(L.every(l=>/#introSub|#cutSub|#top \.brand|#v \.ttl/.test(l)),L.map(l=>l.slice(0,40)).join(' | '));
+t('audit: egységes betű – a DOM-stílusokban Georgia csak a logónál és a filmes feliratoknál',()=>{const fs=require('fs'),c=require('./css').legacy();const L=c.split('\n').filter(l=>/Georgia/.test(l));ok(L.every(l=>/#introSub|#cutSub|#top \.brand|#v \.ttl/.test(l)),L.map(l=>l.slice(0,40)).join(' | '));
  for(const f of fs.readdirSync(__dirname+'/../js')){const s=fs.readFileSync(__dirname+'/../js/'+f,'utf8');for(const l of s.split('\n'))if(/font:[^;'"`]*Georgia/.test(l)&&!/\.font\s*=/.test(l))ok(false,f+': '+l.slice(0,60))}
  ok(/--hd-font:var\(--font-display\)/.test(fs.readFileSync(__dirname+'/../ui/tokens.css','utf8')),'újradizájn F1: a címbetű a tokenekből (Zilla Slab)')});
 
@@ -195,7 +195,7 @@ t('Lánctalp fül: új lánctalpnál nincs külön kopás-kártya (a fejlécben 
  vm.runInContext('WEAR.tk=()=>0',g.sb);let h=T.html();ok(/kopás 0% – új állapot \{i:check\}/.test(h.slice(0,h.indexOf('tkStats'))));ok(!/\{i:track\} <b>Lánctalp<\/b>/.test(h));ok(/class="tkMore"/.test(h));
  vm.runInContext('WEAR.tk=()=>40',g.sb);h=T.html();ok(!/új állapot/.test(h.slice(0,h.indexOf('tkStats'))));
  eq(vm.runInContext('(window.I18N_DICT||{})["kopás 0% – új állapot {i:check}"]',g.sb),'wear 0% – like new {i:check}')});
-t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fejléc nem tolja le a lapot',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fejléc nem tolja le a lapot',()=>{const c=require('./css').legacy();
  ok(/button\.b:disabled,\.mb:disabled,\.tb:disabled\{text-shadow:none\}/.test(c));ok(/#v>h3:first-child\{margin-top:0\}/.test(c))});
 
 group('Z41) v5.96: HUD-hibajavítások és egységes vászon-betű');
@@ -210,14 +210,14 @@ t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; a
  for(const f of['damage','face','gauge','gauges','steam','seismo','lab','look','dread','drillui','power','cockpit','o2tank']){const s=fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8');for(const m of s.matchAll(/([0-9.]+)px Georgia/g))ok(+m[1]<6,f+': '+m[0]);ok(!/px Georgia,serif/.test(s),f)}
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8');ok(!/x\.font='(12px|bold 12px|10px) Georgia'/.test(ix),'HUD-felirat (az épület festett táblája marad)');
  for(const f of['mm2','../lang/en'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
-t('toast (v7.10): egysoros, a végén „…”; nincs egysoros levágás-szabály a Depón (az új sor mindenütt ugyanaz)',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+t('toast (v7.10): egysoros, a végén „…”; nincs egysoros levágás-szabály a Depón (az új sor mindenütt ugyanaz)',()=>{const c=require('./css').legacy();
  const m=/html:root body #toast#toast\{([^}]*)\}/.exec(c);ok(m,'végső szabály');ok(/white-space:nowrap!important/.test(m[1])&&/text-overflow:ellipsis!important/.test(m[1])&&/height:20px!important/.test(m[1]),'egy sor, 20 px');ok(!/html\.dpon body:not\(\[data-mm="1"\]\) #toast\{/.test(c),'a Depó egysoros szabálya megszűnt')});
 group('Z42) v5.97: felugró üzenet a menüfüleken, keskeny telefon');
-t('toast (v7.10, tulajdonosi kérés: ne takarjon el semmit): állandó 20 px-es sor a felső sáv alatt, a lap elrendezésében; üzenetnél sárga; átengedi a koppintást; a főmenüben kis lebegő címke',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+t('toast (v7.10, tulajdonosi kérés: ne takarjon el semmit): állandó 20 px-es sor a felső sáv alatt, a lap elrendezésében; üzenetnél sárga; átengedi a koppintást; a főmenüben kis lebegő címke',()=>{const c=require('./css').legacy();
  const m=/html:root body #toast#toast\{([^}]*)\}/.exec(c);ok(m,'szabály');const r=m[1];ok(/position:relative!important/.test(r)&&/top:auto!important/.test(r)&&/flex:0 0 20px/.test(r),'a lapban, nem lebeg');
  ok(/font-size:12px!important/.test(r)&&/line-height:20px!important/.test(r),'12 px, egy sor');ok(/color:transparent!important/.test(r)&&/background:#140f09!important/.test(r),'üzenet nélkül sötét csík');ok(/html:root body #toast#toast\.tshow\{color:#1b1208!important;background:#f6c453!important\}/.test(c),'üzenetnél sárga');ok(/pointer-events:none!important/.test(r)&&/z-index:400!important/.test(r));ok(/html:root body\[data-mm="1"\] #toast#toast\{position:fixed!important/.test(c),'főmenü');
  ok(!/display:/.test(r),'a kisfilm / szerelde rejtését nem írja felül');ok(!/#toast\{top:auto!important;bottom:calc\(var\(--dk/.test(c),'nincs alsó szabály');ok(m.index<c.indexOf('v6.00: „Dioráma”'),'a Dioráma-rész előtt (az csak a témára vonatkozik)');const after=c.slice(m.index+m[0].length).split('\n').filter(l=>/#toast/.test(l)&&/\{/.test(l)&&!/^html:root body(\[data-mm="1"\])? #toast#toast/.test(l));/* v7.10: a sárga (.tshow) és a főmenü-változat a fő szabály része */ok(after.every(l=>/^:root\[data-theme="hd2d"\]/.test(l)&&!/!important/.test(l)),'utána csak a Dioráma szegélye, !important nélkül')});
-t('keskeny telefon (≤ 400 px): kisebb rendszer-csempe és lánctalp-ikon, hogy a feliratok kiférjenek',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
+t('keskeny telefon (≤ 400 px): kisebb rendszer-csempe és lánctalp-ikon, hogy a feliratok kiférjenek',()=>{const c=require('./css').legacy();
  const m=/@media \(max-width:400px\)\{([^\n]*)\}\s*$/m.exec(c.slice(c.indexOf('v5.97: keskeny')));ok(m,'media');ok(/#v \.bpc\{[^}]*font-size:11\.5px/.test(m[1])&&/#v \.tkIc \.tkSvg\{width:48px\}/.test(m[1]))});
 
 group('Z43) v5.98: közeli nézet a fúrás irányában, fúrás közbeni mozgás (törmelék, por, rázkódás)');

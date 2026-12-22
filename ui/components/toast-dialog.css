@@ -1,0 +1,50 @@
+/* DrillUp – üzenetszalag (#toast) és natív párbeszédablak (#natDlg). */
+#toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 48px);background:var(--ac);color:#1b1208;padding:10px;border-radius:6px;display:none;font-weight:700;z-index:60}
+#toast{text-shadow:0 1px 0 #000,0 0 3px rgba(0,0,0,.65)}
+#toast{background:var(--ui-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--ui-edge)}
+body.cin #toast{display:none!important}
+body.cin #toast{display:none!important}
+#toast{pointer-events:none}
+/* natív párbeszédablak és iOS tipp */
+#natDlg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px;animation:ndIn .15s ease-out}
+/* v7.19: a magas ablak (pl. Diagnosztika) ne lógjon a telefon állapot- és navigációs sávja alá: a biztonságos sávon belül marad, és görgethető; ha elfér, középen áll (margin:auto) */
+#natDlg{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 16px)}
+#natDlg .nd{margin:auto;width:min(100%,340px);padding:18px;border-radius:16px;background:linear-gradient(#2a2420,#171310);border:1px solid #6b5636;box-shadow:0 12px 40px rgba(0,0,0,.7);color:#f0e6d2}
+#natDlg .nm{font-size:16px;line-height:1.4;margin-bottom:16px}
+#natDlg .nb{display:flex;gap:10px}
+#natDlg .nb .b{flex:1;padding:12px}
+#iosHint{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);z-index:90;padding:10px 40px 10px 12px;border-radius:12px;background:#262018;border:1px solid #8a6a3a;color:#f0e6d2;font:13px var(--ui-font)}
+#iosHint button{position:absolute;right:6px;top:6px;background:none;border:0;color:#d8c9b2;font-size:16px}
+@media (prefers-reduced-motion:reduce){#natDlg{animation:none}}
+/* figyelmeztetés (toast): világos betű, tömör sötét háttér + arany keret – a sötét háttérben is jól olvasható */
+#toast{color:#fff4dc!important;background:rgba(28,20,12,.96)!important;border:1px solid #e8b84a!important;box-shadow:0 4px 18px rgba(0,0,0,.6);font-size:14px;line-height:1.35}
+/* ===== Egységes felugró réteg (v5.0) =====
+   Fent csak a rövid figyelmeztetés (toast) jelenik meg, a fejléc alatt. A kártyák (Beszámoló, bázis, Távollétedben)
+   alulról, a vezérlőpult felett nyílnak (--dk = a vezérlők magassága, a layout.js méri), így nem takarják a játékteret és a HUD-ot. */
+#toast{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(92vw,420px);box-sizing:border-box;padding:8px 12px!important;font-size:13px!important;text-align:center;top:calc(env(safe-area-inset-top,0px) + 50px)!important;z-index:80!important}
+#iosHint{bottom:auto!important;top:64px}
+#iosHint button{width:28px;height:28px;border-radius:50%;background:#d62f27!important;color:#fff!important;border:2px solid #fff!important;font-size:14px;padding:0;top:50%!important;transform:translateY(-50%)}
+body.rgOn #toast{display:none!important}
+/* ===== v5.21 ikonok és elrendezés ===== */
+#toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ===== v5.55: natív app-érzet ===== */
+#toast{display:block!important;visibility:hidden;opacity:0;transform:translate(-50%,-14px)!important;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .26s;pointer-events:none;border-radius:14px!important}
+#toast.tshow{visibility:visible;opacity:1;transform:translate(-50%,0)!important;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.9,.3,1.25),visibility 0s;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#toast,#toast.tshow{transition:none}}
+#toast{-webkit-user-select:none;user-select:none}
+#toast{font-family:var(--ui-font)}
+/* felugró üzenet: kompakt pirula, legfeljebb két sor */
+#toast{width:auto!important;max-width:86vw;min-width:0;padding:9px 16px!important;font-size:13px!important;line-height:1.35!important;border-radius:18px!important;background:rgba(22,16,10,.94)!important;border:1px solid rgba(255,200,90,.38)!important;box-shadow:0 8px 24px rgba(0,0,0,.55)!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+html.dsk #toast,html.dsk #natDlg{zoom:var(--uis,1)}
+/* ---- v7.07 (tulajdonosi kérés): az értesítő szalag MINDEN nézetben legfelül – Fúrás, Műhely, Raktár, Depó, Tudás, Menü, főmenü –,
+   eltérő (világos borostyán) háttérrel, sötét szöveggel, a korábbi 13 px helyett 26 px-es (2×) betűvel. Alul eltakarta a fejlesztés gombját.
+   v7.10 (tulajdonosi kérés: legyen még kisebb, ne takarjon el semmit): állandó, 20 px-es üzenetsor a felső sáv ALATT, a lap
+   elrendezésében (nem lebeg) – a világnézet ennyivel kisebb, de semmit nem takar. Egy sor, 12 px, a végén „…”. Üzenet nélkül a felső
+   sávval egyező sötét csík; üzenetnél sárga. A főmenüben (ott nincs felső sáv) kis lebegő címke legfelül. A szalag átengedi a koppintást (nem nyeli el a fejléc gombjait), magától eltűnik.
+   A kisfilm (body.cin) és a szerelde (body.rgOn) továbbra is elrejti: ott nincs display-felülírás. A szelektor (2,1,2) minden más
+   #toast-szabálynál erősebb (a fájlban – a Dioráma-rész alatt is – és a js/drillui.js befűzött szabályánál is), ezért itt, a Dioráma-rész előtt áll. ---- */
+html:root body #toast#toast{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;flex:0 0 20px;height:20px!important;min-height:0;width:auto!important;max-width:none!important;max-height:20px!important;margin:0!important;box-sizing:border-box;padding:0 10px!important;font-size:12px!important;line-height:20px!important;font-weight:700;text-align:center;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important;color:transparent!important;background:#140f09!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;transition:background-color .2s,color .2s;z-index:400!important;pointer-events:none!important}
+html:root body #toast#toast.tshow{color:#1b1208!important;background:#f6c453!important}
+/* felugró üzenet */
+:root[data-theme="hd2d"] #toast{border:1px solid var(--hd-brass-d);box-shadow:inset 0 0 0 1px rgba(244,217,146,.12),0 6px 16px rgba(0,0,0,.6)}
+@keyframes ndIn{from{opacity:0}to{opacity:1}}

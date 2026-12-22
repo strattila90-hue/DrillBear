@@ -18,8 +18,8 @@ t('betűk: 6 @font-face (Zilla Slab 600/700, IBM Plex Sans 400/600, JetBrains Mo
 
 t('tokenek: a betűcsalád-, a tipográfia- (12–28 px; 11 px csak HUD) és a sortáv-skála a specifikáció szerint; a régi --hd-font/--ui-font is innen jön',()=>{
  ok(/^'Zilla Slab'/.test(v('font-display')));ok(/^'IBM Plex Sans'/.test(v('font-body')));ok(/^'JetBrains Mono'/.test(v('font-mono')));eq(v('track-display'),'.05em');
- const S={'text-xs':'12px','text-sm':'14px','text-base':'16px','text-lg':'18px','text-xl':'22px','text-2xl':'28px','text-2xs':'11px','lh-tight':'1.2','lh-body':'1.45'};for(const k in S)eq(v(k),S[k],k);
- eq(v('hd-font'),'var(--font-display)');eq(v('ui-font'),'var(--font-body)');ok(!/--hd-font:'|--ui-font:system/.test(rd('ui.css')),'a ui.css nem definiálja újra');
+ const S={'text-xs':'13px','text-sm':'15px','text-base':'17px','text-lg':'18px','text-xl':'22px','text-2xl':'28px','text-2xs':'12px','lh-tight':'1.2','lh-body':'1.45'};for(const k in S)eq(v(k),S[k],k);
+ eq(v('hd-font'),'var(--font-display)');eq(v('ui-font'),'var(--font-body)');ok(!/--hd-font:'|--ui-font:system/.test(require('./css').legacy()),'a ui.css nem definiálja újra');
  eq(v('touch-min'),'44px');eq(v('btn-h'),'48px')});
 
 t('színek a specifikáció szerint (réz, kovácsoltvas, vörösréz, letiltott vas) – egy helyen, a tokenekben',()=>{
@@ -51,11 +51,11 @@ t('.du-panel család: fejléc (bőr, display-betű, ≥ 44 px), keret, vas hátt
  for(const s of['.du-panel{','.du-panel__head{','.du-panel__body{','.du-panel__foot{','.du-panel--inset{'])ok(cmp.includes(s),s);
  ok(/\.du-panel\{[^}]*background:var\(--rivets\),var\(--tex-iron\),var\(--surface-1\)/.test(cmp));ok(/\.du-panel__head\{[^}]*min-height:var\(--touch-min\)[^}]*var\(--font-display\)/.test(cmp));
  ok(/\.du-panel__body\{padding:var\(--sp-4\)\}/.test(cmp));ok(/\.du-num\{[^}]*font-variant-numeric:tabular-nums/.test(cmp));
- ok(/\.icn\.is-on/.test(cmp)&&/\.icn\.is-off/.test(cmp)&&/\[disabled\]>\.icn/.test(cmp));ok(/^\.icn\{/m.test(cmp)&&!/^\.icn\{/m.test(rd('ui.css')),'az ikon-alap egy helyen')});
+ ok(/\.icn\.is-on/.test(cmp)&&/\.icn\.is-off/.test(cmp)&&/\[disabled\]>\.icn/.test(cmp));ok(/^\.icn\{/m.test(cmp)&&!/^\.icn\{/m.test(require('./css').legacy()),'az ikon-alap egy helyen')});
 
 t('bekötés: tokens.css a ui.css előtt, components.css utána; F3: rétegsorrend dsbase < legacy (régi ui.css) < ds < screens – a dizájnrendszer a szelektor erősségétől függetlenül felülír; sw.js; mintalap',()=>{
- const h=rd('index.html'),a=h.indexOf('href="ui/tokens.css"'),b=h.indexOf('@import url("ui.css") layer(legacy)'),c=h.indexOf('href="ui/components.css"'),d=h.indexOf('href="ui/screens.css"');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
- ok(h.indexOf('@layer dsbase,legacy,ds,screens;')>0&&h.indexOf('@layer dsbase,legacy,ds,screens;')<a,'rétegsorrend a fej elején');ok(!/href="ui\.css"/.test(h),'a ui.css csak rétegben');
+ const h=rd('index.html'),a=h.indexOf('href="ui/tokens.css"'),b=h.indexOf('@import url("ui/theme/base.css") layer(legacy)'),c=h.indexOf('href="ui/components.css"'),d=h.indexOf('href="ui/screens.css"');ok(a>0&&a<b&&b<c&&c<d,'sorrend');
+ ok(h.indexOf('@layer dsbase,legacy,ds,screens;')>0&&h.indexOf('@layer dsbase,legacy,ds,screens;')<a,'rétegsorrend a fej elején');for(const f of require('./css').files())ok(!h.includes('href="'+f+'"'),f+' csak rétegben');
  const cm=rd('ui/components.css');ok(/@layer dsbase\{/.test(cm)&&/@layer ds\{/.test(cm));ok(/^\/\*[\s\S]*?\*\/\s*@layer screens\{/.test(rd('ui/screens.css')));
  const sw=rd('sw.js');ok(sw.includes("'ui/tokens.css'")&&sw.includes("'ui/components.css'"));const m=rd('docs/redesign/minta.html');ok(m.includes('../../ui/tokens.css')&&m.includes('../../ui/components.css'))});
 };

@@ -28,7 +28,7 @@ t('a fúrás képernyőjén csak az alsó sor és a műszerfal marad: minden kis
  ok(/if\(!\(window\.PN&&PN\.CLEAN\)\)\{/.test(R('index.html')),'a lépték-sáv sem rajzol')});
 
 t('a főmenü: a „Út a magig” panel és a fúrófej-sáv kikerült; a lábléc két oszlopa és a gombfeliratok nem vágódnak',()=>{
- const m=R('js/mm2.js'),h=R('js/mmhd.js');ok(!/class="m3p"/.test(m)&&!/class="m3e"/.test(m));
+ const m=R('js/mm2.js'),h=R('ui/screens/mainmenu.css');ok(!/class="m3p"/.test(m)&&!/class="m3e"/.test(m));
  ok(/\.m3f\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/.test(h),'kétoszlopos lábléc');ok(/\.m3fb>span\{min-width:0;overflow:visible\}/.test(h))});
 
 t('műszerfal-feliratok rövid, kiférő alakban (HU és EN); a teljes név az akadálymentes címkében és a súgóban',()=>{
@@ -69,6 +69,6 @@ t('alsó sor és üzemanyag-kijelző: a feliratok a gombon belül maradnak (szab
 t('nincs kisfilm (tulajdonosi döntés): barlangba érve és váratlan eseménynél sem indul; a felfedezés üzenete és jutalma megmarad; a beállítás-gomb sem látszik',()=>{
  const g=boot({clean:1}),C=g.sb.CUT,S=g.T.S;ok(C.OFF===true);S.set.cut=1;C.last={};C.lastAny=0;C.first={};
  for(const k of['cave','hell','anom','burst','ign','water','slow'])ok(!C.can(k),k+': nem indul');eq(C.play('cave',{txt:'x'}),false);ok(!C.on,'a szimuláció nem áll meg');
- ok(/window\.CUT&&!CUT\.OFF\?`<button[^`]*Kisfilmek váratlan eseményeknél/.test(R('index.html')),'a hatástalan kapcsoló rejtve');
+ ok(/window\.CUT&&!CUT\.OFF\?`<button[^`]*Kisfilmek váratlan eseményeknél/.test(R('ui/screens/settings.js')),'a hatástalan kapcsoló rejtve');
  ok(/toast\(t\.ic\+' '\+t\.n\+'! \+'\+ft\(rw\)\)/.test(R('js/caves.js'))&&/S\.cash\+=rw/.test(R('js/caves.js')),'felfedezés: jutalom és értesítés marad')});
 };

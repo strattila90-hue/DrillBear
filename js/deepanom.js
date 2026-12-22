@@ -78,14 +78,6 @@ const LOGB={f:'all',CAT,FL,max:60,
   if(L.length>sh.length)o+=`<div class="mu">+${L.length-sh.length} ${TX.more}</div>`;
   return o+'</div>'}catch(e){return''}}};
 W.ANOM=ANOM;W.LOGB=LOGB;
-// stílus: lapos színek, nincs backdrop-filter, nincs animált gradiens; a „kevesebb mozgás” beállításnál nincs áttűnés
-try{if(typeof document!=='undefined'&&document.createElement&&(document.head||document.body)){const st=document.createElement('style');st.id='anomCss';
- st.textContent=`#anPill{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translate(-50%,-6px);z-index:58;max-width:min(88vw,360px);padding:6px 12px;border-radius:14px;background:#10262b;color:#bff3ff;border:1px solid #3fb7c9;font:700 12px var(--hd-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-#anPill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.lgF{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 6px}.lgP{flex:1 1 auto;min-width:0;border:1px solid #4a3a2a;background:#1d1611;color:#d8c9b2;border-radius:12px;padding:5px 8px;font:700 11px var(--hd-font);white-space:nowrap}
-.lgP i{font-style:normal;opacity:.7;font-variant-numeric:tabular-nums}.lgP.on{background:#f0a030;color:#1b1208;border-color:#f0a030}
-.lgE{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #3a2c20}.lgI{font-size:18px;line-height:1.2;width:22px;text-align:center}
-.lgC{font-variant:small-caps;letter-spacing:.03em}.lg-scientific .lgC{color:#7fd8ff}.lg-mythic .lgC{color:#e0a0ff}.lg-relic .lgC{color:#f0c060}
-@media(prefers-reduced-motion:reduce){#anPill{transition:none}}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}}catch(e){}
+// stílus: ui/screens/knowledge.css (napló) és ui/screens/hud.css (#anPill)
 if(W.on)on('sim',real=>{try{ANOM.live(real)}catch(e){try{DBG.err='deepanom: '+(e.message||e)}catch(_){}}});
 })(typeof window!=='undefined'?window:globalThis);

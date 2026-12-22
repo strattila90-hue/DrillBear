@@ -116,7 +116,7 @@ const HP=[];for(let i=0;i<12;i++)HP.push({k:'',x:0,y:0,w:0,h:0,z:0});let hpN=0;
 function hit(k,x,y,w,h,z){if(hpN>=HP.length)return;const o=HP[hpN++];o.k=k;o.x=x;o.y=y;o.w=w;o.h=h;o.z=z;DX.hits.push(o)}
 const BT={s:'',b:'',v:'',m:''},BL={s:-1,b:-1,v:-1,m:-1};
 function badge(x,k,cx,cy,t){let l=1,can=false;try{l=DEP.lvl(k)+1;can=DEP.gain(k)&&!!SV()&&S.cash>=DEP.pAt(k,DEP.lvl(k)+1)}catch(e){}
- if(BL[k]!==l){BL[k]=l;BT[k]='Lv '+l}const pulse=can?(Math.sin(t*5)+1)/2:0;x.font='bold 9.5px "IBM Plex Sans",system-ui,sans-serif';const tw=x.measureText(BT[k]).width+(can?12:6),bw=tw+10,bh=15;
+ if(BL[k]!==l){BL[k]=l;BT[k]='Lv '+l}const pulse=can?(Math.sin(t*5)+1)/2:0;x.font='bold 11px "IBM Plex Sans",system-ui,sans-serif';const tw=x.measureText(BT[k]).width+(can?12:6),bw=tw+10,bh=16;
  x.save();x.translate(cx,cy);x.fillStyle='rgba(0,0,0,.3)';rr(x,-bw/2+.8,-bh/2+1.4,bw,bh,7.5);x.fill();x.fillStyle='rgba(24,20,16,.94)';rr(x,-bw/2,-bh/2,bw,bh,7.5);x.fill();
  x.strokeStyle=can?(pulse>.5?'rgba(110,235,140,.95)':'rgba(110,235,140,.6)'):'rgba(222,178,92,.9)';x.lineWidth=1.2;x.stroke();
  x.fillStyle=can?'#8ff0a8':'#ffe3a0';x.textBaseline='middle';x.textAlign='left';x.fillText(BT[k],-bw/2+5,.5);

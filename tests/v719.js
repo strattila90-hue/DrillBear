@@ -57,7 +57,7 @@ t('vászon-nyilvántartás: élő vásznak, képpontok (MP), új vásznak az el�
  const ix=rd('index.html');ok(ix.indexOf('js/dlog.js')>0&&ix.indexOf('js/dlog.js')<ix.indexOf('js/wchunk.js'),'a dlog.js a vásznat készítő modulok előtt töltődik')});
 
 t('a felugró ablak (#natDlg, pl. Diagnosztika) a biztonságos sávon belül marad és görgethető; ha elfér, középen áll',()=>{
- const c=rd('ui.css');ok(/#natDlg\{align-items:flex-start;overflow-y:auto;[^}]*padding:calc\(env\(safe-area-inset-top,0px\) \+ 16px\)[^}]*env\(safe-area-inset-bottom,0px\)/.test(c));
+ const c=require('./css').legacy();ok(/#natDlg\{align-items:flex-start;overflow-y:auto;[^}]*padding:calc\(env\(safe-area-inset-top,0px\) \+ 16px\)[^}]*env\(safe-area-inset-bottom,0px\)/.test(c));
  ok(/#natDlg \.nd\{margin:auto;/.test(c),'rövid ablak középen')});
 
 /* v7.19 K0 javítás: a telefonos naplók szerint mindkét összeomlást a natív felbontásra (0-s lépcső) lépés előzte meg – a depó gyors
@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.26.1, sw drillup-v256 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.30'/.test(rd('index.html')));ok(/V='drillup-v256'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.26.1, sw drillup-v257 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.31'/.test(rd('index.html')));ok(/V='drillup-v257'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -221,7 +221,7 @@ t('határesetek: nincs eladható anyag, NaN és 0 kg-os készlet – nincs kivé
  g=dpg({dp:{'Homok':0},cg:{'Homok':500}});a=g.sb.DEP.act();eq(a.k,'start');ok(/dpAct/.test(g.sb.DEP.bar()))});
 t('angol szövegek és a jelvény helye a depó fülön',()=>{
  const g=boot(),en=g.sb.I18N_DICT;for(const k of['Vonat indítása – eladás','Vonat indítása – elszállítás','A depó tele – a vonat úton','A depó tele – nincs eladható anyag'])ok(typeof en[k]==='string'&&en[k].length>3,'EN: '+k);
- ok(/html\.dpon #perfC\.fx\{bottom:auto;top:calc\(env\(safe-area-inset-top,0px\) \+ 275px\);left:20px\}/.test(rd('ui.css')))});
+ ok(/html\.dpon #perfC\.fx\{bottom:auto;top:calc\(env\(safe-area-inset-top,0px\) \+ 275px\);left:20px\}/.test(require('./css').legacy()))});
 group('Z116) v7.19: kamera-korlát – a húzás legfeljebb 1,5 képernyő, a távolítás összesítve legalább 0,5×');
 const lk=()=>{const g=boot(),L=g.sb.LOOK,C=g.sb.CAM,G=g.sb.Gov;L.reset();L.W0=400;L.H0=700;L.zo=1;L.z=1;L.cz=0;C.z=1;G.q=2;return{g,L,C,G}};
 t('1,5 képernyőnél tovább húzva a kép a határon áll meg, mindkét irányban; kicsinyítve a határ világegységben nő, képernyőben 1,5 marad',()=>{

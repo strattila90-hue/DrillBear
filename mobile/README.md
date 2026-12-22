@@ -3,7 +3,7 @@
 Ez a mappa a játékot **önálló, internet nélkül is futó** natív appba csomagolja ([Capacitor](https://capacitorjs.com)).
 A Play-es TWA-val ellentétben itt minden fájl az appban van, nem kell hozzá a Vercel-oldal.
 
-A webes fájlokat (`index.html`, `js/`, `ui.css`, ikonok) a `copy-web.js` másolja be a `www/` mappába; a fájllistát a `sw.js` `A` listájából veszi.
+A webes fájlokat (`index.html`, `js/`, `ui/`, `lang/`, ikonok) a `copy-web.js` másolja be a `www/` mappába; a fájllistát a `sw.js` `A` és `LANG_PRE` listájából veszi.
 Új modul felvételekor tehát elég a `sw.js`-t bővíteni (ezt a web miatt amúgy is meg kell tenni).
 
 ## APK letöltése

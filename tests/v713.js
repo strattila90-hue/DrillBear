@@ -35,7 +35,7 @@ t('noGC: az add és a képkockánkénti figyelés nem foglal (állandó szövegg
  const g=boot(),D=g.sb.DLOG;noGC(D.add.toString().replace(/X\[k\]=intern\(s\);/,''),'DLOG.add');
  const src=rd('js/dlog.js'),ad=src.slice(src.indexOf(' add(code'),src.indexOf(' // ugyanaz a hiba'));ok(!/\bnew\b|\[\]|=>|`/.test(ad),'add törzse');
  g.frames(2);D.clear();const n0=D.n;g.T.S.u.h=(g.T.S.u.h+1)%10;g.frames(3);ok(D.n>n0,'páncélváltás naplózva');ok(/Páncélszint/.test(D.text(false)));
- ok(/DLOG\.show\(\)/.test(rd('js/dlog.js'))&&/DLOG\.setHTML\(\)/.test(rd('index.html')),'beállításokból nyitható');ok(/data-lg/.test(rd('js/diag.js')),'a Diagnosztikából is');
+ ok(/DLOG\.show\(\)/.test(rd('js/dlog.js'))&&/DLOG\.setHTML\(\)/.test(require('./css').page()),'beállításokból nyitható');ok(/data-lg/.test(rd('js/diag.js')),'a Diagnosztikából is');
  ok(/js\/dlog\.js/.test(rd('sw.js'))&&/js\/dlog\.js/.test(rd('index.html')),'listák')});
 
 group('Z91) v7.13: barlangi gravitáció – esés a barlang aljára iránytól függetlenül, haladás a fenéken, lassú süllyedés a tóban');

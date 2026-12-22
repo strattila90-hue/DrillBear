@@ -28,7 +28,7 @@ t('részecskék: a készlet előre lefoglalt (nem nő), gyenge gépen kevesebb; 
  eq(H.env(140,20),0);eq(H.env(800e3,1826),1);eq(H.env(500e3,1500),1,'a forróság erősebb');eq(H.env(500e3,300),2);eq(H.env(NaN,NaN),0);
  const S=g.T.S;S.depth=8e5;S.tn=[[0,0,0,8e5]];S.tr=[['D',8e5]];g.frames(60,30);eq(H.p.length,len,'a készlet mérete változatlan')});
 t('téma-váltás menet közben: a gyorsítótárak ürülnek, a következő képkocka hibátlan; a ui.css szabályai csak a Dioráma témára vonatkoznak',()=>{const g=run({});g.frames(5,30);g.sb.THEME.set('hd2d');eq(g.frames(10,30),[]);g.sb.THEME.set('classic');eq(g.frames(10,30),[]);
- const css=rd('ui.css'),i=css.indexOf('v6.00: „Dioráma”');ok(i>0);const blk=css.slice(i).split('\n').filter(l=>/^[^\s/].*\{/.test(l));ok(blk.length>=8);for(const l of blk)ok(/^:root\[data-theme="hd2d"\]/.test(l),l.slice(0,50))});
+ const css=require('./css').legacy(),blk=css.replace(/\/\*[\s\S]*?\*\//g,'').split(/[{};]/).filter(l=>/data-theme/.test(l));ok(blk.length>=8);for(const l of blk)for(const s of l.split(','))ok(/^\s*:root\[data-theme="hd2d"\]/.test(s),s.slice(0,60))});
 t('beállítás (v7.14): nincs témakapcsoló a Beállításokban; fájllisták (index.html sorrend, sw.js)',()=>{const g=boot({menu:true}),raw=vm.runInContext('setBody()',g.sb);ok(!raw.includes('THEME.set'),'nincs kapcsoló');
  const h=g.sb.MNU.set(raw);ok(!h.includes('THEME.set'));
  const ix=rd('index.html'),a=ix.indexOf('<script src="data/theme.js">'),b=ix.indexOf('<script src="js/theme.js">'),c=ix.indexOf('<script src="js/hd2dfx.js">');ok(a>0&&a<b&&b<c,'betöltési sorrend');

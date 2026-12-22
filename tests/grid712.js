@@ -101,7 +101,7 @@ t('noGC: a rács és a vezérlés képkockánkénti függvényei nem foglalnak; 
  g.T.S.set.gridv=1;N.target(18,81);const e=g.frames(40,30);eq(e,[]);N.piv=1;N.pf=0;N.pt=3;const e2=g.frames(10,30);eq(e2,[])});
 
 t('bekötés: index.html és sw.js listák, beállítások (alapból be / rácsháló alapból ki), angol szövegek',()=>{
- const H=rd('index.html'),SW=rd('sw.js'),EN=rd('lang/en.js');
+ const H=require('./css').page(),SW=rd('sw.js'),EN=rd('lang/en.js');
  for(const f of['data/grid.js','core/terrain/grid.js','js/gridnav.js']){ok(H.includes('<script src="'+f+'"'),f+' index.html');ok(SW.includes("'"+f+"'"),f+' sw.js')}
  ok(H.indexOf('data/grid.js')<H.indexOf('core/terrain/grid.js')&&H.indexOf('core/terrain/grid.js')<H.indexOf('core/terrain/pockets.js'),'sorrend');ok(H.indexOf('js/arc.js')<H.indexOf('js/gridnav.js'));
  ok(/S\.set\.grid!==0\?'checked'/.test(H)&&/S\.set\.gridv===1\?'checked'/.test(H));

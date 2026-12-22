@@ -284,7 +284,7 @@ function ctInfo(st){const c=CTX[st.k]||CTX.idle;let lc=c[2];if(st.k==='cd')lc=st
  return{lab:L(c[0],c[1]),lc,bl:hot,lv:hot?3:st.k==='cd'&&st.t<=5?2:0}}
 function ctFrame(x,w,h,lab,lc,on){let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f0cf86');g.addColorStop(.45,'#9c6e24');g.addColorStop(1,'#3e2a08');x.fillStyle=g;rr(x,0,0,w,h,8);x.fill();
  g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#211a12');g.addColorStop(1,'#0b0805');x.fillStyle=g;rr(x,2,2,w-4,h-4,6);x.fill();
- const ly=h<33?7:8.5;let fs=h<33?6:7;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace'}
+ const ly=h<33?7.5:8.5;let fs=h<33?8.5:9;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace'}
  x.fillStyle='#d8b878';x.textAlign='left';x.textBaseline='middle';x.fillText(lab,6,ly);
  if(lc){x.fillStyle=on?lc:'#2a2118';if(on){x.shadowColor=lc;x.shadowBlur=6}x.beginPath();x.arc(w-8,ly,h<33?2.6:3,0,TAU);x.fill();x.shadowBlur=0}}
 // egy dob: d = számjegy (gördül a következőre) vagy jel; red = piros (tized) dob
