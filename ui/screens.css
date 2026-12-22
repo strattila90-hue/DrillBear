@@ -24,8 +24,6 @@
 #rgShop .rgPn small,#rgShop .rgPn b,#rgShop b,#rgShop .mu,
 #v .wsQi,#v .b small,#v .bpo,#v .bpo b,#v small,#v .lvn,#v .lvb b,#v .lvb em,#v em.warn,#v em.ok,
 #v .bgk,#v .bgu,#v .bgn,#v .tkS small,#v .tkMini,#v .tkSw small,
-#dtx .dtv em,#dtx .lvc,#dtx .dtk span,#dtMt,#dtDt,#dtTt,
-#upS .upT b,#upS .lvb b,#upS .lvb em,#upS .vv,#upS .pp,
 #v .knTot span,#v .knR span,#v .relFr b,#v .relFr small,
 #upM small,#upM .nx small,#upM .upV small,
 .bpnm small,.bpc small.lvn{font-size:var(--text-xs)}
@@ -55,7 +53,6 @@ select,input[type=range]:not(#dWbI){min-height:var(--touch-min)}
 #mm a.m3k{min-height:var(--touch-min)}
 #dWbM{position:relative;cursor:pointer}#dWbM::after{content:"";position:absolute;inset:-15px -2px}
 #dWbI{box-sizing:content-box;padding-block:6px;margin-block:-6px}
-.dtx .dpipe::after{content:"";position:absolute;inset:-15px max(-4px,calc((100% - var(--touch-min)) / 2))}
 .cdk .c-ins.mini .dIv{position:relative}.cdk .c-ins.mini .dIv::after{content:"";position:absolute;inset:-6px 0}
 #dWbI{min-width:var(--touch-min)}
 label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;align-items:center;gap:var(--sp-2);min-height:var(--touch-min)}
@@ -128,7 +125,6 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 /* v7.16: keskeny kijelzőn a felső sávban csak „DrillUp” (a pénzösszeg ne vágja le a logót) */
 @media (max-width:419.98px){#top .brand .brQ{display:none}}
 /* v7.16: a depó csempefelirata (Szállító-szalag) keskeny kijelzőn a lágy kötőjelnél törhet */
-@media (max-width:419.98px){#upS .upT b{white-space:normal;overflow-wrap:normal;hyphens:manual;line-height:1.1}}
 /* v7.16: az üzemanyag-kijelző felirata (ikon + 100%) ne lógjon ki a tartályból */
 .cdk .enR .dTk{flex:0 0 44px}
 .cdk .enR .dTk #dTkV{white-space:nowrap;letter-spacing:-.02em}

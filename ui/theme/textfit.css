@@ -2,7 +2,7 @@
    Elv: a felirat előbb tördelődik (elválasztással, ha a böngésző ismeri a nyelvet), nem csonkul és nem lóg ki; a gomb magassága nő.
    Új feliratnál ide vedd fel az elemet, ne rögzített szélességet adj neki. */
 @layer screens{
-.bpt td,.bpt th,.mn,#v .wsT button span,#v .lgF button,#v .lgF button span,.upT .pp,.upT .vv,#nv .nl,.m3pt .nm,.m3pt .sx,.mrw b,.mrw small{
+.bpt td,.bpt th,.mn,#v .wsT button span,#v .lgF button,#v .lgF button span,.upT .vv,#nv .nl,.m3pt .nm,.m3pt .sx,.mrw b,.mrw small{
  white-space:normal;overflow-wrap:anywhere;hyphens:auto;text-overflow:clip}
 #v .wsT button span,#nv .nl{line-height:1.1}
 #nv .nl{letter-spacing:normal;text-align:center}
@@ -11,13 +11,11 @@
 #mm .m3b span,#mm .m3fb span{white-space:normal;overflow-wrap:normal;hyphens:manual}
 #mm .m3fb span{letter-spacing:.02em}
 #mm .m3b{padding-inline:var(--sp-2)!important}
-.upT b,#upS .upT b{white-space:normal;overflow-wrap:break-word;hyphens:auto;text-overflow:clip;line-height:1.1}
+.upT b{white-space:normal;overflow-wrap:break-word;hyphens:auto;text-overflow:clip;line-height:1.1}
 /* keskeny kijelzőn a megvehető csempét a zöld keret és ár jelzi, a nyíl helye az összegé */
-@media (max-width:419.98px){.upT .pp .icn{display:none}}
-.upT .pp{letter-spacing:-.02em}
 #v .row:has(>.b){flex-wrap:wrap}
 #v .row>.b{flex-basis:130px!important;padding-inline:var(--sp-2)}
-.upT .pp,.upT .vv{text-align:center;line-height:1.15}
+.upT .vv{line-height:1.15}
 #bBK .bkT{letter-spacing:-.04em}
 #mm .m3k{height:auto;min-height:var(--touch-min);padding-block:var(--sp-1);line-height:var(--lh-tight)}
 #joy .kpB span{letter-spacing:-.01em}

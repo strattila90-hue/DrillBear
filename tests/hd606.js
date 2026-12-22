@@ -19,7 +19,7 @@ t('mozgás: az út és a kerékszög a megtett útból; NaN, 0, ugrás és szél
  const S0=H.S;H.step(.016,H.y0+50,0,0);eq(H.S,S0,'ugrás (új út) nem pörgeti a kereket');
  for(const lm of[0,8,13,19]){for(let i=0;i<2000;i++)H.step(.05,9-i*.1,lm,i*.05)}ok(Number.isFinite(H.S)&&Math.abs(H.S)<1e6)});
 t('a depó minden mozdony-szinten, itthon és induláskor, közelről is hibátlanul rajzolódik; az ikonok generációnként készülnek',()=>{
- for(const lm of[0,1,2,4,5,8,9,10,13,16,18,19])for(const go of[0,1]){const g=bootI({store:{du_theme:'hd2d',du_dcam:'1'}});g.engineOn();const S=g.T.S,sb=g.sb;S.bd={s:3,b:3,v:3,m:lm};g.T.tab=3;sb.devicePixelRatio=2;
+ for(const lm of[0,1,2,4,5,8,9,10,13,16,18,19])for(const go of[0,1]){const g=bootI({store:{du_theme:'hd2d'}});g.engineOn();g.sb.HCAM.uz=g.sb.HCAM.z=2;g.sb.HCAM.mode='i';const S=g.T.S,sb=g.sb;S.bd={s:3,b:3,v:3,m:lm};g.T.tab=3;sb.devicePixelRatio=2;
   if(go){let f=0;sb.DEP.trainPhase=()=>({f:(f+=.01),loaded:true,away:true,p:0})}
   const cv=sb.document.querySelector('#dpc');cv.clientWidth=412;cv.clientHeight=520;cv.width=0;for(let i=0;i<8;i++)sb.DG.paint(.05);ok(!sb.HDEP.err,lm+' '+sb.HDEP.err);ok(!sb.DG.err,lm+' '+sb.DG.err);
   if(go)ok(sb.HLOCO.S<0,'elindult '+lm);ok(/^<img class="pxi"/.test(sb.HDEP.ico('l',lm)),'ikon '+lm)}});

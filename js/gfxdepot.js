@@ -70,7 +70,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.cv=document.createElement('canvas');GDEP.cv.width=GDEP.cv.height=2;GDEP.ctex=null;GDEP.cspr=new P.Sprite(P.Texture.EMPTY);b.addChild(GDEP.cspr);
   const lamp=GDEP.sub('props',D.LAMP[0],D.LAMP[1],D.LAMP[2],D.LAMP[3]);GDEP.lamps=[];for(let i=0;i<t.LAMPS.length;i++){const s=new P.Sprite(lamp);s.anchor.set(.5,1);b.addChild(s);GDEP.lamps.push(s)}
   const PL=D.PLANT;GDEP.pl=[new P.Sprite(GDEP.sub('plant',PL.hopper[0],PL.hopper[1],PL.hopper[2],PL.hopper[3])),new P.Sprite(GDEP.sub('plant',PL.crusher[0],PL.crusher[1],PL.crusher[2],PL.crusher[3])),new P.Sprite(GDEP.sub('plant',PL.drive[0],PL.drive[1],PL.drive[2],PL.drive[3]))];
-  for(let i=0;i<3;i++){GDEP.pl[i].anchor.set(0,1);b.addChild(GDEP.pl[i])}
+  for(let i=0;i<3;i++)GDEP.pl[i].anchor.set(0,1);// a képkockánkénti színpadon, a gép után (a törő és a garat a gép előtt áll)
   const CR=D.CRATE;GDEP.cr=[new P.Sprite(GDEP.sub('crate',CR.crates[0],CR.crates[1],CR.crates[2],CR.crates[3])),new P.Sprite(GDEP.sub('crate',CR.barrels[0],CR.barrels[1],CR.barrels[2],CR.barrels[3]))];
   for(let i=0;i<2;i++){GDEP.cr[i].anchor.set(0,1);b.addChild(GDEP.cr[i])}
   GDEP.mach=new P.Sprite(GDEP.sub('mach',D.MACH[0],D.MACH[1],D.MACH[2],D.MACH[3]));GDEP.mach.anchor.set(0,1);// v7.31: a gép a képkockánkénti színpadon (tolat a Műhely ürítőkapujához)
@@ -83,14 +83,16 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.road=GDEP.tile(P,gc[2],D.ROAD_TINT);sw.addChild(GDEP.road);// v7.31: a bekötőút a telken túl
   GDEP.rpl=new P.Container();S.addChild(GDEP.rpl);if(GDEP.tk)GDEP.tk.destroy(true);const tk=GDEP.tk=GDEP.track(P,t);GDEP.tr1=new P.TilingSprite(tk,1,1);GDEP.tr2=new P.TilingSprite(tk,1,1);GDEP.tr3=new P.TilingSprite(tk,1,1);GDEP.tr4=new P.TilingSprite(tk,1,1);
   for(const q of [GDEP.tr1,GDEP.tr2,GDEP.tr3,GDEP.tr4]){q.tileScale.set(1/D.TRACK_PX,D.TIE_M/D.TRACK_PX);GDEP.rpl.addChild(q)}
-  GDEP.rt=null;GDEP.bspr=new P.Sprite(P.Texture.EMPTY);S.addChild(GDEP.bspr);S.addChild(GDEP.mach);
+  // fák, bokrok, parkoló a telek körül: mögötte és előtte egy-egy konténer
+  GDEP.gd=null;if(W.GARDEN){const cr=W.GARDENDATA.CROWN;GDEP.gd=GARDEN.pixi(P,[pine,tree,GDEP.sub('props',cr[0],cr[1],cr[2],cr[3])]);S.addChild(GDEP.gd[0])}
+  GDEP.rt=null;GDEP.bspr=new P.Sprite(P.Texture.EMPTY);S.addChild(GDEP.bspr);if(GDEP.gd)S.addChild(GDEP.gd[1]);S.addChild(GDEP.mach);for(let i=0;i<3;i++)S.addChild(GDEP.pl[i]);
   GDEP.pile=new P.Sprite(GDEP.sub('pile',D.PILE[0],D.PILE[1],D.PILE[2],D.PILE[3]));GDEP.pile.anchor.set(.5,1);S.addChild(GDEP.pile);
   // a szalag: síkbeli konténer (a szalag magasságában), két sor
   GDEP.bpl=new P.Container();S.addChild(GDEP.bpl);GDEP.belt=[];const bt=GDEP.T.belt,bk=t.BELT[4]/bt.height;
   for(let k=0;k<2;k++){const s=new P.TilingSprite(bt,1,1);s.tileScale.set(bk,bk);GDEP.bpl.addChild(s);GDEP.belt.push(s)}
   // munkások és árnyékuk
   const WC=D.WK_CELL;GDEP.wf=[];for(let r=0;r<2;r++)for(let c=0;c<D.WK_FR;c++)GDEP.wf.push(GDEP.sub('worker',c*WC[0],r*WC[1],WC[0],WC[1]));
-  GDEP.wk=[];GDEP.ws=[];for(let i=0;i<t.WORK.length;i++){const h=new P.Sprite(GDEP.wf[0]);h.anchor.set(D.WK_FOOT[0]/WC[0],D.WK_FOOT[1]/WC[1]);h.tint=0;h.alpha=D.WK_SH_A;h.skew.set(D.WK_SH_SKEW,0);S.addChild(h);GDEP.ws.push(h);
+  GDEP.wk=[];GDEP.ws=[];for(let i=0,n=W.LIFE?LIFE.N:0;i<n;i++){const h=new P.Sprite(GDEP.wf[0]);h.anchor.set(D.WK_FOOT[0]/WC[0],D.WK_FOOT[1]/WC[1]);h.tint=0;h.alpha=D.WK_SH_A;h.skew.set(D.WK_SH_SKEW,0);S.addChild(h);GDEP.ws.push(h);
    const s=new P.Sprite(GDEP.wf[0]);s.anchor.set(D.WK_FOOT[0]/WC[0],D.WK_FOOT[1]/WC[1]);S.addChild(s);GDEP.wk.push(s)}
   // vonat: mozdony, kerekek, kocsik
   GDEP.lt=[];const LC=D.LOCO_CELL;for(let i=0;i<D.LOCO.length;i++){const q=D.LOCO[i];GDEP.lt.push(q?GDEP.sub('loco',(i%4)*LC[0]+q[0],((i/4)|0)*LC[1]+q[1],q[2],q[3]):null)}
@@ -127,8 +129,6 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.plane(GDEP.bw,S,ox,oy,0);const k=S/D.PPM;
   for(let i=0;i<GDEP.trB.length;i++){const q=GDEP.trB[i];GDEP.up(q,q._x,q._y,q._h,S,ox,oy)}for(let i=0;i<GDEP.trF.length;i++){const q=GDEP.trF[i];GDEP.up(q,q._x,q._y,q._h,S,ox,oy)}
   for(let i=0;i<GDEP.lamps.length;i++){const q=t.LAMPS[i];GDEP.up(GDEP.lamps[i],q[0],q[1],D.LAMP_H,S,ox,oy)}
-  const b=t.BELT,pr=t.PROC;const F=PF;F[0]=b[0]-1.35;F[1]=b[1]-.75;F[2]=2.7;F[3]=3.1;F[4]=pr[0]-.2;F[5]=b[1]-.8;F[6]=pr[1]+.4;F[7]=b[4]+1.6;F[8]=b[2]-1.15;F[9]=b[1]-1.55;F[10]=3.3;F[11]=3.3;
-  for(let i=0;i<3;i++){const o=i*4,q=GDEP.pl[i];GDEP.foot(q,F[o],F[o+1],F[o+2],F[o+3],S,ox,oy,S*(F[o+2]+F[o+3])/Math.max(1,q.texture.width))}
   for(let i=0;i<2;i++){const q=D.CRATE_AT[i],sp=GDEP.cr[i];GDEP.foot(sp,q[0],q[1],q[2],q[2],S,ox,oy,S*2*q[2]/Math.max(1,sp.texture.width))}
   let rt=GDEP.rt;if(!rt)rt=GDEP.rt=P.RenderTexture.create({width:w,height:h});else if(rt.width!==w||rt.height!==h)rt.resize(w,h);
   G.app.renderer.render(GDEP.bstage,{renderTexture:rt,clear:true});GDEP.bspr.texture=rt;B.S=S;B.ox=ox;B.oy=oy;B.w=w;B.h=h;B.key=key;B.g=G?G.gen|0:0;GDEP.st.bake++;GDEP.bms=pn()-t0;GDEP.bat=now();return true},
@@ -139,7 +139,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const s=Q.s,ox=Q.ox,oy=Q.oy;if(!(s>0)||!Number.isFinite(ox)||!Number.isFinite(oy))return false;
   const S=GDEP.pick(s);if(!GDEP.bake(S,Q.ls,Q.lb,Q.lit))return false;const B=GDEP.bk,kb=s/B.S;
   GDEP.bspr.position.set(ox-B.ox*kb,oy-B.oy*kb);GDEP.bspr.scale.set(kb,kb);
-  GDEP.plane(GDEP.sw,s,ox,oy,0);
+  GDEP.plane(GDEP.sw,s,ox,oy,0);if(GDEP.gd){GARDEN.place(GDEP.gd[0],s,ox,oy);GARDEN.place(GDEP.gd[1],s,ox,oy)}
   // a vágány zúzottkő-ágya a sütött területen kívül (előtte és utána)
   {const rx=t.RAIL_X-t.RAIL_W/2-D.RAIL_PAD,rw=t.RAIL_W+2*D.RAIL_PAD,e=D.RAIL_EXT,r1=GDEP.rail,r2=GDEP.rail2;r1.position.set(rx,e[0]);r1.width=rw;r1.height=D.BAKE_Y[0]-e[0];r1.tilePosition.set(-rx,-e[0]);
    const y2=t.PH+D.BAKE_Y[1];r2.position.set(rx,y2);r2.width=rw;r2.height=t.PH+e[1]-y2;r2.tilePosition.set(-rx,-y2);
@@ -155,13 +155,15 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const k=s/D.PPM;
   // v7.31: a gép a dokkhelytől Q.mo méterre (tolatás a Műhely ürítőkapujához)
   {const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2,mo=Number.isFinite(Q.mo)?Q.mo:0;GDEP.foot(GDEP.mach,m[0]+mo+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,s,ox,oy,k*mk)}
+  // garat, törő, hajtófej: a gép előtt állnak
+  {const b=t.BELT,pr=t.PROC;const F=PF;F[0]=b[0]-1.35;F[1]=b[1]-.75;F[2]=2.7;F[3]=3.1;F[4]=pr[0]-.2;F[5]=b[1]-.8;F[6]=pr[1]+.4;F[7]=b[4]+1.6;F[8]=b[2]-1.15;F[9]=b[1]-1.55;F[10]=3.3;F[11]=3.3;
+   for(let i=0;i<3;i++){const o=i*4,q=GDEP.pl[i];GDEP.foot(q,F[o],F[o+1],F[o+2],F[o+3],s,ox,oy,s*(F[o+2]+F[o+3])/Math.max(1,q.texture.width))}}
   // halom
   {const p=GDEP.pile,r=Q.pr,hh=Q.ph,P0=t.PILE;if(r>.05){const rx=r*s*1.414,ry=rx*.5,c=D.PILE;p.visible=true;p.position.set(ox+(P0[0]-P0[1])*s,oy+(P0[0]+P0[1])*s*.5+ry);p.scale.set(rx*2/c[2],(ry+hh*s)/c[3])}else p.visible=false}
   // szalag (UV-görgetés)
   {const b=t.BELT,n=Q.lb>=3?2:1,u=Q.bp;GDEP.plane(GDEP.bpl,s,ox,oy,b[5]+.36);for(let i=0;i<2;i++){const q=GDEP.belt[i];q.visible=i<n;if(i>=n)continue;q.position.set(b[0],b[1]+i*2.4+.2);q.width=b[2]-b[0];q.height=b[4]-.4;q.tilePosition.set(u,0)}}
   // munkások: ugyanaz az ingajárat, mint a C2D-ben; a haladás iránya adja a sort és a tükrözést
-  {const tt=Q.tt,WH=D.WK_H*s/D.WK_PX,sk=D.WK_SH_K;for(let i=0;i<GDEP.wk.length;i++){const w=t.WORK[i],a=tt*.35+i*1.7,u=(Math.sin(a)+1)/2,dir=Math.cos(a)>=0?1:-1,x0=w[0]+(w[2]-w[0])*u,y0=w[1]+(w[3]-w[1])*u,
-    dx=(w[2]-w[0])*dir,dy=(w[3]-w[1])*dir,sx=dx-dy,sy=dx+dy,row=sy>0?0:1,fl=row===0?(sx>0?-1:1):(sx<0?-1:1),fr=row*D.WK_FR+(((tt*D.WK_FPS+i*3)|0)%D.WK_FR),X=ox+(x0-y0)*s,Y=oy+(x0+y0)*s*.5,sp=GDEP.wk[i],sh=GDEP.ws[i];
+  {const tt=Q.tt,WH=D.WK_H*s/D.WK_PX,sk=D.WK_SH_K,LF=W.LIFE;for(let i=0;i<GDEP.wk.length;i++){LF.walk(i,tt);const x0=LF.x,y0=LF.y,dx=LF.dx,dy=LF.dy,sx=dx-dy,sy=dx+dy,row=sy>0?0:1,fl=row===0?(sx>0?-1:1):(sx<0?-1:1),fr=row*D.WK_FR+(LF.mv?((tt*D.WK_FPS+i*3)|0)%D.WK_FR:0),X=ox+(x0-y0)*s,Y=oy+(x0+y0)*s*.5,sp=GDEP.wk[i],sh=GDEP.ws[i];
     sp.texture=GDEP.wf[fr];sp.position.set(X,Y);sp.scale.set(WH*fl,WH);sh.texture=GDEP.wf[fr];sh.position.set(X,Y);sh.scale.set(WH*fl,-WH*sk)}}
   // mozdony: a vágány x-én, az orr (−y vége) yN-nél; a fúziós lebeg
   {const L=W.HLOCO,li=L?L.tier(Q.lm):0,tx=GDEP.lt[li],lo=GDEP.lo,x0=t.RAIL_X-1.4,LW=D.LOCO_W,LL=Q.LL;

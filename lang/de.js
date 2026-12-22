@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"Große Dampfmaschine",
 "No lab":"Kein Labor",
 "No sample":"Keine Probe",
-"Storage yard":"Lagerplatz",
+"Depot capacity":"Depotkapazität",
 "SEISMOGRAPH":"SEISMOGRAPH",
 "hexagonal":"hexagonal",
 "m (the traveled":"m (die gefahrene",

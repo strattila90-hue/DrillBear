@@ -38,9 +38,9 @@ t('zero-GC: a csapolás logikája képkockánként nem foglal; bekötés: data/t
  for(const k of['at','age','temp','crust','crack','col','slag','layout','fill','active','spark','smoke'])noGC(T[k],'TAP.'+k);
  const h=rd('index.html'),sw=rd('sw.js');let last=-1;for(const f of['data/tapping.js','core/physics/tapping.js']){const i=h.indexOf('src="'+f+'"');ok(i>last,f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}
  ok(last<h.indexOf('src="js/depotdock.js"'),'a depó-logika előtt');ok(g.sb.MODS.includes('tapping'))});
-t('rajz: a csapolás minden fázisban és szinten hibátlanul rajzolódik; a felirat csapoláskor „Öntöde · csapolás” (EN: „Foundry · tapping”)',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;
+t('rajz: a csapolás minden fázisban és szinten hibátlanul rajzolódik',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;
  for(const l of[0,2,4,6]){S.bd={s:l,b:l,v:l,m:l};for(let i=0;i<8;i++){sb.DG.t=sb.TAP.CYC*(3+i/8);eq(g.frames(2,100).length,0,'szint '+l+', '+i)}}ok(!sb.DG.err,sb.DG.err);ok(!sb.HDEP.err,sb.HDEP.err);
- const d=rd('js/hd2ddepot.js');ok(/HTAP\.tapping\(\)\?L\('Öntöde · csapolás','Foundry · tapping'\)/.test(d));ok(/HTAP\.static\(c,t,KIT,ls\)/.test(d)&&/HTAP\.dyn\(c,t,KIT,tt,ls,PXM,dk\)/.test(d)&&/HTAP\.lit\(Z,KIT,glow,a\)/.test(d));
+ const d=rd('js/hd2ddepot.js');ok(/HTAP\.static\(c,t,KIT,ls\)/.test(d)&&/HTAP\.dyn\(c,t,KIT,tt,ls,PXM,dk\)/.test(d)&&/HTAP\.lit\(Z,KIT,glow,a\)/.test(d));
  sb.TAP.at(sb.TAPDATA.PH_S[0]+1);ok(sb.HTAP.tapping());sb.TAP.at(sb.TAP.CYC-.1);ok(!sb.HTAP.tapping())});
 t('Pixi-készlet: a szikrák, a füst és a fények egyszer jönnek létre (a színpad felépítésekor), képkockánként nem foglal; a C2D-rajz sem; „kevesebb mozgás” mellett nincs hőremegés',()=>{const g=boot(),sb=g.sb,D=sb.TAPDATA;
  const f=rd('js/gfxtap.js'),gd=rd('js/gfxdepot.js');ok(/GTAP\.build\(P,S\)/.test(gd)&&/GTAP\.frame\(s,ox,oy,Q\)/.test(gd),'bekötve a depó-színpadba');

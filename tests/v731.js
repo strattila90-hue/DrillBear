@@ -10,10 +10,9 @@ t('rajzhiba: naplóba kerül, a Pixi-depó kikapcsol, a következő próba a Can
  const p0=HD.paint;let n=0;HD.paint=function(){n++;if(n===1)throw new Error('teszt-hiba')};const bad0=G?G.bad:'';if(G)G.bad='';
  const L=sb.DLOG,n0=L?L.n:0;sb.DG.paint(.016);HD.paint=p0;eq(n,2,'egy újrapróba');eq(HD.err,'teszt-hiba');if(G)ok(/^paint: teszt-hiba/.test(G.bad),'Pixi-depó ki: '+G.bad);if(L)ok(L.n>n0,'naplózva');
  if(G)G.bad=bad0;ok(/HD\.paint\(dt\)/.test(String(sb.DG.paint)))});
-t('nagyítás: csak befelé – az alapnézet (ZMIN = 1) a legkisebb, a csippentés/görgő nem visz kijjebb, a gomb „Alapnézet” (HU/EN)',()=>{const g=boot(),C=g.sb.HCAM,D=g.sb.THEMEDATA.HDEP;eq(D.ZMIN,1);ok(D.ZMAX>D.ZNEAR&&D.ZNEAR>D.ZMIN);
+t('nagyítás: csak befelé – az alapnézet (ZMIN = 1) a legkisebb, a csippentés/görgő nem visz kijjebb',()=>{const g=boot(),C=g.sb.HCAM,D=g.sb.THEMEDATA.HDEP;eq(D.ZMIN,1);ok(D.ZMAX>D.ZNEAR&&D.ZNEAR>D.ZMIN);
  C.ok=true;C.z=C.uz=1;C.bw=400;C.bh=400;C.k=1;C.s0=10;C.zoomAt(200,200,.25);eq(C.z,1,'nem megy kijjebb');C.zoomAt(200,200,100);eq(C.z,D.ZMAX,'befelé a legnagyobbig');C.zoomAt(200,200,0);ok(C.z>=D.ZMIN&&C.z<=D.ZMAX);C.zoomAt(200,200,NaN);ok(Number.isFinite(C.z));
- C.uz=2;C.toggle();eq(C.uz,D.ZMIN,'a gomb az alapnézetre ugrik');const src=require('fs').readFileSync(__dirname+'/../js/hd2dcam.js','utf8');ok(!/L\('Áttekintés'/.test(src)&&/L\('Alapnézet','Base view'\)/.test(src));
- ok(/"Alapnézet":"Base view"/.test(require('fs').readFileSync(__dirname+'/../lang/en.js','utf8')))});
+ C.uz=2;C.toggle();eq(C.uz,D.ZMIN,'vissza az alapnézetre');});
 const noGC=(b,w)=>{b=String(b);b=b.slice(b.indexOf('{')).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');const m=b.match(/=>|\bnew\b|\[\]|`|\bfunction\b|\+\s*'|'\s*\+|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+m[0]:''))};
 t('éjjeli hiba: a Pixi-depó lámpafénye nem hivatkozik nem létező változóra (cg) – emiatt jött elő telefonon a felülnézet',()=>{ok(!/\*a\*cg\)/.test(rd('js/hd2ddepot.js')));ok(/LAMP_HEAD\[2\]\*a\*lg\)/.test(rd('js/hd2ddepot.js')))});
 t('DOCK: kirakodáskor a gép rátolat (REST_DX -> 0), kinyitja az ajtót, ürít, a végén becsuk és visszaáll; rövid kirakodásnál is legalább DUMP_MIN_S',()=>{const g=boot(),K=g.sb.DOCK,D=g.sb.DOCKDATA;ok(Object.isFrozen(D));K.reset();
@@ -37,12 +36,12 @@ t('FDRY: hevítés -> csapolás -> az üst a formák fölé -> öntés -> vissza
  {const h=F.heat(F.mold(0,0),tp+D.COOL_S*.9);ok(h>=0&&h<.2,'majdnem kihűlt: '+h)}for(let i=0;i<D.MOLDS;i++){const h=F.heat(i,1e5);ok(h>=0&&h<=1,'hő '+i)}
  for(const v of[NaN,Infinity,-Infinity,-5]){F.at(v);ok(Number.isFinite(F.s)&&Number.isFinite(F.k)&&Number.isFinite(F.tilt));const h=F.heat(2,v);ok(h===-1||(h>=0&&h<=1))}
  noGC(F.at,'FDRY.at');noGC(F.heat,'FDRY.heat');noGC(F.mold,'FDRY.mold')});
-t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry.js – az index.html-ben a js/hd2dplant.js után, az sw.js listájában; a rajz nem foglal; VER 7.31, drillup-v258',()=>{const g=boot(),h=rd('index.html'),sw=rd('sw.js'),F=['data/depotdock.js','js/depotdock.js','js/hd2dshed.js','js/hd2dfoundry.js'];
+t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry.js – az index.html-ben a js/hd2dplant.js után, az sw.js listájában; a rajz nem foglal; VER 7.31, drillup-v259',()=>{const g=boot(),h=rd('index.html'),sw=rd('sw.js'),F=['data/depotdock.js','js/depotdock.js','js/hd2dshed.js','js/hd2dfoundry.js'];
  let last=h.indexOf('src="js/hd2dplant.js"');ok(last>0);for(const f of F){const i=h.indexOf('src="'+f+'"');ok(i>last,'sorrend: '+f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}ok(last<h.indexOf('src="js/hd2ddepot.js"'));
  for(const m of['depotdock','hd2dshed','hd2dfoundry'])ok(g.sb.MODS.includes(m),m);noGC(g.sb.HSHED.dyn,'HSHED.dyn');noGC(g.sb.HFDRY.dyn,'HFDRY.dyn');noGC(g.sb.HFDRY.lights,'HFDRY.lights');
- const hd=rd('js/hd2ddepot.js');ok(/DOCK\.step\(dt,job\);MOX=DOCK\.off\(\)/.test(hd),'a gép tolat');ok(/x=m\[0\]\+MOX/.test(hd));ok(/L\('Ürítő','Unloading'\)/.test(hd)&&/L\('Öntöde','Foundry'\)/.test(hd),'táblák HU/EN');
+ const hd=rd('js/hd2ddepot.js');ok(/DOCK\.step\(dt,job\);MOX=DOCK\.off\(\)/.test(hd),'a gép tolat');ok(/x=m\[0\]\+MOX/.test(hd));
  const gd=rd('js/gfxdepot.js');ok(/S\.addChild\(GDEP\.mach\)/.test(gd)&&/m\[0\]\+mo\+m\[2\]\*mh/.test(gd),'Pixi: a gép a képkockánkénti színpadon, eltolva');ok(/FOCUS_UNL/.test(rd('js/hd2dcam.js')),'kirakodáskor a kamera a gépre közelít');
- ok(/VER='7\.32'/.test(h));ok(sw.includes("V='drillup-v258'"))});
+ ok(/VER='7\.32'/.test(h));ok(sw.includes("V='drillup-v259'"))});
 t('depó-rajz hibátlan kirakodás közben és öntési ciklus alatt (minden szinten), a gép a végén a pihenőhelyén',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;sb.DOCK.reset();for(const l of[0,6]){S.bd={s:l,b:l,v:l,m:l};S.cg={'Kőszén':400};sb.DEP.job=true;eq(g.frames(40,100).length,0);sb.DEP.job=false;eq(g.frames(60,100).length,0)}ok(!sb.DG.err,sb.DG.err);ok(!sb.HDEP.err,sb.HDEP.err)});
 t('két vágány a kép teljes hosszán, útátjáró, gyalogjárók, szalaghíd (GROUNDDATA, HYARD): elrendezés, bekötés, nem foglal',()=>{const g=boot(),D=g.sb.GROUNDDATA,T=g.sb.HDEP?g.sb.HDEP:null,th=rd('data/theme.js'),GD=g.sb.GDDATA;ok(Object.isFrozen(D));
  const PW=56,PH=46,RX=48,RW=3;ok(D.RAIL_Y[0]<-40&&D.RAIL_Y[1]>PH+10,'a vágány a telken túl is fut');eq(GD.RAIL_EXT[0],D.RAIL_Y[0]);eq(GD.RAIL_EXT[1],D.RAIL_Y[1]);
@@ -52,6 +51,6 @@ t('két vágány a kép teljes hosszán, útátjáró, gyalogjárók, szalaghíd
  for(const w of D.WALKS)ok(w[0]===w[2]||w[1]===w[3],'tengelyirányú gyalogjáró');
  const h=rd('index.html'),sw=rd('sw.js');let last=h.indexOf('src="js/hd2dfoundry.js"');for(const f of['data/depotground.js','js/hd2dyard.js']){const i=h.indexOf('src="'+f+'"');ok(i>last,f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}ok(last<h.indexOf('src="js/hd2ddepot.js"'));ok(g.sb.MODS.includes('hd2dyard'));
  for(const k of['ground','tracks','crossing','gallery'])noGC(g.sb.HYARD[k],'HYARD.'+k);
- const hd=rd('js/hd2ddepot.js');ok(/HYARD\.tracks\(c,t,KIT,ya,yb,PXM\)/.test(hd)&&/HYARD\.ground\(c,t,KIT,PXM\)/.test(hd)&&/HYARD\.crossing\(c,t,KIT\)/.test(hd)&&/HYARD\.gallery\(c,t,KIT\)/.test(hd));
+ const hd=rd('js/hd2ddepot.js');ok(/HYARD\.tracks\(c,t,KIT,ya,yb,PXM\)/.test(hd)&&/HYARD\.ground\(c,t,KIT,PXM\)/.test(hd)&&/HYARD\.crossing\(c,t,KIT\)/.test(hd)&&/HYARD\.gallery\(c,t,KIT,lb\)/.test(hd));
  const gd=rd('js/gfxdepot.js');ok(/GDEP\.rail3/.test(gd)&&/GDEP\.tr4/.test(gd)&&/GDEP\.road/.test(gd),'Pixi: a mellékvágány és az út a telken túl')});
 };

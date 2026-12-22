@@ -55,7 +55,7 @@ t('rétegek: tokens < legacy fájlok < components (ds) < screens; minden befecsk
 
 t('ui/screens.css: csak tokenek (nincs hex / rgb literál), minden szabály a screens rétegben; a padlók és célok szabályai megvannak',()=>{const s=rd('ui/screens.css').replace(/\/\*[\s\S]*?\*\//g,'');
  ok(!/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(s),'literál');const L=block(s,'@layer screens{');ok(L&&L.length>500,'screens réteg');ok(s.replace(/@layer screens\{[\s\S]*\}\s*$/,'').trim()==='','minden a rétegen belül');
- for(const k of['font-size:var(--text-2xs)','font-size:var(--text-xs)','summary{min-height:var(--touch-min)','select,input[type=range]','label:has(>input[type=checkbox])','.dtx .dpipe::after','#dWbM::after','.cdk .c-ins.mini .dIv::after','#mm a.m3k{min-height:var(--touch-min)}'])ok(L.includes(k),k)});
+ for(const k of['font-size:var(--text-2xs)','font-size:var(--text-xs)','summary{min-height:var(--touch-min)','select,input[type=range]','label:has(>input[type=checkbox])','#dWbM::after','.cdk .c-ins.mini .dIv::after','#mm a.m3k{min-height:var(--touch-min)}'])ok(L.includes(k),k)});
 
 t('betűpadló a forrásban: soron belüli stílusban nincs 12px alatti betű; a régi !important-os 12px alatti betűk sem írják felül a padlót',()=>{const bad=[];
  for(const f of SRC()){const s=rd(f);for(const m of s.matchAll(/style="[^"]*font(?:-size)?:[^";]*?\b(\d+(?:\.\d+)?)px/g))if(+m[1]<12)bad.push(f+': '+m[0].slice(0,80))}

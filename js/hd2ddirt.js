@@ -1,7 +1,7 @@
 /* Drill Up – v6.05 Dioráma depó: kosz, kopás, élet. A telep ne legyen „steril makett”: olajfoltok, repedések, keréknyomok,
    tócsák, sár a halom és a vágány körül, gaz a repedésekben és a kerítés tövében; korom a falak tövén, rozsdacsíkok az
    ablakok és a konténerek alatt, foltozott, mohás tető; hordók, gumik, raklapok, ócskavas-kupac, pad, zászló.
-   Élet: madarak köröznek, targonca jár a raktár és a műhely között, kutya szaladgál, füstöl az iroda kéménye, lobog a zászló.
+   Élet: madarak köröznek, targonca viszi az öntecseket az öntödétől a raklapokhoz, kutya szaladgál, füstöl az iroda kéménye, lobog a zászló.
    A mozdulatlan részek a gyorsítótárazott rétegbe kerülnek (egyszer rajzolódnak); a mozgók képkockánként, foglalás nélkül.
    A vetítést és a rajzeszközöket a js/hd2ddepot.js adja (K: PJ, box, quad, mv, ln, cylV, puff). Csak hd2d módban fut. */
 (function(W){
@@ -11,6 +11,15 @@ const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 // izometrikus ellipszis a talajon (r méter)
 function oval(c,K,x,y,r,k){K.PJ.p(x,y,0);const rx=Math.max(1,r*K.PJ.s*1.414),ry=Math.max(1,rx*.5*(k||1));c.beginPath();c.ellipse(K.PJ.X,K.PJ.Y,rx,ry,0,0,6.2832);c.fill()}
 function dot(c,K,x,y,z,w,h){K.PJ.p(x,y,z);c.fillRect(K.PJ.X,K.PJ.Y,Math.max(1,w),Math.max(1,h))}
+// a targonca egy doboza a saját tengelyén: l0..l1 előre (az orr felé), fél szélesség hw; h: az orr iránya (0 +x, 1 +y, 2 −x, 3 −y)
+function fbox(c,K,x,y,h,l0,l1,hw,z,dz,C){const a=h<2?l0:-l1,d=l1-l0;if(h&1)K.box(c,x-hw,y+a,z,2*hw,d,dz,C);else K.box(c,x+a,y-hw,z,d,2*hw,dz,C)}
+const FORK_Y=['#e0a020','#a87614','#f4c040'],FORK_K=['#33363c','#202226','#4a4e56'];
+function forkPart(c,K,t,D,k,x,y,h,ld){const s=K.PJ.s;
+ if(k===0){fbox(c,K,x,y,h,-.85,-.35,.5,.25,.85,FORK_K)}// ellensúly
+ else if(k===1){c.fillStyle='#14151a';for(let i=0;i<2;i++){const l=(i?.3:-.5)*(h<2?1:-1);if(h&1)dot(c,K,x+.5,y+l,.25,s*.5,s*.5);else dot(c,K,x+l,y+.5,.25,s*.5,s*.5)}fbox(c,K,x,y,h,-.35,.5,.5,.25,.6,FORK_Y)}// váz és kerekek
+ else if(k===2){fbox(c,K,x,y,h,-.3,-.05,.3,.85,.55,FORK_K);fbox(c,K,x,y,h,-.6,.45,.46,1.85,.1,FORK_Y);if(ld>=0){c.strokeStyle=FORK_K[2];c.lineWidth=Math.max(1,s*.1);c.beginPath();for(let i=0;i<2;i++){const l=(i?.42:-.55)*(h<2?1:-1),w=.42,X=h&1?x+w:x+l,Y=h&1?y+l:y+w;K.mv(c,X,Y,.85);K.ln(c,X,Y,1.85)}c.stroke()}}// ülés, védőtető
+ else if(k===3)fbox(c,K,x,y,h,.52,.64,.4,.15,1.75,FORK_K);// emelőoszlop
+ else{fbox(c,K,x,y,h,.64,1.7,.32,ld?.3:.12,.08,FORK_K);if(ld){fbox(c,K,x,y,h,.72,1.72,.5,.38,.16,t.WOOD);fbox(c,K,x,y,h,.82,1.62,.4,.54,.4,D.FORK_LOAD)}}}// villa és raklap az öntecsekkel
 const HX={err:'',
  // ---- talaj: foltok, sár, repedések, nyomok, tócsák, kavics, gaz ----
  ground(c,t,K){const s=K.PJ.s;
@@ -51,27 +60,25 @@ const HX={err:'',
  props(c,t,K){const s=K.PJ.s;
   for(const b of t.BARRELS){const C=t.DRUM[b[2]];K.cylV(c,b[0],b[1],0,.38,1.1,C);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;K.PJ.p(b[0],b[1],.4);c.beginPath();c.moveTo(K.PJ.X-s*.54,K.PJ.Y);c.lineTo(K.PJ.X+s*.54,K.PJ.Y);c.stroke();c.fillStyle=t.RUST;dot(c,K,b[0]+.1,b[1]+.3,.9,s*.25,s*.5)}
   for(const r of t.TIRES)for(let k=0;k<3;k++){K.cylV(c,r[0],r[1],k*.32,.55,.3,['#1e1e20','#141416','#2c2c30']);c.fillStyle='#0a0a0b';K.PJ.p(r[0],r[1],k*.32+.3);c.beginPath();c.ellipse(K.PJ.X,K.PJ.Y,s*.35,s*.18,0,0,6.2832);c.fill()}
-  for(const p of t.PALLETS)K.box(c,p[0],p[1],p[2]||0,1.2,1,.18,t.WOOD);
+  // raklapok, rajtuk az öntöde öntecsei (p[3] sor)
+  for(const p of t.PALLETS){K.box(c,p[0],p[1],p[2]||0,1.2,1,.18,t.WOOD);if(W.LIFEDATA)for(let k=0;k<(p[3]|0);k++)for(let i=0;i<2;i++)K.box(c,p[0]+.1,p[1]+.08+i*.45,.18+k*.3,1,.38,.28,W.LIFEDATA.FORK_LOAD)}
   // ócskavas: rozsdás kupac, kilógó rudak és egy kerék
   {const x=t.SCRAP[0],y=t.SCRAP[1];c.fillStyle='#5a3a22';oval(c,K,x,y,1.4,1);for(let i=0;i<26;i++){const a=hs(i*2.2)*6.28,r=hs(i*3.3)*1.2;c.fillStyle=i%3?'#7a4a2a':i%2?'#4a4e56':'#9a5a30';dot(c,K,x+Math.cos(a)*r,y+Math.sin(a)*r,(1.2-r)*.7,s*.4,s*.3)}
    c.strokeStyle='#6a6e76';c.lineWidth=Math.max(1,s*.1);c.beginPath();K.mv(c,x-.4,y,.6);K.ln(c,x+.6,y-.8,1.8);K.mv(c,x+.2,y+.3,.5);K.ln(c,x-.9,y+.7,1.3);c.stroke()}
-  // pad egy ülő munkással
-  {const b=t.BENCH;K.box(c,b[0],b[1],.45,1.8,.5,.12,t.WOOD);K.box(c,b[0],b[1]+.45,.45,1.8,.08,.6,t.WOOD);K.box(c,b[0]+.1,b[1]+.1,0,.12,.3,.45,t.IRON);K.box(c,b[0]+1.6,b[1]+.1,0,.12,.3,.45,t.IRON);
-   K.PJ.p(b[0]+.9,b[1]+.2,.6);const q=Math.max(1,s*.28),X=K.PJ.X,Y=K.PJ.Y;c.fillStyle='#3a5a2a';c.fillRect(X-q*1.1,Y-q*2.6,q*2.2,q*2.6);c.fillStyle='#2a3a5a';c.fillRect(X-q,Y,q*2,q*.8);c.fillStyle='#e8b890';c.fillRect(X-q*.6,Y-q*3.9,q*1.2,q*1.2);c.fillStyle='#f0c020';c.fillRect(X-q*.8,Y-q*4.4,q*1.6,q*.6)}
+  // pad
+  {const b=t.BENCH;K.box(c,b[0],b[1],.45,1.8,.5,.12,t.WOOD);K.box(c,b[0],b[1]+.45,.45,1.8,.08,.6,t.WOOD);K.box(c,b[0]+.1,b[1]+.1,0,.12,.3,.45,t.IRON);K.box(c,b[0]+1.6,b[1]+.1,0,.12,.3,.45,t.IRON);}
   // zászlórúd (a zászló maga mozog)
   {const f=t.FLAG;c.strokeStyle='#c8ccd2';c.lineWidth=Math.max(1,s*.12);c.beginPath();K.mv(c,f[0],f[1],0);K.ln(c,f[0],f[1],f[2]);c.stroke();c.fillStyle='#e0b030';dot(c,K,f[0]-.1,f[1],f[2]+.15,s*.3,s*.3)}},
  // ---- mozgó élet ----
  dyn(c,t,K,tt){const s=K.PJ.s,q=Math.max(1,s*.28);
   // zászló: három csík, hullámzó szél
   {const f=t.FLAG;for(let k=0;k<3;k++)for(let j=0;j<6;j++){const u=j/6,wv=Math.sin(tt*5-j*.9)*.25*u;K.PJ.p(f[0]+u*2.2,f[1]-u*.6,f[2]-.2-k*.42+wv);c.fillStyle=t.FLAGC[k];c.fillRect(K.PJ.X,K.PJ.Y,Math.max(1,s*.42),Math.max(1,s*.44))}}
-  // targonca: a raktártól a műhely kapujáig és vissza; az egyik irányba ládát visz
-  {const F=t.FORK,ph=(tt*t.FORK_SP)%1,u=ph<.5?ph*2:2-ph*2,e=u*u*(3-2*u),x=F[0]+(F[2]-F[0])*e,y=F[1]+(F[3]-F[1])*e;
-   K.box(c,x-.6,y-.5,.25,1.4,1,.7,t.CC[3]);K.box(c,x-.4,y-.4,.95,.8,.8,.8,t.IRON);K.box(c,x+.8,y-.45,.25,.12,.9,1.8,t.IRON);
-   if(ph<.5)K.box(c,x+.95,y-.45,.4,.9,.9,.8,t.WOOD);c.fillStyle='#14151a';dot(c,K,x-.3,y+.5,.35,s*.5,s*.5);dot(c,K,x+.5,y+.5,.35,s*.5,s*.5)}
-  // kutya: ide-oda szalad, csóválja a farkát
-  {const D=t.DOG,ph=(tt*t.DOG_SP)%1,u=(Math.sin(ph*6.2832)+1)/2,x=D[0]+(D[2]-D[0])*u,y=D[1]+(D[3]-D[1])*u;K.PJ.p(x,y,0);const X=K.PJ.X,Y=K.PJ.Y,st=Math.sin(tt*14)>0?1:0;
-   c.fillStyle='rgba(0,0,0,.3)';c.fillRect(X-q*1.4,Y-q*.2,q*2.8,q*.4);c.fillStyle='#8a5a2a';c.fillRect(X-q*1.2,Y-q*1.8,q*2.4,q*.9);c.fillRect(X+q*.9,Y-q*2.5,q*.9,q*.9);
-   c.fillStyle='#5a3a1a';c.fillRect(X-q*1.1,Y-q*.9,q*.4,q*(.9-st*.3));c.fillRect(X+q*.7,Y-q*.9,q*.4,q*(.9-(1-st)*.3));c.fillRect(X-q*1.6,Y-q*(2+Math.sin(tt*16)*.4),q*.5,q*.35)}
+  // targonca: az öntecseket viszi az öntöde halmától a raklapokhoz (LIFE.fork); a részek hátulról előre, az orr iránya szerint
+  {const L=W.LIFE,D=W.LIFEDATA;if(L&&D){L.fork(tt);for(let k=0;k<5;k++)forkPart(c,K,t,D,L.fh<2?k:4-k,L.fx,L.fy,L.fh,L.fl)}
+  // kutya: ide-oda szalad, arra néz, amerre megy, csóválja a farkát
+  if(D){const G=D.DOG,ph=(tt*D.DOG_SP)%1,u=(Math.sin(ph*6.2832)+1)/2,x=G[0]+(G[2]-G[0])*u,y=G[1]+(G[3]-G[1])*u,f=Math.cos(ph*6.2832)*(G[2]-G[0]-G[3]+G[1])>=0?1:-1;K.PJ.p(x,y,0);const X=K.PJ.X,Y=K.PJ.Y,st=Math.sin(tt*14)>0?1:0;
+   c.fillStyle='rgba(0,0,0,.3)';c.fillRect(X-q*1.4,Y-q*.2,q*2.8,q*.4);c.fillStyle='#8a5a2a';c.fillRect(X-q*1.2,Y-q*1.8,q*2.4,q*.9);c.fillRect(X+q*1.35*f-q*.45,Y-q*2.5,q*.9,q*.9);
+   c.fillStyle='#5a3a1a';c.fillRect(X-q*1.1,Y-q*.9,q*.4,q*(.9-st*.3));c.fillRect(X+q*.7,Y-q*.9,q*.4,q*(.9-(1-st)*.3));c.fillRect(X-q*1.35*f-q*.25,Y-q*(2+Math.sin(tt*16)*.4),q*.5,q*.35)}}
   // az iroda kéménye füstöl
   {const o=t.OF,ph=(tt*.18)%1;for(let k=0;k<4;k++)K.puff(c,t,o[0]+6.45,o[1]+2.45,o[4]+2.6+3.4,ph,k,4);c.globalAlpha=1}
   // madarak: köröznek a telep fölött, csapkodó szárny

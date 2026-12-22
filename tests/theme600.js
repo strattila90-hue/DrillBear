@@ -94,6 +94,6 @@ t('4. szakasz – a Dioráma depó mindig be (v7.14); a felülnézeti rajz megma
  ok(rd('index.html').includes('<script src="js/hd2ddepot.js"></script>')&&rd('sw.js').includes("'js/hd2ddepot.js'"))});
 t('4. szakasz zero-GC: a depó mozgó elemei (szalag, vonat, daru, munkások, gőz, fény) képkockánként nem hoznak létre closure-t, tömböt vagy szöveget',()=>{const s=rd('js/hd2ddepot.js');
  const body=(a,b)=>{const i=s.indexOf(a);ok(i>=0,a);return s.slice(i,s.indexOf(b,i+a.length))};
- for(const b of[body('function puff(','function ore('),body('function ore(','function wagon('),body('function wagon(','const LBODY'),body('function loco(','// v6.04: forgó toronydaru'),body('function tower(','function worker('),body('function worker(','// ---- éjjeli fény'),body('function glow(','// ---- jelvények'),body('function P(','// doboz:'),body('function box(','// vízszintes')])
+ for(const b of[body('function puff(','function ore('),body('function ore(','function wagon('),body('function wagon(','const LBODY'),body('function loco(','// v6.04: forgó toronydaru'),body('function tower(','function worker('),body('function worker(','// ---- éjjeli fény'),body('function glow(','// ---- kattintható'),body('function P(','// doboz:'),body('function box(','// vízszintes')])
   ok(!/=>|\bnew\b|`|\[\s*[a-z]+\s*,|=\[|\+'|'\+/.test(b),b.slice(0,40))});
 };

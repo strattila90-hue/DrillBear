@@ -27,7 +27,7 @@ const HF={
   for(let i=0;i<4;i++)K.box(c,(i&1?G[3]:G[2])-.15,(i&2?G[1]:G[0])-.15,0,.3,.3,G[4],STL);for(let i=0;i<2;i++)K.box(c,G[2]-.15,(i?G[1]:G[0])-.2,G[4],G[3]-G[2]+.3,.4,.35,['#c8a020','#8a6a10','#e0c040']);
   // formasor (öntöttvas kokillák) x mentén, mellette kihűlt öntecsek halma
   for(let i=0;i<D.MOLDS;i++){const mx=M0[0]+i*D.MOLD_STEP;K.box(c,mx,M0[1],0,MD[0],MD[1],MD[2],IRN);K.quad(c,'#141312',mx+.12,M0[1]+.15,MD[2],mx+MD[0]-.12,M0[1]+.15,MD[2],mx+MD[0]-.12,M0[1]+MD[1]-.15,MD[2],mx+.12,M0[1]+MD[1]-.15,MD[2])}
-  for(let k=0;k<3;k++)for(let i=0;i<3-k;i++)K.box(c,G[2]-1.6+k*.25,M0[1]-.2+i*.5+k*.25,k*.3,1.2,.45,.3,PIG)},// a halom a formasor elején
+  for(let k=0;k<3;k++)for(let i=0;i<3-k;i++)K.box(c,G[2]-1.6+k*.25,M0[1]-1.2+i*.5+k*.25,k*.3,1.2,.45,.3,PIG)},// a halom a formasor elején (innen viszi a targonca)
  // képkocka: tt = játékidő (s)
  dyn(c,t,K,tt){const D=W.DOCKDATA,FD=W.FDRY;if(!D||!K||!FD)return;const J=K.PJ,M0=D.MOLD0,MD=D.MOLD_D,G=D.GANTRY,LA=D.LADLE,HOT=D.HOT,p=FD.at(tt);
   // öntecsek a formákban: hő szerinti szín (−1: üres forma)

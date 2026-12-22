@@ -25,7 +25,7 @@ A **DrillUp Core Quest** fúrásszimulátor és idle-tycoon egyetlen céllal: el
 
 Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhelést → hazahozod a rakományt → kirakodod és tehervonattal eladod → fejlesztesz → mélyebbre mész.** A fizika becsületes: a haladási sebesség a fúrási terheléstől, a fordulatszámtól, a kőzet szilárdságától és a fúrófej kopásától függ; ha kemény kőzetben túl erősen nyomod, a fúrószár megakad, és el is törhet. Lejjebb egyre forróbb, keményebb és veszélyesebb: láva, gáz, vízbetörés, omló járatok.
 
-Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót raktárteleppel, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés – távollétedben is halad.
+Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót nagyobb kapacitással, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés – távollétedben is halad.
 
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
 
@@ -36,7 +36,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p><img src="docs/tapping-hu.jpg" alt="Csapolás az öntödében: megnyílik a csapolónyílás, a fehér-sárga fém a csatornán az üstökbe folyik, a nyílást lezárják, a fém kihűl és kérgesedik" width="560"></p>
 
 - **Csapolás az öntödében**: 24 másodpercenként kifúrják az olvasztó csapolónyílását, és szikraesővel tör elő a fehér-sárga vas. Tűzálló csatornában folyik az üstök felé, a tetején úszó salakot egy gát visszatartja és a salakteknőbe vezeti. A fém színe a valódi hőmérsékletét követi (Newton-hűlés 1480 °C-ról): fehér-sárga mag, narancsra, majd vörösre hűlő szélek, sötét kéreg, amelynek repedései még izzanak. Füst, hőremegés, éjjel pedig az izzó fém világítja meg a telepet.
-- **A Depóval együtt fejlődik**: a raktártelep szintjével nagyobb olvasztó, hosszabb csatorna és 1, 2 vagy 3 üst. A futódaru ezután a kokillákba önti a vasat.
+- **A Depóval együtt fejlődik**: a depó kapacitásának szintjével nagyobb olvasztó, hosszabb csatorna és 1, 2 vagy 3 üst. A futódaru ezután a kokillákba önti a vasat.
 - **A gép tolatva áll rá a Műhelyre**: merülés után a fúrógép a Műhely ürítőkapujához tolat, felmegy a redőny, és az érc a garatba ömlik.
 - **Összekötött telep**: két vágány kitérővel a teljes képernyőn át, út szintbeli átjáróval, járdák, szalaghíd az öntödéig, vízelvezető árok és aknafedlapok.
 - **Egyetlen depónézet**: a régi felülnézet megszűnt – a Depó már csak izometrikus, 3D-szerű kép, és az Alapnézetből csak nagyítani lehet.
@@ -62,7 +62,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 ## Jellemzők
 - **Valós léptékek**: talaj → kéreg → köpeny → külső mag → belső mag, a rétegek valósághű vastagságával (jobb oldali rétegtérkép).
 - **Fejleszthető gép**: motorok (gőz → dízel → gázturbina → atom), páncél, 6 fúrófej-szint, generátor, kazán, zuhanófék mechanikus karokkal, hidraulikus felállító toronydaruval.
-- **Depó és gazdaság**: kirakodás, tömörítés, tárolás, eladás tehervonattal. A raktártelep, a szalag, a vagonok és a mozdony **20. szintig** fejleszthető (legfeljebb a 20. szintig). Teherkikötő portáldarukkal, vasúti jelzők.
+- **Depó és gazdaság**: kirakodás, tömörítés, tárolás, eladás tehervonattal. A depó kapacitása, a szalag, a vagonok és a mozdony **20. szintig** fejleszthető (legfeljebb a 20. szintig). Teherkikötő portáldarukkal, vasúti jelzők.
 - **Felfedezés**: szeizmográf és szondák, olaj- és gázmezők, vulkánok, mobil geológiai labor, valós fúrás-történeti beszámolók, rejtett leletek.
 - **Dicsőségfal**: 12 eredeti, kitalált filmes relikvia.
 - **Nyelvek**: magyar és angol (Menü → Beállítások → Language; első indításkor angol az alapértelmezés).
@@ -114,7 +114,7 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 - Éjszakai javítás: a Pixi-lámpafény nem létező változója miatt telefonon éjjel a felülnézet ugrott be.
 - A gép tolatva áll a Műhely ürítőkapujához (redőny, rácsos garat, ömlő érc); vasöntöde olvasztóval, futódaruval és kokillákkal.
 - Telep: két vágány kitérővel a teljes képernyőn át, út és szintbeli átjáró, járdák, szalaghíd, árok és aknafedlapok.
-- Csapolási ciklus (nyitás, folyás, zárás, hűlés) hőmérséklet szerinti színekkel, kéreggel és izzó repedésekkel, salakleválással, üstökkel; a szikrák, a füst és a fények előre létrehozott készletből, képkockánkénti foglalás nélkül; a raktártelep szintjével fejlődik.
+- Csapolási ciklus (nyitás, folyás, zárás, hűlés) hőmérséklet szerinti színekkel, kéreggel és izzó repedésekkel, salakleválással, üstökkel; a szikrák, a füst és a fények előre létrehozott készletből, képkockánkénti foglalás nélkül; a depó kapacitásának szintjével fejlődik.
 - Az „Elszállítás” gomb angolul is lefordítva.
 
 ## v7.30 – nyugodt gép, előbb beszáll a legénység, LED a féken, csepegő olvadás

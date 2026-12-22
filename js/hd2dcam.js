@@ -1,4 +1,4 @@
-/* Drill Up – v6.04 Dioráma depó (D1): kamera. „Közeli / Alapnézet” gomb (v7.31: kijjebb, mint az alapnézet, nem lehet – csak nagyítani; Straszi), csippentés (két ujj), húzás (egy ujj / egér),
+/* Drill Up – v6.04 Dioráma depó (D1): kamera. csippentés (két ujj; az alapnézetnél kijjebb nem lehet), húzás (egy ujj / egér),
    görgő és dupla koppintás a depó izometrikus képén. Kirakodáskor a szalagra és a halomra, rakodáskor a darura, induláskor a vonatra
    közelít magától, ha a játékos IDLE_S másodperce nem mozgatta; utána visszaáll a játékos saját nézetére.
    Csak hd2d módban él (a klasszikus felülnézet nem változik). A vetítés: s = s0 · z, a képközép a (fx, fy, fz) világpont (m).
@@ -7,10 +7,8 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('hd2dcam');
 const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const fin=(v,d)=>Number.isFinite(v)?v:d;
-const ls=(k,v)=>{try{if(v===undefined)return W.localStorage?localStorage.getItem(k):null;localStorage.setItem(k,v)}catch(e){return null}};
 const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
  uz:1,ufx:26,ufy:22,           // a játékos saját nézete (ide tér vissza a követés után)
  s0:1,k:1,bw:0,bh:0,PW:56,PH:46,ok:false,last:-1e9,sup:0,mode:'',IX:0,IY:0,
@@ -24,15 +22,13 @@ const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
   C.z=C.uz=z1;C.fx=C.ufx=wx-C.IX;C.fy=C.ufy=wy-C.IY;C.clampF();C.touch()},
  // húzás (CSS-képpont): a kép az ujjal mozog
  pan(dx,dy){if(!C.ok)return;C.inv(fin(dx,0)*C.k,fin(dy,0)*C.k,C.s0*C.z);C.fx=C.ufx=C.fx-C.IX;C.fy=C.ufy=C.fy-C.IY;C.clampF();C.touch()},
- touch(){C.last=Date.now();C.label()},
+ touch(){C.last=Date.now()},
  near(){return C.uz>1.05},
- // a gomb: közeli <-> áttekintés
- toggle(){const t=D();if(!t)return;if(C.near()){C.uz=t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1]}else{C.uz=t.ZNEAR;C.ufx=C.fx;C.ufy=C.fy}ls('du_dcam',C.near()?'1':'0');C.last=Date.now();C.label()},
- btn(){if(!C.hd())return'';const n=C.near(),ic=W.ICN?ICN(n?'zout':'zin'):'';return`<button class="du-btn du-btn--secondary du-btn--compact dpZ" id="dpZ" onclick="HCAM.toggle()" aria-label="${n?L('Alapnézet','Base view'):L('Közeli','Close-up')}">${ic}<span>${n?L('Alapnézet','Base view'):L('Közeli','Close-up')}</span></button>`},
- label(){try{const b=document.getElementById('dpZ');if(!b)return;const n=C.near(),tx=n?L('Alapnézet','Base view'):L('Közeli','Close-up');if(b.dataset.n!==(n?'1':'0')){b.dataset.n=n?'1':'0';b.innerHTML=(W.ICN?ICN(n?'zout':'zin'):'')+'<span>'+tx+'</span>';b.setAttribute('aria-label',tx)}}catch(e){}},
+ // közeli <-> alapnézet (dupla koppintás)
+ toggle(){const t=D();if(!t)return;if(C.near()){C.uz=t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1]}else{C.uz=t.ZNEAR;C.ufx=C.fx;C.ufy=C.fy}C.last=Date.now()},
  // képkockánként (js/hd2ddepot.js): a célnézet (követés vagy a játékos nézete) felé simít; ev: 0 semmi, 1 kirakodás, 2 rakodás, 3 induló vonat (ty: a mozdony y-ja)
  frame(dt,t,bw,bh,k,s0,ev,ty){C.ok=true;C.bw=bw;C.bh=bh;C.k=k>0?k:1;C.s0=s0>0?s0:1;C.PW=t.PW;C.PH=t.PH;C.fz=t.FOCUS[2];
-  if(C.mode===''){C.mode='i';const n=ls('du_dcam')==='1';C.uz=n?t.ZNEAR:t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1];C.z=C.uz;C.fx=C.ufx;C.fy=C.ufy}
+  if(C.mode===''){C.mode='i';C.uz=t.ZMIN;C.ufx=t.FOCUS[0];C.ufy=t.FOCUS[1];C.z=C.uz;C.fx=C.ufx;C.fy=C.ufy}
   dt=cl(fin(dt,0),0,.1);let tz=C.uz,tx=C.ufx,ty2=C.ufy;
   if(C.uz<=1.02){tx=t.FOCUS[0];ty2=t.FOCUS[1]}// áttekintésben a telek közepe
   const idle=Date.now()-C.last>t.IDLE_S*1e3;

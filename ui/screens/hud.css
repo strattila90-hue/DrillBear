@@ -163,7 +163,6 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 .stmb.low{border-color:#ff5a45}
 #stmR{background:conic-gradient(#58e07c var(--p,0%),rgba(10,12,14,.55) 0)}
 body.cin .stmb{display:none!important}
-.stp{margin:14px 2px 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bfa87a}
 .mk{color:#e8d9b8;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
 /* ---- Menü (főmenü + beállítások) ---- */
 .sheet{z-index:35}

@@ -21,7 +21,7 @@ W.GDDATA=F({
  DIRT_X0:44,DIRT_X1_IN:0,/* v7.31: a telek széléig (mellékvágány) */      // földsáv: x-től a telek széle előtt ennyi méterig
  GRASS_TINT:0xe6ffff,BG_TINT:0xb6e0f9,// a fű a telken (HDEP.GRASS[0]) és a telken túl (HDEP.BG) – a csempe átlagából számolt szorzó
  PAD_TINT:0xb4b0a8,            // a gép placca a betonnál sötétebb (szorzó tint)
- RAIL_PAD:.5,RAIL_EXT:F([-60.5,60]),ROAD_TINT:0x5c5a56,/* v7.31: a bekötőút a telken túl (betoncsempe, aszfaltszürkére sötétítve) *//* v7.31: a kép teljes hosszán (GROUNDDATA.RAIL_Y) */// zúzottkő-ágy: a vágány két oldalán ennyivel szélesebb; y-ban a telken túl (eleje, vége)
+ RAIL_PAD:.5,RAIL_EXT:F([-60.5,86]),ROAD_TINT:0x5c5a56,/* v7.31: a bekötőút a telken túl (betoncsempe, aszfaltszürkére sötétítve) *//* v7.31: a kép teljes hosszán (GROUNDDATA.RAIL_Y) */// zúzottkő-ágy: a vágány két oldalán ennyivel szélesebb; y-ban a telken túl (eleje, vége)
  // a vágány a sütött területen kívül (a C2D rail() rajzát követi): talpfa-osztás, talpfa- és sínszélesség (m), a sín a tengelytől (a szélesség arányában)
  TIE_M:.9,TIE_W:.39,BAR_W:.16,BAR_OFF:.32,TRACK_PX:32,
  // ---- sütés (RenderTexture): a telek vetületének befoglalója, lépcsős léptékkel ----
@@ -39,7 +39,7 @@ W.GDDATA=F({
  PLANT:F({hopper:F([64,42,192,276]),crusher:F([400,43,224,275]),drive:F([761,199,141,119])}),
  PILE:F([8,27,240,163]),PILE_R:3.6,// iso_pile: tartalom; a kép talpának sugara (m) a vetítésben
  CRATE:F({crates:F([4,16,120,110]),barrels:F([132,12,120,114])}),
- CRATE_AT:F([[18.6,14.6,2.3],[39.6,13.2,2.3]]),// ládarakás a műhely kapuja és az iroda mellett: x, y, lenyomat-szélesség (m)
+ CRATE_AT:F([[4.2,32.6,2.3],[39.6,13.2,2.3]]),// ládarakás a raklapok és az iroda mellett: x, y, lenyomat-szélesség (m)
  TREE:F([0,0,192,256]),TREE_H:6.4,// lombos fa: cella, magasság (m)
  PINE_H:7.2,                   // fenyő (tree_pine 256×512) magassága (m)
  LAMP:F([192,0,64,192]),LAMP_H:4.6,// lámpaoszlop: cella, magasság (m)

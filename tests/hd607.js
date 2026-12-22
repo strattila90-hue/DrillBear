@@ -9,7 +9,7 @@ t('regisztrálva (a depó előtt, sw.js); érvényes színek; a depó a régi do
  ok(/if\(W\.HPLANT&&t\.STEEL\)\{(if\(!PXM\))?HPLANT\.static\(c,t,KIT,lb\);return\}/.test(d)&&/HPLANT\.dyn\(c,t,KIT,tt,DG\.sp\)/.test(d));
  const g=boot(),D=g.sb.THEMEDATA.HDEP,HEX=/^#[0-9a-f]{6}$/i;for(const k of['STEEL','STEEL_D','HAZ','SIG'])for(const c of D[k])ok(HEX.test(c),k+' '+c);ok(D.FLY_SP>0)});
 t('a depó minden szalag-szinten, munka közben és állva, közelről is hibátlanul rajzolódik',()=>{
- for(const lb of[0,3,6])for(const job of[0,1]){const g=bootI({store:{du_theme:'hd2d',du_dcam:'1'}});g.engineOn();const S=g.T.S,sb=g.sb;S.bd={s:3,b:lb,v:3,m:3};S.cg={'Kavics':500};g.T.tab=3;sb.devicePixelRatio=2;if(job)sb.DEP.start();
+ for(const lb of[0,3,6])for(const job of[0,1]){const g=bootI({store:{du_theme:'hd2d'}});g.engineOn();g.sb.HCAM.uz=g.sb.HCAM.z=2;g.sb.HCAM.mode='i';const S=g.T.S,sb=g.sb;S.bd={s:3,b:lb,v:3,m:3};S.cg={'Kavics':500};g.T.tab=3;sb.devicePixelRatio=2;if(job)sb.DEP.start();
   const cv=sb.document.querySelector('#dpc');cv.clientWidth=412;cv.clientHeight=520;cv.width=0;for(let i=0;i<6;i++)sb.DG.paint(.05);ok(!sb.HDEP.err,lb+' '+sb.HDEP.err);ok(!sb.DG.err,sb.DG.err);ok(!sb.HPLANT.err)}});
 t('mozgó rész: rossz bemenetre (NaN, végtelen) sem dob hibát; képkockánként nem foglal',()=>{const g=boot(),H=g.sb.HPLANT,D=g.sb.THEMEDATA.HDEP;
  const c=new Proxy({},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>(o[k]=v,true)}),K={PJ:{s:4,X:0,Y:0,p(){}},box(){},quad(){},mv(){},ln(){},discY(){},cylV(){},winR(){}};

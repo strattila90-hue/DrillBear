@@ -41,6 +41,5 @@ if(typeof document!=='undefined'&&document.createElement){const st=document.crea
 .lvb em{font-style:normal;font-weight:700;padding:1px 7px;border-radius:9px;background:#2a2118;border:1px solid #4a3a28;color:#d8c8a8}.lvb em.ok{color:#9be07f;border-color:#3f6a31}.lvb em.warn{color:#ffc65a;border-color:#7a5a1c}.lvb em.bad{color:#ff8a6a;border-color:#7a2a1c}
 .wsx>summary.hasLvb{display:flex;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:4px}.wsx>summary .lvb{margin-left:auto}
 .bpc .lvn{margin-left:auto;font:800 10px var(--hd-font,system-ui);color:#ffd27a;opacity:.9}.bpc.sel .lvn{color:#2a1604;background:#ffb347;border-radius:6px;padding:0 4px}
-.upT .lvb{gap:4px;font-size:9.5px}.upT .lvb .lvs{width:34px;height:4px}
 `;(document.head||document.documentElement).appendChild(typeof LAYER==='function'?LAYER(st):st)}
 })(typeof window!=='undefined'?window:globalThis);
