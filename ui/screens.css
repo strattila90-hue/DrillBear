@@ -137,4 +137,28 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 #kzW .kzh{padding:var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3)}
 #kzW .kzx{position:static;flex:none;width:32px;height:28px;min-width:0;min-height:0;padding:0}
 #kzW .kzh b{white-space:nowrap}
+
+/* v7.28: alsó gombsor – az ikon és a felirat kitölti a gombot, minden lapon (a Fúrás lapon is) ugyanúgy */
+#nv .du-btn--nav{min-height:56px;padding:5px 1px 4px;gap:3px;justify-content:center}
+#nv .du-btn--nav .ni{display:flex;align-items:center;justify-content:center;width:100%;height:28px;line-height:0}
+#nv .du-btn--nav .ni svg{width:28px;height:28px}
+#nv .du-btn--nav .nl{display:block;width:100%;font-size:clamp(10px,3.2vw,14px);line-height:1.1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:clip;text-align:center}
+/* v7.28: tele raktér – a Depó gomb (és a föld alatt a HAZA gomb) villog; „kevesebb mozgás” beállításnál állandó keret */
+@keyframes duFull{0%,100%{box-shadow:inset 0 0 0 3px var(--accent),0 0 14px var(--accent);filter:brightness(1.35)}50%{box-shadow:inset 0 0 0 3px transparent;filter:none}}
+#nv .du-btn--nav.nvFull{--btn-ink:var(--accent-hi);animation:duFull 1s ease-in-out infinite}
+#homeBig.hFull{animation:duFull 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#nv .du-btn--nav.nvFull,#homeBig.hFull{animation:none;box-shadow:inset 0 0 0 3px var(--accent)}}
+/* v7.28: a tutorial a tárgyalt gombot kiemeli */
+.tutHi{outline:3px solid var(--accent-hi);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* v7.28: bezárás-gombok egységesen – a fejlécsor jobb szélén (a cím nem tolja el), egyforma érintési méret; a fix helyűeket nem mozdítja */
+.m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.m3mh h2{flex:1 1 auto;min-width:0}
+
+/* v7.28 (Straszi): a bezárás-gomb lekerekített, teljesen kitöltött piros négyzet, középen kitöltő fehér X */
+.m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
+ background:linear-gradient(180deg,var(--c-redcopper-600),var(--c-redcopper-800));color:var(--c-parchment-100);box-shadow:var(--sh-hi,none);font-size:24px;line-height:1}
+.m3x .icn,.srx .icn,.upX .icn,.kzx .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
+#kzW .kzx{width:32px;height:32px;min-width:32px;min-height:32px}
+#kzW .kzx .icn{width:22px;height:22px}
 }
