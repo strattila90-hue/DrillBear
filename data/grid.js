@@ -11,7 +11,7 @@
 'use strict';
 W.GRIDDATA=Object.freeze({
  CELL_M:4.5,            // a rács cellamérete, m (≈ a 4,4 m-es járat; 18 m-es zsebcella = 4 cella)
- R_TIGHT_M:4.5,         // szűk ív (állóhelyből), m = 1 cella
+ R_TIGHT_M:9,           // v7.27 (döntés A): állóhelyből is R9 (2 cella) – a csuklós gép 4,5 m-es íven ~107°-ot csuklana
  R_HALF_M:9,            // fél-U, 90° menet közben, m = 2 cella
  R_U_M:9,               // teljes U, 180° (két negyedív), m = 2 cella
  TAP_MAX_CELLS:14,      // koppintásos célzás legnagyobb távolsága a géptől (cella)

@@ -4,7 +4,7 @@
    • Póz: az orr a pályán (s ívhossz), a csukló a pálya azon pontja mögötte, amely LF-re van (húr), a farok a csukló mögött LR-re.
      A csuklószög a hátsó rész iránya az elülsőhöz képest (előjeles), legfeljebb JOINT_MAX_RAD.
    • Dörzspajzs: az elülső rész belső oldalán, SH_POS-ra az orr mögött; a kitolás e ∈ [0, SH_OUT]. A lehordott sáv a test síkja és a pajzs
-     lapja között. A kanyar sebessége v ≤ A / h, A = GRIND_K · v_névl · k (m²/s), k = clamp(lim/σ, MIN_K, 1)·(1 − WEAR_SLOW·kopás), h a még
+     lapja között. A kanyar sebessége v ≤ A / h, A = GRIND_K · v_névl · k (m²/s), k = clamp(lim/σ, MIN_K, 1) (a pajzs nem kopik), h a még
      álló kőzet vastagsága a pajzs előtt (m). h = 0: nincs korlát.
    Minden kimenet véges; a függvények nem foglalnak (a pontok a hívó előre lefoglalt tömbjeiben). */
 (function(W){
@@ -12,16 +12,25 @@
 const fin=Number.isFinite,cl=(v,a,b)=>v<a?a:v>b?b:v;
 const G=()=>W.PDLG||(typeof require==='function'?require('./paddle.js'):null);
 const ART={
- /* póz: o = Float64Array(12): [orr x, y, csukló x, y, farok x, y, elöl irány x, y, hátul irány x, y, csuklószög, csukló ívhossza]; tmp ≥ 2 */
+ /* póz: o = Float64Array(12): [orr x, y, csukló x, y, farok x, y, elöl irány x, y, hátul irány x, y, csuklószög, csukló ívhossza]; tmp ≥ 3 */
  pose(P,Lc,n,s,D,o,tmp){const g=G();if(!g||!(n>=2)||!fin(s)){ART.zero(o);return o}
-  g.at(P,Lc,n,s,tmp);const nx=tmp[0],ny=tmp[1];g.tail(P,Lc,n,s,nx,ny,D.LF_M,tmp);const jx=tmp[0],jy=tmp[1];
-  g.locate(P,Lc,n,jx,jy,tmp);const sj=fin(tmp[0])?tmp[0]:s-D.LF_M;g.tail(P,Lc,n,sj,jx,jy,D.LR_M,tmp);const tx=tmp[0],ty=tmp[1];
+  g.at(P,Lc,n,s,tmp);const nx=tmp[0],ny=tmp[1];ART.back(P,Lc,n,s,nx,ny,D.LF_M,tmp);const jx=tmp[0],jy=tmp[1],sj=tmp[2];
+  ART.back(P,Lc,n,sj,jx,jy,D.LR_M,tmp);const tx=tmp[0],ty=tmp[1];
   let fx=nx-jx,fy=ny-jy,fl=Math.hypot(fx,fy),rx=jx-tx,ry=jy-ty,rl=Math.hypot(rx,ry);
   if(fl>1e-9){fx/=fl;fy/=fl}else{fx=1;fy=0}if(rl>1e-9){rx/=rl;ry/=rl}else{rx=fx;ry=fy}
   let ja=Math.atan2(fx*ry-fy*rx,fx*rx+fy*ry);const m=D.JOINT_MAX_RAD;
   if(ja>m||ja<-m){ja=ja>0?m:-m;const c=Math.cos(ja),sn=Math.sin(ja);rx=fx*c-fy*sn;ry=fx*sn+fy*c}/* a korlát: a hátsó rész iránya elforgatva */
   o[0]=nx;o[1]=ny;o[2]=jx;o[3]=jy;o[4]=jx-rx*D.LR_M;o[5]=jy-ry*D.LR_M;o[6]=fx;o[7]=fy;o[8]=rx;o[9]=ry;o[10]=ja;o[11]=sj;
   for(let i=0;i<12;i++)if(!fin(o[i]))o[i]=0;return o},
+ /* a húr hátsó vége: a pálya s mögötti első pontja L távolságra (x0, y0)-tól; out = [x, y, ívhossz]. A pálya elején túl egyenesen hátrafelé.
+    (A PDLG.locate a legközelebbi pontot adná – lépcsős íven rossz szakaszra eshet; itt a keresés a pályán visszafelé halad.) */
+ back(P,Lc,n,s,x0,y0,L,out){let i=0;while(i<n-2&&Lc[i+1]<s)i++;
+  for(let j=i;j>=0;j--){const bx=j===i?x0:P[j*2+2],by=j===i?y0:P[j*2+3],ax=P[j*2],ay=P[j*2+1];
+   if(Math.hypot(ax-x0,ay-y0)>=L){const dx=ax-bx,dy=ay-by,fx=bx-x0,fy=by-y0,A=dx*dx+dy*dy,B=2*(fx*dx+fy*dy),C=fx*fx+fy*fy-L*L,Dd=B*B-4*A*C;
+    const t=A>1e-12&&Dd>=0?cl((-B+Math.sqrt(Dd))/(2*A),0,1):1;out[0]=bx+dx*t;out[1]=by+dy*t;
+    const sb=j===i?Math.min(s,Lc[i+1]):Lc[j+1],sa=Lc[j],l=Math.hypot(P[j*2+2]-ax,P[j*2+3]-ay)||1;out[2]=sb-(Math.hypot(dx,dy)*t)*((Lc[j+1]-sa)/l);return out}}
+  const dx=P[0]-P[2],dy=P[1]-P[3],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,fx=P[0]-x0,fy=P[1]-y0,B=2*(fx*ux+fy*uy),C=fx*fx+fy*fy-L*L,Dd=B*B-4*C,t=Dd>=0?Math.max(0,(-B+Math.sqrt(Dd))/2):0;
+  out[0]=P[0]+ux*t;out[1]=P[1]+uy*t;out[2]=-t;return out},
  zero(o){for(let i=0;i<12;i++)o[i]=0;o[6]=o[8]=1;return o},
  /* a belső oldal: ahol a csukló a két rész között a kanyar közepe felé hajlik (+1: a bal normál (−hy, hx) felé); egyenesben 0 */
  side(o){const ja=o[10];return ja>1e-4?-1:ja<-1e-4?1:0},
@@ -40,16 +49,16 @@ const ART={
   let sum=0;for(let i=0;i<N;i++){const a=c+D.SH_L_M*(i/(N-1)-.5),x0=o[0]+hx*a,y0=o[1]+hy*a;let h=0;for(let b=b1;b>b0;b-=st){if(env.free(x0+px*b,y0+py*b))break;h+=st}sum+=h}
   return sum/N},
  k(lim,sig,minK){const mk=fin(minK)?cl(minK,0,1):.15;if(!(sig>0)||!fin(sig))return 1;if(!(lim>0)||!fin(lim))return mk;return cl(lim/sig,mk,1)},
- // dörzsölési teljesítmény (m²/s): A = GRIND_K · v · k · (1 − WEAR_SLOW · kopás)
- rate(D,v,lim,sig,wear){if(!(fin(v)&&v>0))return 0;const w=cl(fin(wear)?wear:0,0,1);return D.GRIND_K_M*v*ART.k(lim,sig,D.MIN_K)*(1-D.WEAR_SLOW*w)},
+ // dörzsölési teljesítmény (m²/s): A = GRIND_K · v · k (a pajzs nem kopik)
+ rate(D,v,lim,sig){if(!(fin(v)&&v>0))return 0;return D.GRIND_K_M*v*ART.k(lim,sig,D.MIN_K)},
  // a kanyar sebessége (m/s): v_névl, de legfeljebb A / h, és legalább V_MIN (ha egyáltalán halad)
- speed(D,v,h,lim,sig,wear){if(!(fin(v)&&v>0))return 0;if(!(fin(h)&&h>1e-6))return v;const A=ART.rate(D,v,lim,sig,wear);return cl(A/h,Math.min(v,D.V_MIN_M_S),v)},
- // kopás egy lépésben: WEAR_K · lehordott terület (h · ds, m²) · σ / 100 MPa
- wear(D,h,ds,sig){if(!(fin(h)&&h>0&&fin(ds)&&ds>0))return 0;const s=fin(sig)&&sig>0?sig:0;return D.WEAR_K*h*ds*Math.min(s,1e4)/100},
+ speed(D,v,h,lim,sig){if(!(fin(v)&&v>0))return 0;if(!(fin(h)&&h>1e-6))return v;const A=ART.rate(D,v,lim,sig);return cl(A/h,Math.min(v,D.V_MIN_M_S),v)},
  // a pajzs kitolása a cél felé, SH_RATE sebességgel (cél: SH_OUT kanyarban, 0 egyenesben)
  ext(D,e,on,dt){const t=on?D.SH_OUT_M:0,r=D.SH_RATE_M_S*(fin(dt)&&dt>0?dt:0),c=fin(e)?e:0,d=t-c;return cl(Math.abs(d)<=r?t:c+Math.sign(d)*r,0,D.SH_OUT_M)},
  // a csuklószög egyenesedése (zuhanás, megszakítás): állandó szögsebesség, túllendülés nélkül
  relax(D,ja,dt){const a=fin(ja)?ja:0,r=D.JOINT_RATE_RAD_S*(fin(dt)&&dt>0?dt:0);return Math.abs(a)<=r?0:a-Math.sign(a)*r},
+ /* az ívben szükséges pajzskitolás a test éle fölött (m): a hátsó rész belógása + szabad tér + tartalék − az elülső húr belógása a pajzs közepén */
+ need(D,R){if(!(R>0)||!fin(R))return 0;const fs=D.SH_POS_M*(D.LF_M-D.SH_POS_M)/(2*R);return cl(ART.sag(R,D.LR_M)+D.CLR_M+D.SH_MARGIN_M-fs,0,D.SH_OUT_M-D.SH_IN_M)},
  // a húr belógása R sugarú íven c hosszú résznél (ellenőrzéshez és a tervhez): f = R − √(R² − c²/4)
  sag(R,c){if(!(R>0)||!(c>0))return 0;const q=R*R-c*c/4;return q>0?R-Math.sqrt(q):R}
 };

@@ -13,9 +13,9 @@ const until=(g,c,n)=>{let i=0;for(;i<n&&!c();i++)g.frames(1,30);return i};
 /* v7.25.2: kanyarban a gép lassabb (PDLDATA.TURN_K), az ív egy képkocka közben is véget érhet – a végpontot abban a fix lépésben rögzítjük, amelyben a feltétel teljesül */
 const untilAt=(g,c,n,S)=>{const r={x:NaN,d:NaN,st:'',n:0};let got=0;g.sb.on('step',()=>{if(!got&&c()){got=1;r.x=S.x;r.d=S.depth;r.st=S.st}});r.n=until(g,c,n);return r};
 
-t('adat: GRIDDATA befagyasztott, a sugarak a cellához igazodnak (szűk = 1, fél-U = teljes U = 2 cella)',()=>{
- const g=boot(),D=g.sb.GRIDDATA;ok(Object.isFrozen(D));eq(D.CELL_M,C);eq(D.R_TIGHT_M,C);eq(D.R_HALF_M,2*C);eq(D.R_U_M,2*C);
- const R=g.sb.GRID;eq(R.R(R.T_TIGHT),C);eq(R.R(R.T_HALF),2*C);eq(R.R(R.T_FULL),2*C)});
+t('adat: GRIDDATA befagyasztott, a sugarak a cellához igazodnak (v7.27: szűk = fél-U = teljes U = 2 cella)',()=>{
+ const g=boot(),D=g.sb.GRIDDATA;ok(Object.isFrozen(D));eq(D.CELL_M,C);eq(D.R_TIGHT_M,2*C,'v7.27 döntés A: állóhelyből is R9');eq(D.R_HALF_M,2*C);eq(D.R_U_M,2*C);
+ const R=g.sb.GRID;eq(R.R(R.T_TIGHT),2*C);eq(R.R(R.T_HALF),2*C);eq(R.R(R.T_FULL),2*C)});
 
 t('igazítás: snap, next, appr, ci; az akna (x = 0) és a felszín (d = 0) rácsvonal; NaN / Infinity helyett véges érték',()=>{
  const R=G();eq(R.snap(5),4.5);eq(R.snap(-2.3),-4.5);eq(R.snap(0),0);eq(R.ci(9.1),2);eq(R.ci(-9),-2);
@@ -37,11 +37,11 @@ t('ívtervező: egyenes, hátra, fél-U (menet közben), szűk ív (állóhelyb�
  R.plan(P,0,90,'D',true,0,117);eq(P.type,R.T_STRAIGHT);eq(P.s1,27);eq(P.ex,0);eq(P.ed,117);
  R.plan(P,0,90,'D',true,0,72);eq(P.type,R.T_BACK);eq(P.d1,'U');eq(P.s1,18);eq(P.stop,1);
  R.plan(P,0,90,'D',true,27,117);eq(P.type,R.T_HALF);eq(P.d1,'D');eq(P.d2,'R');eq(P.R,9);eq(P.s1,18);eq(P.s2,18);eq(P.ex,27);eq(P.ed,117);eq(P.stop,0);
- R.plan(P,0,90,'D',false,9,99);eq(P.type,R.T_TIGHT,'állóhelyből közel: szűk ív');eq(P.R,4.5);eq(P.s1,4.5);eq(P.s2,4.5);eq(P.ex,9);eq(P.ed,99);eq(P.stop,0);
+ R.plan(P,0,90,'D',false,9,99);eq(P.type,R.T_TIGHT,'állóhelyből közel: R9-es ív (v7.27, döntés A)');eq(P.R,9);eq(P.s1,0);eq(P.s2,0);eq(P.ex,9);eq(P.ed,99);eq(P.stop,0);
  R.plan(P,0,90,'D',false,-27,117);eq(P.type,R.T_HALF,'állóhelyből messze: fél-U');eq(P.d2,'L');
- R.plan(P,0,90,'D',true,9,94.5);eq(P.type,R.T_TIGHT);eq(P.stop,1,'menet közben közelről: megáll és szűk ívvel fordul');eq(P.ex,9);eq(P.ed,94.5);
+ R.plan(P,0,90,'D',true,9,94.5);eq(P.type,R.T_HALF,'menet közben közelről: R9-es fél-U (v7.27: nincs 4,5 m-es ív)');eq(P.R,9);eq(P.ex,9);eq(P.ed,99,'az elérhető csomópont');
  R.plan(P,0,90,'D',true,9,90);eq(P.type,R.T_HALF,'a cél oldalt: túlnyúló fél-U');eq(P.s1,0);eq(P.s2,0);eq(P.ex,9);eq(P.ed,99);
- R.plan(P,0,90,'R',true,4.5,94.5);eq(P.type,R.T_TIGHT);eq(P.stop,1);
+ R.plan(P,0,90,'R',true,4.5,94.5);eq(P.type,R.T_HALF);eq(P.R,9);eq(P.ex,9);eq(P.ed,99);
  R.plan(P,0,90,'D',true,0.4,90.3);eq(P.type,R.T_NONE,'a gép csomópontja: nincs terv');
  R.plan(P,0,90,'',false,-18,90);eq(P.type,R.T_STRAIGHT,'irány nélkül a cél felé');eq(P.d1,'L');
  R.plan(P,0,4.5,'U',true,9,-9);ok(P.ed>=0,'a felszín fölé nem tervez');
@@ -61,10 +61,10 @@ t('előnézeti ív: path / qarc / upath végpontjai; a fél-U ív sima negyedkö
  eq(R.upath(B,0,0,'x','D',9),0);eq(R.path(B,{type:0}),0);eq(R.path(new Float32Array(2),P),0,'kicsi puffer');
  eq(R.uside('R',30),'D');eq(R.uside('L',-30),'D');eq(R.uside('D',30),'L');eq(R.uside('U',-30),'R')});
 
-t('ARC rács-ág: menet közben merőlegesen fél-U (R = 9) a következő csomópontig nekifutva, állóhelyből szűk ív (R = 4,5); az ív vége csomópont',()=>{
+t('ARC rács-ág: menet közben merőlegesen fél-U (R = 9) a következő csomópontig nekifutva, állóhelyből is R = 9 (v7.27, döntés A); az ív vége csomópont',()=>{
  let g=ug({d:61}),T=g.T,S=T.S,A=g.sb.ARC;T.go('D');ok(S.st==='D');T.go('R');ok(!!A.pl,'terv');eq(A.pl.R,9);eq(A.pl.a1,1,'nekifutás');eq(A.pl.legs[0][0],'D');near(A.pl.legs[0][1],2,1e-9,'61 -> 63');
  const e=untilAt(g,()=>!A.pl,6000,S);ok(e.n<6000,'az ív lefutott');eq(e.st,'R');onNode(e.x,'x');onNode(e.d,'d');near(e.x,9,.05);near(e.d,72,.05);
- g=ug();T=g.T;S=T.S;A=g.sb.ARC;T.go('L');ok(!!A.pl);eq(A.pl.R,4.5,'állóhelyből szűk ív');eq(A.pl.a1,0);const e2=untilAt(g,()=>!A.pl,6000,S);eq(e2.st,'L');near(e2.x,-4.5,.05);near(e2.d,67.5,.05)});
+ g=ug();T=g.T;S=T.S;A=g.sb.ARC;T.go('L');ok(!!A.pl);eq(A.pl.R,9,'állóhelyből R9');eq(A.pl.a1,0);const e2=untilAt(g,()=>!A.pl,6000,S);eq(e2.st,'L');near(e2.x,-9,.05);near(e2.d,72,.05)});
 
 t('ARC rács-ág: menet közben visszafordulás teljes U (két negyedív, R = 9), függőlegesen a bázis felé; felszínről lefelé egyenes indulás; kikapcsolva a régi viselkedés',()=>{
  let g=ug({d:90}),T=g.T,S=T.S,A=g.sb.ARC;S.x=27;S.tn=[[27,0,27,90]];T.go('D');T.go('U');ok(!!A.pl);eq(A.pl.next,'U');eq(A.pl.tgt,'L','a bázis (x = 0) felé');eq(A.pl.R,9);

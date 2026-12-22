@@ -73,13 +73,13 @@ W.LKDATA=F({
  SPARK_HZ:38,       // szikra/s a láncnál teljes erővel
  ROOF_PAD_M:.1,     // F5: a tetőoldali lemez ennyivel a felépítmény (kazán, kémények, árboc) befoglalóján kívül szakad meg
  ROOF_CUT:[-12.45,-9.25,-8.29,-7.61], // tartalék, ha a data/workshop.js (WSDATA.BOILER, MAST) hiányzik: [a0, a1, a2, a3]
- /* szintek: [név HU, név EN, kőzethatár MPa, névleges nyomás MPa, ár] – a régi S.pdl szint ugyanezt jelenti; a 0. szint ingyenes */
+ /* szintek (v7.27: a megvett lemezkar-szint a dörzspajzsé, döntés C): [név HU, név EN, kőzethatár MPa, névleges nyomás MPa, ár] – a régi S.pdl szint ugyanezt jelenti; a 0. szint ingyenes */
  LV:[
-  ['Alap hidraulikus lemezkar','Basic hydraulic plate arm',60,12,0],
-  ['Edzett acél lemezkar','Hardened steel plate arm',120,16,1.5e5],
-  ['Volfrám-karbid lemezkar','Tungsten carbide plate arm',300,20,5e5],
-  ['PDC gyémántlapkás lemezkar','PDC diamond-insert plate arm',500,25,1e7],
-  ['Gyémántimpregnált lemezkar','Diamond-impregnated plate arm',900,30,2.5e8],
-  ['Ősi idegen acél lemezkar','Ancient alien steel plate arm',2000,40,8e9]]
+  ['Alap hidraulikus dörzspajzs','Basic hydraulic friction shield',60,12,0],
+  ['Edzett acél dörzspajzs','Hardened steel friction shield',120,16,1.5e5],
+  ['Volfrám-karbid dörzspajzs','Tungsten carbide friction shield',300,20,5e5],
+  ['PDC gyémántlapkás dörzspajzs','PDC diamond-insert friction shield',500,25,1e7],
+  ['Gyémántimpregnált dörzspajzs','Diamond-impregnated friction shield',900,30,2.5e8],
+  ['Ősi idegen acél dörzspajzs','Ancient alien steel friction shield',2000,40,8e9]]
 });
 })(typeof window!=='undefined'?window:globalThis);
