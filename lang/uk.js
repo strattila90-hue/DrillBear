@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"Буріння",
 "The machine":"Машина",
 "the machine":"машина",
-"Ash Lord":"Володар Попелу"
+"Ash Lord":"Володар Попелу",
+"turning…":"повертається…",
+"FAST RETURN":"ШВИДКЕ ПОВЕРНЕННЯ"
 };
 })(typeof window!=='undefined'?window:globalThis);

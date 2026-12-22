@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"钻探",
 "The machine":"机器",
 "the machine":"机器",
-"Ash Lord":"灰烬之主"
+"Ash Lord":"灰烬之主",
+"turning…":"转向中…",
+"FAST RETURN":"快速返航"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"الحفر",
 "The machine":"الآلة",
 "the machine":"الآلة",
-"Ash Lord":"سيد الرماد"
+"Ash Lord":"سيد الرماد",
+"turning…":"يستدير…",
+"FAST RETURN":"عودة سريعة"
 };
 })(typeof window!=='undefined'?window:globalThis);

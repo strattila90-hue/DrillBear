@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"ड्रिलिंग",
 "The machine":"मशीन",
 "the machine":"मशीन",
-"Ash Lord":"राख का स्वामी"
+"Ash Lord":"राख का स्वामी",
+"turning…":"मुड़ रही है…",
+"FAST RETURN":"तेज़ वापसी"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -30,7 +30,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
 
 ## Képernyőképek
-<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Indulás a kilövőállásról: műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"></p>
+<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Zászlós nyelvválasztó: 10 nyelv" width="240"></p>
 
 ## Újdonságok a v7.31-ben – megújult Depó
 <p><img src="docs/tapping-hu.jpg" alt="Csapolás az öntödében: megnyílik a csapolónyílás, a fehér-sárga fém a csatornán az üstökbe folyik, a nyílást lezárják, a fém kihűl és kérgesedik" width="560"></p>

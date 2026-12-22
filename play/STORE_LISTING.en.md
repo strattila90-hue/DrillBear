@@ -17,7 +17,7 @@ WHY YOU WILL LIKE IT
 • Upgrade everything: drill bits, engines, armor, generator, emergency brake and a hydraulic erector with a tower crane.
 • Honest drilling physics: progress depends on weight on bit, RPM, rock strength and wear – push too hard and the drill string sticks and can snap.
 • Depot tycoon on one screen: unload, store and sell your haul by freight train. Upgrade storage, conveyors, wagons and locomotive up to level 20.
-• A clean game screen: the cargo cart shows when it is time to head home; a "Calm picture" mode turns off flashing.
+• A clean game screen: the cargo cart shows when it is time to head home; flashing and shaking follow your phone's "reduce motion" setting.
 • Learn while you play: a mineral library, volcano facts, a classroom mode and real historic events that appear as you reach their depth.
 • Find secret relics and rare minerals, and fill your Hall of Fame.
 • Atmospheric day and night, steam, sparks, lava and a calm original soundtrack.
@@ -26,17 +26,17 @@ WHY YOU WILL LIKE IT
 HOW IT PLAYS
 Drill, watch heat and wear, bring cargo home, sell, upgrade, and go deeper. Short sessions or long runs – the machine keeps its pace, and you decide when to dive.
 
-Available in English and Hungarian.
+Available in 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi.
 
 ## Data safety
 - Collects or shares user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
 
 ## Graphics
-- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.png` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.png`
+- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
 
 ## Discovery tips (ASO)
 - Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, idle, mining, geology.
 - Put the strongest screenshot first (drilling) and keep captions short; they are readable in the search list.
 - Ask happy players for a rating after a milestone; ratings and retention move ranking more than keywords.
 - Add a 30-second gameplay video (portrait) to the listing.
-- Localise further (German, Spanish, Portuguese, Polish) with the same structure.
+- Localise further (Spanish, Portuguese, Polish) with the same structure.

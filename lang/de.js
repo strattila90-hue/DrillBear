@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"Bohren",
 "The machine":"Die Maschine",
 "the machine":"die Maschine",
-"Ash Lord":"Aschenfürst"
+"Ash Lord":"Aschenfürst",
+"turning…":"dreht…",
+"FAST RETURN":"SCHNELLRÜCKKEHR"
 };
 })(typeof window!=='undefined'?window:globalThis);

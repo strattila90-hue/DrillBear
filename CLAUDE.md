@@ -14,6 +14,7 @@
   - `ui/theme/` – alap, nyelvi betűk (`fonts-lang.css`), szövegillesztés a leghosszabb nyelvhez (`textfit.css`);
   - `ui/components/` – közös elemek (gombok, üzenetszalag, nyelvválasztó); `ui/screens/` – `mainmenu`, `hud` (Fúrás), `depot`, `workshop`, `knowledge`, `settings`, `topbar` stílusa, illetve a `.js` párjuk a tartalommal.
   - A `legacy` réteg fájljainak sorrendje (`index.html` `@import`) számít. Modul ne injektáljon stílust, ha van hozzá képernyőfájl.
+- **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
   - `npm test` – böngésző nélküli Node-tesztek (`tests/run.js`)

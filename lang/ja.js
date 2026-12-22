@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"掘削",
 "The machine":"マシン",
 "the machine":"マシン",
-"Ash Lord":"灰の王"
+"Ash Lord":"灰の王",
+"turning…":"旋回中…",
+"FAST RETURN":"高速帰還"
 };
 })(typeof window!=='undefined'?window:globalThis);

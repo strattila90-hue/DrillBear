@@ -2290,6 +2290,8 @@ W.I18N_PACK={
 "Drill":"Vrtání",
 "The machine":"Stroj",
 "the machine":"stroj",
-"Ash Lord":"Pán popela"
+"Ash Lord":"Pán popela",
+"turning…":"otáčí se…",
+"FAST RETURN":"RYCHLÝ NÁVRAT"
 };
 })(typeof window!=='undefined'?window:globalThis);

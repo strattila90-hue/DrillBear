@@ -17,7 +17,7 @@ MIÉRT SZERETNI FOGOD
 • Fejleszts mindent: fúrófej, motor, páncél, generátor, vészfék és hidraulikus felállító toronydaruval.
 • Becsületes fúrásfizika: a haladás a fúrási terheléstől, a fordulattól, a kőzettől és a kopástól függ – ha túl erősen nyomod, a fúrószár megakad és eltörhet.
 • Depó-tycoon egy képernyőn: a rakományt kirakodod, tárolod, és tehervonattal eladod. A tároló, a szállítószalag, a vagonok és a mozdony 20. szintig fejleszthető.
-• Áttekinthető játékképernyő: a raktár-jelző csille mutatja, mikor kell hazamenni; „Nyugodt kép” mód villogás nélkül.
+• Áttekinthető játékképernyő: a raktár-jelző csille mutatja, mikor kell hazamenni; a villogás és a rázkódás a telefon „kevesebb mozgás” beállítását követi.
 • Tanulj játék közben: ásványtár, vulkán-tudnivalók, tanterem-mód és valós történelmi események, amelyek a megfelelő mélységben jelennek meg.
 • Találj titkos relikviákat és ritka ásványokat, és töltsd ki a dicsőségfalat.
 • Hangulatos nappal és éjszaka, gőz, szikrák, láva és nyugodt, eredeti zene.
@@ -26,13 +26,13 @@ MIÉRT SZERETNI FOGOD
 HOGYAN JÁTSZHATÓ
 Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, eladod, fejlesztesz, és mélyebbre mész. Rövid vagy hosszú játékmenet – te döntöd el, mikor merülsz.
 
-Magyarul és angolul is elérhető.
+10 nyelven elérhető: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán és hindi.
 
 ## Adatbiztonság
 - Gyűjt vagy oszt meg felhasználói adatot? **Nem.** Fiók: nincs. Reklám: nincs. Alkalmazáson belüli vásárlás: nincs.
 
 ## Grafikák
-- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.png` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.png`
+- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
 
 ## Felfedezhetőség (ASO)
 - A cím és a rövid leírás a fő keresőszavakat tartalmazza: fúrás, szimulátor, tycoon, idle, bányászat, földtan.

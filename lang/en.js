@@ -36,7 +36,7 @@ window.I18N_DICT={
 "a gép": "the machine",
 "dízel": "diesel",
 "felül": "above",
-"fúrás": "drilling",
+"fúrás": "drilling","· fordul…": "· turning…","fordul…": "turning…",
 "határ": "limit",
 "kg/út": "kg/trip",
 "kopás": "wear",
