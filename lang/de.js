@@ -2292,6 +2292,7 @@ W.I18N_PACK={
 "the machine":"die Maschine",
 "Ash Lord":"Aschenfürst",
 "turning…":"dreht…",
-"FAST RETURN":"SCHNELLRÜCKKEHR"
+"FAST RETURN":"SCHNELLRÜCKKEHR",
+"Press and hold":"Gedrückt halten"
 };
 })(typeof window!=='undefined'?window:globalThis);

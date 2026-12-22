@@ -4,7 +4,7 @@
 const MM_SH=()=>[[0,35e3,'#d39a55'],[35e3,660e3,'#e0663a'],[660e3,2890e3,'#b8341b'],[2890e3,5150e3,'#ff9410'],[5150e3,R,'#ffde80']];
 function mmMain(){const has=S.max>0||S.cash!=25e4,pct=Math.min(100,S.max/R*100),I=(n,c)=>ICN(n,c),
  inst=window.NAT&&NAT.app?`<button class="du-btn du-btn--secondary mt" disabled>${I('check')}<span>Telepítve</span></button>`:ip?`<button class="du-btn du-btn--secondary mt" onclick="ip.prompt()">${I('install')}<span>Telepítés</span></button>`:`<button class="du-btn du-btn--secondary mt" onclick="toast('iPhone: Safari {i:arr} Megosztás {i:arr} Főképernyőhöz adás. Android: böngészőmenü {i:arr} Telepítés.')">${I('install')}<span>Telepítés</span></button>`;
- return`<div class="top mtop"><div class="memb">${I('core')}</div><div class="ttl">DRILLUP<small>CORE QUEST</small></div><div class="tag">Fúrj le a Föld magjáig · 6 371 km</div></div><div class="sp"></div>
+ return`<div class="top mtop"><div class="memb">${I('core')}</div><div class="ttl">DRILLBEAR</div><div class="tag">Fúrj le a Föld magjáig · 6 371 km</div></div><div class="sp"></div>
 <div class="mcard"><div class="mrow"><span class="mlab">${I('depth')}<span>Út a magig</span></span><b class="mpct">${nf(pct,pct<1?3:1)} %</b></div>
 <div class="mbar">${MM_SH().map(([a,b,c])=>`<i style="flex:${Math.max(1.5,(b-a)/R*100)};background:${c}"></i>`).join('')}<u style="left:${Math.max(.6,pct)}%"></u></div>
 <div class="mrow msm"><span>Rekord: <b>${fd(S.max)}</b></span><span>6 371 km</span></div>

@@ -2292,6 +2292,7 @@ W.I18N_PACK={
 "the machine":"stroj",
 "Ash Lord":"Pán popola",
 "turning…":"otáča sa…",
-"FAST RETURN":"RÝCHLY NÁVRAT"
+"FAST RETURN":"RÝCHLY NÁVRAT",
+"Press and hold":"Podrž stlačené"
 };
 })(typeof window!=='undefined'?window:globalThis);

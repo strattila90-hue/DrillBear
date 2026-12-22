@@ -2292,6 +2292,7 @@ W.I18N_PACK={
 "the machine":"stroj",
 "Ash Lord":"Pán popela",
 "turning…":"otáčí se…",
-"FAST RETURN":"RYCHLÝ NÁVRAT"
+"FAST RETURN":"RYCHLÝ NÁVRAT",
+"Press and hold":"Podrž stisknuté"
 };
 })(typeof window!=='undefined'?window:globalThis);

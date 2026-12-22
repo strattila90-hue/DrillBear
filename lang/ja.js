@@ -2292,6 +2292,7 @@ W.I18N_PACK={
 "the machine":"マシン",
 "Ash Lord":"灰の王",
 "turning…":"旋回中…",
-"FAST RETURN":"高速帰還"
+"FAST RETURN":"高速帰還",
+"Press and hold":"長押し"
 };
 })(typeof window!=='undefined'?window:globalThis);

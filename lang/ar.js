@@ -2292,6 +2292,7 @@ W.I18N_PACK={
 "the machine":"الآلة",
 "Ash Lord":"سيد الرماد",
 "turning…":"يستدير…",
-"FAST RETURN":"عودة سريعة"
+"FAST RETURN":"عودة سريعة",
+"Press and hold":"اضغط مع الاستمرار"
 };
 })(typeof window!=='undefined'?window:globalThis);
