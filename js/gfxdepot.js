@@ -22,7 +22,7 @@ const now=()=>Date.now();
 const pn=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};// a sütés ideje (diagnosztika: GDEP.bms ms, GDEP.bat időpont)
 // a C2D depó képkockánként ide írja a kamera és a mozgó elemek számait (js/hd2ddepot.js), előre lefoglalva
 const PF=new Float32Array(12);// az üzem három lenyomata (sütéskor), előre lefoglalva
-const ST={s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0};
+const ST={mo:0,s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0};
 const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:0,drew:false,st:{bake:0,frame:0,rel:0,hold:0,fb:0},bms:0,bat:0,seen:false,h0:0,pre:0,ST,
  bk:{S:0,ox:0,oy:0,w:0,h:0,key:-1},
  // ---- betöltés (egyszer, a depó első megnyitásakor) ----
@@ -72,7 +72,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   for(let i=0;i<3;i++){GDEP.pl[i].anchor.set(0,1);b.addChild(GDEP.pl[i])}
   const CR=D.CRATE;GDEP.cr=[new P.Sprite(GDEP.sub('crate',CR.crates[0],CR.crates[1],CR.crates[2],CR.crates[3])),new P.Sprite(GDEP.sub('crate',CR.barrels[0],CR.barrels[1],CR.barrels[2],CR.barrels[3]))];
   for(let i=0;i<2;i++){GDEP.cr[i].anchor.set(0,1);b.addChild(GDEP.cr[i])}
-  GDEP.mach=new P.Sprite(GDEP.sub('mach',D.MACH[0],D.MACH[1],D.MACH[2],D.MACH[3]));GDEP.mach.anchor.set(0,1);b.addChild(GDEP.mach);
+  GDEP.mach=new P.Sprite(GDEP.sub('mach',D.MACH[0],D.MACH[1],D.MACH[2],D.MACH[3]));GDEP.mach.anchor.set(0,1);// v7.31: a gép a képkockánkénti színpadon (tolat az ürítő színhez)
   for(let i=0;i<GDEP.trF.length;i++)b.addChild(GDEP.trF[i]);
   // -- képkockánkénti színpad --
   const S=GDEP.stage=new P.Container(),sw=GDEP.sw=new P.Container();S.addChild(sw);
@@ -81,7 +81,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.rail2=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail2);
   GDEP.rpl=new P.Container();S.addChild(GDEP.rpl);if(GDEP.tk)GDEP.tk.destroy(true);const tk=GDEP.tk=GDEP.track(P,t);GDEP.tr1=new P.TilingSprite(tk,1,1);GDEP.tr2=new P.TilingSprite(tk,1,1);
   for(const q of [GDEP.tr1,GDEP.tr2]){q.tileScale.set(1/D.TRACK_PX,D.TIE_M/D.TRACK_PX);GDEP.rpl.addChild(q)}
-  GDEP.rt=null;GDEP.bspr=new P.Sprite(P.Texture.EMPTY);S.addChild(GDEP.bspr);
+  GDEP.rt=null;GDEP.bspr=new P.Sprite(P.Texture.EMPTY);S.addChild(GDEP.bspr);S.addChild(GDEP.mach);
   GDEP.pile=new P.Sprite(GDEP.sub('pile',D.PILE[0],D.PILE[1],D.PILE[2],D.PILE[3]));GDEP.pile.anchor.set(.5,1);S.addChild(GDEP.pile);
   // a szalag: síkbeli konténer (a szalag magasságában), két sor
   GDEP.bpl=new P.Container();S.addChild(GDEP.bpl);GDEP.belt=[];const bt=GDEP.T.belt,bk=t.BELT[4]/bt.height;
@@ -127,7 +127,6 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const b=t.BELT,pr=t.PROC;const F=PF;F[0]=b[0]-1.35;F[1]=b[1]-.75;F[2]=2.7;F[3]=3.1;F[4]=pr[0]-.2;F[5]=b[1]-.8;F[6]=pr[1]+.4;F[7]=b[4]+1.6;F[8]=b[2]-1.15;F[9]=b[1]-1.55;F[10]=3.3;F[11]=3.3;
   for(let i=0;i<3;i++){const o=i*4,q=GDEP.pl[i];GDEP.foot(q,F[o],F[o+1],F[o+2],F[o+3],S,ox,oy,S*(F[o+2]+F[o+3])/Math.max(1,q.texture.width))}
   for(let i=0;i<2;i++){const q=D.CRATE_AT[i],sp=GDEP.cr[i];GDEP.foot(sp,q[0],q[1],q[2],q[2],S,ox,oy,S*2*q[2]/Math.max(1,sp.texture.width))}
-  const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2;GDEP.foot(GDEP.mach,m[0]+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,S,ox,oy,k*mk);
   let rt=GDEP.rt;if(!rt)rt=GDEP.rt=P.RenderTexture.create({width:w,height:h});else if(rt.width!==w||rt.height!==h)rt.resize(w,h);
   G.app.renderer.render(GDEP.bstage,{renderTexture:rt,clear:true});GDEP.bspr.texture=rt;B.S=S;B.ox=ox;B.oy=oy;B.w=w;B.h=h;B.key=key;B.g=G?G.gen|0:0;GDEP.st.bake++;GDEP.bms=pn()-t0;GDEP.bat=now();return true},
  // a sütés lépcsője: a legkisebb, ami ≥ a kijelzett lépték (a minőség-szint korlátjával)
@@ -146,6 +145,8 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
    T1.position.set(tx,e[0]);T1.width=t.RAIL_W;T1.height=r1.height;T1.tilePosition.set(0,o-e[0]);
    T2.position.set(tx,y2);T2.width=t.RAIL_W;T2.height=r2.height;T2.tilePosition.set(0,o-y2)}
   const k=s/D.PPM;
+  // v7.31: a gép a dokkhelytől Q.mo méterre (tolatás az ürítő színhez)
+  {const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2,mo=Number.isFinite(Q.mo)?Q.mo:0;GDEP.foot(GDEP.mach,m[0]+mo+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,s,ox,oy,k*mk)}
   // halom
   {const p=GDEP.pile,r=Q.pr,hh=Q.ph,P0=t.PILE;if(r>.05){const rx=r*s*1.414,ry=rx*.5,c=D.PILE;p.visible=true;p.position.set(ox+(P0[0]-P0[1])*s,oy+(P0[0]+P0[1])*s*.5+ry);p.scale.set(rx*2/c[2],(ry+hh*s)/c[3])}else p.visible=false}
   // szalag (UV-görgetés)

@@ -36,7 +36,7 @@ const C={err:'',z:1,fx:26,fy:22,fz:2,// a pillanatnyi nézet
   dt=cl(fin(dt,0),0,.1);let tz=C.uz,tx=C.ufx,ty2=C.ufy;
   if(C.uz<=1.02){tx=t.FOCUS[0];ty2=t.FOCUS[1]}// áttekintésben a telek közepe
   const idle=Date.now()-C.last>t.IDLE_S*1e3;
-  if(idle&&ev===1){tz=Math.max(tz,t.ZFOLLOW);tx=(t.BELT[0]+t.BELT[2])*.5+4;ty2=t.BELT[1]+1}
+  if(idle&&ev===1){tz=Math.max(tz,t.ZFOLLOW);const FU=W.DOCKDATA&&W.DOCKDATA.FOCUS_UNL;/* v7.31: kirakodáskor a gépre és az ürítő színre (a gép rátolat) */if(FU){tx=FU[0];ty2=FU[1]}else{tx=(t.BELT[0]+t.BELT[2])*.5+4;ty2=t.BELT[1]+1}}
   else if(idle&&ev===2){tz=Math.max(tz,t.ZFOLLOW);tx=(t.PILE[0]+t.RAIL_X)*.5;ty2=t.PILE[1]+4}
   else if(idle&&ev===3&&Number.isFinite(ty)){tz=Math.max(tz,t.ZFOLLOW);tx=t.RAIL_X-2;ty2=cl(ty+8,4,t.PH)}
   const e=1-Math.exp(-t.CAM_EASE*dt);C.z=cl(fin(C.z+(tz-C.z)*e,1),t.ZMIN,t.ZMAX);C.fx=fin(C.fx+(tx-C.fx)*e,tx);C.fy=fin(C.fy+(ty2-C.fy)*e,ty2);C.clampF();
