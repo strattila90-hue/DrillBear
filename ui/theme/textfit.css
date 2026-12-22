@@ -36,4 +36,7 @@
 /* felső sáv: ha a pénz és a jelvények mellett nem fér el a név, a jel marad (a név a főmenüben látszik) */
 #top .brand{min-width:0;flex:0 1 auto;flex-wrap:wrap;height:22px;overflow:hidden}
 #top .brand-ic{flex:none}
+/* motor és generátor kapcsolója: a rövid név keskeny telefonon sem csonkul */
+.cdk .enR .tb.sw .rkL{text-overflow:clip;overflow:visible}
+@media (max-width:419.98px){.cdk .enR .tb.sw .rkL{font-size:var(--text-2xs)!important;letter-spacing:-.03em!important}}
 }
