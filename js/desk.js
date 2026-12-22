@@ -17,7 +17,10 @@ const DESK={s:1,u:1,
   const g=Math.round(cl(Math.min(v,h/760),1,2)*20)/20;/* a jobb oldali műszeroszlop a magassághoz igazodik, hogy mind a 4 óra kiférjen */
   if(v!==DESK.u||g!==DESK.g||!DESK._set){DESK.u=v;DESK.g=g;DESK._set=1;document.documentElement.style.setProperty('--uis',String(v));document.documentElement.style.setProperty('--uisG',String(g));document.documentElement.classList.toggle('dsk',v>1.04)}}catch(e){}},
  // ---- HAZA gomb ----
- el:null,
+ el:null,fullNow:false,
+ /* v7.28: tele a raktér (HUDDATA.FULL_K) – ilyenkor a Depó gomb villog, a föld alatt a HAZA gomb is */
+ full(){try{const H=W.HUDDATA,c=typeof cap==='function'?cap():0;if(!H||!(c>0)||typeof cargoKg!=='function')return false;const k=cargoKg()/c;return Number.isFinite(k)&&k>=H.FULL_K}catch(e){return false}},
+ flash(){const f=DESK.fullNow=DESK.full();try{const H=W.HUDDATA,nb=document.querySelectorAll('#nv .du-btn--nav');for(let i=0;i<nb.length;i++){const on=f&&H&&i===H.NAV_DEPOT_I;if(nb[i].classList.contains('nvFull')!==on)nb[i].classList.toggle('nvFull',on)}const hb=DESK.el;if(hb&&hb.classList.contains('hFull')!==f)hb.classList.toggle('hFull',f)}catch(e){}return f},
  want(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on)||document.getElementById('mm'))return false;if(document.body.getAttribute('data-tab')&&document.body.getAttribute('data-tab')!=='0')return false;
   const away=S.depth>1.5||(typeof base==='function'&&!base());return !!away}catch(e){return false}},
  urg(){try{const fmax=typeof T!=='undefined'&&T[S.u.t]?T[S.u.t][1]:800,fl=S.fuel/fmax,hp=S.hp/100;if(fl<.15||hp<.25)return 2;if(fl<.3||hp<.45)return 1}catch(e){}return 0},
@@ -26,15 +29,16 @@ const DESK={s:1,u:1,
    b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hR" d="M4 15 16 5l12 10"/><path class="hW" d="M8 13v13h16V13"/><path class="hD" d="M14 26v-7h4v7"/><path class="hA" d="M16 30v-8m-3.5 3 3.5-3.5 3.5 3.5"/></svg><span class="hT"><b>HAZA</b><small>vissza a bázisra</small></span>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{if(typeof lvH==='function')lvH(e)}catch(_){}DESK.paint(true)});
    st.appendChild(b);DESK.el=b}
-  DESK.el=b;const on=DESK.want();b.style.display=on?'':'none';if(on)DESK.paint();
+  DESK.el=b;const on=DESK.want();b.style.display=on?'':'none';DESK.flash();if(on)DESK.paint();
   /* v5.96: a gomb teteje és bal széle vászon-koordinátában (¼ mp-enként, nem képkockánként) – a mélységskála e fölött ér véget */
   DESK.hb=null;if(on){try{const cv=document.getElementById('cv');if(cv){const r=b.getBoundingClientRect(),c=cv.getBoundingClientRect(),k=c.width>0&&cv.clientWidth>0?c.width/cv.clientWidth:1,ds=(DESK.s||1)*k;
    if(r.height>0)DESK.hb={y:(r.top-c.top)/ds,x:(r.left-c.left)/ds,x2:(r.right-c.left)/ds}}}catch(e){}}},
- paint(force){const b=DESK.el;if(!b)return;let go=false;try{go=S.st==='H'}catch(e){}const u=go?0:DESK.urg(),k=(go?'g':'i')+u;if(!force&&b._k===k)return;b._k=k;
+ paint(force){const b=DESK.el;if(!b)return;let go=false;try{go=S.st==='H'}catch(e){}const u=go?0:DESK.urg(),fu=!go&&DESK.fullNow,k=(go?'g':'i')+u+(fu?'f':'');if(!force&&b._k===k)return;b._k=k;
   b.classList.toggle('go',go);b.classList.toggle('u1',u===1);b.classList.toggle('u2',u===2);
   const t=b.querySelector('b'),s=b.querySelector('small');if(!t||!s)return;
   if(go){t.textContent='ÚTON HAZA';s.textContent='koppints: megállás'}
   else if(u===2){t.textContent='HAZA!';s.textContent='kevés üzemanyag / sérült páncél'}
+  else if(fu){t.textContent='HAZA';s.textContent='tele a raktér'}/* v7.28 */
   else if(u===1){t.textContent='HAZA';s.textContent='ideje visszafordulni'}
   else{t.textContent='HAZA';s.textContent='vissza a bázisra'}
   b.setAttribute('aria-label',t.textContent+' – '+s.textContent)}
