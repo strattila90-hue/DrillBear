@@ -10,4 +10,8 @@ t('rajzhiba: naplóba kerül, a Pixi-depó kikapcsol, a következő próba a Can
  const p0=HD.paint;let n=0;HD.paint=function(){n++;if(n===1)throw new Error('teszt-hiba')};const bad0=G?G.bad:'';if(G)G.bad='';
  const L=sb.DLOG,n0=L?L.n:0;sb.DG.paint(.016);HD.paint=p0;eq(n,2,'egy újrapróba');eq(HD.err,'teszt-hiba');if(G)ok(/^paint: teszt-hiba/.test(G.bad),'Pixi-depó ki: '+G.bad);if(L)ok(L.n>n0,'naplózva');
  if(G)G.bad=bad0;ok(/HD\.paint\(dt\)/.test(String(sb.DG.paint)))});
+t('nagyítás: csak befelé – az alapnézet (ZMIN = 1) a legkisebb, a csippentés/görgő nem visz kijjebb, a gomb „Alapnézet” (HU/EN)',()=>{const g=boot(),C=g.sb.HCAM,D=g.sb.THEMEDATA.HDEP;eq(D.ZMIN,1);ok(D.ZMAX>D.ZNEAR&&D.ZNEAR>D.ZMIN);
+ C.ok=true;C.z=C.uz=1;C.bw=400;C.bh=400;C.k=1;C.s0=10;C.zoomAt(200,200,.25);eq(C.z,1,'nem megy kijjebb');C.zoomAt(200,200,100);eq(C.z,D.ZMAX,'befelé a legnagyobbig');C.zoomAt(200,200,0);ok(C.z>=D.ZMIN&&C.z<=D.ZMAX);C.zoomAt(200,200,NaN);ok(Number.isFinite(C.z));
+ C.uz=2;C.toggle();eq(C.uz,D.ZMIN,'a gomb az alapnézetre ugrik');const src=require('fs').readFileSync(__dirname+'/../js/hd2dcam.js','utf8');ok(!/L\('Áttekintés'/.test(src)&&/L\('Alapnézet','Base view'\)/.test(src));
+ ok(/"Alapnézet":"Base view"/.test(require('fs').readFileSync(__dirname+'/../js/i18n_en2.js','utf8')))});
 };

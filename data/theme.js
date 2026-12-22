@@ -394,7 +394,7 @@ W.THEMEDATA=Object.freeze({
   LOAD_H:.9,                    // a kocsi rakományának púpja (m) teli kocsinál
   DUST:'rgba(190,170,140,1)',DUST_A:.35,
   // v6.04 D1: depókamera (js/hd2dcam.js) – gomb, csippentés, húzás, görgő; kirakodáskor és rakodáskor magától követ
-  ZMIN:1,ZMAX:3.2,ZNEAR:2,ZFOLLOW:1.7,// nagyítás: áttekintés, legnagyobb, „Közeli” gomb, követés
+  ZMIN:1,ZMAX:3.2,ZNEAR:2,ZFOLLOW:1.7,// nagyítás: alapnézet (v7.31: ennél kijjebb nem lehet), legnagyobb, „Közeli” gomb, követés
   CAM_EASE:6,                   // a kamera simítása (1/s)
   IDLE_S:6,                     // ennyi mp-ig nem követ a kamera, miután a játékos mozgatta
   DRAG_PX:6,                    // ennyi CSS-képpont után húzás (nem koppintás)

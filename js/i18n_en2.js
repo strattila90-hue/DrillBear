@@ -2,7 +2,7 @@
 (function(W){'use strict';
 W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "ÜZEM.":"FUEL","PORG.":"DUST",
-"Közeli":"Close-up","Áttekintés":"Overview",
+"Közeli":"Close-up","Áttekintés":"Overview","Alapnézet":"Base view",
 "HASZNÁLATBAN":"IN USE",
 "{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.":"{i:brake} Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.",
 "{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.",
