@@ -66,32 +66,32 @@
  "dir": "ltr",
  "screenshots": [
   {
-   "src": "play/screens/s1.png",
+   "src": "play/screens/s1.jpg",
    "sizes": "1080x1920",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "narrow",
    "label": "Fúrás a Föld rétegein át"
   },
   {
-   "src": "play/screens/s2.png",
+   "src": "play/screens/s2.jpg",
    "sizes": "1080x1920",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Depó: tartályok, vonat, kikötő"
+   "label": "Indulás a kilövőállásról"
   },
   {
-   "src": "play/screens/s3.png",
+   "src": "play/screens/s3.jpg",
    "sizes": "1080x1920",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Fejlesztések"
+   "label": "Depó, öntöde és tehervonat"
   },
   {
-   "src": "play/screens/s4.png",
+   "src": "play/screens/s4.jpg",
    "sizes": "1080x1920",
-   "type": "image/png",
+   "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Dicsőségfal – relikviák"
+   "label": "A gép fejlesztése a műszaki rajzon"
   }
  ]
 }
