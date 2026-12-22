@@ -142,7 +142,7 @@ function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLin
  if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}
  yard(c,t,ls);office(c,t,lit);rail(c,t,PH);if(W.HYARD)HYARD.crossing(c,t,KIT);workshop(c,t,lit);beltFrame(c,t,lb);if(W.HYARD)HYARD.gallery(c,t,KIT);
  if(!PXM)for(let i=0;i<t.LAMPS.length;i++)lampPost(c,t.LAMPS[i][0],t.LAMPS[i][1]);
- if(G)G.props(c,t,KIT);if(W.HSHED)HSHED.static(c,t,KIT);if(W.HFDRY)HFDRY.static(c,t,KIT);/* v7.31: a Műhely ürítőkapuja, öntöde */if(PXM){tower(c,t);return}/* v7.31: a gép képkockánként rajzolódik (tolat) */for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
+ if(G)G.props(c,t,KIT);if(W.HSHED)HSHED.static(c,t,KIT);if(W.HFDRY)HFDRY.static(c,t,KIT);if(W.HTAP)HTAP.static(c,t,KIT,ls);/* v7.31: csapolás – az olvasztó a Depó szintjével nő *//* v7.31: a Műhely ürítőkapuja, öntöde */if(PXM){tower(c,t);return}/* v7.31: a gép képkockánként rajzolódik (tolat) */for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
 // ---- mozgó elemek ----
 function puff(c,t,x,y,z,ph,k,i){const q=(ph+k/5+i*.37)%1;P(x,y,z+q*4);c.globalAlpha=t.STEAM_A*(1-q)*(q<.1?q/.1:1);c.fillStyle=t.STEAM;c.beginPath();c.arc(PX-q*s*1.5,PY,s*(.4+q*1.4),0,7);c.fill()}
 function ore(c,t,T,lb,sp){if(sp<.03)return;const b=t.BELT,n=lb>=3?2:1,len=b[2]-b[0],ph=DG.bph*(.6+lb*.15)*4;c.globalAlpha=Math.min(1,sp*1.6);
@@ -269,7 +269,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   emN=emS;const c=B.getContext('2d');if(!c)return;c.globalAlpha=1;c.globalCompositeOperation='source-over';if(PXM)c.clearRect(0,0,bw,bh);else c.drawImage(HD.L1,0,0);
   // v7.31: a gép tolatása és ürítése (DOCK), a Műhely ürítőkapujának mozgó részei, a gép, az öntöde
   if(W.DOCK){DOCK.step(dt,job);MOX=DOCK.off()}else MOX=W.DOCKDATA?DOCKDATA.REST_DX:0;
-  {const m=t.MACH;if(W.HSHED)HSHED.dyn(c,t,KIT,tt,m,m[0]+MOX,W.DOCK?DOCK.door:0,W.DOCK?DOCK.dump:0,W.DOCK?DOCK.gate:0);if(!PXM)machine(c,t);if(W.HFDRY)HFDRY.dyn(c,t,KIT,tt)}
+  {const m=t.MACH;if(W.HSHED)HSHED.dyn(c,t,KIT,tt,m,m[0]+MOX,W.DOCK?DOCK.door:0,W.DOCK?DOCK.dump:0,W.DOCK?DOCK.gate:0);if(!PXM)machine(c,t);if(W.HFDRY)HFDRY.dyn(c,t,KIT,tt);if(W.HTAP)HTAP.dyn(c,t,KIT,tt,ls,PXM,dk)}
   // szalag, munkások, gőz
   // v6.04: szórt anyag – színek (ritkán), daru-ciklus, halom, rögök a szalagon
   const home=!(T&&T.away),capV=Math.max(1e-6,+DEP.val('v')||0),stk=Math.max(0,+DEP.stock()||0);
@@ -289,7 +289,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HLOCO&&t.LOCOT)HLOCO.fx(c,t,KIT);
   jib(c,t);if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]>=t.RAIL_X)tree(c,q[0],q[1],i)}
   // v7.0 (7b): Pixi-mód – a Pixi-kép (mozdulatlan réteg + nagy mozgó elemek), fölé a C2D puffer; a színezés és a fények a kész képre
-  let Z=c;if(PXM){ST.mo=MOX;ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;
+  let Z=c;if(PXM){ST.mo=MOX;ST.dk=dk;ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;
    if(!HB){ST.pr=0;ST.ph=0}if(GDEP.frame(x)){x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true;x.setTransform(n,0,0,n,0,0);Z=x}else{GDEP.bad='frame';x.setTransform(1,0,0,1,0,0);x.fillStyle=t.BG;x.fillRect(0,0,cv.width,cv.height);x.drawImage(B,0,0,bw*n,bh*n);x.setTransform(n,0,0,n,0,0);Z=x}}
   // éjszaka: sötétítés, majd lámpa- és ablakfény
   // nappal: meleg, aranyos tónus (a látványterv „délutáni” fénye); éjjel: holdfény – a színek kékesek lesznek, de telítettek maradnak
@@ -298,13 +298,13 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   Z.globalCompositeOperation='source-over';Z.globalAlpha=1;
   if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*lg)/* v7.31: a „cg” nem létezett – éjjel Pixi-módban hibát dobott, és a régi felülnézet ugrott be (Straszi telefonja) */}
    for(let i=0;i<emN;i++){const o=i*4;glow(Z,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
-   if(W.HFDRY)HFDRY.lights(glow,Z,a);const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
+   if(W.HFDRY)HFDRY.lights(glow,Z,a);if(W.HTAP)HTAP.lit(Z,KIT,glow,a);/* v7.31: az izzó fém éjjel is a saját színével */const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra (Pixi-módban már rajta van)
   x.setTransform(1,0,0,1,0,0);if(!PXM){x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true}x.setTransform(d,0,0,d,0,0);
   // táblák, jelvények, kattintható területek (CSS-képpontban)
   DX.hits.length=0;hpN=0;const kk=k,ws=t.WS,of=t.OF,yd=t.YARD,bt=t.BELT;
   css(ws[0]+ws[2],ws[1]+ws[3]*.5,ws[4]+1.4,kk);sign(x,L('Műhely','Workshop'),PX,PY);css(of[0]+of[2],of[1]+4.5,of[4]+.4,kk);sign(x,L('Iroda','Office'),PX,PY);
-  {const DK=W.DOCKDATA;if(DK){const ws=t.WS,wg=DK.WGATE,fd=DK.FDRY;css(ws[0]+ws[2]+.4,ws[1]+wg[0]-.6,1.2,kk);/* a kapu bal oldalán, alacsonyan (ne fedje a „Műhely” táblát) */sign(x,L('Ürítő','Unloading'),PX,PY);css(fd[0]+fd[2],fd[1]+fd[3]*.5,fd[4]+1.8,kk);sign(x,L('Öntöde','Foundry'),PX,PY)}}
+  {const DK=W.DOCKDATA;if(DK){const ws=t.WS,wg=DK.WGATE,fd=DK.FDRY;css(ws[0]+ws[2]+.4,ws[1]+wg[0]-.6,1.2,kk);/* a kapu bal oldalán, alacsonyan (ne fedje a „Műhely” táblát) */sign(x,L('Ürítő','Unloading'),PX,PY);css(fd[0]+fd[2],fd[1]+fd[3]*.5,fd[4]+1.8,kk);sign(x,W.HTAP&&HTAP.tapping()?L('Öntöde · csapolás','Foundry · tapping'):L('Öntöde','Foundry'),PX,PY)}}
   // konténerudvar: a négy sarok vetületének befoglaló téglalapja
   css(yd[0],yd[1]+yd[3],0,kk);const sL=PX;css(yd[0]+yd[2],yd[1],0,kk);const sR=PX;css(yd[0],yd[1],8,kk);const sT=PY;css(yd[0]+yd[2],yd[1]+yd[3],0,kk);const sB=PY;
   hit('s',sL,sT,sR-sL,sB-sT,0);css(yd[0]+yd[2]*.5,yd[1]+yd[3]*.5,8.5,kk);badge(x,'s',PX,Math.max(12,PY),tt);

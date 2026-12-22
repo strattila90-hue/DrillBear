@@ -38,4 +38,15 @@ t('zero-GC: a csapolás logikája képkockánként nem foglal; bekötés: data/t
  for(const k of['at','age','temp','crust','crack','col','slag','layout','fill','active','spark','smoke'])noGC(T[k],'TAP.'+k);
  const h=rd('index.html'),sw=rd('sw.js');let last=-1;for(const f of['data/tapping.js','core/physics/tapping.js']){const i=h.indexOf('src="'+f+'"');ok(i>last,f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}
  ok(last<h.indexOf('src="js/depotdock.js"'),'a depó-logika előtt');ok(g.sb.MODS.includes('tapping'))});
+t('rajz: a csapolás minden fázisban és szinten hibátlanul rajzolódik; a felirat csapoláskor „Öntöde · csapolás” (EN: „Foundry · tapping”)',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;
+ for(const l of[0,2,4,6]){S.bd={s:l,b:l,v:l,m:l};for(let i=0;i<8;i++){sb.DG.t=sb.TAP.CYC*(3+i/8);eq(g.frames(2,100).length,0,'szint '+l+', '+i)}}ok(!sb.DG.err,sb.DG.err);ok(!sb.HDEP.err,sb.HDEP.err);
+ const d=rd('js/hd2ddepot.js');ok(/HTAP\.tapping\(\)\?L\('Öntöde · csapolás','Foundry · tapping'\)/.test(d));ok(/HTAP\.static\(c,t,KIT,ls\)/.test(d)&&/HTAP\.dyn\(c,t,KIT,tt,ls,PXM,dk\)/.test(d)&&/HTAP\.lit\(Z,KIT,glow,a\)/.test(d));
+ sb.TAP.at(sb.TAPDATA.PH_S[0]+1);ok(sb.HTAP.tapping());sb.TAP.at(sb.TAP.CYC-.1);ok(!sb.HTAP.tapping())});
+t('Pixi-készlet: a szikrák, a füst és a fények egyszer jönnek létre (a színpad felépítésekor), képkockánként nem foglal; a C2D-rajz sem; „kevesebb mozgás” mellett nincs hőremegés',()=>{const g=boot(),sb=g.sb,D=sb.TAPDATA;
+ const f=rd('js/gfxtap.js'),gd=rd('js/gfxdepot.js');ok(/GTAP\.build\(P,S\)/.test(gd)&&/GTAP\.frame\(s,ox,oy,Q\)/.test(gd),'bekötve a depó-színpadba');
+ const b=f.slice(f.indexOf('build(P,S){'),f.indexOf('frame(s,ox,oy,Q){'));ok(/D\.SPARKS/.test(b)&&/D\.SMOKE/.test(b)&&/D\.LIGHTS/.test(b)&&/BLEND_MODES/.test(b),'készlet a build-ben');
+ noGC(sb.GTAP.frame,'GTAP.frame');for(const k of['geo','front','level','dyn','c2dFx','lit','tapping'])noGC(sb.HTAP[k],'HTAP.'+k);
+ ok(/NAT\.reduced\(\)/.test(String(sb.HTAP.dyn))&&/if\(!rm&&fl>\.05\)/.test(String(sb.HTAP.dyn)),'hőremegés: kevesebb mozgás');
+ const h=rd('index.html'),sw=rd('sw.js');for(const x of['js/hd2dtap.js','js/gfxtap.js']){ok(h.includes('src="'+x+'"')&&sw.includes("'"+x+"'"),x);ok(h.indexOf('src="'+x+'"')<h.indexOf('src="js/hd2ddepot.js"'),'a depó előtt: '+x)}
+ ok(sb.MODS.includes('hd2dtap')&&sb.MODS.includes('gfxtap'))});
 };

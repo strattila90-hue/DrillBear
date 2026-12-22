@@ -22,7 +22,7 @@ const now=()=>Date.now();
 const pn=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};// a sütés ideje (diagnosztika: GDEP.bms ms, GDEP.bat időpont)
 // a C2D depó képkockánként ide írja a kamera és a mozgó elemek számait (js/hd2ddepot.js), előre lefoglalva
 const PF=new Float32Array(12);// az üzem három lenyomata (sütéskor), előre lefoglalva
-const ST={mo:0,s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0};
+const ST={mo:0,dk:0,s:1,ox:0,oy:0,w:0,h:0,tt:0,yN:0,LL:9,N:0,WL:6.5,wt:0,lm:0,mv:0,pr:0,ph:0,bp:0,lb:0,ls:0,lit:0};
 const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:0,drew:false,st:{bake:0,frame:0,rel:0,hold:0,fb:0},bms:0,bat:0,seen:false,h0:0,pre:0,ST,
  bk:{S:0,ox:0,oy:0,w:0,h:0,key:-1},
  // ---- betöltés (egyszer, a depó első megnyitásakor) ----
@@ -102,6 +102,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   GDEP.wa=[];GDEP.ww=[];const WG=D.WAGON;GDEP.wtx=[WG[0]?GDEP.sub('wagon',WG[0][0],WG[0][1],WG[0][2],WG[0][3]):null,WG[1]?GDEP.sub('wagon',WG[1][0],WG[1][1],WG[1][2],WG[1][3]):null];
   for(let i=0;i<5;i++){const s=new P.Sprite(P.Texture.EMPTY);s.anchor.set(0,1);S.addChild(s);GDEP.wa.push(s);for(let j=0;j<D.WAG_WHEELS.length>>1;j++)GDEP.ww.push(wc())}
   for(let i=0;i<GDEP.trR.length;i++)S.addChild(GDEP.trR[i]);
+  if(W.GTAP)GTAP.build(P,S);// v7.31: csapolás – szikra-, füst- és fénykészlet (egyszer)
   GDEP.bk.key=-1;GDEP.built=true;return true},
  // a vetítés (képpont): X = ox + (x−y)·s, Y = oy + (x+y)·s/2 − z·s
  X(x,y,s,ox){return ox+(x-y)*s},Y(x,y,z,s,oy){return oy+(x+y)*s*.5-z*s},
@@ -173,6 +174,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
     for(let j=0;j<nw;j++){const c=GDEP.ww[i*nw+j];if(!on){c.visible=false;continue}const r=WW[j*2+1];GDEP.whl(c,xw,y+WW[j*2]*l,r,st?0:-Q.yN/Math.max(.1,r),s,ox,oy)}
     if(!on)continue;sp.texture=tx;sp.tint=wt===0?0xffffff:D.WAG_TINT[wt];GDEP.foot(sp,t.RAIL_X-1.3,y,D.WAGON_W,l,s,ox,oy,s*(l+D.WAGON_W)/Math.max(1,tx.width))}}
   for(let i=0;i<GDEP.trR.length;i++){const q=GDEP.trR[i];GDEP.up(q,q._x,q._y,q._h,s,ox,oy)}
+  if(W.GTAP)GTAP.frame(s,ox,oy,Q);
   // render a közös rendererrel a depó méretében, majd a vászonra
   const cw=x.canvas.width|0,ch=x.canvas.height|0;if(cw<2||ch<2)return false;G.size(cw,ch);G.app.renderer.render(GDEP.stage);G.frames++;
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle=t.BG;x.fillRect(0,0,cw,ch);x.imageSmoothingEnabled=true;x.drawImage(G.view,0,0,cw,ch,0,0,cw,ch);

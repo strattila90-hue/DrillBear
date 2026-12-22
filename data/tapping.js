@@ -14,7 +14,7 @@ W.TAPDATA=F({
  // ---- hőmérséklet (°C) és hűlés (Newton: T = T_k + (T0 − T_k)·e^(−kor/τ)) ----
  T_TAP_C:1480,           // csapolási hőmérséklet
  T_AMB_C:20,             // környezet
- TAU_CORE_S:120,         // a folyam magjának időállandója
+ TAU_CORE_S:40,          // a folyam magjának időállandója (a csatornában maradt vékony réteg gyorsan hűl)
  TAU_EDGE_S:16,          // a szélének (a bélés és a levegő hűti)
  TAU_CRUST_S:7,          // a felszín kérgesedése (0 -> 1 borítottság)
  CRACK_K:.55,            // a kéreg repedései ennyire közelítik a mag hőjét (0: kéreg, 1: mag)
@@ -41,7 +41,7 @@ W.TAPDATA=F({
  SPARK_LIFE_S:F([.45,1.1]),
  SMOKE_LIFE_S:4.2,SMOKE_RISE_MS:.8,SMOKE_R:F([.35,1.6]),
  LIGHT_R:F([4.5,6.5,4]), // fényfoltok sugara (m): nyílás, csatorna közepe, üst
- LIGHT_A:F([.22,.7]),    // a fény erőssége nappal / éjjel (teljes folyásnál)
+ LIGHT_A:F([.22,.55]),   // a fény erőssége nappal (a sötétítés előtt) / éjjel (utána, 'lighter'), teljes folyásnál
  LOW_Q_K:.5,             // gyenge Auto minőségnél a részecskék ennyiede
  SPARK_C:F(['#fff2c0','#ffc850','#ff8a2a']),SMOKE_C:'#8a8078',LIGHT_C:'#ffb050'
 });
