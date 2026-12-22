@@ -28,5 +28,11 @@ t('a HAZA és a megálló azonnal megy, a megálló törli a várakozó indítá
  H.reset();H.pend='';eq(H.want('R'),false,'bent: azonnal');H=out(g);H.seen=-1e12;eq(H.want('R'),false,'nem látszik: azonnal');
  const ix=rd('js/hatch.js');ok(/H\.wrap=\(\)=>\{if\(H\.wr\|\|typeof W\.go!=='function'\)return;const g0=W\.go;W\.go=function\(s\)\{if\(H\.want\(s\)\)return;return g0\.apply\(this,arguments\)\};H\.wr=1\}/.test(ix),'go() burkolás');
  ok(/world\(V\)\{if\(!H\.on\(\)\)return;if\(!H\.wr\)H\.wrap\(\)/.test(ix))});
+t('sérülés és szonda: a go() burkolása az első képkockánál életbe lép; robbanás alatt minden irányparancs áll, szonda alatt csak a megálló megy',()=>{
+ const g=boot(),vm=require('vm'),sb=g.sb,S=g.T.S,run=c=>vm.runInContext(c,sb);S.fuel=1e6;S.st='idle';for(const O of[sb.DMG,sb.SP]){ok(typeof O.wrap==='function');O.wrap();eq(O.wr,1);const f=sb.go;O.wrap();ok(sb.go===f,'csak egyszer')}
+ sb.DMG.B={t:0};run("go('D')");eq(S.st,'idle','robbanás: tiltva');sb.DMG.B=null;
+ sb.SP.A={t:0};run("go('D')");eq(S.st,'idle','szonda: tiltva');S.st='D';run("go('idle')");eq(S.st,'idle','szonda: a megálló megy');sb.SP.A=null;
+ run("go('D')");eq(S.st,'D','szabad: indul');run("go('idle')");
+ for(const[f,O]of[['js/damage.js','DMG'],['js/sensor.js','SP']]){const src=rd(f);ok(src.includes("on('frame',dt=>{if(!"+O+".wr)"+O+".wrap();"),f);ok(!/^if\(typeof W\.go==='function'\)/m.test(src),f+': nincs betöltéskori burkolás')}});
 t('verzió: VER 7.30, drillup-v256',()=>{ok(/VER='7\.30'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v256'"))});
 };

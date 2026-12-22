@@ -166,6 +166,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
 const clamp01=v=>cl(v,0,1);
 W.DMG=DMG;
 // a gombok nem működnek, amíg a robbanás zajlik
-if(typeof W.go==='function'){const g0=W.go;W.go=function(s){if(DMG.busy())return;return g0.apply(this,arguments)}}
-if(W.on){on('frame',dt=>{try{DMG.step(Math.min(dt,.1))}catch(e){DBG.err='damage: '+(e.message||e)}});on('world.back',V=>DMG.world(V));on('hud',V=>DMG.hud(V))}
+/* v7.30: a go() az index.html fő szkriptjében születik, e fájl után – a burkolás az első képkockánál történik (korábban sosem lépett életbe) */
+DMG.wrap=()=>{if(DMG.wr||typeof W.go!=='function')return;const g0=W.go;W.go=function(s){if(DMG.busy())return;return g0.apply(this,arguments)};DMG.wr=1};
+if(W.on){on('frame',dt=>{if(!DMG.wr)DMG.wrap();try{DMG.step(Math.min(dt,.1))}catch(e){DBG.err='damage: '+(e.message||e)}});on('world.back',V=>DMG.world(V));on('hud',V=>DMG.hud(V))}
 })(window);

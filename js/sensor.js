@@ -58,6 +58,7 @@ const SP={A:null,fin:null,P:[],bt:0,
    const ph=((V.ts/2600)+i*.31)%1;x.save();x.strokeStyle=`rgba(62,224,138,${.35*(1-ph)})`;x.lineWidth=1.4;x.beginPath();x.arc(sx,sy-PL*K*.5,ph*K*2.6,0,7);x.stroke();x.restore()}}
 };
 W.SP=SP;
-if(typeof W.go==='function'){const g0=W.go;W.go=function(s){if(SP.busy()&&s!=='idle')return;return g0.apply(this,arguments)}}
-if(W.on){on('frame',dt=>{try{SP.step(Math.min(dt,.1))}catch(e){DBG.err='sensor: '+(e.message||e)}});on('world.back',V=>SP.world(V))}
+/* v7.30: a go() az index.html fő szkriptjében születik, e fájl után – a burkolás az első képkockánál történik (korábban sosem lépett életbe) */
+SP.wrap=()=>{if(SP.wr||typeof W.go!=='function')return;const g0=W.go;W.go=function(s){if(SP.busy()&&s!=='idle')return;return g0.apply(this,arguments)};SP.wr=1};
+if(W.on){on('frame',dt=>{if(!SP.wr)SP.wrap();try{SP.step(Math.min(dt,.1))}catch(e){DBG.err='sensor: '+(e.message||e)}});on('world.back',V=>SP.world(V))}
 })(window);
