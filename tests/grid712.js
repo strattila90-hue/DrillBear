@@ -68,7 +68,8 @@ t('ARC rács-ág: menet közben merőlegesen fél-U (R = 9) a következő csomó
 
 t('ARC rács-ág: menet közben visszafordulás teljes U (két negyedív, R = 9), függőlegesen a bázis felé; felszínről lefelé egyenes indulás; kikapcsolva a régi viselkedés',()=>{
  let g=ug({d:90}),T=g.T,S=T.S,A=g.sb.ARC;S.x=27;S.tn=[[27,0,27,90]];T.go('D');T.go('U');ok(!!A.pl);eq(A.pl.next,'U');eq(A.pl.tgt,'L','a bázis (x = 0) felé');eq(A.pl.R,9);
- until(g,()=>!A.pl,9000);eq(S.st,'U');near(S.x,9,.05,'2R-rel arrébb');onNode(S.depth,'d');
+ let endD=null;const af=A.after;A.after=d=>{const had=!!A.pl;af(d);if(had&&!A.pl&&endD===null)endD=S.depth};/* v7.26.2: az ív végpontja (utána a gép ugyanabban a képkockában tovább haladhat) */
+ until(g,()=>!A.pl,9000);eq(S.st,'U');near(S.x,9,.05,'2R-rel arrébb');onNode(endD,'d');
  g=boot();T=g.T;S=T.S;A=g.sb.ARC;g.engineOn();S.depth=0;S.x=-5;S.tr=[];S.fuel=900;S.set.grid=1;S.st='idle';T.go('R');g.frames(20,30);T.go('idle');T.go('D');ok(!A.pl,'felszínről egyenesen le');
  g=ug();T=g.T;S=T.S;A=g.sb.ARC;S.set.grid=0;S.set.arc=0;T.go('L');ok(!A.pl,'rács ki, ív ki: régi viselkedés')});
 

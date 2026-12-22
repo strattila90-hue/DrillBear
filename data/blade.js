@@ -54,6 +54,13 @@ W.LKDATA=F({
  REDRAW_S:.1,       // a kimart rajz legfeljebb ilyen sűrűn épül újra (forduló közben 10 Hz, utána soha)
  CYL_A_M:[-13.4,-10.6,-7.0,-4.2,-1.4], // az 5 henger helye a test mentén (az orrtól, m); a tetőoldalon a felépítmény alatt nem látszik
  FC_HYS:.05,        // v7.26.1: a gép arca (tükrözése) a húr ennyi vízszintes összetevőjénél vált
+ FACE_V_COS:.34,    // v7.26.2: ennél kisebb |cos(irány)| (függőlegestől ~20°-on belül) a gép nem vált tükrözést
+ POSE_CATCH_RAD_S:3, // v7.26.2: a húr-tájolás indulásakor a rajzolt szög maradék eltérése ennyi rad/s-mal fogy el (nincs rántás)
+ ARC_SMP_M:.5,       // v7.26.2: a kanyar-ív szabadságvizsgálatának mintavétele
+ ARC_SKIP_M:4,       // v7.26.2: a gép jelenlegi helyétől ennyi méteren belül nem számít az üreg (a saját, frissen fúrt vége: HW + oldalminta + ráhagyás)
+ ARC_SIDE_M:1.5,     // v7.26.2: a test két oldalán is vizsgál, a középvonaltól ennyire
+ ARC_DEFER_M:40,     // v7.26.2: legfeljebb ennyi méteren át halasztja a fordulót, utána a régi fordulás
+ ARC_RECHK_M:.5,     // v7.26.2: halasztás közben ennyi méterenként tervez újra
  BAR_W_M:1.0,        // v7.26.1: a penge rajzolt szélessége (a külső éltől befelé; behúzva a test élét takarja) – csak rajz
  CYL_IN_M:1.1,      // a hengerek tövének helye a test élétől befelé (m)
  END_N:6,           // a penge lekerekített végének pontjai

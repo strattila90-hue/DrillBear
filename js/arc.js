@@ -20,10 +20,13 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
  // a go() hívja: ha ívben kell fordulni, az első szakasz irányát adja vissza, különben null (a régi viselkedés)
  go(s){try{
   if(typeof S==='undefined'||!S)return null;
+  ARC._dk=ARC.df&&ARC.df.tgt===s?ARC.df:null;ARC.df=null;/* v7.26.2: halasztott forduló (régi akna az ív útjában) */
   if(s==='idle'||s==='H'||!VEC[s]){ARC.pl=null;return null}
   const pl=ARC.pl;
-  if(pl){if(s===pl.tgt)return pl.legs[pl.i][0];S.ahd=pl.legs[pl.i][0];ARC.pl=null}
-  const cur=ARC.dir();S.ahd=s;
+  ARC._cur=null;if(pl){if(s===pl.tgt)return pl.legs[pl.i][0];S.ahd=pl.legs[pl.i][0];ARC.pl=null;
+   /* v7.26.2: kanyar közbeni irányváltás – a gép tényleges iránya az ív haladásából jön, nem a lépcső pillanatnyi szakaszából */
+   const a1=pl.a1|0,fr=(pl.i-a1)/Math.max(1,pl.legs.length-a1);if(s===pl.cur&&fr<.5)return null;/* vissza az eredeti irányba: ív nélkül tovább */ARC._cur=fr<.5?pl.cur:pl.tgt}
+  const cur=ARC._cur||ARC.dir();ARC._cur=null;S.ahd=s;
   if(W.GRN&&GRN.on()&&W.GRID&&!ARC.on())return ARC.ggo(s,cur);/* a régi kísérleti ív (S.set.arc = 1) bekapcsolva elsőbbséget kap *//* v7.12: rácsos irányítás (fél-U, szűk ív, teljes U) */
   if(!ARC.on()||!cur||cur===s||ax(cur)===ax(s)||S.st==='H')return null;
   const dive=S.depth<=MINDEPTH;                                                       // felszínről lefelé: merülés ívben
@@ -33,6 +36,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   const legs=dive?ARC.legs(cur,s,ARC.RD,ARC.ND):ARC.legs(cur,s,ARC.R,ARC.N);let up=0;for(const l of legs)if(l[0]==='U')up+=l[1];
   if(up>0&&up>S.depth-1.5)return null;                                                     // a felszín közelében nincs hely az ívre
   if(dive&&W.EDG&&!EDG.arcOk(S.x,legs,cur))return null;                                  // v7.24 A2: a merülő ív sekély része a felszíni határon túlra érne – egyenes merülés
+  if(!ARC.clear(legs))return ARC.hold(s,cur);
   ARC.pl={legs,i:0,rem:legs[0][1],tgt:s,cur};
   if(!ARC.told){ARC.told=1;try{msg(dive?'{i:arc} A gép ívben merül a földbe – a hátulja nem emelkedik fel.':'{i:arc} Íves forduló: a gép '+ARC.R+' m sugarú ívben fúrja át magát a kanyaron – nem kell forgókamra.',true)}catch(e){}}
   return legs[0][0]}catch(e){if(W.DBG)DBG.err='arc: '+(e.message||e);ARC.pl=null;return null}},
@@ -51,13 +55,34 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   return ARC.gplan(cur,side,GRID.R(GRID.T_FULL),GRID.appr(S.x,S.depth,cur),s)},
  gplan(cur,s,R,ap,next){const e=GRID.eps(),legs=ap>e?[[cur,ap]]:[],q=ARC.legs(cur,s,R,ARC.N);for(let i=0;i<q.length;i++)legs.push(q[i]);
   let up=0;for(const l of legs)if(l[0]==='U')up+=l[1];if(up>0&&up>S.depth-1.5)return null;
+  if(!ARC.clear(legs))return ARC.hold(next||s,cur);
   ARC.pl={legs,i:0,rem:legs[0][1],tgt:s,cur,a1:ap>e?1:0,R,next:next||undefined};
   if(!ARC.gtold){ARC.gtold=1;try{msg(L(next?'{i:uturn} Visszafordulás: a gép teljes U-ívben ('+R+' m sugárral) fordul meg a kőzetben.':'{i:arc} Rácsos forduló: a gép '+R+' m sugarú ívben áll be az új irányba.',next?'{i:uturn} Turning back: the machine turns around in a full U-arc (radius '+R+' m) in the rock.':'{i:arc} Grid turn: the machine swings into the new direction on a '+R+' m arc.'),true)}catch(e){}}
   return legs[0][0]},
+ /* v7.26.2: az ív útja szabad-e – ha egy meglévő járat/akna üregén menne át (a középvonalon vagy a test két oldalán),
+    a forduló nem indul: a gép egyenesen továbbhalad, és ARC_RECHK_M méterenként újratervez (legfeljebb ARC_DEFER_M-en át).
+    Allokáció nélkül (csak a lépés-számlálók változnak). */
+ clear(legs){if(!W.NET||!NET.free||typeof S==='undefined')return true;const Q=W.LKDATA,st=Q?Q.ARC_SMP_M:.5,sk=Q?Q.ARC_SKIP_M:3,w=Q?Q.ARC_SIDE_M:1.5;
+  const x0=+S.x,d0=+S.depth;let x=x0,d=d0;if(!Number.isFinite(x)||!Number.isFinite(d))return true;
+  for(let i=0;i<legs.length;i++){const v=VEC[legs[i][0]],L=legs[i][1];if(!v||!(L>0))continue;
+   for(let u=0;u<L;u+=st){const xx=x+v[0]*u,dd=d+v[1]*u;if(dd<=MINDEPTH)continue;
+    if(ARC.hole(xx,dd,x0,d0,sk)||ARC.hole(xx-v[1]*w,dd+v[0]*w,x0,d0,sk)||ARC.hole(xx+v[1]*w,dd-v[0]*w,x0,d0,sk))return false}
+   x+=v[0]*L;d+=v[1]*L}
+  return true},
+ // egy mintapont üreg-e – a gép saját, friss vége (sk sugarú kör a jelenlegi helye körül) nem számít
+ hole(x,d,x0,d0,sk){const dx=x-x0,dy=d-d0;return dx*dx+dy*dy>=sk*sk&&NET.free(x,d)},
+ df:null,_dk:null,
+ hold(s,cur){const f=ARC._dk||{tgt:s,m:0,k:0,told:0};ARC.df=f;ARC._dk=null;
+  if(!f.told){f.told=1;try{msg(L('{i:arc} Régi akna a kanyar útjában: a gép előbb egyenesen továbbhalad, és utána fordul.','{i:arc} An old shaft lies across the turn: the machine first carries on straight, then turns.'),true)}catch(e){}}
+  return cur},
+ // a halasztott forduló újratervezése (az after() hívja lépésenként, amíg nincs ív)
+ retry(d){const f=ARC.df;if(!f||!(d>0)||typeof S==='undefined')return;f.m+=d;f.k+=d;const Q=W.LKDATA,mx=Q?Q.ARC_DEFER_M:40,rc=Q?Q.ARC_RECHK_M:.5;
+  if(f.m>mx){ARC.df=null;S.st=f.tgt;S.ahd=f.tgt;return}/* túl hosszú halasztás: a régi (ív nélküli) fordulás */
+  if(f.k<rc)return;f.k=0;const v=VEC[f.tgt];if(v&&W.NET&&NET.ahead&&NET.ahead(S.x,S.depth,v[0],v[1])>NET.hw+.1)return;/* még az akna üregében/fölött: tovább egyenesen */const r=ARC.go(f.tgt);if(ARC.df)return;S.st=r||f.tgt},
  // a step() a lépéshossz korlátozására hívja (egy szakasz végén megáll, hogy az ív pontos legyen)
  cap(d){const p=ARC.pl;return p?Math.min(d,Math.max(1e-6,p.rem)):(W.GRN?GRN.cap(d):d)},
  // egy megtett lépés után: szakasz-váltás
- after(d){const p=ARC.pl;if(!p){if(W.GRN&&d>0)GRN.after(d);return}if(!(d>0))return;p.rem-=d;/* v7.14: az ív első eleme a veremben (csak az ív saját, friss elemei tömörülnek – egyszer) */if(p.t0===undefined&&typeof S!=='undefined'&&Array.isArray(S.tr))p.t0=Math.max(0,S.tr.length-1);
+ after(d){const p=ARC.pl;if(!p){if(ARC.df){ARC.retry(d);return}if(W.GRN&&d>0)GRN.after(d);return}if(!(d>0))return;p.rem-=d;/* v7.14: az ív első eleme a veremben (csak az ív saját, friss elemei tömörülnek – egyszer) */if(p.t0===undefined&&typeof S!=='undefined'&&Array.isArray(S.tr))p.t0=Math.max(0,S.tr.length-1);
   if(p.rem<=1e-6){p.i++;if(p.i>=p.legs.length&&p.next){/* v5.98: U-kanyar – a második negyedív azonnal indul */const l2=ARC.legs(p.tgt,p.next,p.R||ARC.R,ARC.N);ARC.pl={legs:l2,i:0,rem:l2[0][1],tgt:p.next,cur:p.tgt,R:p.R,t0:p.t0};S.st=l2[0][0];S.ahd=p.next}else if(p.i>=p.legs.length){S.st=p.tgt;S.ahd=p.tgt;ARC.pl=null;/* v7.14: az ív apró lépcsői a visszaút-veremben tömörülnek */if(W.TPACK&&Array.isArray(S.tr))try{TPACK.tail(S.tr,0,p.t0)}catch(e){}ARC.hv=VEC[p.tgt].slice();ARC.hk=1}else{S.st=p.legs[p.i][0];p.rem=p.legs[p.i][1]}}},
  // a gép irányvektora (simított): az ív érintőjét közelíti
  upd(){if(typeof S==='undefined'||!S)return;const x=S.x,d=S.depth,pp=ARC.pp;ARC.pp=[x,d];

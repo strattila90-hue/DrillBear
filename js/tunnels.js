@@ -73,7 +73,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  /* v7.26.1: íves forduló közben (ARC.pl) a lépcsős ív lefelé lépése nem szabadesés: a gép a kanyar pályáján halad, a vízszintes járat alsó fele
     (a furat fél szélessége) nem üres tér alatta. Enélkül a vízszintesből lefelé forduló gép 2,2 m-t zuhant a járat aljára, és lecsúszott a pályáról.
     A barlangi gravitáció (CAVG) ettől független; a barlangban a lemezkar sem indul (js/blade.js) */
- arcHeld(){return !!(W.ARC&&ARC.pl&&!(W.CAV&&CAV.edge&&CAV.edge(S.x,S.depth)))},
+ arcHeld(){return !!(((W.ARC&&ARC.pl)||(W.LK&&LK.gx&&LK.pose()))&&!(W.CAV&&CAV.edge&&CAV.edge(S.x,S.depth)))},/* v7.26.2: a lemezkar húrja alatt (a gép még ferde) sem esik be – csak ha a teste már egyenes */
  // a mozgás irányában mennyi szabad tér van közvetlenül előtte (0 = kőzet: fúrni kell)
  ahead(x,d,dx,dd){const nx=x+dx*.05,nd=d+dd*.05;if(!NET.free(nx,nd))return 0;return .05+NET.reach(nx,nd,dx,dd)},
  // ---------- a megtett út beírása a visszaút-vermébe ----------
