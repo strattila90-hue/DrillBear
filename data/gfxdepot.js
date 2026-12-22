@@ -18,10 +18,10 @@ W.GDDATA=F({
  G_GRASS:0,G_DIRT:1,G_CONC:2,G_GRAVEL:3,
  BG_PAD:40,                    // a telken túli fű ennyi méterrel nyúlik túl minden irányban (a kamera széle)
  CONC:F([2,10,42,32]),         // betonudvar: x, y, szélesség, mélység (m)
- DIRT_X0:44,DIRT_X1_IN:2,      // földsáv: x-től a telek széle előtt ennyi méterig
+ DIRT_X0:44,DIRT_X1_IN:0,/* v7.31: a telek széléig (mellékvágány) */      // földsáv: x-től a telek széle előtt ennyi méterig
  GRASS_TINT:0xe6ffff,BG_TINT:0xb6e0f9,// a fű a telken (HDEP.GRASS[0]) és a telken túl (HDEP.BG) – a csempe átlagából számolt szorzó
  PAD_TINT:0xb4b0a8,            // a gép placca a betonnál sötétebb (szorzó tint)
- RAIL_PAD:.5,RAIL_EXT:F([-20,10]),// zúzottkő-ágy: a vágány két oldalán ennyivel szélesebb; y-ban a telken túl (eleje, vége)
+ RAIL_PAD:.5,RAIL_EXT:F([-60.5,60]),ROAD_TINT:0x5c5a56,/* v7.31: a bekötőút a telken túl (betoncsempe, aszfaltszürkére sötétítve) *//* v7.31: a kép teljes hosszán (GROUNDDATA.RAIL_Y) */// zúzottkő-ágy: a vágány két oldalán ennyivel szélesebb; y-ban a telken túl (eleje, vége)
  // a vágány a sütött területen kívül (a C2D rail() rajzát követi): talpfa-osztás, talpfa- és sínszélesség (m), a sín a tengelytől (a szélesség arányában)
  TIE_M:.9,TIE_W:.39,BAR_W:.16,BAR_OFF:.32,TRACK_PX:32,
  // ---- sütés (RenderTexture): a telek vetületének befoglalója, lépcsős léptékkel ----

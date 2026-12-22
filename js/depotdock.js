@@ -1,7 +1,7 @@
 /* DrillUp v7.31 – a depó új mozgásainak tiszta logikája (nincs DOM, Node alatt is fut; képkockánként nem foglal):
-   DOCK: kirakodáskor (DEP.job) a gép a pihenőhelyéről rátolat az ürítő színre, kinyitja a hátsó ajtót és üríti a rakományt,
-         a végén becsukja és visszaáll. Fázis: 0 pihen, 1 tolat, 2 a színnél (ajtó, ürítés), 3 visszaáll.
-         off(): a gép eltolása a dokkhelytől (m, +x) – pihenőben REST_DX, a színnél 0; sima (smoothstep) gyorsulás és lassulás.
+   DOCK: kirakodáskor (DEP.job) a gép a pihenőhelyéről tolatva a Műhely ürítőkapujához áll, kinyitja a hátsó ajtót és üríti a rakományt,
+         a végén becsukja és visszaáll. Fázis: 0 pihen, 1 tolat, 2 a kapunál (ajtó, ürítés), 3 visszaáll.
+         off(): a gép eltolása a dokkhelytől (m, +x) – pihenőben REST_DX, a kapunál 0; sima (smoothstep) gyorsulás és lassulás.
    FDRY: a vas-öntöde ciklusa a játékidőből (t, s): fázis (0 hevítés, 1 csapolás, 2 az üst a formák fölé, 3 öntés, 4 vissza),
          a fázison belüli haladás, az üst helye (y), és formánként az öntecs hője (1 frissen öntött … 0 kihűlt; −1 még üres). */
 (function(W){
@@ -11,18 +11,19 @@ const D=W.DOCKDATA;if(!D)return;
 const fin=(v,d)=>Number.isFinite(v)?v:d;
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const sm=u=>u*u*(3-2*u);
-const DOCK={ph:0,u:0,door:0,hold:0,dump:0,
+const DOCK={ph:0,u:0,door:0,hold:0,dump:0,gate:0,
  step(dt,job){dt=cl(fin(+dt,0),0,D.DT_MAX);job=!!job;const k=dt/Math.max(D.MOVE_S,1e-6),kd=dt/Math.max(D.DOOR_S,1e-6);
   if(DOCK.ph===0&&job)DOCK.ph=1;
   if(DOCK.ph===1){if(!job)DOCK.ph=3;else{DOCK.u+=k;if(DOCK.u>=1){DOCK.u=1;DOCK.ph=2;DOCK.hold=0}}}
   else if(DOCK.ph===2){DOCK.hold+=dt;const want=job||DOCK.hold<D.DUMP_MIN_S;
    if(want)DOCK.door=Math.min(1,DOCK.door+kd);else{DOCK.door=Math.max(0,DOCK.door-kd);if(DOCK.door<=0)DOCK.ph=3}}
   else if(DOCK.ph===3){if(job)DOCK.ph=1;else{DOCK.u-=k;if(DOCK.u<=0){DOCK.u=0;DOCK.ph=0}}}
-  DOCK.u=cl(fin(DOCK.u,0),0,1);DOCK.door=cl(fin(DOCK.door,0),0,1);
+  {const g=dt/Math.max(D.GATE_S,1e-6);DOCK.gate=DOCK.ph===1||DOCK.ph===2?DOCK.gate+g:DOCK.gate-g}// a Műhely redőnykapuja: tolatáskor felhúzzák, visszaálláskor leengedik
+  DOCK.u=cl(fin(DOCK.u,0),0,1);DOCK.door=cl(fin(DOCK.door,0),0,1);DOCK.gate=cl(fin(DOCK.gate,0),0,1);
   DOCK.dump=DOCK.ph===2&&DOCK.door>=.95&&(job||DOCK.hold<D.DUMP_MIN_S)?1:0},
  off(){return D.REST_DX*(1-sm(cl(fin(DOCK.u,0),0,1)))},
  moving(){return DOCK.ph===1||DOCK.ph===3},
- reset(){DOCK.ph=0;DOCK.u=0;DOCK.door=0;DOCK.hold=0;DOCK.dump=0}
+ reset(){DOCK.ph=0;DOCK.u=0;DOCK.door=0;DOCK.hold=0;DOCK.dump=0;DOCK.gate=0}
 };
 // az öntöde ciklusa: az eredmények ide íródnak (nincs visszaadott objektum)
 const FDRY={p:0,k:0,n:0,y:0,tilt:0,full:0,pour:-1,

@@ -62,6 +62,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   const b=GDEP.bstage=new P.Container(),bw=GDEP.bw=new P.Container();b.addChild(bw);
   const C=D.CONC,p=t.PAD;GDEP.gt=[[GDEP.tile(P,gc[0],D.GRASS_TINT),0,0,t.PW,t.PH],[GDEP.tile(P,gc[2]),C[0],C[1],C[2],C[3]],[GDEP.tile(P,gc[2],D.PAD_TINT),p[0],p[1],p[2],p[3]],[GDEP.tile(P,gc[1]),D.DIRT_X0,0,t.PW-D.DIRT_X1_IN-D.DIRT_X0,t.PH],
    [GDEP.tile(P,gc[3]),t.RAIL_X-t.RAIL_W/2-D.RAIL_PAD,D.BAKE_Y[0],t.RAIL_W+2*D.RAIL_PAD,t.PH+D.BAKE_Y[1]-D.BAKE_Y[0]]];
+  {const X2=W.GROUNDDATA?W.GROUNDDATA.RAIL_X2:0;if(X2>0)GDEP.gt.push([GDEP.tile(P,gc[3]),X2-t.RAIL_W/2-D.RAIL_PAD,D.BAKE_Y[0],t.RAIL_W+2*D.RAIL_PAD,t.PH+D.BAKE_Y[1]-D.BAKE_Y[0]])}// v7.31: a mellékvágány ágya
   for(let i=0;i<GDEP.gt.length;i++){const q=GDEP.gt[i],s=q[0];s.position.set(q[1],q[2]);s.width=q[3];s.height=q[4];s.tilePosition.set(-q[1],-q[2]);bw.addChild(s)}
   const pine=GDEP.T.pine,tree=GDEP.sub('props',D.TREE[0],D.TREE[1],D.TREE[2],D.TREE[3]);GDEP.trB=[];GDEP.trF=[];GDEP.trR=[];
   for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i],s=new P.Sprite(i%2===0?pine:tree);s.anchor.set(.5,1);s._h=i%2===0?D.PINE_H:D.TREE_H;s._x=q[0];s._y=q[1];(q[0]>=t.RAIL_X?GDEP.trR:q[0]+q[1]<34?GDEP.trB:GDEP.trF).push(s)}
@@ -72,15 +73,16 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
   for(let i=0;i<3;i++){GDEP.pl[i].anchor.set(0,1);b.addChild(GDEP.pl[i])}
   const CR=D.CRATE;GDEP.cr=[new P.Sprite(GDEP.sub('crate',CR.crates[0],CR.crates[1],CR.crates[2],CR.crates[3])),new P.Sprite(GDEP.sub('crate',CR.barrels[0],CR.barrels[1],CR.barrels[2],CR.barrels[3]))];
   for(let i=0;i<2;i++){GDEP.cr[i].anchor.set(0,1);b.addChild(GDEP.cr[i])}
-  GDEP.mach=new P.Sprite(GDEP.sub('mach',D.MACH[0],D.MACH[1],D.MACH[2],D.MACH[3]));GDEP.mach.anchor.set(0,1);// v7.31: a gép a képkockánkénti színpadon (tolat az ürítő színhez)
+  GDEP.mach=new P.Sprite(GDEP.sub('mach',D.MACH[0],D.MACH[1],D.MACH[2],D.MACH[3]));GDEP.mach.anchor.set(0,1);// v7.31: a gép a képkockánkénti színpadon (tolat a Műhely ürítőkapujához)
   for(let i=0;i<GDEP.trF.length;i++)b.addChild(GDEP.trF[i]);
   // -- képkockánkénti színpad --
   const S=GDEP.stage=new P.Container(),sw=GDEP.sw=new P.Container();S.addChild(sw);
   GDEP.bg=GDEP.tile(P,gc[0],D.BG_TINT);const bp=D.BG_PAD;GDEP.bg.position.set(-bp,-bp);GDEP.bg.width=t.PW+2*bp;GDEP.bg.height=t.PH+2*bp;GDEP.bg.tilePosition.set(bp,bp);sw.addChild(GDEP.bg);
   GDEP.rail=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail);// a zúzottkő-ágy a sütött terület előtt és mögött (a vágány a telken túl is fut)
-  GDEP.rail2=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail2);
-  GDEP.rpl=new P.Container();S.addChild(GDEP.rpl);if(GDEP.tk)GDEP.tk.destroy(true);const tk=GDEP.tk=GDEP.track(P,t);GDEP.tr1=new P.TilingSprite(tk,1,1);GDEP.tr2=new P.TilingSprite(tk,1,1);
-  for(const q of [GDEP.tr1,GDEP.tr2]){q.tileScale.set(1/D.TRACK_PX,D.TIE_M/D.TRACK_PX);GDEP.rpl.addChild(q)}
+  GDEP.rail2=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail2);GDEP.rail3=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail3);GDEP.rail4=GDEP.tile(P,gc[3]);sw.addChild(GDEP.rail4);// v7.31: a mellékvágány ágya
+  GDEP.road=GDEP.tile(P,gc[2],D.ROAD_TINT);sw.addChild(GDEP.road);// v7.31: a bekötőút a telken túl
+  GDEP.rpl=new P.Container();S.addChild(GDEP.rpl);if(GDEP.tk)GDEP.tk.destroy(true);const tk=GDEP.tk=GDEP.track(P,t);GDEP.tr1=new P.TilingSprite(tk,1,1);GDEP.tr2=new P.TilingSprite(tk,1,1);GDEP.tr3=new P.TilingSprite(tk,1,1);GDEP.tr4=new P.TilingSprite(tk,1,1);
+  for(const q of [GDEP.tr1,GDEP.tr2,GDEP.tr3,GDEP.tr4]){q.tileScale.set(1/D.TRACK_PX,D.TIE_M/D.TRACK_PX);GDEP.rpl.addChild(q)}
   GDEP.rt=null;GDEP.bspr=new P.Sprite(P.Texture.EMPTY);S.addChild(GDEP.bspr);S.addChild(GDEP.mach);
   GDEP.pile=new P.Sprite(GDEP.sub('pile',D.PILE[0],D.PILE[1],D.PILE[2],D.PILE[3]));GDEP.pile.anchor.set(.5,1);S.addChild(GDEP.pile);
   // a szalag: síkbeli konténer (a szalag magasságában), két sor
@@ -143,9 +145,14 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
    // talpfák és sínek ugyanott (a talpfa közepe e[0] + k·TIE_M-nél, mint a C2D-ben)
    const tx=t.RAIL_X-t.RAIL_W/2,T1=GDEP.tr1,T2=GDEP.tr2,o=e[0]-D.TIE_M/2;GDEP.plane(GDEP.rpl,s,ox,oy,.05);
    T1.position.set(tx,e[0]);T1.width=t.RAIL_W;T1.height=r1.height;T1.tilePosition.set(0,o-e[0]);
-   T2.position.set(tx,y2);T2.width=t.RAIL_W;T2.height=r2.height;T2.tilePosition.set(0,o-y2)}
+   T2.position.set(tx,y2);T2.width=t.RAIL_W;T2.height=r2.height;T2.tilePosition.set(0,o-y2);
+   // v7.31: a mellékvágány és a bekötőút a telken túl (GROUNDDATA)
+   const GD=W.GROUNDDATA,X2=GD?GD.RAIL_X2:0,r3=GDEP.rail3,r4=GDEP.rail4,T3=GDEP.tr3,T4=GDEP.tr4,on=X2>0;r3.visible=r4.visible=T3.visible=T4.visible=GDEP.road.visible=on;
+   if(on){const rx2=X2-t.RAIL_W/2-D.RAIL_PAD,tx2=X2-t.RAIL_W/2;r3.position.set(rx2,e[0]);r3.width=rw;r3.height=r1.height;r3.tilePosition.set(-rx2,-e[0]);r4.position.set(rx2,y2);r4.width=rw;r4.height=r2.height;r4.tilePosition.set(-rx2,-y2);
+    T3.position.set(tx2,e[0]);T3.width=t.RAIL_W;T3.height=r1.height;T3.tilePosition.set(0,o-e[0]);T4.position.set(tx2,y2);T4.width=t.RAIL_W;T4.height=r2.height;T4.tilePosition.set(0,o-y2);
+    const R=GD.ROAD,rd=GDEP.road;rd.position.set(t.PW,R[1]);rd.width=R[2]-t.PW;rd.height=R[3];rd.tilePosition.set(-t.PW,-R[1])}}
   const k=s/D.PPM;
-  // v7.31: a gép a dokkhelytől Q.mo méterre (tolatás az ürítő színhez)
+  // v7.31: a gép a dokkhelytől Q.mo méterre (tolatás a Műhely ürítőkapujához)
   {const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2,mo=Number.isFinite(Q.mo)?Q.mo:0;GDEP.foot(GDEP.mach,m[0]+mo+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,s,ox,oy,k*mk)}
   // halom
   {const p=GDEP.pile,r=Q.pr,hh=Q.ph,P0=t.PILE;if(r>.05){const rx=r*s*1.414,ry=rx*.5,c=D.PILE;p.visible=true;p.position.set(ox+(P0[0]-P0[1])*s,oy+(P0[0]+P0[1])*s*.5+ry);p.scale.set(rx*2/c[2],(ry+hh*s)/c[3])}else p.visible=false}

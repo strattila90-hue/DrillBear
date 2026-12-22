@@ -1,45 +1,47 @@
-/* DrillUp v7.31 – a depó ürítő színe és adagolószalagja (Straszi: „a gép tolatva ráálljon az épületre, és látszódjon, hogy kiürítik az anyagot”).
-   static: a szín (hátfal, oldalfal, oszlopok, tető, veszélycsíkos homlokgerenda), alatta a garat, onnan a csatorna és az adagolószalag
-           a műhely és a placc között a meglévő feladó garatig (a főszalag elejéig) – a mozdulatlan, gyorsítótárazott rétegbe kerül.
-   dyn:    ércrögök az adagolószalagon (a szalag fázisával), kirakodáskor a gép nyitott hátsó ajtaja és a garatba hulló rakomány porral.
-   A gép helyét és az ajtót a DOCK (js/depotdock.js) adja; a rajzeszközök és a vetítés a js/hd2ddepot.js-ből (K). Képkockánként nem foglal. */
+/* DrillUp v7.31 – a Műhely ürítőkapuja (Straszi: „a fúrógép tolatva álljon rá a fő épületre, és látszódjon, hogy kiürítik az anyagot”).
+   A gép hátával a Műhely jobb falához tolat (a meglévő szalagkapu mellé); a kapu mögött garat, onnan az érc a meglévő
+   feladó garaton és törőn át a főszalagra megy.
+   static: a kapunyílás (belül padló és ráccsal fedett garat), veszélycsíkos acél kapukeret, ütközők, előtető – a mozdulatlan rétegbe.
+   dyn:    a redőnykapu (DOCK.gate: tolatáskor felhúzzák), a gép nyitott hátsó ajtaja, a garatba hulló rakomány porral.
+   Adat: DOCKDATA (WGATE, PIT, CANOPY), a Műhely: HDEP.WS. Rajzeszközök: js/hd2ddepot.js (K). Képkockánként nem foglal. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('hd2dshed');
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
-const TIN=['#6a6e74','#4c5056','#8a8f96'],ROOF=['#4e535a','#3a3e44','#666b73'],STL=['#5a6068','#3e434a','#767c85'],BELT=['#2a2826','#1c1a19','#3a3734'],HZ=['#f0b020','#1a1b1e'];
+const STL=['#5a6068','#3e434a','#767c85'],RUB=['#1c1c1e','#111112','#2c2c30'],HZ=['#f0b020','#1a1b1e'],DOOR=['#8a9098','#6a7078'];
+// a kapu helye a Műhely falán: gx (x), g0..g1 (y), gh (magasság) – ide írja a geo()
+const Q={gx:0,g0:0,g1:0,gh:0};
+function geo(t,D){const w=t.WS,G=D.WGATE;Q.gx=w[0]+w[2];Q.g0=w[1]+G[0];Q.g1=w[1]+G[1];Q.gh=G[2]}
 const HS={
- static(c,t,K){const D=W.DOCKDATA;if(!D||!K)return;const S=D.SHED,x=S[0],y=S[1],dx=S[2],dy=S[3],h=S[4],B=D.BUNKER,F=D.FEED;
-  // padozat és garat
-  K.quad(c,'#5c5850',x,y,0,x+dx,y,0,x+dx,y+dy,0,x,y+dy,0);
-  K.box(c,B[0],B[1],0,B[2],B[3],B[4],STL);K.quad(c,'#141210',B[0]+.25,B[1]+.25,B[4],B[0]+B[2]-.25,B[1]+.25,B[4],B[0]+B[2]-.25,B[1]+B[3]-.25,B[4],B[0]+.25,B[1]+B[3]-.25,B[4]);
-  // hátfal és a túlsó oldalfal (hullámlemez), a közeli oldalon csak oszlopok – a garat és a gép hátulja látszik
-  K.box(c,x,y,0,.35,dy,h,TIN);K.box(c,x,y,0,dx,.3,h,TIN);
-  c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=1;c.beginPath();for(let q=y+.5;q<y+dy;q+=.5){K.mv(c,x+.35,q,0);K.ln(c,x+.35,q,h)}c.stroke();
-  K.box(c,x+.35,y+dy-.3,0,.3,.3,h,STL);K.box(c,x+dx-.3,y+dy-.3,0,.3,.3,h,STL);K.box(c,x+dx-.3,y+.3,0,.3,.3,h,STL);
-  // tető kis túlnyúlással a gép felé, elöl veszélycsíkos homlokgerenda
-  K.box(c,x-.2,y-.2,h,dx+.7,dy+.4,.3,ROOF);
-  const n=10,w=(dy+.4)/n;for(let i=0;i<n;i++)K.quad(c,HZ[i&1],x+dx+.5,y-.2+i*w,h-.35,x+dx+.5,y-.2+(i+1)*w,h-.35,x+dx+.5,y-.2+(i+1)*w,h+.3,x+dx+.5,y-.2+i*w,h+.3);
-  // csatorna a garattól az adagolószalag elejéig
-  K.box(c,F[0]-.3,F[1]+F[3],0,1.3,B[1]-F[1]-F[3],1.1,STL);
-  // adagolószalag: A ág x mentén, B ág a műhely sarkánál y mentén emelkedik a feladó garatig
-  const z=F[4],x0=F[0],y0=F[1],x1=F[2],bw=F[3],y1=F[5],z1=F[6];
-  for(let q=x0+.6;q<x1;q+=2.4)K.box(c,q,y0+.3,0,.2,.3,z-.25,STL);
-  K.box(c,x0,y0,z-.3,x1-x0,bw,.3,BELT);
-  for(let k=0;k<3;k++){const u=(k+.5)/3,yy=y0+(y1-y0)*u,zz=z+(z1-z)*u;K.box(c,x1+.3,yy,0,.3,.2,zz-.3,STL)}
-  K.quad(c,STL[1],x1+bw,y0,z-.3,x1+bw,y1,z1-.3,x1+bw,y1,z1,x1+bw,y0,z);K.quad(c,BELT[2],x1,y0+bw,z,x1+bw,y0+bw,z,x1+bw,y1,z1,x1,y1,z1);
-  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.beginPath();for(let q=x0+.4;q<x1;q+=.8){K.mv(c,q,y0,z);K.ln(c,q,y0+bw,z)}c.stroke()},
- // képkocka: ph = a szalag fázisa (DG.bph), sp = szalagsebesség 0..1, mx = a gép hátulja (x, m), dr = ajtó 0..1, dump = ürít-e
- dyn(c,t,K,tt,ph,sp,m,mx,dr,dump){const D=W.DOCKDATA;if(!D||!K)return;const F=D.FEED,B=D.BUNKER,J=K.PJ,q=Math.max(1,J.s*.38),O=t.ORE;
-  if(sp>.02){const x0=F[0],y0=F[1]+F[3]/2,x1=F[2]+F[3]/2,LA=x1-x0,LB=F[1]-F[5],L=LA+LB,n=D.FEED_N|0;c.globalAlpha=Math.min(1,sp*2);
-   for(let i=0;i<n;i++){const d=((ph*.45+i/n)%1)*L;if(d<LA)J.p(x0+d,y0,F[4]+.12);else{const u=(d-LA)/LB;J.p(x1,F[1]-u*LB,F[4]+(F[6]-F[4])*u+.12)}c.fillStyle=O[i%3];c.fillRect(J.X-q/2,J.Y-q/2,q,q*.8)}c.globalAlpha=1}
-  if(dr>0){// a hátsó ürítőajtó: a felső élén csuklós lap, kifelé (−x) és felfelé nyílik
+ Q,
+ static(c,t,K){const D=W.DOCKDATA;if(!D||!K||!t||!t.WS)return;geo(t,D);const gx=Q.gx,g0=Q.g0,g1=Q.g1,gh=Q.gh,P=D.PIT,J=K.PJ;
+  // a nyílás: belül sötét padló, a hátsó fal, ráccsal fedett garat
+  c.save();c.beginPath();K.mv(c,gx,g0,0);K.ln(c,gx,g1,0);K.ln(c,gx,g1,gh);K.ln(c,gx,g0,gh);c.closePath();c.clip();
+  K.quad(c,t.INSIDE[0],gx-6,g0-1,0,gx,g0-1,0,gx,g1+1,0,gx-6,g1+1,0);K.quad(c,t.INSIDE[1],gx-6,g0-1,0,gx-6,g1+1,0,gx-6,g1+1,gh+1,gx-6,g0-1,gh+1);
+  const px0=gx-P[0],px1=gx-.25,py0=g0+P[1],py1=g1-P[1];K.quad(c,'#0e0c0a',px0,py0,0,px1,py0,0,px1,py1,0,px0,py1,0);
+  c.strokeStyle='rgba(150,150,156,.55)';c.lineWidth=Math.max(1,J.s*.06);c.beginPath();for(let x=px0+.35;x<px1;x+=.35){K.mv(c,x,py0,.02);K.ln(c,x,py1,.02)}c.stroke();
+  K.quad(c,HZ[0],px0-.15,py0-.15,.01,px1,py0-.15,.01,px1,py0,.01,px0-.15,py0,.01);c.restore();
+  // acél kapukeret veszélycsíkkal, ütközők
+  for(let k=0;k<2;k++){const y=k?g1:g0-.3;K.box(c,gx,y,0,.3,.3,gh+.2,STL);for(let z=0;z<gh;z+=.6)K.quad(c,HZ[(z/.6|0)&1],gx+.3,y,z,gx+.3,y+.3,z,gx+.3,y+.3,z+.6,gx+.3,y,z+.6)}
+  K.box(c,gx,g0-.3,gh,.35,g1-g0+.6,.35,STL);
+  for(let k=0;k<2;k++)K.box(c,gx,k?g1-.9:g0+.3,.5,.35,.6,.7,RUB);
+  // előtető: a gép hátulja fölé nyúlik, elöl veszélycsíkos szegély
+  const ca=D.CANOPY,zc=gh+.55;K.box(c,gx,g0-.5,zc,ca,g1-g0+1,.22,STL);const n=8,w=(g1-g0+1)/n;
+  for(let i=0;i<n;i++)K.quad(c,HZ[i&1],gx+ca,g0-.5+i*w,zc,gx+ca,g0-.5+(i+1)*w,zc,gx+ca,g0-.5+(i+1)*w,zc+.22,gx+ca,g0-.5+i*w,zc+.22);
+  for(let k=0;k<2;k++){c.strokeStyle=STL[1];c.lineWidth=Math.max(1,J.s*.08);c.beginPath();K.mv(c,gx,k?g1+.4:g0-.4,gh-.4);K.ln(c,gx+ca,k?g1+.4:g0-.4,zc);c.stroke()}},
+ // képkocka: mx = a gép hátulja (x, m), m = HDEP.MACH, dr = a gép hátsó ajtaja 0..1, dump = ürít-e, gate = a redőnykapu nyitottsága 0..1
+ dyn(c,t,K,tt,m,mx,dr,dump,gate){const D=W.DOCKDATA;if(!D||!K||!t||!t.WS)return;geo(t,D);const gx=Q.gx,g0=Q.g0,g1=Q.g1,gh=Q.gh,J=K.PJ,q=Math.max(1,J.s*.38),O=t.ORE;
+  // redőnykapu: felhúzva a nyílás teteje alá gördül
+  const zb=gh*(gate>0?gate:0);if(zb<gh-.02){K.quad(c,DOOR[0],gx+.02,g0,zb,gx+.02,g1,zb,gx+.02,g1,gh,gx+.02,g0,gh);c.strokeStyle=DOOR[1];c.lineWidth=1;c.beginPath();for(let z=gh-.3;z>zb;z-=.3){K.mv(c,gx+.03,g0,z);K.ln(c,gx+.03,g1,z)}c.stroke();
+   K.quad(c,RUB[0],gx+.03,g0,zb,gx+.03,g1,zb,gx+.03,g1,zb+.12,gx+.03,g0,zb+.12)}
+  K.box(c,gx,g0-.1,gh-.25,.45,g1-g0+.2,.45,STL);// a feltekert redőny dobja
+  if(dr>0){// a gép hátsó ürítőajtaja: a felső élén csuklós lap, hátra (−x) és felfelé nyílik
    const y0=m[1]+1,y1=m[1]+m[3]-1,a=dr*1.2,zt=3.6,L=2.1,ex=mx-Math.sin(a)*L,ez=zt-Math.cos(a)*L,C=t.COP_D;
    K.quad(c,C[1],mx,y0,zt,mx,y1,zt,ex,y1,ez,ex,y0,ez);c.strokeStyle=t.BRS[1];c.lineWidth=Math.max(1,J.s*.12);c.beginPath();K.mv(c,ex,y0,ez);K.ln(c,ex,y1,ez);c.stroke()}
-  if(dump){// a rakomány a gép hátuljából a garatba hullik, porral
-   const n=D.POUR_N|0,bx=B[0]+B[2]*.55,ym=m[1]+m[3]*.5;for(let i=0;i<n;i++){const u=(tt*1.5+hs(i+11))%1,yy=ym+(hs(i+29)-.5)*(m[3]-2.6);
-    J.p(mx-.2-(mx-.2-bx)*u,yy,3-(3-B[4]+.2)*u*u);c.fillStyle=O[i%3];const r=q*(.8+hs(i+3)*.7);c.fillRect(J.X-r/2,J.Y-r/2,r,r)}
-   c.fillStyle='#b8a68a';for(let k=0;k<4;k++){const u=(tt*.6+k/4)%1;J.p(bx-.3*k,ym+(k-1.5)*.9,B[4]+u*2.2);c.globalAlpha=.28*(1-u);c.beginPath();c.arc(J.X,J.Y,J.s*(.6+u*1.6),0,6.2832);c.fill()}c.globalAlpha=1}}
+  if(dump){// a rakomány a gép hátuljából a kapun át a garatba hullik, porral
+   const n=D.POUR_N|0,P=D.PIT,bx=gx-P[0]*.5,ym=(g0+g1)*.5,sp=g1-g0-2*P[1];for(let i=0;i<n;i++){const u=(tt*1.5+hs(i+11))%1,yy=ym+(hs(i+29)-.5)*sp;
+    J.p(mx-.2-(mx-.2-bx)*u,yy,3-(3+P[2]*.3)*u*u);c.fillStyle=O[i%3];const r=q*(.8+hs(i+3)*.7);c.fillRect(J.X-r/2,J.Y-r/2,r,r)}
+   c.fillStyle='#b8a68a';for(let k=0;k<4;k++){const u=(tt*.6+k/4)%1;J.p(gx+.4,ym+(k-1.5)*.8,.3+u*2.4);c.globalAlpha=.3*(1-u);c.beginPath();c.arc(J.X,J.Y,J.s*(.6+u*1.6),0,6.2832);c.fill()}c.globalAlpha=1}}
 };
 W.HSHED=HS;
 })(typeof window!=='undefined'?window:globalThis);

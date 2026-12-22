@@ -1,5 +1,5 @@
-/* DrillUp v7.31 – a depó új elemeinek adatai (Straszi): a gép kirakodáskor rátolat az ürítő színre, és a garatba üríti a rakományt;
-   ürítő szín -> adagolószalag -> a meglévő garat és törő -> főszalag -> daru -> vonat. Mellette látványként vas-öntöde:
+/* DrillUp v7.31 – a depó új elemeinek adatai (Straszi): a gép kirakodáskor tolatva a Műhelyhez (a fő épülethez) áll, és a garatba üríti a rakományt;
+   a Műhely ürítőkapuja és garatja -> a meglévő garat és törő -> főszalag -> daru -> vonat. Mellette látványként vas-öntöde:
    kemence (a vasércet felhevíti), csapolás az üstbe, az üst a formák fölé megy, önt, az öntecsek lassan kihűlnek.
    Hosszak méterben a depó telkén (HDEP: x jobbra-le, y balra-le, z fel), idők másodpercben. Csak látvány, nincs hatása a játékmenetre. */
 (function(W){
@@ -13,10 +13,10 @@ W.DOCKDATA=F({
  DUMP_MIN_S:2.2,    // legalább ennyi ideig ürít (rövid kirakodásnál is látszódjon)
  DT_MAX:.1,         // egy lépés leghosszabb ideje (háttérből visszatérve se ugorjon)
  // ---- elrendezés (m) ----
- SHED:F([.4,31,4.2,8,4.6]),          // ürítő szín: x, y, mélység (x), szélesség (y), magasság; a +x oldala nyitott (ide tolat a gép)
- BUNKER:F([1.1,32.4,2.8,5.2,1.6]),   // a szín alatti garat: x, y, dx, dy, peremmagasság
- FEED:F([2.2,29.1,16.6,.9,1.5,23.4,3.1]),// adagolószalag: x0, y (a szín és a műhely között), x1 (itt fordul), szélesség, magasság; a második ág x1-nél y=…-ig emelkedik z-ig
- FEED_N:18,         // ércrögök a szalagon
+ WGATE:F([1,5,4.4]),  // a Műhely ürítőkapuja a jobb falon (x = WS[0]+WS[2]): y-tól, y-ig (a műhely sarkától, mint a HDEP.GATE), magasság
+ PIT:F([2.2,.5,1.4]), // a kapu mögötti garat: mélység (−x a faltól), perem a kapufélfáktól (y), a gödör látható mélysége
+ CANOPY:1.6,          // a kapu fölötti előtető kinyúlása (+x)
+ GATE_S:1.2,          // a redőnykapu felhúzása / leengedése
  POUR_N:14,         // ércrögök az ürítéskor (a gép hátulja és a garat között)
  // ---- vas-öntöde (js/hd2dfoundry.js) ----
  FDRY:F([31,34,8,7,5.2]),            // csarnok (a telek üres, alsó részén, a placc és a vágány között): x, y, dx, dy, falmagasság
@@ -25,7 +25,7 @@ W.DOCKDATA=F({
  MOLD0:F([42.2,36.9]),MOLD_D:F([1.5,.9,.5]),MOLD_STEP:1.05,// első forma (x, y), forma mérete (dx, dy, dz), osztás y-ban
  GANTRY:F([40.8,45.2,34.6,43.4,5]),// futódaru: két sín x-e, y-tartomány, magasság
  LADLE:F([.55,.75,2.6]),             // üst: sugár, magasság, függési magasság (alja)
- FOCUS_UNL:F([9,33]),// kirakodáskor a kamera ide közelít (a gép és az ürítő szín)
+ FOCUS_UNL:F([22,17]),// kirakodáskor a kamera ide közelít (a gép és a Műhely ürítőkapuja)
  CYCLE_S:16,        // egy öntési ciklus
  PH:F([.40,.52,.60,.88]),// a ciklus határai: hevítés -> csapolás -> az üst a formák fölé -> öntés -> vissza
  MOLDS:6,POUR_PER:2,// formák száma, ciklusonként ennyit önt

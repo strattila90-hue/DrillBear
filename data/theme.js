@@ -338,13 +338,13 @@ W.THEMEDATA=Object.freeze({
   HOME_Y:9,WAG_L:6.5,LOCO_L:9,// a mozdony orra itthon (v6.02: a teljes szerelvény a telken áll, a kocsik a daru alatt), kocsihossz, mozdonyhossz
   DPR_MAX:3,                    // a depóvászon legnagyobb képsűrűsége (eszköz-képpont / CSS-képpont)
   CRANE:Object.freeze([43,14,11]),// darutorony: x, y, magasság
-  MACH:Object.freeze([5,32,13,6]),// a fúrógép helye a betonplaccon: x, y, hossz (x), szélesség (y)
-  PAD:Object.freeze([3,30,19,11]),
-  TREES:Object.freeze([[1,44],[8,45],[24,44],[30,43],[54,40],[54,30],[53,6],[44,1],[30,1],[1,3],[1,9],[52,45]]),
-  LAMPS:Object.freeze([[20,29],[31,24],[38,30],[29,12],[18,9]]),
+  MACH:Object.freeze([17.2,12,13,6]),// a fúrógép dokkhelye (v7.31: hátával a Műhely jobb falának ürítőkapujánál; pihenőben DOCKDATA.REST_DX-szel előrébb): x, y, hossz (x), szélesség (y)
+  PAD:Object.freeze([17,12,18.6,6.6]),// a gép placca a Műhely jobb fala előtt
+  TREES:Object.freeze([[1,44],[8,45],[25,43.3],[29.5,43.3],[55.5,40],[55.5,30],[55.5,6],[44,1],[30,1],[1,3],[1,9],[55.5,42.2]]),// v7.31: a bekötőút és a mellékvágány mellől odébb
+  LAMPS:Object.freeze([[20,29],[31,24],[38,30],[30,10.8],[18,9]]),
   WK_RIM:'rgba(255,236,190,.55)',// v6.13: a munkások peremfénye (bal-felső élek)
   WK_SH:Object.freeze({L:4.2,C:'rgba(0,0,0,.26)'}),// v6.13: a munkások vetett árnyéka: hossz a figura-egységben, szín
-  WORK:Object.freeze([[20,26,30,26],[24,14,24,20],[36,16,40,22],[12,30,20,30],[33,28,33,36],[5,28,11,28]]),// munkások ingajárata: x0,y0 -> x1,y1
+  WORK:Object.freeze([[20,26,30,26],[22,23.5,30,23.5],[36,16,40,22],[12,30,20,30],[33,28,33,36],[5,28,11,28]]),// munkások ingajárata: x0,y0 -> x1,y1
   GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
   DIRT:'#8a7656',CONC:Object.freeze(['#8e8a80','#7e7a70','#a09a8e']),
   BRICK:Object.freeze(['#8a3a24','#a8482c','#6a2c1a']),ROOF:Object.freeze(['#4a4e58','#3a3d46','#5c616c']),

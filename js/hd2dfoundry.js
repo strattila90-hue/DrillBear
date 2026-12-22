@@ -30,7 +30,7 @@ const HF={
   for(let i=0;i<4;i++)K.box(c,(i&1?G[1]:G[0])-.15,(i&2?G[3]:G[2])-.15,0,.3,.3,G[4],STL);for(let i=0;i<2;i++)K.box(c,(i?G[1]:G[0])-.2,G[2]-.15,G[4],.4,G[3]-G[2]+.3,.35,['#c8a020','#8a6a10','#e0c040']);
   // formasor (öntöttvas kokillák), a végén kihűlt öntecsek halma
   for(let i=0;i<D.MOLDS;i++){const my=M0[1]+i*D.MOLD_STEP;K.box(c,M0[0],my,0,MD[0],MD[1],MD[2],IRN);K.quad(c,'#141312',M0[0]+.15,my+.12,MD[2],M0[0]+MD[0]-.15,my+.12,MD[2],M0[0]+MD[0]-.15,my+MD[1]-.12,MD[2],M0[0]+.15,my+MD[1]-.12,MD[2])}
-  for(let k=0;k<3;k++)for(let i=0;i<3-k;i++)K.box(c,G[0]+1.2+i*.5+k*.25,G[3]-.3,k*.3,.45,1.2,.3,PIG)},
+  for(let k=0;k<3;k++)for(let i=0;i<3-k;i++)K.box(c,G[0]-1.9+i*.5+k*.25,G[3]-2.1,k*.3,.45,1.2,.3,PIG)},// a halom a csarnok és a formasor között (az út előtt)
  // képkocka: tt = játékidő (s)
  dyn(c,t,K,tt){const D=W.DOCKDATA,FD=W.FDRY;if(!D||!K||!FD)return;const J=K.PJ,F=D.FURN,M0=D.MOLD0,MD=D.MOLD_D,G=D.GANTRY,LA=D.LADLE,HOT=D.HOT,p=FD.at(tt);
   // öntecsek a formákban: hő szerinti szín (−1: üres forma)
