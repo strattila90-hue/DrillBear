@@ -85,3 +85,21 @@ A tulajdonos 2026-12-22-én a mozgó prototípusok közül a csuklós gépet vá
 - **A) A szűk, állóhelyből indított 4,5 m-es ív.** Két 7 m-es rész ekkora íven ~107°-ot csuklana, ami nem fér bele. Javaslat: minden rácsos kanyar R9, állóhelyből rövid nekifutással. Másik lehetőség: ott a régi helybenfordulás marad.
 - **B) A pajzs kopása.** Javaslat: kopik (mint a fúrófej). Műhelyben cserélhető, keményebb kőzetben gyorsabban fogy.
 - **C) A Műhely-kártya.** A lemezkar megvásárolt állapota átöröklődik a dörzspajzsra, nem kell újra megvenni.
+
+---
+
+## 2. lépés – bekötés (v7.27), a terv véglegesített eltérései
+
+- **B döntés visszavonva (Straszi, 2026-12-22):** a dörzspajzs **nem kopik**, és **nincs Műhely-csere**. A kopásfüggvény és a `WEAR_*` adatok törölve; `ARTDATA.SH_NOWEAR = 1`.
+- **A döntés:** minden rácsos forduló R9 — `GRIDDATA.R_TIGHT_M = 9`, állóhelyből is (4,5 m-en a csuklószög ~107° lenne).
+- **C döntés:** a megvett lemezkar-szint (`S.pdl`) a dörzspajzsé; a szintek nevei „… dörzspajzs” / „… friction shield”.
+- **Pajzs:** 5,8 m hosszú, középpontja 3,6 m-re az orr mögött (a csuklóig ér), legfeljebb 0,6 m-rel a test éle túl; `SH_MARGIN_M = 0,25`.
+- **Csuklószög:** `JOINT_MAX_RAD = 0,96` (55°), mert a lépcsős pálya ~52°-ot kér.
+- **Dörzsölési kapu:** az íven a gép addig vár, amíg a pajzs el nem éri az `ART.need(R)` kitolást.
+- **Eredmény R9-en:** mindkét forduló megszakítás nélkül végigér, a lehordott mélység ~1 m (a merev lemezkarnál 3,7 m volt).
+- **Rajz:**
+  - Játék: kétrészes Pixi-test és lw-rátétek (`JCOMP`), harmonika, kormányhengerek.
+  - Műhely: a hátsó rész −4°-kal elfordítva, harmonika, csapszeg és pajzs (`js/bpdraw.js` `BPD.art`).
+  - Főoldal: a `medve_hero.jpg` hátsó része a csuklónál elhajlítva.
+  - 3D-s fordulás: a modell a csuklónál kettévágva, a hátsó rész legfeljebb 26°-ot késik (`T3_BEND_RAD`).
+- **Hang és rezgés:** a meglévő sivítás megmarad; dörzsöléskor rövid rezgés (`FEEL.hap`, 12–30 ms), a „kevesebb mozgás” beállításnál nincs.
