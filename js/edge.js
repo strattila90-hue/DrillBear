@@ -10,7 +10,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('edge');
 const D=W.EDGEDATA;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const COL=['#f2eadb','#f0b030','#ff5a3a'],BRD=['rgba(255,255,255,.18)','rgba(240,176,48,.75)','rgba(255,90,58,.95)'],
  PW=150,PH=24,GAP=6,RED='#d8362a',WHITE='#f4efe6',DARK='rgba(20,14,10,.55)';
 const EDG={hit:false,msgT:-1e9,lv:0,b:-1,lang:'',txt:'',on:false,mw:true,w:PW,r:{x:0,y:0,w:PW,h:PH},

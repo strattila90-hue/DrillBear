@@ -19,7 +19,7 @@ const num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 // a mélység helye a létrán (0..1): ugyanaz, mint a jobb oldali mélységskála (a vékony kéregrétegek is láthatók)
 const lad=d=>{d=num(d,0);if(d<=0)return 0;try{if(W.GG&&GG.pos)return Math.min(1,Math.max(0,GG.pos(d,600).p))}catch(e){}return Math.min(1,d/R6)};
 const layerAt=d=>{try{const n=LY.length;for(let i=0;i<n;i++)if(d<LY[i][2])return i;return n-1}catch(e){return-1}};
-const fdm=d=>{try{if(typeof fd==='function')return fd(d)}catch(e){}return Math.round(d).toLocaleString('hu-HU')+' m'};
+const fdm=d=>{try{if(typeof fd==='function')return fd(d)}catch(e){}return Math.round(d).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m'};
 const KNC={TX,on:false,cur:null,el:null,last:null,dn:null,scT:-1e9,
  // ---- statisztika ----
  // fajtánként: [megtalált, összes]. A barlangoknál a típusok száma (a helyek száma végtelen).
@@ -59,7 +59,7 @@ const KNC={TX,on:false,cur:null,el:null,last:null,dn:null,scT:-1e9,
  card(e){const K=KD(),kd=K&&K.KINDS[e.kind]||{c:'#f0a030',ic:e.ic,n:''},d=e.d!=null&&isFinite(e.d)?e.d:null,li=d!=null?layerAt(d):-1;
   // minden fordítandó szó külön szövegcsomópont (a DOM-fordító egész csomópontot cserél)
   let meta=d!=null?`{i:pin} <b>${esc(fdm(d))}</b> <span>${TX.deep}</span>`:`{i:pin} <span>${TX.noD}</span>`;if(li>=0)meta+=` · <span>${TX.layer}</span>: <span>${esc(LY[li][0])}</span>`;
-  if(e.tm){try{meta+=` · {i:cal} <span>${TX.found}</span>: ${new Date(e.tm).toLocaleDateString(W.I18N&&I18N.lang==='en'?'en-GB':'hu-HU')}`}catch(x){}}
+  if(e.tm){try{meta+=` · {i:cal} <span>${TX.found}</span>: ${new Date(e.tm).toLocaleDateString(W.I18N&&I18N.lang!=='hu'?'en-GB':'hu-HU')}`}catch(x){}}
   let bg='';try{if(li>=0&&typeof LE!=='undefined'&&LE[li])bg=`<div class="kncBg"><b>${TX.bg}</b><p>${esc(LE[li])}</p></div>`}catch(x){}
   return `<div class="kncC" style="--c:${kd.c}"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact kncX" aria-label="${TX.close}" title="${TX.close}">{i:close}</button>`+
    `<div class="kncH"><span class="kncI">${esc(e.ic)}</span><div class="kncHt"><span class="kncK">${kd.ic} <span>${esc(kd.n)}</span></span><h4 id="kncT">${esc(e.t)}</h4>${e.sub?`<div class="kncS">${esc(e.sub)}</div>`:''}</div></div>`+

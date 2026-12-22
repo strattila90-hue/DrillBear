@@ -14,7 +14,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('pdl');
 const D=W.PDLDATA,G=W.PDLG,TAU=Math.PI*2,PMAX=160,BMAX=16,RMAX=3000;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const VX={L:-1,R:1,U:0,D:0},VY={L:0,R:0,U:-1,D:1};
 const PDL={on:false,P:new Float64Array(PMAX*2),Lc:new Float64Array(PMAX),n:0,s:0,s0:0,s1:0,sOut:0,B:new Float64Array(BMAX*5),nb:0,bi:0,turn:0,

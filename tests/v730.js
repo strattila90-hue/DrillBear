@@ -21,7 +21,7 @@ t('legénység kint: az indítás visszahívja őket (HU/EN üzenet), a gép csa
  ok(H.out());eq(H.want('R'),true);eq(H.call,1);eq(H.ph,2);eq(H.M[0].s,4);eq(H.want('L'),true);eq(H.pend,'L','az utolsó irány');
  let tt=0;while(H.ph!==0&&tt<D.CALL_MAX_S+1){run(H,.1,true);tt+=.1}ok(tt<=D.CALL_MAX_S+.05,'várakozás '+tt);ok(tt>.5,'nem ugranak be azonnal');eq(fired.length,0,'az ajtó még nyitva');
  run(H,D.SHUT_S+.1,true);eq(fired.join(),'L');eq(H.pend,'');eq(H.open,0);
- ok(D.CALL_MAX_S===8&&D.CALL_RUN<D.RUN&&D.CALL_CLIMB<D.CLIMB_IN);ok(/"\{i:home\} A legénység visszaszáll…":"\{i:home\} The crew is climbing back in…"/.test(rd('js/i18n_en2.js')));ok(rd('js/hatch.js').includes("toast('{i:home} A legénység visszaszáll…')"))});
+ ok(D.CALL_MAX_S===8&&D.CALL_RUN<D.RUN&&D.CALL_CLIMB<D.CLIMB_IN);ok(/"\{i:home\} A legénység visszaszáll…":"\{i:home\} The crew is climbing back in…"/.test(rd('lang/en.js')));ok(rd('js/hatch.js').includes("toast('{i:home} A legénység visszaszáll…')"))});
 t('a HAZA és a megálló azonnal megy, a megálló törli a várakozó indítást; vészhelyzetben (a gép mégis mozdul) gyors a visszaszállás; bent és másik lapon nincs várakozás',()=>{
  const g=boot(),D=g.sb.HATCHDATA;let H=out(g);eq(H.want('H'),false,'HAZA azonnal');eq(H.pend,'');eq(H.want('D'),true);eq(H.want('idle'),false,'megálló');eq(H.pend,'','törölve');
  H=out(g);H.want('R');run(H,.2,false);eq(H.call,0,'vészhelyzet: gyors');run(H,D.BACK_S+.05,false);eq(H.ph,0);

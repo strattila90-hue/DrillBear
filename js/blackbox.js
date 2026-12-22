@@ -8,10 +8,10 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('blackbox');
-const cl=(v,a,b)=>v<a?a:v>b?b:v,EN=()=>!!(W.I18N&&I18N.lang==='en'),L=(hu,en)=>EN()?en:hu;
+const cl=(v,a,b)=>v<a?a:v>b?b:v,EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fm=m=>{m=+m||0;const a=Math.abs(m);return a>=1000?(m/1000).toFixed(a>=1e5?0:2).replace('.',EN()?'.':',')+' km':(a<10?m.toFixed(1).replace('.',EN()?'.':','):Math.round(m))+' m'};
-const fP=g=>{g=+g||0;return g>=1?g.toFixed(g>=100?0:1).replace('.',EN()?'.':',')+' GPa':Math.round(g*1000)+' MPa'};
+const fm=m=>{m=+m||0;const a=Math.abs(m);return a>=1000?(m/1000).toFixed(a>=1e5?0:2).replace('.',W.I18N?I18N.dc:',')+' km':(a<10?m.toFixed(1).replace('.',W.I18N?I18N.dc:','):Math.round(m))+' m'};
+const fP=g=>{g=+g||0;return g>=1?g.toFixed(g>=100?0:1).replace('.',W.I18N?I18N.dc:',')+' GPa':Math.round(g*1000)+' MPa'};
 const n0=v=>Math.round(+v||0);
 const BB={buf:[],acc:0,MAX:90,
  // ---- felvétel ----
@@ -47,7 +47,7 @@ const BB={buf:[],acc:0,MAX:90,
    if(r.hp0<95)out.tips.push(L('Indulás előtt javíttasd 100%-ra a páncélt a műhelyben.','Repair the armor to 100% in the Workshop before you set out.'))}
   else if(r.k==='impact'){const v=+I.v||0,tol=+I.tol||0;
    out.title=L('{i:blast} A gép szétroncsolódott – túl gyors becsapódás','{i:blast} The machine was wrecked – impact too fast');
-   out.what=L('Szabadesés után '+v.toFixed(1).replace('.',',')+' m/s sebességgel csapódtál be '+at+'; a váz és a pajzs nem bírta, a gép felrobbant.','After a free fall you hit the ground at '+v.toFixed(1)+' m/s'+at+'; the frame and armor gave in and the machine exploded.');
+   out.what=L('Szabadesés után '+v.toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' m/s sebességgel csapódtál be '+at+'; a váz és a pajzs nem bírta, a gép felrobbant.','After a free fall you hit the ground at '+v.toFixed(1)+' m/s'+at+'; the frame and armor gave in and the machine exploded.');
    out.why.push(L('A páncélod ('+(sh?sh[0]:'?')+') kb. '+tol+' m/s becsapódást visel el sérülés nélkül – a sebességed ennek '+Math.round(tol?v/tol*100:0)+'%-a volt.','Your armor ('+(sh?sh[0]:'?')+') survives about '+tol+' m/s without damage – your speed was '+Math.round(tol?v/tol*100:0)+'% of that.'));
    if(I.fd)out.why.push(L('A zuhanás '+fm(I.fd)+' hosszú volt.','The fall was '+fm(I.fd)+' long.'));
    if(!I.bk)out.how.push(L('A ZUHANÓFÉK KI volt kapcsolva, így semmi sem fogta meg a gépet az aknában.','The FALL BRAKE was OFF, so nothing caught the machine in the shaft.'));
@@ -77,7 +77,7 @@ const BB={buf:[],acc:0,MAX:90,
    ${line(p=>Y(p.hp,0,100),'#59d65a')}${show?line(p=>Y(Math.min(2,p.r),0,2),'#ff8a30'):''}${line(p=>Y(-p.d,-dMax,-dMin),'#4fb4ff')}${r.k==='fuel'?line(p=>Y(p.fu,0,Math.max(1,s[0].fu)),'#e8c040'):''}</svg>
    <div class="mu" style="font-size:var(--text-xs)">${L('Utolsó','Last')} ${Math.round((t1-t0)/1000)} ${L('mp','s')}: <span style="color:#59d65a">{i:stop} ${L('páncél','armor')}</span> · <span style="color:#4fb4ff">{i:stop} ${L('mélység (lefelé)','depth (down)')}</span>${show?` · <span style="color:#ff8a30">{i:stop} ${L('hőterhelés','heat load')}</span>`:''}${r.k==='fuel'?` · <span style="color:#e8c040">{i:stop} ${L('üzemanyag','fuel')}</span>`:''}</div>`},
  html(){const r=BB.get();if(!r)return'';const a=BB.analyze(r),dt=new Date(r.t);
-  return`<h3>{i:tape} ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(EN()?'en-GB':'hu-HU')} · ${fm(r.d)}</span><br><button class="du-btn du-btn--secondary bbOpen" onclick="BB.open()">{i:tape} ${L('Mi történt?','What happened?')}</button></div>`},
+  return`<h3>{i:tape} ${L('Fekete doboz','Black box')}</h3><div class="card"><b>${esc(a.title)}</b><br><span class="mu">${dt.toLocaleString(I18N.loc)} · ${fm(r.d)}</span><br><button class="du-btn du-btn--secondary bbOpen" onclick="BB.open()">{i:tape} ${L('Mi történt?','What happened?')}</button></div>`},
  report(r){const a=BB.analyze(r),li=x=>x.length?'<ul style="margin:4px 0 8px 18px;padding:0">'+x.map(t=>'<li style="margin:3px 0">'+esc(t)+'</li>').join('')+'</ul>':'';
   return`<button class="du-btn du-btn--secondary du-btn--icon du-btn--compact bbX" onclick="BB.close()" aria-label="${L('Bezár','Close')}">{i:close}</button><h3 style="margin:0 28px 6px 0">{i:tape} ${L('Mi történt?','What happened?')}</h3>
   <div style="font-weight:bold;color:var(--accent-hi);margin-bottom:4px">${esc(a.title)}</div><div>${esc(a.what)}</div>

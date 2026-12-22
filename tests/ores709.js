@@ -98,7 +98,7 @@ t('listák és szövegek: index.html és sw.js (3 szkript + 3 atlasz), sorrend; 
  const o=['data/catalog.js','data/ores.js','core/terrain/pockets.js','js/veinbind.js','js/orebind.js'].map(f=>h.indexOf('<script src="'+f+'"></script>'));ok(o.every(i=>i>0));ok(o.every((v,i)=>!i||v>o[i-1]),'sorrend');
  for(const f of ['data/ores.js','core/terrain/pockets.js','js/orebind.js','assets/ores/ores_upper.webp','assets/ores/ores_mid.webp','assets/ores/ores_deep.webp'])ok(s.includes("'"+f+"'"),f);
  for(const f of ['ores_upper','ores_mid','ores_deep']){const b=fs.readFileSync(__dirname+'/../assets/ores/'+f+'.webp');eq(b.toString('ascii',0,4),'RIFF');eq(b.toString('ascii',8,12),'WEBP');ok(b.length<260000)}
- const e=rd('js/i18n_en.js'),e2=rd('js/i18n_en2.js'),g=boot(),OD=g.sb.ORESDATA;
+ const e=rd('lang/en.js'),e2=rd('lang/en.js'),g=boot(),OD=g.sb.ORESDATA;
  for(const k in OD.MI){ok(e.includes(JSON.stringify(k)+':'),k);ok(e.includes(JSON.stringify(OD.MI[k][2])+':')||/^(ékkő|réz|alumínium)$/.test(OD.MI[k][2])||e.includes(JSON.stringify(OD.MI[k][2])),OD.MI[k][2])}
  ok(e.includes('"csak ásványzsebben":'));ok(e2.includes("[/\\{i:pick\\} Ásványzseb: /,'{i:pick} Mineral pocket: ']"));ok(e2.includes('a zsebből elveszett/'))});
 };

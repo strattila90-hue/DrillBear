@@ -25,7 +25,7 @@ const PNT={T,
  cnt(){const o=PNT.st();let n=0,t=0;for(const g in T)for(const e of T[g]){t++;if(!e[2]||o.own.indexOf(g+':'+e[0])>=0)n++}return[n,t]}, // v5.99: feloldott / összes elem (a szint-jelvényhez)
  html(){const o=PNT.st(),b=(()=>{try{return!!base()}catch(e){return false}})();
   const grp=(g,tt)=>`<div class="mu" style="margin-top:8px"><b>${tt}</b></div>`+T[g].map(e=>{const sel=o[g]===e[0],own=!e[2]||o.own.indexOf(g+':'+e[0])>=0,
-   lab=e[1]+(e[2]&&!own?' – '+e[2].toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft':'');
+   lab=e[1]+(e[2]&&!own?' – '+e[2].toLocaleString(window.I18N?I18N.loc:'hu-HU')+' Ft':'');
    return`<button class="du-btn du-btn--block ${sel?'du-btn--primary':'du-btn--secondary g'} b" style="margin-top:4px" ${b?'':'disabled'} onclick="PNT.buy('${g}','${e[0]}')">${sel?'{i:check} ':''}${lab}</button>`}).join('');
   return`<div class="card">{i:palette} <b>Testreszabás</b><details style="margin-top:6px"><summary class="mu">Megnyitás</summary>${b?'':'<div class="mu bad">Csak a bázison.</div>'}${grp('c','Festés')}${grp('s','Díszcsík')}${grp('l','Fényszóró színe')}</details></div>`}};
 W.PNT=PNT;

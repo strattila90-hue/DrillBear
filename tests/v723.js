@@ -55,7 +55,7 @@ const shaft=(o)=>{const g=boot({seed:7}),S=g.T.S,sb=g.sb,N=sb.NET;S.fuel=1e6;g.e
  for(let i=0;i<o.n;i++){g.frames(1);if(S.bkh)r.grip=1;if(N.falling){r.vmax=Math.max(r.vmax,N.vz);if(!r.eta&&i>3)r.eta=N.eta()}else if(i>3&&r.land<0){r.land=S.depth;r.lv=N.lv;r.after=i}if(r.after>=0&&i>r.after+90)break}
  return r};
 
-const r0msg=()=>/Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr\./.test(rd('js/tunnels.js'))&&/"\{i:brake\} Lefelé az aknában: a zuhanófék lassít[^"]*":"\{i:brake\} Going down the shaft/.test(rd('js/i18n_en2.js'));
+const r0msg=()=>/Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr\./.test(rd('js/tunnels.js'))&&/"\{i:brake\} Lefelé az aknában: a zuhanófék lassít[^"]*":"\{i:brake\} Going down the shaft/.test(rd('lang/en.js'));
 t('bekapcsolt fék, lefelé: nem rögzít, épen földet ér, utána tovább fúr lefelé (gyenge és erős páncéllal)',()=>{
  for(const h of[0,5]){const r=shaft({d0:5,bot:160,h,brk:1,n:1500});eq(r.grip,0,'páncél '+h+': nem rögzül');ok(r.land>=159,'páncél '+h+': a fenékig ér: '+r.land);
   ok(r.lv>=0&&r.lv<.6*VT[h],'páncél '+h+': sérülésmentes landolás '+r.lv.toFixed(2)+' < '+(.6*VT[h]));eq(r.S.hp,100);eq(r.S.st,'D','tovább fúr');ok(r.S.depth>r.land+.02,'mélyebbre: '+r.S.depth.toFixed(2));

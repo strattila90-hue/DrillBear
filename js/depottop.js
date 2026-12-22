@@ -8,7 +8,7 @@
 (function(W){
 'use strict';
 const DX=W.DX,DG=W.DG;if(!DG||!DX)return;W.MODS=W.MODS||[];W.MODS.push('depottop');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 // ---- méretek (m) ----
 const WM_TALL=72,HM_WIDE=68,WIDE_AR=1.6;   // keskeny vásznon 72 m széles, széles vásznon 68 m magas a látott terület
 const LOCO_M=[19.5,17,17,16,16,20,20];       // mozdonyhossz szintenként (gőz, dízel, dízel, villany, villany, modern, modern)

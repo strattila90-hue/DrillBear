@@ -11,7 +11,7 @@ const PF={ema:16.7,t:0,q:null,r:0,lastWarn:0,
  frame(dt){const D=dbg(),ms=D&&D.raw>0?D.raw:dt*1000;if(ms>0&&ms<1000)PF.ema+=(ms-PF.ema)*.1;
   const q=W.Gov?Gov.q:2,r=W.Gov?(Gov.rs|0)+(Gov.lr|0):0;/* v6.13: Auto módban a felbontás-lépcső (Gov.rs) és a 30 fps-tartalék (Gov.lr) is visszavétel */
   if(PF.q!==null&&(q<PF.q||r>PF.r)){const o=W.ST?ST.ss():null;if(o)o.pd=(o.pd||0)+1;const n=Date.now();
-   if(n-PF.lastWarn>6e4&&typeof S!=='undefined'&&S.set&&S.set.fps!==0){PF.lastWarn=n;const en=!!(W.I18N&&I18N.lang==='en');try{toast(q<PF.q?'{i:gear} Lassúságot észleltem – automatikusan csökkentettem az effekteket (minőség: '+['alap','közepes','teljes'][q]+').':en?'{i:gear} Slow frames detected – resolution lowered automatically (Settings: force native resolution).':'{i:gear} Lassúságot észleltem – automatikusan csökkentettem a felbontást (Beállítások: natív felbontás kényszerítése).')}catch(e){}}}
+   if(n-PF.lastWarn>6e4&&typeof S!=='undefined'&&S.set&&S.set.fps!==0){PF.lastWarn=n;const en=!!(W.I18N&&I18N.lang!=='hu');try{toast(q<PF.q?'{i:gear} Lassúságot észleltem – automatikusan csökkentettem az effekteket (minőség: '+['alap','közepes','teljes'][q]+').':en?'{i:gear} Slow frames detected – resolution lowered automatically (Settings: force native resolution).':'{i:gear} Lassúságot észleltem – automatikusan csökkentettem a felbontást (Beállítások: natív felbontás kényszerítése).')}catch(e){}}}
   PF.q=q;PF.r=r;PF.t+=ms/1000;if(PF.t<.25)return;PF.t=0;PF.show()},
  // teljesítmény-sarok (#perfC): a világ-nézet bal alján, közvetlenül a lebegő gombsor fölött – a riasztások, a toast, a minitérkép,
  // a kazán és a mélységpanel felül vannak, így semmit nem takar és semmi nem takarja. Benne az fps-jelző (#fpsB) és a hibakereső-szöveg (#dbgP).

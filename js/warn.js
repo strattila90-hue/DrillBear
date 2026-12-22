@@ -8,7 +8,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('warn');
-const EN=()=>!!(W.I18N&&I18N.lang==='en'),L=(hu,en)=>EN()?en:hu,dec=v=>EN()?v.toFixed(1):v.toFixed(1).replace('.',',');
+const EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu,dec=v=>EN()?v.toFixed(1):v.toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',');
 const WRN={cur:null,acc:0,last:'',
  // hő / nyomás: túllépés (0 = a határon belül) és a hátralévő idő (mp) a páncél felmondásáig
  heat(){if(typeof S==='undefined'||!(S.depth>0))return null;let c,h;try{c=calc();h=H[S.u.h]}catch(e){return null}if(!c||!h)return null;

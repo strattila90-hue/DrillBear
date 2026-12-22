@@ -9,7 +9,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gfx');
 const D=W.GFXDATA;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const doc=()=>W.document;
 const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött RenderTexture-ök érvényessége)

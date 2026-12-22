@@ -59,7 +59,7 @@ function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||
  a.forEach((v,k)=>{h+=`<tr><td>${lab[k]||''}</td><td>${v}</td>${b?`<td class="nx">${b[k]||''}</td>`:''}</tr>`});return h+'</table>'}
 // alfül: f = fúrófej, l = lánctalp, p = haladás (a Tudás fülön), m = modulok (felszerelés)
 const cat=f=>{const s=String(f);return /BIT\./.test(s)?'f':/WEAR\./.test(s)&&W.TRK?'l':/\b(STO|ST|QS|GL)\.html/.test(s)?'p':'m'};
-const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const ic=n=>W.ICN?ICN(n):'';
 // alkatrész-ikonok (rajzolt, js/icons.js)
 const PIC={d:'engine',h:'shield',f:'drill',t:'fuel',c:'box',g:'bolt',l:'track'};

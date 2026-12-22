@@ -192,7 +192,7 @@ const CUT={OFF:true,gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:
   const bk=Math.min(1,t/.35,(sc.d-t)/.35),b=FX.bars(x,w,h,bk);
   const o=CUT.o,ta=cl((t-(sc===SC.cave||CUT.k==='hell'?1.9:.8))/.5,0,1)*cl((sc.d-.6-t)/.5,0,1);
   const cv=CUT.k==='cave'||CUT.k==='anom',ttl=cv?((o.ic?o.ic+' ':'')+L(o.n||TT[CUT.k])).toUpperCase():L(TT[CUT.k]);
-  FX.title(x,w,h,b,ttl,(cv?L(TT[CUT.k])+' · ':'')+Math.round(o.dep||0).toLocaleString('hu-HU')+' m',ta,CUT.k==='hell'?'#ffb070':CUT.k==='water'?'#bfe4ff':null);
+  FX.title(x,w,h,b,ttl,(cv?L(TT[CUT.k])+' · ':'')+Math.round(o.dep||0).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m',ta,CUT.k==='hell'?'#ffb070':CUT.k==='water'?'#bfe4ff':null);
   FX.flash(x,w,h,Math.max(t<.25?1-t/.25:0,t>sc.d-.3?(t-(sc.d-.3))/.3:0),'#000')}
 };
 W.CUT=CUT;

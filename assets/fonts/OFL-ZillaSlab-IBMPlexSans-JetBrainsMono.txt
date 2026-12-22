@@ -1,5 +1,6 @@
 Zilla Slab, IBM Plex Sans, JetBrains Mono – SIL Open Font License 1.1.
 A fájlok a @fontsource 5.3.1 csomagokból készültek, a játékban használt karakterekre szűkítve (fontTools pyftsubset).
+A nyelvcsomagokhoz tartozó -lat, -ext, -cyr, valamint az IBMPlexSansArabic és IBMPlexSansDevanagari fájlok a @fontsource csomagok változatlan részkészletei.
 
 ===== zilla-slab =====
 Copyright 2017, The Mozilla Foundation ZillaSlab-LightItalic.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-Regular.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-Italic.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-Medium.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-MediumItalic.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-SemiBold.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-SemiBoldItalic.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-Bold.ttf: Copyright 2017, The Mozilla Foundation ZillaSlab-BoldItalic.ttf: Copyright 2017, The Mozilla Foundation
@@ -285,3 +286,21 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+===== ibm-plex-sans-arabic =====
+Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-ExtraLight.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Light.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Regular.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Medium.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-SemiBold.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Bold.ttf: Copyright 2019 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+(a licenc teljes szövege fent)
+
+
+===== ibm-plex-sans-devanagari =====
+Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-ExtraLight.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-Light.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-Regular.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-Medium.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-SemiBold.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansDevanagari-Bold.ttf: Copyright 2019 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+(a licenc teljes szövege fent)

@@ -16,7 +16,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  init(){if(SBK.T.length)return true;const C=SD()&&SD().SBAKE;if(!C)return false;for(let i=0;i<C.MAX_T;i++){const o=mk();if(!o)return false;SBK.T.push(o)}
   SBK.tr=[mk(),mk(),mk()];if(!SBK.tr[2])return false;SBK.up=C.UP_M;SBK.dn=C.DN_M;return true},
  // a sütés kulcsa (egész): napszak-lépcső, nyelv, labor-, torony-, trafószint, világítás
- key(){let lab=0,rig=0,tr=1,lg=0;try{lab=W.SRF?SRF.lv('lab')|0:0;rig=W.RIG?RIG.st().lv|0:0;tr=W.SRF?SRF.lv('tr')|0:1;lg=W.I18N&&I18N.lang==='en'?1:0}catch(e){}
+ key(){let lab=0,rig=0,tr=1,lg=0;try{lab=W.SRF?SRF.lv('lab')|0:0;rig=W.RIG?RIG.st().lv|0:0;tr=W.SRF?SRF.lv('tr')|0:1;lg=W.I18N&&I18N.lang!=='hu'?1:0}catch(e){}
   const S=G0(),G=W.GFX;return(((((lg*8+cl(lab,0,7))*8+cl(rig,0,7))*4+cl(tr,0,3))*2+(W.SFL&&SFL.cur?1:0))*64+((S.ver|0)&63))*16+(((G&&G.gen)|0)&15)},
  // a zóna sík-e (domb nélkül): a csempék a vízszintes talajvonalra sülnek
  isFlat(){const H=W.HILL,Z=SD().SBAKE.ZONE;if(!H||!H.E)return true;const e0=H.e0||0;if(SBK.fl0===e0&&SBK.flat>=0)return SBK.flat===1;let ok=1;

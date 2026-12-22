@@ -12,7 +12,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gridnav');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const GD=()=>W.GRIDDATA;
 const DASH=[6,5],NODASH=[];let RGB='';const rgb=()=>RGB||(RGB='rgb('+GD().COL+')');
 const ST_NONE=0,ST_S1=1,ST_TURN=2,ST_S2=3;

@@ -5,6 +5,8 @@ const ROOT=path.resolve(__dirname,'..'),OUT=path.join(__dirname,'www');
 const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');
 const m=sw.match(/A=\[([^\]]*)\]/);if(!m)throw new Error('sw.js: az A lista nem található');
 const files=JSON.parse('['+m[1].replace(/'/g,'"')+']').filter(f=>f&&f!=='./');
+// a nyelvcsomagok és betűik (külön előtöltő lista): az APK-ban hálózat nélkül is kellenek
+const ml=sw.match(/LANG_PRE=\[([^\]]*)\]/);if(!ml)throw new Error('sw.js: a LANG_PRE lista nem található');files.push(...JSON.parse('['+ml[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);
  if(!fs.existsSync(src))throw new Error('Hiányzó fájl: '+f);

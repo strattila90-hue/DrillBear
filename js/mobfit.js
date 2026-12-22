@@ -10,7 +10,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mobfit');
-const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang==='en'?en:hu;
+const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu;
 /* v7.20 R1 (docs/TERV_asvany_meleg_mentes.md 2.): nyugalmi képfrissítés. Ha a kép nem változik – a gép áll (S.st 'idle'), nem zuhan,
    nincs íves forduló, rácsos célzás, filmjelenet vagy diagnosztikai mérés, és REST.IDLE_MS óta nem mozdult és nem érkezett érintés,
    egér, görgő vagy billentyű –, a világ legfeljebb REST.FPS-sel rajzolódik; az első mozdulatra azonnal visszavált. A fizika a fix

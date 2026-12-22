@@ -9,10 +9,10 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mm2');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
-const EN=()=>!!(W.I18N&&I18N.lang==='en'),L=(hu,en)=>EN()?en:hu;
+const EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu;
 const tr=s=>{try{return W.I18N&&I18N.tr&&EN()?I18N.tr(s):s}catch(e){return s}};
 // számformátum: magyarul nem törő szóköz + tizedesvessző (4 694,2), angolul vessző + pont (4,694.2)
-const num=(n,d=0)=>{const v=Number(n)||0,[i,f]=Math.abs(v).toFixed(d).split('.'),sep=EN()?',':' ';return(v<0?'−':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,sep)+(f?(EN()?'.':',')+f:'')};
+const num=(n,d=0)=>{const v=Number(n)||0,[i,f]=Math.abs(v).toFixed(d).split('.'),sep=W.I18N?I18N.th:' ';return(v<0?'−':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,sep)+(f?(W.I18N?I18N.dc:',')+f:'')};
 const dist=m=>m<1e4?num(m,1)+' m':num(m/1e3,1)+' km';
 const pct=p=>num(p,p<1?3:p<10?2:1)+'%';
 const money=n=>num(Math.round(n))+' Ft';
@@ -99,6 +99,7 @@ const CSS=`
 .m3lg{position:relative;display:inline-block;margin:0;font:900 calc(var(--u)*14.6)/.95 var(--font-display);letter-spacing:.01em;white-space:nowrap}
 .m3lg>span{display:block}
 .m3lg span,.m3sub span{text-shadow:none!important}
+.m3go .t,.m3go .s{max-width:94%;white-space:nowrap}
 .m3lg .mt{color:transparent;-webkit-text-stroke:calc(var(--u)*.35) #1c1915;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(180deg,#f2f1ec 0%,#c8c6c0 22%,#8d8a84 44%,#5d5a55 50%,#a19d96 60%,#d3cfc6 74%,#7a756d 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(var(--u)*.5) 0 #0e0c0a) drop-shadow(0 calc(var(--u)*1.1) 0 #2b2620) drop-shadow(0 0 calc(var(--u)*2.4) rgba(255,110,20,.45))}
 .m3lg .rv,.m3lg .sc,.m3lg .lv{position:absolute;inset:0;color:transparent;-webkit-background-clip:text;background-clip:text;pointer-events:none}
 .m3lg .rv{background:radial-gradient(circle,#efe8da 0 calc(var(--u)*.34),#3b352e calc(var(--u)*.52),transparent calc(var(--u)*.62)) calc(var(--u)*1.1) calc(var(--u)*1.6)/calc(var(--u)*5.3) calc(var(--u)*10.4)}
@@ -166,7 +167,7 @@ const CSS=`
 .m3pt+.m3pt{margin-top:calc(var(--u)*2.4)}
 .m3pt .m3ic{width:calc(var(--u)*10.5);height:calc(var(--u)*10.5);border-radius:calc(var(--u)*1.6);display:grid;place-items:center;background:radial-gradient(circle,#3a2c18,#14110d);border:1px solid #6a4c22;box-shadow:inset 0 0 10px rgba(255,150,40,.25)}
 .m3pt .m3ic svg{width:70%;height:70%}
-.m3pt h4{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 max(var(--text-xs),calc(var(--u)*3.2))/1.1 var(--font-display);color:#b9ada0;letter-spacing:.06em;text-transform:uppercase}
+.m3pt h4{margin:0;overflow-wrap:break-word;hyphens:auto;font:700 max(var(--text-xs),calc(var(--u)*3.2))/1.1 var(--font-display);color:#b9ada0;letter-spacing:.06em;text-transform:uppercase}
 .m3pt .nm{margin-top:calc(var(--u)*.6);font:700 calc(var(--u)*4.3)/1.1 var(--font-body);color:#f6efe2}
 .m3pt .sx{font:500 max(var(--text-xs),calc(var(--u)*3.3))/1.2 var(--font-body);color:#b9ada0}.m3pt .sx b{color:#7ed66f;font-weight:700}
 .m3lv{grid-column:1 / -1;display:flex;gap:calc(var(--u)*.7)}
@@ -203,9 +204,9 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
 <div class="m3s">
  <div class="m3hud"><div class="m3hl" role="button" tabindex="0" onclick="MM2.open('prof')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MM2.open('prof')}" aria-label="${L('Profil és statisztika','Profile and statistics')}"><div class="m3rw"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div><span class="m3pb" aria-hidden="true">${IC.pb}</span></div>
   <div class="st m3dp"><span class="m3dl" id="m3d1">${L('MÉLYSÉG','DEPTH')}: <b>${dist(o.d)}</b></span><span class="m3dl l2" id="m3d2">${L('TALAJ','GROUND')}: <b>${esc(o.ground)}</b></span><div class="m3seg" aria-hidden="true">${seg}</div></div></div>
-  <div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div></div>
- <div class="m3t"><div class="m3lw"><span class="m3pipe" aria-hidden="true"><i></i></span><h1 class="m3lg" aria-label="DRILL UP"><span class="mt">DRILL UP</span><span class="rv" aria-hidden="true">DRILL UP</span><span class="sc" aria-hidden="true">DRILL UP</span><span class="lv" aria-hidden="true">DRILL UP</span></h1></div>
-  <div class="m3plq"><div class="m3sub"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
+  <div class="m3hr"><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div></div>
+ <div class="m3t"><div class="m3lw" translate="no"><span class="m3pipe" aria-hidden="true"><i></i></span><h1 class="m3lg" aria-label="DRILL UP"><span class="mt">DRILL UP</span><span class="rv" aria-hidden="true">DRILL UP</span><span class="sc" aria-hidden="true">DRILL UP</span><span class="lv" aria-hidden="true">DRILL UP</span></h1></div>
+  <div class="m3plq"><div class="m3sub" translate="no"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
  <div class="m3sp" id="m3sp"></div>
  <div class="m3c">
   <button class="du-btn du-btn--primary m3go pr" onclick="MM2.go()"><span class="m3lk l" aria-hidden="true"></span><span class="m3lk r" aria-hidden="true"></span><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
@@ -216,7 +217,7 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Garázsban) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b>${ver()} • Core Quest</b></div>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • Core Quest</b></div>
    <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
  </div>
 </div>
@@ -247,8 +248,10 @@ const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
  css,html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
- after(){try{css();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fit('m3d1');MM2.fit('m3d2');MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()});MM2.chk()}catch(e){}},
- fit(id){const el=document.getElementById(id);if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
+ after(){try{css();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});MM2.chk()}catch(e){}},
+ // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px)
+ fitAll(){MM2.fit('m3d1');MM2.fit('m3d2');for(const e of document.querySelectorAll('#mm .m3b span,#mm .m3fb span,#mm .m3go .t,#mm .m3go .s,#mm .m3k'))MM2.fit(e)},
+ fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
  place(){try{const sp=document.getElementById('m3sp'),h=document.getElementById('m3hero'),m=document.querySelector('#mm .m3');if(!sp||!h||!m)return;const s=sp.getBoundingClientRect(),r=m.getBoundingClientRect(),A=900/638;
   const hh=cl(s.height*1.9,r.width*.55,r.width*1.1/A),w=hh*A,top=s.top-r.top+s.height/2-hh*.52,left=(r.width-w)/2;
   Object.assign(h.style,{width:Math.round(w)+'px',left:Math.round(left)+'px',top:Math.round(top)+'px'});
@@ -257,7 +260,7 @@ const MM2={upd:false,tip:null,cur:null,
  chk(){try{if(W.Capacitor||!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;navigator.serviceWorker.getRegistration().then(r=>{const u=!!(r&&r.waiting);if(u!==MM2.upd){MM2.upd=u;if(MM2.on()&&!MM2.cur)showMM()}}).catch(()=>{})}catch(e){}},
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
-  w.innerHTML=k==='gar'?modal(L('Garázs & fejlesztés','Garage & upgrades'),IC.garage,garage()):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+  w.innerHTML=k==='gar'?modal(L('Garázs & fejlesztés','Garage & upgrades'),IC.garage,garage()):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  close(){MM2.cur=null;const w=document.getElementById('m3w');if(w)w.innerHTML=''},
  buy(k){const b=document.getElementById('m3mb'),st=b?b.scrollTop:0;try{if(W.FEEL&&FEEL.sys)FEEL.sys(()=>buy(k));else buy(k)}catch(e){}
   // a menü újrarajzolása (pénz, felszerelés), majd a garázs ugyanott nyílik meg újra

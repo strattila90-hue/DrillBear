@@ -8,7 +8,7 @@
 'use strict';
 const DG=W.DG,DX=W.DX;if(!DG||!DX)return;W.MODS=W.MODS||[];W.MODS.push('hd2ddepot');
 const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const hs=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
 const lvR=k=>{try{return Math.max(0,(S.bd&&S.bd[k])|0)}catch(e){return 0}};// nyers szint (0..19) – a mozdony generációihoz
 const lvl=k=>{try{return Math.min(6,Math.max(0,(S.bd&&S.bd[k])|0))}catch(e){return 0}};

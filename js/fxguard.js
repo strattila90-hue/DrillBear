@@ -86,7 +86,7 @@ const FXG={TILT,BLOOM,NM,
    else FXG.over[i]=0}},
  reset(){FXG.lv.fill(0);FXG.bad.fill(0);FXG.over.fill(0);FXG.ms.fill(0);FXG.tr=-1;FXG.won.fill(0);FXG.wbad.fill(0);FXG.wN=0;FXG.wK=1;FXG.wtr=-1;FXG.wHold=0;FXG.wLow=0;FXG.wapply();try{if(W.DLOG&&DLOG.add)DLOG.add(DLOG.C.FXG,0,0,'visszaállítva a játékos kérésére / reset by the player')}catch(e){}},
  any(){for(let i=0;i<NE;i++)if(FXG.lv[i])return true;for(let i=0;i<NW;i++)if(FXG.won[i])return true;return false},
- setHTML(){const en=(()=>{try{return!!(W.I18N&&I18N.lang==='en')}catch(e){return false}})(),L=(h,e)=>en?e:h;
+ setHTML(){const en=(()=>{try{return!!(W.I18N&&I18N.lang!=='hu')}catch(e){return false}})(),L=(h,e)=>en?e:h;
   return '<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="FXG.reset();this.textContent=\''+L('Effektek visszaállítva','Effects restored')+'\'">{i:refresh} '+
    L('Visszavett effektek visszaállítása','Restore reduced effects')+(FXG.any()?' ('+L('van visszavett','some reduced')+')':'')+'</button>'}
 };

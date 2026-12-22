@@ -43,7 +43,7 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);BRG.mT=-1e9}
   if(BRG.measure(c,now))BRG.lay(w,BRG.hv,HR,BRG.nh,L);BRG.t+=dt;
   const x=c.getContext('2d');if(!x)return;x.setTransform(dpr,0,0,dpr,0,0);
-  const k=w*1e4+h+BRG.hv*1e8+(L[3]|0)*7+(L[9]|0)*13+(L[10]|0)*17+dpr+(W.I18N&&I18N.lang==='en'?.5:0);if(k!==BRG.stK){BRG.ST=BRG.build(w,h,dpr);BRG.stK=k}
+  const k=w*1e4+h+BRG.hv*1e8+(L[3]|0)*7+(L[9]|0)*13+(L[10]|0)*17+dpr+(W.I18N&&I18N.lang!=='hu'?.5:0);if(k!==BRG.stK){BRG.ST=BRG.build(w,h,dpr);BRG.stK=k}
   if(BRG.ST)x.drawImage(BRG.ST,0,0,w,h);else{x.fillStyle=b.WALL[0];x.fillRect(0,0,w,h)}
   let X=0,D=0,st='idle';try{X=S.x||0;D=Math.max(0,S.depth||0);st=S.st}catch(e){}
   if(W.SON){SON.step(dt,X,D,st,now);SON.draw(x,L[0]+6,L[1]+6,L[2]-12,L[3]-12);BRG.legend(x)}

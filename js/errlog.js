@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('errlog');
-const K='du_errs',en=()=>{try{return W.I18N&&I18N.lang==='en'}catch(e){return false}};
+const K='du_errs',en=()=>{try{return W.I18N&&I18N.lang!=='hu'}catch(e){return false}};
 const ERRLOG={
  list(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}},
  add(m){try{m=String(m||'').slice(0,200);if(!m)return;const a=ERRLOG.list(),l=a[a.length-1];if(l&&l.m===m){l.n=(l.n||1)+1}else a.push({t:new Date().toISOString(),m,n:1});while(a.length>20)a.shift();localStorage.setItem(K,JSON.stringify(a))}catch(e){}},

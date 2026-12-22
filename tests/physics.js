@@ -78,7 +78,7 @@ t('kézi WOB az optimumon = automata; kevesebb terhelés lassabb, több gyorsabb
  near(m.T.S.depth,a.T.S.depth,1e-6,'optimum');ok(lo.T.S.depth-50<(a.T.S.depth-50)*.8,'kevesebb terhelés lassabb');
  ok(hi.T.S.depth>=a.T.S.depth,'több terhelés nem lassabb');ok(hi.T.S.hw>a.T.S.hw*3,'gyorsabb kopás: '+hi.T.S.hw+' vs '+a.T.S.hw);ok(hi.sb.WOB.last.wobN>0)});
 t('kézi túlterhelés: figyelmeztető üzenet (angolul is), hiba nélkül; AUTO-ra váltva megszűnik a többlet',()=>{const g=dr(null,g=>g.sb.WOB.set(100),240),S=g.T.S;
- ok(JSON.stringify(S.log).includes('WOB'),'üzenet');const en=require('fs').readFileSync(__dirname+'/../js/i18n_en2.js','utf8');ok(/Weight on bit \(WOB\) too high/.test(en));
+ ok(JSON.stringify(S.log).includes('WOB'),'üzenet');const en=require('fs').readFileSync(__dirname+'/../lang/en.js','utf8');ok(/Weight on bit \(WOB\) too high/.test(en));
  g.sb.WOB.toggle();ok(g.sb.WOB.auto());eq(g.frames(30),[]);eq(g.sb.WOB.last.wearK,1)});
 t('mentés: a WOB-beállítás megmarad; régi mentés (mezők nélkül) automata módban indul',()=>{const g=boot(),S=g.T.S;eq(g.sb.WOB.auto(),true);eq(g.sb.WOB.w(),-1);g.sb.WOB.set(40);g.T.save();
  const g2=boot({store:g.store});eq(g2.T.S.set.wba,0);near(g2.T.S.wb,.4,1e-12);eq(g2.sb.WOB.auto(),false);near(g2.sb.WOB.w(),.4,1e-12);
@@ -130,7 +130,7 @@ t('felzárkóztatás (offline/háttér) alatt a kézi terhelés automatára vál
 t('felület: WOB-sorban stick-slip jelző, Műhely-sorban szárfáradás; a riasztás AUTO gombot ad; betöltés és gyorsítótár',()=>{const g=boot(),X=g.sb,fs=require('fs');
  ok(/id="dWbS"/.test(X.WOB.chip()));ok(/Szárfáradás|fatigue/.test(X.SSL.lineHTML()));const d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/add\('slip','fault'/.test(d)&&/add\('ssf','fault'/.test(d));
  ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/slip.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/slip.js'"));
- const en=fs.readFileSync(__dirname+'/../js/i18n_en2.js','utf8');for(const k of Object.values(X.SSL.TX))ok(en.includes(JSON.stringify(k)),'angol: '+k)});
+ const en=fs.readFileSync(__dirname+'/../lang/en.js','utf8');for(const k of Object.values(X.SSL.TX))ok(en.includes(JSON.stringify(k)),'angol: '+k)});
 
 group('Z36) v5.93: audit, Nyugodt kép, fülekre bontott beállítások, csendes vízbetörés');
 t('audit: álló gépnél a WOB-sor stick-slip jelzője nem világít (a legutóbbi érték ellenére)',()=>{const g=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},120),X=g.sb,S=g.T.S,D=X.document,E={},el=id=>E[id]||(E[id]={id,className:'',textContent:'',title:'',value:'',style:{}});
@@ -209,7 +209,7 @@ t('mélységskála: a HAZA gomb fölött ér véget (gyorsítótárazott helyzet
 t('egységes betű: a HUD vásznas feliratai Chakra Petch / rendszer-betűvel; angolul „armor” (nem „armour”)',()=>{const fs=require('fs');
  for(const f of['damage','face','gauge','gauges','steam','seismo','lab','look','dread','drillui','power','cockpit','o2tank']){const s=fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8');for(const m of s.matchAll(/([0-9.]+)px Georgia/g))ok(+m[1]<6,f+': '+m[0]);ok(!/px Georgia,serif/.test(s),f)}
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8');ok(!/x\.font='(12px|bold 12px|10px) Georgia'/.test(ix),'HUD-felirat (az épület festett táblája marad)');
- for(const f of['i18n_rig','mm2','i18n_en','i18n_en2'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
+ for(const f of['mm2','../lang/en'])ok(!/[Aa]rmour/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f)});
 t('toast (v7.10): egysoros, a végén „…”; nincs egysoros levágás-szabály a Depón (az új sor mindenütt ugyanaz)',()=>{const c=require('fs').readFileSync(__dirname+'/../ui.css','utf8');
  const m=/html:root body #toast#toast\{([^}]*)\}/.exec(c);ok(m,'végső szabály');ok(/white-space:nowrap!important/.test(m[1])&&/text-overflow:ellipsis!important/.test(m[1])&&/height:20px!important/.test(m[1]),'egy sor, 20 px');ok(!/html\.dpon body:not\(\[data-mm="1"\]\) #toast\{/.test(c),'a Depó egysoros szabálya megszűnt')});
 group('Z42) v5.97: felugró üzenet a menüfüleken, keskeny telefon');

@@ -10,7 +10,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('theme');
 const D=W.THEMEDATA;
-const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const valid=k=>D.KEYS.indexOf(k)>=0;
 const read=()=>{try{if(W.localStorage&&W.localStorage.getItem(D.LS)!=null)W.localStorage.removeItem(D.LS)}catch(e){}return D.DEF};/* v7.14: mindig Dioráma */

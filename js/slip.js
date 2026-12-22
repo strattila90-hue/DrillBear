@@ -7,7 +7,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('slip');
-const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang==='en'}catch(e){return false}},L=(hu,en)=>EN()?en:hu;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang!=='hu'}catch(e){return false}},L=(hu,en)=>EN()?en:hu;
 const WARN_GAP_MS=10000,   // figyelmeztetések legfeljebb ennyi időnként
  HAP_SLIP=[20,30,20,30,20],HAP_BREAK=[80,60,160];
 const TX={

@@ -9,7 +9,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gfxbase');
 const D=W.GSDATA,G0=()=>W.GSURF;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const BK=Object.freeze(['shed','trafo','ws','tank']);
 const rnd=n=>((Math.sin(n*127.1)*43758.5)%1+1)%1;// = index.html rnd (a fák helye ugyanaz)
 const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
@@ -67,7 +67,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   const g=new P.Graphics(),M=new P.Matrix(),k=D.PANEL_M/(S.T.panel.width||256);M.scale(k,k);g.beginTextureFill({texture:S.T.panel,color:S.gainH(S.hx(H.ROOF_C),pg),matrix:M});
   g.drawPolygon([X(H.X0-H.EAVE),Y(H.Y0+H.H),X(H.X0+H.W/2),Y(H.ROOF),X(H.X0+H.W+H.EAVE),Y(H.Y0+H.H)]).endFill();c.addChild(g)}},
  // a sütött kulcsok (egész szám: nincs szövegfoglalás)
- lang(){try{return W.I18N&&I18N.lang==='en'?1:0}catch(e){return 0}},
+ lang(){try{return W.I18N&&I18N.lang!=='hu'?1:0}catch(e){return 0}},
  // a sütés lépcsője az eszköz-px/m-hez (K · a világ-puffer nagyítása): a legkisebb, ami ≥ annál (a 4 lépcső indexe a kulcs része)
  pick(K){const Q=D.BAKE_PPM,d=K*G0().k;let i=0;while(i<Q.length-1&&Q[i]<d)i++;GBASE.ppm=Q[i];return i},
  bakeAll(lit,K){const S=G0(),lg=GBASE.lang(),v=(S.ver*4+GBASE.pick(K))*4;let lv=1;try{lv=W.SRF?SRF.lv('tr'):1}catch(e){}

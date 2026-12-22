@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),ROOT=path.join(__di
 const ls=d=>fs.readdirSync(path.join(ROOT,d)).filter(f=>/\.(js|css)$/.test(f)).map(f=>d+'/'+f);
 const walk=d=>fs.readdirSync(path.join(ROOT,d),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):/\.js$/.test(e.name)?[d+'/'+e.name]:[]);
 // a felület forrása: oldalak, stíluslapok, szkriptek, adatok, fizikai mag, a mobil héj kiegészítője
-const UI=()=>['index.html','privacy.html','ui.css','mobile/shim/native-app.js'].concat(ls('ui'),ls('js'),ls('data'),walk('core'));
+const UI=()=>['index.html','lang/en.js','privacy.html','ui.css','mobile/shim/native-app.js'].concat(ls('ui'),ls('js'),ls('data'),walk('core'));
 // emoji és piktogram: a teljes Emoji-blokk, Misc Symbols / Dingbats, nyilak, műszaki jelek, geometriai formák (▲▼▶■●…)
 const EMOJI=/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u27F0-\u27FF\u2B00-\u2BFF\u2300-\u23FF\u2190-\u21FF\u25A0-\u25FF\u2122\u2139\uFE0F]/gu;
 // az egyetlen kivétel: a régi mentések emojijait ikonná fordító táblázat (ICONDATA.EMO) kulcsai

@@ -10,7 +10,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('testmode');
 const D=W.TSTDATA,KEY='drillup1';
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const ic=n=>W.ICN?ICN(n):'';
 const $=id=>{try{return typeof document!=='undefined'&&document.getElementById?document.getElementById(id):null}catch(e){return null}};

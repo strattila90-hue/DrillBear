@@ -27,7 +27,7 @@ let BASEP=null;const bp=n=>{if(!BASEP){BASEP=new Map();for(const l of LY)for(con
 const sum=o=>{let t=0;for(const n in o)t+=o[n];return t};
 const kgf=n=>{const f=FD.find(x=>x[0]==n);return f?f[4]:0};
 const now=()=>Date.now();
-const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return typeof I18N!=='undefined'&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  // ---------- rakomány: hely, korlát, tömörítés ----------
  saved(){let t=0;for(const n in S.cq)t+=S.cq[n];return t*(1-ROOM)},

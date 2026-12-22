@@ -11,13 +11,15 @@ function boot(o={}){
  const ctx2d=P(),mkc=(w,h)=>({clientWidth:w,clientHeight:h,width:0,height:0,getContext:()=>ctx2d}),cv=mkc(360,420),mc=mkc(360,740),dpc=mkc(360,170);
  const stub=()=>({innerHTML:'',textContent:'',style:{setProperty(){}},className:'',classList:{add(){},remove(){},toggle(){}},remove(){},appendChild(){},click(){}});
  const doc={querySelector:s=>s=='#dpc'?dpc:s=='#cv'?(o.noCanvas?null:cv):s=='#mc'?(menu?mc:null):s=='#mm'?(menu?{set innerHTML(v){},remove(){menu=false}}:null):s=='#toast'?{set textContent(v){toasts.push(v)},style:{}}:stub(),
-  createElement:()=>Object.assign(mkc(0,0),stub()),addEventListener(){},body:{appendChild(){}},head:{appendChild(){}},hidden:false};
+  createElement:()=>Object.assign(mkc(0,0),stub()),addEventListener(){},body:{appendChild(){}},head:{appendChild(){}},hidden:false,
+  write(h){for(const m of h.matchAll(/src="([^"]+)"/g))vm.runInContext(fs.readFileSync(path.join(ROOT,m[1]),'utf8'),sb,{filename:m[1]})}};/* a nyelvi betöltő (js/i18n_load.js) document.write-ja */
  const sb={document:doc,localStorage:ls,navigator:{hardwareConcurrency:8,deviceMemory:8},devicePixelRatio:o.dpr||1,AudioContext:function(){return P()},requestAnimationFrame(){},setInterval(){return 0},
   setTimeout(f){sb.__timers.push(f);return sb.__timers.length},clearTimeout(){},addEventListener(){},location:{href:'',reload(){sb.__reloaded=1}},confirm:()=>true,
   __timers:[],__now:o.now||1.7e12,URL:{createObjectURL:()=>'blob:x',revokeObjectURL(){}},Blob:function(){},FileReader:function(){},console};
  /* v7.25.2: o.rm = a telefon „kevesebb mozgás” beállítása (élő MediaQueryList-csonk: sb.__rmq.matches futás közben állítható) */
  if('rm' in o){sb.__rmq={matches:!!o.rm,addEventListener(){}};sb.matchMedia=q=>/reduced-motion/.test(q)?sb.__rmq:{matches:false,addEventListener(){}}}
  sb.window=sb;vm.createContext(sb);vm.runInContext('Date.now=()=>__now',sb);
+ vm.runInContext(fs.readFileSync(path.join(ROOT,'lang/en.js'),'utf8'),sb,{filename:'lang/en.js'});/* az angol szótár magyar futásnál is vizsgálható */
  const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),re=/<script(?:\s+src="([^"]+)")?\s*>([\s\S]*?)<\/script>/g;let m;
  while(m=re.exec(html)){if(m[1]&&o.skip&&o.skip.includes(m[1]))continue;vm.runInContext(m[1]?fs.readFileSync(path.join(ROOT,m[1]),'utf8'):m[2],sb,{filename:m[1]||'index.html'})}
  vm.runInContext('globalThis.__api={};'+NAMES.map(n=>`Object.defineProperty(__api,'${n}',{get(){try{return ${n}}catch(e){return undefined}},set(v){try{${n}=v}catch(e){}},configurable:true})`).join(';'),sb);

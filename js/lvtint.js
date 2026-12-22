@@ -17,7 +17,7 @@ const LVT={mul:new Uint32Array([0xffffff,0xffffff,0xffffff]),add:new Uint32Array
  row(i,lv){return i===2?D.TRK[cl(lv|0,0,D.TRK.length-1)]:D.MAT[cl(lv|0,0,D.MAT.length-1)]},
  // a sík kitöltés színe (a Műhely-rajz és a kártyák alatti jelölés): k = 'f' | 'h' | 'l'
  fill(k,lv){const i=k==='f'?0:k==='h'?1:2;return LVT.row(i,lv==null?LVT.level(i):lv).fill},
- name(k,lv){const i=k==='f'?0:k==='h'?1:2,r=LVT.row(i,lv==null?LVT.level(i):lv);let en=false;try{en=W.I18N&&I18N.lang==='en'}catch(e){}return r.n[en?1:0]},
+ name(k,lv){const i=k==='f'?0:k==='h'?1:2,r=LVT.row(i,lv==null?LVT.level(i):lv);let en=false;try{en=W.I18N&&I18N.lang!=='hu'}catch(e){}return r.n[en?1:0]},
  // képkockánként: ts (s); o.ht: a rajzolt fej szintje (a mach() paramétere), ha van
  upd(ts,ht){LVT.t=ts;
   for(let i=0;i<3;i++){const lv=i===0&&ht!=null&&Number.isFinite(+ht)?cl(ht|0,0,D.MAT.length-1):LVT.level(i),r=LVT.row(i,lv);LVT.lv[i]=lv;LVT.mul[i]=r.mul;LVT.add[i]=r.add;LVT.a[i]=r.a;

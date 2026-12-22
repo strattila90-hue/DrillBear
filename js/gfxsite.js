@@ -11,7 +11,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gfxsite');
 const D=W.GTDATA,SD=W.GSDATA;if(!D||!SD)return;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const G0=()=>W.GSURF,GB=()=>W.GBASE,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const KS=Object.freeze(['lab','rig','pad']);
 const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,lv:{lab:0,rig:0},

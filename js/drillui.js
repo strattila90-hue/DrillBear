@@ -13,9 +13,9 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('drillui');
-const EN=()=>!!(W.I18N&&I18N.lang==='en'),L=(hu,en)=>EN()?en:hu;
+const EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu;
 const cl=(v,a,b)=>v<a?a:v>b?b:v,num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
-const dec=(v,d)=>{const s=(+v).toFixed(d);return EN()?s:s.replace('.',',')};
+const dec=(v,d)=>{const s=(+v).toFixed(d);return W.I18N?s.replace('.',I18N.dc):s.replace('.',',')};
 const GN={drl:['FÚRÁS','DRILLING'],en:['ENERGIA','POWER'],ops:['MŰVELETEK','OPERATIONS'],ins:['MŰSZERFAL','INSTRUMENTS']};
 // riasztási kategóriák (sorrend = prioritás azonos szinten belül)
 const CAT={crit:[0,'Kritikus veszély','Critical danger'],heat:[1,'Túlmelegedés','Overheating'],pres:[2,'Nyomásprobléma','Pressure problem'],
@@ -308,7 +308,7 @@ function bcDraw(st,force){const I=ctInfo(st),b=document.getElementById('dBc');if
  const blink=I.bl?Math.floor(Date.now()/250)%2:1,tv=st.t==null?null:Math.min(99.9,st.t);
  const mv=st.m==null?null:Math.min(9999,st.m),key=P.k+'|'+st.k+'|'+(tv==null?'-':tv.toFixed(2))+'|'+(mv==null?'-':mv.toFixed(1))+'|'+blink+'|'+I.lc;if(!force&&!P.rs&&CT.bc===key)return;CT.bc=key;
  const x=P.x;x.setTransform(P.dp,0,0,P.dp,0,0);x.clearRect(0,0,P.w,P.h);/* v5.99: zuhanás közben a dobok a talajig hátralévő MÉTERT mutatják (4 dob), a másodperc a felirat mögé kerül */
- if(mv!=null){ctFrame(x,P.w,P.h,I.lab+(tv!=null?' · '+tv.toFixed(1).replace('.',EN()?'.':',')+' s':''),I.lc||'#4fd06a',!!I.lc&&!!blink);const D=odDig(mv,4),c4=[];for(let i=3;i>=0;i--)c4.push([D[i][0],D[i][1],mv<20&&i===0,1]);ctRow(x,P.w,P.h,c4,'m');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}return}
+ if(mv!=null){ctFrame(x,P.w,P.h,I.lab+(tv!=null?' · '+tv.toFixed(1).replace('.',W.I18N?I18N.dc:',')+' s':''),I.lc||'#4fd06a',!!I.lc&&!!blink);const D=odDig(mv,4),c4=[];for(let i=3;i>=0;i--)c4.push([D[i][0],D[i][1],mv<20&&i===0,1]);ctRow(x,P.w,P.h,c4,'m');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}return}
  ctFrame(x,P.w,P.h,I.lab,I.lc||'#4fd06a',!!I.lc&&!!blink);
  /* két egész dob + piros tized dob (legfeljebb 99,9 mp) */let cells;if(tv==null)cells=[['–',0,false],['–',0,false],['–',0,true,3]];else{const D=odDig(tv*10,3);cells=[[D[2][0],D[2][1],false],[D[1][0],D[1][1],false],[D[0][0],D[0][1],true,3]]}
  ctRow(x,P.w,P.h,cells,'s');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}}

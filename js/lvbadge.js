@@ -7,7 +7,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('lvbadge');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const PIP_MAX=12;                      // ennyi szintig pöttyök, fölötte sáv
 const cl=(v,a,b)=>v<a?a:v>b?b:v,int=v=>Math.max(0,Math.round(+v||0));
 const LVB={

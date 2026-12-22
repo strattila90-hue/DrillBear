@@ -39,8 +39,8 @@ const ANOM={TX,AN,shadowT:0,pillT:0,
   try{if(id==='rw'){const g=W.GM?GM.ens():{};g.ct=Math.max(W.GM?GM.tempC(d):0,num(g.ct,20)-150);g.ht=Math.max(30,num(g.ht,35)-10);if(W.DEP&&DEP.add)DEP.add('Ringwoodit',50);else S.cg['Ringwoodit']=(S.cg['Ringwoodit']||0)+50;msg('{i:temp} '+TX.relief,1)}
    if(id==='bio')msg('{i:micro} '+TX.sample,1);
    if(id==='llsvp'){ANOM.shadowT=12;msg(TX.shadow,1)}}catch(e){}
-  try{msg(a.ic+' '+TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString('hu-HU')+' m). '+TX.reward+': +'+ft(rw)+'.',1)}catch(e){}
-  try{if(W.CUT)CUT.play('anom',{t:({bio:'fun',rw:'cry'})[id]||'ali',ic:a.ic,n:TX[id],txt:TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString('hu-HU')+' m).',dep:d})}catch(e){}
+  try{msg(a.ic+' '+TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m). '+TX.reward+': +'+ft(rw)+'.',1)}catch(e){}
+  try{if(W.CUT)CUT.play('anom',{t:({bio:'fun',rw:'cry'})[id]||'ali',ic:a.ic,n:TX[id],txt:TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m).',dep:d})}catch(e){}
   try{if(typeof ding==='function')ding()}catch(e){}
   ANOM.pill(a,rw);const hk=W.HK&&W.HK['anom.find'];if(hk)for(const f of hk.slice()){try{f(a)}catch(x){}}return id},
  // kis, nem blokkoló értesítő (lapos színek, nincs elmosás)
@@ -74,7 +74,7 @@ const LOGB={f:'all',CAT,FL,max:60,
   if(!sh.length)o+=`<div class="mu">${TX.empty}</div>`;
   // v6.15 C: a bejegyzés gomb (érintéssel, egérrel, billentyűzettel nyitja az olvasókártyát – js/kncard.js); a színe a fajtából
   for(const e of sh){const kd=W.KNOW&&KNOW.KINDS[e.kind],col=kd?kd.c:'#f0a030';
-   o+=`<button type="button" class="du-tile lgE lg-${e.cat} kn-${e.kind||'x'}" data-k="${e.k}" style="--c:${col}"><span class="lgI">${e.ic}</span><span class="lgT"><b>${e.t}</b><span class="mu"><span class="lgC">${kd?kd.n:CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString('hu-HU')+' m':''}</span>${e.x?`<span class="mu lgX">${e.x}</span>`:''}</span><span class="lgA" aria-hidden="true">›</span></button>`}
+   o+=`<button type="button" class="du-tile lgE lg-${e.cat} kn-${e.kind||'x'}" data-k="${e.k}" style="--c:${col}"><span class="lgI">${e.ic}</span><span class="lgT"><b>${e.t}</b><span class="mu"><span class="lgC">${kd?kd.n:CAT[e.cat]}</span>${e.d!=null?' · '+Math.round(e.d).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m':''}</span>${e.x?`<span class="mu lgX">${e.x}</span>`:''}</span><span class="lgA" aria-hidden="true">›</span></button>`}
   if(L.length>sh.length)o+=`<div class="mu">+${L.length-sh.length} ${TX.more}</div>`;
   return o+'</div>'}catch(e){return''}}};
 W.ANOM=ANOM;W.LOGB=LOGB;

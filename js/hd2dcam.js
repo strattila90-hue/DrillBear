@@ -7,7 +7,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('hd2dcam');
 const D=()=>W.THEMEDATA&&W.THEMEDATA.HDEP;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const fin=(v,d)=>Number.isFinite(v)?v:d;
 const ls=(k,v)=>{try{if(v===undefined)return W.localStorage?localStorage.getItem(k):null;localStorage.setItem(k,v)}catch(e){return null}};

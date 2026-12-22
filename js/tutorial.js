@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('tutorial');
-const en=()=>{try{return W.I18N&&I18N.lang==='en'}catch(e){return false}};
+const en=()=>{try{return W.I18N&&I18N.lang!=='hu'}catch(e){return false}};
 /* v7.28: frissített lépések (Auto fúrás, fék, raktér és HAZA, Depó, Műhely, csuklós kanyar); az 5. elem a kiemelt gomb CSS-választója (ha épp látszik) */
 const ST=[
  ['{i:pick} Üdv a Core Questben!','{i:pick} Welcome to Core Quest!','Egy lánctalpas fúrógépet irányítasz a Föld rétegein át. Fúrj mélyre, hozz fel ásványokat, add el őket, és fejleszd a gépet.','You steer a tracked drilling machine down through the real layers of the Earth. Drill deep, bring up minerals, sell them and upgrade your machine.',''],

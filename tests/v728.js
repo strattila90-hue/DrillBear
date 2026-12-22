@@ -13,7 +13,7 @@ t('tutorial: 9 lépés HU és EN, a mai játékmenet (Auto fúrás, fék, rakté
 t('tele raktér: HUDDATA küszöb; a Depó gomb villog, a föld alatt a HAZA is („tele a raktér” HU/EN); „kevesebb mozgás” mellett állandó keret',()=>{
  const g=boot(),H=g.sb.HUDDATA,D=g.sb.DESK,S=g.T.S;ok(Object.isFrozen(H));eq(H.FULL_K,.98);eq(H.NAV_DEPOT_I,3);ok(typeof D.full==='function'&&typeof D.flash==='function');
  S.cg={};eq(D.full(),false,'üres raktér');const c=require('vm').runInContext('cap()',g.sb);S.cg={granite:c};eq(D.full(),true,'tele');S.cg={granite:c*.5};eq(D.full(),false);S.cg={granite:NaN};eq(D.full(),false,'NaN nem tele');
- const ds=rd('js/desk.js');ok(/nvFull/.test(ds)&&/hFull/.test(ds)&&/tele a raktér/.test(ds));ok(/"tele a raktér":"hold full"/.test(rd('js/i18n_en2.js')));
+ const ds=rd('js/desk.js');ok(/nvFull/.test(ds)&&/hFull/.test(ds)&&/tele a raktér/.test(ds));ok(/"tele a raktér":"hold full"/.test(rd('lang/en.js')));
  const css=rd('ui/screens.css');ok(/#nv \.du-btn--nav\.nvFull\{[^}]*animation:duFull/.test(css)&&/#homeBig\.hFull\{animation:duFull/.test(css));ok(/@media \(prefers-reduced-motion:reduce\)\{#nv \.du-btn--nav\.nvFull,#homeBig\.hFull\{animation:none/.test(css));
  ok(/if\(window\.DESK&&DESK\.flash\)DESK\.flash\(\)/.test(rd('index.html')),'a gombsor újrarajzolása után is');
  const ix=rd('index.html'),sw=rd('sw.js');ok(ix.includes('<script src="data/hud.js"></script><script src="js/tutorial.js"></script>'));ok(sw.includes("'data/hud.js'"))});

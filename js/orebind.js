@@ -12,7 +12,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('orebind');
 const OD=W.ORESDATA,P=OD.POCKET,N=P.VIS_MAX,NP=P.PIECE_MAX,CP=OD.CELL_PX;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
  VX:new Float64Array(NP),VD:new Float64Array(NP),VA:new Float64Array(NP),VW:new Float64Array(NP),VH:new Float64Array(NP),VO:new Int16Array(NP),VF:new Int8Array(NP),n:0,
  GX:new Float64Array(N),GD:new Float64Array(N),GS:new Float64Array(N),gn:0,

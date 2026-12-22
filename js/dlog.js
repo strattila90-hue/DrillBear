@@ -153,7 +153,7 @@ const DLOG={C:Object.freeze(C_),N,
   {const tc=DLOG.turns();o.push(L('Fordulások: ','Turns: ')+'ARC '+tc[0]+' · GRID '+tc[1]+' · PIVOT '+tc[2]+L(' (összevont állapotváltás: ',' (merged state changes: ')+tc[3]+')')}
   o.push(L('(Személyes adatot nem tartalmaz.)','(Contains no personal data.)'));o.push('');
   for(let k=0;k<DLOG.n;k++)o.push(DLOG.line(k,en));return o.join('\n')},
- en(){try{return!!(W.I18N&&I18N.lang==='en')}catch(e){return false}},
+ en(){try{return!!(W.I18N&&I18N.lang!=='hu')}catch(e){return false}},
  // v7.14: a fordulások összesítője: [ARC, GRID, PIVOT indulások, összevont állapotváltások] (csak másoláskor számol)
  turns(){const o=[0,0,0,0],a=intern('ARC'),g=intern('GRID'),p=intern('PIVOT');for(let k=0;k<DLOG.n;k++){const j=DLOG.at(k);if(C[j]!==C_.TURN)continue;if(A[j]){if(X[j]===a)o[0]++;else if(X[j]===g)o[1]++;else if(X[j]===p)o[2]++}else o[3]+=B[j]}return o},
  // v7.14: a cél képfrissítés (fps) – a képkocka-korlát, vagy korlát nélkül a mért legjobb ablak (legalább 60)

@@ -5,7 +5,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('uturn');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const UT_MARGIN_M=3;   // az ív teteje és a felszín közti biztonsági távolság (m)
 const UO={};           // újrahasznosított kimenet (UPD.climb)
 const WARN_MS=5000;    // a figyelmeztetések ritkítása (ms)

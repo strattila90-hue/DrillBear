@@ -6,7 +6,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('wob');
-const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang==='en'}catch(e){return false}},L=(hu,en)=>EN()?en:hu;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),EN=()=>{try{return I18N.lang!=='hu'}catch(e){return false}},L=(hu,en)=>EN()?en:hu;
 const UI_DT=.2,        // a pult frissítése ennyi másodpercenként (nem minden képkockán)
  WARN_GAP_MS=8000,     // a túlterhelés-figyelmeztetés legfeljebb ennyi időnként
  OVER_WARN=.1,         // ennyivel az optimum fölött figyelmeztet

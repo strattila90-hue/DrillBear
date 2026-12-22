@@ -9,7 +9,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('gfxyard');
 const D=W.GSDATA;if(!D||!D.OIL||!D.YARD)return;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const G0=()=>W.GSURF,GB=()=>W.GBASE;
 const YK=Object.freeze(['oil','yd1','yd2']);
 const GYARD={built:false,st:{draw:0},

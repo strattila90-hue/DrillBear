@@ -51,7 +51,7 @@ const EL=Object.freeze([
 const BASE=Object.freeze(['base','alap (minden be)','baseline (all on)',-1]),ST=[];
 for(let i=0;i<EL.length;i++){ST.push(BASE);ST.push(Object.freeze([EL[i][0],EL[i][1],EL[i][2],i]))}ST.push(BASE);Object.freeze(ST);
 const NS=ST.length,DUR=NS*C.STAGE_MS;
-const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang==='en'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
+const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang!=='hu'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
 const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100;
 // néma rajzfelület: minden metódus semmit sem tesz és önmagát adja (színátmenet, minta, getTransform), a beállított tulajdonságokat megjegyzi
 let NUL=null;const NST={width:0,a:1,b:0,c:0,d:1,e:0,f:0,globalAlpha:1,lineWidth:1},FN={};

@@ -6,7 +6,7 @@
    Állapot: S.trk={m:anyag,own:[..],sk:kinézet,sko:[..],ash:0|1,lv:0..5}. Hiányzó mező = alapértelmezés (régi mentés változatlan). */
 (function(W){
 'use strict';
-const L2=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L2=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 W.MODS=W.MODS||[];W.MODS.push('tracks');
 const MAT=[
  {n:'Acél lánctalp',d:'Gyári, hegesztett szénacél lánctagok.',mu:0,wr:1,sp:1,heat:0,p:0,col:null},

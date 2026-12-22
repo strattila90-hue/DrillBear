@@ -10,7 +10,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('arc');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const VEC={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]},ax=d=>d==='L'||d==='R'?0:1,N=16,MINDEPTH=2.5;
 const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
  on(){try{return S.set.arc===1}catch(e){return false}},

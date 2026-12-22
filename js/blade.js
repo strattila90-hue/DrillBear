@@ -13,7 +13,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('lk');
 const D=W.LKDATA,K_=W.LKP,C=W.CUTP,G=W.PDLG,TAU=Math.PI*2;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const cl=(v,a,b)=>v<a?a:v>b?b:v,fin=Number.isFinite,LWD=(x,w,K)=>{x.lineWidth=Math.max(1,w*K)};
 const VX={L:-1,R:1,U:0,D:0},VY={L:0,R:0,U:-1,D:1},LRUD='LRUD';
 const HOT=[];for(let i=0;i<16;i++){const h=i/15;HOT.push('rgb('+Math.round(120+135*h)+','+Math.round(60+50*(1-h))+',30)')}

@@ -1,0 +1,15 @@
+/* DrillUp – nyelvfüggő szövegszabályok (v7.31). Csak a szöveget érintik: a gombok, műszerek és panelek helye minden nyelven ugyanaz.
+   Az irányítógombok sorrendje arabul sem tükröződik (a BAL gomb mindig bal oldalon van); csak a szöveg folyik jobbról balra. */
+@layer screens{
+/* összekapcsolódó írások: a betűköz széttörné a szavakat */
+html[lang="ar"],html[lang="hi"]{--track-display:0}
+html[lang="ar"] *,html[lang="hi"] *{letter-spacing:0!important}
+/* arab: minden szövegblokk a saját tartalma szerinti irányban, a számok és mértékegységek a helyükön */
+html[lang="ar"] :is(p,span,b,i,div,td,th,li,h1,h2,h3,h4,button,label,summary,small,option,a){unicode-bidi:plaintext}
+/* magas ékezetek és összetett jelek: nagyobb sortáv */
+html[lang="ar"],html[lang="hi"]{--lh-tight:1.35;--lh-body:1.6}
+/* kínai, japán: a készülék betűje; a nagybetűsítésnek és a dőlt betűnek itt nincs értelme */
+html[lang="zh"]{--font-display:'Zilla Slab','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;--font-body:'IBM Plex Sans','PingFang SC','Noto Sans SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+html[lang="ja"]{--font-display:'Zilla Slab','Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif;--font-body:'IBM Plex Sans','Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif}
+html:is([lang="zh"],[lang="ja"]) :is(i,em){font-style:normal}
+}

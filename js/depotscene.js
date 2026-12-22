@@ -4,7 +4,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotscene');
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const NAMES={s:'Raktártelep',b:'Szállítószalag',v:'Vagonok',m:'Mozdony'},ICON={s:'{i:crane}',b:'{i:gear}',v:'{i:wagon}',m:'{i:loco}'};
 const money=v=>{try{return ft(v)}catch(e){return String(Math.round(v))+' Ft'}};
 const SHORT_FT=1e7;   // a csempén e fölött rövid alak („210 Mrd Ft”), hogy kiférjen

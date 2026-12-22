@@ -11,7 +11,7 @@ const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=
  VDN=20,DN_K=.5,DN_P=4,DN_LAG=.4,EMIN=.4;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „[down] X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
-const LT=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const LT=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 // a szakasz mentén egy irányban megtehető út a (cx,cd) pontból (-1: a pont nincs a szakasz kapszulájában) – NET.reach belső lépése
 const rch=(g,cx,cd,dx,dd,PD)=>{if(!NET.hit(g,cx,cd,PD))return -1;
  if(g[0]===g[2]){const lo=Math.min(g[1],g[3]),hi=Math.max(g[1],g[3]);return dd>0?hi-cd:dd<0?cd-lo:(dx>0?g[0]+HW-cx:cx-(g[0]-HW))}
@@ -167,7 +167,7 @@ const BK={held:false,on:false,lv:0,drag:null,
  btn(){return `<button id="bBK" class="du-ctl pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'{i:brake}'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
  // v5.85: függőleges ipari tolókar – lent KI, fent BE (teljes fék, megáll az aknában), közte arányos fékerő; koppintás = BE/KI
  sld(){const p=Math.round(BK.lv*100);return `<div id="bBK" class="bkV${BK.on?' bkon':''}${BK.lv>0?' bkp':''}" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="${BK.txt()}" aria-label="Zuhanófék: húzd fel = erősebb fék, fent = BE (megáll); koppintás = be/ki" style="--v:${BK.lv}" onpointerdown="BK.sd(event)" onkeydown="BK.key(event)"><span class="bkT"><i class="bkL" aria-hidden="true"></i>${BK.lng()?'BRAKE':'FÉK'}</span><i class="bkR" aria-hidden="true"><i class="bkF"></i><i class="bkN"></i><i class="bkH"></i></i><b class="bkS">${BK.txt()}</b></div>`},
- lng(){return !!(W.I18N&&I18N.lang==='en')},
+ lng(){return !!(W.I18N&&I18N.lang!=='hu')},
  txt(){return BK.lv<=0?(BK.lng()?'OFF':'KI'):BK.lv>=.9?(BK.lng()?'ON':'BE'):Math.round(BK.lv*100)+'%'},
  setLv(v){const was=BK.lv,n=Math.round(clamp(+v||0,0,1)*20)/20;BK.lv=n;BK.on=n>=.9;NET.bkIn=n;BK.upd();
   // a fék lazításakor az aknában rögzített gép elenged és tovább zuhan (a maradék fékerővel)
@@ -209,7 +209,7 @@ if(W.on){
  on('hud',V=>{if(!NET.falling&&NET.bk<.05&&NET.shake<.02)return;const x=V.x,w=V.w;x.save();
   if(NET.falling){x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=1.5;const sp=NET.vz;for(let i=0;i<26;i++){const px=(i*47.3)%w,q=((V.ts*sp*.0012*(.7+i%4*.15)+i*.37)%1),py=V.h*(1-q);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+Math.min(60,6+sp*.8));x.stroke()}
    // egysoros sáv a játéktér tetején, a HUD-kártyák fölött: sebesség, talajig, zuhanófék és hő
-   const X0=8,W2=w-16,Y0=30,H2=20,dist=Math.max(0,NET.floor(S.x,S.depth)-S.depth),ds=dist>=1e3?(dist/1e3).toFixed(1).replace('.',',')+' km':Math.round(dist)+' m';
+   const X0=8,W2=w-16,Y0=30,H2=20,dist=Math.max(0,NET.floor(S.x,S.depth)-S.depth),ds=dist>=1e3?(dist/1e3).toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' km':Math.round(dist)+' m';
    x.fillStyle='rgba(10,8,6,.92)';rr(x,X0,Y0,W2,H2,7);x.fill();x.strokeStyle=Math.sin(V.ts/110)>0?'#ff3b2f':'#7a1a12';x.lineWidth=1.4;x.stroke();
    x.textBaseline='middle';x.textAlign='left';x.font='bold 11px "Zilla Slab",Georgia,serif';x.fillStyle='#ff6a4a';x.fillText('{i:warn} '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
    x.font='10px "Zilla Slab",Georgia,serif';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);

@@ -7,7 +7,7 @@ const paint=(store,lv,set)=>{const g=boot({store});g.engineOn();const S=g.T.S,sb
  const cv=sb.document.querySelector('#dpc');cv.clientWidth=412;cv.clientHeight=520;cv.width=0;cv.height=0;if(set)set(g,S,sb);
  for(let i=0;i<8;i++)sb.DG.paint(.05);return{g,sb,cv,S}};
 t('regisztráció: az új fájlok az index.html-ben és az sw.js gyorsítótárában; a gomb szövege angolul is; a vászon csak Dioráma módban kap érintés-kezelést',()=>{
- const h=rd('index.html'),sw=rd('sw.js'),css=rd('ui.css'),en=rd('js/i18n_en2.js');
+ const h=rd('index.html'),sw=rd('sw.js'),css=rd('ui.css'),en=rd('lang/en.js');
  for(const f of['js/hd2dbulk.js','js/hd2dcam.js']){ok(h.includes('<script src="'+f+'"></script>'),f);ok(sw.includes("'"+f+"'"),f)}
  ok(h.indexOf('js/hd2dcam.js')<h.indexOf('js/hd2ddepot.js'),'a depórajz előtt töltődik');
  ok(/:root\[data-theme="hd2d"\] #dpc\{touch-action:none!important/.test(css));ok(/"Közeli":"Close-up"/.test(en)&&/"Áttekintés":"Overview"/.test(en))});

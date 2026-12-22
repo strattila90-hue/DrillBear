@@ -133,7 +133,7 @@ t('szűrő-gombok a Tudás fülön: a kiválasztott kategória látszik, a több
  L.f='scientific';h=L.html();ok(/Kola SG-3/.test(h)&&!/A Pokol bejárata/.test(h));L.f='relic';ok(/még nincs bejegyzés/.test(L.html()));L.setF('xyz');eq(L.f,'all');ok(!/backdrop-filter\s*:|blur\(/.test(require('fs').readFileSync(ROOT+'/js/deepanom.js','utf8')),'nincs elmosás')});
 
 group('AN3) Repó-higiénia: fordítások és service worker');
-t('az új modulok minden magyar szövege szerepel az angol szótárban (js/i18n_en.js)',()=>{const g=boot(),D=g.sb.I18N_DICT;const miss=[];
+t('az új modulok minden magyar szövege szerepel az angol szótárban (lang/en.js)',()=>{const g=boot(),D=g.sb.I18N_DICT;const miss=[];
  const mods=[['GM',g.sb.GM.TX],['DRV',g.sb.DRV.TX],['ANOM',g.sb.ANOM.TX]].concat(g.sb.HZH?[['HZH',g.sb.HZH.TX]]:[]).concat(g.sb.HSFX&&g.sb.HSFX.TX?[['HSFX',g.sb.HSFX.TX]]:[]);
  for(const[m,TX]of mods)for(const k in TX){const v=TX[k];if(!(v in D)||!D[v])miss.push(m+'.'+k+': '+v)}eq(miss,[])});
 t('az index.html minden helyi szkriptje és stíluslapja szerepel az sw.js gyorsítótár-listáján (A), és minden listázott fájl létezik',()=>{const h=fs.readFileSync(ROOT+'/index.html','utf8'),sw=fs.readFileSync(ROOT+'/sw.js','utf8');

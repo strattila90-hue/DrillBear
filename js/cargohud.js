@@ -5,7 +5,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('cargohud');
-const L=(hu,en)=>{try{return I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const WARN=.7,FULL=.9,          // színküszöbök (a raktér telítettsége)
  PW=96,PH=40,GAP=6,             // a jelző mérete és távolsága a páncél-kijelzőtől (CSS px)
  COL=['#6fd08a','#f0b030','#ff5a3a'],EDGE=['rgba(255,255,255,.18)','rgba(240,176,48,.7)','rgba(255,90,58,.95)'];

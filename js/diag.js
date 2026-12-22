@@ -28,7 +28,7 @@ const C=Object.freeze({
  DEP_MIN_PX:20          // a depó vászna ekkora fölött számít láthatónak
 });
 const MODES=Object.freeze(['quick','depot','reopen','play','gpu','flush']);const PLAYV=m=>m==='play'||m==='gpu'||m==='flush';/* v7.16: (f) öblítő bontás – mint a (c), de minden egység a saját GPU-idejével (js/fprof.js FPR.fl) *//* a fúrás nézetben futó mérések */
-const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang==='en'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
+const L=(hu,en,lang)=>{let l=lang;if(!l)try{l=W.I18N&&I18N.lang!=='hu'?'en':'hu'}catch(e){l='hu'}return l==='en'?en:hu};
 const pnow=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const r1=v=>Math.round(v*10)/10;
 const cut=(s,n)=>String(s==null?'':s).replace(/[^\x20-\x7e\u00a0-\u024f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n);

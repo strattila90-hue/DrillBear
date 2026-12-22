@@ -14,7 +14,7 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 W.BL=[['Kézi kazán',0,0,5,0,0],['Biztonsági szelepes kazán',1,0,4,0,4e5],['Nyomásszabályozós kazán',2,1,3,0,8e6],['Automata tüzelésű kazán',2,2,2,0,1.2e8],['Intelligens kazánvezérlő',2,2,1,1,2e9]];
 const LEFT_COL=['face','hull','cgo'],LEFT_COL_X=240; // a bal oldali kijelzőoszlop kártyái (x < LEFT_COL_X px)
 const BAR=16; // 1,0 névleges nyomás = 16 bar (kijelzés)
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 /* v7.16: jelzőgomb-küszöbök (névleges nyomás arányában) – riasztás: túlnyomás szelep nélkül, szivárgás, lánchiba; jelzés: szelep kellene / kézi tüzelés kell */
 const KZ_HOT=1.05,KZ_HI=1.0,KZ_LOWF=.2;
 const STM={op:0,ka:-1,held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst:0,
@@ -126,7 +126,7 @@ const STM={op:0,ka:-1,held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A
   try{const cv=document.getElementById('cv'),hb=STM.leftBot();const ds=W.DESK?DESK.s||1:1,top=Math.round(((cv?cv.offsetTop:0)+(hb>0?hb*ds+8:104))/ds);/* nagy kijelzőn a panel a vásznas kijelzőkkel együtt nő (zoom: --dss) */if(w._t!==top){w._t=top;w.style.top=top+'px'}
    // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
    const rbs=['tlB','cinBtn','pnBtn'].map(i=>document.getElementById(i)).filter(b=>b&&b.offsetParent!==null);if(rbs.length){const rt=Math.min(...rbs.map(b=>b.offsetTop)),lim=rt-6;if(rt>0){const cmp=(top+128)*ds>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',(top+w.offsetHeight)*ds>lim);try{const us=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uis'))||1;st.style.setProperty('--kzs',Math.round(170*ds/(document.documentElement.classList.contains('dsk')?us:1))+'px')}catch(_){}}}/* a gombok függőleges helye a vízszintes eltolástól független, így nem kell tárolni */}catch(e){}
-  const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
+  const pb=(o.p*BAR).toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
   document.getElementById('kzF').style.width=Math.round(o.f*100)+'%';
   const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL._s!==fl){FL._s=fl;FL.textContent=fl}
   const hot=o.p>1.05&&B[1]<1,hint=o.lk?['Szivárgás – tartsd a {i:wrench} gombot','#ff5a45']:hot?['Túl magas – tartsd a {i:steam} gombot','#ff9a30']:o.p<.45?[B[2]===2||o.au?'Melegszik…':'Hideg – tüzelj {i:flame}','#6cc4ff']:['Optimális – teljes teljesítmény','#7cf09a'];
@@ -159,7 +159,7 @@ const STM={op:0,ka:-1,held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A
  hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hb=STM.leftBot(),X=6,Y=hb>0?hb+6:104,w=122,h=58;
   if(W.PN)PN.reg('kz',X,Y,w,h);
   const hot=o.p>1.05&&B[1]<1,bl=(hot||o.lk)&&Math.floor(V.ts/280)%2===0;x.save();x.fillStyle='rgba(8,10,12,.97)';x.strokeStyle=bl?'#ff4a3a':'rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill();x.stroke();
-  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#cdbfa8';x.fillText('{i:steam} KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
+  x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#cdbfa8';x.fillText('{i:steam} KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px "JetBrains Mono",ui-monospace,monospace';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' bar',X+w-20,Y+12);
   const bx=X+8,bw=w-16;x.fillStyle='#2a2118';x.fillRect(bx,Y+19,bw,6);const pw=bw*cl(o.p/1.5,0,1);x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#5ab0e8':'#58e07c';x.fillRect(bx,Y+19,pw,6);
   x.fillStyle='rgba(255,255,255,.85)';x.fillRect(bx+bw/1.5-.5,Y+17,1,10); // névleges határ
   x.fillStyle='#bfb09a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='left';x.fillText(B[2]===2?'TŰZ · AUTO':'TŰZ',bx,Y+37);x.fillStyle='#2a2118';x.fillRect(bx+(B[2]===2?52:24),Y+31,bw-(B[2]===2?52:24),6);x.fillStyle=o.f<.2?'#ff5a45':'#ff9a30';x.fillRect(bx+(B[2]===2?52:24),Y+31,(bw-(B[2]===2?52:24))*o.f,6);

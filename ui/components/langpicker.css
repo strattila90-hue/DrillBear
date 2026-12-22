@@ -1,0 +1,23 @@
+/* DrillUp – nyelvválasztó (v7.31): zászlós gomb a főmenüben (.lngBtn) és a nyelvek kéthasábos rácsa (.lngGrid) a főmenüben és a Beállításokban.
+   Lekerekített, szálcsiszolt acél gombok sarokszegecsekkel; a kiválasztott réz keretet kap. Csak tokenek (ui/tokens.css). */
+@layer screens{
+.lngFl{flex:none;display:block;width:30px;height:20px;border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--edge-dark),0 1px 3px var(--edge-dark);overflow:hidden}
+.lngFl svg{display:block;width:100%;height:100%}
+.lngBtn.du-btn,.lngIt.du-btn{border-radius:var(--sp-5);border-color:var(--c-iron-400);color:var(--c-parchment-100);
+ background:var(--tex-brushed),linear-gradient(180deg,var(--c-iron-400),var(--c-iron-500) 46%,var(--c-iron-700) 54%,var(--c-iron-600));
+ box-shadow:var(--sh-sunk),var(--sh-hi),var(--sh-lo)}
+.lngBtn.du-btn,.lngIt.du-btn{display:flex;align-items:center}
+.lngBtn.du-btn{width:auto;flex:none;min-height:var(--touch-min);padding:0 var(--sp-3);gap:var(--sp-2);font:700 var(--text-sm)/1 var(--font-body);letter-spacing:.04em}
+.lngBtn .icn{width:18px;height:18px;color:var(--c-copper-300)}
+.lngGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);width:100%}
+.lngIt.du-btn{--rivet-inset:7px;width:100%;min-width:0;min-height:56px;padding:var(--sp-1) var(--sp-4);gap:var(--sp-2);justify-content:flex-start;text-align:start;
+ font:600 var(--text-base)/var(--lh-tight) var(--font-body);letter-spacing:0;
+ background:var(--rivets),var(--tex-brushed),linear-gradient(180deg,var(--c-iron-400),var(--c-iron-500) 46%,var(--c-iron-700) 54%,var(--c-iron-600))}
+.lngIt b{min-width:0;font-weight:600;overflow-wrap:break-word}
+.lngIt.du-btn[aria-pressed="true"]{border-color:var(--edge-copper);color:var(--accent-hi);box-shadow:var(--sh-sunk),var(--sh-hi),inset 0 0 0 1px var(--accent),var(--sh-glow)}
+.lngBtn.du-btn:focus-visible,.lngIt.du-btn:focus-visible{border-color:var(--focus);box-shadow:var(--sh-sunk),var(--sh-hi),var(--ring)}
+.lngBtn.du-btn:active,.lngIt.du-btn:active{box-shadow:var(--sh-sunk),var(--sh-press)}
+@media (max-width:340px){.lngIt.du-btn{padding:var(--sp-1) var(--sp-3);font-size:var(--text-sm)}.lngFl{width:24px;height:16px}}
+/* a főmenü jobb felső oszlopa: egyenleg, alatta a nyelvgomb */
+.m3hr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-2)}
+}

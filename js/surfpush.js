@@ -10,7 +10,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('surfpush');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2;
-const L=(hu,en)=>{try{return W.I18N&&I18N.lang==='en'?en:hu}catch(e){return hu}};
+const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const HO_MAX=20;                       // ennyi krátert jegyez meg
 const ARM_A=[-3.5,-9.5],ARM_B=1.75;    // a karok csuklói a gép tengelyén (m, a csúcstól hátrafelé) és oldalt
 const PAD_X=[3.6,6.2],PAD_W=1.4;       // a talpak távolsága a lyuk közepétől és szélessége (m)
