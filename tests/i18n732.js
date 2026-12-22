@@ -1,11 +1,11 @@
-/* v7.31: nyelvcsomagok, zászlós nyelvválasztó, szétválasztott felület */
+/* v7.32: nyelvcsomagok, zászlós nyelvválasztó, szétválasztott felület */
 'use strict';
 module.exports=({group,t,eq,ok,boot})=>{
 const fs=require('fs'),path=require('path'),vm=require('vm'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),ex=f=>fs.existsSync(path.join(ROOT,f));
 const sbx=files=>{const w={};w.window=w;vm.createContext(w);for(const f of files)vm.runInContext(rd(f),w);return w};
 const LD=sbx(['data/langs.js']).LANGDATA,TR=LD.LIST.map(l=>l.k).filter(k=>k!=='hu'&&k!=='en'),PK={},UN={};for(const k of TR){const w=sbx(['lang/'+k+'.js']);PK[k]=w.I18N_PACK;UN[k]=w.I18N_UNITS}
 const ph=s=>(s.match(/\{(?:\d|i:\w+)\}/g)||[]).sort().join(' ');
-group('Z150) v7.31: nyelvcsomagok, nyelvválasztó, szétválasztott felület');
+group('Z150) v7.32: nyelvcsomagok, nyelvválasztó, szétválasztott felület');
 
 t('10 nyelv: saját név, számformátum, zászló; a választott nyelv fájlja létezik',()=>{eq(LD.LIST.map(l=>l.k).sort(),['ar','cs','de','en','hi','hu','ja','sk','uk','zh']);
  for(const l of LD.LIST){ok(l.n&&l.loc&&/^</.test(l.flag),l.k);ok(l.k==='hu'||ex('lang/'+l.k+'.js'),l.k)}});

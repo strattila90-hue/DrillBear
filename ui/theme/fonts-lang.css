@@ -1,4 +1,4 @@
-/* DrillUp – a nyelvcsomagok kiegészítő betűi (v7.31). A ui/tokens.css alap betűi a magyar jelkészletre szűkítettek; itt ugyanazokhoz a családnevekhez
+/* DrillUp – a nyelvcsomagok kiegészítő betűi (v7.32). A ui/tokens.css alap betűi a magyar jelkészletre szűkítettek; itt ugyanazokhoz a családnevekhez
    a közép-európai (č ř ľ ß ä), cirill, arab és dévanágari jelek tartoznak. A unicode-range miatt a böngésző egy fájlt csak akkor tölt le,
    ha a kiválasztott nyelv szövege tényleg használja. A kínai és a japán a készülék saját betűjével jelenik meg (egy ilyen készlet több MB lenne).
    Licenc: SIL OFL 1.1 – assets/fonts/OFL-ZillaSlab-IBMPlexSans-JetBrainsMono.txt */

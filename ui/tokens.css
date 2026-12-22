@@ -19,7 +19,7 @@
  --track-display:.05em;                                                   /* gombok és panel-fejlécek betűköze */
 
  /* ---- tipográfiai skála ---- */
- --text-2xs:12px;   /* KIZÁRÓLAG a HUD-műszerek apró címkéi (v7.31: 11 helyett 12, tulajdonosi kérés: nagyobb szöveg) */
+ --text-2xs:12px;   /* KIZÁRÓLAG a HUD-műszerek apró címkéi (v7.32: 11 helyett 12, tulajdonosi kérés: nagyobb szöveg) */
  --text-xs:13px;--text-sm:15px;--text-base:17px;--text-lg:18px;--text-xl:22px;--text-2xl:28px;
  --lh-tight:1.2;    /* címek, gombok */
  --lh-body:1.45;    /* szövegtörzs */

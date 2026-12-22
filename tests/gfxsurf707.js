@@ -171,7 +171,7 @@ t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az
  // szinkron „thenable” (a tesztfuttató nem vár ígéretre): ok/hiba azonnal továbbadva
  const F=x=>x&&typeof x.then==='function'&&'e' in x?x:P(x),P=(v,e)=>({then(f,r){try{return e?(r?F(r(e)):P(0,e)):F(f?f(v):v)}catch(x){return P(0,x)}},catch(r){return e?F(r(e)):P(v)},v,e});
  const ev={},added=[];let fail=false;const ctx={self:{addEventListener:(k,f)=>ev[k]=f,skipWaiting(){}},clients:{claim(){}},setTimeout,
-  caches:{open:()=>P({addAll:l=>{if(!l.some(x=>/^lang\/de/.test(x)))added.push(l.slice());/* v7.31: a nyelvcsomagok saját listája (LANG_PRE) – tests/i18n731.js */return fail&&l.some(x=>/assets\/gfx\//.test(x))?P(0,new Error('net')):P()}}),keys:()=>P([])}};
+  caches:{open:()=>P({addAll:l=>{if(!l.some(x=>/^lang\/de/.test(x)))added.push(l.slice());/* v7.32: a nyelvcsomagok saját listája (LANG_PRE) – tests/i18n732.js */return fail&&l.some(x=>/assets\/gfx\//.test(x))?P(0,new Error('net')):P()}}),keys:()=>P([])}};
  vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;',ctx);
  eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
  ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');

@@ -1701,5 +1701,11 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "ötvözetek":"alloys",
 "a köpeny fő ásványa":"the main mineral of the mantle",
 "fúrófejek":"drill bits",
-"ásványszerű":"mineraloid"
+"ásványszerű":"mineraloid",
+"Alapnézet":"Base view",
+"Elszállítás":"Ship out",
+"Öntöde":"Foundry",
+"Öntöde · csapolás":"Foundry · tapping",
+"Ürítő":"Unloading",
+"Mentés exportálása":"Export save"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

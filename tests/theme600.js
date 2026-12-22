@@ -88,7 +88,7 @@ t('4. szakasz – izometrikus depó: Dioráma módban hibátlan minden szinten, 
   for(let i=0;i<12;i++)sb.DG.paint(.016);ok(!sb.HDEP.err,sb.HDEP.err);ok(!sb.DG.err,sb.DG.err);const ks=sb.DX.hits.map(h=>h.k).join('');for(const k of'sbv')ok(ks.includes(k),k+' '+ks);
   for(const h of sb.DX.hits)ok(isFinite(h.x)&&isFinite(h.y)&&isFinite(h.w)&&isFinite(h.h),'véges terület '+h.k);ok(sb.DX.hits.length<=8,'előre lefoglalt helyek')}});
 t('4. szakasz – a Dioráma depó mindig be (v7.14); a felülnézeti rajz megmaradt hívható; a depó adatai érvényesek',()=>{const g=boot(),sb=g.sb,D=sb.THEMEDATA.HDEP;ok(sb.HDEP.on());
- ok(/DT\.paint\(dt\)/.test(String(sb.DG.paint)));for(const k of['DIRT','RAIL','TIE','BALLAST','WIN','WIN_D','NIGHT','BG'])ok(HEX.test(D[k]),k);
+ ok(/HD\.paint\(dt\)/.test(String(sb.DG.paint)));for(const k of['DIRT','RAIL','TIE','BALLAST','WIN','WIN_D','NIGHT','BG'])ok(HEX.test(D[k]),k);
  for(const k of['GRASS','CONC','BRICK','ROOF','WOOD','ROOF2','IRON','COP','COP_D','BRS','ORE'])for(const c of D[k])ok(HEX.test(c),k+' '+c);for(const a of D.CC)for(const c of a)ok(HEX.test(c));
  ok(D.PW>0&&D.PH>0&&D.PIX>=1&&D.ZOOM_TALL>=1&&D.ZOOM_WIDE>=1);ok(D.TREES.every(q=>q[0]>=0&&q[0]<=D.PW&&q[1]>=0&&q[1]<=D.PH),'a fák a telken');
  ok(rd('index.html').includes('<script src="js/hd2ddepot.js"></script>')&&rd('sw.js').includes("'js/hd2ddepot.js'"))});

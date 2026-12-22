@@ -1,4 +1,4 @@
-/* Drill Up – a depó-rajz közös állapota és bekötése. A jelenetet a felülnézet rajzolja (js/depottop.js, js/depotmach.js);
+/* Drill Up – a depó-rajz közös állapota és bekötése. A jelenetet az izometrikus dioráma rajzolja (js/hd2ddepot.js);
    ez a modul csak a simított animációs állapotot (DG) tartja, és a depó nézetét erre a rajzra köti.
    DG.t: eltelt idő (s) · DG.sp: szalag/daru sebessége 0..1 (simított indulás-leállás) · DG.bph: szalagfázis · DG.cph: darufázis 0..1
    DG.fs: silók kijelzett töltöttsége 0..1 (simítva) · DG.err: az utolsó rajzhiba szövege. */

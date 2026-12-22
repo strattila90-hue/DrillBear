@@ -1,4 +1,4 @@
-/* DrillUp – nyelvválasztó (v7.31): zászlós gomb a főmenüben (.lngBtn) és a nyelvek kéthasábos rácsa (.lngGrid) a főmenüben és a Beállításokban.
+/* DrillUp – nyelvválasztó (v7.32): zászlós gomb a főmenüben (.lngBtn) és a nyelvek kéthasábos rácsa (.lngGrid) a főmenüben és a Beállításokban.
    Lekerekített, szálcsiszolt acél gombok sarokszegecsekkel; a kiválasztott réz keretet kap. Csak tokenek (ui/tokens.css). */
 @layer screens{
 .lngFl{flex:none;display:block;width:30px;height:20px;border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--edge-dark),0 1px 3px var(--edge-dark);overflow:hidden}

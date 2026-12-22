@@ -8,8 +8,8 @@
   1. vedd fel az `index.html` szkriptlistájába,
   2. vedd fel az `sw.js` `A` gyorsítótár-listájába,
   3. kiadáskor emeld az `sw.js` `V` és az `index.html` `VER` értékét.
-- **Szövegek:** a játék magyarul íródott; az angol a `lang/en.js` szótárból jön (`"magyar": "English"`), a többi nyelv (`lang/de.js`, `sk`, `cs`, `uk`, `ar`, `zh`, `ja`, `hi`) az angolból (`"English": "Deutsch"`). Csak a kiválasztott nyelv fájlja töltődik be (`js/i18n_load.js`). Új látható szövegnél a magyar és az angol mellett **mind a 8 nyelvet** add meg; a `tests/i18n731.js` hibát jelez, ha egy nyelvből hiányzik egy szöveg. Kódban a nyelv vizsgálata `I18N.lang!=='hu'` (nem `==='en'`). Új nyelv: egy sor a `data/langs.js`-ben + `lang/<kód>.js` + `sw.js` `LANG_PRE`.
-- **Felület (v7.31):** a kinézet a `ui/` mappában van, képernyőnként külön fájlban – előbb ott keresd, ne a `js/`-ben:
+- **Szövegek:** a játék magyarul íródott; az angol a `lang/en.js` szótárból jön (`"magyar": "English"`), a többi nyelv (`lang/de.js`, `sk`, `cs`, `uk`, `ar`, `zh`, `ja`, `hi`) az angolból (`"English": "Deutsch"`). Csak a kiválasztott nyelv fájlja töltődik be (`js/i18n_load.js`). Új látható szövegnél a magyar és az angol mellett **mind a 8 nyelvet** add meg; a `tests/i18n732.js` hibát jelez, ha egy nyelvből hiányzik egy szöveg. Kódban a nyelv vizsgálata `I18N.lang!=='hu'` (nem `==='en'`). Új nyelv: egy sor a `data/langs.js`-ben + `lang/<kód>.js` + `sw.js` `LANG_PRE`.
+- **Felület (v7.32):** a kinézet a `ui/` mappában van, képernyőnként külön fájlban – előbb ott keresd, ne a `js/`-ben:
   - `ui/tokens.css` – színek, betűk, méretek, szegecs és fémtextúra (itt változtatva az egész játék követi); `ui/components.css` – gomb (`.du-btn`), panel, csempe kinézete;
   - `ui/theme/` – alap, nyelvi betűk (`fonts-lang.css`), szövegillesztés a leghosszabb nyelvhez (`textfit.css`);
   - `ui/components/` – közös elemek (gombok, üzenetszalag, nyelvválasztó); `ui/screens/` – `mainmenu`, `hud` (Fúrás), `depot`, `workshop`, `knowledge`, `settings`, `topbar` stílusa, illetve a `.js` párjuk a tartalommal.

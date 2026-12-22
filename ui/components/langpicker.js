@@ -1,4 +1,4 @@
-/* DrillUp – nyelvválasztó komponens (v7.31). LANGUI.btn(): a főmenü zászlós gombja; LANGUI.grid(): a nyelvek rácsa (főmenü-ablak és Beállítások).
+/* DrillUp – nyelvválasztó komponens (v7.32). LANGUI.btn(): a főmenü zászlós gombja; LANGUI.grid(): a nyelvek rácsa (főmenü-ablak és Beállítások).
    Csak HTML-t ad és a választást továbbítja (I18N.set – menti a nyelvet és újratölt). Nyelvlista, saját nevek, zászlók: data/langs.js;
    kinézet: ui/components/langpicker.css. A nyelvek neve a saját nyelvén áll, ezért a fordító nem nyúl hozzá (translate="no"). */
 (function(W){'use strict';

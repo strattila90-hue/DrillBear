@@ -1,4 +1,4 @@
-/* DrillUp – szövegillesztés (v7.31): a feliratok a leghosszabb nyelven (német, ukrán, szlovák) is kiférnek 360 px szélességen.
+/* DrillUp – szövegillesztés (v7.32): a feliratok a leghosszabb nyelven (német, ukrán, szlovák) is kiférnek 360 px szélességen.
    Elv: a felirat előbb tördelődik (elválasztással, ha a böngésző ismeri a nyelvet), nem csonkul és nem lóg ki; a gomb magassága nő.
    Új feliratnál ide vedd fel az elemet, ne rögzített szélességet adj neki. */
 @layer screens{

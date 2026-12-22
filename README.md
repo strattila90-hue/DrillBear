@@ -30,12 +30,23 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest gameplay" width="300"></p>
 
 ## Screenshots
-<p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Starting a dive from the launch pad: instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen: machine, depot and train cards, the isometric yard and upgrade tiles" width="240"></p>
+<p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Starting a dive from the launch pad: instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"></p>
 
-## What's new (v7.27 – v7.31)
+## What's new in v7.31 – the depot, rebuilt
+<p><img src="docs/tapping.jpg" alt="Tapping in the foundry: the tap hole opens, white-yellow metal flows down the runner into the ladles, the hole is plugged, the metal cools and crusts over" width="560"></p>
 
-- **10 languages** (v7.31): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The flag button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
-- **Larger text** (v7.31): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
+- **Tapping in the foundry**: every 24 seconds the furnace's tap hole is drilled open and white-yellow iron bursts out in a shower of sparks. It runs down a refractory channel into the ladles, while the slag floating on top is held back by a dam and led off to a slag pot. The metal's colour follows its real temperature (Newton cooling from 1480 °C): a white-yellow core, edges cooling to orange and red, and a dark crust whose cracks still glow. Smoke, heat shimmer, and at night the molten metal lights up the yard.
+- **It grows with your depot**: a bigger furnace, a longer channel and 1, 2 or 3 ladles as the storage yard is upgraded. The overhead crane then carries the iron to the ingot moulds.
+- **The machine reverses onto the workshop**: after a dive the drilling machine backs up to the workshop's unloading gate, the roller door opens, and the ore pours into the pit.
+- **A connected yard**: two railway tracks with a crossover run across the whole screen, a road with a level crossing, walkways, a conveyor gallery to the foundry, gutters and manholes.
+- **One depot view**: the old top-down view is gone – the depot is now only the isometric 3D-style scene, and you can only zoom in from the base view.
+
+<p><img src="docs/depot-unload.jpg" alt="The drilling machine reversing into the workshop's unloading gate" width="420"></p>
+
+## What's new (v7.27 – v7.32)
+
+- **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The flag button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
+- **Larger text** (v7.32): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
 <p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
 
 - **Articulated machine** (v7.27–v7.29): a two-part body with a flexible joint and a friction shield; it turns on the spot in 3D and steers through curves.
@@ -90,6 +101,14 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 
 ---
 ⭐ If you like it, please give it a star — it really helps!
+
+## v7.31 – Depot rebuilt, tapping in the foundry
+- Depot: top-down view removed, zoom only in from the base view; a paint error falls back to the simpler isometric drawing instead of the old view.
+- Night fix: an undefined variable in the Pixi lamp light made the depot fall back to the top view on phones at night.
+- The machine reverses onto the workshop's unloading gate (roller door, grated pit, falling ore); iron foundry with furnace, overhead crane and ingot moulds.
+- Yard: two tracks with a crossover across the whole screen, road and level crossing, walkways, conveyor gallery, gutter and manholes.
+- Tapping cycle (open, flow, close, cool) with temperature-driven colours, crust and glowing cracks, slag separation, ladles, sparks, smoke and light from a pre-allocated pool (no per-frame allocation); scales with the storage-yard level.
+- "Ship out" button text translated in English.
 
 ## v7.30 – Calm machine, crew boards first, brake LED, dripping meltdown
 - Machine tremor replaced by a slow sway (max 0.5 px, 1.5–2 Hz); hard-rock and stick-slip jolts stay; none with "reduce motion".

@@ -38,7 +38,7 @@ t('betűk egy forrásból: régi családnevek és fájlok nincsenek; a három sa
  const sw=rd('sw.js');for(const k of['JetBrains','IBMPlex','ZillaSlab'])ok(fl.some(f=>f.includes(k))&&new RegExp('assets/fonts/'+k).test(sw),k)});
 
 // világtérbeli rajz: a vászon a kamerával skálázott, a „px” itt világegység (táblák, matricák, sírkő, depó-térkép) – a padló a képernyőtéri HUD-ra és felületre vonatkozik
-const WORLD=new Set(['js/rig.js','js/surface.js','js/relics.js','js/fuelvis.js','js/damage.js','js/tunnels.js','js/cine.js','js/depottop.js','js/hd2ddepot.js','js/bridge.js','js/dread.js','js/bitgfx.js','js/complex2.js','js/caves.js','js/intro.js','js/mmfx.js','js/o2tank.js','js/surfpush.js','js/gauges.js']);
+const WORLD=new Set(['js/rig.js','js/surface.js','js/relics.js','js/fuelvis.js','js/damage.js','js/tunnels.js','js/cine.js','js/hd2ddepot.js','js/bridge.js','js/dread.js','js/bitgfx.js','js/complex2.js','js/caves.js','js/intro.js','js/mmfx.js','js/o2tank.js','js/surfpush.js','js/gauges.js']);
 t('vászon-betűk: minden betűsor a három saját család egyikével kezdődik; képernyőtéri feliratban fix méret 11px alatt nincs',()=>{const bad=[];
  for(const f of ls('js',/\.js$/)){const s=rd(f);
   for(const m of s.matchAll(/\.font\s*=\s*(['`])([^'`]*?)\1/g)){const v=m[2];const p=v.match(/(\d+(?:\.\d+)?)px\s+(.*)$/);

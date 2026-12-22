@@ -13,7 +13,7 @@ const C=W.Capacitor;if(!C||!C.registerPlugin)return;
 const REPO='strattila90-hue/DrillUp';
 const P=n=>{try{return C.isPluginAvailable&&!C.isPluginAvailable(n)?null:C.registerPlugin(n)}catch(e){return null}};
 const UPD=P('CapacitorUpdater'),HAP=P('Haptics'),SHR=P('Share'),FSY=P('Filesystem');
-const en=()=>!!(W.I18N&&W.I18N.lang==='en'),t=(hu,e)=>en()?e:hu;
+const en=()=>!!(W.I18N&&W.I18N.lang!=='hu'),t=(hu,e)=>en()?e:hu;
 const say=m=>{try{if(typeof W.toast==='function')W.toast(m)}catch(e){}};
 const NA={build:+W.APPBUILD||0};W.NAPP=NA;
 
@@ -26,13 +26,14 @@ const android=()=>{try{return C.getPlatform()==='android'}catch(e){return false}
 async function newest(){
  const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
  if(!r.ok)throw new Error('HTTP '+r.status);
- const rel=await r.json();let best=null,apk='',minWeb=0,minApk=0;const sums={};
+ const rel=await r.json();let best=null,apk='',minWeb=0,minApk=0,nat=0;const sums={};
  for(const a of rel.assets||[]){const n=a.name||'';let m;
   if(m=/^web-b(\d+)\.zip$/.exec(n)){if(!best||+m[1]>best.n)best={n:+m[1],url:a.browser_download_url}}
   else if(n==='CoreQuest.apk')apk=a.browser_download_url;
   else if(m=/^websum-b(\d+)-([0-9a-f]{64})\.txt$/.exec(n))sums[m[1]]=m[2];
-  else if(m=/^policy-w(\d+)-a(\d+)\.txt$/.exec(n)){minWeb=+m[1];minApk=+m[2]}}
- return best&&Object.assign(best,{apk,minWeb,minApk,sum:sums[best.n]||''});
+  else if(m=/^policy-w(\d+)-a(\d+)\.txt$/.exec(n)){minWeb=+m[1];minApk=+m[2]}
+  else if(m=/^native-[0-9a-f]+-b(\d+)\.txt$/.exec(n))nat=+m[1]}// v7.31: ettől a buildtől változatlan a natív app
+ return best&&Object.assign(best,{apk,minWeb,minApk,nat,sum:sums[best.n]||''});
 }
 // az app (APK) saját sorszáma; régi app (a bővítmény előtti) -> 0
 async function nativeCode(){if(!APK||!android())return 0;try{return +(await APK.info()).versionCode||0}catch(e){return 0}}
@@ -66,11 +67,12 @@ NA.apk=async(url,forced)=>{
  if(!APK||!android()){location.href=url;return}
  let h=null;try{h=await APK.addListener('progress',e=>wmsg(t('Letöltés: ','Downloading: ')+Math.round(e.p*100)+'%'))}catch(e){}
  wall(t('App frissítése','Updating the app'),t('Letöltés…','Downloading…'),forced?[]:[[t('Mégse','Cancel'),()=>document.getElementById('updWall').remove()]]);
- try{await APK.install({url});wmsg(t('Erősítsd meg a telepítést az Android ablakában. A mentésed megmarad.','Confirm the installation in the Android dialog. Your save is kept.'))}
+ try{await APK.install({url});wmsg(t('Erősítsd meg a telepítést az Android ablakában. A mentésed megmarad. Ha az Android „nincs telepítve” hibát ír, a régi app más kulccsal készült: mentsd ki az állást, töröld az appot, és telepítsd az újat.','Confirm the installation in the Android dialog. Your save is kept. If Android says “app not installed”, the old app was signed with another key: export your save, uninstall, then install the new one.'))}
  catch(e){const perm=/PERMISSION|permission/.test(String(e&&(e.code||e.message)));
   wall(t('App frissítése','Updating the app'),perm?t('Engedélyezd: „Telepítés ismeretlen forrásból” ennél az appnál, majd lépj vissza és próbáld újra.','Allow “Install unknown apps” for this app, then come back and try again.'):
-   t('A telepítés nem sikerült. Ha az Android „nincs telepítve” hibát ír, a régi app más kulccsal készült: mentsd ki az állást, töröld az appot, és telepítsd az újat.','Installation failed. If Android says “app not installed”, the old app was signed with another key: export your save, uninstall, then install the new one.'),
-   [[t('Újra','Retry'),()=>NA.apk(url,forced)],[t('Mentés exportálása','Export save'),()=>{try{W.expSave()}catch(_){}}]].concat(forced?[]:[[t('Később','Later'),()=>document.getElementById('updWall').remove()]]))}
+   // v7.31: ide csak a letöltés hibája jut (az Android telepítője még el sem indult) – a valódi okot írjuk ki, és böngészős letöltést is felajánlunk
+   t('Az új app letöltése nem sikerült (','The new app could not be downloaded (')+why(e)+t('). Gyenge kapcsolatnál próbáld újra Wi-Fin, vagy töltsd le a böngészővel, és nyisd meg a letöltött fájlt – a mentésed megmarad.','). On a weak connection try again on Wi-Fi, or download it in the browser and open the downloaded file – your save is kept.'),
+   [[t('Újra','Retry'),()=>NA.apk(url,forced)],[t('Letöltés böngészőben','Download in browser'),()=>{location.href=url}],[t('Mentés exportálása','Export save'),()=>{try{W.expSave()}catch(_){}}]].concat(forced?[]:[[t('Később','Later'),()=>document.getElementById('updWall').remove()]]))}
  finally{try{h&&h.remove()}catch(e){}}
 };
 
@@ -92,7 +94,7 @@ NA.update=async()=>{
   if(await enforce(best))return;
   if(best.n>NA.build){say(t('{i:arrD} Új verzió letöltése…','{i:arrD} Downloading the new version…'));await applyWeb(best);return}
   const nc=await nativeCode();
-  if(nc&&best.apk&&nc<best.n&&typeof W.NAT==='object'&&W.NAT.ask)W.NAT.ask(t('A játék a legfrissebb. Az app (APK) is frissíthető (b'+nc+' -> b'+best.n+'). Telepíted?','The game is up to date. The app (APK) can be updated too (b'+nc+' -> b'+best.n+'). Install it?'),t('Telepítés','Install'),()=>NA.apk(best.apk));
+  if(nc&&best.apk&&nc<(best.nat||best.n)&&typeof W.NAT==='object'&&W.NAT.ask)/* v7.31: csak ha a natív app tényleg újabb */W.NAT.ask(t('A játék a legfrissebb. Az app (APK) is frissíthető (b'+nc+' -> b'+best.n+'). Telepíted?','The game is up to date. The app (APK) can be updated too (b'+nc+' -> b'+best.n+'). Install it?'),t('Telepítés','Install'),()=>NA.apk(best.apk));
   else say(t('{i:check} Ez a legfrissebb verzió.','{i:check} You have the latest version.'));
  }catch(e){const w=why(e);say('{i:warn} '+t('A frissítés nem sikerült','Update failed')+' – '+w);
   try{if(android()&&typeof W.NAT==='object'&&W.NAT.ask)W.NAT.ask(t('A gyors frissítés nem sikerült ('+w+'). Letöltöd a teljes appot (APK)? A mentésed megmarad.','The quick update failed ('+w+'). Download the full app (APK)? Your save is kept.'),t('Letöltés','Download'),()=>NA.apk())}catch(_){}}

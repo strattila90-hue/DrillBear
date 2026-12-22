@@ -11,7 +11,7 @@ t('pixel-ikonok: Dioráma módban minden fajtára (gép, depó, mozdony minden s
  ok(!H.err,H.err);eq(H.ico('x',0),'','ismeretlen fajta');
  const g2=boot({store:{du_theme:'classic'}});eq(g2.sb.HDEP.ico('m',0),'')});
 t('az ikon rajza nem rontja el a depó vetítését (a lépték és az eltolás visszaáll), és a kocsi-ikon a régi ércrakást rajzolja',()=>{const s=rd('js/hd2ddepot.js');
- ok(/const s0=s,o0=ox,p0=oy,j0=PJ\.s(,x0=PXM;PXM=false)?;try\{/.test(s)&&/finally\{s=s0;ox=o0;oy=p0;PJ\.s=j0(;PXM=x0)?\}/.test(s));ok(/ICO=true;try\{wagon\(/.test(s)&&/if\(W\.HBULK&&!ICO\)/.test(s))});
+ ok(/const s0=s,o0=ox,p0=oy,j0=PJ\.s(,x0=PXM(,m0=MOX)?;PXM=false(;MOX=0)?)?;try\{/.test(s)&&/finally\{s=s0;ox=o0;oy=p0;PJ\.s=j0(;PXM=x0(;MOX=m0)?)?\}/.test(s));/* v7.31: a gép eltolása (MOX) is visszaáll */ok(/ICO=true;try\{wagon\(/.test(s)&&/if\(W\.HBULK&&!ICO\)/.test(s))});
 t('depó-összesítő: Dioráma módban ikon + vízszintes sáv (élőben frissül); v7.14: a régi klasszikus beállítás mellett is',()=>{
  for(const th of['hd2d','classic']){const g=bootI({store:{du_theme:th}});/* v7.14: a régi 'classic' érték is Dioráma */g.engineOn();const S=g.T.S;S.cg={'Kavics':300};S.dp={'Kavics':2e3};const h=g.sb.DUI.tanks();
   ok(h.includes('id="dtM"')&&h.includes('id="dtD"')&&h.includes('id="dtT"'),'azonosítók '+th);
@@ -21,7 +21,7 @@ t('fejlesztő csempék és ablak: Dioráma módban a dioráma mini-modellje, kla
  const g=bootI({store:{du_theme:'hd2d'}});g.engineOn();const h=g.sb.DX.strip();ok((h.match(/class="pxi"/g)||[]).length===4,'4 ikon');
  const g2=boot({store:{du_theme:'classic'}});g2.engineOn();const h2=g2.sb.DX.strip();ok(!h2.includes('pxi')&&h2.includes('{i:crane}')&&h2.includes('{i:loco}'))});
 t('CSS: az új szabályok csak a Dioráma témára vonatkoznak; a pixel-ikon éles',()=>{const css=require('./css').legacy(),i=css.indexOf('/* v6.05 D2');ok(i>0);
- const tail=css.slice(i).split('\n').filter(l=>l.trim()&&!l.startsWith('/*'));for(const l of tail)ok(l.startsWith(':root[data-theme="hd2d"]'),l.slice(0,60));
+ const tail=css.slice(i).split('\n').slice(1),n=tail.findIndex(l=>!l.startsWith(':root[data-theme="hd2d"]'));/* v7.32: a D2 szakasz a menükre a controls.css-ben, a depó-kártyáké a depot.css-ben */ok(n>=6,'D2 szakasz');for(const l of css.split('\n').filter(l=>/\.pxi|\.dpS/.test(l)&&/hd-brass|hd-rivet/.test(l)))ok(l.startsWith(':root[data-theme="hd2d"]'),l.slice(0,60));tail.length=n;for(const l of tail)ok(l.startsWith(':root[data-theme="hd2d"]'),l.slice(0,60));
  ok(/\.pxi\{image-rendering:crisp-edges;image-rendering:pixelated/.test(css))});
 t('kosz, kopás, élet: regisztrálva; érvényes adatok; a telep minden szinten, éjjel-nappal, közelről is hibátlanul rajzolódik',()=>{const h=rd('index.html'),sw=rd('sw.js');ok(h.includes('<script src="js/hd2ddirt.js"></script>')&&sw.includes("'js/hd2ddirt.js'"));
  const g=boot(),D=g.sb.THEMEDATA.HDEP,HEX=/^#[0-9a-f]{6}$/i;for(const k of['MUD','PUDDLE','WEED','ROOFP','FLAGC'])for(const c of D[k])ok(HEX.test(c),k+' '+c);for(const d of D.DRUM)for(const c of d)ok(HEX.test(c));

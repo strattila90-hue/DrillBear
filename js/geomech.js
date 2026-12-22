@@ -17,7 +17,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d,
 const RE=6371e3,KOLA=12262;
 // mélységprofil: [mélység m, kőzethőmérséklet °C, kőzetnyomás MPa]
 const PROF=[[0,15,.1],[500,25,15],[KOLA,180,331],[15e3,200,400],[35e3,650,1e3],[410e3,1400,14e3],[660e3,1700,24e3],[2890e3,3700,136e3],[5150e3,5200,329e3],[RE,6000,364e3]];
-// felhasználói szövegek (mind szerepel a js/i18n_en.js szótárban)
+// felhasználói szövegek (mind szerepel a lang/en.js szótárban)
 const TX={
  b0:'Talaj és üledékek',b1:'Felső kontinentális kéreg',b2:'Alsó kéreg és Moho',b3:'Felső köpeny és asztenoszféra',b4:'Köpeny-átmeneti zóna',b5:'Alsó köpeny és D″ határ',b6:'Folyékony külső mag',b7:'Szilárd belső mag és a Föld középpontja',
  kola:'Kola SG-3 mélységi rekord',kolaT:'Elérted a Kola SG-3 mélységét: innen a kőzet képlékenyebb és forróbb, a fúrófej gyorsabban kopik.',

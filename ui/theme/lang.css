@@ -1,4 +1,4 @@
-/* DrillUp – nyelvfüggő szövegszabályok (v7.31). Csak a szöveget érintik: a gombok, műszerek és panelek helye minden nyelven ugyanaz.
+/* DrillUp – nyelvfüggő szövegszabályok (v7.32). Csak a szöveget érintik: a gombok, műszerek és panelek helye minden nyelven ugyanaz.
    Az irányítógombok sorrendje arabul sem tükröződik (a BAL gomb mindig bal oldalon van); csak a szöveg folyik jobbról balra. */
 @layer screens{
 /* összekapcsolódó írások: a betűköz széttörné a szavakat */

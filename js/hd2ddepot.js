@@ -1,5 +1,5 @@
 /* Drill Up – v6.00 Dioráma (HD-2D) téma, 4. szakasz: a depó izometrikus pixel-art diorámaként.
-   Csak hd2d módban veszi át a depó rajzát (DG.paint); klasszikusban a felülnézet (js/depottop.js) marad, változatlanul.
+   A depó egyetlen rajza (DG.paint); a régi felülnézet v7.31-ben megszűnt.
    Ugyanazokból az állapotokból dolgozik: DEP.job / DG.sp (kirakodás), DG.bph (szalag), DG.cph (daru-ciklus), DEP.trainPhase() (vonat),
    S.bd szintek (konténerudvar telítettsége, kocsik száma, mozdony típusa). Kattintható: raktártelep (s), szalag (b), kocsik (v), mozdony (m).
    Vetítés: x jobbra-le, y balra-le, z fel (2:1 izometria), méterben. A mozdulatlan réteg alacsony felbontású, gyorsítótárazott kép;
@@ -59,7 +59,7 @@ function ground(c,t,PW,PH){quad(c,t.GRASS[0],0,0,0,PW,0,0,PW,PH,0,0,PH,0);
  // betonudvar a műhely, a gép és a szalag körül; földút a vágány mentén
  quad(c,t.CONC[1],2,10,0,44,10,0,44,42,0,2,42,0);for(let i=0;i<220;i++){const x=2+hs(i+77)*42,y=10+hs(i+99)*32;P(x,y,0);c.fillStyle=i%2?t.CONC[0]:t.CONC[2];c.fillRect(PX,PY,Math.max(1,s*.5),Math.max(1,s*.2))}
  c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=1;c.beginPath();for(let q=6;q<44;q+=4){mv(c,q,10,0);ln(c,q,42,0)}for(let q=14;q<42;q+=4){mv(c,2,q,0);ln(c,44,q,0)}c.stroke();
- quad(c,t.DIRT,44,0,0,PW-2,0,0,PW-2,PH,0,44,PH,0);
+ quad(c,t.DIRT,44,0,0,PW,0,0,PW,PH,0,44,PH,0);
  // sárga-fekete jelölés a gép placca körül
  const p=t.PAD;quad(c,'#6e6a62',p[0],p[1],0,p[0]+p[2],p[1],0,p[0]+p[2],p[1]+p[3],0,p[0],p[1]+p[3],0);padLine(c,t)}
 // v7.0 (7b): a placc szaggatott szegélye (Pixi-módban a talaj csempe, ez marad C2D)
@@ -67,9 +67,11 @@ function padLine(c,t){const p=t.PAD;
  c.lineWidth=Math.max(1,s*.25);c.setLineDash([s*.8,s*.8]);c.strokeStyle='#e0b030';c.beginPath();mv(c,p[0],p[1],0);ln(c,p[0]+p[2],p[1],0);ln(c,p[0]+p[2],p[1]+p[3],0);ln(c,p[0],p[1]+p[3],0);c.closePath();c.stroke();c.setLineDash([])}
 function fence(c,PW,PH){c.strokeStyle='#5a5e66';c.lineWidth=Math.max(1,s*.1);c.beginPath();for(let q=0;q<=PW-10;q+=2){mv(c,q,.3,0);ln(c,q,.3,1.6)}for(let q=2;q<=PH;q+=2){mv(c,.3,q,0);ln(c,.3,q,1.6)}
  mv(c,0,.3,1.5);ln(c,PW-10,.3,1.5);mv(c,.3,0,1.5);ln(c,.3,PH,1.5);mv(c,0,.3,.8);ln(c,PW-10,.3,.8);mv(c,.3,0,.8);ln(c,.3,PH,.8);c.stroke()}
-function rail(c,t,PH){const x=t.RAIL_X,w=t.RAIL_W;if(!PXM)quad(c,t.BALLAST,x-w/2-.5,-20,0,x+w/2+.5,-20,0,x+w/2+.5,PH+10,0,x-w/2-.5,PH+10,0);
- c.strokeStyle=t.TIE;c.lineWidth=Math.max(1,s*.35);c.beginPath();for(let q=-20;q<PH+10;q+=.9){mv(c,x-w/2,q,.05);ln(c,x+w/2,q,.05)}c.stroke();
- c.strokeStyle=t.RAIL;c.lineWidth=Math.max(1,s*.14);c.beginPath();mv(c,x-w*.32,-20,.15);ln(c,x-w*.32,PH+10,.15);mv(c,x+w*.32,-20,.15);ln(c,x+w*.32,PH+10,.15);c.stroke()}
+// v7.31: két vágány (fő- és mellékvágány) váltópárral, a teljes kép hosszán (js/hd2dyard.js); Pixi-módban a sütött sávon túl csempék
+function rail(c,t,PH){const GD=W.GROUNDDATA,gx=W.GDDATA,Y=GD?GD.RAIL_Y:null,ya=PXM&&gx?gx.BAKE_Y[0]:Y?Y[0]:-20,yb=PXM&&gx?PH+gx.BAKE_Y[1]:Y?Y[1]:PH+10;
+ if(W.HYARD&&GD){HYARD.tracks(c,t,KIT,ya,yb,PXM);return}const x=t.RAIL_X,w=t.RAIL_W;if(!PXM)quad(c,t.BALLAST,x-w/2-.5,ya,0,x+w/2+.5,ya,0,x+w/2+.5,yb,0,x-w/2-.5,yb,0);
+ c.strokeStyle=t.TIE;c.lineWidth=Math.max(1,s*.35);c.beginPath();for(let q=ya;q<yb;q+=.9){mv(c,x-w/2,q,.05);ln(c,x+w/2,q,.05)}c.stroke();
+ c.strokeStyle=t.RAIL;c.lineWidth=Math.max(1,s*.14);c.beginPath();mv(c,x-w*.32,ya,.15);ln(c,x-w*.32,yb,.15);mv(c,x+w*.32,ya,.15);ln(c,x+w*.32,yb,.15);c.stroke()}
 function yard(c,t,ls){const y=t.YARD,C=t.CONT,n=Math.min(14,6+ls*2);let k=0;
  for(let row=0;row<3&&k<n;row++)for(let col=0;col<3&&k<n;col++){const st=1+((hs(k+3)*2.4)|0),X=y[0]+col*(C[0]+1.6),Y=y[1]+row*(C[1]+.6);
   for(let h=0;h<st&&k<n;h++,k++){const cc=t.CC[(k*7+row)%4];box(c,X,Y,h*C[2],C[0],C[1],C[2],cc);vlinesL(c,X,Y,h*C[2],C[0],C[1],C[2],.5,'rgba(0,0,0,.25)');vlinesR(c,X,Y,h*C[2],C[0],C[1],C[2],.4,'rgba(0,0,0,.25)');{const G=DIRT();if(G)G.cont(c,t,KIT,X,Y,h*C[2],C[0],C[1],C[2],k)}}}
@@ -106,7 +108,9 @@ function beltFrame(c,t,lb){const b=t.BELT,n=lb>=3?2:1;for(let k=0;k<n;k++){const
  const px=t.PROC[0],pw=t.PROC[1];box(c,px,b[1]-.6,0,pw,b[4]+1.2,2.8,t.IRON);box(c,px-.1,b[1]-.7,2.8,pw+.2,b[4]+1.4,.25,t.BRS);box(c,px+.8,b[1]-.2,3.05,pw-1.6,b[4]+.4,.9,t.IRON);
  discY(c,px+pw*.5,b[1]+b[4]+.62,1.5,.9,16,.18,0,t.BRS[1]);discY(c,px+pw*.5,b[1]+b[4]+.63,1.5,.5,12,0,0,t.BRS[0]);discY(c,px+pw*.5,b[1]+b[4]+.64,1.5,.18,8,0,0,t.IRON[1]);
  winR(c,px+pw,b[1]+.2,1.6,.8,.6,t.ORE[0])}
-function machine(c,t){const m=t.MACH,x=m[0],y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS,I=t.IRON;
+// v7.31: MOX – a gép eltolása a dokkhelytől (+x, m): pihenőben DOCKDATA.REST_DX, kirakodáskor 0 (tolatva a Műhely ürítőkapujához áll; js/depotdock.js)
+let MOX=0;
+function machine(c,t){const m=t.MACH,x=m[0]+MOX,y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS,I=t.IRON;
  // lánctalpak
  box(c,x+.5,y,0,l-3.5,1.5,1.4,I);box(c,x+.5,y+w-1.5,0,l-3.5,1.5,1.4,I);
  for(let i=0;i<6;i++){const wx=x+1.2+i*1.6;discY(c,wx,y+w+.01,.7,.6,12,0,0,'#55585e');discY(c,wx,y+w+.02,.7,.28,8,0,0,'#2a2c30')}
@@ -134,11 +138,11 @@ function machine(c,t){const m=t.MACH,x=m[0],y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS
  box(c,x+8.2,y+.5,1.1,.45,w-1,3.2,I);box(c,x+8.2,y+.5,4.2,.45,w-1,.15,B);
  if(W.JSK&&JSK.on()){box(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,['#9aa1a9','#5d636b','#3c4148']);hlines(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,.15,'rgba(20,16,14,.8)')}}
 // v7.0 (7b): PXM = a Pixi-depó süti ezt a réteget – a talaj, a fák, a lámpák, a gép és az üzem ott sprite, a toronydaru tornya ide kerül
-function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLine(c,t);else ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);fence(c,PW,PH);
+function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLine(c,t);else ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);if(W.HYARD)HYARD.ground(c,t,KIT,PXM);/* v7.31: út, gyalogjárók, aknák, árok */fence(c,PW,PH);
  if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}
- yard(c,t,ls);office(c,t,lit);rail(c,t,PH);workshop(c,t,lit);beltFrame(c,t,lb);
+ yard(c,t,ls);office(c,t,lit);rail(c,t,PH);if(W.HYARD)HYARD.crossing(c,t,KIT);workshop(c,t,lit);beltFrame(c,t,lb);if(W.HYARD)HYARD.gallery(c,t,KIT);
  if(!PXM)for(let i=0;i<t.LAMPS.length;i++)lampPost(c,t.LAMPS[i][0],t.LAMPS[i][1]);
- if(G)G.props(c,t,KIT);if(PXM){tower(c,t);return}machine(c,t);for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
+ if(G)G.props(c,t,KIT);if(W.HSHED)HSHED.static(c,t,KIT);if(W.HFDRY)HFDRY.static(c,t,KIT);if(W.HTAP)HTAP.static(c,t,KIT,ls);/* v7.31: csapolás – az olvasztó a Depó szintjével nő *//* v7.31: a Műhely ürítőkapuja, öntöde */if(PXM){tower(c,t);return}/* v7.31: a gép képkockánként rajzolódik (tolat) */for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}}
 // ---- mozgó elemek ----
 function puff(c,t,x,y,z,ph,k,i){const q=(ph+k/5+i*.37)%1;P(x,y,z+q*4);c.globalAlpha=t.STEAM_A*(1-q)*(q<.1?q/.1:1);c.fillStyle=t.STEAM;c.beginPath();c.arc(PX-q*s*1.5,PY,s*(.4+q*1.4),0,7);c.fill()}
 function ore(c,t,T,lb,sp){if(sp<.03)return;const b=t.BELT,n=lb>=3?2:1,len=b[2]-b[0],ph=DG.bph*(.6+lb*.15)*4;c.globalAlpha=Math.min(1,sp*1.6);
@@ -263,6 +267,9 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   PXM=!!(W.GDEP&&GDEP.want());if(!PXM&&W.GDEP&&GDEP.seen)GDEP.st.fb++;const ST=PXM?GDEP.ST:null,K=HD.key;if(!PXM&&(K[7]!==s||K[8]!==ox||K[9]!==oy||K[0]!==bw||K[1]!==bh||K[2]!==ls||K[3]!==lb||K[4]!==lv||K[5]!==lm||K[6]!==(lit?1:0)||!HD.L1.width)){K[7]=s;K[8]=ox;K[9]=oy;K[0]=bw;K[1]=bh;K[2]=ls;K[3]=lb;K[4]=lv;K[5]=lm;K[6]=lit?1:0;K[7]=s;K[8]=ox;K[9]=oy;
    const L1=HD.L1;L1.width=bw;L1.height=bh;const g=L1.getContext('2d');if(g){g.fillStyle=t.BG;g.fillRect(0,0,bw,bh);for(let i=0;i<260;i++){g.fillStyle=t.GRASS[i%3];g.fillRect(hs(i+3e3)*bw,hs(i+4e3)*bh,Math.max(1,s*.5),Math.max(1,s*.3))}emN=0;staticLayer(g,t,ls,lb,lit);emS=emN}}
   emN=emS;const c=B.getContext('2d');if(!c)return;c.globalAlpha=1;c.globalCompositeOperation='source-over';if(PXM)c.clearRect(0,0,bw,bh);else c.drawImage(HD.L1,0,0);
+  // v7.31: a gép tolatása és ürítése (DOCK), a Műhely ürítőkapujának mozgó részei, a gép, az öntöde
+  if(W.DOCK){DOCK.step(dt,job);MOX=DOCK.off()}else MOX=W.DOCKDATA?DOCKDATA.REST_DX:0;
+  {const m=t.MACH;if(W.HSHED)HSHED.dyn(c,t,KIT,tt,m,m[0]+MOX,W.DOCK?DOCK.door:0,W.DOCK?DOCK.dump:0,W.DOCK?DOCK.gate:0);if(!PXM)machine(c,t);if(W.HFDRY)HFDRY.dyn(c,t,KIT,tt);if(W.HTAP)HTAP.dyn(c,t,KIT,tt,ls,PXM,dk)}
   // szalag, munkások, gőz
   // v6.04: szórt anyag – színek (ritkán), daru-ciklus, halom, rögök a szalagon
   const home=!(T&&T.away),capV=Math.max(1e-6,+DEP.val('v')||0),stk=Math.max(0,+DEP.stock()||0);
@@ -270,7 +277,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HPLANT&&t.STEEL)HPLANT.dyn(c,t,KIT,tt,DG.sp);
   if(!PXM)for(let i=0;i<t.WORK.length;i++)worker(c,t,i,tt);
   {const G=DIRT();if(G)G.dyn(c,t,KIT,tt)}
-  {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
+  {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+MOX+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+MOX+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
   // vonat: a mozdony orra itthon a daru mellett, indulás a −y irányba
   const lmR=lvR('m'),LL=W.HLOCO&&t.LOCOT?HLOCO.len(lmR):t.LOCO_L,f=T?T.f:0,ld=!!(T&&T.loaded),mvv=f>0&&f<1,WL=Math.min(t.WAG_L,(t.PH-t.HOME_Y-LL-.5)/N),yN=t.HOME_Y-f*(t.HOME_Y+LL+N*WL+24),wt=lv<2?0:lv<4?1:2;
   // a kocsik töltöttsége: itthon a daru tölti (HB.wf), úton a valódi elszállított mennyiség (S.tw.kg)
@@ -282,21 +289,22 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HLOCO&&t.LOCOT)HLOCO.fx(c,t,KIT);
   jib(c,t);if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]>=t.RAIL_X)tree(c,q[0],q[1],i)}
   // v7.0 (7b): Pixi-mód – a Pixi-kép (mozdulatlan réteg + nagy mozgó elemek), fölé a C2D puffer; a színezés és a fények a kész képre
-  let Z=c;if(PXM){ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;
+  let Z=c;if(PXM){ST.mo=MOX;ST.dk=dk;ST.s=s*n;ST.ox=ox*n;ST.oy=oy*n;ST.tt=tt;ST.yN=yN;ST.LL=LL;ST.N=N;ST.WL=WL;ST.wt=wt;ST.lm=lmR;ST.mv=mvv?1:0;ST.bp=DG.bph*(.6+lb*.15)*4;ST.lb=lb;ST.ls=ls;ST.lit=lit?1:0;
    if(!HB){ST.pr=0;ST.ph=0}if(GDEP.frame(x)){x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true;x.setTransform(n,0,0,n,0,0);Z=x}else{GDEP.bad='frame';x.setTransform(1,0,0,1,0,0);x.fillStyle=t.BG;x.fillRect(0,0,cv.width,cv.height);x.drawImage(B,0,0,bw*n,bh*n);x.setTransform(n,0,0,n,0,0);Z=x}}
   // éjszaka: sötétítés, majd lámpa- és ablakfény
   // nappal: meleg, aranyos tónus (a látványterv „délutáni” fénye); éjjel: holdfény – a színek kékesek lesznek, de telítettek maradnak
   if(dk<.95){Z.globalCompositeOperation='overlay';Z.globalAlpha=(1-dk)*t.DAY_A;Z.fillStyle=t.DAY;Z.fillRect(0,0,bw,bh)}
   if(dk>.05){Z.globalCompositeOperation='multiply';Z.globalAlpha=dk;Z.fillStyle=t.NIGHT_MUL;Z.fillRect(0,0,bw,bh);Z.globalCompositeOperation='source-over';Z.globalAlpha=dk*t.NIGHT_A;Z.fillStyle=t.NIGHT;Z.fillRect(0,0,bw,bh)}
   Z.globalCompositeOperation='source-over';Z.globalAlpha=1;
-  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*cg)}
+  if(lit){const a=Math.min(1,(dk-.3)*1.6);Z.globalCompositeOperation='lighter';const GD=PXM?W.GDDATA:null,lg=GD?GD.LAMP_GAIN:1;for(let i=0;i<t.LAMPS.length;i++){const q=t.LAMPS[i];glow(Z,q[0],q[1],3.8,t.LAMP_R,.55*a*lg);glow(Z,q[0]+.6,q[1]+.6,0,t.POOL_R,t.POOL_A*a*lg);if(GD)glow(Z,q[0],q[1],GD.LAMP_HEAD[0],GD.LAMP_HEAD[1],GD.LAMP_HEAD[2]*a*lg)/* v7.31: a „cg” nem létezett – éjjel Pixi-módban hibát dobott, és a régi felülnézet ugrott be (Straszi telefonja) */}
    for(let i=0;i<emN;i++){const o=i*4;glow(Z,EM[o],EM[o+1],EM[o+2],EM[o+3]*t.WGLOW_R,t.WGLOW_A*a)}
-   const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
+   if(W.HFDRY)HFDRY.lights(glow,Z,a);if(W.HTAP)HTAP.lit(Z,KIT,glow,a);/* v7.31: az izzó fém éjjel is a saját színével */const ws=t.WS;glow(Z,ws[0]+ws[2],ws[1]+4.5,1.5,6,.5*a);glow(Z,t.OF[0]+5,t.OF[1]+t.OF[3],1.5,4,.4*a);glow(Z,t.RAIL_X,yN,1.8,4,.5*a);Z.globalCompositeOperation='source-over'}
   // a puffer élesen a vászonra (Pixi-módban már rajta van)
   x.setTransform(1,0,0,1,0,0);if(!PXM){x.imageSmoothingEnabled=false;x.drawImage(B,0,0,bw*n,bh*n);x.imageSmoothingEnabled=true}x.setTransform(d,0,0,d,0,0);
   // táblák, jelvények, kattintható területek (CSS-képpontban)
   DX.hits.length=0;hpN=0;const kk=k,ws=t.WS,of=t.OF,yd=t.YARD,bt=t.BELT;
   css(ws[0]+ws[2],ws[1]+ws[3]*.5,ws[4]+1.4,kk);sign(x,L('Műhely','Workshop'),PX,PY);css(of[0]+of[2],of[1]+4.5,of[4]+.4,kk);sign(x,L('Iroda','Office'),PX,PY);
+  {const DK=W.DOCKDATA;if(DK){const ws=t.WS,wg=DK.WGATE,fd=DK.FDRY;css(ws[0]+ws[2]+.4,ws[1]+wg[0]-.6,1.2,kk);/* a kapu bal oldalán, alacsonyan (ne fedje a „Műhely” táblát) */sign(x,L('Ürítő','Unloading'),PX,PY);css(fd[0]+fd[2],fd[1]+fd[3]*.5,fd[4]+1.8,kk);sign(x,W.HTAP&&HTAP.tapping()?L('Öntöde · csapolás','Foundry · tapping'):L('Öntöde','Foundry'),PX,PY)}}
   // konténerudvar: a négy sarok vetületének befoglaló téglalapja
   css(yd[0],yd[1]+yd[3],0,kk);const sL=PX;css(yd[0]+yd[2],yd[1],0,kk);const sR=PX;css(yd[0],yd[1],8,kk);const sT=PY;css(yd[0]+yd[2],yd[1]+yd[3],0,kk);const sB=PY;
   hit('s',sL,sT,sR-sL,sB-sT,0);css(yd[0]+yd[2]*.5,yd[1]+yd[3]*.5,8.5,kk);badge(x,'s',PX,Math.max(12,PY),tt);
@@ -318,12 +326,17 @@ function icoDraw(c,t,k,lm){const I=t.IRON;
   box(c,3,0,0,4,2.8,2.8,I);box(c,2.9,-.1,2.8,4.2,3,.25,t.BRS);discY(c,5,2.82,1.5,.9,16,.18,0,t.BRS[1]);discY(c,5,2.83,1.5,.5,12,0,0,t.BRS[0]);discY(c,5,2.84,1.5,.18,8,0,0,I[1])}}
 HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)return'';const t=D();if(k==='t')k='l';const B=ICB[k];if(!B)return'';lm=lm|0;const HL=W.HLOCO&&t.LOCOT,li=k==='l'?(HL?HLOCO.tier(lm):lm<1?0:lm<3?1:lm<5?2:3):0,key=k+li;if(k==='l'&&HL){const Lt=t.LOCOT[li].L;ICL[1]=Lt*.5;ICL[4]=Lt+1;ICL[5]=t.LOCOT[li].k==='fusion'?5.4:li>=5?5:5.6}const BB=k==='l'&&HL?ICL:B;
  if(ICN[key]===undefined){ICN[key]='';const W0=t.ICO_W,H0=t.ICO_H,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const c=cv.getContext&&cv.getContext('2d');if(!c||!cv.toDataURL)return'';
-  const s0=s,o0=ox,p0=oy,j0=PJ.s,x0=PXM;PXM=false;try{const e=BB[3]+BB[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+BB[5]));ox=W0/2-(BB[0]-BB[1])*s;oy=H0/2-(BB[0]+BB[1])*s*.5+BB[2]*s;PJ.s=s;icoDraw(c,t,k,HL&&k==='l'?t.LOCOT[li].lm:li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0;PJ.s=j0;PXM=x0}}
+  const s0=s,o0=ox,p0=oy,j0=PJ.s,x0=PXM,m0=MOX;PXM=false;MOX=0;try{const e=BB[3]+BB[4];s=Math.min(W0*.94/e,H0*.94/(e*.5+BB[5]));ox=W0/2-(BB[0]-BB[1])*s;oy=H0/2-(BB[0]+BB[1])*s*.5+BB[2]*s;PJ.s=s;icoDraw(c,t,k,HL&&k==='l'?t.LOCOT[li].lm:li===0?0:li===1?1:li===2?3:5);ICN[key]=cv.toDataURL('image/png')}finally{s=s0;ox=o0;oy=p0;PJ.s=j0;PXM=x0;MOX=m0}}
  return ICN[key]?'<img class="pxi" src="'+ICN[key]+'" width="'+t.ICO_W+'" height="'+t.ICO_H+'" alt="" aria-hidden="true">':''}catch(e){HD.err='ico: '+e.message;return''}};
 // v7.0 (7b): a mozdulatlan réteg a Pixi-depó sütéséhez (js/gfxdepot.js): saját léptékkel és eltolással, átlátszó háttérre
 HD.bakeStatic=function(g,S,OX,OY,ls,lb,lit){const t=D();if(!t||!g)return false;const s0=s,o0=ox,p0=oy,j0=PJ.s,x0=PXM;
  try{s=S;ox=OX;oy=OY;PJ.s=S;PXM=true;WINC=t.WIN;emN=0;staticLayer(g,t,ls,lb,!!lit);emS=emN;return true}catch(e){HD.err='bake: '+e.message;return false}finally{s=s0;ox=o0;oy=p0;PJ.s=j0;PXM=x0}};
 W.HDEP=HD;
-// a depó rajza: Dioráma módban az izometrikus dioráma, egyébként a meglévő (felülnézeti) rajz
-const prev=DG.paint;DG.paint=function(dt){if(HD.on()){try{HD.paint(dt);return}catch(e){HD.err=DG.err=e.message}}if(W.DT){try{DT.paint(dt)}catch(e){DT.err=DG.err=e.message}}else prev.call(DG,dt)};
+// a depó rajza: mindig az izometrikus dioráma (v7.31: a régi felülnézet – js/depottop.js, js/depotmach.js – törölve; Straszi).
+// Ha a Pixi-réteggel együtt hibát dob (telefonon előfordult, és akkor csendben a felülnézet ugrott be), a hiba a diagnosztikai naplóba kerül,
+// a Pixi-depó erre a munkamenetre kikapcsol (GDEP.bad), és a Canvas2D-dioráma rajzol tovább; ha az is hibát dob, a vászon a legutóbbi képet tartja.
+HD.fail=0;
+DG.paint=function(dt){try{HD.paint(dt);HD.fail=0}catch(e){const m=String(e&&e.message||e);HD.err=DG.err=m;HD.fail++;
+  if(W.DLOG&&DLOG.err)try{DLOG.err('depó/depot: '+m.slice(0,80))}catch(e2){}
+  if(W.GDEP&&!GDEP.bad){GDEP.bad='paint: '+m.slice(0,80);try{HD.paint(dt)}catch(e3){HD.err=DG.err=String(e3&&e3.message||e3)}}}};
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,4 +1,4 @@
-/* Segéd a tesztekhez: a legacy réteg stílusfájljai (v7.31 előtt: ui.css + a modulok beinjektált stílusai) betöltési sorrendben, egy szövegként.
+/* Segéd a tesztekhez: a legacy réteg stílusfájljai (v7.32 előtt: ui.css + a modulok beinjektált stílusai) betöltési sorrendben, egy szövegként.
    A lista az index.html @import soraiból jön, így új fájlnál nem kell itt módosítani. */
 'use strict';
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..');
