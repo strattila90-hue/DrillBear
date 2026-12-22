@@ -41,14 +41,13 @@ t('kamera: a képernyő↔világ váltás oda-vissza pontos; nagyítás a mutat�
  const s0=C.s0,mx=120,my=200,wx=()=>{C.inv(mx*C.k-C.bw/2,my*C.k-C.bh/2,s0*C.z);return[C.fx+C.IX,C.fy+C.IY]};const a=wx();C.zoomAt(mx,my,1.8);const b=wx();near(b[0],a[0],1e-6);near(b[1],a[1],1e-6);near(C.z,1.8,1e-9);
  C.zoomAt(mx,my,1e3);eq(C.z,D.ZMAX);C.zoomAt(mx,my,1e-3);eq(C.z,D.ZMIN);C.zoomAt(NaN,NaN,NaN);ok(Number.isFinite(C.fx)&&Number.isFinite(C.fy)&&Number.isFinite(C.z));
  C.pan(1e6,-1e6);ok(C.fx>=0&&C.fx<=D.PW&&C.fy>=0&&C.fy<=D.PH,'a telken belül');C.pan(NaN,NaN);ok(Number.isFinite(C.fx))});
-t('kamera: gomb (közeli ↔ áttekintés), követés kirakodáskor/rakodáskor/induláskor, a játékos mozgatása után IDLE_S-ig nem követ; mindig van gomb (v7.14)',()=>{
- const g=boot({store:{du_theme:'hd2d'}}),C=g.sb.HCAM,D=g.sb.THEMEDATA.HDEP;C.frame(.016,D,400,500,1,4,0,NaN);ok(C.btn().includes('dpZ'));
+t('kamera: közeli ↔ alapnézet (dupla koppintás), követés kirakodáskor/rakodáskor/induláskor, a játékos mozgatása után IDLE_S-ig nem követ; nincs gomb (v7.32)',()=>{
+ const g=boot({store:{du_theme:'hd2d'}}),C=g.sb.HCAM,D=g.sb.THEMEDATA.HDEP;C.frame(.016,D,400,500,1,4,0,NaN);ok(!C.btn&&!C.label,'nincs Közeli gomb');
  C.toggle();eq(C.uz,D.ZNEAR);for(let i=0;i<300;i++)C.frame(.05,D,400,500,1,4,0,NaN);eq(C.z,D.ZNEAR);C.toggle();for(let i=0;i<300;i++)C.frame(.05,D,400,500,1,4,0,NaN);eq(C.z,D.ZMIN);eq(C.fx,D.FOCUS[0]);eq(C.fy,D.FOCUS[1]);
  C.last=-1e12;for(const ev of[1,2,3]){for(let i=0;i<300;i++)C.frame(.05,D,400,500,1,4,ev,10);eq(C.z,D.ZFOLLOW,'követés '+ev)}
  for(let i=0;i<300;i++)C.frame(.05,D,400,500,1,4,0,NaN);eq(C.z,D.ZMIN,'utána vissza');
  C.pan(5,5);for(let i=0;i<40;i++)C.frame(.05,D,400,500,1,4,1,NaN);ok(C.z<D.ZFOLLOW-.1,'a játékos mozgatása után nem ránt el');
- for(const bad of[NaN,-1,1e9])C.frame(bad,D,400,500,1,4,3,NaN);ok(Number.isFinite(C.z)&&Number.isFinite(C.fx)&&Number.isFinite(C.fy));
- const g2=boot({store:{du_theme:'classic'}});ok(g2.sb.HCAM.btn().includes('dpZ'),'v7.14: a régi klasszikus beállítás mellett is van gomb (mindig Dioráma)')});
+ for(const bad of[NaN,-1,1e9])C.frame(bad,D,400,500,1,4,3,NaN);ok(Number.isFinite(C.z)&&Number.isFinite(C.fx)&&Number.isFinite(C.fy));});
 t('depó-rajz: kirakodás, rakodás, úton lévő teli/üres vonat, üres és túltelt depó, közeli nézet – minden szinten hibátlan',()=>{
  const sc=[['kirak',(g,S,sb)=>{S.cg={'Rézérc':4e4,'Homok':3e4};S.dp={'Vasérc':2e5};sb.DEP.job=true}],['rakod',(g,S,sb)=>{S.dp={'Kavics':3e5,'Arany':5};sb.HBULK.init=true;sb.HBULK.wf=0}],
   ['úton teli',(g,S)=>{S.dp={'Kavics':1e5};S.tw={t0:Date.now()-1e3,t1:Date.now()+6e4,kg:3e5,cash:1}}],['úton üres',(g,S)=>{S.tw={t0:Date.now()-5e4,t1:Date.now()+1e4,kg:3e5,cash:1}}],

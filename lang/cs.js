@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"Velký parní stroj",
 "No lab":"Bez laboratoře",
 "No sample":"Žádný vzorek",
-"Storage yard":"Skladiště",
+"Depot capacity":"Kapacita depa",
 "SEISMOGRAPH":"SEISMOGRAF",
 "hexagonal":"hexagonální",
 "m (the traveled":"m (projetá",

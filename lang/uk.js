@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"Велика парова машина",
 "No lab":"Немає лабораторії",
 "No sample":"Немає проби",
-"Storage yard":"Склад",
+"Depot capacity":"Місткість депо",
 "SEISMOGRAPH":"СЕЙСМОГРАФ",
 "hexagonal":"гексагональна",
 "m (the traveled":"м (пройдена",

@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"大型蒸汽机",
 "No lab":"没有实验室",
 "No sample":"没有样本",
-"Storage yard":"堆场",
+"Depot capacity":"货场容量",
 "SEISMOGRAPH":"地震仪",
 "hexagonal":"六方",
 "m (the traveled":"米(已行驶",

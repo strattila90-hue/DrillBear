@@ -46,13 +46,14 @@ const G={
    c.strokeStyle=t.RAIL;c.lineWidth=Math.max(1,J.s*.14);c.beginPath();K.mv(c,x-w*.32,y0,.18);K.ln(c,x-w*.32,y1,.18);K.mv(c,x+w*.32,y0,.18);K.ln(c,x+w*.32,y1,.18);c.stroke()}
   for(let k=0;k<2;k++){const x=k?D.RAIL_X2+w/2+1:t.RAIL_X-w/2-1,y=k?y1+.4:y0-.4;c.strokeStyle='#d8d8d8';c.lineWidth=Math.max(1,J.s*.12);c.beginPath();K.mv(c,x,y,0);K.ln(c,x,y,2.4);c.stroke();
    c.strokeStyle='#d02a1a';c.lineWidth=Math.max(1,J.s*.16);c.beginPath();K.mv(c,x,y-.5,2.6);K.ln(c,x,y+.5,1.9);K.mv(c,x,y+.5,2.6);K.ln(c,x,y-.5,1.9);c.stroke()}},
- // fedett szalaghíd a törőmű mellől az öntödéig, bakokon
- gallery(c,t,K){const D=W.GROUNDDATA;if(!D||!K)return;const g=D.GALLERY,z=g[5],h=g[6]*.5,r=g[7],C=D.GAL_C,st=D.GAL_STEP;
-  // bakok
-  for(let y=g[1]+1;y<g[2];y+=st)K.box(c,g[0]-.12,y,0,.24,.24,z,C);for(let x=g[0]+st;x<g[3];x+=st)K.box(c,x,g[2]-.12,0,.24,.24,z,C);for(let y=g[2]+st;y<g[4]-1;y+=st)K.box(c,g[3]-.12,y,0,.24,.24,z,C);
-  // a három szakasz (hátulról előre)
-  K.box(c,g[0]-h,g[1],z,2*h,g[2]-g[1]+h,r,C);K.box(c,g[0]+h,g[2]-h,z,g[3]-g[0],2*h,r,C);K.box(c,g[3]-h,g[2]+h,z,2*h,g[4]-g[2]-h,r,C);
-  c.strokeStyle='rgba(20,20,24,.35)';c.lineWidth=1;c.beginPath();for(let x=g[0]+h+.6;x<g[3]+h;x+=.6){K.mv(c,x,g[2]+h,z+.1);K.ln(c,x,g[2]+h,z+r-.1)}for(let y=g[2]+h+.6;y<g[4];y+=.6){K.mv(c,g[3]+h,y,z+.1);K.ln(c,g[3]+h,y,z+r-.1)}c.stroke()}
+ // fedett szalaghíd a főszalag szélétől az öntödéig: ferde felfutás, majd bakokon a fal felé; lb: a szalag szintje (egy szalagnál alacsony átkötés hozza az ércet)
+ gallery(c,t,K,lb){const D=W.GROUNDDATA;if(!D||!K)return;const g=D.GALLERY,x=g[0],h=g[6]*.5,r=g[7],C=D.GAL_C,st=D.GAL_STEP,y0=g[1],z0=g[2],y1=g[3],z1=g[4],y2=g[5],b=t.BELT;
+  if(!(lb>=3)){const ya=b[1]+b[4]+.1;K.box(c,x-.5,ya,.7,1,y0-ya,.35,C);K.box(c,x-.12,(ya+y0)*.5,0,.24,.24,.7,C)}
+  K.box(c,x-h,y0-.1,0,2*h,.5,z0,C);for(let y=y1;y<y2-1;y+=st)K.box(c,x-.12,y,0,.24,.24,z1,C);
+  // ferde szakasz: teteje és a +x oldala
+  K.quad(c,C[2],x-h,y0,z0+r,x+h,y0,z0+r,x+h,y1,z1+r,x-h,y1,z1+r);K.quad(c,C[1],x+h,y0,z0,x+h,y1,z1,x+h,y1,z1+r,x+h,y0,z0+r);
+  K.box(c,x-h,y1,z1,2*h,y2-y1,r,C);
+  c.strokeStyle='rgba(20,20,24,.35)';c.lineWidth=1;c.beginPath();for(let y=y0+.6;y<y2;y+=.6){const z=y<y1?z0+(z1-z0)*(y-y0)/Math.max(y1-y0,1e-6):z1;K.mv(c,x+h,y,z+.1);K.ln(c,x+h,y,z+r-.1)}c.stroke()}
 };
 W.HYARD=G;
 })(typeof window!=='undefined'?window:globalThis);

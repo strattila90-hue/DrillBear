@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"बड़ा भाप इंजन",
 "No lab":"कोई लैब नहीं",
 "No sample":"कोई नमूना नहीं",
-"Storage yard":"भंडारण यार्ड",
+"Depot capacity":"डिपो क्षमता",
 "SEISMOGRAPH":"भूकंपलेखी",
 "hexagonal":"षट्कोणीय",
 "m (the traveled":"मी (तय की गई",

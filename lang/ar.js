@@ -156,7 +156,7 @@ W.I18N_PACK={
 "Large steam engine":"محرك بخاري كبير",
 "No lab":"لا يوجد مختبر",
 "No sample":"لا توجد عينة",
-"Storage yard":"ساحة التخزين",
+"Depot capacity":"سعة المستودع",
 "SEISMOGRAPH":"مرسام الزلازل",
 "hexagonal":"سداسي",
 "m (the traveled":"م (المقطوعة",
