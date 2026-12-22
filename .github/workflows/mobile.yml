@@ -42,6 +42,8 @@ jobs:
         working-directory: mobile
         run: npm ci && node copy-web.js
       - name: Frissítő csomag (web-bN.zip) és frissítési szabály
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p dist
           (cd mobile/www && zip -qr ../../dist/web-b$BUILD_NUMBER.zip .)
@@ -50,6 +52,13 @@ jobs:
           echo "$SUM" > dist/websum-b$BUILD_NUMBER-$SUM.txt
           P=$(node -e "const p=require('./mobile/update-policy.json');process.stdout.write('w'+(p.minWeb|0)+'-a'+(p.minApk|0))")
           echo "DrillUp frissítési szabály: $P (build $BUILD_NUMBER)" > dist/policy-$P.txt
+          # natív app (APK-héj): csak akkor kell új APK, ha a natív fájlok változtak. native-<hash>-b<K>.txt: K = az a build,
+          # amelytől ez a héj változatlan (az előző kiadásból öröklődik, ha a hash egyezik). Az app csak K-nál régebbi APK-nak ajánl frissítést.
+          H=$(git ls-files -z mobile/android mobile/package.json mobile/package-lock.json mobile/capacitor.config.json | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
+          PREV=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.assets[].name' 2>/dev/null | grep -E '^native-[0-9a-f]+-b[0-9]+\.txt$' | head -1 || true)
+          if [ -n "$PREV" ]; then PH=$(echo "$PREV" | cut -d- -f2); PK=$(echo "$PREV" | sed -E 's/.*-b([0-9]+)\.txt/\1/'); if [ "$PH" = "$H" ]; then K=$PK; else K=$BUILD_NUMBER; fi
+          else K=$(node -e "process.stdout.write(String(require('./mobile/update-policy.json').nativeSince||$BUILD_NUMBER))"); fi
+          echo "DrillUp natív app: $H, változatlan a b$K óta" > dist/native-$H-b$K.txt
           ls dist
       - if: env.DO_RELEASE == 'true'
         uses: softprops/action-gh-release@v2
