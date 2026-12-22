@@ -66,11 +66,12 @@ NA.apk=async(url,forced)=>{
  if(!APK||!android()){location.href=url;return}
  let h=null;try{h=await APK.addListener('progress',e=>wmsg(t('Letöltés: ','Downloading: ')+Math.round(e.p*100)+'%'))}catch(e){}
  wall(t('App frissítése','Updating the app'),t('Letöltés…','Downloading…'),forced?[]:[[t('Mégse','Cancel'),()=>document.getElementById('updWall').remove()]]);
- try{await APK.install({url});wmsg(t('Erősítsd meg a telepítést az Android ablakában. A mentésed megmarad.','Confirm the installation in the Android dialog. Your save is kept.'))}
+ try{await APK.install({url});wmsg(t('Erősítsd meg a telepítést az Android ablakában. A mentésed megmarad. Ha az Android „nincs telepítve” hibát ír, a régi app más kulccsal készült: mentsd ki az állást, töröld az appot, és telepítsd az újat.','Confirm the installation in the Android dialog. Your save is kept. If Android says “app not installed”, the old app was signed with another key: export your save, uninstall, then install the new one.'))}
  catch(e){const perm=/PERMISSION|permission/.test(String(e&&(e.code||e.message)));
   wall(t('App frissítése','Updating the app'),perm?t('Engedélyezd: „Telepítés ismeretlen forrásból” ennél az appnál, majd lépj vissza és próbáld újra.','Allow “Install unknown apps” for this app, then come back and try again.'):
-   t('A telepítés nem sikerült. Ha az Android „nincs telepítve” hibát ír, a régi app más kulccsal készült: mentsd ki az állást, töröld az appot, és telepítsd az újat.','Installation failed. If Android says “app not installed”, the old app was signed with another key: export your save, uninstall, then install the new one.'),
-   [[t('Újra','Retry'),()=>NA.apk(url,forced)],[t('Mentés exportálása','Export save'),()=>{try{W.expSave()}catch(_){}}]].concat(forced?[]:[[t('Később','Later'),()=>document.getElementById('updWall').remove()]]))}
+   // v7.31: ide csak a letöltés hibája jut (az Android telepítője még el sem indult) – a valódi okot írjuk ki, és böngészős letöltést is felajánlunk
+   t('Az új app letöltése nem sikerült (','The new app could not be downloaded (')+why(e)+t('). Gyenge kapcsolatnál próbáld újra Wi-Fin, vagy töltsd le a böngészővel, és nyisd meg a letöltött fájlt – a mentésed megmarad.','). On a weak connection try again on Wi-Fi, or download it in the browser and open the downloaded file – your save is kept.'),
+   [[t('Újra','Retry'),()=>NA.apk(url,forced)],[t('Letöltés böngészőben','Download in browser'),()=>{location.href=url}],[t('Mentés exportálása','Export save'),()=>{try{W.expSave()}catch(_){}}]].concat(forced?[]:[[t('Később','Later'),()=>document.getElementById('updWall').remove()]]))}
  finally{try{h&&h.remove()}catch(e){}}
 };
 
