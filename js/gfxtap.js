@@ -14,7 +14,7 @@ const GT={sp:[],sm:[],li:[],c:null,built:false,
   for(let i=0;i<D.SMOKE;i++){const q=new P.Sprite(lt);q.anchor.set(.5,.5);q.tint=hex(D.SMOKE_C);q.visible=false;c.addChild(q);GT.sm.push(q)}
   for(let i=0;i<D.SPARKS;i++){const q=new P.Sprite(P.Texture.WHITE);q.anchor.set(.5,.5);q.tint=hex(D.SPARK_C[i%3]);q.blendMode=ADD;q.visible=false;c.addChild(q);GT.sp.push(q)}
   GT.built=true;return true},
- frame(s,ox,oy,Q){const D=W.TAPDATA,T=W.TAP,H=W.HTAP;if(!GT.built||!D||!T||!H||!H.geo(Q.ls))return;const G=H.G,tt=Q.tt;T.at(tt);const fl=T.flow,q=W.Gov&&Gov.q===1?D.LOW_Q_K:1,
+ frame(s,ox,oy,Q){const D=W.TAPDATA,T=W.TAP,H=W.HTAP;if(!GT.built||!D||!T||!H||!H.geo(Q.ls))return;const G=H.G,tt=Q.tt;T.at(tt);const fl=T.flow,q=W.Gov&&Gov.q===0?D.LOW_Q_K:1,
    dk=Math.max(0,Math.min(1,+Q.dk||0)),la=D.LIGHT_A[0]*(1-dk),ai=T.active(G.n),glow=T.p<2?Math.max(fl,.25*T.open):T.p===2?Math.max(fl,.3):.3*(1-T.k),fr=H.front();
   for(let i=0;i<GT.li.length;i++){const sp=GT.li[i],r=D.LIGHT_R[i],y=i===0?G.hy:i===1?G.yS+fr*.5:ai>=0?G.yE-D.LADLE_END-ai*D.LADLE_STEP:G.yE-D.LADLE_END,x=i===2?D.LADLE_X:G.fx,
     a=la*(i===1?glow:i===0?Math.max(fl,T.open*.5):glow*(ai>=0?1:.5));if(a<=.01){sp.visible=false;continue}sp.visible=true;sp.alpha=Math.min(1,a);

@@ -74,7 +74,7 @@ const HT={G,geo,lightCanvas,front,level,
   if(px)return;// Pixi-módban a szikrák, a füst és a fények a js/gfxtap.js készletéből
   HT.c2dFx(c,K,tt,dk)},
  // C2D: fények (egyszer elkészült fényfolt-kép, 'lighter'), szikrák és füst – ugyanaz a számítás, mint a Pixi-készletben
- c2dFx(c,K,tt,dk){const D=W.TAPDATA,T=W.TAP,J=K.PJ,s=J.s,fl=T.flow,q=W.Gov&&Gov.q===1?D.LOW_Q_K:1,lc=lightCanvas(),la=D.LIGHT_A[0]*(1-Math.max(0,Math.min(1,+dk||0)));
+ c2dFx(c,K,tt,dk){const D=W.TAPDATA,T=W.TAP,J=K.PJ,s=J.s,fl=T.flow,q=W.Gov&&Gov.q===0?D.LOW_Q_K:1,lc=lightCanvas(),la=D.LIGHT_A[0]*(1-Math.max(0,Math.min(1,+dk||0)));
   const glow=T.p<2?Math.max(fl,.25*T.open):T.p===2?Math.max(fl,.3):.3*(1-T.k);
   if(lc&&glow>.01){c.globalCompositeOperation='lighter';for(let i=0;i<D.LIGHTS;i++){const r=D.LIGHT_R[i],ai=T.active(G.n),y=i===0?G.hy:i===1?G.yS+front()*.5:ai>=0?ly(ai):ly(0),x=i===2?D.LADLE_X:G.fx,a=la*(i===1?glow:i===0?Math.max(fl,T.open*.5):glow*(ai>=0?1:.5));
     if(a<=.01)continue;J.p(x,y,.3);c.globalAlpha=Math.min(1,a);c.drawImage(lc,J.X-r*s,J.Y-r*s*.6,r*s*2,r*s*1.2)}c.globalAlpha=1;c.globalCompositeOperation='source-over'}
