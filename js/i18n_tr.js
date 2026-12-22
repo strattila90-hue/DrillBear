@@ -19,7 +19,8 @@ function make(dict,opt){opt=opt||{};const RAW=new Map(),VAL=new Set(),D=new Map(
  const words=()=>{const ks=[...D.keys()].filter(k=>k.replace(/[^\p{L}]/gu,'').length>=3&&k.length<=90).sort((a,b)=>b.length-a.length);
   try{rx=ks.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+ks.map(esc).join('|')+')(?![\\p{L}\\p{N}])','giu'):false}catch(e){rx=false}};
  function one(c){let v=D.get(c);if(v!==undefined)return v;
-  const lo=c.toLowerCase();v=CI.get(lo);if(v!==undefined){if(c!==lo&&c===c.toUpperCase()&&/\p{L}{2}/u.test(c))return up(v);return c[0]!==c[0].toLowerCase()?cap(v):v}
+  const lo=c.toLowerCase();v=CI.get(lo);if(v!==undefined){if(c!==lo&&c===c.toUpperCase()&&/\p{L}{2}/u.test(c))return up(v);
+   /* a szótárban csak csupa nagybetűvel szerepel: a kis-nagybetűs felirat ne legyen nagybetűs */if(/\p{L}{3}/u.test(v)&&v===up(v)&&c!==c.toUpperCase())v=v.toLocaleLowerCase(loc);return c[0]!==c[0].toLowerCase()?cap(v):v}
   return null}
  function full(c,dp){let v=one(c);if(v!==null)return v;
   /* egy hosszabb felirat tagja: a helyőrzők sorszáma itt nem 0-tól indul */

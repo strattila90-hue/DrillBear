@@ -26,6 +26,9 @@ t('nyelvválasztó: 10 gomb zászlóval és saját névvel, a jelenlegi kijelöl
  const g=boot({store:{du_lang:'sk'}}),L=g.sb.LANGUI,h=L.grid();eq((h.match(/<button/g)||[]).length,10);eq((h.match(/<svg/g)||[]).length,10);eq((h.match(/aria-pressed="true"/g)||[]).length,1);
  ok(/lang="sk" aria-pressed="true"/.test(h));ok(L.btn('x').includes('SK'));let n=0;g.sb.I18N.set=()=>{n++};eq(L.pick('sk'),false);eq(L.pick('zz'),false);eq(n,0);eq(L.pick('ja'),true);eq(n,1)});
 
+t('kis-nagybetű: a csak nagybetűvel szótárazott szó kis-nagybetűs felirata nem lesz nagybetűs, a nagybetűs igen; a „Fúrás” fül minden nyelven fordított',()=>{const M=sbx(['js/i18n_tr.js']).I18N_TR.make({'BOILER':'KESSEL','OFF':'AUS'},{loc:'de-DE'}),f=typeof M==='function'?M:M.tr;eq(f('Boiler'),'Kessel');eq(f('boiler'),'kessel');eq(f('BOILER'),'KESSEL');eq(f('OFF'),'AUS');
+ for(const k of TR)ok(/"Drill":"[^"]+"/.test(rd('lang/'+k+'.js')),k);const g=boot({store:{du_lang:'de'}});eq(g.sb.I18N.tr('Fúrás'),'Bohren')});
+
 t('offline: minden nyelvfájl és betű az előtöltő listákban van, a hivatkozott betűfájlok léteznek; a mobil csomag is viszi',()=>{const sw=rd('sw.js');for(const k of TR)ok(sw.includes("'lang/"+k+".js'"),k);
  const c=rd('ui/theme/fonts-lang.css');for(const m of c.matchAll(/url\(\.\.\/\.\.\/([^)]+)\)/g)){ok(ex(m[1]),m[1]);ok(sw.includes("'"+m[1]+"'"),'sw: '+m[1])}ok(/LANG_PRE/.test(rd('mobile/copy-web.js')))});
 
