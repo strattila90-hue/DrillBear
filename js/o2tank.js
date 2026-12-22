@@ -71,5 +71,5 @@ const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpo
    for(let i=0;i<n+Math.random()*.6;i++){const l0=.5+Math.random()*.4;
     PP.du(pr,V.rx+(sp[0]-V.cx)/V.K,V.ry+(sp[1]-V.cy)/V.K,up[0]*(3+Math.random()*2)+(Math.random()-.5)*1.4,up[1]*(3+Math.random()*2)+(Math.random()-.5)*1.4,l0,2+Math.random()*3,'238,242,246')}}}};
 W.O2=O2;
-if(W.on){on('frame',dt=>{try{O2.upd(dt)}catch(e){}});on('world.front',V=>{try{O2.draw(V)}catch(e){if(W.DBG)DBG.err='o2: '+(e.message||e)}})}
+if(W.on){on('frame',dt=>{try{O2.upd(dt)}catch(e){}});on('world.front',V=>{if(W.JTN&&JTN.act)return;/* helybenfordulás: a tartály a forgó gép festésén van */try{O2.draw(V)}catch(e){if(W.DBG)DBG.err='o2: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

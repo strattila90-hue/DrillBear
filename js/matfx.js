@@ -29,7 +29,7 @@ const MATFX={
   c.globalCompositeOperation='color';c.globalAlpha=t.PLATE_A;c.fillStyle=t.PLATE;c.fillRect(H[0],H[1],H[2],H[3]);
   c.globalCompositeOperation='multiply';c.globalAlpha=t.PLATE_MA;c.fillStyle=t.PLATE_M;c.fillRect(H[0],H[1],H[2],H[3]);
   // ablakok: üvegkék
-  const G=t.WINS;c.globalCompositeOperation='color';c.globalAlpha=t.GLASS_A;c.fillStyle=t.GLASS;c.fillRect(G[0],G[1],G[2],G[3]);
+  if(!(W.HATCH&&HATCH.on())){const G=t.WINS;c.globalCompositeOperation='color';c.globalAlpha=t.GLASS_A;c.fillStyle=t.GLASS;c.fillRect(G[0],G[1],G[2],G[3])}/* js/hatch.js: ablak helyett szegecselt lemez és ajtó */
   // 2) a többi csak a meglévő képpontokra
   c.globalCompositeOperation='source-atop';c.globalAlpha=1;
   // mély lemezillesztések: sötét vonal + fényperem

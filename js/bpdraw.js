@@ -52,7 +52,7 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
   // kazán, test, díszítés, fúrófej (a játék képei, a játék helyén)
   if(BPD.ok(IM.boiler))g.drawImage(IM.boiler,Bo[0],Bo[1],Bo[2],Bo[3]);
   if(BPD.ok(IM.body))g.drawImage(IM.body,B[0],B[1],B[2],B[3]);else{g.fillStyle='#777';g.fillRect(-14.4,-1.8,13,3.55)}if(BPD.ok(IM.trim))g.drawImage(IM.trim,B[0],B[1],B[2],B[3]);
-  for(const v of d.WIN){g.fillStyle='#dcdcdc';rr(v[0]-.06,v[1]-.06,v[2]+.12,v[3]+.12,.08);g.fill();g.fillStyle='#262626';rr(v[0],v[1],v[2],v[3],.06);g.fill()}
+  if(W.HATCH&&HATCH.on())HATCH.hull(g);else for(const v of d.WIN){g.fillStyle='#dcdcdc';rr(v[0]-.06,v[1]-.06,v[2]+.12,v[3]+.12,.08);g.fill();g.fillStyle='#262626';rr(v[0],v[1],v[2],v[3],.06);g.fill()}
   if(BPD.ok(IM.cone))g.drawImage(IM.cone,Hd[0],Hd[1],Hd[2],Hd[3]);else{g.beginPath();g.moveTo(Hd[0]+.2,-1.8);g.lineTo(Hd[0]+Hd[2],0);g.lineTo(Hd[0]+.2,1.8);g.fillStyle='#999';g.fill()}
   /* v7.27: csuklós gép – a kész rajz két részre bontva, a hátsó rész a csukló körül elfordítva; utána a csukló és a dörzspajzs */
   const g2=BPD.art(c,g,w,h,d);
@@ -70,14 +70,14 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
    ax=A[i-w+1]+2*A[i+1]+A[i+w+1]-A[i-w-1]-2*A[i-1]-A[i+w-1],ay=A[i+w-1]+2*A[i+w]+A[i+w+1]-A[i-w-1]-2*A[i-w]-A[i-w+1];
    const m=Math.max(Math.sqrt(lx*lx+ly*ly),Math.sqrt(ax*ax+ay*ay)*.9)/(4*255),e=(m-i0)/(i1-i0);E[i]=e<=0?0:e>=1?1:e*e*(3-2*e)}
   for(let i=0;i<n;i++)Q[i]=Lm[i]<t0?0:Lm[i]<t1?1:2;
-  const J=BPD.jx(d),co=Math.cos(BPD.ja(d)),si=Math.sin(BPD.ja(d)),jy=d.ART_Y||0;
+  const J=W.JSK&&JSK.on()?null:BPD.jx(d),co=Math.cos(BPD.ja(d)),si=Math.sin(BPD.ja(d)),jy=d.ART_Y||0;
   for(let y=0;y<h;y++){const my=d.Y0+(y+.5)/d.PPM;for(let x=0;x<w;x++){let mx=d.X0+(x+.5)/d.PPM,ny=my;/* a hátsó rész zónái a visszaforgatott helyen (v7.27) */if(J!==null&&mx<J+.4){const dx=mx-J,dy=my-jy,rx=J+dx*co+dy*si,ry=jy-dx*si+dy*co;if(rx<J){mx=rx;ny=ry}}Z[y*w+x]=KEYS.indexOf(BPD.zone(mx,ny))}}
   BPD.w=w;BPD.h=h;BPD.E=E;BPD.A=A;BPD.Q=Q;BPD.Z=Z;BPD.ready=true;BPD.lk=''},
  /* v7.27: a csukló helye (m, a rajz koordinátáiban) és a hátsó rész szöge; csukló nélkül null / 0 */
  jx(d){const A=W.ARTDATA;return A&&Number.isFinite(A.LF_M)&&d&&Number.isFinite(d.ART_RAD)?-A.LF_M:null},
  ja(d){return BPD.jx(d)===null?0:d.ART_RAD},
  /* a kész forrásrajz (c) kettébontása: elöl változatlanul, hátul a csukló körül elforgatva; harmonika, csapszeg, kormányhengerek, dörzspajzs */
- art(c,g,w,h,d){const J=BPD.jx(d);if(J===null)return g;const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');if(!x)return g;
+ art(c,g,w,h,d){if(W.JSK&&JSK.on())return JSK.bp(g);/* js/jskin.js: egyenes gép, csukló és pajzsok a játékbeli rajzzal */const J=BPD.jx(d);if(J===null)return g;const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');if(!x)return g;
   const P=d.PPM,jx=(J-d.X0)*P,jy=((d.ART_Y||0)-d.Y0)*P,a=d.ART_RAD,A=W.ARTDATA,B=d.BODY;
   x.save();x.beginPath();x.rect(jx,0,w-jx,h);x.clip();x.drawImage(c,0,0);x.restore();
   x.save();x.translate(jx,jy);x.rotate(a);x.translate(-jx,-jy);x.beginPath();x.rect(0,0,jx,h);x.clip();x.drawImage(c,0,0);x.restore();

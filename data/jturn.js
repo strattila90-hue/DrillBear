@@ -1,0 +1,45 @@
+/* data/jturn.js – a helybenfordulás térbeli gépének (js/jturn.js) adatai. Csak adat, befagyasztva.
+   A gép rendszere méterben: a előre (a fej felé), b lefelé, z a néző felé. h: a hajótest rendszere (b = h − TBM.L).
+   A méretek a festett testről (assets/gfx/mach_body.png, head_cone.png) és a C2D rátétekről (js/tbm.js) vannak mérve. */
+(function(W){
+'use strict';
+const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};
+W.JTDATA=F({
+ ON:true,
+ S_MIN:.012,          // |sin(yaw)| e fölött a térbeli gép látszik (alatta a megszokott festett oldalkép)
+ EYE:34,              // a szem távolsága, m
+ EYE_S:.3,            // |sin(yaw)| eddig úszik be a távlat (0-nál a kép azonos az oldalképpel)
+ GROUND:2,         // a talaj síkja (b, m): a távlat ehhez rögzít, így a lánctalp nem emelkedik el
+ LIFT_MIN:.75,        // a futómű a teljes emelés ekkora hányadától látszik külön
+ LIFT:1.6,            // a teljesen kinyitott gép emelése, m
+ SRC:[-14.8,-5.7,1.1,2.55],// a festett oldalkép kivágása: a0, b0, a1, b1
+ CAP_Q:1.15,          // a felvétel felbontása a képernyőhöz képest
+ ROLL:.05,ROLL_W:3.1, // a test dőlése kifelé: legnagyobb szög (rad) és a hozzá tartozó fordulási sebesség (rad/s)
+ ROLL_K:9,            // a dőlés követése, 1/s
+ SEG:28,              // a testek körosztása
+ /* hossztengelyű testek: [állomások a, h felső, h alsó, félszélesség], lekerekítés (kitevő), rész (w: 0 elülső tag, 1 hátsó tag) */
+ REAR:[[-13.72,-1.2,1.28,1.2],[-13.12,-1.79,1.81,1.6],[-12.2,-1.79,1.81,1.72],[-9.4,-1.79,1.81,1.72],[-7.4,-1.79,1.81,1.72],[-5.55,-1.79,1.81,1.66]],REAR_N:4.2,
+ BEL:[[-5.55,-1.58,1.72,1.5],[-5.35,-1.52,1.62,1.42],[-5.15,-1.5,1.58,1.42],[-4.95,-1.52,1.6,1.42],[-4.7,-1.62,1.7,1.5]],BEL_N:3,
+ /* sötét bélés a harmonika alatt */LINER:[[-5.6,-1.46,1.5,1.4],[-5.15,-1.42,1.46,1.36],[-4.65,-1.46,1.5,1.4]],BOLTS:16,// a fejgyűrű csavarjai
+ FRONT:[[-4.7,-1.79,1.76,1.66],[-3.6,-1.79,1.76,1.74],[-2.4,-1.79,1.76,1.74],[-1.78,-1.79,1.76,1.72]],FRONT_N:2.5,
+ FLANGE:[[-1.78,-1.98,1.98,1.94],[-1.3,-1.98,1.98,1.94]],FLANGE_N:2.1,
+ /* motor, kazán: fekvő test a tetőn */BOIL:[[-12.2,-2.2,-1.68,.3],[-11.95,-2.62,-1.68,.52],[-10.5,-2.62,-1.68,.52],[-10.25,-2.5,-1.68,.45]],BOIL_N:2.4,
+ /* fúrófej: [a, sugár] */CONE:[[-1.42,1.72],[-1.14,1.5],[-.83,1.26],[-.52,1.02],[-.22,.78],[.09,.5],[.39,.25],[.72,.01]],
+ /* álló hengerek (kémények, árboc): a közép, sugár, h felső, h alsó */
+ POST:[[-11,.4,-3.78,-2.55],[-10.4,.2,-3.1,-2.5],[-9.96,.21,-3.1,-1.7],[-9.5,.2,-2.95,-1.7],[-7.55,.13,-3.32,-1.95],[-12.75,.42,-2.7,-1.7]],
+ /* dobozok: a0, a1, h0, h1, z félszélesség, w */
+ BOX:[[-13.15,-12.05,-1.92,-1.7,1.1,1],[-9.25,-5.9,-2.12,-1.7,1.15,1],[-8.1,-7,-3.85,-3.28,.2,1],[-4.95,-2.3,-1.98,-1.7,.75,0],[-4.6,-2.32,-2.3,-1.84,.95,0]],
+ /* a test alja alatti rátétek */LOW:[[-10.15,-5.95,1.72,2.02,.8,1],[-4.95,-2.3,1.7,1.9,.8,0],[-4.6,-2.32,1.84,2.24,.95,0]],
+ /* futómű (b): rácsos váz és a két lánctalpegység; a váz homloklapjának festése a saját véglemezéről */
+ TRUSS:[[-11.15,-6.42,.33,1.02,1.05,1],[-6.42,-1.68,.33,1.02,1.05,0]],PLATE:[-2.75,-1.8,.4,.98],
+ TRK:[[-11.55,-6.42,1],[-6.42,-1.25,0]],TRK_B:[1,2.18],TRK_Z:[1,1.9],
+ LINK_Z:.015,         // a mozgó láncszalag a talp oldallapja előtt, m
+ TREAD_IN:.13,        // a futófelület a lánckép külső széléhez képest beljebb, m
+ /* fény: iránya a néző rendszerében (jobbra, le, a néző felé), környezeti és irányított rész, határok */
+ LIGHT:[-.42,-.6,.68],AMB:.5,DIF:.62,L_MIN:.5,L_MAX:1.32,SPEC:.5,SPEC_P:18,
+ CONE_S:.34,          // |sin(yaw)| eddig úszik át az oldalkép fejfestése a körbefutó horonyfestésre
+ FLUTES:2,            // a horonycsempe ismétlése körben (csempénként 4 horony)
+ TEETH:[4,.115],       // vídiafogak soronként és sugaruk (m)
+ SH:[-6.3,7.4,2.3,.5,.42]// talajárnyék: közép (a), félhossz, félszélesség, magasság, erősség
+});
+})(typeof window!=='undefined'?window:globalThis);

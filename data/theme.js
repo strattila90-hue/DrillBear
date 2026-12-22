@@ -271,7 +271,7 @@ W.THEMEDATA=Object.freeze({
   DIRT_Q:32,                    // a kosz lépcsője (S.depth/2500 harminckettedei – ~78 m-enként rajzolódik újra a test)
   WEAR_Q:50,
   LF_Q:500,                     // a futómű-emelés lépcsője (gépegység)
-  CREW:Object.freeze([-9.3,-1.35,-5.85,-.15]),
+  CREW:Object.freeze([-9.6,-1.6,-5.85,.55])/* ajtó és szárnya (js/hatch.js) */,
   SCREW:Object.freeze([-13.1,.55,-5.6,1.25]),
   HOPPER:Object.freeze([-15.2,.5,-13.0,2.0]),
   PLATE_X:Object.freeze([-8.95,-5.85]),PLATE_IN:1.38,PLATE_OUT:.36,

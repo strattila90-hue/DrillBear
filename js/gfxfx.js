@@ -33,7 +33,7 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
  // a 'world.front' végén: spriteok beállítása képpont-térben (a világvászon a world.front alatt tiszta R-skálázás: képpont = felhasználói × R).
  // Közös menet: ha ebben a képkockában a Pixi-gép rajzolt (GMACH.drew), a részecskék a KÖVETKEZŐ képkocka gépmenetébe kerülnek –
  // egy render és egy drawImage a kettőre (js/gfxmach.js render: a két kivágás uniója). Egyébként saját menet (a gép nem Pixi-n fut).
- flush(V){const ng=GFXP.ng,np=GFXP.np,ns=GFXP.ns,mg=!!(W.GMACH&&GMACH.drew);GFXP.ng=GFXP.np=GFXP.ns=0;if(W.GMACH)GMACH.drew=false;GFXP.pend=false;
+ flush(V){const ng=GFXP.ng,np=GFXP.np,ns=GFXP.ns,mg=!!(W.GMACH&&GMACH.drew&&!(W.JSK&&JSK.live));/* csuklós rajznál a gép közbülső vászonra megy: saját menet */GFXP.ng=GFXP.np=GFXP.ns=0;if(W.GMACH)GMACH.drew=false;GFXP.pend=false;
   if(!ng&&!np&&!ns)return false;const G=W.GFX,x=V&&V.x;if(!G||!G.app||!x||!x.canvas||!GFXP.want())return false;
   const Wd=x.canvas.width|0,Hd=x.canvas.height|0,R=V.w>0?Wd/V.w:1;if(Wd<2||Hd<2||!(R>0))return false;
   // befoglaló téglalap (felhasználói tér) -> képpont

@@ -164,7 +164,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  /* zuhanáskor: a fal távolsága (m) – a fékfizikával egyezően (js/tunnels.js NET.physics): aknában a furat fala (HW − HALF_W), a barlang
     üregében (CAVG.cur) nincs fal a lemez előtt: −1 (nincs fék a falon, LKP.brake). Egy fékrendszer: a rajz nem dönt külön az érintkezésről */
  gap(){return W.CAVG&&CAVG.cur?-1:K_.brake(D.HW_M-D.HALF_W_M,D)},
- front(V){const A=W.ARM;if(A&&A.tele===false)A.pn=0;if(!LK.ld||!V||!V.lw||!V.x)return;const st=LK.st,n=W.NET,be=A?A.e:0,fall=be>=.03&&(!!(n&&n.falling)||st.op<.02)/* mint a js/brakearms.js: a fék kint marad, amíg a fékkar kint (ARM.e) */;
+ front(V){const A=W.ARM;if(A&&A.tele===false)A.pn=0;if(W.JSK&&JSK.dr){JSK.front(V);return}/* a csukló és a pajzsok pontos rajza: js/jskin.js */if(!LK.ld||!V||!V.lw||!V.x)return;const st=LK.st,n=W.NET,be=A?A.e:0,fall=be>=.03&&(!!(n&&n.falling)||st.op<.02)/* mint a js/brakearms.js: a fék kint marad, amíg a fékkar kint (ARM.e) */;
   if(LK.env.A&&Math.abs(LK.ja)>1e-3)LK.steer(V);/* v7.27: kormányhengerek a csuklón */
   if(!fall&&st.op<.02&&st.eIn<.005&&st.eOut<.005)return;const x=V.x,lw=V.lw,K=V.K||8,hot=n?cl((n.bkT||0)/1.5,0,1):0;
   x.save();x.lineCap='round';x.lineJoin='round';

@@ -35,7 +35,7 @@ function body(x,o,lit){
  x.fillStyle='rgba(255,255,255,.3)';for(let i=0;i<14;i++){x.fillRect(-12+i*.46,-1.3,.07,.07);x.fillRect(-12+i*.46,1.23,.07,.07)}
  // fülketető: tetőablakok, korlát, búvónyílás
  x.strokeStyle='#d0d4d8';x.lineWidth=.05;x.strokeRect(-9.3,-1.05,3.4,2.1);
- for(let i=0;i<3;i++){x.fillStyle=lit?'#ffd98a':'#7fb0cc';rr(x,-9.1+i*1.05,-.85,.9,.5,.08);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-9.05+i*1.05,-.82,.4,.08)}
+ if(!(W.HATCH&&HATCH.on()))/* az oldalajtós gépen nincs tetőablak */for(let i=0;i<3;i++){x.fillStyle=lit?'#ffd98a':'#7fb0cc';rr(x,-9.1+i*1.05,-.85,.9,.5,.08);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-9.05+i*1.05,-.82,.4,.08)}
  x.fillStyle='#3a3d44';x.beginPath();x.arc(-7,.45,.38,0,7);x.fill();x.strokeStyle='#888';x.lineWidth=.04;x.stroke();R(x,-7.3,.42,.6,.06,'#888');
  // meghajtás a tetőn hátul
  const t=o.tier;
@@ -50,10 +50,17 @@ function body(x,o,lit){
  // csuklós szakasz
  R(x,-5.6,-1.4,.9,2.8,'#0b0b0d');x.fillStyle='#2a2a2e';for(let i=0;i<5;i++)x.fillRect(-5.6+i*.2,-1.4,.07,2.8);
  for(let s=0;s<2;s++){const yy=s?1.1:-1.1;R(x,-6.3,yy-.13,.8,.26,'#2b2d31');R(x,-5.6,yy-.07,.9,.14,'#dfe3e8')}
+ if(W.JSK&&JSK.on()){// csuklós gép: a csap két vége oldalt, a felső kormányhenger
+  for(let s=0;s<2;s++){const y=s?1.36:-1.74;R(x,-5.46,y-.03,.62,.44,'#0b0d10');R(x,-5.42,y,.54,.38,'#2f333a');R(x,-5.3,y+.05,.3,.28,'#e8842a');R(x,-5.27,y+.08,.1,.1,'#ffc070')}
+  R(x,-5.7,-.1,1.6,.2,'#0b0d10');R(x,-5.7,-.07,1.6,.14,'#dfe3e8');R(x,-6.99,-.2,1.69,.4,'#0b0d10');R(x,-6.95,-.16,1.61,.32,'#8a4a28');R(x,-6.95,-.1,1.61,.1,'#e8a878')}
  // elülső pajzs: sárga-fekete sáv, merevítőgyűrűk (páncélszint)
  cylT(x,-4.7,-1.6,1.65,o.c1,o.c2);for(let i=0;i<7;i++)R(x,-4.7,-1.65+i*.47,.3,.47,i%2?'#f0b020':'#222');
  {const n=Math.min(RING_MAX,o.he+2),sp=RING_SPAN_M/Math.max(1,n);for(let k=0;k<n;k++)R(x,-1.95-k*sp,-1.65,.16,3.3,o.c1)}
  x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<6;i++){x.fillRect(-4.2+i*.45,-1.45,.07,.07);x.fillRect(-4.2+i*.45,1.38,.07,.07)}
+ if(W.JSK&&JSK.on()){// a felső hibrid dörzspajzs felülről: sima szegmensek, köztük szemcsés betétek; a henger és a két kar füle
+  x.fillStyle='#0b0d10';rr(x,-4.3,-.95,2.2,1.9,.14);x.fill();x.fillStyle='#7d848c';rr(x,-4.25,-.9,2.1,1.8,.1);x.fill();
+  for(let i=0;i<6;i++){const a=-4.2+i*.34;R(x,a,-.82,.28,1.64,i&1?'#9aa1a9':'#8b929b');R(x,a+.05,-.66,.18,1.32,'#2a2523');for(let k=0;k<22;k++){x.fillStyle=k%4?'#6f6156':'#e6dfd0';x.fillRect(a+.06+((k*.37+i*.21)%1)*.14,-.63+((k*.618+i*.13)%1)*1.24,.03,.03)}}
+  R(x,-4.55,-.14,.3,.28,'#b8683a')}
  for(let s=0;s<2;s++){const py=s?1.6:-1.95;R(x,-2.4,py,.7,.35,'#222');x.fillStyle=lit?'#fff7c0':'#d8d4b0';x.fillRect(-1.85,py+.06,.12,.23)}
  // fúrófej: kúp, spirális vágóélek, vágófogak, csúcs
  {const hd=o.hd;x.beginPath();x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.closePath();const g=x.createLinearGradient(0,-1.85,0,1.85);g.addColorStop(0,hd[2]);g.addColorStop(.3,hd[1]);g.addColorStop(.5,hd[0]);g.addColorStop(.7,hd[1]);g.addColorStop(1,hd[2]);x.fillStyle=g;x.fill();x.strokeStyle='#1d1f22';x.lineWidth=.06;x.stroke();

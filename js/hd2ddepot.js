@@ -122,12 +122,17 @@ function machine(c,t){const m=t.MACH,x=m[0],y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS
  discY(c,x+3.1,y+w-.5,2.1,.65,16,.2,.2,C[0]);discY(c,x+3.1,y+w-.49,2.1,.22,8,0,0,I[1]);
  discY(c,x+6.2,y+w-.75,2.7,.9,20,.16,.1,B[1]);discY(c,x+6.2,y+w-.74,2.7,.55,12,0,0,B[0]);discY(c,x+6.2,y+w-.73,2.7,.18,8,0,0,I[1]);
  winL(c,x+4.4,y+w-.78,1.9,.9,.6,'#1a2a22');winL(c,x+4.5,y+w-.77,2,.7,.4,'#3aff8a');
+ if(W.JSK&&JSK.on()){// csuklós gép: harmonika, csap, kormányhenger, felső dörzspajzs
+  box(c,x+7.05,y+.78,1.35,.75,w-1.56,2.68,['#3a2015','#24130c','#1a0e08']);hlines(c,x+7.05,y+.78,1.35,.75,w-1.56,2.68,.4,'rgba(200,120,70,.35)');
+  discY(c,x+7.42,y+w-.74,2.7,.55,14,0,0,'#2f333a');discY(c,x+7.42,y+w-.73,2.7,.26,10,0,0,'#e8842a');
+  c.strokeStyle='#b8683a';c.lineWidth=Math.max(1,s*.26);c.beginPath();mv(c,x+6.3,y+w-.7,3.75);ln(c,x+7.4,y+w-.7,3.75);c.stroke();c.strokeStyle='#dfe3e8';c.lineWidth=Math.max(1,s*.14);c.beginPath();mv(c,x+7.4,y+w-.7,3.75);ln(c,x+8.4,y+w-.7,3.75);c.stroke()}
  c.strokeStyle=B[0];c.lineWidth=Math.max(1,s*.22);c.beginPath();mv(c,x+.2,y+w-.5,4.6);ln(c,x+3.6,y+w-.7,4.6);ln(c,x+3.6,y+w-.7,4.1);ln(c,x+8,y+w-.7,4.1);c.stroke();
  // fúrófej: kúp a test elején
  const fx=x+8.6,cy=y+w/2,cz=2.7,r=1.7;c.fillStyle='#9aa0a8';c.beginPath();mv(c,fx,cy-r,cz-r);ln(c,fx,cy+r,cz-r);ln(c,fx,cy+r,cz+r);ln(c,x+l,cy,cz);c.closePath();c.fill();
  c.fillStyle='#c8ccd2';c.beginPath();mv(c,fx,cy-r,cz+r);ln(c,fx,cy+r,cz+r);ln(c,x+l,cy,cz);c.closePath();c.fill();
  c.strokeStyle='#4a4e56';c.lineWidth=Math.max(1,s*.15);c.beginPath();for(let k=0;k<5;k++){const u=k/5;mv(c,fx+(l-8.6)*u,cy+r*(1-u),cz-r*(1-u));ln(c,fx+(l-8.6)*(u+.18),cy-r*(1-u-.18),cz+r*(1-u-.18))}c.stroke();
- box(c,x+8.2,y+.5,1.1,.45,w-1,3.2,I);box(c,x+8.2,y+.5,4.2,.45,w-1,.15,B)}
+ box(c,x+8.2,y+.5,1.1,.45,w-1,3.2,I);box(c,x+8.2,y+.5,4.2,.45,w-1,.15,B);
+ if(W.JSK&&JSK.on()){box(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,['#9aa1a9','#5d636b','#3c4148']);hlines(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,.15,'rgba(20,16,14,.8)')}}
 // v7.0 (7b): PXM = a Pixi-depó süti ezt a réteget – a talaj, a fák, a lámpák, a gép és az üzem ott sprite, a toronydaru tornya ide kerül
 function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLine(c,t);else ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);fence(c,PW,PH);
  if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}

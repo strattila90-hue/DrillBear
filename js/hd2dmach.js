@@ -51,7 +51,7 @@ const HMACH={
   c.restore()},
  // a körvonal után, a fő vásznon (x transzformációja = m): ablakfény és gőz
  post(x,m,ts,lit){const d=D();if(!d)return;const TB=!!(W.TBM&&TBM.on&&TBM.on()),L=TB?(TBM.L||0):0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);if(L)x.translate(0,-L);
-  if(lit){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
+  if(lit&&!(W.HATCH&&HATCH.on())){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
   if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS;x.fillStyle=d.STEAM_C;
    for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=d.STEAM_A*(1-ph)*(ph<.08?ph/.08:1);
     x.beginPath();x.arc(s[0]-ph*.7-Math.sin(ph*6+i)*.12,s[2]-.1-ph*d.STEAM_RISE,r0+(r1-r0)*ph,0,7);x.fill()}}}

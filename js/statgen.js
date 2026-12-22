@@ -35,7 +35,7 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
  draw(V){if(!V.lw)return;const x=V.x,K=V.K||10,T=(V.ts||0)/1e3,a0=-12.75,b0=-1.62,P=(a,b)=>V.lw(a,b),on=SPG.glow;
   const r=Math.max(2,K*.34),[gx,gy]=P(a0,b0-.5);
   // a géptesttel együtt forog/dől (a test pontos transzformációjából), helyi koordinátákban rajzol: a gradiens gyorsítótárazható
-  x.save();x.translate(gx,gy);x.rotate(W.bodyRot?bodyRot(V):0);const cx=0,cy=0,bx=0,by=.5*K;
+  x.save();x.translate(gx,gy);x.rotate(W.bodyRot?bodyRot(V)+(W.JSK?JSK.rot(V,a0):0):0);const cx=0,cy=0,bx=0,by=.5*K;
   // talp + henger
   x.fillStyle='#2b2d31';x.fillRect(bx-r*1.15,by-r*.35,r*2.3,r*.45);
   const rk=Math.round(r*4)/4;let g=SPG._g&&SPG._g.k===rk&&SPG._g.x===x?SPG._g.g:null;if(!g){g=x.createLinearGradient(-rk,0,rk,0);g.addColorStop(0,'#4a4e55');g.addColorStop(.45,'#b9c0c8');g.addColorStop(1,'#3a3d42');SPG._g={k:rk,x,g}}
@@ -60,6 +60,6 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
  card(){const p=Math.round(cl(S.fuel/SPG.goal(),0,1)*100);return`<div class="card">{i:vortex} <b>Statikus porszemcse-generátor</b> (beépített tartalék)<br><span class="mu">Ha minden üzemanyag elfogyott, a levegő porszemcséiből nagyon kevés üzemanyagot gyűjt (a tank ${Math.round(SPG.RES*100*10)/10}%-áig), így a gép sosem ragad be. ${SPG.need()?'Most dolgozik: '+p+'%':'Most pihen.'}</span></div>`}
 };
 W.SPG=SPG;
-if(W.on){on('sim',r=>{try{SPG.sim(r)}catch(e){}});on('world.front',V=>{try{if(!V.menu)SPG.draw(V)}catch(e){}})}
+if(W.on){on('sim',r=>{try{SPG.sim(r)}catch(e){}});on('world.front',V=>{try{if(!V.menu&&!(W.JTN&&JTN.act))SPG.draw(V)}catch(e){}})}
 if(W.BP&&BP.extras)BP.extras.push(()=>SPG.card());
 })(typeof window!=='undefined'?window:globalThis);

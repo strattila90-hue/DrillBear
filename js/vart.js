@@ -47,14 +47,14 @@ const VART={
  ok(){return !!(im('body')&&im('boiler'))},
  body(x,o){draw(x,ART.body);
   // éjjel / a mélyben a kabin ablakai meleg fénnyel világítanak; a legénységet a meglévő modul rajzolja az ablakokba
-  if(o.lit2){x.fillStyle='rgba(255,214,140,.32)';for(let i=0;i<3;i++)x.fillRect(-9.1+i*1.05,-1.2,.95,.9)}
+  if(o.lit2&&!(W.HATCH&&HATCH.on())){x.fillStyle='rgba(255,214,140,.32)';for(let i=0;i<3;i++)x.fillRect(-9.1+i*1.05,-1.2,.95,.9)}
   if(W.BG&&BG.crew)BG.crew(x,{ts:o.ts,act:o.act,hyd:o.hyd,lit2:o.lit2})},
  ok2(){for(const n of COMP)if(!im(n))return false;return true},
  ok3(){return VART.ok2()&&!!im('hull')&&!!im('boiler')},
  // pajzsos (TBM) hajótest: hengeres, a fúrófejnél kisebb átmérő; a kabin ablakaiban a legénység
  /* v6.14: MLAY.cur 1 = csak a kép + ablakfény (statikus réteg), 2 = csak a legénység (mozgó réteg) */
  hull(x,o){const L=W.MLAY?MLAY.cur:0;if(L===2){if(!im('hull'))return false}else{/* PixiJS 5. lépés: a testkép a Pixi-rétegen (js/gfxmach.js) */if(!(o.main&&W.GMACH&&GMACH.on)&&!draw(x,ART.hull))return false;
-  if(o.lit2){x.fillStyle='rgba(255,214,140,.32)';for(let i=0;i<3;i++)x.fillRect(-9.1+i*1.05,-1.2,.95,.9)}}
+  if(o.lit2&&!(W.HATCH&&HATCH.on())){x.fillStyle='rgba(255,214,140,.32)';for(let i=0;i<3;i++)x.fillRect(-9.1+i*1.05,-1.2,.95,.9)}}
   if(L!==1&&W.BG&&BG.crew)BG.crew(x,{ts:o.ts,act:o.act,hyd:o.hyd,lit2:o.lit2});return true},
  shield(x){return draw(x,{f:'shield',x0:-4.8,y0:-1.8,w:3.35,h:3.6})},
  light(x,ox,oy){return draw(x,{f:'light',x0:ox-.05,y0:oy-.05,w:.9,h:.85})},
