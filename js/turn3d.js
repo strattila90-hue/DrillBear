@@ -40,10 +40,23 @@ function build(c1,c2,hdc,lit){const F=[],A=hx(c1),B=hx(c2),G=hx('#2a2c30'),DK=hx
  // fej alapkorong (kúp tövének takarása)
  return F}
 const cache={},TDK=hx('#15181c');
-function model(hl,ht,lit,pm){const k=hl+'|'+ht+'|'+(lit?1:0)+(pm?'|p':'');if(cache[k])return cache[k];const hc=(pm&&W.GMACH&&GMACH.pal?GMACH.pal(hl):null)||(typeof HC!=='undefined'&&HC[hl])||['#9fb6c0','#6f8794'],/* v7.13 B: festett gépnél a festett acél színe */hdc=(typeof HDC!=='undefined'&&HDC[ht])||'#8c9199';return cache[k]=build(hc[0],hc[1],hdc,lit)}
-function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw),sn=Math.sin(yaw),F=model(o.hl|0,o.ht|0,o.lit,!!o.pm),out=[],SX=o.sx>0?o.sx:1;/* v7.13 B: a festett géppel azonos hossz */
+/* v7.27: csuklós gép – a lapok a csuklónál (X·SX = −LF) kettévágva (Sutherland–Hodgman), a hátsó lapok r = 1 jelölést kapnak; a csukló helyén harmonika */
+function split(F,SX){const A=W.ARTDATA;if(!A||!(A.LF_M>0))return F;const c=-A.LF_M/SX,out=[];
+ const cut=(p,keep)=>{const r=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],ia=keep(a[0]),ib=keep(b[0]);if(ia)r.push(a);if(ia!==ib){const t=(c-a[0])/(b[0]-a[0]);r.push([c,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return r};
+ for(const f of F){let lo=Infinity,hi=-Infinity;for(const q of f.p){if(q[0]<lo)lo=q[0];if(q[0]>hi)hi=q[0]}
+  if(lo>=c){out.push(f);continue}if(hi<=c){out.push(Object.assign({},f,{r:1}));continue}
+  const pf=cut(f.p,x=>x>=c),pr=cut(f.p,x=>x<=c);if(pf.length>2)out.push(Object.assign({},f,{p:pf}));if(pr.length>2)out.push(Object.assign({},f,{p:pr,r:1}))}
+ const bl=(A.T3_BELLOW_M||.45)/SX,BC=hx('#24282c');box(out,c-bl,c+bl,-1.45,1.45,-1.15,1.15,BC);return out}
+function model(hl,ht,lit,pm,SX){const k=hl+'|'+ht+'|'+(lit?1:0)+(pm?'|p':'')+'|'+SX;if(cache[k])return cache[k];const hc=(pm&&W.GMACH&&GMACH.pal?GMACH.pal(hl):null)||(typeof HC!=='undefined'&&HC[hl])||['#9fb6c0','#6f8794'],/* v7.13 B: festett gépnél a festett acél színe */hdc=(typeof HDC!=='undefined'&&HDC[ht])||'#8c9199';return cache[k]=split(build(hc[0],hc[1],hdc,lit),SX)}
+/* v7.27: a csuklószög a fordulás közepén a legnagyobb; a hátsó rész a forgás irányával szemben késik (az irány az előző yaw-ból) */
+const st3={py:0,dir:1};
+function bend(yaw){const A=W.ARTDATA;if(!A||!(A.T3_BEND_RAD>0)||!Number.isFinite(yaw))return 0;const d=yaw-st3.py;if(Math.abs(d)>1e-4&&Math.abs(d)<1)st3.dir=d>0?1:-1;st3.py=yaw;return-st3.dir*A.T3_BEND_RAD*Math.abs(Math.sin(yaw))}
+function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw),sn=Math.sin(yaw),SX=o.sx>0?o.sx:1,F=model(o.hl|0,o.ht|0,o.lit,!!o.pm,SX),out=[];/* v7.13 B: a festett géppel azonos hossz */
+ const LF=W.ARTDATA&&W.ARTDATA.LF_M>0?W.ARTDATA.LF_M:0,ja=LF?bend(yaw):0,cj=Math.cos(ja),sj=Math.sin(ja);T3.ja=ja;
  const rot=(X,Y,Z)=>[X*SX*cs-Z*sn,Y,X*SX*sn+Z*cs];
- const add=(f,extra)=>{const P=f.p.map(q=>rot(q[0],q[1],q[2])),N=rot(f.n[0],f.n[1],f.n[2]);let cx=0,cy=0,cz=0;P.forEach(q=>{cx+=q[0];cy+=q[1];cz+=q[2]});cx/=P.length;cy/=P.length;cz/=P.length;
+ /* hátsó rész: előbb a csukló körül (X·SX = −LF, Z = 0) ja szöggel, aztán a közös yaw; a normális skála és eltolás nélkül */
+ const rotR=(X,Y,Z)=>{const dx=X*SX+LF,X2=-LF+dx*cj-Z*sj,Z2=dx*sj+Z*cj;return[X2*cs-Z2*sn,Y,X2*sn+Z2*cs]},rotN=(X,Y,Z)=>{const X2=X*cj-Z*sj,Z2=X*sj+Z*cj;return[X2*cs-Z2*sn,Y,X2*sn+Z2*cs]};
+ const add=(f,extra)=>{const rr=ja&&(f.r||(f.r===undefined&&f.p[0][0]*SX<-LF)),P=f.p.map(q=>rr?rotR(q[0],q[1],q[2]):rot(q[0],q[1],q[2])),N=rr?rotN(f.n[0],f.n[1],f.n[2]):rot(f.n[0],f.n[1],f.n[2]);let cx=0,cy=0,cz=0;P.forEach(q=>{cx+=q[0];cy+=q[1];cz+=q[2]});cx/=P.length;cy/=P.length;cz/=P.length;
   if(N[0]*(0-cx)+N[1]*(0-cy)+N[2]*(D-cz)<=0)return;out.push({P,N,col:f.col,z:cz+(f.b||0),glass:f.glass,line:f.line})};
  F.forEach(f=>add(f));
  /* v7.12: lánctalpszemek – o.tp (m) a futás fázisa; a két oldal ellentétes irányba fut (helybenfordulás, js/gridnav.js) */
@@ -63,5 +76,5 @@ function draw(x,o){const gnd=!!o.gnd,glow=o.glow||0,yaw=o.yaw||0,cs=Math.cos(yaw
  for(let k=0;k<6;k++)for(const t of[.3,.55,.78]){const a=sp+k*1.0472+t*2.6,r=R*(1-t),X=X0+(XA-X0)*t,Y=r*Math.sin(a),Z=r*Math.cos(a),P=rot(X,Y,Z),N=rot(.66,.76*Math.sin(a),.76*Math.cos(a));
   if(N[2]*(D-P[2])+N[0]*(-P[0])+N[1]*(-P[1])<=0)continue;const p=D/(D-P[2]);x.fillStyle=hz>.1?'#ff9a3a':'#e9edf2';x.beginPath();x.arc(P[0]*p,gnd?2.05-(P[1]+2.05)*p:-P[1]*p,.12*p,0,7);x.fill()}
  x.restore()}
-W.T3={draw,D};
+W.T3={draw,D,ja:0,bend};
 })(typeof window!=='undefined'?window:globalThis);

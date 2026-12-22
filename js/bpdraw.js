@@ -54,7 +54,9 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
   if(BPD.ok(IM.body))g.drawImage(IM.body,B[0],B[1],B[2],B[3]);else{g.fillStyle='#777';g.fillRect(-14.4,-1.8,13,3.55)}if(BPD.ok(IM.trim))g.drawImage(IM.trim,B[0],B[1],B[2],B[3]);
   for(const v of d.WIN){g.fillStyle='#dcdcdc';rr(v[0]-.06,v[1]-.06,v[2]+.12,v[3]+.12,.08);g.fill();g.fillStyle='#262626';rr(v[0],v[1],v[2],v[3],.06);g.fill()}
   if(BPD.ok(IM.cone))g.drawImage(IM.cone,Hd[0],Hd[1],Hd[2],Hd[3]);else{g.beginPath();g.moveTo(Hd[0]+.2,-1.8);g.lineTo(Hd[0]+Hd[2],0);g.lineTo(Hd[0]+.2,1.8);g.fillStyle='#999';g.fill()}
-  const id=g.getImageData(0,0,w,h).data,n=w*h,Lm=new Float32Array(n),T=new Float32Array(n),A=new Uint8Array(n),E=new Float32Array(n),Q=new Uint8Array(n),Z=new Uint8Array(n);
+  /* v7.27: csuklós gép – a kész rajz két részre bontva, a hátsó rész a csukló körül elfordítva; utána a csukló és a dörzspajzs */
+  const g2=BPD.art(c,g,w,h,d);
+  const id=g2.getImageData(0,0,w,h).data,n=w*h,Lm=new Float32Array(n),T=new Float32Array(n),A=new Uint8Array(n),E=new Float32Array(n),Q=new Uint8Array(n),Z=new Uint8Array(n);
   for(let i=0,j=0;i<n;i++,j+=4){const a=id[j+3];A[i]=a;Lm[i]=(id[j]*.3+id[j+1]*.59+id[j+2]*.11)*a/255}
   // elmosás (dobozszűrő, vízszintes + függőleges menetek): az apró részletek (szegecsek, csíkok) nem adnak vonalat és nem foltoznak
   for(let p=0;p<d.BLUR;p++){for(let y=0;y<h;y++){const o=y*w;for(let x=1;x<w-1;x++)T[o+x]=(Lm[o+x-1]+Lm[o+x]+Lm[o+x+1])/3}
@@ -68,8 +70,30 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
    ax=A[i-w+1]+2*A[i+1]+A[i+w+1]-A[i-w-1]-2*A[i-1]-A[i+w-1],ay=A[i+w-1]+2*A[i+w]+A[i+w+1]-A[i-w-1]-2*A[i-w]-A[i-w+1];
    const m=Math.max(Math.sqrt(lx*lx+ly*ly),Math.sqrt(ax*ax+ay*ay)*.9)/(4*255),e=(m-i0)/(i1-i0);E[i]=e<=0?0:e>=1?1:e*e*(3-2*e)}
   for(let i=0;i<n;i++)Q[i]=Lm[i]<t0?0:Lm[i]<t1?1:2;
-  for(let y=0;y<h;y++){const my=d.Y0+(y+.5)/d.PPM;for(let x=0;x<w;x++)Z[y*w+x]=KEYS.indexOf(BPD.zone(d.X0+(x+.5)/d.PPM,my))}
+  const J=BPD.jx(d),co=Math.cos(BPD.ja(d)),si=Math.sin(BPD.ja(d)),jy=d.ART_Y||0;
+  for(let y=0;y<h;y++){const my=d.Y0+(y+.5)/d.PPM;for(let x=0;x<w;x++){let mx=d.X0+(x+.5)/d.PPM,ny=my;/* a hátsó rész zónái a visszaforgatott helyen (v7.27) */if(J!==null&&mx<J+.4){const dx=mx-J,dy=my-jy,rx=J+dx*co+dy*si,ry=jy-dx*si+dy*co;if(rx<J){mx=rx;ny=ry}}Z[y*w+x]=KEYS.indexOf(BPD.zone(mx,ny))}}
   BPD.w=w;BPD.h=h;BPD.E=E;BPD.A=A;BPD.Q=Q;BPD.Z=Z;BPD.ready=true;BPD.lk=''},
+ /* v7.27: a csukló helye (m, a rajz koordinátáiban) és a hátsó rész szöge; csukló nélkül null / 0 */
+ jx(d){const A=W.ARTDATA;return A&&Number.isFinite(A.LF_M)&&d&&Number.isFinite(d.ART_RAD)?-A.LF_M:null},
+ ja(d){return BPD.jx(d)===null?0:d.ART_RAD},
+ /* a kész forrásrajz (c) kettébontása: elöl változatlanul, hátul a csukló körül elforgatva; harmonika, csapszeg, kormányhengerek, dörzspajzs */
+ art(c,g,w,h,d){const J=BPD.jx(d);if(J===null)return g;const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');if(!x)return g;
+  const P=d.PPM,jx=(J-d.X0)*P,jy=((d.ART_Y||0)-d.Y0)*P,a=d.ART_RAD,A=W.ARTDATA,B=d.BODY;
+  x.save();x.beginPath();x.rect(jx,0,w-jx,h);x.clip();x.drawImage(c,0,0);x.restore();
+  x.save();x.translate(jx,jy);x.rotate(a);x.translate(-jx,-jy);x.beginPath();x.rect(0,0,jx,h);x.clip();x.drawImage(c,0,0);x.restore();
+  x.setTransform(P,0,0,P,-d.X0*P,-d.Y0*P);x.lineJoin='round';x.lineCap='round';
+  // harmonika (gumiharang) a két rész között
+  const Bl=d.ART_BELLOW,bw=Bl[0],y0=Bl[1],hh=Bl[2],nf=Bl[3];for(let i=0;i<nf;i++){x.fillStyle=i%2?'#f0f0f0':'#202020';x.fillRect(J-bw+i*2*bw/nf,y0,2*bw/nf+.01,hh)}x.strokeStyle='#101010';x.lineWidth=.08;x.strokeRect(J-bw,y0,2*bw,hh);
+  // csapszeg
+  x.beginPath();x.arc(J,d.ART_Y||0,d.ART_PIN_R,0,7);x.fillStyle='#d8d8d8';x.fill();x.beginPath();x.arc(J,d.ART_Y||0,d.ART_PIN_R*.45,0,7);x.fillStyle='#5a5a5a';x.fill();
+  // kormányhengerek a csukló fölött és alatt (a hátsó végük a hátsó résszel fordul)
+  for(const q of d.ART_CYL){const yy=q[0],x1=J+q[2]*.45,xr=J+q[1],dy=yy-(d.ART_Y||0),rx=J+(xr-J)*Math.cos(a)-dy*Math.sin(a),ry=(d.ART_Y||0)+(xr-J)*Math.sin(a)+dy*Math.cos(a);
+   x.strokeStyle='#e6e6e6';x.lineWidth=.22;x.beginPath();x.moveTo(rx,ry);x.lineTo(J-.2,yy+(ry-yy)*.4);x.stroke();x.strokeStyle='#9a9a9a';x.lineWidth=.12;x.beginPath();x.moveTo(J-.2,yy+(ry-yy)*.4);x.lineTo(x1,yy);x.stroke()}
+  // dörzspajzs az elülső rész oldalán (a csukló és a fúrófej között; data/joint.js SH_POS_M, SH_L_M)
+  if(A&&Number.isFinite(A.SH_POS_M)&&Number.isFinite(A.SH_L_M)){const s=d.ART_SH,a0=-A.SH_POS_M-A.SH_L_M/2,a1=-A.SH_POS_M+A.SH_L_M/2,yy=s[0],hs=s[1]-s[0];
+   x.fillStyle='#8c8c8c';x.beginPath();if(x.roundRect)x.roundRect(a0,yy,a1-a0,hs,s[3]);else x.rect(a0,yy,a1-a0,hs);x.fill();x.strokeStyle='#e0e0e0';x.lineWidth=s[2];x.stroke();
+   x.fillStyle='#e8e8e8';for(let i=0;i<7;i++){x.beginPath();x.arc(a0+.35+i*(a1-a0-.7)/6,yy+hs/2,.07,0,7);x.fill()}}
+  return x},
  /* a két vászon kifestése az állapotból (a Műhely minden újrarajzolása után): sík szín fokozatokban + sötét vonal; a kiválasztott a felső vásznon */
  paint(){if(typeof document==='undefined')return;const cb=document.getElementById('bpdC'),ct=document.getElementById('bpdS');if(!cb||!ct)return;
   if(!BPD.ready){BPD.load();return}const d=D(),w=BPD.w,h=BPD.h,st=BPD.st(W.BP?BP.sel:'d');

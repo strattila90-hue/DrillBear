@@ -7,6 +7,9 @@ const F=Object.freeze;
 W.WSDATA=F({
  // a rajz kerete (m) és a forrásvászon felbontása (képpont/m) – az SVG-réteg viewBox-a 360 egység széles (a csapok és a találati kör ehhez méretezve)
  X0:-15.0,X1:1.2,Y0:-4.75,Y1:5.1,PPM:40,VB_W:360,
+ /* v7.27: csuklós gép – a hátsó rész a csukló (data/joint.js LF_M) körül enyhén elfordítva, hogy a rajzon látsszon a két rész;
+    harmonika, csapszeg, kormányhengerek és az elülső rész oldalán a dörzspajzs */
+ ART_RAD:-.07,ART_Y:.1,ART_BELLOW:F([.34,-1.95,3.9,7]),ART_PIN_R:.32,ART_CYL:F([F([-.55,-1.9,2.6]),F([1.25,-1.9,2.6])]),ART_SH:F([.55,1.5,.07,.22]),
  // a festett képek (a játékkal közös fájlok, offline gyorsítótárban)
  IMG:F({body:'assets/gfx/mach_body.png',trim:'assets/gfx/mach_trim.png',cone:'assets/gfx/head_cone.png',boiler:'assets/veh/boiler.svg'}),
  BODY:F([-14.6,-2.15,18.25,4.5]),     // mach_body/mach_trim: bal felső sarok, szélesség, magasság (m) – data/gfxmach.js BODY_X0/Y0, 1168×288 px / 64 px/m
