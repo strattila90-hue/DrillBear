@@ -34,5 +34,26 @@ t('sérülés és szonda: a go() burkolása az első képkockánál életbe lép
  sb.SP.A={t:0};run("go('D')");eq(S.st,'idle','szonda: tiltva');S.st='D';run("go('idle')");eq(S.st,'idle','szonda: a megálló megy');sb.SP.A=null;
  run("go('D')");eq(S.st,'D','szabad: indul');run("go('idle')");
  for(const[f,O]of[['js/damage.js','DMG'],['js/sensor.js','SP']]){const src=rd(f);ok(src.includes("on('frame',dt=>{if(!"+O+".wr)"+O+".wrap();"),f);ok(!/^if\(typeof W\.go==='function'\)/m.test(src),f+': nincs betöltéskori burkolás')}});
+const noGC=(b,w)=>{b=String(b);b=b.slice(b.indexOf('{')).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');const m=b.match(/=>|\bnew\b|\[\]|`|\bfunction\b|\+\s*'|'\s*\+|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+m[0]:''))};
+t('Tesztüzem olvadása: fokozatos – a hő a fejtől hátrafelé halad, a vékony részek előbb, a lánctalp utoljára; minden a robbanás előtt kész',()=>{
+ const g=boot(),M=g.sb.MELT,D=g.sb.TSTDATA,E=k=>M.ei(k);M.reset();ok(D.BOOM_S>=12,'hosszabb olvadás: '+D.BOOM_S);ok(D.FRONT_S>0&&D.GLOW_S>0&&D.GLOW_A>0);
+ const tf=D.WHITE_S+1.2;ok(M.mf(E('f'),tf,1)>0,'a fej már olvad');eq(M.mf(E('trk'),tf,0),0,'a lánctalp hátul még ép');eq(M.mf(E('body'),tf,1),0,'a test még ép');
+ near(M.mf(E('body'),9,1),M.mf(E('body'),9),1e-12,'u nélkül: a fej ideje');ok(M.mf(E('top'),D.WHITE_S+3,1)>M.mf(E('top'),D.WHITE_S+3,0),'előbb elöl');
+ let last=0;for(const e of D.EL)last=Math.max(last,D.WHITE_S+e[1]+e[2]+D.FRONT_S);ok(last<=D.BOOM_S,'minden elem a robbanás előtt kész: '+last);
+ for(const e of D.EL)near(M.mf(E(e[0]),D.BOOM_S,0),e[3],1e-9,e[0]+' teljes');
+ ok(M.glow(1,.5)>M.glow(0,.5),'az izzás elöl kezdődik');eq(M.glow(0,0),0);near(M.glow(0,D.FRONT_S+D.GLOW_S),1,1e-9);
+ for(const v of[NaN,Infinity,-Infinity,0,-5])ok(Number.isFinite(M.glow(v,v))&&Number.isFinite(M.mf(2,v,v)),'véges '+v)});
+t('csepegő fém: a csepp gyűlik, leszakad, a nehézségi gyorsulással esik, a tócsába csobban és eltűnik; telt tárnál nincs új; hibás bemenet véges; nem foglal',()=>{
+ const g=boot(),M=g.sb.MELT,D=g.sb.TSTDATA;M.reset();const i=M.drip(10,20,3);ok(i>=0);eq(M.drips(),1);for(let k=0;k<Math.floor(D.DRIP_GROW_S*.5*60);k++)M.dripStep(1/60,100,400);eq(M.DP[i*6+4],1,'gyűlik');near(M.DP[i*6+1],20,1e-9,'a helyén');
+ for(let k=0;k<Math.ceil(D.DRIP_GROW_S*.55*60)+1;k++)M.dripStep(1/60,100,400);eq(M.DP[i*6+4],2,'esik');let n=0;while(M.DP[i*6+4]===2&&n<600){M.dripStep(1/60,100,400);n++}eq(M.DP[i*6+4],3,'csobban');near(M.DP[i*6+1],100,1e-6);eq(M.dl,1);
+ const tf=Math.sqrt(2*80/400);ok(Math.abs(n/60-tf)<.1,'esési idő √(2h/g): '+(n/60).toFixed(2)+' ~ '+tf.toFixed(2));for(let k=0;k<60;k++)M.dripStep(1/60,100,400);eq(M.drips(),0,'eltűnt');
+ for(let k=0;k<D.DRIP_N;k++)M.drip(k,0,2);eq(M.drip(1,1,2),-1,'telt tár');eq(M.drips(),D.DRIP_N);M.reset();eq(M.drips(),0);eq(M.dl,0);
+ eq(M.drip(NaN,1,2),-1);eq(M.drip(1,Infinity,2),-1);const j=M.drip(1,1,NaN);ok(Number.isFinite(M.DP[j*6+3]));M.dripStep(NaN,NaN,NaN);M.dripStep(1/60,NaN,Infinity);for(let k=0;k<M.DP.length;k++)ok(Number.isFinite(M.DP[k]),'DP '+k);
+ for(const k of['drip','dripStep','drips','glow','mf'])noGC(M[k],'MELT.'+k);for(const k of['drips','dripDraw','meltDraw'])noGC(g.sb.MFX[k],'MFX.'+k);
+ const src=rd('js/meltfx.js');ok(/MFX\.drips\(Math\.min\(dt,D\.MAX_DT\),t\);MFX\.meltDraw\(t\)/.test(src),'bekötve');ok(!/fillStyle='#fff4c8';x\.fillRect\(0,0,w,h\)/.test(src),'nincs egyszerre felvillanó egész gép')});
+t('zuhanás: „Halálos zuhanás” csak teljesen KI zuhanófékkel; a fék karján LED (KI sötét, részben borostyán, BE zöld)',()=>{
+ const g=boot(),W_=g.sb.WRN,N=g.sb.NET,B=g.sb.BK;N.falling=true;N.vz=500;B.setLv(0);ok(W_.fall()&&W_.fall().dead,'KI: figyelmeztet');B.setLv(.5);eq(W_.fall(),null,'részben húzva: nincs');B.setLv(1);eq(W_.fall(),null,'BE: nincs');B.setLv(0);N.falling=false;N.vz=0;
+ ok(/<span class="bkT"><i class="bkL" aria-hidden="true"><\/i>\$\{BK\.lng\(\)\?'BRAKE':'FÉK'\}<\/span>/.test(rd('js/tunnels.js')),'LED a karon');const css=rd('ui/screens.css');
+ ok(/\.bkV \.bkL\{[^}]*background:var\(--c-redcopper-800\)/.test(css)&&/\.bkV\.bkp \.bkL\{background:var\(--warn\)/.test(css)&&/\.bkV\.bkon \.bkL\{background:var\(--ok\)/.test(css),'három állapot');ok(!/\.bkL\{[^}]*animation/.test(css),'nem villog')});
 t('verzió: VER 7.30, drillup-v256',()=>{ok(/VER='7\.30'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v256'"))});
 };
