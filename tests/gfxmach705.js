@@ -8,12 +8,12 @@ group('Z73) v7.0 PixiJS 5–6.: fúrógép-réteg és részecskék');
 const noGC=(b,w)=>{b=b.replace(/catch\(\w*\)\{\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\+\s*'|'\s*\+|\.toFixed\(|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-30),m.index+30):''))};
 const png=f=>{const b=fs.readFileSync(__dirname+'/../assets/gfx/'+f);ok(b.slice(1,4).toString()==='PNG','PNG: '+f);return{w:b.readUInt32BE(16),h:b.readUInt32BE(20),ct:b[25]}};
 // kamu PIXI (a GMACH és a GFXP által használt osztályok)
-const mkP=()=>{const v2=()=>({x:0,y:0,set(a,b){this.x=a;this.y=b===undefined?a:b}});
+const mkP=()=>{const v2=()=>({x:0,y:0,set(a,b){this.x=a;this.y=b===undefined?a:b},copyFrom(p){this.x=p.x;this.y=p.y;return this}});/* v7.27: copyFrom (a csukló iker-sprite-jai) */
  class Ct{constructor(){this.children=[];this.visible=true;this.x=0;this.y=0;this.position=v2();this.pivot=v2();this.scale=v2();this.scale.set(1);this.alpha=1;this.rotation=0;this.mask=null;this.filters=null;
   this.transform={setFromMatrix:m=>{this.M=m}}}addChild(c){this.children.push(c);c.parent=this;return c}}
  class Sp extends Ct{constructor(tx){super();this.texture=tx;this.tint=0xffffff;this.width=1;this.height=1;this.anchor=v2()}}
  class Ts extends Sp{constructor(tx,w,h){super(tx);this.width=w;this.height=h;this.tileScale=v2();this.tilePosition=v2()}}
- class Gr extends Ct{beginFill(){return this}drawRect(){return this}endFill(){return this}}
+ class Gr extends Ct{beginFill(){return this}drawRect(){return this}drawCircle(){return this}lineStyle(){return this}endFill(){return this}}
  class Buf{constructor(d){this.data=d;this.n=0}update(){this.n++}}
  class Geo{constructor(){this.b={}}addAttribute(k,d){this.b[k]=new Buf(d);return this}addIndex(){return this}getBuffer(k){return this.b[k]}}
  class Mesh extends Ct{constructor(tx,v,u,i){super();this.texture=tx;this.geometry=new Geo();this.geometry.addAttribute('aVertexPosition',v);this.geometry.addAttribute('aTextureCoord',u);this.vertices=v;this.uvs=u;this.indices=i}}

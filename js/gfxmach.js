@@ -88,7 +88,14 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   GMACH.gu=new Float32Array(3);GMACH.ge=new Float32Array([D.GLOW_E0,D.GLOW_E1,D.GLOW_BASE]);
   GMACH.gf=new P.Filter(undefined,FRAG,{uCol:GMACH.gu,uAmt:0,uE:GMACH.ge});GMACH.gfa=[GMACH.gf];
   /* v7.25.1: a lánctalp hőizzása (saját egyenruha-tömb) */GMACH.tu=new Float32Array(3);GMACH.tf=new P.Filter(undefined,FRAG,{uCol:GMACH.tu,uAmt:0,uE:GMACH.ge});GMACH.tfa=[GMACH.tf];
-  bd.addChild(hull);
+  /* v7.27: csuklós gép – a hátsó rész a test képének iker-sprite-jai (a csukló mögötti része, maszkkal), a csukló körül forog; a csukló
+     helyén sötét harmonika-gyűrű. Egyenesben (csuklószög 0) a maszkok lekerülnek, az iker rejtett: a kép a régi */
+  {const LFJ=W.ARTDATA?ARTDATA.LF_M:7,hr=new C(),jt=new P.Graphics(),mf=new P.Graphics(),mr=new P.Graphics();GMACH.hr=hr;GMACH.jt=jt;GMACH.mf=mf;GMACH.mr=mr;GMACH.LFJ=LFJ;GMACH.tw=[];
+   for(const src of GMACH.ol.concat([GMACH.body,GMACH.trim,GMACH.dirt,GMACH.bad,GMACH.bgl])){const t=new P.Sprite(src.texture);t.anchor.copyFrom(src.anchor);t.blendMode=src.blendMode;t.scale.copyFrom(src.scale);t.position.copyFrom(src.position);t.tint=src.tint;hr.addChild(t);GMACH.tw.push(src,t)}
+   mf.beginFill(0xffffff);mf.drawRect(-LFJ,-6,12,12);mf.endFill();hull.addChild(mf);mr.beginFill(0xffffff);mr.drawRect(-30,-6,30-LFJ,12);mr.endFill();hr.addChild(mr);
+   jt.beginFill(0x15110e);jt.drawCircle(0,0,2.05);jt.endFill();jt.lineStyle(.12,0x5a3d24);for(let r=.7;r<2;r+=.42)jt.drawCircle(0,0,r);jt.beginFill(0xb07a42);jt.drawCircle(0,0,.32);jt.endFill();
+   mf.visible=mr.visible=false;hr.visible=false;jt.visible=false;bd.addChild(jt)}
+  bd.addChild(hull);bd.addChild(GMACH.hr);
   // lánctalp: forgóvázanként egy zárt szalag-háló (láncszem-csempe), futógörgők, hajtókerék, vezetőkerék
   const M=D.TRK_SEG,NV=(M+1)*2;GMACH.U=[];
   for(let u=0;u<UN;u++){const v=new Float32Array(NV*2),uv=new Float32Array(NV*2),ix=new Uint16Array(M*6);
@@ -143,6 +150,14 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const gw=W.GLW&&GLW.A[0]>0?GLW.A[0]:0,hv=Math.max(Number.isFinite(heat)?cl(heat,0,1):0,gw);if(hv>D.GLOW_MIN){let ct=0;try{ct=Number.isFinite(S.gm.ct)?S.gm.ct:0}catch(e){}if(W.GLW&&GLW.TE[0]>ct)ct=GLW.TE[0];
    const u=cl((ct-D.GLOW_LO_C)/(D.GLOW_HI_C-D.GLOW_LO_C),0,1),j=Math.round((D.GLOW_IR0+u*(1-D.GLOW_IR0))*63)*3,g=GMACH.gu;g[0]=GMACH.IR[j];g[1]=GMACH.IR[j+1];g[2]=GMACH.IR[j+2];
    GMACH.gf.uniforms.uAmt=hv;H.filters=GMACH.gfa}else H.filters=null},
+ /* v7.27: a csukló képkockánként (foglalás nélkül): jp a helyi csuklószög (rad), LF a test eltolása (TBM). A hátsó iker a test sprite-jai
+    szerint frissül; a csukló mögötti lánctalp-egységek a csukló körül fordulnak */
+ joint(jp,LF){const hr=GMACH.hr;if(!hr)return;const on=Math.abs(jp)>1e-3,L=GMACH.LFJ,hull=GMACH.hull;
+  hull.mask=on?GMACH.mf:null;GMACH.mf.visible=on;hr.visible=on;GMACH.mr.visible=on;hr.mask=on?GMACH.mr:null;GMACH.jt.visible=on;
+  if(on){hr.position.set(-L,-LF);hr.pivot.set(-L,0);hr.rotation=jp;GMACH.jt.position.set(-L,-LF);const T=GMACH.tw;
+   for(let i=0;i<T.length;i+=2){const a=T[i],b=T[i+1];b.texture=a.texture;b.tint=a.tint;b.alpha=a.alpha;b.visible=a.visible;b.position.copyFrom(a.position);b.scale.copyFrom(a.scale)}}
+  const units=W.TRK&&TRK.units?TRK.units():null;for(let u=0;u<UN;u++){const U=GMACH.U[u];if(!U)continue;const rear=on&&units&&u<units.length&&(units[u][0]+units[u][1])/2<-L;
+   if(rear){U.c.position.set(-L,0);U.c.pivot.set(-L,0);U.c.rotation=jp}else if(U.c.rotation!==0||U.c.pivot.x!==0){U.c.position.set(0,0);U.c.pivot.set(0,0);U.c.rotation=0}}},
  // a gép kirajzolása a Pixi-nézetbe és a kivágás beillesztése a világ-pufferbe (OUTL hívja: m a gép mátrixa, T a körvonal, b* a kivágás)
  render(x,m,T,bx,by,bw,bh){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
   if(GMACH.app!==G.app)GMACH.boot(P);GMACH.tex();
@@ -164,6 +179,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(dep>0){const mg=GMACH.mg;mg.position.set(D.CLIP_X0,D.CLIP_Y0+D.CLIP_DY*dk);mg.scale.set(D.CLIP_W,D.CLIP_H);tr.mask=mg;mg.visible=true}else{tr.mask=null;GMACH.mg.visible=false}
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
+  GMACH.joint(W._jph||0,LF);
   G.app.renderer.render(GMACH.top);
   // kivágás (a puffer határain belül) -> a világ-puffer, ugyanoda
   const p=D.PAD_PX;let x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));
