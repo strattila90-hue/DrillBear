@@ -1,5 +1,5 @@
 // Drill Up – depó: a kattintható jelenet találati listája (DX.hits, DX.hit) és a korlátlan szintű fejlesztések felülete
-// (látható csempesor + előugró ablak). A jelenetet a felülnézet rajzolja (js/depottop.js).
+// (látható csempesor + előugró ablak). A jelenetet az izometrikus dioráma rajzolja (js/hd2ddepot.js).
 // Önálló modul: hiányában a depó nézete fejlesztő csempék nélkül is működik.
 (function(W){
 'use strict';

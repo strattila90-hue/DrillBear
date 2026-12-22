@@ -8,7 +8,7 @@ t('bekötés: szkriptsor a js/blade.js után, sw-lista, a rajzolt csukló a fizi
  const g=boot(),J=g.sb.JSK,D=g.sb.JSKDATA,A=g.sb.ARTDATA,ix=rd('index.html'),sw=rd('sw.js');ok(J&&J.on());ok(Object.isFrozen(D)&&Object.isFrozen(D.C));
  ok(ix.includes('<script src="js/blade.js"></script><script src="data/jskin.js"></script><script src="js/jskin.js"></script>'));for(const f of['data/jskin.js','js/jskin.js'])ok(sw.includes("'"+f+"'"),f);
  near(-D.HX*g.sb.THEMEDATA.VEH_SC,A.LF_M,.5,'a festett harmonika és a fizikai csukló');ok(D.E_MAX>=A.SH_OUT_M-A.SH_IN_M&&D.E_MAX>=A.SUP_OUT_M,'a löket kifér');
- for(const f of['js/turn3d.js','js/bpdraw.js','js/depotmach.js','js/hd2ddepot.js','js/statgen.js','js/gfxfx.js','js/blade.js'])ok(/JSK|o\.art/.test(rd(f)),f)});
+ for(const f of['js/turn3d.js','js/bpdraw.js','js/hd2ddepot.js','js/statgen.js','js/gfxfx.js','js/blade.js'])ok(/JSK|o\.art/.test(rd(f)),f)});
 t('kormányhenger: egyenesben egyforma, kanyarban a belső rövidül, a külső nyúlik; a köpeny a teljes szögtartományban elfér',()=>{
  const D=boot().sb.JSKDATA,L=(sd,b)=>{const da=D.CYL_R-D.HX,y=sd*D.CYL_B,c=Math.cos(b),s=Math.sin(b);return Math.hypot(D.CYL_F-D.HX-(da*c-y*s),y-(da*s+y*c))};
  near(L(1,0),L(-1,0),1e-12);for(let b=.02;b<=D.MAX_B;b+=.02){ok(L(-1,b)<L(1,b));near(L(-1,b),L(1,-b),1e-9);ok(L(-1,b)>D.CYL_T+.05&&L(1,b)<3*D.CYL_T,'b='+b)}});

@@ -1,5 +1,5 @@
 /* Drill Up – v6.00 Dioráma (HD-2D) téma, 4. szakasz: a depó izometrikus pixel-art diorámaként.
-   Csak hd2d módban veszi át a depó rajzát (DG.paint); klasszikusban a felülnézet (js/depottop.js) marad, változatlanul.
+   A depó egyetlen rajza (DG.paint); a régi felülnézet v7.31-ben megszűnt.
    Ugyanazokból az állapotokból dolgozik: DEP.job / DG.sp (kirakodás), DG.bph (szalag), DG.cph (daru-ciklus), DEP.trainPhase() (vonat),
    S.bd szintek (konténerudvar telítettsége, kocsik száma, mozdony típusa). Kattintható: raktártelep (s), szalag (b), kocsik (v), mozdony (m).
    Vetítés: x jobbra-le, y balra-le, z fel (2:1 izometria), méterben. A mozdulatlan réteg alacsony felbontású, gyorsítótárazott kép;
@@ -324,6 +324,11 @@ HD.ico=function(k,lm){try{if(!HD.on()||!W.document||!document.createElement)retu
 HD.bakeStatic=function(g,S,OX,OY,ls,lb,lit){const t=D();if(!t||!g)return false;const s0=s,o0=ox,p0=oy,j0=PJ.s,x0=PXM;
  try{s=S;ox=OX;oy=OY;PJ.s=S;PXM=true;WINC=t.WIN;emN=0;staticLayer(g,t,ls,lb,!!lit);emS=emN;return true}catch(e){HD.err='bake: '+e.message;return false}finally{s=s0;ox=o0;oy=p0;PJ.s=j0;PXM=x0}};
 W.HDEP=HD;
-// a depó rajza: Dioráma módban az izometrikus dioráma, egyébként a meglévő (felülnézeti) rajz
-const prev=DG.paint;DG.paint=function(dt){if(HD.on()){try{HD.paint(dt);return}catch(e){HD.err=DG.err=e.message}}if(W.DT){try{DT.paint(dt)}catch(e){DT.err=DG.err=e.message}}else prev.call(DG,dt)};
+// a depó rajza: mindig az izometrikus dioráma (v7.31: a régi felülnézet – js/depottop.js, js/depotmach.js – törölve; Straszi).
+// Ha a Pixi-réteggel együtt hibát dob (telefonon előfordult, és akkor csendben a felülnézet ugrott be), a hiba a diagnosztikai naplóba kerül,
+// a Pixi-depó erre a munkamenetre kikapcsol (GDEP.bad), és a Canvas2D-dioráma rajzol tovább; ha az is hibát dob, a vászon a legutóbbi képet tartja.
+HD.fail=0;
+DG.paint=function(dt){try{HD.paint(dt);HD.fail=0}catch(e){const m=String(e&&e.message||e);HD.err=DG.err=m;HD.fail++;
+  if(W.DLOG&&DLOG.err)try{DLOG.err('depó/depot: '+m.slice(0,80))}catch(e2){}
+  if(W.GDEP&&!GDEP.bad){GDEP.bad='paint: '+m.slice(0,80);try{HD.paint(dt)}catch(e3){HD.err=DG.err=String(e3&&e3.message||e3)}}}};
 })(typeof window!=='undefined'?window:globalThis);
