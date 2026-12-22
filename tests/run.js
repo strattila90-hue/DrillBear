@@ -756,7 +756,7 @@ t('automata fordulat: a beállított fordulat (alapból 60), de kemény kőzetbe
 t('zuhanófék tolókar: 0 = KI, közte arányos, ≥90% = BE (megáll); koppintás be/ki; a fizika a fokozatot használja',()=>{const g=boot(),B=g.sb.BK,N=g.sb.NET;
  B.setLv(0);eq(B.on,false);eq(B.txt(),'KI');B.setLv(.5);eq(N.bkIn,.5);eq(B.on,false);eq(B.txt(),'50%');B.setLv(.93);eq(B.lv,.95);eq(B.on,true);eq(B.txt(),'BE');B.setLv(2);eq(B.lv,1);B.setLv(-1);eq(B.lv,0);
  B.down();eq(B.lv,1);eq(B.on,true);B.down();eq(B.lv,0);B.set(true);eq(B.lv,1);B.set(false);eq(B.lv,0);
- ok(/id="bBK"[^>]*role="slider"[^>]*aria-orientation="vertical"/.test(B.sld())&&/class="bkT">FÉK</.test(B.sld()),'függőleges csúszka');
+ ok(/id="bBK"[^>]*role="slider"[^>]*aria-orientation="vertical"/.test(B.sld())&&/class="bkT">(<i class="bkL" aria-hidden="true"><\/i>)?FÉK</.test(B.sld()),'függőleges csúszka');
  const run=lv=>{const g=shaft([[0,0,0,900]],{abk:0}),S=g.T.S,N=g.sb.NET;S.st='idle';N.begin();/* v7.23 (a): lefelé indított zuhanásnál a bekapcsolt fék nem rögzít – a rögzítést álló gépből indított zuhanás vizsgálja */let vm=0,st=0;for(let i=0;i<600;i++){g.frames(1,30);if(N.falling&&!st){st=1;g.sb.BK.setLv(lv)}vm=Math.max(vm,N.vz);if(st&&!N.falling)break}return vm};
  const v0=run(0),v5=run(.5),v1=run(1);ok(v0>v5*1.05&&v5>v1,'fokozatos fékerő: '+v0.toFixed(1)+' > '+v5.toFixed(1)+' > '+v1.toFixed(1))});
 t('pult: négyzetes műszerek, 2-az-1-ben tartály, MOTOR és GENERÁTOR billenőkapcsoló a meglévő kezelőkkel, SZONDA; nincs dupla kijelzés',()=>{const g=boot(),C=g.sb.CDK,S=g.T.S,vm=require('vm'),h=vm.runInContext('vDrill()',g.sb);
