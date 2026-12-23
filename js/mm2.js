@@ -75,8 +75,8 @@ function html(){if(W.LATCH)LATCH.reset();const o=data(),sb=SLOTS.act()==='x',N=1
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Műhelyben) – kevesebb egymásra torlódó doboz -->
-  <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <button class="du-btn du-btn--secondary du-btn--compact m3fb m3fa pr" onclick="MM2.open('about')">${IC.prof}<span>${ABOUT.title()}</span></button>
+  <div class="m3f">${W.PLAYBUILD?'':`<button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>`}
+   <button class="du-btn du-btn--secondary du-btn--compact m3fb m3fa pr${W.PLAYBUILD?' solo':''}" onclick="MM2.open('about')">${IC.prof}<span>${ABOUT.title()}</span></button>
    <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span></div></div>
  </div>
 </div>
@@ -100,7 +100,7 @@ function profile(){const o=data(),ss=W.ST&&ST.ss?g(()=>ST.ss(),{}):{},pt=+ss.pt|
  <div class="m3sg"><div><small>${L('Rekord','Record')}</small><b>${dist(o.mx)}</b></div><div><small>${L('Út a magig','Way to the core')}</small><b>${pct(o.core)}</b></div>
   <div><small>${L('Összes fúrás','Total drilled')}</small><b>${dist(+ss.dm||0)}</b></div><div><small>${L('Összes bevétel','Total income')}</small><b>${money(+ss.ce||0)}</b></div>
   <div><small>${L('Hazatérések','Returns home')}</small><b>${num(+ss.tr||0)}</b></div><div><small>${L('Játékidő','Play time')}</small><b>${hh} ${L('ó','h')} ${mm} ${L('p','min')}</b></div></div>
- <div class="m3ln"><button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a><button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillBear','_blank','noopener')">{i:starF} GitHub</button></div>`}
+ <div class="m3ln">${W.PLAYBUILD?'':`<button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>`}${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a>${W.PLAYBUILD?'':`<button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillBear','_blank','noopener')">{i:starF} GitHub</button>`}</div>`}
 function confirmNew(){return`<p>${L('Az új játék külön helyre kerül. A mostani játékod megmarad, a Mentéseim alatt bármikor folytathatod.','The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.')}</p>
  <div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="du-btn du-btn--primary m3k gd pr" onclick="SLOTS.go(SLOTS.free())">${L('Új játék','New game')}</button></div>`}
 

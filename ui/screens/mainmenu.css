@@ -305,6 +305,7 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 #mm.v3 .m3fb>span{min-width:0;overflow:visible}
 #mm.v3 .m3fu{grid-column:1;grid-row:1}
 #mm.v3 .m3fa{grid-column:2;grid-row:1;color:#f3e2c0!important}
+#mm.v3 .m3fa.solo{grid-column:1/-1}/* Google Play-változat: nincs Frissítés gomb */
 #mm.v3 .m3fv{grid-column:1/-1;grid-row:2;text-align:center}
 /* v7.16: az arany Frissítés gomb csak akkor, ha új verzió érhető el – különben a Folytatás/Indulás marad a legerősebb elem */
 #mm.v3 .m3fu.up{position:relative;color:#3a2203!important;text-shadow:0 1px 0 rgba(255,240,200,.5);border:1px solid #2a1a05!important;

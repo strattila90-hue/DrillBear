@@ -1,5 +1,6 @@
 /* Friss képernyőképek a README-hez és az áruházi képekhez (nyers, 1080×2400).
-   Használat: python3 -m http.server 8000 a repó gyökerében, majd: node tools/shots.js <kimeneti mappa> [szűrő] ; utána node tools/promo.js <ugyanaz a mappa> */
+   Használat: python3 -m http.server 8000 a repó gyökerében, majd: node tools/shots.js <kimeneti mappa> [szűrő] ; utána node tools/promo.js <ugyanaz a mappa> [Play-mappa]
+   Az áruházi képekhez külön kör kell: PLAY=1 node tools/shots.js <Play-mappa> */
 'use strict';
 const {chromium}=require('playwright'),fs=require('fs');
 const OUT=process.argv[2]||'raw',ONLY=process.argv[3]||'',URL=process.env.URL||'http://localhost:8000/';fs.mkdirSync(OUT,{recursive:true});
@@ -19,6 +20,7 @@ const SC=[ // [név, kód, várakozás ms]
 const LG=(process.env.LANGS||'hu,en,de,sk,cs,uk,ar,zh,ja,hi').split(',');
 async function one(lang){const c=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:3,isMobile:true,hasTouch:true,timezoneId:TZ,serviceWorkers:'block'});
  await c.addInitScript(l=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},lang);
+ if(process.env.PLAY)await c.addInitScript(()=>{window.PLAYBUILD=1});/* a Google Play-változat felülete: nincs Frissítés gomb */
  const p=await c.newPage();p.on('pageerror',e=>console.log(lang,'HIBA',e.message));await p.goto(URL);await p.waitForTimeout(6000);
  await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{color:transparent!important;background:#140f09!important}}'});/* a teljesítmény-üzenet a lassú képfelvételé, nem a játéké */
  for(const [n,js,w] of SC){if(ONLY&&!ONLY.split(',').includes(n))continue;await p.evaluate(js).catch(e=>console.log(lang,n,e.message.slice(0,160)));await p.waitForTimeout(w);

@@ -149,6 +149,51 @@ jobs:
           tag_name: ${{ needs.web.outputs.tag }}
           make_latest: true
 
+  # Google Play-változat (hu.medveapp.drillbear): önfrissítés nélkül. Nem kerül a nyilvános kiadásba, csak a futás mellékletei közé ("play").
+  play:
+    runs-on: ubuntu-latest
+    env:
+      PLAY_BUILD: '1'
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/*.gradle*
+            mobile/android/app/*.gradle*
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Verzió a játékból (VER)
+        run: echo "VERSION_NAME=$(grep -o "VER='[^']*'" index.html | head -1 | cut -d"'" -f2)" >> $GITHUB_ENV
+      - name: Web-csomag + szinkron (Play)
+        working-directory: mobile
+        run: npm ci && node play-prep.js && node copy-web.js && npx cap sync android
+      - name: Fordítás és aláírás
+        working-directory: mobile/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+          else
+            echo "::warning::Nincs aláíró kulcs: az AAB aláíratlan, a Play nem fogadja el"
+          fi
+          chmod +x gradlew && ./gradlew --no-daemon bundleRelease
+          mkdir -p ../../dist && cp app/build/outputs/bundle/release/app-release.aab ../../dist/DrillBear-play-$VERSION_NAME-b$BUILD_NUMBER.aab
+      - name: Ellenőrzés (azonosító, engedélyek, nincs frissítő)
+        run: bash mobile/play-check.sh dist/DrillBear-play-*.aab
+      - uses: actions/upload-artifact@v4
+        with: { name: play, path: dist/* }
+
   ios:
     needs: android
     runs-on: macos-latest

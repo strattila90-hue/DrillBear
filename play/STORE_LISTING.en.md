@@ -3,38 +3,39 @@
 Hungarian version: [STORE_LISTING.md](STORE_LISTING.md)
 
 **Developer:** MedveApp Studio™ · 2900 Komárom, Hungary · medveapp90@gmail.com
-**App title (max 30):** DrillBear™: Dig Deep
-**Short description (max 80):** Drill to the Earth's core! Real layers, upgrades, depot tycoon. Offline.
+**App title (max 30):** DrillBear™: Dig to the Core
+**Short description (max 80):** Drill to the Earth's core! Real layers, machine upgrades, a depot. Offline.
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational
-**Privacy policy URL:** https://<DOMAIN>/privacy.html
+**Privacy policy URL:** https://drillup-seven.vercel.app/privacy.html
 
 ## Full description (max 4000)
-⛏ DRILL DOWN TO THE EARTH'S CORE – 6,371 KM OF REAL GEOLOGY
+Take control of a tracked drilling machine and dig from the surface to the centre of the Earth: 6,371 km through soil, sediment, crust, mantle and core. Every layer has real depth, temperature, pressure and rock hardness. The deeper you go, the hotter, harder and more dangerous it gets.
 
-Take control of a tracked drilling machine and dig through soil, sediment, crust, mantle, outer core and inner core. Every layer has real depth, temperature, pressure and rock hardness – the deeper you go, the hotter, harder and more dangerous it gets.
+What you will find in the game
+• A drilling simulator with a real scale, from the surface to the inner core.
+• A machine to upgrade: drill bit, engine, armor, generator, emergency brake and more.
+• Honest drilling physics: progress depends on load, RPM, rock and wear. Push too hard and the drill string sticks and can snap.
+• A depot: unload your cargo, store it and sell it by freight train. Storage, conveyor, wagons and locomotive can be upgraded to level 20.
+• Things to learn: a mineral library, volcano facts and real historic events at their own depth.
+• Secret relics and rare minerals.
+• Day and night, steam, sparks and lava.
 
-WHY YOU WILL LIKE IT
-• A drilling simulator with a real scale: from the surface to the centre of the Earth.
-• Upgrade everything: drill bits, engines, armor, generator, emergency brake and a hydraulic erector with a tower crane.
-• Honest drilling physics: progress depends on weight on bit, RPM, rock strength and wear – push too hard and the drill string sticks and can snap.
-• Depot tycoon on one screen: unload, store and sell your haul by freight train. Upgrade storage, conveyors, wagons and locomotive up to level 20.
-• A clean game screen: the cargo cart shows when it is time to head home; flashing and shaking follow your phone's "reduce motion" setting.
-• Learn while you play: a mineral library, volcano facts, a classroom mode and real historic events that appear as you reach their depth.
-• Find secret relics and rare minerals, and fill your Hall of Fame.
-• Atmospheric day and night, steam, sparks, lava and a calm original soundtrack.
-• Plays offline. No accounts, no ads, and your save stays on your device.
+How it plays
+Drill, watch heat and wear, bring your cargo home, sell, upgrade and go deeper.
 
-HOW IT PLAYS
-Drill, watch heat and wear, bring cargo home, sell, upgrade, and go deeper. Short sessions or long runs – the machine keeps its pace, and you decide when to dive.
+Playable offline. No account, ads or purchases.
+In 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese, Hindi.
 
-Available in 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi.
+The game contains flashing lights. Its geological data are simplified.
+
+MedveApp Studio™ · medveapp90@gmail.com
 
 ## Data safety
-- The host (Vercel, GitHub) sees the IP address when the game is downloaded or looks for updates; we do not collect it. Fill in the Play data safety form with this in mind.
+- The Play version does not look for updates on GitHub; Google Play handles downloads. Form answers (Hungarian): [URLAPOK.md](URLAPOK.md).
 - Do we collect or share user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
 
 ## Graphics
-- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
+- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
 
 ## Discovery tips (ASO)
 - Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, idle, mining, geology.
