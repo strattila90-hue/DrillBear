@@ -55,28 +55,17 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
  // ---- minitérkép ----
  /* v6.11: bal felül; ha ott a közeli nézet / páncél kártyája látszik, alájuk kerül (csak változáskor ír a stílusba) */
  place(c){let y=58;try{if(W.PN)for(let i=0;i<CAM.ABOVE.length;i++){const r=PN.rc(CAM.ABOVE[i]);if(r&&r.x<120&&r.y+r.h+6>y)y=r.y+r.h+6}}catch(e){}if(W.NET&&NET.falling)y+=24;if(c._py!==y){c._py=y;c.style.top=y+'px'}},ABOVE:['face','hull'],MH:64,
- el:null,
+ el:null,O:[],
  ui(force){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let c=document.getElementById('mmap');
   if(!c){c=document.createElement('canvas');c.id='mmap';c.width=192;c.height=128;c.setAttribute('aria-label','Minitérkép – koppintásra távoli/közeli nézet');st.appendChild(c);
    c.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();CAM.toggle()})}
   CAM.el=c;const show=(typeof S!=='undefined')&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('map'))&&!document.getElementById('mm');c.style.display=show?'':'none';c.classList.toggle('far',CAM.far());return show},
  draw(){const c=CAM.el;if(!c||c.style.display==='none')return;CAM.place(c);const x=c.getContext('2d'),w=c.width,h=c.height;if(!x)return;
-  const d=Math.max(0,S.depth||0),span=Math.max(240,Math.min(9000,d*2.2+160)),s=w/span,mx=S.x,md=d,X=m=>w/2+(m-mx)*s,Y=m=>h*.42+(m-md)*s;
+  const d=Math.max(0,S.depth||0),span=Math.max(240,Math.min(9000,d*2.2+160)),s=w/span,mx=S.x,md=d;
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);
-  // ég + föld
-  const ys=Y(0);x.fillStyle='#16202c';x.fillRect(0,0,w,cl(ys,0,h));const g=x.createLinearGradient(0,cl(ys,0,h),0,h);g.addColorStop(0,'#4a3420');g.addColorStop(1,'#1c120a');x.fillStyle=g;x.fillRect(0,cl(ys,0,h),w,h);
-  if(ys>-2&&ys<h+2){x.fillStyle='#4f9a3c';x.fillRect(0,ys-1.5,w,2.5)}
-  // bázis
-  const bx=X(0);if(bx>-10&&bx<w+10&&ys>-10&&ys<h+10){x.fillStyle='#ffc65a';x.beginPath();x.moveTo(bx-6,ys-1);x.lineTo(bx,ys-8);x.lineTo(bx+6,ys-1);x.closePath();x.fill();x.fillRect(bx-4,ys-2,8,3)}
-  // vulkánok (±1000 m)
-  for(const vx of[-1000,1000]){const px=X(vx);if(px>-10&&px<w+10&&ys>-10&&ys<h+10){x.fillStyle='#ff6a2a';x.beginPath();x.moveTo(px-7,ys);x.lineTo(px,ys-9);x.lineTo(px+7,ys);x.closePath();x.fill()}}
-  // járatok
-  x.strokeStyle='rgba(255,190,90,.85)';x.lineWidth=Math.max(1.5,4.4*s);x.lineCap='round';x.beginPath();let n=0;
-  for(const t of (S.tn||[])){const x1=X(t[0]),y1=Y(t[1]),x2=X(t[2]),y2=Y(t[3]);if(Math.max(x1,x2)<-4||Math.min(x1,x2)>w+4||Math.max(y1,y2)<-4||Math.min(y1,y2)>h+4)continue;x.moveTo(x1,y1);x.lineTo(x2,y2);if(++n>600)break}x.stroke();
-  // felfedezett barlangok
-  try{if(W.CAV){const F=CAV.found(),C={art:'#d9a36a',fun:'#50ffd2',lake:'#5ab0ff',cry:'#c08bff',ali:'#9fe8ff',hell:'#ff4a1a'};for(const cv of CAV.near(mx-span/2,mx+span/2,md-h/s*.5,md+h/s*.6)){if(!F[cv.id])continue;x.fillStyle=C[cv.t]||'#fff';x.beginPath();x.ellipse(X(cv.x),Y(cv.d),Math.max(2,cv.rx*s),Math.max(1.5,cv.ry*s),0,0,7);x.fill()}}}catch(e){}
-  // a gép
-  const px=X(mx),py=Y(md),bl=Math.floor(Date.now()/400)%2;x.fillStyle=bl?'#fff3c0':'#ffc65a';x.beginPath();x.arc(px,py,4,0,7);x.fill();x.strokeStyle='#1a1208';x.lineWidth=1.5;x.stroke();
+  // v7.34: a felderítő térkép rajzával (render/scimapart.js); itt minden kőzet látszik, de csak a már felfedezett üregek
+  if(W.MART&&W.SMAP){const o=SMAP.fill(),O=CAM.O;O.length=0;if(W.CAV){const F=CAV.found();for(const cv of CAV.near(mx-span/2,mx+span/2,Math.max(0,md-h/s*.5),md+h/s*.6))if(F[cv.id])O.push({k:'c',t:cv.t,x:cv.x,d:cv.d,a:cv.rx,b:cv.ry,ok:true})}
+   const cd=md+h/s*.08;o.O=O;o.fog=false;o.dp=1;x.setTransform(2,0,0,2,0,0);try{MART.base(x,w/2,h/2,mx,cd,span,false,o);MART.live(x,w/2,h/2,mx,cd,span,false,o,Date.now()%1e6/1000);MART.glass(x,w/2,h/2)}finally{o.fog=true;x.setTransform(1,0,0,1,0,0)}}
   // lépték
   const m=span>3000?1000:span>800?200:50,lw=m*s;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(6,h-7,lw,2);x.font='bold 15px "IBM Plex Sans",system-ui,sans-serif';x.fillText((m>=1000?m/1000+' km':m+' m'),8+lw,h-3)}
 };

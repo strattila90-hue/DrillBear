@@ -104,6 +104,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.34 – Tudományos központ és felderítő térkép
+- **Tudományos központ**: új, szintenként látványosan bővülő épület csillagvizsgáló kupolával; a boltjában egy helyen vehető a labor, a szeizmográf, a szonda és az új térképkijelző.
+- **Felderítő térkép** a pult Tudomány oldalán, koppintásra nagyban: a gép és a járatok 300 m-es körzete, meg a szondák 1 / 1,5 / 2 km-es köre barlangokkal, tavakkal, olaj- és gázmezőkkel; valódi kőzetrétegek, izzó járatok, pásztázó radar. A bal felső minitérkép is ezt a rajzot kapta.
+- **Feloldott felszíni fejlesztések**: műhely, üzemanyag-tároló, trafóállomás (kisebb generátor-fogyasztás) és labor.
+- **Névtáblák az épületeken** a lebegő címkék helyett; zöld jel csak akkor, ha a bázison állsz és telik a fejlesztésre.
+
 ## v7.33 – DrillBear™, „Az alkotóról” panel
 - A játék új neve DrillBear™; a mentések megmaradnak.
 - Új „Az alkotóról” panel a főmenüben: elérhetőség, felhasználási feltételek, adatvédelem, licencek, egészségügyi tudnivalók.

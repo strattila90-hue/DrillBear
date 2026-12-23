@@ -52,7 +52,7 @@ const GEN={lf:.2,idleT:0,stepped:false,
  sat(){return GEN.running()?Math.min(1,GN[S.u.g][1]/GEN.demand()):0},
  mult(){return 1-.10*(1-.85*GEN.sat())}, // a hajtómotor teljesítmény-szorzója: generátor nélkül a segédberendezések a motort terhelik
  step(dg){if(!GEN.running())return;const g=GN[S.u.g];GEN.lf=clamp(GEN.demand()/g[1],.2,1);
-  S.gf-=g[1]*GEN.lf/(g[2]*F[g[3]].e*1000)*dg;
+  S.gf-=g[1]*GEN.lf/(g[2]*F[g[3]].e*1000)*dg*(W.SRF?SRF.disc('tr'):1);/* a trafó szintje csökkenti a fogyasztást */
   if(S.gf<=1e-6){S.gf=0;S.gon=0;msg('{i:bolt} A generátor üzemanyaga elfogyott – leállt.');alarm3()}},
  toggle(){aInit();if(!S.gon){if(S.gf<=1e-6)return toast('{i:bolt} Üres a generátor tankja – tankold a Műhelyben.');S.gon=1;GEN.idleT=0;msg('{i:bolt} Generátor bekapcsolva.');clank(.25);hiss(.15)}else{S.gon=0;msg('{i:bolt} Generátor kikapcsolva.');clank(.2)}PW.live()},
  fill(p){if(!base())return;const g=GN[S.u.g],f=F[g[3]],add=Math.min(g[4]-S.gf,g[4]*p),x=Math.min(add,S.cash/f.p);if(x<=0)return;S.gf+=x;S.cash-=x*f.p;view()},

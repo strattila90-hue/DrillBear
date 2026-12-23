@@ -54,7 +54,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   for(let i=0;i<w.WIN_X.length;i++)GBASE.pt(c,P,'win',X(x0+w.WIN_X[i]+1.2),Y(w.WIN_Y),1,lit?S.hx(D.LIT_WIN):null);
   const sg=w.SIGN;GBASE.rect(c,P,X(x0+sg[0]),Y(sg[1]+sg[3]),sg[2],sg[3],S.hx(w.SIGN_C));GBASE.text(c,P,L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP'),X(x0+sg[0]+sg[2]/2),Y(sg[1]+sg[3]/2),sg[3]*.7);
   GBASE.pt(c,P,'door',X(x0+w.DOOR_X+D.PARTS.door[4]/2),Y(0),1,lit?S.hx(D.LIT_DOOR):null)}},
- fTank(){return(c,P,m0,top)=>{const p=D.PARTS.boiler,x=D.TANK.X0+p[4]/2-m0;GBASE.pt(c,P,'boiler',x,top,1);GBASE.text(c,P,L('ÜZEMANYAG','FUEL'),x,top-p[5]*.42,.55)}},
+ fTank(){return(c,P,m0,top)=>{const p=D.PARTS.boiler,x=D.TANK.X0+p[4]/2-m0;GBASE.pt(c,P,'boiler',x,top,1)/* a név a táblán van: render/bldsign.js */}},
  fTrafo(lv){return(c,P,m0,top)=>{const S=G0(),T=D.TRAFO,X=m=>T.X0+m-m0,Y=z=>top-z,f=T.FENCE,pc=S.hx(T.POLE_C);
   GBASE.rect(c,P,X(f[0]),Y(.3),f[1]-f[0],.3,S.hx(T.CONC_C));for(let m=f[0];m<=f[1]+1e-6;m+=1)GBASE.rect(c,P,X(m)-.05,Y(f[2]),.1,f[2],pc);
   for(const z of [1.2,f[2]])GBASE.rect(c,P,X(f[0]),Y(z),f[1]-f[0],.08,pc);
@@ -78,7 +78,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  place(k,V,tint){const B=GBASE.B[k],s=B.s,K=V.K,x0=V.cx+(B.m0-V.rx)*K,w=B.wm*K;s.visible=x0+w>-20&&x0<V.w+20;if(!s.visible)return 1e9;
   s.x=x0;s.y=V.Ys-B.top*K;s.width=w;s.height=B.hm*K;s.tint=tint;return s.y},
  // a HSLAB mélység-dobozai a sütött épületek MÖGÉ (a C2D ezeket a homlokzat előtt rajzolta; GSURF.gOn alatt ott kimaradnak)
- pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;try{H.bld(x,V,-46,-24,9,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
+ pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;try{H.bld(x,V,-46,-24,5.6,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
  gy(m,V,hill){return hill&&W.HILL?V.Ys-(HILL.E(m)-HILL.e0)*V.K:V.Ys},
  // a domborzatot követő sáv: a világhoz rögzített u, függőleges kihúzás (fű, talpfa függőleges marad)
  band(Sb,V,hill,m0,m1,per,up,dn,vb){const K=V.K,N=D.MESH_MAX,v=Sb.v,uv=Sb.uv;if(!(m1>m0)){Sb.me.visible=false;return 0}

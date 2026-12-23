@@ -32,6 +32,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.34 – Science center and survey map
+- **Science center**: a new building with an observatory dome that grows with every level; its shop sells the lab, the seismograph, probes and the new map display in one place.
+- **Survey map** on the Science page of the dashboard, tap to enlarge: 300 m around the machine and tunnels plus 1 / 1.5 / 2 km around each probe, showing caves, lakes, oil and gas fields on real rock layers with glowing tunnels and a radar sweep. The corner minimap uses the same artwork.
+- **Surface upgrades unlocked**: workshop, fuel depot, transformer (lower generator consumption) and lab.
+- **Name plates on the buildings** instead of floating labels; the green mark shows only when you are at the base and can afford the upgrade.
+
 ## What's new in v7.33 – DrillBear™ and the About panel
 - The game is now called DrillBear™; saves are kept.
 - New About panel in the main menu: contact, terms of use, privacy, licences, health notes.

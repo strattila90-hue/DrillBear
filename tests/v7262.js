@@ -34,5 +34,5 @@ t('rajz: függőleges iránynál nincs tükörváltás (FACE_V_COS), a húr és 
  ok(ix.includes("ang=sm2(ang,fN!==faceT&&Math.cos(ang-angT)<0?angT+Math.PI:angT,'_vA')"),'nem-visszafordulásnál a jelenlegi oldal szöge');ok(Q.FACE_V_COS>0&&Q.FACE_V_COS<1,'FACE_V_COS');
  // az azonos orr-irány: (fc, a) és (-fc, a+PI) ugyanoda mutat
  for(const a of[Math.PI/2,-Math.PI/2,.3]){const n1=[Math.cos(a),Math.sin(a)],n2=[-Math.cos(a+Math.PI),-Math.sin(a+Math.PI)];near(n1[0],n2[0],1e-12);near(n1[1],n2[1],1e-12)}
- ok(/VER='7\.33'/.test(ix));ok(rd('sw.js').includes("V='drillup-v265'"))});
+ ok(/VER='7\.34'/.test(ix));ok(rd('sw.js').includes("V='drillup-v266'"))});
 };

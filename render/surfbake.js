@@ -46,7 +46,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  old(o,dq){return o.dq!==dq||Math.abs(o.k/SBK.k-1)>SD().SBAKE.TOL},
  slot(i){let lo=null;for(let j=0;j<SBK.T.length;j++){const o=SBK.T[j];if(o.i===i)return o;if(!lo||o.use<lo.use)lo=o}return lo},
  // a depókészlet színe napszak-lépcsőnként (egyszer készül)
- stkC(dq){let s=SBK.sc[dq];if(s)return s;const S=G0(),c=SD().SHED.STOCK_C,h=S.hx(c),v=S.mix(h&0x7f7f7f,h,dq/(DQ-1));s='#'+(0x1000000+v).toString(16).slice(1);SBK.sc[dq]=s;return s},
+ stkC(dq){let s=SBK.sc[dq];if(s)return s;const S=G0(),c=SD().SHED.STOCK_C,h=S.hx(c),v=S.mix((h>>1)&0x7f7f7f,h,dq/(DQ-1));s='#'+(0x1000000+v).toString(16).slice(1);SBK.sc[dq]=s;return s},
  // a talaj- és bázis-menet helyett (GBASE.ground hívja): true = rajzolt
  ground(x,V,hill){SBK.act=false;if(!SBK.on||!x||!V||!GB()||!GB().r||!SD()||!SD().SBAKE||!SBK.init())return false;const S=G0(),C=SD().SBAKE,Z=C.ZONE,K=V.K;
   if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;if(mL<Z[0]+C.EDGE_M[0]||mR>Z[1]-C.EDGE_M[1])return false;
@@ -72,7 +72,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
   for(let i=0;i<B.car.length;i++){const s=B.car[i];if(!s.visible)continue;const o=tr[B.load[i].visible?1:0],mh=m*s.height;x.drawImage(o.c,s.x-s.width/2,s.y-s.height-mh,s.width,s.height+mh)}
   const l=B.loco;if(l.visible){const mh=m*l.height;x.drawImage(tr[2].c,l.x-l.width/2,l.y-l.height-mh,l.width,l.height+mh)}
   // a C2D szerkezet-rajz kihagyása (ezek a csempéken vannak)
-  if(W.GSITE){const g=GSITE.on;let lab=0,rig=0;try{lab=W.SRF?SRF.lv('lab')|0:0;rig=W.RIG?RIG.st().lv|0:0}catch(e){}g.lab=lab>=1;g.rig=rig>=1;g.pad=true}
+  if(W.GSITE){const g=GSITE.on;let rig=0;try{rig=W.RIG?RIG.st().lv|0:0}catch(e){}g.lab=true;g.rig=rig>=1;g.pad=true}
   SBK.act=true;return true}
 };
 W.SBK=SBK;

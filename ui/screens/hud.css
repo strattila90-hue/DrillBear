@@ -379,6 +379,9 @@ body.rgOn #tutBox,body.rgOn #srfCard{display:none!important}
 #stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn{bottom:calc(var(--hb,0px) + 34px)!important}
 #stage .stmb{bottom:calc(var(--hb,0px) + 34px)!important}
 #stoCard,#srfCard,#awCard{bottom:calc(var(--dk,150px) + 84px)!important}
+/* a Tudományos központ boltja (js/scishop.js): négy sor egyszerre látszik */
+#srfCard:not(.shop){max-height:min(40vh,260px)!important}
+#srfCard.shop{bottom:calc(var(--dk,150px) + 8px)!important;max-height:min(60vh,390px)!important;width:min(94vw,400px)!important;opacity:.98}
 /* ===== v5.50: rozsdás, régi irányváltókar (a joystick helyett) ===== */
 .joy.lev{border-radius:16px;border:3px solid #24170d;
  background:
