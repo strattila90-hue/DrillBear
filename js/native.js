@@ -1,5 +1,7 @@
 // Natív-app viselkedés: nincs nagyítás/húzás/kijelölés, kijelző ébren, vissza-gomb a menüre
 (function(W){
+ // Google Play-változat (mobile/copy-web.js állítja be): a frissítés gombja a felső sávból is eltűnik (ui/screens/topbar.css)
+ if(W.PLAYBUILD)try{document.documentElement.setAttribute('data-play','1')}catch(e){}
  const NAT={app:!!((W.matchMedia&&W.matchMedia('(display-mode: standalone)').matches)||W.navigator.standalone||W.Capacitor)};
  W.NAT=NAT;if(typeof document==='undefined')return;
  const d=document,ed=e=>e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');

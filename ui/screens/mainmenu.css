@@ -272,6 +272,9 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 #mm.v3 .m3b::before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:inherit;background:repeating-linear-gradient(90deg,rgba(255,236,200,.035) 0 1px,transparent 1px 3px,rgba(0,0,0,.07) 3px 4px),linear-gradient(180deg,#4b4640,#2a2725 46%,#171514)}
 #mm.v3 .m3b.l::before{clip-path:polygon(5% 0,calc(100% - var(--d)*var(--s) - 1px) 0,calc(100% - 1px) 100%,5% 100%,0 86%,0 14%)}
 #mm.v3 .m3b.r::before{clip-path:polygon(calc(var(--d)*var(--s) + 1px) 0,95% 0,100% 14%,100% 86%,95% 100%,1px 100%)}
+/* Google Play-változat: nincs Frissítés gomb, az utolsó gomb teljes szélességben a fúróhegy alatt */
+#mm.v3 .m3fa.solo{left:0;right:0;width:auto;top:auto;bottom:0;height:calc(var(--d)*11);padding:0!important;flex-direction:row;gap:calc(var(--d)*2);clip-path:polygon(3% 0,97% 0,100% 14%,100% 86%,97% 100%,3% 100%,0 86%,0 14%)}
+#mm.v3 .m3fa.solo::before{clip-path:inherit}
 #mm.v3 .m3b::after{content:"";position:absolute;top:calc(var(--d)*2);bottom:calc(var(--d)*2);width:calc(var(--d)*1.5);background:radial-gradient(circle at 50% 50%,#fbe6ae 0 32%,#6a4414 40%,transparent 48%) top/100% calc(var(--d)*1.5) no-repeat,radial-gradient(circle at 50% 50%,#fbe6ae 0 32%,#6a4414 40%,transparent 48%) bottom/100% calc(var(--d)*1.5) no-repeat}
 #mm.v3 .m3b.l::after{left:calc(var(--d)*1.8)}
 #mm.v3 .m3b.r::after{right:calc(var(--d)*1.8)}
@@ -328,3 +331,6 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 .m3ap dd{margin:0;color:#b9ada0;text-align:end}
 .m3al{max-height:50vh;overflow:auto;margin:.8em 0 0;padding:.8em;background:#0e0b08;border:1px solid #47413a;border-radius:8px;font:400 12px/1.4 var(--font-mono,monospace);color:#cfc3b0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
 .m3tm{position:absolute;left:79.5%;top:24%;font:700 calc(var(--u)*3.4)/1 var(--font-display);color:#f0d9a8;text-shadow:0 1px 2px #000}
+/* alacsony képernyő (és asztali ablak): kisebb logó és keskenyebb közök, hogy a bányász és a feliratok is elférjenek */
+@container (min-aspect-ratio:1/2){#mm.v3 .m3lo{width:74%;margin-inline:auto}#mm.v3 .m3plq{margin-top:0}#mm.v3 .m3dz{margin-top:0}#mm.v3 .m3go .t{font-size:calc(var(--d)*7.4)}#mm.v3 .m3go .s{line-height:1.02}#mm.v3 .m3go .m3gi{gap:0;height:calc(var(--d)*16.4)}#mm.v3 .m3f{margin-top:calc(var(--u)*1.9)}#mm.v3 .m3b:not(.r2) svg{width:calc(var(--d)*4.6);height:calc(var(--d)*4.6)}#mm.v3 .m3b:not(.r2){gap:0;line-height:1}#mm.v3 .m3b:not(.r2)>span{line-height:.96}}
+#mm.v3 .m3b{min-height:0}

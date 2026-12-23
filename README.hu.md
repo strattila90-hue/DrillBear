@@ -90,7 +90,7 @@ Chrome / Android WebView 80+, Safari 13.1+. A `js/compat.js` pótolja az `Array.
 Teljesen offline, önálló Android APK és iOS-csomag (Capacitor) – a GitHub Actions készíti, lásd [`mobile/README.md`](mobile/README.md).
 
 ## Google Play
-A Play-változat a hosztolt PWA köré épített Trusted Web Activity – lásd [`play/CHECKLIST.md`](play/CHECKLIST.md), [`play/STORE_LISTING.md`](play/STORE_LISTING.md), [`privacy.html`](privacy.html).
+A Google Play-változat (`hu.medveapp.drillbear`) külön, önfrissítés nélküli AAB, a GitHub Actions készíti – lásd [`play/CHECKLIST.md`](play/CHECKLIST.md), [`play/STORE_LISTING.md`](play/STORE_LISTING.md), [`privacy.html`](privacy.html).
 
 ## Technológia
 Sima JavaScript, HTML5 canvas és CSS – nincs keretrendszer, nincs csomagoló, nincs futásidejű függőség. Telepíthető PWA service workerrel; az Android/iOS változat ugyanezeket a fájlokat csomagolja Capacitorral. A tesztek sima Node-szkriptek (`tests/`).
@@ -106,6 +106,10 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 
 ## v7.37 – bányász a fúrórúdon
 - A főmenü fúrórúdjának tetején kis bányász ül: lóbálja a lábát, körülnéz, koppintásra integet, induláskor kapaszkodik és együtt süllyed a fúróval.
+
+## v7.36 – Google Play-változat
+- Külön, ellenőrzött Google Play-csomag, amely csak az áruházból frissül; a GitHubos app és a webes változat a régi módon frissül tovább.
+- Az adatvédelmi tájékoztató már említi az Android saját biztonsági mentését és a Google Playt.
 
 ## v7.35 – óriás fúrófej a főmenüben
 - A Folytatás / Indulás gomb egy hatalmas, lefelé álló fúrófej, a többi gomb a kúpjához igazodik.

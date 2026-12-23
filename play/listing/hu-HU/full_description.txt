@@ -1,0 +1,20 @@
+Irányíts egy lánctalpas fúrógépet, és fúrj le a felszíntől a Föld középpontjáig: 6 371 km talajon, üledéken, kérgen, köpenyen és magon át. Minden rétegnek valódi mélysége, hőmérséklete, nyomása és kőzetkeménysége van. Minél mélyebbre jutsz, annál forróbb, keményebb és veszélyesebb.
+
+Amit a játékban találsz
+• Fúrásszimulátor valódi léptékkel, a felszíntől a belső magig.
+• Fejleszthető gép: fúrófej, motor, páncél, generátor, vészfék és más egységek.
+• Becsületes fúrásfizika: a haladás a terheléstől, a fordulattól, a kőzettől és a kopástól függ. Ha túl erősen nyomod, a fúrószár megakad és eltörhet.
+• Depó: a rakományt kirakodod, tárolod, és tehervonattal eladod. A tároló, a szállítószalag, a vagonok és a mozdony 20. szintig fejleszthető.
+• Ismeretterjesztés: ásványtár, tudnivalók a vulkánokról és valós történelmi események a maguk mélységében.
+• Titkos relikviák és ritka ásványok.
+• Nappal és éjszaka, gőz, szikrák, láva.
+
+Hogyan játszható
+Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, eladod, fejlesztesz, és mélyebbre mész.
+
+Offline is játszható. Nincs fiók, reklám és vásárlás.
+10 nyelven: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi.
+
+A játékban felvillanó fények vannak. A földtani adatok egyszerűsítettek.
+
+MedveApp Studio™ · medveapp90@gmail.com

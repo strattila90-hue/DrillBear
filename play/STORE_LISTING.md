@@ -3,38 +3,39 @@
 Angol változat: [STORE_LISTING.en.md](STORE_LISTING.en.md)
 
 **Fejlesztő:** MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com
-**Cím (max 30):** DrillBear™: Fúrás
-**Rövid leírás (max 80):** Fúrj le a Föld magjáig! Valódi rétegek, fejlesztések, depó. Offline.
+**Cím (max 30):** DrillBear™: Fúrás a magig
+**Rövid leírás (max 80):** Fúrj le a Föld magjáig! Valódi rétegek, gépfejlesztés, depó. Offline.
 **Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő
-**Adatvédelmi nyilatkozat:** https://<DOMAIN>/privacy.html
+**Adatvédelmi nyilatkozat:** https://drillup-seven.vercel.app/privacy.html
 
 ## Hosszú leírás (max 4000)
-⛏ FÚRJ LE A FÖLD MAGJÁIG – 6 371 KM VALÓDI FÖLDTAN
+Irányíts egy lánctalpas fúrógépet, és fúrj le a felszíntől a Föld középpontjáig: 6 371 km talajon, üledéken, kérgen, köpenyen és magon át. Minden rétegnek valódi mélysége, hőmérséklete, nyomása és kőzetkeménysége van. Minél mélyebbre jutsz, annál forróbb, keményebb és veszélyesebb.
 
-Irányíts egy lánctalpas fúrógépet, és fúrj át a talajon, az üledéken, a kéregen, a köpenyen, a külső és a belső magon. Minden rétegnek valódi mélysége, hőmérséklete, nyomása és kőzetkeménysége van – minél mélyebbre jutsz, annál forróbb, keményebb és veszélyesebb.
+Amit a játékban találsz
+• Fúrásszimulátor valódi léptékkel, a felszíntől a belső magig.
+• Fejleszthető gép: fúrófej, motor, páncél, generátor, vészfék és más egységek.
+• Becsületes fúrásfizika: a haladás a terheléstől, a fordulattól, a kőzettől és a kopástól függ. Ha túl erősen nyomod, a fúrószár megakad és eltörhet.
+• Depó: a rakományt kirakodod, tárolod, és tehervonattal eladod. A tároló, a szállítószalag, a vagonok és a mozdony 20. szintig fejleszthető.
+• Ismeretterjesztés: ásványtár, tudnivalók a vulkánokról és valós történelmi események a maguk mélységében.
+• Titkos relikviák és ritka ásványok.
+• Nappal és éjszaka, gőz, szikrák, láva.
 
-MIÉRT SZERETNI FOGOD
-• Fúrásszimulátor valódi léptékkel: a felszíntől a Föld középpontjáig.
-• Fejleszts mindent: fúrófej, motor, páncél, generátor, vészfék és hidraulikus felállító toronydaruval.
-• Becsületes fúrásfizika: a haladás a fúrási terheléstől, a fordulattól, a kőzettől és a kopástól függ – ha túl erősen nyomod, a fúrószár megakad és eltörhet.
-• Depó-tycoon egy képernyőn: a rakományt kirakodod, tárolod, és tehervonattal eladod. A tároló, a szállítószalag, a vagonok és a mozdony 20. szintig fejleszthető.
-• Áttekinthető játékképernyő: a raktár-jelző csille mutatja, mikor kell hazamenni; a villogás és a rázkódás a telefon „kevesebb mozgás” beállítását követi.
-• Tanulj játék közben: ásványtár, vulkán-tudnivalók, tanterem-mód és valós történelmi események, amelyek a megfelelő mélységben jelennek meg.
-• Találj titkos relikviákat és ritka ásványokat, és töltsd ki a dicsőségfalat.
-• Hangulatos nappal és éjszaka, gőz, szikrák, láva és nyugodt, eredeti zene.
-• Offline is játszható. Nincs fiók, nincs reklám, a mentésed az eszközödön marad.
+Hogyan játszható
+Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, eladod, fejlesztesz, és mélyebbre mész.
 
-HOGYAN JÁTSZHATÓ
-Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, eladod, fejlesztesz, és mélyebbre mész. Rövid vagy hosszú játékmenet – te döntöd el, mikor merülsz.
+Offline is játszható. Nincs fiók, reklám és vásárlás.
+10 nyelven: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi.
 
-10 nyelven elérhető: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán és hindi.
+A játékban felvillanó fények vannak. A földtani adatok egyszerűsítettek.
+
+MedveApp Studio™ · medveapp90@gmail.com
 
 ## Adatbiztonság
-- A játék kiszolgálója (Vercel, GitHub) a letöltéskor és a frissítéskereséskor látja az IP-címet; mi nem gyűjtjük. A Play adatbiztonsági űrlapját ennek ismeretében töltsd ki.
+- A Play-változat nem keres frissítést a GitHubon, a letöltést a Google Play végzi. Kész válaszok: [URLAPOK.md](URLAPOK.md).
 - Mi gyűjtünk vagy megosztunk felhasználói adatot? **Nem.** Fiók: nincs. Reklám: nincs. Alkalmazáson belüli vásárlás: nincs.
 
 ## Grafikák
-- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
+- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
 
 ## Felfedezhetőség (ASO)
 - A cím és a rövid leírás a fő keresőszavakat tartalmazza: fúrás, szimulátor, tycoon, idle, bányászat, földtan.

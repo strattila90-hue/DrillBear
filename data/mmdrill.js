@@ -8,7 +8,7 @@ W.MMDDATA=F({
  COL:F({W:35,H:22}),       // gallér: fél szélesség, magasság
  CONE:F({W:32,Y:22,H:72}), // kúp: fél szélesség a tetején, kezdete, hossza
  GAP:2,
- ROWS:F([F([53,16.5]),F([71.5,16.5]),F([90.5,11])]), // gombsorok: [y, magasság]
+ ROWS:F([F([53,16.5]),F([71.5,16.5]),F([90,13])]), // gombsorok: [y, magasság]
  FLUTES:3,TWIST:4.6,TEETH:15,                        // spirálélek száma, csavarodás (fordulat-radián π-szerese), fogak spirálonként
  IDLE_RPS:.09,MAX_RPS:3.2,IDLE_FPS:24,LOW_FPS:12,IDLE_HEAT:.16,
  RUN_S:1.65,SPIN_S:.5,FADE_S:.3,BACK_S:1.05,CALM_S:.16,DROP:150, // indulás, felpörgés, áttűnés, visszatérés, „kevesebb mozgás”; a lesüllyedés útja (d)

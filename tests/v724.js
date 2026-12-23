@@ -76,7 +76,7 @@ t('határoszlop és sorompó a felszínen, csak ha a képen van; merülő ív a 
 group('Z132) v7.24 E: vízjel (főmenü, Menü fül, Beállítások), A licenc, README jelvény, THIRD_PARTY.md');
 t('vízjel HU/EN a főmenüben, a Menü fülön és a Beállítások alján; halvány, kis sor; a licenc, a README és a PixiJS-licenc a helyén',()=>{
  const ix=require('./css').page(),W='<div class="wmk">Fejlesztő: MedveApp Studio™ · © 2026</div>';eq(ix.split(W).length-1,3,'három helyen');
- ok(/\.wmk\{[^}]*font-size:11px[^}]*opacity:\.5/.test(ix),'halvány, kis sor');ok(ix.includes('${inst}</div>'+W),'főmenü: a verzió-csempék alatt');ok(ix.includes('Frissítés keresése (v${VER})</button>'+W),'Menü fül: a verzió alatt');
+ ok(/\.wmk\{[^}]*font-size:11px[^}]*opacity:\.5/.test(ix),'halvány, kis sor');ok(ix.includes('${inst}</div>'+W),'főmenü: a verzió-csempék alatt');ok(ix.includes('Frissítés keresése (v${VER})</button>`}'+W),'Menü fül: a verzió alatt');
  ok(ix.includes(W+'<button class="du-btn du-btn--primary mb pri" onclick="showMM()">{i:left} Vissza</button>`;'),'Beállítások alja');
  const g=boot({store:{du_lang:'en'}});eq(g.sb.I18N.tr('Fejlesztő: MedveApp Studio™ · © 2026'),'Developer: MedveApp Studio™ · © 2026');
  const h=boot(),v=require('vm').runInContext('vMenu()',h.sb);ok(v.includes('MedveApp Studio™ · © 2026'));

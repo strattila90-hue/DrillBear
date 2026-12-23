@@ -91,3 +91,5 @@ html.cdkon #nv button .ok{top:3px!important}
 :root[data-theme="hd2d"] #nv button{color:#a8916a}
 :root[data-theme="hd2d"] #nv button.on{color:#ffc65a;background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(255,176,64,.26),rgba(255,176,64,0) 75%);box-shadow:inset 0 2px 0 #f0a030}
 @keyframes cashUp{0%{color:#7dff8a;text-shadow:0 0 10px rgba(125,255,138,.8);transform:scale(1.06)}100%{color:inherit;text-shadow:none;transform:none}}
+/* Google Play-változat: a frissítést a Play végzi */
+html[data-play] #tbU{display:none!important}
