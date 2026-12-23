@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"ईंधन के पैसे नहीं – डिपो में माल बेचो।",
 "Save exported (to clipboard and file).":"सेव निर्यात हुआ (क्लिपबोर्ड और फ़ाइल में)।",
 "Refueled: {0} ({1})":"ईंधन भरा: {0} ({1})",
-"Refueled: {0} ({1}) – you couldn't afford more.":"ईंधन भरा: {0} ({1}) – इससे ज़्यादा के पैसे नहीं थे।"
+"Refueled: {0} ({1}) – you couldn't afford more.":"ईंधन भरा: {0} ({1}) – इससे ज़्यादा के पैसे नहीं थे।",
+"TOO HARD":"बहुत कठोर",
+"Load {0}% – {i:check} all right":"भार {0}% – {i:check} ठीक है",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"भार {0}% – {i:warn} हेड लाल गरम है, ड्रिलिंग धीमी",
+"Place a probe (with the machine's arm)":"प्रोब लगाओ (मशीन की भुजा से)"
 };
 })(typeof window!=='undefined'?window:globalThis);

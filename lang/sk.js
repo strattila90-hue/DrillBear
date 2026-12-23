@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"Nemáš peniaze na tankovanie – predaj náklad v Depe.",
 "Save exported (to clipboard and file).":"Uloženie exportované (do schránky a súboru).",
 "Refueled: {0} ({1})":"Natankované: {0} ({1})",
-"Refueled: {0} ({1}) – you couldn't afford more.":"Natankované: {0} ({1}) – na viac nebolo peňazí."
+"Refueled: {0} ({1}) – you couldn't afford more.":"Natankované: {0} ({1}) – na viac nebolo peňazí.",
+"TOO HARD":"PRÍLIŠ TVRDÉ",
+"Load {0}% – {i:check} all right":"Zaťaženie {0}% – {i:check} v poriadku",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"Zaťaženie {0}% – {i:warn} hlava žeravie, pomalé vŕtanie",
+"Place a probe (with the machine's arm)":"Umiestniť sondu (ramenom stroja)"
 };
 })(typeof window!=='undefined'?window:globalThis);

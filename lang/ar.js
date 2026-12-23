@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"لا مال للتزود بالوقود – بع بعض الحمولة في المستودع.",
 "Save exported (to clipboard and file).":"تم تصدير الحفظ (إلى الحافظة وإلى ملف).",
 "Refueled: {0} ({1})":"تم التزود: {0} ({1})",
-"Refueled: {0} ({1}) – you couldn't afford more.":"تم التزود: {0} ({1}) – لم يكفِ المال لأكثر."
+"Refueled: {0} ({1}) – you couldn't afford more.":"تم التزود: {0} ({1}) – لم يكفِ المال لأكثر.",
+"TOO HARD":"صلب جداً",
+"Load {0}% – {i:check} all right":"الحمل {0}% – {i:check} على ما يرام",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"الحمل {0}% – {i:warn} رأس الحفر متوهج، الحفر بطيء",
+"Place a probe (with the machine's arm)":"ضع مجسّاً (بذراع الآلة)"
 };
 })(typeof window!=='undefined'?window:globalThis);

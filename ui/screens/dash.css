@@ -71,7 +71,7 @@
 .cdk .dWb #dWbM{padding:0 6px;border:1px solid #120b04;border-radius:4px;font-weight:700;color:#ffd98a;background:linear-gradient(180deg,rgba(255,240,205,.16),rgba(0,0,0,.4)),var(--tx-stl,#4a4438);box-shadow:inset 0 1px 0 rgba(255,240,205,.4),0 2px 0 #0a0603}
 .cdk .dWb.au #dWbM{color:#a5f59a;border-color:#120b04}
 .cdk .dWb>.dWbG{flex:1 1 30px;display:none}.cdk .dWb.au>.dWbG{display:block}
-.cdk .dWb>input{flex:1 1 30px;min-width:0;width:30px;min-height:0;height:14px;margin:0;margin-block:-6px;accent-color:#d6a548}
+.cdk .dWb>input{flex:1 1 30px;min-width:0;width:30px;min-height:0;height:36px;margin:0;margin-block:-14px;accent-color:#d6a548}
 .cdk .dWb>.dWbS{flex:1 1 100%}.cdk .dWb.au>.dWbS,.cdk .dWb.au>input{display:none}
 .cdk .c-drl>.dWb.ov{box-shadow:var(--glass-sh),inset 0 0 0 1.5px #ff4a36}
 .cdk .dWb.ov b{color:#ff8a6a;text-shadow:0 0 7px rgba(255,110,70,.5)}.cdk .dWb.lo b{color:#ffd98a;text-shadow:none}
@@ -120,8 +120,12 @@
 .cdk .bkV .bkR{width:34px;border-radius:7px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 25% 75%,rgba(0,0,0,.5)),radial-gradient(60% 24% at 30% 80%,rgba(20,12,4,.75),transparent),radial-gradient(50% 20% at 74% 26%,rgba(20,12,4,.6),transparent),repeating-linear-gradient(135deg,#c98a1c 0 6px,#1a1208 6px 12px);box-shadow:inset 0 3px 6px rgba(0,0,0,.85),inset 0 0 0 1.5px #0a0603,0 1px 0 rgba(255,232,190,.3)}
 .cdk .bkV .bkH{left:-7px;right:-7px;height:24px;margin-bottom:-2px;border:1px solid #14100b;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 40%,rgba(0,0,0,.45) 56%,rgba(255,255,255,.28)),var(--tx-stl,#8c8c8c);box-shadow:0 5px 7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.85)}
 .cdk .bkV .bkH::before{top:9px}.cdk .bkV .bkH::after{bottom:8px}
-@media (max-width:380px){.cdk{--jw:82px}.cdk .enR .tb.sw .led{display:none}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{font-size:12px;letter-spacing:-.02em}.cdk .c-brk{width:52px;padding-left:5px;padding-right:5px}.cdk .cGrp,.cdk .c-ins,.cdk .c-ins.mini{padding-left:5px;padding-right:5px}.cdk .enR{gap:4px}.cdk .hydSlot{flex-basis:38px}.cdk .enR .dTk{flex-basis:38px}.cdk .cOps{min-width:54px}
+@media (max-width:430px){.cdk .enR .tb.sw .led{display:none}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}}
+@media (max-width:380px){.cdk{--jw:82px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{font-size:12px;letter-spacing:-.02em}.cdk .c-brk{width:52px;padding-left:5px;padding-right:5px}.cdk .cGrp,.cdk .c-ins,.cdk .c-ins.mini{padding-left:5px;padding-right:5px}.cdk .enR{gap:4px}.cdk .hydSlot{flex-basis:38px}.cdk .enR .dTk{flex-basis:38px}.cdk .cOps{min-width:54px}
  .cdk .hbR1:has(>.cOps) .dRp small:first-child{display:none}.cdk .dDr,.cdk .c-drl>.dWb{column-gap:4px}}
 @media (max-width:340px){.cdk{--jw:68px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{display:none}.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .joy.kpad{padding-inline:4px;gap:7px 4px}.cdk .hydSlot{flex-basis:34px}.cdk .enR .dTk{flex-basis:32px}.cdk .enR{gap:3px}.cdk .cOps{min-width:44px}.cdk .enR .tb.sw .rkL{font-size:11px;letter-spacing:-.07em}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}.cdk .cH{letter-spacing:0;left:10px}}
 @media (min-width:720px){.cdk .cTg.du-btn{display:none}}
+/* táblagép és asztali nézet: a számlálók egymás mellett, alattuk a két nagy óra – kitöltik a rekeszt */
+@media (min-width:720px){.cdk{--gh:104px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dCt{flex:1 1 100%}.cdk .c-ins .dCw{flex-direction:row;gap:8px;height:58px}.cdk .c-ins .dCw>*{flex:1 1 0;min-width:0}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
+@media (min-width:720px) and (max-width:1023px){#v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
 }

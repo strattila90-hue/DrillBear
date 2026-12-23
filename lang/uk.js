@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"Немає грошей на заправку – продай вантаж у Депо.",
 "Save exported (to clipboard and file).":"Збереження експортовано (у буфер обміну та файл).",
 "Refueled: {0} ({1})":"Заправлено: {0} ({1})",
-"Refueled: {0} ({1}) – you couldn't afford more.":"Заправлено: {0} ({1}) – на більше не вистачило грошей."
+"Refueled: {0} ({1}) – you couldn't afford more.":"Заправлено: {0} ({1}) – на більше не вистачило грошей.",
+"TOO HARD":"НАДТО ТВЕРДО",
+"Load {0}% – {i:check} all right":"Навантаження {0}% – {i:check} гаразд",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"Навантаження {0}% – {i:warn} головка розжарена, повільне буріння",
+"Place a probe (with the machine's arm)":"Встановити зонд (маніпулятором машини)"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"Kein Geld zum Tanken – verkaufe Fracht im Depot.",
 "Save exported (to clipboard and file).":"Spielstand exportiert (Zwischenablage und Datei).",
 "Refueled: {0} ({1})":"Getankt: {0} ({1})",
-"Refueled: {0} ({1}) – you couldn't afford more.":"Getankt: {0} ({1}) – für mehr hat das Geld nicht gereicht."
+"Refueled: {0} ({1}) – you couldn't afford more.":"Getankt: {0} ({1}) – für mehr hat das Geld nicht gereicht.",
+"TOO HARD":"ZU HART",
+"Load {0}% – {i:check} all right":"Last {0}% – {i:check} in Ordnung",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"Last {0}% – {i:warn} der Bohrkopf glüht, langsames Bohren",
+"Place a probe (with the machine's arm)":"Sonde setzen (mit dem Arm der Maschine)"
 };
 })(typeof window!=='undefined'?window:globalThis);

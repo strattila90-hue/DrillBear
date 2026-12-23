@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"補給するお金がありません – デポで積荷を売りましょう。",
 "Save exported (to clipboard and file).":"セーブを書き出しました（クリップボードとファイル）。",
 "Refueled: {0} ({1})":"給油完了：{0}（{1}）",
-"Refueled: {0} ({1}) – you couldn't afford more.":"給油完了：{0}（{1}） – これ以上は資金不足です。"
+"Refueled: {0} ({1}) – you couldn't afford more.":"給油完了：{0}（{1}） – これ以上は資金不足です。",
+"TOO HARD":"硬すぎます",
+"Load {0}% – {i:check} all right":"負荷 {0}% – {i:check} 正常",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"負荷 {0}% – {i:warn} ヘッドが赤熱、掘削が低速",
+"Place a probe (with the machine's arm)":"プローブを設置（機体のアームで）"
 };
 })(typeof window!=='undefined'?window:globalThis);

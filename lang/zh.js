@@ -2385,6 +2385,10 @@ W.I18N_PACK={
 "No money to refuel – sell some cargo at the Depot.":"没钱加油——请在车站出售货物。",
 "Save exported (to clipboard and file).":"存档已导出（剪贴板和文件）。",
 "Refueled: {0} ({1})":"已加油：{0}（{1}）",
-"Refueled: {0} ({1}) – you couldn't afford more.":"已加油：{0}（{1}）——钱不够加更多。"
+"Refueled: {0} ({1}) – you couldn't afford more.":"已加油：{0}（{1}）——钱不够加更多。",
+"TOO HARD":"太硬",
+"Load {0}% – {i:check} all right":"负荷 {0}% – {i:check} 正常",
+"Load {0}% – {i:warn} the bit glows, drilling is slow":"负荷 {0}% – {i:warn} 钻头发红，钻进缓慢",
+"Place a probe (with the machine's arm)":"放置探头（用机械臂）"
 };
 })(typeof window!=='undefined'?window:globalThis);
