@@ -114,6 +114,10 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **Föld alatti kanyar**: több mint harmadával gyorsabb: a dörzspajzs gyorsabban mar, és a gép az íven is tartja a fúrási sebességet.
 - Kanyar közben a nyíl és a felirat végig az új irányt mutatja, nem ugrál a kettő között.
 
+## v7.38.2 – saját azonosító telepített appként
+- A GitHub Pages címről telepítve a játék saját azonosítót kap, így a telefon nem keverheti össze az ugyanonnan telepített másik appal.
+- Ha korábban onnan telepítetted, telepítsd újra egyszer. A weboldalról telepített változatot és az APK-t ez nem érinti.
+
 ## v7.38.1 – a többi app offline példánya is megmarad
 - Frissítéskor a játék már csak a saját régi fájljait törli; eddig az ugyanazon a címen lévő többi app tárolt példányát is törölte.
 - A GitHub Pages címről telepített ikon is a játékot nyitja meg.

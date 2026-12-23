@@ -42,6 +42,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Underground turns** are over a third quicker: the friction shield grinds faster, and the machine keeps its drilling speed along the arc.
 - During a turn the arrow and the label show the new direction all the way instead of flickering between the two.
 
+## What's new in v7.38.2 – its own identity as an installed app
+- Installed from the GitHub Pages address, the game now has its own app identity, so it can no longer be mixed up with another app installed from the same address.
+- If you installed it from there before, install it once more. The website version and the APK are not affected.
+
 ## What's new in v7.38.1 – other apps keep their offline copies
 - An update now removes only the game's own old files; until now it also removed the stored copies of the other apps at the same address.
 - The icon installed from the GitHub Pages address opens the game too.
