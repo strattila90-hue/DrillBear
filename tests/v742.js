@@ -3,7 +3,7 @@
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),path=require('path'),vm=require('vm'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const mk=o=>{const g=boot(o);g.engineOn();const S=g.T.S;S.depth=0;S.x=0;S.st='idle';return g},W=mk().sb,F=W.FTL,FILM=W.FILM,FIN=FILM.FIN,fin=a=>[...a].every(Number.isFinite);
-const TAB={film:FILM,fin:FIN},SCN=['act_book','act_verne','act_myth','act_quake','act_idea','act_go','act_eye','act_fin'].map(f=>'render/film/'+f+'.js').concat('render/film/stage.js','render/film/pix.js','render/film/book3d.js');
+const TAB={film:FILM,fin:FIN},SCN=['act_book','act_verne','act_myth','act_quake','act_idea','act_go','act_eye','act_fin'].map(f=>'render/film/'+f+'.js').concat('render/film/stage.js','render/film/pix.js','render/film/wyrm.js','render/film/book3d.js');
 group('Z158) v7.42: mozifilm, zárófilm, könyv');
 t('kameraút: a kulcsoknál pontos, köztük a nagyítás egyirányú; NaN, negatív és túl késő időpontban is véges',()=>{const T=[0,10,20,400,0,2,30,60,100,1,4,30,60,100,0],o=[0,0,0];eq(F.track(T,0,o),[10,20,400]);eq([...F.track(T,2,o)].map(v=>+v.toFixed(6)),[30,60,100]);eq(F.track(T,99,o),[30,60,100]);eq(F.track(T,-5,o),[10,20,400]);eq(F.track(T,NaN,o),[10,20,400]);
  let p=401;for(let i=0;i<=40;i++){const z=F.track(T,i*.05,o)[2];ok(z<=p+1e-9,'i='+i);p=z}ok(fin(F.track([0,0,0,0,0,1,5,5,0,0],.5,o)),'0 látómező')});

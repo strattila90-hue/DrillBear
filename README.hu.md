@@ -104,15 +104,20 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
-## v7.42 – igazi film és szavak nélküli történet
-<p align="center"><img src="docs/film.jpg" alt="Kockák a szöveg nélküli bevezető filmből: a régi könyv, a tengeri szörny, a sárkányok, a földrengés, a gép építése, indítás, az első méterek" width="900"></p>
+## v7.43 – a kisfilm javításai
+<p align="center"><img src="docs/film.jpg" alt="Kockák a szöveg nélküli bevezető filmből: a régi könyv, a tengeri szörny, a földrengés, a Föld magja köré tekeredett sárkány, a gép építése, a fúrófej, indítás, az első méterek" width="900"></p>
 
+- **Pontos fizika és arányok a filmben.** Az ember és a gép mindenhol azonos léptékű, a fúrófej forog, a tárgyak szabadeséssel hullanak. A rengés P- és S-hulláma a Föld mért sebességeivel terjed, a legmélyebb fúrás (12,262 km) méretarányos, a csontváz pedig csak üledékes kőzetben fordul elő.
+- **Sárkány a Föld mélyén**: a rengéshullámok, ahogy átfutnak a bolygón, egy mag köré tekeredett, pikkelyes sárkányt világítanak meg: karma, foga és izzó szeme van.
+- **Az ember mozdulatai**: megfordul, lendülő karral fut a géphez, és fogást váltva mászik fel a létrán. Fekvő képernyőn is végig a képen marad.
+- A felkelő nap ragyog, a rajzoló kéznek pedig rendes hüvelykujja és csuklója van.
+
+## v7.42 – igazi film és szavak nélküli történet
 - **Új bevezető film** (80 másodperc, feliratok nélkül): egy régi könyv lámpafénynél, Verne krátere és gombaerdeje, sárkányok és a földet rázó óriásharcsa, a földrengés, és hogy milyen keveset tudunk a mélyről – aztán az álom, a terv, a gép, és a merülés ahhoz, ami odalent vár.
 - **Saját zene és hangok**, amelyeket maga a játék szólaltat meg: nincs hangfájl, és a zene meg a hangok hangerejét követi. Bármikor kihagyható; a Beállításokból és a könyvből újranézhető.
 - **A könyv** a Tudás fülön: az utolsó lap addig rajzolódik ki, ameddig már lefúrtál, és mind a 11 réteghez egy megelevenedő metszet tartozik. Nincs szöveg, nincs felugró ablak; ha van új, egy pont jelzi a fülön. Régi mentéssel is azonnal működik.
 - **Ha eléred a Föld középpontját**, a könyvből rövid zárófilm indul.
 - Offline is megy, telefonon, táblagépen és gépen, és figyeli a készülék „kevesebb mozgás” beállítását.
-- **Pontos fizika és arányok a filmben.** Az ember és a gép mindenhol azonos léptékű, a fúrófej forog, a tárgyak szabadeséssel hullanak. A rengés P- és S-hulláma a Föld mért sebességeivel terjed, a legmélyebb fúrás (12,262 km) méretarányos, a csontváz pedig csak üledékes kőzetben fordul elő.
 
 ## v7.41 – főmenü fekvő telefonon és alacsony ablakban
 - Fekvő helyzetben a főmenü két oszlopos: balra a logó, jobbra a fúrófej a gombokkal. A gombok többé nem csúsznak egymásra.

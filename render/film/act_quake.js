@@ -73,19 +73,23 @@ A.needle=t=>{const u=P.u,w=P.w,H=P.h,cy=P.cy,nx=w*.6,v=170*u,sc=Math.min(1,H/u/2
  const k=F.ss(t,.2,1.1)*(G.calm?0:1);G.pix(1.06+.16*F.ss(t,0,1.2),F.n1(t*32)*9*k,F.n1(t*28+5)*9*k);G.fill('#000',F.ss(t,1.08,1.2))};
 // ---- a sötét Föld: a legmélyebb fúrásunk apró karcolás. Méretarányos: a 62 m-es toronytól a teljes gömbig nagyítunk ki, a fúrás végig 12,262 km ----
 // a két futásiidő-tábla egyszer, a film betöltésekor készül el (~50 kB)
-let TP=null,TS=null;A.warm=()=>{if(!TP){TP=Y.times(0);TS=Y.times(1)}};
+let TP=null,TS=null,WM=null;const WN=240;A.warm=()=>{if(!TP){TP=Y.times(0);TS=Y.times(1);WM=W.WYRM.mask(WN)}};
+// a sárkány fényereje (0–1) a Föld közepétől dx, dy távolságra (r: egy képpont a Föld sugarához mérve): négy minta átlaga
+const wyrm=(dx,dy,r)=>{let s=0;for(let j=0;j<4;j++){const X=((dx+(j&1?r:-r)*.5+1)*.5*WN)|0,V=((dy+(j&2?r:-r)*.5+1)*.5*WN)|0;if(X>=0&&V>=0&&X<WN&&V<WN)s+=WM[V*WN+X]}return s/1020};
 A.earth=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,e=F.ss(t,.35,1.75),EA=D.EARTH,K=EA.R/EA.TOWER*62/76,R0=Math.min(76*u,H*.385),R=R0*Math.pow(K,1-e),top=F.lerp(H*.52,P.cy-R0,F.ss(t,.35,1.9)),cy=top+R,z=Math.pow(K,-e),T=P.T,M=P.M;P.pal(0,L.ink,0);P.pal(1,L.fire,0);P.pal(3,L.night,0);
  P.gr(0,H,6,F.lerp(96,10,F.ss(t,.3,1)),3);for(let k=0;k<110;k++){const q=.6+.4*e;P.pt(cx+(h(k)-.5)*w*1.6*q,P.cy+(h(k+50)-.5)*H*1.5*q,90+150*h(k+9)*(.75+.25*Math.sin(t*3+k)),3)}
  // hullámok: a P- és az S-hullám együtt indul, a front alakja a mért sebességekből (core/film/phys.js); az S a folyékony külső magnál megáll
- A.warm();const TD=Y.at(TP,1,Math.PI)/2,x0=Math.max(0,Math.floor(cx-R-3*u)),x1=Math.min(w-1,Math.ceil(cx+R+3*u)),y0=Math.max(0,Math.floor(cy-R-3*u)),y1=Math.min(H-1,Math.ceil(cy+R+3*u));
+ A.warm();const glow=1-.45*F.ss(t,2.85,3.3),TD=Y.at(TP,1,Math.PI)/2,x0=Math.max(0,Math.floor(cx-R-3*u)),x1=Math.min(w-1,Math.ceil(cx+R+3*u)),y0=Math.max(0,Math.floor(cy-R-3*u)),y1=Math.min(H-1,Math.ceil(cy+R+3*u));
  for(let y=y0;y<=y1;y++)for(let x=x0,i=y*w+x0;x<=x1;x++,i++){const dx=x-cx,dy=y-cy,r=Math.sqrt(dx*dx+dy*dy),q=r/R;if(r>R+2.4*u)continue;if(r>R){T[i]=Math.max(T[i],120*(1-(r-R)/(2.4*u)));M[i]=3;continue}const de=(R-r)/u;if(de<1.5){T[i]=dx<0||e<.8?170:112;M[i]=3;continue}
   let v=20-13*q+P.G[i]*.05;if(e<1&&de<60)v+=Math.max(0,34-de*.8)*(1-e)+((((x*2+y)&7)===0)?6*(1-e):0);
-  if(e>.7){const an=Math.acos(F.cl((dx*.555-dy*.832)/Math.max(r,1e-6),-1,1)),f0=Y.at(TP,q,an)/TD,f1=q<EA.CMB/EA.R?1e9:Y.at(TS,q,an)/TD;for(let k=0;k<3;k++){const f=k===1?f1:f0,c=(t-(k===2?2.7:1.6))*(k===1?3:2.5),g=c-f,lm=k===1?2.6:1.3;if(g<0||g>lm)continue;if(g<.035)v+=170*Math.max(0,1.25-f*.5);else{const b=1-(g-.035)/(lm-.035);let s=0;
+  if(e>.7){const an=Math.acos(F.cl((dx*.555-dy*.832)/Math.max(r,1e-6),-1,1)),f0=Y.at(TP,q,an)/TD,f1=q<EA.CMB/EA.R?1e9:Y.at(TS,q,an)/TD;for(let k=0;k<3;k++){const f=k===1?f1:f0,c=(t-(k===2?2.7:1.6))*(k===1?3:2.5),g=c-f,lm=k===1?9:1.3;if(g<0||g>lm)continue;if(g<.035)v+=170*Math.max(0,1.25-f*.5);else{const b=k===1?glow*(1-.3*F.cl(g/1.6,0,1)):1-(g-.035)/(lm-.035);let s=0;
      if(k===0)s=(Math.abs(q-.546)<.018?1:0)+(Math.abs(q-.192)<.02?1:0)+(q<.546?.2:0)+(q<.192?.3:0);
-     else if(k===1){const a=Math.atan2(dy,dx)+.7,rr=.73+.06*Math.sin(a*3),th=.085*Math.sqrt(Math.max(0,1-Math.pow(a/2.9,2)));s=Math.abs(q-rr)<th?.9:(Math.abs(q-rr)<th+.045&&Math.sin(a*26)>.35?.8:0);if(a>2.5&&a<3.05&&Math.abs(q-rr)<.1)s=1}
+     else if(k===1)s=wyrm(dx/R,dy/R,1/R);
      else{const ey=Math.abs(dy/R)<.3*Math.pow(Math.max(0,1-Math.pow(dx/R/.62,2)),.8);s=ey?(q<.26?(Math.abs(dx/R)<.035+.02*(1-q)&&q<.24?.1:1):.45):0}
-     v+=s*[70,170,215][k]*b*Math.sqrt(b)}}}
+     v+=s*(k===0?70:k===1?235:215)*b*Math.sqrt(b)}}}
   T[i]=v;M[i]=v>70&&e>.7?1:0}
+ // a sárkány szeme felizzik, majd a mag nagy szeme veszi át a fényt
+ const wk=F.ss(t,2.4,2.5)*(1-F.ss(t,2.95,3.2))*(.88+.12*Math.sin(t*31));if(wk>0){const X=cx+W.WYRM.EX*R,V=cy+W.WYRM.EY*R;P.rad(X,V,17*u,14*u,95*wk);if(wk>.45){P.dsc(X,V,2.7*u,1.9*u,255,1);P.ln(X+.3*u,V-1.7*u,X-.1*u,V+1.7*u,.5*u,30,1)}}
  // fúrótorony és a karcolás
  if(z*62>.7){const s=62*u*z,b=top+1*u;P.limb(cx-.2*s,b,Math.max(.5,1.1*u*z),cx-.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);P.limb(cx+.2*s,b,Math.max(.5,1.1*u*z),cx+.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);for(let k=0;k<5;k++){const a=k/5,c=(k+1)/5;P.limb(cx-(.2-.17*a)*s,b-a*s,.6*u*z,cx+(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0);P.limb(cx+(.2-.17*a)*s,b-a*s,.6*u*z,cx-(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0)}P.dsc(cx,b-s,Math.max(1,2.2*u*z),Math.max(1,2.2*u*z),250,1);P.rad(cx,b-s*.5,34*u*z,44*u*z,60);P.bx(cx-.34*s,b-.12*s,cx-.2*s,b,12,3);P.bx(cx-.31*s,b-.08*s,cx-.27*s,b-.04*s,220,1)}
  P.limb(cx,top,Math.max(.5,1.2*u*z),cx,top+R*EA.HOLE/EA.R,Math.max(.5,1*u*z),240,1,0);P.dsc(cx,top,(1.4+.5*Math.sin(t*9))*u,(1.4+.5*Math.sin(t*9))*u,235,1);P.rad(cx,top,8*u,8*u,60);

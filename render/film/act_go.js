@@ -7,8 +7,10 @@ const grad=(S)=>cv(4,256,q=>{const g=q.createLinearGradient(0,0,0,256);for(let i
 let SK=null;const sky=()=>SK||(SK=[grad([0,'#12142e',.35,'#2c2550',.62,'#7a3c5c',.82,'#d9703f',1,'#ffc06a']),grad([0,'#2b4f8a',.4,'#6f8cb4',.7,'#e8b48a',.88,'#ffd59a',1,'#fff0c0'])]);
 // az ember mérete az udvaron: 1,75 m a gép léptékében (a képen 142 képpont magas)
 const MS=1.75*M.yard/142,GX=250,LX=381,RUNG=.3*M.yard;
-// felnyújtott kar hátulról: ingujj, alkar, kéz
-const arm=(x0,y0,x1,y1,m)=>{const q=G.x,ex=x0+m*9*MS,ey=(y0+y1)/2+4*MS,L=(a,b,c,d,w,k)=>{q.strokeStyle=k;q.lineWidth=w*MS;q.beginPath();q.moveTo(a,b);q.lineTo(c,d);q.stroke()};q.lineCap='square';L(x0,y0,ex,ey,13,'#14120e');L(ex,ey,x1,y1,11,'#14120e');L(x0,y0,ex,ey,9,'#6d6c45');L(ex,ey-3,x1,y1,6.5,'#dd9a6c');L(x1,y1,x1,y1-3,8,'#14120e');L(x1,y1,x1,y1-2,5,'#efb184')};
+// a háttal álló ember a saját képpontjaiban, a talpa az origó. Kar: a vállból a (hx, hy) kézig, a könyök kifelé hajlik (AU, AF: felkar, alkar hossza)
+const AU=22,AF=25,hang=d=>-86+Math.sqrt(2116-d*d),arm=(m,hx,hy)=>{const x0=m<0?-15:18,y0=-86,dx=hx-x0,dy=hy-y0,d=F.cl(Math.sqrt(dx*dx+dy*dy),4,AU+AF-.1),w=Math.atan2(dy,dx),g=w-m*(dy<0?-1:1)*Math.acos(F.cl((AU*AU+d*d-AF*AF)/(2*AU*d),-1,1)),ex=x0+AU*Math.cos(g),ey=y0+AU*Math.sin(g);G.rt('k6u',0,0,g-1.571,1,1,x0,y0);G.rt('k6f',0,0,Math.atan2(y0+d*Math.sin(w)-ey,x0+d*Math.cos(w)-ex)-1.571,1,1,ex,ey)};
+// a: dőlés, s: szélesség (megfordulásnál keskeny), b: a törzs emelkedése (a támaszkodó talp a földön marad), l, r: a két láb emelése (0–1), up: a karok a törzs mögött a létrát fogják
+const back=(X,V,a,s,b,l,r,up,lx,ly,rx,ry)=>{const x=G.x,A=D.AT.k6b,I=G.I[A[0]];if(!I)return;x.save();x.translate(X,V);x.rotate(a);x.scale(MS*s,MS);x.translate(0,-b);if(up){arm(-1,lx,ly);arm(1,rx,ry)}for(let k=0;k<2;k++){const i=k?23:3,w=k?25:20;x.drawImage(I,A[1]+i,A[2]+94,w,48,i-23,-45,w,(48+b)*(1-.3*(k?r:l)))}x.drawImage(I,A[1],A[2],51,99,-23,-139,51,99);if(!up){arm(-1,lx,ly);arm(1,rx,ry)}x.restore()};
 A.dawn=t=>{const x=G.x,S=sky(),d=F.ss(t,.6,4.2),sy=F.lerp(262,150,F.ss(t,1,4.4));G.view(C.dawn,t,.5*F.hit(t,.6,.12),0);
  x.drawImage(S[0],-40,-520,860,800);x.globalAlpha=d*.85;x.drawImage(S[1],-40,-520,860,800);x.globalAlpha=1;
  for(let k=0;k<40;k++){x.fillStyle='#fff';G.al((1-d*1.6)*(.3+.6*h(k)));x.fillRect(h(k+3)*782,-380+h(k+5)*430,2,2)}x.globalAlpha=1;
@@ -22,14 +24,13 @@ A.dawn=t=>{const x=G.x,S=sky(),d=F.ss(t,.6,4.2),sy=F.lerp(262,150,F.ss(t,1,4.4))
  // kéményfüst
  for(let j=0;j<2;j++)for(let k=0;k<9;k++){const p=((t*.34+k/9+j*.05)%1),q=j?417:305,s=k*3+j*41;G.puff(0,q+p*p*90+F.n1(s+t*.5)*10*p,(j?170:174)-p*170,9+17*p+4*h(s),p,.85*F.ss(t,.4,1.2))}
  // az ember: fejére húzza a sisakot, majd felmászik a létrán
- if(t<1.1){const k=F.hit(t,.6,.1);x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(GX+2,481,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1;G.rt('k6',214,480,0,MS*(1+.03*k),MS*(1-.045*k),GX-214,0);A.star(GX+17*MS,480-128*MS,13*MS,F.win(t,.6,.66,.7,.95))}
- else{// odakocog (2,7 m-t 1 mp alatt), majd fokonként mászik: 0,3 m-es fokok, kb. 3 fok másodpercenként
-  const u=F.seg(t,1.1,2.1),wk=u<1,st=F.seg(t,2.1,4.9)*8,f=st-Math.floor(st),n=Math.floor(st),od=n%2,X=F.lerp(GX,LX,F.lerp(u,F.sm(u),.5)),V=480-11*F.ss(t,2,2.15)-(n+F.sm(f))*RUNG-(wk?Math.abs(Math.sin(u*9.42))*3:0),r=od?1-F.sm(f):F.sm(f),up=wk?0:1,q=k=>k*MS;
-  if(wk){x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(X,481,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1}
-  if(up){arm(X-q(14),V-q(72),X-q(15),V-q(122)-RUNG*(1-r)*.6,-1);arm(X+q(14),V-q(72),X+q(15),V-q(122)-RUNG*r*.6,1)}
-  G.rt('k6b',214,480,(wk?.06*Math.sin(u*9.42):(od?1:-1)*.04*Math.sin(f*3.14)),MS*.98,MS*.98,X-214,V-480);if(wk)for(let k=0;k<3;k++)G.puff(1,F.lerp(GX,LX,(k+.5)/3),480,7,F.seg(u,(k+.5)/3,(k+.5)/3+.5),.4)}
- // sugarak
- x.save();x.globalCompositeOperation='lighter';x.translate(470,sy);for(let k=0;k<9;k++){x.save();x.rotate(k*.698+t*.05);G.al(.10*d*(.6+.4*h(k)));x.drawImage(G.gl[0],64,0,64,128,20,-26-20*h(k),620,52+40*h(k));x.restore()}x.restore();
+ if(t<1.1){const k=F.hit(t,.6,.1),tw=1-.5*F.ss(t,1.03,1.1);x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(GX+2,481,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1;G.rt('k6',214,480,0,MS*(1+.03*k)*tw,MS*(1-.045*k),GX-214,0);A.star(GX+17*MS,480-128*MS,13*MS,F.win(t,.6,.66,.7,.95))}
+ else{// megfordul, odakocog (2,7 m-t 1 mp alatt), majd fokonként mászik: 0,3 m-es fokok, kb. 3 fok másodpercenként
+  const u=F.seg(t,1.1,2.1),st=F.seg(t,2.1,4.9)*8,f=st-Math.floor(st),n=Math.floor(st),od=n%2,X=F.lerp(GX,LX,F.lerp(u,F.sm(u),.5)),V=480-11*F.ss(t,2,2.15)-(n+F.sm(f))*RUNG,r=od?1-F.sm(f):F.sm(f),sw=Math.sin(u*12.566);
+  if(u<1){x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(X,480,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1;back(X,V+1,.035+.02*sw,.5+.5*F.ss(t,1.1,1.18),3*Math.abs(sw),Math.max(0,sw)*.5,Math.max(0,-sw)*.5,0,-20+9*sw,hang(-5+9*sw),23+9*sw,hang(5+9*sw));for(let k=0;k<4;k++)G.puff(1,F.lerp(GX,LX,(k+.5)/4),480,7,F.seg(u,(k+.5)/4,(k+.5)/4+.5),.4)}
+  else back(X,V,(od?1:-1)*.035*Math.sin(f*3.14),1,0,1-r,r,1,-28,-104-24*(1-r),31,-104-24*r)}
+ // sugarak a nap közepéből (ha a korong szélénél kezdődnének, a nap sötétebb lenne a környezeténél)
+ x.save();x.globalCompositeOperation='lighter';x.translate(470,sy);for(let k=0;k<9;k++){x.save();x.rotate(k*.698+t*.05);G.al(.10*d*(.6+.4*h(k)));x.drawImage(G.gl[0],64,0,64,128,0,-26-20*h(k),640,52+40*h(k));x.restore()}x.restore();G.glow(4,470,sy,58,58,.55+.35*d);
  G.fill('#fff0c8',.0);G.fill('#000',Math.max(1-F.ss(t,0,.3),F.ss(t,4.6,4.8)))};
 // ---- fülke ----
 const LP=[[561,76,1,0,17],[575,119,1,.3,17],[265,276,3,.6,20],[311,266,1,.9,20],[356,256,2,1.2,20]];
