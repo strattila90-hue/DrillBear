@@ -1,4 +1,4 @@
-/* DrillBear™ – a könyv (v7.41): képkártya a Tudás fül tetején és a teljes képernyős nyitott könyv (ui/screens/book.js). Réteg: screens. */
+/* DrillBear™ – a könyv (v7.42): képkártya a Tudás fül tetején és a teljes képernyős nyitott könyv (ui/screens/book.js). Réteg: screens. */
 @layer screens{
 .bookC{display:block;width:100%;max-width:620px;margin:0 auto 14px;padding:0;height:auto;min-height:0;aspect-ratio:1.92;overflow:hidden;background:#1d1009;border-color:var(--edge-bronze)}
 .bookC canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

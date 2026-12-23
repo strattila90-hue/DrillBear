@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm vászna és az átugrás gombja (v7.41, js/intro.js). Réteg: screens. A filmben nincs szöveg. */
+/* DrillBear™ – a kisfilm vászna és az átugrás gombja (v7.42, js/intro.js). Réteg: screens. A filmben nincs szöveg. */
 @layer screens{
 #introOv{position:fixed;inset:0;z-index:10000;background:#000;opacity:1;transition:opacity .55s ease;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #introOv.out{opacity:0;pointer-events:none}

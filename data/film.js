@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm adatai (v7.41): ütemterv, kameraút, képek, színek.
+/* DrillBear™ – a kisfilm adatai (v7.42): ütemterv, kameraút, képek, színek.
    Idő: ütésben (100 BPM, 1 ütés = 0,6 mp), a vágások ütemre esnek. A képek a tulajdonos nyolcképes forgatókönyvéből kivágott, kiegészített rétegek.
    Kameraút: [idő mp, közép x, közép y, látómező, átmenet] – P: álló kép (látómező = magasság), L: fekvő (látómező = szélesség), B: a háttér széle. */
 (function(W){

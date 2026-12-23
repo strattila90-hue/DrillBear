@@ -1,4 +1,4 @@
-/* DrillBear™ – a zárófilm (v7.41): a Föld közepén súlytalan minden, a nagy szem elalszik, elkészül az utolsó lap, a lámpa kialszik – és a falban még dobban valami.
+/* DrillBear™ – a zárófilm (v7.42): a Föld közepén súlytalan minden, a nagy szem elalszik, elkészül az utolsó lap, a lámpa kialszik – és a falban még dobban valami.
    A könyvből indul, amikor a gép elérte a középpontot (ui/screens/book.js). Ütemterv: FILM.FIN (data/film.js). */
 (function(W){
 'use strict';

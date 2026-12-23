@@ -1,4 +1,4 @@
-/* DrillBear™ – képpont-rajzoló a kisfilm és a könyv metszeteihez (v7.41).
+/* DrillBear™ – képpont-rajzoló a kisfilm és a könyv metszeteihez (v7.42).
    Kis felbontású tónuskép (0–255) négy színsorral; a kirajzolás a szomszédos színek közt sűrűségrajzzal (dither) vált, mint egy régi nyomat.
    Minden puffer egyszer foglalódik; rajzolás közben nem jön létre objektum. DOM nélkül is működik (tesztelhető). */
 (function(W){

@@ -32,7 +32,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
-## What's new in v7.41 – a real film, and a story without a word
+## What's new in v7.42 – a real film, and a story without a word
 <p align="center"><img src="docs/film.jpg" alt="Stills from the wordless intro film: the old book, the sea monster, the dragons, the earthquake, building the machine, START ENGINE, the first metres" width="900"></p>
 
 - **New intro film** (80 seconds, no captions): an old book by lamplight, Verne's crater and mushroom forest, dragons and the giant catfish that shakes the ground, the earthquake, how little we really know – then the dream, the plan, the machine, and the dive to what is waiting down there.
@@ -40,6 +40,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **The book** on the Knowledge tab: the last page draws itself as deep as you have drilled, with a living engraving for each of the 11 layers. No text, no pop-ups; a dot on the tab shows when there is something new. Works at once with old saves.
 - **Reach the centre of the Earth** and the book opens into a short closing film.
 - Works offline, on phone, tablet and desktop, and respects the device's reduced-motion setting.
+
+## What's new in v7.41 – main menu in landscape and in low windows
+- In landscape the main menu has two columns: the logo on the left, the drill bit with its buttons on the right. The buttons no longer overlap.
+- On a phone held sideways, the "Rotate your phone" request now appears only during play and no longer covers the menu.
+- Fixed: in translated languages some labels showed raw code (such as `{i:…}`) in place of an icon.
 
 ## What's new in v7.40 – change over into a parallel tunnel with a tap
 - Drilling alongside an existing tunnel or shaft, **tap that tunnel ahead of the machine**: it drills an S-curve across, ends up straight in the other tunnel facing the same way, and stops at the point you tapped.

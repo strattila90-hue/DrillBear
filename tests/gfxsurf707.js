@@ -176,7 +176,7 @@ t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az
  eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
  ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');
  const inst=()=>{let pr;ev.install({waitUntil:p=>pr=p});return pr};
- let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,5);eq(added[0],ctx.__A);eq(added[1],ctx.__G);eq(added[2],ctx.__L);eq(added[3],ctx.__R);eq(added[4],ctx.__S,'v7.41: a kisfilm képei a végén');
+ let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,5);eq(added[0],ctx.__A);eq(added[1],ctx.__G);eq(added[2],ctx.__L);eq(added[3],ctx.__R);eq(added[4],ctx.__S,'v7.42: a kisfilm képei a végén');
  fail=true;added.length=0;r=inst();ok(!r.e,'kép-hiba mellett is sikeres telepítés');eq(added.length,5,'egy kép-lista hibája után a következő lista is sorra kerül')});
 t('offline előtöltés (v7.04, tulajdonosi döntés): a GREST_PRE a világ, a gép, a részecske-atlasz és a felszín képei (a depó-listán kívül); a három lista együtt pontosan a teljes assets/gfx/ mappa, ismétlés nélkül',()=>{
  const vm=require('vm'),sw=rd('sw.js'),sb=boot().sb,ctx={self:{addEventListener(){}},clients:{},caches:{}};vm.runInNewContext(sw+';this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;',ctx);

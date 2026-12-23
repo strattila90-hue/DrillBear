@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm hangszerei és zörejei (v7.41): minden hang helyben szintetizált, nincs hangfájl.
+/* DrillBear™ – a kisfilm hangszerei és zörejei (v7.42): minden hang helyben szintetizált, nincs hangfájl.
    I[név](c, o, t, n, d, v, x): c hangkörnyezet, o kimenet, t kezdet (mp), n MIDI-hang vagy paraméter, d hossz (mp), v erő 0–1, x egyéb. */
 (function(W){
 'use strict';

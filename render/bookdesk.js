@@ -1,4 +1,4 @@
-/* DrillBear™ – a nyitott könyv az asztalon (v7.41): deszkák, lámpafény, bőrkötés, lapok, a metszet kerete.
+/* DrillBear™ – a nyitott könyv az asztalon (v7.42): deszkák, lámpafény, bőrkötés, lapok, a metszet kerete.
    Álló képen egy magas lap (fent a metszet, alatta a Föld szelete), fekvőn két lap egymás mellett. Nyitáskor egyszer rajzolódik ki, háttérvászonra. */
 (function(W){
 'use strict';

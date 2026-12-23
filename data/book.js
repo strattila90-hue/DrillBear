@@ -1,4 +1,4 @@
-/* DrillBear™ – a könyv utolsó lapja (v7.41): adatok. Az üres lap fúrás közben rajzolódik ki: rétegenként egy legenda.
+/* DrillBear™ – a könyv utolsó lapja (v7.42): adatok. Az üres lap fúrás közben rajzolódik ki: rétegenként egy legenda.
    WT: a rétegek rajzolt vastagsága (nem arányos, hogy a vékony kéreg is látszódjon) – a data/catalog.js LY sorrendjében.
    LEG: a réteg metszete (render/film/, render/bookscenes.js jelenete), WIN: a jelenet oda-vissza lejátszott szakasza [tól, ig mp, sebesség].
    DOO: kézi rajzok −50…50 egységben: [mód, x,y, x,y, …]; mód: 0 nyitott lágy vonal, 1 zárt lágy forma, 2 szögletes vonal, 3 kitöltött zárt forma. */

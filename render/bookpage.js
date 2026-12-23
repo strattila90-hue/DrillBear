@@ -1,4 +1,4 @@
-/* DrillBear™ – a könyv utolsó lapja (v7.41): a Föld szelete a felszíntől a középpontig, ceruzával és vízfestékkel.
+/* DrillBear™ – a könyv utolsó lapja (v7.42): a Föld szelete a felszíntől a középpontig, ceruzával és vízfestékkel.
    Annyi látszik belőle, amilyen mélyre a gép már lejutott; alatta üres papír. Csak rajzol, a játékállásból a mélységet kapja (m).
    A lap egyszer készül el egy háttérvászonra (nyitáskor, új rétegnél), a képkockák csak másolják. */
 (function(W){

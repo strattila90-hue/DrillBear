@@ -334,4 +334,16 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 .m3tm{position:absolute;left:79.5%;top:24%;font:700 calc(var(--u)*3.4)/1 var(--font-display);color:#f0d9a8;text-shadow:0 1px 2px #000}
 /* alacsony képernyő (és asztali ablak): kisebb logó és keskenyebb közök, hogy a bányász és a feliratok is elférjenek */
 @container (min-aspect-ratio:1/2){#mm.v3 .m3lo{width:74%;margin-inline:auto}#mm.v3 .m3plq{margin-top:0}#mm.v3 .m3dz{margin-top:0}#mm.v3 .m3go .t{font-size:calc(var(--d)*7.4)}#mm.v3 .m3go .s{line-height:1.02}#mm.v3 .m3go .m3gi{gap:0;height:calc(var(--d)*16.4)}#mm.v3 .m3f{margin-top:calc(var(--u)*1.9)}#mm.v3 .m3b{gap:0!important;line-height:1}#mm.v3 .m3b>span{line-height:.96}}
+/* v7.41: alacsony, széles ablak (számítógépen): két oszlop – balra a fejléc, a logó és a lábléc, jobbra a fúrófej a gombokkal teljes magasságban;
+   egymás alatt a gombsorok a legkisebb gombmagasság miatt egymásra csúsznának */
+@media (max-height:640px) and (min-aspect-ratio:5/4){
+ .m3{width:min(100%,960px)}
+ #mm.v3 .m3s{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--u)*4);padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--u)*2.6)}
+ #mm.v3 .m3t{margin:0;align-self:center}
+ #mm.v3 .m3lo{width:100%;margin-inline:0}
+ #mm.v3 .m3plq{margin-top:calc(var(--u)*2)}
+ #mm.v3 .m3f{margin-top:0;justify-content:center}
+ #mm.v3 .m3dz{grid-area:1/2/4/3;margin:0}
+ #mm.v3 .m3go .s{font-size:max(9.5px,calc(var(--d)*3.1))}
+}
 #mm.v3 .m3b{min-height:0}

@@ -869,7 +869,7 @@ require('./ds01')({group,t,eq,near,ok,boot});
 require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});require('./grid712')({group,t,eq,near,ok,boot});require('./v713')({group,t,eq,near,ok,boot});require('./v714')({group,t,eq,near,ok,boot});require('./v715')({group,t,eq,near,ok,boot});require('./v716')({group,t,eq,near,ok,boot});require('./snow716')({group,t,eq,near,ok,boot});require('./ui716')({group,t,eq,near,ok,boot});require('./dbg716')({group,t,eq,near,ok,boot});require('./surf716')({group,t,eq,near,ok,boot});require('./rel716')({group,t,eq,near,ok,boot});require('./mach716')({group,t,eq,near,ok,boot});require('./scene717')({group,t,eq,near,ok,boot});require('./v718')({group,t,eq,near,ok,boot});
 require('./i18n732')({group,t,eq,ok,boot});require('./play732')({group,t,eq,near,ok,boot});
 require('./sci733')({group,t,eq,near,ok,boot});require('./v738')({group,t,eq,near,ok,boot});
-require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});
+require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});

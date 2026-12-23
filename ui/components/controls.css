@@ -38,9 +38,9 @@ body.cin #sh{display:none!important}
 body.cin #sh{display:none!important}
 img{-webkit-user-drag:none;user-drag:none}
 .mrow{display:grid;grid-template-columns:34% 1fr auto;align-items:center;gap:7px;font-size:12.5px}
-/* v5.18 – telefon fekvő helyzetben a kezelőpult elfoglalná a képernyőt: forgatási kérés (a játék álló nézetre készült) */
+/* v5.18 – telefon fekvő helyzetben a kezelőpult elfoglalná a képernyőt: forgatási kérés (a játék álló nézetre készült); v7.41: a nyitott menüt nem takarja el */
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
- body::after{content:"Fordítsd álló helyzetbe a telefont\A Rotate your phone to portrait";white-space:pre-line;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0806;color:#f0e6d2;font:700 20px/1.6 var(--ui-font)}
+ body:not([data-mm="1"])::after{content:"Fordítsd álló helyzetbe a telefont\A Rotate your phone to portrait";white-space:pre-line;position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0806;color:#f0e6d2;font:700 20px/1.6 var(--ui-font)}
 }
 .b,.mb{transition:transform .09s ease,filter .09s ease}
 .b:active:not(:disabled),.mb:active{transform:scale(.96);filter:brightness(.9)}

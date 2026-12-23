@@ -1,4 +1,4 @@
-/* DrillBear™ – a könyv további metszetei (v7.41): világfa, eltemetett óriás, a hegy kovácsa. A többi jelenet a kisfilmből való (render/film/).
+/* DrillBear™ – a könyv további metszetei (v7.42): világfa, eltemetett óriás, a hegy kovácsa. A többi jelenet a kisfilmből való (render/film/).
    Körbeforgó, szöveg nélküli képek; csak az időből számolódnak. */
 (function(W){
 'use strict';

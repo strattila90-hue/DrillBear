@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm színpada (v7.41): képek betöltése, kamera, rétegek, fények, por, füst, sávok.
+/* DrillBear™ – a kisfilm színpada (v7.42): képek betöltése, kamera, rétegek, fények, por, füst, sávok.
    Csak rajzol; minden érték a film idejéből számolódik. Rajzolás közben nem hoz létre objektumot. */
 (function(W){
 'use strict';
