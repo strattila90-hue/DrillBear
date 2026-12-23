@@ -8,7 +8,7 @@ const shade=(x,y,rx,ry,a)=>{const q=G.x;q.fillStyle='#000';G.al(a);q.beginPath()
 const star=(x,y,r,a)=>{if(a<=0)return;const q=G.x;q.globalCompositeOperation='lighter';G.al(a);q.fillStyle='#fff6d8';q.beginPath();q.moveTo(x,y-r);q.lineTo(x+r*.09,y-r*.09);q.lineTo(x+r,y);q.lineTo(x+r*.09,y+r*.09);q.lineTo(x,y+r);q.lineTo(x-r*.09,y+r*.09);q.lineTo(x-r,y);q.lineTo(x-r*.09,y-r*.09);q.fill();G.nor();G.glow(0,x,y,r*.7,r*.7,a*.8)};
 A.star=star;
 A.dream=t=>{const x=G.x,g=F.ss(t,1.1,2.6),k=F.back(F.seg(t,1.25,2.5)),bob=Math.sin(t*1.6)*4;G.view(C.dream,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;
- shade(270+px,502,112,12,.34);G.sp('br',px*.6,0);G.rt('m3',250,500,0,1,1+.004*Math.sin(t*2),px,0);A.face(0,[278+px,212.5,6.5,9],[298+px,210,7.5,9],t,.55);
+ shade(270+px,502,112,12,.34);G.sp('br',px*.6,0);const sy=1+.004*Math.sin(t*2),ey=A.lids('m3',t,.55);G.rt('m3',250,500,0,1,sy,px,0);if(ey)G.rt(ey,250,500,0,1,sy,px,0);
  G.fill('#04060c',.26*g);
  // az üres lapról felszálló fényszemek földgömbbé állnak össze
  x.globalCompositeOperation='lighter';for(let i=0;i<90;i++){const q=i*2.17,p=F.seg(t,.25+h(q)*1.1,1.5+h(q)*1.3);if(p<=0||p>=1)continue;const e=F.sm(p),a=h(q+1)*6.28+p*5,r=(1-e)*(40+80*h(q+2))+96*e*(.5+.5*h(q+3)),X=F.lerp(404,482.5,e)+Math.cos(a)*r*(.4+.6*e),Y=F.lerp(520,140,e)+Math.sin(a)*r*(.25+.75*e),s=1.6+2.6*h(q+4);G.al(Math.sin(p*3.14)*.95);x.fillStyle=i%3?'#ffd98a':'#bfe6ff';x.fillRect(X,Y,s,s)}G.nor();
@@ -16,7 +16,7 @@ A.dream=t=>{const x=G.x,g=F.ss(t,1.1,2.6),k=F.back(F.seg(t,1.25,2.5)),bob=Math.s
   const p=.6+.4*Math.sin(t*5.24);G.glow(1,486,138+bob,60,64,.6*g*p);G.glow(0,486,138+bob,28,30,.75*g*p);star(452,82+bob,30,F.win(t,2.7,2.85,2.9,3.4))}
  // a látomás fénye az arcon
  G.glow(1,306+px,214,74,84,.34*g);G.glow(0,300+px,330,90,120,.14*g);G.dust(40,170,-40,600,440,t+9,2,.6,7);G.fill('#000',1-F.ss(t,0,.3))};
-A.smile=t=>{const x=G.x;G.view(C.smile,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;shade(288+px,498,118,12,.34);G.sp('br',px*.6,0);G.sp('hl',px*.6,0);G.sp('m4',px,0);A.face(0,[274+px,162,9,8.5],[302+px,160,9,9],t,.24);
+A.smile=t=>{const x=G.x;G.view(C.smile,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;shade(288+px,498,118,12,.34);G.sp('br',px*.6,0);G.sp('hl',px*.6,0);G.sp('m4',px,0);const ey=A.lids('m4',t,.24);if(ey)G.sp(ey,px,0);
  const s=F.win(t,.55,.68,.72,1.1);star(307+px,164,13,s);G.glow(1,330+px,300,150,110,.36);G.glow(0,300+px,180,90,90,.12+.2*s);G.dust(34,170,-40,600,440,t+3,2,.6,9)};
 // ---- tervrajz: a vonalak a fúró hegyétől rajzolódnak ki ----
 const BX=112,BY=94,BW=560,BH=316;let ln=null;

@@ -20,6 +20,8 @@ A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13
  G.view(C.quake,t,s,0);G.im('ws',0,-372);G.im('wu',150,-372);
  // repedés a vakolaton
  const p=F.ss(t,.75,1.7);if(p>0){x.strokeStyle='rgba(196,160,112,.35)';crack(p,2.2,5);x.strokeStyle='#120a07';crack(p,0,6)}
+ // téglatörmelék a gerendáról: a fal előtt, de az ember mögött hullik, hogy semmi ne kerüljön az arca elé
+ x.fillStyle='#4a2a1e';for(let k=0;k<22;k++){const T=.5+.4*h(k+70),u=t-.05-h(k+71)*.6;if(u<0)continue;const c=Math.floor(u/T),p=u/T-c,z=k*3+c*7,X=165+480*h(z),r=3+7*h(z+1);x.fillRect(X,60+p*p*430,r*1.4,r)}
  const bj=F.n1(t*29)*3.4;G.rt('br',465,490,bj*.012,1,1,bj*.6,0);
  // sisak: legurul a hordóról
  {const q=F.seg(t,.35,1),r=F.seg(t,1,1.7),up=t<.35?0:1,hx=F.lerp(0,20,q)+r*16,hy=-60*Math.sin(Math.min(1,q*1.9)*3.1416)*(q<.53?1:0)+F.in3(F.seg(q,.3,1))*226-Math.abs(Math.sin(r*6.283))*22*(1-r);HL[0]=(q*5+r*1.283)*up+bj*.02*(1-up);HL[1]=hx+(up?0:bj);HL[2]=hy-(up?0:Math.abs(bj))}
@@ -29,9 +31,8 @@ A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13
  // kilengő lámpa és fénykúpja
  x.save();x.translate(398,-318);x.rotate(an);x.globalCompositeOperation='lighter';G.al(.3*pw);x.drawImage(G.gl[1],0,0,128,128,-260,100,520,980);G.al(.3*pw);x.drawImage(G.gl[0],0,0,128,128,-140,60,280,700);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#17181a';x.fillRect(-1.6,0,3.2,130);x.drawImage(G.I.fa,D.AT.lamp[1],D.AT.lamp[2],88,52,-44,128,88,52);x.restore();
  const lx=398-Math.sin(an)*170,ly=-318+Math.cos(an)*172;G.glow(0,lx,ly,60,44,.9*pw);
- // hulló por és téglatörmelék a gerendáról
+ // hulló por a gerendáról
  for(let k=0;k<34;k++){const q=k*2.7,T=.55+.5*h(q),u=t-h(q+1)*.5;if(u<0)continue;const c=Math.floor(u/T),p=u/T-c,z=q+c*5.3,X=170+470*h(z);G.puff(k%3?0:1,X+F.n1(z+p*2)*12,70+p*p*(330+90*h(z+2)),12+26*h(z+3),p,k%3?.3:.7)}
- x.fillStyle='#4a2a1e';for(let k=0;k<22;k++){const T=.5+.4*h(k+70),u=t-.05-h(k+71)*.6;if(u<0)continue;const c=Math.floor(u/T),p=u/T-c,z=k*3+c*7,X=165+480*h(z),r=3+7*h(z+1);x.fillRect(X,60+p*p*430,r*1.4,r)}
  G.fill('#04060c',F.cl(.56-.4*pw+(t<.09?.4:0),0,.9));G.fill('#fff3cf',G.calm?0:.6*F.hit(t,0,.06))};
 // ---- város éjjel: végigfut alatta a hasadék ----
 let sx0=0,tl=0,gy=0,dy=0;const pt=(x,y)=>P.L(x+(gy-y)*tl,y+dy);
