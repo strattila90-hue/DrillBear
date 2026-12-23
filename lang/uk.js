@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"Навантаження {0}% – {i:check} гаразд",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Навантаження {0}% – {i:warn} головка розжарена, повільне буріння",
 "Place a probe (with the machine's arm)":"Встановити зонд (маніпулятором машини)",
-"Book":"Книга"
+"Book":"Книга",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"{0} виявлено ({1}): глибина {2} м, оцінений запас {3}.",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"Сейсмічна аномалія ({0}): імовірний газовий поклад на глибині ~{1} м.",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"Сейсмічна аномалія ({0}): імовірний нафтовий поклад на глибині ~{1} м.",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"Підозріла структура: глибина ~{0} м, {1} м праворуч – пробурися туди або візьми лабораторну пробу!",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Підозріла структура: глибина ~{0} м, {1} м ліворуч – пробурися туди або візьми лабораторну пробу!",
+"{0} m deep ({1} m thick)":"глибина {0} м (товщина {1} м)",
+"lab sample":"лабораторна проба",
+"sensor {0}":"датчик {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

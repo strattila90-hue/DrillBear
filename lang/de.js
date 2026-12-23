@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"Last {0}% – {i:check} in Ordnung",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Last {0}% – {i:warn} der Bohrkopf glüht, langsames Bohren",
 "Place a probe (with the machine's arm)":"Sonde setzen (mit dem Arm der Maschine)",
-"Book":"Buch"
+"Book":"Buch",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"{0} gefunden ({1}): {2} m tief, geschätzter Vorrat {3}.",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"Seismische Anomalie ({0}): vermutetes Gaslager in ~{1} m Tiefe.",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"Seismische Anomalie ({0}): vermutetes Öllager in ~{1} m Tiefe.",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"Verdächtige Struktur: in ~{0} m Tiefe, {1} m nach rechts – bohre dorthin oder nimm eine Laborprobe!",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Verdächtige Struktur: in ~{0} m Tiefe, {1} m nach links – bohre dorthin oder nimm eine Laborprobe!",
+"{0} m deep ({1} m thick)":"{0} m tief ({1} m mächtig)",
+"lab sample":"Laborprobe",
+"sensor {0}":"Sensor {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

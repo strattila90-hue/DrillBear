@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"भार {0}% – {i:check} ठीक है",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"भार {0}% – {i:warn} हेड लाल गरम है, ड्रिलिंग धीमी",
 "Place a probe (with the machine's arm)":"प्रोब लगाओ (मशीन की भुजा से)",
-"Book":"किताब"
+"Book":"किताब",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"{0} मिला ({1}): {2} मी गहराई पर, अनुमानित भंडार {3}।",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"भूकंपीय विसंगति ({0}): ~{1} मी गहराई पर संभावित गैस भंडार।",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"भूकंपीय विसंगति ({0}): ~{1} मी गहराई पर संभावित तेल भंडार।",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"संदिग्ध संरचना: ~{0} मी गहराई पर, {1} मी दाईं ओर – वहाँ खुदाई करें या लैब नमूना लें!",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"संदिग्ध संरचना: ~{0} मी गहराई पर, {1} मी बाईं ओर – वहाँ खुदाई करें या लैब नमूना लें!",
+"{0} m deep ({1} m thick)":"{0} मी गहराई ({1} मी मोटाई)",
+"lab sample":"लैब नमूना",
+"sensor {0}":"सेंसर {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -12,7 +12,7 @@ function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+
 // az oldalon fut: a pillanatnyi képernyő hibái
 function audit(){const R=[],W=innerWidth,H=innerHeight,HUN=typeof I18N!=='undefined'&&I18N.lang!=='hu',
   // nyitott ablak vagy menü esetén csak azt nézi; a szándékos fedőlapok (részletlap, bemutató, üzenet) nem számítanak takarásnak
-  OV='#natDlg,#lngM,.lngPop,#tutBox,#sh,#m3w,#almP,#sciMap,#toast,#wrnB,#lecBox,#relCard,#upM',ROOT=['#introSkip','#natDlg','#lngM','#m3w','#mm','#upM','#sciMap','#knc'].map(q=>document.querySelector(q)).find(e=>e&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}))&&e.getBoundingClientRect().height>20)||document.body,
+  OV='#natDlg,#lngM,.lngPop,#tutBox,#sh,#m3w,#almP,#sciMap,#toast,#wrnB,#lecBox,#relCard,#upM',ROOT=['#introSkip','#bookOv','#natDlg','#lngM','#m3w','#mm','#upM','#sciMap','#knc'].map(q=>document.querySelector(q)).find(e=>e&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}))&&e.getBoundingClientRect().height>20)||document.body,
   nm=e=>{let s=e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).filter(c=>!/^du-/.test(c)||e.className.split(' ').length<3).slice(0,2).join('.'):'');return s},
   path=e=>{const p=[];for(let n=e;n&&n!==document.body&&p.length<4;n=n.parentElement){p.unshift(nm(n));if(n.id)break}return p.join('>')};
  const vis=e=>{if(e.checkVisibility&&!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>2&&r.bottom>2&&r.left<W-2&&r.top<H-2};
@@ -48,9 +48,11 @@ function audit(){const R=[],W=innerWidth,H=innerHeight,HUN=typeof I18N!=='undefi
   await look();
   // egy bejátszott, közepes állás: minden képernyőn legyen mit nézni
   const boost=()=>p.evaluate(()=>{try{S.cash=5e8;S.max=Math.max(S.max,4000);GEO.ens().lab.lv=3;GEO.ens().sz.lv=2;SMAP.st().own=1}catch(e){}}).catch(()=>{});
+  // a könyv különböző állapotai: kevés, sok és minden réteg
+  const deep=q=>p.evaluate(d=>{try{S.max=d;S.bk=0}catch(e){}},[90,2.5e6,6371e3][q*3|0]).catch(()=>{});
   let step=0;while(Date.now()<until){step++;const u=r();
    try{
-    if(step%28===1){await boost();const m=r()*6|0;await p.evaluate(q=>{const m=document.getElementById('mm');if(m&&window.MM&&MM.close)MM.close();else if(m)m.remove();tab=q;view()},m);if(m===0)await p.evaluate(q=>{S.depth=q<.4?0:q*4000;S.max=Math.max(S.max,S.depth);S.x=q<.4?[-35,-19,18,33][q*10|0]:5;S.tr=q<.4?[]:[['D',S.depth]];S.st='idle';S.set.insMini=q*10%1<.5},r());await p.waitForTimeout(500);await look()}
+    if(step%28===1){await boost();const m=r()*6|0;await p.evaluate(q=>{if(window.INTRO&&INTRO.on)INTRO.end();if(window.BOOK&&BOOK.on)BOOK.close();const m=document.getElementById('mm');if(m&&window.MM&&MM.close)MM.close();else if(m)m.remove();tab=q;view()},m);if(m===4)await deep(r());if(m===0)await p.evaluate(q=>{S.depth=q<.4?0:q*4000;S.max=Math.max(S.max,S.depth);S.x=q<.4?[-35,-19,18,33][q*10|0]:5;S.tr=q<.4?[]:[['D',S.depth]];S.st='idle';S.set.insMini=q*10%1<.5},r());await p.waitForTimeout(500);await look()}
     // többnyire látható gombra, néha vaktában
     const P=u<.8?await p.evaluate(q=>{const L=[...document.querySelectorAll('button,[role=button],summary,select,input[type=range],.tl,.card,canvas')].filter(e=>{const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0});const e=L[q*L.length|0];if(!e)return null;const r=e.getBoundingClientRect();return[Math.min(innerWidth-2,Math.max(1,r.left+r.width*.5)),Math.min(innerHeight-2,Math.max(1,r.top+r.height*.5))]},r()):[r()*w,r()*h];
     if(P){if(u<.06){await p.mouse.move(P[0],P[1]);await p.mouse.down();await p.mouse.move(P[0]+(r()-.5)*200,P[1]+(r()-.5)*200,{steps:4});await p.mouse.up()}else await p.mouse.click(P[0],P[1],{delay:u<.1?500:20});taps++}

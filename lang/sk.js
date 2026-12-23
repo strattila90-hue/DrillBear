@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"Zaťaženie {0}% – {i:check} v poriadku",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Zaťaženie {0}% – {i:warn} hlava žeravie, pomalé vŕtanie",
 "Place a probe (with the machine's arm)":"Umiestniť sondu (ramenom stroja)",
-"Book":"Kniha"
+"Book":"Kniha",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"{0} objavené ({1}): {2} m hlboko, odhadovaná zásoba {3}.",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"Seizmická anomália ({0}): pravdepodobné ložisko plynu ~{1} m hlboko.",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"Seizmická anomália ({0}): pravdepodobné ložisko ropy ~{1} m hlboko.",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"Podozrivá štruktúra: ~{0} m hlboko, {1} m doprava – navŕtaj ju alebo odober laboratórnu vzorku!",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Podozrivá štruktúra: ~{0} m hlboko, {1} m doľava – navŕtaj ju alebo odober laboratórnu vzorku!",
+"{0} m deep ({1} m thick)":"{0} m hlboko (hrúbka {1} m)",
+"lab sample":"laboratórna vzorka",
+"sensor {0}":"senzor {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

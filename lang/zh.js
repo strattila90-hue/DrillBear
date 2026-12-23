@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"负荷 {0}% – {i:check} 正常",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"负荷 {0}% – {i:warn} 钻头发红，钻进缓慢",
 "Place a probe (with the machine's arm)":"放置探头（用机械臂）",
-"Book":"书"
+"Book":"书",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"发现{0}（{1}）：深 {2} 米，估计储量 {3}。",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"地震异常（{0}）：疑似气藏，深约 {1} 米。",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"地震异常（{0}）：疑似油藏，深约 {1} 米。",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"可疑构造：深约 {0} 米，右侧 {1} 米处——钻过去或采集实验室样本！",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"可疑构造：深约 {0} 米，左侧 {1} 米处——钻过去或采集实验室样本！",
+"{0} m deep ({1} m thick)":"深 {0} 米（厚 {1} 米）",
+"lab sample":"实验室样本",
+"sensor {0}":"传感器 {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

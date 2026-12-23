@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"الحمل {0}% – {i:check} على ما يرام",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"الحمل {0}% – {i:warn} رأس الحفر متوهج، الحفر بطيء",
 "Place a probe (with the machine's arm)":"ضع مجسّاً (بذراع الآلة)",
-"Book":"كتاب"
+"Book":"كتاب",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"اكتُشف {0} ({1}): على عمق {2} م، والاحتياطي المقدّر {3}.",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"شذوذ زلزالي ({0}): مكمن غاز محتمل على عمق ~{1} م.",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"شذوذ زلزالي ({0}): مكمن نفط محتمل على عمق ~{1} م.",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"بنية مشبوهة: على عمق ~{0} م، على بُعد {1} م إلى اليمين – احفر إليها أو خذ عينة مختبر!",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"بنية مشبوهة: على عمق ~{0} م، على بُعد {1} م إلى اليسار – احفر إليها أو خذ عينة مختبر!",
+"{0} m deep ({1} m thick)":"على عمق {0} م (بسماكة {1} م)",
+"lab sample":"عينة مختبر",
+"sensor {0}":"مستشعر {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);

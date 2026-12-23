@@ -2390,6 +2390,14 @@ W.I18N_PACK={
 "Load {0}% – {i:check} all right":"負荷 {0}% – {i:check} 正常",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"負荷 {0}% – {i:warn} ヘッドが赤熱、掘削が低速",
 "Place a probe (with the machine's arm)":"プローブを設置（機体のアームで）",
-"Book":"本"
+"Book":"本",
+"{0} found ({1}): {2} m deep, estimated reserve {3}.":"{0}を発見（{1}）：深さ{2} m、推定埋蔵量{3}。",
+"Seismic anomaly ({0}): suspected gas reservoir ~{1} m deep.":"地震波異常（{0}）：ガス貯留層の可能性、深さ約{1} m。",
+"Seismic anomaly ({0}): suspected oil reservoir ~{1} m deep.":"地震波異常（{0}）：油貯留層の可能性、深さ約{1} m。",
+"Suspicious structure: ~{0} m deep, {1} m to the right – drill there or take a lab sample!":"疑わしい構造：深さ約{0} m、右へ{1} m – そこまで掘るか、ラボ用サンプルを採取しよう！",
+"Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"疑わしい構造：深さ約{0} m、左へ{1} m – そこまで掘るか、ラボ用サンプルを採取しよう！",
+"{0} m deep ({1} m thick)":"深さ{0} m（厚さ{1} m）",
+"lab sample":"ラボ用サンプル",
+"sensor {0}":"センサー {0}"
 };
 })(typeof window!=='undefined'?window:globalThis);
