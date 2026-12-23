@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"Erneut versuchen",
 "reason:":"Grund:",
 "Too far – tap a block near the machine.":"Zu weit – tippe einen Block nahe der Maschine an.",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"Hier kein Wechsel möglich – tippe den Tunnel vor der Maschine an, wo er lang genug ist.",
+"Another cavity lies in the way – the machine cannot change over here.":"Ein anderer Hohlraum liegt im Weg – hier kann die Maschine nicht wechseln.",
 "Yard":"Hof",
 "Belt":"Band",
 "Loco":"Lok",

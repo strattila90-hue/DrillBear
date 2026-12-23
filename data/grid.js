@@ -15,6 +15,7 @@ W.GRIDDATA=Object.freeze({
  R_HALF_M:9,            // fél-U, 90° menet közben, m = 2 cella
  R_U_M:9,               // teljes U, 180° (két negyedív), m = 2 cella
  TAP_MAX_CELLS:14,      // koppintásos célzás legnagyobb távolsága a géptől (cella)
+ LANE_PAD_M:.8,         // v7.40: párhuzamos járatra koppintásnál ennyivel a járat falán kívül is a járat számít (m)
  TAP_MOVE_PX:9,         // ennél nagyobb ujjmozgás már húzás, nem koppintás (CSS px)
  TAP_MS:600,            // ennél hosszabb érintés nem koppintás (ms)
  EPS_M:.02,             // pozíció-tűrés a csomópontokon, m

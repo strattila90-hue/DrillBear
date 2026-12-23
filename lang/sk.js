@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"Skúsiť znova",
 "reason:":"dôvod:",
 "Too far – tap a block near the machine.":"Priďaleko – ťukni na blok pri stroji.",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"Tu sa nedá prejsť – ťukni na tunel pred strojom, kde je dosť dlhý.",
+"Another cavity lies in the way – the machine cannot change over here.":"V ceste je iná dutina – tu stroj neprejde.",
 "Yard":"Sklad",
 "Belt":"Pás",
 "Loco":"Loko",

@@ -88,10 +88,10 @@ const LKP={
   if(st.ph===1){st.t+=dt;st.op=Math.min(1,st.t/D.OPEN_S);
    if(st.still){st.kv=1;st.sMax=st.s;if(st.op>=1){st.ph=2;st.t=0}}
    else{st.kv=D.V_APPR;st.sMax=Infinity;if(st.s>=env.sArc){st.ph=2;st.t=0}else{const d=LKP.ds(env,st.s,o,o2,tmp);LKP.pz(env,st.s+d,o2,tmp);if(!LKP.fits(env,o2,Q)){st.ph=2;st.t=0}}}}
-  if(st.ph===2){st.t+=dt;st.kv=st.s>=env.sArc&&st.s<env.sAE?D.TURN_V:1;/* v7.39: az ívben TURN_V (a lépcsős pálya hosszabb az ívnél); a lassulást a marás adja (a gép áll, amíg a hely nincs kimarva) */
+  if(st.ph===2){st.t+=dt;st.kv=st.s>=env.sArc&&st.s<env.sAE&&!(st.s>=env.sM0&&st.s<env.sM1)?D.TURN_V:1;/* sM0 … sM1 (v7.40): az S-kanyar közbülső egyenese *//* v7.39: az ívben TURN_V (a lépcsős pálya hosszabb az ívnél); a lassulást a marás adja (a gép áll, amíg a hely nincs kimarva) */
    if(st.tgt<0||st.s>=st.tgt-1e-9){if(st.tgt>=0&&st.s>=st.tgt-1e-9)st.steps++;st.tgt=st.s+LKP.ds(env,st.s,o,o2,tmp)}
    LKP.pz(env,st.tgt,o2,tmp);
-   const arc=env.A&&env.eT>0&&st.s>=env.sArc&&st.s<env.sAE&&st.eIn<env.eT-1e-3;/* v7.27: az ívben a pajzs előbb a hátsó résznek is elég mélyen darál (env.eT), addig a gép áll */
+   const arc=env.A&&env.eT>0&&st.s>=env.sArc&&st.s<env.sAE&&!(st.s>=env.sM0+env.A.LF_M&&st.s<env.sM1)&&st.eIn<env.eT-1e-3;/* v7.27: az ívben a pajzs előbb a hátsó résznek is elég mélyen darál (env.eT), addig a gép áll */
    if(!arc&&LKP.fits(env,o2,Q))st.sMax=st.tgt;
    else{st.sMax=st.s;st.wait+=dt;const ell=Math.max(.5,LKP.contact(env,o,sd,st.eIn,Q));st.eIn=Math.min(LKP.inMax(env),st.eIn+LKP.rate(D,env.v,env.lim,env.sig)/ell*dt)}
    st.pIn=Math.min(LKP.pIn(env.nomP,env.sig,env.lim,D.P_IN_MIN),st.pIn+env.nomP*dt/D.PRESS_S);

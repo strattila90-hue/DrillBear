@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"重试",
 "reason:":"原因:",
 "Too far – tap a block near the machine.":"太远 – 点击机器附近的方块。",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"此处无法换道 – 请点击机器前方足够长的隧道。",
+"Another cavity lies in the way – the machine cannot change over here.":"路径上有其他空洞 – 机器无法在此换道。",
 "Yard":"堆场",
 "Belt":"传送带",
 "Loco":"机车",

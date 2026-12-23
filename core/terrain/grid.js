@@ -5,6 +5,8 @@
      (L alakú út, a sarkán R sugarú ív), ill. egyenes / hátra. Az ív sugara a helyzettől függ: menet közben fél-U (R_HALF),
      állóhelyből szűk ív (R_TIGHT); ha a cél túl közel van az ívhez, a terv a ténylegesen elérhető csomópontot adja vissza (ex, ed).
    • Előnézeti útvonal (GRID.path): a terv pontjai egy előre lefoglalt Float32Array-be (x, d párok) – az ív sima, nem lépcsős.
+   • Átállás (GRID.lane, v7.40): párhuzamos járatba S-kanyarral – két egyforma, ellentétes ív (R_HALF sugár, th szög), 2·R-nél nagyobb
+     távolságnál köztük egyenes (mid). p = 2·R·(1 − cos th), az előre megtett út F = 2·R·sin th.
    • A teljes U (180°) két negyedív: GRID.upath a kézi visszaforduláshoz (a végrehajtás a js/arc.js-ben).
    Képkockánként nincs foglalás: a terv-objektum és a pufferek újrahasznosítottak; minden kimenet véges (NaN / Infinity helyett 0). */
 (function(W){
@@ -16,8 +18,8 @@ const fin=v=>Number.isFinite(v)?v:0;
 const VX={L:-1,R:1,U:0,D:0},VY={L:0,R:0,U:-1,D:1},OPP={L:'R',R:'L',U:'D',D:'U'};
 const isDir=s=>s==='L'||s==='R'||s==='U'||s==='D';
 // a terv típusai
-const T_NONE=0,T_STRAIGHT=1,T_BACK=2,T_TIGHT=3,T_HALF=4,T_FULL=5;
-const GRID={T_NONE,T_STRAIGHT,T_BACK,T_TIGHT,T_HALF,T_FULL,VX,VY,OPP,isDir,
+const T_NONE=0,T_STRAIGHT=1,T_BACK=2,T_TIGHT=3,T_HALF=4,T_FULL=5,T_LANE=6;
+const GRID={T_NONE,T_STRAIGHT,T_BACK,T_TIGHT,T_HALF,T_FULL,T_LANE,VX,VY,OPP,isDir,
  // a rétegek felső / alsó határa (m) – a LY táblából (data/catalog.js), lustán
  LT:new Float64Array(16),LB:new Float64Array(16),NL:0,
  lay(){if(GRID.NL)return GRID.NL;try{const L=typeof LY!=='undefined'?LY:(W.LY||null);if(L&&L.length){const n=Math.min(16,L.length);for(let i=0;i<n;i++){GRID.LT[i]=+L[i][1]||0;GRID.LB[i]=+L[i][2]||0}GRID.NL=n}}catch(e){GRID.NL=0}return GRID.NL},
@@ -54,6 +56,17 @@ const GRID={T_NONE,T_STRAIGHT,T_BACK,T_TIGHT,T_HALF,T_FULL,VX,VY,OPP,isDir,
   const s1=Math.max(0,a-R),s2=Math.max(0,Math.abs(p)-R),ux=VX[pd],uy=VY[pd];
   o.type=ty;o.d1=cur;o.d2=pd;o.s1=s1;o.R=R;o.s2=s2;
   o.ex=fin(x+vx*(s1+R)+ux*(R+s2));o.ed=fin(Math.max(0,d+vy*(s1+R)+uy*(R+s2)));return o},
+ /* v7.40: átállás a párhuzamos járatba. axis: a járat tengelye (a menetirányra merőleges koordináta), lo … hi: a járat szabad hossza, tap: a
+    koppintott hely (mind világ-m, a menetirány tengelyén). A gép a lehető leghamarabb áll át, a járaton belül, és a koppintott csomópontnál áll meg.
+    Visszaad: 0 siker (o a terv: s1 egyenes, R / th / mid az S, s2 a járatban), 1: a gép mögé koppintott, vagy a járat túl rövid (o.type = T_NONE) */
+ lane(o,x,d,cur,axis,lo,hi,tap){const e=GRID.eps();o.type=T_NONE;o.d1='';o.d2='';o.s1=0;o.R=0;o.s2=0;o.stop=0;o.th=0;o.mid=0;o.ex=o.x0=fin(x);o.ed=o.y0=fin(d);
+  if(!isDir(cur)||!Number.isFinite(x+d+axis+lo+hi+tap))return 1;const hz=VX[cur]!==0,sg=VX[cur]||VY[cur],q=axis-(hz?d:x),p=Math.abs(q);if(!(p>e))return 1;
+  const R=GRID.R(T_HALF),th=p>=2*R?Math.PI/2:Math.acos(1-p/(2*R)),F=2*R*Math.sin(th),u0=(hz?x:d)*sg,n0=Math.min(lo*sg,hi*sg),n1=Math.max(lo*sg,hi*sg),m=Math.max(u0+F,n0);
+  if(!(tap*sg>u0+e)||m>n1+e)return 1;/* közelebbi koppintásnál az S végén (az első lehetséges ponton) áll meg */const st=Math.max(m,Math.min(n1,GRID.snap(tap)*sg));
+  o.type=T_LANE;o.d1=cur;o.d2=hz?(q>0?'D':'U'):(q>0?'R':'L');o.R=R;o.th=th;o.mid=Math.max(0,p-2*R);o.s1=m-F-u0;o.s2=st-m;if(hz){o.ex=st*sg;o.ed=axis}else{o.ex=axis;o.ed=st*sg}return 0},
+ // az S pontjai (i-től): az első ív, a közbülső egyenes, a tükrözött második ív; ívenként n pont
+ sarc(B,i,px,pd,o,n){const cap=B.length>>1,ax=VX[o.d1],ay=VY[o.d1],bx=VX[o.d2],by=VY[o.d2],R=o.R,sT=Math.sin(o.th),cT=Math.cos(o.th);
+  for(let h=0;h<2;h++)for(let k=h&&o.mid>0?0:1;k<=n&&i<cap;k++){const f=k/n*o.th,a=h?R*(2*sT-Math.sin(o.th-f)):R*Math.sin(f),b=h?R*(1-cT)+o.mid+R*(Math.cos(o.th-f)-cT):R*(1-Math.cos(f));B[i*2]=px+ax*a+bx*b;B[i*2+1]=pd+ay*a+by*b;i++}return i},
  // negyedív pontjai a pufferbe (i-től): kezdőpont (px, pd), kezdőirány h0, végirány h1; n pont (az első nélkül)
  qarc(B,i,px,pd,h0,h1,R,n){const cap=B.length>>1;const ax=VX[h0],ay=VY[h0],bx=VX[h1],by=VY[h1];
   for(let k=1;k<=n&&i<cap;k++){const f=k/n*Math.PI/2,s=Math.sin(f),co=1-Math.cos(f);B[i*2]=px+ax*R*s+bx*R*co;B[i*2+1]=pd+ay*R*s+by*R*co;i++}return i},
@@ -62,6 +75,7 @@ const GRID={T_NONE,T_STRAIGHT,T_BACK,T_TIGHT,T_HALF,T_FULL,VX,VY,OPP,isDir,
   B[0]=x;B[1]=d;i=1;
   if(o.type===T_STRAIGHT||o.type===T_BACK){const v=o.d1;B[2]=x+VX[v]*o.s1;B[3]=d+VY[v]*o.s1;return 2}
   x+=VX[o.d1]*o.s1;d+=VY[o.d1]*o.s1;if(o.s1>0&&i<cap){B[i*2]=x;B[i*2+1]=d;i++}
+  if(o.type===T_LANE){i=GRID.sarc(B,i,x,d,o,n);if(o.s2>0&&i<cap){B[i*2]=o.ex;B[i*2+1]=o.ed;i++}return i}
   i=GRID.qarc(B,i,x,d,o.d1,o.d2,o.R,n);x+=VX[o.d1]*o.R+VX[o.d2]*o.R;d+=VY[o.d1]*o.R+VY[o.d2]*o.R;
   if(o.s2>0&&i<cap){B[i*2]=x+VX[o.d2]*o.s2;B[i*2+1]=d+VY[o.d2]*o.s2;i++}return i},
  // teljes U (kézi visszafordulás): cur irányból a perp oldal felé, majd vissza (OPP[cur]); visszaad: a pontok száma

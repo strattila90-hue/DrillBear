@@ -17,6 +17,14 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
  dir(){try{if(S.st.length===1&&'LRUD'.includes(S.st))return S.st;if(S.st==='idle'){if(S.ahd&&'LRUD'.includes(S.ahd))return S.ahd;if(S.depth<=MINDEPTH&&typeof lastD!=='undefined'&&(lastD==='L'||lastD==='R'))return lastD}}catch(e){}return null},
  // a tervezett ív szakaszai: [irány, hossz] – az ív kezdőirányában mindig előbb halad, majd az új irányban
  legs(cur,s,R,n){const out=[];for(let k=1;k<=n;k++){const p0=(k-1)/n*Math.PI/2,p1=k/n*Math.PI/2;out.push([cur,R*(Math.sin(p1)-Math.sin(p0))],[s,R*(Math.cos(p0)-Math.cos(p1))])}return out},
+ /* v7.40: az S-kanyar szakaszai a GRID.lane tervéből: nekifutás, első ív (n lépcső), közbülső egyenes, tükrözött második ív (az új irányból vissza a menetirányba) */
+ slegs(o,n){n=n||ARC.N;const a=[],b=[],R=o.R;for(let k=1;k<=n;k++){const p0=(k-1)/n*o.th,p1=k/n*o.th,f=R*(Math.sin(p1)-Math.sin(p0)),s=R*(Math.cos(p0)-Math.cos(p1));a.push([o.d1,f],[o.d2,s]);b.unshift([o.d2,s],[o.d1,f])}
+  if(o.s1>GRID.eps())a.unshift([o.d1,o.s1]);if(o.mid>0)a.push([o.d2,o.mid]);return a.concat(b)},
+ /* az átállás indítása: false, ha az útjában (a saját és a céljárat sávján kívül) más üreg van. Az irányparancsot a hívó (js/gridnav.js) adja ki */
+ lane(o){const legs=ARC.slegs(o),hz=VEC[o.d1][0]!==0;ARC.bd=[hz?1:0,hz?S.depth:S.x,hz?o.ed:o.ex];const free=ARC.clear(legs);ARC.bd=null;if(!free)return false;
+  ARC.df=null;ARC.pl={legs,i:0,rem:legs[0][1],tgt:o.d1,cur:o.d1,a1:o.s1>GRID.eps()?1:0,R:o.R,pd:o.d2,th:o.th};return true},
+ // az S pillanatnyi szöge a menetiránytól (0 … th … 0); fr: a terv i. szakaszán megtett rész
+ sph(P,fr){const k=P.i-(P.a1|0),m=P.legs.length-(P.a1|0),n2=m>>2<<1;return k<n2?(k+fr)/n2*P.th:k>=m-n2?(m-k-fr)/n2*P.th:P.th},
  // a go() hívja: ha ívben kell fordulni, az első szakasz irányát adja vissza, különben null (a régi viselkedés)
  go(s){try{
   if(typeof S==='undefined'||!S)return null;
@@ -70,8 +78,8 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
    x+=v[0]*L;d+=v[1]*L}
   return true},
  // egy mintapont üreg-e – a gép saját, friss vége (sk sugarú kör a jelenlegi helye körül) nem számít
- hole(x,d,x0,d0,sk){const dx=x-x0,dy=d-d0;return dx*dx+dy*dy>=sk*sk&&NET.free(x,d)},
- df:null,_dk:null,
+ hole(x,d,x0,d0,sk){const dx=x-x0,dy=d-d0;const b=ARC.bd;/* v7.40: átállásnál a két párhuzamos járat sávja nem akadály */if(b){const c=b[0]?d:x,w=NET.hw+.05;if(Math.abs(c-b[1])<=w||Math.abs(c-b[2])<=w)return false}return dx*dx+dy*dy>=sk*sk&&NET.free(x,d)},
+ bd:null,df:null,_dk:null,
  hold(s,cur){const f=ARC._dk||{tgt:s,m:0,k:0,told:0};ARC.df=f;ARC._dk=null;
   if(!f.told){f.told=1;try{msg(L('{i:arc} Régi akna a kanyar útjában: a gép előbb egyenesen továbbhalad, és utána fordul.','{i:arc} An old shaft lies across the turn: the machine first carries on straight, then turns.'),true)}catch(e){}}
   return cur},
@@ -90,7 +98,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   if(S.depth<=MINDEPTH&&!ARC.pl){const a=axv();ARC.hv=a.v;ARC.hk=a.k;return}
   if(!ARC.hv||!pp){const a=axv();ARC.hv=a.v;ARC.hk=a.k;return}
   // ív közben a tájolás az ív geometriájából jön (gyorsított futásnál is sima): érintő = h0·cosφ + h1·sinφ
-  const P=ARC.pl;if(P&&(P.a1|0)>P.i){ARC.hv=VEC[P.cur].slice();ARC.hk=1;return}/* v7.12: a nekifutó egyenes alatt még az eredeti irány */if(P){const a1=P.a1|0,h0=VEC[P.cur],h1=VEC[P.tgt],ph=(P.i-a1+1-Math.max(0,P.rem)/Math.max(1e-9,P.legs[P.i][1])*.5)/(P.legs.length-a1)*Math.PI/2;ARC.hv=[h0[0]*Math.cos(ph)+h1[0]*Math.sin(ph),h0[1]*Math.cos(ph)+h1[1]*Math.sin(ph)];ARC.hk=1;return}
+  const P=ARC.pl;if(P&&(P.a1|0)>P.i){ARC.hv=VEC[P.cur].slice();ARC.hk=1;return}/* v7.12: a nekifutó egyenes alatt még az eredeti irány */if(P&&P.pd){const h0=VEC[P.cur],h1=VEC[P.pd],ph=ARC.sph(P,1-Math.max(0,P.rem)/Math.max(1e-9,P.legs[P.i][1]));ARC.hv=[h0[0]*Math.cos(ph)+h1[0]*Math.sin(ph),h0[1]*Math.cos(ph)+h1[1]*Math.sin(ph)];ARC.hk=1;return}if(P){const a1=P.a1|0,h0=VEC[P.cur],h1=VEC[P.tgt],ph=(P.i-a1+1-Math.max(0,P.rem)/Math.max(1e-9,P.legs[P.i][1])*.5)/(P.legs.length-a1)*Math.PI/2;ARC.hv=[h0[0]*Math.cos(ph)+h1[0]*Math.sin(ph),h0[1]*Math.cos(ph)+h1[1]*Math.sin(ph)];ARC.hk=1;return}
   const dx=x-pp[0],dy=d-pp[1],m=Math.hypot(dx,dy);if(m<1e-9)return;
   // ha az irány nem ismert (pl. betöltés után), az első elmozdulás adja; nagy ugrásnál (gyorsított futás) is az elmozdulás iránya
   if(!ARC.hk||m>=6){ARC.hv=[dx/m,dy/m];ARC.hk=1;return}
