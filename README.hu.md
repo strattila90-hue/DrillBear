@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.41 – főmenü fekvő telefonon és alacsony ablakban
+- Fekvő helyzetben a főmenü két oszlopos: balra a logó, jobbra a fúrófej a gombokkal. A gombok többé nem csúsznak egymásra.
+- Fekvő telefonon a „Fordítsd álló helyzetbe” kérés már csak játék közben jelenik meg, a menüt nem takarja el.
+- Javítva: idegen nyelveken egyes feliratokban az ikon helyén nyers kód (pl. `{i:…}`) látszott.
+
 ## v7.40 – átállás a párhuzamos járatba koppintással
 - Ha egy meglévő járattal vagy aknával párhuzamosan haladsz, **koppints a járatra a gép előtt**: a gép S-kanyarral átfúr, a másik járatban már egyenesen, ugyanabba az irányba néz, és a koppintott pontnál megáll.
 - A rácson előre látszik az S alakú út és a kijelölt járat. Ha a kanyarhoz túl közel koppintasz, a kanyar végén áll meg, a farka ilyenkor még a kanyarban van. Ha a járat túl rövid, a gép mögé koppintottál, vagy másik üreg van az útban, a gép nem indul el, és üzenet írja meg, miért.

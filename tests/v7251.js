@@ -81,9 +81,9 @@ t('forgás: a fej megálláskor lassabban fut ki (BIT_SPIN_TAU_DOWN_S), mint aho
 t('a darálás rajza (GRM.draw) és a tbm csiga-kihagyás: csak a fő gépen, véges rajz, nincs allokáció',()=>{
  const sb=boot().sb,G=sb.GRM;ok(G&&G.draw&&G.upd,'betölt');const e=env();G.draw(e.x,{main:0});eq(e.my(),0);G.upd(1/60);G.draw(e.x,{main:1});ok(e.my()>0&&e.my()<=sb.GMDATA.BORE_R,'a hajótesten belül');
  noGC(G.upd.toString(),'GRM.upd');ok(/W\.GRM/.test(rd('js/tbm.js')),'tbm: a régi csiga helyett a GRM rajza')});
-t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v273',()=>{
+t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v274',()=>{
  const h=rd('index.html'),sw=rd('sw.js'),F=['data/lvcol.js','data/glow.js','data/grindmech.js','core/physics/glow.js','core/physics/grindmech.js','js/lvtint.js','js/glow.js','js/grindmech.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  const ix=f=>h.indexOf('src="'+f+'"');ok(ix('core/physics/guard.js')<ix('core/physics/glow.js'),'PHX a GLOWP előtt');ok(ix('data/lvcol.js')<ix('js/lvtint.js')&&ix('data/glow.js')<ix('js/glow.js')&&ix('data/grindmech.js')<ix('js/grindmech.js')&&ix('data/bridge.js')<ix('js/glow.js'),'az adat a bekötés előtt');
- ok(/VER\s*=\s*'7\.40'/.test(h),'VER 7.26');ok(sw.includes("V='drillup-v273'"),'sw v251')});
+ ok(/VER\s*=\s*'7\.41'/.test(h),'VER 7.26');ok(sw.includes("V='drillup-v274'"),'sw v251')});
 };
