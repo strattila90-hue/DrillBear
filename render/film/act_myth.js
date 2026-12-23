@@ -38,7 +38,7 @@ A.fish=t=>{const U0=A.fit(300),u=P.u,w=P.w,h=P.h,cx=P.cx,cy=P.cy,wake=F.ss(t,.55
  // víz: hullámívek, mint a régi fametszeteken
  for(let r=0;r<5;r++){const y0=cy+(34+r*26)*u;for(let x=0;x<w;x++){const X=x/u+r*13+t*(6+r*2),y=y0-Math.abs(Math.sin(X*.09))*7*u+Math.sin(X*.02+t)*4*u;for(let j=Math.max(0,y|0);j<h;j++){const i=j*w+x,q=(j-y)/u;P.T[i]=(q<1.2?150:q%6<1.1&&q<20?92:58)-r*10-q*.12;P.M[i]=2}}}
  // a világ a hal hátán: kerek földdarab, hegyek, falu
- spine(.45,t,0);const wx=cx+4*u,wy=N[1]-21*u+wake*F.n1(t*24)*1.4*u+sl*8*u,WR=Math.min(58,w/u*.33)*u,tl=.05*wake*F.n1(t*11)+sl*.1;
+ spine(.45,t,0);const wx=N[0]-15*u,wy=N[1]-17*u+wake*F.n1(t*24)*1.4*u+sl*8*u,WR=Math.min(50,w/u*.29)*u,tl=-.1+.05*wake*F.n1(t*11)+sl*.1;
  const world=()=>{for(let x=-WR;x<=WR;x+=1){const q=x/WR,b=Math.sqrt(1-q*q),y=wy+x*tl;for(let j=0;j<b*24*u;j++)P.pt(wx+x,y+j,(j<2*u?150:66-j/u*1.6)+(((x*2+j*3)&7)===0?14:0),0);const m=Math.max(0,1-Math.abs(q+.36)*3.4)*34+Math.max(0,1-Math.abs(q+.08)*5)*20;if(m>0)for(let j=0;j<m*u;j++)P.pt(wx+x,y-j,j>m*u*.72?236:104+(q<-.36?-34:16)*(1-j/(m*u)*.4)+(((x+j)&3)===0?-14:0),0)}
   for(let k=0;k<9;k++){const q=.12+k*.085,X=wx+q*WR,Y=wy+q*WR*tl,hh=(5+3*F.h(k+9))*u;if(k===4){P.bx(X-2*u,Y-13*u,X+2*u,Y,40,0);P.B();P.L(X-2.8*u,Y-13*u);P.L(X+2.8*u,Y-13*u);P.L(X,Y-22*u);P.F(26,0)}else{P.bx(X-3*u,Y-hh,X+3*u,Y,54,0);P.B();P.L(X-4*u,Y-hh);P.L(X+4*u,Y-hh);P.L(X,Y-hh-4*u);P.F(30,0);P.bx(X-1*u,Y-hh*.7,X+1*u,Y-hh*.3,250,3)}}
   for(let k=0;k<7;k++){const q=-.92+k*.11,X=wx+q*WR,Y=wy+q*WR*tl;P.B();P.L(X-2.6*u,Y);P.L(X+2.6*u,Y);P.L(X,Y-9*u);P.F(44,0)}};
@@ -49,7 +49,7 @@ A.fish=t=>{const U0=A.fit(300),u=P.u,w=P.w,h=P.h,cx=P.cx,cy=P.cy,wake=F.ss(t,.55
  // hátúszó, pikkelyek
  for(let i=0,y=0;y<h;y++)for(let x=0;x<w;x++,i++)if(P.M[i]===1){const r=y>>2,q=(x+((r&1)<<2))&7,z=y&3;if((z===3&&q>1&&q<6)||(z===2&&(q===1||q===6)))P.T[i]+=22}
  // fej: száj, szem, bajusz
- spine(0,t,lift);const hx=N[0]-6*u,hy=N[1]+2*u;P.dsc(hx-2*u,hy,25*u,21*u,44,1);P.rad(hx-4*u,hy-10*u,22*u,14*u,46);const op=2+9*wake+5*Math.max(0,sl);P.B();P.L(hx-28*u,hy+2*u);P.L(hx-12*u,hy+(4-op*.2)*u);P.L(hx+8*u,hy+6*u);P.L(hx-10*u,hy+(6+op)*u);P.F(8,1);for(let k=0;k<9;k++)P.limb(hx+(-25+k*3.4)*u,hy+(3+k*.3)*u,.8*u,hx+(-24.4+k*3.4)*u,hy+(3+k*.3+1.6+wake*2)*u,.4*u,215,1,0);
+ spine(0,t,lift);const hx=N[0]-6*u,hy=N[1]+2*u;P.dsc(hx-2*u,hy,25*u,21*u,44,1);P.rad(hx-4*u,hy-10*u,22*u,14*u,46);const op=2+9*wake+5*Math.max(0,sl);P.B();P.L(hx-26*u,hy+3*u);P.L(hx-10*u,hy+4.6*u);P.L(hx+8*u,hy+6.4*u);P.L(hx-9*u,hy+(6+op)*u);P.F(4,1);for(let k=0;k<9;k++)P.limb(hx+(-21+k*2.9)*u,hy+(3.9+k*.3)*u,.7*u,hx+(-20.6+k*2.9)*u,hy+(3.9+k*.3+(1+2*wake)*(1-Math.abs(k-4)*.12))*u,.35*u,215,1,0);
  P.dsc(hx-4*u,hy-9*u,5.4*u,5*u*(.16+.84*wake),30,1);if(wake>0){P.rad(hx-4*u,hy-9*u,22*u,20*u,150*wake);P.dsc(hx-4*u,hy-9*u,4.2*u,4*u*wake,245,3);P.dsc(hx-5*u,hy-9*u,1.3*u,3.4*u*wake,10,3)}
  for(let m=0;m<4;m++){let x=hx-(24-m*5)*u,y=hy+(m<2?0:7)*u;for(let k=0;k<12;k++){const q=k/12,a=(m<2?-2.5+.35*m:2.6-.3*m)+Math.sin(q*3.6+t*(1.7+wake*2.4)+m*1.7)*(.7+.3*wake)*(.3+q),X=x+Math.cos(a)*6.4*u,Y=y+Math.sin(a)*6.4*u;P.limb(x,y,(1.9-1.5*q)*u,X,Y,(1.8-1.5*q)*u,70,1,20);x=X;y=Y}}
  // lecsapás: gyűrűző lökés

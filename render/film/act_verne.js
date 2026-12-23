@@ -32,7 +32,7 @@ A.crater=t=>{const U0=fit(235),u=P.u,w=P.w,h=P.h,cx=P.cx,cy=P.cy,s=(40*t+34*t*t)
  // három vándor kötélen
  const dy=-26*u+t*16*u;for(let k=0;k<3;k++){const x=cx+(k-1)*21*u+Math.sin(t*1.7+k*2)*3.2*u,y=cy+(k===0?-34:k===1?6:46)*u+dy,z=1.75*u;if(k===2)halo(x+8.4*u,y-3*u,30*u,120+16*F.n1(t*9));P.limb(cx+(k-1)*15*u,-4,.55*u,x+4.3*z,y-17*z,.55*u,22,0,0);P.limb(x+4.3*z,y-17*z,.5*u,x+3.6*z,h+4,.5*u,22,0,0);man(x,y,z,0,t*4+k*2,6,1);if(k===2)lamp(x+8.4*u,y-3*u)}
  wall(2,s);const lx=cx+21*u+Math.sin(t*1.7+4)*3.2*u+6.5*u,ly=cy+44*u+dy;P.rad(lx,ly,62*u,62*u,64);wall(3,s);
- for(let k=0;k<14;k++){const y=(hh(k)*h+t*(150+120*hh(k+9))*u)%(h+20)-10,x=cx+(hh(k+40)-.5)*70*u;P.limb(x,y,.8*u,x,y+3*u,.8*u,20,0,0)}
+ for(let k=0;k<14;k++){const g=W.FPH.G*D.PPM.crater*u,T0=Math.sqrt(2*(h+20)/g),p=(t+hh(k)*T0*1.7)%(T0*1.7),y=.5*g*p*p-10,x=cx+(hh(k+40)-.5)*70*u;P.limb(x,y,.8*u,x,y+3*u,.8*u,20,0,0)}
  P.u=U0;G.pix(1.02,0,0);G.fill('#ffb040',(1-F.ss(t,0,.45))*.95)};
 // ---- óriásgomba: x, talaj y, magasság, kalapsugár, tónus, rl: peremfény ----
 const shroom=(x,g,H,R,v,rl,sd)=>{const u=P.u,ln=(hh(sd)-.5)*R*.5,ty=g-H,ch=R*(.62+.2*hh(sd+1)),sr=R*.17;

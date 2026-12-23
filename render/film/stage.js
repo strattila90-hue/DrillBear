@@ -7,7 +7,7 @@ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;r
 const GC=['255,232,186','255,164,64','255,84,24','150,206,255','255,255,255','104,255,138'];
 const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,
  // ---- képek ----
- load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{G.ok=true;return true},()=>{G.free();return false});return G._p},
+ load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{W.FSC.warm();G.ok=true;return true},()=>{G.free();return false});return G._p},
  free(){G.I={};G.ok=false;G._p=null;G.gl=G.pf=G.vg=G.gn=G.x=null;if(W.PIX)W.PIX.free();for(const f of G.fr)f()},fr:[],
  // egyszer legyártott segédrajzok: fényfoltok, füstpamacsok, szemcse
  art(){G.gl=GC.map(c=>{const v=mk(128,128),q=v.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.25,`rgba(${c},.55)`);g.addColorStop(.6,`rgba(${c},.14)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,128,128);return v});
