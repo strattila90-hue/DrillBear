@@ -29,7 +29,7 @@ t('a fúrás képernyőjén csak az alsó sor és a műszerfal marad: minden kis
 
 t('a főmenü: a „Út a magig” panel és a fúrófej-sáv kikerült; a lábléc két oszlopa és a gombfeliratok nem vágódnak',()=>{
  const m=R('js/mm2.js'),h=R('ui/screens/mainmenu.css');ok(!/class="m3p"/.test(m)&&!/class="m3e"/.test(m));
- ok(/\.m3f\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/.test(h),'kétoszlopos lábléc');ok(/\.m3fb>span\{min-width:0;overflow:visible\}/.test(h))});
+ ok(/\.m3b>span\{max-width:/.test(h),'a gombfelirat a ferde élen belül marad')});
 
 t('műszerfal-feliratok rövid, kiférő alakban (HU és EN); a teljes név az akadálymentes címkében és a súgóban',()=>{
  const d=R('js/drillui.js');ok(/L\('MOT\.','ENG\.'\)/.test(d)&&/L\('GEN\.','GEN\.'\)/.test(d));ok(/aria-label="\$\{al\}" title="\$\{al\}"/.test(d));

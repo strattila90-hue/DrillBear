@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"राख का स्वामी",
 "turning…":"मुड़ रही है…",
 "FAST RETURN":"तेज़ वापसी",
-"Press and hold":"दबाकर रखें",
 "SCIENCE":"विज्ञान",
 "CONTROLS":"नियंत्रण",
 "SAMPLE":"नमूना",

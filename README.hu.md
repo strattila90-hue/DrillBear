@@ -104,6 +104,15 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.36 – Google Play-változat
+- Külön, ellenőrzött Google Play-csomag, amely csak az áruházból frissül; a GitHubos app és a webes változat a régi módon frissül tovább.
+- Az adatvédelmi tájékoztató már említi az Android saját biztonsági mentését és a Google Playt.
+
+## v7.35 – óriás fúrófej a főmenüben
+- A Folytatás / Indulás gomb egy hatalmas, lefelé álló fúrófej, a többi gomb a kúpjához igazodik.
+- Egy koppintásra felpörög, felizzik, áttöri a gombokat, és indul a játék; visszatéréskor ugyanez visszafelé, a gombok újraépülnek.
+- A mélység-panel és a radar kikerült; a profil a kerek ikonról nyílik.
+
 ## v7.34 – Tudományos központ és felderítő térkép
 - **Tudományos központ**: új, szintenként látványosan bővülő épület csillagvizsgáló kupolával; a boltjában egy helyen vehető a labor, a szeizmográf, a szonda és az új térképkijelző.
 - **Felderítő térkép** a pult Tudomány oldalán, koppintásra nagyban: a gép és a járatok 300 m-es körzete, meg a szondák 1 / 1,5 / 2 km-es köre barlangokkal, tavakkal, olaj- és gázmezőkkel; valódi kőzetrétegek, izzó járatok, pásztázó radar. A bal felső minitérkép is ezt a rajzot kapta.

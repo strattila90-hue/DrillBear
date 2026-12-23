@@ -32,6 +32,15 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.36 – Google Play edition
+- A separate, checked Google Play package that updates only through the store; the GitHub app and the web version keep updating as before.
+- The privacy notice now mentions Android's own system backup and Google Play.
+
+## What's new in v7.35 – the giant drill in the main menu
+- The Continue / Start button is a huge downward drill bit, with the other buttons cut to its cone.
+- One tap spins it up until it glows, it breaks through the buttons and the game starts; coming back plays it in reverse and the buttons rebuild.
+- The depth panel and the radar are gone; the profile opens from the round icon.
+
 ## What's new in v7.34 – Science center and survey map
 - **Science center**: a new building with an observatory dome that grows with every level; its shop sells the lab, the seismograph, probes and the new map display in one place.
 - **Survey map** on the Science page of the dashboard, tap to enlarge: 300 m around the machine and tunnels plus 1 / 1.5 / 2 km around each probe, showing caves, lakes, oil and gas fields on real rock layers with glowing tunnels and a radar sweep. The corner minimap uses the same artwork.

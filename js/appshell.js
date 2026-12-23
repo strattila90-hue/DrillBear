@@ -41,7 +41,7 @@ try{if(W.localStorage)W.localStorage.removeItem('du_calm')}catch(e){}
 /* a villogó / pulzáló / rázkódó CSS-animációk „kevesebb mozgás” mellett állóképre váltanak: ugyanazzal a névvel üres @keyframes a <head>
    végén (a későbbi definíció nyer), a jelzés színe marad. Új villogó @keyframes nevét ide vedd fel. Forgó / haladást jelző animációk maradnak. */
 NAT.PULSE=['bbP','bgcg','bgld','bgmo','dBcP','duiP','glow','pl','hbPulse','hglow','hzP','kzAl','kzBk','lvKk','mmGlow','mmPulse','mmSh','mmShine',
- 'm3blip','m3sp','m3lava','m3pulse','m3shine','m3rum','m3upd','m3dot','m3shk','swb','wrnP','dWbSh','bpdFl'];
+ 'm3lava','m3upd','m3shk','swb','wrnP','dWbSh','bpdFl'];
 let rmSt=null,rmT=0;
 NAT.rmApply=()=>{try{const h=d&&d.head;if(!h||!d.createElement)return;const on=NAT.reduced();
  if(!on){if(rmSt&&rmSt.parentNode)rmSt.parentNode.removeChild(rmSt);return}

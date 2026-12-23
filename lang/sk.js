@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"Pán popola",
 "turning…":"otáča sa…",
 "FAST RETURN":"RÝCHLY NÁVRAT",
-"Press and hold":"Podrž stlačené",
 "SCIENCE":"VEDA",
 "CONTROLS":"OVLÁDANIE",
 "SAMPLE":"VZORKA",

@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"灰烬之主",
 "turning…":"转向中…",
 "FAST RETURN":"快速返航",
-"Press and hold":"按住",
 "SCIENCE":"科学",
 "CONTROLS":"操控",
 "SAMPLE":"样本",

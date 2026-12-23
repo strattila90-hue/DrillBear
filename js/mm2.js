@@ -1,8 +1,7 @@
 /* DrillUp Core Quest – főmenü v3 (v5.88), v7.32-től DrillBear logóval.
-   Szegecselt, csiszolt sötét acél panelek borostyán/arany fényekkel; háttérben a M.E.D.V.E. (assets/medve_hero.jpg),
-   mögötte rajzolt barlang izzó magmarepedésekkel, lebegő porral, parázzsal és a fúrófejnél pattogó szikrákkal.
+   Szegecselt, csiszolt sötét acél panelek borostyán/arany fényekkel; háttérben rajzolt barlang izzó magmarepedésekkel, lebegő porral, parázzsal és a fúrófejnél pattogó szikrákkal.
    Minden adat a valódi játékállapotból jön (S): mélység, réteg, egyenleg, rekord, felszerelés, verzió.
-   Logó és reteszes indítógomb: js/mmlogo.js. Gombok: FOLYTATÁS (nyomva tartva; hideMM), ÚJ JÁTÉK (üres helyre), MENTÉSEIM (js/slots.js),
+   Logó: js/mmlogo.js; indító fúrófej a hozzá igazított gombokkal: js/mmdrill.js. Gombok: FOLYTATÁS (a fúrófej; hideMM), ÚJ JÁTÉK (üres helyre), MENTÉSEIM (js/slots.js),
    KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek).
    A háttér a főciklusból, a heroTick-en át rajzolódik (~30 fps), csak amíg a menü látszik; a minőség-szabályzót (Gov) követi. */
 (function(W){
@@ -57,28 +56,16 @@ function data(){
   eq:[g(()=>nm(HD[S.u.f][0]),''),g(()=>nm(D[S.u.d][0]),''),g(()=>nm(H[S.u.h][0]),'')]}}
 const ver=()=>'v'+(typeof VER!=='undefined'?VER:'')+(W.NAPP&&NAPP.build?'.'+NAPP.build:'');
 
-function html(){if(W.LATCH)LATCH.reset();const o=data(),sb=SLOTS.act()==='x',N=10,on=Math.max(1,Math.round(o.lp*N));
- const seg=Array.from({length:N},(_,i)=>`<span class="${i<on?'on':''}${i===on-1?' sc':''}"></span>`).join('');
- const up=MM2.upd;
- return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><img class="m3hero" id="m3hero" alt="" src="${LOGO.hero()}" onload="MM2.place()"><div class="m3vig"></div>
+function html(){const o=data(),sb=SLOTS.act()==='x',up=MM2.upd,b=MMD.btn;
+ const B=(sb?b(0,-1,'','SLOTS.go(SLOTS.last())',IC.back,L('Rendes játék','Normal game')):b(0,-1,'',"MM2.open('new')",IC.newg,L('Új játék','New game')))
+  +b(0,1,'',"MM2.open('sav')",IC.sav,L('Mentéseim','My saves'))+b(1,-1,'',"MM2.open('mis')",IC.miss,L('Küldetések','Missions'))+b(1,1,'',"showMM('set')",IC.set,L('Beállítások','Settings'))
+  +(W.PLAYBUILD?'':b(2,-1,'m3fu'+(up?' up':''),'upd()',IC.ref,L('Frissítés','Update'),` title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}"`))+b(2,1,'m3fa'+(W.PLAYBUILD?' solo':''),"MM2.open('about')",IC.prof,ABOUT.title());
+ return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><div class="m3vig"></div>
 <div class="m3s">
- <div class="m3hud"><div class="m3hl" role="button" tabindex="0" onclick="MM2.open('prof')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MM2.open('prof')}" aria-label="${L('Profil és statisztika','Profile and statistics')}"><div class="m3rw"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div><span class="m3pb" aria-hidden="true">${IC.pb}</span></div>
-  <div class="st m3dp"><span class="m3dl" id="m3d1">${L('MÉLYSÉG','DEPTH')}: <b>${dist(o.d)}</b></span><span class="m3dl l2" id="m3d2">${L('TALAJ','GROUND')}: <b>${esc(o.ground)}</b></span><div class="m3seg" aria-hidden="true">${seg}</div></div></div>
-  <div class="m3hr"><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div></div>
+ <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
  <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div></div>
- <div class="m3sp" id="m3sp"></div>
- <div class="m3c">
-  <button class="du-btn du-btn--primary m3go" id="m3go"><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span>${LOGO.latch(L('Tartsd nyomva','Press and hold'))}</button>
-  <div class="m3g">
-   ${sb?`<button class="du-btn du-btn--secondary st m3b pr" onclick="SLOTS.go(SLOTS.last())">${IC.back}<span>${L('Rendes játék','Normal game')}</span></button>`:`<button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>`}
-   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('sav')">${IC.sav}<span>${L('Mentéseim','My saves')}</span></button>
-   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
-   <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
-  <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Műhelyben) – kevesebb egymásra torlódó doboz -->
-  <div class="m3f">${W.PLAYBUILD?'':`<button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>`}
-   <button class="du-btn du-btn--secondary du-btn--compact m3fb m3fa pr${W.PLAYBUILD?' solo':''}" onclick="MM2.open('about')">${IC.prof}<span>${ABOUT.title()}</span></button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span></div></div>
- </div>
+ ${MMD.html(o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START'),`${L('Rekord','Record')}: ${dist(o.mx)}<br>${L('Út a magig','Way to the core')}: ${pct(o.core)}`,B)}
+ <div class="m3f"><div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span></div></div>
 </div>
 <div id="m3w"></div></div>`}
 
@@ -108,16 +95,13 @@ const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
  html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
- after(){try{const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
+ after(){try{MMD.after();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
  // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px)
- fitAll(){MM2.fit('m3d1');MM2.fit('m3d2');for(const e of document.querySelectorAll('#mm .m3b span,#mm .m3fb span,#mm .m3go .t,#mm .m3go .s,#mm .m3hd,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
+ fitAll(){for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3go .s,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
  fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
- place(){try{const sp=document.getElementById('m3sp'),h=document.getElementById('m3hero'),m=document.querySelector('#mm .m3');if(!sp||!h||!m)return;const s=sp.getBoundingClientRect(),r=m.getBoundingClientRect(),A=900/638;
-  const hh=cl(s.height*1.9,r.width*.55,r.width*1.1/A),w=hh*A,top=s.top-r.top+s.height/2-hh*.52,left=(r.width-w)/2;
-  Object.assign(h.style,{width:Math.round(w)+'px',left:Math.round(left)+'px',top:Math.round(top)+'px'});
-  // a fúrófej csúcsa a képen (~88,5% / 72%) – innen pattognak a szikrák (a #mm-hez képest)
-  const mm=document.getElementById('mm').getBoundingClientRect();MM2.tip=[r.left-mm.left+left+w*.885,r.top-mm.top+top+hh*.72]}catch(e){}},
- chk(){try{if(W.Capacitor||!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;navigator.serviceWorker.getRegistration().then(r=>{const u=!!(r&&r.waiting);if(u!==MM2.upd){MM2.upd=u;if(MM2.on()&&!MM2.cur)showMM()}}).catch(()=>{})}catch(e){}},
+ // a szikrák a fúrófej hegyénél pattognak (a #mm-hez képest); indulás közben a fej a sajátját szórja
+ place(){try{const z=document.querySelector('#mm .m3di'),m=document.getElementById('mm');if(!z||!m)return;const r=z.getBoundingClientRect(),b=m.getBoundingClientRect(),C=MMDDATA.CONE;MM2.tip=[r.left-b.left+r.width/2,r.top-b.top+(C.Y+C.H)*r.height/MMDDATA.H]}catch(e){}},
+ chk(){try{if(W.Capacitor||!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;navigator.serviceWorker.getRegistration().then(r=>{const u=!!(r&&r.waiting);if(u!==MM2.upd){MM2.upd=u;if(MM2.on()&&!MM2.cur&&!MMD.mode)showMM()}}).catch(()=>{})}catch(e){}},
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
@@ -169,6 +153,6 @@ function build(W2,H2,R){const B=MM2.bg;let seed=7;const rnd=()=>{seed=(seed*1680
  if(W.MMHD)MMHD.lamps(gx,W2,H2,side)}
 function ember(cw,ch,R,init){return{k:1,x:(Math.random()<.5?Math.random()*.3:.7+Math.random()*.3)*cw,y:init?ch*(.4+Math.random()*.6):ch*(.8+Math.random()*.25),vx:(Math.random()-.5)*14*R,vy:-(14+Math.random()*30)*R,r:(.8+Math.random()*1.6)*R,l:0,m:2.5+Math.random()*4,ph:Math.random()*6.28}}
 function seedP(cw,ch,R,hi){const P=MM2.bg.parts,nd=hi?50:14,ne=hi?40:10;for(let i=0;i<nd;i++)P.push({k:0,x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*6*R,vy:-(2+Math.random()*6)*R,r:(.6+Math.random()*1.6)*R,a:.15+Math.random()*.35,ph:Math.random()*6.28});for(let i=0;i<ne;i++)P.push(ember(cw,ch,R,true))}
-if(typeof addEventListener==='function')addEventListener('resize',()=>{if(MM2.on()){MM2.fit('m3d1');MM2.fit('m3d2');MM2.place()}});
+if(typeof addEventListener==='function')addEventListener('resize',()=>{if(MM2.on()){MM2.place()}});
 W.MM2=MM2;
 })(typeof window!=='undefined'?window:globalThis);

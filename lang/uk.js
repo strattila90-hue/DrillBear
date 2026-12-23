@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"Володар Попелу",
 "turning…":"повертається…",
 "FAST RETURN":"ШВИДКЕ ПОВЕРНЕННЯ",
-"Press and hold":"Натисни й утримуй",
 "SCIENCE":"НАУКА",
 "CONTROLS":"КЕРУВАННЯ",
 "SAMPLE":"ЗРАЗОК",
