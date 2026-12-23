@@ -1,0 +1,93 @@
+/* DrillBear™ – a kisfilm 6. felvonása: hajnal, fülke, indítás, zuhanás a kőzeteken át (6–8. kép). */
+(function(W){
+'use strict';
+const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,A=W.FSC,h=F.h;
+const cv=(w,hh,f)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;f(c.getContext('2d'));return c};
+const grad=(S)=>cv(4,256,q=>{const g=q.createLinearGradient(0,0,0,256);for(let i=0;i<S.length;i+=2)g.addColorStop(S[i],S[i+1]);q.fillStyle=g;q.fillRect(0,0,4,256)});
+let SK=null;const sky=()=>SK||(SK=[grad([0,'#12142e',.35,'#2c2550',.62,'#7a3c5c',.82,'#d9703f',1,'#ffc06a']),grad([0,'#2b4f8a',.4,'#6f8cb4',.7,'#e8b48a',.88,'#ffd59a',1,'#fff0c0'])]);
+// felnyújtott kar hátulról: ingujj, alkar, kéz
+const arm=(x0,y0,x1,y1,m)=>{const q=G.x,ex=x0+m*9,ey=(y0+y1)/2+4,L=(a,b,c,d,w,k)=>{q.strokeStyle=k;q.lineWidth=w;q.beginPath();q.moveTo(a,b);q.lineTo(c,d);q.stroke()};q.lineCap='square';L(x0,y0,ex,ey,13,'#14120e');L(ex,ey,x1,y1,11,'#14120e');L(x0,y0,ex,ey,9,'#6d6c45');L(ex,ey-3,x1,y1,6.5,'#dd9a6c');L(x1,y1,x1,y1-3,8,'#14120e');L(x1,y1,x1,y1-2,5,'#efb184')};
+A.dawn=t=>{const x=G.x,S=sky(),d=F.ss(t,.6,4.2),sy=F.lerp(262,150,F.ss(t,1,4.4));G.view(C.dawn,t,.5*F.hit(t,.6,.12),0);
+ x.drawImage(S[0],-40,-520,860,800);x.globalAlpha=d*.85;x.drawImage(S[1],-40,-520,860,800);x.globalAlpha=1;
+ for(let k=0;k<40;k++){x.fillStyle='#fff';G.al((1-d*1.6)*(.3+.6*h(k)));x.fillRect(h(k+3)*782,-380+h(k+5)*430,2,2)}x.globalAlpha=1;
+ G.glow(1,470,sy,420,330,.75*(.5+.5*d));G.glow(0,470,sy,150,150,.9);x.fillStyle='#fffef4';x.beginPath();x.arc(470,sy,30,0,7);x.fill();
+ for(let k=0;k<9;k++)G.glow(k%2?1:2,((h(k)*1000+t*7)%1000)-100,-60+h(k+7)*250,120+90*h(k+2),9+7*h(k+4),.42);
+ G.im('yd',0,-44);
+ // hajnali színezés: hideg árnyék, amit a nap felold
+ x.save();G.scr();x.globalCompositeOperation='multiply';x.fillStyle='#6a5a8c';G.al(.86*(1-d));x.fillRect(0,0,G.w,G.h);x.fillStyle='#ffb27a';G.al(.5*(1-.45*d));x.fillRect(0,0,G.w,G.h);x.restore();
+ // a gép lámpái
+ const on=F.ss(t,2.2,2.5);G.glow(1,548,356,26,26,.9*on);G.glow(1,572,356,26,26,.9*on);G.glow(0,470,350,30,30,.7*on);G.glow(1,612,268,34,34,.7*on);
+ // kéményfüst
+ for(let j=0;j<2;j++)for(let k=0;k<9;k++){const p=((t*.34+k/9+j*.05)%1),q=j?417:305,s=k*3+j*41;G.puff(0,q+p*p*90+F.n1(s+t*.5)*10*p,(j?170:174)-p*170,9+17*p+4*h(s),p,.85*F.ss(t,.4,1.2))}
+ // az ember: fejére húzza a sisakot, majd felmászik a létrán
+ const c=F.seg(t,1.35,3.75),st=c*9,f=st-Math.floor(st),lift=(Math.floor(st)+F.sm(f))/9;
+ if(t<1.1){const k=F.hit(t,.6,.1);x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(216,481,34,6,0,0,7);x.fill();x.globalAlpha=1;G.rt('k6',214,480,0,1+.03*k,1-.045*k,0,0);A.star(231,352,13,F.win(t,.6,.66,.7,.95))}
+ else if(lift<1){const u=F.ss(t,1.1,1.4),od=Math.floor(st)%2,X=F.lerp(0,167,u),Y=-18*u-lift*232;arm(202+X,404+Y,200+X,352+Y-(od?14*F.sm(f):14*(1-F.sm(f)))*(c>0?1:0),-1);arm(230+X,404+Y,232+X,352+Y-(od?14*(1-F.sm(f)):14*F.sm(f))*(c>0?1:0),1);G.rt('k6b',214,480,(od?1:-1)*.04*Math.sin(f*3.14)*(c>0?1:0),.94,.94,X,Y);if(u<1)G.puff(1,214+80*u,478,12,u,.5)}
+ // sugarak
+ x.save();x.globalCompositeOperation='lighter';x.translate(470,sy);for(let k=0;k<9;k++){x.save();x.rotate(k*.698+t*.05);G.al(.10*d*(.6+.4*h(k)));x.drawImage(G.gl[0],64,0,64,128,20,-26-20*h(k),620,52+40*h(k));x.restore()}x.restore();
+ G.fill('#fff0c8',.0);G.fill('#000',Math.max(1-F.ss(t,0,.3),F.ss(t,4.6,4.8)))};
+// ---- fülke ----
+const LP=[[561,76,1,0,17],[575,119,1,.3,17],[265,276,3,.6,20],[311,266,1,.9,20],[356,256,2,1.2,20]];
+const needle=(x,y,a,l,w,c)=>{const q=G.x;q.save();q.translate(x,y);q.rotate(a);q.fillStyle='rgba(0,0,0,.3)';q.beginPath();q.moveTo(-l*.28,3);q.lineTo(l+1,4.5);q.lineTo(-l*.28,7);q.fill();q.fillStyle='#17130f';q.beginPath();q.moveTo(-l*.3,-w);q.lineTo(l,-.8);q.lineTo(l,.8);q.lineTo(-l*.3,w);q.fill();q.fillStyle=c;q.beginPath();q.moveTo(l*.2,-w*.55);q.lineTo(l*.96,-.4);q.lineTo(l*.96,.5);q.lineTo(l*.2,w*.4);q.fill();q.restore();q.fillStyle='#17130f';q.beginPath();q.arc(x,y,w*1.9,0,7);q.fill();q.fillStyle='#8d7a55';q.beginPath();q.arc(x-.6,y-.8,w*1.05,0,7);q.fill()};
+A.cabin=t=>{const x=G.x,P=3,on=F.ss(t,P,P+.12),run=F.ss(t,P+.15,4.6),hb=F.hit(t,2.4,.12)*.6+F.hit(t,2.55,.12)*.4+F.hit(t,1.8,.12)*.5+F.hit(t,1.95,.12)*.3,sh=on*(1.2+3.4*run);G.view(C.cabin,t,sh+hb*.8,0);G.im('pn',0,0);
+ // mutatók: ébredés, majd beindulás után a pirosig
+ const w=F.ss(t,.7,1.7),j=F.n1(t*26)*.05*(on?1:.35);needle(125,188.5,F.lerp(-3.7,-1.01,w)+run*1.25+j,31,2.7,'#a8231a');needle(279,159,F.lerp(-3.75,-1.05,w)+run*1.5+j*1.3,48,3.4,'#a8231a');needle(429,136.5,F.lerp(-2.95,-2.34,w)+run*1.75+j,35,2.6,'#a8231a');
+ G.fill('#03050a',.8*(1-.38*F.ss(t,.5,1.6))*(1-.86*on));
+ for(const q of LP){const k=(t>q[3]+.12?1:0)*(q[2]===2?(on?1:.55+.45*Math.sin(t*10.47)):1)*(.88+.12*F.n1(t*15+q[0]));if(k<=0){x.fillStyle='#07080b';x.globalAlpha=.62;x.beginPath();x.arc(q[0],q[1],q[4]*.72,0,7);x.fill();x.globalAlpha=1;continue}G.glow(q[2]===3?5:q[2],q[0],q[1],q[4]*3.4,q[4]*3.4,.5*k);G.glow(4,q[0],q[1],q[4]*.8,q[4]*.8,.75*k)}
+ G.glow(1,125,188,70,70,.2*w+.14*on);G.glow(1,279,159,90,90,.2*w+.14*on);G.glow(1,429,132,70,70,.2*w+.14*on);
+ // a gomb köré húzódó fény, a kéz és a lenyomás
+ const wait=F.win(t,1.9,2.6,P-.05,P+.05);G.glow(1,502,325,86,86,wait*(.36+.2*Math.sin(t*10.47)));
+ const pr=F.win(t,P-.06,P,P+.16,P+.4),in_=F.ss(t,1.9,2.62),out=F.in3(F.seg(t,P+.35,P+.95)),hx=(1-in_)*230+out*260+F.n1(t*2.2)*2.5-pr*4+(t<P?6:0)*(1-pr),hy=(1-in_)*210+out*220+F.n1(t*2.5+7)*2.5+pr*5-(t<P?9:0)*(1-pr);
+ x.fillStyle='#000';G.al(.45*pr);x.beginPath();x.ellipse(502,325,33,34,0,0,7);x.fill();x.globalAlpha=1;G.al(.3*in_);x.beginPath();x.ellipse(505+hx+34,312+hy+46,54,22,.7,0,7);x.fill();x.globalAlpha=1;if(in_>0&&out<1)G.sp('h8',hx,hy);
+ // beindul: felvillanás, gőz a panel réseiből
+ G.glow(0,502,325,420,340,.8*F.hit(t,P,.13));if(on)for(let k=0;k<12;k++){const p=((t-P)*(.8+.4*h(k))+h(k+3))%1;G.puff(0,60+680*h(k+5)+p*20,470-p*190,16+24*h(k+1),p,.34*run+.1)}
+ G.fill('#ff2a10',G.calm?.05*run:.1*run*(.5+.5*Math.sin(t*20.9)));G.fill('#fff',G.calm?0:.28*F.hit(t,P,.07));G.fill('#000',Math.max(1-F.ss(t,0,.1),0))};
+// ---- indulás lefelé ----
+const depth=t=>54+34*F.ss(t,.1,1.1)+(t>1?(t-1)*(t-1)*95+(t-1)*70:0);
+A.launch=t=>{const x=G.x,S=sky(),ty=depth(t),dx=F.n1(t*41)*1.6*(G.calm?0:1),mv=F.ss(t,.9,1.3);G.view(C.launch,t,3.2+2.6*mv,0);
+ x.drawImage(S[1],-40,-900,860,960);G.glow(1,470,-60,420,260,.6);G.im('gr',0,0);
+ // járat: a gép mögött nyílik
+ x.save();x.beginPath();x.moveTo(296,40);x.lineTo(496,40);x.lineTo(496,ty-122);x.lineTo(462,ty-108);x.lineTo(398,ty+3);x.lineTo(334,ty-108);x.lineTo(296,ty-122);x.closePath();x.clip();G.im('gd',300,0);x.restore();
+ // fény a frissen vágott kőzeten
+ G.glow(2,398,ty-8,170,130,.75);G.glow(1,398,ty+2,90,70,.8);
+ // a gép (a test a felszín fölött is látszik)
+ const Y=ty-480;G.sp('d7',dx,Y);const fl=.75+.25*F.n1(t*33);G.glow(1,398+dx,ty-20,74,90,.6*fl);G.glow(0,398,ty,34,30,.9*fl);
+ G.glow(1,389+dx,Y+301,26,26,.8);G.glow(1,389+dx,Y+323,26,26,.8);
+ G.spark(46,398,ty-4,t+1,300,420,-2.85,-.3,2.3,3);G.spark(24,398,ty-40,t+2,210,460,-3.5,.36,1.7,77);
+ // fölvágott föld: rögök repülnek ki a járatból
+ const top=Math.min(ty-60,58),ej=1-.75*F.ss(t,1.6,2.6);for(let k=0;k<70;k++){const T=.7+.7*h(k),u=t+T-h(k+5)*T,cc=Math.floor(u/T),p=u-cc*T,z=k*2.3+cc*5.1;if(h(z+9)>ej)continue;const vx=(h(z)-.5)*330,vy=-(150+330*h(z+1)),X=398+(h(z+2)-.5)*110+vx*p,Yy=top+vy*p+430*p*p,s=3+9*h(z+3)*h(z+4);x.fillStyle=h(z+6)>.5?'#3a2517':'#6b4527';x.fillRect(X,Yy,s*1.2,s);x.fillStyle='#8a5c36';x.fillRect(X,Yy,s*1.2,s*.3)}
+ for(let k=0;k<16;k++){const p=(t*(.7+.4*h(k))+h(k+8))%1;G.puff(k%2,398+(h(k+1)-.5)*(140+240*p),top-p*110*(.4+h(k+2)),24+34*h(k+3),p,.6*ej+.12)}
+ // gőz a járatban a gép mögött
+ for(let k=0;k<10;k++){const p=(t*1.1+k/10)%1,Yy=Y+118-p*170;if(Yy>40)G.puff(0,398+(h(k)-.5)*110,Yy,18+18*h(k+2),p,.42*mv)}
+ G.fill('#fff',G.calm?0:.2*F.hit(t,0,.08));G.fill('#000',F.ss(t,3.45,3.6)*.8)};
+// ---- zuhanás a kőzeteken át ----
+const Q=512;let FO=null;
+// őscsontváz egyszer legyártva
+const fossil=()=>FO||(FO=cv(300,170,q=>{const B='#e9dcb8',K='#4a3b28',ln=(a,b,c,d,w,col)=>{q.strokeStyle=col;q.lineWidth=w;q.beginPath();q.moveTo(a,b);q.lineTo(c,d);q.stroke()};q.lineCap='round';for(let p=0;p<2;p++){const c=p?B:K,o=p?0:4,sp=k=>[70+k*9.6,64+Math.sin(k*.21+.5)*26+(k>15?(k-15)*(k-15)*.42:0)];
+  for(let k=1;k<13;k++){const[a,b]=sp(k),l=44*Math.sin(Math.min(1,k/12)*2.7+.3);q.strokeStyle=c;q.lineWidth=3.4+o;q.beginPath();q.moveTo(a,b);q.quadraticCurveTo(a+15,b+l*.6,a-1,b+l);q.stroke()}
+  for(let k=0;k<22;k++){const[a,b]=sp(k),[e,f]=sp(k+1);ln(a,b,e,f,Math.max(2,7-k*.24)+o,c);ln(a,b,a-2,b-9+k*.3,2.6+o*.8,c)}
+  ln(166,92,150,126,5+o,c);ln(150,126,172,146,4+o,c);ln(172,146,184,144,3+o,c);ln(92,86,80,116,4+o,c);ln(80,116,92,132,3+o,c);
+  q.fillStyle=c;q.strokeStyle=c;q.lineWidth=o||.1;q.beginPath();q.moveTo(74,56);q.lineTo(58,38);q.lineTo(34,42);q.lineTo(4,62);q.lineTo(8,70);q.lineTo(40,72);q.lineTo(66,76);q.closePath();q.fill();q.stroke();q.beginPath();q.moveTo(70,78);q.lineTo(38,84);q.lineTo(10,80);q.lineTo(14,88);q.lineTo(44,96);q.lineTo(72,88);q.closePath();q.fill();q.stroke();if(p){for(let k=0;k<8;k++){q.beginPath();q.moveTo(12+k*6,70);q.lineTo(17+k*6,70);q.lineTo(14.5+k*6,79);q.fill();q.beginPath();q.moveTo(15+k*6,84);q.lineTo(20+k*6,84);q.lineTo(17.5+k*6,76);q.fill()}q.fillStyle=K;q.beginPath();q.arc(52,54,6.5,0,7);q.fill();q.beginPath();q.arc(20,60,2.6,0,7);q.fill()}}}));
+const crys=(x,y,r,n,sd,c0,c1)=>{const q=G.x;for(let k=0;k<n;k++){const a=-1.57+(k/(n-1)-.5)*2.3+(h(sd+k)-.5)*.2,l=r*(.55+.6*h(sd+k+3)),w=r*(.09+.07*h(sd+k+5)),c=Math.cos(a),s=Math.sin(a);q.fillStyle=c0;q.beginPath();q.moveTo(x-s*w,y+c*w);q.lineTo(x+c*l*.82-s*w,y+s*l*.82+c*w);q.lineTo(x+c*l,y+s*l);q.lineTo(x+c*l*.82+s*w,y+s*l*.82-c*w);q.lineTo(x+s*w,y-c*w);q.fill();q.fillStyle=c1;q.beginPath();q.moveTo(x,y);q.lineTo(x+c*l*.8,y+s*l*.8);q.lineTo(x+c*l,y+s*l);q.lineTo(x+c*l*.82+s*w,y+s*l*.82-c*w);q.lineTo(x+s*w,y-c*w);q.fill()}G.glow(3,x,y-r*.5,r*1.9,r*1.7,.5)};
+A.dive=(t,d)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,m=Math.min(w,H),z=m/390,cx=w/2,ty=H*(H>w?.6:.72)+F.n1(t*3)*4,v=F.ss(t,0,1.2),sc=(t*520+t*t*210)*z,lh=560*z,sh=G.calm?0:(2.4+3*F.ss(t,2,4.2))*z,ox=F.n1(t*31)*sh,oy=F.n1(t*37+9)*sh,out=F.ss(t,4.15,4.5);
+ x.setTransform(k,0,0,k,ox*k,oy*k);
+ // rétegek: hullámos határral egymás alatt
+ const n=D.ROCK.length,i0=Math.floor((sc-ty)/lh),i1=Math.floor((sc+H-ty)/lh);for(let i=i0;i<=i1;i++){const a=Math.max(0,Math.min(n-1,i+1)),im=G.I[D.ROCK[a]],y0=i*lh-sc+ty,y1=y0+lh;x.save();x.beginPath();x.moveTo(-30,H+60);for(let X=-30;X<=w+30;X+=9*z)x.lineTo(X,y0+F.fb(X/z*.017+i*9)*26*z+(((X/9/z)|0)%2)*4*z);x.lineTo(w+30,H+60);x.closePath();x.clip();if(im){const s=300*z;x.imageSmoothingEnabled=true;for(let Y=y0-30*z;Y<Math.min(H+30,y1+60*z);Y+=s){if(Y+s<-30)continue;for(let X=cx-s*Math.ceil(cx/s+.5)-((i*97)%200)*z;X<w+30;X+=s)x.drawImage(im,X,Y,s+.6,s+.6)}}else{x.fillStyle=D.ROCKC[a];x.fillRect(-30,y0-40,w+60,H+140)}x.restore();
+  x.strokeStyle='#120c08';x.lineWidth=5*z;x.beginPath();for(let X=-30;X<=w+30;X+=9*z){const Y=y0+F.fb(X/z*.017+i*9)*26*z+(((X/9/z)|0)%2)*4*z;X===-30?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();
+  // leletek: csontváz a mészkőben, kristálybarlang
+  if(a===0||a===1){const f=fossil(),s=(a?.92:1.05)*z,X=a?cx-190*z:cx+16*z,Y=y0+(a?.44:.4)*lh;x.save();x.translate(X,Y);x.scale(a?-s:s,s);x.translate(a?-300:-20,0);x.imageSmoothingEnabled=false;x.drawImage(f,0,0);x.restore();x.imageSmoothingEnabled=true}
+  if(a===2||a===4){for(let q=0;q<4;q++){const X=cx+(q%2?1:-1)*(110+60*h(i+q))*z,Y=y0+(.2+.23*q)*lh;x.fillStyle='#070a10';x.beginPath();x.ellipse(X,Y,64*z,40*z,.2*(q-1),0,7);x.fill();crys(X,Y+30*z,62*z,7,i*9+q*13,a===2?'#5b3fb0':'#1c8fb8',a===2?'#b79cff':'#9be8ff')}}}
+ // járat a gép mögött
+ const hw=70*z,wl=(Y,s)=>cx+s*(hw+F.fb((Y+sc)/z*.05+s*20)*9*z);x.fillStyle='#0d0907';x.beginPath();x.moveTo(wl(-20,-1),-20);for(let Y=-20;Y<ty-96*z;Y+=7*z)x.lineTo(wl(Y,-1),Y);x.lineTo(cx,ty+3*z);for(let Y=ty-96*z;Y>-20;Y-=7*z)x.lineTo(wl(Y,1),Y);x.closePath();x.fill();x.strokeStyle='#ff7a2a';x.lineWidth=2.4*z;G.al(.55);x.beginPath();x.moveTo(wl(ty-150*z,-1),ty-150*z);x.lineTo(wl(ty-96*z,-1),ty-96*z);x.lineTo(cx,ty+3*z);x.lineTo(wl(ty-96*z,1),ty-96*z);x.lineTo(wl(ty-150*z,1),ty-150*z);x.stroke();x.globalAlpha=1;
+ for(let q=0;q<12;q++){const p=(t*1.6+q/12)%1,Y=ty-330*z-p*330*z;G.puff(0,cx+(h(q)-.5)*80*z,Y,(18+20*h(q+2))*z,p,.4)}
+ // mélységgel erősödő izzás és sebességcsíkok
+ G.al(1);x.globalCompositeOperation='lighter';G.al(.2+.5*F.ss(t,1.5,4.4));x.drawImage(G.gl[2],-w*.35,H*.45,w*1.7,H*1.1);x.fillStyle='#ffd9a0';for(let q=0;q<26;q++){const Y=((h(q)*H*1.6-(t*(1500+1400*h(q+3))+t*t*500)*z)%(H*1.6)+H*1.6)%(H*1.6)-H*.3,X=h(q+5)*w;if(Math.abs(X-cx)<hw)continue;G.al(.16*v);x.fillRect(X,Y,1.6*z,(70+120*h(q+7))*z)}G.nor();
+ // a gép
+ const s=.86*z;x.save();x.translate(cx+F.n1(t*43)*1.4*z,ty);x.scale(s,s);x.translate(-398,-480);G.sp('d7',0,0);G.glow(1,398,462,96,112,.75);G.glow(0,398,480,44,40,1);G.glow(1,389,301,30,30,.8);G.glow(1,389,323,30,30,.8);G.spark(60,398,476,t+3,420,360,-2.9,-.24,2.6,31);G.spark(36,398,436,t+5,300,300,-3.6,.46,2,91);x.restore();
+ // kőtörmelék csapódik fel
+ for(let q=0;q<34;q++){const T=.4+.4*h(q),u=t+h(q+2),cc=Math.floor(u/T),p=u-cc*T,e=q*3+cc*7,X=cx+(h(e)-.5)*90*z+(h(e+1)-.5)*760*z*p,Y=ty-20*z-(260+520*h(e+2))*z*p+700*z*p*p,r=(3+9*h(e+3))*z;x.fillStyle=h(e+4)>.5?'#1d1410':'#5c4433';x.fillRect(X,Y,r*1.3,r)}
+ // áttörés: a kőzet megszűnik alatta
+ if(out>0){x.fillStyle='#040305';const Y=F.lerp(H+40*z,ty-60*z,out);x.beginPath();x.moveTo(-30,H+60);for(let X=-30;X<=w+30;X+=12*z)x.lineTo(X,Y+F.fb(X/z*.03+4)*44*z);x.lineTo(w+30,H+60);x.fill();for(let q=0;q<30;q++){const p=(t-4.2-h(q)*.2);if(p<0)continue;x.fillStyle='#2a1a12';const r=(8+26*h(q+3))*z;x.fillRect(cx+(h(q+1)-.5)*w*1.1,Y-20*z+p*p*1500*z*(.6+h(q+2)),r,r*.8)}}
+ G.scr();G.fill('#fff1cf',G.calm?0:.24*F.hit(t,0,.08));G.fill('#040305',F.ss(t,4.45,4.78))};
+A._goFree=()=>{SK=FO=null};
+})(window);
