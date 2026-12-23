@@ -12,7 +12,7 @@ const DUI={sig:'',last:{},
  names(){try{return Object.keys(S.cg).filter(n=>S.cg[n]>1e-6).sort((a,b)=>{const pa=DEP.bp(a),pb=DEP.bp(b);return(pb||0)-(pa||0)||S.cg[b]-S.cg[a]}).slice(0,7)}catch(e){return[]}},
  fr(){const c=DEP.used()/Math.max(1,cap()),s=DEP.stock()/Math.max(1,DEP.val('s')),T=DEP.trainPhase();return{m:cl(c,0,1),d:cl(s,0,1),t:T.away?(T.loaded?1-T.f*.0:0):0,tl:T.loaded,away:T.away,tf:T.f}},
  // a dioráma mini-modellje ikonnak; ha nincs, a vonalas ikon
- pic(k,ic){return(W.HDEP&&HDEP.ico&&HDEP.ico(k,DEP.lvl('m')))||ic},
+ pic(k,ic){return k==='m'&&W.DRIG&&DRIG.ico()||(W.HDEP&&HDEP.ico&&HDEP.ico(k,DEP.lvl('m')))||ic},
  // a Mozdony gomb felirata: úton a hátralévő idő, különben a szint
  train(){const T=DEP.trainPhase();return T.away?(T.loaded?'úton':'üresen vissza')+' · '+Math.max(0,Math.ceil((S.tw.t1-Date.now())/1e3))+' mp':DX.lvT('m')},
  // a felső „átfolyó” sor: gép -> depó; a gombok a tartályok (a gép gombja a Raktár lapra visz)

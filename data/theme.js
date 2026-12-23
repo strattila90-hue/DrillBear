@@ -340,8 +340,8 @@ W.THEMEDATA=Object.freeze({
   CRANE:Object.freeze([43,14,11]),// darutorony: x, y, magasság
   MACH:Object.freeze([17.2,12,13,6]),// a fúrógép dokkhelye (v7.31: hátával a Műhely jobb falának ürítőkapujánál; pihenőben DOCKDATA.REST_DX-szel előrébb): x, y, hossz (x), szélesség (y)
   PAD:Object.freeze([17,12,18.6,6.6]),// a gép placca a Műhely jobb fala előtt
-  TREES:Object.freeze([[1,44],[8,45],[1,36],[55.5,19],[55.5,40],[55.5,30],[55.5,6],[44,1],[30,1],[1,3],[1,9],[55.5,42.2]]),// a bekötőút, a mellékvágány és a targonca útja mellől odébb
-  LAMPS:Object.freeze([[22.6,29.6],[28.6,27],[43.6,28.4],[30,10.8],[18,9]]),
+  TREES:Object.freeze([[1,44],[8,45],[1,36],[55.5,19],[55.5,40],[55.5,30],[55.5,6],[44,1],[13,1],[1,3],[1,9],[55.5,42.2]]),// a bekötőút, a mellékvágány és a targonca útja mellől odébb
+  LAMPS:Object.freeze([[22.6,29.6],[28.6,27],[43.6,28.4],[28.2,11.8],[18,9]]),
   WK_RIM:'rgba(255,236,190,.55)',// v6.13: a munkások peremfénye (bal-felső élek)
   WK_SH:Object.freeze({L:4.2,C:'rgba(0,0,0,.26)'}),// v6.13: a munkások vetett árnyéka: hossz a figura-egységben, szín
   GRASS:Object.freeze(['#4f6a2e','#5a7834','#46602a']),
@@ -410,7 +410,7 @@ W.THEMEDATA=Object.freeze({
   BARRELS:Object.freeze([[31,14,0],[31.9,14.3,1],[31.3,15.1,2],[24,38.6,0],[24.9,38.9,2],[25.4,38,1],[44.6,13.6,2]]),// x, y, szín (0 piros, 1 kék, 2 rozsdás)
   DRUM:Object.freeze([['#a8321f','#7a2014','#c85a40'],['#2f5a8a','#1f3c5e','#4a7ab0'],['#7a4a26','#553018','#9a6a3a']]),
   TIRES:Object.freeze([[27.5,36.5],[28.6,37.2]]),PALLETS:Object.freeze([[7.6,33.2,0,2],[9.4,33.2,0,1],[11.2,33.2,0,0]]),
-  SCRAP:Object.freeze([4.6,38]),BENCH:Object.freeze([37,13.8]),FLAG:Object.freeze([30.2,10.6,7]),
+  SCRAP:Object.freeze([4.6,38]),BENCH:Object.freeze([37,13.8]),FLAG:Object.freeze([43.9,12.7,7]),
   FLAGC:Object.freeze(['#c8302a','#f2f2f2','#3a8a3a']),// zászló: piros-fehér-zöld
   BIRDS:3,BIRD_Z:15,BIRD_R:14,  // madarak: darab, magasság, a kör sugara (m)
   // v6.05: mozdonygenerációk a 20 fejlesztési szinten (js/hd2dloco.js). lm: ettől a szinttől (0-tól számolva), L: hossz (m),

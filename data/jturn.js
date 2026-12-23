@@ -37,6 +37,11 @@ W.JTDATA=F({
  TREAD_IN:.13,        // a futófelület a lánckép külső széléhez képest beljebb, m
  /* fény: iránya a néző rendszerében (jobbra, le, a néző felé), környezeti és irányított rész, határok */
  LIGHT:[-.42,-.6,.68],AMB:.5,DIF:.62,L_MIN:.5,L_MAX:1.32,SPEC:.5,SPEC_P:18,
+ ISO:[.25,-.85,.62],  // a fény iránya az álló, izometrikus képen (a, b, z a gép rendszerében; js/depotrig.js)
+ /* az izometrikus kép álló részei, hátulról előre: a közép, félszélesség, h felső, h alsó, szélesítés, ferdeség, nyílás sugara, a nyílás helye lejjebb */
+ ISO_POST:[[-12.75,.5,-2.75,-1.75,1.2,0,0,0],[-11,.47,-3.85,-2.45,1.15,0,.42,.1],[-10.4,.23,-3.15,-2.45,1.2,0,.2,.06],[-9.96,.23,-3.15,-1.95,1.2,0,.2,.06],[-9.5,.23,-3,-1.95,1.2,0,.2,.06],[-7.55,.68,-3.95,-2.05,1,.5,0,0]],
+ ISO_IN:.12,
+ ISO_CAP:[-10.25,-2.09,.41,.45],ISO_CAPC:['#4a2817','#a9683f','#8a5030','#a9683f','#6d3d24'],// a kazán homloklapja: a, h, sugár (h, z); gyűrűk színei
  CONE_S:.34,          // |sin(yaw)| eddig úszik át az oldalkép fejfestése a körbefutó horonyfestésre
  FLUTES:2,            // a horonycsempe ismétlése körben (csempénként 4 horony)
  TEETH:[4,.115],       // vídiafogak soronként és sugaruk (m)

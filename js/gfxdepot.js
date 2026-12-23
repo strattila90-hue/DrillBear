@@ -154,7 +154,7 @@ const GDEP={T:{},real:0,loading:0,ver:0,app:null,P:null,built:false,bad:'',last:
     const R=GD.ROAD,rd=GDEP.road;rd.position.set(t.PW,R[1]);rd.width=R[2]-t.PW;rd.height=R[3];rd.tilePosition.set(-t.PW,-R[1])}}
   const k=s/D.PPM;
   // v7.31: a gép a dokkhelytől Q.mo méterre (tolatás a Műhely ürítőkapujához)
-  {const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2,mo=Number.isFinite(Q.mo)?Q.mo:0;GDEP.foot(GDEP.mach,m[0]+mo+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,s,ox,oy,k*mk)}
+  {const m=t.MACH,mk=D.MACH_K,mh=(1-mk)/2,mo=Number.isFinite(Q.mo)?Q.mo:0;if(!(W.DRIG&&DRIG.place(P,GDEP.mach,m,mo,s,ox,oy)))GDEP.foot(GDEP.mach,m[0]+mo+m[2]*mh,m[1]+m[3]*mh,m[2]*mk,m[3]*mk,s,ox,oy,k*mk)}
   // garat, törő, hajtófej: a gép előtt állnak
   {const b=t.BELT,pr=t.PROC;const F=PF;F[0]=b[0]-1.35;F[1]=b[1]-.75;F[2]=2.7;F[3]=3.1;F[4]=pr[0]-.2;F[5]=b[1]-.8;F[6]=pr[1]+.4;F[7]=b[4]+1.6;F[8]=b[2]-1.15;F[9]=b[1]-1.55;F[10]=3.3;F[11]=3.3;
    for(let i=0;i<3;i++){const o=i*4,q=GDEP.pl[i];GDEP.foot(q,F[o],F[o+1],F[o+2],F[o+3],s,ox,oy,s*(F[o+2]+F[o+3])/Math.max(1,q.texture.width))}}

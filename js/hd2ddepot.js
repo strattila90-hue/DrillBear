@@ -65,8 +65,8 @@ function ground(c,t,PW,PH){quad(c,t.GRASS[0],0,0,0,PW,0,0,PW,PH,0,0,PH,0);
 // v7.0 (7b): a placc szaggatott szegélye (Pixi-módban a talaj csempe, ez marad C2D)
 function padLine(c,t){const p=t.PAD;
  c.lineWidth=Math.max(1,s*.25);c.setLineDash([s*.8,s*.8]);c.strokeStyle='#e0b030';c.beginPath();mv(c,p[0],p[1],0);ln(c,p[0]+p[2],p[1],0);ln(c,p[0]+p[2],p[1]+p[3],0);ln(c,p[0],p[1]+p[3],0);c.closePath();c.stroke();c.setLineDash([])}
-function fence(c,PW,PH){c.strokeStyle='#5a5e66';c.lineWidth=Math.max(1,s*.1);c.beginPath();for(let q=0;q<=PW-10;q+=2){mv(c,q,.3,0);ln(c,q,.3,1.6)}for(let q=2;q<=PH;q+=2){mv(c,.3,q,0);ln(c,.3,q,1.6)}
- mv(c,0,.3,1.5);ln(c,PW-10,.3,1.5);mv(c,.3,0,1.5);ln(c,.3,PH,1.5);mv(c,0,.3,.8);ln(c,PW-10,.3,.8);mv(c,.3,0,.8);ln(c,.3,PH,.8);c.stroke()}
+function fence(c,PW,PH){c.strokeStyle='#5a5e66';c.lineWidth=Math.max(1,s*.1);c.beginPath();const g=W.BOREDATA?W.BOREDATA.GATE:null,a=g?g[0]:PW-10,b=g?g[1]:PW-10;/* kapu a járat felé */for(let q=0;q<=PW-10;q+=2){if(q>a&&q<b)continue;mv(c,q,.3,0);ln(c,q,.3,1.6)}if(g)for(let i=0;i<2;i++){mv(c,g[i],.3,0);ln(c,g[i],.3,2)}for(let q=2;q<=PH;q+=2){mv(c,.3,q,0);ln(c,.3,q,1.6)}
+ mv(c,0,.3,1.5);ln(c,a,.3,1.5);mv(c,b,.3,1.5);ln(c,PW-10,.3,1.5);mv(c,.3,0,1.5);ln(c,.3,PH,1.5);mv(c,0,.3,.8);ln(c,a,.3,.8);mv(c,b,.3,.8);ln(c,PW-10,.3,.8);mv(c,.3,0,.8);ln(c,.3,PH,.8);c.stroke()}
 // v7.31: két vágány (fő- és mellékvágány) váltópárral, a teljes kép hosszán (js/hd2dyard.js); Pixi-módban a sütött sávon túl csempék
 function rail(c,t,PH){const GD=W.GROUNDDATA,gx=W.GDDATA,Y=GD?GD.RAIL_Y:null,ya=PXM&&gx?gx.BAKE_Y[0]:Y?Y[0]:-20,yb=PXM&&gx?PH+gx.BAKE_Y[1]:Y?Y[1]:PH+10;
  if(W.HYARD&&GD){HYARD.tracks(c,t,KIT,ya,yb,PXM);return}const x=t.RAIL_X,w=t.RAIL_W;if(!PXM)quad(c,t.BALLAST,x-w/2-.5,ya,0,x+w/2+.5,ya,0,x+w/2+.5,yb,0,x-w/2-.5,yb,0);
@@ -109,7 +109,7 @@ function beltFrame(c,t,lb){const b=t.BELT,n=lb>=3?2:1;for(let k=0;k<n;k++){const
  discY(c,px+pw*.5,b[1]+b[4]+.62,1.5,.9,16,.18,0,t.BRS[1]);discY(c,px+pw*.5,b[1]+b[4]+.63,1.5,.5,12,0,0,t.BRS[0]);discY(c,px+pw*.5,b[1]+b[4]+.64,1.5,.18,8,0,0,t.IRON[1]);
  winR(c,px+pw,b[1]+.2,1.6,.8,.6,t.ORE[0])}
 // v7.31: MOX – a gép eltolása a dokkhelytől (+x, m): pihenőben DOCKDATA.REST_DX, kirakodáskor 0 (tolatva a Műhely ürítőkapujához áll; js/depotdock.js)
-let MOX=0;
+let MOX=0;const PUF0=[1.35,1.95,7,2.5,3.1,6.6];// a C2D gép kéményei (js/depotrig.js képéé: DRIGDATA.PUFF)
 function machine(c,t){const m=t.MACH,x=m[0]+MOX,y=m[1],l=m[2],w=m[3],C=t.COP,B=t.BRS,I=t.IRON;
  // lánctalpak
  box(c,x+.5,y,0,l-3.5,1.5,1.4,I);box(c,x+.5,y+w-1.5,0,l-3.5,1.5,1.4,I);
@@ -138,8 +138,8 @@ function machine(c,t){const m=t.MACH,x=m[0]+MOX,y=m[1],l=m[2],w=m[3],C=t.COP,B=t
  box(c,x+8.2,y+.5,1.1,.45,w-1,3.2,I);box(c,x+8.2,y+.5,4.2,.45,w-1,.15,B);
  if(W.JSK&&JSK.on()){box(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,['#9aa1a9','#5d636b','#3c4148']);hlines(c,x+7.9,y+1.7,4.35,1.2,w-3.4,.3,.15,'rgba(20,16,14,.8)')}}
 // v7.0 (7b): PXM = a Pixi-depó süti ezt a réteget – a talaj, a fák, a lámpák, a gép és az üzem ott sprite, a toronydaru tornya ide kerül
-function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLine(c,t);else ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);if(W.HYARD)HYARD.ground(c,t,KIT,PXM);/* v7.31: út, gyalogjárók, aknák, árok */fence(c,PW,PH);
- if(!PXM&&W.GARDEN)GARDEN.draw(c,t,KIT,tree,0);if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}
+function staticLayer(c,t,ls,lb,lit){const PW=t.PW,PH=t.PH,G=DIRT();if(PXM)padLine(c,t);else ground(c,t,PW,PH);if(G)G.ground(c,t,KIT);if(W.HYARD)HYARD.ground(c,t,KIT,PXM);/* v7.31: út, gyalogjárók, aknák, árok */
+ if(!PXM&&W.GARDEN)GARDEN.draw(c,t,KIT,tree,0);if(W.HBORE){HBORE.path(c,t,KIT);HBORE.mound(c,t,KIT)}/* a fúrt járat: a gép itt jött fel */fence(c,PW,PH);if(!PXM)for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]<34)tree(c,q[0],q[1],i)}
  yard(c,t,ls);office(c,t,lit);rail(c,t,PH);if(W.HYARD)HYARD.crossing(c,t,KIT);workshop(c,t,lit);beltFrame(c,t,lb);if(W.HYARD)HYARD.gallery(c,t,KIT,lb);
  if(!PXM)for(let i=0;i<t.LAMPS.length;i++)lampPost(c,t.LAMPS[i][0],t.LAMPS[i][1]);
  if(G)G.props(c,t,KIT);if(W.HSHED)HSHED.static(c,t,KIT);if(W.HFDRY)HFDRY.static(c,t,KIT);if(W.HTAP)HTAP.static(c,t,KIT,ls);/* v7.31: csapolás – az olvasztó a Depó szintjével nő *//* v7.31: a Műhely ürítőkapuja, öntöde */if(PXM){tower(c,t);return}/* v7.31: a gép képkockánként rajzolódik (tolat) */for(let i=0;i<t.TREES.length;i++){const q=t.TREES[i];if(q[0]+q[1]>=34&&q[0]<t.RAIL_X)tree(c,q[0],q[1],i)}if(W.GARDEN)GARDEN.draw(c,t,KIT,tree,1)}
@@ -264,7 +264,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   if(W.HPLANT&&t.STEEL)HPLANT.dyn(c,t,KIT,tt,DG.sp);
   if(!PXM&&W.LIFE)for(let i=0;i<LIFE.N;i++)worker(c,t,i,tt);
   {const G=DIRT();if(G)G.dyn(c,t,KIT,tt)}
-  {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+MOX+1.35,m[1]+1.95,7,ph2,k2,2);puff(c,t,m[0]+MOX+2.5,m[1]+3.1,6.6,ph2,k2,3)}c.globalAlpha=1}
+  {const ws=t.WS,ph=(tt*.25)%1;for(let k2=0;k2<5;k2++)puff(c,t,ws[0]+3.2,ws[1]+3.7,ws[4]+4.6,ph,k2,1);const m=t.MACH,ph2=(tt*.4)%1,f=PXM&&W.DRIG&&DRIG.on?DRIGDATA.PUFF:PUF0;for(let k2=0;k2<4;k2++){puff(c,t,m[0]+MOX+f[0],m[1]+f[1],f[2],ph2,k2,2);puff(c,t,m[0]+MOX+f[3],m[1]+f[4],f[5],ph2,k2,3)}c.globalAlpha=1}
   // vonat: a mozdony orra itthon a daru mellett, indulás a −y irányba
   const lmR=lvR('m'),LL=W.HLOCO&&t.LOCOT?HLOCO.len(lmR):t.LOCO_L,f=T?T.f:0,ld=!!(T&&T.loaded),mvv=f>0&&f<1,WL=Math.min(t.WAG_L,(t.PH-t.HOME_Y-LL-.5)/N),yN=t.HOME_Y-f*(t.HOME_Y+LL+N*WL+24),wt=lv<2?0:lv<4?1:2;
   // a kocsik töltöttsége: itthon a daru tölti (HB.wf), úton a valódi elszállított mennyiség (S.tw.kg)
