@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"再試行",
 "reason:":"理由:",
 "Too far – tap a block near the machine.":"遠すぎ – マシン近くのブロックをタップ。",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"ここでは移れない – マシン前方の十分に長いトンネルをタップ。",
+"Another cavity lies in the way – the machine cannot change over here.":"別の空洞が途中にある – ここでは移れない。",
 "Yard":"ヤード",
 "Belt":"ベルト",
 "Loco":"機関車",

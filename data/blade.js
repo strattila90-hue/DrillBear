@@ -28,18 +28,26 @@ W.LKDATA=F({
  BOX_PAD_M:1,       // a rekord dobozának ráhagyása a kimarható terület körül
  CUT_MAX:24,        // ennyi kimart rekord lehet egyszerre (a legrégebbi esik ki, a gép közelében lévő soha)
  KEEP_M:20,         // a gép ennyire lévő rekordját a betelés nem törli
- CUT_K_M:.27,       // marási teljesítmény: A = CUT_K · v · k (m²/s); puha kőzetben az R9-es forduló ~1,6× az egyenes fúrás idejének
+ CUT_K_M:.8,        // marási teljesítmény: A = CUT_K · v · k (m²/s); v7.39: .27 -> .8, a gép kevesebbet áll a kanyarban (tulajdonos kérése)
+ TURN_V:1.27,       // v7.39: sebesség-szorzó az ívben (4/π): a pálya lépcsős (2·R út a π/2·R hosszú íven), így a gép az ív mentén is a fúrási sebességgel halad
+ SW_M:1,            // v7.40: S-kanyarban a dörzspajzs ennyivel a második ív kezdete után vált oldalt …
+ SW_S:.15,          // … és ha ennyi ideig nem tud haladni (a test a másik oldalon akad el), újra a másik oldalon mar
+ SW_N:4,            // haladás nélkül legfeljebb ennyi oldalváltás; utána a test lecsiszolja a maradékot (S_TRIM_M)
+ S_TRIM_M:.2,       // … és ha így sem fér el (a csukló mögötti sarok, ahová a pajzs nem ér): a test a körvonalán túl ennyit csiszol le
+ S_STALL_S:10,      // S-kanyarban ennyi haladás és új kimart cella nélküli idő után a forduló megszakad (az oldalváltás a STUCK_S őrt újraindítja)
+ S_CUT_M:8,         // S-kanyarban az első ív kimart sávja legfeljebb eddig tart az ív után (hosszú közbülső egyenesnél a rekord 30 m-es korlátja miatt)
+ S_STEP_M:.05,      // S-kanyarban marás közben egy szimulációs lépés legfeljebb ennyi (a kész járatban a gyors haladás maratlan csipkéket hagyna)
  MIN_K:.15,         // keményebb kőzetben a marás legfeljebb erre lassul, de nem áll meg (PDLDATA.MIN_K)
  P_IN_MIN:.2,       // a belső lemez nyomása puha kőzetben a névleges ennyiszerese
  APPR_M:2,          // menet közben az ív előtt ennyivel kezd lassítani és nyitni
- V_APPR:.6,         // a közelítés sebességtényezője
+ V_APPR:1,          // a közelítés sebességtényezője
  TAIL_M:1,          // a karok a farok kiérése után még ennyit kint maradnak
- OPEN_S:.6,         // nyitás (állóhelyben a gép ennyit vár)
+ OPEN_S:.35,        // nyitás (állóhelyben a gép ennyit vár)
  PRESS_S:.4,        // a nyomás felfutása
  RELIEF_S:.3,       // nyomásleengedés
- SPIN_S:1.2,        // a lánc lepörgése
- CLOSE_S:.6,        // behúzás
- RAMP_S:1.5,        // a sebesség fokozatos visszaállása
+ SPIN_S:.6,         // a lánc lepörgése
+ CLOSE_S:.4,        // behúzás
+ RAMP_S:.6,         // a sebesség fokozatos visszaállása
  N_CYL:5,           // hidraulikus henger oldalanként (a futómű vázcsomópontjaihoz)
  PISTON_D_M:.12,    // a henger dugattyúátmérője
  // ---- bekötés (js/blade.js, 3. lépés) ----

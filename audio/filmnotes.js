@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm kottája (v7.39). Eredeti zene, 100 BPM, a jelenetváltásokra komponálva.
+/* DrillBear™ – a kisfilm kottája (v7.41). Eredeti zene, 100 BPM, a jelenetváltásokra komponálva.
    Főmotívum: D–A–G–F–E… moll alakban a zenélődobozé (a könyv titka), dúr alakban a rézfúvósoké (a gép).
    A kotta tiszta adat: [idő mp, 0 zene | 1 zörej, hangszer (audio/filminst.js), hang, hossz, erő, egyéb], idő szerint rendezve. */
 (function(W){

@@ -1,4 +1,4 @@
-# Terv v7.39: új kisfilm és történet – „Mi lehet odalent?”
+# Terv v7.41: új kisfilm és történet – „Mi lehet odalent?”
 
 Kérés: a kisfilm készüljön újra a 8 képes forgatókönyvből (lehet benne több jelenet is), időrendben, szép zoomos animációval; legyen a játéknak története; utána verzióemelés.
 Módosítás: **nincs szöveg**, csak a képek mesélnek; moziszerű, izgalmas, felfedező hangulat. A szálba kerüljön bele, hogy mennyire nem ismerjük a Földet: Verne (Utazás a Föld középpontja felé), legendák, mítoszok, a földrengések ereje, mi lehet odalent.
@@ -45,7 +45,7 @@ A 8. kép időrendben a 7. elé kerül. Számtábla, képkeret, felirat, cím ne
 - Mentés: `S.bk` = a lapon legutóbb látott mélység méterben (ebből tudja, mi új). A rajz állása `S.max`-ból számolódik, így régi mentésben is azonnal megvan.
 
 ## Fájlok
-- új: `data/film.js`, `core/film/timeline.js`, `render/film/*.js` (színpad, felvonások), `audio/filmscore.js`, `data/book.js`, `render/bookpage.js`, `ui/screens/film.css`, `ui/screens/book.js`, `ui/screens/book.css`, `assets/story/*.webp`, `tests/v739.js`
+- új: `data/film.js`, `core/film/timeline.js`, `render/film/*.js` (színpad, felvonások), `audio/filmscore.js`, `data/book.js`, `render/bookpage.js`, `ui/screens/film.css`, `ui/screens/book.js`, `ui/screens/book.css`, `assets/story/*.webp`, `tests/v741.js`
 - módosul: `js/intro.js` (lejátszó, a külső felülete ugyanaz), `ui/screens/hud.css`, `ui/screens/knowledge.js`, `index.html`, `sw.js` (`A`, `STORY_PRE`, `V`), `mobile/copy-web.js`, `lang/*.js`, régi tesztek, `tools/shots.js`, `tools/monkey.js`, README-k, `THIRD_PARTY.md`
 
 ## Képletek
@@ -60,4 +60,4 @@ Hiányzó kép: a film kimarad, a játék elindul. Háttér: a film ideje megál
 Egy vászon, legfeljebb 2× képpontsűrűség; a saját rajzú jelenetek kis felbontású vászonra készülnek. Képkockánként nem jön létre új objektum. A játéktér a film alatt nem rajzolódik.
 
 ## Kiadás
-v7.39, `drillup-v273`; teljes tesztfutás; weboldal és APK csak külön jóváhagyással.
+v7.41, `drillup-v274`; teljes tesztfutás; weboldal és APK csak külön jóváhagyással.

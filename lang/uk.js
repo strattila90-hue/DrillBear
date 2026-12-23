@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"Спробувати ще",
 "reason:":"причина:",
 "Too far – tap a block near the machine.":"Задалеко – торкнись блоку біля машини.",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"Тут не перейти – торкнися тунелю перед машиною, де він достатньо довгий.",
+"Another cavity lies in the way – the machine cannot change over here.":"На шляху інша порожнина – тут машина не перейде.",
 "Yard":"Склад",
 "Belt":"Конвеєр",
 "Loco":"Локо",

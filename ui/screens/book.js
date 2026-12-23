@@ -1,4 +1,4 @@
-/* DrillBear™ – a könyv a játékban (v7.39): szöveg nélküli történet. A Tudás fül tetején egy képkártya nyitja.
+/* DrillBear™ – a könyv a játékban (v7.41): szöveg nélküli történet. A Tudás fül tetején egy képkártya nyitja.
    Az utolsó lap addig rajzolódik ki, ameddig a gép már lejutott; minden réteghez egy megelevenedő metszet tartozik (data/book.js).
    Koppintás a rétegre: a metszete; koppintás a képre: a következő. A középpontot elérve a mag felizzik, és lejátssza a zárófilmet.
    Mentés: S.bk = a lapon legutóbb látott mélység (m); ebből tudja, mi új. A rajz: render/bookdesk.js, render/bookpage.js, stílus: ui/screens/book.css. */

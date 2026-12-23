@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"फिर प्रयास करें",
 "reason:":"कारण:",
 "Too far – tap a block near the machine.":"बहुत दूर – मशीन के पास का खंड छुएँ।",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"यहाँ नहीं बदल सकते – मशीन के आगे सुरंग छुएँ, जहाँ वह काफ़ी लंबी हो।",
+"Another cavity lies in the way – the machine cannot change over here.":"रास्ते में दूसरी गुहा है – मशीन यहाँ नहीं बदल सकती।",
 "Yard":"यार्ड",
 "Belt":"बेल्ट",
 "Loco":"लोको",

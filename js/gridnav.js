@@ -7,6 +7,7 @@
    • Felszíni helybenfordulás (skid-steer): irányváltáskor a test PIVOT_S alatt, simán gyorsulva–lassulva fordul meg (GRN.yaw),
      a két lánctalp szemei ellentétesen futnak (GRN.tp – js/turn3d.js), a talpak alól por és kő verődik fel (GRN.dust).
    • Látható rácsháló (Beállítások, alapból ki): halvány cellavonalak a gép körül.
+   • Átállás (v7.40): a menetiránnyal párhuzamos, meglévő járatra koppintva a gép S-kanyarral átfúr oda, és a koppintott pontnál megáll.
    Képkockánként nincs foglalás: a terv, az útvonal-puffer (Float32Array) és a nézet-számok újrahasznosítottak; a rajz egy-egy útvonal.
    Kapcsoló: S.set.grid (alapból BE; 0 = ki – a régi irányítás). */
 (function(W){
@@ -17,7 +18,7 @@ const GD=()=>W.GRIDDATA;
 const DASH=[6,5],NODASH=[];let RGB='';const rgb=()=>RGB||(RGB='rgb('+GD().COL+')');
 const ST_NONE=0,ST_S1=1,ST_TURN=2,ST_S2=3;
 const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
- P:{type:0,d1:'',d2:'',s1:0,R:0,s2:0,stop:0,ex:0,ed:0,x0:0,y0:0},
+ P:{type:0,d1:'',d2:'',s1:0,R:0,s2:0,stop:0,ex:0,ed:0,x0:0,y0:0,th:0,mid:0},
  B:new Float32Array(((W.GRIDDATA&&W.GRIDDATA.PATH_MAX)||72)*2),nB:0,
  v:new Float64Array(6),// cx, cy, rx, ry, K, zo – az utolsó képkocka nézete (koppintás -> világ)
  piv:0,pu:0,pf:0,pt:0,tp:0,
@@ -25,21 +26,36 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
  gv(){try{return S.set.gridv===1}catch(e){return false}},
  // a js/arc.js rács-ága kérdezi: a következő ív kényszerített sugara (0: a helyzet szerinti)
  takeR(){const r=GRN.R;GRN.R=0;return r},
- cancel(){GRN.act=0;GRN.stage=ST_NONE;GRN.nB=0;GRN.R=0;GRN.issued=0},
+ cancel(){GRN.act=0;GRN.stage=ST_NONE;GRN.nB=0;GRN.R=0;GRN.issued=0;GRN.ln=0},
  // saját irányparancs (a go() ilyenkor nem bontja a célzást)
  cmd(s){GRN.own=1;try{if(typeof go==='function')go(s)}catch(e){if(W.DBG)DBG.err='gridnav: '+(e.message||e)}GRN.own=0},
  mv(){try{return typeof S.st==='string'&&S.st.length===1&&'LRUD'.indexOf(S.st)>=0}catch(e){return false}},
+ cur(){return GRN.mv()?S.st:(typeof S.ahd==='string'&&S.ahd.length===1&&'LRUD'.indexOf(S.ahd)>=0?S.ahd:'')},
+ /* v7.40: átállás a párhuzamos járatba S-kanyarral. ln: átállás folyik (az aknában sem zuhan le, js/tunnels.js arcHeld), LN: a kijelölt járat
+    (x0, d0, x1, d1) a rajzhoz, lr: a legutóbbi eredmény. Visszaad: 0 elindult, 1 a gép mögé koppintott vagy a járat túl rövid, 2 más üreg van az útban, -1 nem ilyen koppintás */
+ ln:0,lr:-1,LN:new Float64Array(4),
+ lane(mx,md){if(!W.NET||!W.ARC||!W.GRID||ARC.pl||!(S.depth>2.5))return -1;const cur=GRN.cur();if(!GRID.isDir(cur))return -1;
+  const hz=GRID.VX[cur]!==0,own=hz?S.depth:S.x,C=GRID.C();let ax=NaN,bd=Infinity;/* a koppintott, a menetiránnyal párhuzamos járat tengelye (az ívek rövid lépcsői nem számítanak) */
+  NET.each(mx,md,g=>{if((hz?g[1]!==g[3]:g[0]!==g[2])||Math.abs(hz?g[2]-g[0]:g[3]-g[1])<C||!NET.hit(g,mx,md,GD().LANE_PAD_M))return false;const a=hz?g[1]:g[0],q=Math.abs((hz?md:mx)-a);if(q<bd){bd=q;ax=a}return false});
+  if(!(Math.abs(ax-own)>=2*NET.hw-GRID.eps())||(hz&&ax<=2.5))return -1;
+  const x=hz?mx:ax,d=hz?ax:md,vx=hz?1:0,vy=hz?0:1,t=hz?mx:md,lo=t-NET.reach(x,d,-vx,-vy),hi=t+NET.reach(x,d,vx,vy),P=GRN.P;
+  if(GRID.lane(P,S.x,S.depth,cur,ax,lo,hi,t))return 1;if(!ARC.lane(P)){P.type=GRID.T_NONE;return 2}
+  GRN.nB=GRID.path(GRN.B,P);const n=GRN.LN;n[0]=hz?lo:ax;n[1]=hz?ax:lo;n[2]=hz?hi:ax;n[3]=hz?ax:hi;
+  GRN.act=1;GRN.ln=1;GRN.stage=ST_TURN;GRN.issued=1;GRN.rem=0;GRN.idleT=0;if(cur==='U'){if(!GRN.mv())S.st=ARC.pl.legs[0][0]}/* felfelé a go() a csörlőt hívná */else GRN.cmd(cur);if(S.st==='idle'){ARC.pl=null;GRN.cancel()}return 0},
  // célpont: világ-koordináta (m); a terv a mostani irányból és mozgásból készül
  target(mx,md){if(!GRN.on()||!W.GRID)return false;if(W.ARC&&ARC.pl)return false;
-  const mv=GRN.mv(),cur=mv?S.st:(typeof S.ahd==='string'&&S.ahd.length===1&&'LRUD'.indexOf(S.ahd)>=0?S.ahd:'');
+  GRN.lr=GRN.lane(mx,md);if(GRN.lr>=0)return GRN.lr===0;/* v7.40: párhuzamos járatra koppintva átállás */
+  const mv=GRN.mv(),cur=GRN.cur();
   const P=GRID.plan(GRN.P,S.x,S.depth,cur,mv,mx,md);if(P.type===GRID.T_NONE)return false;
   GRN.nB=GRID.path(GRN.B,P);GRN.act=1;GRN.stage=ST_S1;GRN.rem=P.s1;GRN.issued=0;GRN.idleT=0;
   if(P.type===GRID.T_BACK&&mv)GRN.cmd('idle');return true},
  // a lépéshossz korlátja egyenes szakaszon (a js/arc.js cap()-je hívja, ha nincs ív): a gép pontosan a fordulópontban áll meg
  /* az ív vége a szimuláción belül: a második egyenes számolása azonnal indul (különben a képkocka-eseményig túlfutna) */
  sync(){if(GRN.act&&GRN.stage===ST_TURN&&GRN.issued&&!(W.ARC&&ARC.pl)){GRN.stage=ST_S2;GRN.rem=GRN.P.s2}},
- cap(d){GRN.sync();if(!GRN.act||(GRN.stage!==ST_S1&&GRN.stage!==ST_S2))return d;const P=GRN.P,dir=GRN.stage===ST_S1?P.d1:P.d2;if(S.st!==dir)return d;return Math.min(d,Math.max(0,GRN.rem))},
- after(d){GRN.sync();if(!GRN.act||!(d>0)||(GRN.stage!==ST_S1&&GRN.stage!==ST_S2))return;const P=GRN.P,dir=GRN.stage===ST_S1?P.d1:P.d2;if(S.st===dir)GRN.rem-=d},
+ d2(){return GRN.ln?GRN.P.d1:GRN.P.d2},// a második egyenes iránya: átállás után az eredeti menetirány
+
+ cap(d){GRN.sync();if(!GRN.act||(GRN.stage!==ST_S1&&GRN.stage!==ST_S2))return d;const P=GRN.P,dir=GRN.stage===ST_S1?P.d1:GRN.d2();if(S.st!==dir)return d;return Math.min(d,Math.max(0,GRN.rem))},
+ after(d){GRN.sync();if(!GRN.act||!(d>0)||(GRN.stage!==ST_S1&&GRN.stage!==ST_S2))return;const P=GRN.P,dir=GRN.stage===ST_S1?P.d1:GRN.d2();if(S.st===dir)GRN.rem-=d},
  // állapotgép – a képkocka-eseményből (a szimuláción kívül, mert irányparancsot ad)
  frame(dt){if(!GRN.act)return;if(!GRN.on()||(W.NET&&NET.falling)||!(S.depth>0)){GRN.cancel();return}
   const P=GRN.P,e=GRID.eps(),T=GRID;
@@ -49,7 +65,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
   if(GRN.stage===ST_TURN){
    if(!GRN.issued){if(P.stop&&S.st!=='idle'){GRN.cmd('idle');return}GRN.R=P.R;GRN.cmd(P.d2);GRN.issued=1;if(!(W.ARC&&ARC.pl)&&S.st!==P.d2){GRN.R=0;GRN.cancel()}return}
    if(!(W.ARC&&ARC.pl)){GRN.stage=ST_S2;GRN.rem=P.s2}else if(S.st==='idle')GRN.stuck(dt)}/* az ív közben más állította meg (tele raktér, üzemanyag): 2 mp után a célzás leáll */
-  if(GRN.stage===ST_S2){if(GRN.rem<=e){GRN.done();return}if(S.st!==P.d2&&!(W.ARC&&ARC.pl)){GRN.cmd(P.d2);if(S.st!==P.d2)GRN.stuck(dt)}}},
+  if(GRN.stage===ST_S2){if(GRN.rem<=e){GRN.done();return}const d2=GRN.d2();if(S.st!==d2&&!(W.ARC&&ARC.pl)){if(!GRN.ln)GRN.cmd(d2);if(S.st!==d2)GRN.stuck(dt)}}},
  stuck(dt){GRN.idleT+=dt||0;if(GRN.idleT>2)GRN.cancel()},
  done(){GRN.cmd('idle');GRN.cancel();try{if(W.MX&&MX.mech)MX.mech(false)}catch(e){}},
  /* felszíni helybenfordulás: a kívánt tájolás (yawT) felé simított (smootherstep) elfordulás PIVOT_S alatt; visszaad: az új yaw */
@@ -83,6 +99,8 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
     x.moveTo(ax-hx*s+px*s*.8,ay-hy*s+py*s*.8);x.lineTo(ax,ay);x.lineTo(ax-hx*s-px*s*.8,ay-hy*s-py*s*.8);x.stroke()}}
   // célzás: vonalsugár a géptől a célig + az előre megrajzolt ív + a célblokk kerete
   if(GRN.act&&GRN.nB>1){const B=GRN.B,Pn=GRN.P,ex=cx+(Pn.ex-rx)*K,ey=cy+(Pn.ed-ry)*K;
+   if(GRN.ln){const n=GRN.LN,h=W.NET.hw,m=g.TAP_MAX_CELLS*C,a0=Math.max(n[0]-h,S.x-m),b0=Math.max(n[1]-h,S.depth-m),a1=Math.min(n[2]+h,S.x+m),b1=Math.min(n[3]+h,S.depth+m);/* v7.40: a kijelölt járat halvány kiemelése */
+    if(a1>a0&&b1>b0){x.globalAlpha=g.PREV_A*.28;x.fillStyle=rgb();x.fillRect(cx+(a0-rx)*K,cy+(b0-ry)*K,(a1-a0)*K,(b1-b0)*K)}}
    x.globalAlpha=g.PREV_A*.6;x.strokeStyle=rgb();x.lineWidth=Math.max(1,K*.12);x.setLineDash(DASH);x.beginPath();x.moveTo(cx+(S.x-rx)*K,cy+(S.depth-ry)*K);x.lineTo(ex,ey);x.stroke();x.setLineDash(NODASH);
    x.globalAlpha=g.PREV_A;x.lineWidth=Math.max(2,K*.3);x.beginPath();x.moveTo(cx+(B[0]-rx)*K,cy+(B[1]-ry)*K);for(let i=1;i<GRN.nB;i++)x.lineTo(cx+(B[i*2]-rx)*K,cy+(B[i*2+1]-ry)*K);x.stroke();
    const hs=C*.5*K;x.lineWidth=Math.max(1.5,K*.18);x.strokeRect(ex-hs,ey-hs,hs*2,hs*2)}
@@ -92,7 +110,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
   const v=GRN.v,zo=v[5]>0?v[5]:1,K=v[4];if(!(K>0))return 3;const mx=v[2]+(px/zo-v[0])/K,md=v[3]+(py/zo-v[1])/K,C=GRID.C(),g=GD();
   if(!Number.isFinite(mx)||!Number.isFinite(md))return 3;
   if(Math.abs(mx-S.x)>g.TAP_MAX_CELLS*C||Math.abs(md-S.depth)>g.TAP_MAX_CELLS*C){try{toast(L('{i:target} Túl messze – koppints a gép közelében egy blokkra.','{i:target} Too far – tap a block near the machine.'))}catch(e){}return 4}
-  if(!GRN.target(mx,md))return 5;try{if(typeof beep==='function')beep(660,.04,.03,'sine')}catch(e){}return 0}
+  GRN.lr=-1;if(!GRN.target(mx,md)){if(GRN.lr>0)try{toast(GRN.lr===1?L('{i:target} Itt nem tud átállni – koppints a járatra a gép előtt, ahol elég hosszú.','{i:target} Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.'):L('{i:target} Másik üreg van az útban – itt nem tud átállni a gép.','{i:target} Another cavity lies in the way – the machine cannot change over here.'))}catch(e){}return 5}try{if(typeof beep==='function')beep(660,.04,.03,'sine')}catch(e){}return 0}
 };
 W.GRN=GRN;
 if(W.on)on('frame',dt=>{try{GRN.frame(dt)}catch(e){if(W.DBG)DBG.err='gridnav: '+(e.message||e);GRN.cancel()}});

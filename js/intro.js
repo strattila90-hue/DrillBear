@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm lejátszója (v7.39). Szöveg nélküli mozifilm: csak kép, zene és hang.
+/* DrillBear™ – a kisfilm lejátszója (v7.41). Szöveg nélküli mozifilm: csak kép, zene és hang.
    A képsort a render/film/ rajzolja (színpad: stage.js, felvonások: act_*.js), az ütemterv és a kameraút a data/film.js-ben,
    a zene az audio/filmnotes.js-ben van. Itt csak az indulás, az óra, a szüneteltetés és a kihagyás él.
    Új játékosnál a főmenü után egyszer indul (localStorage du_intro); a Beállításokból és a könyvből bármikor újranézhető.

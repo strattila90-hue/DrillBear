@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm időszámítása és kameraútja (v7.39).
+/* DrillBear™ – a kisfilm időszámítása és kameraútja (v7.41).
    Tiszta függvények: nincs DOM, nincs vászon, nincs állapot – a film bármely pillanata ugyanabból a t-ből mindig ugyanaz.
    Kameraút: lapos tömb, kulcsonként 5 szám: [idő mp, közép x, közép y, látómező (forrás-képpont), átmenet a következőhöz].
    Átmenet: 0 lágy (indul és megáll), 1 egyenletes, 2 gyorsuló, 3 lassuló. A nagyítás mértani arányban változik, ezért a zoom egyenletesnek látszik. */

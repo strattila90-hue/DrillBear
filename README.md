@@ -32,12 +32,22 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
-## What's new in v7.39 – a real film, and a story without a word
+## What's new in v7.41 – a real film, and a story without a word
 - **New intro film** (80 seconds, no captions): an old book by lamplight, Verne's crater and mushroom forest, dragons and the giant catfish that shakes the ground, the earthquake, how little we really know – then the dream, the plan, the machine, and the dive to what is waiting down there.
 - **Its own music and sound**, played by the game itself: no audio files, and it follows the music and sound volume. Skip it any time; replay it from Settings or from the book.
 - **The book** on the Knowledge tab: the last page draws itself as deep as you have drilled, with a living engraving for each of the 11 layers. No text, no pop-ups; a dot on the tab shows when there is something new. Works at once with old saves.
 - **Reach the centre of the Earth** and the book opens into a short closing film.
 - Works offline, on phone, tablet and desktop, and respects the device's reduced-motion setting.
+
+## What's new in v7.40 – change over into a parallel tunnel with a tap
+- Drilling alongside an existing tunnel or shaft, **tap that tunnel ahead of the machine**: it drills an S-curve across, ends up straight in the other tunnel facing the same way, and stops at the point you tapped.
+- The S-shaped path and the chosen tunnel are highlighted before the machine gets there. Tap closer than the curve needs and it stops at the end of the curve, with its tail still in it. If the tunnel is too short, you tapped behind the machine, or another cavity lies in the way, the machine stays put and a message says why.
+- Needs the grid steering setting (on by default). Any arrow button takes control back at once.
+
+## What's new in v7.39 – big hand-drawn menu icons, quicker turns
+- **Main menu**: six new, individually drawn vector icons, about 2.5 times bigger, with the label underneath; the buttons are taller.
+- **Underground turns** are over a third quicker: the friction shield grinds faster, and the machine keeps its drilling speed along the arc.
+- During a turn the arrow and the label show the new direction all the way instead of flickering between the two.
 
 ## What's new in v7.38.2 – its own identity as an installed app
 - Installed from the GitHub Pages address, the game now has its own app identity, so it can no longer be mixed up with another app installed from the same address.

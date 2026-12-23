@@ -2020,6 +2020,8 @@ W.I18N_PACK={
 "Retry":"إعادة المحاولة",
 "reason:":"السبب:",
 "Too far – tap a block near the machine.":"بعيد جدًا – اضغط كتلة قرب الآلة.",
+"Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.":"لا يمكن الانتقال هنا – اضغط النفق أمام الآلة حيث يكون طويلًا بما يكفي.",
+"Another cavity lies in the way – the machine cannot change over here.":"تجويف آخر يعترض الطريق – لا يمكن للآلة الانتقال هنا.",
 "Yard":"الساحة",
 "Belt":"السير",
 "Loco":"القاطرة",

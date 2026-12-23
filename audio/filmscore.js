@@ -1,4 +1,4 @@
-/* DrillBear™ – a kisfilm hangsávjának lejátszója (v7.39).
+/* DrillBear™ – a kisfilm hangsávjának lejátszója (v7.41).
    A kottát (audio/filmnotes.js) 2,4 mp-es darabokban, a háttérben kiszámolja (OfflineAudioContext), mindig néhány darabbal a film előtt járva,
    és a kész darabokat játssza le: gyenge telefonon sem recseg, hangfájl sincs. A film órája és a hang egymáshoz igazodik (drift). */
 (function(W){
