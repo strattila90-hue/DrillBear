@@ -32,6 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.38.1 – other apps keep their offline copies
+- An update now removes only the game's own old files; until now it also removed the stored copies of the other apps at the same address.
+- The icon installed from the GitHub Pages address opens the game too.
+
 ## What's new in v7.38 – a real dashboard, bigger building signs, automatic boiler
 - **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in all 10 languages.
 - **Science tab**: a small microscope tab at the right edge of the playfield; the page slides in from the side, and the tab flashes during a quake.

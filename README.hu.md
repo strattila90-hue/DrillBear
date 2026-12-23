@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.38.1 – a többi app offline példánya is megmarad
+- Frissítéskor a játék már csak a saját régi fájljait törli; eddig az ugyanazon a címen lévő többi app tárolt példányát is törölte.
+- A GitHub Pages címről telepített ikon is a játékot nyitja meg.
+
 ## v7.38 – valódi kezelőpanel, nagyobb épülettáblák, magától működő kazán
 - **Kezelőpanel**: egyetlen kopott acéllap sárgaréz peremekkel, csavarokkal, porral, olajfolttal és karcokkal; süllyesztett üvegű műszerek, benyomódó réz gombok, és mind a 10 nyelven hézag nélkül illeszkedő mezők.
 - **Tudomány fül**: kis mikroszkópos fül a játéktér jobb szélén; a lap oldalról csúszik be, földrengéskor a fül villog.
