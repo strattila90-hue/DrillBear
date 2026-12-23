@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"灰の王",
 "turning…":"旋回中…",
 "FAST RETURN":"高速帰還",
-"Press and hold":"長押し",
 "SCIENCE":"科学",
 "CONTROLS":"操作",
 "SAMPLE":"試料",

@@ -8,8 +8,7 @@
 #nv .nl{letter-spacing:normal;text-align:center}
 #v .b,#mm .m3k{white-space:normal;overflow-wrap:break-word;hyphens:auto}
 /* a főmenü gombjai: teljes szavak; ha egy szó túl hosszú, a MM2.fitAll() kicsinyíti (legalább 12 px) */
-#mm .m3b span,#mm .m3fb span{white-space:normal;overflow-wrap:normal;hyphens:manual}
-#mm .m3fb span{letter-spacing:.02em}
+#mm .m3b span{white-space:normal;overflow-wrap:normal;hyphens:manual}
 #mm .m3b{padding-inline:var(--sp-2)!important}
 .upT b{white-space:normal;overflow-wrap:break-word;hyphens:auto;text-overflow:clip;line-height:1.1}
 /* keskeny kijelzőn a megvehető csempét a zöld keret és ár jelzi, a nyíl helye az összegé */

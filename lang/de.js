@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"Aschenfürst",
 "turning…":"dreht…",
 "FAST RETURN":"SCHNELLRÜCKKEHR",
-"Press and hold":"Gedrückt halten",
 "SCIENCE":"LABOR",
 "CONTROLS":"STEUERUNG",
 "SAMPLE":"GESTEIN",

@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"Pán popela",
 "turning…":"otáčí se…",
 "FAST RETURN":"RYCHLÝ NÁVRAT",
-"Press and hold":"Podrž stisknuté",
 "SCIENCE":"VĚDA",
 "CONTROLS":"OVLÁDÁNÍ",
 "SAMPLE":"VZOREK",

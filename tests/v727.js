@@ -51,9 +51,9 @@ t('szélsőértékek és noGC: rövid pálya, NaN ívhossz, 6371 km-es mélység
 // ---- 2. lépés: bekötés a játékba ----
 group('Z145) v7.27 csuklós gép – bekötés: Műhely-rajz, főoldali kép, fordulási animáció, dörzspajzs-szövegek (nincs kopás, nincs csere), rezgés, R9, verzió');
 const rd=f=>require('fs').readFileSync(R_+f,'utf8');
-t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v266; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
+t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v267; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
  const ix=rd('index.html'),sw=rd('sw.js');ok(ix.includes('<script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'));
- for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.34'/.test(ix));ok(sw.includes("V='drillup-v266'"));
+ for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.35'/.test(ix));ok(sw.includes("V='drillup-v267'"));
  const g=boot(),LK=g.sb.LK,K_=g.sb.LKP,AD=g.sb.ARTDATA;ok(LK.env.A===AD,'csuklós mód');near(K_.a0(LK.env),-AD.SH_POS_M-AD.SH_L_M/2,1e-9);near(K_.a1(LK.env),-AD.SH_POS_M+AD.SH_L_M/2,1e-9);
  ok(K_.a0(LK.env)>-AD.LF_M,'a pajzs az elülső részen');near(K_.inMax(LK.env),AD.SH_OUT_M-AD.SH_IN_M,1e-9);eq(LK.CA.length,3,'a pajzs három hengere')});
 t('A döntés: minden rácsos forduló R9 (állóhelyből is); a csuklós gép R9-en belefér a csuklószögbe',()=>{
@@ -82,7 +82,7 @@ t('fordulási animáció (3D): a modell a csuklónál kettévágva, a hátsó r�
  let fills=0,bad=0;const x={save(){},restore(){},beginPath(){},closePath(){},fill(){fills++},stroke(){},arc(a,b){if(!isFinite(a)||!isFinite(b))bad++},moveTo(a,b){if(!isFinite(a)||!isFinite(b))bad++},lineTo(a,b){if(!isFinite(a)||!isFinite(b))bad++},set fillStyle(v){},set strokeStyle(v){},set lineWidth(v){},set lineJoin(v){}};
  for(const y of[0,.4,1.2,1.57,2.6,Math.PI])T3.draw(x,{yaw:y,sx:1.1,sp:.3});ok(fills>100,'lapok: '+fills);eq(bad,0,'véges koordináták');ok(Math.abs(T3.ja)<=AD.T3_BEND_RAD+1e-12);
  const src=rd('js/turn3d.js');ok(/function split\(F,SX\)/.test(src)&&/split\(build\(/.test(src),'a modell a csuklónál kettévágva (gyorsítótárazva)');ok(/T3_BELLOW_M/.test(src))});
-t('főoldali kép: assets/medve_hero.jpg változatlan méretű (900×638, a menü képarányához), JPEG, a hátsó rész a csuklónál elhajlítva (a régi képtől eltér)',()=>{
+t('főoldali kép: assets/medve_hero.jpg változatlan méretű (900×638, a poszterekhez), JPEG, a hátsó rész a csuklónál elhajlítva (a régi képtől eltér)',()=>{
  const b=require('fs').readFileSync(R_+'assets/medve_hero.jpg');eq(b[0],0xff);eq(b[1],0xd8);let i=2,w=0,h=0;while(i<b.length){if(b[i]!==0xff){i++;continue}const m=b[i+1];if(m>=0xc0&&m<=0xc3){h=b.readUInt16BE(i+5);w=b.readUInt16BE(i+7);break}i+=2+b.readUInt16BE(i+2)}
- eq(w,900);eq(h,638);ok(b.length<200e3,'méret '+b.length);ok(/aspect-ratio:900\/638/.test(rd('ui/screens/mainmenu.css')))});
+ eq(w,900);eq(h,638);ok(b.length<200e3,'méret '+b.length)});
 };

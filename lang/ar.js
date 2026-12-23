@@ -2288,7 +2288,6 @@ W.I18N_PACK={
 "Ash Lord":"سيد الرماد",
 "turning…":"يستدير…",
 "FAST RETURN":"عودة سريعة",
-"Press and hold":"اضغط مع الاستمرار",
 "SCIENCE":"العلوم",
 "CONTROLS":"التحكم",
 "SAMPLE":"عينة",
