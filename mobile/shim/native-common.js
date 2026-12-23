@@ -1,7 +1,7 @@
 /* DrillUp – minden natív appban (GitHub APK, Google Play, iOS) betöltött kiegészítés; a copy-web.js illeszti be, a weboldalra nem kerül.
    - rezgés (Haptics), megosztás (Share), mentés-exportálás fájlba (Filesystem + Share)
    - a böngészős teljes képernyő kikapcsolva (a WebView-ban elrontaná a képet)
-   Hálózatot nem használ. Az önfrissítés külön fájl (native-app.js), a Play-változatból kimarad (window.PLAYBUILD). */
+   Hálózatot nem használ. Az önfrissítés külön fájlban van, a Play-változatból kimarad (window.PLAYBUILD). */
 (function(W){
 'use strict';
 const C=W.Capacitor;if(!C||!C.registerPlugin)return;
