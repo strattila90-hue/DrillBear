@@ -1,0 +1,14 @@
+/* DrillBear™ – a kisfilm vászna és az átugrás gombja (v7.39, js/intro.js). Réteg: screens. A filmben nincs szöveg. */
+@layer screens{
+#introOv{position:fixed;inset:0;z-index:10000;background:#000;opacity:1;transition:opacity .55s ease;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#introOv.out{opacity:0;pointer-events:none}
+#introCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* a képek betöltéséig: egy pislákoló fénypont, mint a film első lámpája */
+#introOv.wait::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ffce78;box-shadow:0 0 26px 10px rgba(255,170,70,.5);opacity:0;animation:filmW 1.4s ease-in-out .5s infinite}
+@keyframes filmW{50%{opacity:.8}}
+/* a felső fekete sávban ül, halványan, hogy ne vonja el a figyelmet; érintéskor kivilágosodik */
+#introSkip{position:absolute;right:calc(env(safe-area-inset-right,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 10px);width:48px;height:48px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:none;box-shadow:none;color:#e9d8b4;opacity:.42;cursor:pointer;transition:opacity .2s}
+#introSkip::before,#introSkip::after{content:none}
+#introSkip .icn{width:22px;height:22px}
+#introSkip:hover,#introSkip:focus-visible,#introSkip:active{opacity:1}
+}

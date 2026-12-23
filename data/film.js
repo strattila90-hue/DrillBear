@@ -14,6 +14,8 @@ W.FILM={BEAT,END,DUR:END*BEAT,ID:PLAN.map(p=>p[0]),SC:PLAN.map(p=>p[1]*BEAT).con
  ROCK:['layer_02_uledekes_kozet','layer_03_granit','layer_04_bazalt','layer_05_peridotit','layer_06_ringwoodit','layer_07_bridgmanit','layer_08_d2'],ROCKC:['#77796a','#9a5a58','#38424f','#3c5a2a','#1f6f86','#6e3a26','#8a1c12'],
  // sáv a kép alján-tetején a képernyő magasságának arányában: [idő mp, álló, fekvő]
  BAR:[0,.13,.11, 9.6,.13,.1, 14.4,.1,.08, 24,.08,.07, 26.4,.1,.08, 36,.13,.1, 44.4,.12,.09, 54,.07,.06, 63.6,.05,.05, 64.8,0,0, 72,0,0, 76.8,.1,.08, 79.8,.13,.11],
+ // rezgés: [idő mp, minta, …]
+ HAP:[2.98,8,5.8,[20,30,30],20.88,[40,30,60],23.8,[90],24,[70,30,90,30,120,40,160,40,120,40,90],26.4,[50,40,70,40,90,40,120],31.6,12,32.2,12,32.8,12,45,30,46.2,40,48.6,50,61.8,[25,40,60],63.6,[60,40,60,40,60],67.2,[50,30,50,30,50],71.4,[90,40,60],73.8,[180],74.4,14,75,14,75.6,16,76.2,18],
  PAL:{ink:[0x120a08,0x2a160e,0x4a2816,0x744322,0xa66c34,0xd49c52,0xf0cd8a,0xfff2cc],fire:[0x1a0606,0x4a0d08,0x8c1c0a,0xcc3c10,0xf0701c,0xffa436,0xffd76a,0xfff8d0],
   sea:[0x070b0d,0x0f1d22,0x183338,0x27504f,0x46786c,0x7fa585,0xc3cf9f,0xfaf0cf],night:[0x05060c,0x0c1020,0x161d38,0x26315a,0x42527e,0x7486aa,0xb4c2d8,0xf4f7ff],
   blood:[0x0e0507,0x2a0a0d,0x521013,0x86201a,0xbd4326,0xe57f3c,0xfac574,0xfff3cf],steel:[0x0b0c0e,0x1c1f22,0x34393d,0x565d61,0x828a8b,0xafb4ae,0xd9d6c6,0xf8f2de]},

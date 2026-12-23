@@ -529,14 +529,6 @@ body.cin #mmap{display:none!important}
 @media (max-width:380px){.joy.lev{width:124px;height:124px}.hbSide{height:136px}.hbMid,.hbMid .gauges.hudG,.hbMid .gauges.hudG canvas{height:68px}.hbMid .gauges.hudG{grid-template-columns:18px 18px minmax(0,1fr) minmax(0,1fr)}
  .hbSide #bBK .bl{font-size:8.5px!important;max-width:54px}.hbSide #bSP .spl{font-size:9px!important}}
 @media (prefers-reduced-motion:reduce){.lvH .lvK{transition:none}.lvH.kk .lvT{animation:none}}
-/* ===== bevezető animáció ===== */
-#introOv{position:fixed;inset:0;z-index:200;background:#000;transition:opacity .5s ease}
-#introOv.out{opacity:0;pointer-events:none}
-#introCv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#introSub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 9%);transform:translateX(-50%);width:min(88vw,560px);text-align:center;color:#fff4dc;font:600 clamp(15px,4.2vw,21px)/1.4 Georgia,serif;text-shadow:0 2px 6px #000,0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity .4s ease;pointer-events:none}
-#introSub.in{opacity:1}
-#introSkip{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);padding:9px 16px;border-radius:20px;border:1px solid rgba(232,184,74,.7);background:rgba(0,0,0,.5);color:#f2e2c2;font:600 14px var(--ui-font,system-ui);cursor:pointer;min-height:40px}
-#introSub.hi{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 70px)}
 /* filmes kisfilmek (cutscene.js) */
 #cutOv{position:fixed;inset:0;z-index:190;background:#000;transition:opacity .45s ease;touch-action:none}
 #cutOv.out{opacity:0;pointer-events:none}
@@ -544,9 +536,6 @@ body.cin #mmap{display:none!important}
 #cutSub{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 2.2%);transform:translateX(-50%);width:min(90vw,600px);text-align:center;color:#fff4dc;font:600 clamp(13px,3.6vw,18px)/1.35 Georgia,serif;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .6s ease}
 #cutSub.in{opacity:1}
 #cutSkip{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);width:44px;height:44px;border-radius:22px;border:1px solid rgba(232,184,74,.6);background:rgba(0,0,0,.45);color:#f2e2c2;font:600 16px system-ui;cursor:pointer}
-/* a bevezető is letterboxos: a felirat az alsó fekete sávban */
-#introSub{bottom:calc(env(safe-area-inset-bottom,0px) + 2.4%)}
-#introSub.hi{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 2.4%)}
 /* ===== v5.69 nagy kijelző: a kezelőfelület az ablakmérettel együtt nő (--uis, desk.js); kezdőbarát HAZA gomb ===== */
 html.dsk .gauges.hudR{zoom:var(--uisG,1);top:clamp(96px,16%,150px)}
 html.dsk .dock.hudB,html.dsk #cinBtn,html.dsk #ckBtn,html.dsk #pnBtn,html.dsk #rgBtn,html.dsk #lecBtn,html.dsk #mmap,html.dsk #homeBig,html.dsk #srfCard,html.dsk #stoCard{zoom:var(--uis,1)}

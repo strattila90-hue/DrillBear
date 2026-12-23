@@ -5,18 +5,20 @@
 const F=W.FTL,D=W.FILM,PI2=Math.PI*2;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const GC=['255,232,186','255,164,64','255,84,24','150,206,255','255,255,255','104,255,138'];
-const G={x:null,w:1,h:1,dp:1,t:0,calm:false,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,
+const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,
  // ---- képek ----
  load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{G.ok=true;return true},()=>{G.free();return false});return G._p},
- free(){G.I={};G.ok=false;G._p=null;G.gl=G.pf=G.vg=G.gn=null;G.ln=null;if(W.PIX)W.PIX.free()},
+ free(){G.I={};G.ok=false;G._p=null;G.gl=G.pf=G.vg=G.gn=G.x=null;if(W.PIX)W.PIX.free();for(const f of G.fr)f()},fr:[],
  // egyszer legyártott segédrajzok: fényfoltok, füstpamacsok, szemcse
  art(){G.gl=GC.map(c=>{const v=mk(128,128),q=v.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.25,`rgba(${c},.55)`);g.addColorStop(.6,`rgba(${c},.14)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,128,128);return v});
   // füst: 0 világos gőz, 1 barna por, 2 sötét füst
   G.pf=[[222,214,200],[142,112,80],[58,50,48]].map((c,k)=>{const v=mk(28,28),q=v.getContext('2d');for(let y=0;y<28;y++)for(let x=0;x<28;x++){const a=Math.atan2(y-14,x-14),r=Math.hypot(x-13.5,y-13.5),R=10.5+2.4*F.n1(a*2.2+k*9+20);if(r>R)continue;const l=.8+.22*((14-y)+(14-x)*.5)/14+.1*(F.h(x*7+y*31+k)-.5),e=r>R-1.4?.55:1;q.fillStyle=`rgba(${c.map(z=>Math.min(255,z*l)|0)},${.8*e})`;q.fillRect(x,y,1,1)}return v});
   const n=mk(192,192),q=n.getContext('2d'),d=q.createImageData(192,192);let s=11;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=s%256;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);G.gn=n},
  // ---- képkocka ----
- begin(cv,t){const dp=Math.min(2,W.devicePixelRatio||1),w=cv.clientWidth||W.innerWidth,h=cv.clientHeight||W.innerHeight,a=Math.round(w*dp),b=Math.round(h*dp);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;G.vg=null}
-  G.x=G.x&&G.x.canvas===cv?G.x:cv.getContext('2d');G.w=w;G.h=h;G.dp=dp;G.t=t;G.scr();G.x.globalAlpha=1;G.x.globalCompositeOperation='source-over';G.x.fillStyle='#000';G.x.fillRect(0,0,w,h);if(W.PIX)W.PIX.size(w,h,172)},
+ begin(cv,t){const dp=Math.min(G.cap,W.devicePixelRatio||1),w=cv.clientWidth||W.innerWidth,h=cv.clientHeight||W.innerHeight,a=Math.round(w*dp),b=Math.round(h*dp);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;G.vg=null}
+  G.x=G.x&&G.x.canvas===cv?G.x:cv.getContext('2d');G.w=w;G.h=h;G.dp=dp;G.t=t;G.scr();G.x.globalAlpha=1;G.x.globalCompositeOperation='source-over';G.x.fillStyle='#000';G.x.fillRect(0,0,w,h);if(W.PIX)W.PIX.size(w,h,G.res)},
+ // utómunka a jelenet után: sötétedő szélek, filmszemcse, sávok
+ end(){G.vign(.5);G.grain(.1);G.bars()},
  scr(){G.x.setTransform(G.dp,0,0,G.dp,0,0)},
  // kamera; sh: rázkódás (forrás-képpont), ro: dőlés
  view(C,t,sh,ro){if(G.calm){sh=0;ro=0}const V=F.view(G.w,G.h,C.P,C.L,t,C.B,(sh||0)*1.3+Math.abs(ro||0)*420,G.V),k=G.dp*V[0],sx=sh?F.n1(G.t*31)*sh:0,sy=sh?F.n1(G.t*37+50)*sh:0;
@@ -42,7 +44,7 @@ const G={x:null,w:1,h:1,dp:1,t:0,calm:false,I:{},gl:null,pf:null,vg:null,gn:null
  pix(z,ox,oy){const p=W.PIX,x=G.x;p.show();G.scr();x.imageSmoothingEnabled=false;z=z||1;const w=G.w*z,h=G.h*z;x.drawImage(p.cv,(G.w-w)/2+(ox||0),(G.h-h)/2+(oy||0),w,h);x.imageSmoothingEnabled=true},
  vign(a){const x=G.x;if(!G.vg){const v=mk(96,96),q=v.getContext('2d'),g=q.createRadialGradient(48,48,20,48,48,66);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.6,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,.95)');q.fillStyle=g;q.fillRect(0,0,96,96);G.vg=v}G.scr();G.al(a);x.drawImage(G.vg,0,0,G.w,G.h);x.globalAlpha=1},
  grain(a){const x=G.x,s=384,k=Math.floor(G.t*18),ox=-F.h(k)*192,oy=-F.h(k+.5)*192;G.scr();x.globalCompositeOperation='overlay';G.al(a);for(let X=ox;X<G.w;X+=s)for(let Y=oy;Y<G.h;Y+=s)x.drawImage(G.gn,X,Y,s,s);G.nor()},
- bars(){const B=D.BAR,t=G.t,n=B.length;let i=0;while(i+3<n&&t>=B[i+3])i+=3;const j=Math.min(i+3,n-3),u=F.ss(t,B[i],B[j]),k=F.ss(G.w/G.h,.72,1.45),a=B[i+1]+(B[i+2]-B[i+1])*k,b=B[j+1]+(B[j+2]-B[j+1])*k,h=G.h*(a+(b-a)*u);if(h<=.5)return;G.scr();G.x.fillStyle='#000';G.x.fillRect(0,0,G.w,h);G.x.fillRect(0,G.h-h,G.w,h)}
+ bars(){const B=G.bar||D.BAR,t=G.t,n=B.length;let i=0;while(i+3<n&&t>=B[i+3])i+=3;const j=Math.min(i+3,n-3),u=F.ss(t,B[i],B[j]),k=F.ss(G.w/G.h,.72,1.45),a=B[i+1]+(B[i+2]-B[i+1])*k,b=B[j+1]+(B[j+2]-B[j+1])*k,h=G.h*(a+(b-a)*u);if(h<=.5)return;G.scr();G.x.fillStyle='#000';G.x.fillRect(0,0,G.w,h);G.x.fillRect(0,G.h-h,G.w,h)}
 };
 W.FSTG=G;W.FSC=W.FSC||{};
 })(window);

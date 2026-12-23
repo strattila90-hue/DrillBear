@@ -89,5 +89,5 @@ A.dive=(t,d)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,m=Math.min(w,H),z=m/390,cx=w/2,ty=
  // áttörés: a kőzet megszűnik alatta
  if(out>0){x.fillStyle='#040305';const Y=F.lerp(H+40*z,ty-60*z,out);x.beginPath();x.moveTo(-30,H+60);for(let X=-30;X<=w+30;X+=12*z)x.lineTo(X,Y+F.fb(X/z*.03+4)*44*z);x.lineTo(w+30,H+60);x.fill();for(let q=0;q<30;q++){const p=(t-4.2-h(q)*.2);if(p<0)continue;x.fillStyle='#2a1a12';const r=(8+26*h(q+3))*z;x.fillRect(cx+(h(q+1)-.5)*w*1.1,Y-20*z+p*p*1500*z*(.6+h(q+2)),r,r*.8)}}
  G.scr();G.fill('#fff1cf',G.calm?0:.24*F.hit(t,0,.08));G.fill('#040305',F.ss(t,4.45,4.78))};
-A._goFree=()=>{SK=FO=null};
+G.fr.push(()=>{SK=FO=null});
 })(window);
