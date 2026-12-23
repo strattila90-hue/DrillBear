@@ -52,6 +52,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
      visszafelé haladva a szakaszok x-tartományát összegezzük; ha bármelyik a forró zónán át vezet, zár */
   for(let i=tr.length-1;i>=0;i--){const t=tr[i];if(!t||(t[0]!=='L'&&t[0]!=='R'))break;x+=(t[0]==='R'?-1:1)*Math.max(0,+t[1]||0);if(x<a)a=x;if(x>b)b=x}
   if(a===b||!Number.isFinite(a+b))return null;for(const s of SITES)if(b>s.x-HOT&&a<s.x+HOT)return s;return null},
+ /* v7.32: szabad hely (m) x-től dir (±1) felé a felszínen a legközelebbi, felszerelés nélkül tiltott forró zónáig – a helybenfordulás nem léphet be oda (js/gridnav.js) */
+ room(x,dir){let r=Infinity;if(!(S.depth<3)||VOL.gearOk())return r;for(const s of SITES){const d=(s.x-x)*dir-HOT-.5;if((s.x-x)*dir>0)r=Math.min(r,Math.max(0,d))}return r},
  /* v7.23: HAZA a pálya szélénél – a felszíni út (a nyom végétől az első U/D bejegyzésig tartó vízszintes szakaszok) a szélen (EDGE) túlra
     vezethet (mélyben, 3 m alatt a szél nem érvényes); a felszínen a szél minden lépésben megállította a gépet (H -> idle villogás).
     Ilyenkor a szakaszok egyetlen, egyenes szakasszá vonódnak össze a felszíni út kezdőpontjáig. Igaz, ha változtatott a nyomon. */

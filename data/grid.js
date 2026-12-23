@@ -20,6 +20,7 @@ W.GRIDDATA=Object.freeze({
  EPS_M:.02,             // pozíció-tűrés a csomópontokon, m
  ARR_N:12,              // az előnézeti ív pontjai negyedívenként
  PATH_MAX:72,           // az előnézeti útvonal legtöbb pontja (előre lefoglalt puffer)
+ CEN_M:6.5,             // a gép közepe az orrtól (m) – e körül fordul helyben, js/gridnav.js
  PIVOT_S:1.35,          // a felszíni helybenfordulás ideje, s
  TRK_V:3.2,             // a lánctalpszemek látszó sebessége fordulás közben, m/s
  DUST_HZ:34,            // porfelverődés üteme fordulás közben, 1/s

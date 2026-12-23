@@ -16,7 +16,7 @@ const A=W.JSK={off:0,main:0/* 1: a következő OUTL a játék fő gépe */,live:
  frame(dt){if(!A.on()||!(dt>0))return;if(dt>.1)dt=.1;const e=LK.env,st=LK.st,n=W.NET,fall=!!(n&&n.falling),k=A.scale();
   if(LK.gx&&!fall&&e.n>=3){A.S.LF_M=-D.HX*k;A.S.LR_M=D.LG*k;ART.pose(LK.P,LK.Lc,e.n,LK.T2[0],A.S,A.O,A.T);A.w=A.O[10]}else A.w=ART.relax(e.A,A.w,dt);
   const cut=LK.on&&st.ph===2&&st.eIn>0&&st.sMax<=st.s&&typeof S!=='undefined'&&S.st!=='idle',gi=st.eIn>.01?1:0,q=dt/D.GRIT_S;A.gi=gi>A.gi?Math.min(gi,A.gi+q):Math.max(gi,A.gi-q);
-  A.cut=cut;A.ht=fall?cl((n.bkT||0)/1.5,0,1):cut?Math.min(1,A.ht+dt/D.HEAT_S):Math.max(0,A.ht-dt/D.COOL_S)},
+  A.cut=cut;A.ht=fall?(W.ARM&&ARM.hot)||0:cut?Math.min(1,A.ht+dt/D.HEAT_S):Math.max(0,A.ht-dt/D.COOL_S)},
  cut:false,
  /* drawF: a gép saját rendszerébe átszámolt állapot; ang: a gép szöge, fc: tükrözés. Visszaad: a helyi csuklószög */
  sync(ang,fc){if(!A.on())return 0;const st=LK.st,M=W.ARM,be=M?M.e:0,fall=be>=.03&&(!!(W.NET&&NET.falling)||st.op<.02);A.dr=true;A.fall=fall;
@@ -36,7 +36,7 @@ const A=W.JSK={off:0,main:0/* 1: a következő OUTL a játék fő gépe */,live:
  /* a Műhely szerkezeti rajza (js/bpdraw.js): egyenes gép, kissé kitolt pajzsokkal – a felső a szemcsés, az alsó a sima oldalával */
  bp(g){try{A.shield(g,-1,.24,1,0);A.shield(g,1,.24,0,0);A.joint(g,0)}catch(e){if(W.DBG)DBG.err='jskin bp: '+(e.message||e)}return g}
 };
-let oc=null,ox=null,spG=null,spS=null,spH=null;
+let oc=null,ox=null,spG=null,spS=null,spH=null,spL=null;
 const rnd=(()=>{let s=7;return()=>{s=(s*16807)%2147483647;return s/2147483647}})();
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*PX);c.height=Math.ceil(h*PX);const x=c.getContext('2d');if(x&&x.setTransform)x.setTransform(PX,0,0,PX,0,0);return[c,x]};
 /* pajzslap-textúrák: a lap felső éle a fal felé néz. PAD méter ráhagyás körben */
@@ -58,6 +58,8 @@ function sprites(){if(spG||typeof document==='undefined')return!!spG;const l=D.S
    for(let k=0;k<7;k++){x.fillStyle=k%3?'#6f6156':'#d9d2c4';const r=.018+rnd()*.018;x.fillRect(q+.03+rnd()*(ww-.08),t-r*.7,r,r)}}spG=c}
  // izzó él
  {const[c,x]=mk(w,H);const g=x.createLinearGradient(0,PAD-.09,0,PAD+h*.42);g.addColorStop(0,'rgba(255,120,20,0)');g.addColorStop(.17,'rgba(255,196,90,1)');g.addColorStop(.3,'rgba(255,130,30,.85)');g.addColorStop(1,'rgba(200,40,0,0)');x.fillStyle=g;x.fillRect(PAD+.05,0,l-.1,H);spH=c}
+ // fényudvar az izzó él körül
+ {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x&&x.createRadialGradient(32,32,2,32,32,32);if(g){g.addColorStop(0,'rgba(255,170,70,.75)');g.addColorStop(.4,'rgba(255,110,30,.3)');g.addColorStop(1,'rgba(255,80,10,0)');x.fillStyle=g;x.fillRect(0,0,64,64);spL=c}}
  return true}
 const line=(x,a,b,c,d,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
 const dot=(x,a,b,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,TAU);x.fill()};
@@ -76,7 +78,7 @@ A.shield=function(x,sd,e,g,ht){const cb=D.SH_B+e,sh=-Math.sqrt(Math.max(0,.72*.7
   x.lineCap='round';for(let i=0;i<2;i++){const a=D.ARM_A[i],q=a-sh*.35+(i?.22:-.22)*(1-Math.min(1,e/.45)*.4);line(x,a,sd*D.ARM_B,q,sd*(inb+.06),.27,C.line);line(x,a,sd*D.ARM_B,q,sd*(inb+.06),.18,C.cop);line(x,a-.03,sd*D.ARM_B,q-.03,sd*(inb+.06),.05,C.copL);eye(x,a,sd*D.ARM_B,.12)}}
  if(!sprites())return;x.save();x.translate(ca,sd*cb);if(sd>0)x.scale(1,-1);const l=D.SH_L,h=D.SH_H,w=l+2*PAD,H=h+2*PAD+D.GRIT,X=-l/2-PAD,Y=-h/2-PAD,ga=x.globalAlpha;
  if(g>.02){const u=g*D.GRIT;x.drawImage(spS,X,Y,w,H);x.drawImage(spG,X,Y-u+(1-g)*.03,w,H)}else x.drawImage(spS,X,Y,w,H);
- if(ht>.02){x.globalAlpha=ga*ht;x.drawImage(spH,X,Y-g*D.GRIT,w,H);x.globalAlpha=ga}x.restore()};
+ if(ht>.02){x.globalAlpha=ga*ht;x.drawImage(spH,X,Y-g*D.GRIT,w,H);/* v7.32: forrón fehér-sárga mag és fényudvar */const op=x.globalCompositeOperation;x.globalCompositeOperation='lighter';if(ht>.4){x.globalAlpha=ga*(ht-.4)/.6;x.drawImage(spH,X,Y-g*D.GRIT,w,H)}if(spL){x.globalAlpha=ga*ht*.7;x.drawImage(spL,X-.5,Y-1.1,w+1,2.4)}x.globalCompositeOperation=op;x.globalAlpha=ga}x.restore()};
 /* csukló + kormányhengerek (b: a hátsó tag helyi elfordulása) */
 A.joint=function(x,b){const c=Math.cos(b),s=Math.sin(b),hx=D.HX;x.lineCap='butt';
  for(let sd=-1;sd<=1;sd+=2){const da=D.CYL_R-hx,y=sd*D.CYL_B,ra=hx+da*c-y*s,rb=da*s+y*c;cyl(x,ra,rb,D.CYL_F,y,.27,D.CYL_T,true);eye(x,ra,rb,.15);eye(x,D.CYL_F,y,.15)}

@@ -18,11 +18,15 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
  /* v7.26 (Straszi, 2. kérdés): a négy teleszkóp helyett a két lemezkar fékez (js/blade.js rajzolja, tele = false); a rácsszárnyak és a
     fékfizika (js/tunnels.js NET) változatlan. A js/blade.js nélkül a régi teleszkópok rajzolódnak. */
  tele:true,
- upd(dt){const n=W.NET,t=n?cl(n.bk*1.15,0,1):0;ARM.pe=ARM.e;ARM.e+=(t-ARM.e)*Math.min(1,dt*9);
+ upd(dt){const n=W.NET,t=n?cl(n.bk*1.15,0,1):0;ARM.heat(dt);ARM.pe=ARM.e;ARM.e+=(t-ARM.e)*Math.min(1,dt*9);
   // a rácsszárny gyorsabb (1. fokozat): a fizika is a NET.fin-t használja, ha van
   const ft=n&&typeof n.fin==='number'?n.fin:(t>.03?1:0);ARM.pf=ARM.f;ARM.f+=(ft-ARM.f)*Math.min(1,dt*16);
   if(ARM.pf<.5&&ARM.f>=.5){try{clank(.32)}catch(e){}}
   if(ARM.pe<.35&&ARM.e>=.35){try{clank(.5)}catch(e){}try{hiss(.18)}catch(e){}}},
+ /* v7.32: a féklap izzása (0..1, csak látvány): a tárolt hő (NET.bkT) és a pillanatnyi súrlódási teljesítmény közül az erősebb – fékezéskor gyorsan
+    felizzik, utána lassan hűl ki */
+ hot:0,heat(dt){const n=W.NET,B=W.FXDATA&&W.FXDATA.BK;if(!n||!B||!(dt>0))return;const k=n.falling&&ARM.e>=B.E_MIN&&n.vz>B.V_MIN&&W.BFX?BFX.k(+n.bkP||0):0,t=cl(Math.max((+n.bkT||0)/1.5,k>0?B.GLOW0+(1-B.GLOW0)*k:0),0,1);
+  ARM.hot+=(t-ARM.hot)*Math.min(1,dt*(t>ARM.hot?B.GLOW_UP:B.GLOW_DN));if(!(ARM.hot>1e-3))ARM.hot=0},
  // blokkolásgátló pulzus 0..1 (csak látvány; a fizika saját fázist használ)
  abs(){const n=W.NET;return n&&n.falling&&n.vz>4&&ARM.e>.5?.5+.5*Math.sin(n.asp||0):0},
  // egy szakasz két pont között, vastagság méterben
@@ -30,7 +34,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
  pin(x,p,r){x.fillStyle='#1d1f22';x.beginPath();x.arc(p[0],p[1],r+.7,0,TAU);x.fill();x.fillStyle='#aeb3b9';x.beginPath();x.arc(p[0],p[1],r,0,TAU);x.fill();x.fillStyle='#d9a63a';x.beginPath();x.arc(p[0],p[1],r*.4,0,TAU);x.fill()},
  /* v7.05: zero-GC – a köztes pontok egy 64 elemű, újrahasznosított [x,y] gyűrűből jönnek (egy szakaszban legfeljebb ~20 él egyszerre),
     a segédfüggvények modulszintűek (nincs képkockánkénti closure), a ciklusok indexesek, a hőszínek egyszer elkészülő táblából. A rajz változatlan. */
- draw(V){if(ARM.tele!==false)ARM.pn=0;/* v7.26: lemezkarral a fékbetét-pontokat (szikra) a js/blade.js írja */const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=n?cl((n.bkT||0)/1.5,0,1):0,ab=ARM.abs(),
+ draw(V){if(ARM.tele!==false)ARM.pn=0;/* v7.26: lemezkarral a fékbetét-pontokat (szikra) a js/blade.js írja */const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=ARM.hot,ab=ARM.abs(),
    o0=lw(0,0),o1=lw(1,0),o0x=o0[0],o0y=o0[1],axl=Math.hypot(o1[0]-o0x,o1[1]-o0y)||1;AX[0]=(o1[0]-o0x)/axl;AX[1]=(o1[1]-o0y)/axl;
   x.save();x.lineCap='round';x.lineJoin='round';
   for(let si=0;si<2;si++){const sg=si?1:-1,q=lw(0,sg),ql=Math.hypot(q[0]-o0x,q[1]-o0y)||1;OUT[0]=(q[0]-o0x)/ql;OUT[1]=(q[1]-o0y)/ql;

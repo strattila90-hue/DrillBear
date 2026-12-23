@@ -14,6 +14,9 @@ function cv(c,w,h){if(!c){if(typeof document==='undefined'||!document.createElem
 function bar(c,P,x0,y,x1,r){c.fillStyle=P[0];c.fillRect(x0,y-r,x1-x0,2*r);c.fillStyle=P[1];c.fillRect(x0,y-r,x1-x0,r*1.3);c.fillStyle=P[2];c.fillRect(x0,y-r*.75,x1-x0,r*.35)}
 function vbar(c,P,x,y0,y1,r){c.fillStyle=P[0];c.fillRect(x-r,y1,2*r,y0-y1);c.fillStyle=P[1];c.fillRect(x-r,y1,r*1.3,y0-y1);c.fillStyle=P[2];c.fillRect(x-r*.7,y1,r*.4,y0-y1)}
 const HMACH={
+ /* v7.32: a dóm és a kémények a páncél alá húzódnak, ha a gép fúrásra kész (TBM.cu: 1 kinyitva, 0 behúzva); lépcsőzve (TUCK_Q), hogy a statikus réteg
+    csak mozgás közben épüljön újra (js/mlayer.js kulcs) */
+ tuck(){const d=D(),q=d&&d.TUCK_Q||6,u=W.TBM&&Number.isFinite(TBM.cu)?TBM.cu:1;return Math.round((u<0?0:u>1?1:u)*q)/q},
  on(){return !!(W.THEME&&THEME.hd()&&D())},
  // a test kiegészítői (csak a pajzsos/TBM testen, mert a méretek ahhoz igazodnak); c transzformációja = a gép rendszere
  props(c){const d=D();if(!d||!(W.TBM&&TBM.on&&TBM.on()))return;const L=TBM.L||0;c.save();if(L)c.translate(0,-L);
@@ -23,12 +26,13 @@ const HMACH={
   c.fillStyle=B[0];for(let fx=p[0]+d.FLANGE*.5;fx<p[2];fx+=d.FLANGE)c.fillRect(fx-.05,p[1]-p[4]*1.6,.1,p[4]*3.2);
   c.fillStyle=B[2];for(let fx=p[0]+d.FLANGE*.5;fx<p[2];fx+=d.FLANGE)c.fillRect(fx-.05,p[1]-p[4]*1.6,.04,p[4]*3.2);
   // kémények (a gőz a post-ban)
+  const u=HMACH.tuck();if(u>0){c.save();if(u<1){c.beginPath();c.rect(dx-3,dy-4,6,4);c.clip();c.translate(0,(1-u)*d.TUCK_M)}
   for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];vbar(c,C,s[0],s[1],s[2],s[3]);c.fillStyle=C[0];c.fillRect(s[0]-s[3]*1.5,s[2]-.06,s[3]*3,.14);c.fillStyle=C[2];c.fillRect(s[0]-s[3]*1.5,s[2]-.06,s[3]*3,.04)}
   // rézdóm: félgömb sárgaréz övvel és csillanással
   c.fillStyle=C[0];c.beginPath();c.arc(dx,dy,dr,Math.PI,0);c.closePath();c.fill();
   c.fillStyle=C[1];c.beginPath();c.arc(dx-dr*.08,dy,dr*.86,Math.PI,0);c.closePath();c.fill();
   c.fillStyle=C[2];c.beginPath();c.arc(dx-dr*.3,dy-dr*.45,dr*.28,0,7);c.fill();c.fillStyle=C[3];c.fillRect(dx-dr*.42,dy-dr*.62,dr*.14,dr*.14);
-  c.fillStyle=B[1];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.12);c.fillStyle=B[3];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.035);
+  c.fillStyle=B[1];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.12);c.fillStyle=B[3];c.fillRect(dx-dr*1.05,dy-.1,dr*2.1,.035);c.restore()}
   // szegecssorok
   const r=d.RIVET;c.fillStyle=B[2];for(let rx=r[0];rx<=r[1];rx+=r[2]){c.fillRect(rx-r[5],r[3]-r[5],2*r[5],2*r[5]);c.fillRect(rx-r[5],r[4]-r[5],2*r[5],2*r[5])}
   c.restore()},
@@ -52,9 +56,9 @@ const HMACH={
  // a körvonal után, a fő vásznon (x transzformációja = m): ablakfény és gőz
  post(x,m,ts,lit){const d=D();if(!d)return;const TB=!!(W.TBM&&TBM.on&&TBM.on()),L=TB?(TBM.L||0):0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);if(L)x.translate(0,-L);
   if(lit&&!(W.HATCH&&HATCH.on())){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
-  if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS;x.fillStyle=d.STEAM_C;
-   for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=d.STEAM_A*(1-ph)*(ph<.08?ph/.08:1);
-    x.beginPath();x.arc(s[0]-ph*.7-Math.sin(ph*6+i)*.12,s[2]-.1-ph*d.STEAM_RISE,r0+(r1-r0)*ph,0,7);x.fill()}}}
+  if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS,u=HMACH.tuck(),dn=(1-u)*d.TUCK_M,ka=d.STEAM_A*(d.TUCK_A+(1-d.TUCK_A)*u);/* behúzott kéménynél a tetőnyíláson át, halványabban gőzöl */x.fillStyle=d.STEAM_C;
+   for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=ka*(1-ph)*(ph<.08?ph/.08:1);
+    x.beginPath();x.arc(s[0]-ph*.7-Math.sin(ph*6+i)*.12,s[2]+dn-.1-ph*d.STEAM_RISE,r0+(r1-r0)*ph,0,7);x.fill()}}}
   x.restore()}
 };
 W.HMACH=HMACH;

@@ -14,7 +14,7 @@ t('ringás: adat a data/ alatt, legfeljebb fél képpont, 1,5–2 Hz; 0-ás, hib
  const ix=rd('index.html');ok(ix.includes('<script src="data/sway.js"></script><script src="data/hud.js"></script><script src="js/tutorial.js"></script>')&&rd('sw.js').includes("'data/sway.js'"))});
 t('a gép rajza: nincs 7–8 Hz-es motorremegés (MX.jit), a fúrás/motor csak ringat; a rántások maradnak; „kevesebb mozgás”: semmi sem ráz (a fúrótorony képe sem)',()=>{
  const ix=rd('index.html');ok(!/MX\.jit\(/.test(ix),'MX.jit nincs a rajzban');ok(/const rdm=!!\(window\.NAT&&NAT\.reduced&&NAT\.reduced\(\)\),vb=rdm\?0:\(window\.DFX\?DFX\.vib\(\):0\)/.test(ix),'rántások, kevesebb mozgás');
- ok(/MX\.sway\(ts,rdm\?0:Math\.max\(clamp\(rate\/14,0,1\),window\.ENG\?ENG\.rpm:0\)\)/.test(ix),'ringás a motorból/fúrásból');ok(!/clamp\(rate\/14,0,1\)\*\.7\+/.test(ix)&&!/ENG\.rpm\*\.12/.test(ix),'a régi remegés kikerült');
+ ok(/MX\.sway\(ts,rdm\?0:Math\.max\(clamp\(rate\/14,0,1\),window\.ENG\?ENG\.rpm:0\)\*pv/.test(ix),'ringás a motorból/fúrásból');ok(!/clamp\(rate\/14,0,1\)\*\.7\+/.test(ix)&&!/ENG\.rpm\*\.12/.test(ix),'a régi remegés kikerült');
  ok(/RIG\.shake>0&&!\(W\.NAT&&NAT\.reduced&&NAT\.reduced\(\)\)/.test(rd('js/rig.js')),'fúrótorony')});
 t('legénység kint: az indítás visszahívja őket (HU/EN üzenet), a gép csak bent és csukott ajtónál indul, az utolsó irányba; legfeljebb CALL_MAX_S',()=>{
  const g=boot(),D=g.sb.HATCHDATA;let H=out(g);eq(H.M[0].s,3);eq(H.M[1].s,3);const fired=[];H.fire=d=>fired.push(d);
@@ -55,5 +55,5 @@ t('zuhanás: „Halálos zuhanás” csak teljesen KI zuhanófékkel; a fék kar
  const g=boot(),W_=g.sb.WRN,N=g.sb.NET,B=g.sb.BK;N.falling=true;N.vz=500;B.setLv(0);ok(W_.fall()&&W_.fall().dead,'KI: figyelmeztet');B.setLv(.5);eq(W_.fall(),null,'részben húzva: nincs');B.setLv(1);eq(W_.fall(),null,'BE: nincs');B.setLv(0);N.falling=false;N.vz=0;
  ok(/<span class="bkT"><i class="bkL" aria-hidden="true"><\/i>\$\{BK\.lng\(\)\?'BRAKE':'FÉK'\}<\/span>/.test(rd('js/tunnels.js')),'LED a karon');const css=rd('ui/screens.css');
  ok(/\.bkV \.bkL\{[^}]*background:var\(--c-redcopper-800\)/.test(css)&&/\.bkV\.bkp \.bkL\{background:var\(--warn\)/.test(css)&&/\.bkV\.bkon \.bkL\{background:var\(--ok\)/.test(css),'három állapot');ok(!/\.bkL\{[^}]*animation/.test(css),'nem villog')});
-t('verzió: VER 7.30, drillup-v261',()=>{ok(/VER='7\.32'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v261'"))});
+t('verzió: VER 7.30, drillup-v262',()=>{ok(/VER='7\.32'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v262'"))});
 };

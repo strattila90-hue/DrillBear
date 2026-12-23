@@ -6,11 +6,12 @@
    Foglalásmentes: nincs sablon-sztring, closure vagy új tömb a képkockánkénti úton. */
 (function(W){
 'use strict';
-const NIGHT_COL='#02030a',UNDER_COL='#030202',HP_STEP=6,A_MIN=.005;
+const NIGHT_COL='#02030a',UNDER_COL='#030202',HP_STEP=6,A_MIN=.005,DAY_LIT=.92;
 const surfD=()=>{try{return W.THEMEDATA&&THEMEDATA.HMACH?THEMEDATA.HMACH.SURF_D:20}catch(e){return 20}};
 const SFL={on:true,cur:false,st:{dark:0},
  // képkocka eleje: kikapcsolt-e a világítás (gép és kamera is a felszínen)
- frame(depth,ry){const d=surfD(),a=+depth||0,b=+ry||0;SFL.cur=!!(SFL.on&&a<d&&b<d);return SFL.cur},
+ // day: a napszak fénye (0 éj … 1 nappal; kikapcsolt generátornál a hívó 1-et ad): sötétben, járó generátorral a gép lámpái a felszínen is világítanak (v7.32)
+ frame(depth,ry,day){const d=surfD(),a=+depth||0,b=+ry||0;SFL.cur=!!(SFL.on&&a<d&&b<d&&!(day<DAY_LIT));return SFL.cur},
  // villogó jelzőfény állapota (0/1): a felszínen kikapcsolt világításnál nem villog (0)
  blink(ts,p){return SFL.cur?0:Math.floor((+ts||0)/p)%2},
  // a napszak sötétítése egyetlen réteggel: ég (1-day)*nd, föld alatt un (domb: a terep vonala mentén)

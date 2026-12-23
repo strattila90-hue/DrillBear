@@ -56,7 +56,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
  /* a statikus réteg állapot-kulcsa (a transzformáció a 0..7. helyen) */
  key(K,o){const t=T(),Sx=typeof S!=='undefined'?S:null;K[8]=Sx&&Sx.u?Sx.u.h|0:0;K[9]=MLAY.he|0;K[10]=o&&o.lit2?1:0;K[11]=Sx?Math.round(+Sx.hp||0):0;
   K[12]=Sx?Math.round(cl((+Sx.depth||0)/2500,0,1)*t.DIRT_Q):0;K[13]=W.Gov?Gov.q:2;K[14]=Math.round((W.TBM?(TBM.L||0):0)*t.LF_Q);
-  K[15]=-1;/* v7.25.2: az ipari anyagréteg megszűnt */K[16]=W.THEME&&THEME.hd&&THEME.hd()?1:0;K[17]=0;K[18]=0;K[19]=0},
+  K[15]=-1;/* v7.25.2: az ipari anyagréteg megszűnt */K[16]=W.THEME&&THEME.hd&&THEME.hd()?1:0;K[17]=W.HMACH?HMACH.tuck():1;/* v7.32: behúzódó kémények */K[18]=0;K[19]=0},
  same(A,B,n0,n1){for(let i=n0;i<n1;i++)if(A[i]!==B[i])return false;return true},
  ptS(){try{return W.PNT&&PNT.st?String(PNT.st().s||''):''}catch(e){return ''}},
  /* a rétegezett pixel-art út; false = a hívó (OUTLpx) a régi, teljes úton rajzol */

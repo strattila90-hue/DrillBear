@@ -27,7 +27,9 @@ const SFP={seq:null,
   const g=SFP.ground(S.x);if(S.depth<=g+SURF_EPS)SFP.start()}catch(e){if(W.DBG)DBG.err='surfpush: '+(e.message||e)}},
  // az indítóállás „csak ott lehet kijönni” szabálya helyett: bárhol kijöhet (v5.98)
  allowed(){return true},
- start(){const g=SFP.ground(S.x),side=(W.PAD?(S.x>=PAD.X?1:-1):1);let mass=0;try{mass=calc().m}catch(e){}UPD.arms(A,mass);
+ // v7.32: arra dől le, amerre a gép néz (nincs tükörváltás); a bázis közelében a bázistól elfelé
+ sideOf(){const X=W.PAD?PAD.X:0,away=S.x>=X?1:-1;return Math.abs(S.x-X)<2*PHYSDATA.SURF_LIFT_M||!W.HYD?away:HYD.side()},
+ start(){const g=SFP.ground(S.x),side=SFP.sideOf();let mass=0;try{mass=calc().m}catch(e){}UPD.arms(A,mass);
   SFP.seq={t0:Date.now(),x0:S.x,g,side,p:A.pPa,ok:A.ok};S.sfp={x0:S.x,g,side};try{UPD.surf(O,0)}catch(e){}/* v7.12: a kimenet az első lépés előtt is véges (ang, dy) */S.depth=g;S.st='H';S.mode='';S.tr=[];
   try{if(W.ARC)ARC.pl=null}catch(e){}
   try{if(typeof hiss==='function')hiss(.4);if(typeof clank==='function')clank(.7);if(W.MX&&MX.hum)MX.hum(55,95,UPD.TOTAL_S,.12,9,.2);if(navigator.vibrate)navigator.vibrate([30,60,30,60,80])}catch(e){}
@@ -39,10 +41,11 @@ const SFP={seq:null,
   if(!S.sfp||S.st!=='H'){SFP.seq=null;return false}           // új játék / betöltés közben: eldobja
   const t=(Date.now()-q.t0)/1e3*(q.ok?1:.5);UPD.surf(O,t);
   S.x=q.x0+q.side*Math.sin(O.tilt)*PHYSDATA.SURF_LIFT_M;S.depth=q.g;S.mode='';
-  if(O.done)SFP.finish(S.sfp);return true},
+  if(O.tilt>=Math.PI/2-.02)SFP.down(q);if(O.done)SFP.finish(S.sfp);return true},
+ down(q){if(!q||q.hit)return;q.hit=1;if(W.TDN){let m=0;try{m=mass()}catch(e){}TDN.hit(q.x0+q.side*PHYSDATA.SURF_LIFT_M,q.side,m)}},
  skip(){if(SFP.seq&&S.sfp)SFP.finish(S.sfp)},
  finish(f){const x0=isFinite(f&&f.x0)?f.x0:S.x,side=f&&f.side<0?-1:1;
-  S.x=x0+side*PHYSDATA.SURF_LIFT_M;S.depth=0;S.sfp=null;SFP.seq=null;
+  S.x=x0+side*PHYSDATA.SURF_LIFT_M;S.depth=0;SFP.down(SFP.seq);S.sfp=null;SFP.seq=null;
   if(!Array.isArray(S.ho))S.ho=[];S.ho.push(+x0.toFixed(2));if(S.ho.length>HO_MAX)S.ho.splice(0,S.ho.length-HO_MAX);
   try{if(W.HILL){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false}}catch(e){}
   try{if(W.HYD){HYD.pose=0;if(HYD.seq)HYD.seq=null}}catch(e){}

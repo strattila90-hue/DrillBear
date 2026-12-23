@@ -640,7 +640,7 @@ t('nézelődés: a nagyítás az ujj / egér alatti pontot helyben tartja, korl�
 t('nézelődés: 4,5 mp tétlenség után a kamera simán visszaáll alapállásba, előtte nem',()=>{const g=boot(),L=g.sb.LOOK;L.reset();L.zo=1;L.W0=400;L.H0=700;L.zoomAt(2.5,100,100);L.pan(80,60);const z=L.z,px=L.px;
  L.frame(.05);eq(L.z,z,'még nem áll vissza');eq(L.px,px);L.last=-1e15;L.frame(.05);ok(L.z<z&&L.z>1,'fokozatosan');for(let i=0;i<200;i++)L.frame(.05);eq(L.z,1);eq(L.px,0);eq(L.py,0);ok(!L.active())});
 t('nézelődés: a rajzolás előtt hat (nagyítás + eltolás), mozdulat után a felengedés nem koppintás, a modul gyorsítótárban',()=>{const fs=require('fs'),src=fs.readFileSync(__dirname+'/../index.html','utf8');
- ok(/ds\*\(window\.LOOK\?LOOK\.z:1\)/.test(src));ok(/LOOK\.py:0\)\),cx=w\/2\+\(window\.CAM\?CAM\.ox:0\)\+\(window\.LOOK\?LOOK\.px:0\)/.test(src));ok(src.includes('js/look.js'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/look.js'"));
+ ok(/ds\*\(window\.LOOK\?LOOK\.z:1\)/.test(src));ok(/LOOK\.py:0\)\+\(window\.TDN\?TDN\.oy:0\)\),cx=w\/2\+\(window\.CAM\?CAM\.ox:0\)\+\(window\.LOOK\?LOOK\.px:0\)/.test(src));ok(src.includes('js/look.js'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/look.js'"));
  for(const f of['surface','zoom','complex','complex2','rig'])ok(/LOOK\.busy\(\)\)return/.test(fs.readFileSync(__dirname+'/../js/'+f+'.js','utf8')),f);
  const g=boot(),L=g.sb.LOOK;L.reset();L.zo=1;L.W0=400;L.H0=700;L.zoomAt(1.5,200,300);ok(L.busy());g.frames(3,16);ok(L.z!==1||!L.ok(),'a képkocka nem nullázza menet közben')});
 group('Z19) v5.78: nézelődés – koppintás nagyítva is, lépték, dupla koppintás, billentyűk, felfedező-jelölés, minőségfüggő távolítás');

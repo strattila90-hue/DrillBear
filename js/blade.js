@@ -166,7 +166,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  gap(){return W.CAVG&&CAVG.cur?-1:K_.brake(D.HW_M-D.HALF_W_M,D)},
  front(V){const A=W.ARM;if(A&&A.tele===false)A.pn=0;if(W.JSK&&JSK.dr){JSK.front(V);return}/* a csukló és a pajzsok pontos rajza: js/jskin.js */if(!LK.ld||!V||!V.lw||!V.x)return;const st=LK.st,n=W.NET,be=A?A.e:0,fall=be>=.03&&(!!(n&&n.falling)||st.op<.02)/* mint a js/brakearms.js: a fék kint marad, amíg a fékkar kint (ARM.e) */;
   if(LK.env.A&&Math.abs(LK.ja)>1e-3)LK.steer(V);/* v7.27: kormányhengerek a csuklón */
-  if(!fall&&st.op<.02&&st.eIn<.005&&st.eOut<.005)return;const x=V.x,lw=V.lw,K=V.K||8,hot=n?cl((n.bkT||0)/1.5,0,1):0;
+  if(!fall&&st.op<.02&&st.eIn<.005&&st.eOut<.005)return;const x=V.x,lw=V.lw,K=V.K||8,hot=A?A.hot||0:0;
   x.save();x.lineCap='round';x.lineJoin='round';
   if(fall){for(let si=0;si<2;si++){const sg=si?1:-1,g=LK.gap(),e=(g<0?D.EXT_OUT_MAX_M:g)*be;LK.plate(V,sg,e,g<0?0:hot,false);
     // a fékszikra pontjai (js/brakefx.js ARM.PC): két pont oldalanként a lemez külső élén

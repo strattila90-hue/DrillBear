@@ -15,14 +15,19 @@ const HYD={pose:null,seq:null,told:0,A:null,
  sync(){if(typeof S==='undefined'||!S)return;if(HYD.pose===null)HYD.pose=S.depth>1.5?1:0;if(!HYD.seq&&S.depth>1.5)HYD.pose=1},
  // az aktuális szög: 0 = vízszintes, π/2 = függőleges (lefelé néz)
  // a szekvencia a gép tényleges (éppen látható) szögéből indul, így a kép sosem ugrik
- ang(){const q=HYD.seq;if(!q)return HYD.pose>=.5?Math.PI/2:0;const l=ease(cl((q.p-.2)/.7,0,1)),a0=q.a0||0,a1=q.dir>0?Math.PI/2:0;return a0+(a1-a0)*l},
+ ang(){const q=HYD.seq;if(!q)return HYD.pose>=.5?HYD.side()*Math.PI/2:0;const l=ease(cl((q.p-.2)/.7,0,1)),a0=q.a0||0,a1=q.dir>0?Math.PI/2:0;return (q.sd||1)*(a0+(a1-a0)*l)},
+ // v7.32: a gép oldala (1: jobbra néz, −1: balra) – a felállítás ezen az oldalon történik; flat(): fekszik, és a felállító még nem indult
+ side(){try{return typeof yaw!=='undefined'&&Math.cos(yaw)<0?-1:1}catch(e){return 1}},
+ flat(){return HYD.enabled()&&!HYD.seq&&!(HYD.pose>=.5)&&!(W.NET&&NET.falling)},
  cur(){try{const a=Math.abs(ang);return isFinite(a)?cl(a,0,Math.PI/2):(HYD.pose>=.5?Math.PI/2:0)}catch(e){return HYD.pose>=.5?Math.PI/2:0}},
  // a lábak kinyúlása 0..1 (előbb ereszkednek, a végén visszahúzódnak)
  legs(){const q=HYD.seq;if(!q)return 0;const p=q.p;return q.dir>0?cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1)):cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1))},
- start(dir){const a0=HYD.cur();HYD.CR.has=false;HYD.seq={dir,a0,ca:0,ct:0,cw:NaN,cth:0,cfl:false,t0:Date.now(),dur:(dir>0?TE:TL)*(.35+.65*(dir>0?1-a0/(Math.PI/2):a0/(Math.PI/2))),p:0,pu:0};S.mode='';
+ start(dir){const a0=HYD.cur();HYD.CR.has=false;HYD.seq={dir,a0,sd:HYD.side(),ca:0,ct:0,cw:NaN,cth:0,cfl:false,t0:Date.now(),dur:(dir>0?TE:TL)*(.35+.65*(dir>0?1-a0/(Math.PI/2):a0/(Math.PI/2))),p:0,pu:0};S.mode='';
   if(!HYD.told){HYD.told=1;try{toast(dir>0?'{i:hammer} Hidraulikus felállító: a gép függőlegesre áll fúráshoz…':'{i:hammer} A gép lefekszik a hidraulikán…')}catch(e){}}
   try{aInit()}catch(e){}HYD.snd(true);try{clank(.3)}catch(e){}HYD.steam(6)},
- finish(){const q=HYD.seq;HYD.pose=q.dir>0?1:0;HYD.seq=null;HYD.snd(false);try{clank(.25)}catch(e){}HYD.steam(8)},
+ // v7.32: a lefekvés vége – a gép a földre ér (js/touchdown.js)
+ down(q){if(q.hit||q.dir>0||!((q.a0||0)>.5))return;q.hit=1;if(W.TDN&&S.depth<=1){let m=0;try{m=mass()}catch(e){}TDN.hit(S.x,q.sd,m)}},
+ finish(){const q=HYD.seq;HYD.down(q);HYD.pose=q.dir>0?1:0;HYD.seq=null;HYD.snd(false);try{clank(.25)}catch(e){}HYD.steam(8)},
  steam(n){try{if(W.STM&&STM.puff)STM.puff(-9,1.3,n,{vy:-.8,sp:2.6,r:5,l:1.4,col:'225,228,232'})}catch(e){}},
  // a step() elején hívja: igaz = a gép áll (felállítás / lefekvés közben)
  step(dt){try{
@@ -30,13 +35,13 @@ const HYD={pose:null,seq:null,told:0,A:null,
   const q=HYD.seq;
   if(q){/* v6.11: ha menet közben más irányt kér (pl. LE után JOBBRA), a mozdulat azonnal visszafordul a látható szögből – nem fejezi be a felállást, és nem indul el félig/teljesen felállva */
    const want=S.st==='D'?1:(S.st==='L'||S.st==='R'||S.st==='H')?-1:0;if(want&&want!==q.dir&&S.depth<=1&&!(W.NET&&NET.falling)){HYD.start(want);return true}
-   q.p=cl((Date.now()-q.t0)/q.dur,0,1);S.mode='';
+   q.p=cl((Date.now()-q.t0)/q.dur,0,1);S.mode='';if(q.p>=.88)HYD.down(q);
    if(Math.random()<dt*10&&q.p<.95)HYD.steam(1);
    if(q.p>=1){HYD.finish();return false}return true}
   if(!HYD.enabled()||(W.NET&&NET.falling))return false;
   if(W.ENG&&!ENG.ready())return false;
   const st=S.st,surf=S.depth<=1;
-  if(surf&&st==='D'&&HYD.pose<.5){HYD.start(1);return true}
+  if(surf&&st==='D'&&HYD.pose<.5){if(W.GRN&&GRN.piv)return true;/* előbb befejezi a helybenfordulást */HYD.start(1);return true}
   // lefekvés: csak ha a gép már nem fordul (a fordulás közben a szög nem ugorhat); a haza-úton is megvárja a fordulás végét
   let turning=false;try{turning=!!(tl&&Date.now()-ldt<400)}catch(e){}
   // v6.11: álló (függőleges) gép a felszínen sosem indul vízszintesen – fordulás közben is lefekszik előbb (a látható szögből indul, nem ugrik)

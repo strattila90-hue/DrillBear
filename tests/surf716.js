@@ -45,10 +45,10 @@ t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a 
  const hp=new Float32Array(70).fill(300);fr=0;F.dark(x,400,800,300,0,.34,.3,hp,0);eq(fr,2);ok(n>=138);eq(F.dark(null),false);
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surflight.js','utf8');ok(!/`|=>|\bnew\b|\[\]/.test(src.slice(src.indexOf(' dark('),src.indexOf('W.SFL='))),'dark(): nincs foglalás');
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('render/surflight.js')&&sw.includes('render/surflight.js'));
- ok(/const slo=window\.SFL\?SFL\.frame\(S\.depth,ry\):false;/.test(ix)&&/if\(!slo&&px>-r/.test(ix)&&/lit:!slo\}/.test(ix)&&/if\(slo\)\{SFL\.dark\(/.test(ix),'bekötés');
+ ok(/const slo=window\.SFL\?SFL\.frame\(S\.depth,ry,\(!window\.GEN\|\|GEN\.running\(\)\)\?day:1\):false;/.test(ix)&&/if\(!slo&&px>-r/.test(ix)&&/lit:!slo\}/.test(ix)&&/if\(slo\)\{SFL\.dark\(/.test(ix),'bekötés');
  for(const f of['js/complex.js','js/complex2.js','js/rig.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
 t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
- const g=boot(),S=g.T.S;S.depth=0;S.x=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín');S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
+ const g=boot(),S=g.T.S;S.depth=0;S.x=0;g.T.S.gon=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín, generátor ki');/* v7.32: járó generátorral, sötétben a lámpák égnek (tests/play732.js) */S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
 t('v7.16 F3 K1/K4: felszíni épületek és labor befagyasztva (szint és hatás marad, nincs pénzlevonás), fix SG-3 torony, a fúrószár (cső) vehető; v7.19: a depó fül újra fejleszthető; HU/EN',()=>{
  const g=boot(),S=g.T.S,sb=g.sb,F=sb.FREEZE;ok(F.SURF&&!F.DEPOT&&F.RIG);g.engineOn&&g.engineOn();S.depth=0;S.x=0;S.st='idle';S.cash=1e12;S.bl={ws:2,fu:3,tr:1,on:{}};S.bd={s:5,b:3,v:2,m:1};
  const R=sb.SRF,D=sb.DEP;const d0=R.disc('ws');R.up('ws');eq(R.lv('ws'),2,'műhely szint marad');eq(R.disc('ws'),d0,'hatás marad');eq(R.cost('ws'),0);eq(R.cost('lab'),0);eq(S.cash,1e12);

@@ -21,7 +21,7 @@ const trace=sb=>{const R=vm.runInContext,out={};
  const lw=(a,b)=>[100+a*9.3+b*2.1,150+a*1.7-b*8.9];
  // fékkarok: kinyitva, izzó betét, blokkolásgátló felvillanás
  {const A=sb.ARM,N=sb.NET,r=rec();const c=[[0,1,0],[.6,.4,.5],[1,1,1.5],[.05,.5,.3]];
-  for(const[e,f,bkT]of c){A.e=e;A.f=f;N.falling=true;N.vz=30;N.bkT=bkT;N.asp=1.3;A.draw({x:r.x,lw,K:9.5})}N.falling=false;out.arm=r.hash()+':'+r.n()}
+  for(const[e,f,bkT]of c){A.e=e;A.f=f;N.falling=true;N.vz=30;N.bkT=bkT;A.hot=Math.min(1,bkT/1.5);N.asp=1.3;A.draw({x:r.x,lw,K:9.5})}N.falling=false;out.arm=r.hash()+':'+r.n()}
  // rétegzettség: minden kőzetosztály, két minőség
  {const r=rec(),G=sb.Gov,q0=G.q;for(const q of[2,0]){G.q=q;for(let li=1;li<=6;li++)sb.STRA.draw(r.x,li,20,380,360,180,12.4+li,80+li*30,9.5,200)}G.q=q0;out.stra=r.hash()+':'+r.n()}
  // akna- és alagútfal (a Dioráma 2,5D falával együtt)

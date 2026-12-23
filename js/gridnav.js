@@ -54,9 +54,13 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
  done(){GRN.cmd('idle');GRN.cancel();try{if(W.MX&&MX.mech)MX.mech(false)}catch(e){}},
  /* felszíni helybenfordulás: a kívánt tájolás (yawT) felé simított (smootherstep) elfordulás PIVOT_S alatt; visszaad: az új yaw */
  yaw(yaw,yawT,dt){const g=GD();if(!(dt>=0))dt=0;
-  if(Math.abs(yawT-GRN.pt)>1e-6||!GRN.piv){if(Math.abs(yawT-yaw)<.02){GRN.piv=0;GRN.pt=yawT;return yawT}GRN.piv=1;GRN.pf=yaw;GRN.pt=yawT;GRN.pu=0;GRN.dc=''}
+  if(Math.abs(yawT-GRN.pt)>1e-6||!GRN.piv){if(Math.abs(yawT-yaw)<.02){GRN.piv=0;GRN.pt=yawT;return yawT}GRN.piv=1;GRN.pf=yaw;GRN.pt=yawT;GRN.pu=0;GRN.dc='';GRN.arm=GRN.lever(yaw,yawT)}
   GRN.pu=Math.min(1,GRN.pu+dt/Math.max(.05,g.PIVOT_S));const u=GRN.pu,s=u*u*u*(u*(u*6-15)+10),sp=30*u*u*(u-1)*(u-1);/* sebesség-profil: 0 -> 1,875 -> 0 */
-  GRN.tp+=dt*g.TRK_V*sp*(GRN.pt>GRN.pf?1:-1);if(u>=1){GRN.piv=0;return GRN.pt}return GRN.pf+(GRN.pt-GRN.pf)*s},
+  GRN.tp+=dt*g.TRK_V*sp*(GRN.pt>GRN.pf?1:-1);const y1=u>=1?GRN.pt:GRN.pf+(GRN.pt-GRN.pf)*s;GRN.dx+=GRN.arm*(Math.cos(y1)-Math.cos(yaw));if(u>=1)GRN.piv=0;return y1},
+ // v7.32: a gép a saját közepe körül fordul – az S.x az orr helye, ezért fordulás közben dx-szel lép; hazaúton legfeljebb a hátralévő úttal
+ wait(m){if((m!=='L'&&m!=='R')||(W.CIN&&CIN.on))return false;try{return (Math.cos(yaw)>=0?'R':'L')!==m||!!GRN.piv}catch(e){return false}},
+ dx:0,arm:0,lever(y0,y1){const c=GD().CEN_M,n=Math.abs(Math.cos(y1)-Math.cos(y0));if(typeof S==='undefined'||!(n>1e-6))return 0;let a=c;const tp=S.tr&&S.tr.at(-1),dir=Math.cos(y1)>Math.cos(y0)?1:-1;
+  if(S.st==='H'&&tp)a=Math.min(a,Math.max(0,+tp[1]||0)/n);const E=W.VOL&&VOL.EDGE;if(E)a=Math.min(a,Math.max(0,E-dir*S.x)/n);if(W.VOL&&VOL.room)a=Math.min(a,VOL.room(+S.x,dir)/n);return a},
  // por és kő a lánctalpak alól fordulás közben (a hívó: index.html, a meglévő fordulási por helyén); a két talp ellentétes irányba szór
  dc:'',
  dust(pr,lw,rx,ry,cx,cy,K,dt){if(!W.PP||!GRN.piv)return;if(!GRN.dc){try{GRN.dc=hexRgb(mix(layer(Math.max(ry,0))[4],'#d8c8b0',.5))}catch(e){GRN.dc='176,152,120'}}const col=GRN.dc;const g=GD(),hz=g.DUST_HZ;if(Math.random()>=dt*hz)return;
