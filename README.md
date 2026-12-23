@@ -32,6 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.38.2 – its own identity as an installed app
+- Installed from the GitHub Pages address, the game now has its own app identity, so it can no longer be mixed up with another app installed from the same address.
+- If you installed it from there before, install it once more. The website version and the APK are not affected.
+
 ## What's new in v7.38.1 – other apps keep their offline copies
 - An update now removes only the game's own old files; until now it also removed the stored copies of the other apps at the same address.
 - The icon installed from the GitHub Pages address opens the game too.

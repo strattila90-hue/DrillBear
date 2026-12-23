@@ -553,7 +553,8 @@ t('generátor nélkül nem gyullad ki a fúrógép lámpája; futó generátorn�
 t('a hidraulikus felállító + daru rajza éjjel-nappal, minden fázisban kivétel nélkül',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.fuel=900;S.depth=0;S.x=0;const e=[];for(const d of['up','down']){try{g.sb.HYD.start(d)}catch(x){}for(let i=0;i<80;i++){e.push(...g.frames(2,60))}}eq(e,[])});
 
 group('Z13) Play-áruház előkészítés');
-t('manifest: azonosító, hatókör, maszkolható ikonok, létező képernyőképek és ikonok',()=>{const fs=require('fs'),m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));eq(m.id,'/');
+t('manifest: azonosító, hatókör, maszkolható ikonok, létező képernyőképek és ikonok',()=>{const fs=require('fs'),m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));// nincs id: a böngésző a start_url-ből képzi, így a github.io-n nem a közös gyökér lesz az azonosító (ott a többi app is osztozna rajta), a vercelesé '/' marad
+ ok(!('id' in m),'nincs id');
  for(const[at,want]of[['https://drillup-seven.vercel.app/','/'],['https://strattila90-hue.github.io/DrillBear/','/DrillBear/']])for(const u of[m.scope,m.start_url,...m.shortcuts.map(q=>q.url)])eq(new URL(u,at+'manifest.webmanifest').pathname,want,at);
  ok(m.icons.some(i=>i.purpose==='maskable'&&i.sizes==='512x512')&&m.icons.some(i=>i.purpose==='maskable'&&i.sizes==='192x192'));for(const i of m.icons)ok(fs.existsSync(i.src),i.src);ok(m.screenshots.length>=2);for(const s of m.screenshots)ok(fs.existsSync(s.src),s.src)});
 t('frissítés: az sw.js csak a saját régi gyorsítótárát törli, az ugyanazon a címen (github.io) lévő többi app tárát nem',()=>{const del=[],ev={},P=v=>({then:f=>{const r=f(v);return r&&r.then?r:P(r)}});
