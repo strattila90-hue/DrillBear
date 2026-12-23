@@ -15,7 +15,7 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
  mark(){INTRO.seen=true;try{localStorage.setItem(KEY,'1')}catch(e){}},
  // régi játékos (már van haladása / látta az oktatót): ne kapja meg automatikusan
  old(){try{return(typeof S!=='undefined'&&(S.max>30||S.depth>5))||localStorage.getItem('du_tut')==='1'}catch(e){return false}},
- auto(){if(INTRO.on||INTRO.done())return;if(INTRO.old()){INTRO.mark();return}
+ auto(){if(INTRO.on||typeof document==='undefined'||!document.getElementById||INTRO.done())return;if(INTRO.old()){INTRO.mark();return}
   if(document.getElementById('mm')){INTRO.prep();return}if(document.getElementById('cv'))INTRO.start()},
  // a főmenü alatt előre betöltődnek a képek és elkészülnek a hangsáv első darabjai
  prep(){if(INTRO.pr||!W.FSTG||!W.FSCORE)return;INTRO.pr=true;try{FSTG.load().then(ok=>{if(!ok)INTRO.pr=false});FSCORE.prep(typeof AC!=='undefined'&&AC||null)}catch(e){err(e)}},
