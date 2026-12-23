@@ -2294,7 +2294,7 @@ W.I18N_PACK={
 "Press and hold":"Gedrückt halten",
 "SCIENCE":"LABOR",
 "CONTROLS":"STEUERUNG",
-"SAMPLE":"PROBE",
+"SAMPLE":"GESTEIN",
 "no quake":"kein Beben",
 "Take a sample here":"Hier Probe nehmen",
 "Back to the controls":"Zurück zur Steuerung",
