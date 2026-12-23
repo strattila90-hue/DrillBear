@@ -1628,7 +1628,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Acél":"Steel","Titán":"Titanium","Kevés cső: {0} db {1} kell ({2} van). Vegyél a raktárba.":"Not enough pipes: {0} pcs of {1} needed ({2} in stock). Buy more.",
 "A torony nem bírja: horogterhelés {0} / {1} t. Könnyebb cső vagy erősebb torony kell.":"The derrick can't take it: hook load {0} / {1} t. Use lighter pipes or a stronger derrick.",
 "(cserénél)":"(when changing)","a szakaszból hátra {0} m":"{0} m left in the section",
-"Érzékelési sugár:":"Detection radius:","(a gépnél és a szenzoroknál). Az élő görbe a fúrónézet jobb felső sarkában látható.":"(at the machine and the sensors). The live curve is in the top right corner of the drilling view.",
+"Érzékelési sugár:":"Detection radius:","(a gépnél és a szenzoroknál). Az élő görbe a pult Tudomány oldalán látható.":"(at the machine and the sensors). The live curve is on the Science page of the control panel.",
 "Szenzor vásárlása – {0}":"Buy a sensor – {0}","Utolsó rengések":"Latest quakes","(összesen {0})":"({0} in total)","intenzitás {0}":"intensity {0}","Még nem volt rengés.":"No quakes yet.",
 "véd az adatvesztéstől.":"protects you from data loss.","{i:disk} Régen mentettél kívülre – a Beállításokban a „Mentés exportálása\" véd az adatvesztéstől.":"{i:disk} You haven't backed up for a while – \"Export save\" in Settings protects you from data loss.",
 "Itt javítod a páncélt és cseréled a fúrófejet. Magasabb szinten olcsóbb a javítás.":"Repair the armor and change the drill bit here. Repairs get cheaper at higher levels.",
@@ -1705,5 +1705,12 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Öntöde":"Foundry",
 "Öntöde · csapolás":"Foundry · tapping",
 "Ürítő":"Unloading",
-"Mentés exportálása":"Export save"
+"Mentés exportálása":"Export save",
+"TUDOMÁNY":"SCIENCE",
+"VEZÉRLÉS":"CONTROLS",
+"MINTA":"SAMPLE",
+"nincs rengés":"no quake",
+"Mintavétel itt":"Take a sample here",
+"Vissza a vezérléshez":"Back to the controls",
+"Tudományos oldal: szeizmográf, mintamonitor, szonda":"Science page: seismograph, sample monitor, probe"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

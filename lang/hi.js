@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"बदलते समय",
 "{0} m left in the section":"खंड में {0} मी बाकी",
 "Detection radius:":"पहचान त्रिज्या:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"मशीन और सेंसर पर)। जीवंत वक्र ड्रिल दृश्य के ऊपर दाईं ओर है।",
 "Buy a sensor – {0}":"सेंसर ख़रीदें – {0}",
 "Latest quakes":"हाल के भूकंप",
 "{0} in total":"कुल {0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"राख का स्वामी",
 "turning…":"मुड़ रही है…",
 "FAST RETURN":"तेज़ वापसी",
-"Press and hold":"दबाकर रखें"
+"Press and hold":"दबाकर रखें",
+"SCIENCE":"विज्ञान",
+"CONTROLS":"नियंत्रण",
+"SAMPLE":"नमूना",
+"no quake":"कोई भूकंप नहीं",
+"Take a sample here":"यहाँ नमूना लें",
+"Back to the controls":"नियंत्रण पर वापस",
+"Science page: seismograph, sample monitor, probe":"विज्ञान पृष्ठ: भूकंपलेखी, नमूना मॉनिटर, प्रोब",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"मशीन और सेंसरों पर)। लाइव वक्र नियंत्रण पैनल के विज्ञान पृष्ठ पर है।"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"beim Wechsel",
 "{0} m left in the section":"noch {0} m im Abschnitt",
 "Detection radius:":"Erfassungsradius:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"bei der Maschine und den Sensoren). Die Live-Kurve steht oben rechts in der Bohransicht.",
 "Buy a sensor – {0}":"Sensor kaufen – {0}",
 "Latest quakes":"Letzte Beben",
 "{0} in total":"insgesamt {0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"Aschenfürst",
 "turning…":"dreht…",
 "FAST RETURN":"SCHNELLRÜCKKEHR",
-"Press and hold":"Gedrückt halten"
+"Press and hold":"Gedrückt halten",
+"SCIENCE":"LABOR",
+"CONTROLS":"STEUERUNG",
+"SAMPLE":"PROBE",
+"no quake":"kein Beben",
+"Take a sample here":"Hier Probe nehmen",
+"Back to the controls":"Zurück zur Steuerung",
+"Science page: seismograph, sample monitor, probe":"Laborseite: Seismograph, Probenmonitor, Sonde",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"bei der Maschine und den Sensoren). Die Live-Kurve steht auf der Laborseite des Bedienpults."
 };
 })(typeof window!=='undefined'?window:globalThis);

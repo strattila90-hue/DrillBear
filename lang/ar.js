@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"عند التبديل",
 "{0} m left in the section":"بقي {0} م في المقطع",
 "Detection radius:":"نصف قطر الكشف:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"عند الآلة والمستشعرات). المنحنى الحي أعلى يمين شاشة الحفر.",
 "Buy a sensor – {0}":"شراء مستشعر – {0}",
 "Latest quakes":"آخر الهزات",
 "{0} in total":"المجموع {0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"سيد الرماد",
 "turning…":"يستدير…",
 "FAST RETURN":"عودة سريعة",
-"Press and hold":"اضغط مع الاستمرار"
+"Press and hold":"اضغط مع الاستمرار",
+"SCIENCE":"العلوم",
+"CONTROLS":"التحكم",
+"SAMPLE":"عينة",
+"no quake":"لا هزات",
+"Take a sample here":"خذ عينة هنا",
+"Back to the controls":"العودة إلى التحكم",
+"Science page: seismograph, sample monitor, probe":"صفحة العلوم: مرسمة الزلازل، شاشة العينات، المسبار",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"عند الآلة والمستشعرات). المنحنى المباشر في صفحة العلوم بلوحة التحكم."
 };
 })(typeof window!=='undefined'?window:globalThis);

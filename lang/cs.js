@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"při výměně",
 "{0} m left in the section":"v úseku zbývá {0} m",
 "Detection radius:":"Dosah detekce:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"u stroje a senzorů). Živá křivka je vpravo nahoře ve vrtném zobrazení.",
 "Buy a sensor – {0}":"Koupit senzor – {0}",
 "Latest quakes":"Poslední otřesy",
 "{0} in total":"celkem {0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"Pán popela",
 "turning…":"otáčí se…",
 "FAST RETURN":"RYCHLÝ NÁVRAT",
-"Press and hold":"Podrž stisknuté"
+"Press and hold":"Podrž stisknuté",
+"SCIENCE":"VĚDA",
+"CONTROLS":"OVLÁDÁNÍ",
+"SAMPLE":"VZOREK",
+"no quake":"bez otřesu",
+"Take a sample here":"Odebrat vzorek zde",
+"Back to the controls":"Zpět k ovládání",
+"Science page: seismograph, sample monitor, probe":"Vědecká strana: seismograf, monitor vzorků, sonda",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"u stroje a senzorů). Živá křivka je na straně Věda ovládacího panelu."
 };
 })(typeof window!=='undefined'?window:globalThis);

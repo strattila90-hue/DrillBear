@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"交換時",
 "{0} m left in the section":"区間残り{0} m",
 "Detection radius:":"検知半径:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"マシンとセンサー周辺)。リアルタイム曲線は掘削画面の右上。",
 "Buy a sensor – {0}":"センサーを購入 – {0}",
 "Latest quakes":"最近の地震",
 "{0} in total":"合計{0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"灰の王",
 "turning…":"旋回中…",
 "FAST RETURN":"高速帰還",
-"Press and hold":"長押し"
+"Press and hold":"長押し",
+"SCIENCE":"科学",
+"CONTROLS":"操作",
+"SAMPLE":"試料",
+"no quake":"地震なし",
+"Take a sample here":"ここで試料を採取",
+"Back to the controls":"操作に戻る",
+"Science page: seismograph, sample monitor, probe":"科学ページ：地震計、試料モニター、プローブ",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"マシンとセンサーの位置）。リアルタイム曲線は操作盤の科学ページに表示されます。"
 };
 })(typeof window!=='undefined'?window:globalThis);

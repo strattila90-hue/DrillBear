@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"при заміні",
 "{0} m left in the section":"в етапі лишилося {0} м",
 "Detection radius:":"Радіус виявлення:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"біля машини й датчиків). Жива крива – праворуч угорі в режимі буріння.",
 "Buy a sensor – {0}":"Купити датчик – {0}",
 "Latest quakes":"Останні поштовхи",
 "{0} in total":"усього {0}",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"Володар Попелу",
 "turning…":"повертається…",
 "FAST RETURN":"ШВИДКЕ ПОВЕРНЕННЯ",
-"Press and hold":"Натисни й утримуй"
+"Press and hold":"Натисни й утримуй",
+"SCIENCE":"НАУКА",
+"CONTROLS":"КЕРУВАННЯ",
+"SAMPLE":"ЗРАЗОК",
+"no quake":"без поштовхів",
+"Take a sample here":"Взяти зразок тут",
+"Back to the controls":"Назад до керування",
+"Science page: seismograph, sample monitor, probe":"Наукова сторінка: сейсмограф, монітор зразків, зонд",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"біля машини та датчиків). Жива крива – на сторінці «Наука» пульта."
 };
 })(typeof window!=='undefined'?window:globalThis);

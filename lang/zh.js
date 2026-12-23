@@ -1709,7 +1709,6 @@ W.I18N_PACK={
 "when changing":"更换时",
 "{0} m left in the section":"本段剩余 {0} 米",
 "Detection radius:":"探测半径:",
-"at the machine and the sensors). The live curve is in the top right corner of the drilling view.":"位于机器和传感器处)。实时曲线在钻进画面右上角。",
 "Buy a sensor – {0}":"购买传感器 – {0}",
 "Latest quakes":"最近的地震",
 "{0} in total":"共 {0} 次",
@@ -2292,6 +2291,14 @@ W.I18N_PACK={
 "Ash Lord":"灰烬之主",
 "turning…":"转向中…",
 "FAST RETURN":"快速返航",
-"Press and hold":"按住"
+"Press and hold":"按住",
+"SCIENCE":"科学",
+"CONTROLS":"操控",
+"SAMPLE":"样本",
+"no quake":"无地震",
+"Take a sample here":"在此取样",
+"Back to the controls":"返回操控",
+"Science page: seismograph, sample monitor, probe":"科学页：地震仪、样本监视器、探头",
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"机器和传感器处）。实时曲线显示在控制台的科学页上。"
 };
 })(typeof window!=='undefined'?window:globalThis);

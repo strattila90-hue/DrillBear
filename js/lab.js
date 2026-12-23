@@ -7,7 +7,7 @@
 W.MODS=W.MODS||[];W.MODS.push('lab');
 const COST=[0,8e5,1.2e7,2e8],SAMPLE=2e4;
 const col=(n,l)=>{let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;return `hsl(${h},${l?55:45}%,${l?62:48}%)`};
-const LAB={busy:0,t:0,
+const LAB={busy:0,t:0,SAMPLE,
  lv(){return GEO.ens().lab.lv},
  take(){const g=GEO.ens(),L=g.lab;if(L.lv<1)return toast('Nincs labor.');if(S.depth<1)return toast('Mintát a föld alatt lehet venni.');if(LAB.busy>0)return;if(!GEO.pay(SAMPLE))return toast('Egy minta '+ft(SAMPLE)+'.');
   const li=Math.max(0,LY.findIndex(l=>S.depth<l[2])),l=LY[li]||LY.at(-1),pw=l[5].reduce((a,x)=>a+x[1],0);
