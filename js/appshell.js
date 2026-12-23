@@ -18,7 +18,7 @@ NAT.ask=(msg,ok,fn,cancel)=>{if(!d||!d.body||!d.getElementById||!d.createElement
 NAT.persist=async()=>{try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))NAT.persisted=await navigator.storage.persist();else NAT.persisted=true}catch(e){}};
 if(d){let once=false;const first=()=>{if(once)return;once=true;NAT.persist()};['pointerup','touchend','keydown'].forEach(n=>d.addEventListener(n,first,{passive:true}))}
 // ---- vissza-gomb: előbb a nyitott kártya/cinematic/lista záródik, a menü csak utána nyílik
-NAT.back=()=>{try{if(W.INTRO&&INTRO.on){INTRO.end();return true}if(W.CIN&&CIN.on){CIN.exit();return true}
+NAT.back=()=>{try{if(W.INTRO&&INTRO.on){INTRO.end();return true}if(W.BOOK&&BOOK.on){BOOK.close();return true}if(W.CIN&&CIN.on){CIN.exit();return true}
  if(!d||!d.getElementById)return false;
  const dlg=d.getElementById('natDlg');if(dlg){dlg.remove();return true}
  if(W.SMAP&&SMAP.close())return true;

@@ -15,7 +15,8 @@ const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,I:{},gl:null,
   G.pf=[[222,214,200],[142,112,80],[58,50,48]].map((c,k)=>{const v=mk(28,28),q=v.getContext('2d');for(let y=0;y<28;y++)for(let x=0;x<28;x++){const a=Math.atan2(y-14,x-14),r=Math.hypot(x-13.5,y-13.5),R=10.5+2.4*F.n1(a*2.2+k*9+20);if(r>R)continue;const l=.8+.22*((14-y)+(14-x)*.5)/14+.1*(F.h(x*7+y*31+k)-.5),e=r>R-1.4?.55:1;q.fillStyle=`rgba(${c.map(z=>Math.min(255,z*l)|0)},${.8*e})`;q.fillRect(x,y,1,1)}return v});
   const n=mk(192,192),q=n.getContext('2d'),d=q.createImageData(192,192);let s=11;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=s%256;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0);G.gn=n},
  // ---- képkocka ----
- begin(cv,t){const dp=Math.min(G.cap,W.devicePixelRatio||1),w=cv.clientWidth||W.innerWidth,h=cv.clientHeight||W.innerHeight,a=Math.round(w*dp),b=Math.round(h*dp);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;G.vg=null}
+ // W0,H0: rögzített méret (háttérvászonhoz), dp 1; különben a képernyőn látszó méret
+ begin(cv,t,W0,H0){const dp=W0?1:Math.min(G.cap,W.devicePixelRatio||1),w=W0||cv.clientWidth||W.innerWidth,h=H0||cv.clientHeight||W.innerHeight,a=Math.round(w*dp),b=Math.round(h*dp);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;G.vg=null}
   G.x=G.x&&G.x.canvas===cv?G.x:cv.getContext('2d');G.w=w;G.h=h;G.dp=dp;G.t=t;G.scr();G.x.globalAlpha=1;G.x.globalCompositeOperation='source-over';G.x.fillStyle='#000';G.x.fillRect(0,0,w,h);if(W.PIX)W.PIX.size(w,h,G.res)},
  // utómunka a jelenet után: sötétedő szélek, filmszemcse, sávok
  end(){G.vign(.5);G.grain(.1);G.bars()},

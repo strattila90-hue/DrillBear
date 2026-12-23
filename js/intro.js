@@ -23,10 +23,10 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
  start(nm){if(INTRO.on||typeof document==='undefined'||!document.body||!W.FSTG||!W.FILM)return false;
   const P=INTRO.P=nm==='fin'&&FILM.FIN||FILM;INTRO.on=true;INTRO.run=false;INTRO.t=INTRO.ts=INTRO.h=INTRO.n=INTRO.ms=0;INTRO.k=-1;
   try{aInit();if(AC.state!=='running'&&AC.resume)AC.resume()}catch(e){}INTRO.mute(1);
-  const el=document.createElement('div');el.id='introOv';el.className='wait';el.innerHTML='<canvas id="introCv"></canvas><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" id="introSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
+  const el=document.createElement('div');el.id='introOv';el.className=P===FILM?'wait':'wait fin';el.innerHTML='<canvas id="introCv"></canvas><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" id="introSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
   el.querySelector('#introSkip').addEventListener('click',e=>{e.stopPropagation();INTRO.end()});
   FSTG.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());FSTG.res=RES[INTRO.q];FSTG.cap=CAP[INTRO.q];
-  FSTG.load().then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}el.classList.remove('wait');INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
+  FSTG.load().then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}el.classList.remove('wait','fin');INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
   setTimeout(()=>{if(INTRO.on&&INTRO.el===el&&!INTRO.run)INTRO.fail()},WAIT);return true},
  // nem jött le minden kép: a film ebben a munkamenetben kimarad, de nem számít látottnak
  fail(){INTRO.off=true;INTRO.end(true)},

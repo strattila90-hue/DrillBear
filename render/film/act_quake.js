@@ -7,6 +7,8 @@ const CX=k=>466-k*3.1+F.n1(k*1.37+3)*22,CY=k=>-70+k*17.5+F.n1(k*2.3+9)*6;
 const crack=(p,dx,w)=>{const x=G.x,q=p*28;for(let k=0;k<28;k++){if(k>q)break;const f=Math.min(1,q-k),r=w*(1.25-k/28)*(.6+.8*h(k+3));x.beginPath();x.moveTo(CX(k)+dx,CY(k));x.lineTo(CX(k)+(CX(k+1)-CX(k))*f+dx,CY(k)+(CY(k+1)-CY(k))*f);x.lineWidth=r;x.stroke();if(k%5===2&&f>=1){const m=k%2?1:-1,l=Math.min(1,(q-k)/5)*(20+26*h(k));x.beginPath();x.moveTo(CX(k)+dx,CY(k));x.lineTo(CX(k)+dx+m*l*.6,CY(k)+l*.5);x.lineTo(CX(k)+dx+m*l,CY(k)+l*1.25);x.lineWidth=r*.45;x.stroke()}}};
 const HL=[0,0,0];
 A.scar=()=>{const x=G.x;x.strokeStyle='rgba(196,160,112,.35)';crack(1,2.2,5);x.strokeStyle='#120a07';crack(1,0,6)};
+// a repedés mélyén izzó fény (zárófilm), p: 0–1
+A.ember=p=>{const x=G.x;x.globalCompositeOperation='lighter';for(let k=0;k<3;k++){x.globalAlpha=[.16,.4,.9][k]*p;x.strokeStyle=['#ff5a14','#ff8a24','#ffd98a'][k];crack(1,0,[22,10,3.4][k])}G.nor()};
 A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13),an=(.42*Math.sin(t*5.1+.5)+.12*Math.sin(t*8.7))*(G.calm?.4:1),pw=F.cl((t<.1?.15:1)*(.82+.3*F.n1(t*26))*(F.n1(t*7+3)>.55?.35:1),0,1.1);
  G.view(C.quake,t,s,0);G.im('ws',0,-372);G.im('wu',150,-372);
  // repedés a vakolaton
