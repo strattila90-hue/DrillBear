@@ -12,6 +12,8 @@ no 'ApkUpdater|capacitor_updater' "$T"/base/dex/*.dex
 no 'api\.github\.com|native-app\.js' "$T/base/assets/public/index.html" "$T/base/assets/public/native-common.js" "$T/base/assets/capacitor.plugins.json"
 [ ! -e "$T/base/assets/public/native-app.js" ] || { echo 'HIBA: native-app.js a csomagban'; bad=1; }
 grep -aq 'PLAYBUILD=1' "$T/base/assets/public/index.html" || { echo 'HIBA: hiányzik a PLAYBUILD jelző'; bad=1; }
+# aláírás: a feltöltőkulcs nélkül készült csomagot a Play nem fogadja el
+if jarsigner -verify "$1" 2>/dev/null | grep -q 'jar verified'; then keytool -printcert -jarfile "$1" 2>/dev/null | grep -E 'SHA256:' | head -1; else echo 'HIBA: a csomag nincs aláírva'; bad=1; fi
 echo 'Engedélyek:'; grep -aoE 'android\.permission\.[A-Z_]+' "$M" | sort -u
 [ $bad = 0 ] && echo 'A Play-csomag rendben.'
 exit $bad
