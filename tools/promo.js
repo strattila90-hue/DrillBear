@@ -1,6 +1,6 @@
 /* A README, a poszterek és a Google Play képei a tools/shots.js nyers képeiből. Használat: node tools/promo.js <nyers mappa> (http.server fut a 8000-es porton) */
 'use strict';
-const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process'),{mark}=require('./icon.js');
 const R=path.join(__dirname,'..'),IN=path.resolve(process.argv[2]||'raw'),BASE=process.env.URL||'http://localhost:8000/';
 const T={hu:{sub:'Fúrj le a Föld magjáig – 6 371 km valódi földtan',play:'Játssz ingyen a böngészőben',also:'Android APK · Offline · Reklám és fiók nélkül',lang:'10 nyelven',cap:['Főmenü','Fúrás','Depó'],
  ft:[['Valódi rétegek','talaj → kéreg → köpeny → mag, valódi mélység, hő és nyomás'],['Építsd a géped','gőztől az automatáig: fúrófejek, páncél, kazán, lánctalp'],['Depó és öntöde','kirakodás, csapolás, eladás tehervonattal – 20 szintig'],['10 nyelv','magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi']],
@@ -23,7 +23,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700}.lg{font-weight:800;let
 .pl{display:inline-block;font:700 30px var(--font-display);color:#1b1208;background:linear-gradient(#ffd27a,#d8922c);border:2px solid #6b4312;border-radius:12px;padding:12px 28px}</style>`;
 const raw=(n,l)=>'data:image/png;base64,'+fs.readFileSync(`${IN}/${n}_${l}.png`).toString('base64');
 let DIR='ltr';
-(async()=>{const b=await chromium.launch(),p=await b.newPage();const out=async(html,w,h,f)=>{await p.setViewportSize({width:w,height:h});await p.goto(BASE+'privacy.html');await p.setContent(`<html dir="${DIR}">`+css+html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:path.join(R,f),...(/jpg$/.test(f)?{type:'jpeg',quality:88}:{})});console.log(f)};
+// SA-vízjel minden kép jobb alsó sarkában (bal alsó az arabnál), a képhez mért nagyságban
+const WM=(w,h)=>{const s=Math.round(Math.max(34,Math.min(w,h)*.075));return`<div style="position:fixed;z-index:9;inset-inline-end:${s*.3}px;bottom:${s*.3}px;width:${s}px;height:${s}px;opacity:.8;filter:drop-shadow(0 1px 3px #000)">${mark('#f0d9a8')}</div>`};
+(async()=>{const b=await chromium.launch(),p=await b.newPage();const out=async(html,w,h,f)=>{await p.setViewportSize({width:w,height:h});await p.goto(BASE+'privacy.html');await p.setContent(`<html dir="${DIR}">`+css+html+WM(w,h));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:path.join(R,f),...(/jpg$/.test(f)?{type:'jpeg',quality:88}:{})});console.log(f)};
 for(const l in T){const t=T[l],s=l==='hu'?'-hu':'';DIR=l==='ar'?'rtl':'ltr';fs.mkdirSync(path.join(R,'play/screens'+SX(l)),{recursive:true});
  if(FULL.includes(l)){
  for(const [n,f] of[['menu','menu'],['dive2','drilling'],['depot','depot'],['lang','languages']])await out(`<img src="${raw(n,l)}" style="width:480px;display:block">`,480,1066,`docs/screenshot-${f}${s}.png`);

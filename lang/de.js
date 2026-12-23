@@ -2299,6 +2299,21 @@ W.I18N_PACK={
 "Take a sample here":"Hier Probe nehmen",
 "Back to the controls":"Zurück zur Steuerung",
 "Science page: seismograph, sample monitor, probe":"Laborseite: Seismograph, Probenmonitor, Sonde",
-"at the machine and the sensors). The live curve is on the Science page of the control panel.":"bei der Maschine und den Sensoren). Die Live-Kurve steht auf der Laborseite des Bedienpults."
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"bei der Maschine und den Sensoren). Die Live-Kurve steht auf der Laborseite des Bedienpults.",
+"My saves":"Meine Spielstände",
+"Game 1":"Spiel 1",
+"Save name":"Name des Spielstands",
+"Machine level":"Maschinenstufe",
+"Last played":"Zuletzt gespielt",
+"Empty slot":"Freier Platz",
+"Running now":"Läuft gerade",
+"Try it":"Ausprobieren",
+"Delete for good":"Endgültig löschen",
+"Normal game":"Normales Spiel",
+"This save is damaged and cannot be opened.":"Dieser Spielstand ist beschädigt und lässt sich nicht öffnen.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"Freies Spiel: alle Ausbauten auf Maximum, unbegrenzt Geld und Treibstoff. Deine normalen Spiele bleiben unberührt.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"Das neue Spiel bekommt einen eigenen Platz. Dein jetziges Spiel bleibt erhalten; du kannst es jederzeit unter „Meine Spielstände“ fortsetzen.",
+"There is no empty slot. Delete a save first to start a new game.":"Es ist kein Platz frei. Lösche zuerst einen Spielstand, um ein neues Spiel zu beginnen.",
+"The current game could not be put aside (storage) – nothing has changed.":"Das aktuelle Spiel konnte nicht beiseitegelegt werden (Speicher) – es hat sich nichts geändert."
 };
 })(typeof window!=='undefined'?window:globalThis);

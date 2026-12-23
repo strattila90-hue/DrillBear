@@ -2299,6 +2299,21 @@ W.I18N_PACK={
 "Take a sample here":"Взяти зразок тут",
 "Back to the controls":"Назад до керування",
 "Science page: seismograph, sample monitor, probe":"Наукова сторінка: сейсмограф, монітор зразків, зонд",
-"at the machine and the sensors). The live curve is on the Science page of the control panel.":"біля машини та датчиків). Жива крива – на сторінці «Наука» пульта."
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"біля машини та датчиків). Жива крива – на сторінці «Наука» пульта.",
+"My saves":"Мої збереження",
+"Game 1":"Гра 1",
+"Save name":"Назва збереження",
+"Machine level":"Рівень машини",
+"Last played":"Остання гра",
+"Empty slot":"Вільне місце",
+"Running now":"Зараз активна",
+"Try it":"Спробувати",
+"Delete for good":"Видалити назавжди",
+"Normal game":"Звичайна гра",
+"This save is damaged and cannot be opened.":"Це збереження пошкоджене, його не можна відкрити.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"Вільна гра: усі поліпшення на максимумі, необмежені гроші й пальне. Звичайні ігри це не зачіпає.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"Нова гра отримає окреме місце. Поточна гра збережеться; її можна будь-коли продовжити в розділі «Мої збереження».",
+"There is no empty slot. Delete a save first to start a new game.":"Вільного місця немає. Щоб почати нову гру, спершу видаліть якесь збереження.",
+"The current game could not be put aside (storage) – nothing has changed.":"Не вдалося відкласти поточну гру (сховище) – нічого не змінилося."
 };
 })(typeof window!=='undefined'?window:globalThis);

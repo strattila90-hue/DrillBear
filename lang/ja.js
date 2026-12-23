@@ -2299,6 +2299,21 @@ W.I18N_PACK={
 "Take a sample here":"ここで試料を採取",
 "Back to the controls":"操作に戻る",
 "Science page: seismograph, sample monitor, probe":"科学ページ：地震計、試料モニター、プローブ",
-"at the machine and the sensors). The live curve is on the Science page of the control panel.":"マシンとセンサーの位置）。リアルタイム曲線は操作盤の科学ページに表示されます。"
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"マシンとセンサーの位置）。リアルタイム曲線は操作盤の科学ページに表示されます。",
+"My saves":"マイセーブ",
+"Game 1":"ゲーム 1",
+"Save name":"セーブ名",
+"Machine level":"マシンレベル",
+"Last played":"最終プレイ",
+"Empty slot":"空きスロット",
+"Running now":"プレイ中",
+"Try it":"試してみる",
+"Delete for good":"完全に削除",
+"Normal game":"通常ゲーム",
+"This save is damaged and cannot be opened.":"このセーブは破損していて開けません。",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"フリープレイ：全アップグレード最大、お金と燃料は無制限。通常ゲームには影響しません。",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"新しいゲームは専用スロットに保存されます。今のゲームは残り、「マイセーブ」からいつでも再開できます。",
+"There is no empty slot. Delete a save first to start a new game.":"空きスロットがありません。新しいゲームを始めるには、先にセーブを削除してください。",
+"The current game could not be put aside (storage) – nothing has changed.":"現在のゲームを退避できませんでした（ストレージ）– 何も変更されていません。"
 };
 })(typeof window!=='undefined'?window:globalThis);

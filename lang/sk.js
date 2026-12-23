@@ -2299,6 +2299,21 @@ W.I18N_PACK={
 "Take a sample here":"Odobrať vzorku tu",
 "Back to the controls":"Späť k ovládaniu",
 "Science page: seismograph, sample monitor, probe":"Vedecká strana: seizmograf, monitor vzoriek, sonda",
-"at the machine and the sensors). The live curve is on the Science page of the control panel.":"pri stroji a senzoroch). Živá krivka je na strane Veda ovládacieho panela."
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"pri stroji a senzoroch). Živá krivka je na strane Veda ovládacieho panela.",
+"My saves":"Moje uložené hry",
+"Game 1":"Hra 1",
+"Save name":"Názov uloženej hry",
+"Machine level":"Úroveň stroja",
+"Last played":"Naposledy hrané",
+"Empty slot":"Voľné miesto",
+"Running now":"Práve beží",
+"Try it":"Vyskúšať",
+"Delete for good":"Natrvalo vymazať",
+"Normal game":"Bežná hra",
+"This save is damaged and cannot be opened.":"Táto uložená hra je poškodená a nedá sa otvoriť.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"Voľná hra: všetky vylepšenia na maxime, neobmedzené peniaze a palivo. Tvoje bežné hry to neovplyvní.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"Nová hra dostane vlastné miesto. Tvoja súčasná hra zostane zachovaná; kedykoľvek v nej môžeš pokračovať v časti Moje uložené hry.",
+"There is no empty slot. Delete a save first to start a new game.":"Nie je voľné miesto. Ak chceš začať novú hru, najprv vymaž niektorú uloženú.",
+"The current game could not be put aside (storage) – nothing has changed.":"Súčasnú hru sa nepodarilo odložiť (úložisko) – nič sa nezmenilo."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2299,6 +2299,21 @@ W.I18N_PACK={
 "Take a sample here":"在此取样",
 "Back to the controls":"返回操控",
 "Science page: seismograph, sample monitor, probe":"科学页：地震仪、样本监视器、探头",
-"at the machine and the sensors). The live curve is on the Science page of the control panel.":"机器和传感器处）。实时曲线显示在控制台的科学页上。"
+"at the machine and the sensors). The live curve is on the Science page of the control panel.":"机器和传感器处）。实时曲线显示在控制台的科学页上。",
+"My saves":"我的存档",
+"Game 1":"游戏 1",
+"Save name":"存档名称",
+"Machine level":"机器等级",
+"Last played":"上次游玩",
+"Empty slot":"空存档位",
+"Running now":"正在游玩",
+"Try it":"试试看",
+"Delete for good":"永久删除",
+"Normal game":"普通游戏",
+"This save is damaged and cannot be opened.":"此存档已损坏，无法打开。",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"自由游玩：所有升级全满，金钱和燃料无限。不影响你的普通游戏。",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"新游戏会使用单独的存档位。当前游戏会保留，你可以随时在“我的存档”中继续。",
+"There is no empty slot. Delete a save first to start a new game.":"没有空存档位。请先删除一个存档再开始新游戏。",
+"The current game could not be put aside (storage) – nothing has changed.":"无法保存当前游戏（存储空间）– 没有任何更改。"
 };
 })(typeof window!=='undefined'?window:globalThis);

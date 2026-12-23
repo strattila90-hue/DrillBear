@@ -2,8 +2,8 @@
    Szegecselt, csiszolt sötét acél panelek borostyán/arany fényekkel; háttérben a M.E.D.V.E. (assets/medve_hero.jpg),
    mögötte rajzolt barlang izzó magmarepedésekkel, lebegő porral, parázzsal és a fúrófejnél pattogó szikrákkal.
    Minden adat a valódi játékállapotból jön (S): mélység, réteg, egyenleg, rekord, felszerelés, verzió.
-   Logó és reteszes indítógomb: js/mmlogo.js. Gombok: FOLYTATÁS (nyomva tartva; hideMM), ÚJ JÁTÉK (megerősítéssel), GARÁZS & FEJLESZTÉS (a Műhely buy() logikájával),
-   KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek), megosztás (share()).
+   Logó és reteszes indítógomb: js/mmlogo.js. Gombok: FOLYTATÁS (nyomva tartva; hideMM), ÚJ JÁTÉK (üres helyre), MENTÉSEIM (js/slots.js),
+   KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek).
    A háttér a főciklusból, a heroTick-en át rajzolódik (~30 fps), csak amíg a menü látszik; a minőség-szabályzót (Gov) követi. */
 (function(W){
 'use strict';
@@ -26,7 +26,8 @@ const GEAR='M13.7 2l.5 2.6a8 8 0 0 1 2 1.2l2.5-.9 1.7 2.9-2 1.7a8 8 0 0 1 0 2.3l
 const IC={
  play:'<svg viewBox="0 0 24 24"><defs><linearGradient id="m3pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset="1" stop-color="#f29a1c"/></linearGradient></defs><path d="M5 3.5v17L20.5 12z" fill="url(#m3pg)" stroke="#4a2d06" stroke-width="1.2" stroke-linejoin="round"/></svg>',
  newg:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M10 2.5l1.6 4.9 4.9 1.6-4.9 1.6L10 15.5l-1.6-4.9L3.5 9l4.9-1.6zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9zM18.5 2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>',
- garage:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M21.4 6.6l-3.3 3.3-2.8-.7-.7-2.8 3.3-3.3a5.5 5.5 0 0 0-7 6.9L3.6 17.3a2.1 2.1 0 1 0 3 3l7.3-7.3a5.5 5.5 0 0 0 6.9-7z"/><circle cx="5.1" cy="18.9" r="1" fill="#2a1a08"/></svg>',
+ sav:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M3 5a2 2 0 0 1 2-2h11.5L21 7.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="#2a1a08" d="M7 3h8.500v5.500H7zM6.500 12.500h11V21h-11z"/><path d="M12.800 4.300v2.900M9 15.300h6M9 18h6" stroke="#ffd27a" stroke-width="1.500" stroke-linecap="round"/></svg>',
+ back:'<svg viewBox="0 0 24 24"><path d="M9.500 5.500L4 11l5.500 5.500M4.800 11H15a5 5 0 0 1 0 10h-3" fill="none" stroke="#f3a531" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  miss:'<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="2.2" fill="#f3a531"/><rect x="8.5" y="2" width="7" height="3.6" rx="1.2" fill="#ffd27a" stroke="#2a1a08" stroke-width=".8"/><path d="M7.3 10.2l1.4 1.4 2.3-2.6M7.3 15.7l1.4 1.4 2.3-2.6" stroke="#2a1a08" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 10.5h4M13 16h4" stroke="#2a1a08" stroke-width="1.6" stroke-linecap="round"/></svg>',
  set:'<svg viewBox="0 0 24 24"><path fill="#f3a531" fill-rule="evenodd" d="'+GEAR+'"/></svg>',
  prof:'<svg viewBox="0 0 24 24" fill="none" stroke="#f3a531" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.6" r="3.3"/><path d="M5.8 18.4c1.4-2.4 3.6-3.6 6.2-3.6s4.8 1.2 6.2 3.6" stroke-linecap="round"/></svg>',
@@ -56,7 +57,7 @@ function data(){
   eq:[g(()=>nm(HD[S.u.f][0]),''),g(()=>nm(D[S.u.d][0]),''),g(()=>nm(H[S.u.h][0]),'')]}}
 const ver=()=>'v'+(typeof VER!=='undefined'?VER:'')+(W.NAPP&&NAPP.build?'.'+NAPP.build:'');
 
-function html(){if(W.LATCH)LATCH.reset();const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
+function html(){if(W.LATCH)LATCH.reset();const o=data(),sb=SLOTS.act()==='x',N=10,on=Math.max(1,Math.round(o.lp*N));
  const seg=Array.from({length:N},(_,i)=>`<span class="${i<on?'on':''}${i===on-1?' sc':''}"></span>`).join('');
  const up=MM2.upd;
  return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><img class="m3hero" id="m3hero" alt="" src="${LOGO.hero()}" onload="MM2.place()"><div class="m3vig"></div>
@@ -64,33 +65,33 @@ function html(){if(W.LATCH)LATCH.reset();const o=data(),N=10,on=Math.max(1,Math.
  <div class="m3hud"><div class="m3hl" role="button" tabindex="0" onclick="MM2.open('prof')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MM2.open('prof')}" aria-label="${L('Profil és statisztika','Profile and statistics')}"><div class="m3rw"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div><span class="m3pb" aria-hidden="true">${IC.pb}</span></div>
   <div class="st m3dp"><span class="m3dl" id="m3d1">${L('MÉLYSÉG','DEPTH')}: <b>${dist(o.d)}</b></span><span class="m3dl l2" id="m3d2">${L('TALAJ','GROUND')}: <b>${esc(o.ground)}</b></span><div class="m3seg" aria-hidden="true">${seg}</div></div></div>
   <div class="m3hr"><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div></div>
- <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
+ <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div></div>
  <div class="m3sp" id="m3sp"></div>
  <div class="m3c">
   <button class="du-btn du-btn--primary m3go" id="m3go"><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span>${LOGO.latch(L('Tartsd nyomva','Press and hold'))}</button>
   <div class="m3g">
-   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>
-   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
+   ${sb?`<button class="du-btn du-btn--secondary st m3b pr" onclick="SLOTS.go(SLOTS.last())">${IC.back}<span>${L('Rendes játék','Normal game')}</span></button>`:`<button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>`}
+   <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('sav')">${IC.sav}<span>${L('Mentéseim','My saves')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('mis')">${IC.miss}<span>${L('Küldetések','Missions')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
-  <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Garázsban) – kevesebb egymásra torlódó doboz -->
+  <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Műhelyben) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b></div>
-   <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b><span class="m3wm">${L('Fejlesztő: Strasszer Attila · © 2026','Developer: Strasszer Attila · © 2026')}</span></div></div>
  </div>
 </div>
 <div id="m3w"></div></div>`}
 
 /* ---------- modálok ---------- */
-const PARTS=[['f','Fúrófej','Drill head'],['d','Meghajtás','Drive'],['h','Páncél','Armor'],['t','Üzemanyagtartály','Fuel tank'],['c','Raktér','Cargo hold'],['g','Áramfejlesztő','Generator']];
 function modal(title,icon,body,center){return`<div class="m3w${center?' ce':''}" onclick="if(event.target===this)MM2.close()"><div class="st m3m" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="m3mh">${icon}<h2>${title}</h2><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact m3x pr" onclick="MM2.close()" aria-label="${L('Bezárás','Close')}">{i:close}</button></div><div class="m3mb" id="m3mb">${body}</div></div></div>`}
-function garage(){const b=g(()=>base(),false);let h=`<div class="m3wl"><span>${L('Egyenleg','Balance')}</span><b>${money(S.cash)}</b></div>`;
- if(!b)h+=`<p class="m3nt">${L('Fejleszteni csak a bázison lehet – előbb térj haza a felszínre.','Upgrades are only possible at the base – return to the surface first.')}</p>`;
- for(const[k,hu,en]of PARTS){const u=typeof U!=='undefined'&&U[k];if(!u)continue;const a=u[1],f=u[2],i=cl(S.u[k]|0,0,a.length-1),cur=a[i],nx=a[i+1],p=nx?nx[nx.length-1]:0;
-  h+=`<div class="m3pt" id="m3p-${k}"><div class="m3ic">${IC[k]}</div><div style="min-width:0"><h4>${L(hu,en)} · ${L(i+1+'. szint',`level ${i+1}`)}</h4><div class="nm">${esc(nm(cur[0]))}</div><div class="sx">${esc(g(()=>f(cur),''))}${nx?` {i:arr} <b>${esc(nm(nx[0]))}</b>`:''}</div></div>
-   <div class="m3up">${nx?`<button class="du-btn du-btn--primary m3k gd sm pr" onclick="MM2.buy('${k}')" ${b&&S.cash>=p?'':'disabled'}>${L('Fejlesztés','Upgrade')}</button><small>${money(p)}</small>`:`<small style="color:var(--ok)">${L('MAX SZINT','MAX LEVEL')}</small>`}</div>
-   <div class="m3lv">${a.map((_,j)=>`<span class="${j<=i?'on':''}"></span>`).join('')}</div></div>`}
- return h+`<div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.shop()">${IC.garage}${L('Teljes műhely','Full workshop')}</button></div>`}
+/* mentéshelyek (js/slots.js): kártyánként név, rekord, pénz, gépszint, utolsó játék; törlés két lépésben (dl = a megerősítésre váró hely) */
+let dl=null;
+const when=t=>{try{const o=W.LANGDATA&&LANGDATA.LIST.find(l=>l.k===I18N.lang);return new Date(t).toLocaleString(o?o.loc:undefined,{dateStyle:'medium',timeStyle:'short'})}catch(e){return''}};
+function slot(k){const x=k==='x',i=SLOTS.info(k),on=!!(i&&i.on),b=(c,f,t)=>`<button class="du-btn du-btn--${c} m3k sm pr" onclick="${f}">${t}</button>`,q=x?`'x'`:k;
+ const head=!i||x?`<h3 class="m3sn">${x?'Sandbox':SLOTS.name(k)}</h3>`:`<input class="m3sn" translate="no" maxlength="${SLOTDATA.NAME_MAX}" value="${esc(tr(SLOTS.name(k)))}" aria-label="${L('A mentés neve','Save name')}" onchange="SLOTS.rename(${k},this.value)">`;
+ const body=i&&i.bad?`<div class="sx">${L('Ez a mentés sérült, nem tölthető be.','This save is damaged and cannot be opened.')}</div>`:i?`<div class="nm">${L('Rekord','Record')}: ${dist(i.mx)}</div>${x?'':`<div class="sx">${money(i.cash)} • ${L('Gépszint','Machine level')}: ${i.lv}</div>`}${!on&&i.at?`<div class="sx">${L('Utoljára','Last played')}: <span translate="no">${esc(when(i.at))}</span></div>`:''}`:`<div class="sx">${x?L('Szabad játék: minden fejlesztés a csúcson, korlátlan pénz és üzemanyag. A rendes játékaidat nem érinti.','Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.'):L('Üres hely','Empty slot')}</div>`;
+ const act=on?`<span class="m3on">${L('Most fut','Running now')}</span>`:dl===k?b('danger',`MM2.del(${q})`,L('Végleg törlöm','Delete for good'))+b('secondary','MM2.ask(null)',L('Mégse','Cancel')):(i&&i.bad?'':b('primary',`SLOTS.go(${q})`,i?L('Megnyitás','Open'):x?L('Kipróbálom','Try it'):L('Új játék','New game')))+(i?b('secondary',`MM2.ask(${q})`,L('Törlés','Delete')):'');
+ return`<div class="m3pt m3sv${on?' on':i?' two':''}">${head}<div class="m3sa">${act}</div><div class="m3sd">${body}</div></div>`}
+function saves(note){return`${note?`<p class="m3nt">${note}</p>`:''}${Array.from({length:SLOTDATA.N},(_,i)=>slot(i+1)).join('')}${slot('x')}`}
 function missions(){const q=W.QS&&QS.html?g(()=>QS.html(),''):'';return q?`<div class="m3qs">${q}</div>`:`<p>${L('A küldetések a bázis Irányítóközpontjában is láthatók.','Missions are also shown in the base Control Centre.')}</p>`}
 function profile(){const o=data(),ss=W.ST&&ST.ss?g(()=>ST.ss(),{}):{},pt=+ss.pt||0,hh=Math.floor(pt/3600),mm=Math.floor(pt%3600/60);
  const inst=W.NAT&&NAT.app?'':(typeof ip!=='undefined'&&ip?`<button class="du-btn du-btn--secondary m3k pr" onclick="ip.prompt()">{i:arrD} ${L('Telepítés','Install')}</button>`:'');
@@ -99,8 +100,8 @@ function profile(){const o=data(),ss=W.ST&&ST.ss?g(()=>ST.ss(),{}):{},pt=+ss.pt|
   <div><small>${L('Összes fúrás','Total drilled')}</small><b>${dist(+ss.dm||0)}</b></div><div><small>${L('Összes bevétel','Total income')}</small><b>${money(+ss.ce||0)}</b></div>
   <div><small>${L('Hazatérések','Returns home')}</small><b>${num(+ss.tr||0)}</b></div><div><small>${L('Játékidő','Play time')}</small><b>${hh} ${L('ó','h')} ${mm} ${L('p','min')}</b></div></div>
  <div class="m3ln"><button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a><button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillUp','_blank','noopener')">{i:starF} GitHub</button></div>`}
-function confirmNew(){return`<p>${L('Biztosan új játékot kezdesz?','Start a new game?')}</p><p style="color:var(--text-2)">${L('A mentés törlődik: a rekord','Your save will be deleted: the record')} (<b style="color:var(--accent-hi)">${dist(data().mx)}</b>), ${L('a pénz','the money')} (<b style="color:var(--accent-hi)">${money(S.cash)}</b>) ${L('és a gép fejlesztései. Ez nem vonható vissza.','and all machine upgrades. This cannot be undone.')}</p>
- <div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="du-btn du-btn--danger m3k dg pr" onclick="MM2.reset()">${L('Új játék','New game')}</button></div>`}
+function confirmNew(){return`<p>${L('Az új játék külön helyre kerül. A mostani játékod megmarad, a Mentéseim alatt bármikor folytathatod.','The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.')}</p>
+ <div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="du-btn du-btn--primary m3k gd pr" onclick="SLOTS.go(SLOTS.free())">${L('Új játék','New game')}</button></div>`}
 
 const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
@@ -118,13 +119,12 @@ const MM2={upd:false,tip:null,cur:null,
  chk(){try{if(W.Capacitor||!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;navigator.serviceWorker.getRegistration().then(r=>{const u=!!(r&&r.waiting);if(u!==MM2.upd){MM2.upd=u;if(MM2.on()&&!MM2.cur)showMM()}}).catch(()=>{})}catch(e){}},
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
-  w.innerHTML=k==='gar'?modal(L('Garázs & fejlesztés','Garage & upgrades'),IC.garage,garage()):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
- close(){MM2.cur=null;const w=document.getElementById('m3w');if(w)w.innerHTML=''},
- buy(k){const b=document.getElementById('m3mb'),st=b?b.scrollTop:0;try{if(W.FEEL&&FEEL.sys)FEEL.sys(()=>buy(k));else buy(k)}catch(e){}
-  // a menü újrarajzolása (pénz, felszerelés), majd a garázs ugyanott nyílik meg újra
-  showMM();MM2.open('gar');const b2=document.getElementById('m3mb');if(b2)b2.scrollTop=st;const c=document.getElementById('m3p-'+k);if(c)c.classList.add('fl')},
- shop(){MM2.close();hideMM();try{tab=1;view()}catch(e){}},
- reset(){MM2.close();try{S=init();hideMM();view();save()}catch(e){}},
+  /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
+  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+ // törlés: az első koppintás rákérdez, a második töröl
+ ask(k){dl=k;MM2.open('sav')},
+ del(k){dl=null;SLOTS.del(k);MM2.open('sav')},
+ close(){MM2.cur=null;dl=null;const w=document.getElementById('m3w');if(w)w.innerHTML=''},
  // ---------- háttér: barlang, magmarepedések, por, parázs, szikrák ----------
  bg:{key:'',rock:null,glow:null,parts:[],t0:0,last:0},
  draw(c,ts){const w=c.clientWidth,h=c.clientHeight;if(w<10||h<10)return;const dp=Math.min(1.5,typeof DPR==='function'?DPR():(W.devicePixelRatio||1));

@@ -1,26 +1,22 @@
 /* DrillUp Core Quest – SANDBOX mód (szabad játék, külön mentéssel).
-   • Belépés (Beállítások -> [flask] Sandbox): a normál játék mentése félrekerül ('drillup1_main'), és egy sandbox-világ indul
-     (vagy folytatódik, ha volt már: 'drillup1_sbx'). Kilépéskor a normál játék pontosan ott folytatódik, ahol hagytad.
+   • Belépés (főmenü: Mentéseim, vagy Beállítások): a rendes játék félrekerül a saját helyére, és a sandbox-világ indul vagy folytatódik.
+     Kilépéskor a legutóbbi rendes játék pontosan ott folytatódik, ahol hagytad (js/slots.js).
    • A sandboxban: minden fejlesztés a legmagasabb szinten, korlátlan pénz, mindig tele tank, a páncél nem sérül –
      szabadon bejárható a teljes nyitott világ (vulkánok, mély rétegek), bárhol lehet fúrni.
    • A sandbox-állapotot a játék jelzi (S.sbx = 1); a normál mentést nem érinti. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('sandbox');
-const KEY='drillup1',MAIN='drillup1_main',SBX_K='drillup1_sbx';
-const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{W.localStorage.removeItem(k)}catch(e){}}};
+const KEY='drillup1';
+const ls={set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}}};
 const SBX={
  on(){try{return typeof S!=='undefined'&&!!S&&S.sbx===1}catch(e){return false}},
  // a sandbox-világ kiinduló állapota: minden fejlesztés a csúcson
  fresh(){const n=init();n.sbx=1;/* v7.25.2: a mentés-verzió is beíródik – nélküle betöltéskor minden régi migráció lefutott (v5.88: a gép 1. szintre esett, „Új, 10 szintes fejlesztési ágak!” sáv) */try{n.v=W.Save?Save.VER:n.v}catch(e){}try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
   try{n.fuel=T[n.u.t][1]}catch(e){n.fuel=1e6}n.kz={p:.8,f:.8,lk:0,au:1};return n},
- enter(){if(SBX.on())return;try{save()}catch(e){}const cur=ls.get(KEY);if(cur!==null&&!ls.set(MAIN,cur))return toast('{i:warn} Nem sikerült félretenni a mentést (tárhely).');
-  const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();try{st.set=JSON.parse(JSON.stringify(S.set))}catch(e){}/* a beállítások (grafika, nyelv…) átkerülnek */
-  W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(st));try{location.reload()}catch(e){}},
- exit(){if(!SBX.on())return;let main=ls.get(MAIN);/* v7.25.2: Tesztüzemből kilépve a Tesztüzem előtti Sandbox-állapot marad meg (a szintpróba, a hő és a robbanás nem) */try{ls.set(SBX_K,W.TST&&TST.on&&TST.pre?TST.pre:JSON.stringify(S))}catch(e){}
-  try{if(main!==null){const m=JSON.parse(main);m.set=JSON.parse(JSON.stringify(S.set));main=JSON.stringify(m)}}catch(e){}
-  if(main!==null&&!ls.set(KEY,main))return toast('{i:warn} Nem sikerült visszaállítani a normál játékot (tárhely) – a sandbox nyitva marad.');
-  W.SAVE_LOCK=1;if(main===null)ls.del(KEY);ls.del(MAIN);try{location.reload()}catch(e){}},
+ // belépés és kilépés: a mentéshelyek közös, ellenőrzött váltásával (js/slots.js)
+ enter(){if(!SBX.on())SLOTS.go('x')},
+ exit(){if(SBX.on())SLOTS.go(SLOTS.last())},
  reset(){if(!SBX.on())return;const n=SBX.fresh();try{n.set=JSON.parse(JSON.stringify(S.set))}catch(e){}W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(n));try{location.reload()}catch(e){}},
  // minden szimulációs lépésben: korlátlan erőforrások
  sim(){if(!SBX.on())return;try{if(S.cash<1e11)S.cash=1e12;const tk=T[S.u.t][1];if(S.fuel<tk)S.fuel=tk;S.hp=100}catch(e){}},
