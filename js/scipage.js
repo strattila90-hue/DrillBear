@@ -1,5 +1,5 @@
 /* Drill Up – v7.32: tudományos oldal a pulton. Ha van szeizmográf vagy geológiai labor, a pult két oldalas: 1. vezérlés, 2. tudomány
-   (szeizmográf élő görbével, mintamonitor mintavétellel, szonda). Lapozás: a fül gombjával vagy oldalra húzással. A ZUHANÓFÉK mindkét oldalon
+   (szeizmográf élő görbével, mintamonitor mintavétellel, szonda, felderítő térkép – js/scimap.js). Lapozás: a fül gombjával vagy oldalra húzással. A ZUHANÓFÉK mindkét oldalon
    a helyén marad, a tudományos oldalon külön ÁLL gomb van. Csak kijelzés: a műveletek a SZ / LAB / SP / JOY meglévő függvényei. Kinézet: ui/screens/science.css. */
 (function(W){
 'use strict';
@@ -7,19 +7,20 @@ const D=W.SCIDATA;if(!D)return;
 W.MODS=W.MODS||[];W.MODS.push('scipage');
 const L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu,TR=s=>W.I18N&&I18N.tr?I18N.tr(s):s,$i=id=>typeof document!=='undefined'&&document.getElementById?document.getElementById(id):null;
 const set=(id,s)=>{const e=$i(id);if(e&&e._sci!==s){e._sci=s;e.textContent=s}};
-let ta=0,tb=0,seen=-1,sw=null,eat=0;
+let ta=0,tb=0,tm=0,seen=-1,sw=null,eat=0;
 const SCI={pg:0,hh:0,
  sz(){try{return GEO.ens().sz.lv|0}catch(e){return 0}},
  lab(){try{return GEO.ens().lab.lv|0}catch(e){return 0}},
+ map(){return !!W.SMAP&&SMAP.own()},
  has(){return SCI.sz()>0||SCI.lab()>0},
  // ---------- sablon (js/drillui.js dock) ----------
  probe(){return`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`},
  tab(){return SCI.has()?`<button type="button" class="du-btn du-btn--secondary du-btn--compact kzBt sciTb" id="sciTb" onclick="SCI.go()"><span class="icn" id="sciTi">{i:micro}</span><span class="kzBl" id="sciTl"></span></button>`:''},
- page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0;
-  return`<div class="sciP" id="sciP" hidden><div class="sciR">`
+ page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0,m=SCI.map();
+  return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${m?SMAP.tile():''}<div class="sciD">`
   +(z?`<div class="cGrp sciZ"><h6 class="cH">${L('SZEIZMOGRÁF','SEISMOGRAPH')}</h6><i class="sciC"><canvas id="sciZc"></canvas></i><div class="sciT"><b id="sciZr"></b><span id="sciZe"></span></div></div>`:'')
   +(l?`<div class="cGrp sciL"><h6 class="cH">${L('MINTA','SAMPLE')}</h6><div class="sciM"><i class="sciC"><canvas id="sciLc"></canvas></i><div class="sciT"><b id="sciLn"></b><span id="sciLd"></span><span id="sciLm"></span></div></div></div>`:'')
-  +`</div><div class="sciB"><button type="button" class="du-btn du-btn--danger sciS" id="sciS" onclick="JOY.halt()">{i:stop} ${L('ÁLL','STOP')}</button>`
+  +`</div></div><div class="sciB"><button type="button" class="du-btn du-btn--danger sciS" id="sciS" onclick="JOY.halt()">{i:stop} ${L('ÁLL','STOP')}</button>`
   +(l?`<button type="button" class="du-btn du-btn--primary sciK" id="sciK" onclick="LAB.take()" aria-label="${L('Mintavétel itt','Take a sample here')}">{i:micro} <span id="sciKv"></span></button>`:'')+SCI.probe()+'</div></div>'},
  // ---------- lapozás ----------
  go(p){if(!SCI.has())p=0;SCI.pg=p==null?1-SCI.pg:p?1:0;SCI.apply(true);try{if(W.FEEL)FEEL.hap(8)}catch(e){}},
@@ -30,7 +31,7 @@ const SCI={pg:0,hh:0,
   P.hidden=!on;if(P.classList)P.classList.toggle('in',!!(on&&anim));
   const b=$i('sciTb'),lb=on?L('VEZÉRLÉS','CONTROLS'):L('TUDOMÁNY','SCIENCE');set('sciTl',lb);const ic=$i('sciTi');if(ic&&ic._sci!==on){ic._sci=on;ic.textContent=on?'{i:drill}':'{i:micro}'}
   if(b&&b.setAttribute){b.setAttribute('aria-label',on?L('Vissza a vezérléshez','Back to the controls'):L('Tudományos oldal: szeizmográf, mintamonitor, szonda','Science page: seismograph, sample monitor, probe'));b.setAttribute('aria-pressed',String(on));if(b.classList)b.classList.toggle('on',on)}
-  ta=tb=0},
+  ta=tb=tm=0},
  // húzás értelmezése: dx, dy (px); eredmény: −1 előre, 1 vissza, 0 nem lapozás
  swipe(dx,dy){if(!(Math.abs(dx)>=D.SWIPE_PX)||!(Math.abs(dx)>=D.SWIPE_K*Math.abs(dy)))return 0;return dx<0?-1:1},
  // ---------- kijelzők ----------
@@ -51,7 +52,8 @@ const SCI={pg:0,hh:0,
  frame(dt){if(typeof tab==='undefined'||tab!==0)return;const P=$i('sciP');if(!P){if(seen){seen=0}return}
   if(P._sci!==1){P._sci=1;seen=1;SCI.apply(false)}
   tb-=dt;if(tb<=0){tb=D.TEXT_S;SCI.place();if(SCI.pg)SCI.text()}
-  if(!SCI.pg)return;ta-=dt;if(ta<=0){ta=D.DRAW_S;if(SCI.sz())SCI.wave();if(SCI.lab())SCI.rock()}}
+  if(!SCI.pg)return;ta-=dt;if(ta<=0){ta=D.DRAW_S;if(SCI.sz())SCI.wave();if(SCI.lab())SCI.rock()}
+  if(SCI.map()){tm-=dt;if(tm<=0){tm=W.MAPDATA.DRAW_S;SMAP.sync();if(SMAP.on()&&!SMAP.open_)SMAP.mini()}}}
 };
 W.SCI=SCI;
 if(W.on)on('frame',dt=>{try{SCI.frame(dt)}catch(e){if(W.DBG)DBG.err='scipage: '+(e.message||e)}});

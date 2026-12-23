@@ -39,7 +39,7 @@ W.GSDATA=F({
  TANK:F({X0:-21.5}),
  TRAFO:F({X0:14,FENCE:F([-.4,9.2,2.6]),T1:.4,T2:5.2,T2K:.85,MAST_X:9.6,MAST_H:9.2,MAST_W:1,ARM:F([2.8,.3]),INS:F([-1.2,0,1.2]),
   SPARK:F([.2,.5,.8]),SPARK_Z:4.3,MAST_C:'#5b6166',POLE_C:'#9aa0a4',CONC_C:'#6b6e70',INS_C:'#d7dde0',ARM_C:'#4b5055'}),
- SHED:F({X0:22,W:11,Y0:.4,H:5.4,ROOF:7.4,EAVE:.6,WALL_C:'#6b6f78',ROOF_C:'#4a4d54',STOCK:F([.8,9.4,.4,.8,4]),STOCK_C:'#8a6a3a'}),
+ SHED:F({X0:22,W:11,Y0:.4,H:5.4,ROOF:7.4,EAVE:.6,WALL_C:'#6b6f78',ROOF_C:'#4a4d54',STOCK:F([.5,2.8,.4,.8,4])/* v7.33: csak a Tudományos központ bal széléig */,STOCK_C:'#8a6a3a'}),
  WORKER_X:-24.2,DECOR:F([F(['crate',-48.8]),F(['barrel',-47.4])]),
  LIT_WIN:'#ffd070',LIT_DOOR:'#ffe0a0',NIGHT_K:.45,NIGHT_K_MET:.2,// a C2D éjszakai fátyla a műhelyfalon (.45·(1−nappal))
  // vonat (depot.js oldalnézete): kocsi 3,4 m, mozdony 1,3× hosszabb, a kerék alja a vágány fölött

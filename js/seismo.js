@@ -7,7 +7,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('seismo');
 const VP=1,VS=.57,COST=[0,1.2e6,2.5e7,4e8],SCOST=2.5e6,N=150,RNG=[0,2,4,6];
-const SZ={buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
+const SZ={COST,SCOST,buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
  lv(){return GEO.ens().sz.lv},
  range(){return RNG[SZ.lv()]*1000},
  intensity(M,r){return M-2.6*Math.log10(1+r/1000)},

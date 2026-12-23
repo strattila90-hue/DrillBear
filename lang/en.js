@@ -1710,6 +1710,10 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "VEZÉRLÉS":"CONTROLS",
 "MINTA":"SAMPLE",
 "nincs rengés":"no quake",
+"Tudományos központ":"Science center",
+"Labor, szeizmográf, szonda és térképkijelző egy helyen. Amit itt megveszel, a pult Tudomány oldalán használod.":"Lab, seismograph, probe and map display in one place. What you buy here is used on the Science page of the dashboard.",
+"generátor-fogyasztás −{0}%, erősebb bázisfény":"generator consumption −{0}%, stronger base lights",
+"Kisebb hálózati veszteség: a generátor kevesebb üzemanyagot fogyaszt, a bázis fénye erősebb.":"Lower grid losses: the generator burns less fuel and the base lights are stronger.",
 "Mintavétel itt":"Take a sample here",
 "Vissza a vezérléshez":"Back to the controls",
 "Tudományos oldal: szeizmográf, mintamonitor, szonda":"Science page: seismograph, sample monitor, probe"

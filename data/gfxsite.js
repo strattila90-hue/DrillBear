@@ -10,14 +10,8 @@ W.GTDATA=F({
  WOOD_M:2,ROOF_M:2.4,HAZ_M:.9,            // a fa, a tetőpala és a sárga-fekete csík csempéje (m)
  HAZ_C:F(['#f2b705','#1a1a1a']),
  SKIN_A:.5,                      // a textúra átlátszósága a színes felületeken (alapszín + erősített textúra)
- // ---- vizsgálati központ (surface.js lab: wx = 26 m, a kabin bal széle +0,8 m) ----
- LAB:F({X:26,BX:.8,BW:13,Z0:1.4,BH:4.4,BASE:F([-.6,19.6,.4]),BASE_C:'#74777a',
-  BODY_C:'#e6eaee',BAND:F([2.2,.4,'#2f6fb0']),STRIPE:F([1.9,.2,'#e3a82a']),
-  LEGS:F([.8,11.6]),LEG:F([.5,'#2b2d30']),FOOT:F([1.1,.2]),WHEELS:F([8.6,10]),WHEEL:F([1.1,.8,.35,'#232427','#666b70']),
-  TOW:F([-1.4,.9,1.6,.3,'#3a3d40']),WIN:F([3,2.4,4,1.8,1.4]),DOOR:F([.6,1.6,1.6,3.2,'#4c5a66']),
-  VENT:F([8.3,1.2]),MAST:F([11.2,.15,2.6,'#4a4f54']),SIGN:F([2.6,9.2,6.3,1.2,'#17446f']),
-  MOD:F([1.6,8,3,'#e9edf0']),MOD_WIN:F([.8,2.4,3,1.6,1.2]),SOLAR:F([.6,2.6,9.3,2.2,.4,-.3,'#1d3a63']),DISH_MAST:F([11.8,.2,3.4]),
-  RACK:F([15,3.4,2.6,.3]),RACK_BOX:F(['#a88a55','#9a9a88','#b06a6a','#4a4f5a','#3f6f3a']),TOP:10.5}),
+ // ---- Tudományos központ: csak a helye és az alaplemeze; a méretei: data/scicenter.js ----
+ LAB:F({X:26,BASE:F([-.6,19.6,.4])}),
  // ---- indítóállás (pad.js _dr, X = 0) – a lap a talaj alá is lenyúlik ----
  PAD:F({X:0,W:32,TOP:17.6,BELOW:1.1,SLAB:F([-12.7,25.4,.9]),SLAB_C:'#8c9096',LEGS:F([-11.5,11.5]),LEG_W:1.3,LEG_H:14.5,LEG_C:'#e0a800',
   BEAM:F([-15.4,30.8,14.5,1.3]),BEAM_C:'#e8b412',BEAM_HI:'#fff0a0',BEAM_LO:'#7a5c00',HAZ_END:2.7,

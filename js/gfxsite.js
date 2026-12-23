@@ -1,4 +1,4 @@
-/* Drill Up – az oldalnézeti telephely PixiJS-rétege (v7.0, 7b kör): vizsgálati központ, SG-3 fúróállomás, indítóállás portáldaruval,
+/* Drill Up – az oldalnézeti telephely PixiJS-rétege (v7.0, 7b kör): Tudományos központ (rajza: render/scicenter.js), SG-3 fúróállomás, indítóállás portáldaruval,
    és az éjjeli ablakfény. A GBASE talaj/bázis-menetébe épül (a vonat után, a fenyők előtt):
     – a három építmény mozdulatlan része egyszer sül kész textúrába (GBASE.bake: kulcs = lépcső, szint, lámpa, nyelv), képkockánként 1 sprite;
     – a fúrótorony csigasora (horogblokk + két kötél) képkockánként mozog a toronyban;
@@ -44,28 +44,6 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
  pnl(col){return G0().gainH(G0().hx(col),SD.GAIN.panel)},
  // színes felület: alapszín + a szürke textúra az átlagára erősítve, félig átlátszón (az átlag a C2D színe marad, a textúra részletet ad)
  skin(c,P,k,x,y,w,h,tm,col,gain){GB().rect(c,P,x,y,w,h,G0().hx(col));const t=GSITE.tex(c,P,k,x,y,w,h,tm,G0().gainH(G0().hx(col),gain));t.alpha=D.SKIN_A;return t},
- // vizsgálati központ (surface.js lab, l ≥ 1)
- fLab(l,lit){return(c,P,m0,top)=>{const A=D.LAB,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0(),bx=A.BX,zt=A.Z0+A.BH;
-  R(c,P,X(A.BASE[0]),Y(A.BASE[2]),A.BASE[1],A.BASE[2],S.hx(A.BASE_C));
-  for(let i=0;i<A.LEGS.length;i++){const lx=bx+A.LEGS[i];R(c,P,X(lx),Y(A.Z0),A.LEG[0],A.Z0-A.BASE[2]+.1,S.hx(A.LEG[1]));R(c,P,X(lx-.3),Y(A.BASE[2]+A.FOOT[1]),A.FOOT[0],A.FOOT[1],S.hx(A.LEG[1]))}
-  for(let i=0;i<A.WHEELS.length;i++){const w=A.WHEEL;GSITE.circ(c,P,X(bx+A.WHEELS[i]),Y(w[0]),w[1],w[3]);GSITE.circ(c,P,X(bx+A.WHEELS[i]),Y(w[0]),w[2],w[4])}
-  const T=A.TOW;R(c,P,X(bx+T[0]),Y(T[1]+T[3]),T[2],T[3],S.hx(T[4]));R(c,P,X(bx+T[0]-.2),Y(T[1]+.5),.3,.8,S.hx(T[4]));
-  GSITE.skin(c,P,'panel',X(bx),Y(zt),A.BW,A.BH,SD.PANEL_M,A.BODY_C,SD.GAIN.panel);
-  R(c,P,X(bx),Y(A.BAND[0]+A.BAND[1]),A.BW,A.BAND[1],S.hx(A.BAND[2]));R(c,P,X(bx),Y(A.STRIPE[0]+A.STRIPE[1]),A.BW,A.STRIPE[1],S.hx(A.STRIPE[2]));
-  const Wn=A.WIN;for(let i=0;i<Wn[2];i++)GSITE.win(c,P,X(bx+Wn[0]+i*Wn[1]),Y(zt-.9),Wn[3],Wn[4],lit);
-  const Dr=A.DOOR;R(c,P,X(bx+Dr[0]),Y(Dr[1]+Dr[3]),Dr[2],Dr[3],S.hx(Dr[4]));R(c,P,X(bx+Dr[0]+1),Y(Dr[1]+1.6),.3,.2,0xd8dde0);
-  for(let i=0;i<3;i++)GSITE.tex(c,P,'wood',X(bx-.2-i*.5),Y(A.Z0-i*.4),.6,.2,D.WOOD_M);
-  GB().pt(c,P,'vent',X(bx+A.VENT[0]+A.VENT[1]/2),Y(zt),A.VENT[1]/SD.PARTS.vent[4]);
-  const M=A.MAST;R(c,P,X(bx+M[0]),Y(zt+M[2]),M[1],M[2],S.hx(M[3]));
-  const sg=A.SIGN;R(c,P,X(bx+sg[0]),Y(sg[2]+sg[3]),sg[1],sg[3],S.hx(sg[4]));GB().text(c,P,L('VIZSGÁLATI KÖZPONT','RESEARCH CENTER'),X(bx+sg[0]+sg[1]/2),Y(sg[2]+sg[3]/2),sg[3]*.62);
-  if(l>=2){const Mo=A.MOD,mx=bx+Mo[0];GSITE.skin(c,P,'panel',X(mx),Y(zt+Mo[2]),Mo[1],Mo[2],SD.PANEL_M,Mo[3],SD.GAIN.panel);R(c,P,X(mx),Y(zt+.4),Mo[1],.4,S.hx(A.BAND[2]));
-   const mw=A.MOD_WIN;for(let i=0;i<mw[2];i++)GSITE.win(c,P,X(mx+mw[0]+i*mw[1]),Y(zt+Mo[2]-.6),mw[3],mw[4],lit);
-   const so=A.SOLAR;for(let i=0;i<3;i++){const q=R(c,P,X(mx+so[0]+i*so[1]),Y(so[2]),so[3],so[4],S.hx(so[6]));q.rotation=so[5]}}
-  if(l>=3){const dm=A.DISH_MAST;R(c,P,X(bx+dm[0]),Y(zt+dm[2]),dm[1],dm[2]-.2,S.hx(M[3]))}
-  // mintatároló állvány (fa)
-  const k=A.RACK,rx=k[0];GSITE.tex(c,P,'wood',X(rx),Y(2.6),k[1],k[3],D.WOOD_M);GSITE.tex(c,P,'wood',X(rx),Y(1.4),k[1],k[3],D.WOOD_M);
-  GSITE.tex(c,P,'wood',X(rx+.1),Y(2.6),.2,2.6,D.WOOD_M);GSITE.tex(c,P,'wood',X(rx+k[1]-.3),Y(2.6),.2,2.6,D.WOOD_M);
-  for(let r=0;r<2;r++)for(let i=0;i<4;i++)R(c,P,X(rx+.4+i*.7),Y(2.3-r*1.2),.5,.7,S.hx(A.RACK_BOX[(i+r*2)%5]))}},
  // indítóállás (pad.js _dr)
  fPad(lit){return(c,P,m0,top)=>{const A=D.PAD,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0(),yl=S.gainH(S.hx(A.LEG_C),SD.GAIN.lattice);
   const sl=A.SLAB;R(c,P,X(sl[0]),Y(0),sl[1],sl[2],S.hx(A.SLAB_C));R(c,P,X(sl[0]),Y(-sl[2]),sl[1],.2,0x6d7176);R(c,P,X(sl[0]),Y(0),sl[1],.08,0xa9adb3);GSITE.haz(c,P,X(sl[0]),Y(0),sl[1],.3);
@@ -100,9 +78,9 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
  draw(V,day,tint,lg){const S=G0(),Bs=GB(),K=V.K,on=GSITE.on;on.lab=on.rig=on.pad=false;GSITE.rb.c.visible=false;let top=1e9;if(!GSITE.built)return top;
   const base=(S.ver*4+Bs.pick(K))*64,night=day<D.GLOW.DAY_ON&&!(W.SFL&&SFL.cur);
   // labor
-  let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}GSITE.lv.lab=l;const lab=GB().B.lab;
-  if(l>=1){let lt=night;try{lt=lt&&SRF.on('lab')}catch(e){}const A=D.LAB,F=GSITE.fL[(Math.min(l,3)-1)*2+(lt?1:0)];
-   Bs.bake('lab',base+Math.min(l,3)*4+(lt?2:0)+lg,A.X-1,A.TOP,21,A.TOP,F);top=Math.min(top,Bs.place('lab',V,tint));on.lab=lab.s.visible}else lab.s.visible=false;
+  let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}l=cl(l,0,3);GSITE.lv.lab=l;const lab=GB().B.lab;
+  {let lt=night;try{lt=lt&&SRF.on('lab')}catch(e){}const X0=D.LAB.X-1,T=W.SCCDATA.TOP;
+   Bs.bake('lab',base+l*4+(lt?2:0),X0,T,21,T,GSITE.fL[l*2+(lt?1:0)]);top=Math.min(top,Bs.place('lab',V,tint));on.lab=lab.s.visible}
   // fúróállomás
   let rv=0,nm='';try{rv=W.RIG?RIG.st().lv|0:0;nm=rv?RIG.rig()[0]:''}catch(e){rv=0}GSITE.lv.rig=rv;const rg=GB().B.rig;
   if(rv>=1){const A=D.RIG,H=A.H0+A.HK*rv,tp=A.TOWER_Z+H+2.2+A.SIGN[1]+.3;if(GSITE.rnm[rv]!==nm){GSITE.rnm[rv]=nm;GSITE.fR[rv*2]=GSITE.fRig(rv,nm,false);GSITE.fR[rv*2+1]=GSITE.fRig(rv,nm,true)}
@@ -118,8 +96,8 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
  glow(V,day){const G=D.GLOW,n0=W.SFL&&SFL.cur?0:cl((G.DAY_ON-day)/(G.DAY_ON*.5),0,1),ck=1;GSITE.ng=0;
   if(n0>0){let ws=false,lb=false;try{ws=!W.SRF||SRF.on('ws');lb=!W.SRF||SRF.on('lab')}catch(e){}const w=SD.WS,pw=SD.PARTS.win;
    if(GB().B.ws.s.visible){for(let i=0;i<w.WIN_X.length;i++)GSITE.g1(V,w.X0+w.WIN_X[i]+1.2,w.WIN_Y+pw[5]/2,pw[4],pw[5],ws,n0*ck);const dp=SD.PARTS.door;GSITE.g1(V,w.X0+w.DOOR_X+dp[4]/2,dp[5]*.45,dp[4]*.7,dp[5]*.7,ws,n0*ck*.6)}
-   if(GSITE.on.lab){const A=D.LAB,zt=A.Z0+A.BH,Wn=A.WIN;for(let i=0;i<Wn[2];i++)GSITE.g1(V,A.X+A.BX+Wn[0]+i*Wn[1]+Wn[3]/2,zt-.9-Wn[4]/2,Wn[3],Wn[4],lb,n0*ck);
-    if(GSITE.lv.lab>=2){const mw=A.MOD_WIN,mx=A.X+A.BX+A.MOD[0];for(let i=0;i<mw[2];i++)GSITE.g1(V,mx+mw[0]+i*mw[1]+mw[3]/2,zt+A.MOD[2]-.6-mw[4]/2,mw[3],mw[4],lb,n0*ck)}}
+   if(GSITE.on.lab&&GSITE.lv.lab>=1){const C=W.SCCDATA,X0=D.LAB.X,A=C.ARCH,p=C.TOWER.PORT,M=C.LAB2;for(let i=0;i<A.X.length;i++)GSITE.g1(V,X0+A.X[i],A.Z+1.2,1.6,2.2,lb,n0*ck);
+    GSITE.g1(V,X0+p[0],p[1],p[2]*2,p[2]*2,lb,n0*ck);if(GSITE.lv.lab>=2)for(let i=0;i<3;i++)GSITE.g1(V,X0+M.X+M.W*(i+.5)/3,M.Z+M.H/2,M.W/3,M.H,lb,n0*ck)}
    if(GSITE.on.rig){const A=D.RIG,hw=A.HALL_WIN;for(let i=0;i<4;i++)GSITE.g1(V,A.X+hw[0]+i*hw[2]+hw[3]/2,2-hw[4]/2,hw[3],hw[4],true,n0*ck)}
    if(GSITE.on.pad){const cw=D.PAD.CAB_WIN;GSITE.g1(V,D.PAD.X+cw[0]+cw[1]/2,cw[2]+cw[3]/2,cw[1],cw[3],true,n0*ck)}}
   for(let i=GSITE.ng;i<GSITE.gl.length;i++)GSITE.gl[i].visible=false;GSITE.st.glow=GSITE.ng},
@@ -140,10 +118,10 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   S.blit(x,GSITE.fr,Math.min(ty,hy)-K,Math.max(ty,hy)+A.HOOK_H*K+K);GSITE.st.front++;return true},
  // a HSLAB mélység-dobozai a sütött építmények mögé (GBASE.pre hívja; a C2D GSITE.drew alatt kihagyja őket)
  pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}
-  if(l>=1)H.bld(x,V,D.LAB.X+1,D.LAB.X+13,4.6,3,4,.8);const X=D.PAD.X,g=D.PAD.LEGS[1];H.post(x,V,X-g,.8,16.6,6,7);H.post(x,V,X+g,.8,16.6,6,7);H.bld(x,V,X-15,X+15,17.6,6,7,16.6);H.bld(x,V,X-10,X+10,.5,7,6)}
+  if(l>=1){const h=W.SCCDATA.HALL,t=W.SCCDATA.TOWER;H.bld(x,V,D.LAB.X+h.X,D.LAB.X+h.X+h.W,h.Z1,3,4,.4);H.bld(x,V,D.LAB.X+t.X,D.LAB.X+t.X+t.W,t.Z1,3,4,.4)}const X=D.PAD.X,g=D.PAD.LEGS[1];H.post(x,V,X-g,.8,16.6,6,7);H.post(x,V,X+g,.8,16.6,6,7);H.bld(x,V,X-15,X+15,17.6,6,7,16.6);H.bld(x,V,X-10,X+10,.5,7,6)}
 };
 // a sütő-függvények egyszer készülnek (a képkocka nem hoz létre closure-t); a torony neve a szinthez kötött, szintváltáskor készül újra
-GSITE.fL=[];for(let l=1;l<=3;l++){GSITE.fL.push(GSITE.fLab(l,false));GSITE.fL.push(GSITE.fLab(l,true))}
+GSITE.fL=[];for(let l=0;l<=3;l++){GSITE.fL.push(SCC.fill(l,false));GSITE.fL.push(SCC.fill(l,true))}
 GSITE.fPd=GSITE.fPad(false);GSITE.fPl=GSITE.fPad(true);GSITE.fR=[];GSITE.rnm=[];
 W.GSITE=GSITE;
 })(typeof window!=='undefined'?window:globalThis);

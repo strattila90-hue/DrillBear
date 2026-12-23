@@ -1,5 +1,5 @@
 /* Drill Up – 5. fázis közös alap: S.geo állapot (mentésbe kerül), segédek.
-   S.geo = { seed, sz:{lv,sens:[[x,d]],stock,cnt,log:[…]}, hy:{sus:{id:1},found:{id:1},w:{id:{t0,rem}}}, lab:{lv,n,last} } */
+   S.geo = { seed, sz:{lv,sens:[[x,d]],stock,cnt,log:[…]}, hy:{sus:{id:1},found:{id:1},w:{id:{t0,rem}}}, lab:{lv,n,last}, mp:{own,on,f:{üreg:1}} } */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('geo');
@@ -13,6 +13,7 @@ const GEO={
   const h=g.hy=isO(g.hy)?g.hy:{};h.sus=isO(h.sus)?h.sus:{};h.found=isO(h.found)?h.found:{};h.w=isO(h.w)?h.w:{};
   for(const k in h.w){const w=h.w[k];if(!isO(w)||!isFinite(w.t0)||!isFinite(w.rem)||w.rem<0)delete h.w[k];else w.t0=Math.min(w.t0,Date.now())}
   const l=g.lab=isO(g.lab)?g.lab:{};l.lv=Math.min(3,Math.max(0,l.lv|0));l.n=Math.max(0,l.n|0);if(!isO(l.last))l.last=null;
+  const m=g.mp=isO(g.mp)?g.mp:{};m.own=m.own?1:0;m.on=m.own&&m.on?1:0;if(!isO(m.f))m.f={};// felderítő térkép (js/scimap.js)
   return g},
  // determinisztikus véletlen (mulberry32) egész magból
  rng(a){a|=0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},

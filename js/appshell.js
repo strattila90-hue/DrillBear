@@ -21,6 +21,7 @@ if(d){let once=false;const first=()=>{if(once)return;once=true;NAT.persist()};['
 NAT.back=()=>{try{if(W.CIN&&CIN.on){CIN.exit();return true}
  if(!d||!d.getElementById)return false;
  const dlg=d.getElementById('natDlg');if(dlg){dlg.remove();return true}
+ if(W.SMAP&&SMAP.close())return true;
  const pp=d.getElementById('pnPop');if(pp){pp.remove();return true}
  for(const id of['srfCard','stoCard']){const c=d.getElementById(id);if(c&&c.style.display==='block'){c.style.display='none';if(id==='stoCard'&&W.STO)STO.cur=null;return true}}
  if(W.ZM&&ZM.t>1){ZM.t=1;return true}}catch(e){}return false};
