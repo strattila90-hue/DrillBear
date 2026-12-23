@@ -146,12 +146,12 @@ t('a 4 lámpa csak a küszöbök átlépésekor jelenik meg (0,5 / 30% / 300 ppm
  eq(H.lamps({rockBurstRisk:.8,gasPPM:712.4,waterInflowLpm:.2}).map(l=>l.txt),['80%','0%','712','1'])});
 t('HYD: 35–75 °C halvány, 75–95 °C sárga, 95 °C fölött piros + szivárgás-pötty',()=>{const H=boot().sb.HZH;eq([35,60,75].map(t=>H.hyd(t,0).lv),[0,0,0]);eq([75.5,95].map(t=>H.hyd(t,0).lv),[1,1]);const c=H.hyd(96,0);eq([c.lv,c.leak],[2,true]);eq(H.hyd(50,.2).leak,true);eq(H.hyd(50,0).leak,false);ok(H.hyd(500,0).w<=100&&H.hyd(-50,0).w>=0)});
 t('ütemezés ~10 Hz, és a DOM csak változáskor íródik; a főmenü alatt nem fut',()=>{const g=boot(),H=g.sb.HZH,S=g.T.S;let n=0;for(let i=0;i<60;i++)if(H.due(1/60))n++;ok(n>=9&&n<=10,'frissítés/mp: '+n);
- H.last='';const w0=H.writes;H.upd();H.upd();H.upd();eq(H.writes-w0,1,'változatlan állapot → 1 írás');S.gm.gp=500;H.upd();eq(H.writes-w0,2);
+ H.last='';const w0=H.writes;H.upd();H.upd();H.upd();eq(H.writes-w0,1,'változatlan állapot → 1 írás');S.gm.ht=88;H.upd();eq(H.writes-w0,2);
  const m=boot({menu:true}),HM=m.sb.HZH;const w=HM.writes;for(let i=0;i<60;i++)HM.frame(1/60);eq(HM.writes,w)});
 t('élő játék: mélyen, veszélyek mellett a HUD-frissítés hiba nélkül fut; LLSVP alatt a kijelzés torzul',()=>{const g=deepG(12e3),S=g.T.S,H=g.sb.HZH;S.gm={rb:.8,cv:80,gp:800,wi:50,ht:99,lk:.3};const L=H.lamps(H.vals());ok(L.every(l=>l.lv>0));g.T.go('D');eq(g.frames(120),[]);
- g.sb.ANOM.shadowT=5;ok(H.sig(L,H.hyd(99,.3),true)!==H.sig(L,H.hyd(99,.3),false))});
-t('stílus: nincs backdrop-filter / elmosás / gradiens; „kevesebb mozgás” tisztelve; a sáv kisebb, mint a jobb oldali műszeroszlop melletti hely',()=>{const c=fs.readFileSync(ROOT+'/js/hazhud.js','utf8'),css=c.slice(c.indexOf('st.textContent'));ok(!/backdrop-filter\s*:|blur\(|gradient\(/.test(css));ok(/prefers-reduced-motion:reduce/.test(css));ok(/tabular-nums/.test(css));
- const u=require('./css').legacy(),m=u.match(/\.gauges\.hudR\{position:absolute;right:(\d+)px;[^}]*width:(\d+)px/);ok(m);const occ=+m[1]+ +m[2];for(const x of css.matchAll(/max-width:calc\(100% - (\d+)px\)/g))ok(+x[1]>=occ+4,'sáv-tartalék '+x[1]+' ≥ '+(occ+4))});
+ g.sb.ANOM.shadowT=5;ok(H.sig(H.hyd(99,.3),true)!==H.sig(H.hyd(99,.3),false))});
+t('stílus: nincs backdrop-filter / elmosás / gradiens, sem villogás; a takart lámpasáv (v7.44) nincs többé, a veszélyek a riasztáslistában megmaradtak',()=>{const c=fs.readFileSync(ROOT+'/js/hazhud.js','utf8'),css=c.slice(c.indexOf('st.textContent'));ok(!/backdrop-filter\s*:|blur\(|gradient\(|animation/.test(css));ok(/tabular-nums/.test(css));ok(!/hzS|hzL/.test(c));
+ const g=deepG(12e3),W=g.sb;g.T.S.gm={rb:.8,cv:80,gp:800,wi:50,ht:99,lk:.3};const ids=W.CDK.alarms().map(a=>a.id||a.k||a[0]);for(const k of['rock','conv','gas','hyd'])ok(ids.includes(k),k+': '+ids.join())});
 
 group('SFX1) Veszély-hangok és rezgés');
 t('küszöb → jelzés: a magasabb fokozat kiváltja az alacsonyabbat',()=>{const X=boot().sb.HSFX,c=v=>X.cues(v);eq(c({}),[]);eq(c({rockBurstRisk:.74,convergencePct:30,gasPPM:299,hydraulicTempC:75}),[]);

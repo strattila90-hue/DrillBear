@@ -32,6 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.44 – housekeeping
+- Removed an old warning strip that sat hidden behind the control panel. All hazards still show in the header's status button and its alarm list.
+- Removed an unused icon tool from the app build, which clears its security warnings.
+
 ## What's new in v7.43 – the film, put right
 <p align="center"><img src="docs/film.jpg" alt="Stills from the wordless intro film: the old book, the sea monster, the earthquake, the dragon coiled around the Earth's core, building the machine, the drill head, START ENGINE, the first metres" width="900"></p>
 

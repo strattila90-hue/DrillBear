@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.44 – takarítás
+- Kikerült egy régi figyelmeztető sáv, amelyet a kezelőpanel eltakart. A veszélyeket továbbra is a fejléc állapotgombja és riasztáslistája mutatja.
+- Kikerült az app építéséből egy nem használt ikonkészítő csomag, így megszűntek a biztonsági figyelmeztetései.
+
 ## v7.43 – a kisfilm javításai
 <p align="center"><img src="docs/film.jpg" alt="Kockák a szöveg nélküli bevezető filmből: a régi könyv, a tengeri szörny, a földrengés, a Föld magja köré tekeredett sárkány, a gép építése, a fúrófej, indítás, az első méterek" width="900"></p>
 
