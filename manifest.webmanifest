@@ -3,8 +3,8 @@
  "name": "DrillBear™",
  "short_name": "DrillBear™",
  "description": "Fúrj le a Föld magjáig – valós méterekben.",
- "start_url": "/",
- "scope": "/",
+ "start_url": ".",
+ "scope": ".",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#14100c",
@@ -54,7 +54,7 @@
   {
    "name": "Játék folytatása",
    "short_name": "Folytatás",
-   "url": "/",
+   "url": "./",
    "icons": [
     {
      "src": "icon-192.png",

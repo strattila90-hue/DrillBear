@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.37.1 – a többi app offline példánya is megmarad
+- Frissítéskor a játék már csak a saját régi fájljait törli; eddig az ugyanazon a címen lévő többi app tárolt példányát is törölte.
+- A GitHub Pages címről telepített ikon is a játékot nyitja meg.
+
 ## v7.37 – bányász a fúrórúdon
 - A főmenü fúrórúdjának tetején kis bányász ül: lóbálja a lábát, körülnéz, koppintásra integet, induláskor kapaszkodik és együtt süllyed a fúróval.
 
