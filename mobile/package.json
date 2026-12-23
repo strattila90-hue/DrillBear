@@ -6,7 +6,7 @@
   "scripts": {
     "www": "node copy-web.js",
     "sync": "node copy-web.js && cap sync",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#14100c' --iconBackgroundColorDark '#14100c' --splashBackgroundColor '#14100c' --splashBackgroundColorDark '#14100c'"
+    "assets": "node ../tools/icon.js"
   },
   "dependencies": {
     "@capacitor/android": "8.6.0",

@@ -306,7 +306,10 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 #mm.v3 .m3fs,#mm.v3 .m3fu{color:#f3e2c0!important}
 /* v7.16: a Frissítés ikonja a szöveg színét követi (a sötét, fix színű ikon a sötét gombon eltűnt) */
 #mm.v3 .m3fs svg{filter:drop-shadow(0 0 calc(var(--u)*1) rgba(255,170,60,.5))}
-.m3fv{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);text-align:center;font:700 max(var(--text-xs),calc(var(--u)*3.3))/1 var(--font-display);letter-spacing:.06em;color:#D4A359;text-shadow:0 1px 0 #000;white-space:nowrap}
+.m3fv{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--u)*.7) calc(var(--u)*1.4);text-align:center;font:700 max(var(--text-xs),calc(var(--u)*3.3))/1 var(--font-display);letter-spacing:.06em;color:#D4A359;text-shadow:0 1px 0 #000;white-space:nowrap}
+/* SA-vízjel (tools/icon.js): fogaskerék és fúró a fejlesztő neve előtt */
+.m3wm{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:.5em;font:400 max(var(--text-xs),calc(var(--u)*3.1))/1 var(--font-body);letter-spacing:.02em;color:#cbb994}
+.m3wm::before{content:"";flex:none;width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);background:url(../../assets/logo/mark.svg) center/contain no-repeat}
 .m3fv b{font:600 max(var(--text-xs),calc(var(--u)*3.6))/1 var(--font-body);letter-spacing:.02em;color:#e6dccb}
 @keyframes glow{0%,100%{text-shadow:0 3px 0 #7a4a0a,0 0 18px #f0a03055}50%{text-shadow:0 3px 0 #7a4a0a,0 0 34px #f0a030aa}}
 @keyframes mmIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
