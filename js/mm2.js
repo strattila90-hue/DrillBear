@@ -1,8 +1,8 @@
-/* DrillUp Core Quest – főmenü v3 (v5.88), a játékos által küldött „DRILL UP – CORE QUEST” látványterv alapján.
+/* DrillUp Core Quest – főmenü v3 (v5.88), v7.32-től DrillBear logóval.
    Szegecselt, csiszolt sötét acél panelek borostyán/arany fényekkel; háttérben a M.E.D.V.E. (assets/medve_hero.jpg),
    mögötte rajzolt barlang izzó magmarepedésekkel, lebegő porral, parázzsal és a fúrófejnél pattogó szikrákkal.
    Minden adat a valódi játékállapotból jön (S): mélység, réteg, egyenleg, rekord, felszerelés, verzió.
-   Gombok: FOLYTATÁS (hideMM), ÚJ JÁTÉK (megerősítéssel), GARÁZS & FEJLESZTÉS (a Műhely buy() logikájával),
+   Logó és reteszes indítógomb: js/mmlogo.js. Gombok: FOLYTATÁS (nyomva tartva; hideMM), ÚJ JÁTÉK (megerősítéssel), GARÁZS & FEJLESZTÉS (a Műhely buy() logikájával),
    KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek), megosztás (share()).
    A háttér a főciklusból, a heroTick-en át rajzolódik (~30 fps), csak amíg a menü látszik; a minőség-szabályzót (Gov) követi. */
 (function(W){
@@ -56,19 +56,18 @@ function data(){
   eq:[g(()=>nm(HD[S.u.f][0]),''),g(()=>nm(D[S.u.d][0]),''),g(()=>nm(H[S.u.h][0]),'')]}}
 const ver=()=>'v'+(typeof VER!=='undefined'?VER:'')+(W.NAPP&&NAPP.build?'.'+NAPP.build:'');
 
-function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
+function html(){if(W.LATCH)LATCH.reset();const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
  const seg=Array.from({length:N},(_,i)=>`<span class="${i<on?'on':''}${i===on-1?' sc':''}"></span>`).join('');
  const up=MM2.upd;
- return`<canvas id="mc"></canvas><div class="m3"><img class="m3hero" id="m3hero" alt="" src="assets/medve_hero.jpg" onload="MM2.place()"><div class="m3vig"></div>
+ return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><img class="m3hero" id="m3hero" alt="" src="${LOGO.hero()}" onload="MM2.place()"><div class="m3vig"></div>
 <div class="m3s">
  <div class="m3hud"><div class="m3hl" role="button" tabindex="0" onclick="MM2.open('prof')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();MM2.open('prof')}" aria-label="${L('Profil és statisztika','Profile and statistics')}"><div class="m3rw"><div class="m3rad" role="img" aria-label="${L('Szonár','Sonar')}"><i></i><b style="left:64%;top:30%;animation-delay:.25s"></b><b style="left:28%;top:62%;animation-delay:1.55s"></b><u></u></div><span class="m3pb" aria-hidden="true">${IC.pb}</span></div>
   <div class="st m3dp"><span class="m3dl" id="m3d1">${L('MÉLYSÉG','DEPTH')}: <b>${dist(o.d)}</b></span><span class="m3dl l2" id="m3d2">${L('TALAJ','GROUND')}: <b>${esc(o.ground)}</b></span><div class="m3seg" aria-hidden="true">${seg}</div></div></div>
   <div class="m3hr"><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div></div>
- <div class="m3t"><div class="m3lw" translate="no"><span class="m3pipe" aria-hidden="true"><i></i></span><h1 class="m3lg" aria-label="DRILL UP"><span class="mt">DRILL UP</span><span class="rv" aria-hidden="true">DRILL UP</span><span class="sc" aria-hidden="true">DRILL UP</span><span class="lv" aria-hidden="true">DRILL UP</span></h1></div>
-  <div class="m3plq"><div class="m3sub" translate="no"><span>CORE QUEST</span></div><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
+ <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag">${L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')}: ${num(RK()/1e3)} km</div></div></div>
  <div class="m3sp" id="m3sp"></div>
  <div class="m3c">
-  <button class="du-btn du-btn--primary m3go pr" onclick="MM2.go()"><span class="m3lk l" aria-hidden="true"></span><span class="m3lk r" aria-hidden="true"></span><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span></button>
+  <button class="du-btn du-btn--primary m3go" id="m3go"><span class="m3gi"><span class="t">${IC.play}${o.has?L('FOLYTATÁS','CONTINUE'):L('INDULÁS','START')}</span><span class="s">${L('Rekord','Record')}: ${dist(o.mx)} • ${L('Út a magig','Way to the core')}: ${pct(o.core)}</span></span>${LOGO.latch(L('Tartsd nyomva','Press and hold'))}</button>
   <div class="m3g">
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('new')">${IC.newg}<span>${L('Új játék','New game')}</span></button>
    <button class="du-btn du-btn--secondary st m3b pr" onclick="MM2.open('gar')">${IC.garage}<span>${L('Garázs &amp;<br>fejlesztés','Garage &amp;<br>upgrades')}</span></button>
@@ -76,7 +75,7 @@ function html(){const o=data(),N=10,on=Math.max(1,Math.round(o.lp*N));
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Garázsban) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • Core Quest</b></div>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b></div>
    <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
  </div>
 </div>
@@ -109,7 +108,7 @@ const MM2={upd:false,tip:null,cur:null,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
  after(){try{const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});MM2.chk()}catch(e){}},
  // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px)
- fitAll(){MM2.fit('m3d1');MM2.fit('m3d2');for(const e of document.querySelectorAll('#mm .m3b span,#mm .m3fb span,#mm .m3go .t,#mm .m3go .s,#mm .m3k'))MM2.fit(e)},
+ fitAll(){MM2.fit('m3d1');MM2.fit('m3d2');for(const e of document.querySelectorAll('#mm .m3b span,#mm .m3fb span,#mm .m3go .t,#mm .m3go .s,#mm .m3hd,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
  fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
  place(){try{const sp=document.getElementById('m3sp'),h=document.getElementById('m3hero'),m=document.querySelector('#mm .m3');if(!sp||!h||!m)return;const s=sp.getBoundingClientRect(),r=m.getBoundingClientRect(),A=900/638;
   const hh=cl(s.height*1.9,r.width*.55,r.width*1.1/A),w=hh*A,top=s.top-r.top+s.height/2-hh*.52,left=(r.width-w)/2;

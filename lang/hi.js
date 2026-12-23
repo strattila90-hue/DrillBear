@@ -2291,6 +2291,7 @@ W.I18N_PACK={
 "the machine":"मशीन",
 "Ash Lord":"राख का स्वामी",
 "turning…":"मुड़ रही है…",
-"FAST RETURN":"तेज़ वापसी"
+"FAST RETURN":"तेज़ वापसी",
+"Press and hold":"दबाकर रखें"
 };
 })(typeof window!=='undefined'?window:globalThis);

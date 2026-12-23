@@ -2291,6 +2291,7 @@ W.I18N_PACK={
 "the machine":"机器",
 "Ash Lord":"灰烬之主",
 "turning…":"转向中…",
-"FAST RETURN":"快速返航"
+"FAST RETURN":"快速返航",
+"Press and hold":"按住"
 };
 })(typeof window!=='undefined'?window:globalThis);
