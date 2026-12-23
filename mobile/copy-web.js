@@ -7,6 +7,8 @@ const m=sw.match(/A=\[([^\]]*)\]/);if(!m)throw new Error('sw.js: az A lista nem 
 const files=JSON.parse('['+m[1].replace(/'/g,'"')+']').filter(f=>f&&f!=='./');
 // a nyelvcsomagok és betűik (külön előtöltő lista): az APK-ban hálózat nélkül is kellenek
 const ml=sw.match(/LANG_PRE=\[([^\]]*)\]/);if(!ml)throw new Error('sw.js: a LANG_PRE lista nem található');files.push(...JSON.parse('['+ml[1].replace(/'/g,'"')+']'));
+// a kisfilm képrétegei (v7.39)
+const ms=sw.match(/STORY_PRE=\[([^\]]*)\]/);if(!ms)throw new Error('sw.js: a STORY_PRE lista nem található');files.push(...JSON.parse('['+ms[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);
  if(!fs.existsSync(src))throw new Error('Hiányzó fájl: '+f);

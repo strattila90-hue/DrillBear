@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"ZU HART",
 "Load {0}% – {i:check} all right":"Last {0}% – {i:check} in Ordnung",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Last {0}% – {i:warn} der Bohrkopf glüht, langsames Bohren",
-"Place a probe (with the machine's arm)":"Sonde setzen (mit dem Arm der Maschine)"
+"Place a probe (with the machine's arm)":"Sonde setzen (mit dem Arm der Maschine)",
+"Book":"Buch"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"PRÍLIŠ TVRDÉ",
 "Load {0}% – {i:check} all right":"Zaťaženie {0}% – {i:check} v poriadku",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Zaťaženie {0}% – {i:warn} hlava žeravie, pomalé vŕtanie",
-"Place a probe (with the machine's arm)":"Umiestniť sondu (ramenom stroja)"
+"Place a probe (with the machine's arm)":"Umiestniť sondu (ramenom stroja)",
+"Book":"Kniha"
 };
 })(typeof window!=='undefined'?window:globalThis);

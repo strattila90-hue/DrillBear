@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"बहुत कठोर",
 "Load {0}% – {i:check} all right":"भार {0}% – {i:check} ठीक है",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"भार {0}% – {i:warn} हेड लाल गरम है, ड्रिलिंग धीमी",
-"Place a probe (with the machine's arm)":"प्रोब लगाओ (मशीन की भुजा से)"
+"Place a probe (with the machine's arm)":"प्रोब लगाओ (मशीन की भुजा से)",
+"Book":"किताब"
 };
 })(typeof window!=='undefined'?window:globalThis);

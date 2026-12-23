@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"太硬",
 "Load {0}% – {i:check} all right":"负荷 {0}% – {i:check} 正常",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"负荷 {0}% – {i:warn} 钻头发红，钻进缓慢",
-"Place a probe (with the machine's arm)":"放置探头（用机械臂）"
+"Place a probe (with the machine's arm)":"放置探头（用机械臂）",
+"Book":"书"
 };
 })(typeof window!=='undefined'?window:globalThis);

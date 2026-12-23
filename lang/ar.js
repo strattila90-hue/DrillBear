@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"صلب جداً",
 "Load {0}% – {i:check} all right":"الحمل {0}% – {i:check} على ما يرام",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"الحمل {0}% – {i:warn} رأس الحفر متوهج، الحفر بطيء",
-"Place a probe (with the machine's arm)":"ضع مجسّاً (بذراع الآلة)"
+"Place a probe (with the machine's arm)":"ضع مجسّاً (بذراع الآلة)",
+"Book":"كتاب"
 };
 })(typeof window!=='undefined'?window:globalThis);

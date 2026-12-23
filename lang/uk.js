@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"НАДТО ТВЕРДО",
 "Load {0}% – {i:check} all right":"Навантаження {0}% – {i:check} гаразд",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"Навантаження {0}% – {i:warn} головка розжарена, повільне буріння",
-"Place a probe (with the machine's arm)":"Встановити зонд (маніпулятором машини)"
+"Place a probe (with the machine's arm)":"Встановити зонд (маніпулятором машини)",
+"Book":"Книга"
 };
 })(typeof window!=='undefined'?window:globalThis);

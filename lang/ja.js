@@ -2389,6 +2389,7 @@ W.I18N_PACK={
 "TOO HARD":"硬すぎます",
 "Load {0}% – {i:check} all right":"負荷 {0}% – {i:check} 正常",
 "Load {0}% – {i:warn} the bit glows, drilling is slow":"負荷 {0}% – {i:warn} ヘッドが赤熱、掘削が低速",
-"Place a probe (with the machine's arm)":"プローブを設置（機体のアームで）"
+"Place a probe (with the machine's arm)":"プローブを設置（機体のアームで）",
+"Book":"本"
 };
 })(typeof window!=='undefined'?window:globalThis);

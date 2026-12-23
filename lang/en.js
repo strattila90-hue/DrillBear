@@ -1696,6 +1696,8 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "VEZÉRLÉS":"CONTROLS",
 "MINTA":"SAMPLE",
 "nincs rengés":"no quake",
+"Könyv":"Book",
+"Kihagyás":"Skip",
 "TÚL KEMÉNY":"TOO HARD",
 "Terhelés {0}% – {i:check} rendben":"Load {0}% – {i:check} all right",
 "Terhelés {0}% – {i:warn} izzik a fúrófej, lassú fúrás":"Load {0}% – {i:warn} the bit glows, drilling is slow",
