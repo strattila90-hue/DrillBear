@@ -32,6 +32,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.33 – DrillBear™ and the About panel
+- The game is now called DrillBear™; saves are kept.
+- New About panel in the main menu: contact, terms of use, privacy, licences, health notes.
+- Clearer privacy policy and a full licence list (`licenses.txt`).
+
 ## What's new in v7.31 – the depot, rebuilt
 <p><img src="docs/tapping.jpg" alt="Tapping in the foundry: the tap hole opens, white-yellow metal flows down the runner into the ladles, the hole is plugged, the metal cools and crusts over" width="560"></p>
 

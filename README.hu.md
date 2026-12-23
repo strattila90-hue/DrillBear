@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.33 – DrillBear™, „Az alkotóról” panel
+- A játék új neve DrillBear™; a mentések megmaradnak.
+- Új „Az alkotóról” panel a főmenüben: elérhetőség, felhasználási feltételek, adatvédelem, licencek, egészségügyi tudnivalók.
+- Pontosított adatvédelmi tájékoztató és teljes licenclista (`licenses.txt`).
+
 ## v7.32 – tíz nyelv, zászlós nyelvválasztó, nagyobb szövegek, szétválasztott felület
 
 - Nyolc új nyelvcsomag (`lang/`), csak a kiválasztott töltődik be; hálózat nélkül is lehet váltani. A saját betűk a közép-európai, cirill, arab és hindi jeleket is tartalmazzák; a kínai és a japán a készülék betűjével jelenik meg.
