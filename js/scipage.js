@@ -1,5 +1,5 @@
 /* Drill Up – v7.32: tudományos oldal a pulton. Ha van szeizmográf vagy geológiai labor, a pult két oldalas: 1. vezérlés, 2. tudomány
-   (szeizmográf élő görbével, mintamonitor mintavétellel, szonda, felderítő térkép – js/scimap.js). Lapozás: a fül gombjával vagy oldalra húzással. A ZUHANÓFÉK mindkét oldalon
+   (szeizmográf élő görbével, mintamonitor mintavétellel, szonda, felderítő térkép – js/scimap.js). Lapozás: a játéktér jobb szélén lévő füllel (#sciTb) vagy a pulton oldalra húzással. A ZUHANÓFÉK mindkét oldalon
    a helyén marad, a tudományos oldalon külön ÁLL gomb van. Csak kijelzés: a műveletek a SZ / LAB / SP / JOY meglévő függvényei. Kinézet: ui/screens/science.css. */
 (function(W){
 'use strict';
@@ -15,7 +15,9 @@ const SCI={pg:0,hh:0,
  has(){return SCI.sz()>0||SCI.lab()>0},
  // ---------- sablon (js/drillui.js dock) ----------
  probe(){return`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`},
- tab(){return SCI.has()?`<button type="button" class="du-btn du-btn--secondary du-btn--compact kzBt sciTb" id="sciTb" onclick="SCI.go()"><span class="icn" id="sciTi">{i:micro}</span><span class="kzBl" id="sciTl"></span></button>`:''},
+ // a fül a játéktér jobb szélén, közvetlenül a műszerfal fölött; a pultból nem vesz el helyet
+ tab(){const st=$i('stage');if(!st||!st.appendChild)return null;let b=$i('sciTb');const on=SCI.has()&&!!$i('sciP')&&!(W.CIN&&CIN.on);if(!b){if(!on)return null;b=document.createElement('button');b.id='sciTb';b.type='button';b.className='sciTb';b.innerHTML='<i class="sciTa" aria-hidden="true"></i><span class="icn" id="sciTi">{i:micro}</span>';
+   b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();SCI.go()});st.appendChild(b);b._new=1}const d=on?'':'none';if(b.style.display!==d)b.style.display=d;return on?b:null},
  page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0,m=SCI.map();
   return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${m?SMAP.tile():''}<div class="sciD">`
   +(z?`<div class="cGrp sciZ"><h6 class="cH">${L('SZEIZMOGRÁF','SEISMOGRAPH')}</h6><i class="sciC"><canvas id="sciZc"></canvas></i><div class="sciT"><b id="sciZr"></b><span id="sciZe"></span></div></div>`:'')
@@ -29,7 +31,7 @@ const SCI={pg:0,hh:0,
   if(P.style)P.style.minHeight=(SCI.hh||D.H0)+'px';
   const A=row.querySelectorAll('.cMov,.hbSide');for(let i=0;i<A.length;i++){const s=A[i].style;if(!s||!s.setProperty)continue;if(on)s.setProperty('display','none','important');else s.removeProperty('display')}
   P.hidden=!on;if(P.classList)P.classList.toggle('in',!!(on&&anim));
-  const b=$i('sciTb'),lb=on?L('VEZÉRLÉS','CONTROLS'):L('TUDOMÁNY','SCIENCE');set('sciTl',lb);const ic=$i('sciTi');if(ic&&ic._sci!==on){ic._sci=on;ic.textContent=on?'{i:drill}':'{i:micro}'}
+  const b=$i('sciTb');const ic=$i('sciTi');if(ic&&ic._sci!==on){ic._sci=on;ic.textContent=on?'{i:drill}':'{i:micro}'}
   if(b&&b.setAttribute){b.setAttribute('aria-label',on?L('Vissza a vezérléshez','Back to the controls'):L('Tudományos oldal: szeizmográf, mintamonitor, szonda','Science page: seismograph, sample monitor, probe'));b.setAttribute('aria-pressed',String(on));if(b.classList)b.classList.toggle('on',on)}
   ta=tb=tm=0},
  // húzás értelmezése: dx, dy (px); eredmény: −1 előre, 1 vissza, 0 nem lapozás
@@ -46,10 +48,10 @@ const SCI={pg:0,hh:0,
   if(E.lab.lv){const s=E.lab.last;set('sciLn',s&&LY[s.li]?TR(LY[s.li][0]).split(' (')[0]:TR('Nincs minta'));set('sciLd',s?nf(s.d)+' m · '+nf(s.T)+' °C':'');
    set('sciLm',s&&s.comp?s.comp.slice(0,2).map(c=>TR(c.n)).join(', '):s?nf(s.hr)+' MPa':'');set('sciKv',TR(ft(LAB.SAMPLE)));const k=$i('sciK');if(k&&k.classList)k.classList.toggle('dim',!(S.depth>=1&&S.cash>=LAB.SAMPLE)||LAB.busy>0)}
   const m=$i('sciS');if(m&&m.classList)m.classList.toggle('dim',!JOY.moving())},
- // a fül a KAZÁN gomb mellé (annak szélessége nyelvenként más); észlelt rengésnél a fül kiemelt
- place(){const b=$i('sciTb');if(!b||!b.style)return;const k=$i('kzBt'),r=D.RIGHT+(k&&k.offsetWidth?k.offsetWidth+D.GAP:0);if(b._r!==r){b._r=r;b.style.right=r+'px'}
-  let q=false;try{const e=SZ.eta();q=SCI.sz()>0&&(e.p!==null||e.s!==null)}catch(e){}if(b._q!==q){b._q=q;if(b.classList)b.classList.toggle('kzN',q)}},
- frame(dt){if(typeof tab==='undefined'||tab!==0)return;const P=$i('sciP');if(!P){if(seen){seen=0}return}
+ // a fül kiemelése, ha a szeizmográf közeledő rengést jelez
+ place(){const b=SCI.tab();if(!b)return;if(b._new){b._new=0;SCI.apply(false)}
+  let q=false;try{const e=SZ.eta();q=SCI.sz()>0&&(e.p!==null||e.s!==null)}catch(e){}if(b._q!==q){b._q=q;if(b.classList)b.classList.toggle('q',q)}},
+ frame(dt){if(typeof tab==='undefined'||tab!==0)return;const P=$i('sciP');if(!P){if(seen){seen=0;SCI.tab()}return}
   if(P._sci!==1){P._sci=1;seen=1;SCI.apply(false)}
   tb-=dt;if(tb<=0){tb=D.TEXT_S;SCI.place();if(SCI.pg)SCI.text()}
   if(!SCI.pg)return;ta-=dt;if(ta<=0){ta=D.DRAW_S;if(SCI.sz())SCI.wave();if(SCI.lab())SCI.rock()}

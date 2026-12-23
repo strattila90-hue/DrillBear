@@ -30,20 +30,21 @@ const WOB={
  // pult-elem a Fúrás csoportban (drillui.js CDK.dock), a fordulat mellett
  chip(){const p=Math.round(WOB.w()<0?WOB.last.wOpt*100:WOB.w()*100);
   return`<span class="dWb" id="dWb" title="${L('Fúrási terhelés (WOB): a gép súlyának a fúrófejre nyomott része. AUTO = mindig az optimum. Kevesebb: lassabb, kíméli a fejet; több: kicsit gyorsabb, de a fej sokkal gyorsabban kopik.','Weight on bit (WOB): the share of the machine weight pressed onto the bit. AUTO = always optimal. Less: slower, spares the bit; more: slightly faster, but the bit wears much faster.')}">`
-  +`<small class="dWbL">WOB</small><small id="dWbM" onclick="WOB.toggle()" onpointerdown="event.stopPropagation()">${WOB.auto()?'AUTO':L('KÉZI','MAN')}</small>`
-  +`<input id="dWbI" type="range" min="${W_MIN*100}" max="100" step="5" value="${p}" aria-label="WOB" oninput="WOB.set(this.value)" onpointerdown="event.stopPropagation()">`
-  +`<b id="dWbV">–</b><small>kN</small><i class="dWbS" id="dWbS" title="${L('Stick-slip (elakadás) és fúrószár-nyomaték','Stick-slip and drill string torque')}"><i id="dWbSI"></i></i></span>`},
+  +`<small class="dWbL">WOB</small><span class="dWbK"><b id="dWbV">–</b><small>kN</small></span><small id="dWbM" onclick="WOB.toggle()" onpointerdown="event.stopPropagation()">${WOB.auto()?'AUTO':L('KÉZI','MAN')}</small>`
+  +`<i class="dWbG" aria-hidden="true"><i id="dWbGI"></i></i><input id="dWbI" type="range" min="${W_MIN*100}" max="100" step="5" value="${p}" aria-label="WOB" oninput="WOB.set(this.value)" onpointerdown="event.stopPropagation()">`
+  +`<i class="dWbS" id="dWbS" title="${L('Stick-slip (elakadás) és fúrószár-nyomaték','Stick-slip and drill string torque')}"><i id="dWbSI"></i></i></span>`},
  _t:0,
  // írás csak változáskor (a DOM-elem őrzi az utolsó értéket)
- put(el,k,v,prop){if(!el)return;const f='_wb_'+k;if(el[f]===v)return;el[f]=v;if(prop==='className')el.className=v;else if(prop==='value')el.value=v;else if(prop==='height')el.style.height=v;else if(prop==='title')el.title=v;else el.textContent=v},
+ put(el,k,v,prop){if(!el)return;const f='_wb_'+k;if(el[f]===v)return;el[f]=v;if(prop==='className')el.className=v;else if(prop==='value')el.value=v;else if(prop==='height')el.style.height=v;else if(prop==='width')el.style.width=v;else if(prop==='title')el.title=v;else el.textContent=v},
  upd(force){if(typeof document==='undefined'||typeof document.getElementById!=='function')return;const b=document.getElementById('dWbV');if(!b)return;
   const l=WOB.last,a=WOB.auto(),wv=a?l.wOpt:WOB.w(),ov=wv-l.wOpt;let mx=l.wobMaxN;
   if(!(mx>0)){try{mx=PHYSDATA.WOB_THRUST_FRAC*mass()*PHYSDATA.G}catch(e){mx=0}} // még nem fúrt: a gép tömegéből
   WOB.put(b,'v',String(Math.round(wv*mx/1e3)));  // N -> kN csak itt, a kijelzőn
   WOB.put(document.getElementById('dWbM'),'m',a?'AUTO':L('KÉZI','MAN'));
   const i=document.getElementById('dWbI');if(i&&(force||a))WOB.put(i,'i',String(Math.round(wv*100)),'value');
-  // stick-slip jelző: magasság = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m -> kN·m) a súgóban
-  const dg=typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle',sl=W.SSL?SSL.last:null,sa=sl&&dg?sl.a:0,/* audit: álló gépnél a legutóbbi érték nem világít */sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','height');
+  if(a)WOB.put(document.getElementById('dWbGI'),'g',Math.round(wv*100)+'%','width');  // AUTO: a csúszka helyén terhelés-sáv
+  // stick-slip jelző: hossz = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m -> kN·m) a súgóban
+  const dg=typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle',sl=W.SSL?SSL.last:null,sa=sl&&dg?sl.a:0,/* audit: álló gépnél a legutóbbi érték nem világít */sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','width');
   const sk=sa>=PHYSDATA.SLIP_WARN_A?' sl2':sa>0?' sl1':'';
   if(sl){const se=document.getElementById('dWbS');if(se)WOB.put(se,'t',L('Stick-slip','Stick-slip')+' '+Math.round(sa*100)+'% · '+L('nyomaték','torque')+' '+nf(sl.torqueNm/1e3,1)+'–'+nf(sl.peakNm/1e3,1)+' kN·m'+(W.SSL?' · '+L('szárfáradás','string fatigue')+' '+Math.round(SSL.f()*100)+'%':''),'title')}
   WOB.put(document.getElementById('dWb'),'c','dWb'+(a?' au':'')+(ov>OVER_WARN?' ov':ov<-OVER_WARN?' lo':'')+sk,'className')},
@@ -58,8 +59,8 @@ W.WOB=WOB;
 if(typeof document!=='undefined'&&document.head&&typeof document.createElement==='function'){try{const st=document.createElement('style');st.id='wobCss';
  st.textContent='.cdk .c-drl{flex-wrap:wrap;row-gap:3px}.cdk .c-drl>.dDr{flex:1 1 100%}.cdk .c-drl>.dWb{flex:1 1 100%;min-width:0;box-sizing:border-box}.cdk .dWb{display:flex;align-items:center;gap:4px;padding:1px 4px;border:1px solid #4a3a28;border-radius:5px;background:#120e0a;font:700 9px/12px var(--hd-font);color:#cdbfa8;white-space:nowrap}'
  +'.cdk .dWb small{font-size:7.5px;letter-spacing:.05em;color:#a89070;cursor:pointer}.cdk .dWb #dWbM{padding:0 3px;border:1px solid #5a4a32;border-radius:3px}.cdk .dWb.au #dWbM{color:#8fdc8f;border-color:#3d6b3d}'
- +'.cdk .dWb input{flex:1;min-width:30px;width:auto;height:14px;margin:0;accent-color:#c9a24a}.cdk .dWb.au input{opacity:.55}.cdk .dWb b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8;min-width:22px;text-align:right}'
- +'.cdk .dWbS{position:relative;display:inline-block;width:5px;height:14px;border:1px solid #4a3a28;border-radius:2px;background:#0b0806;overflow:hidden}.cdk .dWbS>i{position:absolute;left:0;right:0;bottom:0;height:0;background:#e9c46a}.cdk .dWb.sl2 .dWbS>i{background:#ff5a3a}.cdk .dWb.sl2 .dWbS{animation:dWbSh .12s linear infinite}@keyframes dWbSh{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}@media (prefers-reduced-motion:reduce){.cdk .dWb.sl2 .dWbS{animation:none}}'+'.cdk .dWb.ov{border-color:#a33}.cdk .dWb.ov b{color:#ff8a6a}.cdk .dWb.ov input{accent-color:#e33}.cdk .dWb.lo b{color:#e9c46a}';
+ +'.cdk .dWb b{font-size:11px;font-variant-numeric:tabular-nums;color:#e8f6d8;min-width:22px;text-align:right}'
+ +'.cdk .dWbS{position:relative;display:block;height:4px;border-radius:2px;background:#0b0806;overflow:hidden}.cdk .dWbS>i{position:absolute;left:0;top:0;bottom:0;width:0;background:#e9c46a}.cdk .dWb.sl2 .dWbS>i{background:#ff5a3a}.cdk .dWb.sl2 .dWbS{animation:dWbSh .12s linear infinite}@keyframes dWbSh{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}@media (prefers-reduced-motion:reduce){.cdk .dWb.sl2 .dWbS{animation:none}}'+'.cdk .dWb.ov{border-color:#a33}.cdk .dWb.ov b{color:#ff8a6a}.cdk .dWb.ov input{accent-color:#e33}.cdk .dWb.lo b{color:#e9c46a}';
  document.head.appendChild(typeof LAYER==='function'?LAYER(st):st)}catch(e){}}
 if(typeof on==='function')on('frame',dt=>WOB.frame(dt));
 })(typeof window!=='undefined'?window:globalThis);

@@ -29,11 +29,11 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(S.hp>=99.9){if(D.t||D.c||D.m){D.t=0;D.c=0;D.m=0}DMG.lastHp=100;DMG.P.length=0;return}
   const hp=S.hp,dh=DMG.lastHp-hp;DMG.lastHp=hp;
   // ütés / hirtelen sérülés: szikrázó sérülés, lehullott lánc
-  if(dh>6){D.c=1;if(!D.t&&Math.random()<.5+dh/30){D.t=1;msg('{i:chain} Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.')}DMG.spawn('spark',R(-9,-2),R(-1.6,1.4),14)}
+  if(dh>6){D.c=1;if(!D.t&&Math.random()<.5+dh/30){D.t=1;msg('{i:chain} Leesett a lánc! A gép lassan megy, amíg magától vissza nem teszi.')}DMG.spawn('spark',R(-9,-2),R(-1.6,1.4),14)}
   const r=DMG.heatR();DMG.hot=r;
   if(r>.88){D.m=cl(D.m+(r-.88)*dt*.06,0,1)}
   // lánc: rossz állapotban mozgás közben leesik
-  if(!D.t&&hp<40&&(S.st==='L'||S.st==='R')&&Math.random()<dt*.06*(1-hp/40)){D.t=1;msg('{i:chain} Leesett a lánc! Csak vánszorogni tudsz – a műhelyben javíthatod.');DMG.spawn('spark',-10,1.8,10)}
+  if(!D.t&&hp<40&&(S.st==='L'||S.st==='R')&&Math.random()<dt*.06*(1-hp/40)){D.t=1;msg('{i:chain} Leesett a lánc! A gép lassan megy, amíg magától vissza nem teszi.');DMG.spawn('spark',-10,1.8,10)}
   // látványelemek
   const d=DMG.dent(),run=S.st!=='idle';
   if(d>.28&&Math.random()<dt*(2+d*9))DMG.spawn('smoke',R(-10.5,-3),-1.5,1);

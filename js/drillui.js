@@ -35,7 +35,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- v5.85: a teljes pult (az index.html vDrill hívja) ----------
  // MŰSZERFAL (számlálók + 2 kettős óra: NYOMÁS|HŐ, RAKTÁR|FEJ) · MOZGÁS (joystick) | FÚRÁS (automata fordulat, terhelés) + MŰVELETEK (szonda) · ENERGIA (2-az-1-ben tartály, MOTOR és GENERÁTOR billenőkapcsoló, HYD) | ZUHANÓFÉK (függőleges tolókar)
  // v5.90: tömör pult – a képernyő ~24%-a (korábban ~40%)
- dock(){return CDK.ins()+(W.SCI?SCI.tab():'')+(W.STM&&STM.kbtn?STM.kbtn():'')+`<div class="hbRow"><div class="cMov">${W.JOY?JOY.ui():''}${CDK.jst()}</div><div class="hbSide"><div class="hbR1">`
+ dock(){return CDK.ins()+`<div class="hbRow"><div class="cMov">${W.JOY?JOY.ui():''}${CDK.jst()}</div><div class="hbSide"><div class="hbR1">`
   +CDK.grp('drl',`<div class="dDr"><span class="dRp" id="dRp" title="${L('Automata fordulatszám: a kőzet biztonságos határa alatt','Automatic RPM: below the safe limit of the rock')}"><small>AUTO</small><b id="dRpm">–</b><small>rpm</small></span>${CDK.load()}</div>${W.WOB?WOB.chip():''}`)
   +/* v7.32: ha van tudományos oldal, a szonda ott van (js/scipage.js) */(W.SCI&&SCI.has()?'':`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`)+'</div>'
   +CDK.grp('en',`<div class="enR">${CDK.tank()}${CDK.rk('swM',L('MOT.','ENG.'),'PW.toggleEng()',L('Motor be/ki','Engine on/off'))}${CDK.rk('swG',L('GEN.','GEN.'),'PW.toggleGen()',L('Generátor be/ki','Generator on/off'))}<span id="hydSlot" class="hydSlot"></span></div>`)
@@ -196,13 +196,17 @@ function gFace2(da,db,w,h,dp){const c=document.createElement('canvas');c.width=M
  // tok: szálcsiszolt bronz keret, belső élfény, négy szegecs
  let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,PAL.b3);g.addColorStop(.35,PAL.b5);g.addColorStop(1,PAL.b7);x.fillStyle=g;rr(x,0,0,w,h,6);x.fill();
  x.strokeStyle=PAL.ink;x.lineWidth=1;rr(x,.5,.5,w-1,h-1,6);x.stroke();
- x.globalAlpha=.35;x.strokeStyle=PAL.p1;rr(x,1.5,1.5,w-3,h-3,5);x.stroke();x.globalAlpha=1;
+ if(W.DPLR){x.save();rr(x,0,0,w,h,6);x.clip();DPLR.soil(x,0,0,w,h,1);g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,244,210,.22)');g.addColorStop(.4,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,10,2,.5)');x.fillStyle=g;x.fillRect(0,0,w,h);x.restore()}
+ x.globalAlpha=.55;x.strokeStyle=PAL.p1;rr(x,1.5,1.5,w-3,h-3,5);x.stroke();x.globalAlpha=1;
  rivet(x,5,5,2);rivet(x,w-5,5,2);rivet(x,5,h-5,2);rivet(x,w-5,h-5,2);
- // számlap-ablak: sötét mélyedés, benne pergamen félkorong
+ // számlap-ablak: vastag sárgaréz gyűrű, sötét mélyedés, benne pergamen félkorong
+ g=x.createLinearGradient(G.px-RW,G.py-RW,G.px+RW,G.py);g.addColorStop(0,'#fff0c4');g.addColorStop(.35,'#c08a3e');g.addColorStop(1,'#4a2f0e');x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW+4.5,Math.PI,TAU);x.lineTo(G.px+RW+4.5,G.py+3);x.lineTo(G.px-RW-4.5,G.py+3);x.closePath();x.fill();
  x.fillStyle=PAL.ink;x.beginPath();x.arc(G.px,G.py,RW+2,Math.PI,TAU);x.lineTo(G.px+RW+2,G.py+3);x.lineTo(G.px-RW-2,G.py+3);x.closePath();x.fill();
  g=x.createRadialGradient(G.px-RW*.25,G.py-RW*.55,RW*.1,G.px,G.py-RW*.2,RW*1.1);g.addColorStop(0,PAL.p1);g.addColorStop(.7,PAL.p2);g.addColorStop(1,PAL.p4);
  x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.lineTo(G.px+RW,G.py+1);x.lineTo(G.px-RW,G.py+1);x.closePath();x.fill();
- x.globalAlpha=.35;x.strokeStyle=PAL.ink;x.lineWidth=2;x.beginPath();x.arc(G.px,G.py,RW-1,Math.PI,TAU);x.stroke();x.globalAlpha=1;
+ if(W.DPLR){x.save();x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.clip();DPLR.soil(x,G.px-RW,G.py-RW,RW*2,RW,.42);x.restore()}
+ // a gyűrű árnyéka a számlapon
+ g=x.createRadialGradient(G.px+1,G.py+3,RW*.62,G.px,G.py,RW);g.addColorStop(0,'rgba(20,10,2,0)');g.addColorStop(1,'rgba(20,10,2,.62)');x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.fill();
  // értéksáv: vasfekete mélyedés a forgáspont alatt
  x.fillStyle=PAL.i9;rr(x,6,G.py+4,w-12,h-G.py-8,3);x.fill();x.strokeStyle=PAL.b7;x.lineWidth=1;rr(x,6.5,G.py+4.5,w-13,h-G.py-9,3);x.stroke();
  for(let s=0;s<2;s++){const d=s?db:da,red=d.red||1;
@@ -282,8 +286,12 @@ const CTX={idle:['FÉKSZÁMLÁLÓ','BRAKE TIMER',''],grip:['RÖGZÍTVE','LOCKED'
  cd:['FÉK BE … MÚLVA','BRAKE ON IN',''],now:['FÉK BE MOST!','BRAKE ON NOW!','#ff3b2f',1],late:['KÉSŐ · FÉK BE!','TOO LATE · BRAKE!','#ff3b2f',1]};
 function ctInfo(st){const c=CTX[st.k]||CTX.idle;let lc=c[2];if(st.k==='cd')lc=st.t>5?'#4fd06a':st.t>2?'#f0b030':'#ff3b2f';const hot=!!c[3]||(st.k==='cd'&&st.t<=2);
  return{lab:L(c[0],c[1]),lc,bl:hot,lv:hot?3:st.k==='cd'&&st.t<=5?2:0}}
-function ctFrame(x,w,h,lab,lc,on){let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f0cf86');g.addColorStop(.45,'#9c6e24');g.addColorStop(1,'#3e2a08');x.fillStyle=g;rr(x,0,0,w,h,8);x.fill();
- g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#211a12');g.addColorStop(1,'#0b0805');x.fillStyle=g;rr(x,2,2,w-4,h-4,6);x.fill();
+// a keret (koszos sárgaréz, sötét belső) méretenként egyszer készül el
+const CF={};
+function ctBase(w,h,dp){const k=w.toFixed(1)+'x'+h.toFixed(1)+'@'+dp;if(CF.k===k)return CF.c;const c=document.createElement('canvas');c.width=Math.round(w*dp);c.height=Math.round(h*dp);const x=c.getContext('2d');if(!x)return null;x.scale(dp,dp);
+ let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e6c178');g.addColorStop(.45,'#94682a');g.addColorStop(1,'#3e2a08');x.fillStyle=g;rr(x,0,0,w,h,7);x.fill();if(W.DPLR){x.save();rr(x,0,0,w,h,7);x.clip();DPLR.soil(x,0,0,w,h,1);x.restore()}
+ g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0d0a07');g.addColorStop(1,'#241c13');x.fillStyle=g;rr(x,2.5,2.5,w-5,h-5,5);x.fill();x.strokeStyle='rgba(255,244,212,.6)';x.lineWidth=.8;x.beginPath();x.moveTo(7,.7);x.lineTo(w-7,.7);x.stroke();CF.k=k;CF.c=c;return c}
+function ctFrame(x,w,h,lab,lc,on){const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),b=ctBase(w,h,dp);if(b)x.drawImage(b,0,0,w,h);
  const ly=h<33?7.5:8.5;let fs=h<33?8.5:9;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px "JetBrains Mono",ui-monospace,monospace'}
  x.fillStyle='#d8b878';x.textAlign='left';x.textBaseline='middle';x.fillText(lab,6,ly);
  if(lc){x.fillStyle=on?lc:'#2a2118';if(on){x.shadowColor=lc;x.shadowBlur=6}x.beginPath();x.arc(w-8,ly,h<33?2.6:3,0,TAU);x.fill();x.shadowBlur=0}}
@@ -358,7 +366,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '#almP .aI{font-size:18px;width:24px;text-align:center}#almP .aT{flex:1;min-width:0;display:flex;flex-direction:column}#almP .aT small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#a89070}#almP .aT span{font-size:12px;color:#cdbfa8}',
  '#almP .aB{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #b07f2c;background:linear-gradient(#3a2a14,#22180c);color:#ffe0a0;font:700 12px var(--hd-font);white-space:nowrap}',
  /* D) vezérlőpult: tömör ipari konzol, csoportokba rendezve (v5.85) */
- '#v .dock.hudB.cdk{background:linear-gradient(#211a12,#16110c 40%,#120e0a)!important;border-top:2px solid #6b4a12!important;box-shadow:0 -1px 0 #0a0806,inset 0 1px 0 rgba(255,210,140,.12)!important;padding:6px 6px 5px!important;pointer-events:auto}',
+ '#v .dock.hudB.cdk{background:linear-gradient(#4e483f,#272320)!important;border-top:0!important;box-shadow:0 -2px 8px rgba(0,0,0,.6)!important;padding:13px 6px 5px!important;pointer-events:auto}',
  '.cdk .cGrp{position:relative;border:1px solid #3e2d14;border-radius:8px;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,210,140,.05);padding:7px 5px 4px;min-width:0;box-sizing:border-box}',
  '.cdk .cH{position:absolute;top:-6px;left:8px;margin:0;padding:0 4px;font:800 8px/12px var(--hd-font);letter-spacing:.14em;color:#c9a26a;background:#18130d;border-radius:3px;pointer-events:none;z-index:1}',
  /* C) műszerfal (v5.90): balra a két számláló egymás alatt, mellette két kettős óra (NYOMÁS|HŐ, RAKTÁR|FEJ) – egyetlen sor */
@@ -403,11 +411,7 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
     amelynek a megnyomott fele perspektívával befelé dől, a kiálló fele fényesre kopott (ujjnyom); kopott I / O festés */
  '.cdk{--gr:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2764%27 height=%2764%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 .2 0 0 0 0 .14 0 0 0 0 .07 0 0 0 .6 0%27/></filter><rect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/></svg>")}',
  '.cdk .enR .tb.sw{flex:1 1 0;min-width:0;height:100%!important;min-height:0!important;margin:0!important;padding:4px 2px 3px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;border-radius:7px!important;border:1px solid #1a140c!important;color:#e8d6b0!important;text-shadow:0 1px 0 rgba(0,0,0,.8)!important;position:relative;cursor:pointer;touch-action:manipulation;font:inherit;'
- +'background:radial-gradient(ellipse 7% 34% at 5px 34%,rgba(140,70,22,.5),transparent 78%),radial-gradient(ellipse 6% 26% at calc(100% - 5px) calc(100% - 26%),rgba(120,60,18,.4),transparent 78%),radial-gradient(ellipse 22% 34% at 24% 52%,rgba(14,10,4,.42),transparent 70%),radial-gradient(ellipse 30% 14% at 62% 30%,rgba(18,12,4,.3),transparent 72%),radial-gradient(ellipse 42% 30% at 14% 88%,rgba(34,22,8,.7),transparent 72%),radial-gradient(ellipse 38% 26% at 90% 10%,rgba(26,18,6,.55),transparent 70%),radial-gradient(ellipse 26% 18% at 70% 78%,rgba(70,52,20,.35),transparent 70%),'
- +'radial-gradient(circle at 5px 5px,#d9c49a 0 1px,#6a5430 1.6px,#140e06 2.3px,transparent 2.8px),radial-gradient(circle at calc(100% - 5px) 5px,#cdb88e 0 1px,#5e4a28 1.6px,#140e06 2.3px,transparent 2.8px),'
- +'radial-gradient(circle at 5px calc(100% - 5px),#bfa77a 0 1px,#55421f 1.6px,#140e06 2.3px,transparent 2.8px),radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#c8b085 0 1px,#5a4624 1.6px,#140e06 2.3px,transparent 2.8px),'
- +'repeating-linear-gradient(118deg,rgba(255,240,210,.045) 0 1px,transparent 1px 9px),repeating-linear-gradient(32deg,rgba(0,0,0,.18) 0 1px,transparent 1px 13px),var(--gr),linear-gradient(170deg,#4a4030,#2c251a 45%,#1d1810)!important;'
- +'box-shadow:inset 0 0 0 1px rgba(170,140,90,.14),inset 0 1px 0 rgba(255,225,170,.16),inset 0 -2px 3px rgba(0,0,0,.6),inset 2px 0 2px rgba(255,220,160,.05),0 3px 0 #0a0705,0 4px 6px rgba(0,0,0,.6)!important}',
+ +'background:linear-gradient(170deg,#4a4030,#2c251a 45%,#1d1810);box-shadow:0 3px 0 #0a0705,0 4px 6px rgba(0,0,0,.6)}',
  '.cdk .enR .tb.sw .rkL{font:800 7.5px/10px var(--hd-font);letter-spacing:0;white-space:nowrap;color:#bfa070;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #000,0 -1px 0 rgba(255,220,160,.08)}',
  /* mélyített keret */
  '.cdk .enR .tb.sw .rkP{position:relative;display:flex;flex-direction:column;width:30px;flex:1;min-height:0;max-height:42px;padding:3px;box-sizing:border-box;border-radius:6px;background:var(--gr),linear-gradient(#0c0a08,#1a1612);box-shadow:inset 0 3px 5px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,235,190,.1),0 1px 0 rgba(255,225,170,.14),0 -1px 0 rgba(0,0,0,.6)}',
@@ -429,8 +433,8 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .hydSlot{flex:0 0 auto;display:flex;align-items:stretch}.cdk #hydM{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%;min-width:34px;padding:2px 3px;margin:0;border-radius:9px;box-sizing:border-box}.cdk #hydM .hzB{width:20px}',
  /* MŰVELETEK: SZONDA (a FELSZÍN kar megszűnt – a HAZA gomb ugyanazt teszi) */
  '.cdk .hbFn.cOps{flex:0 0 auto;display:flex!important;align-items:center;gap:5px!important;height:auto!important;padding:6px 4px 3px;max-width:none}.cdk .cOps>div{flex:1;min-width:0}',
- '.cdk .cOps .pb{width:100%;height:26px!important;min-height:0!important;padding:0 7px!important;border-radius:8px!important;display:flex!important;align-items:center;justify-content:center;gap:4px}.cdk .cOps .pb .spl{display:none}.cdk .cOps .pb b{font-size:14px;line-height:1}.cdk .cOps .pb .icn{width:16px;height:16px}',
- '.cdk .cOps .pb{flex-direction:row!important;box-shadow:0 2px 0 #14120f,inset 0 1px 0 #948e82!important}.cdk .cOps .pb::after{display:none}.cdk .cOps .pb u{position:static;min-width:16px;height:16px;font-size:10.5px;line-height:14px}.cdk .cOps{min-width:62px}',
+ '.cdk .cOps .pb{width:100%;height:100%!important;min-height:44px!important;padding:3px!important;border-radius:8px!important;display:flex!important;align-items:center;justify-content:center;gap:4px}.cdk .cOps .pb .spl{display:none}.cdk .cOps .pb b{font-size:14px;line-height:1}.cdk .cOps .pb .icn{width:16px;height:16px}',
+ '.cdk .cOps .pb{flex-direction:column!important}.cdk .cOps .pb::after{display:none}.cdk .cOps .pb u{position:static;min-width:16px;height:16px;font-size:10.5px;line-height:14px}.cdk .cOps{min-width:62px}',
  /* ZUHANÓFÉK: függőleges ipari tolókar – lent KI, fent BE, közte arányos fékerő */
  '.cdk .c-brk{display:flex;flex-direction:column;align-items:stretch;padding:5px 3px 4px;width:50px;box-sizing:border-box}',
  '.bkV{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:100%;min-height:96px;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;outline:none}',
@@ -443,12 +447,12 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.bkV .bkS{font:800 11px/12px var(--hd-font);color:#cfe8c8;font-variant-numeric:tabular-nums;min-height:12px}.bkV.bkp .bkS{color:#ffc060}.bkV.bkon .bkS{color:#ff7a5a}',
  '.bkV.on .bkR{box-shadow:inset 0 0 0 2px #0a0806,0 0 0 1px #ffb020,0 0 10px rgba(255,160,32,.6)}.bkV:focus-visible .bkR{outline:2px solid #ffe0a0;outline-offset:2px}',
  /* egységes gombméret: a játéktér kerek gombjai mind 40 px, sárgaréz peremmel */
- '#stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn,#stage #tlB,#stage .stmb{width:40px!important;height:40px!important;border:1.5px solid #8a6424!important;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)!important}',
+ '#stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn,#stage #tlB{width:40px!important;height:40px!important;border:1.5px solid #8a6424!important;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)!important}',
  /* eszközgomb: a [film] fülke [eye] [cap] gombok mögötte; zárva csak ez az egy kerek gomb látszik */
  '#stage #tlB{position:absolute;left:8px;bottom:calc(var(--hb,0px) + 34px);z-index:6;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid #8a6424;background:rgba(12,13,15,.78);color:#f0e2c4;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.15)}',
  '#stage #tlB .icn{width:20px;height:20px}#stage #tlB.on{border-color:#e0b860;color:#ffe0a0;background:#2a2015;box-shadow:0 0 8px rgba(224,184,96,.55)}',
  'html.cdktc #stage #cinBtn,html.cdktc #stage #ckBtn,html.cdktc #stage #pnBtn,html.cdktc #stage #lecBtn,html.cdktc #pnPop{display:none!important}',
- 'body.cin #tlB,body.rgOn #tlB{display:none!important}#stage.kzR #tlB{transform:translateX(var(--kzs,170px))}',
+ 'body.cin #tlB,body.rgOn #tlB{display:none!important}',
  'html.uiz #stage #tlB{zoom:var(--uiz,1);bottom:calc(var(--hb,0px) / var(--uiz,1) + 34px)}',
  /* vékonyabb felső sáv és állapotsáv a Fúrás képernyőn (a gombok ≥36 px-esek, a koppintási terület nagyobb) */
  '@media (max-width:719px){html.cdkon #top{padding-top:2px;padding-bottom:2px}html.cdkon #top .tbn{width:36px;height:36px;min-width:36px;min-height:36px}',

@@ -286,8 +286,8 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 #mm.v3 .m3b:active{transform:none;filter:brightness(1.3)}
 #mm.v3 .m3b:focus-visible{filter:brightness(1.35)}
 #mm.v3 .m3b.up{background:linear-gradient(165deg,#d8ffd9,#59e07a 40%,#2c8a45)!important;animation:m3upd 1.6s ease-in-out infinite}
-.m3sd{position:absolute;z-index:2;pointer-events:none}
-.m3sh{position:absolute;inset:0;will-change:transform}
+/* a széttörő gombok darabjai (js/mmshard.js): a gombok fölött, a fúrófej mögött */
+#m3sk{position:absolute;left:calc(var(--u)*-3.4);width:calc(100% + var(--u)*6.8);top:calc(var(--d)*var(--su)*-1);height:calc(var(--d)*(var(--dH) + var(--su) + var(--sd)));z-index:2;pointer-events:none;display:none}
 #m3fx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 #mm.v3 .m3f{position:relative;z-index:4;margin-top:calc(var(--u)*1.6);padding-bottom:env(safe-area-inset-bottom,0px)}
 .m3bw{position:relative;margin:calc(var(--u)*2.2) calc(var(--u)*1.4) calc(var(--u)*1.8)}

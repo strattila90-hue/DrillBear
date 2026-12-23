@@ -7,16 +7,7 @@
    A listát a docs/redesign/README.md F3 része szerinti mérés (minden képernyő, 394x853 és 360x640) adta. */
 
 /* HUD: műszercímkék, mértékegységek, kis kijelzők */
-#cIns h6.cH,#v h6.cH,.cGrp h6.cH,
-#joy .kpB span,
-#dRp small,#dLv,#dLv .dLd b,#dWb small,#dWb .dWbL,#dWbM,
-#spN,#spN u,
-.rkL,.rkT,.rkB,.rkV span,#swMV,#swGV,
-#bBK .bkT,#bBK .bkS,
-#dTk b,#dTkV,
-#hydM b,#hydM .hzV,
-#kzW .kzt,#kzW .kzl span,#kzW .kzl em,#kzFL,#kzS,#kzW .kzs,
-#hzS .hzL span{font-size:var(--text-2xs)}
+#cIns h6.cH,#v h6.cH,.cGrp h6.cH,#joy .kpB span,#dRp small,#dLv,#dLv .dLd b,#dWb small,#dWb .dWbL,#dWbM,#spN,#spN u,.rkL,.rkT,.rkB,.rkV span,#swMV,#swGV,#bBK .bkT,#bBK .bkS,#dTk b,#dTkV,#hydM b,#hydM .hzV,#hzS .hzL span{font-size:var(--text-2xs)}
 
 /* Általános felület */
 #nv .nl,
@@ -91,14 +82,6 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .du-btn .icn{flex:none}
 /* v7.16 (tulajdonosi döntés): tiszta vezérlőhíd – a kerek eszközgombok sora (eszközök, film, vezérlőhíd, kijelzők, fúróállomás, világítás, tanterem) nem jelenik meg */
 #tlB,#cinBtn,#ckBtn,#pnBtn,#rgBtn,#lgBtn,#lecBtn{display:none!important}
-/* v7.16 (tulajdonosi döntés): a kazánpanel helyett egy jelzőgomb a műszerfal felső szélén. Csendes, ha minden rendben;
-   jelzés (kzN) és riasztás (kzA) színnel; a villogás „kevesebb mozgás” mellett kikapcsol (appshell.js NAT.PULSE: kzBk), a szín marad. */
-.cdk .kzBt{position:absolute;top:calc(var(--sp-1) * -1);right:68px;z-index:3;height:20px;min-height:0;min-width:0;padding:0 var(--sp-2);gap:var(--sp-1);border-radius:var(--radius-sm);font:700 var(--text-2xs)/1 var(--hd-font);white-space:nowrap;opacity:.7;letter-spacing:.02em}
-.cdk .kzBt .icn{font-size:var(--text-2xs)}
-.cdk .kzBt.on{opacity:1;border-color:var(--accent)}
-.cdk .kzBt.kzN{opacity:1;--btn-ink:var(--c-gauge-amber);--btn-edge:var(--c-gauge-amber);color:var(--c-gauge-amber);border-color:var(--c-gauge-amber)}
-.cdk .kzBt.kzA{opacity:1;--btn-top:var(--c-redcopper-400);--btn-bot:var(--c-redcopper-800);--btn-edge:var(--c-gauge-red);--btn-ink:var(--c-parchment-100);color:var(--c-parchment-100);border-color:var(--c-gauge-red);animation:kzBk .9s steps(2) infinite}
-@keyframes kzBk{50%{box-shadow:0 0 10px var(--c-gauge-red)}}
 /* v7.16: keskeny kijelzőn a FÚRÁS blokk sorokba tördel, hogy a terhelés-sáv és a WOB-csúszka ne lógjon a SZONDA fölé.
    AUTO WOB mellett a (tiltott) csúszka rejtve, az érték látszik; KÉZI módban a csúszka külön sorban. */
 @media (max-width:419.98px){
@@ -126,11 +109,6 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 /* v7.16: az üzemanyag-kijelző felirata (ikon + 100%) ne lógjon ki a tartályból */
 .cdk .enR .dTk{flex:0 0 44px}
 .cdk .enR .dTk #dTkV{white-space:nowrap;letter-spacing:-.02em}
-/* v7.16: a kazán felugró kezelőfelülete – szélesebb, a bezáró gomb a fejléc sorában, nem takarja a nyomásértéket és a TŰZ feliratot */
-#stage .kzw{width:212px}
-#kzW .kzh{padding:var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3)}
-#kzW .kzx{position:static;flex:none;width:32px;height:28px;min-width:0;min-height:0;padding:0}
-#kzW .kzh b{white-space:nowrap}
 
 /* v7.28: alsó gombsor – az ikon és a felirat kitölti a gombot, minden lapon (a Fúrás lapon is) ugyanúgy */
 #nv .du-btn--nav{min-height:56px;padding:5px 1px 4px;gap:3px;justify-content:center}
@@ -146,15 +124,13 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .tutHi{outline:3px solid var(--accent-hi);outline-offset:2px;border-radius:var(--radius-sm)}
 
 /* v7.28: bezárás-gombok egységesen – a fejlécsor jobb szélén (a cím nem tolja el), egyforma érintési méret; a fix helyűeket nem mozdítja */
-.m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .m3mh h2{flex:1 1 auto;min-width:0}
 
 /* v7.28 (tulajdonos): a bezárás-gomb lekerekített, teljesen kitöltött piros négyzet, középen kitöltő fehér X */
-.m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
+.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
  background:linear-gradient(180deg,var(--c-redcopper-600),var(--c-redcopper-800));color:var(--c-parchment-100);box-shadow:var(--sh-hi,none);font-size:24px;line-height:1}
-.m3x .icn,.srx .icn,.upX .icn,.kzx .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
-#kzW .kzx{width:32px;height:32px;min-width:32px;min-height:32px}
-#kzW .kzx .icn{width:22px;height:22px}
+.m3x .icn,.srx .icn,.upX .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
 
 /* v7.30 (tulajdonos): visszajelző LED a zuhanófék karján – KI: sötét, részben húzva: borostyán, BE: zöld; nem villog */
 .bkV .bkT{display:inline-flex;align-items:center;gap:4px}

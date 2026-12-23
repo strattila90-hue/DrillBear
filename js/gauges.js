@@ -134,7 +134,7 @@ function fitR(){const g=document.querySelector('.gauges.hudR');if(!g){fitB();W.G
  let lim=Math.min(pw.bottom,W.innerHeight||1e9);const dk=document.querySelector('.dock');if(dk){const r=dk.getBoundingClientRect();if(r.height>0&&r.top>pw.top+40)lim=Math.min(lim,r.top)}
  try{const cv=document.getElementById('cv');if(cv&&dk&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0/* rejtett pult (filmes mód) nem foglal helyet */}else W.HUDB=0}catch(e){}
  try{const st=document.getElementById('stage');if(st&&st._hb!==W.HUDB){st._hb=W.HUDB;st.style.setProperty('--hb',(W.HUDB||0)+'px')}}catch(e){}
- try{const gr=g.getBoundingClientRect();document.querySelectorAll('.stmb,#cinBtn,#pnBtn').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.right>gr.left+2&&r.left<gr.right-2&&r.top>pw.top+40)lim=Math.min(lim,r.top)})}catch(e){}
+ try{const gr=g.getBoundingClientRect();document.querySelectorAll('#cinBtn,#pnBtn').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.right>gr.left+2&&r.left<gr.right-2&&r.top>pw.top+40)lim=Math.min(lim,r.top)})}catch(e){}
  /* v6.13: a láthatóság újramérése (display-írás + méretolvasás = kényszerített elrendezés) csak akkor, ha a hely vagy a műszerek változtak */
  const fk=Math.round(lim)+'|'+Math.round(pw.top)+'|'+Math.round(pw.width)+'|'+g.children.length+'|'+g.className+'|'+g.scrollHeight+'|'+(W.innerWidth||0)+'x'+(W.innerHeight||0);
  if(g._fk!==fk){g._fk=fk;const cs=[...g.children];cs.forEach(c=>{if(c.style.display)c.style.display=''});for(const c of cs){if(c.getBoundingClientRect().bottom>lim-4)c.style.display='none'}}
