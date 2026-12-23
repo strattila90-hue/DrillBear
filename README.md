@@ -32,6 +32,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.39 – big hand-drawn menu icons, quicker turns
+- **Main menu**: six new, individually drawn vector icons, about 2.5 times bigger, with the label underneath; the buttons are taller.
+- **Underground turns** are over a third quicker: the friction shield grinds faster, and the machine keeps its drilling speed along the arc.
+- During a turn the arrow and the label show the new direction all the way instead of flickering between the two.
+
 ## What's new in v7.38.1 – other apps keep their offline copies
 - An update now removes only the game's own old files; until now it also removed the stored copies of the other apps at the same address.
 - The icon installed from the GitHub Pages address opens the game too.

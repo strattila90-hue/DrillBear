@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.39 – nagy, saját rajzolású menüikonok, gyorsabb kanyar
+- **Főmenü**: hat új, egyedileg rajzolt vektoros ikon, kb. 2,5-szer nagyobbak, alattuk a felirat; a gombok magasabbak.
+- **Föld alatti kanyar**: több mint harmadával gyorsabb: a dörzspajzs gyorsabban mar, és a gép az íven is tartja a fúrási sebességet.
+- Kanyar közben a nyíl és a felirat végig az új irányt mutatja, nem ugrál a kettő között.
+
 ## v7.38.1 – a többi app offline példánya is megmarad
 - Frissítéskor a játék már csak a saját régi fájljait törli; eddig az ugyanazon a címen lévő többi app tárolt példányát is törölte.
 - A GitHub Pages címről telepített ikon is a játékot nyitja meg.

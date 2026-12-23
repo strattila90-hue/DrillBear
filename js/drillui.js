@@ -93,7 +93,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // a mozgás állapota a joystick alatt
  jText(){try{if(W.WIN&&WIN.on&&WIN.on())return L('{i:hook} CSÖRLŐ · felhúzás','{i:hook} WINCH · hoisting');if(W.NET&&NET.falling)return L('{i:warn} SZABADESÉS','{i:warn} FREE FALL');
   if(S.st==='H')return L('{i:home} HAZA · automatikus','{i:home} HOME · automatic');if(!S.st||S.st==='idle')return CDK.surf()?(typeof base==='function'&&base()?L('{i:stop} ÁLL · BÁZIS','{i:stop} STOPPED · BASE'):L('{i:stop} ÁLL · FELSZÍN','{i:stop} STOPPED · SURFACE')):L('{i:stop} ÁLL','{i:stop} STOPPED');
-  const n={U:L('{i:up} FEL','{i:up} UP'),D:L('{i:down} LE','{i:down} DOWN'),L:L('{i:left} BALRA','{i:left} LEFT'),R:L('{i:play} JOBBRA','{i:play} RIGHT')}[S.st]||S.st;
+  const n={U:L('{i:up} FEL','{i:up} UP'),D:L('{i:down} LE','{i:down} DOWN'),L:L('{i:left} BALRA','{i:left} LEFT'),R:L('{i:play} JOBBRA','{i:play} RIGHT')}[W.ARC?ARC.shown(S.st):S.st]||S.st;
   const J=W.JOY,gs=J&&J.gas?J.gas():1,pct=gs<1?' · '+L('gáz ','gas ')+Math.round(gs*100)+'%':'';
   return n+(S.mode==='drill'?L(' · fúrás',' · drilling'):'')+pct}catch(e){return''}},
  // a felső állapotsáv adatai

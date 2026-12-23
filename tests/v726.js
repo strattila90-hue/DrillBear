@@ -57,8 +57,8 @@ t('csak érintkezésre mar: a közelítés alatt nincs kimart cella; minden kima
  ok(chk>300,'mintázott cellák '+chk);eq(bad,0,'rögzített lemezhelyzeten kívüli cella');
  CUTP.reset();const j=CUTP.add(-5,-5,5,5,0);eq(CUTP.carve(j,0,0,0,1,1,-D.L_M,0,D.HALF_W_M,D.HALF_W_M),0,'0 kinyúlás');eq(CUTP.count(j),0);
  const z=run(9,1,{v:0,tmax:5});eq(z.cells,0,'marási teljesítmény nélkül nincs marás');ok(!z.done&&Number.isFinite(z.st.eIn)&&z.st.eIn===0)});
-t('sebesség: puha kőzetben (5 MPa, 0. szint) az R9 ~1,6× az egyenes idejének (1,4–1,8); keményebben lassabb, a határ 10× fölött is véges időben végigér',()=>{
- const a=run(9,1,{sig:5}),b=run(9,1,{sig:120}),c=run(9,1,{sig:600,tmax:3000});ok(a.ratio>=1.4&&a.ratio<=1.8,'puha: '+a.ratio.toFixed(2));ok(b.t>a.t*1.15,'kemény: '+b.t.toFixed(1)+' > '+a.t.toFixed(1));
+t('sebesség: puha kőzetben (5 MPa, 0. szint) az R9 ~1,2× az egyenes idejének (1,05–1,4; v7.39 előtt ~1,6×); keményebben lassabb, a határ 10× fölött is véges időben végigér',()=>{
+ const a=run(9,1,{sig:5}),b=run(9,1,{sig:120}),c=run(9,1,{sig:600,tmax:3000});ok(a.ratio>=1.05&&a.ratio<=1.4,'puha: '+a.ratio.toFixed(2));ok(b.t>a.t*1.08,'kemény: '+b.t.toFixed(1)+' > '+a.t.toFixed(1));
  ok(c.done,'10× határ: végigér ('+c.t.toFixed(0)+' s)');ok(c.t>b.t);eq(c.viol,0);near(LKP.k(60,600,D.MIN_K),D.MIN_K,1e-12)});
 t('kifutás: a behúzás csak a farok + 1 m után indul; a sorrend nyomásleengedés → lánclepörgés → behúzás → sebesség-visszaállás; végül minden 0, kv 1',()=>{
  const r=run(9,1,{});ok(r.sRet>=r.env.sEnd-1e-9,'behúzás: '+r.sRet.toFixed(2)+' ≥ '+r.env.sEnd.toFixed(2));eq(r.sub,'0123');const s=r.st;eq([s.ph,s.eIn,s.eOut,s.pIn,s.pOut,s.chain,s.kv,s.op],[0,0,0,0,0,0,1,0]);
@@ -150,12 +150,12 @@ t('Műhely-kártya HU/EN, vásárlás (S.pdl, a régi lapát szintje), diagnoszt
  S.cash=2e5;S.depth=0;S.x=0;S.st='idle';LK.buy();eq(S.pdl,1);near(S.cash,5e4,1e-6);LK.buy();eq(S.pdl,1,'nincs elég pénz');
  const out=[];LK.last.n=1;LK.last.R=9;LK.dtext(out,(a,b)=>a);ok(out.join('\n').includes('Dörzspajzs')&&/Csuklószög/.test(out.join('\n'))&&/Utolsó forduló: R 9/.test(out.join('\n')));const oe=[];LK.dtext(oe,(a,b)=>b);ok(/Friction shield/.test(oe.join('\n')));
  ok(/LK\.dtext\(out,T\)/.test(rd('js/diag.js')));const DL=sb.DLOG;ok(DL&&DL.C.LKT&&DL.C.LKX&&DL.C.LKC);DL.add(DL.C.LKT,9,31.5,'');ok(/Csuklós forduló: R 9 m, 32 s|Csuklós forduló: R 9 m, 31\.5 s/.test(DL.line(DL.n-1,false)));ok(/Articulated turn/.test(DL.line(DL.n-1,true)))});
-t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26.1, drillup-v271',()=>{
+t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26.1, drillup-v272',()=>{
  const g=boot(),LK=g.sb.LK,nc=f=>body(f).replace(/catch\((e|err)\)\{\}/g,'catch(e){0}');for(const k of['cap','sync','post','envUp','pose','frame','back','front','plate','gap','rebuild','inCut','abort','go'])noGC(nc(LK[k]).replace(/LK\.begin\(pl\)/,''),'LK.'+k);
  const ix=rd('index.html'),sw=rd('sw.js'),F=['data/blade.js','core/terrain/cutprof.js','core/physics/blade.js','js/blade.js'];
  ok(ix.includes('<script src="core/physics/paddle.js"></script><script src="data/blade.js"></script><script src="core/terrain/cutprof.js"></script><script src="core/physics/blade.js"></script><script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'),'v7.27: a csukló fájljai a lemezkar előtt');
  for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _lk=window.LK?LK.pose():null,_ah=_lk')&&ix.includes('if(_lk){const fY=Math.cos(yaw)>=0?1:-1;let tA=fY===faceT?angT:angT+Math.PI;'));
- ok(/VER='7\.38\.1'/.test(ix));ok(sw.includes("V='drillup-v271'"));ok(g.sb.MODS.includes('lk'))});
+ ok(/VER='7\.39'/.test(ix));ok(sw.includes("V='drillup-v272'"));ok(g.sb.MODS.includes('lk'))});
 group('Z142) v7.26.1 lemezkar – javítás: egyetlen tájolás-forrás (nincs kilengés), nincs szabadesés a lépcsős íven, holtpont-mentes marás, láncfűrész-penge rajz');
 // vízszintes járatból fordul (a = a menetirány, b = az új irány); a forduló végéig figyeli a zuhanást, a megszakítást, a pályától való távolságot és a tájolást
 function hturn(a,b,d){const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;

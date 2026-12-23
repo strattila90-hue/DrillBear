@@ -21,14 +21,9 @@ const g=(f,d)=>{try{return f()}catch(e){return d}};
 const RK=()=>typeof R!=='undefined'?R:6371e3;
 
 /* ---------- ikonok (narancs vektor) ---------- */
-const GEAR='M13.7 2l.5 2.6a8 8 0 0 1 2 1.2l2.5-.9 1.7 2.9-2 1.7a8 8 0 0 1 0 2.3l2 1.8-1.7 2.9-2.5-.9a8 8 0 0 1-2 1.2l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-1.2l-2.5.9-1.7-2.9 2-1.8a8 8 0 0 1 0-2.3l-2-1.7 1.7-2.9 2.5.9a8 8 0 0 1 2-1.2l.5-2.6zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z';
-const IC={
+// a gombok és az ablakfejlécek nagy, színes ikonjai: data/mmicons.js (MMICONS)
+const IC={...W.MMICONS,
  play:'<svg viewBox="0 0 24 24"><defs><linearGradient id="m3pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset="1" stop-color="#f29a1c"/></linearGradient></defs><path d="M5 3.5v17L20.5 12z" fill="url(#m3pg)" stroke="#4a2d06" stroke-width="1.2" stroke-linejoin="round"/></svg>',
- newg:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M10 2.5l1.6 4.9 4.9 1.6-4.9 1.6L10 15.5l-1.6-4.9L3.5 9l4.9-1.6zM18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9zM18.5 2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>',
- sav:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M3 5a2 2 0 0 1 2-2h11.5L21 7.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path fill="#2a1a08" d="M7 3h8.500v5.500H7zM6.500 12.500h11V21h-11z"/><path d="M12.800 4.300v2.900M9 15.300h6M9 18h6" stroke="#ffd27a" stroke-width="1.500" stroke-linecap="round"/></svg>',
- back:'<svg viewBox="0 0 24 24"><path d="M9.500 5.500L4 11l5.500 5.500M4.800 11H15a5 5 0 0 1 0 10h-3" fill="none" stroke="#f3a531" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- miss:'<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="18" rx="2.2" fill="#f3a531"/><rect x="8.5" y="2" width="7" height="3.6" rx="1.2" fill="#ffd27a" stroke="#2a1a08" stroke-width=".8"/><path d="M7.3 10.2l1.4 1.4 2.3-2.6M7.3 15.7l1.4 1.4 2.3-2.6" stroke="#2a1a08" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 10.5h4M13 16h4" stroke="#2a1a08" stroke-width="1.6" stroke-linecap="round"/></svg>',
- set:'<svg viewBox="0 0 24 24"><path fill="#f3a531" fill-rule="evenodd" d="'+GEAR+'"/></svg>',
  prof:'<svg viewBox="0 0 24 24" fill="none" stroke="#f3a531" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="9.6" r="3.3"/><path d="M5.8 18.4c1.4-2.4 3.6-3.6 6.2-3.6s4.8 1.2 6.2 3.6" stroke-linecap="round"/></svg>',
  share:'<svg viewBox="0 0 24 24"><path d="M8.6 10.7l6.8-3.6M8.6 13.3l6.8 3.6" stroke="#f3a531" stroke-width="1.9"/><circle cx="6.3" cy="12" r="2.9" fill="#f3a531"/><circle cx="17.8" cy="5.8" r="2.9" fill="#f3a531"/><circle cx="17.8" cy="18.2" r="2.9" fill="#f3a531"/></svg>',
  chip:'<svg viewBox="0 0 24 24" fill="none" stroke="#f3a531" stroke-width="1.5"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" fill="#f3a531" stroke="none" opacity=".75"/><path d="M9 3v3.5M12 3v3.5M15 3v3.5M9 17.5V21M12 17.5V21M15 17.5V21M3 9h3.5M3 12h3.5M3 15h3.5M17.5 9H21M17.5 12H21M17.5 15H21" stroke-linecap="round"/></svg>',
@@ -43,7 +38,6 @@ const IC={
  g:'<svg viewBox="0 0 24 24"><path fill="#f3a531" d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg>',
  /* v6.13: apró fúrógép a haladási csíkon, frissítés-nyíl, profil-jelvény */
  rig:'<svg viewBox="0 0 44 22"><rect x="2" y="15" width="24" height="5" rx="2.5" fill="#3a2a1a" stroke="#1a1006"/><circle cx="6" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="14" cy="17.5" r="1.6" fill="#D4A359"/><circle cx="22" cy="17.5" r="1.6" fill="#D4A359"/><rect x="3" y="6" width="25" height="9" rx="2" fill="#a8742c" stroke="#2a1a06"/><rect x="6" y="8" width="7" height="4" rx="1" fill="#ffd27a"/><rect x="9" y="2" width="3" height="5" fill="#5a3a14"/><path d="M28 5.5h4l10 5.5-10 5.5h-4z" fill="#cfcac0" stroke="#2a1a06"/><path d="M32 7.5l2 7M35.5 9l1.2 4" stroke="#6a5a48" stroke-width="1.1"/></svg>',
- ref:'<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 3.5v5.2h-5.2z" fill="currentColor"/></svg>',
  pb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4" fill="#2a1a06"/><path d="M4.5 20.5c1.3-4 4.2-6 7.5-6s6.2 2 7.5 6z" fill="#2a1a06"/></svg>'};
 
 /* stílus: ui/screens/mainmenu.css */
@@ -59,7 +53,7 @@ const ver=()=>'v'+(typeof VER!=='undefined'?VER:'')+(W.NAPP&&NAPP.build?'.'+NAPP
 function html(){const o=data(),sb=SLOTS.act()==='x',up=MM2.upd,b=MMD.btn;
  const B=(sb?b(0,-1,'','SLOTS.go(SLOTS.last())',IC.back,L('Rendes játék','Normal game')):b(0,-1,'',"MM2.open('new')",IC.newg,L('Új játék','New game')))
   +b(0,1,'',"MM2.open('sav')",IC.sav,L('Mentéseim','My saves'))+b(1,-1,'',"MM2.open('mis')",IC.miss,L('Küldetések','Missions'))+b(1,1,'',"showMM('set')",IC.set,L('Beállítások','Settings'))
-  +(W.PLAYBUILD?'':b(2,-1,'m3fu'+(up?' up':''),'upd()',IC.ref,L('Frissítés','Update'),` title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}"`))+b(2,1,'m3fa'+(W.PLAYBUILD?' solo':''),"MM2.open('about')",IC.prof,ABOUT.title());
+  +(W.PLAYBUILD?'':b(2,-1,'m3fu'+(up?' up':''),'upd()',IC.ref,L('Frissítés','Update'),` title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}"`))+b(2,1,'m3fa'+(W.PLAYBUILD?' solo':''),"MM2.open('about')",IC.abo,ABOUT.title());
  return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><div class="m3vig"></div>
 <div class="m3s">
  <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
@@ -105,7 +99,7 @@ const MM2={upd:false,tip:null,cur:null,
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
-  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.prof,ABOUT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.abo,ABOUT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  // törlés: az első koppintás rákérdez, a második töröl
  ask(k){dl=k;MM2.open('sav')},
  del(k){dl=null;SLOTS.del(k);MM2.open('sav')},

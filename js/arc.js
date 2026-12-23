@@ -95,6 +95,8 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   // ha az irány nem ismert (pl. betöltés után), az első elmozdulás adja; nagy ugrásnál (gyorsított futás) is az elmozdulás iránya
   if(!ARC.hk||m>=6){ARC.hv=[dx/m,dy/m];ARC.hk=1;return}
   const a=1-Math.exp(-m/2.2),h=ARC.hv,nx=h[0]*(1-a)+dx/m*a,ny=h[1]*(1-a)+dy/m*a,l=Math.hypot(nx,ny)||1;ARC.hv=[nx/l,ny/l]},
+ // v7.39: a kijelzett irány – kanyar közben végig az új irány (a lépcsős ív pillanatnyi szakasza ide-oda váltana), különben st
+ shown(st){const p=ARC.pl;return p&&st!=='idle'&&st!=='H'?p.next||p.tgt:st},
  // a kirajzoláshoz: ha a gép ívben halad, a test szöge és tájolása; egyenes szakaszon null (a régi tájolás él)
  hd(){const h=ARC.hv;if(!h||typeof S==='undefined'||!S||(S.depth<=MINDEPTH&&!ARC.pl)||(W.NET&&NET.falling))return null;if(Math.abs(h[0]*h[1])<.02)return null;
   return h[0]>=0?{ang:Math.atan2(h[1],h[0]),fc:1}:{ang:Math.atan2(-h[1],-h[0]),fc:-1}}};
