@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.45 – egyenes zuhanás és igazi acél fúrófej
+- **A gép egyenesen esik és egyenesen fúr.** Nem csúszik át oldalra egy régi kanyarba: a saját aknája aljáig zuhan, és onnan egyenesen fúr tovább. A távolságszámláló nem ugrik vissza.
+- **Nyugodtabb zuhanás:** eltűnt a nagy távolságtábla és a villogó piros sáv. A hátralévő métert a műszerfal számlálója, a sebességet egy kis szám mutatja; piros figyelmeztetés csak akkor jön, ha tényleg fékezned kell.
+- **Új, 3D-s fúrófej a főmenüben:** csiszolt acél csigamenet, keményfém lapkák, szálcsiszolt bronz fej és izzó hegy.
+
 ## v7.44 – takarítás
 - Kikerült egy régi figyelmeztető sáv, amelyet a kezelőpanel eltakart. A veszélyeket továbbra is a fejléc állapotgombja és riasztáslistája mutatja.
 - Kikerült az app építéséből egy nem használt ikonkészítő csomag, így megszűntek a biztonsági figyelmeztetései.

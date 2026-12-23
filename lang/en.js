@@ -1150,9 +1150,9 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "HASZNÁLATBAN":"IN USE",
 "{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.":"{i:brake} Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.",
 "{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.",
-"{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).":"{i:down} The brake struts let go – the machine is falling again (switch the FALL BRAKE ON to stop).",
-"{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.":"{i:warn} Free fall! The automatic brake assist slows down near the floor; switch the FALL BRAKE ON to stop the machine completely in the shaft.",
-"{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.":"{i:warn} FREE FALL! Switch the FALL BRAKE ON – the struts stop the machine and lock it in the shaft.",
+"{i:down} A karok elengedtek – a gép újra zuhan.":"{i:down} The arms let go – the machine is falling again.",
+"{i:down} Szabadesés – a gép az akna alján magától fékez.":"{i:down} Free fall – the machine brakes by itself at the shaft bottom.",
+"{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET!":"{i:warn} FREE FALL! Switch the FALL BRAKE ON!",
 "{i:starF} Csillag a GitHubon":"{i:starF} Star on GitHub",
 "{i:clip} Beillesztés":"{i:clip} Paste",
 "Az előadás csak álló gépnél indul.":"The lecture only starts while the machine is standing still.",
@@ -1481,7 +1481,6 @@ W.I18N_LONG=W.I18N_LONG.concat([[/\{i:moon\} Éjszaka a napelemek nem termelnek 
 "{i:pause} Távollét alatt a fúrási terhelés (WOB) automata volt – a kézi beállításod most újra él.":"{i:pause} While you were away the weight on bit (WOB) was automatic – your manual setting is active again."
 ,"{i:piston} A hidraulikus karok éppen kitolják a gépet…":"{i:piston} The hydraulic arms are pushing the machine out…"
 ,"{i:camera} Közeli kamera fúráskor (nehéz fúrásnál, akadály előtt magától távolít)":"{i:camera} Close camera while drilling (zooms out by itself on hard rock and before obstacles)"
-,"a gödör aljáig":"to the bottom"
 ,"Bezárás":"Close","Felfedezve":"Discovered","Geológiai háttér":"Geological background","Ismeretlen mélység":"Unknown depth"
 ,"Felfedezések":"Discoveries","Felfedezések a Föld metszetén":"Discoveries on the Earth cross-section","Rétegmetszet":"Layer section"
 ,"Mérföldkő":"Milestone","Legenda & irodalom":"Legend & literature","Relikvia":"Relic"

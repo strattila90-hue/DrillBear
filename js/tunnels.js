@@ -10,8 +10,8 @@ const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=
     gépvesztésnél a fékasszisztens a hűvös fékkel számolt, a fék a zuhanás végére a legkisebb hatásfokra hevült */
  VDN=20,DN_K=.5,DN_P=4,DN_LAG=.4,EMIN=.4;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const FALL_TAG_DX=34,FALL_TAG_DY=40,FALL_YEL_M=50,FALL_RED_M=20; // v5.99: a „[down] X m” kiírás helye a gép közepéhez képest (px) és színhatárai (m)
-const LT=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
+const FALL_V_X=8,FALL_V_Y=30; // v7.45: a zuhanási sebesség kis kijelzésének helye a játéktérben (px)
+const say=(t)=>{msg(t,true);if(W.FEEL&&FEEL.now)FEEL.now(t);else if(typeof toast==='function')toast(t)}; // zuhanáskor az üzenet azonnal kint van, nem áll sorba
 // a szakasz mentén egy irányban megtehető út a (cx,cd) pontból (-1: a pont nincs a szakasz kapszulájában) – NET.reach belső lépése
 const rch=(g,cx,cd,dx,dd,PD)=>{if(!NET.hit(g,cx,cd,PD))return -1;
  if(g[0]===g[2]){const lo=Math.min(g[1],g[3]),hi=Math.max(g[1],g[3]);return dd>0?hi-cd:dd<0?cd-lo:(dx>0?g[0]+HW-cx:cx-(g[0]-HW))}
@@ -93,7 +93,9 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;NET.dn=q!=='cave'&&S.st==='D'&&NET.bkIn>=.9&&!rel;/* v7.32: csak az INDULÁSKOR már behúzott fék jelent lassított leereszkedést; a zuhanás közben behúzott fék LE állásban is megállítja és rögzíti a gépet */S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
   if(q==='cave'){msg(W.CAVG&&CAVG.wet(S.x,S.depth)?'{i:drop} A gép a tóba merül – lassan süllyed a fenékre.':'{i:cave} A barlangban nincs alatta talaj – a gép a barlang aljára zuhan! A ZUHANÓFÉK itt is fékez.');if(!(W.CAVG&&CAVG.wet(S.x,S.depth))&&W.alarm3)alarm3();return}
   if(NET.dnB(false)){msg('{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.');return}
-  msg(rel?'{i:down} A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
+  say(rel?'{i:down} A karok elengedtek – a gép újra zuhan.':S.set.abk?'{i:down} Szabadesés – a gép az akna alján magától fékez.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET!');if(W.alarm3)alarm3()},
+ // v7.45: az automata fék a hátralévő úton a sérülésmentes sebességre tud lassítani (a legrosszabb, felhevült fékkel is) – ilyenkor nincs veszély
+ sure(){if(!S.set||!S.set.abk)return false;const vl=Math.min(6,NET.tol()*.5),v=NET.vz;return v<=vl||(v*v-vl*vl)/(2*Math.max(.3,NET.floor(S.x,S.depth)-S.depth))<=Math.max(1,AB*EMIN-G)},
  // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]/[home]: a csörlő a felúton a felszínre húzza, [down]: elengedi
  /* v7.23 (a): lefelé indított zuhanás bekapcsolt fékkel (a barlang levegőjében nem) */
  dn:false,dnB(cav){return !!(NET.dn&&typeof S!=='undefined'&&S&&S.st==='D'&&NET.bkIn>=.9&&!cav)},
@@ -208,18 +210,9 @@ if(W.on){
    if(NET.bkT>1&&Math.random()<V.dt*8){const[a,b]=V.lw(-7.4,1.9);PP.s(pr,'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,0,-1.5,2)}}});
  on('hud',V=>{if(!NET.falling&&NET.bk<.05&&NET.shake<.02)return;const x=V.x,w=V.w;x.save();
   if(NET.falling){x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=1.5;const sp=NET.vz;for(let i=0;i<26;i++){const px=(i*47.3)%w,q=((V.ts*sp*.0012*(.7+i%4*.15)+i*.37)%1),py=V.h*(1-q);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+Math.min(60,6+sp*.8));x.stroke()}
-   // egysoros sáv a játéktér tetején, a HUD-kártyák fölött: sebesség, talajig, zuhanófék és hő
-   const X0=8,W2=w-16,Y0=30,H2=20,dist=Math.max(0,NET.floor(S.x,S.depth)-S.depth),ds=dist>=1e3?(dist/1e3).toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' km':Math.round(dist)+' m';
-   x.fillStyle='rgba(10,8,6,.92)';rr(x,X0,Y0,W2,H2,7);x.fill();x.strokeStyle=Math.sin(V.ts/110)>0?'#ff3b2f':'#7a1a12';x.lineWidth=1.4;x.stroke();
-   x.textBaseline='middle';x.textAlign='left';x.font='bold 11px "Zilla Slab",Georgia,serif';x.fillStyle='#ff6a4a';x.fillText('{i:warn} '+Math.round(NET.vz)+' m/s',X0+7,Y0+H2/2+.5);
-   x.font='10px "Zilla Slab",Georgia,serif';x.fillStyle='#ddd';x.fillText('talajig '+ds,X0+72,Y0+H2/2+.5);
-   x.font='9px "Zilla Slab",Georgia,serif';x.fillStyle='#bfb09a';const bx=X0+W2-182;x.fillText('ZUHANÓFÉK',bx,Y0+H2/2+.5);x.fillText('HŐ',bx+112,Y0+H2/2+.5);
-   x.fillStyle='#2a2118';x.fillRect(bx+54,Y0+7,54,6);x.fillRect(bx+126,Y0+7,48,6);x.fillStyle='#ffb020';x.fillRect(bx+54,Y0+7,54*NET.bk,6);x.fillStyle=NET.bkT>1?'#ff3b2f':'#f0a030';x.fillRect(bx+126,Y0+7,48*Math.min(1,NET.bkT),6);x.textBaseline='alphabetic'
-   /* v5.99: nagy, jól olvasható „[down] 57 m” a gép mellett (a gép a kép közepén áll): 50 m alatt sárga, 20 m alatt pirosan villog */
-   {const fx=V.w/2+FALL_TAG_DX,fy=V.h/2-FALL_TAG_DY,warm=dist<FALL_RED_M?(Math.sin(V.ts/90)>0?'#ff3b2f':'#ffd0c8'):dist<FALL_YEL_M?'#ffc23a':'#f4ecdc';
-    x.font='800 26px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText('{i:down} '+ds).width;
-    x.fillStyle='rgba(10,8,6,.82)';rr(x,fx-8,fy-19,tw+16,52,9);x.fill();x.strokeStyle=warm;x.lineWidth=1.6;x.stroke();x.fillStyle=warm;x.fillText('{i:down} '+ds,fx,fy+1);
-    x.font='700 10px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='#d8c8a8';x.fillText(LT('a gödör aljáig','to the bottom'),fx+2,fy+23);x.textBaseline='alphabetic'}}
+   // v7.45: csak a sebesség, kicsiben és villogás nélkül; a hátralévő métert a műszerfal számlálója mutatja (js/drillui.js), a veszélyt a js/warn.js sávja
+   x.font='700 12px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const tx=Math.round(NET.vz)+' m/s',tw=x.measureText(tx).width;
+   x.fillStyle='rgba(10,8,6,.62)';rr(x,FALL_V_X,FALL_V_Y,tw+16,22,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FALL_V_X+8,FALL_V_Y+11.5);x.textBaseline='alphabetic'}
   if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }

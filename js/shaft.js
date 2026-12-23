@@ -7,8 +7,10 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('shaft');
 const SH={sw:0,sv:0,t:0,cl:0,
- // a gép alatti függőleges akna tengelye (x), ha van
- axis(){if(!W.NET||typeof S==='undefined')return null;let ax=null;NET.each(S.x,S.depth,g=>{if(g[0]===g[2]&&NET.hit(g,S.x,S.depth,0)){ax=g[0];return true}return false});return ax},
+ /* a gépet vezető függőleges akna tengelye (x), ha van: a legközelebbi, legalább MIN_M hosszú. v7.45: a kanyarok lépcsős ívének rövid darabjai nem
+    számítanak – a gép egyenesen esik az akna aljáig, és ott egyenesen fúr tovább (korábban a régi kanyart követve oldalra csúszott) */
+ MIN_M:4.4,ax:null,ad:0,near(g){if(g[0]===g[2]&&Math.abs(g[3]-g[1])>=SH.MIN_M&&NET.hit(g,S.x,S.depth,0)){const d=Math.abs(g[0]-S.x);if(d<SH.ad){SH.ad=d;SH.ax=g[0]}}return false},
+ axis(){if(!W.NET||typeof S==='undefined')return null;SH.ax=null;SH.ad=1e9;NET.each(S.x,S.depth,SH.near);return SH.ax},
  step(dt){if(!W.NET||typeof S==='undefined')return;
   const f=NET.falling,sp=f?Math.min(1,NET.vz/30):0;
   if(f){const ax=SH.axis();if(ax!==null)S.x+=(ax-S.x)*Math.min(1,dt*5);

@@ -24,6 +24,8 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
   if(on&&t===FEEL.cur){if(Date.now()-FEEL.st<6000)FEEL.arm(t);return}/* ismételt azonos szöveg legfeljebb 6 s-ig hosszabbít */
   if(on&&Date.now()-FEEL.st<1200){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
   FEEL.show(t)},
+ // azonnal: a kint lévő üzenet helyére lép, nem áll sorba (pl. a zuhanás kezdete)
+ now(t){if(!FEEL.sysOn&&FEEL.mm()){FEEL.pend=t;return}FEEL.show(t)},
  // ha a szöveg nem fér ki egy sorba, végiggördül (nem vág le belőle); a kijelzés ideje a hosszával nő
  RUN:{WAIT_MS:60,MIN:3,PX_MS:16,ADD_MS:2600},
  run(e,t){const R=FEEL.RUN;clearTimeout(FEEL.rn);e.classList.remove('tlong');FEEL.rn=setTimeout(()=>{if(FEEL.cur!==t||!e.style||!e.style.setProperty)return;const d=e.scrollWidth-e.clientWidth;if(!(d>=R.MIN)||(W.NAT&&NAT.reduced&&NAT.reduced()))return;

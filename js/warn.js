@@ -13,7 +13,7 @@ const WRN={cur:null,acc:0,last:'',
  // hő / nyomás: túllépés (0 = a határon belül) és a hátralévő idő (mp) a páncél felmondásáig
  heat(){if(typeof S==='undefined'||!(S.depth>0))return null;let c,h;try{c=calc();h=H[S.u.h]}catch(e){return null}if(!c||!h)return null;
   const r=Math.max(c.Tm/h[1],c.P/h[2])-1;if(!(r>0)||S.st==='idle')return null;/* állva a páncél nem fogy */const rate=.02+r*.2,ttl=Math.max(0,(+S.hp||0)/(rate*WRN.k()));return{r,rate,ttl,hot:c.Tm/h[1]>=c.P/h[2]}},
- fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.lv>0)/* v7.30: csak teljesen KI fékkel (részben húzott karnál sem) */)return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75)return null;return{v,lv,dead:v>=lv}},
+ fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.lv>0)/* v7.30: csak teljesen KI fékkel (részben húzott karnál sem) */)return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75||N.sure&&N.sure())return null;/* v7.45: ha az automata fék biztosan megállítja, nincs mitől félni */return{v,lv,dead:v>=lv}},
  fuel(){if(typeof S==='undefined'||!(S.depth>0)||S.st==='H'||(S.set&&S.set.auto)||(W.WIN&&WIN.on&&WIN.on()))return null;let need=0;try{need=calc().need}catch(e){return null}
   if(!(need>0)||S.fuel>need*1.25)return null;return{need,fu:+S.fuel||0,short:S.fuel<need}},
  // a játék gyorsított ideje (sim(): a fúrás S.set.sc-szeres, a menet legfeljebb 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben

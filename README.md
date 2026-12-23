@@ -32,6 +32,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.45 – straight falls and a real steel drill
+- **The machine falls and drills straight.** It no longer slides sideways into an old bend: it drops to the bottom of its own shaft and drills straight on from there. The distance counter never jumps back.
+- **A calmer fall:** the big distance plate and the flashing red strip are gone. The dashboard counter shows the metres left, a small figure shows the speed, and red warnings appear only when you really have to brake.
+- **New 3D drill head in the main menu:** polished steel auger, carbide cutters, brushed bronze head and a glowing tip.
+
 ## What's new in v7.44 – housekeeping
 - Removed an old warning strip that sat hidden behind the control panel. All hazards still show in the header's status button and its alarm list.
 - Removed an unused icon tool from the app build, which clears its security warnings.
