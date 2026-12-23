@@ -1,5 +1,5 @@
 'use strict';
-/* v7.30 (Straszi): a gép remegése helyett lassú ringás; a legénység megvárása indításkor. */
+/* v7.30 (tulajdonos): a gép remegése helyett lassú ringás; a legénység megvárása indításkor. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 const run=(H,s,on)=>{for(let i=0;i<Math.round(s*60);i++)H.step(1/60,on)};

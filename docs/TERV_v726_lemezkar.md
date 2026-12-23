@@ -1,7 +1,7 @@
 # v7.26 terv – multifunkciós lemezkar (vedersor-lánccal maró, toló és fékező oldallemez)
 
-Állapot: **jóváhagyva (2026-12-21), a négy kérdésre „igen”, az 11. pont feltételeivel.** Sorrend: előbb a zuhanáskori 30 fps-es tartalék javítása (v7.25.2 F1, külön jelentés), utána a lemezkar 2. lépése (tiszta fizika és tesztek). Merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
-Alap: Straszi jóváhagyott látványterve (2026-12-21) – a gép mindkét oldalán, a test teljes hosszában futó lemezkar, a külső élén vedersor-lánccal.
+Állapot: **jóváhagyva (2026-12-21), a négy kérdésre „igen”, az 11. pont feltételeivel.** Sorrend: előbb a zuhanáskori 30 fps-es tartalék javítása (v7.25.2 F1, külön jelentés), utána a lemezkar 2. lépése (tiszta fizika és tesztek). Merge és élesítés csak sikeres telefonos próba és tulajdonos kifejezett jóváhagyása után.
+Alap: tulajdonos jóváhagyott látványterve (2026-12-21) – a gép mindkét oldalán, a test teljes hosszában futó lemezkar, a külső élén vedersor-lánccal.
 Kiváltja: a v7.24 C oldalmaró lapátot (kis marótárcsa és támasztótalp, előre kiszámolt kimart sáv).
 
 ---

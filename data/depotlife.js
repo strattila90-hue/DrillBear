@@ -1,4 +1,4 @@
-/* DrillUp – a depó élete: munkások, targonca, kutya útvonalai (Straszi: „lebegő emberek, épületen átsétálók, targonca nem tudni hol megy”).
+/* DrillUp – a depó élete: munkások, targonca, kutya útvonalai (tulajdonos: „lebegő emberek, épületen átsétálók, targonca nem tudni hol megy”).
    Méterben, a depó telkén (HDEP: x jobbra-le, y balra-le); a szakaszok tengelyirányúak (a figurák négy átlós irányba tudnak nézni).
    Szabály: a mozdulatlan épületek egyetlen sütött képen vannak, a mozgók e fölé rajzolódnak – ezért az út se épületen ne menjen át,
    se olyan helyen, amit egy előtte álló épület a képen eltakarna. A tests/v732life.js ezt minden útvonalra ellenőrzi.

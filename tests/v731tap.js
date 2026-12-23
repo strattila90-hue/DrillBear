@@ -1,5 +1,5 @@
 'use strict';
-/* v7.31 (Straszi): csapolás az öntödében – ciklus, Newton-hűlés, kéreg, salak, szintek, szikrák és füst (core/physics/tapping.js, data/tapping.js). */
+/* v7.31 (tulajdonos): csapolás az öntödében – ciklus, Newton-hűlés, kéreg, salak, szintek, szikrák és füst (core/physics/tapping.js, data/tapping.js). */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 const noGC=(b,w)=>{b=String(b);b=b.slice(b.indexOf('{')).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\}|`|\bfunction\b|\+\s*'|'\s*\+|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+m[0]:''))};

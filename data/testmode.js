@@ -1,4 +1,4 @@
-/* Drill Up – v7.25.2: a Műhely Tesztüzemének adatai (js/testmode.js, js/meltfx.js, core/physics/meltdown.js). Straszi 2026-12-21, docs/TERV_v7252.md.
+/* Drill Up – v7.25.2: a Műhely Tesztüzemének adatai (js/testmode.js, js/meltfx.js, core/physics/meltdown.js). tulajdonos 2026-12-21, docs/TERV_v7252.md.
    Mértékegységek: °C, s, m, m/s, m/s². A töredékek és az elemek helye a gép képének befoglaló téglalapjában, arányszámmal (u: 0 hátul … 1 a fej csúcsa;
    v: 0 a kémény teteje … 1 a lánctalp talpa) – így a valódi géprajz bármely szintjére illeszkedik. */
 (function(W){
@@ -12,7 +12,7 @@ W.TSTDATA=F({
  MELT_T_C:1450,          // az acél olvadáspontja – a kijelzett hő eddig nő tovább
  T_AMB_C:20,
  // fázisok (s a végpont elérése óta): fehér izzás, olvadás, robbanás
- WHITE_S:1.2,BOOM_S:14,   // v7.30 (Straszi): hosszabb, fokozatos olvadás – nem egyszerre roskad a gép
+ WHITE_S:1.2,BOOM_S:14,   // v7.30 (tulajdonos): hosszabb, fokozatos olvadás – nem egyszerre roskad a gép
  COOL_TAU_S:6,           // a robbanás után a darabok és a tócsa kihűlése (időállandó)
  // elemek olvadása: [kulcs, kezdés (s, az olvadás kezdetétől), időtartam (s), legnagyobb roskadás (0…1)]
  // a fej a legvékonyabb és a legforróbb: elsőként csöppen le; a lánctalp a legtömörebb: utoljára ereszkedik meg

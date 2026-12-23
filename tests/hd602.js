@@ -29,7 +29,7 @@ t('depó: a teljes szerelvény (mozdony + legfeljebb 5 kocsi) itthon a telken á
  for(const lv of[0,2,4,6]){const{sb}=paint({du_theme:'hd2d'},2,360,300,lv),D=sb.THEMEDATA.HDEP,N=Math.min(5,3+lv),WL=Math.min(D.WAG_L,(D.PH-D.HOME_Y-D.LOCO_L-.5)/N);
   ok(D.HOME_Y>=0&&D.HOME_Y+D.LOCO_L+N*WL<=D.PH,'a szerelvény a telken '+lv);ok(WL>=4,'a kocsi nem zsugorodik el '+lv);
   const hs=sb.DX.hits;ok(hs.length>0);for(const h of hs)if(h.z===2)ok(h.x>=-1&&h.x+h.w<=360+1,'jelvény a vásznon '+h.k+' '+h.x)}});
-t('v7.32: a dioráma képén nincs felirat, tábla, jelvény (Straszi: túl sokat takart)',()=>{const s=rd('js/hd2ddepot.js');
+t('v7.32: a dioráma képén nincs felirat, tábla, jelvény (tulajdonos: túl sokat takart)',()=>{const s=rd('js/hd2ddepot.js');
  ok(!/fillText|function sign|function badge/.test(s))});
 t('B) depó éjjel-nappal: holdfényes szorzó-szín, meleg nappali tónus, lámpa-fényfolt és ablakfény – érvényes, korlátos értékek',()=>{const g=boot(),D=g.sb.THEMEDATA.HDEP,HEX=/^#[0-9a-f]{6}$/i;
  ok(HEX.test(D.NIGHT_MUL)&&HEX.test(D.DAY)&&HEX.test(D.NIGHT));for(const k of['NIGHT_A','DAY_A','POOL_A','WGLOW_A'])ok(D[k]>=0&&D[k]<=1,k);ok(D.POOL_R>0&&D.POOL_R<20&&D.WGLOW_R>0&&D.WGLOW_R<5)});

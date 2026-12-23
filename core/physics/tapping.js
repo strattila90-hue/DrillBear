@@ -1,4 +1,4 @@
-/* core/physics/tapping.js – v7.31: csapolás az öntödében (Straszi). CLAUDE.md 2.1, 3.
+/* core/physics/tapping.js – v7.31: csapolás az öntödében (tulajdonos). CLAUDE.md 2.1, 3.
    Tiszta, determinisztikus, allokációmentes: nincs DOM, vászon, hang vagy játékállapot. Idő s, hossz m, sebesség m/s, hő °C.
    Az állapot a játékidőből (t) számolódik, nem lépésenként: háttérből visszatérve sem ugrik, és nincs felzárkóztatás.
    Ciklus (TAPDATA.PH_S): 0 nyitás – a csapolónyílást kifúrják, a vége felé megindul a fém

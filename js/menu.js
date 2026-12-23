@@ -39,6 +39,6 @@ const MNU={
   if(MNU.cur>=tabs.length)MNU.cur=0;const c=MNU.cur;
   const T=tabs.map((t,i)=>i===c?t.replace('role="tab"','role="tab" class="on" aria-selected="true"'):t).join(''),P=secs.map((t,i)=>i===c?t.replace('class="msec"','class="msec on"'):t).join('');
   return`<div class="mset v2"><div class="mhd"><button class="du-btn du-btn--secondary mbk" onclick="showMM()" aria-label="${L('Vissza','Back')}">{i:left}</button><b>${L('Beállítások','Settings')}</b><small>v${typeof VER!=='undefined'?VER:''}</small></div>`+
-   `<div class="mbd"><nav class="mtabs" role="tablist">${T}</nav><div class="msc">${P}<div class="mfoot">Drill Up</div></div></div></div>`}catch(e){return raw}}};
+   `<div class="mbd"><nav class="mtabs" role="tablist">${T}</nav><div class="msc">${P}<div class="mfoot">DrillBear™</div></div></div></div>`}catch(e){return raw}}};
 W.MNU=MNU;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,6 +1,6 @@
 # TERV – „Zuhanás 120” kör (csak terv, kód nélkül)
 
-Állapot: kapuőri jóváhagyásra és Straszi döntésére vár. Kód csak ezek után készül, lépésenként. Minden lépés után telefonos mérés jön, és a következő lépés csak akkor indul, ha a mérés igazolta az előzőt.
+Állapot: kapuőri jóváhagyásra és tulajdonos döntésére vár. Kód csak ezek után készül, lépésenként. Minden lépés után telefonos mérés jön, és a következő lépés csak akkor indul, ha a mérés igazolta az előzőt.
 
 ## 0. Kiinduló mérés (APK #141, 120 Hz-es kijelző, zuhanás közben)
 
@@ -54,7 +54,7 @@ Zuhanás közben a kamera gyorsan halad függőlegesen. Ilyenkor a darabkészlet
 - `glow` – az izzó repedések ki;
 - `deco` – a B-készlet, a `HSLAB.cut`, az `ORB.c2d` és a `HGND.decor` ki.
 
-A javítás az 1b-ben csak a mért sorrend szerint készül (álló szabály: „a javítás csak a mérés után, a megtalált rétegre szabva”). Ha Straszi úgy dönt, az 1a külön APK nélkül az 1b-vel egy körben is mehet. Ekkor viszont az 1b sorrendje feltételezés marad.
+A javítás az 1b-ben csak a mért sorrend szerint készül (álló szabály: „a javítás csak a mérés után, a megtalált rétegre szabva”). Ha tulajdonos úgy dönt, az 1a külön APK nélkül az 1b-vel egy körben is mehet. Ekkor viszont az 1b sorrendje feltételezés marad.
 
 **1b – átköltöztetés** (a mért sorrendben):
 
@@ -147,7 +147,7 @@ A mai út a 2D világpufferből kicsinyít, és előtte egy 1 képpontos `drawIm
 - Két sáv-elem (felső és alsó) CSS `backdrop-filter: blur(...)` és `mask-image: linear-gradient(...)` beállítással.
   - A homály mindent lát alatta: Pixi, 2D és effekt-vászon. A böngésző összeállítója végzi; nincs JS, nincs visszaolvasás, nincs kicsinyítő vászon.
   - A sávok magassága és a gép körüli védett zóna (`TILT_SAFE_M`, `TILT_Q` lépcső) a mostani képlettel számolódik. Képkockánként csak a CSS-változók frissülnek, és csak `TILT_Q` lépcsőnként (ritkán).
-- **Tartalék:** ha a `backdrop-filter` nem támogatott vagy a mérés szerint drága, a homály csak a Pixi-kőzetre kerül (Pixi `BlurFilter` a sávokban, csökkentett felbontáson). A járatok és a gép ilyenkor élesek maradnak – ez kis képi eltérés, Straszi döntése.
+- **Tartalék:** ha a `backdrop-filter` nem támogatott vagy a mérés szerint drága, a homály csak a Pixi-kőzetre kerül (Pixi `BlurFilter` a sávokban, csökkentett felbontáson). A járatok és a gép ilyenkor élesek maradnak – ez kis képi eltérés, tulajdonos döntése.
 - Composite módban (tartalék) a mai út változatlan, de az 1 képpontos várakozás kikerül, ha a mérés szerint nem kell.
 
 **Érintett fájlok:** `js/hd2dfx.js`, `index.html` (két elem és CSS), `data/theme.js` (paraméterek), `js/fxguard.js` (az effekt-őr ugyanúgy visszaveheti), tesztek.
@@ -207,7 +207,7 @@ A 4. lépés független az 1–3. lépéstől. A vizsgálat bármikor futhat; ha
 3. **2+3** – overlay + makett-homály CSS-sel (egy build, külön (e) szakaszok) → APK → mérés + képi összevetés → kapuőr.
 4. **4** – 1×-es vizsgálat (harness) → jelentés → javítás külön jóváhagyással → APK → mérés.
 
-Merge és élesítés minden esetben csak Straszi kifejezett jóváhagyásával, sikeres telefonos próba után.
+Merge és élesítés minden esetben csak tulajdonos kifejezett jóváhagyásával, sikeres telefonos próba után.
 
 Álló szabályok változatlanul:
 

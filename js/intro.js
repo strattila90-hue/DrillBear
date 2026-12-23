@@ -46,7 +46,7 @@ const INTRO={on:false,t0:0,last:0,cv:null,el:null,snd:{},
   // fúrási vonal a felszíntől a magig
   const L=cl((t-1.5)/3.5,0,1);x.strokeStyle='#ffd27a';x.lineWidth=3;x.setLineDash([6,5]);x.beginPath();x.moveTo(cx,cy-R);x.lineTo(cx,cy-R+R*L);x.stroke();x.setLineDash([]);
   x.fillStyle='#ffd27a';x.beginPath();x.arc(cx,cy-R+R*L,5,0,7);x.fill();x.restore();
-  x.textAlign='center';x.fillStyle='#f3d48a';x.font=`bold ${Math.round(Math.min(w,h)*.075)}px "Zilla Slab",Georgia,serif`;x.globalAlpha=cl(Math.min(t/1.2,(5.2-t)/.7),0,1);x.fillText('DRILLUP',cx,h*.12);x.font=`${Math.round(Math.min(w,h)*.032)}px "Zilla Slab",Georgia,serif`;x.fillStyle='#e8dcc4';x.fillText('CORE QUEST · 6371 km',cx,h*.12+Math.min(w,h)*.05);x.globalAlpha=1;x.textAlign='left';
+  x.textAlign='center';x.fillStyle='#f3d48a';x.font=`bold ${Math.round(Math.min(w,h)*.075)}px "Zilla Slab",Georgia,serif`;x.globalAlpha=cl(Math.min(t/1.2,(5.2-t)/.7),0,1);x.fillText('DRILLBEAR™',cx,h*.12);x.font=`${Math.round(Math.min(w,h)*.032)}px "Zilla Slab",Georgia,serif`;x.fillStyle='#e8dcc4';x.fillText('CORE QUEST · 6371 km',cx,h*.12+Math.min(w,h)*.05);x.globalAlpha=1;x.textAlign='left';
   INTRO.once('s1',()=>{if(typeof beep==='function')beep(220,.6,.04,'sine')})},
  // ---- 2–4) a bázison: séta, beszállás, indítás, felállás ----
  s2(x,w,h,t){const K=Math.min(w/16,h/12,30),gy=h*.64,mx=w*.5+K*6.6,day=cl((t-6)/10,0,1);/* a gép középen, álló telefonon is nagy */

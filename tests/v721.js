@@ -1,5 +1,5 @@
 'use strict';
-/* v7.21 (docs/TERV_v721_domb_darabok.md, kapuőri jóváhagyás Straszi döntéseivel):
+/* v7.21 (docs/TERV_v721_domb_darabok.md, kapuőri jóváhagyás tulajdonos döntéseivel):
    P1 – a domb-kapu a mélységet is nézi: a bázistól 330 m-nél távolabb, mélyben (a domb teljesen a kép fölött) sík rajz, így a sütött
    darabok (A/B), a TCH és a vágás nélküli réteg-rajz ott is fut; a felszín közelében, dombon semmi nem változik.
    P2 – HAZA a vulkánnál, (a) változat: a vulkán túloldaláról megfelelő páncél és fúrófej nélkül a HAZA nem indul, HU/EN üzenetet ad

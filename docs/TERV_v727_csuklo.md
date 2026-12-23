@@ -90,7 +90,7 @@ A tulajdonos 2026-12-22-én a mozgó prototípusok közül a csuklós gépet vá
 
 ## 2. lépés – bekötés (v7.27), a terv véglegesített eltérései
 
-- **B döntés visszavonva (Straszi, 2026-12-22):** a dörzspajzs **nem kopik**, és **nincs Műhely-csere**. A kopásfüggvény és a `WEAR_*` adatok törölve; `ARTDATA.SH_NOWEAR = 1`.
+- **B döntés visszavonva (tulajdonos, 2026-12-22):** a dörzspajzs **nem kopik**, és **nincs Műhely-csere**. A kopásfüggvény és a `WEAR_*` adatok törölve; `ARTDATA.SH_NOWEAR = 1`.
 - **A döntés:** minden rácsos forduló R9 — `GRIDDATA.R_TIGHT_M = 9`, állóhelyből is (4,5 m-en a csuklószög ~107° lenne).
 - **C döntés:** a megvett lemezkar-szint (`S.pdl`) a dörzspajzsé; a szintek nevei „… dörzspajzs” / „… friction shield”.
 - **Pajzs:** 5,8 m hosszú, középpontja 3,6 m-re az orr mögött (a csuklóig ér), legfeljebb 0,6 m-rel a test éle túl; `SH_MARGIN_M = 0,25`.

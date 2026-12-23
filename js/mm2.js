@@ -76,7 +76,8 @@ function html(){if(W.LATCH)LATCH.reset();const o=data(),sb=SLOTS.act()==='x',N=1
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Műhelyben) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b><span class="m3wm">${L('Fejlesztő: Strasszer Attila · © 2026','Developer: Strasszer Attila · © 2026')}</span></div></div>
+   <button class="du-btn du-btn--secondary du-btn--compact m3fb m3fa pr" onclick="MM2.open('about')">${IC.prof}<span>${ABOUT.title()}</span></button>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span></div></div>
  </div>
 </div>
 <div id="m3w"></div></div>`}
@@ -99,7 +100,7 @@ function profile(){const o=data(),ss=W.ST&&ST.ss?g(()=>ST.ss(),{}):{},pt=+ss.pt|
  <div class="m3sg"><div><small>${L('Rekord','Record')}</small><b>${dist(o.mx)}</b></div><div><small>${L('Út a magig','Way to the core')}</small><b>${pct(o.core)}</b></div>
   <div><small>${L('Összes fúrás','Total drilled')}</small><b>${dist(+ss.dm||0)}</b></div><div><small>${L('Összes bevétel','Total income')}</small><b>${money(+ss.ce||0)}</b></div>
   <div><small>${L('Hazatérések','Returns home')}</small><b>${num(+ss.tr||0)}</b></div><div><small>${L('Játékidő','Play time')}</small><b>${hh} ${L('ó','h')} ${mm} ${L('p','min')}</b></div></div>
- <div class="m3ln"><button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a><button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillUp','_blank','noopener')">{i:starF} GitHub</button></div>`}
+ <div class="m3ln"><button class="du-btn du-btn--secondary m3k pr" onclick="upd()">{i:refresh} ${L('Frissítés','Update')}</button>${inst}<a class="m3k" href="privacy.html" target="_blank" rel="noopener">{i:lock} ${L('Adatvédelem','Privacy')}</a><button class="du-btn du-btn--secondary m3k pr" onclick="window.open('https://github.com/strattila90-hue/DrillBear','_blank','noopener')">{i:starF} GitHub</button></div>`}
 function confirmNew(){return`<p>${L('Az új játék külön helyre kerül. A mostani játékod megmarad, a Mentéseim alatt bármikor folytathatod.','The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.')}</p>
  <div class="m3ac"><button class="du-btn du-btn--secondary m3k pr" onclick="MM2.close()">${L('Mégse','Cancel')}</button><button class="du-btn du-btn--primary m3k gd pr" onclick="SLOTS.go(SLOTS.free())">${L('Új játék','New game')}</button></div>`}
 
@@ -107,7 +108,7 @@ const MM2={upd:false,tip:null,cur:null,
  on(){try{const m=document.querySelector('#mm');return!!(m&&m.classList&&m.classList.contains('v3'))}catch(e){return false}},
  html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
- after(){try{const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});MM2.chk()}catch(e){}},
+ after(){try{const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
  // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px)
  fitAll(){MM2.fit('m3d1');MM2.fit('m3d2');for(const e of document.querySelectorAll('#mm .m3b span,#mm .m3fb span,#mm .m3go .t,#mm .m3go .s,#mm .m3hd,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
  fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}},
@@ -120,7 +121,7 @@ const MM2={upd:false,tip:null,cur:null,
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
-  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.prof,ABOUT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  // törlés: az első koppintás rákérdez, a második töröl
  ask(k){dl=k;MM2.open('sav')},
  del(k){dl=null;SLOTS.del(k);MM2.open('sav')},

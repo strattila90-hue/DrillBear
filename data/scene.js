@@ -11,7 +11,7 @@ W.SCNDATA=F({
  PANEL:'panel_frame.webp',PANEL_SLICE:320,// a 9-szeletes keret sarka (kép-px): a díszes sarokelemek teljesen beleférnek
  // ---- műhely (méter; a kép a GBASE sütési sávját tölti ki: X0 .. X0+W, alja a talajszinten) ----
  WS:F({X0:-47,W:24,H:24*944/2048,
-  SIGN:F([.2056,.4574,.5017,.5524]),// az üres fatábla a képen (bal, felső, jobb, alsó; a kép arányában) -> a „DRILL UP MŰHELY” felirat
+  SIGN:F([.2056,.4574,.5017,.5524]),// az üres fatábla a képen (bal, felső, jobb, alsó; a kép arányában) -> a „DRILLBEAR™ MŰHELY” felirat
   WIN:F([.1811,.2954,.4093,.5262]),WIN_Y:.7643,// a négy ablak közepe (vízszintesen a kép arányában; függőlegesen felülről)
   LAMP:F([.768,.387])}),// a sárgaréz lámpa az ajtó fölött
  // ---- égbolt: a bányasziluett a közeli hegy-réteg (HSKY 'mt', index 1) helyén, ugyanazzal a tint-erősítéssel (átlag-világosság .445) ----

@@ -1,11 +1,12 @@
-DrillUp Core Quest – Licence (proprietary, all rights reserved)
+DrillBear™ – Licence (proprietary, all rights reserved)
 
-Copyright (c) 2026 Strasszer Attila. Minden jog fenntartva / All rights reserved.
+Copyright (c) 2026 MedveApp Studio™. Minden jog fenntartva / All rights reserved.
 
 ENGLISH
 
 1. Permitted without asking:
-   - playing the game (web version and the official APK), and
+   - playing the game (web version and the official APK),
+   - publishing pictures and videos of the game, and
    - viewing the source code in this repository.
 
 2. Written permission from the copyright holder is required for:
@@ -13,14 +14,18 @@ ENGLISH
    - distributing modified versions,
    - any commercial use, and
    - removing or altering the developer watermark
-     ("Fejlesztő: Strasszer Attila · © 2026" / "Developer: Strasszer Attila · © 2026").
+     ("Fejlesztő: MedveApp Studio™ · © 2026" / "Developer: MedveApp Studio™ · © 2026").
 
 3. Earlier releases: versions published before v7.23 were released under the
    MIT License and remain available under those terms. This licence applies
    from v7.23 onward.
 
 4. Third-party components keep their own licences; see THIRD_PARTY.md
-   (PixiJS is used under the MIT License).
+   (full texts: licenses.txt).
+
+5. DrillBear™ and MedveApp Studio™ are names used by the developer; neither is a
+   registered trademark. Contact: MedveApp Studio™, 2900 Komárom, Hungary,
+   medveapp90@gmail.com
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -29,7 +34,8 @@ LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
 MAGYAR
 
 1. Engedély nélkül szabad:
-   - a játékkal játszani (webes változat és a hivatalos APK), és
+   - a játékkal játszani (webes változat és a hivatalos APK),
+   - képet és videót közölni a játékról, és
    - a tárolóban lévő forráskódot megtekinteni.
 
 2. A szerzői jog tulajdonosának írásos engedélye kell:
@@ -37,14 +43,18 @@ MAGYAR
    - módosított változat terjesztéséhez,
    - bármilyen kereskedelmi felhasználáshoz, és
    - a fejlesztői vízjel eltávolításához vagy megváltoztatásához
-     („Fejlesztő: Strasszer Attila · © 2026” / „Developer: Strasszer Attila · © 2026”).
+     („Fejlesztő: MedveApp Studio™ · © 2026” / „Developer: MedveApp Studio™ · © 2026”).
 
 3. Korábbi kiadások: a v7.23 előtt megjelent változatok MIT licenc alatt jelentek
    meg, és azok feltételei szerint továbbra is elérhetők. Ez a licenc a v7.23-tól
    érvényes.
 
 4. A harmadik féltől származó összetevők saját licencük alatt maradnak; lásd
-   THIRD_PARTY.md (a PixiJS MIT licenc alatt).
+   THIRD_PARTY.md (teljes szövegek: licenses.txt).
+
+5. A DrillBear™ és a MedveApp Studio™ a fejlesztő által használt név; egyik sem
+   bejegyzett védjegy. Kapcsolat: MedveApp Studio™, 2900 Komárom,
+   medveapp90@gmail.com
 
 A SZOFTVERT „ADOTT ÁLLAPOTÁBAN” ADJUK, MINDENNEMŰ KIFEJEZETT VAGY VÉLELMEZETT
 JÓTÁLLÁS NÉLKÜL. A SZERZŐ SEMMILYEN ESETBEN NEM FELEL A SZOFTVER HASZNÁLATÁBÓL

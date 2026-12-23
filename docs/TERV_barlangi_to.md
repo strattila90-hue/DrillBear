@@ -92,7 +92,7 @@ Mindegyik pont a meglévő rétegekben marad (`js/cavegrav.js`, `js/tunnels.js`,
 - A földet érés helye a barlang feneke, ha a gép a barlangban esett.
 
 **J3 – a barlang fenekéről le lehet fúrni (L3, L5, L6)**
-- **Kész (v7.19, sw v239), Straszi jóváhagyásával (2026-12-20).** Teszt: Z117.
+- **Kész (v7.19, sw v239), tulajdonos jóváhagyásával (2026-12-20).** Teszt: Z117.
 - A `settle()` nem húzza vissza a gépet, ha a játékos lefelé fúr (`S.st === 'D'`), vagy ha íves forduló fut (`ARC.pl`), ugyanúgy, ahogy a meglévő `NET.settle()` sem húz íven. A fenék alá érve a gép a saját járatában fúr tovább.
 - Ezzel megszűnik a 2.1. pont hurka és az apró járatdarabok írása is.
 - **Tulajdonosi döntés (2026-12-20):** igen, a barlang fenekéről le lehessen fúrni.

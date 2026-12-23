@@ -1,6 +1,6 @@
 # Terv: „Az alkotóról” panel és átnevezés DrillBearre
 
-Állapot: jóváhagyásra vár, kód még nem készült. A két rész egy kiadásban menne ki, mert a tájékoztatókban már az új névnek kell állnia.
+Állapot: jóváhagyva (2026-12-23) az alábbi pontosításokkal. A két rész egy kiadásban menne ki, mert a tájékoztatókban már az új névnek kell állnia.
 
 ## A) „Az alkotóról”
 
@@ -9,7 +9,7 @@
 | Fejezet | Tartalom |
 |---|---|
 | Az alkotó | név, elérhetőség, a SA vízjel, a játék neve és verziója, miért M.E.D.V.E. / B.E.A.R. |
-| Szerzői jog és név | © 2026 Strasszer Attila, minden jog fenntartva; DrillBear™ |
+| Szerzői jog és név | © 2026 MedveApp Studio™, minden jog fenntartva; DrillBear™ |
 | Felhasználási feltételek | mit szabad (játszani, videózni, képet közölni) és mit nem (másolni, módosítva terjeszteni, eladni); a LICENSE rövid változata |
 | Adatvédelem | rövid összefoglaló + a teljes `privacy.html` |
 | Felhasznált programok és betűk | lásd lent, a licencek teljes szövegével |
@@ -20,7 +20,7 @@
 **Amit közben ki kell javítani (a felmérésben találtam):**
 1. Az adatvédelmi oldal azt írja, hogy a játék „nem küld adatot sehová”. A játék azonban a Vercelről vagy a GitHubról töltődik, és az Android-app a GitHubon keres frissítést; ilyenkor ezek a szolgáltatók látják az IP-címet. Ezt le kell írni.
 2. A `THIRD_PARTY.md` csak a PixiJS-t sorolja fel. Hiányoznak a betűk (Zilla Slab, IBM Plex Sans, JetBrains Mono, OFL) és az Android-app összetevői (Capacitor és bővítményei, Capgo frissítő). A pontos licencet mindegyiknél a csomag saját licencfájljából veszem át.
-3. A fejlesztő neve eltér: az adatvédelmi oldalon „strattila90”, máshol „Strasszer Attila”. Mindenhol az utóbbi lesz.
+3. A fejlesztő neve eltér: az adatvédelmi oldalon „strattila90”, máshol „MedveApp Studio™”. Mindenhol az utóbbi lesz.
 
 **Amit nem írunk ki:**
 - **®** csak bejegyzett védjegyhez használható; addig ™.
@@ -63,6 +63,8 @@ A szövegek nem helyettesítik az ügyvédi átnézést. Magyar a mérvadó, a t
 ## Sorrend
 1. Átnevezés a kódban és a szövegekben. 2. Az alkotóról panel és a javított tájékoztatók. 3. Képek újragenerálása. 4. Teljes teszt, képek neked, majd külön kérem az élesítést.
 
-## Kérdések
-1. Név és elérhetőség: „Strasszer Attila” és az adatvédelmi oldalon már szereplő e-mail-cím maradjon?
-2. Hogyan készültek a képek (főmenü gépe, relikviák, depó)? Ha mesterséges intelligenciával, melyik programmal?
+## Jóváhagyáskor kapott döntések
+1. Nyilvánosan csak a **MedveApp Studio™**, 2900 Komárom (utca nélkül) és a medveapp90@gmail.com szerepel, személyes név sehol. DrillBear™ és MedveApp Studio™ mindenhol ™ jellel, ® nélkül. Az SA-vízjel ezért MS (MedveApp Studio) lett.
+2. A főmenü gépe, a relikviák és a depó képe kézzel készült kép alapján készült; a vizuális és művészeti vezető az alkotó volt, a Gemini csak finomított és egységesített.
+3. Ko-fi: ko-fi.com/drillbear.
+4. Verzióemelés (`VER`, `sw.js` `V`) és `main`-re tétel csak telefonos próba és külön jóváhagyás után.

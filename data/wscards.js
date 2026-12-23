@@ -20,7 +20,7 @@ W.WSCARDS=F({
   // lánctalp: tömör lánc három görgővel
   l:`<rect x="2" y="11" width="28" height="12" rx="6" ${P}/><circle cx="8" cy="17" r="3.2" ${S} opacity=".55"/><circle cx="16" cy="17" r="3.2" ${S} opacity=".55"/><circle cx="24" cy="17" r="3.2" ${S} opacity=".55"/>`
  }),
- // állapot-felirat a százalék mellett (HU, EN); a meghajtásnak nincs kopása -> nincs százalék (Straszi döntése)
+ // állapot-felirat a százalék mellett (HU, EN); a meghajtásnak nincs kopása -> nincs százalék (tulajdonos döntése)
  ST:F({h:F(['áll.','cond.']),f:F(['élesség','sharp.']),t:F(['tank','tank']),c:F(['telít.','full']),g:F(['gen.','gen.']),l:F(['kopás','wear'])})
 });
 })(typeof window!=='undefined'?window:globalThis);

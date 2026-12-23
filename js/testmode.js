@@ -1,4 +1,4 @@
-/* Drill Up – v7.25.2: a Műhely Tesztüzeme (Straszi 2026-12-21, docs/TERV_v7252.md; adatok: data/testmode.js).
+/* Drill Up – v7.25.2: a Műhely Tesztüzeme (tulajdonos 2026-12-21, docs/TERV_v7252.md; adatok: data/testmode.js).
    • Csak Sandbox módban (SBX.on()) érhető el; éles játékban nincs gomb, és a modul semmit nem csinál.
    • Belépéskor a Sandbox-világ egyszer elmentődik, utána a mentés tiltva (W.SAVE_LOCK) – a Tesztüzem állapota sosem kerül mentésbe.
    • Szintváltás ingyen (fel / le): minden alkatrész és a lánctalp, a legalsó és a legfelső szintig; pénz nem változik.

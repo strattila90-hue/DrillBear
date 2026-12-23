@@ -1,4 +1,4 @@
-/* DrillUp – a depó környezete (Straszi: „több fa és bokor oda, ahol fű van … ne legyen csupasz, lehet egy autóparkoló is”): az ültetés szabályai és a parkoló.
+/* DrillUp – a depó környezete (tulajdonos: „több fa és bokor oda, ahol fű van … ne legyen csupasz, lehet egy autóparkoló is”): az ültetés szabályai és a parkoló.
    Méterben, a telek koordinátáiban (HDEP; a telek 0..56 × 0..46). Semmi nem mozog. Logika és rajz: js/depotgarden.js (GARDEN). */
 (function(W){
 'use strict';

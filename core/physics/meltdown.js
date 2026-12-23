@@ -1,4 +1,4 @@
-/* core/physics/meltdown.js – v7.25.2: a Tesztüzem olvadása és robbanása (Straszi 2026-12-21, docs/TERV_v7252.md). CLAUDE.md 2.1, 3.
+/* core/physics/meltdown.js – v7.25.2: a Tesztüzem olvadása és robbanása (tulajdonos 2026-12-21, docs/TERV_v7252.md). CLAUDE.md 2.1, 3.
    Tiszta, determinisztikus, allokációmentes: nincs DOM, vászon, hang vagy játékállapot. Idő s, hossz m, sebesség m/s, hő °C.
    Fázisok (t = a csúszka végpontja óta eltelt idő):
      1 fehér izzás  0 … WHITE_S       a kijelzett hő 1300 °C-ról MELT_T_C-ig nő

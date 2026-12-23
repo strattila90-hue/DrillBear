@@ -10,7 +10,7 @@
 (function(W){
 'use strict';
 const C=W.Capacitor;if(!C||!C.registerPlugin)return;
-const REPO='strattila90-hue/DrillUp';
+const REPO='strattila90-hue/DrillBear';
 const P=n=>{try{return C.isPluginAvailable&&!C.isPluginAvailable(n)?null:C.registerPlugin(n)}catch(e){return null}};
 const UPD=P('CapacitorUpdater'),HAP=P('Haptics'),SHR=P('Share'),FSY=P('Filesystem');
 const en=()=>!!(W.I18N&&W.I18N.lang!=='hu'),t=(hu,e)=>en()?e:hu;
@@ -20,7 +20,7 @@ const NA={build:+W.APPBUILD||0};W.NAPP=NA;
 // a frissítő tudja: ez a csomag rendben elindult (különben 10 mp után visszaáll az előzőre)
 try{UPD&&UPD.notifyAppReady().catch(()=>{})}catch(e){}
 
-// --- a legújabb kiadás: játékcsomag (web-bN.zip), app (CoreQuest.apk) és a kényszer-szabály (policy-w<minWeb>-a<minApk>.txt) ---
+// --- a legújabb kiadás: játékcsomag (web-bN.zip), app (DrillBear.apk) és a kényszer-szabály (policy-w<minWeb>-a<minApk>.txt) ---
 const APK=P('ApkUpdater');
 const android=()=>{try{return C.getPlatform()==='android'}catch(e){return false}};
 async function newest(){
@@ -29,7 +29,7 @@ async function newest(){
  const rel=await r.json();let best=null,apk='',minWeb=0,minApk=0,nat=0;const sums={};
  for(const a of rel.assets||[]){const n=a.name||'';let m;
   if(m=/^web-b(\d+)\.zip$/.exec(n)){if(!best||+m[1]>best.n)best={n:+m[1],url:a.browser_download_url}}
-  else if(n==='CoreQuest.apk')apk=a.browser_download_url;
+  else if(n==='DrillBear.apk'||n==='CoreQuest.apk'&&!apk)apk=a.browser_download_url;/* a régi név a korábbi kiadásokhoz */
   else if(m=/^websum-b(\d+)-([0-9a-f]{64})\.txt$/.exec(n))sums[m[1]]=m[2];
   else if(m=/^policy-w(\d+)-a(\d+)\.txt$/.exec(n)){minWeb=+m[1];minApk=+m[2]}
   else if(m=/^native-[0-9a-f]+-b(\d+)\.txt$/.exec(n))nat=+m[1]}// v7.31: ettől a buildtől változatlan a natív app
@@ -62,7 +62,7 @@ function why(e){const m=String(e&&(e.message||e.code||e)||'');if(/403|rate/i.tes
 
 // --- app (APK): letöltés + Android telepítő; régi appban (bővítmény nélkül) a böngésző tölti le ---
 NA.apk=async(url,forced)=>{
- url=url||'https://github.com/'+REPO+'/releases/latest/download/CoreQuest.apk';
+ url=url||'https://github.com/'+REPO+'/releases/latest/download/DrillBear.apk';
  try{if(typeof W.save==='function')W.save()}catch(e){}
  if(!APK||!android()){location.href=url;return}
  let h=null;try{h=await APK.addListener('progress',e=>wmsg(t('Letöltés: ','Downloading: ')+Math.round(e.p*100)+'%'))}catch(e){}
@@ -151,7 +151,7 @@ if(FSY){
   if(!name||!/^blob:/.test(href))return click.call(this);
   (async()=>{try{
    const txt=await (await fetch(href)).text();
-   try{await FSY.writeFile({path:'DrillUp/'+name,data:txt,directory:'DOCUMENTS',encoding:'utf8',recursive:true})}catch(e){}
+   try{await FSY.writeFile({path:'DrillBear/'+name,data:txt,directory:'DOCUMENTS',encoding:'utf8',recursive:true})}catch(e){}
    const w=await FSY.writeFile({path:name,data:txt,directory:'CACHE',encoding:'utf8'});
    if(SHR)await SHR.share({title:name,files:[w.uri],dialogTitle:t('Mentés küldése / tárolása','Send / store the save')}).catch(()=>{});
   }catch(e){}})();

@@ -60,7 +60,7 @@ const BG={sphere,
   x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=.03;[-11.0,-9.4,-5.95].forEach(px=>{x.beginPath();x.moveTo(px,-1.5);x.lineTo(px,1.5);x.stroke()});x.strokeStyle='rgba(255,255,255,.13)';[-10.97,-9.37,-5.92].forEach(px=>{x.beginPath();x.moveTo(px,-1.5);x.lineTo(px,1.5);x.stroke()});
   // színsáv a vázon (a páncél színével) és felirat
   x.fillStyle=c1;x.fillRect(-12.15,-1.43,6.5,.1);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(-12.15,-1.33,6.5,.03);
-  x.save();x.font='bold .3px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.82)';x.fillText('M.E.D.V.E.',-11.75,-.62);x.font='.2px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.45)';x.fillText('DRILL UP',-11.6,-.36);x.restore();
+  x.save();x.font='bold .3px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.82)';x.fillText('M.E.D.V.E.',-11.75,-.62);x.font='.2px "Zilla Slab",Georgia,serif';x.fillStyle='rgba(255,255,255,.45)';x.fillText('DRILLBEAR™',-11.6,-.36);x.restore();
   // ellenőrző nyílás zsanérral és fogantyúval
   x.fillStyle='rgba(0,0,0,.18)';x.fillRect(-10.75,-.12,1.2,.78);x.strokeStyle='#2a2c30';x.lineWidth=.04;x.strokeRect(-10.75,-.12,1.2,.78);x.fillStyle='#9aa0a6';x.fillRect(-9.82,.18,.18,.07);x.fillRect(-10.7,-.02,.06,.15);x.fillRect(-10.7,.42,.06,.15);
   // antenna, jelzőfény (forgó) és riasztó

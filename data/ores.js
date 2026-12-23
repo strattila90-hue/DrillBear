@@ -92,7 +92,7 @@ const POCKET=Object.freeze({
  PC_MIN_PX:6,        // kis méretnél (távoli nézet) egy darab legalább ennyi képpont a képernyőn: kevesebb darab, ugyanaz a csík
  CACHE:1024          // a zsebcellák gyorsítótára (kétutas, előre lefoglalt), cella
 });
-/* v7.20: az alakfajta ásvány szerint (Straszi döntése): v = telér (repedés), b = réteges (karmolás), n = fészek / gumó.
+/* v7.20: az alakfajta ásvány szerint (tulajdonos döntése): v = telér (repedés), b = réteges (karmolás), n = fészek / gumó.
    SHAPE_W[osztály] = [repedés, karmolás, fészek] súlyok. */
 const SHAPE_W=Object.freeze({v:Object.freeze([.7,.15,.15]),b:Object.freeze([.15,.7,.15]),n:Object.freeze([.15,.15,.7])});
 const SHAPE_OF=Object.freeze({quartz:'v',calcite:'v',limonite:'n',gypsum:'b',halite:'b',gibbsite:'n',pyrite:'v',galena:'v',chalcopyrite:'v',

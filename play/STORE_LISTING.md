@@ -2,7 +2,8 @@
 
 Angol változat: [STORE_LISTING.en.md](STORE_LISTING.en.md)
 
-**Cím (max 30):** DrillUp Core Quest: Fúrás
+**Fejlesztő:** MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com
+**Cím (max 30):** DrillBear™: Fúrás
 **Rövid leírás (max 80):** Fúrj le a Föld magjáig! Valódi rétegek, fejlesztések, depó. Offline.
 **Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő
 **Adatvédelmi nyilatkozat:** https://<DOMAIN>/privacy.html
@@ -29,7 +30,8 @@ Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, eladod, fejleszte
 10 nyelven elérhető: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán és hindi.
 
 ## Adatbiztonság
-- Gyűjt vagy oszt meg felhasználói adatot? **Nem.** Fiók: nincs. Reklám: nincs. Alkalmazáson belüli vásárlás: nincs.
+- A játék kiszolgálója (Vercel, GitHub) a letöltéskor és a frissítéskereséskor látja az IP-címet; mi nem gyűjtjük. A Play adatbiztonsági űrlapját ennek ismeretében töltsd ki.
+- Mi gyűjtünk vagy megosztunk felhasználói adatot? **Nem.** Fiók: nincs. Reklám: nincs. Alkalmazáson belüli vásárlás: nincs.
 
 ## Grafikák
 - Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)

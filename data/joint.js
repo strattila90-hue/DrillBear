@@ -1,4 +1,4 @@
-/* Drill Up – v7.27: csuklós gép hibrid dörzspajzzsal (docs/TERV_v727_csuklo.md, Straszi jóváhagyása 2026-12-22). Csak adat, befagyasztva.
+/* Drill Up – v7.27: csuklós gép hibrid dörzspajzzsal (docs/TERV_v727_csuklo.md, tulajdonos jóváhagyása 2026-12-22). Csak adat, befagyasztva.
    SI: m, s, rad. A kőzetszilárdság és a pajzs határa MPa-ban (mint a HD/HR, a PDLDATA és az LKDATA). A test két merev része egy függőleges
    tengelyű csuklón; elöl a fúrófej és a fülke, hátul a kazán. Kanyarban mindkét rész húrként áll az íven; a belső oldali dörzspajzs a fej
    mögött lehordja azt a sávot, amelyen a két rész belógása végigmegy, a külső oldali támasztópajzs a falnak támaszkodik (zuhanáskor fék). */
@@ -29,7 +29,7 @@ SH_MARGIN_M:.25,       // az ívben a pajzs a hátsó rész belógásához szük
  V_MIN_M_S:.05,         // a kanyar sebessége legalább ennyi (nem reked meg örökre)
  DEPTH_N:7,             // a lehordandó kőzet vastagságát a pajzs mentén ennyi ponton méri
  DEPTH_STEP_M:.05,      // … ennyi lépésekkel a pajzs lapjától a test síkja felé
- SH_NOWEAR:1,           // Straszi 2026-12-22: a dörzspajzs nem kopik, és nincs Műhely-csere (a B döntés visszavonva)
+ SH_NOWEAR:1,           // tulajdonos 2026-12-22: a dörzspajzs nem kopik, és nincs Műhely-csere (a B döntés visszavonva)
  T3_BEND_RAD:.45,       // a 3D-s fordulási animáció (js/turn3d.js) legnagyobb csuklószöge: a hátsó rész a fordulás közepén ennyivel késik (rad, ~26°)
  T3_BELLOW_M:.45        // a harmonika fél hossza a 3D-s modellen (m)
 });

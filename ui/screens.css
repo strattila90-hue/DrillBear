@@ -122,7 +122,6 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 #nv .du-btn--nav .ok{overflow:hidden}
 @media (max-width:419.98px){#nv .nl{letter-spacing:-.04em;max-width:100%}}
 /* v7.16: keskeny kijelzőn a felső sávban csak „DrillUp” (a pénzösszeg ne vágja le a logót) */
-@media (max-width:419.98px){#top .brand .brQ{display:none}}
 /* v7.16: a depó csempefelirata (Szállító-szalag) keskeny kijelzőn a lágy kötőjelnél törhet */
 /* v7.16: az üzemanyag-kijelző felirata (ikon + 100%) ne lógjon ki a tartályból */
 .cdk .enR .dTk{flex:0 0 44px}
@@ -150,14 +149,14 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .m3mh h2{flex:1 1 auto;min-width:0}
 
-/* v7.28 (Straszi): a bezárás-gomb lekerekített, teljesen kitöltött piros négyzet, középen kitöltő fehér X */
+/* v7.28 (tulajdonos): a bezárás-gomb lekerekített, teljesen kitöltött piros négyzet, középen kitöltő fehér X */
 .m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
  background:linear-gradient(180deg,var(--c-redcopper-600),var(--c-redcopper-800));color:var(--c-parchment-100);box-shadow:var(--sh-hi,none);font-size:24px;line-height:1}
 .m3x .icn,.srx .icn,.upX .icn,.kzx .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
 #kzW .kzx{width:32px;height:32px;min-width:32px;min-height:32px}
 #kzW .kzx .icn{width:22px;height:22px}
 
-/* v7.30 (Straszi): visszajelző LED a zuhanófék karján – KI: sötét, részben húzva: borostyán, BE: zöld; nem villog */
+/* v7.30 (tulajdonos): visszajelző LED a zuhanófék karján – KI: sötét, részben húzva: borostyán, BE: zöld; nem villog */
 .bkV .bkT{display:inline-flex;align-items:center;gap:4px}
 .bkV .bkL{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-redcopper-800);box-shadow:inset 0 1px 1px var(--c-iron-950),0 0 0 1px var(--c-iron-950)}
 .bkV.bkp .bkL{background:var(--warn);box-shadow:0 0 6px var(--warn),0 0 0 1px var(--c-iron-950)}

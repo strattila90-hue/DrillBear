@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – a depó új elemeinek adatai (Straszi): a gép kirakodáskor tolatva a Műhelyhez (a fő épülethez) áll, és a garatba üríti a rakományt;
+/* DrillUp v7.31 – a depó új elemeinek adatai (tulajdonos): a gép kirakodáskor tolatva a Műhelyhez (a fő épülethez) áll, és a garatba üríti a rakományt;
    a Műhely ürítőkapuja és garatja -> a meglévő garat és törő -> főszalag -> daru -> vonat. Mellette látványként vas-öntöde:
    kemence (a vasércet felhevíti), csapolás az üstbe, az üst a formák fölé megy, önt, az öntecsek lassan kihűlnek.
    Hosszak méterben a depó telkén (HDEP: x jobbra-le, y balra-le, z fel), idők másodpercben. Csak látvány, nincs hatása a játékmenetre. */

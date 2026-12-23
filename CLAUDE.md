@@ -1,4 +1,4 @@
-# PROJEKT SZABÁLYZAT – FÚRÓ- ÉS FÖLDMUNKA-SZIMULÁTOR (DrillUp Core Quest)
+# PROJEKT SZABÁLYZAT – FÚRÓ- ÉS FÖLDMUNKA-SZIMULÁTOR (DrillBear™)
 
 ## 1. TECH STACK ÉS KÖRNYEZET
 - **Platform:** Böngészős PWA, **sima JavaScript + HTML5 Canvas, build-lépés nélkül** (nincs TypeScript, nincs Vite, nincs bundler/keretrendszer). Android APK a `mobile/` alatt (WebView-héj).

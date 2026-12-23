@@ -70,7 +70,7 @@ t('v7.14: a Canvas2D festett gép (js/c2dmach.js) és a motor-emlék (js/gfxmem.
  const fs=require('fs');for(const f of['js/c2dmach.js','js/gfxmem.js'])ok(!fs.existsSync(__dirname+'/../'+f),'törölve: '+f);
  const ix=rd('index.html'),sw=rd('sw.js');ok(!/c2dmach|gfxmem|GM2\.|GMEM\./.test(ix),'index.html');ok(!/c2dmach|gfxmem/.test(sw),'sw.js');
  const g=boot();ok(g.sb.GM2===undefined&&g.sb.GMEM===undefined,'nincs globális');ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\),PXA=PXM;if\(window\.GMACH\)GMACH\.cur=PXM\?2:0;/.test(ix),'OUTL-bekötés');ok(/if\(PXA\)\{GMACH\.on=true/.test(ix),'a C2D rátétek ugyanúgy kimaradnak')});
-t('festett páncél színe (GMACH.pal, 3D fordulómodell, elölnézet): v7.25.1 óta a páncélszint anyagszíne (LVCOL, Straszi 2. döntése), szélső és hibás szint is véges; gyorsítótár; a 3D modell hossza a festett géphez igazodik',()=>{
+t('festett páncél színe (GMACH.pal, 3D fordulómodell, elölnézet): v7.25.1 óta a páncélszint anyagszíne (LVCOL, tulajdonos 2. döntése), szélső és hibás szint is véges; gyorsítótár; a 3D modell hossza a festett géphez igazodik',()=>{
  const g=boot(),G=g.sb.GMACH,D=g.sb.GMDATA;for(const l of[0,5,8,9,-1,99,NaN]){const p=G.pal(l);ok(Array.isArray(p)&&/^#[0-9a-f]{6}$/.test(p[0])&&/^#[0-9a-f]{6}$/.test(p[1]),String(l)+': '+p);
   const C=g.sb.LVCOL,i=Math.max(0,Math.min(9,l|0)),t=C.MAT[i].mul,q=parseInt(D.T3_PAL[0].slice(1),16),v=parseInt(p[0].slice(1),16);for(const sh of[16,8,0])ok(Math.abs((v>>sh&255)-Math.floor((q>>sh&255)*(t>>sh&255)/255))<=1,'a szint anyagszíne ('+l+'): '+p[0])}
  ok(G.pal(0)[0]!==G.pal(6)[0],'a szintek különböznek')

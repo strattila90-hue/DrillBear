@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – csapolás az öntödében: rajz (Straszi). Logika: core/physics/tapping.js (TAP), adat: data/tapping.js (TAPDATA).
+/* DrillUp v7.31 – csapolás az öntödében: rajz (tulajdonos). Logika: core/physics/tapping.js (TAP), adat: data/tapping.js (TAPDATA).
    static(c,t,K,ls): olvasztó (a Depó szintjével nő), csapolóblokk, tűzálló csatorna lejtéssel, salakfogó gát, salakcsatorna és -teknő,
                      elágazások és üstök állványon – a mozdulatlan (gyorsítótárazott / Pixi-módban sütött) rétegbe.
    dyn(c,t,K,tt,ls,px,dk): képkockánként – a csapolónyílás megnyílik, fehér-sárga sugár tör elő, a fém a csatornában folyik

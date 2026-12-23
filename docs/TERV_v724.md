@@ -1,6 +1,6 @@
 # TERV – v7.24 kör (csak terv, kód nélkül)
 
-Állapot: A–E jóváhagyva és elkészült az ágon (A2 változat). F (Műhely): Straszi jóváhagyta a v7.24-be; a rajz a mintakép szerint elkészült (keret, címtábla, színes izzó körvonal, csapok, kopás/sérülés); a 3×2-es modulsor és a régi stílusú panel a mintakép szerint még hátravan. A 6. szakasz (Föld középpontja) csak rögzített terv, ebben a körben nincs kód.
+Állapot: A–E jóváhagyva és elkészült az ágon (A2 változat). F (Műhely): tulajdonos jóváhagyta a v7.24-be; a rajz a mintakép szerint elkészült (keret, címtábla, színes izzó körvonal, csapok, kopás/sérülés); a 3×2-es modulsor és a régi stílusú panel a mintakép szerint még hátravan. A 6. szakasz (Föld középpontja) csak rögzített terv, ebben a körben nincs kód.
 
 ## Mi készül ebben a körben, és mi nem lesz éles
 
@@ -12,11 +12,11 @@
 - D. a fékbetétek izzása és szikrái;
 - E. a vízjel, az A licenc, a README jelvény és a `THIRD_PARTY.md`.
 
-**Nem lesz éles,** amíg nincs sikeres telefonos próba és Straszi kifejezett merge-jóváhagyása. Addig csak az ágon és az APK-ban van.
+**Nem lesz éles,** amíg nincs sikeres telefonos próba és tulajdonos kifejezett merge-jóváhagyása. Addig csak az ágon és az APK-ban van.
 
 **Nem része a v7.24-nek** (külön körök, külön jóváhagyással):
 
-- a „Zuhanás 120” további lépései (az 1a mérőbuild v7.23.2 az ágon van, a mérés Straszinál fut);
+- a „Zuhanás 120” további lépései (az 1a mérőbuild v7.23.2 az ágon van, a mérés tulajdonosnál fut);
 - a sekély föld alatti lassulás mérőköre;
 - a „Régi járatok benövése” naplózása.
 
@@ -32,7 +32,7 @@ A v7.24 a v7.23.2-re épül, így az 1a diagnosztikai szakaszok is benne lesznek
 - A határt semmi nem jelzi. Föld alatt nincs határ: a napló szerint a gép x 6960 m-ig ment, 22 m mélyen.
 - A visszarántás képkocka végén, utólag történik. Ezért a gép a határon túlra lép, majd visszaugrik.
 
-### Döntés Straszinak
+### Döntés tulajdonosnak
 
 **A1 (javasolt):** a határ mindenhol érvényes, a felszínen és föld alatt is.
 
@@ -153,7 +153,7 @@ A terv A1-re készül. A2-nél az A.3 föld alatti része kimarad.
 - Megállás után a látható vég eléri a valódit.
 - Zero-GC.
 
-### Telefonos ellenőrzés Straszinak
+### Telefonos ellenőrzés tulajdonosnak
 
 1. Sandbox, legnagyobb sebesség: fúrj lefelé és oldalra. A lyuk csak a fej mögött nyílhat; a fej előtt mindig tömör kőzet legyen.
 2. Állj meg hirtelen: a járat ne ugorjon előre.
@@ -162,7 +162,7 @@ A terv A1-re készül. A2-nél az A.3 föld alatti része kimarad.
 
 ---
 
-## C. Oldalmaró lapát (Straszi 2026-12-20-i döntése szerint)
+## C. Oldalmaró lapát (tulajdonos 2026-12-20-i döntése szerint)
 
 - **Működés:**
   - húr-tartás: az orr és a far a pályán;
@@ -184,12 +184,12 @@ A terv A1-re készül. A2-nél az A.3 föld alatti része kimarad.
 
 ## E. Vízjel és licenc
 
-- **Vízjel:** halvány, kis sor a főmenüben a verziószám alatt és a Beállítások alján. HU „Fejlesztő: Strasszer Attila · © 2026”, EN „Developer: Strasszer Attila · © 2026”.
-- **`LICENSE`:** A változat, „Copyright (c) 2026 Strasszer Attila. Minden jog fenntartva / All rights reserved”.
+- **Vízjel:** halvány, kis sor a főmenüben a verziószám alatt és a Beállítások alján. HU „Fejlesztő: MedveApp Studio™ · © 2026”, EN „Developer: MedveApp Studio™ · © 2026”.
+- **`LICENSE`:** A változat, „Copyright (c) 2026 MedveApp Studio™. Minden jog fenntartva / All rights reserved”.
   - Szabad: játszani és a forrást megnézni.
   - Írásos engedély kell: a másoláshoz, a módosított változat terjesztéséhez, a kereskedelmi használathoz és a vízjel eltávolításához.
   - A 7.23 előtti kiadások MIT alatt maradnak.
-- **`README`:** „All rights reserved” jelvény és a „© 2026 Strasszer Attila. All rights reserved. See LICENSE.” sor.
+- **`README`:** „All rights reserved” jelvény és a „© 2026 MedveApp Studio™. All rights reserved. See LICENSE.” sor.
 - **`THIRD_PARTY.md`:** a PixiJS MIT licence.
 
 ---
@@ -212,7 +212,7 @@ Mindegyik után `node check.js` és `node tests/par.js 2`.
 - README és HANDOFF bejegyzés.
 - Zárójelentés a telefonos próba lépéseivel.
 
-Merge és élesítés csak sikeres telefonos próba után, Straszi kifejezett jóváhagyásával.
+Merge és élesítés csak sikeres telefonos próba után, tulajdonos kifejezett jóváhagyásával.
 
 **Álló szabályok:**
 
@@ -228,7 +228,7 @@ Merge és élesítés csak sikeres telefonos próba után, Straszi kifejezett j�
 
 ## 6. Későbbi kör: a Föld középpontja és a túloldal (csak rögzített terv, nincs kód)
 
-Straszi terve (2026-12-21): a játékos lefúr a Föld középpontjáig, ott a játék megfordul, és onnan felfelé fúr. A túloldali felszínen csak depó és építhető bázis van, vulkán nincs; az innenső oldal vulkánja marad. Ezért a föld alatti haladás szabad és messzire vezethet: föld alatt nincs oldalhatár (ezért lett A2).
+tulajdonos terve (2026-12-21): a játékos lefúr a Föld középpontjáig, ott a játék megfordul, és onnan felfelé fúr. A túloldali felszínen csak depó és építhető bázis van, vulkán nincs; az innenső oldal vulkánja marad. Ezért a föld alatti haladás szabad és messzire vezethet: föld alatt nincs oldalhatár (ezért lett A2).
 
 Kötöttségek, amikor ez a kör sorra kerül (külön, jóváhagyott tervvel):
 

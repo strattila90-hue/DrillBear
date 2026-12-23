@@ -35,7 +35,7 @@ t('dörzspajzs: behúzva a furaton belül, teljes kitolással a lap legfeljebb .
 t('sebesség: v ≤ A/h, A = GRIND_K·v·k; normál, 0-ás bemenet, szélsőséges kőzet; mindig véges; a pajzs nem kopik',()=>{
  near(ART.speed(D,1,.3,100,200),D.GRIND_K_M*.5/.3,1e-9,'σ = 2·lim: k = .5');eq(ART.speed(D,1,0,100,200),1,'h = 0: nincs korlát');eq(ART.speed(D,0,.3,100,200),0,'0 sebesség');eq(ART.speed(D,NaN,.3,100,200),0);
  near(ART.speed(D,1,10,100,1e9),D.V_MIN_M_S,1e-12,'végtelenül kemény: V_MIN, nem áll meg');near(ART.speed(D,1,.3,100,NaN),D.GRIND_K_M/.3,1e-9,'NaN σ: k = 1, de az A/h korlát marad');
- eq(ART.wear,undefined,'nincs kopás (Straszi 2026-12-22)');eq(D.WEAR_K,undefined);ok(D.SH_NOWEAR===1);
+ eq(ART.wear,undefined,'nincs kopás (tulajdonos 2026-12-22)');eq(D.WEAR_K,undefined);ok(D.SH_NOWEAR===1);
  for(const a of[[1e9,1e3,1e-9,1e9],[-1,-1,-1,-1],[Infinity,.5,Infinity,0]])ok(Number.isFinite(ART.speed(D,a[0],a[1],a[2],a[3])),'véges '+a)});
 t('kitolás és egyenesedés túllendülés nélkül; 0 / NaN bemenet',()=>{
  let e=0;for(let i=0;i<200;i++)e=ART.ext(D,e,true,1/60);near(e,D.SH_OUT_M,1e-12,'kitolva');ok(ART.ext(D,e,true,1/60)<=D.SH_OUT_M);eq(ART.ext(D,.3,true,0),.3,'dt = 0');
@@ -59,7 +59,7 @@ t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VE
 t('A döntés: minden rácsos forduló R9 (állóhelyből is); a csuklós gép R9-en belefér a csuklószögbe',()=>{
  const g=boot(),GD=g.sb.GRIDDATA,AD=g.sb.ARTDATA;eq(GD.R_TIGHT_M,9);eq(GD.R_HALF_M,9);eq(GD.R_U_M,9);ok(AD.R_MIN_M<=GD.R_TIGHT_M);
  ok(Math.asin(AD.LF_M/(2*4.5))+Math.asin(AD.LR_M/(2*4.5))>AD.JOINT_MAX_RAD,'4,5 m-en nem férne el')});
-t('B visszavonva (Straszi): a dörzspajzs nem kopik, nincs Műhely-csere; C: a megvett lemezkar-szint (S.pdl) a dörzspajzsé; HU és EN',()=>{
+t('B visszavonva (tulajdonos): a dörzspajzs nem kopik, nincs Műhely-csere; C: a megvett lemezkar-szint (S.pdl) a dörzspajzsé; HU és EN',()=>{
  const g=boot(),LK=g.sb.LK,S=g.T.S,AD=g.sb.ARTDATA;eq(AD.SH_NOWEAR,1);ok(!('WEAR_K' in AD));ok(!g.sb.ART.wear,'nincs kopásfüggvény');
  S.pdl=2;let h=LK.html();ok(/Dörzspajzs/.test(h)&&/Volfrám-karbid dörzspajzs/.test(h)&&/nem kopik/.test(h),'a megvett szint megmarad');ok(!/[Cc]sere|[Kk]opás:/.test(h),'nincs csere, nincs kopásjelző');
  const src=rd('js/blade.js').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/S\.shw|swap\(|replace\(\)|LK\.wear/.test(src),'nincs pajzscsere / kopásállapot');

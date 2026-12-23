@@ -32,7 +32,7 @@ W.addEventListener&&W.addEventListener('appinstalled',()=>{try{NAT.app=true;if(t
 // ---- háttérben: a hang áll (akku), visszatéréskor folytatódik (a játék saját visibilitychange-e a többit intézi)
 if(d)d.addEventListener('visibilitychange',()=>{try{if(typeof AC!=='undefined'&&AC){if(d.hidden){if(AC.state==='running'&&AC.suspend)AC.suspend()}else if(AC.state!=='running'&&AC.resume)AC.resume()}}catch(e){}});
 // ---- csökkentett mozgás
-/* v7.25.2: a telefon saját „kevesebb mozgás” beállítása (nincs játékbeli tompító mód – Straszi 5. döntése): villogásnál és rázkódásnál számít.
+/* v7.25.2: a telefon saját „kevesebb mozgás” beállítása (nincs játékbeli tompító mód – tulajdonos 5. döntése): villogásnál és rázkódásnál számít.
    A MediaQueryList egyszer készül (a hívás képkockánként sem foglal). A megszűnt Nyugodt kép tárolt kulcsa (du_calm) egyszer törlődik. */
 const RMQ=(()=>{try{return W.matchMedia?W.matchMedia('(prefers-reduced-motion: reduce)'):null}catch(e){return null}})();
 NAT.reduced=()=>!!(RMQ&&RMQ.matches);

@@ -1,5 +1,5 @@
 'use strict';
-/* v7.31 (Straszi): a depó csak izometrikus (a régi felülnézet törölve); a rajzhiba naplózva, a Pixi-depó kikapcsol, a C2D-dioráma rajzol tovább. */
+/* v7.31 (tulajdonos): a depó csak izometrikus (a régi felülnézet törölve); a rajzhiba naplózva, a Pixi-depó kikapcsol, a C2D-dioráma rajzol tovább. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 const ex=f=>require('fs').existsSync(__dirname+'/../'+f);
@@ -22,7 +22,7 @@ t('DOCK: kirakodáskor a gép rátolat (REST_DX -> 0), kinyitja az ajtót, ürí
  K.reset();run(.3,true);run(.2,false);eq(K.ph,3,'menet közben elmaradó kirakodás: visszaáll');run(.1,true);eq(K.ph,1,'újra tolat');
  for(const v of[NaN,Infinity,-Infinity,-1,0,1e9]){K.step(v,true);ok(Number.isFinite(K.off())&&K.off()>=0&&K.off()<=D.REST_DX+1e-9,'off '+v);ok(K.door>=0&&K.door<=1)}
  noGC(K.step,'DOCK.step');noGC(K.off,'DOCK.off')});
-t('a Műhely ürítőkapuja (v7.31, Straszi: „a fúrógép tolatva álljon rá a fő épületre”): a gép dokkhelye a Műhely jobb falánál, a kapu tolatáskor felhúzódik, visszaálláskor leereszkedik',()=>{const g=boot(),K=g.sb.DOCK,D=g.sb.DOCKDATA,th=rd('data/theme.js');
+t('a Műhely ürítőkapuja (v7.31, tulajdonos: „a fúrógép tolatva álljon rá a fő épületre”): a gép dokkhelye a Műhely jobb falánál, a kapu tolatáskor felhúzódik, visszaálláskor leereszkedik',()=>{const g=boot(),K=g.sb.DOCK,D=g.sb.DOCKDATA,th=rd('data/theme.js');
  const ws=JSON.parse(th.match(/WS:Object\.freeze\((\[[^\]]*\])\)/)[1]),m=JSON.parse(th.match(/MACH:Object\.freeze\((\[[^\]]*\])\)/)[1]),gt=JSON.parse(th.match(/ GATE:Object\.freeze\((\[[^\]]*\])\)/)[1]);
  near(m[0],ws[0]+ws[2],.5,'a gép hátulja a Műhely jobb falánál');const g0=ws[1]+D.WGATE[0],g1=ws[1]+D.WGATE[1];ok(m[1]<=g0+1e-9&&m[1]+m[3]>=g1-1e-9,'a gép hátulja lefedi a kaput');
  ok(D.WGATE[1]<=gt[0]-.4,'nem fedi a szalagkaput');ok(D.WGATE[0]>=.3&&D.WGATE[2]>0&&D.WGATE[2]<ws[4],'a falon belül');

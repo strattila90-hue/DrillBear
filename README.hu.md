@@ -1,33 +1,33 @@
-# DrillUp Core Quest
+# DrillBear™
 
 [🇬🇧 English](README.md) · 🇭🇺 Magyar
 
-<p align="center"><img src="docs/poster-hu.jpg" alt="DrillUp Core Quest – promóciós poszter" width="560"></p>
+<p align="center"><img src="docs/poster-hu.jpg" alt="DrillBear™ – promóciós poszter" width="560"></p>
 
-<p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Játék most</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk">📱 APK letöltése</a></b></p>
+<p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Játék most</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk">📱 APK letöltése</a></b></p>
 
 <p align="center">
 
 [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-c0392b)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/commits)
-[![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/releases/latest)
-[![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp)
+[![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear/commits)
+[![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear/releases/latest)
+[![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear)
 ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
 ![No build step](https://img.shields.io/badge/build%20step-none-brightgreen)
-[![Stars](https://img.shields.io/github/stars/strattila90-hue/DrillUp?style=social)](https://github.com/strattila90-hue/DrillUp/stargazers)
+[![Stars](https://img.shields.io/github/stars/strattila90-hue/DrillBear?style=social)](https://github.com/strattila90-hue/DrillBear/stargazers)
 
 </p>
 
 Fúrj le a Föld magjáig – 6 371 km – valós méterekben. Lánctalpas fúrógép, valódi földtani rétegek, hőmérséklet és nyomás, kopás és páncél, depó tehervonattal, ásványok, kövületek és gyűjthető filmes relikviák. Egyjátékos, offline is működik, nincs hirdetés, regisztráció vagy követés.
 
 ## A játékról
-A **DrillUp Core Quest** fúrásszimulátor és idle-tycoon egyetlen céllal: eljutni a Föld középpontjáig. Egy rozsdás, gőzhajtású lánctalpas fúrógéppel indulsz a felszínről. Alattad 6 371 km valódi földtan vár – talaj, üledékes kőzet, gránit, kéreg, köpeny, külső és belső mag –, minden réteg a valódi mélységével, hőmérsékletével, nyomásával és kőzetszilárdságával.
+A **DrillBear™** fúrásszimulátor és idle-tycoon egyetlen céllal: eljutni a Föld középpontjáig. Egy rozsdás, gőzhajtású lánctalpas fúrógéppel indulsz a felszínről. Alattad 6 371 km valódi földtan vár – talaj, üledékes kőzet, gránit, kéreg, köpeny, külső és belső mag –, minden réteg a valódi mélységével, hőmérsékletével, nyomásával és kőzetszilárdságával.
 
 Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhelést → hazahozod a rakományt → kirakodod és tehervonattal eladod → fejlesztesz → mélyebbre mész.** A fizika becsületes: a haladási sebesség a fúrási terheléstől, a fordulatszámtól, a kőzet szilárdságától és a fúrófej kopásától függ; ha kemény kőzetben túl erősen nyomod, a fúrószár megakad, és el is törhet. Lejjebb egyre forróbb, keményebb és veszélyesebb: láva, gáz, vízbetörés, omló járatok.
 
 Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót nagyobb kapacitással, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés – távollétedben is halad.
 
-<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest játékmenet" width="300"></p>
+<p align="center"><img src="docs/demo.gif" alt="DrillBear™ játékmenet" width="300"></p>
 
 ## Képernyőképek
 <p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Zászlós nyelvválasztó: 10 nyelv" width="240"></p>
@@ -99,8 +99,10 @@ Sima JavaScript, HTML5 canvas és CSS – nincs keretrendszer, nincs csomagoló,
 Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRIBUTING.md](CONTRIBUTING.md). A `good first issue` címkéjű feladatok jó kezdőpontok.
 
 ## Licenc / közreműködők
-© 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
-A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: Strasszer Attila.
+© 2026 MedveApp Studio™. All rights reserved. See [LICENSE](LICENSE). (Minden jog fenntartva.)
+A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, betűk, az app összetevői). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. A főmenü gépe, a relikviák és a depó képe kézzel készült kép alapján készült, a MedveApp Studio™ alkotójának művészeti vezetésével; a Google Gemini csak finomította és egységesítette a terveket.
+
+Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
 ## v7.32 – tíz nyelv, zászlós nyelvválasztó, nagyobb szövegek, szétválasztott felület
 

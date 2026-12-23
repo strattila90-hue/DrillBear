@@ -1,5 +1,5 @@
 'use strict';
-/* v7.26.2 – közös javítások a kanyarodó gép előtt (Straszi jóváhagyása 2026-12-22):
+/* v7.26.2 – közös javítások a kanyarodó gép előtt (tulajdonos jóváhagyása 2026-12-22):
    A) régi akna a kanyar útjában: az ív nem indul át rajta, a gép előbb egyenesen továbbhalad, utána fordul (js/arc.js clear/hold/retry);
       a lemezkar húrja alatt (ferde test) nincs beesés (NET.arcHeld);
    B) függőleges iránynál nincs tükörváltás, tükörváltás közben a rajzolt szög a jelenlegi oldalhoz tartozik (index.html). */

@@ -46,7 +46,7 @@ const PAL=[{d:'#353c45',m:'#8a95a2',l:'#eef3f8',edge:'#dfe6ee',ins:'#c3ccd6',acc
  {d:'#6f8199',m:'#c9d3e0',l:'#ffffff',edge:'#8fd3ff',ins:'#8fd3ff',acc:'#bfe9ff',k:'#16304c'},
  {d:'#0b0614',m:'#2a1848',l:'#6e52a0',edge:'#c78bff',ins:'#c78bff',acc:'#ff8be6',k:'#c78bff'}];
 const f1=v=>(Math.round(v*10)/10)+'';
-// ---------- fúrófej-rajz (műhely-katalógus) – v7.25.2 (Straszi 7. döntés): a gép JELENLEGI fejformája, ahogy a játékban forog ----------
+// ---------- fúrófej-rajz (műhely-katalógus) – v7.25.2 (tulajdonos 7. döntés): a gép JELENLEGI fejformája, ahogy a játékban forog ----------
 // A játék saját képei (data/gfxmach.js: head_cone.png maszk + head_flutes.png horony-csempe, data/workshop.js HEAD arányai), a szint anyagszínével
 // (data/lvcol.js MAT: mul = szorzó, add + a = hozzáadott fény) – ugyanaz a kúp minden szinten, csak az anyag változik.
 // Oldalnézet: a fej csúcsa jobbra néz, balra a gépre szerelő karima. Kopás: rozsda- és koszréteg; a használt fejen szikra a csúcsnál.

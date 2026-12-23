@@ -1,4 +1,4 @@
-/* DrillUp Core Quest – rövid, kihagyható bevezető (tutorial). Az állapot (du_tut) a böngésző tárában van, nem a mentésben.
+/* DrillUp DrillBear™ – rövid, kihagyható bevezető (tutorial). Az állapot (du_tut) a böngésző tárában van, nem a mentésben.
    Első indításkor automatikusan megjelenik; bármikor kihagyható (Kihagyás), és a Beállításokból újraindítható. HU + EN. */
 (function(W){
 'use strict';
@@ -6,7 +6,7 @@ W.MODS=W.MODS||[];W.MODS.push('tutorial');
 const en=()=>{try{return W.I18N&&I18N.lang!=='hu'}catch(e){return false}};
 /* v7.28: frissített lépések (Auto fúrás, fék, raktér és HAZA, Depó, Műhely, csuklós kanyar); az 5. elem a kiemelt gomb CSS-választója (ha épp látszik) */
 const ST=[
- ['{i:pick} Üdv a Core Questben!','{i:pick} Welcome to Core Quest!','Egy lánctalpas fúrógépet irányítasz a Föld rétegein át. Fúrj mélyre, hozz fel ásványokat, add el őket, és fejleszd a gépet.','You steer a tracked drilling machine down through the real layers of the Earth. Drill deep, bring up minerals, sell them and upgrade your machine.',''],
+ ['{i:pick} Üdv a DrillBear™ játékban!','{i:pick} Welcome to DrillBear™!','Egy lánctalpas fúrógépet irányítasz a Föld rétegein át. Fúrj mélyre, hozz fel ásványokat, add el őket, és fejleszd a gépet.','You steer a tracked drilling machine down through the real layers of the Earth. Drill deep, bring up minerals, sell them and upgrade your machine.',''],
  ['{i:pad} Irányítás és fék','{i:pad} Controls and brake','A LE gombbal fúrsz lefelé, a FEL gomb visszafelé visz, a BAL / JOBB gombbal oldalra fordulsz. A FÉK kar megállítja a gépet – üregbe zuhanáskor húzd be!','DOWN drills downwards, UP takes you back, LEFT / RIGHT turn sideways. The BRAKE lever stops the machine – pull it if you fall into a cavity!','#joy'],
  ['{i:drill} Fúrás','{i:drill} Drilling','A fúrás magától megy: AUTO fordulatszám és AUTO fúrási terhelés (WOB). Kemény kőzetben lassabb, a fúrófej melegszik és kopik – a BIT műszeren látod a kopást.','Drilling runs by itself: AUTO speed and AUTO weight on bit (WOB). Hard rock is slower, the bit heats up and wears – the BIT gauge shows the wear.','.c-drl'],
  ['{i:hold} Raktér és HAZA','{i:hold} Hold and HOME','A kifúrt ásvány a gép rakterébe kerül (CARGO műszer). Ha megtelt, a HAZA és a Depó gomb villog: nyomd meg a HAZA gombot, és a gép magától felmegy. Kevés üzemanyagnál is ezt tedd!','Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!','#homeBig'],

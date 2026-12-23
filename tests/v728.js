@@ -1,5 +1,5 @@
 'use strict';
-/* v7.28 – kezdő játékosok és kezelőfelület (Straszi): frissített tutorial kiemeléssel, tele raktérnél villogó Depó / HAZA gomb,
+/* v7.28 – kezdő játékosok és kezelőfelület (tulajdonos): frissített tutorial kiemeléssel, tele raktérnél villogó Depó / HAZA gomb,
    kitöltő ikonok és feliratok az alsó gombsoron, egységes piros bezárás-gombok a jobb felső sarokban. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const R_=__dirname+'/../',rd=f=>require('fs').readFileSync(R_+f,'utf8');

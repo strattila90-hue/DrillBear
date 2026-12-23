@@ -2,14 +2,14 @@
 
 **Ág:** `claude/youthful-edison-bod1f3`. A main ágat nem érinti.
 **Alap:** v7.25.1 (`029af85`, APK #148).
-**Terv:** `docs/TERV_v7252.md` (`df9b053`), kapuőri jóváhagyással, Straszi 7 döntésével (lásd lent).
+**Terv:** `docs/TERV_v7252.md` (`df9b053`), kapuőri jóváhagyással, tulajdonos 7 döntésével (lásd lent).
 **Állapot:** a kód félkész (WIP commit).
 - Még **nincs** VER/sw-emelés.
 - Nincs Z138 teszt.
 - Nincs teljes par-futás.
 - Nincs APK.
 
-## Straszi döntései (2026-12-21, kapuőr jóváhagyta)
+## tulajdonos döntései (2026-12-21, kapuőr jóváhagyta)
 1. Csúszka 0–1300 °C. A végpont indítja az olvadást, a kijelzett hőfok kb. 1450 °C-ig nő.
 2. Olvadás és robbanás **csak a Műhelyben**, a **valódi gépen**, nem a műszaki rajzon. Tesztüzemre váltáskor a Műhely igazi gépnézetre vált.
 3. Külön „▼ Szint le” gomb.
@@ -122,7 +122,7 @@
 - 3. Fúrófej-katalógus: a gép valódi feje (`head_cone` maszk és `head_flutes` csempe), a szint `LVCOL` anyagszínével (`a55b4b0`).
 - 4. Z138 (`tests/v7252.js`, 18 teszt), VER 7.25.2, `drillup-v249` (`724f246`).
 
-- 5. Straszi a 2,2 m-es kérdésre: egyenes fúrásban minden behúzva (így volt: a lapát csak ívben nyílik, utána 0,3 s alatt zár, zuhanáskor azonnal); kanyarban a gép lassul, a belső kar darál, a külső tol – a 2,2 m-es határ kanyarban nem köti a lapátot. Új: `PDLDATA.TURN_K` 0,6 – marás közben puha kőzetben is lassabb a kanyar (eddig csak a lapát kőzethatáránál keményebben).
+- 5. tulajdonos a 2,2 m-es kérdésre: egyenes fúrásban minden behúzva (így volt: a lapát csak ívben nyílik, utána 0,3 s alatt zár, zuhanáskor azonnal); kanyarban a gép lassul, a belső kar darál, a külső tol – a 2,2 m-es határ kanyarban nem köti a lapátot. Új: `PDLDATA.TURN_K` 0,6 – marás közben puha kőzetben is lassabb a kanyar (eddig csak a lapát kőzethatáránál keményebben).
 
 ## HÁTRAVAN (sorrendben) – az alábbi 1–7. pont elkészült, lásd fent
 
@@ -196,7 +196,7 @@
 
 **Telefonon:** fúrj ~3 m alá, és fordulj balra vagy jobbra. A szintek a Műhely → Modulok kártyán vannak.
 
-**Jelzendő:** fordulásban a karok 2,2 m-nél messzebb nyúlnak a tengelytől (belső ~2,7 m, külső ~2,75 m). Ez ütközhet a v7.25.1 4. döntésével. Kérdés Straszinak: korlátozzuk-e?
+**Jelzendő:** fordulásban a karok 2,2 m-nél messzebb nyúlnak a tengelytől (belső ~2,7 m, külső ~2,75 m). Ez ütközhet a v7.25.1 4. döntésével. Kérdés tulajdonosnak: korlátozzuk-e?
 
 ## Álló szabályok
 - Nincs foglalás a főhurokban.
@@ -204,7 +204,7 @@
 - Minden új szöveg magyarul és angolul.
 - Csak PixiJS.
 - 120 fps zuhanás közben.
-- Main merge és élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után.
+- Main merge és élesítés csak sikeres telefonos próba és tulajdonos kifejezett jóváhagyása után.
 - Minden kör végén zárójelentés, utána megállás.
 
 ## F1 javító kör: 30 fps-es tartalék zuhanás közben (2026-12-21)
@@ -224,4 +224,4 @@
   - a szint megmarad, a zuhanás végén a 30 fps-es korlát visszaáll;
   - a rögzített képfrissítés (60/30/kijelző saját) változatlan.
 - **Tesztek:** Z139 (4 teszt, `tests/v7252.js`).
-- **Nyitott kérdés, Straszi döntése:** a takarékos szint zuhanáson kívül továbbra is a kijelző célidejéhez mér. 120 Hz-en egy 50–53 fps-t bíró telefon is 30 fps-re lép. Javaslat: a 30 fps-es lépés a 60 fps-es célhoz mérjen (lassú: > 20 ms; kilépés: < 12,5 ms). Ez a meglévő Z102-es tesztet is módosítja, ezért külön jóváhagyást kér.
+- **Nyitott kérdés, tulajdonos döntése:** a takarékos szint zuhanáson kívül továbbra is a kijelző célidejéhez mér. 120 Hz-en egy 50–53 fps-t bíró telefon is 30 fps-re lép. Javaslat: a 30 fps-es lépés a 60 fps-es célhoz mérjen (lassú: > 20 ms; kilépés: < 12,5 ms). Ez a meglévő Z102-es tesztet is módosítja, ezért külön jóváhagyást kér.

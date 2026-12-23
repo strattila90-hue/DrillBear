@@ -1,7 +1,7 @@
 # v7.25.2 terv – Tesztüzem a Műhelyben (szintváltás, hőcsúszka, olvadás és robbanás), a CALM és az Élethű effektek kapcsoló törlése
 
-Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arra épül, nem írja újra.
-Állapot: elkészült a `claude/youthful-edison-bod1f3` ágon (VER 7.25.2, `drillup-v249`, Z138), telefonos próbára és Straszi jóváhagyására vár; merge és élesítés csak utána.
+Forrás: tulajdonos kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arra épül, nem írja újra.
+Állapot: elkészült a `claude/youthful-edison-bod1f3` ágon (VER 7.25.2, `drillup-v249`, Z138), telefonos próbára és tulajdonos jóváhagyására vár; merge és élesítés csak utána.
 
 ## Mi készül el ebben a körben, melyik verzióban, mi nem lesz éles
 
@@ -9,7 +9,7 @@ Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arr
   - (1) a Tesztüzem a Műhelyben, csak Sandbox módban: ingyenes szintváltás mentés nélkül, hőcsúszka 0–1300 °C, olvadás és robbanás animálva, visszaállítás;
   - (2) a Nyugodt kép (CALM) és az Élethű effektek kapcsoló törlése: minden effekt egyféleképpen működik, a teljesítményt az Auto minőség szabályozza.
 - **Verzió:** VER 7.25.2, gyorsítótár `drillup-v249`, egy új APK.
-- **Nem lesz éles:** semmi nem kerül a mainre a telefonos próba és Straszi kifejezett jóváhagyása előtt. A v7.25.1 (APK #148) próbája és a 120 fps 1a mérés ettől függetlenül nyitott.
+- **Nem lesz éles:** semmi nem kerül a mainre a telefonos próba és tulajdonos kifejezett jóváhagyása előtt. A v7.25.1 (APK #148) próbája és a 120 fps 1a mérés ettől függetlenül nyitott.
 
 ## 1. Tesztüzem (Test mode)
 
@@ -39,7 +39,7 @@ Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arr
 
 ### Olvadás és robbanás (mechanikusan rajzolva, valósághű sorrend)
 
-**Fázisok**, idő a csúszka végére érés óta, Straszi „túl magas hő” kérése szerint:
+**Fázisok**, idő a csúszka végére érés óta, tulajdonos „túl magas hő” kérése szerint:
 1. **Fehér izzás, 0–0,8 s:** a kijelzett hőfok 1300 °C-ról tovább emelkedik az acél olvadáspontjáig (kb. 1450 °C). A csúszka skálája 0–1300 °C marad.
 2. **Olvadás, 0,8–3,8 s:** minden elem a maga módján folyik le.
    - A fúrófej kúpja megroskad és lecsöppen.
@@ -104,7 +104,7 @@ Forrás: Straszi kérései, 2026-12-21. Alap: v7.25.1 (`029af85`, APK #148). Arr
   - Minden `W.CALM&&CALM.on()` ág a nem tompított viselkedésre vált, 34 fájlban.
   - A `CALM_K` jellegű adatállandók törlődnek: `data/glow.js`, `data/grindmech.js`, `data/paddle.js`, `data/gfx*.js`.
   - Az izzás, a szintszín, a darálás, a fékszikra és a menü-csillogás egyféleképpen működik.
-- **Élethű effektek (Straszi 6. döntése: teljes törlés):** a `js/realism.js` (kőzettextúra, pára, érintkezési árnyék) és a `js/industrial.js` (anyagréteg) törlődik, a `js/cine.js` filmeffektjei (vignetta, szemcse, por) kikerülnek. A `SAFE` rajz-őr megmarad, a `js/safe.js`-be költözik. A teljesítményt az Auto minőség szabályozza.
+- **Élethű effektek (tulajdonos 6. döntése: teljes törlés):** a `js/realism.js` (kőzettextúra, pára, érintkezési árnyék) és a `js/industrial.js` (anyagréteg) törlődik, a `js/cine.js` filmeffektjei (vignetta, szemcse, por) kikerülnek. A `SAFE` rajz-őr megmarad, a `js/safe.js`-be költözik. A teljesítményt az Auto minőség szabályozza.
 - **A mentés nem törik el:**
   - A régi mentésben maradt `S.set.rl` mezőt a játék betölti és figyelmen kívül hagyja; a mentés-formátum nem változik.
   - A `du_calm` localStorage-kulcsot induláskor egyszer, `try/catch`-ben törli.
