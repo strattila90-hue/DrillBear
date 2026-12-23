@@ -42,11 +42,11 @@ A 8. kép időrendben a 7. elé kerül. Számtábla, képkeret, felirat, cím ne
 ## A történet a játékban
 - Könyv a Tudás fülön, szöveg nélkül: a bal oldalon a réteg legendája (metszet), a jobb oldalon az „utolsó lap”, amelyre rétegenként rajzolódik ki a Föld, ahogy a játékos lefúr.
 - Új rétegnél csak pötty jelzi; üzenet és megállás nincs. A középpontban a rajz teljes lesz, és gombbal rövid zárófilm nézhető meg.
-- Mentés: `S.bk` = az utoljára megnézett rétegszám (csak a pöttyhöz). A rajz állása `S.max`-ból számolódik, így régi mentésben is azonnal megvan.
+- Mentés: `S.bk` = a lapon legutóbb látott mélység méterben (ebből tudja, mi új). A rajz állása `S.max`-ból számolódik, így régi mentésben is azonnal megvan.
 
 ## Fájlok
-- új: `data/film.js`, `core/film/timeline.js`, `render/film/*.js` (színpad, felvonások), `audio/filmscore.js`, `data/book.js`, `render/bookpage.js`, `ui/screens/film.css`, `ui/screens/book.js`, `ui/screens/book.css`, `assets/story/*.webp`, `tools/story_layers.py`, `tests/v739.js`
-- módosul: `js/intro.js` (lejátszó, a külső felülete ugyanaz), `ui/screens/hud.css`, `ui/screens/knowledge.js`, `index.html`, `sw.js` (`A`, `GSTORY_PRE`, `V`), `mobile/copy-web.js`, `lang/*.js`, régi tesztek, `tools/shots.js`, `tools/monkey.js`, README-k, `THIRD_PARTY.md`
+- új: `data/film.js`, `core/film/timeline.js`, `render/film/*.js` (színpad, felvonások), `audio/filmscore.js`, `data/book.js`, `render/bookpage.js`, `ui/screens/film.css`, `ui/screens/book.js`, `ui/screens/book.css`, `assets/story/*.webp`, `tests/v739.js`
+- módosul: `js/intro.js` (lejátszó, a külső felülete ugyanaz), `ui/screens/hud.css`, `ui/screens/knowledge.js`, `index.html`, `sw.js` (`A`, `STORY_PRE`, `V`), `mobile/copy-web.js`, `lang/*.js`, régi tesztek, `tools/shots.js`, `tools/monkey.js`, README-k, `THIRD_PARTY.md`
 
 ## Képletek
 - Kamera: `u=(t−t0)/max(t1−t0,1e-6)`, `e=u²(3−2u)`, hely `p0+(p1−p0)·e`, nagyítás `z0·(z1/z0)^e`; álló és fekvő kameraút a képarány szerint keverve.

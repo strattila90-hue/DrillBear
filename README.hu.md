@@ -104,6 +104,13 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.39 – igazi film és szavak nélküli történet
+- **Új bevezető film** (80 másodperc, feliratok nélkül): egy régi könyv lámpafénynél, Verne krátere és gombaerdeje, sárkányok és a földet rázó óriásharcsa, a földrengés, és hogy milyen keveset tudunk a mélyről – aztán az álom, a terv, a gép, és a merülés ahhoz, ami odalent vár.
+- **Saját zene és hangok**, amelyeket maga a játék szólaltat meg: nincs hangfájl, és a zene meg a hangok hangerejét követi. Bármikor kihagyható; a Beállításokból és a könyvből újranézhető.
+- **A könyv** a Tudás fülön: az utolsó lap addig rajzolódik ki, ameddig már lefúrtál, és mind a 11 réteghez egy megelevenedő metszet tartozik. Nincs szöveg, nincs felugró ablak; ha van új, egy pont jelzi a fülön. Régi mentéssel is azonnal működik.
+- **Ha eléred a Föld középpontját**, a könyvből rövid zárófilm indul.
+- Offline is megy, telefonon, táblagépen és gépen, és figyeli a készülék „kevesebb mozgás” beállítását.
+
 ## v7.38.2 – saját azonosító telepített appként
 - A GitHub Pages címről telepítve a játék saját azonosítót kap, így a telefon nem keverheti össze az ugyanonnan telepített másik appal.
 - Ha korábban onnan telepítetted, telepítsd újra egyszer. A weboldalról telepített változatot és az APK-t ez nem érinti.

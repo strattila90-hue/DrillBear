@@ -14,6 +14,7 @@
   - `ui/theme/` – alap, nyelvi betűk (`fonts-lang.css`), szövegillesztés a leghosszabb nyelvhez (`textfit.css`);
   - `ui/components/` – közös elemek (gombok, üzenetszalag, nyelvválasztó); `ui/screens/` – `mainmenu`, `hud` (Fúrás), `depot`, `workshop`, `knowledge`, `settings`, `topbar` stílusa, illetve a `.js` párjuk a tartalommal.
   - A `legacy` réteg fájljainak sorrendje (`index.html` `@import`) számít. Modul ne injektáljon stílust, ha van hozzá képernyőfájl.
+- **Kisfilm és könyv (v7.39):** a történetet csak kép, zene és hang meséli – feliratot ne tegyél bele (tulajdonosi döntés). Ütemterv, kameraút: `data/film.js`; idő és kamera: `core/film/timeline.js`; jelenetek: `render/film/act_*.js` (`FSC[id](t)`, a kép csak az időtől függ); zene: `audio/filmnotes.js` (kotta), `audio/filminst.js` (hangszerek), `audio/filmscore.js` (lejátszó); indítás és kihagyás: `js/intro.js`. A könyv a Tudás fülön: `data/book.js`, `render/book*.js`, `ui/screens/book.js`.
 - **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
