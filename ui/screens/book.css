@@ -4,9 +4,11 @@
 .bookC canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bookC .ok{position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%;font-size:0;background:#6dff8a;box-shadow:0 0 0 3px #1a140e}
 .bookC .ok .icn{display:none}
-#bookOv{position:fixed;inset:0;z-index:9500;background:#1a0d06;opacity:1;transition:opacity .24s ease;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;animation:bookIn .3s ease-out}
+/* fekvő telefonon is teljes értékű: a „fordítsd el” kérés nem takarja a könyvet (ui/components/controls.css) */
+body:has(#bookOv)::after{content:none}
+#bookOv{position:fixed;inset:0;z-index:9500;background:#1a0d06;opacity:1;transition:opacity .24s ease;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;animation:bookIn .2s ease-out}
 #bookOv.out{opacity:0;pointer-events:none}
-@keyframes bookIn{from{opacity:0;transform:scale(1.03)}}
+@keyframes bookIn{from{opacity:0}}
 #bookCv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bookCv:focus,#bookCv:focus-visible{outline:none}
 #bookOv .du-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px)}

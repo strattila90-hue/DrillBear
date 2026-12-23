@@ -29,7 +29,7 @@ A.core=t=>{const U0=A.fit(230),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,z=1+.2*F.
  P.u=U0;G.pix(1.02,0,0);G.fill('#fff6dc',1-F.ss(t,.1,1.5))};
 // ---- a nagy szem kitágult, barátságos pupillája visszatükrözi az embert; aztán lassan lehunyja ----
 let IR=null,iw=0,ih=0;const iris=(R,cx,cy,u)=>{const w=P.w,H=P.h;if(IR&&iw===w&&ih===H)return IR;iw=w;ih=H;IR=new Float32Array(w*H);for(let y=0,i=0;y<H;y++)for(let x=0;x<w;x++,i++){const ex=(x-cx)/u,ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R;if(e<1){const an=Math.atan2(ey,ex);IR[i]=70*(F.n1(an*15+3)*.6+F.n1(an*37+e*3)*.4)-80*Math.pow(e,5)+F.n1(e*13)*14}else IR[i]=70-60*(e-1)}return IR};
-G.fr.push(()=>{IR=RY=RD=PA=PB=WD=null});
+G.fr.push(()=>{IR=RY=RD=PA=PB=PL=WD=null});
 A.wake=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,cl=F.ss(t,2.7,4.25),op=(1-cl)*(1-.94*F.win(t,1.62,1.74,1.78,2)),a=Math.min(w*.74,154*u),B=Math.min(74*u,H*.3),R=Math.min(62*u,H*.27),pw=F.lerp(4.2,25,F.ss(t,.25,1.2))-5*cl,T=P.T,M=P.M,I=iris(R,cx,cy,u);P.pal(0,ROC,0);P.pal(1,EYE,0);P.all(4,0);
  for(let x=0;x<w;x++){const X=(x-cx)/a,q0=1-X*X,c=q0>0?Math.pow(q0,.8):0,up=(-c*op*.98-(1-op)*.02)*B+cy,lo=(c*op*.86+(1-op)*.02)*B+cy,ex=(x-cx)/u,ax=Math.abs(ex);
   for(let y=0,i=x;y<H;y++,i+=w){if(q0>0&&y>up&&y<lo){const ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R;let v=I[i];if(e<1){const ew=ey*u/(R*.86),i2=1-ew*ew,sl=i2>.02?ax/(pw*Math.sqrt(i2)):9;if(sl<1&&i2>0)v=4;else v=158+v+62*Math.max(0,1-(sl-1)*.6)*(1-e*.4)}const g=(y-up)/u;if(g<11)v*=.3+.064*g;const g2=(lo-y)/u;if(g2<5)v*=.5+.1*g2;T[i]=v*(1-.45*cl);M[i]=1;continue}
@@ -44,11 +44,13 @@ A.wake=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,cl=F.ss(t,2.7,4.25)
  for(let k=0;k<46;k++){const y=(h(k)*H-t*(5+9*h(k+3))*u+H*3)%H,x=h(k+7)*w+Math.sin(t*.6+k)*3*u;P.pt(x,y,60+150*h(k+1)*(.3+.7*op),1)}
  G.pix(1.02+.05*F.ss(t,0,5),0,0);G.fill('#fff6dc',.9*(1-F.ss(t,0,.3)));G.fill('#000',F.ss(t,4.75,5.3));if(t>5.25&&!PB)page()};
 // ---- az elkészült utolsó lap: a ceruza felteszi az utolsó pontot, és a fény végigfut minden rétegen ----
-let PA=null,PB=null,WD=null,g0=null;const PW=720,PH=1010,MG=26,NW=300,NH=420;
+let PA=null,PB=null,PL=null,WD=null,g0=null;const PW=720,PH=1010,MG=26,NW=300,NH=420;
 const cv=(w,H,s)=>{const c=document.createElement('canvas');c.width=w*s;c.height=H*s;const q=c.getContext('2d');q.scale(s,s);return[c,q]};
-const page=()=>{const E=W.PAGE;g0=E.geo(50,64,PW-100,PH-104);let c=cv(PW+2*MG,PH+2*MG,1.9);c[1].translate(MG,MG);W.DESK2.book(c[1],{x:0,y:0,tw:PW,pw:PW,ph:PH,land:false});E.draw(c[1],g0,6371e3);PB=c[0];c=cv(NW,NH,4);c[1].translate(NW/2-g0.cx,NH/2-g0.cy);E.paper(c[1],0,0,PW,PH,3);E.draw(c[1],g0,6371e3);PA=c[0];c=cv(420,560,1);W.DESK2.wood(c[1],420,560);WD=c[0]};
-A.page=t=>{if(!PB)page();const x=G.x,w=G.w,H=G.h,R=g0.R,core=W.PAGE.RK[9]*R,z0=Math.log(Math.min(w,H*1.1)/(core*2.1)),z1=Math.log(Math.min(w/(PW*1.07),H/(PH*1.09))),e=F.sm(F.seg(t,1.05,4.1)),s=Math.exp(z0+(z1-z0)*e)*(1+.03*F.ss(t,0,1.1)),px=g0.cx+(PW/2-g0.cx)*e,py=g0.cy+(PH/2-g0.cy)*Math.pow(e,1.4),ro=-.07*(1-F.ss(t,1,4));
- x.drawImage(WD,0,0,w,H);x.save();x.translate(w/2,H/2);x.rotate(ro);x.scale(s,s);x.translate(-px,-py);x.drawImage(PB,-MG,-MG,PW+2*MG,PH+2*MG);
+const page=()=>{const E=W.PAGE;g0=E.geo(50,64,PW-100,PH-104);let c=cv(PW+2*MG,PH+2*MG,1.9);c[1].translate(MG,MG);W.DESK2.book(c[1],W.DESK2.dim(0,0,PW,PH));E.draw(c[1],g0,6371e3);PB=c[0];c=cv(NW,NH,4);c[1].translate(NW/2-g0.cx,NH/2-g0.cy);E.paper(c[1],0,0,PW,PH,3);E.draw(c[1],g0,6371e3);PA=c[0];c=cv(420,560,1);W.DESK2.wood(c[1],420,560);WD=c[0]};
+// a bal lap (csak széles képen látszik): az utolsó réteg metszete a keretében
+const left=()=>{const c=cv(PW,PH+2*MG,1),q=c[1],L=W.DESK2.dim(0,0,PW,PH),g=PW*.07,ew=PW-2.4*g,eh=ew*.82,id=W.BOOKD.LEG[10];q.translate(PW+MG,MG);W.DESK2.book(q,L);L.land=true;L.e=[g-PW,(PH-eh)/2,ew,eh];W.DESK2.frame(q,L);q.imageSmoothingEnabled=false;q.drawImage(W.BK3.snap(id,W.BOOKD.WIN[id][1]-.3,Math.round(ew),Math.round(eh),112),g-PW,(PH-eh)/2,ew,eh);PL=c[0]};
+A.page=t=>{if(!PB)page();const x=G.x,w=G.w,H=G.h,two=w/H>1.3,R=g0.R,core=W.PAGE.RK[9]*R,z0=Math.log(Math.min(w,H*1.1)/(core*2.1)),z1=Math.log(Math.min(w/(PW*(two?2.1:1.07)),H/(PH*1.09))),e=F.sm(F.seg(t,1.05,4.1)),s=Math.exp(z0+(z1-z0)*e)*(1+.03*F.ss(t,0,1.1)),px=g0.cx+((two?0:PW/2)-g0.cx)*e,py=g0.cy+(PH/2-g0.cy)*Math.pow(e,1.4),ro=-.07*(1-F.ss(t,1,4));
+ x.drawImage(WD,0,0,w,H);x.save();x.translate(w/2,H/2);x.rotate(ro);x.scale(s,s);x.translate(-px,-py);if(two){if(!PL)left();x.drawImage(PL,-PW-MG,-MG,PW+1,PH+2*MG)}x.drawImage(PB,-MG,-MG,PW+2*MG,PH+2*MG);
  if(s>1.45){x.globalAlpha=F.cl((s-1.45)/.7,0,1);x.drawImage(PA,g0.cx-NW/2,g0.cy-NH/2,NW,NH);x.globalAlpha=1}
  // fényhullám a középpontból a felszínig
  const u=F.seg(t,.72,3.5),rr=(F.out3(u)*.5+u*.5)*1.16*R;if(u>0&&u<1){x.globalCompositeOperation='lighter';x.strokeStyle='#ffd27a';for(let k=0;k<4;k++){x.globalAlpha=[.1,.16,.26,.5][k]*(1-u*.75);x.lineWidth=[74,40,18,5][k];x.beginPath();x.arc(g0.cx,g0.cy,Math.max(.1,rr-k*3),0,PI2);x.stroke()}x.globalCompositeOperation='source-over'}

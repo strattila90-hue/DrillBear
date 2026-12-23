@@ -1,5 +1,5 @@
 /* DrillBear™ – a nyitott könyv az asztalon (v7.42): deszkák, lámpafény, bőrkötés, lapok, a metszet kerete.
-   Álló képen egy magas lap (fent a metszet, alatta a Föld szelete), fekvőn két lap egymás mellett. Nyitáskor egyszer rajzolódik ki, háttérvászonra. */
+   Álló képen a jobb lap látszik (fent a metszet, alatta a Föld szelete), a bal oldal kilóg a képből; fekvőn mindkét lap. Nyitáskor egyszer rajzolódik ki, háttérvászonra. */
 (function(W){
 'use strict';
 const h=W.FTL.h,n1=W.FTL.n1,P=W.PAGE,INK=W.BOOKD.INK;
@@ -10,7 +10,9 @@ const DESK={
  lay(w,H,top,side){const land=w/H>1.05;let x,y,pw,ph,e,m;
   if(land){const ah=H-22,tw=Math.max(80,Math.min(w-2*side,ah*1.94));pw=tw/2;ph=Math.min(ah,pw*1.34);x=(w-tw)/2;y=(H-ph)/2-1;const g=pw*.07,ew=pw-2.4*g,eh=Math.min(ew*.82,ph-2*g);e=[x+g,y+(ph-eh)/2,ew,eh];m=[x+pw+pw*.07,y+ph*.035,pw*.88,ph*.93]}
   else{const ah=Math.max(80,H-top-16);pw=Math.min(w-24,ah*.66);ph=Math.min(ah,pw*2.15);x=(w-pw)/2;y=top+(ah-ph)/2;const g=pw*.06,ew=pw-2*g-pw*.02,eh=Math.min(ew*.64,ph*.36);e=[x+g+pw*.02,y+g,ew,eh];const my=y+g+eh+pw*.075;m=[x+pw*.05,my,pw*.92,y+ph-my-pw*.04]}
-  return{land,x,y,pw,ph,tw:land?pw*2:pw,e,m,g:P.geo(m[0],m[1],m[2],m[3])}},
+  return Object.assign(DESK.dim(land?x+pw:x,y,pw,ph),{land,e,m,g:P.geo(m[0],m[1],m[2],m[3])})},
+ // egy nyitott könyv méretei: sx a gerinc, y a lapok teteje, pw×ph egy lap, c a fedél túlnyúlása, k a rajz nagyítása
+ dim(sx,y,pw,ph){return{sx,y,pw,ph,c:Math.max(3,Math.min(9,pw*.026)),k:pw/360}},
  // asztal: deszkák, erezet, lámpafény
  wood(q,w,H){q.fillStyle=lin(q,0,0,w*.4,H,0,'#4a2d18',.5,'#2f1a0d',1,'#1a0d06');q.fillRect(0,0,w,H);const n=Math.max(3,Math.round(H/118)),b=H/n;q.lineCap='round';
   for(let i=0;i<n;i++){const y=i*b;q.fillStyle=`rgba(${i%2?'255,190,120':'0,0,0'},${.03+.05*h(i*7)})`;q.fillRect(0,y,w,b);
@@ -18,16 +20,16 @@ const DESK={
    q.fillStyle='rgba(8,3,1,.75)';q.fillRect(0,y-1,w,2);q.fillStyle='rgba(255,200,130,.09)';q.fillRect(0,y+1,w,1)}
   const g=q.createRadialGradient(w*.5,H*.3,0,w*.5,H*.3,Math.max(w,H)*.72);g.addColorStop(0,'rgba(255,186,98,.42)');g.addColorStop(.5,'rgba(255,150,70,.12)');g.addColorStop(1,'rgba(255,140,60,0)');q.globalCompositeOperation='lighter';q.fillStyle=g;q.fillRect(0,0,w,H);q.globalCompositeOperation='source-over';
   const v=q.createRadialGradient(w/2,H*.45,Math.min(w,H)*.3,w/2,H*.45,Math.hypot(w,H)*.58);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');q.fillStyle=v;q.fillRect(0,0,w,H)},
- // bőrkötés rézsarkokkal, lapköteg, lapok
- book(q,L){const{x,y,tw,pw,ph,land}=L,c=Math.max(3,Math.min(9,pw*.026)),k=pw/360;
-  q.save();q.shadowColor='rgba(0,0,0,.8)';q.shadowBlur=26*k+6;q.shadowOffsetY=9*k;q.fillStyle='#2a1409';rr(q,x-c,y-c,tw+2*c,ph+2*c,7*k);q.fill();q.restore();
-  q.fillStyle='#8d2b1c';const rx=x+tw*(land?.8:.78);q.beginPath();q.moveTo(rx,y+ph);q.lineTo(rx+11*k,y+ph);q.lineTo(rx+11*k,y+ph+c+9*k);q.lineTo(rx+5.5*k,y+ph+c+4*k);q.lineTo(rx,y+ph+c+9*k);q.closePath();q.fill();
-  q.fillStyle=lin(q,x,y,x+tw,y+ph,0,'#6d3a1c',.5,'#4a2410',1,'#321608');rr(q,x-c,y-c,tw+2*c,ph+2*c,7*k);q.fill();q.strokeStyle='rgba(255,200,130,.25)';q.lineWidth=1;q.stroke();
-  for(const[X,Y,a,b]of[[x-c,y-c,1,1],[x+tw+c,y-c,-1,1],[x-c,y+ph+c,1,-1],[x+tw+c,y+ph+c,-1,-1]]){const s=27*k;q.fillStyle=lin(q,X,Y,X+a*s,Y+b*s,0,'#f2cf7c',.5,'#b8843a',1,'#6d4617');q.beginPath();q.moveTo(X,Y);q.lineTo(X+a*s,Y);q.quadraticCurveTo(X+a*s*.42,Y+b*s*.42,X,Y+b*s);q.closePath();q.fill()}
-  for(let i=4;i>0;i--){q.fillStyle=i%2?'#c9b17c':'#e6d6aa';q.fillRect(x-(land?i*k*.7:0),y+i*.5*k,tw+(land?i*k*1.4:i*k*.9),ph+i*k*.35)}
-  if(land){P.paper(q,x,y,pw,ph,3);P.paper(q,x+pw,y,pw,ph,17)}else P.paper(q,x,y,pw,ph,3);
-  // a lapok íve a kötésnél
-  const f=(X,s)=>{const b=pw*.17;q.fillStyle=lin(q,X,0,X+s*b,0,0,'rgba(52,26,8,.62)',.16,'rgba(70,38,12,.3)',.42,'rgba(70,38,12,.05)',.62,'rgba(255,250,232,.2)',1,'rgba(255,250,232,0)');q.fillRect(Math.min(X,X+s*b),y,b,ph)};if(land){f(x+pw,-1);f(x+pw,1);q.fillStyle='rgba(30,14,4,.7)';q.fillRect(x+pw-.7,y,1.4,ph)}else f(x,1)},
+ // a kötés: két bőrtábla rézsarkokkal, árnyékkal, alul a könyvjelző szalag
+ board(q,L){const{sx,y,pw,ph,c,k}=L,X0=sx-pw-c,X1=sx+pw+c,w=X1-X0,H=ph+2*c;
+  q.save();q.shadowColor='rgba(0,0,0,.8)';q.shadowBlur=26*k+6;q.shadowOffsetY=9*k;q.fillStyle='#2a1409';rr(q,X0,y-c,w,H,7*k);q.fill();q.restore();
+  q.fillStyle='#8d2b1c';const rx=sx+pw*.7;q.beginPath();q.moveTo(rx,y+ph);q.lineTo(rx+11*k,y+ph);q.lineTo(rx+11*k,y+ph+c+9*k);q.lineTo(rx+5.5*k,y+ph+c+4*k);q.lineTo(rx,y+ph+c+9*k);q.closePath();q.fill();
+  q.fillStyle=lin(q,X0,y,X1,y+ph,0,'#6d3a1c',.5,'#4a2410',1,'#321608');rr(q,X0,y-c,w,H,7*k);q.fill();q.strokeStyle='rgba(255,200,130,.25)';q.lineWidth=1;q.stroke();
+  for(const[X,Y,a,b]of[[X0,y-c,1,1],[X1,y-c,-1,1],[X0,y+ph+c,1,-1],[X1,y+ph+c,-1,-1]]){const s=27*k;q.fillStyle=lin(q,X,Y,X+a*s,Y+b*s,0,'#f2cf7c',.5,'#b8843a',1,'#6d4617');q.beginPath();q.moveTo(X,Y);q.lineTo(X+a*s,Y);q.quadraticCurveTo(X+a*s*.42,Y+b*s*.42,X,Y+b*s);q.closePath();q.fill()}},
+ // a lapköteg széle, a két lap papírja és az ívük a kötésnél
+ pages(q,L){const{sx,y,pw,ph,k}=L;for(let i=4;i>0;i--){q.fillStyle=i%2?'#c9b17c':'#e6d6aa';q.fillRect(sx-pw-i*k*.7,y+i*.5*k,2*pw+i*k*1.4,ph+i*k*.35)}P.paper(q,sx-pw,y,pw,ph,17);P.paper(q,sx,y,pw,ph,3);
+  const b=pw*.17;for(const s of[-1,1]){q.fillStyle=lin(q,sx,0,sx+s*b,0,0,'rgba(52,26,8,.62)',.16,'rgba(70,38,12,.3)',.42,'rgba(70,38,12,.05)',.62,'rgba(255,250,232,.2)',1,'rgba(255,250,232,0)');q.fillRect(Math.min(sx,sx+s*b),y,b,ph)}q.fillStyle='rgba(30,14,4,.7)';q.fillRect(sx-.7,y,1.4,ph)},
+ book(q,L){DESK.board(q,L);DESK.pages(q,L)},
  // a metszet kettős tintakerete, sarokdísszel; álló képen alatta tintacikornya
  frame(q,L){const[X,Y,w,H]=L.e,k=L.pw/360;q.save();q.fillStyle='rgba(92,58,24,.2)';q.fillRect(X,Y,w,H);q.strokeStyle=INK;q.lineJoin='miter';q.globalAlpha=.9;q.lineWidth=2.2*k;q.strokeRect(X-7*k,Y-7*k,w+14*k,H+14*k);q.lineWidth=.9*k;q.strokeRect(X-3*k,Y-3*k,w+6*k,H+6*k);
   for(const[a,b]of[[0,0],[1,0],[0,1],[1,1]]){const cx=X-7*k+a*(w+14*k),cy=Y-7*k+b*(H+14*k),s=5.4*k;q.fillStyle=W.BOOKD.PAPER[0];q.globalAlpha=1;q.beginPath();q.moveTo(cx-s,cy);q.lineTo(cx,cy-s);q.lineTo(cx+s,cy);q.lineTo(cx,cy+s);q.closePath();q.fill();q.globalAlpha=.9;q.lineWidth=1.2*k;q.stroke();q.fillStyle=INK;q.beginPath();q.arc(cx,cy,1.5*k,0,7);q.fill()}

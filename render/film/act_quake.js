@@ -9,6 +9,13 @@ const HL=[0,0,0];
 A.scar=()=>{const x=G.x;x.strokeStyle='rgba(196,160,112,.35)';crack(1,2.2,5);x.strokeStyle='#120a07';crack(1,0,6)};
 // a repedés mélyén izzó fény (zárófilm), p: 0–1
 A.ember=p=>{const x=G.x;x.globalCompositeOperation='lighter';for(let k=0;k<3;k++){x.globalAlpha=[.16,.4,.9][k]*p;x.strokeStyle=['#ff5a14','#ff8a24','#ffd98a'][k];crack(1,0,[22,10,3.4][k])}G.nor()};
+// ---- a régi könyv: kiesik a kezéből, átfordul, a gerincére érkezik, szétnyílik, és még peregnek a lapjai (render/film/book3d.js) ----
+// a gerinc távolabbi vége a padlón; a becsapódás ideje; lapok: [késés, dőlés ideje, merre (1 balra), előlap, hátlap]
+const K=W.BK3,E=W.LEAF,BX=380,BY=502,HIT=.62,LV=[[0,.42,1,'r','p1'],[.08,.5,1,'r','p2'],[.2,.62,1,'r','l'],[0,.44,0,'p4','l'],[.1,.56,0,'p3','l'],[.2,.76,0,'earth','earthB']];
+A.fall=t=>{const q=F.seg(t,.08,HIT);if(q<1){K.shade(BX-8,BY+30,.2+.8*q*q,170*(1-q));if(K.begin(F.lerp(338,BX-7.7,q),318+(BY-322.5+90)*q*q-90*q,1)){K.closed(q);K.end()}return}
+ const p=E.open(F.seg(t,HIT,HIT+.4)),fl=.06*Math.max(0,F.n1(t*7.3))*F.ss(t,1.5,1.8);K.shade(BX-8,BY+30,1,0);if(!K.begin(BX,BY,0,2))return;K.left(p,'l');
+ for(let i=0;i<LV.length;i++){const l=LV[i],w=F.seg(t,HIT+.06+l[0],HIT+.06+l[0]+l[1]),e=w*w*(1.5-.5*w);if(i===3)K.right(p,'r');K.leaf(l[2]?.5+.5*e:Math.max(.5-.5*e,i===5?fl:0),p,l[3],l[4])}K.end();
+ for(let k=0;k<9;k++)G.puff(1,BX-8+(k-4)*24,BY+44+9*h(k),15+12*h(k+4),F.seg(t,HIT+.02+.05*h(k+2),HIT+.6+.5*h(k)),.75)};
 A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13),an=(.42*Math.sin(t*5.1+.5)+.12*Math.sin(t*8.7))*(G.calm?.4:1),pw=F.cl((t<.1?.15:1)*(.82+.3*F.n1(t*26))*(F.n1(t*7+3)>.55?.35:1),0,1.1);
  G.view(C.quake,t,s,0);G.im('ws',0,-372);G.im('wu',150,-372);
  // repedés a vakolaton
@@ -18,8 +25,7 @@ A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13
  {const q=F.seg(t,.35,1),r=F.seg(t,1,1.7),up=t<.35?0:1,hx=F.lerp(0,20,q)+r*16,hy=-60*Math.sin(Math.min(1,q*1.9)*3.1416)*(q<.53?1:0)+F.in3(F.seg(q,.3,1))*226-Math.abs(Math.sin(r*6.283))*22*(1-r);HL[0]=(q*5+r*1.283)*up+bj*.02*(1-up);HL[1]=hx+(up?0:bj);HL[2]=hy-(up?0:Math.abs(bj))}
  const mj=F.n1(t*33+9)*2.2;x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(270,502,112,12,0,0,7);x.fill();x.globalAlpha=1;G.rt('m3',250,500,mj*.006,1,1,mj,-Math.abs(mj)*.7);
  G.rt('hl',502,284,HL[0],1,1,HL[1],HL[2]);
- // a könyv a földre esik és kinyílik
- {const q=F.seg(t,.08,.62),X=F.lerp(338,404,q),Y=F.lerp(330,540,q*q*.8+q*.2),fl=q<1?Math.cos(q*9.4):1,b=G.I.bk;if(b){x.save();x.translate(X,Y);x.rotate((1-q)*1.4-.06);x.transform(1,0,-.35*q,1,0,0);x.scale(.17,.17*(q<1?.25+.75*Math.abs(fl):.62));x.fillStyle='#000';x.globalAlpha=.35*q;x.fillRect(-380,-220,800,520);x.globalAlpha=1;x.drawImage(b,-391,-254);const bl=G.I.blank;if(bl)x.drawImage(bl,184-391,26-254);x.restore()}}
+ A.fall(t);
  // kilengő lámpa és fénykúpja
  x.save();x.translate(398,-318);x.rotate(an);x.globalCompositeOperation='lighter';G.al(.3*pw);x.drawImage(G.gl[1],0,0,128,128,-260,100,520,980);G.al(.3*pw);x.drawImage(G.gl[0],0,0,128,128,-140,60,280,700);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#17181a';x.fillRect(-1.6,0,3.2,130);x.drawImage(G.I.fa,D.AT.lamp[1],D.AT.lamp[2],88,52,-44,128,88,52);x.restore();
  const lx=398-Math.sin(an)*170,ly=-318+Math.cos(an)*172;G.glow(0,lx,ly,60,44,.9*pw);
@@ -78,16 +84,13 @@ A.earth=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,e=F.ss(t,.35,1.75),K=70,R0=Math.
  if(z>.02){const s=62*u*z,b=top+1*u;P.limb(cx-.2*s,b,Math.max(.5,1.1*u*z),cx-.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);P.limb(cx+.2*s,b,Math.max(.5,1.1*u*z),cx+.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);for(let k=0;k<5;k++){const a=k/5,c=(k+1)/5;P.limb(cx-(.2-.17*a)*s,b-a*s,.6*u*z,cx+(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0);P.limb(cx+(.2-.17*a)*s,b-a*s,.6*u*z,cx-(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0)}P.dsc(cx,b-s,Math.max(1,2.2*u*z),Math.max(1,2.2*u*z),250,1);P.rad(cx,b-s*.5,34*u*z,44*u*z,60);P.bx(cx-.34*s,b-.12*s,cx-.2*s,b,12,3);P.bx(cx-.31*s,b-.08*s,cx-.27*s,b-.04*s,220,1)}
  P.limb(cx,top,Math.max(.6,1.2*u*Math.sqrt(z)),cx,top+Math.max(1.6*u,150*u*z),Math.max(.6,1*u*Math.sqrt(z)),240,1,0);P.dsc(cx,top,(1.4+.5*Math.sin(t*9))*u,(1.4+.5*Math.sin(t*9))*u,235,1);P.rad(cx,top,8*u,8*u,60);
  G.pix(1+.04*F.ss(t,1.8,3.6),0,0);G.fill('#000',Math.max(1-F.ss(t,0,.25),F.ss(t,3.4,3.6)))};
-// a földre esett könyv helyi rendszere (a rengés végén ugyanitt fekszik)
-A.fallen=q=>{const x=G.x;x.translate(404,540);x.rotate(-.06);x.transform(1,0,-.35,1,0,0);x.scale(.17,.105);x.translate(-391,-254);x.fillStyle='#000';x.globalAlpha=.35*q;x.fillRect(14,40,800,520);x.globalAlpha=1};
 A.blank=t=>{const x=G.x,L1=.55+.45*F.ss(t,.1,1.3)*(1-.08*Math.max(0,F.n1(t*13)));G.view(C.blank,t,1.2*F.hit(t,0,.4),0);G.im('ws',0,-372);A.scar();G.sp('br',0,0);G.sp('hl',36,226);
- x.save();A.fallen(1);G.im('bk',0,0);G.im('blank',184,26);
- // a képes lap átfordul: mögötte már nincs semmi
- const f=F.ss(t,.25,1),c=Math.cos(f*Math.PI),s=Math.sin(f*Math.PI),b=G.I.bk;if(f<1&&b){x.save();x.fillStyle='#000';x.globalAlpha=.3*s;x.fillRect(152,22,470*Math.max(0,c)+60*s,404);x.globalAlpha=1;x.translate(152,0);x.transform(c,-.62*s,0,1,0,0);if(c>=0)x.drawImage(b,152,20,470,408,0,20,470,408);else{x.fillStyle='#e9dcc0';x.fillRect(0,22,466,404)}x.fillStyle='#1c0f06';x.globalAlpha=.42*s;x.fillRect(0,20,470,408);x.restore()}
- x.fillStyle='#7d6246';for(let k=0;k<150;k++){const q=k*3.3,T0=.8+h(q)*1.5,p=F.seg(t,T0-.7,T0),X=130+500*h(q+1),Y=30+400*h(q+2),r=2+4*h(q+3);if(p<=0)continue;x.globalAlpha=(p<1?.55:.42)*(.5+.5*h(q+4));x.fillRect(X+(1-p)*F.n1(q+t)*30,Y-(1-p)*520,r,r)}x.globalAlpha=1;
+ // a huzat átfordítja a képes lapot, utána még egyet: mögöttük már nincs semmi
+ K.shade(BX-8,BY+30,1,0);if(K.begin(BX,BY)){const a=F.ss(t,.28,1.02),b=F.ss(t,.6,1.3);K.left(1,'l');K.right(1,'r');if(a>.5){K.leaf(a,1,'earth','earthB');if(b>0)K.leaf(b,1,'r','l')}else{if(b>0)K.leaf(b,1,'r','l');K.leaf(a,1,'earth','earthB')}K.end();
+  // por hull a lapokra, és ott marad
+  x.fillStyle='#7d6246';for(let k=0;k<130;k++){const q=k*3.3,T0=1.1+h(q)*1.25,p=F.seg(t,T0-.6,T0),r=.35+.6*h(q+3);if(p<=0)continue;const u=-70+146*h(q+1),v=3+80*h(q+2);x.globalAlpha=(p<1?.55:.42)*(.5+.5*h(q+4));x.fillRect(K.X(u,v)+(1-p)*F.n1(q+t)*5,K.Y(u,v,7)-(1-p)*62,r,r)}x.globalAlpha=1}
  // a kéz végigsimít az üres lapon
- const m=F.out3(F.seg(t,1.25,2.1));if(m>0){const X=F.lerp(760,330,m)+14*Math.sin(t*3),Y=F.lerp(560,236,m);x.fillStyle='#000';G.al(.25*m);x.beginPath();x.ellipse(X+34,Y+34,60,22,.7,0,7);x.fill();x.globalAlpha=1;}
- x.restore();if(m>0){const X=F.lerp(500,392,m)+2.4*Math.sin(t*3),Y=F.lerp(600,536,m)+1.2*Math.sin(t*4);x.save();x.translate(X,Y);x.scale(.215,.2);G.sp('h2',-503,-288);x.restore()}
+ const m=F.out3(F.seg(t,1.35,2.1));if(m>0){const X=F.lerp(520,404,m)+2.4*Math.sin(t*3),Y=F.lerp(596,526,m)+1.2*Math.sin(t*4);x.fillStyle='#000';G.al(.22*m);x.beginPath();x.ellipse(X+7,Y+4.5,11,3.4,.5,0,7);x.fill();x.globalAlpha=1;x.save();x.translate(X,Y);x.scale(.215,.2);G.sp('h2',-503,-288);x.restore()}
  for(let k=0;k<7;k++)G.puff(k%2,250+300*h(k),470+110*h(k+4),26+24*h(k+2),F.seg(t,-.3+h(k)*.4,1.2+h(k+1)*.8),.5);
- G.dust(30,250,360,560,600,t+4,1.2,.7,11);G.glow(1,404,540,150,90,.16*L1);G.fill('#05060a',(1-L1)*1.2);G.fill('#000',1-F.ss(t,0,.25))};
+ G.dust(30,250,360,560,600,t+4,1.2,.7,11);G.glow(1,404,530,150,90,.16*L1);G.fill('#05060a',(1-L1)*1.2);G.fill('#000',1-F.ss(t,0,.25))};
 })(window);

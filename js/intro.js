@@ -26,7 +26,7 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
   const el=document.createElement('div');el.id='introOv';el.className=P===FILM?'wait':'wait fin';el.innerHTML='<canvas id="introCv"></canvas><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" id="introSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
   el.querySelector('#introSkip').addEventListener('click',e=>{e.stopPropagation();INTRO.end()});
   FSTG.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());FSTG.res=RES[INTRO.q];FSTG.cap=CAP[INTRO.q];
-  FSTG.load().then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}el.classList.remove('wait','fin');INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
+  FSTG.load().then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}if(P===FILM&&W.BK3)try{for(let i=0;i<9&&!BK3.warm();i++);}catch(e){err(e)}el.classList.remove('wait','fin');INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
   setTimeout(()=>{if(INTRO.on&&INTRO.el===el&&!INTRO.run)INTRO.fail()},WAIT);return true},
  // nem jött le minden kép: a film ebben a munkamenetben kimarad, de nem számít látottnak
  fail(){INTRO.off=true;INTRO.end(true)},
@@ -45,8 +45,8 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
  tune(){if(INTRO.n>20&&INTRO.ms/INTRO.n>25&&INTRO.q<2){INTRO.q++;FSTG.res=RES[INTRO.q];FSTG.cap=CAP[INTRO.q]}INTRO.n=INTRO.ms=0},
  // a rengés, a csapás és az indítás a kézben is érződik
  buzz(){const H=INTRO.P.HAP;if(!H)return;while(INTRO.h<H.length&&H[INTRO.h]<=INTRO.t){if(INTRO.t-H[INTRO.h]<.3&&W.NAT&&NAT.hap&&!FSTG.calm)NAT.hap(H[INTRO.h+1]);INTRO.h+=2}},
- // vissza gomb, Esc, szóköz, Enter: kihagyás; más billentyű nem jut el a játékhoz
- key(e){if(!INTRO.on)return;const k=e.key;if(k==='Escape'||k===' '||k==='Enter'||k==='Backspace'){e.preventDefault();INTRO.end()}e.stopPropagation()}
+ // vissza gomb, Esc, szóköz, Enter: kihagyás; más billentyű nem jut el a játékhoz (és a film alatt nyitva lévő könyvhöz sem)
+ key(e){if(!INTRO.on)return;const k=e.key;if(k==='Escape'||k===' '||k==='Enter'||k==='Backspace'){e.preventDefault();INTRO.end()}e.stopImmediatePropagation()}
 };
 W.INTRO=INTRO;
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',INTRO.key,true);
