@@ -7,12 +7,17 @@ const LV=[307,104,308,140,309,175,307,205,312,225,322,250,332,280,345,310,352,34
 const lava=(u,k)=>{const n=LV.length/2-1,q=F.cl(u,0,1)*n,i=Math.min(n-1,q|0),f=q-i;return LV[i*2+k]+(LV[i*2+2+k]-LV[i*2+k])*f};
 // a lámpa fénye: kattanás, hunyorgás, égés
 const lit=t=>t<.6?0:t<.68?.9:t<.8?.12:t<.9?.8:t<.98?.25:F.cl(.7+(t-.98)*.6,0,1)*(1-.05*Math.max(0,F.n1(t*21)));
-A.face=(n,x,y,t,b)=>{const p=(t-b);if(p<0||p>.15)return;const q=G.x;q.fillStyle='#d68d63';q.fillRect(x[0],x[1],x[2],x[3]);q.fillRect(y[0],y[1],y[2],y[3]);q.fillStyle='#1d120d';q.fillRect(x[0],x[1]+x[3]-1.6,x[2],1.8);q.fillRect(y[0],y[1]+y[3]-1.6,y[2],1.8)};
+// pislogás: félig csukott (h) és csukott (c) szem, az arc saját bőréből; első használatkor készül el (helyek: data/film.js LID)
+for(const n in D.LID){const r=D.LID[n].R;for(const k of'hc')D.AT[n+k]=[n+k,0,0,r[2],r[3],r[0],r[1]]}
+const lid=(n,k)=>{const{R,E,S,c}=D.LID[n],a=D.AT[n],I=G.I[a[0]],sx=a[1]-a[5],sy=a[2]-a[6],v=document.createElement('canvas'),q=v.getContext('2d');v.width=R[2];v.height=R[3];q.drawImage(I,sx+R[0],sy+R[1],R[2],R[3],0,0,R[2],R[3]);q.translate(-R[0],-R[1]);
+ for(const e of E){const l=e[1]+Math.round(e[3]*(k==='c'?.66:.4));q.drawImage(I,sx+S[0],sy+S[1],S[2],S[3],e[0],e[1],e[2],k==='c'?e[3]:l-e[1]);q.fillStyle='#78341a';for(let y=e[1];y<l;y++){const z=(y-e[1])/(l-e[1]),i=Math.round((1-z)*3);q.globalAlpha=.17*z;q.fillRect(e[0]+i,y,e[2]-2*i,1)}q.globalAlpha=1;q.fillStyle='#2b130b';for(let x=0;x<e[2];x++){const u=(x+.5)/e[2]*2-1;q.fillRect(e[0]+x,Math.round(l+c*(k==='c'?1:.5)*(.5-u*u)),1,2)}}return v};
+// n alak b másodperckor pislog: a rajzolandó szemhéj neve, vagy üres
+A.lids=(n,t,b)=>{const p=t-b;if(!(p>=0&&p<.16))return'';const k=p<.04||p>.115?'h':'c',id=n+k;if(!G.I[id])G.I[id]=lid(n,k);return id};
 A.lit=lit;
 A.lamp=t=>{const x=G.x,L=lit(t),br=1+.0045*Math.sin(t*2.1);G.view(C.lamp,t,0,0);const px=(G.V[1]-398)*.035,py=(G.V[2]-60)*.02;
  G.im('ws',0,-372);G.sp('lamp',0,0);G.sp('br',px*.6,py*.4);G.sp('hl',px*.6,py*.4);
  x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(290+px,488,118,13,0,0,7);x.fill();x.globalAlpha=1;
- x.save();x.translate(px,py+506);x.scale(1,br);x.translate(0,-506);G.sp('m1',0,0);A.face(0,[276,173.5,7,9.5],[302,175.5,7,9],t,2.75);x.restore();
+ x.save();x.translate(px,py+506);x.scale(1,br);x.translate(0,-506);G.sp('m1',0,0);const ey=A.lids('m1',t,2.75);if(ey)G.sp(ey,0,0);x.restore();
  // a könyvből derengő fény
  const g=F.ss(t,3.2,4.7);G.glow(1,330+px,250,150,120,.42*g);G.glow(0,296+px,190,60,60,.3*g*(.8+.2*F.n1(t*9)));
  x.save();G.scr();G.al(1-L);x.fillStyle='#04060c';x.globalAlpha=(1-L)*.94;x.fillRect(0,0,G.w,G.h);x.restore();

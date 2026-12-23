@@ -59,7 +59,7 @@ A.page=t=>{if(!PB)page();const x=G.x,w=G.w,H=G.h,two=w/H>1.3,R=g0.R,core=W.PAGE.
 // ---- a műhelyben kialszik a lámpa; a fal repedésében még kettőt dobban a mélység ----
 const BT=[3,3.24,4.2,4.44];
 A.shut=t=>{const x=G.x,L=t<2.1?1-.05*Math.max(0,F.n1(t*21)):t<2.16?.25:t<2.24?.8:t<2.3?.08:0,br=1+.0045*Math.sin(t*2.1);G.view(C.shut,t,0,0);const px=(G.V[1]-398)*.035,py=(G.V[2]-60)*.02;G.im('ws',0,-372);A.scar();G.sp('lamp',0,0);G.sp('br',px*.6,py*.4);G.sp('hl',px*.6,py*.4);x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(290+px,488,118,13,0,0,7);x.fill();x.globalAlpha=1;
- x.save();x.translate(px,py+506);x.scale(1,br);x.translate(0,-506);G.sp('m1',0,0);A.face(0,[276,173.5,7,9.5],[302,175.5,7,9],t,1.2);x.restore();G.glow(1,330+px,250,150,120,.3*L);G.glow(0,296+px,190,60,60,.24*L);
+ x.save();x.translate(px,py+506);x.scale(1,br);x.translate(0,-506);G.sp('m1',0,0);const ey=A.lids('m1',t,1.2);if(ey)G.sp(ey,0,0);x.restore();G.glow(1,330+px,250,150,120,.3*L);G.glow(0,296+px,190,60,60,.24*L);
  x.save();G.scr();x.fillStyle='#04060c';x.globalAlpha=(1-L)*.95;x.fillRect(0,0,G.w,G.h);x.restore();G.glow(0,398,-146,70*L+1,46*L+1,.95*L);G.glow(0,398,40,190,330,.13*L);G.dust(46,250,-90,560,440,t,2.1,.6*L,3);
  let p=0;for(let k=0;k<4;k++)p=Math.max(p,F.hit(t,BT[k],k&1?.42:.2)*(k&1?1:.7));if(p>.01){A.ember(p);G.glow(2,440,170,200,330,.34*p);G.glow(1,440,190,90,250,.3*p);G.glow(1,300,190,120,140,.12*p)}G.fill('#000',Math.max(1-F.ss(t,0,.5),F.ss(t,4.85,5.35)))};
 })(window);

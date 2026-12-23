@@ -2,7 +2,7 @@
    Tiszta függvények: nincs DOM, nincs vászon. A képpontra váltás a jelenet dolga (data/film.js PPM: képpont/méter).
    Szabadesés:   y = ½·g·t²,  T = √(2h/g);   pattanás: v₂ = e·v₁
    Inga:         φ = φ₀·e^(−kt)·cos(√(g/L)·t)
-   Dőlő torony:  φ″ = 3g/(2L)·φ → φ = φ₀·ch(ωt) + (v₀/ω)·sh(ωt)   (talpán elforduló rúd, 90°-nál megáll)
+   Dőlő torony:  φ″ = 3g/(2L)·φ, tehát φ = φ₀·ch(ωt) + (v₀/ω)·sh(ωt)   (talpán elforduló rúd, 90°-nál megáll)
    Műszer:       csillapított lengő rendszer ugrásválasza
    Rengés:       t = d/v; vp/vs = √3 (Poisson-test), Rayleigh-hullám: 0,92·vs
    Hullámfront a Földben: |∇T| = 1/v(r) (eikonál-egyenlet) sík polárrácson, a PREM sebességeivel */
@@ -38,7 +38,7 @@ const FPH={G,NR,NA,INF,
     if(v<T[o]-1e-3){T[o]=v;ch=1}}}if(!ch&&k>3)break}
   return T},
  // futási idő a q sugárnál, a szögnél (0…π), a rácspontok közt simítva
- at(T,q,a){const n=NR+1,x=F.cl(q,0,1)*NR,y=F.cl(a,0,Math.PI)/Math.PI*NA,i=Math.min(NR-1,x|0),j=Math.min(NA-1,y|0),u=x-i,v=y-j,o=j*n+i;return(T[o]*(1-u)+T[o+1]*u)*(1-v)+(T[o+n]*(1-u)+T[o+n+1]*u)*v}
+ at(T,q,a){const n=NR+1,x=F.cl(q||0,0,1)*NR,y=F.cl(a||0,0,Math.PI)/Math.PI*NA,i=Math.min(NR-1,x|0),j=Math.min(NA-1,y|0),u=x-i,v=y-j,o=j*n+i;return(T[o]*(1-u)+T[o+1]*u)*(1-v)+(T[o+n]*(1-u)+T[o+n+1]*u)*v}
 };
 W.FPH=FPH;if(typeof module!=='undefined')module.exports=FPH;
 })(typeof window!=='undefined'?window:globalThis);

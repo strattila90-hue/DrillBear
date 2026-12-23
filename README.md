@@ -40,6 +40,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **The book** on the Knowledge tab: the last page draws itself as deep as you have drilled, with a living engraving for each of the 11 layers. No text, no pop-ups; a dot on the tab shows when there is something new. Works at once with old saves.
 - **Reach the centre of the Earth** and the book opens into a short closing film.
 - Works offline, on phone, tablet and desktop, and respects the device's reduced-motion setting.
+- **Accurate physics and proportions in the film.** Man and machine share one scale in every shot, the drill head turns, and objects fall under real gravity. The P and S waves cross the Earth at measured speeds, the deepest borehole (12.262 km) is drawn to scale, and the skeleton appears only in sedimentary rock.
 
 ## What's new in v7.41 – main menu in landscape and in low windows
 - In landscape the main menu has two columns: the logo on the left, the drill bit with its buttons on the right. The buttons no longer overlap.

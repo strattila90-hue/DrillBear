@@ -112,6 +112,7 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **A könyv** a Tudás fülön: az utolsó lap addig rajzolódik ki, ameddig már lefúrtál, és mind a 11 réteghez egy megelevenedő metszet tartozik. Nincs szöveg, nincs felugró ablak; ha van új, egy pont jelzi a fülön. Régi mentéssel is azonnal működik.
 - **Ha eléred a Föld középpontját**, a könyvből rövid zárófilm indul.
 - Offline is megy, telefonon, táblagépen és gépen, és figyeli a készülék „kevesebb mozgás” beállítását.
+- **Pontos fizika és arányok a filmben.** Az ember és a gép mindenhol azonos léptékű, a fúrófej forog, a tárgyak szabadeséssel hullanak. A rengés P- és S-hulláma a Föld mért sebességeivel terjed, a legmélyebb fúrás (12,262 km) méretarányos, a csontváz pedig csak üledékes kőzetben fordul elő.
 
 ## v7.41 – főmenü fekvő telefonon és alacsony ablakban
 - Fekvő helyzetben a főmenü két oszlopos: balra a logó, jobbra a fúrófej a gombokkal. A gombok többé nem csúsznak egymásra.
