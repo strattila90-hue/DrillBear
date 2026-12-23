@@ -2293,6 +2293,21 @@ W.I18N_PACK={
 "Ash Lord":"Pán popola",
 "turning…":"otáča sa…",
 "FAST RETURN":"RÝCHLY NÁVRAT",
-"Press and hold":"Podrž stlačené"
+"Press and hold":"Podrž stlačené",
+"My saves":"Moje uložené hry",
+"Game 1":"Hra 1",
+"Save name":"Názov uloženej hry",
+"Machine level":"Úroveň stroja",
+"Last played":"Naposledy hrané",
+"Empty slot":"Voľné miesto",
+"Running now":"Práve beží",
+"Try it":"Vyskúšať",
+"Delete for good":"Natrvalo vymazať",
+"Normal game":"Bežná hra",
+"This save is damaged and cannot be opened.":"Táto uložená hra je poškodená a nedá sa otvoriť.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"Voľná hra: všetky vylepšenia na maxime, neobmedzené peniaze a palivo. Tvoje bežné hry to neovplyvní.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"Nová hra dostane vlastné miesto. Tvoja súčasná hra zostane zachovaná; kedykoľvek v nej môžeš pokračovať v časti Moje uložené hry.",
+"There is no empty slot. Delete a save first to start a new game.":"Nie je voľné miesto. Ak chceš začať novú hru, najprv vymaž niektorú uloženú.",
+"The current game could not be put aside (storage) – nothing has changed.":"Súčasnú hru sa nepodarilo odložiť (úložisko) – nič sa nezmenilo."
 };
 })(typeof window!=='undefined'?window:globalThis);

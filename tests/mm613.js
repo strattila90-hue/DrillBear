@@ -24,10 +24,10 @@ t('rendszerüzenet (FEEL.sys) nyitott menünél is látszik; függvényt is becs
  let thrown=false;try{f.F.sys(()=>{throw new Error('x')})}catch(e){thrown=true}ok(thrown);eq(f.F.sysOn,0,'a számláló visszaáll');
  f.F.toast('játék');eq(f.F.pend,'játék','sys után a játékbeli üzenet újra szünetel');
  f.open();f.close();f.close();ok(f.F.pend===''||f.F.pend==='játék')});
-t('bekötés: showMM/hideMM jelez a FEEL-nek, a frissítés rendszerüzenetként megy, vásárlás a menüben is visszajelez',()=>{const h=rd('index.html'),m=rd('js/mm2.js');
+t('bekötés: showMM/hideMM jelez a FEEL-nek, a frissítés rendszerüzenetként megy, a mentésváltás hibája a menüben is látszik',()=>{const h=rd('index.html'),m=rd('js/mm2.js');
  const mj=rd('ui/screens/mainmenu.js');ok(/function showMM\([^]*?FEEL\.mmOpen\(\)/.test(mj));ok(/function hideMM\(\)\{[^\n]*FEEL\.mmClose\(\)/.test(mj));
  ok(/const SYST=t=>/.test(h));ok(!/function share\(/.test(h),'a játékból nincs megosztás');
- const u=h.indexOf('function upd(');ok(u>0&&/SYST\(/.test(h.slice(u,u+1500)),'upd: SYST');ok(/FEEL\.sys\(\(\)=>buy\(k\)\)/.test(m))});
+ const u=h.indexOf('function upd(');ok(u>0&&/SYST\(/.test(h.slice(u,u+1500)),'upd: SYST');ok(/FEEL\.sys\(t\)/.test(rd('js/slots.js')),'mentésváltás hibája');ok(!/[^.\w]buy\(/.test(m),'vásárlás csak a Műhelyben')});
 t('lábléc: az üzenet a főmenün felülre kerül (nem a FRISSÍTÉS fölé), a lábléc saját réteg + biztonsági sáv',()=>{const c=require('./css').legacy(),x=rd('ui/screens/mainmenu.css');
  ok(!/body\[data-mm="1"\] #toast\{top:auto/.test(c),'régi alsó szabály eltűnt');ok(/body\[data-mm="1"\] #toast\{top:calc\(env\(safe-area-inset-top[^}]*--mmToastTop[^}]*bottom:auto/.test(c));
  ok(/#mm\.v3 \.m3f\{position:relative;z-index:\d[^}]*padding-bottom:env\(safe-area-inset-bottom/.test(x));

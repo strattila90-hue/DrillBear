@@ -2293,6 +2293,21 @@ W.I18N_PACK={
 "Ash Lord":"سيد الرماد",
 "turning…":"يستدير…",
 "FAST RETURN":"عودة سريعة",
-"Press and hold":"اضغط مع الاستمرار"
+"Press and hold":"اضغط مع الاستمرار",
+"My saves":"ألعابي المحفوظة",
+"Game 1":"اللعبة 1",
+"Save name":"اسم الحفظ",
+"Machine level":"مستوى الآلة",
+"Last played":"آخر لعب",
+"Empty slot":"خانة فارغة",
+"Running now":"قيد اللعب الآن",
+"Try it":"جرّبها",
+"Delete for good":"حذف نهائي",
+"Normal game":"اللعبة العادية",
+"This save is damaged and cannot be opened.":"هذا الحفظ تالف ولا يمكن فتحه.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"لعب حر: كل الترقيات في أقصاها، ومال ووقود بلا حدود. لا تتأثر ألعابك العادية.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"تحصل اللعبة الجديدة على خانة خاصة بها. تبقى لعبتك الحالية محفوظة، ويمكنك متابعتها في أي وقت من «ألعابي المحفوظة».",
+"There is no empty slot. Delete a save first to start a new game.":"لا توجد خانة فارغة. احذف حفظًا أولًا لبدء لعبة جديدة.",
+"The current game could not be put aside (storage) – nothing has changed.":"تعذّر حفظ اللعبة الحالية جانبًا (التخزين) – لم يتغير شيء."
 };
 })(typeof window!=='undefined'?window:globalThis);

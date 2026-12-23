@@ -2293,6 +2293,21 @@ W.I18N_PACK={
 "Ash Lord":"灰の王",
 "turning…":"旋回中…",
 "FAST RETURN":"高速帰還",
-"Press and hold":"長押し"
+"Press and hold":"長押し",
+"My saves":"マイセーブ",
+"Game 1":"ゲーム 1",
+"Save name":"セーブ名",
+"Machine level":"マシンレベル",
+"Last played":"最終プレイ",
+"Empty slot":"空きスロット",
+"Running now":"プレイ中",
+"Try it":"試してみる",
+"Delete for good":"完全に削除",
+"Normal game":"通常ゲーム",
+"This save is damaged and cannot be opened.":"このセーブは破損していて開けません。",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"フリープレイ：全アップグレード最大、お金と燃料は無制限。通常ゲームには影響しません。",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"新しいゲームは専用スロットに保存されます。今のゲームは残り、「マイセーブ」からいつでも再開できます。",
+"There is no empty slot. Delete a save first to start a new game.":"空きスロットがありません。新しいゲームを始めるには、先にセーブを削除してください。",
+"The current game could not be put aside (storage) – nothing has changed.":"現在のゲームを退避できませんでした（ストレージ）– 何も変更されていません。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2293,6 +2293,21 @@ W.I18N_PACK={
 "Ash Lord":"Володар Попелу",
 "turning…":"повертається…",
 "FAST RETURN":"ШВИДКЕ ПОВЕРНЕННЯ",
-"Press and hold":"Натисни й утримуй"
+"Press and hold":"Натисни й утримуй",
+"My saves":"Мої збереження",
+"Game 1":"Гра 1",
+"Save name":"Назва збереження",
+"Machine level":"Рівень машини",
+"Last played":"Остання гра",
+"Empty slot":"Вільне місце",
+"Running now":"Зараз активна",
+"Try it":"Спробувати",
+"Delete for good":"Видалити назавжди",
+"Normal game":"Звичайна гра",
+"This save is damaged and cannot be opened.":"Це збереження пошкоджене, його не можна відкрити.",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"Вільна гра: усі поліпшення на максимумі, необмежені гроші й пальне. Звичайні ігри це не зачіпає.",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"Нова гра отримає окреме місце. Поточна гра збережеться; її можна будь-коли продовжити в розділі «Мої збереження».",
+"There is no empty slot. Delete a save first to start a new game.":"Вільного місця немає. Щоб почати нову гру, спершу видаліть якесь збереження.",
+"The current game could not be put aside (storage) – nothing has changed.":"Не вдалося відкласти поточну гру (сховище) – нічого не змінилося."
 };
 })(typeof window!=='undefined'?window:globalThis);

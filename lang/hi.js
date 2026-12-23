@@ -2293,6 +2293,21 @@ W.I18N_PACK={
 "Ash Lord":"राख का स्वामी",
 "turning…":"मुड़ रही है…",
 "FAST RETURN":"तेज़ वापसी",
-"Press and hold":"दबाकर रखें"
+"Press and hold":"दबाकर रखें",
+"My saves":"मेरे सेव",
+"Game 1":"खेल 1",
+"Save name":"सेव का नाम",
+"Machine level":"मशीन स्तर",
+"Last played":"पिछली बार खेला",
+"Empty slot":"खाली जगह",
+"Running now":"अभी चल रहा है",
+"Try it":"आज़माएँ",
+"Delete for good":"हमेशा के लिए हटाएँ",
+"Normal game":"सामान्य खेल",
+"This save is damaged and cannot be opened.":"यह सेव खराब है और खुल नहीं सकता।",
+"Free play: every upgrade maxed, unlimited money and fuel. Your normal games are not affected.":"मुक्त खेल: सभी अपग्रेड अधिकतम, असीमित पैसा और ईंधन। आपके सामान्य खेलों पर असर नहीं पड़ता।",
+"The new game gets its own slot. Your current game is kept; you can continue it any time under My saves.":"नए खेल को अपनी अलग जगह मिलती है। आपका मौजूदा खेल सुरक्षित रहता है; उसे कभी भी \"मेरे सेव\" से जारी रखें।",
+"There is no empty slot. Delete a save first to start a new game.":"कोई जगह खाली नहीं है। नया खेल शुरू करने के लिए पहले कोई सेव हटाएँ।",
+"The current game could not be put aside (storage) – nothing has changed.":"मौजूदा खेल को अलग सहेजा नहीं जा सका (स्टोरेज) – कुछ भी नहीं बदला।"
 };
 })(typeof window!=='undefined'?window:globalThis);

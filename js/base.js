@@ -45,7 +45,7 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,len:0,
   Save.err=null;return true},
  exportStr(S){return JSON.stringify({app:'drillup',v:VER,at:Date.now(),data:S})},
  importStr(str,san,init){let o;try{o=JSON.parse(str)}catch(e){return 'Érvénytelen fájl (nem JSON).'}
-  const d=isObj(o)&&o.app==='drillup'?o.data:o;if(!isObj(d)||typeof d.cash!=='number')return 'Ez nem Drill Up mentés.';delete d.sbx;
+  const d=isObj(o)&&o.app==='drillup'?o.data:o;if(!isObj(d)||typeof d.cash!=='number')return 'Ez nem Drill Up mentés.';delete d.sbx;delete d.sl;/* a betöltött mentés a futó helyre kerül (js/slots.js) */
   const cur=ls.get(KEY);if(cur!==null)ls.set('drillup1_pre_import',cur);
   migrate(d,d.v||1);const S=fill(d,init());S.v=VER;if(san)san(S,init);
   if(!ls.set(KEY,JSON.stringify(S)))return 'Nem sikerült menteni (elfogyott a tárhely).';return null}};
