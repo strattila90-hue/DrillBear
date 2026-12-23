@@ -15,11 +15,12 @@ W.GARDENDATA=F({
   F([-.5,-.5,56,46]),          // a telek
   F([46,-70,54.4,110]),         // a két vágány
   F([10,44.3,100,45.9]),        // a bekötőút
-  F([19,45.9,41,58.6])            // a parkoló és a bejárója
+  F([19,45.9,41,58.6]),           // a parkoló és a bejárója
+  F([25,-17,36,0])              // a fúrt járat dombja (BOREDATA)
  ]),
  PAD_T:2.2,PAD_B:1.3,FRONT_T:5,FRONT_B:.6,
  // kézzel ültetett bokrok a telken belüli füves széleken: x, y, magasság
- HAND:F([F([29.4,2.4,1.5]),F([30.8,5.6,1.2]),F([1,29.6,1.3]),F([.9,32.4,1.6]),F([1,40,1.4]),F([4.4,43.6,1.3]),F([7,43.4,1.5]),F([2.4,44.6,1.2])]),
+ HAND:F([F([27,1.1,1.1]),F([34.6,1.5,1.2]),F([1,29.6,1.3]),F([.9,32.4,1.6]),F([1,40,1.4]),F([4.4,43.6,1.3]),F([7,43.4,1.5]),F([2.4,44.6,1.2])]),
  // ---- autóparkoló az út túloldalán: aszfalt, felfestett helyek, álló autók ----
  LOT:F([20,48.2,19,9.4]),     // x0, y0, szélesség (x), mélység (y)
  DRIVE:F([21,45.9,3.6]),     // bejáró az úttól a parkolóig: x0, y0, szélesség

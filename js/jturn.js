@@ -8,6 +8,7 @@
 'use strict';
 const D=W.JTDATA,TAU=Math.PI*2;if(!D)return;
 W.MODS=W.MODS||[];W.MODS.push('jturn');
+const S0=()=>S;// a mentés (a capture() és a pose() S-e a felvétel méretezése)
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ss=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const LL=Math.hypot(D.LIGHT[0],D.LIGHT[1],D.LIGHT[2]),LX=D.LIGHT[0]/LL,LY=D.LIGHT[1]/LL,LZ=D.LIGHT[2]/LL;
 const ST=9;// csúcsonként: x, y, forrás u v, csempe u v, fény, csillanás, fajta (0 festés, .3 festés a félig átlátszó füst és árnyék nélkül, 1 fej, 2 talp, 3 lánc)
@@ -27,7 +28,7 @@ function build(){const P=[],parts={};let F=null;
    for(let j=0;j<=N;j++){const a=j/N*TAU,c=Math.cos(a),e=Math.sin(a),y=my+hy*sp(e,n),z=s[3]*sp(c,n);r.push(v(s[0],y,z,sl,sp(e,2/(n-1)>0?2/(n-1)*2:1)/hy,sp(c,2/(n-1)*2)/s[3],s[0],y,0,0,wf(s[0]),1,dk?2:0))}R.push(r)}
   for(let i=0;i+1<R.length;i++)for(let j=0;j<N;j++)q(R[i][j],R[i][j+1],R[i+1][j+1],R[i+1][j]);
   if(cap){const s=S[S.length-1],r0=R[R.length-1],r=[];for(let j=0;j<=N;j++){const i0=r0[j]*NP;r.push(v(P[i0],P[i0+1],P[i0+2],1,0,0,s[0],0,cap>1?0:1,cap>1?0:j/N*D.BOLTS,wf(s[0]),1,2))}
-   const m=v(s[0],0,0,1,0,0,s[0],0,cap>1?0:.5,0,wf(s[0]),1,2);for(let j=0;j<N;j++)q(m,r[j],r[(j+1)],m)}};
+   const m=v(s[0],(s[1]+s[2])/2,0,1,0,0,s[0],0,cap>1?0:.5,0,wf(s[0]),1,2);for(let j=0;j<N;j++)q(m,r[j],r[(j+1)],m)}};
  const box=(b,lift,front)=>{const[a0,a1,h0,h1,z,w]=b,n=Math.max(1,Math.ceil((a1-a0)/2));
   for(const s of[1,-1])for(let i=0;i<n;i++){const x0=a0+(a1-a0)*i/n,x1=a0+(a1-a0)*(i+1)/n,p=v(x0,h0,s*z,0,0,s,x0,h0,0,0,w,lift,0),r=v(x1,h0,s*z,0,0,s,x1,h0,0,0,w,lift,0),t=v(x1,h1,s*z,0,0,s,x1,h1,0,0,w,lift,0),u=v(x0,h1,s*z,0,0,s,x0,h1,0,0,w,lift,0);if(s>0)q(p,u,t,r);else q(p,r,t,u)}
   const f=front||[a1-Math.min(.45,(a1-a0)*.4),a1-.06,h0,h1];// homloklap: a saját végének festése
@@ -128,5 +129,32 @@ M.draw=function(x,K,yaw,dt,gnd,draw,OUT){const P=W.PIXI;let m;try{m=x.getTransfo
  const o=G.v,ix=G.ix;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<n;i++){const j=ix[i]*ST,X=t.a*o[j]+t.c*o[j+1]+t.tx,Y=t.b*o[j]+t.d*o[j+1]+t.ty;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
  x0=Math.max(0,Math.floor(x0-1));y0=Math.max(0,Math.floor(y0-1));x1=Math.min(w,Math.ceil(x1+1));y1=Math.min(h,Math.ceil(y1+1));if(x1-x0<1||y1-y0<1)return true;
  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(GFX.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();return true};
+/* álló kép a depóhoz (js/depotrig.js): ugyanaz a háló és festés 2:1 izometriában, kinyitott futóművel, a cv vászonra; k: képpont/m.
+   A gép (a, b, z) pontja a képen: ((a−z)·k + e[0], ((a+z)/2 + b)·k + e[1]). true = elkészült. Csak sütéskor fut, nem képkockánként. */
+const RK={t00:0,t01:0,truss:1,t10:2,t11:2,low:3,rear:4,sup:5,bel:6,front:7,cone:8};
+const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp:()=>{},dep:0,heat:0,ht:0,stroke:0,trk:0,pv:0,grip:1,main:1,hyd:0,alarm:false,brk:0,bkT:0};
+M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};
+M.iso=function(cv,k,e,draw,OUT){if(!M.isoOk())return false;const P=W.PIXI,w=cv.width|0,h=cv.height|0,x=cv.getContext('2d');if(!x||w<16||h<16)return false;
+ const mo=M.mo,T=W.TBM,L=T?T.L:0,u=T?T.u:0,li=T&&Number.isFinite(T.LIFT)?T.LIFT:D.LIFT,sp=W.SPIN?SPIN.ph:0;gpu(P);
+ try{REST.ht=S0().u.f;M.mo=REST;if(T){T.L=li;T.u=1}if(!capture(x,draw,OUT,k*1.2))return false;skins(P);M.belt(0)}
+ finally{M.mo=mo;if(T){T.L=L;T.u=u}if(W.SPIN)SPIN.ph=sp;M.act=false}
+ const g=M.geo(),p=g.p,o=g.v,S=M.S,I=D.ISO,ll=Math.hypot(I[0],I[1],I[2]),ia=I[0]/ll,ib=I[1]/ll,iz=I[2]/ll,am=D.AMB,di=D.DIF;
+ for(let i=0,a=0,b=0;i<g.nv;i++,a+=NP,b+=ST){const K=p[a+12],hl=p[a+11]?li:0,nx=p[a+3],ny=p[a+4],nz=p[a+5],in1=K===2&&p[a+6]===0?D.ISO_IN:0/* futófelület: a látható lánc széléig */,X=p[a]-nx*in1,Y=p[a+1]-hl-ny*in1,Z=p[a+2],l0=am+di*Math.max(0,ny*LY+Math.abs(nz)*LZ-Math.abs(nx)*.1),ds=nx*ia+ny*ib+nz*iz,l=am+di*Math.max(0,ds);
+  o[b]=X-Z;o[b+1]=(X+Z)*.5+Y;o[b+2]=(p[a+6]*S.s+S.ox)/S.w;o[b+3]=((p[a+7]-hl)*S.s+S.oy)/S.h;o[b+4]=p[a+8];o[b+5]=p[a+9];
+  o[b+6]=K===1?cl(l*1.12,.42,1.3):K===2?cl(l,.4,1.15):cl(l/l0,D.L_MIN,D.L_MAX);o[b+7]=K===1?D.SPEC*.6*Math.pow(Math.max(0,ds),D.SPEC_P):0;o[b+8]=K}
+ // a látható lapok hátulról előre: részenként, azon belül a néző iránya (1, 1, fel) szerinti mélységben
+ const Q=[];for(const n in RK){const F=g.part[n],tk=g.isT[n]&&n!=='truss'?g.trk[(n[1]==='1'?2:0)+(n[2]==='1'?1:0)]:null;if(!F||tk&&!tk.ok)continue;
+  for(let i=0;i<F.length;i+=4){const A=F[i],B=F[i+1],C=F[i+2],E=F[i+3],a=A*ST,b=B*ST,c=C*ST,f=E*ST,s=A===E?(o[b]-o[a])*(o[c+1]-o[a+1])-(o[b+1]-o[a+1])*(o[c]-o[a]):(o[c]-o[a])*(o[f+1]-o[b+1])-(o[c+1]-o[a+1])*(o[f]-o[b]);
+   const K=p[A*NP+12];
+   if(n==='sup'&&K>.1&&K<1||n==='sup'&&p[A*NP+7]<-3.2)continue;/* kémények, árboc, távcső: lent, saját képpel */if(K===3?!(p[A*NP+5]>0):K!==2&&!(s<0)||K===2&&!tk&&!(s<0))continue;let d=0;for(const v of[A,B,C,E])d+=p[v*NP]+p[v*NP+2]-p[v*NP+1]*.82;Q.push([RK[n]*1e4+d,A,B,C,E])}}
+ Q.sort((a,b)=>a[0]-b[0]);let n=0;const ix=g.ix;for(const q of Q){ix[n++]=q[1];ix[n++]=q[2];ix[n++]=q[3];if(q[1]!==q[4]){ix[n++]=q[1];ix[n++]=q[3];ix[n++]=q[4]}}if(!n)return false;
+ GFX.size(w,h);M.vb.update();M.ib.update();M.mesh.start=0;M.mesh.size=n;const U=M.mesh.shader.uniforms,ti=GMACH.U[0]?GMACH.U[0].me.tint:0xffffff;U.uMix=1;U.uLink=GMACH.T.link.tex;U.uTint[0]=(ti>>16&255)/255;U.uTint[1]=(ti>>8&255)/255;U.uTint[2]=(ti&255)/255;
+ M.mt.set(k,0,0,k,e[0],e[1]);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(GFX.view,0,0,w,h,0,0,w,h);
+ // a kazán homloklapja, majd a kémények, az árboc és a távcső a felvételből, a néző felé állítva; a kémények tetején kerek nyílás
+ const px=(a,b,z)=>[(a-z)*k+e[0],((a+z)*.5+b)*k+e[1]],oval=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(X,Y,r*1.414*k,r*.707*k,0,0,TAU);x.fill()};
+ {const q=D.ISO_CAP,c=px(q[0],q[1]-li,0);x.save();x.transform(-k,k*.5,0,k,c[0],c[1]);for(let i=0;i<D.ISO_CAPC.length;i++){x.fillStyle=D.ISO_CAPC[i];x.beginPath();x.ellipse(0,0,q[3]*(1-i*.16),q[2]*(1-i*.16),0,0,TAU);x.fill()}x.restore()}
+ for(const q of D.ISO_POST){const c=px(q[0],q[2]-li,0),W0=q[1]*2*q[4]*k,H0=(q[3]-q[2])*k;x.save();x.transform(1,q[5],0,1,c[0],c[1]);x.drawImage(M.cv,(q[0]-q[1])*S.s+S.ox,(q[2]-li)*S.s+S.oy,q[1]*2*S.s,(q[3]-q[2])*S.s,-W0/2,0,W0,H0);x.restore();
+  if(q[6]>0){oval(c[0],c[1]+q[7]*k,q[6],D.ISO_CAPC[0]);oval(c[0],c[1]+q[7]*k,q[6]*.72,'#120c09')}}
+ return true};
 if(W.on)W.on('world.front',V=>{M.V=V});
 })(typeof window!=='undefined'?window:globalThis);
