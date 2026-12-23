@@ -1,4 +1,4 @@
-/* Drill Up – v7.26: multifunkciós lemezkar (docs/TERV_v726_lemezkar.md, Straszi jóváhagyása 2026-12-21). Csak adat, befagyasztva.
+/* Drill Up – v7.26: multifunkciós lemezkar (docs/TERV_v726_lemezkar.md, tulajdonos jóváhagyása 2026-12-21). Csak adat, befagyasztva.
    SI: m, s, Pa (a kőzethatár és a nyomás MPa-ban, mint a HD/HR és a PDLDATA). A gép mindkét hosszanti élén (talp- és tetőoldal) egy-egy,
    a test teljes hosszában futó lapos lemez; a külső élén végtelenített vedersor-lánc. Forduláskor a belső lemez mar, a külső tol;
    zuhanáskor mindkettő a fék szerve (a fékfizika a js/tunnels.js NET-ben marad). */
@@ -15,7 +15,7 @@ W.LKDATA=F({
  EXT_IN_MAX_M:.6,   // a belső (maró) lemez legnagyobb kinyúlása – a szükséges 0,22–0,27 m kétszerese
  EXT_OUT_MAX_M:1.1, // a külső (toló, fékező) lemez legnagyobb kinyúlása – a mért legnagyobb rés 1,00 m (U-forduló) + tartalék
  EXT_OUT_MIN_M:.02, // ennél kisebb résnél a külső lemez nem mozdul, csak a nyomása épül fel
- CLR_M:.05,         // a test és a lemezek körül legalább ennyi szabad tér (Straszi: 5 cm)
+ CLR_M:.05,         // a test és a lemezek körül legalább ennyi szabad tér (tulajdonos: 5 cm)
  STEP_M:.25,        // egy fordulási lépés: legfeljebb ennyi orr-előrehaladás …
  STEP_DEG:2,        // … vagy ennyi elfordulás, a kettő közül a kisebb
  STEP_MIN_M:.01,    // a lépés alsó határa (a felezés itt megáll)

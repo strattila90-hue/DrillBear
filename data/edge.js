@@ -1,4 +1,4 @@
-/* Drill Up – v7.24 A2: a pálya felszíni oldalhatára (docs/TERV_v724.md A, Straszi döntése: A2).
+/* Drill Up – v7.24 A2: a pálya felszíni oldalhatára (docs/TERV_v724.md A, tulajdonos döntése: A2).
    A határ csak a felszínen érvényes (x ±X_M); föld alatt nincs határ és nincs megállító mechanika
    (a későbbi „Föld közepe” tervhez a föld alatti út szabad marad). */
 (function(W){

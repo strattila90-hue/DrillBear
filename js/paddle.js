@@ -1,4 +1,4 @@
-/* Drill Up – v7.24 C: oldalmaró lapát (adatok: data/paddle.js, geometria: core/physics/paddle.js). Straszi 2026-12-20-i döntése, docs/TERV_v724.md C.
+/* Drill Up – v7.24 C: oldalmaró lapát (adatok: data/paddle.js, geometria: core/physics/paddle.js). tulajdonos 2026-12-20-i döntése, docs/TERV_v724.md C.
    • Kanyarban (js/arc.js íve, a rácsos és a régi ív is; a felszíni merülő ív nem) a gép HÚRHELYZETBEN halad: az orr és a farok is a fúrt pályán,
      a test a kettő között egyenes – a farok nem leng ki a tömör kőzetbe. A test közepe így a kanyar belső oldala felé nyomul: ott a belső
      oldali kar marófeje kimarja a kőzetet, a külső oldali kar hidraulikája a falnak támaszkodva tolja a gépet.

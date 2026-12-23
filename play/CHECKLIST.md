@@ -1,4 +1,4 @@
-# Play-áruházba kerülés – lépésről lépésre (DrillUp Core Quest)
+# Play-áruházba kerülés – lépésről lépésre (DrillBear™)
 
 Az app kódja kész: PWA (manifest, service worker, maszkolható ikonok, offline), adatvédelmi oldal, két nyelv (HU/EN), képernyőképek, bolti szövegek. A Play-be egy **Trusted Web Activity (TWA)** csomagként kerül (az app a Vercel-en marad, a csomag csak a „keret"). A fiókot, a kulcsot és a feltöltést neked kell elvégezned.
 
@@ -15,7 +15,7 @@ Az app kódja kész: PWA (manifest, service worker, maszkolható ikonok, offline
 ## 2. Az Android-csomag (AAB) elkészítése – két út
 **A) PWABuilder (kényelmes):**
 1. pwabuilder.com → add meg az éles URL-t → „Package for stores" → **Android** → „Google Play" opció.
-2. Package ID: `hu.strattila90.corequest` · Name: `DrillUp Core Quest` · Launcher name: `Core Quest` · Version 5.16 / code 1 · „Signing key: New" (hagyd, hogy generálja).
+2. Package ID: `hu.strattila90.corequest` · Name: `DrillBear™` · Launcher name: `DrillBear™` · Version 5.16 / code 1 · „Signing key: New" (hagyd, hogy generálja).
 3. Töltsd le a ZIP-et: benne az `.aab`, a **keystore + jelszó** (!!) és a kész `assetlinks.json`. **A keystore-t és a jelszavát mentsd el 2 helyre.**
 
 **B) Bubblewrap (CLI):**
@@ -24,7 +24,7 @@ Az app kódja kész: PWA (manifest, service worker, maszkolható ikonok, offline
 3. `bubblewrap init --manifest=https://<DOMAIN>/manifest.webmanifest` (kérdez: JDK/Android SDK letöltés → igen), majd `bubblewrap build` → `app-release-bundle.aab`.
 
 ## 3. Play Console – új alkalmazás
-1. „Create app": név **DrillUp Core Quest**, alapnyelv magyar (vagy angol), „Game", „Free", nyilatkozatok kipipálása.
+1. „Create app": név **DrillBear™**, alapnyelv magyar (vagy angol), „Game", „Free", nyilatkozatok kipipálása.
 2. **Play App Signing: engedélyezd** (alapértelmezett). A feltöltött kulcs a *feltöltő-kulcs*, a Google a végleges aláírót kezeli.
 3. **Digital Asset Links (kritikus):** Console → *Setup → App signing* → másold ki az **App signing key certificate SHA-256** ujjlenyomatot → írd be a `.well-known/assetlinks.json`-ba (`sha256_cert_fingerprints`), a csomagnév `hu.strattila90.corequest` → commit + push → ellenőrizd, hogy `https://<DOMAIN>/.well-known/assetlinks.json` elérhető. Ha ez hibás, az app böngészősávval nyílik meg (nem teljes képernyő). Az ellenőrző: developers.google.com/digital-asset-links/tools/generator.
 4. **Store listing:** `play/STORE_LISTING.md` (magyar) és `play/STORE_LISTING.en.md` (angol) szövegei. Grafikák: ikon `icon-512.png`; feature graphic `play/feature-graphic-1024x500.jpg` (HU) / `play/feature-graphic-en-1024x500.jpg` (EN); telefon-képernyőképek `play/screens/s1–s5.png` (HU) és `play/screens-en/` (EN), 1080×1920.

@@ -1,5 +1,5 @@
 'use strict';
-/* v7.20 (docs/TERV_asvany_meleg_mentes.md 3., kapuőri jóváhagyás Straszi döntéseivel: szakaszonkénti gyűjtés, alak ásvány szerint):
+/* v7.20 (docs/TERV_asvany_meleg_mentes.md 3., kapuőri jóváhagyás tulajdonos döntéseivel: szakaszonkénti gyűjtés, alak ásvány szerint):
    természetes zsebalak (repedés, karmolás, fészek), szakaszonkénti gyűjtés a rajzolt járat falpereméig, csoportos elrendezés
    ércvidékekkel, kizárás barlangból és lávából. A fő ellenőrzés: fúrás után nem marad olyan meg nem bányászott zsebszakasz, amelynek
    képe a rajzolt járatba vagy a falperembe ér; az átlagos sűrűség és bevétel a régi mezővel egyezik. */

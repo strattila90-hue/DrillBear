@@ -1,13 +1,13 @@
-/* Drill Up – felderítő térkép: a Tudományos központban vehető kijelző. Kicsiben a pult Tudomány oldalán (js/scipage.js), koppintásra nagyban
+/* DrillBear – felderítő térkép: a Tudományos központban vehető kijelző. Kicsiben a pult Tudomány oldalán (js/scipage.js), koppintásra nagyban
    (húzás, csippentés, görgő, gombok; koppintás egy jelen: mi az és merre van). Csak a felderített területet mutatja (core/terrain/survey.js):
    a gép és a járatok közelét, meg a szondák körét. A meg nem erősített olaj- és gázmező „?” jelet kap; a Pokol bejárata csak felfedezés után látszik.
-   Állapot a mentésben: S.geo.mp = {own, on, f:{üreg-azonosító:1}}. Rajz DRAW_S-enként, nem képkockánként. */
+   Állapot a mentésben: S.geo.mp = {own, on, f:{üreg-azonosító:1}}. Az alap DRAW_S-enként, a mozgó réteg (radar, hullámok) LIVE_S-enként rajzolódik, nem képkockánként. */
 (function(W){
 'use strict';
 const D=W.MAPDATA;if(!D)return;
 W.MODS=W.MODS||[];W.MODS.push('scimap');
 const L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu,TR=s=>W.I18N&&I18N.tr?I18N.tr(s):s,$i=id=>typeof document!=='undefined'&&document.getElementById?document.getElementById(id):null,cl=(v,a,b)=>v<a?a:v>b?b:v;
-let ts=0,tb=0,msk=null;
+let ts=0,tb=0,tl=0;
 const SMAP={v:{x:0,d:0,span:D.SPAN_BIG,fol:true},open_:false,OB:[],sel:null,P:{},
  st(){return GEO.ens().mp},
  own(){try{return SMAP.st().own===1}catch(e){return false}},on(){try{return SMAP.st().on===1}catch(e){return false}},
@@ -23,31 +23,18 @@ const SMAP={v:{x:0,d:0,span:D.SPAN_BIG,fol:true},open_:false,OB:[],sel:null,P:{}
  // a látható tárgyak egy ablakban: üregek és mezők
  list(x0,x1,d0,d1){const O=SMAP.OB;O.length=0;const m=SMAP.st(),F=W.CAV?CAV.found():{};if(W.CAV)for(const c of CAV.near(x0,x1,Math.max(0,d0),Math.max(1,d1))){if(SMAP.hid(c)||!(m.f[c.id]||F[c.id]||SMAP.cov(c.x,c.d,c.rx)))continue;O.push({k:'c',t:c.t,x:c.x,d:c.d,a:c.rx,b:c.ry,ok:!!F[c.id]})}
   if(W.HY){const h=GEO.ens().hy;for(const f of HY.near((x0+x1)/2,(x1-x0)/2+800)){const ok=!!h.found[f.id],cv=ok||SMAP.cov(f.x,f.d,f.wd/2);if(!ok&&!cv&&!h.sus[f.id])continue;if(f.d+f.th<d0||f.d-f.th>d1)continue;O.push({k:'h',t:f.gas?'gas':'oil',x:f.x,d:ok||cv?f.d:Math.round(f.d*(.9+f.q*.2)/100)*100,a:cv?f.wd/2:0,b:cv?f.th/2:0,ok})}}return O},
- // ---- rajz: x vászon-környezet (CSS px), w×h, középpont (cx, cd), szélesség méterben ----
- paint(x,w,h,cx,cd,span,big){const C=D.C,s=w/span,X=m=>w/2+(m-cx)*s,Y=m=>h/2+(m-cd)*s,x0=cx-span/2,x1=cx+span/2,hs=h/s/2,d0=cd-hs,d1=cd+hs,tn=S.tn||[],n0=Math.max(0,tn.length-D.TN_MAX),sens=GEO.ens().sz.sens,rs=SMAP.rs();
-  x.fillStyle=C.FOG;x.fillRect(0,0,w,h);x.strokeStyle=C.FOG2;x.lineWidth=2;x.beginPath();for(let i=-h;i<w;i+=10){x.moveTo(i,h);x.lineTo(i+h,0)}x.stroke();
-  const path=()=>{x_.beginPath();for(let i=n0;i<tn.length;i++){const t=tn[i];if(Math.max(t[0],t[2])<x0-D.R_MACH||Math.min(t[0],t[2])>x1+D.R_MACH||Math.max(t[1],t[3])<d0-D.R_MACH||Math.min(t[1],t[3])>d1+D.R_MACH)continue;x_.moveTo(X(t[0]),Y(t[1]));x_.lineTo(X(t[2])+.01,Y(t[3]))}};
-  // felderített kőzet: a maszkra (járatok és körök) rétegszínek kerülnek
-  if(!msk&&W.document&&document.createElement)msk=document.createElement('canvas');let x_=msk&&msk.getContext&&msk.getContext('2d');
-  if(x_){const dp=big?1:1.5,mw=Math.max(1,Math.ceil(w*dp)),mh=Math.max(1,Math.ceil(h*dp));if(msk.width!==mw||msk.height!==mh){msk.width=mw;msk.height=mh}x_.setTransform(dp,0,0,dp,0,0);x_.globalCompositeOperation='source-over';x_.clearRect(0,0,w,h);x_.strokeStyle=x_.fillStyle='#000';x_.lineCap=x_.lineJoin='round';x_.lineWidth=2*D.R_MACH*s;path();x_.stroke();
-   x_.beginPath();if(S.depth>0){x_.moveTo(X(S.x)+D.R_MACH*s,Y(S.depth));x_.arc(X(S.x),Y(S.depth),D.R_MACH*s,0,6.2832)}for(const q of sens){x_.moveTo(X(q[0])+rs*s,Y(q[1]));x_.arc(X(q[0]),Y(q[1]),rs*s,0,6.2832)}x_.fill();
-   x_.globalCompositeOperation='source-atop';let a=0;for(let i=0;i<LY.length;i++){const b=i===LY.length-1?1e9:LY[i][2];if(b>d0&&a<d1){x_.fillStyle=LY[i][4];x_.fillRect(0,Y(Math.max(a,d0)),w,(Math.min(b,d1)-Math.max(a,d0))*s+1)}a=b}x_.fillStyle='rgba(12,8,4,.42)';x_.fillRect(0,0,w,h);x.drawImage(msk,0,0,w,h)}
-  // felszín
-  const ys=Y(0);if(ys>0){x.fillStyle=C.SKY;x.fillRect(0,0,w,Math.min(h,ys));if(ys<h+3){x.fillStyle=C.GRASS;x.fillRect(0,ys-1.5,w,3);const bx=X(0);x.fillStyle=C.TUN;x.beginPath();x.moveTo(bx-7,ys-6);x.lineTo(bx,ys-13);x.lineTo(bx+7,ys-6);x.lineTo(bx+5,ys-6);x.lineTo(bx+5,ys-1);x.lineTo(bx-5,ys-1);x.lineTo(bx-5,ys-6);x.fill()}}
-  if(big){const st=SMAP.step(span/4);x.strokeStyle=C.GRID;x.lineWidth=1;x.beginPath();for(let m=Math.max(0,Math.ceil(d0/st)*st);m<=d1;m+=st){x.moveTo(0,Y(m));x.lineTo(w,Y(m))}x.stroke()}
-  // tárgyak
-  const O=SMAP.list(x0,x1,d0,d1),mn=D.OBJ_PX[big?1:0];for(const o of O){const px=X(o.x),py=Y(o.d),a=Math.max(mn,o.a*s),b=Math.max(mn*.75,o.b*s);x.beginPath();
-   if(o.k==='c'){x.ellipse(px,py,a,b,0,0,6.2832);x.fillStyle=D.CAVE[o.t]||'#fff';x.globalAlpha=o.ok?1:.72;x.fill();x.globalAlpha=1;x.lineWidth=o.ok?2:1;x.strokeStyle=o.ok?'#fff':'rgba(0,0,0,.6)';x.stroke()}
-   else{const g=o.t==='gas';x.ellipse(px,py,Math.max(a,mn*1.6),b,0,0,6.2832);x.fillStyle=g?C.GAS:C.OIL;x.fill();x.lineWidth=big?2:1.4;x.strokeStyle=g?C.GAS2:C.OIL2;if(!o.ok&&x.setLineDash)x.setLineDash([4,3]);x.stroke();if(x.setLineDash)x.setLineDash([]);if(!o.ok){x.fillStyle=g?C.GAS2:C.OIL2;x.font='bold '+(big?15:10)+'px "IBM Plex Sans",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('?',px,py)}}
-   if(big&&SMAP.sel&&SMAP.sel.x===o.x&&SMAP.sel.t===o.t){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,py,Math.max(a,b)+7,0,6.2832);x.stroke()}}
-  // járatok, szondák, gép
-  x_=x;x.strokeStyle=C.TUN;x.lineWidth=Math.max(big?2:1.5,4.4*s);x.lineCap='round';path();x.stroke();
-  for(let i=0;i<sens.length;i++){const px=X(sens[i][0]),py=Y(sens[i][1]);x.strokeStyle=C.SONDE;x.lineWidth=1;x.globalAlpha=.55;x.beginPath();x.arc(px,py,rs*s,0,6.2832);x.stroke();x.globalAlpha=1;x.fillStyle=C.SONDE;x.beginPath();x.arc(px,py,big?6:3,0,6.2832);x.fill();if(big){x.fillStyle='#06140c';x.font='bold 9px "IBM Plex Sans",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),px,py+.5)}}
-  const mx=X(S.x),my=Y(Math.max(0,S.depth)),r=big?8:5,a=typeof ang==='number'?ang:Math.PI/2,sg=typeof yaw==='number'&&Math.cos(yaw)<0?-1:1,ca=Math.cos(a)*sg,sa=Math.sin(a);x.fillStyle=C.MACH2;x.strokeStyle=C.MACH;x.lineWidth=1.5;x.beginPath();x.moveTo(mx+ca*r*1.3,my+sa*r*1.3);x.lineTo(mx-ca*r-sa*r*.8,my-sa*r+ca*r*.8);x.lineTo(mx-ca*r*.5,my-sa*r*.5);x.lineTo(mx-ca*r+sa*r*.8,my-sa*r-ca*r*.8);x.closePath();x.fill();x.stroke();
-  if(big){const st=SMAP.step(span/4);x.fillStyle=C.TXT;x.font='600 11px "JetBrains Mono",monospace';x.textAlign='left';x.textBaseline='bottom';for(let m=Math.max(0,Math.ceil(d0/st)*st);m<=d1;m+=st)x.fillText(nf(m)+' m',8,Y(m)-2);x.textBaseline='alphabetic'}},
+ // ---- rajz (render/scimapart.js): x vászon-környezet (CSS px), w×h, középpont (cx, cd), szélesség méterben ----
+ o:{tn:null,sens:null,rs:0,mx:0,md:0,ly:null,O:null,fog:true,a:0,dp:1,st:500,lb:m=>nf(m),nm:n=>TR(n).replace(/\s*[(（].*$/,'')},
+ fill(){const o=SMAP.o;o.tn=S.tn||[];o.sens=GEO.ens().sz.sens;o.rs=SMAP.rs();o.mx=S.x;o.md=S.depth;o.ly=LY;o.O=SMAP.OB;const a=typeof ang==='number'&&Number.isFinite(ang)?ang:Math.PI/2;o.a=typeof yaw==='number'&&Math.cos(yaw)<0?Math.PI-a:a;return o},
+ paint(x,w,h,cx,cd,span,big){const o=SMAP.fill(),hs=h/w*span/2;o.dp=big?1:1.5;SMAP.list(cx-span/2,cx+span/2,cd-hs,cd+hs);MART.base(x,w,h,cx,cd,span,big,o)},
+ over(x,w,h,cx,cd,span,big,ph){const o=SMAP.fill();MART.live(x,w,h,cx,cd,span,big,o,ph);if(big){o.st=SMAP.step(span/3);MART.ruler(x,w,h,cd,span,o);const e=SMAP.sel;if(e){const s=w/span,r=Math.max(15,e.a*s+9)+2*Math.sin(ph*5);x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(w/2+(e.x-cx)*s,h/2+(e.d-cd)*s,r,0,6.2832);x.stroke()}}else MART.glass(x,w,h)},
+ // a sütött alap egy háttérvásznon; fresh: újrasütés, különben csak a mozgó réteg
+ show(c,cx,cd,span,big,fresh){const B=SMAP.B,k=big?1:0;let b=B[k];if(!b)b=B[k]={c:document.createElement('canvas'),x:0,d:0,s:0,n:0,g:0,t:0};if(fresh&&b.s){const p=span/c._w*(big&&!SMAP.v.fol?.01:D.MOVE_PX);/* csak érdemi változáskor süt újra */fresh=b.s!==span||Math.abs(cx-b.x)>p||Math.abs(cd-b.d)>p||b.n!==(S.tn||[]).length||b.g!==GEO.ens().sz.sens.length||SMAP.ph-b.t>D.BAKE_S||SMAP.ph<b.t}
+  if(fresh||b.c.width!==c.width||b.c.height!==c.height||!b.s){if(b.c.width!==c.width||b.c.height!==c.height){b.c.width=c.width;b.c.height=c.height}const q=b.c.getContext('2d'),d=c.width/c._w;q.setTransform(d,0,0,d,0,0);SMAP.paint(q,c._w,c._h,cx,cd,span,big);b.x=cx;b.d=cd;b.s=span;b.n=(S.tn||[]).length;b.g=GEO.ens().sz.sens.length;b.t=SMAP.ph}
+  c._x.drawImage(b.c,0,0,c._w,c._h);SMAP.over(c._x,c._w,c._h,b.x,b.d,b.s,big,SMAP.ph)},B:[null,null],ph:0,
  step(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),k=v/p;return p*(k<2?1:k<5?2:5)},
  // ---- kis kijelző ----
- mini(){const c=SCI.cv('sciMc');if(c)SMAP.paint(c._x,c._w,c._h,S.x,Math.max(S.depth,c._h/c._w*D.SPAN0*.3),D.SPAN0,false)},
+ mini(fresh){const c=SCI.cv('sciMc');if(c)SMAP.show(c,S.x,Math.max(S.depth,c._h/c._w*D.SPAN0*.3),D.SPAN0,false,fresh!==false)},
  tile(){return`<div class="cGrp sciN" id="sciN"><h6 class="cH">${L('TÉRKÉP','MAP')}</h6><i class="sciC"><canvas id="sciMc" role="button" tabindex="0" aria-label="${L('Térkép nagyítása','Enlarge the map')}" onclick="SMAP.open()"></canvas><button type="button" class="du-btn du-btn--primary du-btn--compact sciMo" id="sciMo" onclick="SMAP.toggle()">{i:bolt} ${L('BEKAPCSOLÁS','SWITCH ON')}</button></i></div>`},
  sync(){const b=$i('sciMo'),n=$i('sciN'),on=SMAP.on();if(b)b.hidden=on;if(n&&n.classList)n.classList.toggle('off',!on)},
  // ---- nagy térkép ----
@@ -61,7 +48,7 @@ const SMAP={v:{x:0,d:0,span:D.SPAN_BIG,fol:true},open_:false,OB:[],sel:null,P:{}
  close(){const e=$i('sciMap');if(e)e.remove();const o=SMAP.open_;SMAP.open_=false;return o},
  zoom(k,px,py){const v=SMAP.v,c=$i('sciBc'),w=c&&c.clientWidth||300,h=c&&c.clientHeight||300,n=cl(v.span*k,D.SPAN[0],D.SPAN[1]);if(px!=null&&!v.fol){v.x+=(px-w/2)*(v.span-n)/w;v.d+=(py-h/2)*(v.span-n)/w}v.span=n;SMAP.lim();SMAP.big()},
  lim(){const v=SMAP.v;v.d=cl(v.d,0,PHYSDATA.EARTH_R_M);if(!Number.isFinite(v.x))v.x=S.x},
- big(){const c=SCI.cv('sciBc');if(!c)return;const v=SMAP.v;if(v.fol){v.x=S.x;v.d=Math.max(0,S.depth)}SMAP.paint(c._x,c._w,c._h,v.x,v.d,v.span,true)},
+ big(fresh){const c=SCI.cv('sciBc');if(!c)return;const v=SMAP.v;if(v.fol){v.x=S.x;v.d=Math.max(0,S.depth)}SMAP.show(c,v.x,v.d,v.span,true,fresh!==false)},
  name(o){return o.k==='c'?TR(CAV.T[o.t].n):o.ok?TR(o.t==='gas'?'Gázmező':'Olajmező'):TR(o.t==='gas'?L('Feltételezett gázmező','Suspected gas field'):L('Feltételezett olajmező','Suspected oil field'))},
  info(){const e=$i('sciMi');if(!e)return;const o=SMAP.sel;if(!o){e.textContent=L('Koppints egy jelre a részletekért.','Tap a mark for details.');return}const dx=o.x-S.x,dd=o.d-S.depth;
   e.textContent=SMAP.name(o)+' · '+nf(o.d)+' m · '+nf(Math.abs(dx))+' m '+TR(dx<0?L('balra','to the left'):L('jobbra','to the right'))+', '+nf(Math.abs(dd))+' m '+TR(dd<0?L('feljebb','higher'):L('mélyebben','deeper'))},
@@ -73,7 +60,7 @@ const SMAP={v:{x:0,d:0,span:D.SPAN_BIG,fol:true},open_:false,OB:[],sel:null,P:{}
    else if(k.length===2){P[q.pointerId]=n;const a=P[k[0]],b=P[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>8&&d>8)SMAP.zoom(d0/d,(a[0]+b[0])/2,(a[1]+b[1])/2);d0=d}});
   const up=q=>{if(!P[q.pointerId])return;const p=at(q);delete P[q.pointerId];if(q.type==='pointerup'&&mv<6)SMAP.pick(p[0],p[1])};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
   c.addEventListener('wheel',q=>{q.preventDefault();const p=at(q);SMAP.zoom(q.deltaY>0?1.15:1/1.15,p[0],p[1])},{passive:false})},
- frame(dt){if(!(dt>0))return;ts-=dt;if(ts<=0){ts=D.SCAN_S;SMAP.scan()}if(!SMAP.open_)return;if(typeof tab!=='undefined'&&tab!==0||!SMAP.on()){SMAP.close();return}tb-=dt;if(tb<=0){tb=D.DRAW_S;SMAP.big();if(SMAP.sel)SMAP.info()}}
+ frame(dt){if(!(dt>0))return;ts-=dt;if(ts<=0){ts=D.SCAN_S;SMAP.scan()}if(!SMAP.open_)return;if(typeof tab!=='undefined'&&tab!==0||!SMAP.on()){SMAP.close();return}tb-=dt;tl-=dt;SMAP.ph+=dt;if(tb<=0){tb=D.DRAW_S;tl=D.LIVE_S;SMAP.big();if(SMAP.sel)SMAP.info()}else if(tl<=0){tl=D.LIVE_S;SMAP.big(false)}}
 };
 W.SMAP=SMAP;
 if(W.on)on('frame',dt=>{try{SMAP.frame(dt)}catch(e){if(W.DBG)DBG.err='scimap: '+(e.message||e)}});

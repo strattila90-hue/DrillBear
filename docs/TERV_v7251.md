@@ -1,7 +1,7 @@
 # v7.25.1 terv – izzás-felkészítés, szintszínek, minden kilógó rész behúzása, mechanikus forgás és darálás
 
-Forrás: Straszi döntése, 2026-12-21 (`drillup-v7251-izzas-behuzas-forgas-blokk-2026-12-21.md`). Alap: APK #147 (`6d7784b`, VER 7.25, `drillup-v247`). Arra épül, nem írja újra.
-Állapot: a kapuőr jóváhagyta (Straszi döntései 1–5), kódolva: VER 7.25.1, sw `drillup-v248`, tesztek Z137 (`tests/v7251.js`). Telefonos próbára vár; main merge és élesítés csak Straszi kifejezett jóváhagyásával.
+Forrás: tulajdonos döntése, 2026-12-21 (`drillup-v7251-izzas-behuzas-forgas-blokk-2026-12-21.md`). Alap: APK #147 (`6d7784b`, VER 7.25, `drillup-v247`). Arra épül, nem írja újra.
+Állapot: a kapuőr jóváhagyta (tulajdonos döntései 1–5), kódolva: VER 7.25.1, sw `drillup-v248`, tesztek Z137 (`tests/v7251.js`). Telefonos próbára vár; main merge és élesítés csak tulajdonos kifejezett jóváhagyásával.
 
 ## Mi készül el ebben a körben, melyik verzióban, mi nem lesz éles
 
@@ -11,7 +11,7 @@ Forrás: Straszi döntése, 2026-12-21 (`drillup-v7251-izzas-behuzas-forgas-blok
   - (3) fúrás közben minden kilógó rész behúzódik, és a behúzott körvonal a furatba fér;
   - (4) a forgás és a darálás mechanikus rajza: fej-bordák és fogak, daráló hengerek, csiga, törmelékút, kihordás.
 - **Verzió:** VER 7.25.1, sw `drillup-v248`, egy új APK. Az APK #147 (7.25 / v247) változatlan marad, így a telefonon a kettő megkülönböztethető.
-- **Nem lesz éles:** semmi, amíg Straszi a telefonos próba után kifejezetten jóvá nem hagyja. A main merge csak azután jön.
+- **Nem lesz éles:** semmi, amíg tulajdonos a telefonos próba után kifejezetten jóvá nem hagyja. A main merge csak azután jön.
   - Az izzás a 3. kérdés döntésétől függően vagy élesen bekapcsol (javaslat), vagy csak kapcsolóval és teszt-horoggal érhető el.
 
 ## Megjegyzés a két blokkról
@@ -177,7 +177,7 @@ Két változat érkezett: a csatolt fájl (v7.25.1, `drillup-v248`) és egy beil
 - **Bekötés:** szkriptsor, sw-lista, VER 7.25.1, `drillup-v248`.
 - **Ellenőrzés:** `node check.js`, `npm test`, `node tests/par.js 2`.
 
-## 8. Kérdések a kapuőrnek és Straszinak
+## 8. Kérdések a kapuőrnek és tulajdonosnak
 
 1. **Műhely-rajz színe:** eddig modulszín (fej narancs, test kék, lánctalp zöld).
    - **Javaslat:** a sík kitöltés a szintszín legyen (ugyanaz, mint a játékban); a kijelölés izzása, a csapok és a kártyák maradnak modulszínűek.
@@ -187,7 +187,7 @@ Két változat érkezett: a csatolt fájl (v7.25.1, `drillup-v248`) és egy beil
 4. **Falhoz feszülő szerkezetek:** a fékkarok (zuhanás) és az oldalsó támasztó hidraulika (fúrás) feladata a falnak feszülés. **Javaslat:** maradnak, de a furat-sugáron túl nem nyúlhatnak.
 5. **Verzió:** v7.25.1 / `drillup-v248` (a csatolt fájl szerint) – megerősítés.
 
-## 9. Telefonos próba (Straszi)
+## 9. Telefonos próba (tulajdonos)
 
 1. A verziószám 7.25.1 (Menü / Beállítások alja).
 2. Műhely-rajz és kártyák az APK #147 pontjai szerint.

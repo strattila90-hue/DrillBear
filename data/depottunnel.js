@@ -1,4 +1,4 @@
-/* DrillUp – a fúrt járat a depó mellett: itt jött fel a gép (Straszi). A telken kívül, a konténerudvar és az iroda közötti rés mögött nyílik;
+/* DrillUp – a fúrt járat a depó mellett: itt jött fel a gép (tulajdonos). A telken kívül, a konténerudvar és az iroda közötti rés mögött nyílik;
    a lánctalpnyom a kerítés kapuján és a résen át a gép placcáig vezet. Méterben, HDEP-koordinátákban. Rajz: js/depottunnel.js (HBORE). */
 (function(W){
 'use strict';

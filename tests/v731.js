@@ -1,5 +1,5 @@
 'use strict';
-/* v7.31 (Straszi): a depó csak izometrikus (a régi felülnézet törölve); a rajzhiba naplózva, a Pixi-depó kikapcsol, a C2D-dioráma rajzol tovább. */
+/* v7.31 (tulajdonos): a depó csak izometrikus (a régi felülnézet törölve); a rajzhiba naplózva, a Pixi-depó kikapcsol, a C2D-dioráma rajzol tovább. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 const ex=f=>require('fs').existsSync(__dirname+'/../'+f);
@@ -22,7 +22,7 @@ t('DOCK: kirakodáskor a gép rátolat (REST_DX -> 0), kinyitja az ajtót, ürí
  K.reset();run(.3,true);run(.2,false);eq(K.ph,3,'menet közben elmaradó kirakodás: visszaáll');run(.1,true);eq(K.ph,1,'újra tolat');
  for(const v of[NaN,Infinity,-Infinity,-1,0,1e9]){K.step(v,true);ok(Number.isFinite(K.off())&&K.off()>=0&&K.off()<=D.REST_DX+1e-9,'off '+v);ok(K.door>=0&&K.door<=1)}
  noGC(K.step,'DOCK.step');noGC(K.off,'DOCK.off')});
-t('a Műhely ürítőkapuja (v7.31, Straszi: „a fúrógép tolatva álljon rá a fő épületre”): a gép dokkhelye a Műhely jobb falánál, a kapu tolatáskor felhúzódik, visszaálláskor leereszkedik',()=>{const g=boot(),K=g.sb.DOCK,D=g.sb.DOCKDATA,th=rd('data/theme.js');
+t('a Műhely ürítőkapuja (v7.31, tulajdonos: „a fúrógép tolatva álljon rá a fő épületre”): a gép dokkhelye a Műhely jobb falánál, a kapu tolatáskor felhúzódik, visszaálláskor leereszkedik',()=>{const g=boot(),K=g.sb.DOCK,D=g.sb.DOCKDATA,th=rd('data/theme.js');
  const ws=JSON.parse(th.match(/WS:Object\.freeze\((\[[^\]]*\])\)/)[1]),m=JSON.parse(th.match(/MACH:Object\.freeze\((\[[^\]]*\])\)/)[1]),gt=JSON.parse(th.match(/ GATE:Object\.freeze\((\[[^\]]*\])\)/)[1]);
  near(m[0],ws[0]+ws[2],.5,'a gép hátulja a Műhely jobb falánál');const g0=ws[1]+D.WGATE[0],g1=ws[1]+D.WGATE[1];ok(m[1]<=g0+1e-9&&m[1]+m[3]>=g1-1e-9,'a gép hátulja lefedi a kaput');
  ok(D.WGATE[1]<=gt[0]-.4,'nem fedi a szalagkaput');ok(D.WGATE[0]>=.3&&D.WGATE[2]>0&&D.WGATE[2]<ws[4],'a falon belül');
@@ -36,12 +36,12 @@ t('FDRY: hevítés -> csapolás -> az üst a formák fölé -> öntés -> vissza
  {const h=F.heat(F.mold(0,0),tp+D.COOL_S*.9);ok(h>=0&&h<.2,'majdnem kihűlt: '+h)}for(let i=0;i<D.MOLDS;i++){const h=F.heat(i,1e5);ok(h>=0&&h<=1,'hő '+i)}
  for(const v of[NaN,Infinity,-Infinity,-5]){F.at(v);ok(Number.isFinite(F.s)&&Number.isFinite(F.k)&&Number.isFinite(F.tilt));const h=F.heat(2,v);ok(h===-1||(h>=0&&h<=1))}
  noGC(F.at,'FDRY.at');noGC(F.heat,'FDRY.heat');noGC(F.mold,'FDRY.mold')});
-t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry.js – az index.html-ben a js/hd2dplant.js után, az sw.js listájában; a rajz nem foglal; VER 7.31, drillup-v265',()=>{const g=boot(),h=rd('index.html'),sw=rd('sw.js'),F=['data/depotdock.js','js/depotdock.js','js/hd2dshed.js','js/hd2dfoundry.js'];
+t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry.js – az index.html-ben a js/hd2dplant.js után, az sw.js listájában; a rajz nem foglal; VER 7.31, drillup-v266',()=>{const g=boot(),h=rd('index.html'),sw=rd('sw.js'),F=['data/depotdock.js','js/depotdock.js','js/hd2dshed.js','js/hd2dfoundry.js'];
  let last=h.indexOf('src="js/hd2dplant.js"');ok(last>0);for(const f of F){const i=h.indexOf('src="'+f+'"');ok(i>last,'sorrend: '+f);last=i;ok(sw.includes("'"+f+"'"),'sw: '+f)}ok(last<h.indexOf('src="js/hd2ddepot.js"'));
  for(const m of['depotdock','hd2dshed','hd2dfoundry'])ok(g.sb.MODS.includes(m),m);noGC(g.sb.HSHED.dyn,'HSHED.dyn');noGC(g.sb.HFDRY.dyn,'HFDRY.dyn');noGC(g.sb.HFDRY.lights,'HFDRY.lights');
  const hd=rd('js/hd2ddepot.js');ok(/DOCK\.step\(dt,job\);MOX=DOCK\.off\(\)/.test(hd),'a gép tolat');ok(/x=m\[0\]\+MOX/.test(hd));
  const gd=rd('js/gfxdepot.js');ok(/S\.addChild\(GDEP\.mach\)/.test(gd)&&/m\[0\]\+mo\+m\[2\]\*mh/.test(gd),'Pixi: a gép a képkockánkénti színpadon, eltolva');ok(/FOCUS_UNL/.test(rd('js/hd2dcam.js')),'kirakodáskor a kamera a gépre közelít');
- ok(/VER='7\.32'/.test(h));ok(sw.includes("V='drillup-v265'"))});
+ ok(/VER='7\.34'/.test(h));ok(sw.includes("V='drillup-v266'"))});
 t('depó-rajz hibátlan kirakodás közben és öntési ciklus alatt (minden szinten), a gép a végén a pihenőhelyén',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;sb.DOCK.reset();for(const l of[0,6]){S.bd={s:l,b:l,v:l,m:l};S.cg={'Kőszén':400};sb.DEP.job=true;eq(g.frames(40,100).length,0);sb.DEP.job=false;eq(g.frames(60,100).length,0)}ok(!sb.DG.err,sb.DG.err);ok(!sb.HDEP.err,sb.HDEP.err)});
 t('két vágány a kép teljes hosszán, útátjáró, gyalogjárók, szalaghíd (GROUNDDATA, HYARD): elrendezés, bekötés, nem foglal',()=>{const g=boot(),D=g.sb.GROUNDDATA,T=g.sb.HDEP?g.sb.HDEP:null,th=rd('data/theme.js'),GD=g.sb.GDDATA;ok(Object.isFrozen(D));
  const PW=56,PH=46,RX=48,RW=3;ok(D.RAIL_Y[0]<-40&&D.RAIL_Y[1]>PH+10,'a vágány a telken túl is fut');eq(GD.RAIL_EXT[0],D.RAIL_Y[0]);eq(GD.RAIL_EXT[1],D.RAIL_Y[1]);

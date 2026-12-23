@@ -1,36 +1,47 @@
-# DrillUp Core Quest
+# DrillBear™
 
 🇬🇧 English · [🇭🇺 Magyar](README.hu.md)
 
-<p align="center"><img src="docs/poster-en.jpg" alt="DrillUp Core Quest – promo poster" width="560"></p>
+<p align="center"><img src="docs/poster-en.jpg" alt="DrillBear™ – promo poster" width="560"></p>
 
-<p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Play now</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk">📱 Download APK</a></b></p>
+<p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Play now</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk">📱 Download APK</a></b></p>
 
 <p align="center">
 
 [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-c0392b)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/commits)
-[![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp/releases/latest)
-[![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillUp)](https://github.com/strattila90-hue/DrillUp)
+[![Last commit](https://img.shields.io/github/last-commit/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear/commits)
+[![Release](https://img.shields.io/github/v/release/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear/releases/latest)
+[![Repo size](https://img.shields.io/github/repo-size/strattila90-hue/DrillBear)](https://github.com/strattila90-hue/DrillBear)
 ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
 ![No build step](https://img.shields.io/badge/build%20step-none-brightgreen)
-[![Stars](https://img.shields.io/github/stars/strattila90-hue/DrillUp?style=social)](https://github.com/strattila90-hue/DrillUp/stargazers)
+[![Stars](https://img.shields.io/github/stars/strattila90-hue/DrillBear?style=social)](https://github.com/strattila90-hue/DrillBear/stargazers)
 
 </p>
 
 Drill down to the Earth's core – 6,371 km – in real meters. A tracked drilling machine, real geological layers, temperature and pressure, wear and armor, a depot with a freight train, minerals, fossils and collectible film relics. Single-player, offline-capable, no ads, no accounts, no tracking.
 
 ## About the game
-**DrillUp Core Quest** is a drilling simulator and idle tycoon about one simple goal: reach the centre of the Earth. You start with a rusty, steam-powered tracked drill at the surface. Below you lie 6,371 km of real geology – soil, sedimentary rock, granite, the crust, the mantle, the outer and the inner core – each layer with its real depth, temperature, pressure and rock strength.
+**DrillBear™** is a drilling simulator and idle tycoon about one simple goal: reach the centre of the Earth. You start with a rusty, steam-powered tracked drill at the surface. Below you lie 6,371 km of real geology – soil, sedimentary rock, granite, the crust, the mantle, the outer and the inner core – each layer with its real depth, temperature, pressure and rock strength.
 
 Every run is a loop: **drill → watch heat, wear and load → bring the cargo home → unload and sell it by freight train → upgrade → go deeper.** The physics are honest: the rate of penetration depends on the weight on bit, the RPM, the rock strength and bit wear; push too hard into hard rock and the drill string sticks and can snap. Deeper down it gets hotter, harder and more dangerous – lava, gas, water inrush and collapsing tunnels.
 
 On the way you dig up minerals, fossils and 12 original film relics, read reports from real drilling history (from the Wieliczka salt mine to the Kola Superdeep Borehole) when you pass their depth, and build up a depot with a storage yard, conveyor, wagons and a locomotive. Short sessions or long dives – it also keeps working while you are away.
 
-<p align="center"><img src="docs/demo.gif" alt="DrillUp Core Quest gameplay" width="300"></p>
+<p align="center"><img src="docs/demo.gif" alt="DrillBear™ gameplay" width="300"></p>
 
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
+
+## What's new in v7.34 – Science center and survey map
+- **Science center**: a new building with an observatory dome that grows with every level; its shop sells the lab, the seismograph, probes and the new map display in one place.
+- **Survey map** on the Science page of the dashboard, tap to enlarge: 300 m around the machine and tunnels plus 1 / 1.5 / 2 km around each probe, showing caves, lakes, oil and gas fields on real rock layers with glowing tunnels and a radar sweep. The corner minimap uses the same artwork.
+- **Surface upgrades unlocked**: workshop, fuel depot, transformer (lower generator consumption) and lab.
+- **Name plates on the buildings** instead of floating labels; the green mark shows only when you are at the base and can afford the upgrade.
+
+## What's new in v7.33 – DrillBear™ and the About panel
+- The game is now called DrillBear™; saves are kept.
+- New About panel in the main menu: contact, terms of use, privacy, licences, health notes.
+- Clearer privacy policy and a full licence list (`licenses.txt`).
 
 ## What's new in v7.31 – the depot, rebuilt
 <p><img src="docs/tapping.jpg" alt="Tapping in the foundry: the tap hole opens, white-yellow metal flows down the runner into the ladles, the hole is plugged, the metal cools and crusts over" width="560"></p>
@@ -96,8 +107,10 @@ Vanilla JavaScript, HTML5 canvas and CSS – no framework, no bundler, no runtim
 Bug reports, ideas and pull requests are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are a good place to start.
 
 ## License / credits
-© 2026 Strasszer Attila. All rights reserved. See [LICENSE](LICENSE).
-Releases before v7.23 were published under the MIT License. Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, MIT). All game content and the film relics are original and fictional. Developer: Strasszer Attila.
+© 2026 MedveApp Studio™. All rights reserved. See [LICENSE](LICENSE).
+Releases before v7.23 were published under the MIT License. Third-party components: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, fonts, app components). All game content and the film relics are original and fictional. The main menu machine, the relics and the depot are based on hand-made images, art-directed by the creator of MedveApp Studio™; Google Gemini only refined and unified them.
+
+Developer: MedveApp Studio™ · 2900 Komárom, Hungary · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
 ---
 ⭐ If you like it, please give it a star — it really helps!
@@ -142,7 +155,7 @@ Releases before v7.23 were published under the MIT License. Third-party componen
 - Fast drilling: the emptied "cube" no longer shows ahead of the drill head. The tunnel drawing now ends at the displayed head; collection, saving and collisions are unchanged.
 - Side-grinder paddle (Workshop → Modules, base level free): in a turn the machine takes a chord pose, the inner grinder cuts a band and the outer hydraulics brace it, so the tail stays in the drilled path. In rock harder than the paddle limit the turn slows down but always finishes. Levels 1–5: 120–2000 MPa.
 - Brake pads glow and throw sparks in proportion to the friction power. In Calm view: 30% of the sparks and no flicker.
-- Watermark "Developer: Strasszer Attila · © 2026", proprietary licence (all rights reserved; earlier releases stay MIT), THIRD_PARTY.md.
+- Watermark "Developer: MedveApp Studio™ · © 2026", proprietary licence (all rights reserved; earlier releases stay MIT), THIRD_PARTY.md.
 - Workshop → Engine: a live, colour-coded structure drawing of the machine in a brass frame ("M.E.D.V.E. // TECHNICAL OVERVIEW"), traced from the in-game machine art. The selected module glows in its own colour and the others are dimmed; numbered pins (1–7, tracks included) select modules. A worn drill head and worn tracks look darker, a damaged armour shows cracks, and the drawing updates after "Fix everything". Upgrading flashes the module once (not in Calm view).
 
 ## v7.23.2 – Measurement build for the 120 fps fall (step 1a)

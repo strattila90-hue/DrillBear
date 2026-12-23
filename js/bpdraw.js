@@ -1,4 +1,4 @@
-/* Drill Up – v7.24 F: a Műhely élő, színes szerkezeti rajza (Straszi 2026-12-21, docs/TERV_v724.md F; adatok: data/workshop.js).
+/* Drill Up – v7.24 F: a Műhely élő, színes szerkezeti rajza (tulajdonos 2026-12-21, docs/TERV_v724.md F; adatok: data/workshop.js).
    A körvonal a játékbeli gépé: ugyanazokat a festett képeket rajzolja egy forrásvászonra (test, díszítés, kazán, fúrófej, kerekek),
    ugyanazokkal a gépi méter-koordinátákkal, majd élkiemeléssel (Sobel) izzó vonalrajzot készít belőle, zónánként a modul színében.
    • Az élek és a zónatérkép egyszer készülnek (a képek betöltése után); állapotváltáskor (kiválasztás, kopás, javítás) csak a színezés fut.

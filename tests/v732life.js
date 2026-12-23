@@ -1,5 +1,5 @@
 'use strict';
-/* v7.32 (Straszi): a depó élete és környezete – senki nem megy át épületen, és nem lebeg előtte; növények, parkoló; mérőgombok */
+/* v7.32 (tulajdonos): a depó élete és környezete – senki nem megy át épületen, és nem lebeg előtte; növények, parkoló; mérőgombok */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 group('Z149) v7.32 – depó: útvonalak, környezet, mérőgombok');

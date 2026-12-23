@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – a Műhely ürítőkapuja (Straszi: „a fúrógép tolatva álljon rá a fő épületre, és látszódjon, hogy kiürítik az anyagot”).
+/* DrillUp v7.31 – a Műhely ürítőkapuja (tulajdonos: „a fúrógép tolatva álljon rá a fő épületre, és látszódjon, hogy kiürítik az anyagot”).
    A gép hátával a Műhely jobb falához tolat (a meglévő szalagkapu mellé); a kapu mögött garat, onnan az érc a meglévő
    feladó garaton és törőn át a főszalagra megy.
    static: a kapunyílás (belül padló és ráccsal fedett garat), veszélycsíkos acél kapukeret, ütközők, előtető – a mozdulatlan rétegbe.

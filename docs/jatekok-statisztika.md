@@ -9,7 +9,7 @@
 | Játék | Műfaj | Szövegsor | Commit | Tesztfájl | Fejlesztési nap | Böngészős cím |
 |---|---|---:|---:|---:|---:|---|
 | HOLLOW | Tech-noir survival horror: lövölde és toronyvédő | 21 913 | 178 | 3 | 20 | – |
-| DrillUp Core Quest | Fúrásszimulátor és idle tycoon | 31 898 | 287 | 19 | 48 | https://drillup-seven.vercel.app |
+| DrillBear™ | Fúrásszimulátor és idle tycoon | 31 898 | 287 | 19 | 48 | https://drillup-seven.vercel.app |
 | Családi Vakáció | Oldalnézetes autós utazás Európán át | 17 441 | 103 | 10 | 37 | https://strattila90-hue.github.io/Ede-kaland-/ |
 | Gyerekjáték | Játékgyűjtemény 2–7 éveseknek | 27 846 | 148 | 13 | 17 | https://strattila90-hue.github.io/GYEREKJATEK/ |
 | M3 Metro Simulator | 2D metró- és vonatvezetés | 12 682 | 35 | 1 | 54 | https://m3metro.vercel.app |
@@ -21,7 +21,7 @@
 | Játék | Színvilág | Nézőpont | Jellegzetes elem |
 |---|---|---|---|
 | HOLLOW | Mérgező zöld köd, sötét roncs, vér-vörös | Oldalnézet, fekvő | Pajzs alakú gombok, piros „RONCS KRITIKUS” riasztósáv |
-| DrillUp | Sárgaréz, barna föld, izzó fúrófej | Függőleges, álló | Analóg műszerfal, jobbra km-es rétegsáv, zöld „HAZA” gomb |
+| DrillBear™ | Sárgaréz, barna föld, izzó fúrófej | Függőleges, álló | Analóg műszerfal, jobbra km-es rétegsáv, zöld „HAZA” gomb |
 | Családi Vakáció | Kék ég, zöld dombok, szélkerekek | Oldalnézet, fekvő | Ezüst hétüléses kisbusz, fordulatszám- és sebességóra |
 | Gyerekjáték | Pasztell zöld, krém, vastag fekete körvonal | Álló, érintés | Ház ikon bal felül, érmeszámláló jobb felül |
 | M3 Metro | Csempézett állomás, kék szerelvény, sötét | Oldalnézet, fekvő | Függőleges karfokozatok (4…0, T1, T2, VB), piros „112” gomb |
@@ -57,10 +57,10 @@
 
 ---
 
-## DrillUp Core Quest
-*Forrás: https://github.com/strattila90-hue/DrillUp · Játék: https://drillup-seven.vercel.app*
+## DrillBear™
+*Forrás: https://github.com/strattila90-hue/DrillBear · Játék: https://drillup-seven.vercel.app*
 
-![DrillUp fúrás](https://raw.githubusercontent.com/strattila90-hue/DrillUp/main/docs/screenshot-drilling-hu.png)
+![DrillBear™ fúrás](https://raw.githubusercontent.com/strattila90-hue/DrillBear/main/docs/screenshot-drilling-hu.png)
 
 **A legjobb benne:** valódi méretarány: 6 371 km valós geológia, és a fúrási sebesség tényleg a fúrási terheléstől (WOB), a fordulattól, a kőzet szilárdságától és a fej kopásától függ.
 
@@ -180,7 +180,7 @@
 | Játék | Felépítés | Grafika | Hang | Tesztek | Frissítés |
 |---|---|---|---|---|---|
 | HOLLOW | 1 nagy index.html + Python atlaszépítő | Kézzel rajzolt HD atlasz, pixeles tartalék | Web Audio szintetizátor | 3 (füstteszt, expedíció) | Önfrissítő APK, ETag-ellenőrzés |
-| DrillUp | Rétegzett: core/, data/, js/ (178 JS-fájl) | Canvas + SVG ikonok | Procedurális hang és rezgés | 19 (Node, böngésző nélkül) | Service worker verziózás, Android-héj |
+| DrillBear™ | Rétegzett: core/, data/, js/ (178 JS-fájl) | Canvas + SVG ikonok | Procedurális hang és rezgés | 19 (Node, böngésző nélkül) | Service worker verziózás, Android-héj |
 | Családi Vakáció | 18 JS-modul, lusta betöltés | Képtár-csempék, betűatlasz | Motor, rádió, felolvasás (TTS) | 10 (Playwright) | version.json méretellenőrzés, háttérletöltés |
 | Gyerekjáték | Mappánként önálló játék + közös modulok | Vektoros, kerek rajzok | WebAudio hangszerek | 13 | PWA + APK |
 | M3 Metro | 1 index.html | Teljesen procedurális | Szintézis + speechSynthesis | 1 füstteszt (Playwright, CI) | Service worker + APK frissítésjelzés |

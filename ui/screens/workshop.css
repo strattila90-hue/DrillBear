@@ -238,7 +238,7 @@
 #v.wsv .bpbox .lvl.sel .lf{opacity:.95}
 #v.wsv .bpo{right:14px;bottom:13px;min-width:0;width:auto;padding:2px 7px;z-index:2}
 #v.wsv .bpo .bps{width:100%}
-/* v7.25 kártyasor (Straszi): mind a 7 kártya egy sorban, görgetés nélkül – szám, a kártyát kitöltő sík ikon, szint és szintsáv, állapot %;
+/* v7.25 kártyasor (tulajdonos): mind a 7 kártya egy sorban, görgetés nélkül – szám, a kártyát kitöltő sík ikon, szint és szintsáv, állapot %;
    a név, a fő érték és az állapot neve a felolvasóban (aria-label) és a kiválasztott modul sorában; széles képernyőn ezek is látszanak */
 #v.wsv .wsG .bpcs{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}
 #v.wsv .wsG .bpc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:44px;height:auto;padding:3px 3px 3px;text-align:center;white-space:nowrap;overflow:hidden;
@@ -247,7 +247,7 @@
 #v.wsv .wsG .bpn{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 12px/1 var(--font-mono,monospace);font-style:normal;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 #v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2,#v.wsv .wsG .bpsl{display:none}
 #v.wsv .wsG .bpv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;font:600 12px/1.2 var(--ui-font,system-ui);font-style:normal;color:#d9ccb4}
-/* az ikon kitölti a kártya szélességét (Straszi kérése) */
+/* az ikon kitölti a kártya szélességét (tulajdonos kérése) */
 #v.wsv .wsG .bpi{display:block;width:100%;height:auto;max-height:64px;margin:1px 0}
 #v.wsv .wsG .bpnm2{overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 var(--hd-font);color:#efe3cc;text-align:center}
 #v.wsv .wsG .bplv{display:flex;flex-direction:column;align-items:stretch;gap:2px}

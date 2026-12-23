@@ -2,7 +2,8 @@
 
 Hungarian version: [STORE_LISTING.md](STORE_LISTING.md)
 
-**App title (max 30):** DrillUp Core Quest: Dig Deep
+**Developer:** MedveApp Studio™ · 2900 Komárom, Hungary · medveapp90@gmail.com
+**App title (max 30):** DrillBear™: Dig Deep
 **Short description (max 80):** Drill to the Earth's core! Real layers, upgrades, depot tycoon. Offline.
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational
 **Privacy policy URL:** https://<DOMAIN>/privacy.html
@@ -29,7 +30,8 @@ Drill, watch heat and wear, bring cargo home, sell, upgrade, and go deeper. Shor
 Available in 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi.
 
 ## Data safety
-- Collects or shares user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
+- The host (Vercel, GitHub) sees the IP address when the game is downloaded or looks for updates; we do not collect it. Fill in the Play data safety form with this in mind.
+- Do we collect or share user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
 
 ## Graphics
 - Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)

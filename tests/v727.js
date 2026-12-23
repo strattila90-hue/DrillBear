@@ -35,7 +35,7 @@ t('dörzspajzs: behúzva a furaton belül, teljes kitolással a lap legfeljebb .
 t('sebesség: v ≤ A/h, A = GRIND_K·v·k; normál, 0-ás bemenet, szélsőséges kőzet; mindig véges; a pajzs nem kopik',()=>{
  near(ART.speed(D,1,.3,100,200),D.GRIND_K_M*.5/.3,1e-9,'σ = 2·lim: k = .5');eq(ART.speed(D,1,0,100,200),1,'h = 0: nincs korlát');eq(ART.speed(D,0,.3,100,200),0,'0 sebesség');eq(ART.speed(D,NaN,.3,100,200),0);
  near(ART.speed(D,1,10,100,1e9),D.V_MIN_M_S,1e-12,'végtelenül kemény: V_MIN, nem áll meg');near(ART.speed(D,1,.3,100,NaN),D.GRIND_K_M/.3,1e-9,'NaN σ: k = 1, de az A/h korlát marad');
- eq(ART.wear,undefined,'nincs kopás (Straszi 2026-12-22)');eq(D.WEAR_K,undefined);ok(D.SH_NOWEAR===1);
+ eq(ART.wear,undefined,'nincs kopás (tulajdonos 2026-12-22)');eq(D.WEAR_K,undefined);ok(D.SH_NOWEAR===1);
  for(const a of[[1e9,1e3,1e-9,1e9],[-1,-1,-1,-1],[Infinity,.5,Infinity,0]])ok(Number.isFinite(ART.speed(D,a[0],a[1],a[2],a[3])),'véges '+a)});
 t('kitolás és egyenesedés túllendülés nélkül; 0 / NaN bemenet',()=>{
  let e=0;for(let i=0;i<200;i++)e=ART.ext(D,e,true,1/60);near(e,D.SH_OUT_M,1e-12,'kitolva');ok(ART.ext(D,e,true,1/60)<=D.SH_OUT_M);eq(ART.ext(D,.3,true,0),.3,'dt = 0');
@@ -51,15 +51,15 @@ t('szélsőértékek és noGC: rövid pálya, NaN ívhossz, 6371 km-es mélység
 // ---- 2. lépés: bekötés a játékba ----
 group('Z145) v7.27 csuklós gép – bekötés: Műhely-rajz, főoldali kép, fordulási animáció, dörzspajzs-szövegek (nincs kopás, nincs csere), rezgés, R9, verzió');
 const rd=f=>require('fs').readFileSync(R_+f,'utf8');
-t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v265; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
+t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v266; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
  const ix=rd('index.html'),sw=rd('sw.js');ok(ix.includes('<script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'));
- for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.32'/.test(ix));ok(sw.includes("V='drillup-v265'"));
+ for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.34'/.test(ix));ok(sw.includes("V='drillup-v266'"));
  const g=boot(),LK=g.sb.LK,K_=g.sb.LKP,AD=g.sb.ARTDATA;ok(LK.env.A===AD,'csuklós mód');near(K_.a0(LK.env),-AD.SH_POS_M-AD.SH_L_M/2,1e-9);near(K_.a1(LK.env),-AD.SH_POS_M+AD.SH_L_M/2,1e-9);
  ok(K_.a0(LK.env)>-AD.LF_M,'a pajzs az elülső részen');near(K_.inMax(LK.env),AD.SH_OUT_M-AD.SH_IN_M,1e-9);eq(LK.CA.length,3,'a pajzs három hengere')});
 t('A döntés: minden rácsos forduló R9 (állóhelyből is); a csuklós gép R9-en belefér a csuklószögbe',()=>{
  const g=boot(),GD=g.sb.GRIDDATA,AD=g.sb.ARTDATA;eq(GD.R_TIGHT_M,9);eq(GD.R_HALF_M,9);eq(GD.R_U_M,9);ok(AD.R_MIN_M<=GD.R_TIGHT_M);
  ok(Math.asin(AD.LF_M/(2*4.5))+Math.asin(AD.LR_M/(2*4.5))>AD.JOINT_MAX_RAD,'4,5 m-en nem férne el')});
-t('B visszavonva (Straszi): a dörzspajzs nem kopik, nincs Műhely-csere; C: a megvett lemezkar-szint (S.pdl) a dörzspajzsé; HU és EN',()=>{
+t('B visszavonva (tulajdonos): a dörzspajzs nem kopik, nincs Műhely-csere; C: a megvett lemezkar-szint (S.pdl) a dörzspajzsé; HU és EN',()=>{
  const g=boot(),LK=g.sb.LK,S=g.T.S,AD=g.sb.ARTDATA;eq(AD.SH_NOWEAR,1);ok(!('WEAR_K' in AD));ok(!g.sb.ART.wear,'nincs kopásfüggvény');
  S.pdl=2;let h=LK.html();ok(/Dörzspajzs/.test(h)&&/Volfrám-karbid dörzspajzs/.test(h)&&/nem kopik/.test(h),'a megvett szint megmarad');ok(!/[Cc]sere|[Kk]opás:/.test(h),'nincs csere, nincs kopásjelző');
  const src=rd('js/blade.js').replace(/\/\*[\s\S]*?\*\//g,'');ok(!/S\.shw|swap\(|replace\(\)|LK\.wear/.test(src),'nincs pajzscsere / kopásállapot');

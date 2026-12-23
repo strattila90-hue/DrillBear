@@ -65,7 +65,7 @@ W.GMDATA=F({
  DOOR_L:.9,                  // a tetőajtó hossza festett testen (m): kinyitva sem nyúlik a test bal sarkán túl (−13,05)
  // a gép-réteg kivágása a nézetből: ráhagyás a körvonal körül, képpont
  PAD_PX:4,
- // v7.25 (Straszi hibrid látványterve): kiereszkedő futómű (js/tbm.js legs). A két lánctalp-egység felett sárvédő lemez, rajta rácsos futómű-váz
+ // v7.25 (tulajdonos hibrid látványterve): kiereszkedő futómű (js/tbm.js legs). A két lánctalp-egység felett sárvédő lemez, rajta rácsos futómű-váz
  // egy darabban; a hidraulikus lábak (a középső is, amely a két egység közötti rés fölé esik) a váz felső övére, talpbakra ülnek; a váz két végén takarólemez.
  // y a hajótest-rendszerben (+ TBM.L); minden a test és a lánctalp körvonalán belül marad – csak rajz, az ütközés és a járat-körvonal nem változik.
  /* v7.25.1: a furat sugara (a behúzott gép burkolója, |y| ennyin belül) és a falnak feszülő tolólap legnagyobb kitolása:

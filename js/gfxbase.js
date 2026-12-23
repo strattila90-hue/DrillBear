@@ -45,14 +45,14 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   t.anchor.set(.5,.5);t.position.set(x,y);t.scale.set(1/ppm,1/ppm);c.addChild(t);return t},
  fWS(lit){return(c,P,m0,top)=>{const S=G0(),w=D.WS,X=m=>m-m0,Y=z=>top-z,x0=w.X0,pg=D.GAIN.panel;
   /* v7.17: a festett műhelykép (render/scene.js), éjjel a fényréteggel; a felirat a kép fatábláján (HU/EN) */
-  if(W.SCN&&SCN.ws(c,P,X,Y,lit,(tx,ty,hm)=>GBASE.text(c,P,L('DRILL UP MŰHELY','DRILL UP WORKSHOP'),tx,ty,hm)))return;
+  if(W.SCN&&SCN.ws(c,P,X,Y,lit,(tx,ty,hm)=>GBASE.text(c,P,L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP'),tx,ty,hm)))return;
   GBASE.pt(c,P,'chimney',X(x0+w.CHIM_X),Y(w.H),1);
   GBASE.tile(c,P,'brick',X(x0),Y(w.H),w.W,w.H,D.BRICK_M);
   const g=new P.Graphics(),M=new P.Matrix();M.scale(D.PANEL_M/(S.T.panel.width||256),D.PANEL_M/(S.T.panel.width||256));
   g.beginTextureFill({texture:S.T.panel,color:S.gainH(S.hx(w.ROOF_C),pg),matrix:M});const pts=[X(x0-.8),Y(w.H)];
   for(let i=0;i<w.TEETH;i++){pts.push(X(x0+3+i*8),Y(w.ROOF),X(x0+7+i*8),Y(w.H))}pts.push(X(x0+w.W+.8),Y(w.H));g.drawPolygon(pts).endFill();c.addChild(g);
   for(let i=0;i<w.WIN_X.length;i++)GBASE.pt(c,P,'win',X(x0+w.WIN_X[i]+1.2),Y(w.WIN_Y),1,lit?S.hx(D.LIT_WIN):null);
-  const sg=w.SIGN;GBASE.rect(c,P,X(x0+sg[0]),Y(sg[1]+sg[3]),sg[2],sg[3],S.hx(w.SIGN_C));GBASE.text(c,P,L('DRILL UP MŰHELY','DRILL UP WORKSHOP'),X(x0+sg[0]+sg[2]/2),Y(sg[1]+sg[3]/2),sg[3]*.7);
+  const sg=w.SIGN;GBASE.rect(c,P,X(x0+sg[0]),Y(sg[1]+sg[3]),sg[2],sg[3],S.hx(w.SIGN_C));GBASE.text(c,P,L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP'),X(x0+sg[0]+sg[2]/2),Y(sg[1]+sg[3]/2),sg[3]*.7);
   GBASE.pt(c,P,'door',X(x0+w.DOOR_X+D.PARTS.door[4]/2),Y(0),1,lit?S.hx(D.LIT_DOOR):null)}},
  fTank(){return(c,P,m0,top)=>{const p=D.PARTS.boiler,x=D.TANK.X0+p[4]/2-m0;GBASE.pt(c,P,'boiler',x,top,1)/* a név a táblán van: render/bldsign.js */}},
  fTrafo(lv){return(c,P,m0,top)=>{const S=G0(),T=D.TRAFO,X=m=>T.X0+m-m0,Y=z=>top-z,f=T.FENCE,pc=S.hx(T.POLE_C);

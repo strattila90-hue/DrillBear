@@ -14,7 +14,7 @@ const noEMO=(f,s)=>f==='data/icons.js'?s.replace(/const EMO=\{[\s\S]*?\};/,''):s
 group('Z80) Újradizájn F2: emoji-mentes felület – jelölők, egy központi megjelenítő');
 t('bizonyítás: a felület forrásában (index.html, privacy.html, ui/, lang/, js/, data/, core/, mobil héj) 0 emoji / piktogram; kivétel csak az ICONDATA.EMO kulcsai',()=>{
  const files=UI();ok(files.length>150,'fájlok: '+files.length);const hit=[];
- for(const f of files){const s=noEMO(f,rd(f));const m=s.match(EMOJI);if(m)hit.push(f+': '+[...new Set(m)].join(''))}
+ for(const f of files){const s=noEMO(f,rd(f)).replace(/\u2122/g,'');/* a ™ jogi jelölés, nem piktogram */const m=s.match(EMOJI);if(m)hit.push(f+': '+[...new Set(m)].join(''))}
  eq(hit,[],'emoji maradt');const e=rd('data/icons.js').match(/const EMO=\{[\s\S]*?\};/);ok(e&&(e[0].match(EMOJI)||[]).length>=160,'az EMO-táblázat megvan (régi mentések)')});
 t('minden {i:név} jelölő létező ikonra mutat (szövegben és fordítási mintában is); a jelölők száma a csere nagyságrendjét mutatja',()=>{const D=boot().sb.ICONDATA.I;let n=0;const bad=[];
  for(const f of UI()){const s=rd(f);for(const m of s.matchAll(/\\?\{i:([A-Za-z0-9]*)\\?\}/g)){n++;if(!D[m[1]])bad.push(f+': '+m[0])}}

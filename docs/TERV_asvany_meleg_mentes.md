@@ -1,6 +1,6 @@
 # Terv: ásványeloszlás, melegedés, mentésméret (felderítés és terv, kód nélkül)
 
-Állapot: **elkészült (v7.20, sw v240)**, kapuőri jóváhagyással (2026-12-20) és Straszi döntéseivel: szakaszonkénti gyűjtés, alak ásvány szerint.
+Állapot: **elkészült (v7.20, sw v240)**, kapuőri jóváhagyással (2026-12-20) és tulajdonos döntéseivel: szakaszonkénti gyűjtés, alak ásvány szerint.
 A jóváhagyott kör: a 3. fejezet (ásványzsebek), a melegedésből a H1–H2 hőnapló és az R1 nyugalmi 30 fps, a mentésből az M1 kerekítés.
 Tesztek: Z86 (átírva az új modellre), Z118 (ásványok), Z119 (melegedés), Z120 (mentés). A telefonos mérés még hátravan.
 
@@ -9,7 +9,7 @@ Eltérések a tervtől (megvalósításkor):
 - A csoport a saját cellájában marad (tükrözéssel): így a rácscsomópontok cellánként egyediek, és egy csomópontra legfeljebb egy zseb jut.
 - A szakasz képe nem egy nyújtott kép, hanem egymásba érő, enyhén nyújtott képek lánca: a kép kerek tárgy, nyújtva elkenődne.
 - Az R1 a diagnosztikai mérés, a filmjelenet, az íves forduló és a rácsos célzás alatt sem lép életbe. Nyugalomban a minőségszabályzó a munkaidőből tanul, a napló fps-célja 30 (nincs hamis fps-esés vagy minőségvesztés).
-Forrás: a 120 Hz-es átvételi mérés naplója (46:39, 2026-12-20, sw v239), Straszi két észrevétele és az ásványok alakjáról szóló visszajelzése.
+Forrás: a 120 Hz-es átvételi mérés naplója (46:39, 2026-12-20, sw v239), tulajdonos két észrevétele és az ásványok alakjáról szóló visszajelzése.
 A három pont külön is jóváhagyható.
 
 ## 1. Mentésméret: nem hízik kontrollálatlanul
@@ -67,9 +67,9 @@ A három pont külön is jóváhagyható.
 
 ## 3. Ásványzsebek: természetesebb alak és elrendezés, és ami „nem tűnik el”
 
-Straszi visszajelzése (2026-12-20): „Az ásványok kinézete jó, de a formája túl szabályos, nem olyan, mint a valóságban, pl. karmolásnyom vagy repedés stb., és nem is tűnik el mindegyik.” A kép (az ásvány textúrája) marad, az alak és az eloszlás változik.
+tulajdonos visszajelzése (2026-12-20): „Az ásványok kinézete jó, de a formája túl szabályos, nem olyan, mint a valóságban, pl. karmolásnyom vagy repedés stb., és nem is tűnik el mindegyik.” A kép (az ásvány textúrája) marad, az alak és az eloszlás változik.
 
-**Kompatibilitás (Straszi döntése):** „jelenleg csak én játszom rajta … a mentés nem baj, és a járatok sem, mert teszt az egész.” Az új mező tehát a meglévő játékokra is érvényes, régi-mentés kímélő átmenet nem kell.
+**Kompatibilitás (tulajdonos döntése):** „jelenleg csak én játszom rajta … a mentés nem baj, és a járatok sem, mert teszt az egész.” Az új mező tehát a meglévő játékokra is érvényes, régi-mentés kímélő átmenet nem kell.
 - A kibányászott zsebek listája (`S.pk`) az új formátumra ürül.
 - Az egyszeri átállás (`ORB.migrate`, `S.pkm`) újra lefut az új mezőre, csak jelöléssel, raktér nélkül. Így a már kifúrt járatokban nem jelenik meg új zseb.
 
@@ -107,7 +107,7 @@ Alakfajták (a valóságban: telér-repedés, karcos csíkozás, üregkitöltő 
 Egyéb szabályok:
 - **Rácshoz igazítás (v7.12-es döntés):** a zseb horgonypontja (a középső csúcsa) rácscsomóponton ül, így a rácsos fúrással továbbra is pontosan célozható.
 - **Tömeg:** a zseb teljes tömege ugyanaz, mint most (`PK` kg-képlete, r helyett a hosszal × vastagsággal arányos méretszorzó). A szakaszok a hosszuk × vastagságuk arányában osztoznak rajta.
-- **Opcionális, Straszi kérésére:** az alakfajta függhet az ásványtól (fémek inkább repedés, drágakövek inkább fészek). Alapból ugyanaz a súlyozás minden ásványnál.
+- **Opcionális, tulajdonos kérésére:** az alakfajta függhet az ásványtól (fémek inkább repedés, drágakövek inkább fészek). Alapból ugyanaz a súlyozás minden ásványnál.
 
 ### 3.2 Gyűjtés szakaszonként (A6)
 
@@ -117,7 +117,7 @@ Egyéb szabályok:
 
 **Csak az tűnik el, ami a járatba ér.** Ha egy 8 m-es repedést keresztben átfúr a gép, a két vége a falban marad, ahogy a valóságban is. A begyűjtött rész tömege a szakaszok arányában kerül a raktérbe. Az üzenet zsebenként egyszer szól, mint most.
 
-**Alternatíva Straszi döntésére:** ha a zsebnek bármely része a járatba ér, az egész zseb eltűnik és teljes tömeggel jön. Ez egyszerűbb, de kevésbé természetes. **Ajánlott a szakaszonkénti.**
+**Alternatíva tulajdonos döntésére:** ha a zsebnek bármely része a járatba ér, az egész zseb eltűnik és teljes tömeggel jön. Ez egyszerűbb, de kevésbé természetes. **Ajánlott a szakaszonkénti.**
 
 **Mentés:** `S.pk` = [zsebazonosító, szakasz-bitmaszk] párok, laposan egy egész számos tömbben.
 - Ugyanúgy legfeljebb `MINED_MAX` zseb, a legrégebbi esik ki.
@@ -194,7 +194,7 @@ Emiatt a zsebek közt mindig nagyjából egyforma a távolság: nincs csoport é
 ## 4. Sorrend (javaslat)
 
 1. Kapuőri és tulajdonosi jóváhagyás: melyik pont, milyen sorrendben.
-2. A 3. pont (ásványok: alak, szakaszonkénti gyűjtés, elrendezés), ha Straszi az ásványokat kéri előbb. Döntendő: szakaszonkénti (ajánlott) vagy egész-zsebes gyűjtés, és az alakfajta függjön-e az ásványtól.
+2. A 3. pont (ásványok: alak, szakaszonkénti gyűjtés, elrendezés), ha tulajdonos az ásványokat kéri előbb. Döntendő: szakaszonkénti (ajánlott) vagy egész-zsebes gyűjtés, és az alakfajta függjön-e az ásványtól.
 3. A H1–H2 mérés beépítése (melegedés), mérő-APK, telefonos mérés 120 és 60 fps-en.
 4. A mérés alapján R1 (és ha kell, R2).
 5. M1 (mentés-kerekítés), ha kéri.
@@ -204,5 +204,5 @@ Továbbra is nyitott, külön körökben:
 - az eső lejtéskövetése;
 - a barlangi tó J1, J2 és J4 javítása.
 
-Main merge: Straszi jóváhagyásával kész (2026-12-20, main = 7436d92, v7.19, sw v239). A Pages és a main Mobile build zöld.
-A további merge-ek és élesítések is csak Straszi kifejezett jóváhagyásával.
+Main merge: tulajdonos jóváhagyásával kész (2026-12-20, main = 7436d92, v7.19, sw v239). A Pages és a main Mobile build zöld.
+A további merge-ek és élesítések is csak tulajdonos kifejezett jóváhagyásával.

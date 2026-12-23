@@ -7,8 +7,8 @@ A webes fájlokat (`index.html`, `js/`, `ui/`, `lang/`, ikonok) a `copy-web.js` 
 Új modul felvételekor tehát elég a `sw.js`-t bővíteni (ezt a web miatt amúgy is meg kell tenni).
 
 ## APK letöltése
-Közvetlen link (mindig a legújabb): **https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk**
-(A kiadás oldala: https://github.com/strattila90-hue/DrillUp/releases/latest)
+Közvetlen link (mindig a legújabb): **https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk**
+(A kiadás oldala: https://github.com/strattila90-hue/DrillBear/releases/latest)
 Telefonon: töltsd le → nyisd meg (értesítés, vagy Fájlok → Letöltések) → engedélyezd az „ismeretlen forrásból való telepítést” → Telepítés.
 
 Minden `main`-re kerülő játékváltozásnál a GitHub Actions („Mobile build”) magától új kiadást készít (`v<VER>-b<sorszám>`), benne az APK, az iOS IPA és a `web-b<sorszám>.zip` frissítőcsomag.
@@ -49,7 +49,7 @@ Az Apple nem engedi az APK-hoz hasonló szabad telepítést, ezért három út v
 | Út | Költség | Mit kapsz |
 |---|---|---|
 | **Főképernyőhöz adás (PWA)** – Safari → Megosztás → „Főképernyőhöz adás” | ingyenes | teljes képernyős, offline is működő app az ikonnal; ez a legegyszerűbb |
-| **Sideload** – a CI által készített `CoreQuest-unsigned.ipa` (Actions → `ios` artifact) telepítése [Sideloadly](https://sideloadly.io) vagy [AltStore](https://altstore.io) segítségével, saját Apple ID-vel | ingyenes | valódi natív app; ingyenes Apple ID-vel 7 naponta újra kell aláírni (AltStore ezt automatikusan teszi) |
+| **Sideload** – a CI által készített `DrillBear-unsigned.ipa` (Actions → `ios` artifact) telepítése [Sideloadly](https://sideloadly.io) vagy [AltStore](https://altstore.io) segítségével, saját Apple ID-vel | ingyenes | valódi natív app; ingyenes Apple ID-vel 7 naponta újra kell aláírni (AltStore ezt automatikusan teszi) |
 | **App Store / TestFlight** | Apple Developer Program, 99 USD/év | rendes terjesztés; Mac + Xcode: `npm ci && npm run sync`, majd `npx cap open ios` → Signing & Capabilities → Team → Product → Archive |
 
 ## Helyi fejlesztés
@@ -64,7 +64,7 @@ npm run assets          # ikonok/indítókép újragenerálása az assets/ mapp�
 
 ## Natív sajátosságok
 - Service worker nem fut az appban (nincs rá szükség, minden fájl helyben van).
-- A natív kiegészítést a `shim/native-app.js` adja (csak az appba kerül): frissítés, rezgés (Haptics), megosztás (Share), mentés-exportálás fájlba (Dokumentumok/DrillUp + megosztás), a böngészős teljes képernyő kikapcsolása.
+- A natív kiegészítést a `shim/native-app.js` adja (csak az appba kerül): frissítés, rezgés (Haptics), megosztás (Share), mentés-exportálás fájlba (Dokumentumok/DrillBear + megosztás), a böngészős teljes képernyő kikapcsolása.
 - A kijelző játék közben nem alszik el (Android: `FLAG_KEEP_SCREEN_ON`, iOS: `isIdleTimerDisabled`).
 - Csak álló tájolás; az Android vissza-gomb a játék menüjét nyitja (a `js/native.js` kezeli).
 - A mentés az app saját tárolójában van, külön a böngészőétől: átvitelhez Exportálás / Importálás.
@@ -72,5 +72,5 @@ npm run assets          # ikonok/indítókép újragenerálása az assets/ mapp�
 ## Frissítés (v5.21-től)
 - **Automatikus:** az app induláskor és visszatéréskor (legfeljebb 30 percenként) megnézi a legújabb GitHub-kiadást. Az új játékcsomagot (`web-bN.zip`) a háttérben letölti, és amikor az app a háttérbe kerül, csendben átvált rá. A mentés megmarad.
 - **Kényszerített:** a `mobile/update-policy.json` két számot tartalmaz. Ennél régebbi játékcsomag (`minWeb`) vagy app (`minApk`, APK versionCode = build-sorszám) nem indul frissítés nélkül. A CI ebből `policy-w<minWeb>-a<minApk>.txt` fájlt tesz a kiadásba, az app ennek a nevét olvassa. 0 = nincs kényszer.
-- **Az app (APK) önálló frissítése:** az `ApkUpdater` natív bővítmény letölti az új `CoreQuest.apk`-t, és megnyitja az Android telepítőjét. Első alkalommal engedélyezni kell: „Telepítés ismeretlen forrásból”. A Frissítés gomb felajánlja, ha a játék már friss, de az app régebbi.
+- **Az app (APK) önálló frissítése:** az `ApkUpdater` natív bővítmény letölti az új `DrillBear.apk`-t, és megnyitja az Android telepítőjét. Első alkalommal engedélyezni kell: „Telepítés ismeretlen forrásból”. A Frissítés gomb felajánlja, ha a játék már friss, de az app régebbi.
 - **Aláírás (fontos az APK-frissítéshez):** az Android csak akkor telepíti az új APK-t a régire, ha ugyanazzal a kulccsal van aláírva. Ehhez egyszer add meg a GitHub Secrets-ben: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. A workflow ekkor release-kulccsal ír alá. Secret nélkül minden build más debug-kulcsot kap, és az APK-frissítés „nincs telepítve” hibával áll meg. A játékcsomag (web) frissítése ettől függetlenül működik. A kulcsot soha ne tedd a repóba.

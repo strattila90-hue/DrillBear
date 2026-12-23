@@ -143,7 +143,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
    +(k==='depot'||k==='reopen'?' · '+L('Pixi-depó képkocka','Pixi depot frames',lang)+': '+q.pixiDep+'% · '+L('sütés','bakes',lang)+' +'+q.dBake+' · '+L('tartott kép','held frames',lang)+' +'+q.dHold+' · '+L('C2D-visszaesés','C2D fallback',lang)+' +'+q.dFb:'')
    +(q.inView>=0?' · '+L('a mért nézet látszott','measured view visible',lang)+': '+q.inView+'%':'')+(q.dLost>0?' · '+L('környezetvesztés','context losses',lang)+' +'+q.dLost:'')+' · '+(q.eng==='pixi'?'Pixi WebGL':'Canvas2D')},
  text(r,lang){r=r||DIAG.last;if(!r)return'';const T=(hu,en)=>L(hu,en,lang),yn=v=>v?T('igen','yes'):T('nem','no'),out=[];
-  out.push('Drill Up v'+r.ver+' '+T('diagnosztika','diagnostics'));
+  out.push('DrillBear™ v'+r.ver+' '+T('diagnosztika','diagnostics'));
   if(r.fps!=null)out.push('FPS: '+r.fps+' ('+T('átlag','avg')+' '+r.avgMs+' ms, 95%: '+r.p95Ms+' ms, max '+r.maxMs+' ms, '+r.frames+' '+T('képkocka','frames')+')');
   const d=r.dev,g=r.gpu;
   out.push('— '+T('Eszköz','Device')+' —');

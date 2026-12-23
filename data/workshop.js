@@ -1,4 +1,4 @@
-/* Drill Up – v7.24 F: a Műhely élő szerkezeti rajzának adatai (js/bpdraw.js, js/blueprint.js). Straszi 2026-12-21-i kérése, docs/TERV_v724.md F.
+/* Drill Up – v7.24 F: a Műhely élő szerkezeti rajzának adatai (js/bpdraw.js, js/blueprint.js). tulajdonos 2026-12-21-i kérése, docs/TERV_v724.md F.
    A rajz a játékbeli gép festett képeiből készül (data/gfxmach.js, js/vart.js), élkiemeléssel; itt csak a színek, a zónák és a méretek vannak.
    Koordináták: gépi méter (a test −14,5 … +0,7 m, a fúrófej alapja 0), mint a játékban (index.html drawF lw(a, b)). */
 (function(W){
@@ -23,10 +23,10 @@ W.WSDATA=F({
  LIFT:1.6,
  TRK_UNITS:F([F([-10.9,-7.15]),F([-5.75,-1.9])]),
  TRK_R:.45,TRK_CY:1.55,ROAD_N:3,ROAD_IN:1,ROAD_Y:.2,ROAD_R:.34,SPRK_R:.54,IDLER_R:.45,
- // színcsaládok (Straszi): kazán, generátor és tank réz; kabin borostyán; géptest, páncél és raktér acélkék; fúrófej narancssárga; lánctalp és futómű zöldes
+ // színcsaládok (tulajdonos): kazán, generátor és tank réz; kabin borostyán; géptest, páncél és raktér acélkék; fúrófej narancssárga; lánctalp és futómű zöldes
  COL:F({d:'#d9783a',t:'#c98a4a',g:'#b8643a',h:'#4f8fd6',c:'#7fb4e6',f:'#ff7a1a',l:'#3fc47c',cab:'#f0a83a'}),
  // zónák elsőbbségi sorrendben: [kulcs, x0, y0, x1, y1] (m); ami egyikbe sem esik, az a géptest (h).
- // A generátor a gépen belül, a leghátsó alsó rekeszben; a tank mellette; a raktér az elülső blokk belseje; a kazán (meghajtás) a tetőn a tetősínnel – a hátsó test acélkék (Straszi hibrid terve).
+ // A generátor a gépen belül, a leghátsó alsó rekeszben; a tank mellette; a raktér az elülső blokk belseje; a kazán (meghajtás) a tetőn a tetősínnel – a hátsó test acélkék (tulajdonos hibrid terve).
  ZONES:F([F(['f',-1.62,-2.3,1.3,2.3]),F(['l',-11.6,1.78,-1.2,5.1]),F(['g',-14.5,.6,-12.6,1.62]),F(['t',-12.6,.6,-9.5,1.62]),
   F(['cab',-9.22,-1.5,-6.0,.55]),F(['c',-4.4,-1.3,-2.2,1.6]),F(['d',-15.0,-4.9,-9.33,-1.72]),F(['d',-14.6,-2.3,-5.0,-1.72])]),
  // sík kitöltés: a festett kép (elmosott) világossága 3 fokozatban (a test saját eloszlásának 35. és 75. percentilisénél) – a panelek elválnak, a részletek eltűnnek

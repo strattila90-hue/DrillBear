@@ -1,4 +1,4 @@
-/* Drill Up – v7.25.2: a Tesztüzem valódi gépnézete a Műhelyben, olvadással és robbanással (Straszi 2026-12-21, 2. döntés: csak a Műhelyben,
+/* Drill Up – v7.25.2: a Tesztüzem valódi gépnézete a Műhelyben, olvadással és robbanással (tulajdonos 2026-12-21, 2. döntés: csak a Műhelyben,
    a valódi gépen, nem a műszaki rajzon). Fizika: core/physics/meltdown.js (MELT), adatok: data/testmode.js (TSTDATA).
    • Nézet: a játék saját géprajza (OUTL + mach, PixiJS-géppel) egy rejtett vászonra, gépi méter-koordinátákban (WSDATA keret, PPM képpont/m),
      onnan a látható #tstC vászonra; a szint és az izzás (GLW) azonnal látszik. Nyugalomban VIEW_FPS-sel frissül, változáskor rögtön.

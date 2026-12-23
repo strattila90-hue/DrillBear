@@ -1,4 +1,4 @@
-/* DrillUp – a DrillBear alkalmazásikonja (web, Android, iOS, indítókép) és az SA-vízjel (assets/logo/mark.svg).
+/* DrillUp – a DrillBear alkalmazásikonja (web, Android, iOS, indítókép) és az MS-vízjel (assets/logo/mark.svg).
    Futtatás: node tools/icon.js [próbamappa]. Próbamappával csak a mintaképek készülnek el.
    A gép szemből, a fúrópajzsával látszik (fémtextúra: tools/logo.js); a felirat szándékosan hiányzik, mert ikonméretben nem olvasható. */
 'use strict';
@@ -29,10 +29,10 @@ const machine=()=>`<defs><radialGradient id="dsk" gradientUnits="userSpaceOnUse"
 <g filter="url(#metal)">${A5.map(i=>`<path d="${arm(i)}" fill="url(#arm)" stroke="#0c0806" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${A5.map(i=>`<path d="${edge(i)}" fill="none" stroke="#ffb347" stroke-width="6" opacity=".9"/>`).join('')}
 ${A5.map(i=>[0,1,2,3].map(k=>tooth(i,k)).join('')).join('')}
 <g filter="url(#b30)"><circle cx="${X}" cy="${Y}" r="86" fill="#ff9a24"/></g><circle cx="${X}" cy="${Y}" r="52" fill="url(#tip)" stroke="#160b06" stroke-width="8"/>`;
-// ---- vízjel: fogaskerék, benne SA és lefelé mutató fúró; egyszínű, hogy bármilyen háttérre tehető legyen
-const SA='M526 -197Q526 -96 458 -43Q390 10 271 10Q205 10 140 -7Q74 -24 36 -58L56 -219L163 -209L162 -130Q196 -112 220 -108Q244 -105 261 -105Q314 -105 348 -118Q382 -132 382 -181Q382 -235 342 -254Q302 -272 248 -282Q201 -290 154 -306Q106 -321 74 -356Q42 -392 42 -462Q42 -571 116 -616Q190 -660 278 -660Q342 -660 400 -640Q458 -621 489 -588L495 -447L388 -437L379 -513Q354 -530 328 -536Q303 -542 279 -542Q239 -542 212 -528Q186 -514 186 -479Q186 -438 220 -422Q254 -406 298 -396Q338 -388 392 -374Q445 -359 486 -320Q526 -280 526 -197ZM1232 0H973V-114H1025L1001 -180H780L753 -114H814V0H558V-114H617L803 -536H713V-650H936L1170 -114H1232ZM965 -276 897 -459H891L818 -276Z';
+// ---- vízjel: fogaskerék, benne MS (MedveApp Studio) és lefelé mutató fúró; egyszínű, hogy bármilyen háttérre tehető legyen
+const MS='M869 -536H789V-114H859V0H598V-114H655V-362H651L480 -53H424L240 -374H236V-114H298V0H41V-114H111V-536H31V-650H223L454 -247H458L675 -650H869ZM1426 -197Q1426 -96 1358 -43Q1290 10 1171 10Q1105 10 1040 -7Q974 -24 936 -58L956 -219L1063 -209L1062 -130Q1096 -112 1120 -108Q1144 -105 1161 -105Q1214 -105 1248 -118Q1282 -132 1282 -181Q1282 -235 1242 -254Q1202 -272 1148 -282Q1101 -290 1054 -306Q1006 -321 974 -356Q942 -392 942 -462Q942 -571 1016 -616Q1090 -660 1178 -660Q1242 -660 1300 -640Q1358 -621 1389 -588L1395 -447L1288 -437L1279 -513Q1254 -530 1228 -536Q1203 -542 1179 -542Q1139 -542 1112 -528Q1086 -514 1086 -479Q1086 -438 1120 -422Q1154 -406 1198 -396Q1238 -388 1292 -374Q1345 -359 1386 -320Q1426 -280 1426 -197Z';
 const mark=c=>{let d='';for(let i=0;i<56;i++){const a=(i-.5)/56*2*Math.PI,r=i%4<2?98:84;d+=(i?'L':'M')+(100+r*Math.cos(a)).toFixed(1)+' '+(100+r*Math.sin(a)).toFixed(1)}
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="${c}"><path fill-rule="evenodd" d="${d}ZM100 28a72 72 0 1 0 0 144a72 72 0 0 0 0-144Z"/><path transform="translate(50.600 104) scale(.081)" d="${SA}"/><path d="M66 114H134V123H66ZM71 127H129L122 139L76 134ZM79 138.500L119 143L110 154L88 149ZM91 153.500L107 158L100 168Z"/></svg>`};
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="${c}"><path fill-rule="evenodd" d="${d}ZM100 28a72 72 0 1 0 0 144a72 72 0 0 0 0-144Z"/><path transform="translate(48.8 104) scale(0.0703)" d="${MS}"/><path d="M66 114H134V123H66ZM71 127H129L122 139L76 134ZM79 138.500L119 143L110 154L88 149ZM91 153.500L107 158L100 168Z"/></svg>`};
 const svg=(g,px,m)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${-m} ${-m} ${1024+2*m} ${1024+2*m}" style="display:block">${defs}${g}</svg>`;
 module.exports={mark};if(require.main!==module)return;
 (async()=>{const b=await chromium.launch(),p=await b.newPage(),TRY=process.argv[2],OUT=[];

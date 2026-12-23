@@ -1,5 +1,5 @@
 'use strict';
-/* v7.26.2 – közös javítások a kanyarodó gép előtt (Straszi jóváhagyása 2026-12-22):
+/* v7.26.2 – közös javítások a kanyarodó gép előtt (tulajdonos jóváhagyása 2026-12-22):
    A) régi akna a kanyar útjában: az ív nem indul át rajta, a gép előbb egyenesen továbbhalad, utána fordul (js/arc.js clear/hold/retry);
       a lemezkar húrja alatt (ferde test) nincs beesés (NET.arcHeld);
    B) függőleges iránynál nincs tükörváltás, tükörváltás közben a rajzolt szög a jelenlegi oldalhoz tartozik (index.html). */
@@ -34,5 +34,5 @@ t('rajz: függőleges iránynál nincs tükörváltás (FACE_V_COS), a húr és 
  ok(ix.includes("ang=sm2(ang,fN!==faceT&&Math.cos(ang-angT)<0?angT+Math.PI:angT,'_vA')"),'nem-visszafordulásnál a jelenlegi oldal szöge');ok(Q.FACE_V_COS>0&&Q.FACE_V_COS<1,'FACE_V_COS');
  // az azonos orr-irány: (fc, a) és (-fc, a+PI) ugyanoda mutat
  for(const a of[Math.PI/2,-Math.PI/2,.3]){const n1=[Math.cos(a),Math.sin(a)],n2=[-Math.cos(a+Math.PI),-Math.sin(a+Math.PI)];near(n1[0],n2[0],1e-12);near(n1[1],n2[1],1e-12)}
- ok(/VER='7\.32'/.test(ix));ok(rd('sw.js').includes("V='drillup-v265'"))});
+ ok(/VER='7\.34'/.test(ix));ok(rd('sw.js').includes("V='drillup-v266'"))});
 };

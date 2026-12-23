@@ -1,5 +1,5 @@
 'use strict';
-/* v7.30 (Straszi): a gép remegése helyett lassú ringás; a legénység megvárása indításkor. */
+/* v7.30 (tulajdonos): a gép remegése helyett lassú ringás; a legénység megvárása indításkor. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
 const run=(H,s,on)=>{for(let i=0;i<Math.round(s*60);i++)H.step(1/60,on)};
@@ -55,5 +55,5 @@ t('zuhanás: „Halálos zuhanás” csak teljesen KI zuhanófékkel; a fék kar
  const g=boot(),W_=g.sb.WRN,N=g.sb.NET,B=g.sb.BK;N.falling=true;N.vz=500;B.setLv(0);ok(W_.fall()&&W_.fall().dead,'KI: figyelmeztet');B.setLv(.5);eq(W_.fall(),null,'részben húzva: nincs');B.setLv(1);eq(W_.fall(),null,'BE: nincs');B.setLv(0);N.falling=false;N.vz=0;
  ok(/<span class="bkT"><i class="bkL" aria-hidden="true"><\/i>\$\{BK\.lng\(\)\?'BRAKE':'FÉK'\}<\/span>/.test(rd('js/tunnels.js')),'LED a karon');const css=rd('ui/screens.css');
  ok(/\.bkV \.bkL\{[^}]*background:var\(--c-redcopper-800\)/.test(css)&&/\.bkV\.bkp \.bkL\{background:var\(--warn\)/.test(css)&&/\.bkV\.bkon \.bkL\{background:var\(--ok\)/.test(css),'három állapot');ok(!/\.bkL\{[^}]*animation/.test(css),'nem villog')});
-t('verzió: VER 7.30, drillup-v265',()=>{ok(/VER='7\.32'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v265'"))});
+t('verzió: VER 7.30, drillup-v266',()=>{ok(/VER='7\.34'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v266'"))});
 };

@@ -1,5 +1,5 @@
 /* Drill Up – cinematic mód (kezelőszervek nélküli, filmes kamera, felirat-beszámolók, filmes sávok).
-   v7.25.2: az élethű utófeldolgozás (vignetta, filmszemcse, por a fényben) és a kapcsolója (S.set.rl) megszűnt – Straszi 6. döntése;
+   v7.25.2: az élethű utófeldolgozás (vignetta, filmszemcse, por a fényben) és a kapcsolója (S.set.rl) megszűnt – tulajdonos 6. döntése;
    a régi mentésben maradt S.set.rl mezőt a játék figyelmen kívül hagyja. */
 (function(W){
 'use strict';

@@ -34,7 +34,7 @@ t('csillagok és járatfal: a kész képpel a rajz foglalás nélküli; a csilla
 t('bekötés: égbolt, műhely, út, járat és panel a meglévő utakon; a relikviák (relc_06 is) érintetlenek',()=>{
  const ix=rd('index.html'),gb=rd('js/gfxbase.js'),css=rd('ui/components.css');
  ok(ix.includes('SCN.stars(x,w,Ys,day)'));ok(ix.includes('if(window.SCN)SCN.o(ox,oy)'));eq((ix.match(/if\(!\(window\.SCN&&SCN\.tun\(x\)\)\)x\.fill\(\)/g)||[]).length,4,'tunH, tunV, capD, TNJ');
- ok(ix.includes("SCN.ok('ws')")&&ix.includes('SCN.wsX(i)'));ok(gb.includes('SCN.ws(c,P,X,Y,lit')&&gb.includes("L('DRILL UP MŰHELY','DRILL UP WORKSHOP')"));ok(gb.includes('GBASE.roadBand(V,hill,mL,mR,day)'));
+ ok(ix.includes("SCN.ok('ws')")&&ix.includes('SCN.wsX(i)'));ok(gb.includes('SCN.ws(c,P,X,Y,lit')&&gb.includes("L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP')"));ok(gb.includes('GBASE.roadBand(V,hill,mL,mR,day)'));
  ok(/border-image:url\('\.\.\/assets\/scene\/panel_frame\.webp'\) 320 fill/.test(css),'9-szeletes keret');
  const R=rd('js/relics.js');ok(R.includes("id:'kupe'")&&fs.existsSync(path.join(root,'assets/relics/kupe.webp')))});
 };

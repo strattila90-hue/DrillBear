@@ -1,9 +1,9 @@
 # v7.25 terv – Műhely: egyszerű, sík színes gép-rajz, tartószerkezet, kártyasor
 
-Forrás: Straszi 2026-12-21-i végleges grafikai dizájnterve (`drillup-grafikai-dizajn-terv-2026-12-21.md`, két mintakép: sík színes és izzó változat).
-Állapot: kapuőri jóváhagyás után kódolva (v7.25, sw `drillup-v247`), telefonos próbára vár. A main merge és az élesítés csak sikeres telefonos próba és Straszi kifejezett jóváhagyása után jön.
+Forrás: tulajdonos 2026-12-21-i végleges grafikai dizájnterve (`drillup-grafikai-dizajn-terv-2026-12-21.md`, két mintakép: sík színes és izzó változat).
+Állapot: kapuőri jóváhagyás után kódolva (v7.25, sw `drillup-v247`), telefonos próbára vár. A main merge és az élesítés csak sikeres telefonos próba és tulajdonos kifejezett jóváhagyása után jön.
 
-**Eltérések a tervtől (Straszi későbbi döntései):**
+**Eltérések a tervtől (tulajdonos későbbi döntései):**
 - Kártyasor: telefonon is **7 kártya egy sorban**, görgetés nélkül (a terv 4+3-ja helyett). A kártyán a szám, az ikon, a szint és a pöttysor látszik; a név és az állapotfelirat 600 px felett.
 - Futómű: a **hibrid látványterv** szerint. Sárvédő lemez a lánctalpak felett, rajta egy darabban rácsos váz (X merevítők, függőleges rudak, két öv), a két végén takarólemez, a lábak talpbakon a felső övön; a középső láb a két egység közötti rés felett a vázon áll. A váz csak a felszíni kiemeléskor (`TBM.L`) látszik; behúzva csak a sárvédő. Rajz, foglalás nélkül; az ütközési körvonal változatlan.
 - Műhely-rajz: a hibrid kép alsó fele szerint sík színekkel, a futóművet a játék saját rajzával (`TBM.legs`) teszi a rajzra. A hátsó test acélkék, a kazán és a tető réz, a generátor (6) és a tank (4) a test alsó hátsó részében. A kopás csak árnyal (`WEAR_K` 0,45), a fej narancs marad.
@@ -18,7 +18,7 @@ Forrás: Straszi 2026-12-21-i végleges grafikai dizájnterve (`drillup-grafikai
   - (4) az alsó modul-kártyasor egyszerű sík ikonokkal;
   - (5) csapok 1–7, mindegyik egyszer.
 - **Verzió:** v7.25, sw `drillup-v247`, egy APK.
-- **Nem lesz éles:** semmi, amíg Straszi a telefonos próba után kifejezetten jóvá nem hagyja. A main merge csak azután jön.
+- **Nem lesz éles:** semmi, amíg tulajdonos a telefonos próba után kifejezetten jóvá nem hagyja. A main merge csak azután jön.
 
 ## 1. Kiinduló állapot (a v7.24-ben élő rajz) és az eltérések
 
@@ -150,7 +150,7 @@ A mintaképen kétszer szerepel az 5 és a 7, a 4-es pedig hiányzik. A tervben 
 - noGC a játékbeli vázrajzban;
 - `node check.js`, `npm test`, teljes `node tests/par.js 2`.
 
-## 9. Telefonos próba (Straszi)
+## 9. Telefonos próba (tulajdonos)
 
 1. Műhely → Gépészet: a gép hossza és arányai olyanok, mint a játékban; sík színek, kevés vonal.
 2. A lánctalp tömör zöld; a lábak a vázon állnak, a középső is.

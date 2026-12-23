@@ -1,7 +1,7 @@
 # Önálló (offline) Android APK és iOS IPA készítése a játékból – Capacitor.
 # Automatikusan lefut, ha a main ágon változik a játék (vagy kézzel: Actions → "Mobile build" → Run workflow).
 # Minden main-futás GitHub Release-t készít (v<VER>-b<sorszám>), benne:
-#   CoreQuest-….apk, CoreQuest-unsigned.ipa és web-b<sorszám>.zip – ez utóbbit tölti le az app a Frissítés gombra.
+#   DrillBear-….apk, DrillBear-unsigned.ipa és web-b<sorszám>.zip – ez utóbbit tölti le az app a Frissítés gombra.
 name: Mobile build
 
 on:
@@ -51,14 +51,14 @@ jobs:
           SUM=$(sha256sum dist/web-b$BUILD_NUMBER.zip | cut -d' ' -f1)
           echo "$SUM" > dist/websum-b$BUILD_NUMBER-$SUM.txt
           P=$(node -e "const p=require('./mobile/update-policy.json');process.stdout.write('w'+(p.minWeb|0)+'-a'+(p.minApk|0))")
-          echo "DrillUp frissítési szabály: $P (build $BUILD_NUMBER)" > dist/policy-$P.txt
+          echo "DrillBear frissítési szabály: $P (build $BUILD_NUMBER)" > dist/policy-$P.txt
           # natív app (APK-héj): csak akkor kell új APK, ha a natív fájlok változtak. native-<hash>-b<K>.txt: K = az a build,
           # amelytől ez a héj változatlan (az előző kiadásból öröklődik, ha a hash egyezik). Az app csak K-nál régebbi APK-nak ajánl frissítést.
           H=$(git ls-files -z mobile/android mobile/package.json mobile/package-lock.json mobile/capacitor.config.json | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
           PREV=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.assets[].name' 2>/dev/null | grep -E '^native-[0-9a-f]+-b[0-9]+\.txt$' | head -1 || true)
           if [ -n "$PREV" ]; then PH=$(echo "$PREV" | cut -d- -f2); PK=$(echo "$PREV" | sed -E 's/.*-b([0-9]+)\.txt/\1/'); if [ "$PH" = "$H" ]; then K=$PK; else K=$BUILD_NUMBER; fi
           else K=$(node -e "process.stdout.write(String(require('./mobile/update-policy.json').nativeSince||$BUILD_NUMBER))"); fi
-          echo "DrillUp natív app: $H, változatlan a b$K óta" > dist/native-$H-b$K.txt
+          echo "DrillBear natív app: $H, változatlan a b$K óta" > dist/native-$H-b$K.txt
           ls dist
       - if: env.DO_RELEASE == 'true'
         uses: softprops/action-gh-release@v2
@@ -66,12 +66,12 @@ jobs:
           files: dist/*
           tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: DrillUp Core Quest ${{ steps.ver.outputs.tag }}
+          name: DrillBear™ ${{ steps.ver.outputs.tag }}
           make_latest: true
           body: |
-            **Android:** töltsd le a `CoreQuest-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
+            **Android:** töltsd le a `DrillBear-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
             Ha már fent van az app: magától frissül (pár percen belül, amikor a gép áll) – vagy a játékban a **Frissítés** gomb. A mentés megmarad.
-            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”; vagy a `CoreQuest-unsigned.ipa` Sideloadly / AltStore segítségével.
+            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”; vagy a `DrillBear-unsigned.ipa` Sideloadly / AltStore segítségével.
             (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni. Az APK és az IPA néhány perccel később érkezik.)
 
   android:
@@ -128,14 +128,16 @@ jobs:
           chmod +x gradlew
           if [ "$SIGNED" = "1" ]; then
             ./gradlew --no-daemon assembleRelease bundleRelease
-            cp app/build/outputs/apk/release/app-release.apk ../../dist/CoreQuest-$VERSION_NAME-b$BUILD_NUMBER.apk
-            cp app/build/outputs/bundle/release/app-release.aab ../../dist/CoreQuest-$VERSION_NAME-b$BUILD_NUMBER.aab
+            cp app/build/outputs/apk/release/app-release.apk ../../dist/DrillBear-$VERSION_NAME-b$BUILD_NUMBER.apk
+            cp app/build/outputs/bundle/release/app-release.aab ../../dist/DrillBear-$VERSION_NAME-b$BUILD_NUMBER.aab
           else
             ./gradlew --no-daemon assembleDebug
-            cp app/build/outputs/apk/debug/app-debug.apk ../../dist/CoreQuest-$VERSION_NAME-b$BUILD_NUMBER.apk
+            cp app/build/outputs/apk/debug/app-debug.apk ../../dist/DrillBear-$VERSION_NAME-b$BUILD_NUMBER.apk
           fi
-          # állandó nevű másolat: https://github.com/strattila90-hue/DrillUp/releases/latest/download/CoreQuest.apk
-          cp ../../dist/CoreQuest-$VERSION_NAME-b$BUILD_NUMBER.apk ../../dist/CoreQuest.apk
+          # állandó nevű másolat: https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk
+          cp ../../dist/DrillBear-$VERSION_NAME-b$BUILD_NUMBER.apk ../../dist/DrillBear.apk
+          # a v7.32-ig telepített appok frissítője ezt a nevet keresi: ne töröld
+          cp ../../dist/DrillBear.apk ../../dist/CoreQuest.apk
       - name: Lista
         run: ls dist
       - uses: actions/upload-artifact@v4
@@ -168,7 +170,7 @@ jobs:
             CURRENT_PROJECT_VERSION=$BUILD_NUMBER build
           mkdir -p Payload ../../../dist
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qr ../../../dist/CoreQuest-unsigned.ipa Payload
+          zip -qr ../../../dist/DrillBear-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ios, path: dist/* }
       - if: env.DO_RELEASE == 'true'

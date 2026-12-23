@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – a depó talaja és az épületek kapcsolatai (Straszi: „a vasúti pálya teljesen szelje keresztül a képernyőt,
+/* DrillUp v7.31 – a depó talaja és az épületek kapcsolatai (tulajdonos: „a vasúti pálya teljesen szelje keresztül a képernyőt,
    legyen még egy vágány, és a talaj is és épületek közti kapcsolat megrajzolva”). Rajz: js/hd2dyard.js. Méterben, a telek
    koordinátáiban (x: jobbra le, y: balra le; a nagyobb x+y van elöl). */
 (function(W){

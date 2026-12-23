@@ -15,7 +15,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
  PAD_OUT:.2,// a betét + a fogak kinyúlása a teleszkóp végén túl (bt + 0,08 m)
  // rácsszárnyak helye a tengely mentén (a farok felé, a test szélén)
  FIN:[-7.6,-9.4],
- /* v7.26 (Straszi, 2. kérdés): a négy teleszkóp helyett a két lemezkar fékez (js/blade.js rajzolja, tele = false); a rácsszárnyak és a
+ /* v7.26 (tulajdonos, 2. kérdés): a négy teleszkóp helyett a két lemezkar fékez (js/blade.js rajzolja, tele = false); a rácsszárnyak és a
     fékfizika (js/tunnels.js NET) változatlan. A js/blade.js nélkül a régi teleszkópok rajzolódnak. */
  tele:true,
  upd(dt){const n=W.NET,t=n?cl(n.bk*1.15,0,1):0;ARM.heat(dt);ARM.pe=ARM.e;ARM.e+=(t-ARM.e)*Math.min(1,dt*9);

@@ -144,7 +144,7 @@ const DLOG={C:Object.freeze(C_),N,
   else if(C[j]===C_.FPS&&!s)a=DLOG.num(A[j]);
   return '['+DLOG.clock(T[j])+'] '+DLOG.since(T[j])+'  '+m[ci].replace('{a}',a).replace('{b}',b).replace('{s}',s)},
  text(en){if(en==null)en=DLOG.en();const L=(h,e)=>en?e:h,d=DLOG.dur(),o=[];
-  o.push(L('DrillUp diagnosztikai napló','DrillUp diagnostic log')+' – '+DLOG.ver());
+  o.push(L('DrillBear™ diagnosztikai napló','DrillBear™ diagnostic log')+' – '+DLOG.ver());
   o.push(L('Felvétel kezdete: ','Recording started: ')+new Date(DLOG.w0).toISOString().replace('T',' ').slice(0,19)+' UTC');
   o.push(L('Felvétel teljes időtartama: ','Total recording time: ')+DLOG.span(d)+' ('+Math.round(d/1e3)+L(' mp',' s')+')');
   o.push(L('Bejegyzések: ','Entries: ')+DLOG.n+(DLOG.drop?L(' (a legrégebbi ',' (oldest ')+DLOG.drop+L(' felülírva)',' overwritten)'):'')+' / '+N);

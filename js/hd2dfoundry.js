@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – vas-öntöde a depóban, látványnak (Straszi: „a vasércet külön kemencében felhevítik és öntik”).
+/* DrillUp v7.31 – vas-öntöde a depóban, látványnak (tulajdonos: „a vasércet külön kemencében felhevítik és öntik”).
    static: téglacsarnok tetőfelülvilágítóval és izzó ablakokkal, magas kémény, futódaru-pálya (x mentén, a csarnok előtt),
            formasor, kihűlt öntecsek halma – a mozdulatlan, gyorsítótárazott rétegbe kerül.
    dyn:    a futódaru és az üst a formák fölé megy, megdől,

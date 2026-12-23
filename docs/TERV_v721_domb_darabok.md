@@ -1,6 +1,6 @@
 # v7.20 telefonos próba (2026-12-20, 8:28) – kiértékelés és terv
 
-> **Állapot:** kapuőri jóváhagyás után megvalósítva a v7.21-ben: P1 és P2 az (a) változattal. P3 nyitott, telefonos próba következik. Main merge csak sikeres próba után, Straszi jóváhagyásával.
+> **Állapot:** kapuőri jóváhagyás után megvalósítva a v7.21-ben: P1 és P2 az (a) változattal. P3 nyitott, telefonos próba következik. Main merge csak sikeres próba után, tulajdonos jóváhagyásával.
 
 ## 1. Mit mutat a mérés
 
@@ -42,7 +42,7 @@ A gép a felszínen x 1040 m-en állt. A HAZA balra, a vulkán felé indul. A `V
 
 - **P1 – domb-kapu mélységgel (a talált rétegre szabva).** `hill` csak akkor igaz, ha a domb a képen lehet: `HILL.vis(...)` és `Ys + HILL.e0·K > WCHDATA.SURF_PX`. Mélyben így az A/B, a `TCH` és a vágás nélküli réteg-rajz a bázistól távol is fut. A felszíni sávban a dombon (C a dombon) nem változik semmi; az külön kör, mert a C-készlet vágása sík felszínt feltételez.
   - Teszt: `hill` hamis x 955 / 300 m-en, igaz x 955 / 30 m-en; a fej nélküli próba x 955 / 300 m-en `WCH.on`; képernyőkép-összevetés, hogy a domb széle és a rétegek nem változnak.
-- **P2 – HAZA a vulkánnál.** Straszi döntése kell:
+- **P2 – HAZA a vulkánnál.** tulajdonos döntése kell:
   - (a) a HAZA a túloldalon nem indul el, egy üzenetet ad („a Tűzhegyen át csak … páncéllal; fúrj le és menj alatta”);
   - (b) a HAZA a föld alatt kerüli meg a vulkánt.
   
@@ -50,4 +50,4 @@ A gép a felszínen x 1040 m-en állt. A HAZA balra, a vulkán felé indul. A `V
 - **P3 – a tartós lassulás kiváltója:** továbbra is nyitott. P1 után ugyanaz a telefonos próba (bázis 24–35 m sáv, majd a Tűzhegy). Ha összeomlik, az app teljes bezárása és újranyitása ugyanazzal a mentéssel, hogy kiderüljön: folyamat-szintű-e.
 - **Megfigyelendő, nem javítandó még:** a Tűzhegy 650 m-es körzetében, 2 m alatt a műszerfal DOM-elemei képkockánként `translate`/`rotate`-et kapnak (`js/gauges.js` `TR`). Az (e) „műszerfal-vásznak ki” +20 ms. A Nyugodt kép kikapcsolja.
 
-Main merge: a v7.20 telefonos próbája nem sikeres (összeomlás), noha az oka nem a v7.20-ban van. Döntés: Straszi.
+Main merge: a v7.20 telefonos próbája nem sikeres (összeomlás), noha az oka nem a v7.20-ban van. Döntés: tulajdonos.

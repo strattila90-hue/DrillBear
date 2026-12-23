@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – csapolás az öntödében, Pixi-réteg (Straszi): szikrák, füst és az izzó fém fényei előre létrehozott sprite-készletből.
+/* DrillUp v7.31 – csapolás az öntödében, Pixi-réteg (tulajdonos): szikrák, füst és az izzó fém fényei előre létrehozott sprite-készletből.
    build(P,S): egyszer, a depó-színpad felépítésekor (js/gfxdepot.js): TAPDATA.SPARKS szikra, SMOKE füstfolt, LIGHTS fényfolt (ADD keverés,
                a fényfolt-kép egyszer készül a js/hd2dtap.js vásznából). frame(s,ox,oy,Q): képkockánként csak helyzet, méret, átlátszóság –
                nem foglal. A pályák ugyanazok, mint a C2D-tartalékban (TAP.spark / TAP.smoke), a mozdulatlan rész és a fém a js/hd2dtap.js-ben. */

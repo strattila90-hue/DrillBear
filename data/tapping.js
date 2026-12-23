@@ -1,4 +1,4 @@
-/* DrillUp v7.31 – csapolás az öntödében (Straszi): az olvasztó oldalán megnyílik a csapolónyílás, fehér-sárga fémfolyam tör elő
+/* DrillUp v7.31 – csapolás az öntödében (tulajdonos): az olvasztó oldalán megnyílik a csapolónyílás, fehér-sárga fémfolyam tör elő
    szikraesővel, csatornában folyik az üstök felé, a salak a gátnál különválik; a fém a hőmérséklettel színeződik (fehér-sárga mag,
    narancs, vörös szél, sötét kéreg izzó repedésekkel); füst, hőremegés, a környezetet az izzó fém világítja. Ciklusban: nyitás ->
    folyás -> zárás -> hűlés. A Depó (raktártelep) szintjével nő: nagyobb olvasztó, hosszabb csatorna, több üst.

@@ -406,7 +406,7 @@ window.I18N_DICT={
 "{i:dish} Szeizmikus anomália": "{i:dish} Seismic anomaly",
 "Elfogyott az üzemanyag": "Out of fuel",
 "Előbb szeizmográf kell": "A seismograph is needed first",
-"Ez nem Drill Up mentés": "This is not a Drill Up save",
+"Ez nem DrillBear™ mentés": "This is not a DrillBear™ save",
 "FELSZÍNI ÁRAMFEJLESZTŐ": "SURFACE POWER GENERATOR",
 "FÚRÓFEJ · KÖZELI NÉZET": "DRILL BIT · CLOSE-UP",
 "Javítás (nyomva tartva": "Repair (hold",
@@ -516,7 +516,7 @@ window.I18N_DICT={
 "Adj el vonattal, majd ürítsd újra": "Sell by train, then unload again",
 "Az alsó köpeny második fő ásványa": "The second main mineral of the lower mantle",
 "Az előadás csak álló gépnél indul": "The lecture only starts with a stationary machine",
-"DRILL UP · DU-01 · GÉPÉSZETI RAJZ": "DRILL UP · DU-01 · MECHANICAL DRAWING",
+"DRILLBEAR™ · DU-01 · GÉPÉSZETI RAJZ": "DRILLBEAR™ · DU-01 · MECHANICAL DRAWING",
 "Fúrj le a Föld magjáig · 6 371 km": "Drill down to the Earth's core · 6,371 km",
 "Rétegszilikát, nedvesen képlékeny": "Layered silicate, plastic when wet",
 "VIZSGÁLATI KÖZPONT – építés alatt": "RESEARCH CENTER – under construction",
@@ -1280,7 +1280,7 @@ W.I18N_LONG=[
 
 W.I18N_DICT=Object.assign(W.I18N_DICT,{
 "A gép · Meghajtás":"The machine · Drive","A gép · Fúrófej":"The machine · Drill bit","A gép · Páncél":"The machine · Armor","A gép · Lánctalp és tapadás":"The machine · Tracks and traction","A gép · Tank és raktér":"The machine · Tank and hold","A gép · Szeizmográf":"The machine · Seismograph",
-"Üzemanyag és rakomány":"Fuel and cargo","Földrengés-hullámok":"Seismic waves","Pályafutásod":"Your career","Eddigi munkád számokban":"Your work so far, in numbers","Vulkánok":"Volcanoes","Tudtad?":"Did you know?","Tanterem":"Classroom","A Drill Up gép és a Föld":"The DrillUp machine and the Earth",
+"Üzemanyag és rakomány":"Fuel and cargo","Földrengés-hullámok":"Seismic waves","Pályafutásod":"Your career","Eddigi munkád számokban":"Your work so far, in numbers","Vulkánok":"Volcanoes","Tudtad?":"Did you know?","Tanterem":"Classroom","A DrillBear™ gép és a Föld":"The DrillBear™ machine and the Earth",
 "Rövid előadás a gépedről, a lejtők fizikájáról, a Föld rétegeiről, a vulkánokról és a lejátszott valós eseményekről. Koppints bárhová a kilépéshez.":"A short lecture about your machine, the physics of slopes, the Earth’s layers, volcanoes and the real events you have played through. Tap anywhere to exit.",
 "A P-hullám (nyomás) gyorsabb, az S-hullám (nyírás) lassabb, és folyadékon nem megy át. Ebből derítették ki a 20. század elején, hogy a Föld magja folyékony, belül szilárd maggal.":"The P-wave (pressure) is faster, the S-wave (shear) is slower and cannot pass through liquid. This is how, in the early 20th century, it was found that the Earth’s core is liquid with a solid inner core.",
 "{i:install} Telepítéshez: ":"{i:install} To install: ","Megosztás {i:share} {i:arr} Főképernyőhöz adás":"Share {i:share} {i:arr} Add to Home Screen","Szivárgás – tartsd a {i:wrench} gombot":"Leak – hold the {i:wrench} button","Túl magas – tartsd a {i:steam} gombot":"Too high – hold the {i:steam} button","Hideg – etesd a tüzet {i:flame}":"Cold – feed the fire {i:flame}","Melegszik…":"Warming up…","Optimális – teljes teljesítmény":"Optimal – full power","g/cm³ · rendszer:":"g/cm³ · crystal system:"
@@ -1506,7 +1506,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT,{
 "Fix fúróállomás – a torony nem fejleszthető, csak a fúrószár (csőtípus).":"Fixed drilling station – the tower cannot be upgraded, only the drill rod (pipe type).",
 "{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!":"{i:volcano} HOME cannot start: the volcano's hot zone blocks the surface route. Drill down and pass beneath the volcano!",
 "{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!":"{i:volcano} HOME: drill down and pass beneath the volcano!",
-"Fejlesztő: Strasszer Attila · © 2026":"Developer: Strasszer Attila · © 2026"});
+"Fejlesztő: MedveApp Studio™ · © 2026":"Developer: MedveApp Studio™ · © 2026"});
 })(typeof window!=='undefined'?window:globalThis);
 /* DrillUp Core Quest – angol szótár: SG-3 fúróállomás (js/rig.js). */
 (function(W){'use strict';
@@ -1530,7 +1530,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"{i:warn} Szabadesés! Az automata fékasszisztens lassít a talaj közelében (a ZUHANÓFÉK gombbal te is fékezhetsz – a gép a fékezés közben is tovább süllyed).":"{i:warn} Free fall! The automatic brake assist slows you near the bottom (you can also brake with the FALL BRAKE button – the machine keeps sinking while braking)."
 ,"A magma a felszín alatti olvadt kőzet; amint a felszínre ér, lávának":"Magma is molten rock below the surface; once it reaches the surface"
 ,"nevezzük.":"we call it lava."
-,"DRILL UP MŰHELY":"DRILL UP WORKSHOP"
+,"DRILLBEAR™ MŰHELY":"DRILLBEAR™ WORKSHOP"
 ,"rétegvulkán (sztratovulkán)":"stratovolcano","pajzsvulkán":"shield volcano"
 ,"{i:hook} CSÖRLŐ · FELHÚZÁS":"{i:hook} WINCH · HAULING UP"
 ,"{i:hook} A csörlő éppen húzza a gépet…":"{i:hook} The winch is hauling the machine up…"

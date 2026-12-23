@@ -20,7 +20,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,lost:0,
  seed(){try{if(W.VEINB&&VEINB.seed)return VEINB.seed()|0}catch(e){}const now=typeof performance!=='undefined'?performance.now():0;if(now-ORB.sdT>2000){ORB.sdT=now;try{if(W.CAV&&CAV.seed)ORB.sd=CAV.seed()|0}catch(e){}}return ORB.sd},
  // ---- a (részben) kibányászott zsebek (mentés) ----
  /* v7.20: S.pk = [azonosító, szakasz-maszk, …] laposan (S.pkv = 2). Régi / hibás formátum -> üres lista és újrajelölés a járatok mentén
-    (Straszi: a régi mentés kímélése nem kell). ORB.set: azonosító -> a pár helye az S.pk-ban. ORB.mver minden változáskor nő
+    (tulajdonos: a régi mentés kímélése nem kell). ORB.set: azonosító -> a pár helye az S.pk-ban. ORB.mver minden változáskor nő
     (a js/wchunk.js sütött darabjai ebből látják, hogy újra kell rajzolni). */
  mver:0,
  sync(){let a=null;try{a=S.pk}catch(e){return false}if(a===ORB.ref&&ORB.set)return true;

@@ -2,7 +2,7 @@
   "name": "drillup-mobile",
   "version": "5.18.0",
   "private": true,
-  "description": "DrillUp Core Quest – standalone Android APK / iOS app (Capacitor wrapper, offline bundle)",
+  "description": "DrillBear™ – standalone Android APK / iOS app (Capacitor wrapper, offline bundle)",
   "scripts": {
     "www": "node copy-web.js",
     "sync": "node copy-web.js && cap sync",

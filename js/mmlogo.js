@@ -38,7 +38,7 @@ const LATCH={p:0,held:false,on:false,run:0,last:0,tick:0,raf:0,
 const LOGO={
  // a főmenü képe a nyelv szerinti géptáblával
  hero(){return EN()?'assets/medve_hero_en.jpg':'assets/medve_hero.jpg'},
- html(){return`<h1 class="m3lo" aria-label="DrillBear" translate="no"><span class="m3lb" aria-hidden="true">${im('joint')}${im(EN()?'rear-en':'rear-hu')}${im('heat-rear','ht')}<span class="fr">${im('front')}<i class="cn"></i>${im('heat-front','ht')}</span>${im('pin')}</span></h1>`},
+ html(){return`<h1 class="m3lo" aria-label="DrillBear™" translate="no"><span class="m3lb" aria-hidden="true">${im('joint')}${im(EN()?'rear-en':'rear-hu')}${im('heat-rear','ht')}<span class="fr">${im('front')}<i class="cn"></i>${im('heat-front','ht')}</span>${im('pin')}</span><span class="m3tm" aria-hidden="true">™</span></h1>`},
  vars(){return`--lr:${V[2]}/${V[3]};--px:${pc(D.PIN[0]-V[0],V[2])};--py:${pc(D.PIN[1]-V[1],V[3])};--cx:${pc(C[0]-V[0],V[2])};--cy:${pc(C[1]-V[1],V[3])};--cw:${pc(C[2],V[2])};--ch:${pc(C[3],V[3])};--bend:${D.BEND_DEG}deg;--trn:${D.TURNS*360}deg`},
  latch(txt){return`<span class="m3lt" aria-hidden="true"><span class="m3sl"><span class="m3lk l"></span><span class="m3lk r"></span></span><span class="m3hd">${txt}</span>${gear('l')}${gear('r')}</span>`}};
 if(typeof document!=='undefined'&&document.addEventListener){const on=(t,f,o)=>document.addEventListener(t,f,o),act=e=>e.key==='Enter'||e.key===' ';

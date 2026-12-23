@@ -1,5 +1,5 @@
 'use strict';
-/* v7.23 (kapuőri jóváhagyás, Straszi döntése, egy körben):
+/* v7.23 (kapuőri jóváhagyás, tulajdonos döntése, egy körben):
    F1 – js/cv2d.js: a hiányzó willReadFrequently helyére false minden 2D-vásznon (a Chrome dokumentumszintű gyorsítás-tiltása ellen);
    F2 – a visszaolvasott vásznak (hd2dground kő, realism csempe, cine szemcse) kifejezett true;
    F3 – napló: „Chrome dokumentumszintű gyorsítás-tiltás észlelve”;
