@@ -104,6 +104,14 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.38 – valódi kezelőpanel, nagyobb épülettáblák, magától működő kazán
+- **Kezelőpanel**: egyetlen kopott acéllap sárgaréz peremekkel, csavarokkal, porral, olajfolttal és karcokkal; süllyesztett üvegű műszerek, benyomódó réz gombok, és mind a 10 nyelven hézag nélkül illeszkedő mezők.
+- **Tudomány fül**: kis mikroszkópos fül a játéktér jobb szélén; a lap oldalról csúszik be, földrengéskor a fül villog.
+- **Épülettáblák**: nagyobbak és a gép fölött állnak; ha fejleszthető épület előtt megállsz, nagy zöld gomb jelenik meg.
+- **Kazán**: magától működik, régi mentésben is: tüzel, leengedi a gőzt, elzárja a szivárgást és visszateszi a leesett láncot. A gombja és az ablaka megszűnt, a műhelybeli fejlesztése megmaradt.
+- **Főmenü**: egyenletesen forgó fúrófej, egyetlen vásznon széttörő gombok, és újra olvasható a Mentéseim ablak.
+- **Majomteszt** (`tools/monkey.js`): véletlen koppintások minden képernyőn, 12 kijelzőméreten és mind a 10 nyelven. A talált hibák javítva: félig magyarul maradt üzenetek, levágott feliratok, takart gombok, betöltés közben hibázó fejlécgombok.
+
 ## v7.37 – bányász a fúrórúdon
 - A főmenü fúrórúdjának tetején kis bányász ül: lóbálja a lábát, körülnéz, koppintásra integet, induláskor kapaszkodik és együtt süllyed a fúróval.
 

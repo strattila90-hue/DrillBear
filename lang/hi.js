@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"स्मार्ट नियंत्रक",
 "The machine sealed the boiler leak.":"मशीन ने बॉयलर का रिसाव बंद कर दिया।",
 "The machine put the chain back – full speed again.":"मशीन ने चेन वापस चढ़ा दी – फिर से पूरी रफ़्तार।",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"चेन उतर गई! जब तक मशीन उसे ख़ुद वापस न चढ़ा ले, वह धीरे चलेगी।"
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"चेन उतर गई! जब तक मशीन उसे ख़ुद वापस न चढ़ा ले, वह धीरे चलेगी।",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"ड्रिल हेड घिस गया: अब ड्रिलिंग नहीं हो सकती। बनी हुई सुरंगों में चलना और {i:home} घर वापसी अब भी संभव है।",
+"The armor has given out – THE MACHINE IS EXPLODING!":"कवच टूट गया – मशीन फट रही है!",
+"No solar power at night – wait until morning (about {0}).":"रात में सोलर पैनल बिजली नहीं बनाते – सुबह तक रुको (लगभग {0})।",
+"New boiler: {0}.":"नया बॉयलर: {0}।",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"ईंधन खत्म – मशीन रुक गई। अपना भंडार (गोदाम): {0}। अपने भंडार पर जाने के लिए दिशा या स्टार्ट दबाओ।",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"ईंधन खत्म! अपने भंडार पर जाओ: {0} – पुष्टि के लिए दिशा दबाओ।",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"चट्टान बहुत कठोर: {0} ({1} MPa)। कम से कम यह ड्रिल हेड चाहिए: {2} (≥{3} MPa)।",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"रिज़र्व सीमा: वापसी ({0}) और एक मिनट का रिज़र्व ({1}) चाहिए, उपलब्ध {2}। अपने-आप वापसी।",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"ईंधन कम ({0}) और भरवाने के पैसे नहीं। डिपो में माल उतारो और बेचो!",
+"Automatic refueling: {0} ({1})":"स्वचालित ईंधन भराई: {0} ({1})",
+"The tank is already full.":"टैंक पहले से भरा है।",
+"No money to refuel – sell some cargo at the Depot.":"ईंधन के पैसे नहीं – डिपो में माल बेचो।",
+"Save exported (to clipboard and file).":"सेव निर्यात हुआ (क्लिपबोर्ड और फ़ाइल में)।",
+"Refueled: {0} ({1})":"ईंधन भरा: {0} ({1})",
+"Refueled: {0} ({1}) – you couldn't afford more.":"ईंधन भरा: {0} ({1}) – इससे ज़्यादा के पैसे नहीं थे।"
 };
 })(typeof window!=='undefined'?window:globalThis);

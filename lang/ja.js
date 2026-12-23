@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"スマート制御",
 "The machine sealed the boiler leak.":"機械がボイラーの漏れをふさいだ。",
 "The machine put the chain back – full speed again.":"機械がチェーンを戻した – 再び全速力。",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"チェーンが外れた！自分で直すまで機械はゆっくり進む。"
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"チェーンが外れた！自分で直すまで機械はゆっくり進む。",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"ドリルヘッドが摩耗：掘削できません。完成したトンネル内の移動と{i:home}帰還はまだ可能です。",
+"The armor has given out – THE MACHINE IS EXPLODING!":"装甲が限界 – 機体が爆発します！",
+"No solar power at night – wait until morning (about {0}).":"夜は太陽光パネルが発電しません – 朝まで待ってください（約{0}）。",
+"New boiler: {0}.":"新しいボイラー：{0}。",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"燃料切れ – 機体が停止しました。自分の備蓄（貨物室）：{0}。方向か始動を押すと備蓄に切り替わります。",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"燃料切れ！備蓄に切り替え：{0} – 方向を押して確定。",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"岩が硬すぎます：{0}（{1} MPa）。最低でもこのドリルヘッドが必要：{2}（≥{3} MPa）。",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"予備の下限：帰路（{0}）と1分間の予備（{1}）が必要、残り{2}。自動で帰還します。",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"燃料不足（{0}）、補給するお金もありません。デポで積荷を降ろして売りましょう！",
+"Automatic refueling: {0} ({1})":"自動給油：{0}（{1}）",
+"The tank is already full.":"タンクはすでに満タンです。",
+"No money to refuel – sell some cargo at the Depot.":"補給するお金がありません – デポで積荷を売りましょう。",
+"Save exported (to clipboard and file).":"セーブを書き出しました（クリップボードとファイル）。",
+"Refueled: {0} ({1})":"給油完了：{0}（{1}）",
+"Refueled: {0} ({1}) – you couldn't afford more.":"給油完了：{0}（{1}） – これ以上は資金不足です。"
 };
 })(typeof window!=='undefined'?window:globalThis);

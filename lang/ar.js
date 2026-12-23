@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"متحكم ذكي",
 "The machine sealed the boiler leak.":"أغلقت الآلة تسريب الغلاية.",
 "The machine put the chain back – full speed again.":"أعادت الآلة الجنزير إلى مكانه – السرعة الكاملة من جديد.",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"سقط الجنزير! تسير الآلة ببطء حتى تعيده بنفسها."
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"سقط الجنزير! تسير الآلة ببطء حتى تعيده بنفسها.",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"رأس الحفر بالٍ: لا يمكن الحفر. ما زال بإمكانك التحرك في الأنفاق الجاهزة، و{i:home} العودة إلى القاعدة تعمل.",
+"The armor has given out – THE MACHINE IS EXPLODING!":"انهار الدرع – الآلة تنفجر!",
+"No solar power at night – wait until morning (about {0}).":"لا تنتج الألواح الشمسية ليلاً – انتظر حتى الصباح (حوالي {0}).",
+"New boiler: {0}.":"غلاية جديدة: {0}.",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"نفد الوقود – توقفت الآلة. المخزون الخاص (المخزن): {0}. اضغط اتجاهاً أو زر التشغيل للتحويل إلى مخزونك.",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"نفد الوقود! التحويل إلى مخزونك: {0} – اضغط اتجاهاً للتأكيد.",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"الصخر صلب جداً: {0} ({1} MPa). تحتاج على الأقل إلى رأس الحفر هذا: {2} (≥{3} MPa).",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"حد الاحتياطي: يلزم لطريق العودة ({0}) مع احتياطي دقيقة ({1})، والمتوفر {2}. عودة تلقائية.",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"الوقود قليل ({0}) ولا مال لديك للتزود. فرّغ الحمولة في المستودع وبعها!",
+"Automatic refueling: {0} ({1})":"تزود تلقائي بالوقود: {0} ({1})",
+"The tank is already full.":"الخزان ممتلئ بالفعل.",
+"No money to refuel – sell some cargo at the Depot.":"لا مال للتزود بالوقود – بع بعض الحمولة في المستودع.",
+"Save exported (to clipboard and file).":"تم تصدير الحفظ (إلى الحافظة وإلى ملف).",
+"Refueled: {0} ({1})":"تم التزود: {0} ({1})",
+"Refueled: {0} ({1}) – you couldn't afford more.":"تم التزود: {0} ({1}) – لم يكفِ المال لأكثر."
 };
 })(typeof window!=='undefined'?window:globalThis);

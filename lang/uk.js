@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"розумний контролер",
 "The machine sealed the boiler leak.":"Машина усунула витік котла.",
 "The machine put the chain back – full speed again.":"Машина повернула ланцюг на місце – знову повна швидкість.",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"Злетів ланцюг! Машина їде повільно, поки сама не поверне його на місце."
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"Злетів ланцюг! Машина їде повільно, поки сама не поверне його на місце.",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"Зношена бурова головка: бурити не можна. Готовими тунелями ще можна рухатися, і {i:home} повернення додому працює.",
+"The armor has given out – THE MACHINE IS EXPLODING!":"Броня не витримала – МАШИНА ВИБУХАЄ!",
+"No solar power at night – wait until morning (about {0}).":"Вночі сонячні панелі не працюють – зачекай до ранку (близько {0}).",
+"New boiler: {0}.":"Новий котел: {0}.",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"Бак порожній – машина зупинилася. Власний запас (трюм): {0}. Натисни напрямок або старт, щоб перейти на власний запас.",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"Бак порожній! Перейти на власний запас: {0} – натисни напрямок для підтвердження.",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"Надто тверда порода: {0} ({1} MPa). Потрібна щонайменше ця бурова головка: {2} (≥{3} MPa).",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"Межа резерву: потрібно на зворотний шлях ({0}) і хвилинний резерв ({1}), є {2}. Автоматичне повернення.",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"Мало пального ({0}) і немає грошей на заправку. Розвантаж вантаж у Депо та продай його!",
+"Automatic refueling: {0} ({1})":"Автоматична заправка: {0} ({1})",
+"The tank is already full.":"Бак уже повний.",
+"No money to refuel – sell some cargo at the Depot.":"Немає грошей на заправку – продай вантаж у Депо.",
+"Save exported (to clipboard and file).":"Збереження експортовано (у буфер обміну та файл).",
+"Refueled: {0} ({1})":"Заправлено: {0} ({1})",
+"Refueled: {0} ({1}) – you couldn't afford more.":"Заправлено: {0} ({1}) – на більше не вистачило грошей."
 };
 })(typeof window!=='undefined'?window:globalThis);

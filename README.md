@@ -32,6 +32,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.38 – a real dashboard, bigger building signs, automatic boiler
+- **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in all 10 languages.
+- **Science tab**: a small microscope tab at the right edge of the playfield; the page slides in from the side, and the tab flashes during a quake.
+- **Building signs** are bigger and stand above the machine; stop in front of a building you can upgrade and a large green button appears.
+- **Boiler** runs by itself, also in old saves: it stokes, vents, and repairs leaks and a thrown chain. Its button and window are gone; the Workshop upgrade stays.
+- **Main menu**: the drill turns evenly, the buttons break up on a single canvas, and My saves is readable again.
+- **Random tap test** (`tools/monkey.js`) over every screen, 12 display sizes and all 10 languages. It led to fixes for half-translated messages, cut labels, covered buttons and an error when tapping the header while loading.
+
 ## What's new in v7.37 – a miner on the drill rod
 - A little miner sits on top of the main-menu drill rod: he swings his legs, looks around, waves when tapped, holds on at launch and goes down with the drill.
 

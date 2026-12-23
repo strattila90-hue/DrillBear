@@ -135,7 +135,7 @@ t('felület: WOB-sorban stick-slip jelző, Műhely-sorban szárfáradás; a rias
 group('Z36) v5.93: audit, Nyugodt kép, fülekre bontott beállítások, csendes vízbetörés');
 t('audit: álló gépnél a WOB-sor stick-slip jelzője nem világít (a legutóbbi érték ellenére)',()=>{const g=dr(null,g=>{g.T.S.u.f=0;g.sb.WOB.set(100)},120),X=g.sb,S=g.T.S,D=X.document,E={},el=id=>E[id]||(E[id]={id,className:'',textContent:'',title:'',value:'',style:{}});
  const gi=D.getElementById;D.getElementById=el;try{ok(X.SSL.last.a>0,'fúrás közben van elakadás');X.WOB.upd(false);ok(/sl[12]/.test(E.dWb.className),'fúrás közben jelez: '+E.dWb.className);
-  S.st='idle';S.mode='';X.SSL.last.a=1;X.WOB.upd(false);ok(!/sl[12]/.test(E.dWb.className),'álló gépnél nem: '+E.dWb.className);eq(E.dWbSI.style.height,'0%')}finally{D.getElementById=gi}});
+  S.st='idle';S.mode='';X.SSL.last.a=1;X.WOB.upd(false);ok(!/sl[12]/.test(E.dWb.className),'álló gépnél nem: '+E.dWb.className);eq(E.dWbSI.style.width,'0%')}finally{D.getElementById=gi}});
 t('v7.25.2: a Nyugodt kép megszűnt – nincs kapcsoló, a régi du_calm kulcs törlődik; villogás és rázkódás a telefon „kevesebb mozgás” beállítását követi',()=>{
  const g=boot({store:{du_calm:'1'}}),X=g.sb;eq(X.CALM,undefined,'nincs CALM');ok(!('du_calm' in g.store),'a régi kulcs törölve');eq(X.NAT.reduced(),false,'rendszerbeállítás nélkül ki');g.frames(70,1000/60);
  const r=boot({rm:true});eq(r.sb.NAT.reduced(),true,'telefon: kevesebb mozgás');r.sb.__rmq.matches=false;eq(r.sb.NAT.reduced(),false,'élőben követi');
@@ -197,9 +197,6 @@ t('audit: letiltott gomb felirata árnyék nélkül (nem maszatos); az első fej
  ok(/button\.b:disabled,\.mb:disabled\{text-shadow:none\}/.test(c)&&/\.tb:disabled\{text-shadow:none\}/.test(c));ok(/#v>h3:first-child\{margin-top:0\}/.test(c))});
 
 group('Z41) v5.96: HUD-hibajavítások és egységes vászon-betű');
-t('kazán-panel: a bal oldali kijelzőoszlop (közelkép, páncél, raktár) legalsó pontja alá kerül; jobb oldali kártya nem számít',()=>{const g=boot(),X=g.sb;if(!X.STM||!X.PN)return;const P=X.PN;
- P.L={};eq(X.STM.leftBot(),0);P.reg('face',6,44,104,104);P.reg('cgo',6,153,96,40);P.reg('gg',249,48,96,47);eq(X.STM.leftBot(),193);
- P.L={};P.reg('hull',6,154,122,40);P.reg('cgo',134,154,96,40);eq(X.STM.leftBot(),194);P.L.hull.t=0;P.L.cgo.t=0;eq(X.STM.leftBot(),0,'elavult téglalap nem számít')});
 t('páncél-kártya: a % jobb széle a bezáró ✕ (r = 9) előtt áll meg; a közelkép feliratai max. szélességgel',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/damage.js','utf8'),f=fs.readFileSync(__dirname+'/../js/face.js','utf8');
  const m=/HULL_PCT_R=(\d+)/.exec(d);ok(m&&+m[1]>=10,'HULL_PCT_R');ok(/X\+w-HULL_PCT_R/.test(d));eq((f.match(/,sz-10\)/g)||[]).length,3)/* v5.98: + fordulat/terhelés sor */});
 t('mélységskála: a HAZA gomb fölött ér véget (gyorsítótárazott helyzet, nem képkockánként), a réteg-kártya a feliratok előtt',()=>{const fs=require('fs'),gs=fs.readFileSync(__dirname+'/../js/gauge.js','utf8'),ds=fs.readFileSync(__dirname+'/../js/desk.js','utf8');

@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"智能控制器",
 "The machine sealed the boiler leak.":"机器已自动封住锅炉泄漏。",
 "The machine put the chain back – full speed again.":"机器已装回链条 – 恢复全速。",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"链条掉了！机器会慢行，直到自己把它装回去。"
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"链条掉了！机器会慢行，直到自己把它装回去。",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"钻头已磨损：无法钻进。仍可在已有隧道中移动，{i:home}返回功能也可用。",
+"The armor has given out – THE MACHINE IS EXPLODING!":"装甲已失效——机器正在爆炸！",
+"No solar power at night – wait until morning (about {0}).":"夜间太阳能板不发电——请等到早晨（约{0}）。",
+"New boiler: {0}.":"新锅炉：{0}。",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"燃料耗尽——机器已停止。自有储备（货舱）：{0}。按方向键或启动键即可切换到自有储备。",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"燃料耗尽！切换到自有储备：{0}——按方向键确认。",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"岩石太硬：{0}（{1} MPa）。至少需要此钻头：{2}（≥{3} MPa）。",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"储备下限：返程（{0}）加一分钟储备（{1}），现有{2}。自动返回。",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"燃料不足（{0}），且没钱加油。请在车站卸货并出售！",
+"Automatic refueling: {0} ({1})":"自动加油：{0}（{1}）",
+"The tank is already full.":"油箱已满。",
+"No money to refuel – sell some cargo at the Depot.":"没钱加油——请在车站出售货物。",
+"Save exported (to clipboard and file).":"存档已导出（剪贴板和文件）。",
+"Refueled: {0} ({1})":"已加油：{0}（{1}）",
+"Refueled: {0} ({1}) – you couldn't afford more.":"已加油：{0}（{1}）——钱不够加更多。"
 };
 })(typeof window!=='undefined'?window:globalThis);

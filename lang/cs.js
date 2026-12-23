@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"inteligentní ovladač",
 "The machine sealed the boiler leak.":"Stroj utěsnil únik kotle.",
 "The machine put the chain back – full speed again.":"Stroj nasadil řetěz zpět – opět plná rychlost.",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"Spadl řetěz! Stroj jede pomalu, dokud ho sám nenasadí zpět."
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"Spadl řetěz! Stroj jede pomalu, dokud ho sám nenasadí zpět.",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"Opotřebená vrtná hlava: vrtat nelze. V hotových tunelech se můžeš pohybovat a {i:home} návrat domů funguje.",
+"The armor has given out – THE MACHINE IS EXPLODING!":"Pancíř selhal – STROJ VYBUCHUJE!",
+"No solar power at night – wait until morning (about {0}).":"V noci solární panely nevyrábějí – počkej do rána (asi {0}).",
+"New boiler: {0}.":"Nový kotel: {0}.",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"Nádrž je prázdná – stroj stojí. Vlastní zásoba (sklad): {0}. Stiskni směr nebo start a přepne se na vlastní zásobu.",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"Nádrž je prázdná! Přepnutí na vlastní zásobu: {0} – potvrď stisknutím směru.",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"Příliš tvrdá hornina: {0} ({1} MPa). Potřebuješ alespoň tuto vrtnou hlavu: {2} (≥{3} MPa).",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"Hranice rezervy: je třeba na cestu zpět ({0}) a minutovou rezervu ({1}), máš {2}. Automatický návrat.",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"Málo paliva ({0}) a nemáš peníze na tankování. Vylož náklad v Depu a prodej ho!",
+"Automatic refueling: {0} ({1})":"Automatické tankování: {0} ({1})",
+"The tank is already full.":"Nádrž je už plná.",
+"No money to refuel – sell some cargo at the Depot.":"Nemáš peníze na tankování – prodej náklad v Depu.",
+"Save exported (to clipboard and file).":"Uložení exportováno (do schránky a souboru).",
+"Refueled: {0} ({1})":"Natankováno: {0} ({1})",
+"Refueled: {0} ({1}) – you couldn't afford more.":"Natankováno: {0} ({1}) – na víc nebyly peníze."
 };
 })(typeof window!=='undefined'?window:globalThis);

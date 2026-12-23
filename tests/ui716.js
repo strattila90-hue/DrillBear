@@ -41,27 +41,10 @@ t('Beállítások: a fülek tördelnek, a képfrissítés-választó teljes szé
  const css=R('ui/screens.css');ok(/\.mset\.v2 \.mtabs\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/.test(css),'két oszlopban tördelő fülek');ok(/\.mset\.v2 \.mrw\.sel select\{max-width:none;width:100%\}/.test(css));
  const mf=R('js/mobfit.js');for(const s of["'30 fps (kímélő)','30 fps (saver)'","'Kijelző saját (120 Hz+)','Display native (120 Hz+)'"])ok(mf.includes(s),s)});
 
-t('kazán: normál állapotban csendes (0), gáznyomásnál riaszt (2), szelep/tüzelés-igénynél jelez (1); nyugalmi gépnél soha',()=>{
- const g=boot(),STM=g.sb.STM,S=g.T.S;S.depth=10;S.en=1;S.u.b=0;const o=STM.st();o.p=.7;o.f=.6;o.au=0;o.lk=0;
- eq(STM.alert(),0,'rendben');o.p=1.2;eq(STM.alert(),2,'túlnyomás szelep nélkül');o.p=1.02;eq(STM.alert(),1,'szelepet kér');
- o.p=.7;o.f=.1;eq(STM.alert(),1,'kézi tüzelés kell');o.f=.6;o.lk=1;eq(STM.alert(),2,'szivárgás');o.lk=0;
- o.au=1;o.p=1.02;eq(STM.alert(),0,'AUTO üzemben a szelepet a vezérlés nyitja');
- S.depth=0;S.st='idle';S.en=0;o.p=1.3;o.au=0;eq(STM.alert(),0,'álló gép: nincs jelzés')});
-
-t('kazán-jelzőgomb: felirata HU/EN, a jelzést színosztály hordozza; a villogás a „kevesebb mozgás” PULSE-listáján van',()=>{
- const g=boot(),STM=g.sb.STM;const b=STM.kbtn();ok(/id="kzBt"/.test(b)&&/KAZÁN/.test(b)&&/onclick="STM\.toggle\(\)"/.test(b));
- g.sb.I18N.lang='en';ok(/BOILER/.test(STM.kbtn()));g.sb.I18N.lang='hu';
- ok(/'kzBk'/.test(R('js/appshell.js')),'kevesebb mozgás: villogás nélkül');const css=R('ui/screens.css');ok(/\.kzBt\.kzA\{[^}]*animation:kzBk/.test(css)&&/\.kzBt\.kzN\{/.test(css))});
-
-t('kazán: a gomb jelez gáznyomásnál, a panel megnyitása és bezárása nem hagy nyomot (rejtett ablak, nincs beragadt szelep, nincs eltolás)',()=>{
- const g=boot({clean:1}),sb=g.sb,STM=sb.STM,S=g.T.S;const D=fakeDom(sb.document);const btn=D.mk('button','kzBt');
- S.depth=10;S.en=1;S.u.b=0;const o=STM.st();o.p=.7;o.f=.6;o.au=0;o.lk=0;STM.op=0;
- ok(STM.ui(),'az ablak elkészül');const w=D.reg.kzW;ok(!!w);eq(w.style.display,'none','alapból zárva');ok(!btn.classList.contains('kzA')&&!btn.classList.contains('kzN'),'csendes');
- o.p=1.2;STM.ui();ok(btn.classList.contains('kzA'),'gáznyomás: riaszt');eq(btn.getAttribute('aria-expanded'),'false');
- STM.toggle();eq(STM.op,1);eq(w.style.display,'','megnyílt');eq(btn.getAttribute('aria-expanded'),'true');
- STM.ventDown();eq(STM.held,1);D.stage.classList.add('kzR');
- STM.toggle(0);eq(w.style.display,'none','bezárva');eq(STM.held,0,'nincs beragadt szelep');ok(!D.stage.classList.contains('kzR'),'nincs maradék eltolás');
- o.p=.7;STM.ui();ok(!btn.classList.contains('kzA')&&!btn.classList.contains('kzN'),'újra csendes')});
+t('v7.38: a kazánnak nincs gombja és ablaka (magától működik); a pultban, a stílusokban és a „kevesebb mozgás” listán sem maradt nyoma',()=>{
+ const g=boot(),STM=g.sb.STM;for(const k of['kbtn','ui','toggle','auto','alert','ventDown'])eq(STM[k],undefined,k);
+ const h=require('vm').runInContext('vDrill()',g.sb);ok(!/kzBt|kzW|STM\./.test(h),'a pultban nincs');const css=['ui/screens.css','ui/screens/hud.css','ui/screens/dash.css'].map(R).join('');ok(!/\.kz[A-Z]|#kz|\.stmb/.test(css),'stílus');
+ ok(!/kzBk|kzAl/.test(R('js/appshell.js'))&&/'sciQ'/.test(R('js/appshell.js')),'PULSE lista')});
 
 t('alsó sor és üzemanyag-kijelző: a feliratok a gombon belül maradnak (szabályok megvannak, csak tokenek)',()=>{
  const css=R('ui/screens.css');ok(/#nv \.du-btn--nav\{padding-inline:0;min-width:0;overflow:hidden\}/.test(css));ok(/\.cdk \.enR \.dTk\{flex:0 0 44px\}/.test(css));

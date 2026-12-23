@@ -2370,6 +2370,21 @@ W.I18N_PACK={
 "smart controller":"intelligente Steuerung",
 "The machine sealed the boiler leak.":"Die Maschine hat das Kesselleck abgedichtet.",
 "The machine put the chain back – full speed again.":"Die Maschine hat die Kette wieder aufgezogen – volle Geschwindigkeit.",
-"The chain fell off! The machine goes slowly until it puts it back by itself.":"Die Kette ist abgesprungen! Die Maschine fährt langsam, bis sie sie selbst wieder aufzieht."
+"The chain fell off! The machine goes slowly until it puts it back by itself.":"Die Kette ist abgesprungen! Die Maschine fährt langsam, bis sie sie selbst wieder aufzieht.",
+"Worn-out bit: no more drilling. You can still move in finished tunnels and {i:home} going home still works.":"Verschlissener Bohrkopf: Bohren nicht möglich. In fertigen Tunneln kannst du weiterfahren, und {i:home} die Heimfahrt funktioniert.",
+"The armor has given out – THE MACHINE IS EXPLODING!":"Die Panzerung hat versagt – DIE MASCHINE EXPLODIERT!",
+"No solar power at night – wait until morning (about {0}).":"Nachts liefern die Solarzellen nichts – warte bis zum Morgen (ca. {0}).",
+"New boiler: {0}.":"Neuer Kessel: {0}.",
+"Out of fuel – the machine has stopped. Own stock (hold): {0}. Press a direction or start to switch to your own stock.":"Tank leer – die Maschine steht. Eigener Vorrat (Laderaum): {0}. Drücke eine Richtung oder Start, um auf den eigenen Vorrat umzuschalten.",
+"Out of fuel! Switch to your own stock: {0} – press a direction to confirm.":"Tank leer! Auf eigenen Vorrat umschalten: {0} – drücke zur Bestätigung eine Richtung.",
+"Rock too hard: {0} ({1} MPa). You need at least this bit: {2} (≥{3} MPa).":"Gestein zu hart: {0} ({1} MPa). Du brauchst mindestens diesen Bohrkopf: {2} (≥{3} MPa).",
+"Reserve limit: the way back ({0}) plus a one-minute reserve ({1}) is needed, you have {2}. Heading back automatically.":"Reservegrenze: Rückweg ({0}) plus eine Minute Reserve ({1}) nötig, vorhanden: {2}. Automatische Rückkehr.",
+"Low fuel ({0}) and no money to refuel. Unload your cargo at the Depot and sell it!":"Wenig Kraftstoff ({0}) und kein Geld zum Tanken. Entlade die Fracht im Depot und verkaufe sie!",
+"Automatic refueling: {0} ({1})":"Automatisch getankt: {0} ({1})",
+"The tank is already full.":"Der Tank ist schon voll.",
+"No money to refuel – sell some cargo at the Depot.":"Kein Geld zum Tanken – verkaufe Fracht im Depot.",
+"Save exported (to clipboard and file).":"Spielstand exportiert (Zwischenablage und Datei).",
+"Refueled: {0} ({1})":"Getankt: {0} ({1})",
+"Refueled: {0} ({1}) – you couldn't afford more.":"Getankt: {0} ({1}) – für mehr hat das Geld nicht gereicht."
 };
 })(typeof window!=='undefined'?window:globalThis);

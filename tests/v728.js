@@ -20,8 +20,8 @@ t('tele raktér: HUDDATA küszöb; a Depó gomb villog, a föld alatt a HAZA is 
 t('alsó gombsor: minden lapon ikon + felirat, a gombot kitöltve (28 px ikon, a szélességhez igazodó felirat, 56 px magas)',()=>{
  const css=rd('ui/screens.css');ok(/#nv \.du-btn--nav\{min-height:56px/.test(css));ok(/#nv \.du-btn--nav \.ni svg\{width:28px;height:28px\}/.test(css));ok(/#nv \.du-btn--nav \.nl\{display:block;width:100%;font-size:clamp\(10px,3\.2vw,14px\)/.test(css))});
 t('bezárás-gombok: közös szabály a jobb felső sarokba, középre igazított X, lekerekített piros kitöltött négyzet; hex nélkül (tokenek)',()=>{
- const css=rd('ui/screens.css'),X='.m3x,.srx,.upX,.kzx,.rgX,.bbX,.aX,.kncX';ok(css.includes(X+'{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}'));
+ const css=rd('ui/screens.css'),X='.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX';ok(css.includes(X+'{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}'));
  ok(css.includes(X+'{width:40px;height:40px')&&/background:linear-gradient\(180deg,var\(--c-redcopper-600\),var\(--c-redcopper-800\)\);color:var\(--c-parchment-100\)/.test(css));ok(/\.m3mh h2\{flex:1 1 auto;min-width:0\}/.test(css));
  const tail=css.slice(css.indexOf('v7.28'));ok(!/#[0-9a-fA-F]{3,6}\b/.test(tail),'nincs hex literál az új szabályokban')});
-t('verzió: VER 7.29, drillup-v269',()=>{ok(/VER='7\.37'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v269'"))});
+t('verzió: VER 7.29, drillup-v270',()=>{ok(/VER='7\.38'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v270'"))});
 };
