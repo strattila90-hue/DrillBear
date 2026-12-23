@@ -12,6 +12,8 @@ const DR={
  still(s){const k=s.toFixed(3);if(st&&sk===k)return st;const c=st&&st.getContext?st:document.createElement('canvas'),w=(K.W+3)*2;c.width=Math.ceil(w*s);c.height=Math.ceil((D.SHAFT+K.H+2)*s);const x=c.getContext('2d');if(!x)return null;st=c;sk=k;x.setTransform(s,0,0,s,w/2*s,D.SHAFT*s);
   // rúd menettel és alátéttel
   const R=9;x.fillStyle=G(x,-R,0,R,0,STEEL);x.fillRect(-R,-D.SHAFT,R*2,D.SHAFT+2);x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=.7;x.beginPath();for(let y=-D.SHAFT;y<0;y+=2.4){x.moveTo(-R,y);x.lineTo(R,y+1.7)}x.stroke();x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=.35;x.beginPath();for(let y=-D.SHAFT;y<0;y+=2.4){x.moveTo(-R,y+.7);x.lineTo(R,y+2.4)}x.stroke();
+  // a rúd lapos teteje: ide ül a bányász
+  x.fillStyle='#0a0705';x.fillRect(-R-.9,-D.SHAFT,R*2+1.8,2.3);x.fillStyle=G(x,-R,0,R,0,BRASS);x.fillRect(-R-.5,-D.SHAFT+.3,R*2+1,1.7);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(-R-.5,-D.SHAFT+.3,R*2+1,.35);
   const ring=(y,h,r,L)=>{x.fillStyle='#0a0705';x.fillRect(-r-.35,y-.35,r*2+.7,h+.7);x.fillStyle=G(x,-r,0,r,0,L);x.fillRect(-r,y,r*2,h);x.fillStyle='rgba(255,255,255,.28)';x.fillRect(-r,y,r*2,.35);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(-r,y+h-.5,r*2,.5)};
   ring(-7,2.4,13,BRASS);ring(-4.6,2.2,18,STEEL);
   // gallér: réz perem, sötét tábla a feliratnak, sárga-fekete csík, tokmánygyűrű

@@ -104,6 +104,9 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.37 – bányász a fúrórúdon
+- A főmenü fúrórúdjának tetején kis bányász ül: lóbálja a lábát, körülnéz, koppintásra integet, induláskor kapaszkodik és együtt süllyed a fúróval.
+
 ## v7.35 – óriás fúrófej a főmenüben
 - A Folytatás / Indulás gomb egy hatalmas, lefelé álló fúrófej, a többi gomb a kúpjához igazodik.
 - Egy koppintásra felpörög, felizzik, áttöri a gombokat, és indul a játék; visszatéréskor ugyanez visszafelé, a gombok újraépülnek.

@@ -3,7 +3,8 @@
 (function(W){'use strict';const F=Object.freeze;
 W.MMDDATA=F({
  H:104,W:93,               // a gombsor magassága és legfeljebb ekkora szélessége
- SHAFT:46,                 // a rúd hossza a fej fölött
+ SHAFT:16,                 // a rúd hossza a fej fölött; a tetején ül a kis bányász (render/mmrider.js)
+ RIDER:F({UP:23,DOWN:13,HALF:14,HEAD:38,WAVE_S:1.7,SWING:.24,LOOK_S:9,BLINK_S:3.7,GRAB_S:.22}), // a rajz mérete az ülőhelytől fel, le, oldalra; a gombsor fölött fenntartott hely (d); integetés, lábmozgás (rad), körülnézés, pislogás, kapaszkodás
  COL:F({W:35,H:22}),       // gallér: fél szélesség, magasság
  CONE:F({W:32,Y:22,H:72}), // kúp: fél szélesség a tetején, kezdete, hossza
  GAP:2,

@@ -250,10 +250,12 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 /* alacsony kijelző: a logó feljebb kerül (a nyelvgomb a gép eleje fölötti üres részre esik), hogy a gép képe is elférjen */
 @container (min-aspect-ratio:1/2){.m3t{margin-top:calc(var(--u)*-5)}.m3plq{margin-top:calc(var(--u)*1);padding:calc(var(--u)*1.1) calc(var(--u)*4)}}
 /* óriás fúrófej és a kúpjához igazított gombok (js/mmdrill.js; a méretek a data/mmdrill.js-ből jönnek). --d: a gombsor egysége */
-.m3dz{position:relative;flex:1 1 0;min-height:0;container-type:size;z-index:0;margin-top:calc(var(--u)*1);clip-path:inset(calc(var(--u)*-9) -50vw -100vh -50vw)/* a rúd a tábla mögül jön elő */}
-.m3di{position:absolute;left:0;right:0;bottom:0;--d:min(100cqw/var(--dW),100cqh/var(--dH));height:calc(var(--d)*var(--dH))}
+.m3dz{position:relative;flex:1 1 0;min-height:0;container-type:size;z-index:0;margin-top:calc(var(--u)*1)}
+.m3di{position:absolute;left:0;right:0;bottom:0;--d:min(100cqw/var(--dW),100cqh/(var(--dH) + var(--dR)));height:calc(var(--d)*var(--dH))}
 .m3dw{position:absolute;left:50%;top:0;width:0;z-index:3;will-change:transform}
 #m3dr{position:absolute;left:calc(var(--d)*(var(--cw) + 3)*-1);top:calc(var(--d)*var(--sh)*-1);width:calc(var(--d)*(var(--cw) + 3)*2);pointer-events:none}
+/* a rúd tetején ülő bányász (render/mmrider.js) */
+#m3rd{position:absolute;left:calc(var(--d)*var(--rh)*-1);top:calc(var(--d)*(var(--sh) + var(--ru))*-1);width:calc(var(--d)*var(--rh)*2);height:calc(var(--d)*(var(--ru) + var(--rd)));cursor:pointer;touch-action:manipulation}
 #mm.v3 .m3go{position:absolute;top:0;left:calc(var(--d)*var(--cw)*-1);width:calc(var(--d)*var(--cw)*2);height:calc(var(--d)*(var(--ch) + var(--ct)));padding:0;display:block;border:0!important;background:none!important;box-shadow:none!important;animation:none;border-radius:0;touch-action:manipulation;
  clip-path:polygon(0 0,100% 0,100% calc(var(--d)*var(--ch)),calc(100% - var(--d)*var(--in)) calc(var(--d)*var(--ch)),50% 100%,calc(var(--d)*var(--in)) calc(var(--d)*var(--ch)),0 calc(var(--d)*var(--ch)))}
 #mm.v3 .m3go::before,#mm.v3 .m3go::after{content:none}
