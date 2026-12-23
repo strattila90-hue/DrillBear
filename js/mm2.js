@@ -3,7 +3,7 @@
    mögötte rajzolt barlang izzó magmarepedésekkel, lebegő porral, parázzsal és a fúrófejnél pattogó szikrákkal.
    Minden adat a valódi játékállapotból jön (S): mélység, réteg, egyenleg, rekord, felszerelés, verzió.
    Logó és reteszes indítógomb: js/mmlogo.js. Gombok: FOLYTATÁS (nyomva tartva; hideMM), ÚJ JÁTÉK (megerősítéssel), GARÁZS & FEJLESZTÉS (a Műhely buy() logikájával),
-   KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek), megosztás (share()).
+   KÜLDETÉSEK (QS: napi és heti kihívások), BEÁLLÍTÁSOK (a meglévő showMM('set')), profil (statisztika, alkalmazás-linkek).
    A háttér a főciklusból, a heroTick-en át rajzolódik (~30 fps), csak amíg a menü látszik; a minőség-szabályzót (Gov) követi. */
 (function(W){
 'use strict';
@@ -75,8 +75,7 @@ function html(){if(W.LATCH)LATCH.reset();const o=data(),N=10,on=Math.max(1,Math.
    <button class="du-btn du-btn--secondary st m3b pr" onclick="showMM('set')">${IC.set}<span>${L('Beállítások','Settings')}</span></button></div>
   <!-- v7.16: az „Út a magig” doboz és a fúrófej-sáv kikerült (a rekord és a % a Folytatás gombon, a felszerelés a Garázsban) – kevesebb egymásra torlódó doboz -->
   <div class="m3f"><button class="du-btn du-btn--secondary du-btn--compact m3fb m3fu pr${up?' up':''}" onclick="upd()" title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}">${IC.ref}<span>${L('Frissítés','Update')}</span>${up?'<i class="m3dot" aria-hidden="true"></i>':''}</button>
-   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b><span class="m3wm">${L('Fejlesztő: Strasszer Attila · © 2026','Developer: Strasszer Attila · © 2026')}</span></div>
-   <button class="du-btn du-btn--secondary du-btn--compact st m3fb m3fs pr" onclick="share()">${IC.share}<span>${L('Megosztás','Share')}</span></button></div>
+   <div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear</b><span class="m3wm">${L('Fejlesztő: Strasszer Attila · © 2026','Developer: Strasszer Attila · © 2026')}</span></div></div>
  </div>
 </div>
 <div id="m3w"></div></div>`}

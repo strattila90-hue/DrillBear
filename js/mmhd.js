@@ -1,7 +1,7 @@
 /* DrillUp – v6.13 főmenü: HD-2D / taktilis steampunk réteg a js/mm2.js fölött.
    • Kinézet (ui/screens/mainmenu.css): szálcsiszolt sárgaréz (#D4A359) keretek és szegecsek sötét bronz/acél lemezeken, rézcső-keretes logó,
      CORE QUEST tábla, oldalsó záróelemes FOLYTATÁS gomb, izzó magma-haladáscsík fúrógép-ikonnal, profil-jelvény,
-     tiszta lábléc ([refresh] FRISSÍTÉS · VERZIÓ · MEGOSZTÁS; elérhető frissítésnél pulzáló keret és jelzőpötty).
+     tiszta lábléc ([refresh] FRISSÍTÉS · VERZIÓ; elérhető frissítésnél pulzáló keret és jelzőpötty).
    • Háttér-részecskék előre lefoglalt Float32Array-ben (por, parázs, gőz, szikra) – a rajzban nincs foglalás:
      a színek előre elkészült szövegek, az átlátszóság globalAlpha. Függő bányalámpák meleg fénye a háttér egyszeri rétegében.
    Adatok: THEMEDATA.HMM. */
