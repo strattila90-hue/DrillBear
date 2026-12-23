@@ -1,11 +1,23 @@
 /* DrillUp – a pult tudományos oldala (v7.32, js/scipage.js). Réteg: screens. Szín, betű, méret a tokenekből (ui/tokens.css). */
 @layer screens{
-.cdk .sciTb{opacity:.95}
-.cdk .sciTb.on{border-color:var(--accent)}
+/* fül a játéktér jobb szélén, a műszerfal és a HAZA gomb fölött, azt nem takarja (js/scipage.js tab): innen csúszik be a tudományos oldal */
+#sciTb{position:absolute;right:0;bottom:calc(var(--hb,0px) + 80px);z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:42px;height:76px;margin:0;padding:0 0 0 3px;border:2px solid #c08a3c;border-right:0;border-radius:14px 0 0 14px;color:var(--c-parchment-100);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ background:linear-gradient(90deg,rgba(255,240,205,.22),rgba(0,0,0,.1) 40%,rgba(0,0,0,.55)),var(--tx-stl,linear-gradient(90deg,#4b4640,#171514));box-shadow:-3px 4px 10px rgba(0,0,0,.7),inset 1.5px 1.5px 0 rgba(255,236,196,.5),inset 0 -2px 3px rgba(0,0,0,.5)}
+#sciTb::before{content:'';position:absolute;inset:-6px 0 -6px -8px}
+#sciTb .icn{width:26px;height:26px;color:#ffd27a}
+#sciTb .sciTa{width:0;height:0;border:6px solid transparent;border-right:8px solid #ffd27a;border-left:0}
+#sciTb[aria-pressed=true] .sciTa{border-left:8px solid #ffd27a;border-right:0}
+#sciTb:active{filter:brightness(1.25)}
+/* közeledő rengés: a fül villog; „kevesebb mozgás” mellett csak a színe változik (NAT.PULSE) */
+#sciTb.q{border-color:#ff6a3a;background:linear-gradient(90deg,#8a2c12,#5a1a0a 50%,#2c0d06);animation:sciQ .7s ease-in-out infinite}
+@keyframes sciQ{50%{box-shadow:-3px 4px 16px #ff6a3a,inset 0 0 14px #ff9a5a}}
+html.dsk #sciTb{zoom:var(--uis,1)}
+html.uiz #sciTb{zoom:var(--uiz,1);bottom:calc(var(--hb,0px) / var(--uiz,1) + 80px)}
+body.cin #sciTb,body.ckon #sciTb{display:none!important}
 .sciP{grid-column:1/3;grid-row:1;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;box-sizing:border-box}
 .sciP[hidden]{display:none}
-.sciP.in{animation:sciIn .18s ease-out}
-@keyframes sciIn{from{transform:translateX(28px);opacity:.2}}
+.sciP.in{animation:sciIn .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes sciIn{from{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){.sciP.in{animation:none}}
 .sciR{flex:1 1 auto;display:flex;gap:var(--sp-1);min-height:0}
 .sciD{flex:1 1 0;display:flex;gap:var(--sp-1);min-width:0;min-height:0}
@@ -34,6 +46,11 @@
 .sciB{flex:none;display:flex;gap:var(--sp-1);align-items:stretch}
 .sciB .du-btn{flex:1 1 0;min-width:0;min-height:44px;padding:0 var(--sp-1);font-size:var(--text-xs);white-space:nowrap}
 .sciB .du-btn.dim{opacity:.55}
+/* ugyanaz a kopott fém, mint a pult többi gombján */
+.sciB .sciK.du-btn{border:1px solid #1a0f05;border-radius:9px;color:#2c1a05;text-shadow:0 1px 0 rgba(255,244,206,.6);background:radial-gradient(70% 58% at 50% 44%,rgba(255,240,196,.45),transparent 76%),radial-gradient(130% 120% at 50% 50%,transparent 60%,rgba(34,18,4,.6) 100%),var(--tx-brs,linear-gradient(#cf9b45,#94631f));box-shadow:0 4px 0 #4a2d0e,0 7px 8px rgba(0,0,0,.7),inset 0 1.5px 0 rgba(255,246,214,.75)}
+.sciB .sciS.du-btn{border:1px solid #1a0503;border-radius:9px;color:#ffe9dc;background:radial-gradient(130% 120% at 50% 50%,transparent 55%,rgba(20,4,2,.6) 100%),linear-gradient(180deg,rgba(190,52,34,.82),rgba(104,20,12,.88)),var(--tx-stl,#7a2a1c);box-shadow:0 4px 0 #3a0c06,0 7px 8px rgba(0,0,0,.7),inset 0 1.5px 0 rgba(255,214,196,.5)}
+.sciB .du-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 1px #150b03,inset 0 3px 6px rgba(0,0,0,.65)}
+.sciB{padding-bottom:5px}
 .sciB .cOps{flex:0 0 76px;min-width:0}
 /* nagy térkép: a pult fölötti teljes terület, így a vezérlés közben is elérhető */
 #sciMap{position:fixed;left:0;right:0;top:0;bottom:var(--dk,150px);z-index:70;display:flex;flex-direction:column;background:var(--bg-app);border-bottom:2px solid var(--accent);padding-top:env(safe-area-inset-top)}
@@ -56,4 +73,6 @@
 .shN small{flex:1 0 100%;font-size:var(--text-xs);line-height:1.25;color:var(--c-parchment-400)}
 .shR .du-btn{flex:0 0 118px;min-height:44px;height:auto;padding:2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:var(--text-xs);white-space:normal}
 .shO{flex:0 0 118px;text-align:center;color:#59e07a;font-size:18px}
+/* 320–340 px széles kijelző: a feliratok ikon nélkül, teljes szélességben férnek el */
+@media (max-width:340px){.sciN .sciMo .icn,.sciB .sciK .icn{display:none}.sciN .sciMo,.sciB .du-btn{font-size:11px;letter-spacing:-.02em}.sciB .cOps{flex-basis:62px}}
 }

@@ -11,7 +11,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('joy');
 const L=(hu,en)=>{try{return I18N.lang!=='hu'?en:hu}catch(e){return hu}};
-const ARW={U:'{i:up}',D:'{i:down}',L:'{i:left}',R:'{i:play}'},NM={U:['FEL','UP'],D:['LE','DOWN'],L:['BALRA','LEFT'],R:['JOBBRA','RIGHT']},DS='UDLR';
+const ARW={U:'{i:up}',D:'{i:down}',L:'{i:left}',R:'{i:right}'},NM={U:['FEL','UP'],D:['LE','DOWN'],L:['BALRA','LEFT'],R:['JOBBRA','RIGHT']},DS='UDLR';
 const surf=()=>{try{return S.depth<=.5}catch(e){return true}};
 const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_OK:.35,
  GL_W:4.5/* rad/s – a rávezető rugó sajátfrekvenciája (~1 s alatt simul be) */,GL_VMAX:3.5/* m/s */,GL_H:1/120/* s – belső lépés */,GL_EPS:.002/* m */,GL_SETTLE:2/* s – ennél hosszabb lépésnél azonnal a tengelyen */,gl:null,

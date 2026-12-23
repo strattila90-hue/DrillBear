@@ -9,8 +9,9 @@ W.MMDDATA=F({
  CONE:F({W:32,Y:22,H:72}), // kúp: fél szélesség a tetején, kezdete, hossza
  GAP:2,
  ROWS:F([F([53,16.5]),F([71.5,16.5]),F([90,13])]), // gombsorok: [y, magasság]
- FLUTES:3,TWIST:4.6,TEETH:15,                        // spirálélek száma, csavarodás (fordulat-radián π-szerese), fogak spirálonként
- IDLE_RPS:.09,MAX_RPS:3.2,IDLE_FPS:24,LOW_FPS:12,IDLE_HEAT:.16,
+ FLUTES:3,TWIST:4.6,TEETH:15,SEG:64,BOLTS:14,                        // spirálélek száma, csavarodás (fordulat-radián π-szerese), fogak spirálonként, rajzszakaszok, csavarok
+ IDLE_RPS:.09,MAX_RPS:3.2,IDLE_FPS:60,LOW_FPS:30,IDLE_HEAT:.16,
  RUN_S:1.65,SPIN_S:.5,FADE_S:.3,BACK_S:1.05,CALM_S:.16,DROP:150, // indulás, felpörgés, áttűnés, visszatérés, „kevesebb mozgás”; a lesüllyedés útja (d)
- SHARD:F([4,2]),SHARD_S:.75,SPARKS:150
+ SHARD:F([4,2]),SHARD_S:.75,SPARKS:150,     // egy gomb darabjai (oszlop, sor; cellánként 2 háromszög), a szétrepülés ideje (js/mmshard.js)
+ SHARD_BOX:F([22,34]),SHARD_DPR:1.5          // a darabok vászna ennyivel nyúlik a gombsorok fölé és a gombsor alá (d); felbontás-korlát
 })})(typeof window!=='undefined'?window:globalThis);

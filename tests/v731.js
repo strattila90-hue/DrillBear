@@ -41,7 +41,7 @@ t('bekötés: data/depotdock.js, js/depotdock.js, js/hd2dshed.js, js/hd2dfoundry
  for(const m of['depotdock','hd2dshed','hd2dfoundry'])ok(g.sb.MODS.includes(m),m);noGC(g.sb.HSHED.dyn,'HSHED.dyn');noGC(g.sb.HFDRY.dyn,'HFDRY.dyn');noGC(g.sb.HFDRY.lights,'HFDRY.lights');
  const hd=rd('js/hd2ddepot.js');ok(/DOCK\.step\(dt,job\);MOX=DOCK\.off\(\)/.test(hd),'a gép tolat');ok(/x=m\[0\]\+MOX/.test(hd));
  const gd=rd('js/gfxdepot.js');ok(/S\.addChild\(GDEP\.mach\)/.test(gd)&&/m\[0\]\+mo\+m\[2\]\*mh/.test(gd),'Pixi: a gép a képkockánkénti színpadon, eltolva');ok(/FOCUS_UNL/.test(rd('js/hd2dcam.js')),'kirakodáskor a kamera a gépre közelít');
- ok(/VER='7\.37\.1'/.test(h));ok(sw.includes("V='drillup-v270'"))});
+ ok(/VER='7\.38'/.test(h));ok(sw.includes("V='drillup-v270'"))});
 t('depó-rajz hibátlan kirakodás közben és öntési ciklus alatt (minden szinten), a gép a végén a pihenőhelyén',()=>{const g=boot(),S=g.T.S,sb=g.sb;g.T.tab=3;sb.DOCK.reset();for(const l of[0,6]){S.bd={s:l,b:l,v:l,m:l};S.cg={'Kőszén':400};sb.DEP.job=true;eq(g.frames(40,100).length,0);sb.DEP.job=false;eq(g.frames(60,100).length,0)}ok(!sb.DG.err,sb.DG.err);ok(!sb.HDEP.err,sb.HDEP.err)});
 t('két vágány a kép teljes hosszán, útátjáró, gyalogjárók, szalaghíd (GROUNDDATA, HYARD): elrendezés, bekötés, nem foglal',()=>{const g=boot(),D=g.sb.GROUNDDATA,T=g.sb.HDEP?g.sb.HDEP:null,th=rd('data/theme.js'),GD=g.sb.GDDATA;ok(Object.isFrozen(D));
  const PW=56,PH=46,RX=48,RW=3;ok(D.RAIL_Y[0]<-40&&D.RAIL_Y[1]>PH+10,'a vágány a telken túl is fut');eq(GD.RAIL_EXT[0],D.RAIL_Y[0]);eq(GD.RAIL_EXT[1],D.RAIL_Y[1]);

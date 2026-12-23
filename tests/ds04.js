@@ -25,7 +25,7 @@ t('a gombvariánsok a dizájnrendszerben: primary / secondary / danger, compact 
 t('a régi stílus nem írja felül !important-tal a családgombok kinézetét (főmenü, felső sáv, oldalsáv, labor, fúrófej-vásárlás)',()=>{
  const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');const bad=[];
  const rules=[['ui/screens/mainmenu.css',/(^|\n)\.m3go\{[^}]*\}/],['ui/screens/mainmenu.css',/(^|\n)\.m3x\{[^}]*\}/],['ui/screens/mainmenu.css',/(^|\n)\.m3k\{[^}]*\}/],['ui/screens/mainmenu.css',/\.m3k\.gd\{[^}]*\}/],['ui/screens/mainmenu.css',/\.m3k\.dg\{[^}]*\}/],
-  [':legacy',/#top \.tbn\{width:40px[^}]*\}/],[':legacy',/\n\.kzx\{background[^}]*\}/],[':legacy',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,\.stmb\{[^}]*\}/],['ui/screens/workshop.css',/\.wsQb\{[^}]*\}/],['ui/screens/workshop.css',/\.bpbuy\{[^}]*\}/],['js/mobfit.js',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,\.stmb\{[^}]*\}/]];
+  [':legacy',/#top \.tbn\{width:40px[^}]*\}/],[':legacy',/#cinBtn,#pnBtn,#lgBtn,#lecBtn\{[^}]*\}/],['ui/screens/workshop.css',/\.wsQb\{[^}]*\}/],['ui/screens/workshop.css',/\.bpbuy\{[^}]*\}/],['js/mobfit.js',/#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn\{[^}]*\}/]];
  for(const[f,re]of rules){const m=strip(f===':legacy'?require('./css').legacy():rd(f)).match(re);if(!m){bad.push(f+': hiányzik '+re);continue}
   const v=m[0].match(/(?:^|[{;])(background(?:-color)?|border(?:-color)?|color|box-shadow|border-radius|font)\s*:[^;}]*!important/g);if(v)bad.push(f+': '+v.join(' '))}
  eq(bad,[]);

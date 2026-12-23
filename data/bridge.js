@@ -7,7 +7,7 @@ W.BRIDGEDATA=F({
  FPS_MS:30,                       // a híd rajza legfeljebb ennyi ms-onként (~33 fps), mint a régi fülkéé
  LAYOUT_MS:500,                   // a lebegő gombok helyének újramérése (ms)
  // a vászon fölé lebegő HUD-elemek: ezeket nem takarhatja a szonár és a periszkóp-rés
- HUD_SEL:'#cinBtn,#ckBtn,#pnBtn,#rgBtn,#lgBtn,#lecBtn,#tlB,.stmb,#homeBig',
+ HUD_SEL:'#cinBtn,#ckBtn,#pnBtn,#rgBtn,#lgBtn,#lecBtn,#tlB,#homeBig,#sciTb,#bldGo',
  PAD:8,                           // a gombok körüli szabad sáv (px)
  TOP:34,                          // a fejléc-címke alatti első sor (px)
  SON_K:.6,                        // a szabad magasságból a szonár része (a többi a periszkóp-rés)

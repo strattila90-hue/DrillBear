@@ -22,14 +22,17 @@ W.SCCDATA=F({
  PLOT:F({TRENCH:F([.4,12]),WALL:F([.4,12,.9]),SCAF:F([12.9,5.2,4.4]),BRICKS:F([8.6,1.7,1]),CRATE:10.9,BARREL:12.2,POST:F([1.2,7.6,2.4])}),
  LIT:'#ffd98a'
 });
-// névtáblák: középpont x (m, a világban), alsó él z (m), legnagyobb szélesség és magasság (m), tartólábak alja (m; -1: falon van)
+// névtáblák a gép fölött, oszlopokon: középpont x (m, a világban), alsó él z, szélesség, a névmező magassága, az oszlopok alja (z), az oszlopok távolsága a középtől (0: egy oszlop)
 W.SIGNDATA=F({
- P:F({ws:F([-38.65,4.8,7.8,1.5,-1]),fu:F([-17.7,5.5,7.4,1.5,4.2]),tr:F([18.4,5.9,8.6,1.5,2.6]),lab:F([32.4,5.35,11,1.55,-1])}),
+ P:F({ws:F([-38.65,10.3,8.4,2.7,7,2.6]),fu:F([-21.6,10.3,8.6,2.7,0,0]),tr:F([20.1,10.3,8.8,2.7,0,3.2]),lab:F([29.4,10.3,8.8,2.7,7,2.6])}),
+ LAMP_H:.75,GO_H:2.1,F1:1.55,F2:1.24,F_GO:1.3, // a szintlámpák sora és a zöld ársáv (m); betűméret egy és két sorban, illetve az ársávban (m)
+ TAP:48,                         // a tábla koppintható magassága legalább (px)
  // a műhely és a tartály szintjeinek látványa: napelemek a tetőn [x, z, szélesség, magasság, dőlés, köz], álló tartályok [x, szélesség, magasság]
  WS_SOLAR:F([-39.2,7.4,1.5,1.2,.35,1.75]),FU_TANK:F([F([-23.65,1.05,4.2]),F([-22.5,1.05,3.2])]),
- LAB0:F([30.4,2.4,8.4,1.5,.4]),
  SS:4,PXM:10,                    // a tábla képe SS-szeres felbontású; PXM: a világ képpont/m-e
- PLATE:F(['#3a3f46','#1c2025']),RIM:'#c9973f',RIM_OK:'#59e07a',TXT:'#f7ecd2',LAMP:'#ffc14d',LAMP_OFF:'#33383f',GO:'#2fae52',GO_HI:'#c9ffd6',POST:'#3a3f46',
+ PLATE:F(['#3a3f46','#1c2025']),RIM:'#c9973f',RIM_OK:'#59e07a',TXT:'#f7ecd2',LAMP:'#ffc14d',LAMP_OFF:'#33383f',GO:F(['#3fc665','#1f8a3f']),GO_HI:'#c9ffd6',POST:'#3a3f46',POST_HI:'#7b858e',
  GEN_K:.15,GLOW_S:1.6            // trafó: generátorfogyasztás szintenként; a zöld szegély lüktetési ideje (s)
 });
+// nagy fejlesztés gomb a játéktér alján (js/bldgo.js): az épületek közepe (x, m), a gép közepe az orrától (m), hatótáv (m), frissítés (s)
+W.BGODATA=F({X:F({ws:-35,fu:-19.5,tr:18.5,lab:33}),MID:9,REACH:9,DEPTH:1.2,PER_S:.2});
 })(typeof window!=='undefined'?window:globalThis);

@@ -246,7 +246,7 @@
 #v.wsv .wsG .bpk{display:flex;align-items:center;gap:4px;min-width:0}
 #v.wsv .wsG .bpn{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:700 12px/1 var(--font-mono,monospace);font-style:normal;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 #v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2,#v.wsv .wsG .bpsl{display:none}
-#v.wsv .wsG .bpv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;font:600 12px/1.2 var(--ui-font,system-ui);font-style:normal;color:#d9ccb4}
+#v.wsv .wsG .bpv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;font:600 11px/1.2 var(--ui-font,system-ui);letter-spacing:-.03em;font-style:normal;color:#d9ccb4}
 /* az ikon kitölti a kártya szélességét (tulajdonos kérése) */
 #v.wsv .wsG .bpi{display:block;width:100%;height:auto;max-height:64px;margin:1px 0}
 #v.wsv .wsG .bpnm2{overflow:hidden;text-overflow:ellipsis;font:700 12px/1.25 var(--hd-font);color:#efe3cc;text-align:center}
@@ -259,7 +259,7 @@
 #v.wsv .wsG .bpsv{color:var(--c);font-weight:700}
 #v.wsv .wsG .bpsl{font-style:normal;opacity:.85}
 #v.wsv .wsG .bpc.sel .lvn,#v.wsv .wsG .bpc .lvn{background:none;color:#e9dcc0;padding:0;font:700 12px/1.2 var(--font-mono,monospace)}
-@media (min-width:600px){#v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2{display:block}#v.wsv .wsG .bpsl{display:inline}#v.wsv .wsG .bpc{padding:4px 6px;text-align:left}}
+@media (min-width:760px){#v.wsv .wsG .bpv,#v.wsv .wsG .bpnm2{display:block}#v.wsv .wsG .bpsl{display:inline}#v.wsv .wsG .bpc{padding:4px 6px;text-align:left}}
 /* a ui/components.css .du-tile.sel (rétegen kívüli) borostyán kerete helyett a modul színe – ez a stílus a LAYER() rétegében van, ezért !important */
 #v.wsv .wsG .bpc.sel{border-color:var(--c)!important;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,#262019),#16120f)!important;box-shadow:0 0 0 1px var(--c) inset,0 0 12px color-mix(in srgb,var(--c) 55%,transparent)!important}
 #v.wsv .wsG .bpc.sel .bpn{background:var(--c);color:#14100a}
@@ -267,7 +267,7 @@
 #v.wsv .wsG .bpd{flex:none;padding:7px 10px}
 #v.wsv .bph{display:flex;align-items:center;gap:8px}
 #v.wsv .bphL{flex:1;min-width:0;display:flex;flex-direction:column}
-#v.wsv .bphL b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c)}
+#v.wsv .bphL b{font-size:15px;line-height:1.15;min-width:0;overflow-wrap:anywhere;color:var(--c)}
 #v.wsv .bphL>span{font-size:12px;color:#b9a585;white-space:nowrap}
 #v.wsv .bphL>span .nx{color:#ffc65a;font-style:normal;font-weight:700}
 #v.wsv .bpbuy{flex:none;width:auto;min-width:112px;min-height:44px;margin:0!important;padding:5px 10px;font-size:14px;line-height:1.15}

@@ -15,7 +15,8 @@ const SHOP={
   +SHOP.row('{i:map}',L('Térképkijelző','Map display'),m?L('megvan','owned'):'',m?L('A pult Tudomány oldalán kapcsolod be','Switch it on on the Science page of the dashboard'):l?L('Barlangok, tavak, olaj- és gázmezők','Caves, lakes, oil and gas fields'):L('Előbb a labor kell','Needs the lab first'),m?0:MAPDATA.COST,l>0,'mp',B)},
  do(a){if(a==='lab')LAB.buy();else if(a==='sz')SZ.buy();else if(a==='sn')SZ.buySensor();else if(a==='mp')SMAP.buy();try{save()}catch(e){}SRF.showCard('lab')},
  // van-e első vétel, amire most telik (a labor szintjét a SRF.todo nézi)
- todo(){try{const g=GEO.ens();return g.sz.lv<1&&S.cash>=CS()[1]||g.lab.lv>0&&!SMAP.own()&&S.cash>=MAPDATA.COST}catch(e){return false}}
+ cost(){try{const g=GEO.ens(),a=g.sz.lv<1&&S.cash>=CS()[1]?CS()[1]:0,b=g.lab.lv>0&&!SMAP.own()&&S.cash>=MAPDATA.COST?MAPDATA.COST:0;return a&&b?Math.min(a,b):a||b}catch(e){return 0}},
+ todo(){return SHOP.cost()>0}
 };
 W.SHOP=SHOP;
 })(typeof window!=='undefined'?window:globalThis);

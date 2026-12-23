@@ -85,5 +85,5 @@ t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v270',()=
  const h=rd('index.html'),sw=rd('sw.js'),F=['data/lvcol.js','data/glow.js','data/grindmech.js','core/physics/glow.js','core/physics/grindmech.js','js/lvtint.js','js/glow.js','js/grindmech.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  const ix=f=>h.indexOf('src="'+f+'"');ok(ix('core/physics/guard.js')<ix('core/physics/glow.js'),'PHX a GLOWP előtt');ok(ix('data/lvcol.js')<ix('js/lvtint.js')&&ix('data/glow.js')<ix('js/glow.js')&&ix('data/grindmech.js')<ix('js/grindmech.js')&&ix('data/bridge.js')<ix('js/glow.js'),'az adat a bekötés előtt');
- ok(/VER\s*=\s*'7\.37\.1'/.test(h),'VER 7.26');ok(sw.includes("V='drillup-v270'"),'sw v251')});
+ ok(/VER\s*=\s*'7\.38'/.test(h),'VER 7.26');ok(sw.includes("V='drillup-v270'"),'sw v251')});
 };

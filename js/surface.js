@@ -13,7 +13,7 @@ const INFO={
  fu:{n:'Üzemanyag-tároló',e:'{i:fuel}',eff:l=>`üzemanyagár −${(l-1)*10}%`,ds:'Nagyobb tartály, tömeges beszerzés: olcsóbb tankolás.'},
  tr:{n:'Trafóállomás',e:'{i:bolt}',eff:l=>`generátor-fogyasztás −${(l-1)*15}%, erősebb bázisfény`,ds:'Kisebb hálózati veszteség: a generátor kevesebb üzemanyagot fogyaszt, a bázis fénye erősebb.'},
  lab:{n:'Tudományos központ',e:'{i:micro}',eff:l=>l?['','kőzet, hőmérséklet, nyomás, szilárdság','+ ásványösszetétel és sűrűség','+ teljes elemzés, távérzékelés'][l]:'még nincs felépítve',ds:'Labor, szeizmográf, szonda és térképkijelző egy helyen. Amit itt megveszel, a pult Tudomány oldalán használod.'}};
-const SRF={H:[],card:null,seen:0,
+const SRF={INFO,H:[],card:null,seen:0,
  st(){const b=S.bl=(S.bl&&typeof S.bl==='object')?S.bl:{};for(const k of['tr','ws','fu'])b[k]=cl(b[k]|0||1,1,3);b.on=(b.on&&typeof b.on==='object')?b.on:{};return b},
  lv(id){if(id==='lab'){try{return GEO.ens().lab.lv|0}catch(e){return 0}}return SRF.st()[id]},
  on(id){return !!SRF.st().on[id]},
@@ -35,7 +35,10 @@ const SRF={H:[],card:null,seen:0,
  // ---- rajz
  // van-e most teendő az épülettel: a bázison vagy, és van pénz a következő szintre (a központnál a térképkijelzőre is)
  todo(id){if(typeof base==='function'&&!base())return false;const c=SRF.cost(id);if(c>0&&S.cash>=c)return true;return id==='lab'&&!!W.SHOP&&SHOP.todo()},
- sign(x,V,id){if(!W.SIGN)return;const r=SIGN.draw(x,V,id,INFO[id].n,SRF.lv(id),SRF.todo(id));if(r)SRF.hit(id,r.x-3,r.y-3,r.w+6,r.h+6,'sign')},
+ // a mostani teendő ára (a központnál a legolcsóbb megvehető)
+ price(id){const c=SRF.cost(id);return c>0&&S.cash>=c?c:id==='lab'&&W.SHOP?SHOP.cost():0},
+ post(x,V,id){if(W.SIGN)SIGN.posts(x,V,id,SRF.lv(id))},
+ sign(x,V,id){if(!W.SIGN)return;const go=SRF.todo(id),r=SIGN.draw(x,V,id,INFO[id].n,SRF.lv(id),go,go?SRF.price(id):0);if(r){const z=Math.max(1e-6,W.LOOK&&LOOK.zo||1),m=Math.max(4,(SIGNDATA.TAP/z-r.h)/2);SRF.hit(id,r.x-4,r.y-m,r.w+8,r.h+2*m,'sign')}},
  lampPost(x,V,id,wx,night){const sx=V.SX(wx),Y0=V.Ys;if(sx<-60||sx>V.w+60)return;const lit=night&&SRF.on(id),k=1+.12*(SRF.lv('tr')-1);
   x.fillStyle='#2e3033';x.fillRect(sx-1.5,Y0-78,3,78);x.fillRect(sx-4,Y0,8,3);x.fillRect(sx-1.5,Y0-79,18,3);x.fillStyle=lit?'#fff3b0':'#8a8f93';x.fillRect(sx+10,Y0-76,10,4);
   if(lit){V.lamp(sx+15,Y0-72,190*k,.95);V.GL.push({x:sx+15,y:Y0-72,r:130*k,c:'255,225,150',i:.3});const g=x.createLinearGradient(0,Y0-72,0,Y0);g.addColorStop(0,'rgba(255,235,170,.22)');g.addColorStop(1,'rgba(255,235,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(sx+12,Y0-72);x.lineTo(sx+18,Y0-72);x.lineTo(sx+60,Y0);x.lineTo(sx-30,Y0);x.fill()}
@@ -60,14 +63,14 @@ const SRF={H:[],card:null,seen:0,
   // fényszóró a terület fölött
   x.fillStyle='#2e3033';x.fillRect(sx+18,Y0-62,2,36);x.fillRect(sx+13,Y0-64,12,3);x.fillStyle=lit?'#fff7c8':'#7d8286';x.fillRect(sx+14,Y0-62,10,3);
   if(lit){V.lamp(sx+19,Y0-58,150*k,.9);V.GL.push({x:sx+19,y:Y0-58,r:110*k,c:'255,240,190',i:.28})}
-  SRF.hit('tr',sx-6,Y0-100,112,100);SRF.sign(x,V,'tr');
+  SRF.hit('tr',sx-6,Y0-100,112,100);SRF.post(x,V,'tr');
   SRF._pole={x:tx,y:Y0-93}},
  // Tudományos központ: a szerkezetet a Pixi sütött képe adja (render/scicenter.js); itt a fények, a jelzőfény és a tábla
  lab(x,V,night){const D=W.SCCDATA,wx=26,sx=V.SX(wx),Y0=V.Ys,K=V.K||10;if(sx<-220||sx>V.w+40)return;const l=SRF.lv('lab'),lit=night&&SRF.on('lab'),k=1+.12*(SRF.lv('tr')-1);
   if(!(W.GSITE&&GSITE.drew('lab'))){if(l>=1&&W.HSLAB)HSLAB.bld(x,V,wx+D.HALL.X,wx+D.HALL.X+D.HALL.W,D.HALL.Z1,3,4,.4);SCC.c2d(x,sx,Y0,K,l,lit)}
   if(l>=1){const p=D.TOWER.PORT;if(lit){for(let i=0;i<D.ARCH.X.length;i++)V.lamp(sx+D.ARCH.X[i]*K,Y0-2.7*K,60*k,.7);V.lamp(sx+p[0]*K,Y0-p[1]*K,80*k,.8)}
    if(l>=3||W.LAB&&LAB.busy>0){const m=l>=3?D.MAST:null,bx=sx+(m?m.X:D.DOME.X)*K,by=Y0-(m?m.Z+m.H+.2:D.DOME.Z+D.DOME.R+1)*K,on=(W.SFL&&SFL.cur)||Math.floor(V.ts/600)%2;x.fillStyle=W.LAB&&LAB.busy>0?'#6bff8a':on?D.MAST.BEACON:'#6a2a20';x.beginPath();x.arc(bx,by,2.4,0,7);x.fill()}}
-  SRF.hit('lab',sx-6,Y0-(l>=1?110:50),196,l>=1?110:50);SRF.sign(x,V,'lab')},
+  SRF.hit('lab',sx-6,Y0-(l>=1?110:50),196,l>=1?110:50);SRF.post(x,V,'lab')},
  // a szintek látványa az épület részeként (a gép mögött): műhely 2. napelemek, 3. antenna; tartály 2–3. álló üzemanyag-tartályok
  lvls(x,V){const D=SIGNDATA,Y0=V.Ys,K=V.K||10,ws=SRF.lv('ws'),fu=SRF.lv('fu'),q=D.WS_SOLAR;
   if(ws>=2)for(let i=0;i<2;i++){const a=V.SX(q[0]+i*q[5]),b=Y0-q[1]*K,w=q[2]*K,h=q[3]*K,s=q[4]*K;x.fillStyle='#1f4377';x.beginPath();x.moveTo(a,b);x.lineTo(a+w,b);x.lineTo(a+w+s,b-h);x.lineTo(a+s,b-h);x.closePath();x.fill();x.strokeStyle='#5f95d8';x.lineWidth=.6;x.beginPath();x.moveTo(a+w/2,b);x.lineTo(a+w/2+s,b-h);x.moveTo(a+s/2,b-h/2);x.lineTo(a+w+s/2,b-h/2);x.stroke()}
@@ -80,7 +83,7 @@ const SRF={H:[],card:null,seen:0,
   SRF.lampPost(x,V,'lp1',9,night);SRF.lampPost(x,V,'lp2',47,night);
   SRF.trafo(x,V,night);SRF.lab(x,V,night);
   SRF.lvls(x,V);
-  SRF.sign(x,V,'ws');SRF.sign(x,V,'fu');
+  SRF.post(x,V,'ws');SRF.post(x,V,'fu');
   // légvezeték: trafó -> lámpák, labor
   if(SRF._pole){const p=SRF._pole,lb=SRF.lv('lab')>=1,pts=[V.SX(9)+16,lb?V.SX(26+SCCDATA.HALL.X):V.SX(47)+16];x.strokeStyle='rgba(20,20,22,.8)';x.lineWidth=1;for(const q of pts){const ex=q,ey=lb&&q===pts[1]?Y0-SCCDATA.HALL.Z1*10-4:Y0-76;x.beginPath();x.moveTo(p.x,p.y+2);x.quadraticCurveTo((p.x+ex)/2,Math.max(p.y,ey)+10,ex,ey);x.stroke()}}SRF._pole=null}
 };
@@ -89,6 +92,7 @@ SRF.front=function(V){const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;
   const wsx=V.SX(-46),tx=V.SX(-21),lp=V.SX(-13);
   if(wsx<V.w+40&&wsx+240>-40){SRF.hit('lp0',lp-8,Y0-82,34,82);SRF.hit('fu',tx,Y0-36,60,36);SRF.hit('ws',wsx,Y0-112,226,112);
  }
+ for(let i=0;i<4;i++)SRF.sign(x,V,SRF.ids[i]);
 };
 SRF.ids=['ws','fu','tr','lab','lp0','lp1','lp2'];
 SRF.all=()=>{const o=SRF.st().on,any=SRF.ids.some(k=>o[k]),v=any?0:1;for(const k of SRF.ids)o[k]=v;try{beep(v?880:520,.06,.05,'square')}catch(e){}toast(v?'{i:bulb} Minden világítás be':'{i:moon} Minden világítás ki');try{save()}catch(e){}};

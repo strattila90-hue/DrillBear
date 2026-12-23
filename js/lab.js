@@ -19,7 +19,7 @@ const LAB={busy:0,t:0,SAMPLE,COST,
   L.last=s;L.n++;LAB.busy=1.4;LAB.t=0;msg('{i:micro} Mintavétel: '+l[0]+' ('+nf(S.depth)+' m).',1);if(tab===1)view()},
  buy(){const g=GEO.ens(),l=g.lab.lv;if(l>=3)return;if(W.FREEZE&&FREEZE.SURF)return toast(FREEZE.TXT.LOCK);if(!base())return toast('Csak a bázison.');if(!GEO.pay(COST[l+1]))return toast('Nincs elég pénz.');g.lab.lv=l+1;msg('{i:micro} Geológiai labor '+g.lab.lv+'. szint.');view()},
  // mintakép: szemcsés textúra az ásványok arányában
- paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){x.fillStyle='#5c6a7a';x.font='11px "IBM Plex Sans",system-ui,sans-serif';x.textAlign='center';x.fillText('Nincs minta',w/2,h/2);x.textAlign='left';return}
+ paintSample(x,w,h,s,scan){x.fillStyle='#0b0f14';x.fillRect(0,0,w,h);if(!s){/* üres mintatartó: szaggatott kör (a szöveges jelzés mellette van) */x.strokeStyle='#33404e';x.lineWidth=1.5;x.setLineDash([4,4]);x.beginPath();x.arc(w/2,h/2,Math.max(4,Math.min(w,h)*.3),0,Math.PI*2);x.stroke();x.setLineDash([]);return}
   const r=GEO.rng(s.seed),l=LY[s.li]||LY[0],mins=s.comp||l[5].filter(c=>c[1]>0).map(c=>({n:c[0],p:100/l[5].length}));let tot=0;const wt=mins.map(m=>Math.max(.6,Math.sqrt(m.p)));wt.forEach(v=>tot+=v);
   x.fillStyle=l[4];x.globalAlpha=.55;x.fillRect(0,0,w,h);x.globalAlpha=1;
   for(let i=0;i<150;i++){let u=r()*tot,k=0;while(k<wt.length-1&&u>wt[k]){u-=wt[k];k++}const cx=r()*w,cy=r()*h,rx=3+r()*12,ry=3+r()*10,a=r()*3.14;x.fillStyle=col(mins[k].n,r()>.5);x.beginPath();x.ellipse(cx,cy,rx,ry,a,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1;x.stroke()}

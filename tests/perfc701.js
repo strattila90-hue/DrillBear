@@ -33,5 +33,5 @@ t('PF.show: a #perfC a #stage-be kerül (fps + debug-szöveg egy oszlopban); dep
 t('CSS: a sarok a lebegő gombsor fölött, érintést nem fog, mozis módban rejtve; a régi jobb felső fixed #fpsB szabály megszűnt',()=>{const c=require('./css').legacy();
  ok(/#perfC\{[^}]*position:absolute;[^}]*bottom:calc\(var\(--hb,0px\) \+ 80px\)[^}]*pointer-events:none/.test(c),'#perfC');ok(/body\.cin #perfC\{display:none!important\}/.test(c));
  ok(!/#fpsB\{display:none;position:fixed;right:8px/.test(c),'nincs régi fixed fpsB');ok(/#perfC\.fx\{position:fixed/.test(c));
- const u=rd('js/drillui.js').match(/#stage #tlB\{[^}]*\}/);ok(u&&/bottom:calc\(var\(--hb,0px\) \+ 34px\)/.test(u[0])&&/height:38px/.test(u[0]),'a gombsor helye változatlan (34 px + 38 px < 80 px)')});
+ const u=rd('js/drillui.js').match(/#stage #tlB\{position[^}]*\}/);ok(u&&/bottom:calc\(var\(--hb,0px\) \+ 34px\)/.test(u[0])&&/height:38px/.test(u[0]),'a gombsor helye változatlan (34 px + 38 px < 80 px)')});
 };

@@ -1,0 +1,131 @@
+/* DrillBear – v7.38: a kezelőpanel (pult) kinézete. Réteg: screens. A lapot, a rekeszeket, a csavarokat és a névtáblákat a
+   render/dashplate.js rajzolja a .cdPl vászonra; itt a rajta ülő üvegkijelzők, gombok és kapcsolók vannak.
+   --tx-brs / --tx-stl: kopott sárgaréz és acél felület (js/dashplate.js készíti egyszer). Az elrendezés alapja: js/drillui.js. */
+@layer screens{
+.cdk{--glass:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 38%,transparent 39%),radial-gradient(120% 90% at 50% 0%,#1d2a22,#0a100c 75%);
+ --glass-sh:inset 0 3px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 rgba(255,232,190,.28),0 -1px 0 rgba(0,0,0,.6)}
+.cdk .cdPl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.cdk .hbRow{overflow-x:clip}
+/* a megrajzolt lapon a csoportoknak nincs saját kerete, a cím a rézlapra kerül */
+.cdk.cdp .cGrp,.cdk.cdp .joy.kpad{background:none;border-color:transparent!important;box-shadow:none}
+.cdk .cGrp{padding:9px 6px 5px}
+.cdk .hbSide{gap:8px!important}
+.cdk .cH{top:-7px;left:14px;padding:0;border-radius:0;font:700 var(--text-2xs)/14px var(--font-display);letter-spacing:.08em;background:none;color:#2a1804;text-shadow:0 1px 0 rgba(255,240,200,.55)}
+.cdk:not(.cdp) .cH{color:var(--c-copper-300);text-shadow:none;background:var(--c-iron-900)}
+
+/* ---- műszerfal ---- */
+.cdk .c-ins{padding:9px 6px 6px;gap:5px}
+.cdk .cTg.du-btn{position:relative;top:auto;right:auto;order:9;flex:0 0 28px;width:28px;min-width:28px;height:auto;align-self:stretch;border-radius:7px;color:#ffe2a4;border:1px solid #120b04;
+ background:linear-gradient(180deg,rgba(255,240,205,.2),rgba(0,0,0,.35)),var(--tx-stl,none);box-shadow:inset 0 1px 0 rgba(255,240,205,.5),inset 0 -2px 3px rgba(0,0,0,.5),0 3px 0 #0d0905,0 4px 6px rgba(0,0,0,.7)}
+.cdk .cTg.du-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 1px 0 #0d0905}
+.cdk .cTg::after{inset:-8px -8px}
+.cdk .c-ins.mini{padding:9px 6px 6px;gap:4px}
+.cdk .c-ins.mini .dGr{gap:4px;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.cdk .c-ins.mini .cTg.du-btn{flex:0 0 32px;width:32px;min-width:32px;height:36px}
+/* összecsukva: négy üvegablak, fent a név és a lámpa, alatta az érték */
+.cdk .c-ins.mini .dIv{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:14px 1fr;align-items:center;column-gap:4px;height:36px;padding:2px 5px 2px;border:0;border-radius:6px;background:var(--glass);box-shadow:var(--glass-sh)}
+.cdk .c-ins.mini .dIv i{grid-area:1/1;width:8px;height:8px}
+.cdk .c-ins.mini .dIv small{grid-area:1/2;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:start;font:600 var(--text-2xs)/14px var(--font-body);letter-spacing:-.02em;color:#c3ad84}
+.cdk .c-ins.mini .dIv span{grid-area:2/1/3/3;min-width:0;text-align:center;font:700 14px/18px var(--font-mono);letter-spacing:-.05em;color:#f6ecd2;text-shadow:0 0 6px rgba(255,214,140,.35)}
+.cdk .c-ins.mini .dIv .dIvT{display:inline}.cdk .c-ins.mini .dIv .dIvI{display:none}
+.cdk .c-ins.mini .dIv.s1{background:var(--glass);box-shadow:var(--glass-sh),inset 0 0 0 1.5px #d9992c}
+.cdk .c-ins.mini .dIv.s2{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 39%),#3a0a05;box-shadow:var(--glass-sh),inset 0 0 0 1.5px #ff4a36}
+.cdk .c-ins.mini.bcA .dCw{height:36px}
+.cdk .dOd canvas,.cdk .dBc canvas,.cdk .dIn canvas.dG{box-shadow:0 3px 5px rgba(0,0,0,.75)}
+
+/* ---- iránygombok: kopott, öntött sárgaréz billentyűk a rekeszben ---- */
+.cdk .joy.kpad{gap:7px 6px;padding:8px 7px 11px}
+.cdk .joy.kpad .kpB{gap:0;border:1px solid #1a0f05;border-radius:9px;color:#2c1a05;
+ background:radial-gradient(70% 58% at 50% 44%,rgba(255,240,196,.5),rgba(255,226,160,.12) 58%,transparent 76%),
+  radial-gradient(130% 120% at 50% 50%,transparent 62%,rgba(34,18,4,.62) 100%),linear-gradient(180deg,rgba(255,238,190,.22),rgba(70,38,8,.3)),var(--tx-brs,linear-gradient(#cf9b45,#94631f));
+ box-shadow:0 5px 0 #4a2d0e,0 5px 0 1px #150b03,0 9px 9px rgba(0,0,0,.75),inset 0 1.5px 0 rgba(255,246,214,.8),inset 1.5px 0 0 rgba(255,240,200,.3),inset 0 -2px 3px rgba(60,32,6,.65),inset -1.5px 0 0 rgba(60,32,6,.4)}
+.cdk .joy.kpad .kpB[data-d="D"]{background-position:0 0,0 0,0 0,-70px -96px}
+.cdk .joy.kpad .kpB[data-d="L"]{background-position:0 0,0 0,0 0,-130px -40px}
+.cdk .joy.kpad .kpB[data-d="R"]{background-position:0 0,0 0,0 0,-28px -140px}
+.cdk .joy.kpad .kpB b{display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,244,206,.75))}
+.cdk .joy.kpad .kpB b .icn{width:26px;height:26px;stroke-width:3}
+.cdk .joy.kpad .kpB span{max-width:100%;font:700 13px/1.1 var(--font-display);letter-spacing:0;opacity:1;text-shadow:0 1px 0 rgba(255,244,206,.7)}
+.cdk .joy.kpad .kpB.dn{transform:translateY(5px);box-shadow:0 0 0 1px #150b03,0 1px 2px rgba(0,0,0,.6),inset 0 3px 6px rgba(48,26,6,.75),inset 0 -1px 0 rgba(255,240,200,.35)}
+.cdk .joy.kpad .kpB.on{color:#07240a;background:radial-gradient(70% 58% at 50% 44%,rgba(230,255,214,.7),rgba(150,240,120,.3) 58%,transparent 76%),radial-gradient(130% 120% at 50% 50%,transparent 60%,rgba(6,40,8,.6) 100%),linear-gradient(180deg,rgba(96,214,74,.72),rgba(28,120,28,.8)),var(--tx-brs,#4fb040);
+ box-shadow:0 5px 0 #17430f,0 5px 0 1px #061604,0 0 14px rgba(124,255,106,.5),inset 0 1.5px 0 rgba(238,255,228,.85),inset 0 -2px 3px rgba(10,60,8,.6)}
+.cdk .joy.kpad .kpB.on.dn{transform:translateY(5px);box-shadow:0 0 0 1px #061604,0 0 14px rgba(124,255,106,.5),inset 0 3px 6px rgba(10,60,8,.7)}
+
+/* ---- FÚRÁS: két üvegablak ---- */
+.cdk .c-drl{display:flex;flex-flow:column nowrap;align-items:stretch;gap:4px}
+.cdk .c-drl>.dDr,.cdk .c-drl>.dWb{flex:1 1 auto;box-sizing:border-box;border:0;border-radius:6px;background:var(--glass);box-shadow:var(--glass-sh);padding:2px 6px}
+.cdk .dDr{display:flex;flex-flow:row wrap;align-items:center;align-content:space-evenly;gap:1px 6px;white-space:nowrap}
+.cdk .dDr>.dRp{flex:1 1 auto;justify-content:center;align-items:baseline;gap:5px;padding:0;border:0;background:none;font:600 var(--text-2xs)/15px var(--font-body);color:#a9d79a}
+.cdk .dRp small,.cdk .dWb small{font:600 var(--text-2xs)/15px var(--font-body);letter-spacing:0;color:#b9a47c}
+.cdk .dRp b,.cdk .dWb b{font:700 15px/15px var(--font-mono);color:#d9f7c4;text-shadow:0 0 7px rgba(150,255,120,.45)}
+.cdk .dRp.ov b{color:#ff8a6a;text-shadow:0 0 7px rgba(255,110,70,.5)}
+.cdk .dDr>.dLd{flex:1 1 100%;gap:6px}
+.cdk .dLb,.cdk .dWbG{height:9px;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(0,0,0,.8) 7px 9px),#152019;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,232,190,.14);overflow:hidden}
+.cdk .dLb i,.cdk .dWbG i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(180deg,#b6f59a,#3f9f3d)}
+.cdk .dLb i.s1{background:linear-gradient(180deg,#ffd98a,#c98418)}.cdk .dLb i.s2{background:linear-gradient(180deg,#ff9f86,#c0301a)}
+.cdk .dLb i,.cdk .dWbG i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.cdk #dLv{min-width:34px;font:700 14px/14px var(--font-mono);color:#f6ecd2}
+/* WOB: név és kN egy sorban; alatta az AUTO / KÉZI kapcsoló, mellette sáv (AUTO) vagy csúszka (kézi) */
+.cdk .c-drl>.dWb{display:flex;flex-flow:row wrap;align-items:center;align-content:space-evenly;gap:1px 6px;white-space:nowrap}
+.cdk .dWb .dWbK{flex:1 1 60%;display:inline-flex;align-items:baseline;justify-content:flex-end;gap:4px}
+.cdk .dWb b{min-width:0}
+.cdk .dWb #dWbM{padding:0 6px;border:1px solid #120b04;border-radius:4px;font-weight:700;color:#ffd98a;background:linear-gradient(180deg,rgba(255,240,205,.16),rgba(0,0,0,.4)),var(--tx-stl,#4a4438);box-shadow:inset 0 1px 0 rgba(255,240,205,.4),0 2px 0 #0a0603}
+.cdk .dWb.au #dWbM{color:#a5f59a;border-color:#120b04}
+.cdk .dWb>.dWbG{flex:1 1 30px;display:none}.cdk .dWb.au>.dWbG{display:block}
+.cdk .dWb>input{flex:1 1 30px;min-width:0;width:30px;min-height:0;height:36px;margin:0;margin-block:-14px;accent-color:#d6a548}
+.cdk .dWb>.dWbS{flex:1 1 100%}.cdk .dWb.au>.dWbS,.cdk .dWb.au>input{display:none}
+.cdk .c-drl>.dWb.ov{box-shadow:var(--glass-sh),inset 0 0 0 1.5px #ff4a36}
+.cdk .dWb.ov b{color:#ff8a6a;text-shadow:0 0 7px rgba(255,110,70,.5)}.cdk .dWb.lo b{color:#ffd98a;text-shadow:none}
+
+/* ---- SZONDA: a rekeszt kitöltő nyomógomb ---- */
+.cdk .hbFn.cOps{align-items:stretch;padding:9px 6px 8px}
+.cdk .cOps>.cH{left:0;right:0;width:max-content;margin-inline:auto}
+.cdk .cOps>div{display:flex}
+.cdk .cOps .pb{position:relative;gap:3px;border:1px solid #120b04;color:#ffe7b4;
+ background:radial-gradient(80% 60% at 50% 40%,rgba(255,240,205,.2),transparent 70%),linear-gradient(180deg,rgba(255,240,205,.16),rgba(0,0,0,.4)),var(--tx-stl,#4a4438);
+ box-shadow:inset 0 1.5px 0 rgba(255,240,205,.5),inset 0 -2px 3px rgba(0,0,0,.6),0 4px 0 #0d0905,0 7px 8px rgba(0,0,0,.7)}
+.cdk .cOps .pb:active{transform:translateY(3px);box-shadow:inset 0 3px 6px rgba(0,0,0,.75),0 1px 0 #0d0905}
+.cdk .cOps .pb b{display:flex;font-size:26px}.cdk .cOps .pb .icn{width:26px;height:26px}
+.cdk .cOps .pb u{position:static;min-width:26px;height:20px;border-radius:5px;border:0;text-align:center;text-decoration:none;font:700 14px/20px var(--font-mono);color:#bff5a6;background:#0a100c;box-shadow:var(--glass-sh)}
+.cdk .cOps .pb.dim{opacity:1;filter:saturate(.5) brightness(.8)}
+
+/* ---- ENERGIA ---- */
+.cdk .c-en{padding:9px 6px 8px}
+.cdk .enR{gap:5px;height:calc(var(--eh,54px) + 2px)}
+.cdk .enR .tb.sw{border-color:#120b04!important;background:radial-gradient(80% 60% at 50% 45%,rgba(255,240,205,.14),transparent 72%),radial-gradient(130% 120% at 50% 50%,transparent 58%,rgba(14,8,3,.6) 100%),linear-gradient(180deg,rgba(255,240,205,.14),rgba(0,0,0,.36)),var(--tx-stl,#4a4438);
+ box-shadow:inset 0 1.5px 0 rgba(255,240,205,.42),inset 0 -2px 3px rgba(0,0,0,.6),0 3px 0 #0d0905,0 6px 7px rgba(0,0,0,.65)}
+.cdk .enR #swG{background-position:0 0,0 0,0 0,-90px -60px}
+.cdk .enR .tb.sw .rkL{font:700 var(--text-2xs)/11px var(--font-display);opacity:1;color:#f0d9a6}
+/* fekvő billenő: a bal fele I (be), a jobb fele O (ki); a benyomott oldal árnyékban */
+.cdk .enR .tb.sw .rkP{width:auto;align-self:stretch;margin:0 1px;padding:2px;border-radius:5px;background:#060504;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,232,190,.3)}
+.cdk .enR .tb.sw .rkK{flex-direction:row;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.35)),#36312a;transform:perspective(90px) rotateY(16deg);box-shadow:none}
+.cdk .enR .tb.sw.run .rkK,.cdk .enR .tb.sw.start .rkK,.cdk .enR .tb.sw.bad .rkK{transform:perspective(90px) rotateY(-16deg);box-shadow:none}
+.cdk .enR .tb.sw .rkP i.rkT,.cdk .enR .tb.sw .rkP i.rkB{font:700 13px/1 var(--font-mono)}
+.cdk .enR .tb.sw .rkV{font:700 13px/13px var(--font-mono);letter-spacing:-.04em}
+.cdk .dTk b{font:700 var(--text-2xs)/13px var(--font-mono);letter-spacing:-.05em}
+.cdk .dTk b .icn{display:none}
+.cdk .dTk canvas{filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+/* hidraulika: üvegablak hőfokkal */
+.cdk .hydSlot{flex:0 0 42px}
+.cdk #hydM{flex:1 1 auto;justify-content:space-evenly;gap:0;width:100%;min-width:0;padding:2px 5px;border:0;border-radius:6px;opacity:1;background:var(--glass);box-shadow:var(--glass-sh);font:700 13px/15px var(--font-mono);letter-spacing:-.04em;color:#d9f7c4}
+.cdk #hydM b{font:600 var(--text-2xs)/13px var(--font-body);letter-spacing:0;color:#b9a47c}
+.cdk #hydM .hzB{width:100%;height:9px;border-radius:3px;background:#152019;box-shadow:inset 0 1px 3px #000}
+.cdk #hydM.wa{color:#ffd27a;box-shadow:var(--glass-sh),inset 0 0 0 1.5px #d9992c}.cdk #hydM.cr{color:#ff9a86;box-shadow:var(--glass-sh),inset 0 0 0 1.5px #ff4a36}
+
+/* ---- FÉK: tolókar ---- */
+.cdk .c-brk{width:58px;padding:8px 7px 7px}
+.cdk .bkV .bkT{display:flex;align-items:center;justify-content:center;gap:2px;font:700 var(--text-2xs)/13px var(--font-display);letter-spacing:0;color:#f0d9a6}
+/* a fék jelzőlámpája a rekesz peremén ül, a felirat a teljes szélességet kapja */
+.cdk .bkV .bkT .led,.cdk .bkV .bkT i{position:absolute;left:50%;top:-4px;margin:0 0 0 -5px;width:8px;height:8px;border:1.5px solid #1a0f05;border-radius:50%;box-shadow:0 0 0 1px rgba(255,232,190,.4)}
+.cdk .bkV .bkS{font:700 13px/14px var(--font-mono);letter-spacing:-.04em}
+.cdk .bkV .bkR{width:34px;border-radius:7px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 25% 75%,rgba(0,0,0,.5)),radial-gradient(60% 24% at 30% 80%,rgba(20,12,4,.75),transparent),radial-gradient(50% 20% at 74% 26%,rgba(20,12,4,.6),transparent),repeating-linear-gradient(135deg,#c98a1c 0 6px,#1a1208 6px 12px);box-shadow:inset 0 3px 6px rgba(0,0,0,.85),inset 0 0 0 1.5px #0a0603,0 1px 0 rgba(255,232,190,.3)}
+.cdk .bkV .bkH{left:-7px;right:-7px;height:24px;margin-bottom:-2px;border:1px solid #14100b;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 40%,rgba(0,0,0,.45) 56%,rgba(255,255,255,.28)),var(--tx-stl,#8c8c8c);box-shadow:0 5px 7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.85)}
+.cdk .bkV .bkH::before{top:9px}.cdk .bkV .bkH::after{bottom:8px}
+@media (max-width:430px){.cdk .enR .tb.sw .led{display:none}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}}
+@media (max-width:380px){.cdk{--jw:82px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{font-size:12px;letter-spacing:-.02em}.cdk .c-brk{width:52px;padding-left:5px;padding-right:5px}.cdk .cGrp,.cdk .c-ins,.cdk .c-ins.mini{padding-left:5px;padding-right:5px}.cdk .enR{gap:4px}.cdk .hydSlot{flex-basis:38px}.cdk .enR .dTk{flex-basis:38px}.cdk .cOps{min-width:54px}
+ .cdk .hbR1:has(>.cOps) .dRp small:first-child{display:none}.cdk .dDr,.cdk .c-drl>.dWb{column-gap:4px}}
+@media (max-width:340px){.cdk{--jw:68px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{display:none}.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .joy.kpad{padding-inline:4px;gap:7px 4px}.cdk .hydSlot{flex-basis:34px}.cdk .enR .dTk{flex-basis:32px}.cdk .enR{gap:3px}.cdk .cOps{min-width:44px}.cdk .enR .tb.sw .rkL{font-size:11px;letter-spacing:-.07em}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}.cdk .cH{letter-spacing:0;left:10px}}
+@media (min-width:720px){.cdk .cTg.du-btn{display:none}}
+/* táblagép és asztali nézet: a számlálók egymás mellett, alattuk a két nagy óra – kitöltik a rekeszt */
+@media (min-width:720px){.cdk{--gh:104px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dCt{flex:1 1 100%}.cdk .c-ins .dCw{flex-direction:row;gap:8px;height:58px}.cdk .c-ins .dCw>*{flex:1 1 0;min-width:0}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
+@media (min-width:720px) and (max-width:1023px){#v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
+}

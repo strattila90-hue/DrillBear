@@ -83,6 +83,7 @@ html.cdkon #nv button .ok{top:3px!important}
  #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
  html.cdkon #hd{font-size:14px!important}
 }
+@media (max-width:340px){#top #dSt .dA{display:none}html.cdkon #hd{font-size:13px!important}}
 /* felső sáv: sötét acél, sárgaréz alsó él, halvány fénycsík */
 :root[data-theme="hd2d"] #top{background:linear-gradient(#231a10,#140f09);border-bottom:2px solid var(--hd-brass-d);box-shadow:inset 0 -1px 0 rgba(244,217,146,.16),0 3px 10px rgba(0,0,0,.65)}
 :root[data-theme="hd2d"] #top .brand{color:var(--hd-brass-l)}

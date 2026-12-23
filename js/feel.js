@@ -24,7 +24,11 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
   if(on&&t===FEEL.cur){if(Date.now()-FEEL.st<6000)FEEL.arm(t);return}/* ismételt azonos szöveg legfeljebb 6 s-ig hosszabbít */
   if(on&&Date.now()-FEEL.st<1200){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
   FEEL.show(t)},
- show(t){const e=document.getElementById('toast');if(!e)return;if(FEEL.qt){clearTimeout(FEEL.qt);FEEL.qt=0;if(FEEL.q.length){FEEL.q.push(t);t=FEEL.q.shift()}}FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t)},
+ // ha a szöveg nem fér ki egy sorba, végiggördül (nem vág le belőle); a kijelzés ideje a hosszával nő
+ RUN:{WAIT_MS:60,MIN:3,PX_MS:16,ADD_MS:2600},
+ run(e,t){const R=FEEL.RUN;clearTimeout(FEEL.rn);e.classList.remove('tlong');FEEL.rn=setTimeout(()=>{if(FEEL.cur!==t||!e.style||!e.style.setProperty)return;const d=e.scrollWidth-e.clientWidth;if(!(d>=R.MIN)||(W.NAT&&NAT.reduced&&NAT.reduced()))return;
+  const ms=R.ADD_MS+d*R.PX_MS;e.style.setProperty('--td',-(d+2)+'px');e.style.setProperty('--tt',ms+'ms');e.classList.add('tlong');clearTimeout(FEEL.tt);FEEL.tt=setTimeout(FEEL.hide,ms)},R.WAIT_MS)},
+ show(t){const e=document.getElementById('toast');if(!e)return;if(FEEL.qt){clearTimeout(FEEL.qt);FEEL.qt=0;if(FEEL.q.length){FEEL.q.push(t);t=FEEL.q.shift()}}FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t);FEEL.run(e,t)},
  arm(t){clearTimeout(FEEL.tt);const ms=Math.max(2400,Math.min(6000,1600+t.length*42));FEEL.tt=setTimeout(FEEL.hide,ms)},
  hide(){const e=document.getElementById('toast');if(!e)return;e.classList.remove('tshow');e.setAttribute('aria-hidden','true');FEEL.cur='';clearTimeout(FEEL.tt);
   if(FEEL.q.length&&!FEEL.qt){FEEL.qt=setTimeout(()=>{FEEL.qt=0;const n=FEEL.q.shift();if(n!=null)FEEL.show(n)},260)}},/* a sorban álló időzítő külön mezőben: egy közben érkező üzenet nem törli */

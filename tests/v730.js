@@ -55,5 +55,5 @@ t('zuhanás: „Halálos zuhanás” csak teljesen KI zuhanófékkel; a fék kar
  const g=boot(),W_=g.sb.WRN,N=g.sb.NET,B=g.sb.BK;N.falling=true;N.vz=500;B.setLv(0);ok(W_.fall()&&W_.fall().dead,'KI: figyelmeztet');B.setLv(.5);eq(W_.fall(),null,'részben húzva: nincs');B.setLv(1);eq(W_.fall(),null,'BE: nincs');B.setLv(0);N.falling=false;N.vz=0;
  ok(/<span class="bkT"><i class="bkL" aria-hidden="true"><\/i>\$\{BK\.lng\(\)\?'BRAKE':'FÉK'\}<\/span>/.test(rd('js/tunnels.js')),'LED a karon');const css=rd('ui/screens.css');
  ok(/\.bkV \.bkL\{[^}]*background:var\(--c-redcopper-800\)/.test(css)&&/\.bkV\.bkp \.bkL\{background:var\(--warn\)/.test(css)&&/\.bkV\.bkon \.bkL\{background:var\(--ok\)/.test(css),'három állapot');ok(!/\.bkL\{[^}]*animation/.test(css),'nem villog')});
-t('verzió: VER 7.30, drillup-v270',()=>{ok(/VER='7\.37\.1'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v270'"))});
+t('verzió: VER 7.30, drillup-v270',()=>{ok(/VER='7\.38'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v270'"))});
 };

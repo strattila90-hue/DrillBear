@@ -155,7 +155,7 @@ t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back
  const ix=rd('index.html'),sw=rd('sw.js'),F=['data/blade.js','core/terrain/cutprof.js','core/physics/blade.js','js/blade.js'];
  ok(ix.includes('<script src="core/physics/paddle.js"></script><script src="data/blade.js"></script><script src="core/terrain/cutprof.js"></script><script src="core/physics/blade.js"></script><script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'),'v7.27: a csukló fájljai a lemezkar előtt');
  for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _lk=window.LK?LK.pose():null,_ah=_lk')&&ix.includes('if(_lk){const fY=Math.cos(yaw)>=0?1:-1;let tA=fY===faceT?angT:angT+Math.PI;'));
- ok(/VER='7\.37\.1'/.test(ix));ok(sw.includes("V='drillup-v270'"));ok(g.sb.MODS.includes('lk'))});
+ ok(/VER='7\.38'/.test(ix));ok(sw.includes("V='drillup-v270'"));ok(g.sb.MODS.includes('lk'))});
 group('Z142) v7.26.1 lemezkar – javítás: egyetlen tájolás-forrás (nincs kilengés), nincs szabadesés a lépcsős íven, holtpont-mentes marás, láncfűrész-penge rajz');
 // vízszintes járatból fordul (a = a menetirány, b = az új irány); a forduló végéig figyeli a zuhanást, a megszakítást, a pályától való távolságot és a tájolást
 function hturn(a,b,d){const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;
