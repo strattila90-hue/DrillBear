@@ -868,6 +868,7 @@ require('./sci733')({group,t,eq,near,ok,boot});require('./v738')({group,t,eq,nea
 require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});require('./v743')({group,t,eq,near,ok,boot});require('./v745')({group,t,eq,near,ok,boot});require('./v746')({group,t,eq,near,ok,boot});require('./depth747')({group,t,eq,near,ok,boot});require('./v748')({group,t,eq,near,ok,boot});
 require('./wreck')({group,t,eq,near,ok,boot});
 require('./v749')({group,t,eq,near,ok,boot});
+require('./v750')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});

@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.50 – összeroppanás
+- **A kőzet összeroppanthatja a gépet:** 80%-os terhelés fölött recseg a szerkezet, 95%-tól horpad a héj, 101%-tól 5 másodperced van felfelé indulni. 120%-nál azonnal összeroppan.
+- **A horpadás megmarad:** a kemény becsapódás és a túlterhelés a felszíni javításig gyengíti a héjat. Távollét alatt a gép időben megáll, és megvár.
+
 ## v7.49 – pajzs-hőkamera
 - **Pajzs-hőkamera:** a felső sávban egy kis, öt elemre bontott gép látszik. Koppintásra letapogatott keresztmetszet nyílik a négy pajzsréteggel, elemenként a hőterheléssel és a hőtűréssel, és a szerkezet terhelésével.
 - **Fékautomata a pulton:** az AUTO gomb közvetlenül a fékkar fölött van; pirosan ki van kapcsolva.

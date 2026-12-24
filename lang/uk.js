@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} Машина вибухнула – зносилася бурова головка",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"Бурова головка повністю зносилася{0}, реактор вийшов з-під контролю, а двигун не зупинили вчасно.",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"Щойно почнеться відлік, негайно зупини двигун. Готовими тунелями машина ще доїде додому.",
-"Above 75% wear head home and replace or repair the drill bit.":"Якщо знос понад 75%, повертайся додому й заміни або відремонтуй бурову головку."
+"Above 75% wear head home and replace or repair the drill bit.":"Якщо знос понад 75%, повертайся додому й заміни або відремонтуй бурову головку.",
+"The rock pressure crushed the weakened machine.":"Тиск породи розчавив ослаблену машину.",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} Корпус не витримує – МАШИНУ РОЗЧАВЛЮЄ!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} Тиск упав нижче межі, машину врятовано. Вм’ятини лишилися: відремонтуй їх у майстерні.",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} Машина зупинилася: більшої глибини конструкція не витримає.",
+"THE HULL IS GIVING WAY":"КОРПУС НЕ ВИТРИМУЄ",
+"ESCAPE UPWARDS":"ТІКАТИ ВГОРУ",
+"Structural load: {0}%. The countdown is paused while you escape.":"Навантаження на корпус: {0}%. Під час втечі відлік стоїть.",
+"Structural load: {0}%. Head up or the machine will be crushed!":"Навантаження на корпус: {0}%. Рухайся вгору, інакше машину розчавить!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} КОРПУС ПРОГИНАЄТЬСЯ – навантаження {0}%! Піднімись вище: торкнись тут ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} Конструкція тріщить – навантаження {0}%. Не йди глибше! Додому: торкнись тут ({i:home})",
+"The machine was crushed":"Машину розчавило",
+"· dents {0}%":"· вм’ятини {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"Тиск породи{0} перевищив те, що витримувала ослаблена конструкція, і машину розчавило.",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"Тиск породи був {0}, а конструкція витримувала лише {1} (навантаження: {2}%).",
+"The armor was at only {0}%, so it could take less.":"Броня мала лише {0}%, тому витримувала менше.",
+"Dents in the hull weakened the structure by another {0}%.":"Вм’ятини корпусу ослабили конструкцію ще на {0}%.",
+"The rock was hotter than the heat limit, so the hull softened.":"Порода була гарячіша за теплову межу, і корпус розм’як.",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Торкнись маленької машини вгорі: навантаження на корпус понад 80% небезпечне, тоді повертайся.",
+"A stronger armor ({0}) withstands higher pressure.":"Міцніша броня ({0}) витримує більший тиск."
 };
 })(typeof window!=='undefined'?window:globalThis);

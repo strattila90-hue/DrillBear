@@ -9,11 +9,11 @@ const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a);
 const DUR={jet:1.8,end:6.2},TOMB_X=-50.5,HULL_PCT_R=13; // v5.96: a % jobb széle a bezáró x (r=9) előtt
 const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
  st(){const d=S.dm=(S.dm&&typeof S.dm==='object')?S.dm:{};d.t=d.t?1:0;d.c=d.c?1:0;d.m=cl(+d.m||0,0,1);return d},
- dent(){return cl((100-(S.hp==null?100:S.hp))/100,0,1)},
+ dent(){return cl((100-(S.hp==null?100:S.hp))/100+(W.CRH?CRH.dent():0),0,1)},
  trk(){return !!DMG.st().t},
  spd(){return DMG.trk()?.22:1},                 // leesett lánccal csak vánszorog (vízszintesen)
  busy(){return !!DMG.B},
- gone(){return !!DMG.B&&DMG.B.t>=DUR.jet},
+ gone(){return !!DMG.B&&DMG.B.t>=(DMG.B.kind==='crush'?WRECK.CR_PRE_S:DUR.jet)},
  // a hőterhelés (1 = a páncél határa)
  heatR(){try{const c=calc(),h=H[S.u.h];return S.depth>0?Math.max(c.Tm/h[1],c.P/h[2]):0}catch(e){return 0}},
  // ---- részecskék a gép saját (méteres) koordináta-rendszerében
@@ -77,12 +77,12 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
  explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}try{if(W.DLOG){const k=info&&info.k;DLOG.lost(why||'A páncél elvesztette a védőképességét.',S.depth,k==='impact'||k==='heat'||k==='lava'||k==='fuel'?k:'other',info&&info.v,info&&info.tol)}}catch(e){}/* v7.15: a robbanás oka a diagnosztikai naplóba */const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
-  DMG.B={t:0,x:S.x,d:S.depth,f:(typeof hf!=='undefined'&&hf<0)?-1:1,deb:[],puf:[],sp:[],jets:[[R(-9,-3),-1.5,-1.57+R(-.5,.5)],[R(-10,-4),1.4,1.57+R(-.5,.5)],[-.4,R(-.7,.7),R(-.4,.4)]],blast:0};
-  S.hp=0;/* v7.46: a páncél nem lehet negatív */S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg('{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
+  DMG.B={t:0,kind:info&&info.k==='crush'?'crush':'',x:S.x,d:S.depth,f:(typeof hf!=='undefined'&&hf<0)?-1:1,deb:[],puf:[],sp:[],jets:[[R(-9,-3),-1.5,-1.57+R(-.5,.5)],[R(-10,-4),1.4,1.57+R(-.5,.5)],[-.4,R(-.7,.7),R(-.4,.4)]],blast:0};
+  S.hp=0;/* v7.46: a páncél nem lehet negatív */S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg(DMG.B.kind?CRH.TX.go:'{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
  snd(){try{if(!AC||!S.set.vol)return;const t=AC.currentTime,v=S.set.vol/100,len=2.4,b=AC.createBuffer(1,AC.sampleRate*len|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2.2);
   const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(90,t+len);const g=AC.createGain();g.gain.value=.9*v;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
   const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(24,t+1.2);og.gain.setValueAtTime(.8*v,t);og.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+1.4)}catch(e){}},
- boom(dt){const B=DMG.B,pt=B.t;B.t+=dt;S.st='idle';S.mode='';
+ boom(dt){const B=DMG.B,pt=B.t;if(B.kind==='crush')return CRH.boom(B,dt);B.t+=dt;S.st='idle';S.mode='';
   if(W.NET){NET.shake=Math.max(NET.shake||0,B.t<DUR.jet?.1+B.t/DUR.jet*.4:B.t<DUR.jet+1.2?1:.2)}
   if(pt<DUR.jet&&B.t>=DUR.jet){ // detonáció
    B.blast=1;DMG.snd();DMG.fl=1;
@@ -109,7 +109,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   // sírkő a műhely mellett, a felszínen
   if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: [tape] Mi történt? (blackbox.js) */}}
   // a robbanás a világban (a gép helyén)
-  const B=DMG.B;if(B){const sx=V.SX(B.x-6*B.f),sy=V.SY(B.d),K=V.K;x.save();x.translate(sx,sy);DMG.blast(x,B,K,V);x.restore()}},
+  const B=DMG.B;if(B&&!B.kind){const sx=V.SX(B.x-6*B.f),sy=V.SY(B.d),K=V.K;x.save();x.translate(sx,sy);DMG.blast(x,B,K,V);x.restore()}},
  tomb(x,sx,Y0,V,tb){const last=tb[tb.length-1],best=tb.reduce((a,b)=>Math.max(a,b.d||0),0),day=V.day==null?1:V.day;x.save();x.translate(sx,Y0);
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,1,22,4,0,0,7);x.fill();
   // föld-halom, virág, gyertya
@@ -161,7 +161,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(S.depth>0){const hr=cl(r,0,1.3),hc=hr<.7?'#58b8ff':hr<1?'#f0b83a':'#ff5a45';x.font='8px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle='#9aa0a8';x.textAlign='left';x.fillText('HŐ',X+8,Y+34);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(X+27,Y+29,90,5);x.fillStyle=hc;x.fillRect(X+27,Y+29,90*Math.min(1,hr/1.3),5);x.fillStyle='rgba(255,255,255,.5)';x.fillRect(X+27+90/1.3,Y+27,1,9)}
   x.restore()},
  hud(V){if(!DMG.B)try{DMG.gauge(V)}catch(e){}if(DMG.fl>.01){const x=V.x;x.save();x.fillStyle=`rgba(255,248,230,${Math.min(1,DMG.fl)})`;x.fillRect(0,0,V.w,V.h);x.restore()}
-  if(DMG.B&&DMG.B.t>=DUR.jet+.8){const x=V.x,a=Math.min(1,(DMG.B.t-DUR.jet-.8)/1.2);x.save();x.fillStyle=`rgba(0,0,0,${.55*a})`;x.fillRect(0,0,V.w,V.h);x.fillStyle=`rgba(255,120,90,${a})`;x.font='bold 22px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('A GÉP ELPUSZTULT',V.w/2,V.h*.42);x.font='13px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle=`rgba(240,230,210,${a})`;x.fillText('Rekordmélység: '+DMG.fd(S.dm&&S.dm.pend?S.dm.pend.rec:S.max),V.w/2,V.h*.42+26);x.fillText('Újrakezdés nulláról…',V.w/2,V.h*.42+46);x.restore()}}
+  const t0=DMG.B&&DMG.B.kind?3.6:DUR.jet+.8;if(DMG.B&&DMG.B.t>=t0){const x=V.x,a=Math.min(1,(DMG.B.t-t0)/1.2);x.save();x.fillStyle=`rgba(0,0,0,${.55*a})`;x.fillRect(0,0,V.w,V.h);x.fillStyle=`rgba(255,120,90,${a})`;x.font='bold 22px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('A GÉP ELPUSZTULT',V.w/2,V.h*.42);x.font='13px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle=`rgba(240,230,210,${a})`;x.fillText('Rekordmélység: '+DMG.fd(S.dm&&S.dm.pend?S.dm.pend.rec:S.max),V.w/2,V.h*.42+26);x.fillText('Újrakezdés nulláról…',V.w/2,V.h*.42+46);x.restore()}}
 };
 const clamp01=v=>cl(v,0,1);
 W.DMG=DMG;

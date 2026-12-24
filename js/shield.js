@@ -1,5 +1,5 @@
 /* DrillBear v7.49 – pajzs-hőkamera: állapot és panel. A fizika a core/physics/shell.js és az implode.js (IMPL.capacity), a rajz a
-   render/shieldfx.js, a kinézet az ui/screens/shield.css. Csak olvassa a játékot; semmilyen játékszabályt nem módosít.
+   render/shieldfx.js, a kinézet az ui/screens/shield.css. Csak olvassa a játékot; az összeroppanás szabálya a js/crush.js.
    Felső sáv: kis, öt elemre bontott gép (#shMini); koppintásra a panel (#shP). Az elemek hőmérséklete nem mentett: betöltéskor a kőzetéről indul. */
 (function(W){
 'use strict';
@@ -14,7 +14,8 @@ const mpa=p=>{const v=p/UNIT.MPA;return v>=1000?(typeof nf==='function'?nf(v/100
 const SHD={T:new Float64Array(K.N).fill(NaN),Q:new Float64Array(K.N),open:false,pick:-1,at:-1,lim:80,hp:100,sq:0,_d:0,_t:0,_c:0,
  // szerkezeti terhelés: a kőzetnyomás a megmaradt teherbíráshoz mérve (0 = nincs, 1 = kimerült)
  load(){const c=SHD.env();SHD.sq=c?PHX.clamp(PHX.div(C.P*UNIT.GPA,SHD.cap()),0,9.99):0;return SHD.sq},
- cap(){return IMPL.capacity(H[S.u.h][2]*UNIT.GPA,S.hp/100,C.Tm/H[S.u.h][1])},
+ cap(){return IMPL.capacity(H[S.u.h][2]*UNIT.GPA,S.hp/100,C.Tm/H[S.u.h][1])*(1-(W.CRH?CRH.dent():0))},
+ env2(){SHD.env();const o=SHD._e;o.P=C.P*UNIT.GPA;o.cap=SHD.cap();o.tR=C.Tm/H[S.u.h][1];return o},_e:{P:0,cap:0,tR:0},
  env(){if(S.depth>0){calcInto(C.d?C:Object.assign(C,mkCalc()));return true}C.P=0;C.Tm=lerp(TT,0);return false},
  // elemhőmérsékletek (valós idő szerint)
  heat(dt){SHD.env();const h=H[S.u.h];let qb=0,qe=0;
@@ -29,7 +30,7 @@ const SHD={T:new Float64Array(K.N).fill(NaN),Q:new Float64Array(K.N),open:false,
  hide(){const p=$i('shP');if(p)p.remove();SHD.el=null},
  html(){return`<div class="shH"><b>${L('Pajzs, hőkamera','Shield, thermal view')}</b><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact shX" aria-label="${L('Bezár','Close')}">{i:close}</button></div>`
   +`<div class="shCrt"><canvas id="shC"></canvas><div class="shSl"><canvas id="shS"></canvas><div class="shLy"><b id="shNm"></b>${LAY.map((q,i)=>`<span id="shL${i}"><i style="background:${W.SHFX?SHFX.lay(i):''}"></i><em>${L(q[0],q[1])}</em><b></b></span>`).join('')}</div></div></div>`
-  +`<div class="shSt" id="shSt"><span>${L('Szerkezeti terhelés','Structural load')}</span><b></b><i><i></i></i></div>`
+  +`<div class="shSt" id="shSt"><span>${L('Szerkezeti terhelés','Structural load')} <em id="shDn"></em></span><b></b><i><i></i></i></div>`
   +`<div class="shCap"><span>${L('hőterhelés / hőtűrés','heat load / heat limit')}</span></div>`
   +ORD.map(i=>`<button type="button" class="du-ctl shR" id="shR${i}" data-p="${i}"><span>${L(PART[i][0],PART[i][1])}</span><i><i></i></i><b></b></button>`).join('')},
  show(){if(!document.createElement||$i('shP'))return;const p=document.createElement('div');p.id='shP';p.setAttribute('role','dialog');p.innerHTML=SHD.html();document.body.appendChild(p);SHD.el=p;SHD.place();SHFX.open();
@@ -42,7 +43,7 @@ const SHD={T:new Float64Array(K.N).fill(NaN),Q:new Float64Array(K.N),open:false,
  txt(){const w=CDK.set;for(let i=0;i<K.N;i++){const r=$i('shR'+i);if(!r)return;const q=SHD.Q[i];w(r,'c','du-ctl shR s'+lvl(q)+(SHD.at===i?' on':''),'className');w(r.lastChild,'t',Math.round(SHD.T[i])+' / '+SHD.lim+' °C');SHD.wd(r.children[1].firstChild,q)}
   const a=Math.max(0,SHD.at),n=$i('shNm');w(n,'n',L(PART[a][0],PART[a][1]));
   for(let i=0;i<4;i++){const r=$i('shL'+i),g=SHELL.ring(SHD.hp,i),t=SHELL.wall(SHD.T[a],Math.min(K.CABIN_C,SHD.T[a]),i);w(r,'c',g<=0?'gone':g<1?'hurt':'','className');w(r.lastChild,'t',Math.round(t)+' °C · '+Math.round(g*100)+'%')}
-  const s=$i('shSt'),q=SHD.sq;w(s,'c','shSt s'+(q>=.8?2:q>=.5?1:0),'className');w(s.children[1],'t',mpa(C.P*UNIT.GPA)+' / '+mpa(SHD.cap()));SHD.wd(s.lastChild.firstChild,q)},
+  const s=$i('shSt'),q=SHD.sq;w(s,'c','shSt s'+(q>=.8?2:q>=.5?1:0),'className');w(s.children[1],'t',mpa(C.P*UNIT.GPA)+' / '+mpa(SHD.cap()));SHD.wd(s.lastChild.firstChild,q);const dn=W.CRH?Math.round(CRH.dent()*100):0;w($i('shDn'),'t',dn?L('· horpadás '+dn+'%','· dents '+dn+'%'):'')},
  wd(e,q){const v=Math.round(PHX.clamp(q,0,1)*100)+'%';if(e._w!==v){e._w=v;e.style.width=v}},
  frame(dt){if(typeof S==='undefined'||!S.u)return;SHD._c+=dt;if(SHD._c>=TXT_DT||SHD.T[0]!==SHD.T[0]){SHD.heat(SHD._c);SHD.load();SHD._c=0;if(CDK.vis)SHFX.mini($i('shMini'),SHD)}
   if(!SHD.open)return;const p=$i('shP');if(!CDK.vis){if(p)SHD.hide();return}if(!p){SHD.show();return}

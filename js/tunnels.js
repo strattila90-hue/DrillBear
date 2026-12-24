@@ -103,7 +103,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
  slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
  crash(v){NET.lv=+v||0;/* v7.15: a napló a becsapódás sebességét írja (a földet érés után NET.vz már 0) */const tol=VTOL[S.u.h],dmg=NET.fd<SAFE?0:Math.max(0,Math.pow(v/tol,2)-.36)*55;NET.shake=clamp(v/tol,0,1);
-  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
+  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);if(W.CRH)CRH.hit(dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
   else if(v>2){msg('{i:arrD} Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
   if(S.hp<=0){if(window.DMG)DMG.explode('A gép a becsapódástól szétroncsolódott, a pajzs nem bírta.',{k:'impact',v,tol,fd:NET.fd||0,bk:W.BK&&BK.on?1:0});else strand('A gép a becsapódástól összeroppant.')}},
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte

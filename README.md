@@ -32,6 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.50 – crushed by the deep
+- **The rock can crush the machine:** the structure creaks above 80% load, the hull starts to dent at 95%, and from 101% you have 5 seconds to head up. At 120% it is crushed at once.
+- **Dents stay:** hard landings and overload weaken the hull until you repair it at the surface. While you are away the machine stops in time and waits for you.
+
 ## What's new in v7.49 – shield thermal view
 - **Shield thermal view:** the top bar shows a small machine split into five parts. Tap it for a scanning cross-section with the four shield layers, the heat load and heat limit of every part, and the load on the structure.
 - **Automatic brake on the panel:** the AUTO button sits right above the brake lever; red means it is off.

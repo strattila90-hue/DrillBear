@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} मशीन फट गई – ड्रिल हेड घिस गया",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"ड्रिल हेड पूरी तरह घिस गया{0}, कोर बेकाबू हो गया और इंजन समय पर बंद नहीं हुआ।",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"उल्टी गिनती शुरू होते ही इंजन बंद करें। बनी हुई सुरंगों से मशीन अब भी घर लौट सकती है।",
-"Above 75% wear head home and replace or repair the drill bit.":"75% से ज़्यादा घिसाव पर घर लौटें और ड्रिल हेड बदलें या ठीक करें।"
+"Above 75% wear head home and replace or repair the drill bit.":"75% से ज़्यादा घिसाव पर घर लौटें और ड्रिल हेड बदलें या ठीक करें।",
+"The rock pressure crushed the weakened machine.":"चट्टान के दबाव ने कमज़ोर मशीन को कुचल दिया।",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} खोल जवाब दे रहा है – मशीन कुचली जा रही है!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} दबाव सीमा से नीचे आ गया, मशीन बच गई। पिचकन बनी हुई है: कार्यशाला में ठीक कराएँ।",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} मशीन रुक गई: ढांचा इससे ज़्यादा गहराई नहीं सह सकता।",
+"THE HULL IS GIVING WAY":"खोल जवाब दे रहा है",
+"ESCAPE UPWARDS":"ऊपर भागें",
+"Structural load: {0}%. The countdown is paused while you escape.":"ढांचे पर भार: {0}%। भागते समय गिनती रुकी रहती है।",
+"Structural load: {0}%. Head up or the machine will be crushed!":"ढांचे पर भार: {0}%। ऊपर जाएँ, वरना मशीन कुचल जाएगी!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} खोल पिचक रहा है – ढांचे पर भार {0}%! ऊपर जाएँ: यहाँ टैप करें ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} ढांचा चरमरा रहा है – भार {0}%। और गहरे न जाएँ! घर: यहाँ टैप करें ({i:home})",
+"The machine was crushed":"मशीन कुचल गई",
+"· dents {0}%":"· पिचकन {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"चट्टान का दबाव{0} कमज़ोर ढांचे की सहनशक्ति से ज़्यादा हो गया और मशीन कुचल गई।",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"चट्टान का दबाव {0} था, जबकि ढांचा केवल {1} सह सकता था (भार: {2}%)।",
+"The armor was at only {0}%, so it could take less.":"कवच केवल {0}% था, इसलिए वह कम सह सका।",
+"Dents in the hull weakened the structure by another {0}%.":"खोल की पिचकन ने ढांचे को और {0}% कमज़ोर किया।",
+"The rock was hotter than the heat limit, so the hull softened.":"चट्टान ताप सीमा से ज़्यादा गर्म थी, इसलिए खोल नरम पड़ गया।",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"ऊपर छोटी मशीन पर टैप करें: ढांचे पर 80% से ज़्यादा भार खतरनाक है, तब लौट आएँ।",
+"A stronger armor ({0}) withstands higher pressure.":"मज़बूत कवच ({0}) ज़्यादा दबाव सहता है।"
 };
 })(typeof window!=='undefined'?window:globalThis);

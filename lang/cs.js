@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} Stroj vybuchl – opotřebená vrtná hlava",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"Vrtná hlava se{0} úplně opotřebila, jádro se vymklo kontrole a motor nebyl včas vypnut.",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"Když se spustí odpočet, hned vypni motor. Hotovými tunely se stroj ještě dostane domů.",
-"Above 75% wear head home and replace or repair the drill bit.":"Při opotřebení nad 75% jeď domů a vyměň nebo oprav vrtnou hlavu."
+"Above 75% wear head home and replace or repair the drill bit.":"Při opotřebení nad 75% jeď domů a vyměň nebo oprav vrtnou hlavu.",
+"The rock pressure crushed the weakened machine.":"Tlak horniny rozdrtil oslabený stroj.",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} Plášť povoluje – STROJ SE HROUTÍ!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} Tlak klesl pod nosnost, stroj je zachráněn. Promáčkliny zůstaly: nech je opravit v dílně.",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} Stroj zastavil: konstrukce větší hloubku nesnese.",
+"THE HULL IS GIVING WAY":"PLÁŠŤ POVOLUJE",
+"ESCAPE UPWARDS":"ÚNIK NAHORU",
+"Structural load: {0}%. The countdown is paused while you escape.":"Zatížení konstrukce: {0}%. Během úniku odpočet stojí.",
+"Structural load: {0}%. Head up or the machine will be crushed!":"Zatížení konstrukce: {0}%. Jeď nahoru, jinak bude stroj rozdrcen!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} PLÁŠŤ SE PROHÝBÁ – zatížení konstrukce {0}%! Jeď výš: ťukni sem ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} Konstrukce praská – zatížení {0}%. Nejezdi hlouběji! Domů: ťukni sem ({i:home})",
+"The machine was crushed":"Stroj byl rozdrcen",
+"· dents {0}%":"· promáčkliny {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"Tlak horniny{0} překročil, co oslabená konstrukce snesla, a stroj byl rozdrcen.",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"Tlak horniny byl {0}, konstrukce snesla už jen {1} (zatížení: {2}%).",
+"The armor was at only {0}%, so it could take less.":"Pancíř měl jen {0}%, proto snesl méně.",
+"Dents in the hull weakened the structure by another {0}%.":"Promáčkliny pláště oslabily konstrukci o dalších {0}%.",
+"The rock was hotter than the heat limit, so the hull softened.":"Hornina byla teplejší než tepelný limit, plášť změkl.",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Ťukni nahoře na malý stroj: zatížení konstrukce nad 80% je nebezpečné, tehdy se vrať.",
+"A stronger armor ({0}) withstands higher pressure.":"Silnější pancíř ({0}) snese vyšší tlak."
 };
 })(typeof window!=='undefined'?window:globalThis);

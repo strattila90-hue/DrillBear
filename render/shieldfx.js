@@ -66,7 +66,7 @@ function slice(c,o,px,t,calm){const x=fit(c);if(!x)return;const w=c.clientWidth,
  x.globalAlpha=1;const ri=rr*.44;x.fillStyle='#17110d';x.beginPath();x.arc(cx,cy,ri,0,TAU);x.fill();x.strokeStyle=ACC;x.lineWidth=1;x.stroke();
  if(ri>9){const p=calm?0:t*(e===K.N-1||S.mode==='drill'?1.6:.25);ci(x,cx,cy,ri*.3);for(let i=0;i<6;i++){const a=p+i*TAU/6;ln(x,cx+Math.cos(a)*ri*.3,cy+Math.sin(a)*ri*.3,cx+Math.cos(a+.5)*ri*.86,cy+Math.sin(a+.5)*ri*.86)}}
  if(!calm){const a=t*1.9;x.globalAlpha=.5;x.strokeStyle='#ffe6b0';ln(x,cx,cy,cx+Math.cos(a)*(R+3),cy+Math.sin(a)*(R+3));x.globalAlpha=1}}
-const SHFX={t:0,lay:i=>LC[i][1],open(){try{snap()}catch(e){if(W.DBG)DBG.err='shieldfx: '+(e.message||e)}},
+const SHFX={t:0,rad,pic:()=>shot?shot.c:null,lay:i=>LC[i][1],open(){try{snap()}catch(e){if(W.DBG)DBG.err='shieldfx: '+(e.message||e)}},
  hit(px){return G.k>0?elem((px-G.ox)/G.k):-1},
  // a kinyitott panel két vászna
  draw(c,c2,o,dt){if(!c)return;const x=fit(c);if(!x)return;const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced()),w=c.clientWidth,h=c.clientHeight;SHFX.t+=dt;const t=SHFX.t;

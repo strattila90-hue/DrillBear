@@ -1,0 +1,26 @@
+'use strict';
+/* v7.50: összeroppanás a föld alatt (core/physics/crush.js, js/crush.js, render/crushfx.js). */
+const fs=require('fs'),path=require('path'),vm=require('vm');
+module.exports=({group,t,eq,near,ok,boot})=>{
+const rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),fin=o=>{for(const k in o)if(typeof o[k]==='number'&&!Number.isFinite(o[k]))throw new Error(k+' '+o[k])};
+const st=()=>({dent:0,left:-1,lv:0}),run=(C,o,q,s,esc,soft)=>{let r=0;for(let i=0;i<Math.round(s*60);i++){r=C.step(o,q,1/60,!!esc,!!soft);if(r===4)return r}return r};
+group('Z165) v7.50: összeroppanás a szerkezeti terhelés szerint');
+t('CRUSH.step: 80% alatt csend, 80%-tól recsegés, 95%-tól riasztás és horpadás, 101%-tól visszaszámlálás',()=>{const C=boot().sb.CRUSH,o=st();eq(C.step(o,.79,1,false,false),0);eq(C.step(o,.8,1,false,false),1);eq(o.dent,0);eq(C.step(o,.96,1,false,false),2);ok(o.dent>0);eq(o.left<0,true);eq(C.step(o,1.0,1,false,false),2);eq(C.step(o,1.01,1/60,false,false),3);near(o.left,5,.05)});
+t('CRUSH.step: 101%-nál 5 mp után roppan össze, előbb nem; 120%-nál azonnal',()=>{const C=boot().sb.CRUSH;let o=st();eq(run(C,o,1.05,4.8),3);eq(run(C,o,1.05,.4),4);o=st();eq(C.step(o,1.2,1/60,false,false),4)});
+t('CRUSH.step: 100% alá érve megmenekül, a horpadás megmarad; felfelé menekülve a számláló áll és a héj nem horpad tovább',()=>{const C=boot().sb.CRUSH,o=st();run(C,o,1.03,2);const l=o.left,d=o.dent;eq(run(C,o,1.03,30,true),3);eq(o.left,l);eq(o.dent,d);C.step(o,.99,1/60,true,false);ok(o.left<0);eq(o.dent,d);ok(d>0)});
+t('CRUSH.step: visszatéréskor 30 mp haladék, 120% felett sem azonnali; a horpadás korlátos',()=>{const C=boot().sb.CRUSH,K=boot().sb.WRECK;let o=st();eq(run(C,o,2,29,false,true),3);eq(o.dent,0);eq(run(C,o,2,2,false,true),4);o=st();run(C,o,.97,1e4/10);ok(o.dent<=K.DENT_MAX)});
+t('CRUSH.step: 0-ás, negatív és hibás bemenet véges, nem roppant',()=>{const C=boot().sb.CRUSH;for(const a of[0,-1,NaN,undefined]){const o=st();eq(C.step(o,a,1/60,false,false),0);fin(o)}const o={dent:NaN,left:NaN,lv:NaN};C.step(o,.9,NaN,false,false);fin(o);eq(C.step(st(),Infinity,1/60,false,false),4)});
+t('CRUSH.hit: a becsapódás horpaszt, a sérüléssel arányosan; hibás érték ártalmatlan',()=>{const C=boot().sb.CRUSH;const a=C.hit(0,10),b=C.hit(0,40);ok(a>0&&b>a*3);ok(C.hit(.2,1e9)<=boot().sb.WRECK.DENT_MAX);eq(C.hit(0,NaN),0);eq(C.hit(NaN,0),0)});
+// a játékban: q = a kívánt terhelés a pajzs romlásával beállítva
+const at=(o={})=>{const g=boot(),S=g.T.S;g.engineOn();S.depth=o.d||420;S.tr=[['D',S.depth]];S.tn=[[0,0,0,S.depth]];S.fuel=800;S.st='idle';S.hp=100;g.frames(20);return g};
+const setQ=(g,q)=>{const S=g.T.S;S.hp=100;S.hp=Math.min(100,100*g.sb.SHD.load()/q);g.sb.SHD.load()};
+t('játékban: 90%-on a gép egyben marad; 105%-on 5 mp után összeroppan, a fekete doboz megnevezi az okot, majd új játék és sírkő',()=>{let g=at();setQ(g,.9);eq(g.frames(900),[]);ok(!g.sb.DMG.busy());g=at();setQ(g,1.05);eq(g.frames(240),[]);ok(!g.sb.DMG.busy());ok(g.sb.CRH.left()>0);g.frames(120);ok(g.sb.DMG.busy());eq(g.T.S.bb.k,'crush');const a=g.sb.BB.analyze(g.T.S.bb);ok(/összeroppan/i.test(a.title));ok(a.why.length&&a.tips.length);eq(g.frames(600,30),[]);ok(!g.sb.DMG.busy());eq(g.T.S.depth,0);eq(g.T.S.tb.length,1);eq(+g.T.S.dnt||0,0)});
+t('játékban: 120% fölött azonnal',()=>{const g=at();setQ(g,1.4);g.frames(40);ok(g.sb.DMG.busy())});
+t('játékban: a javítás a felszínen a horpadást is eltünteti; a horpadás csökkenti a teherbírást',()=>{const g=at(),S=g.T.S;const a=g.sb.SHD.cap();S.dnt=.2;near(g.sb.SHD.cap(),a*.8,a*1e-9);S.depth=0;S.tr=[];S.hp=80;g.frames(30);eq(S.dnt,.2);S.hp=100;g.frames(30);eq(S.dnt,0)});
+t('becsapódás: a sérülés a szerkezetet is horpasztja',()=>{const g=at(),S=g.T.S,N=g.sb.NET;S.u.h=3;N.fd=50;N.crash(N.tol()*1.1);ok(S.hp<100&&S.hp>0,String(S.hp));ok(S.dnt>0)});
+t('nincs összeroppanás sandboxban, a felszínen és a főmenüben; hibás mentett horpadás ártalmatlan',()=>{let g=at();g.T.S.sbx=1;g.T.S.dnt=.25;g.T.S.hp=5;g.frames(600);ok(!g.sb.DMG.busy());g=at();setQ(g,1.05);g.sb.CRH.menu=()=>true;g.frames(900);ok(!g.sb.DMG.busy());for(const v of[NaN,-3,'x',1e9,null]){g=at();g.T.S.dnt=v;eq(g.frames(20),[]);const c=g.sb.SHD.cap();ok(Number.isFinite(c)&&c>0,String(v))}});
+t('távollét: 94%-nál megáll, nem roppan össze; visszatéréskor haladékot kap',()=>{const g=at(),S=g.T.S;setQ(g,.97);S.st='D';vm.runInContext('SIM_CU=1;EV("step",1);SIM_CU=0',g.sb);eq(S.st,'idle');setQ(g,1.5);g.frames(600);ok(!g.sb.DMG.busy());ok(g.sb.CRH.left()>10)});
+t('figyelmeztető sáv: 80%-tól recsegés, 95%-tól piros; a koppintás hazaindít',()=>{const g=at(),w=g.sb.WRN;setQ(g,.85);g.frames(20);let p=w.pick();eq(p.k,'crush');eq(p.lv,2);setQ(g,.97);g.frames(20);p=w.pick();eq(p.k,'crush');eq(p.lv,3)});
+t('a képkocka-függvények nem foglalnak; reduced-motion mellett is hibátlan a jelenet',()=>{for(const f of['core/physics/crush.js'])ok(!/\bnew |=>\s*\{\s*return\s*\[|\.map\(/.test(rd(f)));const g=boot({rm:true}),S=g.T.S;g.engineOn();S.depth=420;S.tr=[['D',420]];S.tn=[[0,0,0,420]];S.fuel=800;g.frames(20);setQ(g,1.4);eq(g.frames(500,30),[]);eq(g.T.S.depth,0)});
+t('verzió: VER 7.50; az új fájlok mindkét listában',()=>{const h=rd('index.html'),s=rd('sw.js');ok(/VER='7\.50'/.test(h));for(const f of['core/physics/crush.js','render/crushfx.js','js/crush.js'])ok(h.includes('src="'+f+'"')&&s.includes("'"+f+"'"),f)});
+};

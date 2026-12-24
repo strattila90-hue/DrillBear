@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} Die Maschine ist explodiert – der Bohrkopf war verschlissen",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"Der Bohrkopf war{0} völlig verschlissen, der Kern geriet außer Kontrolle und der Motor wurde nicht rechtzeitig abgeschaltet.",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"Schalte beim Start des Countdowns sofort den Motor ab. Durch fertige Tunnel kommt die Maschine noch nach Hause.",
-"Above 75% wear head home and replace or repair the drill bit.":"Fahr ab 75% Verschleiß nach Hause und ersetze oder repariere den Bohrkopf."
+"Above 75% wear head home and replace or repair the drill bit.":"Fahr ab 75% Verschleiß nach Hause und ersetze oder repariere den Bohrkopf.",
+"The rock pressure crushed the weakened machine.":"Der Gesteinsdruck hat die geschwächte Maschine zerdrückt.",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} Die Hülle gibt nach – DIE MASCHINE WIRD ZERDRÜCKT!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} Der Druck liegt wieder unter der Tragkraft, die Maschine ist gerettet. Die Dellen bleiben: Lass sie in der Werkstatt reparieren.",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} Die Maschine hat angehalten: Tiefer hält die Struktur nicht stand.",
+"THE HULL IS GIVING WAY":"DIE HÜLLE GIBT NACH",
+"ESCAPE UPWARDS":"NACH OBEN FLIEHEN",
+"Structural load: {0}%. The countdown is paused while you escape.":"Strukturlast: {0}%. Während der Flucht steht der Countdown.",
+"Structural load: {0}%. Head up or the machine will be crushed!":"Strukturlast: {0}%. Fahr nach oben, sonst wird die Maschine zerdrückt!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} DIE HÜLLE BEULT EIN – Strukturlast {0}%! Fahr höher: hier tippen ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} Die Struktur knarrt – Last {0}%. Nicht tiefer! Nach Hause: hier tippen ({i:home})",
+"The machine was crushed":"Die Maschine wurde zerdrückt",
+"· dents {0}%":"· Dellen {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"Der Gesteinsdruck war{0} größer, als die geschwächte Struktur aushielt, und die Maschine wurde zerdrückt.",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"Der Gesteinsdruck betrug {0}, die Struktur hielt nur noch {1} aus (Last: {2}%).",
+"The armor was at only {0}%, so it could take less.":"Die Panzerung war nur bei {0}% und hielt deshalb weniger aus.",
+"Dents in the hull weakened the structure by another {0}%.":"Dellen in der Hülle schwächten die Struktur um weitere {0}%.",
+"The rock was hotter than the heat limit, so the hull softened.":"Das Gestein war heißer als die Wärmegrenze, die Hülle wurde weich.",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Tippe oben auf die kleine Maschine: Eine Strukturlast über 80% ist gefährlich, kehr dann um.",
+"A stronger armor ({0}) withstands higher pressure.":"Eine stärkere Panzerung ({0}) hält höherem Druck stand."
 };
 })(typeof window!=='undefined'?window:globalThis);

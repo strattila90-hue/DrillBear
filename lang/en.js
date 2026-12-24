@@ -1765,5 +1765,17 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "MOTOR LEÁLLÍTÁSA":"SHUT DOWN ENGINE",
 "{i:warn} A fúrófej elkopott, a hajtómű megszaladt! Állítsd le a motort 10 másodpercen belül!":"{i:warn} The drill bit wore out and the core is running away! Shut down the engine within 10 seconds!",
 "{i:check} A hajtómű leállt, a gép megmenekült. Menj haza ({i:home}), és cseréld ki a fúrófejet.":"{i:check} The core has stopped and the machine is safe. Head home ({i:home}) and replace the drill bit.",
-"A fúrófej elkopott, és a hajtómű nem állt le időben.":"The drill bit wore out and the core was not shut down in time."
+"A fúrófej elkopott, és a hajtómű nem állt le időben.":"The drill bit wore out and the core was not shut down in time.",
+"A kőzet nyomása összeroppantotta a meggyengült gépet.":"The rock pressure crushed the weakened machine.",
+"{i:press} A héj enged – A GÉP ÖSSZEROPPAN!":"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!",
+"{i:check} A nyomás a teherbírás alá csökkent, a gép megmenekült. A horpadás megmaradt: javíttasd meg a műhelyben.":"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.",
+"{i:warn} A gép megállt: a szerkezet nem bír el nagyobb mélységet.":"{i:warn} The machine stopped: the structure cannot take any greater depth.",
+"A HÉJ ENGED":"THE HULL IS GIVING WAY",
+"MENEKÜLÉS FELFELÉ":"ESCAPE UPWARDS",
+"Szerkezeti terhelés: {0}%. Menekülés közben a számláló áll.":"Structural load: {0}%. The countdown is paused while you escape.",
+"Szerkezeti terhelés: {0}%. Indulj felfelé, különben a gép összeroppan!":"Structural load: {0}%. Head up or the machine will be crushed!",
+"{i:press} A HÉJ HORPAD – szerkezeti terhelés {0}%! Menj feljebb: koppints ide ({i:home})":"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})",
+"{i:press} A szerkezet recseg – terhelés {0}%. Ne menj mélyebbre! Haza: koppints ide ({i:home})":"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})",
+"A gép összeroppant":"The machine was crushed",
+"· horpadás {0}%":"· dents {0}%"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

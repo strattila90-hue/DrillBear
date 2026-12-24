@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} 机器爆炸了 – 钻头磨损殆尽",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"钻头完全磨损{0},核心失控,发动机未能及时关闭。",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"倒计时开始时,请立即关闭发动机。机器仍可沿已挖好的隧道返回。",
-"Above 75% wear head home and replace or repair the drill bit.":"磨损超过 75% 时请返回基地,更换或修理钻头。"
+"Above 75% wear head home and replace or repair the drill bit.":"磨损超过 75% 时请返回基地,更换或修理钻头。",
+"The rock pressure crushed the weakened machine.":"岩石压力压垮了已受损的机器。",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} 舱体正在屈服 – 机器被压垮!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} 压力已降到承载极限以下,机器得救了。凹痕仍在:请到车间修理。",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} 机器已停下:结构无法承受更大的深度。",
+"THE HULL IS GIVING WAY":"舱体正在屈服",
+"ESCAPE UPWARDS":"向上逃离",
+"Structural load: {0}%. The countdown is paused while you escape.":"结构负荷:{0}%。逃离时倒计时暂停。",
+"Structural load: {0}%. Head up or the machine will be crushed!":"结构负荷:{0}%。快向上走,否则机器会被压垮!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} 舱体正在凹陷 – 结构负荷 {0}%!请上升:点按此处 ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} 结构嘎吱作响 – 负荷 {0}%。不要再深入!返回:点按此处 ({i:home})",
+"The machine was crushed":"机器被压垮了",
+"· dents {0}%":"· 凹痕 {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"岩石压力{0}超过了受损结构的承受能力,机器被压垮。",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"岩石压力为 {0},而结构只能承受 {1}(负荷:{2}%)。",
+"The armor was at only {0}%, so it could take less.":"装甲只剩 {0}%,因此承受力下降。",
+"Dents in the hull weakened the structure by another {0}%.":"舱体凹痕使结构又削弱了 {0}%。",
+"The rock was hotter than the heat limit, so the hull softened.":"岩石温度超过耐热极限,舱体软化了。",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"点按上方的小机器:结构负荷超过 80% 就很危险,应当返回。",
+"A stronger armor ({0}) withstands higher pressure.":"更强的装甲 ({0}) 能承受更高的压力。"
 };
 })(typeof window!=='undefined'?window:globalThis);

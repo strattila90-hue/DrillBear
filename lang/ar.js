@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} انفجرت الآلة – تآكل رأس الحفر",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"تآكل رأس الحفر تمامًا{0}، وخرج القلب عن السيطرة ولم يتوقف المحرك في الوقت المناسب.",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"عند بدء العد التنازلي أوقف المحرك فورًا. ما زال بإمكان الآلة العودة عبر الأنفاق المحفورة.",
-"Above 75% wear head home and replace or repair the drill bit.":"إذا تجاوز التآكل 75% فعُد إلى القاعدة واستبدل رأس الحفر أو أصلحه."
+"Above 75% wear head home and replace or repair the drill bit.":"إذا تجاوز التآكل 75% فعُد إلى القاعدة واستبدل رأس الحفر أو أصلحه.",
+"The rock pressure crushed the weakened machine.":"سحق ضغط الصخور الآلة الضعيفة.",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} الهيكل ينهار – الآلة تُسحق!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} انخفض الضغط تحت الحد ونجت الآلة. بقيت الانبعاجات: أصلحها في الورشة.",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} توقفت الآلة: الهيكل لا يتحمل عمقًا أكبر.",
+"THE HULL IS GIVING WAY":"الهيكل ينهار",
+"ESCAPE UPWARDS":"اهرب إلى الأعلى",
+"Structural load: {0}%. The countdown is paused while you escape.":"الحمل على الهيكل: {0}%. العد متوقف أثناء الهروب.",
+"Structural load: {0}%. Head up or the machine will be crushed!":"الحمل على الهيكل: {0}%. اصعد وإلا سُحقت الآلة!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} الهيكل ينبعج – الحمل {0}%! اصعد: اضغط هنا ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} الهيكل يئن – الحمل {0}%. لا تنزل أعمق! إلى القاعدة: اضغط هنا ({i:home})",
+"The machine was crushed":"سُحقت الآلة",
+"· dents {0}%":"· انبعاجات {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"تجاوز ضغط الصخور{0} ما يتحمله الهيكل الضعيف فسُحقت الآلة.",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"كان ضغط الصخور {0} بينما لم يتحمل الهيكل سوى {1} (الحمل: {2}%).",
+"The armor was at only {0}%, so it could take less.":"كان الدرع عند {0}% فقط، لذلك تحمّل أقل.",
+"Dents in the hull weakened the structure by another {0}%.":"أضعفت انبعاجات الهيكل البنية بنسبة {0}% إضافية.",
+"The rock was hotter than the heat limit, so the hull softened.":"كانت الصخور أسخن من الحد الحراري فلان الهيكل.",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"اضغط على الآلة الصغيرة في الأعلى: حمل الهيكل فوق 80% خطير، فعُد حينها.",
+"A stronger armor ({0}) withstands higher pressure.":"درع أقوى ({0}) يتحمل ضغطًا أعلى."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2439,6 +2439,25 @@ W.I18N_PACK={
 "{i:blast} The machine exploded – the drill bit wore out":"{i:blast} マシンが爆発しました – ドリルヘッドの摩耗",
 "The drill bit wore out completely{0}, the core ran away and the engine was not shut down in time.":"ドリルヘッドが完全に摩耗し{0}、コアが暴走してエンジンの停止が間に合いませんでした。",
 "When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.":"カウントダウンが始まったら、すぐにエンジンを止めてください。完成したトンネルを通って帰還できます。",
-"Above 75% wear head home and replace or repair the drill bit.":"摩耗が 75% を超えたら基地へ戻り、ドリルヘッドを交換または修理してください。"
+"Above 75% wear head home and replace or repair the drill bit.":"摩耗が 75% を超えたら基地へ戻り、ドリルヘッドを交換または修理してください。",
+"The rock pressure crushed the weakened machine.":"岩盤の圧力が弱ったマシンを押しつぶしました。",
+"{i:press} The hull is giving way – THE MACHINE IS CRUSHED!":"{i:press} 船体が限界です – マシンが押しつぶされます!",
+"{i:check} The pressure fell below the limit and the machine is safe. The dents remain: have them repaired in the Workshop.":"{i:check} 圧力が限界を下回り、マシンは助かりました。へこみは残っています:工房で修理しましょう。",
+"{i:warn} The machine stopped: the structure cannot take any greater depth.":"{i:warn} マシンが停止しました:これ以上の深さに構造が耐えられません。",
+"THE HULL IS GIVING WAY":"船体が限界です",
+"ESCAPE UPWARDS":"上へ脱出",
+"Structural load: {0}%. The countdown is paused while you escape.":"構造負荷:{0}%。脱出中はカウントが止まります。",
+"Structural load: {0}%. Head up or the machine will be crushed!":"構造負荷:{0}%。上へ向かわないとマシンが押しつぶされます!",
+"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})":"{i:press} 船体がへこんでいます – 構造負荷 {0}%!上へ:ここをタップ ({i:home})",
+"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})":"{i:press} 構造がきしんでいます – 負荷 {0}%。これ以上潜らないで!帰還:ここをタップ ({i:home})",
+"The machine was crushed":"マシンが押しつぶされました",
+"· dents {0}%":"· へこみ {0}%",
+"The rock pressure{0} exceeded what the weakened structure could take, and the machine was crushed.":"岩盤の圧力が{0}弱った構造の限界を超え、マシンは押しつぶされました。",
+"The rock pressure was {0} while the structure could only take {1} (load: {2}%).":"岩盤の圧力は {0}、構造が耐えられたのは {1} まででした(負荷:{2}%)。",
+"The armor was at only {0}%, so it could take less.":"装甲は {0}% しかなく、耐えられる力が下がっていました。",
+"Dents in the hull weakened the structure by another {0}%.":"船体のへこみで構造がさらに {0}% 弱っていました。",
+"The rock was hotter than the heat limit, so the hull softened.":"岩盤が耐熱限界より熱く、船体が軟化しました。",
+"Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"上の小さなマシンをタップ:構造負荷が 80% を超えたら危険です。引き返しましょう。",
+"A stronger armor ({0}) withstands higher pressure.":"より強い装甲 ({0}) は高い圧力に耐えます。"
 };
 })(typeof window!=='undefined'?window:globalThis);

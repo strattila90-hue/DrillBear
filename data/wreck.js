@@ -12,6 +12,11 @@ W.WRECK=F({
  CAP_T1:2,CAP_T_MIN:.3,       // hőlágyulás: a hőhatárig 1, a hőhatár CAP_T1-szeresénél CAP_T_MIN
  CRUSH_MIN:.3,                // ennél jobban nem lapul (motorblokk, váz)
  IMP_N:128,IMP_STEPS:8192,IMP_TCH:4, // a sugár-görbe mintái; a számítás lépései; vizsgált idő a jellemző idő szorzójaként
+ CR_WARN:.8,CR_ALARM:.95,CR_LIM:1.01,CR_NOW:1.2, // terhelés / teherbírás: recsegés, horpadás, visszaszámlálás, azonnali összeroppanás
+ CR_S:5,CR_BACK_S:30,CR_HOLD:.94,  // haladék, mp; haladék visszatérés után; távollétben eddig megy le magától
+ DENT_RATE:.004,DENT_MAX:.3,DENT_HIT:.4,DENT_HP:.3, // horpadás 1/s a határon; legnagyobb; becsapódás: a sérülés ekkora része; a pajzs vesztesége a horpadás arányában
+ ROCK_RHO:2700,CR_SPAN_M:9.5, // a gépet nyomó kőzet, kg/m³; a behorpadás leghosszabb útja a csuklótól, m
+ CR_PRE_S:.8,CR_SHOW_S:1.5,CR_END_S:6.4, // a jelenet: előjáték, a lassított összeroppanás hossza, vége, s
  // --- nukleáris jellegű robbanás ---
  YIELD_KT:F([.2,.3,.5,.8,1.2,2,4,7,12,20]), // hatóerő a fúrófej szintje szerint, kt TNT (játékegyensúly, nem mért adat)
  KG_PER_KT:1e6,J_PER_KT:4.184e12,
