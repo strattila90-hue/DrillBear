@@ -57,6 +57,6 @@ const SZ={COST,SCOST,buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
   const e=SZ.eta();if(e.s!==null||e.p!==null){x.textAlign='right';x.fillStyle=e.p!==null?'#ffd23c':'#ff7a5a';x.fillText(e.p!==null?'P '+e.p.toFixed(1)+' mp':'S '+e.s.toFixed(1)+' mp',px+w-5,py+9)}
   x.restore()}};
 W.SZ=SZ;
-if(W.on){on('frame',dt=>{try{SZ.step(Math.min(dt,.5))}catch(e){}});on('hud',V=>SZ.hud(V))}
+if(W.on){on('frame',dt=>{if(W.PAU&&PAU.held)return;try{SZ.step(Math.min(dt,.5))}catch(e){}});on('hud',V=>SZ.hud(V))}
 if(W.BP)BP.extras.push(()=>SZ.html());
 })(typeof window!=='undefined'?window:globalThis);

@@ -82,6 +82,7 @@ W.PHYSDATA=Object.freeze({
  SURF_LIFT_M:14.8,          // ennyivel tolják ki a gépet (a gép hossza), m
  // időlépés (CLAUDE.md 2.3): valós idejű ciklus fix lépéssel, hosszú szünet/offline idő nagy lépésekben
  FIXED_DT_S:1/60,           // a valós idejű fizika lépésköze, s
+ GAP_S:1,                   // v7.50: ennél hosszabb kimaradás (alvó kijelző, bezárt játék) nem játékidő: a gép közben állt, semmi nem fut le utólag, s
  CATCHUP_S:.25,             // ennél hosszabb kimaradás (háttér, alvás, offline) felzárkóztató integrálás, s
  MAX_TICKS:8,               // ennyi fix lépésnél többet egy képkocka nem futtat (spirál-védelem)
  // v6.15 A: független futómű (core/physics/susp.js) – görgőnként rugó + csillapító, a lánc/talaj merev kontaktus-rugó

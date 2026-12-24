@@ -623,3 +623,6 @@ body.cin #bldGo{display:none!important}
 #srfCard:not(.shop){font-size:14.5px!important;opacity:1;max-height:min(46vh,320px)!important}
 #srfCard:not(.shop) .srh{font-size:18px}
 #srfCard:not(.shop) .row .b{min-height:52px;font-size:17px}
+/* v7.50: szünet – elsötétített játéktér, középen a folytatás gombja (js/pause.js) */
+#pauOv{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding-bottom:24vh;background:rgba(8,6,4,.55);touch-action:none}
+#pauOv .du-btn{min-width:190px;min-height:60px}

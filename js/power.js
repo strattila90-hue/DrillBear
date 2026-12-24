@@ -82,7 +82,7 @@ function audioInit(){if(AU||typeof AC==='undefined'||!AC)return;AU={};
  AU.go=AC.createOscillator();AU.go.type='sawtooth';AU.gfl=AC.createBiquadFilter();AU.gfl.type='lowpass';AU.gfl.frequency.value=240;AU.gg=AC.createGain();AU.gg.gain.value=0;AU.go.connect(AU.gfl);AU.gfl.connect(AU.gg);AU.gg.connect(AC.destination);AU.go.start();
  if(typeof NB!=='undefined'&&NB){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.9;AU.nzg=AC.createGain();AU.nzg.gain.value=0;s.connect(f);f.connect(AU.nzg);AU.nzg.connect(AC.destination);s.start();AU.nz=1}}
 function audio(){if(typeof AC==='undefined'||!AC)return;if(!AU)audioInit();if(!AU)return;
- const t=AC.currentTime,v=(S.set.vol||0)/100,tier=ERA('d'),rpm=ENG.rpm,prox=S.depth<4?1:.4,f0=[22,24,32,40,48,56,60][tier],run=rpm>.02&&v>0;
+ const t=AC.currentTime,v=W.PAU&&PAU.held?0:(S.set.vol||0)/100,tier=ERA('d'),rpm=ENG.rpm,prox=S.depth<4?1:.4,f0=[22,24,32,40,48,56,60][tier],run=rpm>.02&&v>0;
  AU.eo.type=tier>=4?'sine':'sawtooth';AU.eo.frequency.setTargetAtTime(f0*(.35+.9*rpm)*(1+(Math.random()-.5)*.03),t,.05);AU.ef.frequency.setTargetAtTime(110+rpm*140,t,.1);
  AU.eg.gain.setTargetAtTime(run?(.04+.08*ENG.ld)*v*(tier>=4?.7:1):0,t,.08);
  AU.so.frequency.setTargetAtTime(90+260*clamp(ENG.cr/.8,0,1)+Math.random()*30,t,.04);AU.sg.gain.setTargetAtTime(ENG.phase==='crank'&&v>0?.06*v:0,t,.05);

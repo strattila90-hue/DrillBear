@@ -199,7 +199,7 @@ const st=document.createElement('style');st.textContent=`.pb.brk{background:line
 let AU=null;
 function aud(){if(typeof AC==='undefined'||!AC)return;if(!AU){AU={};AU.so=AC.createOscillator();AU.so.type='sawtooth';AU.sf=AC.createBiquadFilter();AU.sf.type='bandpass';AU.sf.frequency.value=1800;AU.sf.Q.value=6;AU.sg=AC.createGain();AU.sg.gain.value=0;AU.so.connect(AU.sf);AU.sf.connect(AU.sg);AU.sg.connect(AC.destination);AU.so.start()}
  if(!AU.fg&&typeof NB!=='undefined'&&NB){const mk=(ty,f,q)=>{const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=ty;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(Math.random());return{fl,g}};const a=mk('bandpass',1500,1.2),b=mk('highpass',900,.7);AU.fb=a.fl;AU.fg=a.g;AU.wg=b.g}
- const t=AC.currentTime,v=(S.set.vol||0)/100,sp=Math.min(1,NET.vz/30),b=NET.bk;
+ const t=AC.currentTime,v=W.PAU&&PAU.held?0:(S.set.vol||0)/100,sp=Math.min(1,NET.vz/30),b=NET.bk;
  if(AU.fg){AU.fg.gain.setTargetAtTime(v>0?b*sp*.35*v*(Math.random()<.6?1:.5):0,t,.04);AU.fb.frequency.setTargetAtTime(900+NET.vz*25+Math.random()*300,t,.05);AU.wg.gain.setTargetAtTime(v>0&&NET.falling?clamp(NET.vz/70,0,1)*.28*v:0,t,.1)}
  AU.so.frequency.setTargetAtTime(900+NET.vz*35+Math.random()*80,t,.04);AU.sg.gain.setTargetAtTime(v>0?b*sp*.07*v:0,t,.05)}
 const rr=(x,a,b,c,d,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);else x.rect(a,b,c,d)};

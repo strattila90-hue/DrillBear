@@ -2,6 +2,7 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"Stk.","min":"Min.","h":"Std.","d":"T.","s":"s"};
 W.I18N_PACK={
+"Pause":"Pause",
 "Short film":"Kurzfilm",
 "START PLAYING":"SPIEL STARTEN",
 "Map":"Karte",

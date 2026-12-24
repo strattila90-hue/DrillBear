@@ -1,6 +1,6 @@
 # Terv: távollét, beomlás, kötbér, liftállomás (a lista 4. pontja, K1–K6)
 
-Állapot: **terv, kód csak tulajdonosi jóváhagyás után.** Alapja a `docs/TERV_v719.md`, a mai játékhoz igazítva.
+Állapot: **jóváhagyva (2026-12-24), a 10. pont mind az öt döntése a javaslat szerint.** Alapja a `docs/TERV_v719.md`, a mai játékhoz igazítva.
 
 ## 1. Mi van már kész a régi K1–K6-ból
 
@@ -81,3 +81,17 @@
 3. Kötbér: a napi bevétel 20%-ától naponta +5 százalékpont, legfeljebb 60%, alsó korláttal – megfelel?
 4. Időgyorsítás: normál játékban legfeljebb ×60, a gyorsabb csak Sandboxban (javasolt)? Enélkül a határidőnek nincs tétje.
 5. Jelentés táblaírón: kimarad (javasolt)?
+
+## 11. Tulajdonosi módosítások (2026-12-24) – ezek felülírják a fentieket
+
+1. **Szünet** (kész, `js/pause.js`): háttérben, a Szünet gombnál és más lapon a gép és a hangja áll, visszatéréskor folytatja; kihagyott idő nem fut le utólag. A bázis épületei dolgoznak.
+2. **Beomlás:** 10 perc helyett 1–3 óra (a legrövidebb, amely nem látszik a grafikán és a sebességen; mérés dönti el).
+3. **Nincs időgyorsítás normál játékban.** A zuhanás érzete a mai ×60-as beállításé. A gyorsaságot a fúrófej adja: a kezdő fej a mai ×1, a legjobb különleges fej a mai ×60–70 megfelelője.
+4. Liftállomás minden új kilométernél, a daru leenged.
+5. Végigjátszás mérése -> határidő.
+6. Határidő, kötbér: egy sor a Depóban; 20% + 5 pp/nap, legfeljebb 60%; teli tank és teljes javítás ára mindig marad; Sandboxban nincs; kihagyásból legfeljebb 48 óra számít.
+7. Táblaírós jelentés kimarad.
+8. HAZA / Felszín: átmeneti animációval egyből a felszínre.
+9. A durranás és a puffanás meg is legyen rajzolva, ne csak szóljon.
+
+Minden lépés után megállás és próba-APK; fő ág és éles csak telefonpróba után, engedéllyel.

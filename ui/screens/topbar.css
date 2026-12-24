@@ -110,3 +110,4 @@ html.cdkon #nv button .ok{top:3px!important}
 @keyframes cashUp{0%{color:#7dff8a;text-shadow:0 0 10px rgba(125,255,138,.8);transform:scale(1.06)}100%{color:inherit;text-shadow:none;transform:none}}
 /* Google Play-változat: a frissítést a Play végzi */
 html[data-play] #tbU{display:none!important}
+#top #tbP[hidden]{display:none}

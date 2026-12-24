@@ -63,7 +63,7 @@ const STM={rp:0,vl:0,rl:0,ch:0,pf:0,A:null,
  aud(dt){if(typeof AC==='undefined'||!AC||typeof NB==='undefined'||!NB)return;
   if(!STM.A){const A=STM.A={};const mk=(ty,f,q)=>{const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const fl=AC.createBiquadFilter();fl.type=ty;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(Math.random());return{fl,g}};
    A.hiss=mk('highpass',2800,.7);A.ch=mk('bandpass',260,1.1);A.wo=AC.createOscillator();A.wo.type='sine';A.wo.frequency.value=900;A.wg=AC.createGain();A.wg.gain.value=0;A.wo.connect(A.wg);A.wg.connect(AC.destination);A.wo.start()}
-  const A=STM.A,t=AC.currentTime,v=(S.set.vol||0)/100,o=STM.st();if(!o)return;
+  const A=STM.A,t=AC.currentTime,v=W.PAU&&PAU.held?0:(S.set.vol||0)/100,o=STM.st();if(!o)return;
   A.hiss.g.gain.setTargetAtTime(STM.vl*.13*v,t,.05);A.wg.gain.setTargetAtTime(STM.vl>.3&&v>0?.035*v*STM.vl:0,t,.05);A.wo.frequency.setTargetAtTime(820+STM.vl*260+o.p*180,t,.08);
   // csuffogás: ütem és hangerő a terheléssel; elektromos / reaktoros hajtásnál nincs
   const run=S.en&&(S.st!=='idle'||(typeof rate!=='undefined'&&rate>.3))&&ERA('d')<4&&v>0;STM.ch-=dt;

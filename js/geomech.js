@@ -81,7 +81,7 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   const th=GM.thermal(g.ct,e.tier);if(GM.cutter(e.tier).k==='pdc'&&th.x>0&&!g.ph){g.ph=1;ev.push('pdcHot')}else if(th.x<=0)g.ph=0;
   return ev},
  // ---- a játékhoz kötés ----
- paused(){try{if(typeof document!=='undefined'&&document.hidden)return true;if(typeof document!=='undefined'&&document.querySelector&&document.querySelector('#mm'))return true}catch(e){}return false},
+ paused(){if(W.PAU&&PAU.held)return true;try{if(typeof document!=='undefined'&&document.hidden)return true;if(typeof document!=='undefined'&&document.querySelector&&document.querySelector('#mm'))return true}catch(e){}return false},
  env(){const d=Math.max(0,num(S.depth,0));let li=0,ucs=100,r=.5,ld=.5,rpm=1,b=false;try{const L=layer(d);li=LY.indexOf(L);ucs=HR[li]}catch(e){}
   try{r=typeof HEAT==='number'?HEAT:.5}catch(e){}try{if(W.ENG)ld=ENG.ld}catch(e){}try{if(W.RPM)rpm=RPM.k()}catch(e){}try{b=!!base()}catch(e){}
   const drill=S.st!=='idle'&&S.mode==='drill',moving=S.st!=='idle'&&S.mode==='travel';

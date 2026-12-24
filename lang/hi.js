@@ -2,6 +2,7 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"नग","min":"मिनट","h":"घंटे","d":"दिन","s":"से","m":"मी","km":"किमी"};
 W.I18N_PACK={
+"Pause":"विराम",
 "Short film":"लघु फ़िल्म",
 "START PLAYING":"खेल शुरू करें",
 "Map":"नक्शा",

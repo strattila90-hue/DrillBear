@@ -26,6 +26,7 @@ window.I18N_DICT={
 "üres": "empty",
 "A GÉP": "THE MACHINE",
 "Bezár": "Close",
+"Szünet": "Pause",
 "Egyéb": "Other",
 "Ezüst": "Silver",
 "Határ": "Limit",

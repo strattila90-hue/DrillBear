@@ -2,6 +2,7 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"шт.","min":"хв","h":"год","d":"дн.","s":"с","m":"м","km":"км","kg":"кг","t":"т"};
 W.I18N_PACK={
+"Pause":"Пауза",
 "Short film":"Короткий фільм",
 "START PLAYING":"ПОЧАТИ ГРУ",
 "Map":"Карта",

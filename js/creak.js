@@ -40,5 +40,5 @@ const CRK={t:2,last:'',
   lp.type='lowpass';lp.frequency.value=380;lp.Q.value=9;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08*v,t+.12);g.gain.exponentialRampToValueAtTime(.0006,t+d);
   o.connect(lp);lp.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}};
 W.CRK=CRK;
-if(W.on)on('frame',dt=>{try{CRK.frame(Math.min(dt,.5))}catch(e){if(W.DBG)DBG.err='creak: '+(e.message||e)}});
+if(W.on)on('frame',dt=>{if(W.PAU&&PAU.held)return;try{CRK.frame(Math.min(dt,.5))}catch(e){if(W.DBG)DBG.err='creak: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

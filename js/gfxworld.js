@@ -94,7 +94,7 @@ const GW={
   GW.tv=tv;GW.hd=hd;
   // 5) render és beillesztés a világpufferbe 1:1 (a barlangok külön menetben, a Canvas2D barlangháttér helyén: cavePass)
   G.lay.fx.visible=false;if(W.WGL&&Ys!==undefined&&hd&&W.WGL.frame(x,s,w,h,cx,cy,rx,ry,K,Ys,LY,lcc))W.WGL.blur(G.root,Wd,Hd,s,cy,K,ox,oy,ppm);/* Ys: a sütött darabok futhatnak (index.html) */
-  G.app.renderer.render(G.root);G.frames++;
+  G.app.renderer.render(G.root);G.frames++;if(W.GFXP&&GFXP.pendW)GFXP.mergeW(G.app);/* v7.50: a forduló szikrái és szemcséi ugyanebben a képben */
   const t0=GW.now();x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();
   GW.on=true;GW.cav=true;GW.slowAdd(GW.now()-t0);return true},
  /* v7.14: szín (0xRRGGBB) sötétítése f-szeresre – egész műveletek, nincs foglalás */

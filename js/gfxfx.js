@@ -11,7 +11,7 @@ const D=W.FXDATA;
 const GS=6,PS=5,SS=8;
 const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,T:null,
  GR:new Float32Array(D.GR_MAX*GS),PF:new Float32Array(D.PF_MAX*PS),SP:new Float32Array(D.SP_MAX*SS),ng:0,np:0,ns:0,
- col:null,N:new Uint32Array([0x6b5a44,0x6b5a44,0x6b5a44]),dN:0xd8cbb4,st:{frames:0,ms:0,n:0,merged:0},off:false,pend:false,pendF:-9,fc:0,bx0:0,by0:0,bx1:0,by1:0,
+ col:null,N:new Uint32Array([0x6b5a44,0x6b5a44,0x6b5a44]),dN:0xd8cbb4,st:{frames:0,ms:0,n:0,merged:0},off:false,pend:false,pendF:-9,pendW:false,opt:{clear:false},fc:0,bx0:0,by0:0,bx1:0,by1:0,
  want(){if(GFXP.off||!GFXP.ok)return false;const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app===GFXP.app)},
  // termelők: csak a lapos tömbökbe írnak (a C2D felhasználói térben, képpontban)
  grain(x,y,s,sh,a,i){if(GFXP.ng>=D.GR_MAX||!(Number.isFinite(x)&&Number.isFinite(y)&&s>0))return;const o=GFXP.ng++*GS,G=GFXP.GR;G[o]=x;G[o+1]=y;G[o+2]=s;G[o+3]=sh;G[o+4]=a;G[o+5]=i},
@@ -57,11 +57,15 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
    s.width=w*D.SP_W;s.height=L;s.alpha=SP[o+7];s.tint=0xff0000|((SP[o+5]&255)<<8)|(SP[o+6]&255)}
   GFXP.st.n=ng+np+ns;
   if(mg){GFXP.pend=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
+  /* v7.50: csuklós rajznál (forduló) a szemcsék a KÖVETKEZŐ képkocka világ-menetébe kerülnek (js/gfxworld.js draw vége), ha ott minden járat és kőzet
+     a videokártyán van – így nincs harmadik Pixi-kép és teljes másolás képkockánként */
+  if(W.JSK&&JSK.live&&W.GW&&GW.on&&W.WGL&&WGL.all&&WGL.B){GFXP.pendW=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
   // saját menet
   const t0=W.GW?GW.now():0;G.size(Wd,Hd);S.visible=true;G.app.renderer.render(S);
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,X0,Y0,X1-X0,Y1-Y0,X0,Y0,X1-X0,Y1-Y0);x.restore();
   if(W.GW){const dt=GW.now()-t0;GW.slowAdd(dt);GFXP.st.ms=dt}GFXP.st.frames++;return true},
  // a közös menetbe (GMACH.render) kerülhet-e: az előző képkockában előkészítve, ugyanazon a Pixi-alkalmazáson
+ mergeW(app){const p=GFXP.pendW;GFXP.pendW=false;if(!p||GFXP.pendF!==GFXP.fc-1||!GFXP.stage||GFXP.app!==app)return false;GFXP.stage.visible=true;app.renderer.render(GFXP.stage,GFXP.opt);return true},
  merge(app){return!!(GFXP.pend&&GFXP.pendF===GFXP.fc-1&&GFXP.stage&&GFXP.app===app)}
 };
 W.GFXP=GFXP;

@@ -72,7 +72,7 @@ const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:
   const p=LV.pop;if(p){p.t+=V.dt||.016;if(p.t>2.6)LV.pop=null;else{const u=p.t/2.6;x.save();x.globalAlpha=Math.min(1,(1-u)*2);x.font='bold 18px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillStyle='#fff0c0';x.shadowColor='rgba(255,140,30,.9)';x.shadowBlur=14;x.fillText('{i:glint} '+p.n,w/2,(V.hv||V.h)*.42-u*30);x.restore()}}}
 };
 W.LAVA=LV;
-if(W.on){on('frame',dt=>{try{LV.frame(Math.min(+dt||0,.25))}catch(e){if(W.DBG)DBG.err='lava: '+(e.message||e)}});
+if(W.on){on('frame',dt=>{if(W.PAU&&PAU.held)return;try{LV.frame(Math.min(+dt||0,.25))}catch(e){if(W.DBG)DBG.err='lava: '+(e.message||e)}});
  on('world.front',V=>{try{LV.world(V)}catch(e){if(W.DBG)DBG.err='lava2: '+(e.message||e)}});
  on('hud',V=>{try{if(!(W.CIN&&CIN.on))LV.hud(V)}catch(e){if(W.DBG)DBG.err='lava3: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

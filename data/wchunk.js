@@ -20,9 +20,9 @@ W.WCHDATA=Object.freeze({
  SURF_PX:-240,    // A/B csak ha a felszín ennyivel a kép teteje fölött van (CSS-képpont) – a felszíni rajz sorrendje változatlan; fölötte a C-készlet (csak járatok)
  TUN_PAD:80,      // egy járatszakasz változásakor ekkora ráhagyással (CSS-képpont) sül újra a környező darab (fal, homlokfal, törmelék)
  MOVE_PX:1,       // v7.48: a járatvég / a vágási pont ennél kisebb elmozdulása (világpuffer-képpont) még nem süt újra – a gép takarja, a következő lépés pótolja
- RE_MS:90,        // v7.49: fúrás közben a megváltozott látható darab legfeljebb ennyi időnként sül újra (addig az előző képe marad, nem hiányzik) ...
- RE_PX:24,        // ... vagy ha a járat ennél többet változott rajta (világpuffer-képpont)
- RE_N:2,          // képkockánként legfeljebb ennyi megváltozott darab sül újra
+ RE_MS:200,       // v7.49: fúrás közben a megváltozott látható darab legfeljebb ennyi időnként sül újra (addig az előző képe marad, nem hiányzik) ...
+ RE_PX:110,       // ... vagy ha a járat ennél többet változott rajta (világpuffer-képpont). v7.50: 24-ről – gyors fúrásnál szinte minden képkocka sütött; a frissen fúrt járatvéget a gép teste takarja
+ RE_N:1,          // képkockánként legfeljebb ennyi megváltozott darab sül újra (v7.50: 2-ről)
  ORE_M:8,         // kitermelt ásványnál a gép ekkora környezetében sülnek újra a darabok (nem az egész készlet), m
  TILT_KEEP:2,     // v7.49: a homály kis képe ennyi további képkockában újra felhasználva, a kamera elmozdulásával eltolva (a kőzet a világhoz rögzített) ...
  TILT_SHIFT:.05,  // ... ha az elmozdulás a képmagasság ekkora hányadánál kisebb
