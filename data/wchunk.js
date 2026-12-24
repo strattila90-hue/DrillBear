@@ -13,6 +13,9 @@ W.WCHDATA=Object.freeze({
  POOL_MAX:4,      // v7.18: ennyi szabad darab-vászon marad tartalékban; a többi felszabadul (0×0)
  STABLE:6,        // ennyi azonos léptékű képkocka után kezd sütni (nagyítás-animáció alatt a közvetlen rajz fut)
  BUILD_MS:4,      // képkockánkénti közös sütési keret (ms, a készletekre), ha látható darab hiányzik (legalább egy mindig elkészül); előre sütés csak sütés nélküli képkockában, egy darab
+ FAST_PX:3,       // zuhanás / emelkedés: képkockánként ennyi világpuffer-képponttól az előre sütés a mozgás irányába nyúlik (oldalra és visszafelé nem)
+ AHEAD_PX:768,    // ... ekkora sávban
+ WARM_PX:3000,    // emelkedéskor a felszíni határ (SURF_PX) előtt ennyi CSS-képponttal kezdődik a C-készlet sütése, képkockánként egy darab – a felszínre érés nem akad
  MARGIN:256,      // az előre sütött sáv szélessége (világpuffer-képpont)
  SURF_PX:-240,    // A/B csak ha a felszín ennyivel a kép teteje fölött van (CSS-képpont) – a felszíni rajz sorrendje változatlan; fölötte a C-készlet (csak járatok)
  TUN_PAD:80,      // egy járatszakasz változásakor ekkora ráhagyással (CSS-képpont) sül újra a környező darab (fal, homlokfal, törmelék)

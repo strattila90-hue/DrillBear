@@ -44,7 +44,7 @@ t('C-készlet: a felszín közelében csak a járatok sülnek (HSLAB/ORB/HGND n�
 t('C-készlet a sorrendben: a tunLoop helyén, átmeneti egyszínű tartalékkal (SCN.fb) csak ha a darab várható; WCH.over esetén a mintás rajz marad',()=>{
  const ix=rd('index.html');ok(/const wchC=!wchB&&!!\(window\.WCH&&WCH\.onC\)&&WCH\.draw\(x,WCH\.C\),tnD=!wchB&&!wchC;/.test(ix));
  ok(/if\(tnD\)\{if\(window\.SCN\)SCN\.fb=\(wchOn\?WCH\.rdy\(WCH\.B\):!!\(window\.WCH&&WCH\.onC\)&&WCH\.rdy\(WCH\.C\)\)&&!WCH\.over\?1:0;/.test(ix));ok(/if\(tnD\)\{TNLT=0;if\(window\.SCN\)SCN\.fb=0\}if\(tnD\)x\.restore\(\);/.test(ix));
- ok(/if\(window\.WCH\)\{WCH\.on=WCH\.onC=WCH\.over=false\}/.test(ix),'a C-jelző képkockánként nullázódik');ok(/if\(wchOn\|\|\(window\.WCH&&WCH\.onC\)\)WCH\.P\.lcc=lcc;/.test(ix));
+ ok(/if\(window\.WCH&&!\(gwOn&&wchP\)\)\{WCH\.on=WCH\.onC=WCH\.over=false\}/.test(ix),'a C-jelző képkockánként nullázódik');ok(/if\(wchOn\|\|\(window\.WCH&&WCH\.onC\)\)WCH\.P\.lcc=lcc;/.test(ix));
  const g=boot();g.T.S.depth=10;g.T.S.tn=[[0,0,0,60,1]];for(let i=0;i<5;i++)g.T.drawF(1000+i*16);eq(g.sb.SCN.fb,0,'a tartalék-jelző a rajz után nullázódik')});
 t('az egyszínű tartalék csak átmeneti: kamera-nagyítás közben (változó lépték) a készlet nem „kész-közeli” (WCH.rdy hamis → mintás élő rajz); beállt léptéknél igaz, és a darab elkészül',()=>{
  const r=wrig(),W=r.W,Dd=r.sb.WCHDATA;for(let i=0;i<30;i++){r.fr(1500,1.15+i*.01);W.draw(r.x,W.B);eq(W.rdy(W.B),false,'mozgó lépték: '+i)}

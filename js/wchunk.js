@@ -22,11 +22,11 @@
 W.MODS=W.MODS||[];W.MODS.push('wchunk');
 const D=W.WCHDATA||{SZ:512,MAX_A:14,MAX_B:14,MAX_C:14,MEM_CH:64,POOL_MAX:4,STABLE:6,BUILD_MS:4,MARGIN:256,SURF_PX:-240,TUN_PAD:80,LASTN:4,SHIFT_N:8,SCAN_MS:2000,FADE_Q:32};
 const now=()=>W.performance&&performance.now?performance.now():Date.now();
-const mk=(id,min)=>({id,min,max:min,map:new Map(),kSc:0,kK:0,kQ:-1,kLY:null,kLo:-1,kLc:'',kOk:-1,kOn:-1,kN:0,miss:0});
-const POOL=[];
+const mk=(id,min)=>({id,min,max:min,map:new Map(),kSc:0,kK:0,kQ:-1,kLY:null,kLo:-1,kLc:'',kOk:-1,kOn:-1,kN:0,miss:0,gl:false,full:false,i0:0,i1:-1,j0:0,j1:-1});
+const POOL=[],PGL=[];/* PGL: a videokártyás darabok (js/wchunkgl.js) tartaléka */
 const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a képkockában sütésre fordított idő (ms) és darabszám – a készletek közös kerete */
  A:mk(0,D.MAX_A),B:mk(1,D.MAX_B),C:mk(2,D.MAX_C||14),
- st:{built:0,blit:0,fall:0,inv:0,flush:0,evict:0,over:0,shift:0},
+ st:{built:0,blit:0,fall:0,inv:0,flush:0,evict:0,over:0,shift:0},dy:0,/* a kamera függőleges sebessége (világpuffer-képpont / képkocka, + = lefelé) */
  P:{sc:1,e:0,f:0,w:0,h:0,cx:0,cy:0,rx:0,ry:0,K:1,Ys:0,LY:null,lcc:'',cy0:0},
  /* képkocka eleje: igaz, ha ebben a képkockában az A/B-darabok használhatók (mélyben); WCH.onC: a C-készlet (felszín közelében); a kamera adatai a P-be (nincs foglalás) */
  frame(x,dp,w,h,cx,cy,rx,ry,K,Ys,LY){WCH.on=false;WCH.onC=false;WCH.over=false;if(WCH.off||!x||!LY||!(K>0)||!(dp>0)||!Number.isFinite(Ys)||typeof document==='undefined'||!document.createElement)return false;
@@ -34,11 +34,24 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
      diagnosztikai próbája alatt nem (eddig a teljes GPU-bontás alatt ki volt kapcsolva) */
   if(W.GPUB&&GPUB.off('wch'))return false;if(W.FXG&&FXG.wd&&FXG.wd('wch'))return false;if(typeof W.tunLoop!=='function')return false;
   const Z=W.ZM,az=Z&&Z.az>0?Z.az:1,P=WCH.P;P.sc=dp*az;P.e=Z?dp*(Z.atx||0):0;P.f=Z?dp*(Z.aty||0):0;
-  if(!(P.sc>0)||!isFinite(P.e)||!isFinite(P.f))return false;P.w=w;P.h=h;P.cx=cx;P.cy=cy;P.rx=rx;P.ry=ry;P.K=K;P.Ys=Ys;P.LY=LY;
+  if(!(P.sc>0)||!isFinite(P.e)||!isFinite(P.f))return false;{const v=(ry-P.ry)*K*P.sc;WCH.dy=P.sc>0&&v>-D.SZ&&v<D.SZ?v:0}P.w=w;P.h=h;P.cx=cx;P.cy=cy;P.rx=rx;P.ry=ry;P.K=K;P.Ys=Ys;P.LY=LY;
   WCH.n++;WCH.bt=0;WCH.nb=0;WCH.track();const deep=Ys<D.SURF_PX;
   /* a nem használt készlet darabjai felszabadulnak (memória): mélyben a C, a felszín közelében az A és a B */
-  if(deep){if(WCH.C.map.size)WCH.clear(WCH.C)}else{if(WCH.A.map.size)WCH.clear(WCH.A);if(WCH.B.map.size)WCH.clear(WCH.B)}
+  if(deep){if(WCH.C.map.size&&!WCH.near())WCH.clear(WCH.C)}else{if(WCH.A.map.size)WCH.clear(WCH.A);if(WCH.B.map.size)WCH.clear(WCH.B)}
   WCH.on=deep;WCH.onC=!deep;return deep},
+ /* a felszíni határhoz közel (a C-készlet előre sülhet) */
+ near(){return WCH.P.Ys>D.SURF_PX-(D.WARM_PX||0)},
+ /* emelkedés közben, sütés nélküli képkockában: a felszín közelében kellő járatdarabok egyenként előre */
+ warm(){if(!WCH.on||WCH.nb!==0||!(WCH.dy<0)||!WCH.near())return;const T=WCH.C,P=WCH.P;if(!WCH.same(T)){if(T.map.size)WCH.clear(T);T.kN=0}if(T.kN<D.STABLE){T.kN++;return}
+  const Tc=D.SZ/P.sc,U0=P.rx*P.K-P.cx,i0=Math.floor(U0/Tc),i1=Math.floor((U0+P.w)/Tc),j1=Math.floor((P.h-D.SURF_PX)/Tc),nv=(i1-i0+1)*(j1+1);if(nv>D.MEM_CH)return;if(nv>T.max)T.max=nv;
+  for(let j=j1;j>=0;j--)for(let i=i0;i<=i1;i++)if(!T.map.has(WCH.key(i,j))){WCH.bake(T,i,j);if(WCH.nb)return}},
+ /* van-e járat a darabon (C-készlet: üres darabhoz nem kell vászon) */
+ hasTun(i,j){const S_=W.S||(typeof S!=='undefined'?S:null),tn=S_&&S_.tn;if(!Array.isArray(tn))return true;const P=WCH.P,Tc=D.SZ/P.sc,p=D.TUN_PAD,k=1/P.K,x0=(i*Tc-p)*k,x1=((i+1)*Tc+p)*k,y0=(j*Tc-p)*k,y1=((j+1)*Tc+p)*k;
+  for(let q=0;q<tn.length;q++){const t=tn[q];if(t&&!(Math.max(t[0],t[2])<x0||Math.min(t[0],t[2])>x1||Math.max(t[1],t[3])<y0||Math.min(t[1],t[3])>y1))return true}return false},
+ /* a készlet a videokártyán (js/wchunkgl.js) vagy 2D vásznon; váltáskor újra sül */
+ mode(T,g){if(T.gl===g)return;WCH.clear(T);T.gl=g},
+ glDrop(){while(PGL.length)W.WGL.drop(PGL.pop())},
+ give(t){if(t.cv)(t.gl?PGL:POOL).push(t)},
  /* v7.18: a készlet léptéke már állandó (a darab a következő képkockákban elkészül) – csak ekkor rajzolhat a hívó átmeneti egyszínű tartalékot; kamera-mozgás közben a mintás rajz marad */
  rdy(T){return T.kN>=D.STABLE},
  lo(){try{return W.THEME&&THEME.lo&&THEME.lo()?1:0}catch(e){return 0}},
@@ -53,17 +66,18 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  /* a szabad vásznak tartaléka legfeljebb POOL_MAX; a többi felszabadul (a böngésző visszaveheti a GPU-memóriát) */
  /* v7.19 K0: a szabad darab-vásznak száma (állapotkép-napló) */
  pn(){return POOL.length},
- poolTrim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}},
- free(T,k){const t=T.map.get(k);if(!t)return;T.map.delete(k);POOL.push(t)},
- clear(T){T.map.forEach(t=>{POOL.push(t)});T.map.clear();WCH.st.flush++;WCH.poolTrim()},
+ poolTrim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}while(PGL.length>m)W.WGL.drop(PGL.pop())},
+ free(T,k){const t=T.map.get(k);if(!t)return;T.map.delete(k);WCH.give(t)},
+ clear(T){T.full=false;T.map.forEach(WCH.give);T.map.clear();WCH.st.flush++;WCH.poolTrim()},
  flush(){WCH.clear(WCH.A);WCH.clear(WCH.B);WCH.clear(WCH.C);WCH.A.kLY=WCH.B.kLY=WCH.C.kLY=null},
  /* a járatokat tartalmazó készletek (B, C) kiürítése – pl. a járatfal-minta ki/be (js/fxguard.js) */
  tunFlush(){WCH.clear(WCH.B);WCH.clear(WCH.C)},
  key(i,j){return i*100003+j},
  /* új darab: ha a készlet tele, a legrégebben használt, ebben a képkockában NEM használt darab vászna kerül újra (v7.18);
     ha ilyen nincs, null – a hívó nem süt (a látható darabok sosem ürítik ki egymást) */
- alloc(T,i,j){const k=WCH.key(i,j),n=WCH.n;let t=null;if(T.map.size>=T.max){let ok=null,ou=Infinity;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)return null;t=T.map.get(ok);T.map.delete(ok);WCH.st.evict++}
-  if(!t)t=POOL.pop()||null;if(!t){const cv=document.createElement('canvas');cv.width=cv.height=D.SZ;t={cv,c:cv.getContext('2d'),u:0}}else if(t.cv.width!==D.SZ){t.cv.width=t.cv.height=D.SZ}t.u=n;T.map.set(k,t);return t},
+ alloc(T,i,j,em){const k=WCH.key(i,j),n=WCH.n;let t=null;if(T.map.size>=T.max){let ok=null,ou=Infinity;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)return null;t=T.map.get(ok);T.map.delete(ok);WCH.st.evict++;if(em||!t.cv){WCH.give(t);t=null}}
+  if(em){t={cv:null,u:n};T.map.set(k,t);return t}/* üres darab: nincs vászna */
+  if(!t)t=(T.gl?PGL:POOL).pop()||null;if(!t&&T.gl)t=W.WGL.tile();if(!t){const cv=document.createElement('canvas');cv.width=cv.height=D.SZ;t={cv,c:cv.getContext('2d'),u:0}}else if(t.cv.width!==D.SZ){t.cv.width=t.cv.height=D.SZ}t.u=n;T.map.set(k,t);return t},
  /* a készlet zsugorítása a kapacitásra (csak ha kisebb lett, pl. felbontás-csökkenés után): a nem használt darabok a tartalékba */
  shrink(T){while(T.map.size>T.max){let ok=null,ou=Infinity;const n=WCH.n;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)break;WCH.free(T,ok);WCH.st.evict++}WCH.poolTrim()},
  SY(m){const P=WCH.P;return P.cy0+(m-P.ry)*P.K},
@@ -77,28 +91,38 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
    /* járatok – a felszíni vonal alatt (ugyanaz a vágás, mint a közvetlen rajzé: rect(0, max(0, Ys), …)) */
    if(top<Tc){c.save();c.beginPath();c.rect(0,top,Tc,Tc-top);c.clip();try{W.tunLoop(c,-i*Tc,-j*Tc,K,Tc,Tc,P.lcc,1,null,true)}catch(e){}c.restore()}}
   c.globalAlpha=1;WCH.st.built++},
+ /* egy darab elkészítése a képkocka közös keretében; hamis: a készlet tele van látható darabbal */
+ bake(T,i,j){if(T.id===2&&!WCH.hasTun(i,j))return !!WCH.alloc(T,i,j,true);const t=WCH.alloc(T,i,j,false);if(!t)return false;const t0=now();WCH.paint(T,t,i,j);if(T.gl)W.WGL.up(t);WCH.bt+=now()-t0;WCH.nb++;return true},
  /* képkockánként: igaz = a készlet a darabokból kirajzolva; hamis = ebben a képkockában a hívó rajzol közvetlenül (WCH.over: mert nem fér el) */
- draw(x,T){if(!(T===WCH.C?WCH.onC:WCH.on))return false;const P=WCH.P;if(!WCH.same(T)){T.kN=0;if(T.map.size)WCH.clear(T)}if(T.kN<D.STABLE){T.kN++;return false}
+ draw(x,T){if(T.gl||!WCH.fit(T))return false;const P=WCH.P,sc=P.sc,Tc=D.SZ/sc,U0=P.rx*P.K-P.cx,V0=P.ry*P.K-P.cy;
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
+  for(let j=T.j0;j<=T.j1;j++)for(let i=T.i0;i<=T.i1;i++){const t=T.map.get(WCH.key(i,j));if(!t||!t.cv)continue;x.drawImage(t.cv,Math.round(P.e+(i*Tc-U0)*sc),Math.round(P.f+(j*Tc-V0)*sc));WCH.st.blit++}
+  x.imageSmoothingEnabled=sm;x.restore();return true},
+ /* a látható darabok megléte: hiányzók sütése, előre sütés; igaz = a látható rész (T.i0…j1) teljes */
+ fit(T){if(!(T===WCH.C?WCH.onC:WCH.on))return false;const P=WCH.P;if(!WCH.same(T)){T.kN=0;if(T.map.size)WCH.clear(T)}if(T.kN<D.STABLE){T.kN++;return false}
   const sc=P.sc,Tc=D.SZ/sc,U0=P.rx*P.K-P.cx,V0=P.ry*P.K-P.cy,mg=D.MARGIN/sc;
   const vi0=Math.floor(U0/Tc),vi1=Math.floor((U0+P.w)/Tc),vj1=Math.floor((V0+P.h)/Tc);let vj0=Math.floor(V0/Tc);
-  if(T.id===2){if(vj0<0)vj0=0;if(vj0>vj1)return true}/* C: a felszín fölötti darabokban nincs járat – nem sül, nem másolódik */
+  if(T.id===2){if(vj0<0)vj0=0}T.i0=vi0;T.i1=vi1;T.j0=vj0;T.j1=vj1;if(vj0>vj1)return true;/* C: a felszín fölötti darabokban nincs járat – nem sül, nem másolódik */
   /* kapacitás: a látható darabok + egy perem; az aktív készletek (mélyben A+B, fönt C) együtt legfeljebb MEM_CH */
   const nc=vi1-vi0+1,nr=vj1-vj0+1,nv=nc*nr,share=Math.floor((D.MEM_CH||64)/(T.id===2?1:2));
   if(nv>share){WCH.over=true;WCH.st.over++;return false}
-  const cap=Math.min(share,Math.max(T.min,nv+nc+nr+2));if(cap!==T.max){T.max=cap;if(T.map.size>cap)WCH.shrink(T)}
-  let miss=false;
+  const cap=Math.min(share,Math.max(T.min,nv+Math.max(nc+nr+2,nc*2),T.map.size));if(cap!==T.max){T.max=cap;if(T.map.size>cap)WCH.shrink(T)}
+  let miss=false;T.full=false;
   /* 1. a meglévő látható darabok megjelölése (ebben a képkockában nem ürülhetnek ki) */
-  for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){const t=T.map.get(WCH.key(i,j));if(t)t.u=WCH.n}
+  for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){const k=WCH.key(i,j),t=T.map.get(k);if(!t)continue;if(T.gl&&!W.WGL.live(t)){T.map.delete(k);W.WGL.drop(t);continue}/* a textúra-takarító elvitte */t.u=WCH.n}
   /* 2. látható hiányzó darab: a közös keretben (BUILD_MS) sül, a képkockában legalább egy; ha így sem teljes, a hívó rajzol közvetlenül */
   for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){if(T.map.has(WCH.key(i,j)))continue;
-   if(WCH.nb===0||WCH.bt<D.BUILD_MS){const t=WCH.alloc(T,i,j);if(!t){miss=true;continue}const t0=now();WCH.paint(T,t,i,j);WCH.bt+=now()-t0;WCH.nb++}else miss=true}
+   if(WCH.nb===0||WCH.bt<D.BUILD_MS){if(!WCH.bake(T,i,j))miss=true}else miss=true}
   /* előre sütés a kép széle körül: csak ha a képkockában még semmi nem sült – legfeljebb egy darab (egyenletes képkockaidő) */
-  if(!miss&&WCH.nb===0){const i0=Math.floor((U0-mg)/Tc),i1=Math.floor((U0+P.w+mg)/Tc),j1=Math.floor((V0+P.h+mg)/Tc);let j0=Math.floor((V0-mg)/Tc);if(T.id===2&&j0<0)j0=0;
-   for(let j=j0;j<=j1&&WCH.nb===0;j++)for(let i=i0;i<=i1&&WCH.nb===0;i++){if(i>=vi0&&i<=vi1&&j>=vj0&&j<=vj1)continue;if(T.map.has(WCH.key(i,j)))continue;const t=WCH.alloc(T,i,j);if(!t){j=j1+1;break}const t0=now();WCH.paint(T,t,i,j);WCH.bt+=now()-t0;WCH.nb++}}
+  T.full=!miss;/* az előre sütés megvárja, hogy a másik készlet látható része is kész legyen */const pre=!miss&&WCH.nb===0&&(T.id!==0||WCH.B.full||!WCH.B.map.size);
+  if(pre&&Math.abs(WCH.dy)>=(D.FAST_PX||1e9)){/* gyors függőleges mozgás: csak a mozgás irányában, a képhez legközelebbi sortól; a kapacitásnál nem több */
+   const dn=WCH.dy>0,m=Math.min(Math.ceil((D.AHEAD_PX||0)/D.SZ),Math.floor((T.max-nv)/nc));for(let q=1;q<=m&&WCH.nb===0;q++){const j=dn?vj1+q:vj0-q;if(T.id===2&&j<0)break;for(let i=vi0;i<=vi1&&WCH.nb===0;i++)if(!T.map.has(WCH.key(i,j))&&!WCH.bake(T,i,j))break}}
+  else if(pre){const i0=Math.floor((U0-mg)/Tc),i1=Math.floor((U0+P.w+mg)/Tc),j1=Math.floor((V0+P.h+mg)/Tc);let j0=Math.floor((V0-mg)/Tc);if(T.id===2&&j0<0)j0=0;
+   /* a perem csak akkor sül, ha a készletbe belefér – különben a darabok álló gépnél is körbe ürítenék egymást */
+   const nw=(i1-i0+1)*(j1-j0+1);if(nw>T.max&&nw<=share)T.max=nw;
+   if(nw<=T.max)for(let j=j0;j<=j1&&WCH.nb===0;j++)for(let i=i0;i<=i1&&WCH.nb===0;i++){if(i>=vi0&&i<=vi1&&j>=vj0&&j<=vj1)continue;if(T.map.has(WCH.key(i,j)))continue;if(!WCH.bake(T,i,j)){j=j1+1;break}}}
   if(miss){T.miss++;WCH.st.fall++;return false}
-  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
-  for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){const t=T.map.get(WCH.key(i,j));if(!t)continue;x.drawImage(t.cv,Math.round(P.e+(i*Tc-U0)*sc),Math.round(P.f+(j*Tc-V0)*sc));WCH.st.blit++}
-  x.imageSmoothingEnabled=sm;x.restore();return true},
+  return true},
  /* a járatlista változásainak követése: a legutóbbi LASTN szakasz képkockánként, a teljes lista (és az öregedés lépcsője) SCAN_MS-onként */
  TR:{ton:false,tk:-1,tx:0,ty:0,arr:null,n:0,L:new Float64Array(4*(D.LASTN|0||4)),scan:0,cs:NaN,m:0,n0:0,qf:new Uint8Array(0),F:new Array(D.SHIFT_N|0||8).fill(null)},
  invT(T,x0,d0,x1,d1){if(!T.map.size)return;const K=T.kK,sc=T.kSc;if(!(K>0)||!(sc>0))return;const Tc=D.SZ/sc,p=D.TUN_PAD;

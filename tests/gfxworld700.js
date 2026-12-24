@@ -56,7 +56,7 @@ t('bekötés: szkriptsorrend, sw.js, drawF (gwOn → a Canvas2D kőzetkitöltés
  const h=rd('index.html'),s=rd('sw.js'),c=rd('js/caves.js');const ix=f=>h.indexOf('<script src="'+f+'"></script>');
  for(const f of ['data/gfxworld.js','js/gfxtex.js','js/gfxfluid.js','js/gfxworld.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
  ok(ix('data/gfxworld.js')<ix('js/gfxworld.js')&&ix('js/gfxtex.js')<ix('js/gfxworld.js')&&ix('js/gfxfluid.js')<ix('js/gfxworld.js')&&ix('js/gfx.js')<ix('js/gfxworld.js'));
- ok(/gwOn=GW\.draw\(x,LY,texP,S,w,h,cx,cy,rx,ry,K,dpw\*zo,ts,dt,!!wbx\)/.test(h),'GW.draw a drawF-ben');ok(/catch\(e\)\{gwOn=false;DBG\.err='gw: '/.test(h),'hiba → Canvas2D');
+ ok(/gwOn=GW\.draw\(x,LY,texP,S,w,h,cx,cy,rx,ry,K,dpw\*zo,ts,dt,!!wbx,wchP\?Ys:undefined,lcc\)/.test(h),'GW.draw a drawF-ben');ok(/catch\(e\)\{gwOn=false;DBG\.err='gw: '/.test(h),'hiba → Canvas2D');
  ok(/if\(!gwOn\)x\.fillRect\(0,yt,w,b-yt\)/.test(h)&&/else if\(!gwOn\)x\.fillRect\(0,a,w,b-a\)/.test(h),'kőzetkitöltés csak Canvas2D-n');
  ok(/GW\.cavePass\(x\)/.test(c)&&/const pg=!!\(W\.GW&&GW\.cav\)/.test(c),'barlang-menet')});
 

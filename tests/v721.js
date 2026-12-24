@@ -18,7 +18,7 @@ t('HILL.seen: a felszín legmélyebb lehetséges helye Ys + e0·K; DEEP_M ráhag
 
 t('drawF: a hill kapcsoló a HILL.seen-t a WCHDATA.SURF_PX határral kapja; a sütött darabok, a TCH, a HSLAB és az akna ugyanerre a kapcsolóra figyel',()=>{
  const h=rd('index.html');ok(/const hill=!!\(window\.HILL&&HILL\.vis\(rx-cx\/K,rx\+\(w-cx\)\/K\)&&HILL\.seen\(Ys,K,window\.WCHDATA\?WCHDATA\.SURF_PX:-240\)\)/.test(h));
- ok(/const wchOn=!!\(gwOn&&wbx&&!hill&&!turbo&&window\.WCH&&WCH\.frame\(/.test(h),'sütött darabok');ok(/if\(wbx&&!hill&&!turbo&&!gwOn&&window\.TCH\)/.test(h),'TCH');
+ ok(/const wchOn=!!\(gwOn&&wbx&&!hill&&!turbo&&window\.WCH&&\(wchP\?WGL\.ok:WCH\.frame\(/.test(h),'sütött darabok');ok(/if\(wbx&&!hill&&!turbo&&!gwOn&&window\.TCH\)/.test(h),'TCH');
  ok(/if\(wbx&&!hill&&!wchB&&window\.HSLAB\)/.test(h),'HSLAB');ok(/if\(wbx&&window\.HSHAFT&&!hill\)/.test(h),'akna')});
 
 // a drawF hill-ága a domb-pontokat HILL.E-vel számolja (képpont-oszloponként); ezt számoljuk egy képkockán

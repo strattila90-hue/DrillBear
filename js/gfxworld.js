@@ -32,6 +32,7 @@ const GW={
    const pool=[];for(let i=0;i<per;i++){const v=new P.TilingSprite(P.Texture.WHITE,1,1);v.anchor.set(.5,.5);v.visible=false;c.addChild(v);pool.push(v)}GW.vP.push(pool)}
   /* v7.09: ásványzsebek (js/orebind.js) – előre lefoglalt sprite-készlet a telérek fölött */GW.pP.length=0;if(W.ORB){const c=new P.Container();L.rock.addChild(c);/* v7.20: darabok (ORB.vis – a szakaszok képláncai) */for(let i=0;i<ORESDATA.POCKET.PIECE_MAX;i++){const q=new P.Sprite(P.Texture.WHITE);q.anchor.set(.5,.5);q.visible=false;c.addChild(q);GW.pP.push(q)}}
   GW.wP.length=0;for(let i=0;i<D.TUN_MAX*2;i++){const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.shaft.addChild(t);GW.wP.push(t)}
+  if(W.WGL)W.WGL.build(P,GW.app,L.shaft);/* a sütött darabok és a makett-homály a falsáv fölött */
   GW.cave=new Map();GW.ce.length=0;GW.cTex=null;GW.cvT=-1e9;GW.CN=0;
   for(let i=0;i<4;i++)GW.VT[i]=hx(D.VEIN_TINT[i]);W.GTX.load();return true},
  // egy barlang alakja (helyi koordináta: méter, középpont = 0,0) – a js/caves.js blob() képlete
@@ -58,7 +59,7 @@ const GW={
  // a barlangfal textúrája az alakzatba sül: textúracserénél (végleges kép betöltve) újraépül
  clearCaves(){while(GW.ce.length)GW.drop(GW.ce[GW.ce.length-1]);GW.cvT=-1e9},
  // a képkocka: true = a Pixi rajzolta a kőzetet és beillesztette a világpufferbe
- draw(x,LY,texP,St,w,h,cx,cy,rx,ry,K,s,ts,dt,hd){const G=W.GFX;GW.on=false;GW.cav=false;GW.slowTick();
+ draw(x,LY,texP,St,w,h,cx,cy,rx,ry,K,s,ts,dt,hd,Ys,lcc){const G=W.GFX;GW.on=false;GW.cav=false;GW.slowTick();
   if(!G||G.state!=='run'||G.present!=='composite'||!G.app||!W.GTX||!W.GFL||!x||!x.canvas)return false;
   const P=W.PIXI;if(GW.app!==G.app)GW.build(P);
   const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;if(Wd!==GW.Wd||Hd!==GW.Hd)GW.sw=D.SLOW_WARM;G.size(Wd,Hd);GW.Wd=Wd;GW.Hd=Hd;
@@ -92,7 +93,8 @@ const GW={
   {const ct=W.GTX.get('cave').tex;if(ct!==GW.cTex){if(GW.cTex)GW.clearCaves();GW.cTex=ct}}if(ts-GW.cvT>D.CAVE_MS||GW.cvT>ts){GW.cvT=ts;GW.caves(rx,ry,w,h,K,St)}GW.cavesDraw(ts);
   GW.tv=tv;GW.hd=hd;
   // 5) render és beillesztés a világpufferbe 1:1 (a barlangok külön menetben, a Canvas2D barlangháttér helyén: cavePass)
-  G.lay.fx.visible=false;G.app.renderer.render(G.root);G.frames++;
+  G.lay.fx.visible=false;if(W.WGL&&Ys!==undefined&&hd&&W.WGL.frame(x,s,w,h,cx,cy,rx,ry,K,Ys,LY,lcc))W.WGL.blur(G.root,Wd,Hd,s,cy,K);/* Ys: a sütött darabok futhatnak (index.html) */
+  G.app.renderer.render(G.root);G.frames++;
   const t0=GW.now();x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,0,0);x.restore();
   GW.on=true;GW.cav=true;GW.slowAdd(GW.now()-t0);return true},
  /* v7.14: szín (0xRRGGBB) sötétítése f-szeresre – egész műveletek, nincs foglalás */
