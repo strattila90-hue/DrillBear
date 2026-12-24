@@ -731,7 +731,7 @@ t('a kiemelt sáv: a WRN előrejelzése marad elöl; ha nincs, a kritikus riaszt
  const h0=W.heat;W.heat=()=>({r:.5,rate:1,ttl:20,hot:true});Z.vals=v0;S.hp=10;w=W.pick();eq(w.k,'heat','a hő-visszaszámlálás marad');W.heat=h0;Z.vals=v0});
 t('mozgásállapot a joystick alatt és a felső állapotsáv adatai (idő, mélység, oldaltávolság, páncél)',()=>{const g=boot(),C=g.sb.CDK,S=g.T.S,J=g.sb.JOY;S.st='idle';ok(/ÁLL/.test(C.jText()));
  S.st='D';S.mode='drill';ok(/\{i:down\} LE · fúrás/.test(C.jText()));S.st='R';S.mode='';ok(/JOBBRA/.test(C.jText()));ok(!/gáz/.test(C.jText()));S.st='H';ok(/HAZA/.test(C.jText()));S.st='idle';
- S.depth=3500;S.x=-42;S.hp=25;let d=C.stData();eq(d.depth,'3,50 km');ok(/-42 m|−42 m/.test(d.x),d.x);eq(d.hp,'25%');eq(d.hs,2);ok(/^(\{i:sun\}|\{i:moon\}) \d\d:\d\d$/.test(d.time),d.time);S.depth=12;eq(C.stData().depth,'12 m');S.hp=80;eq(C.stData().hs,0);
+ S.depth=3500;S.x=-42;S.hp=25;let d=C.stData();eq(d.depth,'3\u00a0500 m');ok(/-42 m|−42 m/.test(d.x),d.x);eq(d.hp,'25%');eq(d.hs,2);ok(/^(\{i:sun\}|\{i:moon\}) \d\d:\d\d$/.test(d.time),d.time);S.depth=12;eq(C.stData().depth,'12 m');S.hp=80;eq(C.stData().hs,0);
  ok(g.sb.PN.NAMES.map,'a minitérkép külön kezelhető ablak')});
 group('Z25) v5.84: nagyobb játéktér a Fúrás képernyőn');
 t('összecsukható műszerfal: a játékos választása megmarad, tömör sávban is valós érték + állapotlámpa',()=>{const g=boot(),C=g.sb.CDK,S=g.T.S,vm=require('vm');
@@ -773,7 +773,7 @@ t('pult: négyzetes műszerek, 2-az-1-ben tartály, MOTOR és GENERÁTOR billen�
  ok(/class="hbFn cGrp cOps"/.test(h)&&/id="bSP"/.test(h));const fs=require('fs'),src=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');ok(/canvas\.dG\{[^}]*border-radius:10px/.test(src),'lekerekített négyzet');ok(/\.cdk \.dDr \.dBw\{display:none\}/.test(src),'a fej kopása csak a FÚRÓFEJ órán');
  ok(/#stage #cinBtn,#stage #ckBtn,#stage #pnBtn,#stage #rgBtn,#stage #lgBtn,#stage #lecBtn,#stage #tlB\{width:40px!important;height:40px!important/.test(src),'egységes gombméret')});
 t('felszín: a felület és a kamera érzékeli (felszín felirat, több ég, a minitérkép és a réteg-kártya nem takar); föld alatt minden a régi',()=>{const g=boot(),C=g.sb.CDK,S=g.T.S,P=g.sb.PN,CA=g.sb.CAM;C.hookP();S.set.ph={};
- S.depth=0;S.tr=[];ok(C.surf());eq(C.stData().depth,'felszín');ok(/BÁZIS|FELSZÍN/.test(C.jText()));near(CA.sf(),1,1e-9);
+ S.depth=0;S.tr=[];ok(C.surf());eq(C.stData().depth,'Felszín');ok(/BÁZIS|FELSZÍN/.test(C.jText()));near(CA.sf(),1,1e-9);
  C.vis=true;eq(P.vis('map'),false);eq(P.vis('gg'),false);eq(P.vis('sz'),true);eq(P.nHidden(),1,'a jelvény csak a valóban rejtett ablakot számolja (páncél)');
  S.depth=300;S.tr=[['D',300]];ok(!C.surf());eq(P.vis('map'),true);eq(P.vis('gg'),true);eq(CA.sf(),0);S.depth=10;near(CA.sf(),.5,1e-9);
  S.set.ph={map:1};S.depth=300;eq(P.vis('map'),false,'kifejezett választás marad');eq(P.nHidden(),2)});
@@ -783,28 +783,25 @@ t('billenőkapcsoló: mélyített keret, perspektívával dőlő billenő (KI/BE
  ok(/\.rkK\{[^}]*transform:perspective\(70px\) rotateX\(-20deg\)/.test(src)&&/\.tb\.sw\.run \.rkK[^{]*\{transform:perspective\(70px\) rotateX\(20deg\)/.test(src),'térhatás: KI és BE ellentétesen dől');
  const da=fs.readFileSync(__dirname+'/../ui/screens/dash.css','utf8');ok(/\.tb\.sw\{[^}]*var\(--tx-stl/.test(da),'v7.38: a test a pult koszos acél mintáját kapja');ok(/\.tb\.sw \.rkK\{[^}]*rotateY\(16deg\)/.test(da)&&/\.tb\.sw\.run \.rkK[^{]*\{transform:perspective\(90px\) rotateY\(-16deg\)/.test(da),'fekvő billenő: KI és BE ellentétesen dől');
  ok(/prefers-reduced-motion:reduce\)\{\.cdk \.enR \.tb\.sw \.rkK\{transition:none\}/.test(src),'csökkentett mozgásnál nincs animáció')});
-group('Z28) v5.87: mechanikus mélységszámláló és fékszámláló a műszerfalon');
-t('mélységszámláló: valódi számlálómű – a legkisebb dob folyamatosan gördül, a nagyobb csak a 9→0 átforduláskor',()=>{const g=boot(),C=g.sb.CDK,D=C.odDig;
- const a=D(53.25,7);eq(a.map(q=>q[0]),[3,5,0,0,0,0,0]);near(a[0][1],.25,1e-9);eq(a[1][1],0,'a tízes dob áll');
- const b=D(99.5,7);near(b[0][1],.5,1e-9);near(b[1][1],.5,1e-9,'99,5 m: a tízes dob félig átfordult');near(b[2][1],.5,1e-9,'és a százas is');
- const c=D(1234567,7);eq(c.map(q=>q[0]).reverse().join(''),'1234567');eq(D(-5,3).map(q=>q[0]),[0,0,0])});
-t('v5.90: a műszerfal egyetlen sor – a mélységszámláló és a fékszámláló egymás alatt, a kettős órák mellett',()=>{const g=boot(),vm=require('vm'),h=vm.runInContext('vDrill()',g.sb),fs=require('fs'),src=fs.readFileSync(__dirname+'/../js/drillui.js','utf8');
- ok(/id="cIns"[\s\S]*id="dCt"[\s\S]*id="dOdC"[\s\S]*id="dBc"[\s\S]*id="dBcC"[\s\S]*class="dGr hudI"/.test(h),'a számlálók az órák előtt');ok(/\.cdk \.c-ins\{display:flex;align-items:stretch/.test(src)&&/\.cdk \.dCw\{flex:1;display:flex;flex-direction:column/.test(src),'egy sorban, a számlálók egymás alatt')});
+group('Z28) zuhanás: fékezési előrejelzés');
+t('a műszerfalon nincs mélység- és fékszámláló, csak a két kettős óra',()=>{const g=boot(),h=require('vm').runInContext('vDrill()',g.sb),src=require('fs').readFileSync(__dirname+'/../js/drillui.js','utf8');
+ ok(!/dOdC|dBc|dCt|canvas id="d[OB]/.test(h)&&/id="cIns"[\s\S]*class="dGr hudI"/.test(h));ok(/\.cdk \.c-ins\{display:flex;align-items:stretch/.test(src))});
 const fallRun=(at,o={})=>{const g=shaft([[0,0,0,o.d||700]],{abk:0}),S=g.T.S,N=g.sb.NET,B=g.sb.BK;S.hp=100;S.st='idle';N.begin();/* v7.23 (a): lefelé indított zuhanásnál a bekapcsolt fék nem rögzít – a rögzítést álló gépből indított zuhanás vizsgálja */let e=null,t0=0,tm=0,br=false;
  for(let i=0;i<4000;i++){g.frames(1,20);if(N.falling){if(!e&&N.vz>(o.v||8)){e=N.eta();t0=tm}tm+=.02;if(e&&!br&&at!=null&&tm-t0>=at(e)){B.set(true);br=true}}if(e&&!N.falling)break}
  return{e,hp:S.hp,g,stop:!!S.bkh,br}};
-t('fékszámláló: a kijelzett 0-nál BE kapcsolt fék sértetlenül megállítja a gépet, 1,5 mp késéssel már becsapódás',()=>{
+t('előrejelzés: a kijelzett 0-nál BE kapcsolt fék sértetlenül megállítja a gépet, 1,5 mp késéssel már becsapódás',()=>{
  const a=fallRun(e=>e.t-1);ok(a.e&&a.e.t>1,'van visszaszámlálás: '+(a.e&&a.e.t));ok(a.br);eq(a.hp,100,'a kijelzett pillanatban fékezve nincs sérülés');ok(a.stop,'a karok rögzítik az aknában');
  const b=fallRun(e=>e.t+1.5);ok(b.hp<100,'késve fékezve sérül: '+b.hp);
  const c=fallRun(null);ok(c.hp<=b.hp&&c.hp<100,'fék nélkül legalább ekkora a sérülés: '+b.hp+' → '+c.hp)});
-t('fékszámláló állapotai: áll / visszaszámlál / MOST / késő / fékez / rögzítve / asszisztens; koppintás = fék BE',()=>{const g=shaft([[0,0,0,700]],{abk:0}),S=g.T.S,N=g.sb.NET,B=g.sb.BK,C=g.sb.CDK;
+t('előrejelzés állapotai: áll / visszaszámlál / MOST / késő / fékez / rögzítve / asszisztens; a kis kijelző szövege',()=>{const g=shaft([[0,0,0,700]],{abk:0}),S=g.T.S,N=g.sb.NET,B=g.sb.BK,C=g.sb.CDK;
  eq(C.ctState().k,'idle');S.st='idle';N.begin();/* v7.23 (a): lefelé indított zuhanásnál a bekapcsolt fék nem rögzít – a rögzítést álló gépből indított zuhanás vizsgálja */for(let i=0;i<200&&!(N.falling&&N.vz>8);i++)g.frames(1,20);ok(N.falling);
  let st=C.ctState();eq(st.k,'cd');ok(st.t>0);eq(C.ctInfo(st).lab,'FÉK BE … MÚLVA');
  C.CT.eta=null;const fl=N.floor(S.x,S.depth);S.depth=fl-30;N.vz=60;st=C.ctState();ok(st.k==='late'||st.k==='now',st.k);ok(C.ctInfo(st).lv===3);
- ok(C.bcTap(),'koppintás');eq(B.on,true);C.CT.eta=null;ok(/^brk/.test(C.ctState().k));ok(!C.bcTap(),'már BE: nem vált');
- S.bkh=1;eq(C.ctState().k,'grip');S.bkh=0;B.set(false);S.set.abk=1;C.CT.eta=null;eq(C.ctState().k,'auto');N.falling=false;eq(C.ctState().k,'idle');ok(!C.bcTap(),'nem zuhan: nincs hatás')});
+ let F=C.fallTx();eq(F.a,'60 m/s');ok(/^\{i:down\} (29|30) m$/.test(F.m),F.m);ok(/FÉK BE/.test(F.b)&&F.c==='#ff3b2f',F.b);B.set(true);eq(B.on,true);C.CT.eta=null;ok(/^brk/.test(C.ctState().k));
+ S.bkh=1;eq(C.ctState().k,'grip');S.bkh=0;B.set(false);S.set.abk=1;C.CT.eta=null;eq(C.ctState().k,'auto');eq(C.fallTx().b,'','automata féknél nincs teendő');N.vz=NaN;ok(!/NaN/.test(C.fallTx().a));N.falling=false;eq(C.ctState().k,'idle')});
 t('a fékszámláló előrejelzése csak olvas (az esés állapota változatlan)',()=>{const g=shaft([[0,0,0,700]],{abk:0}),S=g.T.S,N=g.sb.NET;S.st='D';for(let i=0;i<200&&!(N.falling&&N.vz>8);i++)g.frames(1,20);
  const b=JSON.stringify([S.depth,N.vz,N.bk,N.bkT,N.fin,N.fd,S.hp,S.tr]);N.eta();N.eta();eq(JSON.stringify([S.depth,N.vz,N.bk,N.bkT,N.fin,N.fd,S.hp,S.tr]),b)});
+t('visszaszámlálás szövege: másodperc tizeddel, minden nyelven a saját jelével; hangjelzés a műszerfal elemei nélkül is',()=>{for(const[l,re]of[['hu',/^FÉK BE \d+,\d mp$/],['en',/^BRAKE ON IN \d+\.\d s$/]]){const g=boot({store:{du_lang:l}});g.sb.NET.falling=true;g.sb.NET.vz=20;const T=g.T.S;T.bkh=0;const C=g.sb.CDK;C.CT.eta={t:9.25,ok:false,late:false};C.CT.et=Date.now();T.tn=[[0,0,0,500]];T.x=0;T.depth=100;const F=C.fallTx();ok(re.test(F.b),F.b);C.vis=true;C.ctTick()}});
 group('Z29) v5.90: tömör pult – kettős (2 az 1-ben) órák, hibrid sávok');
 t('kettős óra: bal félív = első érték, jobb félív = második; mindkettő lentről felfelé nő, a két ív nem ér össze',()=>{const g=boot(),C=g.sb.CDK,P=Math.PI;
  for(let v=0;v<=1.0001;v+=.1){const a=C.g2an(0,v),b=C.g2an(1,v);ok(Math.cos(a)<0,'bal félív: '+v);ok(Math.cos(b)>0,'jobb félív: '+v);ok(Math.sin(a)<=0&&Math.sin(b)<=0,'a tengely fölött');near(Math.cos(a),-Math.cos(b),1e-9,'tükrös')}
@@ -813,9 +810,8 @@ t('kettős óra koppintása: a bal fél az első, a jobb fél a második érték
  const cv={getAttribute:k=>({'data-k':'cargo','data-b':'bit'})[k],getBoundingClientRect:()=>({left:100,width:120,top:0,height:70})};
  eq(C.gSide(cv,130),'cargo');eq(C.gSide(cv,200),'bit');const one={getAttribute:k=>k==='data-k'?'pres':null,getBoundingClientRect:()=>({left:0,width:10})};eq(C.gSide(one,9),'pres');
  const D=g.sb.GAU.DEF;for(const k of ['pres','temp','cargo','bit'])ok(D.find(q=>q.k===k).tap,'van lapja: '+k)});
-t('a pult magassága: kisebb joystick, egysoros műszerfal; a tömör mód egyetlen sor, a fékszámláló csak zuhanáskor',()=>{const src=require('fs').readFileSync(__dirname+'/../js/drillui.js','utf8');
+t('a pult magassága: kisebb joystick, egysoros műszerfal; a tömör mód egyetlen sor',()=>{const src=require('fs').readFileSync(__dirname+'/../js/drillui.js','utf8');
  const jw=+(src.match(/\.joy\.lev\{width:var\(--jw,(\d+)px\)/)||[])[1];ok(jw>=84&&jw<=96,'joystick '+jw);const gh=+(src.match(/canvas\.dG\{[^}]*height:var\(--gh,(\d+)px\)/)||[])[1];ok(gh<=72,'óra '+gh);
- ok(/\.c-ins\.mini:not\(\.bcA\) \.dCt\{display:none\}/.test(src)&&/classList\.toggle\('bcA',ac\)/.test(src),'zuhanáskor megjelenik a fékszámláló');
  const g=boot(),h=require('vm').runInContext('vDrill()',g.sb);ok(/class="hbR1"><div class="cGrp c-drl">[\s\S]*class="hbFn cGrp cOps"[\s\S]*class="cGrp c-en"/.test(h),'FÚRÁS + SZONDA egy sorban, alatta ENERGIA')});
 t('v5.90: angolul nem marad magyar szöveg a Menü fülön, a tankolási üzenetekben, a szint-jelzőben és a vásznak feliratában',()=>{const e=boot({store:{du_lang:'en'}}),I=e.sb.I18N,hu=/[őűŐŰ]|[áéíóöú]\S*\s|\b(és|szint|évek|tankol)/;
  for(const s of ['Főmenü','{i:play} Játék folytatása','Automatikus visszafordulás a tartalék-határnál','Új üzemanyag-típus: tankolj újra!','{i:bolt} Új generátor-üzemanyag (Dúsított urán): tankold újra.','3/10. szint','1870-es évek · 970 m','{i:lens} Lelet: Kvarc','Most pihen.','NYOMÁS · HŐMÉRSÉKLET','RAKTÁR · FÚRÓFEJ',
@@ -869,7 +865,7 @@ require('./ds01')({group,t,eq,near,ok,boot});
 require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,ok,boot});require('./ds04')({group,t,eq,near,ok,boot});require('./perf704')({group,t,eq,near,ok,boot});require('./fall705')({group,t,eq,near,ok,boot});require('./diagwin705')({group,t,eq,near,ok,boot});require('./sect708')({group,t,eq,near,ok,boot});require('./ores709')({group,t,eq,near,ok,boot});require('./gpub709')({group,t,eq,near,ok,boot});require('./grid712')({group,t,eq,near,ok,boot});require('./v713')({group,t,eq,near,ok,boot});require('./v714')({group,t,eq,near,ok,boot});require('./v715')({group,t,eq,near,ok,boot});require('./v716')({group,t,eq,near,ok,boot});require('./snow716')({group,t,eq,near,ok,boot});require('./ui716')({group,t,eq,near,ok,boot});require('./dbg716')({group,t,eq,near,ok,boot});require('./surf716')({group,t,eq,near,ok,boot});require('./rel716')({group,t,eq,near,ok,boot});require('./mach716')({group,t,eq,near,ok,boot});require('./scene717')({group,t,eq,near,ok,boot});require('./v718')({group,t,eq,near,ok,boot});
 require('./i18n732')({group,t,eq,ok,boot});require('./play732')({group,t,eq,near,ok,boot});
 require('./sci733')({group,t,eq,near,ok,boot});require('./v738')({group,t,eq,near,ok,boot});
-require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});require('./v743')({group,t,eq,near,ok,boot});require('./v745')({group,t,eq,near,ok,boot});require('./v746')({group,t,eq,near,ok,boot});
+require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});require('./v743')({group,t,eq,near,ok,boot});require('./v745')({group,t,eq,near,ok,boot});require('./v746')({group,t,eq,near,ok,boot});require('./depth747')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});

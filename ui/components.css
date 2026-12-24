@@ -64,7 +64,7 @@
 .du-tile:focus-visible{outline:none;box-shadow:var(--sh-sunk),var(--ring)}
 @media (hover:hover){.du-tile:hover{border-color:var(--edge-bronze)}}
 .du-tile:disabled{opacity:.45;pointer-events:none}
-/* ===== műszerfal-kezelőszerv (irányblokk, kar, kapcsoló, fékszámláló): a műszer maga a forma, itt csak érintés és fókusz ===== */
+/* ===== műszerfal-kezelőszerv (irányblokk, kar, kapcsoló): a műszer maga a forma, itt csak érintés és fókusz ===== */
 .du-ctl{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .du-ctl:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (prefers-reduced-motion:reduce){.du-tile{transition:none}}

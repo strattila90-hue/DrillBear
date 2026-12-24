@@ -12,7 +12,7 @@ const EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu;
 const tr=s=>{try{return W.I18N&&I18N.tr&&EN()?I18N.tr(s):s}catch(e){return s}};
 // számformátum: magyarul nem törő szóköz + tizedesvessző (4 694,2), angolul vessző + pont (4,694.2)
 const num=(n,d=0)=>{const v=Number(n)||0,[i,f]=Math.abs(v).toFixed(d).split('.'),sep=W.I18N?I18N.th:' ';return(v<0?'−':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,sep)+(f?(W.I18N?I18N.dc:',')+f:'')};
-const dist=m=>m<1e4?num(m,1)+' m':num(m/1e3,1)+' km';
+const dist=m=>DPT.fmt(m);
 const pct=p=>num(p,p<1?3:p<10?2:1)+'%';
 const money=n=>num(Math.round(n))+' Ft';
 const nm=s=>tr(String(s||'').split(' (')[0]);

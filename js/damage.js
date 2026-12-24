@@ -128,7 +128,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    x.fillText('Előző rekord: '+DMG.fd(last.d||0),32,-24);x.fillText('Eddig '+tb.length+'× tört össze',32,-19)}
   if(W.BB&&BB.get()){x.fillStyle='#ffe2a0';x.font='bold 5px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('{i:tape} Mi történt? – koppints',24,9)}
   x.restore()},
- fd(m){m=+m||0;return m>=1000?(m/1000).toFixed(m>=1e5?0:2).replace('.',',')+' km':Math.round(m)+' m'},
+ fd:m=>DPT.fmt(m),
  blast(x,B,K,V){const t=B.t;
   const sc=Math.max(5,K);
   if(t<DUR.jet){ // szúrólángok: vékony, forró lángnyelvek törnek ki a burkolat résein

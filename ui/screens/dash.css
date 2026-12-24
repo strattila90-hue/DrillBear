@@ -30,8 +30,7 @@
 .cdk .c-ins.mini .dIv .dIvT{display:inline}.cdk .c-ins.mini .dIv .dIvI{display:none}
 .cdk .c-ins.mini .dIv.s1{background:var(--glass);box-shadow:var(--glass-sh),inset 0 0 0 1.5px #d9992c}
 .cdk .c-ins.mini .dIv.s2{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 39%),#3a0a05;box-shadow:var(--glass-sh),inset 0 0 0 1.5px #ff4a36}
-.cdk .c-ins.mini.bcA .dCw{height:36px}
-.cdk .dOd canvas,.cdk .dBc canvas,.cdk .dIn canvas.dG{box-shadow:0 3px 5px rgba(0,0,0,.75)}
+.cdk .dIn canvas.dG{box-shadow:0 3px 5px rgba(0,0,0,.75)}
 
 /* ---- iránygombok: kopott, öntött sárgaréz billentyűk a rekeszben ---- */
 .cdk .joy.kpad{gap:7px 6px;padding:8px 7px 11px}
@@ -126,6 +125,6 @@
 @media (max-width:340px){.cdk{--jw:68px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{display:none}.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .joy.kpad{padding-inline:4px;gap:7px 4px}.cdk .hydSlot{flex-basis:34px}.cdk .enR .dTk{flex-basis:32px}.cdk .enR{gap:3px}.cdk .cOps{min-width:44px}.cdk .enR .tb.sw .rkL{font-size:11px;letter-spacing:-.07em}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}.cdk .cH{letter-spacing:0;left:10px}}
 @media (min-width:720px){.cdk .cTg.du-btn{display:none}}
 /* táblagép és asztali nézet: a számlálók egymás mellett, alattuk a két nagy óra – kitöltik a rekeszt */
-@media (min-width:720px){.cdk{--gh:104px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dCt{flex:1 1 100%}.cdk .c-ins .dCw{flex-direction:row;gap:8px;height:58px}.cdk .c-ins .dCw>*{flex:1 1 0;min-width:0}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
+@media (min-width:720px){.cdk{--gh:140px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
 @media (min-width:720px) and (max-width:1023px){#v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
 }

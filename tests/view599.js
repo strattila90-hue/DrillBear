@@ -5,7 +5,7 @@ const vm=require('vm'),fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f
 group('Z46) v5.99: zuhanás-méter, közeli kamera, szint-jelvények');
 const deep=(o={})=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.x=0;S.depth=o.d||200;S.tn=o.tn||[[0,0,0,S.depth]];S.tr=[['D',S.depth]];S.fuel=5e4;S.cg={};S.set.sc=1;S.set.auto=0;S.st='idle';return g};
 t('zuhanás: a fékszámláló állapota a talajig hátralévő métert is adja; a dob-kijelző a forrásban',()=>{const g=deep({d:20,tn:[[0,0,0,600]]}),S=g.T.S,N=g.sb.NET;S.st='D';let st=null;for(let i=0;i<200&&!N.falling;i++)g.frames(1,30);ok(N.falling,'zuhan');g.frames(3,30);st=g.sb.CDK.ctState();ok(st.m!=null&&isFinite(st.m)&&st.m>0,'méter: '+JSON.stringify(st));near(st.m,N.floor(S.x,S.depth)-S.depth,1);
- const sc=rd('js/drillui.js');ok(/odDig\(mv,4\)/.test(sc)&&/ctRow\(x,P\.w,P\.h,c4,'m'\)/.test(sc),'4 dob, méterben');ok(/#mmap\.fall\{top:60px\}/.test(require('./css').legacy()),'a minitérkép a sáv alá húzódik')});
+ const sc=rd('js/drillui.js');ok(/CDK\.fallTx/.test(rd('js/tunnels.js'))&&/fallTx=function/.test(sc),'a méter a sebesség mellett látszik');ok(/#mmap\.fall\{top:60px\}/.test(require('./css').legacy()),'a minitérkép a sáv alá húzódik')});
 t('nem zuhanó gépnél nincs méter; ismeretlen/NaN állapot nem töri a számlálót',()=>{const g=deep(),st=g.sb.CDK.ctState();eq(st.k,'idle');ok(st.m==null)});
 const cam=g=>g.sb.CAM;
 t('közeli kamera: föld alatt, veszély nélkül 2×; a felszínen és a bázison 1×; távoli nézetben 0,55×; kikapcsolva 1×',()=>{const g=deep(),C=cam(g),S=g.T.S;S.mode='drill';S.st='D';vm.runInContext('HEAT=0',g.sb);C.hold=0;C.ack=1;eq(C.target(.016),2);

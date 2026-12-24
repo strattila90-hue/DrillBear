@@ -104,6 +104,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.47 – egyetlen, jól látható mélységjelző
+- **A mélység mindig ugyanott van:** nagy számokkal a bal felső sarokban, mindenhol ugyanúgy írva (10 km-ig méter, alatta kilométer).
+- **Átláthatóbb műszerfal:** a mélység- és a fékszámláló megszűnt; a nyomás, a hő, a raktár és a fejkopás nagy számokkal látszik. Zuhanáskor a sebesség, a hátralévő méter és a fékezésig hátralévő idő a gép mellett jelenik meg.
+- **Új föld alatti térkép:** lézerszkenner-szerű kép egyszerű jelekkel és be/ki kapcsolóval; csak változáskor rajzol, így kíméli az akkumulátort.
+- **Főmenü:** rajzolt, kopott fúrófej és izzó indítógomb egyetlen felirattal.
+
 ## v7.46 – 30 hibakereső kör
 - **Hosszú játéknál is stabil:** a nem használt rajzfelületek felszabadulnak, így a memória a mélyben sem nő folyamatosan.
 - **A sérült mentés nem fagyasztja le a játékot:** a hibás rész pótlódik, a többi megmarad.

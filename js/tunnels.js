@@ -10,7 +10,7 @@ const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=
     gépvesztésnél a fékasszisztens a hűvös fékkel számolt, a fék a zuhanás végére a legkisebb hatásfokra hevült */
  VDN=20,DN_K=.5,DN_P=4,DN_LAG=.4,EMIN=.4;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const FALL_V_X=8,FALL_V_Y=30; // v7.45: a zuhanási sebesség kis kijelzésének helye a játéktérben (px)
+const FALL_V={X:8,GAP:14,HALF:5.2,MIN:30,TOP:118}; // v7.47: a zuhanás kis kijelzése a gép mellett, balra: legkisebb x, hézag (px), a gép félszélessége (m; legalább MIN px), a riasztósáv alatti legfelső hely (px)
 const say=(t)=>{msg(t,true);if(W.FEEL&&FEEL.now)FEEL.now(t);else if(typeof toast==='function')toast(t)}; // zuhanáskor az üzenet azonnal kint van, nem áll sorba
 // a szakasz mentén egy irányban megtehető út a (cx,cd) pontból (-1: a pont nincs a szakasz kapszulájában) – NET.reach belső lépése
 const rch=(g,cx,cd,dx,dd,PD)=>{if(!NET.hit(g,cx,cd,PD))return -1;
@@ -210,9 +210,10 @@ if(W.on){
    if(NET.bkT>1&&Math.random()<V.dt*8){const[a,b]=V.lw(-7.4,1.9);PP.s(pr,'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,0,-1.5,2)}}});
  on('hud',V=>{if(!NET.falling&&NET.bk<.05&&NET.shake<.02)return;const x=V.x,w=V.w;x.save();
   if(NET.falling){x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=1.5;const sp=NET.vz;for(let i=0;i<26;i++){const px=(i*47.3)%w,q=((V.ts*sp*.0012*(.7+i%4*.15)+i*.37)%1),py=V.h*(1-q);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+Math.min(60,6+sp*.8));x.stroke()}
-   // v7.45: csak a sebesség, kicsiben és villogás nélkül; a hátralévő métert a műszerfal számlálója mutatja (js/drillui.js), a veszélyt a js/warn.js sávja
-   x.font='700 12px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const tx=Math.round(NET.vz)+' m/s',tw=x.measureText(tx).width;
-   x.fillStyle='rgba(10,8,6,.62)';rr(x,FALL_V_X,FALL_V_Y,tw+16,22,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FALL_V_X+8,FALL_V_Y+11.5);x.textBaseline='alphabetic'}
+   // v7.45: csak a sebesség, kicsiben és villogás nélkül; v7.47: mellette a talajig hátralévő méter, alatta (ha kell) a fékezésig hátralévő idő (CDK.fallTx, js/drillui.js); a veszélyt a js/warn.js sávja
+   x.font='700 12px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const F=W.CDK&&CDK.fallTx?CDK.fallTx():null,tx=F?F.a:Math.round(NET.vz)+' m/s',t1=x.measureText(tx).width,tw=Math.max(t1+(F&&F.m?12+x.measureText(F.m).width:0),F&&F.b?x.measureText(F.b).width:0);
+   const bh=F&&F.b?40:22,cx=Number.isFinite(V.cx)?V.cx:w/2,cy=Number.isFinite(V.cy)?V.cy:V.h/2,FX=Math.max(FALL_V.X,Math.round(cx-Math.max(FALL_V.MIN,FALL_V.HALF*(V.K||0))-FALL_V.GAP-tw-16)),FY=Math.max(Math.min(FALL_V.TOP,V.h-bh-8),Math.min(V.h-bh-8,Math.round(cy-bh/2)));
+   x.fillStyle='rgba(10,8,6,.72)';rr(x,FX,FY,tw+16,bh,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FX+8,FY+11.5);if(F&&F.m)x.fillText(F.m,FX+20+t1,FY+11.5);if(F&&F.b){x.fillStyle=F.c;x.fillText(F.b,FX+8,FY+29)}x.textBaseline='alphabetic'}
   if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }

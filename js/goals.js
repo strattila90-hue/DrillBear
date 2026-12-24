@@ -17,7 +17,7 @@ const GL={G,C,
  check(){if(typeof S==='undefined')return;const mx=Math.max(S.max||0,S.depth||0),sn=Array.isArray(S.sty)?S.sty.length:0;
   for(const e of G)if(mx>=e.d&&!GL.has(e.id))GL.pay(e);for(const e of C)if(sn>=e.n&&!GL.has(e.id))GL.pay(e)},
  html(){let h=`<div class="card">{i:trophy} <b>Mérföldkövek</b> <span class="mu">${GL.st().length}/${G.length+C.length}</span><details style="margin-top:6px"><summary class="mu">Megnyitás</summary>`;
-  for(const e of G.concat(C)){const d=GL.has(e.id);h+=`<div class="stl${d?'':' lock'}">${d?'{i:check}':'{i:lock}'} <b>${e.t}</b> <span class="mu">· ${GL.fm(e.r)}${e.d?' · '+(e.d>=1e3?(e.d/1e3).toLocaleString(window.I18N?I18N.loc:'hu-HU',{maximumFractionDigits:1})+' km':e.d+' m'):''}</span></div>`}return h+'</details></div>'}};
+  for(const e of G.concat(C)){const d=GL.has(e.id);h+=`<div class="stl${d?'':' lock'}">${d?'{i:check}':'{i:lock}'} <b>${e.t}</b> <span class="mu">· ${GL.fm(e.r)}${e.d?' · '+DPT.fmt(e.d):''}</span></div>`}return h+'</details></div>'}};
 W.GL=GL;
 let acc=0;if(W.on)on('frame',dt=>{acc+=dt;if(acc<.5)return;acc=0;try{GL.check()}catch(e){DBG.err='goals: '+(e.message||e)}});
 if(W.BP)BP.extras.push(()=>GL.html());

@@ -10,7 +10,7 @@
 W.MODS=W.MODS||[];W.MODS.push('blackbox');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,EN=()=>!!(W.I18N&&I18N.lang!=='hu'),L=(hu,en)=>EN()?en:hu;
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fm=m=>{m=+m||0;const a=Math.abs(m);return a>=1000?(m/1000).toFixed(a>=1e5?0:2).replace('.',W.I18N?I18N.dc:',')+' km':(a<10?m.toFixed(1).replace('.',W.I18N?I18N.dc:','):Math.round(m))+' m'};
+const fm=m=>DPT.fmt(m);
 const fP=g=>{g=+g||0;return g>=1?g.toFixed(g>=100?0:1).replace('.',W.I18N?I18N.dc:',')+' GPa':Math.round(g*1000)+' MPa'};
 const n0=v=>Math.round(+v||0);
 const BB={buf:[],acc:0,MAX:90,

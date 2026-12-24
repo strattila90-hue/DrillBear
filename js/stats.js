@@ -42,7 +42,7 @@ const ST={
  markExport(){ST.ss().exp=Date.now()},
  html(){const o=ST.ss(),mx=Math.max(S.max||0,S.depth||0),pt=o.pt,nb=ST.needsBackup();
   const row=(a,b)=>`<div class="stl"><span class="mu">${a}</span> <b>${b}</b></div>`;
-  const km=m=>m>=1e3?(m/1e3).toLocaleString(window.I18N?I18N.loc:'hu-HU',{maximumFractionDigits:1})+' km':Math.round(m)+' m';
+  const km=m=>DPT.fmt(m);
   return`<div class="card">{i:chart} <b>Pályafutás</b><details style="margin-top:6px"><summary class="mu">Megnyitás</summary>`+
    row('Rekordmélység',km(mx))+row('Összes fúrt mélység',km(o.dm))+row('Összes bevétel',GLfm(o.ce))+row('Összes kiadás',GLfm(o.cs))+row('Legnagyobb egyszeri bevétel',GLfm(o.bs))+
    row('Bázisra visszatérések',ST.num(o.tr))+row('Játékidő (aktív)',ST.dur(pt))+row('Gyűjtött beszámolók',(Array.isArray(S.sty)?S.sty.length:0)+(W.STO?'/'+STO.DB.length:''))+row('Játék kezdete',ST.days(o.t0)+' napja')+

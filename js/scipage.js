@@ -45,7 +45,7 @@ const SCI={pg:0,hh:0,
  text(){const E=GEO.ens();
   if(E.sz.lv){set('sciZr',({1:'2 km',2:'4 km',3:'6 km'})[E.sz.lv]||'');const e=SZ.eta(),l=E.sz.log[0],u=L(' mp',' s');
    set('sciZe',e.p!==null?'P '+e.p.toFixed(1)+u:e.s!==null?'S '+e.s.toFixed(1)+u:l?'M'+l.M.toFixed(1)+' · '+nf(l.r/1000,1)+' km':L('nincs rengés','no quake'))}
-  if(E.lab.lv){const s=E.lab.last;set('sciLn',s&&LY[s.li]?TR(LY[s.li][0]).split(' (')[0]:TR('Nincs minta'));set('sciLd',s?nf(s.d)+' m · '+nf(s.T)+' °C':'');
+  if(E.lab.lv){const s=E.lab.last;set('sciLn',s&&LY[s.li]?TR(LY[s.li][0]).split(' (')[0]:TR('Nincs minta'));set('sciLd',s?DPT.fmt(Math.round(s.d))+' · '+nf(s.T)+' °C':'');
    set('sciLm',s&&s.comp?s.comp.slice(0,2).map(c=>TR(c.n)).join(', '):s?nf(s.hr)+' MPa':'');set('sciKv',TR(ft(LAB.SAMPLE)));const k=$i('sciK');if(k&&k.classList)k.classList.toggle('dim',!(S.depth>=1&&S.cash>=LAB.SAMPLE)||LAB.busy>0)}
   const m=$i('sciS');if(m&&m.classList)m.classList.toggle('dim',!JOY.moving())},
  // a fül kiemelése, ha a szeizmográf közeledő rengést jelez

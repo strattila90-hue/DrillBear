@@ -32,6 +32,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.47 – one clear depth readout
+- **Your depth is always in the same place:** big numbers in the top-left corner, written the same way everywhere (metres down to 10 km, kilometres below that).
+- **Tidier dashboard:** the depth and brake counters are gone; pressure, heat, cargo and bit wear are shown in large figures. In a free fall the speed, the metres left and the brake countdown appear next to the machine.
+- **New underground map:** a laser-scan look with simple marks and an on/off switch; it only redraws when something changes, so it saves battery.
+- **Main menu:** a hand-drawn, worn drill bit and a glowing start button with a single label.
+
 ## What's new in v7.46 – 30 rounds of bug hunting
 - **Steadier on long sessions:** unused drawing surfaces are now released, so memory no longer keeps growing underground.
 - **Damaged saves no longer freeze or crash the game;** the broken part is replaced, the rest is kept.

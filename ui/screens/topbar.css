@@ -71,6 +71,12 @@ html.cdkon #hd{font-size:15px!important}
 #top #dSt{flex:1 1 auto;min-width:0;background:none;border:0;box-shadow:none;padding:0;gap:8px;overflow:hidden;font-size:12.5px}
 #top #dSt .dS{flex:none}
 #top #dSt .dAl{min-height:30px;padding:0 9px}
+/* v7.47: a mélység az egyetlen, nagy kijelző – mindig itt, mindig egyformán (js/depth.js) */
+#top #dSt .dD{order:-1;flex-direction:column;align-items:flex-start;gap:1px;padding-inline-end:10px;line-height:1}
+#top #dSt .dDl{font:700 9px/1 var(--font-body);letter-spacing:.1em;color:#d8b06c}
+#top #dSt .dD b{font:700 25px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em;color:#fff4d6;white-space:nowrap;font-variant-numeric:tabular-nums}
+#top #dSt .dD b small{margin-inline-start:4px;font-size:15px;letter-spacing:0;color:#ffc65a}
+@media (max-width:380px){#top #dSt .dD b{font-size:21px}#top #dSt .dD b small{font-size:13px;margin-inline-start:3px}#top #dSt .dD{padding-inline-end:6px}}
 html.cdkon #nv button{padding:5px 0 6px!important}
 html.cdkon #nv .nl{display:none}
 html.cdkon #nv button .ni{margin-bottom:0;height:32px}
@@ -79,7 +85,8 @@ html.cdkon #nv button .ok{top:3px!important}
 @media (max-width:560px){
  #top #dSt .dT,#top #dSt .dX{display:none}
  #top #dSt{gap:6px;font-size:12px}
- #top #dSt .dD,#top #dSt .dA{padding-left:6px}
+ #top #dSt .dA{padding-left:6px}
+ html.cdkon #top .brand{display:none}
  #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
  html.cdkon #hd{font-size:14px!important}
 }

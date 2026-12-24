@@ -36,7 +36,7 @@ const GG={
  // hol áll a mélység a létrán (0..1); újrahasznosított eredmény
  pos(d,H){H=H||600;d=Number.isFinite(d)?Math.max(0,d):0;const n=LY.length;let i=0;for(;i<n-1;i++)if(d<LY[i][2])break;const L=GG.lay(H),l=LY[i],t=L.small[i]?Math.log1p(Math.max(0,d-l[1]))/Math.log1p(l[2]-l[1]):Math.max(0,d-l[1])/(l[2]-l[1]);
   POS.i=i;POS.p=(L.off[i]+L.hs[i]*Math.min(1,Math.max(0,t)))/H;POS.L=L;return POS},
- fd(m){return m>=1e6?(m/1e3).toFixed(0).replace(/\B(?=(\d{3})+$)/g,' ')+' km':m>=1e3?(m/1e3).toFixed(m>=1e5?0:1).replace('.',',')+' km':Math.round(m)+' m'},
+ fd:m=>DPT.fmt(m),
  // a cső helye: jobb szélen, a HAZA gomb fölött ér véget
  geo(V,D){const w=V.w,h=V.h,hb=W.DESK&&DESK.hb,y1=hb&&hb.x2>w-RULER_L&&hb.y<h-D.BOTTOM+RULER_LBL?Math.min(h-D.BOTTOM,hb.y-RULER_LBL):h-D.BOTTOM;
   G.w=w;G.h=h;G.y0=D.TOP;G.y1=y1;G.H=y1-D.TOP;G.bx=w-D.RIGHT-D.TW;G.px0=G.bx-D.FRAME-D.LBL_W-4;return G},
