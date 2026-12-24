@@ -9,11 +9,14 @@ const h1=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 const CLP={t:0,pend:null,pt:0,n:0,
  // mozgás közben, amikor semmi nem omolhat
  calm(){return !((W.NET&&NET.falling)||S.st==='H'||S.bkh||(W.WIN&&WIN.on())||(W.SFP&&SFP.seq))},
- safe(g){return C.dist(g,S.x,S.depth)<=D.SAFE_M},
+ // a gép orrának és farkának körzete (a farok a visszaút utolsó LEN_M méterén, ahogy a test a járatban fekszik)
+ tl:[0,0],
+ tail(){let x=S.x,y=S.depth,left=D.LEN_M;const tr=Array.isArray(S.tr)?S.tr:[];for(let k=tr.length-1;k>=0&&left>0;k--){const t=tr[k],l=Math.min(left,+t[1]||0),m=t[0];if(!(l>0))continue;x-=m==='R'?l:m==='L'?-l:0;y-=m==='D'?l:m==='U'?-l:0;left-=l}CLP.tl[0]=x;CLP.tl[1]=y;return CLP.tl},
+ safe(g){return C.dist(g,S.x,S.depth)<=D.SAFE_M||C.dist(g,CLP.tl[0],CLP.tl[1])<=D.SAFE_M},
  sim(real){if(!(real>0)||typeof S==='undefined'||!Array.isArray(S.tn))return;
   if(CLP.pend){if(CLP.pend.S!==S)CLP.pend=null;else{if((CLP.pt-=real)<=0)CLP.finish();return}}
   if((CLP.t-=real)>0)return;CLP.t=D.STEP_S;CLP.scan()},
- scan(){const tn=S.tn,life=TNL.life();let L=null;const ok=CLP.calm()&&life>0;
+ scan(){CLP.tail();const tn=S.tn,life=TNL.life();let L=null;const ok=CLP.calm()&&life>0;
   for(let i=0;i<tn.length;i++){const g=tn[i];if(!Array.isArray(g)||g.length<4)continue;const a=TNL.age(g);
    if(a>1e3&&C.dist(g,S.x,S.depth)<=D.TOUCH_M){g[4]=TNL.now();continue}
    if(ok&&C.due(a,life)&&!CLP.safe(g)&&(!L||L.length<D.MAX))(L=L||[]).push(g)}
@@ -30,14 +33,14 @@ const CLP={t:0,pend:null,pt:0,n:0,
  sound(k,near){try{const g=k*k;if(W.MX&&MX.tone){MX.tone('sine',62,26,1.6,.42*g,180);MX.noise(170,45,2.2,.5*g,.7);if(near){MX.thud(.5*g,70);MX.noise(1500,240,.35,.3*g,.8);for(let i=0;i<5;i++)MX.thud(.16*g,110+Math.random()*60,.15+i*.12+Math.random()*.06)}}}catch(e){}
   if(W.TDN&&W.TDNDATA){TDN.k=k*D.PX/W.TDNDATA.PX;TDN.t=0}
   if(near)try{if(!(W.NAT&&NAT.reduced&&NAT.reduced())&&W.navigator&&navigator.vibrate)navigator.vibrate(D.HAP)}catch(e){}},
- finish(){const L=CLP.pend.L;CLP.pend=null;if(!CLP.calm())return;/* közben elindult hazafelé / zuhan: a következő alkalommal */
+ finish(){const L=CLP.pend.L;CLP.pend=null;if(!CLP.calm())return;/* közben elindult hazafelé / zuhan: a következő alkalommal */CLP.tail();
   const out=new Set();for(const g of L)if(!CLP.safe(g))out.add(g);if(!out.size)return;
   const old=S.tn,keep=[];for(const g of old)if(!out.has(g))keep.push(g);if(keep.length===old.length)return;
   if(W.WCH&&WCH.drop)WCH.drop(old,keep,out);S.tn=keep;CLP.n+=old.length-keep.length;CLP.cuts(keep)},
  // a lemezkar kimart zsebei a járatukkal együtt tűnnek el (js/blade.js)
  cuts(tn){const Q=W.CUTP;if(!Q||!Q.B||!Q.n)return;const c=Q.D.CELL_M;for(let i=0;i<Q.M;i++){if(!Q.U[i])continue;const x0=Q.X0[i]-1,y0=Q.Y0[i]-1,x1=x0+Q.W[i]*c+2,y1=y0+Q.H[i]*c+2;let on=false;
    for(let k=0;k<tn.length&&!on;k++){const g=tn[k];on=Math.max(g[0],g[2])>=x0&&Math.min(g[0],g[2])<=x1&&Math.max(g[1],g[3])>=y0&&Math.min(g[1],g[3])<=y1}
-   if(!on&&Q.dist(i,S.x,S.depth)>D.SAFE_M){Q.del(i);if(W.LK&&LK.DIRTY)LK.DIRTY[i]=1}}},
+   if(!on&&Q.dist(i,S.x,S.depth)>D.SAFE_M+D.LEN_M){Q.del(i);if(W.LK&&LK.DIRTY)LK.DIRTY[i]=1}}},
  /* repedések a járat két falán, a világhoz rögzítve; a, b: a szakasz látható része képpontban, c: a járat tengelye, o: a világ kezdőpontja a hossz mentén */
  crack(x,lv,v,a,b,c,o,K){const st=D.CRK_M*K,hw=D.HW*K;if(!(lv>0)||!(st>2))return;const k0=Math.floor((a-o)/st),k1=Math.ceil((b-o)/st);x.save();x.lineCap='round';x.lineJoin='round';
   for(let pass=0;pass<2;pass++){x.beginPath();for(let k=k0;k<=k1;k++)for(let s=-1;s<=1;s+=2){const q=k*7.31+s*3.7+(v?1.9:5.3);if(h1(q)>.3+.24*lv)continue;

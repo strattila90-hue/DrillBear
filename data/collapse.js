@@ -5,7 +5,7 @@ W.CLPDATA=Object.freeze({
   LIFE_S:10800,         // ennyi JÁTÉKIDŐ (s) után omlik be egy járat, ha a gép közben nem járt benne (szünet, háttér, bezárt játék nem számít)
  WARN_S:900,LV:3,      // az utolsó ennyi másodpercben repedezik, ennyi lépcsőben
  FADE:.06,             // lépcsőnként ennyivel halványabb a járat
- SAFE_M:20,            // a gép ekkora körzetében semmi nem omlik be
+ SAFE_M:12,LEN_M:14,   // a gép (LEN_M hosszú: az orra és a farka) ekkora körzetében semmi nem omlik be; a képen ennél távolabb még látszik
  TOUCH_M:2.4,          // ezen belül a gép a járatban jár: az óra elölről indul
  STEP_S:1,MAX:48,      // az ellenőrzés üteme (s) és az egyszerre beomló szakaszok legnagyobb száma
   FALL_S:1.1,           // az omlás kezdetétől ennyi idő (s) múlva tűnik el a járat – addig potyognak bele a kövek
