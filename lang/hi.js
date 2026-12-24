@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"रूप, पेंट और गढ़ाई:",
 "Tracks tab":"ट्रैक टैब",
 "FULL · HOME":"भरा · घर",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"रखा माल प्रतिदिन {0}% गुणवत्ता खोता है (अधिकतम {1}%)। कीमतें प्रतिदिन ±15% बदलती हैं; अवशेष संग्रहालय ख़रीदता है।",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"रखा माल प्रतिदिन {0}% गुणवत्ता खोता है (अधिकतम {1}%)। कीमतें प्रतिदिन ±{2}% बदलती हैं; अवशेष संग्रहालय ख़रीदता है।",
 "Unloading, selling and upgrades only at base":"उतराई, बिक्री और अपग्रेड केवल बेस पर",
 "Depot – details":"डिपो – विवरण",
 "Office":"कार्यालय",
@@ -2469,7 +2469,6 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} उतराई पूरी। पैसा भेजी गई ट्रेन के लिए मिलता है।",
 "Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
 "Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
-"Stock value today":"आज स्टॉक का मूल्य",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"रखे माल की गुणवत्ता रोज़ {0}% घटती है (अधिकतम {1}%)। कीमतें रोज़ ±15% बदलती हैं; अवशेष संग्रहालय खरीदता है।"
+"Stock value today":"आज स्टॉक का मूल्य"
 };
 })(typeof window!=='undefined'?window:globalThis);

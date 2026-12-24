@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"Aussehen, Lack und Schmieden:",
 "Tracks tab":"Tab Ketten",
 "FULL · HOME":"VOLL · HEIM",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Gelagertes Material verliert täglich {0}% Qualität (höchstens {1}%). Die Preise schwanken täglich um ±15%; Relikte kauft das Museum.",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"Gelagertes Material verliert täglich {0}% Qualität (höchstens {1}%). Die Preise schwanken täglich um ±{2}%; Relikte kauft das Museum.",
 "Unloading, selling and upgrades only at base":"Entladen, Verkauf und Ausbau nur an der Basis",
 "Depot – details":"Depot – Details",
 "Office":"Büro",
@@ -2469,7 +2469,6 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Entladen fertig. Geld gibt es für den abgeschickten Zug.",
 "Start the train – sell {0} ({1})":"Zug starten – verkaufen {0} ({1})",
 "Start the train – haul away {0}":"Zug starten – abtransportieren {0}",
-"Stock value today":"Lagerwert heute",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Lagerware verliert täglich {0}% Qualität (höchstens {1}%). Die Preise schwanken täglich um ±15%; Relikte kauft das Museum."
+"Stock value today":"Lagerwert heute"
 };
 })(typeof window!=='undefined'?window:globalThis);

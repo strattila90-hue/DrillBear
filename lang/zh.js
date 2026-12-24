@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"外观、涂装与锻造:",
 "Tracks tab":"履带页",
 "FULL · HOME":"已满 · 返航",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"库存材料每天损失 {0}% 品质(最多 {1}%)。价格每日波动±15%;遗物由博物馆收购。",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"库存材料每天损失 {0}% 品质(最多 {1}%)。价格每日波动±{2}%;遗物由博物馆收购。",
 "Unloading, selling and upgrades only at base":"卸货、出售和升级仅限基地",
 "Depot – details":"货场 – 详情",
 "Office":"办公室",
@@ -2469,7 +2469,6 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 卸货完成。发出火车后才能收到钱。",
 "Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
 "Start the train – haul away {0}":"发车 – 运走 {0}",
-"Stock value today":"今日库存价值",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"库存材料每天损失 {0}% 的品质(最多 {1}%)。价格每天浮动 ±15%;文物由博物馆收购。"
+"Stock value today":"今日库存价值"
 };
 })(typeof window!=='undefined'?window:globalThis);

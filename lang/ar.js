@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"المظهر والطلاء والحدادة:",
 "Tracks tab":"تبويب الجنازير",
 "FULL · HOME":"ممتلئ · عودة",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"تفقد المواد المخزنة {0}% من جودتها يوميًا (بحد أقصى {1}%). تتقلب الأسعار ±15% يوميًا؛ ويشتري المتحف الآثار.",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"تفقد المواد المخزنة {0}% من جودتها يوميًا (بحد أقصى {1}%). تتقلب الأسعار ±{2}% يوميًا؛ ويشتري المتحف الآثار.",
 "Unloading, selling and upgrades only at base":"التفريغ والبيع والترقية في القاعدة فقط",
 "Depot – details":"المستودع – تفاصيل",
 "Office":"المكتب",
@@ -2469,7 +2469,6 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} اكتمل التفريغ. تحصل على المال مقابل القطار الذي ترسله.",
 "Start the train – sell {0} ({1})":"أطلق القطار – بيع {0} ({1})",
 "Start the train – haul away {0}":"أطلق القطار – نقل {0}",
-"Stock value today":"قيمة المخزون اليوم",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"تفقد المواد المخزنة {0}% من جودتها يوميًا (بحد أقصى {1}%). تتقلب الأسعار يوميًا بنسبة ±15%، ويشتري المتحف القطع الأثرية."
+"Stock value today":"قيمة المخزون اليوم"
 };
 })(typeof window!=='undefined'?window:globalThis);
