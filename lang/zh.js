@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"唯一重要的锡矿石",
 "Basalt and gabbro (lower crust":"玄武岩与辉长岩(下地壳",
 "Cement production; fizzes with acid":"水泥生产;遇酸起泡",
-"Time acceleration (real time = ×1":"时间加速(实时 = ×1",
 "full analysis, remote sensing":"全面分析、遥感",
 "The oldest known material on Earth":"地球上已知最古老的物质",
 "The only significant ore of chromium":"唯一重要的铬矿石",

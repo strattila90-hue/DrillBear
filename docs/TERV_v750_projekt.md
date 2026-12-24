@@ -95,3 +95,10 @@
 9. A durranás és a puffanás meg is legyen rajzolva, ne csak szóljon.
 
 Minden lépés után megállás és próba-APK; fő ág és éles csak telefonpróba után, engedéllyel.
+
+## 12. A 3. lépés állapota: a tempót a fúrófej adja
+- Szó szerint a mai ×1 a kezdő fejjel 12 m/óra lett volna; a tulajdonos döntése: kezdő fej ~1 m/s, legjobb különleges fej ~65 m/s, közte szintenként ×1,59 (`data/pace.js`).
+- `v = v_fej · f_kő · f_telj · mod` (`core/physics/pace.js`): kemény kőzetben lassabb, gyengébb meghajtással lassabb.
+- Üzemanyag: a motor időre fogyaszt, ezért a kezdő gép egy tankkal kb. 4× messzebb jut; a kopás és a hozam méterenként változatlan.
+- Időgyorsítás csak Sandboxban (×1, ×10, ×60 a normál tempóhoz képest); a mentésekben lévő `S.set.sc` normál játékban hatástalan.
+- Mérve: minden fejjel végigérnek a kanyarok (legjobb ~4 s, közepes 7–9 s, második szint ~26 s).

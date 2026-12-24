@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"Das einzige bedeutende Zinnerz",
 "Basalt and gabbro (lower crust":"Basalt und Gabbro (untere Kruste",
 "Cement production; fizzes with acid":"Zementherstellung; schäumt mit Säure",
-"Time acceleration (real time = ×1":"Zeitraffer (Echtzeit = ×1",
 "full analysis, remote sensing":"Vollanalyse, Fernerkundung",
 "The oldest known material on Earth":"Das älteste bekannte Material der Erde",
 "The only significant ore of chromium":"Das einzige bedeutende Chromerz",

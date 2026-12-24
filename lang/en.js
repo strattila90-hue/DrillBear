@@ -473,7 +473,6 @@ window.I18N_DICT={
 "Az ón egyetlen jelentős érce": "The only significant ore of tin",
 "Bazalt és gabbró (alsó kéreg": "Basalt and gabbro (lower crust",
 "Cementgyártás; savtól pezseg": "Cement production; fizzes with acid",
-"Időgyorsítás (valós idő = ×1": "Time acceleration (real time = ×1",
 "teljes elemzés, távérzékelés": "full analysis, remote sensing",
 "A Föld legősibb ismert anyaga": "The oldest known material on Earth",
 "A króm egyetlen jelentős érce": "The only significant ore of chromium",

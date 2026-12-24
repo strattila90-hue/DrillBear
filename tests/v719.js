@@ -251,7 +251,7 @@ t('noGC: a clampP, a minZ és a frame forrásában nincs foglalás; a mellékhat
 group('Z117) v7.19 J3: a barlang fenekéről le lehet fúrni – nincs esés-hurok, az íves forduló végigmegy, a járatlista nem hízik');
 /* a 2026-12-20-i telefonos mérés (kristálybarlang #22268): a fenék alá fúrt lyukból a CAVG.settle visszahúzott, a NET.physics D-ben visszaejtette */
 const cry=g=>g.sb.CAV.near(-6000,6000,100,3000).find(k=>k.t==='cry');
-const onFloor=(d,arc)=>{const g=boot(),S=g.T.S,c=cry(g),F=g.sb.CFL;S.u.d=d;g.engineOn();S.fuel=1e9;S.sbx=1;S.set.cut=0;S.set.arc=arc?1:0;S.set.abk=1;
+const onFloor=(d,arc)=>{const g=boot({oldv:1}),S=g.T.S,c=cry(g),F=g.sb.CFL;S.u.d=d;g.engineOn();S.fuel=1e9;S.sbx=1;S.set.cut=0;S.set.arc=arc?1:0;S.set.abk=1;
  const x=c.x+3,f0=F.floor(c,x);S.x=x;S.depth=f0-.05;S.st='idle';S.ahd='D';S.tr=[['D',S.depth]];S.tn=[];S.hp=100;g.sb.CAVG.reset();g.sb.NET.falling=false;g.sb.NET.vz=0;g.sb.ARC.pl=null;
  g.frames(5,33.3);return{g,S,c,x,f0,N:g.sb.NET,A:g.sb.ARC}};
 const fallN=(o,n)=>{let fb=0,pf=false;for(let i=0;i<n;i++){o.g.frames(1,33.3);const f=!!o.N.falling;if(f&&!pf)fb++;pf=f}return fb};

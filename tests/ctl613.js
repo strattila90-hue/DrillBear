@@ -15,7 +15,7 @@ t('rávezetés: szélső esetek – 0 vagy NaN lépés, nem LE állapot, föld a
  J.gl={x:2,v:0};J.glide(7*86400);ok(isFinite(S.x));eq(S.x,2,'óriási lépésnél (felzárkózás) is pontosan')});
 t('rávezetés közben a gép nem esik be az aknába és nem fúr új lyukat mellé; a hazaút-lista követi',()=>{const g=boot(),J=g.sb.JOY,S=drv(g);S.x=2;S.tn=[[0.5,0,0.5,40,(g.sb.__now||Date.now())]];S.tr=[];
  J.press('D');J.release();ok(J.gl);g.frames(3);ok(S.depth<1e-9,'még a felszínen');ok(!(g.sb.NET&&g.sb.NET.falling));const n0=S.tn.length;g.frames(400);eq(S.x,.5);eq(S.tn.length>=n0,true);
- ok(rd('js/tunnels.js').includes("!(W.JOY&&JOY.gl)"));ok(/const glA=!!\(window\.JOY&&JOY\.glide&&JOY\.glide\(dt\/Math\.max\(\.1,\+S\.set\.sc\|\|1\)\)\)/.test(rd('index.html')),'valós időben (az időgyorsítás nem gyorsítja)')});
+ ok(rd('js/tunnels.js').includes("!(W.JOY&&JOY.gl)"));ok(/const glA=!!\(window\.JOY&&JOY\.glide&&JOY\.glide\(dt\/Math\.max\(\.1,PACE\.scale\(\)\)\)\)/.test(rd('index.html')),'valós időben (az időgyorsítás nem gyorsítja)')});
 t('kamera: másodrendű, kritikusan csillapított követés – folytonos sebesség, nincs túllövés, nagy ugrásnál azonnal',()=>{const g=boot(),C=g.sb.CAM;C.ox=0;C.oy=0;C.vx=C.vy=0;
  let prev=0,dv=0,mx=0;for(let i=0;i<180;i++){const o=C.ox;C.fol(100,0,1/60);mx=Math.max(mx,C.ox);const v=(C.ox-o)*60;if(i>0)dv=Math.max(dv,Math.abs(v-prev));prev=v}
  ok(mx<=100+1e-6,'nincs túllövés');near(C.ox,100,.5);ok(dv<60,'sima gyorsulás (nincs sebességugrás): '+dv);

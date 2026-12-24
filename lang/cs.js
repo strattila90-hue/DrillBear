@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"Jediná významná ruda cínu",
 "Basalt and gabbro (lower crust":"Čedič a gabro (spodní kůra",
 "Cement production; fizzes with acid":"Výroba cementu; s kyselinou šumí",
-"Time acceleration (real time = ×1":"Zrychlení času (reálný čas = ×1",
 "full analysis, remote sensing":"úplná analýza, dálkový průzkum",
 "The oldest known material on Earth":"Nejstarší známý materiál na Zemi",
 "The only significant ore of chromium":"Jediná významná ruda chromu",

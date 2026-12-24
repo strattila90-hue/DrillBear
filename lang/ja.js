@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"スズの唯一の主要鉱石",
 "Basalt and gabbro (lower crust":"玄武岩と斑れい岩(下部地殻",
 "Cement production; fizzes with acid":"セメント製造。酸で発泡",
-"Time acceleration (real time = ×1":"時間加速(実時間 = ×1",
 "full analysis, remote sensing":"完全分析、遠隔探査",
 "The oldest known material on Earth":"地球最古の既知物質",
 "The only significant ore of chromium":"クロムの唯一の主要鉱石",

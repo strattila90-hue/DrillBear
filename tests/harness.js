@@ -27,6 +27,10 @@ function boot(o={}){
   setMenu(v){menu=v},engineOn(){const E=sb.ENG;g.T.S.en=1;if(E){E.inited=true;E.rpm=1;E.hyd=1;E.phase='run';E.wasReady=1}},now:()=>sb.__now,advance(ms){sb.__now+=ms},
   frames(n,ms=16.7){const errs=[];for(let i=0;i<n;i++){sb.__now+=ms;ts+=ms;g.T.draw(ts);if(g.T.DBG.err){errs.push(g.T.DBG.err);g.T.DBG.err=''}}return errs},
   runTimers(){const t=sb.__timers.splice(0);t.forEach(f=>f())},ev:{preventDefault(){},stopPropagation(){}},ts:()=>ts};
+ /* v7.53: normál játékban állandó a tempó; a régi mechanika-tesztek a belső óra lépését S.set.sc-vel állítják. A valódit boot({pace:1}) kéri. */
+ if(!o.pace){try{sb.PACE.scale=()=>{const v=+sb.__api.S.set.sc;return v>0?v:60}}catch(e){}}
+ /* a kanyarok geometriáját mérő régi tesztek a fizikai sebességgel futnak: boot({oldv:1}); az új tempó kanyarjai: tests/v753.js */
+ if(o.oldv){try{sb.PACE.mul=()=>1}catch(e){}}
  if(!o.erect){try{sb.__api.S.set.erect=0}catch(e){}}
  /* o.seed: rögzített világmag (GEO.ens().seed) – a gáz- és vízzsebek ebből jönnek; véletlen mag mellett a manőver-tesztek
     útvonalán ritkán gázgyulladás → lánc-leesés → üresjárati leállás történt (időszakos bukás a soros futásban) */

@@ -16,8 +16,8 @@ const WRN={cur:null,acc:0,last:'',
  fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.lv>0)/* v7.30: csak teljesen KI fékkel (részben húzott karnál sem) */)return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75||N.sure&&N.sure())return null;/* v7.45: ha az automata fék biztosan megállítja, nincs mitől félni */return{v,lv,dead:v>=lv}},
  fuel(){if(typeof S==='undefined'||!(S.depth>0)||S.st==='H'||(S.set&&S.set.auto)||(W.WIN&&WIN.on&&WIN.on()))return null;let need=0;try{need=calc().need}catch(e){return null}
   if(!(need>0)||S.fuel>need*1.25)return null;return{need,fu:+S.fuel||0,short:S.fuel<need}},
- // a játék gyorsított ideje (sim(): a fúrás S.set.sc-szeres, a menet legfeljebb 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben
- k(){try{if((W.NET&&NET.falling)||S.st==='H')return 1;const sc=Math.max(1,+(S.set&&S.set.sc)||1);return S.mode==='travel'?Math.min(sc,3):sc}catch(e){return 1}},
+ // a játék gyorsított ideje (sim(): a fúrás PACE.scale()-szeres, a menet 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben
+ k(){try{if((W.NET&&NET.falling)||S.st==='H')return 1;return S.mode==='travel'?Math.min(PACE.scale(),PACEDATA.T_TRAVEL):PACE.scale()}catch(e){return 1}},
  // a legsürgősebb figyelmeztetés (vagy null)
  /* v7.50: szerkezeti terhelés (js/crush.js): 80%-tól recsegés, 95%-tól horpad; a visszaszámlálás saját táblát kap */
  crush(){const C=W.CRH;if(!C||!(S.depth>0)||S.sbx||S.st==='U'||S.st==='H')return null;const l=C.lv();if(l!==1&&l!==2)return null;const p=Math.floor(SHD.sq*100);return{k:'crush',lv:l+1,t:l===2?L('{i:press} A HÉJ HORPAD – szerkezeti terhelés '+p+'%! Menj feljebb: koppints ide ({i:home})','{i:press} THE HULL IS BUCKLING – structural load '+p+'%! Go up: tap here ({i:home})')

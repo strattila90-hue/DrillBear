@@ -92,7 +92,7 @@ t('zero-GC: a fix lépés (tick, exit, plates) és a segédfüggvények, a kimar
 group('Z141) v7.26 lemezkar – 3. lépés: bekötés (forduló a játékban, mentés, rajz, fék, kártya, napló, verzió)');
 const rd=f=>require('fs').readFileSync(R_+f,'utf8');
 /* egy forduló a valódi játékciklusban (index.html step() -> LK.cap, ARC): a legjobb fúrófejjel, időgyorsítással; minden elfogadott pózban a test szabad */
-function gturn(dirs,d,o){o=o||{};const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,LP=g.sb.LKP,PG2=g.sb.PDLG,DD=g.sb.LKDATA;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();
+function gturn(dirs,d,o){o=o||{};const g=boot({seed:1,oldv:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,LP=g.sb.LKP,PG2=g.sb.PDLG,DD=g.sb.LKDATA;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();
  S.depth=d;S.x=0;S.tn=[[0,0,0,d]];S.tr=[['D',d]];S.st='idle';S.fuel=1e6;S.set.sc=60;S.cg={};S.ahd='D';S.set.grid=o.old?0:1;S.set.arc=o.old?1:0;
  let cg=0;g.sb.on('step',()=>{for(const k in S.cg)cg+=S.cg[k];S.cg={}});let ore=0;if(o.ore){const oc=g.sb.ORB.chain;g.sb.ORB.chain=function(){ore++;return oc.apply(this,arguments)}}
  if(dirs[0])T.go(dirs[0]);g.frames(40,30);const s0=S.x;T.go(dirs[1]);const r={g,S,A,LK,R:A.pl&&(A.pl.R||A.R),still:LK.still,ph:'',viol:0,poses:0,errs:[],ore:0,moveOpen:0};
@@ -158,7 +158,7 @@ t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back
  ok(/VER='7\.52'/.test(ix));ok(sw.includes("V='drillup-v285'"));ok(g.sb.MODS.includes('lk'))});
 group('Z142) v7.26.1 lemezkar – javítás: egyetlen tájolás-forrás (nincs kilengés), nincs szabadesés a lépcsős íven, holtpont-mentes marás, láncfűrész-penge rajz');
 // vízszintes járatból fordul (a = a menetirány, b = az új irány); a forduló végéig figyeli a zuhanást, a megszakítást, a pályától való távolságot és a tájolást
-function hturn(a,b,d){const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;
+function hturn(a,b,d){const g=boot({seed:1,oldv:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;
  S.tn=[[0,0,0,d],[0,d,30*vx,d]];S.tr=[['D',d],[a,30]];S.x=30*vx;S.depth=d;S.st='idle';S.fuel=1e6;S.set.sc=60;S.cg={};S.set.grid=1;S.set.arc=0;g.sb.on('step',()=>{S.cg={}});
  T.go(a);g.frames(10,30);T.go(b);const r={g,S,A,LK,ab:[],falls:0,used:0,maxOff:0,gaps:0,jump:0,n:0,errs:[]};const ab0=LK.abort;LK.abort=w=>{r.ab.push(w);return ab0(w)};let pa=null,seenNull=false;
  for(let i=0;i<6000&&(A.pl||LK.on||i<5);i++){const e=g.frames(1,30);for(const x of e)r.errs.push(x);if(N.falling)r.falls++;if(LK.on&&!LK.arm)r.used=1;if(LK.on)r.maxOff=Math.max(r.maxOff,LK.T2[1]);

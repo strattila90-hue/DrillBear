@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"टिन का एकमात्र महत्वपूर्ण अयस्क",
 "Basalt and gabbro (lower crust":"बेसाल्ट और गैब्रो (निचली पर्पटी",
 "Cement production; fizzes with acid":"सीमेंट उत्पादन; अम्ल से झाग",
-"Time acceleration (real time = ×1":"समय त्वरण (वास्तविक समय = ×1",
 "full analysis, remote sensing":"पूर्ण विश्लेषण, सुदूर संवेदन",
 "The oldest known material on Earth":"पृथ्वी का सबसे पुराना ज्ञात पदार्थ",
 "The only significant ore of chromium":"क्रोमियम का एकमात्र महत्वपूर्ण अयस्क",

@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"الخام المهم الوحيد للقصدير",
 "Basalt and gabbro (lower crust":"بازلت وغابرو (القشرة السفلى",
 "Cement production; fizzes with acid":"صناعة الإسمنت؛ يفور مع الحمض",
-"Time acceleration (real time = ×1":"تسريع الوقت (الوقت الحقيقي = ×1",
 "full analysis, remote sensing":"تحليل كامل، استشعار عن بُعد",
 "The oldest known material on Earth":"أقدم مادة معروفة على الأرض",
 "The only significant ore of chromium":"الخام المهم الوحيد للكروم",

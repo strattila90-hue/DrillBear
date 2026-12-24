@@ -451,7 +451,6 @@ W.I18N_PACK={
 "The only significant ore of tin":"Єдина важлива руда олова",
 "Basalt and gabbro (lower crust":"Базальт і габро (нижня кора",
 "Cement production; fizzes with acid":"Виробництво цементу; шипить від кислоти",
-"Time acceleration (real time = ×1":"Прискорення часу (реальний час = ×1",
 "full analysis, remote sensing":"повний аналіз, дистанційне зондування",
 "The oldest known material on Earth":"Найдавніший відомий матеріал на Землі",
 "The only significant ore of chromium":"Єдина важлива руда хрому",

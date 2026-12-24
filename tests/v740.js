@@ -13,7 +13,7 @@ t('GRID.lane: hátsó koppintás vagy túl rövid járat elutasítva (1), túl k
  eq(G.lane(o,0,200,'R',209,30,90,45),0);near(o.s1,30-15.588,.01);near(o.ex,45,1e-9);eq(G.lane(o,0,200,'R',209,-90,40,60),0);near(o.ex,40,1e-9);eq(G.lane(o,0,200,'R',209,-90,10,40),1);
  eq(G.lane(o,0,200,'R',200,-90,90,40),1);eq(G.lane(o,NaN,200,'R',209,-90,90,40),1);eq(G.lane(o,0,200,'',209,-90,90,40),1);eq(G.lane(o,0,200,'R',Infinity,-90,90,40),1)});
 // valódi játékciklus: a gép az S.tn[1] járat végén áll / halad, koppintás a párhuzamos járatra
-function world(cur,p,o={}){const g=boot({seed:1}),T=g.T,S=T.S;S.u.f=T.HD.length-1;S.u.d=9;S.u.h=8;S.u.t=5;g.engineOn();S.set.sc=1;S.set.grid=1;S.set.arc=0;S.fuel=1e6;S.st='idle';S.ahd=cur;S.cg={};g.sb.on('step',()=>{S.cg={}});
+function world(cur,p,o={}){const g=boot({seed:1,oldv:1}),T=g.T,S=T.S;S.u.f=T.HD.length-1;S.u.d=9;S.u.h=8;S.u.t=5;g.engineOn();S.set.sc=1;S.set.grid=1;S.set.arc=0;S.fuel=1e6;S.st='idle';S.ahd=cur;S.cg={};g.sb.on('step',()=>{S.cg={}});
  const v=VY[cur]!==0,sg=v?VY[cur]:VX[cur],a0=v?700:9*sg,px=v?9:0,pd=v?0:670.5,P=(a,b)=>v?[px+b,a]:[a,pd+b],seg=(a,b,c)=>[...P(a,c),...P(b,c)];
  [S.x,S.depth]=P(a0,0);S.tn=[seg(a0-60*sg,a0,0),seg(a0+(o.from||-60)*sg,a0+90*sg,p)].concat(o.tn?o.tn(P,a0,sg):[]);S.tr=[[cur,60]];
  return{g,T,S,P,sg,a0,v,F:n=>g.frames(n,1000/30),al:()=>((v?S.depth:S.x)-a0)*sg,of:()=>v?S.x-px:S.depth-pd}}
