@@ -59,7 +59,7 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
  sky(x,w,yb){if(!H.gn){x.fillRect(0,0,w,yb);return}x.beginPath();x.moveTo(0,0);for(let i=0;i<H.gn;i++)x.lineTo(i*H.gdx,H.G[i]);x.lineTo((H.gn-1)*H.gdx,0);x.closePath();x.fill()},
  // a világ elülső rétegére (index.html 'world.front'): V = {x,w,h,Ys,day,ts}
  draw(V){const t=D();if(!t||!V||!V.x)return;const x=V.x,w=V.w,Ys=V.Ys,day=Number.isFinite(V.day)?cl(V.day,0,1):1;if(!(w>0)||!Number.isFinite(Ys))return;
-  H.ground(V,t);if(H.gb<=4)return;
+  if(W.HILL?!HILL.seen(Ys,V.K,4):Ys<=4)return;/* mélyben a domb-vonal számítása sem fut */H.ground(V,t);if(H.gb<=4)return;
   /* yb: a csapadék mélysége (sűrűség), hp: az esés ismétlődési magassága – állandó, hogy a talaj mozgásakor (mászás, süllyedés) a cseppek ne ugráljanak */
   const hp=V.h>0?V.h:H.gb,yb=Math.max(1,Math.min(H.gn?(H.gt+H.gb)/2:Ys,hp)),dn=hp/yb,r=H.k(RAIN),s=H.k(STORM),n=H.k(SNOW),u=H.k(SUN),ts=Number.isFinite(V.ts)?V.ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation,lw=x.lineWidth;
   // borult ég: szürke fátyol a felszín fölött
