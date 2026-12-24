@@ -6,7 +6,7 @@ Hungarian version: [STORE_LISTING.md](STORE_LISTING.md)
 **App title (max 30):** DrillBear™: Dig to the Core
 **Short description (max 80):** Drill to the Earth's core! Real layers, machine upgrades, a depot. Offline.
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational
-**Privacy policy URL:** https://drillup-seven.vercel.app/privacy.html
+**Privacy policy URL:** https://drillbear.vercel.app/privacy.html
 
 ## Full description (max 4000)
 Take control of a tracked drilling machine and dig from the surface to the centre of the Earth: 6,371 km through soil, sediment, crust, mantle and core. Every layer has real depth, temperature, pressure and rock hardness. The deeper you go, the hotter, harder and more dangerous it gets.

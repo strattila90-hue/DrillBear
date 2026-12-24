@@ -7,8 +7,8 @@ Ezek a Google Play-változatra (`DrillBear-play-….aab`) igazak, a GitHubról l
 | Típus, kategória | Játék, Szimuláció |
 | Ingyenes / fizetős | Ingyenes |
 | Kapcsolati e-mail | medveapp90@gmail.com |
-| Weboldal | https://drillup-seven.vercel.app |
-| Adatvédelmi nyilatkozat | https://drillup-seven.vercel.app/privacy.html |
+| Weboldal | https://drillbear.vercel.app |
+| Adatvédelmi nyilatkozat | https://drillbear.vercel.app/privacy.html |
 | App-hozzáférés | Minden funkció elérhető belépés nélkül |
 | Hirdetések | Nem |
 | Hírek, egészségügy, pénzügy, kormányzati app | Nem |
