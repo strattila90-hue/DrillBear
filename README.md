@@ -36,6 +36,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Stockpile and sell when you like:** unloading only fills the depot. You are paid when you send the freight train off with the button, which shows the load and the price first.
 - **Every depot upgrade counts:** a bigger yard lets you wait for a good price, more wagons bring more money per trip, and a faster locomotive is back sooner.
 
+## What's new in v7.54 – a steady camera underground
+- **Tapping the machine while drilling no longer zooms in:** the machine stays centred and fully visible. Pinching still zooms.
+
 ## What's new in v7.53 – the bit sets the pace
 - **No more time-lapse:** the drill bit decides how fast you drill. The first bit cuts about 1 m/s, the best one about 65 m/s, so every upgrade is easy to see.
 - **The rear of the machine stays in the tunnel:** it follows the drilled curve smoothly, even in quick turns one after the other.

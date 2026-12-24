@@ -24,4 +24,6 @@ t('kanyar az új tempóval: kezdő, közepes és legjobb fejjel is végigér, ne
  for(const k in S.u)S.u[k]=l;S.hf=l;S.hw=0;g.engineOn();S.set.auto=0;S.set.grid=1;S.set.arc=0;S.x=0;S.depth=S.max=d;S.tn=[[0,0,0,d,1]];S.tr=[['D',d]];if(a==='R'){S.tn.push([0,d,60,d,1]);S.tr.push(['R',60]);S.x=60}S.st='idle';S.ahd=a;
  const F=n=>{for(let i=0;i<n;i++){S.fuel=g.T.tank();S.hp=100;S.cg={};S.hw=0;eq(g.frames(1,1000/60),[])}};g.T.go(a);F(60);const ab=X.LK.last.ab;g.T.go(b);let n=0,seen=0;while(n<lim*60){F(1);n++;if(X.ARC.pl||X.LK.on)seen=1;else if(seen)break}
  ok(seen,'indult');ok(n<lim*60,l+'. fej: '+(n/60).toFixed(1)+' s');eq(X.LK.last.ab,ab);const x=S.x,y=S.depth;F(60);ok(Math.hypot(S.x-x,S.depth-y)>.8,l+'. fej továbbfúr')}});
+t('koppintásos nagyítás: a mélyben nincs, a felszínen bekapcsolt nagyítás leereszkedéskor megszűnik; a filmes kamera marad',()=>{const g=boot(),Z=g.sb.ZM,S=g.T.S;S.st='idle';S.depth=0;Z.au=1;Z.t=1;Z.toggle();eq(Z.t,Z.MAX,'felszínen él');
+ S.depth=2744;S.tn=[[0,0,0,2744,1]];S.tr=[['D',2744]];g.frames(90,16.7);eq(Z.t,1);eq(Z.z,1);Z.toggle();eq(Z.t,1,'mélyben nem nagyít');const C=g.sb.CIN,o=C.on;C.on=true;ok(Z.can());C.on=o;eq(Z.can(),false)});
 };
