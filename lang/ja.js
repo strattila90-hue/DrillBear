@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"疑わしい構造：深さ約{0} m、左へ{1} m – そこまで掘るか、ラボ用サンプルを採取しよう！",
 "{0} m deep ({1} m thick)":"深さ{0} m（厚さ{1} m）",
 "lab sample":"ラボ用サンプル",
-"sensor {0}":"センサー {0}"
+"sensor {0}":"センサー {0}",
+"Find: {0} – {1}":"発見:{0} – {1}",
+"Next level: {0}":"次のレベル:{0}",
+"Geological lab level {0}.":"地質ラボ レベル{0}。",
+"Seismograph level {0} – sensing radius {1} km.":"地震計 レベル{0} – 検知半径 {1} km。",
+"placed ·":"設置済み ·",
+"While you were away {0} passed: +{1} m depth, {2}":"留守の間に{0}経過:深さ +{1} m、{2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"留守の間に{0}経過:マシンは {1} m 上昇、{2}",
+"next reward at {0}":"次の報酬は{0}個で",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(左、−{0} m、楯状火山)。火道に入れるのは、合成ダイヤモンド以上(耐熱 ≥ {1} °C)の装甲と、ダイヤモンド含浸以上のドリルヘッドだけです。火道は深さ約 {2} km のマグマだまり(≈ {3} °C)に通じています。",
+"Upgrades and service are only available at base (on the surface).":"強化と整備は基地(地表)でのみ可能です。",
+"A former seabed, ~15 million years old":"かつての海底、約15百万年前",
+"{0} m – you broke the Kola record":"{0} m – コラの記録を破りました",
+"skipped for lack of money":"資金不足のため省略",
+"Friction shield: {0}":"摩擦シールド:{0}",
+"Landing {0} m/s – without damage.":"着地 {0} m/s – 損傷なし。"
 };
 })(typeof window!=='undefined'?window:globalThis);

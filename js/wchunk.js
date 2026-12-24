@@ -53,9 +53,9 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  /* a szabad vásznak tartaléka legfeljebb POOL_MAX; a többi felszabadul (a böngésző visszaveheti a GPU-memóriát) */
  /* v7.19 K0: a szabad darab-vásznak száma (állapotkép-napló) */
  pn(){return POOL.length},
- trim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}},
+ poolTrim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}},
  free(T,k){const t=T.map.get(k);if(!t)return;T.map.delete(k);POOL.push(t)},
- clear(T){T.map.forEach(t=>{POOL.push(t)});T.map.clear();WCH.st.flush++;WCH.trim()},
+ clear(T){T.map.forEach(t=>{POOL.push(t)});T.map.clear();WCH.st.flush++;WCH.poolTrim()},
  flush(){WCH.clear(WCH.A);WCH.clear(WCH.B);WCH.clear(WCH.C);WCH.A.kLY=WCH.B.kLY=WCH.C.kLY=null},
  /* a járatokat tartalmazó készletek (B, C) kiürítése – pl. a járatfal-minta ki/be (js/fxguard.js) */
  tunFlush(){WCH.clear(WCH.B);WCH.clear(WCH.C)},
@@ -65,7 +65,7 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  alloc(T,i,j){const k=WCH.key(i,j),n=WCH.n;let t=null;if(T.map.size>=T.max){let ok=null,ou=Infinity;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)return null;t=T.map.get(ok);T.map.delete(ok);WCH.st.evict++}
   if(!t)t=POOL.pop()||null;if(!t){const cv=document.createElement('canvas');cv.width=cv.height=D.SZ;t={cv,c:cv.getContext('2d'),u:0}}else if(t.cv.width!==D.SZ){t.cv.width=t.cv.height=D.SZ}t.u=n;T.map.set(k,t);return t},
  /* a készlet zsugorítása a kapacitásra (csak ha kisebb lett, pl. felbontás-csökkenés után): a nem használt darabok a tartalékba */
- shrink(T){while(T.map.size>T.max){let ok=null,ou=Infinity;const n=WCH.n;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)break;WCH.free(T,ok);WCH.st.evict++}WCH.trim()},
+ shrink(T){while(T.map.size>T.max){let ok=null,ou=Infinity;const n=WCH.n;T.map.forEach((v,kk)=>{if(v.u<n&&v.u<ou){ou=v.u;ok=kk}});if(ok==null)break;WCH.free(T,ok);WCH.st.evict++}WCH.poolTrim()},
  SY(m){const P=WCH.P;return P.cy0+(m-P.ry)*P.K},
  /* egy darab sütése a darab saját kamerájával (a világ CSS-képpontjaiban: a képernyő-x = m·K − i·Tc) */
  paint(T,t,i,j){const P=WCH.P,c=t.c,sc=P.sc,Tc=D.SZ/sc,K=P.K,cxL=P.rx*K-i*Tc,cyL=P.ry*K-j*Tc,YsL=-j*Tc,LY=P.LY,top=Math.max(0,YsL);

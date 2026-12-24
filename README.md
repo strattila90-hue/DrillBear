@@ -32,6 +32,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.46 – 30 rounds of bug hunting
+- **Steadier on long sessions:** unused drawing surfaces are now released, so memory no longer keeps growing underground.
+- **Damaged saves no longer freeze or crash the game;** the broken part is replaced, the rest is kept.
+- **Beyond the edge of the map the UP button brings you home** instead of throwing the machine a kilometre sideways.
+- **Cleaner translations:** sentences that were half English are now complete in all nine languages, including the machine log.
+- **Small phones:** the start button's text and the survey map's buttons fit on 320–360 px screens.
+
 ## What's new in v7.45 – straight falls and a real steel drill
 - **The machine falls and drills straight.** It no longer slides sideways into an old bend: it drops to the bottom of its own shaft and drills straight on from there. The distance counter never jumps back.
 - **A calmer fall:** the big distance plate and the flashing red strip are gone. The dashboard counter shows the metres left, a small figure shows the speed, and red warnings appear only when you really have to brake.

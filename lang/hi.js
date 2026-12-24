@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"संदिग्ध संरचना: ~{0} मी गहराई पर, {1} मी बाईं ओर – वहाँ खुदाई करें या लैब नमूना लें!",
 "{0} m deep ({1} m thick)":"{0} मी गहराई ({1} मी मोटाई)",
 "lab sample":"लैब नमूना",
-"sensor {0}":"सेंसर {0}"
+"sensor {0}":"सेंसर {0}",
+"Find: {0} – {1}":"खोज: {0} – {1}",
+"Next level: {0}":"अगला स्तर: {0}",
+"Geological lab level {0}.":"भूविज्ञान लैब, स्तर {0}।",
+"Seismograph level {0} – sensing radius {1} km.":"भूकंपलेखी, स्तर {0} – पहचान की त्रिज्या {1} किमी।",
+"placed ·":"रखे गए ·",
+"While you were away {0} passed: +{1} m depth, {2}":"आपकी अनुपस्थिति में {0} बीते: +{1} मी गहराई, {2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"आपकी अनुपस्थिति में {0} बीते: मशीन {1} मी ऊपर आई, {2}",
+"next reward at {0}":"अगला पुरस्कार {0} पर",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(बाईं ओर, −{0} मी, ढाल ज्वालामुखी)। इनकी नली में केवल कृत्रिम हीरे (या बेहतर; ताप सहनशक्ति ≥ {1} °C) के कवच और कम से कम हीरा-संसेचित ड्रिल हेड के साथ उतरा जा सकता है। नली ≈ {2} किमी गहरे मैग्मा कक्ष (≈ {3} °C) तक जाती है।",
+"Upgrades and service are only available at base (on the surface).":"अपग्रेड और सर्विस केवल बेस पर (सतह पर)।",
+"A former seabed, ~15 million years old":"पुराना समुद्र तल, ~15 मिलियन साल पुराना",
+"{0} m – you broke the Kola record":"{0} मी – आपने कोला का रिकॉर्ड तोड़ दिया",
+"skipped for lack of money":"पैसे की कमी से छूटा",
+"Friction shield: {0}":"घर्षण ढाल: {0}",
+"Landing {0} m/s – without damage.":"अवतरण {0} मी/से – बिना नुकसान।"
 };
 })(typeof window!=='undefined'?window:globalThis);

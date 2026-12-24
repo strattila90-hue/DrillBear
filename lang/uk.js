@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Підозріла структура: глибина ~{0} м, {1} м ліворуч – пробурися туди або візьми лабораторну пробу!",
 "{0} m deep ({1} m thick)":"глибина {0} м (товщина {1} м)",
 "lab sample":"лабораторна проба",
-"sensor {0}":"датчик {0}"
+"sensor {0}":"датчик {0}",
+"Find: {0} – {1}":"Знахідка: {0} – {1}",
+"Next level: {0}":"Наступний рівень: {0}",
+"Geological lab level {0}.":"Геологічна лабораторія, рівень {0}.",
+"Seismograph level {0} – sensing radius {1} km.":"Сейсмограф, рівень {0} – радіус {1} км.",
+"placed ·":"встановлено ·",
+"While you were away {0} passed: +{1} m depth, {2}":"Поки тебе не було, минуло {0}: +{1} м глибини, {2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"Поки тебе не було, минуло {0}: машина піднялася на {1} м, {2}",
+"next reward at {0}":"наступна нагорода при {0}",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(ліворуч, −{0} м, щитовий вулкан). У їхнє жерло можна спуститися лише з бронею із синтетичного алмазу (або кращою; термостійкість ≥ {1} °C) і щонайменше алмазоімпрегнованою головкою. Жерло веде до магматичної камери на глибині ≈ {2} км (≈ {3} °C).",
+"Upgrades and service are only available at base (on the surface).":"Покращення й сервіс лише на базі (на поверхні).",
+"A former seabed, ~15 million years old":"Колишнє морське дно, ~15 мільйонів років",
+"{0} m – you broke the Kola record":"{0} м – ти побив рекорд Кольської свердловини",
+"skipped for lack of money":"пропущено через брак грошей",
+"Friction shield: {0}":"Фрикційний щит: {0}",
+"Landing {0} m/s – without damage.":"Приземлення {0} м/с – без пошкоджень."
 };
 })(typeof window!=='undefined'?window:globalThis);

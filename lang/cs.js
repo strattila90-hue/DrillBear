@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Podezřelá struktura: ~{0} m hluboko, {1} m doleva – navrtej ji, nebo odeber laboratorní vzorek!",
 "{0} m deep ({1} m thick)":"{0} m hluboko (tloušťka {1} m)",
 "lab sample":"laboratorní vzorek",
-"sensor {0}":"senzor {0}"
+"sensor {0}":"senzor {0}",
+"Find: {0} – {1}":"Nález: {0} – {1}",
+"Next level: {0}":"Další úroveň: {0}",
+"Geological lab level {0}.":"Geologická laboratoř, úroveň {0}.",
+"Seismograph level {0} – sensing radius {1} km.":"Seismograf, úroveň {0} – dosah {1} km.",
+"placed ·":"umístěno ·",
+"While you were away {0} passed: +{1} m depth, {2}":"Zatímco jsi byl pryč, uplynulo {0}: +{1} m hloubky, {2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"Zatímco jsi byl pryč, uplynulo {0}: stroj vystoupal o {1} m, {2}",
+"next reward at {0}":"další odměna při {0}",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(vlevo, −{0} m, štítová sopka). Do jejich komína se dostaneš jen s pancířem ze syntetického diamantu (nebo lepším; tepelná odolnost ≥ {1} °C) a alespoň s diamantem impregnovanou vrtnou hlavou. Komín vede do magmatické komory v hloubce ≈ {2} km (≈ {3} °C).",
+"Upgrades and service are only available at base (on the surface).":"Vylepšení a servis jen na základně (na povrchu).",
+"A former seabed, ~15 million years old":"Někdejší mořské dno, ~15 milionů let",
+"{0} m – you broke the Kola record":"{0} m – překonal jsi rekord z Koly",
+"skipped for lack of money":"vynecháno pro nedostatek peněz",
+"Friction shield: {0}":"Třecí štít: {0}",
+"Landing {0} m/s – without damage.":"Přistání {0} m/s – bez poškození."
 };
 })(typeof window!=='undefined'?window:globalThis);

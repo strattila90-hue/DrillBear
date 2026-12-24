@@ -20,7 +20,7 @@ const ST={
   let b=false;try{b=!!base()}catch(e){}
   if(ST.wasB===false&&b)o.tr++;ST.wasB=b;ST.prev=q},
  away(real,p,q){const o=ST.ss();o.aw={s:Math.round(real),dd:q.d-p.d,dc:q.c-p.c,df:q.f-p.f,dh:q.h-p.h,dk:q.k-p.k,mx:q.m-p.m,at:Date.now()};
-  try{msg('{i:moon} Távollétedben '+ST.dur(real)+' telt el: '+(o.aw.dd>=0?'+':'')+ST.num(o.aw.dd)+' m mélység, '+(o.aw.dc>=0?'+':'')+ST.num(o.aw.dc)+' Ft',true)}catch(e){}
+  try{msg('{i:moon} Távollétedben '+ST.dur(real)+' telt el: '+(o.aw.dd>=0?'+'+ST.num(o.aw.dd)+' m mélység, ':'a gép '+ST.num(-o.aw.dd)+' m-rel feljebb jött, ')+(o.aw.dc>=0?'+':'')+ST.num(o.aw.dc)+' Ft',true)}catch(e){}
   ST.card()},
  num(n){return Math.round(n).toLocaleString(window.I18N?I18N.loc:'hu-HU')},
  dur(s){s=Math.round(s);if(s<90)return s+' mp';if(s<5400)return Math.round(s/60)+' perc';if(s<172800)return (s/3600).toFixed(1).replace('.',typeof I18N!=='undefined'?I18N.dc:',')+' óra';return Math.round(s/86400)+' nap'},

@@ -35,6 +35,7 @@ function tr(s){
  if(L==='hu'||typeof s!=='string'||s.length<2)return s;
  let c=cache.get(s);if(c!==undefined)return c;
  if(!dict)build();
+ const ck=W.I18N_TR&&(s.charCodeAt(1)===58||s.charCodeAt(2)===58)?W.I18N_TR.CLOCK.exec(s):null;if(ck)return ck[0]+tr(s.slice(ck[0].length));/* v7.46: időbélyeg + mondat (gépnapló) */
  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),core=m[2];let out=core;
  if(core){const ex=dict[core]!==undefined?dict[core]:tmpl(core);if(ex!==undefined)out=ex;
   else{for(const[r,t]of(W.I18N_LONG||[]))out=out.replace(r,t);if(core.length>140){for(let i=0;i<3;i++)out=out.replace(UNITS[i][0],UNITS[i][1])}else{if(rx)out=out.replace(rx,k=>dict[k]);for(const[r,t]of UNITS)out=out.replace(r,t);for(const[r,t]of PATS)out=out.replace(r,t);if(WRX)out=out.replace(WRX,w=>WORDS[w])}out=out.replace(PART,part)}}

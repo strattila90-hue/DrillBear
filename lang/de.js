@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"Verdächtige Struktur: in ~{0} m Tiefe, {1} m nach links – bohre dorthin oder nimm eine Laborprobe!",
 "{0} m deep ({1} m thick)":"{0} m tief ({1} m mächtig)",
 "lab sample":"Laborprobe",
-"sensor {0}":"Sensor {0}"
+"sensor {0}":"Sensor {0}",
+"Find: {0} – {1}":"Fund: {0} – {1}",
+"Next level: {0}":"Nächste Stufe: {0}",
+"Geological lab level {0}.":"Geologielabor Stufe {0}.",
+"Seismograph level {0} – sensing radius {1} km.":"Seismograph Stufe {0} – Messradius {1} km.",
+"placed ·":"platziert ·",
+"While you were away {0} passed: +{1} m depth, {2}":"Während deiner Abwesenheit vergingen {0}: +{1} m Tiefe, {2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"Während deiner Abwesenheit vergingen {0}: die Maschine kam {1} m höher, {2}",
+"next reward at {0}":"nächste Belohnung bei {0}",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(links, −{0} m, Schildvulkan). In ihre Schlote kommt man nur mit einem Panzer aus synthetischem Diamant (oder besser; Hitzetoleranz ≥ {1} °C) und mindestens einem diamantimprägnierten Bohrkopf. Der Schlot führt in eine Magmakammer in ≈ {2} km Tiefe (≈ {3} °C).",
+"Upgrades and service are only available at base (on the surface).":"Verbesserungen und Service nur an der Basis (an der Oberfläche).",
+"A former seabed, ~15 million years old":"Einstiger Meeresboden, ~15 Millionen Jahre alt",
+"{0} m – you broke the Kola record":"{0} m – du hast den Kola-Rekord gebrochen",
+"skipped for lack of money":"aus Geldmangel ausgelassen",
+"Friction shield: {0}":"Reibschild: {0}",
+"Landing {0} m/s – without damage.":"Landung mit {0} m/s – ohne Schaden."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -30,7 +30,7 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,len:0,
  load(init,san){let raw=ls.get(KEY),obj=null,src='new';
   if(raw!==null){try{obj=JSON.parse(raw);if(!isObj(obj))throw 0;src='main'}catch(e){ls.set('drillup1_corrupt',raw);obj=null}}
   if(!obj){for(const b of [BAK,BAK2]){const s=ls.get(b);if(!s)continue;try{const o=JSON.parse(s);if(isObj(o)){obj=o;src=b;break}}catch(e){}}}
-  const rv=obj?(obj.v||1):VER;
+  /* v7.46: sérült verziószám (szöveg, tört, negatív) ne indítson végeláthatatlan átalakítást */const v0=obj?obj.v||1:VER,rv=Number.isInteger(v0)&&v0>=1?v0:VER;
   if(obj&&rv<VER){const pk=KEY+'_pre_v'+rv;if(ls.get(pk)===null)ls.set(pk,raw!==null&&src==='main'?raw:JSON.stringify(obj));migrate(obj,rv)}
   const S=fill(obj||{},init());S.v=VER;if(san)san(S,init);Save.info={src,from:rv};return S},
  /* v7.20 M1 (docs/TERV_asvany_meleg_mentes.md 1.): a járatlista (S.tn) szakaszai mentéskor centiméterre, az időbélyegük egészre

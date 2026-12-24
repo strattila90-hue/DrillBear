@@ -55,7 +55,7 @@ const GEN={lf:.2,idleT:0,stepped:false,
   S.gf-=g[1]*GEN.lf/(g[2]*F[g[3]].e*1000)*dg*(W.SRF?SRF.disc('tr'):1);/* a trafó szintje csökkenti a fogyasztást */
   if(S.gf<=1e-6){S.gf=0;S.gon=0;msg('{i:bolt} A generátor üzemanyaga elfogyott – leállt.');alarm3()}},
  toggle(){aInit();if(!S.gon){if(S.gf<=1e-6)return toast('{i:bolt} Üres a generátor tankja – tankold a Műhelyben.');S.gon=1;GEN.idleT=0;msg('{i:bolt} Generátor bekapcsolva.');clank(.25);hiss(.15)}else{S.gon=0;msg('{i:bolt} Generátor kikapcsolva.');clank(.2)}PW.live()},
- fill(p){if(!base())return;const g=GN[S.u.g],f=F[g[3]],add=Math.min(g[4]-S.gf,g[4]*p),x=Math.min(add,S.cash/f.p);if(x<=0)return;S.gf+=x;S.cash-=x*f.p;view()},
+ fill(p){if(!base())return;const g=GN[S.u.g],f=F[g[3]],add=Math.min(g[4]-S.gf,g[4]*p),x=Math.min(add,S.cash/f.p);if(x<=0)return;S.gf+=x;S.cash=Math.max(0,S.cash-x*f.p);view()},
  afterBuy(k){if(k!=='g')return;const o=GN[S.u.g-1],n=GN[S.u.g];if(o&&o[3]!==n[3]){S.cash+=S.gf*F[o[3]].p*.8;S.gf=0;S.gon=0;msg('{i:bolt} Új generátor-üzemanyag ('+F[n[3]].n+'): tankold újra.')}if(S.gf>n[4])S.gf=n[4]}};
 W.GEN=GEN;
 

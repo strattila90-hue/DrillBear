@@ -10,12 +10,14 @@ const KIND={
  ce:{ic:'{i:coin}',n:'Gyűjts bevételt:',u:'Ft',m:o=>o.ce},
  tr:{ic:'{i:home}',n:'Térj vissza a bázisra',u:'×',m:o=>o.tr},
  hm:{ic:'{i:track}',n:'Vezess a felszínen/járatokban',u:'m',m:o=>o.hm||0}};
+// v7.46: sérült mentésből származó kihívás (hiányzó vagy nem szám mező) – ilyenkor a lista újra készül
+const bad=q=>!q||!KIND[q.k]||!Number.isFinite(q.t)||!Number.isFinite(q.b)||!Number.isFinite(q.r);
 const nice=v=>{if(v<=0)return 0;const p=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/p)*p};
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng=seed=>{let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const QS={KIND,
  keys(){const d=new Date(),dk=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),days=Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);return{dk,wk:'w'+Math.floor((days+3)/7)}},
- st(){if(typeof S==='undefined')return{d:[],w:[]};let o=S.qs;if(!o||typeof o!=='object'||Array.isArray(o))o=S.qs={};if(!Array.isArray(o.d))o.d=[];if(!Array.isArray(o.w))o.w=[];return o},
+ st(){if(typeof S==='undefined')return{d:[],w:[]};let o=S.qs;if(!o||typeof o!=='object'||Array.isArray(o))o=S.qs={};if(!Array.isArray(o.d)||o.d.some(bad))o.d=[],o.dk='';if(!Array.isArray(o.w)||o.w.some(bad))o.w=[],o.wk='';return o},
  met(k){const o=W.ST?ST.ss():{};return KIND[k]?KIND[k].m(o)||0:0},
  // a kihívás nagysága a játékos haladásához igazodik
  target(k,week){const o=W.ST?ST.ss():{},mx=Math.max(S.max||0,S.depth||0),f=week?5:1;

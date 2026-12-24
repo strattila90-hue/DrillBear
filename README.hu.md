@@ -104,6 +104,13 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.46 – 30 hibakereső kör
+- **Hosszú játéknál is stabil:** a nem használt rajzfelületek felszabadulnak, így a memória a mélyben sem nő folyamatosan.
+- **A sérült mentés nem fagyasztja le a játékot:** a hibás rész pótlódik, a többi megmarad.
+- **A pálya szélén túl a FEL gomb hazahoz,** nem dobja át a gépet egy kilométerrel odébb.
+- **Tisztább fordítások:** a félig angolul maradt mondatok mind a kilenc nyelven teljesek, a gépnaplóban is.
+- **Kis telefonok:** 320–360 képpont széles kijelzőn is elfér az indítógomb szövege és a felderítő térkép gombjai.
+
 ## v7.45 – egyenes zuhanás és igazi acél fúrófej
 - **A gép egyenesen esik és egyenesen fúr.** Nem csúszik át oldalra egy régi kanyarba: a saját aknája aljáig zuhan, és onnan egyenesen fúr tovább. A távolságszámláló nem ugrik vissza.
 - **Nyugodtabb zuhanás:** eltűnt a nagy távolságtábla és a villogó piros sáv. A hátralévő métert a műszerfal számlálója, a sebességet egy kis szám mutatja; piros figyelmeztetés csak akkor jön, ha tényleg fékezned kell.

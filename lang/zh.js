@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"可疑构造：深约 {0} 米，左侧 {1} 米处——钻过去或采集实验室样本！",
 "{0} m deep ({1} m thick)":"深 {0} 米（厚 {1} 米）",
 "lab sample":"实验室样本",
-"sensor {0}":"传感器 {0}"
+"sensor {0}":"传感器 {0}",
+"Find: {0} – {1}":"发现:{0} – {1}",
+"Next level: {0}":"下一级:{0}",
+"Geological lab level {0}.":"地质实验室 {0} 级。",
+"Seismograph level {0} – sensing radius {1} km.":"地震仪 {0} 级 – 探测半径 {1} 公里。",
+"placed ·":"已放置 ·",
+"While you were away {0} passed: +{1} m depth, {2}":"你离开期间过去了 {0}:+{1} 米深度,{2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"你离开期间过去了 {0}:机器上升了 {1} 米,{2}",
+"next reward at {0}":"下一个奖励在 {0} 件时",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(左侧,−{0} 米,盾状火山)。只有合成金刚石(或更好、耐热 ≥ {1} °C)的装甲加上至少孕镶金刚石钻头,才能进入火山口。火山通道通向约 {2} 公里深的岩浆房(≈ {3} °C)。",
+"Upgrades and service are only available at base (on the surface).":"升级与维护仅限基地(地表)。",
+"A former seabed, ~15 million years old":"昔日海底,约 15 百万年前",
+"{0} m – you broke the Kola record":"{0} 米 – 你打破了科拉钻孔纪录",
+"skipped for lack of money":"因资金不足而跳过",
+"Friction shield: {0}":"摩擦护盾:{0}",
+"Landing {0} m/s – without damage.":"着陆 {0} 米/秒 – 没有损伤。"
 };
 })(typeof window!=='undefined'?window:globalThis);

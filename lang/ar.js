@@ -2396,6 +2396,21 @@ W.I18N_PACK={
 "Suspicious structure: ~{0} m deep, {1} m to the left – drill there or take a lab sample!":"بنية مشبوهة: على عمق ~{0} م، على بُعد {1} م إلى اليسار – احفر إليها أو خذ عينة مختبر!",
 "{0} m deep ({1} m thick)":"على عمق {0} م (بسماكة {1} م)",
 "lab sample":"عينة مختبر",
-"sensor {0}":"مستشعر {0}"
+"sensor {0}":"مستشعر {0}",
+"Find: {0} – {1}":"اكتشاف: {0} – {1}",
+"Next level: {0}":"المستوى التالي: {0}",
+"Geological lab level {0}.":"المختبر الجيولوجي، المستوى {0}.",
+"Seismograph level {0} – sensing radius {1} km.":"جهاز قياس الزلازل، المستوى {0} – نصف قطر الرصد {1} كم.",
+"placed ·":"موضوعة ·",
+"While you were away {0} passed: +{1} m depth, {2}":"أثناء غيابك مضى {0}: +{1} م عمقًا، {2}",
+"While you were away {0} passed: the machine came up {1} m, {2}":"أثناء غيابك مضى {0}: صعدت الآلة {1} م، {2}",
+"next reward at {0}":"المكافأة التالية عند {0}",
+"(to the left, −{0} m, shield volcano). Only armor of Synthetic diamond (or better; heat tolerance ≥ {1} °C) and at least a Diamond-impregnated drill bit can descend into their vents. The vent leads to a magma chamber ≈ {2} km deep (≈ {3} °C).":"(إلى اليسار، −{0} م، بركان درعي). لا يمكن النزول إلى فوهاتها إلا بدرع من الألماس الصناعي (أو أفضل؛ تحمّل الحرارة ≥ {1} °C) وبرأس حفر مشبع بالألماس على الأقل. تؤدي الفوهة إلى حجرة صهارة على عمق ≈ {2} كم (≈ {3} °C).",
+"Upgrades and service are only available at base (on the surface).":"الترقيات والصيانة في القاعدة فقط (على السطح).",
+"A former seabed, ~15 million years old":"قاع بحر سابق، عمره ~15 مليون سنة",
+"{0} m – you broke the Kola record":"{0} م – حطمت رقم كولا القياسي",
+"skipped for lack of money":"تُرك لنقص المال",
+"Friction shield: {0}":"درع الاحتكاك: {0}",
+"Landing {0} m/s – without damage.":"هبوط بسرعة {0} م/ث – بلا أضرار."
 };
 })(typeof window!=='undefined'?window:globalThis);

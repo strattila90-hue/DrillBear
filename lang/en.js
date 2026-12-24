@@ -1736,5 +1736,13 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Kisebb hálózati veszteség: a generátor kevesebb üzemanyagot fogyaszt, a bázis fénye erősebb.":"Lower grid losses: the generator burns less fuel and the base lights are stronger.",
 "Mintavétel itt":"Take a sample here",
 "Vissza a vezérléshez":"Back to the controls",
-"Tudományos oldal: szeizmográf, mintamonitor, szonda":"Science page: seismograph, sample monitor, probe"
+"Tudományos oldal: szeizmográf, mintamonitor, szonda":"Science page: seismograph, sample monitor, probe",
+"Következő szint: {0}":"Next level: {0}",
+"{i:micro} Geológiai labor {0}. szint.":"{i:micro} Geological lab level {0}.",
+"{i:dish} Szeizmográf {0}. szint – érzékelési sugár {1} km.":"{i:dish} Seismograph level {0} – sensing radius {1} km.",
+"kihelyezve ·":"placed ·",
+"Távollétedben {0} telt el: +{1} m mélység, {2}":"While you were away {0} passed: +{1} m depth, {2}",
+"Távollétedben {0} telt el: a gép {1} m-rel feljebb jött, {2}":"While you were away {0} passed: the machine came up {1} m, {2}",
+"{i:coin} Pénz":"{i:coin} Money",
+"1980-as évek óta · {0} km":"since the 1980s · {0} km"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);
