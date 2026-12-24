@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"熔成玻璃的岩壁和坍塌的巨石:你之前的一台机器在这里爆炸。",
 "Yield: {0} kt · magnitude: {1}":"当量:{0} kt · 震级:{1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆炸当量为 {0} 千吨,引发了 {1} 级地震。",
-"It left a cavity about {0} m wide that you can find with the new machine.":"留下了一个宽约 {0} m 的空洞,可以用新机器找到它。"
+"It left a cavity about {0} m wide that you can find with the new machine.":"留下了一个宽约 {0} m 的空洞,可以用新机器找到它。",
+"New lift depth: ":"升降机新深度：",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"装甲承受不了这个深度——请在 LIFT 牌上选择较浅的站点。",
+"Not enough money.":"资金不足。",
+"Lift fare: ":"升降机费用：",
+"The machine is in the lift – DOWN takes it to ":"机器已在升降机内——按“下”将前往 ",
+"Down here you can only drive out of the lift to the right.":"在下面只能向右驶出升降机。",
+"You are already at base.":"你已经在基地了。",
+"Shallower stop":"较浅的站点",
+"Deeper stop":"较深的站点",
+"Fare: ":"票价：",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"通往深处的永久升降机：两三秒即可到达，也能载你返回地面。",
+"The next section can be built once the machine has been this deep: ":"机器到达过这个深度后才能建造下一段："
 };
 })(typeof window!=='undefined'?window:globalThis);

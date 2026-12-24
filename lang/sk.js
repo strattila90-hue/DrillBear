@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Steny roztavené na sklo a zrútené balvany: tu vybuchol jeden z tvojich predošlých strojov.",
 "Yield: {0} kt · magnitude: {1}":"Sila: {0} kt · magnitúda: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Výbuch mal silu {0} kiloton a vyvolal otras s magnitúdou {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Zanechal dutinu širokú asi {0} m, ktorú môžeš s novým strojom nájsť."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Zanechal dutinu širokú asi {0} m, ktorú môžeš s novým strojom nájsť.",
+"New lift depth: ":"Nová hĺbka výťahu: ",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"Pancier túto hĺbku nevydrží – na tabuli LIFT vyber plytšiu zastávku.",
+"Not enough money.":"Nemáš dosť peňazí.",
+"Lift fare: ":"Cena výťahu: ",
+"The machine is in the lift – DOWN takes it to ":"Stroj stojí vo výťahu – tlačidlo DOLE ho odvezie do ",
+"Down here you can only drive out of the lift to the right.":"Dole sa dá z výťahu vyjsť iba doprava.",
+"You are already at base.":"Už si na základni.",
+"Shallower stop":"Plytšia zastávka",
+"Deeper stop":"Hlbšia zastávka",
+"Fare: ":"Cestovné: ",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"Stály výťah do hlbín: za dve až tri sekundy si dole a odvezie ťa aj hore.",
+"The next section can be built once the machine has been this deep: ":"Ďalší úsek sa dá postaviť, keď stroj už bol takto hlboko: "
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -13,17 +13,19 @@ const INFO={
  fu:{n:'Üzemanyag-tároló',e:'{i:fuel}',eff:l=>`üzemanyagár −${(l-1)*10}%`,ds:'Nagyobb tartály, tömeges beszerzés: olcsóbb tankolás.'},
  tr:{n:'Trafóállomás',e:'{i:bolt}',eff:l=>`generátor-fogyasztás −${(l-1)*15}%, erősebb bázisfény`,ds:'Kisebb hálózati veszteség: a generátor kevesebb üzemanyagot fogyaszt, a bázis fénye erősebb.'},
  lab:{n:'Tudományos központ',e:'{i:micro}',eff:l=>l?['','kőzet, hőmérséklet, nyomás, szilárdság','+ ásványösszetétel és sűrűség','+ teljes elemzés, távérzékelés'][l]:'még nincs felépítve',ds:'Labor, szeizmográf, szonda és térképkijelző egy helyen. Amit itt megveszel, a pult Tudomány oldalán használod.'}};
+if(W.LIFT)INFO.lift={n:'LIFT',e:'{i:hoist}'};
 const SRF={INFO,H:[],card:null,seen:0,
  st(){const b=S.bl=(S.bl&&typeof S.bl==='object')?S.bl:{};for(const k of['tr','ws','fu'])b[k]=cl(b[k]|0||1,1,3);b.on=(b.on&&typeof b.on==='object')?b.on:{};return b},
- lv(id){if(id==='lab'){try{return GEO.ens().lab.lv|0}catch(e){return 0}}return SRF.st()[id]},
+ lv(id){if(id==='lift')return LIFT.lamps();if(id==='lab'){try{return GEO.ens().lab.lv|0}catch(e){return 0}}return SRF.st()[id]},
  on(id){return !!SRF.st().on[id]},
  disc(id){return id==='ws'?1-.15*(SRF.lv('ws')-1):id==='fu'?1-.1*(SRF.lv('fu')-1):id==='tr'?1-SIGNDATA.GEN_K*(SRF.lv('tr')-1):1},
- cost(id){if(window.FREEZE&&FREEZE.SURF)return 0;if(id==='lab'){try{return window.LAB&&SRF.lv('lab')<3?[0,8e5,1.2e7,2e8][SRF.lv('lab')+1]:0}catch(e){return 0}}const l=SRF.lv(id);return l<3?UP[id][l]:0},
+ cost(id){if(window.FREEZE&&FREEZE.SURF)return 0;if(id==='lift')return LIFT.cost();if(id==='lab'){try{return window.LAB&&SRF.lv('lab')<3?[0,8e5,1.2e7,2e8][SRF.lv('lab')+1]:0}catch(e){return 0}}const l=SRF.lv(id);return l<3?UP[id][l]:0},
  toggle(id){const o=SRF.st().on;o[id]=o[id]?0:1;try{beep(o[id]?880:520,.06,.05,'square')}catch(e){}toast((o[id]?'{i:bulb} Világítás be: ':'{i:moon} Világítás ki: ')+(INFO[id]?INFO[id].n:'utcai lámpa'));try{save()}catch(e){}},
  up(id){if(window.FREEZE&&FREEZE.SURF)return toast(FREEZE.TXT.LOCK);if(typeof base==='function'&&!base())return toast('Fejleszteni csak a bázison lehet.');
   if(id==='lab'){if(window.LAB)LAB.buy();SRF.card=null;SRF.showCard(id);return}
   const l=SRF.lv(id),c=SRF.cost(id);if(!c)return;if(S.cash<c)return toast('Nincs elég pénz ('+nf(c,0)+' Ft).');S.cash-=c;SRF.st()[id]=l+1;msg((INFO[id].e)+' '+INFO[id].n+' fejlesztve: '+(l+1)+'. szint – '+INFO[id].eff(l+1));try{beep(660,.12,.06,'triangle');setTimeout(()=>beep(990,.18,.06,'triangle'),110)}catch(e){}try{save()}catch(e){}SRF.showCard(id)},
  showCard(id){if(typeof sheetT!=='undefined'&&sheetT)return;if(typeof document==='undefined'||!document.getElementById||!document.body||!document.createElement)return;let c=document.getElementById('srfCard');if(!c){c=document.createElement('div');c.id='srfCard';document.body.appendChild(c)}
+  if(id==='lift'){c.innerHTML=LIFT.html();if(c.classList)c.classList.toggle('shop',false);c.style.display='block';SRF.card=id;clearTimeout(SRF._ct);SRF._ct=setTimeout(SRF.close,14000);return}
   const I=INFO[id],l=SRF.lv(id),cs=SRF.cost(id),on=SRF.on(id),stars='{i:starF}'.repeat(l)+'{i:star}'.repeat(3-l);
   const fz=!!(window.FREEZE&&FREEZE.SURF),nx=fz?'<div class="mu">'+FREEZE.TXT.LOCK+'</div>':l<3?`<div class="mu">Következő szint: ${I.eff(l+1)}</div>`:'<div class="mu ok">Maximális szint</div>';
   c.innerHTML=`<div class="srh"><b>${I.e} ${I.n}</b><span class="srs">${stars}</span><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="SRF.close()">{i:close}</button></div><div class="mu">${I.ds}</div>${l>1?`<div class="srv">Most: <b>${I.eff(l)}</b></div>`:''}${nx}
@@ -83,7 +85,7 @@ const SRF={INFO,H:[],card:null,seen:0,
   SRF.lampPost(x,V,'lp1',9,night);SRF.lampPost(x,V,'lp2',47,night);
   SRF.trafo(x,V,night);SRF.lab(x,V,night);
   SRF.lvls(x,V);
-  SRF.post(x,V,'ws');SRF.post(x,V,'fu');
+  SRF.post(x,V,'ws');SRF.post(x,V,'fu');if(W.LIFT)SRF.post(x,V,'lift');
   // légvezeték: trafó -> lámpák, labor
   if(SRF._pole){const p=SRF._pole,lb=SRF.lv('lab')>=1,pts=[V.SX(9)+16,lb?V.SX(26+SCCDATA.HALL.X):V.SX(47)+16];x.strokeStyle='rgba(20,20,22,.8)';x.lineWidth=1;for(const q of pts){const ex=q,ey=lb&&q===pts[1]?Y0-SCCDATA.HALL.Z1*10-4:Y0-76;x.beginPath();x.moveTo(p.x,p.y+2);x.quadraticCurveTo((p.x+ex)/2,Math.max(p.y,ey)+10,ex,ey);x.stroke()}}SRF._pole=null}
 };
@@ -92,7 +94,7 @@ SRF.front=function(V){const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;
   const wsx=V.SX(-46),tx=V.SX(-21),lp=V.SX(-13);
   if(wsx<V.w+40&&wsx+240>-40){SRF.hit('lp0',lp-8,Y0-82,34,82);SRF.hit('fu',tx,Y0-36,60,36);SRF.hit('ws',wsx,Y0-112,226,112);
  }
- for(let i=0;i<4;i++)SRF.sign(x,V,SRF.ids[i]);
+ for(let i=0;i<4;i++)SRF.sign(x,V,SRF.ids[i]);if(W.LIFT)SRF.sign(x,V,'lift');
 };
 SRF.ids=['ws','fu','tr','lab','lp0','lp1','lp2'];
 SRF.all=()=>{const o=SRF.st().on,any=SRF.ids.some(k=>o[k]),v=any?0:1;for(const k of SRF.ids)o[k]=v;try{beep(v?880:520,.06,.05,'square')}catch(e){}toast(v?'{i:bulb} Minden világítás be':'{i:moon} Minden világítás ki');try{save()}catch(e){}};

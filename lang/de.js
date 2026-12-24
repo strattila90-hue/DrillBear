@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Zu Glas geschmolzene Wände und herabgestürzte Felsblöcke: Hier explodierte eine deiner früheren Maschinen.",
 "Yield: {0} kt · magnitude: {1}":"Sprengkraft: {0} kt · Magnitude: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Die Explosion hatte {0} Kilotonnen und löste ein Beben der Magnitude {1} aus.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Sie hinterließ einen etwa {0} m breiten Hohlraum, den du mit der neuen Maschine finden kannst."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Sie hinterließ einen etwa {0} m breiten Hohlraum, den du mit der neuen Maschine finden kannst.",
+"New lift depth: ":"Neue Aufzugtiefe: ",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"Die Panzerung hält diese Tiefe nicht aus – wähle am LIFT-Schild einen höheren Halt.",
+"Not enough money.":"Nicht genug Geld.",
+"Lift fare: ":"Aufzugpreis: ",
+"The machine is in the lift – DOWN takes it to ":"Die Maschine steht im Aufzug – RUNTER bringt sie auf ",
+"Down here you can only drive out of the lift to the right.":"Hier unten kannst du den Aufzug nur nach rechts verlassen.",
+"You are already at base.":"Du bist schon an der Basis.",
+"Shallower stop":"Höherer Halt",
+"Deeper stop":"Tieferer Halt",
+"Fare: ":"Fahrpreis: ",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"Ein fester Aufzug in die Tiefe: In zwei bis drei Sekunden bist du unten, und er bringt dich auch wieder hoch.",
+"The next section can be built once the machine has been this deep: ":"Der nächste Abschnitt lässt sich bauen, sobald die Maschine so tief war: "
 };
 })(typeof window!=='undefined'?window:globalThis);

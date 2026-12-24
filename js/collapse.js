@@ -12,7 +12,7 @@ const CLP={t:0,pend:null,pt:0,n:0,
  // a gép orrának és farkának körzete (a farok a visszaút utolsó LEN_M méterén, ahogy a test a járatban fekszik)
  tl:[0,0],
  tail(){let x=S.x,y=S.depth,left=D.LEN_M;const tr=Array.isArray(S.tr)?S.tr:[];for(let k=tr.length-1;k>=0&&left>0;k--){const t=tr[k],l=Math.min(left,+t[1]||0),m=t[0];if(!(l>0))continue;x-=m==='R'?l:m==='L'?-l:0;y-=m==='D'?l:m==='U'?-l:0;left-=l}CLP.tl[0]=x;CLP.tl[1]=y;return CLP.tl},
- safe(g){return C.dist(g,S.x,S.depth)<=D.SAFE_M||C.dist(g,CLP.tl[0],CLP.tl[1])<=D.SAFE_M},
+ safe(g){return !!(W.LIFT&&LIFT.own(g))||C.dist(g,S.x,S.depth)<=D.SAFE_M||C.dist(g,CLP.tl[0],CLP.tl[1])<=D.SAFE_M},
  sim(real){if(!(real>0)||typeof S==='undefined'||!Array.isArray(S.tn))return;
   if(CLP.pend){if(CLP.pend.S!==S)CLP.pend=null;else{if((CLP.pt-=real)<=0)CLP.finish();return}}
   if((CLP.t-=real)>0)return;CLP.t=D.STEP_S;CLP.scan()},

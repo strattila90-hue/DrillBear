@@ -5,7 +5,7 @@
 'use strict';
 const D=W.SIGNDATA;if(!D)return;
 const FONT='"Zilla Slab","IBM Plex Sans",Georgia,serif',TR=s=>{try{return W.I18N&&I18N.lang!=='hu'&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
-const mk=()=>({c:null,k:-1,h:0,lg:'',pc:0}),O={ws:mk(),fu:mk(),tr:mk(),lab:mk()};
+const mk=()=>({c:null,k:-1,h:0,lg:'',pc:0}),O={ws:mk(),fu:mk(),tr:mk(),lab:mk(),lift:mk()};
 const SIGN={O,n:0,
  // az oszlopok alja: a még fel nem épült központnál a talaj
  leg(id,l){return id==='lab'&&l<1?0:D.P[id][4]},

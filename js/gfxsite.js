@@ -46,8 +46,8 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
  skin(c,P,k,x,y,w,h,tm,col,gain){GB().rect(c,P,x,y,w,h,G0().hx(col));const t=GSITE.tex(c,P,k,x,y,w,h,tm,G0().gainH(G0().hx(col),gain));t.alpha=D.SKIN_A;return t},
  // indítóállás (pad.js _dr)
  fPad(lit){return(c,P,m0,top)=>{const A=D.PAD,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0(),yl=S.gainH(S.hx(A.LEG_C),SD.GAIN.lattice);
-  const sl=A.SLAB;R(c,P,X(sl[0]),Y(0),sl[1],sl[2],S.hx(A.SLAB_C));R(c,P,X(sl[0]),Y(-sl[2]),sl[1],.2,0x6d7176);R(c,P,X(sl[0]),Y(0),sl[1],.08,0xa9adb3);GSITE.haz(c,P,X(sl[0]),Y(0),sl[1],.3);
-  const we=A.WELL;R(c,P,X(-.9),Y(.25),1.8,.3,S.hx(we[2]));R(c,P,X(-.5),Y(.55),1,.3,S.hx(we[3]));R(c,P,X(we[0]),Y(.28),we[1],.08,0xd9dde2);
+  const sl=A.SLAB;R(c,P,X(sl[0]),Y(0),sl[1],sl[2],S.hx(A.SLAB_C));R(c,P,X(sl[0]),Y(-sl[2]),sl[1],.2,0x6d7176);R(c,P,X(sl[0]),Y(0),sl[1],.08,0xa9adb3);
+  const we=A.WELL;const wz=W.LIFTDATA.DECK_H;R(c,P,X(-.9),Y(wz+.2),1.8,.3,S.hx(we[2]));R(c,P,X(we[0]),Y(wz+.23),we[1],.08,0xd9dde2);
   for(let i=0;i<A.LEGS.length;i++){const lx=A.LEGS[i];R(c,P,X(lx-1),Y(.3),2,.3,0x5d6168);R(c,P,X(lx-1),Y(.3),2,.06,0x8b9097);
    GSITE.tex(c,P,'lattice',X(lx-A.LEG_W/2),Y(A.LEG_H),A.LEG_W,A.LEG_H-.3,SD.LATTICE_M[0]*A.LEG_W/2,yl);R(c,P,X(lx-.75),Y(14.62),1.5,.12,0x8a6a00)}
   const bm=A.BEAM,zb=bm[2]+bm[3];GSITE.skin(c,P,'panel',X(bm[0]),Y(zb),bm[1],bm[3],SD.PANEL_M,A.BEAM_C,SD.GAIN.panel);
@@ -57,8 +57,10 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   R(c,P,X(cw[0]),Y(cw[2]+cw[3]),cw[1],cw[3],S.hx(lit?A.WIN_LIT:A.WIN_C));
   const q=A.CW;for(let i=0;i<3;i++)R(c,P,X(q[0]),Y(bm[2]-i*.75),q[1],q[3],S.hx(i%2?q[4]:q[5]));
   for(let i=0;i<A.MASTS.length;i++)R(c,P,X(A.MASTS[i]),Y(17),.12,1.3,0x3c3f45);
-  const sg=A.SIGN,st=S.hx(A.SIGN_T);R(c,P,X(sg[0]),Y(sg[2]+sg[3]),sg[1],sg[3],S.hx(A.SIGN_C));R(c,P,X(sg[0]),Y(sg[2]+sg[3]),sg[1],.08,st);R(c,P,X(sg[0]),Y(sg[2]+.08),sg[1],.08,st);
-  R(c,P,X(sg[0]),Y(sg[2]+sg[3]),.08,sg[3],st);R(c,P,X(sg[0]+sg[1]-.08),Y(sg[2]+sg[3]),.08,sg[3],st);GB().text(c,P,L('INDÍTÓÁLLÁS','LAUNCH PAD'),X(0),Y(sg[2]+sg[3]/2),sg[3]*.62,A.SIGN_T)}},
+  // a talapzat (render/lift.js deck alakja; a rámpákat a LIFTR.ramps rajzolja): oszlopos homlokfal, sárga-fekete él
+  const Ld=W.LIFTDATA,w=Ld.DECK_W,h=Ld.DECK_H,Lc=Ld.C;R(c,P,X(-w),Y(h),2*w,h,S.hx(Lc.CON));
+  R(c,P,X(-w+.5),Y(h-.3),2*w-1,h-.3,S.hx(Lc.LO));for(let q=-w+.5;q<w-.4;q+=2.42){R(c,P,X(q),Y(h-.3),.28,h-.3,S.hx(Lc.DECK));R(c,P,X(q),Y(h-.3),.08,h-.3,S.hx(Lc.EDGE))}
+  GSITE.haz(c,P,X(-w),Y(h),2*w,.3);R(c,P,X(-w),Y(h),2*w,.07,S.hx(Lc.EDGE))}},
  // SG-3 fúróállomás (rig.js world, lv ≥ 1)
  fRig(lv,nm,lit){return(c,P,m0,top)=>{const A=D.RIG,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0(),H=A.H0+A.HK*lv,bw=A.BW0+A.BWK*lv,z0=A.TOWER_Z;
   const g=A.GND;R(c,P,X(g[0]),Y(g[2]),g[1],g[2],S.hx(g[3]));

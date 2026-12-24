@@ -25,11 +25,11 @@ const SUSPB={cur:0,al:0,lx:NaN,on:false,hitT:0,ok:false,
  tick(dt,sx,fc,ry,ang){if(!SUSPB.init()||typeof S==='undefined')return;const f=fc<0?-1:1,p=P();
   const on=ry<.6&&Math.abs(Math.sin(ang||0))<.02&&S.depth<.5&&!(W.HYD&&HYD.on&&HYD.on())&&!(W.SFP&&SFP.on&&SFP.on())&&!(W.WIN&&WIN.seq);SUSPB.on=on;
   let v=0;if(Number.isFinite(SUSPB.lx)&&dt>0){const dx=sx-SUSPB.lx;v=Math.abs(dx)<5?dx/dt*f:0}SUSPB.lx=sx;
-  if(on&&W.HILL){const xa=sx-10.4*f,xb=sx-2.2*f,s0=Math.min(xa,xb),s1=Math.max(xa,xb),y0=HILL.E(s0),y1=HILL.E(s1),sl=(y1-y0)/Math.max(s1-s0,1e-6),bp=HILL.bump||null;
-   let lift=0;for(let k=1;k<8;k++){const q=s0+(s1-s0)*k/8;lift=Math.max(lift,HILL.E(q)-(y0+sl*(q-s0)))}
+  if(on&&W.HILL){const xa=sx-10.4*f,xb=sx-2.2*f,s0=Math.min(xa,xb),s1=Math.max(xa,xb),y0=HILL.T(s0),y1=HILL.T(s1),sl=(y1-y0)/Math.max(s1-s0,1e-6),bp=HILL.bump||null;
+   let lift=0;for(let k=1;k<8;k++){const q=s0+(s1-s0)*k/8;lift=Math.max(lift,HILL.T(q)-(y0+sl*(q-s0)))}
    const b0=bp?bp(s0):0,b1=bp?bp(s1):0,bs=(b1-b0)/Math.max(s1-s0,1e-6);
    for(let i=0;i<SUSP.n;i++){const wx=sx+f*SUSP.X[i],base=y0+sl*(wx-s0)+lift+b0+bs*(wx-s0);
-    SUSP.H[i]=cl(HILL.E(wx)+(bp?bp(wx):0)+(W.ROCKS?ROCKS.h(wx):0)-base,-1,1)}}
+    SUSP.H[i]=cl(HILL.T(wx)+(bp?bp(wx):0)+(W.ROCKS?ROCKS.h(wx):0)-base,-1,1)}}
   SUSP.update(dt,v,on);
   // ütközés: egy görgő az ütközőre csapódott (SUSP.hitV: a legnagyobb becsapódási sebesség a legutóbbi kiolvasás óta)
   const t=T(),hv=SUSP.hitV;SUSP.hitV=0;if(t&&on&&hv>t.HIT_V){const now=typeof performance!=='undefined'&&performance.now?performance.now():Date.now();

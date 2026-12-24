@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Стіни, розплавлені на скло, та обвалені брили: тут вибухнула одна з твоїх попередніх машин.",
 "Yield: {0} kt · magnitude: {1}":"Потужність: {0} кт · магнітуда: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Вибух мав потужність {0} кілотонн і спричинив поштовх магнітудою {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Він залишив порожнину завширшки близько {0} м, яку можна знайти новою машиною."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Він залишив порожнину завширшки близько {0} м, яку можна знайти новою машиною.",
+"New lift depth: ":"Нова глибина ліфта: ",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"Броня не витримає такої глибини – вибери ближчу зупинку на табличці LIFT.",
+"Not enough money.":"Недостатньо грошей.",
+"Lift fare: ":"Ціна ліфта: ",
+"The machine is in the lift – DOWN takes it to ":"Машина стоїть у ліфті – кнопка ВНИЗ відвезе її на ",
+"Down here you can only drive out of the lift to the right.":"Унизу з ліфта можна виїхати лише праворуч.",
+"You are already at base.":"Ти вже на базі.",
+"Shallower stop":"Ближча зупинка",
+"Deeper stop":"Глибша зупинка",
+"Fare: ":"Плата за проїзд: ",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"Постійний ліфт у глибину: за дві-три секунди ти внизу, і нагору він теж везе.",
+"The next section can be built once the machine has been this deep: ":"Наступну ділянку можна збудувати, коли машина вже побувала на такій глибині: "
 };
 })(typeof window!=='undefined'?window:globalThis);

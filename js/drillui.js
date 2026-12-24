@@ -94,12 +94,12 @@ const CDK={vis:false,acc:0,A:[],open:false,
   const J=W.JOY,gs=J&&J.gas?J.gas():1,pct=gs<1?' · '+L('gáz ','gas ')+Math.round(gs*100)+'%':'';
   return n+(S.mode==='drill'?L(' · fúrás',' · drilling'):'')+pct}catch(e){return''}},
  // a mélység az egyetlen nagy szám: érték és kisebb mértékegység; csak változáskor ír
- dep(b,v){if(!b||b._v===v)return;b._v=v;const t=W.I18N?I18N.tr(v):v,i=t.lastIndexOf(' '),n=/\d/.test(t)&&i>0,l=b.parentNode&&b.parentNode.querySelector&&b.parentNode.querySelector('.dDl');b.textContent=n?t.slice(0,i):t;if(n&&document.createElement&&b.appendChild){const u=document.createElement('small');u.textContent=t.slice(i+1);b.appendChild(u)}const h=L('MÉLYSÉG','DEPTH');if(l&&l._v!==h){l._v=h;l.textContent=W.I18N?I18N.tr(h):h}},
+ dep(b,v,h){if(!b||b._v===v&&b._h===h)return;b._v=v;b._h=h;const t=W.I18N?I18N.tr(v):v,i=t.lastIndexOf(' '),n=/\d/.test(t)&&i>0,l=b.parentNode&&b.parentNode.querySelector&&b.parentNode.querySelector('.dDl');b.textContent=n?t.slice(0,i):t;if(n&&document.createElement&&b.appendChild){const u=document.createElement('small');u.textContent=t.slice(i+1);b.appendChild(u)}h=h||L('MÉLYSÉG','DEPTH');if(l&&l._v!==h){l._v=h;l.textContent=W.I18N?I18N.tr(h):h}},
  // a felső állapotsáv adatai
  stData(){const now=new Date(),hr=now.getHours()+now.getMinutes()/60,day=cl(Math.sin((hr-6)/12*Math.PI)*3+.35,0,1);
   const d=Math.max(0,num(S.depth,0)),x=num(S.x,0),hp=cl(num(S.hp,100),0,100);
   return{time:(day>.5?'{i:sun} ':'{i:moon} ')+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
-   depth:CDK.surf()?L('Felszín','Surface'):DPT.live(d),x:(typeof nf==='function'?nf(x,0):String(Math.round(x)))+' m',hp:Math.round(hp)+'%',hs:hp>60?0:hp>30?1:2}},
+   dl:CDK.surf()&&Math.abs(x)>LIFTDATA.DECK_W?(x>0?'{i:arrL} ':'')+L('BÁZIS','BASE')+(x<0?' {i:arr}':''):L('MÉLYSÉG','DEPTH')/* v7.55: a felszínen a bázistól mért távolság, a nyíl a bázis felé mutat */,depth:CDK.surf()?Math.abs(x)>LIFTDATA.DECK_W?DPT.live(Math.floor(Math.abs(x))):L('Felszín','Surface'):DPT.live(d),x:(typeof nf==='function'?nf(x,0):String(Math.round(x)))+' m',hp:Math.round(hp)+'%',hs:hp>60?0:hp>30?1:2}},
  // ---------- riasztások ----------
  alarms(){const A=[];if(typeof S==='undefined')return A;const add=(id,cat,lv,ic,t,d,act,al)=>{if(lv>0)A.push({id,cat,lv,ic,t,d:d||'',act:act||null,al:al||''})};
   const deep=num(S.depth,0)>0||(S.tr&&S.tr.length>0),home=deep&&S.st!=='H'?()=>{try{go('H')}catch(e){}}:null,hl=L('{i:home} Haza','{i:home} Home');
@@ -147,7 +147,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  tick(force){if(typeof S==='undefined'||typeof document==='undefined'||!document.getElementById)return;const s=CDK.strip(),on=CDK.shown();CDK.vis=!!(s&&on);
   if(s){const dv=on?'':'none';if(s.style.display!==dv)s.style.display=dv;try{const de=document.documentElement;if(de.classList&&de.classList.contains('cdkon')!==CDK.vis)de.classList.toggle('cdkon',CDK.vis)}catch(e){}}
   const A=CDK.alarms();CDK.A=A;
-  if(s&&on){const d=CDK.stData(),q=c=>s.querySelector(c);CDK.set(q('.dT'),'t',d.time);CDK.dep(q('.dD b'),d.depth);CDK.set(q('.dX b'),'x',d.x);CDK.set(q('.dA b'),'a',d.hp);CDK.set(q('.dA'),'ac','dS dA s'+d.hs,'className');
+  if(s&&on){const d=CDK.stData(),q=c=>s.querySelector(c);CDK.set(q('.dT'),'t',d.time);CDK.dep(q('.dD b'),d.depth,d.dl);CDK.set(q('.dX b'),'x',d.x);CDK.set(q('.dA b'),'a',d.hp);CDK.set(q('.dA'),'ac','dS dA s'+d.hs,'className');
    const w=CDK.worst(A),n=A.length,b=q('#dAl');CDK.set(b,'lc','du-ctl dS dAl l'+w,'className');CDK.set(q('#dAl b'),'lt',(w>=3?L('KRITIKUS','CRITICAL'):w>=1?L('FIGYELEM','CAUTION'):L('RENDBEN','ALL OK'))+(n>1?' '+n:''));
    if(b)CDK.set(b,'la',L('Rendszerállapot – riasztások listája','System status – list of alarms'),'title');
    try{const r=s.getBoundingClientRect();const v=Math.round(r.bottom)+'px';if(CDK.tpb!==v){CDK.tpb=v;document.documentElement.style.setProperty('--tpb',v)}}catch(e){}}

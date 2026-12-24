@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"ガラス状に溶けた壁と崩れ落ちた岩塊:以前のマシンがここで爆発しました。",
 "Yield: {0} kt · magnitude: {1}":"威力:{0} kt · マグニチュード:{1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆発の威力は {0} キロトンで、マグニチュード {1} の地震を起こしました。",
-"It left a cavity about {0} m wide that you can find with the new machine.":"幅約 {0} m の空洞が残り、新しいマシンで見つけられます。"
+"It left a cavity about {0} m wide that you can find with the new machine.":"幅約 {0} m の空洞が残り、新しいマシンで見つけられます。",
+"New lift depth: ":"リフトの新しい深さ：",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"装甲がその深さに耐えられません。LIFTの看板でもっと浅い停車場を選んでください。",
+"Not enough money.":"お金が足りません。",
+"Lift fare: ":"リフト料金：",
+"The machine is in the lift – DOWN takes it to ":"機体はリフトの中です。「下」で移動する深さ：",
+"Down here you can only drive out of the lift to the right.":"下ではリフトから右にしか出られません。",
+"You are already at base.":"すでに基地にいます。",
+"Shallower stop":"浅い停車場",
+"Deeper stop":"深い停車場",
+"Fare: ":"料金：",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"地底への常設リフト：2～3秒で下に着き、上りにも使えます。",
+"The next section can be built once the machine has been this deep: ":"次の区間は、機体がこの深さに到達すると建設できます："
 };
 })(typeof window!=='undefined'?window:globalThis);

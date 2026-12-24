@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.55 – a LIFT
+- **Az indítóállásból LIFT lett:** megemelt emelvény hatalmas daruszerkezettel. Hajts be, a mágnesek a helyére húzzák a gépet, és két-három másodperc múlva lent vagy. Felfelé is visz.
+- **Állandó épület:** 2 km-es szakaszokban bővíthető, addig a mélységig, ahol már jártál. Egy menet lefelé negyedannyiba kerül, mint az üzemanyag ugyanoda; felfelé ingyenes.
+- **A felszínen** a felső sáv mutatja, milyen messze vagy a bázistól, és merre van.
+
 ## v7.54 – nyugodt kamera a mélyben
 - **Fúrás közben a gépre koppintás már nem nagyít rá:** a gép középen marad, és teljesen látszik. Két ujjal továbbra is nagyíthatsz.
 

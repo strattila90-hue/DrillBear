@@ -2,7 +2,7 @@
    Lefelé fúrni csak az indítóállásról lehet: ha a gép ráállt, a portáldaru horga megfogja a gép farkát, a platform közepére (a kútfejre)
    húzza, és a hidraulikus felállítóval együtt fúrási helyzetbe emeli. A felszínre is csak itt lehet kijönni (új aknán felfelé fúrva);
    a hazaút ([home]) amúgy is ide vezet, ahol a daru visszafekteti a gépet a platformra.
-   A rajz: betonlap a kútfejjel, sárga-fekete szegély, „INDÍTÓÁLLÁS” tábla, két sárga daruláb, gerenda, futómacska, kötél és horog. */
+   A rajz: betonlap a kútfejjel, sárga-fekete szegély, a LIFT talapzata, két sárga daruláb, gerenda, futómacska, kötél és horog. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('pad');
@@ -26,8 +26,7 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
  _dr(c,K){const R=(a,b,w,h,f)=>{c.fillStyle=f;c.fillRect(a*K,b*K,w*K,h*K)},C=(a,b,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(a*K,b*K,r*K,0,7);c.fill()},
    haz=(a,b,w,h)=>{c.save();c.beginPath();c.rect(a*K,b*K,w*K,h*K);c.clip();R(a,b,w,h,'#f2b705');c.fillStyle='#1a1a1a';for(let p=a-h;p<a+w;p+=.9){c.beginPath();c.moveTo(p*K,(b+h)*K);c.lineTo((p+.45)*K,(b+h)*K);c.lineTo((p+.45+h)*K,b*K);c.lineTo((p+h)*K,b*K);c.fill()}c.restore()};
   // betonlap + sárga-fekete szegély + kútfej
-  R(-12.7,0,25.4,.9,'#8c9096');R(-12.7,.9,25.4,.2,'#6d7176');R(-12.7,0,25.4,.08,'#a9adb3');haz(-12.7,0,25.4,.3);
-  R(-.9,-.25,1.8,.3,'#4b5057');R(-.5,-.55,1,.3,'#c8261c');R(-1.1,-.28,2.2,.08,'#d9dde2');
+  R(-12.7,0,25.4,.9,'#8c9096');R(-12.7,.9,25.4,.2,'#6d7176');R(-12.7,0,25.4,.08,'#a9adb3');
   // két rácsos (K-rácsos) láb talplemezzel, csavarokkal
   const ph=14.2/8;for(const lx of[-11.5,11.5]){R(lx-1,-.3,2,.3,'#5d6168');R(lx-1,-.3,2,.06,'#8b9097');for(const bx of[-.8,-.35,.35,.8])C(lx+bx,-.15,.07,'#2b2d31');
    c.strokeStyle='#c99a00';c.lineWidth=Math.max(1,K*.13);c.beginPath();for(let i=0;i<8;i++){const y0=-.3-i*ph,y1=y0-ph,ym=(y0+y1)/2;c.moveTo((lx-.5)*K,ym*K);c.lineTo((lx+.5)*K,y0*K);c.moveTo((lx-.5)*K,ym*K);c.lineTo((lx+.5)*K,y1*K);c.moveTo((lx-.5)*K,y1*K);c.lineTo((lx+.5)*K,y1*K)}c.stroke();
@@ -42,6 +41,8 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.moveTo(-14.9*K,-14.1*K);c.lineTo(-14.1*K,-14.1*K);c.lineTo(-14.9*K,-13.3*K);c.fill();R(-12.85,-13.8,.4,1.7,'#8a6a00');
   // ellensúly (jobb vég): beton tömbök, akasztók
   for(let i=0;i<3;i++){R(12.7,-14.5+i*.75,2.6,.7,i%2?'#6a6e75':'#767a82');R(12.7,-14.5+i*.75,2.6,.06,'#9a9ea6')}R(12.9,-14.9,.15,.45,'#3c3f45');R(15,-14.9,.15,.45,'#3c3f45');
+  // a talapzat (render/lift.js) a lábak előtt
+  if(W.LIFTR){c.save();c.scale(K,K);LIFTR.deck(c);c.restore()}
   // jelzőlámpa-árbocok
   R(-15.05,-17,.12,1.3,'#3c3f45');R(14.93,-17,.12,1.3,'#3c3f45');
   },
@@ -53,10 +54,8 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   const night=V.day!=null&&V.day<.55&&V.lit!==false;if(night&&!PXS){x.fillStyle='rgba(255,214,120,.8)';x.fillRect(sx-14.9*K,Ys-14.1*K,1.9*K,1.15*K);x.fillStyle='rgba(255,214,120,.12)';x.fillRect(sx-15.6*K,Ys-14.5*K,3.7*K,3*K)}
   // villogó piros akadályjelző lámpák a gerenda végén
   const on=W.BLK?BLK(V.ts,600):Math.floor(V.ts/600)%2;for(const bx of[sx-15*K,sx+15*K]){if(on){x.fillStyle='rgba(255,59,47,.22)';x.beginPath();x.arc(bx,Ys-17.2*K,K*.8,0,7);x.fill()}x.fillStyle=on?'#ff3b2f':'#6a1410';x.beginPath();x.arc(bx,Ys-17.2*K,K*.28,0,7);x.fill()}
-  // tábla
-  if(!PXS){x.fillStyle='rgba(16,18,24,.85)';x.fillRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.strokeStyle='#e0a800';x.lineWidth=Math.max(1,K*.08);x.strokeRect(sx-K*3.4,top+K*.3,K*6.8,K*1.3);x.fillStyle='#ffd23f';x.font='bold '+Math.round(K*.85)+'px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('INDÍTÓÁLLÁS',sx,top+K*1.25);x.textAlign='left'}
   PAD._g={L,R,top,K,sx,Ys}},
- front(V){const g=PAD._g;if(!g||!V.lw)return;const x=V.x,K=g.K,on=false;/* v7.16 K3: a daru áll – a futómacska a parkoló helyén, lengés nélkül */let hx,hy;
+ front(V){const g=PAD._g;if(!g||!V.lw||W.LIFT&&LIFT.n()>0/* a lift kötelei között nincs darukötél */)return;const x=V.x,K=g.K,on=false;/* v7.16 K3: a daru áll – a futómacska a parkoló helyén, lengés nélkül */let hx,hy;
   if(on){const t=V.lw(-11.2,0);hx=cl(t[0],g.L+K,g.R-K);hy=t[1]-K*1.45}else{hx=g.sx-K*5;hy=g.top+K*4}
   // kötél lengése: a macska mozgásával ellentétes irányba késik, csillapodva
   const sw=0,bx=hx,ty=g.top;

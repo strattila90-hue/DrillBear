@@ -144,10 +144,10 @@ t('nap: távoli kamerán a hegygerinc ugrásmentesen süllyed (zo = 1-nél folyt
  ok(/sc=W\.HSKY&&HSKY\.lz\?HSKY\.lz\(zo,i\)/.test(T.GSURF.sky.toString()),'a Pixi égbolt ugyanazt a léptéket használja')});
 t('oldalnézeti sütés: labor, portáldaru és fúrótorony egyszer sül, kétnyelvű felirattal; mozgásra nem sül újra; a C2D kihagyja, amit a Pixi rajzolt',()=>{
  const r=rig(),S=r.S,B=r.B,G=r.sb.GSITE;r.sb.SRF.lv=k=>k==='lab'?2:1;r.sb.RIG.st().lv=2;r.loadAll();ok(G.built,'felépült');
- B.ground(r.x,r.V(),false);ok(G.on.lab&&G.on.rig&&G.on.pad,'mind a három kirajzolva');ok(r.cnt.text.includes('INDÍTÓÁLLÁS'),'magyar feliratok');
+ B.ground(r.x,r.V(),false);ok(G.on.lab&&G.on.rig&&G.on.pad,'mind a három kirajzolva');ok(!r.cnt.text.includes('INDÍTÓÁLLÁS'),'v7.55: a LIFT nevét a tábla (render/bldsign.js) írja');
  ok(r.cnt.text.some(s=>/^SG-3 · /.test(s)),'torony-felirat');ok(G.drew('lab')&&G.drew('rig')&&G.drew('pad'),'a C2D kihagyja');
  const b0=S.st.bake;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.4,ts:1000+i*500}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
- r.sb.I18N.lang='en';B.ground(r.x,r.V(),false);ok(r.cnt.text.includes('LAUNCH PAD'),'angol feliratok');r.sb.I18N.lang='hu';
+ r.sb.I18N.lang='en';B.ground(r.x,r.V(),false);ok(!r.cnt.text.includes('LAUNCH PAD'),'angolul sincs külön felirat');r.sb.I18N.lang='hu';
  eq(G.st.glow,0,'nappal nincs ablakfény');ok(G.rb.c.visible,'a csigasor a Pixiben');
  S.gOn=false;ok(!G.drew('lab'),'Pixi nélkül a C2D rajzol')});
 t('éjjeli ablakfény: külön ADD-sprite-ok a sütött ablakok fölött; Nyugodt képben gyengébb; lámpaváltáskor a labor újrasül; nappal kikapcsol',()=>{

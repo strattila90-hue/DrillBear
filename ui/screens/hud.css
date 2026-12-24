@@ -626,3 +626,8 @@ body.cin #bldGo{display:none!important}
 /* v7.50: szünet – elsötétített játéktér, középen a folytatás gombja (js/pause.js) */
 #pauOv{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding-bottom:24vh;background:rgba(8,6,4,.55);touch-action:none}
 #pauOv .du-btn{min-width:190px;min-height:60px}
+/* a LIFT kártyája: megállóválasztó */
+#srfCard .lfS{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#srfCard .lfS>span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+#srfCard .lfS b{font-size:20px}#srfCard .lfS small{font-size:12px;opacity:.85}
+#srfCard .srh .srx{margin-inline-start:auto}

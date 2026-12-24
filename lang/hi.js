@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"काँच बनी पिघली दीवारें और गिरे हुए शिलाखंड: आपकी एक पुरानी मशीन यहीं फटी थी।",
 "Yield: {0} kt · magnitude: {1}":"शक्ति: {0} kt · तीव्रता: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"विस्फोट की शक्ति {0} किलोटन थी और उसने {1} तीव्रता का भूकंप पैदा किया।",
-"It left a cavity about {0} m wide that you can find with the new machine.":"इसने लगभग {0} m चौड़ी गुहा छोड़ी, जिसे नई मशीन से खोजा जा सकता है।"
+"It left a cavity about {0} m wide that you can find with the new machine.":"इसने लगभग {0} m चौड़ी गुहा छोड़ी, जिसे नई मशीन से खोजा जा सकता है।",
+"New lift depth: ":"लिफ्ट की नई गहराई: ",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"कवच यह गहराई नहीं सह सकता – LIFT के बोर्ड पर कम गहरा स्टॉप चुनें।",
+"Not enough money.":"पैसे पर्याप्त नहीं हैं।",
+"Lift fare: ":"लिफ्ट का किराया: ",
+"The machine is in the lift – DOWN takes it to ":"मशीन लिफ्ट में है – नीचे वाला बटन इसे ले जाएगा: ",
+"Down here you can only drive out of the lift to the right.":"नीचे लिफ्ट से केवल दाईं ओर निकल सकते हैं।",
+"You are already at base.":"आप पहले से बेस पर हैं।",
+"Shallower stop":"कम गहरा स्टॉप",
+"Deeper stop":"अधिक गहरा स्टॉप",
+"Fare: ":"किराया: ",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"गहराई तक स्थायी लिफ्ट: दो-तीन सेकंड में आप नीचे होते हैं, और यह ऊपर भी ले जाती है।",
+"The next section can be built once the machine has been this deep: ":"अगला भाग तब बन सकता है जब मशीन इतनी गहराई तक जा चुकी हो: "
 };
 })(typeof window!=='undefined'?window:globalThis);

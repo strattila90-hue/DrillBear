@@ -24,7 +24,7 @@ W.SCCDATA=F({
 });
 // névtáblák a gép fölött, oszlopokon: középpont x (m, a világban), alsó él z, szélesség, a névmező magassága, az oszlopok alja (z), az oszlopok távolsága a középtől (0: egy oszlop)
 W.SIGNDATA=F({
- P:F({ws:F([-38.65,10.3,8.4,2.7,7,2.6]),fu:F([-21.6,10.3,8.6,2.7,0,0]),tr:F([20.1,10.3,8.8,2.7,0,3.2]),lab:F([29.4,10.3,8.8,2.7,7,2.6])}),
+ P:F({ws:F([-38.65,10.3,8.4,2.7,7,2.6]),fu:F([-21.6,10.3,8.6,2.7,0,0]),tr:F([20.1,10.3,8.8,2.7,0,3.2]),lab:F([29.4,10.3,8.8,2.7,7,2.6]),lift:F([0,16.3,8.8,2.7,15.7,3.2])}),
  LAMP_H:.75,GO_H:2.1,F1:1.55,F2:1.24,F_GO:1.3, // a szintlámpák sora és a zöld ársáv (m); betűméret egy és két sorban, illetve az ársávban (m)
  TAP:48,                         // a tábla koppintható magassága legalább (px)
  // a műhely és a tartály szintjeinek látványa: napelemek a tetőn [x, z, szélesség, magasság, dőlés, köz], álló tartályok [x, szélesség, magasság]
@@ -34,5 +34,5 @@ W.SIGNDATA=F({
  GEN_K:.15,GLOW_S:1.6            // trafó: generátorfogyasztás szintenként; a zöld szegély lüktetési ideje (s)
 });
 // nagy fejlesztés gomb a játéktér alján (js/bldgo.js): az épületek közepe (x, m), a gép közepe az orrától (m), hatótáv (m), frissítés (s)
-W.BGODATA=F({X:F({ws:-35,fu:-19.5,tr:18.5,lab:33}),MID:9,REACH:9,DEPTH:1.2,PER_S:.2});
+W.BGODATA=F({X:F({ws:-35,fu:-19.5,tr:18.5,lab:33,lift:0}),MID:9,REACH:9,DEPTH:1.2,PER_S:.2});
 })(typeof window!=='undefined'?window:globalThis);

@@ -2464,6 +2464,18 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"جدران انصهرت زجاجًا وكتل صخرية منهارة: هنا انفجرت إحدى آلاتك السابقة.",
 "Yield: {0} kt · magnitude: {1}":"القوة: {0} kt · الشدة: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"بلغت قوة الانفجار {0} كيلوطن وأحدث هزة بشدة {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"ترك تجويفًا عرضه نحو {0} m يمكنك العثور عليه بالآلة الجديدة."
+"It left a cavity about {0} m wide that you can find with the new machine.":"ترك تجويفًا عرضه نحو {0} m يمكنك العثور عليه بالآلة الجديدة.",
+"New lift depth: ":"العمق الجديد للمصعد: ",
+"The armor cannot take that depth – pick a shallower stop on the LIFT sign.":"الدرع لا يتحمل هذا العمق – اختر محطة أقل عمقًا من لوحة LIFT.",
+"Not enough money.":"المال غير كافٍ.",
+"Lift fare: ":"أجرة المصعد: ",
+"The machine is in the lift – DOWN takes it to ":"الآلة داخل المصعد – زر النزول ينقلها إلى ",
+"Down here you can only drive out of the lift to the right.":"في الأسفل لا يمكن الخروج من المصعد إلا إلى اليمين.",
+"You are already at base.":"أنت في القاعدة بالفعل.",
+"Shallower stop":"محطة أقل عمقًا",
+"Deeper stop":"محطة أعمق",
+"Fare: ":"الأجرة: ",
+"A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"مصعد دائم إلى الأعماق: تصل إلى الأسفل خلال ثانيتين أو ثلاث، ويصعد بك أيضًا.",
+"The next section can be built once the machine has been this deep: ":"يمكن بناء القسم التالي بعد أن تبلغ الآلة هذا العمق: "
 };
 })(typeof window!=='undefined'?window:globalThis);
