@@ -2,6 +2,8 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"ks","min":"min","h":"h","d":"d","s":"s"};
 W.I18N_PACK={
+"Short film":"Krátky film",
+"START PLAYING":"ZAČAŤ HRAŤ",
 "Map":"Mapa",
 "not confirmed":"nepotvrdené",
 "your machine":"tvoj stroj",

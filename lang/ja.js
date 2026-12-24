@@ -2,6 +2,8 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"個","min":"分","h":"時間","d":"日","s":"秒"};
 W.I18N_PACK={
+"Short film":"短編映画",
+"START PLAYING":"ゲーム開始",
 "Map":"地図",
 "not confirmed":"未確認",
 "your machine":"あなたの機械",

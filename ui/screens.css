@@ -21,11 +21,6 @@
 
 /* --- Főmenü: az „Indulás / Folytatás” hősgomb a primary gombcsalád nagy változata ------------------------------ */
 #mm .m3go{padding:0;animation:none}
-#mm .m3go .m3gi{background:none;box-shadow:none}
-#mm .m3go .m3gi::after{display:none}
-#mm .m3go .t{color:var(--text-on-copper);text-shadow:none;-webkit-text-stroke:0;font-family:var(--font-display);letter-spacing:var(--track-display)}
-#mm .m3go .t svg{filter:none}
-#mm .m3go .s{color:var(--text-on-copper);text-shadow:none;font-family:var(--font-body)}
 
 /* --- Fúróállomás (rig) panel: a gombcsalád magasabb gombjai keskeny kijelzőn is elférjenek ---------------------- */
 #rgOv .rgCtl .du-btn{min-width:0;padding:0 var(--sp-2);font-size:var(--text-sm);line-height:var(--lh-tight);white-space:normal}
