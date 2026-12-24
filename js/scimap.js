@@ -41,7 +41,7 @@ const SMAP={v:{x:0,d:0,span:D.SPAN_BIG,fol:true},open_:false,OB:[],sel:null,P:{}
  // ---- kis kijelző ----
  mini(){const c=SCI.cv('sciMc');if(c)SMAP.show(c,S.x,Math.max(S.depth,c._h/c._w*D.SPAN0*.3),D.SPAN0,false,false)},
  // billenőkapcsoló lámpával: ugyanaz a kis és a nagy térképen
- sw(id){const on=SMAP.on();return`<button type="button" class="smSw${on?' on':''}"${id?` id="${id}"`:''} data-a="sw" role="switch" aria-checked="${on}" aria-label="${L('Térkép','Map')}"><i class="smLp"></i><span>${on?L('BE','ON'):L('KI','OFF')}</span><i class="smTr"></i></button>`},
+ sw(id){const on=SMAP.on();return`<button type="button" class="du-ctl smSw${on?' on':''}"${id?` id="${id}"`:''} data-a="sw" role="switch" aria-checked="${on}" aria-label="${L('Térkép','Map')}"><i class="smLp"></i><span>${on?L('BE','ON'):L('KI','OFF')}</span><i class="smTr"></i></button>`},
  tile(){return`<div class="cGrp sciN${SMAP.on()?'':' off'}" id="sciN"><h6 class="cH">${L('TÉRKÉP','MAP')}</h6><i class="sciC" onclick="SMAP.tap()"><canvas id="sciMc" role="button" tabindex="0" aria-label="${L('Térkép nagyítása','Enlarge the map')}"></canvas></i>${SMAP.sw('sciMo').replace('data-a="sw"','onclick="SMAP.toggle()"')}</div>`},
  // a képernyőre koppintva: kikapcsolva bekapcsol, bekapcsolva nagyít
  tap(){if(SMAP.on())SMAP.open();else SMAP.toggle()},

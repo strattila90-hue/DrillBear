@@ -82,8 +82,8 @@ const CDK={vis:false,acc:0,A:[],open:false,
   if(c){const P=num(c.P,0),T=num(c.Tm,0),rp=h&&h[2]?P/h[2]:0,rt=h&&h[1]?T/h[1]:0;
    o.pres={t:P<1?Math.round(P*1000)+' MPa':dec(P,2)+' GPa',n:P<1?String(Math.round(P*1000)):dec(P,P<10?2:P<100?1:0),u:P<1?'MPa':'GPa',s:rp>=1?2:rp>=.85?1:0};o.temp={t:Math.round(T)+' °C',n:String(Math.round(T)),u:'°C',s:rt>=1?2:rt>=.85?1:0}}
   else{o.pres={t:'–',s:0};o.temp={t:'–',s:0}}
-  let f=0;try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo');f=d?cl(num(d.v(),0),0,1):0}catch(e){}o.cargo={t:Math.round(f*100)+'%',s:f>=.98?2:f>=.8?1:0};
-  const w=cl(num(typeof S!=='undefined'?S.hw:0,0),0,100);o.bit={t:L('kopás ','wear ')+Math.round(w)+'%',m:Math.round(w)+'%',n:Math.round(w)+'%',u:L('kopás','wear'),s:w>=80?2:w>=60?1:0};return o},
+  let f=0;try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo');f=d?cl(num(d.v(),0),0,1):0}catch(e){}o.cargo={t:Math.round(f*100)+'%',u:'{i:'+IVI.cargo+'}',s:f>=.98?2:f>=.8?1:0};
+  const w=cl(num(typeof S!=='undefined'?S.hw:0,0),0,100);o.bit={t:L('kopás ','wear ')+Math.round(w)+'%',m:Math.round(w)+'%',n:Math.round(w)+'%',u:'{i:'+IVI.bit+'}',s:w>=80?2:w>=60?1:0};return o},
  // fúrási terhelés: a mostani kőzet keménysége a fúrófej határához képest (ugyanaz, mint a Fúrófej-lap „Terhelés” sora)
  loadData(){try{const c=CDK.calc();if(!c||typeof LY==='undefined'||typeof HR==='undefined')return null;const li=LY.indexOf(c.L),hd=HR[li],cp=W.BIT&&BIT.cap?BIT.cap():(typeof HD!=='undefined'&&HD[S.u.f]?HD[S.u.f][1]:0);
   if(!(hd>0)||!(cp>0))return null;const r=hd/cp;return{r,s:r>1?2:r>.8?1:0}}catch(e){return null}},
@@ -184,7 +184,7 @@ function g2arc(x,G,r,s,v0,v1){const a=g2an(s,v0),b=g2an(s,v1);x.beginPath();x.ar
 // Minden statikus réteg (tok, számlap, skála, felirat; illetve agy + üveg) méretenként egyszer készül el, gyorsítótárból
 // rajzolódik; a képkockánként futó ág csak a mutatót, a lámpát és az értéket rajzolja – objektum- és szöveg-allokáció nélkül.
 // A színek a ui/tokens.css tokenjeiből jönnek (a felület újraépítésekor olvasva).
-const FNW='700 16px "JetBrains Mono",ui-monospace,monospace',FNB='700 22px "JetBrains Mono",ui-monospace,monospace',FN=[],FNL='700 11px "JetBrains Mono",ui-monospace,monospace';for(let i=0;i<=2;i++)FN[i]='700 '+(11+i*.5)+'px "JetBrains Mono",ui-monospace,monospace';
+const FNI='700 15px "JetBrains Mono",ui-monospace,monospace',FNW='700 16px "JetBrains Mono",ui-monospace,monospace',FNB='700 22px "JetBrains Mono",ui-monospace,monospace',FN=[],FNL='700 11px "JetBrains Mono",ui-monospace,monospace';for(let i=0;i<=2;i++)FN[i]='700 '+(11+i*.5)+'px "JetBrains Mono",ui-monospace,monospace';
 const PAL={};
 function tok(n,f){try{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f}catch(e){return f}}
 function palRead(){PAL.b3=tok('--c-bronze-300','#C9A774');PAL.b5=tok('--c-bronze-500','#9C7A4D');PAL.b6=tok('--c-bronze-600','#7D5E3A');PAL.b7=tok('--c-bronze-700','#5C4428');
@@ -217,7 +217,7 @@ function gFace2(da,db,w,h,dp){const c=document.createElement('canvas');c.width=M
   if(d.red){x.strokeStyle=PAL.rd;x.lineWidth=4;g2arc(x,G,G.R-3,s,red,1)}
   x.strokeStyle=PAL.ink;for(let i=0;i<=10;i++){const a=g2an(s,i/10),m=i%5===0,l=m?6.5:3.5;x.lineWidth=m?1.6:.9;x.beginPath();x.moveTo(G.px+Math.cos(a)*(G.R+1),G.py+Math.sin(a)*(G.R+1));x.lineTo(G.px+Math.cos(a)*(G.R+1-l),G.py+Math.sin(a)*(G.R+1-l));x.stroke()}
   // felirat a félív belsejében (HUD-padló: 11px)
-  x.fillStyle=PAL.ink;x.font=FNL;x.textAlign='center';x.textBaseline='middle';x.fillText(L(SH[d.k][0],SH[d.k][1]),G.px+(s?1:-1)*G.R*.5,G.py-G.R*.36,G.R*.78)}
+  if(!wide){x.fillStyle=PAL.ink;x.font=FNL;x.textAlign='center';x.textBaseline='middle';x.fillText(L(SH[d.k][0],SH[d.k][1]),G.px+(s?1:-1)*G.R*.5,G.py-G.R*.36,G.R*.78)}}
  // elválasztó a két félív és a két érték között
  x.strokeStyle=PAL.ink;x.globalAlpha=.5;x.lineWidth=1;x.beginPath();x.moveTo(G.px+.5,G.py-RW);x.lineTo(G.px+.5,G.py-G.R+8);x.stroke();x.globalAlpha=1;
  if(!wide){x.strokeStyle=PAL.b7;x.beginPath();x.moveTo(G.px+.5,G.py+7);x.lineTo(G.px+.5,h-7);x.stroke()}
@@ -232,7 +232,7 @@ function gGlass2(w,h,dp){const c=document.createElement('canvas');c.width=Math.r
  const g=x.createRadialGradient(G.px-1.4,G.py-1.4,0,G.px,G.py,5);g.addColorStop(0,PAL.p1);g.addColorStop(.4,PAL.cu3);g.addColorStop(1,PAL.cu7);
  x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,4.6,0,TAU);x.fill();x.strokeStyle=PAL.ink;x.lineWidth=.8;x.stroke();
  return c}
-function needle2(x,G,a,len,col){const ca=Math.cos(a),sa=Math.sin(a),tl=len*.2,bw=2.1;
+function needle2(x,G,a,len,col){const ca=Math.cos(a),sa=Math.sin(a),tl=Math.min(len*.2,12),bw=2.1;
  // árnyék, majd a kúpos mutató ellensúlyos farokkal
  for(let p=0;p<2;p++){const ox=p?0:1.2,oy=p?0:1.8;x.fillStyle=p?col:'rgba(0,0,0,.3)';x.beginPath();
   x.moveTo(G.px+ox+ca*len,G.py+oy+sa*len);x.lineTo(G.px+ox-sa*bw,G.py+oy+ca*bw);x.lineTo(G.px+ox-ca*tl-sa*bw*1.3,G.py+oy-sa*tl+ca*bw*1.3);
@@ -250,8 +250,8 @@ function gDraw2(cv,da,db,va,vb,oa,ob,force){const r=cv.getBoundingClientRect();i
   x.fillStyle=lc;x.shadowColor=lc;x.shadowBlur=5;x.beginPath();x.arc(lx,11,3.2,0,TAU);x.fill();x.shadowBlur=0;
   // érték a saját fél alján: 11–12px, keskenyebb helyen vízszintesen sűrítve (maxWidth), nem kisebb betűvel
   x.fillStyle=o.s>=2?PAL.rd:o.s===1?PAL.am:PAL.p2;x.textAlign='center';
-  if(wide){const big=h>90;x.textBaseline='middle';x.font=big?FNB:FNW;x.fillText(o.n||o.t,lx,o.u?h*.5+1:h*.5+7,bw-4);if(o.u){x.fillStyle=PAL.b3;x.font=FNL;x.fillText(o.u,lx,h*.5+(big?22:16),bw-4)}}
-  else{x.textBaseline='alphabetic';x.font=FN[w<100?0:2];x.fillText(o.t,G.px+(s?1:-1)*w/4+(s?-2:2),h-7,w/2-14)}}
+  if(wide){const big=h>90;x.textBaseline='middle';x.font=big?FNB:FNW;x.fillText(o.n||o.t,lx,o.u?h*.5+1:h*.5+7,bw-4);if(o.u){x.fillStyle=PAL.b3;x.font=o.u.charCodeAt(0)===123?FNI:FNL;x.fillText(o.u,lx,h*.5+(big?22:16),bw-4)}}
+  else{x.textBaseline='alphabetic';x.font=FN[w<100?0:2];x.fillText(w<140&&o.m?o.m:o.t,G.px+(s?1:-1)*w/4+(s?-2:2),h-7,w/2-14)}}
  x.setTransform(1,0,0,1,0,0);x.drawImage(GD.face[fid].g,0,0)}
 function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;const r=c.getBoundingClientRect();if(!(r.width>4&&r.height>4))return;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=r.width,h=r.height,W2=Math.round(w*dp),H2=Math.round(h*dp);
  const t=CDK.tkData(),key=W2+'x'+H2+'|'+t.f.toFixed(3)+'|'+t.g.toFixed(3)+'|'+(t.gl>.5?1:0)+'|'+(t.act?1:0);if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;force=true}if(!force&&GD.tk===key)return;GD.tk=key;

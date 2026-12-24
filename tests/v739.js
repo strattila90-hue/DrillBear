@@ -4,7 +4,7 @@ module.exports=({group,t,eq,near,ok,boot})=>{const rd=f=>require('fs').readFileS
 group('Z155) v7.39: nagy menüikonok, gyorsabb kanyar');
 t('ikonok: mind a hét megvan, 64-es rács, a színátmenetek azonosítói egyediek és a hivatkozások léteznek; a menü ezeket használja',()=>{const g=boot(),I=g.sb.MMICONS,ids=new Set();
  for(const k of['newg','sav','miss','set','ref','abo','back']){const s=I[k];ok(/^<svg viewBox="0 0 64 64"/.test(s)&&!/undefined|NaN/.test(s),k);const own=[...s.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);for(const i of own){ok(!ids.has(i),'egyedi: '+i);ids.add(i)}for(const m of s.matchAll(/url\(#([^)]+)\)/g))ok(own.includes(m[1]),k+': '+m[1])}
- const h=g.sb.MM2.html();for(const k of['newg','sav','miss','set','ref','abo'])ok(h.includes(I[k]),'a menüben: '+k);
+ g.T.S.max=500;const h=g.sb.MM2.html();for(const k of['newg','sav','miss','set','ref','abo'])ok(h.includes(I[k]),'a menüben: '+k);
  const ix=rd('index.html');ok(ix.indexOf('"data/mmicons.js"')>0&&ix.indexOf('"data/mmicons.js"')<ix.indexOf('"js/mm2.js"'),'sorrend');ok(rd('sw.js').includes("'data/mmicons.js'"))});
 // egy lefelé -> jobbra forduló a valódi játékciklusban, 1× időgyorsítással; v0: az egyenes fúrás sebessége
 function turn(){const g=boot({seed:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK;S.u.f=T.HD.length-1;S.u.d=9;S.u.h=8;S.u.t=5;g.engineOn();S.depth=671;S.x=0;S.tn=[[0,0,0,671]];S.tr=[['D',671]];S.st='idle';S.fuel=1e6;S.set.sc=1;S.cg={};S.ahd='D';S.set.grid=1;S.set.arc=0;g.sb.on('step',()=>{S.cg={}});
