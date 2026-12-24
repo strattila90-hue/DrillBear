@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Steny roztavené na sklo a zrútené balvany: tu vybuchol jeden z tvojich predošlých strojov.",
 "Yield: {0} kt · magnitude: {1}":"Sila: {0} kt · magnitúda: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Výbuch mal silu {0} kiloton a vyvolal otras s magnitúdou {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Zanechal dutinu širokú asi {0} m, ktorú môžeš s novým strojom nájsť."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Zanechal dutinu širokú asi {0} m, ktorú môžeš s novým strojom nájsť.",
+"You are paid for the train you send off.":"Peniaze dostaneš za odoslaný vlak.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peniaze dostaneš za odoslaný vlak.",
+"Start the train – sell {0} ({1})":"Spustiť vlak – predaj {0} ({1})",
+"Start the train – haul away {0}":"Spustiť vlak – odvoz {0}",
+"Stock value today":"Dnešná hodnota zásob",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Uskladnený materiál stráca denne {0}% kvality (najviac {1}%). Ceny denne kolíšu o ±15%; relikvie kupuje múzeum."
 };
 })(typeof window!=='undefined'?window:globalThis);

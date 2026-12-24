@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"काँच बनी पिघली दीवारें और गिरे हुए शिलाखंड: आपकी एक पुरानी मशीन यहीं फटी थी।",
 "Yield: {0} kt · magnitude: {1}":"शक्ति: {0} kt · तीव्रता: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"विस्फोट की शक्ति {0} किलोटन थी और उसने {1} तीव्रता का भूकंप पैदा किया।",
-"It left a cavity about {0} m wide that you can find with the new machine.":"इसने लगभग {0} m चौड़ी गुहा छोड़ी, जिसे नई मशीन से खोजा जा सकता है।"
+"It left a cavity about {0} m wide that you can find with the new machine.":"इसने लगभग {0} m चौड़ी गुहा छोड़ी, जिसे नई मशीन से खोजा जा सकता है।",
+"You are paid for the train you send off.":"पैसा भेजी गई ट्रेन के लिए मिलता है।",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} उतराई पूरी। पैसा भेजी गई ट्रेन के लिए मिलता है।",
+"Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
+"Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
+"Stock value today":"आज स्टॉक का मूल्य",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"रखे माल की गुणवत्ता रोज़ {0}% घटती है (अधिकतम {1}%)। कीमतें रोज़ ±15% बदलती हैं; अवशेष संग्रहालय खरीदता है।"
 };
 })(typeof window!=='undefined'?window:globalThis);

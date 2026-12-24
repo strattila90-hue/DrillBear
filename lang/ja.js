@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"ガラス状に溶けた壁と崩れ落ちた岩塊:以前のマシンがここで爆発しました。",
 "Yield: {0} kt · magnitude: {1}":"威力:{0} kt · マグニチュード:{1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆発の威力は {0} キロトンで、マグニチュード {1} の地震を起こしました。",
-"It left a cavity about {0} m wide that you can find with the new machine.":"幅約 {0} m の空洞が残り、新しいマシンで見つけられます。"
+"It left a cavity about {0} m wide that you can find with the new machine.":"幅約 {0} m の空洞が残り、新しいマシンで見つけられます。",
+"You are paid for the train you send off.":"お金は列車を送り出したときに入ります。",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 荷下ろし完了。お金は列車を送り出したときに入ります。",
+"Start the train – sell {0} ({1})":"列車を出す – 売却 {0} ({1})",
+"Start the train – haul away {0}":"列車を出す – 搬出 {0}",
+"Stock value today":"本日の在庫価値",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"保管中の材料は1日に品質が {0}% 落ちます(最大 {1}%)。価格は毎日 ±15% 変動し、遺物は博物館が買い取ります。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Стіни, розплавлені на скло, та обвалені брили: тут вибухнула одна з твоїх попередніх машин.",
 "Yield: {0} kt · magnitude: {1}":"Потужність: {0} кт · магнітуда: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Вибух мав потужність {0} кілотонн і спричинив поштовх магнітудою {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Він залишив порожнину завширшки близько {0} м, яку можна знайти новою машиною."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Він залишив порожнину завширшки близько {0} м, яку можна знайти новою машиною.",
+"You are paid for the train you send off.":"Гроші ти отримаєш за відправлений поїзд.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Розвантаження завершено. Гроші ти отримаєш за відправлений поїзд.",
+"Start the train – sell {0} ({1})":"Запустити потяг – продаж {0} ({1})",
+"Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
+"Stock value today":"Вартість запасів сьогодні",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Матеріал на складі щодня втрачає {0}% якості (щонайбільше {1}%). Ціни щодня коливаються на ±15%; реліквії купує музей."
 };
 })(typeof window!=='undefined'?window:globalThis);

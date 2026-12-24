@@ -20,6 +20,7 @@
 - **Beomlás és durranás (v7.50):** a járatok kora játékidő (`TNL.now()` = `S.pl`, `js/aging.js`) – járat időbélyegéhez ne `Date.now()`-t írj. Szabályok `core/terrain/collapse.js`, menete `js/collapse.js`, számok `data/collapse.js`, a megrajzolt durranás / puffanás `render/shock.js` (`SHK.boom`, `SHK.thud`). Szünet: `js/pause.js` (`PAU.held`).
 - **Tempó (v7.53):** normál játékban nincs időgyorsítás; a fúrás látható sebességét a fej szintje adja (kezdő ~1 m/s, legjobb ~65 m/s). Számok `data/pace.js`, képlet `core/physics/pace.js`, bekötés `js/pace.js` (`PACE.scale()` = játékmp / valós mp; `S.set.sc` csak Sandboxban él). Új kód ne olvassa közvetlenül az `S.set.sc`-t. A tesztekben a valódi tempó: `boot({pace:1})`.
 - **Gép rajza kanyarban (v7.53):** a rajzolt gép a forduló sima pályáján fut (`core/physics/viewpath.js`, `js/lkview.js` `LKV`), nem a fizikai lépcsőkön; a fizika (`js/blade.js`) változatlan. Rajzhoz az `LKV.pose()`-t használd, ne az `LK.pose()`-t.
+- **Eladás (v7.54):** pénz csak az elküldött vonatért jár (`DEP.ship`, gombnyomásra); a kirakodás nem fizet, vonat magától nem indul. Rakodási terv és ár: `core/game/depotsale.js` (`SALE`).
 - **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés

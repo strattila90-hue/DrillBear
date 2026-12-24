@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Zu Glas geschmolzene Wände und herabgestürzte Felsblöcke: Hier explodierte eine deiner früheren Maschinen.",
 "Yield: {0} kt · magnitude: {1}":"Sprengkraft: {0} kt · Magnitude: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Die Explosion hatte {0} Kilotonnen und löste ein Beben der Magnitude {1} aus.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"Sie hinterließ einen etwa {0} m breiten Hohlraum, den du mit der neuen Maschine finden kannst."
+"It left a cavity about {0} m wide that you can find with the new machine.":"Sie hinterließ einen etwa {0} m breiten Hohlraum, den du mit der neuen Maschine finden kannst.",
+"You are paid for the train you send off.":"Geld gibt es für den abgeschickten Zug.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Entladen fertig. Geld gibt es für den abgeschickten Zug.",
+"Start the train – sell {0} ({1})":"Zug starten – verkaufen {0} ({1})",
+"Start the train – haul away {0}":"Zug starten – abtransportieren {0}",
+"Stock value today":"Lagerwert heute",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Lagerware verliert täglich {0}% Qualität (höchstens {1}%). Die Preise schwanken täglich um ±15%; Relikte kauft das Museum."
 };
 })(typeof window!=='undefined'?window:globalThis);

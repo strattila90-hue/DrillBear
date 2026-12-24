@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"جدران انصهرت زجاجًا وكتل صخرية منهارة: هنا انفجرت إحدى آلاتك السابقة.",
 "Yield: {0} kt · magnitude: {1}":"القوة: {0} kt · الشدة: {1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"بلغت قوة الانفجار {0} كيلوطن وأحدث هزة بشدة {1}.",
-"It left a cavity about {0} m wide that you can find with the new machine.":"ترك تجويفًا عرضه نحو {0} m يمكنك العثور عليه بالآلة الجديدة."
+"It left a cavity about {0} m wide that you can find with the new machine.":"ترك تجويفًا عرضه نحو {0} m يمكنك العثور عليه بالآلة الجديدة.",
+"You are paid for the train you send off.":"تحصل على المال مقابل القطار الذي ترسله.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} اكتمل التفريغ. تحصل على المال مقابل القطار الذي ترسله.",
+"Start the train – sell {0} ({1})":"أطلق القطار – بيع {0} ({1})",
+"Start the train – haul away {0}":"أطلق القطار – نقل {0}",
+"Stock value today":"قيمة المخزون اليوم",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"تفقد المواد المخزنة {0}% من جودتها يوميًا (بحد أقصى {1}%). تتقلب الأسعار يوميًا بنسبة ±15%، ويشتري المتحف القطع الأثرية."
 };
 })(typeof window!=='undefined'?window:globalThis);

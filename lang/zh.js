@@ -2464,6 +2464,12 @@ W.I18N_PACK={
 "Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"熔成玻璃的岩壁和坍塌的巨石:你之前的一台机器在这里爆炸。",
 "Yield: {0} kt · magnitude: {1}":"当量:{0} kt · 震级:{1}",
 "The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆炸当量为 {0} 千吨,引发了 {1} 级地震。",
-"It left a cavity about {0} m wide that you can find with the new machine.":"留下了一个宽约 {0} m 的空洞,可以用新机器找到它。"
+"It left a cavity about {0} m wide that you can find with the new machine.":"留下了一个宽约 {0} m 的空洞,可以用新机器找到它。",
+"You are paid for the train you send off.":"发出火车后才能收到钱。",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 卸货完成。发出火车后才能收到钱。",
+"Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
+"Start the train – haul away {0}":"发车 – 运走 {0}",
+"Stock value today":"今日库存价值",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"库存材料每天损失 {0}% 的品质(最多 {1}%)。价格每天浮动 ±15%;文物由博物馆收购。"
 };
 })(typeof window!=='undefined'?window:globalThis);
