@@ -58,7 +58,12 @@ body.cin #top,body.cin #nv{display:none!important}
 #nv button .ni{display:inline-grid;place-items:center;min-width:52px;height:28px;border-radius:15px;margin-bottom:2px;transition:background .18s ease}
 #nv button.on .ni{background:rgba(255,170,40,.18)}
 #nv button::before{display:none!important}
-#nv button .ok{top:4px!important;right:calc(50% - 22px)!important;width:8px;height:8px;border-radius:50%;font-size:0!important;background:#6dff8a;box-shadow:0 0 0 2px #1a140e}
+#nv button .ok{top:5px!important;right:calc(50% - 22px)!important;width:9px;height:9px;border-radius:50%;font-size:0!important;background:var(--lamp-go);box-shadow:var(--lamp-ring)}
+/* új tudnivaló: borostyán lámpa, lassan fel-felizzik */
+#nv button .ok.nw{background:var(--lamp-new)}
+.nw::after{content:'';position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,66,.75),rgba(255,150,40,.25) 45%,transparent 70%);animation:lampNw 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes lampNw{0%,100%{opacity:.15}45%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.nw::after{animation:none;opacity:.5}}
 /* v5.62 – Depó: ürítés közben a kifizetés azonnali; a fejléc pénzösszege zölden felvillan, amikor jóváírás érkezik */
 #hd.cashUp{animation:cashUp .65s ease-out}
 @media (prefers-reduced-motion:reduce){#hd.cashUp{animation:none}}

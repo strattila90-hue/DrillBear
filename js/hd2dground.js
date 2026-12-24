@@ -31,14 +31,24 @@ function root(seed,col,dk){const w=13,h=18,c=mk(w,h),g=c.getContext('2d');if(!g)
  br(6,0,17,fr(seed)>.5?1:-1);br(6,4,9,-1);br(7,7,8,1);br(5,10,6,-1);return c}
 function fossil(col,dk,lt){const c=mk(11,11),g=c.getContext('2d');if(!g)return c;blob(g,5,5,5,5,dk);blob(g,5,5,4,4,col);
  let a=0,r=3.6;for(let i=0;i<26;i++){px(g,5+Math.cos(a)*r,5+Math.sin(a)*r,1,1,dk);a+=.55;r-=.12}px(g,3,3,2,1,lt);return c}
-function crystal(seed,P){const w=13,h=15,c=mk(w,h),g=c.getContext('2d');if(!g)return c;
- const prism=(x,top,ht,wd)=>{px(g,x-1,top+1,wd+2,ht,P[0]);px(g,x,top+1,wd,ht-1,P[1]);px(g,x,top+1,1,ht-1,P[2]);px(g,x+wd-1,top+1,1,ht-1,P[3]);px(g,x+1,top,Math.max(1,wd-2),1,P[2]);px(g,x,top+2,1,2,P[4])};
- prism(5,1,13,3);prism(2,5,9,2);prism(9,6,8,2);if(fr(seed)>.5)prism(7,8,6,2);px(g,0,14,13,1,P[0]);return c}
+/* kristályüreg (geóda-metszet): szabálytalan, elnyúlt üreg a kőzetben, a faláról befelé növő, különböző méretű kristályokkal – nincs talpa, nincs
+   „fel” iránya; a rajz helyenként elforgatva kerül a kőzetbe. CRY_PX: a kép mérete; P: [sötét, alap, világos, árnyék, csillanás] */
+function crystal(seed,P){const w=C.CRY_PX[0],h=C.CRY_PX[1],c=mk(w,h),g=c.getContext('2d');if(!g)return c;const f=k=>fr(seed*17.3+k*3.1),n=22,V=[],cx=w/2,cy=h/2,ph=f(1)*6.28;
+ for(let i=0;i<n;i++){const a=i/n*6.2832,r=.70+.16*Math.sin(a*2+ph)+.10*Math.sin(a*3+ph*2)+(f(i+10)-.5)*.20;V.push([cx+Math.cos(a)*w*.46*r,cy+Math.sin(a)*h*.44*r])}
+ const poly=q=>{g.beginPath();for(let i=0;i<n;i++){const x=cx+(V[i][0]-cx)*q,y=cy+(V[i][1]-cy)*q;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
+ g.lineJoin='round';poly(1.06);g.fillStyle='rgba(10,7,6,.55)';g.fill();poly(1);g.fillStyle=P[3];g.fill();poly(.86);g.fillStyle=P[0];g.fill();
+ // két sor kristály: hátul rövidebb, sötétebb, elöl hosszabb, világos lappal
+ for(let row=0;row<2;row++)for(let i=0;i<n;i++){const b=V[i],d=V[(i+1)%n],u=f(i+40+row*50),tx=cx+(f(i+70+row*50)-.5)*w*.34-b[0],ty=cy+(f(i+100+row*50)-.5)*h*.3-b[1],l=Math.sqrt(tx*tx+ty*ty)||1,k=(row?.26+.42*u:.42+.3*u);
+  if(row&&u<.28)continue;const ux=tx/l,uy=ty/l,L=l*k,W_=(1.6+u*2.6)*(row?1.15:.9),mx=(b[0]+d[0])/2,my=(b[1]+d[1])/2,sx=mx+ux*L*.72,sy=my+uy*L*.72,ex=mx+ux*L,ey=my+uy*L,nx=-uy*W_,ny=ux*W_;
+  const face=(q,col)=>{g.beginPath();g.moveTo(mx,my);g.lineTo(mx+nx*q,my+ny*q);g.lineTo(sx+nx*q,sy+ny*q);g.lineTo(ex,ey);g.lineTo(sx,sy);g.closePath();g.fillStyle=col;g.fill()};
+  g.beginPath();g.moveTo(mx+nx,my+ny);g.lineTo(sx+nx,sy+ny);g.lineTo(ex,ey);g.lineTo(sx-nx,sy-ny);g.lineTo(mx-nx,my-ny);g.closePath();g.strokeStyle=P[0];g.lineWidth=1.4;g.stroke();
+  const up=ny<0;face(up?1:-1,row?P[2]:P[1]);face(up?-1:1,row?P[1]:P[3]);if(row&&u>.8){g.fillStyle=P[4];g.globalAlpha=.8;g.fillRect(sx-.6,sy-.6,1.3,1.3);g.globalAlpha=1}}
+ return c}
 function ember(P){const c=mk(10,8),g=c.getContext('2d');if(!g)return c;blob(g,5,4,4,3,P[0]);blob(g,5,4,3,2,P[1]);blob(g,4,3,1,1,P[2]);return c}
 let SP=null;
 function sprites(){if(SP||typeof document==='undefined'||!document.createElement)return SP;try{
  const B=C.ROCK,s={bould:[boulder(1,B),boulder(2,B),boulder(3,B)],root:[root(1,C.ROOT[0],C.ROOT[1]),root(2,C.ROOT[0],C.ROOT[1])],fos:[fossil(C.FOS[0],C.FOS[1],C.FOS[2])],cry:[],emb:ember(C.EMBER)};
- for(let i=0;i<C.CRY.length;i++)s.cry.push(crystal(i,C.CRY[i]));SP=s}catch(e){SP=null}return SP}
+ for(let i=0;i<C.CRY.length;i++)for(let v=0;v<C.CRY_N;v++)s.cry.push(crystal(i*C.CRY_N+v,C.CRY[i]));SP=s}catch(e){SP=null}return SP}
 // ---- fűszegély (csík, napszakonként két árnyalat) ----
 const TURF=[null,null];
 function turfStrip(k){if(TURF[k])return TURF[k];if(typeof document==='undefined')return null;try{const tw=C.TURF_W,up=C.TURF_UP,dn=C.TURF_DN,c=mk(tw,up+dn),g=c.getContext('2d');if(!g)return null;
@@ -60,6 +70,11 @@ const GC=[];function gcol(i){if(GC[i])return GC[i];const s=gspr();if(!s)return n
 const GI=new Int8Array(C.GLOW_MAX);
 // a cut() sötétség-átmenete: függőleges színátmenet 0..1 között, átlátszóság-lépcsőnként egyszer
 const CUTG=[];
+/* az átfúrt kristály fénye kialszik: rácscellánként megjegyzett válasz (hely: i, j hash), a járatlistának csak az új része kerül újra sorra */
+const TQ=256,TI=new Int32Array(TQ),TJ=new Int32Array(TQ),TN=new Int32Array(TQ),TH=new Uint8Array(TQ);let TA=null,TL=0;
+function cutOut(i,j,m,d){let tn=null;try{tn=S.tn}catch(e){}if(!tn||!W.PK||!PK.dseg)return false;if(tn!==TA||tn.length<TL||tn.length>=2999){TA=tn;TH.fill(0)}const n=TL=tn.length,q=(Math.imul(i,73)^Math.imul(j,151))&(TQ-1);
+ if(!TH[q]||TI[q]!==i||TJ[q]!==j){TI[q]=i;TJ[q]=j;TN[q]=0;TH[q]=1}if(TH[q]===2)return true;
+ for(let k=Math.max(0,TN[q]-2);k<n;k++){const t=tn[k];if(t&&PK.dseg(m,d,+t[0],+t[1],+t[2],+t[3])<C.CRY_CUT_M){TH[q]=2;return true}}TN[q]=n;return false}
 const HGND={
  n(){return gN},
  /* fűszegély: Ys a felszín képernyő-y-ja, rx a gép világ-x-e (m), K px/m, day 0..1 */
@@ -75,10 +90,11 @@ const HGND={
    const R=C.RULE[li];if(!R)continue;
    for(let i=i0;i<=i1;i++){const r=h2(i,j,1);if(r>R[0])continue;const t=h2(i,j,2),md=(j+fr(i*3.7+j)*.8+.1)*cell,mm=(i+fr(j*2.9+i)*.8+.1)*cell;if(md<C.MIN_D)continue;
     let sp=null,ci=-1;const kind=t<R[1]?R[2]:R[3];
-    if(kind===1)sp=S.bould[(i+j*3&0x7fffffff)%3];else if(kind===2)sp=S.root[(i&1)];else if(kind===3)sp=S.fos[0];else if(kind===4){ci=R[4];sp=S.cry[ci]}else if(kind===5)sp=S.emb;
-    if(!sp)continue;const sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,ww=sp.width*ps,hh=sp.height*ps;if(sx+ww<0||sx-ww>w||sy+hh<top||sy-hh>h)continue;
-    if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;x.drawImage(sp,X,Y,ww,hh)}
-    if((kind===4||kind===5)&&gN<C.GLOW_MAX){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=kind===4?1:.8;GI[gN]=kind===4?ci:-1;gN++}}}
+    if(kind===1)sp=S.bould[(i+j*3&0x7fffffff)%3];else if(kind===2)sp=S.root[(i&1)];else if(kind===3)sp=S.fos[0];else if(kind===4){ci=R[4];sp=S.cry[ci*C.CRY_N+(h2(i,j,4)*C.CRY_N|0)]}else if(kind===5)sp=S.emb;
+    if(!sp)continue;const cr=kind===4,cz=cr?C.CRY_Z[0]+(C.CRY_Z[1]-C.CRY_Z[0])*h2(i,j,5):1,sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,ww=(cr?C.CRY_W*cz:sp.width)*ps,hh=cr?ww*sp.height/sp.width:sp.height*ps;if(sx+ww<0||sx-ww>w||sy+ww<top&&sy+hh<top||sy-hh>h&&sy-ww>h)continue;
+    if(x&&cr){/* elforgatva, simítva */x.save();x.imageSmoothingEnabled=true;x.translate(sx,sy);x.rotate(h2(i,j,6)*6.2832);if(h2(i,j,7)<.5)x.scale(1,-1);x.drawImage(sp,-ww/2,-hh/2,ww,hh);x.restore()}
+    else if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;x.drawImage(sp,X,Y,ww,hh)}
+    if((kind===4||kind===5)&&gN<C.GLOW_MAX&&!cutOut(i,j,mm,md)){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=kind===4?1:.8;GI[gN]=kind===4?ci:-1;gN++}}}
   if(x)x.imageSmoothingEnabled=sm},
  ok(){return!!sprites()},
  /* a sötétítő rétegben (destination-out módban) kivágja a kristályok fényét */

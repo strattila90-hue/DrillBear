@@ -37,7 +37,7 @@ const BOOK={on:false,el:null,V:null,M:null,t:0,ac:0,ss:0,cn:-1,last:null,END,
  max(){try{return num(S.max)}catch(e){return 0}},seen(){try{return num(S.bk)}catch(e){return 0}},dep(){try{return Math.min(num(S.depth),BOOK.max())}catch(e){return 0}},
  // van-e a lapon új réteg (az egyetlen jelzés: egy pont a Tudás fülön)
  news(){return P.count(BOOK.max())>P.count(BOOK.seen())},
- card(){BOOK.M=null;return`<button type="button" class="du-btn du-tile bookC" onclick="BOOK.open()" aria-label="Könyv"><canvas id="bookMini" aria-hidden="true"></canvas>${BOOK.news()?'<span class="ok">{i:dot}</span>':''}</button>`},
+ card(){BOOK.M=null;return`<button type="button" class="du-btn du-tile bookC" onclick="BOOK.open()" aria-label="Könyv"><canvas id="bookMini" aria-hidden="true"></canvas>${BOOK.news()?'<span class="ok nw">{i:dot}</span>':''}</button>`},
  open(){if(BOOK.on||typeof document==='undefined'||!document.body)return false;try{aInit()}catch(e){}const el=document.createElement('div');el.id='bookOv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Könyv');
   el.innerHTML='<canvas id="bookCv" tabindex="0" role="slider" aria-label="Réteg" aria-valuemin="1"></canvas><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact bookF" aria-label="Bevezető animáció újra">{i:film}</button><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact bookX" aria-label="Bezárás">{i:close}</button>';
   try{BOOK.last=document.activeElement}catch(e){}document.body.appendChild(el);BOOK.el=el;BOOK.on=true;const cv=el.querySelector('canvas');

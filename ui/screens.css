@@ -97,7 +97,7 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 }
 /* v7.16: az alsó sor feliratai (pl. Knowledge, Műhely) és a teendő-jelző pötty a gombon belül maradnak 360–394 px-en */
 #nv .du-btn--nav{padding-inline:0;min-width:0;overflow:hidden}
-#nv .du-btn--nav .ok{overflow:hidden}
+#nv .du-btn--nav .ok .icn{display:none}
 @media (max-width:419.98px){#nv .nl{letter-spacing:-.04em;max-width:100%}}
 /* v7.16: keskeny kijelzőn a felső sávban csak „DrillUp” (a pénzösszeg ne vágja le a logót) */
 /* v7.16: a depó csempefelirata (Szállító-szalag) keskeny kijelzőn a lágy kötőjelnél törhet */

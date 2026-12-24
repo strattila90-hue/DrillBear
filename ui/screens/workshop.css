@@ -170,7 +170,7 @@
 .bpcs{margin-bottom:8px}
 .bpd{padding:10px 12px}
 .wsT button{position:relative}
-.wsDot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 6px #ff5a3c}
+.wsDot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--lamp-bad);box-shadow:var(--lamp-ring)}
 .wsQ{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 8px 7px 10px;border-radius:12px;border:1px solid #6a5028;background:linear-gradient(165deg,#3a2a16,#1e160d)}
 .wsQc{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 9px;font-size:12px;color:#e8d9b8}
 .wsQi{white-space:nowrap}

@@ -18,7 +18,7 @@ W.THEMEDATA=Object.freeze({
  PIX_Q:Object.freeze([.75,1,1.15]),// v6.11/v6.12: a puffer sűrűségének felső korlátja a minőség-szint (Gov.q 0..2) szerint (v6.12: tovább csökkentve – lag)
  /* v7.14: a legalacsonyabb minőség (Gov.q = 0) látványprofilja – a kis felbontás felskálázási homályát élénkebb kép ellensúlyozza.
     Csak a rajz léptéke és színe változik; a kőzetek játékbeli mérete és a réteghatárok nem. */
- LOQ:Object.freeze({SAT:1.45,LIT:1.06,PAT:1.6,OUTL:1.7,WALL_A:1.3,WALL_DK:.7,POCK:1.3,RIM:'#ffd96a',RIM_W:.09}),
+ LOQ:Object.freeze({SAT:1.45,LIT:1.06,PAT:1.6,OUTL:1.7,WALL_A:1.3,WALL_DK:.7,POCK:1.3}),
  CAM_Z:1.03,CAM_ZMAX:1.14,                // v7.11: föld alatt is ~1,75× hátrébb (a közeli kamera 2× helyett legfeljebb 1,14×); (tulajdonosi kérés: az alapnézet hátrébb, mint a kicsinyített képen – a mérce 5,6 m helyett ~9,8 m): 1,8 -> 1,03; v6.13: 1,5 -> 1,8 (nagyobb gép a képen); v6.11: Dioráma módban a kamera ennyivel közelebb (a távoli nézet is): a gép ne vesszen el a képen
  VEH_SC:1.3,                   // v6.10: Dioráma módban a jármű ennyiszer nagyobb (a lánctalp alja a helyén marad)
  VEH_AY:2.05,                  // a lánctalp alja a gép koordinátájában (m), a nagyítás rögzített pontja vízszintes gépnél
@@ -145,6 +145,7 @@ W.THEMEDATA=Object.freeze({
   CRY:Object.freeze([Object.freeze(['#2a1440','#8a52d0','#c8a0ff','#5a2a90','#fff']),Object.freeze(['#102838','#3a8ac8','#9ad8ff','#1e5a88','#fff']),
    Object.freeze(['#18300e','#6aa83a','#c0f080','#3a6a1e','#fff']),Object.freeze(['#0a2c2c','#2ab8a8','#8af8e8','#147a70','#fff']),Object.freeze(['#401808','#e0601a','#ffc060','#902a08','#fff4c0'])]),
   EMBER:Object.freeze(['#5a1a08','#e8501a','#ffd070']),
+  CRY_PX:Object.freeze([96,66]),CRY_N:5,CRY_W:20,CRY_CUT_M:2.4,CRY_Z:Object.freeze([.65,1.35]), // kristályüregek: képméret, változat színenként, szélesség (sprite-képpont) és szórása; CRY_CUT_M: ilyen közel haladó járat átfúrta (a fénye kialszik)
   GLOW_MAX:48,CRY_R:9,EMB_R:7,  // kristály-fények: legfeljebb ennyi, sugár (sprite-képpontban)
   HOLE_A:.85,GLOW_A:.5,GLOW_R:1.4,PULSE:.25,PULSE_MS:900,// a sötétség kivágása, a derengés erőssége / mérete, lüktetés
   TURF_W:96,TURF_UP:6,TURF_DN:12,TURF_ROOTS:9,// fűszegély: csík szélessége, fű fölfelé, gyökér lefelé (sprite-képpont), gyökerek száma

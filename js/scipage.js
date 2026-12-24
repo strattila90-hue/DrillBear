@@ -16,7 +16,7 @@ const SCI={pg:0,hh:0,
  // ---------- sablon (js/drillui.js dock) ----------
  probe(){return`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`},
  // a fül a játéktér jobb szélén, közvetlenül a műszerfal fölött; a pultból nem vesz el helyet
- tab(){const st=$i('stage');if(!st||!st.appendChild)return null;let b=$i('sciTb');const on=SCI.has()&&!!$i('sciP')&&!(W.CIN&&CIN.on);if(!b){if(!on||!(W.HUDB>0))return null;/* új játéktér: a pult ismert magassága azonnal érvényes, a fül egy képkockára sem kerül a pultra */if(st._hb===undefined&&st.style&&st.style.setProperty){st._hb=W.HUDB;st.style.setProperty('--hb',W.HUDB+'px')}b=document.createElement('button');b.id='sciTb';b.type='button';b.className='du-ctl sciTb';b.innerHTML='<i class="sciTa" aria-hidden="true"></i><span class="icn" id="sciTi">{i:micro}</span>';
+ tab(){const st=$i('stage');if(!st||!st.appendChild)return null;let b=$i('sciTb');const on=SCI.has()&&!!$i('sciP')&&!(W.CIN&&CIN.on);if(!b){if(!on||!(W.HUDB>0))return null;/* új játéktér: a pult ismert magassága azonnal érvényes, a fül egy képkockára sem kerül a pultra */if(st._hb===undefined&&st.style&&st.style.setProperty){st._hb=W.HUDB;st.style.setProperty('--hb',W.HUDB+'px')}b=document.createElement('button');b.id='sciTb';b.type='button';b.className='du-ctl sciTb';b.innerHTML='<span class="sciAr" id="sciTi" aria-hidden="true">'+D.ART.micro+'</span>';
    b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();SCI.go()});st.appendChild(b);b._new=1}const d=on?'':'none';if(b.style.display!==d||b._new===1){b.style.display=d;b._new=2;/* a kártyák a fül mellett keskenyebbek (hud.css) */const B=document.body;if(B&&B.classList)B.classList.toggle('sciOn',on)}return on?b:null},
  page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0,m=SCI.map();
   return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${m?SMAP.tile():''}<div class="sciD">`
@@ -31,7 +31,7 @@ const SCI={pg:0,hh:0,
   if(P.style)P.style.minHeight=(SCI.hh||D.H0)+'px';
   const A=row.querySelectorAll('.cMov,.hbSide');for(let i=0;i<A.length;i++){const s=A[i].style;if(!s||!s.setProperty)continue;if(on)s.setProperty('display','none','important');else s.removeProperty('display')}
   P.hidden=!on;if(P.classList)P.classList.toggle('in',!!(on&&anim));
-  const b=$i('sciTb');const ic=$i('sciTi');if(ic&&ic._sci!==on){ic._sci=on;ic.textContent=on?'{i:drill}':'{i:micro}'}
+  const b=$i('sciTb');const ic=$i('sciTi');if(ic&&ic._sci!==on){ic._sci=on;ic.innerHTML=on?D.ART.drill:D.ART.micro}
   if(b&&b.setAttribute){b.setAttribute('aria-label',on?L('Vissza a vezérléshez','Back to the controls'):L('Tudományos oldal: szeizmográf, mintamonitor, szonda','Science page: seismograph, sample monitor, probe'));b.setAttribute('aria-pressed',String(on));if(b.classList)b.classList.toggle('on',on)}
   ta=tb=tm=0},
  // húzás értelmezése: dx, dy (px); eredmény: −1 előre, 1 vissza, 0 nem lapozás

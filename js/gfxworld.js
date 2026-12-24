@@ -115,7 +115,7 @@ const GW={
  // v7.09: a látható ásványzsebek (js/orebind.js ORB.vis – előre lefoglalt tömbök) a sprite-készletre; foglalás nélkül
  pockets(Wd,Hd,top,hd){const p=GW.pP,O=W.ORB;let u=0;
   if(O&&p.length&&!hd&&O.pixi(GW.P,GW.app)){/* Dioráma módban a kőtömbös rétegek (HROCK) fölé a Canvas2D rajzolja */const ppm=GW.ppm,ox=GW.ox,oy=GW.oy,n=O.vis((0-ox)/ppm,(Wd-ox)/ppm,(top-oy)/ppm,(Hd-oy)/ppm,ppm/(GW.s||1)),T=O.ptex;
-   for(let q=0;q<n&&u<p.length;q++){const v=p[u++],t=T[O.VO[q]];if(v.texture!==t)v.texture=t;v.visible=true;v.x=ox+O.VX[q]*ppm;v.y=oy+O.VD[q]*ppm;v.rotation=O.VA[q];
+   for(let q=0;q<n&&u<p.length;q++){const v=p[u++],t=T[O.VO[q]*4+O.VT[q]];if(v.texture!==t)v.texture=t;v.visible=true;v.x=ox+O.VX[q]*ppm;v.y=oy+O.VD[q]*ppm;v.rotation=O.VA[q];
     /* v7.20: forgatott, enyhén nyújtott darab; minden második tükrözve (a scale közvetlenül: a width/height a régi előjelet vinné tovább) */v.scale.set(O.VW[q]*ppm/(t.orig.width||1),O.VF[q]*O.VH[q]*ppm/(t.orig.height||1))}}
   GW.n.pock=u;for(let i=u;i<p.length;i++)if(p[i].visible)p[i].visible=false},
  veins(LY,Wd,Hd,top){const V=W.VEINS,K=W.PHYSDATA;let nv=0;for(let k=0;k<3;k++){GW.vC[k].visible=false;const p=GW.vP[k];for(let i=0;i<p.length;i++)p[i].visible=false}

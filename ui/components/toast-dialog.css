@@ -44,7 +44,8 @@ html.dsk #toast,html.dsk #natDlg{zoom:var(--uis,1)}
    A kisfilm (body.cin) és a szerelde (body.rgOn) továbbra is elrejti: ott nincs display-felülírás. A szelektor (2,1,2) minden más
    #toast-szabálynál erősebb (a fájlban – a Dioráma-rész alatt is – és a js/drillui.js befűzött szabályánál is), ezért itt, a Dioráma-rész előtt áll. ---- */
 html:root body #toast#toast{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;flex:0 0 20px;height:20px!important;min-height:0;width:auto!important;max-width:none!important;max-height:20px!important;margin:0!important;box-sizing:border-box;padding:0 10px!important;font-size:12px!important;line-height:20px!important;font-weight:700;text-align:center;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important;color:transparent!important;background:#140f09!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;transition:background-color .2s,color .2s;z-index:400!important;pointer-events:none!important}
-html:root body #toast#toast.tshow{color:#1b1208!important;background:#f6c453!important}
+/* üzenetnél szegecselt rézlemez (ui/tokens.css --plate-note), sötét, vésett szöveg */
+html:root body #toast#toast.tshow{color:#1b1208!important;background:var(--plate-note)!important;text-shadow:0 1px 0 rgba(255,236,196,.55)!important}
 /* v7.38: a sornál hosszabb üzenet (pl. németül) végiggördül, nem vágódik le – js/feel.js run() */
 html:root body #toast#toast.tshow.tlong{text-overflow:clip!important;text-align:left;animation:tsRun var(--tt,5s) linear both}
 @keyframes tsRun{0%,22%{text-indent:0}82%,100%{text-indent:var(--td,0)}}

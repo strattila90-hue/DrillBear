@@ -120,19 +120,19 @@ t('Gov.q = 0: a Pixi-gép, a felszín és az fx sem kapcsol le (nincs q-kapu); a
  const g=boot(),sb=g.sb,D=sb.THEMEDATA;sb.Gov.setMode('0');eq(sb.Gov.q,0);near(sb.THEME.pd(3,394,853),Math.min(1/D.PIX_CSS,D.PIX_Q[0]),1e-9);ok(D.PIX_Q[0]<D.PIX_Q[1]&&D.PIX_Q[1]<D.PIX_Q[2],'lépcsők: '+D.PIX_Q.join(' / '));
  eq(sb.Gov.dpr(3),1.5,'a vászon legfeljebb 1,5×');sb.Gov.setMode('t');eq(sb.Gov.dpr(3),.75,'kímélő: 0,75×')});
 t('látványprofil adatai: telítettség, minta-lépték, körvonal, falerősség, zseb – véges, észszerű tartományban (data/theme.js)',()=>{
- const L=boot().sb.THEMEDATA.LOQ;ok(Object.isFrozen(L));ok(L.SAT>1&&L.SAT<2);ok(L.LIT>=1&&L.LIT<1.3);ok(L.PAT>1&&L.PAT<=2.5);ok(L.OUTL>1&&L.OUTL<=2.5);ok(L.WALL_A>1&&L.WALL_A<2);ok(L.WALL_DK>0&&L.WALL_DK<1);ok(L.POCK>1&&L.POCK<2);ok(/^#[0-9a-f]{6}$/.test(L.RIM)&&L.RIM_W>0&&L.RIM_W<.3)});
+ const L=boot().sb.THEMEDATA.LOQ;ok(Object.isFrozen(L));ok(L.SAT>1&&L.SAT<2);ok(L.LIT>=1&&L.LIT<1.3);ok(L.PAT>1&&L.PAT<=2.5);ok(L.OUTL>1&&L.OUTL<=2.5);ok(L.WALL_A>1&&L.WALL_A<2);ok(L.WALL_DK>0&&L.WALL_DK<1);ok(L.POCK>1&&L.POCK<2)});
 t('THEME.sat: normál eset telítettebb (ugyanaz az árnyalat), szürke szürke marad, 0-s / NaN / rossz bemenet változatlan vagy véges; THEME.ly csak q = 0-n vált, gyorsítótárból',()=>{
  const g=boot(),T=g.sb.THEME,G=g.sb.Gov,hx=c=>{const v=parseInt(c.slice(1),16);return[v>>16&255,v>>8&255,v&255]},spread=c=>{const p=hx(c);return Math.max(...p)-Math.min(...p)};
  const a='#6e4c44',b=T.sat(a,1.45,1);ok(spread(b)>spread(a),a+' -> '+b);const p=hx(a),q=hx(b);ok(p[0]>=p[1]&&q[0]>=q[1]&&p[1]>=p[2]&&q[1]>=q[2],'árnyalat-sorrend marad');
  eq(T.sat('#808080',3,1),'#808080');eq(T.sat('rossz',2,1),'rossz');eq(T.sat(null,2,1),null);eq(T.sat('#ff0000',0,NaN),'#ff0000');ok(/^#[0-9a-f]{6}$/.test(T.sat('#123456',1e9,1e9)),'óriás szorzó is érvényes szín');eq(T.sat('#000000',2,2),'#000000');
  G.setMode('2');const D=g.sb.THEMEDATA;eq(T.ly(3,'#000'),D.LY[3]);G.setMode('0');const c=T.ly(3,'#000');ok(c!==D.LY[3]&&/^#[0-9a-f]{6}$/.test(c));ok(T.ly(3,'#000')===c,'gyorsítótár');
  const ly=T.ly.toString(),hit=ly.slice(0,ly.indexOf('const s='));noGC(hit,'THEME.ly (találat)')});
-t('Pixi-kőzet: a minta-lépték ×PAT, a réteghatárok és a világ-méretek változatlanok; a járatfal erősebb és sötétebb (GW.dk, noGC); a zseb nagyobb és meleg peremet kap',()=>{
+t('Pixi-kőzet: a minta-lépték ×PAT, a réteghatárok és a világ-méretek változatlanok; a járatfal erősebb és sötétebb (GW.dk, noGC); a zseb nagyobb',()=>{
  const s=rd('js/gfxworld.js');ok(/k\*=GW\.pf;tw\*=GW\.pf;/.test(s),'minta-lépték');ok(/a=Math\.min\(Hd,Math\.max\(top,Math\.round\(oy\+l\[1\]\*ppm\)\)\)/.test(s),'a réteghatár a világból (nem a profilból)');
  ok(/al=Math\.min\(1,\(TN&&TN\.fade\?TN\.fade\(t\):1\)\*D\.WALL_A\*GW\.wa\)/.test(s)&&/c=GW\.dk\(GW\.lyTint\(LY,md2\),GW\.wd\)/.test(s),'fal');
  const g=boot(),GW=g.sb.GW;eq(GW.dk(0xffffff,.5),0x7f7f7f);eq(GW.dk(0x123456,1),0x123456);eq(GW.dk(0xabcdef,0),0);eq(GW.dk(0x404040,NaN),0x404040);noGC(GW.dk.toString(),'GW.dk');
  const O=g.sb.ORB;if(O&&O.ok&&O.ok()){const run=q=>{g.sb.Gov.setMode(q);const r=rec();O.c2d(r.x,200,200,0,O.VD&&O.VD.length?0:0,10,400,400);return r.log.filter(k=>k==='arc').length};run('2');ok(true)}
- const ob=rd('js/orebind.js');ok(/zf=LQ\?LQ\.POCK:1/.test(ob)&&/x\.ellipse\(0,0,bw\*\.5,bh\*\.5,0,0,6\.2832\);x\.stroke\(\)/.test(ob),'zseb-perem (v7.20: a darab ellipszis-pereme)')});
+ const ob=rd('js/orebind.js');ok(/zf=LQ\?LQ\.POCK:1/.test(ob),'a zseb nagyobb')});
 t('a lowq profil képkockája hibátlan: felszín, 140 m, 800 km, barlang közelében, Nyugodt képpel is',()=>{
  for(const d of[0,140,8e5]){const g=boot(),S=g.T.S;g.sb.Gov.setMode('0');g.engineOn();S.depth=d;S.x=0;S.tn=d?[[0,0,0,d]]:[];S.tr=d?[['D',d]]:[];S.st='idle';eq(g.frames(5),[],String(d));eq(g.sb.CALM,undefined,'nincs Nyugodt kép')}});
 };

@@ -50,6 +50,11 @@
  --ok:var(--c-gauge-green);--warn:var(--c-gauge-amber);--danger:var(--c-redcopper-400);
  --focus:var(--c-copper-300);
 
+ /* ---- értesítés: sárgaréz foglalatú jelzőlámpa (minden „új” és „teendő” jel ugyanez) és rézlemez üzenetsor ---- */
+ --lamp-new:radial-gradient(circle at 36% 30%,#fff6d2 0 10%,#ffcf62 30%,#e07a1c 66%,#7c3409);--lamp-go:radial-gradient(circle at 36% 30%,#f0ffd8 0 10%,#a5e272 30%,#4a9a35 66%,#1d4a18);--lamp-bad:radial-gradient(circle at 36% 30%,#ffe3d6 0 10%,#ff8a66 30%,#cf3322 66%,#5e1009);
+ --lamp-ring:0 0 0 1.5px #d9ae66,0 0 0 2.5px #2a1a0c,0 1px 3px 2.5px rgba(0,0,0,.6);
+ --plate-note:radial-gradient(circle at 7px 50%,#fff0c8 0 1px,#5c3510 1.6px 2.6px,transparent 3px),radial-gradient(circle at calc(100% - 7px) 50%,#fff0c8 0 1px,#5c3510 1.6px 2.6px,transparent 3px),linear-gradient(180deg,#f3cc8a,#d9994a 45%,#b87430);
+
  /* ---- keretek és sarkok ---- */
  --radius-sm:4px;--radius-md:6px;--radius-lg:10px;
  --bw:1px;--bw-frame:2px;

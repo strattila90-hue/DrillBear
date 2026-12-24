@@ -590,7 +590,9 @@ html.dsk #v:not(.dr){padding-bottom:12px}
 :root[data-theme="hd2d"] #cv{image-rendering:crisp-edges;image-rendering:pixelated}
 /* műszerfal-dokk */
 :root[data-theme="hd2d"] .dock{background-color:rgba(22,16,10,.95);border-top:2px solid var(--hd-brass-d);box-shadow:inset 0 1px 0 rgba(244,217,146,.18)}
-#anPill{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translate(-50%,-6px);z-index:58;max-width:min(88vw,360px);padding:6px 12px;border-radius:14px;background:#10262b;color:#bff3ff;border:1px solid #3fb7c9;font:700 12px var(--hd-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#anPill{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 92px);transform:translate(-50%,-6px);z-index:58;max-width:min(88vw,360px);padding:7px 14px 7px 30px;border-radius:6px;background:radial-gradient(circle at 15px 50%,#fff6d2 0 1px,#ffcf62 2px,#e07a1c 4px,#7c3409 5px,#d9ae66 5.5px 6.5px,#2a1a0c 7px 7.5px,transparent 8px),linear-gradient(180deg,#33271a,#1b130c);color:#f6e2b8;border:1.5px solid #a87a40;font:700 13px var(--hd-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:inset 0 1px 0 rgba(255,232,190,.28),0 3px 10px rgba(0,0,0,.6)}
+/* a többi fülön a felső üzenetsor szól ugyanerről – ott nem takar */
+body:not(:has(#stage)) #anPill{display:none}
 #anPill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media(prefers-reduced-motion:reduce){#anPill{transition:none}}
 @keyframes hbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}

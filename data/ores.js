@@ -53,7 +53,7 @@ const POCKET=Object.freeze({
  VIS_MAX:64,         // egyszerre legfeljebb ennyi látható zseb (sprite-készlet mérete)
  GLOW_K:1.8,         // v7.10: fényudvar a sötétség fölött – átmérője a zseb képének ennyiszerese, legalább GLOW_MIN_PX
  GLOW_MIN_PX:26,
- GLOW_A:.5,          // a fényudvar erőssége kis (távoli) zsebnél; a kép méretével GLOW_FULL_PX és GLOW_NONE_PX között GLOW_FLOOR-ig halványul
+  GLOW_A:.34,         // a fényudvar erőssége kis (távoli) zsebnél; a kép méretével GLOW_FULL_PX és GLOW_NONE_PX között GLOW_FLOOR-ig halványul
  GLOW_FULL_PX:30,
  GLOW_NONE_PX:90,
  GLOW_FLOOR:.25,
@@ -81,24 +81,31 @@ const POCKET=Object.freeze({
  SC_N:Object.freeze([2,4]), SC_L_M:Object.freeze([2,4]), SC_GAP_M:Object.freeze([.6,1]), SC_T_M:Object.freeze([.35,.65]), SC_SKEW_DEG:8, SC_KINK_DEG:6, SC_FLAT_DEG:10,
  NE_N:Object.freeze([3,5]), NE_R_M:1.5, NE_L_M:Object.freeze([.6,1.2]), NE_T_M:Object.freeze([.9,1.6]),
  EXT_M:11,           // egy zsebszakasz kép-széle legfeljebb ennyire a horgonytól (a keresési ráhagyás), m – teszt ellenőrzi
- /* A6 gyűjtés: egy zsebszakasz kibányászott, ha a fúrás szakasza CUT_M + CUT_TK·vastagság távolságon belül halad: CUT_M a rajzolt
-    járat falperemének távolsága a tengelytől = (GWDATA.TUN_HALF 22 + WALL_W 7 képpont) / 10 képpont/m; CUT_TK = √2/2 (a szakasz
-    képének sarka). Így a megmaradó szakasz képe sosem lóg a járatba. */
+ /* gyűjtés: a szakasz SUB részre oszlik; egy rész kibányászott, ha a teljes keresztmetszete a járatba esik: mindkét vége CUT_M − CUT_IN·vastagság
+    távolságon belül van a fúrás tengelyétől, és a fúrófej túlhaladt rajta. CUT_M a rajzolt járat falpereme = (GWDATA.TUN_HALF 22 + WALL_W 7 képpont) /
+    10 képpont/m. CUT_TK: a lemezkar láncánál (js/blade.js) elég, ha a lánc a rész képét eléri. TAKE_K: a falban maradó rész miatt a kifúrt
+    rész ennyiszeres tömeget ad – az átlagos ásványbevétel ugyanannyi, mint amikor a járat érintette szakasz egészben került a raktérbe. */
+ SUB:3,
  CUT_M:2.9,
+ CUT_IN:.45,
  CUT_TK:.7072,
- /* rajz: a szakasz egymásba érő képek lánca (a kép kerek tárgy – nem nyújtjuk el): darabszám felfelé kerekítve L / (PC_STEP·t), legfeljebb PC_MAX,
-    egy darab hossza L/k + t (átfedés). Egyszerre legfeljebb PIECE_MAX darab (sprite-készlet). */
- PC_STEP:1.1, PC_MAX:6, PIECE_MAX:1024,
- PC_MIN_PX:6,        // kis méretnél (távoli nézet) egy darab legalább ennyi képpont a képernyőn: kevesebb darab, ugyanaz a csík
+ BACK_M:1.5,
+ TAKE_K:1.75,
+ TELL_MS:900,        // ennyi szünet után jön az átfúrt ásvány összesített üzenete
+ /* rajz: szakaszonként egy beágyazott darab (VEIN atlasz): hossz L + DR_L·t, magasság DR_H·t, a kép oldalaránya DR_ASP között; DR_SP eséllyel szórt
+    szemcsefolt mellette. DR_PAD_M: a kép ennyivel lóghat túl a szakasz befoglalóján. Egyszerre legfeljebb PIECE_MAX darab (sprite-készlet). */
+ DR_L:1.2, DR_H:2.4, DR_ASP:Object.freeze([1.35,2.5]), DR_SP:.45, DR_PAD_M:4, PIECE_MAX:1024,
  CACHE:1024          // a zsebcellák gyorsítótára (kétutas, előre lefoglalt), cella
 });
+/* a kőzetbe ágyazott darabok atlasza (tools/ores_vein.py): atlaszonként 8 ásvány (sor), 4 változat (oszlop): 0–1 összefüggő, 2 töredezett, 3 szórt szemcsék */
+const VEIN=Object.freeze({ATLAS:Object.freeze(['assets/ores/vein_upper.webp','assets/ores/vein_mid.webp','assets/ores/vein_deep.webp']),W:256,H:128,N:4});
 /* v7.20: az alakfajta ásvány szerint (tulajdonos döntése): v = telér (repedés), b = réteges (karmolás), n = fészek / gumó.
    SHAPE_W[osztály] = [repedés, karmolás, fészek] súlyok. */
 const SHAPE_W=Object.freeze({v:Object.freeze([.7,.15,.15]),b:Object.freeze([.15,.7,.15]),n:Object.freeze([.15,.15,.7])});
 const SHAPE_OF=Object.freeze({quartz:'v',calcite:'v',limonite:'n',gypsum:'b',halite:'b',gibbsite:'n',pyrite:'v',galena:'v',chalcopyrite:'v',
  fluorite:'v',copper:'v',silver:'v',gold:'v',amethyst:'n',garnet:'n',kyanite:'b',olivine:'n',corundum:'n',diamond:'n',ringwoodite:'b',
  bridgmanite:'b',platinum:'n',iridium:'n',osmium:'n'});
-const ORESDATA={ATLAS,ORES,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
+const ORESDATA={ATLAS,VEIN,ORES,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
  /* az új ásványok képlete, sűrűsége (t/m³) és felhasználása a raktár és a rétegnapló MI-táblájához (index.html) */
  MI:Object.freeze({'Kvarc':['SiO₂',2.65,'optika, elektronika (rezgőkvarc)'],'Kalcit':['CaCO₃',2.71,'optika, mész, töltőanyag'],
   'Limonit':['FeO(OH)·nH₂O',3.6,'vasérc, okker festékföld'],'Gipsz':['CaSO₄·2H₂O',2.32,'gipszkarton, vakolat'],'Bauxit (gibbsit)':['Al(OH)₃',2.34,'alumínium'],

@@ -55,29 +55,30 @@ t('az átlagos sűrűség és bevétel a régi mezővel egyezik (±5%, 3 mag, 1�
  ok(Math.abs(rn/3-1)<.03&&Math.abs(rv/3-1)<.03,'átlag: db '+(rn/3).toFixed(3)+', érték '+(rv/3).toFixed(3));
  for(const [J0,J1] of [[60,120],[200,330]]){const [a,b]=cmp(9,J0,J1);ok(Math.abs(a-1)<.08&&Math.abs(b-1)<.08,J0*18+'–'+J1*18+' m: db '+a.toFixed(3)+', érték '+b.toFixed(3))}});
 
-t('A6 gyűjtés: a falperemig érő szakaszok tűnnek el, a többi megmarad; a raktérbe a kibányászott rész tömege kerül; a szomszédos rácsvonalon (4,5 m) elhaladva sem marad a járatba lógó kép',()=>{
- const g=boot({seed:5}),sb=g.sb,S=g.T.S,ORB=sb.ORB,PK=sb.PK,P=sb.ORESDATA.POCKET,gc=sb.GRIDDATA.CELL_M,s=ORB.seed();S.cg={};S.cq={};let tested=0,part=0;
- for(let i=0;i<40&&tested<25;i++)for(let j=2;j<30&&tested<25;j++){const n=PK.cell(i,j,s);for(let p=0;p<n&&tested<25;p++){const c=PK.cs,q=c*PK.MP+p,id=PK.PI[q],x=PK.PX[q],d=PK.PD[q],kg=PK.PKG[q],nm=PK.NAME[PK.PO[q]];
-  if(ORB.mask(id))continue;
-  // függőleges fúrás a szomszédos rácsvonalon (x + 4,5 m), a horgony szintjén át
-  const xs=x+gc,before=S.cg[nm]||0,got=ORB.drill(xs,d-6,xs,d+6);PK.cell(i,j,s);const mk=ORB.mask(id);let fr=0;
-  for(let k=0;k<PK.PN[q];k++){const e=q*PK.SM+k,[a,b,c2,d2]=segEnds(PK,e),dist=PK.dss(a,b,c2,d2,xs,d-6,xs,d+6),lim=P.CUT_M+PK.ST[e]*P.CUT_TK;
-   if(mk&(1<<k)){ok(dist<=lim+1e-9,'csak a falperemig');fr+=PK.SW[e]}else ok(dist>lim,'a megmaradt szakasz képe nem lóg a járatba ('+dist.toFixed(2)+' ≤ '+lim.toFixed(2)+')')}
-  if(mk&&mk!==(1<<PK.PN[q])-1)part++;
-  // a raktérbe a kibányászott rész (más zseb is lehetett a sávban: legalább ennyi)
-  if(mk)ok((S.cg[nm]||0)-before>=kg*fr-1e-9&&got>=kg*fr-1e-9,'tömeg a részarány szerint');tested++}}
- ok(tested>=20,'vizsgált zsebek: '+tested);ok(part>0,'részleges gyűjtés is előfordul: '+part)});
+// egy harmad (sub-rész) két vége a világban
+const subEnds=(PK,e,z)=>{const l=2*PK.SH[e]/3,f0=z*l-PK.SH[e],f1=f0+l;return[PK.SX[e]+PK.SU[e]*f0,PK.SD[e]+PK.SV[e]*f0,PK.SX[e]+PK.SU[e]*f1,PK.SD[e]+PK.SV[e]*f1]};
+t('átfúrás: csak az a rész kerül a raktérbe, amely teljes keresztmetszetével a járatba esik; a kilógó rész a falban marad, és később kifúrható; a tömeg a részarány szerint',()=>{
+ const g=boot({seed:5}),sb=g.sb,S=g.T.S,ORB=sb.ORB,PK=sb.PK,P=sb.ORESDATA.POCKET,s=ORB.seed();eq(P.SUB,3);ok(P.SEG_MAX*P.SUB<=30,'a maszk elfér egy egészben');S.cg={};S.cq={};let tested=0,part=0,again=0;
+ for(let i=0;i<40&&tested<25;i++)for(let j=2;j<30&&tested<25;j++){const n=PK.cell(i,j,s);for(let p=0;p<n&&tested<25;p++){PK.cell(i,j,s);const c=PK.cs,q=c*PK.MP+p,id=PK.PI[q],x=PK.PX[q],d=PK.PD[q],kg=PK.PKG[q],nm=PK.NAME[PK.PO[q]],b4=q*4,d0=PK.PB[b4+2]-4,d1=PK.PB[b4+3]+4;
+  if(ORB.mask(id))continue;S.cg={};const got=ORB.drill(x,d0,x,d1);PK.cell(i,j,s);const mk=ORB.mask(id);let fr=0;
+  for(let k=0;k<PK.PN[q];k++){const e=q*PK.SM+k;for(let z=0;z<3;z++){const [a,b,c2,d2]=subEnds(PK,e,z),dist=Math.max(Math.abs(a-x),Math.abs(c2-x)),lim=P.CUT_M-PK.ST[e]*P.CUT_IN;
+   if(mk&(1<<(k*3+z))){ok(dist<=lim+1e-9,'a kibányászott rész a járatban van');fr+=PK.SW[e]/3}else ok(dist>lim-1e-9,'a járatba eső rész nem marad bent')}}
+  const full=2**(PK.PN[q]*3)-1;if(mk)ok((S.cg[nm]||0)>=Math.min(kg*fr*P.TAKE_K,1)-1e-9);if(mk&&mk!==full){part++;S.cg={};const x2=PK.PB[b4+1];if(ORB.drill(x2,d0,x2,d1)>0&&ORB.mask(id)!==mk)again++}
+  ok(got>=0);tested++}}
+ ok(tested>=20,'vizsgált zsebek: '+tested);ok(part>5,'részleges átfúrás: '+part);ok(again>0,'a maradék később kifúrható: '+again)});
 
-t('A6 elfogadás: véletlen és íves útvonalon fúrva nincs olyan meg nem bányászott szakasz, amelynek képe a rajzolt járatba (S.tn) vagy a falperembe ér',()=>{
- const g=boot(),sb=g.sb,S=g.T.S,PK=sb.PK,P=sb.ORESDATA.POCKET,ORB=sb.ORB;const UP={d:7,h:3,f:3,t:2,c:2,g:2};for(const k in UP)S.u[k]=UP[k];S.hf=S.u.f;g.engineOn();
- S.fuel=1e9;S.sbx=1;S.set.cut=0;S.set.arc=1;S.set.abk=1;S.hp=100;S.x=0;S.depth=0;S.st='idle';
- const run=(dir,f)=>{sb.go(dir);for(let i=0;i<f;i++){g.frames(1,33.3);S.cg={};S.fuel=1e9;S.hp=100}};
- for(const [d,f] of [['D',110],['L',140],['D',40],['R',140],['D',40],['L',60],['R',60]])run(d,f);
- const TN=S.tn.filter(Boolean),s=ORB.seed();ok(TN.length>10,'járat: '+TN.length);let x0=1e9,x1=-1e9,d0=1e9,d1=-1e9;for(const t of TN){x0=Math.min(x0,t[0],t[2]);x1=Math.max(x1,t[0],t[2]);d0=Math.min(d0,t[1],t[3]);d1=Math.max(d1,t[1],t[3])}
- let near0=0,mined=0,bad=0;for(let i=Math.floor((x0-20)/18);i<=(x1+20)/18;i++)for(let j=Math.floor(Math.max(0,d0-20)/18);j<=(d1+20)/18;j++){const n=PK.cell(i,j,s),c=PK.cs;
-  for(let p=0;p<n;p++){const q=c*PK.MP+p,mk=ORB.mask(PK.PI[q]);for(let k=0;k<PK.PN[q];k++){const e=q*PK.SM+k,[a,b,c2,d2]=segEnds(PK,e),lim=P.CUT_M+PK.ST[e]*P.CUT_TK;
-   let dm=1e9;for(const t of TN)dm=Math.min(dm,PK.dss(a,b,c2,d2,t[0],t[1],t[2],t[3]));if(dm<=lim){near0++;if(mk&(1<<k))mined++;else bad++}}}}
- ok(near0>5,'a járat elért szakaszai: '+near0);eq(bad,0,'járatba lógó, meg nem bányászott szakasz');eq(mined,near0)});
+t('átfúrás: a fúrófej előtti rész a helyén marad, amíg a fej el nem éri; rövid lépésekben ugyanaz a rész kerül ki, mint egyben; a járatfúrás nem üríti a sütött darabokat',()=>{
+ const mk=()=>{const g=boot({seed:5});g.T.S.cg={};g.sb.ORB.sync();return g},A=mk(),B=mk(),PK=A.sb.PK,s=A.sb.ORB.seed();let n=0,x=0,d=0,q=0,id=0,id2=0;
+ for(let i=0;i<60&&!id;i++)for(let j=3;j<20&&!id;j++){n=PK.cell(i,j,s);if(n){q=PK.cs*PK.MP;x=PK.PX[q];d=PK.PD[q];id=PK.PI[q]}}ok(id);const d0=PK.PB[q*4+2]-3,d1=PK.PB[q*4+3]+3;
+ eq(A.sb.ORB.drill(x,d0-2,x,d0),0,'a fej még fölötte');eq(A.sb.ORB.mask(id),0);const v=A.sb.ORB.mver;A.sb.ORB.drill(x,d0,x,d1);ok(A.sb.ORB.mask(id)>0);eq(A.sb.ORB.mver,v,'nincs teljes újrasütés');
+ for(let y=d0;y<d1-1e-9;y+=.05)B.sb.ORB.drill(x,y,x,Math.min(d1,y+.05));eq(B.sb.ORB.mask(id),A.sb.ORB.mask(id),'lépésköz-független')});
+
+t('átfúrás bevétele: a kifúrt érték átlagosan ugyanannyi, mint a régi szabállyal (érintett szakasz egészben), ±12%',()=>{
+ const g=boot({seed:5}),sb=g.sb,PK=sb.PK,P=sb.ORESDATA.POCKET,s=sb.ORB.seed();let a=0,b=0;
+ for(let r=0;r<40;r++){const x=(r-20)*31.5+4.5,D0=300,D1=2200;for(let i=Math.floor((x-14)/18);i<=(x+14)/18;i++)for(let j=Math.floor(D0/18);j<D1/18;j++){const n=PK.cell(i,j,s);for(let p=0;p<n;p++){const q=PK.cs*PK.MP+p,v=PK.PR[PK.PO[q]]*PK.PKG[q];
+  for(let k=0;k<PK.PN[q];k++){const e=q*PK.SM+k,[u0,w0,u1,w1]=segEnds(PK,e);if(PK.dss(u0,w0,u1,w1,x,D0-50,x,D1+50)<=P.CUT_M+PK.ST[e]*P.CUT_TK)a+=v*PK.SW[e];
+   for(let z=0;z<3;z++){const E=subEnds(PK,e,z);if(Math.max(Math.abs(E[0]-x),Math.abs(E[2]-x))<=P.CUT_M-PK.ST[e]*P.CUT_IN)b+=v*PK.SW[e]/3*P.TAKE_K}}}}}
+ ok(a>0&&Math.abs(b/a-1)<.12,'arány '+(b/a).toFixed(3))});
 
 t('A7: barlang levegőjében és lávában nincs zsebhorgony; a kizárás a CAVG állapotát nem érinti; PK.dss: metszés 0, párhuzamos, pont-szakasz, NaN',()=>{
  const g=boot(),sb=g.sb,PK=sb.PK,ORB=sb.ORB,P=sb.ORESDATA.POCKET;ok(PK.excl===ORB.excl,'bekötve');
@@ -91,10 +92,11 @@ t('A7: barlang levegőjében és lávában nincs zsebhorgony; a kizárás a CAVG
  noGC(PK.fill.toString(),'PK.fill');noGC(PK.reg.toString(),'PK.reg');noGC(ORB.scan.toString(),'ORB.scan');
  const src=rd('core/terrain/pockets.js');for(const f of['rn','lerp','refl','snap','free','pick','pick3','put','crack','scratch','nest']){const m=src.match(new RegExp('function '+f+'\\([^)]*\\)\\{[\\s\\S]*?\\n(?=function|const PK)'));ok(m,f);noGC(m[0].replace(/^function \w+/,''),f)}});
 
-t('mentés: S.pk párok (azonosító, maszk) visszatöltve ugyanazt adják; régi formátum -> üres és újrajelölés; a sütött darabok a változás-számlálóból frissülnek',()=>{
+t('mentés: S.pk párok (azonosító, harmad-maszk) visszatöltve ugyanazt adják; a v7.20-as szakasz-maszk átváltódik; a sütött darabok a változás-számlálóból frissülnek',()=>{
  const g=boot({seed:5}),sb=g.sb,S=g.T.S,ORB=sb.ORB;S.tn=[];ORB.ref=null;ORB.sync();ORB.mark(11,3);ORB.mark(12,4);ORB.mark(11,8);eq(S.pk.join(),'11,11,12,4');
- sb.Save.save(S);const g2=boot({store:g.store}),O2=g2.sb.ORB;O2.ref=null;O2.sync();eq(O2.mask(11),11);eq(O2.mask(12),4);eq(O2.mask(13),0);eq(g2.T.S.pkv,2);
- const v=O2.mver;O2.mark(13,1);ok(O2.mver>v);ok(/orbN\(\)\{try\{return W\.ORB\?ORB\.mver\|0:0\}/.test(rd('js/wchunk.js')))});
+ sb.Save.save(S);const g2=boot({store:g.store}),O2=g2.sb.ORB;O2.ref=null;O2.sync();eq(O2.mask(11),11);eq(O2.mask(12),4);eq(O2.mask(13),0);eq(g2.T.S.pkv,3);
+ const S2=g2.T.S;S2.pk=[5,1,6,5,7,255];S2.pkv=2;S2.pkm=1;O2.ref=null;O2.sync();eq(S2.pkv,3);eq(O2.mask(5),7);eq(O2.mask(6),7|7<<6);eq(O2.mask(7),2**24-1);eq(O2.up(0),0);eq(O2.up(NaN),0);
+ const v=O2.mver;O2.mark(13,1);ok(O2.mver>v);O2.mark(14,1,true);eq(O2.mver,v+1,'járatfúrás: csendes');ok(/orbN\(\)\{try\{return W\.ORB\?ORB\.mver\|0:0\}/.test(rd('js/wchunk.js')))});
 
 group('Z119) v7.20 melegedés: nyugalmi 30 fps (R1), hőnapló az akkumulátor hőmérsékletével és hőállapotával (H1), rajzolt képkockák (H2)');
 const restRig=()=>{const g=boot(),sb=g.sb,S=g.T.S,M=sb.MOB;S.st='idle';sb.NET.falling=false;if(sb.ARC)sb.ARC.pl=null;M.inT=0;M.mvT=0;M.rs=false;M.acc=0;M.last=0;M.fr=0;M.frR=0;return{g,sb,S,M}};
