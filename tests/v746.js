@@ -12,8 +12,8 @@ t('sérült mentés: képtelen verziószám nem fagyaszt le, a hibás lánctalp-
  for(const v of[-1e9,2.5,'x',{}]){const o=JSON.parse(JSON.stringify(g.T.S));o.v=v;o.cash=777;g.store.drillup1=JSON.stringify(o);const s=run(g,'S=Save.load(init,sanitizeSave)');eq(s.cash,777,'v='+v)}
  const S=run(g,'S');g.sb.TRK.st();S.trk.m=.5;S.trk.sk=1.5;const o=g.sb.TRK.st();eq(o.m,0);eq(o.sk,0);S.trk.m=0;
  g.sb.QS.html();const k=JSON.stringify(S.qs.d);g.sb.QS.html();eq(JSON.stringify(S.qs.d),k,'ép lista nem készül újra');S.qs.d=[null,{k:'nincs'}];S.qs.w=[{k:1,r:'x'}];const h=g.sb.QS.html();ok(!/NaN|undefined/.test(h));ok(S.qs.d.every(q=>q&&Number.isFinite(q.r)))});
-t('a pálya szélén túl, a mélyben a FEL gomb hazatérés: nem ugrik át a gép több száz métert',()=>{const g=boot(),S=g.T.S;g.engineOn();for(const k in S.u)S.u[k]=8;S.fuel=5e6;S.set.sc=1;S.x=1400;S.depth=200;S.max=200;S.tr=[['D',200],['R',1400]];S.tn=[[0,0,0,200],[0,200,1400,200]];
- g.T.go('U');ok(!g.sb.WIN.seq,'nem csörlőz');let px=S.x,pd=S.depth;for(let i=0;i<120;i++){g.frames(1,16.7);ok(Math.abs(S.x-px)<5&&Math.abs(S.depth-pd)<5,'ugrás '+px+','+pd+' -> '+S.x+','+S.depth);px=S.x;pd=S.depth}});
+t('a pálya szélén túl, a mélyben a FEL gomb hazatérés: nem ugrik át a gép több száz métert',()=>{const g=boot(),S=g.T.S;g.engineOn();for(const k in S.u)S.u[k]=8;S.fuel=5e6;S.set.sc=60;S.x=1400;S.depth=S.max=200;S.tr=[['D',200],['R',1400]];S.tn=[[1400,0,1400,200]];
+ g.T.go('U');ok(!g.sb.WIN.seq,'nem csörlőz a szélen túl');let px=S.x,mv=0;for(let i=0;i<400;i++){g.frames(1,33);const d=Math.abs(S.x-px);mv+=d;ok(d<60,'ugrás '+px+' -> '+S.x);px=S.x}ok(mv>100,'hazafelé tart');ok(Math.abs(S.x)<=1150)});
 t('fizetés: a generátor töltése az utolsó forintig sem visz mínuszba; a legfelső fokozaton nincs hiba',()=>{const g=boot(),S=g.T.S;for(let i=0;i<200;i++){S.cash=(i*7919%1000)/7;S.fuel=0;S.gf=0;run(g,'GEN.fill(1)');ok(S.cash>=0,'pénz '+S.cash)}
  S.cash=1e15;for(const k in S.u)for(let i=0;i<14;i++)run(g,`buy('${k}')`);for(const k in S.u)ok(run(g,`U['${k}'][1][S.u['${k}']]`),k)});
 t('mondat zárójellel, ikonnal vagy időbélyeggel is egészben fordul, mind a 8 nyelven (nem marad benne angol)',()=>{
