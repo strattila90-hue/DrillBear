@@ -104,6 +104,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.50 – szünet és beomlás
+- **Szünet:** szünet gomb a felső sávban. A gép és a hang akkor is megáll, ha a játék a háttérben van vagy más lap van nyitva, és onnan folytatja, ahol abbahagyta. A kihagyott időt nem fúrja le utólag.
+- **Beomlanak a régi járatok:** amelyikben három óra játékidő óta nem jártál, az repedezik, majd durranással, hulló kövekkel és porral beomlik. A gép mellett, zuhanás és hazaút közben soha.
+- **Látszik a földet érés:** megreped a fenék, kövek pattannak fel és felcsap a por.
+- **Simább zuhanás, fúrás és kanyarodás,** és a kőzetbe ágyazódó ásványtelérek.
+
 ## v7.48 – simább fúrás
 - **Simább fúrás a mélyben:** a fúrófej körüli kőzetet nem rajzolja újra elölről minden apró mozdulatnál, csak a megváltozott részt.
 - **Ott folytatod, ahol abbahagytad:** újranyitás után a gép a saját járatában áll, nem keresztben az aknán.

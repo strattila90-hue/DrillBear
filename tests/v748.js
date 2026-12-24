@@ -13,5 +13,5 @@ t('hosszú akna mélyén a vágás mozgása csak a fej körüli darabokat dobja 
  T.upd({x:0,depth:9000,tn},0,8990);W.trim(tn,1);inv.length=0;T.upd({x:0,depth:9000,tn},0,8990.01);W.trim(tn,1);eq(inv.length,0,'képpont alatt');T.upd({x:0,depth:9000,tn},0,8991);W.trim(tn,1);eq(inv.length,1);near(inv[0][1],8990,1e-6);near(inv[0][3],8991,1e-6);
  inv.length=0;T.upd({x:5,depth:9000,tn:[[0,0,0,9000],[0,9000,5,9000]]},3,9000);const t2=[[0,0,0,9000],[0,9000,5,9000]];W.trim(t2,2);eq(inv.length,1);ok(inv[0][1]>8990&&inv[0][3]>=9000&&inv[0][0]<=0&&inv[0][2]>=2.9,'szakaszváltás: '+inv[0]);W.inv=o;
  const M=W.B;M.map.clear();M.map.set(W.key(0,5),mk());M.map.set(W.key(0,400),mk());M.map.set(W.key(9,5),mk());M.map.set(W.key(-1,5),mk());W.freeIn(M,-1,1,0,100);eq([...M.map.keys()].sort((a,b)=>a-b),[W.key(0,400),W.key(9,5)])});
-t('verzió: VER 7.48, drillup-v281',()=>{ok(/VER='7\.48'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v281'"))});
+t('verzió: VER 7.50, drillup-v282',()=>{ok(/VER='7\.50'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v282'"))});
 };
