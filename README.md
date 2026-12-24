@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/poster-en.jpg" alt="DrillBear™ – promo poster" width="560"></p>
 
-<p align="center"><b><a href="https://drillup-seven.vercel.app">▶ Play now</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk">📱 Download APK</a></b></p>
+<p align="center"><b><a href="https://drillbear.vercel.app">▶ Play now</a></b> &nbsp;·&nbsp; <b><a href="https://github.com/strattila90-hue/DrillBear/releases/latest/download/DrillBear.apk">📱 Download APK</a></b></p>
 
 <p align="center">
 
@@ -29,7 +29,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational · **Platforms:** web (PWA), Android, iOS
 
-<p align="center"><a href="https://drillup-seven.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillup-seven.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (49 s, with sound)</a></p>
+<p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (49 s, with sound)</a></p>
 
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
