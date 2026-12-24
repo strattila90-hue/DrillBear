@@ -32,6 +32,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.49 – shield thermal view
+- **Shield thermal view:** the top bar shows a small machine split into five parts. Tap it for a scanning cross-section with the four shield layers, the heat load and heat limit of every part, and the load on the structure.
+- **Automatic brake on the panel:** the AUTO button sits right above the brake lever; red means it is off.
+- **Worn-out drill bit:** at 100% wear you have 10 seconds to shut down the engine, otherwise the machine explodes.
+
 ## What's new in v7.48 – smoother drilling
 - **Smoother drilling deep down:** the rock around the drill is no longer redrawn from scratch on every tiny movement, only the part that changed.
 - **Continue where you stopped:** after reopening the game the machine rests along its own tunnel instead of lying across the shaft.

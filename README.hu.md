@@ -104,6 +104,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.49 – pajzs-hőkamera
+- **Pajzs-hőkamera:** a felső sávban egy kis, öt elemre bontott gép látszik. Koppintásra letapogatott keresztmetszet nyílik a négy pajzsréteggel, elemenként a hőterheléssel és a hőtűréssel, és a szerkezet terhelésével.
+- **Fékautomata a pulton:** az AUTO gomb közvetlenül a fékkar fölött van; pirosan ki van kapcsolva.
+- **Elkopott fúrófej:** 100%-os kopásnál 10 másodperced van leállítani a motort, különben a gép felrobban.
+
 ## v7.48 – simább fúrás
 - **Simább fúrás a mélyben:** a fúrófej körüli kőzetet nem rajzolja újra elölről minden apró mozdulatnál, csak a megváltozott részt.
 - **Ott folytatod, ahol abbahagytad:** újranyitás után a gép a saját járatában áll, nem keresztben az aknán.

@@ -523,7 +523,7 @@ t('anyagsorok: érték szerint rendezve, a kirakodott anyag eltűnik a listábó
 t('vízszintes zsákutca: a már kifúrt járatban visszafelé a gép kitolat (nem fordul), és nem kezd forgókamrát',()=>{const g=sn(),T=g.T,S=T.S,C=g.sb.CH;S.set.snap=0;T.go('R');g.frames(60,30);const x1=S.x,y0=rvx(g,'yaw'),n0=C.list().length;T.go('L');let mx=0;for(let i=0;i<10;i++){g.frames(1,30);mx=Math.max(mx,Math.abs(rvx(g,'yaw')-y0))}ok(mx<.01,'tájolás változott '+mx);ok(S.x<x1-.3,'visszafelé halad');ok(C.act!==1&&C.list().length===n0,'nincs kamra')});
 
 group('Z9) Menü és Raktár-lap: görgethető beállítások, nincs takaró kártya');
-t('a beállítások-menü minden vezérlője megvan a csoportosított változatban is',()=>{const g=boot({menu:true}),M=g.sb.MNU,raw=require('vm').runInContext('setBody()',g.sb),h=M.set(raw);ok(h.includes('class="msc"')&&h.includes('mhd'));for(const k of['S.set.vol','S.set.sc','S.set.auto','S.set.abk','S.set.fcl','S.set.tnl','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.hap','DIAG.show','S.set.dbg','Gov.setMode','expSave','impSave'])ok(h.includes(k),'hiányzik: '+k);ok(!h.includes('S.set.rl')&&!h.includes('CALM')&&!/Élethű|Nyugodt kép/.test(h),'v7.25.2: nincs Élethű effektek és Nyugodt kép')});
+t('a beállítások-menü minden vezérlője megvan a csoportosított változatban is',()=>{const g=boot({menu:true}),M=g.sb.MNU,raw=require('vm').runInContext('setBody()',g.sb),h=M.set(raw);ok(h.includes('class="msc"')&&h.includes('mhd'));for(const k of['S.set.vol','S.set.sc','S.set.auto','S.set.fcl','S.set.tnl','FS.set','S.set.snap','S.set.arc','S.set.erect','S.set.amb','S.set.fpsb','S.set.hap','DIAG.show','S.set.dbg','Gov.setMode','expSave','impSave'])ok(h.includes(k),'hiányzik: '+k);ok(!h.includes('S.set.rl')&&!h.includes('CALM')&&!/Élethű|Nyugodt kép/.test(h),'v7.25.2: nincs Élethű effektek és Nyugodt kép')});
 t('Raktár-lap megnyitása bezárja a beszámoló-kártyát, és nyitott lap mellett nem nyílik új',()=>{const g=boot(),T=g.T;const S=T.S;g.sb.STO.Q=[{d:10,k:'x',y:'1',t:'t',s:'s'}];g.sb.STO.gap=0;g.sb.STO.cur={};T.shT&&0;require('vm').runInContext("sheetT='store'",g.sb);g.sb.STO.cur=null;g.sb.STO.gap=0;g.frames(5,100);ok(!g.sb.STO.cur,'nyitott lap mellett nem nyílhat beszámoló')});
 
 group('Z10) Zuhanófék karok, valósághű rétegtérkép');
@@ -867,6 +867,7 @@ require('./i18n732')({group,t,eq,ok,boot});require('./play732')({group,t,eq,near
 require('./sci733')({group,t,eq,near,ok,boot});require('./v738')({group,t,eq,near,ok,boot});
 require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});require('./v743')({group,t,eq,near,ok,boot});require('./v745')({group,t,eq,near,ok,boot});require('./v746')({group,t,eq,near,ok,boot});require('./depth747')({group,t,eq,near,ok,boot});require('./v748')({group,t,eq,near,ok,boot});
 require('./wreck')({group,t,eq,near,ok,boot});
+require('./v749')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});

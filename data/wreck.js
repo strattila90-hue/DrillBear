@@ -4,6 +4,7 @@
 const F=Object.freeze;
 W.WRECK=F({
  P0_PA:101325,GAMMA:1.4,T0_K:293,C_AIR_MPS:340,
+ CD_S:10,                     // kopott fejnél ennyi idő van a motor leállítására (js/coredown.js), s
  // --- összeroppanás ---
  HULL_R_M:1.75,HULL_L_M:12,   // a géptest egyenértékű hengere (data/jturn.js: REAR, FRONT)
  SHELL_KGM2:30,               // a pajzs felületi tömege (4 t / a henger palástja), kg/m²

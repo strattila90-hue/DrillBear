@@ -54,7 +54,7 @@ const BB={buf:[],acc:0,MAX:90,
    if(!r.abk)out.how.push(L('Az automata fékasszisztens ki volt kapcsolva.','The automatic brake assist was off.'));
    if(r.hp0<95)out.how.push(L('A páncél már a zuhanás előtt sérült volt ('+n0(r.hp0)+'%).','The armor was already damaged before the fall ('+n0(r.hp0)+'%).'));
    out.tips.push(L('Szabadesésnél kapcsold BE a ZUHANÓFÉKET (vagy nyomd a B billentyűt) – a karok megállítják a gépet az aknában.','In a free fall switch the FALL BRAKE ON (or press B) – the arms stop the machine in the shaft.'));
-   if(!r.abk)out.tips.push(L('Kapcsold be a beállításokban az automata fékasszisztenst: a talaj közelében magától lassít.','Turn on the automatic brake assist in Settings: it slows down near the ground by itself.'));
+   if(!r.abk)out.tips.push(L('Kapcsold be a fékautomatát (AUTO gomb a fékkar fölött): a talaj közelében magától lassít.','Turn on the automatic brake (AUTO button above the brake lever): it slows down near the ground by itself.'));
    if(nx)out.tips.push(L('Erősebb páncéllal ('+nx[0]+') nagyobb becsapódást is túlélsz.','A stronger armor ('+nx[0]+') survives harder impacts.'))}
   else if(r.k==='fuel'){
    out.title=L('{i:fuel} A gép elveszett – kifogyott az üzemanyag','{i:fuel} The machine was lost – out of fuel');
@@ -65,6 +65,11 @@ const BB={buf:[],acc:0,MAX:90,
    out.tips.push(L('Figyeld az ÜZEMANYAG kijelzőt: ha a visszaúthoz szükséges mennyiség közelébe ér, indulj haza ({i:home}).','Watch the FUEL display: when it nears what the way back needs, head home ({i:home}).'));
    if(!r.auto)out.tips.push(L('Kapcsold be a beállításokban az automatikus visszatérést – a tartalék-határnál magától hazaindul.','Turn on automatic return in Settings – it heads home by itself at the reserve limit.'));
    out.tips.push(L('Nagyobb tartály a műhelyben: hosszabb utakat bírsz ki.','A bigger tank in the Workshop lets you make longer trips.'))}
+  else if(r.k==='core'){
+   out.title=L('{i:blast} A gép felrobbant – elkopott a fúrófej','{i:blast} The machine exploded – the drill bit wore out');
+   out.what=L('A fúrófej '+at+' teljesen elkopott, a hajtómű megszaladt, és a motor nem állt le időben.','The drill bit wore out completely'+at+', the core ran away and the engine was not shut down in time.');
+   out.tips.push(L('Ha elindul a visszaszámlálás, azonnal állítsd le a motort. Utána a gép a kész járatokban még haza tud menni.','When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.'));
+   out.tips.push(L('75%-os kopás fölött menj haza, és cseréld vagy javítsd a fúrófejet.','Above 75% wear head home and replace or repair the drill bit.'))}
   else{out.title=L('{i:blast} A gép elpusztult','{i:blast} The machine was destroyed');out.what=L(esc(r.why)+' ('+fm(r.d)+')',esc(r.why)+' ('+fm(r.d)+')')}
   if(r.k!=='fuel'){out.how.push(L('Mindent elvesztettél, a játék elölről indult. A rekordmélységed ('+fm(r.rec)+') a felszíni emlékhelyen olvasható.','You lost everything and the game restarted. Your record depth ('+fm(r.rec)+') is on the memorial at the surface.'))}
   return out},
