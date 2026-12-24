@@ -36,7 +36,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
   +CDK.grp('drl',`<div class="dDr"><span class="dRp" id="dRp" title="${L('Automata fordulatszám: a kőzet biztonságos határa alatt','Automatic RPM: below the safe limit of the rock')}"><small>AUTO</small><b id="dRpm">–</b><small>rpm</small></span>${CDK.load()}</div>${W.WOB?WOB.chip():''}`)
   +/* v7.32: ha van tudományos oldal, a szonda ott van (js/scipage.js) */(W.SCI&&SCI.has()?'':`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`)+'</div>'
   +CDK.grp('en',`<div class="enR">${CDK.tank()}${CDK.rk('swM',L('MOT.','ENG.'),'PW.toggleEng()',L('Motor be/ki','Engine on/off'))}${CDK.rk('swG',L('GEN.','GEN.'),'PW.toggleGen()',L('Generátor be/ki','Generator on/off'))}<span id="hydSlot" class="hydSlot"></span></div>`)
-  +`</div>${W.SCI?SCI.page():''}<div class="cGrp c-brk">${W.BK&&BK.sld?BK.sld():''}</div></div>`},
+  +`</div>${W.SCI?SCI.page():''}<div class="cGrp c-brk">${W.BK&&BK.autoBtn?BK.autoBtn():''}${W.BK&&BK.sld?BK.sld():''}</div></div>`},
  // billenőkapcsoló: a meglévő PW kezelő és állapot (PW.live a #swM / #swG osztályát frissíti: run / start / bad)
  rk(id,lab,fn,al){return`<button id="${id}" class="du-ctl tb sw lv" type="button" onclick="${fn}" aria-label="${al}" title="${al}"><small class="rkL">${lab}</small><i class="rkP" aria-hidden="true"><i class="rkK"><i class="rkT">I</i><i class="rkB">O</i></i></i><b class="rkV"><i class="led"></i><span id="${id}V"></span></b></button>`},
  rkTxt(){const o={m:'',g:''};try{o.m=!S.en?L('KI','OFF'):(W.ENG&&ENG.ready&&ENG.ready()?''+Math.round(cl(num(ENG.ld,0),0,1)*100)+'%':L('IND.','STRT'))}catch(e){}
@@ -138,8 +138,8 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- DOM ----------
  strip(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return null;let s=document.getElementById('dSt');
   if(!s){const t=document.getElementById('top');if(!t)return null;s=document.createElement('div');s.id='dSt';s.setAttribute('role','status');
-   s.innerHTML='<span class="dS dT"></span><span class="dS dD"><small class="dDl"></small><b></b></span><span class="dS dX"><i>{i:hz}</i><b></b></span><span class="dS dA"><i>{i:shield}</i><b></b></span><button type="button" class="du-ctl dS dAl" id="dAl"><i></i><b></b></button>';
-   /* v5.94: az állapotsor a fejléc része (egy sor; több hely a játéktérnek) */const rg=t.querySelector('.rg');if(rg)t.insertBefore(s,rg);else t.parentNode.insertBefore(s,t.nextSibling);const b=s.querySelector('#dAl');if(b)b.addEventListener('click',e=>{e.stopPropagation();CDK.toggleA()})}
+   s.innerHTML='<span class="dS dT"></span><span class="dS dD"><small class="dDl"></small><b></b></span><span class="dS dX"><i>{i:hz}</i><b></b></span><span class="dS dA"><i>'+(W.SHD?SHD.mini():'{i:shield}')+'</i><b></b></span><button type="button" class="du-ctl dS dAl" id="dAl"><i></i><b></b></button>';
+   /* v5.94: az állapotsor a fejléc része (egy sor; több hely a játéktérnek) */const rg=t.querySelector('.rg');if(rg)t.insertBefore(s,rg);else t.parentNode.insertBefore(s,t.nextSibling);const da=s.querySelector('.dA');if(da&&W.SHD&&da.addEventListener)SHD.bind(da);const b=s.querySelector('#dAl');if(b)b.addEventListener('click',e=>{e.stopPropagation();CDK.toggleA()})}
   return s},
  // írás csak változáskor; az utolsó értéket az elem maga őrzi (a nézet újrarajzolásakor új elem = új írás)
  set(el,k,v,prop){if(!el)return;const p=prop||'textContent',f='_cdk_'+k;if(el[f]===v)return;el[f]=v;if(p==='className')el.className=v;else el[p]=v},

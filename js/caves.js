@@ -22,6 +22,8 @@ const T={
   t:'Ibolya és türkiz kristályok, amelyek maguktól derengenek – egyetlen ismert ásvánnyal sem egyeznek.'},
  ali:{n:'Ismeretlen fémszerkezet',ic:'{i:ufo}',d:[15000,60000],rx:[26,40],ry:[10,15],p:.10,rw:5e6,
   t:'Sima, varratmentes fémfal a kőzetben, ritmikusan villanó fényekkel. Ki – és mikor – építette?'},
+ nuk:{n:'Felrobbant gép ürege',ic:'{i:blast}',rw:4e4,
+  t:'Üvegessé olvadt falak és beomlott kőtömbök: itt robbant fel egy korábbi géped.'},
  hell:{n:'A Pokol bejárata',ic:'{i:flame}',rw:5e7,
   t:'Óriási üreg lávatóval és izzó obszidiánkapuval – a legendák szerint innen nincs visszaút. Te mégis itt vagy.'}
 };
@@ -47,7 +49,7 @@ const CAV={T,cache:new Map(),
  // a megadott téglalapba eső helyszínek
  near(x0,x1,d0,d1){const out=[],i0=Math.floor(x0/CW)-1,i1=Math.floor(x1/CW)+1;
   for(let j=0;j<BAND.length-1;j++){if(BAND[j+1]<d0-60||BAND[j]>d1+60)continue;for(let i=i0;i<=i1;i++)for(const c of CAV.cell(i,j))if(c.x+c.rx>=x0&&c.x-c.rx<=x1&&c.d+c.ry>=d0&&c.d-c.ry<=d1)out.push(c)}
-  const H=CAV.hell();if(H.x+H.rx>=x0&&H.x-H.rx<=x1&&H.d+H.ry>=d0&&H.d-H.ry<=d1)out.push(H);return out},
+  const H=CAV.hell();if(H.x+H.rx>=x0&&H.x-H.rx<=x1&&H.d+H.ry>=d0&&H.d-H.ry<=d1)out.push(H);if(W.NUK)NUK.near(out,x0,x1,d0,d1);return out},
  inside(c,x,d){const a=(x-c.x)/c.rx,b=(d-c.d)/c.ry;return a*a+b*b<1},
  // felfedezés: a gép belefúrt egy üregbe
  check(){if(typeof S==='undefined'||!(S.depth>3))return;const F=CAV.found();for(const c of CAV.near(S.x-2,S.x+2,S.depth-2,S.depth+2)){if(F[c.id]||!CAV.inside(c,S.x,S.depth))continue;F[c.id]=1;
@@ -71,7 +73,7 @@ const CAV={T,cache:new Map(),
   const cnt={};for(const id of ids){const k=id==='hell'?'hell':id.split('_')[0];cnt[k]=(cnt[k]||0)+1}
   for(const k in T)if(cnt[k])h+=`<div class="card"><div class="stRow"><span>${T[k].ic} ${T[k].n}</span><b>×${cnt[k]}</b></div><span class="mu">${T[k].t}</span></div>`;return h},
  // ---- rajz ----
- blob(x,c,V,sc){const K=V.K,cx=V.SX(c.x),cy=V.SY(c.d),n=28;x.beginPath();for(let i=0;i<=n;i++){const a=i/n*6.2832,w=1+.13*Math.sin(a*3+c.x)+.08*Math.sin(a*7+c.d)+.05*Math.sin(a*13);
+ blob(x,c,V,sc){const K=V.K,cx=V.SX(c.x),cy=V.SY(c.d),n=28;x.beginPath();for(let i=0;i<=n;i++){const a=i/n*6.2832,kk=c.t==='nuk'?.4:1,w=1+kk*(.13*Math.sin(a*3+c.x)+.08*Math.sin(a*7+c.d)+.05*Math.sin(a*13));
    const px=cx+Math.cos(a)*c.rx*K*w*sc,py=cy+Math.sin(a)*c.ry*K*w*sc*(Math.sin(a)>0?.82:1);i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath()},
  draw(V){if(!V||!V.SX||V.ry==null)return;const x=V.x,K=V.K||10,w=V.w,h=V.h,F=CAV.found(),T0=(V.ts||0)/1e3,q=W.Gov?Gov.q:1;
   const x0=V.rx-(w/2)/K-80,x1=V.rx+(w/2)/K+80,d0=V.ry-(h/2)/K-60,d1=V.ry+(h/2)/K+60;if(d1<5)return;
@@ -82,7 +84,7 @@ const CAV={T,cache:new Map(),
    /* v7.0: PixiJS módban a barlangfal és a tó/láva a WebGL-rétegből jön (js/gfxworld.js) – itt csak a perem és a díszek */const pg=!!(W.GW&&GW.cav);
    if(!pg){CAV.blob(x,c,V,1.06);x.fillStyle='rgba(0,0,0,.35)';x.fill()}
    CAV.blob(x,c,V,1);if(!pg){const g=x.createRadialGradient(cx,cy-RY*.3,RX*.1,cx,cy,Math.max(RX,RY));
-   const pal={art:['#2a1d14','#0d0907'],fun:['#0f2522','#050b0a'],lake:['#0c1a24','#05090c'],cry:['#1f1430','#08050d'],ali:['#141a20','#06080a'],hell:['#4a1206','#140402']}[c.t];
+   const pal={art:['#2a1d14','#0d0907'],fun:['#0f2522','#050b0a'],lake:['#0c1a24','#05090c'],cry:['#1f1430','#08050d'],ali:['#141a20','#06080a'],nuk:['#2a1a12','#080504'],hell:['#4a1206','#140402']}[c.t];
    g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fill()}x.strokeStyle='rgba(255,230,190,.16)';x.lineWidth=Math.max(1,K*.18);x.stroke();
    x.save();try{CAV.blob(x,c,V,1);x.clip();
    const fn=CAV['d_'+c.t];if(fn)fn(x,c,V,cx,cy,RX,RY,K,T0,q)}finally{x.restore()}}finally{x.restore()}}},
@@ -122,6 +124,11 @@ const CAV={T,cache:new Map(),
   x.beginPath();x.ellipse(cx,cy+RY*.1,hx,hy,0,0,7);x.fill();x.strokeStyle='rgba(180,220,255,.25)';x.lineWidth=1;for(let i=-3;i<=3;i++){x.beginPath();x.moveTo(cx+i*hx*.25,cy+RY*.1-hy*.9);x.lineTo(cx+i*hx*.25,cy+RY*.1+hy*.9);x.stroke()}
   for(let i=0;i<7;i++){const on=Math.sin(T0*2.2+i*.9)>.2,px=cx+(i-3)*hx*.26,py=cy+RY*.1;x.fillStyle=on?'#7cf0ff':'#1c3a44';x.beginPath();x.arc(px,py,K*.3,0,7);x.fill();if(on&&V.GL)V.GL.push({x:px,y:py,r:K*3,c:'120,240,255',i:.25})}
   V.lamp&&V.lamp(cx,cy,Math.max(RX,RY),.4)},
+ d_nuk(x,c,V,cx,cy,RX,RY,K,T0){// üvegessé olvadt perem, még derengő repedések, kőhalom
+  x.lineWidth=K*1.1;x.strokeStyle='rgba(58,84,64,.55)';CAV.blob(x,c,V,.97);x.stroke();x.lineWidth=K*.22;x.strokeStyle='rgba(178,226,186,.32)';CAV.blob(x,c,V,.93);x.stroke();
+  const p=.6+.4*Math.sin(T0*.9);x.strokeStyle='#ff7a2c';x.lineWidth=Math.max(1,K*.09);for(let i=0;i<11;i++){const a=h1(c.x+i*3.3)*6.2832,r=.98-.3*h1(i*5.1),q=(h1(i*2.7)-.5)*.3;x.globalAlpha=.22+.4*p*h1(i*7);x.beginPath();x.moveTo(cx+Math.cos(a)*RX,cy+Math.sin(a)*RY);x.lineTo(cx+Math.cos(a+q*.5)*RX*(1+r)/2,cy+Math.sin(a+q*.5)*RY*(1+r)/2);x.lineTo(cx+Math.cos(a+q)*RX*r,cy+Math.sin(a+q)*RY*r);x.stroke()}x.globalAlpha=1;
+  for(let i=0;i<18;i++){const u=(h1(i*3.9+c.d)-.5)*1.4,s=K*(.45+.9*h1(i*1.7)),px=cx+u*RX,py=cy+RY*.82*Math.sqrt(1-u*u)-s*.3-h1(i*6.1)*RY*.14;x.fillStyle=i%2?'#2b2019':'#3a2c21';x.beginPath();x.moveTo(px-s*.6,py);x.lineTo(px-s*.15,py-s*.5);x.lineTo(px+s*.5,py-s*.25);x.lineTo(px+s*.55,py+s*.35);x.lineTo(px-s*.4,py+s*.4);x.closePath();x.fill()}
+  V.lamp&&V.lamp(cx,cy+RY*.5,Math.max(RX,RY)*1.1,.3*p+.2)},
  d_hell(x,c,V,cx,cy,RX,RY,K,T0,q){// lávató, lávazuhatagok, obszidiánkapu izzó rúnákkal, felszálló parázs
   const ly=cy+RY*.45,pulse=.8+.2*Math.sin(T0*1.7);
   let g;if(!(W.GW&&GW.cav)){/* v7.0: PixiJS módban a lávató shaderből (js/gfxfluid.js) */g=x.createLinearGradient(0,ly,0,cy+RY);g.addColorStop(0,`rgba(255,190,60,${.95*pulse})`);g.addColorStop(.3,'rgba(240,80,10,.95)');g.addColorStop(1,'rgba(90,10,0,1)');x.fillStyle=g;x.fillRect(cx-RX*1.2,ly,RX*2.4,RY);

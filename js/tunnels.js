@@ -107,7 +107,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
  slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
  crash(v){NET.lv=+v||0;/* v7.15: a napló a becsapódás sebességét írja (a földet érés után NET.vz már 0) */const tol=VTOL[S.u.h],dmg=NET.fd<SAFE?0:Math.max(0,Math.pow(v/tol,2)-.36)*55;NET.shake=clamp(v/tol,0,1);if(v>W.SHKDATA.VMIN&&!(W.CAVG&&CAVG.wet(S.x,S.depth))){SHK.thud(S.x,S.depth,.35+.65*clamp(v/tol,0,1));if(W.MX)MX.thud(.25+.3*clamp(v/tol,0,1),64)}/* v7.50: megrajzolt puffanás */
-  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
+  if(dmg>0){S.hp=Math.max(0,S.hp-dmg);if(W.CRH)CRH.hit(dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
   else if(v>2){msg('{i:arrD} Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
   if(S.hp<=0){if(window.DMG)DMG.explode('A gép a becsapódástól szétroncsolódott, a pajzs nem bírta.',{k:'impact',v,tol,fd:NET.fd||0,bk:W.BK&&BK.on?1:0});else strand('A gép a becsapódástól összeroppant.')}},
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte
@@ -173,6 +173,10 @@ const BK={held:false,on:false,lv:0,drag:null,
  btn(){return `<button id="bBK" class="du-ctl pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'{i:brake}'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.txt()}</small></button>`},
  // v5.85: függőleges ipari tolókar – lent KI, fent BE (teljes fék, megáll az aknában), közte arányos fékerő; koppintás = BE/KI
  sld(){const p=Math.round(BK.lv*100);return `<div id="bBK" class="bkV${BK.on?' bkon':''}${BK.lv>0?' bkp':''}" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-valuetext="${BK.txt()}" aria-label="Zuhanófék: húzd fel = erősebb fék, fent = BE (megáll); koppintás = be/ki" style="--v:${BK.lv}" onpointerdown="BK.sd(event)" onkeydown="BK.key(event)"><span class="bkT"><i class="bkL" aria-hidden="true"></i>${BK.lng()?'BRAKE':'FÉK'}</span><i class="bkR" aria-hidden="true"><i class="bkF"></i><i class="bkN"></i><i class="bkH"></i></i><b class="bkS">${BK.txt()}</b></div>`},
+ // v7.49: fékautomata (S.set.abk) kapcsolója a tolókar fölött
+ autoBtn(){const a=!!S.set.abk;return `<button id="bAbk" type="button" class="du-ctl" role="switch" aria-checked="${a}" aria-label="${BK.lng()?'Automatic brake on/off':'Fékautomata be/ki'}" onclick="BK.autoTog()"><b>AUTO</b><span>${BK.lng()?(a?'ON':'OFF'):(a?'BE':'KI')}</span></button>`},
+ autoTog(){S.set.abk=S.set.abk?0:1;const a=!!S.set.abk;try{const b=document.getElementById('bAbk');if(b){b.setAttribute('aria-checked',String(a));const s=b.querySelector('span');if(s)s.textContent=BK.lng()?(a?'ON':'OFF'):(a?'BE':'KI')}}catch(e){}
+  BK.fb(a);toast(a?'{i:brake} Fékautomata BE: zuhanáskor a gép magától lefékez.':'{i:warn} Fékautomata KI: zuhanáskor neked kell fékezned!');if(typeof save==='function')save()},
  lng(){return !!(W.I18N&&I18N.lang!=='hu')},
  txt(){return BK.lv<=0?(BK.lng()?'OFF':'KI'):BK.lv>=.9?(BK.lng()?'ON':'BE'):Math.round(BK.lv*100)+'%'},
  setLv(v){const was=BK.lv,n=Math.round(clamp(+v||0,0,1)*20)/20;BK.lv=n;BK.on=n>=.9;NET.bkIn=n;BK.upd();
@@ -218,7 +222,7 @@ if(W.on){
    x.font='700 12px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const F=W.CDK&&CDK.fallTx?CDK.fallTx():null,tx=F?F.a:Math.round(NET.vz)+' m/s',t1=x.measureText(tx).width,tw=Math.max(t1+(F&&F.m?12+x.measureText(F.m).width:0),F&&F.b?x.measureText(F.b).width:0);
    const bh=F&&F.b?40:22,cx=Number.isFinite(V.cx)?V.cx:w/2,cy=Number.isFinite(V.cy)?V.cy:V.h/2,FX=Math.max(FALL_V.X,Math.round(cx-Math.max(FALL_V.MIN,FALL_V.HALF*(V.K||0))-FALL_V.GAP-tw-16)),FY=Math.max(Math.min(FALL_V.TOP,V.h-bh-8),Math.min(V.h-bh-8,Math.round(cy-bh/2)));
    x.fillStyle='rgba(10,8,6,.72)';rr(x,FX,FY,tw+16,bh,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FX+8,FY+11.5);if(F&&F.m)x.fillText(F.m,FX+20+t1,FY+11.5);if(F&&F.b){x.fillStyle=F.c;x.fillText(F.b,FX+8,FY+29)}x.textBaseline='alphabetic'}
-  if(NET.shake>.02){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
+  if(NET.shake>.02&&!(W.DMG&&DMG.B&&DMG.B.kind==='nuke')){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }
 })(typeof window!=='undefined'?window:globalThis);

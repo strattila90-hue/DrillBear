@@ -18,5 +18,5 @@ t('3D-s fej hálója: véges, egységnyi normálok, minden index érvényes, bel
  for(let o=0;o<m.v.length;o+=F){for(let k=0;k<F;k++)ok(Number.isFinite(m.v[o+k]),'nem véges');near(Math.hypot(m.v[o+3],m.v[o+4],m.v[o+5]),1,1e-3);const r=Math.hypot(m.v[o],m.v[o+2]),y=m.v[o+1];ok(r<=D.COL.W+.01);if(y>D.CONE.Y+2)ok(r<=W.MMD.half(y)+2.2,'kilóg a gombok felé: '+r+' @ '+y);ok(y<D.CONE.Y+D.CONE.H+4)}
  for(const f of[0,.045,.26,.33,.86,1])ok(W.DMESH.prof(f)>.5&&W.DMESH.prof(f)<=1);ok(W.DMESH.lead(D,1)<W.DMESH.lead(D,2))});
 t('3D nélkül a sík rajz marad; a rajzoló képkockánként nem foglal; listák és verzió',()=>{const W=boot().sb;eq(W.MMGL.init(),false);eq(W.MMGL.init(),false);const s=rd('render/mmdrillgl.js'),d=s.slice(s.indexOf(' draw(w,h,s'),s.indexOf('W.MMGL='));ok(!/new |\[[^\]]*,|=>|`/.test(d),'foglalás');
- for(const f of['core/mesh/drillmesh.js','render/mmdrillgl.js'])ok(rd('index.html').includes('"'+f+'"')&&rd('sw.js').includes("'"+f+"'"),f);ok(/VER='7\.50'/.test(rd('index.html'))&&/drillup-v282/.test(rd('sw.js')))});
+ for(const f of['core/mesh/drillmesh.js','render/mmdrillgl.js'])ok(rd('index.html').includes('"'+f+'"')&&rd('sw.js').includes("'"+f+"'"),f);ok(/VER='7\.52'/.test(rd('index.html'))&&/drillup-v285/.test(rd('sw.js')))});
 };

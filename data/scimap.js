@@ -11,7 +11,7 @@ W.MAPDATA=F({
  RAMP:F([F([70,225,255]),F([190,110,255]),F([255,110,60])]),RAMP_N:48,   // a pontfelhő színe a képen fentről lefelé
  CELL_PX:F([1.3,1.7]),NOISE_PX:62,LINES:5,SHARP:5,DUST:.03,STRETCH:F([1.6,3.2,1,2.2]),   // pontrács (px: kicsi, nagy), a rajzolat mérete, vonalak sűrűsége, élessége, szórt pontok, rétegenkénti lapultság
  EDGE_A:F([.3,.5,1]),EDGE_R:F([1,.92,.82]),RING_MAX:900,CULL:1.7,SITE_N:700,DASH:F([2.4,2.6]),
- CAVE:F({art:'#ffb27a',fun:'#8cffd7',lake:'#5ab4ff',cry:'#e196ff',ali:'#d5e0e8',hell:'#ff5a2a'}),
+ CAVE:F({art:'#ffb27a',fun:'#8cffd7',lake:'#5ab4ff',cry:'#e196ff',ali:'#d5e0e8',nuk:'#ffc04a',hell:'#ff5a2a'}),
  OBJ_PX:F([6,8.5])                                        // egy jel fél mérete (px): kicsiben, nagyban
 });
 W.SHOPDATA=F({OPEN_MS:45000});

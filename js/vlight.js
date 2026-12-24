@@ -18,7 +18,7 @@ const VL={
   lens(P.sideTop,.5,.14,pl('#ffe9a8'),.45);lens(P.sideBot,.5,.14,pl('#ffe9a8'),.4);lens(P.sideF,.3,.12,pl('#ffe9a8'),.3);lens(P.sideR,.3,.12,pl('#ffe9a8'),.3);
   x.restore()},
  // a megvilágítás: kúpok + izzás (a gép képernyőn lévő pontjaival)
- light(c){const{lw,lamp,CN,GL,fc,cA,sA,dr,eL,ts}=c,P=VL.P,fl=(window.DMG&&S.hp<30)?(.55+.45*Math.abs(Math.sin(ts/170))):1,e=eL*fl;
+ light(c){if(W_gone())return;const{lw,lamp,CN,GL,fc,cA,sA,dr,eL,ts}=c,P=VL.P,fl=(window.DMG&&S.hp<30)?(.55+.45*Math.abs(Math.sin(ts/170))):1,e=eL*fl;
   const hx=fc*cA,hy=fc*sA,px=hy,py=-hx;                        // haladási irány és a rá merőleges ("fent" a gép felől)
   const at=p=>lw(p[0],p[1]);
   // elöl: két fényszóró előre (egy magasabb, egy alacsonyabb), a fúrófej fölött/mögött
@@ -33,5 +33,6 @@ const VL={
   // a test fedélzeti fénye (az ablakok és a fülke) – ez volt a régi "motortér" lámpa
   [a,b]=lw(-6.9,-.75);lamp(a,b,50,.3*e)}
 };
+function W_gone(){return !!(W.DMG&&DMG.gone())}// a megsemmisült gép nem világít
 W.VL=VL;
 })(window);

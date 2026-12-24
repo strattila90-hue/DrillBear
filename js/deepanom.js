@@ -63,7 +63,7 @@ const LOGB={f:'all',CAT,FL,max:60,
   try{if(W.REL)for(const r of REL.list)if(REL.has(r.id)){const tm=REL.got()[r.id];out.push({k:'rl:'+r.id,kind:'relic',cat:'relic',ic:'{i:film}',t:r.n,sub:r.film,d:null,x:r.t||null,tm:typeof tm==='number'&&tm>1?tm:null})}}catch(e){}
   return out.sort((a,b)=>(a.d==null?1e12:a.d)-(b.d==null?1e12:b.d))},
  // a barlang mélysége az azonosítóból (típus_oszlop_sáv_rés): a helyek determinisztikusak; ismeretlen -> null
- caveD(id){try{if(id==='hell')return 6660;const p=String(id).split('_'),i=+p[1],j=+p[2];if(p.length<4||!Number.isFinite(i)||!Number.isFinite(j))return null;
+ caveD(id){try{if(id==='hell')return 6660;if(W.NUK&&String(id).startsWith('nuk_'))return NUK.depth(id);const p=String(id).split('_'),i=+p[1],j=+p[2];if(p.length<4||!Number.isFinite(i)||!Number.isFinite(j))return null;
   const c=CAV.cell(i,j).find(q=>q.id===id);return c&&Number.isFinite(c.d)?Math.round(c.d):null}catch(e){return null}},
  get(k){return LOGB.entries().find(e=>e.k===k)||null},
  filter(c){const e=LOGB.entries();return!c||c==='all'?e:e.filter(x=>x.cat===c)},

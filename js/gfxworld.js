@@ -13,7 +13,7 @@ const D=W.GWDATA;
 const hx=h=>parseInt(String(h).slice(1),16)||0;
 const dark=(c,k)=>(Math.round((c>>16&255)*k)<<16)|(Math.round((c>>8&255)*k)<<8)|Math.round((c&255)*k);
 const md=(a,m)=>m>0?((a%m)+m)%m:0;
-const CT=['art','fun','lake','cry','ali','hell'];
+const CT=['art','fun','lake','cry','ali','hell','nuk'];
 const GW={
  on:false,cav:false,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
  pf:1,wa:1,wd:1,/* v7.14: alacsony minőségű látványprofil: mintalépték, falerősség, falsötétítés */
@@ -36,7 +36,7 @@ const GW={
   GW.cave=new Map();GW.ce.length=0;GW.cTex=null;GW.cvT=-1e9;GW.CN=0;
   for(let i=0;i<4;i++)GW.VT[i]=hx(D.VEIN_TINT[i]);W.GTX.load();return true},
  // egy barlang alakja (helyi koordináta: méter, középpont = 0,0) – a js/caves.js blob() képlete
- poly(c,sc){const n=D.CAVE_N,o=[];for(let i=0;i<=n;i++){const a=i/n*6.2832,w=1+.13*Math.sin(a*3+c.x)+.08*Math.sin(a*7+c.d)+.05*Math.sin(a*13);
+ poly(c,sc){const n=D.CAVE_N,o=[];for(let i=0;i<=n;i++){const a=i/n*6.2832,kk=c.t==='nuk'?.4:1,w=1+kk*(.13*Math.sin(a*3+c.x)+.08*Math.sin(a*7+c.d)+.05*Math.sin(a*13));
    o.push(Math.cos(a)*c.rx*w*sc,Math.sin(a)*c.ry*w*sc*(Math.sin(a)>0?.82:1))}return o},
  mkCave(c,k){const P=GW.P,root=new P.Container(),pts=GW.poly(c,1),halo=new P.Graphics(),body=new P.Graphics(),T=W.GTX.get('cave'),M=new P.Matrix();M.scale(1/D.PPM,1/D.PPM);
   halo.beginFill(0x000000,D.CAVE_HALO_A).drawPolygon(GW.poly(c,D.CAVE_HALO)).endFill();

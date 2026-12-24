@@ -104,11 +104,24 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
-## v7.50 – szünet és beomlás
+## v7.52 – szünet és beomlás
 - **Szünet:** szünet gomb a felső sávban. A gép és a hang akkor is megáll, ha a játék a háttérben van vagy más lap van nyitva, és onnan folytatja, ahol abbahagyta. A kihagyott időt nem fúrja le utólag.
 - **Beomlanak a régi járatok:** amelyikben három óra játékidő óta nem jártál, az repedezik, majd durranással, hulló kövekkel és porral beomlik. A gép mellett, zuhanás és hazaút közben soha.
 - **Látszik a földet érés:** megreped a fenék, kövek pattannak fel és felcsap a por.
 - **Simább zuhanás, fúrás és kanyarodás,** és a kőzetbe ágyazódó ásványtelérek.
+
+## v7.51 – nukleáris jellegű robbanás
+- **Ha elkopott fúrófejnél nem állítod le a motort, a hajtómű felrobban:** kettős villanás, izzó üreg, lökéshullám és repedések a kőzetben, a járaton visszacsapó láng, beomló mennyezet. A felszín közelében gombafelhő is emelkedik.
+- **Üreg marad utána:** a régi gép helyén megtalálod, és az új géppel be is mehetsz.
+
+## v7.50 – összeroppanás
+- **A kőzet összeroppanthatja a gépet:** 80%-os terhelés fölött recseg a szerkezet, 95%-tól horpad a héj, 101%-tól 5 másodperced van felfelé indulni. 120%-nál azonnal összeroppan.
+- **A horpadás megmarad:** a kemény becsapódás és a túlterhelés a felszíni javításig gyengíti a héjat. Távollét alatt a gép időben megáll, és megvár.
+
+## v7.49 – pajzs-hőkamera
+- **Pajzs-hőkamera:** a felső sávban egy kis, öt elemre bontott gép látszik. Koppintásra letapogatott keresztmetszet nyílik a négy pajzsréteggel, elemenként a hőterheléssel és a hőtűréssel, és a szerkezet terhelésével.
+- **Fékautomata a pulton:** az AUTO gomb közvetlenül a fékkar fölött van; pirosan ki van kapcsolva.
+- **Elkopott fúrófej:** 100%-os kopásnál 10 másodperced van leállítani a motort, különben a gép felrobban.
 
 ## v7.48 – simább fúrás
 - **Simább fúrás a mélyben:** a fúrófej körüli kőzetet nem rajzolja újra elölről minden apró mozdulatnál, csak a megváltozott részt.

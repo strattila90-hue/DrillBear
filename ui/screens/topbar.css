@@ -81,8 +81,8 @@ html.cdkon #hd{font-size:15px!important}
 #top #dSt .dDl{font:700 11px/1 var(--font-body);letter-spacing:.04em;white-space:nowrap;color:#d8b06c}
 #top #dSt{container-type:inline-size}
 /* szűk helyen (sok pénz, keskeny telefon) a páncél enged helyet – a mélység és az állapotlámpa mindig látszik */
-@media (min-width:381px){@container (max-width:205px){#top #dSt .dA{display:none}}}
-@media (max-width:380px){@container (max-width:184px){#top #dSt .dA{display:none}}}
+@media (min-width:381px){@container (max-width:225px){#top #dSt .dA b{display:none}}@container (max-width:196px){#top #dSt .dA{display:none}}}
+@media (max-width:380px){@container (max-width:204px){#top #dSt .dA b{display:none}}@container (max-width:176px){#top #dSt .dA{display:none}}}
 #top #dSt .dD b{font:700 24px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em;color:#fff4d6;white-space:nowrap;font-variant-numeric:tabular-nums}
 #top #dSt .dD b small{margin-inline-start:4px;font-size:15px;letter-spacing:0;color:#ffc65a}
 @media (max-width:380px){#top #dSt .dD b{font-size:20px}#top #dSt .dD b small{font-size:13px;margin-inline-start:3px}#top #dSt .dD{padding-inline-end:6px}}

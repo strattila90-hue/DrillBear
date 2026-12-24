@@ -19,8 +19,12 @@ const WRN={cur:null,acc:0,last:'',
  // a játék gyorsított ideje (sim(): a fúrás S.set.sc-szeres, a menet legfeljebb 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben
  k(){try{if((W.NET&&NET.falling)||S.st==='H')return 1;const sc=Math.max(1,+(S.set&&S.set.sc)||1);return S.mode==='travel'?Math.min(sc,3):sc}catch(e){return 1}},
  // a legsürgősebb figyelmeztetés (vagy null)
+ /* v7.50: szerkezeti terhelés (js/crush.js): 80%-tól recsegés, 95%-tól horpad; a visszaszámlálás saját táblát kap */
+ crush(){const C=W.CRH;if(!C||!(S.depth>0)||S.sbx||S.st==='U'||S.st==='H')return null;const l=C.lv();if(l!==1&&l!==2)return null;const p=Math.floor(SHD.sq*100);return{k:'crush',lv:l+1,t:l===2?L('{i:press} A HÉJ HORPAD – szerkezeti terhelés '+p+'%! Menj feljebb: koppints ide ({i:home})','{i:press} THE HULL IS BUCKLING – structural load '+p+'%! Go up: tap here ({i:home})')
+  :L('{i:press} A szerkezet recseg – terhelés '+p+'%. Ne menj mélyebbre! Haza: koppints ide ({i:home})','{i:press} The structure is creaking – load '+p+'%. Do not go deeper! Head home: tap here ({i:home})')}},
  pick(){const f=WRN.fall();if(f)return{k:'fall',lv:3,t:f.dead?L('{i:blast} HALÁLOS ZUHANÁS – '+dec(f.v)+' m/s! Kapcsold BE a ZUHANÓFÉKET (koppints ide vagy B)','{i:blast} LETHAL FALL – '+dec(f.v)+' m/s! Switch the FALL BRAKE ON (tap here or B)')
    :L('{i:warn} Veszélyes zuhanás: '+dec(f.v)+' m/s – '+dec(f.lv)+' m/s fölött halálos. Fék BE: koppints ide','{i:warn} Dangerous fall: '+dec(f.v)+' m/s – lethal above '+dec(f.lv)+' m/s. Brake ON: tap here')};
+  const z=WRN.crush();if(z)return z;
   const h=WRN.heat();if(h&&h.ttl<180){const s=Math.ceil(h.ttl);return{k:'heat',lv:s<30?3:2,t:L((h.hot?'{i:flame} TÚLHEVÜLÉS':'{i:press} TÚL NAGY NYOMÁS')+' – a páncél kb. '+s+' mp múlva felmond! Fordulj vissza: koppints ide ({i:home})',
    (h.hot?'{i:flame} OVERHEATING':'{i:press} PRESSURE TOO HIGH')+' – the armor fails in about '+s+' s! Turn back: tap here ({i:home})')}}
   const u=WRN.fuel();if(u)return{k:'fuel',lv:u.short?3:2,t:u.short?L('{i:fuel} Az üzemanyag már nem elég a visszaútra! Indulj haza most: koppints ide ({i:home})','{i:fuel} Fuel is no longer enough for the way back! Head home now: tap here ({i:home})')

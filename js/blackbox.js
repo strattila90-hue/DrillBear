@@ -54,7 +54,7 @@ const BB={buf:[],acc:0,MAX:90,
    if(!r.abk)out.how.push(L('Az automata fékasszisztens ki volt kapcsolva.','The automatic brake assist was off.'));
    if(r.hp0<95)out.how.push(L('A páncél már a zuhanás előtt sérült volt ('+n0(r.hp0)+'%).','The armor was already damaged before the fall ('+n0(r.hp0)+'%).'));
    out.tips.push(L('Szabadesésnél kapcsold BE a ZUHANÓFÉKET (vagy nyomd a B billentyűt) – a karok megállítják a gépet az aknában.','In a free fall switch the FALL BRAKE ON (or press B) – the arms stop the machine in the shaft.'));
-   if(!r.abk)out.tips.push(L('Kapcsold be a beállításokban az automata fékasszisztenst: a talaj közelében magától lassít.','Turn on the automatic brake assist in Settings: it slows down near the ground by itself.'));
+   if(!r.abk)out.tips.push(L('Kapcsold be a fékautomatát (AUTO gomb a fékkar fölött): a talaj közelében magától lassít.','Turn on the automatic brake (AUTO button above the brake lever): it slows down near the ground by itself.'));
    if(nx)out.tips.push(L('Erősebb páncéllal ('+nx[0]+') nagyobb becsapódást is túlélsz.','A stronger armor ('+nx[0]+') survives harder impacts.'))}
   else if(r.k==='fuel'){
    out.title=L('{i:fuel} A gép elveszett – kifogyott az üzemanyag','{i:fuel} The machine was lost – out of fuel');
@@ -65,6 +65,24 @@ const BB={buf:[],acc:0,MAX:90,
    out.tips.push(L('Figyeld az ÜZEMANYAG kijelzőt: ha a visszaúthoz szükséges mennyiség közelébe ér, indulj haza ({i:home}).','Watch the FUEL display: when it nears what the way back needs, head home ({i:home}).'));
    if(!r.auto)out.tips.push(L('Kapcsold be a beállításokban az automatikus visszatérést – a tartalék-határnál magától hazaindul.','Turn on automatic return in Settings – it heads home by itself at the reserve limit.'));
    out.tips.push(L('Nagyobb tartály a műhelyben: hosszabb utakat bírsz ki.','A bigger tank in the Workshop lets you make longer trips.'))}
+  else if(r.k==='crush'){const dn=Math.round((+I.dnt||0)*100),pc=Math.floor((+I.q||0)*100);
+   out.title=L('{i:press} A gép összeroppant','{i:press} The machine was crushed');
+   out.what=L('A kőzet nyomása '+at+' nagyobb lett, mint amennyit a meggyengült szerkezet elbírt, a gép összeroppant.','The rock pressure'+at+' exceeded what the weakened structure could take, and the machine was crushed.');
+   out.why.push(L('A kőzet nyomása '+fP(I.P)+' volt, a szerkezet már csak '+fP(I.cap)+'-t bírt (terhelés: '+pc+'%).','The rock pressure was '+fP(I.P)+' while the structure could only take '+fP(I.cap)+' (load: '+pc+'%).'));
+   if(I.hp<95)out.why.push(L('A páncél csak '+n0(I.hp)+'%-os volt, ezért kevesebbet bírt.','The armor was at only '+n0(I.hp)+'%, so it could take less.'));
+   if(dn)out.why.push(L('A héj horpadása további '+dn+'%-kal gyengítette a szerkezetet.','Dents in the hull weakened the structure by another '+dn+'%.'));
+   if(I.tR>1)out.why.push(L('A hőtűrésnél forróbb kőzetben a héj meglágyult.','The rock was hotter than the heat limit, so the hull softened.'));
+   if(!r.abk)out.how.push(L('Az automata fékasszisztens ki volt kapcsolva.','The automatic brake assist was off.'));
+   out.tips.push(L('Koppints fent a kis gépre: a szerkezeti terhelés 80% fölött már veszélyes, ilyenkor fordulj vissza.','Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.'));
+   out.tips.push(L('Indulás előtt javíttasd 100%-ra a páncélt a műhelyben.','Repair the armor to 100% in the Workshop before you set out.'));
+   if(!r.abk)out.tips.push(L('Kapcsold be a fékautomatát (AUTO gomb a fékkar fölött): a talaj közelében magától lassít.','Turn on the automatic brake (AUTO button above the brake lever): it slows down near the ground by itself.'));
+   if(nx)out.tips.push(L('Erősebb páncéllal ('+nx[0]+') nagyobb nyomást is elbírsz.','A stronger armor ('+nx[0]+') withstands higher pressure.'))}
+  else if(r.k==='core'){const n1=v=>v.toFixed(1),dc=s=>s.replace('.',typeof I18N!=='undefined'?I18N.dc:',');
+   if(I.w>0){const a=n1(+I.w),m=n1(+I.mb||0);out.why.push(L('A robbanás ereje '+dc(a)+' kilotonna volt, '+dc(m)+' magnitúdójú rengést keltett.','The blast yielded '+dc(a)+' kilotons and caused a magnitude '+dc(m)+' quake.'));if(I.r>0)out.how.push(L('A helyén kb. '+Math.round(I.r*2)+' m széles üreg maradt, az új géppel megtalálhatod.','It left a cavity about '+Math.round(I.r*2)+' m wide that you can find with the new machine.'))}
+   out.title=L('{i:blast} A gép felrobbant – elkopott a fúrófej','{i:blast} The machine exploded – the drill bit wore out');
+   out.what=L('A fúrófej '+at+' teljesen elkopott, a hajtómű megszaladt, és a motor nem állt le időben.','The drill bit wore out completely'+at+', the core ran away and the engine was not shut down in time.');
+   out.tips.push(L('Ha elindul a visszaszámlálás, azonnal állítsd le a motort. Utána a gép a kész járatokban még haza tud menni.','When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.'));
+   out.tips.push(L('75%-os kopás fölött menj haza, és cseréld vagy javítsd a fúrófejet.','Above 75% wear head home and replace or repair the drill bit.'))}
   else{out.title=L('{i:blast} A gép elpusztult','{i:blast} The machine was destroyed');out.what=L(esc(r.why)+' ('+fm(r.d)+')',esc(r.why)+' ('+fm(r.d)+')')}
   if(r.k!=='fuel'){out.how.push(L('Mindent elvesztettél, a játék elölről indult. A rekordmélységed ('+fm(r.rec)+') a felszíni emlékhelyen olvasható.','You lost everything and the game restarted. Your record depth ('+fm(r.rec)+') is on the memorial at the surface.'))}
   return out},
