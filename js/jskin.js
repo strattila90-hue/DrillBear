@@ -14,7 +14,7 @@ const A=W.JSK={off:0,main:0/* 1: a következő OUTL a játék fő gépe */,live:
  on(){return!!(D.ON&&!A.off&&W.LK&&LK.env&&LK.env.A&&W.ART)},
  scale(){const T=W.THEMEDATA;return T&&T.VEH_SC>0?T.VEH_SC:1},
  frame(dt){if(!A.on()||!(dt>0))return;if(dt>.1)dt=.1;const e=LK.env,st=LK.st,n=W.NET,fall=!!(n&&n.falling),k=A.scale();
-  if(LK.gx&&!fall&&e.n>=3){A.S.LF_M=-D.HX*k;A.S.LR_M=D.LG*k;ART.pose(LK.P,LK.Lc,e.n,LK.T2[0],A.S,A.O,A.T);A.w=A.O[10]}else A.w=ART.relax(e.A,A.w,dt);
+  if(W.LKV&&LKV.on)A.w=LKV.ja;else if(LK.gx&&!fall&&e.n>=3){A.S.LF_M=-D.HX*k;A.S.LR_M=D.LG*k;ART.pose(LK.P,LK.Lc,e.n,LK.T2[0],A.S,A.O,A.T);A.w=A.O[10]}else A.w=ART.relax(e.A,A.w,dt);
   const cut=LK.on&&st.ph===2&&st.eIn>0&&st.sMax<=st.s&&typeof S!=='undefined'&&S.st!=='idle',gi=st.eIn>.01?1:0,q=dt/D.GRIT_S;A.gi=gi>A.gi?Math.min(gi,A.gi+q):Math.max(gi,A.gi-q);
   A.cut=cut;A.ht=fall?(W.ARM&&ARM.hot)||0:cut?Math.min(1,A.ht+dt/D.HEAT_S):Math.max(0,A.ht-dt/D.COOL_S)},
  cut:false,
