@@ -45,27 +45,41 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   H.hn=n;return n},
  cover(px,n,t){let c=1;const HX=H.HX,hw=t.SNOW_HOLE_PX,f=t.SNOW_FEATHER_PX;for(let i=0;i<n;i++){const d=Math.abs(px-HX[i]);if(d<hw+f){const u=d<=hw?0:(d-hw)/f;if(u<c)c=u}}
   if(H.mw>0){const d=Math.abs(px-H.mx);if(d<H.mw){const v=t.SNOW_TRAMPLE+(1-t.SNOW_TRAMPLE)*(d/H.mw)*(d/H.mw);if(v<c)c=v}}return c},
+ /* v7.49: a talaj képernyő-magassága (y, képpont) a domboldalon: G[i] az i·GND_DX x-nél; y = Ys − (E(m) − e0)·K, m = rx + (px − cx)/K (mint a drawF domb-vonala).
+    gn: a minták száma, 0 = sík talaj (y = Ys mindenütt). gt/gb: a látható talaj legmagasabb és legmélyebb pontja. Foglalás nélkül: G előre lefoglalt. */
+ G:new Float32Array(1026),gn:0,gt:0,gb:0,gy0:0,gdx:8,
+ ground(V,t){const w=V.w,K=V.K,Ys=V.Ys,G=H.G;H.gn=0;H.gy0=H.gt=H.gb=Ys;
+  if(!W.HILL||!(K>0)||!Number.isFinite(V.cx)||!Number.isFinite(V.rx)||!(w>0)||!HILL.vis(V.rx-V.cx/K,V.rx+(w-V.cx)/K))return 0;
+  const dx=Math.max(t.GND_DX,w/(G.length-3)),n=Math.ceil(w/dx)+2,e0=Number.isFinite(HILL.e0)?HILL.e0:0;let a=1e9,b=-1e9;
+  for(let i=0;i<n;i++){let y=Ys-(HILL.E(V.rx+(i*dx-V.cx)/K)-e0)*K;if(!Number.isFinite(y))y=Ys;G[i]=y;if(y<a)a=y;if(y>b)b=y}
+  if(b-a<.5&&Math.abs(a-Ys)<.5)return 0;H.gdx=dx;H.gn=n;H.gt=a;H.gb=b;return n},
+ // a talaj y-ja egy képernyő-x-nél (lineáris a minták között, a széleken túl állandó)
+ gy(px){const n=H.gn;if(!n||!Number.isFinite(px))return H.gy0;const u=cl(px/H.gdx,0,n-1),i=Math.min(n-2,u|0),G=H.G;return G[i]+(G[i+1]-G[i])*(u-i)},
+ // az ég kitöltése a talaj vonaláig (borulat, villanás)
+ sky(x,w,yb){if(!H.gn){x.fillRect(0,0,w,yb);return}x.beginPath();x.moveTo(0,0);for(let i=0;i<H.gn;i++)x.lineTo(i*H.gdx,H.G[i]);x.lineTo((H.gn-1)*H.gdx,0);x.closePath();x.fill()},
  // a világ elülső rétegére (index.html 'world.front'): V = {x,w,h,Ys,day,ts}
- draw(V){const t=D();if(!t||!V||!V.x)return;const x=V.x,w=V.w,Ys=V.Ys,day=Number.isFinite(V.day)?cl(V.day,0,1):1;if(!(w>0)||!Number.isFinite(Ys)||Ys<=4)return;
-  const yb=Math.min(Ys,V.h||Ys),r=H.k(RAIN),s=H.k(STORM),n=H.k(SNOW),u=H.k(SUN),ts=Number.isFinite(V.ts)?V.ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation,lw=x.lineWidth;
+ draw(V){const t=D();if(!t||!V||!V.x)return;const x=V.x,w=V.w,Ys=V.Ys,day=Number.isFinite(V.day)?cl(V.day,0,1):1;if(!(w>0)||!Number.isFinite(Ys))return;
+  H.ground(V,t);if(H.gb<=4)return;
+  /* yb: a csapadék mélysége (sűrűség), hp: az esés ismétlődési magassága – állandó, hogy a talaj mozgásakor (mászás, süllyedés) a cseppek ne ugráljanak */
+  const hp=V.h>0?V.h:H.gb,yb=Math.max(1,Math.min(H.gn?(H.gt+H.gb)/2:Ys,hp)),dn=hp/yb,r=H.k(RAIN),s=H.k(STORM),n=H.k(SNOW),u=H.k(SUN),ts=Number.isFinite(V.ts)?V.ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation,lw=x.lineWidth;
   // borult ég: szürke fátyol a felszín fölött
-  const ov=r*t.VEIL[0]+s*t.VEIL[1]+n*t.VEIL[2];if(ov>.005){x.globalAlpha=ov;x.fillStyle=n>r+s?t.VEIL_SNOW:t.VEIL_C;x.fillRect(0,0,w,yb)}
+  const ov=r*t.VEIL[0]+s*t.VEIL[1]+n*t.VEIL[2];if(ov>.005){x.globalAlpha=ov;x.fillStyle=n>r+s?t.VEIL_SNOW:t.VEIL_C;H.sky(x,w,yb)}
   /* v6.13: a napsugár-nyalábokat a háttér rajzolja (HWX.rays, js/hd2dsky.js) a távoli erdő mögött – a gép elé kerülve kifakították a képet */
   // eső és vihar: ferde csíkok egyetlen útvonalban
-  const ri=cl(r+s,0,1);if(ri>.01){const N=Math.floor(t.RAIN_N*cl(r+s*t.STORM_N,0,t.STORM_N)),p=pool(t.POOL),sp=t.RAIN_V*(1+s*.4),wd=t.WIND*(.3+s),L=t.RAIN_L*(1+s*.5),tt=ts/1000;
+  const ri=cl(r+s,0,1);if(ri>.01){const N=Math.floor(t.RAIN_N*cl(r+s*t.STORM_N,0,t.STORM_N)*dn),p=pool(t.POOL),sp=t.RAIN_V*(1+s*.4),wd=t.WIND*(.3+s),L=t.RAIN_L*(1+s*.5),tt=ts/1000;
    x.globalAlpha=t.RAIN_A*ri*(.7+.3*day);x.strokeStyle=t.RAIN_C;x.lineWidth=1;x.beginPath();
-   for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*sp*p[o+2]/yb)%1)*yb,xx=((p[o]*w+yy*wd)%(w+40))-20;x.moveTo(xx,yy);x.lineTo(xx-wd*L,yy-L)}x.stroke();
-   // fröccsenés a felszínen
-   x.globalAlpha=t.RAIN_A*ri;x.beginPath();for(let i=0;i<t.SPLASH;i++){const q=Math.floor(tt*t.SPLASH_HZ)+i*31,px=hs(q)*w,ph=(tt*t.SPLASH_HZ)%1,rr=1+ph*3;x.moveTo(px-rr,Ys-ph*2);x.lineTo(px,Ys-1-ph*3);x.lineTo(px+rr,Ys-ph*2)}x.stroke()}
+   for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*sp*p[o+2]/hp)%1)*hp,xx=((p[o]*w+yy*wd)%(w+40))-20;if(yy>H.gy(xx))continue;x.moveTo(xx,yy);x.lineTo(xx-wd*L,yy-L)}x.stroke();
+   // fröccsenés a talajon (a lejtőn is, a lejtéssel döntve)
+   x.globalAlpha=t.RAIN_A*ri;x.beginPath();for(let i=0;i<t.SPLASH;i++){const q=Math.floor(tt*t.SPLASH_HZ)+i*31,px=hs(q)*w,ph=(tt*t.SPLASH_HZ)%1,rr=1+ph*3;x.moveTo(px-rr,H.gy(px-rr)-ph*2);x.lineTo(px,H.gy(px)-1-ph*3);x.lineTo(px+rr,H.gy(px+rr)-ph*2)}x.stroke()}
   // havazás: lassan hulló, imbolygó pelyhek
-  if(n>.01){const N=Math.floor(t.SNOW_N*n),p=pool(t.POOL),tt=ts/1000;x.globalAlpha=t.SNOW_A*n;x.fillStyle=t.SNOW_C;
-   for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*t.SNOW_V*p[o+2]/yb)%1)*yb,xx=((p[o]*w+Math.sin(tt*t.SNOW_SW+p[o+3])*t.SNOW_AMP)%w+w)%w,z=p[o+2]>1.1?2:1.4;x.fillRect(xx,yy,z,z)}}
+  if(n>.01){const N=Math.floor(t.SNOW_N*n*dn),p=pool(t.POOL),tt=ts/1000;x.globalAlpha=t.SNOW_A*n;x.fillStyle=t.SNOW_C;
+   for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*t.SNOW_V*p[o+2]/hp)%1)*hp,xx=((p[o]*w+Math.sin(tt*t.SNOW_SW+p[o+3])*t.SNOW_AMP)%w+w)%w,z=p[o+2]>1.1?2:1.4;if(yy>H.gy(xx))continue;x.fillRect(xx,yy,z,z)}}
   // hóréteg a talajon
-  if(H.snow>.02&&Ys<(V.h||1e9)){const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,Ys+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,Ys-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
+  if(H.snow>.02&&H.gt<(V.h||1e9)){const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,H.gy(0)+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,H.gy(px)-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));if(H.gn)for(let px=w+8;px>0;px-=8)x.lineTo(px,H.gy(px)+1);else x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
   // villám: villanás és cikcakkos csatorna a felhőtől a felszínig
-  if(H.fl>.02){const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;x.fillRect(0,0,w,yb)}
-   if(H.fl>.35){const bx=H.bx*w,seg=t.BOLT_SEG;x.globalCompositeOperation='lighter';for(let pass=0;pass<2;pass++){x.globalAlpha=(pass?1:.35)*H.fl;x.strokeStyle=t.FLASH_C;x.lineWidth=pass?1.8:6;x.beginPath();x.moveTo(bx,0);
-    for(let i=1;i<=seg;i++)x.lineTo(bx+(hs(H.bs*7+i)-.5)*t.BOLT_JIT*(i<seg?1:0),yb*i/seg);x.stroke()}}
+  if(H.fl>.02){const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;H.sky(x,w,yb)}
+   if(H.fl>.35){const bx=H.bx*w,seg=t.BOLT_SEG,by=Math.max(0,Math.min(H.gy(bx),hp));x.globalCompositeOperation='lighter';for(let pass=0;pass<2;pass++){x.globalAlpha=(pass?1:.35)*H.fl;x.strokeStyle=t.FLASH_C;x.lineWidth=pass?1.8:6;x.beginPath();x.moveTo(bx,0);
+    for(let i=1;i<=seg;i++)x.lineTo(bx+(hs(H.bs*7+i)-.5)*t.BOLT_JIT*(i<seg?1:0),by*i/seg);x.stroke()}}
    x.globalCompositeOperation='source-over'}
   x.globalAlpha=ga;x.globalCompositeOperation=op;x.lineWidth=lw}
 };

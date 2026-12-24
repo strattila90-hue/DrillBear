@@ -114,7 +114,7 @@ W.THEMEDATA=Object.freeze({
  HWX:Object.freeze({W:Object.freeze([.42,.26,.14,.18]),DUR:Object.freeze([120,300]),TR:20,DT_MAX:.25,
   VEIL:Object.freeze([.22,.38,.12]),VEIL_C:'#1e2530',VEIL_SNOW:'#c8d2e0',
   RAYS:5,RAY_A:.07,RAY_C:'#fff2c8',RAY_X0:-.1,RAY_DX:.14,RAY_W:.07,RAY_SL:.35,RAY_MS:9000,
-  POOL:420,RAIN_N:260,STORM_N:1.6,RAIN_V:900,RAIN_L:14,RAIN_A:.55,RAIN_C:'#c8d8ec',WIND:.18,SPLASH:24,SPLASH_HZ:9,
+  POOL:1100,/* ebből egyszerre csak a talaj fölötti látszik */GND_DX:8,/* v7.49: a domb-vonal mintaköze, képpont */RAIN_N:260,STORM_N:1.6,RAIN_V:900,RAIN_L:14,RAIN_A:.55,RAIN_C:'#c8d8ec',WIND:.18,SPLASH:24,SPLASH_HZ:9,
   SNOW_N:220,SNOW_V:45,SNOW_SW:1.3,SNOW_AMP:14,SNOW_A:.85,SNOW_C:'#f4f8ff',SNOW_UP:1/90,SNOW_DN:1/240,SNOW_H:4,
   /* v7.16: a hósáv a nyitott aknák fölött kimarad (képpontban a járatfal szélessége), a felszínen dolgozó gép körül letaposott */
   SNOW_HOLE_PX:24,SNOW_FEATHER_PX:12,SNOW_HOLE_D:1.5,SNOW_HOLES:8,SNOW_TRAMPLE:.35,SNOW_TRAMPLE_M:5,SNOW_TRAMPLE_RY:3,

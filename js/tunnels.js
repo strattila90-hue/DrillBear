@@ -18,6 +18,8 @@ const rch=(g,cx,cd,dx,dd,PD)=>{if(!NET.hit(g,cx,cd,PD))return -1;
  const lo=Math.min(g[0],g[2]),hi=Math.max(g[0],g[2]);return dx>0?hi-cx:dx<0?cx-lo:(dd>0?g[1]+HW-cd:cd-(g[1]-HW))};
 // ---------- a fékszámláló előrejelzésének (NET.eta) előre lefoglalt munkaterülete (v7.04 noGC) ----------
 // EC: a hívás állandói · ES: a pálya futó állapota · EB: a fékezés próbaállapota · EP: a pálya állapotai (d, v, bk, fin, T, fd) egymás után – mind típusos tömb (a double mezők nem dobozolódnak)
+// a függőleges g akna tartalmazza-e a (d + 0,05) pontot, és ér-e HW-nél mélyebbre (NET.shaft belső lépése)
+const shf=(g,x,d)=>g[0]===g[2]&&NET.hit(g,x,d+.05,0)&&Math.max(g[1],g[3])>d+HW;
 const EMAX=3002,EP=new Float64Array(EMAX*6),EC=new Float64Array(9),ES=new Float64Array(7),EB=new Float64Array(7);
 // állapot-indexek (ES, EB: d, v, bk, fin, T, fd, vi) és az EC állandók (h, m, k, fl, vs, hc, co, db: a legutóbbi fékút)
 const D_=0,V_=1,BK_=2,FN_=3,T_=4,FD_=5,VI_=6,CH=0,CM=1,CK=2,CFL=3,CVS=4,CHC=5,CCO=6,CDB=7;
@@ -68,7 +70,9 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
    if(I.last){p=rch(I.last,cx,cd,dx,dd,PD);if(p>best)best=p}
    if(best<=1e-9)break;total+=best;cx+=dx*best;cd+=dd*best}
   return total},
- floor(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c&&c>t)return c+NET.reach(x,c,0,1)}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt járat) */return t},
+ floor(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c)return NET.shaft(x,c)?Math.max(t,c+NET.reach(x,c,0,1)):c}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt akna); v7.49 J2: a széléhez csatlakozó vízszintes járat alsó fele (HW) nem a barlang padlója – eddig 2,2 m-rel a fenék alatt ért földet */return t},
+ // v7.49 J2: van-e az (x, d) pontból lefelé induló, HW-nél hosszabb függőleges akna
+ shaft(x,d){NET.ensure();const I=NET.idx,a=NET.cell(x,d);if(a)for(let i=0;i<a.length;i++)if(shf(a[i],x,d))return true;for(let i=0;i<I.long.length;i++)if(shf(I.long[i],x,d))return true;return I.last?shf(I.last,x,d):false},
  openBelow(x,d){return NET.free(x,d+.05)},
  /* v7.26.1: íves forduló közben (ARC.pl) a lépcsős ív lefelé lépése nem szabadesés: a gép a kanyar pályáján halad, a vízszintes járat alsó fele
     (a furat fél szélessége) nem üres tér alatta. Enélkül a vízszintesből lefelé forduló gép 2,2 m-t zuhant a járat aljára, és lecsúszott a pályáról.
@@ -130,7 +134,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
    NET.bkP=m*ab*(NET.vz+vN)/2;NET.bkT=Math.max(0,NET.bkT+NET.bkP*h/NET.hcap()-NET.cool()*h);
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}
-  const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}
+  const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}if(!NET.falling&&W.CAVG)CAVG.land();
   return true},
  // v5.87: fékezési előrejelzés a műszerfal fékszámlálójához. A fenti esés-fizikát számolja előre (ugyanazokkal a képletekkel és 20 ms-os lépéssel, mint a játék – nagy sebességnél már 0,02 mp késés is sérülést jelent):
  // a mostani fékállással zuhan tovább, majd egy adott pillanattól teljes kézi fékkel (BE). Felezéses kereséssel a legkésőbbi pillanat,

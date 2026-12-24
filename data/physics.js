@@ -30,6 +30,7 @@ W.PHYSDATA=Object.freeze({
  CAVE_FLOOR_EPS_M:.05,      // a gép a fenék fölött ennyivel áll (az ellipszis belsejében marad, így az üregben halad, nem fúr)
  TRAIL_TOL_M:1.5,          // v7.14: a visszaút-verem (S.tr) tömörítésének tűrése, m – a durvább lépcső ennyire térhet el a finom úttól (a járat fél-szélessége 2,2 m)
  TRAIL_TAIL_N:96,          // v7.14: ív végén a verem utolsó ennyi eleme tömörül (egy fél-U 2×32 eleme belefér)
+ CAVE_TRAIL_MIN_M:.5,      // v7.49 J1: a fenék ívét követő apró függőleges lépések ennyinként (nettó, m) kerülnek a visszaút-verembe
  CAVE_SNAP_V_MS:4,          // a fenékre ereszkedés / felkapaszkodás sebessége kis résnél, m/s
  CAVE_WALK_SLOPE:1,         // a fenéken járható legnagyobb lejtés (dz/dx = 1 -> 45°); meredekebb falnál a gép fúr
  LAKE_SURF_K:.15,           // a tó vízszintje: d_víz = d_közép + K·ry (mint a rajz, js/caves.js d_lake)
