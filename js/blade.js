@@ -51,6 +51,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
   /* v7.40: S-kanyar – a közbülső egyenes (sM0 … sM1), és ahol a pajzs közepe a második ívbe ér, a belső oldal átvált (sSw) */
   e.sSw=e.sM0=e.sM1=0;if(pl.pd){const m=pl.legs.length-a1,n2=m>>2<<1;let q=sa;for(let j=0;j<n2;j++)q+=+pl.legs[a1+j][1];e.sM0=q;if(m>2*n2)q+=+pl.legs[a1+n2][1];e.sM1=q;e.sSw=q-e.sM0>D.S_CUT_M?q:q+D.SW_M;LK.sd2=-sd}LK.swN=0;LK.swS=0;LK.stT=0;LK.stS=0;
   G.locate(LK.P,LK.Lc,n,+S.x,+S.depth,LK.T2);if(LK.T2[1]>D.OFF_M)return false;
+  if(W.LKV)try{LKV.build(x,y,legs)}catch(err){LKV.on=false}/* v7.53: a rajz sima pályája */
   LK.pl=pl;LK.R=+(pl.R||(W.ARC&&ARC.R))||0;LK.still=!a1&&LK.R>0&&LK.R<=D.R_STILL_M+1e-6;LK.st.s=LK.T2[0];LK.on=true;LK.arm=true;LK.gx=true;LK.fcL=pl.tgt==='L'?-1:pl.tgt==='R'?1:pl.cur==='L'?-1:1;LK.off=false;LK.tt=0;LK.kMin=1;LK.stuck=0;LK.rec=-1;
   if(!LK.told&&!S.lkm){LK.told=true;try{S.lkm=1;msg(LK.env.A?L('{i:arc} Csuklós gép: kanyarban a két rész a csuklónál behajlik, a belső dörzspajzs lehordja a kőzetet, ahol a test belógna, a külső pajzs a falnak támaszkodik – a gép lelassul, és csak akkor lép tovább, ha elfér.','{i:arc} Articulated machine: in a turn the two halves bend at the joint, the inner friction shield grinds away the rock where the body would cut in, and the outer shield braces against the wall – the machine slows down and only moves on once it fits.'):L('{i:arc} Lemezkar: kanyarban a belső lemez vedersor-lánca kimarja a kőzetet, a külső lemez a falnak támaszkodva tol – a gép csak akkor lép tovább, ha a teste elfér.','{i:arc} Plate arm: in a turn the bucket chain of the inner plate mills the rock and the outer plate pushes off the wall – the machine only moves on once its body fits.'),true)}catch(e){}}
   return true},
@@ -114,7 +115,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  // ---- képkockánként: hang, lánc, behúzás álló gépnél, öregedés ----
  frame(dt){if(!(dt>0)||!LK.boot())return;if(LK.pend)LK.pending();const st=LK.st,fall=!!(W.NET&&NET.falling);if(dt>.1)dt=.1;
   /* v7.27: a rajzolt csuklószög (világ-rad): kanyarban a póz adja, utána / zuhanáskor egyenletesen egyenesedik (ART.relax) */
-  {const e=LK.env;if(e&&e.A&&W.ART){const z=!fall&&LK.gx?LK.pose():null;LK.ja=z?z.ja:ART.relax(e.A,LK.ja,dt)}else LK.ja=0}
+  {const e=LK.env;if(e&&e.A&&W.ART){const z=!fall&&LK.gx?(W.LKV?LKV.pose():LK.pose()):null;LK.ja=z?z.ja:ART.relax(e.A,LK.ja,dt)}else LK.ja=0}
   if(LK.on&&st.ph===3&&S.st==='idle'&&!fall){K_.tick(st,LK.env,dt);if(st.ph===0)LK.done()}
   LK.ch=(LK.ch+dt*D.CHAIN_V*st.chain)%D.BUCKET_M;
   if(LK.o0<.02&&st.op>=.02){try{hiss(.18)}catch(e){}}if(LK.p0<.98*(LK.env.nomP||1)&&st.pOut>=.98*(LK.env.nomP||1)&&st.pOut>0){try{clank(.42)}catch(e){}}LK.o0=st.op;LK.p0=st.pOut;

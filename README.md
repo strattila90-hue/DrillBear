@@ -32,6 +32,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.53 – the bit sets the pace
+- **No more time-lapse:** the drill bit decides how fast you drill. The first bit cuts about 1 m/s, the best one about 65 m/s, so every upgrade is easy to see.
+- **The rear of the machine stays in the tunnel:** it follows the drilled curve smoothly, even in quick turns one after the other.
+
 ## What's new in v7.52 – pause and cave-ins
 - **Pause:** a pause button in the top bar. The machine and the sound also stop when the game is in the background or another page is open, and continue where they left off. Time away is no longer drilled afterwards.
 - **Old tunnels cave in:** a tunnel you have not visited for three hours of play cracks, then collapses with a blast, falling rock and dust. Never next to the machine, during a fall or on the way home.

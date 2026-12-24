@@ -871,6 +871,7 @@ require('./v749')({group,t,eq,near,ok,boot});
 require('./v750')({group,t,eq,near,ok,boot});
 require('./v751')({group,t,eq,near,ok,boot});
 require('./v753')({group,t,eq,near,ok,boot});
+require('./v753b')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});

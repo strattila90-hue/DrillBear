@@ -64,6 +64,12 @@ W.LKDATA=F({
  FC_HYS:.05,        // v7.26.1: a gép arca (tükrözése) a húr ennyi vízszintes összetevőjénél vált
  FACE_V_COS:.34,    // v7.26.2: ennél kisebb |cos(irány)| (függőlegestől ~20°-on belül) a gép nem vált tükrözést
  POSE_CATCH_RAD_S:3, // v7.26.2: a húr-tájolás indulásakor a rajzolt szög maradék eltérése ennyi rad/s-mal fogy el (nincs rántás)
+ VIEW_CUT_M:.6,      // v7.53: a rajzolt gép sima pályája a szakaszok végétől legfeljebb ennyire vágja le a sarkot (core/physics/viewpath.js)
+ VIEW_EXT_M:34,       // … ennyi egyenes a kanyar előtt és után (a teljes rajzolt gép + a gyors gép nézeti késése)
+ VIEW_BACK_M:26,      // … ennyi előzmény marad új kanyarnál
+ VIEW_DEV_M:.5,       // … ekkora letérésnél (terv nélkül) új egyenes épül a tényleges irányba
+ VIEW_RATE:18,        // … a rajzolt orr követése (1/s), a nézetével azonos
+ VIEW_PTS:560,        // … legnagyobb pontszám (terv + előzmény)
  ARC_SMP_M:.5,       // v7.26.2: a kanyar-ív szabadságvizsgálatának mintavétele
  ARC_SKIP_M:4,       // v7.26.2: a gép jelenlegi helyétől ennyi méteren belül nem számít az üreg (a saját, frissen fúrt vége: HW + oldalminta + ráhagyás)
  ARC_SIDE_M:1.5,     // v7.26.2: a test két oldalán is vizsgál, a középvonaltól ennyire
