@@ -1,6 +1,6 @@
 # Terv: pénz csak az elküldött vonatért (v7.54)
 
-Állapot: **jóváhagyásra vár, kód még nincs.** Kérés (tulajdonos, 2026-12-24): a nyersanyag a depóban felhalmozható, pénz csak akkor jár érte, ha a játékos egy gombbal elküldi a vonatot; így értelme lesz a depó kapacitásának és a vonat sebességének.
+Állapot: **jóváhagyva és elkészült (2026-12-24); fizetés a gombnyomáskor.** Kérés (tulajdonos, 2026-12-24): a nyersanyag a depóban felhalmozható, pénz csak akkor jár érte, ha a játékos egy gombbal elküldi a vonatot; így értelme lesz a depó kapacitásának és a vonat sebességének.
 
 ## 1. Ma
 - Kirakodáskor a szalag azonnal fizet (`DEP.step`), a vonat magától elindul (`DEP.autoEnd`, illetve teli depónál). A kapacitásnak és a mozdonynak ezért alig van szerepe.

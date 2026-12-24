@@ -1781,5 +1781,10 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:cave} A robbanás üreget hagyott a mélyben a régi gép helyén. Az új géppel megkeresheted.":"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.",
 "Felrobbant gép ürege":"Blast cavity",
 "Üvegessé olvadt falak és beomlott kőtömbök: itt robbant fel egy korábbi géped.":"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.",
-"Hatóerő: {0} kt · magnitúdó: {1}":"Yield: {0} kt · magnitude: {1}"
+"Hatóerő: {0} kt · magnitúdó: {1}":"Yield: {0} kt · magnitude: {1}",
+"Pénzt az elküldött vonatért kapsz.":"You are paid for the train you send off.",
+"{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.":"{i:crane} Unloading done. You are paid for the train you send off.",
+"{i:loco} Vonat indítása – eladás {0} ({1})":"{i:loco} Start the train – sell {0} ({1})",
+"{i:loco} Vonat indítása – elszállítás {0}":"{i:loco} Start the train – haul away {0}",
+"A készlet értéke ma":"Stock value today"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

@@ -120,7 +120,7 @@ t('vászon-újraépítő gomb: eldobja a világpuffert és az effekt-puffereket,
  const dg=rd('js/diag.js');ok(/data-rb/.test(dg)&&/Játéktér-vászon újraépítése \(próba\)/.test(dg)&&/Rebuild world canvas \(test\)/.test(dg));
  eq((dg.match(/DIAG\.rebuild\(\)/g)||[]).length,1,'csak a gomb hívja');ok(!/DIAG\.rebuild/.test(rd('index.html')))});
 
-t('verzió és listák: VER 7.26.1, sw drillup-v288 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.55'/.test(rd('index.html')));ok(/V='drillup-v288'/.test(rd('sw.js')))});
+t('verzió és listák: VER 7.26.1, sw drillup-v289 (a v7.19-es listák megmaradtak)',()=>{ok(/VER='7\.56'/.test(rd('index.html')));ok(/V='drillup-v289'/.test(rd('sw.js')))});
 
 /* ---- v7.19 K0 D-kör (tulajdonosi jóváhagyás): diagnosztika a +04:01-es fordulat rétegére – H1 (vászon-gyorsítás elvesztése),
    H2 (Pixi-beillesztés), H3 (sütött darabok) igazolására vagy cáfolására; javítás nincs benne ---- */
@@ -214,7 +214,7 @@ t('teli depó, rakomány a gépen, a vonat otthon: a fő gomb a vonatot indítja
 t('teli depó, a vonat úton: letiltott gomb a visszaérésig; nem teli depó: kirakodás; üres gép: eladás (régi viselkedés)',()=>{
  const n=Date.now();let g=dpg({dp:{'Homok':5000},cg:{'Homok':500},tw:{t0:n,t1:n+6e4,kg:1,cash:1}}),D=g.sb.DEP;let a=D.act();eq(a.k,'away');eq(a.dis,1);ok(/^\{i:loco\} A depó tele – a vonat úton… \d+ mp$/.test(a.t),a.t);
  g=dpg({dp:{'Homok':1000},cg:{'Homok':500}});a=g.sb.DEP.act();eq(a.k,'start');
- g=dpg({dp:{'Homok':1000},cg:{}});a=g.sb.DEP.act();eq(a.k,'sell');ok(/Eladás/.test(a.t))});
+ g=dpg({dp:{'Homok':1000},cg:{}});a=g.sb.DEP.act();eq(a.k,'sell');ok(/Vonat indítása – eladás/.test(a.t))});
 t('határesetek: nincs eladható anyag, NaN és 0 kg-os készlet – nincs kivétel, mindig van szöveg',()=>{
  let g=dpg({dp:{'Nincs ilyen anyag':5000},cg:{'Homok':500}}),a=g.sb.DEP.act();eq(a.k,'none');eq(a.dis,1);eq(a.t,'A depó tele – nincs eladható anyag');
  g=dpg({dp:{'Homok':NaN},cg:{'Homok':500}});a=g.sb.DEP.act();ok(typeof a.t==='string'&&a.t.length>3);

@@ -1,9 +1,9 @@
 'use strict';
-/* v7.55: LIFT a volt indítóállás helyén (data/lift.js, core/game/lift.js, js/lift.js, render/lift.js); felszíni távolság a bázistól. */
+/* v7.56: LIFT a volt indítóállás helyén (data/lift.js, core/game/lift.js, js/lift.js, render/lift.js); felszíni távolság a bázistól. */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const mk=(o={})=>{const g=boot({pace:1}),S=g.T.S;for(const k in S.u)S.u[k]=o.lv==null?6:o.lv;S.hf=S.u.f;g.engineOn();S.set.auto=0;S.fuel=1e4;S.hp=100;S.depth=0;S.x=o.x||0;S.tr=S.x?[[S.x>0?'R':'L',Math.abs(S.x)]]:[];S.tn=[];S.max=o.max==null?4500:o.max;S.cash=o.cash==null?1e9:o.cash;if(o.n)S.lf={n:o.n,s:0,k:0};g.frames(3);return{g,S,L:g.sb.LIFT,D:g.sb.LIFTDATA,C:g.sb.LIFTC}};
 const wait=(q,n=260)=>{for(let i=0;i<n;i++)q.g.frames(1)},down=q=>{q.g.sb.go('D');wait(q)};
-group('Z180) v7.55: LIFT');
+group('Z180) v7.56: LIFT');
 t('LIFTC: megállók, ár rétegenként, vásárlási terv; 0, NaN és szélsőérték véges',()=>{const{C,D,L}=mk(),T=L.tops(),o=[0,0];
  eq(C.reach(1999),0);eq(C.reach(2000),1);eq(C.reach(6371000),D.MAX_N);eq(C.reach(NaN),0);eq(C.price(1,T),1e7);eq(C.price(2,T),1e7);eq(C.price(3,T),5e7);ok(C.price(D.MAX_N,T)>=C.price(1,T)&&C.price(1e9,T)===D.PRICE[D.PRICE.length-1]);
  eq(C.plan(0,3,2.5e7,T,o),[2,2e7]);eq(C.plan(0,3,0,T,o),[0,0]);eq(C.plan(2,2,1e12,T,o),[0,0]);eq(C.plan(NaN,NaN,NaN,T,o),[0,0]);

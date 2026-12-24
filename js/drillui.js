@@ -99,7 +99,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
  stData(){const now=new Date(),hr=now.getHours()+now.getMinutes()/60,day=cl(Math.sin((hr-6)/12*Math.PI)*3+.35,0,1);
   const d=Math.max(0,num(S.depth,0)),x=num(S.x,0),hp=cl(num(S.hp,100),0,100);
   return{time:(day>.5?'{i:sun} ':'{i:moon} ')+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),
-   dl:CDK.surf()&&Math.abs(x)>LIFTDATA.DECK_W?(x>0?'{i:arrL} ':'')+L('BÁZIS','BASE')+(x<0?' {i:arr}':''):L('MÉLYSÉG','DEPTH')/* v7.55: a felszínen a bázistól mért távolság, a nyíl a bázis felé mutat */,depth:CDK.surf()?Math.abs(x)>LIFTDATA.DECK_W?DPT.live(Math.floor(Math.abs(x))):L('Felszín','Surface'):DPT.live(d),x:(typeof nf==='function'?nf(x,0):String(Math.round(x)))+' m',hp:Math.round(hp)+'%',hs:hp>60?0:hp>30?1:2}},
+   dl:CDK.surf()&&Math.abs(x)>LIFTDATA.DECK_W?(x>0?'{i:arrL} ':'')+L('BÁZIS','BASE')+(x<0?' {i:arr}':''):L('MÉLYSÉG','DEPTH')/* v7.56: a felszínen a bázistól mért távolság, a nyíl a bázis felé mutat */,depth:CDK.surf()?Math.abs(x)>LIFTDATA.DECK_W?DPT.live(Math.floor(Math.abs(x))):L('Felszín','Surface'):DPT.live(d),x:(typeof nf==='function'?nf(x,0):String(Math.round(x)))+' m',hp:Math.round(hp)+'%',hs:hp>60?0:hp>30?1:2}},
  // ---------- riasztások ----------
  alarms(){const A=[];if(typeof S==='undefined')return A;const add=(id,cat,lv,ic,t,d,act,al)=>{if(lv>0)A.push({id,cat,lv,ic,t,d:d||'',act:act||null,al:al||''})};
   const deep=num(S.depth,0)>0||(S.tr&&S.tr.length>0),home=deep&&S.st!=='H'?()=>{try{go('H')}catch(e){}}:null,hl=L('{i:home} Haza','{i:home} Home');

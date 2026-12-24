@@ -6,7 +6,9 @@
      S.dT  utolsó öregítés időbélyege
    A raktér-korlátot az eredeti fúrási lépés érvényesíti (megtelt raktér -> a fúrás leáll); a tömörítés a DEP.room()-on keresztül helyet szabadít.
    Tömörítés: a tömörített rész a hely 65%-át foglalja, de az értéke 12%-kal kisebb. Tárolás: a depóban a minőség naponta 1,5%-ot
-   romlik (valós idő, 75%-ig). Eladáskor az ár = napi ár × minőség. A vonat indulásakor fizet. */
+   romlik (valós idő, 75%-ig). Eladáskor az ár = napi ár × minőség. 
+   v7.55: pénz csak az elküldött vonatért jár (gombnyomásra, induláskor) – a kirakodás nem fizet, magától nem indul vonat. S.dpp: a régi
+   mentésekben kirakodáskor már kifizetett készlet; azért a vonat nem fizet még egyszer, és új tétel nem kerül bele. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depot');
@@ -52,53 +54,49 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(DEP.job)return;
   const any=sum(S.cg)>1e-6||sum(S.fin)>0;if(!any)return toast('A gép raktára üres.');
   if(DEP.stock()>=val('s')-1e-6&&sum(S.cg)>1e-6)return toast('A depó tele van – adj el vonattal vagy fejleszd.');
-  DEP.job=true;DEP.jobT=0;DEP.paid=0;DEP.refresh()},
+  DEP.job=true;DEP.jobT=0;DEP.refresh()},
  stop(){if(!DEP.job)return;DEP.job=false;DEP.refresh()},
  step(dt){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba
-  if(!DEP.job)return;if(!base()||S.st!=='idle'){DEP.auto=DEP.job=false;DEP.refresh();return}
+  if(!DEP.job)return;if(!base()||S.st!=='idle'){DEP.job=false;DEP.refresh();return}
   DEP.age();DEP.clampCq();let budget=val('b')*dt,space=Math.max(0,val('s')-DEP.stock());
   const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(S.cg).filter(n=>S.cg[n]>0).sort((a,b)=>val1(b)-val1(a)||S.cg[b]-S.cg[a]);
   for(const n of names){if(budget<=0||space<=0)break;const have=S.cg[n],m=Math.min(have,budget,space),fr=m/have,cm=(S.cq[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
-   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;{const b0=bp(n);if(b0!=null){const pay=m*price(n,b0)*qin;if(pay>0&&isFinite(pay)){S.cash+=pay;DEP.paid=(DEP.paid||0)+pay;if(!S.dpp)S.dpp={};S.dpp[n]=(S.dpp[n]||0)+m}}}S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
+   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
   DEP.clampCq();
   const left=sum(S.cg);DEP.jobT+=dt;
-  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg('{i:crane} Kirakodás kész – a nyersanyag a depóban van'+(DEP.paid>0?', kifizetve: '+ft(DEP.paid):'')+'.');DEP.paid=0;DEP.autoEnd();DEP.refresh();return}
-  if(space<=0){if(DEP.auto&&!DEP.trainAway()&&DEP.plan().out.length){msg('{i:loco} A depó megtelt – a vonat elviszi a készletet, a kirakodás folytatódik.');DEP.ship();return}DEP.auto=false;DEP.job=false;msg('{i:crane} A depó megtelt – a maradék a gépen marad. '+(DEP.trainAway()?'A vonat úton van: ha visszaért, adj el és ürítsd újra.':'Adj el vonattal, majd ürítsd újra.'));DEP.refresh()}},
- // Kirakodás egy gombbal: a rakomány ára a szalagon jóváíródik, a végén (és ha közben megtelik a depó) a vonat elviszi a készletet.
- // Külön „Kirakodás és eladás” gomb nincs: a kirakodás már fizet, a vonat csak helyet csinál (és a leleteket adja el).
- auto:false,
- all(){DEP.auto=true;DEP.start();if(!DEP.job)DEP.auto=false},
- autoEnd(){if(!DEP.auto)return;DEP.auto=false;if(DEP.trainAway())return msg('{i:loco} A vonat úton van – ha visszaért, indítsd el a lenti gombbal.');if(DEP.plan().out.length)DEP.ship()},
+  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg('{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.');DEP.refresh();return}
+  if(space<=0){DEP.job=false;msg('{i:crane} A depó megtelt – a maradék a gépen marad. '+(DEP.trainAway()?'A vonat úton van: ha visszaért, adj el és ürítsd újra.':'Adj el vonattal, majd ürítsd újra.'));DEP.refresh()}},
  // a fő gomb: mindig a következő logikus lépés (a képernyő aljára rögzített sávban)
  primary(){const a=DEP.act();if(a.dis)return;a.fn()},
  act(){const b=base(),away=DEP.trainAway(),has=sum(S.cg)>1e-6||sum(S.fin)>0,p=DEP.plan();
   if(!b)return{t:'{i:home} Menj a bázisra',dis:1,k:'x'};
   if(S.st!=='idle'&&!DEP.job)return{t:'{i:hold} Állítsd meg a gépet',dis:1,k:'x'};
-  if(DEP.job)return{t:'{i:stop} Megállít – '+fk(sum(S.cg))+(DEP.paid>0?' · +'+ft(DEP.paid):''),dis:0,k:'stop',fn:()=>{DEP.auto=false;DEP.stop()}};
+  if(DEP.job)return{t:'{i:stop} Megállít – '+fk(sum(S.cg)),dis:0,k:'stop',fn:()=>DEP.stop()};
   /* v7.19: teli depónál, rakománnyal a gépen a fő gomb a vonatot indítja (kényszerített eladás) – eddig ilyenkor is „Kirakodás” maradt,
      ami azonnal leállt */
   if(has&&DEP.stock()>=val('s')-1e-6){if(away)return{t:'{i:loco} A depó tele – a vonat úton… '+Math.max(0,Math.ceil((S.tw.t1-now())/1e3))+' mp',dis:1,k:'away'};
-   if(p.out.length)return{t:p.cash>0?'{i:loco} Vonat indítása – eladás '+ft(p.cash)+' ('+fk(p.kg)+')':'{i:loco} Vonat indítása – elszállítás '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
+   if(p.out.length)return{t:p.cash>0?'{i:loco} Vonat indítása – eladás '+ft(p.cash).replace(/ /g,'\u00a0')+' ('+DEP.load(p)+')':'{i:loco} Vonat indítása – elszállítás '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
    return{t:'A depó tele – nincs eladható anyag',dis:1,k:'none'}}
-  if(has)return{t:'{i:arrD} Kirakodás – '+fk(sum(S.cg)),dis:0,k:'start',fn:()=>DEP.all()};
+  if(has)return{t:'{i:arrD} Kirakodás – '+fk(sum(S.cg)),dis:0,k:'start',fn:()=>DEP.start()};
   if(away)return{t:'{i:loco} Úton… '+Math.max(0,Math.ceil((S.tw.t1-now())/1e3))+' mp',dis:1,k:'away'};
-  if(p.out.length)return{t:p.cash>0?'{i:loco} Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')':'{i:loco} Elszállítás – '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
+  if(p.out.length)return{t:p.cash>0?'{i:loco} Vonat indítása – eladás '+ft(p.cash).replace(/ /g,'\u00a0')+' ('+DEP.load(p)+')':'{i:loco} Vonat indítása – elszállítás '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
   return{t:'Nincs mit kirakodni vagy eladni',dis:1,k:'none'}},
  bar(){const a=DEP.act();return`<div class="dpBar${a.dis?' idle':''}"><button class="du-btn b ${a.k==='sell'||a.k==='start'?'du-btn--primary':'du-btn--secondary g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
  // ---------- eladás: vonat ----------
  trainAway(){return !!S.tw&&now()<S.tw.t1},
- plan(){ // a vonat a legértékesebb (Ft/kg) anyagot viszi előre, a kapacitásig
-  DEP.age();const capK=val('v'),it=[];
-  for(const n in S.dpf){const c=S.dpf[n],f=FD.find(x=>x[0]==n);if(f&&c>0)it.push({k:'f',n,c,m:f[4],u:f[5]/Math.max(f[4],1e-9),p:f[5]})}
-  for(const n in S.dp){const kg=S.dp[n],b=bp(n);if(kg>0&&b!=null){const p=price(n,b)*DEP.q(n);it.push({k:'m',n,c:kg,m:1,u:p,p,pre:Math.min(kg,(S.dpp&&S.dpp[n])||0)})}}
-  it.sort((a,b)=>b.u-a.u);let left=capK,cash=0,kg=0;const out=[];
-  for(const e of it){if(left<=0)break;let take=e.k==='f'?Math.min(e.c,Math.floor(left/Math.max(e.m,1e-9))):Math.min(e.c,left);if(!(take>0))continue;const m=take*e.m;const pre=Math.min(take,e.pre||0);out.push({k:e.k,n:e.n,take,pre});cash+=(take-pre)*e.p;kg+=m;left-=m}
-  return{out,cash,kg}},
+ items(){DEP.age();const it=[];
+  for(const n in S.dpf){const c=S.dpf[n],f=FD.find(x=>x[0]==n);if(f&&c>0)it.push({k:'f',n,c,m:Math.max(f[4],1e-9),p:f[5]})}
+  for(const n in S.dp){const kg=S.dp[n],b=bp(n);if(kg>0&&b!=null)it.push({k:'m',n,c:kg,m:1,p:price(n,b)*DEP.q(n),pre:(S.dpp&&S.dpp[n])||0})}
+  return it},
+ plan(){return SALE.plan(DEP.items(),val('v'))}, // a vonat a legértékesebb (Ft/kg) anyagot viszi előre, a kapacitásig (core/game/depotsale.js)
+ worth(){return SALE.worth(DEP.items())},
+ // a gomb rakomány-felirata: ha a vagonok nem viszik el az egész készletet, „elvitt / teljes”
+ load(p){const all=DEP.stock()+Object.keys(S.dpf).reduce((t,n)=>t+S.dpf[n]*kgf(n),0);return fk(p.kg)+(all>p.kg*1.001+.5?' / '+fk(all):'')},
  ship(){
   if(!base())return toast('A vonatot a bázison lehet megrakni.');if(DEP.trainAway())return toast('A vonat úton van.');
   const p=DEP.plan();if(!p.out.length)return toast('Nincs mit eladni – előbb ürítsd ki a gépet a depóba.');
   for(const e of p.out){if(e.k==='f'){S.dpf[e.n]-=e.take;if(S.dpf[e.n]<=0)delete S.dpf[e.n]}else{S.dp[e.n]-=e.take;if(S.dpp&&S.dpp[e.n]){S.dpp[e.n]-=e.pre||0;if(S.dpp[e.n]<1e-6)delete S.dpp[e.n]}if(S.dp[e.n]<1e-6){delete S.dp[e.n];delete S.dq[e.n];if(S.dpp)delete S.dpp[e.n]}}}
-  S.cash+=p.cash;S.tw={t0:now(),t1:now()+val('m')*1e3,kg:p.kg,cash:p.cash};
+  S.cash+=p.cash;if(p.cash>0)DEP.flash=1;S.tw={t0:now(),t1:now()+val('m')*1e3,kg:p.kg,cash:p.cash};
   msg('{i:loco} A vonat elindult ('+fk(p.kg)+')'+(p.cash>0?' – kifizetve: '+ft(p.cash):' – az árát már a kirakodáskor megkaptad'));toast(p.cash>0?'{i:loco} Eladva: '+ft(p.cash):'{i:loco} Elszállítva: '+fk(p.kg));if(W.beep){beep(180,.5,.18,'sawtooth');setTimeout(()=>beep(240,.4,.14,'sawtooth'),280)}
   DEP.refresh()},
  // ---------- épületek ----------
@@ -133,7 +131,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  stockHtml(){DEP.age();let rows='';
   for(const n in S.dp){const kg=S.dp[n];if(kg<=0)continue;const bb=bp(n);if(bb==null)continue;const q=DEP.q(n),u=price(n,bb)*q;rows+=`<tr><td>${W.DUI?'<i class="dtc" style="background:hsl('+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0)+',55%,52%)"></i>':''}${n}</td><td>${fk(kg)}</td><td>${Math.round(q*100)}%</td><td>${ft(kg*u)}</td></tr>`}
   for(const n in S.dpf){const f=FD.find(x=>x[0]==n),c=S.dpf[n];if(!f)continue;rows+=`<tr><td>${n} ×${c}</td><td>${fk(c*f[4])}</td><td>–</td><td>${ft(c*f[5])}</td></tr>`}
-  return rows?`<table>${rows}</table><div class="mu">${L('A tárolt anyag minősége napi '+DECAY*100+'%-ot romlik (legfeljebb '+Math.round((1-QMIN)*100)+'%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.','Stored material loses '+DECAY*100+'% quality per day (at most '+Math.round((1-QMIN)*100)+'%). Prices fluctuate ±15% daily; relics are bought by the museum.')}</div>`:''},
+  return rows?`<table>${rows}</table><div>${L('A készlet értéke ma','Stock value today')}: <b>${ft(DEP.worth())}</b></div><div class="mu">${L('A tárolt anyag minősége napi '+DECAY*100+'%-ot romlik (legfeljebb '+Math.round((1-QMIN)*100)+'%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.','Stored material loses '+DECAY*100+'% quality per day (at most '+Math.round((1-QMIN)*100)+'%). Prices fluctuate ±15% daily; relics are bought by the museum.')}</div>`:''},
  // egy képernyő, görgetés nélkül: mérőgombok, a jelenet, fejlesztések, műveleti sáv
  html(){
   DEP.age();const b=base(),sk=DEP.stock(),cs=val('s'),away=DEP.trainAway(),w=S.tw,left=away?Math.max(0,Math.ceil((w.t1-now())/1e3)):0,ic=n=>W.ICN?ICN(n):'';

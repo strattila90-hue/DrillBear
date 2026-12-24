@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"Vzhled, lak a kování:",
 "Tracks tab":"karta Pásy",
 "FULL · HOME":"PLNÝ · DOMŮ",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Uskladněný materiál ztrácí denně {0}% kvality (nejvýš {1}%). Ceny denně kolísají o ±15%; relikvie kupuje muzeum.",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"Uskladněný materiál ztrácí denně {0}% kvality (nejvýš {1}%). Ceny denně kolísají o ±{2}%; relikvie kupuje muzeum.",
 "Unloading, selling and upgrades only at base":"Vykládka, prodej a vylepšení jen na základně",
 "Depot – details":"Depo – podrobnosti",
 "Office":"Kancelář",
@@ -2476,6 +2476,11 @@ W.I18N_PACK={
 "Deeper stop":"Hlubší zastávka",
 "Fare: ":"Jízdné: ",
 "A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"Stálý výtah do hlubin: za dvě až tři vteřiny jsi dole a odveze tě i nahoru.",
-"The next section can be built once the machine has been this deep: ":"Další úsek lze postavit, až stroj jednou byl takhle hluboko: "
+"The next section can be built once the machine has been this deep: ":"Další úsek lze postavit, až stroj jednou byl takhle hluboko: ",
+"You are paid for the train you send off.":"Peníze dostaneš za odeslaný vlak.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peníze dostaneš za odeslaný vlak.",
+"Start the train – sell {0} ({1})":"Spustit vlak – prodej {0} ({1})",
+"Start the train – haul away {0}":"Spustit vlak – odvoz {0}",
+"Stock value today":"Dnešní hodnota zásob"
 };
 })(typeof window!=='undefined'?window:globalThis);

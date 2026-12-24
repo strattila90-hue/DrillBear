@@ -27,7 +27,7 @@ const DUI={sig:'',last:{},
   const set=(id,pct)=>{const e=q(id);if(!e)return;const v=(pct*100).toFixed(1);if(DUI.last[id]!==v&&(Date.now()-(DUI.lt&&DUI.lt['h'+id]||0)>120)){DUI.lt=DUI.lt||{};DUI.lt['h'+id]=Date.now();DUI.last[id]=v;e.style.height=v+'%'}};
   const now=Date.now(),slow={dtUse:1,dtMt:1,dtDt:1,dpAct:1};DUI.lt=DUI.lt||{};const txt=(id,t)=>{const e=q(id);if(e&&DUI.last[id]!==t){if(slow[id]&&now-(DUI.lt[id]||0)<300)return;DUI.lt[id]=now;DUI.last[id]=t;e.textContent=t}};
   if(DEP.job)txt('dpAct',DEP.act().t);
-  if(DEP.job&&DEP.paid>(DUI.pp||0)+1&&now-(DUI.pt||0)>700){DUI.pp=DEP.paid;DUI.pt=now;const h=q('hd');if(h){h.classList.remove('cashUp');void h.offsetWidth;h.classList.add('cashUp')}}if(!DEP.job)DUI.pp=0; // ürítés közben élőben: maradék + már kifizetett összeg
+  if(DEP.flash){DEP.flash=0;const h=q('hd');if(h){h.classList.remove('cashUp');void h.offsetWidth;h.classList.add('cashUp')}} // az elküldött vonat ára: a pénzkijelző felvillan
   set('dtM',f.m);set('dtD',f.d);
   txt('dtUse',fk(DEP.used())+' / '+fk(cap()));txt('dtMt',fk(DEP.used())+' / '+fk(cap()));txt('dtDt',fk(DEP.stock())+' / '+fk(DEP.val('s')));
   txt('dtTt',DUI.train());if(now-(DUI.ot||0)>500){DUI.ot=now;for(const k in DEP.BLD){const e=q('up_'+k);if(e){const c=DX.can(k);if(e.classList.contains('ok')!==c)e.classList.toggle('ok',c)}}}

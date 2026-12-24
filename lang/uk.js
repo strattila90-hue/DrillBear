@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"Вигляд, фарба й кування:",
 "Tracks tab":"вкладка Гусениці",
 "FULL · HOME":"ПОВНО · ДОДОМУ",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"Матеріал на складі втрачає {0}% якості за день (щонайбільше {1}%). Ціни щодня коливаються на ±15%; реліквії купує музей.",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"Матеріал на складі втрачає {0}% якості за день (щонайбільше {1}%). Ціни щодня коливаються на ±{2}%; реліквії купує музей.",
 "Unloading, selling and upgrades only at base":"Розвантаження, продаж і покращення лише на базі",
 "Depot – details":"Депо – деталі",
 "Office":"Офіс",
@@ -2476,6 +2476,11 @@ W.I18N_PACK={
 "Deeper stop":"Глибша зупинка",
 "Fare: ":"Плата за проїзд: ",
 "A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"Постійний ліфт у глибину: за дві-три секунди ти внизу, і нагору він теж везе.",
-"The next section can be built once the machine has been this deep: ":"Наступну ділянку можна збудувати, коли машина вже побувала на такій глибині: "
+"The next section can be built once the machine has been this deep: ":"Наступну ділянку можна збудувати, коли машина вже побувала на такій глибині: ",
+"You are paid for the train you send off.":"Гроші ти отримаєш за відправлений поїзд.",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Розвантаження завершено. Гроші ти отримаєш за відправлений поїзд.",
+"Start the train – sell {0} ({1})":"Запустити потяг – продаж {0} ({1})",
+"Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
+"Stock value today":"Вартість запасів сьогодні"
 };
 })(typeof window!=='undefined'?window:globalThis);

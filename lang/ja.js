@@ -1891,7 +1891,7 @@ W.I18N_PACK={
 "Look, paint and forging:":"外観・塗装・鍛造:",
 "Tracks tab":"履帯タブ",
 "FULL · HOME":"満杯 · 帰還",
-"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±15% daily; relics are bought by the museum.":"保管品は1日{0}%ずつ品質が低下(最大{1}%)。価格は毎日±15%変動。遺物は博物館が買い取ります。",
+"Stored material loses {0}% quality per day (at most {1}%). Prices fluctuate ±{2}% daily; relics are bought by the museum.":"保管品は1日{0}%ずつ品質が低下(最大{1}%)。価格は毎日±{2}%変動。遺物は博物館が買い取ります。",
 "Unloading, selling and upgrades only at base":"荷下ろし・売却・強化は基地でのみ",
 "Depot – details":"デポ – 詳細",
 "Office":"事務所",
@@ -2476,6 +2476,11 @@ W.I18N_PACK={
 "Deeper stop":"深い停車場",
 "Fare: ":"料金：",
 "A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.":"地底への常設リフト：2～3秒で下に着き、上りにも使えます。",
-"The next section can be built once the machine has been this deep: ":"次の区間は、機体がこの深さに到達すると建設できます："
+"The next section can be built once the machine has been this deep: ":"次の区間は、機体がこの深さに到達すると建設できます：",
+"You are paid for the train you send off.":"お金は列車を送り出したときに入ります。",
+"{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 荷下ろし完了。お金は列車を送り出したときに入ります。",
+"Start the train – sell {0} ({1})":"列車を出す – 売却 {0} ({1})",
+"Start the train – haul away {0}":"列車を出す – 搬出 {0}",
+"Stock value today":"本日の在庫価値"
 };
 })(typeof window!=='undefined'?window:globalThis);
