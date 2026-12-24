@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"Preliačiny plášťa oslabili konštrukciu o ďalších {0}%.",
 "The rock was hotter than the heat limit, so the hull softened.":"Hornina bola teplejšia než tepelný limit, plášť zmäkol.",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Ťukni hore na malý stroj: zaťaženie konštrukcie nad 80% je nebezpečné, vtedy sa vráť.",
-"A stronger armor ({0}) withstands higher pressure.":"Silnejší pancier ({0}) znesie vyšší tlak."
+"A stronger armor ({0}) withstands higher pressure.":"Silnejší pancier ({0}) znesie vyšší tlak.",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} Pohon sa vymkol kontrole – STROJ VYBUCHUJE!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} Výbuch zanechal v hĺbke dutinu na mieste starého stroja. S novým ju môžeš vyhľadať.",
+"Blast cavity":"Dutina po výbuchu",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Steny roztavené na sklo a zrútené balvany: tu vybuchol jeden z tvojich predošlých strojov.",
+"Yield: {0} kt · magnitude: {1}":"Sila: {0} kt · magnitúda: {1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Výbuch mal silu {0} kiloton a vyvolal otras s magnitúdou {1}.",
+"It left a cavity about {0} m wide that you can find with the new machine.":"Zanechal dutinu širokú asi {0} m, ktorú môžeš s novým strojom nájsť."
 };
 })(typeof window!=='undefined'?window:globalThis);

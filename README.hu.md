@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.51 – nukleáris jellegű robbanás
+- **Ha elkopott fúrófejnél nem állítod le a motort, a hajtómű felrobban:** kettős villanás, izzó üreg, lökéshullám és repedések a kőzetben, a járaton visszacsapó láng, beomló mennyezet. A felszín közelében gombafelhő is emelkedik.
+- **Üreg marad utána:** a régi gép helyén megtalálod, és az új géppel be is mehetsz.
+
 ## v7.50 – összeroppanás
 - **A kőzet összeroppanthatja a gépet:** 80%-os terhelés fölött recseg a szerkezet, 95%-tól horpad a héj, 101%-tól 5 másodperced van felfelé indulni. 120%-nál azonnal összeroppan.
 - **A horpadás megmarad:** a kemény becsapódás és a túlterhelés a felszíni javításig gyengíti a héjat. Távollét alatt a gép időben megáll, és megvár.

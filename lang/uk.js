@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"Вм’ятини корпусу ослабили конструкцію ще на {0}%.",
 "The rock was hotter than the heat limit, so the hull softened.":"Порода була гарячіша за теплову межу, і корпус розм’як.",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Торкнись маленької машини вгорі: навантаження на корпус понад 80% небезпечне, тоді повертайся.",
-"A stronger armor ({0}) withstands higher pressure.":"Міцніша броня ({0}) витримує більший тиск."
+"A stronger armor ({0}) withstands higher pressure.":"Міцніша броня ({0}) витримує більший тиск.",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} Привід вийшов з-під контролю – МАШИНА ВИБУХАЄ!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} Вибух залишив у глибині порожнину на місці старої машини. З новою її можна відшукати.",
+"Blast cavity":"Порожнина від вибуху",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Стіни, розплавлені на скло, та обвалені брили: тут вибухнула одна з твоїх попередніх машин.",
+"Yield: {0} kt · magnitude: {1}":"Потужність: {0} кт · магнітуда: {1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Вибух мав потужність {0} кілотонн і спричинив поштовх магнітудою {1}.",
+"It left a cavity about {0} m wide that you can find with the new machine.":"Він залишив порожнину завширшки близько {0} м, яку можна знайти новою машиною."
 };
 })(typeof window!=='undefined'?window:globalThis);

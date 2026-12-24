@@ -26,5 +26,12 @@ function under(o,w,rho,h){w=kt(w);h=pos(h);rho=pos(rho);const c=Math.cbrt(w),q=M
  o.cavM=K.CAV_C*c/Math.pow(q,.25);o.growS=K.CAV_GROW_S*c;o.crackM=K.CRACK_K*o.cavM;
  o.vent=w>0?X.clamp(1-h/(K.DOB_M*c),0,1):0;o.mb=w>0?Math.max(0,K.MB_A+K.MB_B*Math.log10(w)):0;return o}
 function cavity(o,t){const a=X.clamp(X.div(pos(t),o.growS),0,1),b=1-a;return o.cavM*(1-b*b*b)}
-W.BLAST=Object.freeze({yieldKt,over,fireball,pulse,light,under,cavity});
+// a jelenet u = 0..1 aránya -> valós idő (s), logaritmikusan lassítva, hogy a két villanás külön látszódjon
+function real(w,u){w=kt(w);if(!(w>0))return 0;pulse(PU,w);const a=PU.minS*K.NK_R0,b=PU.maxS*K.NK_R1;return a*Math.pow(b/a,X.clamp(X.fin(u,0),0,1))}
+// a kőzet izzása a jelenetben, 1 -> 0 (sugárzó hűlés: lassuló)
+function heat(t){const a=1+pos(t)/K.NK_COOL_S;return 1/(a*a)}
+const UN={cavM:0,growS:0,crackM:0,vent:0,mb:0};
+// a játékban megmaradó üreg sugara, m; 0: a felszínhez túl közel beomlik
+function room(w,rho,d){d=pos(d);under(UN,w,rho,d);const r=Math.min(UN.cavM,K.CAV_R_MAX,d-K.CAV_ROOF_M);return r>=K.CAV_R_MIN?r:0}
+W.BLAST=Object.freeze({yieldKt,over,fireball,pulse,light,under,cavity,real,heat,room});
 })(typeof window!=='undefined'?window:globalThis);

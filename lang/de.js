@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"Dellen in der Hülle schwächten die Struktur um weitere {0}%.",
 "The rock was hotter than the heat limit, so the hull softened.":"Das Gestein war heißer als die Wärmegrenze, die Hülle wurde weich.",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"Tippe oben auf die kleine Maschine: Eine Strukturlast über 80% ist gefährlich, kehr dann um.",
-"A stronger armor ({0}) withstands higher pressure.":"Eine stärkere Panzerung ({0}) hält höherem Druck stand."
+"A stronger armor ({0}) withstands higher pressure.":"Eine stärkere Panzerung ({0}) hält höherem Druck stand.",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} Der Antrieb ist durchgegangen – DIE MASCHINE EXPLODIERT!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} Die Explosion hinterließ in der Tiefe einen Hohlraum, wo die alte Maschine war. Mit der neuen kannst du ihn suchen.",
+"Blast cavity":"Explosionshöhle",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"Zu Glas geschmolzene Wände und herabgestürzte Felsblöcke: Hier explodierte eine deiner früheren Maschinen.",
+"Yield: {0} kt · magnitude: {1}":"Sprengkraft: {0} kt · Magnitude: {1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"Die Explosion hatte {0} Kilotonnen und löste ein Beben der Magnitude {1} aus.",
+"It left a cavity about {0} m wide that you can find with the new machine.":"Sie hinterließ einen etwa {0} m breiten Hohlraum, den du mit der neuen Maschine finden kannst."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"舱体凹痕使结构又削弱了 {0}%。",
 "The rock was hotter than the heat limit, so the hull softened.":"岩石温度超过耐热极限,舱体软化了。",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"点按上方的小机器:结构负荷超过 80% 就很危险,应当返回。",
-"A stronger armor ({0}) withstands higher pressure.":"更强的装甲 ({0}) 能承受更高的压力。"
+"A stronger armor ({0}) withstands higher pressure.":"更强的装甲 ({0}) 能承受更高的压力。",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} 驱动核心失控 – 机器爆炸!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} 爆炸在旧机器所在的深处留下了一个空洞,可以用新机器去寻找。",
+"Blast cavity":"爆炸空洞",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"熔成玻璃的岩壁和坍塌的巨石:你之前的一台机器在这里爆炸。",
+"Yield: {0} kt · magnitude: {1}":"当量:{0} kt · 震级:{1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆炸当量为 {0} 千吨,引发了 {1} 级地震。",
+"It left a cavity about {0} m wide that you can find with the new machine.":"留下了一个宽约 {0} m 的空洞,可以用新机器找到它。"
 };
 })(typeof window!=='undefined'?window:globalThis);

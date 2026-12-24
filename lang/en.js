@@ -1777,5 +1777,10 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:press} A HÉJ HORPAD – szerkezeti terhelés {0}%! Menj feljebb: koppints ide ({i:home})":"{i:press} THE HULL IS BUCKLING – structural load {0}%! Go up: tap here ({i:home})",
 "{i:press} A szerkezet recseg – terhelés {0}%. Ne menj mélyebbre! Haza: koppints ide ({i:home})":"{i:press} The structure is creaking – load {0}%. Do not go deeper! Head home: tap here ({i:home})",
 "A gép összeroppant":"The machine was crushed",
-"· horpadás {0}%":"· dents {0}%"
+"· horpadás {0}%":"· dents {0}%",
+"{i:flame} A hajtómű elszabadult – A GÉP FELROBBAN!":"{i:flame} The core ran away – THE MACHINE EXPLODES!",
+"{i:cave} A robbanás üreget hagyott a mélyben a régi gép helyén. Az új géppel megkeresheted.":"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.",
+"Felrobbant gép ürege":"Blast cavity",
+"Üvegessé olvadt falak és beomlott kőtömbök: itt robbant fel egy korábbi géped.":"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.",
+"Hatóerő: {0} kt · magnitúdó: {1}":"Yield: {0} kt · magnitude: {1}"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

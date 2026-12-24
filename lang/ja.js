@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"船体のへこみで構造がさらに {0}% 弱っていました。",
 "The rock was hotter than the heat limit, so the hull softened.":"岩盤が耐熱限界より熱く、船体が軟化しました。",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"上の小さなマシンをタップ:構造負荷が 80% を超えたら危険です。引き返しましょう。",
-"A stronger armor ({0}) withstands higher pressure.":"より強い装甲 ({0}) は高い圧力に耐えます。"
+"A stronger armor ({0}) withstands higher pressure.":"より強い装甲 ({0}) は高い圧力に耐えます。",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} 動力炉が暴走 – マシンが爆発します!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} 爆発で、古いマシンのあった深部に空洞が残りました。新しいマシンで探せます。",
+"Blast cavity":"爆発の空洞",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"ガラス状に溶けた壁と崩れ落ちた岩塊:以前のマシンがここで爆発しました。",
+"Yield: {0} kt · magnitude: {1}":"威力:{0} kt · マグニチュード:{1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"爆発の威力は {0} キロトンで、マグニチュード {1} の地震を起こしました。",
+"It left a cavity about {0} m wide that you can find with the new machine.":"幅約 {0} m の空洞が残り、新しいマシンで見つけられます。"
 };
 })(typeof window!=='undefined'?window:globalThis);

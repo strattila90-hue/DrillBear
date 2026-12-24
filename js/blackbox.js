@@ -77,7 +77,8 @@ const BB={buf:[],acc:0,MAX:90,
    out.tips.push(L('Indulás előtt javíttasd 100%-ra a páncélt a műhelyben.','Repair the armor to 100% in the Workshop before you set out.'));
    if(!r.abk)out.tips.push(L('Kapcsold be a fékautomatát (AUTO gomb a fékkar fölött): a talaj közelében magától lassít.','Turn on the automatic brake (AUTO button above the brake lever): it slows down near the ground by itself.'));
    if(nx)out.tips.push(L('Erősebb páncéllal ('+nx[0]+') nagyobb nyomást is elbírsz.','A stronger armor ('+nx[0]+') withstands higher pressure.'))}
-  else if(r.k==='core'){
+  else if(r.k==='core'){const n1=v=>v.toFixed(1),dc=s=>s.replace('.',typeof I18N!=='undefined'?I18N.dc:',');
+   if(I.w>0){const a=n1(+I.w),m=n1(+I.mb||0);out.why.push(L('A robbanás ereje '+dc(a)+' kilotonna volt, '+dc(m)+' magnitúdójú rengést keltett.','The blast yielded '+dc(a)+' kilotons and caused a magnitude '+dc(m)+' quake.'));if(I.r>0)out.how.push(L('A helyén kb. '+Math.round(I.r*2)+' m széles üreg maradt, az új géppel megtalálhatod.','It left a cavity about '+Math.round(I.r*2)+' m wide that you can find with the new machine.'))}
    out.title=L('{i:blast} A gép felrobbant – elkopott a fúrófej','{i:blast} The machine exploded – the drill bit wore out');
    out.what=L('A fúrófej '+at+' teljesen elkopott, a hajtómű megszaladt, és a motor nem állt le időben.','The drill bit wore out completely'+at+', the core ran away and the engine was not shut down in time.');
    out.tips.push(L('Ha elindul a visszaszámlálás, azonnal állítsd le a motort. Utána a gép a kész járatokban még haza tud menni.','When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.'));

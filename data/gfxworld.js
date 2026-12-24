@@ -23,7 +23,7 @@ W.GWDATA=deep({
  VEIN_TINT:['#ffd24a','#e8915a','#bcd8ff','#62e6a8'],
  // barlangok (js/caves.js alakja és fajtái)
  CAVE_MAX:12, CAVE_N:28, CAVE_HALO:1.06, CAVE_HALO_A:.35, CAVE_MS:250,
- CAVE_TINT:{art:'#7a5638',fun:'#2f6a60',lake:'#2e5470',cry:'#5a3c86',ali:'#44525e',hell:'#9a3014'},
+ CAVE_TINT:{art:'#7a5638',fun:'#2f6a60',lake:'#2e5470',cry:'#5a3c86',ali:'#44525e',nuk:'#4a3226',hell:'#9a3014'},
  CAVE_RIM_A:.16,
  // folyadékok: tó (víz), pokol-barlang (láva), külső mag (folyó fém) – közös zajtextúra (fx_noise)
  FLUID:{

@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"أضعفت انبعاجات الهيكل البنية بنسبة {0}% إضافية.",
 "The rock was hotter than the heat limit, so the hull softened.":"كانت الصخور أسخن من الحد الحراري فلان الهيكل.",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"اضغط على الآلة الصغيرة في الأعلى: حمل الهيكل فوق 80% خطير، فعُد حينها.",
-"A stronger armor ({0}) withstands higher pressure.":"درع أقوى ({0}) يتحمل ضغطًا أعلى."
+"A stronger armor ({0}) withstands higher pressure.":"درع أقوى ({0}) يتحمل ضغطًا أعلى.",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} خرج المحرك عن السيطرة – الآلة تنفجر!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} ترك الانفجار تجويفًا في الأعماق مكان الآلة القديمة. يمكنك البحث عنه بالآلة الجديدة.",
+"Blast cavity":"تجويف الانفجار",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"جدران انصهرت زجاجًا وكتل صخرية منهارة: هنا انفجرت إحدى آلاتك السابقة.",
+"Yield: {0} kt · magnitude: {1}":"القوة: {0} kt · الشدة: {1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"بلغت قوة الانفجار {0} كيلوطن وأحدث هزة بشدة {1}.",
+"It left a cavity about {0} m wide that you can find with the new machine.":"ترك تجويفًا عرضه نحو {0} m يمكنك العثور عليه بالآلة الجديدة."
 };
 })(typeof window!=='undefined'?window:globalThis);

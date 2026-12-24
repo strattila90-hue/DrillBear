@@ -26,6 +26,11 @@ W.WRECK=F({
  CAV_C:59,                    // üregsugár: R = C·W^(1/3)/(ρ·h)^(1/4) (kt, g/cm³, m); gránit, Hardhat
  CAV_H_MIN:10,CAV_GROW_S:.09, // a képlet legkisebb mélysége, m; az üreg tágulásának ideje 1 kt-nál (~ W^(1/3)), s
  CRACK_K:3.5,DOB_M:120,       // repedezett zóna / üregsugár; 120·W^(1/3) m alatt a robbanás bent marad
+ NK_PRE_S:1.6,NK_GAP_S:.14,NK_FLASH_S:1.9,NK_GROW_S:1.3, // a jelenet: túltöltődés, csend előtte; a kettős villanás és a tágulás lassított hossza, s
+ NK_FALL_S:2.4,NK_HUD_S:7,NK_END_S:11.5, // a mennyezet omlása (a detonáció után), a felirat, a jelenet vége, s
+ NK_R0:.02,NK_R1:12,NK_COOL_S:2.6, // a lassított idő kezdete (a minimumhoz) és vége (a 2. csúcshoz képest); az izzás hűlési ideje, s
+ NK_ZOOM:.7,NK_CAM_M:60, // sekély robbanás: a kamera távolítása; ennél kisebb mélységben emelkedik fel a felszínhez, m
+ CAV_R_MIN:3,CAV_R_MAX:16,CAV_ROOF_M:4,CAV_FLAT:.85, // a megmaradó üreg sugarának határai, legkisebb fedőkőzet, m; magasság / szélesség
  MB_A:4.45,MB_B:.75           // testhullám-magnitúdó kemény kőzetben: A + B·lg(W)
 });
 })(typeof window!=='undefined'?window:globalThis);

@@ -2458,6 +2458,13 @@ W.I18N_PACK={
 "Dents in the hull weakened the structure by another {0}%.":"खोल की पिचकन ने ढांचे को और {0}% कमज़ोर किया।",
 "The rock was hotter than the heat limit, so the hull softened.":"चट्टान ताप सीमा से ज़्यादा गर्म थी, इसलिए खोल नरम पड़ गया।",
 "Tap the small machine at the top: a structural load above 80% is dangerous, so turn back.":"ऊपर छोटी मशीन पर टैप करें: ढांचे पर 80% से ज़्यादा भार खतरनाक है, तब लौट आएँ।",
-"A stronger armor ({0}) withstands higher pressure.":"मज़बूत कवच ({0}) ज़्यादा दबाव सहता है।"
+"A stronger armor ({0}) withstands higher pressure.":"मज़बूत कवच ({0}) ज़्यादा दबाव सहता है।",
+"{i:flame} The core ran away – THE MACHINE EXPLODES!":"{i:flame} इंजन बेकाबू हो गया – मशीन फट रही है!",
+"{i:cave} The blast left a cavity deep down where the old machine was. You can look for it with the new one.":"{i:cave} विस्फोट ने गहराई में पुरानी मशीन की जगह एक गुहा छोड़ी है। नई मशीन से उसे खोज सकते हैं।",
+"Blast cavity":"विस्फोट की गुहा",
+"Walls melted to glass and fallen boulders: one of your earlier machines exploded here.":"काँच बनी पिघली दीवारें और गिरे हुए शिलाखंड: आपकी एक पुरानी मशीन यहीं फटी थी।",
+"Yield: {0} kt · magnitude: {1}":"शक्ति: {0} kt · तीव्रता: {1}",
+"The blast yielded {0} kilotons and caused a magnitude {1} quake.":"विस्फोट की शक्ति {0} किलोटन थी और उसने {1} तीव्रता का भूकंप पैदा किया।",
+"It left a cavity about {0} m wide that you can find with the new machine.":"इसने लगभग {0} m चौड़ी गुहा छोड़ी, जिसे नई मशीन से खोजा जा सकता है।"
 };
 })(typeof window!=='undefined'?window:globalThis);

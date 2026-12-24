@@ -22,7 +22,7 @@ const CDN={TX,el:null,_b:0,
   if(!S.en||S.hw<100||S.depth<=0){const saved=!S.en;CDN.clear();if(saved)msg(TX.ok);return}
   if(CDN.menu()){if(CDN.el)CDN.el.style.display='none';return}
   const n=Math.max(0,s-Math.min(dt,.25));S.cdn=n;CDN._b-=dt;if(CDN._b<=0){CDN._b=n>3?1:.5;if(typeof beep==='function')beep(n>3?900:1400,.12,.16);try{if(W.NAT&&NAT.hap)NAT.hap(CDN.HAP)}catch(e){}}
-  if(n<=0){CDN.clear();if(W.DMG)DMG.explode(TX.why,{k:'core'});return}
+  if(n<=0){CDN.clear();if(W.DMG)DMG.explode(TX.why,NUK.info());return}
   CDN.show(n)},
  HAP:[60],
  show(n){let p=CDN.el;if(!document.getElementById)return;if(!p){p=CDN.el=document.createElement('div');p.id='cdnP';p.className='cdnBox';p.setAttribute('role','alertdialog');
