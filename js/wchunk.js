@@ -149,6 +149,10 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   if(s<0){WCH.clear(WCH.B);WCH.clear(WCH.C);R.n=Math.max(0,R.n-F.length);R.cs=NaN;R.m=0;R.n0=0;WCH.st.shift++;return true}
   for(let q=0;q<s;q++){const t=F[q];WCH.inv(+t[0],+t[1],+t[2],+t[3])}
   R.n=Math.max(0,R.n-s);R.tk=Math.max(-1,R.tk-s);const n0=R.n0|0;if(n0>s)R.qf.copyWithin(0,s,n0);R.n0=Math.max(0,n0-s);R.m=Math.max(0,(R.m|0)-s);R.cs=NaN;WCH.st.shift++;return true},
+ /* v7.50: beomlás (js/collapse.js) – a kieső szakaszok (out) célzottan ürítik a darabjaikat, a megmaradó lista állapota (tn) átindexelődik;
+    enélkül a lista rövidülése az egész járatkészletet újrasütné. */
+ drop(old,tn,out){const R=WCH.TR;if(R.arr!==old)return;const n0=R.n0|0;let k2=0,b=0,q0=0;for(let k=0;k<old.length;k++){const t=old[k];if(out.has(t)){WCH.inv(+t[0],+t[1],+t[2],+t[3]);if(k<R.tk)b++;continue}if(k<n0&&k<R.qf.length){R.qf[k2]=R.qf[k];q0=k2+1}k2++}
+  R.arr=tn;WCH.snap(tn);R.n0=q0;R.m=0;R.cs=NaN;if(R.tk>=0)R.tk=Math.max(-1,R.tk-b)},
  /* v7.48: MOVE_PX világpuffer-képpont méterben */
  eps(){const v=WCH.P.K*WCH.P.sc;return v>0?(D.MOVE_PX||0)/v:0},
  track(){const S_=W.S||(typeof S!=='undefined'?S:null),tn=S_&&S_.tn;if(!Array.isArray(tn))return;const R=WCH.TR,N=D.LASTN|0||4;

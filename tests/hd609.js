@@ -5,7 +5,7 @@ const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z55) v6.09: akna-szerelvények');
 const cvs=()=>{const n={c:0};const c=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{n.c++;for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad=(n.bad||0)+1},set:(o,k,v)=>(o[k]=v,true)});return{c,n}};
 t('regisztrálva; csak Dioráma módban, a függőleges járat után, a gallér a vágáson kívül (felszínre érő akna)',()=>{const h=rd('index.html'),sw=rd('sw.js');
- ok(h.indexOf('js/hd2dshaft.js')>0&&sw.includes("'js/hd2dshaft.js'"));ok(/tunV\(x,a2,b2,X1,oy,kk,lcc\);if\(wbx&&window\.HSHAFT\)HSHAFT\.seg\(x,a2,b2,X1,oy,K\)/.test(h));
+ ok(h.indexOf('js/hd2dshaft.js')>0&&sw.includes("'js/hd2dshaft.js'"));ok(/tunV\(x,a2,b2,X1,oy,kk,lcc\);if\(cr\)CLP\.crack\(x,cr,1,a2,b2,X1,oy,K\);if\(wbx&&window\.HSHAFT\)HSHAFT\.seg\(x,a2,b2,X1,oy,K\)/.test(h));
  ok(/x\.restore\(\);if\(wbx&&window\.HSHAFT&&!hill\)for\(let i=0;i<S\.tn\.length;i\+\+\)/.test(h));ok(/HSHAFT\.collar\(x,X1,Ys\)/.test(h))});
 t('adatok: a szerelvények az aknán belül vannak, a lépések pozitívak, a színek érvényesek',()=>{const g=boot(),D=g.sb.THEMEDATA.HSHAFT,HEX=/^#[0-9a-f]{6}$/i;ok(Object.isFrozen(D));
  ok(D.IN>0&&D.IN<22&&D.SET_M>0&&D.RUNG_M>0&&D.FLANGE_M>0&&D.BRACE>=0&&D.BRACE<=1&&D.COL>0&&D.COL_H>0&&D.HZ>0&&D.HZ<=D.COL_H);

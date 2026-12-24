@@ -59,7 +59,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  // új kimart rekord az orr mostani helyétől s1-ig
  cut(s1){const st=LK.st,e=LK.env;K_.box(e,st.s,s1,st.o,st.tmp,LK.BX);
   if(LK.pl&&LK.pl.pd){const b=LK.BX,x0=b[0],y0=b[1],x1=b[2],y1=b[3];e.sd=-e.sd;K_.box(e,st.s,s1,st.o,st.tmp,b);e.sd=-e.sd;b[0]=Math.min(b[0],x0);b[1]=Math.min(b[1],y0);b[2]=Math.max(b[2],x1);b[3]=Math.max(b[3],y1)}/* v7.40: az S-ben a pajzs mindkét oldalon marhat */
-  e.rec=C.add(LK.BX[0],LK.BX[1],LK.BX[2],LK.BX[3],Date.now(),+S.x,+S.depth);LK.rec=e.rec;LK.ghost=e.rec<0;if(e.rec>=0){LK.DIRTY[e.rec]=1;LK.rbT=0}},
+  e.rec=C.add(LK.BX[0],LK.BX[1],LK.BX[2],LK.BX[3],TNL.now(),+S.x,+S.depth);LK.rec=e.rec;LK.ghost=e.rec<0;if(e.rec>=0){LK.DIRTY[e.rec]=1;LK.rbT=0}},
  // v7.40: az S második íve az ellenkező oldalra görbül – a dörzspajzs oldalt vált
  flip(){const e=LK.env,st=LK.st;e.sd=-e.sd;st.eIn=0;st.eOut=0;st.lastS=NaN;LK.eIn0=0;LK.stuck=0},
  // a két rész körvonala a következő pózban: a pajzs által el nem ért sarkok
@@ -98,7 +98,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
   if(st.ph===3)e.rec=-1;
   if(st.ph===2&&LK.pl&&LK.pl.pd){if(st.s>LK.stS+1e-6||st.cut!==LK.cut0){LK.stS=st.s;LK.stT=0}else if((LK.stT+=dt)>D.S_STALL_S){LK.stT=0;LK.abort(4)}}
   if(st.ph===2&&st.sMax<=st.s&&st.cut===LK.cut0&&Math.abs(st.eIn-LK.eIn0)<1e-6){LK.stuck+=dt;if(LK.pl&&LK.pl.pd&&st.s>LK.swS+1e-6)LK.swN=0;if(LK.pl&&LK.pl.pd&&LK.stuck>D.SW_S&&LK.swN<=D.SW_N){LK.swS=st.s;if(LK.swN++<D.SW_N)LK.flip();else LK.trim()}else if(LK.stuck>D.STUCK_S){LK.stuck=0;LK.abort(4)}}else LK.stuck=0;LK.eIn0=st.eIn;
-  if(st.cut!==LK.cut0){LK.cut0=st.cut;if(LK.rec>=0){C.touch(LK.rec,Date.now());LK.DIRTY[LK.rec]=1}
+  if(st.cut!==LK.cut0){LK.cut0=st.cut;if(LK.rec>=0){C.touch(LK.rec,TNL.now());LK.DIRTY[LK.rec]=1}
    if(W.ORB&&ORB.chain&&st.eIn>0){const o=st.o,sd=e.sd,px=-o[5]*sd,py=o[4]*sd,b=D.HALF_W_M+st.eIn;try{ORB.chain(o[0]-o[4]*D.L_M+px*b,o[1]-o[5]*D.L_M+py*b,o[0]+px*b,o[1]+py*b,D.ORE_REACH_M)}catch(err){}}}},
  /* a kirajzolás tájolása (index.html: a gép szöge és arca) – a merev test húrja a pályán: az orr az s ívhosszon, a farok L-lel hátrébb
     (PDLG.pose). Egyetlen forrás a kanyar elejétől addig, amíg a farok is ki nem ér az ívből: nincs váltás az ARC.hd orr-iránya és a húr között
@@ -123,7 +123,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
    if(LK.gT<=0){LK.gT=D.GRIND_S;try{scr(D.GRIND_S*1.1,2400+1400*Math.min(1,hard),900+500*Math.min(1,hard),.08+.14*hard,0)}catch(e){}
     /* v7.27: dörzsöléskor rövid rezgés (a kőzet keménységével), a „kevesebb mozgás” beállítást és a rezgés kapcsolót követve */if(LK.env.A&&W.FEEL&&FEEL.hap&&!(W.NAT&&NAT.reduced&&NAT.reduced()))try{FEEL.hap(Math.round(12+18*Math.min(1,hard)))}catch(e){}}
    LK.spA+=dt*D.SPARK_HZ*(.4+.6*Math.min(1,hard));if(LK.spA>6)LK.spA=6}else LK.spA=0},
- tick(){if(!LK.boot()||!W.TNL)return;try{if(typeof base==='function'&&base()&&S.st==='idle'&&C.age(TNL.life(),Date.now(),true))for(let i=0;i<C.M;i++)if(!C.U[i]&&LK.SN[i])LK.DIRTY[i]=1}catch(e){}},
+ tick(){LK.boot()},/* v7.50: a kimart zseb a járatával együtt omlik be (js/collapse.js cuts) */
  // ---- rajz: a kimart cellák (world.back, a járatbelső kitöltésével) ----
  rebuild(i){const o=i*D.SPAN_MAX,c=C.D.CELL_M,w=C.W[i],h=C.H[i],x0=C.X0[i],y0=C.Y0[i];let k=0;
   for(let cj=0;cj<h&&k<D.SPAN_MAX;cj++){let a=-1;for(let ci=0;ci<=w;ci++){const v=ci<w?C.get(i,ci,cj):0;if(v&&a<0)a=ci;else if(!v&&a>=0){if(k<D.SPAN_MAX){LK.SX0[o+k]=x0+a*c;LK.SX1[o+k]=x0+ci*c;LK.SY[o+k]=y0+cj*c;k++}a=-1}}}

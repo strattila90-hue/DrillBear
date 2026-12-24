@@ -12,6 +12,7 @@ const TDN={t:-1,k:0,ox:0,oy:0,n:0,
  hit(x,fc,m){const k=TDN.k=TDN.power(m);TDN.t=0;TDN.n++;
   try{if(W.MX&&MX.thud)MX.thud(.5*k,52);if(typeof scr==='function')scr(.45,220,60,.5*k);if(typeof clank==='function')clank(.4*k)}catch(e){}
   try{if(navigator.vibrate)navigator.vibrate(D.HAP)}catch(e){}
+  try{if(W.SHK)SHK.thud((+x||0)-(fc<0?-1:1)*D.LEN/2,0,k)}catch(e){}
   try{TDN.dust(+x||0,fc<0?-1:1,k)}catch(e){if(W.DBG)DBG.err='touchdown: '+(e.message||e)}},
  dust(x,f,k){if(!W.PP||typeof pr==='undefined')return;let c='176,152,120',c2='90,70,50';try{c=hexRgb(mix(layer(0)[4],'#e6dac6',.78));c2=hexRgb(mix(layer(0)[4],'#000000',.25))}catch(e){}
   const n=Math.round(D.DUST*k),mid=x-f*D.LEN/2;

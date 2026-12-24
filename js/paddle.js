@@ -53,7 +53,7 @@ const PDL={on:false,P:new Float64Array(PMAX*2),Lc:new Float64Array(PMAX),n:0,s:0
   let sig=0;try{const Ln=layer(S.depth),i=LY.indexOf(Ln);sig=+HR[i]||0}catch(e){sig=0}
   PDL.sig=sig;PDL.kv=gr?Math.max(D.MIN_K,D.TURN_K*G.k(PDL.lim(),sig,D.MIN_K)):1;if(g)PDL.gT=0},
  /* a kimart sáv egy szakasza az S.tn végére (a fúrás a következő lépésben új szakaszt kezd – a régi fúrási út változatlan) */
- push(x1,y1,x2,y2){if(!Array.isArray(S.tn))return;const r=v=>Math.round(v*100)/100,tn=S.tn,n=tn.length,h=tn[n-1],e=[r(x1),r(y1),r(x2),r(y2),Date.now(),1];
+ push(x1,y1,x2,y2){if(!Array.isArray(S.tn))return;const r=v=>Math.round(v*100)/100,tn=S.tn,n=tn.length,h=tn[n-1],e=[r(x1),r(y1),r(x2),r(y2),TNL.now(),1];
   /* a 6. elem (1) jelzi a kimart sávot (régi mentés / régi verzió: figyelmen kívül marad). A fúrt fej-szakasz ELÉ kerül, ha az a gépnél végződik:
      így a fúrás tovább nyújtja a fejet (nincs szakadás), a járatrajz vágása (js/tntrim.js) a fejen marad, a rajz folytonossága átlép a sávon (index.html TNNX). */
   if(h&&h[5]!==1&&Math.abs(h[2]-S.x)<1e-6&&Math.abs(h[3]-S.depth)<1e-6)tn.splice(n-1,0,e);else tn.push(e);if(tn.length>3000)tn.shift()},

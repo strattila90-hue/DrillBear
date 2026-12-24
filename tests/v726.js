@@ -126,9 +126,9 @@ t('mentés: a kimart rekordok (S.lk) és az ív terve (S.apl) oda-vissza; hibás
  const bad=JSON.parse(g.store.drillup1);bad.apl={legs:[['X',2]],i:0,rem:1,tgt:'R',cur:'D'};const b=boot({store:{drillup1:JSON.stringify(bad)}});b.sb.LK.boot();b.sb.LK.frame(.016);eq(b.sb.ARC.pl,null,'hibás terv elvetve');ok(!b.sb.LK.on);
  const far=JSON.parse(g.store.drillup1);far.x=30;far.tn=[[0,0,0,62]];const f=boot({store:{drillup1:JSON.stringify(far)}});f.sb.LK.boot();f.sb.LK.frame(.016);eq(f.sb.ARC.pl,null,'a gép nincs a pályán: elvetve');
  const old=JSON.parse(g.store.drillup1);delete old.lk;delete old.apl;old.pdl=1;const o2=boot({store:{drillup1:JSON.stringify(old)}});o2.sb.LK.boot();eq(o2.sb.CUTP.n,0);eq(o2.T.S.pdl,1);eq(o2.sb.LK.lv(),1)});
-t('öregedés: a kimart rekord a járatokkal együtt, csak a bázison, álló gépnél törlődik; a rajz-futamok is eltűnnek',()=>{
- const g=boot(),sb=g.sb,LK=sb.LK,C2=sb.CUTP,S=g.T.S;LK.boot();const i=C2.add(0,60,10,70,1,0,0);C2.carve(i,5,69,0,1,1,-5,0,0,2);LK.rebuild(i);ok(LK.SN[i]>0);S.set.tnl=1;
- S.depth=80;S.st='idle';LK.tick();eq(C2.n,1,'a mélyben marad');S.depth=0;S.x=0;LK.tick();eq(C2.n,0,'a bázison törlődik');ok(LK.DIRTY[i]);LK.back({x:new Proxy({},{get:()=>()=>{}}),K:8,cx:0,cy:0,rx:0,ry:0,w:10,h:10,ts:1e6});eq(LK.SN[i],0)});
+t('beomlás: a kimart rekord a járatával együtt tűnik el (js/collapse.js); amíg van járata vagy a gép közel van, marad',()=>{
+ const g=boot(),sb=g.sb,LK=sb.LK,C2=sb.CUTP,S=g.T.S;LK.boot();const i=C2.add(0,60,10,70,1,0,0);C2.carve(i,5,69,0,1,1,-5,0,0,2);LK.rebuild(i);ok(LK.SN[i]>0);
+ S.depth=300;S.x=0;sb.CLP.cuts([[5,40,5,65,0]]);eq(C2.n,1,'van járata');S.depth=75;sb.CLP.cuts([]);eq(C2.n,1,'a gép közelében');S.depth=300;sb.CLP.cuts([]);eq(C2.n,0);ok(LK.DIRTY[i]);LK.back({x:new Proxy({},{get:()=>()=>{}}),K:8,cx:0,cy:0,rx:0,ry:0,w:10,h:10,ts:1e6});eq(LK.SN[i],0)});
 t('rajz: behúzva nincs lemez; a kimart cellák a járatbelső kitöltésével; F5: a tetőoldali lemez a kazán és az árboc alatt megszakad (WSDATA)',()=>{
  const g=boot(),sb=g.sb,LK=sb.LK,W2=sb.WSDATA;LK.boot();let n=0;const x=new Proxy({},{get:(o,k)=>k==='canvas'?{}:()=>{n++}});LK.st.op=0;LK.st.eIn=0;LK.st.eOut=0;sb.NET.falling=false;
  LK.front({x,lw:(a,b)=>[a,b],K:8,cx:0,cy:0,rx:0,ry:0});eq(n,0,'behúzva nem rajzol');

@@ -85,7 +85,7 @@
 ## 11. Tulajdonosi módosítások (2026-12-24) – ezek felülírják a fentieket
 
 1. **Szünet** (kész, `js/pause.js`): háttérben, a Szünet gombnál és más lapon a gép és a hangja áll, visszatéréskor folytatja; kihagyott idő nem fut le utólag. A bázis épületei dolgoznak.
-2. **Beomlás:** 10 perc helyett 1–3 óra (a legrövidebb, amely nem látszik a grafikán és a sebességen; mérés dönti el).
+2. **Beomlás** (kész): 3 óra játékidő (`CLPDATA.LIFE_S`). Mérés: 200, 1500 és 3000 szakasznál a képkocka ideje azonos, tehát a hosszabb határ nem lassít. Az utolsó 15 percben repedezik; a gép 20 m-es körzete védett (50 m-nél az omlás sosem látszana). A kor a játékórán jár (`S.pl`), a bejárás újraindítja. Fájlok: `core/terrain/collapse.js`, `data/collapse.js`, `js/collapse.js`, `js/aging.js`, `render/shock.js` (durranás, puffanás).
 3. **Nincs időgyorsítás normál játékban.** A zuhanás érzete a mai ×60-as beállításé. A gyorsaságot a fúrófej adja: a kezdő fej a mai ×1, a legjobb különleges fej a mai ×60–70 megfelelője.
 4. Liftállomás minden új kilométernél, a daru leenged.
 5. Végigjátszás mérése -> határidő.
