@@ -1,0 +1,25 @@
+/* data/wreck.js – a gép végzetes sérülésének állandói (core/physics/implode.js, core/physics/blast.js). SI, ahol más nincs jelölve. */
+(function(W){
+'use strict';
+const F=Object.freeze;
+W.WRECK=F({
+ P0_PA:101325,GAMMA:1.4,T0_K:293,C_AIR_MPS:340,
+ // --- összeroppanás ---
+ HULL_R_M:1.75,HULL_L_M:12,   // a géptest egyenértékű hengere (data/jturn.js: REAR, FRONT)
+ SHELL_KGM2:30,               // a pajzs felületi tömege (4 t / a henger palástja), kg/m²
+ CAP_SF:3,                    // az ép pajzs törőnyomása / a katalógus névleges határa
+ CAP_T1:2,CAP_T_MIN:.3,       // hőlágyulás: a hőhatárig 1, a hőhatár CAP_T1-szeresénél CAP_T_MIN
+ CRUSH_MIN:.3,                // ennél jobban nem lapul (motorblokk, váz)
+ IMP_N:128,IMP_STEPS:8192,IMP_TCH:4, // a sugár-görbe mintái; a számítás lépései; vizsgált idő a jellemző idő szorzójaként
+ // --- nukleáris jellegű robbanás ---
+ YIELD_KT:F([.2,.3,.5,.8,1.2,2,4,7,12,20]), // hatóerő a fúrófej szintje szerint, kt TNT (játékegyensúly, nem mért adat)
+ KG_PER_KT:1e6,J_PER_KT:4.184e12,
+ RHO_AIR:1.225,SEDOV:1.033,   // R = SEDOV·(E·t²/ρ)^(1/5) (Taylor–Sedov, γ = 1,4)
+ FB_MAX_M:67,FB_EXP:.4,FB_JOIN:4, // a tűzgömb végső sugara 1 kt-nál, m; ~ W^0,4; a két szakasz simítása
+ TMIN_S:.0025,TMIN_EXP:.42,TMAX_S:.0417,TMAX_EXP:.44, // a kettős villanás minimuma és 2. csúcsa (Glasstone–Dolan 1977)
+ CAV_C:59,                    // üregsugár: R = C·W^(1/3)/(ρ·h)^(1/4) (kt, g/cm³, m); gránit, Hardhat
+ CAV_H_MIN:10,CAV_GROW_S:.09, // a képlet legkisebb mélysége, m; az üreg tágulásának ideje 1 kt-nál (~ W^(1/3)), s
+ CRACK_K:3.5,DOB_M:120,       // repedezett zóna / üregsugár; 120·W^(1/3) m alatt a robbanás bent marad
+ MB_A:4.45,MB_B:.75           // testhullám-magnitúdó kemény kőzetben: A + B·lg(W)
+});
+})(typeof window!=='undefined'?window:globalThis);

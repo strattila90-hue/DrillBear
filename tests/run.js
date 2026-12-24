@@ -866,6 +866,7 @@ require('./ds02')({group,t,eq,near,ok,boot});require('./ds03')({group,t,eq,near,
 require('./i18n732')({group,t,eq,ok,boot});require('./play732')({group,t,eq,near,ok,boot});
 require('./sci733')({group,t,eq,near,ok,boot});require('./v738')({group,t,eq,near,ok,boot});
 require('./v739')({group,t,eq,near,ok,boot});require('./v740')({group,t,eq,near,ok,boot});require('./v741')({group,t,eq,near,ok,boot});require('./v742')({group,t,eq,near,ok,boot});require('./v743')({group,t,eq,near,ok,boot});require('./v745')({group,t,eq,near,ok,boot});require('./v746')({group,t,eq,near,ok,boot});require('./depth747')({group,t,eq,near,ok,boot});require('./v748')({group,t,eq,near,ok,boot});
+require('./wreck')({group,t,eq,near,ok,boot});
 require('./v732life')({group,t,eq,near,ok,boot});
 require('./mmlogo')({group,t,eq,near,ok,boot});
 require('./slots')({group,t,eq,near,ok,boot});
