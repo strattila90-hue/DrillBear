@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"قطعة","min":"د","h":"س","d":"يوم","s":"ث","m":"م","km":"كم","kg":"كغ","t":"ط"};
 W.I18N_PACK={
+"Map":"الخريطة",
+"not confirmed":"غير مؤكد",
+"your machine":"آلتك",
 "Wear rate":"معدل التآكل",
 "Full":"ممتلئ",
 "HEAT":"الحرارة",

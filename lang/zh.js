@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"件","min":"分钟","h":"小时","d":"天","s":"秒"};
 W.I18N_PACK={
+"Map":"地图",
+"not confirmed":"未确认",
+"your machine":"你的机器",
 "Wear rate":"磨损率",
 "Full":"已满",
 "HEAT":"热量",

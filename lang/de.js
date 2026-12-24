@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"Stk.","min":"Min.","h":"Std.","d":"T.","s":"s"};
 W.I18N_PACK={
+"Map":"Karte",
+"not confirmed":"unbestätigt",
+"your machine":"deine Maschine",
 "Wear rate":"Verschleißrate",
 "Full":"Voll",
 "HEAT":"HITZE",

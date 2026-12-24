@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"個","min":"分","h":"時間","d":"日","s":"秒"};
 W.I18N_PACK={
+"Map":"地図",
+"not confirmed":"未確認",
+"your machine":"あなたの機械",
 "Wear rate":"摩耗率",
 "Full":"満杯",
 "HEAT":"熱",

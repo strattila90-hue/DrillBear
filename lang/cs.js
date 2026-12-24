@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"ks","min":"min","h":"h","d":"d","s":"s"};
 W.I18N_PACK={
+"Map":"Mapa",
+"not confirmed":"nepotvrzeno",
+"your machine":"tvůj stroj",
 "Wear rate":"Míra opotřebení",
 "Full":"Plný",
 "HEAT":"TEPLO",

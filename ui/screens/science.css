@@ -34,12 +34,24 @@ body.cin #sciTb,body.ckon #sciTb{display:none!important}
 .sciM .sciT{flex:1 1 0;flex-direction:column;justify-content:center;font-family:var(--font-body);overflow:hidden}
 .sciM .sciT>*{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .sciN{flex:0 0 46%!important}
-.sciN .sciC{flex:1 1 auto;min-height:84px;background:#08131d;cursor:pointer;border-radius:10px}
+.sciN .sciC{flex:1 1 auto;min-height:58px;background:#04060d;cursor:pointer;border-radius:10px}
 /* réz műszerkeret, belső árnyékkal */
 .sciN .sciC::after{content:'';position:absolute;inset:0;border-radius:10px;border:3px solid;border-color:#f0c274 #a8692a #6e4415 #c98a3e;box-shadow:inset 0 0 0 1px #1a0f06,inset 0 2px 12px rgba(0,0,0,.75);pointer-events:none}
 .sciN.off canvas{visibility:hidden}
-.sciN .sciMo{position:absolute;inset:0;margin:auto;height:44px;width:calc(100% - 8px);padding:0 2px;font-size:var(--text-xs);white-space:normal;line-height:1.05}
-.sciN .sciMo[hidden]{display:none}
+.sciN .smSw{flex:none;width:100%}
+/* billenőkapcsoló: jelzőlámpa, felirat, sínben csúszó rézgomb */
+.smSw{box-sizing:border-box;display:flex;align-items:center;gap:7px;height:44px;margin:0;padding:0 8px;border:2px solid #8a6230;border-radius:9px;color:var(--c-parchment-100);font:700 var(--text-xs)/1 var(--font-display,var(--font-body));cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:linear-gradient(#4a433a,#201c18);box-shadow:inset 0 1px 0 rgba(255,236,196,.35),0 2px 4px rgba(0,0,0,.6)}
+.smSw span{flex:1 1 auto;min-width:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.smLp{flex:none;width:9px;height:9px;border-radius:50%;background:#4a1510;box-shadow:inset 0 1px 2px #000}
+.smSw.on .smLp{background:#58e08e;box-shadow:0 0 8px #58e08e}
+.smTr{flex:none;position:relative;width:50px;height:26px;border-radius:14px;background:#0c0a08;box-shadow:inset 0 2px 4px #000}
+.smSw.on .smTr{background:#1c5a38}
+.smTr::before{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9a27c 45%,#5c4526);box-shadow:0 1px 3px #000;transition:transform .12s ease-out}
+.smSw.on .smTr::before{transform:translateX(24px)}
+.smSw:active{filter:brightness(1.2)}
+/* keskeny kijelző: rövidebb sín, hogy a felirat minden nyelven elférjen */
+@media (max-width:380px){.sciN .smSw{gap:4px;padding:0 4px}.sciN .smTr{width:38px;height:24px}.sciN .smTr::before{width:20px;height:20px}.sciN .smSw.on .smTr::before{transform:translateX(14px)}.sciN .smLp{width:7px;height:7px}}
+@media (prefers-reduced-motion:reduce){.smTr::before{transition:none}}
 .sciR.map .sciZ{flex:0 0 auto}
 .sciR.map .sciZ .sciC{min-height:26px}
 .sciR.map .sciM .sciC{min-height:40px}
@@ -57,7 +69,8 @@ body.cin #sciTb,body.ckon #sciTb{display:none!important}
 #sciMap .smH{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);font:700 var(--text-base)/1.2 var(--font-display,var(--font-body));color:var(--c-parchment-100)}
 #sciMap .smH b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sciMap .smC{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-#sciMap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#sciMap .smH .smSw{flex:none;min-width:132px}
+#sciMap #sciBc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #sciMap .smB{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
 #sciMap .smB .du-btn{width:44px;height:44px;font-size:20px}
 /* alacsony képernyőn (320×568, 360×640, fekvő) egymás mellett, hogy a fejléc ne takarja a felsőt */
@@ -66,7 +79,7 @@ body.cin #sciTb,body.ckon #sciTb{display:none!important}
 #sciMap .smI{min-height:2.5em}
 #sciMap .smL{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:var(--text-xs);color:var(--c-parchment-400)}
 #sciMap .smL span{display:inline-flex;align-items:center;gap:4px}
-#sciMap .smL i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#sciMap .smL canvas{width:22px;height:22px}
 /* a Tudományos központ boltja */
 .shR{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) 0;border-top:1px solid rgba(232,184,74,.22)}
 .shI{flex:0 0 26px;font-size:20px;text-align:center;color:var(--accent)}
@@ -76,5 +89,5 @@ body.cin #sciTb,body.ckon #sciTb{display:none!important}
 .shR .du-btn{flex:0 0 118px;min-height:44px;height:auto;padding:2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:var(--text-xs);white-space:normal}
 .shO{flex:0 0 118px;text-align:center;color:#59e07a;font-size:18px}
 /* 320–340 px széles kijelző: a feliratok ikon nélkül, teljes szélességben férnek el */
-@media (max-width:340px){.sciN .sciMo .icn,.sciB .sciK .icn{display:none}.sciN .sciMo,.sciB .du-btn{font-size:11px;letter-spacing:-.02em}.sciB .cOps{flex-basis:62px}}
+@media (max-width:340px){.sciB .sciK .icn{display:none}.sciB .du-btn{font-size:11px;letter-spacing:-.02em}.sciB .cOps{flex-basis:62px}}
 }

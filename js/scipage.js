@@ -7,7 +7,7 @@ const D=W.SCIDATA;if(!D)return;
 W.MODS=W.MODS||[];W.MODS.push('scipage');
 const L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu,TR=s=>W.I18N&&I18N.tr?I18N.tr(s):s,$i=id=>typeof document!=='undefined'&&document.getElementById?document.getElementById(id):null;
 const set=(id,s)=>{const e=$i(id);if(e&&e._sci!==s){e._sci=s;e.textContent=s}};
-let ta=0,tb=0,tm=0,tl=0,seen=-1,sw=null,eat=0;
+let ta=0,tb=0,tm=0,seen=-1,sw=null,eat=0;
 const SCI={pg:0,hh:0,
  sz(){try{return GEO.ens().sz.lv|0}catch(e){return 0}},
  lab(){try{return GEO.ens().lab.lv|0}catch(e){return 0}},
@@ -55,7 +55,7 @@ const SCI={pg:0,hh:0,
   if(P._sci!==1){P._sci=1;seen=1;SCI.apply(false)}
   tb-=dt;if(tb<=0){tb=D.TEXT_S;SCI.place();if(SCI.pg)SCI.text()}
   if(!SCI.pg)return;ta-=dt;if(ta<=0){ta=D.DRAW_S;if(SCI.sz())SCI.wave();if(SCI.lab())SCI.rock()}
-  if(SCI.map()){tm-=dt;if(tm<=0){tm=W.MAPDATA.DRAW_S;SMAP.sync();if(SMAP.on()&&!SMAP.open_)SMAP.mini();tl=W.MAPDATA.LIVE_S}else{tl-=dt;if(tl<=0){tl=W.MAPDATA.LIVE_S;if(SMAP.on()&&!SMAP.open_)SMAP.mini(false)}}if(!SMAP.open_)SMAP.ph+=dt}}
+  if(SCI.map()){tm-=dt;if(tm<=0){tm=W.MAPDATA.DRAW_S;SMAP.sync();if(SMAP.on()&&!SMAP.open_)SMAP.mini()}}}
 };
 W.SCI=SCI;
 if(W.on)on('frame',dt=>{try{SCI.frame(dt)}catch(e){if(W.DBG)DBG.err='scipage: '+(e.message||e)}});

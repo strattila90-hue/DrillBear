@@ -65,7 +65,7 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);
   // v7.34: a felderítő térkép rajzával (render/scimapart.js); itt minden kőzet látszik, de csak a már felfedezett üregek
   if(W.MART&&W.SMAP){const o=SMAP.fill(),O=CAM.O;O.length=0;if(W.CAV){const F=CAV.found();for(const cv of CAV.near(mx-span/2,mx+span/2,Math.max(0,md-h/s*.5),md+h/s*.6))if(F[cv.id])O.push({k:'c',t:cv.t,x:cv.x,d:cv.d,a:cv.rx,b:cv.ry,ok:true})}
-   const cd=md+h/s*.08;o.O=O;o.fog=false;o.dp=1;x.setTransform(2,0,0,2,0,0);try{MART.base(x,w/2,h/2,mx,cd,span,false,o);MART.live(x,w/2,h/2,mx,cd,span,false,o,Date.now()%1e6/1000);MART.glass(x,w/2,h/2)}finally{o.fog=true;x.setTransform(1,0,0,1,0,0)}}
+   const cd=md+h/s*.08;o.O=O;o.fog=false;x.setTransform(2,0,0,2,0,0);try{MART.base(x,w/2,h/2,mx,cd,span,false,o);MART.live(x,w/2,h/2,mx,cd,span,false,o)}finally{o.fog=true;x.setTransform(1,0,0,1,0,0)}}
   // lépték
   const m=span>3000?1000:span>800?200:50,lw=m*s;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(6,h-7,lw,2);x.font='bold 15px "IBM Plex Sans",system-ui,sans-serif';x.fillText((m>=1000?m/1000+' km':m+' m'),8+lw,h-3)}
 };

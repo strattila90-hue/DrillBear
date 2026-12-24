@@ -2,6 +2,9 @@
 (function(W){'use strict';
 W.I18N_UNITS={"pcs":"नग","min":"मिनट","h":"घंटे","d":"दिन","s":"से","m":"मी","km":"किमी"};
 W.I18N_PACK={
+"Map":"नक्शा",
+"not confirmed":"अपुष्ट",
+"your machine":"आपकी मशीन",
 "Wear rate":"घिसाव दर",
 "Full":"भरा हुआ",
 "HEAT":"ताप",
