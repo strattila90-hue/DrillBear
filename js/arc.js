@@ -12,6 +12,7 @@
 W.MODS=W.MODS||[];W.MODS.push('arc');
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const VEC={L:[-1,0],R:[1,0],U:[0,-1],D:[0,1]},ax=d=>d==='L'||d==='R'?0:1,N=16,MINDEPTH=2.5;
+const AX0={v:[1,0]};
 const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
  on(){try{return S.set.arc===1}catch(e){return false}},
  dir(){try{if(S.st.length===1&&'LRUD'.includes(S.st))return S.st;if(S.st==='idle'){if(S.ahd&&'LRUD'.includes(S.ahd))return S.ahd;if(S.depth<=MINDEPTH&&typeof lastD!=='undefined'&&(lastD==='L'||lastD==='R'))return lastD}}catch(e){}return null},
@@ -94,7 +95,7 @@ const ARC={R:12,N,RD:30,ND:24,pl:null,hv:null,pp:null,told:0,
   if(p.rem<=1e-6){p.i++;if(p.i>=p.legs.length&&p.next){/* v5.98: U-kanyar – a második negyedív azonnal indul */const l2=ARC.legs(p.tgt,p.next,p.R||ARC.R,ARC.N);ARC.pl={legs:l2,i:0,rem:l2[0][1],tgt:p.next,cur:p.tgt,R:p.R,t0:p.t0};S.st=l2[0][0];S.ahd=p.next}else if(p.i>=p.legs.length){S.st=p.tgt;S.ahd=p.tgt;ARC.pl=null;/* v7.14: az ív apró lépcsői a visszaút-veremben tömörülnek */if(W.TPACK&&Array.isArray(S.tr))try{TPACK.tail(S.tr,0,p.t0)}catch(e){}ARC.hv=VEC[p.tgt].slice();ARC.hk=1}else{S.st=p.legs[p.i][0];p.rem=p.legs[p.i][1]}}},
  // a gép irányvektora (simított): az ív érintőjét közelíti
  upd(){if(typeof S==='undefined'||!S)return;const x=S.x,d=S.depth,pp=ARC.pp;ARC.pp=[x,d];
-  const axv=()=>{const c=ARC.dir();return c&&VEC[c]?{v:VEC[c].slice(),k:1}:{v:[1,0],k:0}};
+  const axv=()=>{const c=ARC.dir();return c&&VEC[c]?{v:VEC[c].slice(),k:1}:{v:(W.RPOSE&&RPOSE.of(S)||AX0).v.slice(),k:0}};/* v7.48: betöltés után a járat iránya */
   if(S.depth<=MINDEPTH&&!ARC.pl){const a=axv();ARC.hv=a.v;ARC.hk=a.k;return}
   if(!ARC.hv||!pp){const a=axv();ARC.hv=a.v;ARC.hk=a.k;return}
   // ív közben a tájolás az ív geometriájából jön (gyorsított futásnál is sima): érintő = h0·cosφ + h1·sinφ

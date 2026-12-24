@@ -104,6 +104,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.48 – simább fúrás
+- **Simább fúrás a mélyben:** a fúrófej körüli kőzetet nem rajzolja újra elölről minden apró mozdulatnál, csak a megváltozott részt.
+- **Ott folytatod, ahol abbahagytad:** újranyitás után a gép a saját járatában áll, nem keresztben az aknán.
+
 ## v7.47 – egyetlen, jól látható mélységjelző
 - **A mélység mindig ugyanott van:** nagy számokkal a bal felső sarokban, mindenhol ugyanúgy írva (10 km-ig méter, alatta kilométer).
 - **Átláthatóbb műszerfal:** a mélység- és a fékszámláló megszűnt; a nyomás, a hő, a raktár és a fejkopás nagy számokkal látszik. Zuhanáskor a sebesség, a hátralévő méter és a fékezésig hátralévő idő a gép mellett jelenik meg.

@@ -38,9 +38,9 @@ t('a szimuláció változatlan: a járatlista, a gyűjtés és a mélység azono
  eq(run(false),run(true));
  const ix=rd('index.html');ok(ix.includes('if(window.TNT)TNT.upd(S,rx,ry);'),'a simítás után');ok(ix.includes('<script src="js/aging.js"></script><script src="js/tntrim.js"></script>'));ok(rd('sw.js').includes("'js/tntrim.js'"));
  ok(rd('js/gfxworld.js').includes('x2=ox+(tr?TT.ex:t[2])*ppm'),'Pixi falsáv');ok(/WCH\.trim\(tn,n\)/.test(rd('js/wchunk.js')),'sütött darabok')});
-t('sütött darabok: a vágás helyének változása a régi és az új vágási ponttól a végig érvényteleníti a darabokat; változatlan vágásnál nincs munka',()=>{
+t('sütött darabok: a vágás helyének változása a régi és az új vágási pont közötti részt érvényteleníti a darabokat; változatlan vágásnál nincs munka',()=>{
  const g=boot(),sb=g.sb,W2=sb.WCH,T=sb.TNT;if(!W2||!W2.trim)return ok(false,'nincs WCH.trim');const box=[];const i0=W2.inv;W2.inv=function(a,b,c,d){box.push([a,b,c,d])};
- const tn=[[0,0,0,100]];T.upd({x:0,depth:100,tn},0,90);W2.trim(tn,1);eq(box.length,1);eq(box[0],[0,0,0,100]);
+ const tn=[[0,0,0,100]];T.upd({x:0,depth:100,tn},0,90);W2.trim(tn,1);eq(box.length,1);eq(box[0],[0,90,0,100]);
  box.length=0;W2.trim(tn,1);eq(box.length,0,'változatlan');T.upd({x:0,depth:100,tn},0,100);W2.trim(tn,1);eq(box.length,1,'kikapcsoláskor is');box.length=0;W2.trim(tn,1);eq(box.length,0);W2.inv=i0});
 group('Z131) v7.24 A2: a pálya felszíni oldalhatára – jelzés 150/50 m, pontos megállás a vonalon, föld alatt nincs határ');
 const drive=(g,dir,n)=>{const S=g.T.S;g.T.go(dir);let maxX=-1e9;for(let i=0;i<n;i++){g.frames(1);maxX=Math.max(maxX,Math.abs(S.x));if(S.st==='idle'&&i>5)break}return maxX};

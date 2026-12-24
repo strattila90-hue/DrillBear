@@ -16,6 +16,7 @@ W.WCHDATA=Object.freeze({
  MARGIN:256,      // az előre sütött sáv szélessége (világpuffer-képpont)
  SURF_PX:-240,    // A/B csak ha a felszín ennyivel a kép teteje fölött van (CSS-képpont) – a felszíni rajz sorrendje változatlan; fölötte a C-készlet (csak járatok)
  TUN_PAD:80,      // egy járatszakasz változásakor ekkora ráhagyással (CSS-képpont) sül újra a környező darab (fal, homlokfal, törmelék)
+ MOVE_PX:1,       // v7.48: a járatvég / a vágási pont ennél kisebb elmozdulása (világpuffer-képpont) még nem süt újra – a gép takarja, a következő lépés pótolja
  LASTN:4,         // a legutóbbi ennyi járatszakaszt képkockánként összeveti (a fúrás a végét nyújtja)
  SHIFT_N:8,       // v7.18: a járatlista elejéről (3000-es korlát, S.tn.shift) képkockánként legfeljebb ennyi lekerült szakaszt követ célzottan; több esetén a járatkészletek kiürülnek
  SCAN_MS:2000,    // ennyi időnként a teljes járatlista ellenőrzőösszege és az öregedés (TNL.fade) lépcsője
