@@ -32,6 +32,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.54 – a steady camera underground
+- **Tapping the machine while drilling no longer zooms in:** the machine stays centred and fully visible. Pinching still zooms.
+
 ## What's new in v7.53 – the bit sets the pace
 - **No more time-lapse:** the drill bit decides how fast you drill. The first bit cuts about 1 m/s, the best one about 65 m/s, so every upgrade is easy to see.
 - **The rear of the machine stays in the tunnel:** it follows the drilled curve smoothly, even in quick turns one after the other.

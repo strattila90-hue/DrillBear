@@ -104,6 +104,9 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.54 – nyugodt kamera a mélyben
+- **Fúrás közben a gépre koppintás már nem nagyít rá:** a gép középen marad, és teljesen látszik. Két ujjal továbbra is nagyíthatsz.
+
 ## v7.53 – a tempót a fúrófej adja
 - **Nincs többé időgyorsítás:** a fúrás sebessége a fúrófejtől függ. A kezdő fej kb. 1 m/s-mal, a legjobb kb. 65 m/s-mal halad, így minden fejlesztés jól látszik.
 - **A gép hátulja a járatban marad:** simán követi a kifúrt ívet, két gyors kanyar között is.
