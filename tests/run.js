@@ -316,7 +316,7 @@ t('szonda: nincs szeizmográf / készlet nélkül nem indul; a rajz hibátlan l�
 group('X) Domb-követés, páncél-kijelző, moraj, legrövidebb hazaút');
 t('domb: a gép a két támaszpontra ül (nem süpped be), mindkét irányban a lejtő felé dől, sík talajon vízszintes',()=>{const g=lg(),Hl=g.sb.HILL;Hl.e0=Hl.E(600);Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,600,1,0,0);let r=Hl.tilt(.05,600,1,0,0);ok(r.rot<-.05,'jobbra emelkedő: '+r.rot);
  Hl.e0=Hl.E(-600);Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,-600,-1,0,0);r=Hl.tilt(.05,-600,-1,0,0);ok(Math.abs(r.rot)>.02,'bal: '+r.rot);
- Hl.e0=0;Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,0,1,0,0);r=Hl.tilt(.05,0,1,0,0);near(r.rot,0,1e-6);near(r.dy,0,1e-6);
+ for(const[x,dy]of[[60,0],[4,-g.sb.LIFTDATA.DECK_H]/* v7.56: a LIFT talapzatán: annyival feljebb */]){Hl.e0=0;Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,x,1,0,0);r=Hl.tilt(.05,x,1,0,0);near(r.rot,0,1e-6);near(r.dy,dy,1e-6)}
  // a talp-vonal soha nem a terep alatt: a támaszpontok közti pontok a gép vonala fölött/azon vannak
  Hl.e0=Hl.E(700);for(let x=450;x<900;x+=25){const t=Hl.tilt(1,x,1,0,0);const xa=x-10.4,xb=x-2.2,sl=Math.tan(-t.rot);for(let k=0;k<=8;k++){const xs=xa+(xb-xa)*k/8,line=Hl.e0-t.dy+sl*(xs-(xa+xb)/2);ok(Hl.E(xs)<=line+.02,'sül x='+x)}}});
 t('páncél-kijelző a HUD-on (hő-sávval), minden állapotban hibátlan',()=>{const g=lg(),S=g.T.S;for(const hp of[100,70,30,5]){S.hp=hp;for(const d of[0,500]){S.depth=d;S.tr=d?[['D',d]]:[];eq(g.frames(6,30),[])}}ok(typeof g.sb.DMG.gauge==='function')});
