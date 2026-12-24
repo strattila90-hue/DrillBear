@@ -158,6 +158,10 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
    for(let i=0;i<T.length;i+=2){const a=T[i],b=T[i+1];b.texture=a.texture;b.tint=a.tint;b.alpha=a.alpha;b.visible=a.visible;b.position.copyFrom(a.position);b.scale.copyFrom(a.scale)}}
   const units=W.TRK&&TRK.units?TRK.units():null;for(let u=0;u<UN;u++){const U=GMACH.U[u];if(!U)continue;const rear=on&&units&&u<units.length&&(units[u][0]+units[u][1])/2<-L;
    if(rear){U.c.position.set(-L,0);U.c.pivot.set(-L,0);U.c.rotation=jp}else if(U.c.rotation!==0||U.c.pivot.x!==0){U.c.position.set(0,0);U.c.pivot.set(0,0);U.c.rotation=0}}},
+ /* v7.49: bemelegítés, egyszer egy Pixi-példányhoz: a döntött gép maszkolt rajza (behúzott lánctalp, csukló) a videokártyának új rajzfajta, az első
+    használata eddig a felszínre érkezéskor, a gép ledőlésekor akasztott. A nézetet a következő rajz törli, a képen nem látszik. */
+ wm:null,
+ warm(app,LF){const r=GMACH.root,t=GMACH.tr,g=GMACH.mg,m0=t.mask,v0=g.visible,tv=t.visible,a=r.rotation;try{r.rotation=a+.3;t.visible=true;t.mask=g;g.visible=true;GMACH.joint(.2,LF);app.renderer.render(GMACH.top)}catch(e){}r.rotation=a;t.mask=m0;g.visible=v0;t.visible=tv},
  // a gép kirajzolása a Pixi-nézetbe és a kivágás beillesztése a világ-pufferbe (OUTL hívja: m a gép mátrixa, T a körvonal, b* a kivágás)
  render(x,m,T,bx,by,bw,bh){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
   if(GMACH.app!==G.app)GMACH.boot(P);GMACH.tex();
@@ -179,6 +183,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(dep>0){const mg=GMACH.mg;mg.position.set(D.CLIP_X0,D.CLIP_Y0+D.CLIP_DY*dk);mg.scale.set(D.CLIP_W,D.CLIP_H);tr.mask=mg;mg.visible=true}else{tr.mask=null;GMACH.mg.visible=false}
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
+  if(GMACH.wm!==G.app){GMACH.wm=G.app;GMACH.warm(G.app,LF)}
   GMACH.joint(W._jph||0,LF);
   G.app.renderer.render(GMACH.top);
   // kivágás (a puffer határain belül) -> a világ-puffer, ugyanoda

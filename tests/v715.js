@@ -72,18 +72,18 @@ t('a másolás helye: egy világpont a darabon + a darab helye = a közvetlen ra
   const lx=(m[0]*P.K-i*Tc)*sc,ly=(m[1]*P.K-j*Tc)*sc,bx=Math.round(P.e+(i*Tc-(P.rx*P.K-P.cx))*sc),by=Math.round(P.f+(j*Tc-(P.ry*P.K-P.cy))*sc);ok(Math.abs(bx+lx-ex)<=.5+1e-9&&Math.abs(by+ly-ey)<=.5+1e-9,'pont '+m)}});
 t('járatváltozás: új szakasz és a meghosszabbított vég csak a környező B-darabokat üríti; csere vagy rövidülés az egészet; az A-készlet érintetlen',()=>{
  const r=wrig({tn:[[0,0,0,1500,1],[0,1500,30,1500,1]]}),W=r.W,D=r.sb.WCHDATA;for(let i=0;i<=D.STABLE+20;i++){r.fr(1500);W.draw(r.x,W.A);W.draw(r.x,W.B)}
- const nA=W.A.map.size,nB=W.B.map.size;ok(nB>=2,'B: '+nB);const i0=W.st.inv;r.S.tn[1][2]=31;r.fr(1500);ok(W.st.inv>i0,'a vég nyújtása érzékelve');ok(W.B.map.size<nB&&W.B.map.size>0,'csak a környező darab: '+W.B.map.size+' / '+nB);eq(W.A.map.size,nA,'A érintetlen');
- for(let i=0;i<30;i++){r.fr(1500);W.draw(r.x,W.B)}const nB2=W.B.map.size;r.S.tn.push([31,1500,31,1520,1]);r.fr(1500);ok(W.B.map.size<nB2,'új szakasz');
+ const nA=W.A.map.size,nB=W.B.map.size;ok(nB>=2,'B: '+nB);const i0=W.st.inv;r.S.tn[1][2]=31;r.fr(1500);ok(W.st.inv>i0,'a vég nyújtása érzékelve');/* v7.49: a látható darab a helyén marad, újrasütésre jelölve (mv) */const mv=()=>{let n=0;W.B.map.forEach(t=>{if(t.mv>0)n++});return n+nB-W.B.map.size};ok(mv()<nB&&mv()>0,'csak a környező darab: '+mv()+' / '+nB);eq(W.A.map.size,nA,'A érintetlen');
+ for(let i=0;i<30;i++){r.fr(1500);W.draw(r.x,W.B)}const m0=mv();r.S.tn.push([31,1500,31,1520,1]);r.fr(1500);ok(mv()>m0,'új szakasz');
  for(let i=0;i<30;i++){r.fr(1500);W.draw(r.x,W.B)}r.S.tn=r.S.tn.slice();r.fr(1500);eq(W.B.map.size,0,'új lista: B kiürül');eq(W.A.map.size,nA);
  for(let i=0;i<30;i++){r.fr(1500);W.draw(r.x,W.B)}r.S.tn.pop();r.fr(1500);eq(W.B.map.size,0,'rövidülés: B kiürül')});
 t('fúrás egy hosszú aknában: a vég nyújtása csak a vég környékét süti újra, nem az egész aknát (szélsőérték: 3000 m-es szakasz)',()=>{
  const r=wrig({tn:[[0,0,0,3000,1]]}),W=r.W,D=r.sb.WCHDATA;for(let i=0;i<=D.STABLE+30;i++){r.fr(1500);W.draw(r.x,W.A);W.draw(r.x,W.B)}const nB=W.B.map.size;ok(nB>=2,'B: '+nB);
  const f0=W.st.flush;for(let d=3000.1;d<3001;d+=.1){r.S.tn[0][3]=d;r.fr(1500);W.draw(r.x,W.B)}eq(W.st.flush,f0,'nincs teljes ürítés');ok(W.B.map.size>=nB,'a látható (1500 m-es) darabok megmaradtak: '+W.B.map.size+' / '+nB);
  const tn=r.S.tn;tn.push([0,3001,5,3001,1]);r.fr(1500);W.draw(r.x,W.B);eq(W.st.flush,f0,'új szakasz a mélyben: a látható rész marad');ok(W.B.map.size>=nB)});
-t('kulcsváltás: lépték (nagyítás) mindkét készletet, a járattörmelék színe és a zsebek kitermelése csak a B-t üríti',()=>{
+t('kulcsváltás: lépték (nagyítás) mindkét készletet, a járattörmelék színe csak a B-t üríti',()=>{
  const r=wrig(),W=r.W,D=r.sb.WCHDATA;const run=n=>{for(let i=0;i<n;i++){r.fr(1500);W.P.lcc=r.lc||'#abc';W.draw(r.x,W.A);W.draw(r.x,W.B)}};run(D.STABLE+3);
  ok(W.A.map.size&&W.B.map.size);r.lc='#def';r.fr(1500);W.P.lcc='#def';W.draw(r.x,W.A);W.draw(r.x,W.B);ok(W.A.map.size>0,'A marad');eq(W.B.map.size,0,'B kiürül (szín)');
- run(D.STABLE+3);r.sb.ORB.mver++;/* v7.20: a zsebszakasz-változás számlálója (a rig az ORB másolatát adja) */r.fr(1500);W.P.lcc=r.lc;W.draw(r.x,W.B);eq(W.B.map.size,0,'B kiürül (kitermelt zseb)');
+ run(D.STABLE+3);r.sb.ORB.mver++;/* v7.20: a zsebszakasz-változás számlálója (a rig az ORB másolatát adja) */r.fr(1500);W.P.lcc=r.lc;W.draw(r.x,W.B);ok(W.B.map.size>0,'v7.49: kitermelt zseb – a készlet marad, csak a gép környéke sül újra');
  run(D.STABLE+3);r.fr(1500,1.3);W.draw(r.x,W.A);W.draw(r.x,W.B);eq(W.A.map.size+W.B.map.size,0,'lépték: mindkettő')});
 t('sütési keret és memória: lassú sütésnél a hiányzó látható darab közvetlen rajzra vált (nincs hiányos kép); a darabszám a korlát alatt marad',()=>{
  const r=wrig(),W=r.W,D=r.sb.WCHDATA;let t0=0;r.sb.performance={now:()=>(t0+=50)};for(let i=0;i<D.STABLE;i++){r.fr(1500);W.draw(r.x,W.A)}

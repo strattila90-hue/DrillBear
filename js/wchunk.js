@@ -60,14 +60,21 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
  hgOk(){try{return W.HGND&&HGND.ok&&HGND.ok()?1:0}catch(e){return 0}},
  /* a készlet tartalma ettől függ – bármelyik változik, a készlet minden darabja újra sül */
  same(T){const P=WCH.P,q=W.Gov?Gov.q:2,lo=WCH.lo();let ok=Math.abs(P.sc-T.kSc)<1e-9&&P.K===T.kK&&q===T.kQ&&P.LY===T.kLY&&lo===T.kLo;
-  if(T.id===1){const o=WCH.orbOk()*2+WCH.hgOk(),on=WCH.orbN();ok=ok&&P.lcc===T.kLc&&o===T.kOk&&on===T.kOn;T.kLc=P.lcc;T.kOk=o;T.kOn=on}
+  if(T.id===1){const o=WCH.orbOk()*2+WCH.hgOk(),on=WCH.orbN();ok=ok&&P.lcc===T.kLc&&o===T.kOk;if(ok&&on!==T.kOn)WCH.ore(T);/* v7.49: kitermelt ásvány – csak a gép környéke */T.kLc=P.lcc;T.kOk=o;T.kOn=on}
   else if(T.id===2){ok=ok&&P.lcc===T.kLc;T.kLc=P.lcc}
   T.kSc=P.sc;T.kK=P.K;T.kQ=q;T.kLY=P.LY;T.kLo=lo;return ok},
+ ore(T){const S_=W.S||(typeof S!=='undefined'?S:null),x=S_?+S_.x:NaN,d=S_?+S_.depth:NaN;if(!Number.isFinite(x)||!Number.isFinite(d)){WCH.clear(T);return}WCH.invT(T,x-D.ORE_M,d-D.ORE_M,x+D.ORE_M,d+D.ORE_M)},
  /* a szabad vásznak tartaléka legfeljebb POOL_MAX; a többi felszabadul (a böngésző visszaveheti a GPU-memóriát) */
  /* v7.19 K0: a szabad darab-vásznak száma (állapotkép-napló) */
  pn(){return POOL.length},
  poolTrim(){const m=D.POOL_MAX==null?4:D.POOL_MAX;while(POOL.length>m){const t=POOL.pop();try{t.cv.width=t.cv.height=0}catch(e){}}while(PGL.length>m)W.WGL.drop(PGL.pop())},
  free(T,k){const t=T.map.get(k);if(!t)return;T.map.delete(k);WCH.give(t)},
+ /* v7.49: megváltozott tartalom – a látható darab a helyén marad (előző képpel) és a fresh() süti újra; a nem látható felszabadul. px: a változás mérete */
+ soil(T,k,px){const t=T.map.get(k);if(!t)return;if(!t.cv||t.u<WCH.n-1||!(px<1e9)){WCH.free(T,k);return}t.mv=(t.mv||0)+Math.max(1,px)},
+ /* a megváltozott látható darabok újrasütése, a legrégebbi elöl: RE_MS-onként vagy RE_PX változás után, képkockánként legfeljebb RE_N */
+ fresh(T){for(let q=0;q<D.RE_N&&(WCH.nb===0||WCH.bt<D.BUILD_MS);q++){const n0=now();let b=null,bi=0,bj=0;
+   for(let j=T.j0;j<=T.j1;j++)for(let i=T.i0;i<=T.i1;i++){const t=T.map.get(WCH.key(i,j));if(t&&t.cv&&t.mv>0&&(t.mv>=D.RE_PX||n0-t.t0>=D.RE_MS)&&(!b||t.t0<b.t0)){b=t;bi=i;bj=j}}
+   if(!b)return;WCH.put(T,b,bi,bj)}},
  clear(T){T.full=false;T.map.forEach(WCH.give);T.map.clear();WCH.st.flush++;WCH.poolTrim()},
  flush(){WCH.clear(WCH.A);WCH.clear(WCH.B);WCH.clear(WCH.C);WCH.A.kLY=WCH.B.kLY=WCH.C.kLY=null},
  /* a járatokat tartalmazó készletek (B, C) kiürítése – pl. a járatfal-minta ki/be (js/fxguard.js) */
@@ -92,7 +99,8 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
    if(top<Tc){c.save();c.beginPath();c.rect(0,top,Tc,Tc-top);c.clip();try{W.tunLoop(c,-i*Tc,-j*Tc,K,Tc,Tc,P.lcc,1,null,true)}catch(e){}c.restore()}}
   c.globalAlpha=1;WCH.st.built++},
  /* egy darab elkészítése a képkocka közös keretében; hamis: a készlet tele van látható darabbal */
- bake(T,i,j){if(T.id===2&&!WCH.hasTun(i,j))return !!WCH.alloc(T,i,j,true);const t=WCH.alloc(T,i,j,false);if(!t)return false;const t0=now();WCH.paint(T,t,i,j);if(T.gl)W.WGL.up(t);WCH.bt+=now()-t0;WCH.nb++;return true},
+ bake(T,i,j){if(T.id===2&&!WCH.hasTun(i,j))return !!WCH.alloc(T,i,j,true);const t=WCH.alloc(T,i,j,false);if(!t)return false;WCH.put(T,t,i,j);return true},
+ put(T,t,i,j){const t0=now();WCH.paint(T,t,i,j);if(T.gl)W.WGL.up(t);t.t0=now();t.mv=0;WCH.bt+=t.t0-t0;WCH.nb++},
  /* képkockánként: igaz = a készlet a darabokból kirajzolva; hamis = ebben a képkockában a hívó rajzol közvetlenül (WCH.over: mert nem fér el) */
  draw(x,T){if(T.gl||!WCH.fit(T))return false;const P=WCH.P,sc=P.sc,Tc=D.SZ/sc,U0=P.rx*P.K-P.cx,V0=P.ry*P.K-P.cy;
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;
@@ -113,6 +121,7 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   /* 2. látható hiányzó darab: a közös keretben (BUILD_MS) sül, a képkockában legalább egy; ha így sem teljes, a hívó rajzol közvetlenül */
   for(let j=vj0;j<=vj1;j++)for(let i=vi0;i<=vi1;i++){if(T.map.has(WCH.key(i,j)))continue;
    if(WCH.nb===0||WCH.bt<D.BUILD_MS){if(!WCH.bake(T,i,j))miss=true}else miss=true}
+  if(T.id!==0)WCH.fresh(T);
   /* előre sütés a kép széle körül: csak ha a képkockában még semmi nem sült – legfeljebb egy darab (egyenletes képkockaidő) */
   T.full=!miss;/* az előre sütés megvárja, hogy a másik készlet látható része is kész legyen */const pre=!miss&&WCH.nb===0&&(T.id!==0||WCH.B.full||!WCH.B.map.size);
   if(pre&&Math.abs(WCH.dy)>=(D.FAST_PX||1e9)){/* gyors függőleges mozgás: csak a mozgás irányában, a képhez legközelebbi sortól; a kapacitásnál nem több */
@@ -125,11 +134,11 @@ const WCH={off:false,on:false,onC:false,over:false,n:0,bt:0,nb:0,/* bt / nb: a k
   return true},
  /* a járatlista változásainak követése: a legutóbbi LASTN szakasz képkockánként, a teljes lista (és az öregedés lépcsője) SCAN_MS-onként */
  TR:{ton:false,tk:-1,tx:0,ty:0,arr:null,n:0,L:new Float64Array(4*(D.LASTN|0||4)),scan:0,cs:NaN,m:0,n0:0,qf:new Uint8Array(0),F:new Array(D.SHIFT_N|0||8).fill(null)},
- invT(T,x0,d0,x1,d1){if(!T.map.size)return;const K=T.kK,sc=T.kSc;if(!(K>0)||!(sc>0))return;const Tc=D.SZ/sc,p=D.TUN_PAD;
+ invT(T,x0,d0,x1,d1){if(!T.map.size)return;const K=T.kK,sc=T.kSc;if(!(K>0)||!(sc>0))return;const Tc=D.SZ/sc,p=D.TUN_PAD,px=Math.max(Math.abs(x1-x0),Math.abs(d1-d0))*K*sc;
   const i0=Math.floor((Math.min(x0,x1)*K-p)/Tc),i1=Math.floor((Math.max(x0,x1)*K+p)/Tc),j0=Math.floor((Math.min(d0,d1)*K-p)/Tc),j1=Math.floor((Math.max(d0,d1)*K+p)/Tc);
   /* v7.48: a tartomány több km is lehet (hosszú akna) – ilyenkor a meglévő darabok közül csak a beleesők szabadulnak fel, nem az egész készlet */
-  if((i1-i0+1)*(j1-j0+1)>T.max*4)WCH.freeIn(T,i0,i1,j0,j1);else for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)WCH.free(T,WCH.key(i,j));WCH.st.inv++},
- freeIn(T,i0,i1,j0,j1){for(const k of T.map.keys()){const i=Math.round(k/100003),j=k-i*100003;if(i>=i0&&i<=i1&&j>=j0&&j<=j1)WCH.free(T,k)}},
+  if((i1-i0+1)*(j1-j0+1)>T.max*4)WCH.freeIn(T,i0,i1,j0,j1,px);else for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)WCH.soil(T,WCH.key(i,j),px);WCH.st.inv++},
+ freeIn(T,i0,i1,j0,j1,px){for(const k of T.map.keys()){const i=Math.round(k/100003),j=k-i*100003;if(i>=i0&&i<=i1&&j>=j0&&j<=j1)WCH.soil(T,k,px)}},
  inv(x0,d0,x1,d1){WCH.invT(WCH.B,x0,d0,x1,d1);WCH.invT(WCH.C,x0,d0,x1,d1)},
  snap(tn){const R=WCH.TR,N=D.LASTN|0||4,n=tn.length;R.n=n;for(let q=0;q<N;q++){const k=n-N+q,o=q*4;if(k<0){R.L[o]=R.L[o+1]=R.L[o+2]=R.L[o+3]=NaN;continue}const t=tn[k];R.L[o]=+t[0];R.L[o+1]=+t[1];R.L[o+2]=+t[2];R.L[o+3]=+t[3]}
   const F=R.F;for(let q=0;q<F.length;q++)F[q]=q<n?tn[q]:null},
