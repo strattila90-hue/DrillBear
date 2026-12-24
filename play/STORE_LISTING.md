@@ -6,7 +6,7 @@ Angol változat: [STORE_LISTING.en.md](STORE_LISTING.en.md)
 **Cím (max 30):** DrillBear™: Fúrás a magig
 **Rövid leírás (max 80):** Fúrj le a Föld magjáig! Valódi rétegek, gépfejlesztés, depó. Offline.
 **Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő
-**Adatvédelmi nyilatkozat:** https://drillup-seven.vercel.app/privacy.html
+**Adatvédelmi nyilatkozat:** https://drillbear.vercel.app/privacy.html
 
 ## Hosszú leírás (max 4000)
 Irányíts egy lánctalpas fúrógépet, és fúrj le a felszíntől a Föld középpontjáig: 6 371 km talajon, üledéken, kérgen, köpenyen és magon át. Minden rétegnek valódi mélysége, hőmérséklete, nyomása és kőzetkeménysége van. Minél mélyebbre jutsz, annál forróbb, keményebb és veszélyesebb.
