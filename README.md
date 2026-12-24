@@ -32,7 +32,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
-## What's new in v7.54 – you send the train
+## What's new in v7.55 – you send the train
 - **Stockpile and sell when you like:** unloading only fills the depot. You are paid when you send the freight train off with the button, which shows the load and the price first.
 - **Every depot upgrade counts:** a bigger yard lets you wait for a good price, more wagons bring more money per trip, and a faster locomotive is back sooner.
 

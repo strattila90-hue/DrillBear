@@ -1,4 +1,4 @@
-/* core/game/depotsale.js – v7.54: a tehervonat rakodási terve (SALE). Tiszta, determinisztikus számítás, Node alatt is fut; tömeg kg, pénz Ft.
+/* core/game/depotsale.js – v7.55: a tehervonat rakodási terve (SALE). Tiszta, determinisztikus számítás, Node alatt is fut; tömeg kg, pénz Ft.
    Tétel: {k: 'm' ásvány | 'f' lelet, n: név, c: mennyiség (kg, illetve db), m: egy egység tömege (kg), p: egységár (Ft), pre: már kifizetett mennyiség}.
    A vonat a legnagyobb értékű (Ft/kg) tételt viszi előre a vagonok kapacitásáig; leletből csak egész darabot. A már kifizetett rész nem ér pénzt még egyszer.
    Hibás (nem véges, nem pozitív mennyiségű vagy tömegű, negatív árú) tétel kimarad. */

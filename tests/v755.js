@@ -1,10 +1,10 @@
 'use strict';
-/* v7.54: pénz csak az elküldött vonatért (core/game/depotsale.js, js/depot.js). */
+/* v7.55: pénz csak az elküldött vonatért (core/game/depotsale.js, js/depot.js). */
 const fs=require('fs'),path=require('path');
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const G=(o={})=>{const g=boot(o.boot||{});g.engineOn();const S=g.T.S;S.depth=0;S.x=0;S.st='idle';S.cash=o.cash==null?1000:o.cash;S.bd=Object.assign({s:0,b:0,v:0,m:0},o.bd);S.dp=o.dp||{};S.dq={};S.dpf=o.dpf||{};S.dpp=o.dpp||{};S.cg=o.cg||{};S.cq={};S.fin={};S.tw=null;return{g,S,D:g.sb.DEP}};
-group('Z177) v7.54: pénz csak az elküldött vonatért');
+group('Z177) v7.55: pénz csak az elküldött vonatért');
 t('SALE: legértékesebb előre, kapacitásig; leletből egész darab; kifizetett rész nem ér pénzt; hibás tétel kimarad',()=>{const L=boot().sb.SALE,m=(n,c,p,pre)=>({k:'m',n,c,m:1,p,pre});
  let r=L.plan([m('a',100,1),m('b',50,10)],80);eq(r.out.map(e=>[e.n,e.take]),[['b',50],['a',30]]);eq([r.cash,r.kg],[530,80]);
  r=L.plan([{k:'f',n:'x',c:5,m:30,p:900}],100);eq([r.out[0].take,r.kg,r.cash],[3,90,2700]);r=L.plan([m('a',100,2,40)],1e3);eq(r.cash,120);

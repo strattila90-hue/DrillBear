@@ -7,7 +7,7 @@
    A raktér-korlátot az eredeti fúrási lépés érvényesíti (megtelt raktér -> a fúrás leáll); a tömörítés a DEP.room()-on keresztül helyet szabadít.
    Tömörítés: a tömörített rész a hely 65%-át foglalja, de az értéke 12%-kal kisebb. Tárolás: a depóban a minőség naponta 1,5%-ot
    romlik (valós idő, 75%-ig). Eladáskor az ár = napi ár × minőség. 
-   v7.54: pénz csak az elküldött vonatért jár (gombnyomásra, induláskor) – a kirakodás nem fizet, magától nem indul vonat. S.dpp: a régi
+   v7.55: pénz csak az elküldött vonatért jár (gombnyomásra, induláskor) – a kirakodás nem fizet, magától nem indul vonat. S.dpp: a régi
    mentésekben kirakodáskor már kifizetett készlet; azért a vonat nem fizet még egyszer, és új tétel nem kerül bele. */
 (function(W){
 'use strict';

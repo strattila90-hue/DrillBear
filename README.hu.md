@@ -104,7 +104,7 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
-## v7.54 – te indítod a vonatot
+## v7.55 – te indítod a vonatot
 - **Gyűjts, és akkor adj el, amikor akarsz:** a kirakodás csak a depót tölti. Pénz akkor jár, amikor a gombbal elküldöd a tehervonatot; a gomb előre mutatja a rakományt és az árát.
 - **Minden depófejlesztés számít:** nagyobb depóval kivárhatod a jó árat, több vagonnal több pénz jön egy útért, gyorsabb mozdonnyal hamarabb indulhat a következő.
 
