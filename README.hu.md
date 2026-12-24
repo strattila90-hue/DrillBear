@@ -29,7 +29,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 
 **Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő · **Platformok:** web (PWA), Android, iOS
 
-<p align="center"><a href="https://drillup-seven.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillup-seven.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (25 mp, hanggal)</a></p>
+<p align="center"><a href="https://drillup-seven.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillup-seven.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (49 mp, hanggal)</a></p>
 
 ## Képernyőképek
 <p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Zászlós nyelvválasztó: 10 nyelv" width="240"></p>
