@@ -35,7 +35,7 @@ MedveApp Studio™ · medveapp90@gmail.com
 - Do we collect or share user data? **No.** Account creation: none. Ads: none. In-app purchases: none.
 
 ## Graphics
-- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s6.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
+- Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s7.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi|es|ru>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
 
 ## Discovery tips (ASO)
 - Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, idle, mining, geology.

@@ -17,7 +17,7 @@ A kiadásoknál lévő `DrillBear-….aab` és `.apk` **nem** a Play-be való: �
 1. Fejlesztői fiók: play.google.com/console, egyszeri 25 USD, személyazonosság-ellenőrzés. Személyes fióknál a jogi név nyilvános.
 2. „Create app”: DrillBear™, játék, ingyenes. Play App Signing: maradjon bekapcsolva.
 3. *Internal testing*: az `.aab` feltöltése, telepítés a saját telefonra, próba (offline, hang, rezgés, mentés, exportálás, nyelvek).
-4. Adatlap: szövegek nyelvenként a `play/listing/<nyelv>/` mappában (az „Újdonságok” mezőhöz: `release_notes.txt`), ikon `play/icon-512.png`, fejléckép `play/feature-graphic…`, telefonos képek `play/screens…/s1–s6.jpg`.
+4. Adatlap: szövegek nyelvenként a `play/listing/<nyelv>/` mappában (az „Újdonságok” mezőhöz: `release_notes.txt`), ikon `play/icon-512.png`, fejléckép `play/feature-graphic…`, telefonos képek `play/screens…/s1–s7.jpg`.
 5. Űrlapok: `play/URLAPOK.md`.
 6. *Closed testing*: 2023. november 13. után nyitott személyes fióknál legalább 12 tesztelő 14 egymást követő napon át (`play/ZART_TESZT.md`), utána „Apply for production”.
 

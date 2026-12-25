@@ -35,7 +35,7 @@ MedveApp Studio™ · medveapp90@gmail.com
 - Mi gyűjtünk vagy megosztunk felhasználói adatot? **Nem.** Fiók: nincs. Reklám: nincs. Alkalmazáson belüli vásárlás: nincs.
 
 ## Grafikák
-- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s6.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
+- Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s7.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi|es|ru>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
 
 ## Felfedezhetőség (ASO)
 - A cím és a rövid leírás a fő keresőszavakat tartalmazza: fúrás, szimulátor, tycoon, idle, bányászat, földtan.
