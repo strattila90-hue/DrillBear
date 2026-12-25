@@ -1,7 +1,7 @@
 'use strict';
 /* „Az alkotóról” panel, tájékoztatók, licencek, átnevezés (data/about.js, js/about.js, privacy.html, THIRD_PARTY.md, licenses.txt) */
 module.exports=({group,t,eq,near,ok,boot})=>{
-const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8'),LG=['de','sk','cs','uk','ar','zh','ja','hi'],MAIL='medveapp90@gmail.com';
+const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8'),LG=['de','sk','cs','uk','ar','zh','ja','hi','es','ru'],MAIL='medveapp90@gmail.com';
 const ls=(d,o=[])=>{for(const f of fs.readdirSync(R+d,{withFileTypes:true})){if(/^(node_modules|\.git|www|v95)$/.test(f.name))continue;const p=(d?d+'/':'')+f.name;f.isDirectory()?ls(p,o):/\.(js|html|css|md|json|yml|xml|txt|webmanifest|plist)$|LICENSE$/.test(p)&&o.push(p)}return o};
 group('Z154) Az alkotóról, licencek, DrillBear-átnevezés');
 t('panel: nyolc fejezet, elérhetőség, licencek; a főmenüből nyílik, és a hibás gombhívás nem dob kivételt',()=>{const g=boot({store:{du_lang:'hu'}}).sb,h=g.ABOUT.html();eq((h.match(/<details/g)||[]).length,8);eq((h.match(/<details[^>]* open/g)||[]).length,1);

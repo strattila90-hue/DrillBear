@@ -15,6 +15,8 @@ function make(dict,opt){opt=opt||{};const RAW=new Map(),VAL=new Set(),D=new Map(
   if(!ok){kn=k;vn=v;const w=k.replace(LEAD,'').replace(TRAIL,'');if(ns.length&&w.length>=12&&!/\{\d\}/.test(k))LIT.push([w,v.replace(LEAD,'').replace(TRAIL,'').replace(/[。।]$/,'')])}
   if(/\{\d\}/.test(kn)){if(kn.replace(/\{\d\}/g,'').replace(/[^\p{L}]/gu,'').length>=2){const ord=[],src=esc(kn).replace(/\\\{(\d)\\\}/g,(m,d)=>{ord.push(+d);return'([^\\n]+?)'});TPL.push([kn.replace(/\{\d\}/g,'').length,new RegExp('^'+src+'$','u'),vn,ord])}continue}
   D.set(kn,vn);VAL.add(vn);const lo=kn.toLowerCase();if(!CI.has(lo))CI.set(lo,vn)}
+ /* v7.69: a kettősponttal végződő címke („Ore vein:”) a felirat elején is egészben forduljon, ne szavanként */
+ for(const [k,v] of [...D]){if(!/[^\s:]:$/.test(k))continue;const q=k.slice(0,-1),x=v.replace(/\s?[:：]$/,'');if(x!==v&&!CI.has(q.toLowerCase())){D.set(q,x);CI.set(q.toLowerCase(),x)}}
  TPL.sort((a,b)=>b[0]-a[0]);LIT.sort((a,b)=>b[0].length-a[0].length);
  let rx=null,cur='';
  const words=()=>{const ks=[...D.keys()].filter(k=>k.replace(/[^\p{L}]/gu,'').length>=3&&k.length<=90).sort((a,b)=>b.length-a.length);

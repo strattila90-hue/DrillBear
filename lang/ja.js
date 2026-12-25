@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"油圧が高温",
 "Oxygen critical":"酸素が危険",
 "Low oxygen":"酸素不足",
+"bit wear":"ヘッドの摩耗",
 "Drill bit wear":"ヘッドの摩耗",
 "replace / repair in the Workshop":"工房で交換/修理",
 "RPM too high":"回転数が高すぎ",

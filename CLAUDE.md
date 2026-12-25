@@ -8,7 +8,7 @@
   1. vedd fel az `index.html` szkriptlistájába,
   2. vedd fel az `sw.js` `A` gyorsítótár-listájába,
   3. kiadáskor emeld az `sw.js` `V` és az `index.html` `VER` értékét.
-- **Szövegek:** a játék magyarul íródott; az angol a `lang/en.js` szótárból jön (`"magyar": "English"`), a többi nyelv (`lang/de.js`, `sk`, `cs`, `uk`, `ar`, `zh`, `ja`, `hi`) az angolból (`"English": "Deutsch"`). Csak a kiválasztott nyelv fájlja töltődik be (`js/i18n_load.js`). Új látható szövegnél a magyar és az angol mellett **mind a 8 nyelvet** add meg; a `tests/i18n732.js` hibát jelez, ha egy nyelvből hiányzik egy szöveg. Kódban a nyelv vizsgálata `I18N.lang!=='hu'` (nem `==='en'`). Új nyelv: egy sor a `data/langs.js`-ben + `lang/<kód>.js` + `sw.js` `LANG_PRE`.
+- **Szövegek:** a játék magyarul íródott; az angol a `lang/en.js` szótárból jön (`"magyar": "English"`), a többi nyelv (`lang/de.js`, `sk`, `cs`, `uk`, `ar`, `zh`, `ja`, `hi`, `es`, `ru`) az angolból (`"English": "Deutsch"`). Csak a kiválasztott nyelv fájlja töltődik be (`js/i18n_load.js`). A választóban betűjel áll, zászló nem. Új látható szövegnél a magyar és az angol mellett **mind a 10 további nyelvet** add meg; a `tests/i18n732.js` hibát jelez, ha egy nyelvből hiányzik egy szöveg. Kódban a nyelv vizsgálata `I18N.lang!=='hu'` (nem `==='en'`). Új nyelv: egy sor a `data/langs.js`-ben + `lang/<kód>.js` + `sw.js` `LANG_PRE`.
 - **Felület (v7.32):** a kinézet a `ui/` mappában van, képernyőnként külön fájlban – előbb ott keresd, ne a `js/`-ben:
   - `ui/tokens.css` – színek, betűk, méretek, szegecs és fémtextúra (itt változtatva az egész játék követi); `ui/components.css` – gomb (`.du-btn`), panel, csempe kinézete;
   - `ui/theme/` – alap, nyelvi betűk (`fonts-lang.css`), szövegillesztés a leghosszabb nyelvhez (`textfit.css`);
@@ -30,7 +30,7 @@
 - **Pajzs (v7.65):** `js/shield.js` (`SHD`), stílus `ui/screens/shield.css`; a `render/shieldfx.js` már csak az összeroppanás gépképét adja.
 - **SG-3 (v7.66):** önálló olajkeresés valós idő szerint. Számok `data/sg3.js`, képletek `core/game/sg3.js` (`SG3C`), működés és kártya `js/rig.js` (`RIG`, mentésben `S.rg`), rajz `render/sg3.js` (`SG3R`, a `js/complex2.js` után töltődik be). A torony nem fejleszthető, a gép nem ütközik a szárral. Csak az indulási oldalon áll (`RIG.here()`, a rajzolt szint `RIG.lvl()`), de a túloldalról is tovább fúr és fizet.
 - **Szemes főmenü (v7.68):** a háttér a `js/mm2.js` `build()`-ben áll össze az `assets/menu/` három képéből (`eye` sárkányszem, `rock` lávás kőzet, `ledge` a gombok sziklái); előállításuk `tools/menu_eye.py`. Ha a `data/mmdrill.js` `ROWS`, `GAP`, `EYE` értéke változik, a képeket újra kell gyártani (a `tests/v768.js` jelzi). A fúró és a bányász sötét sziluett (`SIL`, `render/mmsil.js`); a mozdulatok továbbra is a `MMRD.pose()`-ból jönnek.
-- **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut). Csak a README képei: `LANGS=hu,en` az első, `README=1` a második elé.
+- **Képek (README, poszter, Google Play, mind a 12 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut). Csak a README képei: `LANGS=hu,en` az első, `README=1` a második elé.
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
   - `npm test` – böngésző nélküli Node-tesztek (`tests/run.js`)

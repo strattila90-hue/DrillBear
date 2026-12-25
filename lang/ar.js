@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"الهيدروليك ساخن",
 "Oxygen critical":"الأكسجين حرج",
 "Low oxygen":"الأكسجين منخفض",
+"bit wear":"تآكل رأس الحفر",
 "Drill bit wear":"تآكل رأس الحفر",
 "replace / repair in the Workshop":"استبدله / أصلحه في الورشة",
 "RPM too high":"سرعة الدوران مرتفعة",

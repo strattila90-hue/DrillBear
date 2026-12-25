@@ -1,6 +1,6 @@
 /* DrillUp Core Quest – ukrán nyelvcsomag: {"angol szöveg":"fordítás"}. A {0} változó, az {i:név} ikonjelölő; ezek maradjanak meg. Az értelmezés a js/i18n_tr.js-ben. */
 (function(W){'use strict';
-W.I18N_UNITS={"pcs":"шт.","min":"хв","h":"год","d":"дн.","s":"с","m":"м","km":"км","kg":"кг","t":"т"};
+W.I18N_UNITS={"pcs":"шт.","min":"хв","h":"год","d":"дн.","s":"с","m":"м","km":"км","kg":"кг","g":"г","t":"т"};
 W.I18N_PACK={
 "Pause":"Пауза",
 "Short film":"Короткий фільм",
@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"Гідравліка гаряча",
 "Oxygen critical":"Кисень критичний",
 "Low oxygen":"Мало кисню",
+"bit wear":"знос головки",
 "Drill bit wear":"Знос головки",
 "replace / repair in the Workshop":"заміни / відремонтуй у майстерні",
 "RPM too high":"Зависокі оберти",

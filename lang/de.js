@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"Hydraulik heiß",
 "Oxygen critical":"Sauerstoff kritisch",
 "Low oxygen":"Wenig Sauerstoff",
+"bit wear":"Bohrkopfverschleiß",
 "Drill bit wear":"Bohrkopfverschleiß",
 "replace / repair in the Workshop":"in der Werkstatt wechseln / reparieren",
 "RPM too high":"Drehzahl zu hoch",

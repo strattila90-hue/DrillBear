@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"液压过热",
 "Oxygen critical":"氧气危急",
 "Low oxygen":"氧气不足",
+"bit wear":"钻头磨损",
 "Drill bit wear":"钻头磨损",
 "replace / repair in the Workshop":"在车间更换/修理",
 "RPM too high":"转速过高",
