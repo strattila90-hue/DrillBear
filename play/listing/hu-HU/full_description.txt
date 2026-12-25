@@ -5,6 +5,7 @@ Amit a játékban találsz
 • Fejleszthető gép: fúrófej, motor, páncél, generátor, vészfék és más egységek.
 • Becsületes fúrásfizika: a haladás a terheléstől, a fordulattól, a kőzettől és a kopástól függ. Ha túl erősen nyomod, a fúrószár megakad és eltörhet.
 • Depó: a rakományt kirakodod, tárolod, és tehervonattal eladod. A tároló, a szállítószalag, a vagonok és a mozdony 20. szintig fejleszthető.
+• Önálló olajfúró torony: fúrószárat veszel neki, ő magától keresi az olajat, a kész kút óránként fizet.
 • Ismeretterjesztés: ásványtár, tudnivalók a vulkánokról és valós történelmi események a maguk mélységében.
 • Titkos relikviák és ritka ásványok.
 • Nappal és éjszaka, gőz, szikrák, láva.

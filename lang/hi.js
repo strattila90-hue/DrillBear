@@ -2550,6 +2550,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"स्टॉक में ड्रिल पाइप",
 "It drills by itself while it has pipe, even after the game is closed.":"पाइप रहने तक अपने-आप ड्रिल करता है, खेल बंद होने पर भी।",
 "There is enough pipe for even the deepest oil.":"सबसे गहरे तेल तक के लिए पर्याप्त पाइप हैं।",
-"SG-3 drilling speed +25%":"SG-3 ड्रिलिंग गति +25%"
+"SG-3 drilling speed +25%":"SG-3 ड्रिलिंग गति +25%",
+"This save is from the full game; the demo cannot load it.":"यह सेव पूरे गेम का है, डेमो इसे लोड नहीं कर सकता।",
+"Sandbox is available in the full game.":"सैंडबॉक्स पूरे गेम में उपलब्ध है।",
+"The demo ends here":"डेमो यहीं समाप्त होता है",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"आपके नीचे ग्रेनाइट, मैग्मा, मेंटल और पृथ्वी का कोर है। पूरे गेम में आप केंद्र तक खुदाई कर सकते हैं।",
+"You can take your save to the full game: export it here, import it there.":"आप अपना सेव पूरे गेम में ले जा सकते हैं: यहाँ एक्सपोर्ट करें, वहाँ इम्पोर्ट करें।",
+"Full game":"पूरा गेम",
+"Keep playing here":"यहीं खेलना जारी रखें",
+"DEMO · Get the full game":"डेमो · पूरा गेम पाएँ"
 };
 })(typeof window!=='undefined'?window:globalThis);

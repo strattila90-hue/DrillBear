@@ -38,6 +38,6 @@ const SC=l=>[
  {id:'szem',js:film([[0,73,3,1],[1,10.6,5,1.05]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[.6,'boom',.6],[3,'whoosh',.8]]},
  ...['es','ar','ru','ja','hi'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
  {id:'zaro',js:eye,w:1.8,n:3,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'boom',.7]]},
- {id:'vege',draw:'ki',n:13,end:['Ingyenes · Offline · 12 nyelv','Free · Offline · 12 languages'],s:[[2.2,'pencil',4]]}];
+ {id:'vege',draw:'ki',n:13,end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],s:[[2.2,'pencil',4]]}];
 // a zene a film zárójelenetével együtt ér véget
 module.exports={B,SC,MUSEND:79.8};

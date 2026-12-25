@@ -1,0 +1,4 @@
+• Ropná věž SG-3: vrtá sama a po nálezu ropy vydělává každou hodinu.
+• Nový, jednodušší ukazatel štítu s velkými čísly.
+• Tlačítko Zpět se vždy vrátí o jednu úroveň.
+• Čistší obraz: zmizely skvrny putující se strojem.

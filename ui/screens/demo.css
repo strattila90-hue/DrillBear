@@ -1,0 +1,8 @@
+/* ui/screens/demo.css – a próbaverzió kártyája és főmenü-gombja (ui/screens/demo.js) */
+#dmP{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8800;width:min(92vw,380px);max-height:86dvh;overflow:auto;box-sizing:border-box;padding:18px;border:2px solid #b98440;border-radius:16px;background:linear-gradient(180deg,#241a11,#120c07);box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 14px 36px rgba(0,0,0,.75);font:var(--text-base)/1.45 var(--font-body);color:var(--text-1);font-variant-numeric:lining-nums;text-align:center}
+#dmP .dmH b{font:700 var(--text-xl)/1.2 var(--font-display);overflow-wrap:anywhere}
+#dmP .dmN{margin:8px 0;font:700 clamp(34px,11vw,48px)/1.1 var(--font-mono);letter-spacing:-.05em;color:var(--c-copper-300)}
+#dmP p{margin:10px 0;color:var(--text-2)}
+#dmP .dmB{display:grid;gap:8px;margin-top:14px}
+#dmP .dmB .du-btn{width:100%;min-height:52px;font-size:var(--text-base)}
+#mm .dmT{display:block;margin:6px auto 0;min-height:44px;padding:4px 16px;font-size:14px;max-width:94%;position:relative;z-index:3}

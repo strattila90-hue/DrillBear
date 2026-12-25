@@ -2550,6 +2550,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"Vrtné tyče na skladě",
 "It drills by itself while it has pipe, even after the game is closed.":"Vrtá sama, dokud má tyče, i po zavření hry.",
 "There is enough pipe for even the deepest oil.":"Tyčí je dost i k nejhlubší ropě.",
-"SG-3 drilling speed +25%":"Rychlost vrtání SG-3 +25%"
+"SG-3 drilling speed +25%":"Rychlost vrtání SG-3 +25%",
+"This save is from the full game; the demo cannot load it.":"Tato pozice je z plné hry, demo ji nedokáže načíst.",
+"Sandbox is available in the full game.":"Sandbox je dostupný v plné hře.",
+"The demo ends here":"Tady demo končí",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"Pod tebou čeká žula, magma, zemský plášť a jádro Země. V plné hře se provrtáš až do středu.",
+"You can take your save to the full game: export it here, import it there.":"Uloženou hru si můžeš přenést do plné hry: tady ji exportuj, tam importuj.",
+"Full game":"Plná hra",
+"Keep playing here":"Hrát dál tady",
+"DEMO · Get the full game":"DEMO · Plná hra"
 };
 })(typeof window!=='undefined'?window:globalThis);

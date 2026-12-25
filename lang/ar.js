@@ -2550,6 +2550,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"أنابيب الحفر في المخزن",
 "It drills by itself while it has pipe, even after the game is closed.":"يحفر تلقائيًا ما دامت الأنابيب متوفرة، حتى بعد إغلاق اللعبة.",
 "There is enough pipe for even the deepest oil.":"الأنابيب كافية حتى لأعمق نفط.",
-"SG-3 drilling speed +25%":"سرعة حفر SG-3 +25%"
+"SG-3 drilling speed +25%":"سرعة حفر SG-3 +25%",
+"This save is from the full game; the demo cannot load it.":"هذا الحفظ من اللعبة الكاملة ولا يمكن للنسخة التجريبية تحميله.",
+"Sandbox is available in the full game.":"وضع Sandbox متاح في اللعبة الكاملة.",
+"The demo ends here":"تنتهي النسخة التجريبية هنا",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"تحتك الغرانيت والصهارة ووشاح الأرض ونواتها. في اللعبة الكاملة يمكنك الحفر حتى المركز.",
+"You can take your save to the full game: export it here, import it there.":"يمكنك نقل حفظك إلى اللعبة الكاملة: صدّره هنا واستورده هناك.",
+"Full game":"اللعبة الكاملة",
+"Keep playing here":"متابعة اللعب هنا",
+"DEMO · Get the full game":"نسخة تجريبية · اللعبة الكاملة"
 };
 })(typeof window!=='undefined'?window:globalThis);

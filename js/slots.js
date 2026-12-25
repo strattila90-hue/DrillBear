@@ -33,7 +33,7 @@ const SLOTS={
  name(k){const s=SLOTS.index().s[k];return s&&typeof s.n==='string'&&s.n?s.n:k==='x'?'Sandbox':L(k+'. játék','Game '+k)},
  rename(k,n){if(!num(k))return;const i=SLOTS.index();i.s[k]=i.s[k]||{};i.s[k].n=String(n||'').replace(/\s+/g,' ').trim().slice(0,D.NAME_MAX);SLOTS.write()},
  // váltás a k. helyre; üres helyen új játék (illetve új Sandbox-világ) indul
- go(k){const a=SLOTS.act();if(k===a||!(num(k)||k==='x'))return false;
+ go(k){if(k==='x'&&W.DEMO&&DEMO.on)return DEMO.locked();const a=SLOTS.act();if(k===a||!(num(k)||k==='x'))return false;
   const no=L('{i:warn} Nem sikerült félretenni a mostani játékot (tárhely) – minden a régiben maradt.','{i:warn} The current game could not be put aside (storage) – nothing has changed.');
   // Tesztüzemben a mentés tiltva van: ilyenkor a Tesztüzem előtti állapot kerül félre
   if(!W.SAVE_LOCK){try{save()}catch(e){return say(no)}if(W.Save&&Save.err)return say(no)}

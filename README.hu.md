@@ -106,6 +106,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.71 – előkészített próbaverzió és Windows-változat
+
+- A 4 000 méterig tartó ingyenes próba elkészült, de ki van kapcsolva: itt továbbra is a teljes játék fut. A próba mentése exportálással átvihető a teljes játékba.
+- A játék Windows-appként is csomagolható, saját ablakban, hálózat nélkül.
+
 ## v7.70 – az app magától frissül
 
 - **Az APK is magától frissül:** Android 12-től az app a háttérben letölti az új változatát, és amikor kilépsz belőle, csendben telepíti. A mentés megmarad.

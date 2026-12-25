@@ -1,0 +1,100 @@
+# Az itch.io három csomagja: webes próba (.zip), Android (.apk, teljes játék), Windows (.zip, teljes játék).
+# Csak kézzel vagy az itch/BUILD fájl módosítására fut; nem készít nyilvános kiadást, a csomagok a futás mellékletei.
+name: Itch build
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['itch/BUILD']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Próbacsomag
+        run: |
+          V=$(grep -o "VER='[^']*'" index.html | head -1 | cut -d"'" -f2)
+          node tools/pack.js demo "$RUNNER_TEMP/demo" && mkdir dist
+          (cd "$RUNNER_TEMP/demo" && zip -qr "$GITHUB_WORKSPACE/dist/DrillBear-demo-web-$V.zip" .)
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        with: { name: itch-demo-web, path: dist/*, if-no-files-found: error }
+
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - name: Csomag
+        working-directory: desktop
+        run: npm ci && node build.mjs win32
+      - name: Önpróba (elindul, teljes játék, megmarad a mentés)
+        shell: pwsh
+        run: |
+          $p = Start-Process desktop/dist/DrillBear-win32-x64/DrillBear.exe -ArgumentList '--smoke','--enable-unsafe-swiftshader' -PassThru -Wait -RedirectStandardOutput smoke.txt
+          Get-Content smoke.txt
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Tömörítés
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content index.html -Raw), "VER='([^']+)'").Groups[1].Value
+          New-Item -ItemType Directory dist | Out-Null
+          Compress-Archive desktop/dist/DrillBear-win32-x64 "dist/DrillBear-windows-$v.zip"
+          Get-ChildItem dist
+      - uses: actions/upload-artifact@v4
+        with: { name: itch-windows, path: dist/*, if-no-files-found: error }
+
+  # Ugyanaz a frissítő nélküli változat, mint a Play-csomag (PLAY_BUILD=1), csak telepíthető APK alakban
+  android:
+    runs-on: ubuntu-latest
+    env:
+      PLAY_BUILD: '1'
+      # minden futással nő, így az új változat a régire telepíthető
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/*.gradle*
+            mobile/android/app/*.gradle*
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Verzió a játékból (VER)
+        run: echo "VERSION_NAME=$(grep -o "VER='[^']*'" index.html | head -1 | cut -d"'" -f2)" >> $GITHUB_ENV
+      - name: Web-csomag + szinkron
+        working-directory: mobile
+        run: npm ci && node play-prep.js && node copy-web.js && npx cap sync android
+      - name: Fordítás és aláírás
+        working-directory: mobile/android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          [ -n "$KS_B64" ] || { echo '::error::Nincs aláíró kulcs (ANDROID_KEYSTORE_BASE64)'; exit 1; }
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+          chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+          mkdir -p ../../dist && cp app/build/outputs/apk/release/app-release.apk ../../dist/DrillBear-android-$VERSION_NAME.apk
+      - name: Ellenőrzés (azonosító, aláírás, engedélyek, nincs frissítő)
+        run: bash mobile/itch-check.sh dist/DrillBear-android-*.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: itch-android, path: dist/*, if-no-files-found: error }

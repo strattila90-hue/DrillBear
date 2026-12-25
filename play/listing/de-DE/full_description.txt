@@ -5,6 +5,7 @@ Das erwartet dich
 • Eine ausbaubare Maschine: Bohrkopf, Motor, Panzerung, Generator, Notbremse und mehr.
 • Ehrliche Bohrphysik: Der Fortschritt hängt von Last, Drehzahl, Gestein und Verschleiß ab. Bei zu viel Druck klemmt das Bohrgestänge und kann brechen.
 • Ein Depot: Fracht entladen, lagern und per Güterzug verkaufen. Lager, Förderband, Waggons und Lokomotive lassen sich bis Stufe 20 ausbauen.
+• Ein selbstständiger Ölbohrturm: Du kaufst Bohrgestänge, er sucht das Öl allein, und die fertige Quelle zahlt stündlich.
 • Wissen: Mineraliensammlung, Fakten zu Vulkanen und echte historische Ereignisse in ihrer jeweiligen Tiefe.
 • Geheime Relikte und seltene Mineralien.
 • Tag und Nacht, Dampf, Funken und Lava.

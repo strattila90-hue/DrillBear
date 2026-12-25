@@ -33,7 +33,7 @@ t('kis-nagybetű: a csak nagybetűvel szótárazott szó kis-nagybetűs felirata
  for(const k of TR)ok(/"Drill":"[^"]+"/.test(rd('lang/'+k+'.js')),k);const g=boot({store:{du_lang:'de'}});eq(g.sb.I18N.tr('Fúrás'),'Bohren')});
 
 t('offline: minden nyelvfájl és betű az előtöltő listákban van, a hivatkozott betűfájlok léteznek; a mobil csomag is viszi',()=>{const sw=rd('sw.js');for(const k of TR)ok(sw.includes("'lang/"+k+".js'"),k);
- const c=rd('ui/theme/fonts-lang.css');for(const m of c.matchAll(/url\(\.\.\/\.\.\/([^)]+)\)/g)){ok(ex(m[1]),m[1]);ok(sw.includes("'"+m[1]+"'"),'sw: '+m[1])}ok(/LANG_PRE/.test(rd('mobile/copy-web.js')))});
+ const c=rd('ui/theme/fonts-lang.css');for(const m of c.matchAll(/url\(\.\.\/\.\.\/([^)]+)\)/g)){ok(ex(m[1]),m[1]);ok(sw.includes("'"+m[1]+"'"),'sw: '+m[1])}ok(/LANG_PRE/.test(rd('tools/webfiles.js')))});
 
 t('szétválasztott felület: az index.html-ben nincs stílusszabály, a ui.css megszűnt; minden képernyőnek saját stílusfájlja van és az sw is előtölti',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=require('./css').files();
  ok(!ex('ui.css'),'ui.css');const st=[...h.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m=>m[1].replace(/@layer [^;{]*;|@import [^;]*;/g,'').trim()).join('');eq(st,'');

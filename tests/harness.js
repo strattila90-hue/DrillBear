@@ -18,6 +18,7 @@ function boot(o={}){
   __timers:[],__now:o.now||1.7e12,URL:{createObjectURL:()=>'blob:x',revokeObjectURL(){}},Blob:function(){},FileReader:function(){},console};
  /* v7.25.2: o.rm = a telefon „kevesebb mozgás” beállítása (élő MediaQueryList-csonk: sb.__rmq.matches futás közben állítható) */
  if('rm' in o){sb.__rmq={matches:!!o.rm,addEventListener(){}};sb.matchMedia=q=>/reduced-motion/.test(q)?sb.__rmq:{matches:false,addEventListener(){}}}
+ if(o.demo)sb.DEMOBUILD=1;/* próbaverzió (js/demo.js) */
  sb.window=sb;vm.createContext(sb);vm.runInContext('Date.now=()=>__now',sb);
  vm.runInContext(fs.readFileSync(path.join(ROOT,'lang/en.js'),'utf8'),sb,{filename:'lang/en.js'});/* az angol szótár magyar futásnál is vizsgálható */
  const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),re=/<script(?:\s+src="([^"]+)")?\s*>([\s\S]*?)<\/script>/g;let m;

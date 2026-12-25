@@ -2565,6 +2565,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"Tubos en existencias",
 "It drills by itself while it has pipe, even after the game is closed.":"Perfora sola mientras tenga tubos, incluso con el juego cerrado.",
 "There is enough pipe for even the deepest oil.":"Hay tubos suficientes incluso para el petróleo más profundo.",
-"SG-3 drilling speed +25%":"Velocidad de perforación SG-3 +25 %"
+"SG-3 drilling speed +25%":"Velocidad de perforación SG-3 +25 %",
+"This save is from the full game; the demo cannot load it.":"Esta partida es del juego completo; la demo no puede cargarla.",
+"Sandbox is available in the full game.":"Sandbox está disponible en el juego completo.",
+"The demo ends here":"La demo termina aquí",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"Debajo te esperan el granito, el magma, el manto y el núcleo de la Tierra. En el juego completo puedes perforar hasta el centro.",
+"You can take your save to the full game: export it here, import it there.":"Puedes llevar tu partida al juego completo: expórtala aquí e impórtala allí.",
+"Full game":"Juego completo",
+"Keep playing here":"Seguir jugando aquí",
+"DEMO · Get the full game":"DEMO · Juego completo"
 };
 })(typeof window!=='undefined'?window:globalThis);

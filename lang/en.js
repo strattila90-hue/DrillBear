@@ -1836,5 +1836,13 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Fúrószár a raktárban": "Drill pipe in stock",
 "Magától fúr, amíg van fúrószár, a játék bezárása után is.": "It drills by itself while it has pipe, even after the game is closed.",
 "Van elég fúrószár a legmélyebb olajig is.": "There is enough pipe for even the deepest oil.",
-"SG-3 fúrási tempó +25%": "SG-3 drilling speed +25%"
+"SG-3 fúrási tempó +25%": "SG-3 drilling speed +25%",
+"Ez a mentés a teljes játékból való, a próbaverzió nem tudja betölteni.": "This save is from the full game; the demo cannot load it.",
+"A Sandbox a teljes játékban érhető el.": "Sandbox is available in the full game.",
+"A próba itt véget ér": "The demo ends here",
+"Alattad gránit, magma, a földköpeny és a Föld magja vár. A teljes játékban egészen a középpontig fúrhatsz.": "Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.",
+"A mentésedet átviheted a teljes játékba: itt exportálod, ott importálod.": "You can take your save to the full game: export it here, import it there.",
+"Teljes játék": "Full game",
+"Játszom tovább itt": "Keep playing here",
+"PRÓBAVERZIÓ · Teljes játék": "DEMO · Get the full game"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

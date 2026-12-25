@@ -283,9 +283,10 @@ html[lang="hi"] #mm.v3 .m3go .t{font-size:calc(var(--d)*6.4)}
 #mm.v3 .m3b.l::before{clip-path:polygon(5% 0,calc(100% - var(--d)*var(--s) - 1px) 0,calc(100% - 1px) 100%,5% 100%,0 86%,0 14%)}
 #mm.v3 .m3b.r::before{clip-path:polygon(calc(var(--d)*var(--s) + 1px) 0,95% 0,100% 14%,100% 86%,95% 100%,1px 100%)}
 /* Google Play-változat: nincs Frissítés gomb, az utolsó gomb teljes szélességben a fúróhegy alatt */
-#mm.v3 .m3fa.solo{left:0;right:0;width:auto;top:auto;bottom:0;height:calc(var(--d)*11);padding:0!important;flex-direction:row;gap:calc(var(--d)*2);clip-path:polygon(3% 0,97% 0,100% 14%,100% 86%,97% 100%,3% 100%,0 86%,0 14%)}
+#mm.v3 .m3fa.solo{left:0;right:0;width:auto;top:auto;bottom:0;height:calc(var(--d)*11);padding:0!important;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:calc(var(--d)*14)!important;/* középen a fúró hegye: az ikon balra, a felirat jobbra tőle */clip-path:polygon(3% 0,97% 0,100% 14%,100% 86%,97% 100%,3% 100%,0 86%,0 14%)}
 #mm.v3 .m3fa.solo::before{clip-path:inherit}
-#mm.v3 .m3fa.solo svg{width:calc(var(--d)*9.4);height:calc(var(--d)*9.4)}
+#mm.v3 .m3fa.solo svg{width:calc(var(--d)*9.4);height:calc(var(--d)*9.4);justify-self:end}
+#mm.v3 .m3fa.solo>span{justify-self:start}
 #mm.v3 .m3b::after{content:"";position:absolute;top:calc(var(--d)*2);bottom:calc(var(--d)*2);width:calc(var(--d)*1.5);background:radial-gradient(circle at 50% 50%,#fbe6ae 0 32%,#6a4414 40%,transparent 48%) top/100% calc(var(--d)*1.5) no-repeat}
 #mm.v3 .m3b.l::after{left:calc(var(--d)*1.8)}
 #mm.v3 .m3b.r::after{right:calc(var(--d)*1.8)}
