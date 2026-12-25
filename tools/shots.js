@@ -1,6 +1,6 @@
-/* Friss képernyőképek a README-hez és az áruházi képekhez (nyers, 1080×2400).
+/* Friss képernyőképek a README-hez, a poszterhez és az itch.io-hoz (nyers: álló 1080×2400; fekvő 1920×1080: w_*; feliratok nélküli főmenü: key.png).
    Használat: python3 -m http.server 8000 a repó gyökerében, majd: node tools/shots.js <kimeneti mappa> [szűrő] ; utána node tools/promo.js <ugyanaz a mappa> [Play-mappa]
-   Az áruházi képekhez külön kör kell: PLAY=1 node tools/shots.js <Play-mappa> */
+   Gyorsabb, ha nyelvenként külön fut: LANGS=hu node tools/shots.js … */
 'use strict';
 const {chromium}=require('playwright'),fs=require('fs');
 const OUT=process.argv[2]||'raw',ONLY=process.argv[3]||'',URL=process.env.URL||'http://localhost:8000/';fs.mkdirSync(OUT,{recursive:true});
@@ -29,5 +29,13 @@ async function one(lang){const c=await b.newContext({viewport:{width:360,height:
  if(lang==='en'&&(!ONLY||ONLY.split(',').includes('gif'))){let i=0;const seq=[[`showMM()`,6,1800],[`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,22,1200],[dive(900),16,2500],[`${rich}tab=3;view()`,14,3500]];fs.mkdirSync(OUT+'/gif',{recursive:true});
   for(const [js,n,w] of seq){await p.evaluate(js).catch(e=>console.log('gif',e.message));await p.waitForTimeout(w);for(let k=0;k<n;k++)await p.screenshot({path:`${OUT}/gif/${String(i++).padStart(3,'0')}.jpg`,type:'jpeg',quality:92,scale:'css'})}}
  await c.close()}
-for(let i=0;i<LG.length;i++)await one(LG[i]);
+// fekvő képek a számítógépes játékosoknak (itch.io), és a főmenü képe gombok és feliratok nélkül
+async function wide(lang){const c=await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1.5,timezoneId:TZ,serviceWorkers:'block'});
+ await c.addInitScript(l=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},lang);
+ const p=await c.newPage();p.on('pageerror',e=>console.log(lang,'HIBA',e.message));await p.goto(URL,{timeout:90000});await p.waitForTimeout(6000);
+ await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{color:transparent!important;background:#140f09!important}}'});
+ for(const [n,js,w] of SC){if(n==='lang'||ONLY&&!ONLY.split(',').includes('w_'+n))continue;await p.evaluate(js).catch(e=>console.log(lang,n,e.message.slice(0,160)));await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/w_${n}_${lang}.png`})}
+ if(lang==='en'&&(!ONLY||ONLY.split(',').includes('key'))){await p.evaluate('showMM()');await p.addStyleTag({content:'#mm .m3hud,#mm .m3hud *,#mm .m3t,#mm .m3t *,#mm .m3f,#mm .m3f *,#mm .m3b,#mm .m3b *,#mm .m3go,#mm .m3go *{visibility:hidden!important}'});await p.waitForTimeout(3000);await p.screenshot({path:`${OUT}/key.png`})}
+ await c.close()}
+for(let i=0;i<LG.length;i++){if(!ONLY||ONLY.split(',').some(n=>!/^(w_|key)/.test(n)))await one(LG[i]);if(LG[i]==='hu'||LG[i]==='en')await wide(LG[i])}
 await b.close()})();
