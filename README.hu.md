@@ -106,6 +106,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.61 – határidő: 375 nap
+
+- **A megbízás határideje 375 projektnap** (a végigjátszás mérése: 288 játékóra a Föld középpontjáig, napi 1 órával, 1,3-szoros tartalékkal).
+- **A kötbér a legnagyobb gépeknél is számít:** a 7-es szintű tartálytól nem egy teli tank, hanem egy teljes út üzemanyagának az ára marad meg, a teljes javítás ára mellett.
+
 ## v7.60 – éjszakai hibajavítások
 
 - **Hang:** a vulkán morajlása eddig mindenhol és 0-s hangerőnél is halkan szólt; most a vulkánhoz és a hangerőhöz igazodik. A nagy robbanások nem recsegnek a telefon hangszóróján.

@@ -10,8 +10,11 @@ const CTR={
  // a mentésbeli állapot; hiányzó vagy sérült adatnál az 1. napon, teljes határidővel indul
  st(){const q=S.pc;if(q&&typeof q==='object'&&!Array.isArray(q)&&fin(q.t)&&q.t>=0&&fin(q.last)&&q.last>=0&&fin(q.dl)&&q.dl>0&&Array.isArray(q.inc)&&q.inc.length===D.AVG_D){if(!(Number.isInteger(q.d)&&q.d>=0&&q.d<=C.day(q.t)))q.d=C.day(q.t);return q}
   return S.pc={t:0,last:Date.now(),dl:D.DEADLINE_D,d:0,inc:new Array(D.AVG_D).fill(0)}},
- // ennyi pénz mindig marad: egy teli tank és egy teljes javítás (páncél, fúrófej)
- floor(){try{const f=calc().f,s=W.SRF;return tank()*f.p*(s?s.disc('fu'):1)+100*2e3*ARMK()*(s?s.disc('ws'):1)+(W.BIT?BIT.full():0)}catch(e){return Infinity}},
+ // ennyi üzemanyag ára marad meg: teli tank, a nagy (D.TRIP_LV-től) tartályoknál egy teljes út a legmélyebb elért ponton
+ fuel(){const T=tank();if(!(S.u.t>=D.TRIP_LV))return T;const d0=S.depth;S.depth=Math.max(d0,S.max||0);
+  try{const c=calc(),a=c.L[5],cp=W.BIT?BIT.cap():HD[S.u.f][1],v=PACE.real(c,Math.min(1,HR[LY.indexOf(c.L)]/cp),1);let per=0;/* a túl kemény kőzetnél a fej határával számol */for(let i=0;i<a.length;i++)per+=a[i][1]*(a[i][2]<100?.05:1);return v>0?C.trip(cap(),per,c.fr*PACEDATA.T_SCALE/v,S.depth,c.fm*PHYSDATA.DESCEND_FUEL_K,T):T}finally{S.depth=d0}},
+ // ennyi pénz mindig marad: üzemanyag (fuel) és egy teljes javítás (páncél, fúrófej)
+ floor(){try{const f=calc().f,s=W.SRF;return CTR.fuel()*f.p*(s?s.disc('fu'):1)+100*2e3*ARMK()*(s?s.disc('ws'):1)+(W.BIT?BIT.full():0)}catch(e){return Infinity}},
  // eladás bevétele (js/depot.js ship)
  add(v){if(!CTR.on()||!(v>0)||!fin(v))return;const q=CTR.st();q.inc[q.d%D.AVG_D]+=v},
  // egy projektnap lezárása: késésben levonás

@@ -117,6 +117,7 @@ Tiszta játékidő a megadott mélységig, két világ (7-es és 21-es mag) átl
 | 5150 km | 232 |
 | 6371 km | 288 |
 
-764 út, elveszett gép 0. A 9-es szintből csak a tank kellett (a páncél 8-as szintje a középpontig bírja).
+Összesen kb. 1090 út (322 + 764, két egymáshoz illesztett mérésből), elveszett gép 0. A 9-es szintből csak a tank kellett (a páncél 8-as szintje a középpontig bírja).
 Határidő: alkalmi játékos (napi 0,5 óra) 576 nap × 1,3 = 749 nap. Rendszeres (napi 1 óra): 288 nap. Elszánt (napi 3 óra): 96 nap.
+Tulajdonosi döntés (v7.61): a határidő 375 nap (napi 1 óra × 1,3), és a 7-es szintű tartálytól teli tank helyett egy teljes út üzemanyagának ára marad meg.
 Megkötés: a program nem áll meg gondolkodni, viszont nem is ügyeskedik (minden út a tele raktárig tart).

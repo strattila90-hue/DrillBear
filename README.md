@@ -34,6 +34,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.61 – a 375-day deadline
+
+- **The contract runs for 375 project days** (a measured playthrough needs 288 hours to the centre of the Earth; one hour a day plus 30% in reserve).
+- **The penalty now matters for the biggest machines too:** from tank level 7 the game leaves you the price of the fuel for one full trip instead of a full tank, next to the price of a full repair.
+
 ## What's new in v7.60 – overnight fixes
 
 - **Sound:** the volcano rumble used to play faintly everywhere, even at volume 0; it now follows the distance and the volume. Big explosions no longer crackle on phone speakers.
