@@ -19,6 +19,8 @@ Fúrsz, figyeled a hőt és a kopást, és időben visszafordulsz. Hazahozod a r
 - **Depót vezetsz.** Kirakodsz, olvasztasz, és elküldöd a vonatot. Csak azért kapsz pénzt, amit elszállítottál.
 - **Fejleszted a gépet.** Fúrófej, motor, páncél, generátor, lánctalp és más egységek.
 - **Leleteket találsz.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányászati történetek abban a mélységben, ahol megtörténtek.
+- **Liftet építesz, olajat keresel.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
+- **Megnézed a kisfilmet.** Másfél perc, szöveg nélkül: egy kéz ceruzával megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
 
 375 valódi napod van, hogy elérd a magot. Utána napi kötbér viszi el a bevételed egy részét.
 

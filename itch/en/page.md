@@ -19,6 +19,8 @@ Drill down, watch the heat and the wear, and turn back in time. Bring the cargo 
 - **Running a depot.** Unload, smelt and send the train. You are paid only for what you ship.
 - **Upgrading the machine.** Drill bit, engine, armour, generator, tracks and more.
 - **Finding things.** 24 real minerals, fossils, 12 relics from films that never existed, and true stories from mining history at the depth where they happened.
+- **Building a lift and looking for oil.** The LIFT takes you deeper, 2,000 metres per stage. The SG-3 rig drills on its own while it has pipe, and once it strikes oil it can pay you by the hour.
+- **Watching the short film.** A minute and a half, no words: a hand draws a man reading, the drawing comes to life and takes you down. At the end, something looks back.
 
 You have 375 real days to reach the core. After that, a daily penalty eats into your income.
 

@@ -16,10 +16,10 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Genre | Simulation | Simulation |
 | Tags | drilling, mining, tycoon, idle, management, geology, educational, singleplayer | ugyanezek |
 | Cover image | `en/cover-630x500.png` | ugyanez |
-| Screenshots | `en/1-main.jpg` – `en/5-desktop.jpg` | ugyanezek |
+| Screenshots | `en/1-main.jpg` – `en/6-film.jpg` (hat kép, ebben a sorrendben) | ugyanezek |
 | Banner (Edit theme) | `en/banner-960x300.png` | ugyanez |
 
 - **Címek:** fizetős oldal https://strattila.itch.io/drillbear, próba https://strattila.itch.io/drillbear-demo. A szövegekben és a játék „Teljes játék” gombjában már ezek vannak, ezért a „Project URL” pontosan ez legyen.
 - **Generative AI disclosure:** Yes. A Code és a Text & Dialog biztosan jelölendő, mert ezek AI segítségével készültek. A Graphics és a Sound pontot aszerint jelöld, hogy a képek és hangok közül készült-e valami AI-jal.
-- **Gameplay video:** csak YouTube- vagy Vimeo-link adható meg; a videó: `docs/promo-en.mp4`.
+- **Gameplay video:** csak YouTube- vagy Vimeo-link adható meg; a videó: `docs/promo-en.mp4` (75 mp, az új befejezéssel).
 - **Kifizetés:** a fizetős oldalhoz az itch.io-fiókban be kell állítani a fizetést és az adózási adatokat. Ezt csak te tudod kitölteni.

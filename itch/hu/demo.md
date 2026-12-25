@@ -14,6 +14,7 @@ Ez a próba a böngésződben fut, és 4 000 méternél ér véget, ahol a grán
 **Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás.
 
 - Az állásod ebben a böngészőben tárolódik. Ha biztosra mennél, exportáld a mentést.
+- A másfél perces, rajzolt keretű kisfilm a próbában is benne van.
 - 12 nyelv. Nincs reklám, nincs fiók.
 - A játékban felvillanó fények vannak.
 
