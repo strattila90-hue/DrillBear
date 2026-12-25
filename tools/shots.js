@@ -15,7 +15,9 @@ const SC=[ // [név, kód, várakozás ms]
  ['dive1',dive(900),6000],
  ['dive2',dive(2500),6000],
  ['workshop',`hideMM();${rich}BP.sub='g';tab=1;view()`,3000],
- ['depot',`hideMM();${rich}tab=3;view()`,5000]];
+ ['depot',`hideMM();${rich}tab=3;view()`,5000],
+ // a főmenü képe feliratok és gombok nélkül: a fejléckép háttere (utolsó, mert a stílusa ott marad)
+ ['eye',`showMM();MM2.close();document.head.insertAdjacentHTML('beforeend','<style>#mm *{visibility:hidden!important}#mm canvas{visibility:visible!important}</style>')`,2500]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const LG=(process.env.LANGS||'hu,en,de,sk,cs,uk,ar,zh,ja,hi,es,ru').split(',');
 async function one(lang){const c=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:3,isMobile:true,hasTouch:true,timezoneId:TZ,serviceWorkers:'block'});
