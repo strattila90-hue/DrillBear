@@ -295,7 +295,7 @@ W.THEMEDATA=Object.freeze({
   IRON:'#2a2622',
   DOME:Object.freeze([-9.75,-1.73,.46]),// gőzdóm: középpont x, talp y (v7.16: a festett test tetején, -1,73), sugár
   STACKS:Object.freeze([Object.freeze([-9.95,-2.13,-2.93,.11]),Object.freeze([-9.5,-2.13,-2.73,.09])]),// kémények: x, alj, tető, félszélesség
-  TUCK_M:1.2,TUCK_Q:6,TUCK_A:.3,// v7.32: a dóm és a kémények behúzása a tető alá (m), lépcsők száma, a gőz erőssége behúzva
+  TUCK_M:1.2,TUCK_Q:6,TUCK_A:0,// v7.32: a dóm és a kémények behúzása a tető alá (m), lépcsők száma, a gőz erőssége behúzva
   PIPE:Object.freeze([-9.3,-1.81,-6.05,-1.7,.08]),// v7.16: a cső a tetőn fekszik (−1,81 + 0,08 = −1,73)
   // sárgaréz gőzcső: kezdet x, magasság y, vég x, leágazás alja y, félvastagság
   FLANGE:1.05,                  // karimák távolsága a csövön (m)

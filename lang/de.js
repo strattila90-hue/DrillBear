@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"Nanokristalliner Stahl",
 "Diamond-fibre alloy":"Diamantfaser-Legierung",
 "Core alloy":"Kernlegierung",
-"Stock value today":"Lagerwert heute"
+"Stock value today":"Lagerwert heute",
+"Press Back again to exit.":"Zum Beenden noch einmal Zurück drücken."
 };
 })(typeof window!=='undefined'?window:globalThis);

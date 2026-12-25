@@ -2,6 +2,7 @@ package hu.strattila90.corequest;
 
 import android.os.Bundle;
 import android.view.WindowManager;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -12,5 +13,18 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         // fúrás közben ne aludjon el a kijelző (a WebView-ban nincs Wake Lock API)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // Vissza gomb: a játék egy szintet lép vissza (js/backnav.js); a főmenüből második nyomásra a háttérbe kerül
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() == null || getBridge().getWebView() == null) {
+                    moveTaskToBack(true);
+                    return;
+                }
+                getBridge().getWebView().evaluateJavascript(
+                    "(window.NAT&&NAT.sysBack)?NAT.sysBack():'exit'",
+                    r -> { if ("\"exit\"".equals(r)) moveTaskToBack(true); });
+            }
+        });
     }
 }

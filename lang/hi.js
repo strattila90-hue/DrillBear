@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"नैनोक्रिस्टलीय इस्पात",
 "Diamond-fibre alloy":"हीरा-रेशा मिश्रधातु",
 "Core alloy":"कोर मिश्रधातु",
-"Stock value today":"आज स्टॉक का मूल्य"
+"Stock value today":"आज स्टॉक का मूल्य",
+"Press Back again to exit.":"बाहर निकलने के लिए फिर से बैक दबाएँ।"
 };
 })(typeof window!=='undefined'?window:globalThis);

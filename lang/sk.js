@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"Nanokryštalická oceľ",
 "Diamond-fibre alloy":"Zliatina s diamantovými vláknami",
 "Core alloy":"Jadrová zliatina",
-"Stock value today":"Dnešná hodnota zásob"
+"Stock value today":"Dnešná hodnota zásob",
+"Press Back again to exit.":"Hru ukončíte ďalším stlačením Späť."
 };
 })(typeof window!=='undefined'?window:globalThis);

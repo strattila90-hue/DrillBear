@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"فولاذ نانوي البلورات",
 "Diamond-fibre alloy":"سبيكة بألياف الألماس",
 "Core alloy":"سبيكة النواة",
-"Stock value today":"قيمة المخزون اليوم"
+"Stock value today":"قيمة المخزون اليوم",
+"Press Back again to exit.":"اضغط على زر الرجوع مرة أخرى للخروج."
 };
 })(typeof window!=='undefined'?window:globalThis);

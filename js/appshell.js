@@ -20,14 +20,7 @@ NAT.ask=(msg,ok,fn,cancel)=>{if(!d||!d.body||!d.getElementById||!d.createElement
 // ---- mentés védelme a böngészőtől (tároló-ürítés ellen)
 NAT.persist=async()=>{try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))NAT.persisted=await navigator.storage.persist();else NAT.persisted=true}catch(e){}};
 if(d){let once=false;const first=()=>{if(once)return;once=true;NAT.persist()};['pointerup','touchend','keydown'].forEach(n=>d.addEventListener(n,first,{passive:true}))}
-// ---- vissza-gomb: előbb a nyitott kártya/cinematic/lista záródik, a menü csak utána nyílik
-NAT.back=()=>{try{if(W.INTRO&&INTRO.on){INTRO.end();return true}if(W.BOOK&&BOOK.on){BOOK.close();return true}if(W.CIN&&CIN.on){CIN.exit();return true}
- if(!d||!d.getElementById)return false;
- const dlg=d.getElementById('natDlg');if(dlg){dlg.remove();return true}
- if(W.SMAP&&SMAP.close())return true;
- const pp=d.getElementById('pnPop');if(pp){pp.remove();return true}
- for(const id of['srfCard','stoCard']){const c=d.getElementById(id);if(c&&c.style.display==='block'){c.style.display='none';if(id==='stoCard'&&W.STO)STO.cur=null;return true}}
- if(W.ZM&&ZM.t>1){ZM.t=1;return true}}catch(e){}return false};
+// ---- vissza-gomb: js/backnav.js
 // ---- iOS: nincs beforeinstallprompt, ezért rövid tipp (egyszer)
 NAT.iosHint=()=>{try{const ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios||NAT.app||navigator.standalone)return;if(localStorage.getItem('du_ios_hint'))return;
  localStorage.setItem('du_ios_hint','1');const b=d.createElement('div');b.id='iosHint';b.innerHTML='{i:install} Telepítéshez: <b>Megosztás {i:share} {i:arr} Főképernyőhöz adás</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" aria-label="Bezár">{i:close}</button>';b.querySelector('button').onclick=()=>b.remove();d.body.appendChild(b);setTimeout(()=>b.remove(),14000)}catch(e){}};

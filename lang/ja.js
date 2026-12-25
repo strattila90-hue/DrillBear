@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"ナノ結晶鋼",
 "Diamond-fibre alloy":"ダイヤ繊維合金",
 "Core alloy":"コア合金",
-"Stock value today":"本日の在庫価値"
+"Stock value today":"本日の在庫価値",
+"Press Back again to exit.":"もう一度「戻る」を押すと終了します。"
 };
 })(typeof window!=='undefined'?window:globalThis);

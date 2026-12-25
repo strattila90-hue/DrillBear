@@ -16,4 +16,6 @@ function showMM(sub){try{if(typeof S!=='undefined'&&S.st&&S.st!=='idle'&&!(windo
  if(sub!='set'&&window.MM2){try{m.className='v3';m.innerHTML=MM2.html();setTimeout(MM2.after,0);return}catch(e){DBG.err='főmenü: '+(e.message||e)}}
  m.className=sub=='set'?'':'v2';
  /* v5.93: a beállítások mögött nincs élő (animált) vászon – álló, átlátszatlan háttér */m.innerHTML=(sub=='set'?'':'<canvas id="mc"></canvas>')+'<div class="in">'+(sub=='set'?`${window.MNU?MNU.set(setBody()):'<div class="top"><div class="ttl" style="font-size:32px">Beállítások</div></div><div class="sp"></div>'+setBody()}`:mmMain())+'</div>'}
-function hideMM(){if(window.PAU)PAU.live=true;const m=$('#mm');if(m&&window.MMD&&MM2.on())MMD.left();if(m){m.remove();try{document.body.setAttribute('data-mm','0')}catch(e){}if(window.FEEL&&FEEL.mmClose)FEEL.mmClose()}}
+function hideMM(){if(window.PAU)PAU.live=true;const m=$('#mm');if(m&&window.MMD&&MM2.on())MMD.left();if(m){m.remove();mmCurtain();try{document.body.setAttribute('data-mm','0')}catch(e){}if(window.FEEL&&FEEL.mmClose)FEEL.mmClose()}}
+/* v7.64: áttűnés a főmenüből a játékba – a menü helyén rövid ideig sötét függöny van, amíg a játéktér első képkockái (kamera, méret) beállnak */
+function mmCurtain(){try{if(!document.body||!document.body.contains)return;const c=document.createElement('div');c.id='mmCur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);setTimeout(()=>c.remove(),420)}catch(e){}}

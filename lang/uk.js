@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"Нанокристалічна сталь",
 "Diamond-fibre alloy":"Сплав з алмазними волокнами",
 "Core alloy":"Ядровий сплав",
-"Stock value today":"Вартість запасів сьогодні"
+"Stock value today":"Вартість запасів сьогодні",
+"Press Back again to exit.":"Натисніть «Назад» ще раз, щоб вийти."
 };
 })(typeof window!=='undefined'?window:globalThis);

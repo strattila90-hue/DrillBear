@@ -106,6 +106,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.64 – tisztább kép, rendes Vissza gomb
+
+- **A Vissza gomb mindig egyet lép:** előbb a nyitott ablakot zárja be, aztán a lapot, aztán a főmenübe visz; a főmenüben a második nyomás lép ki.
+- **Nincs több folt a gép mellett:** a füst, a gőz és a por a járaton belül marad. A fúró előtt látszó „X” (az akna ácsolatának vége) is eltűnt.
+- **Sima váltás a menü és a játék között:** rövid áttűnés, ugrás nélkül.
+
 ## v7.63 – új appikon
 
 - **Új ikon a kisfilm alapján:** egy izzó szem, amelynek pupillája a fúrt akna, benne a magmába merülő gép. Az Android- és iPhone-változaton, a weboldalon és az indítóképernyőn is ez látszik; az APK sima frissítéssel hozza, a mentés megmarad.

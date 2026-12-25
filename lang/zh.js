@@ -2520,6 +2520,7 @@ W.I18N_PACK={
 "Nanocrystalline steel":"纳米晶钢",
 "Diamond-fibre alloy":"金刚石纤维合金",
 "Core alloy":"地核合金",
-"Stock value today":"今日库存价值"
+"Stock value today":"今日库存价值",
+"Press Back again to exit.":"再按一次返回键退出。"
 };
 })(typeof window!=='undefined'?window:globalThis);
