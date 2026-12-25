@@ -102,3 +102,21 @@ Minden lépés után megállás és próba-APK; fő ág és éles csak telefonpr
 - Üzemanyag: a motor időre fogyaszt, ezért a kezdő gép egy tankkal kb. 4× messzebb jut; a kopás és a hozam méterenként változatlan.
 - Időgyorsítás csak Sandboxban (×1, ×10, ×60 a normál tempóhoz képest); a mentésekben lévő `S.set.sc` normál játékban hatástalan.
 - Mérve: minden fejjel végigérnek a kanyarok (legjobb ~4 s, közepes 7–9 s, második szint ~26 s).
+
+## Végigjátszás mérése (v7.59, tools/playbot.js)
+Tiszta játékidő a megadott mélységig, két világ (7-es és 21-es mag) átlaga; 1350 km-től egy világ (7-es), a mentett szintekkel folytatva:
+
+| Mélység | Játékóra |
+|---|---|
+| 1 km | 0,3 |
+| 10 km | 1,6 |
+| 100 km | 9 |
+| 410 km | 22 |
+| 1000 km | 64 |
+| 2890 km | 176 |
+| 5150 km | 232 |
+| 6371 km | 288 |
+
+764 út, elveszett gép 0. A 9-es szintből csak a tank kellett (a páncél 8-as szintje a középpontig bírja).
+Határidő: alkalmi játékos (napi 0,5 óra) 576 nap × 1,3 = 749 nap. Rendszeres (napi 1 óra): 288 nap. Elszánt (napi 3 óra): 96 nap.
+Megkötés: a program nem áll meg gondolkodni, viszont nem is ügyeskedik (minden út a tele raktárig tart).

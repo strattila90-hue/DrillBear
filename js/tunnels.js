@@ -110,10 +110,13 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   if(dmg>0){S.hp=Math.max(0,S.hp-dmg);if(W.CRH)CRH.hit(dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
   else if(v>2){msg('{i:arrD} Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
   if(S.hp<=0){if(window.DMG)DMG.explode('A gép a becsapódástól szétroncsolódott, a pajzs nem bírta.',{k:'impact',v,tol,fd:NET.fd||0,bk:W.BK&&BK.on?1:0});else strand('A gép a becsapódástól összeroppant.')}},
+ // v7.59: a felszínen még fekvő vagy épp felálló gép nem esik a kész aknába – előbb a felállító (js/hyd.js) függőlegesre emeli
+ rising(){return S.depth<=1&&!!W.HYD&&HYD.enabled()&&(HYD.on()||HYD.pose!==null&&HYD.pose<.5)},
  // a szimuláció lépése előtt hívódik; igaz, ha a lépést a szabadesés fizikája elvégezte
  physics(dt){if(!S)return false;
   if(W.CAVG)CAVG.tick(dt);
-  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&!NET.arcHeld()&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}}
+  if(!NET.falling){if(S.st==='D'&&S.depth<R-1&&!(W.JOY&&JOY.gl)/* v6.13: a mágneses rávezetés végéig nem esik be */&&!NET.arcHeld()&&!NET.rising()&&NET.openBelow(S.x,S.depth))NET.begin();else if(W.CAVG&&S.depth<R-1&&!(W.JOY&&JOY.gl)&&CAVG.should())NET.begin('cave');/* v7.13 C: barlangi gravitáció, iránytól függetlenül */else{NET.settle(dt);if(W.CAVG)CAVG.settle(dt);return false}
+   dt=Math.min(dt,PHYSDATA.FIXED_DT_S)/* v7.59: a zuhanás valós időben fut – az első lépése sem a fúrás gyorsított belső óráján, különben a gép akár 5 m-t ugrana */}
   const m=mass(),k=.6*A/m*PIS,d0=S.depth;let left=dt;
   while(left>1e-9&&NET.falling){const h=Math.min(left,.02);left-=h;
    const fl=NET.floor(S.x,S.depth),dist=fl-S.depth,eff=NET.bkT<1?1:Math.max(EMIN,1-(NET.bkT-1)*.5);let tgt=clamp(+NET.bkIn||0,0,1);if(NET.bkIn<.9)NET.dn=false;/* útközben elengedve: az újra behúzott fék már megállít *//* v5.85: fokozatos (0..1) kézi fék a függőleges csúszkáról */

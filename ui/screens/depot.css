@@ -72,6 +72,9 @@ html.dsk #v:not(.dr):not(.dp1)>*{max-width:880px}
 .dpNB{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:rgba(60,16,12,.86);border:1px solid #a8483a;color:#ffd9cf;font-size:13px;line-height:1.25}
 .dpNB svg{width:18px;height:18px;flex:none}
 .dpW .dpBar,.dpW .dpBar.idle{position:static;margin:0;flex:none;padding:6px}
+.dpDl{flex:none;text-align:center;font-size:13px;line-height:1.3;color:#d9c6a0}
+.dpDl.soon{color:#ffcf6b}
+.dpDl.late{color:#ff9d86}
 .dpW .dpBar .b{padding:12px 8px}
 .dpW .dpBar .b{font-family:var(--ui-font,inherit);font-weight:700}
 /* (v7.07: a Depó egysoros, levágott értesítője megszűnt – az értesítő minden nézetben felül, a fájl végén) */

@@ -39,8 +39,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Sound:** the volcano rumble used to play faintly everywhere, even at volume 0; it now follows the distance and the volume. Big explosions no longer crackle on phone speakers.
 - **Settings:** they survive losing the machine and starting a new game. Turning vibration off now applies to every button.
 - **Depths:** ore deposits no longer end up inside volcano lava. A pipe break at the drilling station vibrates.
-- **Small screens:** the Depot upgrade buttons, the Settings tabs, the track descriptions and the auto-brake label are fully readable. The HOME button no longer covers the heading label or the volcano panel.
-- **Languages:** the volcano facts, the “Too hot!” warning and a few short labels are now correct in every language.
+- **Small screens:** the Depot upgrade buttons, the Settings tabs, the track descriptions and the auto-brake label are fully readable. The HOME button no longer covers the heading label or the volcano panel, and neither does the “?” marker of unknown sites. The rows of the shield card are easier to tap.
+- **Languages:** the volcano facts, the “Too hot!” warning, the dates of the reports, the relics and the mineral library are now correct in every language.
+
+## What's new in v7.59 – deadline and penalty
+- **A deadline for reaching the centre of the Earth:** a single line in the Depot shows the project day and the days left. Nothing is added to the drilling screen.
+- **A penalty after the deadline:** 20% of your average daily income, 5 points more each day, at most 60%. You always keep enough for a full tank and a full repair. At most 48 hours count from one absence. No penalty in Sandbox or after reaching the centre.
+- **No more dead end:** if the drill bit is completely worn and you cannot pay for the repair, the workshop sharpens it for free.
 
 ## What's new in v7.58 – a pressure-proof lift
 - **A closed pressure cabin:** a thick, ribbed bell with riveted seams and heavy portholes comes down over the machine, and a lock gate with rotating latches closes in front of it. Steam hisses out on arrival.

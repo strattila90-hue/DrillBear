@@ -4,6 +4,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('bits');
 const MAXS=8,LIFE=[600,1200,2000,3000,8000,25000,80000,3e5,1e6,4e6]; // egy új fej élettartama méterben, kényelmes (r≈0,3) terhelésnél
+const RESC_W=60; // végső tartalék: ennyi kopásra élezi vissza a műhely ingyen a teljesen elkopott fejet, ha a javítás semmiből sem fizethető
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 if(W.Save)Save.addMig(4,o=>{o.u=o.u&&typeof o.u==='object'?o.u:{};o.hf=Number.isInteger(o.u.f)?o.u.f:0;if(typeof o.hw!=='number')o.hw=0;if(!Array.isArray(o.hs))o.hs=[]});
 const price=t=>Math.max(15000,Math.round((HD[t][2]||0)*.5));
@@ -26,6 +27,12 @@ const BIT={
  install(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.hs[i]=[S.hf,S.hw];S.u.f=b[0];S.hf=b[0];S.hw=b[1];msg('{i:nut} Fúrófej cserélve: '+HD[S.u.f][0]+' ('+nf(S.hw,0)+'% kopás).');if(W.clank)clank(.6);view()},
  rc(){return repairPrice(S.hf,S.hw)},   // a felszerelt fej javításának ára (gyorsszerviz)
  repair(i){if(!BIT.ok())return;const b=i<0?[S.hf,S.hw]:S.hs[i];if(!b||b[1]<=0)return;const c=repairPrice(b[0],b[1]);if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;if(i<0)S.hw=0;else b[1]=0;if(W.hiss)hiss(.2);view()},
+ // a felszerelt teljesen elkopott fej ára (a kötbér ennyi pénzt meghagy, js/contract.js)
+ full(){return repairPrice(S.hf,100)},
+ // v7.59: elkopott fejjel nem lehet fúrni, tehát pénzt sem keresni – a bázison a műhely ingyen megélezi, ha a pénz, az eladatlan készlet és a tartalék fejek együtt sem fedezik a javítást
+ rescue(){if(!(S.hw>=100)||S.st!=='idle'||!(S.depth<=.01)||!base())return false;const c=repairPrice(S.hf,S.hw);if(S.cash>=c)return false;
+  if(S.hs.some(b=>b[1]<RESC_W))return false;for(const n in S.cg)if(S.cg[n]>1)return false;for(const n in S.fin)if(S.fin[n]>0)return false;if(W.DEP&&(DEP.job||DEP.worth()+S.cash>=c))return false;
+  S.hw=RESC_W;msg('{i:nut} A műhely ingyen megélezte az elkopott fúrófejet, hogy újra fúrni tudj.');return true},
  sell(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.cash+=Math.round(price(b[0])*.4*(1-b[1]/100));S.hs.splice(i,1);view()},
  afterBuy(k){if(k!=='f')return;if(S.hs.length<MAXS)S.hs.push([S.hf,S.hw]);S.hf=S.u.f;S.hw=0}, // a régi fej a raktárba kerül
  reset(){S.hf=0;S.hw=0},
@@ -98,6 +105,7 @@ const sty=(typeof document.getElementById==='function'&&document.getElementById(
 .bgc{position:relative}.bgk{position:absolute;top:5px;right:6px;background:var(--c);color:#10141a;font:800 11px var(--hd-font);padding:1px 7px;border-radius:9px;box-shadow:0 1px 3px #0008}.bgk.z{background:#2a3442;color:#8a97a8}\n@keyframes bgspin{to{transform:translateX(-14px)}}.bgspin{animation:bgspin .35s linear infinite}.bgspin.slow{animation-duration:2.4s}@keyframes bgfl{to{transform:translateX(-14.5px)}}.bgfl{animation:bgfl .3s linear infinite}.bgfl.slow{animation-duration:2.4s}@media (prefers-reduced-motion:reduce){.bgfl,.bgspin{animation:none}}\n@keyframes bgsp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}.bgsparks .sp{fill:#ffd067;animation:bgsp .55s ease-out infinite}.sp0{--dx:-10px;--dy:3px}.sp1{--dx:11px;--dy:2px;animation-delay:.12s}.sp2{--dx:-6px;--dy:-4px;animation-delay:.25s}.sp3{--dx:7px;--dy:-5px;animation-delay:.34s}.sp4{--dx:-14px;--dy:-1px;animation-delay:.44s}\n@media(prefers-reduced-motion:reduce){.bgspin,.bgsparks .sp,.bgc.cur,.bgu i{animation:none}}\n.bgb{height:6px;border-radius:3px;background:#1d2a38;margin:3px 0;overflow:hidden}.bgb i{display:block;height:100%;background:var(--c)}.bgl{display:flex;gap:1px;margin-top:3px}.bgl s{flex:1;height:8px;border-radius:1px}`;
 (document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(sty):sty);
 BIT.pal=PAL;BIT._svg=bitSVG;W.BIT=BIT;
+if(W.on)on('tick',()=>{try{BIT.rescue()}catch(e){if(W.DBG)DBG.err='bits: '+(e.message||e)}});
 /* a tennivaló (javítás, csere, vásárlás) elöl; a katalógus összecsukva alatta */
 if(W.BP)BP.extras.push(()=>BIT.html()+(BP.wrap?BP.wrap(BIT.gallery(),'bcat'):BIT.gallery()));
 })(typeof window!=='undefined'?window:globalThis);

@@ -111,8 +111,13 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **Hang:** a vulkán morajlása eddig mindenhol és 0-s hangerőnél is halkan szólt; most a vulkánhoz és a hangerőhöz igazodik. A nagy robbanások nem recsegnek a telefon hangszóróján.
 - **Beállítások:** a gép elvesztése és új játék után is megmaradnak. A rezgés kikapcsolása minden gombra érvényes.
 - **Mélység:** ásványlelőhely nem kerül a vulkán lávájába. A fúróállomáson a csőtörés rezeg.
-- **Kis kijelző:** a Depó fejlesztőgombjai, a Beállítások fülei, a lánctalpak leírása és a fékautomata felirata is végig olvasható. A HAZA gomb nem takarja el az irány feliratát és a vulkántáblát.
-- **Nyelvek:** a vulkánok ismertetője, a „Túl forró!” figyelmeztetés és néhány rövid felirat minden nyelven helyes.
+- **Kis kijelző:** a Depó fejlesztőgombjai, a Beállítások fülei, a lánctalpak leírása és a fékautomata felirata is végig olvasható. A HAZA gomb nem takarja el az irány feliratát és a vulkántáblát, a lelőhelyek „?” jelzője sem. A pajzskártya sorai könnyebben eltalálhatók.
+- **Nyelvek:** a vulkánok ismertetője, a „Túl forró!” figyelmeztetés, a beszámolók évszámai, a relikviák és az ásványtár adatai minden nyelven helyesek.
+
+## v7.59 – határidő és kötbér
+- **Határidő a Föld középpontjáig:** a Depóban egyetlen sor mutatja, hányadik nap van, és hány nap maradt. A fúrás képernyőjére nem kerül semmi.
+- **Késésnél kötbér:** az átlagos napi bevétel 20%-a, naponta 5 százalékponttal több, legfeljebb 60%. Egy teli tankra és egy teljes javításra mindig marad pénz. Egy kihagyásból legfeljebb 48 óra számít. Sandboxban és a középpont elérése után nincs kötbér.
+- **Nincs többé zsákutca:** ha a fúrófej teljesen elkopott, és a javítás nem fizethető, a műhely ingyen megélezi.
 
 ## v7.58 – nyomásálló LIFT
 - **Zárt nyomáskabin:** vastag, bordázott, szegecselt harang ereszkedik a gépre, vastag kerek ablakokkal, elöl forgó reteszes zsilipkapu zárja. Érkezéskor gőz tör elő.
