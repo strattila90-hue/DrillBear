@@ -10,8 +10,8 @@ const CTR={
  // a mentésbeli állapot; hiányzó vagy sérült adatnál az 1. napon, teljes határidővel indul
  st(){const q=S.pc;if(q&&typeof q==='object'&&!Array.isArray(q)&&fin(q.t)&&q.t>=0&&fin(q.last)&&q.last>=0&&fin(q.dl)&&q.dl>0&&Array.isArray(q.inc)&&q.inc.length===D.AVG_D){if(!(Number.isInteger(q.d)&&q.d>=0&&q.d<=C.day(q.t)))q.d=C.day(q.t);return q}
   return S.pc={t:0,last:Date.now(),dl:D.DEADLINE_D,d:0,inc:new Array(D.AVG_D).fill(0)}},
- // ennyi pénz mindig marad: egy teli tank és egy teljes páncéljavítás
- floor(){try{const f=calc().f,s=W.SRF;return tank()*f.p*(s?s.disc('fu'):1)+100*2e3*ARMK()*(s?s.disc('ws'):1)}catch(e){return Infinity}},
+ // ennyi pénz mindig marad: egy teli tank és egy teljes javítás (páncél, fúrófej)
+ floor(){try{const f=calc().f,s=W.SRF;return tank()*f.p*(s?s.disc('fu'):1)+100*2e3*ARMK()*(s?s.disc('ws'):1)+(W.BIT?BIT.full():0)}catch(e){return Infinity}},
  // eladás bevétele (js/depot.js ship)
  add(v){if(!CTR.on()||!(v>0)||!fin(v))return;const q=CTR.st();q.inc[q.d%D.AVG_D]+=v},
  // egy projektnap lezárása: késésben levonás

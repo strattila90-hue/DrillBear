@@ -2482,6 +2482,7 @@ W.I18N_PACK={
 "Start the train – sell {0} ({1})":"أطلق القطار – بيع {0} ({1})",
 "Start the train – haul away {0}":"أطلق القطار – نقل {0}",
 "Stock value today":"قيمة المخزون اليوم",
+"{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} شحذت الورشة رأس الحفر البالي مجانًا لتتمكن من الحفر مجددًا.",
 "Day {0} · {1} days to the deadline":"اليوم {0} · الأيام المتبقية حتى الموعد: {1}",
 "Day {0} · penalty: −{1} / day":"اليوم {0} · غرامة التأخير: −{1} / يوم"
 };

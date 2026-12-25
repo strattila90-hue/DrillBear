@@ -19,4 +19,7 @@ t('Sandboxban és a Föld közepe után nincs sor és levonás',()=>{for(const k
 t('csak a Depóban, egyetlen sor; az eladás bevétele a naphoz kerül',()=>{const q=mk(),D=q.g.sb.DEP;eq((D.html().match(/id="dpDl"/g)||[]).length,1);ok(!/dpDl|határidő/.test(q.g.sb.CDK.dock()));q.S.dp={Homok:2000};q.S.dq={};const c=q.S.cash;D.ship();ok(q.S.cash>c);near(q.S.pc.inc[0],q.S.cash-c,.01);
  days(q,q.D.DEADLINE_D+1,1e6);ok(/kötbér: −/.test(q.C.row())&&/late/.test(q.C.row()))});
 t('a sor minden nyelven lefordul, a számok benne maradnak',()=>{for(const l of['en','de','sk','cs','uk','ar','zh','ja','hi']){const q=mk({boot:{store:{du_lang:l}}}),tr=s=>q.g.sb.I18N.tr(s.replace(/<[^>]*>/g,''));const a=tr(q.C.row());ok(!/határidő|nap /.test(a)&&a.includes('1')&&a.includes(String(q.D.DEADLINE_D)),l+': '+a);if(l!=='en')ok(!/deadline/.test(a),l+': '+a)}});
+t('elkopott fúrófej pénz nélkül: a műhely a bázison ingyen megélezi 60%-ra – a játék nem ragad be; pénzzel, készlettel, lent nem',()=>{
+ const go=f=>{const q=mk({cash:0}),S=q.S;S.hw=100;S.cg={};S.fin={};S.dp={};S.dq={};S.hs=[];S.fuel=q.g.T.tank();if(f)f(S,q);q.g.advance(1000);q.g.T.sim();q.g.frames(3);q.g.sb.BIT.rescue();return S};
+ eq(go().hw,60);eq(go().cash,0);eq(go(S=>S.hw=99).hw,99);eq(go(S=>S.cash=1e12).hw,100);eq(go(S=>S.cg={Homok:50}).hw,100);eq(go(S=>S.dp={Homok:5e5}).hw,100);eq(go(S=>S.hs=[[0,10]]).hw,100);eq(go((S,q)=>{S.depth=50;S.tr=[['D',50]];S.tn=[[0,0,0,50]];q.g.sb.HYD.pose=1}).hw,100)});
 };

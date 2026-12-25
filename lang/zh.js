@@ -2482,6 +2482,7 @@ W.I18N_PACK={
 "Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
 "Start the train – haul away {0}":"发车 – 运走 {0}",
 "Stock value today":"今日库存价值",
+"{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} 工坊免费磨利了磨损的钻头，你可以继续钻探。",
 "Day {0} · {1} days to the deadline":"第{0}天 · 距截止日期{1}天",
 "Day {0} · penalty: −{1} / day":"第{0}天 · 违约金：−{1} / 天"
 };

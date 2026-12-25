@@ -2482,6 +2482,7 @@ W.I18N_PACK={
 "Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
 "Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
 "Stock value today":"आज स्टॉक का मूल्य",
+"{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} कार्यशाला ने घिसा हुआ ड्रिल हेड मुफ़्त में तेज़ कर दिया, ताकि आप फिर ड्रिल कर सकें।",
 "Day {0} · {1} days to the deadline":"दिन {0} · समय-सीमा तक दिन: {1}",
 "Day {0} · penalty: −{1} / day":"दिन {0} · जुर्माना: −{1} / दिन"
 };
