@@ -1,4 +1,4 @@
-• Ölbohrturm SG-3: bohrt von selbst und zahlt nach dem Ölfund stündlich.
-• Neue, einfachere Schildanzeige mit großen Zahlen.
-• Die Zurück-Taste geht immer genau eine Ebene zurück.
-• Klareres Bild: keine mitwandernden Flecken mehr.
+• Neuer Kurzfilm: Eine Hand zeichnet Anfang und Ende mit Bleistift, und die Zeichnung wird lebendig.
+• Neues Hauptmenü: ein riesiges Drachenauge im Lavagestein, davor deine Bohrmaschine.
+• Zwei neue Sprachen: Spanisch und Russisch. Das Spiel gibt es jetzt in 12 Sprachen.
+• Ölbohrturm SG-3: bohrt von selbst und kann nach dem Ölfund stündlich Geld bringen.
