@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 卸货完成。发出火车后才能收到钱。",
 "Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
 "Start the train – haul away {0}":"发车 – 运走 {0}",
+<<<<<<< HEAD
 "Stock value today":"今日库存价值",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} 工坊免费磨利了磨损的钻头，你可以继续钻探。",
 "Day {0} · {1} days to the deadline":"第{0}天 · 距截止日期{1}天",
 "Day {0} · penalty: −{1} / day":"第{0}天 · 违约金：−{1} / 天"
+=======
+"Cabin":"舱体",
+"Outside pressure":"外部压力",
+"Wall thickness":"壁厚",
+"Rope load":"钢缆负载",
+"Ropes":"钢缆",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"那里的压力会压碎受损的机器。请先修理，或选择更浅的停靠站。","Safety margin":"安全系数",
+"Hardened steel":"淬火钢",
+"Nanocrystalline steel":"纳米晶钢",
+"Diamond-fibre alloy":"金刚石纤维合金",
+"Core alloy":"地核合金",
+"Stock value today":"今日库存价值"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

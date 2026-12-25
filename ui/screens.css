@@ -65,8 +65,9 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
    3. Az Adatok fül három gombja egymás alatt, teljes szélességben (az ikon rácsúszott a szövegre).
    4. Ikon és felirat térköze minden szöveges gombon ugyanaz (--sp-2). */
 @media (max-width:759.98px){
- .mset.v2 .mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow:visible}
+ .mset.v2 .mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow:visible;padding-right:2px;-webkit-mask-image:none;mask-image:none}
  .mset.v2 .mtabs button{flex:1 1 auto;min-width:0;justify-content:center;white-space:normal;text-align:center;padding:var(--sp-2) var(--sp-3)}
+ @media (max-width:360px){.mset.v2 .mtabs button{padding-inline:6px;font-size:14px;letter-spacing:0;gap:6px}}
  .mset.v2 .mrw.sel{flex-wrap:wrap;gap:var(--sp-2)}
  .mset.v2 .mrw.sel .mtx{flex:1 1 100%}
  .mset.v2 .mrw.sel select{max-width:none;width:100%}

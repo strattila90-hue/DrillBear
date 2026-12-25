@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Розвантаження завершено. Гроші ти отримаєш за відправлений поїзд.",
 "Start the train – sell {0} ({1})":"Запустити потяг – продаж {0} ({1})",
 "Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
+<<<<<<< HEAD
 "Stock value today":"Вартість запасів сьогодні",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Майстерня безкоштовно заточила зношену бурову головку, щоб можна було знову бурити.",
 "Day {0} · {1} days to the deadline":"День {0} · днів до терміну: {1}",
 "Day {0} · penalty: −{1} / day":"День {0} · штраф: −{1} / день"
+=======
+"Cabin":"Кабіна",
+"Outside pressure":"Зовнішній тиск",
+"Wall thickness":"Товщина стінки",
+"Rope load":"Навантаження тросів",
+"Ropes":"Троси",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Тиск на цій глибині розчавить пошкоджену машину. Відремонтуй її або вибери мілкішу зупинку.","Safety margin":"Запас міцності",
+"Hardened steel":"Загартована сталь",
+"Nanocrystalline steel":"Нанокристалічна сталь",
+"Diamond-fibre alloy":"Сплав з алмазними волокнами",
+"Core alloy":"Ядровий сплав",
+"Stock value today":"Вартість запасів сьогодні"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

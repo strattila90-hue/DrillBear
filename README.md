@@ -34,6 +34,18 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.59 – deadline and penalty
+- **A deadline for reaching the centre of the Earth:** a single line in the Depot shows the project day and the days left. Nothing is added to the drilling screen.
+- **A penalty after the deadline:** 20% of your average daily income, 5 points more each day, at most 60%. You always keep enough for a full tank and a full repair. At most 48 hours count from one absence. No penalty in Sandbox or after reaching the centre.
+- **No more dead end:** if the drill bit is completely worn and you cannot pay for the repair, the workshop sharpens it for free.
+
+## What's new in v7.58 – a pressure-proof lift
+- **A closed pressure cabin:** a thick, ribbed bell with riveted seams and heavy portholes comes down over the machine, and a lock gate with rotating latches closes in front of it. Steam hisses out on arrival.
+- **Built like the real thing:** parallel ropes, guide rollers, brake jaws, a shaft of bolted steel rings with pipes and a ladder, and spring buffers and pressure gauges at the lower station.
+- **Four cabin grades by depth.** The lift card shows the outside pressure, the wall thickness, the rope load and the safety margin. Prices, ride time and controls are unchanged.
+- **The brake lamp in the top bar** is no longer cut off on narrow phones.
+- **Fixes:** the lift will not take a damaged machine to a depth where it would be crushed, and the drilling-station panel is no longer squashed or cut off on small screens.
+
 ## What's new in v7.57 – straight home
 - **HOME takes you to the surface at once:** the cable lifts the machine, the picture fades out, and the crane is already laying it down on the surface. It takes under three seconds from any depth.
 - **The Depot opens without a hitch:** the machine's picture is now prepared in advance.

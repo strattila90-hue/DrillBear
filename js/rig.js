@@ -189,7 +189,7 @@ function ensureUI(){if(ov)return true;if(typeof document==='undefined'||!documen
   else if(a&&a[0]==='S')g.sel=a[1];else if(a&&a[0]==='B')RIG.buy(a[1],+a.slice(2));
   uiKey='';syncUI()});
  document.addEventListener('keydown',e=>{if(!RIG.isOpen)return;const g=RIG.st();if(e.key===' '){e.preventDefault();RIG.toggle()}else if(e.key==='Escape')RIG.close();else if(e.key==='+'||e.key==='ArrowUp')g.wob=cl(g.wob+1,2,30);else if(e.key==='-'||e.key==='ArrowDown')g.wob=cl(g.wob-1,2,30);else if(e.key==='Enter')RIG.add();else return;uiKey='';syncUI()});
- W.addEventListener&&W.addEventListener('resize',()=>{if(RIG.isOpen)fit()});
+ W.addEventListener&&W.addEventListener('resize',()=>{if(RIG.isOpen)fit()});/* v7.58: a gombsorok kitöltése után a vászon kisebb lesz: újramérés, különben a kép összenyomódik */if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(RIG.isOpen&&(Math.abs(cv.clientWidth-CW)>1||Math.abs(cv.clientHeight-CH)>1))fit()}).observe(cv);
  return true}
 function fit(){const r=cv.getBoundingClientRect();dp=Math.min(W.devicePixelRatio||1,(W.Gov&&Gov.q<2)?1.25:1.75);CW=Math.max(200,r.width|0);CH=Math.max(200,r.height|0);cv.width=CW*dp|0;cv.height=CH*dp|0;skyC=null}
 function setHTML(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}

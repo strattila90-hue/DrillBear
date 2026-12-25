@@ -79,10 +79,6 @@ html.cdkon #hd{font-size:15px!important}
 /* v7.47: a mélység az egyetlen, nagy kijelző – mindig itt, mindig egyformán (js/depth.js) */
 #top #dSt .dD{order:-1;flex-direction:column;align-items:flex-start;gap:1px;padding-inline-end:10px;line-height:1}
 #top #dSt .dDl{font:700 11px/1 var(--font-body);letter-spacing:.04em;white-space:nowrap;color:#d8b06c}
-#top #dSt{container-type:inline-size}
-/* szűk helyen (sok pénz, keskeny telefon) a páncél enged helyet – a mélység és az állapotlámpa mindig látszik */
-@media (min-width:381px){@container (max-width:225px){#top #dSt .dA b{display:none}}@container (max-width:196px){#top #dSt .dA{display:none}}}
-@media (max-width:380px){@container (max-width:204px){#top #dSt .dA b{display:none}}@container (max-width:176px){#top #dSt .dA{display:none}}}
 #top #dSt .dD b{font:700 24px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em;color:#fff4d6;white-space:nowrap;font-variant-numeric:tabular-nums}
 #top #dSt .dD b small{margin-inline-start:4px;font-size:15px;letter-spacing:0;color:#ffc65a}
 @media (max-width:380px){#top #dSt .dD b{font-size:20px}#top #dSt .dD b small{font-size:13px;margin-inline-start:3px}#top #dSt .dD{padding-inline-end:6px}}
@@ -111,3 +107,8 @@ html.cdkon #nv button .ok{top:3px!important}
 /* Google Play-változat: a frissítést a Play végzi */
 html[data-play] #tbU{display:none!important}
 #top #tbP[hidden]{display:none}
+/* szűk helyen a sáv lépésenként tömörít (js/drillui.js CDK.fit): f1 páncél % el, f2 kisebb mélység, f3 kisebb pénz és közök, f4 páncél el (shield.css), f5 legkisebb – a mélység és az állapotlámpa mindig látszik */
+#top #dSt.f1 .dA b{display:none}
+#top #dSt.f2 .dD b{font-size:19px}#top #dSt.f2 .dD b small{font-size:12px;margin-inline-start:2px}#top #dSt.f2 .dD{padding-inline-end:4px}
+#top #dSt.f3{gap:3px}#top #dSt.f3 .dA{padding-left:3px}#top #dSt.f3 .dAl{padding:0 6px}html.cdkon #top:has(#dSt.f3) #hd{font-size:13px!important;letter-spacing:-.02em}html.cdkon #top:has(#dSt.f3){gap:4px;padding-inline:5px}html.cdkon #top:has(#dSt.f3) .rg{gap:4px}
+#top #dSt.f5 .dD b{font-size:15px;letter-spacing:-.05em}#top #dSt.f5 .dD b small{font-size:11px}#top #dSt.f5 .dDl{font-size:11px;letter-spacing:0}html.cdkon #top:has(#dSt.f5) #hd{font-size:11px!important}

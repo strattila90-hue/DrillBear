@@ -11,9 +11,10 @@ W.LIFTDATA=F({
  // a felszíni talapzat (m): magasság, a vízszintes rész fél szélessége, a rámpa hossza
  DECK_H:.8,DECK_W:12.7,RAMP:3,
  // a gép helye a liftben: az orr távolsága a lift közepétől; a vonzás hatótávja az orrtól (m)
- NOSE:7,PULL:7,
+ NOSE:8.2,PULL:8.2,
  // a lenti kamra fél szélessége és fél magassága; a lift aknájának fél szélessége (m)
- HALL_W:9.2,HALL_H:3.1,NEAR_M:2.1,SHAFT_W:8.6,
+ HALL_W:10.8,HALL_H:3.1,NEAR_M:2.1,SHAFT_W:10.1,
+ OLD:F([7,9.2]),                  // a v7.56-os csarnokok méretei (orr, fél szélesség): a régi mentésekben ezek állnak
  // a menet (s): behúzás, kapuzárás, indulás elsötétedéssel, érkezés kivilágosodással; a látható út (m)
  T_PULL:.8,T_GATE:.35,T_GO:.95,T_IN:1.05,TRAVEL_M:9,WAIT_S:.5,
  LAMPS:F([1,5,50]),              // ennyi megállótól ég az 1., 2., 3. szintlámpa a táblán

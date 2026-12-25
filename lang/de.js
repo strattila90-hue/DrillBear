@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Entladen fertig. Geld gibt es für den abgeschickten Zug.",
 "Start the train – sell {0} ({1})":"Zug starten – verkaufen {0} ({1})",
 "Start the train – haul away {0}":"Zug starten – abtransportieren {0}",
+<<<<<<< HEAD
 "Stock value today":"Lagerwert heute",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Die Werkstatt hat den abgenutzten Bohrkopf kostenlos geschärft, damit du wieder bohren kannst.",
 "Day {0} · {1} days to the deadline":"Tag {0} · {1} Tage bis zum Termin",
 "Day {0} · penalty: −{1} / day":"Tag {0} · Vertragsstrafe: −{1} / Tag"
+=======
+"Cabin":"Kabine",
+"Outside pressure":"Außendruck",
+"Wall thickness":"Wandstärke",
+"Rope load":"Seillast",
+"Ropes":"Seile",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Der Druck dort unten würde die beschädigte Maschine zerquetschen. Repariere sie oder wähle einen flacheren Halt.","Safety margin":"Sicherheitsreserve",
+"Hardened steel":"Vergüteter Stahl",
+"Nanocrystalline steel":"Nanokristalliner Stahl",
+"Diamond-fibre alloy":"Diamantfaser-Legierung",
+"Core alloy":"Kernlegierung",
+"Stock value today":"Lagerwert heute"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peniaze dostaneš za odoslaný vlak.",
 "Start the train – sell {0} ({1})":"Spustiť vlak – predaj {0} ({1})",
 "Start the train – haul away {0}":"Spustiť vlak – odvoz {0}",
+<<<<<<< HEAD
 "Stock value today":"Dnešná hodnota zásob",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Dielňa zadarmo nabrúsila opotrebovanú vrtnú hlavu, aby si mohol znova vŕtať.",
 "Day {0} · {1} days to the deadline":"{0}. deň · do termínu zostáva dní: {1}",
 "Day {0} · penalty: −{1} / day":"{0}. deň · penále: −{1} / deň"
+=======
+"Cabin":"Kabína",
+"Outside pressure":"Vonkajší tlak",
+"Wall thickness":"Hrúbka steny",
+"Rope load":"Zaťaženie lán",
+"Ropes":"Laná",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Tlak v tejto hĺbke by poškodený stroj rozdrvil. Oprav ho alebo zvoľ plytšiu zastávku.","Safety margin":"Bezpečnostná rezerva",
+"Hardened steel":"Zušľachtená oceľ",
+"Nanocrystalline steel":"Nanokryštalická oceľ",
+"Diamond-fibre alloy":"Zliatina s diamantovými vláknami",
+"Core alloy":"Jadrová zliatina",
+"Stock value today":"Dnešná hodnota zásob"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

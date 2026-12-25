@@ -106,6 +106,18 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.59 – határidő és kötbér
+- **Határidő a Föld középpontjáig:** a Depóban egyetlen sor mutatja, hányadik nap van, és hány nap maradt. A fúrás képernyőjére nem kerül semmi.
+- **Késésnél kötbér:** az átlagos napi bevétel 20%-a, naponta 5 százalékponttal több, legfeljebb 60%. Egy teli tankra és egy teljes javításra mindig marad pénz. Egy kihagyásból legfeljebb 48 óra számít. Sandboxban és a középpont elérése után nincs kötbér.
+- **Nincs többé zsákutca:** ha a fúrófej teljesen elkopott, és a javítás nem fizethető, a műhely ingyen megélezi.
+
+## v7.58 – nyomásálló LIFT
+- **Zárt nyomáskabin:** vastag, bordázott, szegecselt harang ereszkedik a gépre, vastag kerek ablakokkal, elöl forgó reteszes zsilipkapu zárja. Érkezéskor gőz tör elő.
+- **Valósághű szerkezet:** több párhuzamos kötél, vezetőgörgők, fékpofák, csavarozott acélgyűrűs akna csövekkel és létrával, a lenti állomáson rugós ütközők és nyomásmérők.
+- **Négy kabinfokozat mélység szerint.** A lift kártyája mutatja a külső nyomást, a falvastagságot, a kötélterhelést és a biztonsági tartalékot. Az ár, a menetidő és a kezelés nem változott.
+- **A felső sáv jelzőlámpája** keskeny telefonon sem vágódik le.
+- **Javítások:** a lift nem viszi a sérült gépet olyan mélyre, ahol összeroppanna; a fúróállomás panelja kis kijelzőn sem nyomódik össze és nem lóg ki.
+
 ## v7.57 – egyből haza
 - **A HAZA gomb egyből a felszínre visz:** a kötél megemeli a gépet, a kép elsötétül, és a daru már a felszínen fekteti le. Bármilyen mélyről három másodpercen belül kész.
 - **A Depó akadás nélkül nyílik:** a gép képe már előre elkészül.

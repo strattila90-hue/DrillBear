@@ -2,6 +2,7 @@
 #shMini{display:block;width:44px;height:22px}
 #top #dSt .dA{cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:36px}
 #top #dSt .dA i{display:block;line-height:0}
+#top #dSt.f4 .dA{display:none}
 #shP,.cdnBox{--glass:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 30%,transparent 31%),radial-gradient(120% 90% at 50% 0%,#1d2a22,#0a100c 75%);--glass-sh:inset 0 3px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.85),0 1px 0 rgba(255,232,190,.28),0 -1px 0 rgba(0,0,0,.6)}
 #shP{--ph:#d9f7c4;position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--tpb,56px) + 6px);z-index:8790;width:min(97vw,430px);max-height:calc(100dvh - var(--tpb,56px) - 90px);overflow:auto;box-sizing:border-box;padding:0 9px 9px;border:6px solid #8a6028;border-image:linear-gradient(160deg,#f0cf8e,#8f6128 28%,#c99746 55%,#5a3812) 1;background:var(--rivets),linear-gradient(180deg,rgba(18,12,6,.62),rgba(8,5,3,.78)),var(--tx-stl,#2b2620);box-shadow:0 12px 34px rgba(0,0,0,.8),inset 0 4px 10px rgba(0,0,0,.8);font:var(--text-xs)/1.3 var(--font-body);color:var(--text-1)}
 #shP .shH{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 6px 6px 16px}
@@ -45,3 +46,4 @@
 .cdnBox p{margin:4px 0 10px}.cdnBox button{width:100%;min-height:52px}
 #crhP{z-index:9001}
 #shDn{font-style:normal;font-weight:400;color:#ffd27a}
+@media (max-width:430px){#bAbk span{font-size:10.5px;letter-spacing:-.09em;margin-inline:0}}

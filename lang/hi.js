@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} उतराई पूरी। पैसा भेजी गई ट्रेन के लिए मिलता है।",
 "Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
 "Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
+<<<<<<< HEAD
 "Stock value today":"आज स्टॉक का मूल्य",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} कार्यशाला ने घिसा हुआ ड्रिल हेड मुफ़्त में तेज़ कर दिया, ताकि आप फिर ड्रिल कर सकें।",
 "Day {0} · {1} days to the deadline":"दिन {0} · समय-सीमा तक दिन: {1}",
 "Day {0} · penalty: −{1} / day":"दिन {0} · जुर्माना: −{1} / दिन"
+=======
+"Cabin":"केबिन",
+"Outside pressure":"बाहरी दबाव",
+"Wall thickness":"दीवार की मोटाई",
+"Rope load":"रस्सी का भार",
+"Ropes":"रस्सियाँ",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"वहाँ का दबाव क्षतिग्रस्त मशीन को कुचल देगा। उसकी मरम्मत करो या कम गहरा पड़ाव चुनो।","Safety margin":"सुरक्षा गुणांक",
+"Hardened steel":"कठोरित इस्पात",
+"Nanocrystalline steel":"नैनोक्रिस्टलीय इस्पात",
+"Diamond-fibre alloy":"हीरा-रेशा मिश्रधातु",
+"Core alloy":"कोर मिश्रधातु",
+"Stock value today":"आज स्टॉक का मूल्य"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

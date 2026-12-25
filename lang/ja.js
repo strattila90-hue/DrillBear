@@ -2481,9 +2481,23 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 荷下ろし完了。お金は列車を送り出したときに入ります。",
 "Start the train – sell {0} ({1})":"列車を出す – 売却 {0} ({1})",
 "Start the train – haul away {0}":"列車を出す – 搬出 {0}",
+<<<<<<< HEAD
 "Stock value today":"本日の在庫価値",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} 工房が摩耗したドリルヘッドを無料で研ぎました。また掘れます。",
 "Day {0} · {1} days to the deadline":"{0}日目 · 期限まで{1}日",
 "Day {0} · penalty: −{1} / day":"{0}日目 · 違約金：−{1} / 日"
+=======
+"Cabin":"キャビン",
+"Outside pressure":"外部圧力",
+"Wall thickness":"壁の厚さ",
+"Rope load":"ロープ荷重",
+"Ropes":"ロープ",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"その深さの圧力では損傷した機械が押しつぶされます。修理するか、浅い停止位置を選んでください。","Safety margin":"安全率",
+"Hardened steel":"焼入れ鋼",
+"Nanocrystalline steel":"ナノ結晶鋼",
+"Diamond-fibre alloy":"ダイヤ繊維合金",
+"Core alloy":"コア合金",
+"Stock value today":"本日の在庫価値"
+>>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -205,7 +205,9 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 #rgOv .rgP .rgB{padding:4px 8px;font-size:12px}
 #rgOv .rgFoot{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 8px}
 #rgOv .rgFoot .b{flex:1 1 100%;margin:0;padding:9px}
-#rgOv .rgFoot .rgB{flex:1;font-size:12px}
+#rgOv .rgFoot .rgB{flex:1 1 0;min-width:min-content;max-width:100%;flex-direction:column;gap:2px;min-height:74px!important;font-size:12px;line-height:1.15;letter-spacing:0}#rgOv .rgP .rgB{min-height:66px!important}
+/* v7.58: kis kijelzőn a panel görgethető, a kép nem zsugorodik 200 képpont alá */
+#rgOv{overflow-y:auto;overscroll-behavior:contain}#rgOv>*{flex-shrink:0}#rgOv>#rgc{flex:1 0 200px;min-height:200px}#rgOv>.rgTop{position:sticky;top:0;z-index:2}
 body.cin #rgBtn{display:none!important}
 body.rgOn #tutBox,body.rgOn #srfCard{display:none!important}
 /* az .icn alapszabálya: ui/components.css (ikoncsalád) */
@@ -631,3 +633,8 @@ body.cin #bldGo{display:none!important}
 #srfCard .lfS>span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
 #srfCard .lfS b{font-size:20px}#srfCard .lfS small{font-size:12px;opacity:.85}
 #srfCard .srh .srx{margin-inline-start:auto}
+#srfCard .lfT{margin-top:8px;border-top:1px solid var(--ui-edge,#6b4a12);padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+#srfCard .lfT>div{display:flex;flex-direction:column;gap:1px;min-width:0}#srfCard .lfT span{font-size:11px;line-height:1.15;opacity:.8}#srfCard .lfT b{font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
+#srfCard:not(.shop) .row .b{min-width:0;line-height:1.15;flex-wrap:wrap;align-content:center;gap:2px 8px;height:auto!important;min-height:58px!important}#srfCard .row .b small{flex:0 0 100%;display:block;white-space:nowrap;font-size:12.5px;font-family:var(--ui-font);text-align:center}
+/* v7.58: alacsony kijelzőn a kártya a felső sáv alatt marad, és görgethető */
+@media (max-height:700px){#srfCard:not(.shop){bottom:calc(var(--dk,150px) + 6px)!important;max-height:max(120px,calc(100vh - var(--dk,150px) - 76px))!important}}
