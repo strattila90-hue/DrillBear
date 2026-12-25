@@ -51,9 +51,9 @@ t('szélsőértékek és noGC: rövid pálya, NaN ívhossz, 6371 km-es mélység
 // ---- 2. lépés: bekötés a játékba ----
 group('Z145) v7.27 csuklós gép – bekötés: Műhely-rajz, főoldali kép, fordulási animáció, dörzspajzs-szövegek (nincs kopás, nincs csere), rezgés, R9, verzió');
 const rd=f=>require('fs').readFileSync(R_+f,'utf8');
-t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v300; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
+t('bekötés: szkriptsor (a csukló fájljai a js/blade.js előtt), sw-lista, VER 7.27, drillup-v301; LK.env.A = ARTDATA, a pajzs tartománya a csuklóig',()=>{
  const ix=rd('index.html'),sw=rd('sw.js');ok(ix.includes('<script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'));
- for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.67'/.test(ix));ok(sw.includes("V='drillup-v300'"));
+ for(const f of['data/joint.js','core/physics/joint.js'])ok(sw.includes("'"+f+"'"),'sw: '+f);ok(/VER='7\.68'/.test(ix));ok(sw.includes("V='drillup-v301'"));
  const g=boot(),LK=g.sb.LK,K_=g.sb.LKP,AD=g.sb.ARTDATA;ok(LK.env.A===AD,'csuklós mód');near(K_.a0(LK.env),-AD.SH_POS_M-AD.SH_L_M/2,1e-9);near(K_.a1(LK.env),-AD.SH_POS_M+AD.SH_L_M/2,1e-9);
  ok(K_.a0(LK.env)>-AD.LF_M,'a pajzs az elülső részen');near(K_.inMax(LK.env),AD.SH_OUT_M-AD.SH_IN_M,1e-9);eq(LK.CA.length,3,'a pajzs három hengere')});
 t('A döntés: minden rácsos forduló R9 (állóhelyből is); a csuklós gép R9-en belefér a csuklószögbe',()=>{

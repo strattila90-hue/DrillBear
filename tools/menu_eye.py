@@ -80,15 +80,16 @@ GOLD = np.array([[14, 6, 4], [44, 18, 8], [88, 42, 12], [146, 80, 22], [204, 130
 GREY = np.array([[7, 5, 6], [20, 16, 17], [36, 29, 28], [56, 46, 42]])
 pick = lambda pal, t: pal[np.clip(np.floor(t * (len(pal) - 1) + dit), 0, len(pal) - 1).astype(int)]
 rgb = np.where((e > 0)[..., None], pick(GOLD, v), np.where((row < 3)[..., None], pick(GOLD, sv), pick(GREY, gv)))
-fade = 1 - n(o, 20, 44)                             # kifelé a pikkelyek kockánként tűnnek el a kőzetben
+kep = n(W / 2 - np.abs(x), 0, 22) * n(H / 2 - np.abs(y), 0, 14)   # a kép széléig elfogy
+fade = (1 - n(o, 20, 44)) * kep - (kep <= 0)                             # kifelé a pikkelyek kockánként tűnnek el a kőzetben
 A = np.where((e > 0) | (fade > dit), 255, 0)
-A = np.where((A == 0) & (o < 60), 150 * (1 - n(o, 30, 60)), A)
+A = np.where((A == 0) & (o < 60), 150 * (1 - n(o, 30, 60)) * kep, A)
 rgb = np.where((A < 255)[..., None], np.array([7, 5, 6]), rgb)
 Image.fromarray(np.dstack([rgb, A]).astype('uint8'), 'RGBA').save(R + '/menu/eye.webp', lossless=True, method=6)
 
 # ---- a gombok sziklái: assets/menu/ledge.webp – soronként egy-egy kőpad a két oldalon, köztük izzó hasadék a fúrófejnek ----
 LX, LY, LW, LH = 6, 34, 230, 86                       # képpont / d, a kép teteje (d a gombsortól), mérete
-ROWS, GAP = [(43.5, 16.5), (64.5, 16.5), (85.5, 16.5)], 4         # data/mmdrill.js ROWS, GAP
+ROWS, GAP = [(43.2, 16.5), (64.5, 16.5), (85.8, 16.5)], 2.6         # data/mmdrill.js ROWS, GAP
 yy, xx = np.mgrid[0:LH * LX, 0:LW * LX].astype(float)
 X, Y = xx / LX - LW / 2, yy / LX + LY
 half = lambda v: np.where(v < 22, 35, np.clip(32 * (1 - (v - 22) / 72), 0, None))
@@ -103,7 +104,7 @@ for i, (y0, h) in reversed(list(enumerate(ROWS))):
         topy = y0 - 3.2 + noise1(u, 90, 1) * 1.1 + noise1(u, 420, 2) * .35 + np.clip(d - 46, 0, None) * -.05
         boty = y0 + h + 3.6 + noise1(u, 80, 1) * .8 + noise1(u, 420, 2) * .3 + (14 if i == 2 else 0)
         w = n(Y, LY, LY + LH)
-        inn = half(Y) + 1.7 + noise1(w, 60, 1) * .55 + noise1(w, 240, 2) * .25
+        inn = half(Y) + 1.0 + noise1(w, 60, 1) * .45 + noise1(w, 240, 2) * .25
         sd = np.minimum(np.minimum(Y - topy, boty - Y), (d - inn) * .9)
         a = sm(n(sd, -.12, .25))
         t2 = tx(37 * i + 190 * (s > 0), 90 * i + 60, .95)

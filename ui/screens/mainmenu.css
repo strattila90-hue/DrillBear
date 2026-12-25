@@ -113,7 +113,7 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 #mm.v3 button:focus-visible{outline:2px solid #ffcf6a;outline-offset:2px}
 .m3{position:relative;z-index:1;height:100%;width:min(100%,560px);margin:0 auto;container-type:size}
 .m3,.m3 *{box-sizing:border-box}
-.m3 .m3vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 16%,transparent 80%,rgba(0,0,0,.55) 94%,rgba(0,0,0,.75) 100%)}
+.m3 .m3vig{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,transparent 16%,transparent 80%,rgba(0,0,0,.55) 94%,rgba(0,0,0,.75) 100%)}
 .m3s,.m3w{--u:min(1cqw,.5625cqh)}
 .m3s{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + var(--u)*2.6) calc(var(--u)*3.4) calc(env(safe-area-inset-bottom,0px) + var(--u)*2.2)}
 .m3 .st,#mm.v3 button.st{position:relative;border-radius:calc(var(--u)*1.6);
@@ -277,9 +277,9 @@ html[lang="hi"] #mm.v3 .m3go .t{font-size:calc(var(--d)*6.4)}
 @media (prefers-reduced-motion:reduce){#mm.v3 .m3go .m3gi::before,#mm.v3 .m3go .m3gi::after,.m3dw::before{animation:none}}
 #mm.v3 .m3go:focus-visible .m3gi{outline:3px solid #fff3c8;outline-offset:-6px}
 /* egy gomb: réz körvonal (külső alak) és sötét acél lap (::before) ugyanazzal a ferde éllel */
-#mm.v3 .m3b{--bw:calc(100% - var(--d)*var(--s));position:absolute;top:calc(var(--d)*var(--y));height:calc(var(--d)*var(--h));width:calc(50% - var(--d)*(var(--i) + .6));padding:calc(var(--d)*.7) 0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--d)*.5)!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(165deg,#ffe9b0,#d4a359 24%,#7a5420 58%,#e5bb70)!important;z-index:1;overflow:visible;isolation:isolate}
-#mm.v3 .m3b.l{left:calc(var(--d)*.6);padding-right:calc(var(--d)*var(--s)*.35)!important;clip-path:polygon(5% 0,var(--bw) 0,100% 100%,5% 100%,0 86%,0 14%)}
-#mm.v3 .m3b.r{right:calc(var(--d)*.6);padding-left:calc(var(--d)*var(--s)*.35)!important;clip-path:polygon(calc(var(--d)*var(--s)) 0,95% 0,100% 14%,100% 86%,95% 100%,0 100%)}
+#mm.v3 .m3b{--bw:calc(100% - var(--d)*var(--s));position:absolute;top:calc(var(--d)*var(--y));height:calc(var(--d)*var(--h));width:calc(50% - var(--d)*(var(--i) + .3));padding:calc(var(--d)*.7) 0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--d)*.5)!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(165deg,#ffe9b0,#d4a359 24%,#7a5420 58%,#e5bb70)!important;z-index:1;overflow:visible;isolation:isolate}
+#mm.v3 .m3b.l{left:calc(var(--d)*.3);padding-left:calc(var(--d)*1.2)!important;padding-right:calc(var(--d)*var(--s)*.35)!important;clip-path:polygon(5% 0,var(--bw) 0,100% 100%,5% 100%,0 86%,0 14%)}
+#mm.v3 .m3b.r{right:calc(var(--d)*.3);padding-right:calc(var(--d)*1.2)!important;padding-left:calc(var(--d)*var(--s)*.35)!important;clip-path:polygon(calc(var(--d)*var(--s)) 0,95% 0,100% 14%,100% 86%,95% 100%,0 100%)}
 #mm.v3 .m3b::before{content:"";position:absolute;inset:2px;z-index:-1;clip-path:inherit;background:repeating-linear-gradient(90deg,rgba(255,236,200,.035) 0 1px,transparent 1px 3px,rgba(0,0,0,.07) 3px 4px),linear-gradient(180deg,#4b4640,#2a2725 46%,#171514)}
 #mm.v3 .m3b.l::before{clip-path:polygon(5% 0,calc(100% - var(--d)*var(--s) - 1px) 0,calc(100% - 1px) 100%,5% 100%,0 86%,0 14%)}
 #mm.v3 .m3b.r::before{clip-path:polygon(calc(var(--d)*var(--s) + 1px) 0,95% 0,100% 14%,100% 86%,95% 100%,1px 100%)}
