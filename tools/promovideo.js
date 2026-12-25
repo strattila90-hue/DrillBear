@@ -26,7 +26,7 @@ const SC=[
  [`hideMM();${rich}BP.sub='g';tab=1;view()`,2,2.8,'Fejleszd a gépedet','Upgrade your machine','12%'],
  [`hideMM();${rich}tab=3;view()`,2,4.6,'Indítsd a vonatot, és add el a rakományt','Send the train and sell your cargo','31%',[[.3,`DEP.ship()`]]],
  [`hideMM();go('idle');${mach}delete window.__keep;S.x=0;S.tn=[[0,0,0,900]];S.tr=[['D',900]];S.depth=S.max=900;S.fuel=290;tab=0;view();go('D')`,2.5,7.5,'Vigyázz: a mag felrobbanhat','Careful: the core can explode','9%',[[.03,`DMG.explode(CDN.TX.why,NUK.info())`]]],
- [`showMM()`,1.5,3.4,'Ingyenes · Offline · 10 nyelv','Free · Offline · 10 languages','87%']];
+ [`showMM()`,1.5,3.4,'Próbáld ki ingyen · 10 nyelven','Try the free demo · 10 languages','87%']];
 const clock=()=>{let T=0,id=0,q=new Map();const D0=Date.now(),RD=Date,pf=performance;pf.now=()=>T;
  window.Date=class extends RD{constructor(...a){a.length?super(...a):super(D0+T)}static now(){return D0+T}};
  window.requestAnimationFrame=f=>{q.set(++id,f);return id};window.cancelAnimationFrame=i=>q.delete(i);
