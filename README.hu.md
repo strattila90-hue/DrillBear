@@ -106,6 +106,13 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.60 – éjszakai hibajavítások
+
+- **Hang:** a vulkán morajlása eddig mindenhol és 0-s hangerőnél is halkan szólt; most a vulkánhoz és a hangerőhöz igazodik. A nagy robbanások nem recsegnek a telefon hangszóróján.
+- **Beállítások:** a gép elvesztése és új játék után is megmaradnak. A rezgés kikapcsolása minden gombra érvényes.
+- **Mélység:** ásványlelőhely nem kerül a vulkán lávájába. A fúróállomáson a csőtörés rezeg.
+- **Kis kijelző:** a Depó fejlesztőgombjai, a Beállítások fülei, a lánctalpak leírása és a fékautomata felirata is végig olvasható.
+
 ## v7.58 – nyomásálló LIFT
 - **Zárt nyomáskabin:** vastag, bordázott, szegecselt harang ereszkedik a gépre, vastag kerek ablakokkal, elöl forgó reteszes zsilipkapu zárja. Érkezéskor gőz tör elő.
 - **Valósághű szerkezet:** több párhuzamos kötél, vezetőgörgők, fékpofák, csavarozott acélgyűrűs akna csövekkel és létrával, a lenti állomáson rugós ütközők és nyomásmérők.

@@ -34,6 +34,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.60 – overnight fixes
+
+- **Sound:** the volcano rumble used to play faintly everywhere, even at volume 0; it now follows the distance and the volume. Big explosions no longer crackle on phone speakers.
+- **Settings:** they survive losing the machine and starting a new game. Turning vibration off now applies to every button.
+- **Depths:** ore deposits no longer end up inside volcano lava. A pipe break at the drilling station vibrates.
+- **Small screens:** the Depot upgrade buttons, the Settings tabs, the track descriptions and the auto-brake label are fully readable.
+
 ## What's new in v7.58 – a pressure-proof lift
 - **A closed pressure cabin:** a thick, ribbed bell with riveted seams and heavy portholes comes down over the machine, and a lock gate with rotating latches closes in front of it. Steam hisses out on arrival.
 - **Built like the real thing:** parallel ropes, guide rollers, brake jaws, a shaft of bolted steel rings with pipes and a ladder, and spring buffers and pressure gauges at the lower station.
