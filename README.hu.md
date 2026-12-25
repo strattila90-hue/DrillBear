@@ -32,7 +32,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p align="center"><a href="https://drillbear.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (49 mp, hanggal)</a></p>
 
 ## Képernyőképek
-<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü a csuklós fúrógéppel" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Zászlós nyelvválasztó: 10 nyelv" width="240"></p>
+<p><img src="docs/screenshot-menu-hu.png" alt="Főmenü: a sárkányszem, a fúrón álló bányász, sziklákon fekvő gombok" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="A depó egy képernyőn (v7.31): Műhely, két vágány, út, öntöde csapolás közben, vonat és fejlesztési csempék" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Nyelvválasztó betűjelekkel: 12 nyelv" width="240"></p>
 
 ## Újdonságok a v7.31-ben – megújult Depó
 <p><img src="docs/tapping-hu.jpg" alt="Csapolás az öntödében: megnyílik a csapolónyílás, a fehér-sárga fém a csatornán az üstökbe folyik, a nyílást lezárják, a fém kihűl és kérgesedik" width="560"></p>
@@ -47,7 +47,7 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 
 ## Újdonságok (v7.27 – v7.32)
 
-- **10 nyelv** (v7.32): a magyar és az angol mellett német, szlovák, cseh, ukrán, arab, kínai, japán és hindi. A választó zászlós gombja a főmenü jobb felső sarkában van. Az angol mód magyarul maradt feliratai is le vannak fordítva.
+- **10 nyelv** (v7.32): a magyar és az angol mellett német, szlovák, cseh, ukrán, arab, kínai, japán és hindi. A választó gombja a főmenü jobb felső sarkában van. Az angol mód magyarul maradt feliratai is le vannak fordítva.
 - **Nagyobb szövegek** (v7.32): a menük és panelek betűje legalább 13, a műszercímkéké legalább 12 képpont (csak a mérőórákra és a depó térképére festett feliratok kisebbek), és a leghosszabb nyelven is kiférnek.
 <p><img src="docs/meltdown-hu.jpg" alt="Műhely Tesztüzem: a gép a fúrófejtől hátrafelé fokozatosan olvad, az izzó fém a növekvő tócsába csepeg" width="560"></p>
 
@@ -105,6 +105,26 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől származó összetevők: [THIRD_PARTY.md](THIRD_PARTY.md) (PixiJS, betűk, az app összetevői). A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. A főmenü gépe, a relikviák és a depó képe kézzel készült kép alapján készült, a MedveApp Studio™ alkotójának művészeti vezetésével; a Google Gemini csak finomította és egységesítette a terveket.
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
+
+## v7.71 – előkészített próbaverzió és Windows-változat
+
+- A 4 000 méterig tartó ingyenes próba elkészült, de ki van kapcsolva: itt továbbra is a teljes játék fut. A próba mentése exportálással átvihető a teljes játékba.
+- A játék Windows-appként is csomagolható, saját ablakban, hálózat nélkül.
+
+## v7.70 – az app magától frissül
+
+- **Az APK is magától frissül:** Android 12-től az app a háttérben letölti az új változatát, és amikor kilépsz belőle, csendben telepíti. A mentés megmarad.
+- **Ha a telefon ezt nem engedi**, a játék verziónként egyszer rákérdez, és csak akkor, amikor a gép áll.
+- A játék frissítése ugyanúgy működik, mint eddig. A Google Play-változatot a Play frissíti.
+
+## v7.69 – orosz és spanyol, összesen 12 nyelv
+
+- Új a **spanyol és az orosz** nyelv. Minden nyelvet ugyanolyan réz betűjel jelöl, nem országzászló.
+- A főmenü ablakai középen állnak, így a telefon alsó gombsora nem takarja őket.
+
+## v7.68 – sárkányszemes főmenü
+
+- A fúrófej mögött sárkányszem izzik, a tetején csákányos bányász sziluettje áll, a menü gombjai sziklapárkányokon fekszenek.
 
 ## v7.67 – az SG-3 csak az indulási oldalon áll
 

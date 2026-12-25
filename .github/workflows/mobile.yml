@@ -69,7 +69,7 @@ jobs:
           name: DrillBear™ ${{ steps.ver.outputs.tag }}
           make_latest: true
           body: |
-            **DrillBear™** – fúrásszimulátor és idle tycoon a Föld magjáig · *Játékok → Szimuláció* · ingyenes, offline, 10 nyelven.
+            **DrillBear™** – fúrásszimulátor és idle tycoon a Föld magjáig · *Játékok → Szimuláció* · ingyenes, offline, 12 nyelven.
             ▶ [Játék a böngészőben](https://drillbear.vercel.app) · 🎬 [Promóvideó](https://drillbear.vercel.app/docs/promo-hu.mp4) · 🎬 [Promo video (EN)](https://drillbear.vercel.app/docs/promo-en.mp4) · [Újdonságok](https://github.com/strattila90-hue/DrillBear/blob/main/README.hu.md)
 
             **Android:** töltsd le a `DrillBear-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.

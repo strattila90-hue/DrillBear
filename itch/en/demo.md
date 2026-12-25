@@ -14,7 +14,7 @@ This demo runs in your browser and ends at 4,000 metres, where the granite begin
 **Controls:** the buttons on the dashboard, or W A S D / arrows to drill and drive, Shift slow, Space stop, H home, + and − zoom.
 
 - Your progress is stored in this browser. Export your save if you want to keep it safe.
-- 10 languages. No ads, no account.
+- 12 languages. No ads, no account.
 - The game contains flashing lights.
 
 MedveApp Studio™ · medveapp90@gmail.com

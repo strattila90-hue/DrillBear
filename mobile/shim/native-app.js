@@ -4,6 +4,8 @@
      ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény -> Android telepítő)
    - automatikus frissítés (v6.04: gyorsítva): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti
      az új csomagot, és azonnal átvált rá, amint a gép áll (nem fúr, nem rakodik) – vagy amikor az app a háttérbe kerül
+   - az app (APK) magától is frissül (v7.70), ha a natív rész változott: Android 12-től a háttérben letölti, és csendben telepíti, amikor az app
+     a háttérben van; ha ez nem megy (régebbi Android, nincs engedély, a rendszer jóváhagyást kér), a játék verziónként egyszer felajánlja
    - kényszerített frissítés: a kiadásban lévő policy-w<minWeb>-a<minApk>.txt szerint a túl régi csomag/app nem indul frissítés nélkül */
 (function(W){
 'use strict';
@@ -103,6 +105,22 @@ const EVERY=5*60e3;// GitHub: névtelenül 60 lekérdezés/óra/IP – 5 percenk
 // biztonságos pillanat: a gép nem fúr/mozog, nincs folyamatban kirakodás, nincs nyitott kötelező-frissítés ablak
 const safe=()=>{try{const G=typeof S==='object'&&S;/* a játék állapota (S: a játék globális let-je) */return !!G&&(G.st==='idle'||G.st==='dead')&&!(W.DEP&&W.DEP.job)&&!document.getElementById('updWall')}catch(e){return false}};
 let applying=false;
+// --- az app (APK) magától: csak ha a natív rész tényleg újabb (best.nat), és a kiadásban már ott az APK ---
+let apkReady=0,apkBusy=false,apkFail=0;
+async function apkAuto(best){
+ if(!APK||!android()||!best||!best.apk||!best.nat||apkReady||apkBusy||apkFail>2)return;
+ apkBusy=true;
+ try{const i=await APK.info();NA.native=+i.versionCode||0;if(!NA.native||NA.native>=best.nat)return;
+  if(i.silent&&!(+i.tried>=best.nat)){// a letöltés hibája után a következő ellenőrzésnél újra próbálja, indításonként legfeljebb háromszor
+   try{await APK.fetch({url:best.apk,code:best.nat});apkReady=best.nat;if(document.hidden)apkCommit()}catch(e){apkFail++}return}
+  apkAsk(best)}
+ catch(e){}finally{apkBusy=false}}
+function apkCommit(){try{if(typeof W.save==='function')W.save()}catch(e){}
+ // sikernél a rendszer lecseréli az appot; ha a játékos közben visszajött, legközelebb újra próbálja
+ APK.commit().then(r=>{if(!r||r.why!=='visible')apkReady=0}).catch(()=>{apkReady=0})}
+function apkAsk(best){const k=String(best.nat);if(LS.get('cq-apk-ask')===k)return;
+ if(!safe()||document.hidden||pending||applying||!(W.NAT&&W.NAT.ask)||document.getElementById('natDlg')){setTimeout(()=>apkAsk(best),5e3);return}
+ LS.set('cq-apk-ask',k);W.NAT.ask(t('Új app (APK) érhető el. Telepíted? A mentésed megmarad.','A new app (APK) is available. Install it? Your save is kept.'),t('Telepítés','Install'),()=>NA.apk(best.apk))}
 function applySafe(){if(!pending||!UPD||applying)return;if(!safe()){setTimeout(applySafe,5e3);return}
  applying=true;const p=pending;say(t('{i:arrU} Új verzió – frissítés…','{i:arrU} New version – updating…'));
  setTimeout(()=>{try{if(typeof W.save==='function')W.save()}catch(e){}pending=null;UPD.set({id:p.id}).catch(()=>{pending=p;applying=false})},1500)}
@@ -110,21 +128,22 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 async function autoUpd(force){
  if(!UPD||busy||!navigator.onLine)return;
  const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<EVERY-5e3)return;
- busy=true;
+ busy=true;let best=null;
  try{
   LS.set('cq-upd-last',String(now));
-  const best=await newest();if(!best)return;
-  if(await enforce(best))return;
+  best=await newest();if(!best)return;
+  if(await enforce(best)){best=null;return}
   if(best.n<=NA.build||(pending&&pending.n>=best.n))return;
   const b=await getBundle(best);
   await UPD.next({id:b.id});pending={n:best.n,id:b.id};
   applySafe();
  }catch(e){}
- finally{busy=false}
+ finally{busy=false;apkAuto(best)}
 }
 setTimeout(()=>autoUpd(true),2000);setInterval(()=>{if(!document.hidden)autoUpd()},EVERY);
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(pending&&UPD){const p=pending;pending=null;try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{pending=p})}}
+ if(document.hidden){if(apkReady)apkCommit();/* a natív rész várja ki a háttérben maradást, ezért a játékcsomag váltása nem zavarja */
+  if(pending&&UPD){const p=pending;pending=null;try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{pending=p})}}
  else setTimeout(autoUpd,1500)});
 
 })(window);

@@ -14,7 +14,7 @@ Ez a próba a böngésződben fut, és 4 000 méternél ér véget, ahol a grán
 **Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás.
 
 - Az állásod ebben a böngészőben tárolódik. Ha biztosra mennél, exportáld a mentést.
-- 10 nyelv. Nincs reklám, nincs fiók.
+- 12 nyelv. Nincs reklám, nincs fiók.
 - A játékban felvillanó fények vannak.
 
 MedveApp Studio™ · medveapp90@gmail.com

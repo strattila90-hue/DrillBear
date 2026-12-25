@@ -1,8 +1,10 @@
-/* DrillUp – nyelvválasztó (v7.32): zászlós gomb a főmenüben (.lngBtn) és a nyelvek kéthasábos rácsa (.lngGrid) a főmenüben és a Beállításokban.
+/* DrillUp – nyelvválasztó (v7.32): betűjeles gomb a főmenüben (.lngBtn) és a nyelvek kéthasábos rácsa (.lngGrid) a főmenüben és a Beállításokban.
    Lekerekített, szálcsiszolt acél gombok sarokszegecsekkel; a kiválasztott réz keretet kap. Csak tokenek (ui/tokens.css). */
 @layer screens{
-.lngFl{flex:none;display:block;width:30px;height:20px;border-radius:var(--radius-sm);box-shadow:0 0 0 1px var(--edge-dark),0 1px 3px var(--edge-dark);overflow:hidden}
-.lngFl svg{display:block;width:100%;height:100%}
+/* betűjel: vésett réz lapka, minden nyelvnél egyforma */
+.lngBd{flex:none;display:grid;place-items:center;width:32px;height:22px;border-radius:var(--radius-sm);border:1px solid var(--c-copper-700);
+ background:linear-gradient(180deg,var(--c-copper-300),var(--c-copper-500) 55%,var(--c-copper-700));color:var(--c-iron-900);
+ font:700 var(--text-xs)/1 var(--font-body);letter-spacing:.04em;text-shadow:0 1px 0 rgba(255,236,190,.5);box-shadow:0 1px 3px var(--edge-dark)}
 .lngBtn.du-btn,.lngIt.du-btn{border-radius:var(--sp-5);border-color:var(--c-iron-400);color:var(--c-parchment-100);
  background:var(--tex-brushed),linear-gradient(180deg,var(--c-iron-400),var(--c-iron-500) 46%,var(--c-iron-700) 54%,var(--c-iron-600));
  box-shadow:var(--sh-sunk),var(--sh-hi),var(--sh-lo)}
@@ -14,12 +16,12 @@
  font:600 var(--text-sm)/var(--lh-tight) var(--font-body);letter-spacing:0;
  background:var(--rivets),var(--tex-brushed),linear-gradient(180deg,var(--c-iron-400),var(--c-iron-500) 46%,var(--c-iron-700) 54%,var(--c-iron-600))}
 .lngIt b{min-width:0;font-weight:600;hyphens:none}
-.lngIt .lngFl{width:27px;height:18px;margin-inline-start:var(--sp-1)}
+.lngIt .lngBd{margin-inline-start:var(--sp-1)}
 @media (min-width:480px){.lngIt.du-btn{font-size:var(--text-base);padding-inline:var(--sp-4)}}
 .lngIt.du-btn[aria-pressed="true"]{border-color:var(--edge-copper);color:var(--accent-hi);box-shadow:var(--sh-sunk),var(--sh-hi),inset 0 0 0 1px var(--accent),var(--sh-glow)}
 .lngBtn.du-btn:focus-visible,.lngIt.du-btn:focus-visible{border-color:var(--focus);box-shadow:var(--sh-sunk),var(--sh-hi),var(--ring)}
 .lngBtn.du-btn:active,.lngIt.du-btn:active{box-shadow:var(--sh-sunk),var(--sh-press)}
-@media (max-width:340px){.lngIt .lngFl{width:21px;height:14px}}
+@media (max-width:340px){.lngIt .lngBd{width:26px;letter-spacing:0;margin-inline-start:0}}
 /* a főmenü jobb felső oszlopa: egyenleg, alatta a nyelvgomb */
 .m3hr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-2)}
 }

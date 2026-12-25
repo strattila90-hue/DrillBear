@@ -48,7 +48,7 @@ Egyszer fizetsz. Nincs reklám, játékon belüli vásárlás és fiók.
 
 ## Jó tudni
 
-- 10 nyelv: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi
+- 12 nyelv: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi, spanyol, orosz
 - A játékban felvillanó fények vannak.
 - A földtani adatok egyszerűsítettek.
 

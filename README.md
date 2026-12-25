@@ -32,7 +32,27 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (49 s, with sound)</a></p>
 
 ## Screenshots
-<p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
+<p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
+
+## What's new in v7.71 – demo groundwork and a full game for Windows
+
+- A free demo down to 4,000 m is ready in the code but switched off: the game here is still the full one. A demo save can be moved to the full game by export and import.
+- The game can also be packed as a Windows app that runs offline in its own window.
+
+## What's new in v7.70 – the app updates itself
+
+- **The APK now updates itself too:** from Android 12 on, the app downloads its new version in the background and installs it silently when you leave it. Saved games stay.
+- **If the phone does not allow this**, the game asks once per version, and only while the machine is standing still.
+- Game updates work as before. The Google Play edition is updated by Google Play.
+
+## What's new in v7.69 – Russian and Spanish, 12 languages
+
+- **Spanish and Russian** join the list. Every language is marked with the same brass letter badge instead of a national flag.
+- The main menu's windows now sit in the middle of the screen, so the phone's navigation buttons no longer cover them.
+
+## What's new in v7.68 – the dragon-eye main menu
+
+- A dragon's eye glows behind the drill bit, the miner stands on top as a silhouette with a pickaxe, and the menu buttons rest on rock ledges.
 
 ## What's new in v7.67 – SG-3 stands on the starting side only
 
@@ -200,7 +220,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - The icon installed from the GitHub Pages address opens the game too.
 
 ## What's new in v7.38 – a real dashboard, bigger building signs, automatic boiler
-- **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in all 10 languages.
+- **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in every language.
 - **Science tab**: a small microscope tab at the right edge of the playfield; the page slides in from the side, and the tab flashes during a quake.
 - **Building signs** are bigger and stand above the machine; stop in front of a building you can upgrade and a large green button appears.
 - **Boiler** runs by itself, also in old saves: it stokes, vents, and repairs leaks and a thrown chain. Its button and window are gone; the Workshop upgrade stays.
@@ -243,7 +263,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 ## What's new (v7.27 – v7.32)
 
-- **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The flag button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
+- **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The language button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
 - **Larger text** (v7.32): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
 <p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
 

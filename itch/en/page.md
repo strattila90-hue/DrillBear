@@ -48,7 +48,7 @@ You pay once. There are no ads, no in-game purchases and no account.
 
 ## Good to know
 
-- 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese, Hindi
+- 12 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese, Hindi, Spanish, Russian
 - The game contains flashing lights.
 - The geological data are simplified.
 

@@ -164,9 +164,8 @@ html:root body[data-mm="1"] #toast#toast{position:fixed!important;top:calc(env(s
 .m3v{display:flex;align-items:center;gap:calc(var(--u)*1.4);font:600 calc(var(--u)*3.5)/1 var(--font-body)!important;color:#cfc6b8!important;text-shadow:0 1px 2px #000;padding:calc(var(--u)*1.5)!important}
 .m3v svg{width:calc(var(--u)*4.2);height:calc(var(--u)*4.2)}
 .m3v.up{color:#ffcf6a!important}
-/* modál */
-.m3w{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--u)*3);background:rgba(5,3,2,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.m3w.ce{align-items:center}
+/* ablakok: középen, hogy a telefon alsó gombsora akkor se takarja őket, ha a rendszer nem ad hozzá margót */
+.m3w{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + var(--u)*3) calc(var(--u)*3) calc(env(safe-area-inset-bottom,0px) + var(--u)*3);background:rgba(5,3,2,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .m3m{width:100%;max-height:88%;display:flex;flex-direction:column;border-color:#7a5a2c!important;animation:m3in .25s cubic-bezier(.2,.9,.2,1.1)}
 .m3mh{display:flex;align-items:center;gap:calc(var(--u)*2.4);padding:calc(var(--u)*3.4) calc(var(--u)*4) calc(var(--u)*2.6);border-bottom:1px solid #4d463e}
 .m3mh svg{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}

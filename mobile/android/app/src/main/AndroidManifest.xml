@@ -36,4 +36,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- az app önálló frissítése: a letöltött új APK telepítőjének megnyitása (a felhasználó hagyja jóvá) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12-től: a saját új változata a háttérben, külön jóváhagyás nélkül települhet -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 </manifest>
