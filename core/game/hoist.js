@@ -7,7 +7,7 @@ const HOISTC={
  // t mp után, dist: út a felszínig (m); o: {up: emelkedés (m), a: sötétség 0..1, p: 0..1, end: a gép a felszínre kerül}
  rise(t,dist,o){t=Math.max(0,num(t));dist=Math.max(0,num(dist));const u=c1(t/HOISTC.dur(dist)),far=dist>D.SHORT_M;
   o.p=u;o.end=u>=1;o.up=o.end?dist:far?D.TRAVEL_M*u*u:dist*sm(u);o.a=far?sm(c1((u-D.DARK[0])/(D.DARK[1]-D.DARK[0]))):0;return o},
- // kivilágosodás: k 1 → 0 lineárisan fogy, a sötétség lágy
+ // kivilágosodás: k 1-ről 0-ra lineárisan fogy, a sötétség lágy
  light(k){return sm(c1(num(k)))}
 };
 W.HOISTC=HOISTC;
