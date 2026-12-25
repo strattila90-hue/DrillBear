@@ -40,8 +40,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
   try{if(typeof AC==='undefined'||!AC)return;
    if(!VOL._ra){const b=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<a.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;a[i]=l*5}
     const src=AC.createBufferSource();src.buffer=b;src.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=85;lp.Q.value=2.2;const g=AC.createGain();g.gain.value=0;
-    const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.35;lg.gain.value=.25;lf.connect(lg);lg.connect(g.gain);lf.start();src.connect(lp);lp.connect(g);g.connect(AC.destination);src.start();VOL._ra={g,lp}}
-   const vol=(S.set&&S.set.vol!=null?S.set.vol:60)/100,tgt=AC.state==='running'?Math.min(.9,I*1.6+burst*.5)*vol:0;
+    const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.35;lg.gain.value=.25;/* a lüktetés külön erősítőn: a hangerővel és a távolsággal együtt némul */const tr=AC.createGain();lf.connect(lg);lg.connect(tr.gain);lf.start();src.connect(lp);lp.connect(tr);tr.connect(g);g.connect(AC.destination);src.start();VOL._ra={g,lp}}
+   const vol=(S.set&&S.set.vol!=null?S.set.vol:60)/100,tgt=AC.state==='running'&&!(W.PAU&&PAU.held)?Math.min(.9,I*1.6+burst*.5)*vol:0;
    VOL._ra.g.gain.setTargetAtTime(tgt,AC.currentTime,.25);VOL._ra.lp.frequency.setTargetAtTime(60+I*90+burst*80,AC.currentTime,.2);
    if(burst&&typeof toast==='function'&&!VOL._tm){VOL._tm=1;toast('{i:volcano} Földrengés-moraj – a magma közel van…')}}catch(e){}},
  /* v7.21 P2: a HAZA a felszínen a visszaút-verem utolsó szakaszát fordítva járja be. Ha ez a szakasz (a felszín közelében, S.depth < 3)
