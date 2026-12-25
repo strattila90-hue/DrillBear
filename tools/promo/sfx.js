@@ -17,6 +17,8 @@ module.exports=function sfx(c,out,name,t,len){
   whistle(){for(const f of[466,587,698])tone('triangle',f*.985,f,.1,.07,1);noise('highpass',2400,3000,.6,.06,.05,.9)},
   chug(d){const T=t;for(let i=0;i*.3<d;i++){t=T+i*.3;noise('bandpass',700,350,.8,.22,.01,.16)}t=T},
   gems(){for(let i=0;i<24;i++)tone('sine',1050*Math.pow(2,[0,2,4,7,9][i%5]/12+(i/5|0)*.2),1050*Math.pow(2,[0,2,4,7,9][i%5]/12+(i/5|0)*.2),.05,.003,.5,.1+i*.06)},
+  // ceruza a papíron: rövid, egyenetlen húzások
+  pencil(d){const T=t;let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;while(t<T+d*.6){const q=.14+r()*.3;noise('bandpass',2600+r()*1400,2200+r()*900,.9,.09+r()*.08,.03,q);t+=q+.03+r()*.07}t=T},
   ping(){tone('sine',1320,1310,.2,.004,1.3)},
   hum(d){tone('sine',52,41,.45,.8,d);tone('sine',104,82,.12,1,d)}};
  F[name](len||1)};

@@ -3,9 +3,9 @@
    Használat: python3 -m http.server 8000 a repó gyökerében, majd: node tools/promovideo.js <kimenet.mp4> <hu|en> [jelenetek azonosítói vesszővel]
    SKIP=n: próba, minden n-edik kép; DIR=mappa: a kész jelenetek megmaradnak, és nem készülnek el újra. Kell hozzá: playwright, ffmpeg */
 'use strict';
-const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFile}=require('child_process'),{B,SC,MUS}=require('./promo/board'),sfx=require('./promo/sfx');
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFile}=require('child_process'),{B,SC,MUSEND}=require('./promo/board'),sfx=require('./promo/sfx');
 const OUT=process.argv[2]||'promo.mp4',LANG=process.argv[3]==='hu'?'hu':'en',ONLY=process.argv[4],URL=process.env.URL||'http://localhost:8000/',FPS=30,SKIP=+process.env.SKIP||1,W=720,H=1280;
-const L=SC(LANG),ti=i=>LANG==='hu'?i[0]:i[1];let T0=0;for(const s of L){s.t=T0;s.len=s.n*B;T0+=s.len}const TOTAL=T0;
+const L=SC(LANG),ti=i=>LANG==='hu'?i[0]:i[1];let T0=0;for(const s of L){s.t=T0;s.len=s.n*B;T0+=s.len}const TOTAL=T0,MUS=MUSEND-TOTAL;
 const clock=()=>{let T=0,id=0,q=new Map();const D0=Date.now(),RD=Date,pf=performance;pf.now=()=>T;
  window.Date=class extends RD{constructor(...a){a.length?super(...a):super(D0+T)}static now(){return D0+T}};
  window.requestAnimationFrame=f=>{q.set(++id,f);return id};window.cancelAnimationFrame=i=>q.delete(i);
@@ -28,11 +28,15 @@ async function captions(dir){const b=await chromium.launch(),p=await b.newPage({
  for(const s of L){if(!s.cap&&!s.end)continue;const rv='<i style="position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b0,#8a5a1e);',R=['left:9px;top:9px','right:9px;top:9px','left:9px;bottom:9px','right:9px;bottom:9px'].map(q=>rv+q+'"></i>').join('');
   await p.setContent(`<base href="${URL}"><link rel="stylesheet" href="ui/tokens.css"><style>*{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;font-family:var(--font-display);text-align:center}
    .c{position:absolute;left:36px;right:36px;bottom:86px;display:flex;justify-content:center}.c b{position:relative;padding:20px 44px 22px;font:700 42px/1.12 var(--font-display);color:#ffe3a6;text-shadow:0 2px 0 #000;background:linear-gradient(#2c2015f2,#140d07f7);border:3px solid #b9813a;border-radius:12px;box-shadow:0 10px 34px #000c,inset 0 1px 0 #ffd27a55}
-   .e{position:absolute;left:0;right:0;bottom:0;height:470px;padding-top:215px;background:linear-gradient(#0000,#0a0503e6 45%,#0a0503)}.e p{font:700 44px/1.2 var(--font-display);color:#ffe3a6;text-shadow:0 3px 0 #000}.e a{display:inline-block;margin-top:24px;padding:16px 40px;font:700 38px/1 var(--font-body);color:#1b1208;background:linear-gradient(#ffd98c,#d8922c);border:3px solid #6b4312;border-radius:12px;box-shadow:0 8px 26px #000c}</style>`+(s.end?`<div class="e"><p>${ti(s.end)}</p><a>drillbear.vercel.app</a></div>`:`<div class="c"><b>${R}${ti(s.cap)}</b></div>`));
-  await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:path.join(dir,'cap_'+s.id+'.png'),omitBackground:true})}await b.close()}
+   .e{position:absolute;left:0;right:0;bottom:34px}.e p{font:700 42px/1.2 var(--font-display);color:#3a2110}.e a{display:inline-block;margin-top:14px;padding:14px 38px 15px;font:700 38px/1 var(--font-body);color:#ffe3a6;background:linear-gradient(#3a2413,#1d1108);border:3px solid #b9813a;border-radius:12px;box-shadow:0 7px 18px #2a160a88}</style>`+(s.end?`<div class="e"><p>${ti(s.end)}</p><a>drillbear.vercel.app</a></div>`:`<div class="c"><b>${R}${ti(s.cap)}</b></div>`));
+  await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:path.join(dir,'cap_'+s.id+'.png'),omitBackground:true})}
+ // a logó színesben marad a zárórajzon: ugyanott, ahol a főmenüben áll, átlátszó háttérrel
+ if(!fs.existsSync(path.join(dir,'logo.png'))){const c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:16/9,serviceWorkers:'block'}),q=await c.newPage();await q.addInitScript(l=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},LANG);await q.goto(URL);await q.waitForTimeout(3500);
+  await q.addStyleTag({content:'html,body,#mm{background:none!important}body *{visibility:hidden!important}#mm .m3lo,#mm .m3lo *{visibility:visible!important}'});await q.waitForTimeout(400);await q.screenshot({path:path.join(dir,'logo.png'),omitBackground:true})}
+ await b.close()}
 const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{maxBuffer:1e8},(e,_,x)=>e?no(new Error(x||e)):ok()));
 (async()=>{const tmp=process.env.DIR||fs.mkdtempSync(path.join(require('os').tmpdir(),'promo-'));fs.mkdirSync(tmp,{recursive:true});
- if(process.env.WAV){await music(OUT,TOTAL);return}const Q=L.map((s,i)=>i).filter(i=>(!ONLY||ONLY.split(',').some(q=>L[i].id.startsWith(q)))&&!fs.existsSync(path.join(tmp,L[i].id+'.mp4')));await captions(tmp);
+ if(process.env.WAV){await music(OUT,TOTAL);return}const Q=L.map((s,i)=>i).filter(i=>(!ONLY||ONLY.split(',').some(q=>L[i].id.startsWith(q)))&&!L[i].draw&&!fs.existsSync(path.join(tmp,L[i].id+'.mp4')));await captions(tmp);
  const one=async n=>{const s=L[n],id=s.id,b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   // a játék világa valódi idő szerint világosodik: olyan időzóna, ahol dél van
   const h=new Date().getUTCHours(),off=12-h,c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:8/3,isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:off===0?'Etc/GMT':'Etc/GMT'+(off>0?'-':'+')+Math.abs(off)});
@@ -50,6 +54,7 @@ const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{ma
   if(s.cap||s.end){const o=s.co;a.push('-loop','1','-framerate',String(FPS/SKIP),'-t',String(D),'-i',path.join(tmp,'cap_'+id+'.png'));f+=`[a];[1:v]format=rgba${o==='o'||o==='-'?'':`,fade=t=in:st=${s.end?.7:0}:d=${s.end?.6:f1}:alpha=1`}${o==='i'||o==='-'||s.end?'':`,fade=t=out:st=${(D-f1-.03).toFixed(2)}:d=${f1}:alpha=1`}[c];[a][c]overlay=0:0:shortest=1`}
   a.push('-filter_complex',f+',format=yuv420p[v]','-map','[v]','-c:v','libx264','-crf','12','-preset','veryfast',path.join(tmp,id+'.mp4'));await run(a);fs.rmSync(dir,{recursive:true});console.log(id,s.t.toFixed(1)+'–'+(s.t+s.len).toFixed(1))};
  await Promise.all([0,1,2,3].map(async()=>{while(Q.length)await one(Q.shift())}));if(ONLY||SKIP>1){console.log(tmp);return}
+ for(const s of L)if(s.draw&&!fs.existsSync(path.join(tmp,s.id+'.mp4')))await new Promise((ok,no)=>execFile(process.env.PY||'python3',[path.join(__dirname,'promo/draw.py'),s.draw,tmp,String(Math.round(s.len*FPS))],(e,_,x)=>e?no(new Error(x||e)):ok()));
  const a=[];for(const s of L)a.push('-i',path.join(tmp,s.id+'.mp4'));let f='',last='0:v';for(let i=1;i<L.length;i++){const s=L[i];f+=s.x?`[${last}][${i}:v]xfade=transition=fade:duration=${s.x}:offset=${s.t.toFixed(3)}[x${i}];`:`[${last}][${i}:v]concat=n=2:v=1:a=0[x${i}];`;last='x'+i}
  const wav=path.join(tmp,'m.wav');await music(wav,TOTAL);a.push('-i',wav);f+=`[${last}]fade=t=in:d=0.4,fade=t=out:st=${(TOTAL-.7).toFixed(2)}:d=0.7,format=yuv420p[v];[${L.length}:a]afade=t=in:d=0.4,afade=t=out:st=${(TOTAL-1.4).toFixed(2)}:d=1.4,loudnorm=I=-15:TP=-1.5[a]`;
  await run([...a,'-filter_complex',f,'-map','[v]','-map','[a]','-c:a','aac','-b:a','160k','-ar','44100','-t',TOTAL.toFixed(3),'-r',String(FPS),'-c:v','libx264','-crf','24','-preset','slow','-movflags','+faststart',OUT]);if(!process.env.DIR)fs.rmSync(tmp,{recursive:true});console.log('kész',OUT,TOTAL.toFixed(1)+' mp')})();
