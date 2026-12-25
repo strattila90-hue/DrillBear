@@ -46,3 +46,4 @@
 .cdnBox p{margin:4px 0 10px}.cdnBox button{width:100%;min-height:52px}
 #crhP{z-index:9001}
 #shDn{font-style:normal;font-weight:400;color:#ffd27a}
+@media (max-width:430px){#bAbk span{font-size:10.5px;letter-spacing:-.09em;margin-inline:0}}
