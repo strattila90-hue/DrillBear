@@ -12,7 +12,7 @@ const CTR={
   return S.pc={t:0,last:Date.now(),dl:D.DEADLINE_D,d:0,inc:new Array(D.AVG_D).fill(0)}},
  // ennyi üzemanyag ára marad meg: teli tank, a nagy (D.TRIP_LV-től) tartályoknál egy teljes út a legmélyebb elért ponton
  fuel(){const T=tank();if(!(S.u.t>=D.TRIP_LV))return T;const d0=S.depth;S.depth=Math.max(d0,S.max||0);
-  try{const c=calc(),a=c.L[5],v=PACE.here(c);let per=0;for(let i=0;i<a.length;i++)per+=a[i][1]*(a[i][2]<100?.05:1);return v>0?C.trip(cap(),per,c.fr*PACEDATA.T_SCALE/v,S.depth,c.fm*PHYSDATA.DESCEND_FUEL_K,T):T}finally{S.depth=d0}},
+  try{const c=calc(),a=c.L[5],cp=W.BIT?BIT.cap():HD[S.u.f][1],v=PACE.real(c,Math.min(1,HR[LY.indexOf(c.L)]/cp),1);let per=0;/* a túl kemény kőzetnél a fej határával számol */for(let i=0;i<a.length;i++)per+=a[i][1]*(a[i][2]<100?.05:1);return v>0?C.trip(cap(),per,c.fr*PACEDATA.T_SCALE/v,S.depth,c.fm*PHYSDATA.DESCEND_FUEL_K,T):T}finally{S.depth=d0}},
  // ennyi pénz mindig marad: üzemanyag (fuel) és egy teljes javítás (páncél, fúrófej)
  floor(){try{const f=calc().f,s=W.SRF;return CTR.fuel()*f.p*(s?s.disc('fu'):1)+100*2e3*ARMK()*(s?s.disc('ws'):1)+(W.BIT?BIT.full():0)}catch(e){return Infinity}},
  // eladás bevétele (js/depot.js ship)
