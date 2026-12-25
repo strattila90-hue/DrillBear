@@ -103,6 +103,7 @@
 #stoCard .sth{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 #stoCard .stk{font-size:26px;filter:drop-shadow(0 0 6px rgba(255,200,120,.5))}
 #stoCard .stm{font-size:11px;color:#d9b36a;letter-spacing:.4px;text-transform:uppercase}
+#stoCard .stm i{font-style:normal}#stoCard .stm span{white-space:nowrap;text-transform:none}
 #stoCard .sth b{font-size:15px}
 #stoCard .srx{margin-left:auto;background:none;border:0;color:#d8c9b2;font-size:16px;padding:2px 6px;cursor:pointer}
 #stoCard .stb{opacity:.92}

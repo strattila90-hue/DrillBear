@@ -60,7 +60,7 @@ const TRK={MAT,SKIN,FORGE,
   let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya -> nincs görgetés) */
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
   let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>{i:track} ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b>${W.LVB?LVB.html({lv:o.m+1,max:MAT.length,tag:(()=>{try{const wv=W.WEAR?Math.round(WEAR.tk()*100):0;return L2('kopás','wear')+' '+wv+'%'}catch(e){return ''}})(),k:(()=>{try{const wv=W.WEAR?WEAR.tk():0;return wv>.6?'bad':wv>.3?'warn':'ok'}catch(e){return ''}})(),cls:'tkLvb'}):''}<span class="mu" title="${tr('két lánctalp-egység (hátsó és első forgóváz)')}">${tr('Kinézet')}: ${tr(sk.n)}${wNew?' · '+tr('kopás 0% – új állapot {i:check}'):''}</span></div>
-  <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
+  <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopásarány'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat()||'–',' °C')}</div></div>`;
   if(W.WEAR&&!wNew)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
   let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */

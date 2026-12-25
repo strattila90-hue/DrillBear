@@ -106,6 +106,14 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.60 – éjszakai hibajavítások
+
+- **Hang:** a vulkán morajlása eddig mindenhol és 0-s hangerőnél is halkan szólt; most a vulkánhoz és a hangerőhöz igazodik. A nagy robbanások nem recsegnek a telefon hangszóróján.
+- **Beállítások:** a gép elvesztése és új játék után is megmaradnak. A rezgés kikapcsolása minden gombra érvényes.
+- **Mélység:** ásványlelőhely nem kerül a vulkán lávájába. A fúróállomáson a csőtörés rezeg.
+- **Kis kijelző:** a Depó fejlesztőgombjai, a Beállítások fülei, a lánctalpak leírása és a fékautomata felirata is végig olvasható. A HAZA gomb nem takarja el az irány feliratát és a vulkántáblát, a lelőhelyek „?” jelzője sem. A pajzskártya sorai könnyebben eltalálhatók.
+- **Nyelvek:** a vulkánok ismertetője, a „Túl forró!” figyelmeztetés, a beszámolók évszámai, a relikviák és az ásványtár adatai minden nyelven helyesek.
+
 ## v7.59 – határidő és kötbér
 - **Határidő a Föld középpontjáig:** a Depóban egyetlen sor mutatja, hányadik nap van, és hány nap maradt. A fúrás képernyőjére nem kerül semmi.
 - **Késésnél kötbér:** az átlagos napi bevétel 20%-a, naponta 5 százalékponttal több, legfeljebb 60%. Egy teli tankra és egy teljes javításra mindig marad pénz. Egy kihagyásból legfeljebb 48 óra számít. Sandboxban és a középpont elérése után nincs kötbér.

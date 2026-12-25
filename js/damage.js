@@ -99,7 +99,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
  finish(){const p=(S.dm&&S.dm.pend)||{rec:S.max||0,why:'Felrobbant.',t:Date.now()};
   const tb=(Array.isArray(S.tb)?S.tb:[]).concat([Object.assign({d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0},p.r>0?{x:p.x,r:p.r,y:p.y}:null)]).slice(-8);
   DMG.B=null;DMG.P.length=0;DMG.fl=0;DMG.lastHp=100;
-  const bb=S.bb;S=init();S.tb=tb;if(bb)S.bb=bb;/* a fekete doboz jelentése túléli az újrakezdést */S.v=window.Save?Save.VER:S.v;
+  const bb=S.bb;const set=S.set;S=init();if(set)S.set=set;/* a beállítások (hang, nyelv, grafika) nem vesznek el */S.tb=tb;if(bb)S.bb=bb;/* a fekete doboz jelentése túléli az újrakezdést */S.v=window.Save?Save.VER:S.v;
   if(W.NET){NET.falling=false;NET.vz=0;NET.shake=0}try{W.BIT&&BIT.reset();W.DEP&&DEP.reset()}catch(e){}
   try{if(window.Save&&Save.fill){}}catch(e){}
   try{save()}catch(e){}try{view()}catch(e){}

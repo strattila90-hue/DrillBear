@@ -23,5 +23,5 @@ t('bezárás-gombok: közös szabály a jobb felső sarokba, középre igazítot
  const css=rd('ui/screens.css'),X='.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX';ok(css.includes(X+'{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}'));
  ok(css.includes(X+'{width:40px;height:40px')&&/background:linear-gradient\(180deg,var\(--c-redcopper-600\),var\(--c-redcopper-800\)\);color:var\(--c-parchment-100\)/.test(css));ok(/\.m3mh h2\{flex:1 1 auto;min-width:0\}/.test(css));
  const tail=css.slice(css.indexOf('v7.28'));ok(!/#[0-9a-fA-F]{3,6}\b/.test(tail),'nincs hex literál az új szabályokban')});
-t('verzió: VER 7.29, drillup-v292',()=>{ok(/VER='7\.59'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v292'"))});
+t('verzió: VER 7.29, drillup-v293',()=>{ok(/VER='7\.60'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v293'"))});
 };

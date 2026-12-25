@@ -20,7 +20,8 @@
 #shP .shLy span>b{flex:none;font:500 12px/1.3 var(--font-mono);letter-spacing:-.03em;word-spacing:-.3em}
 #shP .shLy .hurt{color:#ffd27a}#shP .shLy .gone{color:#ff9a86}#shP .shLy .gone em{text-decoration:line-through}
 #shP .shCap{margin:5px 6px 0;text-align:end;color:var(--text-2)}
-#shP .shR{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,31%) 1fr auto;align-items:center;gap:8px;width:100%;min-height:26px;padding:1px 6px;border-radius:5px;--c:var(--ok)}
+#shP .shR{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,31%) 1fr auto;align-items:center;gap:8px;width:100%;min-height:38px;padding:1px 6px;border-radius:5px;--c:var(--ok)}
+@media (max-height:780px){#shP .shR{min-height:32px}}
 #shP .shR:focus-visible{outline:2px solid var(--focus)}
 #shP .shR.on{background:rgba(236,192,120,.15)}
 #shP .shSt{--c:var(--ok)}#shP .s1{--c:var(--warn)}#shP .s2{--c:#ff5a42}
@@ -29,7 +30,7 @@
 #shP .shR>b,#shP .shSt>b{font:500 12px/1.3 var(--font-mono);letter-spacing:-.03em;white-space:nowrap}
 #shP .shSt{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:9px 0 0;padding:0 6px 8px;border-bottom:1px solid rgba(236,192,120,.3)}
 #shP .shSt>span{font-weight:600}#shP .shSt>i{grid-column:1/-1;height:12px}
-@media (max-height:700px){#shC{height:104px}#shS{width:76px;height:76px}#shP .shR{min-height:22px}}
+@media (max-height:700px){#shC{height:104px}#shS{width:76px;height:76px}#shP .shR{min-height:32px}}
 @media (prefers-reduced-motion:reduce){#shP .shR>i>i,#shP .shSt>i>i{transition:none}}
 /* fékautomata a tolókar fölött */
 .cdk .c-brk{display:flex;flex-direction:column}
@@ -47,3 +48,4 @@
 #crhP{z-index:9001}
 #shDn{font-style:normal;font-weight:400;color:#ffd27a}
 @media (max-width:430px){#bAbk span{font-size:10.5px;letter-spacing:-.09em;margin-inline:0}}
+@media (max-width:430px){:is(html:lang(hu),html:lang(en),html:lang(de)) #bAbk span{font-size:12px;letter-spacing:0}}

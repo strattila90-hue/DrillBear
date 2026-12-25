@@ -94,7 +94,7 @@ const RIG={PT,RIGS,GZ,MS,BITS,L,temp,zone,hotF,hist:[],ht:0,isOpen:false,ph:'idl
  brk(i,why){const g=RIG.st(),n=g.p.length;i=cl(i,0,n-1);const fallen=n-i,at=Math.max(0,g.d-fallen*L),lostN=Math.max(1,Math.ceil(fallen*.4)),rec=fallen-lostN;
   // halászat: a leszakadt szál felső része kijön (a raktárba kerül), az alsó rész a talpon marad; fölötte oldalfúrás indul
   for(const k of g.p.slice(i,i+rec))g.inv[k]++;RIG.fall={y:Math.max(0,g.d-lostN*L),len:lostN*L,t:0,k:g.p[n-1]};g.p=g.p.slice(0,i);g.d=Math.max(0,g.d-lostN*L);g.lost+=lostN;g.fa*=.6;g.cu=0;g.bw=Math.min(g.bw,60);
-  RIG.ph='idle';RIG.resume=0;RIG.shake=1;RIG.flash=1;RIG.beep(90,.4,'sawtooth');try{if(W.NAT&&NAT.vib)NAT.vib(300)}catch(e){}
+  RIG.ph='idle';RIG.resume=0;RIG.shake=1;RIG.flash=1;RIG.beep(90,.4,'sawtooth');try{if(W.NAT&&NAT.hap)NAT.hap(300)}catch(e){}
   RIG.msg('{i:blast} Csőtörés '+nf(at,0)+' m-en ('+why+'): halászattal '+rec+' cső kijött, '+lostN+' a talpon maradt. Oldalfúrás '+nf(g.d,0)+' m-ről – csavarj fel csövet és fúrj újra.');RIG.save()},
  // ---- szimuláció (dt: valós másodperc)
  step(dt){const g=RIG.st();if(!g.lv)return;dt=Math.min(dt,.1);RIG.ht+=dt;if(RIG.ht>=1){RIG.ht=0;RIG.hist.push(g.d);if(RIG.hist.length>90)RIG.hist.shift()}

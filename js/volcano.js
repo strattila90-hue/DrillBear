@@ -40,8 +40,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
   try{if(typeof AC==='undefined'||!AC)return;
    if(!VOL._ra){const b=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<a.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;a[i]=l*5}
     const src=AC.createBufferSource();src.buffer=b;src.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=85;lp.Q.value=2.2;const g=AC.createGain();g.gain.value=0;
-    const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.35;lg.gain.value=.25;lf.connect(lg);lg.connect(g.gain);lf.start();src.connect(lp);lp.connect(g);g.connect(AC.destination);src.start();VOL._ra={g,lp}}
-   const vol=(S.set&&S.set.vol!=null?S.set.vol:60)/100,tgt=AC.state==='running'?Math.min(.9,I*1.6+burst*.5)*vol:0;
+    const lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.35;lg.gain.value=.25;/* a lüktetés külön erősítőn: a hangerővel és a távolsággal együtt némul */const tr=AC.createGain();lf.connect(lg);lg.connect(tr.gain);lf.start();src.connect(lp);lp.connect(tr);tr.connect(g);g.connect(AC.destination);src.start();VOL._ra={g,lp}}
+   const vol=(S.set&&S.set.vol!=null?S.set.vol:60)/100,tgt=AC.state==='running'&&!(W.PAU&&PAU.held)?Math.min(.9,I*1.6+burst*.5)*vol:0;
    VOL._ra.g.gain.setTargetAtTime(tgt,AC.currentTime,.25);VOL._ra.lp.frequency.setTargetAtTime(60+I*90+burst*80,AC.currentTime,.2);
    if(burst&&typeof toast==='function'&&!VOL._tm){VOL._tm=1;toast('{i:volcano} Földrengés-moraj – a magma közel van…')}}catch(e){}},
  /* v7.21 P2: a HAZA a felszínen a visszaút-verem utolsó szakaszát fordítva járja be. Ha ez a szakasz (a felszín közelében, S.depth < 3)
@@ -192,13 +192,13 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
   x.restore()},
  // ---- képernyő-kijelző: közelség, tudományos tény, belépési feltétel
  hud(V){const s=VOL.near;if(W.AF&&AF.st)return;if(!s||typeof S==='undefined'||S.depth>40)return;const x=V.x,w=V.w,d=Math.abs(S.x-s.x),bw=Math.min(w-24,340),bx=(w-bw)/2,ok=VOL.gearOk();
-  const fact=FACTS[Math.floor(VOL.t/9)%FACTS.length];
-  x.save();x.font='11px "Zilla Slab",Georgia,serif';const words=fact.split(' '),lines=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>bw-20){lines.push(cur);cur=wd}else cur=tt}lines.push(cur);const L=lines.slice(0,3);
-  const bh=44+L.length*13+4,by=Math.max(40,(V.h||600)-bh-50);x.fillStyle='rgba(26,12,6,.82)';x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,bh,9);else x.rect(bx,by,bw,bh);x.fill();x.strokeStyle='rgba(255,140,40,.7)';x.lineWidth=1;x.stroke();
+  /* v7.60: előbb fordít, utána tördel; csak a mondat vagy a szélesség változásakor */const fi=Math.floor(VOL.t/9)%FACTS.length;
+  x.save();x.font='11px "Zilla Slab",Georgia,serif';if(VOL._fi!==fi||VOL._fw!==bw){VOL._fi=fi;VOL._fw=bw;const fact=W.I18N&&I18N.tr?I18N.tr(FACTS[fi]):FACTS[fi],words=fact.split(' '),lines=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>bw-20){lines.push(cur);cur=wd}else cur=tt}lines.push(cur);VOL._fl=lines.slice(0,4)}const L=VOL._fl,ds='Távolság: '+Math.round(d)+' m · láva ≈ '+TLAVA+' °C',rq=(ok?'{i:check} ':'{i:close} ')+'páncél ≥1200 °C, fej ≥ gyémánt',dy=x.measureText(ds).width+x.measureText(rq).width>bw-28?14:0;/* ha egy sorba nem fér, a feltétel külön sorba kerül */
+  const bh=44+dy+L.length*13+4,hb=W.DESK&&DESK.hb,by=Math.max(40,Math.min((V.h||600)-bh-50,hb&&bx+bw>hb.x?hb.y-bh-8:1e9));x.fillStyle='rgba(26,12,6,.82)';x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,bh,9);else x.rect(bx,by,bw,bh);x.fill();x.strokeStyle='rgba(255,140,40,.7)';x.lineWidth=1;x.stroke();
   x.fillStyle='#ffb050';x.font='bold 12px "Zilla Slab",Georgia,serif';x.textAlign='left';x.fillText('{i:volcano} '+s.name+' – '+s.type,bx+9,by+16);
-  x.font='11px "Zilla Slab",Georgia,serif';x.fillStyle='#e8d8c0';x.fillText('Távolság: '+Math.round(d)+' m · láva ≈ '+TLAVA+' °C',bx+9,by+31);
-  x.fillStyle=ok?'#6fe08a':'#ff7a60';x.textAlign='right';x.fillText((ok?'{i:check} ':'{i:close} ')+'páncél ≥1200 °C, fej ≥ gyémánt',bx+bw-9,by+31);x.textAlign='left';
-  x.fillStyle='#d8c9b0';L.forEach((l,i)=>x.fillText(l,bx+9,by+48+i*13));x.restore()},
+  x.font='11px "Zilla Slab",Georgia,serif';x.fillStyle='#e8d8c0';x.fillText(ds,bx+9,by+31);
+  x.fillStyle=ok?'#6fe08a':'#ff7a60';x.textAlign=dy?'left':'right';x.fillText(rq,dy?bx+9:bx+bw-9,by+31+dy);x.textAlign='left';
+  x.fillStyle='#d8c9b0';L.forEach((l,i)=>x.fillText(l,bx+9,by+48+dy+i*13));x.restore()},
  // ---- Tudás fül
  html(){const v=VOL.ens();const seen=Object.keys(v.s);if(!seen.length&&!(typeof S!=='undefined'&&S.max>5e3))return'<div class="card"><b>{i:volcano} Vulkánok</b><br><span class="mu">Menj el a pálya szélére (kb. ±1000 m a felszínen), és felfedezheted őket.</span></div>';
   return`<div class="card" style="border-left:6px solid #e0501a"><b>{i:volcano} Vulkánok</b><br><span class="mu">Két tűzhányó áll a pálya szélén: <b>Tűzhegy</b> (jobbra, +1000 m, rétegvulkán) és <b>Lávapajzs</b> (balra, −1000 m, pajzsvulkán). A kürtőjükbe csak Szintetikus gyémánt (vagy jobb) páncéllal (hőtűrés ≥ ${TLAVA+50} °C) és legalább Gyémántimpregnált fúrófejjel lehet lemenni. A kürtő ≈ 8 km mélyen magmakamrába vezet (≈ 1200 °C).</span></div>`+FACTS.map(f=>`<div class="card" style="border-left:6px solid #8a5030"><span class="mu">${f}</span></div>`).join('')}};

@@ -25,5 +25,5 @@ t('mondat zárójellel, ikonnal vagy időbélyeggel is egészben fordul, mind a 
 t('fordító: a másképp írt szám („66 million” – „6600万”) a hosszabb szövegen belül is jó, a szám nem tűnik el, kétszer fordítva sem változik',()=>{const w=boot().sb,M=w.I18N_TR.make({'66 million years ago here':'6600万年前','Find: {0} – {1}':'発見:{0} – {1}'},{loc:'ja-JP'});
  eq(M('Find: X – 66 million years ago here (5 m)'),'発見:X – 6600万年前 (5 m)');const y=M('Find: X – 66 million years ago here (5 m)');eq(M(y),y);eq(M('5 and 7'),'5 and 7')});
 t('minden csúszkának van neve; a térkép gombjai alacsony képernyőn egymás mellett; listák és verzió',()=>{for(const f of['ui/screens/settings.js','ui/screens/menu.js'])for(const m of rd(f).match(/<input type="range"[^>]*/g)||[])ok(/aria-label=/.test(m),f);
- ok(/max-height:700px\)\{#sciMap \.smB\{flex-direction:row/.test(rd('ui/screens/science.css')));ok(!/m3pulse|m3shine/.test(rd('ui/screens/mainmenu.css')));ok(/VER='7\.59'/.test(rd('index.html'))&&/drillup-v292/.test(rd('sw.js')))});
+ ok(/max-height:700px\)\{#sciMap \.smB\{flex-direction:row/.test(rd('ui/screens/science.css')));ok(!/m3pulse|m3shine/.test(rd('ui/screens/mainmenu.css')));ok(/VER='7\.60'/.test(rd('index.html'))&&/drillup-v293/.test(rd('sw.js')))});
 };
