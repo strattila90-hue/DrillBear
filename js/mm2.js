@@ -125,7 +125,20 @@ const MM2={upd:false,tip:null,cur:null,
   if(P.length>400)P.splice(0,P.length-400);
   x.globalCompositeOperation='source-over'}};
 // egyszer előre rajzolt réteg: sziklák, gerendák, kábelek, sötét repedés-árkok (rock) + a repedések izzása (glow)
-function build(W2,H2,R){const B=MM2.bg;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+// v7.68: szemes háttér – sötétvörös lávás kőzet, előtte a szem; a hely és a méret a fúrófejhez igazodik (data/mmdrill.js EYE). Amíg a képek töltődnek, sötétvörös alap.
+const EYE={};
+function eyeImg(k){let i=EYE[k];if(!i){i=EYE[k]=new Image();i.onload=()=>{MM2.bg.key=''};i.src='assets/menu/'+k+'.webp'}return i.complete&&i.naturalWidth?i:null}
+function build(W2,H2,R){const B=MM2.bg,E=MMDDATA.EYE,mk=()=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;return c};B.rock=mk();B.glow=mk();const x=B.rock.getContext('2d'),g=B.glow.getContext('2d');if(!x||!g)return;
+ MM2.place();const u=MMD.unit()*R,tp=MM2.tip||[W2/R/2,H2/R*.85],cx=tp[0]*R,top=tp[1]*R-(MMDDATA.CONE.Y+MMDDATA.CONE.H)*u,cy=top+E.Y*u;
+ x.fillStyle='#1c0705';x.fillRect(0,0,W2,H2);const rk=eyeImg('rock'),ey=eyeImg('eye'),z=Math.ceil(E.ROCK*u);
+ // a csempe tükrözve ismétlődik, így nincs látható illesztés
+ if(rk&&z>1)for(let i=Math.floor((-cx)/z-.5);cx+(i-.5)*z<W2;i++)for(let j=Math.floor((-cy)/z-.5);cy+(j-.5)*z<H2;j++){x.save();x.translate(cx+i*z,cy+j*z);x.scale(i&1?-1:1,j&1?-1:1);x.drawImage(rk,-z/2,-z/2,z,z);x.restore()}
+ if(ey)x.drawImage(ey,cx-E.W/2*u,cy-E.H/2*u,E.W*u,E.H*u);
+ let q=x.createRadialGradient(cx,cy,60*u,cx,cy,Math.max(W2,H2)*.75);q.addColorStop(0,'rgba(6,1,1,0)');q.addColorStop(1,'rgba(6,1,1,.62)');x.fillStyle=q;x.fillRect(0,0,W2,H2);
+ // ellenfény: a kezelő és a hegy mögött
+ for(const[y,r,a]of E.BACK){q=g.createRadialGradient(cx,top+y*u,0,cx,top+y*u,r*u);q.addColorStop(0,`rgba(255,214,120,${a})`);q.addColorStop(.45,`rgba(255,140,36,${a*.45})`);q.addColorStop(1,'rgba(255,90,10,0)');g.fillStyle=q;g.fillRect(0,0,W2,H2)}}
+// a v7.67-ig használt barlang (tartalék, a szemes háttér jóváhagyásáig)
+function buildCave(W2,H2,R){const B=MM2.bg;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
  const mk=()=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;return c};B.rock=mk();B.glow=mk();const x=B.rock.getContext('2d'),gx=B.glow.getContext('2d');
  let q=x.createLinearGradient(0,0,0,H2);q.addColorStop(0,'#120d0a');q.addColorStop(.45,'#241911');q.addColorStop(.75,'#1a120c');q.addColorStop(1,'#0a0605');x.fillStyle=q;x.fillRect(0,0,W2,H2);
  q=x.createRadialGradient(W2*.55,H2*.45,0,W2*.55,H2*.45,Math.max(W2,H2*.6)*.8);q.addColorStop(0,'rgba(150,110,70,.35)');q.addColorStop(.5,'rgba(70,45,25,.15)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,W2,H2);

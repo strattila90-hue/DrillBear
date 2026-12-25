@@ -12,6 +12,9 @@ W.MMDDATA=F({
  FLUTES:3,TWIST:4.6,TEETH:15,SEG:64,BOLTS:14,                        // spirálélek száma, csavarodás (fordulat-radián π-szerese), fogak spirálonként, rajzszakaszok, csavarok
  // v7.45: a 3D-s fej (core/mesh/drillmesh.js, render/mmdrillgl.js): a menet kezdete és vége, élek száma, fordulatok, szakaszok, lapkák élenként, a koszorú fogai, dőlés (rad), a felső rész emelése (d), a körvonal vastagsága (d)
  GL:F({Y0:23.2,Y1:92.5,FLIGHTS:2,TURNS:3.3,SEG:340,TEETH:13,GEAR:44,TILT:.125,UP:2.4,LINE:.62}),
+ // szemes háttér (assets/menu, tools/menu_eye.py): a szem közepe (d, a gombsor tetejétől), a kép mérete, a kőzetcsempe mérete; ellenfény a kezelő és a fej mögött [y, sugár, erő]; a sziluett színe
+ EYE:F({Y:28,W:188,H:160,ROCK:150,BACK:F([F([-22,27,1]),F([40,42,.6]),F([92,22,.7])])}),
+ SIL:F({C:'#0d0503',RGB:F([.05,.02,.012])}),
  IDLE_RPS:.12,MAX_RPS:3.2,IDLE_FPS:60,LOW_FPS:30,LOW_DPR:1.25,/* gyenge gépen ritkábban és kisebb felbontásban rajzol */IDLE_HEAT:.16,
  RUN_S:1.65,SPIN_S:.5,FADE_S:.3,BACK_S:1.05,CALM_S:.16,DROP:150, // indulás, felpörgés, áttűnés, visszatérés, „kevesebb mozgás”; a lesüllyedés útja (d)
  SHARD:F([4,2]),SHARD_S:.75,SPARKS:150,     // egy gomb darabjai (oszlop, sor; cellánként 2 háromszög), a szétrepülés ideje (js/mmshard.js)
