@@ -77,7 +77,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
   if(l.k){if(Math.abs(S.depth-C.depth(l.k))>D.HALL_H||S.x>D.HALL_W||S.x<-D.HALL_W)l.k=0;return}
   if((S.st==='L'||S.st==='R')&&!(W.NET&&NET.falling)&&!(W.ARC&&ARC.pl)){const k=C.near(S.x,S.depth,n);if(k&&Math.abs(S.x-LIFT.face()*D.NOSE)<=1.5)LIFT.pull(k)}},
  busy(){return !!(W.HYD&&(HYD.seq||HYD.pose>=.5)||W.WIN&&WIN.on()||W.SFP&&SFP.on()||W.NET&&NET.falling||W.DMG&&DMG.busy&&DMG.busy()||W.GRN&&(GRN.act||GRN.piv))},
- tell(){if(LIFT.told)return;LIFT.told=1;toast('{i:hoist} '+L('A gép a liftben áll – a LE gomb leviszi: ','The machine is in the lift – DOWN takes it to ')+DPT.fmt(C.depth(LIFT.sel()))+' · '+ft(LIFT.fare(LIFT.sel())))},
+ tell(){if(LIFT.told||!LIFT.n())return;LIFT.told=1;toast('{i:hoist} '+L('A gép a liftben áll – a LE gomb leviszi: ','The machine is in the lift – DOWN takes it to ')+DPT.fmt(C.depth(LIFT.sel()))+' · '+ft(LIFT.fare(LIFT.sel())))},
  // a step() elején: igaz = a lift tartja a gépet (nem esik, nem fúr)
  step(){return !!LIFT.seq||!!(S.lf&&S.lf.k&&S.st==='idle'&&LIFT.k())},
  // irányparancs; igaz = a lift kezeli

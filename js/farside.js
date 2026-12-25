@@ -31,7 +31,7 @@ const FAR={cur:-1,
   if(!(S.tw===null||isO(S.tw)))S.tw=null;if(!num(S.dT))S.dT=0;if(!num(S.e0))S.e0=0;try{if(W.DEP)DEP.sanitize(S)}catch(e){}},
  // a rajz és a keresők gyorsítótárai az új oldalhoz (betöltéskor is)
  apply(){const sd=FAR.side();FAR.cur=sd;if(W.VOL&&VOL.side)VOL.side(sd);
-  for(const f of[()=>NET.idx=null,()=>{NET.falling=false;NET.vz=0},()=>CAVG.reset(),()=>{VEINB.sdT=-1e9},()=>{ORB.sdT=-1e9;ORB.ref=null},()=>ORB.sync(),()=>PK.flush(),()=>{LK.S0=null},()=>WCH.flush(),()=>TCH.flush(),()=>{HILL.e0=S.e0||0;HILL._fz=false},()=>{ARC.pl=null;ARC.df=null},()=>GRN.cancel(),()=>{if(tab==3)DEP.refresh()}])try{f()}catch(e){}},
+  for(const f of[()=>{LIFT.seq=null},()=>NET.idx=null,()=>{NET.falling=false;NET.vz=0},()=>CAVG.reset(),()=>{VEINB.sdT=-1e9},()=>{ORB.sdT=-1e9;ORB.ref=null},()=>ORB.sync(),()=>PK.flush(),()=>{LK.S0=null},()=>WCH.flush(),()=>TCH.flush(),()=>{HILL.e0=S.e0||0;HILL._fz=false},()=>{ARC.pl=null;ARC.df=null},()=>GRN.cancel(),()=>{if(tab==3)DEP.refresh()}])try{f()}catch(e){}},
  // a gép a felfelé akna tetejére (vagy a középpontba) kerül, orral felfelé
  place(){const q=FAR.st(),d=q.d>0?q.d:Re();S.x=q.d>0?q.x:D.X0;S.depth=d;S.tr=d<Re()?[['U',Re()-d]]:[];S.st='idle';S.mode='';S.ahd='U';S.bkh=0;S.win=0;
   try{if(W.HYD){HYD.seq=null;HYD.pose=1}}catch(e){}FAR.eye()},
@@ -53,7 +53,7 @@ const FAR={cur:-1,
  // átjárás a két felszín között (a LIFT kártyájáról vagy a középponton át)
  cross(){const q=FAR.st();if(!q.brk)return false;FAR.swap(q.sd?0:1);S.x=W.LIFTDATA?LIFTDATA.NOSE:0;S.depth=0;S.tr=[];S.st='idle';S.mode='';S.ahd='R';S.bkh=0;try{HYD.seq=null;HYD.pose=0;HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3)}catch(e){}FAR.eye();try{save()}catch(e){}return true},
  // a LIFT kártyájának gombja: csak a bázisról
- ride(){if(typeof base==='function'&&!base()||S.st!=='idle'||!FAR.cross())return false;if(W.SRF)SRF.close();if(W.FLIP)FLIP.start(false);return true},
+ ride(){if(typeof base==='function'&&!base()||S.st!=='idle'||W.LIFT&&LIFT.seq||!FAR.cross())return false;if(W.SRF)SRF.close();if(W.FLIP)FLIP.start(false);return true},
  sim(){if(typeof S==='undefined'||!S)return;if(FAR.cur<0||FAR.S0!==S){FAR.S0=S;if(FAR.side()||FAR.cur>0)FAR.apply();else FAR.cur=0}
   if(S.depth>=Re()&&S.st==='idle'&&!FAR.asc()&&!(W.LIFT&&LIFT.seq)&&!(W.NET&&NET.falling))FAR.core();
   if(!FAR.asc())return;if(S.depth<=.01&&!(W.SFP&&SFP.on())&&!(W.WIN&&WIN.on()))FAR.out();else if(S.depth>.01&&(S.st==='U'||!(FAR.st().d>0))&&!(W.WIN&&WIN.on()))FAR.note()}
