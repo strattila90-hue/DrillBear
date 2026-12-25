@@ -91,9 +91,9 @@ const MM2={upd:false,tip:null,cur:null,
  html,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
  after(){try{MMD.after();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
- // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 11 px)
+ // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px), végül a betűköz szűkebb
  fitAll(){for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
- fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>11){f-=.25;el.style.fontSize=f+'px'}},
+ fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';el.style.letterSpacing='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}if(el.scrollWidth>el.clientWidth+1)el.style.letterSpacing='-.05em'},
  // a szikrák a fúrófej hegyénél pattognak (a #mm-hez képest); indulás közben a fej a sajátját szórja
  place(){try{const z=document.querySelector('#mm .m3di'),m=document.getElementById('mm');if(!z||!m)return;const r=z.getBoundingClientRect(),b=m.getBoundingClientRect(),C=MMDDATA.CONE;MM2.tip=[r.left-b.left+r.width/2,r.top-b.top+(C.Y+C.H)*r.height/MMDDATA.H]}catch(e){}},
  chk(){try{if(W.Capacitor||!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;navigator.serviceWorker.getRegistration().then(r=>{const u=!!(r&&r.waiting);if(u!==MM2.upd){MM2.upd=u;if(MM2.on()&&!MM2.cur&&!MMD.mode)showMM()}}).catch(()=>{})}catch(e){}},
