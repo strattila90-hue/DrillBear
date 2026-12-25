@@ -133,7 +133,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
 for(let k=0;k<OD.ORES.length;k++)ORB.byName.set(OD.ORES[k][1],k);
 /* A7 (v7.20): nincs zseb, amelynek horgonya barlang levegőjében (mint a CAVG.inAir, de a CAVG állapotának érintése nélkül) vagy
    lávában van. Csak gyorsítótár-hiánykor fut (cellánként egyszer). */
-ORB.excl=function(x,d){try{if(W.LV&&LV.where&&LV.where(x,d))return true}catch(e){}
+ORB.excl=function(x,d){try{if(W.LAVA&&LAVA.where(x,d))return true}catch(e){}
  try{if(W.CAV&&CAV.near&&W.CFL&&CFL.gap&&d>3){const L=CAV.near(x-1,x+1,d-1,d+1);for(let i=0;i<L.length;i++){const g=CFL.gap(L[i],x,d,.3);if(g===g&&g>-.3)return true}}}catch(e){}return false};
 try{if(W.PK&&PK.setExcl)PK.setExcl(ORB.excl)}catch(e){}
 ORB.load();

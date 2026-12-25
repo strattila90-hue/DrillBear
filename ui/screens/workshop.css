@@ -45,6 +45,7 @@
 .tkIc .tkSvg{width:64px;height:auto}
 .tkRow .tkTx b{font-size:14px}
 .tkRow .tkTx>.mu{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.3}
+@media (max-width:430px){.tkRow .tkTx>.mu{-webkit-line-clamp:unset;overflow-wrap:anywhere;hyphens:auto}}
 .tkRow .b{min-width:84px;padding:8px 8px}
 .wsx .tkSk{margin-top:4px}
 /* ---- v5.94 Műhely: egy képernyő, ikonos alfülek ---- */
