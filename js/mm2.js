@@ -133,7 +133,7 @@ function build(W2,H2,R){const B=MM2.bg,E=MMDDATA.EYE,mk=()=>{const c=document.cr
  x.fillStyle='#1c0705';x.fillRect(0,0,W2,H2);const rk=eyeImg('rock'),ey=eyeImg('eye'),z=Math.ceil(E.ROCK*u);
  // a csempe tükrözve ismétlődik, így nincs látható illesztés
  if(rk&&z>1)for(let i=Math.floor((-cx)/z-.5);cx+(i-.5)*z<W2;i++)for(let j=Math.floor((-cy)/z-.5);cy+(j-.5)*z<H2;j++){x.save();x.translate(cx+i*z,cy+j*z);x.scale(i&1?-1:1,j&1?-1:1);x.drawImage(rk,-z/2,-z/2,z,z);x.restore()}
- if(ey)x.drawImage(ey,cx-E.W/2*u,cy-E.H/2*u,E.W*u,E.H*u);
+ if(ey){x.imageSmoothingEnabled=false;x.drawImage(ey,cx-E.W/2*u,cy-E.H/2*u,E.W*u,E.H*u);x.imageSmoothingEnabled=true}
  // a gombok sziklái: két kőrakás, köztük izzó hasadék a fúrónak
  const lg=eyeImg('ledge'),l=E.LEDGE;if(lg)x.drawImage(lg,cx-l.W/2*u,top+l.Y*u,l.W*u,l.H*u);
  let q=x.createRadialGradient(cx,cy,70*u,cx,cy,Math.max(W2,H2)*.8);q.addColorStop(0,'rgba(6,1,1,0)');q.addColorStop(1,'rgba(6,1,1,.62)');x.fillStyle=q;x.fillRect(0,0,W2,H2);

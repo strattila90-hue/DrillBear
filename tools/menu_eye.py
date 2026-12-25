@@ -1,16 +1,16 @@
 """DrillBear – a főmenü szemes hátterének képei: assets/menu/eye.webp (szem, átlátszó széllel) és assets/menu/rock.webp (sötétvörös lávás kőzet, csempe).
 Ugyanaz a világ, mint az appikoné (tools/icon_eye.py), de gép nélkül: a gépet és a kezelőt a menü rajzolja elé sziluettként.
-Futtatás: python3 tools/menu_eye.py [a pupilla fél szélessége, d]   Hosszak a menü d egységében (data/mmdrill.js EYE), az origó a szem közepe."""
+Futtatás: python3 tools/menu_eye.py   Hosszak a menü d egységében (data/mmdrill.js EYE), az origó a szem közepe."""
 import os, sys
 import numpy as np
 from PIL import Image, ImageFilter
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-PX = 9                      # képpont / d
-W, H = 124, 112             # a kép mérete, d
-EW, EU, ED = 47.5, 44, 41     # a szem fél szélessége, magassága fel és le
-PW = float(sys.argv[1]) if len(sys.argv) > 1 else 23
-PH = 43                     # a pupilla fél magassága
+PX = 2                      # képpont / d: nagy, látható képkockák, mint a kisfilmben
+W, H = 176, 136             # a kép mérete, d
+EW, EU, ED = 66, 44, 41     # a szem fél szélessége, magassága fel és le
+IR, PW, PH = 47, 25.5, 43     # az írisz sugara, a pupilla fél szélessége és fél magassága
+LIGHT = (0, -29.3, 11.8)      # fénykör a pupillában, a bányász mögött: hely és sugár
 rng = np.random.default_rng(5)
 n = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
 sm = lambda t: t * t * (3 - 2 * t)
@@ -35,44 +35,56 @@ def noise1(k, size, s):
     return np.interp(k * (size - 1), np.arange(size), v / v.std())
 
 
-# szemrés: mandula, enyhén szabálytalan éllel; e > 0 belül, d-ben mért távolság a szélétől
-q = np.clip(1 - (np.abs(x) / EW) ** 2.15, 0, 1)
-edge = np.where(y < 0, EU, ED) * q ** .92 + noise1(n(x, -W / 2, W / 2), 260, 3) * .7
-e = np.where(np.abs(x) < EW, edge - np.abs(y), -1.5 * (np.abs(x) - EW) - np.abs(y))
-E = sm(n(e, -.35, .35))
+# szemrés: két ív; e > 0 belül, d-ben mért távolság a szemhéj szélétől
+arc = np.clip(1 - (x / EW) ** 2, 0, 1) ** .8
+lid = np.where(y < 0, EU, ED) * arc
+e = np.where(np.abs(x) < EW, lid - np.abs(y), -np.abs(y) - (np.abs(x) - EW))
 
-# írisz: sugaras rostok; belül fehér-sárga, kifelé narancs, a szélén sötét gyűrű
+# írisz: sugaras rostok, belül csaknem fehér, kifelé arany; körülötte barna szemfehérje
 th = np.arctan2(y, x) / (2 * np.pi) + .5
-r = np.hypot(x * .92, y)
-f = noise1(th, 2600, 3) * .55 + noise1(th, 900, 3) * .45
-jag = r * (1 + .05 * f)
-t = n(jag, 0, 60)
-stops = [0, .20, .42, .62, .80, .97]
-cols = np.array([[255, 247, 196], [255, 224, 112], [255, 172, 38], [240, 104, 12], [150, 38, 5], [46, 10, 3]])
-iris = np.stack([np.interp(t, stops, cols[:, c]) for c in range(3)], -1)
-iris *= np.clip(1 + .34 * f * n(r, 8, 28) - .30 * n(noise1(th, 1500, 2), .7, 2.4) * n(r, 10, 32), .22, 1.35)[..., None]
+r = np.hypot(x, y) / IR
+f = noise1(th, 300, 2) * .6 + noise1(th, 900, 2) * .4
+pr = np.hypot(x / PW, y / PH)                       # 1 = a pupilla széle
+fr = n(pr, 1, 2.1)
+v = .98 - .46 * fr + f * (.07 + .15 * fr) - .62 * sm(n(r + .045 * f, .84, 1.03))
+v = np.maximum(v, .33 - .12 * n(r, 1, 1.5))
+# pupilla: sötétbarna mélység, benne a fénykör
+v = np.where(pr < 1, .10 + .07 * (1 - pr), v)
+lr = np.hypot(x - LIGHT[0], y - LIGHT[1]) / LIGHT[2]
+v = np.where(pr < 1, np.maximum(v, .62 * np.exp(-np.clip(lr - 1, 0, None) * 5)), v)
+v = np.where(lr < 1, 1.1, v)
+# csillanás a pupilla bal szélén
+v = np.where(np.hypot(x + 27, y + 12) < 4, 1.1, v)
+v = np.where(np.hypot(x + 18.5, y + 6) < 1.5, 1.1, v)
+# a szemhéj árnyéka
+v = v * (1 - .6 * np.exp(-np.clip(e, 0, None) / np.where(y < 0, 4.5, 2.5)) * (lr > 1))
 
-# pupilla: függőleges rés, izzó peremmel, belül mélyvörös fénnyel
-pw = PW * np.clip(1 - np.abs(y / PH) ** 1.7, 0, 1) ** 1.05
-p = pw - np.abs(x) - (np.abs(y) > PH) * 3
-P = sm(n(p, -.4, .5))
-iris += (np.exp(-np.clip(-p, 0, None) / 3.2) * (np.abs(y) < PH + 4))[..., None] * np.array([110, 95, 60])
-deep = np.array([118, 32, 6]) + np.exp(-np.clip(p, 0, None) / 4)[..., None] * np.array([70, 24, 2])
-dark = np.exp(-((p - .9) / 1.1) ** 2)[..., None]          # sötét él a perem mentén: ettől olvasható a rés alakja
-deep = deep * (1 - .85 * dark)
-img = np.clip(iris, 0, 255) * (1 - P[..., None]) + deep * P[..., None]
+# pikkelyek: sorok a szemhéj íve mentén; az első három sort a szem fénye aranyra festi
+o = np.clip(-e, 0, None)
+RH, RW = 4.6, 7.2
+row = np.floor(o / RH)
+fy = o / RH - row
+k = x / (RW + row * .25) + (row % 2) * .5
+fx = np.abs(k - np.floor(k) - .5) * 2
+body = fy < 1.02 - .95 * fx ** 2.2
+hsh = np.modf(np.abs(np.sin(np.floor(k) * 12.9898 + row * 78.233) * 43758.5453))[0]
+sv = np.where(body, .80 - .30 * fy + (hsh - .5) * .12, .10) - .06 * row
+sv = np.where(o < 1.3, .95, sv)
+sv *= 1 - .45 * n(np.abs(x), 44, 78)
+gv = np.where(body, .95 - .45 * fy + (hsh - .5) * .3, .12) * (1 - .8 * sm(n(o, 12, 40)))
 
-# a szemhéj árnyéka felülről, sötét él, alatta-fölötte izzó vonal
-img *= (1 - .78 * np.exp(-np.clip(e, 0, None) / np.where(y < 0, 7, 4)))[..., None]
-ring = sm(n(e, -2.4, -1.7)) * (1 - E)
-rim = np.exp(-((e + 2.9) / .55) ** 2) * n(-y, -24, 22) * .85
-alpha = np.clip(E + ring, 0, 1)
-sh = np.exp(-np.clip(-e, 0, None) / 7) * .62        # árnyék a kőzeten a szem körül
-A = np.maximum(alpha, sh)
-rgb = img * (E / np.maximum(A, 1e-6))[..., None] + np.array([12, 3, 2]) * (1 - E / np.maximum(A, 1e-6))[..., None]
-rgb = rgb * (1 - rim[..., None]) + np.array([255, 120, 40]) * rim[..., None]
-A = np.maximum(A, rim) * n(W / 2 - np.abs(x), 0, 4) * n(H / 2 - np.abs(y), 0, 6)
-Image.fromarray(np.dstack([np.clip(rgb, 0, 255), A * 255]).astype('uint8'), 'RGBA').save(R + '/menu/eye.webp', quality=84, method=6)
+# kevés szín, rácsos átmenettel (4x4-es Bayer)
+B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
+dit = np.tile(B4, (H * PX // 4 + 1, W * PX // 4 + 1))[:H * PX, :W * PX]
+GOLD = np.array([[14, 6, 4], [44, 18, 8], [88, 42, 12], [146, 80, 22], [204, 130, 36], [244, 184, 70], [255, 224, 138], [255, 251, 228]])
+GREY = np.array([[7, 5, 6], [20, 16, 17], [36, 29, 28], [56, 46, 42]])
+pick = lambda pal, t: pal[np.clip(np.floor(t * (len(pal) - 1) + dit), 0, len(pal) - 1).astype(int)]
+rgb = np.where((e > 0)[..., None], pick(GOLD, v), np.where((row < 3)[..., None], pick(GOLD, sv), pick(GREY, gv)))
+fade = 1 - n(o, 20, 44)                             # kifelé a pikkelyek kockánként tűnnek el a kőzetben
+A = np.where((e > 0) | (fade > dit), 255, 0)
+A = np.where((A == 0) & (o < 60), 150 * (1 - n(o, 30, 60)), A)
+rgb = np.where((A < 255)[..., None], np.array([7, 5, 6]), rgb)
+Image.fromarray(np.dstack([rgb, A]).astype('uint8'), 'RGBA').save(R + '/menu/eye.webp', lossless=True, method=6)
 
 # ---- a gombok sziklái: assets/menu/ledge.webp – soronként egy-egy kőpad a két oldalon, köztük izzó hasadék a fúrófejnek ----
 LX, LY, LW, LH = 6, 34, 230, 86                       # képpont / d, a kép teteje (d a gombsortól), mérete

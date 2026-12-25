@@ -13,7 +13,7 @@ W.MMDDATA=F({
  // v7.45: a 3D-s fej (core/mesh/drillmesh.js, render/mmdrillgl.js): a menet kezdete és vége, élek száma, fordulatok, szakaszok, lapkák élenként, a koszorú fogai, dőlés (rad), a felső rész emelése (d), a körvonal vastagsága (d)
  GL:F({Y0:23.2,Y1:92.5,FLIGHTS:2,TURNS:4.8,SEG:440,TEETH:0,GEAR:44,TILT:.125,UP:2.4,LINE:.62}),
  // szemes háttér (assets/menu, tools/menu_eye.py): a szem közepe (d, a gombsor tetejétől), a kép mérete, a kőzetcsempe mérete; ellenfény a kezelő és a fej mögött [y, sugár, erő]; a sziluett színe
- EYE:F({Y:4,W:124,H:112,ROCK:150,LEDGE:F({Y:34,W:230,H:86}),BACK:F([F([-22,22,.9]),F([30,34,.5]),F([92,24,.75])])}),
+ EYE:F({Y:3,W:176,H:136,ROCK:150,LEDGE:F({Y:34,W:230,H:86}),BACK:F([F([-27,20,.3]),F([34,26,.35]),F([92,24,.75])])}),
  SIL:F({C:'#0d0503',RGB:F([.05,.02,.012])}),
  IDLE_RPS:.12,MAX_RPS:3.2,IDLE_FPS:60,LOW_FPS:30,LOW_DPR:1.25,/* gyenge gépen ritkábban és kisebb felbontásban rajzol */IDLE_HEAT:.16,
  RUN_S:1.65,SPIN_S:.5,FADE_S:.3,BACK_S:1.05,CALM_S:.16,DROP:150, // indulás, felpörgés, áttűnés, visszatérés, „kevesebb mozgás”; a lesüllyedés útja (d)
