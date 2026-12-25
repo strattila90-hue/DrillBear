@@ -1786,5 +1786,6 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.":"{i:crane} Unloading done. You are paid for the train you send off.",
 "{i:loco} Vonat indítása – eladás {0} ({1})":"{i:loco} Start the train – sell {0} ({1})",
 "{i:loco} Vonat indítása – elszállítás {0}":"{i:loco} Start the train – haul away {0}",
-"A készlet értéke ma":"Stock value today"
+"A készlet értéke ma":"Stock value today",
+"{i:volcano} Túl forró! A láva ≈{0} °C. Ide csak Szintetikus gyémánt (vagy jobb) páncéllal és legalább Gyémántimpregnált fúrófejjel lehet bemenni.":"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit."
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

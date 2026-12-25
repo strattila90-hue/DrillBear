@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Вулкан",
 "Uranium ore":"Уранова руда",
 "progress":"поступ",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} Занадто гаряче! Лава має ≈{0} °C. Увійти можна лише з бронею із синтетичного алмазу (або кращою) і щонайменше з алмазно-імпрегнованою буровою головкою.",
+"Music":"Музика",
 "driving":"рух",
 "slope":"ухил",
 "mixture":"суміш",

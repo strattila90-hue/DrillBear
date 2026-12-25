@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"ज्वालामुखी",
 "Uranium ore":"यूरेनियम अयस्क",
 "progress":"प्रगति",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} बहुत गर्म! लावा ≈{0} °C है। अंदर जाने के लिए सिंथेटिक हीरे (या बेहतर) का कवच और कम से कम हीरा-युक्त ड्रिल हेड चाहिए।",
+"Music":"संगीत",
 "driving":"चल रहा है",
 "slope":"ढलान",
 "mixture":"मिश्रण",

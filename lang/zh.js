@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"火山",
 "Uranium ore":"铀矿石",
 "progress":"进度",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} 太热了！岩浆约{0} °C。只有配备合成钻石（或更好的）装甲，并至少使用孕镶金刚石钻头才能进入。",
+"Music":"音乐",
 "driving":"行驶",
 "slope":"坡度",
 "mixture":"混合物",

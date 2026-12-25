@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Vulkan",
 "Uranium ore":"Uranerz",
 "progress":"Fortschritt",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} Zu heiß! Die Lava hat ≈{0} °C. Hinein kommst du nur mit einem Panzer aus synthetischem Diamant (oder besser) und mindestens einem diamantimprägnierten Bohrkopf.",
+"Music":"Musik",
 "driving":"Fahrt",
 "slope":"Gefälle",
 "mixture":"Gemisch",

@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"البركان",
 "Uranium ore":"خام اليورانيوم",
 "progress":"التقدم",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} حار جدًا! حرارة الحمم ≈{0} °م. لا يمكنك الدخول إلا بدرع من الألماس الصناعي (أو أفضل) ورأس حفر مشبع بالألماس على الأقل.",
+"Music":"الموسيقى",
 "driving":"سير",
 "slope":"انحدار",
 "mixture":"خليط",

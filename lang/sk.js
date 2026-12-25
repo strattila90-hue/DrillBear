@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Sopka",
 "Uranium ore":"Uránová ruda",
 "progress":"postup",
+"{i:volcano} Too hot! The lava is ≈{0} °C. You can only enter with Synthetic diamond (or better) armor and at least a Diamond-impregnated drill bit.":"{i:volcano} Príliš horúco! Láva má ≈{0} °C. Dnu sa dostaneš len s pancierom zo syntetického diamantu (alebo lepším) a aspoň s diamantom impregnovanou vŕtacou hlavou.",
+"Music":"Hudba",
 "driving":"jazda",
 "slope":"sklon",
 "mixture":"zmes",
