@@ -128,3 +128,5 @@
 @media (min-width:720px){.cdk{--gh:140px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
 @media (min-width:720px) and (max-width:1023px){#v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
 }
+/* v7.58: 320 px körüli kijelzőn a hosszabb nyelvek kapcsolófeliratai is elférnek */
+@media (max-width:340px){#bAbk span{font-size:10.5px;letter-spacing:-.09em;margin-inline:0}#srfCard .row .b small{font-size:11px;letter-spacing:-.03em}}
