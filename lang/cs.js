@@ -2481,12 +2481,10 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peníze dostaneš za odeslaný vlak.",
 "Start the train – sell {0} ({1})":"Spustit vlak – prodej {0} ({1})",
 "Start the train – haul away {0}":"Spustit vlak – odvoz {0}",
-<<<<<<< HEAD
 "Stock value today":"Dnešní hodnota zásob",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Dílna zdarma nabrousila opotřebovanou vrtnou hlavu, abys mohl znovu vrtat.",
 "Day {0} · {1} days to the deadline":"{0}. den · do termínu zbývá dní: {1}",
-"Day {0} · penalty: −{1} / day":"{0}. den · penále: −{1} / den"
-=======
+"Day {0} · penalty: −{1} / day":"{0}. den · penále: −{1} / den",
 "Cabin":"Kabina",
 "Outside pressure":"Vnější tlak",
 "Wall thickness":"Tloušťka stěny",
@@ -2498,6 +2496,5 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"Slitina s diamantovými vlákny",
 "Core alloy":"Jádrová slitina",
 "Stock value today":"Dnešní hodnota zásob"
->>>>>>> origin/main
 };
 })(typeof window!=='undefined'?window:globalThis);
