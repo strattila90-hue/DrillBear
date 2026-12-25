@@ -39,7 +39,8 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Sound:** the volcano rumble used to play faintly everywhere, even at volume 0; it now follows the distance and the volume. Big explosions no longer crackle on phone speakers.
 - **Settings:** they survive losing the machine and starting a new game. Turning vibration off now applies to every button.
 - **Depths:** ore deposits no longer end up inside volcano lava. A pipe break at the drilling station vibrates.
-- **Small screens:** the Depot upgrade buttons, the Settings tabs, the track descriptions and the auto-brake label are fully readable.
+- **Small screens:** the Depot upgrade buttons, the Settings tabs, the track descriptions and the auto-brake label are fully readable. The HOME button no longer covers the heading label or the volcano panel.
+- **Languages:** the volcano facts, the “Too hot!” warning and a few short labels are now correct in every language.
 
 ## What's new in v7.58 – a pressure-proof lift
 - **A closed pressure cabin:** a thick, ribbed bell with riveted seams and heavy portholes comes down over the machine, and a lock gate with rotating latches closes in front of it. Steam hisses out on arrival.

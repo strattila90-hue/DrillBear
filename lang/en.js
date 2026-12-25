@@ -1106,6 +1106,7 @@ window.I18N_DICT={
 "Ametiszt": "Amethyst",
 "Kianit": "Kyanite",
 "Korund (rubin)": "Corundum (ruby)",
+"Korund": "Corundum",
 "csak ásványzsebben": "only in mineral pockets",
 "Ásványzseb": "Mineral pocket",
 "optika, elektronika (rezgőkvarc)": "optics, electronics (quartz oscillators)",
