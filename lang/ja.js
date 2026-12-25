@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"履帯のけん引のみ",
 "compressed material price −":"圧縮素材の価格 −",
 "level – sensing radius":"レベル – 感知半径",
-"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 地球の裏側に到達しました！","Far side":"裏側","Near side":"こちら側","YOU REACHED THE EARTH'S CENTER":"地球の中心に到達しました",
+"UNIVERSAL CERTIFICATE":"世界共通認定証","Universal certificate":"世界共通認定証","On behalf of the people of Earth":"地球の住民を代表して","crossed our planet and came up on the far side.":"私たちの惑星を貫き、裏側へ到達しました。","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"その科学的成果は、地球の内部構造の解明に貢献しました。深部から持ち帰った希少な宝は、科学と人工知能に飛躍をもたらし、統一された決済システムを生み出し、広く地政学的な平和をもたらしました。","depth travelled":"到達距離","rare finds":"希少な発見","project day":"プロジェクト日数","the seven continents of the Earth":"地球の七大陸","dated":"日付","THROUGH THE EARTH'S CENTRE":"地球の中心を貫いて","Write your name here":"ここに名前を入力","Save as image":"画像として保存","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 地球の裏側に到達しました！","Far side":"裏側","Near side":"こちら側","YOU REACHED THE EARTH'S CENTER":"地球の中心に到達しました",
 "4 km – the deepest mine":"4 km – 最も深い鉱山",
 "The bit storage is full":"ドリルヘッド倉庫が満杯です",
 "Safety-valve boiler":"安全弁付きボイラー",

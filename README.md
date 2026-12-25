@@ -40,6 +40,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Accelerated way up:** five times the normal drilling pace; the rock falls away behind the machine, so the hold only fills with rare finds and the drill head barely wears.
 - **You can stop any time:** HAZA takes you to the near-side base, and the next trip through the centre (or the deepest LIFT stop) continues where you left off.
 - **The far side:** its own base, depot stock, tunnels, caves and LIFT, no volcanoes, and night when it is day here. Money, machine and collection are shared. After the breakthrough the LIFT card takes you between the two sides.
+- **Universal Certificate:** whoever reaches the far side receives a brushed-gold certificate on behalf of the people of Earth, with your name and results. It can be saved as an image and reopened on the Knowledge tab.
 
 ## What's new in v7.61 – a 375-day deadline
 

@@ -112,6 +112,7 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **Gyorsított felfelé út:** ötszörös fúrási tempó; a kőzet lehullik a gép mögött, ezért a raktárba csak a ritka leletek kerülnek, és a fúrófej alig kopik.
 - **Bármikor abbahagyható:** a HAZA az innenső bázisra visz, a következő út a középponton át (vagy a LIFT legmélyebb megállójából) onnan folytatódik, ahol abbamaradt.
 - **A túloldal:** saját bázis, depókészlet, járatok, barlangok és LIFT, vulkán nélkül, és éjszaka van, amikor itt nappal. A pénz, a gép és a gyűjtemény közös. Az áttörés után a LIFT kártyájáról lehet átmenni a két oldal között.
+- **Egyetemes oklevél:** aki feljut a túloldalra, szálcsiszolt arany oklevelet kap a Föld lakóinak nevében, a nevével és az eredményeivel. Képként menthető, és a Tudás fülről bármikor megnyitható.
 
 ## v7.61 – határidő: 375 nap
 

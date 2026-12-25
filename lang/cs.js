@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"jen trakce pásů",
 "compressed material price −":"cena slisovaného materiálu −",
 "level – sensing radius":"úroveň – dosah snímání",
-"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} DOSTAL SES NA DRUHOU STRANU!","Far side":"Druhá strana","Near side":"Tato strana","YOU REACHED THE EARTH'S CENTER":"DOSÁHL JSI STŘEDU ZEMĚ",
+"UNIVERSAL CERTIFICATE":"UNIVERZÁLNÍ DIPLOM","Universal certificate":"Univerzální diplom","On behalf of the people of Earth":"Jménem obyvatel Země","crossed our planet and came up on the far side.":"prošel/prošla středem naší planety a dostal(a) se na druhou stranu.","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"Vědecké výsledky přispěly k poznání vnitřní stavby Země. Vzácné poklady vynesené z hlubin přinesly průlom ve vědě a v umělé inteligenci, vytvořily jednotný platební systém a přinesly všeobecný geopolitický mír.","depth travelled":"překonaná hloubka","rare finds":"vzácné nálezy","project day":"den projektu","the seven continents of the Earth":"sedm světadílů Země","dated":"datum","THROUGH THE EARTH'S CENTRE":"STŘEDEM ZEMĚ","Write your name here":"Sem napiš své jméno","Save as image":"Uložit jako obrázek","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} DOSTAL SES NA DRUHOU STRANU!","Far side":"Druhá strana","Near side":"Tato strana","YOU REACHED THE EARTH'S CENTER":"DOSÁHL JSI STŘEDU ZEMĚ",
 "4 km – the deepest mine":"4 km – nejhlubší důl",
 "The bit storage is full":"Sklad vrtných hlav je plný",
 "Safety-valve boiler":"Kotel s pojistným ventilem",

@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"केवल ट्रैक कर्षण",
 "compressed material price −":"संपीड़ित सामग्री की कीमत −",
 "level – sensing radius":"स्तर – संवेदन त्रिज्या",
-"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} आप दूसरी ओर पहुँच गए!","Far side":"दूसरी ओर","Near side":"यह ओर","YOU REACHED THE EARTH'S CENTER":"आप पृथ्वी के केंद्र पर पहुँच गए",
+"UNIVERSAL CERTIFICATE":"सार्वभौमिक प्रमाणपत्र","Universal certificate":"सार्वभौमिक प्रमाणपत्र","On behalf of the people of Earth":"पृथ्वी के निवासियों की ओर से","crossed our planet and came up on the far side.":"हमारे ग्रह को पार कर दूसरी ओर पहुँचने के लिए।","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"वैज्ञानिक उपलब्धियों ने पृथ्वी की आंतरिक संरचना को समझने में मदद की। गहराई से लाए गए दुर्लभ खज़ानों ने विज्ञान और कृत्रिम बुद्धिमत्ता में बड़ी सफलता दिलाई, एकीकृत भुगतान प्रणाली बनाई और व्यापक भू-राजनीतिक शांति लाई।","depth travelled":"तय की गई गहराई","rare finds":"दुर्लभ खोजें","project day":"परियोजना दिवस","the seven continents of the Earth":"पृथ्वी के सात महाद्वीप","dated":"दिनांक","THROUGH THE EARTH'S CENTRE":"पृथ्वी के केंद्र से होकर","Write your name here":"अपना नाम यहाँ लिखें","Save as image":"चित्र के रूप में सहेजें","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} आप दूसरी ओर पहुँच गए!","Far side":"दूसरी ओर","Near side":"यह ओर","YOU REACHED THE EARTH'S CENTER":"आप पृथ्वी के केंद्र पर पहुँच गए",
 "4 km – the deepest mine":"4 किमी – सबसे गहरी खदान",
 "The bit storage is full":"ड्रिल हेड भंडार भरा है",
 "Safety-valve boiler":"सुरक्षा-वाल्व बॉयलर",

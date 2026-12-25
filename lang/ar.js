@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"تماسك الجنازير فقط",
 "compressed material price −":"سعر المادة المضغوطة −",
 "level – sensing radius":"المستوى – نطاق الاستشعار",
-"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} لقد وصلت إلى الجانب الآخر!","Far side":"الجانب الآخر","Near side":"هذا الجانب","YOU REACHED THE EARTH'S CENTER":"وصلت إلى مركز الأرض",
+"UNIVERSAL CERTIFICATE":"الشهادة العالمية","Universal certificate":"الشهادة العالمية","On behalf of the people of Earth":"باسم سكان الأرض","crossed our planet and came up on the far side.":"عبور كوكبنا والوصول إلى الجانب الآخر.","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"أسهمت الإنجازات العلمية في معرفة البنية الداخلية للأرض. وأحدثت الكنوز النادرة المستخرجة من الأعماق اختراقات في العلوم والذكاء الاصطناعي، وأنشأت نظام دفع موحدًا، وجلبت السلام الجيوسياسي العام.","depth travelled":"العمق المقطوع","rare finds":"اكتشافات نادرة","project day":"يوم المشروع","the seven continents of the Earth":"قارات الأرض السبع","dated":"التاريخ","THROUGH THE EARTH'S CENTRE":"عبر مركز الأرض","Write your name here":"اكتب اسمك هنا","Save as image":"حفظ كصورة","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} لقد وصلت إلى الجانب الآخر!","Far side":"الجانب الآخر","Near side":"هذا الجانب","YOU REACHED THE EARTH'S CENTER":"وصلت إلى مركز الأرض",
 "4 km – the deepest mine":"4 كم – أعمق منجم",
 "The bit storage is full":"مخزن رؤوس الحفر ممتلئ",
 "Safety-valve boiler":"مرجل بصمام أمان",

@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"仅履带牵引",
 "compressed material price −":"压缩物料价格 −",
 "level – sensing radius":"级 – 探测半径",
-"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 你到达了地球的另一边！","Far side":"另一边","Near side":"这一边","YOU REACHED THE EARTH'S CENTER":"你已到达地心",
+"UNIVERSAL CERTIFICATE":"环球荣誉证书","Universal certificate":"环球荣誉证书","On behalf of the people of Earth":"谨代表地球全体居民","crossed our planet and came up on the far side.":"穿越了我们的星球，抵达了另一边。","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"其科学成就帮助人类认识了地球的内部结构。从深处带回的稀有珍宝推动了科学与人工智能的突破，建立了统一的支付体系，并带来了普遍的地缘政治和平。","depth travelled":"穿越深度","rare finds":"稀有发现","project day":"项目天数","the seven continents of the Earth":"地球七大洲","dated":"日期","THROUGH THE EARTH'S CENTRE":"穿越地心","Write your name here":"在此输入你的名字","Save as image":"保存为图片","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 你到达了地球的另一边！","Far side":"另一边","Near side":"这一边","YOU REACHED THE EARTH'S CENTER":"你已到达地心",
 "4 km – the deepest mine":"4公里 – 最深的矿井",
 "The bit storage is full":"钻头仓库已满",
 "Safety-valve boiler":"安全阀锅炉",

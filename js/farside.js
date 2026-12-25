@@ -18,7 +18,7 @@ const FAR={cur:-1,
  weight(){return FAR.side()?C.weight(S.depth,Re()):1},
  // ---- oldalváltás: a másik oldal adatai a helyükre kerülnek
  swap(sd){const q=FAR.st();if(q.sd===sd)return;const o={},w=q.w||{};
-  try{if(W.LK&&LK.kill)LK.kill()}catch(e){}try{if(W.EV)EV('save',S)}catch(e){}
+  try{if(W.LK&&LK.kill)LK.kill()}catch(e){}try{if(typeof EV==='function')EV('save',S)}catch(e){}
   for(const k of D.KEYS)if(S[k]!==undefined)o[k]=S[k];
   const g=W.GEO?GEO.ens():null;if(g)o.geo={seed:g.seed,sens:g.sz.sens,hy:g.hy,f:g.mp.f};
   const f=init();for(const k of D.KEYS){const v=w[k];if(v!==undefined)S[k]=v;else if(k in f)S[k]=f[k];else delete S[k]}
@@ -39,7 +39,7 @@ const FAR={cur:-1,
  // ---- a középpont: a step() és a go() hívja; igaz = elintézte
  core(){if(!(S.depth>=Re()))return false;const q=FAR.st();S.st='idle';S.mode='';if(q.brk){FAR.cross();if(W.FLIP)FLIP.start(false);return true}/* a kész aknán át a másik oldal bázisára */
   if(q.sd===1)return true;
-  const first=!S.won;S.won=1;S.max=Re();if(first)try{msg('{i:globe} ELÉRTED A FÖLD KÖZEPÉT!')}catch(e){}
+  const first=!S.won;S.won=1;S.max=Re();if(first)q.c=Date.now();if(first)try{msg('{i:globe} ELÉRTED A FÖLD KÖZEPÉT!')}catch(e){}
   FAR.swap(1);FAR.place();try{save()}catch(e){}if(W.FLIP)FLIP.start(!(q.d>0));return true},
  // a felfelé fúrt akna teteje megjegyezve
  note(){const q=FAR.st();if(S.depth<Re()-1&&(!(q.d>0)||S.depth<q.d)){q.d=Math.max(.5,S.depth);q.x=S.x}},
@@ -49,7 +49,7 @@ const FAR={cur:-1,
  lift(){const q=FAR.st();if(q.sd||q.brk||!(q.d>0))return false;FAR.swap(1);FAR.place();return true},
  // a túloldali áttörés
  out(){const q=FAR.st();q.brk=1;q.d=0;S.lf={n:Math.max(1,(S.lf&&S.lf.n)|0),s:0,k:0};
-  try{msg('{i:globe} FELJUTOTTÁL A TÚLOLDALRA!')}catch(e){}try{save()}catch(e){}try{if(W.EV)EV('farside.out')}catch(e){}},
+  try{msg('{i:globe} FELJUTOTTÁL A TÚLOLDALRA!')}catch(e){}try{save()}catch(e){}try{if(typeof EV==='function')EV('farside.out')}catch(e){}},
  // átjárás a két felszín között (a LIFT kártyájáról vagy a középponton át)
  cross(){const q=FAR.st();if(!q.brk)return false;FAR.swap(q.sd?0:1);S.x=W.LIFTDATA?LIFTDATA.NOSE:0;S.depth=0;S.tr=[];S.st='idle';S.mode='';S.ahd='R';S.bkh=0;try{HYD.seq=null;HYD.pose=0;HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3)}catch(e){}FAR.eye();try{save()}catch(e){}return true},
  // a LIFT kártyájának gombja: csak a bázisról
