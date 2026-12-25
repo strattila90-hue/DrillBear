@@ -11,7 +11,7 @@ const SETTLE=4;/* ennyi képkockát még kirajzol a megállás / átméretezés 
 const PAU={user:false,held:false,t0:0,live:false,cv:null,cw:0,ch:0,n:0,
  hidden(){return !!(d&&d.hidden)},
  /* más lap a játék előtt */
- cover(){try{if(typeof tab!=='undefined'&&tab!==0)return true;if(typeof sheetT!=='undefined'&&sheetT)return true;if(W.RIG&&RIG.isOpen||W.BOOK&&BOOK.on)return true}catch(e){}
+ cover(){try{if(typeof tab!=='undefined'&&tab!==0)return true;if(typeof sheetT!=='undefined'&&sheetT)return true;if(W.RIG&&RIG.isOpen||W.BOOK&&BOOK.on||W.CERT&&CERT.on)return true}catch(e){}
   const b=d&&d.body;return !!(b&&b.getAttribute&&b.getAttribute('data-mm')==='1')||!!q('#mm')||PAU.dlg()},
  dlg(){return !!(d&&d.getElementById&&d.body&&d.body.contains&&(d.getElementById('natDlg')||W.SMAP&&SMAP.open_))},
  want(){return PAU.user||PAU.hidden()||PAU.cover()},

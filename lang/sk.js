@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"iba trakcia pásov",
 "compressed material price −":"cena stlačeného materiálu −",
 "level – sensing radius":"úroveň – dosah snímania",
-"YOU REACHED THE EARTH'S CENTER":"DOSIAHOL SI STRED ZEME",
+"UNIVERSAL CERTIFICATE":"UNIVERZÁLNY DIPLOM","Universal certificate":"Univerzálny diplom","On behalf of the people of Earth":"V mene obyvateľov Zeme","crossed our planet and came up on the far side.":"prešiel(-la) stredom našej planéty a dostal(-a) sa na druhú stranu.","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"Vedecké výsledky prispeli k poznaniu vnútornej stavby Zeme. Vzácne poklady vynesené z hlbín priniesli prelom vo vede a v umelej inteligencii, vytvorili jednotný platobný systém a priniesli všeobecný geopolitický mier.","depth travelled":"prekonaná hĺbka","rare finds":"vzácne nálezy","project day":"deň projektu","the seven continents of the Earth":"sedem svetadielov Zeme","dated":"dátum","THROUGH THE EARTH'S CENTRE":"CEZ STRED ZEME","Write your name here":"Sem napíš svoje meno","Save as image":"Uložiť ako obrázok","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} DOSTAL SI SA NA DRUHÚ STRANU!","Far side":"Druhá strana","Near side":"Táto strana","YOU REACHED THE EARTH'S CENTER":"DOSIAHOL SI STRED ZEME",
 "4 km – the deepest mine":"4 km – najhlbšia baňa",
 "The bit storage is full":"Sklad vrtných hláv je plný",
 "Safety-valve boiler":"Kotol s poistným ventilom",

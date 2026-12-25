@@ -44,6 +44,7 @@ const CAV={T,cache:new Map(),
    const sub=(best.dd1-best.dd0)/slots,dc=best.dd0+sub*s+sub*(.2+.6*v);
    if(dc<best.dd0||dc>best.dd1)continue;
    const x=i*CW+CW*(.15+.7*u);if(Math.abs(x)<60&&dc<80)continue; // a bázis alatt közvetlenül ne
+   if(W.FAR&&FAR.side()&&Math.abs(x-FARDATA.X0)<FARDATA.CLEAR_M+t.rx[1])continue; // v7.62: a felfelé akna útjában ne
    c.push({id:best.tk+'_'+i+'_'+j+'_'+s,t:best.tk,x,d:dc,rx:t.rx[0]+(t.rx[1]-t.rx[0])*h1(r*31),ry:t.ry[0]+(t.ry[1]-t.ry[0])*h1(r*71)})}
   if(CAV.cache.size>400)CAV.cache.clear();CAV.cache.set(k,c);return c},
  // a megadott téglalapba eső helyszínek

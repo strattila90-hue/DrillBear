@@ -69,6 +69,7 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
   if(Math.abs(S.x)<=EDGE-HE_M&&!(W.NET&&NET.falling)&&W.WIN&&WIN.start())VOL.he=0},
  sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');
   if(typeof toast==='function')toast('{i:volcano} HAZA: fúrj le, és menj el a vulkán alatt!')},
+ side(sd){if(!VOL.all)VOL.all=SITES.slice();SITES.length=0;if(!sd)SITES.push(...VOL.all);VOL.vp.length=0;VOL.near=null},/* v7.62: a túloldalon nincs vulkán */
  nearest(x){let b=null,bd=1e9;for(const s of SITES){const d=Math.abs(x-s.x);if(d<bd){bd=d;b=s}}return[b,bd]},
  // a gép visszatolása a határra: a hazaút az új helyről számol (v7.46 a pálya szélénél, v7.59 a forró zónánál és a felszín közeli járatban is)
  put(x){const d=x-S.x;if(S.depth>0&&W.PAD){PAD.shift(d);return}S.x=x;if(W.WIN)WIN.trail()},

@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"лише зчеплення гусениць",
 "compressed material price −":"ціна ущільненого матеріалу −",
 "level – sensing radius":"рівень – радіус виявлення",
-"YOU REACHED THE EARTH'S CENTER":"ТИ ДІСТАВСЯ ЦЕНТРУ ЗЕМЛІ",
+"UNIVERSAL CERTIFICATE":"УНІВЕРСАЛЬНИЙ ДИПЛОМ","Universal certificate":"Універсальний диплом","On behalf of the people of Earth":"Від імені мешканців Землі","crossed our planet and came up on the far side.":"за подорож крізь нашу планету на інший бік.","Their scientific achievements helped reveal the inner structure of the Earth. The rare treasures brought up from the deep led to breakthroughs in science and artificial intelligence, created a unified payment system and brought general geopolitical peace.":"Наукові досягнення допомогли пізнати внутрішню будову Землі. Рідкісні скарби, підняті з глибин, принесли прорив у науці та штучному інтелекті, створили єдину платіжну систему й принесли загальний геополітичний мир.","depth travelled":"пройдена глибина","rare finds":"рідкісні знахідки","project day":"день проєкту","the seven continents of the Earth":"сім частин світу Землі","dated":"дата","THROUGH THE EARTH'S CENTRE":"КРІЗЬ ЦЕНТР ЗЕМЛІ","Write your name here":"Напиши тут своє ім'я","Save as image":"Зберегти як зображення","{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} ТИ ДІСТАВСЯ ІНШОГО БОКУ!","Far side":"Інший бік","Near side":"Цей бік","YOU REACHED THE EARTH'S CENTER":"ТИ ДІСТАВСЯ ЦЕНТРУ ЗЕМЛІ",
 "4 km – the deepest mine":"4 км – найглибша шахта",
 "The bit storage is full":"Склад бурових головок повний",
 "Safety-valve boiler":"Котел із запобіжним клапаном",
