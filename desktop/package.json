@@ -1,0 +1,15 @@
+{
+  "name": "drillbear-desktop",
+  "productName": "DrillBear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DrillBear™ – Windows app (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}
