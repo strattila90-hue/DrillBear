@@ -32,7 +32,16 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (49 s, with sound)</a></p>
 
 ## Screenshots
-<p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
+<p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
+
+## What's new in v7.69 – Russian and Spanish, 12 languages
+
+- **Spanish and Russian** join the list. Every language is marked with the same brass letter badge instead of a national flag.
+- The main menu's windows now sit in the middle of the screen, so the phone's navigation buttons no longer cover them.
+
+## What's new in v7.68 – the dragon-eye main menu
+
+- A dragon's eye glows behind the drill bit, the miner stands on top as a silhouette with a pickaxe, and the menu buttons rest on rock ledges.
 
 ## What's new in v7.67 – SG-3 stands on the starting side only
 
@@ -243,7 +252,6 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 ## What's new (v7.27 – v7.32)
 
-- **12 languages, no flags** (v7.69): Spanish and Russian join the list. Every language is marked with the same brass letter badge instead of a national flag.
 - **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The language button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
 - **Larger text** (v7.32): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
 <p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
