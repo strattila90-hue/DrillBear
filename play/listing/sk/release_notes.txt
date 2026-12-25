@@ -1,0 +1,4 @@
+• Ropná veža SG-3: vŕta sama a po náleze ropy zarába každú hodinu.
+• Nový, jednoduchší ukazovateľ štítu s veľkými číslami.
+• Tlačidlo Späť sa vždy vráti o jednu úroveň.
+• Čistejší obraz: zmizli škvrny putujúce so strojom.

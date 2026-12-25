@@ -5,6 +5,7 @@ Ovládaj pásový vrtný stroj a vŕtaj od povrchu až do stredu Zeme: 6 371 km 
 • Stroj na vylepšovanie: vrtná hlava, motor, pancier, generátor, núdzová brzda a ďalšie.
 • Poctivá fyzika vŕtania: postup závisí od zaťaženia, otáčok, horniny a opotrebenia. Pri priveľkom tlaku sa vrtná tyč zasekne a môže sa zlomiť.
 • Depo: náklad vyložíš, uskladníš a predáš nákladným vlakom. Sklad, dopravník, vagóny a lokomotívu vylepšíš až na úroveň 20.
+• Samostatná ropná veža: kúpiš jej vrtné tyče, ropu hľadá sama a hotový vrt zarába každú hodinu.
 • Poznanie: zbierka minerálov, fakty o sopkách a skutočné historické udalosti vo svojej hĺbke.
 • Tajné relikvie a vzácne minerály.
 • Deň a noc, para, iskry a láva.

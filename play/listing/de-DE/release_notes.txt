@@ -1,0 +1,4 @@
+• Ölbohrturm SG-3: bohrt von selbst und zahlt nach dem Ölfund stündlich.
+• Neue, einfachere Schildanzeige mit großen Zahlen.
+• Die Zurück-Taste geht immer genau eine Ebene zurück.
+• Klareres Bild: keine mitwandernden Flecken mehr.

@@ -1,0 +1,4 @@
+• SG-3 olajfúró: magától fúr, és ha olajat talál, óránként fizet.
+• Új, egyszerűbb pajzskijelző nagy számokkal.
+• A Vissza gomb mindig egy szintet lép vissza.
+• Tisztább kép: eltűntek a géppel utazó foltok.

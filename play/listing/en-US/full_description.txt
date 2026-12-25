@@ -5,6 +5,7 @@ What you will find in the game
 • A machine to upgrade: drill bit, engine, armor, generator, emergency brake and more.
 • Honest drilling physics: progress depends on load, RPM, rock and wear. Push too hard and the drill string sticks and can snap.
 • A depot: unload your cargo, store it and sell it by freight train. Storage, conveyor, wagons and locomotive can be upgraded to level 20.
+• A self-running oil rig: buy it drill pipe, it looks for oil on its own, and the finished well pays every hour.
 • Things to learn: a mineral library, volcano facts and real historic events at their own depth.
 • Secret relics and rare minerals.
 • Day and night, steam, sparks and lava.
