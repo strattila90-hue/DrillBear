@@ -29,7 +29,14 @@ if(FSY){
   const href=this.href||'',name=(this.download||'').replace(/[^\w.\-]/g,'_');
   if(!name||!/^blob:/.test(href))return click.call(this);
   (async()=>{try{
-   const txt=await (await fetch(href)).text();
+   const bl=await (await fetch(href)).blob();
+   if(/^image\//.test(bl.type)){/* kép (az oklevél): base64 alakban írjuk ki */
+    const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(bl)});
+    try{await FSY.writeFile({path:'DrillBear/'+name,data:b64,directory:'DOCUMENTS',recursive:true})}catch(e){}
+    const f=await FSY.writeFile({path:name,data:b64,directory:'CACHE'});
+    if(SHR)await SHR.share({title:'DrillBear™',files:[f.uri]}).catch(()=>{});
+    return}
+   const txt=await bl.text();
    try{await FSY.writeFile({path:'DrillBear/'+name,data:txt,directory:'DOCUMENTS',encoding:'utf8',recursive:true})}catch(e){}
    const w=await FSY.writeFile({path:name,data:txt,directory:'CACHE',encoding:'utf8'});
    if(SHR)await SHR.share({title:name,files:[w.uri],dialogTitle:t('Mentés küldése / tárolása','Send / store the save')}).catch(()=>{});

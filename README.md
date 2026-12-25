@@ -34,6 +34,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.62 – through the centre to the far side
+
+- **The centre of the Earth is no longer the end:** gravity vanishes, the machine floats among the rocks of the glowing iron core, turns over, and drills on nose-up. Tap to skip the scene.
+- **Accelerated way up:** five times the normal drilling pace; the rock falls away behind the machine, so the hold only fills with rare finds and the drill head barely wears.
+- **You can stop any time:** HAZA takes you to the near-side base, and the next trip through the centre (or the deepest LIFT stop) continues where you left off.
+- **The far side:** its own base, depot stock, tunnels, caves and LIFT, no volcanoes, and night when it is day here. Money, machine and collection are shared. After the breakthrough the LIFT card takes you between the two sides.
+- **Universal Certificate:** whoever reaches the far side receives a brushed-gold certificate on behalf of the people of Earth, with your name and results. It can be saved as an image and reopened on the Knowledge tab.
+
 ## What's new in v7.61 – a 375-day deadline
 
 - **The contract runs for 375 project days** (a measured playthrough needs 288 hours to the centre of the Earth; one hour a day plus 30% in reserve).

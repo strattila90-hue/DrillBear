@@ -60,7 +60,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
  set(k,f){const q=LIFT.st();q.k=k;S.x=D.NOSE*f;S.depth=C.depth(k);S.st='idle';S.mode='';S.ahd=f>0?'R':'L';S.tr=[[S.ahd,D.NOSE]];if(k)S.tr.unshift(['D',S.depth]);S.max=Math.max(S.max||0,S.depth);
   try{lastD=S.ahd;hf=f;window._fcH=f;window._rev=false}catch(e){}if(W.NET){NET.falling=false;NET.vz=0}},
  // az elsötétült képnél: átkerül a másik megállóba; lent mindig a kijárat felé (jobbra) néz
- swap(q){const f=q.dir>0?1:LIFT.face();if(q.p>0){S.cash=Math.max(0,S.cash-q.p);msg('{i:hoist} LIFT · '+DPT.fmt(C.depth(q.k))+' · '+ft(q.p),1)}LIFT.set(q.dir>0?q.k:0,f);
+ swap(q){const f=q.dir>0?1:LIFT.face();if(q.p>0){S.cash=Math.max(0,S.cash-q.p);msg('{i:hoist} LIFT · '+DPT.fmt(C.depth(q.k))+' · '+ft(q.p),1)}if(q.dir>0&&q.k===D.MAX_N&&W.FAR&&FAR.lift()){LIFT.seq=null;O.dy=O.a=O.g=0;return}/* v7.62: a felfelé akna tetejére */LIFT.set(q.dir>0?q.k:0,f);
   try{ang=0;yaw=f>0?0:Math.PI;rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth}catch(e){}if(q.dir>0)LIFT.room(q.k);if(W.HYD){HYD.seq=null;HYD.pose=q.dir>0?1:0}
   if(q.dir<0&&W.HILL){try{HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false}catch(e){}}try{save()}catch(e){}},
  // a csarnok szabad tere a járatok között (kihajtásnál nem kell fúrni)
@@ -77,7 +77,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
   if(l.k){if(Math.abs(S.depth-C.depth(l.k))>D.HALL_H||S.x>D.HALL_W||S.x<-D.HALL_W)l.k=0;return}
   if((S.st==='L'||S.st==='R')&&!(W.NET&&NET.falling)&&!(W.ARC&&ARC.pl)){const k=C.near(S.x,S.depth,n);if(k&&Math.abs(S.x-LIFT.face()*D.NOSE)<=1.5)LIFT.pull(k)}},
  busy(){return !!(W.HYD&&(HYD.seq||HYD.pose>=.5)||W.WIN&&WIN.on()||W.SFP&&SFP.on()||W.NET&&NET.falling||W.DMG&&DMG.busy&&DMG.busy()||W.GRN&&(GRN.act||GRN.piv))},
- tell(){if(LIFT.told)return;LIFT.told=1;toast('{i:hoist} '+L('A gép a liftben áll – a LE gomb leviszi: ','The machine is in the lift – DOWN takes it to ')+DPT.fmt(C.depth(LIFT.sel()))+' · '+ft(LIFT.fare(LIFT.sel())))},
+ tell(){if(LIFT.told||!LIFT.n())return;LIFT.told=1;toast('{i:hoist} '+L('A gép a liftben áll – a LE gomb leviszi: ','The machine is in the lift – DOWN takes it to ')+DPT.fmt(C.depth(LIFT.sel()))+' · '+ft(LIFT.fare(LIFT.sel())))},
  // a step() elején: igaz = a lift tartja a gépet (nem esik, nem fúr)
  step(){return !!LIFT.seq||!!(S.lf&&S.lf.k&&S.st==='idle'&&LIFT.k())},
  // irányparancs; igaz = a lift kezeli
@@ -95,6 +95,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
   else h+=`<div class="mu">${L('Állandó lift a mélybe: két-három másodperc alatt lent vagy, és felfelé is visz.','A permanent lift into the deep: you are down in two or three seconds, and it takes you up as well.')}</div>`;
   if(n<lim){h+=`<div class="row" style="margin-top:8px">${bt('LIFT.buy(0)','{i:arrU} '+DPT.fmt(C.depth(n+1))+sm(ft(one)),b&&S.cash>=one)}${c>1?bt('LIFT.buy(1)','{i:arrU} '+DPT.fmt(C.depth(n+c))+sm(ft(s)),b):''}</div>`}
   else if(n<D.MAX_N)h+=`<div class="mu">${L('A következő szakasz akkor építhető, ha a gép már járt ilyen mélyen: ','The next section can be built once the machine has been this deep: ')}${DPT.fmt(C.depth(n+1))}</div>`;
+  if(W.FAR&&FAR.st().brk)h+=`<div class="row" style="margin-top:8px">${bt('FAR.ride()','{i:globe} '+(FAR.side()?L('Innenső oldal','Near side'):L('Túloldal','Far side')),b)}</div>`;/* v7.62: átjárás a Föld két oldala között */
   return n?h+LIFT.specs(k):h}/* az adatok a gombok alatt: alacsony kijelzőn a vásárlás görgetés nélkül elérhető */
 };
 W.LIFT=LIFT;

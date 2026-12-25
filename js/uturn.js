@@ -12,7 +12,7 @@ const WARN_MS=5000;    // a figyelmeztetések ritkítása (ms)
 const UT={told:0,wT:0,
  // felfelé fúrás: a kőzet mellett a gépet is emelni kell (core/physics/updrill.js) – a lefelé fúráshoz mért sebességszorzó
  climb(c){const e=c.L[3]*UNIT.MJ*(1+c.P*UNIT.GPA/PHYSDATA.PRESS_HARDEN_PA)*PHYSDATA.FACE_AREA_M2,chem=c.d[2]*(c.f?c.f.e:0)*UNIT.MJ;
-  UPD.climb(UO,e,c.m,chem);
+  UPD.climb(UO,e,c.m*(W.FAR?Math.max(.05,FAR.weight()):1),chem);/* v7.62: a mag belsejében fogy a súly */
   if((UO.slip||UO.warn)&&Date.now()-UT.wT>WARN_MS){UT.wT=Date.now();try{toast(UO.slip?L('{i:warn} A gép túl nehéz: a feszítőtalpak nem tartják meg, felfelé nem halad – könnyíts (rakomány, üzemanyag)!','{i:warn} The machine is too heavy: the gripper pads cannot hold it, it cannot climb – lighten it (cargo, fuel)!'):L('{i:warn} A feszítőtalpak a tartóerő határán ('+Math.round(UO.hold*100)+'% tartalék) – felfelé lassan halad.','{i:warn} The gripper pads are at their limit ('+Math.round(UO.hold*100)+'% reserve) – climbing slowly.'))}catch(e){}}
   return UO},
  R(){if(W.GRN&&GRN.on()&&W.GRID&&!(W.ARC&&ARC.on()))return GRID.R(GRID.T_FULL);/* v7.12: rácsos teljes U */return W.ARC&&ARC.R>0?ARC.R:12},
