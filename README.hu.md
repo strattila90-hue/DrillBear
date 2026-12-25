@@ -106,6 +106,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.64 – tágasabb névmező
+
+- Álló telefonon az oklevél névmezője és a mentés gombja egymás alatt van, teljes szélességben: a hosszú nevek vége sem vágódik le.
+
 ## v7.63 – új appikon
 
 - **Új ikon a kisfilm alapján:** egy izzó szem, amelynek pupillája a fúrt akna, benne a magmába merülő gép. Az Android- és iPhone-változaton, a weboldalon és az indítóképernyőn is ez látszik; az APK sima frissítéssel hozza, a mentés megmarad.
