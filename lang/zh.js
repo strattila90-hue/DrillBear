@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 卸货完成。发出火车后才能收到钱。",
 "Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
 "Start the train – haul away {0}":"发车 – 运走 {0}",
-"Stock value today":"今日库存价值"
+"Stock value today":"今日库存价值",
+"Day {0} · {1} days to the deadline":"第{0}天 · 距截止日期{1}天",
+"Day {0} · penalty: −{1} / day":"第{0}天 · 违约金：−{1} / 天"
 };
 })(typeof window!=='undefined'?window:globalThis);

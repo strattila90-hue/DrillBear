@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} اكتمل التفريغ. تحصل على المال مقابل القطار الذي ترسله.",
 "Start the train – sell {0} ({1})":"أطلق القطار – بيع {0} ({1})",
 "Start the train – haul away {0}":"أطلق القطار – نقل {0}",
-"Stock value today":"قيمة المخزون اليوم"
+"Stock value today":"قيمة المخزون اليوم",
+"Day {0} · {1} days to the deadline":"اليوم {0} · الأيام المتبقية حتى الموعد: {1}",
+"Day {0} · penalty: −{1} / day":"اليوم {0} · غرامة التأخير: −{1} / يوم"
 };
 })(typeof window!=='undefined'?window:globalThis);

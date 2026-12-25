@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} उतराई पूरी। पैसा भेजी गई ट्रेन के लिए मिलता है।",
 "Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
 "Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
-"Stock value today":"आज स्टॉक का मूल्य"
+"Stock value today":"आज स्टॉक का मूल्य",
+"Day {0} · {1} days to the deadline":"दिन {0} · समय-सीमा तक दिन: {1}",
+"Day {0} · penalty: −{1} / day":"दिन {0} · जुर्माना: −{1} / दिन"
 };
 })(typeof window!=='undefined'?window:globalThis);

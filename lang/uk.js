@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Розвантаження завершено. Гроші ти отримаєш за відправлений поїзд.",
 "Start the train – sell {0} ({1})":"Запустити потяг – продаж {0} ({1})",
 "Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
-"Stock value today":"Вартість запасів сьогодні"
+"Stock value today":"Вартість запасів сьогодні",
+"Day {0} · {1} days to the deadline":"День {0} · днів до терміну: {1}",
+"Day {0} · penalty: −{1} / day":"День {0} · штраф: −{1} / день"
 };
 })(typeof window!=='undefined'?window:globalThis);

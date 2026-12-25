@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Entladen fertig. Geld gibt es für den abgeschickten Zug.",
 "Start the train – sell {0} ({1})":"Zug starten – verkaufen {0} ({1})",
 "Start the train – haul away {0}":"Zug starten – abtransportieren {0}",
-"Stock value today":"Lagerwert heute"
+"Stock value today":"Lagerwert heute",
+"Day {0} · {1} days to the deadline":"Tag {0} · {1} Tage bis zum Termin",
+"Day {0} · penalty: −{1} / day":"Tag {0} · Vertragsstrafe: −{1} / Tag"
 };
 })(typeof window!=='undefined'?window:globalThis);

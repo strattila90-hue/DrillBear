@@ -2481,6 +2481,8 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peniaze dostaneš za odoslaný vlak.",
 "Start the train – sell {0} ({1})":"Spustiť vlak – predaj {0} ({1})",
 "Start the train – haul away {0}":"Spustiť vlak – odvoz {0}",
-"Stock value today":"Dnešná hodnota zásob"
+"Stock value today":"Dnešná hodnota zásob",
+"Day {0} · {1} days to the deadline":"{0}. deň · do termínu zostáva dní: {1}",
+"Day {0} · penalty: −{1} / day":"{0}. deň · penále: −{1} / deň"
 };
 })(typeof window!=='undefined'?window:globalThis);

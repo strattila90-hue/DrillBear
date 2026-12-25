@@ -1,0 +1,22 @@
+'use strict';
+/* v7.59: határidő és kötbér (data/contract.js, core/game/contract.js, js/contract.js) – egyetlen sor a Depóban. */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const DAY=86400e3,mk=(o={})=>{const g=boot(Object.assign({pace:1},o.boot)),S=g.T.S,C=g.sb.CTR;S.depth=0;S.x=0;S.st='idle';S.cash=o.cash==null?1e12:o.cash;C.tick(g.now());return{g,S,C,F:g.sb.CTRC,D:g.sb.CTRDATA}};
+// n nap telik el, naponta kétszer ránézve; naponta v bevétel
+const days=(q,n,v=0)=>{for(let i=0;i<n;i++){if(v){q.S.cash+=v;q.C.add(v)}for(let k=0;k<2;k++){q.g.advance(DAY/2);q.C.tick(q.g.now())}}};
+group('Z182) v7.59: határidő és kötbér');
+t('CTRC: kihagyás legfeljebb 48 óra, visszaállított óra 0; kötbér 20%-tól naponta +5, legfeljebb 60%; 0, NaN, végtelen véges',()=>{const{F,D}=mk();
+ eq(F.adv(1000,61000),60);eq(F.adv(1000,1000+30*DAY),D.AWAY_S);eq(F.adv(5000,1000),0);eq(F.adv(0,1e12),0);eq(F.adv(NaN,1),0);eq(F.adv(1,NaN),0);
+ eq(F.rate(0),0);eq(F.rate(-5),0);eq(F.rate(NaN),0);near(F.rate(1),.2,1e-9);near(F.rate(2),.25,1e-9);near(F.rate(9),.6,1e-9);near(F.rate(1e9),.6,1e-9);
+ eq(F.avg([7,0,0,0,0,0,0],1),7);eq(F.avg([7,0,0,0,0,0,0],100),1);eq(F.avg([NaN,Infinity,-5,0,0,0,0],7),0);eq(F.avg(null,3),0);
+ eq(F.charge(1,1000,1e6,0),200);eq(F.charge(1,1000,100,50),50);eq(F.charge(1,1000,10,50),0);eq(F.charge(1,0,1e6,0),0);eq(F.charge(5,NaN,NaN,NaN),0);eq(F.left(0,30),30);eq(F.left(29.5*86400,30),1);eq(F.left(99*86400,30),0)});
+t('új és régi mentés az 1. napon, teljes határidővel indul; sérült adat javul; mentés és betöltés megőrzi',()=>{const q=mk();delete q.S.pc;q.C.tick(q.g.now());eq(q.S.pc.d,0);eq(q.S.pc.dl,q.D.DEADLINE_D);for(const v of[5,'x',[],{t:NaN},{t:1,last:1,dl:0,d:0,inc:[]},{t:-1,last:1,dl:3,d:0,inc:[0,0,0,0,0,0,0]}]){q.S.pc=v;const s=q.C.st();eq([s.t,s.d,s.dl],[0,0,q.D.DEADLINE_D])}
+ days(q,3,500);q.g.T.save();const h=boot({pace:1,store:q.g.store,now:q.g.now()+5e3});eq(h.T.S.pc.d,3);eq(h.T.S.pc.inc[2],500)});
+t('a határidőig nincs levonás; utána a napi bevétel 20%-a, naponta több; egy nap csak egyszer',()=>{const q=mk(),n=q.D.DEADLINE_D,v=1e6;q.S.cash=1e13;const c0=q.S.cash;days(q,n,v);near(q.S.cash,c0+n*v,1);days(q,1,v);near(q.S.cash,c0+(n+1)*v-.2*v,1);for(let i=0;i<50;i++)q.C.tick(q.g.now());near(q.S.cash,c0+(n+1)*v-.2*v,1);days(q,1,v);near(q.S.cash,c0+(n+2)*v-.45*v,1)});
+t('hosszú kihagyás után legfeljebb két nap számít',()=>{const q=mk(),n=q.D.DEADLINE_D;days(q,n,1e6);const d=q.S.pc.d;q.g.advance(60*DAY);q.C.tick(q.g.now());eq(q.S.pc.d,d+2)});
+t('teli tank és teljes javítás ára mindig megmarad; üres kasszánál nincs mínusz; bevétel nélkül nincs kötbér',()=>{const q=mk(),n=q.D.DEADLINE_D,f=q.C.floor();ok(f>0&&Number.isFinite(f));days(q,n,1e12);q.S.cash=f+10;days(q,2);near(q.S.cash,f,1e-3);q.S.cash=5;days(q,2);eq(q.S.cash,5);const r=mk();days(r,n+8);eq(r.S.cash,1e12)});
+t('Sandboxban és a Föld közepe után nincs sor és levonás',()=>{for(const k of['sbx','won']){const q=mk();days(q,q.D.DEADLINE_D+1,1e6);q.S[k]=1;const c=q.S.cash;for(let i=0;i<5;i++){q.g.advance(DAY);q.C.tick(q.g.now())}eq(q.S.cash,c);eq(q.C.row(),'')}});
+t('csak a Depóban, egyetlen sor; az eladás bevétele a naphoz kerül',()=>{const q=mk(),D=q.g.sb.DEP;eq((D.html().match(/id="dpDl"/g)||[]).length,1);ok(!/dpDl|határidő/.test(q.g.sb.CDK.dock()));q.S.dp={Homok:2000};q.S.dq={};const c=q.S.cash;D.ship();ok(q.S.cash>c);near(q.S.pc.inc[0],q.S.cash-c,.01);
+ days(q,q.D.DEADLINE_D+1,1e6);ok(/kötbér: −/.test(q.C.row())&&/late/.test(q.C.row()))});
+t('a sor minden nyelven lefordul, a számok benne maradnak',()=>{for(const l of['en','de','sk','cs','uk','ar','zh','ja','hi']){const q=mk({boot:{store:{du_lang:l}}}),tr=s=>q.g.sb.I18N.tr(s.replace(/<[^>]*>/g,''));const a=tr(q.C.row());ok(!/határidő|nap /.test(a)&&a.includes('1')&&a.includes(String(q.D.DEADLINE_D)),l+': '+a);if(l!=='en')ok(!/deadline/.test(a),l+': '+a)}});
+};

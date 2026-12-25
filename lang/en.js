@@ -1786,5 +1786,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.":"{i:crane} Unloading done. You are paid for the train you send off.",
 "{i:loco} Vonat indítása – eladás {0} ({1})":"{i:loco} Start the train – sell {0} ({1})",
 "{i:loco} Vonat indítása – elszállítás {0}":"{i:loco} Start the train – haul away {0}",
-"A készlet értéke ma":"Stock value today"
+"A készlet értéke ma":"Stock value today",
+"{0}. nap · {1} nap a határidőig":"Day {0} · {1} days to the deadline",
+"{0}. nap · kötbér: −{1} / nap":"Day {0} · penalty: −{1} / day"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

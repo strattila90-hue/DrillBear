@@ -96,7 +96,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(!base())return toast('A vonatot a bázison lehet megrakni.');if(DEP.trainAway())return toast('A vonat úton van.');
   const p=DEP.plan();if(!p.out.length)return toast('Nincs mit eladni – előbb ürítsd ki a gépet a depóba.');
   for(const e of p.out){if(e.k==='f'){S.dpf[e.n]-=e.take;if(S.dpf[e.n]<=0)delete S.dpf[e.n]}else{S.dp[e.n]-=e.take;if(S.dpp&&S.dpp[e.n]){S.dpp[e.n]-=e.pre||0;if(S.dpp[e.n]<1e-6)delete S.dpp[e.n]}if(S.dp[e.n]<1e-6){delete S.dp[e.n];delete S.dq[e.n];if(S.dpp)delete S.dpp[e.n]}}}
-  S.cash+=p.cash;if(p.cash>0)DEP.flash=1;S.tw={t0:now(),t1:now()+val('m')*1e3,kg:p.kg,cash:p.cash};
+  S.cash+=p.cash;if(W.CTR)CTR.add(p.cash);if(p.cash>0)DEP.flash=1;S.tw={t0:now(),t1:now()+val('m')*1e3,kg:p.kg,cash:p.cash};
   msg('{i:loco} A vonat elindult ('+fk(p.kg)+')'+(p.cash>0?' – kifizetve: '+ft(p.cash):' – az árát már a kirakodáskor megkaptad'));toast(p.cash>0?'{i:loco} Eladva: '+ft(p.cash):'{i:loco} Elszállítva: '+fk(p.kg));if(W.beep){beep(180,.5,.18,'sawtooth');setTimeout(()=>beep(240,.4,.14,'sawtooth'),280)}
   DEP.refresh()},
  // ---------- épületek ----------
@@ -136,7 +136,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  html(){
   DEP.age();const b=base(),sk=DEP.stock(),cs=val('s'),away=DEP.trainAway(),w=S.tw,left=away?Math.max(0,Math.ceil((w.t1-now())/1e3)):0,ic=n=>W.ICN?ICN(n):'';
   return`<div class="dpW">${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<div class="dpSc"><canvas id="dpc" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas>`
-   +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${DEP.bar()}</div>`},
+   +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${W.CTR?CTR.row():''}${DEP.bar()}</div>`},
  // állapotsor: hol tart a folyamat
  flow(b,sk,cs,away,left){const g=sum(S.cg)+0,pct=Math.round(sk/cs*100);return`<div class="dpFlow"><span>{i:box} gép <b>${fk(g)}</b></span><span>{i:arr}</span><span>{i:crane} depó <b>${fk(sk)}</b> <i class="mu">${pct}%</i></span><span>{i:arr}</span><span>{i:loco} ${away?'úton <b>'+left+' mp</b>':'otthon'}</span></div>`},
  // ---------- rajz: a depó nézet vászna ----------
