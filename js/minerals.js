@@ -62,10 +62,12 @@ const KN={D,
  // melyik rétegben fordul elő
  layers(n){return LY.filter(l=>l[5].some(x=>x[0]===n)).map(l=>l[0])},
  mohs(s){const m=String(s).match(/[\d,]+/);return m?parseFloat(m[0].replace(',','.')):0},
+ /* a tizedesjel a választott nyelvé: előbb a fordítás (a szótár a magyar alakot ismeri), aztán a jel */
+ dec(s){return W.I18N&&I18N.dc==='.'?I18N.tr(String(s)).replace(/(\d),(\d)/g,'$1.$2'):s},
  known(){const s=new Set();for(const l of LY)if(S.max>=l[1])for(const x of l[5])s.add(x[0]);return s},
  html(){const k=KN.known(),names=[...k];let h=`<h3>Ásványtár (${names.length}/${[...new Set(LY.flatMap(l=>l[5].map(x=>x[0])))].length})</h3><div class="mu" style="margin-bottom:6px">Szabványos referenciaértékek. A kristályrendszer és a sűrűség a tiszta ásványra vonatkozik; a kőzetek és keverékek jelölve.</div>`;
   for(const l of LY){if(S.max<l[1])continue;for(const x of l[5]){const d=D[x[0]];if(!d)continue;const m=KN.mohs(d[1]);
-   h+=`<div class="card" style="border-left:6px solid ${l[4]}">${W.ORB?ORB.icon(x[0],40):''}<b>${x[0]}</b> <span class="mu">${d[0]}</span><br><span class="mu">Keménység (Mohs): <b>${d[1]}</b>${m?` <i style="display:inline-block;vertical-align:middle;width:${Math.round(m*9)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hi))"></i>`:''} · sűrűség: <b>${d[2]}</b> g/cm³ · rendszer: <b>${d[3]}</b><br>${d[4]}<br>Réteg: ${l[0]} · ${x[1]>0?nf(x[1]*(x[1]<1?1000:1),x[1]<1?1:0)+' '+(x[1]<1?'g':'kg')+'/m':'csak ásványzsebben'} · ${ft(x[2])}/kg</span></div>`}}
+   h+=`<div class="card" style="border-left:6px solid ${l[4]}">${W.ORB?ORB.icon(x[0],40):''}<b>${x[0]}</b> <span class="mu">${d[0]}</span><br><span class="mu">Keménység (Mohs): <b>${KN.dec(d[1])}</b>${m?` <i style="display:inline-block;vertical-align:middle;width:${Math.round(m*9)}px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hi))"></i>`:''} · sűrűség: <b>${KN.dec(d[2])}</b> g/cm³ · rendszer: <b>${d[3]}</b><br>${d[4]}<br>Réteg: ${l[0]} · ${x[1]>0?nf(x[1]*(x[1]<1?1000:1),x[1]<1?1:0)+' '+(x[1]<1?'g':'kg')+'/m':'csak ásványzsebben'} · ${ft(x[2])}/kg</span></div>`}}
   return h}};
 W.KN=KN;
 })(typeof window!=='undefined'?window:globalThis);

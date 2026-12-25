@@ -57,7 +57,7 @@ const ARMK=()=>{const u=S.u.h|0;return Math.pow(8,ERA('h'))*(u<UPOFF.h?.25+.25*u
 function ERA(k,i){const v=i==null?(typeof S!=='undefined'&&S&&S.u?S.u[k]|0:0):i|0;return Math.max(0,Math.min(UPOLD[k]-1,v-UPOFF[k]))}
 // v5.91: a táblázatok (F, D, H, T, C, HD, HSP, LY, FD) a data/catalog.js-ben, a fizikai állandók SI-ben a data/physics.js-ben.
 const HR=HR_MPA; // kőzet egyirányú nyomószilárdsága (MPa) rétegenként – nézet a PHYSDATA.ROCK_UCS_PA (Pa) táblából
-const U={d:['Meghajtás',D,x=>`${x[1]} MW, hatásfok ${x[2]*100|0}%, ${F[x[3]].n}`],h:['Páncél',H,x=>`${x[1]} °C / ${x[2]} GPa`],t:['Üzemanyagtartály',T,x=>fk(x[1])],c:['Raktér',C,x=>fk(x[1])],f:['Fúrófej',HD,x=>`kőzetszilárdság-határ: ${x[1]} MPa`]};
+const U={d:['Meghajtás',D,x=>`${nf(x[1],3)} MW, hatásfok ${x[2]*100|0}%, ${F[x[3]].n}`],h:['Páncél',H,x=>`${nf(x[1])} °C / ${nf(x[2],3)} GPa`],t:['Üzemanyagtartály',T,x=>fk(x[1])],c:['Raktér',C,x=>fk(x[1])],f:['Fúrófej',HD,x=>`kőzetszilárdság-határ: ${x[1]} MPa`]};
 if(window.GN)U.g=['Áramfejlesztő',GN,x=>`${x[1]} kW · ${F[x[3]].n} · tank ${fk(x[4])}`];
 if(window.BL)U.b=['Kazán és gőzrendszer',BL,x=>`${['egyszerű szelep','biztonsági túlnyomás-szelep','nyomásszabályozó'][x[1]]} · ${['szakaszos adagoló','lassú égésű adagoló','folyamatos adagoló'][x[2]]} · javítás ${x[3]} mp${x[4]?' · intelligens vezérlő':''}`];
 const PT=PT_GPA; // kőzetnyomás (GPa) mélység szerint – nézet a PHYSDATA.PRESSURE_PA (Pa) profilból
