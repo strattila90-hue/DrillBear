@@ -106,6 +106,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.63 – új appikon
+
+- **Új ikon a kisfilm alapján:** egy izzó szem, amelynek pupillája a fúrt akna, benne a magmába merülő gép. Az Android- és iPhone-változaton, a weboldalon és az indítóképernyőn is ez látszik; az APK sima frissítéssel hozza, a mentés megmarad.
+
 ## v7.62 – a Föld közepén át a túloldalra
 
 - **A Föld közepe már nem a vége:** eltűnik a súly, a gép az izzó vasmag kövei között lebeg, átfordul, és orral felfelé fúr tovább. A jelenet koppintásra átugorható.

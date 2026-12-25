@@ -34,6 +34,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.63 – new app icon
+
+- **A new icon based on the short film:** a glowing eye whose pupil is the drilled shaft, with the machine diving into the magma inside it. It is used on Android, iPhone, the website and the launch screen; the APK brings it with a normal update and saved games stay.
+
 ## What's new in v7.62 – through the centre to the far side
 
 - **The centre of the Earth is no longer the end:** gravity vanishes, the machine floats among the rocks of the glowing iron core, turns over, and drills on nose-up. Tap to skip the scene.
