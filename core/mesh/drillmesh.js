@@ -6,7 +6,7 @@ const MESH={STR,
  // a kúp sugara y magasságban
  rad(D,y){return Math.max(.25,D.CONE.W*(1-(y-D.CONE.Y)/D.CONE.H))},
  // a csigamenet keresztmetszete: f 0…1 egy menetemelkedésen belül -> a külső sugár hányada (él, letörés, homorú horony)
- prof(f){return f<.12?1:f<.24?1-.3*Math.sin(PI/2*(f-.12)/.12):f<.8?.7-.12*Math.pow(Math.max(0,Math.sin(PI*(f-.24)/.56)),.8):.7+.3*(1-Math.cos(PI/2*(f-.8)/.2))},
+ prof(f){return f<.1?1:f<.3?1-.085*(1-Math.cos(PI*(f-.1)/.2)):f<.74?.83-.02*Math.sin(PI*(f-.3)/.44):1-.085*(1+Math.cos(PI*(f-.74)/.26))},
  // a menet magassága a fordulat szögéből: lefelé egyre sűrűbb
  lead(D,p){const M=D.GL,t=p/(M.TURNS*T2);return M.Y0+(M.Y1-M.Y0)*(1.32*t-.32*t*t)},
  build(D){const M=D.GL,F=M.FLIGHTS,PH=M.TURNS*T2,V=[],I=[];let n=0;
@@ -20,7 +20,7 @@ const MESH={STR,
   const lathe=(P,m,rot,seg)=>{for(let k=0;k<P.length-1;k++){const a=P[k],b=P[k+1];grid(seg,1,(u,v)=>{const t=-u*T2,r=a[0]+(b[0]-a[0])*v;return[Math.cos(t)*r,a[1]+(b[1]-a[1])*v,Math.sin(t)*r]},m,rot,1)}};
   const disc=(r,y,h,b)=>[[0,y],[r-b,y],[r,y+b],[r,y+h-b],[r-b,y+h],[0,y+h]];
   // --- csigamenet: [f0, f1, anyag, osztás] ---
-  for(let k=0;k<F;k++)for(const s of[[0,.02,1,1],[.02,.1,3,1],[.1,.12,1,1],[.12,.24,0,3],[.24,.8,0,8],[.8,1,0,4]])grid(M.SEG,s[3],(u,v)=>{const p=-T2/F+u*(PH+T2/F),f=s[0]+(s[1]-s[0])*v,y=Math.min(M.Y1,Math.max(M.Y0-1,MESH.lead(D,p+T2/F*f))),a=-p+k*T2/F,r=MESH.rad(D,y)*MESH.prof(f)*(s[2]===1?.985:1);return[Math.cos(a)*r,y,Math.sin(a)*r]},s[2],1,
+  for(let k=0;k<F;k++)for(const s of[[0,.02,1,1],[.02,.08,3,1],[.08,.1,1,1],[.1,.3,0,5],[.3,.74,0,5],[.74,1,0,5]])grid(M.SEG,s[3],(u,v)=>{const p=-T2/F+u*(PH+T2/F),f=s[0]+(s[1]-s[0])*v,y=Math.min(M.Y1,Math.max(M.Y0-1,MESH.lead(D,p+T2/F*f))),a=-p+k*T2/F,r=MESH.rad(D,y)*MESH.prof(f);return[Math.cos(a)*r,y,Math.sin(a)*r]},s[2],1,
    s[2]===0?(u,v)=>.28+.72*Math.pow(Math.max(0,(MESH.prof(s[0]+(s[1]-s[0])*v)-.55)/.45),.8):1);
   // --- keményfém lapkák a vágóélben ---
   for(let k=0;k<F;k++)for(let i=0;i<M.TEETH;i++){const p=.35+i*(PH-3.2)/(M.TEETH-.7),y=MESH.lead(D,p+T2/F*.06),r=MESH.rad(D,y),z=Math.max(.8,2.5*Math.pow(r/D.CONE.W,.45)),a=-p+k*T2/F,c=[Math.cos(a),0,Math.sin(a)],t=[c[2],0,-c[0]];
