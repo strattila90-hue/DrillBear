@@ -34,6 +34,8 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
  fare(k){return LIFT.at(k,c=>C.fare(c.fm*PHYSDATA.DESCEND_FUEL_K,C.depth(k),c.f.p*(W.SRF?SRF.disc('fu'):1)))},
  // kibírja-e a páncél a megálló hőjét és nyomását
  safe(k){return LIFT.at(k,c=>{const h=H[S.u.h];return c.Tm<=h[1]&&c.P<=h[2]})},
+ // v7.58: elbírja-e a gép a mostani állapotában (sérülés, horpadás): a terhelés ott a tartáspont alatt marad (js/crush.js)
+ holds(k){if(!W.SHD||!W.WRECK||S.sbx)return true;try{return LIFT.at(k,()=>SHD.load())<WRECK.CR_HOLD}finally{SHD.load()}},
  // ---- a kabin szilárdsága (core/physics/liftshell.js): a legmélyebb megállóra épül; o: LSH.eval eredménye a k. megállónál
  shell(k){const n=Math.max(1,LIFT.n());return LSH.eval(LIFT.at(n,c=>c.P)*UNIT.GPA,LIFT.at(k,c=>c.P)*UNIT.GPA,mass(),D.STEP_M,SH)},
  // a kabin anyagfokozata és a nyomásmérő állása (0..1, logaritmikus); csak a megállók számának változásakor számol
@@ -44,6 +46,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
   return `<div class="lfT">${r(L('Kabin','Cabin'),L(M.hu,M.en))}${r(L('Külső nyomás','Outside pressure'),LIFT.pt(o.p))}${r(L('Falvastagság','Wall thickness'),nf(o.wall*100)+' cm')}${r(L('Kötélterhelés','Rope load'),nf(o.load/1e6,1)+' / '+nf(o.cap/1e6)+' MN')}${r(L('Kötelek','Ropes'),o.n+' × '+nf(LSHDATA.ROPE_D*1e3)+' mm')}${r(L('Biztonsági tartalék','Safety margin'),nf(Math.min(o.sfw,o.sfr),1)+'×')}</div>`},
  // ---- menet
  down(){const k=LIFT.sel();if(!LIFT.safe(k)){toast('{i:warn} '+L('A páncél ezt a mélységet nem bírja – válassz sekélyebb megállót a LIFT tábláján.','The armor cannot take that depth – pick a shallower stop on the LIFT sign.'));return}
+  if(!LIFT.holds(k)){toast('{i:warn} '+L('A sérült gépet ott összeroppantaná a nyomás. Javíttasd meg, vagy válassz sekélyebb megállót.','The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.'));return}
   const p=LIFT.fare(k);if(S.cash<p){toast(L('Nincs elég pénzed.','Not enough money.')+' '+L('A lift ára: ','Lift fare: ')+ft(p));return}
   LIFT.top();if(Math.abs(S.x-LIFT.face()*D.NOSE)>.02){LIFT.pull(0);LIFT.seq.then=k;LIFT.seq.p=p}else LIFT.go(1,k,p)},
  // tankolás indulás előtt, mint a LE gombnál (index.html go)

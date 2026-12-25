@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"दीवार की मोटाई",
 "Rope load":"रस्सी का भार",
 "Ropes":"रस्सियाँ",
-"Safety margin":"सुरक्षा गुणांक",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"वहाँ का दबाव क्षतिग्रस्त मशीन को कुचल देगा। उसकी मरम्मत करो या कम गहरा पड़ाव चुनो।","Safety margin":"सुरक्षा गुणांक",
 "Hardened steel":"कठोरित इस्पात",
 "Nanocrystalline steel":"नैनोक्रिस्टलीय इस्पात",
 "Diamond-fibre alloy":"हीरा-रेशा मिश्रधातु",

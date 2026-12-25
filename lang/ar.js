@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"سماكة الجدار",
 "Rope load":"حمل الحبال",
 "Ropes":"الحبال",
-"Safety margin":"هامش الأمان",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"الضغط هناك سيسحق الآلة المتضررة. أصلحها أو اختر محطة أقل عمقًا.","Safety margin":"هامش الأمان",
 "Hardened steel":"فولاذ مقسّى",
 "Nanocrystalline steel":"فولاذ نانوي البلورات",
 "Diamond-fibre alloy":"سبيكة بألياف الألماس",

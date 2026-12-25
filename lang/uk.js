@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"Товщина стінки",
 "Rope load":"Навантаження тросів",
 "Ropes":"Троси",
-"Safety margin":"Запас міцності",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Тиск на цій глибині розчавить пошкоджену машину. Відремонтуй її або вибери мілкішу зупинку.","Safety margin":"Запас міцності",
 "Hardened steel":"Загартована сталь",
 "Nanocrystalline steel":"Нанокристалічна сталь",
 "Diamond-fibre alloy":"Сплав з алмазними волокнами",

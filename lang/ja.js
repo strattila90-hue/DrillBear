@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"壁の厚さ",
 "Rope load":"ロープ荷重",
 "Ropes":"ロープ",
-"Safety margin":"安全率",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"その深さの圧力では損傷した機械が押しつぶされます。修理するか、浅い停止位置を選んでください。","Safety margin":"安全率",
 "Hardened steel":"焼入れ鋼",
 "Nanocrystalline steel":"ナノ結晶鋼",
 "Diamond-fibre alloy":"ダイヤ繊維合金",

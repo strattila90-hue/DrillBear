@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"Hrúbka steny",
 "Rope load":"Zaťaženie lán",
 "Ropes":"Laná",
-"Safety margin":"Bezpečnostná rezerva",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Tlak v tejto hĺbke by poškodený stroj rozdrvil. Oprav ho alebo zvoľ plytšiu zastávku.","Safety margin":"Bezpečnostná rezerva",
 "Hardened steel":"Zušľachtená oceľ",
 "Nanocrystalline steel":"Nanokryštalická oceľ",
 "Diamond-fibre alloy":"Zliatina s diamantovými vláknami",

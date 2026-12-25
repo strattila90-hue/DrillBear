@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"Wandstärke",
 "Rope load":"Seillast",
 "Ropes":"Seile",
-"Safety margin":"Sicherheitsreserve",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"Der Druck dort unten würde die beschädigte Maschine zerquetschen. Repariere sie oder wähle einen flacheren Halt.","Safety margin":"Sicherheitsreserve",
 "Hardened steel":"Vergüteter Stahl",
 "Nanocrystalline steel":"Nanokristalliner Stahl",
 "Diamond-fibre alloy":"Diamantfaser-Legierung",

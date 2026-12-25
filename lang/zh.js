@@ -2486,7 +2486,7 @@ W.I18N_PACK={
 "Wall thickness":"壁厚",
 "Rope load":"钢缆负载",
 "Ropes":"钢缆",
-"Safety margin":"安全系数",
+"The pressure down there would crush the damaged machine. Repair it or pick a shallower stop.":"那里的压力会压碎受损的机器。请先修理，或选择更浅的停靠站。","Safety margin":"安全系数",
 "Hardened steel":"淬火钢",
 "Nanocrystalline steel":"纳米晶钢",
 "Diamond-fibre alloy":"金刚石纤维合金",
