@@ -3,7 +3,7 @@
 'use strict';
 const F=Object.freeze;
 W.LSHDATA=F({
- R_IN:3.3,LEN:16,          // a kabin belső sugara és hossza (henger, két véglappal)
+ R_IN:3.3,LEN:19.4,          // a kabin belső sugara és hossza (henger, két véglappal)
  WALL_MAX:.5,              // ennél vastagabb fal helyett erősebb anyag jön
  WALL_MIN:.15,
  SF:1.5,                   // a fal méretezési biztonsági tényezője

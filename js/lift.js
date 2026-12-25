@@ -70,6 +70,7 @@ const LIFT={O,seq:null,idle:0,told:0,mag:0,
   LIFT.mag=Math.max(0,LIFT.mag-real);const n=LIFT.n();if(!n)return;const l=LIFT.st();
   if(S.depth<=.01){l.k=0;const c=S.x-LIFT.face()*D.NOSE;/* a felszínen: a talapzaton megállt, fekvő gép */
    if(S.st==='idle'&&Math.abs(c)<=D.PULL+.01&&Math.abs(c)>.02&&!LIFT.busy()){if((LIFT.idle+=real)>=D.WAIT_S){LIFT.idle=0;LIFT.pull(0)}}else LIFT.idle=0;return}
+  if(l.k&&S.x===D.OLD[0]&&S.depth===C.depth(l.k)){LIFT.set(l.k,1);LIFT.room(l.k)}/* v7.56-os mentés: a gép a szélesebb kabin közepére */
   if(l.k){if(Math.abs(S.depth-C.depth(l.k))>D.HALL_H||S.x>D.HALL_W||S.x<-D.HALL_W)l.k=0;return}
   if((S.st==='L'||S.st==='R')&&!(W.NET&&NET.falling)&&!(W.ARC&&ARC.pl)){const k=C.near(S.x,S.depth,n);if(k&&Math.abs(S.x-LIFT.face()*D.NOSE)<=1.5)LIFT.pull(k)}},
  busy(){return !!(W.HYD&&(HYD.seq||HYD.pose>=.5)||W.WIN&&WIN.on()||W.SFP&&SFP.on()||W.NET&&NET.falling||W.DMG&&DMG.busy&&DMG.busy()||W.GRN&&(GRN.act||GRN.piv))},
