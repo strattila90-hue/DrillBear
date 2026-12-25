@@ -30,7 +30,7 @@
 - **Pajzs (v7.65):** `js/shield.js` (`SHD`), stílus `ui/screens/shield.css`; a `render/shieldfx.js` már csak az összeroppanás gépképét adja.
 - **SG-3 (v7.66):** önálló olajkeresés valós idő szerint. Számok `data/sg3.js`, képletek `core/game/sg3.js` (`SG3C`), működés és kártya `js/rig.js` (`RIG`, mentésben `S.rg`), rajz `render/sg3.js` (`SG3R`, a `js/complex2.js` után töltődik be). A torony nem fejleszthető, a gép nem ütközik a szárral. Csak az indulási oldalon áll (`RIG.here()`, a rajzolt szint `RIG.lvl()`), de a túloldalról is tovább fúr és fizet.
 - **Szemes főmenü (v7.68):** a háttér a `js/mm2.js` `build()`-ben áll össze az `assets/menu/` három képéből (`eye` sárkányszem, `rock` lávás kőzet, `ledge` a gombok sziklái); előállításuk `tools/menu_eye.py`. Ha a `data/mmdrill.js` `ROWS`, `GAP`, `EYE` értéke változik, a képeket újra kell gyártani (a `tests/v768.js` jelzi). A fúró és a bányász sötét sziluett (`SIL`, `render/mmsil.js`); a mozdulatok továbbra is a `MMRD.pose()`-ból jönnek.
-- **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
+- **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut). Csak a README képei: `LANGS=hu,en` az első, `README=1` a második elé.
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
   - `npm test` – böngésző nélküli Node-tesztek (`tests/run.js`)
