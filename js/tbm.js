@@ -16,8 +16,8 @@ const TBM={u:1,cu:1,lt:0,
  on(){try{return S.set.tbm!==0&&!!(W.VART&&VART.ok3())}catch(e){return false}},
  // kinyitottság (0 = behúzva / fúrás, 1 = a felszínen minden kinyitva) – simítva
  upd(o){try{if(o.lw&&W.ZM){const a=o.lw(-6.8,0);ZM.mcx=a[0]}}catch(e){}const ts=o.ts||0,dt=TBM.lt?cl((ts-TBM.lt)/1000,0,.1):.016;TBM.lt=ts;
-  let tg=1;try{if(o.menu)tg=0;else if((o.dep||0)>.5||S.mode==='drill'||(W.HYD&&(HYD.on()||HYD.pose>=.5&&S.depth>.02))||(W.SFP&&SFP.on())||(W.WIN&&WIN.on())/* v7.32: kiérkezéskor és csörlőzéskor is behúzva, amíg le nem fekszik */)tg=0}catch(e){}
-  const u0=TBM.u;TBM.u+=(tg-TBM.u)*Math.min(1,dt*1.6);if(Math.abs(tg-TBM.u)<.002)TBM.u=tg;
+  let tg=1;try{if(o.menu)tg=0;else if((o.dep||0)>.5||S.mode==='drill'||(W.HYD&&(HYD.on()||HYD.pose>=.5&&S.depth>.02))||(W.SFP&&SFP.on())||(W.WIN&&WIN.on())||(W.LIFT&&LIFT.bay())/* v7.32: kiérkezéskor és csörlőzéskor is behúzva, amíg le nem fekszik */)tg=0}catch(e){}
+  const u0=TBM.u;TBM.u+=(tg-TBM.u)*Math.min(1,dt*(W.LIFT&&LIFT.bay()?5:1.6));if(Math.abs(tg-TBM.u)<.002)TBM.u=tg;
   if(o.main){const e=TBM.u*TBM.u*(3-2*TBM.u);TBM.L=e*TBM.LIFT;TBM.snd(tg,u0,TBM.u)}return TBM.u},
  // a felszínen a futómű hidraulikusan kiereszkedik: a test ennyivel (m) emelkedik a lánctalp fölé
  LIFT:1.6,L:0,tg0:-1,mv:0,LX:[-9.7,-6.5,-3.3],/* tartalék, ha nincs data/gfxmach.js */

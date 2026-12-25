@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 荷下ろし完了。お金は列車を送り出したときに入ります。",
 "Start the train – sell {0} ({1})":"列車を出す – 売却 {0} ({1})",
 "Start the train – haul away {0}":"列車を出す – 搬出 {0}",
+"Cabin":"キャビン",
+"Outside pressure":"外部圧力",
+"Wall thickness":"壁の厚さ",
+"Rope load":"ロープ荷重",
+"Ropes":"ロープ",
+"Safety margin":"安全率",
+"Hardened steel":"焼入れ鋼",
+"Nanocrystalline steel":"ナノ結晶鋼",
+"Diamond-fibre alloy":"ダイヤ繊維合金",
+"Core alloy":"コア合金",
 "Stock value today":"本日の在庫価値"
 };
 })(typeof window!=='undefined'?window:globalThis);

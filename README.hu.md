@@ -106,6 +106,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.58 – nyomásálló LIFT
+- **Zárt nyomáskabin:** vastag, bordázott, szegecselt harang ereszkedik a gépre, vastag kerek ablakokkal, elöl forgó reteszes zsilipkapu zárja. Érkezéskor gőz tör elő.
+- **Valósághű szerkezet:** több párhuzamos kötél, vezetőgörgők, fékpofák, csavarozott acélgyűrűs akna csövekkel és létrával, a lenti állomáson rugós ütközők és nyomásmérők.
+- **Négy kabinfokozat mélység szerint.** A lift kártyája mutatja a külső nyomást, a falvastagságot, a kötélterhelést és a biztonsági tartalékot. Az ár, a menetidő és a kezelés nem változott.
+- **A felső sáv jelzőlámpája** keskeny telefonon sem vágódik le.
+
 ## v7.56 – a LIFT
 - **Az indítóállásból LIFT lett:** megemelt emelvény hatalmas daruszerkezettel. Hajts be, a mágnesek a helyére húzzák a gépet, és két-három másodperc múlva lent vagy. Felfelé is visz.
 - **Állandó épület:** 2 km-es szakaszokban bővíthető, addig a mélységig, ahol már jártál. Egy menet lefelé negyedannyiba kerül, mint az üzemanyag ugyanoda; felfelé ingyenes.

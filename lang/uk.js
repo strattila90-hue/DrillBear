@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Розвантаження завершено. Гроші ти отримаєш за відправлений поїзд.",
 "Start the train – sell {0} ({1})":"Запустити потяг – продаж {0} ({1})",
 "Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
+"Cabin":"Кабіна",
+"Outside pressure":"Зовнішній тиск",
+"Wall thickness":"Товщина стінки",
+"Rope load":"Навантаження тросів",
+"Ropes":"Троси",
+"Safety margin":"Запас міцності",
+"Hardened steel":"Загартована сталь",
+"Nanocrystalline steel":"Нанокристалічна сталь",
+"Diamond-fibre alloy":"Сплав з алмазними волокнами",
+"Core alloy":"Ядровий сплав",
 "Stock value today":"Вартість запасів сьогодні"
 };
 })(typeof window!=='undefined'?window:globalThis);

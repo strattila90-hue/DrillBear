@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} उतराई पूरी। पैसा भेजी गई ट्रेन के लिए मिलता है।",
 "Start the train – sell {0} ({1})":"ट्रेन चलाएँ – बेचें {0} ({1})",
 "Start the train – haul away {0}":"ट्रेन चलाएँ – ढुलाई {0}",
+"Cabin":"केबिन",
+"Outside pressure":"बाहरी दबाव",
+"Wall thickness":"दीवार की मोटाई",
+"Rope load":"रस्सी का भार",
+"Ropes":"रस्सियाँ",
+"Safety margin":"सुरक्षा गुणांक",
+"Hardened steel":"कठोरित इस्पात",
+"Nanocrystalline steel":"नैनोक्रिस्टलीय इस्पात",
+"Diamond-fibre alloy":"हीरा-रेशा मिश्रधातु",
+"Core alloy":"कोर मिश्रधातु",
 "Stock value today":"आज स्टॉक का मूल्य"
 };
 })(typeof window!=='undefined'?window:globalThis);

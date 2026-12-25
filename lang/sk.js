@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Vykládka hotová. Peniaze dostaneš za odoslaný vlak.",
 "Start the train – sell {0} ({1})":"Spustiť vlak – predaj {0} ({1})",
 "Start the train – haul away {0}":"Spustiť vlak – odvoz {0}",
+"Cabin":"Kabína",
+"Outside pressure":"Vonkajší tlak",
+"Wall thickness":"Hrúbka steny",
+"Rope load":"Zaťaženie lán",
+"Ropes":"Laná",
+"Safety margin":"Bezpečnostná rezerva",
+"Hardened steel":"Zušľachtená oceľ",
+"Nanocrystalline steel":"Nanokryštalická oceľ",
+"Diamond-fibre alloy":"Zliatina s diamantovými vláknami",
+"Core alloy":"Jadrová zliatina",
 "Stock value today":"Dnešná hodnota zásob"
 };
 })(typeof window!=='undefined'?window:globalThis);

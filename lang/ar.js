@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} اكتمل التفريغ. تحصل على المال مقابل القطار الذي ترسله.",
 "Start the train – sell {0} ({1})":"أطلق القطار – بيع {0} ({1})",
 "Start the train – haul away {0}":"أطلق القطار – نقل {0}",
+"Cabin":"المقصورة",
+"Outside pressure":"الضغط الخارجي",
+"Wall thickness":"سماكة الجدار",
+"Rope load":"حمل الحبال",
+"Ropes":"الحبال",
+"Safety margin":"هامش الأمان",
+"Hardened steel":"فولاذ مقسّى",
+"Nanocrystalline steel":"فولاذ نانوي البلورات",
+"Diamond-fibre alloy":"سبيكة بألياف الألماس",
+"Core alloy":"سبيكة النواة",
 "Stock value today":"قيمة المخزون اليوم"
 };
 })(typeof window!=='undefined'?window:globalThis);

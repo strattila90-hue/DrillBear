@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} Entladen fertig. Geld gibt es für den abgeschickten Zug.",
 "Start the train – sell {0} ({1})":"Zug starten – verkaufen {0} ({1})",
 "Start the train – haul away {0}":"Zug starten – abtransportieren {0}",
+"Cabin":"Kabine",
+"Outside pressure":"Außendruck",
+"Wall thickness":"Wandstärke",
+"Rope load":"Seillast",
+"Ropes":"Seile",
+"Safety margin":"Sicherheitsreserve",
+"Hardened steel":"Vergüteter Stahl",
+"Nanocrystalline steel":"Nanokristalliner Stahl",
+"Diamond-fibre alloy":"Diamantfaser-Legierung",
+"Core alloy":"Kernlegierung",
 "Stock value today":"Lagerwert heute"
 };
 })(typeof window!=='undefined'?window:globalThis);

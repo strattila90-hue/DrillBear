@@ -2481,6 +2481,16 @@ W.I18N_PACK={
 "{i:crane} Unloading done. You are paid for the train you send off.":"{i:crane} 卸货完成。发出火车后才能收到钱。",
 "Start the train – sell {0} ({1})":"发车 – 出售 {0} ({1})",
 "Start the train – haul away {0}":"发车 – 运走 {0}",
+"Cabin":"舱体",
+"Outside pressure":"外部压力",
+"Wall thickness":"壁厚",
+"Rope load":"钢缆负载",
+"Ropes":"钢缆",
+"Safety margin":"安全系数",
+"Hardened steel":"淬火钢",
+"Nanocrystalline steel":"纳米晶钢",
+"Diamond-fibre alloy":"金刚石纤维合金",
+"Core alloy":"地核合金",
 "Stock value today":"今日库存价值"
 };
 })(typeof window!=='undefined'?window:globalThis);
