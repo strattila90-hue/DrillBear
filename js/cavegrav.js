@@ -40,7 +40,7 @@ const CAVG={cur:null,cid:0,ct:'',lx:NaN,ld:NaN,lt:0,t:0,fall:0,sink:0,told:0,acc
  // a csörlő tartja: HAZA, vagy a saját útján visszafelé felfelé
  held(){if(typeof S==='undefined')return true;if(S.st==='H'||S.bkh)return true;const tp=S.tr&&S.tr.length?S.tr[S.tr.length-1]:null;return S.st==='U'&&!!tp&&tp[0]==='D'},
  // legyen-e szabadesés (a NET.physics nem-zuhanó ágából)
- should(){if(typeof S==='undefined'||!(S.depth>3)||CAVG.held())return false;const g=CAVG.gapAt(S.x,S.depth);return g===g&&g-P().CAVE_FLOOR_EPS_M>P().CAVE_FALL_MIN_M},
+ should(){if(typeof S==='undefined'||!(S.depth>3)||W.DEMO&&DEMO.at(S.depth)||CAVG.held())return false;const g=CAVG.gapAt(S.x,S.depth);return g===g&&g-P().CAVE_FLOOR_EPS_M>P().CAVE_FALL_MIN_M},
  // kis rés: a fenékre ereszkedik / felkapaszkodik (a visszaút-verembe is beírja); felfelé (nem a saját útján) nem halad
  settle(dt){if(typeof S==='undefined'||!(S.depth>3)||!W.NET){CAVG.acc=0;return false}
   if(CAVG.held()){CAVG.flush();return false}
@@ -48,7 +48,7 @@ const CAVG={cur:null,cid:0,ct:'',lx:NaN,ld:NaN,lt:0,t:0,fall:0,sink:0,told:0,acc
      lyukból 4 m/s-mal visszahúzná, a NET.physics D-ben a saját lyukába ejtené, és ez képkockánként ismétlődne (esés-hurok, álló forduló, apró járatdarabok) */
   if(S.st==='D'||(W.ARC&&ARC.pl&&S.st!=='U')){CAVG.flush();return false}const g=CAVG.gapAt(S.x,S.depth);if(g!==g){CAVG.flush();return false}
   if(S.st==='U'){S.st='idle';S.mode='';const n=Date.now();if(n-CAVG.told>3000){CAVG.told=n;try{toast('{i:cave} A barlangban a gravitáció lehúz – felfelé csak a saját utadon ({i:home} HAZA) juthatsz.')}catch(e){}}}
-  const e=g-P().CAVE_FLOOR_EPS_M;if(Math.abs(e)<.005)return false;const st=P().CAVE_SNAP_V_MS*dt,dd=e>0?Math.min(e,st):Math.max(e,-st);
+  const e=g-P().CAVE_FLOOR_EPS_M;if(Math.abs(e)<.005||e>0&&W.DEMO&&DEMO.at(S.depth))return false;const st=P().CAVE_SNAP_V_MS*dt,dd=e>0?Math.min(e,st):Math.max(e,-st);
   S.depth+=dd;CAVG.note(dd);if(S.depth>S.max)S.max=S.depth;return true},
  // vízszintes haladás a fenéken: szabad út a járható szélig (index.html step: fa)
  ahead(x,d,dx,dd){if(dd!==0||!(d>3))return 0;const c=CAVG.look(x,d);if(!c)return 0;const g=F().gap(c,x,d,.3);if(!(g===g&&g<P().CAVE_FALL_MIN_M+P().CAVE_FLOOR_EPS_M))return 0;

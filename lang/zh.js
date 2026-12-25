@@ -2548,6 +2548,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"钻杆库存",
 "It drills by itself while it has pipe, even after the game is closed.":"只要有钻杆就会自动钻探，关闭游戏后也会继续。",
 "There is enough pipe for even the deepest oil.":"钻杆足够到达最深的石油。",
-"SG-3 drilling speed +25%":"SG-3 钻探速度 +25%"
+"SG-3 drilling speed +25%":"SG-3 钻探速度 +25%",
+"This save is from the full game; the demo cannot load it.":"此存档来自完整版，试玩版无法载入。",
+"Sandbox is available in the full game.":"沙盒模式仅在完整版中提供。",
+"The demo ends here":"试玩到此结束",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"在你下方是花岗岩、岩浆、地幔和地核。在完整版中，你可以一直钻到地心。",
+"You can take your save to the full game: export it here, import it there.":"你可以把存档带到完整版：在这里导出，在那里导入。",
+"Full game":"完整版",
+"Keep playing here":"继续在这里玩",
+"DEMO · Get the full game":"试玩版 · 获取完整版"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -849,7 +849,7 @@ require('./v753')({group,t,eq,near,ok,boot});
 require('./v753b')({group,t,eq,near,ok,boot});
 require('./v756')({group,t,eq,near,ok,boot});require('./v758')({group,t,eq,near,ok,boot});require('./v760')({group,t,eq,near,ok,boot});
 require('./v757')({group,t,eq,near,ok,boot});
-require('./v762cert')({group,t,eq,near,ok,boot});require('./v764')({group,t,eq,near,ok,boot});require('./v765')({group,t,eq,near,ok,boot});require('./v766')({group,t,eq,near,ok,boot});
+require('./v762cert')({group,t,eq,near,ok,boot});require('./v764')({group,t,eq,near,ok,boot});require('./v765')({group,t,eq,near,ok,boot});require('./v766')({group,t,eq,near,ok,boot});require('./demo')({group,t,eq,near,ok,boot});
 require('./v762')({group,t,eq,near,ok,boot});
 require('./v759')({group,t,eq,near,ok,boot});
 require('./v755')({group,t,eq,near,ok,boot});

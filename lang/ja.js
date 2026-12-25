@@ -2548,6 +2548,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"ドリルパイプの在庫",
 "It drills by itself while it has pipe, even after the game is closed.":"パイプがある限り、ゲームを閉じても自動で掘り続けます。",
 "There is enough pipe for even the deepest oil.":"最も深い石油まで届くパイプがあります。",
-"SG-3 drilling speed +25%":"SG-3の掘削速度 +25%"
+"SG-3 drilling speed +25%":"SG-3の掘削速度 +25%",
+"This save is from the full game; the demo cannot load it.":"このセーブは製品版のものです。体験版では読み込めません。",
+"Sandbox is available in the full game.":"サンドボックスは製品版で遊べます。",
+"The demo ends here":"体験版はここまで",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"この下には花崗岩、マグマ、マントル、そして地球の核が待っています。製品版では中心まで掘り進めます。",
+"You can take your save to the full game: export it here, import it there.":"セーブは製品版に引き継げます。ここで書き出し、製品版で読み込んでください。",
+"Full game":"製品版",
+"Keep playing here":"ここで遊び続ける",
+"DEMO · Get the full game":"体験版 · 製品版を入手"
 };
 })(typeof window!=='undefined'?window:globalThis);

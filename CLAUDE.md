@@ -29,6 +29,7 @@
 - **Vissza gomb (v7.64):** `js/backnav.js` (`NAT.back()`, natív: `NAT.sysBack()` a `MainActivity`-ből). Új ablakot, kártyát vegyél fel a `STEP` listába. Füst, gőz, porfelhő rajza: `render/smoke.js` (`SMK`), mélyben a járatra vágva.
 - **Pajzs (v7.65):** `js/shield.js` (`SHD`), stílus `ui/screens/shield.css`; a `render/shieldfx.js` már csak az összeroppanás gépképét adja.
 - **SG-3 (v7.66):** önálló olajkeresés valós idő szerint. Számok `data/sg3.js`, képletek `core/game/sg3.js` (`SG3C`), működés és kártya `js/rig.js` (`RIG`, mentésben `S.rg`), rajz `render/sg3.js` (`SG3R`, a `js/complex2.js` után töltődik be). A torony nem fejleszthető, a gép nem ütközik a szárral.
+- **Próbaverzió (v7.67):** `js/demo.js` (`DEMO`), számok és az élesítés kapcsolója `data/demo.js` (`LIVE`, `URL`), szabályok `core/game/demo.js`, kártya `ui/screens/demo.js`. A letölthető csomag `FULLBUILD=1`, a próbacsomag `DEMOBUILD=1`; tesztben `boot({demo:1})`. Terv: `docs/TERV_demo.md`. A `LIVE`-ot csak a tulajdonos kérésére állítsd igazra.
 - **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés

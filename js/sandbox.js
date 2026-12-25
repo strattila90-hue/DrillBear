@@ -15,7 +15,7 @@ const SBX={
  fresh(){const n=init();n.sbx=1;/* v7.25.2: a mentés-verzió is beíródik – nélküle betöltéskor minden régi migráció lefutott (v5.88: a gép 1. szintre esett, „Új, 10 szintes fejlesztési ágak!” sáv) */try{n.v=W.Save?Save.VER:n.v}catch(e){}try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
   try{n.fuel=T[n.u.t][1]}catch(e){n.fuel=1e6}n.kz={p:.8,f:.8,lk:0,au:1};return n},
  // belépés és kilépés: a mentéshelyek közös, ellenőrzött váltásával (js/slots.js)
- enter(){if(!SBX.on())SLOTS.go('x')},
+ enter(){if(W.DEMO&&DEMO.on)return DEMO.locked();if(!SBX.on())SLOTS.go('x')},
  exit(){if(SBX.on())SLOTS.go(SLOTS.last())},
  reset(){if(!SBX.on())return;const n=SBX.fresh();try{n.set=JSON.parse(JSON.stringify(S.set))}catch(e){}W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(n));try{location.reload()}catch(e){}},
  // minden szimulációs lépésben: korlátlan erőforrások

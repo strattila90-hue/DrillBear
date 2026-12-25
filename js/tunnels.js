@@ -70,7 +70,8 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
    if(I.last){p=rch(I.last,cx,cd,dx,dd,PD);if(p>best)best=p}
    if(best<=1e-9)break;total+=best;cx+=dx*best;cd+=dd*best}
   return total},
- floor(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c)return NET.shaft(x,c)?Math.max(t,c+NET.reach(x,c,0,1)):c}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt akna); v7.49 J2: a széléhez csatlakozó vízszintes járat alsó fele (HW) nem a barlang padlója – eddig 2,2 m-rel a fenék alatt ért földet */return t},
+ floor(x,d){const f=NET.bottom(x,d);return W.DEMO?DEMO.floor(f):f},/* a próbaverzióban a mélységhatárnál nincs lejjebb */
+ bottom(x,d){const t=d+NET.reach(x,d,0,1);if(W.CAVG){const c=CAVG.floorAt(x,d);if(c===c)return NET.shaft(x,c)?Math.max(t,c+NET.reach(x,c,0,1)):c}/* v7.13 C: a barlang feneke (és az onnan lefelé fúrt akna); v7.49 J2: a széléhez csatlakozó vízszintes járat alsó fele (HW) nem a barlang padlója – eddig 2,2 m-rel a fenék alatt ért földet */return t},
  // v7.49 J2: van-e az (x, d) pontból lefelé induló, HW-nél hosszabb függőleges akna
  shaft(x,d){NET.ensure();const I=NET.idx,a=NET.cell(x,d);if(a)for(let i=0;i<a.length;i++)if(shf(a[i],x,d))return true;for(let i=0;i<I.long.length;i++)if(shf(I.long[i],x,d))return true;return I.last?shf(I.last,x,d):false},
  openBelow(x,d){return NET.free(x,d+.05)},

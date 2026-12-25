@@ -2548,6 +2548,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"Bohrgestänge auf Lager",
 "It drills by itself while it has pipe, even after the game is closed.":"Bohrt von selbst, solange Gestänge da ist, auch bei geschlossenem Spiel.",
 "There is enough pipe for even the deepest oil.":"Das Gestänge reicht selbst bis zum tiefsten Öl.",
-"SG-3 drilling speed +25%":"SG-3-Bohrtempo +25%"
+"SG-3 drilling speed +25%":"SG-3-Bohrtempo +25%",
+"This save is from the full game; the demo cannot load it.":"Dieser Spielstand stammt aus dem Vollspiel, die Demo kann ihn nicht laden.",
+"Sandbox is available in the full game.":"Sandbox gibt es im Vollspiel.",
+"The demo ends here":"Hier endet die Demo",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"Unter dir liegen Granit, Magma, der Erdmantel und der Erdkern. Im Vollspiel bohrst du bis zum Mittelpunkt.",
+"You can take your save to the full game: export it here, import it there.":"Du kannst deinen Spielstand ins Vollspiel mitnehmen: hier exportieren, dort importieren.",
+"Full game":"Vollspiel",
+"Keep playing here":"Hier weiterspielen",
+"DEMO · Get the full game":"DEMO · Zum Vollspiel"
 };
 })(typeof window!=='undefined'?window:globalThis);

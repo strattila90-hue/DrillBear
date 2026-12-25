@@ -2548,6 +2548,14 @@ W.I18N_PACK={
 "Drill pipe in stock":"Бурильні труби на складі",
 "It drills by itself while it has pipe, even after the game is closed.":"Бурить сама, доки є труби, навіть коли гру закрито.",
 "There is enough pipe for even the deepest oil.":"Труб вистачить навіть до найглибшої нафти.",
-"SG-3 drilling speed +25%":"Швидкість буріння SG-3 +25%"
+"SG-3 drilling speed +25%":"Швидкість буріння SG-3 +25%",
+"This save is from the full game; the demo cannot load it.":"Це збереження з повної гри, демоверсія не може його завантажити.",
+"Sandbox is available in the full game.":"Пісочниця доступна в повній грі.",
+"The demo ends here":"Тут демоверсія закінчується",
+"Below you lie granite, magma, the mantle and the Earth’s core. In the full game you can drill all the way to the centre.":"Під тобою граніт, магма, мантія та ядро Землі. У повній грі можна пробуритися до самого центру.",
+"You can take your save to the full game: export it here, import it there.":"Збереження можна перенести в повну гру: експортуй тут, імпортуй там.",
+"Full game":"Повна гра",
+"Keep playing here":"Грати далі тут",
+"DEMO · Get the full game":"ДЕМО · Повна гра"
 };
 })(typeof window!=='undefined'?window:globalThis);

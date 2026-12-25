@@ -1,6 +1,6 @@
 # Terv: ingyenes próbaverzió a weben, teljes játék az itch.io-n
 
-Állapot: **jóváhagyásra vár**, kód még nem készült. Tulajdonosi döntés eddig: a webes változat próbaverzió lesz, az első bolt az itch.io.
+Állapot: **jóváhagyva** (ár: 6 USD, határ: 4 000 m, a régi webes játékosoknál marad a teljes játék). A munkaágon készül.
 
 ## 1. Meddig tart a próba
 Határ: **4 000 m**, ott kezdődik a gránit, ez természetes megálló. A `tools/playbot.js` mérése (3 futás, tiszta játékidő; a program gyorsabban játszik, mint egy ember):
@@ -15,7 +15,7 @@ Határ: **4 000 m**, ott kezdődik a gránit, ez természetes megálló. A `tool
 2 000 m-nél a játékos még alig látta a játékot; 4 000 m-ig belefér a műhely, a depó, az első LIFT és az SG-3 olajkútja (1 200–2 600 m).
 
 ## 2. Mi történik a határon
-- A gép 4 000 m-nél megáll, semmi nem sérül, nem vész el rakomány vagy pénz.
+- A gép 4 000 m-nél megáll (egy megkezdett forduló legfeljebb 60 m-rel mehet lejjebb, különben a FEL gombnak nem lenne helye), semmi nem sérül, nem vész el rakomány vagy pénz.
 - Kártya jelenik meg: mi vár lejjebb, „Teljes játék” gomb (itch.io-oldal), „Mentés exportálása”, „Játszom tovább”.
 - 4 000 m fölött minden korlátlanul megy tovább: fúrás, eladás, fejlesztés, SG-3.
 - A kártya csak a határ elérésekor jön elő. A Menüben állandó „Teljes játék” sor van. Játék közben nincs más reklám.
@@ -32,7 +32,7 @@ Egy oldal, három rész:
 2. **Android (`.apk`):** teljes játék, önfrissítő nélkül (a Play-változat alapján).
 3. **Windows (`.zip`):** teljes játék saját ablakban (új: Electron-héj, a GitHub építi).
 
-Ár: 3,99 USD minimum, a vevő többet is adhat. Szövegek, képek: a `play/` anyagaiból, angolul és magyarul.
+Ár: 6 USD minimum, a vevő többet is adhat. Szövegek, képek: a `play/` anyagaiból, angolul és magyarul.
 A webes csomag 567 listázott fájl, kb. 26 MB; az itch.io korlátja a fórumuk szerint 1 000 fájl és 500 MB, a feltöltés előtt ellenőrizni kell.
 
 ## 5. Az ingyenes teljes változat megszüntetése

@@ -30,6 +30,6 @@ const PLAY=process.env.PLAY_BUILD==='1',SHIM=['native-common.js'].concat(PLAY?[]
 for(const f of SHIM)fs.copyFileSync(path.join(__dirname,'shim',f),path.join(OUT,f));
 const ix=path.join(OUT,'index.html');let h=fs.readFileSync(ix,'utf8');
 if(!/<head>/.test(h))throw new Error('index.html: nincs <head>');
-h=h.replace('<head>','<head><script src="capacitor.js"></script><script>window.APPBUILD='+BUILD+''+(PLAY?';window.PLAYBUILD=1':'')+'</script>'+SHIM.map(f=>'<script src="'+f+'"></script>').join(''));
+h=h.replace('<head>','<head><script src="capacitor.js"></script><script>window.APPBUILD='+BUILD+''+';window.FULLBUILD=1'+(PLAY?';window.PLAYBUILD=1':'')+'</script>'+SHIM.map(f=>'<script src="'+f+'"></script>').join(''));
 fs.writeFileSync(ix,h);
 console.log('www: '+(files.length+miss.length+ngx)+' fájl'+(miss.length?' (sw.js-ből hiányzott: '+miss.join(', ')+')':''));
