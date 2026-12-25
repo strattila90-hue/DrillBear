@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Sopka",
 "Uranium ore":"Uranová ruda",
 "progress":"postup",
+"driving":"jízda",
+"slope":"sklon",
 "mixture":"směs",
 "display":"displej",
 "traction":"trakce",

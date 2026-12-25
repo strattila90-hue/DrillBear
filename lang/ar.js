@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"البركان",
 "Uranium ore":"خام اليورانيوم",
 "progress":"التقدم",
+"driving":"سير",
+"slope":"انحدار",
 "mixture":"خليط",
 "display":"العرض",
 "traction":"التماسك",

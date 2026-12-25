@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"火山",
 "Uranium ore":"铀矿石",
 "progress":"进度",
+"driving":"行驶",
+"slope":"坡度",
 "mixture":"混合物",
 "display":"显示",
 "traction":"牵引力",

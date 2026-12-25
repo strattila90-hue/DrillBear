@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"ज्वालामुखी",
 "Uranium ore":"यूरेनियम अयस्क",
 "progress":"प्रगति",
+"driving":"चल रहा है",
+"slope":"ढलान",
 "mixture":"मिश्रण",
 "display":"डिस्प्ले",
 "traction":"कर्षण",

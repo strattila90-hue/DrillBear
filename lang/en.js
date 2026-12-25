@@ -935,7 +935,7 @@ window.I18N_DICT={
 "valódi lelet": "real find",
 "késő kréta": "Late Cretaceous",
 "· fúrás": "· drilling",
-"· haladás": "· progress",
+"· haladás": "· driving",
 "menü:": "menu:",
 "m) eltűnt.": "m) vanished.",
 "× tört össze": "× collapsed",

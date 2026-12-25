@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Vulkan",
 "Uranium ore":"Uranerz",
 "progress":"Fortschritt",
+"driving":"Fahrt",
+"slope":"Gefälle",
 "mixture":"Gemisch",
 "display":"Anzeige",
 "traction":"Traktion",

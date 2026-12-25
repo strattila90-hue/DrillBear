@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"Вулкан",
 "Uranium ore":"Уранова руда",
 "progress":"поступ",
+"driving":"рух",
+"slope":"ухил",
 "mixture":"суміш",
 "display":"дисплей",
 "traction":"зчеплення",

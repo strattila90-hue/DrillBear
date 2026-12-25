@@ -78,6 +78,8 @@ W.I18N_PACK={
 "Volcano":"火山",
 "Uranium ore":"ウラン鉱石",
 "progress":"進み具合",
+"driving":"走行",
+"slope":"勾配",
 "mixture":"混合物",
 "display":"表示",
 "traction":"けん引力",
