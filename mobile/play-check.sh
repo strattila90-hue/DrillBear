@@ -7,7 +7,7 @@ unzip -qo "$1" -d "$T"
 M="$T/base/manifest/AndroidManifest.xml"; bad=0
 no() { if grep -aqE "$1" "${@:2}"; then echo "HIBA: a csomagban van: $1"; bad=1; fi; }
 grep -aq 'hu\.medveapp\.drillbear' "$M" || { echo 'HIBA: nem a Play-azonosító'; bad=1; }
-no 'REQUEST_INSTALL_PACKAGES|RECEIVE_BOOT_COMPLETED|FOREGROUND_SERVICE|AD_ID' "$M"
+no 'REQUEST_INSTALL_PACKAGES|UPDATE_PACKAGES_WITHOUT_USER_ACTION|RECEIVE_BOOT_COMPLETED|FOREGROUND_SERVICE|AD_ID' "$M"
 no 'ApkUpdater|capacitor_updater' "$T"/base/dex/*.dex
 no 'api\.github\.com|native-app\.js' "$T/base/assets/public/index.html" "$T/base/assets/public/native-common.js" "$T/base/assets/capacitor.plugins.json"
 [ ! -e "$T/base/assets/public/native-app.js" ] || { echo 'HIBA: native-app.js a csomagban'; bad=1; }

@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"Später",
 "App update required":"App-Update erforderlich",
 "This version needs a new app (APK). Your save is kept.":"Diese Version braucht eine neue App (APK). Dein Spielstand bleibt erhalten.",
+"A new app (APK) is available. Install it? Your save is kept.":"Eine neue App (APK) ist verfügbar. Installieren? Dein Spielstand bleibt erhalten.",
 "Download and install":"Laden und installieren",
 "Update required":"Update erforderlich",
 "Downloading the new game package…":"Neues Spielpaket wird geladen…",

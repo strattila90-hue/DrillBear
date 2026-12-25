@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"稍后",
 "App update required":"需要更新应用",
 "This version needs a new app (APK). Your save is kept.":"此版本需要新应用（APK）。存档会保留。",
+"A new app (APK) is available. Install it? Your save is kept.":"有新的应用（APK）可用。要安装吗？存档会保留。",
 "Download and install":"下载并安装",
 "Update required":"需要更新",
 "Downloading the new game package…":"正在下载新的游戏包…",

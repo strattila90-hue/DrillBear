@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"Neskôr",
 "App update required":"Potrebná aktualizácia aplikácie",
 "This version needs a new app (APK). Your save is kept.":"Táto verzia potrebuje novú aplikáciu (APK). Uložená hra zostane.",
+"A new app (APK) is available. Install it? Your save is kept.":"Je dostupná nová aplikácia (APK). Nainštalovať? Uložená hra zostane.",
 "Download and install":"Stiahnuť a nainštalovať",
 "Update required":"Potrebná aktualizácia",
 "Downloading the new game package…":"Sťahuje sa nový balík hry…",

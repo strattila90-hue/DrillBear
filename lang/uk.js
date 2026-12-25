@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"Пізніше",
 "App update required":"Потрібне оновлення застосунку",
 "This version needs a new app (APK). Your save is kept.":"Ця версія потребує нового застосунку (APK). Збереження залишиться.",
+"A new app (APK) is available. Install it? Your save is kept.":"Доступний новий застосунок (APK). Встановити? Збереження залишиться.",
 "Download and install":"Завантажити й установити",
 "Update required":"Потрібне оновлення",
 "Downloading the new game package…":"Завантаження нового пакета гри…",

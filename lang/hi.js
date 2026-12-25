@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"बाद में",
 "App update required":"ऐप अपडेट ज़रूरी है",
 "This version needs a new app (APK). Your save is kept.":"इस संस्करण को नया ऐप (APK) चाहिए। आपका सेव बना रहेगा।",
+"A new app (APK) is available. Install it? Your save is kept.":"नया ऐप (APK) उपलब्ध है। इंस्टॉल करें? आपका सेव बना रहेगा।",
 "Download and install":"डाउनलोड और इंस्टॉल करें",
 "Update required":"अपडेट ज़रूरी है",
 "Downloading the new game package…":"नया गेम पैकेज डाउनलोड हो रहा है…",

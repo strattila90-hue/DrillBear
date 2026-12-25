@@ -1,0 +1,39 @@
+'use strict';
+/* v7.70: az app (APK) magától frissül (mobile/shim/native-app.js, ApkUpdater.java). A shimet csonkolt Capacitorral, igazi hálózat nélkül futtatjuk.
+   A shim aszinkron, a tests/run.js viszont szinkron: ezért ezek külön folyamatban futnak (node tests/v770.js), az eredményt innen olvassuk. */
+const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+module.exports=({group,t,ok})=>{
+group('Z190) v7.70: az app magától frissül');
+const r=cp.spawnSync(process.execPath,[__filename],{encoding:'utf8',timeout:60e3});let R=[];try{R=JSON.parse(r.stdout)}catch(e){}
+t('a frissítő próbái lefutottak',()=>ok(R.length>=8,(r.stderr||'').slice(0,300)));
+for(const [n,e] of R)t(n,()=>{if(e)throw new Error(e)});
+t('natív rész: engedély csak a GitHubos appban, saját csomag és nagyobb sorszám ellenőrizve, a rendszer kérdésénél visszalép',()=>{const j=rd('mobile/android/app/src/github/java/hu/strattila90/corequest/ApkUpdater.java'),E='UPDATE_PACKAGES_WITHOUT_USER_ACTION';
+ ok(rd('mobile/android/app/src/main/AndroidManifest.xml').includes(E));ok(new RegExp(E+'" tools:node="remove"').test(rd('mobile/android/app/src/play/AndroidManifest.xml')));ok(rd('mobile/play-check.sh').includes(E));
+ ok(/getPackageName\(\)\.equals\(p\.packageName\)/.test(j));ok(/c <= installed\(\)/.test(j));ok(/STATUS_PENDING_USER_ACTION\) drop/.test(j));ok(/USER_ACTION_NOT_REQUIRED/.test(j));ok(j.indexOf('putLong(TRIED')<j.indexOf('s.commit('));ok(!/http:\/\//.test(j))});
+};
+if(require.main!==module)return;
+// ---- külön folyamatban: a próbák
+const T=[],eq=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m||'')+' várt: '+JSON.stringify(b)+' kapott: '+JSON.stringify(a))},ok=(c,m)=>{if(!c)throw new Error(m||'feltétel hamis')};
+const tick=async()=>{for(let i=0;i<60;i++)await Promise.resolve()};
+// o: a telefon és a kiadás állapota; a visszaadott napló (log) a natív hívásokat és a kérdéseket gyűjti
+const mk=async(o={})=>{const log=[],LSV=o.ls||{},tm=[],ev={};const st={native:217,silent:true,tried:0,hidden:false,apk:true,nat:219,build:221,web:221,commit:'status 1',idle:true,...o};
+ const APK={info:async()=>({versionCode:st.native,silent:st.silent,tried:st.tried}),fetch:async a=>{log.push('fetch '+a.code);if(st.fail)throw new Error('HTTP 500');return{versionCode:st.web}},commit:async()=>{log.push('commit');return{ok:false,why:st.commit}},install:async()=>log.push('install'),addListener:async()=>null};
+ const UPD={notifyAppReady:async()=>{},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
+ const assets=[{name:'web-b'+st.web+'.zip',browser_download_url:'w'},{name:'websum-b'+st.web+'-'+'a'.repeat(64)+'.txt'},{name:'policy-w0-a0.txt'},{name:'native-00ff-b'+st.nat+'.txt'}];if(st.apk)assets.push({name:'DrillBear.apk',browser_download_url:'https://x/a.apk'});
+ const document={get hidden(){return st.hidden},getElementById:()=>null,addEventListener:(n,f)=>{ev[n]=f}};
+ const sb={console,document,navigator:{onLine:true},Date,Promise,Object,String,Error,localStorage:{getItem:k=>k in LSV?LSV[k]:null,setItem:(k,v)=>{LSV[k]=v}},setTimeout:(f,d)=>{tm.push([f,d])},setInterval:()=>{},fetch:async()=>({ok:true,json:async()=>({assets})}),
+  S:{get st(){return st.idle?'idle':'D'}},save:()=>log.push('save'),toast:()=>{},NAT:{ask:(m,k,f)=>{log.push('ask');sb.yes=f}},
+  NAPP:{build:st.build,C:{getPlatform:()=>st.ios?'ios':'android'},P:n=>n==='ApkUpdater'?(st.noApk?null:APK):UPD,t:hu=>hu}};
+ sb.window=sb;vm.createContext(sb);vm.runInContext(rd('mobile/shim/native-app.js'),sb);
+ const run=async max=>{for(let i=0;i<8&&tm.length;i++){const q=tm.splice(0).filter(x=>max==null||x[1]<=max);for(const x of q)x[0]();await tick()}};
+ await run();return{log,st,ev,run,LSV,sb,hide:async()=>{st.hidden=true;ev.visibilitychange();await tick()}}};
+T.push(['új natív rész, Android 12+: a háttérben letölti, kérdés nélkül; telepíteni csak akkor kezdi, amikor az app a háttérbe kerül, mentés után',async()=>{const g=await mk();eq(g.log.join(),'fetch 219');await g.hide();eq(g.log.join(),'fetch 219,save,commit')}]);
+T.push(['ha a natív rész változatlan, vagy az APK még nincs a kiadásban, vagy iOS / régi app fut: nem történik semmi',async()=>{for(const o of[{native:219},{native:221},{apk:false},{ios:true},{noApk:true},{nat:0}]){const g=await mk(o);eq(g.log.join(),'',JSON.stringify(o));await g.hide();ok(!g.log.includes('commit'),JSON.stringify(o))}}]);
+T.push(['ha a csendes telepítés nem lehetséges, verziónként egyszer kérdez; igennél a szokásos telepítő nyílik',async()=>{const ls={},g=await mk({silent:false,ls});eq(g.log.join(),'ask');g.sb.document.body={appendChild(){}};eq(ls['cq-apk-ask'],'219');
+ eq((await mk({silent:false,ls})).log.join(),'','másodszor nem kérdez');eq((await mk({silent:false,ls,nat:230,web:230,build:230})).log.join(),'ask','újabb verziónál ismét')}]);
+T.push(['fúrás közben nem kérdez, csak ha a gép áll',async()=>{const g=await mk({silent:false,idle:false});eq(g.log.join(),'');g.st.idle=true;await g.run();eq(g.log.join(),'ask')}]);
+T.push(['ha a rendszer jóváhagyást kért volna (tried), nem próbálja újra csendben, hanem kérdez',async()=>{eq((await mk({tried:219})).log.join(),'ask');eq((await mk({tried:218})).log.join(),'fetch 219')}]);
+T.push(['ha a játékos gyorsan visszajön, a következő háttérbe kerüléskor újra próbálja; más hibánál nem ismétli',async()=>{let g=await mk({commit:'visible'});await g.hide();await g.hide();eq(g.log.filter(x=>x==='commit').length,2);g=await mk();await g.hide();await g.hide();eq(g.log.filter(x=>x==='commit').length,1)}]);
+T.push(['hibás letöltés: nem telepít, nem kérdez és nem dob hibát',async()=>{const g=await mk({fail:1});eq(g.log.join(),'fetch 219');await g.hide();ok(!g.log.includes('commit'))}]);
+T.push(['a játékcsomag frissítése változatlan: letölti, és álló gépnél átvált',async()=>{const g=await mk({build:200,native:219});eq(g.log.join(),'next,save,set')}]);
+(async()=>{const R=[];for(const [n,f] of T){let e='';try{await f()}catch(x){e=x.message}R.push([n,e])}process.stdout.write(JSON.stringify(R))})();

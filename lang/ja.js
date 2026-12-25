@@ -2277,6 +2277,7 @@ W.I18N_PACK={
 "Later":"あとで",
 "App update required":"アプリの更新が必要です",
 "This version needs a new app (APK). Your save is kept.":"このバージョンには新しいアプリ（APK）が必要です。セーブは残ります。",
+"A new app (APK) is available. Install it? Your save is kept.":"新しいアプリ（APK）があります。インストールしますか？セーブは残ります。",
 "Download and install":"ダウンロードしてインストール",
 "Update required":"更新が必要です",
 "Downloading the new game package…":"新しいゲームデータをダウンロード中…",
