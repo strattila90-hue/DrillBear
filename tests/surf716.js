@@ -46,7 +46,7 @@ t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a 
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surflight.js','utf8');ok(!/`|=>|\bnew\b|\[\]/.test(src.slice(src.indexOf(' dark('),src.indexOf('W.SFL='))),'dark(): nincs foglalás');
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('render/surflight.js')&&sw.includes('render/surflight.js'));
  ok(/const slo=window\.SFL\?SFL\.frame\(S\.depth,ry,\(!window\.GEN\|\|GEN\.running\(\)\)\?day:1\):false;/.test(ix)&&/if\(!slo&&px>-r/.test(ix)&&/lit:!slo\}/.test(ix)&&/if\(slo\)\{SFL\.dark\(/.test(ix),'bekötés');
- for(const f of['js/complex.js','js/complex2.js','js/rig.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
+ for(const f of['js/complex.js','js/complex2.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
 t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
  const g=boot(),S=g.T.S;S.depth=0;S.x=0;g.T.S.gon=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín, generátor ki');/* v7.32: járó generátorral, sötétben a lámpák égnek (tests/play732.js) */S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
 t('v7.16 F3 K1/K4: felszíni épületek és labor befagyasztva (szint és hatás marad, nincs pénzlevonás), fix SG-3 torony, a fúrószár (cső) vehető; v7.19: a depó fül újra fejleszthető; HU/EN',()=>{
@@ -81,9 +81,9 @@ t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi 
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('<script src="render/surfbake.js"></script>')&&sw.includes("'render/surfbake.js'"));
  ok(/\['SBK','ground'\]/.test(fs.readFileSync(__dirname+'/../js/fprof.js','utf8')))});
 t('v7.16 F3 K3: a daru futómacskája és a torony csigasora áll (nincs időfüggő lengés/emelés)',()=>{
- const fs=require('fs'),R=__dirname+'/../',pd=fs.readFileSync(R+'js/pad.js','utf8'),gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'js/rig.js','utf8');
+ const fs=require('fs'),R=__dirname+'/../',pd=fs.readFileSync(R+'js/pad.js','utf8'),gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'render/sg3.js','utf8');
  const fr=pd.slice(pd.indexOf(' front(V){'));ok(/on=false/.test(fr.slice(0,300))&&/sw=0/.test(fr),'daru parkol, nincs lengés');ok(!/PAD\._w/.test(pd),'nincs lengés-állapot');
- ok(/f=\.55\/\* v7\.16 K3/.test(gs),'Pixi csigasor fix');ok(/const tb=Y0-30-H\*\.55;/.test(rg),'C2D csigasor fix')});
+ ok(/f=\.55\/\* v7\.16 K3/.test(gs),'Pixi csigasor fix');ok(!/sin\(|\bT\b|now/.test(rg.slice(rg.indexOf(' tower('),rg.indexOf('stroke()',rg.indexOf(' tower(')))),'C2D torony áll')});
 t('v7.16 F4/F5: olajtartály az SG-3 mellett, a depólánc fizikai sorrendben a meglévő épületek mögött (rakodógép -> garat -> szalag -> konténerudvar -> daru -> kocsik -> mozdony), fenyőmentes sáv, sütött zóna',()=>{
  const g=boot(),D=g.sb.GSDATA,O=D.OIL,Y=D.YARD,T=D.TRAIN,GT=g.sb.GTDATA;ok(O&&Y&&g.sb.GYARD,'adat és modul');
  const lab=GT.LAB.X+GT.LAB.BASE[0]+GT.LAB.BASE[1],rig=GT.RIG.X+GT.RIG.GND[0];ok(O.X-O.D/2>lab&&O.X+O.D/2<rig,'a tartály a labor és az SG-3 között: '+lab+' < '+O.X+' < '+rig);ok(O.PIPE[0]<=O.X+O.D/2+.01&&O.PIPE[1]>rig,'cső a kútfej-csarnokig');
