@@ -39,6 +39,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Built like the real thing:** parallel ropes, guide rollers, brake jaws, a shaft of bolted steel rings with pipes and a ladder, and spring buffers and pressure gauges at the lower station.
 - **Four cabin grades by depth.** The lift card shows the outside pressure, the wall thickness, the rope load and the safety margin. Prices, ride time and controls are unchanged.
 - **The brake lamp in the top bar** is no longer cut off on narrow phones.
+- **Fixes:** the lift will not take a damaged machine to a depth where it would be crushed, and the drilling-station panel is no longer squashed or cut off on small screens.
 
 ## What's new in v7.57 – straight home
 - **HOME takes you to the surface at once:** the cable lifts the machine, the picture fades out, and the crane is already laying it down on the surface. It takes under three seconds from any depth.

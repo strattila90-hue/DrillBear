@@ -111,6 +111,7 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **Valósághű szerkezet:** több párhuzamos kötél, vezetőgörgők, fékpofák, csavarozott acélgyűrűs akna csövekkel és létrával, a lenti állomáson rugós ütközők és nyomásmérők.
 - **Négy kabinfokozat mélység szerint.** A lift kártyája mutatja a külső nyomást, a falvastagságot, a kötélterhelést és a biztonsági tartalékot. Az ár, a menetidő és a kezelés nem változott.
 - **A felső sáv jelzőlámpája** keskeny telefonon sem vágódik le.
+- **Javítások:** a lift nem viszi a sérült gépet olyan mélyre, ahol összeroppanna; a fúróállomás panelja kis kijelzőn sem nyomódik össze és nem lóg ki.
 
 ## v7.57 – egyből haza
 - **A HAZA gomb egyből a felszínre visz:** a kötél megemeli a gépet, a kép elsötétül, és a daru már a felszínen fekteti le. Bármilyen mélyről három másodpercen belül kész.
