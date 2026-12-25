@@ -205,7 +205,9 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 #rgOv .rgP .rgB{padding:4px 8px;font-size:12px}
 #rgOv .rgFoot{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 8px}
 #rgOv .rgFoot .b{flex:1 1 100%;margin:0;padding:9px}
-#rgOv .rgFoot .rgB{flex:1;font-size:12px}
+#rgOv .rgFoot .rgB{flex:1 1 0;min-width:min-content;max-width:100%;flex-direction:column;gap:2px;padding:6px 4px 8px;height:auto!important;max-height:none!important;font-size:12px;line-height:1.15;letter-spacing:0}#rgOv .rgP .rgB{height:auto!important;padding-block:6px 9px}
+/* v7.58: kis kijelzőn a panel görgethető, a kép nem zsugorodik 200 képpont alá */
+#rgOv{overflow-y:auto;overscroll-behavior:contain}#rgOv>*{flex-shrink:0}#rgOv>#rgc{flex:1 0 200px;min-height:200px}#rgOv>.rgTop{position:sticky;top:0;z-index:2}
 body.cin #rgBtn{display:none!important}
 body.rgOn #tutBox,body.rgOn #srfCard{display:none!important}
 /* az .icn alapszabálya: ui/components.css (ikoncsalád) */
