@@ -106,6 +106,12 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.72 – a kisfilm megrajzolja önmagát
+
+- **Kéz és ceruza a film elején:** megrajzolja az olvasó embert és a lámpáját. A lámpa felkattan, és a fényétől a rajz életre kel.
+- **Új befejezés:** a sárkány szeme ceruzarajzzá változik, a kéz befejezi – és a megrajzolt szem visszanéz. A kéz elrántja magát, a lap pedig elég.
+- A film kb. 10 másodperccel hosszabb, és ugyanúgy kihagyható.
+
 ## v7.71 – előkészített próbaverzió és Windows-változat
 
 - A 4 000 méterig tartó ingyenes próba elkészült, de ki van kapcsolva: itt továbbra is a teljes játék fut. A próba mentése exportálással átvihető a teljes játékba.

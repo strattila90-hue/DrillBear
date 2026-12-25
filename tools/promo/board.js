@@ -12,7 +12,7 @@ const lab=`GEO.ens().lab.lv=3;GEO.ens().sz.lv=3;SMAP.st().own=1;SMAP.st().on=1;f
 /* a kisfilm pillanatai: [film (0: bevezető, 1: záró), kezdés mp, hossz ütésben, sebesség] */
 const film=L=>`hideMM();window.__r=0;FSTG.load().then(()=>{if(window.BK3)for(let i=0;i<9&&!BK3.warm();i++);const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;background:#000';document.body.appendChild(c);
  const Z=[0,0,0],P=[Object.assign({},FILM,{BAR:Z}),Object.assign({},FILM.FIN,{BAR:Z})],C=${JSON.stringify(L.map(c=>[c[0],c[1],c[2]*B,c[3]||1]))};let last=-1;
- window.__film=t=>{let i=0;while(i<C.length-1&&t>=C[i][2]-1e-6){t-=C[i][2];i++}const q=C[i];INTRO.P=P[q[0]];if(i!==last){last=i;INTRO.k=-1;for(let k=12;k>0;k--)INTRO.paint(c,Math.max(0,q[1]-k/30))}INTRO.paint(c,q[1]+t*q[3])};window.__r=1})`;
+ window.__film=t=>{let i=0;while(i<C.length-1&&t>=C[i][2]-1e-6){t-=C[i][2];i++}const q=C[i];INTRO.P=P[q[0]];if(i!==last){last=i;INTRO.k=-1;for(let k=12;k>0;k--)INTRO.paint(c,Math.max(0,q[1]+(q[0]?0:FILM.SHIFT)-k/30))}INTRO.paint(c,q[1]+(q[0]?0:FILM.SHIFT)+t*q[3])};window.__r=1})`;
 // az ásványtár 24 ásványa a játék képeivel; sorban jelennek meg
 const mins=l=>`hideMM();(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147482000;background:radial-gradient(circle at 50% 42%,#4a3520,#120c07);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;padding:14px 12px 104px';
  const B=ORESDATA.ORES.map(o=>{const b=document.createElement('div');b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:600 13px/1.1 "IBM Plex Sans",sans-serif;color:#ffe3a6;background:#1c140cd0;border:1px solid #7a5427;border-radius:8px;opacity:0;overflow:hidden';b.innerHTML=ORB.icon(o[1],74);b.append(${l==='hu'?'o[1]':'o[2]'});d.append(b);return b});
@@ -40,4 +40,4 @@ const SC=l=>[
  {id:'zaro',js:eye,w:1.8,n:3,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'boom',.7]]},
  {id:'vege',draw:'ki',n:13,end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],s:[[2.2,'pencil',4]]}];
 // a zene a film zárójelenetével együtt ér véget
-module.exports={B,SC,MUSEND:79.8};
+module.exports={B,SC,MUSEND:84.6};
