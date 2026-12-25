@@ -27,7 +27,7 @@ Határ: **4 000 m**, ott kezdődik a gránit, ez természetes megálló. A `tool
 - 4 000 m alatti mentés importálása a próbában: a program nem tölti be, és megmondja, hogy a teljes játék kell hozzá. A meglévő mentés érintetlen marad.
 
 ## 4. Mi kerül az itch.io-ra
-Egy oldal, három rész:
+Két, egymásra mutató oldal, mert az itch.io-n a böngészős (HTML) oldal csak adományt fogadhat (https://itch.io/docs/creators/html5): ingyenes próba (1.) és fizetős oldal (2., 3.). Szövegek és mezők: `itch/BEALLITASOK.md`.
 1. **Próba böngészőben:** ugyanaz, mint a drillbear.vercel.app.
 2. **Android (`.apk`):** teljes játék, önfrissítő nélkül (a Play-változat alapján).
 3. **Windows (`.zip`):** teljes játék saját ablakban (új: Electron-héj, a GitHub építi).
