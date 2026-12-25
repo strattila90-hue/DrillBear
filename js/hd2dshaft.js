@@ -16,8 +16,11 @@ const H={
   x.fillStyle=t.WOOD[0];x.fillRect(X-I,lo,3,hi-lo);x.fillRect(X+I-3,lo,3,hi-lo);x.fillStyle=t.WOODS;x.fillRect(X-I+3,lo,1,hi-lo);x.fillRect(X+I-4,lo,1,hi-lo);
   // keretek és keresztmerevítés
   const sp=t.SET_M*K,j0=Math.floor((lo-oy)/sp)-1;
-  if(sp>=4)for(let j=j0;oy+j*sp<hi+sp;j++){const y=oy+j*sp;if(hs(j*3.1)<t.BRACE){x.strokeStyle=t.WOOD[0];x.lineWidth=2;x.beginPath();x.moveTo(X-I+2,y+3);x.lineTo(X+I-2,y+sp);x.moveTo(X+I-2,y+3);x.lineTo(X-I+2,y+sp);x.stroke()}
-   if(y>lo-8&&y<hi+4)beam(x,t,X-I-2,X+I+2,y,4)}
+  if(sp>=4)for(let j=j0;oy+j*sp<hi+sp;j++){const y=oy+j*sp;if(hs(j*3.1)<t.BRACE){
+     // csak a szakaszon belüli rész: a járat vége alatt a kifúratlan kőzetben „X” látszott
+     const y0=y+3,q=sp-3,ya=Math.max(y0,lo),yb=Math.min(y+sp,hi);if(q>0&&yb>ya){const w=2*(I-2),u=(ya-y0)/q*w,v=(yb-y0)/q*w,L=X-I+2,R=X+I-2;
+      x.strokeStyle=t.WOOD[0];x.lineWidth=2;x.beginPath();x.moveTo(L+u,ya);x.lineTo(L+v,yb);x.moveTo(R-u,ya);x.lineTo(R-v,yb);x.stroke()}}
+   if(y>lo-8&&y+4<=hi)beam(x,t,X-I-2,X+I+2,y,4)}
   // létra (bal oldalon)
   const L0=X+t.LAD[0],L1=X+t.LAD[1];x.fillStyle=t.LADC;x.fillRect(L0,lo,1.5,hi-lo);x.fillRect(L1,lo,1.5,hi-lo);
   if(K*t.RUNG_M>=3){const rs=t.RUNG_M*K,r0=Math.floor((lo-oy)/rs);for(let r=r0;oy+r*rs<hi;r++){const y=oy+r*rs;if(y>=lo)x.fillRect(L0,y,L1-L0+1.5,1.2)}}

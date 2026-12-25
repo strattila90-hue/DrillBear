@@ -15,5 +15,8 @@ t('rajz: normál és rossz bemenet (NaN, 0, végtelen, fordított tartomány) �
  for(const a of[[0,900,100,-300,10],[-60,975,206,5000,10],[100,50,100,0,10],[NaN,900,100,0,10],[0,900,NaN,0,10],[0,900,100,NaN,10],[0,900,100,0,0],[0,900,100,0,Infinity],[0,900,100,0,.01],[0,900,100,-1e9,10]]){const {c,n}=cvs();H.seg(c,...a);ok(!n.bad,String(a));ok(n.c<5e4,'hívások '+n.c)}
  for(const a of[[100,300],[NaN,300],[100,NaN],[Infinity,300]]){const {c,n}=cvs();H.collar(c,...a);ok(!n.bad,String(a))}
  const {c,n}=cvs();H.seg(c,100,50,100,0,10);ok(n.c===0)});
+t('az ácsolat (keresztmerevítés, keret) nem lóg ki a járat végén a kifúratlan kőzetbe, és a járat teteje fölé sem',()=>{const g=boot(),H=g.sb.HSHAFT,K=10,IN=g.sb.THEMEDATA.HSHAFT.IN;let n=0,lo=0,hi=0,bad=[];
+ const pt=(x,y)=>{n++;if(y<lo-.01||y>hi+.01||Math.abs(x-100)>IN)bad.push([x,y])},c={beginPath(){},stroke(){},moveTo:pt,lineTo:pt,fillRect(x,y,w,h){if(w>IN*2&&y+h>hi+1.6)bad.push(['keret',y,h])}};
+ for(let e=0;e<120;e++){lo=e%7*9;hi=lo+20+e*5.3;H.seg(c,lo,hi,100,-e*13.7,K)}ok(n>50,'van merevítés: '+n);eq(JSON.stringify(bad.slice(0,3)),'[]')});
 t('zero-GC: a rajzban nincs closure, tömb vagy összefűzött szöveg',()=>{const s=rd('js/hd2dshaft.js'),i=s.indexOf('const H={'),j=s.indexOf('W.HSHAFT=H',i);ok(i>0&&j>i);ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)))});
 };
