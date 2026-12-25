@@ -37,7 +37,7 @@ const HYD={pose:null,seq:null,told:0,A:null,
    const want=S.st==='D'?1:(S.st==='L'||S.st==='R'||S.st==='H')?-1:0;if(want&&want!==q.dir&&S.depth<=1&&!(W.NET&&NET.falling)){HYD.start(want);return true}
    q.p=cl((Date.now()-q.t0)/q.dur,0,1);S.mode='';if(q.p>=.88)HYD.down(q);
    if(Math.random()<dt*10&&q.p<.95)HYD.steam(1);
-   if(q.p>=1){HYD.finish();return false}return true}
+   if(q.p>=1){HYD.finish();return q.dir>0&&!!W.NET&&NET.openBelow(S.x,S.depth)/* v7.59: kész akna fölött a következő lépés már zuhanás */}return true}
   if(!HYD.enabled()||(W.NET&&NET.falling))return false;
   if(W.ENG&&!ENG.ready())return false;
   const st=S.st,surf=S.depth<=1;
