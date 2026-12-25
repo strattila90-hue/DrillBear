@@ -143,6 +143,10 @@ const CDK={vis:false,acc:0,A:[],open:false,
   return s},
  // írás csak változáskor; az utolsó értéket az elem maga őrzi (a nézet újrarajzolásakor új elem = új írás)
  set(el,k,v,prop){if(!el)return;const p=prop||'textContent',f='_cdk_'+k;if(el[f]===v)return;el[f]=v;if(p==='className')el.className=v;else el[p]=v},
+ // szűk helyen lépésenként tömörít (ui/screens/topbar.css f1–f5); csak akkor mér, ha a szöveg hossza, a nyelv vagy a szélesség (képernyő, betöltött betű) változott
+ FIT:['','f1','f1 f2','f1 f2 f3','f1 f2 f3 f4','f1 f2 f3 f4 f5'],
+ fit(s){const h=document.getElementById('hd'),b=s.querySelector('.dD b'),a=s.querySelector('.dA b'),l=s.querySelector('.dDl');if(!h||!b)return;const n=h.textContent.length*1e6+b.textContent.length*1e4+(a?a.textContent.length:0)*1e3+(l?l.textContent.length:0),w=(W.innerWidth||0)+s.querySelector('#dAl b').textContent.length*1e5;
+  if(s._fn===n&&s._fw===w&&s._fl===(W.I18N&&I18N.lang)&&s._fc===s.clientWidth&&s._fd===b.offsetWidth)return;s._fn=n;s._fw=w;s._fl=W.I18N&&I18N.lang;for(let i=0;i<CDK.FIT.length;i++){s.className=CDK.FIT[i];if(!(s.scrollWidth>s.clientWidth))break}s._fc=s.clientWidth;s._fd=b.offsetWidth},
  shown(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.getElementById('mm'))return false;if(document.body&&document.body.classList&&document.body.classList.contains('cin'))return false;return true}catch(e){return false}},
  tick(force){if(typeof S==='undefined'||typeof document==='undefined'||!document.getElementById)return;const s=CDK.strip(),on=CDK.shown();CDK.vis=!!(s&&on);
   if(s){const dv=on?'':'none';if(s.style.display!==dv)s.style.display=dv;try{const de=document.documentElement;if(de.classList&&de.classList.contains('cdkon')!==CDK.vis)de.classList.toggle('cdkon',CDK.vis)}catch(e){}}
@@ -150,7 +154,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
   if(s&&on){const d=CDK.stData(),q=c=>s.querySelector(c);CDK.set(q('.dT'),'t',d.time);CDK.dep(q('.dD b'),d.depth,d.dl);CDK.set(q('.dX b'),'x',d.x);CDK.set(q('.dA b'),'a',d.hp);CDK.set(q('.dA'),'ac','dS dA s'+d.hs,'className');
    const w=CDK.worst(A),n=A.length,b=q('#dAl');CDK.set(b,'lc','du-ctl dS dAl l'+w,'className');CDK.set(q('#dAl b'),'lt',(w>=3?L('KRITIKUS','CRITICAL'):w>=1?L('FIGYELEM','CAUTION'):L('RENDBEN','ALL OK'))+(n>1?' '+n:''));
    if(b)CDK.set(b,'la',L('Rendszerállapot – riasztások listája','System status – list of alarms'),'title');
-   try{const r=s.getBoundingClientRect();const v=Math.round(r.bottom)+'px';if(CDK.tpb!==v){CDK.tpb=v;document.documentElement.style.setProperty('--tpb',v)}}catch(e){}}
+   try{CDK.fit(s);const r=s.getBoundingClientRect();const v=Math.round(r.bottom)+'px';if(CDK.tpb!==v){CDK.tpb=v;document.documentElement.style.setProperty('--tpb',v)}}catch(e){}}
   // műszerfal-értékek
   const I=CDK.insData(),gI=document.getElementById('cIns'),mi=gI&&gI.classList&&gI.classList.contains?gI.classList.contains('mini'):CDK.mini();for(const k of INS){const e=document.getElementById('dIv_'+k);if(!e)continue;const o=I[k]||{t:'–',s:0};CDK.set(e,'ic'+k,'dIv s'+o.s,'className');CDK.set(e.lastChild,'it'+k,mi&&o.m?o.m:o.t)}
   const ld=CDK.loadData(),li=document.getElementById('dLbI'),lv=document.getElementById('dLv');if(li&&lv){const w=ld?Math.round(cl(ld.r,0,1.25)/1.25*100)+'%':'0%';if(li.style.width!==w)li.style.width=w;CDK.set(li,'lsc','s'+(ld?ld.s:0),'className');CDK.set(lv,'lv',ld?Math.round(ld.r*100)+'%':'–')}
