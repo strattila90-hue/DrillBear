@@ -31,5 +31,5 @@ t('alkalmazásikon és MS-vízjel: minden méret megvan és jó méretű; a víz
  for(const [f,n] of[['icon-180.png',180],['icon-192.png',192],['icon-512.png',512],['icon-maskable-192.png',192],['icon-maskable-512.png',512],['mobile/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png',1024]])eq(sz(f),n+'x'+n,f);
  for(const [d,k] of[['mdpi',1],['hdpi',1.5],['xhdpi',2],['xxhdpi',3],['xxxhdpi',4]]){eq(sz(A+'mipmap-'+d+'/ic_launcher.png'),48*k+'x'+48*k);for(const l of['background','foreground'])eq(sz(A+'mipmap-'+d+'/ic_launcher_'+l+'.png'),108*k+'x'+108*k)}
  for(const f of['ic_launcher','ic_launcher_round'])ok(!/inset/.test(rd(A+'mipmap-anydpi-v26/'+f+'.xml')),'a rétegek teljes 108 dp-t töltenek');
- ok(rd('sw.js').includes("'assets/logo/mark.svg'"));ok(/class="m3wm">[^<]*MedveApp Studio™/.test(boot().sb.MM2.html()));ok(/\.m3wm::before\{[^}]*mark\.svg/.test(rd('ui/screens/mainmenu.css'))&&/\.wmk::before\{[^}]*mark\.svg/.test(rd('ui/screens/topbar.css')));ok(/html\+WM\(w,h\)/.test(rd('tools/promo.js')))});
+ ok(rd('sw.js').includes("'assets/logo/mark.svg'"));ok(/class="m3wm">[^<]*MedveApp Studio™/.test(boot().sb.MM2.html()));ok(/\.m3wm::before\{[^}]*mark\.svg/.test(rd('ui/screens/mainmenu.css'))&&/\.wmk::before\{[^}]*mark\.svg/.test(rd('ui/screens/topbar.css')));ok(/html\+WM\(w,h,st\)/.test(rd('tools/promo.js')))});
 };

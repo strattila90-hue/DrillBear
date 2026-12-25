@@ -1,0 +1,20 @@
+Conduce una perforadora sobre orugas y excava desde la superficie hasta el centro de la Tierra: 6371 km a través de suelo, sedimentos, corteza, manto y núcleo. Cada capa tiene su profundidad, temperatura, presión y dureza reales. Cuanto más bajas, más calor, más dureza y más peligro.
+
+Qué hay en el juego
+• Un simulador de perforación a escala real, desde la superficie hasta el núcleo interno.
+• Una máquina que puedes mejorar: broca, motor, blindaje, generador, freno de emergencia y más.
+• Física de perforación honesta: el avance depende de la carga, las revoluciones, la roca y el desgaste. Si aprietas demasiado, la sarta se atasca y puede romperse.
+• Un depósito: descarga, almacena y vende la carga en tren de mercancías. El almacén, la cinta, los vagones y la locomotora se mejoran hasta el nivel 20.
+• Cosas que aprender: colección de minerales, datos sobre volcanes y hechos históricos reales a su propia profundidad.
+• Reliquias secretas y minerales raros.
+• Día y noche, vapor, chispas y lava.
+
+Cómo se juega
+Perfora, vigila el calor y el desgaste, trae la carga, véndela, mejora la máquina y baja más.
+
+Se puede jugar sin conexión. Sin cuenta, anuncios ni compras.
+En 12 idiomas: español, inglés, húngaro, alemán, eslovaco, checo, ucraniano, ruso, árabe, chino, japonés, hindi.
+
+El juego contiene destellos de luz. Los datos geológicos están simplificados.
+
+MedveApp Studio™ · medveapp90@gmail.com
