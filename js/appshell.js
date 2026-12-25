@@ -6,6 +6,9 @@ W.MODS=W.MODS||[];W.MODS.push('appshell');
 const d=typeof document!=='undefined'?document:null;
 const NAT=W.NAT=W.NAT||{app:false};
 // ---- rezgés (Beállítások: S.set.hap === 0 -> ki)
+// közös kapu: a közvetlen navigator.vibrate hívások is követik a kapcsolót (az eredeti függvényt híváskor keresi, mert az appban a natív rész adja)
+NAT.hapOff=()=>typeof S!=='undefined'&&!!S&&!!S.set&&S.set.hap===0;
+try{const n=W.navigator,P=n&&Object.getPrototypeOf(n);if(P&&typeof P.vibrate==='function'&&!Object.prototype.hasOwnProperty.call(n,'vibrate'))n.vibrate=p=>NAT.hapOff()?false:P.vibrate.call(n,p)}catch(e){}
 NAT.hap=p=>{try{if(typeof S!=='undefined'&&S.set&&S.set.hap===0)return;if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 // ---- saját párbeszédablak
 NAT.ask=(msg,ok,fn,cancel)=>{if(!d||!d.body||!d.getElementById||!d.createElement){return fn&&fn()}
