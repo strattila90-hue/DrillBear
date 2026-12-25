@@ -15,13 +15,16 @@ const RIG={hit:null,isOpen:false,vis:false,
   n('lv',1,D.NAMES.length,1);g.lv|=0;if(typeof g.p!=='string')g.p='';else if(g.p.length>D.PIPE_MAX||/[^ast]/.test(g.p))g.p=g.p.replace(/[^ast]/g,'').slice(0,D.PIPE_MAX);
   n('d',0,g.p.length*D.PIPE_M,0);if(!g.inv||typeof g.inv!=='object')g.inv={};for(let i=0;i<3;i++){const k=TYPES[i],v=+g.inv[k];g.inv[k]=v>0&&isFinite(v)?Math.min(1e5,Math.floor(v)):0}
   n('od',D.OIL_MIN,D.OIL_MAX,0);if(!g.od)g.od=C.oil(W.GEO?GEO.ens().seed:0);g.oil=g.oil?1:0;g.lg=g.oil&&g.lg?1:0;n('t',0,1e15,Date.now());n('sum',0,1e18,0);return g},
+ // v7.67: a torony csak az indulási oldalon áll (js/farside.js); a túloldalról is tovább fúr és fizet. lvl(): a rajzolt szint, 0 = nincs itt
+ here(){return !(W.FAR&&FAR.side())},
+ lvl(){return RIG.here()?RIG.st().lv|0:0},
  name(){return D.NAMES[RIG.st().lv-1]},
  stock(g){return g.inv.s+g.inv.a+g.inv.t},
  // a legközelebbi olajig még hány szár kellhet (a legmélyebb lehetséges olajhoz mérve)
  need(g){return Math.max(0,Math.ceil(D.OIL_MAX/D.PIPE_M)-g.p.length-RIG.stock(g))},
  phase(g){return g.lg?'pay':g.oil?'oil':RIG.stock(g)||g.d<g.p.length*D.PIPE_M-1e-6?'drill':'stop'},
  // van-e teendő a toronynál (js/bldgo.js)
- todo(){const g=RIG.st(),p=RIG.phase(g);return p==='oil'&&S.cash>=D.LOG_FT||p==='stop'&&S.cash>=D.PIPE_FT*D.PACK[0]},
+ todo(){if(!RIG.here())return false;const g=RIG.st(),p=RIG.phase(g);return p==='oil'&&S.cash>=D.LOG_FT||p==='stop'&&S.cash>=D.PIPE_FT*D.PACK[0]},
  buy(n){const g=RIG.st();n=Math.min(n|0,RIG.need(g));if(g.oil||!(n>0))return false;const c=n*D.PIPE_FT;if(S.cash<c){say('POOR');return false}
   RIG.step();S.cash-=c;g.inv.s+=n;snd(520,.05);RIG.save();return true},
  logistics(){const g=RIG.st();if(!g.oil||g.lg)return false;if(S.cash<D.LOG_FT){say('POOR');return false}S.cash-=D.LOG_FT;g.lg=1;g.t=Date.now();pt=0;snd(660,.15);say('LOG');RIG.save();return true},
@@ -43,12 +46,12 @@ const RIG={hit:null,isOpen:false,vis:false,
   if(p==='drill'||p==='stop'){const n=RIG.need(g);h+=row(L('Fúrószár a raktárban','Drill pipe in stock'),nm(RIG.stock(g)))+`<div class="sgB">${n?D.PACK.filter((k,i)=>!i||k<=n).map((k,i)=>{const q=Math.min(k,n);return bt(i?'secondary':'primary','p'+q,S.cash>=q*D.PIPE_FT,'+'+q,ft(q*D.PIPE_FT))}).join(''):''}</div><p class="sgT">${n?L('Magától fúr, amíg van fúrószár, a játék bezárása után is.','It drills by itself while it has pipe, even after the game is closed.'):L('Van elég fúrószár a legmélyebb olajig is.','There is enough pipe for even the deepest oil.')}</p>`}
   return h},
  ui(){const e=$('rgP');if(!e)return;const h=RIG.html();if(h!==uk){uk=h;e.innerHTML=h}},
- open(){if(typeof document==='undefined'||!document.createElement||$('rgP'))return;try{if(W.SRF)SRF.close();if(W.STO)STO.close();if(W.SHD&&SHD.open)SHD.toggle(false)}catch(e){}
+ open(){if(typeof document==='undefined'||!document.createElement||!RIG.here()||$('rgP'))return;try{if(W.SRF)SRF.close();if(W.STO)STO.close();if(W.SHD&&SHD.open)SHD.toggle(false)}catch(e){}
   const e=document.createElement('div');e.id='rgP';e.setAttribute('role','dialog');e.setAttribute('aria-label','SG-3');document.body.appendChild(e);RIG.isOpen=true;uk='';RIG.step();RIG.ui();
   e.addEventListener('click',q=>{q.stopPropagation();const b=q.target.closest&&q.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.getAttribute('data-a');if(a==='x')return RIG.close();if(a==='log')RIG.logistics();else RIG.buy(+a.slice(1));RIG.ui()})},
  close(){RIG.isOpen=false;const e=$('rgP');if(e)e.remove()},
  frame(dt){if(typeof S==='undefined'||W.INTRO&&INTRO.on)return;pt+=dt;if(pt>=.1){pt=0;RIG.step()}
-  if(!RIG.isOpen)return;if(typeof tab!=='undefined'&&tab!==0||$('mm'))return RIG.close();ut+=dt;if(ut>=.5){ut=0;RIG.ui()}}
+  if(!RIG.isOpen)return;if(typeof tab!=='undefined'&&tab!==0||$('mm')||!RIG.here())return RIG.close();ut+=dt;if(ut>=.5){ut=0;RIG.ui()}}
 };
 W.RIG=RIG;
 if(W.on){const E=(n,e)=>{if(W.DBG)DBG.err=n+': '+(e.message||e)};

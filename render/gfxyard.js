@@ -68,7 +68,7 @@ const GYARD={built:false,st:{draw:0},
   const sg=k.SIGN,sx=(k.X0+k.X1)/2-sg[0]/2;R(c,P,X(sx),Y(zb+sg[1]+.1),sg[0],sg[1],S.hx(sg[2]));GB().text(c,P,L('DEPÓ','DEPOT'),X(sx+sg[0]/2),Y(zb+.1+sg[1]/2),sg[1]*.62,sg[3])}},
  // képkocka (GBASE.lay hívja): a három szelet sütve, elhelyezve; a tető y-a (CSS px)
  draw(V,tint,lg){if(!GYARD.built)return 1e9;const Bs=GB(),S=G0(),base=((S.ver*4+Bs.pick(V.K))*4)*2+lg,O=D.OIL,Y5=D.YARD;let top=1e9;
-  Bs.bake('oil',base,O.BOX[0],O.BASE[0]+O.H+O.DOME+.4,O.BOX[1],O.BASE[0]+O.H+O.DOME+.4,GYARD.fO);top=Math.min(top,Bs.place('oil',V,tint));
+  if(W.RIG&&!RIG.here())Bs.B.oil.s.visible=false;/* v7.67: az SG-3 tartálya a túloldalon nincs */else{Bs.bake('oil',base,O.BOX[0],O.BASE[0]+O.H+O.DOME+.4,O.BOX[1],O.BASE[0]+O.H+O.DOME+.4,GYARD.fO);top=Math.min(top,Bs.place('oil',V,tint))}
   for(let i=0;i<2;i++){const bk=Y5.BAKE[i];Bs.bake(YK[i+1],base,bk[0],Y5.TOP,bk[1],Y5.TOP,i?GYARD.fY2:GYARD.fY1);top=Math.min(top,Bs.place(YK[i+1],V,tint))}
   GYARD.st.draw++;return top}
 };

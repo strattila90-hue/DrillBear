@@ -34,6 +34,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.67 – SG-3 stands on the starting side only
+
+- The SG-3 tower, its drill string, oil tank and trucks are only on the side you started from. It keeps drilling and earning while you are on the far side.
+
 ## What's new in v7.66 – the SG-3 looks for oil by itself
 
 - **Buy drill pipe, nothing else:** the SG-3 tower drills on its own, about 1 m per second, even while you play elsewhere or the game is closed. No upgrades, bit changes or manual controls.

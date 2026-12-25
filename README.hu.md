@@ -106,6 +106,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.67 – az SG-3 csak az indulási oldalon áll
+
+- Az SG-3 tornya, fúrószára, olajtartálya és teherautói csak azon az oldalon állnak, ahonnan indultál. Közben a túloldalról is tovább fúr és fizet.
+
 ## v7.66 – az SG-3 magától keres olajat
 
 - **Csak fúrószárat kell venni:** az SG-3 magától fúr, másodpercenként kb. 1 métert, akkor is, ha mással játszol vagy bezártad a játékot. Nincs fejlesztés, fejcsere és kézi vezérlés.

@@ -16,7 +16,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  init(){if(SBK.T.length)return true;const C=SD()&&SD().SBAKE;if(!C)return false;for(let i=0;i<C.MAX_T;i++){const o=mk();if(!o)return false;SBK.T.push(o)}
   SBK.tr=[mk(),mk(),mk()];if(!SBK.tr[2])return false;SBK.up=C.UP_M;SBK.dn=C.DN_M;return true},
  // a sütés kulcsa (egész): napszak-lépcső, nyelv, labor-, torony-, trafószint, világítás
- key(){let lab=0,rig=0,tr=1,lg=0;try{lab=W.SRF?SRF.lv('lab')|0:0;rig=W.RIG?RIG.st().lv|0:0;tr=W.SRF?SRF.lv('tr')|0:1;lg=W.I18N&&I18N.lang!=='hu'?1:0}catch(e){}
+ key(){let lab=0,rig=0,tr=1,lg=0;try{lab=W.SRF?SRF.lv('lab')|0:0;rig=W.RIG?RIG.lvl():0;tr=W.SRF?SRF.lv('tr')|0:1;lg=W.I18N&&I18N.lang!=='hu'?1:0}catch(e){}
   const S=G0(),G=W.GFX;return(((((lg*8+cl(lab,0,7))*8+cl(rig,0,7))*4+cl(tr,0,3))*2+(W.SFL&&SFL.cur?1:0))*64+((S.ver|0)&63))*16+(((G&&G.gen)|0)&15)},
  // a zóna sík-e (domb nélkül): a csempék a vízszintes talajvonalra sülnek
  isFlat(){const H=W.HILL,Z=SD().SBAKE.ZONE;if(!H||!H.E)return true;const e0=H.e0||0;if(SBK.fl0===e0&&SBK.flat>=0)return SBK.flat===1;let ok=1;
@@ -72,7 +72,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
   for(let i=0;i<B.car.length;i++){const s=B.car[i];if(!s.visible)continue;const o=tr[B.load[i].visible?1:0],mh=m*s.height;x.drawImage(o.c,s.x-s.width/2,s.y-s.height-mh,s.width,s.height+mh)}
   const l=B.loco;if(l.visible){const mh=m*l.height;x.drawImage(tr[2].c,l.x-l.width/2,l.y-l.height-mh,l.width,l.height+mh)}
   // a C2D szerkezet-rajz kihagyása (ezek a csempéken vannak)
-  if(W.GSITE){const g=GSITE.on;let rig=0;try{rig=W.RIG?RIG.st().lv|0:0}catch(e){}g.lab=true;g.rig=rig>=1;g.pad=true}
+  if(W.GSITE){const g=GSITE.on;let rig=0;try{rig=W.RIG?RIG.lvl():0}catch(e){}g.lab=true;g.rig=rig>=1;g.pad=true}
   SBK.act=true;return true}
 };
 W.SBK=SBK;
