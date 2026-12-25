@@ -34,5 +34,5 @@ W.SIGNDATA=F({
  GEN_K:.15,GLOW_S:1.6            // trafó: generátorfogyasztás szintenként; a zöld szegély lüktetési ideje (s)
 });
 // nagy fejlesztés gomb a játéktér alján (js/bldgo.js): az épületek közepe (x, m), a gép közepe az orrától (m), hatótáv (m), frissítés (s)
-W.BGODATA=F({X:F({ws:-35,fu:-19.5,tr:18.5,lab:33,lift:0}),MID:9,REACH:9,DEPTH:1.2,PER_S:.2});
+W.BGODATA=F({X:F({ws:-35,fu:-19.5,tr:18.5,lab:33,lift:0,rig:56}),MID:9,REACH:9,DEPTH:1.2,PER_S:.2});
 })(typeof window!=='undefined'?window:globalThis);

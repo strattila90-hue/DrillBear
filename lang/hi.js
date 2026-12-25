@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"क्षतिग्रस्त, बेस पर मरम्मत करें।",
 "Badly damaged, go home!":"बुरी तरह क्षतिग्रस्त, घर लौटें!",
 "Dents: {0}%":"धँसाव: {0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"मशीन के हिस्से: हरा ठंडा, पीला गर्म, लाल अत्यधिक गर्म"
+"Machine parts: green is cool, yellow is warm, red is overheated":"मशीन के हिस्से: हरा ठंडा, पीला गर्म, लाल अत्यधिक गर्म",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} SG-3 को तेल मिला! लॉजिस्टिक्स बनाएँ।",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} SG-3 रुक गया: ड्रिल पाइप खत्म हो गए।",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} लॉजिस्टिक्स आ गया: तेल अब हर घंटे कमाई देगा।",
+"Drilling, looking for oil":"ड्रिलिंग जारी, तेल की खोज",
+"Stopped: no drill pipe":"रुका हुआ: ड्रिल पाइप नहीं",
+"It struck oil!":"तेल मिल गया!",
+"Producing oil":"तेल उत्पादन जारी",
+"every hour":"हर घंटे",
+"Earned so far":"अब तक की कमाई",
+"It also pays while the game is closed, for up to 24 hours.":"खेल बंद होने पर भी कमाई होती है, अधिकतम 24 घंटे तक।",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"पंप, टैंक और ट्रक यहाँ आकर लगातार तेल ले जाएँगे।",
+"Income per hour":"प्रति घंटा आय",
+"Build logistics":"लॉजिस्टिक्स बनाएँ",
+"Drill pipe":"ड्रिल पाइप",
+"Drill pipe in stock":"स्टॉक में ड्रिल पाइप",
+"It drills by itself while it has pipe, even after the game is closed.":"पाइप रहने तक अपने-आप ड्रिल करता है, खेल बंद होने पर भी।",
+"There is enough pipe for even the deepest oil.":"सबसे गहरे तेल तक के लिए पर्याप्त पाइप हैं।",
+"SG-3 drilling speed +25%":"SG-3 ड्रिलिंग गति +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

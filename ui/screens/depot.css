@@ -38,8 +38,6 @@ html.dpon #perfC.fx{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 275px);l
 .upP small{color:#b9a581}
 .upR{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:#cdb98e}
 .upR b{color:#e8d9b8}
-#rgOv .rgShop{display:flex;flex-direction:column;gap:4px;padding:6px 8px 0}
-#rgOv .rgShop .mu{font-size:11px;opacity:.7}
 /* ===== v5.25 L-alakú vezérlés: irány-kereszt középen ÁLLJ, jobbra-lent L alakban a funkciógombok ===== */
 .dpad.dpL{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,44px);gap:6px}
 .dpL .dpU{grid-area:1/2}

@@ -150,12 +150,12 @@ t('Műhely-kártya HU/EN, vásárlás (S.pdl, a régi lapát szintje), diagnoszt
  S.cash=2e5;S.depth=0;S.x=0;S.st='idle';LK.buy();eq(S.pdl,1);near(S.cash,5e4,1e-6);LK.buy();eq(S.pdl,1,'nincs elég pénz');
  const out=[];LK.last.n=1;LK.last.R=9;LK.dtext(out,(a,b)=>a);ok(out.join('\n').includes('Dörzspajzs')&&/Csuklószög/.test(out.join('\n'))&&/Utolsó forduló: R 9/.test(out.join('\n')));const oe=[];LK.dtext(oe,(a,b)=>b);ok(/Friction shield/.test(oe.join('\n')));
  ok(/LK\.dtext\(out,T\)/.test(rd('js/diag.js')));const DL=sb.DLOG;ok(DL&&DL.C.LKT&&DL.C.LKX&&DL.C.LKC);DL.add(DL.C.LKT,9,31.5,'');ok(/Csuklós forduló: R 9 m, 32 s|Csuklós forduló: R 9 m, 31\.5 s/.test(DL.line(DL.n-1,false)));ok(/Articulated turn/.test(DL.line(DL.n-1,true)))});
-t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26.1, drillup-v298',()=>{
+t('zero-GC a lépésben és a rajzban (cap, sync, post, envUp, pose, frame, back, front, plate, gap, rebuild); bekötés: szkriptsor, sw, VER 7.26.1, drillup-v299',()=>{
  const g=boot(),LK=g.sb.LK,nc=f=>body(f).replace(/catch\((e|err)\)\{\}/g,'catch(e){0}');for(const k of['cap','sync','post','envUp','pose','frame','back','front','plate','gap','rebuild','inCut','abort','go'])noGC(nc(LK[k]).replace(/LK\.begin\(pl\)/,''),'LK.'+k);
  const ix=rd('index.html'),sw=rd('sw.js'),F=['data/blade.js','core/terrain/cutprof.js','core/physics/blade.js','js/blade.js'];
  ok(ix.includes('<script src="core/physics/paddle.js"></script><script src="data/blade.js"></script><script src="core/terrain/cutprof.js"></script><script src="core/physics/blade.js"></script><script src="data/joint.js"></script><script src="core/physics/joint.js"></script><script src="js/blade.js"></script>'),'v7.27: a csukló fájljai a lemezkar előtt');
  for(const f of F)ok(sw.includes("'"+f+"'"),'sw: '+f);ok(!sw.includes("'js/paddle.js'"));ok(ix.includes('if(window.LK)dist=LK.cap(dist,dt,back);')&&ix.includes('const _lk=window.LK?(window.LKV?LKV.pose():LK.pose()):null,_ah=_lk')&&ix.includes('if(_lk){const fY=Math.cos(yaw)>=0?1:-1;let tA=fY===faceT?angT:angT+Math.PI;'));
- ok(/VER='7\.65'/.test(ix));ok(sw.includes("V='drillup-v298'"));ok(g.sb.MODS.includes('lk'))});
+ ok(/VER='7\.66'/.test(ix));ok(sw.includes("V='drillup-v299'"));ok(g.sb.MODS.includes('lk'))});
 group('Z142) v7.26.1 lemezkar – javítás: egyetlen tájolás-forrás (nincs kilengés), nincs szabadesés a lépcsős íven, holtpont-mentes marás, láncfűrész-penge rajz');
 // vízszintes járatból fordul (a = a menetirány, b = az új irány); a forduló végéig figyeli a zuhanást, a megszakítást, a pályától való távolságot és a tájolást
 function hturn(a,b,d){const g=boot({seed:1,oldv:1}),T=g.T,S=T.S,A=g.sb.ARC,LK=g.sb.LK,N=g.sb.NET;S.u.f=Math.max(0,T.HD.length-1);g.engineOn();const vx=a==='R'?1:-1;

@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"Пошкоджений, відремонтуй на базі.",
 "Badly damaged, go home!":"Сильно пошкоджений, повертайся додому!",
 "Dents: {0}%":"Вм’ятини: {0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"Частини машини: зелена холодна, жовта тепла, червона перегріта"
+"Machine parts: green is cool, yellow is warm, red is overheated":"Частини машини: зелена холодна, жовта тепла, червона перегріта",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} SG-3 знайшла нафту! Побудуй логістику.",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} SG-3 зупинилася: закінчилися бурильні труби.",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} Логістика прибула: нафта тепер приносить дохід щогодини.",
+"Drilling, looking for oil":"Бурить, шукає нафту",
+"Stopped: no drill pipe":"Стоїть: немає бурильних труб",
+"It struck oil!":"Знайдено нафту!",
+"Producing oil":"Видобуває нафту",
+"every hour":"щогодини",
+"Earned so far":"Зароблено досі",
+"It also pays while the game is closed, for up to 24 hours.":"Приносить дохід і при закритій грі, щонайбільше 24 години.",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"Сюди прибудуть насос, резервуар і вантажівки, що постійно вивозитимуть нафту.",
+"Income per hour":"Дохід за годину",
+"Build logistics":"Побудувати логістику",
+"Drill pipe":"Бурильні труби",
+"Drill pipe in stock":"Бурильні труби на складі",
+"It drills by itself while it has pipe, even after the game is closed.":"Бурить сама, доки є труби, навіть коли гру закрито.",
+"There is enough pipe for even the deepest oil.":"Труб вистачить навіть до найглибшої нафти.",
+"SG-3 drilling speed +25%":"Швидкість буріння SG-3 +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

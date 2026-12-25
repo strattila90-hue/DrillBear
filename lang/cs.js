@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"Poškozený, oprav ho na základně.",
 "Badly damaged, go home!":"Vážně poškozený, jeď domů!",
 "Dents: {0}%":"Promáčkliny: {0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"Části stroje: zelená je chladná, žlutá teplá, červená přehřátá"
+"Machine parts: green is cool, yellow is warm, red is overheated":"Části stroje: zelená je chladná, žlutá teplá, červená přehřátá",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} SG-3 našla ropu! Postav k ní logistiku.",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} SG-3 se zastavila: došly vrtné tyče.",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} Logistika dorazila: ropa odteď vydělává každou hodinu.",
+"Drilling, looking for oil":"Vrtá, hledá ropu",
+"Stopped: no drill pipe":"Stojí: chybí vrtné tyče",
+"It struck oil!":"Našla ropu!",
+"Producing oil":"Těží ropu",
+"every hour":"každou hodinu",
+"Earned so far":"Dosud vyděláno",
+"It also pays while the game is closed, for up to 24 hours.":"Vydělává i při vypnuté hře, nejvýše 24 hodin.",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"Přijede sem čerpadlo, nádrž a nákladní auta, která ropu nepřetržitě odvážejí.",
+"Income per hour":"Příjem za hodinu",
+"Build logistics":"Postavit logistiku",
+"Drill pipe":"Vrtné tyče",
+"Drill pipe in stock":"Vrtné tyče na skladě",
+"It drills by itself while it has pipe, even after the game is closed.":"Vrtá sama, dokud má tyče, i po zavření hry.",
+"There is enough pipe for even the deepest oil.":"Tyčí je dost i k nejhlubší ropě.",
+"SG-3 drilling speed +25%":"Rychlost vrtání SG-3 +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

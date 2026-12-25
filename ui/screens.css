@@ -22,13 +22,6 @@
 /* --- Főmenü: az „Indulás / Folytatás” hősgomb a primary gombcsalád nagy változata ------------------------------ */
 #mm .m3go{padding:0;animation:none}
 
-/* --- Fúróállomás (rig) panel: a gombcsalád magasabb gombjai keskeny kijelzőn is elférjenek ---------------------- */
-#rgOv .rgCtl .du-btn{min-width:0;padding:0 var(--sp-2);font-size:var(--text-sm);line-height:var(--lh-tight);white-space:normal}
-#rgOv .rgCtl .du-btn--icon,#rgOv .rgCtl #rgZm{flex:none;width:var(--touch-min)}
-#rgOv .rgCtl:not(.rgSl){flex-wrap:wrap}#rgOv .rgCtl .b,#rgOv .rgCtl #rgTrip{flex:1 1 40%}
-#rgOv .rgTop{border-radius:0}
-#rgOv .rgSl{display:grid;grid-template-columns:auto var(--touch-min) minmax(0,1fr) var(--touch-min);gap:var(--sp-2) var(--sp-2)}
-#rgOv .rgSl .du-btn{width:var(--touch-min);padding:0}
 
 /* --- Érintési célok (≥ --touch-min = 44px). Ahol a látható méret a sűrű HUD miatt kisebb, ott láthatatlan
    párnázás + negatív margó adja a 44px-es találati felületet, az elrendezés nem mozdul. ---------------------------- */

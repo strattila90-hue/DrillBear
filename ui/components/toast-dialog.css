@@ -24,7 +24,6 @@ body.cin #toast{display:none!important}
 #toast{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(92vw,420px);box-sizing:border-box;padding:8px 12px!important;font-size:13px!important;text-align:center;top:calc(env(safe-area-inset-top,0px) + 50px)!important;z-index:80!important}
 #iosHint{bottom:auto!important;top:64px}
 #iosHint button{width:28px;height:28px;border-radius:50%;background:#d62f27!important;color:#fff!important;border:2px solid #fff!important;font-size:14px;padding:0;top:50%!important;transform:translateY(-50%)}
-body.rgOn #toast{display:none!important}
 /* ===== v5.21 ikonok és elrendezés ===== */
 #toast{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* ===== v5.55: natív app-érzet ===== */

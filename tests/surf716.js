@@ -50,13 +50,13 @@ t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a 
 t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
  const g=boot(),S=g.T.S;S.depth=0;S.x=0;g.T.S.gon=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín, generátor ki');/* v7.32: járó generátorral, sötétben a lámpák égnek (tests/play732.js) */S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
 t('v7.16 F3 K1/K4: felszíni épületek és labor befagyasztva (szint és hatás marad, nincs pénzlevonás), fix SG-3 torony, a fúrószár (cső) vehető; v7.19: a depó fül újra fejleszthető; HU/EN',()=>{
- const g=boot(),S=g.T.S,sb=g.sb,F=sb.FREEZE;ok(!F.SURF&&!F.DEPOT&&F.RIG,'v7.34: a felszíni épületek fejleszthetők');F.SURF=true;/* a zár működése bekapcsolva; a feloldott állapot: tests/sci733.js */g.engineOn&&g.engineOn();S.depth=0;S.x=0;S.st='idle';S.cash=1e12;S.bl={ws:2,fu:3,tr:1,on:{}};S.bd={s:5,b:3,v:2,m:1};
+ const g=boot(),S=g.T.S,sb=g.sb,F=sb.FREEZE;ok(!F.SURF&&!F.DEPOT,'v7.34: a felszíni épületek fejleszthetők');F.SURF=true;/* a zár működése bekapcsolva; a feloldott állapot: tests/sci733.js */g.engineOn&&g.engineOn();S.depth=0;S.x=0;S.st='idle';S.cash=1e12;S.bl={ws:2,fu:3,tr:1,on:{}};S.bd={s:5,b:3,v:2,m:1};
  const R=sb.SRF,D=sb.DEP;const d0=R.disc('ws');R.up('ws');eq(R.lv('ws'),2,'műhely szint marad');eq(R.disc('ws'),d0,'hatás marad');eq(R.cost('ws'),0);eq(R.cost('lab'),0);eq(S.cash,1e12);
  eq(D.gain('s'),true,'v7.19: a depó fejleszthető');const c0=S.cash;D.upgrade('s');eq(S.bd.s,6,'raktártelep +1 szint');ok(S.cash<c0,'a fejlesztés pénzbe kerül');S.cash=1e12;
  F.DEPOT=true;const bd=JSON.stringify(S.bd);D.upgrade('s');D.upgradeMax('b',50);eq(JSON.stringify(S.bd),bd,'befagyasztva a depó szintek maradnak');eq(D.gain('s'),false);eq(S.cash,1e12);F.DEPOT=false;
  const lab0=sb.GEO.ens().lab.lv;sb.LAB.buy();eq(sb.GEO.ens().lab.lv,lab0);eq(S.cash,1e12);
- S.rg={lv:3};const RG=sb.RIG;eq(RG.st().lv,3,'elért toronyszint marad');eq(RG.build(),false);eq(RG.st().lv,3);S.rg={lv:0};eq(RG.st().lv,1,'fix állomás');ok(RG.buy('t',2)&&RG.st().inv.t>=2,'fúrószár vehető');
- const en=sb.I18N_DICT;for(const k of['LOCK','TAG','RIG'])ok(typeof en[F.TXT[k]]==='string'&&en[F.TXT[k]].length>3,'EN: '+k);
+ S.rg={lv:3};const RG=sb.RIG;eq(RG.st().lv,3,'elért toronyszint marad');ok(!RG.build,'toronyfejlesztés nincs');S.rg={lv:0};eq(RG.st().lv,1,'fix állomás');ok(RG.buy(2)&&RG.st().inv.s>=2,'fúrószár vehető');
+ const en=sb.I18N_DICT;for(const k of['LOCK','TAG'])ok(typeof en[F.TXT[k]]==='string'&&en[F.TXT[k]].length>3,'EN: '+k);
  const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('data/freeze.js')&&sw.includes('data/freeze.js'))});
 t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi út, kulcs, LRU-hely, képkockánként legfeljebb egy sütés, foglalásmentes rajz; listák',()=>{
  const g=boot(),sb=g.sb,B=sb.SBK,C=sb.GSDATA.SBAKE;ok(B&&B.on&&C);ok(C.ZONE[0]<C.ZONE[1]&&C.K_REF>0&&C.MAX_T>=2&&C.TILE_M>0&&C.TILE_M*C.K_REF*3<=2048&&C.TOL>0);

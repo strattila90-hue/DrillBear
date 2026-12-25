@@ -34,6 +34,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.66 – the SG-3 looks for oil by itself
+
+- **Buy drill pipe, nothing else:** the SG-3 tower drills on its own, about 1 m per second, even while you play elsewhere or the game is closed. No upgrades, bit changes or manual controls.
+- **It strikes oil** somewhere between 1200 and 2600 m, at a different depth in every save, and a black fountain shoots up from the tower.
+- **Build logistics once:** a pump, a tank and trucks settle there, and the oil pays 250,000 Ft every real hour, for up to 24 hours while the game is closed.
+- **The drill pipe is visible underground** down to its real depth; your machine simply passes in front of it.
+
 ## What's new in v7.65 – a shield you can read at a glance
 
 - **Large percentage in the top bar** next to a shield icon that empties as the armour wears: green, yellow, red.

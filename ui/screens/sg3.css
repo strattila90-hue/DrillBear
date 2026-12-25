@@ -1,0 +1,16 @@
+/* ui/screens/sg3.css – az SG-3 kártyája (js/rig.js); a kerete azonos a pajzséval (ui/screens/shield.css) */
+#rgP{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--tpb,56px) + 6px);z-index:8780;width:min(94vw,380px);max-height:calc(100dvh - var(--tpb,56px) - 90px);overflow:auto;box-sizing:border-box;padding:12px 16px 16px;border:2px solid #b98440;border-radius:16px;background:linear-gradient(180deg,#241a11,#120c07);box-shadow:0 14px 36px rgba(0,0,0,.75);font:var(--text-sm)/1.4 var(--font-body);color:var(--text-1);font-variant-numeric:lining-nums;animation:shIn .18s ease-out both}
+#rgP .shH{display:flex;align-items:center;justify-content:space-between}
+#rgP .shH b{font:700 var(--text-xl)/1.2 var(--font-display)}
+#rgP .shH .shX{min-height:44px!important;height:44px;width:48px}
+#rgP .sgS{margin:0;text-align:center;font-weight:600;font-size:var(--text-base);color:#8fe07a}
+#rgP .s-stop{color:#ff6a50}#rgP .s-oil{color:#ffc04a}
+#rgP .sgN{margin:6px 0 12px;text-align:center}
+#rgP .sgN b{display:block;font:700 clamp(34px,11vw,48px)/1.1 var(--font-mono);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--c-copper-300)}
+#rgP .sgN small{font-size:var(--text-sm);color:var(--text-2)}
+#rgP .sgR{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(236,192,120,.22)}
+#rgP .sgR b{font-family:var(--font-mono);letter-spacing:-.03em;white-space:nowrap}
+#rgP .sgT{margin:8px 0;color:var(--text-2)}
+#rgP .sgB{display:grid;gap:8px;margin-top:8px}
+#rgP .sgB .du-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:0 16px;font-size:var(--text-base);font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){#rgP{animation:none}}

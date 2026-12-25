@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"損傷あり、基地で修理してください。",
 "Badly damaged, go home!":"深刻な損傷、すぐ帰還！",
 "Dents: {0}%":"へこみ：{0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"機体の各部：緑は低温、黄は高温、赤は過熱"
+"Machine parts: green is cool, yellow is warm, red is overheated":"機体の各部：緑は低温、黄は高温、赤は過熱",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} SG-3が石油を発見！物流を建設しよう。",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} SG-3停止：ドリルパイプがなくなりました。",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} 物流が到着：石油が毎時間収入を生みます。",
+"Drilling, looking for oil":"掘削中、石油を探索",
+"Stopped: no drill pipe":"停止中：ドリルパイプなし",
+"It struck oil!":"石油を発見！",
+"Producing oil":"石油を生産中",
+"every hour":"毎時",
+"Earned so far":"これまでの収入",
+"It also pays while the game is closed, for up to 24 hours.":"ゲームを閉じていても最大24時間分の収入が入ります。",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"ポンプ、タンク、トラックが配備され、石油を運び続けます。",
+"Income per hour":"毎時の収入",
+"Build logistics":"物流を建設",
+"Drill pipe":"ドリルパイプ",
+"Drill pipe in stock":"ドリルパイプの在庫",
+"It drills by itself while it has pipe, even after the game is closed.":"パイプがある限り、ゲームを閉じても自動で掘り続けます。",
+"There is enough pipe for even the deepest oil.":"最も深い石油まで届くパイプがあります。",
+"SG-3 drilling speed +25%":"SG-3の掘削速度 +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

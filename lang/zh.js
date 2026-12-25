@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"已受损，请回基地修理。",
 "Badly damaged, go home!":"严重受损，快回家！",
 "Dents: {0}%":"凹痕：{0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"机器部件：绿色为低温，黄色为温热，红色为过热"
+"Machine parts: green is cool, yellow is warm, red is overheated":"机器部件：绿色为低温，黄色为温热，红色为过热",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} SG-3 发现石油！快建设物流。",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} SG-3 已停止：钻杆用完了。",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} 物流已到位：石油现在每小时都有收入。",
+"Drilling, looking for oil":"钻探中，寻找石油",
+"Stopped: no drill pipe":"已停止：没有钻杆",
+"It struck oil!":"发现石油！",
+"Producing oil":"产油中",
+"every hour":"每小时",
+"Earned so far":"累计收入",
+"It also pays while the game is closed, for up to 24 hours.":"关闭游戏时也有收入，最多累计24小时。",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"油泵、油罐和卡车将进驻这里，持续运走石油。",
+"Income per hour":"每小时收入",
+"Build logistics":"建设物流",
+"Drill pipe":"钻杆",
+"Drill pipe in stock":"钻杆库存",
+"It drills by itself while it has pipe, even after the game is closed.":"只要有钻杆就会自动钻探，关闭游戏后也会继续。",
+"There is enough pipe for even the deepest oil.":"钻杆足够到达最深的石油。",
+"SG-3 drilling speed +25%":"SG-3 钻探速度 +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

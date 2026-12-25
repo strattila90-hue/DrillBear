@@ -186,31 +186,8 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 #stoCard:not(.open) .stb{display:none}
 #stoCard .sth{cursor:pointer}
 #stoCard:not(.open) .sth{margin-bottom:0}
-/* SG-3 fúróállomás */
-#rgBtn{position:absolute;left:52px;bottom:34px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(180,40,30,.7);color:#fff;font-size:18px;padding:0;cursor:pointer;display:none}
-#rgOv{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:#0b0812;color:#f3ead8;font:13px var(--ui-font);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#rgOv .rgTop{display:flex;align-items:center;gap:8px;padding:6px 10px;background:linear-gradient(90deg,#b8261b,#d9452c 60%,#1d4f9a);font-size:15px}
-#rgOv .rgTop span{opacity:.9;font-size:12px;margin-left:auto}
-#rgOv .rgX{background:rgba(0,0,0,.25);border:0;color:#fff;font-size:18px;border-radius:8px;width:36px;height:32px;cursor:pointer}
 #rgc{flex:1;min-height:200px;width:100%;display:block;touch-action:none}
-#rgOv .rgCtl{display:flex;gap:6px;padding:6px 8px 0;align-items:center}
-#rgOv .rgCtl .b{flex:1;margin:0;padding:10px 6px;font-size:14px}
-#rgOv .rgB{background:linear-gradient(#4a4f5c,#2b2e36);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:9px 10px;font:700 14px var(--ui-font);cursor:pointer;min-width:40px}
-#rgOv .rgB:active{transform:translateY(1px)}
-#rgOv .rgB:disabled,#rgOv .b:disabled{opacity:.45}
-#rgOv .rgB.on{background:linear-gradient(#2fbf96,#1a7c60)}
-#rgOv .rgSl{font-size:12px}
-#rgOv .rgSl b{min-width:44px;text-align:center}
-#rgOv .rgSl span{opacity:.8}
-#rgOv .rgP{display:flex;gap:4px;align-items:stretch}
-#rgOv .rgP .rgB{padding:4px 8px;font-size:12px}
-#rgOv .rgFoot{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 8px}
-#rgOv .rgFoot .b{flex:1 1 100%;margin:0;padding:9px}
-#rgOv .rgFoot .rgB{flex:1 1 0;min-width:min-content;max-width:100%;flex-direction:column;gap:2px;min-height:74px!important;font-size:12px;line-height:1.15;letter-spacing:0}#rgOv .rgP .rgB{min-height:66px!important}
 /* v7.58: kis kijelzőn a panel görgethető, a kép nem zsugorodik 200 képpont alá */
-#rgOv{overflow-y:auto;overscroll-behavior:contain}#rgOv>*{flex-shrink:0}#rgOv>#rgc{flex:1 0 200px;min-height:200px}#rgOv>.rgTop{position:sticky;top:0;z-index:2}
-body.cin #rgBtn{display:none!important}
-body.rgOn #tutBox,body.rgOn #srfCard{display:none!important}
 /* az .icn alapszabálya: ui/components.css (ikoncsalád) */
 .dock .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px!important;line-height:1.1;padding:6px 0!important;min-height:46px!important}
 .dock .tb .icn{width:19px;height:19px}
@@ -220,7 +197,6 @@ body.rgOn #tutBox,body.rgOn #srfCard{display:none!important}
 .pb.stop b .icn{width:22px;height:22px}
 #bBK b .icn,#bSP b .icn{width:22px;height:22px;stroke-width:2.2}
 #cinBtn,#pnBtn,#lgBtn,#lecBtn{display:flex;align-items:center;justify-content:center}
-#rgBtn .icn{display:block;margin:auto}
 #cinBtn .icn,#pnBtn .icn,#rgBtn .icn,#lgBtn .icn,#lecBtn .icn{width:20px;height:20px}
 .pb b .icn{width:30px;height:30px;stroke-width:3}
 .pb.stop{display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:10px}

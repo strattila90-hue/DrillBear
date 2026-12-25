@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"متضرر، أصلحه في القاعدة.",
 "Badly damaged, go home!":"متضرر بشدة، عد إلى القاعدة!",
 "Dents: {0}%":"انبعاجات: {0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"أجزاء الآلة: الأخضر بارد والأصفر دافئ والأحمر محموم"
+"Machine parts: green is cool, yellow is warm, red is overheated":"أجزاء الآلة: الأخضر بارد والأصفر دافئ والأحمر محموم",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} عثر SG-3 على النفط! ابنِ الخدمات اللوجستية.",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} توقف SG-3: نفدت أنابيب الحفر.",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} وصلت الخدمات اللوجستية: النفط يدر المال كل ساعة.",
+"Drilling, looking for oil":"يحفر بحثًا عن النفط",
+"Stopped: no drill pipe":"متوقف: لا توجد أنابيب حفر",
+"It struck oil!":"عثر على النفط!",
+"Producing oil":"ينتج النفط",
+"every hour":"كل ساعة",
+"Earned so far":"المكسب حتى الآن",
+"It also pays while the game is closed, for up to 24 hours.":"يدر المال حتى عند إغلاق اللعبة، لمدة أقصاها 24 ساعة.",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"تأتي مضخة وخزان وشاحنات إلى هنا وتنقل النفط باستمرار.",
+"Income per hour":"الدخل في الساعة",
+"Build logistics":"بناء الخدمات اللوجستية",
+"Drill pipe":"أنابيب الحفر",
+"Drill pipe in stock":"أنابيب الحفر في المخزن",
+"It drills by itself while it has pipe, even after the game is closed.":"يحفر تلقائيًا ما دامت الأنابيب متوفرة، حتى بعد إغلاق اللعبة.",
+"There is enough pipe for even the deepest oil.":"الأنابيب كافية حتى لأعمق نفط.",
+"SG-3 drilling speed +25%":"سرعة حفر SG-3 +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -583,31 +583,6 @@ t('első megnyitáskor (nincs mentett nyelv) a játék angol; a nyelvválasztó 
 t('kompatibilitás: .at(), flat, flatMap, fromEntries pótlása; régi böngésző-figyelmeztetés az oldalban',()=>{const g=boot();const ev=x=>require('vm').runInContext(x,g.sb);eq(ev('[1,2,3].at(-1)'),3);eq(ev('"abc".at(-1)'),'c');eq(ev('[[1],[2,[3]]].flat(2)'),[1,2,3]);const fs=require('fs');ok(/js\/compat\.js/.test(fs.readFileSync('index.html','utf8')));ok(/js\/compat\.js/.test(fs.readFileSync('sw.js','utf8')))});
 t('daru: a futómacska a fül fölé áll (függőleges kötél), a rajz éjjel-nappal hibátlan',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.fuel=900;S.depth=0;S.x=0;S.set.erect=1;const e=[];try{g.sb.HYD.start('up')}catch(x){}for(let i=0;i<90;i++)e.push(...g.frames(2,60));eq(e,[])});
 
-group('Z15) SG-3 fúróállomás (szakaszos mélyfúrás)');
-const rig=(fz)=>{const g=boot(),R=g.sb.RIG,S=g.T.S;if(!fz){g.sb.FREEZE.RIG=false;if(S.rg)S.rg.lv=0}S.cash=1e12;return{g,R,S}};/* v7.16: a régi toronymechanika tesztjei befagyasztás nélkül */
-t('hőmérséklet: 12 km-en ~180 °C (Kola), a felszínen ~8 °C',()=>{const{R}=rig();near(R.temp(12000),180,2);near(R.temp(0),8,.1)});
-t('építés pénzbe kerül; nélküle nem lehet csövet felcsavarni',()=>{const{R,S}=rig();ok(/építsd fel/.test(R.canAdd()));const c0=S.cash;eq(R.build(),true);eq(c0-S.cash,R.RIGS[0][7]);eq(R.st().lv,1)});
-t('szakaszos fúrás: egy gyertyányit fúr, utána új cső kell; a cső a raktárból fogy',()=>{const{R}=rig();R.build();R.buy('s',3);R.st().sel='s';eq(R.add(),true);eq(R.st().inv.s,2);for(let i=0;i<30;i++)R.step(.05);R.toggle();eq(R.ph,'drill');for(let i=0;i<4000&&R.ph==='drill';i++)R.step(.05);eq(R.st().d,12);eq(R.ph,'idle');ok(R.canAdd()==='');eq(R.add(),true);eq(R.st().p.length,2)});
-t('nincs cső a raktárban → érthető üzenet, nem csavar fel',()=>{const{R}=rig();R.build();ok(/Kevés cső/.test(R.canAdd()));eq(R.add(),false)});
-t('felhajtóerő: 1000 alumínium cső + BHA horogterhelése ≈ 128 t (5. szint)',()=>{const{R}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='a'.repeat(1000);g.d=12000;near(R.load(0,false).hook,192*(1-1.25/2.78)+26*(1-1.25/7.85),2)});
-t('nehéz acélszál túlterhelődik: a felcsavarást megtagadja',()=>{const{R}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='s'.repeat(900);g.d=900*12;g.inv.s=10;g.sel='s';ok(/túlterhel|nem bírja/.test(R.canAdd()));eq(R.add(),false);eq(g.p.length,900)});
-t('a forró mélységben az alumínium gyengül, az acél és a titán nem',()=>{const{R}=rig();const T=R.temp(12000);ok(R.hotF('a',T)<.8);eq(R.hotF('s',T),1);eq(R.hotF('t',T),1);eq(R.hotF('a',R.temp(3000)),1)});
-t('csőtörés: halászat után a szál egy része a talpon marad, onnan oldalfúrással újra kell fúrni',()=>{const{R}=rig();R.build();const g=R.st();g.p='a'.repeat(20);g.d=240;R.brk(8,'teszt');eq(g.p.length,8);eq(g.lost,5);eq(g.inv.a,7);eq(g.d,180);eq(R.ph,'idle');ok(R.canAdd()===''||/Kevés cső/.test(R.canAdd()))});
-t('magminta csak új mélységért fizet (újrafúrásnál nem)',()=>{const{R,S}=rig();R.build();const g=R.st();g.p='a'.repeat(20);g.d=150;g.best=240;g.q=40;R.ph='drill';const c0=S.cash,k0=g.core;for(let i=0;i<300&&g.d<230;i++)R.step(.05);eq(g.core,k0);eq(S.cash,c0)});
-t('fejcsere pénz nélkül nem indul',()=>{const{R,S}=rig();R.build();const g=R.st();g.p='a';S.cash=0;R.startTrip();eq(R.ph,'idle')});
-t('túlterhelt szál fúrás közben eltörik',()=>{const{R}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='s'.repeat(950);g.d=950*12-6;g.wob=2;R.ph='drill';R.step(.05);ok(g.p.length<950,'eltört');ok(g.lost>0)});
-t('kevés iszap → furadék gyűlik → beragadás, túlhúzással kiszabadul',()=>{const{R}=rig();R.build();const g=R.st();g.p='a'.repeat(3);g.d=10;g.q=10;g.wob=20;R.ph='drill';for(let i=0;i<600&&R.ph==='drill';i++)R.step(.05);ok(g.cu<1);eq(R.ph,'idle')});
-t('kopott fúrófej megáll; kiemelés után új fej, kevesebb fáradás',()=>{const{R}=rig();R.build();const g=R.st();g.p='a'.repeat(3);g.d=10;g.bw=100;g.fa=.5;R.toggle();eq(R.ph,'idle');R.startTrip();eq(R.ph,'trip');for(let i=0;i<2000&&R.ph==='trip';i++)R.step(.05);eq(g.bw,0);near(g.fa,.2,1e-9)});
-t('mérföldkő és magminta pénzt ad',()=>{const{R,S}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='a'.repeat(140);g.d=1595;g.wob=10;g.q=40;const c0=S.cash;R.ph='drill';for(let i=0;i<200&&g.d<1610;i++)R.step(.05);ok(g.ms>=1);ok(g.core>=1);ok(S.cash>c0)});
-t('sérült mentés-adat javítva; mentés-betöltés megtartja az állomást',()=>{const g=boot();g.T.S.rg={lv:99,d:-5,p:'axs!t',inv:{a:-3,s:'x'},bw:500,wob:'z'};const R=g.sb.RIG,s=R.st();eq(s.lv,5);eq(s.p,'ast');eq(s.d,0);eq(s.inv,{a:0,s:0,t:0});eq(s.bw,100);eq(s.wob,6);
- s.inv.a=7;s.p='aa';s.d=20;g.T.save();const g2=boot({store:g.store});const s2=g2.sb.RIG.st();eq(s2.inv.a,7);eq(s2.p,'aa');eq(s2.d,20)});
-t('PDC fej puha kőzetben gyorsabb és lassabban kopik, keményben gyorsabban kopik',()=>{const run=(bi,d)=>{const{R}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='a'.repeat(Math.ceil((d+200)/12));g.d=d;g.best=d;g.bi=bi;g.q=60;R.ph='drill';for(let i=0;i<20;i++)R.step(.05);return{d:g.d-d,bw:g.bw}};
- const ts=run('t',500),ds=run('d',500),th=run('t',8000),dh=run('d',8000);ok(ds.d>ts.d*1.3,'PDC gyorsabb puhában');ok(ds.bw<ts.bw,'PDC kevésbé kopik puhában');ok(dh.bw>th.bw*1.5,'PDC gyorsan kopik keményben')});
-t('fejcsere: a választott típus kerül a lyukba, a PDC drágább',()=>{const{R,S}=rig();R.build();const g=R.st();g.p='a';g.d=5;g.bt='d';const c0=S.cash;R.startTrip();for(let i=0;i<400&&R.ph==='trip';i++)R.step(.05);eq(g.bi,'d');eq(c0-S.cash,6e4)});
-t('kiemelés közben nem lehet olcsóbban PDC-t szerezni: a fej a kiemelés indulásakor fizetődik és rögzül',()=>{const{R,S}=rig();R.build();const g=R.st();g.p='a';g.d=5;g.bt='t';const c0=S.cash;R.startTrip();eq(c0-S.cash,2e4);g.bt='d';for(let i=0;i<400&&R.ph==='trip';i++)R.step(.05);eq(g.bi,'t');eq(c0-S.cash,2e4)});
-t('magláda: új mélységért minta kerül bele, legfeljebb 16; mentés-javítás',()=>{const{R}=rig();for(let i=0;i<5;i++)R.build();const g=R.st();g.p='a'.repeat(200);g.d=1490;g.best=1490;g.q=60;g.wob=20;R.ph='drill';for(let i=0;i<400&&g.d<1520;i++)R.step(.05);ok(g.cs.length>=1);g.cs='0123456012345601234';R.st();eq(g.cs.length,16);const g2=boot();g2.T.S.rg={lv:1,cs:'01x9'+'0'.repeat(30)};eq(g2.sb.RIG.st().cs.length,16)});
-t('rajz a felszínen minden szinten kivétel nélkül; a nyitott állomás alatt a fő rajz szünetel',()=>{const g=boot();const R=g.sb.RIG,S=g.T.S;S.cash=1e12;let e=[];for(let i=0;i<=5;i++){if(i)R.build();e=e.concat(g.frames(4))}eq(e,[]);R.isOpen=true;let n=0;g.sb.on('world.back',()=>n++);g.frames(3);eq(n,0);R.isOpen=false;g.frames(2);ok(n>0)});
-
 group('Z16) Indítóállás és mechanikus műszerfal');
 t('nyitott világ: a platformon kívül is lehet lefelé fúrni',()=>{const g=boot(),T=g.T,S=T.S;g.engineOn();S.depth=0;S.x=40;S.tr=[['R',40]];S.fuel=900;T.go('D');g.frames(400);eq(S.st,'D');ok(S.depth>0,'mélység '+S.depth)});
 t('a platformon a daru középre húzza és felállítja a gépet, a hazaút-lista követi az elmozdulást',()=>{const g=boot({erect:1}),T=g.T,S=T.S;g.engineOn();S.set.erect=1;S.depth=0;S.x=4;S.tr=[['R',4]];S.fuel=900;S.set.sc=30;T.go('D');for(let i=0;i<400&&(g.sb.HYD.on()||S.depth<.5);i++)g.frames(1,16);ok(Math.abs(S.x)<.05,'középen: '+S.x);ok(S.depth>0,'fúr');const hx=S.tr.reduce((a,t)=>a+(t[0]=='R'?t[1]:t[0]=='L'?-t[1]:0),0);ok(Math.abs(hx-S.x)<1e-6,'útlista: '+JSON.stringify(S.tr))});
@@ -874,7 +849,7 @@ require('./v753')({group,t,eq,near,ok,boot});
 require('./v753b')({group,t,eq,near,ok,boot});
 require('./v756')({group,t,eq,near,ok,boot});require('./v758')({group,t,eq,near,ok,boot});require('./v760')({group,t,eq,near,ok,boot});
 require('./v757')({group,t,eq,near,ok,boot});
-require('./v762cert')({group,t,eq,near,ok,boot});require('./v764')({group,t,eq,near,ok,boot});require('./v765')({group,t,eq,near,ok,boot});
+require('./v762cert')({group,t,eq,near,ok,boot});require('./v764')({group,t,eq,near,ok,boot});require('./v765')({group,t,eq,near,ok,boot});require('./v766')({group,t,eq,near,ok,boot});
 require('./v762')({group,t,eq,near,ok,boot});
 require('./v759')({group,t,eq,near,ok,boot});
 require('./v755')({group,t,eq,near,ok,boot});

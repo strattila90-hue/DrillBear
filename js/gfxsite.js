@@ -84,7 +84,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,front:0,glow:0},ng:0,
   {let lt=night;try{lt=lt&&SRF.on('lab')}catch(e){}const X0=D.LAB.X-1,T=W.SCCDATA.TOP;
    Bs.bake('lab',base+l*4+(lt?2:0),X0,T,21,T,GSITE.fL[l*2+(lt?1:0)]);top=Math.min(top,Bs.place('lab',V,tint));on.lab=lab.s.visible}
   // fúróállomás
-  let rv=0,nm='';try{rv=W.RIG?RIG.st().lv|0:0;nm=rv?RIG.rig()[0]:''}catch(e){rv=0}GSITE.lv.rig=rv;const rg=GB().B.rig;
+  let rv=0,nm='';try{rv=W.RIG?RIG.st().lv|0:0;nm=rv?RIG.name():''}catch(e){rv=0}GSITE.lv.rig=rv;const rg=GB().B.rig;
   if(rv>=1){const A=D.RIG,H=A.H0+A.HK*rv,tp=A.TOWER_Z+H+2.2+A.SIGN[1]+.3;if(GSITE.rnm[rv]!==nm){GSITE.rnm[rv]=nm;GSITE.fR[rv*2]=GSITE.fRig(rv,nm,false);GSITE.fR[rv*2+1]=GSITE.fRig(rv,nm,true)}
    Bs.bake('rig',base+rv*2+(night?1:0),A.X-4.2,tp,12.4,tp,GSITE.fR[rv*2+(night?1:0)]);top=Math.min(top,Bs.place('rig',V,tint));on.rig=rg.s.visible;if(on.rig)GSITE.block(V,rv,tint)}else rg.s.visible=false;
   // indítóállás

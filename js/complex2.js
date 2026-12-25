@@ -1,13 +1,13 @@
 /* Drill Up – M.E.D.V.E. ipari komplexum (2. szakasz): Személyzeti épület és Energetikai központ.
    Személyzet (S.crew = {m,f,g}: 0/1): egyszeri felvételi díj, tartós hatás –
-     Gépész: páncéljavítás −20%; Üzemanyag-mester: üzemanyagár −10%; Geológus: az SG-3 magminták értéke +25%.
+     Gépész: páncéljavítás −20%; Üzemanyag-mester: üzemanyagár −10%; Geológus: az SG-3 25%-kal gyorsabban fúr.
    Energetikai központ: a bázis energiarendszere – generátor be/ki, trafó-fejlesztés, minden világítás egyszerre. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('complex2');
 const ST={x:143,w:15,h:8.6},EN={x:161,w:22,h:10.5};
 const CREW={
- DEF:{m:{n:'Gépész',e:'{i:wrench}',c:5e5,fx:'páncéljavítás −20%'},f:{n:'Üzemanyag-mester',e:'{i:fuel}',c:4e5,fx:'üzemanyagár −10%'},g:{n:'Geológus',e:'{i:rock}',c:1.5e6,fx:'SG-3 magminták +25%'}},
+ DEF:{m:{n:'Gépész',e:'{i:wrench}',c:5e5,fx:'páncéljavítás −20%'},f:{n:'Üzemanyag-mester',e:'{i:fuel}',c:4e5,fx:'üzemanyagár −10%'},g:{n:'Geológus',e:'{i:rock}',c:1.5e6,fx:'SG-3 fúrási tempó +25%'}},
  st(){const c=S.crew=(S.crew&&typeof S.crew==='object')?S.crew:{};for(const k in CREW.DEF)c[k]=c[k]?1:0;return c},
  has(k){try{return !!CREW.st()[k]}catch(e){return false}},
  mul(id){return id==='ws'&&CREW.has('m')?.8:id==='fu'&&CREW.has('f')?.9:1},

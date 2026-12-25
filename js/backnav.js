@@ -1,5 +1,5 @@
 /* js/backnav.js – a telefon Vissza gombja (v7.64): mindig egy szintet lép vissza.
-   ablak / kártya → lap (Műhely, Raktár, Depó, Tudás) → Fúrás → főmenü → második nyomásra kilépés.
+   ablak / kártya › lap (Műhely, Raktár, Depó, Tudás) › Fúrás › főmenü › második nyomásra kilépés.
    • NAT.back(): igaz, ha volt mit bezárni; hamis a főmenüben.
    • NAT.sysBack(): a natív app hívja (mobile/android … MainActivity): 'stay' vagy 'exit'.
    • Böngésző / PWA: az előzményekbe őrszem-lépések kerülnek. Ujjmozdulatkor töltődnek újra, mert a Chrome a mozdulat nélkül felvett
@@ -25,7 +25,7 @@ const STEP=[
  ()=>!!(W.KNC&&KNC.on)&&(KNC.close(),true),
  ()=>shown('relCard')&&(REL.close(),true),
  ()=>shown('upM')&&(DX.close(),true),
- // főmenü: ablak → főmenü, beállítások → főmenü; a főmenü alatti lapokhoz innen nem nyúl
+ // főmenü: ablak › főmenü, beállítások › főmenü; a főmenü alatti lapokhoz innen nem nyúl
  ()=>{const m=id('mm');if(!m)return false;if(W.MM2&&MM2.cur){MM2.close();return true}if(!(W.MM2&&MM2.on())){showMM();return true}return false},
  ()=>!root()&&!!(W.SMAP&&SMAP.close()),
  ()=>!root()&&!!(W.RIG&&RIG.isOpen)&&(RIG.close(),true),

@@ -33,7 +33,7 @@ const WRN={cur:null,acc:0,last:'',
  // koppintás a sávra: a figyelmeztetéshez illő mentő lépés
  act(){const w=WRN.cur;if(!w)return false;try{if(w.k==='fall'){if(W.BK){BK.set(true);try{toast(L('{i:brake} Zuhanófék BE','{i:brake} Fall brake ON'))}catch(e){}}return true}
   if(typeof S!=='undefined'&&S.st!=='H'&&typeof go==='function'){go('H');return true}}catch(e){}return false},
- ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.CIN&&CIN.on)return false;if(W.DMG&&DMG.B)return false;if(W.RIG&&RIG.isOpen)return false;return true}catch(e){return false}},
+ ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.CIN&&CIN.on)return false;if(W.DMG&&DMG.B)return false;return true}catch(e){return false}},
  ui(){const w=WRN.ok()?WRN.pick():null;WRN.cur=w;if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;let b=document.getElementById('wrnB');
   if(!w){if(b&&b.style.display!=='none')b.style.display='none';WRN.last='';return}
   if(!b){b=document.createElement('button');b.id='wrnB';b.className='du-btn du-btn--danger';b.type='button';b.setAttribute('aria-live','assertive');b.addEventListener('click',e=>{e.stopPropagation();WRN.act();WRN.ui()});document.body.appendChild(b);

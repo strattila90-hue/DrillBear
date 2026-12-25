@@ -2530,6 +2530,24 @@ W.I18N_PACK={
 "Damaged, repair it at the base.":"Beschädigt, an der Basis reparieren.",
 "Badly damaged, go home!":"Schwer beschädigt, fahr nach Hause!",
 "Dents: {0}%":"Dellen: {0}%",
-"Machine parts: green is cool, yellow is warm, red is overheated":"Maschinenteile: Grün ist kühl, Gelb ist warm, Rot ist überhitzt"
+"Machine parts: green is cool, yellow is warm, red is overheated":"Maschinenteile: Grün ist kühl, Gelb ist warm, Rot ist überhitzt",
+"{i:oil} The SG-3 struck oil! Build logistics on it.":"{i:oil} Der SG-3 ist auf Öl gestoßen! Baue die Logistik dazu.",
+"{i:pylon} The SG-3 stopped: it has run out of drill pipe.":"{i:pylon} Der SG-3 steht: Das Bohrgestänge ist aufgebraucht.",
+"{i:oil} Logistics has arrived: the oil now pays every hour.":"{i:oil} Die Logistik ist da: Das Öl bringt jetzt stündlich Geld.",
+"Drilling, looking for oil":"Bohrt und sucht Öl",
+"Stopped: no drill pipe":"Steht: kein Bohrgestänge",
+"It struck oil!":"Öl gefunden!",
+"Producing oil":"Fördert Öl",
+"every hour":"pro Stunde",
+"Earned so far":"Bisher verdient",
+"It also pays while the game is closed, for up to 24 hours.":"Zahlt auch bei geschlossenem Spiel, höchstens 24 Stunden lang.",
+"A pump, a tank and trucks settle here and keep hauling the oil away.":"Pumpe, Tank und Lastwagen kommen hierher und fahren das Öl laufend ab.",
+"Income per hour":"Einnahmen pro Stunde",
+"Build logistics":"Logistik bauen",
+"Drill pipe":"Bohrgestänge",
+"Drill pipe in stock":"Bohrgestänge auf Lager",
+"It drills by itself while it has pipe, even after the game is closed.":"Bohrt von selbst, solange Gestänge da ist, auch bei geschlossenem Spiel.",
+"There is enough pipe for even the deepest oil.":"Das Gestänge reicht selbst bis zum tiefsten Öl.",
+"SG-3 drilling speed +25%":"SG-3-Bohrtempo +25%"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -106,6 +106,13 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.66 – az SG-3 magától keres olajat
+
+- **Csak fúrószárat kell venni:** az SG-3 magától fúr, másodpercenként kb. 1 métert, akkor is, ha mással játszol vagy bezártad a játékot. Nincs fejlesztés, fejcsere és kézi vezérlés.
+- **Olajat talál** valahol 1200 és 2600 m között, minden mentésben máshol, és fekete olajsugár tör fel a toronyból.
+- **Egyszer kell logisztikát építeni:** szivattyú, tartály és teherautók települnek oda, az olaj pedig valós óránként 250 000 Ft-ot hoz, bezárt játéknál legfeljebb 24 óráig.
+- **A fúrószár a föld alatt a valódi mélységéig látszik;** a géped egyszerűen elhalad előtte.
+
 ## v7.65 – egy pillantásra olvasható pajzs
 
 - **Nagy százalék a felső sávban**, mellette pajzs ikon, amely a sérüléssel együtt fogy: zöld, sárga, vörös.
