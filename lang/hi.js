@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"केवल ट्रैक कर्षण",
 "compressed material price −":"संपीड़ित सामग्री की कीमत −",
 "level – sensing radius":"स्तर – संवेदन त्रिज्या",
-"YOU REACHED THE EARTH'S CENTER":"आप पृथ्वी के केंद्र पर पहुँच गए",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} आप दूसरी ओर पहुँच गए!","Far side":"दूसरी ओर","Near side":"यह ओर","YOU REACHED THE EARTH'S CENTER":"आप पृथ्वी के केंद्र पर पहुँच गए",
 "4 km – the deepest mine":"4 किमी – सबसे गहरी खदान",
 "The bit storage is full":"ड्रिल हेड भंडार भरा है",
 "Safety-valve boiler":"सुरक्षा-वाल्व बॉयलर",

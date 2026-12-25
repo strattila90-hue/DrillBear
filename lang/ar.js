@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"تماسك الجنازير فقط",
 "compressed material price −":"سعر المادة المضغوطة −",
 "level – sensing radius":"المستوى – نطاق الاستشعار",
-"YOU REACHED THE EARTH'S CENTER":"وصلت إلى مركز الأرض",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} لقد وصلت إلى الجانب الآخر!","Far side":"الجانب الآخر","Near side":"هذا الجانب","YOU REACHED THE EARTH'S CENTER":"وصلت إلى مركز الأرض",
 "4 km – the deepest mine":"4 كم – أعمق منجم",
 "The bit storage is full":"مخزن رؤوس الحفر ممتلئ",
 "Safety-valve boiler":"مرجل بصمام أمان",

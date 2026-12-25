@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"仅履带牵引",
 "compressed material price −":"压缩物料价格 −",
 "level – sensing radius":"级 – 探测半径",
-"YOU REACHED THE EARTH'S CENTER":"你已到达地心",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 你到达了地球的另一边！","Far side":"另一边","Near side":"这一边","YOU REACHED THE EARTH'S CENTER":"你已到达地心",
 "4 km – the deepest mine":"4公里 – 最深的矿井",
 "The bit storage is full":"钻头仓库已满",
 "Safety-valve boiler":"安全阀锅炉",

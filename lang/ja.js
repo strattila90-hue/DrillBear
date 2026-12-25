@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"履帯のけん引のみ",
 "compressed material price −":"圧縮素材の価格 −",
 "level – sensing radius":"レベル – 感知半径",
-"YOU REACHED THE EARTH'S CENTER":"地球の中心に到達しました",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} 地球の裏側に到達しました！","Far side":"裏側","Near side":"こちら側","YOU REACHED THE EARTH'S CENTER":"地球の中心に到達しました",
 "4 km – the deepest mine":"4 km – 最も深い鉱山",
 "The bit storage is full":"ドリルヘッド倉庫が満杯です",
 "Safety-valve boiler":"安全弁付きボイラー",

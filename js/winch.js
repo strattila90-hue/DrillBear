@@ -37,7 +37,7 @@ const WIN={seq:null,dk:0,
   if(!q&&WIN.post){const hq=W.HYD&&HYD.seq;if(hq&&(Date.now()-hq.t0)/hq.dur<1)return false;if(hq)HYD.finish();WIN.done();return true}
   if(!q)return false;C.rise((Date.now()-q.t0)/1000,q.d0-q.g,O);q.p=O.p;
   S.mode='';S.depth=q.d0-O.up;S.x=q.x0;if(S.tr[0])S.tr[0][1]=Math.max(0,S.depth);
-  if(O.end){WIN.seq=null;S.win=0;S.x=q.x0;S.depth=0;WIN.dk=O.a;
+  if(O.end){WIN.seq=null;S.win=0;if(W.FAR&&FAR.home())q.x0=0;S.x=q.x0;S.depth=0;WIN.dk=O.a;
    // a viszonyítási szint a terephez igazodik (mint amikor a járat kiér a felszínre)
    try{if(W.HILL){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false}}catch(e){}
    WIN.jump(O.a);WIN.trail();try{if(typeof clank==='function')clank(.6);if(typeof hiss==='function')hiss(.3)}catch(e){}

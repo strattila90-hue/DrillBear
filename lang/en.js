@@ -1,6 +1,9 @@
 /* DrillUp Core Quest – angol szótár (magyar -> angol). Generált + kézi bővítés. */
 window.I18N_DICT={
 "Kopásarány": "Wear rate",
+"{i:globe} FELJUTOTTÁL A TÚLOLDALRA!": "{i:globe} YOU REACHED THE FAR SIDE!",
+"Túloldal": "Far side",
+"Innenső oldal": "Near side",
 "kopásarány": "wear rate",
 "Tele": "Full",
 "HŐ": "HEAT",

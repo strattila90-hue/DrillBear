@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"лише зчеплення гусениць",
 "compressed material price −":"ціна ущільненого матеріалу −",
 "level – sensing radius":"рівень – радіус виявлення",
-"YOU REACHED THE EARTH'S CENTER":"ТИ ДІСТАВСЯ ЦЕНТРУ ЗЕМЛІ",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} ТИ ДІСТАВСЯ ІНШОГО БОКУ!","Far side":"Інший бік","Near side":"Цей бік","YOU REACHED THE EARTH'S CENTER":"ТИ ДІСТАВСЯ ЦЕНТРУ ЗЕМЛІ",
 "4 km – the deepest mine":"4 км – найглибша шахта",
 "The bit storage is full":"Склад бурових головок повний",
 "Safety-valve boiler":"Котел із запобіжним клапаном",

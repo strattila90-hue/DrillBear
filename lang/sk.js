@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"iba trakcia pásov",
 "compressed material price −":"cena stlačeného materiálu −",
 "level – sensing radius":"úroveň – dosah snímania",
-"YOU REACHED THE EARTH'S CENTER":"DOSIAHOL SI STRED ZEME",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} DOSTAL SI SA NA DRUHÚ STRANU!","Far side":"Druhá strana","Near side":"Táto strana","YOU REACHED THE EARTH'S CENTER":"DOSIAHOL SI STRED ZEME",
 "4 km – the deepest mine":"4 km – najhlbšia baňa",
 "The bit storage is full":"Sklad vrtných hláv je plný",
 "Safety-valve boiler":"Kotol s poistným ventilom",

@@ -436,7 +436,7 @@ W.I18N_PACK={
 "track traction only":"nur Kettentraktion",
 "compressed material price −":"Preis verdichteten Materials −",
 "level – sensing radius":"Stufe – Erfassungsradius",
-"YOU REACHED THE EARTH'S CENTER":"DU HAST DEN ERDMITTELPUNKT ERREICHT",
+"{i:globe} YOU REACHED THE FAR SIDE!":"{i:globe} DU HAST DIE ANDERE SEITE ERREICHT!","Far side":"Andere Seite","Near side":"Diese Seite","YOU REACHED THE EARTH'S CENTER":"DU HAST DEN ERDMITTELPUNKT ERREICHT",
 "4 km – the deepest mine":"4 km – das tiefste Bergwerk",
 "The bit storage is full":"Das Bohrkopflager ist voll",
 "Safety-valve boiler":"Kessel mit Sicherheitsventil",

@@ -106,6 +106,13 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.62 – a Föld közepén át a túloldalra
+
+- **A Föld közepe már nem a vége:** eltűnik a súly, a gép az izzó vasmag kövei között lebeg, átfordul, és orral felfelé fúr tovább. A jelenet koppintásra átugorható.
+- **Gyorsított felfelé út:** ötszörös fúrási tempó; a kőzet lehullik a gép mögött, ezért a raktárba csak a ritka leletek kerülnek, és a fúrófej alig kopik.
+- **Bármikor abbahagyható:** a HAZA az innenső bázisra visz, a következő út a középponton át (vagy a LIFT legmélyebb megállójából) onnan folytatódik, ahol abbamaradt.
+- **A túloldal:** saját bázis, depókészlet, járatok, barlangok és LIFT, vulkán nélkül, és éjszaka van, amikor itt nappal. A pénz, a gép és a gyűjtemény közös. Az áttörés után a LIFT kártyájáról lehet átmenni a két oldal között.
+
 ## v7.61 – határidő: 375 nap
 
 - **A megbízás határideje 375 projektnap** (a végigjátszás mérése: 288 játékóra a Föld középpontjáig, napi 1 órával, 1,3-szoros tartalékkal).
