@@ -28,7 +28,7 @@
 - **Oklevél (v7.62):** `ui/screens/cert.js` (`CERT`, mentésben `S.ct`), rajza `render/cert.js`, helyek és méretek `data/cert.js`; a szöveg nélküli lemez `assets/cert/`, előállítása `tools/cert_plate.js` + `.py`. Eseményt az `EV('név')` hívással küldj: az `EV` nem a `window` tulajdonsága.
 - **Vissza gomb (v7.64):** `js/backnav.js` (`NAT.back()`, natív: `NAT.sysBack()` a `MainActivity`-ből). Új ablakot, kártyát vegyél fel a `STEP` listába. Füst, gőz, porfelhő rajza: `render/smoke.js` (`SMK`), mélyben a járatra vágva.
 - **Pajzs (v7.65):** `js/shield.js` (`SHD`), stílus `ui/screens/shield.css`; a `render/shieldfx.js` már csak az összeroppanás gépképét adja.
-- **SG-3 (v7.66):** önálló olajkeresés valós idő szerint. Számok `data/sg3.js`, képletek `core/game/sg3.js` (`SG3C`), működés és kártya `js/rig.js` (`RIG`, mentésben `S.rg`), rajz `render/sg3.js` (`SG3R`, a `js/complex2.js` után töltődik be). A torony nem fejleszthető, a gép nem ütközik a szárral.
+- **SG-3 (v7.66):** önálló olajkeresés valós idő szerint. Számok `data/sg3.js`, képletek `core/game/sg3.js` (`SG3C`), működés és kártya `js/rig.js` (`RIG`, mentésben `S.rg`), rajz `render/sg3.js` (`SG3R`, a `js/complex2.js` után töltődik be). A torony nem fejleszthető, a gép nem ütközik a szárral. Csak az indulási oldalon áll (`RIG.here()`, a rajzolt szint `RIG.lvl()`), de a túloldalról is tovább fúr és fizet.
 - **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés

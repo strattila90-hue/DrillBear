@@ -49,7 +49,7 @@ const SG3R={
  // tartalék torony WebGL nélkül
  tower(V,H){const x=V.x,K=V.K,X=V.SX(D.X),Y=V.Ys;x.fillStyle='#c73a2c';x.fillRect(X-3*K,Y-2.6*K,6*K,2.6*K);x.strokeStyle='#d8dde2';x.lineWidth=.2*K;x.beginPath();x.moveTo(X-1.5*K,Y-2.6*K);x.lineTo(X-.3*K,Y-H*K);x.moveTo(X+1.5*K,Y-2.6*K);x.lineTo(X+.3*K,Y-H*K);for(let i=0;i<8;i++){const a=2.6+(H-2.6)*i/8,b=2.6+(H-2.6)*(i+1)/8,p=1.5-1.2*i/8,q=1.5-1.2*(i+1)/8;x.moveTo(X-p*K,Y-a*K);x.lineTo(X+q*K,Y-b*K);x.moveTo(X+p*K,Y-a*K);x.lineTo(X-q*K,Y-b*K)}x.stroke();
   x.fillStyle='#ffe28a';x.font='bold '+Math.round(1.1*K)+'px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3',X,Y-(H+.8)*K);x.textAlign='left'},
- draw(V){RIG.hit=null;RIG.vis=false;if(typeof S==='undefined')return;const g=RIG.st(),x=V.x,K=V.K,X=V.SX(D.X),A=W.GTDATA.RIG,H=A.TOWER_Z+A.H0+A.HK*g.lv,calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());
+ draw(V){RIG.hit=null;RIG.vis=false;if(typeof S==='undefined'||!RIG.here())return;const g=RIG.st(),x=V.x,K=V.K,X=V.SX(D.X),A=W.GTDATA.RIG,H=A.TOWER_Z+A.H0+A.HK*g.lv,calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());
   SG3R.string(V,g,RIG.phase(g)==='drill');const Y=V.Ys;if(!(Y>-30*K&&Y<V.h+30*K))return;
   if(X>-30*K&&X<V.w+30*K){RIG.vis=true;if(!(W.GSITE&&GSITE.drew('rig')))SG3R.tower(V,H);
    x.fillStyle=(W.BLK?BLK(V.ts,500):Math.floor(V.ts/500)%2)?'#ff3b30':'#7a1a14';x.beginPath();x.arc(X,Y-(H+.7)*K,.26*K,0,TAU);x.fill();
