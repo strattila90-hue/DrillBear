@@ -51,6 +51,8 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Back goes one step at a time:** it closes the open window, then the tab, then returns to the main menu; in the main menu a second press leaves the game.
 - **No more smudge travelling with the machine:** smoke, steam and dust stay inside the tunnel. The "X" ahead of the drill (the end of the shaft timbering) is gone.
 - **Smooth change between the menu and the game:** a short fade instead of a jump.
+- On upright phones the certificate's name field and the save button are now stacked at full width, so long names are no longer cut off.
+
 
 ## What's new in v7.63 – new app icon
 

@@ -123,6 +123,8 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **A Vissza gomb mindig egyet lép:** előbb a nyitott ablakot zárja be, aztán a lapot, aztán a főmenübe visz; a főmenüben a második nyomás lép ki.
 - **Nincs több folt a gép mellett:** a füst, a gőz és a por a járaton belül marad. A fúró előtt látszó „X” (az akna ácsolatának vége) is eltűnt.
 - **Sima váltás a menü és a játék között:** rövid áttűnés, ugrás nélkül.
+- Álló telefonon az oklevél névmezője és a mentés gombja egymás alatt van, teljes szélességben: a hosszú nevek vége sem vágódik le.
+
 
 ## v7.63 – új appikon
 
