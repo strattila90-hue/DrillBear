@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"Hydraulika horúca",
 "Oxygen critical":"Kyslík kritický",
 "Low oxygen":"Málo kyslíka",
+"bit wear":"opotrebenie vrtnej hlavy",
 "Drill bit wear":"Opotrebenie vrtnej hlavy",
 "replace / repair in the Workshop":"vymeň / oprav v Dielni",
 "RPM too high":"Príliš vysoké otáčky",

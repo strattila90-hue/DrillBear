@@ -2010,6 +2010,7 @@ W.I18N_PACK={
 "Hydraulics hot":"हाइड्रोलिक्स गर्म",
 "Oxygen critical":"ऑक्सीजन गंभीर",
 "Low oxygen":"ऑक्सीजन कम",
+"bit wear":"ड्रिल हेड घिसाव",
 "Drill bit wear":"ड्रिल हेड घिसाव",
 "replace / repair in the Workshop":"वर्कशॉप में बदलें / मरम्मत करें",
 "RPM too high":"RPM बहुत अधिक",

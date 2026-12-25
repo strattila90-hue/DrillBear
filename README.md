@@ -200,7 +200,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - The icon installed from the GitHub Pages address opens the game too.
 
 ## What's new in v7.38 – a real dashboard, bigger building signs, automatic boiler
-- **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in all 10 languages.
+- **Dashboard** rebuilt as one worn steel plate with brass frames, screws, dust, oil and scratches; recessed glass gauges, push-in brass keys, and every field fits edge to edge in every language.
 - **Science tab**: a small microscope tab at the right edge of the playfield; the page slides in from the side, and the tab flashes during a quake.
 - **Building signs** are bigger and stand above the machine; stop in front of a building you can upgrade and a large green button appears.
 - **Boiler** runs by itself, also in old saves: it stokes, vents, and repairs leaks and a thrown chain. Its button and window are gone; the Workshop upgrade stays.
@@ -243,7 +243,8 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 ## What's new (v7.27 – v7.32)
 
-- **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The flag button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
+- **12 languages, no flags** (v7.69): Spanish and Russian join the list. Every language is marked with the same brass letter badge instead of a national flag.
+- **10 languages** (v7.32): German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese and Hindi join Hungarian and English. The language button is in the top right corner of the main menu. Labels that stayed Hungarian in English mode are translated too.
 - **Larger text** (v7.32): menus and panels use at least 13 px, instrument labels at least 12 px (only captions painted on the gauges and the depot map are smaller), and they fit in the longest language as well.
 <p><img src="docs/meltdown.jpg" alt="Workshop test mode: the machine melts gradually from the drill head backwards, glowing metal drips into a growing puddle" width="560"></p>
 

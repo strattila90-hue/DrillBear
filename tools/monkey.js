@@ -5,7 +5,7 @@
 'use strict';
 const {chromium}=require('playwright'),fs=require('fs');
 const SEC=+process.argv[2]||50,SEED=+process.argv[3]||1,OUT=process.argv[4]||'',URL=process.env.URL||'http://127.0.0.1:8000/';
-const ALL=[[360,640,'de'],[393,852,'hu'],[412,915,'uk'],[390,844,'en'],[400,760,'sk'],[1280,800,'cs'],[375,812,'ar'],[430,932,'hi'],[360,780,'ja'],[800,1280,'zh'],[320,658,'hu'],[600,960,'en']];
+const ALL=[[360,640,'de'],[393,852,'hu'],[412,915,'uk'],[390,844,'en'],[400,760,'sk'],[1280,800,'cs'],[375,812,'ar'],[430,932,'hi'],[360,780,'ja'],[800,1280,'zh'],[320,658,'hu'],[600,960,'en'],[360,740,'es'],[384,832,'ru']];
 const CASES=process.env.CASES?process.env.CASES.split(',').map(i=>ALL[+i]):ALL;
 function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // fekvő telefon nincs a listában: ott a játék csak a „Fordítsd álló helyzetbe” feliratot mutatja

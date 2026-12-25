@@ -6,6 +6,10 @@
  white-space:normal;overflow-wrap:anywhere;hyphens:auto;text-overflow:clip}
 #v .wsT button span,#nv .nl{line-height:1.1}
 #nv .nl{letter-spacing:normal;text-align:center}
+/* orosz: a „Мастерская” fül és a „ВПРАВО” gomb keskeny telefonon is teljes szó */
+@media (max-width:419.98px){:lang(ru) #nv .du-btn.du-btn--nav .nl{letter-spacing:-.06em;overflow:visible}}
+:lang(ru) #v .bgn{letter-spacing:-.03em}
+:lang(ru) #joy .kpB span{letter-spacing:-.06em!important}
 #v .b,#mm .m3k{white-space:normal;overflow-wrap:break-word;hyphens:auto}
 /* a főmenü gombjai: teljes szavak; ha egy szó túl hosszú, a MM2.fitAll() kicsinyíti (legalább 12 px) */
 #mm .m3b span{white-space:normal;overflow-wrap:normal;hyphens:manual}

@@ -47,7 +47,8 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 
 ## Újdonságok (v7.27 – v7.32)
 
-- **10 nyelv** (v7.32): a magyar és az angol mellett német, szlovák, cseh, ukrán, arab, kínai, japán és hindi. A választó zászlós gombja a főmenü jobb felső sarkában van. Az angol mód magyarul maradt feliratai is le vannak fordítva.
+- **12 nyelv, zászlók nélkül** (v7.69): új a spanyol és az orosz. Minden nyelvet ugyanolyan réz betűjel jelöl, nem országzászló.
+- **10 nyelv** (v7.32): a magyar és az angol mellett német, szlovák, cseh, ukrán, arab, kínai, japán és hindi. A választó gombja a főmenü jobb felső sarkában van. Az angol mód magyarul maradt feliratai is le vannak fordítva.
 - **Nagyobb szövegek** (v7.32): a menük és panelek betűje legalább 13, a műszercímkéké legalább 12 képpont (csak a mérőórákra és a depó térképére festett feliratok kisebbek), és a leghosszabb nyelven is kiférnek.
 <p><img src="docs/meltdown-hu.jpg" alt="Műhely Tesztüzem: a gép a fúrófejtől hátrafelé fokozatosan olvad, az izzó fém a növekvő tócsába csepeg" width="560"></p>
 

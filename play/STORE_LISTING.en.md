@@ -24,7 +24,7 @@ How it plays
 Drill, watch heat and wear, bring your cargo home, sell, upgrade and go deeper.
 
 Playable offline. No account, ads or purchases.
-In 10 languages: English, Hungarian, German, Slovak, Czech, Ukrainian, Arabic, Chinese, Japanese, Hindi.
+In 12 languages: English, Hungarian, German, Spanish, Slovak, Czech, Ukrainian, Russian, Arabic, Chinese, Japanese, Hindi.
 
 The game contains flashing lights. Its geological data are simplified.
 
