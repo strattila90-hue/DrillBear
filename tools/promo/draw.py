@@ -83,12 +83,14 @@ class Hand:
             q=np.asarray(q);p=Vt[q,:2]/k
             if len(q)==2:cv2.line(f,tuple(map(int,p[0])),tuple(map(int,p[1])),tuple(map(float,D[q].mean(0))),6);cv2.line(m,tuple(map(int,p[0])),tuple(map(int,p[1])),1.,6)
             else:poly(p.astype(np.int32),D[q].mean(0))
-        a=cv2.GaussianBlur(f,(0,0),1.6);b=cv2.GaussianBlur(m,(0,0),1.6);a2=cv2.GaussianBlur(f,(0,0),14);b2=cv2.GaussianBlur(m,(0,0),14);u=np.minimum(1,b*2.5)[...,None];r=u*a/np.maximum(b,1e-3)[...,None]+(1-u)*a2/np.maximum(b2,.05)[...,None];return cv2.resize(r,(s.w,s.h),interpolation=cv2.INTER_LINEAR)
+        # a körvonalon kívül a legközelebbi bőrpont mozgása érvényes, távolabb (az árnyékban) lágy átlag
+        dt,lb=cv2.distanceTransformWithLabels((m<.5).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);y,x=np.nonzero(m>=.5);tb=np.zeros((lb.max()+1,2),np.float32);tb[lb[y,x]]=f[y,x];nf=cv2.GaussianBlur(tb[lb],(0,0),.8)
+        a2=cv2.GaussianBlur(tb[lb],(0,0),12);u=(1-sm((dt-6)/14))[...,None];return cv2.resize(u*nf+(1-u)*a2,(s.w,s.h),interpolation=cv2.INTER_LINEAR)
     def at(s,r):
         """r: a hegy eltérése a kéz nyugalmi helyétől, képpont -> a kéz képe és a hegy helye benne"""
         d=cl(s.A@r,s.ds[0],s.ds[-1]);u=(d-s.ds[0])/(s.ds[1]-s.ds[0]);i=np.minimum(s.n-2,u.astype(int));f=u-i;C=[(i[0]+a,i[1]+b,(f[0] if a else 1-f[0])*(f[1] if b else 1-f[1])) for a in(0,1) for b in(0,1)];Vt=sum(w*s.V[a*s.n+b] for a,b,w in C)
         if not hasattr(s,'g'):s.g=np.dstack(np.meshgrid(np.arange(s.w),np.arange(s.h))).astype(np.float32)
-        o=0;cs=[c for c in C if c[2]>.02];t=sum(c[2] for c in cs)
+        o=0;cs=[(a,b,w**3) for a,b,w in C if w>.02];t=sum(c[2] for c in cs) # a legközelebbi állás a meghatározó
         for a,b,w in cs:
             j=a*s.n+b;o=o+w/t*cv2.remap(s.I[j],(s.g+s.flow(Vt,s.V[j])).astype(np.float32),None,cv2.INTER_LINEAR)
         return o,s.o+s.B@d
@@ -98,13 +100,13 @@ def put(img,h,tip,at,lift):
 def main():
     be=MODE=='be';src=grab(os.path.join(DIR,'regeny.mp4' if be else 'zaro.mp4'),not be);line,hat=sketch(src);yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
     if be:edge=sm(np.minimum(np.minimum(xx,W-xx)/70,np.minimum(yy,H-yy)/90));line*=.25+.75*edge;hat*=edge;ts,te=1.35,5.05
-    else:edge=sm((1120-yy+30*noise(50))/90)*sm(np.minimum(xx,W-xx)/50);top=sm((yy-300)/16);line*=edge*top;hat*=edge*top;ts,te=1.7,5.2
+    else:edge=sm((1120-yy+30*noise(50))/90)*sm(np.minimum(xx,W-xx)/50);top=sm((yy-300)/16);line*=edge*top;hat*=edge*top;ts,te=1.6,4.8
     R=[smooth(r) for r in trace(line>.55,46)];R.sort(key=lambda r:-len(r))
     if os.environ.get('DBG'):print(len(R),[len(r) for r in R[:30]])
     pick=[];tot=0
     for r in R:
         m=r.mean(0);far=(np.hypot(*(m-[W*.45,H*.55]))/900);
-        if far<.62 and tot<(3000 if be else 3000) and len(pick)<16 and (be or m[1]>330):pick.append(r);tot+=len(r)
+        if far<.62 and tot<(3000 if be else 3000) and len(pick)<16 and (be or m[1]>330) and not ((r[:,0]<190)&(r[:,1]<510)).any():pick.append(r);tot+=len(r)
     S=order(pick,(W*.5,H*.2));off=(W*1.02,H*1.0);tm,ps=schedule(S,ts,te,S[0][0]+[30,20])
     # mikor jelenik meg egy képpont: a hozzá legközelebbi húzás ideje, a távolabbi vonalak és a satírozás kissé később
     dn=ps[:,3]>0;TI=np.full((H,W),1e9,np.float32);im=np.ones((H,W),np.uint8);pi=np.round(ps[dn,:2]).astype(int);pi[:,0]=cl(pi[:,0],0,W-1);pi[:,1]=cl(pi[:,1],0,H-1)
@@ -135,13 +137,11 @@ def main():
         if m is not None and np.max(m)>0:
             # vízfesték: a szín a lap rostjain fut szét, a pereme sötétebb
             m=m[...,None];wet=src*(PAPER/PAPER.mean((0,1)))*.35+src*.65;page=page*(1-m)+(wet*(1-m)+src*m)*m;page*=1-.22*(m*(1-m)*4)*.5
-        if not be:page=page*(1-.35*ls*(1-la)*sm((t-.2)/1.4));page=page*(1-la)+logo[...,:3]*la
+        if not be:page=page*(1-.35*ls*(1-la)*sm((t-.2)/1.4));page=page*(1-la)+logo[...,:3]*la;q=sm((t-2.9)/.9);page=page*(1-cap[...,3:]*q)+cap[...,:3]*q # a kéz a felirat fölött jár
         if tin<t<tout:
             hd,tp=hand.at(res[i]);page=put(page,hd,tp,px[i,:2],px[i,2])
         if be:
             z=1+.07*(1-sm(t/(dur-.35)));page=cv2.warpAffine(page.astype(np.float32),np.float32([[z,0,(1-z)*W*.5],[0,z,(1-z)*H*.55]]),(W,H),flags=cv2.INTER_LINEAR);page*=sm(t/.9)
-        else:
-            al=cap[...,3:]*sm((t-te-.5)/.9)*(1-0);page=page*(1-al)+cap[...,:3]*al
         ff.stdin.write((cl(page,0,1)*255+.5).astype(np.uint8).tobytes())
     ff.stdin.close();ff.wait();print(out)
 main()

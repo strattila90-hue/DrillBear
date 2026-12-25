@@ -46,7 +46,7 @@ const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{ma
   await p.waitForFunction(()=>window.__r!==0,null,{timeout:40000});await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{display:none!important}}'});
   for(let i=0;i<s.w*10;i++){await st(3);if(i%5===0)await p.waitForTimeout(60)}
   const dir=path.join(tmp,'s_'+id);fs.mkdirSync(dir,{recursive:true});const nx=L[n+1],N=Math.round((s.len+(nx&&nx.x||0))*FPS);let j=0;
-  for(let i=0;i<N;i++){for(const[q,k]of s.mid||[])if(i===Math.round(N*q))await p.evaluate(k).catch(e=>console.log(id,k.slice(0,60),e.message.slice(0,200)));await p.evaluate(([t,k])=>{while(k--)__step(1e3/30);if(window.__film)__film(t)},[i/FPS,s.f||1]);if(i%SKIP)continue;
+  for(let i=0;i<N;i++){for(const[q,k]of s.mid||[])if(i===Math.round(N*q))await p.evaluate(k).catch(e=>console.log(id,k.slice(0,60),e.message.slice(0,200)));await p.evaluate(([t,k])=>{for(;k>0;k--)__step(Math.min(1,k)*1e3/30);if(window.__film)__film(t)},[i/FPS,s.f||1]);if(i%SKIP)continue;
    await p.screenshot({path:path.join(dir,String(j++).padStart(4,'0')+'.jpg'),type:'jpeg',quality:92})}
   await b.close();
   // kamera: lágyan indul és érkezik; felirat: be- és kiúszik
@@ -55,6 +55,6 @@ const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{ma
   a.push('-filter_complex',f+',format=yuv420p[v]','-map','[v]','-c:v','libx264','-crf','12','-preset','veryfast',path.join(tmp,id+'.mp4'));await run(a);fs.rmSync(dir,{recursive:true});console.log(id,s.t.toFixed(1)+'–'+(s.t+s.len).toFixed(1))};
  await Promise.all([0,1,2,3].map(async()=>{while(Q.length)await one(Q.shift())}));if(ONLY||SKIP>1){console.log(tmp);return}
  for(const s of L)if(s.draw&&!fs.existsSync(path.join(tmp,s.id+'.mp4')))await new Promise((ok,no)=>execFile(process.env.PY||'python3',[path.join(__dirname,'promo/draw.py'),s.draw,tmp,String(Math.round(s.len*FPS))],(e,_,x)=>e?no(new Error(x||e)):ok()));
- const a=[];for(const s of L)a.push('-i',path.join(tmp,s.id+'.mp4'));let f='',last='0:v';for(let i=1;i<L.length;i++){const s=L[i];f+=s.x?`[${last}][${i}:v]xfade=transition=fade:duration=${s.x}:offset=${s.t.toFixed(3)}[x${i}];`:`[${last}][${i}:v]concat=n=2:v=1:a=0[x${i}];`;last='x'+i}
- const wav=path.join(tmp,'m.wav');await music(wav,TOTAL);a.push('-i',wav);f+=`[${last}]fade=t=in:d=0.4,fade=t=out:st=${(TOTAL-.7).toFixed(2)}:d=0.7,format=yuv420p[v];[${L.length}:a]afade=t=in:d=0.4,afade=t=out:st=${(TOTAL-1.4).toFixed(2)}:d=1.4,loudnorm=I=-15:TP=-1.5[a]`;
+ const a=[];for(const s of L)a.push('-i',path.join(tmp,s.id+'.mp4'));const tb=`fps=${FPS},settb=1/${FPS}`;let f=L.map((s,i)=>`[${i}:v]${tb},setpts=PTS-STARTPTS[v${i}];`).join(''),last='v0';for(let i=1;i<L.length;i++){const s=L[i];f+=(s.x?`[${last}][v${i}]xfade=transition=fade:duration=${s.x}:offset=${s.t.toFixed(3)}`:`[${last}][v${i}]concat=n=2:v=1:a=0`)+`,${tb}[x${i}];`;last='x'+i}
+ const wav=path.join(tmp,'m.wav');if(!fs.existsSync(wav))await music(wav,TOTAL);a.push('-i',wav);f+=`[${last}]fade=t=in:d=0.4,fade=t=out:st=${(TOTAL-1.1).toFixed(2)}:d=1.1,format=yuv420p[v];[${L.length}:a]afade=t=in:d=0.4,afade=t=out:st=${(TOTAL-2).toFixed(2)}:d=2,loudnorm=I=-15:TP=-1.5[a]`;
  await run([...a,'-filter_complex',f,'-map','[v]','-map','[a]','-c:a','aac','-b:a','160k','-ar','44100','-t',TOTAL.toFixed(3),'-r',String(FPS),'-c:v','libx264','-crf','24','-preset','slow','-movflags','+faststart',OUT]);if(!process.env.DIR)fs.rmSync(tmp,{recursive:true});console.log('kész',OUT,TOTAL.toFixed(1)+' mp')})();

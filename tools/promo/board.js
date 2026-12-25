@@ -36,7 +36,7 @@ const SC=l=>[
  {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:5,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[2.45,'boom',1.3]]},
  {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:8,x:.3,f:2,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
  {id:'szem',js:film([[0,73,3,1],[1,10.6,5,1.05]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[.6,'boom',.6],[3,'whoosh',.8]]},
- ...['es','ar','ru','ja','hi'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1.16,.5,.5,1.2,.5,.5],s:[[0,'hit']]})),
+ ...['es','ar','ru','ja','hi'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
  {id:'zaro',js:eye,w:1.8,n:3,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'boom',.7]]},
  {id:'vege',draw:'ki',n:13,end:['Ingyenes · Offline · 12 nyelv','Free · Offline · 12 languages'],s:[[2.2,'pencil',4]]}];
 // a zene a film zárójelenetével együtt ér véget
