@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"हीरा-रेशा मिश्रधातु",
 "Core alloy":"कोर मिश्रधातु",
 "Stock value today":"आज स्टॉक का मूल्य",
-"Press Back again to exit.":"बाहर निकलने के लिए फिर से बैक दबाएँ।"
+"Press Back again to exit.":"बाहर निकलने के लिए फिर से बैक दबाएँ।",
+"Shield":"ढाल",
+"Heat":"गर्मी",
+"Pressure":"दबाव",
+"Shield status":"ढाल की स्थिति",
+"Sound, holds the depth.":"सही-सलामत, गहराई झेल लेगी।",
+"Damaged, repair it at the base.":"क्षतिग्रस्त, बेस पर मरम्मत करें।",
+"Badly damaged, go home!":"बुरी तरह क्षतिग्रस्त, घर लौटें!",
+"Dents: {0}%":"धँसाव: {0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"मशीन के हिस्से: हरा ठंडा, पीला गर्म, लाल अत्यधिक गर्म"
 };
 })(typeof window!=='undefined'?window:globalThis);

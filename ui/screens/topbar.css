@@ -95,7 +95,7 @@ html.cdkon #nv button .ok{top:3px!important}
  #top #dSt .dAl b{display:none}#top #dSt .dAl{padding:0 8px;min-height:30px}
  html.cdkon #hd{font-size:14px!important}
 }
-@media (max-width:340px){#top #dSt .dA{display:none}html.cdkon #hd{font-size:13px!important}}
+@media (max-width:340px){html.cdkon #hd{font-size:13px!important}}
 /* felső sáv: sötét acél, sárgaréz alsó él, halvány fénycsík */
 :root[data-theme="hd2d"] #top{background:linear-gradient(#231a10,#140f09);border-bottom:2px solid var(--hd-brass-d);box-shadow:inset 0 -1px 0 rgba(244,217,146,.16),0 3px 10px rgba(0,0,0,.65)}
 :root[data-theme="hd2d"] #top .brand{color:var(--hd-brass-l)}
@@ -107,8 +107,7 @@ html.cdkon #nv button .ok{top:3px!important}
 /* Google Play-változat: a frissítést a Play végzi */
 html[data-play] #tbU{display:none!important}
 #top #tbP[hidden]{display:none}
-/* szűk helyen a sáv lépésenként tömörít (js/drillui.js CDK.fit): f1 páncél % el, f2 kisebb mélység, f3 kisebb pénz és közök, f4 páncél el (shield.css), f5 legkisebb – a mélység és az állapotlámpa mindig látszik */
-#top #dSt.f1 .dA b{display:none}
+/* szűk helyen a sáv lépésenként tömörít (js/drillui.js CDK.fit): f1 kisebb pajzs, f2 kisebb mélység, f3 kisebb pénz és közök, a pajzs ikonja el, f4 kisebb pajzs-szám (shield.css), f5 legkisebb, pajzs el – a mélység és az állapotlámpa mindig látszik */
 #top #dSt.f2 .dD b{font-size:19px}#top #dSt.f2 .dD b small{font-size:12px;margin-inline-start:2px}#top #dSt.f2 .dD{padding-inline-end:4px}
 #top #dSt.f3{gap:3px}#top #dSt.f3 .dA{padding-left:3px}#top #dSt.f3 .dAl{padding:0 6px}html.cdkon #top:has(#dSt.f3) #hd{font-size:13px!important;letter-spacing:-.02em}html.cdkon #top:has(#dSt.f3){gap:4px;padding-inline:5px}html.cdkon #top:has(#dSt.f3) .rg{gap:4px}
 #top #dSt.f5 .dD b{font-size:15px;letter-spacing:-.05em}#top #dSt.f5 .dD b small{font-size:11px}#top #dSt.f5 .dDl{font-size:11px;letter-spacing:0}html.cdkon #top:has(#dSt.f5) #hd{font-size:11px!important}

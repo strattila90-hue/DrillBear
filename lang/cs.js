@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"Slitina s diamantovými vlákny",
 "Core alloy":"Jádrová slitina",
 "Stock value today":"Dnešní hodnota zásob",
-"Press Back again to exit.":"Hru ukončíte dalším stisknutím Zpět."
+"Press Back again to exit.":"Hru ukončíte dalším stisknutím Zpět.",
+"Shield":"Štít",
+"Heat":"Teplo",
+"Pressure":"Tlak",
+"Shield status":"Stav štítu",
+"Sound, holds the depth.":"Neporušený, hloubku vydrží.",
+"Damaged, repair it at the base.":"Poškozený, oprav ho na základně.",
+"Badly damaged, go home!":"Vážně poškozený, jeď domů!",
+"Dents: {0}%":"Promáčkliny: {0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"Části stroje: zelená je chladná, žlutá teplá, červená přehřátá"
 };
 })(typeof window!=='undefined'?window:globalThis);

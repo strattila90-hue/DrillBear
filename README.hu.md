@@ -106,6 +106,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.65 – egy pillantásra olvasható pajzs
+
+- **Nagy százalék a felső sávban**, mellette pajzs ikon, amely a sérüléssel együtt fogy: zöld, sárga, vörös.
+- **Új, egyszerű pajzsablak:** egy nagy szám, a gép öt része a hője szerint színezve, és két sáv – hő és nyomás. A rétegek, a metszet és a táblázat megszűntek.
+
 ## v7.64 – tisztább kép, rendes Vissza gomb
 
 - **A Vissza gomb mindig egyet lép:** előbb a nyitott ablakot zárja be, aztán a lapot, aztán a főmenübe visz; a főmenüben a második nyomás lép ki.

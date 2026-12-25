@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"Diamantfaser-Legierung",
 "Core alloy":"Kernlegierung",
 "Stock value today":"Lagerwert heute",
-"Press Back again to exit.":"Zum Beenden noch einmal Zurück drücken."
+"Press Back again to exit.":"Zum Beenden noch einmal Zurück drücken.",
+"Shield":"Schild",
+"Heat":"Hitze",
+"Pressure":"Druck",
+"Shield status":"Zustand des Schilds",
+"Sound, holds the depth.":"Intakt, hält der Tiefe stand.",
+"Damaged, repair it at the base.":"Beschädigt, an der Basis reparieren.",
+"Badly damaged, go home!":"Schwer beschädigt, fahr nach Hause!",
+"Dents: {0}%":"Dellen: {0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"Maschinenteile: Grün ist kühl, Gelb ist warm, Rot ist überhitzt"
 };
 })(typeof window!=='undefined'?window:globalThis);

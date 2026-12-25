@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"金刚石纤维合金",
 "Core alloy":"地核合金",
 "Stock value today":"今日库存价值",
-"Press Back again to exit.":"再按一次返回键退出。"
+"Press Back again to exit.":"再按一次返回键退出。",
+"Shield":"护盾",
+"Heat":"热量",
+"Pressure":"压力",
+"Shield status":"护盾状态",
+"Sound, holds the depth.":"完好，能承受此深度。",
+"Damaged, repair it at the base.":"已受损，请回基地修理。",
+"Badly damaged, go home!":"严重受损，快回家！",
+"Dents: {0}%":"凹痕：{0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"机器部件：绿色为低温，黄色为温热，红色为过热"
 };
 })(typeof window!=='undefined'?window:globalThis);

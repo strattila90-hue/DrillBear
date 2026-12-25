@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"Сплав з алмазними волокнами",
 "Core alloy":"Ядровий сплав",
 "Stock value today":"Вартість запасів сьогодні",
-"Press Back again to exit.":"Натисніть «Назад» ще раз, щоб вийти."
+"Press Back again to exit.":"Натисніть «Назад» ще раз, щоб вийти.",
+"Shield":"Щит",
+"Heat":"Тепло",
+"Pressure":"Тиск",
+"Shield status":"Стан щита",
+"Sound, holds the depth.":"Цілий, глибину витримує.",
+"Damaged, repair it at the base.":"Пошкоджений, відремонтуй на базі.",
+"Badly damaged, go home!":"Сильно пошкоджений, повертайся додому!",
+"Dents: {0}%":"Вм’ятини: {0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"Частини машини: зелена холодна, жовта тепла, червона перегріта"
 };
 })(typeof window!=='undefined'?window:globalThis);

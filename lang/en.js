@@ -1810,5 +1810,12 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{0}. nap · a határidő lejárt":"Day {0} · the deadline has passed",
 "{0}. nap · {1} nap a határidőig":"Day {0} · {1} days to the deadline",
 "{0}. nap · kötbér: −{1} / nap":"Day {0} · penalty: −{1} / day",
-"Nyomd meg újra a Vissza gombot a kilépéshez.": "Press Back again to exit."
+"Nyomd meg újra a Vissza gombot a kilépéshez.": "Press Back again to exit.",
+"Pajzs": "Shield",
+"Pajzs állapota": "Shield status",
+"Ép, bírja a mélységet.": "Sound, holds the depth.",
+"Sérült, javítsd meg a bázison.": "Damaged, repair it at the base.",
+"Súlyosan sérült, menj haza!": "Badly damaged, go home!",
+"Horpadás: {0}%": "Dents: {0}%",
+"A gép részei: zöld hűvös, sárga meleg, vörös túlhevült": "Machine parts: green is cool, yellow is warm, red is overheated"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

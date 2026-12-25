@@ -1,4 +1,4 @@
-/* data/shell.js – a pajzs elemei és rétegei (core/physics/shell.js, render/shieldfx.js). SI; hőmérséklet °C.
+/* data/shell.js – a pajzs elemei (core/physics/shell.js, js/shield.js). SI; hőmérséklet °C.
    Elemek sorrendje mindenhol: 0 hátsó test, 1 középső test, 2 csukló, 3 első pajzs, 4 fúrófej. */
 (function(W){
 'use strict';
@@ -15,9 +15,6 @@ W.SHELLDATA=F({
  TAU_S:F([45,40,18,22,7]),   // melegedési időállandó
  MARGIN:.95,                 // a gép saját hője a hőtűrésig hátralévő rés legfeljebb ennyi részét tölti ki (szabályozott hűtés)
  T_MAX_C:1e4,T_MIN_C:-50,
- CABIN_C:25,
- // rétegek kívülről befelé: kopólemez, hőszigetelés, nyomástartó héj, belső bélés – vastagság (m) / hővezetés (W/mK)
- LAY_M:F([.04,.12,.06,.02]),LAY_K:F([45,.4,40,.25]),
  WARN_Q:.7,CRIT_Q:.9          // színhatárok: terhelés / tűrés
 });
 })(typeof window!=='undefined'?window:globalThis);

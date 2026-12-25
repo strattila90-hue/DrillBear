@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"سبيكة بألياف الألماس",
 "Core alloy":"سبيكة النواة",
 "Stock value today":"قيمة المخزون اليوم",
-"Press Back again to exit.":"اضغط على زر الرجوع مرة أخرى للخروج."
+"Press Back again to exit.":"اضغط على زر الرجوع مرة أخرى للخروج.",
+"Shield":"الدرع",
+"Heat":"الحرارة",
+"Pressure":"الضغط",
+"Shield status":"حالة الدرع",
+"Sound, holds the depth.":"سليم ويتحمل العمق.",
+"Damaged, repair it at the base.":"متضرر، أصلحه في القاعدة.",
+"Badly damaged, go home!":"متضرر بشدة، عد إلى القاعدة!",
+"Dents: {0}%":"انبعاجات: {0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"أجزاء الآلة: الأخضر بارد والأصفر دافئ والأحمر محموم"
 };
 })(typeof window!=='undefined'?window:globalThis);

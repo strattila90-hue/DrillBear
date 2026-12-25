@@ -2521,6 +2521,15 @@ W.I18N_PACK={
 "Diamond-fibre alloy":"ダイヤ繊維合金",
 "Core alloy":"コア合金",
 "Stock value today":"本日の在庫価値",
-"Press Back again to exit.":"もう一度「戻る」を押すと終了します。"
+"Press Back again to exit.":"もう一度「戻る」を押すと終了します。",
+"Shield":"シールド",
+"Heat":"熱",
+"Pressure":"圧力",
+"Shield status":"シールドの状態",
+"Sound, holds the depth.":"良好、この深さに耐えられます。",
+"Damaged, repair it at the base.":"損傷あり、基地で修理してください。",
+"Badly damaged, go home!":"深刻な損傷、すぐ帰還！",
+"Dents: {0}%":"へこみ：{0}%",
+"Machine parts: green is cool, yellow is warm, red is overheated":"機体の各部：緑は低温、黄は高温、赤は過熱"
 };
 })(typeof window!=='undefined'?window:globalThis);
