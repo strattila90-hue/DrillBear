@@ -112,6 +112,10 @@ Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-f
 - **Négy kabinfokozat mélység szerint.** A lift kártyája mutatja a külső nyomást, a falvastagságot, a kötélterhelést és a biztonsági tartalékot. Az ár, a menetidő és a kezelés nem változott.
 - **A felső sáv jelzőlámpája** keskeny telefonon sem vágódik le.
 
+## v7.57 – egyből haza
+- **A HAZA gomb egyből a felszínre visz:** a kötél megemeli a gépet, a kép elsötétül, és a daru már a felszínen fekteti le. Bármilyen mélyről három másodpercen belül kész.
+- **A Depó akadás nélkül nyílik:** a gép képe már előre elkészül.
+
 ## v7.56 – a LIFT
 - **Az indítóállásból LIFT lett:** megemelt emelvény hatalmas daruszerkezettel. Hajts be, a mágnesek a helyére húzzák a gépet, és két-három másodperc múlva lent vagy. Felfelé is visz.
 - **Állandó épület:** 2 km-es szakaszokban bővíthető, addig a mélységig, ahol már jártál. Egy menet lefelé negyedannyiba kerül, mint az üzemanyag ugyanoda; felfelé ingyenes.

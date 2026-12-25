@@ -5,7 +5,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotrig');
 const D=W.DRIGDATA;if(!D)return;
-const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',ask:false,err:'',
+const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',ask:false,err:'',wt:0,tp:0,
  // a kinézet kulcsa: szintek, a betöltött képek változata, kosz
  k(){const L=W.LVT,G=W.GMACH,m=W.HMUD&&Number.isFinite(W.HMUD.v)?Math.min(3,Math.max(0,W.HMUD.v*4|0)):0;return((L?L.level(1):0)&15)|(((L?L.level(0):0)&15)<<4)|(((L?L.level(2):0)&15)<<8)|(((G?G.ver:0)&255)<<12)|(m<<20)},
  // naprakész-e a kép; ha nem, újrasüti. true = van használható kép
@@ -15,6 +15,10 @@ const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',
    if(!J.iso(R.cv,D.K,D.E,W.mach||mach,W.OUTL||OUTL))return R.on;R.key=k;R.pc=c;R.ps=s;R.url='';R.n++;R.on=true;if(R.tx)R.tx.baseTexture.update();
    if(R.ask){R.ask=false;setTimeout(()=>{try{DEP.refresh()}catch(e){}},0)}}
   catch(e){R.err=e.message||String(e)}return R.on},
+ // v7.57: a kép előre elkészül (a HAZA sötét pillanatában, vagy álló gépnél, érintés nélkül), hogy a Depó megnyitása ne akadjon
+ fresh(){const p=W.PNT?PNT.st():null;return R.on&&R.k()===R.key&&(p?p.c:'')===R.pc&&(p?p.s:'')===R.ps},
+ warm(){try{if(!R.fresh()||!R.url)R.ico();R.ask=false}catch(e){R.err=e.message||String(e)}},
+ tick(now){if(now-R.wt<D.WARM_MS&&now>=R.wt)return;R.wt=now;if(R.on&&R.url&&R.fresh()||now-R.tp<D.CALM_MS||typeof S==='undefined'||!S||S.st!=='idle'||W.LIFT&&LIFT.seq)return;R.warm()},
  // a Pixi-depó gépe: sp a sprite, m = HDEP.MACH, mo = a dokkhelytől mért eltolás (+x); false = a régi kép marad
  place(P,sp,m,mo,s,ox,oy){if(!R.sync())return false;if(!R.tx){const b=new P.BaseTexture(R.cv);if(P.MIPMAP_MODES)b.mipmap=P.MIPMAP_MODES.ON;R.tx=new P.Texture(b)}
   if(sp.texture!==R.tx){sp.texture=R.tx;sp.anchor.set(D.E[0]/D.W,(D.E[1]+D.GROUND*D.K)/D.H)}
@@ -24,4 +28,6 @@ const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',
   return'<img class="pxi rig" src="'+R.url+'" alt="" aria-hidden="true">'}
 };
 W.DRIG=R;
+if(W.on)W.on('frame',()=>R.tick(Date.now()));
+if(W.addEventListener)W.addEventListener('pointerdown',()=>{R.tp=Date.now()},{passive:true,capture:true});
 })(typeof window!=='undefined'?window:globalThis);

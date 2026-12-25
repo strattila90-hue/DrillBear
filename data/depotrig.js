@@ -10,6 +10,7 @@ W.DRIGDATA=F({
  DX:.78,DY:3,            // a gép hátuljának és tengelyének helye a HDEP.MACH sarkától (x, y)
  PUFF:F([2.93,3,6,3.76,3,5.5]),// a kazán és a kis kémények füstje a HDEP.MACH sarkától: x, y, z kétszer
  RETRY_MS:1000,          // sikertelen sütés után ennyivel később próbálja újra
+ WARM_MS:1000,CALM_MS:1500, // előre sütés: ennyi időnként nézi meg, kell-e; az utolsó érintés után ennyit vár
  ICO:F([240,160])        // a „Gép” gomb képe (képpont)
 });
 })(typeof window!=='undefined'?window:globalThis);

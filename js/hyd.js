@@ -22,7 +22,7 @@ const HYD={pose:null,seq:null,told:0,A:null,
  cur(){try{const a=Math.abs(ang);return isFinite(a)?cl(a,0,Math.PI/2):(HYD.pose>=.5?Math.PI/2:0)}catch(e){return HYD.pose>=.5?Math.PI/2:0}},
  // a lábak kinyúlása 0..1 (előbb ereszkednek, a végén visszahúzódnak)
  legs(){const q=HYD.seq;if(!q)return 0;const p=q.p;return q.dir>0?cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1)):cl(p/.2,0,1)*(1-cl((p-.9)/.1,0,1))},
- start(dir){const a0=HYD.cur();HYD.CR.has=false;HYD.seq={dir,a0,sd:HYD.side(),ca:0,ct:0,cw:NaN,cth:0,cfl:false,t0:Date.now(),dur:(dir>0?TE:TL)*(.35+.65*(dir>0?1-a0/(Math.PI/2):a0/(Math.PI/2))),p:0,pu:0};S.mode='';
+ start(dir,ms){const a0=HYD.cur();HYD.CR.has=false;HYD.seq={dir,a0,sd:HYD.side(),ca:0,ct:0,cw:NaN,cth:0,cfl:false,t0:Date.now(),dur:(ms>0?ms:dir>0?TE:TL)*(.35+.65*(dir>0?1-a0/(Math.PI/2):a0/(Math.PI/2))),p:0,pu:0};S.mode='';
   if(!HYD.told){HYD.told=1;try{toast(dir>0?'{i:hammer} Hidraulikus felállító: a gép függőlegesre áll fúráshoz…':'{i:hammer} A gép lefekszik a hidraulikán…')}catch(e){}}
   try{aInit()}catch(e){}HYD.snd(true);try{clank(.3)}catch(e){}HYD.steam(6)},
  // v7.32: a lefekvés vége – a gép a földre ér (js/touchdown.js)
