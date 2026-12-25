@@ -19,7 +19,7 @@ const CTR={
  tick(now){if(!CTR.on())return;const q=CTR.st();q.t+=C.adv(q.last,now);q.last=now;const e=C.day(q.t);if(e<=q.d)return;while(q.d<e)CTR.close(q);if(typeof tab!=='undefined'&&tab==3&&W.DEP)DEP.refresh()},
  // a Depó sora
  row(){if(!CTR.on())return'';const q=CTR.st(),n=q.d+1-q.dl,l=C.left(q.t,q.dl);
-  const t=n>=1?(q.d+1)+'. nap · kötbér: −'+ft(C.charge(n,C.avg(q.inc,q.d+1),S.cash,CTR.floor()))+' / nap':(q.d+1)+'. nap · '+l+' nap a határidőig';
+  const k=n>=1?C.charge(n,C.avg(q.inc,q.d+1),S.cash,CTR.floor()):0,t=n>=1?(q.d+1)+(k>=1?'. nap · kötbér: −'+ft(k)+' / nap':'. nap · a határidő lejárt'):(q.d+1)+'. nap · '+l+' nap a határidőig';
   return`<div class="dpDl${n>=1?' late':l<=D.SOON_D?' soon':''}" id="dpDl">${t}</div>`}
 };
 W.CTR=CTR;

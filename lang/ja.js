@@ -2483,6 +2483,7 @@ W.I18N_PACK={
 "Start the train – haul away {0}":"列車を出す – 搬出 {0}",
 "Stock value today":"本日の在庫価値",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} 工房が摩耗したドリルヘッドを無料で研ぎました。また掘れます。",
+"Day {0} · the deadline has passed":"{0}日目 · 期限切れ",
 "Day {0} · {1} days to the deadline":"{0}日目 · 期限まで{1}日",
 "Day {0} · penalty: −{1} / day":"{0}日目 · 違約金：−{1} / 日",
 "Cabin":"キャビン",

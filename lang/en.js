@@ -1788,6 +1788,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:loco} Vonat indítása – elszállítás {0}":"{i:loco} Start the train – haul away {0}",
 "A készlet értéke ma":"Stock value today",
 "{i:nut} A műhely ingyen megélezte az elkopott fúrófejet, hogy újra fúrni tudj.":"{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.",
+"{0}. nap · a határidő lejárt":"Day {0} · the deadline has passed",
 "{0}. nap · {1} nap a határidőig":"Day {0} · {1} days to the deadline",
 "{0}. nap · kötbér: −{1} / nap":"Day {0} · penalty: −{1} / day"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

@@ -2483,6 +2483,7 @@ W.I18N_PACK={
 "Start the train – haul away {0}":"Запустити потяг – вивезення {0}",
 "Stock value today":"Вартість запасів сьогодні",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Майстерня безкоштовно заточила зношену бурову головку, щоб можна було знову бурити.",
+"Day {0} · the deadline has passed":"День {0} · термін минув",
 "Day {0} · {1} days to the deadline":"День {0} · днів до терміну: {1}",
 "Day {0} · penalty: −{1} / day":"День {0} · штраф: −{1} / день",
 "Cabin":"Кабіна",

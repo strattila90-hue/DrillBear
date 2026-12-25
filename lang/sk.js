@@ -2483,6 +2483,7 @@ W.I18N_PACK={
 "Start the train – haul away {0}":"Spustiť vlak – odvoz {0}",
 "Stock value today":"Dnešná hodnota zásob",
 "{i:nut} The workshop sharpened your worn-out drill bit for free so you can drill again.":"{i:nut} Dielňa zadarmo nabrúsila opotrebovanú vrtnú hlavu, aby si mohol znova vŕtať.",
+"Day {0} · the deadline has passed":"{0}. deň · termín uplynul",
 "Day {0} · {1} days to the deadline":"{0}. deň · do termínu zostáva dní: {1}",
 "Day {0} · penalty: −{1} / day":"{0}. deň · penále: −{1} / deň",
 "Cabin":"Kabína",
