@@ -9,7 +9,7 @@ Egy rozsdás gőzfúróval indulsz, és 6 371 kilométer vár rád.
 
 Fúrsz, figyeled a hőt és a kopást, és időben visszafordulsz. Hazahozod a rakományt, megrakod a tehervonatot, a pénzből jobb gépet építesz. Aztán mélyebbre mész.
 
-**[Előbb próbáld ki ingyen, a böngészőben](DEMO_LINK). A próba 4 000 méterig tart, ez nagyjából egy óra játék vagy több.** Ha megveszed a teljes játékot, a próba mentését exportálhatod, és betöltheted.
+**[Előbb próbáld ki ingyen, a böngészőben](https://strattila.itch.io/drillbear-demo). A próba 4 000 méterig tart, ez nagyjából egy óra játék vagy több.** Ha megveszed a teljes játékot, a próba mentését exportálhatod, és betöltheted.
 
 ## Mit fogsz csinálni
 

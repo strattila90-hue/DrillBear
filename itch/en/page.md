@@ -9,7 +9,7 @@ You start with a rusty steam drill and 6,371 kilometres to go.
 
 Drill down, watch the heat and the wear, and turn back in time. Bring the cargo home, load the freight train, spend the money on a better machine. Then go deeper.
 
-**[Try the free demo in your browser first](DEMO_LINK). It goes down to 4,000 metres, which takes roughly an hour or more.** When you buy the full game, you can export your demo save and import it.
+**[Try the free demo in your browser first](https://strattila.itch.io/drillbear-demo). It goes down to 4,000 metres, which takes roughly an hour or more.** When you buy the full game, you can export your demo save and import it.
 
 ## What you will be doing
 

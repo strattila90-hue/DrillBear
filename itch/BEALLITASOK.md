@@ -19,7 +19,7 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Screenshots | `en/1-main.jpg` – `en/5-desktop.jpg` | ugyanezek |
 | Banner (Edit theme) | `en/banner-960x300.png` | ugyanez |
 
-- **Linkek:** a szövegekben a `DEMO_LINK` a próba, a `FULL_LINK` a fizetős oldal címe. Írd át őket, amint megvannak a címek.
+- **Címek:** fizetős oldal https://strattila.itch.io/drillbear, próba https://strattila.itch.io/drillbear-demo. A szövegekben és a játék „Teljes játék” gombjában már ezek vannak, ezért a „Project URL” pontosan ez legyen.
 - **Generative AI disclosure:** Yes. A Code és a Text & Dialog biztosan jelölendő, mert ezek AI segítségével készültek. A Graphics és a Sound pontot aszerint jelöld, hogy a képek és hangok közül készült-e valami AI-jal.
 - **Gameplay video:** csak YouTube- vagy Vimeo-link adható meg; a videó: `docs/promo-en.mp4`.
 - **Kifizetés:** a fizetős oldalhoz az itch.io-fiókban be kell állítani a fizetést és az adózási adatokat. Ezt csak te tudod kitölteni.
