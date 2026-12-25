@@ -4,7 +4,7 @@
 const num=v=>typeof v==='number'&&Number.isFinite(v)?v:NaN;
 W.DEMOC={
  /* melyik változat fut. q: {build: külön próbacsomag, live: a web próba, full: fizetős csomag, app: natív app, mark: a tárolt jelző, save: van-e már mentés}
-    → {on: próba-e, mark: a beírandó jelző vagy null}. A régi webes játékosnál (már volt mentése) teljes marad. */
+    eredmény: {on: próba-e, mark: a beírandó jelző vagy null}. A régi webes játékosnál (már volt mentése) teljes marad. */
  mode(q){if(q.full||q.app)return{on:false,mark:null};if(q.build)return{on:true,mark:null};if(!q.live)return{on:false,mark:null};
   if(q.mark==='1')return{on:false,mark:null};if(q.mark==='0')return{on:true,mark:null};return q.save?{on:false,mark:'1'}:{on:true,mark:'0'}},
  // ennyit mehet még lefelé (m) d mélységből, ha dist-et menne; hibás bemenetre 0
