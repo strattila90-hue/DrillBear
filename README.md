@@ -34,6 +34,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu with the articulated drilling machine" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with flags: 10 languages" width="240"></p>
 
+## What's new in v7.57 – straight home
+- **HOME takes you to the surface at once:** the cable lifts the machine, the picture fades out, and the crane is already laying it down on the surface. It takes under three seconds from any depth.
+- **The Depot opens without a hitch:** the machine's picture is now prepared in advance.
+
 ## What's new in v7.56 – the LIFT
 - **The launch pad is now the LIFT:** a raised platform with a huge gantry. Drive in, magnets pull the machine into place, and two or three seconds later you are down there. It takes you up as well.
 - **A permanent building:** extend it in 2 km sections, down to the depth you have already reached. A ride down costs a quarter of the fuel the same trip would take; the way up is free.

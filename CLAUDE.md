@@ -22,6 +22,7 @@
 - **Gép rajza kanyarban (v7.53):** a rajzolt gép a forduló sima pályáján fut (`core/physics/viewpath.js`, `js/lkview.js` `LKV`), nem a fizikai lépcsőkön; a fizika (`js/blade.js`) változatlan. Rajzhoz az `LKV.pose()`-t használd, ne az `LK.pose()`-t.
 - **Eladás (v7.55):** pénz csak az elküldött vonatért jár (`DEP.ship`, gombnyomásra); a kirakodás nem fizet, vonat magától nem indul. Rakodási terv és ár: `core/game/depotsale.js` (`SALE`).
 - **LIFT (v7.56):** a volt indítóállás. Számok és árak `data/lift.js`, képletek `core/game/lift.js`, működés és kártya `js/lift.js` (`S.lf`), rajz `render/lift.js`. A talapzat 0,8 m-rel a talaj fölött van: a lánctalp alatti felület a `HILL.T(x)`, a terep továbbra is a `HILL.E(x)`.
+- **HAZA átmenet (v7.57):** a csörlő (`js/winch.js`, `WIN`) rövid emelés és elsötétülés után egyből a felszínre teszi a gépet; idők `data/hoist.js`, képlet `core/game/hoist.js`. A Depó gép-képe előre sül (`DRIG.warm`, `js/depotrig.js`).
 - **Képek (README, poszter, Google Play, mind a 10 nyelven):** `node tools/shots.js <mappa>`, majd `node tools/promo.js <mappa>` (közben a `http.server` a 8000-es porton fut).
 - **Ellenőrzés:**
   - `node check.js` – szintaxis-ellenőrzés
