@@ -1,21 +1,23 @@
 # itch.io, free demo page – English
 
 **Title:** DrillBear™ Demo
-**Short description:** Drill to 4,000 metres in your browser. Free demo of the drilling simulator that goes to the centre of the Earth.
+**Short description:** Drill down to 4,000 metres in your browser, free. The full game goes to the centre of the Earth.
 
 ---
 
-You start with a rusty steam drill. Drill down, watch the heat and the wear, bring the cargo home and send it off by freight train. Upgrade the machine and go deeper.
+Hi! This is the free demo of DrillBear. You get a rusty steam drill. You drill, bring up what you found, send it off by train, upgrade the machine from the money and go deeper. Keep an eye on the heat, the wear and the fuel.
 
-This demo runs in your browser and ends at 4,000 metres, where the granite begins. That takes roughly an hour or more. Above that line you can keep drilling, selling and upgrading for as long as you like.
+It runs in your browser, nothing to install. It ends at 4,000 metres, where the granite begins. That's roughly an hour of play or more, but above that line you can drill, sell and upgrade for as long as you like.
 
-**[The full game costs $6](https://strattila.itch.io/drillbear)** and goes all the way to the core, 6,371 km down. It runs offline on Android. Export your demo save, import it there and carry on.
+**[The full game is $6](https://strattila.itch.io/drillbear)** and goes down to the core, 6,371 km deep. It runs on Android, without internet too. Export your demo save, load it there and carry on.
 
-**Controls:** the buttons on the dashboard, or W A S D / arrows to drill and drive, Shift slow, Space stop, H home, + and − zoom.
+**Controls:** the buttons on the dashboard, or W A S D / arrows to drill and drive, Shift slow, Space stop, H home, + and − zoom
 
-- Your progress is stored in this browser. Export your save if you want to keep it safe.
+- Your save is in this browser. Export it if you want to be safe.
 - The short film, a minute and a half with a hand-drawn opening and ending, is in the demo too.
 - 12 languages. No ads, no account.
-- The game contains flashing lights.
+- There are flashing lights in the game.
 
-MedveApp Studio™ · medveapp90@gmail.com
+Tell me what you liked and where you got stuck: the gold TEST button on the main menu, or a comment here.
+
+Straszi, MedveApp Studio™ · medveapp90@gmail.com
