@@ -22,7 +22,7 @@ A.smile=t=>{const x=G.x;G.view(C.smile,t,0,0);room(t,1);const px=(G.V[1]-398)*.0
 const BX=112,BY=94,BW=560,BH=316;let ln=null;
 const lines=()=>{if(G.ln)return G.ln;const c=document.createElement('canvas');c.width=BW;c.height=BH;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(G.I.bp,0,0);const s=q.getImageData(0,0,BW,BH),v=new Uint8Array(BW*BH),sx=new Float32Array(66),sy=new Float32Array(66),sn=new Float32Array(66);for(let i=0;i<v.length;i++){const k=v[i]=s.data[i*4];if(k){const j=k>>2;sx[j]+=i%BW;sy[j]+=(i/BW)|0;sn[j]++}}for(let j=0;j<66;j++){if(sn[j]){sx[j]/=sn[j];sy[j]/=sn[j]}else if(j){sx[j]=sx[j-1];sy[j]=sy[j-1]}else{sx[0]=540;sy[0]=156}}
  q.clearRect(0,0,BW,BH);const id=q.createImageData(BW,BH);ln={c,q,id,o:new Uint32Array(id.data.buffer),v,sx,sy,p:-1};return G.ln=ln};
-const EXT=[8,150,8,350, 537,160,537,350, 404,85,404,-30, 537,144,537,-30, 80,13,-30,13, 80,302,-30,302];
+const EXT=[8,165,8,350, 537,172,537,350, 448,98,448,-30, 537,156,537,-30, 92,27,-30,27, 78,302,-30,302],WHL=[107.5,249,298,441.5];
 // a ceruzát fogó kéz, egyszer összerakva: a hüvelykujj a mutatóujj alá hajlik, köztük a ceruza; PT: a ceruza hegye a képen
 const PT=[27,5],OX=50,OY=6;let GR=null;G.fr.push(()=>{GR=null});
 const grip=()=>{if(GR)return GR;const a=D.AT.h2,I=G.I[a[0]],mk=()=>{const c=document.createElement('canvas');c.width=a[3]+OX;c.height=a[4]+OY;return c},th=q=>{q.beginPath();q.moveTo(0,138);q.lineTo(62,138);q.lineTo(80,176);q.lineTo(103,186);q.lineTo(103,202);q.lineTo(72,226);q.lineTo(0,226);q.closePath()},c=mk(),q=c.getContext('2d'),T=mk(),z=T.getContext('2d');
@@ -42,7 +42,7 @@ A.plan=t=>{const x=G.x,B=lines(),p=F.ss(t,.05,1.75),lv=(p*256)|0;if(lv!==B.p){B.
  const i=F.cl(p*65,0,64),j=i|0,f=i-j,a=p>=1?0:1,fx=BX+B.sx[j]+(B.sx[j+1]-B.sx[j])*f+Math.sin(t*23)*5,fy=BY+B.sy[j]+(B.sy[j+1]-B.sy[j])*f+Math.sin(t*31)*16;
  // méretvonalak, segédkörök
  // (a rajzról mérve: kerékközepek, csúcs, legszélső pontok) segédvonalak a géptől a méretvonalig
- x.strokeStyle='#cfe9ff';x.lineWidth=.8;const w0=F.ss(t,1.2,1.5);if(w0>0){x.globalAlpha=.5*w0;x.beginPath();for(let i=0;i<EXT.length;i+=4){x.moveTo(BX+EXT[i],BY+EXT[i+1]);x.lineTo(BX+EXT[i+2],BY+EXT[i+3])}x.stroke()}x.lineWidth=1.7;x.globalAlpha=.8;dim(BX+8,BY+342,BX+537,BY+342,F.ss(t,1.35,1.8));dim(BX+404,BY-22,BX+537,BY-22,F.ss(t,1.5,1.9));dim(BX-22,BY+302,BX-22,BY+13,F.ss(t,1.45,1.9));const q=F.ss(t,1.5,2);if(q>0){for(let i=0;i<2;i++){const X=BX+(i?389:107),V=BY+270;x.beginPath();x.arc(X,V,33,-1.57,-1.57+6.283*q);x.stroke();x.beginPath();x.moveTo(X-42*q,V);x.lineTo(X+42*q,V);x.moveTo(X,V-42*q);x.lineTo(X,V+42*q);x.stroke()}x.beginPath();x.moveTo(BX+392,BY+152);x.lineTo(BX+392+168*q,BY+152);x.stroke()}x.globalAlpha=1;
+ x.strokeStyle='#cfe9ff';x.lineWidth=.8;const w0=F.ss(t,1.2,1.5);if(w0>0){x.globalAlpha=.5*w0;x.beginPath();for(let i=0;i<EXT.length;i+=4){x.moveTo(BX+EXT[i],BY+EXT[i+1]);x.lineTo(BX+EXT[i+2],BY+EXT[i+3])}x.stroke()}x.lineWidth=1.7;x.globalAlpha=.8;dim(BX+8,BY+342,BX+537,BY+342,F.ss(t,1.35,1.8));dim(BX+448,BY-22,BX+537,BY-22,F.ss(t,1.5,1.9));dim(BX-22,BY+302,BX-22,BY+27,F.ss(t,1.45,1.9));const q=F.ss(t,1.5,2);if(q>0){for(let i=0;i<4;i++){const X=BX+WHL[i],V=BY+280;x.beginPath();x.arc(X,V,22,-1.57,-1.57+6.283*q);x.stroke();x.beginPath();x.moveTo(X-28*q,V);x.lineTo(X+28*q,V);x.moveTo(X,V-28*q);x.lineTo(X,V+28*q);x.stroke()}x.beginPath();x.moveTo(BX+430,BY+164);x.lineTo(BX+430+130*q,BY+164);x.stroke()}x.globalAlpha=1;
  G.glow(0,fx,fy,34,34,.9*a*(1-F.seg(t,1.7,1.8)));
  // a rajzoló kéz ceruzával
  const m=F.ss(t,1.6,2.05),X=fx+m*330,V=fy+m*420;x.drawImage(grip(),X-PT[0],V-PT[1]);
@@ -53,23 +53,24 @@ const dark=a=>G.fill('#05070c',a);
 const thud=(t,t0)=>G.calm?0:9*F.hit(t,t0,.14);
 const bang=(x,y,t,n,w,sd)=>{for(let k=0;k<n;k++){const q=k*1.9+sd;G.puff(k%2,x+(h(q)-.5)*w+(h(q+1)-.5)*180*t,y-22*h(q+2)*t*3,22+34*h(q+3),F.seg(t,0,.7+.5*h(q+4)),.75)}};
 // a fúrófej (kúp) súlypontja: a talpától a hossz negyede; fölötte fog a lánc
-const CG=455+(D.AT.mc[5]+D.AT.mc[3]-455)/4;
+const CG=584+(D.AT.mc[5]+D.AT.mc[3]-584)/4;
 A.build=t=>{const x=G.x,k=Math.min(3,(t/1.2)|0),u=t-k*1.2,fl=.9+.1*F.n1(t*17);
- if(k===0){const e=F.out3(F.seg(u,0,.6)),X=F.lerp(-560,0,e);G.view(C.b1,u,thud(u,.56)+(u<.6?1.4:0),0);room(t,0);shade(X+246,494,270,15,.5);G.sp('mt',X,0);if(u<.6)for(let i=0;i<9;i++)G.puff(1,X+430-i*38,488,20+10*h(i),F.cl((u*2+i*.11)%1,0,1),.6);bang(X+300,488,u-.56,14,420,2);G.glow(0,398,60,330,420,.12*fl);dark(.14)}
- else if(k===1){const e=F.seg(u,0,.6),Y=(1-e)*(1-e)*-96,b=u>.6?Math.sin((u-.6)*46)*1.2*Math.exp(-(u-.6)*9):0;G.view(C.b2,u,thud(u,.6)*.4,0);room(t,0);shade(246,494,270,15,.5);G.sp('mt',0,0);chain(96,-420,96+Y,11);chain(384,-420,96+Y,11);G.sp('mb',0,Y+b);bang(240,352,u-.6,7,460,5);G.glow(0,398,60,330,420,.12*fl);dark(.14)}
+ if(k===0){const e=F.out3(F.seg(u,0,.6)),X=F.lerp(-560,0,e);G.view(C.b1,u,thud(u,.56)+(u<.6?1.4:0),0);room(t,0);shade(X+290,494,320,15,.5);G.sp('mt',X,0);if(u<.6)for(let i=0;i<9;i++)G.puff(1,X+560-i*38,488,20+10*h(i),F.cl((u*2+i*.11)%1,0,1),.6);bang(X+300,488,u-.56,14,420,2);G.glow(0,398,60,330,420,.12*fl);dark(.14)}
+ else if(k===1){const e=F.seg(u,0,.6),Y=(1-e)*(1-e)*-96,b=u>.6?Math.sin((u-.6)*46)*1.2*Math.exp(-(u-.6)*9):0;G.view(C.b2,u,thud(u,.6)*.4,0);room(t,0);shade(290,494,320,15,.5);G.sp('mt',0,0);chain(96,-420,113+Y,11);chain(500,-420,107+Y,11);G.sp('mb',0,Y+b);bang(290,372,u-.6,7,460,5);G.glow(0,398,60,330,420,.12*fl);dark(.14)}
  else if(k===2){// hegesztés: ívfény villan a varraton
   const s=u<.6?0:1,wx=(s?332:210)+(u-s*.6)*70,wy=s?196:262,on=(u%.6)>.06&&(u%.6)<.52?1:0,ar=on*(G.calm?.55:.55+.45*Math.abs(F.n1(t*47)));G.view(C.b3,u,.6*on*(G.calm?0:1),0);room(t,0);G.sp('mt',0,0);G.sp('mb',0,0);dark(.8-.34*ar);G.glow(3,wx,wy,250,230,.55*ar);G.glow(4,wx,wy,46,46,1*ar);G.glow(1,wx,wy,120,110,.4*ar);if(on)G.spark(40,wx,wy,u%.6,210,.5*Y.G*M.build,-2.9,-.2,1.7,s*50+7);for(let i=0;i<5;i++)G.puff(0,wx+F.n1(i+t)*14,wy-26-i*15,14+7*i,((t*1.4+i*.2)%1),.35*on)}
- else{const e=F.out3(F.seg(u,0,.58)),X=F.lerp(150,0,e),sw=(1-e)*(1-e)*.07,on=F.ss(u,.86,.9)*(1-.7*F.win(u,.91,.92,.94,.95));G.view(C.b4,u,thud(u,.6)*1.4,0);room(t,0);shade(246,494,270,15,.5);chain(CG+X,-420,126,11);G.rt('mc',CG,126,sw,1,1,X,0);G.sp('mt',0,0);G.sp('mb',0,0);bang(462,230,u-.6,10,120,9);if(u>.6)G.spark(44,462,226,u-.6,330,.5*Y.G*M.build,-3.1,3.1,2.4,21);dark(.26-.2*on);
-  G.glow(1,347,219,54,54,.95*on);G.glow(1,390,219,54,54,.95*on);G.glow(0,347,219,20,20,on);G.glow(0,390,219,20,20,on);G.glow(1,430,115,60,60,.8*on);G.glow(1,370,219,260,200,.3*on)}
+ else{const e=F.out3(F.seg(u,0,.58)),X=F.lerp(150,0,e),sw=(1-e)*(1-e)*.07,on=F.ss(u,.86,.9)*(1-.7*F.win(u,.91,.92,.94,.95));G.view(C.b4,u,thud(u,.6)*1.4,0);room(t,0);shade(290,494,320,15,.5);chain(CG+X,-420,145,11);G.rt('mc',CG,145,sw,1,1,X,0);G.sp('mt',0,0);G.sp('mb',0,0);bang(590,240,u-.6,10,120,9);if(u>.6)G.spark(44,590,238,u-.6,330,.5*Y.G*M.build,-3.1,3.1,2.4,21);dark(.26-.2*on);
+  G.glow(1,568,150,54,54,.95*on);G.glow(1,568,331,54,54,.95*on);G.glow(0,568,150,20,20,on);G.glow(0,568,331,20,20,on);G.glow(1,352,240,60,60,.8*on);G.glow(1,470,240,260,200,.3*on)}
  if(u<.05&&k>0)G.fill('#fff',G.calm?0:.12);G.fill('#000',k===3?F.ss(u,1.1,1.2):0)};
 A.reveal=t=>{const x=G.x,on=F.ss(t,0,.35),w=F.ss(t,2.5,3);G.view(C.reveal,t,1.1*F.hit(t,0,.3),0);G.im('p5c',0,0);
  // integetés
- G.rt('k5a',646,357,w*(.1+.3*Math.sin((t-2.5)*7.5)),1,1,0,0);
+ G.rt('k5a',646,357,w*(.1+.3*Math.sin((t-2.5)*7.5)),MK,MK,9.8,39.6);
  const p=.9+.1*Math.sin(t*8);for(const q of LM)G.glow(q[3],q[0],q[1],q[2],q[2],q[4]*on*p);
  star(745,237,14+30*F.win(t,3.2,3.5,3.55,4.2),F.win(t,3.2,3.45,3.6,4.3));star(645,128,30,.35+.35*Math.sin(t*3.1));
  // fénypászta fut végig a fúrón
  const s=F.seg(t,1.3,2.8);if(s>0&&s<1){x.save();x.beginPath();x.rect(452,96,300,266);x.clip();x.globalCompositeOperation='lighter';G.al(.34*Math.sin(s*3.14));x.translate(440+s*330,230);x.rotate(.3);x.drawImage(G.gl[0],0,0,128,128,-26,-210,52,420);x.restore()}
  for(let k=0;k<7;k++){const q=(t*.5+k/7)%1;G.puff(0,60+k*58+q*12,356-q*56,11+8*h(k),q,.3)}
  G.dust(44,120,-10,760,440,t+5,2,.7,17);G.fill('#000',1-F.ss(t,0,.16))};
-const LM=[[347,219,44,1,.9],[390,219,44,1,.9],[430,116,50,1,.75],[430,330,40,1,.5],[242,219,34,0,.6],[272,330,40,1,.5]];
+// lámpák: két sarokfény, a csukló jelzője, a fogaskerekek ablaka; MK: az ember a gép léptékében (1,75 m)
+const LM=[[565,145,50,1,.85],[565,326,44,1,.7],[349,235,44,0,.8],[467,232,34,1,.3],[515,232,34,1,.3]],MK=.684;
 })(window);
