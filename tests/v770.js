@@ -18,7 +18,7 @@ const tick=async()=>{for(let i=0;i<60;i++)await Promise.resolve()};
 // o: a telefon és a kiadás állapota; a visszaadott napló (log) a natív hívásokat és a kérdéseket gyűjti
 const mk=async(o={})=>{const log=[],LSV=o.ls||{},tm=[],ev={};let now=0;const st={native:217,silent:true,tried:0,hidden:false,apk:true,nat:219,build:221,web:221,commit:'status 1',idle:true,...o};
  const APK={info:async()=>({versionCode:st.native,silent:st.silent,tried:st.tried}),fetch:async a=>{log.push('fetch '+a.code);if(st.fail)throw new Error('HTTP 500');return{versionCode:st.web}},commit:async()=>{log.push('commit');return{ok:false,why:st.commit}},install:async()=>log.push('install'),addListener:async()=>null};
- const UPD={notifyAppReady:async()=>{st.ready=(st.ready||0)+1},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
+ const UPD={getFailedUpdate:async()=>st.hang?new Promise(()=>{}):st.failed?{bundle:{version:st.failed}}:null,notifyAppReady:async()=>{st.ready=(st.ready||0)+1},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
  const assets=[{name:'web-b'+st.web+'.zip',browser_download_url:'w'},{name:'websum-b'+st.web+'-'+'a'.repeat(64)+'.txt'},{name:'policy-w0-a0.txt'},{name:'native-00ff-b'+st.nat+'.txt'}];if(st.apk)assets.push({name:'DrillBear.apk',browser_download_url:'https://x/a.apk'});
  const document={get hidden(){return st.hidden},getElementById:()=>null,addEventListener:(n,f)=>{ev[n]=f}};
  const sb={console,document,navigator:{onLine:true},Date,Promise,Object,String,Error,localStorage:{getItem:k=>k in LSV?LSV[k]:null,setItem:(k,v)=>{LSV[k]=v}},setTimeout:(f,d)=>{tm.push([f,now+d])},setInterval:()=>{},fetch:async()=>({ok:true,json:async()=>({assets})}),
@@ -38,8 +38,13 @@ T.push(['ha a játékos gyorsan visszajön, a következő háttérbe kerülésko
 T.push(['hibás letöltés: nem telepít, nem kérdez és nem dob hibát',async()=>{const g=await mk({fail:1});eq(g.log.join(),'fetch 219');await g.hide();ok(!g.log.includes('commit'))}]);
 T.push(['a játékcsomag frissítése változatlan: letölti, és álló gépnél átvált',async()=>{const g=await mk({build:200,native:219});eq(g.log.join(),'save,set')}]);
 // v7.76: a régi és az új verzió nem váltogathatja egymást
-T.push(['ha a frissítő visszaállt a régi csomagra, aznap nem próbálja újra ugyanazt; másnap és újabb verziónál igen',async()=>{const ls={},o={build:200,native:219,ls};eq((await mk(o)).log.join(),'save,set');for(let i=0;i<3;i++)eq((await mk(o)).log.join(),'','visszaállás után '+i);
- eq((await mk({...o,web:222})).log.join(),'save,set','újabb verzió');ls['cq-upd-try']='221:'+(Date.now()-25*36e5);eq((await mk(o)).log.join(),'save,set','másnap');ls['cq-upd-try']='hibás';eq((await mk(o)).log.join(),'save,set','sérült jegy')}]);
+T.push(['v7.78: a hibás csomagot aznap nem próbálja újra; másnap és újabb verziónál igen',async()=>{const ls={},o={build:200,native:219,ls};eq((await mk(o)).log.join(),'save,set');
+ eq((await mk({...o,failed:'b221'})).log.join(),'','hibás');eq(ls['cq-upd-bad'].split(':')[0],'221');ls['cq-upd-try']='221:'+(Date.now()-60*60e3)+':1';for(let i=0;i<3;i++)eq((await mk(o)).log.join(),'','később is '+i);
+ eq((await mk({...o,web:222})).log.join(),'save,set','újabb verzió');const y=Date.now()-25*36e5;ls['cq-upd-try']='221:'+y+':1';ls['cq-upd-bad']='221:'+y;eq((await mk(o)).log.join(),'save,set','másnap')}]);
+T.push(['v7.78: a félbeszakadt váltást 10 perc múlva újra próbálja, naponta legfeljebb háromszor; régi és sérült jegy sem akasztja meg',async()=>{const ls={},o={build:200,native:219,ls},back=()=>{const a=ls['cq-upd-try'].split(':');a[1]=Date.now()-11*60e3;ls['cq-upd-try']=a.join(':')};
+ for(let i=1;i<4;i++){eq((await mk(o)).log.join(),'save,set',i+'. próba');eq(ls['cq-upd-try'].split(':')[2],String(i));eq((await mk(o)).log.join(),'','rögtön utána');back()}eq((await mk(o)).log.join(),'','negyedszer nem');
+ ls['cq-upd-try']='221:'+(Date.now()-60*60e3);eq((await mk(o)).log.join(),'save,set','a v7.76 jegye');ls['cq-upd-try']='hibás';eq((await mk(o)).log.join(),'save,set','sérült jegy');
+ eq((await mk({...o,ls:{},hang:1})).log.join(),'save,set','ha a frissítő nem válaszol')}]);
 T.push(['játék közben, nyitott ablaknál és mérésnél nem vált; a főmenüben vagy a háttérben igen',async()=>{for(const o of[{menu:false},{cur:'set'},{diag:true},{cur:'teszt'}]){const g=await mk({build:200,native:219,...o});eq(g.log.join(),'',JSON.stringify(o));await g.hide();eq(g.log.join(),o.diag||o.cur==='teszt'?'':'save,set','háttérben '+JSON.stringify(o));
  g.st.hidden=false;g.st.menu=true;g.st.cur=null;g.st.diag=false;await g.run();eq(g.log.join(),'save,set','utána a menüben '+JSON.stringify(o))}}]);
 T.push(['az „elindultam” jelzést többször küldi, de csomagváltás után a régi lap már nem jelez',async()=>{eq((await mk({native:219})).st.ready,4);ok((await mk({build:200,native:219})).st.ready<4)}]);
