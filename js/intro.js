@@ -19,18 +19,18 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
   if(document.getElementById('mm')){INTRO.prep();return}if(document.getElementById('cv'))INTRO.start()},
  // a főmenü alatt előre betöltődnek a képek és elkészülnek a hangsáv első darabjai
  prep(){if(INTRO.pr||!W.FSTG||!W.FSCORE)return;INTRO.pr=true;try{FSTG.load().then(ok=>{if(!ok)INTRO.pr=false});FSCORE.prep(typeof AC!=='undefined'&&AC||null)}catch(e){err(e)}},
- // ---- indítás; nm: 'fin' = zárófilm ----
+ // ---- indítás; nm: 'fin' = teljes zárófilm (túloldali feltörés), 'mid' = csak az eleje (középpont) ----
  start(nm){if(INTRO.on||typeof document==='undefined'||!document.body||!W.FSTG||!W.FILM)return false;
-  const P=INTRO.P=nm==='fin'&&FILM.FIN||FILM;INTRO.on=true;INTRO.run=false;INTRO.t=INTRO.ts=INTRO.h=INTRO.n=INTRO.ms=0;INTRO.k=-1;
+  const P=INTRO.P=nm==='fin'&&FILM.FIN||nm==='mid'&&FILM.MID||FILM;INTRO.on=true;INTRO.run=false;INTRO.t=INTRO.ts=INTRO.h=INTRO.n=INTRO.ms=0;INTRO.k=-1;
   try{aInit();if(AC.state!=='running'&&AC.resume)AC.resume()}catch(e){}INTRO.mute(1);
   const el=document.createElement('div');el.id='introOv';el.className=P===FILM?'wait':'wait fin';el.innerHTML='<canvas id="introCv"></canvas><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact" id="introSkip" aria-label="Kihagyás">{i:skip}</button>';document.body.appendChild(el);INTRO.el=el;INTRO.cv=el.querySelector('canvas');
   el.querySelector('#introSkip').addEventListener('click',e=>{e.stopPropagation();INTRO.end()});
   FSTG.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());FSTG.res=RES[INTRO.q];FSTG.cap=CAP[INTRO.q];
-  FSTG.load().then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}if(P===FILM&&W.BK3)try{for(let i=0;i<9&&!BK3.warm();i++);}catch(e){err(e)}el.classList.remove('wait','fin');INTRO.pk=-1;try{INTRO.paint(INTRO.cv,0)}catch(e){err(e)}INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
+  FSTG.load().then(ok=>ok&&P!==FILM?FSTG.more(P):ok).then(ok=>{if(!INTRO.on||INTRO.el!==el)return;if(!ok){INTRO.fail();return}if(P===FILM&&W.BK3)try{for(let i=0;i<9&&!BK3.warm();i++);}catch(e){err(e)}el.classList.remove('wait','fin');INTRO.pk=-1;try{INTRO.paint(INTRO.cv,0)}catch(e){err(e)}INTRO.run=true;try{FSCORE.use(P);FSCORE.start(typeof AC!=='undefined'&&AC||null,0)}catch(e){err(e)}requestAnimationFrame(INTRO.loop)},INTRO.fail);
   setTimeout(()=>{if(INTRO.on&&INTRO.el===el&&!INTRO.run)INTRO.fail()},WAIT);return true},
  // nem jött le minden kép: a film ebben a munkamenetben kimarad, de nem számít látottnak
  fail(){INTRO.off=true;INTRO.end(true)},
- end(bad){if(!INTRO.on)return;const fin=INTRO.P&&INTRO.P===FILM.FIN;INTRO.on=INTRO.run=false;INTRO.pr=false;if(bad!==true&&!fin)INTRO.mark();try{FSCORE.stop(.5)}catch(e){}INTRO.mute(0);try{S.t=Date.now()}catch(e){}
+ end(bad){if(!INTRO.on)return;const fin=!!INTRO.P&&INTRO.P!==FILM;INTRO.on=INTRO.run=false;INTRO.pr=false;if(bad!==true&&!fin)INTRO.mark();try{FSCORE.stop(.5)}catch(e){}INTRO.mute(0);try{S.t=Date.now()}catch(e){}
   const el=INTRO.el;INTRO.el=INTRO.cv=null;if(el){el.classList.add('out');setTimeout(()=>{try{el.remove()}catch(e){}if(!INTRO.on)try{FSCORE.free();FSTG.free()}catch(e){err(e)}},600)}
   if(fin&&bad!==true&&W.BOOK&&BOOK.fin)BOOK.fin()},
  // a játék hangjai a közös kimeneten (AC.out, index.html aInit) halkulnak el; a film a hangszóróra (AC.hw) szól

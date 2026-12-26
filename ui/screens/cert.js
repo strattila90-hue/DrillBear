@@ -1,5 +1,5 @@
 /* DrillBear™ – az EGYETEMES OKLEVÉL (CERT): a túloldalra feljutó játékosé. Az áttörés után egyszer magától megjelenik, utána a Tudás fül tetejéről nyitható.
-   Mentés: S.ct = {n: név, t: a feljutás ideje (ms), d: projektnap, f: ritka leletek, s: látta-e}. Rajz: render/cert.js, méretek: data/cert.js, stílus: ui/screens/cert.css. */
+   Mentés: S.ct = {n: név, t: a feljutás ideje (ms), d: projektnap, f: ritka leletek, s: látta-e, v: a zárófilm elindult-e}. Rajz: render/cert.js, méretek: data/cert.js, stílus: ui/screens/cert.css. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('cert');
@@ -34,7 +34,9 @@ const CERT={on:false,el:null,V:null,t:0,w:0,px:null,
  // teljes felbontású kép letöltése; az appban a megosztó ablak nyílik (mobile/shim/native-common.js)
  share(){try{const w=D.W-2*D.CROP,c=document.createElement('canvas');c.width=w;c.height=D.H-2*D.CROP;R.paint(c.getContext('2d'),R.view(c.width,c.height,CERT.texts()),.45);c.toBlob(b=>{if(!b)return;const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='DrillBear-oklevel.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4)},'image/png')}catch(e){err(e)}},
  key(e){if(CERT.on&&e.key==='Escape'){e.preventDefault();e.stopPropagation();CERT.close()}},
- sim(){if(typeof S==='undefined'||!S||!S.ct||S.ct.s||CERT.on||S.depth>0||S.st!=='idle'||W.SFP&&SFP.on()||W.FLIP&&FLIP.on||W.WIN&&WIN.on())return;const n=Date.now();if(!CERT.w)CERT.w=n;else if(n-CERT.w>D.OPEN_S*1e3&&!(typeof tab!=='undefined'&&tab!==0)&&!(W.PAU&&PAU.held))CERT.open()}
+ sim(){if(typeof S==='undefined'||!S||!S.ct||S.ct.s||CERT.on||S.depth>0||S.st!=='idle'||W.SFP&&SFP.on()||W.FLIP&&FLIP.on||W.WIN&&WIN.on())return;const n=Date.now();if(!CERT.w)CERT.w=n;else if(n-CERT.w>D.OPEN_S*1e3&&!(typeof tab!=='undefined'&&tab!==0)&&!(W.PAU&&PAU.held)){
+  // előbb egyszer a teljes zárófilm (S.ct.v: már elindult), utána nyílik az oklevél; ha a film nem indul, egyből
+  if(!S.ct.v){S.ct.v=1;try{save()}catch(e){}try{if(W.INTRO&&W.FILM&&FILM.FIN&&INTRO.start('fin')){CERT.w=0;return}}catch(e){err(e)}}CERT.open()}}
 };
 W.CERT=CERT;
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',CERT.key,true);

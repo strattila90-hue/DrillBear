@@ -55,7 +55,9 @@ const BOOK={on:false,el:null,V:null,M:null,t:0,ac:0,ss:0,cn:-1,last:null,END,
   if(x>b[0]&&x<b[0]+b[2]&&y>b[1]&&y<b[1]+b[3]){BOOK.pick((V.sel+1)%n);return}const i=P.hit(V.L.g,x,y);if(i===P.N-1&&V.to>=END){BOOK.light();return}if(i>=0)BOOK.pick(i)},
  key(e){if(!BOOK.on||(W.INTRO&&INTRO.on))return;const k=e.key,V=BOOK.V;if(k==='Escape'){e.preventDefault();e.stopPropagation();BOOK.close();return}if(k==='Tab')return;if(V&&V.O)V.O=null;const d=k==='ArrowDown'||k==='ArrowRight'?1:k==='ArrowUp'||k==='ArrowLeft'?-1:0,on=e.target===(V&&V.cv);if(d){e.preventDefault();BOOK.pick(V.sel+d)}else if(on&&(k==='Enter'||k===' ')){e.preventDefault();if(V.to>=END&&V.sel===P.N-1)BOOK.light()}else if(!on&&(k==='Enter'||k===' '))return;e.stopPropagation()},
  // a mag fénye elönti a lapot, és indul a zárófilm
- light(){const V=BOOK.V;if(!V||V.gl>0||!W.INTRO||!W.FILM.FIN)return;V.gl=.01;try{W.FSTG.load();FSCORE.use(FILM.FIN);FSCORE.prep(typeof AC!=='undefined'&&AC||null)}catch(e){err(e)}snd('ris',60,1.5,.5)},
+ // aki már feljutott a túloldalra, a teljes zárófilmet kapja; a középpontnál csak az elejét
+ film(){try{return S.ct?'fin':'mid'}catch(e){return'mid'}},
+ light(){const V=BOOK.V;if(!V||V.gl>0||!W.INTRO||!W.FILM.FIN)return;V.gl=.01;try{const P=BOOK.film()==='fin'?FILM.FIN:FILM.MID;W.FSTG.load().then(ok=>ok&&W.FSTG.more(P));FSCORE.use(P);FSCORE.prep(typeof AC!=='undefined'&&AC||null)}catch(e){err(e)}snd('ris',60,1.5,.5)},
  fin(){const V=BOOK.V;if(V)V.gl=0},
  done(){const V=BOOK.V;V.dep=BOOK.dep();if(V.to>=END&&V.fr<END)BOOK.light()},
  dot(){try{if(typeof nav==='function')nav()}catch(e){}},
@@ -63,7 +65,7 @@ const BOOK={on:false,el:null,V:null,M:null,t:0,ac:0,ss:0,cn:-1,last:null,END,
  step(s){const V=BOOK.V;BOOK.t+=s;V.et+=s;if(V.O){if(!O.warm(V,V.O)){if(V.O.n===1&&P.count(V.to)>D.LEG.indexOf('earth'))FSC.warm();O.draw(V,V.O,0,live,BOOK.t,112);return}const a=V.op,b=V.op=a+s;for(const e of O.SND)if(a<=e[0]&&b>e[0])snd(e[1],e[2],e[3],e[4]);if(b>=O.DUR)V.O=null;if(b>O.SHOW&&!V.L.land)V.fd=Math.min(1,V.fd+s*2.6);paint(V,BOOK.t,112);return}
   if(V.fd<1)V.fd=V.fd<0?Math.min(.001,V.fd+s*4.5):Math.min(1,V.fd+s*2.6);
   if(V.u<1){V.u=Math.min(1,V.u+s/V.len);const r=P.rad(V.fr)+(P.rad(V.to)-P.rad(V.fr))*V.u;let i=0;while(i<P.N-1&&r<=P.RK[i+1]+1e-6)i++;BOOK.pick(i,true);BOOK.ss-=s;if(BOOK.ss<=0){BOOK.ss=.42;snd('scr',17+Math.sin(BOOK.t*9)*4,.3,.5)}if(V.u>=1){V.A=null;BOOK.done()}}
-  else{V.dep+=(BOOK.dep()-V.dep)*Math.min(1,s*3);if(V.gl>0){V.gl+=s/1.7;if(V.gl>=1){V.gl=0;INTRO.start('fin');return}}
+  else{V.dep+=(BOOK.dep()-V.dep)*Math.min(1,s*3);if(V.gl>0){V.gl+=s/1.7;if(V.gl>=1){V.gl=0;INTRO.start(BOOK.film());return}}
    // fúrás közben nyitva hagyott könyv: a rajz követi a gépet
    const m=BOOK.max();if(m>V.to&&P.rad(V.to)-P.rad(m)>.008){go(V,V.to,m);try{S.bk=m}catch(e){}BOOK.aria()}}
   paint(V,BOOK.t,112)},

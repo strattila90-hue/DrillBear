@@ -80,14 +80,18 @@ const fossil=()=>FO||(FO=cv(300,170,q=>{const B='#e9dcb8',K='#4a3b28',ln=(a,b,c,
   ln(166,92,150,126,5+o,c);ln(150,126,172,146,4+o,c);ln(172,146,184,144,3+o,c);ln(92,86,80,116,4+o,c);ln(80,116,92,132,3+o,c);
   q.fillStyle=c;q.strokeStyle=c;q.lineWidth=o||.1;q.beginPath();q.moveTo(74,56);q.lineTo(58,38);q.lineTo(34,42);q.lineTo(4,62);q.lineTo(8,70);q.lineTo(40,72);q.lineTo(66,76);q.closePath();q.fill();q.stroke();q.beginPath();q.moveTo(70,78);q.lineTo(38,84);q.lineTo(10,80);q.lineTo(14,88);q.lineTo(44,96);q.lineTo(72,88);q.closePath();q.fill();q.stroke();if(p){for(let k=0;k<8;k++){q.beginPath();q.moveTo(12+k*6,70);q.lineTo(17+k*6,70);q.lineTo(14.5+k*6,79);q.fill();q.beginPath();q.moveTo(15+k*6,84);q.lineTo(20+k*6,84);q.lineTo(17.5+k*6,76);q.fill()}q.fillStyle=K;q.beginPath();q.arc(52,54,6.5,0,7);q.fill();q.beginPath();q.arc(20,60,2.6,0,7);q.fill()}}}));
 const crys=(x,y,r,n,sd,c0,c1)=>{const q=G.x;for(let k=0;k<n;k++){const a=-1.57+(k/(n-1)-.5)*2.3+(h(sd+k)-.5)*.2,l=r*(.55+.6*h(sd+k+3)),w=r*(.09+.07*h(sd+k+5)),c=Math.cos(a),s=Math.sin(a);q.fillStyle=c0;q.beginPath();q.moveTo(x-s*w,y+c*w);q.lineTo(x+c*l*.82-s*w,y+s*l*.82+c*w);q.lineTo(x+c*l,y+s*l);q.lineTo(x+c*l*.82+s*w,y+s*l*.82-c*w);q.lineTo(x+s*w,y-c*w);q.fill();q.fillStyle=c1;q.beginPath();q.moveTo(x,y);q.lineTo(x+c*l*.8,y+s*l*.8);q.lineTo(x+c*l,y+s*l);q.lineTo(x+c*l*.82+s*w,y+s*l*.82-c*w);q.lineTo(x+s*w,y-c*w);q.fill()}G.glow(3,x,y-r*.5,r*1.9,r*1.7,.5)};
-A.dive=(t,d)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,m=Math.min(w,H),z=m/390,cx=w/2,ty=H*(H>w?.6:.72)+F.n1(t*3)*4,v=F.ss(t,0,1.2),sc=(t*520+t*t*210)*z,lh=560*z,sh=G.calm?0:(2.4+3*F.ss(t,2,4.2))*z,ox=F.n1(t*31)*sh,oy=F.n1(t*37+9)*sh,out=F.ss(t,4.15,4.5);
- x.setTransform(k,0,0,k,ox*k,oy*k);
+// kőzetrétegek a járat körül (a zárófilm emelkedése is ezt rajzolja): sc: megtett út képpontban, fo: ősmaradványokkal
+const strata=G.strata=(ty,z,sc,fo)=>{const x=G.x,w=G.w,H=G.h,cx=w/2,lh=560*z;
  // rétegek: hullámos határral egymás alatt
  const n=D.ROCK.length,i0=Math.floor((sc-ty)/lh),i1=Math.floor((sc+H-ty)/lh);for(let i=i0;i<=i1;i++){const a=Math.max(0,Math.min(n-1,i)),im=G.I[D.ROCK[a]],y0=i*lh-sc+ty,y1=y0+lh;x.save();x.beginPath();x.moveTo(-30,H+60);for(let X=-30;X<=w+30;X+=9*z)x.lineTo(X,y0+F.fb(X/z*.017+i*9)*26*z+(((X/9/z)|0)%2)*4*z);x.lineTo(w+30,H+60);x.closePath();x.clip();if(im){const s=300*z;x.imageSmoothingEnabled=true;for(let Y=y0-30*z;Y<Math.min(H+30,y1+60*z);Y+=s){if(Y+s<-30)continue;for(let X=cx-s*Math.ceil(cx/s+.5)-((i*97)%200)*z;X<w+30;X+=s)x.drawImage(im,X,Y,s+.6,s+.6)}}else{x.fillStyle=D.ROCKC[a];x.fillRect(-30,y0-40,w+60,H+140)}x.restore();
   x.strokeStyle='#120c08';x.lineWidth=5*z;x.beginPath();for(let X=-30;X<=w+30;X+=9*z){const Y=y0+F.fb(X/z*.017+i*9)*26*z+(((X/9/z)|0)%2)*4*z;X===-30?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke();
   // leletek: csontváz csak az üledékes kőzetben, ametisztüreg csak a felszínközeli bazaltban (mélyebben a nyomás minden üreget bezár)
-  if(i===0){const f=fossil(),q=1.05*z;x.save();x.translate(cx+16*z,y0+.4*lh);x.scale(q,q);x.translate(-20,0);x.imageSmoothingEnabled=false;x.drawImage(f,0,0);x.restore();x.imageSmoothingEnabled=true}
-  if(a===2)for(let q=0;q<4;q++){const X=cx+(q%2?1:-1)*(110+60*h(i+q))*z,V=y0+(.2+.23*q)*lh;x.fillStyle='#070a10';x.beginPath();x.ellipse(X,V,64*z,40*z,.2*(q-1),0,7);x.fill();crys(X,V+30*z,62*z,7,i*9+q*13,'#5b3fb0','#b79cff')}}
+  if(fo&&i===0){const f=fossil(),q=1.05*z;x.save();x.translate(cx+16*z,y0+.4*lh);x.scale(q,q);x.translate(-20,0);x.imageSmoothingEnabled=false;x.drawImage(f,0,0);x.restore();x.imageSmoothingEnabled=true}
+  if(a===2)for(let q=0;q<4;q++){const X=cx+(q%2?1:-1)*(110+60*h(i+q))*z,V=y0+(.2+.23*q)*lh;x.fillStyle='#070a10';x.beginPath();x.ellipse(X,V,64*z,40*z,.2*(q-1),0,7);x.fill();crys(X,V+30*z,62*z,7,i*9+q*13,'#5b3fb0','#b79cff')}}};
+G.rig=rig;
+A.dive=(t,d)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,m=Math.min(w,H),z=m/390,cx=w/2,ty=H*(H>w?.6:.72)+F.n1(t*3)*4,v=F.ss(t,0,1.2),sc=(t*520+t*t*210)*z,sh=G.calm?0:(2.4+3*F.ss(t,2,4.2))*z,ox=F.n1(t*31)*sh,oy=F.n1(t*37+9)*sh,out=F.ss(t,4.15,4.5);
+ x.setTransform(k,0,0,k,ox*k,oy*k);
+ strata(ty,z,sc,1);
  // a mélyben, a gép alatt: Gro'Mor feje a kőzet mögött, kinyíló szemekkel
  const gm=F.win(t,2.2,2.9,3.9,4.2);if(gm>0){const q=Math.min(w*.92,H*.8)/570;const e=F.ss(t,2.8,3.1)*gm;G.gromorHead(cx+F.n1(t*2)*5*z,ty+((H>w?165:120)-60*F.ss(t,2.2,4))*z,q,0,0,e,0,t,.14*gm);x.globalAlpha=1}
  // járat a gép mögött

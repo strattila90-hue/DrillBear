@@ -24,8 +24,7 @@ W.FILM={BEAT,END,SHIFT,LAMP0:1.2,DUR:END*BEAT,ID:PLAN.map(p=>p[0]),SC:PLAN.map(p
  // gondolatbuborék (dream): középpont, félméretek, a Föld sugara, a gép szélessége; képegység; T0, T1, T2: kis buborékok, felhő, a fúrás vége
  THOUGHT:{AT:[492,132],PX:1.6,N:190,R:92,RX:88,RY:78,LR:46,LOBES:11,W:13,STOP:.24,DOTS:[334,196,6, 350,182,10],T0:.8,T1:1.25,T2:4.4},
  EARTH:{R:6371,CMB:3480,ICB:1221.5,HOLE:12.262,TOWER:.062,V:[6371,5.8,3.2, 6346,6.8,3.9, 6346,8.1,4.5, 5971,9.1,4.9, 5701,10.75,5.95, 3480,13.72,7.26, 3480,8.06,0, 1221.5,10.36,0, 1221.5,11.03,3.5, 0,11.26,3.67]},
- // a zárófilm: a könyvből indul, amikor a gép elérte a középpontot (render/film/act_fin.js)
- FIN:{ID:['core','wake','page','shut'],SC:[0,4.8,10.2,15,20.4],DUR:20.4,BAR:[0,0,0, 4.8,.07,.06, 10.2,.07,.06, 11.4,.02,.02, 14.2,.02,.02, 15,.13,.11, 20.4,.13,.11],HAP:[10.82,16,18,14,18.24,12,19.2,14,19.44,12]},
+ // a zárófilm (FILM.FIN, FILM.MID): data/filmfin.js
  // sáv a kép alján-tetején a képernyő magasságának arányában: [idő mp, álló, fekvő]
  BAR:[0,0,0, 4.8,0,0, 6,.13,.11].concat(sh([9.6,.13,.1, 14.4,.1,.08, 24,.08,.07, 26.4,.1,.08, 36,.13,.1, 44.4,.12,.09, 54,.07,.06, 63.6,.05,.05, 64.8,0,0, 72,0,0, 76.8,0,0],3)),
  // rezgés: [idő mp, minta, …]

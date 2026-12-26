@@ -20,6 +20,7 @@ const thump=t=>{const q=((t%1.2)+1.2)%1.2;return t<1.4?0:F.hit(q,.05,.14)+.7*F.h
 let EM=null;G.fr.push(()=>{EM=null});
 const emblem=L=>{const x=G.x,H=W.GROMOR.HEAD,w=H[0].length,n=H.length;if(!EM){EM=document.createElement('canvas');EM.width=w+2;EM.height=n+2;const q=EM.getContext('2d');for(let y=0;y<n;y++)for(let c=0;c<w;c++){const v=+H[y][c];if(!v)continue;q.fillStyle='#2a120a';q.fillRect(c,y,3,3)}for(let y=0;y<n;y++)for(let c=0;c<w;c++){const v=+H[y][c];if(!v)continue;q.fillStyle=v>7?'#ffe08a':v>4?'#d9a441':v>2?'#a8742a':'#6d4418';q.fillRect(c+1,y+1,1,1)}}
  const D0=D.EMBLEM;x.save();x.translate(D0[0],D0[1]);x.transform(1,D0[3],D0[4],1,0,0);x.fillStyle='#5e2f1e';G.al(.92);x.beginPath();x.ellipse(0,0,23,24,0,0,7);x.fill();x.globalAlpha=1;x.scale(D0[2],D0[2]);const o=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(EM,-(w+2)/2,-(n+2)/2);x.imageSmoothingEnabled=o;x.restore()};
+A.emblem=emblem;
 A.lamp=t=>{const x=G.x,L=lit(t),br=1+.0045*Math.sin(t*2.1);G.view(C.lamp,t,0,0);const px=(G.V[1]-398)*.035,py=(G.V[2]-60)*.02,hb=thump(t);
  G.im('ws',0,-372);G.sp('lamp',0,0);G.sp('br',px*.6,py*.4);G.sp('hl',px*.6,py*.4);
  x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(290+px,488,118,13,0,0,7);x.fill();x.globalAlpha=1;

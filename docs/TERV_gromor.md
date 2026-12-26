@@ -78,7 +78,7 @@ A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje mar
 - Állókép kis mozgással: hegesztőszikra, lámpafény, daruhorog. „Kevesebb mozgás” mellett áll. Nyitáskor készül, záráskor felszabadul.
 - Álló telefonon a felső harmad látszik: a kompozíció erre készül, fekvőn kiegészül.
 
-## 6/b. Találkozás fúrás közben, 5150 km-en (jóváhagyásra vár)
+## 6/b. Találkozás fúrás közben, 5150 km-en (a terv jóváhagyva)
 Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kell győzni, hanem akadály, amely mellett **csendben** kell elmenni. A számok kiinduló értékek, a `data/gromor.js`-be kerülnek, és játékpróbán pontosodnak.
 
 | Szakasz | Mi történik |
@@ -112,8 +112,9 @@ Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kel
 1. **Állóképek**: a pontos gép nézetei, Gro'Mor oldalról és szemből, a csarnok, az ünneplés. Itt dől el a kinézet, a játékba még semmi nem kerül.
 2. **v7.80** – pontos gép a filmekben és az új csarnok. *(Kész; az átfordulás, `FLIP`, eleve a játék gépét rajzolja. A szem előtti és a zárófilmbeli apró gép a v7.81–82 új jeleneteivel cserélődik.)*
 3. **v7.81** – Gro'Mor és a nyitófilm. *(Elkészült.)*
-4. **v7.82** – a zárófilm eleje, közepe, vége és az oklevél.
-5. **v7.83** – a találkozás 5150 km-en (6/b).
+4. **v7.82** – a nyitófilm átrendezése. *(Kész, jóváhagyva.)*
+5. **v7.83** – a zárófilm eleje, közepe, vége és az oklevél. *(Elkészült, jóváhagyásra vár.)*
+6. **v7.84** – a találkozás 5150 km-en (6/b).
 
 Minden lépésről videó készül a tulajdonosnak; kiadás csak zöld tesztekkel.
 
@@ -121,4 +122,4 @@ Minden lépésről videó készül a tulajdonosnak; kiadás csak zöld tesztekke
 1. **A gép színe a filmekben:** a játék sötét acél + réz gépe (jóváhagyva).
 2. **A teljes zárófilm** a túloldali áttöréskor egyszer magától indul, kihagyható (jóváhagyva). Ez kivétel a v7.16-os döntés alól, hogy játék közben nincs kisfilm.
 3. **Gro'Mor adatlapja a könyvben:** később (jóváhagyva).
-4. **Gro'Mor játék közben is megjelenik 5150 km-en** (tulajdonosi kérés); a módja a 6/b pont, jóváhagyásra vár.
+4. **Gro'Mor játék közben is megjelenik 5150 km-en** (tulajdonosi kérés); a módja a 6/b pont, jóváhagyva.

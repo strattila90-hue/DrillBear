@@ -5,10 +5,12 @@
 const F=W.FTL,D=W.FILM,PI2=Math.PI*2;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const GC=['255,232,186','255,164,64','255,84,24','150,206,255','255,255,255','104,255,138'];
-const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,
+const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,_q:null,
  // ---- képek ----
  load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{W.FSC.warm();G.ok=true;return true},()=>{G.free();return false});return G._p},
- free(){G.I={};G.ok=false;G._p=null;G.gl=G.pf=G.vg=G.vd=G.gn=G.x=null;if(W.PIX)W.PIX.free();for(const f of G.fr)f()},fr:[],
+ // a zárófilm saját képei: csak a teljes zárófilm előtt töltődnek be
+ more(P){if(!P.IMG||P===D)return Promise.resolve(true);if(G._q)return G._q;const L=P.IMG.map(n=>[n,P.DIR+n+D.EXT]);if(P.PLATE)L.push(['plate',P.PLATE]);const q=G._q=Promise.all(L.map(a=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{if(G._q===q)G.I[a[0]]=i;ok()};i.onerror=()=>no(new Error(a[0]));i.src=a[1]}))).then(()=>true,()=>{G._q=null;return false});return q},
+ free(){G.I={};G.ok=false;G._p=G._q=null;G.gl=G.pf=G.vg=G.vd=G.gn=G.x=null;if(W.PIX)W.PIX.free();for(const f of G.fr)f()},fr:[],
  // egyszer legyártott segédrajzok: fényfoltok, füstpamacsok, szemcse
  art(){G.gl=GC.map(c=>{const v=mk(128,128),q=v.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.25,`rgba(${c},.55)`);g.addColorStop(.6,`rgba(${c},.14)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,128,128);return v});
   // füst: 0 világos gőz, 1 barna por, 2 sötét füst
@@ -27,7 +29,7 @@ const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,lk:null,vd:nu
   else G.x.setTransform(k,0,0,k,G.w/2*G.dp-(V[1]-sx)*k,G.h/2*G.dp-(V[2]-sy)*k)},
  // ---- rétegek ----
  im(n,x,y){const i=G.I[n];if(i)G.x.drawImage(i,x||0,y||0)},
- sp(n,dx,dy){const a=D.AT[n],i=G.I[a[0]];if(i)G.x.drawImage(i,a[1],a[2],a[3],a[4],a[5]+(dx||0),a[6]+(dy||0),a[3],a[4])},
+ sp(n,dx,dy){const a=D.AT[n]||D.FIN.AT[n],i=G.I[a[0]];if(i)G.x.drawImage(i,a[1],a[2],a[3],a[4],a[5]+(dx||0),a[6]+(dy||0),a[3],a[4])},
  // elforgatva-nyújtva a (px,py) pont körül
  rt(n,px,py,r,sx,sy,dx,dy){const x=G.x;x.save();x.translate(px+(dx||0),py+(dy||0));if(r)x.rotate(r);x.scale(sx||1,sy||sx||1);x.translate(-px,-py);G.sp(n,0,0);x.restore()},
  // ---- fény ----
