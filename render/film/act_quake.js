@@ -18,7 +18,9 @@ A.fall=t=>{const q=F.seg(t,.08,HIT);if(q<1){K.shade(BX-8,BY+30,.2+.8*q*q,170*(1-
  const p=E.open(F.seg(t,HIT,HIT+.4)),fl=.06*Math.max(0,F.n1(t*7.3))*F.ss(t,1.5,1.8);K.shade(BX-8,BY+30,1,0);if(!K.begin(BX,BY,0,2))return;K.left(p,'l');
  for(let i=0;i<LV.length;i++){const l=LV[i],w=F.seg(t,HIT+.06+l[0],HIT+.06+l[0]+l[1]),e=w*w*(1.5-.5*w);if(i===3)K.right(p,'r');K.leaf(l[2]?.5+.5*e:Math.max(.5-.5*e,i===5?fl:0),p,l[3],l[4])}K.end();
  for(let k=0;k<9;k++)G.puff(1,BX-8+(k-4)*24,BY+44+9*h(k),15+12*h(k+4),F.seg(t,HIT+.02+.05*h(k+2),HIT+.6+.5*h(k)),.75)};
-A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4),0,13),an=(Y.pend(t+1.45,LAMP,.5,.1)+.05*F.n1(t*9)*F.hit(t,0,1.5))*(G.calm?.4:1),pw=F.cl((t<.1?.15:1)*(.82+.3*F.n1(t*26))*(F.n1(t*7+3)>.55?.35:1),0,1.1);
+// szabályos dobbanások az első lökés után: 1,2 mp-enként kettő
+A.beat=t=>{const q=((t%1.2)+1.2)%1.2;return t<.9?0:F.hit(q,0,.2)+.7*F.hit(q,.27,.18)};
+A.quake=t=>{const x=G.x,s=F.cl(9*F.hit(t,0,.5)+5+4.5*F.win(t,1,1.3,1.8,2.4)+7*A.beat(t),0,13),an=(Y.pend(t+1.45,LAMP,.5,.1)+.05*F.n1(t*9)*F.hit(t,0,1.5))*(G.calm?.4:1),pw=F.cl((t<.1?.15:1)*(.82+.3*F.n1(t*26))*(F.n1(t*7+3)>.55?.35:1),0,1.1);
  G.view(C.quake,t,s,0);G.im('ws',0,-372);G.im('wu',150,-372);
  // repedés a vakolaton
  const p=F.ss(t,.75,1.7);if(p>0){x.strokeStyle='rgba(196,160,112,.35)';crack(p,2.2,5);x.strokeStyle='#120a07';crack(p,0,6)}
@@ -49,25 +51,25 @@ A.town=t=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,s=G.calm?0:1,rp=F.ss(t,.1,.55),sl=F.o
   const d=Math.abs(x-xf)/u;if((H-j)/(H-gy)<rp*1.02){if(d<.9+.8*sl)P.T[i]=4;else if(d<5&&HH[(x*7+j*13)&1023]>.45+d*.1)P.T[i]-=24}}}
  const jx=F.n1(t*31)*3.2*u*s,U=Math.min(1.15,w/u/180);dy=0;
  // házak: kilengenek; amelyik a vetőnél áll, megdől; elmegy az áram
- for(let k=0;k<11;k++){const q=(k+.1)/11,x=q*w+(h(k)-.5)*5*u,near=1-F.ss(Math.abs(x-fx)/u,8,46),on=1-F.ss(t,.5+h(k+3)*.7,.56+h(k+3)*.7)*1.2;if(k===7)continue;tl=F.n1(t*13+k*5)*.06*s*(.3+F.hit(t,.1,2))+near*sl*(x<fx?.13:-.1);dy=(x>fx?TH:0)+F.n1(t*29+k)*1.2*u*s;house(x+jx*.4,(14+9*h(k+8))*u*U,(24+26*h(k+9))*u,(k%3?9+7*h(k):-6)*u,40,k,on)}
+ for(let k=0;k<11;k++){const q=(k+.1)/11,x=q*w+(h(k)-.5)*5*u,near=1-F.ss(Math.abs(x-fx)/u,8,46),T0=.6+.6*(k%3),on=1-F.ss(t,T0,T0+.05)*1.2;if(k===7)continue;tl=F.n1(t*13+k*5)*.06*s*(.3+F.hit(t,.1,2))+near*sl*(x<fx?.13:-.1);dy=(x>fx?TH:0)+F.n1(t*29+k)*1.2*u*s;house(x+jx*.4,(14+9*h(k+8))*u*U,(24+26*h(k+9))*u,(k%3?9+7*h(k):-6)*u,40,k,on)}
  // templomtorony (21 m): a talpán fordul ki, egyre gyorsulva
- {const x=w*.7,a=Y.topple(t-.55,21,0,.24)*(t>.55?1:0)+.02*F.n1(t*15)*s,c=Math.cos(a),d=Math.sin(a),by=gy+TH,q=(X,V)=>P.L(x+X*u*c+V*u*d,by+X*u*d-V*u*c),tx=(X,V)=>x+X*u*c+V*u*d,ty=(X,V)=>by+X*u*d-V*u*c;P.B();q(-9,-2);q(-8,74);q(8,74);q(9,-2);P.F(118,3,92);P.B();q(-10,74);q(-3,90);q(0,122);q(3,90);q(10,74);P.F(74,3);P.dsc(tx(0,60),ty(0,60),4.4*u,4.4*u,215,1);P.limb(tx(0,60),ty(0,60),.6*u,tx(3,61),ty(3,61),.5*u,20,3,0);for(let k=0;k<2;k++){P.B();q(-2,40-k*20);q(2,40-k*20);q(2,32-k*20);q(-2,32-k*20);P.F(t<.8?190:26,t<.8?1:3)}
+ {const x=w*.7,a=Y.topple(t-.55,21,0,.24)*(t>.55?1:0)+.02*F.n1(t*15)*s,c=Math.cos(a),d=Math.sin(a),by=gy+TH,q=(X,V)=>P.L(x+X*u*c+V*u*d,by+X*u*d-V*u*c),tx=(X,V)=>x+X*u*c+V*u*d,ty=(X,V)=>by+X*u*d-V*u*c;P.B();q(-9,-2);q(-8,74);q(8,74);q(9,-2);P.F(118,3,92);P.B();q(-10,74);q(-3,90);q(0,122);q(3,90);q(10,74);P.F(74,3);P.dsc(tx(0,60),ty(0,60),4.4*u,4.4*u,215,1);P.limb(tx(0,60),ty(0,60),.6*u,tx(3,61),ty(3,61),.5*u,20,3,0);for(let k=0;k<2;k++){P.B();q(-2,40-k*20);q(2,40-k*20);q(2,32-k*20);q(-2,32-k*20);P.F(t<1.8?190:26,t<1.8?1:3)}
   // a kiborult alap körül feltörő föld
   P.dsc(x,by+3*u,(11+4*Math.min(1,a))*u,3*u,30,0)}
  // menekülők: 3,5 m/s
  for(let k=0;k<5;k++)A.man(w*(.5-k*.085)-t*3.5*M.town*u,gy+3*u,.54*u,1,t*15+k*2,6,-1);
  // sötét repedések az utcán a vető körül
  for(let k=0;k<4;k++){const x=fx+[-34,-15,17,38][k]*u,p=F.ss(t,.6+k*.08,1),y0=gy+(x>fx?TH:0),l=(9+9*h(k+3))*u*p;if(p<=0)continue;let X=x,V=y0;for(let j=1;j<=4;j++){const X1=x+(h(k*5+j)-.5)*6*u,V1=y0+l*j/4;P.limb(X,V,(1.3-j*.25)*u*p,X1,V1,(1.05-j*.25)*u*p,5,0,0);X=X1;V=V1}}
- G.pix(1.07+.05*F.ss(t,0,2.4),F.n1(t*30)*8*s,F.n1(t*26+3)*8*s);
+ G.pix(1.07+.05*F.ss(t,0,2.4),F.n1(t*30)*8*s*(.35+.9*A.beat(t+.6)),F.n1(t*26+3)*8*s*(.35+.9*A.beat(t+.6)));
  // por: a vető mentén és ahová a torony dől
  const Z=G.h/H,gz=gy*Z;for(let k=0;k<12;k++)G.puff(1,fx*Z+(h(k)-.5)*110,gz+4-14*h(k+4)-30*Math.max(0,t-.6)*h(k+2),18+26*h(k+1),F.seg(t,.55+h(k+6)*.3,1.7+h(k)*.9),.7);
  for(let k=0;k<12;k++)G.puff(1,G.w*(.72+.3*h(k+3)),gz-26*h(k+6),30+44*h(k+1),F.seg(t,1.75+h(k)*.4,3),.8);
  G.fill('#04050a',Math.max(1-F.ss(t,0,.12),0))};
 // ---- szeizmográf ----
-// P-, S-, majd felszíni hullám; a kar egy távoli csapon fordul, ezért a toll íven jár
-A.needle=t=>{const u=P.u,w=P.w,H=P.h,cy=P.cy,nx=w*.6,v=170*u,sc=Math.min(1,H/u/210);P.pal(0,L.ink,0);P.pal(1,L.fire,0);P.pal(3,L.steel,0);
+// nem rengés: szabályos szívverés (core/film/phys.js heart); a kar egy távoli csapon fordul, ezért a toll íven jár
+A.needle=t=>{const u=P.u,w=P.w,H=P.h,cy=P.cy,nx=w*.6,v=92*u,sc=Math.min(1,H/u/210);P.pal(0,L.ink,0);P.pal(1,L.fire,0);P.pal(3,L.steel,0);
  const R=Math.min(H*.46,120*u);for(let y=0;y<H;y++){const q=(y-cy)/R,o=q*q<1,g=o?Math.asin(q)*R/u:0,gl=((g%15)+15)%15<1,bs=o?222-128*Math.pow(Math.abs(q),2.6):0,od=q*q<1.17?120-70*Math.abs(Math.abs(q)-1.03)*8:34+20*F.n1(y*.3);for(let x=0,i=y*w;x<w;x++,i++){if(o){const X=x/u+t*v/u;P.T[i]=(((X%15)+15)%15<1||gl?.84:1)*bs+P.G[i]*.06;P.M[i]=0}else{P.T[i]=od+(((x/u+t*v/u)%9)<1.4&&q*q<1.17?-46:0);P.M[i]=3}}}
- Y.arrive(-.257,.437,AR);const AL=170*u,am=66*sc*u,dyp=q=>R*Math.sin(F.cl(Y.seis(q,AR)*am/R,-1.3,1.3)),dxp=d=>AL-Math.sqrt(Math.max(0,AL*AL-d*d)),dt=1.2*u/v,n=Math.ceil(nx/v/dt)+16;let d0=dyp(t),X0=nx+dxp(d0),Y0=cy+d0;const ex=X0,ty=Y0;for(let k=1;k<=n;k++){const d=dyp(t-k*dt),X1=nx-k*dt*v+dxp(d),Y1=cy+d;P.limb(X0,Y0,.75*u,X1,Y1,.75*u,26,0,0);X0=X1;Y0=Y1}
+ const AL=170*u,am=66*sc*u,dyp=q=>R*Math.sin(F.cl(Y.heart(q)*am/R,-1.3,1.3)),dxp=d=>AL-Math.sqrt(Math.max(0,AL*AL-d*d)),dt=1.2*u/v,n=Math.ceil(nx/v/dt)+16;let d0=dyp(t),X0=nx+dxp(d0),Y0=cy+d0;const ex=X0,ty=Y0;for(let k=1;k<=n;k++){const d=dyp(t-k*dt),X1=nx-k*dt*v+dxp(d),Y1=cy+d;P.limb(X0,Y0,.75*u,X1,Y1,.75*u,26,0,0);X0=X1;Y0=Y1}
  // tollkar: a hegye mindig a vonalon, a csapja egy helyben
  const mx=ex+22*u,my=F.lerp(ty,cy,22*u/Math.max(1,nx+AL-ex));P.limb(ex+4*u,ty+5*u,3*u,nx+AL,cy+16*u,6*u,24,0,0);P.limb(ex,ty,1.1*u,mx,my,3*u,150,3,70);P.limb(mx,my,3*u,nx+AL,cy,5.4*u,140,3,80);P.dsc(mx,my,5*u,5*u,176,3);P.dsc(mx,my,2*u,2*u,60,3);P.dsc(ex,ty,1.6*u,1.6*u,10,0);
  const k=F.ss(t,.2,1.1)*(G.calm?0:1);G.pix(1.06+.16*F.ss(t,0,1.2),F.n1(t*32)*9*k,F.n1(t*28+5)*9*k);G.fill('#000',F.ss(t,1.08,1.2))};
@@ -93,12 +95,14 @@ A.earth=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,e=F.ss(t,.35,1.75),EA=D.EARTH,K=
  // fúrótorony és a karcolás
  if(z*62>.7){const s=62*u*z,b=top+1*u;P.limb(cx-.2*s,b,Math.max(.5,1.1*u*z),cx-.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);P.limb(cx+.2*s,b,Math.max(.5,1.1*u*z),cx+.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);for(let k=0;k<5;k++){const a=k/5,c=(k+1)/5;P.limb(cx-(.2-.17*a)*s,b-a*s,.6*u*z,cx+(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0);P.limb(cx+(.2-.17*a)*s,b-a*s,.6*u*z,cx-(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0)}P.dsc(cx,b-s,Math.max(1,2.2*u*z),Math.max(1,2.2*u*z),250,1);P.rad(cx,b-s*.5,34*u*z,44*u*z,60);P.bx(cx-.34*s,b-.12*s,cx-.2*s,b,12,3);P.bx(cx-.31*s,b-.08*s,cx-.27*s,b-.04*s,220,1)}
  P.limb(cx,top,Math.max(.5,1.2*u*z),cx,top+R*EA.HOLE/EA.R,Math.max(.5,1*u*z),240,1,0);P.dsc(cx,top,(1.4+.5*Math.sin(t*9))*u,(1.4+.5*Math.sin(t*9))*u,235,1);P.rad(cx,top,8*u,8*u,60);
- G.pix(1+.04*F.ss(t,1.8,3.6),0,0);G.fill('#000',Math.max(1-F.ss(t,0,.25),F.ss(t,3.4,3.6)))};
+ G.pix(1+.42*F.ss(t,1.9,2.9)-.42*F.ss(t,2.95,3.35),0,0);G.fill('#000',Math.max(1-F.ss(t,0,.25),F.ss(t,3.4,3.6)))};
 A.blank=t=>{const x=G.x,L1=.55+.45*F.ss(t,.1,1.3)*(1-.08*Math.max(0,F.n1(t*13)));G.view(C.blank,t,1.2*F.hit(t,0,.4),0);G.im('ws',0,-372);A.scar();G.sp('br',0,0);G.sp('hl',36,226);
  // a huzat átfordítja a képes lapot, utána még egyet: mögöttük már nincs semmi
  K.shade(BX-8,BY+30,1,0);if(K.begin(BX,BY)){const a=F.ss(t,.28,1.02),b=F.ss(t,.6,1.3);K.left(1,'l');K.right(1,'r');if(a>.5){K.leaf(a,1,'earth','earthB');if(b>0)K.leaf(b,1,'r','l')}else{if(b>0)K.leaf(b,1,'r','l');K.leaf(a,1,'earth','earthB')}K.end();
   // por hull a lapokra, és ott marad
   x.fillStyle='#7d6246';for(let k=0;k<130;k++){const q=k*3.3,T0=1.1+h(q)*1.25,p=F.seg(t,T0-.6,T0),r=.35+.6*h(q+3);if(p<=0)continue;const u=-70+146*h(q+1),v=3+80*h(q+2);x.globalAlpha=(p<1?.55:.42)*(.5+.5*h(q+4));x.fillRect(K.X(u,v)+(1-p)*F.n1(q+t)*5,K.Y(u,v,7)-(1-p)*62,r,r)}x.globalAlpha=1}
+ // a kitépett utolsó lap csonkja a gerincnél: rongyos szél, alatta árnyék
+ const st=F.ss(t,1.1,1.35);if(st>0){for(let j=0;j<2;j++){x.globalAlpha=st*(j?1:.4);x.fillStyle=j?'#e8d8b2':'#2a1a0e';x.beginPath();x.moveTo(K.X(1,2),K.Y(1,2,7));for(let i=0;i<=26;i++){const v=2+i*3.2,u=(j?0:2.2)+7+5*h(i+40)+5*Math.sin(i*.5)*Math.sin(i*.23);x.lineTo(K.X(u,v),K.Y(u,v,j?9.5:7.2))}x.lineTo(K.X(1,85),K.Y(1,85,7));x.closePath();x.fill();if(j){x.strokeStyle='#8a6c44';x.lineWidth=.7;x.stroke()}}x.globalAlpha=1}
  // a kéz végigsimít az üres lapon
  const m=F.out3(F.seg(t,1.35,2.1));if(m>0){const X=F.lerp(520,404,m)+2.4*Math.sin(t*3),Y=F.lerp(596,526,m)+1.2*Math.sin(t*4);x.fillStyle='#000';G.al(.22*m);x.beginPath();x.ellipse(X+7,Y+4.5,11,3.4,.5,0,7);x.fill();x.globalAlpha=1;x.save();x.translate(X,Y);x.scale(.215,.2);G.sp('h2',-503,-288);x.restore()}
  for(let k=0;k<7;k++)G.puff(k%2,250+300*h(k),470+110*h(k+4),26+24*h(k+2),F.seg(t,-.3+h(k)*.4,1.2+h(k+1)*.8),.5);

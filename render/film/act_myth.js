@@ -52,6 +52,8 @@ A.fish=t=>{const U0=A.fit(300),u=P.u,w=P.w,h=P.h,cx=P.cx,cy=P.cy,wake=F.ss(t,.55
  spine(0,t,lift);const hx=N[0]-6*u,hy=N[1]+2*u;P.dsc(hx-2*u,hy,25*u,21*u,44,1);P.rad(hx-4*u,hy-10*u,22*u,14*u,46);const op=2+9*wake+5*Math.max(0,sl);P.B();P.L(hx-26*u,hy+3*u);P.L(hx-10*u,hy+4.6*u);P.L(hx+8*u,hy+6.4*u);P.L(hx-9*u,hy+(6+op)*u);P.F(4,1);for(let k=0;k<9;k++)P.limb(hx+(-21+k*2.9)*u,hy+(3.9+k*.3)*u,.7*u,hx+(-20.6+k*2.9)*u,hy+(3.9+k*.3+(1+2*wake)*(1-Math.abs(k-4)*.12))*u,.35*u,215,1,0);
  P.dsc(hx-4*u,hy-9*u,5.4*u,5*u*(.16+.84*wake),30,1);if(wake>0){P.rad(hx-4*u,hy-9*u,22*u,20*u,150*wake);P.dsc(hx-4*u,hy-9*u,4.2*u,4*u*wake,245,3);P.dsc(hx-5*u,hy-9*u,1.3*u,3.4*u*wake,10,3)}
  for(let m=0;m<4;m++){let x=hx-(24-m*5)*u,y=hy+(m<2?0:7)*u;for(let k=0;k<12;k++){const q=k/12,a=(m<2?-2.5+.35*m:2.6-.3*m)+Math.sin(q*3.6+t*(1.7+wake*2.4)+m*1.7)*(.7+.3*wake)*(.3+q),X=x+Math.cos(a)*6.4*u,Y=y+Math.sin(a)*6.4*u;P.limb(x,y,(1.9-1.5*q)*u,X,Y,(1.8-1.5*q)*u,70,1,20);x=X;y=Y}}
+ // náluk sokkal nagyobb árnyék a mélyben, két szemmel
+ const sw=F.win(t,.9,1.5,2.15,2.35);if(sw>0){P.rad(cx+10*u,h*.97,w*.75,64*u,-46*sw);A.eyes(cx+16*u,Math.min(h*.5+(118-7*sw)*u,h-30*u),27*u,.85*sw)}
  // lecsapás: gyűrűző lökés
  if(t>2.18)for(let k=0;k<70;k++){const a=F.h(k)*6.28,p=(t-2.18)*(140+260*F.h(k+3))*u;P.pt(fx+Math.cos(a)*p,fy+Math.sin(a)*p*.7,250,0)}
  P.u=U0;const sh=(wake*2.2+sl*13)*(G.calm?0:1);G.pix(1.05+.1*F.ss(t,.2,1.1)-.06*F.ss(t,1.1,1.8),F.n1(t*31)*sh,F.n1(t*27+4)*sh+F.ss(t,.2,1.1)*(1-F.ss(t,1.1,1.8))*-14);G.fill('#fff3cf',G.calm?0:.9*F.hit(t,2.21,.11));G.fill('#120a08',1-F.ss(t,0,.18))};

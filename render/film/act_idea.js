@@ -13,8 +13,9 @@ A.dream=t=>{const x=G.x,g=F.ss(t,1.1,2.6),k=F.back(F.seg(t,1.25,2.5)),bob=Math.s
  G.thought(t);
  // a látomás fénye az arcon
  G.glow(1,306+px,214,74,84,.34*g);G.glow(0,300+px,330,90,120,.14*g);G.dust(40,170,-40,600,440,t+9,2,.6,7);G.fill('#000',1-F.ss(t,0,.3))};
-A.smile=t=>{const x=G.x;G.view(C.smile,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;shade(288+px,498,118,12,.34);G.sp('br',px*.6,0);G.sp('hl',px*.6,0);G.sp('m4',px,0);const ey=A.lids('m4',t,.24);if(ey)G.sp(ey,px,0);
- const s=F.win(t,.55,.68,.72,1.1);star(307+px,164,13,s);G.glow(1,330+px,300,150,110,.36);G.glow(0,300+px,180,90,90,.12+.2*s);G.dust(34,170,-40,600,440,t+3,2,.6,9)};
+// elszánt tekintet: a szemében a mag fénye
+A.smile=t=>{const x=G.x;G.view(C.smile,t,.8*A.beat(t+1.2),0);room(t,1);const px=(G.V[1]-398)*.035;shade(270+px,502,112,12,.34);G.sp('br',px*.6,0);G.sp('hl',px*.6,0);G.sp('m3',px,0);const ey=A.lids('m3',t,.2);if(ey)G.sp(ey,px,0);
+ const s=F.ss(t,.45,.8);for(let k=0;k<2;k++)G.glow(1,(k?301:281)+px,225,9,8,.75*s);G.glow(1,334+px,330,150,120,.3+.22*s);G.glow(2,318+px,250,60,90,.2*s);G.dust(34,170,-40,600,440,t+3,2,.6,9)};
 // ---- tervrajz: a vonalak a fúró hegyétől rajzolódnak ki ----
 const BX=112,BY=94,BW=560,BH=316;let ln=null;
 const lines=()=>{if(G.ln)return G.ln;const c=document.createElement('canvas');c.width=BW;c.height=BH;const q=c.getContext('2d',{willReadFrequently:true});q.drawImage(G.I.bp,0,0);const s=q.getImageData(0,0,BW,BH),v=new Uint8Array(BW*BH),sx=new Float32Array(66),sy=new Float32Array(66),sn=new Float32Array(66);for(let i=0;i<v.length;i++){const k=v[i]=s.data[i*4];if(k){const j=k>>2;sx[j]+=i%BW;sy[j]+=(i/BW)|0;sn[j]++}}for(let j=0;j<66;j++){if(sn[j]){sx[j]/=sn[j];sy[j]/=sn[j]}else if(j){sx[j]=sx[j-1];sy[j]=sy[j-1]}else{sx[0]=540;sy[0]=156}}

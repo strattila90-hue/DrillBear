@@ -24,6 +24,8 @@ const FPH={G,NR,NA,INF,
  // érkezések: [P, S, felszíni hullám]; t0: a rengés ideje, dp: a P-hullám futási ideje
  arrive(t0,dp,o){o[0]=t0+dp;o[1]=t0+dp*Math.sqrt(3);o[2]=t0+dp*Math.sqrt(3)/.92;return o},
  // kitérés −1…1: a P kicsi és sűrű, az S nagyobb, a felszíni hullám a legnagyobb és a leglassabb rezgésű
+ // szívverés kitérése (−1…1): dobbanás és visszhangja, 0,4 mp-enként pontosan ugyanúgy
+ heart(t){t=Number.isFinite(t)?t:0;const T=.4,q=t/T-Math.floor(t/T),g=(m,w)=>Math.exp(-(q-m)*(q-m)/(2*w*w));return g(.22,.035)-.45*g(.31,.035)+.5*g(.55,.04)-.22*g(.64,.04)},
  seis(t,A){t=F.cl(t||0,-1e3,1e3);const w=(q,up,dn)=>q<=0?0:(1-Math.exp(-q/up))*Math.exp(-q/dn),p=t-A[0],s=t-A[1],r=t-A[2];
   return F.cl(.012*Math.sin(t*61)+.008*Math.sin(t*97+1)+.17*w(p,.03,.3)*Math.sin(147*p+.5*Math.sin(61*p))+.5*w(s,.03,.28)*Math.sin(78*s+.6*Math.sin(29*s))+w(r,.2,4)*Math.sin(33*r+9*r*r),-1,1)},
  // ---- a Föld belseje ----

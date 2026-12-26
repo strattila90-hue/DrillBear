@@ -58,10 +58,12 @@ const eyeSk=(t)=>{const E=D.END,e=L.e,x=G.x,u=L.u,T=L.P.T,op=1-.97*F.win(t,E.bli
  x.globalAlpha=fin;x.fillStyle='#fbf1d8';x.beginPath();x.ellipse(cx-e.R*.32,cy-e.R*.34,e.R*.09,e.R*.12,.3,0,PI2);x.fill();x.restore();
  if(op<.9)for(const s of[-1,1])for(let j=1;j<7;j++){const o=op+(1-op)*j/7;x.lineWidth=1.5*u;x.globalAlpha=.6-.05*j;x.beginPath();for(let i=0;i<=26;i++){const X=e.cx+(i/13-1)*e.a*.985;x.lineTo(X,lid(e,X,s,o)+F.n1(i*.8+j*7)*u)}x.stroke()}
  x.strokeStyle=ink;x.lineWidth=3.4*u;x.globalAlpha=.3;lids(-1,1,0);lids(1,1,0);x.globalAlpha=.95;lids(-1,p(0),0);lids(1,p(1),0);x.lineWidth=1.8*u;x.globalAlpha=.55*p(0);lids(-1,1,-7*u);x.globalAlpha=1};
+// a kitépett utolsó lap: bal széle rongyos, mögötte a könyv sötét gerince
+const torn=u=>{const x=G.x,w=Math.min(G.w*.085,64*u);x.fillStyle='#1c110a';x.beginPath();x.moveTo(-9,-9);for(let i=0;i<=60;i++)x.lineTo(w*(.45+.4*F.fb(i*.35+3)+.28*h(i+7)),i/60*(G.h+18)-9);x.lineTo(-9,G.h+9);x.fill();x.strokeStyle='rgba(255,246,220,.55)';x.lineWidth=1.6*u;x.stroke()};
 A.last=(t,d)=>{if(!L||L.key!==PG.key()){free(L);L=null;if(!gen||gk!==PG.key()){A.eye(.2,5);gen=lastGen();gk=PG.key()}while(!more());}const E=D.END,x=G.x,u=L.u,rm=G.calm?0:1,b=F.seg(t,E.burn,E.open),dr=F.ss(t,E.drain[0],E.drain[1]),cl=F.ss(t,E.shut[0],E.shut[1]);
  if(b>0||dr<1)A.eye(4.8+t,d,b>0?cl:0);else G.scr();
  if(b>0){const r=F.hit(t,E.burn,.5);G.fill('#ff5a18',.28*r)}
- if(b<1){PG.ink(L.I,L.P,Math.min(t,E.b+.4),u);const all=F.ss(t,E.b-.4,E.blink),draw=()=>{PG.put(L.pp,1);PG.put(L.sk,.26);PG.put(L.hk,.22);PG.put(L.I.c,1);PG.put(L.sk,all);PG.put(L.hk,all*.85);eyeSk(t);if(t>E.look)G.glow(2,L.e.cx,L.e.cy,L.e.R*2.2,L.e.R*2,.75*F.ss(t,E.look,E.burn+.2))};
+ if(b<1){PG.ink(L.I,L.P,Math.min(t,E.b+.4),u);const all=F.ss(t,E.b-.4,E.blink),draw=()=>{PG.put(L.pp,1);torn(u);PG.put(L.sk,.26);PG.put(L.hk,.22);PG.put(L.I.c,1);PG.put(L.sk,all);PG.put(L.hk,all*.85);eyeSk(t);if(t>E.look)G.glow(2,L.e.cx,L.e.cy,L.e.R*2.2,L.e.R*2,.75*F.ss(t,E.look,E.burn+.2))};
   G.scr();if(b>0||dr<1){page(L.Y,draw);
    if(b>0)PG.eat(L.M,L.Y,b*b*.55+b*.45,true);else{const q=L.Y.q,o=L.N.o,p=L.N.p,f=dr*1.35;for(let i=0;i<o.length;i++)p[i]=(F.cl((f-(1-o[i]))/.3,0,1)*255)<<24;L.N.q.putImageData(L.N.d,0,0);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-in';q.drawImage(L.N.c,0,0,L.Y.c.width,L.Y.c.height);q.globalCompositeOperation='source-over'}
    G.scr();const s=b>0?rm*(1-b)*5*u:0;x.translate(F.n1(t*33)*s,F.n1(t*37+9)*s);PG.put(L.Y.c,1)}

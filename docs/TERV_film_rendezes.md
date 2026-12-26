@@ -1,4 +1,4 @@
-# Terv: a nyitófilm rendezése (v7.82) – jóváhagyásra vár
+# Terv: a nyitófilm rendezése (v7.82) – jóváhagyva, elkészült
 
 Tulajdonosi kérés: titokzatosabb, sötétebb hangulat, egységes összkép, érthető eleje; pontos rajzok (fej, állkapocs, sisak, létra). A zene marad, ezért a jelenetek kezdete és hossza nem változik. A tengeri sárkányok régi feje marad. Felirat továbbra sincs.
 

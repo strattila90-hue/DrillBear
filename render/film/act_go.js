@@ -4,40 +4,40 @@
 const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,A=W.FSC,h=F.h,Y=W.FPH,M=D.PPM;
 const cv=(w,hh,f)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;f(c.getContext('2d'));return c};
 const grad=(S)=>cv(4,256,q=>{const g=q.createLinearGradient(0,0,0,256);for(let i=0;i<S.length;i+=2)g.addColorStop(S[i],S[i+1]);q.fillStyle=g;q.fillRect(0,0,4,256)});
-let SK=null;const sky=()=>SK||(SK=[grad([0,'#12142e',.35,'#2c2550',.62,'#7a3c5c',.82,'#d9703f',1,'#ffc06a']),grad([0,'#2b4f8a',.4,'#6f8cb4',.7,'#e8b48a',.88,'#ffd59a',1,'#fff0c0'])]);
+let SK=null;const sky=()=>SK||(SK=[grad([0,'#05070d',.4,'#0a0e18',.7,'#171a24',.88,'#2e2520',1,'#4c3220']),grad([0,'#090d17',.4,'#141b28',.7,'#2b2b30',.88,'#5a3c26',1,'#8a5828'])]);
 // az ember mérete az udvaron: 1,75 m a gép léptékében (a képen 142 képpont magas)
-const MS=1.75*M.yard/142,GX=250,LX=352,RUNG=.3*M.yard;
+const MS=1.75*M.yard/142,GX=250,LX=352,RUNG=.3*M.yard,FOOT=12,GRIP=RUNG/MS,REACH=1.27;// FOOT: az alsó fok a talaj fölött; GRIP: a fokköz az ember képpontjaiban; REACH: a felfelé nyújtott kar hossza
 // a háttal álló ember a saját képpontjaiban, a talpa az origó. Kar: a vállból a (hx, hy) kézig, a könyök kifelé hajlik (AU, AF: felkar, alkar hossza)
-const AU=22,AF=25,hang=d=>-86+Math.sqrt(2116-d*d),arm=(m,hx,hy)=>{const x0=m<0?-15:18,y0=-86,dx=hx-x0,dy=hy-y0,d=F.cl(Math.sqrt(dx*dx+dy*dy),4,AU+AF-.1),w=Math.atan2(dy,dx),g=w-m*(dy<0?-1:1)*Math.acos(F.cl((AU*AU+d*d-AF*AF)/(2*AU*d),-1,1)),ex=x0+AU*Math.cos(g),ey=y0+AU*Math.sin(g);G.rt('k6u',0,0,g-1.571,1,1,x0,y0);G.rt('k6f',0,0,Math.atan2(y0+d*Math.sin(w)-ey,x0+d*Math.cos(w)-ex)-1.571,1,1,ex,ey)};
+const AU=22,AF=25,hang=d=>-86+Math.sqrt(2116-d*d),arm=(m,hx,hy,q)=>{const U=AU*q,V=AF*q,x0=m<0?-15:18,y0=-86,dx=hx-x0,dy=hy-y0,d=F.cl(Math.sqrt(dx*dx+dy*dy),4,U+V-.1),w=Math.atan2(dy,dx),g=w-m*(dy<0?-1:1)*Math.acos(F.cl((U*U+d*d-V*V)/(2*U*d),-1,1)),ex=x0+U*Math.cos(g),ey=y0+U*Math.sin(g);G.rt('k6u',0,0,g-1.571,1,q,x0,y0);G.rt('k6f',0,0,Math.atan2(y0+d*Math.sin(w)-ey,x0+d*Math.cos(w)-ex)-1.571,1,q,ex,ey)};
 // a: dőlés, s: szélesség (megfordulásnál keskeny), b: a törzs emelkedése (a támaszkodó talp a földön marad), l, r: a két láb emelése (0–1), up: a karok a törzs mögött a létrát fogják
-const back=(X,V,a,s,b,l,r,up,lx,ly,rx,ry)=>{const x=G.x,A=D.AT.k6b,I=G.I[A[0]];if(!I)return;x.save();x.translate(X,V);x.rotate(a);x.scale(MS*s,MS);x.translate(0,-b);if(up){arm(-1,lx,ly);arm(1,rx,ry)}for(let k=0;k<2;k++){const i=k?23:3,w=k?25:20;x.drawImage(I,A[1]+i,A[2]+94,w,48,i-23,-45,w,(48+b)*(1-.3*(k?r:l)))}x.drawImage(I,A[1],A[2],51,99,-23,-139,51,99);if(!up){arm(-1,lx,ly);arm(1,rx,ry)}x.restore()};
-A.dawn=t=>{const x=G.x,S=sky(),d=F.ss(t,.6,4.2),sy=F.lerp(262,150,F.ss(t,1,4.4));G.view(C.dawn,t,.5*F.hit(t,.6,.12),0);
+const back=(X,V,a,s,b,l,r,up,lx,ly,rx,ry)=>{const x=G.x,A=D.AT.k6b,I=G.I[A[0]];if(!I)return;x.save();x.translate(X,V);x.rotate(a);x.scale(MS*s,MS);x.translate(0,-b);if(up){arm(-1,lx,ly,REACH);arm(1,rx,ry,REACH)}for(let k=0;k<2;k++){const i=k?23:3,w=k?25:20;x.drawImage(I,A[1]+i,A[2]+94,w,48,i-23,-45,w,(48+b)*(1-.3*(k?r:l)))}x.drawImage(I,A[1],A[2],51,99,-23,-139,51,99);if(!up){arm(-1,lx,ly,1);arm(1,rx,ry,1)}x.restore()};
+A.dawn=t=>{const x=G.x,S=sky(),d=F.ss(t,.6,4.2),sy=F.lerp(300,262,F.ss(t,1,4.4));G.view(C.dawn,t,.5*F.hit(t,.6,.12),0);
  x.drawImage(S[0],-40,-520,860,800);x.globalAlpha=d*.85;x.drawImage(S[1],-40,-520,860,800);x.globalAlpha=1;
  for(let k=0;k<40;k++){x.fillStyle='#fff';G.al((1-d*1.6)*(.3+.6*h(k)));x.fillRect(h(k+3)*782,-380+h(k+5)*430,2,2)}x.globalAlpha=1;
- G.glow(1,470,sy,420,330,.75*(.5+.5*d));G.glow(0,470,sy,150,150,.9);x.fillStyle='#fffef4';x.beginPath();x.arc(470,sy,30,0,7);x.fill();
+ G.glow(2,470,sy,460,150,.34+.3*d);G.glow(1,470,sy,300,70,.2+.3*d);
  for(let k=0;k<9;k++)G.glow(k%2?1:2,((h(k)*1000+t*7)%1000)-100,-60+h(k+7)*250,120+90*h(k+2),9+7*h(k+4),.42);
  G.im('yd',0,-44);
  // hajnali színezés: hideg árnyék, amit a nap felold
- x.save();G.scr();x.globalCompositeOperation='multiply';x.fillStyle='#6a5a8c';G.al(.86*(1-d));x.fillRect(0,0,G.w,G.h);x.fillStyle='#ffb27a';G.al(.5*(1-.45*d));x.fillRect(0,0,G.w,G.h);x.restore();
+ x.save();G.scr();x.globalCompositeOperation='multiply';x.fillStyle='#46506a';G.al(.9-.12*d);x.fillRect(0,0,G.w,G.h);x.fillStyle='#d8a878';G.al(.5);x.fillRect(0,0,G.w,G.h);x.restore();
  // a gép lámpái
- const on=F.ss(t,2.2,2.5);G.glow(1,651,267,30,30,.9*on);G.glow(1,651,369,26,26,.7*on);G.glow(0,528,318,26,26,.8*on);
+ const on=F.ss(t,1.3,1.45)*(.92+.08*F.hit(t%1.2,0,.3));for(let k=0;k<12;k++){const p=((t*.012+k/12+.07*h(k))%1),X=p*1000-110;G.al(.16+.1*h(k+3));x.drawImage(G.pf[0],X-150,360+70*h(k+5),300,64)}x.globalAlpha=1;G.glow(1,730,267,190,60,.5*on);G.glow(1,730,369,190,60,.4*on);G.glow(0,651,267,44,44,.6*on);G.glow(0,528,318,60,60,.35*on);G.glow(1,651,267,30,30,.9*on);G.glow(1,651,369,26,26,.7*on);G.glow(0,528,318,26,26,.8*on);
  // kéményfüst
  for(let j=0;j<2;j++)for(let k=0;k<9;k++){const p=((t*.34+k/9+j*.05)%1),q=j?344:306,s=k*3+j*41;G.puff(0,q+p*p*90+F.n1(s+t*.5)*10*p,(j?203:177)-p*170,9+17*p+4*h(s),p,.85*F.ss(t,.4,1.2))}
  // az ember: fejére húzza a sisakot, majd felmászik a létrán
  if(t<1.1){const k=F.hit(t,.6,.1),tw=1-.5*F.ss(t,1.03,1.1);x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(GX+2,481,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1;G.rt('k6',214,480,0,MS*(1+.03*k)*tw,MS*(1-.045*k),GX-214,0);A.star(GX+17*MS,480-128*MS,13*MS,F.win(t,.6,.66,.7,.95))}
  else{// megfordul, odakocog (2,7 m-t 1 mp alatt), majd fokonként mászik: 0,3 m-es fokok, kb. 3 fok másodpercenként
-  const u=F.seg(t,1.1,2.1),st=F.seg(t,2.1,4.9)*8,f=st-Math.floor(st),n=Math.floor(st),od=n%2,X=F.lerp(GX,LX,F.lerp(u,F.sm(u),.5)),V=480-11*F.ss(t,2,2.15)-(n+F.sm(f))*RUNG,r=od?1-F.sm(f):F.sm(f),sw=Math.sin(u*12.566);
+  const u=F.seg(t,1.1,2.1),st=F.seg(t,2.1,4.9)*8,f=st-Math.floor(st),n=Math.floor(st),od=n%2,X=F.lerp(GX,LX,F.lerp(u,F.sm(u),.5)),V=480-FOOT*F.ss(t,2,2.15)-(n+F.sm(f))*RUNG,r=od?1-F.sm(f):F.sm(f),sw=Math.sin(u*12.566);
   if(u<1){x.fillStyle='#0a0d18';G.al(.3);x.beginPath();x.ellipse(X,480,34*MS,6*MS,0,0,7);x.fill();x.globalAlpha=1;back(X,V+1,.035+.02*sw,.5+.5*F.ss(t,1.1,1.18),3*Math.abs(sw),Math.max(0,sw)*.5,Math.max(0,-sw)*.5,0,-20+9*sw,hang(-5+9*sw),23+9*sw,hang(5+9*sw));for(let k=0;k<4;k++)G.puff(1,F.lerp(GX,LX,(k+.5)/4),480,7,F.seg(u,(k+.5)/4,(k+.5)/4+.5),.4)}
-  else back(X,V,(od?1:-1)*.035*Math.sin(f*3.14),1,0,1-r,r,1,-28,-104-24*(1-r),31,-104-24*r)}
- // sugarak a nap közepéből (ha a korong szélénél kezdődnének, a nap sötétebb lenne a környezeténél)
- x.save();x.globalCompositeOperation='lighter';x.translate(470,sy);for(let k=0;k<9;k++){x.save();x.rotate(k*.698+t*.05);G.al(.10*d*(.6+.4*h(k)));x.drawImage(G.gl[0],64,0,64,128,0,-26-20*h(k),640,52+40*h(k));x.restore()}x.restore();G.glow(4,470,sy,58,58,.55+.35*d);
- G.fill('#fff0c8',.0);G.fill('#000',Math.max(1-F.ss(t,0,.3),F.ss(t,4.6,4.8)))};
+  else back(X,V,(od?1:-1)*.035*Math.sin(f*3.14),1,0,1-r,r,1,-22,-GRIP*(5+1-r),25,-GRIP*(5+r));
+  // a sisaklámpa fénye a létrán és a gép oldalán
+  G.glow(0,X,V-150*MS,34,26,.5);G.glow(1,X,V-176*MS,70,58,.42)}
+ G.fill('#000',Math.max(1-F.ss(t,0,.3),F.ss(t,4.6,4.8)))};
 // ---- fülke ----
 const LP=[[561,76,1,0,17],[575,119,1,.3,17],[265,276,3,.6,20],[311,266,1,.9,20],[356,256,2,1.2,20]];
 const needle=(x,y,a,l,w,c)=>{const q=G.x;q.save();q.translate(x,y);q.rotate(a);q.fillStyle='rgba(0,0,0,.3)';q.beginPath();q.moveTo(-l*.28,3);q.lineTo(l+1,4.5);q.lineTo(-l*.28,7);q.fill();q.fillStyle='#17130f';q.beginPath();q.moveTo(-l*.3,-w);q.lineTo(l,-.8);q.lineTo(l,.8);q.lineTo(-l*.3,w);q.fill();q.fillStyle=c;q.beginPath();q.moveTo(l*.2,-w*.55);q.lineTo(l*.96,-.4);q.lineTo(l*.96,.5);q.lineTo(l*.2,w*.4);q.fill();q.restore();q.fillStyle='#17130f';q.beginPath();q.arc(x,y,w*1.9,0,7);q.fill();q.fillStyle='#8d7a55';q.beginPath();q.arc(x-.6,y-.8,w*1.05,0,7);q.fill()};
 A.cabin=t=>{const x=G.x,P=3,on=F.ss(t,P,P+.12),run=F.ss(t,P+.15,4.6),hb=F.hit(t,2.4,.12)*.6+F.hit(t,2.55,.12)*.4+F.hit(t,1.8,.12)*.5+F.hit(t,1.95,.12)*.3,sh=on*(1.2+3.4*run);G.view(C.cabin,t,sh+hb*.8,0);G.im('pn',0,0);
  // mutatók: ébredés; indításkor túllendülnek, aztán beállnak az üzemi jelre (a piros mező előtt, a kis műszer a zöldben)
- const w=F.ss(t,.7,1.7),j=F.n1(t*26)*.05*(on?1:.35),sw=t>P+.12?Y.step(t-P-.12,6,.2):0,s3=t>P+.12?Y.step(t-P-.12,7,.3):0;needle(125,188.5,F.lerp(-3.7,-3.05,w)+sw*1.35+j,31,2.7,'#a8231a');needle(279,159,F.lerp(-3.75,-3.3,w)+sw*1.4+j*1.3,48,3.4,'#a8231a');needle(437,160,F.lerp(-2.62,-2.5,w)+s3*.47+j*.7,52,2.6,'#a8231a');
+ const w=F.ss(t,.7,1.7),j=F.n1(t*26)*.05*(on?1:.35),sw=t>P+.12?Y.step(t-P-.12,6,.2):0,s3=t>P+.12?Y.step(t-P-.12,7,.3):0;needle(125,188.5,F.lerp(-3.7,-3.05,w)+sw*1.35+j+hb*.3*(1-on),31,2.7,'#a8231a');needle(279,159,F.lerp(-3.75,-3.3,w)+sw*1.4+j*1.3+hb*.36*(1-on),48,3.4,'#a8231a');needle(437,160,F.lerp(-2.62,-2.5,w)+s3*.47+j*.7+hb*.2*(1-on),52,2.6,'#a8231a');
  G.fill('#03050a',.8*(1-.38*F.ss(t,.5,1.6))*(1-.86*on));
  for(const q of LP){const k=(t>q[3]+.12?1:0)*(q[2]===2?(on?1:.55+.45*Math.sin(t*10.47)):1)*(.88+.12*F.n1(t*15+q[0]));if(k<=0){x.fillStyle='#07080b';x.globalAlpha=.62;x.beginPath();x.arc(q[0],q[1],q[4]*.72,0,7);x.fill();x.globalAlpha=1;continue}G.glow(q[2]===3?5:q[2],q[0],q[1],q[4]*3.4,q[4]*3.4,.5*k);G.glow(4,q[0],q[1],q[4]*.8,q[4]*.8,.75*k)}
  G.glow(1,125,188,70,70,.2*w+.14*on);G.glow(1,279,159,90,90,.2*w+.14*on);G.glow(1,429,132,70,70,.2*w+.14*on);
