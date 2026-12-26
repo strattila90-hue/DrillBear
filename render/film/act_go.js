@@ -88,6 +88,8 @@ A.dive=(t,d)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,m=Math.min(w,H),z=m/390,cx=w/2,ty=
   // leletek: csontváz csak az üledékes kőzetben, ametisztüreg csak a felszínközeli bazaltban (mélyebben a nyomás minden üreget bezár)
   if(i===0){const f=fossil(),q=1.05*z;x.save();x.translate(cx+16*z,y0+.4*lh);x.scale(q,q);x.translate(-20,0);x.imageSmoothingEnabled=false;x.drawImage(f,0,0);x.restore();x.imageSmoothingEnabled=true}
   if(a===2)for(let q=0;q<4;q++){const X=cx+(q%2?1:-1)*(110+60*h(i+q))*z,V=y0+(.2+.23*q)*lh;x.fillStyle='#070a10';x.beginPath();x.ellipse(X,V,64*z,40*z,.2*(q-1),0,7);x.fill();crys(X,V+30*z,62*z,7,i*9+q*13,'#5b3fb0','#b79cff')}}
+ // a mélyben, a gép alatt: Gro'Mor feje a kőzet mögött, kinyíló szemekkel
+ const gm=F.win(t,2.2,2.9,3.9,4.2);if(gm>0){const q=Math.min(w*.92,H*.8)/570;const e=F.ss(t,2.8,3.1)*gm;G.gromorHead(cx+F.n1(t*2)*5*z,ty+((H>w?165:120)-60*F.ss(t,2.2,4))*z,q,0,.5*F.ss(t,3.2,3.9),e,0,t,.5*gm);x.globalAlpha=1}
  // járat a gép mögött
  const hw=70*z,wl=(Y,s)=>cx+s*(hw+F.fb((Y+sc)/z*.05+s*20)*9*z);x.fillStyle='#0d0907';x.beginPath();x.moveTo(wl(-20,-1),-20);for(let Y=-20;Y<ty-96*z;Y+=7*z)x.lineTo(wl(Y,-1),Y);x.lineTo(cx,ty+3*z);for(let Y=ty-96*z;Y>-20;Y-=7*z)x.lineTo(wl(Y,1),Y);x.closePath();x.fill();x.strokeStyle='#ff7a2a';x.lineWidth=2.4*z;G.al(.55);x.beginPath();x.moveTo(wl(ty-150*z,-1),ty-150*z);x.lineTo(wl(ty-96*z,-1),ty-96*z);x.lineTo(cx,ty+3*z);x.lineTo(wl(ty-96*z,1),ty-96*z);x.lineTo(wl(ty-150*z,1),ty-150*z);x.stroke();x.globalAlpha=1;
  for(let q=0;q<12;q++){const p=(t*1.6+q/12)%1,Y=ty-455*z-p*330*z;G.puff(0,cx+(h(q)-.5)*80*z,Y,(18+20*h(q+2))*z,p,.4)}

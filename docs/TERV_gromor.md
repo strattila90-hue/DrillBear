@@ -40,7 +40,7 @@ Cserélendő jelenetek: tervrajz, építés, leleplezés, hajnal, indulás, zuha
 - **Egységes assetek:** minden jelenetben ugyanaz a gép és ugyanaz a színvilág (mintakép: a csarnok); a kezelők sisakja barna, lámpás, a szerelőké és a Depó munkásaié fehér.
 - **Feltörés:** naplementés, barnás rét, meleg fényű tűzijáték.
 
-## 4. Nyitófilm: 89,4 → 99 mp
+## 4. Nyitófilm: 89,4 → 106 mp
 A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje marad, mert egymásra épülnek.
 
 | Jelenet | Ütés | Mi történik |

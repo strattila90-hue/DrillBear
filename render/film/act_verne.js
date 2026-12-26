@@ -59,11 +59,16 @@ A.shroom=t=>{const u=P.u,w=P.w,h=P.h,cx=P.cx,e=F.out3(F.seg(t,-.2,2.4)),py=(1-e)
 // ---- föld alatti tenger ----
 const wy=(x,l,t)=>{const a=1+l*.75;return Math.sin(x*(.052-.007*l)+t*(1.5+l*.22)+l*2.1)*3.2*a+Math.sin(x*(.021-.002*l)-t*(1.1+.1*l)+l)*4.6*a+Math.sin(x*.11+t*2.6+l*5)*.9*a};
 const sea=(l,y0,v,t,st)=>{const u=P.u,w=P.w,h=P.h,T=P.T,M=P.M;for(let x=0;x<w;x++){const X=x/u-P.cx/u,y=y0+wy(X,l,t)*u*st,s=wy(X+2,l,t)-wy(X-2,l,t);let j=Math.max(0,Math.ceil(y));for(;j<h;j++){const i=j*w+x,q=(j-y)/u;T[i]=q<1.3?v+120-Math.min(60,s*9):v+Math.max(0,34-q*3.2)*(s<0?1.5:.6)-q*.35+(((x+j*3)&7)===0?9:0);M[i]=2}}};
-const jaw=(x,y,s,a,op,v)=>{// krokodilszerű állkapocs, a: irány, op: nyitás
- const c=Math.cos(a),d=Math.sin(a),e=Math.cos(a+op),f=Math.sin(a+op);P.limb(x,y,7*s,x+c*18*s,y+d*18*s,5*s,v,0,16);P.limb(x+c*18*s,y+d*18*s,5*s,x+c*44*s,y+d*44*s,2*s,v,0,16);P.limb(x,y+3*s,6*s,x+e*20*s,y+3*s+f*20*s,3.6*s,v,0,-12);P.limb(x+e*20*s,y+3*s+f*20*s,3.6*s,x+e*40*s,y+3*s+f*40*s,1.5*s,v,0,-12);
- for(let k=2;k<9;k++){const r=k*4.8*s,q=(5.2-k*.42)*s;P.B();P.L(x+c*r-d*q*.7,y+d*r+c*q*.7);P.L(x+c*(r+3*s)-d*q*.7,y+d*(r+3*s)+c*q*.7);P.L(x+c*(r+1.5*s)-d*(q+4*s),y+d*(r+1.5*s)+c*(q+4*s));P.F(236,0);
-  P.B();P.L(x+e*r+f*q*.3,y+3*s+f*r-e*q*.3);P.L(x+e*(r+3*s)+f*q*.3,y+3*s+f*(r+3*s)-e*q*.3);P.L(x+e*(r+1.5*s)+f*(q+3*s),y+3*s+f*(r+1.5*s)-e*(q+3*s));P.F(226,0)}
- P.dsc(x+c*8*s+d*3*s,y+d*8*s-c*3*s,2*s,2*s,255,1)};
+// tengeri sárkány feje oldalról (x: előre, y: lefelé, a 0 pont az állkapocs csuklója): koponya, alsó állkapocs, szarv, fülúszó, fogak
+const SKU=[-10,3,-13,-5,-9,-12,-2,-16,6,-16.5,11,-13.5,17,-9.5,26,-8.2,32,-10,37,-8.5,40.5,-4.5,39,-.5,33,.6,24,-.4,13,1,4,3],JLO=[-10,2,2,3,12,2,24,3.4,33,2.2,37.5,3.4,37,6.5,30,9,18,10,7,11.5,-3,11,-11,7],MOU=[0,3,13,1,33,.6,37,3.4,24,3.4,12,2,2,3],
+ HRN=[-1,-15,-7,-21,-19,-26,-13,-17,-8,-11],HR2=[7,-16,5,-21,-3,-27,1,-19,1,-15],FRL=[-5,-10,-19,-17,-15,-9,-26,-8,-16,-2,-24,5,-12,4,-14,12,-5,8],CRS=[-9,-12,-2,-16,6,-16.5,11,-13.5,17,-9.5,26,-8.2,32,-10,37,-8.5,36,-7,32,-8,26,-6.4,16,-7.6,9,-11.6,4,-14,-2,-13.6,-8,-10];
+let jx=0,jy=0,js=1,jc=1,jd=0,jm=1;const jset=(x,y,s,a,m)=>{jx=x;jy=y;js=s;jc=Math.cos(a);jd=Math.sin(a);jm=m},jX=(p,q)=>jx+(jc*p-jd*jm*q)*js,jY=(p,q)=>jy+(jd*p+jc*jm*q)*js,jp=(A,v,m,v1,hx)=>{P.B();for(let i=0;i<A.length;i+=2)P.L(jX(A[i],A[i+1]),jY(A[i],A[i+1]));P.F(v,m,v1,hx)},tri=(a,b,c,d,e,f,v)=>{P.B();P.L(jX(a,b),jY(a,b));P.L(jX(c,d),jY(c,d));P.L(jX(e,f),jY(e,f));P.F(v,0)};
+// a: irány, op: a száj nyitása, m: 1 jobbra, −1 balra néz
+const jaw=(x,y,s,a,op,v,m)=>{jset(x,y,s,a,m);jp(FRL,v+22,0,v+4,14);jp(HRN,v+34,0,v+6);
+ jset(x,y,s,a+m*op*.55,m);jp(MOU,120,1,70);
+ jset(x,y,s,a+m*op,m);jp(JLO,v+16,0,v);for(let k=0;k<7;k++){const q=10+k*3.9;tri(q,3.4,q+2.6,3.2,q+1.6,k===6?-3.4:-.6-(k&1)*1.2,232)}
+ jset(x,y,s,a,m);jp(SKU,v+8,0,v);jp(CRS,v+62,0,v+34);jp(HR2,v+48,0,v+10);for(let k=0;k<8;k++){const q=9+k*3.7;tri(q,-.4,q+3,-.4,q+1.7,k===6?7.2:3.2+(k&1)*1.4,246)}
+ P.limb(jX(4,-11.5),jY(4,-11.5),1.5*s,jX(13,-8.6),jY(13,-8.6),1*s,v+70,0,0);P.rad(jX(8,-8),jY(8,-8),9*s,7*s,90);P.dsc(jX(8.4,-8),jY(8.4,-8),2.5*s,1.9*s,255,1);P.ln(jX(8.8,-10),jY(8.8,-10),jX(8.4,-6),jY(8.4,-6),.5*s,10,0);P.dsc(jX(36.5,-5.4),jY(36.5,-5.4),1.1*s,.9*s,4,0)};
 A.sea=(t,d)=>{const U0=fit(255),u=P.u,w=P.w,h=P.h,cx=P.cx,st=1+1.25*F.ss(t,1.6,3.4),hz=h*(h>w?.56:.5),fl=Math.max(F.hit(t,1.2,.09)*.5,F.hit(t,2.4,.12),F.hit(t,2.62,.1)*.8,F.hit(t,3.6,.14),F.hit(t,3.78,.1)*.7);P.pal(0,L.ink,1);P.pal(1,L.fire,0);P.pal(2,L.sea,1);
  P.gr(0,hz,46,150,0);P.rad(cx,hz-6*u,w*.7,h*.32,110);P.rad(cx-18*u,hz-26*u,40*u,20*u,56);
  // fénylő felhők, sziklaboltozat függő kövekkel
@@ -73,8 +78,8 @@ A.sea=(t,d)=>{const U0=fit(255),u=P.u,w=P.w,h=P.h,cx=P.cx,st=1+1.25*F.ss(t,1.6,3
  // villám
  if(fl>.25){let x=cx+(t<3?-44:38)*u,y=hz*.2;for(let k=0;k<8;k++){const X=x+(hh(k+((t*2)|0)*9)-.5)*20*u,Y=y+hz*.1;P.limb(x,y,.9*u,X,Y,.7*u,255,0,0);x=X;y=Y}}
  sea(0,hz,96,t*1.1,st*.7);
- // plesioszaurusz a hullámok mögül
- const r1=F.out3(F.seg(t,1.7,3)),bx=cx-Math.min(52*u,w*.3),nk=104*u*r1;if(r1>0){let px=bx-10*u,py=hz+26*u,pr=11*u;for(let k=1;k<=13;k++){const q=k/13,X=bx-10*u+Math.sin(q*3.4+t*.9)*17*u*q-q*8*u+Math.max(0,q-.7)*62*u,Y=hz+26*u-nk*Math.sin(Math.min(1,q*1.12)*1.57)*(1-.1*Math.max(0,q-.75)*4),R=(11-7*q)*u;P.limb(px,py,pr,X,Y,R,16,0,26);if(k%2)P.dsc(X-3*u,Y,1.4*u,1.4*u,40,0);px=X;py=Y;pr=R}jaw(px-2*u,py,.62*u,.42+.12*Math.sin(t*3),.5+.3*Math.max(0,Math.sin(t*4)),16)}
+ // hosszú nyakú tengeri sárkány a hullámok mögül
+ const r1=F.out3(F.seg(t,1.7,3)),bx=cx-Math.min(52*u,w*.3),nk=104*u*r1;if(r1>0){let px=bx-10*u,py=hz+26*u,pr=11*u;for(let k=1;k<=13;k++){const q=k/13,X=bx-10*u+Math.sin(q*3.4+t*.9)*17*u*q-q*8*u+Math.max(0,q-.7)*62*u,Y=hz+26*u-nk*Math.sin(Math.min(1,q*1.12)*1.57)*(1-.1*Math.max(0,q-.75)*4),R=(11-7*q)*u;P.limb(px,py,pr,X,Y,R,16,0,26);if(k>2){P.B();P.L(px-pr*.7,py-pr*.2);P.L(X-R*.6,Y-R*.6);P.L(X-R-5.5*u*(1-q*.4),Y-R*.2-3*u);P.F(34,0)}px=X;py=Y;pr=R}jaw(px+2*u,py+1*u,.82*u,.3+.1*Math.sin(t*3),.34+.3*Math.max(0,Math.sin(t*4)),16,1)}
  sea(1,hz+13*u,74,t*1.15,st*.85);
  // tutaj a három vándorral
  const X=(cx+Math.sin(t*.7)*5*u),q0=(X-P.cx)/u,ry=hz+27*u+wy(q0,2,t*1.2)*u*st*.9-3*u,sl=(wy(q0+9,2,t*1.2)-wy(q0-9,2,t*1.2))*st*.9/18,co=Math.cos(Math.atan(sl)),si=Math.sin(Math.atan(sl)),R=1.3,z=1.3*u;
@@ -82,8 +87,8 @@ A.sea=(t,d)=>{const U0=fit(255),u=P.u,w=P.w,h=P.h,cx=P.cx,st=1+1.25*F.ss(t,1.6,3
  P.limb(rx(-3,2),yy(-3,2),1.1*u,rx(-3,44),yy(-3,44),.8*u,12,0,0);P.B();const bl=5+2*Math.sin(t*2.3);P.L(rx(-2,41),yy(-2,41));P.L(rx(14+bl,34),yy(14+bl,34));P.L(rx(17+bl,20),yy(17+bl,20));P.L(rx(-2,10),yy(-2,10));P.F(150,0,84,-24);
  P.limb(rx(-21,0),yy(-21,0),2.3*u,rx(21,0),yy(21,0),2.3*u,20,0,18);man(rx(-15,2),yy(-15,2),z,2,0,8,1);man(rx(-8,2),yy(-8,2),z,3,t*3,8,-1);man(rx(17,2),yy(17,2),z,3,t*3+1,8,1);lamp(rx(21.6,22),yy(21.6,22));
  sea(2,hz+27*u,52,t*1.2,st);
- // ichtioszaurusz a másik oldalon
- const r2=F.out3(F.seg(t,2.9,3.7)),ix=cx+Math.min(66*u,w*.4),iy=hz+72*u-58*u*r2;if(r2>0){P.limb(ix+16*u,iy+44*u,22*u,ix+2*u,iy+4*u,11*u,14,0,30);jaw(ix,iy,1.02*u,-2.55+.1*Math.sin(t*5),-.62*F.ss(t,3.2,3.7)-.1,14);for(let k=0;k<26;k++){const p=(t-3+hh(k)*.3);if(p<=0)continue;const vx=(hh(k+3)-.5)*90*u,vy=-(50+90*hh(k+5))*u;P.pt(ix+vx*p,hz+42*u+vy*p+120*u*p*p,240,2);P.pt(ix+vx*p+1,hz+42*u+vy*p+120*u*p*p,240,2)}}
+ // a másik tengeri sárkány a másik oldalon
+ const r2=F.out3(F.seg(t,2.9,3.7)),ix=cx+Math.min(66*u,w*.4),iy=hz+72*u-58*u*r2;if(r2>0){P.limb(ix+16*u,iy+44*u,22*u,ix+2*u,iy+4*u,11*u,14,0,30);for(let k=0;k<4;k++){const b=k/4;P.B();P.L(ix+(15+13*b)*u,iy+(4+40*b)*u);P.L(ix+(17+13*b)*u,iy+(15+40*b)*u);P.L(ix+(26+15*b)*u,iy+(3+38*b)*u);P.F(38,0)}jaw(ix+2*u,iy,1.12*u,3.36+.07*Math.sin(t*5),.62*F.ss(t,3.2,3.7)+.12,14,-1);for(let k=0;k<26;k++){const p=(t-3+hh(k)*.3);if(p<=0)continue;const vx=(hh(k+3)-.5)*90*u,vy=-(50+90*hh(k+5))*u;P.pt(ix+vx*p,hz+42*u+vy*p+120*u*p*p,240,2);P.pt(ix+vx*p+1,hz+42*u+vy*p+120*u*p*p,240,2)}}
  sea(3,hz+48*u,32,t*1.3,st*1.15);sea(4,hz+82*u,14,t*1.45,st*1.4);
  P.u=U0;const dn=F.in3(F.seg(t,4,4.8));G.pix(1.03+.012*t+dn*.5,0,-dn*G.h*.34);G.fill('#eaf6ff',fl*(G.calm?.06:.22));G.fill('#070b0d',Math.max(1-F.ss(t,0,.25),F.ss(t,4.25,4.75)))};
 })(window);
