@@ -13,7 +13,7 @@ const SC=[ // [név, kód, várakozás ms]
  ['menu',`showMM()`,2500],
  ['lang',`showMM();MM2.open('lang')`,1500],
  ['start',`hideMM();tab=0;view()`,3500],
- ['dive1',dive(900),12000],
+ ['dive1',dive(900),5500], // ekkor látszik a bányatörténeti kártya
  ['dive2',dive(2500),12000],
  ['workshop',`hideMM();${rich}BP.sub='g';tab=1;view()`,3000],
  ['depot',`hideMM();${rich}tab=3;view()`,5000],
