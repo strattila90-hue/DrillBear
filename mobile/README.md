@@ -11,7 +11,7 @@ Közvetlen link (mindig a legújabb): **https://github.com/strattila90-hue/Drill
 (A kiadás oldala: https://github.com/strattila90-hue/DrillBear/releases/latest)
 Telefonon: töltsd le → nyisd meg (értesítés, vagy Fájlok → Letöltések) → engedélyezd az „ismeretlen forrásból való telepítést” → Telepítés.
 
-Minden `main`-re kerülő játékváltozásnál a GitHub Actions („Mobile build”) magától új kiadást készít (`v<VER>-b<sorszám>`), benne az APK, az iOS IPA és a `web-b<sorszám>.zip` frissítőcsomag.
+Minden `main`-re kerülő játékváltozásnál a GitHub Actions („Mobile build”) magától új kiadást készít (`v<VER>-b<sorszám>`), benne az APK és a `web-b<sorszám>.zip` frissítőcsomag. Előtte lefut a teljes tesztsor (`.github/workflows/tests.yml`); hibás teszttel nem készül kiadás.
 
 ## Frissítés a játékon belül
 **Automatikusan:** induláskor (és visszatéréskor legfeljebb 6 óránként) az app a háttérben megnézi a legújabb kiadást, letölti az új `web-bN.zip` csomagot, és a **következő indításkor** azzal indul (játék közben nem szakít meg). Kézzel azonnal is lehet:
@@ -49,7 +49,7 @@ Az Apple nem engedi az APK-hoz hasonló szabad telepítést, ezért három út v
 | Út | Költség | Mit kapsz |
 |---|---|---|
 | **Főképernyőhöz adás (PWA)** – Safari → Megosztás → „Főképernyőhöz adás” | ingyenes | teljes képernyős, offline is működő app az ikonnal; ez a legegyszerűbb |
-| **Sideload** – a CI által készített `DrillBear-unsigned.ipa` (Actions → `ios` artifact) telepítése [Sideloadly](https://sideloadly.io) vagy [AltStore](https://altstore.io) segítségével, saját Apple ID-vel | ingyenes | valódi natív app; ingyenes Apple ID-vel 7 naponta újra kell aláírni (AltStore ezt automatikusan teszi) |
+| **Sideload** – a `DrillBear-unsigned.ipa` (csak kézi indításra készül: Actions → „Mobile build” → Run workflow, majd `ios` artifact) telepítése [Sideloadly](https://sideloadly.io) vagy [AltStore](https://altstore.io) segítségével, saját Apple ID-vel | ingyenes | valódi natív app; ingyenes Apple ID-vel 7 naponta újra kell aláírni (AltStore ezt automatikusan teszi) |
 | **App Store / TestFlight** | Apple Developer Program, 99 USD/év | rendes terjesztés; Mac + Xcode: `npm ci && npm run sync`, majd `npx cap open ios` → Signing & Capabilities → Team → Product → Archive |
 
 ## Helyi fejlesztés

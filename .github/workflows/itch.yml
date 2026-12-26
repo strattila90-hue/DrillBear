@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # hibás teszttel nem készül csomag (.github/workflows/tests.yml)
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   demo:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +36,7 @@ jobs:
         with: { name: itch-demo-web, path: dist/*, if-no-files-found: error }
 
   windows:
+    needs: tests
     runs-on: windows-latest
     defaults: { run: { shell: bash } }
     steps:
@@ -58,6 +64,7 @@ jobs:
 
   # Ugyanaz a frissítő nélküli változat, mint a Play-csomag (PLAY_BUILD=1), csak telepíthető APK alakban
   android:
+    needs: tests
     runs-on: ubuntu-latest
     env:
       PLAY_BUILD: '1'

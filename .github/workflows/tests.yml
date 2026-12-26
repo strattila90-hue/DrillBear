@@ -1,0 +1,42 @@
+# A teljes tesztsor (node check.js + tests/run.js). A „Mobile build” és az „Itch build” ezt hívja meg: ha egy teszt is hibás,
+# nem készül csomag és kiadás. Pull requestre és kézzel (Actions → "Tests" → Run workflow) is fut.
+name: Tests
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 8 részre osztott tesztsor, gépenként kettő fut egyszerre
+        shards: ['0 4', '1 5', '2 6', '3 7']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Szintaxis
+        run: node check.js
+      - name: Tesztek
+        env:
+          SHARDS: ${{ matrix.shards }}
+        run: |
+          pids=()
+          for s in $SHARDS; do SHARD=$s/8 node tests/run.js > "$RUNNER_TEMP/$s.log" 2>&1 & pids+=($!); done
+          bad=0
+          for p in "${pids[@]}"; do wait "$p" || bad=1; done
+          for s in $SHARDS; do
+            echo "== $s/8"
+            grep -E '✗|^Összesen:' "$RUNNER_TEMP/$s.log" || true
+            # megszakadt futás: nincs összesítő sor
+            grep -q '^Összesen: [1-9]' "$RUNNER_TEMP/$s.log" || { echo "::error::A(z) $s/8 rész nem fejeződött be"; tail -30 "$RUNNER_TEMP/$s.log"; bad=1; }
+          done
+          exit $bad
