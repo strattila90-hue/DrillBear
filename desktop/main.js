@@ -9,7 +9,7 @@ protocol.registerSchemesAsPrivileged([{scheme:'app',privileges:{standard:true,se
 let win=null;
 const serve=q=>{const f=path.normalize(path.join(WWW,decodeURIComponent(new URL(q.url).pathname)));
  return f.startsWith(WWW+path.sep)?net.fetch(pathToFileURL(f).toString()):new Response('',{status:404})};
-const outside=u=>{if(/^https:\/\//.test(u))shell.openExternal(u)};
+const outside=u=>{if(/^(https:\/\/|mailto:)/.test(u))shell.openExternal(u)};
 function open(){
  win=new BrowserWindow({...SIZE,show:!SMOKE,backgroundColor:'#14100c',title:'DrillBear™',icon:path.join(__dirname,'icon.ico'),webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true,spellcheck:false/* különben szótárt töltene le */}});
  const w=win.webContents;

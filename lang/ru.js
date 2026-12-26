@@ -2573,6 +2573,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"Сохранение можно перенести в полную игру: экспортируй его здесь и импортируй там.",
 "Full game":"Полная игра",
 "Keep playing here":"Играть дальше здесь",
-"DEMO · Get the full game":"ДЕМО · Полная игра"
+"DEMO · Get the full game":"ДЕМО · Полная игра",
+"Diagnostics":"Диагностика",
+"Testing and bug report":"Тест и отчёт об ошибке",
+"Tell us what happened or what you think":"Напиши, что произошло или что ты думаешь",
+"Send by email":"Отправить по почте",
+"Copy report":"Копировать отчёт",
+"You send the email yourself; the game sends nothing on its own.":"Письмо отправляешь ты; игра сама ничего не отправляет.",
+"What is in the report?":"Что в отчёте?",
+"Detailed measurements":"Подробные измерения",
+"Saves & tutorial":"Сохранения и обучение"
 };
 })(typeof window!=='undefined'?window:globalThis);

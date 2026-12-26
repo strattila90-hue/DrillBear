@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"Du kannst deinen Spielstand ins Vollspiel mitnehmen: hier exportieren, dort importieren.",
 "Full game":"Vollspiel",
 "Keep playing here":"Hier weiterspielen",
-"DEMO · Get the full game":"DEMO · Zum Vollspiel"
+"DEMO · Get the full game":"DEMO · Zum Vollspiel",
+"Diagnostics":"Diagnose",
+"Testing and bug report":"Test und Fehlerbericht",
+"Tell us what happened or what you think":"Schreib, was passiert ist oder was du denkst",
+"Send by email":"Per E-Mail senden",
+"Copy report":"Bericht kopieren",
+"You send the email yourself; the game sends nothing on its own.":"Die E-Mail verschickst du selbst; das Spiel sendet von sich aus nichts.",
+"What is in the report?":"Was steht im Bericht?",
+"Detailed measurements":"Genaue Messungen",
+"Saves & tutorial":"Spielstände & Einführung"
 };
 })(typeof window!=='undefined'?window:globalThis);

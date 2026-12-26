@@ -1,0 +1,14 @@
+/* DrillUp – „Teszt és hibajelentés” ablak és gombja a főmenüben (ui/screens/teszt.js) */
+#mm.v3 .tsB{flex:none;width:44px;height:44px;padding:0;border-radius:50%!important;margin-inline-end:auto}
+#mm.v3 .tsB svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:22px;height:22px;color:var(--c-copper-300)}
+/* nagy összeg keskeny kijelzőn: a nyelvválasztóból a földgömb kimarad, a betűjel marad (js/mm2.js fitAll) */
+#mm.v3 .m3hud.tight .lngBtn svg{display:none}
+.tsL{display:block;margin-bottom:.5em;font-size:max(var(--text-sm),calc(var(--u)*4))}
+.tsM{display:block;box-sizing:border-box;width:100%;min-height:6em;padding:.7em;resize:vertical;font:400 16px/1.4 var(--font-body);color:var(--c-parchment-100);background:#0e0b08;border:1px solid #6b5636;border-radius:8px;user-select:text;-webkit-user-select:text}
+.tsM:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.tsA{flex-wrap:wrap}
+.tsA>*{flex:1 1 200px}
+.tsR{display:block;box-sizing:border-box;width:100%;height:40vh;padding:.8em;resize:none;font:400 12px/1.4 var(--font-mono);color:var(--c-parchment-100);background:#0e0b08;border:1px solid #47413a;border-radius:8px;user-select:text;-webkit-user-select:text}
+.m3mb p.tsN{margin:.8em 0 1em;color:#b9ab95;font-size:var(--text-sm)}
+.tsD{display:grid;gap:8px}
+.tsD>button{width:100%}

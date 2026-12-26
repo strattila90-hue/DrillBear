@@ -106,6 +106,11 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.74 – tesztelés és hibajelentés egy helyen
+
+- **Új üzenet-gomb a főmenüben:** leírhatod, mi történt vagy mi a véleményed, és a saját leveleződből elküldheted, vagy kimásolhatod. A jelentésbe az eszközöd típusa, a haladásod, a legutóbbi hibák és a napló vége is bekerül; előtte az egészet elolvashatod. A játék magától semmit nem küld.
+- **Rendezettebb Beállítások:** a diagnosztika, a napló, az FPS-kijelző, a hibakereső mód és az effektek visszaállítása ugyanebbe az ablakba került, a „Részletes mérés” alá.
+
 ## v7.73 – magyarul indul a magyar telefonokon
 
 - Első indításkor a játék magyar, ha a telefon vagy a böngésző első nyelve magyar; máshol angol. A már kiválasztott nyelv marad.

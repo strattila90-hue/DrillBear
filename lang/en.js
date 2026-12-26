@@ -1844,5 +1844,14 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "A mentésedet átviheted a teljes játékba: itt exportálod, ott importálod.": "You can take your save to the full game: export it here, import it there.",
 "Teljes játék": "Full game",
 "Játszom tovább itt": "Keep playing here",
-"PRÓBAVERZIÓ · Teljes játék": "DEMO · Get the full game"
+"PRÓBAVERZIÓ · Teljes játék": "DEMO · Get the full game",
+"Diagnosztika": "Diagnostics",
+"Teszt és hibajelentés": "Testing and bug report",
+"Írd le, mi történt, vagy mi a véleményed": "Tell us what happened or what you think",
+"Küldés e-mailben": "Send by email",
+"Jelentés másolása": "Copy report",
+"A levelet te küldöd el, a játék magától semmit nem küld.": "You send the email yourself; the game sends nothing on its own.",
+"Mi van a jelentésben?": "What is in the report?",
+"Részletes mérés": "Detailed measurements",
+"Mentés és bemutató": "Saves & tutorial"
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

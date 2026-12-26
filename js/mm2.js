@@ -57,7 +57,7 @@ function html(){const o=data(),sb=SLOTS.act()==='x',up=MM2.upd,b=MMD.btn;
   +(W.PLAYBUILD?'':b(2,-1,'m3fu'+(up?' up':''),'upd()',IC.ref,L('Frissítés','Update'),` title="${up?L('Új verzió érhető el – frissítés most','A new version is available – update now'):L('Frissítés keresése','Check for updates')}"`))+b(2,1,'m3fa'+(W.PLAYBUILD?' solo':''),"MM2.open('about')",IC.abo,ABOUT.title());
  return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><div class="m3vig"></div>
 <div class="m3s">
- <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
+ <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.TESZT?TESZT.btn():''}${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
  <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div>${W.DEMOUI?DEMOUI.tag():''}</div>
  ${MMD.html(o.has?L('FOLYTATÁS','CONTINUE'):L('JÁTÉK KEZDÉSE','START PLAYING'),B)}
  <div class="m3f"><div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span></div></div>
@@ -92,7 +92,7 @@ const MM2={upd:false,tip:null,cur:null,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
  after(){try{MMD.after();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
  // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px), végül a betűköz szűkebb
- fitAll(){for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
+ fitAll(){const h=document.querySelector('#mm .m3hud');if(h){h.classList.remove('tight');if(h.scrollWidth>h.clientWidth+1)h.classList.add('tight')}for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
  fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';el.style.letterSpacing='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}if(el.scrollWidth>el.clientWidth+1)el.style.letterSpacing='-.05em'},
  // a szikrák a fúrófej hegyénél pattognak (a #mm-hez képest); indulás közben a fej a sajátját szórja
  place(){try{const z=document.querySelector('#mm .m3di'),m=document.getElementById('mm');if(!z||!m)return;const r=z.getBoundingClientRect(),b=m.getBoundingClientRect(),C=MMDDATA.CONE;MM2.tip=[r.left-b.left+r.width/2,r.top-b.top+(C.Y+C.H)*r.height/MMDDATA.H]}catch(e){}},
@@ -100,7 +100,7 @@ const MM2={upd:false,tip:null,cur:null,
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
-  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.abo,ABOUT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.abo,ABOUT.html()):k==='teszt'?modal(TESZT.title(),'{i:speech}',TESZT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  // törlés: az első koppintás rákérdez, a második töröl
  ask(k){dl=k;MM2.open('sav')},
  del(k){dl=null;SLOTS.del(k);MM2.open('sav')},

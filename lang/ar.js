@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"يمكنك نقل حفظك إلى اللعبة الكاملة: صدّره هنا واستورده هناك.",
 "Full game":"اللعبة الكاملة",
 "Keep playing here":"متابعة اللعب هنا",
-"DEMO · Get the full game":"نسخة تجريبية · اللعبة الكاملة"
+"DEMO · Get the full game":"نسخة تجريبية · اللعبة الكاملة",
+"Diagnostics":"التشخيص",
+"Testing and bug report":"الاختبار والإبلاغ عن خطأ",
+"Tell us what happened or what you think":"اكتب ما حدث أو رأيك في اللعبة",
+"Send by email":"إرسال بالبريد",
+"Copy report":"نسخ التقرير",
+"You send the email yourself; the game sends nothing on its own.":"أنت من يرسل الرسالة؛ اللعبة لا ترسل شيئًا من تلقاء نفسها.",
+"What is in the report?":"ماذا يوجد في التقرير؟",
+"Detailed measurements":"قياسات مفصّلة",
+"Saves & tutorial":"الحفظ والشرح"
 };
 })(typeof window!=='undefined'?window:globalThis);

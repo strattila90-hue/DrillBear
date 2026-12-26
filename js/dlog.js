@@ -181,7 +181,6 @@ const DLOG={C:Object.freeze(C_),N,
   const fill=()=>{P.textContent=DLOG.text(en);H.textContent=L('Diagnosztikai napló – ','Diagnostic log – ')+DLOG.span(DLOG.dur())+' · '+DLOG.n+L(' bejegyzés',' entries');P.scrollTop=P.scrollHeight};
   bc.textContent=L('Másolás','Copy');br.textContent=L('Frissítés','Refresh');bx.textContent=L('Bezár','Close');
   bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
- setHTML(){return '<button class="du-btn du-btn--secondary b g" style="width:100%" onclick="DLOG.show()">{i:clip} Diagnosztikai napló (megnyitás, másolás)</button>'},
  /* v7.19 K0: állapotkép (ritka: 60 mp-enként és eseménykor) – a járatlista egyszeri bejárása, foglalás nélkül; tag: állandó szöveg */
  /* v7.19 K0: a Diagnosztika hívja (nem képkockánként): k = 'b' indul, 'e' vége, 'x' megszakítva, 'r' vászon-újraépítés */
  diag(k,mode,a,b){const n=DGN[mode]||'?';if(k==='b')DLOG.add(C_.DGB,0,0,n);else if(k==='e')DLOG.add(C_.DGE,+a||0,+b||0,n);else if(k==='x')DLOG.add(C_.DGX,0,0,n);else if(k==='r')DLOG.add(C_.DGR,0,0,mode==='w'?'világpuffer, effekt-pufferek, látható vászon / world buffer, effect buffers, visible canvas':'világpuffer, effekt-pufferek / world buffer, effect buffers')},

@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"セーブは製品版に引き継げます。ここで書き出し、製品版で読み込んでください。",
 "Full game":"製品版",
 "Keep playing here":"ここで遊び続ける",
-"DEMO · Get the full game":"体験版 · 製品版を入手"
+"DEMO · Get the full game":"体験版 · 製品版を入手",
+"Diagnostics":"診断",
+"Testing and bug report":"テストと不具合報告",
+"Tell us what happened or what you think":"何が起きたか、または感想を書いてください",
+"Send by email":"メールで送る",
+"Copy report":"報告をコピー",
+"You send the email yourself; the game sends nothing on its own.":"メールはあなたが送信します。ゲームが自動で送ることはありません。",
+"What is in the report?":"報告の内容",
+"Detailed measurements":"詳しい計測",
+"Saves & tutorial":"セーブとチュートリアル"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -34,6 +34,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
 
+## What's new in v7.74 – one place for testing and bug reports
+
+- **New message button on the main menu:** write what happened or what you think, then send it from your own mail app or copy it. The report adds your device type, progress, recent errors and the end of the log, and you can read all of it first. The game sends nothing on its own.
+- **Tidier Settings:** diagnostics, the log, the FPS display, debug mode and restoring effects moved into the same window, under “Detailed measurements”.
+
 ## What's new in v7.73
 
 - **Hungarian on Hungarian devices:** on first start the game is in Hungarian if that is the phone's or browser's first language, and in English everywhere else. A language you picked yourself stays.

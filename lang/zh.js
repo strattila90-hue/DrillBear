@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"你可以把存档带到完整版：在这里导出，在那里导入。",
 "Full game":"完整版",
 "Keep playing here":"继续在这里玩",
-"DEMO · Get the full game":"试玩版 · 获取完整版"
+"DEMO · Get the full game":"试玩版 · 获取完整版",
+"Diagnostics":"诊断",
+"Testing and bug report":"测试与错误报告",
+"Tell us what happened or what you think":"写下发生了什么，或你的看法",
+"Send by email":"用邮件发送",
+"Copy report":"复制报告",
+"You send the email yourself; the game sends nothing on its own.":"邮件由你自己发送；游戏不会自动发送任何内容。",
+"What is in the report?":"报告里有什么？",
+"Detailed measurements":"详细测量",
+"Saves & tutorial":"存档与教程"
 };
 })(typeof window!=='undefined'?window:globalThis);

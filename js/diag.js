@@ -1,4 +1,4 @@
-/* Drill Up – beépített diagnosztika (Beállítások -> „Diagnosztika futtatása”). Nem módosítja a játékállapotot; a jelentés helyben, másolható szövegként készül.
+/* Drill Up – beépített diagnosztika (főmenü -> „Teszt és hibajelentés” -> Diagnosztika). Nem módosítja a játékállapotot; a jelentés helyben, másolható szövegként készül.
    v7.0 7b-5: a valós mobilos GPU-méréshez kibővítve:
    • eszköz és GPU (személyes adat nélkül): WEBGL_debug_renderer_info -> UNMASKED_RENDERER_WEBGL, tartalékként gl.RENDERER; az eszköz általános
      OS/böngésző/modell-azonosítója (navigator.userAgentData, vagy a userAgent tisztított, verzió-főszámra kerekített része – a nyers UA nem kerül a jelentésbe);

@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"Uloženou hru si můžeš přenést do plné hry: tady ji exportuj, tam importuj.",
 "Full game":"Plná hra",
 "Keep playing here":"Hrát dál tady",
-"DEMO · Get the full game":"DEMO · Plná hra"
+"DEMO · Get the full game":"DEMO · Plná hra",
+"Diagnostics":"Diagnostika",
+"Testing and bug report":"Test a hlášení chyb",
+"Tell us what happened or what you think":"Napiš, co se stalo nebo co si myslíš",
+"Send by email":"Poslat e-mailem",
+"Copy report":"Kopírovat hlášení",
+"You send the email yourself; the game sends nothing on its own.":"E-mail posíláš ty; hra sama nic neodesílá.",
+"What is in the report?":"Co je v hlášení?",
+"Detailed measurements":"Podrobná měření",
+"Saves & tutorial":"Uložení a návod"
 };
 })(typeof window!=='undefined'?window:globalThis);

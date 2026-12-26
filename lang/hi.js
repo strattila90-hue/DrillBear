@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"आप अपना सेव पूरे गेम में ले जा सकते हैं: यहाँ एक्सपोर्ट करें, वहाँ इम्पोर्ट करें।",
 "Full game":"पूरा गेम",
 "Keep playing here":"यहीं खेलना जारी रखें",
-"DEMO · Get the full game":"डेमो · पूरा गेम पाएँ"
+"DEMO · Get the full game":"डेमो · पूरा गेम पाएँ",
+"Diagnostics":"डायग्नोस्टिक्स",
+"Testing and bug report":"टेस्ट और बग रिपोर्ट",
+"Tell us what happened or what you think":"लिखें कि क्या हुआ या आपकी क्या राय है",
+"Send by email":"ईमेल से भेजें",
+"Copy report":"रिपोर्ट कॉपी करें",
+"You send the email yourself; the game sends nothing on its own.":"ईमेल आप खुद भेजते हैं; गेम अपने आप कुछ नहीं भेजता।",
+"What is in the report?":"रिपोर्ट में क्या है?",
+"Detailed measurements":"विस्तृत माप",
+"Saves & tutorial":"सेव और ट्यूटोरियल"
 };
 })(typeof window!=='undefined'?window:globalThis);

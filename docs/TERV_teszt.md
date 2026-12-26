@@ -1,6 +1,6 @@
 # Terv: tesztfunkciók egy helyen, és tesztelői adatok
 
-Állapot: **jóváhagyásra vár**. Kód, adatbázis még nincs.
+Állapot: az **1. lépés kész (v7.74)**; a többi jóváhagyásra vár. Adatbázis még nincs.
 
 ## Cél
 1. A szétszórt tesztfunkciók egyetlen ablakba kerülnek („Teszt és hibajelentés”). A gombja nem a Beállításokban van (tulajdonosi kérés), hanem szem előtt:

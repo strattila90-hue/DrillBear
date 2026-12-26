@@ -20,6 +20,7 @@ const STEP=[
  ()=>!!(W.BOOK&&BOOK.on)&&(BOOK.close(),true),
  ()=>!!(W.CUT&&CUT.on)&&(CUT.end(),true),
  ()=>!!(W.CIN&&CIN.on)&&(CIN.exit(),true),
+ ()=>{const e=id('dlogDlg');if(e)e.remove();return !!e},
  ()=>{const e=id('natDlg');if(e)e.remove();return !!e},
  ()=>!!(W.DEMOUI&&DEMOUI.isOpen)&&(DEMOUI.close(),true),
  ()=>shown('bbM')&&(BB.close(),true),

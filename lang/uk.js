@@ -2558,6 +2558,15 @@ W.I18N_PACK={
 "You can take your save to the full game: export it here, import it there.":"Збереження можна перенести в повну гру: експортуй тут, імпортуй там.",
 "Full game":"Повна гра",
 "Keep playing here":"Грати далі тут",
-"DEMO · Get the full game":"ДЕМО · Повна гра"
+"DEMO · Get the full game":"ДЕМО · Повна гра",
+"Diagnostics":"Діагностика",
+"Testing and bug report":"Тест і звіт про помилку",
+"Tell us what happened or what you think":"Напиши, що сталося або що ти думаєш",
+"Send by email":"Надіслати поштою",
+"Copy report":"Копіювати звіт",
+"You send the email yourself; the game sends nothing on its own.":"Лист надсилаєш ти; гра сама нічого не надсилає.",
+"What is in the report?":"Що у звіті?",
+"Detailed measurements":"Докладні виміри",
+"Saves & tutorial":"Збереження та навчання"
 };
 })(typeof window!=='undefined'?window:globalThis);
