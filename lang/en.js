@@ -1846,6 +1846,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Játszom tovább itt": "Keep playing here",
 "PRÓBAVERZIÓ · Teljes játék": "DEMO · Get the full game",
 "Diagnosztika": "Diagnostics",
+"Az eredmény bekerül a főmenü jelentésébe.": "The result is added to the report on the main menu.",
 "Teszt és hibajelentés": "Testing and bug report",
 "Írd le, mi történt, vagy mi a véleményed": "Tell us what happened or what you think",
 "Küldés e-mailben": "Send by email",

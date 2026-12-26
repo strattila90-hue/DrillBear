@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"Грати далі тут",
 "DEMO · Get the full game":"ДЕМО · Повна гра",
 "Diagnostics":"Діагностика",
+"The result is added to the report on the main menu.":"Результат додається до звіту в головному меню.",
 "Testing and bug report":"Тест і звіт про помилку",
 "Tell us what happened or what you think":"Напиши, що сталося або що ти думаєш",
 "Send by email":"Надіслати поштою",

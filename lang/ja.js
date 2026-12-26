@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"ここで遊び続ける",
 "DEMO · Get the full game":"体験版 · 製品版を入手",
 "Diagnostics":"診断",
+"The result is added to the report on the main menu.":"結果はメインメニューの報告に追加されます。",
 "Testing and bug report":"テストと不具合報告",
 "Tell us what happened or what you think":"何が起きたか、または感想を書いてください",
 "Send by email":"メールで送る",

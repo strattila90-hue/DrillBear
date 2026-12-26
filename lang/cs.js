@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"Hrát dál tady",
 "DEMO · Get the full game":"DEMO · Plná hra",
 "Diagnostics":"Diagnostika",
+"The result is added to the report on the main menu.":"Výsledek se přidá do hlášení v hlavní nabídce.",
 "Testing and bug report":"Test a hlášení chyb",
 "Tell us what happened or what you think":"Napiš, co se stalo nebo co si myslíš",
 "Send by email":"Poslat e-mailem",

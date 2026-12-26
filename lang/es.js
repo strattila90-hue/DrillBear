@@ -2575,6 +2575,7 @@ W.I18N_PACK={
 "Keep playing here":"Seguir jugando aquí",
 "DEMO · Get the full game":"DEMO · Juego completo",
 "Diagnostics":"Diagnóstico",
+"The result is added to the report on the main menu.":"El resultado se añade al informe del menú principal.",
 "Testing and bug report":"Pruebas e informe de errores",
 "Tell us what happened or what you think":"Cuéntanos qué pasó o qué opinas",
 "Send by email":"Enviar por correo",

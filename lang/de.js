@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"Hier weiterspielen",
 "DEMO · Get the full game":"DEMO · Zum Vollspiel",
 "Diagnostics":"Diagnose",
+"The result is added to the report on the main menu.":"Das Ergebnis kommt in den Bericht im Hauptmenü.",
 "Testing and bug report":"Test und Fehlerbericht",
 "Tell us what happened or what you think":"Schreib, was passiert ist oder was du denkst",
 "Send by email":"Per E-Mail senden",

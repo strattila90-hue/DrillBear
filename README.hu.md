@@ -106,6 +106,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.75 – a mérések is a jelentésben
+
+- Ha lefuttatod a Diagnosztikát, az eredménye magától bekerül a jelentésbe és a levélbe.
+
 ## v7.74 – tesztelés és hibajelentés egy helyen
 
 - **Új üzenet-gomb a főmenüben:** leírhatod, mi történt vagy mi a véleményed, és a saját leveleződből elküldheted, vagy kimásolhatod. A jelentésbe az eszközöd típusa, a haladásod, a legutóbbi hibák és a napló vége is bekerül; előtte az egészet elolvashatod. A játék magától semmit nem küld.

@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"متابعة اللعب هنا",
 "DEMO · Get the full game":"نسخة تجريبية · اللعبة الكاملة",
 "Diagnostics":"التشخيص",
+"The result is added to the report on the main menu.":"تُضاف النتيجة إلى التقرير في القائمة الرئيسية.",
 "Testing and bug report":"الاختبار والإبلاغ عن خطأ",
 "Tell us what happened or what you think":"اكتب ما حدث أو رأيك في اللعبة",
 "Send by email":"إرسال بالبريد",

@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"继续在这里玩",
 "DEMO · Get the full game":"试玩版 · 获取完整版",
 "Diagnostics":"诊断",
+"The result is added to the report on the main menu.":"结果会加入主菜单的报告中。",
 "Testing and bug report":"测试与错误报告",
 "Tell us what happened or what you think":"写下发生了什么，或你的看法",
 "Send by email":"用邮件发送",

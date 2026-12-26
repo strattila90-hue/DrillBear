@@ -2560,6 +2560,7 @@ W.I18N_PACK={
 "Keep playing here":"यहीं खेलना जारी रखें",
 "DEMO · Get the full game":"डेमो · पूरा गेम पाएँ",
 "Diagnostics":"डायग्नोस्टिक्स",
+"The result is added to the report on the main menu.":"परिणाम मुख्य मेनू की रिपोर्ट में जुड़ जाता है।",
 "Testing and bug report":"टेस्ट और बग रिपोर्ट",
 "Tell us what happened or what you think":"लिखें कि क्या हुआ या आपकी क्या राय है",
 "Send by email":"ईमेल से भेजें",

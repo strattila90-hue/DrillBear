@@ -18,7 +18,7 @@ const TESZT={
 <p class="tsN">${L('A levelet te küldöd el, a játék magától semmit nem küld.','You send the email yourself; the game sends nothing on its own.')}</p>
 <details class="m3ab" ontoggle="TESZT.peek(this)"><summary>${L('Mi van a jelentésben?','What is in the report?')}</summary><div><textarea class="tsR" readonly translate="no" dir="ltr" aria-label="${L('Mi van a jelentésben?','What is in the report?')}"></textarea></div></details>
 <details class="m3ab"><summary>${L('Részletes mérés','Detailed measurements')}</summary><div class="tsD">${btn('DIAG.show()',L('Diagnosztika','Diagnostics'))}${btn('DLOG.show()',L('Napló','Log'))}${W.FXG?FXG.setHTML():''}${sw('fpsb',L('FPS-kijelző','FPS display'))}${sw('dbg',L('Hibakereső mód','Debug mode'))}</div></details>`},
- report(){const d=g(()=>DIAG.dev(),{}),en=L(false,true),s=g(()=>ST.ss(),{}),u=S.u||{},n=W.navigator||{};
+ report(){const d=g(()=>DIAG.dev(),{}),en=L(false,true),s=g(()=>ST.ss(),{}),u=S.u||{},n=W.navigator||{},q=g(()=>D.DIAG_KEYS.filter(k=>DIAG.res[k]),[]);
   return C.report({head:'DrillBear™ '+ver()+' – '+L('jelentés','report'),msg:C.clean(TESZT.msg,D.MSG_MAX),rows:[
    [L('Eszköz','Device'),[d.model,d.os,d.br].filter(x=>x&&x!=='?').join(' · ')],
    [L('Változat','Edition'),W.DESKTOP?'Windows':W.NAT&&NAT.app?'app':'web'],
@@ -31,9 +31,10 @@ const TESZT={
    [L('Fejlesztések','Upgrades'),Object.keys(u).map(k=>k+(+u[k]||0)).join(' ')],
    ['FPS',(W.PF?PF.fps():'?')+' · '+(n.onLine===false?'offline':'online')]],
    errH:L('Hibák','Errors')+':',errs:g(()=>ERRLOG.list().slice(-D.ERR_LINES),[]),
+   diagH:L('Mérések','Measurements')+':',diag:q.map(k=>DIAG.mline(k,DIAG.res[k])),diagT:q.length?g(()=>DIAG.text(DIAG.report()),''):'',
    logH:L('Napló vége','End of log')+':',log:g(()=>C.tail(DLOG.text(en),D.LOG_LINES),'')})},
- mail(){const w=/Windows/.test(W.navigator&&navigator.userAgent||'');
-  return'mailto:'+ABOUTDATA.MAIL+'?subject='+encodeURIComponent('DrillBear '+ver()+' – '+L('jelentés','report'))+'&body='+encodeURIComponent(C.cut(TESZT.report(),w?D.MAIL_ENC.win:D.MAIL_ENC.other))},
+ mail(){const a=W.navigator&&navigator.userAgent||'',M=D.MAIL_ENC;
+  return'mailto:'+ABOUTDATA.MAIL+'?subject='+encodeURIComponent('DrillBear '+ver()+' – '+L('jelentés','report'))+'&body='+encodeURIComponent(C.cut(TESZT.report(),/Windows/.test(a)?M.win:/Android|iPhone|iPad|iPod/.test(a)?M.phone:M.desk))},
  peek(e){if(!e||!e.open)return;const p=e.querySelector('textarea');if(p)p.value=TESZT.report()},
  copy(b){const t=TESZT.report(),end=ok=>{if(b)b.textContent=ok?L('Másolva','Copied'):L('Nem másolható','Cannot copy')};
   // tartalék út: régi WebView-ban nincs vágólap-felület

@@ -190,7 +190,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
     const gb=q.gpub;if(gb&&gb.el&&W.GPUB){let a=-1,b=-1;const E=gb.el;for(let k=0;k<E.length;k++){if(E[k].bad)continue;const g=E[k].gain;if(a<0||g>E[a].gain){b=a;a=k}else if(b<0||g>E[b].gain)b=k}
      o.lines.push(L('Alap','Baseline',lang)+': '+gb.base+' ms'+(a>=0?' · '+L('legnagyobb','largest',lang)+': '+W.GPUB.name(E[a].e,lang)+' '+E[a].gain+' ms':'')+(b>=0?', '+W.GPUB.name(E[b].e,lang)+' '+E[b].gain+' ms':''))}
     if(pf&&pf.other)o.lines.push(L('Egyéb játék','Other play',lang)+': '+pf.other.fps+' fps · JS '+pf.other.jsMs+' ms + '+L('GPU / várakozás','GPU / wait',lang)+' '+pf.other.waitMs+' ms')}
-   o.lines.push(L('Másold ki a teljes jelentést, és küldd el.','Copy the full report and send it.',lang));o.short=o.head;return o}
+   o.lines.push(L('Az eredmény bekerül a főmenü jelentésébe.','The result is added to the report on the main menu.',lang));o.short=o.head;return o}
   let s;if(M.ph===1)s=L('mérés','measuring',lang)+' '+Math.min(Math.round(M.dur/1e3),Math.round((t-M.t0)/1e3))+'/'+Math.round(M.dur/1e3)+' s';
   else if(M.mode==='depot')s=M.vs>0?L('a depó nyitva – a mérés indul ','depot open – measurement starts in ',lang)+Math.max(0,Math.ceil((C.DEP_SETTLE_MS-(t-M.vs))/1e3))+' s':L('nyisd meg a depót','open the depot',lang);
   else if(M.mode==='reopen')s=M.rel?L('most nyisd meg újra a depót','now reopen the depot',lang):M.cl>0?L('várj a felszabadításra: ','waiting for the release: ',lang)+Math.max(0,Math.ceil((DIAG.relMs()+C.REL_SLACK_MS-(t-M.cl))/1e3))+' s':L('zárd be a depót, és várj 60+ mp-et','close the depot and wait 60+ s',lang);

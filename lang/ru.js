@@ -2575,6 +2575,7 @@ W.I18N_PACK={
 "Keep playing here":"Играть дальше здесь",
 "DEMO · Get the full game":"ДЕМО · Полная игра",
 "Diagnostics":"Диагностика",
+"The result is added to the report on the main menu.":"Результат добавится в отчёт в главном меню.",
 "Testing and bug report":"Тест и отчёт об ошибке",
 "Tell us what happened or what you think":"Напиши, что произошло или что ты думаешь",
 "Send by email":"Отправить по почте",
