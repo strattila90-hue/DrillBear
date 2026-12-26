@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"वर्न: स्ट्रॉम्बोली से बाहर",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"एक विस्फोट के बाद सागर बेड़े को बहा ले जाता है, फिर एक उद्गार उन्हें इटली के स्ट्रॉम्बोली ज्वालामुखी से बाहर फेंक देता है। “जब तक दिल धड़कता है, मज़बूत इरादे वाले इंसान को निराश नहीं होना चाहिए।” स्ट्रॉम्बोली असली है और हज़ार साल से भी ज़्यादा समय से लगभग लगातार सक्रिय है।",
 "Verne: Where the book never went":"वर्न: जहाँ किताब नहीं पहुँची",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"प्रोफ़ेसर लिडेनब्रॉक पृथ्वी के केंद्र तक कभी नहीं पहुँचे: उनकी आख़िरी दर्ज गहराई लगभग 140 किमी थी। तुम तो आख़िरी किलोमीटर पर हो।"
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"प्रोफ़ेसर लिडेनब्रॉक पृथ्वी के केंद्र तक कभी नहीं पहुँचे: उनकी आख़िरी दर्ज गहराई लगभग 140 किमी थी। तुम तो आख़िरी किलोमीटर पर हो।",
+"Saknussemm's cave":"साकनुसेम की गुफा",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"ग्रेनाइट की पटिया पर घिसे हुए अक्षर: A. S. सामने रेत में वही ज़ंग लगा स्पेनी खंजर है, जिससे आर्ने साकनुसेम ने 16वीं सदी में ये अक्षर खोदे थे। वर्न के उपन्यास में यह निशान नीचे जाने का रास्ता दिखाता है।",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} दीवार पर पुरानी नक्काशी: “A. S.” तुमसे पहले कोई यहाँ आया था। सुराग बाईं ओर ले जाता है: लगभग {0} मी, {1} किमी की गहराई पर।",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} दीवार पर पुरानी नक्काशी: “A. S.” तुमसे पहले कोई यहाँ आया था। सुराग दाईं ओर ले जाता है: लगभग {0} मी, {1} किमी की गहराई पर।"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"凡尔纳：从斯特龙博利出去",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"一次爆破之后，海水卷走了木筏，随后一次喷发把他们从意大利的斯特龙博利火山抛了出来。“只要心还在跳动，意志坚强的人就不该绝望。”斯特龙博利是真实的火山，一千多年来几乎从未停止活动。",
 "Verne: Where the book never went":"凡尔纳：书没有到达的地方",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"李登布洛克教授从未到达地心：他最后记录的深度约为 140 公里。而你已经在最后一公里了。"
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"李登布洛克教授从未到达地心：他最后记录的深度约为 140 公里。而你已经在最后一公里了。",
+"Saknussemm's cave":"萨克努塞姆的洞穴",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"花岗岩板上有磨损的字母：A. S.。前面的沙地里插着一把生锈的西班牙匕首，16 世纪的阿恩·萨克努塞姆就是用它刻下了这两个字母。在凡尔纳的小说里，这个记号指明了向下的路。",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} 岩壁上有古老的刻痕：“A. S.”。有人在你之前来过这里。线索通向左边：约 {0} 米，深度 {1} 公里。",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} 岩壁上有古老的刻痕：“A. S.”。有人在你之前来过这里。线索通向右边：约 {0} 米，深度 {1} 公里。"
 };
 })(typeof window!=='undefined'?window:globalThis);

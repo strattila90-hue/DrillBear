@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"فيرن: الخروج عبر سترومبولي",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"بعد تفجير يجرف البحر الطوف، ثم يقذفهم ثوران من بركان سترومبولي في إيطاليا. «ما دام القلب ينبض، فلا ينبغي لصاحب الإرادة القوية أن ييأس.» سترومبولي بركان حقيقي، وهو نشط دون انقطاع تقريبًا منذ أكثر من ألف عام.",
 "Verne: Where the book never went":"فيرن: حيث لم يصل الكتاب",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"لم يبلغ الأستاذ ليدنبروك مركز الأرض قط: كان آخر عمق سجّله نحو 140 كم. أما أنت فقد بلغت الكيلومتر الأخير."
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"لم يبلغ الأستاذ ليدنبروك مركز الأرض قط: كان آخر عمق سجّله نحو 140 كم. أما أنت فقد بلغت الكيلومتر الأخير.",
+"Saknussemm's cave":"كهف ساكنوسم",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"حرفان باهتان على لوح الغرانيت: A. S. وأمامهما في الرمل الخنجر الإسباني الصدئ الذي نقش به أرنه ساكنوسم الحرفين في القرن السادس عشر. في رواية فيرن تدل هذه العلامة على الطريق إلى الأسفل.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} نقش قديم على الجدار: «A. S.» كان أحدهم هنا قبلك. يقود الأثر إلى اليسار: نحو {0} م، على عمق {1} كم.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} نقش قديم على الجدار: «A. S.» كان أحدهم هنا قبلك. يقود الأثر إلى اليمين: نحو {0} م، على عمق {1} كم."
 };
 })(typeof window!=='undefined'?window:globalThis);

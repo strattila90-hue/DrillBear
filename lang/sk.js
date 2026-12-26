@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"Verne: Východ cez Stromboli",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"Po odstrele strhne more plť so sebou a potom ich erupcia vyvrhne zo sopky Stromboli v Taliansku. „Kým srdce bije, človek s pevnou vôľou nesmie zúfať.“ Stromboli je skutočná sopka a vyše tisíc rokov je činná takmer nepretržite.",
 "Verne: Where the book never went":"Verne: Kam sa kniha nedostala",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Profesor Lidenbrock sa do stredu Zeme nikdy nedostal: jeho posledná zapísaná hĺbka bola asi 140 km. Ty si už na poslednom kilometri."
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Profesor Lidenbrock sa do stredu Zeme nikdy nedostal: jeho posledná zapísaná hĺbka bola asi 140 km. Ty si už na poslednom kilometri.",
+"Saknussemm's cave":"Saknussemmova jaskyňa",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"Ošúchaný monogram na žulovej doske: A. S. Pred ním je v piesku hrdzavá španielska dýka, ktorou Arne Saknussemm v 16. storočí vyryl písmená. Vo Verneovom románe táto značka ukazuje cestu nadol.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} Stará rytina na stene: „A. S.“ Niekto tu bol pred tebou. Stopa vedie doľava: asi {0} m, v hĺbke {1} km.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} Stará rytina na stene: „A. S.“ Niekto tu bol pred tebou. Stopa vedie doprava: asi {0} m, v hĺbke {1} km."
 };
 })(typeof window!=='undefined'?window:globalThis);

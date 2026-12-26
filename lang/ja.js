@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"ヴェルヌ：ストロンボリからの脱出",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"爆破のあと海がいかだをのみ込み、やがて噴火が一行をイタリアのストロンボリ火山から放り出します。「心臓が動いているかぎり、意志の強い人は絶望してはならない。」ストロンボリは実在し、千年以上ほとんど休まず活動しています。",
 "Verne: Where the book never went":"ヴェルヌ：本がたどり着けなかった場所",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"リーデンブロック教授は地球の中心に着けませんでした。最後に記録された深さは約 140 km です。あなたはもう最後の 1 km にいます。"
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"リーデンブロック教授は地球の中心に着けませんでした。最後に記録された深さは約 140 km です。あなたはもう最後の 1 km にいます。",
+"Saknussemm's cave":"サクヌッセンムの洞窟",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"花こう岩の板に、すり減った頭文字「A. S.」。その前の砂には、16 世紀にアルネ・サクヌッセンムが文字を刻んだ、さびたスペインの短剣があります。ヴェルヌの小説では、この印が下への道を示します。",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} 壁に古い刻み文字：「A. S.」。あなたより前に誰かがここに来ました。手がかりは左へ続きます：約 {0} m、深さ {1} km。",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} 壁に古い刻み文字：「A. S.」。あなたより前に誰かがここに来ました。手がかりは右へ続きます：約 {0} m、深さ {1} km。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -13,7 +13,7 @@ const D=W.GWDATA;
 const hx=h=>parseInt(String(h).slice(1),16)||0;
 const dark=(c,k)=>(Math.round((c>>16&255)*k)<<16)|(Math.round((c>>8&255)*k)<<8)|Math.round((c&255)*k);
 const md=(a,m)=>m>0?((a%m)+m)%m:0;
-const CT=['art','fun','lake','cry','ali','hell','nuk','wrk'];
+const CT=['art','fun','lake','cry','ali','hell','nuk','wrk','sak'];
 const GW={
  on:false,cav:false,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
  pf:1,wa:1,wd:1,/* v7.14: alacsony minőségű látványprofil: mintalépték, falerősség, falsötétítés */

@@ -2613,6 +2613,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"Верн: Выход через Стромболи",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"После взрыва море увлекает плот, а затем извержение выбрасывает их из вулкана Стромболи в Италии. «Пока бьётся сердце, человек с сильной волей не должен отчаиваться». Стромболи существует на самом деле и уже больше тысячи лет действует почти непрерывно.",
 "Verne: Where the book never went":"Верн: Куда книга не добралась",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Профессор Лиденброк так и не достиг центра Земли: его последняя записанная глубина — около 140 км. А ты уже на последнем километре."
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Профессор Лиденброк так и не достиг центра Земли: его последняя записанная глубина — около 140 км. А ты уже на последнем километре.",
+"Saknussemm's cave":"Пещера Сакнуссема",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"Стёртая монограмма на гранитной плите: A. S. Перед ней в песке — ржавый испанский кинжал, которым Арне Сакнуссем в XVI веке вырезал буквы. В романе Верна этот знак указывает путь вниз.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} Старая надпись на стене: «A. S.» Кто-то был здесь до тебя. След ведёт налево: около {0} м, на глубине {1} км.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} Старая надпись на стене: «A. S.» Кто-то был здесь до тебя. След ведёт направо: около {0} м, на глубине {1} км."
 };
 })(typeof window!=='undefined'?window:globalThis);

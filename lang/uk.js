@@ -2598,6 +2598,10 @@ W.I18N_PACK={
 "Verne: Way out through Stromboli":"Верн: Вихід через Стромболі",
 "After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"Після вибуху море затягує пліт, а потім виверження викидає їх з вулкана Стромболі в Італії. «Поки б'ється серце, людина із сильною волею не повинна впадати у відчай». Стромболі справжній і вже понад тисячу років діє майже безперервно.",
 "Verne: Where the book never went":"Верн: Куди книга не дісталася",
-"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Професор Ліденброк так і не досяг центру Землі: його остання записана глибина — близько 140 км. А ти вже на останньому кілометрі."
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Професор Ліденброк так і не досяг центру Землі: його остання записана глибина — близько 140 км. А ти вже на останньому кілометрі.",
+"Saknussemm's cave":"Печера Сакнуссема",
+"A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"Стертий вензель на гранітній плиті: A. S. Перед ним у піску — іржавий іспанський кинджал, яким Арне Сакнуссем у XVI столітті вирізьбив літери. У романі Верна цей знак показує шлях униз.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} Давній напис на стіні: «A. S.» Хтось був тут до тебе. Слід веде ліворуч: близько {0} м, на глибині {1} км.",
+"{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} Давній напис на стіні: «A. S.» Хтось був тут до тебе. Слід веде праворуч: близько {0} м, на глибині {1} км."
 };
 })(typeof window!=='undefined'?window:globalThis);
