@@ -2582,6 +2582,22 @@ W.I18N_PACK={
 "The fuel lasts for this many metres of drilling":"Na toľko metrov vŕtania vystačí palivo",
 "Email sent":"E-mail odoslaný",
 "Thank you for your feedback!":"Ďakujeme za spätnú väzbu!",
-"Not sent? Send again":"Neodoslal sa? Poslať znova"
+"Not sent? Send again":"Neodoslal sa? Poslať znova",
+"Verne: The road begins in the crater":"Verne: Cesta sa začína v kráteri",
+"\"Descend into the crater of Sneffels, bold traveler, and you will reach the center of the Earth. I have done it.\" Arne Saknussemm's secret message sends Professor Lidenbrock, Axel and Hans on their way. About 900 m down they reach the bottom of the chimney. Snæfellsjökull is a real, ice-capped volcano in Iceland.":"„Zostúp do krátera Sneffelsu, smelý cestovateľ, a dostaneš sa do stredu Zeme. Ja som to dokázal.“ Tajný odkaz Arneho Saknussemma vyšle na cestu profesora Lidenbrocka, Axela a Hansa. V hĺbke asi 900 m dosiahnu dno komína. Snæfellsjökull je skutočná sopka na Islande pokrytá ľadom.",
+"Verne: The riddle of the thermometer":"Verne: Záhada teplomera",
+"By Axel's calculation it should be 81 °C here, yet the thermometer shows only 15 °C. In reality the crust warms by 25–30 °C per kilometer on average, so about 100 °C is typical at this depth.":"Podľa Axelových výpočtov by tu malo byť 81 °C, teplomer však ukazuje iba 15 °C. V skutočnosti sa kôra na každý kilometer oteplí priemerne o 25–30 °C, takže v tejto hĺbke býva asi 100 °C.",
+"Verne: The Hans stream":"Verne: Hansov potok",
+"The water runs out. Hans presses his ear to the granite wall, hears a stream and cuts a way to it with his pickaxe. The water that bursts out is scalding, but it saves them and shows the way down. The Kola borehole also found water in deep rock fractures.":"Voda sa minula. Hans priloží ucho k žulovej stene, začuje potok a čakanom mu presekne cestu. Voda, ktorá vytryskne, je horúca, no zachráni ich a ukáže im cestu nadol. Aj vrt Kola našiel vodu v hlbokých puklinách hornín.",
+"Verne: Five and a half years to the center":"Verne: Päť a pol roka do stredu",
+"64 km: one hundredth of the Earth's radius. Axel works out that at this pace the journey would take five and a half years. Scholars say it should be 1,500 °C here; the thermometer in the novel shows 28 °C. In reality it is already several hundred degrees here.":"64 km: stotina polomeru Zeme. Axel vypočíta, že týmto tempom by cesta trvala päť a pol roka. Podľa učencov by tu malo byť 1500 °C, teplomer v románe ukazuje 28 °C. V skutočnosti je tu už niekoľko sto stupňov.",
+"Verne: Whispers in the stone":"Verne: Šepot v kameni",
+"Axel gets lost and even his lamp goes out. Yet along the wall he hears the professor's voice. Sound takes 40 seconds there and back, so about 7.2 km separate them. Curved walls really do carry sound far: one example is the Whispering Gallery of St Paul's Cathedral in London.":"Axel zablúdi a zhasne mu aj lampa. Pri stene však začuje profesorov hlas. Zvuk ide tam a späť 40 sekúnd, delí ich teda asi 7,2 km. Zaoblené steny naozaj vedú zvuk ďaleko: príkladom je Šepkajúca galéria v londýnskej Katedrále svätého Pavla.",
+"Verne: The Lidenbrock Sea":"Verne: Lidenbrockovo more",
+"An underground ocean, giant mushrooms and a battle of two ancient sea reptiles. \"Science is made of errors, but they are good ones to make, for little by little they lead to the truth.\" No such sea exists, but some minerals of the mantle really do hold water in their crystals.":"Podzemný oceán, obrie huby a súboj dvoch pravekých morských plazov. „Veda sa skladá z omylov, no je dobré ich robiť, lebo pomaly vedú k pravde.“ Také more neexistuje, no niektoré minerály plášťa naozaj viažu vodu vo svojich kryštáloch.",
+"Verne: Way out through Stromboli":"Verne: Východ cez Stromboli",
+"After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"Po odstrele strhne more plť so sebou a potom ich erupcia vyvrhne zo sopky Stromboli v Taliansku. „Kým srdce bije, človek s pevnou vôľou nesmie zúfať.“ Stromboli je skutočná sopka a vyše tisíc rokov je činná takmer nepretržite.",
+"Verne: Where the book never went":"Verne: Kam sa kniha nedostala",
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"Profesor Lidenbrock sa do stredu Zeme nikdy nedostal: jeho posledná zapísaná hĺbka bola asi 140 km. Ty si už na poslednom kilometri."
 };
 })(typeof window!=='undefined'?window:globalThis);

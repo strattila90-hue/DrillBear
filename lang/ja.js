@@ -2582,6 +2582,22 @@ W.I18N_PACK={
 "The fuel lasts for this many metres of drilling":"この燃料で掘れる距離（メートル）",
 "Email sent":"メールを送信しました",
 "Thank you for your feedback!":"ご意見ありがとうございます！",
-"Not sent? Send again":"送信されていない？もう一度送る"
+"Not sent? Send again":"送信されていない？もう一度送る",
+"Verne: The road begins in the crater":"ヴェルヌ：旅は火口から始まる",
+"\"Descend into the crater of Sneffels, bold traveler, and you will reach the center of the Earth. I have done it.\" Arne Saknussemm's secret message sends Professor Lidenbrock, Axel and Hans on their way. About 900 m down they reach the bottom of the chimney. Snæfellsjökull is a real, ice-capped volcano in Iceland.":"「スネッフェルスの火口へ降りよ、大胆な旅人よ。そうすれば地球の中心に着く。私はやり遂げた。」アルネ・サクヌッセンムの秘密の伝言が、リーデンブロック教授、アクセル、ハンスを旅立たせます。深さ約 900 m で火道の底に着きます。スナイフェルスヨークトルは、氷に覆われたアイスランドの実在の火山です。",
+"Verne: The riddle of the thermometer":"ヴェルヌ：温度計の謎",
+"By Axel's calculation it should be 81 °C here, yet the thermometer shows only 15 °C. In reality the crust warms by 25–30 °C per kilometer on average, so about 100 °C is typical at this depth.":"アクセルの計算ではここは 81 °C のはずですが、温度計は 15 °C しか示しません。実際の地殻は 1 km ごとに平均 25–30 °C 熱くなるので、この深さでは約 100 °C が普通です。",
+"Verne: The Hans stream":"ヴェルヌ：ハンスの小川",
+"The water runs out. Hans presses his ear to the granite wall, hears a stream and cuts a way to it with his pickaxe. The water that bursts out is scalding, but it saves them and shows the way down. The Kola borehole also found water in deep rock fractures.":"水が尽きます。ハンスは花こう岩の壁に耳を当てて水の音を聞き、つるはしで道を開きます。噴き出した水は熱いものの、一行を救い、下への道を示します。コラの掘削でも、深い岩の割れ目から水が見つかりました。",
+"Verne: Five and a half years to the center":"ヴェルヌ：中心まで五年半",
+"64 km: one hundredth of the Earth's radius. Axel works out that at this pace the journey would take five and a half years. Scholars say it should be 1,500 °C here; the thermometer in the novel shows 28 °C. In reality it is already several hundred degrees here.":"64 km は地球の半径の百分の一。アクセルの計算では、この速さだと旅は五年半かかります。学者によればここは 1500 °C のはずですが、小説の温度計は 28 °C です。実際には、ここはすでに数百度あります。",
+"Verne: Whispers in the stone":"ヴェルヌ：石のささやき",
+"Axel gets lost and even his lamp goes out. Yet along the wall he hears the professor's voice. Sound takes 40 seconds there and back, so about 7.2 km separate them. Curved walls really do carry sound far: one example is the Whispering Gallery of St Paul's Cathedral in London.":"アクセルは道に迷い、ランプも消えます。それでも壁づたいに教授の声が聞こえます。音の往復は 40 秒、つまり約 7.2 km 離れています。曲がった壁は本当に音を遠くまで運びます。ロンドンのセント・ポール大聖堂の「ささやきの回廊」がその例です。",
+"Verne: The Lidenbrock Sea":"ヴェルヌ：リーデンブロック海",
+"An underground ocean, giant mushrooms and a battle of two ancient sea reptiles. \"Science is made of errors, but they are good ones to make, for little by little they lead to the truth.\" No such sea exists, but some minerals of the mantle really do hold water in their crystals.":"地下の海、巨大なキノコ、そして太古の海生爬虫類二頭の戦い。「科学は誤りからできている。だが誤りを犯すのはよいことだ。少しずつ真実へ導いてくれるのだから。」こんな海は存在しませんが、マントルの鉱物には、結晶の中に本当に水を蓄えるものがあります。",
+"Verne: Way out through Stromboli":"ヴェルヌ：ストロンボリからの脱出",
+"After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"爆破のあと海がいかだをのみ込み、やがて噴火が一行をイタリアのストロンボリ火山から放り出します。「心臓が動いているかぎり、意志の強い人は絶望してはならない。」ストロンボリは実在し、千年以上ほとんど休まず活動しています。",
+"Verne: Where the book never went":"ヴェルヌ：本がたどり着けなかった場所",
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"リーデンブロック教授は地球の中心に着けませんでした。最後に記録された深さは約 140 km です。あなたはもう最後の 1 km にいます。"
 };
 })(typeof window!=='undefined'?window:globalThis);

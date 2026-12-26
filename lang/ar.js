@@ -2582,6 +2582,22 @@ W.I18N_PACK={
 "The fuel lasts for this many metres of drilling":"عدد أمتار الحفر التي يكفيها الوقود",
 "Email sent":"تم إرسال البريد",
 "Thank you for your feedback!":"شكرًا على ملاحظاتك!",
-"Not sent? Send again":"لم يُرسل؟ أرسل مرة أخرى"
+"Not sent? Send again":"لم يُرسل؟ أرسل مرة أخرى",
+"Verne: The road begins in the crater":"فيرن: الطريق يبدأ من الفوهة",
+"\"Descend into the crater of Sneffels, bold traveler, and you will reach the center of the Earth. I have done it.\" Arne Saknussemm's secret message sends Professor Lidenbrock, Axel and Hans on their way. About 900 m down they reach the bottom of the chimney. Snæfellsjökull is a real, ice-capped volcano in Iceland.":"«انزل في فوهة سنيفلز أيها المسافر الجريء، وستصل إلى مركز الأرض. لقد فعلتها أنا.» رسالة أرنه ساكنوسم السرية تدفع الأستاذ ليدنبروك وأكسل وهانس إلى الرحلة. على عمق نحو 900 م يبلغون قاع المدخنة. سنايفلسيوكل بركان حقيقي مغطى بالجليد في آيسلندا.",
+"Verne: The riddle of the thermometer":"فيرن: لغز مقياس الحرارة",
+"By Axel's calculation it should be 81 °C here, yet the thermometer shows only 15 °C. In reality the crust warms by 25–30 °C per kilometer on average, so about 100 °C is typical at this depth.":"بحسب حسابات أكسل يجب أن تكون الحرارة هنا 81 °C، لكن المقياس لا يظهر سوى 15 °C. في الواقع ترتفع حرارة القشرة بمعدل 25–30 °C لكل كيلومتر، لذا فالمعتاد على هذا العمق نحو 100 °C.",
+"Verne: The Hans stream":"فيرن: جدول هانس",
+"The water runs out. Hans presses his ear to the granite wall, hears a stream and cuts a way to it with his pickaxe. The water that bursts out is scalding, but it saves them and shows the way down. The Kola borehole also found water in deep rock fractures.":"نفد الماء. يضع هانس أذنه على جدار الغرانيت فيسمع جدولًا، ويشق إليه طريقًا بالمعول. الماء المندفع ساخن، لكنه ينقذهم ويدلهم على الطريق إلى الأسفل. وقد عثر بئر كولا أيضًا على ماء في شقوق الصخور العميقة.",
+"Verne: Five and a half years to the center":"فيرن: خمس سنوات ونصف إلى المركز",
+"64 km: one hundredth of the Earth's radius. Axel works out that at this pace the journey would take five and a half years. Scholars say it should be 1,500 °C here; the thermometer in the novel shows 28 °C. In reality it is already several hundred degrees here.":"64 كم: جزء من مئة من نصف قطر الأرض. يحسب أكسل أن الرحلة بهذه السرعة ستستغرق خمس سنوات ونصفًا. يقول العلماء إن الحرارة هنا يجب أن تكون 1500 °C، أما المقياس في الرواية فيظهر 28 °C. في الواقع تبلغ الحرارة هنا عدة مئات من الدرجات.",
+"Verne: Whispers in the stone":"فيرن: همس في الصخر",
+"Axel gets lost and even his lamp goes out. Yet along the wall he hears the professor's voice. Sound takes 40 seconds there and back, so about 7.2 km separate them. Curved walls really do carry sound far: one example is the Whispering Gallery of St Paul's Cathedral in London.":"يضل أكسل طريقه وينطفئ مصباحه أيضًا. ومع ذلك يسمع صوت الأستاذ عبر الجدار. يستغرق الصوت 40 ثانية ذهابًا وإيابًا، أي إن نحو 7.2 كم تفصل بينهم. الجدران المقوسة تنقل الصوت بعيدًا حقًا، ومثالها رواق الهمس في كاتدرائية القديس بولس في لندن.",
+"Verne: The Lidenbrock Sea":"فيرن: بحر ليدنبروك",
+"An underground ocean, giant mushrooms and a battle of two ancient sea reptiles. \"Science is made of errors, but they are good ones to make, for little by little they lead to the truth.\" No such sea exists, but some minerals of the mantle really do hold water in their crystals.":"محيط تحت الأرض وفطر عملاق ومعركة بين زاحفين بحريين من عصور ما قبل التاريخ. «العلم مكوّن من أخطاء، لكن من المفيد ارتكابها لأنها تقود شيئًا فشيئًا إلى الحقيقة.» لا وجود لبحر كهذا، لكن بعض معادن الوشاح تحتجز الماء فعلًا في بلوراتها.",
+"Verne: Way out through Stromboli":"فيرن: الخروج عبر سترومبولي",
+"After a blast the sea sweeps the raft away, then an eruption throws them out of the Stromboli volcano in Italy. \"As long as the heart beats, a person of strong will must not despair.\" Stromboli is real and has been active almost without a break for more than a thousand years.":"بعد تفجير يجرف البحر الطوف، ثم يقذفهم ثوران من بركان سترومبولي في إيطاليا. «ما دام القلب ينبض، فلا ينبغي لصاحب الإرادة القوية أن ييأس.» سترومبولي بركان حقيقي، وهو نشط دون انقطاع تقريبًا منذ أكثر من ألف عام.",
+"Verne: Where the book never went":"فيرن: حيث لم يصل الكتاب",
+"Professor Lidenbrock never reached the center of the Earth: his last recorded depth was about 140 km. You are already on the last kilometer.":"لم يبلغ الأستاذ ليدنبروك مركز الأرض قط: كان آخر عمق سجّله نحو 140 كم. أما أنت فقد بلغت الكيلومتر الأخير."
 };
 })(typeof window!=='undefined'?window:globalThis);
