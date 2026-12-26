@@ -3,7 +3,9 @@
 Állapot: **jóváhagyásra vár**. Kód, adatbázis még nincs.
 
 ## Cél
-1. A szétszórt tesztfunkciók egyetlen ablakba kerülnek: **Menü → „Teszt és hibajelentés”**.
+1. A szétszórt tesztfunkciók egyetlen ablakba kerülnek („Teszt és hibajelentés”). A gombja nem a Beállításokban van (tulajdonosi kérés), hanem szem előtt:
+   - **Főmenü:** kerek üzenet-jel a felső sorban, a pénz és a nyelvválasztó között, mindenkinél.
+   - **Fúrás nézet:** TESZT gomb a kép bal alsó sarkában, a műszerfal fölött, csak a tesztkóddal játszóknál.
 2. A meghívott tesztelők játékadatai maguktól eljutnak a tulajdonoshoz, aki egy jelszavas oldalon látja őket.
 3. Aki nem tesztelő, annál a játék továbbra sem küld semmit.
 
@@ -17,8 +19,9 @@
 | Hibakereső mód (FPS) | `js/perf.js` | **Részletes mérés** |
 | Effekt-őr visszaállítása | `js/fxguard.js` | **Részletes mérés** |
 
+- Az FPS-kijelző most ugyanott van, mint a Fúrás nézet TESZT gombja: bekapcsolva a gomb fölé kerül.
 - Egy gomb, egy jelentés: verzió, telefon, nyelv, haladás, hibák, napló vége, a játékos üzenete. Másolható vagy megosztható.
-- A Beállításokban egyetlen sor marad. A mérőmodulok működése nem változik, semmi nem vész el, csak a gombjaik költöznek.
+- A Beállításokból a tesztgombok teljesen kikerülnek. A mérőmodulok működése nem változik, semmi nem vész el, csak a gombjaik költöznek.
 - A Sandbox marad a helyén: az játékmód, nem tesztfunkció.
 
 ## B) Tesztelői adatok
