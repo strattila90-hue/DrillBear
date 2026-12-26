@@ -30,14 +30,12 @@ You have 375 real days to reach the core. After that, a daily penalty eats into 
 |---|---|---|
 | Depth | down to 4,000 m | all the way to the core, and out the other side |
 | Sandbox mode | no | yes |
-| Platforms | browser | Windows, Android |
+| Platforms | browser | Android |
 | Internet | needed to load | not needed |
 
 You pay once. There are no ads, no in-game purchases and no account.
 
 ## Installing
-
-**Windows (10 or newer):** download the zip, extract all of it, run `DrillBear.exe`. The app is not code-signed, so Windows may show a warning on first launch. If it does, choose "More info", then "Run anyway". Press F11 for full screen.
 
 **Android (7 or newer):** open this page on your phone, download the `.apk` and open it. Android will ask you to allow installing from your browser.
 

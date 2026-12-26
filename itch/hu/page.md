@@ -30,14 +30,12 @@ Fúrsz, figyeled a hőt és a kopást, és időben visszafordulsz. Hazahozod a r
 |---|---|---|
 | Mélység | 4 000 méterig | a magig, és ki a túloldalon |
 | Sandbox mód | nincs | van |
-| Hol fut | böngészőben | Windowson és Androidon |
+| Hol fut | böngészőben | Androidon |
 | Internet | a betöltéshez kell | nem kell |
 
 Egyszer fizetsz. Nincs reklám, játékon belüli vásárlás és fiók.
 
 ## Telepítés
-
-**Windows (10 vagy újabb):** töltsd le a zipet, csomagold ki az egészet, és indítsd el a `DrillBear.exe` fájlt. A program nincs aláírva, ezért a Windows az első indításkor figyelmeztethet. Ilyenkor válaszd a „További információ”, majd a „Futtatás mindenképpen” gombot. Teljes képernyő: F11.
 
 **Android (7 vagy újabb):** nyisd meg ezt az oldalt a telefonodon, töltsd le az `.apk` fájlt, és nyisd meg. Az Android engedélyt kér a böngészőből való telepítéshez.
 

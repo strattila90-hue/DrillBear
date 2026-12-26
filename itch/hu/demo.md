@@ -9,7 +9,7 @@ Egy rozsdás gőzfúróval indulsz. Fúrsz, figyeled a hőt és a kopást, hazah
 
 Ez a próba a böngésződben fut, és 4 000 méternél ér véget, ahol a gránit kezdődik. Ez nagyjából egy óra játék vagy több. A határ fölött addig fúrsz, adsz el és fejlesztesz, ameddig csak akarsz.
 
-**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és egészen a magig visz, 6 371 km mélyre. Hálózat nélkül fut Windowson és Androidon. Exportáld a próba mentését, töltsd be ott, és folytasd.
+**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és egészen a magig visz, 6 371 km mélyre. Hálózat nélkül fut Androidon. Exportáld a próba mentését, töltsd be ott, és folytasd.
 
 **Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás.
 
