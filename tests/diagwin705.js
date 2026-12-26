@@ -15,7 +15,7 @@ t('mérés közben: fejléc a hátralévő idővel, élő fps / átlag / akadás
  D.cancel();eq(D.done,null,'a megszakítás nem hagy „kész” ablakot')});
 t('a mérés végén „kész”: összegzés (fps, átlag, p95, akadás, zuhanás / egyéb), a teljes jelentés másolható; a gyors mérés nem nyit ablakot',()=>{
  const {D,sb,run}=rig();D.wvis=()=>true;D.arm('play');let ts=run(0,16,200);ts=run(ts,16,4000);eq(D.M.on,false);ok(D.done&&D.done.mode==='play');
- const p=D.panel('hu');eq(p.done,true);ok(/^\{i:check\} \(c\) Tartós játék \(60 mp\) – kész$|^\{i:check\} \(c\) Tartós játék – kész$/.test(p.head),p.head);ok(/^62\.5 fps · átlag 16 ms · p95 16 ms · akadás: 0$/.test(p.lines[0]),p.lines[0]);ok(/Másold ki/.test(p.lines[p.lines.length-1]));
+ const p=D.panel('hu');eq(p.done,true);ok(/^\{i:check\} \(c\) Tartós játék \(60 mp\) – kész$|^\{i:check\} \(c\) Tartós játék – kész$/.test(p.head),p.head);ok(/^62\.5 fps · átlag 16 ms · p95 16 ms · akadás: 0$/.test(p.lines[0]),p.lines[0]);ok(/bekerül a főmenü jelentésébe/.test(p.lines[p.lines.length-1]));
  eq(D.panel('en').head.replace(/\(c\) Sustained play.*? – /,'X – '),'{i:check} X – done');
  const q=rig();q.D.arm('quick');q.run(0,16,1000);eq(q.D.M.on,false);eq(q.D.done,null,'gyors mérés: nincs mérőablak')});
 t('felület: elrejtés eszköz-szinten (du_diagmin), Megszakít / Másolás / Teljes jelentés / Bezár; a mérés indítása után a párbeszéd nem ugrik fel; tartalék másolás régi WebView-ban; nincs képkockánkénti munka',()=>{
