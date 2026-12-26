@@ -20,5 +20,5 @@ t('a visszaszámlálás lejárta ezt a robbanást indítja; más halálok a rég
 t('sekélyen (felszín a képen) és a legnagyobb mélységben is hibátlan',()=>{for(const d of[4,12,30,3000,6371e3]){const g=at(d);g.T.S.u.f=9;blow(g);eq(g.frames(700,30),[],String(d));ok(!g.sb.DMG.busy());eq(g.T.S.tb.length,1)}});
 t('fekete doboz: a hatóerő és a magnitúdó a jelentésben',()=>{const g=at(420);g.T.S.u.f=0;blow(g);const a=g.sb.BB.analyze(g.T.S.bb);ok(a.why.concat(a.how||[]).some(s=>/0,2|0\.2/.test(s)&&/magnit/i.test(s)),JSON.stringify(a))});
 t('a fizika nem foglal; a villanás „kevesebb mozgás” mellett tompított',()=>{ok(!/\bnew |\.map\(/.test(rd('core/physics/blast.js')));ok(/reduced\(\)/.test(rd('render/nukefx.js')))});
-t('verzió: VER 7.51; az új fájlok mindkét listában',()=>{const h=rd('index.html'),s=rd('sw.js');ok(/VER='7\.72'/.test(h));for(const f of['js/nuke.js','render/nukefx.js'])ok(h.includes('src="'+f+'"')&&s.includes("'"+f+"'"),f)});
+t('verzió: VER 7.51; az új fájlok mindkét listában',()=>{const h=rd('index.html'),s=rd('sw.js');ok(/VER='7\.73'/.test(h));for(const f of['js/nuke.js','render/nukefx.js'])ok(h.includes('src="'+f+'"')&&s.includes("'"+f+"'"),f)});
 };

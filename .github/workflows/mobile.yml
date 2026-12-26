@@ -1,7 +1,7 @@
 # Önálló (offline) Android APK és iOS IPA készítése a játékból – Capacitor.
 # Automatikusan lefut, ha a main ágon változik a játék (vagy kézzel: Actions → "Mobile build" → Run workflow).
 # Minden main-futás GitHub Release-t készít (v<VER>-b<sorszám>), benne:
-#   DrillBear-….apk, DrillBear-unsigned.ipa és web-b<sorszám>.zip – ez utóbbit tölti le az app a Frissítés gombra.
+#   DrillBear-….apk és web-b<sorszám>.zip (kézi indításnál DrillBear-unsigned.ipa is) – a web-csomagot tölti le az app a Frissítés gombra.
 name: Mobile build
 
 on:
@@ -23,9 +23,14 @@ env:
   DO_RELEASE: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
 
 jobs:
+  # hibás teszttel nem készül csomag és kiadás (.github/workflows/tests.yml)
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   # v6.04: gyors frissítés – a játékcsomag (web-bN.zip) Gradle nélkül, ~1 perc alatt kiadásba kerül; az app automatikusan
   # letölti és átvált rá. Az APK és az IPA később ugyanebbe a kiadásba kerül fel.
   web:
+    needs: tests
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.ver.outputs.tag }}
@@ -74,8 +79,8 @@ jobs:
 
             **Android:** töltsd le a `DrillBear-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
             Ha már fent van az app: magától frissül (pár percen belül, amikor a gép áll) – vagy a játékban a **Frissítés** gomb. A mentés megmarad.
-            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”; vagy a `DrillBear-unsigned.ipa` Sideloadly / AltStore segítségével.
-            (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni. Az APK és az IPA néhány perccel később érkezik.)
+            **iOS:** Safari → Megosztás → „Főképernyőhöz adás”.
+            (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni. Az APK néhány perccel később érkezik.)
 
   android:
     needs: web
@@ -154,6 +159,7 @@ jobs:
 
   # Google Play-változat (hu.medveapp.drillbear): önfrissítés nélkül. Nem kerül a nyilvános kiadásba, csak a futás mellékletei közé ("play").
   play:
+    needs: tests
     runs-on: ubuntu-latest
     env:
       PLAY_BUILD: '1'
@@ -197,7 +203,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: play, path: dist/* }
 
+  # Az iOS-csomag csak kézi indításra készül (Actions → "Mobile build" → Run workflow): a macOS-gép a legdrágább
   ios:
+    if: github.event_name == 'workflow_dispatch'
     needs: android
     runs-on: macos-latest
     steps:

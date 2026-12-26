@@ -1,0 +1,33 @@
+# A weboldal (drillbear.vercel.app) védelme: a Vercel az `elo` ágat teszi ki, ezt pedig csak ez a feladat lépteti előre,
+# zöld tesztsor után. Hibás teszttel az oldal a régi, működő változaton marad. Az `elo` ágra kézzel ne tegyél fel semmit.
+name: Web release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# sorban futnak; ha közben több változás is jött, elég a legújabbat kitenni
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  elo:
+    if: github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Az elo ág léptetése a tesztelt változatra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # force=false: csak előre léphet, régebbi változat nem írhatja felül az újabbat
+        run: gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/elo" -f sha="$GITHUB_SHA" -F force=false --jq .object.sha

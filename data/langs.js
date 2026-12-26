@@ -16,5 +16,8 @@ W.LANGDATA={DEF:'en',KEY:'du_lang',LIST:[
  {k:'ja',n:'日本語',loc:'ja-JP',th:',',dc:'.'},
  {k:'hi',n:'हिन्दी',loc:'hi-IN',th:',',dc:'.'}
 ]};
+// v7.73: első indításkor (nincs mentett választás) ezek a nyelvek a készülék elsődleges nyelvéből indulnak, minden más DEF
+W.LANGDATA.AUTO=['hu'];
+W.LANGDATA.first=n=>{const D=W.LANGDATA,t=n&&(n.languages&&n.languages[0]||n.language),k=typeof t==='string'?t.toLowerCase().split(/[-_]/)[0]:'';return D.AUTO.includes(k)?k:D.DEF};
 W.LANGDATA.get=k=>W.LANGDATA.LIST.find(l=>l.k===k)||null;
 })(typeof window!=='undefined'?window:globalThis);

@@ -106,6 +106,10 @@ A v7.23 előtti kiadások MIT licenc alatt jelentek meg. Harmadik féltől szár
 
 Fejlesztő: MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com · [Ko-fi](https://ko-fi.com/drillbear)
 
+## v7.73 – magyarul indul a magyar telefonokon
+
+- Első indításkor a játék magyar, ha a telefon vagy a böngésző első nyelve magyar; máshol angol. A már kiválasztott nyelv marad.
+
 ## v7.72 – a kisfilm megrajzolja önmagát
 <p align="center"><img src="docs/film-v772.jpg" alt="Négy kép a kisfilmből: egy kéz ceruzával rajzolja az olvasó embert, a lámpa fényétől életre kel, a megrajzolt sárkányszem visszanéz, a lap elég" width="900"></p>
 
