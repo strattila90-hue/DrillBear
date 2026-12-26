@@ -1,6 +1,6 @@
 # Terv: Gro'Mor, a kerek zárótörténet és a pontos gép
 
-Állapot: **jóváhagyásra vár, kód még nincs.** Alap: v7.79. A tulajdonos 6 képe és 6 mp-es videója minta: hasonló készül, nem ugyanaz.
+Állapot: **a terv jóváhagyva a három javaslattal; az 1. lépés állóképei és az 5150 km-es találkozás (6/b) jóváhagyásra várnak. Játékkód még nincs.** Alap: v7.79. A tulajdonos 6 képe és 6 mp-es videója minta: hasonló készül, nem ugyanaz.
 
 ## 1. Mi van most
 - **Nyitófilm** (89,4 mp): a mélyben csak egy szem nyílik ki, a lény nem látszik. A Föld-metszeten tekeredő sárkány (`render/film/wyrm.js`) nem ugyanaz a lény.
@@ -23,7 +23,9 @@ Cserélendő jelenetek: tervrajz, építés, leleplezés, hajnal, indulás, zuha
 ## 3. Gro'Mor
 - Obszidiánfekete, kőpikkelyes óriáskígyó; a pikkelyek közt izzó repedések, borostyánsárga, függőleges pupillájú szem, szabálytalan fogak, tüskés tarkó.
 - Eltérés a mintától: saját koponyaforma, törött bal tarkótüske, a repedések fénye a szívveréssel együtt lüktet.
-- Hossza 12 742 km: ez a Föld **átmérője** (az adatlap kerületet ír, az 40 075 km). A belső mag kerülete 2π · 1221,5 km ≈ 7675 km, tehát kb. 1,66-szor éri körbe. A Föld-metszeten pontosan ennyi tekervény látszik.
+- **Arányok (a tulajdonos adatai):** hossz 10 000 km; testvastagság kb. 400 km (1 : 25); fejmagasság csukott szájjal 350–500 km, tátott szájjal 500–700 km; fejszélesség 450–600 km; szem 70–100 km (a képeken 85 km).
+- A belső mag kerülete 2π · 1221,5 km ≈ 7675 km, tehát kb. 1,3-szor éri körbe. A Föld-metszeten pontosan ennyi tekervény látszik. A 2260 km vastag külső magban elfér.
+- **Méret a géphez:** a szeme kb. 6000-szer nagyobb a 14 m-es gépnél. A filmben ezért a gép a kamerához közel, az előtérben van, Gro'Mor több száz kilométerrel mögötte.
 - A folyékony külső magban S-hullám nem terjed, ezért a metszeten őt a P-hullám rajzolja ki.
 - Rajz: `render/film/gromor.js` (test gerincgörbe mentén, fej oldalról és szemből, állkapocs), számok `data/gromor.js`, mozgás `core/film/serpent.js` (tiszta függvény, tesztelhető). A filmben felirat továbbra sincs.
 
@@ -65,6 +67,27 @@ A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje mar
 - Állókép kis mozgással: hegesztőszikra, lámpafény, daruhorog. „Kevesebb mozgás” mellett áll. Nyitáskor készül, záráskor felszabadul.
 - Álló telefonon a felső harmad látszik: a kompozíció erre készül, fekvőn kiegészül.
 
+## 6/b. Találkozás fúrás közben, 5150 km-en (jóváhagyásra vár)
+Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kell győzni, hanem akadály, amely mellett **csendben** kell elmenni. A számok kiinduló értékek, a `data/gromor.js`-be kerülnek, és játékpróbán pontosodnak.
+
+| Szakasz | Mi történik |
+|---|---|
+| 5140 km-től | egyre erősebb, lassú szívdobbanás; a kőzet repedései vele együtt izzanak fel |
+| 5150 km | a járatot pikkelyfal zárja el, a gép megáll előtte; a háttérben kinyílik az óriásszem |
+| figyel (6 s) | a szem nyitva; a zajos gép (fordulat, fúrási terhelés) tölti a „figyelem” jelzőt |
+| mozdul (4 s) | a szem csukva, a test csúszik; ilyenkor szabad fúrni |
+| három csendes kör után | a tekervény elhúzódik, a gép továbbmehet |
+
+- **Teendő:** figyeléskor megállni vagy visszavenni a fordulatot és a terhelést. Aki csak megáll, az is biztosan átjut, kb. 30 s alatt.
+- **Ha a jelző megtelik:** farokcsapás. A pajzs sérül (kb. 15%), a vágóél melegszik, a gép kb. 200 m-t visszacsúszik, és a kör újraindul. A találkozás a gépet **nem pusztíthatja el**: 10% alá nem viszi a szerkezetet.
+- **Jutalom:** első átjutáskor egy pikkely (relikvia) és bejegyzés a felfedezési naplóban.
+- **Később:** a további átjutásnál egyetlen kör. A túloldalra felfelé menet ugyanitt, a másik oldal 5150 km-énél is ez a rövid változat jön.
+- **HAZA és LIFT:** mindig működik, a találkozás megszakad, és legközelebb elölről indul.
+- **Háttér, offline idő:** a gép kár és jutalom nélkül átjut; a találkozás ilyenkor nem számít megtörténtnek, a következő átmenetnél jön.
+- **„Kevesebb mozgás”:** nincs rázkódás és lüktetés, a szakaszokat a szem és a jelző mutatja.
+- **Felépítés:** képletek `core/game/gromor.js` (tiszta, tesztelhető), számok `data/gromor.js`, működés `js/gromor.js`, rajz `render/gromor.js` (előre sütött kép), jelző `ui/screens/gromor.css`, hang `audio/gromor.js`. Szöveg mind a 12 nyelven. Mentés: egy új, elhagyható mező.
+- **Tesztek:** csendes átjutás, zajos gép, teljes állás, 0 fordulat, NaN, offline ugrás, túloldal, HAZA közben, régi mentés.
+
 ## 7. Műszaki keret
 - **Új fájlok:** `data/gromor.js`, `core/film/serpent.js`, `render/film/gromor.js`, `act_rise.js`, `act_far.js`, `act_award.js`, `tools/film_mach.js`, képek `assets/story/fin/` és `assets/hangar/`.
 - **Módosul:** `data/film.js`, `audio/filmnotes.js`, `js/intro.js`, `render/film/wyrm.js`, `act_quake.js`, `act_idea.js`, `act_go.js`, `act_eye.js`, `act_fin.js`, `render/hangar.js`, `ui/screens/book.js`, `ui/screens/cert.js`, `index.html`, `sw.js`.
@@ -79,10 +102,12 @@ A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje mar
 2. **v7.80** – pontos gép a filmekben és az új csarnok.
 3. **v7.81** – Gro'Mor és a nyitófilm.
 4. **v7.82** – a zárófilm eleje, közepe, vége és az oklevél.
+5. **v7.83** – a találkozás 5150 km-en (6/b).
 
 Minden lépésről videó készül a tulajdonosnak; kiadás csak zöld tesztekkel.
 
-## 9. Eldöntendő
-1. **A gép színe a filmekben:** a játék sötét acél + réz gépe (javaslat), vagy a mostani filmek és a minták teljesen réz színe, a pontos felépítéssel.
-2. **A teljes zárófilm magától induljon-e áttöréskor:** igen, egyszer (javaslat). Ez kivétel a v7.16-os döntés alól, hogy játék közben nincs kisfilm.
-3. **Gro'Mor adatlapja a könyvben:** most csak a filmekben szerepel (javaslat); a könyvbe külön lapként, 12 nyelven később kerülhet.
+## 9. Döntések
+1. **A gép színe a filmekben:** a játék sötét acél + réz gépe (jóváhagyva).
+2. **A teljes zárófilm** a túloldali áttöréskor egyszer magától indul, kihagyható (jóváhagyva). Ez kivétel a v7.16-os döntés alól, hogy játék közben nincs kisfilm.
+3. **Gro'Mor adatlapja a könyvben:** később (jóváhagyva).
+4. **Gro'Mor játék közben is megjelenik 5150 km-en** (tulajdonosi kérés); a módja a 6/b pont, jóváhagyásra vár.
