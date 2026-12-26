@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} نفد الوقود. زر العودة يرفعك رغم ذلك.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} الوقود يوشك على النفاد: بقي {0}",
 "Fuel":"الوقود",
-"The fuel lasts for this many metres of drilling":"عدد أمتار الحفر التي يكفيها الوقود"
+"The fuel lasts for this many metres of drilling":"عدد أمتار الحفر التي يكفيها الوقود",
+"Email sent":"تم إرسال البريد",
+"Thank you for your feedback!":"شكرًا على ملاحظاتك!",
+"Not sent? Send again":"لم يُرسل؟ أرسل مرة أخرى"
 };
 })(typeof window!=='undefined'?window:globalThis);

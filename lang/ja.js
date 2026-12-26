@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} 燃料切れです。帰還ボタンで地上に戻れます。",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} 燃料が残りわずか：あと {0}",
 "Fuel":"燃料",
-"The fuel lasts for this many metres of drilling":"この燃料で掘れる距離（メートル）"
+"The fuel lasts for this many metres of drilling":"この燃料で掘れる距離（メートル）",
+"Email sent":"メールを送信しました",
+"Thank you for your feedback!":"ご意見ありがとうございます！",
+"Not sent? Send again":"送信されていない？もう一度送る"
 };
 })(typeof window!=='undefined'?window:globalThis);

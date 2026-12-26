@@ -2589,6 +2589,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Топливо кончилось. Кнопка ДОМОЙ всё равно поднимет тебя.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} Топливо на исходе: ещё {0}",
 "Fuel":"Топливо",
-"The fuel lasts for this many metres of drilling":"На столько метров бурения хватит топлива"
+"The fuel lasts for this many metres of drilling":"На столько метров бурения хватит топлива",
+"Email sent":"Письмо отправлено",
+"Thank you for your feedback!":"Спасибо за отзыв!",
+"Not sent? Send again":"Не отправилось? Отправить ещё раз"
 };
 })(typeof window!=='undefined'?window:globalThis);

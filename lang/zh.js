@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} 燃料耗尽。按“返航”键仍可把你拉上来。",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} 燃料不足：还能钻 {0}",
 "Fuel":"燃料",
-"The fuel lasts for this many metres of drilling":"燃料还够钻这么多米"
+"The fuel lasts for this many metres of drilling":"燃料还够钻这么多米",
+"Email sent":"邮件已发送",
+"Thank you for your feedback!":"感谢你的反馈！",
+"Not sent? Send again":"没有发出？再次发送"
 };
 })(typeof window!=='undefined'?window:globalThis);

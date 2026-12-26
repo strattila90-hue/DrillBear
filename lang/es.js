@@ -2589,6 +2589,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Sin combustible. El botón A CASA te sube igualmente.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} Queda poco combustible: aún {0}",
 "Fuel":"Combustible",
-"The fuel lasts for this many metres of drilling":"El combustible alcanza para perforar estos metros"
+"The fuel lasts for this many metres of drilling":"El combustible alcanza para perforar estos metros",
+"Email sent":"Correo enviado",
+"Thank you for your feedback!":"¡Gracias por tus comentarios!",
+"Not sent? Send again":"¿No se envió? Enviar de nuevo"
 };
 })(typeof window!=='undefined'?window:globalThis);

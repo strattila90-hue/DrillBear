@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Došlo palivo. Tlačítko DOMŮ tě vytáhne i tak.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} Palivo dochází: ještě {0}",
 "Fuel":"Palivo",
-"The fuel lasts for this many metres of drilling":"Na tolik metrů vrtání vystačí palivo"
+"The fuel lasts for this many metres of drilling":"Na tolik metrů vrtání vystačí palivo",
+"Email sent":"E-mail odeslán",
+"Thank you for your feedback!":"Děkujeme za zpětnou vazbu!",
+"Not sent? Send again":"Neodeslal se? Poslat znovu"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} ईंधन ख़त्म। घर वापसी बटन फिर भी आपको ऊपर लाएगा।",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} ईंधन कम है: अभी {0} बाकी",
 "Fuel":"ईंधन",
-"The fuel lasts for this many metres of drilling":"इतने मीटर की ड्रिलिंग के लिए ईंधन काफ़ी है"
+"The fuel lasts for this many metres of drilling":"इतने मीटर की ड्रिलिंग के लिए ईंधन काफ़ी है",
+"Email sent":"ईमेल भेज दिया गया",
+"Thank you for your feedback!":"आपकी प्रतिक्रिया के लिए धन्यवाद!",
+"Not sent? Send again":"नहीं गया? फिर से भेजें"
 };
 })(typeof window!=='undefined'?window:globalThis);

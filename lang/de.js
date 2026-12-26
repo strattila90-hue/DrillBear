@@ -2574,6 +2574,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Kraftstoff leer. Die HEIM-Taste holt dich trotzdem hoch.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} Kraftstoff wird knapp: noch {0}",
 "Fuel":"Kraftstoff",
-"The fuel lasts for this many metres of drilling":"So viele Meter kannst du mit dem Kraftstoff noch bohren"
+"The fuel lasts for this many metres of drilling":"So viele Meter kannst du mit dem Kraftstoff noch bohren",
+"Email sent":"E-Mail gesendet",
+"Thank you for your feedback!":"Danke für dein Feedback!",
+"Not sent? Send again":"Nicht gesendet? Noch einmal senden"
 };
 })(typeof window!=='undefined'?window:globalThis);
