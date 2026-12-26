@@ -16,7 +16,7 @@ Egy bányász olyan könyvet olvas, amelynek hiányzik a vége; a föld megmozdu
 | needle | kilengő görbe | a görbe szabályos: szívverés |
 | earth | a hullám megmutatja Gro'Mort | marad, nagyobb és tisztább rajzzal |
 | blank | üres lap | kitépett utolsó lap: a hiányzó vége a könyvnek |
-| dream, smile | színes földgömb, széles mosoly | a lámpa a falra vetíti a Föld metszetét; elszánt tekintet |
+| dream, smile | színes földgömb, széles mosoly | gondolatbuborék: a fejéből induló felhőben a Föld metszete valódi rétegarányokkal, benne a mag felé fúró gép (tulajdonosi kérés; `render/film/thought.js`); elszánt tekintet |
 | dawn, cabin | napos hajnal | hajnal előtti sötét, köd, a gép lámpái; a műszer mutatója is a szívverésre rezdül |
 | last | a kéz szemet rajzol | a kéz a hiányzó utolsó lapra rajzolja a szemet: bezárul a kör |
 

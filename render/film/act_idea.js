@@ -10,10 +10,7 @@ A.star=star;
 A.dream=t=>{const x=G.x,g=F.ss(t,1.1,2.6),k=F.back(F.seg(t,1.25,2.5)),bob=Math.sin(t*1.6)*4;G.view(C.dream,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;
  shade(270+px,502,112,12,.34);G.sp('br',px*.6,0);const sy=1+.004*Math.sin(t*2),ey=A.lids('m3',t,.55);G.rt('m3',250,500,0,1,sy,px,0);if(ey)G.rt(ey,250,500,0,1,sy,px,0);
  G.fill('#04060c',.26*g);
- // az üres lapról felszálló fényszemek földgömbbé állnak össze
- x.globalCompositeOperation='lighter';for(let i=0;i<90;i++){const q=i*2.17,p=F.seg(t,.25+h(q)*1.1,1.5+h(q)*1.3);if(p<=0||p>=1)continue;const e=F.sm(p),a=h(q+1)*6.28+p*5,r=(1-e)*(40+80*h(q+2))+96*e*(.5+.5*h(q+3)),X=F.lerp(404,482.5,e)+Math.cos(a)*r*(.4+.6*e),Y=F.lerp(520,140,e)+Math.sin(a)*r*(.25+.75*e),s=1.6+2.6*h(q+4);G.al(Math.sin(p*3.14)*.95);x.fillStyle=i%3?'#ffd98a':'#bfe6ff';x.fillRect(X,Y,s,s)}G.nor();
- if(k>0){G.glow(0,482.5,140+bob,190,190,.55*g);G.glow(1,482.5,140+bob,300,260,.3*g);x.globalAlpha=F.cl(F.seg(t,1.25,1.7),0,1);G.rt('ea',482.5,140,(1-F.cl(k,0,1))*-2.2+.03*Math.sin(t*.8),Math.max(.01,k),0,0,bob);x.globalAlpha=1;
-  const p=.6+.4*Math.sin(t*5.24);G.glow(1,486,138+bob,60,64,.6*g*p);G.glow(0,486,138+bob,28,30,.75*g*p);star(452,82+bob,30,F.win(t,2.7,2.85,2.9,3.4))}
+ G.thought(t);
  // a látomás fénye az arcon
  G.glow(1,306+px,214,74,84,.34*g);G.glow(0,300+px,330,90,120,.14*g);G.dust(40,170,-40,600,440,t+9,2,.6,7);G.fill('#000',1-F.ss(t,0,.3))};
 A.smile=t=>{const x=G.x;G.view(C.smile,t,0,0);room(t,1);const px=(G.V[1]-398)*.035;shade(288+px,498,118,12,.34);G.sp('br',px*.6,0);G.sp('hl',px*.6,0);G.sp('m4',px,0);const ey=A.lids('m4',t,.24);if(ey)G.sp(ey,px,0);
