@@ -5,7 +5,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('i18n');
 const LD=W.LANGDATA||null,KEY='du_lang';let L='en';
-try{L=localStorage.getItem(KEY)||'en'}catch(e){L='en'}
+try{L=W.I18N_LANG||localStorage.getItem(KEY)||'en'}catch(e){L='en'}/* v7.73: a betöltő (js/i18n_load.js) már eldöntötte */
 if(L!=='hu'&&L!=='en'&&!(LD&&LD.get(L)))L='en';
 const inf=()=>LD&&LD.get(I.lang)||{loc:I.lang==='hu'?'hu-HU':'en-US',th:I.lang==='hu'?'\u00a0':',',dc:I.lang==='hu'?',':'.'};
 const I={lang:L,miss:new Map(),
