@@ -40,7 +40,7 @@ t('bekötés: data/gfx.js és js/gfx.js szkript, a Pixi NEM statikus szkript; sw
  const h=require('./css').page(),s=rd('sw.js'),m=rd('js/menu.js');ok(/<script src="data\/gfx\.js"><\/script>/.test(h));ok(/<script src="js\/gfx\.js"><\/script>/.test(h));
  ok(!/<script src="vendor\/pixi/.test(h),'nem töltődik be Canvas2D módban');ok(h.indexOf('data/gfx.js')<h.indexOf('js/gfx.js'));ok(/GFX\.setHTML\(\)/.test(h));
  ['data/gfx.js','js/gfx.js','vendor/pixi.min.js'].forEach(f=>ok(s.includes("'"+f+"'"),'sw: '+f));
- ok(/GFX\\\.set/.test(m)&&/'fpsb','gfx'\]/.test(m),'menü-csoport')});
+ ok(/GFX\\\.set/.test(m)&&/'fs','gfx'\]/.test(m),'menü-csoport')});
 
 t('v7.14: mindig PixiJS (hibás vagy régi c2d értéknél, ?gfx=c2d URL-lel is); WebGL nélkül nincs csendes Canvas2D – a WebGL-hiány képernyő jön',()=>{
  for(const st of [{},{du_gfx:'webgpu'},{du_gfx:''},{du_gfx:'PIXI'},{du_gfx:'c2d'}])eq(boot({store:st}).sb.GFX.want,'pixi',JSON.stringify(st));
