@@ -54,4 +54,4 @@ You pay once and that's it. No ads, nothing to buy in the game, no account.
 
 Found a bug or got stuck? Tell me in the comments or write to medveapp90@gmail.com.
 
-Straszi, MedveApp Studio™
+MedveApp Studio™

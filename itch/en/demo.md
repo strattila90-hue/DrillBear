@@ -20,4 +20,4 @@ It runs in your browser, nothing to install. It ends at 4,000 metres, where the 
 
 Tell me what you liked and where you got stuck: the gold TEST button on the main menu, or a comment here.
 
-Straszi, MedveApp Studio™ · medveapp90@gmail.com
+MedveApp Studio™ · medveapp90@gmail.com

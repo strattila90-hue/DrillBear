@@ -54,4 +54,4 @@ Egyszer fizetsz, és kész. Nincs reklám, nincs vásárlás a játékban, fiók
 
 Hibát találtál vagy elakadtál? Írd meg hozzászólásban, vagy a medveapp90@gmail.com címre.
 
-Straszi, MedveApp Studio™
+MedveApp Studio™

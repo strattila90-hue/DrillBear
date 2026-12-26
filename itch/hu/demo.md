@@ -20,4 +20,4 @@ Böngészőben fut, telepíteni nem kell. 4 000 méterig tart, ott kezdődik a g
 
 Írd meg, mi tetszett, és hol akadtál el: a főmenüben az arany TESZT gomb, vagy itt egy hozzászólás.
 
-Straszi, MedveApp Studio™ · medveapp90@gmail.com
+MedveApp Studio™ · medveapp90@gmail.com
