@@ -1,6 +1,6 @@
 # Terv: Gro'Mor, a kerek zárótörténet és a pontos gép
 
-Állapot: **az 1. lépés (állóképek) kinézetét a tulajdonos a saját javított képeivel véglegesítette (lásd 3/b); a v7.80 elkészült. A találkozás (6/b) még jóváhagyásra vár.** Alap: v7.79. A tulajdonos 6 képe és 6 mp-es videója minta: hasonló készül, nem ugyanaz.
+Állapot: **az 1. lépés (állóképek) kinézetét a tulajdonos a saját javított képeivel véglegesítette (lásd 3/b); a v7.80 jóváhagyva, a v7.81 elkészült. A találkozás (6/b) még jóváhagyásra vár.** Alap: v7.79. A tulajdonos 6 képe és 6 mp-es videója minta: hasonló készül, nem ugyanaz.
 
 ## 1. Mi van most
 - **Nyitófilm** (89,4 mp): a mélyben csak egy szem nyílik ki, a lény nem látszik. A Föld-metszeten tekeredő sárkány (`render/film/wyrm.js`) nem ugyanaz a lény.
@@ -30,6 +30,7 @@ Cserélendő jelenetek: tervrajz, építés, leleplezés, hajnal, indulás, zuha
 - Rajz: `render/film/gromor.js` (test gerincgörbe mentén, fej oldalról és szemből, állkapocs), számok `data/gromor.js`, mozgás `core/film/serpent.js` (tiszta függvény, tesztelhető). A filmben felirat továbbra sincs.
 
 ## 3/b. Végleges kinézet (a tulajdonos javított képei)
+- **Egyetlen fej mindenhol** (tulajdonosi döntés): a lávatavas festmény szarvas feje. A korábbi lapos, szarvatlan fej kimarad; a torok jelenete, a Föld-metszet, a zárófilm és a találkozás is ezt használja.
 - **Gro'Mornak nincs foga.** A szája nyitva egy örvénylő magmatölcsér: sárga közép, narancs és vörös körkörös sávok, a szájzugban feszülő bőr. A szem borostyánsárga, függőleges pupillával; a fejtető élén kis tüskék.
 - **A felemelkedés (`rise`) új képe:** barlang lávatóval. A gép hátulról, háromnegyedes nézetben áll a sziklaperemen, reflektora a lényt éri, mellette apró emberek. Gro'Mor a lávából emelkedik ki, háttal szarvak, hasán széles lemezek, a tekervényei a tóból bukkannak fel.
 - **A mag körül:** a feje elöl, szája nyitva, a farka elvékonyodva a szája elé ér.
@@ -110,7 +111,7 @@ Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kel
 ## 8. Lépések, mindegyik végén jóváhagyás
 1. **Állóképek**: a pontos gép nézetei, Gro'Mor oldalról és szemből, a csarnok, az ünneplés. Itt dől el a kinézet, a játékba még semmi nem kerül.
 2. **v7.80** – pontos gép a filmekben és az új csarnok. *(Kész; az átfordulás, `FLIP`, eleve a játék gépét rajzolja. A szem előtti és a zárófilmbeli apró gép a v7.81–82 új jeleneteivel cserélődik.)*
-3. **v7.81** – Gro'Mor és a nyitófilm.
+3. **v7.81** – Gro'Mor és a nyitófilm. *(Elkészült.)*
 4. **v7.82** – a zárófilm eleje, közepe, vége és az oklevél.
 5. **v7.83** – a találkozás 5150 km-en (6/b).
 
