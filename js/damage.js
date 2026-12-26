@@ -1,19 +1,19 @@
 /* Drill Up – sérülés, roncsolódás, robbanás, teljes újrakezdés és emlékhely (sírkő).
    S.dm = {t:láncleesett, c:ütés-sérülés (szikrázik; a fej rajza ép marad), m:olvadás 0..1, pend:{rec,why,t}}   S.tb = [{d:rekordmélység,t:idő,why}]
    A horpadás a páncél-állapotból (S.hp) következik, ezért javítással (hp=100) magától eltűnik.
-   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> szúrólángok -> detonáció -> a játék NULLÁRÓL indul, csak a sírkő marad. */
+   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> js/doom.js jelenete -> a játék NULLÁRÓL indul, csak a sírkő és a roncs marad. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('damage');
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),R=(a,b)=>a+Math.random()*(b-a);
-const DUR={jet:1.8,end:6.2},TOMB_X=-50.5,HULL_PCT_R=13; // v5.96: a % jobb széle a bezáró x (r=9) előtt
-const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
+const TOMB_X=-50.5,HULL_PCT_R=13; // v5.96: a % jobb széle a bezáró x (r=9) előtt
+const DMG={P:[],B:null,hot:0,lastHp:100,tt:0,
  st(){const d=S.dm=(S.dm&&typeof S.dm==='object')?S.dm:{};d.t=d.t?1:0;d.c=d.c?1:0;d.m=cl(+d.m||0,0,1);return d},
  dent(){return cl((100-(S.hp==null?100:S.hp))/100+(W.CRH?CRH.dent():0),0,1)},
  trk(){return !!DMG.st().t},
  spd(){return DMG.trk()?.22:1},                 // leesett lánccal csak vánszorog (vízszintesen)
  busy(){return !!DMG.B},
- gone(){return !!DMG.B&&DMG.B.t>=(DMG.B.kind==='crush'?WRECK.CR_PRE_S:DMG.B.kind==='nuke'?WRECK.NK_PRE_S:DUR.jet)},
+ gone(){return !!DMG.B&&DMG.B.t>=(DMG.B.kind==='crush'?WRECK.CR_PRE_S:DOOMDATA.TAKE_S)},
  // a hőterhelés (1 = a páncél határa)
  heatR(){try{const c=calc(),h=H[S.u.h];return S.depth>0?Math.max(c.Tm/h[1],c.P/h[2]):0}catch(e){return 0}},
  // ---- részecskék a gép saját (méteres) koordináta-rendszerében
@@ -77,28 +77,14 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
  explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}try{if(W.DLOG){const k=info&&info.k;DLOG.lost(why||'A páncél elvesztette a védőképességét.',S.depth,k==='impact'||k==='heat'||k==='lava'||k==='fuel'?k:'other',info&&info.v,info&&info.tol)}}catch(e){}/* v7.15: a robbanás oka a diagnosztikai naplóba */const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};if(info&&info.k==='core'&&info.w){D.pend.x=S.x;D.pend.r=info.r;D.pend.y=info.w}
-  DMG.B={t:0,kind:info&&info.k==='crush'?'crush':info&&info.k==='core'&&info.w&&W.NUK?'nuke':'',x:S.x,d:S.depth,f:(typeof hf!=='undefined'&&hf<0)?-1:1,deb:[],puf:[],sp:[],jets:[[R(-9,-3),-1.5,-1.57+R(-.5,.5)],[R(-10,-4),1.4,1.57+R(-.5,.5)],[-.4,R(-.7,.7),R(-.4,.4)]],blast:0};
+  D.pend.wk=DOOM.mark();if(!D.pend.r)D.pend.x=S.x;/* v7.78: a roncs helye (js/doom.js) */
+  DMG.B={t:0,kind:info&&info.k==='crush'?'crush':info&&info.k==='core'&&info.w&&W.NUK?'nuke':'',x:S.x,d:S.depth,podT:0};
   S.hp=0;/* v7.46: a páncél nem lehet negatív */S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg(DMG.B.kind==='nuke'?NUK.TX.go:DMG.B.kind?CRH.TX.go:'{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
- snd(){try{if(!AC||!S.set.vol)return;const t=AC.currentTime,v=S.set.vol/100,len=2.4,b=AC.createBuffer(1,AC.sampleRate*len|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2.2);
-  const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(90,t+len);const g=AC.createGain();g.gain.value=.9*v;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
-  const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(70,t);o.frequency.exponentialRampToValueAtTime(24,t+1.2);og.gain.setValueAtTime(.8*v,t);og.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+1.4)}catch(e){}},
- boom(dt){const B=DMG.B,pt=B.t;if(B.kind==='crush')return CRH.boom(B,dt);if(B.kind==='nuke')return NUK.boom(B,dt);B.t+=dt;S.st='idle';S.mode='';
-  if(W.NET){NET.shake=Math.max(NET.shake||0,B.t<DUR.jet?.1+B.t/DUR.jet*.4:B.t<DUR.jet+1.2?1:.2)}
-  if(pt<DUR.jet&&B.t>=DUR.jet){ // detonáció
-   B.blast=1;DMG.snd();DMG.fl=1;
-   const cols=['#8a949e','#5d666f','#c0c6cc','#3a3f45','#d9b84a','#7b8a95'];
-   for(let i=0;i<46;i++){const a=R(0,6.283),v=R(5,26);B.deb.push({x:0,y:0,vx:Math.cos(a)*v*1.1,vy:Math.sin(a)*v-R(2,8),w:R(.25,1.3),h:R(.12,.5),a:R(0,6.28),va:R(-9,9),c:cols[i%6],hot:Math.random()<.5})}
-   for(let i=0;i<34;i++){const a=R(0,6.283),v=R(1,9);B.puf.push({x:0,y:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-R(0,3),r:R(1.2,3.2),L:R(2.5,4.6),l:0})}
-   for(let i=0;i<110;i++){const a=R(0,6.283),v=R(6,32);B.sp.push({x:0,y:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,L:R(.5,1.8),l:0})}}
-  if(B.blast){for(const p of B.deb){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=14*dt;p.vx*=1-dt*.5;p.a+=p.va*dt}
-   for(const p of B.puf){p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=1.2*dt;p.vx*=1-dt*.9;p.vy*=1-dt*.5}
-   for(const p of B.sp){p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=10*dt;p.vx*=1-dt*.6}}
-  DMG.fl=Math.max(0,DMG.fl-dt*1.7);
-  if(B.t>=DUR.end)DMG.finish()},
+ boom(dt){const B=DMG.B;if(B.kind==='crush')return CRH.boom(B,dt);if(B.kind==='nuke')return NUK.boom(B,dt);DOOM.boom(B,dt)},
  // a végleges, kíméletlen újrakezdés (a sírkő kivételével MINDENT elveszít a játékos)
  finish(){const p=(S.dm&&S.dm.pend)||{rec:S.max||0,why:'Felrobbant.',t:Date.now()};
-  const tb=(Array.isArray(S.tb)?S.tb:[]).concat([Object.assign({d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0},p.r>0?{x:p.x,r:p.r,y:p.y}:null)]).slice(-8);
-  DMG.B=null;DMG.P.length=0;DMG.fl=0;DMG.lastHp=100;
+  const tb=(Array.isArray(S.tb)?S.tb:[]).concat([Object.assign({d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0},p.r>0?{x:p.x,r:p.r,y:p.y}:null,p.wk?{x:p.x,wk:p.wk}:null)]).slice(-8);
+  DMG.B=null;DOOM.done();DMG.P.length=0;DMG.lastHp=100;
   const bb=S.bb;const set=S.set;S=init();if(set)S.set=set;/* a beállítások (hang, nyelv, grafika) nem vesznek el */S.tb=tb;if(bb)S.bb=bb;/* a fekete doboz jelentése túléli az újrakezdést */S.v=window.Save?Save.VER:S.v;
   if(W.NET){NET.falling=false;NET.vz=0;NET.shake=0}try{W.BIT&&BIT.reset();W.DEP&&DEP.reset()}catch(e){}
   try{if(window.Save&&Save.fill){}}catch(e){}
@@ -107,9 +93,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
  // ---- rajzolás a világban
  world(V){const x=V.x,tb=S.tb;DMG.tombR=null;
   // sírkő a műhely mellett, a felszínen
-  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: [tape] Mi történt? (blackbox.js) */}}
-  // a robbanás a világban (a gép helyén)
-  const B=DMG.B;if(B&&!B.kind){const sx=V.SX(B.x-6*B.f),sy=V.SY(B.d),K=V.K;x.save();x.translate(sx,sy);DMG.blast(x,B,K,V);x.restore()}},
+  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: [tape] Mi történt? (blackbox.js) */}}},
  tomb(x,sx,Y0,V,tb){const last=tb[tb.length-1],best=tb.reduce((a,b)=>Math.max(a,b.d||0),0),day=V.day==null?1:V.day;x.save();x.translate(sx,Y0);
   x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(0,1,22,4,0,0,7);x.fill();
   // föld-halom, virág, gyertya
@@ -129,26 +113,6 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   if(W.BB&&BB.get()){x.fillStyle='#ffe2a0';x.font='bold 5px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('{i:tape} Mi történt? – koppints',24,9)}
   x.restore()},
  fd:m=>DPT.fmt(m),
- blast(x,B,K,V){const t=B.t;
-  const sc=Math.max(5,K);
-  if(t<DUR.jet){ // szúrólángok: vékony, forró lángnyelvek törnek ki a burkolat résein
-   const u=t/DUR.jet,f=B.f;for(const j of B.jets){const L=(2+u*7+Math.sin(V.ts/40+j[0])*.8)*K,a=f>0?j[2]:Math.PI-j[2];
-    x.save();x.translate((j[0]+6)*f*K,j[1]*K);x.rotate(a);x.globalCompositeOperation='lighter';
-    const g=x.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.25,'rgba(150,200,255,.8)');g.addColorStop(.55,'rgba(255,170,60,.6)');g.addColorStop(1,'rgba(255,60,0,0)');
-    x.fillStyle=g;x.beginPath();x.moveTo(0,-.3*K);x.lineTo(L,-.08*K*(1-u*.5));x.lineTo(L,.08*K*(1-u*.5));x.lineTo(0,.3*K);x.closePath();x.fill();x.restore()}
-   x.save();x.globalCompositeOperation='lighter';const gl=x.createRadialGradient(0,0,K,0,0,K*(3+u*5));gl.addColorStop(0,`rgba(255,200,120,${.35*u})`);gl.addColorStop(1,'rgba(255,100,30,0)');x.fillStyle=gl;x.fillRect(-K*9,-K*9,K*18,K*18);x.restore();return}
-  const u=t-DUR.jet;
-  // lökéshullám
-  x.save();for(let k=0;k<2;k++){const r=(u*20-k*5)*K;if(r>0&&u<2){x.strokeStyle=`rgba(255,235,200,${Math.max(0,.5-u*.25)/(1+k)})`;x.lineWidth=(6-k*3)*K*.2;x.beginPath();x.arc(0,0,r,0,7);x.stroke()}}x.restore();
-  // tűzgömb
-  if(u<3){x.save();x.globalCompositeOperation='lighter';for(let k=0;k<2;k++){const r=K*(3+Math.min(u,1)*12)*(1-Math.max(0,u-1.4)/3.2),g=x.createRadialGradient(0,0,0,0,0,Math.max(1,r));const a=Math.max(0,1-u/3);g.addColorStop(0,`rgba(255,255,235,${a})`);g.addColorStop(.35,`rgba(255,210,90,${a})`);g.addColorStop(.7,`rgba(255,110,30,${a*.8})`);g.addColorStop(1,'rgba(120,20,0,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,Math.max(1,r),0,7);x.fill()}x.restore()}
-  // füst
-  for(const p of B.puf){const q=p.l/p.L;if(q>=1)continue;x.fillStyle=`rgba(${30+q*30|0},${28+q*30|0},${30+q*30|0},${.62*(1-q)})`;x.beginPath();x.arc(p.x*K,p.y*K,(p.r+q*2.2)*K*.55,0,7);x.fill()}
-  // törmelék
-  for(const p of B.deb){x.save();x.translate(p.x*K,p.y*K);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w*K*.5,-p.h*K*.5,p.w*K,p.h*K);x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=1;x.strokeRect(-p.w*K*.5,-p.h*K*.5,p.w*K,p.h*K);
-   if(p.hot&&u<2.5){x.globalCompositeOperation='lighter';x.fillStyle=`rgba(255,140,40,${Math.max(0,.6-u*.25)})`;x.fillRect(-p.w*K*.5,-p.h*K*.5,p.w*K,p.h*K)}x.restore()}
-  // szikrák
-  x.save();x.globalCompositeOperation='lighter';for(const p of B.sp){const q=p.l/p.L;if(q>=1)continue;x.strokeStyle=`rgba(255,${220-q*120|0},100,${1-q})`;x.lineWidth=1.6;x.beginPath();x.moveTo(p.x*K,p.y*K);x.lineTo((p.x-p.vx*.04)*K,(p.y-p.vy*.04)*K);x.stroke()}x.restore()},
  gauge(V){if(W.PN&&!PN.vis('hull'))return;const x=V.x,hp=cl(S.hp==null?100:S.hp,0,100),r=DMG.heatR(),u=hp/100,bl=(hp<25||r>1)&&Math.floor(V.ts/280)%2===0;
   const fr=W.PN?PN.rc('face'):null,X=6,Y=fr?fr.y+fr.h+6:58,w=122,h=S.depth>0?40:30;if(W.PN)PN.reg('hull',X,Y,w,h);x.save();x.fillStyle='rgba(8,10,12,.62)';x.strokeStyle=bl?'#ff4a3a':'rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill();x.stroke();
   // pajzs-ikon
@@ -160,8 +124,8 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   for(let i=0;i<10;i++){x.fillStyle=(i+.5)/10<=u?col:'rgba(255,255,255,.12)';x.fillRect(X+27+i*9,Y+17,7,6)}
   if(S.depth>0){const hr=cl(r,0,1.3),hc=hr<.7?'#58b8ff':hr<1?'#f0b83a':'#ff5a45';x.font='8px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle='#9aa0a8';x.textAlign='left';x.fillText('HŐ',X+8,Y+34);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(X+27,Y+29,90,5);x.fillStyle=hc;x.fillRect(X+27,Y+29,90*Math.min(1,hr/1.3),5);x.fillStyle='rgba(255,255,255,.5)';x.fillRect(X+27+90/1.3,Y+27,1,9)}
   x.restore()},
- hud(V){if(!DMG.B)try{DMG.gauge(V)}catch(e){}else if(DMG.B.kind==='nuke')NUKFX.hud(V);if(DMG.fl>.01){const x=V.x;x.save();x.fillStyle=`rgba(255,248,230,${Math.min(1,DMG.fl)})`;x.fillRect(0,0,V.w,V.h);x.restore()}
-  const t0=DMG.B&&DMG.B.kind==='nuke'?WRECK.NK_HUD_S:DMG.B&&DMG.B.kind?3.6:DUR.jet+.8;if(DMG.B&&DMG.B.t>=t0){const x=V.x,a=Math.min(1,(DMG.B.t-t0)/1.2);x.save();x.fillStyle=`rgba(0,0,0,${.55*a})`;x.fillRect(0,0,V.w,V.h);x.fillStyle=`rgba(255,120,90,${a})`;x.font='bold 22px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('A GÉP ELPUSZTULT',V.w/2,V.h*.42);x.font='13px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle=`rgba(240,230,210,${a})`;x.fillText('Rekordmélység: '+DMG.fd(S.dm&&S.dm.pend?S.dm.pend.rec:S.max),V.w/2,V.h*.42+26);x.fillText('Újrakezdés nulláról…',V.w/2,V.h*.42+46);if(DMG.B.kind==='nuke')NUKFX.text(V,a);x.restore()}}
+ hud(V){if(!DMG.B)try{DMG.gauge(V)}catch(e){}else if(DMG.B.kind==='nuke')NUKFX.hud(V);
+  const t0=DMG.B&&DMG.B.kind==='nuke'?WRECK.NK_HUD_S:DMG.B&&DMG.B.kind?5.2:DOOMDATA.HUD_S;if(DMG.B&&DMG.B.t>=t0){const x=V.x,a=Math.min(1,(DMG.B.t-t0)/1.2);x.save();x.fillStyle=`rgba(0,0,0,${.3*a})`;x.fillRect(0,0,V.w,V.h);x.fillStyle=`rgba(255,120,90,${a})`;x.font='bold 22px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('A GÉP ELPUSZTULT',V.w/2,V.h*.2);x.font='13px "IBM Plex Sans",system-ui,sans-serif';x.fillStyle=`rgba(240,230,210,${a})`;x.fillText('Rekordmélység: '+DMG.fd(S.dm&&S.dm.pend?S.dm.pend.rec:S.max),V.w/2,V.h*.2+26);x.fillText('A legénység mentődrónnal kijutott.',V.w/2,V.h*.2+46);x.fillText('Újrakezdés nulláról…',V.w/2,V.h*.2+66);if(DMG.B.kind==='nuke')NUKFX.text(V,a);x.restore()}}
 };
 const clamp01=v=>cl(v,0,1);
 W.DMG=DMG;

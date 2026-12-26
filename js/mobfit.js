@@ -22,7 +22,7 @@ const MOB={acc:0,last:0,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
   if(MOB.mvT>t||MOB.inT>t){MOB.mvT=t;MOB.inT=t}return t-MOB.mvT>=REST.IDLE_MS&&t-MOB.inT>=REST.IDLE_MS},
  // a bemenet ideje (érintés, egér, görgő, billentyű): az első mozdulatra azonnal teljes képfrissítés
  poke(){try{MOB.inT=W.performance&&performance.now?performance.now():0}catch(e){}},
- fps(){try{const r=S.set&&S.set.fps;if(r==null&&MOB.half())return 30;const v=+r;return v===0?0:v===30?30:60}catch(e){return 60}},
+ fps(){try{const r=S.set&&S.set.fps;if(r==null){if(MOB.half())return 30;if(W.Gov&&Gov.c60&&Gov.mode==='a'&&!(W.NET&&NET.falling))return Gov.C60}const v=+r;return v===0?0:v===30?30:60}catch(e){return 60}},
  /* v6.12: automatikus képfrissítés (alapbeállítás): ha a minőség-szabályozó már a legalacsonyabb fokozat alá is lelépett (lassú telefon),
     a világ 30 fps-sel rajzolódik (fele annyi munka); a fizika fix lépésben fut tovább. Ilyenkor a szabályozó a valódi munkaidőt méri (draw). */
  /* v7.25.2 F1: zuhanás közben a 30 fps-es tartalék nem érvényes (álló szabály: 120 fps zuhanás közben) – a takarékos szint megmarad,

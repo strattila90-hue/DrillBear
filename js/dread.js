@@ -38,7 +38,7 @@ const DR={eyes:null,eT:6,ping:0,pT:4,tgt:null,tT:0,ban:null,lastMax:-1,
  beep(dist){try{if(typeof AC==='undefined'||!AC||AC.state!=='running')return;const o=AC.createOscillator(),g=AC.createGain(),v=(typeof S!=='undefined'&&S.set?S.set.vol:60)/100*.05;o.type='sine';const f=dist<120?1320:980;o.frequency.setValueAtTime(f,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f*.82,AC.currentTime+.5);
   g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.9);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.95)}catch(e){}},
  // ---- kijelző: „?” a kép szélén + rekord-felirat ----
- hud(V){if(typeof S==='undefined')return;const x=V.x,w=V.w,h=V.hv||V.h,t=V.ts/1000;
+ hud(V){if(typeof S==='undefined'||(W.DMG&&DMG.busy&&DMG.busy()))return;const x=V.x,w=V.w,h=V.hv||V.h,t=V.ts/1000;
   if(DR.tgt&&S.depth>6){const c=DR.tgt.c,dx=c.x-S.x,dd=c.d-S.depth,a=Math.atan2(dd,dx),cx=w/2,cy=h/2,mx=w/2-46,my=h/2-46,k=Math.min(mx/Math.max(1e-3,Math.abs(Math.cos(a))),my/Math.max(1e-3,Math.abs(Math.sin(a)))),D=W.DESK,hb=D&&D.hb;let py=cy+Math.sin(a)*k,px=cx+Math.cos(a)*k;
    /* a jobb szélen álló mélységvonalzó (js/gauge.js: bal széle w−64) elé – ne takarják egymást */if((V.h||h)-114>=160&&px>w-RULER_W-26)px=Math.max(46,w-RULER_W-26);
    /* az alsó irányfelirat sávja (DESK.dl) és a HAZA gomb fölött marad, a távolság feliratával együtt */py=Math.min(py,(D&&D.dl>0?D.dl:h-34)-MARK_B);if(hb&&px+MARK_R>hb.x)py=Math.min(py,hb.y-MARK_B);py=Math.max(MARK_R,py);

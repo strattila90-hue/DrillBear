@@ -148,7 +148,7 @@ const DLOG={C:Object.freeze(C_),N,
   o.push(L('Felvétel kezdete: ','Recording started: ')+new Date(DLOG.w0).toISOString().replace('T',' ').slice(0,19)+' UTC');
   o.push(L('Felvétel teljes időtartama: ','Total recording time: ')+DLOG.span(d)+' ('+Math.round(d/1e3)+L(' mp',' s')+')');
   o.push(L('Bejegyzések: ','Entries: ')+DLOG.n+(DLOG.drop?L(' (a legrégebbi ',' (oldest ')+DLOG.drop+L(' felülírva)',' overwritten)'):'')+' / '+N);
-  let g='';try{const G=W.GFX;g=(G?G.active+'/'+G.state:'?')+(W.Gov?' rs '+Gov.rs+' lr '+Gov.lr+' q '+Gov.q:'')+(W.DBG?' · '+Math.round(DBG.fps)+' fps':'')}catch(e){}
+  let g='';try{const G=W.GFX;g=(G?G.active+'/'+G.state:'?')+(W.Gov?' rs '+Gov.rs+' lr '+Gov.lr+' c60 '+(Gov.c60|0)+' q '+Gov.q:'')+(W.DBG?' · '+Math.round(DBG.fps)+' fps':'')}catch(e){}
   o.push(L('Most: ','Now: ')+g);
   {const tc=DLOG.turns();o.push(L('Fordulások: ','Turns: ')+'ARC '+tc[0]+' · GRID '+tc[1]+' · PIVOT '+tc[2]+L(' (összevont állapotváltás: ',' (merged state changes: ')+tc[3]+')')}
   o.push(L('(Személyes adatot nem tartalmaz.)','(Contains no personal data.)'));o.push('');

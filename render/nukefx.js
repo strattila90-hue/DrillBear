@@ -14,7 +14,7 @@ function sprites(){sp=[];if(!W.document||!document.createElement)return;for(cons
 function glow(x,i,px,py,rx,ry,a){if(!sp[i]||a<=.004)return;x.globalAlpha=a>1?1:a;x.drawImage(sp[i],px-rx,py-ry,rx*2,ry*2)}
 function add(x,y,vx,vy,L,r,k){const i=(live++%NP)*ST;P[i]=x;P[i+1]=y;P[i+2]=vx;P[i+3]=vy;P[i+4]=0;P[i+5]=L;P[i+6]=r;P[i+7]=k}
 const rn=(a,b)=>a+Math.random()*(b-a);
-const FX={
+const FX={glow,prepSp(){if(!sp)sprites()},
  prep(){if(!sp)sprites();live=0;P.fill(0);const o=NUK.O,b=DMG.B;C.x=b.x;C.d=b.d;C.rx=o.k;C.ry=o.k*K.CAV_FLAT;
   for(let i=0;i<NC;i++){let a=(i+h01(i,1))/NC*TAU,r=.97;const l=(.25+.75*h01(i,2))*(o.crack/o.k-1);for(let j=0;j<SEG;j++){CR[(i*SEG+j)*2]=Math.cos(a)*r;CR[(i*SEG+j)*2+1]=Math.sin(a)*r;r+=l/(SEG-1);a+=(h01(i,j+5)-.5)*.22}}
   for(let i=0;i<NR;i++){const q=i*RS,u=(h01(i,31)-.5)*1.5;R[q]=u*C.rx;R[q+1]=-C.ry*Math.sqrt(Math.max(.1,1-u*u))*.96;R[q+2]=0;R[q+3]=.3+h01(i,32)*1.05;R[q+4]=h01(i,33)*TAU;R[q+5]=K.NK_FALL_S+h01(i,34)*2.4;R[q+6]=0}},
@@ -61,11 +61,11 @@ const FX={
    for(let i=0;i<16;i++){const a=i/16*TAU+t*.45,cx=Math.cos(a)*w,cy=Math.sin(a)*w*.26,b=.85+.3*h01(i,70);glow(x,p?(h>.6?1:2):4,X+cx,Y0-H+cy,w*.72*b,w*.58*b,f*(p?h*.55*(.6-.4*Math.sin(a)):.9))}
    for(let i=0;i<9;i++){const u=(i-4)/4,b=.8+.35*h01(i,71);glow(x,p?2:4,X+u*w*.8,Y0-H-w*.42*Math.sqrt(1-u*u*.9),w*.66*b,w*.56*b,f*(p?h*.4:.9))}
    for(let i=0;i<10;i++){const u=(i-4.5)/4.5;glow(x,p?3:4,X+u*w*2.2*ss(q/1.6),Y0-k*.8,k*s*2.2,k*s*1.1,f*(p?h*.4:.55)*(1-u*u*.6))}}},
- // a kettős villanás az egész képen; „kevesebb mozgás” mellett csak halvány derengés
+ // a kép vöröses derengése a robbanás után; „kevesebb mozgás” mellett halványabb
  hud(V){const B=W.DMG&&DMG.B;if(!B||B.kind!=='nuke')return;const t=B.t-K.NK_PRE_S,x=V.x,low=W.NAT&&NAT.reduced();x.save();
   if(t<=0){const u=B.t/K.NK_PRE_S;x.globalAlpha=(t>-K.NK_GAP_S?.6:.38*u);x.fillStyle='#050201';x.fillRect(0,0,V.w,V.h);x.restore();return}
-  const l=NUK.light(t),h=BLAST.heat(t);x.globalCompositeOperation='lighter';x.globalAlpha=h*(low?.1:.26);x.fillStyle='#ff6a1c';x.fillRect(0,0,V.w,V.h);x.globalCompositeOperation='source-over';x.globalAlpha=l*(low?.22:.93);x.fillStyle='#fffaf0';x.fillRect(0,0,V.w,V.h);x.restore()},
- text(V,a){const x=V.x,o=NUK.O;x.fillStyle=`rgba(255,196,120,${a})`;x.fillText('Hatóerő: '+NUK.num(o.w)+' kt · magnitúdó: '+NUK.num(o.mb),V.w/2,V.h*.42+68)}
+  const h=BLAST.heat(t);x.globalCompositeOperation='lighter';x.globalAlpha=h*(low?.1:.26);x.fillStyle='#ff6a1c';x.fillRect(0,0,V.w,V.h);x.restore()}/* a fehér villanás: render/doomfx.js */,
+ text(V,a){const x=V.x,o=NUK.O;x.fillStyle=`rgba(255,196,120,${a})`;x.fillText('Hatóerő: '+NUK.num(o.w)+' kt · magnitúdó: '+NUK.num(o.mb),V.w/2,V.h*.2+86)}
 };
 W.NUKFX=FX;
 if(W.on)on('world.front',V=>{try{FX.draw(V)}catch(e){if(W.DBG)DBG.err='nukefx: '+(e.message||e)}});

@@ -16,7 +16,7 @@ W.WRECK=F({
  CR_S:5,CR_BACK_S:30,CR_HOLD:.94,  // haladék, mp; haladék visszatérés után; távollétben eddig megy le magától
  DENT_RATE:.004,DENT_MAX:.3,DENT_HIT:.4,DENT_HP:.3, // horpadás 1/s a határon; legnagyobb; becsapódás: a sérülés ekkora része; a pajzs vesztesége a horpadás arányában
  ROCK_RHO:2700,CR_SPAN_M:9.5, // a gépet nyomó kőzet, kg/m³; a behorpadás leghosszabb útja a csuklótól, m
- CR_PRE_S:.8,CR_SHOW_S:1.5,CR_END_S:6.4, // a jelenet: előjáték, a lassított összeroppanás hossza, vége, s
+ CR_PRE_S:2.4,CR_SHOW_S:1.5,CR_END_S:8, // a jelenet: előjáték, a lassított összeroppanás hossza, vége, s
  // --- nukleáris jellegű robbanás ---
  YIELD_KT:F([.2,.3,.5,.8,1.2,2,4,7,12,20]), // hatóerő a fúrófej szintje szerint, kt TNT (játékegyensúly, nem mért adat)
  KG_PER_KT:1e6,J_PER_KT:4.184e12,
@@ -26,8 +26,8 @@ W.WRECK=F({
  CAV_C:59,                    // üregsugár: R = C·W^(1/3)/(ρ·h)^(1/4) (kt, g/cm³, m); gránit, Hardhat
  CAV_H_MIN:10,CAV_GROW_S:.09, // a képlet legkisebb mélysége, m; az üreg tágulásának ideje 1 kt-nál (~ W^(1/3)), s
  CRACK_K:3.5,DOB_M:120,       // repedezett zóna / üregsugár; 120·W^(1/3) m alatt a robbanás bent marad
- NK_PRE_S:1.6,NK_GAP_S:.14,NK_FLASH_S:1.9,NK_GROW_S:1.3, // a jelenet: túltöltődés, csend előtte; a kettős villanás és a tágulás lassított hossza, s
- NK_FALL_S:2.4,NK_HUD_S:7,NK_END_S:11.5, // a mennyezet omlása (a detonáció után), a felirat, a jelenet vége, s
+ NK_PRE_S:4,NK_GAP_S:.14,NK_FLASH_S:1.9,NK_GROW_S:1.3, // a jelenet: túltöltődés, csend előtte; a kettős villanás és a tágulás lassított hossza, s
+ NK_FALL_S:2.4,NK_HUD_S:10.4,NK_END_S:14, // a mennyezet omlása (a detonáció után), a felirat, a jelenet vége, s
  NK_R0:.02,NK_R1:12,NK_COOL_S:2.6, // a lassított idő kezdete (a minimumhoz) és vége (a 2. csúcshoz képest); az izzás hűlési ideje, s
  NK_ZOOM:.7,NK_CAM_M:60, // sekély robbanás: a kamera távolítása; ennél kisebb mélységben emelkedik fel a felszínhez, m
  CAV_R_MIN:3,CAV_R_MAX:16,CAV_ROOF_M:4,CAV_FLAT:.85, // a megmaradó üreg sugarának határai, legkisebb fedőkőzet, m; magasság / szélesség
