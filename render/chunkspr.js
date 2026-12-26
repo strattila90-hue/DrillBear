@@ -1,4 +1,4 @@
-/* render/chunkspr.js – a repülő kőtörmelék (chunk, index.html) előre sütött képei (v7.78). Fúrás közben képkockánként 100–150 darab repül, darabonként
+/* render/chunkspr.js – a repülő kőtörmelék (chunk, index.html) előre sütött képei (v7.79). Fúrás közben képkockánként 100–150 darab repül, darabonként
    egy kitöltés és két körvonal helyett egyetlen másolás. Alak: SH változat a darab sorszámából; szín: egy sor a képlapon. A réteg színe a mélységgel folyamatosan
    változik: a közeli színek (QS lépcső csatornánként) közös sort kapnak, így fúrás közben nem sül újra a lap. */
 (function(W){

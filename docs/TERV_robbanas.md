@@ -1,4 +1,4 @@
-# Robbanás-jelenet, megmaradó roncs, hangár (v7.78)
+# Robbanás-jelenet, megmaradó roncs, hangár (v7.79)
 
 Tulajdonosi kérés, jóváhagyva. Zuhanás, túlhevülés és elkopott fej: egy közös jelenet; összeroppanás: a régi jelenet mentődrónnal.
 

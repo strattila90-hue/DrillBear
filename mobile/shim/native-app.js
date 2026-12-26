@@ -3,8 +3,8 @@
    - Frissítés gomb: a GitHub legújabb kiadásából letölti az új játék-csomagot (web-bN.zip) és újraindul vele (mentés megmarad);
      ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény -> Android telepítő)
    - automatikus frissítés (v6.04, v7.76): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti az új
-     csomagot, és csak a nyugvó főmenüben vagy a háttérben vált át rá: játék, mérés és üzenetírás közben soha. Egy verzióval naponta egyszer
-     próbálkozik magától: ha a frissítő visszaállt a régi csomagra, nem kezdi újra (különben a régi és az új verzió felváltva töltődne be)
+     csomagot, és csak a nyugvó főmenüben vagy a háttérben vált át rá: játék, mérés és üzenetírás közben soha. A hibás csomagot
+     egy napig nem próbálja újra, a félbeszakadt váltást igen, naponta legfeljebb háromszor (különben a régi és az új verzió felváltva töltődne be)
    - az app (APK) magától is frissül (v7.70), ha a natív rész változott: Android 12-től a háttérben letölti, és csendben telepíti, amikor az app
      a háttérben van; ha ez nem megy (régebbi Android, nincs engedély, a rendszer jóváhagyást kér), a játék verziónként egyszer felajánlja
    - kényszerített frissítés: a kiadásban lévő policy-w<minWeb>-a<minApk>.txt szerint a túl régi csomag/app nem indul frissítés nélkül */
@@ -133,12 +133,18 @@ function applySafe(){if(!pending||!UPD||applying)return;if(!safe()||!menu()||tes
  applying=true;const p=pending;say(t('{i:arrU} Új verzió – frissítés…','{i:arrU} New version – updating…'));
  setTimeout(()=>{applying=false;if(pending!==p)return;if(!menu()||testing())return applySafe();/* közben elindult a játék */swap(p)},1500)}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-// egy verzióval naponta egyszer próbálkozik; sikeres indulás után az új csomag sorszáma már nem kisebb, így a jegy tárgytalan
-const TRY_K='cq-upd-try',RETRY=24*36e5;
-const tried=n=>{const a=String(LS.get(TRY_K)||'').split(':');return +a[0]===n&&Math.abs(Date.now()-(+a[1]||0))<RETRY};
-function swap(p){pending=null;gone=true;LS.set(TRY_K,p.n+':'+Date.now());try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{})}
-// ha a frissítő visszaállt a régi csomagra, a napló (és így a tesztelő jelentése) megmutatja
-setTimeout(()=>{try{const n=parseInt(LS.get(TRY_K)||'0',10);if(n>NA.build&&W.DLOG)W.DLOG.add(W.DLOG.C.NOTE,0,0,'frissítés visszaállt: b'+n+' -> b'+NA.build)}catch(e){}},5e3);
+// v7.78: a frissítőt megkérdezzük, tényleg hibázott-e az új csomag. A hibásat egy napig nem próbálja újra; a félbeszakadt váltást
+// (pl. az Android közben leállította az appot, vagy újratelepítették) GAP után igen, de egy nap alatt legfeljebb MAX_TRY-szor
+const TRY_K='cq-upd-try',BAD_K='cq-upd-bad',RETRY=24*36e5,GAP=10*60e3,MAX_TRY=3;
+const ticket=k=>{const a=String(LS.get(k)||'').split(':');return{n:+a[0]||0,age:Math.abs(Date.now()-(+a[1]||0)),c:+a[2]||1}};
+const tried=n=>{const b=ticket(BAD_K),a=ticket(TRY_K);return b.n===n&&b.age<RETRY||a.n===n&&(a.age<GAP||a.c>=MAX_TRY&&a.age<RETRY)};
+let why0='';
+const failed=Promise.race([new Promise(r=>setTimeout(r,1500)),(async()=>{try{const r=UPD&&UPD.getFailedUpdate&&await UPD.getFailedUpdate(),n=+String(r&&r.bundle&&r.bundle.version||'').replace(/^b/,'')||0;
+ if(n>NA.build){LS.set(BAD_K,n+':'+Date.now());why0='nem jelzett időben'}}catch(e){}})()]);
+function swap(p){const a=ticket(TRY_K);pending=null;gone=true;LS.set(TRY_K,p.n+':'+Date.now()+':'+(a.n===p.n&&a.age<RETRY?a.c+1:1));try{if(typeof W.save==='function')W.save()}catch(e){}
+ UPD.set({id:p.id}).catch(e=>{LS.set('cq-upd-err',String(e&&e.message||e).slice(0,120))})}
+// ha a frissítő visszaállt a régi csomagra, a napló (és így a tesztelő jelentése) megmutatja, az okkal együtt
+setTimeout(()=>{try{const a=ticket(TRY_K);if(a.n>NA.build&&W.DLOG)W.DLOG.add(W.DLOG.C.NOTE,0,0,'frissítés visszaállt: b'+a.n+' -> b'+NA.build+' ('+(why0||LS.get('cq-upd-err')||'félbeszakadt')+', '+a.c+'. próba)')}catch(e){}},5e3);
 async function autoUpd(force){
  if(!UPD||busy||!navigator.onLine)return;
  const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<EVERY-5e3)return;
@@ -147,6 +153,7 @@ async function autoUpd(force){
   LS.set('cq-upd-last',String(now));
   best=await newest();if(!best)return;
   if(await enforce(best)){best=null;return}
+  await failed;
   if(best.n<=NA.build||tried(best.n)||(pending&&pending.n>=best.n))return;
   const b=await getBundle(best);
   pending={n:best.n,id:b.id};

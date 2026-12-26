@@ -77,7 +77,7 @@ const DMG={P:[],B:null,hot:0,lastHp:100,tt:0,
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
  explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}try{if(W.DLOG){const k=info&&info.k;DLOG.lost(why||'A páncél elvesztette a védőképességét.',S.depth,k==='impact'||k==='heat'||k==='lava'||k==='fuel'?k:'other',info&&info.v,info&&info.tol)}}catch(e){}/* v7.15: a robbanás oka a diagnosztikai naplóba */const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};if(info&&info.k==='core'&&info.w){D.pend.x=S.x;D.pend.r=info.r;D.pend.y=info.w}
-  D.pend.wk=DOOM.mark();if(!D.pend.r)D.pend.x=S.x;/* v7.78: a roncs helye (js/doom.js) */
+  D.pend.wk=DOOM.mark();if(!D.pend.r)D.pend.x=S.x;/* v7.79: a roncs helye (js/doom.js) */
   DMG.B={t:0,kind:info&&info.k==='crush'?'crush':info&&info.k==='core'&&info.w&&W.NUK?'nuke':'',x:S.x,d:S.depth,podT:0};
   S.hp=0;/* v7.46: a páncél nem lehet negatív */S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg(DMG.B.kind==='nuke'?NUK.TX.go:DMG.B.kind?CRH.TX.go:'{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
  boom(dt){const B=DMG.B;if(B.kind==='crush')return CRH.boom(B,dt);if(B.kind==='nuke')return NUK.boom(B,dt);DOOM.boom(B,dt)},

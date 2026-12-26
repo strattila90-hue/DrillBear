@@ -9,7 +9,7 @@ const gov=(fps,hz)=>{const g=boot(),sb=g.sb,G=sb.Gov,S=g.T.S;S.set.fps=fps;G.set
 /* a munkaidő modellje: teljes sebességen a képkockaköz `full` ms; takarékos szinten a mért (munkaidő×1,3) érték `work` ms */
 const sim=(G,sb,full,work,tot)=>{let n=0,last=G.lr;for(let t=0;t<tot;){const half=sb.MOB.half(),ms=half?work:full;G.frame(ms);t+=half?1000/30:ms;if(G.lr!==last){n++;last=G.lr}}return n};
 t('120 Hz-es kijelzőn, ahol a gép csak ~50 fps-t bír (20 ms), és takarékos szinten a munka 14 ms: 5 percen át legfeljebb 1 váltás (eddig 30 mp-enként oda-vissza)',()=>{
- const a=gov(null,120);const n=sim(a.G,a.sb,20,14,300000);ok(n<=1,'váltások: '+n);eq(a.G.c60,1,'v7.78: egyenletes 60-as fokozat');eq(a.G.lr,0,'nem esik 30-ra');eq(a.sb.MOB.fps(),60)});
+ const a=gov(null,120);const n=sim(a.G,a.sb,20,14,300000);ok(n<=1,'váltások: '+n);eq(a.G.c60,1,'v7.79: egyenletes 60-as fokozat');eq(a.G.lr,0,'nem esik 30-ra');eq(a.sb.MOB.fps(),60)});
 t('a kilépés a TELJES célhoz mér: ha a munka a teljes célidő HYST_K-szorosa alatt van, visszalép',()=>{
  const a=gov(null,60);a.G.lr=1;a.G.cool=0;for(let i=0;i<3000;i++)a.G.frame(8);eq(a.G.lr,0,'8 ms munka 60-as célnál: visszalép');
  const b=gov(null,60);b.G.lr=1;b.G.cool=0;for(let i=0;i<3000;i++)b.G.frame(14);eq(b.G.lr,1,'14 ms > 0,75×16,7: marad')});

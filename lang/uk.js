@@ -2579,6 +2579,9 @@ W.I18N_PACK={
 "{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Пальне скінчилося. Кнопка ДОДОМУ все одно підніме тебе.",
 "{i:fuel} Fuel is running low: {0} left":"{i:fuel} Пальне закінчується: ще {0}",
 "Fuel":"Пальне",
-"The fuel lasts for this many metres of drilling":"На стільки метрів буріння вистачить пального"
+"The fuel lasts for this many metres of drilling":"На стільки метрів буріння вистачить пального",
+"Email sent":"Лист надіслано",
+"Thank you for your feedback!":"Дякуємо за відгук!",
+"Not sent? Send again":"Не надіслано? Надіслати ще раз"
 };
 })(typeof window!=='undefined'?window:globalThis);

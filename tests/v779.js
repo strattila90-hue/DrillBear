@@ -1,10 +1,10 @@
 'use strict';
-/* v7.78: a pusztulás jelenete – gyűrődés, mentődrón, csendes villanás, megmaradó roncs, hangár (core/game/doom.js, js/doom.js, render/*). */
+/* v7.79: a pusztulás jelenete – gyűrődés, mentődrón, csendes villanás, megmaradó roncs, hangár (core/game/doom.js, js/doom.js, render/*). */
 const fs=require('fs'),path=require('path');
 module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),BAD=[NaN,Infinity,-Infinity,undefined,null,'x'];
 const at=(d,o={})=>{const g=boot(o),S=g.T.S;S.depth=d;S.tr=[['D',d]];S.tn=[[0,0,0,d]];S.fuel=500;S.st='idle';S.max=d;S.t0=1;g.frames(5);return g};
-group('Z200) v7.78: robbanás-jelenet, megmaradó roncs, hangár');
+group('Z200) v7.79: robbanás-jelenet, megmaradó roncs, hangár');
 t('gyűrődés: 0-nál ép, idővel egyre lapultabb, a határ alá nem megy; hibás bemenetre véges',()=>{const X=boot().sb,C=X.DOOMC,D=X.DOOMDATA,o=new Float32Array(D.N*3);C.crumple(o,D.N,0,7);for(let i=0;i<D.N;i++){eq(o[i*3],1);near(o[i*3+1],0,1e-9)}
  let p=new Float32Array(D.N).fill(1);for(let u=0;u<=1.001;u+=.1){C.crumple(o,D.N,u,7);for(let i=0;i<D.N;i++){ok(o[i*3]<=p[i]+1e-6);ok(o[i*3]>=D.CR_MIN-1e-6);p[i]=o[i*3]}}ok(p.some(v=>v<.6));for(const b of BAD){C.crumple(o,D.N,b,b);ok(o.every(Number.isFinite))}});
 t('villanás: egyetlen csúcs, teljes fehér, majd kihuny; „kevesebb mozgás” mellett tompított',()=>{const X=boot().sb,C=X.DOOMC,D=X.DOOMDATA;eq(C.flash(-1),0);eq(C.flash(0),0);eq(C.flash(D.HOLD_S*.9),1);let up=0,l=0,rise=true;for(let s=0;s<12;s+=.01){const v=C.flash(s);ok(v>=0&&v<=1);if(v>l+1e-9){if(!rise)up++;rise=true}else if(v<l-1e-9)rise=false;l=v;ok(C.flash(s,true)<=D.LOW_K+1e-9)}eq(up,0,'nincs második villanás');eq(C.flash(10),0);for(const b of BAD)ok(Number.isFinite(C.flash(b))&&Number.isFinite(C.sil(b)))});
@@ -23,5 +23,5 @@ t('60 fps-es fokozat: 120 Hz-en előbb a felbontás, aztán egyenletes 60, és c
  X.NET.falling=true;eq(X.MOB.fps(),0);X.NET.falling=false;G.rs=G.RS.length-1;run(30,12000);eq([G.lr,X.MOB.fps()],[1,30]);G.setMode('a');eq(G.c60,0);G.c60=1;S.set.fps=0;G.frame(8);eq(G.c60,0);
  S.set.fps=null;X.DLOG.P.hz=60;G.setMode('a');G.rs=G.RS.length-1;run(25,6000);eq([G.c60,G.lr],[0,1],'60 Hz-en a régi viselkedés')});
 t('sütött törmelék: egy másolás darabonként, nincs útvonalrajz; hibás bemenetre a régi út; sok szín sem növeli a képlapot',()=>{const X=boot().sb,C=X.CHSP,c=X.document.createElement('canvas').getContext('2d');ok(C.draw(c,1,2,3,-7,'#123456',1.2));for(let i=0;i<50;i++)ok(C.draw(c,1,2,3,i,'#0000'+(10+i),0));ok(C.st().rows<=48);const b0=C.st().baked;for(let i=0;i<400;i++)C.draw(c,1,2,3,i,'rgb('+(100+i%8)+',90,'+(60+i%5)+')',0);ok(C.st().baked-b0<=4,'közeli színek: közös sor');for(const b of[NaN,Infinity,0,-1])eq(C.draw(c,1,2,b,1,'#fff',0),false);eq(C.draw(c,NaN,2,3,1,'#fff',0),false)});
-t('fájlok: mindkét listában; a hangár képei a gyorsítótárban; bezáráskor felszabadul',()=>{const h=rd('index.html'),s=rd('sw.js');for(const f of['data/doom.js','core/game/doom.js','audio/doom.js','js/doom.js','render/wreckfx.js','render/escapepod.js','render/doomfx.js','render/hangar.js','render/chunkspr.js','ui/screens/blackbox.css'])ok(h.includes('"'+f+'"')&&s.includes("'"+f+"'"),f);ok(s.includes('iso_mach.png')&&s.includes('iso_worker.png'));ok(/HNG\.close\(m\)/.test(rd('js/blackbox.js')));ok(/VER='7\.78'/.test(h))});
+t('fájlok: mindkét listában; a hangár képei a gyorsítótárban; bezáráskor felszabadul',()=>{const h=rd('index.html'),s=rd('sw.js');for(const f of['data/doom.js','core/game/doom.js','audio/doom.js','js/doom.js','render/wreckfx.js','render/escapepod.js','render/doomfx.js','render/hangar.js','render/chunkspr.js','ui/screens/blackbox.css'])ok(h.includes('"'+f+'"')&&s.includes("'"+f+"'"),f);ok(s.includes('iso_mach.png')&&s.includes('iso_worker.png'));ok(/HNG\.close\(m\)/.test(rd('js/blackbox.js')));ok(/VER='7\.79'/.test(h))});
 };

@@ -21,7 +21,7 @@ const NUK={TX,O,
   const t=B.t-K.NK_PRE_S;if(W.NUKFX){NUKFX.step(t,dt);NUKFX.cam(t,dt)}if(B.t>=K.NK_END_S){if(W.LOOK)LOOK.reset();DMG.finish()}},
  HAP:[400,80,200,60,120],
  // az üregek listája a sírkövekből; csak a lista változásakor épül újra
- // v7.78: a roncs (wk) az üregben marad; ha nem volt nukleáris robbanás, a roncs körüli kis üreg ('wrk'). Csak a saját oldalán (túloldal).
+ // v7.79: a roncs (wk) az üregben marad; ha nem volt nukleáris robbanás, a roncs körüli kis üreg ('wrk'). Csak a saját oldalán (túloldal).
  list(){const tb=typeof S!=='undefined'&&S.tb,o=W.FAR&&FAR.side?FAR.side()|0:0;if(!Array.isArray(tb))return NONE;if(tb===src&&tb.length===n&&o===sd)return L;src=tb;n=tb.length;sd=o;L=[];
   for(let i=0;i<tb.length;i++){const b=tb[i];if(!b||!fin(b.x)||!fin(b.w))continue;const w=DOOMC.ok(b.wk);if(w&&(w.o|0)!==o)continue;const id=fin(b.t)?b.t:i,r=b.r>=K.CAV_R_MIN?Math.min(b.r,K.CAV_R_MAX,b.w-1):0;
    if(r>=K.CAV_R_MIN)L.push({id:'nuk_'+id,t:'nuk',x:b.x,d:b.w,rx:r,ry:r*K.CAV_FLAT,wk:w?DOOM.lay(w,r):null});

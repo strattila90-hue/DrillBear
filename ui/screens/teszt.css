@@ -18,3 +18,9 @@
 .m3mb p.tsN{margin:.8em 0 1em;color:#b9ab95;font-size:var(--text-sm)}
 .tsD{display:grid;gap:8px}
 .tsD>button{width:100%}
+/* v7.78: köszönet a levél után */
+.tsK{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:1em;padding:18px 14px;text-align:center;border:1px solid #b98a3a;border-radius:10px;background:radial-gradient(90% 80% at 50% 0,rgba(255,190,80,.16),transparent),#14100b}
+.tsKi{position:relative;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9ae,#f0a02c 55%,#8a4a0c);box-shadow:0 0 0 2px #1a0d04,0 0 0 4px #b98a3a,0 0 18px rgba(255,170,60,.45)}
+.tsKi::after{content:'';position:absolute;left:19px;top:11px;width:11px;height:21px;border:solid #2a1004;border-width:0 5px 5px 0;transform:rotate(42deg)}
+.tsK b{font:700 20px/1.2 var(--font-display);color:#ffd98a}
+.m3mb .tsK p{margin:0 0 4px;font-size:16px}
