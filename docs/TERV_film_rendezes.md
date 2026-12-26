@@ -20,6 +20,12 @@ Egy bányász olyan könyvet olvas, amelynek hiányzik a vége; a föld megmozdu
 | dawn, cabin | napos hajnal | hajnal előtti sötét, köd, a gép lámpái; a műszer mutatója is a szívverésre rezdül |
 | last | a kéz szemet rajzol | a kéz a hiányzó utolsó lapra rajzolja a szemet: bezárul a kör |
 
+## A találkozás (tulajdonosi kérés a v7.82 első videója után: „sokkal titokzatosabb”)
+- coil: sötétben alszik a mag körül, csak a szívverés fénye villantja fel; a gép szikrája a végén kialszik.
+- rise: ködből derengő szarvak és tüskés hát, háttérfényben; a gép lámpái elalszanak.
+- maw: a lámpa a pikkelyeit tapogatja, a lehelete eloltja; a zene négy ütésére egy-egy részlet villan fel.
+- eye: a szeme itt nyílik ki először és egyetlenegyszer.
+
 ## Egységes kép
 - Egy színvilág: feketésbarna alap, borostyán fény, kevés hideg kékeszöld. Egyetlen fényforrás jelenetenként, a többi árnyék.
 - Azonos képpontméret, körvonal és szemcse minden jelenetben.
