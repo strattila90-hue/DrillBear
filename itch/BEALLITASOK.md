@@ -10,7 +10,7 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Kind of project | **Downloadable** | **HTML** |
 | Release status | Released | Demo, ha választható, különben Released |
 | Pricing | Paid, **6 USD** minimum | No payments |
-| Uploads | `DrillBear-windows-7.72.zip` (Windows), `DrillBear-android-7.72.apk` (Android) | `DrillBear-demo-web-7.72.zip`, „played in the browser” bejelölve |
+| Uploads | `DrillBear-windows-7.73.zip` (Windows), `DrillBear-android-7.73.apk` (Android) | `DrillBear-demo-web-7.73.zip`, „played in the browser” bejelölve |
 | Embed options | – | 1100 × 700, Mobile friendly, Fullscreen button |
 | Description | `en/page.md`, alatta `hu/page.md` | `en/demo.md`, alatta `hu/demo.md` |
 | Genre | Simulation | Simulation |
