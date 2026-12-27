@@ -8,7 +8,7 @@
      node tools/perf/world.js --port 8000 --dpr 3.25 --nat 1 --depth 700 --zoom 1 --label mely
      node tools/perf/world.js --port 8000 --dpr 3.25 --nat 1 --depth 48 --zoom 2 --sky 1 --label felszin48
    Kapcsolók: --dpr (eszköz pixelarány), --nat 1 (natív felbontás kényszerítése), --depth (m), --zoom (LOOK.z), --sky 1 (a kamera úgy,
-   hogy a felszín is a képen legyen), --rl 0 (Élethű effektek ki, alapérték), --ms (mérési idő), --settle (beállási idő), --py (rögzített nézelődő eltolás: két változat összevetéséhez ugyanaz a kép), --guard 0 (a rajzmunka-őr világ-lépései kikapcsolva: a sütött darabok hatása külön), --shot fájl.png (képernyőkép a mérés végén), --mbk 0 (v7.87: a sütött gép helyett a régi, Pixi-másolós út – összevetéshez). */
+   hogy a felszín is a képen legyen), --rl 0 (Élethű effektek ki, alapérték), --ms (mérési idő), --settle (beállási idő), --py (rögzített nézelődő eltolás: két változat összevetéséhez ugyanaz a kép), --guard 0 (a rajzmunka-őr világ-lépései kikapcsolva: a sütött darabok hatása külön), --shot fájl.png (képernyőkép a mérés végén), --mbk 0 (v7.89: a sütött gép helyett a régi, Pixi-másolós út – összevetéshez). */
 'use strict';
 const {chromium}=require('playwright');
 const A={port:8000,dpr:2,nat:0,depth:700,zoom:1,sky:0,rl:0,ms:6000,settle:12000,guard:1,py:NaN,label:'',shot:'',mbk:1};

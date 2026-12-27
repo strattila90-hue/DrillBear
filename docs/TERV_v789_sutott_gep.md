@@ -1,4 +1,4 @@
-# TERV – v7.87: sütött, háromrétegű gép (a WebGL-másolás megszüntetése)
+# TERV – v7.89: sütött, háromrétegű gép (a WebGL-másolás megszüntetése)
 
 Állapot: **4. lépés kész** (audit), VER 7.87, `drillup-v320`.
 

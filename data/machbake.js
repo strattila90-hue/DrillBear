@@ -1,4 +1,4 @@
-/* data/machbake.js – v7.87: a sütött, háromrétegű gép állandói (terv: docs/TERV_v787_sutott_gep.md). Csak adat, befagyasztva.
+/* data/machbake.js – v7.89: a sütött, háromrétegű gép állandói (terv: docs/TERV_v789_sutott_gep.md). Csak adat, befagyasztva.
    A gép teste és feje egyszer sül a Pixi-jelenetből (állapotváltáskor), a lánctalpat a Canvas2D rajzolja láncszemenként:
    így normál játékban a gép miatt nincs képkockánkénti WebGL -> 2D másolás. */
 (function(W){

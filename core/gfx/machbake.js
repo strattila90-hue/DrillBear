@@ -1,4 +1,4 @@
-/* core/gfx/machbake.js – v7.87: a sütött gép tiszta számításai (MBKC). Nincs DOM, Canvas, Pixi: Node alatt is fut, tesztelhető.
+/* core/gfx/machbake.js – v7.89: a sütött gép tiszta számításai (MBKC). Nincs DOM, Canvas, Pixi: Node alatt is fut, tesztelhető.
    • scq: a képernyő-lépték (px/m) lépcsőzése – a sütött kép ehhez a léptékhez készül;
    • phase / blur / q: a fej fázisa, az elmosódás, a kosz és az izzás fokozatai;
    • loop: a láncszalag pontja ívhossz szerint (js/gfxmach.js GMACH.loop azonos képlete, a rugóút-táblával);

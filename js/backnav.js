@@ -17,6 +17,7 @@ const root=()=>!!id('mm');
 const STEP=[
  ()=>!!(W.INTRO&&INTRO.on)&&(INTRO.end(),true),
  ()=>!!(W.EPI&&EPI.on)&&(EPI.end(),true),
+ ()=>!!(W.GMO&&GMO.on&&W.GSC)&&(GSC.back(),true),
  ()=>!!(W.CERT&&CERT.on)&&(CERT.close(),true),
  ()=>!!(W.BOOK&&BOOK.on)&&(BOOK.close(),true),
  ()=>!!(W.CUT&&CUT.on)&&(CUT.end(),true),

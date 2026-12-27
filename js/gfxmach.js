@@ -101,7 +101,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   for(let u=0;u<UN;u++){const v=new Float32Array(NV*2),uv=new Float32Array(NV*2),ix=new Uint16Array(M*6);
    for(let i=0;i<M;i++){const a=i*2,o=i*6;ix[o]=a;ix[o+1]=a+1;ix[o+2]=a+2;ix[o+3]=a+1;ix[o+4]=a+3;ix[o+5]=a+2}
    const me=new P.SimpleMesh(GMACH.T.link.tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;me.gk='link';me.tint=D.LINK_TINT;reg(me);
-   const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C(),X:new Float32Array(10),Z:new Float32Array(10),n:0,xr:0,xf:0};/* v7.87: a futómű-pontok forgóvázanként (a sütött út láncához) */
+   const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C(),X:new Float32Array(10),Z:new Float32Array(10),n:0,xr:0,xf:0};/* v7.89: a futómű-pontok forgóvázanként (a sütött út láncához) */
    U.c.addChild(me);/* v7.25.1: a lánc szintfénye – ugyanaz a geometria (a pufferek közösek), ADD keverés */U.ma=null;if(P.Mesh&&P.MeshMaterial){const ma=new P.Mesh(me.geometry,new P.MeshMaterial(GMACH.T.link.tex));ma.gk='link';ma.blendMode=P.BLEND_MODES.ADD;ma.visible=false;reg(ma);U.c.addChild(ma);U.ma=ma}for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);s.tint=D.WHEEL_TINT;U.c.addChild(s);U.w.push(s)}
    U.sk=reg(GMACH.spr('sprk',D.SPRK_PIV[0]/D.PH.sprk[0],D.SPRK_PIV[1]/D.PH.sprk[1]));U.sk.scale.set(D.SPRK_R_M/D.SPRK_R_PX);U.sk.tint=D.WHEEL_TINT;U.c.addChild(U.sk);
    U.id=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));U.id.scale.set(D.IDLER_R_M/D.ROAD_R_PX);U.id.tint=D.WHEEL_TINT;U.c.addChild(U.id);
@@ -163,7 +163,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  wm:null,
  warm(app,LF){const r=GMACH.root,t=GMACH.tr,g=GMACH.mg,m0=t.mask,v0=g.visible,tv=t.visible,a=r.rotation;try{r.rotation=a+.3;t.visible=true;t.mask=g;g.visible=true;GMACH.joint(.2,LF);app.renderer.render(GMACH.top)}catch(e){}r.rotation=a;t.mask=m0;g.visible=v0;t.visible=tv},
  // a gép kirajzolása a Pixi-nézetbe és a kivágás beillesztése a világ-pufferbe (OUTL hívja: m a gép mátrixa, T a körvonal, b* a kivágás)
- /* v7.87: a jelenet állapota (színek, kosz, fej, lánctalp, csukló) – a render() és a sütött út (render/machbake.js) közös előkészítése; a nézet méretét nem állítja */
+ /* v7.89: a jelenet állapota (színek, kosz, fej, lánctalp, csukló) – a render() és a sütött út (render/machbake.js) közös előkészítése; a nézet méretét nem állítja */
  prep(x,m,T){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
   if(GMACH.app!==G.app)GMACH.boot(P);GMACH.tex();
   const o=GMACH.mo||E0,trk=Number.isFinite(o.trk)?o.trk:0,dep=Number.isFinite(o.dep)?o.dep:0,LF=W.TBM&&Number.isFinite(TBM.L)?TBM.L:0;

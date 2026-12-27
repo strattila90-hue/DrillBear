@@ -1,4 +1,4 @@
-/* DrillUp – v7.87: a sütött, háromrétegű gép (terv: docs/TERV_v787_sutott_gep.md). Számok: data/machbake.js (MBKDATA), képletek: core/gfx/machbake.js (MBKC).
+/* DrillUp – v7.89: a sütött, háromrétegű gép (terv: docs/TERV_v789_sutott_gep.md). Számok: data/machbake.js (MBKDATA), képletek: core/gfx/machbake.js (MBKC).
    A Pixi-gép (js/gfxmach.js GMACH) eddig minden képkockában a WebGL-nézetbe rajzolt, és a kivágás drawImage-dzsel került a 2D világ-pufferbe:
    ez a másolás (GPU-szinkron) volt a gép költségének szinte egésze. Itt a Pixi csak SÜT (állapotváltáskor, RenderTexture + extract), a rajz C2D:
    1. statikus test – körvonal, festett test, díszítés, kosz: egy sütött kép (kulcs: lépték-lépcső, körvonal, test-kép és szín, kosz-fok);

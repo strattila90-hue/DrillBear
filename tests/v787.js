@@ -1,95 +1,31 @@
 'use strict';
-/* v7.87 – a sütött, háromrétegű gép tiszta számításai (core/gfx/machbake.js, data/machbake.js). Terv: docs/TERV_v787_sutott_gep.md */
+/* v7.87 – lopakodás Gro'Mor mellett a lézerszkenneren. Terv: docs/TERV_lopakodas.md */
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 module.exports=({group,t,eq,ok,near,boot})=>{
-group('v7.87) sütött gép – tiszta számítások');
-const g0=boot(),C=g0.sb.MBKC,D=g0.sb.MBKDATA,GD=g0.sb.GMDATA;
-t('v7.87 betöltés: a két fájl az index.html és a sw.js listáján, az adat befagyasztva, az MBKC DOM nélkül fut',()=>{
- const h=rd('index.html'),sw=rd('sw.js');for(const f of['data/machbake.js','core/gfx/machbake.js']){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
- ok(h.indexOf('data/machbake.js')<h.indexOf('core/gfx/machbake.js'),'előbb az adat');ok(Object.isFrozen(D));ok(C&&D);
- ok(!/document|window\.|getContext|PIXI/.test(rd('core/gfx/machbake.js').replace(/typeof window!=='undefined'\?window:globalThis/,'')),'tiszta modul')});
-t('v7.87 lépték-lépcső: oktávonként SC_STEPS lépcső, monoton, a tartományon kívül és hibás értékre 0',()=>{
- near(C.scq(64,D),64,1e-9);near(C.scq(64*Math.pow(2,1/D.SC_STEPS),D),64*Math.pow(2,1/D.SC_STEPS),1e-9);eq(C.scq(65,D),64,'1,5% eltérés ugyanaz a lépcső');
- let p=0;for(let s=D.SC_MIN;s<=D.SC_MAX;s*=1.013){const q=C.scq(s,D);ok(q>=p,'monoton '+s);ok(Math.abs(Math.log2(q/s))<=.5/D.SC_STEPS+1e-9,'legfeljebb fél lépcső '+s);p=q}
- for(const v of[0,-5,NaN,Infinity,-Infinity,undefined,null,'x',D.SC_MIN*.99,D.SC_MAX*1.01,1e9])eq(C.scq(v,D),0,String(v))});
-t('v7.87 fej-fázis: a horony-periódus (2·HALF_PX csempe-képpont) N_PH fázisa; negatív, nagyon nagy és hibás szögre is 0…N_PH−1',()=>{
- const R=GD.FLUTE_REV_PX,H=GD.FLUTE_HALF_PX,N=D.N_PH,per=2*Math.PI*2*H/R;/* egy horony-periódus szögben */
- eq(C.phase(0,R,H,N),0);eq(C.phase(per,R,H,N),0,'egy teljes periódus');eq(C.phase(per/2,R,H,N),N/2,'fél periódus');eq(C.phase(per*(1-.2/N),R,H,N),0,'a periódus vége visszafordul 0-ra');
- for(const v of[-1,-1e7,1e7,1e15,NaN,Infinity,undefined]){const i=C.phase(v,R,H,N);ok(Number.isInteger(i)&&i>=0&&i<N,String(v)+' → '+i)}
- for(let k=0;k<N;k++)eq(C.phase(per*k/N,R,H,N),k,'k='+k);eq(C.phase(1,R,H,0),0,'0 fázisszám sem oszt nullával')});
-t('v7.87 fokozatok: kosz, elmosódás, izzás 0…n, oda-vissza; 0 és hibás bemenet 0, túllógó érték a szélső fok',()=>{
- eq(C.q(0,16),0);eq(C.q(1,16),16);eq(C.q(.5,16),8);eq(C.q(2,16),16);eq(C.q(-1,16),0);eq(C.q(NaN,16),0);eq(C.q(.5,0),1,'n≥1');
- for(let i=0;i<=16;i++)eq(C.q(C.uq(i,16),16),i);eq(C.uq(99,16),1);eq(C.uq(-3,16),0)});
-// a GMACH.loop (js/gfxmach.js) a futó játékban: a pálya képlete azonos
-const sbL=(()=>{const G=g0.sb.GMACH;G.Q=new Float32Array(3);G.CX=new Float32Array(10);G.CZ=new Float32Array(10);return G})();
-t('v7.87 láncszalag: a MBKC.loop pontosan a GMACH.loop pályája – egyenesen, íven, rugóúttal is',()=>{
- const G=sbL,Q=new Float32Array(3),X=G.CX,Z=G.CZ;X.set([-12,-11,-8,-5,-2,-1]);Z.set([0,.05,-.08,.12,.02,0]);G.CN=6;
- const xr=-12,xf=-1,r=GD.TRK_R,cy=GD.TRK_CY,L2=xf-xr,Pm=C.per(xr,xf,r);
- for(let s=-30;s<60;s+=.137){G.loop(s,xr,xf,L2,Pm,r,cy);C.loop(Q,s,xr,xf,L2,Pm,r,cy,GD.TRK_SAG,X,Z,6);for(let i=0;i<3;i++)near(Q[i],G.Q[i],1e-5,'s='+s+' i='+i)}});
-t('v7.87 láncszem-csempék: egész számú csempe a hurkon, a csempék a pályán vannak, a fázis a csempe hosszával periodikus',()=>{
- const Q=new Float32Array(3),O=new Float32Array(400),X=new Float32Array(10),Z=new Float32Array(10),xr=-12,xf=-1,r=GD.TRK_R,cy=GD.TRK_CY,Pm=C.per(xr,xf,r),lm=C.lm(Pm,GD.LINK_M);
- const n=C.links(O,130,Q,0,xr,xf,r,cy,GD.TRK_SAG,GD.LINK_M,X,Z,0);eq(n,Math.round(Pm/GD.LINK_M));near(n*lm,Pm,1e-9);ok(Math.abs(lm-GD.LINK_M)<GD.LINK_M*.05,'a csempe hossza ≈ LINK_M');
- // az első csempe közepe a felső ág elején, fél csempényire
- near(O[0],xr+lm/2,1e-5);ok(Math.abs(O[2])<.05,'a felső ágon közel vízszintes (csak a belógás dönti)');
- // egy csempényi elmozdulás ugyanazt a képet adja (a k. csempe a k+1. helyére lép)
- const P=new Float32Array(400);C.links(P,130,Q,lm,xr,xf,r,cy,GD.TRK_SAG,GD.LINK_M,X,Z,0);for(let i=0;i<n*3;i++)near(P[i],O[i],1e-4,'i='+i);
- // a szomszédos csempék középpontjai legfeljebb egy csempényire vannak
- for(let k=0;k<n;k++){const a=k*3,b=((k+1)%n)*3;ok(Math.hypot(O[b]-O[a],O[b+1]-O[a+1])<=lm*1.02,'k='+k)}
- const m=C.links(O,10,Q,0,xr,xf,r,cy,GD.TRK_SAG,GD.LINK_M,X,Z,0);eq(m,10,'legfeljebb max')});
-t('v7.87 láncszem-csempék szélső esetek: 0 hosszú vagy fordított forgóváz, 0 sugár, hibás fázis – nincs hiba, nincs NaN',()=>{
- const Q=new Float32Array(3),O=new Float32Array(400).fill(7),X=new Float32Array(10),Z=new Float32Array(10);
- eq(C.links(O,130,Q,0,-3,-3,.45,1.55,GD.TRK_SAG,GD.LINK_M,X,Z,0),0);eq(C.links(O,130,Q,0,-1,-3,.45,1.55,GD.TRK_SAG,GD.LINK_M,X,Z,0),0);eq(C.links(O,130,Q,0,-5,-1,0,1.55,GD.TRK_SAG,GD.LINK_M,X,Z,0),0);
- for(const v of[NaN,Infinity,-1e9,1e12]){const n=C.links(O,130,Q,v,-12,-1,.45,1.55,GD.TRK_SAG,GD.LINK_M,X,Z,0);ok(n>0);for(let i=0;i<n*3;i++)ok(Number.isFinite(O[i]),String(v)+' i='+i)}
- ok(Number.isFinite(C.lm(10,0))&&C.lm(10,0)>0);ok(Number.isFinite(C.lm(0,GD.LINK_M)))});
-t('v7.87 tár: LRU a legrégebbi foglalt bejegyzést adja, üres tárnál −1; képméret MB-ban; a sütött kép oldala korlátos',()=>{
- const U=new Float64Array([5,2,9,1]),used=new Uint8Array([1,1,1,0]);eq(C.lru(U,used,4),1);used[1]=0;eq(C.lru(U,used,4),0);eq(C.lru(U,new Uint8Array(4),4),-1);
- near(C.mb(1000,1000),4,1e-12);eq(C.mb(NaN,5),0);eq(C.mb(-3,5),0);
- eq(C.side(18.3,100,D),1830+2*D.PAD_PX);eq(C.side(18.3,1e4,D),0,'MAX_PX fölött nincs sütés');eq(C.side(0,0,D),2*D.PAD_PX);eq(C.side(NaN,50,D),2*D.PAD_PX);
- ok(C.side(18.3,D.SC_MAX,D)>0||18.3*D.SC_MAX>D.MAX_PX,'a legnagyobb léptéknél a kép vagy belefér, vagy a régi út fut')});
-t('v7.87 zero-GC: a képkockánként hívott MBKC-függvények forrása foglalás nélküli',()=>{const src=rd('core/gfx/machbake.js');
- for(const f of['scq(','frac(','phase(','q(v','off(','loop(Q','links(O','lru(']){const i=src.indexOf(' '+f),j=src.indexOf('\n',src.indexOf('\n',i)+1);ok(i>0,f);const b=src.slice(i,src.indexOf('\n ',i+2)>0?src.indexOf('\n ',i+2):j);
-  const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\.map\(|\.filter\(|\.slice\(|\.push\(/);ok(!m,f+(m?' → '+m[0]:''))}});
-
-group('v7.87) sütött gép – bekötés');
-// a kamu PIXI és a gép-felállás a tests/gfxmach705.js-ből (ugyanaz a jelenet), sütéshez RenderTexture + extract
-const RG=(()=>{const src=rd('tests/gfxmach705.js'),i0=src.indexOf('const mkP='),i1=src.indexOf("\nt('adatok");return new Function('boot','fs','rd',src.slice(i0,i1)+';return{mkP,rig}')(boot,fs,rd)})();
-const mk=(o={})=>{const r=RG.rig(),sb=r.sb,GM=r.GM;GM.force=true;GM.form=()=>true;r.g.frames(1);const cnt=r.cnt;cnt.ext=0;
- r.P.RenderTexture={create:q=>({width:q.width,height:q.height,resize(w,h){this.width=w;this.height=h}})};
- if(!o.noext)r.G.app.renderer.extract={canvas:rt=>{cnt.ext++;return{width:rt.width,height:rt.height}}};
- const ops={draw:0,blit:0,bad:0};const x={canvas:{width:1000,height:600},imageSmoothingEnabled:true,globalAlpha:1,globalCompositeOperation:'source-over',save(){},restore(){},translate(){},rotate(){},beginPath(){},rect(){},clip(){},
-  setTransform(...a){if(a.some(v=>!Number.isFinite(v)))ops.bad++},drawImage(v,...a){if(v===r.G.view)ops.blit++;else ops.draw++;if(a.some(q=>!Number.isFinite(q)))ops.bad++}};
- sb.TRK=sb.TRK||{};if(!sb.TRK.units||!sb.TRK.units())sb.TRK.units=()=>[[-12.6,-8.8],[-6.4,-2.6]];
- const m={a:40,b:0,c:0,d:40,e:600,f:300};GM.mo={trk:1.3,dep:0,stroke:.2,ts:0};return{r,sb,GM,MBK:sb.MBK,D:sb.MBKDATA,x,ops,cnt,m}};
-const run=(q,n)=>{let ok2=0;for(let i=0;i<n;i++){const v=q.MBK.draw(q.x,q.m,2,0,0,1000,600);if(v)ok2++;else{q.GM.render(q.x,q.m,2,0,0,1000,600)}}return ok2};
-t('v7.87 sütött út: STABLE képkocka után a test és a fej egyszer sül (2 extract), utána nincs Pixi-render és nincs WebGL-másolás; a kép véges számokból áll',()=>{
- const q=mk();ok(q.MBK.can(),'feltételek');const n=run(q,q.D.STABLE+20);eq(n,20,'a STABLE-adik képkockán a test, utána a fej sül (képkockánként egy), onnan a sütött út');eq(q.cnt.ext,2,'test + fej');
- const r0=q.cnt.render,b0=q.ops.blit;run(q,30);eq(q.cnt.render,r0,'nincs Pixi-render');eq(q.ops.blit,b0,'nincs WebGL → 2D másolás');ok(q.ops.draw>30*10,'C2D-rajz: test, fej, láncszemek, kerekek');eq(q.ops.bad,0,'nincs NaN / Infinity');
- eq(q.MBK.size()>=2,true);ok(q.MBK.mb>0&&q.MBK.mb<=q.D.MAX_MB)});
-t('v7.87 fej-fázisok: forgó fejnél legfeljebb N_PH × (BLUR_Q+1) sütés, utána a fázisok a tárból jönnek; a kosz fokváltása egy test-sütés',()=>{
- const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.D.N_PH,'fázisok: '+e1);
- for(let i=0;i<200;i++){SP.ph=i*.37;run(q,1)}eq(q.cnt.ext-e0,e1,'második kör: mind a tárból');
- const HM=q.sb.HMUD;if(HM){const e2=q.cnt.ext;HM.v=.5;run(q,2);eq(q.cnt.ext-e2,1,'kosz: egy újrasütés');HM.v=.5+.2/q.D.DIRT_Q;run(q,2);eq(q.cnt.ext-e2,1,'fokon belül nincs újabb')}});
-t('v7.87 visszaesés: extract nélkül, du_mbk=0 / ON mellett, csuklószögnél, a lánc hőizzásánál és lépték-váltás közben a régi Pixi-út fut; a prep nem fut kétszer',()=>{
- const a=mk({noext:1});eq(run(a,30),0);ok(a.ops.blit>0,'régi út: másolás');
- const b=mk();b.MBK.off=true;eq(run(b,30),0);b.MBK.off=false;
- const c=mk();run(c,c.D.STABLE+2);c.sb._jph=.2;eq(c.MBK.draw(c.x,c.m,2,0,0,1000,600),false,'csukló');c.sb._jph=0;
- const d=mk();run(d,d.D.STABLE+2);let pc=0;const op=d.GM.prep;d.GM.prep=function(){pc++;return op.apply(this,arguments)};d.GM.tracks=function(){return true};const otr=d.GM.trkTint;d.GM.trkTint=function(){otr.call(this);d.GM.tr.filters=d.GM.tfa};
- eq(d.MBK.draw(d.x,d.m,2,0,0,1000,600),false,'hőizzó lánc');eq(pc,1);d.GM.render(d.x,d.m,2,0,0,1000,600);eq(pc,1,'a render nem készíti elő újra');eq(d.GM.pp,false);
- const e=mk();run(e,e.D.STABLE+2);let n=0;const ex=e.cnt.ext;for(let i=0;i<20;i++){e.m.a=e.m.d=40*Math.pow(1.05,i);if(e.MBK.draw(e.x,e.m,2,0,0,1000,600))n++;else e.GM.render(e.x,e.m,2,0,0,1000,600)}ok(n<=3,'nagyítás-animáció alatt (a hiszterézis után) a régi út: '+n);eq(e.cnt.ext,ex,'közben nincs sütés');
- for(const v of[0,1e-9,NaN,1e6]){e.m.a=e.m.d=v;eq(e.MBK.draw(e.x,e.m,2,0,0,1000,600),false,'lépték '+v);e.GM.pp=false}});
-t('v7.87 színjátszó / izzó fény: a test és a fej hozzáadott fénye bármely színnel újrasütés nélkül (csatornánként egyszer sült kép); a régi kulcsban nincs szín',()=>{
- const q=mk(),LV=q.sb.LVT;let col=0x123456;LV.upd=function(){for(let i=0;i<3;i++){this.mul[i]=0xffffff;this.add[i]=i<2?col:0x334455;this.a[i]=.4;this.lv[i]=0}};/* a lánc színe a saját (kicsi) képe, színenként tárolva */run(q,q.D.STABLE+3);const t0=q.MBK.st.tint,e0=q.cnt.ext;ok(q.GM.bad.visible&&q.GM.ha.visible,'látszik');
- ok(t0>=6,'3 csatorna a testhez, 3 a kúphoz (+ a lánc és a kerekek kis képei)');for(let i=0;i<60;i++){col=(i*2654435761)&0xffffff;eq(q.MBK.draw(q.x,q.m,2,0,0,1000,600),true,'i='+i)}eq(q.MBK.st.tint,t0,'nincs új színezett kép');eq(q.cnt.ext,e0,'nincs újrasütés');eq(q.ops.bad,0)});
-t('v7.87 hiszterézis: a lépcső határán ingadozó lépték és körvonal nem süt újra',()=>{const q=mk(),C=q.sb.MBKC,D=q.D;const s0=C.scq(40,D),hb=s0*Math.pow(2,.5/D.SC_STEPS);q.m.a=q.m.d=hb*.995;run(q,D.STABLE+2);const e0=q.cnt.ext;
- for(let i=0;i<40;i++){q.m.a=q.m.d=hb*(i%2?.995:1.005);ok(q.MBK.draw(q.x,q.m,i%2?2:2.06,0,0,1000,600),'i='+i)}eq(q.cnt.ext,e0,'nincs újrasütés')});
-t('v7.87 tár: MAX_MB fölött a legrégebben használt réteg ürül, a használatban lévő marad; új Pixi-alkalmazásnál minden ürül',()=>{const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);
- for(let i=0;i<400;i++){q.m.a=q.m.d=20+i*.7;SP.ph=i;for(let k=0;k<q.D.STABLE+1;k++)run(q,1)}ok(q.MBK.mb<=q.D.MAX_MB+1e-9,'korlát: '+q.MBK.mb.toFixed(2));ok(q.MBK.st.evict>0,'ürítés történt');
- q.MBK.app={};q.MBK.draw(q.x,q.m,2,0,0,1000,600);eq(q.MBK.size(),0,'új alkalmazás: üres tár')});
-t('v7.87 bekötés: OUTL a GMACH.render előtt az MBK.draw-t kéri; a részecskék a világ menetébe olvadnak; Diagnosztika-sor; szkriptsorrend; zero-GC rajz',()=>{
- const h=rd('index.html'),sw=rd('sw.js');ok(/mb=MBK\.draw\(x,m,T,bx,by,bw,bh\)[\s\S]{0,160}?if\(!mb\)GMACH\.render\(x,m,T,bx,by,bw,bh\)/.test(h),'OUTL');
- ok(h.indexOf('js/gfxmach.js')<h.indexOf('render/machbake.js'),'a gép után');ok(sw.includes("'render/machbake.js'"));
- ok(/W\.MBK&&MBK\.act\)&&W\.GW&&GW\.on/.test(rd('js/gfxfx.js')),'részecskék');ok(/\['MBK','draw'\],\['MBK','bake'\]/.test(rd('js/fprof.js')),'Diagnosztika');
- const noGC=(b,w)=>{b=b.replace(/catch\(\w*\)\{[^}]*\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-30),m.index+30):''))};
- const M=boot().sb.MBK;for(const k of['draw','trk','spr','st2','find','can'])noGC(M[k].toString(),'MBK.'+k);
- ok(/a mesh hajlása/.test(rd('render/machbake.js')),'íves csempék szeletelve')});
+group('v7.87) lopakodás a lézerszkenneren');
+const g0=boot(),C=g0.sb.STLC,D=g0.sb.STEALTH,{mk,aim}=require('./gm787')({boot,ok}),DT=1/60;
+const play=(seed,need,pol,max=300)=>{const s=C.make(seed,need,0);while(s.t<max&&!s.won){pol(s);C.step(s,DT)}return s};
+t('v7.87 óvatosan vezetve mindig végigjátszható, a rövid változat is; az álló gépet sosem éri el',()=>{let T=0,F=0;for(let q=1;q<=8;q++){const s=play(q*7919,10,s=>{s.steer=aim(s)});ok(s.won,'mag '+q);eq(s.got,10);T+=s.t/8;F+=s.falls/8;const r=play(q*7919,3,s=>{s.steer=aim(s)});ok(r.won);ok(r.t<60,'rövid '+r.t);
+  const a=play(q*7919,10,s=>{s.mode=0},120);eq(a.falls,0);eq(a.got,0);eq(a.y,0)}ok(T>60&&T<170,'idő '+T);ok(F<3,'omlás '+F)});
+t('v7.87 a zajosabb tempó gyorsabb, de többször hallja meg; két omlás után könnyebb',()=>{let a=0,b=0,ta=0,tb=0;const h=(s,m)=>{s.mode=m;const e=Math.atan2(s.sx-s.x,Math.max(4,s.sy-s.y))-s.h;s.steer=Math.abs(e)<.05?0:Math.sign(e)};for(let q=1;q<=8;q++){const x=play(q*7919,10,s=>h(s,1)),y=play(q*7919,10,s=>h(s,2));a+=x.falls;b+=y.falls;ta+=x.t;tb+=y.t}ok(b>a,b+' > '+a);ok(tb<ta);
+ const s=C.make(1,10,0);s.mode=2;eq(C.hearR(s),260);s.falls=2;eq(C.hearR(s),195);s.mode=0;eq(C.hearR(s),0)});
+t('v7.87 szonda: elcsalja, legfeljebb a hatótávolságig repül, egyszerre egy, elfogy; üres koppintásra nem fogy',()=>{const s=C.make(5,10,0);s.mode=0;eq(C.probe(s,NaN,3),false);eq(s.probes,3);ok(C.probe(s,9000,0));near(s.pr.x,D.PROBE_MAX,1e-6);eq(C.probe(s,10,10),false);eq(s.probes,2);for(let i=0;i<60;i++)C.step(s,DT);eq(C.state(s),2);for(let i=0;i<400;i++)C.step(s,DT);ok(!s.pr.on);ok(C.probe(s,100,100));for(let i=0;i<400;i++)C.step(s,DT);ok(C.probe(s,100,100));for(let i=0;i<400;i++)C.step(s,DT);eq(C.probe(s,1,1),false)});
+t('v7.87 omlás: a darabok megmaradnak, a gép az utolsó darabnál folytatja, van szondája',()=>{const s=C.make(3,10,4);s.cx=12;s.cy=300;s.x=20;s.y=360;s.probes=0;s.fall=D.FALL_S;s.falls=1;eq(C.state(s),4);for(let i=0;i<125;i++)C.step(s,DT);eq(s.fall,0);eq(s.got,4);near(s.y,300,3);near(s.x,12,3);ok(s.probes>=1);ok(s.sy>s.y+40)});
+t('v7.87 hibás szám, nulla és óriás időlépés mellett sincs NaN, a test nem szakad szét',()=>{for(const v of[NaN,Infinity,-1,0,1e9,undefined]){const s=C.make(v,v,v);s.mode=2;for(let i=0;i<50;i++){s.steer=v;C.step(s,v);C.step(s,DT)}for(const k of['x','y','h','gx','gy','ga','near','sx','sy','got','need'])ok(Number.isFinite(s[k]),k+' '+v);ok(s.got<s.need)}
+ const s=C.make(9,10,0);for(let i=0;i<6000;i++){s.mode=i%3;s.steer=Math.sign(Math.sin(i/90));C.step(s,DT);if(i%200===0&&!(s.fall>0))for(let k=1;k<D.N;k++){const d=Math.hypot(s.bx[k]-s.bx[k-1],s.by[k]-s.by[k-1]);ok(d<=D.SEG*2.6&&Number.isFinite(d),i+' '+k+' '+d)}}});
+t('v7.87 azonos mag azonos menetet ad; a lépés nem foglal memóriát',()=>{const p=s=>{s.steer=aim(s)};const a=play(77,10,p),b=play(77,10,p);eq(a.t,b.t);eq(a.gx,b.gx);const src=rd('core/game/stealth.js'),st=src.slice(src.indexOf(' step(s,dt)'),src.indexOf(' // szonda'));ok(!/\[\]|\{\w+:|new |=>/.test(st.replace(/\/\/.*/g,'')))});
+t('v7.87 játékban: a határon a játék megáll, a szkenner indul; a gép kár és üzemanyag nélkül vár, amíg a játékos el nem indítja',()=>{const{S,G,til,f,A,W}=mk();ok(til(()=>G.on,20)>=0);ok(G.full);eq(G.sim.need,10);ok(S.depth>=A&&S.depth<A+80);const d=S.depth,u=S.fuel;f(5);eq(S.depth,d);eq(S.fuel,u);eq(S.hp,100);eq(G.sim.t,0);ok(G.hold()&&W.PAU.held)});
+t('v7.87 játékban: a tíz darab után továbbenged; a megtett út valódi méter, a járat összefüggő, a gép magától fúr tovább; kristály és pikkely a falon',()=>{const{S,G,til,f,win,W}=mk();til(()=>G.on,20);const d=S.depth,s=G.sim;ok(win());const L=s.y;ok(L>500&&L<2500,'út '+L);near(S.depth,d+L,30);eq(S.max,S.depth);near(S.tr.reduce((a,q)=>a+(q[0]==='D'?q[1]:0),0),S.depth,.5);const e=S.tn[S.tn.length-1];near(e[3],S.depth,.01);
+ eq([S.gr.n,S.gr.k,S.gr.r,S.gr.a,S.gr.p],[1,1,1,0,0]);ok(S.hp>=50);eq(S.st,'D');ok(!W.PAU.held);const z=S.depth;f(3);ok(S.depth>z+10);ok(!G.on);const h=W.GMOU.tile();ok(h.includes('kristaly')&&h.includes('pikkely'))});
+t('v7.87 játékban: minden omlás 8% sérülés, 50% alá nem viszi; a mentés közben is ép',()=>{const{S,G,til,f}=mk();til(()=>G.on,20);G.run=true;for(let i=0;i<9;i++){G.sim.fall=1.9;G.sim.falls++;f(2.2)}eq(S.hp,50);ok(G.on);ok(JSON.parse(JSON.stringify(S.gr)).a===1)});
+t('v7.87 HAZA: a darabok megmaradnak, a gép elindul haza, és legközelebb onnan folytatódik',()=>{const{S,G,til,f}=mk();til(()=>G.on,20);G.run=true;G.sim.got=6;f(.1);eq(S.gr.p,6);G.leave();ok(!G.on);eq(S.st,'H');eq(S.gr.a,1);
+ const b=mk();b.S.gr={n:0,k:0,a:1,p:6};b.S.depth=b.A+5;b.S.tr=[['D',b.A+5]];b.G.pd=b.S.depth;ok(b.til(()=>b.G.on,10)>=0);eq(b.G.sim.got,6)});
+t('v7.87 aki a v7.86-ban már átjutott, egyszer még összerakhatja a pikkelyt; utána, és a túloldalon fölfelé, a rövid változat jön; Sandboxban nincs',()=>{const a=mk();a.S.gr={n:1,k:1,a:0};a.G.st();ok(a.til(()=>a.G.on,20)>=0);ok(a.G.full);const b=mk({k:1});ok(b.til(()=>b.G.on,20)>=0);ok(!b.G.full);eq(b.G.sim.need,3);ok(b.win());eq(b.S.gr.n,2);
+ const{g,S,W,G,til,win,A}=mk({k:1}),R=6371e3;S.st='idle';S.won=1;W.FAR.swap(1);S.depth=A+40;S.x=0;S.far.d=A+40;S.tr=[['U',R-A-40]];S.tn=[[0,R,0,A+40,0]];S.fuel=g.T.tank();S.ahd='U';g.frames(3);S.st='U';ok(til(()=>G.on,30)>=0,'d='+(S.depth-A)+' '+S.st+' '+S.mode);eq(G.dir,-1);ok(!G.full);const d=S.depth;ok(win());ok(S.depth<d-100,'följebb jut');eq(S.gr.n,2);eq(S.st,'U');
+ const c=mk();c.S.sbx=1;c.f(6);ok(!c.G.on&&c.S.depth>c.A)});
+t('v7.87 fájlok, bekötés, nyelvek: minden a listákban; a felület minden szövege megvan mind a 11 idegen nyelven; a régi szem és a Csendes fúrás gomb eltűnt',()=>{const h=rd('index.html'),sw=rd('sw.js'),has=f=>fs.existsSync(path.join(ROOT,f));for(const f of['data/stealth.js','data/gmhead.js','core/game/stealth.js','render/scanner.js','ui/screens/scanner.js','ui/screens/scanner.css'])ok(h.includes('"'+f+'"')&&sw.includes("'"+f+"'"),f);
+ for(const f of['assets/relics/pikkely.webp','assets/relics/kristaly.webp'])ok(sw.includes("'"+f+"'")&&has(f),f);ok(!has('assets/scene/gmeye.webp')&&!/gmeye/.test(sw));ok(!/GMO/.test(rd('js/wob.js')));
+ const u=rd('ui/screens/scanner.js'),en=rd('lang/en.js'),K=new Set();for(const m of u.matchAll(/>([^<>{}$`+;=]*[a-záéíóöőúüű]{3}[^<>{}$`+;=]*)</gi))K.add(m[1].replace(/\\'/g,"'").trim());for(const m of u.match(/TXT=\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g))K.add(m[1]);for(const k of['Összeállt a pikkely!',"Gro'Mor továbbengedett",'HAZA','FOLYTATÁS','INDULÁS','Tovább fúrok',"Gro'Mor pikkelye",'Tíz darabból raktad össze, miközben a gazdája körülötted úszott.'])K.add(k);K.delete("500 km (Gro'Mor)");ok(K.size>=26,K.size+'');
+ const E=[...K].map(k=>{const m=en.match(new RegExp(JSON.stringify(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+': ?("(?:[^"\\\\]|\\\\.)*")'));ok(m,'angol: '+k);return JSON.parse(m[1])});for(const l of['de','sk','cs','uk','ru','ar','zh','ja','hi','es']){const s=rd('lang/'+l+'.js');for(const e of E)ok(s.includes(JSON.stringify(e)+':')||e==='STOP',l+' '+e)}
+ const r=rd('render/scanner.js'),b=r.slice(r.indexOf('function scan('),r.indexOf('const lit='))+r.slice(r.indexOf(' draw(s,rm)'),r.indexOf(' // a jobb felső'));ok(!/createRadial|createLinear|createImageData|=>\{|\[\]|\.map\(/.test(b))});
 };
