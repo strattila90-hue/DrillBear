@@ -1,6 +1,6 @@
 # Terv: játékbeli átvezetők Maxszal és Linával
 
-Állapot: **jóváhagyásra vár, kód még nincs.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
+Állapot: **a tulajdonos jóváhagyta (a 10. pont négy döntésével és a feliratokkal). Folyamatban: 1. lépés, állóképek.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
 
 ## 1. Alapelvek
 - **Nyolc rövid jelenet** (12–16 mp), a megadott mélység első elérésekor. A kilencedik, az érkezés, a meglévő zárófilm.
@@ -89,8 +89,8 @@ Módosul: `index.html`, `sw.js`, `lang/*.js` (12 nyelv), `js/backnav.js` (Vissza
 
 **Teszt APK:** a munkaágról, az itch.io-csomag meglévő építésével készül, zöld tesztek után. Nyilvános kiadás nem lesz belőle, a futás mellékletéből tölthető le. Külön alkalmazásként települ a GitHubról letöltött játék mellé, ezért annak mentését nem látja és nem is írja felül. A `main` ágra csak a tulajdonos kifejezett engedélyével kerül bármi.
 
-## 10. Döntést kérek
-1. **Gro'Mor békés mindenhol**, a zárófilm üldözése átíródik. *Javaslom.*
-2. **A gyerekkor és a hangár emlék**, 400 méteren és 35 kilométeren. *Javaslom.*
-3. **Marad az esti érkezés és a könyves vég.** *Javaslom.*
-4. **A gép neve** magyarul M.E.D.V.E. 01, máshol BEAR 01. *Javaslom.*
+## 10. Döntések (mind jóváhagyva)
+1. **Gro'Mor békés mindenhol**, a zárófilm üldözése átíródik.
+2. **A gyerekkor és a hangár emlék**, 400 méteren és 35 kilométeren.
+3. **Marad az esti érkezés és a könyves vég.**
+4. **A gép neve** magyarul M.E.D.V.E. 01, máshol BEAR 01.

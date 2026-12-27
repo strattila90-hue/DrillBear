@@ -1,6 +1,6 @@
 # Az átvezetők feliratai 12 nyelven
 
-Állapot: **jóváhagyásra vár.** A jelenetek terve: `docs/TERV_atvezetok.md`. 26 felirat, 8 jelenetcím és 3 kezelőszöveg. A felirat elején a beszélő neve áll.
+Állapot: **jóváhagyva.** A jelenetek terve: `docs/TERV_atvezetok.md`. 26 felirat, 8 jelenetcím és 3 kezelőszöveg. A felirat elején a beszélő neve áll.
 
 Ellenőrizve: a leghosszabb felirat 59 karakter (kínai, japán: 26 alatt). Minden felirat legalább 2 mp-ig látszik, 17 karakter/mp olvasási sebességgel számolva (kínai, japán: 7). A fordítást anyanyelvi lektor még nem látta.
 
