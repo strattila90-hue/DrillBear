@@ -36,11 +36,20 @@ Ezek rövid minták; a végleges számot a teljes végigjátszás adja.
 
 Egyetlen szorzó tehát a 35 km kivételével minden sávba beletalál. 4 km-ig (első óra, a próbaverzió határa) semmi nem változik, 4 és 35 km között a szorzó egyenletesen nő 1-ről 3-ra.
 
+### Látható sebesség (a képernyő és a méterszámláló egyezik)
+| Mélység | Mért átlag most | ×3 | Gépválaszték szerinti csúcs most |
+|---|---|---|---|
+| 1000 km | 4,3 m/s | ~13 m/s | 11 m/s |
+| 2900 km | 6,5 m/s | ~20 m/s | 30 m/s |
+| 5200 km | 8,5 m/s | ~25 m/s | 18 m/s |
+
+A legjobb fejjel ma is 40–57 m/s a csúcs. **Felső határ: 40 m/s a látható fúrásra**, hogy a ×3 a csúcsokat ne emelje. Ha a határ miatt lassabb lenne az út, a különbséget a rakomány aránya adja, nem a sebesség. A számláló nem futhat gyorsabban a képnél: a rétegek, leletek, járatok, LIFT-megállók és kanyarok mind valódi méterben állnak. Kiadás előtt összehasonlító videó készül a tulajdonosnak.
+
 ## 3. Eltérések a táblától, indoklással
 1. **Gázos kőzet 410 km-en:** ilyen mélyen szabad gáz nincs. Az átmeneti zóna ásványai viszont vizet kötnek meg; a gép hőjétől ez nagy nyomású gőzként szabadul fel. A játékban ugyanaz a kitörésveszély, a magyarázat valós.
 2. **Karmolás 1200 km-en:** Gro'Mor eddigi terveiben és adataiban lábnak, karomnak nincs nyoma, teste kígyószerű. A négy barázdát a pikkelyei húzzák.
 3. **Folyékony külső mag 3500 km-en:** a réteg 2890 km-nél kezdődik. A sodrás ott indul, a jel 3500 km-en jön.
-4. **Határidő:** 120 nap (89 óra, napi 1 óra, 1,3-szoros tartalék). Megkezdett játékban a mentett 375 nap marad. Késésért továbbra sem vész el a játék.
+4. **Határidő és kötbér: megszűnik** (tulajdonosi döntés). A Depó sora eltűnik, levonás nincs, a 12 nyelv szövegei törlődnek. A mentés `S.pc` mezőjéből az eltelt napok száma megmarad (az oklevél ebből olvas), a többi hatástalan.
 
 ## 4. Korai jelek
 | Jel | Mélység | Mit lát, hall a játékos | Mit nem árulunk el |
@@ -88,7 +97,7 @@ Mentés: csak új mezők (`S.sg`, `S.bch`); a már túlhaladott jelek régi ment
 - A LIFT 2 km-es megállóinak ára a gyorsabb haladás mellett is kifizethető maradjon.
 
 ## 10. Lépések, mindegyik végén jóváhagyás
-1. **Tempó** (képlet, teszt, bekötés, teljes végigjátszás mérése, határidő).
+1. **Tempó** (képlet, teszt, bekötés, teljes végigjátszás mérése, a határidő kivétele).
 2. **Öt jel** és a rádióüzenetek 12 nyelven.
 3. **Három réteghelyzet.**
 4. **Három döntés** és a napi rengés.
