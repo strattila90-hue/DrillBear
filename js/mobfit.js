@@ -17,7 +17,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu;
    lépéssel fut tovább, csak a rajzolás ritkul (melegedés: állva a GPU a másodperc 65–80%-ában dolgozott). H2: a rajzolt képkockák
    száma (MOB.fr) és ebből a nyugalmiak (MOB.frR) – a napló percenkénti állapotképe olvassa és nullázza. */
 const REST=Object.freeze({FPS:30,IDLE_MS:1500});
-const MOB={acc:0,last:0,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
+const MOB={acc:0,last:0,kk:false,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
  rest(ts){let t=+ts;if(!(t>0))t=0;try{if(S.st!=='idle'||(W.NET&&NET.falling)||(W.ARC&&ARC.pl)||(W.GRN&&GRN.act)||(W.CIN&&CIN.on)||(W.DIAG&&DIAG.busy)){MOB.mvT=t;return false}}catch(e){return false}
   if(MOB.mvT>t||MOB.inT>t){MOB.mvT=t;MOB.inT=t}return t-MOB.mvT>=REST.IDLE_MS&&t-MOB.inT>=REST.IDLE_MS},
  // a bemenet ideje (érintés, egér, görgő, billentyű): az első mozdulatra azonnal teljes képfrissítés
@@ -31,7 +31,9 @@ const MOB={acc:0,last:0,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
  // egy képkocka ideje (ms); 0 = nincs korlát
  period(){let f=MOB.fps();if(MOB.rs)f=f>0?Math.min(f,REST.FPS):REST.FPS;return f>0?1000/f:0},
  // a rajzolóciklus elején: rajzoljon-e most (időgyűjtős – a kihagyott idő nem vész el)
- due(ts){const r=MOB.rest(ts),ch=r!==MOB.rs;MOB.rs=r;const p=MOB.period();if(!p){MOB.fr++;return true}if(ch){MOB.acc=p;MOB.last=ts}/* váltáskor azonnal rajzol, torlódás nélkül */const d=MOB.last?ts-MOB.last:p;MOB.last=ts;if(!(d>=0&&d<1000)){MOB.acc=p;}else MOB.acc=Math.min(MOB.acc+d,p*3);if(MOB.acc<p-1.5)return false;MOB.acc-=p;MOB.fr++;if(MOB.rs)MOB.frR++;return true},
+ /* v7.91: a nézet újraépítése után (view()) a következő képkocka kihagyás nélkül rajzol */
+ kick(){MOB.kk=true},
+ due(ts){const r=MOB.rest(ts),ch=r!==MOB.rs;MOB.rs=r;const p=MOB.period();if(!p){MOB.kk=false;MOB.fr++;return true}if(MOB.kk){MOB.kk=false;MOB.acc=0;MOB.last=ts;MOB.fr++;if(MOB.rs)MOB.frR++;return true}if(ch){MOB.acc=p;MOB.last=ts}/* váltáskor azonnal rajzol, torlódás nélkül */const d=MOB.last?ts-MOB.last:p;MOB.last=ts;if(!(d>=0&&d<1000)){MOB.acc=p;}else MOB.acc=Math.min(MOB.acc+d,p*3);if(MOB.acc<p-1.5)return false;MOB.acc-=p;MOB.fr++;if(MOB.rs)MOB.frR++;return true},
  coarse(){try{return !!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){return false}},
  /* telefonon nagyobb (a szélességhez igazítva, hogy a pult elemei kiférjenek): 427 px-en ≈1,15×, 371 px alatt 1× */
  auto(){/* v5.83: a fedélzeti konzol (drillui.js) eleve telefonra méretezett – nagy joystick, egyforma órák, ≥42 px-es gombok –, így alapból nincs nagyítás */if(W.CDK)return 1;const w=W.innerWidth||0,h=W.innerHeight||0;if(!MOB.coarse()||!(w>0)||w>560||h<640)return 1;return Math.round(cl(w/371,1,1.15)*100)/100},
