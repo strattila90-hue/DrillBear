@@ -59,7 +59,7 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
   if(mg){GFXP.pend=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
   /* v7.50: csuklós rajznál (forduló) a szemcsék a KÖVETKEZŐ képkocka világ-menetébe kerülnek (js/gfxworld.js draw vége), ha ott minden járat és kőzet
      a videokártyán van – így nincs harmadik Pixi-kép és teljes másolás képkockánként */
-  if(W.JSK&&JSK.live&&W.GW&&GW.on&&W.WGL&&WGL.all&&WGL.B){GFXP.pendW=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
+  if((W.JSK&&JSK.live||W.MBK&&MBK.act)&&W.GW&&GW.on&&W.WGL&&WGL.all&&WGL.B)/* v7.89: a sütött gépnél sincs Pixi-gépmenet */{GFXP.pendW=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
   // saját menet
   const t0=W.GW?GW.now():0;G.size(Wd,Hd);S.visible=true;G.app.renderer.render(S);
   x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,X0,Y0,X1-X0,Y1-Y0,X0,Y0,X1-X0,Y1-Y0);x.restore();

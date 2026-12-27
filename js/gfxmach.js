@@ -101,7 +101,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   for(let u=0;u<UN;u++){const v=new Float32Array(NV*2),uv=new Float32Array(NV*2),ix=new Uint16Array(M*6);
    for(let i=0;i<M;i++){const a=i*2,o=i*6;ix[o]=a;ix[o+1]=a+1;ix[o+2]=a+2;ix[o+3]=a+1;ix[o+4]=a+3;ix[o+5]=a+2}
    const me=new P.SimpleMesh(GMACH.T.link.tex,v,uv,ix,P.DRAW_MODES.TRIANGLES);me.autoUpdate=false;me.gk='link';me.tint=D.LINK_TINT;reg(me);
-   const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C()};
+   const U={me,v,uv,vb:me.geometry.getBuffer('aVertexPosition'),ub:me.geometry.getBuffer('aTextureCoord'),w:[],sk:null,id:null,c:new C(),X:new Float32Array(10),Z:new Float32Array(10),n:0,xr:0,xf:0};/* v7.89: a futómű-pontok forgóvázanként (a sütött út láncához) */
    U.c.addChild(me);/* v7.25.1: a lánc szintfénye – ugyanaz a geometria (a pufferek közösek), ADD keverés */U.ma=null;if(P.Mesh&&P.MeshMaterial){const ma=new P.Mesh(me.geometry,new P.MeshMaterial(GMACH.T.link.tex));ma.gk='link';ma.blendMode=P.BLEND_MODES.ADD;ma.visible=false;reg(ma);U.c.addChild(ma);U.ma=ma}for(let i=0;i<4;i++){const s=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));s.scale.set(D.ROAD_R_M/D.ROAD_R_PX);s.tint=D.WHEEL_TINT;U.c.addChild(s);U.w.push(s)}
    U.sk=reg(GMACH.spr('sprk',D.SPRK_PIV[0]/D.PH.sprk[0],D.SPRK_PIV[1]/D.PH.sprk[1]));U.sk.scale.set(D.SPRK_R_M/D.SPRK_R_PX);U.sk.tint=D.WHEEL_TINT;U.c.addChild(U.sk);
    U.id=reg(GMACH.spr('road',D.ROAD_PIV[0]/D.PH.road[0],D.ROAD_PIV[1]/D.PH.road[1]));U.id.scale.set(D.IDLER_R_M/D.ROAD_R_PX);U.id.tint=D.WHEEL_TINT;U.c.addChild(U.id);
@@ -130,7 +130,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
    const xr=units[u][0],xf=units[u][1],L2=xf-xr,Pm=2*L2+2*Math.PI*r,lm=Pm/Math.max(1,Math.round(Pm/D.LINK_M));
    const X=GMACH.CX,Z=GMACH.CZ;X[0]=xr;Z[0]=0;
    for(let i=0;i<NW;i++){const k=wk+i;X[i+1]=xr+TV.W_IN+i*(L2-2*TV.W_IN)/Math.max(1,NW-1);const z=W.SUSPB?SUSPB.z(k)*TV.GAIN:0;Z[i+1]=Number.isFinite(z)?z:0}
-   X[NW+1]=xf;Z[NW+1]=0;GMACH.CN=NW+2;
+   X[NW+1]=xf;Z[NW+1]=0;GMACH.CN=NW+2;U.X.set(X);U.Z.set(Z);U.n=NW+2;U.xr=xr;U.xf=xf;
    const v=U.v,uv=U.uv,Q=GMACH.Q;
    for(let i=0;i<=M;i++){const s=i*Pm/M;GMACH.loop(s,xr,xf,L2,Pm,r,cy);const nx=Math.sin(Q[2]),ny=-Math.cos(Q[2]),o=i*4,uu=(s-trk)/lm;
     v[o]=Q[0]+nx*h;v[o+1]=Q[1]+ny*h;v[o+2]=Q[0]-nx*h;v[o+3]=Q[1]-ny*h;uv[o]=uu;uv[o+1]=0;uv[o+2]=uu;uv[o+3]=1}
@@ -163,9 +163,9 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  wm:null,
  warm(app,LF){const r=GMACH.root,t=GMACH.tr,g=GMACH.mg,m0=t.mask,v0=g.visible,tv=t.visible,a=r.rotation;try{r.rotation=a+.3;t.visible=true;t.mask=g;g.visible=true;GMACH.joint(.2,LF);app.renderer.render(GMACH.top)}catch(e){}r.rotation=a;t.mask=m0;g.visible=v0;t.visible=tv},
  // a gép kirajzolása a Pixi-nézetbe és a kivágás beillesztése a világ-pufferbe (OUTL hívja: m a gép mátrixa, T a körvonal, b* a kivágás)
- render(x,m,T,bx,by,bw,bh){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
+ /* v7.89: a jelenet állapota (színek, kosz, fej, lánctalp, csukló) – a render() és a sütött út (render/machbake.js) közös előkészítése; a nézet méretét nem állítja */
+ prep(x,m,T){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
   if(GMACH.app!==G.app)GMACH.boot(P);GMACH.tex();
-  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);
   const o=GMACH.mo||E0,trk=Number.isFinite(o.trk)?o.trk:0,dep=Number.isFinite(o.dep)?o.dep:0,LF=W.TBM&&Number.isFinite(TBM.L)?TBM.L:0;
   const M=GMACH.M;M.a=m.a;M.b=m.b;M.c=m.c;M.d=m.d;M.tx=m.e;M.ty=m.f;GMACH.root.transform.setFromMatrix(M);
   // bólintás: a test a forgáspont körül, a lánctalp a talajon marad
@@ -181,10 +181,14 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   // lánctalp + behúzás (a C2D vágótéglalapja)
   const tr=GMACH.tr,ok=GMACH.tracks(trk),dk=cl(dep*D.CLIP_DK,0,1);GMACH.trkTint();tr.visible=ok&&dk<1;GMACH.ti.position.set(0,-dep);
   if(dep>0){const mg=GMACH.mg;mg.position.set(D.CLIP_X0,D.CLIP_Y0+D.CLIP_DY*dk);mg.scale.set(D.CLIP_W,D.CLIP_H);tr.mask=mg;mg.visible=true}else{tr.mask=null;GMACH.mg.visible=false}
+  if(GMACH.wm!==G.app){GMACH.wm=G.app;GMACH.warm(G.app,LF)}
+  GMACH.joint(W._jph||0,LF);GMACH.pp=true;return true},
+ pp:false,
+ render(x,m,T,bx,by,bw,bh){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
+  if(!GMACH.pp&&!GMACH.prep(x,m,T))return false;GMACH.pp=false;
+  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
-  if(GMACH.wm!==G.app){GMACH.wm=G.app;GMACH.warm(G.app,LF)}
-  GMACH.joint(W._jph||0,LF);
   G.app.renderer.render(GMACH.top);
   // kivágás (a puffer határain belül) -> a világ-puffer, ugyanoda
   const p=D.PAD_PX;let x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));
