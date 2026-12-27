@@ -1,6 +1,6 @@
 # TERV – v7.87: sütött, háromrétegű gép (a WebGL-másolás megszüntetése)
 
-Állapot: **1. lépés (specifikáció), jóváhagyásra vár.** Kód még nincs.
+Állapot: **2. lépés kész** (tiszta számítások + tesztek: `core/gfx/machbake.js`, `data/machbake.js`, `tests/v787.js`), a bekötés jóváhagyásra vár.
 
 ## 1. Kiindulás (mérés a v7.86-on)
 
@@ -36,8 +36,9 @@ A sütés a meglévő Pixi-jelenetből történik (ugyanazok a sprite-ok és sz�
 
 Új:
 - `data/machbake.js` – `MBKDATA` (befagyasztva): `ON`, `SC_STEP`, `N_PH`, `BLUR_Q`, `DIRT_Q`, `HEAT_Q`, `STABLE` (ennyi változatlan képkocka után süt, mint az `MLAY.STABLE`), `MAX_MB` (memóriakorlát), `BUILD` (képkockánként legfeljebb ennyi sütés).
+- `core/gfx/machbake.js` – `MBKC`: a tiszta számítások (lépték-lépcső, fej-fázis, fokozatok, láncszalag-pálya és láncszem-helyek, LRU, képméret), DOM nélkül.
 - `render/machbake.js` – `MBK`: kulcsok, sütés Pixiből (`bake*`), LRU-tár, képkockánkénti rajz (`MBK.draw(x,m,T,bx,by,bw,bh)` → `true`, ha vállalta). Zero-GC: vásznak, kulcstömbök (`Float64Array`) előre; ha 300 sor fölé nőne, a lánctalp külön `render/machtrack.js`.
-- `tests/mbake787.js` – lásd 7.
+- `tests/v787.js` – lásd 7.
 
 Módosul:
 - `index.html` – az `OUTL()` Pixi-ágában: `if(MBK.draw(...))` esetén a `GMACH.render` kimarad (különben a mostani út); szkriptlista.
@@ -61,7 +62,7 @@ Nem változik: `js/gfxmach.js` jelenet és képek (a sütés ezt használja), `j
 - **Zero-GC:** a `MBK.draw` forrását a teszt `noGC` mintája ellenőrzi (mint a `tests/perf704.js`).
 - **Elforgatás:** a C2D bilineáris mintavétele kis elmosódást adhat dőlt gépnél – ezt a képernyőképes összevetés mutatja meg (8. pont).
 
-## 7. Tesztek (`tests/mbake787.js`, `npm test`)
+## 7. Tesztek (`tests/v787.js`, `npm test`)
 
 1. Kulcsok: azonos állapotra azonos kulcs; páncélszint, kosz-fok, lépték-lépcső változásakor más kulcs; 0 és szélső lépték (0,05 px/m, 4000 px/m) nem ad `NaN`-t, a lépcső korlátozott.
 2. Fej-fázis: `ph` → fázisindex 0…`N_PH`−1, negatív és nagyon nagy `ph`-ra is; `blur` 0 és 1 a két szélső fok.
