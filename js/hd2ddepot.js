@@ -231,11 +231,14 @@ function css(x,y,z,k){P(x,y,z);PX/=k;PY/=k}
 // v7.0 (7b): Pixi-mód ebben a képkockában (js/gfxdepot.js rajzolja a mozdulatlan réteget és a nagy mozgó elemeket)
 let PXM=false;
 const KIT={PJ,box,quad,mv,ln,cylV,puff,discX,discY,spokesX,winR,winL},DIRT=()=>W.HDIRT||null;
+// v7.91: fekvő vásznon a telek legfeljebb ennyivel nagyobb, mint ami a magasságba fér – alacsony (telefon) vásznon ZOOM_WIDE (a teteje-alja
+// kilóghat), magas (laptop) vásznon ZOOM_WIDE_BIG (minden épület befér); köztük a CSS-magasság (h, px) szerint egyenletes átmenet
+function zoomWide(t,h){const a=+t.ZOOM_WIDE||1,b=+t.ZOOM_WIDE_BIG,H=t.BIG_H;if(!(b>0)||!H)return a;const u=(+h-H[0])/Math.max(1,H[1]-H[0]);return a+(b-a)*(u>0?(u<1?u:1):0)}
 // ---- fő rajz ----
-const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
+const HD={err:'',buf:null,L1:null,zW:-1,zN:0,zk:1,key:[0,0,0,0,0,0,0,0,0,0],
  on(){return !!(W.THEME&&THEME.hd()&&D())},
  paint(dt){const cv=typeof $==='function'?$('#dpc'):null;if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;if(W.GDEP&&GDEP.hold())return;const t=D();
-  /* v6.02: a vászon a kijelző valódi sűrűségén (a pixel-puffer kicsi, a nagyítás olcsó) – így nem mossa el a böngésző utólagos nagyítása */let d=Math.min(t.DPR_MAX,Math.max(1,+W.devicePixelRatio||1));if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
+  /* v6.02: a vászon a kijelző valódi sűrűségén (a pixel-puffer kicsi, a nagyítás olcsó) – így nem mossa el a böngésző utólagos nagyítása */let d=Math.min(t.DPR_MAX,Math.max(1,+W.devicePixelRatio||1));/* v7.91: CSS-nagyítás (zoom) alatt a vászon nagyobban látszik, mint a clientWidth – a puffer ehhez igazodik, különben a böngésző elmossa */if(HD.zW!==w||++HD.zN>120){HD.zW=w;HD.zN=0;HD.zk=1;try{const rr=cv.getBoundingClientRect();if(rr.width>w+1)HD.zk=Math.min(2,rr.width/w)}catch(e){}}d*=HD.zk;if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   const x=cv.getContext('2d');dt=Math.min(dt||.016,.1);const tt=DG.t+=dt,job=!!DEP.job;
   WINC=t.WIN;const now=new Date(),hr=now.getHours()+now.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),lit=dk>.3;
   DG.sp+=((job?1:0)-DG.sp)*Math.min(1,dt*3.2);DG.bph+=DG.sp*dt;DG.cph=(DG.cph+dt*.07*DG.sp)%1;
@@ -245,7 +248,7 @@ const HD={err:'',buf:null,L1:null,key:[0,0,0,0,0,0,0,0,0,0],
   const n=Math.max(1,Math.round(d*t.PIX)),k=d/n,bw=Math.max(8,Math.ceil(cv.width/n)),bh=Math.max(8,Math.ceil(cv.height/n));
   if(!HD.buf){HD.buf=document.createElement('canvas');HD.L1=document.createElement('canvas')}const B=HD.buf;if(B.width!==bw||B.height!==bh){B.width=bw;B.height=bh}
   // vetítés: a telek (gyémánt) kitölti a vásznat
-  const PW=t.PW,PH=t.PH,sw=bw/(PW+PH),shh=bh/((PW+PH)*.5+t.ZTOP);s=Math.min(shh*t.ZOOM_WIDE,sw*t.ZOOM_TALL);/* a telek kitölti a vásznat: álló vásznon a két széle, fekvőn a teteje-alja lóghat ki */const F=t.FOCUS;ox=bw/2-(F[0]-F[1])*s;oy=bh/2-(F[0]+F[1])*s*.5+F[2]*s;
+  const PW=t.PW,PH=t.PH,sw=bw/(PW+PH),shh=bh/((PW+PH)*.5+t.ZTOP);s=Math.min(shh*zoomWide(t,h),sw*t.ZOOM_TALL);/* a telek kitölti a vásznat: álló vásznon a két széle, fekvőn a teteje-alja lóghat ki */const F=t.FOCUS;ox=bw/2-(F[0]-F[1])*s;oy=bh/2-(F[0]+F[1])*s*.5+F[2]*s;
   // v6.04: kamera (js/hd2dcam.js) – nagyítás és eltolás; a mozdulatlan réteg az új nézethez újrarajzolódik
   let T=null;try{T=DEP.trainPhase()}catch(e){}// egyszer képkockánként (a kamera és a vonat is ezt használja)
   if(W.HCAM){let ev=0,ty=NaN;if(job)ev=1;else if(W.HBULK&&HBULK.work)ev=2;else if(T&&T.loaded&&T.f<.35){ev=3;ty=t.HOME_Y-T.f*40}
@@ -316,7 +319,7 @@ HD.bakeStatic=function(g,S,OX,OY,ls,lb,lit){const t=D();if(!t||!g)return false;c
  try{s=S;ox=OX;oy=OY;PJ.s=S;PXM=true;WINC=t.WIN;emN=0;staticLayer(g,t,ls,lb,!!lit);emS=emN;return true}catch(e){HD.err='bake: '+e.message;return false}finally{s=s0;ox=o0;oy=p0;PJ.s=j0;PXM=x0}};
 // egy rajzfüggvény – fn(c, KIT) – saját léptékkel és eltolással (js/depotgarden.js: a parkoló egyszer sütött képe)
 HD.bakeWith=function(g,S,OX,OY,fn){const s0=s,o0=ox,p0=oy,j0=PJ.s;try{s=S;ox=OX;oy=OY;PJ.s=S;fn(g,KIT);return true}catch(e){HD.err='bakeWith: '+e.message;return false}finally{s=s0;ox=o0;oy=p0;PJ.s=j0}};
-W.HDEP=HD;
+HD.zoomWide=zoomWide;W.HDEP=HD;
 // a depó rajza: mindig az izometrikus dioráma (v7.31: a régi felülnézet – js/depottop.js, js/depotmach.js – törölve; tulajdonos).
 // Ha a Pixi-réteggel együtt hibát dob (telefonon előfordult, és akkor csendben a felülnézet ugrott be), a hiba a diagnosztikai naplóba kerül,
 // a Pixi-depó erre a munkamenetre kikapcsol (GDEP.bad), és a Canvas2D-dioráma rajzol tovább; ha az is hibát dob, a vászon a legutóbbi képet tartja.
