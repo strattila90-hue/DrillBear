@@ -34,17 +34,17 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   const mb=C.mb(w,h),i=MBK.slot(mb);if(i<0)return -1;const R=G.app.renderer,r=GM.root,bd=GM.bd,hull=GM.hull,hd=GM.head;
   const vH=hd.visible,vT=GM.tr.visible,vM=GM.mg.visible,vJ=GM.jt.visible,vR=GM.hr.visible,hp=hull.position.y,hx=hd.position.x,br=bd.rotation,bpx=bd.position.x,bpy=bd.position.y,bvx=bd.pivot.x,bvy=bd.pivot.y;
   const L=GM.ol,vis=MBK.vis;for(let j=0;j<L.length;j++)vis[j]=L[j].visible?1:0;const vb=GM.body.visible,vt=GM.trim.visible,vd=GM.dirt.visible,va=GM.bad.visible,vg=GM.bgl.visible,da=GM.dirt.alpha;
-  const H=kind===2,ha=GM.ha,haA=ha?ha.alpha:0,gu=GM.gf.uniforms.uAmt;let cv=null;
+  const H=kind===2,ha=GM.ha,haA=ha?ha.alpha:0,vha=ha?ha.visible:false,gu=GM.gf.uniforms.uAmt;let cv=null;
   try{GM.tr.visible=false;GM.mg.visible=false;GM.jt.visible=false;GM.hr.visible=false;bd.rotation=0;bd.position.set(0,0);bd.pivot.set(0,0);hull.position.set(0,0);
    for(let j=0;j<L.length;j++)L[j].visible=!H;GM.body.visible=!H;GM.trim.visible=!H;GM.bad.visible=false;GM.bgl.visible=false;
-   if(H){GM.dirt.visible=false;hd.visible=true;hd.position.set(0,0);if(ha&&ha.visible)ha.alpha=C.uq(KK[6],16);if(hd.filters)GM.gf.uniforms.uAmt=C.uq(KK[7],D.HEAT_Q)}
+   if(H){GM.dirt.visible=false;hd.visible=true;hd.position.set(0,0);if(ha)ha.visible=false;if(hd.filters)GM.gf.uniforms.uAmt=C.uq(KK[7],D.HEAT_Q)}
    else{hd.visible=false;GM.dirt.alpha=C.uq(KK[5],D.DIRT_Q)*W.GMDATA.DIRT_MAX;GM.dirt.visible=GM.dirt.alpha>.01}
    const M=GM.M;M.a=s;M.b=0;M.c=0;M.d=s;M.tx=D.PAD_PX-x0*s;M.ty=D.PAD_PX-y0*s;r.transform.setFromMatrix(M);
    if(!RT)RT=P.RenderTexture.create({width:w,height:h,resolution:1});else if(RT.width!==w||RT.height!==h)RT.resize(w,h);
    R.render(r,{renderTexture:RT,clear:true});cv=R.extract.canvas(RT)}
   catch(e){cv=null;if(W.DBG)DBG.err='mbk: '+(e.message||e)}
   finally{GM.tr.visible=vT;GM.mg.visible=vM;GM.jt.visible=vJ;GM.hr.visible=vR;hd.visible=vH;hd.position.x=hx;hull.position.y=hp;bd.rotation=br;bd.position.set(bpx,bpy);bd.pivot.set(bvx,bvy);
-   for(let j=0;j<L.length;j++)L[j].visible=!!vis[j];GM.body.visible=vb;GM.trim.visible=vt;GM.dirt.visible=vd;GM.dirt.alpha=da;GM.bad.visible=va;GM.bgl.visible=vg;if(ha)ha.alpha=haA;GM.gf.uniforms.uAmt=gu;
+   for(let j=0;j<L.length;j++)L[j].visible=!!vis[j];GM.body.visible=vb;GM.trim.visible=vt;GM.dirt.visible=vd;GM.dirt.alpha=da;GM.bad.visible=va;if(ha)ha.visible=vha;GM.bgl.visible=vg;if(ha)ha.alpha=haA;GM.gf.uniforms.uAmt=gu;
    const mm=MBK.m,M=GM.M;if(mm){M.a=mm.a;M.b=mm.b;M.c=mm.c;M.d=mm.d;M.tx=mm.e;M.ty=mm.f;r.transform.setFromMatrix(M)}}
   if(!cv||!(cv.width>0))return -1;MBK.st.bake++;MBK.built++;return MBK.put(i,cv,cv.width,cv.height,x0,y0,s,n0)},
  vis:new Uint8Array(16),
@@ -58,6 +58,14 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
  tsm(k,col){const GM=W.GMACH,t=GM.T[k];if(!t||!t.src)return -1;KK[0]=4;KK[1]=k==='link'?1:k==='road'?2:3;KK[2]=col;KK[3]=GM.ver;KK[4]=MBK.gen;let i=MBK.find(5);if(i>=0)return i;
   const w=t.src.width|0,h=t.src.height|0;if(w<1||h<1)return -1;return MBK.tint(t.src,w,h,1,col,5)},
  gen:0,
+ CH:new Int16Array(6),/* a csatorna-képek bejegyzése: [kép*3 + csatorna] */
+ // a kép (1 test, 2 kúp) három csatorna-képe s léptékben; false, ha valamelyik nem készült el
+ chan(src,id,wM,hM,s){if(!src)return false;/* a test- és a fejkép csatornái egyszerre a tárban (az épp használtak nem ürülnek) */const GM=W.GMACH;for(let c=0;c<3;c++){KK[0]=5;KK[1]=s;KK[2]=id*3+c;KK[3]=GM.ver;KK[4]=MBK.gen;let i=MBK.find(5);if(i<0)i=MBK.tint(src,wM,hM,s,0xff0000>>(c*8),5);if(i<0)return false;MBK.CH[(id-1)*3+c]=i}MBK.cid=id;return true},
+ cid:0,
+ // hozzáadott fény: col szín, a alfa; (x0, y0) a kép bal felső sarka a gép méteres rendszerében
+ add(x,id,col,a,x0,y0,s){a=cl(Number.isFinite(a)?a:0,0,1);if(a<.002)return;x.globalCompositeOperation='lighter';
+  for(let c=0;c<3;c++){const k=((col>>(16-c*8))&255)/255*a;if(k<.002)continue;const e=E[MBK.CH[(id-1)*3+c]];if(!e||!e.cv)continue;x.globalAlpha=k;x.drawImage(e.cv,x0+e.x0,y0+e.y0,e.w/s,e.h/s)}
+  x.globalAlpha=1;x.globalCompositeOperation='source-over'},
  // mátrix: m · eltolás(tx,ty) · forgatás(cs,sn) · lépték(k)
  st2(x,m,tx,ty,cs,sn,k){x.setTransform((m.a*cs+m.c*sn)*k,(m.b*cs+m.d*sn)*k,(m.c*cs-m.a*sn)*k,(m.d*cs-m.b*sn)*k,m.a*tx+m.c*ty+m.e,m.b*tx+m.d*ty+m.f)},
  // egy sprite (kerék) C2D-ben: helye, forgása, léptéke, horgonya és színe a Pixi-sprite-ból
@@ -80,7 +88,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   let ib=MBK.find(8);if(ib<0&&MBK.built<D.BUILD)ib=MBK.bake(1,s,bx0,by0,bwM,bhM,8);if(ib<0){MBK.st.fall++;MBK.st.fB++;return false}
   // 2. fej
   const SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0,f0=GM.fl[0],ha=GM.ha,hf=GM.head.filters;
-  KK[0]=2;KK[1]=s;KK[2]=C.phase(ph,GD.FLUTE_REV_PX,GD.FLUTE_HALF_PX,D.N_PH);KK[3]=C.q(bl,D.BLUR_Q);KK[4]=f0.tint;KK[5]=ha&&ha.visible?ha.tint:-1;KK[6]=ha&&ha.visible?C.q(ha.alpha,16):0;
+  KK[0]=2;KK[1]=s;KK[2]=C.phase(ph,GD.FLUTE_REV_PX,GD.FLUTE_HALF_PX,D.N_PH);KK[3]=C.q(bl,D.BLUR_Q);KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
   KK[7]=hf?C.q(GM.gf.uniforms.uAmt,D.HEAT_Q):-1;KK[8]=hf?((GM.gu[0]*255|0)<<16)|((GM.gu[1]*255|0)<<8)|(GM.gu[2]*255|0):-1;KK[9]=GM.ver;KK[10]=MBK.gen;KK[11]=GM.rk;
   let ih=MBK.find(12);
   if(ih<0&&MBK.built<D.BUILD){/* a fej fázisa és elmosódása a sütés idejére (a prep() a pillanatnyit írta be) */const f1=GM.fl[1],t0=f0.tilePosition.x,t1=f1.tilePosition.x,a1=f1.alpha,v1=f1.visible,ts=GM.fts,x0=C.uq(KK[2],D.N_PH)*2*GD.FLUTE_HALF_PX*ts,ba=C.uq(KK[3],D.BLUR_Q);
@@ -88,16 +96,17 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
    try{ih=MBK.bake(2,s,GD.HEAD_X0-.05,GD.HEAD_Y0-.05,GD.HEAD_W+.1,GD.HEAD_H+.1,12)}finally{f0.tilePosition.x=t0;f1.tilePosition.x=t1;f1.alpha=a1;f1.visible=v1}}
   if(ih<0){MBK.st.fall++;MBK.st.fB++;return false}
   // a test színezett képe a hozzáadott fényhez (ha kell)
-  let ia=-1,ig=-1;const bad=GM.bad,bgl=GM.bgl,bs=GM.T.body&&GM.T.body.src,bW=GD.PH.body[0]/GD.PPM,bH=GD.PH.body[1]/GD.PPM;
-  if(bad.visible){KK[0]=3;KK[1]=s;KK[2]=bad.tint;KK[3]=GM.ver;KK[4]=MBK.gen;ia=MBK.find(5);if(ia<0)ia=MBK.tint(bs,bW,bH,s,bad.tint,5)}
-  if(bgl.visible){KK[0]=3;KK[1]=s;KK[2]=bgl.tint;KK[3]=GM.ver;KK[4]=MBK.gen;ig=MBK.find(5);if(ig<0)ig=MBK.tint(bs,bW,bH,s,bgl.tint,5)}
+  /* a hozzáadott fények (test: szintfény, hőizzás; fej: szintfény) színcsatornánként: a kép vörös, zöld és kék csatornája külön sül (egyszer
+     léptékenként), és 'lighter' keveréssel, alfa × a szín csatornája erősséggel kerül rá – így bármely szín (színjátszás, izzás) újrasütés nélkül */
+  const bad=GM.bad,bgl=GM.bgl,bs=GM.T.body&&GM.T.body.src,cs0=GM.T.cone&&GM.T.cone.src,bW=GD.PH.body[0]/GD.PPM,bH=GD.PH.body[1]/GD.PPM;
+  const nb=bad.visible||bgl.visible,nh=!!(ha&&ha.visible);if(nb&&!MBK.chan(bs,1,bW,bH,s)||nh&&!MBK.chan(cs0,2,GD.HEAD_W,GD.HEAD_H,s)){MBK.st.fall++;MBK.st.fB++;return false}
   // --- rajz ---
   const p=D.PAD_PX,eb=E[ib],eh=E[ih];x.save();const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=1;x.globalCompositeOperation='source-over';
   x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const al=W.SUSPB?SUSPB.alpha():0;if(al){const px=SUSPB.piv(),py=SUSPB.pivY();x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-LF);
   x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);
-  if(ia>=0||ig>=0){x.globalCompositeOperation='lighter';if(ia>=0){const e=E[ia];x.globalAlpha=cl(bad.alpha,0,1);x.drawImage(e.cv,GD.BODY_X0+e.x0,GD.BODY_Y0+e.y0,e.w/s,e.h/s)}
-   if(ig>=0){const e=E[ig];x.globalAlpha=cl(bgl.alpha,0,1);x.drawImage(e.cv,GD.BODY_X0+e.x0,GD.BODY_Y0+e.y0,e.w/s,e.h/s)}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  if(nb){if(bad.visible)MBK.add(x,1,bad.tint,bad.alpha,GD.BODY_X0,GD.BODY_Y0,s);if(bgl.visible)MBK.add(x,1,bgl.tint,bgl.alpha,GD.BODY_X0,GD.BODY_Y0,s)}
   x.drawImage(eh.cv,eh.x0-p/s+GM.head.position.x,eh.y0-p/s,eh.w/s,eh.h/s);
+  if(nh)MBK.add(x,2,ha.tint,ha.alpha,GD.HEAD_X0+GM.head.position.x,GD.HEAD_Y0,s);
   // 3. lánctalp (a gyökér rendszerében, bólintás nélkül)
   x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);
   if(GM.tr.visible){if(GM.tr.mask){const mg=GM.mg;x.beginPath();x.rect(mg.position.x,mg.position.y,mg.scale.x,mg.scale.y);x.clip()}MBK.trk(x,m,o,dep)}

@@ -1,6 +1,6 @@
 # TERV – v7.87: sütött, háromrétegű gép (a WebGL-másolás megszüntetése)
 
-Állapot: **3. lépés kész** (bekötés: `render/machbake.js`, `OUTL`, részecskék, Diagnosztika; képi összevetés), az audit és a kiadás jóváhagyásra vár.
+Állapot: **4. lépés kész** (audit), VER 7.87, `drillup-v320`.
 
 ## 1. Kiindulás (mérés a v7.86-on)
 
@@ -100,3 +100,10 @@ Mérés: `tools/perf/world.js --dpr 3,25 --nat 1 --py 0 --ms 10000`, `--mbk 1` (
 - A felszínen a „felgyűlt rajzmunka kivárása” sor nőtt (13 → 27 ms): a C2D-rajz munkája későbbre tolódik, de a képkocka összességében gyorsabb.
 - A fennmaradó nagy tétel a világ Pixi-képének másolása (`GW.draw`), ez nem a gép része.
 - Visszaesés okai a Diagnosztikában: `MBK.st` `fS` (lépték), `fJ` (csukló), `fH` (lánc-izzás), `fB` (hiányzó sütés).
+
+## 11. Audit (4. lépés)
+
+- Talált hiba: a színjátszó szintfény (`LVT` `IRI`, 32 szín) és a hőizzás színe a test és a fej kulcsában volt, így minden színváltás új, teljes méretű színezett képet (vagy fej-sütést) kért volna. Javítva: a hozzáadott fény a kép három színcsatornájából rajzolódik (`MBK.chan`, `MBK.add`; léptékenként egyszer sül), bármely szín és erősség újrasütés nélkül. Teszt: 60 véletlen szín, 0 új kép, 0 sütés.
+- `MAX_MB` 24 → 32 (a csatornaképek miatt).
+- Ismert korlát: a fej hőizzás-szűrője (`gf`) továbbra is a fej kulcsában van (`HEAT_Q` fok, szín): melegedés közben néhány képkockára a régi út fut, amíg az új fokozat fázisai elkészülnek. A lánctalp hőizzásánál a régi út fut.
+- Zero-GC: `MBK.draw`, `trk`, `spr`, `st2`, `find`, `can` forrása foglalás nélküli (teszt); foglalás csak sütéskor és első színezéskor.
