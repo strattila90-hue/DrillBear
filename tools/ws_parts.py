@@ -34,7 +34,7 @@ def cut(path):
       c=c.convert('RGBA');c.putalpha(al);bb=al.point(lambda v:255 if v>40 else 0).getbbox();c=c.crop(bb);c.save(f'{SRC}/{k}.webp',quality=90,method=6)
 H=lambda s:np.array([int(s[i:i+2],16) for i in(1,3,5)],float)/255
 R=[('#1c0d07','#6d3216','#c4743c'),('#17130f','#6b5f50','#b5a68c'),('#2a1604','#b67a1e','#ffe596'),('#11151a','#7f8b97','#f6fbff'),('#06162e','#3a76b8','#c4e6ff'),
-('#07080b','#31363f','#a3adbd'),('#0f4a5c','#7fd4e4','#ffffff'),('#030406','#171c24','#56657a'),('#1c0838','#8a4ee0','#f2ccff'),('#0a0403','#2b1510','#8a4a30'),('#22303f','#a9bfd4','#ffffff')]
+('#07080b','#31363f','#a3adbd'),('#0f4a5c','#7fd4e4','#ffffff'),('#030406','#171c24','#56657a'),('#1c0838','#8a4ee0','#f2ccff'),('#0b080d','#54444c','#d2b3a4'),('#22303f','#a9bfd4','#ffffff')]
 def noise(h,w,n,seed,o=4):
     r=np.random.default_rng(seed);a=np.zeros((h,w));k=1.
     for i in range(o):
@@ -47,6 +47,14 @@ def voro(h,w,n,seed):
         d=np.hypot(y-py,x-px);m=d<d1;d2=np.where(m,d1,np.minimum(d2,d));ix=np.where(m,i,ix);d1=np.where(m,d,d1)
     return d2-d1,ix
 def blur(a,r):return np.asarray(Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(r)),float)/255
+def widman(h,w,seed):
+    # meteoritvas (Widmanstätten-) szövet: három irányban egymásba szőtt, éles szélű kristálysávok; 0 sötét alap, 1 világos sáv, külön a sávok éle
+    r=np.random.default_rng(seed);y,x=np.mgrid[0:h,0:w].astype(float);B=np.zeros((h,w));E=np.zeros((h,w))
+    for i,g in enumerate((.32,1.36,2.41)):
+        s=x*np.sin(g)+y*np.cos(g);u=x*np.cos(g)-y*np.sin(g);z=np.floor(s/22).astype(int);f=s-z*22;z=z-z.min();n=z.max()+1
+        le=r.uniform(90,240,n)[z];ph=r.uniform(0,400,n)[z];wd=r.uniform(9,17,n)[z];on=(((u+ph)%(le*1.7))<le)&(f<wd)
+        br=r.uniform(.55,1,n)[z];new=on&(B==0);B=np.where(new,br,B);E=np.maximum(E,np.where(new&((f<1.6)|(f>wd-1.6)),1.,0))
+    return B,E
 def make(a):
     k,lv,l=a;im=Image.open(f'{SRC}/{k}.webp').convert('RGBA');P=46;c=Image.new('RGBA',(im.width+2*P,im.height+2*P));c.paste(im,(P,P));A=np.asarray(c,float)/255;h,w=A.shape[:2]
     rgb,al=A[...,:3],A[...,3].copy();mx,mn=rgb.max(2),rgb.min(2);sat=(mx-mn)/np.maximum(mx,1e-3);V=rgb@[.35,.5,.15]
@@ -79,7 +87,8 @@ def make(a):
     if l==8: # színjátszó
         y,x=np.mgrid[0:h,0:w];ph=(x*1.1+y*1.7)/w*2.2+N*1.1+t*.5;u=(ph%1)*3;C3=[H('#8a4dff'),H('#2fc6d8'),H('#ff6fc4'),H('#8a4dff')];sm=lambda v:v*v*(3-2*v);hu=sum(np.where((u>=z)&(u<z+1),1,0)[...,None]*(C3[z]+(C3[z+1]-C3[z])*sm(np.clip(u-z,0,1))[...,None]) for z in range(3))*1.08;o=np.clip(hu*(.18+1.15*tt**1.1),0,1);aura='#b06bff'
     if l==9: # olvadt erek
-        e,_=voro(h,w,48,11);ln=np.clip(1-e/5.5,0,1);b=blur(ln,7);glow+=H('#ffcf5a')*np.clip(ln*1.3-.3,0,1)[...,None]+H('#ff4a08')*(ln*.8+b*1.1)[...,None];aura='#ff5a10'
+        B,E=widman(h,w,17);o=np.clip(o*(.68+.62*B)[...,None]+H('#ffe9d2')*(E*(.07+.24*t))[...,None],0,1)   # a sávok anyaga és csillanó éle
+        e,_=voro(h,w,30,11);ln=np.clip(1-e/4.8,0,1);b=blur(ln,8);glow+=H('#ffcf5a')*np.clip(ln*1.3-.3,0,1)[...,None]+H('#ff4a08')*(ln*.7+b*.8)[...,None];aura='#ff5a10'
     if l==10: # kerámia: fehér lapok, halvány kék hézagok
         e,_=voro(h,w,40,13);ln=np.clip(1-e/2.2,0,1);o=o*(1-ln[...,None]*.6);glow+=H('#3fa8e8')*(ln*.7+.5*blur(ln,4))[...,None];aura='#4f9fd8'
     ink=np.clip((V-.02)/.12,0,1)[...,None]
