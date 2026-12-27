@@ -22,7 +22,7 @@ const WOB={
  // felzárkóztatás (offline/háttér) alatt automata: távollétben nincs túlterhelés, elakadás és szárfáradás (v5.93)
  cu(){try{return typeof SIM_CU!=='undefined'&&!!SIM_CU}catch(e){return false}},
  away(real){if(WOB.auto()||!(real>=AWAY_NOTE_S))return;try{msg(TX_AWAY,1)}catch(e){}},
- w(){const q=W.GMO?GMO.wob():-1;return q>=0?q:WOB.own()},// v7.86: Csendes fúrás (js/gromor.js)
+ w(){return WOB.own()},
  own(){if(WOB.auto()||WOB.cu())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,W_MIN,1):WOB.last.wOpt},
  setAuto(on){if(typeof S==='undefined')return;S.set.wba=on?1:0;if(!on&&!(typeof S.wb==='number'&&isFinite(S.wb)))S.wb=WOB.last.wOpt;WOB._t=0;WOB.upd(true)},
  set(pct){if(typeof S==='undefined')return;S.wb=cl((+pct||0)/100,W_MIN,1);S.set.wba=0;WOB._t=0;WOB.upd(true)},
@@ -38,12 +38,12 @@ const WOB={
  // írás csak változáskor (a DOM-elem őrzi az utolsó értéket)
  put(el,k,v,prop){if(!el)return;const f='_wb_'+k;if(el[f]===v)return;el[f]=v;if(prop==='className')el.className=v;else if(prop==='value')el.value=v;else if(prop==='height')el.style.height=v;else if(prop==='width')el.style.width=v;else if(prop==='title')el.title=v;else el.textContent=v},
  upd(force){if(typeof document==='undefined'||typeof document.getElementById!=='function')return;const b=document.getElementById('dWbV');if(!b)return;
-  const l=WOB.last,a=WOB.auto(),own=a?l.wOpt:WOB.own(),q=W.GMO?GMO.wob():-1,wv=q>=0?q:own,ov=wv-l.wOpt;let mx=l.wobMaxN;
+  const l=WOB.last,a=WOB.auto(),own=a?l.wOpt:WOB.own(),ov=own-l.wOpt;let mx=l.wobMaxN;
   if(!(mx>0)){try{mx=PHYSDATA.WOB_THRUST_FRAC*mass()*PHYSDATA.G}catch(e){mx=0}} // még nem fúrt: a gép tömegéből
-  WOB.put(b,'v',String(Math.round(wv*mx/1e3)));  // N -> kN csak itt, a kijelzőn
+  WOB.put(b,'v',String(Math.round(own*mx/1e3)));  // N -> kN csak itt, a kijelzőn
   WOB.put(document.getElementById('dWbM'),'m',a?'AUTO':L('KÉZI','MAN'));
   const i=document.getElementById('dWbI');if(i&&(force||a))WOB.put(i,'i',String(Math.round(own*100)),'value');
-  if(a)WOB.put(document.getElementById('dWbGI'),'g',Math.round(wv*100)+'%','width');  // AUTO: a csúszka helyén terhelés-sáv
+  if(a)WOB.put(document.getElementById('dWbGI'),'g',Math.round(own*100)+'%','width');  // AUTO: a csúszka helyén terhelés-sáv
   // stick-slip jelző: hossz = A, rázkódás A ≥ figyelmeztetési küszöbnél; a nyomaték (N·m -> kN·m) a súgóban
   const dg=typeof S!=='undefined'&&S.mode==='drill'&&S.st!=='idle',sl=W.SSL?SSL.last:null,sa=sl&&dg?sl.a:0,/* audit: álló gépnél a legutóbbi érték nem világít */sv=document.getElementById('dWbSI');if(sv)WOB.put(sv,'h',Math.round(sa*100)+'%','width');
   const sk=sa>=PHYSDATA.SLIP_WARN_A?' sl2':sa>0?' sl1':'';

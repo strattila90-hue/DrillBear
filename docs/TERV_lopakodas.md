@@ -12,7 +12,7 @@
 > - 4. próba számai (24 menet): hallótávolság 260 / 62 / 0; óvatosan 0,8 omlás, 110 s; csendesen, kerülés nélkül 1,9 omlás, 91 s; végig teljes erővel 4,0 omlás, 61 s; álló gép 0 omlás.
 > - A lenti 2–4. és 6. pont (üreg, fénykúp, sziklák, 9 pálya, kar) ezzel elavult; az 5. pont szabályai és a promóvideó átdolgozása maradnak. A részletes fájllista a próbaváltozat jóváhagyása után készül.
 
-Állapot: **a szkenneres próbaváltozat kipróbálásra vár, játékkód még nincs.** A tulajdonos az A változatot választotta (fénykúp, fedezék, zaj, elterelés). A találkozás menetében a `TERV_talalkozas.md` 2–5. pontját váltja le; a jutalom (6. pont) és a szabályok (7. pont) maradnak, ahol itt nincs más. Látványkép: `terv_lopakodas.jpg`.
+Állapot: **a tulajdonos a 4. próbát jóváhagyta; v7.87-ben beépült.** Fájlok: `data/stealth.js`, `data/gmhead.js`, `core/game/stealth.js`, `render/scanner.js`, `ui/screens/scanner.js` + `.css`, `js/gromor.js`, `audio/gromor.js`, `ui/screens/gromor.js`, `tools/gromor_scale.py`, tesztek `tests/v787.js`. Eltérés a próbától: omláskor a gép 8%-ot sérül (50% alá nem megy); a megtett út valódi méter; a későbbi találkozás és a túloldali rövid (3 darab); két omlás után negyedével kisebb a hallótávolság; HAZA és szünet a fejlécből, a darabok megmaradnak; 45 mp tétlenség után szünet. A tulajdonos az A változatot választotta (fénykúp, fedezék, zaj, elterelés). A találkozás menetében a `TERV_talalkozas.md` 2–5. pontját váltja le; a jutalom (6. pont) és a szabályok (7. pont) maradnak, ahol itt nincs más. Látványkép: `terv_lopakodas.jpg`.
 
 ## 1. Mi volt a baj
 A „Csendes fúrás” egyetlen megnyomása után 17 s várakozás a legjobb játék. Nincs döntés, nincs ügyesség.
