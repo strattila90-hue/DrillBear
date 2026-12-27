@@ -35,6 +35,9 @@ const MBKC={
   for(let k=0;k<N;k++){const s=t0+k*lm;MBKC.loop(Q,s,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const ax=Q[0],ay=Q[1];MBKC.loop(Q,s+lm,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const bx=Q[0],by=Q[1];
    MBKC.loop(Q,s+lm/2,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const o=c*3;O[o]=Q[0];O[o+1]=Q[1];O[o+2]=Math.atan2(by-ay,bx-ax);c++}
   return c},
+ // egy szalagszakasz [s, s+len]: O[o] x, O[o+1] y a közepén, O[o+2] a húr szöge; visszaadja a két félszakasz szögeltérését (rad, a görbület jele)
+ seg(O,o,Q,s,len,xr,xf,r,cy,sag,X,Z,n){const L2=xf-xr,Pm=MBKC.per(xr,xf,r);MBKC.loop(Q,s,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const ax=Q[0],ay=Q[1];MBKC.loop(Q,s+len/2,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const mx=Q[0],my=Q[1];
+  MBKC.loop(Q,s+len,xr,xf,L2,Pm,r,cy,sag,X,Z,n);const a1=Math.atan2(my-ay,mx-ax),a2=Math.atan2(Q[1]-my,Q[0]-mx);O[o]=mx;O[o+1]=my;O[o+2]=Math.atan2(Q[1]-ay,Q[0]-ax);let d=a2-a1;d-=Math.round(d/(2*Math.PI))*2*Math.PI;return Math.abs(d)},
  // a legrégebben használt (legkisebb u) foglalt bejegyzés indexe; -1, ha nincs
  lru(U,used,n){let j=-1,m=Infinity;for(let i=0;i<n;i++)if(used[i]&&U[i]<m){m=U[i];j=i}return j},
  mb(w,h){return Math.max(0,fin(w,0))*Math.max(0,fin(h,0))*4/1e6},

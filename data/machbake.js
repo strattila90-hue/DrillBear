@@ -12,10 +12,13 @@ W.MBKDATA=Object.freeze({
  BLUR_Q:2,         // a forgás-elmosódás fokai (0 = nincs, BLUR_Q = teljes)
  DIRT_Q:16,        // a kosz (HMUD.v 0…1) fokai
  HEAT_Q:16,        // a hőizzás színének fokai (a GLW / ironbow színtábla mentén)
+ HYST:.75,        // lépcsőnyi hiszterézis (a lépték és a körvonal kerekítésén): a határon ingadozó érték nem süt újra
  STABLE:8,         // ennyi változatlan lépték-lépcsős képkocka után süt (addig a régi út; mint MLAY.STABLE)
  BUILD:1,          // képkockánként legfeljebb ennyi réteg sül
  MAX_MB:24,        // a sütött képek összes mérete (MB, 4 bájt/képpont); fölötte a legrégebben használt ürül
  MAX_PX:4096,      // egy sütött kép legnagyobb oldala (px)
+ NSUB:6,          // íven (a hajtó- és a vezetőkerék körül) egy lánc-csempe ennyi szeletben, hogy a mesh hajlását kövesse
+ CURV:.03,        // rad: ennél nagyobb szögeltérés a csempe két fele közt = íves csempe
  PAD_PX:3          // ráhagyás a sütött kép szélén (a körvonal és a simítás miatt), px
 });
 })(typeof window!=='undefined'?window:globalThis);

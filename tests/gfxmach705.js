@@ -49,7 +49,7 @@ t('bekötés: szkriptsorrend (az adat a kód előtt; a gfxfx a grind/drillfx ut�
  for(const f of ['data/gfxmach.js','js/gfxmach.js','data/gfxfx.js','js/gfxfx.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
  ok(ix('data/gfxmach.js')<ix('js/gfxmach.js')&&ix('data/gfxfx.js')<ix('js/gfxfx.js'));ok(ix('js/grind.js')<ix('js/gfxfx.js')&&ix('js/drillfx.js')<ix('js/gfxfx.js'),'a gfxfx ürít utoljára');
  ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'').replace(/const GREST_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
- ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\)/.test(h)&&/const pk=PX[MA]\?1:PXK\(\)/.test(h)&&/if\(PXM\)try\{GMACH\.render\(x,m,T,bx,by,bw,bh\)\}catch/.test(h),'OUTL');
+ ok(/const PXM=!!\(window\.GMACH&&GMACH\.want\(\)\)/.test(h)&&/const pk=PX[MA]\?1:PXK\(\)/.test(h)&&/if\(PXM\)try\{.*?if\(!mb\)GMACH\.render\(x,m,T,bx,by,bw,bh\)\}catch/.test(h),'OUTL');
  ok(/PX=!!\(o\.main&&window\.GMACH&&GMACH\.on\)/.test(h),'mach(): rátét-mód');
  const d=rd('js/drillfx.js'),gr=rd('js/grind.js');ok(/const PX=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(d)&&/GFXP\.puff\(/.test(d)&&/GFXP\.grain\(/.test(d),'DFX');
  ok(/const PXS=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(gr)&&/GFXP\.spark\(X0,Y0,X1,Y1,/.test(gr),'GRD szikrák')});
@@ -108,6 +108,6 @@ t('szélsőértékek: NaN/Infinity pozíció, nulla méret és vászon – a ré
  GP.grain(1,1,2,0,1,0);eq(GP.flush({x:{canvas:{width:1,height:1},drawImage(){}},w:1}),false,'apró vászon');GP.grain(1,1,2,0,1,0);eq(GP.flush({x:r.x,w:0}),true,'V.w = 0 → R = 1')});
 
 t('zero-GC: a gép (render, tracks, headUpd, loop, off) és a részecskék (flush, grain, puff, spark) képkockánkénti útja nem foglal',()=>{
- const g=boot(),GM=g.sb.GMACH,GP=g.sb.GFXP;for(const k of ['render','tracks','headUpd','loop','off'])noGC(GM[k].toString(),'GMACH.'+k);
+ const g=boot(),GM=g.sb.GMACH,GP=g.sb.GFXP;for(const k of ['render','prep','tracks','headUpd','loop','off'])noGC(GM[k].toString(),'GMACH.'+k);
  noGC(GP.flush.toString().replace(/if\(W\.DFX&&DFX\.col!==GFXP\.col\)\{[^}]*\}/,''),'GFXP.flush (a színcsere csak rétegváltáskor)');for(const k of ['grain','puff','spark','want','merge'])noGC(GP[k].toString(),'GFXP.'+k)});
 };

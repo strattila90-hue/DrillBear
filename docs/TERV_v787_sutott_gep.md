@@ -1,6 +1,6 @@
 # TERV – v7.87: sütött, háromrétegű gép (a WebGL-másolás megszüntetése)
 
-Állapot: **2. lépés kész** (tiszta számítások + tesztek: `core/gfx/machbake.js`, `data/machbake.js`, `tests/v787.js`), a bekötés jóváhagyásra vár.
+Állapot: **3. lépés kész** (bekötés: `render/machbake.js`, `OUTL`, részecskék, Diagnosztika; képi összevetés), az audit és a kiadás jóváhagyásra vár.
 
 ## 1. Kiindulás (mérés a v7.86-on)
 
@@ -85,3 +85,18 @@ Nem változik: `js/gfxmach.js` jelenet és képek (a sütés ezt használja), `j
 4. Audit, `node check.js`, `npm test`, `node tests/par.js 2`.
 
 Később, külön feladatként: a C2D rátétek és a körvonal (~10 ms mélyben, ~42 ms felszínen) gyorsítótára az `MLAY` mintájára.
+
+## 10. Eredmény (3. lépés, 2026-12-27)
+
+Mérés: `tools/perf/world.js --dpr 3,25 --nat 1 --py 0 --ms 10000`, `--mbk 1` (új) és `--mbk 0` (régi), fej nélküli swiftshader (az ms-ok túlzók, az arány mérvadó).
+
+| helyzet | a gép Pixi-másolása (`GMACH.render`) | sütött rajz (`MBK.draw`) | képkocka-köz régi → új |
+|---|---|---|---|
+| 700 m | ~30 ms | ~0,1 ms | 189 → 162 ms (−14%) |
+| felszín | ~39–46 ms | ~0,3 ms | 187 → 151 ms (−19%) |
+
+- Képi egyezés (ugyanaz az állapot, külön vásznon, 4 helyzet: egyenes, dőlt, erősen dőlt, függőleges): átlagos eltérés 1,3–8 / 255 csatornánként, 48/255-nél nagyobb eltérés a képpontok 0,1–3,6%-án (főleg a lánc íves csempéi és a szélek simítása).
+- A lánc ívein (hajtó- és vezetőkerék) a csempe `NSUB` szeletben követi a pályát, különben a merev csempék kilógtak.
+- A felszínen a „felgyűlt rajzmunka kivárása” sor nőtt (13 → 27 ms): a C2D-rajz munkája későbbre tolódik, de a képkocka összességében gyorsabb.
+- A fennmaradó nagy tétel a világ Pixi-képének másolása (`GW.draw`), ez nem a gép része.
+- Visszaesés okai a Diagnosztikában: `MBK.st` `fS` (lépték), `fJ` (csukló), `fH` (lánc-izzás), `fB` (hiányzó sütés).

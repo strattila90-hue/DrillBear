@@ -8,16 +8,16 @@
      node tools/perf/world.js --port 8000 --dpr 3.25 --nat 1 --depth 700 --zoom 1 --label mely
      node tools/perf/world.js --port 8000 --dpr 3.25 --nat 1 --depth 48 --zoom 2 --sky 1 --label felszin48
    Kapcsolók: --dpr (eszköz pixelarány), --nat 1 (natív felbontás kényszerítése), --depth (m), --zoom (LOOK.z), --sky 1 (a kamera úgy,
-   hogy a felszín is a képen legyen), --rl 0 (Élethű effektek ki, alapérték), --ms (mérési idő), --settle (beállási idő), --py (rögzített nézelődő eltolás: két változat összevetéséhez ugyanaz a kép), --guard 0 (a rajzmunka-őr világ-lépései kikapcsolva: a sütött darabok hatása külön), --shot fájl.png (képernyőkép a mérés végén). */
+   hogy a felszín is a képen legyen), --rl 0 (Élethű effektek ki, alapérték), --ms (mérési idő), --settle (beállási idő), --py (rögzített nézelődő eltolás: két változat összevetéséhez ugyanaz a kép), --guard 0 (a rajzmunka-őr világ-lépései kikapcsolva: a sütött darabok hatása külön), --shot fájl.png (képernyőkép a mérés végén), --mbk 0 (v7.87: a sütött gép helyett a régi, Pixi-másolós út – összevetéshez). */
 'use strict';
 const {chromium}=require('playwright');
-const A={port:8000,dpr:2,nat:0,depth:700,zoom:1,sky:0,rl:0,ms:6000,settle:12000,guard:1,py:NaN,label:'',shot:''};
+const A={port:8000,dpr:2,nat:0,depth:700,zoom:1,sky:0,rl:0,ms:6000,settle:12000,guard:1,py:NaN,label:'',shot:'',mbk:1};
 for(let i=2;i<process.argv.length;i+=2){const k=process.argv[i].replace(/^--/,''),v=process.argv[i+1];if(k in A)A[k]=typeof A[k]==='number'?+v:v}
 const PYF=Number.isFinite(A.py);
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const c=await b.newContext({viewport:{width:394,height:853},deviceScaleFactor:A.dpr,isMobile:true,hasTouch:true});
- await c.addInitScript(()=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
+ await c.addInitScript(mb=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1');localStorage.setItem('du_mbk',mb?'1':'0')},A.mbk);
  const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(`http://localhost:${A.port}/index.html`);await p.waitForTimeout(5000);
  await p.evaluate(a=>{try{INTRO.skip()}catch(e){}try{TUT.skip()}catch(e){}hideMM();tab=0;view();S.fuel=1e5;S.set.rl=a.rl;Gov.setNat(!!a.nat);
@@ -34,9 +34,9 @@ const PYF=Number.isFinite(A.py);
  const r=await p.evaluate(()=>{const res=FPR.stop(),a=window.__W.slice().sort((x,y)=>x-y),n=a.length;
   return{w:n?{n,avg:+(a.reduce((s,v)=>s+v,0)/n).toFixed(1),p50:+a[n>>1].toFixed(1),p95:+a[Math.floor(n*.95)].toFixed(1)}:null,
    wch:WCH.st,on:WCH.on,onC:!!WCH.onC,A:WCH.A.map.size,B:WCH.B.map.size,C:WCH.C?WCH.C.map.size:-1,scn:window.SCN?SCN.st:null,
-   rs:Gov.rs,ys:Math.round(WCH.P.Ys),py:+LOOK.py.toFixed(1),oln:typeof OUTLN==='function'?OUTLN()-window.__oln:-1,rg:(()=>{const o=[];for(let k=0;k<DLOG.n;k++){const e=DLOG.entry(k);if(e.c===29||e.c===30)o.push(DLOG.line(k,false))}return o.slice(-6)})(),lines:FPR.lines(res,(h,e)=>h).slice(0,26)}});
+   rs:Gov.rs,mbk:window.MBK?JSON.stringify(MBK.st)+' tár '+MBK.size()+' db '+MBK.mb.toFixed(1)+' MB':'',gm:window.GMACH?GMACH.st.frames:0,ys:Math.round(WCH.P.Ys),py:+LOOK.py.toFixed(1),oln:typeof OUTLN==='function'?OUTLN()-window.__oln:-1,rg:(()=>{const o=[];for(let k=0;k<DLOG.n;k++){const e=DLOG.entry(k);if(e.c===29||e.c===30)o.push(DLOG.line(k,false))}return o.slice(-6)})(),lines:FPR.lines(res,(h,e)=>h).slice(0,26)}});
  console.log('==',A.label,'| dpr',A.dpr,'natív',A.nat,'mélység',A.depth,'nagyítás',A.zoom,'felszín a képen',A.sky,'| felgyűlt rajzmunka (ms/képkocka):',JSON.stringify(r.w));
  console.log('   darabok előtte',st0,'utána',JSON.stringify(r.wch),'| A/B/C',r.A,r.B,r.C,'| felszín Ys',r.ys,'felbontás-lépcső',r.rs,'LOOK.py',r.py,'körvonal-vászon átméretezés',r.oln,'| mély',r.on,'felszínközel',r.onC,'| SCN',JSON.stringify(r.scn));
- for(const l of r.rg)console.log('   napló:',l);for(const l of r.lines)console.log('   ',l);
+ console.log('   sütött gép (MBK):',r.mbk,'| Pixi-gépmenetek:',r.gm);for(const l of r.rg)console.log('   napló:',l);for(const l of r.lines)console.log('   ',l);
  if(A.shot)await p.screenshot({path:A.shot});
  if(errs.length)console.log('   oldalhibák:',errs.slice(0,3));await b.close()})();

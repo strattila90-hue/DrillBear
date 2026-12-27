@@ -49,4 +49,44 @@ t('v7.87 tár: LRU a legrégebbi foglalt bejegyzést adja, üres tárnál −1; 
 t('v7.87 zero-GC: a képkockánként hívott MBKC-függvények forrása foglalás nélküli',()=>{const src=rd('core/gfx/machbake.js');
  for(const f of['scq(','frac(','phase(','q(v','off(','loop(Q','links(O','lru(']){const i=src.indexOf(' '+f),j=src.indexOf('\n',src.indexOf('\n',i)+1);ok(i>0,f);const b=src.slice(i,src.indexOf('\n ',i+2)>0?src.indexOf('\n ',i+2):j);
   const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\.map\(|\.filter\(|\.slice\(|\.push\(/);ok(!m,f+(m?' → '+m[0]:''))}});
+
+group('v7.87) sütött gép – bekötés');
+// a kamu PIXI és a gép-felállás a tests/gfxmach705.js-ből (ugyanaz a jelenet), sütéshez RenderTexture + extract
+const RG=(()=>{const src=rd('tests/gfxmach705.js'),i0=src.indexOf('const mkP='),i1=src.indexOf("\nt('adatok");return new Function('boot','fs','rd',src.slice(i0,i1)+';return{mkP,rig}')(boot,fs,rd)})();
+const mk=(o={})=>{const r=RG.rig(),sb=r.sb,GM=r.GM;GM.force=true;GM.form=()=>true;r.g.frames(1);const cnt=r.cnt;cnt.ext=0;
+ r.P.RenderTexture={create:q=>({width:q.width,height:q.height,resize(w,h){this.width=w;this.height=h}})};
+ if(!o.noext)r.G.app.renderer.extract={canvas:rt=>{cnt.ext++;return{width:rt.width,height:rt.height}}};
+ const ops={draw:0,blit:0,bad:0};const x={canvas:{width:1000,height:600},imageSmoothingEnabled:true,globalAlpha:1,globalCompositeOperation:'source-over',save(){},restore(){},translate(){},rotate(){},beginPath(){},rect(){},clip(){},
+  setTransform(...a){if(a.some(v=>!Number.isFinite(v)))ops.bad++},drawImage(v,...a){if(v===r.G.view)ops.blit++;else ops.draw++;if(a.some(q=>!Number.isFinite(q)))ops.bad++}};
+ sb.TRK=sb.TRK||{};if(!sb.TRK.units||!sb.TRK.units())sb.TRK.units=()=>[[-12.6,-8.8],[-6.4,-2.6]];
+ const m={a:40,b:0,c:0,d:40,e:600,f:300};GM.mo={trk:1.3,dep:0,stroke:.2,ts:0};return{r,sb,GM,MBK:sb.MBK,D:sb.MBKDATA,x,ops,cnt,m}};
+const run=(q,n)=>{let ok2=0;for(let i=0;i<n;i++){const v=q.MBK.draw(q.x,q.m,2,0,0,1000,600);if(v)ok2++;else{q.GM.render(q.x,q.m,2,0,0,1000,600)}}return ok2};
+t('v7.87 sütött út: STABLE képkocka után a test és a fej egyszer sül (2 extract), utána nincs Pixi-render és nincs WebGL-másolás; a kép véges számokból áll',()=>{
+ const q=mk();ok(q.MBK.can(),'feltételek');const n=run(q,q.D.STABLE+20);eq(n,20,'a STABLE-adik képkockán a test, utána a fej sül (képkockánként egy), onnan a sütött út');eq(q.cnt.ext,2,'test + fej');
+ const r0=q.cnt.render,b0=q.ops.blit;run(q,30);eq(q.cnt.render,r0,'nincs Pixi-render');eq(q.ops.blit,b0,'nincs WebGL → 2D másolás');ok(q.ops.draw>30*10,'C2D-rajz: test, fej, láncszemek, kerekek');eq(q.ops.bad,0,'nincs NaN / Infinity');
+ eq(q.MBK.size()>=2,true);ok(q.MBK.mb>0&&q.MBK.mb<=q.D.MAX_MB)});
+t('v7.87 fej-fázisok: forgó fejnél legfeljebb N_PH × (BLUR_Q+1) sütés, utána a fázisok a tárból jönnek; a kosz fokváltása egy test-sütés',()=>{
+ const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.D.N_PH,'fázisok: '+e1);
+ for(let i=0;i<200;i++){SP.ph=i*.37;run(q,1)}eq(q.cnt.ext-e0,e1,'második kör: mind a tárból');
+ const HM=q.sb.HMUD;if(HM){const e2=q.cnt.ext;HM.v=.5;run(q,2);eq(q.cnt.ext-e2,1,'kosz: egy újrasütés');HM.v=.5+.2/q.D.DIRT_Q;run(q,2);eq(q.cnt.ext-e2,1,'fokon belül nincs újabb')}});
+t('v7.87 visszaesés: extract nélkül, du_mbk=0 / ON mellett, csuklószögnél, a lánc hőizzásánál és lépték-váltás közben a régi Pixi-út fut; a prep nem fut kétszer',()=>{
+ const a=mk({noext:1});eq(run(a,30),0);ok(a.ops.blit>0,'régi út: másolás');
+ const b=mk();b.MBK.off=true;eq(run(b,30),0);b.MBK.off=false;
+ const c=mk();run(c,c.D.STABLE+2);c.sb._jph=.2;eq(c.MBK.draw(c.x,c.m,2,0,0,1000,600),false,'csukló');c.sb._jph=0;
+ const d=mk();run(d,d.D.STABLE+2);let pc=0;const op=d.GM.prep;d.GM.prep=function(){pc++;return op.apply(this,arguments)};d.GM.tracks=function(){return true};const otr=d.GM.trkTint;d.GM.trkTint=function(){otr.call(this);d.GM.tr.filters=d.GM.tfa};
+ eq(d.MBK.draw(d.x,d.m,2,0,0,1000,600),false,'hőizzó lánc');eq(pc,1);d.GM.render(d.x,d.m,2,0,0,1000,600);eq(pc,1,'a render nem készíti elő újra');eq(d.GM.pp,false);
+ const e=mk();run(e,e.D.STABLE+2);let n=0;const ex=e.cnt.ext;for(let i=0;i<20;i++){e.m.a=e.m.d=40*Math.pow(1.05,i);if(e.MBK.draw(e.x,e.m,2,0,0,1000,600))n++;else e.GM.render(e.x,e.m,2,0,0,1000,600)}ok(n<=3,'nagyítás-animáció alatt (a hiszterézis után) a régi út: '+n);eq(e.cnt.ext,ex,'közben nincs sütés');
+ for(const v of[0,1e-9,NaN,1e6]){e.m.a=e.m.d=v;eq(e.MBK.draw(e.x,e.m,2,0,0,1000,600),false,'lépték '+v);e.GM.pp=false}});
+t('v7.87 hiszterézis: a lépcső határán ingadozó lépték és körvonal nem süt újra',()=>{const q=mk(),C=q.sb.MBKC,D=q.D;const s0=C.scq(40,D),hb=s0*Math.pow(2,.5/D.SC_STEPS);q.m.a=q.m.d=hb*.995;run(q,D.STABLE+2);const e0=q.cnt.ext;
+ for(let i=0;i<40;i++){q.m.a=q.m.d=hb*(i%2?.995:1.005);ok(q.MBK.draw(q.x,q.m,i%2?2:2.06,0,0,1000,600),'i='+i)}eq(q.cnt.ext,e0,'nincs újrasütés')});
+t('v7.87 tár: MAX_MB fölött a legrégebben használt réteg ürül, a használatban lévő marad; új Pixi-alkalmazásnál minden ürül',()=>{const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);
+ for(let i=0;i<400;i++){q.m.a=q.m.d=20+i*.7;SP.ph=i;for(let k=0;k<q.D.STABLE+1;k++)run(q,1)}ok(q.MBK.mb<=q.D.MAX_MB+1e-9,'korlát: '+q.MBK.mb.toFixed(2));ok(q.MBK.st.evict>0,'ürítés történt');
+ q.MBK.app={};q.MBK.draw(q.x,q.m,2,0,0,1000,600);eq(q.MBK.size(),0,'új alkalmazás: üres tár')});
+t('v7.87 bekötés: OUTL a GMACH.render előtt az MBK.draw-t kéri; a részecskék a világ menetébe olvadnak; Diagnosztika-sor; szkriptsorrend; zero-GC rajz',()=>{
+ const h=rd('index.html'),sw=rd('sw.js');ok(/mb=MBK\.draw\(x,m,T,bx,by,bw,bh\)[\s\S]{0,160}?if\(!mb\)GMACH\.render\(x,m,T,bx,by,bw,bh\)/.test(h),'OUTL');
+ ok(h.indexOf('js/gfxmach.js')<h.indexOf('render/machbake.js'),'a gép után');ok(sw.includes("'render/machbake.js'"));
+ ok(/W\.MBK&&MBK\.act\)&&W\.GW&&GW\.on/.test(rd('js/gfxfx.js')),'részecskék');ok(/\['MBK','draw'\],\['MBK','bake'\]/.test(rd('js/fprof.js')),'Diagnosztika');
+ const noGC=(b,w)=>{b=b.replace(/catch\(\w*\)\{[^}]*\}/g,'');const m=b.match(/=>|\bnew\b|\[\]|\{\s*\}|`|\bfunction\b|\.map\(|\.filter\(|\.forEach\(|\.slice\(|\.concat\(|\.push\(/);ok(!m,'zero-GC: '+w+(m?' → '+b.slice(Math.max(0,m.index-30),m.index+30):''))};
+ const M=boot().sb.MBK;for(const k of['draw','trk','spr','st2','find','can'])noGC(M[k].toString(),'MBK.'+k);
+ ok(/a mesh hajlása/.test(rd('render/machbake.js')),'íves csempék szeletelve')});
 };
