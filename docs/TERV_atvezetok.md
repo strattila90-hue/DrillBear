@@ -71,6 +71,8 @@ A találkozás pontos számait és képleteit külön mutatom meg, mielőtt kód
 | `core/game/scenes.js` | tiszta szabály: melyik jelenet esedékes; NaN, ugrás, régi mentés kezelése |
 | `js/scenes.js` | indítás, szünet, sorban állás, kihagyás, mentés (`S.ep`, elhagyható mező) |
 | `render/scene/*.js` | a jelenetek rajza, jelenetenként; a film meglévő rajzeszközeivel |
+| `tools/ep_paint.py` → `assets/story/ep/` `pg cv mg cb sn kt` | festett hátterek, gyerekek, kellékek (tulajdonosi kérés: ne látszódjon rajzoltnak a kódból); nyers képek a tulajdonos Canva-fiókjában, „Sandbox poster” terv, 7 oldal; a kód csak mozgat és világít |
+| `tools/ep_crew.py` → `ep.webp` | a felnőtt Max és Lina, a befektető árnyalakja |
 | `ui/screens/scene.css` | felirat és gomb kinézete |
 | `audio/scenes.js` | morajlás, riasztó, fémhangok |
 | `assets/story/ep/` | Max és Lina képei; cél: 250 KB alatt, csak a jelenet előtt töltődik be |
