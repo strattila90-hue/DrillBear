@@ -1,8 +1,8 @@
-/* A promóvideó vágókönyve (tools/promovideo.js). Minden vágás ütemre esik (100 BPM, 1 ütés = 0,6 mp).
+/* A promóvideó vágókönyve (tools/promovideo.js). Minden vágás ütemre esik (125 BPM, 1 ütés = 0,48 mp; a zene: track.js).
    v7.86, játékmenet-központú: valami él a Földben -> Max és Lina elindul -> a játék, egyre mélyebben -> Műhely, vonat, olaj -> Gro'Mor figyel ->
    a Föld közepe -> kinyílik a szem, a kéz megrajzolja, a lap elég -> logó. A játék befejezését (zárófilm) szándékosan nem mutatja. */
 'use strict';
-const B=.6;
+const B=.48;
 // a gép minden mélységben ép és tele van; a képen nem fogy semmi
 const rich=`go('idle');S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cash=48500000;S.bd={s:5,b:4,v:4,m:4};S.cg={};S.tw=null;S.dp={'Vasérc':90000,'Kavics':60000};S.dq={'Vasérc':1,'Kavics':1};`;
 const mach=n=>`for(const k in S.u)S.u[k]=Math.min(${n},U[k]?U[k][1].length-1:4);S.hf=S.u.f;S.set.grid=1;S.set.auto=0;S.en=1;ENG.inited=true;ENG.rpm=1;ENG.hyd=1;ENG.phase='run';S.hp=100;window.__keep=()=>{S.fuel=tank();S.hp=100;S.cg={};S.hw=0};`;
@@ -20,26 +20,26 @@ const grm=`hideMM();go('idle');S.ep={m:255};S.sty=Array.from({length:99},(_,i)=>
 // az ásványtár 24 ásványa a játék képeivel; sorban jelennek meg
 const mins=l=>`hideMM();(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147482000;background:radial-gradient(circle at 50% 42%,#4a3520,#120c07);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;padding:14px 12px 104px';
  const B=ORESDATA.ORES.map(o=>{const b=document.createElement('div');b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:600 13px/1.1 "IBM Plex Sans",sans-serif;color:#ffe3a6;background:#1c140cd0;border:1px solid #7a5427;border-radius:8px;opacity:0;overflow:hidden';b.innerHTML=ORB.icon(o[1],74);b.append(${l==='hu'?'o[1]':'o[2]'});d.append(b);return b});
- document.body.append(d);window.__film=t=>B.forEach((b,i)=>{const q=Math.max(0,Math.min(1,(t-.1-i*.06)/.2));b.style.opacity=q;b.style.transform='scale('+(.6+.4*q*(2-q))+')'})})()`;
+ document.body.append(d);window.__film=t=>B.forEach((b,i)=>{const q=Math.max(0,Math.min(1,(t-.05-i*.04)/.16));b.style.opacity=q;b.style.transform='scale('+(.6+.4*q*(2-q))+')'})})()`;
 /* jelenet: id, js: indító kód, w: bejáratás mp, n: hossz ütésben, x: áttűnés az előző képből mp (0: vágás), f: hányszoros játéksebesség,
-   mid: [[a jelenet hányadánál, kód]…], cap: [hu, en], end: zárófelirat a logóval, at mp-től, co: 'i'|'o'|'' a felirat csak be- / csak kiúszik / marad, cam: [nagyítás, x, y] elejétől a végéig, lang: más nyelv, s: hangok [ütés, név, hossz mp] */
+   mid: [[a jelenet hányadánál, kód]…], cap: [hu, en], logo: becsapódó logó; end: zárófelirat a logóval, at mp-től, co: 'i'|'o'|'' a felirat csak be- / csak kiúszik / marad, cam: [nagyítás, x, y] elejétől a végéig, lang: más nyelv, s: hangok [ütés, név, hossz mp] */
 const SC=l=>[
- {id:'fold',js:film([[0,30.9,4]]),w:.3,n:4,cam:[1.05,.5,.5,1.2,.5,.5],s:[[0,'hum',2.4]]},
- {id:'kabin',js:ep(0,2.2),w:.3,n:5,cap:['Max és Lina elindul a mélybe','Max and Lina head into the deep'],cam:[1,.5,.4,1.08,.5,.35],s:[[0,'hit']]},
- {id:'inditas',js:film([[0,60.4,3],[0,63.8,3]]),w:.3,n:6,cam:[1,.5,.5,1,.5,.5],s:[[1.6,'clank'],[3,'boom',.8],[3,'grind',1.8]]},
- {id:'lift',js:`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,w:2.2,n:5,f:2,cap:['Billenj a mélybe a LIFT-ből','Tilt into the deep from the LIFT'],cam:[1,0,0,1.1,.3,.02],s:[[0,'steam',1.6],[3.4,'hit']]},
- ...[[12262,4],[300e3,7],[1500e3,9],[3500e3,9],[5600e3,9]].map(([d,n],i,A)=>({id:'mely'+i,js:at(d,n),w:1.6,n:2,mid:[[0,`S.cash=48500000`]],cap:['Valódi mélység, hő és nyomás','Real depth, heat and pressure'],co:i?i===A.length-1?'o':'-':'i',cam:[1,0,0,1.05,0,0],s:[[0,'hit'],[0,'grind',1.1]]})),
- {id:'fordulo',js:`hideMM();go('idle');${mach(7)}S.tn=[[0,0,0,27934,1],[0,27934,60,27934,1]];S.tr=[['D',27934],['R',60]];S.x=60;S.depth=S.max=27934;S.ahd='R';S.cash=48500000;tab=0;view();go('R')`,w:1.2,n:5,f:6,mid:[[.02,`S.cash=48500000;go('D')`],[.45,`go('L')`]],cap:['Fordulj a föld alatt is','Steer and turn underground'],cam:[1,0,0,1.06,0,0],s:[[0,'grind',3]]},
- {id:'terkep',js:`${at(2500,5)};${lab}S.x=40;S.tn=[[0,0,0,2380,1],[0,2380,90,2380,1],[90,2380,90,2440,1],[90,2440,40,2440,1],[40,2440,40,2500,1]];S.tr=[['D',2380],['R',90],['D',60],['L',50],['D',60]];SCI.go(1)`,w:2.5,n:5,f:2,mid:[[.08,`S.cash=48500000;LAB.take()`],[.3,`SMAP.open();SMAP.zoom(1.5);document.querySelector('#sciMap .smF').style.display='none'`]],cap:['Kutasd fel a mélyet','Survey the deep'],cam:[1,0,0,1.05,0,0],s:[[2.2,'ping']]},
- {id:'asvany',js:mins(l),w:.3,n:5,cap:['24 valódi ásvány','24 real minerals'],cam:[1.04,.5,.4,1,.5,.5],s:[[0,'gems']]},
- {id:'olaj',js:`hideMM();go('idle');${mach(5)}S.depth=0;S.x=52.5;S.tn=[[0,0,0,0]];S.tr=[['R',52.5]];S.cash=48500000;RIG.st();Object.assign(S.rg,{d:1840,od:1840,oil:1,lg:0,p:'s'.repeat(154),lv:5});tab=0;view();document.head.insertAdjacentHTML('beforeend','<style>#bldGo{display:none!important}</style>')`,w:1.5,n:5,cap:['Találj olajat az SG-3-mal','Strike oil with the SG-3'],cam:[1,.6,0,1.16,.7,.04],s:[[0,'gush',3]]},
+ {id:'fold',js:film([[0,31.2,4]]),w:.3,n:4,cam:[1.05,.5,.5,1.2,.5,.5],s:[[0,'hum',2.4]]},
+ {id:'kabin',js:ep(0,2.2),w:.3,n:4,cap:['Max és Lina elindul a mélybe','Max and Lina head into the deep'],cam:[1,.5,.4,1.08,.5,.35],s:[[0,'hit']]},
+ {id:'inditas',js:film([[0,60.6,4]]),w:.3,n:4,cam:[1,.5,.5,1.12,.6,.7],s:[[2.5,'clank']]},
+ {id:'logo',js:film([[0,63.7,4]]),w:.3,n:4,logo:1,cam:[1.12,.5,.6,1,.5,.5],s:[[0,'boom',.8],[0,'grind',1.8]]},
+ {id:'lift',js:`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,w:2.2,n:4,f:2.8,cap:['Billenj a mélybe a LIFT-ből','Tilt into the deep from the LIFT'],cam:[1,0,0,1.1,.3,.02],s:[[0,'steam',1.6],[3.2,'hit']]},
+ ...[[12262,4],[300e3,7],[3500e3,9],[5600e3,9]].map(([d,n],i,A)=>({id:'mely'+i,js:at(d,n),w:1.6,n:2,mid:[[0,`S.cash=48500000`]],cap:['Valódi mélység, hő és nyomás','Real depth, heat and pressure'],co:i?i===A.length-1?'o':'-':'i',cam:[1,0,0,1.05,0,0],s:[[0,'hit'],[0,'grind',1.1]]})),
+ {id:'fordulo',js:`hideMM();go('idle');${mach(7)}S.tn=[[0,0,0,27934,1],[0,27934,60,27934,1]];S.tr=[['D',27934],['R',60]];S.x=60;S.depth=S.max=27934;S.ahd='R';S.cash=48500000;tab=0;view();go('R')`,w:1.2,n:4,f:8,mid:[[.02,`S.cash=48500000;go('D')`],[.45,`go('L')`]],cap:['Fordulj a föld alatt is','Steer and turn underground'],cam:[1,0,0,1.06,0,0],s:[[0,'grind',3]]},
+ {id:'terkep',js:`${at(2500,5)};${lab}S.x=40;S.tn=[[0,0,0,2380,1],[0,2380,90,2380,1],[90,2380,90,2440,1],[90,2440,40,2440,1],[40,2440,40,2500,1]];S.tr=[['D',2380],['R',90],['D',60],['L',50],['D',60]];SCI.go(1)`,w:2.5,n:4,f:2.5,mid:[[.08,`S.cash=48500000;LAB.take()`],[.3,`SMAP.open();SMAP.zoom(1.5);document.querySelector('#sciMap .smF').style.display='none'`]],cap:['Kutasd fel a mélyet','Survey the deep'],cam:[1,0,0,1.05,0,0],s:[[2.2,'ping']]},
+ {id:'asvany',js:mins(l),w:.3,n:4,cap:['24 valódi ásvány','24 real minerals'],cam:[1.04,.5,.4,1,.5,.5],s:[[0,'gems']]},
+ {id:'olaj',js:`hideMM();go('idle');${mach(5)}S.depth=0;S.x=52.5;S.tn=[[0,0,0,0]];S.tr=[['R',52.5]];S.cash=48500000;RIG.st();Object.assign(S.rg,{d:1840,od:1840,oil:1,lg:0,p:'s'.repeat(154),lv:5});tab=0;view();document.head.insertAdjacentHTML('beforeend','<style>#bldGo{display:none!important}</style>')`,w:1.5,n:4,cap:['Találj olajat az SG-3-mal','Strike oil with the SG-3'],cam:[1,.6,0,1.16,.7,.04],s:[[0,'gush',3]]},
  {id:'depo',js:`hideMM();${rich}tab=3;view()`,w:2.4,n:6,f:1.5,mid:[[.08,`DEP.ship()`]],cap:['Add el vonattal a rakományt','Sell your cargo by train'],cam:[1,.5,.36,1.22,.5,.36],s:[[.5,'whistle'],[1.2,'chug',2.8]]},
- {id:'muhely',js:`hideMM();${rich}S.cash=9e12;BP.sub='g';tab=1;view()`,w:2,n:5,mid:['d','h','f','t','d','c'].map((k,i)=>[.1+i*.13,`for(let i=0;i<${2+i};i++)buy('${k}');view()`]),cap:['Fejleszd a gépedet','Upgrade your machine'],cam:[1,.5,0,1.06,.5,.2],s:[[.5,'clank'],[1.15,'clank'],[1.8,'clank'],[2.45,'clank'],[3.1,'clank'],[3.75,'clank']]},
- {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:5,f:2.6,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[2.7,'boom',1.6]]},
- {id:'gromor',js:grm+at(5149.988e3,9)+`;S.gr={n:0,k:0,a:0};S.ep={m:255}`,w:.9,n:12,f:1.35,mid:[[0,`S.cash=48500000`],[.3,`GMO.quiet()`]],cap:["Gro'Mor figyel. Fúrj csendesen!","Gro'Mor is watching. Drill quietly!"],cam:[1,.5,0,1.14,.4,.1],s:[[0,'rumble',2],[2,'hit'],[8.2,'rumble',2]]},
- {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:7,x:.3,f:2,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
- ...['es','ar','ru','ja','hi'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
- {id:'szem',js:film([[0,88.6,8]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
- {id:'vege',js:film([[0,93.6,17]]),w:.3,n:17,cam:[1,.5,.5,1,.5,.5],end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],at:6.6,s:[[11,'hit']]}];
-// a zene a film saját zenéje: a zárójelenet (last) hangjai pontosan a képre esnek; a zárófelirat a film vége után még pár ütésig kint marad
-module.exports={B,SC,MUSEND:108.6};
+ {id:'muhely',js:`hideMM();${rich}S.cash=9e12;BP.sub='g';tab=1;view()`,w:2,n:6,mid:['d','h','f','t','d','c'].map((k,i)=>[.1+i*.13,`for(let i=0;i<${2+i};i++)buy('${k}');view()`]),cap:['Fejleszd a gépedet','Upgrade your machine'],cam:[1,.5,0,1.06,.5,.2],s:[[.5,'clank'],[1.15,'clank'],[1.8,'clank'],[2.45,'clank'],[3.1,'clank'],[3.75,'clank']]},
+ {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:8,f:2.15,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[4,'boom',1.6]]},
+ {id:'gromor',js:grm+at(5149.988e3,9)+`;S.gr={n:0,k:0,a:0};S.ep={m:255}`,w:.9,n:16,f:1.3,mid:[[0,`S.cash=48500000`],[.3,`GMO.quiet()`]],cap:["Gro'Mor figyel. Fúrj csendesen!","Gro'Mor is watching. Drill quietly!"],cam:[1,.5,0,1.14,.4,.1],s:[[0,'rumble',2],[2,'hit'],[10,'rumble',2]]},
+ {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:8,x:.2,f:2.3,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
+ ...['es','ar','ru','ja','hi','de','zh','uk'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
+ {id:'szem',js:film([[0,88.6,8,1.25]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
+ {id:'vege',js:film([[0,93.6,22]]),w:.3,n:22,cam:[1,.5,.5,1,.5,.5],end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],at:6.72,s:[]}];
+module.exports={B,SC};
