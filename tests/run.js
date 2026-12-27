@@ -861,6 +861,8 @@ require('./slots')({group,t,eq,near,ok,boot});
 require('./about')({group,t,eq,near,ok,boot});
 require('./play')({group,t,eq,near,ok,boot});
 require('./v790')({group,t,eq,near,ok,boot});
+require('./v791')({group,t,eq,near,ok,boot});
+require('./v792')({group,t,eq,near,ok,boot});
 require('./v793')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});
