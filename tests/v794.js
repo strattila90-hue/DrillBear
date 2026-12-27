@@ -1,9 +1,9 @@
 'use strict';
-/* v7.93: frissítési sáv (százalék, hibaok, Újra), kiadás-leíró, azonnali indulás a tárból. Az aszinkron próbák külön folyamatban futnak (mint a v770-ben). */
+/* v7.94: frissítési sáv (százalék, hibaok, Újra), kiadás-leíró, azonnali indulás a tárból. Az aszinkron próbák külön folyamatban futnak (mint a v770-ben). */
 const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const core=()=>{const w={};w.window=w;vm.runInNewContext(rd('mobile/shim/update-core.js'),w);return w.UPCORE};
 module.exports=({group,t,eq,ok,boot})=>{
-group('Z215) v7.93: frissítési sáv, hibaok, azonnali offline indulás');
+group('Z215) v7.94: frissítési sáv, hibaok, azonnali offline indulás');
 const B='https://github.com/x/y',SUM='a'.repeat(64);
 t('hibaok: minden ismert üzenet a maga kódját kapja; üres és ismeretlen hiba sem dob kivételt',()=>{const C=core();for(const[m,c]of[['HTTP 403','limit'],['HTTP 429','limit'],['HTTP 500','http'],['timeout','time'],['stalled','time'],['no space','space'],['write failed: ENOSPC (No space left on device)','space'],['bad checksum','sum'],['bad package','sum'],['Failed to download from: https://a/b','dl'],['incomplete download','dl'],['unzip: Failed to download','zip'],['Unable to resolve host "github.com"','net'],['Failed to fetch','net'],['valami','unk'],['','unk']])eq(C.code(new Error(m),true),c,m);
  eq(C.code(null),'unk');eq(C.code(new Error('HTTP 500'),false),'net');eq(C.det(new Error('Failed to download from: https://a/b?c=1 x')),'Failed to download from: x');eq(C.det(null),'')});

@@ -64,7 +64,7 @@ jobs:
           if [ -n "$PREV" ]; then PH=$(echo "$PREV" | cut -d- -f2); PK=$(echo "$PREV" | sed -E 's/.*-b([0-9]+)\.txt/\1/'); if [ "$PH" = "$H" ]; then K=$PK; else K=$BUILD_NUMBER; fi
           else K=$(node -e "process.stdout.write(String(require('./mobile/update-policy.json').nativeSince||$BUILD_NUMBER))"); fi
           echo "DrillBear natív app: $H, változatlan a b$K óta" > dist/native-$H-b$K.txt
-          # v7.93: a kiadás leírója – az app ezt olvassa (nincs kéréskorlátja), a GitHub API csak tartalék (mobile/shim/native-app.js)
+          # v7.94: a kiadás leírója – az app ezt olvassa (nincs kéréskorlátja), a GitHub API csak tartalék (mobile/shim/native-app.js)
           TAG='${{ steps.ver.outputs.tag }}' N=$BUILD_NUMBER SUM=$SUM K=$K SIZE=$(stat -c%s dist/web-b$BUILD_NUMBER.zip) node -e '
             const e=process.env,p=require("./mobile/update-policy.json"),u=`https://github.com/${e.GITHUB_REPOSITORY}/releases/download/${e.TAG}/`;
             require("fs").writeFileSync("dist/latest.json",JSON.stringify({tag:e.TAG,web:{n:+e.N,url:u+`web-b${e.N}.zip`,sum:e.SUM,size:+e.SIZE},minWeb:p.minWeb|0,minApk:p.minApk|0,nat:+e.K}))'
@@ -150,7 +150,7 @@ jobs:
           cp ../../dist/DrillBear-$VERSION_NAME-b$BUILD_NUMBER.apk ../../dist/DrillBear.apk
           # a v7.32-ig telepített appok frissítője ezt a nevet keresi: ne töröld
           cp ../../dist/DrillBear.apk ../../dist/CoreQuest.apk
-          # v7.93: az APK leírója (sorszám, SHA-256, méret) – az app ebből tudja, hogy az APK már fent van és ép
+          # v7.94: az APK leírója (sorszám, SHA-256, méret) – az app ebből tudja, hogy az APK már fent van és ép
           TAG='${{ needs.web.outputs.tag }}' SUM=$(sha256sum ../../dist/DrillBear.apk | cut -d' ' -f1) SIZE=$(stat -c%s ../../dist/DrillBear.apk) node -e '
             const e=process.env;require("fs").writeFileSync("../../dist/apk.json",JSON.stringify({n:+e.BUILD_NUMBER,url:`https://github.com/${e.GITHUB_REPOSITORY}/releases/download/${e.TAG}/DrillBear.apk`,sum:e.SUM,size:+e.SIZE}))'
       - name: Lista

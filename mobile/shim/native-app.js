@@ -2,7 +2,7 @@
    A copy-web.js illeszti be a www/index.html elejére a native-common.js után, a weboldalra nem kerül.
    - Frissítés gomb: a GitHub legújabb kiadásából letölti az új játék-csomagot (web-bN.zip) és újraindul vele (mentés megmarad);
      ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény -> Android telepítő)
-   - v7.93: a letöltés százaléka és a hiba oka a főmenü sávján (NAPP.ust -> ui/screens/update.js), tiszta szabályok: update-core.js.
+   - v7.94: a letöltés százaléka és a hiba oka a főmenü sávján (NAPP.ust -> ui/screens/update.js), tiszta szabályok: update-core.js.
      A kiadást a latest.json írja le (nincs óránkénti kéréskorlátja); a GitHub API csak tartalék
    - automatikus frissítés (v6.04, v7.76): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti az új
      csomagot, és csak a nyugvó főmenüben vagy a háttérben vált át rá: játék, mérés és üzenetírás közben soha. A hibás csomagot
