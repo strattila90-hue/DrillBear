@@ -118,9 +118,9 @@ const coda=()=>{const{E,m,s,ch,mel,rp,h}=pen();
  // az utolsó pont, és a motívum teljes fényében
  s(10.25,'pag',0,.4,.6);m(10.2,'str',69,1.1,.3,.4);m(10.2,'str',74,1.1,.24,.5);s(10.76,'scr',9,.1,1.4);m(10.82,'sig',98,0,1);m(10.82,'box',98,0,.7);s(10.82,'sub',60,1,.5);m(10.9,'ris',45,.5,.6);for(let i=0;i<5;i++)m(10.95+i*.09,'tmp',45,0,.2+.1*i);
  m(11.4,'cym',0,0,.9);m(11.4,'tko',0,0,.9);[[38,50,57,62,66],[43,50,55,59,67],[45,52,57,61,64]].forEach((N,i)=>{const t=11.4+i*1.2;ch(t,'str',N,1.16,.66,.06);ch(t,'chr',N.slice(2),1.12,.5);ch(t,'brs',N.slice(0,3),1,.42,.08);m(t,'tmp',N[0],0,.95);m(t+.6,'tmp',N[0],0,.6);rp(t,.15,[N[2],N[3],N[4],N[3]+12,N[4]+12,N[3]+12,N[4],N[3]],'hrp',.55)});mel(11.4,'brs',62,MA.slice(0,8),.95);mel(11.4,'str',74,MA.slice(0,8),.55);m(13.8,'cym',1.1,0,.4);
- // 10 a lámpa kialszik, a zenélődoboz félbehagyja, a mélység még dobban
- ch(15,'str',[38,50,57,62,66],1.9,.42,.12);m(15,'chr',62,1.6,.3);s(15.1,'hum',0,2,.4);mel(15.3,'box',74,[[0,0,1],[1,7,1],[2,5,.5]],.95);s(16.1,'pag',0,.4,.45);s(17.1,'clk',1900,0,1);s(17.24,'clk',2600,0,.35);s(17.3,'sub',50,1.2,.4);s(17.4,'wnd',170,3,.45);
- for(const t of[18,19.2]){s(t,'hrt',0,0,1.5);s(t,'sub',46,.8,.7);s(t+.03,'tkl',5,.5,.18)}m(18.05,'chr',38,1.7,.4);
+ // 10 a lámpa lassan a könyvre szűkül, a zenélődoboz félbehagyja, a borító jele még kettőt dobban
+ ch(15,'str',[38,50,57,62,66],1.9,.42,.12);m(15,'chr',62,1.6,.3);s(15.1,'hum',0,2,.4);mel(15.3,'box',74,[[0,0,1],[1,7,1],[2,5,.5]],.95);s(16.1,'pag',0,.4,.45);s(17.3,'sub',50,1.2,.4);s(17.4,'wnd',170,3,.45);
+ for(const t of[18,19.2]){s(t,'hrt',0,0,1.5);s(t,'sub',46,.8,.7)}m(18.05,'chr',38,1.7,.4);
  for(let i=n8;i<E.length;i++)E[i][0]+=i<n0?2.4:27.6;
  return done(E)};
 let L=null,Z=null;W.FNOTES={list(nm){return nm==='fin'?Z||(Z=coda()):L||(L=build())}};if(typeof module!=='undefined')module.exports=W.FNOTES;

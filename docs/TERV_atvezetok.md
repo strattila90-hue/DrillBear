@@ -41,7 +41,7 @@ A gyerekkor és a hangár azért emlék, mert új játéknál a 106 mp-es nyitó
 ## 5. A zárófilm módosítása (v7.84)
 - Három kezelő helyett **Max és Lina** mászik le és kap oklevelet.
 - **Gro'Mor nem üldözi őket:** a gép a beomló járat és a feltörő láva elől menekül, ő közben elvonul.
-- A kristály a díjátadón is ott van, és a végén a könyv mellett, az asztalon világít.
+- A kristály a díjátadón is ott van, de a zárókép csak a könyv (tulajdonosi döntés).
 - Marad az esti rét és a könyvvel záruló vég. A reggeli fennsík és a tóparti veranda a most elkészült jelenetek nagy részét kidobná.
 
 ## 6. Találkozás a játékban, 5150 km-en (v7.86)
