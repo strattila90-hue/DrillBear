@@ -5,6 +5,8 @@
 > - Irányítás a mostani műszerfallal: BALRA / JOBBRA, valamint TELJES / CSENDES / ÁLLJ. Hallótávolság 185 / 60 / 0 m; ha hallja a gépet, a hang felé fordul. Álló gépet kikerül, így a magára hagyott gép biztonságban van.
 > - Szonda koppintásra (3 db): kb. 4,4 s-ig elcsalja. A testéhez érve omlás, vissza az utolsó biztos pontra (250 m-enként).
 > - Az út 750 m. Próbaszámítás (60 menet): végig teljes erővel 0 átjutás; végig csendesen, kerülés nélkül átlag 2,5 omlás, 87 s; ügyesen kerülgetve 0 omlás, 83 s.
+> - **2. próba (tulajdonosi kérés):** a szkenner a felderítő térkép stílusát kapja (színes, pontozott szintvonalak, mélységskála, meleg fény a gépnél). A gép vonalrajza a valódi részeiből: osztott lánctalp, csukló munkahengerekkel, rácsos hátsó tag, forgó fúrófej. Gro'Mor valódi arányú: 10 000 km hosszú, 400 km vastag, a feje kb. 600 km (a játék festett fejéből pontozva); a teste pontosan a feje útját követi. A két lépték eltér (a gép jele nagyítva), ezt a kép kiírja; a megtett út méterben valódi.
+> - 2. próba számai (24 menet): út 1000 m; hallótávolság 185 / 62 / 0; álló gép 0 omlás; csendesen, kerülés nélkül átlag 3,3 omlás, 80 s; végig teljes erővel 10,3 omlás, 116 s. Ezek váltják a fenti első próba számait.
 > - A lenti 2–4. és 6. pont (üreg, fénykúp, sziklák, 9 pálya, kar) ezzel elavult; az 5. pont szabályai és a promóvideó átdolgozása maradnak. A részletes fájllista a próbaváltozat jóváhagyása után készül.
 
 Állapot: **a szkenneres próbaváltozat kipróbálásra vár, játékkód még nincs.** A tulajdonos az A változatot választotta (fénykúp, fedezék, zaj, elterelés). A találkozás menetében a `TERV_talalkozas.md` 2–5. pontját váltja le; a jutalom (6. pont) és a szabályok (7. pont) maradnak, ahol itt nincs más. Látványkép: `terv_lopakodas.jpg`.
