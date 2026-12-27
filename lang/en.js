@@ -253,6 +253,7 @@ window.I18N_DICT={
 "kövült gyanta": "fossilized resin",
 "között keresd": "look between",
 "rekordmélység": "record depth",
+"Teljes gép": "Whole machine",
 "Áramfejlesztő": "Power generator",
 "Átmeneti zóna": "Transition zone",
 "Összes kiadás": "Total spent",

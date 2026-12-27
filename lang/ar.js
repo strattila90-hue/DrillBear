@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"النفط الخام",
 "Hard coal":"الفحم الحجري",
 "Limestone":"الحجر الجيري",
+"Whole machine":"الآلة كاملة",
 "Workshop":"الورشة",
 "ARMOR":"الدرع",
 "Hold":"مخزن الآلة",

@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"Ropa",
 "Hard coal":"Čierne uhlie",
 "Limestone":"Vápenec",
+"Whole machine":"Celý stroj",
 "Workshop":"Dielňa",
 "ARMOR":"PANCIER",
 "Hold":"Sklad",

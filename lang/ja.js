@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"原油",
 "Hard coal":"無煙炭",
 "Limestone":"石灰岩",
+"Whole machine":"機体全体",
 "Workshop":"工房",
 "ARMOR":"装甲",
 "Hold":"貨物室",

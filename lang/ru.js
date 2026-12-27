@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"Нефть",
 "Hard coal":"Каменный уголь",
 "Limestone":"Известняк",
+"Whole machine":"Вся машина",
 "Workshop":"Мастерская",
 "ARMOR":"БРОНЯ",
 "Hold":"Трюм",

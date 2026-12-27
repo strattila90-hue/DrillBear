@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"कच्चा तेल",
 "Hard coal":"कठोर कोयला",
 "Limestone":"चूना पत्थर",
+"Whole machine":"पूरी मशीन",
 "Workshop":"वर्कशॉप",
 "ARMOR":"कवच",
 "Hold":"माल कक्ष",

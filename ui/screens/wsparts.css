@@ -1,0 +1,91 @@
+/* DrillBear™ – v7.83: Műhely, Gépészet fül: nagy kártya és nyolc alkatrész-kártya saját rajzzal, görgetés nélkül. HTML: ui/screens/wsparts.js. */
+#v.wsv>.wsN{display:flex;flex-direction:column;width:100%}
+/* a gyorsszerviz itt egy sor: a hely a rajzoké */
+#v.wsv:has(>.wsN) .wsQ{flex-wrap:nowrap!important}#v.wsv:has(>.wsN) .wsQ .wsQc{flex:1 1 0!important}#v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 0 auto!important;max-width:66%}
+/* telefonon csak a jel és a % (a kártyák kiírják a többit); ha a pénz nem elég mindenre, az összeg piros – a többi fülön a teljes szöveg látszik */
+.wsQs{display:none}
+@media (max-width:480px){#v.wsv:has(>.wsN) .wsQi:not(.mu){display:none}#v.wsv:has(>.wsN) .wsQi.wsQs{display:inline}#v.wsv:has(>.wsN) .wsQb.less small{color:#8a1408}}
+.wpg{flex:1 0 auto;min-height:100%;display:grid;grid-template-rows:minmax(30%,auto) minmax(0,1fr);gap:7px;--bz:#8a6236}
+/* a kártyák közös lapja: meleg barna tervlap halvány ráccsal, bronz kerettel */
+#v .wph,#v .wpc{position:relative;margin:0;border:1.5px solid var(--bz)!important;border-radius:9px;overflow:hidden;color:#efe0c2;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,154,.13);
+ background:linear-gradient(rgba(201,154,92,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(201,154,92,.07) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(ellipse at 50% 45%,#3b2f22,#211a13 85%)!important}
+.wpt{position:absolute;left:0;top:0;z-index:2;max-width:calc(100% - 8px);margin:0;padding:0 18px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px/19px var(--hd-font);color:#f3d9a6;background:linear-gradient(#6b4a27,#4a331b);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
+.wpt i{font-style:normal}
+.wpp{display:flex;gap:2px;flex:1;height:7px}
+.wpp s{flex:1;border-radius:2px;background:#120d09;box-shadow:inset 0 0 0 1px #6a4c2c}
+.wpp s.on{background:var(--c);box-shadow:0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
+/* ---- nagy kártya ---- */
+#v .wph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 10px;padding:30px 10px 8px;border-color:var(--c,var(--bz))!important}
+#v .wph>.wpt{font-size:15px;line-height:25px;padding:0 24px 0 10px;max-width:66%}
+#v .wph>.wpt::before,#v .wph>.wpt::after{content:none!important}
+.wplv{position:absolute;right:11px;top:3px;font:700 13px/20px var(--font-mono,monospace);color:var(--c)}
+.wpa{position:relative;min-height:112px}
+.wpa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(var(--s,1));filter:drop-shadow(0 7px 8px rgba(0,0,0,.6))}
+.wpnx{display:flex;align-items:center;gap:4px;flex:none;padding:1px 4px 1px 3px;border-radius:7px;background:rgba(18,13,9,.7);box-shadow:inset 0 0 0 1px #6a4c2c;color:#8fe07a;font-size:14px}
+.wpnx img{width:42px;height:26px;object-fit:contain}
+.wpr{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.wpty{font:700 13px/1.25 var(--ui-font);color:#f3d9a6;overflow-wrap:anywhere}
+.wpty .bpmat{display:none}
+.wpr dl{margin:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.3}
+.wpr dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}
+.wpr dt{color:#c2ab85}
+.wpr dd{margin:0 0 0 auto;font-weight:700;white-space:nowrap}
+.wpr dd em{font-style:normal;color:#8fe07a}
+.wpr>.wpp{flex:none;height:8px}
+#v .wpr .bpbuy{width:100%;min-height:46px;margin:0!important;padding:4px 8px}
+#v .wpr .bpbuy span{display:flex;flex-direction:column;align-items:center;line-height:1.2;hyphens:none}
+#v .wpr .bpbuy small{font-size:13px;font-weight:700}
+.wpr .bpmax{text-align:center;padding:8px}
+#v .wpr .bpm{margin:0;font-size:12px;line-height:1.25}
+/* Részletek: a nagy kártya az egész helyet elfoglalja, a tábla elfér */
+#v .wph>.wpx{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#v .wph>.wpr{grid-column:2;grid-row:1/3}#v .wph>.wpa{grid-column:1;grid-row:1}#v .wph>.tstIn{grid-column:1/-1;margin:0}
+#v .wpg.dx .wph>.wpr,#v .wpg.dx .wph>.wpa{grid-column:1;grid-row:auto}#v .wpx .du-btn--compact{flex:0 1 auto;margin-left:auto}
+#v .wpx .du-btn--compact{min-height:32px;padding:3px 9px;font-size:12.5px;letter-spacing:0}
+@media (max-width:400px){#v .wpx .du-btn--compact{padding:3px 5px;font-size:12px}.wpnx img{width:36px}.wpnx .icn{display:none}
+ #v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 1 auto!important;flex-wrap:wrap;justify-content:center;gap:0 6px;max-width:calc(100% - 62px);line-height:1.1}}
+.wpg.dx{grid-template-rows:1fr}.wpg.dx>.wpcs{display:none}
+#v .wpg.dx .wph{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) auto auto}
+.wpdt .bpt{width:100%;font-size:13px}.wpdt .bpt td,.wpdt .bpt th{padding:4px}
+.wpdt .bpcd{margin-top:8px}.wpdt .bpfx{display:block!important;margin:8px 0}
+/* a teljes gép műszaki rajza a nagy kártyán */
+#v .wph.wpma{display:block;padding:0;border:0!important;background:none!important;box-shadow:none;min-height:180px}
+#v.wsv .wpma .bpw{position:relative;height:100%;margin:0;padding:22px 9px 9px;display:flex;justify-content:center;box-sizing:border-box}
+#v.wsv .wpma .bpbox{height:100%;min-height:150px;width:100%;aspect-ratio:auto}
+/* ---- kis kártyák ---- */
+.wpcs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(80px,1fr);gap:6px;min-height:0}
+#v .wpc{display:block;min-width:0;min-height:0;height:auto;padding:0;text-align:left;font-family:var(--ui-font)}
+#v .wpc>img,#v .wpc>canvas{position:absolute;right:4px;top:5px;width:62%;height:calc(100% - 26px);object-fit:contain;transform:scale(var(--s,1));filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));pointer-events:none}
+.wpsh{display:none}
+#v .wpc>.wpst{position:absolute;left:8px;top:22px;margin:0;font:700 12px/1.2 var(--ui-font);color:#b9a27c;opacity:1}
+.wpst i{font-style:normal;font-weight:400}
+#v .wpc>.wpst.bad{color:#ff8a70}
+.wppr{position:absolute;left:4px;bottom:21px;z-index:1;padding:1px 5px;border-radius:5px;font:700 12px/1.3 var(--ui-font);white-space:nowrap;color:#c2ab85;background:rgba(26,20,14,.82)}
+.wppr .icn{width:11px;height:11px;margin-right:3px;vertical-align:-1px}
+.wppr>u{display:block;height:3px;margin-top:1px;border-radius:2px;background:#120d09;overflow:hidden;text-decoration:none}
+.wppr>u>u{display:block;height:100%;background:#d9964e}
+.wpft{position:absolute;left:8px;right:8px;bottom:5px;display:flex;align-items:center;gap:7px}
+.wpft em{font:700 12.5px/1 var(--font-mono,monospace);font-style:normal}
+#v .wpc.ok{border-color:#79b85a!important}
+.wpc.ok .wppr{color:#a6f084;box-shadow:inset 0 0 0 1px #79b85a}
+#v .wpc.sel{border-color:var(--c)!important;box-shadow:inset 0 0 0 1px var(--c),0 0 11px color-mix(in srgb,var(--c) 50%,transparent)!important}
+/* alacsony képernyő: 4 × 2 kisebb kártya, rövid név */
+@media (max-height:800px){.wpcs{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(72px,1fr);gap:5px}.wpg{gap:5px}
+ #v .wph{padding:28px 8px 5px}.wpr{gap:4px}.wpa{min-height:90px}#v .wpr .bpbuy{min-height:44px}#v .wpx .du-btn--compact{min-height:28px;padding:1px 10px}.wpnx img{height:22px}}
+/* fekvő telefon és laptop: bal oldalt a nagy kártya, jobb oldalt a nyolc */
+@media (min-width:760px){.wpg{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:minmax(0,1fr)}.wpg.dx{grid-template-columns:1fr}.wpcs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #v.wsv:has(>.wsN){max-width:1400px;width:100%;margin-inline:auto;box-sizing:border-box}#v.wsv:has(>.wsN)>*{max-width:none}}
+/* keskeny (4 egy sorban) kártya: rövid név, a rajz a kártya közepén */
+@media (max-height:800px),(min-width:760px){.wplg{display:none}.wpsh{display:inline}#v .wpc .wpt{font-size:12px;letter-spacing:-.02em;padding:0 4px 0 5px;max-width:100%;clip-path:none;right:0}#v .wpc .wpt i{display:none}
+ #v .wpc>img,#v .wpc>canvas{left:4px;right:4px;top:20px;width:calc(100% - 8px);height:calc(100% - 58px)}
+ #v .wpc>.wpst{left:auto;right:5px;top:21px}.wpst i{display:none}.wppr{left:3px;right:3px;text-align:center;padding:1px;bottom:18px}.wppr .icn{display:none}.wpft{left:5px;right:5px;gap:4px;bottom:4px}.wpft em{font-size:12px}.wpft .wpp{gap:1px}}
+/* egészen kis telefon (360 × 640): a rajz kapja a helyet, állapot csak baj esetén */
+@media (max-height:690px) and (max-width:759px){#v .wpc>img,#v .wpc>canvas{top:17px;height:calc(100% - 48px)}#v .wpc>.wpst:not(.bad){display:none}#v .wpg.dx .wph{grid-template-rows:minmax(60px,1fr) auto auto}.wpg.dx .wpa{min-height:60px}.wpdt .bpt td,.wpdt .bpt th{padding:2px 4px}#v .wpx .du-btn--compact{padding:1px 5px}}
+@media (min-width:760px) and (min-height:801px){.wpft .wpp{gap:2px}.wppr .icn{display:inline-block}}
+/* ---- fejlesztés: a régi anyag felizzik és eltűnik, szikrák, az új a helyén ---- */
+.wpa>img.wpold{animation:wpOld .55s ease-in both;z-index:1}
+.wpfl{position:absolute;inset:-10%;z-index:2;pointer-events:none;background:radial-gradient(circle,#fff6d8 0,rgba(255,190,90,.75) 25%,transparent 62%);opacity:0;animation:wpFl .7s ease-out both}
+.wpsk{position:absolute;z-index:3;width:5px;height:5px;border-radius:50%;background:#ffe08a;box-shadow:0 0 7px 2px #ff9a2e;opacity:0;animation:wpSk .8s ease-out both}
+@keyframes wpOld{0%{opacity:1}60%{opacity:1;filter:brightness(2.2) saturate(.4)}100%{opacity:0;filter:brightness(3)}}
+@keyframes wpFl{0%{opacity:0;transform:scale(.4)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
+@keyframes wpSk{0%{opacity:0}35%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}

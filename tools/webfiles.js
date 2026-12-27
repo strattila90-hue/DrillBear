@@ -11,6 +11,8 @@ const files=JSON.parse('['+m[1].replace(/'/g,'"')+']').filter(f=>f&&f!=='./');
 const ml=sw.match(/LANG_PRE=\[([^\]]*)\]/);if(!ml)throw new Error('sw.js: a LANG_PRE lista nem található');files.push(...JSON.parse('['+ml[1].replace(/'/g,'"')+']'));
 // a kisfilm képrétegei (v7.42)
 const ms=sw.match(/STORY_PRE=\[([^\]]*)\]/);if(!ms)throw new Error('sw.js: a STORY_PRE lista nem található');files.push(...JSON.parse('['+ms[1].replace(/'/g,'"')+']'));
+// a Műhely alkatrész-rajzai (v7.83)
+const mw=sw.match(/WS_PRE=\[([^\]]*)\]/);if(!mw)throw new Error('sw.js: a WS_PRE lista nem található');files.push(...JSON.parse('['+mw[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);
  if(!fs.existsSync(src))throw new Error('Hiányzó fájl: '+f);

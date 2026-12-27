@@ -95,7 +95,8 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
    x.fillStyle='#e8e8e8';for(let i=0;i<7;i++){x.beginPath();x.arc(a0+.35+i*(a1-a0-.7)/6,yy+hs/2,.07,0,7);x.fill()}}
   return x},
  /* a két vászon kifestése az állapotból (a Műhely minden újrarajzolása után): sík szín fokozatokban + sötét vonal; a kiválasztott a felső vásznon */
- paint(){if(typeof document==='undefined')return;const cb=document.getElementById('bpdC'),ct=document.getElementById('bpdS');if(!cb||!ct)return;
+ paint(){if(typeof document==='undefined')return;const cm=document.getElementById('bpdM');let cb=document.getElementById('bpdC'),ct=document.getElementById('bpdS');
+  /* v7.83: ha a nagy rajz nincs kint, a „Teljes gép” kártya kis vászna (bpdM) kap másolatot */if(!cb||!ct){if(!cm)return;const o=BPD.off||(BPD.off=[document.createElement('canvas'),document.createElement('canvas')]);cb=o[0];ct=o[1]}
   if(!BPD.ready){BPD.load();return}const d=D(),w=BPD.w,h=BPD.h,st=BPD.st(W.BP?BP.sel:'d');
   for(const c of[cb,ct]){if(c.width!==w)c.width=w;if(c.height!==h)c.height=h}
   const gb=cb.getContext('2d'),gt=ct.getContext('2d');if(!gb||!gt)return;
@@ -107,7 +108,7 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
   const n=w*h;
   for(let i=0,j=0;i<n;i++,j+=4){const a=A[i],e=E[i];if(a===0&&e<.01)continue;const z=Z[i],o=z*9+Q[i]*3,u=z*3,P=SEL[z]?pt:pb;
    P[j]=CF[o]+(CI[u]-CF[o])*e;P[j+1]=CF[o+1]+(CI[u+1]-CF[o+1])*e;P[j+2]=CF[o+2]+(CI[u+2]-CF[o+2])*e;P[j+3]=Math.max(a,e*255)}
-  gb.putImageData(ib,0,0);gt.putImageData(it,0,0);BPD.lk=BPD.key(st);
+  gb.putImageData(ib,0,0);gt.putImageData(it,0,0);if(cm){cm.width=w;cm.height=h;const gm=cm.getContext('2d');if(gm){gm.drawImage(cb,0,0);gm.drawImage(ct,0,0)}}BPD.lk=BPD.key(st);
   /* v7.25.2: a felvillanás a telefon „kevesebb mozgás” beállítását követi */const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced()),fl=!calm&&BPD.flash&&Date.now()-BPD.flash<(d.FLASH_MS||700)&&BPD.flashK===st.sel;ct.classList.toggle('fl',!!fl);if(fl)BPD.flash=0},
  /* fejlesztés után: a következő kifestés egyszer felvillantja a csoportot („kevesebb mozgás” beállításnál nem) */
  mark(k){BPD.flash=Date.now();BPD.flashK=k},

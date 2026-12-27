@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"Petróleo crudo",
 "Hard coal":"Hulla",
 "Limestone":"Caliza",
+"Whole machine":"Máquina completa",
 "Workshop":"Taller",
 "ARMOR":"BLINDAJE",
 "Hold":"Bodega",

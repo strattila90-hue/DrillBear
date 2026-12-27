@@ -51,6 +51,7 @@ W.I18N_PACK={
 "Crude oil":"Erdöl",
 "Hard coal":"Steinkohle",
 "Limestone":"Kalkstein",
+"Whole machine":"Ganze Maschine",
 "Workshop":"Werkstatt",
 "ARMOR":"PANZERUNG",
 "Hold":"Laderaum",
