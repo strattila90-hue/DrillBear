@@ -1,5 +1,5 @@
 /* A promóvideó vágókönyve (tools/promovideo.js). Minden vágás ütemre esik (125 BPM, 1 ütés = 0,48 mp; a zene: track.js).
-   v7.86, játékmenet-központú: valami él a Földben -> Max és Lina elindul -> a játék, egyre mélyebben -> Műhely, vonat, olaj -> Gro'Mor figyel ->
+   v7.87, játékmenet-központú: valami él a Földben -> Max és Lina elindul -> a játék, egyre mélyebben -> Műhely, vonat, olaj -> lopakodás Gro'Mor mellett ->
    a Föld közepe -> kinyílik a szem, a kéz megrajzolja, a lap elég -> logó. A játék befejezését (zárófilm) szándékosan nem mutatja. */
 'use strict';
 const B=.48;
@@ -15,8 +15,9 @@ const film=L=>`hideMM();window.__r=0;FSTG.load().then(()=>{if(window.BK3)for(let
 // egy átvezető jelenet (data/scenes.js) a párbeszéd felirata nélkül: a LIST sorszáma, kezdés mp, sebesség
 const ep=(i,t0,k)=>`hideMM();window.__r=0;(async()=>{SCENES.WAIT_MS=1e9;EPI.off=false;S.ep={m:255};EPI.view(${i});for(let k=0;k<600&&!EPI.run;k++)await new Promise(o=>setTimeout(o,25));EPI.run=false;document.head.insertAdjacentHTML('beforeend','<style>#epSkip,#epOv>:not(canvas){display:none!important}</style>');
  window.__film=t=>EPI.paint(EPI.cv,${t0}+t*${k||1});window.__film(0);window.__r=1})()`;
-// a találkozás Gro'Morral, közvetlenül a határ előttről
-const grm=`hideMM();go('idle');S.ep={m:255};S.sty=Array.from({length:99},(_,i)=>i+1);GMO.off=false;`;
+// lopakodás Gro'Mor mellett a szkenneren: három darab hiányzik; robot vezet, a mag (első szám) olyan menetet ad, amelyben közel úszik, de nem ér a géphez
+const grm=`hideMM();go('idle');S.ep={m:255};S.sty=Array.from({length:99},(_,i)=>i+1);`;
+const steal=`S.gr={n:0,k:0,a:1};GMO.off=false;GMO.dir=1;GMO.st0='D';GMO.start();GMO.sim=STLC.make(7958595,10,7);GMO._g=7;GMO.sim.mode=2;const _f=GSCAN.frame;GSCAN.frame=(s,...a)=>{const e=Math.atan2(s.sx-s.x,Math.max(4,s.sy-s.y))-s.h;s.steer=Math.abs(e)<.05?0:Math.sign(e);return _f(s,...a)};GSC.go()`;
 // az ásványtár 24 ásványa a játék képeivel; sorban jelennek meg
 const mins=l=>`hideMM();(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147482000;background:radial-gradient(circle at 50% 42%,#4a3520,#120c07);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;padding:14px 12px 104px';
  const B=ORESDATA.ORES.map(o=>{const b=document.createElement('div');b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:600 13px/1.1 "IBM Plex Sans",sans-serif;color:#ffe3a6;background:#1c140cd0;border:1px solid #7a5427;border-radius:8px;opacity:0;overflow:hidden';b.innerHTML=ORB.icon(o[1],74);b.append(${l==='hu'?'o[1]':'o[2]'});d.append(b);return b});
@@ -37,7 +38,7 @@ const SC=l=>[
  {id:'depo',js:`hideMM();${rich}tab=3;view()`,w:2.4,n:6,f:1.5,mid:[[.08,`DEP.ship()`]],cap:['Add el vonattal a rakományt','Sell your cargo by train'],cam:[1,.5,.36,1.22,.5,.36],s:[[.5,'whistle'],[1.2,'chug',2.8]]},
  {id:'muhely',js:`hideMM();${rich}S.cash=9e12;BP.sub='g';tab=1;view()`,w:2,n:6,mid:['d','h','f','t','d','c'].map((k,i)=>[.1+i*.13,`for(let i=0;i<${2+i};i++)buy('${k}');view()`]),cap:['Fejleszd a gépedet','Upgrade your machine'],cam:[1,.5,0,1.06,.5,.2],s:[[.5,'clank'],[1.15,'clank'],[1.8,'clank'],[2.45,'clank'],[3.1,'clank'],[3.75,'clank']]},
  {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:8,f:2.15,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[4,'boom',1.6]]},
- {id:'gromor',js:grm+at(5149.988e3,9)+`;S.gr={n:0,k:0,a:0};S.ep={m:255}`,w:.9,n:16,f:1.3,mid:[[0,`S.cash=48500000`],[.3,`GMO.quiet()`]],cap:["Gro'Mor figyel. Fúrj csendesen!","Gro'Mor is watching. Drill quietly!"],cam:[1,.5,0,1.14,.4,.1],s:[[0,'rumble',2],[2,'hit'],[10,'rumble',2]]},
+ {id:'gromor',js:grm+at(5150e3,9)+`;S.ep={m:255};go('idle')`,w:.3,n:16,f:1.6,mid:[[0,steal]],cap:["Lopakodj el Gro'Mor mellett!","Sneak past Gro'Mor!"],cam:[1,.5,.4,1.03,.5,.45],s:[[0,'rumble',2],[2,'hit'],[10,'rumble',2]]},
  {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:8,x:.2,f:2.3,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
  ...['es','ar','ru','ja','hi','de','zh','uk'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
  {id:'szem',js:film([[0,88.6,8,1.25]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
