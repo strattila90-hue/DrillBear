@@ -28,6 +28,7 @@ const STEP=[
  ()=>!!(W.DEMOUI&&DEMOUI.isOpen)&&(DEMOUI.close(),true),
  ()=>shown('bbM')&&(BB.close(),true),
  ()=>!!(W.KNC&&KNC.on)&&(KNC.close(),true),
+ ()=>!!(W.STEER&&STEER.mode)&&(STEER.set(0),true),
  ()=>shown('relCard')&&(REL.close(),true),
  ()=>shown('upM')&&(DX.close(),true),
  // főmenü: ablak › főmenü, beállítások › főmenü; a főmenü alatti lapokhoz innen nem nyúl

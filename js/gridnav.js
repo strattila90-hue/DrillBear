@@ -26,7 +26,9 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
  gv(){try{return S.set.gridv===1}catch(e){return false}},
  // a js/arc.js rács-ága kérdezi: a következő ív kényszerített sugara (0: a helyzet szerinti)
  takeR(){const r=GRN.R;GRN.R=0;return r},
- cancel(){GRN.act=0;GRN.stage=ST_NONE;GRN.nB=0;GRN.R=0;GRN.issued=0;GRN.ln=0},
+ cancel(){GRN.act=0;GRN.stage=ST_NONE;GRN.nB=0;GRN.R=0;GRN.issued=0;GRN.ln=0;GRN.thru=0},
+ // v7.95: az előre tervezett sávváltás (js/steer.js) az S után nem áll meg, hanem az eredeti irányban továbbmegy
+ thru:0,
  // saját irányparancs (a go() ilyenkor nem bontja a célzást)
  cmd(s){GRN.own=1;try{if(typeof go==='function')go(s)}catch(e){if(W.DBG)DBG.err='gridnav: '+(e.message||e)}GRN.own=0},
  mv(){try{return typeof S.st==='string'&&S.st.length===1&&'LRUD'.indexOf(S.st)>=0}catch(e){return false}},
@@ -40,8 +42,9 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
   if(!(Math.abs(ax-own)>=2*NET.hw-GRID.eps())||(hz&&ax<=2.5))return -1;
   const x=hz?mx:ax,d=hz?ax:md,vx=hz?1:0,vy=hz?0:1,t=hz?mx:md,lo=t-NET.reach(x,d,-vx,-vy),hi=t+NET.reach(x,d,vx,vy),P=GRN.P;
   if(GRID.lane(P,S.x,S.depth,cur,ax,lo,hi,t))return 1;if(!ARC.lane(P)){P.type=GRID.T_NONE;return 2}
-  GRN.nB=GRID.path(GRN.B,P);const n=GRN.LN;n[0]=hz?lo:ax;n[1]=hz?ax:lo;n[2]=hz?hi:ax;n[3]=hz?ax:hi;
-  GRN.act=1;GRN.ln=1;GRN.stage=ST_TURN;GRN.issued=1;GRN.rem=0;GRN.idleT=0;if(cur==='U'){if(!GRN.mv())S.st=ARC.pl.legs[0][0]}/* felfelé a go() a csörlőt hívná */else GRN.cmd(cur);if(S.st==='idle'){ARC.pl=null;GRN.cancel()}return 0},
+  const n=GRN.LN;n[0]=hz?lo:ax;n[1]=hz?ax:lo;n[2]=hz?hi:ax;n[3]=hz?ax:hi;return GRN.begin(cur)},
+ // az S-terv (GRN.P, ARC.pl) elindítása a menetirányban
+ begin(cur){GRN.nB=GRID.path(GRN.B,GRN.P);GRN.act=1;GRN.ln=1;GRN.stage=ST_TURN;GRN.issued=1;GRN.rem=0;GRN.idleT=0;if(cur==='U'){if(!GRN.mv())S.st=ARC.pl.legs[0][0]}/* felfelé a go() a csörlőt hívná */else GRN.cmd(cur);if(S.st==='idle'){ARC.pl=null;GRN.cancel()}return 0},
  // célpont: világ-koordináta (m); a terv a mostani irányból és mozgásból készül
  target(mx,md){if(!GRN.on()||!W.GRID)return false;if(W.ARC&&ARC.pl)return false;
   GRN.lr=GRN.lane(mx,md);if(GRN.lr>=0)return GRN.lr===0;/* v7.40: párhuzamos járatra koppintva átállás */
@@ -51,7 +54,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
   if(P.type===GRID.T_BACK&&mv)GRN.cmd('idle');return true},
  // a lépéshossz korlátja egyenes szakaszon (a js/arc.js cap()-je hívja, ha nincs ív): a gép pontosan a fordulópontban áll meg
  /* az ív vége a szimuláción belül: a második egyenes számolása azonnal indul (különben a képkocka-eseményig túlfutna) */
- sync(){if(GRN.act&&GRN.stage===ST_TURN&&GRN.issued&&!(W.ARC&&ARC.pl)){GRN.stage=ST_S2;GRN.rem=GRN.P.s2}},
+ sync(){if(GRN.act&&GRN.stage===ST_TURN&&GRN.issued&&!(W.ARC&&ARC.pl)){if(GRN.thru){GRN.cancel();return}GRN.stage=ST_S2;GRN.rem=GRN.P.s2}},
  d2(){return GRN.ln?GRN.P.d1:GRN.P.d2},// a második egyenes iránya: átállás után az eredeti menetirány
 
  cap(d){GRN.sync();if(!GRN.act||(GRN.stage!==ST_S1&&GRN.stage!==ST_S2))return d;const P=GRN.P,dir=GRN.stage===ST_S1?P.d1:GRN.d2();if(S.st!==dir)return d;return Math.min(d,Math.max(0,GRN.rem))},
@@ -64,7 +67,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
    else if(S.st!==P.d1&&!(W.ARC&&ARC.pl)){if(S.st!=='idle'&&P.type===T.T_BACK){GRN.cmd('idle');return}GRN.cmd(P.d1);if(S.st!==P.d1)GRN.stuck(dt)}}
   if(GRN.stage===ST_TURN){
    if(!GRN.issued){if(P.stop&&S.st!=='idle'){GRN.cmd('idle');return}GRN.R=P.R;GRN.cmd(P.d2);GRN.issued=1;if(!(W.ARC&&ARC.pl)&&S.st!==P.d2){GRN.R=0;GRN.cancel()}return}
-   if(!(W.ARC&&ARC.pl)){GRN.stage=ST_S2;GRN.rem=P.s2}else if(S.st==='idle')GRN.stuck(dt)}/* az ív közben más állította meg (tele raktér, üzemanyag): 2 mp után a célzás leáll */
+   if(!(W.ARC&&ARC.pl)){if(GRN.thru){GRN.cancel();return}GRN.stage=ST_S2;GRN.rem=P.s2}else if(S.st==='idle')GRN.stuck(dt)}/* az ív közben más állította meg (tele raktér, üzemanyag): 2 mp után a célzás leáll */
   if(GRN.stage===ST_S2){if(GRN.rem<=e){GRN.done();return}const d2=GRN.d2();if(S.st!==d2&&!(W.ARC&&ARC.pl)){if(!GRN.ln)GRN.cmd(d2);if(S.st!==d2)GRN.stuck(dt)}}},
  stuck(dt){GRN.idleT+=dt||0;if(GRN.idleT>2)GRN.cancel()},
  done(){GRN.cmd('idle');GRN.cancel();try{if(W.MX&&MX.mech)MX.mech(false)}catch(e){}},
@@ -97,6 +100,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
    const l=Math.hypot(hx,hy);if(l>1e-6){hx/=l;hy/=l;const ax=cx+(S.x+hx*C*1.3-rx)*K,ay=cy+(S.depth+hy*C*1.3-ry)*K,s=Math.max(6,C*.38*K),px=-hy,py=hx;
     x.globalAlpha=g.ARROW_A;x.strokeStyle=rgb();x.lineWidth=Math.max(2,K*.28);x.lineCap='round';x.lineJoin='round';x.beginPath();
     x.moveTo(ax-hx*s+px*s*.8,ay-hy*s+py*s*.8);x.lineTo(ax,ay);x.lineTo(ax-hx*s-px*s*.8,ay-hy*s-py*s*.8);x.stroke()}}
+  if(W.STEER)STEER.draw(x,V);
   // célzás: vonalsugár a géptől a célig + az előre megrajzolt ív + a célblokk kerete
   if(GRN.act&&GRN.nB>1){const B=GRN.B,Pn=GRN.P,ex=cx+(Pn.ex-rx)*K,ey=cy+(Pn.ed-ry)*K;
    if(GRN.ln){const n=GRN.LN,h=W.NET.hw,m=g.TAP_MAX_CELLS*C,a0=Math.max(n[0]-h,S.x-m),b0=Math.max(n[1]-h,S.depth-m),a1=Math.min(n[2]+h,S.x+m),b1=Math.min(n[3]+h,S.depth+m);/* v7.40: a kijelölt járat halvány kiemelése */
@@ -109,6 +113,7 @@ const GRN={own:0,act:0,stage:0,rem:0,issued:0,R:0,idleT:0,
  tap(px,py){if(!GRN.on())return 1;try{if(!(S.depth>2.5)||(W.NET&&NET.falling)||(W.CIN&&CIN.on)||(W.WIN&&WIN.on())||(W.SFP&&SFP.on()))return 2}catch(e){return 2}
   const v=GRN.v,zo=v[5]>0?v[5]:1,K=v[4];if(!(K>0))return 3;const mx=v[2]+(px/zo-v[0])/K,md=v[3]+(py/zo-v[1])/K,C=GRID.C(),g=GD();
   if(!Number.isFinite(mx)||!Number.isFinite(md))return 3;
+  if(W.STEER&&STEER.mode)return STEER.tap(mx,md);/* v7.95: sávváltás kijelölése */
   if(Math.abs(mx-S.x)>g.TAP_MAX_CELLS*C||Math.abs(md-S.depth)>g.TAP_MAX_CELLS*C){try{toast(L('{i:target} Túl messze – koppints a gép közelében egy blokkra.','{i:target} Too far – tap a block near the machine.'))}catch(e){}return 4}
   GRN.lr=-1;if(!GRN.target(mx,md)){if(GRN.lr>0)try{toast(GRN.lr===1?L('{i:target} Itt nem tud átállni – koppints a járatra a gép előtt, ahol elég hosszú.','{i:target} Cannot change over here – tap the tunnel ahead of the machine, where it is long enough.'):L('{i:target} Másik üreg van az útban – itt nem tud átállni a gép.','{i:target} Another cavity lies in the way – the machine cannot change over here.'))}catch(e){}return 5}try{if(typeof beep==='function')beep(660,.04,.03,'sine')}catch(e){}return 0}
 };

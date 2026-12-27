@@ -246,20 +246,6 @@ W.THEMEDATA=Object.freeze({
   HIT_V:1.1,       // ennél gyorsabb ütközésnél (m/s) koccanás és rezgés
   HIT_MS:260       // két koccanás között legalább, ms
  }),
- HYDC:Object.freeze({
-  TH:16,          // a torony kívánt magassága
-  TH_MIN:9,       // ennél alacsonyabb torony már nem jelenik meg (a hidraulika egyedül állítja fel a gépet)
-  APEX:3.62,      // a gémcsúcs + jelzőlámpa magassága a torony teteje fölött
-  APEX_FLAT:1.95, // lapos tetejű (flat-top) változat: csak a fülke és a lámpája – ha a csúcsos gém nem fér el
-  LUG_UP:11.6,    // a farki emelőfül legnagyobb magassága a csukló fölött (függőleges gépnél)
-  HOOK:1.9,       // csigatest + futómacska magassága a fül fölött
-  ROPE_MIN:1,     // a kötél legkisebb hossza a futómacska és a csigatest között
-  TOP_PX:10,      // ennyi képpont hely marad a látható kép teteje és a gémcsúcs között
-  SLOPE_MAX:12,   // fok – ennél meredekebb helyen nincs daru
-  FRAME_MAX:.6,   // rad – a talpkeret legnagyobb dőlése (a terephez simul)
-  BASE_W:1.9,     // a betonalap fél szélessége
-  FADE:6          // a daru be-/kiúszásának sebessége (1/s)
- }),
  /* v6.14: a gép három rétege (js/mlayer.js): statikus test gyorsítótárból -> lánctalp -> elülső mozgó réteg.
     A mozgó részek téglalapjai a gép saját egységében [x0,y0,x1,y1]; a rajz, a színezés és a körvonal képkockánként csak ezeken fut. */
  MLAY:Object.freeze({

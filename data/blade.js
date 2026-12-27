@@ -69,7 +69,7 @@ W.LKDATA=F({
  VIEW_BACK_M:26,      // … ennyi előzmény marad új kanyarnál
  VIEW_DEV_M:.5,       // … ekkora letérésnél (terv nélkül) új egyenes épül a tényleges irányba
  VIEW_RATE:18,        // … a rajzolt orr követése (1/s), a nézetével azonos
- VIEW_PTS:560,        // … legnagyobb pontszám (terv + előzmény)
+ VIEW_PTS:720,        // … legnagyobb pontszám (terv + előzmény)
  ARC_SMP_M:.5,       // v7.26.2: a kanyar-ív szabadságvizsgálatának mintavétele
  ARC_SKIP_M:4,       // v7.26.2: a gép jelenlegi helyétől ennyi méteren belül nem számít az üreg (a saját, frissen fúrt vége: HW + oldalminta + ráhagyás)
  ARC_SIDE_M:1.5,     // v7.26.2: a test két oldalán is vizsgál, a középvonaltól ennyire

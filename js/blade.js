@@ -31,20 +31,21 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  pending(){if(LK.pend){LK.pend=false;LK.restore()}},
  dirtyAll(){LK.DIRTY.fill(1);LK.rbT=0},
  /* S.apl: az ív terve. Csak akkor áll vissza, ha minden mező érvényes, és a gép a terv pályáján (OFF_M-en belül) van; különben elvetődik */
- restore(){const a=S.apl;S.apl=null;if(!a||!W.ARC||ARC.pl)return false;try{if(!Array.isArray(a.legs)||!a.legs.length||a.legs.length>D.PATH_MAX/2-4)return false;
+ restore(){const a=S.apl;S.apl=null;if(!a||!W.ARC||ARC.pl)return false;try{if(!Array.isArray(a.legs)||!a.legs.length||a.legs.length>D.PATH_MAX-6)return false;
    for(const l of a.legs)if(!Array.isArray(l)||LRUD.indexOf(l[0])<0||l[0].length!==1||!(+l[1]>=0)||!fin(+l[1]))return false;
    const i=a.i|0;if(i<0||i>=a.legs.length||!(+a.rem>=0)||+a.rem>+a.legs[i][1]+1e-6||LRUD.indexOf(a.tgt)<0||LRUD.indexOf(a.cur)<0||(a.next!=null&&LRUD.indexOf(a.next)<0)||(a.pd!=null&&(typeof a.pd!=='string'||a.pd.length!==1||LRUD.indexOf(a.pd)<0||!(+a.th>0&&+a.th<=Math.PI/2+1e-9))))return false;
    if(!(S.depth>D.MIN_D_M)||(S.st!==a.legs[i][0]&&S.st!=='idle'))return false;/* betöltés után a gép áll: a terv megmarad, a cél irányával folytatódik */
    const pl={legs:a.legs.map(l=>[l[0],+l[1]]),i,rem:+a.rem,tgt:a.tgt,cur:a.cur,R:+a.R>0?+a.R:undefined};if(a.a1)pl.a1=a.a1|0;if(a.next)pl.next=a.next;if(a.pd){pl.pd=a.pd;pl.th=+a.th}
+   if(a.sg>=0&&a.sg<W.DRVC.NT)pl.sg=a.sg|0;if(a.j>0&&a.j<=a.legs.length&&+a.p0>=0&&+a.p0<=Math.PI/2&&+a.dr>=0&&+a.dr<1){pl.j=a.j|0;pl.p0=+a.p0;pl.dr=+a.dr}/* v7.95: a kézi kanyar fokozata, a szűkítés helye */
    if(!LK.begin(pl))return false;if(W.NET&&NET.free&&!NET.free(LK.P[2],LK.P[3])){LK.kill();return false}/* az ív kezdőpontja meglévő járatban (sérült mentés: elvetve) */ARC.pl=pl;LK.pl=pl;return true}catch(e){LK.kill();return false}},
- save(){if(!LK.boot())return;S.lk=C.save();if(LK.pend&&!(W.ARC&&ARC.pl))return;const p=W.ARC&&ARC.pl;S.apl=p&&p.legs&&S.depth>D.MIN_D_M?{legs:p.legs,i:p.i,rem:p.rem,tgt:p.tgt,cur:p.cur,a1:p.a1|0,R:p.R,next:p.next,pd:p.pd,th:p.th}:null},
+ save(){if(!LK.boot())return;S.lk=C.save();if(LK.pend&&!(W.ARC&&ARC.pl))return;const p=W.ARC&&ARC.pl;S.apl=p&&p.legs&&S.depth>D.MIN_D_M?{legs:p.legs,i:p.i,rem:p.rem,tgt:p.tgt,cur:p.cur,a1:p.a1|0,R:p.R,next:p.next,pd:p.pd,th:p.th,sg:p.sg,j:p.j,p0:p.p0,dr:p.dr}:null},
  // ---- forduló ----
  /* az ív kezdőpontja: az orr most, visszaszámolva a terv már megtett részével; a pálya és a környezet kanyaronként egyszer */
  begin(pl){LK.kill();LK.seen=pl;if(!pl||!pl.legs||!pl.legs.length||typeof S==='undefined')return false;let x=+S.x,y=+S.depth;
   for(let j=0;j<=pl.i&&j<pl.legs.length;j++){const l=pl.legs[j],dn=j<pl.i?+l[1]:Math.max(0,+l[1]-Math.max(0,+pl.rem||0));x-=VX[l[0]]*dn;y-=VY[l[0]]*dn}
   if(!(S.depth>D.MIN_D_M)||!(y>D.MIN_D_M-1e-6)||(W.NET&&NET.falling))return false;
   try{if(W.CAV&&CAV.edge&&CAV.edge(S.x,S.depth))return false}catch(e){}/* barlangban (az üreg nem járat): a régi ív, lemezkar nélkül */
-  let legs=pl.legs;if(pl.next&&W.ARC&&ARC.legs)legs=legs.concat(ARC.legs(pl.tgt,pl.next,pl.R||ARC.R,ARC.N));
+  let legs=pl.legs;if(pl.next&&W.ARC&&ARC.legs)legs=legs.concat(ARC.legs(pl.tgt,pl.next,pl.R||ARC.R,ARC.qn(pl.R||ARC.R)));
   const e=LK.env,n=G.build(LK.P,LK.Lc,x,y,legs,D.EXT_M);if(n<3)return false;e.n=n;
   const td=pl.pd||pl.tgt,sd=K_.side(VX[pl.cur],VY[pl.cur],VX[td],VY[td]);if(!sd)return false;e.sd=sd;
   const a1=pl.a1|0;let sa=D.EXT_M;for(let j=0;j<a1;j++)sa+=+pl.legs[j][1];e.sArc=sa;e.sAE=LK.Lc[n-1]-D.EXT_M;e.eT=e.A&&W.ART?ART.need(e.A,+(pl.R||(W.ARC&&ARC.R))||0):0;e.sEnd=e.sAE+D.L_M+D.TAIL_M;e.rec=-1;
@@ -56,7 +57,12 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
   if(!LK.told&&!S.lkm){LK.told=true;try{S.lkm=1;msg(LK.env.A?L('{i:arc} Csuklós gép: kanyarban a két rész a csuklónál behajlik, a belső dörzspajzs lehordja a kőzetet, ahol a test belógna, a külső pajzs a falnak támaszkodik – a gép lelassul, és csak akkor lép tovább, ha elfér.','{i:arc} Articulated machine: in a turn the two halves bend at the joint, the inner friction shield grinds away the rock where the body would cut in, and the outer shield braces against the wall – the machine slows down and only moves on once it fits.'):L('{i:arc} Lemezkar: kanyarban a belső lemez vedersor-lánca kimarja a kőzetet, a külső lemez a falnak támaszkodva tol – a gép csak akkor lép tovább, ha a teste elfér.','{i:arc} Plate arm: in a turn the bucket chain of the inner plate mills the rock and the outer plate pushes off the wall – the machine only moves on once its body fits.'),true)}catch(e){}}
   return true},
  // a kimart rekord a tényleges indulásnál (a doboz az indulástól a farok kiéréséig)
- go(){const st=LK.st,e=LK.env;K_.start(st,LK.still);LK.arm=false;LK.cut(e.sSw>0?Math.min(e.sSw,e.sM0+D.S_CUT_M):e.sEnd);LK.cut0=0;LK.ore0=0},
+ go(){const st=LK.st,e=LK.env;K_.start(st,LK.still);LK.arm=false;LK.seg();LK.cut0=0;LK.ore0=0},
+ /* v7.95: a következő kimart rekord. Nagy sugarú kanyarnál a rekord 30 m-es korlátja miatt CUT_SPAN_M haladásonként új nyílik (sn: a következő helye) */
+ sn:Infinity,
+ seg(){const e=LK.env,s=LK.st.s,V=W.DRIVEDATA,to=e.sSw>0?Math.min(e.sSw,e.sM0+D.S_CUT_M):e.sEnd,cut=LK.R>V.TURN_R[V.TURN_R.length-1]&&to-s>V.CUT_SPAN_M*1.2;LK.sn=cut?s+V.CUT_SPAN_M:Infinity;LK.cut(cut?LK.sn+D.STEP_M:to)},
+ /* v7.95: a kanyar menet közben szűkült (ARC.tight): a pálya újraépül, a már kinyúlt pajzsok és a fázis megmaradnak */
+ redo(pl){const st=LK.st,k=[st.ph,st.sub,st.eIn,st.eOut,st.op,st.chain,st.pIn,st.pOut,st.kv],tt=LK.tt;if(!LK.begin(pl))return false;[st.ph,st.sub,st.eIn,st.eOut,st.op,st.chain,st.pIn,st.pOut,st.kv]=k;st.lastS=NaN;st.sMax=st.s;LK.tt=tt;LK.arm=false;LK.seg();return true},
  // új kimart rekord az orr mostani helyétől s1-ig
  cut(s1){const st=LK.st,e=LK.env;K_.box(e,st.s,s1,st.o,st.tmp,LK.BX);
   if(LK.pl&&LK.pl.pd){const b=LK.BX,x0=b[0],y0=b[1],x1=b[2],y1=b[3];e.sd=-e.sd;K_.box(e,st.s,s1,st.o,st.tmp,b);e.sd=-e.sd;b[0]=Math.min(b[0],x0);b[1]=Math.min(b[1],y0);b[2]=Math.max(b[2],x1);b[3]=Math.max(b[3],y1)}/* v7.40: az S-ben a pajzs mindkét oldalon marhat */
@@ -78,7 +84,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  /* a step()-ből, minden fix lépésben: követés, megszakítás. Visszaad: fut-e a forduló */
  sync(back){if(!LK.boot()||!W.ARC)return false;if(LK.pend)LK.pending();if(W.NET&&NET.falling){if(LK.on||LK.st.ph)LK.kill();return false}
   const pl=ARC.pl;
-  if(pl&&pl!==LK.pl&&pl!==LK.seen){const cont=LK.on&&!LK.arm&&LK.pl&&LK.pl.next&&pl.cur===LK.pl.tgt&&pl.tgt===LK.pl.next;if(cont){LK.pl=pl;LK.seen=pl}else{if(LK.on&&!LK.arm&&LK.st.ph>0&&LK.st.ph<3)LK.kill();LK.begin(pl)}}
+  if(pl&&pl!==LK.pl&&pl!==LK.seen){const cont=LK.on&&!LK.arm&&LK.pl&&LK.pl.next&&pl.cur===LK.pl.tgt&&pl.tgt===LK.pl.next;if(cont){LK.pl=pl;LK.seen=pl}else if(pl.re&&LK.on&&!LK.arm&&LK.st.ph>0&&LK.st.ph<3)LK.redo(pl);else{if(LK.on&&!LK.arm&&LK.st.ph>0&&LK.st.ph<3)LK.kill();LK.begin(pl)}}
   if(!LK.on)return false;const e=LK.env,st=LK.st;
   if(!pl&&(LK.arm||(st.ph>0&&st.ph<3&&st.s<e.sAE-.05)))LK.abort(1);
   if(back&&LK.on)LK.abort(2);if(!LK.on)return false;
@@ -90,7 +96,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
  cap(dist,dt,back){if(!LK.sync(back))return dist;const st=LK.st,e=LK.env;if(!(dt>0)||!fin(dt)||!fin(dist))return dist;
   LK.v=dist>0&&dt>0?PHX.fin(dist/dt,0):0;LK.envUp(LK.v);
   if(LK.arm){if(LK.still||st.s>=e.sArc-D.APPR_M)LK.go();else return dist}
-  if(e.sSw>0&&st.ph===2&&st.s>=e.sSw){e.sSw=0;const sd=LK.sd2;if(e.sd!==sd)LK.flip();LK.cut(e.sEnd)}
+  if(e.sSw>0&&st.ph===2&&st.s>=e.sSw){e.sSw=0;const sd=LK.sd2;if(e.sd!==sd)LK.flip();LK.seg()}else if(st.ph===2&&st.s>=LK.sn)LK.seg();
   K_.tick(st,e,dt);LK.post(dt);
   if(st.ph===0){LK.done();return dist}/* LK.pl (és LK.seen) marad: ugyanaz a terv nem indul újra */
   const m=Math.max(0,st.sMax-st.s);let d=dist*st.kv;if(d>m)d=m;if(st.ph===2&&LK.pl&&LK.pl.pd&&d>D.S_STEP_M)d=D.S_STEP_M;LK.kv=st.kv;return d},

@@ -35,7 +35,7 @@ const GMO={on:false,off:false,full:true,dir:1,run:false,sim:null,beatT:0,beatK:0
   if(first)GMO.want=GIFT_W;try{msg("{i:check} Gro'Mor továbbengedett.")}catch(e){}if(W.GMOS)GMOS.pass();try{save()}catch(e){}},
  // a szkenneren megtett út valódi méter: ennyivel jutott tovább a gép
  move(L){L=Math.max(0,PHX.fin(L,0));if(!(L>0))return;const u=GMO.dir>0,d0=S.depth,m=u?'D':'U',t=S.tr[S.tr.length-1];S.depth=Math.max(1,d0+(u?L:-L));L=Math.abs(S.depth-d0);if(t&&t[0]===m)t[1]+=L;else S.tr.push([m,L]);
-  const g=S.tn[S.tn.length-1];if(g&&g[0]===S.x&&g[2]===S.x&&g[3]===d0&&(g[3]>g[1])===u){g[3]=S.depth;g[4]=TNL.now()}else{S.tn.push([S.x,d0,S.x,S.depth,TNL.now()]);if(S.tn.length>3000)S.tn.shift()}
+  const g=S.tn[S.tn.length-1];if(g&&g[0]===S.x&&g[2]===S.x&&g[3]===d0&&(g[3]>g[1])===u){g[3]=S.depth;g[4]=TNL.now()}else{S.tn.push([S.x,d0,S.x,S.depth,TNL.now()]);if(S.tn.length>PHYSDATA.TUN_MAX)S.tn.shift()}
   if(S.depth>S.max)S.max=S.depth;S.ahd=m;GMO.pd=S.depth;if(W.FAR)FAR.eye()},
  // ---- képkocka ----
  frame(dt){if(!GMO.live()){if(GMO.on)GMO.end();GMO.near=0;return}if(GMO.on){GMO.near=0;GMO.tick(dt);if(GMO.on&&W.GSC)GSC.frame(dt);return}

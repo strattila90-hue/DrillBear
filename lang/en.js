@@ -2212,4 +2212,11 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Az új app kész. Akkor települ, amikor kilépsz a játékból.": "The new app is ready. It installs when you leave the game.",
 "Kész az új verzió, indítás…": "The new version is ready, starting…",
 "Ez a legfrissebb verzió.": "You have the latest version.",
+"Irány: koppintás = indul; ugyanaz a nyíl újra = gyorsabb menet, kanyarban szűkebb ív; nyomva tartva csak amíg nyomod":"Direction: tap = go; same arrow again = faster, or a tighter turn; hold = only while held",
+"{i:target} Koppints egy sávra a gép előtt: eddig a pontig áll át, és megy tovább.":"{i:target} Tap a lane ahead of the machine: it changes over by that point and keeps going.",
+"{i:target} Itt nem fér el a sávváltás – válassz másik pontot.":"{i:target} The lane change does not fit here – pick another point.",
+"{i:arc} Három sebesség: ugyanaz a nyíl újra gyorsít, az ellenkező lassít.":"{i:arc} Three speeds: the same arrow again speeds up, the opposite one slows down.",
+"{i:arc} Enyhe kanyar – nyomd meg újra ugyanazt a nyilat, ha szűkebben fordulnál.":"{i:arc} Gentle turn – press the same arrow again to turn tighter.",
+"SÁV":"LANE",
+"Sávváltás tervezése":"Plan a lane change",
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

@@ -1,6 +1,7 @@
 /* DrillUp Core Quest – billentyűzetes irányítás számítógépen (automatikusan aktív, nem kell bekapcsolni).
    • W / ^ = fel · S / v = fúrás lefelé · A / <- és D / -> = oldalra fúrás, a felszínen pedig haladás balra / jobbra.
-   • Röviden lenyomva: a gép elindul és megy tovább (reteszel, mint a végállásba tolt kar). Ugyanazt még egyszer: állj.
+   • Röviden lenyomva: a gép elindul és megy tovább (reteszel, mint a végállásba tolt kar). Ugyanazt még egyszer: a felszínen gyorsabb fokozat, kanyar közben
+     szűkebb ív (v7.95, mint az érintőgombokon); egyenesen fúrva: állj.
    • Nyomva tartva: csak addig megy, amíg nyomod (elengedve megáll).
    • Shift + irány: lassú, pontos menet (25%-os sebesség).
    • + / − (vagy a számbillentyűzeten): a világ nagyítása / távolítása, 0: azonnal vissza alapnézetbe (look.js).
@@ -22,8 +23,8 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
  snd(f){try{if(typeof aInit==='function')aInit();if(typeof AC!=='undefined'&&AC&&AC.state==='suspended')AC.resume();if(typeof clk==='function')clk(f)}catch(_){}},
  down(e){if(e.repeat){if(MAP[e.code]||e.code==='Space')e.preventDefault();return}
   const k=MAP[e.code];
-  if(k){e.preventDefault();const L=KB.last;if(!KB.cur&&S.st!=='idle'&&L&&L.k===k&&S.st===L.st){KB.snd(300);go('idle');KB.last=null;KB.joy(null);return}
-   KB.snd(520);KB.slow=!!e.shiftKey;go(k);if(S.st!=='idle'){KB.last={k,st:S.st};KB.cur={k,st:S.st,t:performance.now()};KB.joy(k,true)}else{KB.cur=KB.last=null;KB.joy(null)}return}
+  if(k){e.preventDefault();const L=KB.last;if(!e.shiftKey&&!KB.slow&&!KB.cur&&W.JOY&&JOY.again&&S.st!=='idle'&&JOY.again(k)){KB.snd(560);return}/* v7.95: sebesség- és kanyarfokozat */if(!KB.cur&&S.st!=='idle'&&L&&L.k===k&&S.st===L.st){KB.snd(300);go('idle');KB.last=null;KB.joy(null);return}
+   KB.snd(520);KB.slow=!!e.shiftKey;if(W.JOY&&JOY.pre){JOY.pre(k);if(KB.slow)JOY.g=0}const kg=W.JOY?JOY.g:0;go(k);if(W.ARC)ARC.ws=-1;if(W.STEER)STEER.hint();if(S.st!=='idle'){KB.last={k,st:S.st};KB.cur={k,st:S.st,t:performance.now()};KB.joy(k,true);if(W.JOY)JOY.g=kg}else{KB.cur=KB.last=null;KB.joy(null)}return}
   if(e.code==='Space'||e.code==='KeyX'){e.preventDefault();KB.cur=null;if(S.st!=='idle'){KB.snd(260);go('idle')}KB.joy(null);return}
   if(W.LOOK&&(e.code==='Equal'||e.code==='NumpadAdd'||e.code==='Minus'||e.code==='NumpadSubtract'||e.code==='Digit0'||e.code==='Numpad0')){/* nézelődés: + / − nagyít, 0 vissza */const zi=e.code==='Equal'||e.code==='NumpadAdd',zo=e.code==='Minus'||e.code==='NumpadSubtract';if(zi||zo?LOOK.key(zi?1.25:.8):LOOK.home())e.preventDefault();return}
   if(e.code==='KeyB'){e.preventDefault();try{if(W.BK&&BK.down)BK.down()}catch(_){}return}
