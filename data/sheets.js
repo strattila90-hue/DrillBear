@@ -1,4 +1,4 @@
-/* DrillBear™ – a tervlapok feliratai (v7.89). Ezt a fájlt a tools/blueprint/sheets.js állítja elő, kézzel ne módosítsd.
+/* DrillBear™ – a tervlapok feliratai (v7.90). Ezt a fájlt a tools/blueprint/sheets.js állítja elő, kézzel ne módosítsd.
    Lapméret 1600 × 1130. Egy felirat: [x, y (alapvonal), betűméret, szöveg, igazítás 0 bal 1 közép 2 jobb, címbetű, narancs, fedés, forgatás (fok), szélesség, sorok, sorköz]. */
 (function(W){'use strict';
 const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};

@@ -2672,7 +2672,7 @@ W.I18N_PACK={
 "A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"花岗岩板上有磨损的字母：A. S.。前面的沙地里插着一把生锈的西班牙匕首，16 世纪的阿恩·萨克努塞姆就是用它刻下了这两个字母。在凡尔纳的小说里，这个记号指明了向下的路。",
 "{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} 岩壁上有古老的刻痕：“A. S.”。有人在你之前来过这里。线索通向左边：约 {0} 米，深度 {1} 公里。",
 "{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} 岩壁上有古老的刻痕：“A. S.”。有人在你之前来过这里。线索通向右边：约 {0} 米，深度 {1} 公里。",
-// v7.89
+// v7.90
 "Pieces of rock rounded by rivers, larger than 2 mm. Mostly quartz survives, because softer minerals wear away on the journey. It is used for concrete and road beds.":"被河流磨圆的岩石碎块，大于2毫米。留下来的多半是石英，因为较软的矿物在途中就磨掉了。用于混凝土和路基。",
 "The dark, organic part of soil: plant remains broken down by bacteria and fungi. Not a mineral. It holds water and nutrients; a few centimeters take centuries to form.":"土壤中深色的有机部分：被细菌和真菌分解的植物残体。它不是矿物，能保住水分和养分；形成几厘米就要数百年。",
 "Grains of 0.06–2 mm, mainly quartz. Raw material for glass and concrete. Desert sand is poorly suited to concrete because the wind has worn its grains too smooth.":"0.06–2毫米的颗粒，主要是石英。玻璃和混凝土的原料。沙漠的沙子不太适合做混凝土，因为风把颗粒磨得太光滑了。",

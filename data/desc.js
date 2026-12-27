@@ -1,4 +1,4 @@
-/* DrillBear™ – ismeretterjesztő leírások a Tudás fülhöz (v7.89). Ugyanez olvasható formában: docs/LEIRAS_asvanyok.md.
+/* DrillBear™ – ismeretterjesztő leírások a Tudás fülhöz (v7.90). Ugyanez olvasható formában: docs/LEIRAS_asvanyok.md.
    M: kitermelhető anyagok (a kulcs a data/catalog.js és a js/minerals.js neve), F: leletek (data/catalog.js FD),
    L: a láva kincsei (js/lavalake.js FINDS, ugyanebben a sorrendben), X: más anyagok (hogy mikor látszanak: ui/screens/desc.js).
    Egy leírás egyetlen szövegrész, így egyben fordul (lang/*.js). */

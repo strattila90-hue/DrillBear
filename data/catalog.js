@@ -27,7 +27,7 @@ const LY=[['Talaj (humusz, kavics)',0,3,10,'#7f4e1f',[['Kavics',200,15],['Humusz
 ['Külső mag (folyékony vas-nikkel)',2890e3,5150e3,500,'#ff9410',[['Vas–nikkel ötvözet',800,2e3],['Kén',100,800],['Ozmium',.02,8e6]]],
 ['Belső mag (szilárd vas-nikkel)',5150e3,6371e3,1500,'#ffde80',[['Szilárd vas–nikkel',1500,3500],['Irídium',.3,1.2e6]]]];
 // leletek: név, tól m, ig m, esély/m, kg, érték Ft, leírás
-// v7.89: elírt lelet-név a régi mentésekben (régi: új); betöltéskor a fdFix írja át
+// v7.90: elírt lelet-név a régi mentésekben (régi: új); betöltéskor a fdFix írja át
 const FDOLD={'K–Pg iridiumréteg':'K–Pg irídiumréteg'};
 const fdFix=o=>{for(const m of[o.fin,o.disc,o.dpf,o.far&&o.far.w&&o.far.w.dpf])if(m&&typeof m==='object'&&!Array.isArray(m))for(const k in FDOLD)if(Object.prototype.hasOwnProperty.call(m,k)){const n=FDOLD[k],a=+m[k]||0;m[n]=m===o.disc?1:(+m[n]||0)+a;delete m[k]}};
 const FD=[['Antropocén jelzőréteg',0,1,.1,.2,3e3,'Plutónium-239 és mikroműanyag: az atomkísérletek (1945-től) nyoma.'],

@@ -2672,7 +2672,7 @@ W.I18N_PACK={
 "A worn monogram on the granite slab: A. S. In the sand before it lies the rusty Spanish dagger with which Arne Saknussemm carved the letters in the 16th century. In Verne's novel this mark shows the way down.":"花こう岩の板に、すり減った頭文字「A. S.」。その前の砂には、16 世紀にアルネ・サクヌッセンムが文字を刻んだ、さびたスペインの短剣があります。ヴェルヌの小説では、この印が下への道を示します。",
 "{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads left: about {0} m, at a depth of {1} km.":"{i:book} 壁に古い刻み文字：「A. S.」。あなたより前に誰かがここに来ました。手がかりは左へ続きます：約 {0} m、深さ {1} km。",
 "{i:book} Old carving on the wall: “A. S.” Someone was here before you. The trail leads right: about {0} m, at a depth of {1} km.":"{i:book} 壁に古い刻み文字：「A. S.」。あなたより前に誰かがここに来ました。手がかりは右へ続きます：約 {0} m、深さ {1} km。",
-// v7.89
+// v7.90
 "Pieces of rock rounded by rivers, larger than 2 mm. Mostly quartz survives, because softer minerals wear away on the journey. It is used for concrete and road beds.":"川に丸く削られた2 mmより大きい岩のかけら。柔らかい鉱物は途中ですり減るため、残るのは主に石英。コンクリートや路盤に使われる。",
 "The dark, organic part of soil: plant remains broken down by bacteria and fungi. Not a mineral. It holds water and nutrients; a few centimeters take centuries to form.":"土の黒っぽい有機質の部分で、細菌や菌類が分解した植物の残り。鉱物ではない。水と養分を蓄え、数センチできるのに何百年もかかる。",
 "Grains of 0.06–2 mm, mainly quartz. Raw material for glass and concrete. Desert sand is poorly suited to concrete because the wind has worn its grains too smooth.":"0.06–2 mmの粒で、主に石英。ガラスとコンクリートの原料。砂漠の砂は風で粒が滑らかになりすぎ、コンクリートにはあまり向かない。",

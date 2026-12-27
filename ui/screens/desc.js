@@ -1,4 +1,4 @@
-/* DrillBear™ – a Tudás fül leírásai (v7.89): ásványok, leletek, a láva kincsei, más érdekes anyagok. Adat: data/desc.js.
+/* DrillBear™ – a Tudás fül leírásai (v7.90): ásványok, leletek, a láva kincsei, más érdekes anyagok. Adat: data/desc.js.
    Csak azt mutatja, amit a játékos már elért vagy megtalált; a többi „???”. A láva kincseinek jegyzéke a mentésben S.lvk (bitek a DESCD.L sorrendjében). */
 (function(W){
 'use strict';

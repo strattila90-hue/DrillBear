@@ -1,1 +1,1 @@
-Ennek a fájlnak a módosítása indítja az itch.io csomagjainak építését (.github/workflows/itch.yml). Változat: v7.89 / 1
+Ennek a fájlnak a módosítása indítja az itch.io csomagjainak építését (.github/workflows/itch.yml). Változat: v7.90 / 1

@@ -1,4 +1,4 @@
-/* DrillBear™ – tervlapok (v7.89): kártyák a Tudás fülön és a teljes képernyős néző (ui/screens/sheets.js). Réteg: screens.
+/* DrillBear™ – tervlapok (v7.90): kártyák a Tudás fülön és a teljes képernyős néző (ui/screens/sheets.js). Réteg: screens.
    A kézírás betűi (Caveat, Patrick Hand) csak a tervlapoknál töltődnek be; a cirill jeleket a Caveat adja, az arab, dévanágari és távol-keleti jeleket a játék betűi.
    Licenc: SIL OFL 1.1 – assets/fonts/OFL-Caveat-PatrickHand.txt */
 @font-face{font-family:'DB Fej';font-weight:700;font-display:swap;src:url(../../assets/fonts/caveat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}

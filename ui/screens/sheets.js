@@ -1,4 +1,4 @@
-/* DrillBear™ – a tervlapok nézője (v7.89): négy kézzel rajzolt tervlap a gépről a Tudás fülön.
+/* DrillBear™ – a tervlapok nézője (v7.90): négy kézzel rajzolt tervlap a gépről a Tudás fülön.
    A kép felirat nélküli (assets/sheets/), csak megnyitáskor töltődik be; a szöveget a játék írja rá a választott nyelven (data/sheets.js).
    Koppintás: nagyítás oda / vissza; két ujj, görgő: nagyítás; húzás: mozgatás, teljes lapnál lapozás; nyilak, +, −, Esc. Stílus: ui/screens/sheets.css. */
 (function(W){
