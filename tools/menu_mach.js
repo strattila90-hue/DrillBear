@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),OUT=path.join(__dirname,'..','assets','menu');
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>console.log(e.message));
-await p.addInitScript(()=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
+await p.addInitScript(()=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
 await p.goto('http://localhost:8000/');await p.waitForTimeout(2500);await p.evaluate(()=>{MM2.go();S.u.f=3});await p.waitForTimeout(1500);
 await p.mouse.move(68,695);await p.mouse.down();await p.waitForTimeout(9000);// LE gomb: a gép függőlegesre áll és fúr
 const r=await p.evaluate(async()=>{const A=MMDDATA.MACH,K=60,N=A.N,W=A.IW,L=A.IL,cut=A.CUT,o0=OUTL,shots=[];

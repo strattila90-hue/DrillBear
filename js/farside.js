@@ -40,7 +40,7 @@ const FAR={cur:-1,
  core(){if(!(S.depth>=Re()))return false;const q=FAR.st();S.st='idle';S.mode='';if(q.brk){FAR.cross();if(W.FLIP)FLIP.start(false);return true}/* a kész aknán át a másik oldal bázisára */
   if(q.sd===1)return true;
   const first=!S.won;S.won=1;S.max=Re();if(first)q.c=Date.now();if(first)try{msg('{i:globe} ELÉRTED A FÖLD KÖZEPÉT!')}catch(e){}
-  FAR.swap(1);FAR.place();try{save()}catch(e){}if(W.FLIP)FLIP.start(!(q.d>0));return true},
+  FAR.swap(1);FAR.place();try{save()}catch(e){}const go=()=>{if(W.FLIP)FLIP.start(!(q.d>0))};if(!(W.EPI&&EPI.core(go)))go();/* v7.85: előbb a Föld közepének jelenete */return true},
  // a felfelé fúrt akna teteje megjegyezve
  note(){const q=FAR.st();if(S.depth<Re()-1&&(!(q.d>0)||S.depth<q.d)){q.d=Math.max(.5,S.depth);q.x=S.x}},
  // HAZA a felfelé útról: az innenső bázisra (js/winch.js hívja, amikor a kép sötét); igaz = oldalt váltott

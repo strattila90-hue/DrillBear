@@ -17,6 +17,17 @@ A.bend=t=>{const x=G.x,b=F.ss(t,1.2,3)*.62,sh=G.calm?0:3*F.win(t,.8,1.4,4,5),i=G
  const hx=jx+vx*216,hy=jy+vy*216;G.glow(1,jx,jy,54,54,.5);G.spark(20,hx,hy,t,200,280,2,3,2,5);G.glow(0,hx,hy,80,80,.75);G.glow(1,jx+120,jy+40,130,260,.4);
  G.dust(46,60,100,760,1000,t+3,3,.8,8,'#ffb45a');G.fill('#ff2a10',.07);G.fill('#000',1-F.ss(t,0,.4))};
 const EM=[[318,316],[222,592],[126,452],[232,300],[560,300],[640,380],[180,820],[60,760]];// az erek csomópontjai a festményen
+// ---- 4/b. a kohó: az ablak előtt a kar izzó ötvözetet terít a páncélra, a lemez kihűl, a vészlámpák zöldre váltanak ----
+const GRN=()=>{let c=GRN.c;if(c)return c;c=GRN.c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(150,255,170,.95)');g.addColorStop(.35,'rgba(70,220,110,.45)');g.addColorStop(1,'rgba(40,180,80,0)');q.fillStyle=g;q.fillRect(0,0,64,64);return c};
+const HOT=['#3a1f16','#6b2e1c','#b2481c','#f08a2c','#ffd27a','#fff2c8'];// a kihűlő ötvözet színei
+const forge=t=>{const x=G.x,i=G.I.mg,o=x.imageSmoothingEnabled;x.fillStyle='#200a05';x.fillRect(240,80,350,350);x.imageSmoothingEnabled=true;if(i)for(let y=0;y<350;y+=5)x.drawImage(i,470,690+y,330,5,240+Math.sin(y*.045+t*1.5)*4,80+y,350,6);x.imageSmoothingEnabled=o;
+ G.glow(1,470,190,240,220,.45+.1*Math.sin(t*1.8));const e=F.ss(t,.4,5.4),tip=270+290*e;
+ // a páncéllemez íve az ablak alján: a kar mögött frissen izzik, aztán sötétre hűl
+ for(let k=0;k<44;k++){const X=246+k*8,Y=352-26*Math.sin((k+.5)/44*Math.PI),d=(tip-X)/290;x.fillStyle='#120a08';x.fillRect(X,Y+16,8.5,120);if(d<0){x.fillStyle='#2a1711';x.fillRect(X,Y+12,8.5,8);continue}const v=Math.max(0,1-d*1.5),q=v*5,n=q|0;x.fillStyle=HOT[n];x.fillRect(X,Y,8.5,22);G.al(q-n);x.fillStyle=HOT[Math.min(5,n+1)];x.fillRect(X,Y,8.5,22);x.globalAlpha=1;x.fillStyle='rgba(255,214,150,.35)';x.fillRect(X,Y,8.5,2)}
+ const ty=352-26*Math.sin(Math.min(1,(tip-246)/352)*Math.PI);for(let k=0;k<3;k++)E.sp('ar',tip-30+k*150,ty-190-k*62,.62,0,-.42);x.fillStyle='#17100e';x.beginPath();x.moveTo(tip-16,ty-140);x.lineTo(tip+18,ty-140);x.lineTo(tip+7,ty-14);x.lineTo(tip-7,ty-14);x.fill();x.fillStyle='#b8683a';x.fillRect(tip-13,ty-120,27,4);
+ if(e<1){G.glow(0,tip,ty,70,70,.85);G.glow(1,tip,ty,150,130,.5);G.spark(18,tip,ty,t,170,260,-2.9,-.2,2,7)}};
+const O4={win:forge,tone:'#d08a5c',ta:.34,key:[1,.95],red:0,m:'max',l:'l0',scr:(a,b,w,H,t)=>E.depth(a,b,w,H,t,'1200 km',t>4?'#7cf09a':'#ff7a4a')};
+A.forge=t=>{const r=1-F.ss(t,3.8,4.3);O4.red=r*(G.calm?.6:.55+.35*Math.sin(t*5));O4.sh=1.2*(1-F.ss(t,4.5,6));E.cabin(t,O4);const g=1-r;if(g>0){const x=G.x,c=GRN();E.cam('cab',t,0);x.globalCompositeOperation='lighter';for(let k=0;k<6;k++){const q=D.CAB.LAMP[k],z=k>3?95:44;G.al(g*(k>3?.62:.9));x.drawImage(c,q[0]-z,q[1]-z,z*2,z*2)}G.al(g*.3);x.drawImage(c,86,560,660,420);/* a pult zöld derengése: fekvő képen is látszik a váltás */G.nor()}G.fill('#000',1-F.ss(t,0,.3))};
 // ---- 5. a jel: szonárkép a festett műszerben, rajta pikkelyes fal, végül a szem ----
 const SO=[413.5,339,166];
 A.scope=t=>{const x=G.x,[X,Y,R]=SO,a=E.at('gs'),i=G.I[a[0]],sw=(t*1.1)%PI2;E.cam('scope',t);E.bg('sn');x.save();x.beginPath();x.arc(X,Y,R,0,PI2);x.clip();x.fillStyle='#04100d';x.fillRect(X-R,Y-R,2*R,2*R);

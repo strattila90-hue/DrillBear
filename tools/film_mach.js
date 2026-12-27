@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),O=process.argv[2]||'.';
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const c=await b.newContext({viewport:{width:1000,height:900},deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.on('pageerror',e=>console.log('HIBA',e.message));
-await p.addInitScript(()=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
+await p.addInitScript(()=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
 await p.goto('http://localhost:8000/');await p.waitForTimeout(2500);await p.evaluate(()=>{MM2.go();tab=0;view()});await p.waitForTimeout(2500);
 const r=await p.evaluate(async()=>{const J=JTN,out={},W=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<40&&!J.isoOk();i++)await W(250);
  S.u.h=5;S.u.f=3;S.hf=3;await W(700);// a filmek színe: sötét acél és réz (tulajdonosi döntés)

@@ -1,6 +1,6 @@
 # Terv: játékbeli átvezetők Maxszal és Linával
 
-Állapot: **a tulajdonos jóváhagyta (a 10. pont négy döntésével és a feliratokkal). Folyamatban: 1. lépés, állóképek.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
+Állapot: **a tulajdonos jóváhagyta (a 10. pont négy döntésével és a feliratokkal). Az 1. és 2. lépés kész és jóváhagyott, a 3. (v7.85) elkészült, jóváhagyásra vár.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
 
 ## 1. Alapelvek
 - **Nyolc rövid jelenet** (12–16 mp), a megadott mélység első elérésekor. A kilencedik, az érkezés, a meglévő zárófilm.
@@ -85,8 +85,8 @@ Módosul: `index.html`, `sw.js`, `lang/*.js` (12 nyelv), `js/backnav.js` (Vissza
 
 ## 9. Lépések, mindegyik végén jóváhagyás
 1. **Állóképek:** Max és Lina, a fülke, és jelenetenként egy kulcskép.
-2. **v7.84:** a zárófilm két szereplővel. Videó. – *elkészült, jóváhagyásra vár*
-3. **v7.85:** a nyolc átvezető. Videó és **teszt APK**.
+2. **v7.84:** a zárófilm két szereplővel. Videó. – *jóváhagyva*
+3. **v7.85:** a nyolc átvezető. Videó és **teszt APK**. – *elkészült, jóváhagyásra vár*
 4. **v7.86:** a találkozás a játékban, előtte a számok. Videó és **teszt APK**.
 
 **Teszt APK:** a munkaágról, az itch.io-csomag meglévő építésével készül, zöld tesztek után. Nyilvános kiadás nem lesz belőle, a futás mellékletéből tölthető le. Külön alkalmazásként települ a GitHubról letöltött játék mellé, ezért annak mentését nem látja és nem is írja felül. A `main` ágra csak a tulajdonos kifejezett engedélyével kerül bármi.

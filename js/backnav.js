@@ -16,6 +16,7 @@ const root=()=>!!id('mm');
 /* a szintek, a legfelsőtől lefelé; mindegyik igazat ad, ha bezárt valamit */
 const STEP=[
  ()=>!!(W.INTRO&&INTRO.on)&&(INTRO.end(),true),
+ ()=>!!(W.EPI&&EPI.on)&&(EPI.end(),true),
  ()=>!!(W.CERT&&CERT.on)&&(CERT.close(),true),
  ()=>!!(W.BOOK&&BOOK.on)&&(BOOK.close(),true),
  ()=>!!(W.CUT&&CUT.on)&&(CUT.end(),true),

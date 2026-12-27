@@ -12,7 +12,7 @@ const clock=()=>{let T=0,id=0,q=new Map();const D0=Date.now(),RD=Date,pf=perform
  window.__step=dt=>{T+=dt;try{window.__keep&&__keep()}catch(e){}const c=q;q=new Map();for(const f of c.values())try{f(T)}catch(e){console.error(e)}
   for(const a of document.getAnimations?document.getAnimations():[]){try{a.pause();a.currentTime=(a.currentTime||0)+dt}catch(e){}}}};
 // a játék saját filmzenéje (audio/filmscore.js) MUS mp-től és a jelenetek hangjai, a videó hosszában; WAV
-async function music(file,dur){const b=await chromium.launch(),p=await b.newPage();await p.addInitScript(()=>localStorage.setItem('du_intro','1'));await p.goto(URL);await p.waitForTimeout(1500);
+async function music(file,dur){const b=await chromium.launch(),p=await b.newPage();await p.addInitScript(()=>(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1')));await p.goto(URL);await p.waitForTimeout(1500);
  const ev=[];for(const s of L)for(const [k,n,d] of s.s||[])ev.push([s.t+k*B,n,d]);
  const b64=await p.evaluate(async([a,dur,ev,src])=>{const S=FSCORE,sr=44100,k0=Math.max(0,Math.floor(a/S.CH)-2),k1=Math.min(S.parts(),Math.ceil((a+dur)/S.CH)),B=await Promise.all(Array.from({length:k1-k0},(_,i)=>S.bake(k0+i,sr,[1,0])));
   const c=new OfflineAudioContext(2,Math.ceil((a-k0*S.CH+dur)*sr),sr),u=S.bus(c,c.destination);B.forEach((x,i)=>{if(!x)return;const q=c.createBufferSource();q.buffer=x;q.connect(u.i);q.start(i*S.CH)});
@@ -26,7 +26,7 @@ async function music(file,dur){const b=await chromium.launch(),p=await b.newPage
 // feliratok: átlátszó képek a játék betűivel, mindig ugyanazon a helyen, az alsó harmadban
 async function captions(dir){const b=await chromium.launch(),p=await b.newPage({viewport:{width:W,height:H}});await p.goto(URL+'privacy.html');
  // a logó a zárófelirat fölött: ugyanott, ahol a főmenüben áll, átlátszó háttérrel
- const logo=path.join(dir,'logo.png');if(!fs.existsSync(logo)){const c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:16/9,serviceWorkers:'block'}),q=await c.newPage();await q.addInitScript(l=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},LANG);await q.goto(URL);await q.waitForTimeout(3500);
+ const logo=path.join(dir,'logo.png');if(!fs.existsSync(logo)){const c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:16/9,serviceWorkers:'block'}),q=await c.newPage();await q.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},LANG);await q.goto(URL);await q.waitForTimeout(3500);
   await q.addStyleTag({content:'html,body,#mm{background:none!important}body *{visibility:hidden!important}#mm .m3lo,#mm .m3lo *{visibility:visible!important}'});await q.waitForTimeout(400);await q.screenshot({path:path.join(dir,'logo.png'),omitBackground:true})}
  for(const s of L){if(!s.cap&&!s.end)continue;const rv='<i style="position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b0,#8a5a1e);',R=['left:9px;top:9px','right:9px;top:9px','left:9px;bottom:9px','right:9px;bottom:9px'].map(q=>rv+q+'"></i>').join('');
   await p.setContent(`<base href="${URL}"><link rel="stylesheet" href="ui/tokens.css"><style>*{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;overflow:hidden;font-family:var(--font-display);text-align:center}
@@ -40,7 +40,7 @@ const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{ma
  const one=async n=>{const s=L[n],id=s.id,b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   // a játék világa valódi idő szerint világosodik: olyan időzóna, ahol dél van
   const h=new Date().getUTCHours(),off=12-h,c=await b.newContext({viewport:{width:405,height:720},deviceScaleFactor:8/3,isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:off===0?'Etc/GMT':'Etc/GMT'+(off>0?'-':'+')+Math.abs(off)});
-  await c.addInitScript(l=>{localStorage.setItem('du_intro','1');localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},s.lang||LANG);await c.addInitScript(clock);
+  await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},s.lang||LANG);await c.addInitScript(clock);
   const p=await c.newPage();p.on('pageerror',e=>console.log(id,'HIBA',e.message));await p.goto(URL);await p.waitForTimeout(2500);
   const st=k=>p.evaluate(k=>{for(let i=0;i<k;i++)__step(1e3/30)},k);await st(30);await p.waitForTimeout(500);await p.evaluate(s.js).catch(e=>console.log(id,'indítás',e.message.slice(0,200)));
   await p.waitForFunction(()=>window.__r!==0,null,{timeout:40000});await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{display:none!important}}'});

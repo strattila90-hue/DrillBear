@@ -17,4 +17,18 @@ W.SCENES={
   meet:{P:[0,430,960,700,1, 2,430,900,760,0, 6,425,600,1080,0, 14,425,590,1040,0],L:[0,430,900,620,1, 2,430,860,680,0, 6,391,320,782,0, 14,391,300,760,0]},
   gift:{P:[0,400,440,860,1, 16,404,440,780,0],L:[0,391,440,782,1, 16,396,440,720,0]}}
 };
+// ---- ütemterv: id; at: mélység (m), null: a középpont eseménye indítja; st: csak ebben a mozgásban indul; IMG: a jelenet saját lapjai; NX: vágás nélkül ezután jön;
+//      SH: beállítások [rajz, kezdet]; CP: feliratok [kezdet, vég, ki beszél (1 Max, 2 Lina), szöveg]; idők mp-ben ----
+const D=W.SCENES,CORE=['kt'];
+D.NEAR=.9;D.CALM_S=1.2;D.OLD_M=30;D.WAIT_MS=7000;D.OUT_S=.5;D.BAR=[0,.05,.075,1e9,.05,.075];// a jelenet a határ 90%-ánál feljebb nem indul; ennyi nyugodt mp kell előtte; ennél mélyebb rekordú, jelenet nélküli mentés régi; képbetöltés korlátja; elsötétülés; fekete sávok (álló, fekvő)
+D.NAME={hu:['Max','Lina'],uk:['Макс','Ліна'],ru:['Макс','Лина'],ar:['ماكس','لينا'],zh:['马克斯','莉娜'],ja:['マックス','リナ'],hi:['मैक्स','लीना']};// a többi nyelven a magyar
+D.LIST=[
+ {id:'go',n:'Indulás',at:0,st:'D',DUR:12,IMG:['ep','kt','fc','cb','sn'],SH:[['go',0]],CP:[[.8,3.2,2,'Páncélzat zárva. Készen állunk.'],[3.8,6.7,1,'Ez az utolsó napfelkelte egy darabig.'],[8.5,11.7,2,'A rádió elhallgatott. Innentől ketten vagyunk.']]},
+ {id:'pit',n:'A homokozó',at:400,DUR:12,IMG:['ep','kt','fc','pg','cv'],SH:[['pit',0],['cave',8.2]],CP:[[.8,3.6,1,'Gyerekként a homokozóban kezdtük.'],[4.2,7.9,2,'Ehhez nem lapát kell. Hanem egy gép.'],[8.8,11.5,1,'Akkor majd építek egyet.']]},
+ {id:'hang',n:'Az árnyék',at:35e3,DUR:13,IMG:['ep','fc'],SH:[['hang',0]],CP:[[.8,4.4,1,'A befektetőnk a nevét sem árulta el.'],[4.9,8.6,2,'Mert sejti, mi vár ránk 5150 km mélyen.'],[9.1,12.5,1,'Ha találunk valamit, az mindenkié lesz.']]},
+ {id:'bend',n:'Átépítés',at:1200e3,DUR:16,IMG:['ep','kt','fc','cb','sn','mg'],SH:[['bend',0],['forge',8]],CP:[[.6,3.6,2,'Magma előttünk! A páncél nem bírja tovább!'],[4,7.4,1,'Csukló balra! Kikerüljük!'],[8.4,11.9,1,'Körülöttünk minden kohó. Menet közben átépítjük.'],[12.3,15.6,2,'A gépünk együtt fejlődik a mélységgel.']]},
+ {id:'scope',n:'A jel',at:4850e3,DUR:16,IMG:['kt','sn'],SH:[['scope',0]],CP:[[.8,4.6,2,'Ez nem földrengés. Tíz másodpercenként ismétlődik.'],[5,7.6,1,'Miért mutat a szonár egy falat?'],[8,10.6,2,'Ez nem fal, Max. Mozog.'],[11.2,15.2,1,"Gro'Mor… Hát mégsem csak legenda."]]},
+ {id:'meet',n:'A találkozás',at:5150e3,NX:'gift',DUR:14,IMG:CORE,SH:[['meet',0]],CP:[[.8,4,2,'Várj! Ne mozdulj! Nézd a szemét…'],[4.6,8.4,2,'Körbeöleli a magot. Mintha a bolygó szíve volna.'],[9,12.6,1,'Csak porszemek vagyunk neki.']]},
+ {id:'gift',n:'Az ajándék',at:5150e3,DUR:16,IMG:CORE,SH:[['gift',0]],CP:[[.8,4.2,2,'Ilyen hővezetőt még senki sem látott.'],[4.6,8,1,'Nem egyetlen cégé lesz. Mindenkié.'],[8.5,11.3,2,'A járat beomlik mögöttünk!'],[11.8,15.2,1,'Akkor előre. Át a Föld szívén.']]},
+ {id:'zero',n:'A Föld szíve',at:null,DUR:12,IMG:['ep','kt','fc','cb'],SH:[['zero',0]],CP:[[1,4.4,2,'Nulla gravitáció. Ez a Föld közepe.'],[5.2,8.8,1,'Innen minden irány felfelé vezet.']]}];
 })(typeof window!=='undefined'?window:globalThis);

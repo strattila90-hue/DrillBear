@@ -10,10 +10,10 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,rnd=q=>{const s=Math.sin(q*91.7+3.1)*43758.5453;
 const seat=e=>{const k=e[2],p=SEAT[k];if(p===9)return rnd(e[0])*1.5-.75;if(p!==undefined)return p;if(k==='str'||k==='stc'||k==='chr')return cl((62-e[3])/34,-.62,.62);return 0};
 const SC={CH,KEEP,B:{},on:false,busy:false,k:0,z:null,c:null,b:null,src:[],sr:48000,v:null,at:0,
  P:null,
- // melyik film: a bevezető (alap) vagy a zárófilm (FILM.FIN)
+ // melyik film: a bevezető (alap) vagy a zárófilm (FILM.FIN), vagy egy átvezető a saját kottájával (P.NT, js/scenes.js)
  use(P){if(P===W.FILM)P=null;if(SC.P===P)return;SC.stop(0);SC.P=P;SC.B={};SC.v=null;SC.at=0},
  parts(){return Math.ceil((SC.P||W.FILM).DUR/CH)},
- part(k){const a=k*CH-1e-6,b=a+CH,o=[];for(const e of W.FNOTES.list(SC.P?'fin':'')){if(e[0]>=b)break;if(e[0]>=a)o.push(e)}return o},
+ part(k){const a=k*CH-1e-6,b=a+CH,o=[];for(const e of (SC.P&&SC.P.NT?SC.P.NT():W.FNOTES.list(SC.P?'fin':''))){if(e[0]>=b)break;if(e[0]>=a)o.push(e)}return o},
  // hangerő: a zene és a hangok saját beállítása szerint [zene, zörej]
  vol(){try{const q=S.set,v=x=>cl(+x||0,0,100)/100;return[Math.pow(v(q.mus==null?45:q.mus),.62)*1.15,Math.pow(v(q.vol),.8)*1.15]}catch(e){return[.7,.8]}},
  // egy darab elkészítése: zengő és kiegyenlítő nélkül, a lecsengésekkel együtt
