@@ -26,6 +26,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # a tárolt példányból induló játék csak az sw.js V változásakor frissül
+      - name: Gyorsítótár-verzió ellenőrzése
+        run: if git rev-parse -q --verify origin/elo >/dev/null; then node tools/swcheck.js origin/elo; fi
       - name: Az elo ág léptetése a tesztelt változatra
         env:
           GH_TOKEN: ${{ github.token }}

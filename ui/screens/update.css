@@ -1,0 +1,8 @@
+/* DrillBear – frissítési sáv a főmenü alján (ui/screens/update.js): a verziósor fölé ül, a gombokat nem takarja */
+#mm.v3 .duUpB{position:absolute;inset:auto 0 env(safe-area-inset-bottom,0px);z-index:5;box-sizing:border-box;max-width:560px;min-height:48px;margin-inline:auto;padding:5px 8px 7px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;overflow:hidden;background:var(--c-iron-900);border:1px solid var(--c-bronze-500);border-radius:var(--radius-lg);box-shadow:0 4px 14px rgba(0,0,0,.6);color:var(--text-1);font:600 var(--text-sm)/1.25 var(--font-body);text-align:start}
+#mm.v3 .duUpB[hidden]{display:none}
+.duUpT{flex:1 1 190px;min-width:0;font-variant-numeric:tabular-nums}
+#mm.v3 .duUpK{flex:none!important;width:auto!important;display:inline-flex;align-items:center;min-width:44px;justify-content:center;min-height:40px;padding:0 12px;font-size:var(--text-sm)}
+.duUpB .duUpP{position:absolute;inset:auto 0 0;height:5px;background:var(--c-iron-600)}
+.duUpB .duUpP b{display:block;height:100%;background:linear-gradient(90deg,var(--c-copper-500),var(--c-copper-300));transition:width .4s linear}
+@media (prefers-reduced-motion:reduce){.duUpP b{transition:none}}

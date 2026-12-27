@@ -1,0 +1,58 @@
+'use strict';
+/* v7.93: frissítési sáv (százalék, hibaok, Újra), kiadás-leíró, azonnali indulás a tárból. Az aszinkron próbák külön folyamatban futnak (mint a v770-ben). */
+const fs=require('fs'),path=require('path'),vm=require('vm'),cp=require('child_process'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+const core=()=>{const w={};w.window=w;vm.runInNewContext(rd('mobile/shim/update-core.js'),w);return w.UPCORE};
+module.exports=({group,t,eq,ok,boot})=>{
+group('Z215) v7.93: frissítési sáv, hibaok, azonnali offline indulás');
+const B='https://github.com/x/y',SUM='a'.repeat(64);
+t('hibaok: minden ismert üzenet a maga kódját kapja; üres és ismeretlen hiba sem dob kivételt',()=>{const C=core();for(const[m,c]of[['HTTP 403','limit'],['HTTP 429','limit'],['HTTP 500','http'],['timeout','time'],['stalled','time'],['no space','space'],['write failed: ENOSPC (No space left on device)','space'],['bad checksum','sum'],['bad package','sum'],['Failed to download from: https://a/b','dl'],['incomplete download','dl'],['unzip: Failed to download','zip'],['Unable to resolve host "github.com"','net'],['Failed to fetch','net'],['valami','unk'],['','unk']])eq(C.code(new Error(m),true),c,m);
+ eq(C.code(null),'unk');eq(C.code(new Error('HTTP 500'),false),'net');eq(C.det(new Error('Failed to download from: https://a/b?c=1 x')),'Failed to download from: x');eq(C.det(null),'')});
+t('százalék: 0–99 között marad, nem csökken; 70 fölött az addigi sebességből becsül; hibás bemenetnél 0',()=>{const C=core();eq([C.pct(0,0,0),C.pct(40,5e3,0),C.pct(70,10e3,10e3),C.pct(70,12e3,10e3),C.pct(70,1e9,10e3),C.pct(NaN,1,0),C.pct(-5,1,0)],[0,40,70,84,99,0,0]);let p=0;for(let i=0;i<200;i++){const q=C.pct(Math.min(70,i),i*100,i>=70?7e3:0);ok(q>=p&&q<=99);p=q}
+ eq([0,1,2,3,4,5,99].map(C.wait),[0,30e3,60e3,120e3,240e3,0,0])});
+t('kiadás-leíró: csak a saját kiadás címe, ép összeg és pozitív sorszám fogadható el',()=>{const C=core(),w={n:5,url:B+'/releases/download/v1-b5/web-b5.zip',sum:SUM,size:9},m=C.manifest({tag:'v1-b5',web:w,minWeb:0,minApk:0,nat:3},B);eq([m.n,m.tag,m.nat,m.size,m.apk],[5,'v1-b5',3,9,'']);
+ for(const x of[null,{},{web:{...w,n:0}},{web:{...w,sum:'x'}},{web:{...w,url:'https://rossz.hu/web-b5.zip'}},{web:{...w,url:B+'.rossz.hu/releases/download/a'}}])eq(C.manifest(x,B),null);eq(C.manifest({tag:'../x',web:w},B).tag,'');
+ ok(C.apk({n:5,url:w.url,sum:SUM},B));eq(C.apk({n:5,url:w.url,sum:''},B),null)});
+t('a kiadás feltölti a leírókat, és minden játékfájl-változás elindítja (render, audio is)',()=>{const y=rd('.github/workflows/mobile.yml');ok(/dist\/latest\.json/.test(y)&&/dist\/apk\.json/.test(y));const P=/paths: \[(.*)\]/.exec(y)[1];
+ const A=[...rd('sw.js').matchAll(/'([\w./-]+\.\w+)'/g)].map(m=>m[1]).filter(f=>f!=='index.html'&&f!=='127.0.0.1'),pat=[...P.matchAll(/'([^']+)'/g)].map(m=>m[1]),hit=f=>pat.some(p=>p===f||p.endsWith('*')&&f.startsWith(p.replace(/\*+$/,'')));eq(A.filter(f=>!hit(f)),[]);
+ eq(JSON.parse(rd('mobile/capacitor.config.json')).plugins.CapacitorUpdater.appReadyTimeout,30000)});
+t('sáv: százalék, minden hibaok szövege, Újra és Bezárás; üresen rejtett; hiba a tesztjelentésben',()=>{const g=boot({store:{du_lang:'hu'}}),U=g.sb.UPDU;ok(/ hidden>/.test(U.html()));U.show({k:'dl',p:43});ok(/Letöltés: 43%/.test(U.html())&&/width:43%/.test(U.html())&&!/ hidden/.test(U.html()));U.show({k:'dl',p:NaN});ok(/0%/.test(U.html()));
+ for(const c in U.ERR){U.show({k:'err',code:c});ok(U.text(U.st).length>8,c);eq(/onclick="upd\(\)"/.test(U.html()),c!=='stall',c)}U.show({k:'err',code:'nincs ilyen'});ok(/Ismeretlen hiba/.test(U.html()));
+ U.hide();ok(/ hidden>/.test(U.html()));U.show({k:'err',code:'nincs ilyen'});ok(/ hidden>/.test(U.html()),'bezárva marad');U.show({k:'err',code:'space'});ok(/szabad hely/.test(U.html()));U.show(null);ok(/ hidden>/.test(U.html()));
+ g.store['cq-upd-msg']='1700000000000|space – no space';ok(/Frissítés: 2023-11-14 22:13 space – no space/.test(g.sb.TESZT.report()));
+ for(const l of['de','ar','ja']){const h=boot({store:{du_lang:l}}).sb;ok(!/Downloading|\{0\}/.test(h.I18N.tr(h.UPDU.text({k:'dl',p:43}))),l);ok(/43/.test(h.I18N.tr(h.UPDU.text({k:'dl',p:43}))),l)}});
+t('verzió-ellenőrző: változott játékfájl csak emelt V-vel mehet ki; más fájl nem számít',()=>{const{stale}=require('../tools/swcheck'),o="const V='a1',A=['js/a.js']";eq(stale(o,o,['js/a.js','README.md']),['js/a.js']);eq(stale(o,o,['README.md']),[]);eq(stale(o,o.replace('a1','a2'),['js/a.js']),[]);ok(/swcheck\.js origin\/elo/.test(rd('.github/workflows/web.yml')))});
+const r=cp.spawnSync(process.execPath,[__filename],{encoding:'utf8',timeout:60e3});let R=[];try{R=JSON.parse(r.stdout)}catch(e){}
+t('az aszinkron próbák lefutottak',()=>ok(R.length>=9,(r.stderr||'').slice(0,300)));for(const[n,e]of R)t(n,()=>{if(e)throw new Error(e)});
+};
+if(require.main!==module)return;
+const T=[],eq=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m||'')+' várt: '+JSON.stringify(b)+' kapott: '+JSON.stringify(a))},ok=(c,m)=>{if(!c)throw new Error(m||'feltétel hamis')};
+const {mk}=require('./v770');
+const seen=g=>{const L=[];g.sb.UPDU={show:s=>L.push(s?s.k+(s.code?':'+s.code:''):'-')};return L};
+const base={build:200,native:219};
+T.push(['kézi frissítés: letölti és azonnal vált; ha nincs újabb, jelzi',async()=>{const g=await mk({...base,build:221,native:221}),L=seen(g);await g.sb.NAPP.update();eq(L.join(),'find,ok');g.sb.NAPP.build=200;L.length=0;await g.sb.NAPP.update();eq(L.join(),'find,dl,ready');ok(g.log.includes('set'))}]);
+T.push(['hibaok: letöltési hiba, kevés hely, kéréskorlát, nincs net – a háttérben a net hiánya néma',async()=>{
+ let g=await mk({...base,dl:async()=>{throw new Error('Failed to download from: https://x')}});eq(g.sb.NAPP.ust.code,'dl');ok(/\|dl – /.test(g.LSV['cq-upd-msg']));
+ g=await mk({...base,free:10,http:u=>({status:200,data:JSON.stringify({tag:'v1-b221',web:{n:221,url:'https://github.com/strattila90-hue/DrillBear/releases/download/v1-b221/web-b221.zip',sum:'a'.repeat(64),size:9e6},nat:219})})});eq(g.sb.NAPP.ust.code,'space');ok(!g.log.includes('set'));
+ g=await mk({...base,api:403});eq(g.sb.NAPP.ust.code,'limit');
+ g=await mk({...base,off:1});eq(g.sb.NAPP.ust,null);await g.sb.NAPP.update();eq(g.sb.NAPP.ust.code,'net')}]);
+T.push(['hiba után magától újra próbálja, és siker után vált',async()=>{let n=0;const g=await mk({...base,dl:async()=>{if(++n<3)throw new Error('Failed to download');return{id:'x'}}});eq(n,3);ok(g.log.includes('set'))}]);
+T.push(['a leírót használja, az API-t nem kérdezi; hibás leírónál az API a tartalék; az APK csak a saját leírójával',async()=>{const D='https://github.com/strattila90-hue/DrillBear/releases/download/v1-b221/',m={tag:'v1-b221',web:{n:221,url:D+'web-b221.zip',sum:'a'.repeat(64),size:9},nat:219},apk={n:221,url:D+'DrillBear.apk',sum:'b'.repeat(64),size:9};
+ const h=x=>u=>/latest\.json$/.test(u)?{status:200,data:m}:x?{status:200,data:x}:{status:404};let g=await mk({http:h(apk)});ok(!g.log.api,'nincs API-hívás');eq(g.log.join(),'fetch 221');eq(g.st.sum,apk.sum);
+ g=await mk({http:h(null)});eq(g.log.join(),'','az APK még nincs fent');g=await mk({http:()=>({status:404})});ok(g.log.api>0);eq(g.log.join(),'fetch 221')}]);
+T.push(['a félbeszakadt csomagot törli és újra letölti; a készet nem tölti le még egyszer',async()=>{let n=0;const dl=async()=>{n++;return{id:'uj'}};let g=await mk({...base,dl,bundles:[{id:'f',version:'b221',status:'downloading'}]});eq(g.log.join(),'delete f,save,set');eq(n,1);g=await mk({...base,dl,bundles:[{id:'k',version:'b221',status:'pending'}]});eq(g.log.join(),'save,set');eq(n,1)}]);
+T.push(['visszavont csomag: az ok egyszer megjelenik, a kézi Újra mégis megpróbálja',async()=>{const ls={},g=await mk({...base,failed:'b221',ls});eq(g.sb.NAPP.ust.code,'back');eq(g.log.join(),'');const h=await mk({...base,failed:'b221',ls});eq(h.sb.NAPP.ust,null);await h.sb.NAPP.update();ok(h.log.includes('set'))}]);
+// ---- service worker
+const sw=host=>{const ev={},st=new Map(),net=[],msg=[],o={ok:true};class Rq{constructor(u){this.url=u}}const key=r=>typeof r==='string'?r:r.url;
+ const c={addAll:async l=>{for(const r of l)if(o.bad&&o.bad.test(key(r)))throw new Error('404');for(const r of l)st.set(key(r),'tár')},match:async r=>st.get(key(r)),put:async(r,v)=>{st.set(key(r),v)}};
+ const sb={self:{location:{hostname:host,origin:'https://'+host},addEventListener:(k,f)=>ev[k]=f,clients:{matchAll:async()=>[{postMessage:m=>msg.push(m.p)}]}},Request:Rq,Response:{error:()=>'hiba'},caches:{open:async()=>c},fetch:async r=>{net.push(r.url);if(o.hang)return new Promise(()=>{});if(o.off)throw new Error('x');return{status:200,clone:()=>'háló',háló:1}},Promise,Math};
+ vm.runInNewContext(rd('sw.js'),sb);const get=(u,x)=>{let p=null;ev.fetch({request:{method:'GET',url:u,mode:'no-cors',headers:{has:()=>false},...x},respondWith:q=>p=q,waitUntil(){}});return p};return{ev,st,net,msg,o,get,inst:()=>{let p;ev.install({waitUntil:q=>p=q});return p}}};
+T.push(['service worker: a tárolt fájl hálózat nélkül, várakozás nélkül jön; a hiányzó letöltődik és eltárolódik',async()=>{const s=sw('j.hu');s.st.set('https://j.hu/a.js','tár');s.o.hang=true;eq(await s.get('https://j.hu/a.js'),'tár');eq(s.net,[]);s.o.hang=false;ok((await s.get('https://j.hu/b.js')).háló);await 0;await 0;await 0;eq(s.st.get('https://j.hu/b.js'),'háló');
+ eq(s.get('https://mas.hu/a.js'),null,'idegen cím');eq(s.get('https://j.hu/a.js',{method:'POST'}),null);const d=sw('localhost');d.st.set('https://localhost/a.js','tár');ok((await d.get('https://localhost/a.js')).háló,'fejlesztés: hálózat-először');await 0;await 0;await 0;d.o.off=true;eq(await d.get('https://localhost/a.js'),'háló')}]);
+T.push(['service worker telepítése: haladást jelez 100-ig; az alaplista hibája elbuktatja, a képeké nem',async()=>{const s=sw('j.hu');await s.inst();const p=s.msg;eq(p[p.length-1],100);ok(p.length>10&&p.every((x,i)=>!i||x>=p[i-1]));let q=sw('j.hu');q.o.bad=/assets\/ws\//;await q.inst();q=sw('j.hu');q.o.bad=/js\/base\.js/;let e=0;try{await q.inst()}catch(x){e=1}eq(e,1)}]);
+T.push(['web: új változatnál nyugodt menüben vált, játék közben nem; kérésre azonnal; az első látogatásnál nem jelez',async()=>{const mkW=(o={})=>{const tm=[],L={},sent=[],w={navigator:{onLine:true,serviceWorker:{controller:o.first?null:{},addEventListener:(k,f)=>L[k]=f}},document:{getElementById:()=>null,addEventListener(){}},localStorage:{getItem:()=>null,setItem(){}},setTimeout:f=>{tm.push(f);return f},clearTimeout:f=>{const i=tm.indexOf(f);if(i>=0)tm.splice(i,1)},setInterval(){},Promise,Date,location:{reload:()=>sent.push('reload')},S:{st:'idle'},MM2:{cur:null,on:()=>!o.game},save:()=>sent.push('save'),toast(){}};w.window=w;vm.runInNewContext(rd('ui/screens/update.js'),w);
+  const rl={},nl={},r={waiting:null,installing:null,update:async()=>{},addEventListener:(k,f)=>rl[k]=f};w.UPDU.web(r);const n={state:'installing',addEventListener:(k,f)=>nl[k]=f,postMessage:m=>sent.push(m)};
+  return{w,sent,run:()=>{const f=tm.shift();if(f)f()},r,found(){r.installing=n;rl.updatefound()},done(){n.state='installed';r.installing=null;r.waiting=n;if(nl.statechange)nl.statechange()},ctl:()=>L.controllerchange()}};
+ let g=mkW();g.ctl();eq(g.sent,[],'idegen váltásra nem tölt újra');g.found();eq(g.w.UPDU.st.k,'dl');g.done();g.run();eq(g.sent,['save','skip']);g.ctl();eq(g.sent[2],'reload');
+ g=mkW({game:1});g.found();g.done();g.run();g.run();eq(g.sent,[]);await g.w.UPDU.check();g.run();g.run();ok(g.sent.includes('skip'),'kérésre');
+ g=mkW({first:1});g.found();eq(g.w.UPDU.st,null);g=mkW();await g.w.UPDU.check();eq(g.w.UPDU.st.k,'ok')}]);
+(async()=>{const R=[];for(const[n,f]of T){let e='';try{await f()}catch(x){e=x.message||'hiba'}R.push([n,e])}process.stdout.write(JSON.stringify(R));process.exit(0)})();
