@@ -2,7 +2,7 @@
    A könyvből indul, amikor a gép elérte a középpontot (ui/screens/book.js). Ütemterv: FILM.FIN (data/filmfin.js). */
 (function(W){
 'use strict';
-const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,A=W.FSC,P=W.PIX,h=F.h,HH=P.HH,PI2=Math.PI*2;
+const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,N=D.FIN,A=W.FSC,P=W.PIX,h=F.h,HH=P.HH,PI2=Math.PI*2;
 const GOLD=[0x1a0c06,0x4a2410,0x8a4f1a,0xc98a2c,0xeeb84a,0xffdd86,0xfff1c2,0xfffdf2],EYE=[0x040305,0x24100a,0x5e2a0c,0xa45f12,0xe09a24,0xffcb56,0xffe99a,0xfffbe6],ROC=[0x040305,0x0f0b0c,0x201715,0x382a22,0x58443a,0x86705a,0xbda57c,0xf6e2b0];
 // ---- a játék gépe a képpontos kép fölött: (X,V) a közepe a képpontos képen, a: dőlés, sz: a hossza ott, z: a kép nagyítása ----
 const mach=(X,V,a,sz,z,al)=>{const x=G.x,q=z*G.w/P.w;x.save();G.scr();x.translate(G.w/2+(X-P.w/2)*q,G.h/2+(V-P.h/2)*q);x.rotate(a);const s=sz*q/529;x.scale(s,s);x.translate(-393,-215);G.al(al);G.sp('d7',0,0);x.globalAlpha=1;G.glow(0,398,264,60,60,.6*al);G.glow(1,350,383,60,60,.6*al);G.glow(1,446,383,60,60,.6*al);x.restore()};
@@ -41,8 +41,8 @@ A.wake=(t,d)=>{const zz=1.02+.05*F.ss(t,0,5),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H
  const X=cx-Math.min(w*.3,56*u)+Math.sin(t*.8)*3*u,Y=cy-Math.min(H*.3,104*u)+Math.sin(t*1.3)*3*u;P.rad(X,Y-10*u,24*u,24*u,60);
  for(let k=0;k<46;k++){const y=(h(k)*H-t*(5+9*h(k+3))*u+H*3)%H,x=h(k+7)*w+Math.sin(t*.6+k)*3*u;P.pt(x,y,60+150*h(k+1)*(.3+.7*op),1)}
  G.pix(zz,0,0);mach(X,Y,.34+.08*Math.sin(t*.9),58*u,zz,.95);
- // a tükörképben a kezelő, sisakban
- if(rk>.5&&op>.5){const x=G.x,q=zz*G.w/w,s=17.5*u*q/142;x.save();G.scr();x.translate(G.w/2+(cx+5*u-w/2)*q,G.h/2+(cy+20*u-H/2)*q);x.rotate(.03*Math.sin(t*3));x.scale(s,s);x.translate(-216,-483);G.sp('k6',0,0);x.restore()}
+ // a tükörképben Max és Lina integet
+ if(rk>.5&&op>.5){const x=G.x,q=zz*G.w/w,s=15*u*q/288;x.save();G.scr();x.translate(G.w/2+(cx+5*u-w/2)*q,G.h/2+(cy+19*u-H/2)*q);x.scale(s,s);x.translate(-138,-288);G.sp('f1',0,2*Math.sin(t*5));G.sp('f2',122,2*Math.sin(t*5+2));x.restore()}
  G.fill('#ffe2a8',.8*(1-F.ss(t,0,.3)));G.fill('#000',F.ss(t,4.75,5.3));if(t>5.25&&!PB)page()};
 // ---- az elkészült utolsó lap: a ceruza felteszi az utolsó pontot, és a fény végigfut minden rétegen ----
 let PA=null,PB=null,PL=null,WD=null,g0=null;const PW=720,PH=1010,MG=26,NW=300,NH=420;
@@ -59,8 +59,9 @@ A.page=t=>{if(!PB)page();const x=G.x,w=G.w,H=G.h,two=w/H>1.3,R=g0.R,core=W.PAGE.
  const X=w/2+(g0.cx-px)*s,Y=H/2+(g0.cy-py)*s,k=F.ss(t,.62,.9)*(1+.1*Math.sin(t*5)),c=Math.max(60,core*s*1.5);G.glow(4,X,Y,c*.5,c*.5,.5*F.hit(t,.62,.35)*(t>.62?1:0));G.glow(1,X,Y,c,c,.4*k);G.glow(0,X,Y,c*.6,c*.6,.4*k);G.dust(26,0,0,w,H,t,1.6,.5,5);G.fill('#000',Math.max(1-F.ss(t,0,.35),F.ss(t,4.5,4.8)))};
 // ---- a műhelyben kialszik a lámpa; a fal repedésében még kettőt dobban a mélység ----
 const BT=[3,3.24,4.2,4.44];
-A.shut=t=>{const x=G.x,L=t<2.1?1-.05*Math.max(0,F.n1(t*21)):t<2.16?.25:t<2.24?.8:t<2.3?.08:0,br=1+.0045*Math.sin(t*2.1);G.view(C.shut,t,0,0);const px=(G.V[1]-398)*.035,py=(G.V[2]-60)*.02;G.im('ws',0,-372);A.scar();G.sp('lamp',0,0);G.sp('br',px*.6,py*.4);G.sp('hl',px*.6,py*.4);x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(290+px,488,118,13,0,0,7);x.fill();x.globalAlpha=1;
+A.shut=t=>{const x=G.x,L=t<2.1?1-.05*Math.max(0,F.n1(t*21)):t<2.16?.25:t<2.24?.8:t<2.3?.08:0,br=1+.0045*Math.sin(t*2.1);G.view(C.shut,t,0,0);const px=(G.V[1]-398)*.035,py=(G.V[2]-60)*.02;G.im('ws',0,-372);A.scar();G.sp('lamp',0,0);G.sp('br',px*.6,py*.4);
+ /* a kristály a sisak mögött áll; lámpafény nélkül is világít */{const X=N.CRW[0]+px*.6,V=N.CRW[1]+py*.4,s=N.CRW[2],p=.75+.25*Math.sin(t*2.6);x.save();x.translate(X,V);x.rotate(.1);x.scale(s,s);x.translate(-46,-206);G.sp('cr',0,0);x.restore();G.glow(3,X,V-100*s,66,76,.5*p);G.glow(1,X,V-100*s,110,100,.14*p)}G.sp('hl',px*.6,py*.4);x.fillStyle='#000';G.al(.34);x.beginPath();x.ellipse(290+px,488,118,13,0,0,7);x.fill();x.globalAlpha=1;
  x.save();x.translate(px,py+506);x.scale(1,br);x.translate(0,-506);G.sp('m1',0,0);A.emblem(L);const ey=A.lids('m1',t,1.2);if(ey)G.sp(ey,0,0);x.restore();G.glow(1,330+px,250,150,120,.3*L);G.glow(0,296+px,190,60,60,.24*L);
- x.save();G.scr();x.fillStyle='#04060c';x.globalAlpha=(1-L)*.95;x.fillRect(0,0,G.w,G.h);x.restore();G.glow(0,398,-146,70*L+1,46*L+1,.95*L);G.glow(0,398,40,190,330,.13*L);G.dust(46,250,-90,560,440,t,2.1,.6*L,3);
+ x.save();G.scr();x.fillStyle='#04060c';x.globalAlpha=(1-L)*.95;x.fillRect(0,0,G.w,G.h);x.restore();if(L<1){const X=N.CRW[0]+px*.6,V=N.CRW[1]+py*.4-100*N.CRW[2],p=(1-L)*(.75+.25*Math.sin(t*2.6));x.save();x.translate(X,V+100*N.CRW[2]);x.rotate(.1);x.scale(N.CRW[2],N.CRW[2]);x.translate(-46,-206);G.al(.85*(1-L));G.sp('cr',0,0);x.restore();x.globalAlpha=1;G.glow(3,X,V,24,40,.35*p);G.glow(3,X,V,150,130,.34*p)}G.glow(0,398,-146,70*L+1,46*L+1,.95*L);G.glow(0,398,40,190,330,.13*L);G.dust(46,250,-90,560,440,t,2.1,.6*L,3);
  let p=0;for(let k=0;k<4;k++)p=Math.max(p,F.hit(t,BT[k],k&1?.42:.2)*(k&1?1:.7));if(p>.01){A.ember(p);G.glow(2,440,170,200,330,.34*p);G.glow(1,440,190,90,250,.3*p);G.glow(1,300,190,120,140,.12*p)}G.fill('#000',Math.max(1-F.ss(t,0,.5),F.ss(t,4.85,5.35)))};
 })(window);

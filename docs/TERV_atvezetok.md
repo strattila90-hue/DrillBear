@@ -85,7 +85,7 @@ Módosul: `index.html`, `sw.js`, `lang/*.js` (12 nyelv), `js/backnav.js` (Vissza
 
 ## 9. Lépések, mindegyik végén jóváhagyás
 1. **Állóképek:** Max és Lina, a fülke, és jelenetenként egy kulcskép.
-2. **v7.84:** a zárófilm két szereplővel. Videó.
+2. **v7.84:** a zárófilm két szereplővel. Videó. – *elkészült, jóváhagyásra vár*
 3. **v7.85:** a nyolc átvezető. Videó és **teszt APK**.
 4. **v7.86:** a találkozás a játékban, előtte a számok. Videó és **teszt APK**.
 

@@ -48,17 +48,18 @@ A.burst=(t,d)=>{const u=t-N.OUT,v=t-N.LAND,sh=G.calm?0:4+6*F.ss(t,0,.55)*(u<0?1:
   const r=F.win(t,N.LAND+.5,N.LAND+.8,N.STOP-.3,N.STOP);if(r>0)for(let k=0;k<14;k++){const p=(t*1.5+k/14)%1;G.puff(1,Q[0]+(h(k)-.35)*620-60*p,N.EDGE-3-26*p,9+13*h(k+2),p,.5*r)}steam(t,F.ss(v,.2,1))}
  front(t,F.ss(t,2.4,3),0);confetti(t-2.4);G.fill('#fff1cf',G.calm?.1*F.hit(u,0,.3):.5*F.hit(u,0,.12))};
 // ---- kiszállás ----
-const BK=['wb','wu','wf'],RG=16,GP=RG/N.MS,hang=d=>-86+Math.sqrt(2116-d*d);
+const RG=16,GP=RG/N.MS,hang=d=>-86+Math.sqrt(2116-d*d);
 const ladder=e=>{if(e<=0)return;const x=G.x,X=M.LAD,a=M.SILL-6,b=F.lerp(a+20,N.EDGE+8,e);for(let k=0;k<2;k++){x.fillStyle=k?'#a06a3a':'#0d0705';const o=k?0:1.6,w=k?2.6:5.8;for(let y=N.EDGE+2;y>a;y-=RG)if(y-(N.EDGE-b)<=b&&y-(1-e)*180>a)x.fillRect(X-13,y-(1-e)*180-o,26,k?2.4:5.6);x.fillRect(X-15-o-(k?0:0),a-8,w,b-a+8);x.fillRect(X+12.4-o,a-8,w,b-a+8)}x.fillStyle='#ffc890';G.al(.6);x.fillRect(X-15,a-8,.9,b-a+8);x.fillRect(X+12.4,a-8,.9,b-a+8);x.globalAlpha=1};
 // az ajtónyílás kivágása a rét rendszerében
 const door=()=>{const x=G.x,D0=M.DOOR;x.beginPath();x.ellipse(Q[0]+(D0[0]-Q[3]*LG)*M.K,N.EDGE+(D0[1]-HG)*M.K,D0[2]*M.K,D0[3]*M.K,0,0,7)};
-const face=(n,mi,X,V,s,sq,dk)=>{const a=N.AT[n],i=G.I.fg,x=G.x;if(!i)return;x.save();x.translate(X,V);x.scale((mi?-s:s)*sq,s);x.drawImage(i,a[1],a[2],a[3],a[4],-a[3]/2,-a[4],a[3],a[4]);x.restore()};
+const face=(n,mi,X,V,s,sq,dk)=>{const a=N.AT[n],x=G.x,i=G.I[a[0]];if(!i)return;x.save();x.translate(X,V);x.scale((mi?-s:s)*sq,s);x.drawImage(i,a[1],a[2],a[3],a[4],-a[3]/2,-a[4],a[3],a[4]);x.restore()};
 const foot=(X,V)=>{const x=G.x;x.fillStyle='#050302';G.al(.5);x.beginPath();x.ellipse(X,V,17,4,0,0,7);x.fill();x.globalAlpha=1};
-const crew=(t,c)=>{const X=M.LAD,s0=M.SILL,mi=c[1],S=N.MS;if(t<c[2])return;
- if(t<c[3]){/* kilép az ajtóba, körülnéz, megfordul */const e=F.ss(t,c[2],c[2]+.2),q=F.seg(t,c[3]-.16,c[3]),x=G.x;x.save();door();x.clip();G.al(e);if(q<.5)face(c[0],mi,X,s0+1,.55*(.86+.14*e),1-q,0);else G.back(BK,S*.95,X,s0+1,0,q,0,0,0,0,-20,hang(-5),23,hang(5));x.restore();x.globalAlpha=1;return}
+// kezelő: elölről (f), háttal a létrán (BK); Lina a megérkezése után magasra tartja a kristályt
+const FS=.5,crew=(t,c)=>{const X=M.LAD,s0=M.SILL,mi=0,S=N.MS,BK=c[1];if(t<c[2])return;
+ if(t<c[3]){/* kilép az ajtóba, körülnéz, megfordul */const e=F.ss(t,c[2],c[2]+.2),q=F.seg(t,c[3]-.16,c[3]),x=G.x;x.save();door();x.clip();G.al(e);if(q<.5)face(c[0],mi,X,s0+1,FS*.52*(.86+.14*e),1-q,0);else G.back(BK,S*.95,X,s0+1,0,q,0,0,0,0,-20,hang(-5),23,hang(5));x.restore();x.globalAlpha=1;return}
  if(t<c[4]){/* létrán le, fokonként */const n0=(N.EDGE-s0)/RG,st=F.seg(t,c[3],c[4])*n0,n=Math.floor(st),f=st-n,od=n&1,r=od?1-F.sm(f):F.sm(f),V=s0+(n+F.sm(f))*RG;G.back(BK,S,X,V,(od?-1:1)*.035*Math.sin(f*3.14),1,0,r,1-r,1,-20,-GP*(4.4+r),23,-GP*(4.4+1-r));return}
  // lelép, megfordul, a helyére kocog, aztán ököllel int a tömegnek
- const q=F.seg(t,c[4],c[7]),w=F.sm(q),U=F.lerp(X,c[5],w),V=F.lerp(N.EDGE,c[6],w)-4*Math.abs(Math.sin(q*9.4))*(q<1?1:0)-(q>=1?5*Math.abs(Math.sin((t-c[7])*6+mi)):0),tw=F.seg(q,0,.22);foot(U,F.lerp(N.EDGE,c[6],w));if(tw<.5)G.back(BK,S,U,V,0,1-tw,0,0,0,0,-20,hang(-5),23,hang(5));else face(c[0],mi,U,V,.6,tw,0);if(q<1&&q>.2)for(let k=0;k<3;k++)G.puff(1,U-8-8*k,N.EDGE+8,5+3*k,F.seg(q,.2+.2*k,.6+.2*k),.4)};
+ const q=F.seg(t,c[4],c[7]),w=F.sm(q),U=F.lerp(X,c[5],w),V=F.lerp(N.EDGE,c[6],w)-4*Math.abs(Math.sin(q*9.4))*(q<1?1:0)-(q>=1?5*Math.abs(Math.sin((t-c[7])*6+mi)):0),tw=F.seg(q,0,.22);foot(U,F.lerp(N.EDGE,c[6],w));if(tw<.5)G.back(BK,S,U,V,0,1-tw,0,0,0,0,-20,hang(-5),23,hang(5));else{const g=c[8]?F.ss(t,c[7],c[7]+.35):0;if(g>0){const x=G.x,s=.2*g;x.save();x.translate(U+34*FS*.6,V-240*FS*.6);x.scale(s,s);x.translate(-46,-196);G.sp('cr',0,0);x.restore()}face(c[0],mi,U,V,FS*.6,tw,0);if(g>0){const p=.8+.2*Math.sin(t*5);G.glow(3,U+10,V-92,46*g,54*g,.55*p);G.glow(1,U+10,V-92,90*g,90*g,.22*p)}}if(q<1&&q>.2)for(let k=0;k<3;k++)G.puff(1,U-8-8*k,N.EDGE+8,5+3*k,F.seg(q,.2+.2*k,.6+.2*k),.4)};
 A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min(7,Math.floor((op<.45?op/.45*4:4+(op-.45)/.55*4))),li=F.ss(op,.5,1),b=M.DOOR,le=F.seg(t,N.LADT[0],N.LADT[1]),fa=F.ss(t,2.9,3.6);rest();G.view(C.cheer,t,G.calm?0:2.4*F.hit(t,N.LADT[1],.15),0);field(t,1);x.save();x.translate(0,250*F.ss(G.w/G.h,.72,1.45));fire(t);x.restore();
  E.cracks(700,0);E.pit(.2);shadow(1);E.slabs(99,0);E.stones(99,0);put(t,dr,.22);
  // a nyíló résen meleg fény ömlik ki
@@ -67,7 +68,6 @@ A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min
  // nyomáskiegyenlítés: gőz sziszeg ki a tömítés mentén
  for(let k=0;k<18;k++){const p=(t-.42-.35*h(k))/(.6+.5*h(k+1)),an=h(k+2)*PI2;G.puff(0,M.LAD+Math.cos(an)*(28+44*p),M.SILL-40+Math.sin(an)*(40+22*p)-16*p,8+14*h(k+3),p,.5)}
  ladder(F.out3(le));if(le>=1)for(let k=0;k<5;k++)G.puff(1,M.LAD+(k-2)*12,N.EDGE+6,8,F.seg(t,N.LADT[1],N.LADT[1]+.5),.5);
- const L=N.LAST;if(t>L[1]){const e=F.ss(t,L[1],L[1]+.3);x.save();door();x.clip();G.al(e);face(L[0],0,M.LAD+2,M.SILL+2-2*Math.abs(Math.sin(t*6)),.53,1,0);x.restore();x.globalAlpha=1}
  crew(t,N.CREW[1]);crew(t,N.CREW[0]);E.slabs(99,1);E.stones(99,1);
  steam(t,1);x.save();x.translate(0,150*(1-fa));front(t,1,0);x.restore();confetti(t+2.4);G.fill('#000',F.ss(t,5.7,5.98))};
 })(window);

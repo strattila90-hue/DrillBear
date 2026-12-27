@@ -5,11 +5,11 @@
 const F=W.FTL,D=W.FILM,PI2=Math.PI*2;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const GC=['255,232,186','255,164,64','255,84,24','150,206,255','255,255,255','104,255,138'];
-const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,rs:1/* a képpontos jelenet finomítása */,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,_q:null,
+const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,rs:1/* a képpontos jelenet finomítása */,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,_q:null,_qp:null,
  // ---- képek ----
  load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{W.FSC.warm();G.ok=true;return true},()=>{G.free();return false});return G._p},
  // a zárófilm saját képei: csak a teljes zárófilm előtt töltődnek be
- more(P){if(!P.IMG||P===D)return Promise.resolve(true);if(G._q)return G._q;const L=P.IMG.map(n=>[n,P.DIR+n+D.EXT]);if(P.PLATE)L.push(['plate',P.PLATE]);const q=G._q=Promise.all(L.map(a=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{if(G._q===q)G.I[a[0]]=i;ok()};i.onerror=()=>no(new Error(a[0]));i.src=a[1]}))).then(()=>true,()=>{G._q=null;return false});return q},
+ more(P){if(!P.IMG||P===D)return Promise.resolve(true);if(G._q&&G._qp===P)return G._q;G._qp=P;const L=P.IMG.map(n=>[n,P.DIR+n+D.EXT]);if(P.PLATE)L.push(['plate',P.PLATE]);const q=G._q=Promise.all(L.map(a=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{if(G._q===q)G.I[a[0]]=i;ok()};i.onerror=()=>no(new Error(a[0]));i.src=a[1]}))).then(()=>true,()=>{G._q=null;return false});return q},
  free(){G.I={};G.ok=false;G._p=G._q=null;G.gl=G.pf=G.vg=G.vd=G.gn=G.x=null;if(W.PIX)W.PIX.free();for(const f of G.fr)f()},fr:[],
  // egyszer legyártott segédrajzok: fényfoltok, füstpamacsok, szemcse
  art(){G.gl=GC.map(c=>{const v=mk(128,128),q=v.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${c},1)`);g.addColorStop(.25,`rgba(${c},.55)`);g.addColorStop(.6,`rgba(${c},.14)`);g.addColorStop(1,`rgba(${c},0)`);q.fillStyle=g;q.fillRect(0,0,128,128);return v});
