@@ -1,7 +1,7 @@
 /* DrillBear™ – v7.83: Műhely, Gépészet fül: nagy kártya és nyolc alkatrész-kártya saját rajzzal, görgetés nélkül. HTML: ui/screens/wsparts.js. */
 #v.wsv>.wsN{display:flex;flex-direction:column;width:100%}
 /* a gyorsszerviz itt egy sor: a hely a rajzoké */
-#v.wsv:has(>.wsN) .wsQ{flex-wrap:nowrap!important}#v.wsv:has(>.wsN) .wsQ .wsQc{flex:1 1 0!important}#v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 0 auto!important;max-width:66%}
+#v.wsv:has(>.wsN) .wsQ{flex-wrap:nowrap!important}#v.wsv:has(>.wsN) .wsQ .wsQc{flex:1 1 0!important}#v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 0 auto!important;max-width:66%!important}
 /* telefonon csak a jel és a % (a kártyák kiírják a többit); ha a pénz nem elég mindenre, az összeg piros – a többi fülön a teljes szöveg látszik */
 .wsQs{display:none}
 @media (max-width:480px){#v.wsv:has(>.wsN) .wsQi:not(.mu){display:none}#v.wsv:has(>.wsN) .wsQi.wsQs{display:inline}#v.wsv:has(>.wsN) .wsQb.less small{color:#8a1408}}
@@ -16,7 +16,7 @@
 .wpp s.on{background:var(--c);box-shadow:0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
 /* ---- nagy kártya ---- */
 #v .wph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 10px;padding:30px 10px 8px;border-color:var(--c,var(--bz))!important}
-#v .wph>.wpt{font-size:15px;line-height:25px;padding:0 24px 0 10px;max-width:66%}
+#v .wph>.wpt{font-size:15px;line-height:25px;padding:0 24px 0 10px;max-width:66%!important}
 #v .wph>.wpt::before,#v .wph>.wpt::after{content:none!important}
 .wplv{position:absolute;right:11px;top:3px;font:700 13px/20px var(--font-mono,monospace);color:var(--c)}
 .wpa{position:relative;min-height:112px}
@@ -43,7 +43,7 @@
 #v .wpg.dx .wph>.wpr,#v .wpg.dx .wph>.wpa{grid-column:1;grid-row:auto}#v .wpx .du-btn--compact{flex:0 1 auto;margin-left:auto}
 #v .wpx .du-btn--compact{min-height:32px;padding:3px 9px;font-size:12.5px;letter-spacing:0}
 @media (max-width:400px){#v .wpx .du-btn--compact{padding:3px 5px;font-size:12px}.wpnx img{width:36px}.wpnx .icn{display:none}
- #v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 1 auto!important;flex-wrap:wrap;justify-content:center;gap:0 6px;max-width:calc(100% - 62px);line-height:1.1}}
+ #v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 1 auto!important;flex-wrap:wrap;justify-content:center;gap:0 6px;max-width:calc(100% - 62px)!important;line-height:1.1}}
 .wpg.dx{grid-template-rows:1fr}.wpg.dx>.wpcs{display:none}
 #v .wpg.dx .wph{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) auto auto}
 .wpdt .bpt{width:100%;font-size:13px}.wpdt .bpt td,.wpdt .bpt th{padding:4px}
