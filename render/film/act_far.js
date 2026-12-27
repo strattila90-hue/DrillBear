@@ -22,11 +22,11 @@ const shaft=(t,ty,z,sc,v,bh)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,cx=w/2,hw=70*z,sh=
 const behind=(t,z)=>{const u=t-1.8,x=G.x,w=G.w,H=G.h,i=G.I.gc,hb=beat(t,HB),ex=F.win(u,.1,.6,1.9,2.8);G.scr();x.globalCompositeOperation='multiply';x.fillStyle='#4a241c';G.al(.86);x.fillRect(0,0,w,H);G.nor();if(ex<=0||!i)return;
  const s=Math.max(w,H)/900*(1.5-.2*u),X=w/2-450*s+14*Math.sin(t*.7),V=H*.62-430*s+H*.13*u;x.globalCompositeOperation='lighter';G.al(ex*(.4+.12*hb));x.drawImage(i,X,V,i.width*s,i.height*s);G.nor()};
 // a mag sötétjében újra dobban valami; a két szem még utánuk néz, aztán békésen lecsukódik; a gép orral fölfelé menekül a beomló járat és a láva elől
-const EY=t=>F.win(t,.05,.4,.95,1.6);
+const K=W.GROMOR,EY=t=>F.win(t,.05,.4,.95,1.6);
 A.chase=(t,d)=>{const x=G.x,w=G.w,H=G.h,z=Math.min(w,H)/390,hb=beat(t,HB);
  if(t<1.8){const q=F.in3(F.seg(t,.35,1.75)),X=F.lerp(500,700,q),V=F.lerp(280,-420,q);G.view(D.CAM.coil,1.2+t*.5,3*F.hit(t,1.2,.5),0);x.save();x.translate(450,440);x.rotate(.16*F.ss(t,.2,1.8));x.translate(-450,-440);G.im('gc',0,0);G.gromorHead(408,580-4*hb,.58,.02,0,EY(t),0,t);x.restore();
   G.glow(1,450,440,420,420,.2*hb);x.fillStyle='#040305';G.al(.88-.5*Math.min(1,hb));x.fillRect(-900,-900,2700,2700);x.globalAlpha=1;
-  const e=EY(t);if(e>0){G.glow(1,318,520,60,40,.5*e);G.glow(0,318,520,20,11,.7*e)}
+  const e=EY(t);if(e>0){x.save();x.translate(450,440);x.rotate(.16*F.ss(t,.2,1.8));x.translate(-450,-440);for(let i=0;i<4;i+=2){const X=408+(K.EYES[i]-K.HINGE[0])*.58,Y=580-4*hb+(K.EYES[i+1]-K.HINGE[1])*.58;G.glow(1,X,Y,46,32,.42*e);G.glow(0,X,Y,14,9,.4*e)}x.restore()}// mindkét szem egyformán, a szem helyén izzik
   x.strokeStyle='#ffd9a0';x.lineWidth=1.4;for(let k=0;k<9;k++){G.al(.6*F.ss(t,.35,.7)*(1-k/9));x.beginPath();x.moveTo(X-k*5*q,V+k*14*q);x.lineTo(X-k*5*q-5*q,V+k*14*q+14*q);x.stroke()}x.globalAlpha=1;G.glow(0,X,V,20,20,.95);G.glow(1,X,V,66,66,.3);x.fillStyle='#fff6da';x.fillRect(X-1.5,V-1.5,3,3);G.dust(34,40,60,860,860,t+6,2,.5,23,'#ffb45a');G.fill('#000',Math.max(1-F.ss(t,0,.4),F.ss(t,1.72,1.8)));return}
  const u=t-1.8,ty=H*(H>w?.6:.72)+F.n1(t*3)*4;shaft(t,ty,z,(u*620+u*u*150-5200)*z,.28+.5*F.ss(u,.1,1.5)-.34*F.ss(u,1.9,2.8),behind);
  G.scr();x.globalCompositeOperation='lighter';G.al(.35+.25*hb);x.drawImage(G.gl[2],-w*.35,H*.62,w*1.7,H*.9);G.nor();G.fill('#fff1cf',G.calm?0:.2*F.hit(u,0,.08));G.fill('#000',F.ss(t,4.3,4.75))};

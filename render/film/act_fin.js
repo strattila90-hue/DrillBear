@@ -13,7 +13,7 @@ const CR=[],HU=[-1.57,-.86,-2.3,1.57,.8,2.36,-.2,3.36];for(let i=0;i<8;i++)for(l
 const FC=[-1,-.3,.46,1],FT=[.6,1.14,.86];
 const crystal=(cx,cy,u,c,z,b)=>{const ox=cx+Math.cos(c[0])*c[2]*u*z,oy=cy+Math.sin(c[0])*c[2]*u*z,ax=Math.cos(c[0]+c[1]),ay=Math.sin(c[0]+c[1]),nx=-ay,ny=ax,wd=c[3]*u*z,r1=wd*(1.5+h(c[2])),r2=r1+330*u,pt=(r,o)=>P.L(ox+ax*r+nx*o*wd,oy+ay*r+ny*o*wd);
  for(let p=0;p<2;p++)for(let j=0;j<3;j++){const o=p?0:1.1*u/wd,v=p?c[4]*FT[j]*b:c[4]*.22,A0=FC[j]-(j===0?o:0),A1=FC[j+1]+(j===2?o:0);P.B();pt(r1,A0);pt(r1,A1);pt(r2,A1);pt(r2,A0);P.F(v,0);P.B();pt(r1,A0);pt(r1,A1);pt(-(p?0:1.4*u),.1);P.F(p?v+16:v,0)}};
-A.core=t=>{const U0=A.fit(230),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,z=1+.2*F.ss(t,0,4.8),dn=F.ss(t,3.2,4.7),pu=.94+.06*Math.sin(t*2.6);polar(cx,cy,u);P.pal(0,GOLD,1);P.pal(1,GOLD,0);
+A.core=t=>{const U0=A.fit(230),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,z=1+.2*F.ss(t,0,4.8),dn=F.ss(t,3.2,4.7),pu=.94+.06*Math.sin(t*2.6);polar(cx,cy,u);P.fine=1;P.pal(0,GOLD,1);P.pal(1,GOLD,0);
  const T=P.T,M=P.M,n=w*H,k1=60*z;for(let i=0;i<n;i++){const d=RD[i],e=Math.exp(-d/k1);T[i]=34+226*e*pu+RY[i]*70*Math.exp(-d/130)*(1-e);M[i]=d<44?1:0}
  for(const c of CR)if(!c[5])crystal(cx,cy,u,c,z,1);P.rad(cx,cy,170*u,170*u,84);
  // súlytalan törmelék
@@ -23,26 +23,33 @@ A.core=t=>{const U0=A.fit(230),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,z=1+.2*F.
  for(const c of CR)if(c[5])crystal(cx,cy,u,c,z*1.14,1);P.rad(cx,cy,190*u,190*u,26);
  for(let k=0;k<60;k++){const q=h(k*3),a=h(k)*PI2+t*.03,r=(12+130*Math.sqrt(q))*u;P.pt(cx+Math.cos(a)*r,cy+Math.sin(a)*r*1.4,255,1)}
  // a fény közepén pupilla nyílik
- if(dn>0){const B=58*u,a=96*u;for(let y=0,i=0;y<H;y++)for(let x=0;x<w;x++,i++){const q=1-(x-cx)*(x-cx)/(a*a);if(q<=0||Math.abs(y-cy)>B*Math.pow(q,.8))T[i]*=1-.6*dn}P.dsc(cx,cy,(1.2+3.4*dn)*u,40*u*dn,14,1);for(let x=Math.max(0,(cx-a)|0);x<Math.min(w,cx+a);x++){const q=1-Math.pow((x-cx)/a,2),c=B*Math.pow(q,.8);for(let s=-1;s<2;s+=2){const Y=cy+s*c;for(let j=0;j<3*u;j++){const yy=(Y+j*s)|0;if(yy>=0&&yy<H)T[yy*w+x]*=1-.7*dn}}}}
+ if(dn>0){const B=58*u,a=96*u;for(let x=0;x<w;x++){const X=(x-cx)/a,q=1-X*X,c=q>0?B*Math.pow(q,.8):0,ox=q>0?0:Math.abs(x-cx)-a;for(let y=0,i=x;y<H;y++,i+=w){const dy=Math.abs(y-cy)-c,o=ox>0?Math.hypot(ox,Math.max(0,dy)):dy;const s=F.cl(o/(1.6*u)+.5,0,1);T[i]*=1-dn*(s*(.62+.24*Math.exp(-Math.max(0,o)/(9*u)))+(1-s)*.3*Math.exp(Math.min(0,o)/(6*u)))}}
+  // hasadék pupilla, puha széllel
+  const pr=(1+4*dn)*u,ph=42*u*dn,e=1.6*u;for(let y=Math.max(0,(cy-ph)|0);y<Math.min(H,cy+ph);y++){const k=(y-cy)/ph,r=pr*Math.sqrt(Math.max(0,1-k*k));for(let x=Math.max(0,(cx-r-e)|0);x<Math.min(w,cx+r+e+1);x++){const g=F.cl((Math.abs(x-cx)-r)/e+.5,0,1),i=y*w+x;T[i]=14+(T[i]-14)*g}}}
  P.u=U0;G.pix(1.02,0,0);mach(X,cy+y,.34*F.ss(t,2.1,4.8)+.05*Math.sin(t*1.1)*fx,62*u,1.02,1);G.fill('#ffe2a8',1-F.ss(t,.1,1.2))};
-// ---- a nagy szem kitágult, barátságos pupillája visszatükrözi az embert; aztán lassan lehunyja ----
-let IR=null,iw=0,ih=0;const iris=(R,cx,cy,u)=>{const w=P.w,H=P.h;if(IR&&iw===w&&ih===H)return IR;iw=w;ih=H;IR=new Float32Array(w*H);for(let y=0,i=0;y<H;y++)for(let x=0;x<w;x++,i++){const ex=(x-cx)/u,ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R;if(e<1){const an=Math.atan2(ey,ex);IR[i]=70*(F.n1(an*15+3)*.6+F.n1(an*37+e*3)*.4)-80*Math.pow(e,5)+F.n1(e*13)*14}else IR[i]=70-60*(e-1)}return IR};
+// ---- a nagy szem pupillája barátságosan kitágul, aztán lassan lehunyja; a pupillában nem látszik alak (tulajdonosi döntés) ----
+let IR=null,iw=0,ih=0;const iris=(R,cx,cy,u)=>{const w=P.w,H=P.h;if(IR&&iw===w&&ih===H)return IR;iw=w;ih=H;IR=new Float32Array(w*H);for(let y=0,i=0;y<H;y++)for(let x=0;x<w;x++,i++){const ex=(x-cx)/u,ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R,an=Math.atan2(ey,ex),
+  // szivárványhártya: finom sugaras rostok, belül gallér, a széle felé sötét gyűrű; kívül a szemfehérje sima, a gyűrű mellett árnyékos
+  fb=F.n1(Math.cos(an)*9+3)*F.n1(Math.sin(an)*9+8)*.5+F.n1(an*31+e*2)*.32*F.ss(3.1416-Math.abs(an),0,.25)+F.n1(an*13+40)*.5*F.ss(3.1416-Math.abs(an),0,.5),v=182+92*fb*(.3+.7*e)-46*e*e+18*Math.exp(-Math.pow((e-.52)/.07,2)),o=74-26*F.cl(e-1,0,2),q=F.ss(e,.9,1.05);IR[i]=(v+(o-v)*q)*(1-.5*Math.exp(-Math.pow((e-.985)/.05,2)))}return IR};
 G.fr.push(()=>{IR=RY=RD=PA=PB=PL=WD=null});
-A.wake=(t,d)=>{const zz=1.02+.05*F.ss(t,0,5),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,cl=F.ss(t,2.7,4.25),op=(1-cl)*(1-.94*F.win(t,1.62,1.74,1.78,2)),a=Math.min(w*.74,154*u),B=Math.min(74*u,H*.3),R=Math.min(62*u,H*.27),pw=F.lerp(4.2,25,F.ss(t,.25,1.2))-5*cl,T=P.T,M=P.M,I=iris(R,cx,cy,u);P.pal(0,ROC,0);P.pal(1,EYE,0);P.all(4,0);
- for(let x=0;x<w;x++){const X=(x-cx)/a,q0=1-X*X,c=q0>0?Math.pow(q0,.8):0,up=(-c*op*.98-(1-op)*.02)*B+cy,lo=(c*op*.86+(1-op)*.02)*B+cy,ex=(x-cx)/u,ax=Math.abs(ex);
-  for(let y=0,i=x;y<H;y++,i+=w){if(q0>0&&y>up&&y<lo){const ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R;let v=I[i];if(e<1){const ew=ey*u/(R*.86),i2=1-ew*ew,sl=i2>.02?ax/(pw*Math.sqrt(i2)):9;if(sl<1&&i2>0)v=4;else v=158+v+62*Math.max(0,1-(sl-1)*.6)*(1-e*.4)}const g=(y-up)/u;if(g<11)v*=.3+.064*g;const g2=(lo-y)/u;if(g2<5)v*=.5+.1*g2;T[i]=v*(1-.45*cl);M[i]=1;continue}
-   // pikkelyes bőr, a szem saját fényében
-   const rr=(y<cy?up-y:y-lo)/u,rz=rr/6.5,row=Math.floor(rz),k=ex/(9+row*.35)+(row&1)*.5,kf=Math.floor(k),fx=k-kf,fy=rz-row,ar=(1-(fx*2-1)*(fx*2-1))*.92,in1=fy<ar,lt=Math.max(0,1-rr/62)*(q0>0?.4+.6*c:.35);let v=in1?22+24*(1-fy)+(HH[(kf*7+row*13)&1023]-.5)*14:7;if(rr<4)v+=20-rr*4;v*=.42+1.5*lt*op+.5*lt*(1-op);v+=(in1?64:14)*lt*op;T[i]=v;M[i]=op>.3&&rr<18*op?1:0}}
- const rk=F.ss(pw,12,20)*F.ss(op,.42,.8);if(op>.25){const hx=Math.min(9,pw*.42)*u;P.dsc(cx-hx,cy-27*u*op,5.2*u*Math.min(1,pw/16),7*u*op,252,1);P.dsc(cx-hx*.3,cy-15*u*op,1.8*u,2*u*op,215,1);
-  // a tükörkép: kerek ablak, benne integet valaki
-  const k=rk;if(k>.05){const X=cx+5*u,Y=cy+11*u;P.rad(X,Y,20*u*k,20*u*k,90*k);P.dsc(X,Y,11.5*u*k,11.5*u*k,90,1);P.dsc(X,Y,9.8*u*k,9.8*u*k,238,1);}}
- P.rad(cx,cy,w*.95,H*.44,54*op);const se=F.win(t,3.9,4.25,4.4,5.1);if(se>0){for(let x=0;x<w;x++){const q=1-Math.pow((x-cx)/(a*.9),2);if(q>0){const i=(Math.round(cy+Math.sin(x/u*.05)*0)*w+x)|0;T[i]=250*se*q;M[i]=1;T[i+w]=170*se*q;M[i+w]=1}}P.rad(cx,cy,a,26*u,80*se)}
+A.wake=(t,d)=>{const zz=1.02+.05*F.ss(t,0,5),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.03,cl=F.ss(t,2.7,4.25),op=(1-cl)*(1-.94*F.win(t,1.62,1.74,1.78,2)),a=Math.min(w*.74,154*u),B=Math.min(74*u,H*.3),R=Math.min(62*u,H*.27),T=P.T,M=P.M,I=iris(R,cx,cy,u);
+ // a pupilla a szemréssel együtt húzódik össze: mindig kerek végű marad, a szemhéj nem vágja szögletesre
+ const pw=F.lerp(4.2,23,F.ss(t,.25,1.2))*(.16+.84*F.ss(op,0,.85))*u,ph=Math.min(R*.86,B*op*.8),pe=1.7*u,AU=a/u,hs=F.ss(pw/u,9,17)*F.ss(ph/u,14,26),HX=cx-.37*pw,HY=cy-.46*ph;// a csillanás a pupillán belül marad
+ P.fine=1;P.pal(0,ROC,0);P.pal(1,EYE,0);P.all(4,0);
+ for(let x=0;x<w;x++){const X=(x-cx)/a,q0=1-X*X,c=q0>0?Math.pow(q0,.8):0,up=(-c*op*.98-(q0>0?(1-op)*.02:0))*B+cy,lo=(c*op*.86+(q0>0?(1-op)*.02:0))*B+cy,ex=(x-cx)/u,ax=Math.abs(ex),ot=ax>AU?ax-AU:0;
+  for(let y=0,i=x;y<H;y++,i+=w){if(q0>0&&y>up&&y<lo){let v=I[i];const ky=(y-cy)/Math.max(ph,1),k2=1-ky*ky,pr=k2>0?pw*Math.sqrt(k2):0,g=F.cl((Math.abs(x-cx)-pr)/pe+.5,0,1);
+    // a pupilla peremén a hártya izzik, belül mély, meleg sötét
+    if(k2>0){v+=34*Math.exp(-Math.max(0,Math.abs(x-cx)-pr)/(9*u));const dk=16+12*F.cl(ky,0,1);v=dk+(v-dk)*g}
+    // csillanás: a szemgolyón ül, a szemhéj eltakarja, de nem lapítja össze
+    const h1=Math.hypot((x-HX)/(4.4*u),(y-HY)/(5.8*u)),h2=Math.hypot((x-HX-7*u)/(1.7*u),(y-HY-11*u)/(2*u)),hl=hs*Math.max(1-F.ss(h1,.72,1.12),.8*(1-F.ss(h2,.6,1.2)));if(hl>0)v+=(250-v)*hl;
+    const g1=(y-up)/u;if(g1<15)v*=.24+.76*F.ss(g1,0,15);const g2=(lo-y)/u;if(g2<7)v*=.45+.55*F.ss(g2,0,7);T[i]=v*(1-.45*cl);M[i]=1;continue}
+   // pikkelyes bőr, a szem saját fényében; a szemzugon túl a sorok a sarok köré hajlanak és elsötétednek
+   const dy=(y<cy?up-y:y-lo)/u,rr=ot>0?Math.sqrt(dy*dy+ot*ot*.3):dy,rz=rr/6.5,row=Math.floor(rz),k=ex/(9+row*.35)+(row&1)*.5,kf=Math.floor(k),fx=k-kf,fy=rz-row,ar=(1-(fx*2-1)*(fx*2-1))*.92,in1=F.cl((ar-fy)*7+.5,0,1),lt=Math.max(0,1-rr/62)*(q0>0?.35+.65*c:.35*Math.exp(-ot/16));let v=7+(15+24*(1-fy)+(HH[(kf*7+row*13)&1023]-.5)*14)*in1;if(rr<4)v+=20-rr*4;v*=.42+1.5*lt*op+.5*lt*(1-op);v+=(14+50*in1)*lt*op;const wm=F.ss(18*op-rr,-5,5)*(ot>0?Math.exp(-ot/7):1);T[i]=v*(1+.35*wm);M[i]=0;if(op>.02&&wm>.5)M[i]=1}}
+ P.rad(cx,cy,w*.95,H*.44,18*op);const se=F.win(t,3.9,4.25,4.4,5.1);if(se>0){for(let x=0;x<w;x++){const q=1-Math.pow((x-cx)/(a*.9),2);if(q>0){const i=(Math.round(cy+Math.sin(x/u*.05)*0)*w+x)|0;T[i]=250*se*q;M[i]=1;T[i+w]=170*se*q;M[i+w]=1}}P.rad(cx,cy,a,26*u,80*se)}
  // a gép súlytalanul lebeg a szem előtt
  const X=cx-Math.min(w*.3,56*u)+Math.sin(t*.8)*3*u,Y=cy-Math.min(H*.3,104*u)+Math.sin(t*1.3)*3*u;P.rad(X,Y-10*u,24*u,24*u,60);
- for(let k=0;k<46;k++){const y=(h(k)*H-t*(5+9*h(k+3))*u+H*3)%H,x=h(k+7)*w+Math.sin(t*.6+k)*3*u;P.pt(x,y,60+150*h(k+1)*(.3+.7*op),1)}
+ for(let k=0;k<46;k++){const y=(h(k)*H-t*(5+9*h(k+3))*u+H*3)%H,x=h(k+7)*w+Math.sin(t*.6+k)*3*u;const v=60+150*h(k+1)*(.3+.7*op),i=(y|0)*w+(x|0);if(x>=0&&x<w&&T[i]<v*.6&&!(Math.abs(x-cx)<R&&Math.abs(y-cy)<B*op))P.pt(x,y,v,1)}
  G.pix(zz,0,0);mach(X,Y,.34+.08*Math.sin(t*.9),58*u,zz,.95);
- // a tükörképben Max és Lina integet
- if(rk>.5&&op>.5){const x=G.x,q=zz*G.w/w,s=15*u*q/288;x.save();G.scr();x.translate(G.w/2+(cx+5*u-w/2)*q,G.h/2+(cy+19*u-H/2)*q);x.scale(s,s);x.translate(-138,-288);G.sp('f1',0,2*Math.sin(t*5));G.sp('f2',122,2*Math.sin(t*5+2));x.restore()}
  G.fill('#ffe2a8',.8*(1-F.ss(t,0,.3)));G.fill('#000',F.ss(t,4.75,5.3));if(t>5.25&&!PB)page()};
 // ---- az elkészült utolsó lap: a ceruza felteszi az utolsó pontot, és a fény végigfut minden rétegen ----
 let PA=null,PB=null,PL=null,WD=null,g0=null;const PW=720,PH=1010,MG=26,NW=300,NH=420;

@@ -4,18 +4,20 @@
 (function(W){
 'use strict';
 const MAXP=1024,BAY=[0,128,32,160,192,64,224,96,48,176,16,144,240,112,208,80],LIN=[0,24,12,36,150,176,162,188,72,96,84,108,214,238,226,250];
-const px=new Float32Array(MAXP),py=new Float32Array(MAXP),xs=new Float32Array(96),PL=new Uint32Array(32),TH=new Uint8Array(64);let np=0;
+const px=new Float32Array(MAXP),py=new Float32Array(MAXP),xs=new Float32Array(96),PL=new Uint32Array(32),TH=new Uint8Array(64),SL=new Uint32Array(1024);let np=0;
 const abgr=c=>(255<<24|(c&255)<<16|(c&0xff00)|(c>>16&255))>>>0;
 const HH=new Float32Array(1024);for(let i=0;i<1024;i++){const q=Math.sin(i*12.9898+78.233)*43758.5453;HH[i]=q-Math.floor(q)}
-const P={HH,w:0,h:0,u:1,cx:0,cy:0,T:null,M:null,G:null,o:null,cv:null,g:null,id:null,PL,
+const P={HH,fine:0/* 1: a következő kép sűrűségrajz helyett sima átmenettel */,w:0,h:0,u:1,cx:0,cy:0,T:null,M:null,G:null,o:null,cv:null,g:null,id:null,PL,
  // a: a kisebb oldal képpontszáma
  size(w,h,a){const s=a/Math.max(1,Math.min(w,h)),nw=Math.max(8,Math.round(w*s)),nh=Math.max(8,Math.round(h*s));P.u=a/180;if(nw===P.w&&nh===P.h)return;
   P.w=nw;P.h=nh;P.cx=nw/2;P.cy=nh/2;const n=nw*nh;P.T=new Uint8ClampedArray(n);P.M=new Uint8Array(n);P.G=new Int16Array(n);let q=7;for(let i=0;i<n;i++){q=(q*16807)%2147483647;P.G[i]=(q%121)-60}
   if(typeof document!=='undefined'){P.cv=P.cv||document.createElement('canvas');P.cv.width=nw;P.cv.height=nh;P.g=P.cv.getContext('2d');P.id=P.g.createImageData(nw,nh);P.o=new Uint32Array(P.id.data.buffer)}else P.o=new Uint32Array(n)},
  free(){P.w=P.h=0;P.T=P.M=P.G=P.o=P.id=null;if(P.cv){P.cv.width=P.cv.height=1}},
  // színsor (8 szín sötéttől világosig); line: vonalas (metszet) vagy pontos sűrűségrajz
- pal(b,A,line,B,k){for(let i=0;i<8;i++){let c=A[i];if(B&&k>0){const d=B[i],m=(s)=>{const u=c>>s&255,v=d>>s&255;return Math.round(u+(v-u)*k)<<s};c=m(16)|m(8)|m(0)}PL[b*8+i]=abgr(c)}for(let i=0;i<16;i++)TH[b*16+i]=(line?LIN:BAY)[i]},
- show(){const T=P.T,M=P.M,G=P.G,o=P.o,w=P.w,h=P.h;let i=0;for(let y=0;y<h;y++){const ty=(y&3)<<2;for(let x=0;x<w;x++,i++){const m=M[i];let v=T[i]*7+G[i]+TH[m<<4|ty|x&3];v=v<0?0:v>2047?2047:v;o[i]=PL[(m<<3)+(v>>8)]}}if(P.g)P.g.putImageData(P.id,0,0)},
+ pal(b,A,line,B,k){for(let i=0;i<8;i++){let c=A[i];if(B&&k>0){const d=B[i],m=(s)=>{const u=c>>s&255,v=d>>s&255;return Math.round(u+(v-u)*k)<<s};c=m(16)|m(8)|m(0)}PL[b*8+i]=abgr(c)}for(let i=0;i<16;i++)TH[b*16+i]=(line?LIN:BAY)[i];
+  // sima mód (P.fine): a szomszédos színek közti folyamatos átmenet
+  if(P.fine)for(let v=0;v<256;v++){const q=v*7/255,j=Math.min(6,q|0),f=q-j,p0=PL[b*8+j],p1=PL[b*8+j+1],r=(p0&255)+((p1&255)-(p0&255))*f,g=(p0>>8&255)+((p1>>8&255)-(p0>>8&255))*f,l=(p0>>16&255)+((p1>>16&255)-(p0>>16&255))*f;SL[b*256+v]=(255<<24|l<<16|g<<8|r)>>>0}},
+ show(){const T=P.T,M=P.M,G=P.G,o=P.o,w=P.w,h=P.h;let i=0;if(P.fine){for(const n=w*h;i<n;i++){let v=T[i]+(G[i]>>4);v=v<0?0:v>255?255:v;o[i]=SL[(M[i]<<8)+v]}P.fine=0;if(P.g)P.g.putImageData(P.id,0,0);return}for(let y=0;y<h;y++){const ty=(y&3)<<2;for(let x=0;x<w;x++,i++){const m=M[i];let v=T[i]*7+G[i]+TH[m<<4|ty|x&3];v=v<0?0:v>2047?2047:v;o[i]=PL[(m<<3)+(v>>8)]}}if(P.g)P.g.putImageData(P.id,0,0)},
  all(v,m){P.T.fill(v);P.M.fill(m|0)},
  // függőleges átmenet
  gr(y0,y1,a,b,m){const w=P.w,A=Math.max(0,Math.round(y0)),B=Math.min(P.h,Math.round(y1)),d=Math.max(1,y1-y0);for(let y=A;y<B;y++){const v=a+(b-a)*(y-y0)/d,i=y*w;P.T.fill(v,i,i+w);P.M.fill(m|0,i,i+w)}},
