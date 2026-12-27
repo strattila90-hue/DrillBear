@@ -68,7 +68,15 @@
 .wpft em{font:700 12.5px/1 var(--font-mono,monospace);font-style:normal}
 #v .wpc.ok{border-color:#79b85a!important}
 .wpc.ok .wppr{color:#a6f084;box-shadow:inset 0 0 0 1px #79b85a}
-#v .wpc.sel{border-color:var(--c)!important;box-shadow:inset 0 0 0 1px var(--c),0 0 11px color-mix(in srgb,var(--c) 50%,transparent)!important}
+/* v7.91 (tulajdonos): a kijelölt kártya messziről is látszik – arany keret, fénylő szegély, világosabb lap, arany fejléc; a modul színe belül dereng */
+#v .wpc.sel{border-color:var(--ws-sel)!important;box-shadow:inset 0 0 0 2px var(--ws-sel),inset 0 0 24px color-mix(in srgb,var(--c) 45%,transparent),0 0 0 1px #2a1604,0 0 16px 2px var(--ws-glow)!important;
+ background:linear-gradient(rgba(255,214,107,.10) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,214,107,.10) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--c) 30%,#5a4126),#2c2116 85%)!important}
+#v .wpc.sel .wpt{background:linear-gradient(#ffe59a,#e9a43a);color:#2a1604;text-shadow:none}
+#v .wpc.sel>img,#v .wpc.sel>canvas{filter:drop-shadow(0 4px 4px rgba(0,0,0,.55)) brightness(1.12)}
+#v .wpc:not(.sel)>img,#v .wpc:not(.sel)>canvas{filter:drop-shadow(0 4px 4px rgba(0,0,0,.55)) brightness(.88)}
+/* a nagy kártya a kijelölt alkatrészé: ugyanaz az arany keret köti össze vele */
+#v .wph:not(.wpma){border-color:var(--ws-sel)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,154,.13),0 0 12px var(--ws-glow-lo)}
+#v .wph:not(.wpma)>.wpt{background:linear-gradient(#ffe59a,#e9a43a);color:#2a1604}
 /* alacsony képernyő: 4 × 2 kisebb kártya, rövid név */
 @media (max-height:800px){.wpcs{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(72px,1fr);gap:5px}.wpg{gap:5px}
  #v .wph{padding:28px 8px 5px}.wpr{gap:4px}.wpa{min-height:90px}#v .wpr .bpbuy{min-height:44px}#v .wpx .du-btn--compact{min-height:28px;padding:1px 10px}.wpnx img{height:22px}}
