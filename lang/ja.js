@@ -2158,7 +2158,7 @@ W.I18N_PACK={
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"デポで荷下ろしと売却、貯蔵ヤード・コンベア・列車の拡張ができます。",
 "Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"工房でマシンを強化:エンジン、装甲、ヘッド、履帯、摩擦シールド。整備ではボタン一つで全部直せます。",
 "Turning":"旋回",
-"Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"地下では横の矢印でゆるやかなカーブを始めます。同じ矢印をもう一度押すと、3段階で急になります。地上では同じ操作で速度が上がります。「レーン」ボタンで平行なレーンに移れます。",
+"The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"この機械は中折れ式です。地下では横の矢印でゆるやかなカーブを始めます。同じ矢印をもう一度押すと、3段階で急になります。地上では同じ操作で速度が上がります。「レーン」ボタンで平行なレーンに移れます。",
 "Windows and Menu":"ウィンドウとメニュー",
 "Close any small window with the {i:close} in its top-right corner; bring them back with {i:eye}. The Menu holds the settings (language, sound, music) and lets you replay this guide. Happy drilling!":"小窓は右上の{i:close}で閉じ、{i:eye}で戻せます。メニューには設定(言語、音、音楽)とこのガイドがあります。楽しい掘削を!",
 "Basic hydraulic friction shield":"基本油圧摩擦シールド",

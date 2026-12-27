@@ -2158,7 +2158,7 @@ W.I18N_PACK={
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"在货场卸货并出售收获,扩建堆场、传送带和列车。",
 "Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"在车间升级机器:发动机、装甲、钻头、履带和摩擦护盾。在维护页一键修好全部。",
 "Turning":"转弯",
-"Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"在地下，侧向箭头会开始一个缓弯。再按同一箭头，弯会更急，共三档。在地面上，这样按会提高速度。“变道”按钮可让你换到平行的车道。",
+"The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"机器是铰接式的。在地下，侧向箭头会开始一个缓弯。再按同一箭头，弯会更急，共三档。在地面上，这样按会提高速度。“变道”按钮可让你换到平行的车道。",
 "Windows and Menu":"窗口与菜单",
 "Close any small window with the {i:close} in its top-right corner; bring them back with {i:eye}. The Menu holds the settings (language, sound, music) and lets you replay this guide. Happy drilling!":"点击小窗口右上角的 {i:close} 关闭,用 {i:eye} 恢复。菜单中有设置(语言、声音、音乐)和本指南。祝钻探愉快!",
 "Basic hydraulic friction shield":"基础液压摩擦护盾",

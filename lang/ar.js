@@ -2158,7 +2158,7 @@ W.I18N_PACK={
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"في المستودع تفرّغ غنيمتك وتبيعها وتوسّع ساحة التخزين والسير والقطار.",
 "Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"طوّر الآلة في الورشة: المحرك والدرع ورأس الحفر والجنازير ودرع الاحتكاك. وفي الصيانة تصلح كل شيء بزر واحد.",
 "Turning":"الانعطاف",
-"Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"تحت الأرض يبدأ السهم الجانبي انعطافًا خفيفًا. اضغط السهم نفسه مرة أخرى ليصبح الانعطاف أضيق، على ثلاث درجات. وعلى السطح يزيد ذلك السرعة. زر «مسار» ينقلك إلى مسار موازٍ.",
+"The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"الآلة مفصلية. تحت الأرض يبدأ السهم الجانبي انعطافًا خفيفًا. اضغط السهم نفسه مرة أخرى ليصبح الانعطاف أضيق، على ثلاث درجات. وعلى السطح يزيد ذلك السرعة. زر «مسار» ينقلك إلى مسار موازٍ.",
 "Windows and Menu":"النوافذ والقائمة",
 "Close any small window with the {i:close} in its top-right corner; bring them back with {i:eye}. The Menu holds the settings (language, sound, music) and lets you replay this guide. Happy drilling!":"أغلق أي نافذة صغيرة بـ {i:close} في الزاوية العليا اليمنى وأعدها بـ {i:eye}. في القائمة الإعدادات (اللغة، الصوت، الموسيقى) وهذا الدليل. حفرًا سعيدًا!",
 "Basic hydraulic friction shield":"درع احتكاك هيدروليكي أساسي",

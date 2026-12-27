@@ -2158,7 +2158,7 @@ W.I18N_PACK={
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"डिपो में माल उतारें, बेचें और यार्ड, कन्वेयर व ट्रेन बढ़ाएँ।",
 "Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"वर्कशॉप में मशीन अपग्रेड करें: इंजन, कवच, ड्रिल हेड, ट्रैक और घर्षण ढाल। सर्विस में एक बटन से सब ठीक करें।",
 "Turning":"मुड़ना",
-"Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"ज़मीन के नीचे बगल का तीर हल्का मोड़ शुरू करता है। वही तीर फिर से दबाने पर मोड़ और तंग होता है, तीन चरणों में। सतह पर इसी से गति बढ़ती है। लेन बटन से आप समानांतर लेन में जा सकते हैं।",
+"The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"मशीन जोड़दार है। ज़मीन के नीचे बगल का तीर हल्का मोड़ शुरू करता है। वही तीर फिर से दबाने पर मोड़ और तंग होता है, तीन चरणों में। सतह पर इसी से गति बढ़ती है। लेन बटन से आप समानांतर लेन में जा सकते हैं।",
 "Windows and Menu":"विंडो और मेनू",
 "Close any small window with the {i:close} in its top-right corner; bring them back with {i:eye}. The Menu holds the settings (language, sound, music) and lets you replay this guide. Happy drilling!":"छोटी विंडो ऊपर दाएँ {i:close} से बंद करें, {i:eye} से वापस लाएँ। मेनू में सेटिंग्स (भाषा, ध्वनि, संगीत) और यह मार्गदर्शिका है। शुभ ड्रिलिंग!",
 "Basic hydraulic friction shield":"मूल हाइड्रोलिक घर्षण ढाल",
