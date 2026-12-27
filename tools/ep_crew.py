@@ -108,20 +108,47 @@ def lina(mood,m3,shut=0,say=0):# ülő Lina, derékig használjuk; a válla kesk
     b=np.array(m3);yy,xx=np.mgrid[0:336,0:226];keep=(yy>=93)|((xx<104)&(yy>=84));skin=(b[...,0].astype(int)-b[...,2]>60)&(b[...,0]>150)&(yy<125);b[...,3]=np.where(keep&~skin,b[...,3],0)
     t=small(dress(Image.fromarray(b)),204,336);o=paste(Image.new('RGBA',m3.size,(0,0,0,0)),lina_head(mood,shut,say));return paste(o,t,12,0)
 JEAN=dict(b=(62,92,120),l=(92,126,152),d=(38,58,84));TAN=dict(b=(150,136,92),l=(182,168,120),d=(104,92,60));CRM=dict(b=(210,192,158),l=(236,222,192),d=(154,134,104));GRY=dict(b=(120,134,142),l=(160,174,178),d=(78,90,100));BOOT=dict(b=(92,56,34),l=(132,86,52),d=(54,30,20))
-def kid(head,who,pose,d=0):
+def kid_head(p,who,mood=0,shut=0,say=0):
+    """gyerekfej közvetlenül a gyerek képére: kerek arc, nagy szem, pisze orr; who 0 Max, 1 Lina; mood 0 vidám, 1 ámul"""
+    if who:
+        m=p.fill([(20,24),(11,23),(5,31),(4,42),(8,52),(15,59),(17,51),(16,42),(18,35),(25,32)],HR['m'],out=1.6);p.line([(12,28),(8,38),(11,50)],HR['l'],3,m,taper=.5);p.line([(16,29),(13,40),(15,52)],HR['d'],1.8,m,taper=.5)
+    e=p.fill([(24,38),(20,39),(19,45),(22,50),(27,49)],SK['b'],out=1.4);p.line([(23.6,42),(22,45),(24,47)],SK['d'],1.2,e)
+    f=p.fill([(26,27),(37,14),(54,12),(67,22),(70.4,35),(71,44),(66.6,53.6),(57,59.6),(46,60.6),(34,57),(26.4,47)],SK['b'],out=1.6)
+    p.fill([(26,44),(33,53),(46,57.6),(58,57),(66,52),(60,61),(44,63),(30,58)],SK['s'],f,a=170);p.fill([(46,20),(62,22),(66,34),(54,30)],SK['l'],f,a=120)
+    for x,y in((38,49.4),(67,48.4)):p.fill([(x-5,y),(x,y-3),(x+5,y),(x,y+3)],(240,128,104),f,a=110)
+    for x,y,w in((45,40.6,4.6),(62.6,39.8,3.9)):
+        if shut:p.line([(x-w,y+.6),(x,y+3.2),(x+w,y+.4)],INK,1.9,f,taper=.3)
+        else:
+            H=6.6 if mood else 5.9;e=p.fill([(x-w,y),(x-w*.6,y-H*.86),(x+w*.5,y-H*.9),(x+w,y-.6),(x+w*.6,y+H*.82),(x-w*.6,y+H*.82)],(252,248,240),out=.7);ix=x+.9;c=(70,112,74) if who else (104,66,38);p.fill([(ix-3,y+.4),(ix-1.8,y-4.4),(ix+1.8,y-4.4),(ix+3,y+.4),(ix+1.8,y+4.8),(ix-1.8,y+4.8)],c,e);p.fill([(ix-1.7,y+.4),(ix,y-3),(ix+1.7,y+.4),(ix,y+3.4)],(22,16,16),e);p.fill([(ix+.2,y-3.8),(ix+2.4,y-3.8),(ix+2.4,y-1.4),(ix+.2,y-1.4)],(255,255,255),e,smooth=False)
+            p.line([(x-w-.5,y-H*.42),(x-w*.4,y-H*.98),(x+w*.5,y-H),(x+w+.4,y-H*.4)],INK,1.7,taper=.3)
+        b=y-9.4-mood*1.6;p.line([(x-w*.9,b+1),(x,b-.8),(x+w*.9,b+.4)],HR['d'] if who else (44,34,30),1.9,f,taper=.4)
+    p.line([(55.6,46),(57.6,47.6),(55.4,48.8)],SK['d'],1.4,f)
+    if who:
+        for x,y in((49,47.6),(51.6,49.4),(61,48.8),(63.6,47)):p.line([(x,y),(x,y)],SK['d'],1.1,f)
+    if mood:p.fill([(52,51.6),(56,50.6),(60,51.4),(59.4,56),(55.4,57.4),(52.4,55.6)],(122,40,36),f,out=.7);p.line([(53.6,55.6),(58,55.4)],(226,112,100),1.6,f)
+    elif say:p.fill([(49,51.8),(56,52.6),(63,51),(60,56.4),(54,57.4)],(122,40,36),f,out=.7);p.line([(51,52.6),(61,52)],(252,246,236),1.5,f)
+    else:p.line([(48,51.4),(52,54.2),(57.4,54.6),(63.4,51)],(140,56,44),1.6,f,taper=.3);p.line([(47.4,50.4),(48.2,52)],SK['d'],1.1,f)
+    if who:# frufru, copf gumival
+        h=p.fill([(21,40),(19,26),(26,13),(40,5.6),(56,6),(68,14),(72,27),(70.6,33),(66,25),(60,29.4),(55,23.6),(47,30),(42,25.6),(34,32),(31,42),(27,48),(23,46)],HR['m'],out=1.6)
+        for P,c,w in(([(24,34),(26,20),(40,10),(56,9)],HR['l'],3.4),([(29,40),(30,28),(42,17),(58,14)],HR['d'],1.6),([(28,24),(38,13),(50,10)],HR['h'],1.6),([(44,26),(50,17),(60,14)],HR['l'],2),([(58,27),(61,20),(66,20)],HR['d'],1.4)):p.line(P,c,w,h,taper=.5)
+        p.line([(19,24),(20.6,29),(20,34)],(46,112,112),4);p.line([(19.4,25),(20.4,29)],(98,168,160),1.4)
+    else:# kócos, sötét haj
+        C=dict(b=(58,50,48),l=(92,82,78),d=(34,28,28));h=p.fill([(23,42),(18,30),(22,18),(20,11),(29,12),(35,4),(41,8),(50,2),(54,7),(63,5),(64,11),(71,16),(72,28),(69,31),(65,24),(59,27),(54,21),(46,27),(41,22),(34,29),(30,38),(28,43)],C['b'],out=1.6)
+        for P,c,w in(([(23,30),(27,18),(38,11),(52,9)],C['l'],3),([(29,34),(32,24),(42,17),(56,16)],C['d'],1.6),([(56,12),(64,15),(68,24)],C['l'],2),([(40,22),(46,17)],C['d'],1.4)):p.line(P,c,w,h,taper=.5)
+def kid(who,pose,d=0,mood=0,shut=0,say=0):
     """gyerek, talpa (50,134); who 0 Max, 1 Lina; pose 0 ásóval, 1 jegyzetfüzettel, 2 evezővel áll"""
     p=Pic(110,140);T,S=(JEAN,TAN) if not who else (GRY,CRM)
     for x in(40,56):
         l=p.fill([(x-6,92),(x+7,92),(x+6.4,112),(x-5.4,112)],T['b'],out=1.6);p.line([(x-2,94),(x-2.4,110)],T['l'],2.4,l);p.fill([(x-4,112),(x+5,112),(x+4.4,123),(x-3.4,123)],SK['b'],out=1.6);p.fill([(x-5,122),(x+5,122),(x+11,128),(x+11,133),(x-5,133)],BOOT['b'],out=1.6);p.line([(x+1,126),(x+8,129)],BOOT['l'],1.8)
-    b=p.fill([(34,60),(64,60),(67,78),(65,96),(34,96),(32,78)],S['b'],out=1.8);p.fill([(37,72),(61,72),(64,97),(35,97)],T['b'],b);p.line([(38,60),(40,74)],T['b'],4,b);p.line([(60,60),(58,74)],T['b'],4,b);p.line([(39,74),(60,74)],T['l'],1.8,b);p.fill([(44,79),(55,79),(54,88),(45,88)],T['d'],b);p.fill([(45,80.4),(54,80.4),(53,86.6),(46,86.6)],T['b'],b)
-    def arm(P,Q):p.line(P,INK,10.5);p.line(P,S['b'],7);p.line([(x-1,y-1) for x,y in P],S['l'],2);p.line(Q,INK,8);p.line(Q,SK['b'],5);p.line([(x+.4,y+1.6) for x,y in Q],SK['s'],1.4)
+    b=p.fill([(37,61),(60,61),(64,78),(64,96),(35,96),(34,78)],S['b'],out=1.8);p.fill([(37,72),(61,72),(64,97),(35,97)],T['b'],b);p.line([(38,60),(40,74)],T['b'],4,b);p.line([(60,60),(58,74)],T['b'],4,b);p.line([(39,74),(60,74)],T['l'],1.8,b);p.fill([(44,79),(55,79),(54,88),(45,88)],T['d'],b);p.fill([(45,80.4),(54,80.4),(53,86.6),(46,86.6)],T['b'],b)
+    def arm(P,Q):p.line(P,INK,9.6);p.line(P,S['b'],6.4);p.line([(x-1,y-1) for x,y in P],S['l'],2);p.line(Q,INK,7);p.line(Q,SK['b'],4.2);p.line([(x+.4,y+1.6) for x,y in Q],SK['s'],1.4)
     def fist(x,y,a):# markoló kézfej: kézhát, négy ujj a nyélen, hüvelykujj; a: a nyél iránya
         c,q=np.cos(a),np.sin(a);R=lambda u,v:(x+u*c-v*q,y+u*q+v*c);H=[R(-5,-4),R(5,-4),R(5.4,2.6),R(0,4.4),R(-5.4,2.6)];p.fill(H,SK['b'],out=1.2)
         for k in(-2.6,0,2.6):p.line([R(k,-3.4),R(k,1.6)],SK['d'],.9)
         p.line([R(-4.4,2.4),R(1.6,3)],SK['l'],1.6)
     if pose==0:# ásó; d: ennyivel emeli
         dy=-d;L=lambda *P:[(x,y+dy) for x,y in P];p.line(L((84,50),(74,118)),INK,5.6);p.line(L((84,50),(74,118)),(146,98,54),3);p.line(L((78,48),(91,50)),INK,6.4);p.line(L((78,48),(91,50)),(146,98,54),3.4);p.fill(L((67,111),(81,113),(80,127),(72,137),(65,125)),(136,142,146),out=1.6);p.line(L((71,115),(70,127)),(204,208,206),2);p.line(L((77,115),(76,126)),(92,98,104),1.6)
-        if d>8:p.fill(L((64,110),(70,103),(79,105),(83,113),(74,115)),(92,58,34),out=1.4);p.line(L((69,107),(76,107)),(134,90,54),2)
+        if d>8:p.fill(L((64,110),(70,103),(79,105),(83,113),(74,115)),(224,178,102),out=1.4);p.line(L((69,107),(76,107)),(250,226,164),2)
         A,Bb=(82,64+dy),(77,95+dy);arm([(62,64),(68,74+dy*.4)],[(68,74+dy*.4),A]);fist(*A,1.72);arm([(37,64),(40,80+dy*.3)],[(40,80+dy*.3),(56,91+dy*.6),Bb]);fist(*Bb,1.72)
     elif pose==1:# jegyzetfüzet: a bal kéz alulról tartja, a jobb ír
         arm([(37,64),(38,80)],[(38,80),(50,86)]);p.fill([(54,68),(78,72),(74,92),(51,88)],(116,58,40),out=1.6,smooth=False);p.fill([(56,66),(77,69.6),(73.6,88),(53,84.6)],(240,230,204),smooth=False)
@@ -131,7 +158,7 @@ def kid(head,who,pose,d=0):
     else:# csáklya; d: ennyit dől
         X=lambda y:78+d*(80-y)/50-(y-80)*.15;p.line([(X(26),26),(X(137),137)],INK,5.6);p.line([(X(26),26),(X(137),137)],(146,98,54),3);p.line([(X(28)-.8,28),(X(135)-.8,135)],(186,134,82),1);w=1.72-d*.02
         arm([(62,64),(70,71)],[(70,71),(X(60),60)]);fist(X(60),60,w);arm([(37,64),(43,80)],[(43,80),(58,88),(X(90),90)]);fist(X(90),90,w)
-    im=p.out(1);hd=head.crop((40,0,160,112));h=small(hd,66,62);t=Image.new('RGBA',im.size,(0,0,0,0));t.paste(h,(7 if who else 2,8));n=Pic(110,140);n.line([(50,56),(50,64)],SK['s'],11);return paste(paste(n.out(1),im),t)
+    p.line([(48,54),(48,63)],SK['s'],9);kid_head(p,who,mood,shut,say);return p.out(1)
 STL=dict(k=(20,17,17),d=(34,30,30),b=(54,49,47),l=(84,76,70),h=(128,116,102));COP=dict(d=(78,36,20),b=(150,78,40),l=(204,122,64),h=(246,186,112));BRS=dict(d=(92,64,26),b=(164,120,50),l=(220,178,86),h=(255,232,150))
 def bolt(p,x,y,r,C):p.line([(x,y),(x,y)],STL['k'],r*2+3);p.line([(x,y),(x,y)],C['b'],r*2);p.line([(x-r*.3,y-r*.3),(x-r*.3,y-r*.3)],C['h'],r*.8)
 def ring(p,x,y,R,w,C,n=0):
@@ -229,13 +256,12 @@ def sheet():
     for i in range(3):o['l%d'%i]=rim(lina(i,m3)).crop(C)
     M=lambda shut=0,say=0:max_face(m3,shut,say).crop(C);L=lambda shut=0,say=0:rim(lina(0,m3,shut,say)).crop(C)
     o['maxb'],o['maxs'],o['lb'],o['ls']=diff(o['max'],M(1)),diff(o['max'],M(0,1)),diff(o['l0'],L(1)),diff(o['l0'],L(0,1))
-    def hd(shut=0,say=0):a=np.array(max_face(m3,shut,say));yy,xx=np.mgrid[0:336,0:226];a[(yy>93)|((yy>80)&(xx<100))]=0;return Image.fromarray(a)
-    H=[lina_head(i) for i in range(3)];mh=hd()
-    for i,d in enumerate((0,7,14)):o['kx%d'%i]=kid(mh,0,0,d)
-    for i,d in enumerate((-9,0,9)):o['kp%d'%i]=kid(mh,0,2,d)
-    for i,d in enumerate((0,5)):o['kl%d'%i]=kid(H[0],1,1,d)
-    o['kla']=kid(H[2],1,1)
-    o['kxb'],o['kxs'],o['klb'],o['kls']=diff(o['kx0'],kid(hd(1),0,0),1),diff(o['kx0'],kid(hd(0,1),0,0),1),diff(o['kl0'],kid(lina_head(0,1),1,1),1),diff(o['kl0'],kid(lina_head(0,0,1),1,1),1)
+    H=[lina_head(0)]
+    for i,d in enumerate((0,7,14)):o['kx%d'%i]=kid(0,0,d)
+    for i,d in enumerate((-9,0,9)):o['kp%d'%i]=kid(0,2,d)
+    for i,d in enumerate((0,5)):o['kl%d'%i]=kid(1,1,d)
+    o['kla'],o['kpa']=kid(1,1,0,1),kid(0,2,0,1)
+    o['kxb'],o['kxs'],o['klb'],o['kls']=diff(o['kx0'],kid(0,0,0,0,1),1),diff(o['kx0'],kid(0,0,0,0,0,1),1),diff(o['kl0'],kid(1,1,0,0,1),1),diff(o['kl0'],kid(1,1,0,0,0,1),1)
     o['lst']=stand(H[0],fb);o['lstb']=diff(o['lst'],stand(lina_head(0,1),fb),1)
     o['cab'],o['con'],o['seat'],o['cry'],o['claw'],o['wr'],o['bkc'],o['raft'],o['fig']=cabin(),console(),seat(),crystal(),claw(),wrench(),book(),raft(),figure();return o
 if __name__=='__main__':

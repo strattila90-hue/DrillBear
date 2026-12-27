@@ -28,22 +28,22 @@ Ellenőrizve: a leghosszabb felirat 59 karakter (kínai, japán: 26 alatt). Mind
 | japán | 出発 | 装甲閉鎖。準備完了。 | しばらくは、これが最後の日の出だ。 | 無線が途絶えた。ここからは二人きり。 |
 | hindi | प्रस्थान | कवच बंद है। हम तैयार हैं। | कुछ समय के लिए यह आख़िरी सूर्योदय है। | रेडियो शांत हो गया। अब बस हम दोनों हैं। |
 
-## 2. A kerti gödör – 400 m, a mészkő teteje, 12 mp
+## 2. A homokozó – 400 m, a mészkő teteje, 12 mp
 
 | nyelv | cím | MAX (2a) | LINA (2b) | MAX (2c) |
 |---|---|---|---|---|
-| magyar | A kerti gödör | Gyerekként egy kerti gödörben kezdtük. | Ehhez nem ásó kell. Hanem egy gép. | Akkor majd építek egyet. |
-| angol | The Garden Pit | We started as kids, in a hole in the garden. | This doesn't need a shovel. It needs a machine. | Then I'll build one. |
-| német | Das Loch im Garten | Als Kinder fingen wir mit einem Loch im Garten an. | Dafür braucht es keinen Spaten, sondern eine Maschine. | Dann baue ich eben eine. |
-| spanyol | El hoyo del jardín | De niños empezamos con un hoyo en el jardín. | Para esto no hace falta una pala, sino una máquina. | Entonces construiré una. |
-| szlovák | Jama v záhrade | Ako deti sme začínali jamou v záhrade. | Na toto netreba rýľ. Treba stroj. | Tak ho postavím. |
-| cseh | Jáma na zahradě | Jako děti jsme začínali jámou na zahradě. | Na tohle nestačí rýč. Chce to stroj. | Tak ho postavím. |
-| ukrán | Яма в саду | У дитинстві ми почали з ями в саду. | Тут потрібна не лопата, а машина. | Тоді я її збудую. |
-| orosz | Яма в саду | В детстве мы начинали с ямы в саду. | Тут нужна не лопата, а машина. | Тогда я её построю. |
-| arab | حفرة الحديقة | بدأنا ونحن صغار بحفرة في الحديقة. | هذا لا يحتاج إلى مجرفة، بل إلى آلة. | إذن سأبني واحدة. |
-| kínai | 花园里的坑 | 小时候，我们从花园里的一个坑开始。 | 这需要的不是铲子，而是一台机器。 | 那我就造一台。 |
-| japán | 庭の穴 | 子どもの頃、庭の穴から始まった。 | 必要なのはシャベルじゃない。機械よ。 | じゃあ、僕が作るよ。 |
-| hindi | बगीचे का गड्ढा | बचपन में हमने बगीचे के एक गड्ढे से शुरुआत की। | इसके लिए फावड़ा नहीं, मशीन चाहिए। | तो मैं एक बनाऊँगा। |
+| magyar | A homokozó | Gyerekként a homokozóban kezdtük. | Ehhez nem lapát kell. Hanem egy gép. | Akkor majd építek egyet. |
+| angol | The Sandbox | We started as kids, in a sandbox. | This doesn't need a shovel. It needs a machine. | Then I'll build one. |
+| német | Der Sandkasten | Als Kinder fingen wir im Sandkasten an. | Dafür braucht es keine Schaufel, sondern eine Maschine. | Dann baue ich eben eine. |
+| spanyol | El arenero | De niños empezamos en un arenero. | Para esto no hace falta una pala, sino una máquina. | Entonces construiré una. |
+| szlovák | Pieskovisko | Ako deti sme začínali na pieskovisku. | Na toto netreba lopatku. Treba stroj. | Tak ho postavím. |
+| cseh | Pískoviště | Jako děti jsme začínali na pískovišti. | Na tohle nestačí lopatka. Chce to stroj. | Tak ho postavím. |
+| ukrán | Пісочниця | У дитинстві ми почали з пісочниці. | Тут потрібна не лопата, а машина. | Тоді я її збудую. |
+| orosz | Песочница | В детстве мы начинали с песочницы. | Тут нужна не лопата, а машина. | Тогда я её построю. |
+| arab | صندوق الرمل | بدأنا ونحن صغار في صندوق الرمل. | هذا لا يحتاج إلى مجرفة، بل إلى آلة. | إذن سأبني واحدة. |
+| kínai | 沙坑 | 小时候，我们从沙坑里开始。 | 这需要的不是铲子，而是一台机器。 | 那我就造一台。 |
+| japán | 砂場 | 子どもの頃、砂場から始まった。 | 必要なのはシャベルじゃない。機械よ。 | じゃあ、僕が作るよ。 |
+| hindi | रेत का मैदान | बचपन में हमने रेत के मैदान से शुरुआत की। | इसके लिए फावड़ा नहीं, मशीन चाहिए। | तो मैं एक बनाऊँगा। |
 
 ## 3. Az árnyék – 35 km, a kéreg alja, 13 mp
 

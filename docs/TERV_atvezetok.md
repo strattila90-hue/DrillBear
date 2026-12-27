@@ -18,7 +18,7 @@
 | # | Mikor | Mp | Kép | Forgatókönyv |
 |---|---|---|---|---|
 | 1 | az első fúrásindításkor | 12 | fülke, napfelkelte az ablakban; a gép bezárul; elhalkul a rádió | 3. |
-| 2 | 400 m, a mészkő teteje | 12 | emlék: két gyerek a gödörben, ásó, Verne-könyv; egy pillanatra kitágul a barlang | 1. |
+| 2 | 400 m, a mészkő teteje | 12 | emlék: két gyerek a napos kerti homokozóban, lapát, jegyzetfüzet (tulajdonosi kérés: gyerekarcok, barátságos helyszín); egy pillanatra kitágul a barlang | 1. |
 | 3 | 35 km, a kéreg alja | 13 | emlék: hangár, árnyékban álló alak; a képernyőn a Föld és egy lüktető gyűrű | 2. |
 | 4 | 1200 km | 16 | magmazseb, a gép a csuklónál meghajlik; belül izzó ötvözet, a piros lámpák zöldre váltanak | 4. |
 | 5 | 4850 km | 16 | körök a bögre vizén, a szonáron mozgó fal, végül a szem | 5. |
