@@ -1,6 +1,13 @@
 # Terv: lopakodás Gro'Mor mellett, 5150 km-en (v7.87)
 
-Állapot: **jóváhagyásra vár, kód még nincs.** A tulajdonos az A változatot választotta (fénykúp, fedezék, zaj, elterelés). A találkozás menetében a `TERV_talalkozas.md` 2–5. pontját váltja le; a jutalom (6. pont) és a szabályok (7. pont) maradnak, ahol itt nincs más. Látványkép: `terv_lopakodas.jpg`.
+> **Új irány (tulajdonosi ötlet), ez az irányadó:** nincs külön üreg, a gép **fúrás közben** lopakodik. A kép lézerszkennerre vált, azon mozog Gro'Mor, őt kell kerülgetni. Kevés rajz kell: a fej a meglévő pontrajz (`GROMOR.HEAD`), a test pontfelhő.
+> - A szkenner forgó sugara 1,5 s-onként frissíti a pontokat, közben ő tovább mozog.
+> - Irányítás a mostani műszerfallal: BALRA / JOBBRA, valamint TELJES / CSENDES / ÁLLJ. Hallótávolság 185 / 60 / 0 m; ha hallja a gépet, a hang felé fordul. Álló gépet kikerül, így a magára hagyott gép biztonságban van.
+> - Szonda koppintásra (3 db): kb. 4,4 s-ig elcsalja. A testéhez érve omlás, vissza az utolsó biztos pontra (250 m-enként).
+> - Az út 750 m. Próbaszámítás (60 menet): végig teljes erővel 0 átjutás; végig csendesen, kerülés nélkül átlag 2,5 omlás, 87 s; ügyesen kerülgetve 0 omlás, 83 s.
+> - A lenti 2–4. és 6. pont (üreg, fénykúp, sziklák, 9 pálya, kar) ezzel elavult; az 5. pont szabályai és a promóvideó átdolgozása maradnak. A részletes fájllista a próbaváltozat jóváhagyása után készül.
+
+Állapot: **a szkenneres próbaváltozat kipróbálásra vár, játékkód még nincs.** A tulajdonos az A változatot választotta (fénykúp, fedezék, zaj, elterelés). A találkozás menetében a `TERV_talalkozas.md` 2–5. pontját váltja le; a jutalom (6. pont) és a szabályok (7. pont) maradnak, ahol itt nincs más. Látványkép: `terv_lopakodas.jpg`.
 
 ## 1. Mi volt a baj
 A „Csendes fúrás” egyetlen megnyomása után 17 s várakozás a legjobb játék. Nincs döntés, nincs ügyesség.
