@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"Schwerelos. Das ist der Mittelpunkt der Erde.",
 "From here, every direction is up.":"Von hier führt jede Richtung nach oben.",
 "Scenes":"Szenen",
-"Cutscenes":"Zwischensequenzen"
+"Cutscenes":"Zwischensequenzen",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor beobachtet dich. Halte an oder bohre leise!",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor hat dich durchgelassen.",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor hat sich geregt, der Tunnel ist eingestürzt. Diesmal leiser!",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} Ein Kristall aus dem Kern: Hitze bremst und verschleißt den Bohrkopf weniger.",
+"Alertness":"Wachsamkeit",
+"Passage":"Durchgang",
+"Quiet drilling":"Leise bohren",
+"Watching":"Beobachtet",
+"Moving":"Bewegt sich",
+"{i:crystal} A gift from the deep":"{i:crystal} Ein Geschenk aus der Tiefe",
+"Gro'Mor's crystal":"Gro'Mors Kristall",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"Der Kernkristall leitet Hitze ab: Sie bremst und verschleißt den Bohrkopf um ein Viertel weniger."
 };
 })(typeof window!=='undefined'?window:globalThis);

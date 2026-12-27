@@ -1897,5 +1897,17 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Nulla gravitáció. Ez a Föld közepe.":"Zero gravity. This is the center of the Earth.",
 "Innen minden irány felfelé vezet.":"From here, every direction is up.",
 "Jelenetek":"Scenes",
-"Átvezetők":"Cutscenes"
+"Átvezetők":"Cutscenes",
+"{i:warn} Gro'Mor figyel. Állj meg, vagy fúrj csendesen!":"{i:warn} Gro'Mor is watching. Stop, or drill quietly!",
+"{i:check} Gro'Mor továbbengedett.":"{i:check} Gro'Mor let you pass.",
+"{i:rock} Gro'Mor megmozdult, beomlott a járat. Most csendesebben!":"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!",
+"{i:crystal} Kristály a magból: a hő kevésbé lassítja és koptatja a fúrófejet.":"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.",
+"Éberség":"Alertness",
+"Átjutás":"Passage",
+"Csendes fúrás":"Quiet drilling",
+"Figyel":"Watching",
+"Mozdul":"Moving",
+"{i:crystal} Ajándék a mélyből":"{i:crystal} A gift from the deep",
+"Gro'Mor kristálya":"Gro'Mor's crystal",
+"A mag kristálya elvezeti a hőt: a forróság negyedével kevésbé lassítja és koptatja a fúrófejet.":"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less."
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

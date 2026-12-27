@@ -94,9 +94,9 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   else if(k==='burst'){const dmg=g.lastBurst||5;if(!(S.sbx===1))S.hp=Math.max(5,Math.min(S.hp,S.hp-dmg));S.st='idle';S.mode='';msg(TX.rbB+' (−'+Math.round(dmg)+'%)');if(W.scr)scr(.6,140,40,.9,1)}
   else if(k==='cv30')msg(TX.cv30,1);else if(k==='cv75')msg(TX.cv75);else if(k==='pdcHot')msg(TX.pdcHot)}catch(e){}emit('gm.'+k,g)},
  // ---- szorzók a step()-hez ----
- spd(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*th.spd/GM.drag(g,g.wi)*pf)}catch(e){return 1}},
+ spd(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*(W.GMO?GMOC.heatSpd(th.spd,GMO.k()):th.spd)/* v7.86: Gro'Mor kristálya */ /GM.drag(g,g.wi)*pf)}catch(e){return 1}},
  trv(){try{if(!(S.depth>2))return 1;const g=GM.ens();return Math.max(.25,1/GM.drag(g,g.wi)*(W.DRV?DRV.pf():1))}catch(e){return 1}},
- wearMul(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*GM.thermal(g.ct,t).wear*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
+ wearMul(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*(W.GMO?GMOC.heatWear(GM.thermal(g.ct,t).wear,GMO.k()):GM.thermal(g.ct,t).wear)*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
  // ---- a kért nevű állapot-nézetek ----
  geoState(){const g=GM.ens(),d=Math.max(0,num(S.depth,0));return{depthM:d,lithostaticMPa:GM.pressMPa(d),rockTempC:GM.tempC(d),gasPPM:num(g.gp,0),waterInflowLpm:num(g.wi,0),rockBurstRisk:g.rb,rockBurstCooldownS:g.rbc,convergencePct:g.cv}},
  wearState(){const g=GM.ens();return{bitWearPct:cl(num(S.hw,0),0,100),cutterTempC:g.ct,fatiguePct:g.fa,hullIntegrityPct:cl(num(S.hp,100),0,100),boreDragFactor:GM.drag(g,g.wi)}},

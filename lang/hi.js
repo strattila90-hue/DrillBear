@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"शून्य गुरुत्व। यही पृथ्वी का केंद्र है।",
 "From here, every direction is up.":"यहाँ से हर दिशा ऊपर की ओर है।",
 "Scenes":"दृश्य",
-"Cutscenes":"कहानी के दृश्य"
+"Cutscenes":"कहानी के दृश्य",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor देख रहा है। रुको, या धीरे से खोदो!",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor ने तुम्हें जाने दिया।",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor हिला और सुरंग ढह गई। इस बार और शांति से!",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} कोर का क्रिस्टल: गर्मी ड्रिल हेड को कम धीमा करती और कम घिसती है।",
+"Alertness":"सतर्कता",
+"Passage":"पार होना",
+"Quiet drilling":"शांत ड्रिलिंग",
+"Watching":"देख रहा है",
+"Moving":"हिल रहा है",
+"{i:crystal} A gift from the deep":"{i:crystal} गहराई से उपहार",
+"Gro'Mor's crystal":"Gro'Mor का क्रिस्टल",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"कोर का क्रिस्टल गर्मी दूर ले जाता है: गर्मी ड्रिल हेड को एक चौथाई कम धीमा करती और घिसती है।"
 };
 })(typeof window!=='undefined'?window:globalThis);

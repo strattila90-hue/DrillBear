@@ -50,6 +50,6 @@ const R={list:REL,RC,
  html(){try{const n=R.count(),next=MS.find(m=>m[0]>n);
   let h=`<h3>{i:hall} Dicsőségfal – filmes relikviák</h3><div class="card relHd"><b>${n} / ${REL.length}</b> relikvia a falon${next?` · következő jutalom ${next[0]}-nál: <b>${ft(next[1])}</b>`:' · <b>a fal teljes!</b>'}<div class="bar"><i style="width:${n/REL.length*100}%"></i></div><div class="mu">Fúrás közben ritkán kerülnek elő a földből kitalált filmek rekvizitumai. Mindegyik egyedi: egyszer lehet megtalálni.</div></div><div class="relWall">`;
   for(const r of REL){const f=R.has(r.id);h+=f?`<button class="du-tile relFr" onclick="REL.open('${r.id}')"><img src="${R.img(r.id)}" alt=""><b>${r.n}</b><small>${r.film.split(' (')[0]}</small></button>`:`<div class="relFr lk"><div class="relQ">?</div><b>Ismeretlen relikvia</b><small>${fd(r.z[0])} – ${fd(r.z[1])} között keresd</small></div>`}
-  return h+'</div>'}catch(e){return''}}};
+  if(W.GMOU)h+=GMOU.tile();return h+'</div>'}catch(e){return''}}};
 W.REL=R;
 })(typeof window!=='undefined'?window:globalThis);

@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"Nulová gravitácia. Toto je stred Zeme.",
 "From here, every direction is up.":"Odtiaľto vedie každý smer nahor.",
 "Scenes":"Scény",
-"Cutscenes":"Príbehové scény"
+"Cutscenes":"Príbehové scény",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor ťa sleduje. Zastav alebo vŕtaj potichu!",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor ťa pustil ďalej.",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor sa pohol a tunel sa zrútil. Teraz tichšie!",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} Kryštál z jadra: teplo menej spomaľuje a opotrebúva vrtnú hlavu.",
+"Alertness":"Ostražitosť",
+"Passage":"Prechod",
+"Quiet drilling":"Tiché vŕtanie",
+"Watching":"Sleduje",
+"Moving":"Hýbe sa",
+"{i:crystal} A gift from the deep":"{i:crystal} Dar z hlbín",
+"Gro'Mor's crystal":"Gro'Morov kryštál",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"Kryštál z jadra odvádza teplo: horúčava spomaľuje a opotrebúva vrtnú hlavu o štvrtinu menej."
 };
 })(typeof window!=='undefined'?window:globalThis);

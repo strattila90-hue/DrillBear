@@ -20,7 +20,7 @@ const EPI={on:false,run:false,off:false,el:null,cv:null,e:null,i:-1,q:-1,t:0,ts:
  // képkockánként: esedékes-e valami
  frame(dt){if(EPI.on||EPI.off||typeof S==='undefined'||!S||S.sbx===1||!W.FSTG||W.FAR&&FAR.side())return;const q=EPI.st(),i=C.due(L,q.m,S.max,S.depth,D.NEAR);if(i<0||L[i].st&&S.st!==L[i].st){EPI.w=0;return}
   if(!EPI.enabled()){q.m=C.pass(L,q.m,i);return}
-  EPI.pre(i);if(!EPI.rdy||!EPI.calm()){EPI.w=0;return}if((EPI.w+=dt)<D.CALM_S)return;EPI.w=0;EPI.start(i,null,true)},
+  EPI.pre(i);if(L[i].id==='meet'&&W.GMO&&GMO.hold()){EPI.w=0;return}/* v7.86: előbb a találkozás (js/gromor.js) */if(!EPI.rdy||!EPI.calm()){EPI.w=0;return}if((EPI.w+=dt)<D.CALM_S)return;EPI.w=0;EPI.start(i,null,true)},
  // a Föld közepe (js/farside.js): igaz, ha a jelenet elindult, és utána hívja a cb-t
  core(cb){if(S.sbx===1||EPI.off)return false;const q=EPI.st(),i=L.findIndex(e=>e.at===null);if(i<0||q.m&(1<<i))return false;if(!EPI.enabled()){q.m=C.pass(L,q.m,i);return false}return EPI.start(i,cb,true)},
  // újranézés a Tudás fülről

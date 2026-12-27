@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"零重力。这里就是地球的中心。",
 "From here, every direction is up.":"从这里开始，每个方向都是向上。",
 "Scenes":"场景",
-"Cutscenes":"剧情动画"
+"Cutscenes":"剧情动画",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor 正在注视。停下，或者安静钻进！",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor 放你通过了。",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor 动了一下，隧道塌了。这次再安静些！",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} 来自地核的水晶：高温对钻头的减速和磨损变小。",
+"Alertness":"警觉",
+"Passage":"通过",
+"Quiet drilling":"安静钻进",
+"Watching":"注视中",
+"Moving":"移动中",
+"{i:crystal} A gift from the deep":"{i:crystal} 来自深处的礼物",
+"Gro'Mor's crystal":"Gro'Mor 的水晶",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"地核水晶能导走热量：高温对钻头的减速和磨损减少四分之一。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"انعدام الجاذبية. هذا مركز الأرض.",
 "From here, every direction is up.":"من هنا كل الاتجاهات تقود إلى الأعلى.",
 "Scenes":"المشاهد",
-"Cutscenes":"مشاهد القصة"
+"Cutscenes":"مشاهد القصة",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor يراقب. توقف أو احفر بهدوء!",
+"{i:check} Gro'Mor let you pass.":"{i:check} سمح لك Gro'Mor بالمرور.",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} تحرك Gro'Mor فانهار النفق. بهدوء أكبر هذه المرة!",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} بلورة من اللب: الحرارة تبطئ رأس الحفر وتبليه بدرجة أقل.",
+"Alertness":"اليقظة",
+"Passage":"العبور",
+"Quiet drilling":"حفر هادئ",
+"Watching":"يراقب",
+"Moving":"يتحرك",
+"{i:crystal} A gift from the deep":"{i:crystal} هدية من الأعماق",
+"Gro'Mor's crystal":"بلورة Gro'Mor",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"بلورة اللب تصرف الحرارة: الحر يبطئ رأس الحفر ويبليه بمقدار أقل بالربع."
 };
 })(typeof window!=='undefined'?window:globalThis);

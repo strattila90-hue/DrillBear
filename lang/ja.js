@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"無重力。ここが地球の中心よ。",
 "From here, every direction is up.":"ここからは、どの方向も上だ。",
 "Scenes":"シーン",
-"Cutscenes":"ストーリーシーン"
+"Cutscenes":"ストーリーシーン",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor が見ている。止まるか、静かに掘れ！",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor が通してくれた。",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor が身じろぎし、トンネルが崩れた。次はもっと静かに！",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} 核の結晶：熱によるドリルヘッドの減速と摩耗が減る。",
+"Alertness":"警戒度",
+"Passage":"通過",
+"Quiet drilling":"静かに掘る",
+"Watching":"見ている",
+"Moving":"動いている",
+"{i:crystal} A gift from the deep":"{i:crystal} 深淵からの贈り物",
+"Gro'Mor's crystal":"Gro'Mor の結晶",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"核の結晶が熱を逃がし、高温によるドリルヘッドの減速と摩耗が4分の1減る。"
 };
 })(typeof window!=='undefined'?window:globalThis);

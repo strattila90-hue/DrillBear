@@ -1,6 +1,6 @@
 # Terv: találkozás Gro'Morral játék közben, 5150 km-en (v7.86)
 
-Állapot: **számok és képletek, jóváhagyásra várnak; kód még nincs.** Kiindulás: `TERV_gromor.md` 6/b és `TERV_atvezetok.md` 6. pont. Ahol eltér tőlük, ez az irányadó.
+Állapot: **jóváhagyva; a v7.86 elkészült, tulajdonosi jóváhagyásra vár.** Kiindulás: `TERV_gromor.md` 6/b és `TERV_atvezetok.md` 6. pont. Ahol eltér tőlük, ez az irányadó.
 
 ## 1. Mit mértünk a mostani játékban
 | Mért adat | 9. szintű gép | 10. szintű gép |
@@ -19,7 +19,7 @@ Három régi szám emiatt nem maradhat:
 
 ## 2. Menete
 1. **5148 km:** lassú szívdobbanás, a repedések vele izzanak; 5150 km-ig erősödik.
-2. **5150 km:** a gép magától megáll, a sötétben kinyílik az óriásszem. Megjelenik a „figyelem” jelző és a **Csendes fúrás** gomb.
+2. **5150 km:** a gép magától megáll, a sötétben kinyílik az óriásszem. Megjelenik a „éberség” jelző és a **Csendes fúrás** gomb.
 3. **Körök, 10 mp:** 6 mp-ig figyel (az első 1 mp türelmi idő), 4 mp-ig csukott szemmel mozdul.
 4. **Átjutás:** a test elhúzódik; jön a 6. és a 7. jelenet, a kristály, majd a fúrás ott folytatódik, ahol abbamaradt.
 

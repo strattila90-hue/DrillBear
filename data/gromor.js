@@ -46,5 +46,21 @@ W.GROMOR={
   '000000000000070000000000000'],HEYE:[8,14,18.6,14],HNECK:[14,15],
  // a nagy rajz a barlang képén (782 × 1390): a fej és a nyak helye, léptéke; csukló: az állkapocs forgáspontja; a szemek és a torok a fej képpontjaiban
  K:.5397,HX:212.6,HY:166.2,NX:286,NY:113.3,NK:.8995,HINGE:[285,352],EYES:[182,284,386,284],THROAT:[285,478],LAKE:770,JAW0:.14};
+// ---- találkozás fúrás közben (v7.86): szabályok core/game/gromor.js, működés js/gromor.js, terv docs/TERV_talalkozas.md. SI ----
+W.GROMOR.MEET=Object.freeze({
+ AT_M:5150e3,NEAR_M:2000,       // a találkozás mélysége; ennyivel előtte kezdődik a szívdobbanás
+ WATCH_S:6,GRACE_S:1,MOVE_S:4,  // egy kör: figyel (az eleje türelmi idő), aztán csukott szemmel mozdul
+ LID_S:.45,                     // a szemhéj nyílása és csukódása
+ N0:.35,FILL_S:1.625,DECAY_S:5, // e fölötti zaj tölti a figyelmet: (N − N0)/FILL_S; különben 1/DECAY_S-sel csökken
+ NMAX:2,RPM0:60,QUIET:.3,       // a zaj felső határa; a teljes fúrás fordulata; a Csendes fúrás zaja
+ FULL:Object.freeze({WAIT_S:30,DRILL_S:15}),SHORT:Object.freeze({WAIT_S:10,DRILL_S:10}), // az átjutás ideje állva, illetve teljes tempójú fúrásból
+ BACK_M:200,CLEAR_M:20,HURT:8,HP_MIN:50, // omlás: visszacsúszás, legalább ennyivel a határ elé; sérülés %, ennél lejjebb nem viszi
+ HEAT_K:.25,                    // a kristály: a hő okozta lassulás és többletkopás ennyivel kisebb
+ SKIP_M:2000,                   // ennél messzebb már nem indul: távollétben, nagy lépésekkel futott át rajta
+ LEAVE_M:5,                     // ennyivel a határ elé visszafordulva megszakad
+ BEAT_S:Object.freeze([2.6,1.7]),// szívdobbanás köze távol és közel
+ FALL_S:2.4,FALL_CUT_S:.9,      // az omlás jelenete; ekkor sötét a kép és kerül feljebb a gép
+ FADE_S:1.2,LIFT_PX:46          // a jelenet be- és kiúszása; ennyivel húzódik félre a gép a képen
+});
 if(typeof module!=='undefined')module.exports=W.GROMOR;
 })(typeof window!=='undefined'?window:globalThis);

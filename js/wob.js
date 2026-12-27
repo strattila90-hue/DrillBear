@@ -22,7 +22,7 @@ const WOB={
  // felzárkóztatás (offline/háttér) alatt automata: távollétben nincs túlterhelés, elakadás és szárfáradás (v5.93)
  cu(){try{return typeof SIM_CU!=='undefined'&&!!SIM_CU}catch(e){return false}},
  away(real){if(WOB.auto()||!(real>=AWAY_NOTE_S))return;try{msg(TX_AWAY,1)}catch(e){}},
- w(){if(WOB.auto()||WOB.cu())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,W_MIN,1):WOB.last.wOpt},
+ w(){const q=W.GMO?GMO.wob():-1;if(q>=0)return q;/* v7.86: Csendes fúrás (js/gromor.js) */if(WOB.auto()||WOB.cu())return -1;const v=typeof S!=='undefined'?S.wb:NaN;return (typeof v==='number'&&isFinite(v))?cl(v,W_MIN,1):WOB.last.wOpt},
  setAuto(on){if(typeof S==='undefined')return;S.set.wba=on?1:0;if(!on&&!(typeof S.wb==='number'&&isFinite(S.wb)))S.wb=WOB.last.wOpt;WOB._t=0;WOB.upd(true)},
  set(pct){if(typeof S==='undefined')return;S.wb=cl((+pct||0)/100,W_MIN,1);S.set.wba=0;WOB._t=0;WOB.upd(true)},
  toggle(){WOB.setAuto(!WOB.auto())},

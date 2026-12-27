@@ -2618,6 +2618,18 @@ W.I18N_PACK={
 "Zero gravity. This is the center of the Earth.":"Нульова гравітація. Це центр Землі.",
 "From here, every direction is up.":"Звідси кожен напрямок веде вгору.",
 "Scenes":"Сцени",
-"Cutscenes":"Сюжетні сцени"
+"Cutscenes":"Сюжетні сцени",
+"{i:warn} Gro'Mor is watching. Stop, or drill quietly!":"{i:warn} Gro'Mor спостерігає. Зупинися або бури тихо!",
+"{i:check} Gro'Mor let you pass.":"{i:check} Gro'Mor пропустив тебе.",
+"{i:rock} Gro'Mor stirred and the tunnel collapsed. Quieter this time!":"{i:rock} Gro'Mor ворухнувся, і тунель обвалився. Тепер тихіше!",
+"{i:crystal} A crystal from the core: heat slows and wears the drill bit less.":"{i:crystal} Кристал із ядра: спека менше сповільнює й зношує бурову головку.",
+"Alertness":"Пильність",
+"Passage":"Прохід",
+"Quiet drilling":"Тихе буріння",
+"Watching":"Стежить",
+"Moving":"Рухається",
+"{i:crystal} A gift from the deep":"{i:crystal} Дарунок із глибин",
+"Gro'Mor's crystal":"Кристал Gro'Mor",
+"The core crystal carries heat away: high temperature slows and wears the drill bit a quarter less.":"Кристал ядра відводить тепло: спека на чверть менше сповільнює й зношує бурову головку."
 };
 })(typeof window!=='undefined'?window:globalThis);
