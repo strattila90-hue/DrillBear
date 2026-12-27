@@ -18,7 +18,8 @@ You drill, bring up what you found, load it on a train, sell it and build a bett
 - **You can steer underground.** Go around trouble or follow the minerals. Old tunnels can collapse.
 - **A depot.** You unload, smelt and send the train yourself. You only get paid for what you shipped.
 - **Upgrades.** Drill bit, engine, armour, generator, tracks and more.
-- **Finds.** 24 real minerals, fossils, 12 relics from films that never existed, and true mining stories at the depth where they happened.
+- **Finds.** 24 real minerals, fossils, 12 relics from films that never existed, and true mining stories at the depth where they happened. You can also come across traces of Jules Verne's novel down there.
+- **If your machine blows up, it's not over.** You start again with a new one, and the old wreck is still where you lost it.
 - **The LIFT and oil.** The LIFT takes you deeper, 2,000 metres per stage. The SG-3 rig drills on its own while it has pipe, and if it finds oil it can pay you by the hour.
 - **A short film.** A minute and a half, no words. A hand draws a man reading, the drawing comes to life and takes you down. At the end, something looks back.
 
