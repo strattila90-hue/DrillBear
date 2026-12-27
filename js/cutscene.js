@@ -28,7 +28,7 @@ const FX={
  flash(x,w,h,a,c){if(a<=0)return;x.fillStyle=c||'#fff';x.globalAlpha=cl(a,0,1);x.fillRect(0,0,w,h);x.globalAlpha=1},
  // címkártya (bal felső, a letterbox alatt): nagy, ritkított betűk + vékony vonal + alcím
  title(x,w,h,b,txt,sub,a,col){if(a<=0)return;const s=Math.min(w,h),fs=Math.round(cl(s*.07,18,40)),X=Math.max(16,w*.06),Y=b+fs*1.35;x.save();x.globalAlpha=cl(a,0,1);x.textAlign='left';
-  x.font=`bold ${fs}px "Zilla Slab",Georgia,serif`;x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=10;x.fillStyle=col||'#f3d48a';let tw=x.measureText(txt).width;const mw=w-2*X;/* v7.81: hosszú cím (telefon, más nyelv) kisebb betűvel, hogy kiférjen */if(tw>mw){x.font=`bold ${Math.max(11,Math.floor(fs*mw/tw))}px "Zilla Slab",Georgia,serif`;tw=x.measureText(txt).width}x.fillText(txt,X+(1-a)*-20,Y);
+  x.font=`bold ${fs}px "Zilla Slab",Georgia,serif`;x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=10;x.fillStyle=col||'#f3d48a';let tw=x.measureText(txt).width;const mw=w-2*X;/* v7.82: hosszú cím (telefon, más nyelv) kisebb betűvel, hogy kiférjen */if(tw>mw){x.font=`bold ${Math.max(11,Math.floor(fs*mw/tw))}px "Zilla Slab",Georgia,serif`;tw=x.measureText(txt).width}x.fillText(txt,X+(1-a)*-20,Y);
   x.shadowBlur=0;x.fillStyle=col||'#f3d48a';x.fillRect(X,Y+fs*.28,Math.min(tw,w-2*X)*cl(a*1.4,0,1),2);
   if(sub){x.font=`600 ${Math.round(fs*.42)}px "JetBrains Mono",ui-monospace,monospace`;x.fillStyle='rgba(240,228,200,.9)';x.fillText(sub,X,Y+fs*.95)}x.restore()},
  // a játék saját géprajza (mach) – az origó a fúrófej, a test balra nyúlik (~13 K)
@@ -193,7 +193,7 @@ const CUT={OFF:true,gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:
   FX.vign(x,w,h,.6);FX.grain(x,w,h,.09);
   const bk=Math.min(1,t/.35,(sc.d-t)/.35),b=FX.bars(x,w,h,bk);
   const o=CUT.o,ta=cl((t-(sc===SC.cave||CUT.k==='hell'?1.9:.8))/.5,0,1)*cl((sc.d-.6-t)/.5,0,1);
-  const cv=CUT.k==='cave'||CUT.k==='anom',ttl=cv?(o.ic?o.ic+' ':'')+L(o.n||TT[CUT.k]).toUpperCase()/* v7.81: az ikonjelölő ({i:név}) nem nagybetűsödhet */:L(TT[CUT.k]);
+  const cv=CUT.k==='cave'||CUT.k==='anom',ttl=cv?(o.ic?o.ic+' ':'')+L(o.n||TT[CUT.k]).toUpperCase()/* v7.82: az ikonjelölő ({i:név}) nem nagybetűsödhet */:L(TT[CUT.k]);
   FX.title(x,w,h,b,ttl,(cv?L(TT[CUT.k])+' · ':'')+Math.round(o.dep||0).toLocaleString(typeof I18N!=='undefined'?I18N.loc:'hu-HU')+' m',ta,CUT.k==='hell'?'#ffb070':CUT.k==='water'?'#bfe4ff':null);
   FX.flash(x,w,h,Math.max(t<.25?1-t/.25:0,t>sc.d-.3?(t-(sc.d-.3))/.3:0),'#000')}
 };

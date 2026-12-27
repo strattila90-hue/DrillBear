@@ -16,11 +16,18 @@ const REPO='strattila90-hue/DrillBear';
 const UPD=P('CapacitorUpdater');
 const say=m=>{try{if(typeof W.toast==='function')W.toast(m)}catch(e){}};
 
-// a frissítő tudja: ez a csomag rendben elindult (különben 10 mp után visszaáll az előzőre)
-// v7.76: a jelzés elveszhet, ha a híd még nem áll készen (ilyenkor a frissítő visszaállt a régi csomagra), ezért többször küldjük – az ismétlés ártalmatlan
-const READY=[0,1e3,4e3,1e4];let gone=false;/* csomagváltás után a régi lap már nem jelezhet az új helyett */
-const ready=()=>{if(!gone)try{UPD&&UPD.notifyAppReady().catch(()=>{})}catch(e){}};
-for(const ms of READY)ms?setTimeout(ready,ms):ready();
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// a frissítő tudja: ez a csomag rendben elindult (különben 30 mp után visszaáll az előzőre)
+// v7.81: addig jelzünk, amíg a frissítő vissza nem igazolja (status: success). A jelzés elveszhet, vagy a frissítő (8.54) a lap
+// sorszáma (loadGeneration) miatt szó nélkül eldobhatja; ilyenkor, ha tényleg ez a csomag fut, sorban végigpróbáljuk a sorszámokat.
+// A válasz a jelzés előtti állapot, ezért a siker csak a következő jelzésből látszik: a próba a GEN_FROM-adik jelzéssel indul.
+const READY_MS=1e3,READY_MAX=28,GEN_FROM=3;let gone=false,acked=false,mine=false,pings=0,pingT=0;/* csomagváltás után a régi lap már nem jelezhet az új helyett */
+const ready=()=>{pingT=0;if(gone||acked||!UPD||pings>=READY_MAX)return;const n=++pings,g=n-GEN_FROM+1;let o;
+ if(g>0&&mine){W.__CAPGO_READY_GEN=g;o={loadGeneration:g}}
+ try{UPD.notifyAppReady(o).then(r=>{const b=r&&r.bundle;if(!b)return;mine=b.version==='b'+NA.build;if(b.status==='success')acked=true;
+  if(mine)LS.set('cq-upd-rdy',NA.build+':'+(acked?'igen':'nem')+':'+n)}).catch(()=>{})}catch(e){}
+ pingT=setTimeout(ready,READY_MS)};
+ready();
 
 // --- a legújabb kiadás: játékcsomag (web-bN.zip), app (DrillBear.apk) és a kényszer-szabály (policy-w<minWeb>-a<minApk>.txt) ---
 const APK=P('ApkUpdater');
@@ -116,14 +123,15 @@ let applying=false,waiting=false;
 // --- az app (APK) magától: csak ha a natív rész tényleg újabb (best.nat), és a kiadásban már ott az APK ---
 let apkReady=0,apkBusy=false,apkFail=0;
 async function apkAuto(best){
- if(!APK||!android()||!best||!best.apk||!best.nat||apkReady||apkBusy||apkFail>2)return;
+ if(!APK||!android()||!best||!best.apk||!best.nat||apkReady>=best.n||apkBusy||apkFail>2)return;
  apkBusy=true;
  try{const i=await APK.info();NA.native=+i.versionCode||0;if(!NA.native||NA.native>=best.nat)return;
   if(i.silent&&!(+i.tried>=best.nat)){// a letöltés hibája után a következő ellenőrzésnél újra próbálja, indításonként legfeljebb háromszor
-   try{await APK.fetch({url:best.apk,code:best.nat});apkReady=best.nat;if(document.hidden)apkCommit()}catch(e){apkFail++}return}
+   try{/* v7.81: a kiadás saját APK-ja kell: egy korábban letöltött régebbi a beépített régi játékot hozná vissza */await APK.fetch({url:best.apk,code:best.n});apkReady=best.n;if(document.hidden)apkCommit()}catch(e){apkFail++}return}
   apkAsk(best)}
  catch(e){}finally{apkBusy=false}}
-function apkCommit(){try{if(typeof W.save==='function')W.save()}catch(e){}
+function apkCommit(){if(apkReady<Math.max(NA.build,pending?pending.n:0)){apkReady=0;return}/* v7.81: a futó vagy váró játéknál régebbi APK visszaállítaná a régi verziót */
+ try{if(typeof W.save==='function')W.save()}catch(e){}
  // sikernél a rendszer lecseréli az appot; ha a játékos közben visszajött, legközelebb újra próbálja
  APK.commit().then(r=>{if(!r||r.why!=='visible')apkReady=0}).catch(()=>{apkReady=0})}
 function apkAsk(best){const k=String(best.nat);if(LS.get('cq-apk-ask')===k)return;
@@ -132,7 +140,6 @@ function apkAsk(best){const k=String(best.nat);if(LS.get('cq-apk-ask')===k)retur
 function applySafe(){if(!pending||!UPD||applying)return;if(!safe()||!menu()||testing()){if(!waiting){waiting=true;setTimeout(()=>{waiting=false;applySafe()},5e3)}return}
  applying=true;const p=pending;say(t('{i:arrU} Új verzió – frissítés…','{i:arrU} New version – updating…'));
  setTimeout(()=>{applying=false;if(pending!==p)return;if(!menu()||testing())return applySafe();/* közben elindult a játék */swap(p)},1500)}
-const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 // v7.78: a frissítőt megkérdezzük, tényleg hibázott-e az új csomag. A hibásat egy napig nem próbálja újra; a félbeszakadt váltást
 // (pl. az Android közben leállította az appot, vagy újratelepítették) GAP után igen, de egy nap alatt legfeljebb MAX_TRY-szor
 const TRY_K='cq-upd-try',BAD_K='cq-upd-bad',RETRY=24*36e5,GAP=10*60e3,MAX_TRY=3;
@@ -144,7 +151,7 @@ const failed=Promise.race([new Promise(r=>setTimeout(r,1500)),(async()=>{try{con
 function swap(p){const a=ticket(TRY_K);pending=null;gone=true;LS.set(TRY_K,p.n+':'+Date.now()+':'+(a.n===p.n&&a.age<RETRY?a.c+1:1));try{if(typeof W.save==='function')W.save()}catch(e){}
  UPD.set({id:p.id}).catch(e=>{LS.set('cq-upd-err',String(e&&e.message||e).slice(0,120))})}
 // ha a frissítő visszaállt a régi csomagra, a napló (és így a tesztelő jelentése) megmutatja, az okkal együtt
-setTimeout(()=>{try{const a=ticket(TRY_K);if(a.n>NA.build&&W.DLOG)W.DLOG.add(W.DLOG.C.NOTE,0,0,'frissítés visszaállt: b'+a.n+' -> b'+NA.build+' ('+(why0||LS.get('cq-upd-err')||'félbeszakadt')+', '+a.c+'. próba)')}catch(e){}},5e3);
+setTimeout(()=>{try{const a=ticket(TRY_K);if(a.n>NA.build&&W.DLOG)W.DLOG.add(W.DLOG.C.NOTE,0,0,'frissítés visszaállt: b'+a.n+' -> b'+NA.build+' ('+(why0||LS.get('cq-upd-err')||'félbeszakadt')+', '+a.c+'. próba, app: b'+NA.native+', jelzés: '+(LS.get('cq-upd-rdy')||'-')+')')}catch(e){}},5e3);
 async function autoUpd(force){
  if(!UPD||busy||!navigator.onLine)return;
  const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<EVERY-5e3)return;
@@ -165,6 +172,6 @@ setTimeout(()=>autoUpd(true),2000);setInterval(()=>{if(!document.hidden)autoUpd(
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(apkReady)apkCommit();/* a natív rész várja ki a háttérben maradást, ezért a játékcsomag váltása nem zavarja */
   if(pending&&UPD&&!testing())swap(pending)}
- else setTimeout(autoUpd,1500)});
+ else{setTimeout(autoUpd,1500);if(!acked&&!pingT){pings=0;ready()}}});/* a frissítő visszatéréskor újra mér: ha még nem igazolt vissza, újra jelzünk */
 
 })(window);

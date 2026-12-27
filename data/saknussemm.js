@@ -1,4 +1,4 @@
-/* DrillBear™ – Saknussemm barlangja (v7.81): egyetlen, rögzített üreg Verne regénye nyomán (1864). Hosszak méterben. */
+/* DrillBear™ – Saknussemm barlangja (v7.82): egyetlen, rögzített üreg Verne regénye nyomán (1864). Hosszak méterben. */
 (function(W){
 'use strict';
 W.SAKDATA=Object.freeze({

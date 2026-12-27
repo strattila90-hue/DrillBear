@@ -1,7 +1,7 @@
 'use strict';
-/* v7.81: Saknussemm barlangja (data/saknussemm.js, js/caves.js, render/saknussemm.js) */
+/* v7.82: Saknussemm barlangja (data/saknussemm.js, js/caves.js, render/saknussemm.js) */
 module.exports=({group,t,eq,ok,boot})=>{
-group('Z202) v7.81: Saknussemm barlangja');
+group('Z202) v7.82: Saknussemm barlangja');
 const rd=f=>require('fs').readFileSync(require('path').join(__dirname,'..',f),'utf8');
 const at=(g,x,d)=>g.sb.CAV.near(x-2,x+2,d-2,d+2).filter(c=>c.t==='sak');
 t('egyetlen, mentésenként rögzített hely 142 km-en, 120–260 m-re; mindkét oldal előfordul',()=>{const g=boot(),C=g.sb.CAV,D=g.sb.SAKDATA,seed=C.seed;let l=0,r=0;for(let i=1;i<60;i++){C.seed=()=>i*7919;const a=C.sak(),b=C.sak();eq([a.x,a.d],[b.x,b.d]);ok(Math.abs(a.x)>=D.X_M[0]&&Math.abs(a.x)<=D.X_M[1]);eq(a.d,142e3);a.x<0?l++:r++}C.seed=seed;ok(l>5&&r>5,l+'/'+r);

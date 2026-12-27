@@ -1,4 +1,4 @@
-/* render/saknussemm.js – Saknussemm barlangjának képe (v7.81): gránitlap az „A. S.” véséssel, csorba rozsdás tőr a homokban, alagút szája.
+/* render/saknussemm.js – Saknussemm barlangjának képe (v7.82): gránitlap az „A. S.” véséssel, csorba rozsdás tőr a homokban, alagút szája.
    Egyszer sül egy vászonra; képkockánként egyetlen kép és egy halvány csillanás. Használja: js/caves.js, js/cutscene.js. */
 (function(W){
 'use strict';

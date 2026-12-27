@@ -36,7 +36,7 @@ const CAV={T,cache:new Map(),
  found(){try{if(!S.cav||typeof S.cav!=='object'||Array.isArray(S.cav))S.cav={};return S.cav}catch(e){return{}}},
  // a Pokol bejárata: egyetlen, rögzített hely
  hell(){const sd=CAV.seed();return{id:'hell',t:'hell',x:Math.round((h1(sd*.37+5)-.5)*700),d:6660,rx:70,ry:26}},
- // v7.81: Saknussemm barlangja – egyetlen, rögzített hely, csak az indulási oldalon (data/saknussemm.js)
+ // v7.82: Saknussemm barlangja – egyetlen, rögzített hely, csak az indulási oldalon (data/saknussemm.js)
  sak(){const sd=CAV.seed(),q=SK.X_M;return{id:SK.ID,t:'sak',x:(h1(sd*.53+9)<.5?-1:1)*Math.round(q[0]+(q[1]-q[0])*h1(sd*.29+3)),d:SK.D_M,rx:SK.RX,ry:SK.RY}},
  home(){return!(W.FAR&&FAR.side())},
  // a barlanghoz vezető nyom a gép mostani helyétől; üres, ha már megvan vagy nem jár érte
