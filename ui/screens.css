@@ -7,7 +7,7 @@
    A listát a docs/redesign/README.md F3 része szerinti mérés (minden képernyő, 394x853 és 360x640) adta. */
 
 /* HUD: műszercímkék, mértékegységek, kis kijelzők */
-#cIns h6.cH,#v h6.cH,.cGrp h6.cH,#joy .kpB span,#dRp small,#dLv,#dLv .dLd b,#dWb small,#dWb .dWbL,#dWbM,#spN,#spN u,.rkL,.rkT,.rkB,.rkV span,#swMV,#swGV,#bBK .bkT,#bBK .bkS,#dTk b,#dTkV,#hydM b,#hydM .hzV,#hzS .hzL span{font-size:var(--text-2xs)}
+#cIns h6.cH,#v h6.cH,.cGrp h6.cH,#joy .kpB span,#dRp small,#dLv,#dLv .dLd b,#dWb small,#dWb .dWbL,#dWbM,#spN,#spN u,.rkL,.rkT,.rkB,.rkV span,#swMV,#swGV,#bBK .bkT,#bBK .bkS,#dTk b,#dTkV,#hydM b,#hydM .hzV{font-size:var(--text-2xs)}
 
 /* Általános felület */
 #nv .nl,
