@@ -1,0 +1,96 @@
+# Terv: rövidebb út, sűrűbb történet, Gro'Mor korai jelei, napi visszatérés
+
+Állapot: **jóváhagyásra vár, kód még nincs.** Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
+
+## 1. Mi viszi el most az időt (mérés: `tools/playbot.js`, 7-es mag)
+| Kiindulás | Most, km/ó | Az utak vége | Fúrás aránya az időből |
+|---|---|---|---|
+| 100 km | 13,6 | tele raktár | 79% |
+| 1000 km | 11,1 | tele raktár | 79% |
+| 2900 km | 11,6 | tele raktár | 53% |
+| 5200 km | 19,0 | tele raktár | 64% |
+
+Két érték együtt kell: a fúrás tempója és az, hogy egy raktérnyi rakomány hány km-ig elég. A próbában (külön másolat, 25 mp-es futások) a tempó ×3, a méterenkénti rakomány 1/3, a kilónkénti ár ×3 (egy méter bevétele változatlan):
+
+| Kiindulás | Most | Próba | Gyorsulás |
+|---|---|---|---|
+| 100 km | 13,6 | 37,2 | 2,7× (4 útból 3-nál a fúrófej elkopott, mielőtt a raktár megtelt) |
+| 1000 km | 11,1 | 35,7 | 3,2× |
+| 2900 km | 11,6 | 39,3 | 3,4× |
+| 5200 km | 19,0 | 66,9 | 3,5× |
+
+Ezek rövid minták; a végleges számot a teljes végigjátszás adja.
+
+## 2. Várható idők egységes ×3 szorzóval (számítás a régi teljes mérésből, nem új végigjátszás)
+| Pont | Tábla, 80 ó (sáv) | Most | Várható |
+|---|---|---|---|
+| Az árnyék, 35 km | 1,5 (1–2) | 4 | ~2,2 |
+| 1. jel, 425 km | 9 (7–12) | 22 | ~9 |
+| Átépítés, 1200 km | 21 (16–27) | 76 | ~26 |
+| 3. jel, 2200 km | 40 (30–50) | 135 | ~44 |
+| 4. jel, 3500 km | 58 (44–72) | 191 | ~61 |
+| 5. jel, 4400 km | 72 (54–90) | 213 | ~68 |
+| A jel, 4850 km | 76 (57–95) | 225 | ~71 |
+| Gro'Mor, 5150 km | 80 (60–100) | 232 | ~73 |
+| **A Föld közepe, 6371 km** | **nincs a táblában** | 288 | **~89** |
+
+Egyetlen szorzó tehát a 35 km kivételével minden sávba beletalál. 4 km-ig (első óra, a próbaverzió határa) semmi nem változik, 4 és 35 km között a szorzó egyenletesen nő 1-ről 3-ra.
+
+## 3. Eltérések a táblától, indoklással
+1. **Gázos kőzet 410 km-en:** ilyen mélyen szabad gáz nincs. Az átmeneti zóna ásványai viszont vizet kötnek meg; a gép hőjétől ez nagy nyomású gőzként szabadul fel. A játékban ugyanaz a kitörésveszély, a magyarázat valós.
+2. **Karmolás 1200 km-en:** Gro'Mor eddigi terveiben és adataiban lábnak, karomnak nincs nyoma, teste kígyószerű. A négy barázdát a pikkelyei húzzák.
+3. **Folyékony külső mag 3500 km-en:** a réteg 2890 km-nél kezdődik. A sodrás ott indul, a jel 3500 km-en jön.
+4. **Határidő:** 120 nap (89 óra, napi 1 óra, 1,3-szoros tartalék). Megkezdett játékban a mentett 375 nap marad. Késésért továbbra sem vész el a játék.
+
+## 4. Korai jelek
+| Jel | Mélység | Mit lát, hall a játékos | Mit nem árulunk el |
+|---|---|---|---|
+| A felesleges ütem | 425 km | a szeizmográfon egy ütés, amely nem rengés; Lina: „Ez nem a mi motorunk.” | honnan jön |
+| A karmolás | 1200 km | négy párhuzamos barázda a járat falán, a lámpa fényében | mi hagyta |
+| A néma zseb | 2200 km | kristálybarlangban elhallgat minden hang, majd egyetlen dobbanás | |
+| A meleg fuvallat | 3500 km | a sodrás iránya ritmusra változik | |
+| A szívverés | 4400 km | tíz másodpercenként pulzus, a gép rezgése felveszi | |
+
+A jel nem új átvezető, hanem 5–8 mp-es rádióüzenet a meglévő üzenetszalagon, hanggal; a fúrás közben fut, nem állítja meg a játékot. Gro'Mor alakja egyikben sem látszik. Az elsőre látott jel a mentésben: `S.sg` (bitek, új csak a végére).
+
+## 5. Három réteghelyzet, új gomb nélkül
+| Helyzet | Hol | Mit kell tenni | Ha nem sikerül |
+|---|---|---|---|
+| Kitörés (gőz) | 410–660 km | a nyomásóra megindul: megállni vagy visszavenni a terhelést | visszalöki a gépet, legfeljebb 10% sérülés |
+| Rezonancia | kristálybarlang, 2200 km körül | a szakaszon lassítani (Megáll / terhelés) | leomló kristály, legfeljebb 8% sérülés |
+| Sodrás | külső mag, 2890–5150 km | a meglévő nyilakkal ellenkormányozni | hosszabb út, sérülés nincs |
+
+Egyik sem lehet végzetes, 50% épség alatt nem sebez (mint a találkozás). A kiváltó ok és a teendő a szalagon egy mondatban megjelenik. Képletek SI-ben, `core/physics/` alatt, `NaN` és 0 bemenetre védve.
+
+## 6. Három döntés a Műhelyben
+Bármikor, a bázison ingyen átállítható, így nem lehet elrontani a játékot.
+
+| Döntés | Mikor nyílik | Egyik | Másik |
+|---|---|---|---|
+| Fúrófej | 425 km | Áttörő: +15% tempó, +25% kopás | Kímélő: −10% tempó, −25% kopás |
+| Váz | 2200 km | Könnyű: +10% tempó, +20% hőkár | Páncélozott: −10% tempó, −25% hőkár |
+| Szenzor | 3500 km | Messzelátó: jelek és leletek korábban | Rezonátor: a réteghelyzetek előbb jeleznek |
+
+A százalékok kiinduló értékek, a végigjátszó programmal hangoljuk.
+
+## 7. Napi visszatérés
+- Naponta egy „friss rengés”: egy jelölt pont a gép közelében, lelettel. Kihagyott nap nem von le semmit, sorozat nincs.
+- Visszatéréskor egy mondat: hol tart a gép, és mennyi van a következő jelig.
+- A meglévő napi és heti kihívások maradnak.
+
+## 8. Fájlok
+Új: `data/tempo.js`, `core/physics/tempo.js`, `data/signs.js`, `core/game/signs.js`, `js/signs.js`, `render/signs.js`, `audio/signs.js`, `data/layerev.js`, `core/physics/layerev.js`, `js/layerev.js`, `data/build.js`, `core/game/build.js`, `js/build.js`. Módosul: `js/pace.js`, `data/contract.js`, `js/seismo.js`, `js/quests.js`, `ui/screens/wsparts.js`, `index.html`, `sw.js`, 12 nyelv, `tools/playbot.js`.
+Mentés: csak új mezők (`S.sg`, `S.bch`); a már túlhaladott jelek régi mentésben látottnak számítanak.
+
+## 9. Kockázatok
+- A háromszor hosszabb utak alatt a fúrófej 100 km körül a raktár megtelése előtt elkopik: a méterenkénti kopást is arányosan csökkenteni kell. A tankban ott 2,5–10% maradt, tehát a fogyasztást is hangolni kell, a hatótáv képletével (`core/physics/range.js`) együtt.
+- A kilónkénti ár változása a megkezdett játékok raktárkészletét is érinti: betöltéskor a készlet tömegét ugyanúgy át kell váltani, hogy az értéke ne változzon.
+- A LIFT 2 km-es megállóinak ára a gyorsabb haladás mellett is kifizethető maradjon.
+
+## 10. Lépések, mindegyik végén jóváhagyás
+1. **Tempó** (képlet, teszt, bekötés, teljes végigjátszás mérése, határidő).
+2. **Öt jel** és a rádióüzenetek 12 nyelven.
+3. **Három réteghelyzet.**
+4. **Három döntés** és a napi rengés.
+
+Az 1. lépés után érdemes tesztelőknek kiadni.

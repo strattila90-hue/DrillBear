@@ -4,7 +4,7 @@
 const F=Object.freeze;
 W.DRIVEDATA=F({
  // felszíni sebességfokozatok: a rendes sebesség szorzója. A 0. = nincs fokozat (hazaút, régi vezérlés): rendes sebesség
- GEAR:F([1,.45,1,1.7]),
+ GEAR:F([1,.15,1,1.7]),
  DRAG_K:.3,          // a méterenkénti fogyasztás növekedése a rendesnél gyorsabb menetben: 1 + DRAG_K·(k² − 1)
  // föld alatti kanyar: a fokozat sugara, m (enyhe, közepes, szűk). A legszűkebb a csuklós gép határa (data/grid.js R_TIGHT_M)
  TURN_R:F([36,18,9]),
