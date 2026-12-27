@@ -27,6 +27,8 @@
 .tkRow .b{white-space:nowrap;min-width:92px}
 .tkRow.lock{opacity:.75;filter:grayscale(.6)}
 .tkRow.ash:not(.lock){border-color:#ff6a20!important;background:linear-gradient(160deg,#3a1a10,#160c08)!important;box-shadow:0 0 18px rgba(255,90,20,.25)}
+/* v7.91: a felszerelt hamu-anyag is arany kijelölést kap (a lángszínű lap marad) */
+.tkRow.ash.on:not(.lock){border-color:var(--ws-sel)!important;box-shadow:inset 0 0 0 1px var(--ws-sel),0 0 0 1px var(--ws-sel),0 0 16px 2px var(--ws-glow)!important}
 .tkIc .tkSvg{display:block}
 .tkForge{border-color:#ff6a20!important;background:linear-gradient(160deg,#3a1a10,#150a06)!important;display:flex;flex-direction:column;gap:8px}
 .tkPips{display:flex;gap:6px}
