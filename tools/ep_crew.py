@@ -102,10 +102,10 @@ def max_face(m,shut=0,say=0):
         for x,y,w in((117,54,8.6),(140,48.6,5.4)):p.fill([(x-w,y-5),(x+w,y-6),(x+w,y+4.6),(x-w,y+5)],sk,smooth=False);p.line([(x-w,y),(x-w*.3,y+2.4),(x+w*.5,y+2),(x+w,y-.6)],INK,2.6);p.line([(x-w*.6,y-4),(x+w*.6,y-4.4)],SK['s'],1.6)
     if say:p.fill([(124,72),(144,70),(144,81),(126,82)],sk,smooth=False);p.fill([(126,75),(134,73.6),(143,73),(140,79),(132,80.4)],(112,38,32),out=.9);p.line([(129,75.4),(140,74.4)],(250,240,228),1.7)
     return paste(m,p.out())
-def diff(a,b,g=2):# csak a megváltozott rész, a helyével
-    x,y=np.array(a).astype(int),np.array(b).astype(int);d=np.abs(x-y).sum(2)>0;Y,X=np.where(d);x0,y0,x1,y1=max(0,X.min()-g),max(0,Y.min()-g),X.max()+1+g,Y.max()+1+g;return b.crop((x0,y0,x1,y1)),x0,y0
+def diff(a,b,g=2):# csak a megváltozott képpontok (a többi átlátszó), a helyükkel
+    x,y=np.array(a).astype(int),np.array(b);d=np.abs(x-y.astype(int)).sum(2)>0;Y,X=np.where(d);x0,y0,x1,y1=max(0,X.min()-g),max(0,Y.min()-g),X.max()+1+g,Y.max()+1+g;y[...,3]=np.where(d,y[...,3],0);return Image.fromarray(y).crop((x0,y0,x1,y1)),x0,y0
 def lina(mood,m3,shut=0,say=0):# ülő Lina, derékig használjuk; a válla keskenyebb Maxénál
-    b=np.array(m3);yy,xx=np.mgrid[0:336,0:226];keep=(yy>=93)|((xx<104)&(yy>=84));skin=(b[...,0].astype(int)-b[...,2]>60)&(b[...,0]>150)&(yy<125);b[...,3]=np.where(keep&~skin,b[...,3],0)
+    b=np.array(m3);yy,xx=np.mgrid[0:336,0:226];keep=(yy>=93)|((xx<104)&(yy>=84));skin=(b[...,0].astype(int)-b[...,2]>60)&(b[...,0]>150)&(yy<125);import cv2;_,lb,st,_=cv2.connectedComponentsWithStats(skin.astype('uint8'),connectivity=4);skin=skin&(st[lb,4]>150);b[...,3]=np.where(keep&~skin,b[...,3],0)
     t=small(dress(Image.fromarray(b)),204,336);o=paste(Image.new('RGBA',m3.size,(0,0,0,0)),lina_head(mood,shut,say));return paste(o,t,12,0)
 CRM=dict(b=(210,192,158),l=(236,222,192),d=(154,134,104))
 def figure():
@@ -140,7 +140,7 @@ if __name__=='__main__':
             pl.append((n,x,y));AT[n]=[f,x,y,w,k]+[int(v) for v in off.get(n,())];x+=w+2;h=max(h,k)
         c=Image.new('RGBA',(W0,y+h),(0,0,0,0))
         for n,X,Y in pl:c.paste(o[n],(X,Y))
-        c.save(D+f+'.webp',quality=82,method=6,alpha_quality=90);print(f,c.size,os.path.getsize(D+f+'.webp'))
+        c.save(D+f+'.webp',quality=90,method=6,alpha_quality=100);print(f,c.size,os.path.getsize(D+f+'.webp'))
     # a helyek a data/scenes.js AT táblájába
     import re
     P=R+'../../data/scenes.js';q=open(P).read();q=re.sub(r' AT:\{.*?\},(?=\n PT:)',lambda _:' AT:{'+','.join(k+':'+json.dumps(v,separators=(',',':')).replace('"',"'") for k,v in AT.items())+'},',q,flags=re.S);open(P,'w').write(q)

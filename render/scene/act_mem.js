@@ -8,8 +8,8 @@ const dawn=t=>{const x=G.x,a=E.at('da'),i=G.I.kt,n=G.I.sn;if(i)x.drawImage(i,a[1
 const O1={win:dawn,tone:'#c49a78',ta:.4,key:[1,.9],red:0,m:'max',l:'l0',scr:(a,b,w,H,t)=>E.depth(a,b,w,H,t,'0 m','#ffb648')};
 A.go=t=>{const c=F.ss(t,7,8.6);O1.key[1]=.95*(1-c);O1.ta=.4+.3*c;O1.sh=2.4*F.ss(t,8.8,10);E.cabin(t,O1);G.fill('#000',1-F.ss(t,0,.6))};
 // ---- 2. a homokozó a napos kertben; aztán a képzelet: fénylő barlang és tutaj ----
-// gyerek: pislog, és csak akkor mozog a szája, amikor beszél. A po, n1, n2 rajzán a száj nyitva van, a d0, d1 képén csukva; az s folt mindig a másik állapot.
-const kid=(n,X,Y,z,fl,t,sd,who,ro)=>{const x=G.x,a=E.at(n),op=n!=='d0'&&n!=='d1',q=(t+sd*1.37)/3.3,k=Math.floor(q),f=(q-k)*3.3-1.9*h(k+sd*13),m=E.say===who&&h(Math.floor(t*8.5)+sd)>.42;x.save();x.translate(X+a[3]*z/2,Y+a[4]*z);if(ro)x.rotate(ro);x.translate(-a[3]*z/2,-a[4]*z);E.sp(n,0,0,z,fl);if(f>0&&f<.13)E.pt(n+'b',n,0,0,z,fl);if(op!==m)E.pt(n+'s',n,0,0,z,fl);x.restore()};
+// gyerek: a po, n1, n2 rajzán a száj nyitva van, a d0, d1 képén csukva
+const kid=(n,X,Y,z,fl,t,sd,who,ro)=>E.man(n,n,X,Y,z,fl,t,sd,who,ro,n!=='d0'&&n!=='d1');
 A.pit=t=>{const x=G.x;E.cam('pit',t);E.bg('pg');
  // a lombon átsütő nap
  G.glow(0,8,100,260,260,.5+.12*F.n1(t*1.3));G.glow(1,60,150,520,420,.28+.08*F.n1(t*.9+4));
@@ -31,7 +31,7 @@ A.cave=t=>{const x=G.x;E.cam('cave',t);E.bg('cv');E.wave('cv',664,1248,6,2.6,t);
  G.glow(3,416,930,330,210,.2);G.dust(46,0,200,832,900,t+3,2.6,.9,5,'#a8f8f0');G.fill('#fff2c0',1-F.ss(t,0,.8))};
 const GL=[[96,380,150,5],[165,500,90,5],[26,490,80,5],[768,300,90,5],[790,430,80,5],[740,690,130,5],[60,800,110,5],[145,150,100,3],[690,70,90,3],[430,480,240,3]];// fénylő gombák és kristályok a festményen: x, y, sugár, fényfajta
 // ---- 3. a hangár: Max és Lina a kész gépnél, elöl a névtelen alak ----
-A.hang=t=>{const x=G.x,wd=E.wide(),X=F.lerp(424,40,wd);E.cam('hang',t);x.fillStyle='#050404';x.fillRect(-900,-900,2600,2300);G.im('p5c',0,0);E.sp('lst',584,369,.64);E.face('lst','lst',584,369,.64,0,t,4,9);E.tint('#7a6450',.8);E.cam('hang',t);
+A.hang=t=>{const x=G.x,wd=E.wide(),X=F.lerp(424,40,wd);E.cam('hang',t);x.fillStyle='#050404';x.fillRect(-900,-900,2600,2300);G.im('p5c',0,0);E.man('lst','lst',584,369,.64,0,t,4,9);E.tint('#7a6450',.8);E.cam('hang',t);
  G.glow(1,640,330,190,220,.34);G.glow(1,610,437,24,24,.35+.15*Math.sin(t*5));for(let k=0;k<4;k++)G.spark(5,250+k*7,90,t+k*.3,80,320,.3,2.8,2,k*9+3);G.glow(0,262,90,60,60,.5+.4*F.n1(t*21));
  E.sp('fig',X,F.lerp(322,262,wd)+Math.sin(t*1.1)*1.5,F.lerp(.66,.8,wd));G.dust(24,300,60,720,480,t+3,1.8,.5,4);G.fill('#000',1-F.ss(t,0,.6))};
 })(window);
