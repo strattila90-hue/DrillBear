@@ -1,9 +1,10 @@
 /* Tervlapok 3/3: négy kézzel rajzolt tervlap (oldalnézet, metszet, működés, kanyar) -> docs/tervlapok/*.jpg. Méretek a gép saját méterében (a: hossz, a fej alapja 0; h: magasság). */
-const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),D=process.argv[2]||'.',OUT=path.join(__dirname,'..','..','docs','tervlapok');
+// A játék képei (assets/sheets/s1–s4.webp, felirat nélkül) és a feliratok helye (data/sheets.js) is itt készülnek.
+const {chromium}=require('playwright'),{execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),D=process.argv[2]||'.',OUT=path.join(__dirname,'..','..','docs','tervlapok');
 const b64=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64'),G=JSON.parse(fs.readFileSync(path.join(D,'geo.json')));
 const face=(n,f,w)=>['latin','latin-ext'].map((r,i)=>`@font-face{font-family:${n};src:url(${b64(path.join(__dirname,`${f}-${r}-${w}-normal.woff2`),'font/woff2')});unicode-range:${i?'U+0100-02BA,U+1E00-1E9F':'U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212'}}`).join('');
 const html=`<style>${face('PH','patrick-hand',400)}${face('CV','caveat',700)}body{margin:0;background:#184a84}svg{display:block}text{fill:#eef5fb;font-family:PH}.h{font-family:CV;font-weight:700}</style><div id="r"></div>`;
-const draw=(n,G,IM)=>{
+const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getContext('2d'),mw=(t,z,h)=>{mc.font=(h?'700 ':'')+z+'px '+(h?'CV':'PH');return mc.measureText(t).width};
  let s=11*n;const R=()=>{s=(s*16807)%2147483647;return s/2147483647},J=k=>(R()-.5)*2*k,W='#eef5fb',O='#ffb26b',B='#1a4d88',o=[],f=v=>v.toFixed(1);
  const add=x=>o.push(x);
  // kézi vonal: kétszer húzva, enyhén ívelve, a végén túlfutva
@@ -18,16 +19,20 @@ const draw=(n,G,IM)=>{
  // kézi nyíl: ívelt szár, nyitott hegy a (x1, y1) ponton
  const ar=(x0,y0,x1,y1,bend=0,c=W,w=1.8)=>{const l=Math.hypot(x1-x0,y1-y0)||1,mx=(x0+x1)/2-(y1-y0)/l*bend,my=(y0+y1)/2+(x1-x0)/l*bend;P(`M${f(x0)} ${f(y0)}Q${f(mx)} ${f(my)} ${f(x1)} ${f(y1)}`,c,w);P(`M${f(x0+J(1.5))} ${f(y0+J(1.5))}Q${f(mx+J(2))} ${f(my+J(2))} ${f(x1)} ${f(y1)}`,c,w*.6);
   const a=Math.atan2(y1-my,x1-mx),q=6+w*3;for(const e of[.42,-.46])P(`M${f(x1)} ${f(y1)}L${f(x1-q*Math.cos(a+e))} ${f(y1-q*Math.sin(a+e))}`,c,w)};
- const T=(x,y,t,z=17,o={})=>add(`<text x="${f(x)}" y="${f(y)}" font-size="${z}" ${o.h?'class="h"':''} text-anchor="${o.a||'start'}" ${o.c?`style="fill:${o.c}"`:''} ${o.r?`transform="rotate(${o.r} ${f(x)} ${f(y)})"`:''} opacity="${o.o||1}">${t}</text>`);
+ // felirat; bare: a játék képe felirat nélküli, a szöveg a data/sheets.js-be kerül [x, y, méret, szöveg, igazítás, címbetű, szín, fedés, forgatás, szélesség, sorok, sorköz]
+ const rec=(x,y,z,t,o,w,n,lh)=>TX.push([Math.round(x*10)/10,Math.round(y*10)/10,z,String(t),o.a==='middle'?1:o.a==='end'?2:0,o.h?1:0,o.c===O?1:0,o.o||1,o.r||0,Math.ceil(w),n,lh]);
+ // több soros bekezdés: a sorok egy szövegként fordulnak
+ const Q=(x,y,l,z,lh,o={})=>{if(bare)rec(x,y,z,l.join(' '),o,o.w||Math.max(...l.map(t=>mw(t,z,o.h)))*1.12,o.n||l.length,lh);else l.forEach((t,i)=>T(x,y+i*lh,t,z,o))};
+ const T=(x,y,t,z=17,o={})=>bare?t!==''&&rec(x,y,z,t,o,o.w||mw(String(t),z,o.h)*1.3+6,1,z*1.1):add(`<text x="${f(x)}" y="${f(y)}" font-size="${z}" ${o.h?'class="h"':''} text-anchor="${o.a||'start'}" ${o.c?`style="fill:${o.c}"`:''} ${o.r?`transform="rotate(${o.r} ${f(x)} ${f(y)})"`:''} opacity="${o.o||1}">${t}</text>`);
  // sorszámozott felirat: szám körben, név, alatta jegyzet; nyíl a mutatott pontra
- const N=(k,x,y,name,note,to,from,bend=12,c=W)=>{if(to)ar(from[0],from[1],to[0],to[1],bend,W,1.7);el(x+13,y-8,13,13,c,1.6,B);T(x+13,y-2,k,17,{a:'middle',c});T(x+33,y,name,23,{h:1,c});(note||[]).forEach((t,i)=>T(x+33,y+19+i*17.5,t,16,{o:.92}))};
+ const N=(k,x,y,name,note,to,from,bend=12,c=W,nw=0)=>{if(to)ar(from[0],from[1],to[0],to[1],bend,W,1.7);el(x+13,y-8,13,13,c,1.6,B);T(x+13,y-2,k,17,{a:'middle',c});T(x+33,y,name,23,{h:1,c});if(note)Q(x+33,y+19,note,16,17.5,{o:.92,w:nw||Math.max(150,...note.map(t=>mw(t,16)))*1.1,n:nw?4:0})};
  const dim=(x0,y0,x1,y1,t,dx,dy,r)=>{ar((x0+x1)/2,(y0+y1)/2,x0,y0,0,W,1.2);ar((x0+x1)/2,(y0+y1)/2,x1,y1,0,W,1.2);const e=y0===y1?[0,9]:[9,0];L(x0-e[0],y0-e[1],x0+e[0],y0+e[1],W,1.2);L(x1-e[0],y1-e[1],x1+e[0],y1+e[1],W,1.2);T((x0+x1)/2+dx,(y0+y1)/2+dy,t,20,{a:'middle',h:1,r})};
  const Wd=1600,Hd=1130;
  add(`<defs><radialGradient id="v" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#2560a3"/><stop offset=".65" stop-color="#1a4d88"/><stop offset="1" stop-color="#103563"/></radialGradient><filter id="pn" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="${n}"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .55 0 0 0 -.2"/></filter></defs><rect width="${Wd}" height="${Hd}" fill="url(#v)"/><rect width="${Wd}" height="${Hd}" filter="url(#pn)" opacity=".28"/>`);
  for(let x=20;x<Wd;x+=20)add(`<path d="M${x} 0V${Hd}" stroke="#fff" stroke-opacity="${x%100?.045:.1}"/>`);for(let y=20;y<Hd;y+=20)add(`<path d="M0 ${y}H${Wd}" stroke="#fff" stroke-opacity="${y%100?.045:.1}"/>`);
  rc(24,24,Wd-48,Hd-48,W,2);rc(32,32,Wd-64,Hd-64,W,1);
  const head=(t,sub)=>{T(60,92,t,58,{h:1});P(`M62 106Q240 ${100+J(3)} ${f(70+t.length*21)} 104`,W,2);T(62,133,sub,20)};
- const stamp=(no,t)=>{const x=1262,y=1010;rc(x,y,306,88,W,1.6,B);L(x,y+30,x+306,y+30);L(x+206,y+30,x+206,y+88);T(x+12,y+22,'DrillBear™ · M.E.D.V.E. fúrógép',18);T(x+12,y+56,t,25,{h:1});T(x+12,y+78,'kézi vázlat, a játék gépe után',15,{o:.85});T(x+256,y+52,'lap',15,{a:'middle'});T(x+256,y+79,no+' / 4',27,{a:'middle',h:1})};
+ const stamp=(no,t)=>{const x=1262,y=1010;rc(x,y,306,88,W,1.6,B);L(x,y+30,x+306,y+30);L(x+206,y+30,x+206,y+88);T(x+12,y+22,'DrillBear™ · M.E.D.V.E. fúrógép',18);T(x+12,y+56,t,25,{h:1});T(x+12,y+78,'kézi vázlat, a játék gépe után',15,{o:.85,w:188});T(x+256,y+52,'lap',15,{a:'middle'});T(x+256,y+79,no+' / 4',27,{a:'middle',h:1})};
  // a gép képe: M képpont/m, (X, Y) a fej alapjának tengelye a lapon; forgatás, vágás méterben
  const img=(k,M,X,Y,x='')=>{const q=M/G.s;add(`<g transform="translate(${X} ${Y})"><g transform="${x}"><image href="${IM[k]}" x="${f(-G.ox*q)}" y="${f(-G.oy*q)}" width="${f(G.w*q)}" height="${f(G.h*q)}"/></g></g>`)};
  const gear=(x,y,r,t,c,bg)=>{let p=[];for(let i=0;i<t*4;i++){const a=i/(t*4)*6.283,e=i%4<2?r:r*.82;p.push([x+e*Math.cos(a),y+e*Math.sin(a)])}if(bg)fill(p,bg);add(`<path d="M${p.map(q=>f(q[0]+J(.5))+' '+f(q[1]+J(.5))).join('L')}Z" fill="none" stroke="${c||W}" stroke-width="1.5" stroke-linejoin="round"/>`);el(x,y,r*.3,r*.3,c)};
@@ -43,7 +48,7 @@ const draw=(n,G,IM)=>{
   N(4,892,172,'Kormányhengerek',['Négy hidraulikus henger hajlítja','a gépet kanyarban.'],p(-4.9,-1.4),[985,216],10);
   N(5,1192,172,'Dörzspajzs',['Kanyarban kitolódik, és lehordja','a falat, hogy a farok is elférjen.'],p(-3,-2.05),[1240,216],14);
   N(6,1330,322,'Fényszórók',['Elöl kettő, fent és lent.'],p(-1.7,-1.55),[1326,322],16);
-  N(7,1360,430,'Fúrófej',['Hornyolt kúp. Az első','kb. 1 m/s-mal halad,','a legjobb 65 m/s-mal.'],p(.05,-.6),[1392,496],-12);
+  N(7,1360,430,'Fúrófej',['Hornyolt kúp. Az első','kb. 1 m/s-mal halad,','a legjobb 65 m/s-mal.'],p(.05,-.6),[1392,510],-12,W,134);
   // bal
   N(8,46,392,'Létra',['A tetőre vezet.'],p(-12.95,-.6),[190,402],-14);
   N(9,46,756,'Farokgarat',['Itt hullik ki a','felaprított kőzet.'],p(-13.45,.95),[170,738],18);
@@ -139,7 +144,7 @@ const draw=(n,G,IM)=>{
   N(5,64,168,'Garat',['Kihullik.'],[x(-13.55),y(.75)],[108,196],10);
   // négy vázlat
   const bx=[60,362,664,966],ti=['Felállás','Kanyar','Zuhanófék','Haza'];
-  const box=(i,l)=>{rc(bx[i],690,290,400,W,1.5,'#19497f');T(bx[i]+14,722,ti[i],28,{h:1});l.forEach((t,j)=>T(bx[i]+14,1040+(j-(l.length-2))*18+18,t,16))};
+  const box=(i,l)=>{rc(bx[i],690,290,400,W,1.5,'#19497f');T(bx[i]+14,722,ti[i],28,{h:1});Q(bx[i]+14,1040+(2-l.length)*18+18,l,16,18,{w:268})};
   box(0,['A hidraulika az orra állítja a gépet,','a daru közben a farkát húzza.','Innen indul lefelé a fúrás.']);
   {const m=11.5,gx=bx[0]+150,gy=900;L(bx[0]+16,gy,bx[0]+274,gy,W,1.8);for(let i=0;i<13;i++)L(bx[0]+26+i*20,gy+2,bx[0]+18+i*20,gy+11,W,1,.6);add('<g opacity=".38">');img('up',m,gx+58,gy-26,'rotate(0)');add('</g><g opacity=".65">');img('up',m,gx+48,gy-16,'rotate(45)');add('</g>');img('up',m,gx+40,gy-10,'rotate(90)');ar(gx-105,gy-62,gx+14,gy-166,-46,O,3)}
   box(1,['A csukló behajlik, a belső oldalon','a dörzspajzs szélesíti a járatot.','Legkisebb sugár: 9 m.']);
@@ -156,7 +161,7 @@ const draw=(n,G,IM)=>{
   {const m=10,cx=bx[3]+120,cy=985,gy=800;L(bx[3]+14,gy,cx-26,gy,W,2);L(cx+26,gy,bx[3]+276,gy,W,2);for(const e of[-1,1])L(cx+e*26,gy,cx+e*26,1000,W,1.8);hatch([[bx[3]+14,gy],[cx-26,gy],[cx-26,gy+12],[bx[3]+14,gy+12]],7);hatch([[cx+26,gy],[bx[3]+276,gy],[bx[3]+276,gy+12],[cx+26,gy+12]],7);
    const tx=bx[3]+212;L(tx-9,gy,tx-9,738);L(tx+9,gy,tx+9,738);for(let i=0;i<4;i++){L(tx-9,gy-i*15,tx+9,gy-15-i*15);L(tx+9,gy-i*15,tx-9,gy-15-i*15)}rc(cx-14,730,tx-cx+44,9,W,1.6,B);rc(tx+34,gy-24,34,24,W,1.5,B);el(tx+51,gy-12,8);L(tx+42,gy-22,tx+8,736,W,1.2);
    L(cx-2,739,cx-2,cy-14.4*m);L(cx+2,739,cx+2,cy-14.4*m);img('up',m,cx,cy,'rotate(90)');ar(cx+48,960,cx+48,850,0,O,3)}
-  {const X0=1268,Y0=690;rc(X0,Y0,296,300,W,1.5,'#19497f');T(X0+14,Y0+32,'Tudtad?',28,{h:1});   ['A csiga elve több mint kétezer éves:','arkhimédészi csavarként ismerjük.','','Valódi alagútfúró pajzsok is így','dolgoznak: forgó fej, kitámasztás,','hátul kihordott törmelék.','','A fúrófejet egy hőkamera figyeli,','mert a súrlódás akár izzásig','hevítheti a vágóéleket.','','A legénység két fő: Max és Lina.'].forEach((t,i)=>T(X0+14,Y0+60+i*19.5,t,17))}
+  {const X0=1268,Y0=690;rc(X0,Y0,296,300,W,1.5,'#19497f');T(X0+14,Y0+32,'Tudtad?',28,{h:1});Q(X0+14,Y0+60,['A csiga elve több mint kétezer éves:','arkhimédészi csavarként ismerjük.'],17,19.5,{w:270});Q(X0+14,Y0+118.5,['Valódi alagútfúró pajzsok is így','dolgoznak: forgó fej, kitámasztás,','hátul kihordott törmelék.'],17,19.5,{w:270});Q(X0+14,Y0+196.5,['A fúrófejet egy hőkamera figyeli,','mert a súrlódás akár izzásig','hevítheti a vágóéleket.'],17,19.5,{w:270});T(X0+14,Y0+275,'A legénység két fő: Max és Lina.',17,{w:270})}
   stamp(3,'Működési elv')}
  if(n===4){head('Hogyan kanyarodik?','A csuklós gép mechanikája és fizikája, 9 méteres sugarú ívben');
   // ívközéppont, lépték; a gép a pályán: orr, csukló, farok húrként (core/physics/joint.js ART.pose)
@@ -191,26 +196,38 @@ const draw=(n,G,IM)=>{
   N(3,560,828,'Támasz',['A külső falnak feszül, és','a gépet az ívbe tolja.'],u(4.2,-h-.25),[738,812],30);
   N(4,520,176,'Csukló',['Két rész: elöl 7 m,','hátul 7,5 m. Határa 55°.'],C,[590,222],-10,O);
   N(5,62,176,'Kormányhengerek',['Kívül nyúlnak, belül rövidülnek:','ettől hajlik be a gép.'],v(5.9,-1.8),[262,222],-14);
-  T(cx+20,cy-4.7*m,'lemart kőzet:',18,{c:O});T(cx+20,cy-4.7*m+22,'0,77 m széles sáv',18,{c:O});ar(cx+110,cy-4.7*m-16,...q(6.35,28),-8,O,1.6);
+  Q(cx+20,cy-4.7*m,['lemart kőzet:','0,77 m széles sáv'],18,22,{c:O,w:140});ar(cx+110,cy-4.7*m-16,...q(6.35,28),-8,O,1.6);
   // jobb oldal: három magyarázat
   const px=800,pw=764;
-  rc(px,160,pw,236,W,1.5,'#19497f');T(px+16,194,'Miért kell bele csukló?',28,{h:1});T(px+16,222,'Az ívben a merev test egyenes húr: a közepe befelé kilóg. Ez a belógás:',17);T(px+16,256,'f = R − √(R² − c²/4)',28,{h:1,c:O});T(px+16,284,'R: a kanyar sugara, c: a merev rész hossza',16,{o:.88});
-  [['egyben, 14,5 m',3.67,O],['hátsó rész, 7,5 m',.82,W],['első rész, 7 m',.71,W]].forEach((r,i)=>{const y=302+i*30;T(px+16,y+16,r[0],17);rc(px+160,y+2,r[1]*52,17,r[2],1.5);hatch([[px+160,y+2],[px+160+r[1]*52,y+2],[px+160+r[1]*52,y+19],[px+160,y+19]],5,r[2],.8);T(px+170+r[1]*52,y+18,r[1].toFixed(2).replace('.',',')+' m',21,{h:1,c:r[2]})});
+  rc(px,160,pw,236,W,1.5,'#19497f');T(px+16,194,'Miért kell bele csukló?',28,{h:1});T(px+16,222,'Az ívben a merev test egyenes húr: a közepe befelé kilóg. Ez a belógás:',17,{w:732});T(px+16,256,'f = R − √(R² − c²/4)',28,{h:1,c:O});T(px+16,284,'R: a kanyar sugara, c: a merev rész hossza',16,{o:.88});
+  [['egyben, 14,5 m',3.67,O],['hátsó rész, 7,5 m',.82,W],['első rész, 7 m',.71,W]].forEach((r,i)=>{const y=302+i*30;T(px+16,y+16,r[0],17,{w:140});rc(px+160,y+2,r[1]*52,17,r[2],1.5);hatch([[px+160,y+2],[px+160+r[1]*52,y+2],[px+160+r[1]*52,y+19],[px+160,y+19]],5,r[2],.8);T(px+170+r[1]*52,y+18,r[1].toFixed(2).replace('.',',')+' m',21,{h:1,c:r[2]})});
   {const k=17,ox=px+590,oy=384,pt2=(d,r=9)=>[ox+r*k*Math.sin(d*rad),oy-r*k*Math.cos(d*rad)],w=2*Math.asin(14.5/18)/rad/2,a=pt2(-w),b=pt2(w);let d='';for(let i=0;i<=30;i++){const z=pt2(-62+i*124/30);d+=(i?'L':'M')+f(z[0])+' '+f(z[1])}P(d,W,1.6,'stroke-dasharray="6 5"');L(...a,...b,O,2.6);const c0=pt2(w),c1=pt2(w-2*Math.asin(3.5/9)/rad),c2=pt2(w-2*Math.asin(3.5/9)/rad-2*Math.asin(3.75/9)/rad);L(...c0,...c1,W,2.8);L(...c1,...c2,W,2.8);el(...c1,5,5,W,1.6,B);ar(ox,a[1]-22,ox,pt2(0)[1]+3,0,O,1.6);ar(ox,pt2(0)[1]+22,ox,a[1]-2,0,O,1.6);T(ox-10,a[1]-18,'3,67 m',19,{h:1,c:O,a:'end'})}
-  rc(px,410,376,246,W,1.5,'#19497f');T(px+16,444,'Mekkora erővel feszül?',27,{h:1});T(px+16,480,'F = p · π·d²/4 · n',27,{h:1,c:O});['p: olajnyomás, 12–40 MPa','d: a dugattyú átmérője, 12 cm','n: hengerek száma egy oldalon, 5'].forEach((t,i)=>T(px+16,506+i*20,t,17));
-  T(px+16,584,'Alap pajzs:',18);T(px+150,585,'679 kN',25,{h:1,c:O});T(px+232,584,'≈ 69 tonna súlya',16);T(px+16,614,'Legjobb pajzs:',18);T(px+150,615,'2262 kN',25,{h:1,c:O});T(px+242,614,'≈ 231 tonna',16);T(px+16,642,'Fejlesztéskor az olajnyomás nő.',16,{o:.88});
-  rc(px+388,410,376,246,W,1.5,'#19497f');T(px+404,444,'Milyen gyorsan mar?',27,{h:1});T(px+404,480,'A = 0,8 · v · k',27,{h:1,c:O});['v: a fúrás sebessége','k: a pajzs határa / a kőzet szilárdsága,','    de legfeljebb 1 és legalább 0,15'].forEach((t,i)=>T(px+404,506+i*20,t,17));
+  rc(px,410,376,246,W,1.5,'#19497f');T(px+16,444,'Mekkora erővel feszül?',27,{h:1});T(px+16,480,'F = p · π·d²/4 · n',27,{h:1,c:O});['p: olajnyomás, 12–40 MPa','d: a dugattyú átmérője, 12 cm','n: hengerek száma egy oldalon, 5'].forEach((t,i)=>T(px+16,506+i*20,t,17,{w:346}));
+  T(px+16,584,'Alap pajzs:',18,{w:128});T(px+150,585,'679 kN',25,{h:1,c:O});T(px+232,584,'≈ 69 tonna súlya',16);T(px+16,614,'Legjobb pajzs:',18,{w:128});T(px+150,615,'2262 kN',25,{h:1,c:O});T(px+242,614,'≈ 231 tonna',16);T(px+16,642,'Fejlesztéskor az olajnyomás nő.',16,{o:.88,w:346});
+  rc(px+388,410,376,246,W,1.5,'#19497f');T(px+404,444,'Milyen gyorsan mar?',27,{h:1});T(px+404,480,'A = 0,8 · v · k',27,{h:1,c:O});T(px+404,506,'v: a fúrás sebessége',17,{w:346});Q(px+404,526,['k: a pajzs határa / a kőzet szilárdsága,','de legfeljebb 1 és legalább 0,15'],17,20,{w:346});
   T(px+404,570,'Az alap pajzzsal (60 MPa):',16,{o:.88});[['60 MPa',1],['150 MPa',.4],['400 MPa',.15]].forEach((r,i)=>{const y=580+i*23;T(px+404,y+14,r[0],17);rc(px+482,y,r[1]*190,15,W,1.3);hatch([[px+482,y],[px+482+r[1]*190,y],[px+482+r[1]*190,y+15],[px+482,y+15]],5,O,.9);T(px+492+r[1]*190,y+14,Math.round(r[1]*100)+'%',18,{h:1,c:O})});
   rc(px,670,pw,162,W,1.5,'#19497f');T(px+16,704,'A szabály: csak akkor lép, ha elfér',27,{h:1});
-  ['A gép 2 fokonként, legfeljebb pár deciméterenként megnézi a következő helyzetét. Ha a teste','körül megvan az 5 cm hely, továbbhalad. Ha nincs, áll, és a pajzs addig mar, amíg meg nem lesz.','Ezért fordul puha kőzetben szinte lassulás nélkül, gránitban pedig döcögve, de nem akad el.','Kívül nem kell marni: a külső sarok 11,0 m-re jár a középponttól, a fal 11,2 m-re van.'].forEach((t,i)=>T(px+16,732+i*23,t,17));
+  Q(px+16,732,['A gép 2 fokonként, legfeljebb pár deciméterenként megnézi a következő helyzetét. Ha a teste','körül megvan az 5 cm hely, továbbhalad. Ha nincs, áll, és a pajzs addig mar, amíg meg nem lesz.'],17,23,{w:732});
+  Q(px+16,778,['Ezért fordul puha kőzetben szinte lassulás nélkül, gránitban pedig döcögve, de nem akad el.','Kívül nem kell marni: a külső sarok 11,0 m-re jár a középponttól, a fal 11,2 m-re van.'],17,23,{w:732});
   // menetrend
   rc(60,914,1180,184,W,1.5,'#19497f');T(76,946,'Egy kanyar menete',27,{h:1});T(300,945,'negyedkör az íven: 14,1 m',18,{c:O});
   const st=[['Nyitás','0,35 s','A pajzsok kinyílnak.'],['Feszítés','0,4 s','Felfut az olajnyomás.'],['Fordulás','kőzettől függ','Mar, lép, mar, lép.'],['Lazítás','0,3 s','Leengedi a nyomást.'],['Behúzás','0,4 s','A pajzsok visszabújnak.'],['Gyorsítás','0,6 s','Vissza teljes tempóra.']];
-  st.forEach((r,i)=>{const x=80+i*193;el(x+13,984,13,13,W,1.6,B);T(x+13,990,i+1,17,{a:'middle'});T(x+34,991,r[0],24,{h:1});T(x+2,1030,r[1],i===2?22:26,{h:1,c:O});T(x+2,1060,r[2],16);if(i<5)ar(x+130,984,x+182,984,0,W,1.6)});
+  st.forEach((r,i)=>{const x=80+i*193;el(x+13,984,13,13,W,1.6,B);T(x+13,990,i+1,17,{a:'middle'});T(x+34,991,r[0],24,{h:1,w:96});T(x+2,1030,r[1],i===2?22:26,{h:1,c:O});T(x+2,1060,r[2],16,{w:180});if(i<5)ar(x+130,984,x+182,984,0,W,1.6)});
   stamp(4,'Kanyar')}
  // használat nyoma: hajtások, bögrefolt
  add(`<path d="M${Wd/2} 0V${Hd}" stroke="#fff" stroke-opacity=".08" stroke-width="3"/><path d="M${Wd/2+3} 0V${Hd}" stroke="#000" stroke-opacity=".12" stroke-width="3"/>`);
- document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${o.join('')}</svg>`};
+ document.getElementById('r').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}">${o.join('')}</svg>`;return TX};
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch(),IM={side:b64(path.join(D,'side_l.png'),'image/png'),up:b64(path.join(D,'up_l.png'),'image/png')};
 await Promise.all(['1-mi-hol-van','2-metszet','3-mukodes','4-kanyar'].map(async(k,i)=>{const p=await b.newPage({viewport:{width:1600,height:1130},deviceScaleFactor:2});p.on('pageerror',e=>console.log('HIBA',k,e.message));await p.setContent(html);await p.evaluate(`(${draw})(${i+1},${JSON.stringify(G)},${JSON.stringify(IM)})`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);await p.screenshot({path:path.join(OUT,k+'.jpg'),type:'jpeg',quality:92})}));
+const RT=path.join(__dirname,'..','..'),AS=path.join(RT,'assets','sheets'),LST=[];fs.mkdirSync(AS,{recursive:true});
+for(let i=0;i<4;i++){const p=await b.newPage({viewport:{width:1600,height:1130},deviceScaleFactor:1.5});p.on('pageerror',e=>console.log('HIBA',i,e.message));await p.setContent(html);await p.evaluate(()=>Promise.all(['17px PH','700 25px CV'].map(f=>document.fonts.load(f,'aőű'))));LST.push(await p.evaluate(`(${draw})(${i+1},${JSON.stringify(G)},${JSON.stringify(IM)},1)`));await p.waitForTimeout(500);const t=path.join(D,'bare'+(i+1)+'.png');await p.screenshot({path:t});execFileSync('python3',['-c','import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=66,method=6)',t,path.join(AS,'s'+(i+1)+'.webp')])}
+fs.writeFileSync(path.join(RT,'data','sheets.js'),`/* DrillBear™ – a tervlapok feliratai (v7.89). Ezt a fájlt a tools/blueprint/sheets.js állítja elő, kézzel ne módosítsd.
+   Lapméret 1600 × 1130. Egy felirat: [x, y (alapvonal), betűméret, szöveg, igazítás 0 bal 1 közép 2 jobb, címbetű, narancs, fedés, forgatás (fok), szélesség, sorok, sorköz]. */
+(function(W){'use strict';
+const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};
+W.SHEETD=F({W:1600,H:1130,DIR:'assets/sheets/',ZMAX:4,ZTAP:2.2,READ:.85,MAX:1.7,WHEEL:1.0015,TAP_PX:9,TAP_MS:350,SWIPE:.18,FIT_MIN:.55,FIT_STEP:.04,L:[
+${LST.map(l=>'['+l.map(t=>JSON.stringify(t)).join(',\n')+']').join(',\n')}]});
+if(typeof module!=='undefined'&&module.exports)module.exports=W.SHEETD;
+})(typeof window!=='undefined'?window:globalThis);
+`);
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});

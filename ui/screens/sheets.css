@@ -1,0 +1,36 @@
+/* DrillBear™ – tervlapok (v7.89): kártyák a Tudás fülön és a teljes képernyős néző (ui/screens/sheets.js). Réteg: screens.
+   A kézírás betűi (Caveat, Patrick Hand) csak a tervlapoknál töltődnek be; a cirill jeleket a Caveat adja, az arab, dévanágari és távol-keleti jeleket a játék betűi.
+   Licenc: SIL OFL 1.1 – assets/fonts/OFL-Caveat-PatrickHand.txt */
+@font-face{font-family:'DB Fej';font-weight:700;font-display:swap;src:url(../../assets/fonts/caveat-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'DB Fej';font-weight:700;font-display:swap;src:url(../../assets/fonts/caveat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'DB Fej';font-weight:700;font-display:swap;src:url(../../assets/fonts/caveat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:'DB Kez';font-weight:400;font-display:swap;src:url(../../assets/fonts/patrick-hand-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'DB Kez';font-weight:400;font-display:swap;src:url(../../assets/fonts/patrick-hand-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'DB Kez';font-weight:400;font-display:swap;size-adjust:112%;src:url(../../assets/fonts/caveat-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@layer screens{
+.tlG{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto 14px}
+.tlC{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;height:auto;min-height:92px;padding:12px 14px;text-align:start;white-space:normal;color:#eef5fb;
+ background:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 18px),#1a4d88}
+.tlC b{font:700 24px/1.05 'DB Fej',var(--hd-font);color:#ffb26b;overflow-wrap:anywhere}
+.tlC span{font-size:12px;opacity:.9}
+body:has(#tlOv)::after{content:none}
+#tlOv{position:fixed;inset:0;z-index:9500;background:#0d2747;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;direction:ltr}
+#tlOv .tlV{position:absolute;inset:calc(env(safe-area-inset-top,0px) + 58px) env(safe-area-inset-right,0px) calc(env(safe-area-inset-bottom,0px) + 62px) env(safe-area-inset-left,0px);overflow:hidden;touch-action:none;cursor:zoom-in;outline:none}
+#tlOv .tlV:focus-visible{box-shadow:inset 0 0 0 2px #ffb26b}
+.tlP{position:absolute;left:0;top:0;transform-origin:0 0;color:#eef5fb;background:#1a4d88}
+.tlP img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tlP.w .tlT{visibility:hidden}
+.tlT{position:absolute;left:0;top:0;width:max-content;white-space:nowrap;font-family:'DB Kez','IBM Plex Sans',sans-serif;font-weight:400;pointer-events:none;unicode-bidi:plaintext;text-align:left}
+.tlT.h{font-family:'DB Fej','Zilla Slab',serif;font-weight:700}
+.tlT.o{color:#ffb26b}
+.tlT.p{white-space:normal;overflow-wrap:break-word}
+.tlT i{display:inline-block;width:0;height:0}
+.tlT.a{direction:rtl;unicode-bidi:isolate}
+.tlT.a.p{text-align:right}
+#tlOv .tlX{position:absolute;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 7px)}
+.tlB{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);display:flex;justify-content:center;gap:12px}
+#tlOv .tlE{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,360px);height:auto;padding:14px;white-space:normal}
+#tlOv .tlE[hidden]{display:none}
+/* fekvő telefonon a gombok a lap mellé kerülnek, hogy a rajz nagyobb legyen */
+@media (max-height:480px) and (orientation:landscape){#tlOv .tlV{top:0;bottom:0;right:calc(env(safe-area-inset-right,0px) + 64px)}.tlB{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);flex-direction:column}}
+}

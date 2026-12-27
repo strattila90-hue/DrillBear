@@ -38,7 +38,7 @@ const LV={COND,LAKE,on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:
   if(S.st!=='idle')LV.sound(dt)},
  find(){const pool=LV.kind==='pipe'&&S.depth>3000?FINDS:FINDS.slice(0,7),f=pool[Math.floor(R()*pool.length)],rw=Math.round(15000*f[2]*(1+S.depth/1500)/1000)*1000;
   const tr=(W.I18N&&I18N.tr)||(q=>q);try{S.cash+=rw;if(typeof ding==='function')ding();if(typeof msg==='function')msg('{i:volcano} '+tr('Lávalelet')+': '+tr(f[0])+' – '+tr(f[1])+'. +'+ft(rw),1);if(typeof toast==='function')toast('{i:volcano} '+tr(f[0])+'! +'+ft(rw))}catch(e){}
-  LV.pop={n:tr(f[0]),t:0}},
+  if(W.DSC)DSC.lava(f[0]);LV.pop={n:tr(f[0]),t:0}},
  // mély bugyogás: rövid, lefelé csúszó szinusz-„pukkanások”
  sound(dt){LV.snd-=dt;if(LV.snd>0)return;LV.snd=.18+R()*.5;try{if(typeof AC==='undefined'||!AC||AC.state!=='running')return;const o=AC.createOscillator(),g=AC.createGain(),v=(S.set&&S.set.vol!=null?S.set.vol:60)/100*.06,f=70+R()*90;o.type='sine';o.frequency.setValueAtTime(f*1.8,AC.currentTime);o.frequency.exponentialRampToValueAtTime(f,AC.currentTime+.12);g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v,AC.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.22);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.25)}catch(e){}},
  // ---- látvány: a gép a láva „alatt” ----

@@ -27,10 +27,13 @@ const LY=[['Talaj (humusz, kavics)',0,3,10,'#7f4e1f',[['Kavics',200,15],['Humusz
 ['Külső mag (folyékony vas-nikkel)',2890e3,5150e3,500,'#ff9410',[['Vas–nikkel ötvözet',800,2e3],['Kén',100,800],['Ozmium',.02,8e6]]],
 ['Belső mag (szilárd vas-nikkel)',5150e3,6371e3,1500,'#ffde80',[['Szilárd vas–nikkel',1500,3500],['Irídium',.3,1.2e6]]]];
 // leletek: név, tól m, ig m, esély/m, kg, érték Ft, leírás
+// v7.89: elírt lelet-név a régi mentésekben (régi: új); betöltéskor a fdFix írja át
+const FDOLD={'K–Pg iridiumréteg':'K–Pg irídiumréteg'};
+const fdFix=o=>{for(const m of[o.fin,o.disc,o.dpf,o.far&&o.far.w&&o.far.w.dpf])if(m&&typeof m==='object'&&!Array.isArray(m))for(const k in FDOLD)if(Object.prototype.hasOwnProperty.call(m,k)){const n=FDOLD[k],a=+m[k]||0;m[n]=m===o.disc?1:(+m[n]||0)+a;delete m[k]}};
 const FD=[['Antropocén jelzőréteg',0,1,.1,.2,3e3,'Plutónium-239 és mikroműanyag: az atomkísérletek (1945-től) nyoma.'],
 ['Római ezüstdénár',0,3,.05,.01,8e3,'Kb. i. sz. 2. század.'],['Őskori cserépedény',1,3,.03,2,4.5e4,'Újkőkori település maradványa.'],
 ['Mamutagyar',5,60,.004,40,2.5e6,'Pleisztocén, kb. 30 ezer éves.'],['Miocén kagylófosszília',40,300,.02,.5,9e3,'Egykori tengerfenék, ~15 millió éves.'],
-['K–Pg iridiumréteg',140,170,.06,.2,6e6,'66 millió éve: a Chicxulub-becsapódás és a dinoszauruszok vége.'],
+['K–Pg irídiumréteg',140,170,.06,.2,6e6,'66 millió éve: a Chicxulub-becsapódás és a dinoszauruszok vége.'],
 ['Dinoszaurusz-csont',200,1500,.003,300,1.8e7,'Kréta kori ragadozó csontja.'],['Trilobita',1500,3000,.01,.3,4.5e5,'Kambrium, ~500 millió év.'],
 ['Permi kihalási réteg',2500,3500,.01,1,2e6,'252 millió éve: minden élet 90%-a eltűnt.'],['Sztromatolit',6e3,12e3,.005,25,3e6,'3,4 milliárd éves élet nyoma.'],
 ['Meteorit-vas',5e3,15e3,.003,80,5e6,'Földön kívüli vas-nikkel.'],['4,4 milliárd éves cirkon',15e3,3e4,.002,.001,2e8,'A Föld legősibb ismert anyaga.'],

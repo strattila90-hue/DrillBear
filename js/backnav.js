@@ -20,6 +20,7 @@ const STEP=[
  ()=>!!(W.GMO&&GMO.on&&W.GSC)&&(GSC.back(),true),
  ()=>!!(W.CERT&&CERT.on)&&(CERT.close(),true),
  ()=>!!(W.BOOK&&BOOK.on)&&(BOOK.close(),true),
+ ()=>!!(W.SHT&&SHT.on)&&(SHT.close(),true),
  ()=>!!(W.CUT&&CUT.on)&&(CUT.end(),true),
  ()=>!!(W.CIN&&CIN.on)&&(CIN.exit(),true),
  ()=>{const e=id('dlogDlg');if(e)e.remove();return !!e},
