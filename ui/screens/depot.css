@@ -109,3 +109,25 @@ html.dsk #v:not(.dr):not(.dp1)>*{max-width:880px}
 @media (prefers-reduced-motion:reduce){.dpipe.on u,.upT .fl{animation:none;transition:none}}
 /* kis kijelzőn a két vevőgomb felirata a gombon belül marad */
 @media (max-width:360px){.upBox .row>.b{min-width:0;padding-inline:6px!important;gap:2px!important;font-size:14px!important;letter-spacing:0!important;line-height:1.15}.upBox .row>.b .icn{width:14px;height:14px;flex:none;margin:0}}
+/* ===== v7.91: laptop, asztali gép, fekvő tábla – a jelenet kitölti a képernyőt =====
+   Fekvő, széles kijelzőn a jelenet a teljes szélességet és a fennmaradó magasságot kapja; az öt mérőgomb, a határidő és a fő gomb egy
+   sorba kerül alá. A jelenet nem kap CSS-nagyítást (a --uis zoom a vásznat elmosná), csak a gombsor; a vászon így a kijelző saját
+   felbontásán rajzol. Álló kijelzőn és telefonon a régi oszlopos elrendezés marad. */
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+ #v.dp1{padding:8px 10px}
+ html.dsk #v.dp1>.dpW,#v.dp1>.dpW{zoom:1;max-width:none;margin:0}
+ .dpW{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(240px,1.8fr);grid-template-rows:minmax(0,1fr) auto auto;
+  grid-template-areas:"sc sc sc" "tk up dl" "tk up bar";gap:8px}
+ .dpW>.dpSc{grid-area:sc;min-height:0}
+ .dpW>.dtx{grid-area:tk;align-items:stretch}
+ .dpW>.upS{grid-area:up}
+ .dpW>.dpDl{grid-area:dl;align-self:end}
+ .dpW>.dpBar,.dpW>.dpBar.idle{grid-area:bar;align-self:end}
+ /* a gomboknak nincs saját jelenet-sora: a sor magassága a határidő és a fő gomb együttes magassága, legalább a gombok kényelmes mérete */
+ .dpW .du-tile.upT{height:auto;min-height:clamp(74px,11vh,112px)}
+ .dpW>.dtx .dpipe{align-self:center}
+ /* nincs határidő-sor: a fő gomb a két sort kitölti */
+ .dpW>.dpBar:nth-child(4){grid-row:2/4}
+ html.dsk .dpW>.dtx,html.dsk .dpW>.upS,html.dsk .dpW>.dpDl,html.dsk .dpW>.dpBar{zoom:var(--uis,1)}
+ html.dpon #perfC.fx{top:calc(env(safe-area-inset-top,0px) + 120px)}
+}

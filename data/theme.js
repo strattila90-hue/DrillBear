@@ -329,6 +329,8 @@ W.THEMEDATA=Object.freeze({
   PIX:1.5,                      // egy pixel-art képpont ennyi CSS-képpont (mint a világnál)
   ZOOM_TALL:1.28,               // keskeny (álló) vásznon legfeljebb ennyivel nagyobb a telek, mint a szélesség (a széle kilóg, a magasság kitöltve)
   ZOOM_WIDE:1.45,               // fekvő vásznon legfeljebb ennyivel nagyobb, mint ami a magasságba fér
+  ZOOM_WIDE_BIG:1.15,           // v7.91: magas (laptop) vásznon ennyi – a kémény, a konténerek és a kocsik is beférnek; köztes magasságon átmenet
+  BIG_H:Object.freeze([240,420]),// a vászon CSS-magassága (px), amelyen a ZOOM_WIDE -> ZOOM_WIDE_BIG átmenet kezdődik és véget ér
   FOCUS:Object.freeze([26,22,2]),// a kép közepére kerülő pont (a telep közepe): x, y, z
   BG:'#3e5726',                 // a telken túli táj
   WS:Object.freeze([2,12,15,15,7]),// műhely: x, y, szélesség (x), mélység (y), falmagasság
