@@ -229,7 +229,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
     a világpuffer (THEME.buf), az effekt-pufferek (HDFX) és az ég-/textúra-gyorsítótár eldobása (THEME.flush), fúrás nézetben a látható #cv is
     újra létrejön (view()). Telefonon igazolandó, hogy a tartós lassulást megszünteti-e; automatikusan nem fut. Nem képkockánkénti. */
  rebuild(){let w=false;try{if(W.THEME&&THEME.flush)THEME.flush()}catch(e){}
-  try{if(typeof tab!=='undefined'&&tab===0&&typeof view==='function'){view();w=true}}catch(e){}
+  try{if(typeof tab!=='undefined'&&tab===0&&typeof view==='function'){view(true)/* v7.91: új vászon (js/keepcv.js nélkül) */;w=true}}catch(e){}
   if(W.DLOG&&DLOG.diag)try{DLOG.diag('r',w?'w':'')}catch(e){}return w},
  show(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;let m=d.getElementById('natDlg');if(m)m.remove();
   DIAG.askHint();m=d.createElement('div');m.id='natDlg';
