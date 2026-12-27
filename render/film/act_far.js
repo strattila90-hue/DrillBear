@@ -22,7 +22,8 @@ const shaft=(t,ty,z,sc,v,bh)=>{const x=G.x,w=G.w,H=G.h,k=G.dp,cx=w/2,hw=70*z,sh=
 const behind=(t,z)=>{const u=t-1.8,x=G.x,w=G.w,H=G.h,i=G.I.gc,hb=beat(t,HB),ex=F.win(u,.1,.6,1.9,2.8);G.scr();x.globalCompositeOperation='multiply';x.fillStyle='#4a241c';G.al(.86);x.fillRect(0,0,w,H);G.nor();if(ex<=0||!i)return;
  const s=Math.max(w,H)/900*(1.5-.2*u),X=w/2-450*s+14*Math.sin(t*.7),V=H*.62-430*s+H*.13*u;x.globalCompositeOperation='lighter';G.al(ex*(.4+.12*hb));x.drawImage(i,X,V,i.width*s,i.height*s);G.nor()};
 // a mag sötétjében újra dobban valami; a két szem még utánuk néz, aztán békésen lecsukódik; a gép orral fölfelé menekül a beomló járat és a láva elől
-const K=W.GROMOR,EY=t=>F.win(t,.05,.4,.95,1.6);
+const K=W.GROMOR;
+const EY=t=>F.win(t,.05,.4,.95,1.6);
 A.chase=(t,d)=>{const x=G.x,w=G.w,H=G.h,z=Math.min(w,H)/390,hb=beat(t,HB);
  if(t<1.8){const q=F.in3(F.seg(t,.35,1.75)),X=F.lerp(500,700,q),V=F.lerp(280,-420,q);G.view(D.CAM.coil,1.2+t*.5,3*F.hit(t,1.2,.5),0);x.save();x.translate(450,440);x.rotate(.16*F.ss(t,.2,1.8));x.translate(-450,-440);G.im('gc',0,0);G.gromorHead(408,580-4*hb,.58,.02,0,EY(t),0,t);x.restore();
   G.glow(1,450,440,420,420,.2*hb);x.fillStyle='#040305';G.al(.88-.5*Math.min(1,hb));x.fillRect(-900,-900,2700,2700);x.globalAlpha=1;
