@@ -36,7 +36,7 @@ class Pic:
         r=np.dstack([np.clip(b[...,:3]/al,0,255),np.where(b[...,3]>118,255,0)]).astype('uint8');return Image.fromarray(r).resize((w*g,h*g),0)
 SK=dict(b=(240,176,132),l=(250,200,158),s=(212,138,98),d=(176,98,66))
 HR=dict(d=(58,26,18),m=(104,50,28),l=(148,80,40),h=(196,120,62))
-def lina_head(mood=0):
+def lina_head(mood=0,shut=0,say=0):
     """Lina feje a m3 kép helyén (226 x 336). mood: 0 figyel, 1 mosoly, 2 rémület/ámulat"""
     p=Pic(226,336)
     # lófarok
@@ -52,6 +52,8 @@ def lina_head(mood=0):
     # szemek
     H=1.5 if mood==2 else 0
     for x,w,s in((116,7.2,1),(138.5,5.2,0)):
+        if shut:
+            y=54-(0 if s else 1.6);p.line([(x-w-.6,y-.6),(x-w*.4,y+1.8),(x+w*.4,y+1.6),(x+w+.4,y-1)],INK,2.4,f,taper=.3);p.line([(x-w*.7,y-4.4),(x,y-5.6),(x+w*.8,y-4.4)],SK['s'],1.8,f,taper=.4);b=42-(0 if s else 1.6);p.line([(x-w-1,b+2.6),(x-1,b-1.6),(x+w,b-.2)] if s else [(x-w,b+.4),(x,b-1.4),(x+w,b+1.6)],HR['d'],2.7,taper=.45);continue
         y=52-(0 if s else 1.6);e=p.fill([(x-w,y+1),(x-w*.5,y-4.6-H),(x+w*.45,y-4.8-H),(x+w,y-.4),(x+w*.6,y+4.2),(x-w*.5,y+4.4)],(250,244,232))
         ix=x+w*(.24 if s else .12);p.fill([(ix-3.6,y),(ix-1.6,y-5.6-H),(ix+1.8,y-5.6-H),(ix+3.7,y),(ix+1.7,y+4.4),(ix-1.7,y+4.4)],(70,92,62),e);p.fill([(ix-1.9,y),(ix,y-3.2),(ix+1.9,y),(ix,y+2.8)],(20,16,16),e);p.fill([(ix+.3,y-4.4),(ix+2.7,y-4.4),(ix+2.7,y-1.8),(ix+.3,y-1.8)],(255,255,255),None,smooth=False)
         p.line([(x-w-2.6,y-1.4),(x-w*.6,y-4.9-H),(x+w*.3,y-5.8-H),(x+w+.4,y-1.6)] if s else [(x-w,y-1),(x-w*.4,y-5-H),(x+w*.5,y-5.6-H),(x+w+1,y-2.4)],INK,2.5,taper=.35)
@@ -60,7 +62,8 @@ def lina_head(mood=0):
         b=41-H*2-(0 if s else 1.6);p.line([(x-w-1,b+2.6),(x-1,b-1.6),(x+w,b-.2)] if s else [(x-w,b+.4),(x,b-1.4),(x+w,b+1.6)],HR['d'],2.7,taper=.45)
     # orr, száj
     p.line([(134,56),(138,62),(139.5,65)],SK['s'],1.8);p.line([(139.5,64.5),(137,67.4),(133,66.8)],SK['d'],2)
-    if mood==2:
+    if say:p.fill([(126,75.6),(132,74),(139,74.6),(136,79),(130,80)],(120,40,34),f,out=.8);p.line([(128.6,75.8),(136.6,75.4)],(250,240,228),1.6,f)
+    elif mood==2:
         p.fill([(127,75),(133,72.4),(139,74),(138,79),(132,81.4),(127.6,79)],(110,34,30),f,out=1);p.fill([(129,75.4),(133,73.8),(137.6,74.8),(133,76)],(250,240,228),f)
     else:
         u=3 if mood else .6;p.line([(123.6,75.4-u),(129,76),(135,75.6),(141,73.4-u*.5)],(134,52,42),2.2,f,taper=.3);p.line([(128.6,78.8),(133,79.6),(137,78.4)],(208,104,84),2.4,f,taper=.4)
@@ -86,27 +89,49 @@ def paste(d,s,x=0,y=0):t=Image.new('RGBA',d.size,(0,0,0,0));t.paste(s,(x,y));ret
 def small(im,w,h):# kicsinyítés éles széllel, sötét körvonallal
     a=np.array(im).astype('float32');a[...,:3]*=a[...,3:]/255;b=np.dstack([np.array(Image.fromarray(a[...,i]).resize((w,h),Image.BOX)) for i in range(4)]);al=np.maximum(b[...,3:],1e-3)/255
     return Image.fromarray(np.dstack([np.clip(b[...,:3]/al,0,255),np.where(b[...,3]>118,255,0)]).astype('uint8'))
-def lina(mood,m3):# ülő Lina, derékig használjuk; a válla keskenyebb Maxénál
+def rim(im):# ahol a rajz széléről hiányzik a sötét körvonal, pótolja
+    a=np.array(im);on=a[...,3]>0;q=np.pad(on,2);e=on&~(q[4:,2:-2]&q[:-4,2:-2]&q[2:-2,4:]&q[2:-2,:-4]);e[-2:]=False;l=a[...,:3].astype(int).sum(2)>230;a[e&l,:3]=INK;return Image.fromarray(a)
+def clean(im):# az alapkép háttérmaradványai: a kar mögött, a térd mellett, a láda
+    a=np.array(im);r,g,b=[a[...,i].astype(int) for i in range(3)];yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]];tan=(r>b+14)&(r>70)
+    a[tan&(((xx>=139)&(xx<=151)&(yy>=163)&(yy<=186))|((xx>=181)&(yy>=174)&(yy<=204))),3]=0;k=Image.new('L',im.size,0);d=ImageDraw.Draw(k)
+    for P in([(0,202),(39,204),(45,219),(66,231),(86,236),(91,250),(91,336),(0,336)],[(133,238),(147,238),(150,233),(161,233),(162,336),(133,336)]):d.polygon(P,fill=255)
+    a[np.array(k)>0,3]=0;return rim(Image.fromarray(a))
+def max_face(m,shut=0,say=0):
+    p=Pic(226,336);sk=(242,178,134)
+    if shut:
+        for x,y,w in((117,54,8.6),(140,48.6,5.4)):p.fill([(x-w,y-5),(x+w,y-6),(x+w,y+4.6),(x-w,y+5)],sk,smooth=False);p.line([(x-w,y),(x-w*.3,y+2.4),(x+w*.5,y+2),(x+w,y-.6)],INK,2.6);p.line([(x-w*.6,y-4),(x+w*.6,y-4.4)],SK['s'],1.6)
+    if say:p.fill([(124,72),(144,70),(144,81),(126,82)],sk,smooth=False);p.fill([(126,75),(134,73.6),(143,73),(140,79),(132,80.4)],(112,38,32),out=.9);p.line([(129,75.4),(140,74.4)],(250,240,228),1.7)
+    return paste(m,p.out())
+def diff(a,b,g=2):# csak a megváltozott rész, a helyével
+    x,y=np.array(a).astype(int),np.array(b).astype(int);d=np.abs(x-y).sum(2)>0;Y,X=np.where(d);x0,y0,x1,y1=max(0,X.min()-g),max(0,Y.min()-g),X.max()+1+g,Y.max()+1+g;return b.crop((x0,y0,x1,y1)),x0,y0
+def lina(mood,m3,shut=0,say=0):# ülő Lina, derékig használjuk; a válla keskenyebb Maxénál
     b=np.array(m3);yy,xx=np.mgrid[0:336,0:226];keep=(yy>=93)|((xx<104)&(yy>=84));skin=(b[...,0].astype(int)-b[...,2]>60)&(b[...,0]>150)&(yy<125);b[...,3]=np.where(keep&~skin,b[...,3],0)
-    t=small(dress(Image.fromarray(b)),204,336);o=paste(Image.new('RGBA',m3.size,(0,0,0,0)),lina_head(mood));return paste(o,t,12,0)
+    t=small(dress(Image.fromarray(b)),204,336);o=paste(Image.new('RGBA',m3.size,(0,0,0,0)),lina_head(mood,shut,say));return paste(o,t,12,0)
 JEAN=dict(b=(62,92,120),l=(92,126,152),d=(38,58,84));TAN=dict(b=(150,136,92),l=(182,168,120),d=(104,92,60));CRM=dict(b=(210,192,158),l=(236,222,192),d=(154,134,104));GRY=dict(b=(120,134,142),l=(160,174,178),d=(78,90,100));BOOT=dict(b=(92,56,34),l=(132,86,52),d=(54,30,20))
-def kid(head,who,pose):
+def kid(head,who,pose,d=0):
     """gyerek, talpa (50,134); who 0 Max, 1 Lina; pose 0 ásóval, 1 jegyzetfüzettel, 2 evezővel áll"""
     p=Pic(110,140);T,S=(JEAN,TAN) if not who else (GRY,CRM)
     for x in(40,56):
         l=p.fill([(x-6,92),(x+7,92),(x+6.4,112),(x-5.4,112)],T['b'],out=1.6);p.line([(x-2,94),(x-2.4,110)],T['l'],2.4,l);p.fill([(x-4,112),(x+5,112),(x+4.4,123),(x-3.4,123)],SK['b'],out=1.6);p.fill([(x-5,122),(x+5,122),(x+11,128),(x+11,133),(x-5,133)],BOOT['b'],out=1.6);p.line([(x+1,126),(x+8,129)],BOOT['l'],1.8)
     b=p.fill([(34,60),(64,60),(67,78),(65,96),(34,96),(32,78)],S['b'],out=1.8);p.fill([(37,72),(61,72),(64,97),(35,97)],T['b'],b);p.line([(38,60),(40,74)],T['b'],4,b);p.line([(60,60),(58,74)],T['b'],4,b);p.line([(39,74),(60,74)],T['l'],1.8,b);p.fill([(44,79),(55,79),(54,88),(45,88)],T['d'],b);p.fill([(45,80.4),(54,80.4),(53,86.6),(46,86.6)],T['b'],b)
-    def arm(P,Q):p.line(P,INK,10.5);p.line(P,S['b'],7);p.line([(x-1,y-1) for x,y in P],S['l'],2);p.line(Q,INK,8.4);p.line(Q,SK['b'],5.2)
-    if pose==0:# ásó
-        p.line([(84,52),(74,118)],INK,5.6);p.line([(84,52),(74,118)],(146,98,54),2.8);p.line([(79,50),(90,53)],INK,6);p.line([(79,50),(90,53)],(146,98,54),3);p.fill([(68,112),(80,114),(79,128),(72,136),(66,126)],(136,142,146),out=1.8);p.line([(71,115),(70,126)],(196,200,198),2)
-        arm([(62,64),(68,76)],[(68,76),(80,72)]);arm([(37,64),(38,80)],[(38,80),(56,90),(76,92)])
-    elif pose==1:# jegyzetfüzet
-        arm([(37,64),(38,80)],[(38,80),(56,84)]);p.fill([(54,68),(78,72),(74,92),(51,88)],(116,58,40),out=1.6,smooth=False);p.fill([(56,66),(77,69.6),(73.6,88),(53,84.6)],(240,230,204),smooth=False)
-        for k in range(4):p.line([(58-k*.6,71+k*3.6),(73-k*.6,73.4+k*3.6)],(150,136,116),1)
-        arm([(63,64),(72,76)],[(72,76),(66,82)]);p.line([(66,81),(71,71)],(222,168,60),1.8)
-    else:
-        p.line([(86,30),(70,136)],INK,5.6);p.line([(86,30),(70,136)],(146,98,54),2.8);arm([(62,64),(70,70)],[(70,70),(80,60)]);arm([(37,64),(44,80)],[(44,80),(60,86),(76,88)])
-    im=p.out();hd=head.crop((40,0,160,112));h=small(hd,66,62);t=Image.new('RGBA',im.size,(0,0,0,0));t.paste(h,(7 if who else 2,8));n=Pic(110,140);n.line([(50,56),(50,64)],SK['s'],11);return paste(paste(n.out(),im),t)
+    def arm(P,Q):p.line(P,INK,10.5);p.line(P,S['b'],7);p.line([(x-1,y-1) for x,y in P],S['l'],2);p.line(Q,INK,8);p.line(Q,SK['b'],5);p.line([(x+.4,y+1.6) for x,y in Q],SK['s'],1.4)
+    def fist(x,y,a):# markoló kézfej: kézhát, négy ujj a nyélen, hüvelykujj; a: a nyél iránya
+        c,q=np.cos(a),np.sin(a);R=lambda u,v:(x+u*c-v*q,y+u*q+v*c);H=[R(-5,-4),R(5,-4),R(5.4,2.6),R(0,4.4),R(-5.4,2.6)];p.fill(H,SK['b'],out=1.2)
+        for k in(-2.6,0,2.6):p.line([R(k,-3.4),R(k,1.6)],SK['d'],.9)
+        p.line([R(-4.4,2.4),R(1.6,3)],SK['l'],1.6)
+    if pose==0:# ásó; d: ennyivel emeli
+        dy=-d;L=lambda *P:[(x,y+dy) for x,y in P];p.line(L((84,50),(74,118)),INK,5.6);p.line(L((84,50),(74,118)),(146,98,54),3);p.line(L((78,48),(91,50)),INK,6.4);p.line(L((78,48),(91,50)),(146,98,54),3.4);p.fill(L((67,111),(81,113),(80,127),(72,137),(65,125)),(136,142,146),out=1.6);p.line(L((71,115),(70,127)),(204,208,206),2);p.line(L((77,115),(76,126)),(92,98,104),1.6)
+        if d>8:p.fill(L((64,110),(70,103),(79,105),(83,113),(74,115)),(92,58,34),out=1.4);p.line(L((69,107),(76,107)),(134,90,54),2)
+        A,Bb=(82,64+dy),(77,95+dy);arm([(62,64),(68,74+dy*.4)],[(68,74+dy*.4),A]);fist(*A,1.72);arm([(37,64),(40,80+dy*.3)],[(40,80+dy*.3),(56,91+dy*.6),Bb]);fist(*Bb,1.72)
+    elif pose==1:# jegyzetfüzet: a bal kéz alulról tartja, a jobb ír
+        arm([(37,64),(38,80)],[(38,80),(50,86)]);p.fill([(54,68),(78,72),(74,92),(51,88)],(116,58,40),out=1.6,smooth=False);p.fill([(56,66),(77,69.6),(73.6,88),(53,84.6)],(240,230,204),smooth=False)
+        for k in range(4):p.line([(58-k*.6,70+k*3.6),((73 if k<2 or d else 66)-k*.6,72.4+k*3.6)],(150,136,116),1)
+        for k in range(4):p.line([(50+k*3.4,90+k*.6),(52+k*3.4,84.6+k*.6)],INK,4);p.line([(50+k*3.4,90+k*.6),(52+k*3.4,84.6+k*.6)],SK['b'],2.6)
+        hx,hy=66+d,80-d*.3;arm([(63,64),(75,74)],[(75,74),(hx+5,hy-1)]);p.fill([(hx-2,hy-4),(hx+5,hy-5),(hx+7,hy+1),(hx+2,hy+4),(hx-3,hy+1)],SK['b'],out=1.2);p.line([(hx-8,hy+7),(hx+8,hy-14)],INK,3.8);p.line([(hx-7,hy+5.6),(hx+8,hy-14)],(236,182,66),2.2);p.fill([(hx+1,hy-5),(hx+6,hy-3),(hx+5,hy),(hx,hy-1.4)],SK['b'],out=.8);p.line([(hx-1,hy-1),(hx+4,hy-2)],SK['d'],.9);p.line([(hx,hy+1.4),(hx+4,hy+.8)],SK['d'],.9)
+    else:# csáklya; d: ennyit dől
+        X=lambda y:78+d*(80-y)/50-(y-80)*.15;p.line([(X(26),26),(X(137),137)],INK,5.6);p.line([(X(26),26),(X(137),137)],(146,98,54),3);p.line([(X(28)-.8,28),(X(135)-.8,135)],(186,134,82),1);w=1.72-d*.02
+        arm([(62,64),(70,71)],[(70,71),(X(60),60)]);fist(X(60),60,w);arm([(37,64),(43,80)],[(43,80),(58,88),(X(90),90)]);fist(X(90),90,w)
+    im=p.out(1);hd=head.crop((40,0,160,112));h=small(hd,66,62);t=Image.new('RGBA',im.size,(0,0,0,0));t.paste(h,(7 if who else 2,8));n=Pic(110,140);n.line([(50,56),(50,64)],SK['s'],11);return paste(paste(n.out(1),im),t)
 STL=dict(k=(20,17,17),d=(34,30,30),b=(54,49,47),l=(84,76,70),h=(128,116,102));COP=dict(d=(78,36,20),b=(150,78,40),l=(204,122,64),h=(246,186,112));BRS=dict(d=(92,64,26),b=(164,120,50),l=(220,178,86),h=(255,232,150))
 def bolt(p,x,y,r,C):p.line([(x,y),(x,y)],STL['k'],r*2+3);p.line([(x,y),(x,y)],C['b'],r*2);p.line([(x-r*.3,y-r*.3),(x-r*.3,y-r*.3)],C['h'],r*.8)
 def ring(p,x,y,R,w,C,n=0):
@@ -196,30 +221,41 @@ def figure():
     """a befektető árnyalakja hátulról, derékig, 240 x 330"""
     p=Pic(240,330);m=p.fill([(20,330),(22,190),(40,142),(88,122),(98,104),(142,104),(152,122),(200,142),(218,190),(220,330)],(12,11,13),out=2);p.fill([(84,60),(88,26),(120,10),(152,26),(156,60),(148,96),(120,112),(92,96)],(15,13,14),out=2);p.line([(196,144),(212,192),(214,326)],(118,82,48),2.6,m,taper=.3);p.line([(152,28),(155,60),(147,92)],(118,82,48),2.4,taper=.5);p.fill([(96,108),(144,108),(150,126),(90,126)],(34,30,30),m);return p.out()
 def stand(l0,fb):# álló Lina a k5 kép testéből, a feje a saját rajza
-    k=fb.crop((302,676,380,852));a=np.array(k);yy,xx=np.mgrid[0:176,0:78];a[...,3]=np.where((yy<50)|((xx<22)&(yy<90)),0,a[...,3]);b=dress(Image.fromarray(a));o=Image.new('RGBA',(100,190),(0,0,0,0));h=small(l0.crop((40,0,160,122)),68,69);t=Image.new('RGBA',o.size,(0,0,0,0));t.paste(b,(10,14));o=paste(o,t);t=Image.new('RGBA',o.size,(0,0,0,0));t.paste(h.transpose(0),(14,13));p=Pic(100,190);p.line([(33,74),(27,92)],INK,16);p.line([(33,74),(27,92)],CRM['b'],12);p.line([(30,74),(25,90)],CRM['l'],3);p.line([(27,94),(44,104)],INK,11);p.line([(27,94),(44,104)],SK['b'],7.4);p.fill([(34,84),(62,90),(58,116),(30,110)],(38,36,38),out=2,smooth=False);p.fill([(37,87),(59,92),(56,112),(33,107)],(150,70,40),smooth=False);p.line([(40,100),(46,94),(53,102)],(255,190,110),1.8);return paste(paste(o,p.out()),t)
+    k=fb.crop((302,676,380,852));a=np.array(k);yy,xx=np.mgrid[0:176,0:78];a[...,3]=np.where((yy<50)|((xx<22)&(yy<90)),0,a[...,3]);b=dress(Image.fromarray(a));o=Image.new('RGBA',(100,190),(0,0,0,0));h=small(l0.crop((40,0,160,122)),68,69);t=Image.new('RGBA',o.size,(0,0,0,0));t.paste(b,(10,14));o=paste(o,t);t=Image.new('RGBA',o.size,(0,0,0,0));t.paste(h.transpose(0),(14,13));p=Pic(100,190);p.line([(33,74),(27,92)],INK,16);p.line([(33,74),(27,92)],CRM['b'],12);p.line([(30,74),(25,90)],CRM['l'],3);p.line([(27,94),(44,104)],INK,11);p.line([(27,94),(44,104)],SK['b'],7.4);p.fill([(34,84),(62,90),(58,116),(30,110)],(38,36,38),out=2,smooth=False);p.fill([(37,87),(59,92),(56,112),(33,107)],(150,70,40),smooth=False);p.line([(40,100),(46,94),(53,102)],(255,190,110),1.8)
+    for i in range(4):p.line([(29+i*.2,97+i*3.6),(37.4,98+i*3.6)],INK,5);p.line([(30,97+i*3.6),(37,98+i*3.6)],SK['b' if i<3 else 's'],3)# az ujjak a tábla szélén
+    return paste(paste(o,p.out()),t)
 def sheet():
-    fa=Image.open(R+'fa.webp').convert('RGBA');fb=Image.open(R+'fb.webp').convert('RGBA');o={};m3=fa.crop((284,422,510,758));C=(0,0,226,232);o['max']=m3.crop(C)
-    L=[lina(i,m3) for i in range(3)]
-    for i in range(3):o['l%d'%i]=L[i].crop(C)
-    for n in('max','l0','l1','l2'):# a láda sarka nem kell: a szék takarja
-        q=np.array(o[n]);q[208:,:44,3]=0;o[n]=Image.fromarray(q)
-    H=[lina_head(i) for i in range(3)];mh=m3.copy();a=np.array(mh);yy,xx=np.mgrid[0:336,0:226];a[(yy>93)|((yy>80)&(xx<100))]=0;mh=Image.fromarray(a)
-    o['kx0'],o['kl1'],o['kx2'],o['kl2']=kid(mh,0,0),kid(H[0],1,1),kid(mh,0,2),kid(H[2],1,1);o['ls']=stand(H[0],fb)
+    fa=Image.open(R+'fa.webp').convert('RGBA');fb=Image.open(R+'fb.webp').convert('RGBA');o={};m3=clean(fa.crop((284,422,510,758)));C=(0,0,226,250);o['max']=m3.crop(C)
+    for i in range(3):o['l%d'%i]=rim(lina(i,m3)).crop(C)
+    M=lambda shut=0,say=0:max_face(m3,shut,say).crop(C);L=lambda shut=0,say=0:rim(lina(0,m3,shut,say)).crop(C)
+    o['maxb'],o['maxs'],o['lb'],o['ls']=diff(o['max'],M(1)),diff(o['max'],M(0,1)),diff(o['l0'],L(1)),diff(o['l0'],L(0,1))
+    def hd(shut=0,say=0):a=np.array(max_face(m3,shut,say));yy,xx=np.mgrid[0:336,0:226];a[(yy>93)|((yy>80)&(xx<100))]=0;return Image.fromarray(a)
+    H=[lina_head(i) for i in range(3)];mh=hd()
+    for i,d in enumerate((0,7,14)):o['kx%d'%i]=kid(mh,0,0,d)
+    for i,d in enumerate((-9,0,9)):o['kp%d'%i]=kid(mh,0,2,d)
+    for i,d in enumerate((0,5)):o['kl%d'%i]=kid(H[0],1,1,d)
+    o['kla']=kid(H[2],1,1)
+    o['kxb'],o['kxs'],o['klb'],o['kls']=diff(o['kx0'],kid(hd(1),0,0),1),diff(o['kx0'],kid(hd(0,1),0,0),1),diff(o['kl0'],kid(lina_head(0,1),1,1),1),diff(o['kl0'],kid(lina_head(0,0,1),1,1),1)
+    o['lst']=stand(H[0],fb);o['lstb']=diff(o['lst'],stand(lina_head(0,1),fb),1)
     o['cab'],o['con'],o['seat'],o['cry'],o['claw'],o['wr'],o['bkc'],o['raft'],o['fig']=cabin(),console(),seat(),crystal(),claw(),wrench(),book(),raft(),figure();return o
 if __name__=='__main__':
     o=sheet()
     if len(sys.argv)>1:
-        for k,v in o.items():v.save(os.path.join(sys.argv[1],'ep_'+k+'.png'))
+        for k,v in o.items():(v[0] if isinstance(v,tuple) else v).save(os.path.join(sys.argv[1],'ep_'+k+'.png'))
     # egy lapra: név → [x, y, szél, mag]; a fülke, a pult és a szereplők külön képen, hogy a kicsinyítés ne keverje őket
     import json
     D=R+'ep/';os.makedirs(D,exist_ok=True);AT={}
-    for f,W0,names in(('ec',1000,('cab','con')),('ep',920,('max','l0','l1','l2','kx0','kl1','kx2','kl2','ls','seat','cry','claw','wr','bkc','raft','fig'))):
+    off={k:v[1:] for k,v in o.items() if isinstance(v,tuple)};o={k:(v[0] if isinstance(v,tuple) else v) for k,v in o.items()}
+    big=[n for n in o if n not in('cab','con')];big.sort(key=lambda n:-o[n].size[1])
+    for f,W0,names in(('ec',1000,('cab','con')),('ep',920,big)):
         x=y=h=0;pl=[]
         for n in names:
             w,k=o[n].size
             if x+w>W0:x=0;y+=h+2;h=0
-            pl.append((n,x,y));AT[n]=[f,x,y,w,k];x+=w+2;h=max(h,k)
+            pl.append((n,x,y));AT[n]=[f,x,y,w,k]+[int(v) for v in off.get(n,())];x+=w+2;h=max(h,k)
         c=Image.new('RGBA',(W0,y+h),(0,0,0,0))
         for n,X,Y in pl:c.paste(o[n],(X,Y))
         c.save(D+f+'.webp',quality=82,method=6,alpha_quality=90);print(f,c.size,os.path.getsize(D+f+'.webp'))
-    print(json.dumps(AT))
+    # a helyek a data/scenes.js AT táblájába
+    import re
+    P=R+'../../data/scenes.js';q=open(P).read();q=re.sub(r' AT:\{.*?\},(?=\n CAB)',lambda _:' AT:{'+','.join(k+':'+json.dumps(v,separators=(',',':')).replace('"',"'") for k,v in AT.items())+'},',q,flags=re.S);open(P,'w').write(q)

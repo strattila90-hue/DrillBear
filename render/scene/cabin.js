@@ -1,8 +1,11 @@
 /* DrillBear™ – átvezetők: a vezetőfülke Maxszal és Linával (v7.85). A fülke, a pult és a két alak közös minden jelenetben; az ablakon át látszó képet a jelenet adja. */
 (function(W){
 'use strict';
-const G=W.FSTG,F=W.FTL,D=W.SCENES,B=D.CAB,PI2=Math.PI*2;
-const E=W.EPS={A:{},
+const G=W.FSTG,F=W.FTL,D=W.SCENES,B=D.CAB,PI2=Math.PI*2,h=F.h;
+const E=W.EPS={A:{},say:0,/* ki beszél most: 0 senki, 1 Max, 2 Lina */
+ // pislogás (2–5 mp-enként) és beszélő száj a fejre; n: b/s végű foltok neve, a fej képe x,y sarokkal, nagyítás, tükrözés
+ face(n,base,x,y,z,fl,t,sd,who){const q=(t+sd*1.37)/3.3,k=Math.floor(q),f=(q-k)*3.3-1.9*h(k+sd*13);if(f>0&&f<.13)E.pt(n+'b',base,x,y,z,fl);if(E.say===who&&h(Math.floor(t*8.5)+sd)>.42)E.pt(n+'s',base,x,y,z,fl)},
+ pt(n,base,x,y,z,fl){const a=D.AT[n],b=D.AT[base];if(a)E.sp(n,x+(fl?b[3]-a[5]-a[3]:a[5])*z,y+a[6]*z,z,fl)},
  // rajzkészlet egy eleme: bal felső sarok, nagyítás, tükrözés, dőlés a közepe körül
  sp(n,x,y,z,fl,ro){const a=D.AT[n],i=G.I[a[0]],q=G.x;if(!i)return;z=z||1;const o=q.imageSmoothingEnabled;q.save();q.translate(x+a[3]*z/2,y+a[4]*z/2);if(ro)q.rotate(ro);q.scale(fl?-z:z,z);q.imageSmoothingEnabled=true;q.drawImage(i,a[1],a[2],a[3],a[4],-a[3]/2,-a[4]/2,a[3],a[4]);q.imageSmoothingEnabled=o;q.restore()},
  // színes félhomály a jelenet egészén (szorzó mód)
@@ -14,8 +17,8 @@ const E=W.EPS={A:{},
   x.fillStyle='#0b0a0b';x.fillRect(-1500,-900,4000,3000);x.save();x.beginPath();x.arc(w[0],w[1],w[2],0,PI2);x.clip();o.win(t);x.restore();
   x.save();x.translate(-1000,0);E.sp('cab',0,0);x.restore();x.save();x.translate(1000,0);E.sp('cab',0,0);x.restore();E.sp('cab',0,0);
   G.glow(o.key[0],w[0],w[1],330,330,o.key[1]*.5);
-  for(let k=0;k<2;k++){const X=500+(k?sp:-sp),br=Math.sin(t*1.7+k*1.9)*1.2,up=fl*(16+6*Math.sin(t*1.1+k*2));E.sp('seat',X-95,B.Y-44);x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(X+(k?-6:6),B.Y+140,84,120,0,0,PI2);x.fill();
-   E.sp(k?o.l:o.m,X-113+(k?-6:6),B.Y+br-up,1,k)
+  for(let k=0;k<2;k++){const X=500+(k?sp:-sp),br=Math.sin(t*1.7+k*1.9)*1.2,up=fl*(13+5*Math.sin(t*1.1+k*2)),nod=E.say===k+1?1.2*Math.sin(t*6.5):0;E.sp('seat',X-95,B.Y-44);x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(X+(k?-6:6),B.Y+140,84,120,0,0,PI2);x.fill();
+   E.sp(k?o.l:o.m,X-113+(k?-6:6),B.Y+br-up+nod,1,k);E.face(k?'l':'max',k?o.l:o.m,X-113+(k?-6:6),B.Y+br-up+nod,1,k,t,k+1,k+1)
    // az ablak fénye a fejek belső oldalán
    ;G.glow(o.key[0],X+(k?-34:34),B.Y+48-up,70,90,o.key[1]*.42)}
   for(let k=-1;k<2;k++)E.sp('con',k*1000,B.CON);
