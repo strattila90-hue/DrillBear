@@ -1,6 +1,6 @@
 # Terv: játékbeli átvezetők Maxszal és Linával
 
-Állapot: **a tulajdonos jóváhagyta (a 10. pont négy döntésével és a feliratokkal). Az 1. és 2. lépés kész és jóváhagyott, a 3. (v7.85) elkészült, jóváhagyásra vár.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
+Állapot: **a tulajdonos jóváhagyta (a 10. pont négy döntésével és a feliratokkal). Az 1. és 2. lépés kész és jóváhagyott, a 3. (v7.85) elkészült, jóváhagyva.** Alap: v7.83. Forrás: a tulajdonos kilencjelenetes forgatókönyve. A feliratok mind a 12 nyelven: `docs/FELIRATOK_atvezetok.md`.
 
 ## 1. Alapelvek
 - **Nyolc rövid jelenet** (12–16 mp), a megadott mélység első elérésekor. A kilencedik, az érkezés, a meglévő zárófilm.
@@ -50,7 +50,7 @@ A `TERV_gromor.md` 6/b pontja marad, három változtatással:
 - **Pikkely helyett kristály:** a csendes elhaladás után jön a 6. és a 7. jelenet. A kristály relikvia lesz, és tartósan 10%-kal csökkenti a vágóél melegedését (kiinduló érték, játékpróbán pontosodik).
 - Amíg ez nincs kész, a 6. és 7. jelenet magától indul 5150 km-en, a melegedés csökkentése nélkül.
 
-A találkozás pontos számait és képleteit külön mutatom meg, mielőtt kód készül.
+A találkozás pontos számai és képletei: `TERV_talalkozas.md` (az ott leírtak az irányadók; jóváhagyásra várnak).
 
 ## 7. Szabályok
 - **Szünet:** a jelenet alatt áll a fúrás, az üzemanyag, a hő és minden visszaszámlálás. Utána pontosan onnan folytatódik.
@@ -86,7 +86,7 @@ Módosul: `index.html`, `sw.js`, `lang/*.js` (12 nyelv), `js/backnav.js` (Vissza
 ## 9. Lépések, mindegyik végén jóváhagyás
 1. **Állóképek:** Max és Lina, a fülke, és jelenetenként egy kulcskép.
 2. **v7.84:** a zárófilm két szereplővel. Videó. – *jóváhagyva*
-3. **v7.85:** a nyolc átvezető. Videó és **teszt APK**. – *elkészült, jóváhagyásra vár*
+3. **v7.85:** a nyolc átvezető. Videó és **teszt APK**. – *elkészült, jóváhagyva*
 4. **v7.86:** a találkozás a játékban, előtte a számok. Videó és **teszt APK**.
 
 **Teszt APK:** a munkaágról, az itch.io-csomag meglévő építésével készül, zöld tesztek után. Nyilvános kiadás nem lesz belőle, a futás mellékletéből tölthető le. Külön alkalmazásként települ a GitHubról letöltött játék mellé, ezért annak mentését nem látja és nem is írja felül. A `main` ágra csak a tulajdonos kifejezett engedélyével kerül bármi.

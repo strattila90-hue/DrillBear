@@ -79,6 +79,8 @@ A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje mar
 - Álló telefonon a felső harmad látszik: a kompozíció erre készül, fekvőn kiegészül.
 
 ## 6/b. Találkozás fúrás közben, 5150 km-en (a terv jóváhagyva)
+A pontos, frissített számok: `TERV_talalkozas.md`; eltérésnél az az irányadó.
+
 Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kell győzni, hanem akadály, amely mellett **csendben** kell elmenni. A számok kiinduló értékek, a `data/gromor.js`-be kerülnek, és játékpróbán pontosodnak.
 
 | Szakasz | Mi történik |
@@ -113,8 +115,9 @@ Alapötlet: Gro'Mor nem lát, hanem a rezgést érzi. Nem ellenség, akit le kel
 2. **v7.80** – pontos gép a filmekben és az új csarnok. *(Kész; az átfordulás, `FLIP`, eleve a játék gépét rajzolja. A szem előtti és a zárófilmbeli apró gép a v7.81–82 új jeleneteivel cserélődik.)*
 3. **v7.81** – Gro'Mor és a nyitófilm. *(Elkészült.)*
 4. **v7.82** – a nyitófilm átrendezése. *(Kész, jóváhagyva.)*
-5. **v7.83** – a zárófilm eleje, közepe, vége és az oklevél. *(Elkészült, jóváhagyásra vár.)*
-6. **v7.84** – a találkozás 5150 km-en (6/b).
+5. **v7.83–84** – a zárófilm eleje, közepe, vége és az oklevél. *(Elkészült, jóváhagyva.)*
+6. **v7.85** – az átvezetők (`TERV_atvezetok.md`). *(Elkészült, jóváhagyva.)*
+7. **v7.86** – a találkozás 5150 km-en: `TERV_talalkozas.md`.
 
 Minden lépésről videó készül a tulajdonosnak; kiadás csak zöld tesztekkel.
 
