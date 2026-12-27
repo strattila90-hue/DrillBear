@@ -83,7 +83,7 @@ const BB={buf:[],acc:0,MAX:90,
    out.tips.push(L('Ha elindul a visszaszámlálás, azonnal állítsd le a motort. Utána a gép a kész járatokban még haza tud menni.','When the countdown starts, shut down the engine at once. The machine can still drive home through finished tunnels.'));
    out.tips.push(L('75%-os kopás fölött menj haza, és cseréld vagy javítsd a fúrófejet.','Above 75% wear head home and replace or repair the drill bit.'))}
   else{out.title=L('{i:blast} A gép elpusztult','{i:blast} The machine was destroyed');out.what=L(esc(r.why)+' ('+fm(r.d)+')',esc(r.why)+' ('+fm(r.d)+')')}
-  if(r.k!=='fuel'){out.how.push(L('Mindent elvesztettél, a játék elölről indult. A rekordmélységed ('+fm(r.rec)+') a felszíni emlékhelyen olvasható.','You lost everything and the game restarted. Your record depth ('+fm(r.rec)+') is on the memorial at the surface.'))}
+  if(r.k!=='fuel'){out.how.push(L('A legénység az utolsó pillanatban mentődrónnal a felszínre jutott.','The crew reached the surface in the rescue drone at the last moment.'));if(r.x!=null)out.how.push(L('A régi gép roncsa a mélyben maradt: az új géppel megtalálhatod.','The wreck of the old machine is still down there: you can find it with the new one.'));out.how.push(L('Mindent elvesztettél, a játék elölről indult. A rekordmélységed ('+fm(r.rec)+') a felszíni emlékhelyen olvasható.','You lost everything and the game restarted. Your record depth ('+fm(r.rec)+') is on the memorial at the surface.'))}
   return out},
  // ---- megjelenítés ----
  chart(r){const s=r.smp||[];if(s.length<2)return'';const W0=300,H0=90,t0=s[0].t,t1=s[s.length-1].t||t0+1,X=t=>((t-t0)/Math.max(1,t1-t0)*W0).toFixed(1);
@@ -106,8 +106,8 @@ const BB={buf:[],acc:0,MAX:90,
   <div style="text-align:center;margin-top:10px"><button class="du-btn du-btn--secondary" onclick="BB.close()">${L('Értem','Got it')}</button></div>`},
  open(){const r=BB.get();if(!r||typeof document==='undefined'||!document.createElement)return false;let m=document.getElementById&&document.getElementById('bbM');
   if(!m){m=document.createElement('div');m.id='bbM';m.className='upM';m.setAttribute&&m.setAttribute('role','dialog');if(m.addEventListener)m.addEventListener('click',e=>{if(e.target===m)BB.close()});m.style.zIndex='9600';m.style.paddingBottom='calc(74px + env(safe-area-inset-bottom))';document.body.appendChild(m)}
-  m.innerHTML='<div class="upBox" style="position:relative;max-height:calc(100% - 8px)">'+BB.report(r)+'</div>';m.style.display='flex';r.seen=1;try{save()}catch(e){}BB.ui();return true},
- close(){try{const m=document.getElementById('bbM');if(m)m.style.display='none'}catch(e){}},
+  m.innerHTML='<div class="upBox" style="position:relative;max-height:calc(100% - 8px)">'+BB.report(r)+'</div>';m.style.display='flex';if(W.HNG)HNG.open(m);r.seen=1;try{save()}catch(e){}BB.ui();return true},
+ close(){try{const m=document.getElementById('bbM');if(m){m.style.display='none';if(W.HNG)HNG.close(m)}}catch(e){}},
  // a „[tape] Mi történt?” gomb a Fúrás nézetben, amíg a jelentést meg nem nézted
  ui(){if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;const r=BB.get(),on=!!(r&&!r.seen&&(typeof tab==='undefined'||tab===0)&&!document.getElementById('mm')&&!(W.DMG&&DMG.B));
   let b=document.getElementById('bbB');if(!on){if(b)b.style.display='none';return}

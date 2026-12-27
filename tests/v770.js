@@ -18,7 +18,8 @@ const tick=async()=>{for(let i=0;i<60;i++)await Promise.resolve()};
 // o: a telefon és a kiadás állapota; a visszaadott napló (log) a natív hívásokat és a kérdéseket gyűjti
 const mk=async(o={})=>{const log=[],LSV=o.ls||{},tm=[],ev={};let now=0;const st={native:217,silent:true,tried:0,hidden:false,apk:true,nat:219,build:221,web:221,commit:'status 1',idle:true,...o};
  const APK={info:async()=>({versionCode:st.native,silent:st.silent,tried:st.tried}),fetch:async a=>{log.push('fetch '+a.code);if(st.fail)throw new Error('HTTP 500');return{versionCode:st.web}},commit:async()=>{log.push('commit');return{ok:false,why:st.commit}},install:async()=>log.push('install'),addListener:async()=>null};
- const UPD={getFailedUpdate:async()=>st.hang?new Promise(()=>{}):st.failed?{bundle:{version:st.failed}}:null,notifyAppReady:async()=>{st.ready=(st.ready||0)+1},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
+ const UPD={getFailedUpdate:async()=>st.hang?new Promise(()=>{}):st.failed?{bundle:{version:st.failed}}:null,notifyAppReady:async a=>{st.ready=(st.ready||0)+1;const b={version:'b'+(st.cur0||st.build),status:st.sts||'pending'};/* a bővítmény a jelzés ELŐTTI állapotot adja vissza (8.54.2) */
+  const g=sb.__CAPGO_READY_GEN!==undefined?sb.__CAPGO_READY_GEN:a&&a.loadGeneration;if(!st.gen||g===st.gen)st.sts='success';return{bundle:b}},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
  const assets=[{name:'web-b'+st.web+'.zip',browser_download_url:'w'},{name:'websum-b'+st.web+'-'+'a'.repeat(64)+'.txt'},{name:'policy-w0-a0.txt'},{name:'native-00ff-b'+st.nat+'.txt'}];if(st.apk)assets.push({name:'DrillBear.apk',browser_download_url:'https://x/a.apk'});
  const document={get hidden(){return st.hidden},getElementById:()=>null,addEventListener:(n,f)=>{ev[n]=f}};
  const sb={console,document,navigator:{onLine:true},Date,Promise,Object,String,Error,localStorage:{getItem:k=>k in LSV?LSV[k]:null,setItem:(k,v)=>{LSV[k]=v}},setTimeout:(f,d)=>{tm.push([f,now+d])},setInterval:()=>{},fetch:async()=>({ok:true,json:async()=>({assets})}),
@@ -26,16 +27,16 @@ const mk=async(o={})=>{const log=[],LSV=o.ls||{},tm=[],ev={};let now=0;const st=
   S:{get st(){return st.idle?'idle':'D'}},save:()=>log.push('save'),toast:()=>{},NAT:{ask:(m,k,f)=>{log.push('ask');sb.yes=f}},
   NAPP:{build:st.build,C:{getPlatform:()=>st.ios?'ios':'android'},P:n=>n==='ApkUpdater'?(st.noApk?null:APK):UPD,t:hu=>hu}};
  sb.window=sb;vm.createContext(sb);vm.runInContext(rd('mobile/shim/native-app.js'),sb);
- const run=async()=>{for(let i=0;i<24&&tm.length;i++){tm.sort((a,b)=>a[1]-b[1]);const x=tm.shift();now=x[1];x[0]();await tick()}};/* időrendben, képzelt órával */
+ const run=async()=>{for(let i=0;i<60&&tm.length;i++){tm.sort((a,b)=>a[1]-b[1]);const x=tm.shift();now=x[1];x[0]();await tick()}};/* időrendben, képzelt órával */
  await run();return{log,st,ev,run,LSV,sb,hide:async()=>{st.hidden=true;ev.visibilitychange();await tick()}}};
-T.push(['új natív rész, Android 12+: a háttérben letölti, kérdés nélkül; telepíteni csak akkor kezdi, amikor az app a háttérbe kerül, mentés után',async()=>{const g=await mk();eq(g.log.join(),'fetch 219');await g.hide();eq(g.log.join(),'fetch 219,save,commit')}]);
+T.push(['új natív rész, Android 12+: a háttérben letölti, kérdés nélkül; telepíteni csak akkor kezdi, amikor az app a háttérbe kerül, mentés után',async()=>{const g=await mk();eq(g.log.join(),'fetch 221');await g.hide();eq(g.log.join(),'fetch 221,save,commit')}]);
 T.push(['ha a natív rész változatlan, vagy az APK még nincs a kiadásban, vagy iOS / régi app fut: nem történik semmi',async()=>{for(const o of[{native:219},{native:221},{apk:false},{ios:true},{noApk:true},{nat:0}]){const g=await mk(o);eq(g.log.join(),'',JSON.stringify(o));await g.hide();ok(!g.log.includes('commit'),JSON.stringify(o))}}]);
 T.push(['ha a csendes telepítés nem lehetséges, verziónként egyszer kérdez; igennél a szokásos telepítő nyílik',async()=>{const ls={},g=await mk({silent:false,ls});eq(g.log.join(),'ask');g.sb.document.body={appendChild(){}};eq(ls['cq-apk-ask'],'219');
  eq((await mk({silent:false,ls})).log.join(),'','másodszor nem kérdez');eq((await mk({silent:false,ls,nat:230,web:230,build:230})).log.join(),'ask','újabb verziónál ismét')}]);
 T.push(['fúrás közben nem kérdez, csak ha a gép áll',async()=>{const g=await mk({silent:false,idle:false});eq(g.log.join(),'');g.st.idle=true;await g.run();eq(g.log.join(),'ask')}]);
-T.push(['ha a rendszer jóváhagyást kért volna (tried), nem próbálja újra csendben, hanem kérdez',async()=>{eq((await mk({tried:219})).log.join(),'ask');eq((await mk({tried:218})).log.join(),'fetch 219')}]);
+T.push(['ha a rendszer jóváhagyást kért volna (tried), nem próbálja újra csendben, hanem kérdez',async()=>{eq((await mk({tried:219})).log.join(),'ask');eq((await mk({tried:218})).log.join(),'fetch 221')}]);
 T.push(['ha a játékos gyorsan visszajön, a következő háttérbe kerüléskor újra próbálja; más hibánál nem ismétli',async()=>{let g=await mk({commit:'visible'});await g.hide();await g.hide();eq(g.log.filter(x=>x==='commit').length,2);g=await mk();await g.hide();await g.hide();eq(g.log.filter(x=>x==='commit').length,1)}]);
-T.push(['hibás letöltés: nem telepít, nem kérdez és nem dob hibát',async()=>{const g=await mk({fail:1});eq(g.log.join(),'fetch 219');await g.hide();ok(!g.log.includes('commit'))}]);
+T.push(['hibás letöltés: nem telepít, nem kérdez és nem dob hibát',async()=>{const g=await mk({fail:1});eq(g.log.join(),'fetch 221');await g.hide();ok(!g.log.includes('commit'))}]);
 T.push(['a játékcsomag frissítése változatlan: letölti, és álló gépnél átvált',async()=>{const g=await mk({build:200,native:219});eq(g.log.join(),'save,set')}]);
 // v7.76: a régi és az új verzió nem váltogathatja egymást
 T.push(['v7.78: a hibás csomagot aznap nem próbálja újra; másnap és újabb verziónál igen',async()=>{const ls={},o={build:200,native:219,ls};eq((await mk(o)).log.join(),'save,set');
@@ -47,5 +48,9 @@ T.push(['v7.78: a félbeszakadt váltást 10 perc múlva újra próbálja, napon
  eq((await mk({...o,ls:{},hang:1})).log.join(),'save,set','ha a frissítő nem válaszol')}]);
 T.push(['játék közben, nyitott ablaknál és mérésnél nem vált; a főmenüben vagy a háttérben igen',async()=>{for(const o of[{menu:false},{cur:'set'},{diag:true},{cur:'teszt'}]){const g=await mk({build:200,native:219,...o});eq(g.log.join(),'',JSON.stringify(o));await g.hide();eq(g.log.join(),o.diag||o.cur==='teszt'?'':'save,set','háttérben '+JSON.stringify(o));
  g.st.hidden=false;g.st.menu=true;g.st.cur=null;g.st.diag=false;await g.run();eq(g.log.join(),'save,set','utána a menüben '+JSON.stringify(o))}}]);
-T.push(['az „elindultam” jelzést többször küldi, de csomagváltás után a régi lap már nem jelez',async()=>{eq((await mk({native:219})).st.ready,4);ok((await mk({build:200,native:219})).st.ready<4)}]);
+T.push(['v7.81: az „elindultam” jelzést addig küldi, amíg a frissítő el nem fogadja; csomagváltás után a régi lap már nem jelez',async()=>{eq((await mk({native:219})).st.ready,2,'a második válasz már igazolja');ok((await mk({build:200,native:219})).st.ready<=2)}]);
+T.push(['v7.81: ha a frissítő a lap sorszáma miatt nem fogadja el a jelzést, a játék megtalálja a jót, és nem áll vissza a régi verzió',async()=>{for(const gen of[1,2,7]){const g=await mk({native:219,gen});eq(g.st.sts,'success','sorszám '+gen);ok(g.st.ready<16,'időben')}
+ const g=await mk({native:219,gen:3,cur0:999});ok(g.st.sts!=='success','másik csomag nevében nem jelezhet')}]);
+T.push(['v7.81: a csendes APK-csere nem hozhat vissza régebbi játékot: a futó és a váró csomagnál régebbi APK-t nem telepít',async()=>{const g=await mk();eq(g.log.join(),'fetch 221','a kiadás saját APK-ját kéri, nem a natív rész legkisebbikét');
+ const h=await mk({build:221,web:222,menu:false});eq(h.log.join(),'fetch 222');h.sb.NAPP.build=223;await h.hide();ok(!h.log.includes('commit'),'régebbi APK')}]);
 (async()=>{const R=[];for(const [n,f] of T){let e='';try{await f()}catch(x){e=x.message}R.push([n,e])}process.stdout.write(JSON.stringify(R))})();

@@ -35,7 +35,7 @@ const CRH={TX,O,el:null,soft:true,sol:{},tab:new Float32Array(K.IMP_N),_c:0,_a:0
   DMG.explode(TX.why,{k:'crush',q,P:c.P/UNIT.GPA,cap:c.cap/UNIT.GPA,hp:S.hp,dnt:CRH.dent(),tR:c.tR});S.dnt=0},
  // ---- a jelenet (DMG.B.kind === 'crush'); a valós, ezredmásodperces folyamat lassítva látszik
  boom(B,dt){const p=B.t;B.t+=dt;S.st='idle';S.mode='';const c0=K.CR_PRE_S,c1=c0+K.CR_SHOW_S;
-  if(p===0)CRH.snd(0);if(p<c0&&B.t>=c0){CRH.snd(1);S.en=0}
+  if(p===0){DSND.alarm(c0);CRH.snd(0);if(W.NUKFX)NUKFX.prepSp()}DOOM.pod(B,dt,DOOMDATA.CRUSH_K);DOOM.veil(-1);if(p<c0&&B.t>=c0){CRH.snd(1);S.en=0}
   if(W.NET)NET.shake=Math.max(NET.shake||0,B.t<c0?.35:B.t<c1?1:0);
   if(W.CRFX)CRFX.step(B.t,dt);if(B.t>=K.CR_END_S)DMG.finish()},
  // lassított fizikai idő (s) a jelenet idejéből

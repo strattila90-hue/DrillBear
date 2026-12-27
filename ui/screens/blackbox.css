@@ -1,0 +1,11 @@
+/* „Mi történt?” ablak (js/blackbox.js): fölül a szerelőcsarnok képe (render/hangar.js), alatta a jelentés */
+#bbM{background:#0d0a09;align-items:flex-end;padding-top:min(36vh,330px)}
+#bbM .hngC{position:absolute;inset:0;width:100%;height:100%}
+#bbM .upBox{z-index:1;max-height:100%;margin:0 auto}
+#bbM .hngS{position:absolute;width:5px;height:5px;margin:-2px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px #9fd0ff,7px 9px 0 -1px #ffd98a,-8px 12px 0 -1px #ffb347,3px 17px 0 -2px #ff8a30;animation:hngW 1.7s infinite;pointer-events:none}
+@keyframes hngW{0%,38%,100%{opacity:.15}8%,22%{opacity:1}15%,30%{opacity:.45}}
+/* a pusztulás jelenete (js/doom.js): fehér fátyol a műszerfalon, a világ fölötti gombok rejtve */
+#doomV{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9500;clip-path:var(--doom-cut,none)}
+body.doom #stage>:not(#cv):not(.bridge){opacity:0!important;pointer-events:none!important}
+@media (max-height:520px){#bbM{padding-top:14vh}}
+@media (prefers-reduced-motion:reduce){#bbM .hngS{animation:none;opacity:.6}}
