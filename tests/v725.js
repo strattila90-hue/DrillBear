@@ -32,17 +32,18 @@ t('Műhely-rajz: a terv színei (kazán réz, test acélkék, kabin borostyán, 
  for(const z of gz){const r=z.slice(1);ok(r[0]>=Bd[0]-.01&&r[2]<=Bd[0]+Bd[2]&&r[1]>=Bd[1]&&r[3]<=Bd[1]+Bd[3],'a testen belül');ok(r[2]<Bd[0]+Bd[2]/3,'hátul')}
  eq(B.zone(-12,-1),'h','a hátsó test acélkék');eq(B.zone(-13.5,1),'g');
  const ks=D.PINS.map(q=>q[0]);eq(ks.length,7);eq(new Set(ks).size,7,'csaponként egy modul');for(const k of BP.keys())ok(ks.includes(k),'csap: '+k);
- BP.sel='d';const H=BP.html(),i0=H.indexOf('<svg viewBox'),sv=H.slice(i0,H.indexOf('</svg>',i0));for(let n=1;n<=7;n++)eq((sv.match(new RegExp('>'+n+'</text>','g'))||[]).length,1,'csapszám egyszer: '+n);
+ BP.sel='d';BP.all=true;const H=BP.html(),i0=H.indexOf('<svg viewBox'),sv=H.slice(i0,H.indexOf('</svg>',i0));for(let n=1;n<=7;n++)eq((sv.match(new RegExp('>'+n+'</text>','g'))||[]).length,1,'csapszám egyszer: '+n);
  eq(D.WEAR_K<.6,true,'a kopás árnyal, de a fej narancs marad')});
 t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat; a meghajtás kártyáján MW és szint, kitalált % nélkül',()=>{
  const g=boot(),sb=g.sb,BP=sb.BP,C=sb.WSCARDS;ok(C&&C.ICON&&C.ST,'betölt');
  for(const k of BP.keys())ok(C.ICON[k]&&/var\(--c\)/.test(C.ICON[k]),'ikon a modul színében: '+k);
  for(const k in C.ST){const s=C.ST[k];ok(s&&s[0]&&s[1],'HU/EN: '+k)}
  const js=rd('ui/screens/workshop.css')+rd('js/blueprint.js');ok(/\.bpcs\{[^}]*repeat\(7/.test(js),'7 oszlop');
- BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
+ /* v7.83: ez a kártyasor a Tesztüzemben él tovább */sb.TST.on=true;BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
  const v=(m[0].match(/class="bpv">([^<]*)</)||[])[1]||'';ok(/MW/.test(v),'MW: '+v);ok(!/%/.test(v),'nincs %: '+v);
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
 t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v319 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER\s*=\s*'7\.86'/.test(rd('index.html')),'VER 7.26');ok(rd('sw.js').includes("V='drillup-v319'"),'sw v251')});
+ ok(/VER\s*=\s*'7\.86'/.test(rd('index.html')),'VER 7.26');
+ok(rd('sw.js').includes("V='drillup-v319'"),'sw v251')});
 };

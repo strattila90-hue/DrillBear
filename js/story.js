@@ -32,7 +32,9 @@ const DB=[
  {d:5150e3,k:'{i:micro}',y:'1936',t:'Inge Lehmann és a belső mag',s:'A dán szeizmológus a földrengéshullámok furcsa visszaverődéseiből kimutatta, hogy a folyékony magban egy szilárd belső mag van. A Föld legbelsejében kb. 5000 °C feletti hőmérséklet és hatalmas nyomás miatt a vas szilárd.'},
  {d:6e6,k:'{i:book}',y:'1864',t:'Jules Verne: Utazás a Föld középpontja felé',s:'A regény hősei egy izlandi vulkán kráterén át ereszkednek le a Föld mélyébe. Ez szépirodalom – a valóságban az ottani hőség és nyomás miatt ilyen utazás lehetetlen.'}
 ];
-const BYID=DB.map((e,i)=>(e.id=i+1,e));
+// a régi beszámolók azonosítója a sorszámuk; a Verne-kártyáké (data/verne.js) rögzített. A lista mélység szerint rendezett: a check() erre épít.
+DB.forEach((e,i)=>{e.id=i+1});if(W.VERNE)DB.push(...W.VERNE);DB.sort((a,b)=>a.d-b.d);
+const BYID=DB;
 const STO={DB:BYID,cur:null,Q:[],gap:0,show:true,
  seen(){return Array.isArray(S.sty)?S.sty:(S.sty=[])},
  has(id){return STO.seen().indexOf(id)>=0},

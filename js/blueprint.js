@@ -9,11 +9,16 @@ const PIN_HIT=35;// csap-találati sugár rajzegységben (a rajz ~0,64-szeres m�
 const BP={sel:'d',sub:'g',parts:[],extras:[],
  tab(s){BP.sub=s;if(W.FOC)FOC.ask('top');view()},
  register(p){BP.parts.push(p)},
- pick(k){if(k==='l'&&!W.TRK)return;BP.sel=k;if(W.FOC)FOC.ask('.bpd');view()},
+ pick(k){if(k==='l'&&!W.TRK)return;BP.sel=k;BP.all=false;if(W.FOC)FOC.ask('.bpd');view()},
+ // v7.83: a teljes gép műszaki rajza a nagy kártyán; „Részletek”: a teljes összevető tábla
+ all:false,whole(){BP.all=true;BP.dx=false;view()},more(){BP.dx=!BP.dx;view()},
  // érintés a rajzon: a legközelebbi csap (PIN_HIT sugarú, ~44px-es találati kör), így az egymásba érő körök sem tévesztenek
  hit(ev){try{const sv=ev.currentTarget,m=sv&&sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(m.inverse());
   let best=null,bd=PIN_HIT*PIN_HIT;sv.querySelectorAll('g.pin').forEach(g=>{const dx=q.x-(+g.dataset.x),dy=q.y-(+g.dataset.y),d=dx*dx+dy*dy;if(d<=bd){bd=d;best=g}});if(best)BP.pick(best.dataset.k)}catch(e){}},
- buy(){const k=BP.sel;if(W.BPD)BPD.mark(k);buy(k)},/* v7.24 F: a rajz egyszer felvillantja a fejlesztett csoportot */
+ buy(){const k=BP.sel,i=S.u[k]||0;if(W.BPD)BPD.mark(k);BP.fx(k,i,()=>buy(k))},
+ trk2(n){const o=TRK.st().m;BP.fx('l',o,()=>TRK.buy(n))},
+ // a vásárlás köré: átalakulás a rajzon, siker esetén csattanás és rezgés
+ fx(k,i,f){if(W.WSP)WSP.mark(k,i);f();const n=k==='l'?TRK.st().m:S.u[k];if(n===i){if(W.WSP)WSP.up=null;return}try{if(typeof clank==='function')clank(.5)}catch(e){}try{if(W.NAT&&NAT.hap)NAT.hap([25,40,60])}catch(e){}},/* v7.24 F: a rajz egyszer felvillantja a fejlesztett csoportot */
  pct(p){const t=p.t();return Math.round(S.u[p.k]/(t.length-1)*100)}};
 W.BP=BP;
 BP.register({k:'d',lab:['Teljesítmény','Hatásfok','Üzemanyag'],n:'Meghajtás',t:()=>D,st:e=>`${nf(e[1],3)} MW · η ${Math.round(e[2]*100)}% · ${F[e[3]].n}`,fx:'Fúrási és haladási teljesítmény, üzemanyagfajta.',s:'Meghajtás',c:pc('d','#ff9a3c'),u:'MW',v:e=>e[1],cond:()=>null});
@@ -79,7 +84,7 @@ BP.fixAll=function(){if(!base())return toast('{i:wrench} A szerviz csak a bázis
  const sp=Math.round(c0-S.cash),left=BP.svcList();try{if(W.hiss)hiss(.25)}catch(e){}
  toast(done.length?'{i:wrench} Szerviz kész: '+done.join(' ')+' – '+ft(sp)+(left.length?' · pénz híján kimaradt: '+left.map(q=>q.ic).join(' '):''):'{i:coin} Nincs elég pénzed a szervizre.');view()};
 BP.qs=function(){const L=BP.svcList();if(!L.length)return'';const b=base(),tot=L.reduce((a,q)=>a+q.c,0);
- return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="du-btn du-btn--primary b wsQb" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe<small>${ft(tot)}</small></button></div>`};
+ return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span><span class="wsQi wsQs" aria-hidden="true">${q.ic} ${(q.l.match(/\d+%/)||[""])[0]}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="du-btn du-btn--primary b wsQb${S.cash<tot?' less':''}" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe<small>${ft(tot)}</small></button></div>`};
 // figyelmet kérő alfülek: pont a fül nevén (ne kelljen végigkattintgatni)
 BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;return a};
 // összecsukható kártya: egyszerre egy van nyitva, az állapot az újrarajzolást is túléli
@@ -104,19 +109,29 @@ BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g
  if(BP.sub==='f')return body(BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join(''));
  if(BP.sub==='m')return body(BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join(''));
  const keys=BP.keys(),tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),p=BP.part(BP.sel),n=keys.indexOf(p.k)+1;
+ const tm=!!(W.TST&&TST.on);
+ if(!tm&&W.WSP)return parts(body,keys,tot,b);
  /* v7.25: modul-kártya – szám, sík ikon (data/wscards.js), fő érték, név, szint és szintsáv, állapot % (a meghajtásnak nincs: nincs kitalált százalék) */
  const C=W.WSCARDS,en=L(0,1),fv=(u,v)=>u==='kg'?fk(v):nf(v)+' '+u;
  const chip=(q,k,li,lm,val,stp)=>{const sl=C&&C.ST[q.k]?C.ST[q.k][en]:'';return`<button class="du-tile bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${k+1}. ${q.s} – ${li+1}/${lm+1}${stp!=null?' – '+stp+'% '+sl:''}"><span class="bpk"><i class="bpn">${k+1}</i><em class="bpv">${val}</em></span><svg class="bpi" viewBox="1 3 30 26" aria-hidden="true">${C?C.ICON[q.k]||'':''}</svg><span class="bpnm2">${q.s}</span><span class="bplv"><small class="lvn">${li+1}/${lm+1}</small><small class="bpdt">${dots(li,lm)}</small></span><small class="bpst">${stp!=null?`<span class="bpsv">${stp}%</span><i class="bpsl"> ${sl}</i>`:'&nbsp;'}</small></button>`};
  const pv=q=>{const t=q.t(),i=S.u[q.k]||0;let v='';try{v=fv(q.u,q.v(t[i]))}catch(e){}let c=null;try{const d=q.cond&&q.cond();if(d&&Number.isFinite(d.p))c=Math.round(Math.max(0,Math.min(100,d.p)))}catch(e){}return chip(q,BP.parts.indexOf(q),i,t.length-1,v,c)};
  let chips=BP.parts.map(pv).join('');if(W.TRK){const o=TRK.st();let w=0;try{w=W.WEAR?Math.round(Math.max(0,Math.min(100,WEAR.tk()))):0}catch(e){}chips+=chip(BP.trk,BP.parts.length,o.m,TRK.MAT.length-1,'+'+Math.round((TRK.spd()-1)*100)+'% '+L('seb.','spd'),w)}
- const tm=!!(W.TST&&TST.on);/* v7.25.2 Tesztüzem: a rajz helyén a valódi gép (js/meltfx.js – szintváltás, izzás, olvadás, robbanás) */
+ /* v7.25.2 Tesztüzem: a rajz helyén a valódi gép (js/meltfx.js – szintváltás, izzás, olvadás, robbanás) */
  if(W.BPD&&!tm)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);/* a vásznak a beillesztés után festődnek */
- const draw=`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${tm?L('TESZTÜZEM – VALÓDI GÉP','TEST MODE – REAL MACHINE'):L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}">${tm?'<canvas id="tstC" class="bpcv tstV" aria-hidden="true"></canvas>':`<canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${svg()}`}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`;
+ const draw=drawing(tm,tot,p);
  return body(`<div class="bpg"><div class="bpL">${draw}<div class="bpcs">${chips}</div></div>${p.k==='l'?trkPanel(n,b):partPanel(p,n,b)}</div>`,'wsG')};
+// a teljes gép műszaki rajza (Tesztüzemben a valódi gép)
+function drawing(tm,tot,p){return`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${tm?L('TESZTÜZEM – VALÓDI GÉP','TEST MODE – REAL MACHINE'):L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}">${tm?'<canvas id="tstC" class="bpcv tstV" aria-hidden="true"></canvas>':`<canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${svg()}`}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`}
+/* v7.83: a Gépészet új nézete – a nagy kártya és a nyolc kis kártya adatai egy helyről (ui/screens/wsparts.js rajzolja) */
+function parts(body,keys,tot,b){const one=k=>k==='l'?trkInfo(b):partInfo(BP.part(k),b),p=BP.part(BP.sel);
+ if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);
+ const top=BP.all?`<section class="wph wpma">${drawing(false,tot,p)}</section>`:WSP.hero(one(p.k),keys.indexOf(p.k)+1,BP.dx);
+ return body(`<div class="wpg${BP.dx&&!BP.all?' dx':''}">${top}<div class="wpcs">${keys.map((k,n)=>{const q=one(k);q.sel=!BP.all&&k===BP.sel;return WSP.tile(q,n+1)}).join('')}${WSP.whole(tot,BP.all)}</div></div>`,'wsN')}
+const nmS=p=>String(p.n).replace(/ \([^)]*\)$/,'');
 /* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
 BP.dx=false;
 const head=(p,n,lvl,btn)=>`<div class="bph"><div class="bphL"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${lvl}</span></div>${btn}</div>`;
-const upBtn=(on,fn,lab,price)=>`<button class="du-btn du-btn--primary b bpbuy" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?`<small>${ft(price)}</small>`:''}</span></button>`;
+const upBtn=(on,fn,lab,price,sh)=>`<button class="du-btn du-btn--primary b bpbuy" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?`<small>${sh&&W.WSP?WSP.price(price):ft(price)}</small>`:''}</span></button>`;
 const maxB=()=>`<div class="bpmax ok"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
 const det=h=>`<details class="bpx"${BP.dx?' open':''} ontoggle="BP.dx=this.open"><summary>${L('Részletek','Details')}</summary>${h}</details>`;
 const lvt=(i,mx,nx)=>L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)+(nx?` {i:arr} <em class="nx">${i+2}/${mx+1}</em>`:'');
@@ -124,17 +139,31 @@ const lvt=(i,mx,nx)=>L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)+(nx?` {i:
 const mat=(k,lv)=>W.LVT&&(k==='f'||k==='h'||k==='l')?` <i class="bpmat" style="--m:${LVT.fill(k,lv)}">${L('Anyag','Material')}: ${LVT.name(k,lv)}</i>`:'';
 function partPanel(p,n,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,cd=p.cond?p.cond():null;
  const tm=!!(W.TST&&TST.on),btn=tm?'':nx?upBtn(b&&S.cash>=price,'BP.buy()',L('Fejlesztés','Upgrade'),price):maxB();
- const why=tm?TST.ctl(p.k):nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';
- return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(i,mx,nx)+mat(p.k,i),btn)}${why}${det(cmpTable(p,t[i],nx)+(cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'')+`<div class="mu bpfx">${p.fx}</div>`)}${W.TST?TST.btn():''}</div>`}
+ const why=tm?TST.ctl(p.k):whyP(nx,b,price);
+ return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(i,mx,nx)+mat(p.k,i),btn)}${why}${det(cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`)}${W.TST?TST.btn():''}</div>`}
+// egy modul minden adata a kártyákhoz: szint, ár, megvehető-e, sorok (címke, most, következő), típus, állapot %, gomb, teljes tábla
+function partInfo(p,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):null,can=!!nx&&b&&S.cash>=price,one=(p.lab||[]).length===1,v=e=>p.u==='kg'?fk(p.v(e)):nf(p.v(e))+' '+p.u;
+ let cp=null;const cd=p.cond?p.cond():null;if(cd&&Number.isFinite(cd.p))cp=Math.round(Math.max(0,Math.min(100,cd.p)));
+ const A=one?[v(t[i])]:vals(p,t[i]),B=nx?(one?[v(nx)]:vals(p,nx)):[];
+ return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]),lvl:lvt(i,mx),
+  btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,price),
+  det:cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`}}
+const condP=cd=>cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'';
+const whyP=(nx,b,price)=>nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';
 /* a lánctalp sora: a következő anyag (js/tracks.js MAT), kopás és felújítás (js/wear.js); a kinézet és a kovácsolás a Lánctalp fülön marad */
-function trkPanel(n,b){const o=TRK.st(),M=TRK.MAT,m=M[o.m],ni=o.m+1,q=M[ni]&&!(M[ni].ash&&!o.ash)?M[ni]:null,own=!!q&&o.own.includes(ni),price=q?Math.round(q.p*TRK.disc()):0,
+function trkInfo(b){const o=TRK.st(),M=TRK.MAT,m=M[o.m],ni=o.m+1,q=M[ni]&&!(M[ni].ash&&!o.ash)?M[ni]:null,own=!!q&&o.own.includes(ni),price=q?Math.round(q.p*TRK.disc()):0,
   w=W.WEAR?Math.max(0,Math.min(100,WEAR.tk())):0,wc=W.WEAR?WEAR.cost():0,P=v=>Math.round(v*100),p=BP.trk;
  const row=(l,a,c)=>`<tr><td>${l}</td><td>${a}</td>${q?`<td class="nx">${c}</td>`:''}</tr>`;
  const tb=`<table class="bpt"><tr><th></th><th>${L('Most','Now')}</th>${q?`<th>{i:arr} ${L('Következő','Next')}</th>`:''}</tr>`+row(L('Típus','Type'),trs(m.n),q?trs(q.n):'')+
   row(L('Tapadás','Grip'),'+'+Math.round((TRK.mu()-1)*100)+'%',q?'+'+P(q.mu)+'%':'')+row(L('Kopásarány','Wear rate'),Math.round(TRK.wr()*100)+'%',q?P(q.wr)+'%':'')+
   row(L('Sebesség','Speed'),'+'+Math.round((TRK.spd()-1)*100)+'%',q?'+'+P(q.sp-1)+'%':'')+row(L('Hőtűrés','Heat tolerance'),TRK.heat()+' °C',q?q.heat+' °C':'')+'</table>';
- const tm=!!(W.TST&&TST.on),btn=tm?'':q?(own?upBtn(b,`TRK.buy(${ni})`,L('Felszerel','Fit'),null):upBtn(b&&S.cash>=price,`TRK.buy(${ni})`,L('Fejlesztés','Upgrade'),price)):maxB();
+ const tm=!!(W.TST&&TST.on),btn=tm?'':q?(own?upBtn(b,`BP.trk2(${ni})`,L('Felszerel','Fit'),null):upBtn(b&&S.cash>=price,`BP.trk2(${ni})`,L('Fejlesztés','Upgrade'),price,1)):maxB();
  const fix=w>0?`<button class="du-btn du-btn--secondary b bpfix" ${b&&S.cash>=wc?'':'disabled'} onclick="WEAR.repair();view()">${ic('wrench')}${L('Felújítás','Refurbish')} – ${ft(wc)}</button>`:'';
- return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(o.m,M.length-1,q)+mat('l',o.m),btn)}${tm?TST.ctl('l'):q&&!b?`<div class="mu bad bpm">${L('Cserélni csak a bázison lehet.','Swapping only at base.')}</div>`:''}${det(tb+`<div class="bpcd${fix?' fx':''}"><span>${L('Lánctalp kopása','Track wear')}</span><b>${Math.round(w)}%</b><div class="bar bpb"><i style="width:${w}%"></i></div>${fix}</div><div class="mu bpfx">${L('Kinézet, festés és kovácsolás:','Look, paint and forging:')} <button class="du-btn du-btn--secondary du-btn--compact bplk" onclick="BP.tab('l')">${ic('track')}${L('Lánctalp fül','Tracks tab')}</button></div>`)}${W.TST?TST.btn():''}</div>`}
-// stílus: ui/screens/workshop.css
+ const why=tm?TST.ctl('l'):q&&!b?`<div class="mu bad bpm">${L('Cserélni csak a bázison lehet.','Swapping only at base.')}</div>`:q&&!own&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';
+ const pp=v=>'+'+Math.round(v*100)+'%';
+ return{k:'l',n:p.n,s:p.s,c:p.c,i:o.m,mx:M.length-1,price:q?price:null,can:!!q&&b&&(own||S.cash>=price),cp:Math.round(w),next:!!q,q,val:'',type:trs(m.n)+mat('l',o.m),lvl:lvt(o.m,M.length-1),btn,why,
+  rows:[[L('Tapadás','Grip'),pp(TRK.mu()-1),q?pp(q.mu):''],[L('Sebesség','Speed'),pp(TRK.spd()-1),q?pp(q.sp-1):''],[L('Hőtűrés','Heat tolerance'),TRK.heat()+' °C',q?q.heat+' °C':'']],
+  det:tb+`<div class="bpcd${fix?' fx':''}"><span>${L('Lánctalp kopása','Track wear')}</span><b>${Math.round(w)}%</b><div class="bar bpb"><i style="width:${w}%"></i></div>${fix}</div><div class="mu bpfx">${L('Kinézet, festés és kovácsolás:','Look, paint and forging:')} <button class="du-btn du-btn--secondary du-btn--compact bplk" onclick="BP.tab('l')">${ic('track')}${L('Lánctalp fül','Tracks tab')}</button></div>`}}
+function trkPanel(n,b){const q=trkInfo(b);return`<div class="bpd" style="--c:${q.c}">${head(BP.trk,n,lvt(q.i,q.mx,q.q)+mat('l',q.i),q.btn)}${q.why}${det(q.det)}${W.TST?TST.btn():''}</div>`}
+// stílus: ui/screens/workshop.css, wsparts.css
 })(typeof window!=='undefined'?window:globalThis);

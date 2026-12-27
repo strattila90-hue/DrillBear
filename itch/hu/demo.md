@@ -1,21 +1,23 @@
 # itch.io, ingyenes próba – magyar
 
 **Cím:** DrillBear™ Demo
-**Rövid leírás:** Fúrj le 4 000 méterig a böngésződben. Ingyenes próba a fúrásszimulátorból, amely a Föld középpontjáig visz.
+**Rövid leírás:** Fúrj le 4 000 méterig a böngésződben, ingyen. A teljes játék a Föld közepéig megy.
 
 ---
 
-Egy rozsdás gőzfúróval indulsz. Fúrsz, figyeled a hőt és a kopást, hazahozod a rakományt, és tehervonattal elküldöd. Fejleszted a gépet, és mélyebbre mész.
+Szia! Ez a DrillBear ingyenes próbája. Kapsz egy rozsdás gőzfúrót. Lefúrsz, felhozod, amit találtál, vonattal elküldöd, a pénzből fejleszted a gépet, és mész mélyebbre. Közben figyeld a hőt, a kopást és az üzemanyagot.
 
-Ez a próba a böngésződben fut, és 4 000 méternél ér véget, ahol a gránit kezdődik. Ez nagyjából egy óra játék vagy több. A határ fölött addig fúrsz, adsz el és fejlesztesz, ameddig csak akarsz.
+Böngészőben fut, telepíteni nem kell. 4 000 méterig tart, ott kezdődik a gránit. Ez nagyjából egy óra játék vagy több, de fölötte addig fúrsz, adsz el és fejlesztesz, ameddig akarsz.
 
-**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és egészen a magig visz, 6 371 km mélyre. Hálózat nélkül fut Androidon. Exportáld a próba mentését, töltsd be ott, és folytasd.
+**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és lemegy a magig, 6 371 km mélyre. Androidon fut, internet nélkül is. Exportáld a próba mentését, töltsd be ott, és onnan folytatod.
 
-**Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás.
+**Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
 
-- Az állásod ebben a böngészőben tárolódik. Ha biztosra mennél, exportáld a mentést.
+- A mentésed ebben a böngészőben van. Ha biztosra mennél, exportáld.
 - A másfél perces, rajzolt keretű kisfilm a próbában is benne van.
-- 12 nyelv. Nincs reklám, nincs fiók.
-- A játékban felvillanó fények vannak.
+- 12 nyelven megy. Nincs reklám, fiók sem kell.
+- Vannak benne felvillanó fények.
+
+Írd meg, mi tetszett, és hol akadtál el: a főmenüben az arany TESZT gomb, vagy itt egy hozzászólás.
 
 MedveApp Studio™ · medveapp90@gmail.com

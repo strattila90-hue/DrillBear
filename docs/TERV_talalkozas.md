@@ -1,6 +1,6 @@
 # Terv: találkozás Gro'Morral játék közben, 5150 km-en (v7.86)
 
-Állapot: **jóváhagyva; a v7.86 elkészült, tulajdonosi jóváhagyásra vár.** Kiindulás: `TERV_gromor.md` 6/b és `TERV_atvezetok.md` 6. pont. Ahol eltér tőlük, ez az irányadó.
+Állapot: **jóváhagyva; a jóváhagyva, kiadva.** Kiindulás: `TERV_gromor.md` 6/b és `TERV_atvezetok.md` 6. pont. Ahol eltér tőlük, ez az irányadó.
 
 ## 1. Mit mértünk a mostani játékban
 | Mért adat | 9. szintű gép | 10. szintű gép |

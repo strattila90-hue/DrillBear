@@ -184,6 +184,7 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 #tutBox .ttn{background:#c7862b;color:#1a1208;font-weight:700}
 /* v5.18: a Beszámoló alapból összecsukott (csak cím + x), koppintásra kinyílik – nem takarja a gépet */
 #stoCard:not(.open) .stb{display:none}
+#stoCard.open .stb{-webkit-line-clamp:none}/* v7.80: kinyitva a teljes szöveg látszik; ha nem fér ki, a kártya görgethető */
 #stoCard .sth{cursor:pointer}
 #stoCard:not(.open) .sth{margin-bottom:0}
 #rgc{flex:1;min-height:200px;width:100%;display:block;touch-action:none}

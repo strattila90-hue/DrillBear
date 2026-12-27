@@ -1,30 +1,31 @@
 # itch.io, fizetős oldal – magyar
 
 **Cím:** DrillBear™
-**Rövid leírás:** Fúrj le 6 371 km mélyre, a Föld középpontjáig. Fúrásszimulátor valódi mélységgel, hővel és nyomással.
+**Rövid leírás:** Fúrj le a Föld közepéig, 6 371 km mélyre. Fúrós játék valódi mélységgel, hővel és nyomással.
 
 ---
 
-Egy rozsdás gőzfúróval indulsz, és 6 371 kilométer vár rád.
+Szia! Ez a DrillBear, egy fúrós játék. Kapsz egy rozsdás gőzfúrót, a cél pedig a Föld közepe, 6 371 km mélyen.
 
-Fúrsz, figyeled a hőt és a kopást, és időben visszafordulsz. Hazahozod a rakományt, megrakod a tehervonatot, a pénzből jobb gépet építesz. Aztán mélyebbre mész.
+Lefúrsz, felhozod, amit találtál, vonatra rakod, eladod, és a pénzből jobb gépet építesz. Aztán mész mélyebbre. Közben figyeld a hőt, a kopást és az üzemanyagot. A jelző kiírja, hány méterre elég a tank, de a gép nem fordul vissza helyetted. Ha kifogy, ott áll meg.
 
-**[Előbb próbáld ki ingyen, a böngészőben](https://strattila.itch.io/drillbear-demo). A próba 4 000 méterig tart, ez nagyjából egy óra játék vagy több.** Ha megveszed a teljes játékot, a próba mentését exportálhatod, és betöltheted.
+**[Próbáld ki előbb ingyen, böngészőben](https://strattila.itch.io/drillbear-demo).** A próba 4 000 méterig megy, az nagyjából egy óra játék vagy több. Ha utána megveszed, a mentésedet átviheted.
 
-## Mit fogsz csinálni
+## Mi van benne?
 
-- **Átfúrod a valódi Földet.** Talaj, mészkő, gránit, köpeny, mag. Minden réteg a valódi mélységében van, saját hőmérséklettel, nyomással és kőzetkeménységgel.
-- **Figyeled a terhelést.** Ha túl gyengén nyomod a fúrót, alig haladsz. Ha kemény kőzetben túl erősen, a fúrószár megakad, aztán eltörik.
-- **Kormányzol a föld alatt.** Oldalra fordulsz, kikerülöd a bajt, követed az ásványokat. A régi járatok beomolhatnak.
-- **Depót vezetsz.** Kirakodsz, olvasztasz, és elküldöd a vonatot. Csak azért kapsz pénzt, amit elszállítottál.
-- **Fejleszted a gépet.** Fúrófej, motor, páncél, generátor, lánctalp és más egységek.
-- **Leleteket találsz.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányászati történetek abban a mélységben, ahol megtörténtek.
-- **Liftet építesz, olajat keresel.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
-- **Megnézed a kisfilmet.** Másfél perc, szöveg nélkül: egy kéz ceruzával megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
+- **Valódi rétegek.** Talaj, mészkő, gránit, köpeny, mag. Mind ott van, ahol a valóságban, a saját hőjével, nyomásával és keménységével.
+- **Nem elég nyomni a gombot.** Ha gyengén terheled a fúrót, alig halad. Ha kemény kőben túl erősen, megakad, aztán eltörik a szár.
+- **Kanyarodni is lehet a föld alatt.** Kikerülöd a bajt, vagy mész az ásvány után. A régi járatok beomolhatnak.
+- **Depó.** Kirakodsz, olvasztasz, és te indítod a vonatot. Csak azért kapsz pénzt, amit elküldtél.
+- **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is.
+- **Leletek.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányásztörténetek abban a mélységben, ahol megtörténtek. Lent Verne regényének nyomaira is rábukkanhatsz.
+- **Ha felrobban a géped, nincs vége.** Új géppel indulsz, és a régi roncsát ott találod, ahol elveszett.
+- **LIFT és olaj.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
+- **Kisfilm.** Másfél perc, szöveg nélkül. Egy kéz megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
 
-375 valódi napod van, hogy elérd a magot. Utána napi kötbér viszi el a bevételed egy részét.
+375 valódi napod van a magig. Utána napi kötbér megy le a bevételedből.
 
-## Próba és teljes játék
+## Mi a különbség a próba és a teljes játék között?
 
 | | Ingyenes próba (böngésző) | Teljes játék, 6 dollár |
 |---|---|---|
@@ -33,25 +34,25 @@ Fúrsz, figyeled a hőt és a kopást, és időben visszafordulsz. Hazahozod a r
 | Hol fut | böngészőben | Androidon |
 | Internet | a betöltéshez kell | nem kell |
 
-Egyszer fizetsz. Nincs reklám, játékon belüli vásárlás és fiók.
+Egyszer fizetsz, és kész. Nincs reklám, nincs vásárlás a játékban, fiók sem kell.
 
 ## Telepítés
 
-**Android (7 vagy újabb):** nyisd meg ezt az oldalt a telefonodon, töltsd le az `.apk` fájlt, és nyisd meg. Az Android engedélyt kér a böngészőből való telepítéshez.
+**Android 7 vagy újabb:** nyisd meg ezt az oldalt a telefonodon, töltsd le az `.apk` fájlt, és nyisd meg. A telefon engedélyt kér, mert böngészőből telepíted.
 
-**Frissítés:** az új változatok ezen az oldalon jelennek meg. Telepítsd a régire, a mentésed megmarad. Azért érdemes néha exportálni a mentést.
+**Frissítés:** az új verziót ide teszem fel. Telepítsd rá a régire, a mentésed megmarad. Azért néha exportáld, biztos ami biztos.
 
 ## Irányítás
 
-- **Egér vagy érintés:** a műszerfal gombjai
-- **Billentyűzet:** W A S D vagy nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
+- **Telefonon vagy egérrel:** a műszerfal gombjai
+- **Billentyűzeten:** W A S D vagy nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
 
 ## Jó tudni
 
-- 12 nyelv: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi, spanyol, orosz
-- A játékban felvillanó fények vannak.
-- A földtani adatok egyszerűsítettek.
+- 12 nyelven megy: magyar, angol, német, szlovák, cseh, ukrán, arab, kínai, japán, hindi, spanyol, orosz
+- Vannak benne felvillanó fények.
+- A földtani adatokat egyszerűsítettem.
 
-Hibát találtál, vagy elakadtál? Írj hozzászólást, vagy a medveapp90@gmail.com címre.
+Hibát találtál vagy elakadtál? Írd meg hozzászólásban, vagy a medveapp90@gmail.com címre.
 
 MedveApp Studio™
