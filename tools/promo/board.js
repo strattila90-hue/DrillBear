@@ -1,7 +1,6 @@
 /* A promóvideó vágókönyve (tools/promovideo.js). Minden vágás ütemre esik (100 BPM, 1 ütés = 0,6 mp).
-   Történet: egy kéz megrajzolja a Verne regényét olvasó férfit, a rajz életre kel -> a képzelete képei -> beindul a gép -> a játék, egyre mélyebben ->
-   a Föld közepén kinyílik egy szem -> ceruzarajzzá változik, a kéz befejezi -> a megrajzolt szem visszanéz, a lap elég -> logó.
-   A regényre csak kép utal, a film képein nincs felirat. draw: a jelenetet a tools/promo/draw.py készíti (élethű rajzoló kéz). */
+   v7.86, játékmenet-központú: valami él a Földben -> Max és Lina elindul -> a játék, egyre mélyebben -> Műhely, vonat, olaj -> Gro'Mor figyel ->
+   a Föld közepe -> kinyílik a szem, a kéz megrajzolja, a lap elég -> logó. A játék befejezését (zárófilm) szándékosan nem mutatja. */
 'use strict';
 const B=.6;
 // a gép minden mélységben ép és tele van; a képen nem fogy semmi
@@ -13,6 +12,11 @@ const lab=`GEO.ens().lab.lv=3;GEO.ens().sz.lv=3;SMAP.st().own=1;SMAP.st().on=1;f
 const film=L=>`hideMM();window.__r=0;FSTG.load().then(()=>{if(window.BK3)for(let i=0;i<9&&!BK3.warm();i++);const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;background:#000';document.body.appendChild(c);
  const Z=[0,0,0],P=[Object.assign({},FILM,{BAR:Z,DUR:FILM.DUR+6,SC:FILM.SC.slice(0,-1).concat(FILM.DUR+6)}),Object.assign({},FILM.FIN,{BAR:Z})],C=${JSON.stringify(L.map(c=>[c[0],c[1],c[2]*B,c[3]||1]))};let last=-1;
  window.__film=t=>{let i=0;while(i<C.length-1&&t>=C[i][2]-1e-6){t-=C[i][2];i++}const q=C[i];INTRO.P=P[q[0]];if(i!==last){last=i;INTRO.k=-1;for(let k=12;k>0;k--)INTRO.paint(c,Math.max(0,q[1]+(q[0]?0:FILM.SHIFT)-k/30))}INTRO.paint(c,q[1]+(q[0]?0:FILM.SHIFT)+t*q[3])};window.__r=1})`;
+// egy átvezető jelenet (data/scenes.js) a párbeszéd felirata nélkül: a LIST sorszáma, kezdés mp, sebesség
+const ep=(i,t0,k)=>`hideMM();window.__r=0;(async()=>{SCENES.WAIT_MS=1e9;EPI.off=false;S.ep={m:255};EPI.view(${i});for(let k=0;k<600&&!EPI.run;k++)await new Promise(o=>setTimeout(o,25));EPI.run=false;document.head.insertAdjacentHTML('beforeend','<style>#epSkip,#epOv>:not(canvas){display:none!important}</style>');
+ window.__film=t=>EPI.paint(EPI.cv,${t0}+t*${k||1});window.__film(0);window.__r=1})()`;
+// a találkozás Gro'Morral, közvetlenül a határ előttről
+const grm=`hideMM();go('idle');S.ep={m:255};S.sty=Array.from({length:99},(_,i)=>i+1);GMO.off=false;`;
 // az ásványtár 24 ásványa a játék képeivel; sorban jelennek meg
 const mins=l=>`hideMM();(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:2147482000;background:radial-gradient(circle at 50% 42%,#4a3520,#120c07);display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;padding:14px 12px 104px';
  const B=ORESDATA.ORES.map(o=>{const b=document.createElement('div');b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:600 13px/1.1 "IBM Plex Sans",sans-serif;color:#ffe3a6;background:#1c140cd0;border:1px solid #7a5427;border-radius:8px;opacity:0;overflow:hidden';b.innerHTML=ORB.icon(o[1],74);b.append(${l==='hu'?'o[1]':'o[2]'});d.append(b);return b});
@@ -20,10 +24,10 @@ const mins=l=>`hideMM();(()=>{const d=document.createElement('div');d.style.cssT
 /* jelenet: id, js: indító kód, w: bejáratás mp, n: hossz ütésben, x: áttűnés az előző képből mp (0: vágás), f: hányszoros játéksebesség,
    mid: [[a jelenet hányadánál, kód]…], cap: [hu, en], end: zárófelirat a logóval, at mp-től, co: 'i'|'o'|'' a felirat csak be- / csak kiúszik / marad, cam: [nagyítás, x, y] elejétől a végéig, lang: más nyelv, s: hangok [ütés, név, hossz mp] */
 const SC=l=>[
- {id:'nyito',draw:'be',n:11,s:[[1.4,'pencil',5]]},
- {id:'regeny',js:film([[0,3,3],[0,6,4,1.45],[0,10.2,2],[0,13.2,2],[0,17.4,3],[0,62.7,2]]),w:.3,n:16,cam:[1,.5,.5,1,.5,.5],s:[[3,'whoosh',.6],[7,'whoosh',.7],[11,'rumble',1.8],[15.2,'hit']]},
+ {id:'fold',js:film([[0,30.9,4]]),w:.3,n:4,cam:[1.05,.5,.5,1.2,.5,.5],s:[[0,'hum',2.4]]},
+ {id:'kabin',js:ep(0,2.2),w:.3,n:5,cap:['Max és Lina elindul a mélybe','Max and Lina head into the deep'],cam:[1,.5,.4,1.08,.5,.35],s:[[0,'hit']]},
+ {id:'inditas',js:film([[0,60.4,3],[0,63.8,3]]),w:.3,n:6,cam:[1,.5,.5,1,.5,.5],s:[[1.6,'clank'],[3,'boom',.8],[3,'grind',1.8]]},
  {id:'lift',js:`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,w:2.2,n:5,f:2,cap:['Billenj a mélybe a LIFT-ből','Tilt into the deep from the LIFT'],cam:[1,0,0,1.1,.3,.02],s:[[0,'steam',1.6],[3.4,'hit']]},
- {id:'zuhanas',js:film([[0,67.3,6]]),w:.3,n:6,cam:[1,.5,.5,1.05,.5,.6],s:[[0,'boom',.8],[0,'grind',3.6]]},
  ...[[12262,4],[300e3,7],[1500e3,9],[3500e3,9],[5600e3,9]].map(([d,n],i,A)=>({id:'mely'+i,js:at(d,n),w:1.6,n:2,mid:[[0,`S.cash=48500000`]],cap:['Valódi mélység, hő és nyomás','Real depth, heat and pressure'],co:i?i===A.length-1?'o':'-':'i',cam:[1,0,0,1.05,0,0],s:[[0,'hit'],[0,'grind',1.1]]})),
  {id:'fordulo',js:`hideMM();go('idle');${mach(7)}S.tn=[[0,0,0,27934,1],[0,27934,60,27934,1]];S.tr=[['D',27934],['R',60]];S.x=60;S.depth=S.max=27934;S.ahd='R';S.cash=48500000;tab=0;view();go('R')`,w:1.2,n:5,f:6,mid:[[.02,`S.cash=48500000;go('D')`],[.45,`go('L')`]],cap:['Fordulj a föld alatt is','Steer and turn underground'],cam:[1,0,0,1.06,0,0],s:[[0,'grind',3]]},
  {id:'terkep',js:`${at(2500,5)};${lab}S.x=40;S.tn=[[0,0,0,2380,1],[0,2380,90,2380,1],[90,2380,90,2440,1],[90,2440,40,2440,1],[40,2440,40,2500,1]];S.tr=[['D',2380],['R',90],['D',60],['L',50],['D',60]];SCI.go(1)`,w:2.5,n:5,f:2,mid:[[.08,`S.cash=48500000;LAB.take()`],[.3,`SMAP.open();SMAP.zoom(1.5);document.querySelector('#sciMap .smF').style.display='none'`]],cap:['Kutasd fel a mélyet','Survey the deep'],cam:[1,0,0,1.05,0,0],s:[[2.2,'ping']]},
@@ -32,9 +36,10 @@ const SC=l=>[
  {id:'depo',js:`hideMM();${rich}tab=3;view()`,w:2.4,n:6,f:1.5,mid:[[.08,`DEP.ship()`]],cap:['Add el vonattal a rakományt','Sell your cargo by train'],cam:[1,.5,.36,1.22,.5,.36],s:[[.5,'whistle'],[1.2,'chug',2.8]]},
  {id:'muhely',js:`hideMM();${rich}S.cash=9e12;BP.sub='g';tab=1;view()`,w:2,n:5,mid:['d','h','f','t','d','c'].map((k,i)=>[.1+i*.13,`for(let i=0;i<${2+i};i++)buy('${k}');view()`]),cap:['Fejleszd a gépedet','Upgrade your machine'],cam:[1,.5,0,1.06,.5,.2],s:[[.5,'clank'],[1.15,'clank'],[1.8,'clank'],[2.45,'clank'],[3.1,'clank'],[3.75,'clank']]},
  {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:5,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[2.45,'boom',1.3]]},
- {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:8,x:.3,f:2,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
+ {id:'gromor',js:grm+at(5149.988e3,9)+`;S.gr={n:0,k:0,a:0};S.ep={m:255}`,w:.9,n:12,f:1.35,mid:[[0,`S.cash=48500000`],[.3,`GMO.quiet()`]],cap:["Gro'Mor figyel. Fúrj csendesen!","Gro'Mor is watching. Drill quietly!"],cam:[1,.5,0,1.14,.4,.1],s:[[0,'rumble',2],[2,'hit'],[8.2,'rumble',2]]},
+ {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:7,x:.3,f:2,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
  ...['es','ar','ru','ja','hi'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
- {id:'szem',js:film([[0,70.2,3],[0,72,8]]),w:.3,n:11,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
- {id:'vege',js:film([[0,76.8,17]]),w:.3,n:17,cam:[1,.5,.5,1,.5,.5],end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],at:6.6,s:[[11,'hit']]}];
+ {id:'szem',js:film([[0,88.6,8]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
+ {id:'vege',js:film([[0,93.6,17]]),w:.3,n:17,cam:[1,.5,.5,1,.5,.5],end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],at:6.6,s:[[11,'hit']]}];
 // a zene a film saját zenéje: a zárójelenet (last) hangjai pontosan a képre esnek; a zárófelirat a film vége után még pár ütésig kint marad
-module.exports={B,SC,MUSEND:91.8};
+module.exports={B,SC,MUSEND:108.6};
