@@ -4,7 +4,13 @@
 const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,A=W.FSC,P=W.PIX,L=D.PAL,h=F.h,HH=P.HH,Y=W.FPH,M=D.PPM;
 // a falon végigfutó repedés: szaggatott, vékonyodó vonal ágakkal
 const CX=k=>466-k*3.1+F.n1(k*1.37+3)*22,CY=k=>-70+k*17.5+F.n1(k*2.3+9)*6;
-const crack=(p,dx,w)=>{const x=G.x,q=p*28;for(let k=0;k<28;k++){if(k>q)break;const f=Math.min(1,q-k),r=w*(1.25-k/28)*(.6+.8*h(k+3));x.beginPath();x.moveTo(CX(k)+dx,CY(k));x.lineTo(CX(k)+(CX(k+1)-CX(k))*f+dx,CY(k)+(CY(k+1)-CY(k))*f);x.lineWidth=r;x.stroke();if(k%5===2&&f>=1){const m=k%2?1:-1,l=Math.min(1,(q-k)/5)*(20+26*h(k));x.beginPath();x.moveTo(CX(k)+dx,CY(k));x.lineTo(CX(k)+dx+m*l*.6,CY(k)+l*.5);x.lineTo(CX(k)+dx+m*l,CY(k)+l*1.25);x.lineWidth=r*.45;x.stroke()}}};
+// egyszer elkészülő alakzat: a főág finom törésekkel és az elvékonyodó, tovább ágazó oldalágak; [pontok x,y, darab, kezdete a főágon 0–1, vastagság]
+let CK=null;const cracks=()=>{if(CK)return CK;CK=[];const m=[];for(let i=0;i<=112;i++){const k=i/4,e=i%4?1:0;m.push(CX(k)+(h(i+700)-.5)*7*e,CY(k)+(h(i+820)-.5)*4*e)}CK.push({p:Float32Array.from(m),n:113,s:0,w:1});
+ const br=(X,Y0,a,L,w,s,lv,sd)=>{const q=[X,Y0];let l=0,j=0;while(l<L){a+=(h(sd+j*3)-.5)*1.1;const d=4+6*h(sd+j*3+1);X+=Math.cos(a)*d;Y0+=Math.sin(a)*d;l+=d;q.push(X,Y0);if(lv<2&&j>1&&h(sd+j*3+2)>.72)br(X,Y0,a+(h(sd+j)>.5?.8:-.8),L*.45,w*.55,s+.05,lv+1,sd+j*17+5);j++}CK.push({p:Float32Array.from(q),n:q.length/2,s,w})};
+ for(let i=5;i<108;i+=6+Math.floor(5*h(i+900))){const sd=h(i+910)>.5?1:-1;br(m[i*2],m[i*2+1],1.57-sd*(.75+.5*h(i+920)),16+44*h(i+930)*h(i+931),.5*(1.2-i/112),i/112,0,1000+i*37)}return CK};
+G.fr.push(()=>{CK=null});
+// p: meddig futott le; dx: eltolás; w: vastagság (a strokeStyle színével tölt)
+const crack=(p,dx,w)=>{const x=G.x,L=cracks();x.fillStyle=x.strokeStyle;for(let c=0;c<L.length;c++){const q=L[c],e=c?F.seg(p,q.s,q.s+.16):p;if(e<=0)continue;const n=Math.max(2,Math.ceil(e*q.n)),v=q.p;x.beginPath();for(let z=0;z<2;z++)for(let u=0;u<n;u++){const i=z?n-1-u:u,r=w*q.w*(c?1-i/q.n:1.2-i/q.n)*.5*(.55+.9*h(i*3+c*7+(z?50:0)))*Math.min(1,(n-1-i)/3+(e>=1&&!c?.5:0)),X=v[i*2]+dx+(z?r:-r),Y1=v[i*2+1];z||u?x.lineTo(X,Y1):x.moveTo(X,Y1)}x.closePath();x.fill()}};
 // a lámpa ingahossza (m); a sisak esési magassága és a gerenda–padló távolság (m)
 const LAMP=154/M.room,HH0=226/M.room,DROP=440/M.room,HT=Y.fallT(HH0),HT2=HT*1.7;
 const HL=[0,0,0];

@@ -1,5 +1,5 @@
-"""A zárófilm képei a tulajdonos két festményéből (v7.83): rét gép nélkül (fm), a feltörő gép, a hantok és az első sor nézői (fg), a színpad (fs).
-Futtatás a gyökérből: python3 tools/film_fin.py <feltörés.jpg> <díjátadó.jpg> (mindkettő 2576×1449) – kell hozzá: pillow, numpy, opencv. Helyek: data/filmfin.js"""
+"""A zárófilm képei a tulajdonos két festményéből (v7.83): rét gép nélkül (fm), a játék gépe a nyíló ajtóval, kövek, nézők és kezelők (fg), a színpad (fs).
+Futtatás a gyökérből: node tools/film_mach.js <mappa> (a gép képei), majd python3 tools/film_fin.py <feltörés.jpg> <díjátadó.jpg> <mappa> (a festmények 2576×1449) – kell hozzá: pillow, numpy, opencv. Helyek: data/filmfin.js"""
 import sys,json,numpy as np,cv2
 from PIL import Image
 S=.55;OUT='assets/story/fin/'
@@ -59,8 +59,26 @@ Image.fromarray(rs(B)).save(OUT+'fm.webp',quality=66,method=6)
 C0=cv2.cvtColor(cv2.imread(sys.argv[2]),cv2.COLOR_BGR2RGB)
 # a fiatal kezelő körvonala (1932×1087-es képen)
 YP=[(757,555),(800,547),(806,580),(792,620),(817,660),(850,682),(842,650),(833,600),(855,578),(905,574),(943,592),(942,655),(912,690),(948,712),(936,760),(930,790),(932,870),(938,900),(944,988),(895,992),(884,910),(872,870),(866,985),(800,987),(798,966),(828,950),(830,820),(836,730),(800,682),(770,625),(757,590)]
-AT={};parts=[('mx',MACH),('mr',RUB)]+[('ms%d'%i,m) for i,m in enumerate(KO)]+[('p%d'%i,m) for i,m in enumerate(P)]
-sheet=Image.new('RGBA',(1400,900));x=y=h=0
+AT={};parts=[('ms%d'%i,m) for i,m in enumerate(KO)]+[('p%d'%i,m) for i,m in enumerate(P)]
+sheet=Image.new('RGBA',(1400,1500));x=y=h=0
+# ---- a gép: a játék saját modellje (v7.83), a film színeivel, esti fényben; mb: az ajtó 8 képkockája ugyanebből a rajzból ----
+KM=.7;X0,Y0=133,50 # a film_mach.js képén a gép bal felső sarka
+def tone(a):
+    c=a[...,:3].astype(float);l=(c@[.3,.5,.2])[...,None];cool=np.clip((c[...,2:]-c[...,:1])/28+.75,0,1);v=l/255
+    st=255*np.where(v<.62,v*.76,.471+(v-.62)*.62);steel=st*[1.03,.99,.95]*.82+c*(st/np.maximum(l,1))*.18;warm=np.clip((c-l)*1.12+l*.9,0,255)
+    return np.clip((steel*cool+warm*(1-cool))*[1.0,.84,.72],0,255)
+def mach(n,box,rim):
+    a=np.array(Image.open(f'{sys.argv[3]}/{n}.png').convert('RGBA'));al=np.where(a[...,3]>238,255,0).astype(np.uint8);al[165:240,185:260]=0;c=tone(a) # a tető fölött lebegő sapka nem kell
+    if rim: # a lemenő nap a felső éleken
+        o=al>0;e=o&~np.roll(o,5,0);c=np.where(e[...,None],c*.45+np.array([255,150,70])*.55,c);yy=np.arange(a.shape[0])[:,None,None];c=c*np.clip(1.12-(yy-300)/1500.,.7,1.12)
+    x0,y0,x1,y1=box;c=np.clip(c,0,255).astype(np.uint8)[y0:y1,x0:x1];al=al[y0:y1,x0:x1];pm=(c.astype(np.float32)*(al[...,None]/255.));w,h=round((x1-x0)*KM),round((y1-y0)*KM)
+    A2=cv2.resize(al.astype(np.float32),(w,h),interpolation=cv2.INTER_AREA);P2=cv2.resize(pm,(w,h),interpolation=cv2.INTER_AREA)/np.maximum(A2,1)[...,None]*255
+    return Image.fromarray(np.dstack([np.clip(P2,0,255),A2]).astype(np.uint8))
+DB=(570,270,772,506)
+t=mach('side',(X0,Y0,X0+1520,Y0+790),1);sheet.paste(t,(0,0));AT['mx']=['fg',0,0,t.width,t.height,0,0];y=t.height+2
+for i in range(8):
+    t=mach('d%d'%(i+1),DB,1);sheet.paste(t,(x,y));AT['md%d'%i]=['fg',x,y,t.width,t.height,round((DB[0]-X0)*KM),round((DB[1]-Y0)*KM)];x+=t.width+2;h=t.height
+x=0;y+=h+2;h=0
 for n,m in parts:
     ys,xs=np.where(m>0);a,b,c,d=xs.min(),ys.min(),xs.max()+1,ys.max()+1;rg=np.dstack([A[b:d,a:c],cv2.GaussianBlur(cv2.erode(m,np.ones((3,3),np.uint8)),(3,3),0)[b:d,a:c]]).astype(np.uint8);t=Image.fromarray(rs(rg))
     if x+t.width>1400:x=0;y+=h+2;h=0
@@ -68,7 +86,20 @@ for n,m in parts:
 for n,r,md in(('w0',(636,660,884,1310),(788,1008)),('w1',(1002,725,1246,1330),(1180,1055)),('w2',(1722,655,1970,1310),(1818,1008))):
     c=C0.copy();c[md[1]-30:md[1]+30,md[0]-28:md[0]+30]=c[md[1]+45,md[0]];a,b,d,e=r;I=c[max(0,b-20):e+20,a-20:d+20];m=np.zeros(I.shape[:2],np.uint8);cv2.grabCut(I[:,:,::-1].copy(),m,(20,20,d-a,e-b),np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_RECT);m=((m==1)|(m==3)).astype(np.uint8)*255;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))
     if n=='w1':m=poly([(x*4/3-a+20,y*4/3-b+20) for x,y in YP],*I.shape[:2])
-    k=.2;t=Image.fromarray(np.dstack([I,m])).resize((round(I.shape[1]*k),round(I.shape[0]*k)),Image.LANCZOS)
+    # az érem csak a díjátadón kerül a nyakukba: a piros szalag és az érem helyére az ing, kezeslábas színe
+    J=I.astype(int);rd=(J[...,0]>95)&(J[...,0]>J[...,1]*1.9)&(J[...,0]>J[...,2]*1.9);yy2=np.arange(I.shape[0])[:,None]/I.shape[0];rd&=(yy2>.36)&(yy2<.62);rd=cv2.dilate(rd.astype(np.uint8),np.ones((7,7),np.uint8));I=cv2.inpaint(I,rd,9,cv2.INPAINT_TELEA)
+    if n!='w1': # a sisak fölé nyúló reflektorfény
+        for q in range(I.shape[1]):
+            if (q<I.shape[1]*.36 and n=='w0') or (q>I.shape[1]*.64 and n=='w2'):continue
+            m[:int(I.shape[0]*.135),q]=0
+    I=np.clip(I*1.4+8,0,255).astype(np.uint8);k=.2;t=Image.fromarray(np.dstack([I,m])).resize((round(I.shape[1]*k),round(I.shape[0]*k)),Image.LANCZOS)
+    if x+t.width>1400:x=0;y+=h+2;h=0
+    sheet.paste(t,(x,y));AT[n]=['fg',x,y,t.width,t.height,0,0];x+=t.width+2;h=max(h,t.height)
+# létrán, háttal: a nyitófilm sisakos alakja sötét munkaruhában (wb: törzs, wu, wf: kar)
+fb=Image.open('assets/story/fb.webp').convert('RGBA')
+for n,b in(('wb',(954,676,1005,818)),('wu',(400,850,415,878)),('wf',(430,850,443,882))):
+    a=np.array(fb.crop(b)).astype(float);c=a[...,:3];l=(c@[.3,.5,.2])[...,None];blue=(c[...,2:]>c[...,:1]+12);skin=(c[...,:1]>150)&(c[...,:1]>c[...,2:]+45)
+    a[...,:3]=np.where(blue,l*[.8,.76,.76],np.where(skin,c*[.62,.5,.44],c*[.95,.76,.6]));t=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
     if x+t.width>1400:x=0;y+=h+2;h=0
     sheet.paste(t,(x,y));AT[n]=['fg',x,y,t.width,t.height,0,0];x+=t.width+2;h=max(h,t.height)
 sheet=sheet.crop((0,0,1400,y+h));sheet.save(OUT+'fg.webp',quality=72,method=6)

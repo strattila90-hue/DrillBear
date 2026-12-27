@@ -40,7 +40,7 @@ const INTRO={on:false,run:false,t:0,ts:0,k:-1,off:false,seen:false,cv:null,el:nu
   const d=INTRO.ts?ts-INTRO.ts:0;INTRO.ts=ts;try{S.t=Date.now()}catch(e){}if(!vis())return;INTRO.t+=d<0?0:d>100?.1:d/1000;if(d>0&&d<200){INTRO.n++;INTRO.ms+=d}
   try{const a=FSCORE.tick(INTRO.t);INTRO.t+=a>.05?.006:a<-.05?-.004:a*.1;if(INTRO.t>=INTRO.P.DUR){INTRO.end();return}INTRO.paint(INTRO.cv,INTRO.t);INTRO.buzz()}catch(e){err(e);INTRO.end()}},
  // a film egy pillanata adott vászonra (a videó és a tesztek is ezt hívják)
- paint(cv,t){const P=INTRO.P||FILM,k=FTL.scene(P.SC,t),id=P.ID[k];if(k!==INTRO.k){INTRO.k=k;INTRO.tune()}FSTG.bar=P.BAR;FSTG.lk=P.LOOK&&P.LOOK[id]||null;FSTG.begin(cv,t);if(k!==INTRO.pk){INTRO.pk=k;if(FSC.prep)FSC.prep(P.ID.length-1-k,P.ID[P.ID.length-1])}FSC[id](t-P.SC[k]+(id==='lamp'?P.LAMP0:0),P.SC[k+1]-P.SC[k]);FSTG.end()},
+ paint(cv,t){const P=INTRO.P||FILM,k=FTL.scene(P.SC,t),id=P.ID[k];if(k!==INTRO.k){INTRO.k=k;INTRO.tune()}FSTG.bar=P.BAR;FSTG.lk=P.LOOK&&P.LOOK[id]||null;FSTG.rs=P.HD&&P.HD[id]||1;FSTG.begin(cv,t);if(k!==INTRO.pk){INTRO.pk=k;if(FSC.prep)FSC.prep(P.ID.length-1-k,P.ID[P.ID.length-1])}FSC[id](t-P.SC[k]+(id==='lamp'?P.LAMP0:0),P.SC[k+1]-P.SC[k]);FSTG.end()},
  // akadozó telefonon a következő vágásnál durvább rajzfelbontás (vágás közben nem vált)
  tune(){if(INTRO.n>20&&INTRO.ms/INTRO.n>25&&INTRO.q<2){INTRO.q++;FSTG.res=RES[INTRO.q];FSTG.cap=CAP[INTRO.q]}INTRO.n=INTRO.ms=0},
  // a rengés, a csapás és az indítás a kézben is érződik

@@ -52,7 +52,7 @@ A `dive` után két új jelenet, a mostani szem és a rajzolt vég sorrendje mar
 | `eye` (pikkelyei Gro'Moréi) | 8 | a sötétben kinyílik a szem |
 | `last` | 13 | a kéz rajza, elégés, mint most |
 
-## 5. Zárófilm: 20,4 → 45,6 mp
+## 5. Zárófilm: 20,4 → 48 mp
 | Rész | Jelenet | Ütés | Mi történik |
 |---|---|---|---|
 | Eleje | `core` | 8 | vaskristály-hó hull a belső magra; a gép súlytalanul megáll |

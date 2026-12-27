@@ -5,7 +5,7 @@
 const F=W.FTL,D=W.FILM,PI2=Math.PI*2;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const GC=['255,232,186','255,164,64','255,84,24','150,206,255','255,255,255','104,255,138'];
-const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,_q:null,
+const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,rs:1/* a képpontos jelenet finomítása */,cap:2,bar:null,lk:null,vd:null,I:{},gl:null,pf:null,vg:null,gn:null,V:new Float64Array(3),ok:false,_p:null,_q:null,
  // ---- képek ----
  load(){if(G._p)return G._p;G.art();for(const n of D.ROCK){const i=new Image();i.onload=()=>{if(G._p)G.I[n]=i};i.src='assets/gfx/'+n+'.png'}G._p=Promise.all(D.IMG.map(n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{G.I[n]=i;ok()};i.onerror=()=>no(new Error(n));i.src=D.DIR+n+D.EXT}))).then(()=>{W.FSC.warm();G.ok=true;return true},()=>{G.free();return false});return G._p},
  // a zárófilm saját képei: csak a teljes zárófilm előtt töltődnek be
@@ -19,7 +19,7 @@ const G={x:null,w:1,h:1,dp:1,t:0,calm:false,res:172,cap:2,bar:null,lk:null,vd:nu
  // ---- képkocka ----
  // W0,H0: rögzített méret (háttérvászonhoz), dp 1; különben a képernyőn látszó méret
  begin(cv,t,W0,H0){const dp=W0?1:Math.min(G.cap,W.devicePixelRatio||1),w=W0||cv.clientWidth||W.innerWidth,h=H0||cv.clientHeight||W.innerHeight,a=Math.round(w*dp),b=Math.round(h*dp);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;G.vg=null}
-  G.x=G.x&&G.x.canvas===cv?G.x:cv.getContext('2d');G.w=w;G.h=h;G.dp=dp;G.t=t;G.scr();G.x.globalAlpha=1;G.x.globalCompositeOperation='source-over';G.x.fillStyle='#000';G.x.fillRect(0,0,w,h);if(W.PIX)W.PIX.size(w,h,G.res)},
+  G.x=G.x&&G.x.canvas===cv?G.x:cv.getContext('2d');G.w=w;G.h=h;G.dp=dp;G.t=t;G.scr();G.x.globalAlpha=1;G.x.globalCompositeOperation='source-over';G.x.fillStyle='#000';G.x.fillRect(0,0,w,h);if(W.PIX)W.PIX.size(w,h,W0?G.res:Math.round(G.res*G.rs))},
  // utómunka a jelenet után: sötétedő szélek, filmszemcse, sávok
  end(){G.look(G.lk);G.vign(.5);G.grain(.1);G.bars()},
  scr(){G.x.setTransform(G.dp,0,0,G.dp,0,0)},

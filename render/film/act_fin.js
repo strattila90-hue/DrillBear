@@ -1,5 +1,5 @@
 /* DrillBear™ – a zárófilm (v7.42): a Föld közepén súlytalan minden, a nagy szem elalszik, elkészül az utolsó lap, a lámpa kialszik – és a falban még dobban valami.
-   A könyvből indul, amikor a gép elérte a középpontot (ui/screens/book.js). Ütemterv: FILM.FIN (data/film.js). */
+   A könyvből indul, amikor a gép elérte a középpontot (ui/screens/book.js). Ütemterv: FILM.FIN (data/filmfin.js). */
 (function(W){
 'use strict';
 const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,A=W.FSC,P=W.PIX,h=F.h,HH=P.HH,PI2=Math.PI*2;
@@ -33,7 +33,7 @@ A.wake=(t,d)=>{const zz=1.02+.05*F.ss(t,0,5),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H
   for(let y=0,i=x;y<H;y++,i+=w){if(q0>0&&y>up&&y<lo){const ey=(y-cy)/u,e=Math.sqrt(ex*ex+ey*ey)*u/R;let v=I[i];if(e<1){const ew=ey*u/(R*.86),i2=1-ew*ew,sl=i2>.02?ax/(pw*Math.sqrt(i2)):9;if(sl<1&&i2>0)v=4;else v=158+v+62*Math.max(0,1-(sl-1)*.6)*(1-e*.4)}const g=(y-up)/u;if(g<11)v*=.3+.064*g;const g2=(lo-y)/u;if(g2<5)v*=.5+.1*g2;T[i]=v*(1-.45*cl);M[i]=1;continue}
    // pikkelyes bőr, a szem saját fényében
    const rr=(y<cy?up-y:y-lo)/u,rz=rr/6.5,row=Math.floor(rz),k=ex/(9+row*.35)+(row&1)*.5,kf=Math.floor(k),fx=k-kf,fy=rz-row,ar=(1-(fx*2-1)*(fx*2-1))*.92,in1=fy<ar,lt=Math.max(0,1-rr/62)*(q0>0?.4+.6*c:.35);let v=in1?22+24*(1-fy)+(HH[(kf*7+row*13)&1023]-.5)*14:7;if(rr<4)v+=20-rr*4;v*=.42+1.5*lt*op+.5*lt*(1-op);v+=(in1?64:14)*lt*op;T[i]=v;M[i]=op>.3&&rr<18*op?1:0}}
- const rk=F.ss(pw,12,20)*F.ss(op,.42,.8);if(op>.25){P.dsc(cx-22*u,cy-24*u*op,6*u,7*u*op,252,1);P.dsc(cx-11*u,cy-13*u*op,2.1*u,2.2*u*op,230,1);
+ const rk=F.ss(pw,12,20)*F.ss(op,.42,.8);if(op>.25){const hx=Math.min(9,pw*.42)*u;P.dsc(cx-hx,cy-27*u*op,5.2*u*Math.min(1,pw/16),7*u*op,252,1);P.dsc(cx-hx*.3,cy-15*u*op,1.8*u,2*u*op,215,1);
   // a tükörkép: kerek ablak, benne integet valaki
   const k=rk;if(k>.05){const X=cx+5*u,Y=cy+11*u;P.rad(X,Y,20*u*k,20*u*k,90*k);P.dsc(X,Y,11.5*u*k,11.5*u*k,90,1);P.dsc(X,Y,9.8*u*k,9.8*u*k,238,1);}}
  P.rad(cx,cy,w*.95,H*.44,54*op);const se=F.win(t,3.9,4.25,4.4,5.1);if(se>0){for(let x=0;x<w;x++){const q=1-Math.pow((x-cx)/(a*.9),2);if(q>0){const i=(Math.round(cy+Math.sin(x/u*.05)*0)*w+x)|0;T[i]=250*se*q;M[i]=1;T[i+w]=170*se*q;M[i+w]=1}}P.rad(cx,cy,a,26*u,80*se)}
