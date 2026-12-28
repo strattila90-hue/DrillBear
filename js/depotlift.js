@@ -36,7 +36,7 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
   if(k==='load'){DLF.load=true;DLF.snd('gate');return true}
   if(k==='ship'){DEP.ship();return true}
   if(DLF.L.ph===C.WAIT){DEP.start();if(!DEP.job)return false}
-  DLF.hold=true;DLF.run=S.set.da?1:0;return true},
+  DLF.hold=true;DLF.L.lk=false/* két képkocka között elengedett és újra lenyomott gomb is új lenyomás */;DLF.run=S.set.da?1:0;return true},
  release(){DLF.hold=false},
  auto(){S.set.da=S.set.da?0:1;if(DLF.L.ph>=C.ROLL&&DLF.L.ph<=C.TILT)DLF.run=S.set.da;try{save()}catch(e){}},
  // a DEP.start() hívja, ha a kirakodás elindult (a Raktár lapról és a végigjátszóból is)
@@ -49,9 +49,9 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
   else if(!DLF.seen){if(ok){DLF.seen=true;DLF.arr=here?0:1}}
   if(!here)DLF.arr=1;else if(DLF.arr<1&&ok)DLF.arr=Math.min(1,DLF.arr+dt/SC.ARR[1]*(DLF.hold||DLF.run?2.5:1));
   const act=L.ph>=C.ROLL&&L.ph<=C.TILT;
-  if(act&&(!DEP.job||!ok||!here&&!DLF.run)){C.cancel(L);DEP.job=false;DLF.run=0}
+  if(act&&(!DEP.job||!ok||!here&&!DLF.run)){C.cancel(L);DEP.job=false;DLF.run=0;DLF.hold=false}
   DLF.kg=sum(S.cg);const p0=L.ph,q=DLF.arr<1?0:C.step(L,dt,DLF.hold,!!DLF.run&&DEP.job,DLF.kg,DLF.stuffed());
-  if(L.ph!==p0){if(L.ph===C.TILT){DLF.kg0=DLF.kg;DLF.snd('lock')}else if(L.ph===C.ROLL)DLF.snd('door');else if(L.ph===C.LIFT)DLF.snd('roll');else if(L.ph===C.WAIT)DLF.snd('home');try{if(here&&W.FEEL&&FEEL.hap)FEEL.hap(18)}catch(e){}}
+  if(L.ph!==p0){if(L.ph!==C.LIFT&&L.ph!==C.ROLL)DLF.hold=false;/* a következő szakaszhoz új lenyomás kell; a letiltódó gomb felengedése el is maradhat */if(L.ph===C.TILT){DLF.kg0=DLF.kg;DLF.snd('lock')}else if(L.ph===C.ROLL)DLF.snd('door');else if(L.ph===C.LIFT)DLF.snd('roll');else if(L.ph===C.WAIT)DLF.snd('home');try{if(here&&W.FEEL&&FEEL.hap)FEEL.hap(18)}catch(e){}}
   DLF.q=0;if(q>0&&DEP.job){DLF.q=q;DEP.step(dt,q)}
   if(L.ph===C.WAIT&&DEP.job&&!DLF.hold&&!DLF.run&&DLF.arr>=1)DEP.job=false;
   if(L.ph===C.WAIT&&!DEP.job)DLF.run=0;
@@ -59,7 +59,7 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
   if(DLF.q>0&&DLF.b0>=1)DLF.b0=DLF.b1=0;
   if(DLF.b0<1){const v=dt*SC.BELT_V/9.4;DLF.b1=Math.min(1,DLF.b1+v);if(!(DLF.q>0))DLF.b0=Math.min(1,DLF.b0+v);DLF.bp+=dt*SC.BELT_V}
   DLF.train(dt)},
- train(dt){const F=DLF.F,w=S.tw,aw=DEP.trainAway();DLF.pT-=dt;if(DLF.pT<=0){DLF.pT=.25;DLF.plan()}
+ train(dt){const F=DLF.F,w=S.tw,aw=DEP.trainAway();if(DLF.paidT>0)DLF.paidT-=dt;DLF.pT-=dt;if(DLF.pT<=0){DLF.pT=.25;DLF.plan()}
   if(aw){DLF.load=false;if(w.t0!==DLF.tw0){DLF.tw0=w.t0;if(w.cash>0&&Date.now()-w.t0<2000){DLF.paid=w.cash;DLF.paidT=1.8}}
    DLF.full=false;if(Date.now()-w.t0>=(w.t1-w.t0)/2){F.k=0;F.x=F.v=F.g=F.f=0;DLF.w.fill(0)}return}
   if(F.k>T.CARS)F.k=T.CARS;

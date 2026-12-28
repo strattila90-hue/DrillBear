@@ -8,7 +8,7 @@ for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
  ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0
  // ---- képek (tools/depot2/webp.py) ----
- IMG:F({DIR:'assets/depot2/',N:F(N),GFX:F({clouds:'assets/gfx/sky_clouds.png',ridge:'assets/gfx/sky_ridge.png',tree:'assets/gfx/tree_pine.png'}),FREE_MS:60000}),// ennyi idővel a fül elhagyása után a sütött rétegek felszabadulnak
+ IMG:F({DIR:'assets/depot2/',N:F(N),GFX:F({clouds:'assets/gfx/sky_clouds.png',ridge:'assets/gfx/sky_ridge.png',tree:'assets/gfx/tree_pine.png'}),TRY:3,TRY_MS:1500,FREE_MS:60000}),// ennyi idővel a fül elhagyása után a sütött rétegek felszabadulnak
  // ---- a jelenet helyei (m): a rakodó járófelülete y = 0, lefelé nő ----
  SCENE:F({
   SILO_X:16.4,HOP_X:6.8,HOP_Y:-3.4,     // a siló tengelye; a garat tengelye és pereme
@@ -32,7 +32,7 @@ W.DEPOT2=F({
   SMOKE:F([-10.6,-9.2,-4.58,-9.73,-9.28,-4.39]), // a felvételről levett füst: a0, a1, alsó b (kétszer)
   SHADE:F([.3,1]),                      // itt halványul el a festett talajárnyék és az izzó udvar alja (b)
   PUFF:F([-10.9,-4.6,-9.9,-4.55,-9.5,-4.4]),EYE:F([-5.12,-1.58]), // kémények (a, b); a csukló lámpája
-  TINT:.5,RETRY_MS:1000
+  TINT:.5,CHECK_MS:500,RETRY_MS:1000
  }),
  // ---- ürítés: a tartály kigördül, felemelkedik, kibillen, visszatér ----
  LIFT:F({

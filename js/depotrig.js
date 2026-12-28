@@ -17,7 +17,8 @@ const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',
   catch(e){R.err=e.message||String(e)}return R.on},
  // v7.57: a kép előre elkészül (a HAZA sötét pillanatában, vagy álló gépnél, érintés nélkül), hogy a Depó megnyitása ne akadjon
  fresh(){const p=W.PNT?PNT.st():null;return R.on&&R.k()===R.key&&(p?p.c:'')===R.pc&&(p?p.s:'')===R.ps},
- warm(){try{if(!R.fresh()||!R.url)R.ico();R.ask=false}catch(e){R.err=e.message||String(e)}},
+ // v8.06: a Depó 2.0 a saját oldalképét készíti elő, az izometrikus kép ilyenkor nem kell
+ warm(){if(W.DLF&&DLF.on()&&W.D2S){D2S.warm();return}try{if(!R.fresh()||!R.url)R.ico();R.ask=false}catch(e){R.err=e.message||String(e)}},
  tick(now){if(now-R.wt<D.WARM_MS&&now>=R.wt)return;R.wt=now;if(R.on&&R.url&&R.fresh()||now-R.tp<D.CALM_MS||typeof S==='undefined'||!S||S.st!=='idle'||W.LIFT&&LIFT.seq)return;R.warm()},
  // a Pixi-depó gépe: sp a sprite, m = HDEP.MACH, mo = a dokkhelytől mért eltolás (+x); false = a régi kép marad
  place(P,sp,m,mo,s,ox,oy){if(!R.sync())return false;if(!R.tx){const b=new P.BaseTexture(R.cv);if(P.MIPMAP_MODES)b.mipmap=P.MIPMAP_MODES.ON;R.tx=new P.Texture(b)}

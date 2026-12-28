@@ -6,15 +6,18 @@ W.MODS=W.MODS||[];W.MODS.push('depot2');
 const D=W.DEPOT2,K=W.D2K;if(!D||!K||!W.D2F||!W.D2Y||!W.D2G||!W.D2L||!W.D2T)return;
 const C=D.CAM,V=D.SCENE,DL=D.LIFT,{cl,sm}=K,BAR=1e5,DEG=180/Math.PI,OUT=8/* a sütött réteg túlnyúlása, képpont */;
 const DIAL=[{x:33,n:'',i:-1},{x:99,n:'',i:-1}],HIT=['s','b','v','m'].map(k=>({x:0,y:0,w:0,h:0,k,z:2}));
-let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,h=0,d=0,day=-1,L0=null,L1=null,face=null,op=0,pr=0,lt=0,pay='',seen=0;
+let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,h=0,d=0,day=-1,L0=null,L1=null,face=null,op=0,pr=0,lt=0,pay='',seen=0,dn=0,dt0=-1e9;
+const put=(q,a,b,c,e)=>{const s=D2.s;q.x=(a-D2.cx-D2.cam)*s;q.y=(b+D2.cy)*s;q.w=c*s;q.h=e*s};
 const D2={s:1,cx:0,cy:0,pan:0,cam:0,n:0,err:'',fail:0,ms:0,
  tr(t){return W.I18N&&I18N.tr?I18N.tr(t):t},
  size(cv){const nw=cv.clientWidth|0,nh=cv.clientHeight|0;if(nw<40||nh<40)return false;let nd=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);nd=Math.min(C.DPR,nd);
-  const q=Math.round(W.D2Y.day(new Date().getHours()+new Date().getMinutes()/60)*8)/8,bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+  const q=D2.dusk(),bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
   if(nw===w&&nh===h&&nd===d&&q===day&&L0)return true;w=nw;h=nh;d=nd;day=q;
   D2.s=Math.min(w/C.W,h/C.H);D2.cx=C.X-(w/D2.s-C.W)/2;D2.cy=h/D2.s-C.BOT;gk=D2.s*C.W/C.REF;
   D2.pan=Math.max(0,C.RIGHT-(D2.cx+w/D2.s));D2.cam=Math.min(D2.cam,D2.pan);
   L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);D2.n++;face=D2.faces(face);return true},
+ // a napszak fokozata; csak percenként egyszer számolva
+ dusk(){const n=Date.now();if(n-dt0>6e4||n<dt0){dt0=n;const t=new Date();dn=Math.round(W.D2Y.day(t.getHours()+t.getMinutes()/60)*8)/8}return dn},
  // a vászonnál szélesebb réteg: a kamera a mozdony felé is elmozdulhat
  layer(f,c){c=c||K.mk(1,1);c.width=Math.ceil((w+D2.pan*D2.s)*d)+OUT;c.height=Math.round(h*d);const x=c.getContext('2d'),o=K.x,k=D2.s*d;K.x=x;try{x.imageSmoothingQuality='high';x.setTransform(k,0,0,k,-D2.cx*k,D2.cy*k);f()}finally{K.x=o}return c},
  world(){const k=D2.s*d;K.x.setTransform(k,0,0,k,-(D2.cx+D2.cam)*k,D2.cy*k)},
@@ -31,10 +34,10 @@ const D2={s:1,cx:0,cy:0,pan:0,cam:0,n:0,err:'',fail:0,ms:0,
   const go=b&&F.seen?1-sm(F.arr):1,dx=V.ARR[0]*go,br=b&&F.seen?W.D2G.draw(dt,dx,L.door(F.L)):0;L.hopBack();L.box(br);L.hopFront();
   // a két kezelő kiszáll és nézi; ha nincs mit üríteni, visszaszáll
   {const on=b&&F.arr>=1&&(F.has()||F.L.ph>0),p=op;op=b?cl(op+(on?dt:-dt)/V.OPS_T,0,1):0;if(op>0)for(let i=0;i<4;i+=2){const a=V.OPS_X+op*V.OPS[i];if(op<1)Y.walk(a,V.OPS[i+1],op>=p?1:-1,K.T*8+i*1.5,1);else Y.stand(a,V.OPS[i+1],1.7,K.T*2+i,1)}}
-  K.parts(dt,0);Y.yard(dt);K.parts(dt,1);D2.hits();x.setTransform(d,0,0,d,0,0);D2.gauges(dt);D2.money(dt);
+  K.parts(dt,0);Y.yard(dt);K.parts(dt,1);D2.hits();x.setTransform(d,0,0,d,0,0);D2.gauges(dt);D2.money();
   if(W.D2SND){const p=F.L.ph;D2SND.run(dt,(p>0&&p<4&&(F.hold||F.run)||p===4)?F.L.v:0,p===4,F.q,pr/(DL.P_MAX/BAR))}},
  // ---- koppintható helyek (DX.hits, js/depotscene.js) ----
- hits(){const H=W.DX&&DX.hits;if(!H)return;if(H.length!==4||H[0]!==HIT[0]){H.length=0;for(const q of HIT)H.push(q)}const s=D2.s,ox=-(D2.cx+D2.cam)*s,oy=D2.cy*s,put=(q,a,b,c,e)=>{q.x=a*s+ox;q.y=b*s+oy;q.w=c*s;q.h=e*s};
+ hits(){const H=W.DX&&DX.hits;if(!H)return;if(H.length!==4||H[0]!==HIT[0]){H.length=0;for(let i=0;i<4;i++)H.push(HIT[i])}
   const t=W.DLF.off(),on=Number.isFinite(t);put(HIT[0],V.SILO_X-2.2,-6.9,4.4,14);put(HIT[1],6,-7,8,7.6);put(HIT[2],on?V.SILO_X-19+t:-999,8.2,20.5,3);put(HIT[3],on?V.SILO_X+2.4+t:-999,7.4,9,3.9)},
  // ---- műszerek: az előre sütött számlapra csak a mutató és a szám kerül ----
  faces(c){const r=25,s=66;c=c||K.mk(1,1);const q=d*gk;c.width=s*2*q;c.height=s*q;const x=c.getContext('2d');x.setTransform(q,0,0,q,0,0);for(let i=0;i<2;i++){const cx=33+i*s,cy=33,g=x.createRadialGradient(cx-r*.4,cy-r*.5,1,cx,cy,r+6);g.addColorStop(0,'#f0b878');g.addColorStop(1,'#5a2c12');const ci=(y,q,f)=>{x.fillStyle=f;x.beginPath();x.arc(cx,y,q,0,K.TAU);x.fill()};ci(cy+2,r+7,'rgba(0,0,0,.6)');ci(cy,r+5,g);ci(cy,r,'#f0e5c8');x.lineWidth=3;x.strokeStyle='#c0341c';x.beginPath();x.arc(cx,cy,r-3.5,-.35,.62);x.stroke();x.strokeStyle='#2a1c10';x.lineWidth=1;x.beginPath();for(let k=0;k<=10;k++){const a=2.5+k*.44;x.moveTo(cx+Math.cos(a)*(r-1),cy+Math.sin(a)*(r-1));x.lineTo(cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6))}x.stroke();
@@ -42,10 +45,11 @@ const D2={s:1,cx:0,cy:0,pan:0,cam:0,n:0,err:'',fail:0,ms:0,
  gauges(dt){const F=W.DLF,s=F.L,m=F.kg,on=s.ph>0&&s.sl>=1,k=s.ph===4?.45:F.hold||F.run?1:.93,A=W.DLFC,p=on?(s.ti>0?Math.max(A.press(m)*.6,A.tiltPress(m,s.ti)):A.press(m))*k/BAR:0;pr+=(p-pr)*Math.min(1,dt*6);
   const x=K.x;x.setTransform(d*gk,0,0,d*gk,3*d*gk,0);x.drawImage(face,0,5,132,66);D2.needle(DIAL[0],pr/(DL.P_MAX/BAR),Math.round(pr),' bar');D2.needle(DIAL[1],s.ti/1.2,Math.round(s.ti*DEG),'°');x.setTransform(d,0,0,d,0,0)},
  needle(q,v,i,u){const x=K.x,cy=38,r=25;if(q.i!==i){q.i=i;q.n=i+u}const a=2.5+cl(v,0,1)*4.4,c=Math.cos(a),e=Math.sin(a),cx=q.x;x.lineWidth=2;x.strokeStyle='#8a1c10';x.beginPath();x.moveTo(cx-c*5,cy-e*5);x.lineTo(cx+c*(r-6),cy+e*(r-6));x.stroke();x.fillStyle='#b5713a';x.beginPath();x.arc(cx,cy,3,0,K.TAU);x.fill();x.textAlign='center';x.fillStyle='#ffe6b0';x.font='600 12px "IBM Plex Sans",system-ui,sans-serif';x.lineWidth=3;x.strokeStyle='#1a0f07';x.strokeText(q.n,cx,cy+r+19);x.fillText(q.n,cx,cy+r+19)},
- money(dt){const F=W.DLF;if(!(F.paidT>0)){pay='';return}if(!pay)pay='+'+D2.tr(ft(F.paid));const x=K.x,y=h/gk*.42-(1.8-F.paidT)*36,a=w/gk/2;x.setTransform(d*gk,0,0,d*gk,0,0);F.paidT-=dt;x.globalAlpha=cl(F.paidT,0,1);x.fillStyle='#ffe08a';x.strokeStyle='#2a1608';x.lineWidth=5;x.font='700 24px "Zilla Slab",serif';x.textAlign='center';x.strokeText(pay,a,y);x.fillText(pay,a,y);x.globalAlpha=1},
- // a fül elhagyása után a nagy rétegek felszabadulnak; a gép képe előre sül, ha a másik gépkép már kész
- tick(){const n=Date.now();if(n-lt<1000&&n>=lt)return;lt=n;if(L0&&n-seen>D.IMG.FREE_MS)D2.free();
-  try{if(typeof tab!=='undefined'&&tab!=3&&K.ready&&base()&&S.st==='idle'&&W.DRIG&&DRIG.on&&DRIG.fresh())W.D2G.sync()}catch(e){}}
+ money(){const F=W.DLF;if(!(F.paidT>0)){pay='';return}if(!pay)pay='+'+D2.tr(ft(F.paid));const x=K.x,y=h/gk*.42-(1.8-F.paidT)*36,a=w/gk/2;x.setTransform(d*gk,0,0,d*gk,0,0);x.globalAlpha=cl(F.paidT,0,1);x.fillStyle='#ffe08a';x.strokeStyle='#2a1608';x.lineWidth=5;x.font='700 24px "Zilla Slab",serif';x.textAlign='center';x.strokeText(pay,a,y);x.fillText(pay,a,y);x.globalAlpha=1},
+ // nyugodt pillanatban, a bázison (js/depotrig.js tick, HAZA): a képek betöltése és a gép képe előre, hogy a fül akadás nélkül nyíljon
+ warm(){try{if(!base())return;if(K.load()&&K.ready)W.D2G.sync(true)}catch(e){D2.err=e.message||String(e)}},
+ // a fül elhagyása után a nagy rétegek felszabadulnak
+ tick(){const n=Date.now();if(n-lt<1000&&n>=lt)return;lt=n;if(L0&&n-seen>D.IMG.FREE_MS)D2.free()}
 };
 W.D2S=D2;
 if(W.on)on('frame',()=>D2.tick());

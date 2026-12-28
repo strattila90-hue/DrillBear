@@ -6,11 +6,11 @@
 const D=W.DEPOT2,K=W.D2K;if(!D||!K)return;
 const R=D.RIG,B=R.BOX,BW=B[2]-B[0],BH=B[3]-B[1],SP=(R.SPLIT-B[1])/BH,{sm}=K;
 const X=a=>R.REAR-a,Y=b=>b-B[3];// a gép rendszeréből a jelenetbe
-let key='',t0=-1e9;
+let key='',t0=-1e9,tk=-1e9;
 const G={up:null,lo:null,bin:null,n:0,err:'',rest:0,br:0,
  k(){const p=W.PNT&&PNT.st?PNT.st():null;return(W.DRIG&&DRIG.k?DRIG.k():0)+'|'+(p?p.c+p.s:'')},
  // igaz, ha a kép naprakész; különben (legfeljebb mp-enként egyszer) újrasüti
- sync(){const J=W.JTN,k=G.k();if(k===key)return true;const n=Date.now();if(n-t0<R.RETRY_MS&&n>=t0)return!!G.up;t0=n;if(!J||!J.iso||!J.isoOk||!J.isoOk())return!!G.up;
+ sync(now){const J=W.JTN,n=Date.now();if(!now&&key&&n-tk<R.CHECK_MS&&n>=tk)return!!G.up;tk=n;const k=G.k();if(k===key)return true;if(n-t0<R.RETRY_MS&&n>=t0)return!!G.up;t0=n;if(!J||!J.iso||!J.isoOk||!J.isoOk())return!!G.up;
   try{if(G.bake(J)){key=k;G.n++}}catch(e){G.err=e.message||String(e)}return!!G.up},
  bake(J){const T=W.TBM,m=W.mach||mach,q=W.JTDATA.SRC,t=K.mk(Math.ceil((q[2]-q[0])*R.K)+8,Math.ceil((q[3]-q[1])*R.K)+8),ms=T&&T.mast;
   if(ms)T.mast=function(x,o){const u=T.cu;T.cu=u*.7;try{ms.call(T,x,o)}finally{T.cu=u}};// rövidebbre tolt árboc: a teteje is a képen van
@@ -27,7 +27,7 @@ const G={up:null,lo:null,bin:null,n:0,err:'',rest:0,br:0,
  // a tartály a páncélszint színével
  tint(){const i=K.I.cont;if(!i)return;const c=K.mk(i.width,i.height),g=c.getContext('2d'),L=W.LVCOL&&LVCOL.MAT[S.u.h]||null;g.drawImage(i,0,0);if(L){g.globalCompositeOperation='multiply';g.globalAlpha=R.TINT;g.fillStyle='#'+L.mul.toString(16).padStart(6,'0');g.fillRect(0,0,c.width,c.height);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(i,0,0)}G.bin=c},
  // dx: a betolatás hátralévő útja; busy: ürítés közben nem süllyed tovább. Visszaadja a rugózás eltolását (m)
- draw(dt,dx,open){const x=K.x,T=K.T;if(!G.sync()&&!G.up){if(K.I.mach){const c=K.mk(K.I.mach.width,K.I.mach.height);c.getContext('2d').drawImage(K.I.mach,0,0);G.old=c}}
+ draw(dt,dx,open){const x=K.x,T=K.T;G.sync();
   G.rest=K.cl(G.rest+dt/4*(Math.abs(dx)<.01?1:-1),0,1);const breath=Math.sin(T*1.25),am=K.calm?.4:1,br=G.br=(.035*breath*(1-.35*G.rest)+.09*sm(G.rest)+(Math.abs(dx)>.01?.03*Math.sin(T*11):0))*am;
   K.shade(-14.4+dx,-.35,13.6,.85,.8);x.save();x.translate(dx,0);
   if(G.up){const a=X(B[2]);x.drawImage(G.lo,a,Y(R.SPLIT),BW,B[3]-R.SPLIT);x.drawImage(G.up,a,Y(B[1])+br,BW,G.up.height/(G.up.height+G.lo.height-2)*BH)}

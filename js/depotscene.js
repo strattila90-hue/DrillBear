@@ -16,7 +16,7 @@ const pic=k=>{try{return(W.HDEP&&HDEP.ico&&HDEP.ico(k==='m'?'l':k,DEP.lvl('m')))
 function price(k){const l=DEP.lvl(k);return DEP.pAt(k,l+1)}
 DX.hit=function(px,py){let best=null;for(const r of DX.hits){if(px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h&&(!best||r.z>best.z))best=r}return best&&best.k};
 // koppintás a vászonra
-document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc')return;const r=c.getBoundingClientRect(),zx=(c.clientWidth||r.width)/(r.width||1),zy=(c.clientHeight||r.height)/(r.height||1),k=DX.hit((e.clientX-r.left)*zx,(e.clientY-r.top)*zy);/* CSS zoom (nagy kijelző) mellett is a rajz koordinátája */if(k)DX.open(k)},false);
+document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc'&&c.id!=='dp2')return;const r=c.getBoundingClientRect(),zx=(c.clientWidth||r.width)/(r.width||1),zy=(c.clientHeight||r.height)/(r.height||1),k=DX.hit((e.clientX-r.left)*zx,(e.clientY-r.top)*zy);/* CSS zoom (nagy kijelző) mellett is a rajz koordinátája */if(k)DX.open(k)},false);
 
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 DX.can=k=>DEP.gain(k)&&S.cash>=price(k)&&!(W.FREEZE&&FREEZE.DEPOT);

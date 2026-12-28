@@ -23,7 +23,7 @@ const U={
   <div class="d2D"><div class="dpSc"><canvas id="dp2" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas><div class="dpNB" id="d2nb"${base()?' style="display:none"':''}>${W.ICN?ICN('home'):''}<span>Kirakodás, eladás és fejlesztés csak a bázison</span></div></div></div>
   <div class="d2S">${ST.map((s,i)=>`<button type="button" class="d2p d2s" id="d2s${i}" data-d2="${s[0]}">${s[2]}<span>${s[1]}</span></button>`).join('')}</div>
   <div class="d2G"><button type="button" id="d2go" class="d2go" data-d2="go"${a.dis?' disabled':''}><span id="d2gt"></span><small id="d2gs"></small><i id="d2gp"></i></button><button type="button" id="d2au" class="d2p d2au" role="switch" aria-checked="${S.set.da?'true':'false'}" onclick="D2U.auto()"><i></i>Automata</button></div>
-  <div class="d2U">${UP.map(([k,n])=>`<button type="button" class="d2p d2u" id="d2u${k}" onclick="DX.open('${k}')"><img src="${pic(k)}" alt=""><span>${n}</span><b id="d2l${k}">${DX.lvT(k)}</b></button>`).join('')}</div></div>`},
+  <div class="d2U">${UP.map(([k,n])=>`<button type="button" class="d2p d2u" id="up_${k}" onclick="DX.open('${k}')"><img src="${pic(k)}" alt=""><span>${n}</span><b id="d2l${k}">${DX.lvT(k)}</b></button>`).join('')}</div></div>`},
  // a két szöveg a fő gombon; az ár és a tömeg itt kerül bele
  sub(a){if(a.k==='ship')return(F.cash>0?'+'+NB(ft(F.cash))+' · ':'')+NB(fk(F.pkg));if(a.k==='away')return Math.max(0,Math.ceil((S.tw.t1-Date.now())/1e3))+' mp';if((a.k==='lift'||a.k==='tilt')&&(S.set.da||F.run))return ONE;return GO[a.k][1]},
  tick(){if(!U.live())return;const a=F.act(),T=D.TRAIN,b=base(),t=a.k==='x'?a.why:GO[a.k][0],g=Q('d2go');
@@ -33,7 +33,7 @@ const U={
   cls(Q('d2a0'),F.b0<1||F.q>0?'on':'');cls(Q('d2a1'),F.F.g>0?'on':'');
   const cur=a.k==='none'||a.k==='x'?-1:a.step;for(let i=0;i<4;i++){const e=Q('d2s'+i);if(!e)continue;const on=i===cur&&!a.dis||a.k==='loading'&&i===2,can=F.can(ST[i][0]);cls(e,'d2p d2s'+(on?' on':i<cur||a.k==='away'?' ok':can?' can':''));if(e.disabled!==!can)e.disabled=!can}
   const nb=Q('d2nb');if(nb&&nb._b!==b){nb._b=b;nb.style.display=b?'none':''}
-  for(const q of UP){const k=q[0],e=Q('d2u'+k);if(!e)continue;cls(e,'d2p d2u'+(DX.can(k)?' can':''));const l=DX.lvT(k);if(e._l!==l){e._l=l;txt('d2l'+k,l);const m=e.querySelector&&e.querySelector('img');if(m)m.src=pic(k)}}},
+  for(const q of UP){const k=q[0],e=Q('up_'+k);if(!e)continue;cls(e,'d2p d2u'+(DX.can(k)?' can':''));const l=DX.lvT(k);if(e._l!==l){e._l=l;txt('d2l'+k,l);const m=e.querySelector&&e.querySelector('img');if(m)m.src=pic(k)}}},
  auto(){F.auto();const e=Q('d2au');if(e)e.setAttribute('aria-checked',S.set.da?'true':'false');U.tick()},
  // lenyomás a fő gombon vagy egy lépésen; kattintás-esemény csak billentyű nélküli segédeszközről számít (e.detail = 0)
  press(k){down=Date.now();const a=F.act(),r=F.press(k==='go'?a.k:k);U.tick();return r},

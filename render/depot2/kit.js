@@ -11,7 +11,7 @@ const strip=(h,s)=>{const c=mk(4,h),g=c.getContext('2d'),q=g.createLinearGradien
 const K={I,x:null,T:0/* a jelenet órája, s */,ready:false,left:-1,err:'',CH:[],calm:false,TAU,cl,sm,mk,strip,P,
  hs(i){return HS[(i|0)&1023]},
  // a képek betöltése a Depó első megnyitásakor; hiányzó kép nem akasztja meg a jelenetet
- load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;if(--K.left===0)try{K.prep();K.ready=true}catch(e){K.err=e.message||String(e)}};i.onload=()=>end(true);i.onerror=()=>end(false);i.src=u};
+ load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{let n=0;const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;if(--K.left===0)try{K.prep();K.ready=true}catch(e){K.err=e.message||String(e)}};i.onload=()=>end(true);i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u};
   K.left=L.N.length+3;for(const n of L.N)go(n,L.DIR+n+'.webp');for(const n in L.GFX)go(n,L.GFX[n]);return false},
  // egyszer: fényfoltok, kövek négy színben, a siló töltete, izzó öntecs, olvadt acél
  prep(){K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);
