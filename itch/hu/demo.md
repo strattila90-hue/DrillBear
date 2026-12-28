@@ -9,12 +9,12 @@ Szia! Ez a DrillBear ingyenes próbája. Kapsz egy rozsdás gőzfúrót. Lefúrs
 
 Böngészőben fut, telepíteni nem kell. 4 000 méterig tart, ott kezdődik a gránit. Ez nagyjából egy óra játék vagy több, de fölötte addig fúrsz, adsz el és fejlesztesz, ameddig akarsz.
 
-**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és lemegy a magig, 6 371 km mélyre. Androidon fut, internet nélkül is. Exportáld a próba mentését, töltsd be ott, és onnan folytatod.
+**[A teljes játék 6 dollár](https://strattila.itch.io/drillbear)**, és lemegy a magig, 6 371 km mélyre. Androidon és Windowson fut, internet nélkül is. Exportáld a próba mentését, töltsd be ott, és onnan folytatod.
 
 **Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
 
 - A mentésed ebben a böngészőben van. Ha biztosra mennél, exportáld.
-- A másfél perces, rajzolt keretű kisfilm a próbában is benne van.
+- A majdnem kétperces, rajzolt keretű kisfilm a próbában is benne van.
 - 12 nyelven megy. Nincs reklám, fiók sem kell.
 - Vannak benne felvillanó fények.
 
