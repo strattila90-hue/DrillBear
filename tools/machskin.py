@@ -64,7 +64,7 @@ def flat(l):   # test és burkolat
 G={}
 def head():
     if G:return G
-    src=open(ROOT+'/tools/head3d.py').read().split('rows=-(-N//COLS)')[0];exec(compile(src,'head3d','exec'),G);return G
+    src=open(ROOT+'/tools/head3d.py').read().split("if __name__=='__main__'")[0];exec(compile(src,'head3d','exec'),G);return G
 def smap():
     g=head();u=np.clip((g['xs']-g['D0'])/(g['TIP']-g['D0']),0,1)[:,None];return np.mod((g['aa'][None]-g['TW']*u)/g['P'],1.)
 def fr(i):

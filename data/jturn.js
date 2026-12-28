@@ -30,8 +30,9 @@ W.JTDATA=F({
  /* dobozok: a0, a1, h0, h1, z félszélesség, w */
  BOX:[[-13.15,-12.05,-1.92,-1.7,1.1,1],[-9.25,-5.9,-2.12,-1.7,1.15,1],[-8.1,-7,-3.85,-3.28,.2,1],[-4.95,-2.3,-1.98,-1.7,.75,0],[-4.6,-2.32,-2.3,-1.84,.95,0]],
  /* a test alja alatti rátétek */LOW:[],
- /* futómű (b): rácsos váz és a két lánctalpegység; a váz homloklapjának festése a saját véglemezéről */
- TRUSS:[[-11.4,-6.7,.1,.98,1.05,1],[-4.6,-1.95,.1,.98,1.05,0]],PLATE:[-2.8,-2.44,.16,.7],
+ /* futómű (b): a keret és a kar oldallapja; az oszlopok (közép, sugár, felső, alsó b, w; helyük: data/undercarriage.js leg) és a két lánctalpegység */
+ TRUSS:[[-11.4,-6.7,.1,.98,1.05,1],[-4.6,-1.95,.1,.98,1.05,0]],
+ LEG:[[-10.1,.13,.1,.96,1],[-7.95,.13,.1,.96,1],[-3.78,.13,.1,.96,0],[-2.62,.13,.1,.96,0]],LEG_Z:1.06,
  TRK:[[-11.55,-6.5,1],[-4.77,-1.7,0]],TRK_B:[1,2.18],TRK_Z:[1,1.9],
  LINK_Z:.015,         // a mozgó láncszalag a talp oldallapja előtt, m
  TREAD_IN:.13,        // a futófelület a lánckép külső széléhez képest beljebb, m

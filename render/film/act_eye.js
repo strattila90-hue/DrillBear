@@ -28,6 +28,6 @@ A.eye=(t,d,cl)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H*.07,op=F.out3(F.seg(t
  for(let k=0;k<40;k++){const y=(h(k)*H+t*(16+30*h(k+3))*u)%H,x=h(k+7)*w;P.pt(x,y,60+110*h(k+1)*lit,0)}
  const z=1+.10*F.ss(t,2.4,4.4)+.012*hb,sh=(F.win(t,1.2,1.7,2.6,3.2)*3.4+F.hit(t,1.8,.3)*5)*(G.calm?0:1);const ox=F.n1(t*31)*sh,oy=F.n1(t*27+3)*sh,q=1.03*z*G.w/w,x=G.x;G.pix(1.03*z,ox,oy);
  // a gép: a játék saját képe (41 egység magas, 529 képpont), orral lefelé, a szem fényében
- x.save();G.scr();x.translate(G.w/2+ox,G.h/2+oy+(my+7*u-H/2)*q);x.scale(41*u*q/529,41*u*q/529);x.translate(-398,-480);G.sp('d7',0,0);x.restore();G.fill('#000',1-F.ss(t,0,.35))};
+ x.save();G.scr();x.translate(G.w/2+ox,G.h/2+oy+(my+7*u-H/2)*q);x.scale(41*u*q/529,41*u*q/529);x.translate(-398,-480);G.rig(0,0,t);x.restore();G.fill('#000',1-F.ss(t,0,.35))};
 G.fr.push(()=>{IR=null});
 })(window);

@@ -4,8 +4,8 @@ import sys,os,io,subprocess
 import numpy as np
 from PIL import Image,ImageDraw
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets/story/')
-BASE='bf3fead'# a v7.80 képe: ismételt futtatásnál se rakódjon egymásra a javítás
-fb=Image.open(io.BytesIO(subprocess.check_output(['git','-C',R,'show',BASE+':assets/story/fb.webp']))).convert('RGBA');fa=Image.open(R+'fa.webp').convert('RGBA')
+BASE='bf3fead'# a két alak a v7.80 képéről indul: ismételt futtatásnál se rakódjon egymásra a javítás
+fb=Image.open(R+'fb.webp').convert('RGBA');b0=Image.open(io.BytesIO(subprocess.check_output(['git','-C',R,'show',BASE+':assets/story/fb.webp']))).convert('RGBA');[fb.paste(b0.crop(b),b[:2]) for b in((876,676,952,818),(954,676,1005,818))];fa=Image.open(R+'fa.webp').convert('RGBA')
 def cut(im,x,y,w,h):return im.crop((x,y,x+w,y+h))
 def small(im,w,h):# előszorzott kicsinyítés, éles szél, sötét körvonal
     a=np.array(im).astype('float32');a[...,:3]*=a[...,3:]/255;c=[np.array(Image.fromarray(a[...,i]).resize((w,h),Image.BOX)) for i in range(4)];al=np.maximum(c[3],1e-3)/255

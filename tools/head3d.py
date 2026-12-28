@@ -87,17 +87,18 @@ def frame(ph):
     im=np.concatenate([np.clip(out,0,255)*al[...,None],al[...,None]*255],-1).transpose(1,0,2)
     im=im.reshape(H,SS,W,SS,4).mean((1,3)); a=np.maximum(im[...,3:],1e-3)/255; im[...,:3]=np.clip(im[...,:3]/a,0,255)
     return im.round().astype(np.uint8)
-rows=-(-N//COLS); A=np.zeros((rows*H,COLS*W,4),np.uint8)
-for i in range(N):
-    f=frame(i/N*P); r,c=divmod(i,COLS); A[r*H:(r+1)*H,c*W:(c+1)*W]=f
-# a kockák átlaga: a gyors forgás valódi elmosódása és a szintfény alakja (fogak nélkül, a legszűkebb körvonallal)
-q=A.reshape(rows,H,COLS,W,4).transpose(0,2,1,3,4).reshape(-1,H,W,4)[:N].astype(float); al=q[...,3:]
-avg=np.concatenate([(q[...,:3]*al).sum(0)/np.maximum(al.sum(0),1),al.min(0)],-1)
-Image.fromarray(avg.round().astype(np.uint8)).save('assets/gfx/head_cone.png',optimize=True)
-Image.fromarray(A).save('assets/gfx/head_spin.webp',quality=86,method=6,alpha_quality=95)
-# kiterített palást a térbeli forduláshoz: vízszintesen fél fordulat (3 penge), függőlegesen a kúp tövétől a csúcsáig; csak a saját árnyalással
-tw,th=256,256; x=np.linspace(-1.22,TIP-.02,th); rr,mm=surf(x,aa); mx=maps(rr,mm,x); i=(np.arange(tw)+.5)/tw*NA/2; i=i.astype(int)
-c=shade(rr[:,i],mx[0][:,i]*.25,mx[1][:,i],mx[2][:,i],mx[3][:,i],mx[4][:,i],mm[:,i],-.45,.89)
-Image.fromarray(np.clip(c,0,255).astype(np.uint8)).convert('RGBA').save('assets/gfx/head_flutes.png',optimize=True)
-print('kocka',W,H,'lap',A.shape[1],A.shape[0])
-print('CONE',[[round(float(v),2),round(float(prof(np.array(v))[0])*1.03,2)] for v in np.linspace(D0,TIP,10)])
+if __name__=='__main__':
+ rows=-(-N//COLS); A=np.zeros((rows*H,COLS*W,4),np.uint8)
+ for i in range(N):
+     f=frame(i/N*P); r,c=divmod(i,COLS); A[r*H:(r+1)*H,c*W:(c+1)*W]=f
+ # a kockák átlaga: a gyors forgás valódi elmosódása és a szintfény alakja (fogak nélkül, a legszűkebb körvonallal)
+ q=A.reshape(rows,H,COLS,W,4).transpose(0,2,1,3,4).reshape(-1,H,W,4)[:N].astype(float); al=q[...,3:]
+ avg=np.concatenate([(q[...,:3]*al).sum(0)/np.maximum(al.sum(0),1),al.min(0)],-1)
+ Image.fromarray(avg.round().astype(np.uint8)).save('assets/gfx/head_cone.png',optimize=True)
+ Image.fromarray(A).save('assets/gfx/head_spin.webp',quality=86,method=6,alpha_quality=95)
+ # kiterített palást a térbeli forduláshoz: vízszintesen fél fordulat (3 penge), függőlegesen a kúp tövétől a csúcsáig; csak a saját árnyalással
+ tw,th=256,256; x=np.linspace(-1.22,TIP-.02,th); rr,mm=surf(x,aa); mx=maps(rr,mm,x); i=(np.arange(tw)+.5)/tw*NA/2; i=i.astype(int)
+ c=shade(rr[:,i],mx[0][:,i]*.25,mx[1][:,i],mx[2][:,i],mx[3][:,i],mx[4][:,i],mm[:,i],-.45,.89)
+ Image.fromarray(np.clip(c,0,255).astype(np.uint8)).convert('RGBA').save('assets/gfx/head_flutes.png',optimize=True)
+ print('kocka',W,H,'lap',A.shape[1],A.shape[0])
+ print('CONE',[[round(float(v),2),round(float(prof(np.array(v))[0])*1.03,2)] for v in np.linspace(D0,TIP,10)])

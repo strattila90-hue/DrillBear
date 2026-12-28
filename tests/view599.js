@@ -15,6 +15,13 @@ t('közeli kamera: kemény kőzetnél, zuhanáskor, csörlőnél visszatávolít
  g.sb.NET.falling=true;C.ack=1;eq(C.target(.016),1);eq(C.why,'fall');g.sb.NET.falling=false});
 t('közeli kamera: akadály a fúrás irányában (kész járat, keményebb réteg) távolít; haladás módban a saját járat nem akadály',()=>{const g=deep({d:200,tn:[[0,0,0,200],[0,215,0,260]]}),C=cam(g),S=g.T.S;S.mode='drill';S.st='D';vm.runInContext('HEAT=0',g.sb);C.ack=1;C.hold=0;C.target(.016);eq(C.why,'tunnel');
  S.mode='travel';C.ack=1;C.hold=0;C.target(.016);ok(C.why!=='tunnel')});
+const hazG=(o)=>{const g=deep(),S=g.T.S,C=cam(g);S.mode='drill';S.st='D';vm.runInContext('HEAT=0',g.sb);Object.assign(g.sb.GM.ens(),{rb:0,cv:0,gp:0,wi:0},o);C.hold=0;C.ack=1;return g};
+for(const [nev,o] of [['kőzetütés, sárga',{rb:.5}],['kőzetütés, piros',{rb:.8}],['falösszenyomódás, sárga',{cv:31}],['falösszenyomódás, piros',{cv:80}],['gáz, sárga',{gp:300}],['gáz, piros',{gp:800}],['gáz és víz együtt',{gp:800,wi:50}]])
+ t('közeli kamera: '+nev+' – visszatávolít (haz)',()=>{const C=cam(hazG(o));eq(C.target(.016),1);eq(C.why,'haz')});
+t('közeli kamera: csak vízbetörésnél, küszöb alatt és hibás (NaN) értéknél nem távolít',()=>{for(const o of [{wi:900},{rb:.49,cv:30,gp:299},{rb:NaN,cv:NaN,gp:NaN}]){const C=cam(hazG(o));eq(C.target(.016),2,JSON.stringify(o));eq(C.why,'')}});
+t('HZH.haz: ugyanazt a szintet adja, mint a veszélylista (lamps), és nem hoz létre objektumot',()=>{for(const o of [{},{rb:.5},{rb:.75},{cv:30.5},{cv:75},{gp:300},{gp:700},{wi:900},{rb:.5,gp:700}]){const H=hazG(o).sb.HZH;
+  eq(H.haz(),Math.max(...H.lamps(H.vals()).filter(l=>l.k!=='water').map(l=>l.lv)),JSON.stringify(o))}
+ const H=hazG({gp:800}).sb.HZH;H.vals=H.lamps=()=>{throw new Error('foglaló hívás')};eq(H.haz(),2)});
 t('közeli kamera alatt a koppintás a nagyításon át talál (LOOK.map), a zoom véges és a képkocka hibátlan',()=>{const g=deep(),C=cam(g),S=g.T.S;C.z=2;const m=g.sb.LOOK.map(200,100);near(m[0],100/(g.sb.LOOK.z||1),1e-9);S.st='D';eq(g.frames(40,30),[]);ok(isFinite(C.z)&&C.z>=.5&&C.z<=2.01)});
 t('LVB.html: pöttyök a szintig, fölötte sáv; n/N; rossz bemenet véges; mennyiség-címke színezve',()=>{const g=boot(),B=g.sb.LVB;let h=B.html({lv:2,max:3,tag:'5 szonda',k:'ok'});eq((h.match(/<s class="on">/g)||[]).length,2);eq((h.match(/<s[ >]/g)||[]).length,3);ok(/2\/3/.test(h)&&/<em class="ok">5 szonda<\/em>/.test(h));
  h=B.html({lv:7,max:20});ok(/lvs/.test(h)&&/7\/20/.test(h)&&/width:35\.0%/.test(h));h=B.html({lv:NaN,max:3});ok(/0\/3/.test(h));h=B.html({lv:9,max:3});ok(/3\/3/.test(h)&&/class="mx"/.test(h));h=B.html({tag:"x"});ok(!/\d\/\d/.test(h))});

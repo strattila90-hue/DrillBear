@@ -7,10 +7,13 @@ const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,
 await p.addInitScript(()=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang','hu');localStorage.setItem('du_tut','1')});
 await p.goto('http://localhost:8000/');await p.waitForTimeout(2500);await p.evaluate(()=>{MM2.go();S.u.f=3});await p.waitForTimeout(1500);
 await p.mouse.move(68,695);await p.mouse.down();await p.waitForTimeout(9000);// LE gomb: a gép függőlegesre áll és fúr
-const r=await p.evaluate(async()=>{const A=MMDDATA.MACH,K=60,N=A.N,W=A.IW,L=A.IL,cut=A.CUT,o0=OUTL,shots=[];
+const r=await p.evaluate(async()=>{VL.halo=()=>{};/* a lámpák fényét a menü rajzolja */const A=MMDDATA.MACH,K=60,N=A.N,W=A.IW,L=A.IL,cut=A.CUT,o0=OUTL,shots=[];
  await new Promise((ok,no)=>{setTimeout(()=>no(new Error('nincs gép a képen')),20000);OUTL=function(x,d){if(shots.length<N&&JSK.main){const j=JSK.main,ph=SPIN.ph,bl=SPIN.blur,m=JTN.mo,st=m.stroke;
-   for(let i=0;i<N;i++){const c=document.createElement('canvas');c.width=17*K;c.height=8*K;const y=c.getContext('2d');y.translate(13.8*K,4*K);y.scale(K,K);SPIN.ph=i/N*Math.PI/2;SPIN.blur=0;JSK.main=j;m.stroke=0;o0(y,d);shots.push(c)}
+   for(let i=0;i<N;i++){const c=document.createElement('canvas');c.width=17*K;c.height=8*K;const y=c.getContext('2d');y.translate(13.8*K,4*K);y.scale(K,K);SPIN.ph=i/N*Math.PI*2/A.FLUTES;SPIN.blur=0;JSK.main=j;m.stroke=0;o0(y,d);shots.push(c)}
    SPIN.ph=ph;SPIN.blur=bl;JSK.main=j;m.stroke=st;setTimeout(ok,50)}return o0(x,d)}});
+ // csak a géppel összefüggő képpontok maradnak (szálló kövek, por nélkül)
+ for(const c of shots){const w=c.width,h=c.height,x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);const d=x.getImageData(0,0,w,h),a=d.data,m=new Uint8Array(w*h),q=[4*K*w+6*K];m[q[0]]=1;while(q.length){const i=q.pop();for(const j of[i-1,i+1,i-w,i+w])if(j>=0&&j<w*h&&!m[j]&&a[j*4+3]>200){m[j]=1;q.push(j)}}
+  for(let i=0;i<w*h;i++)if(!m[i]&&!(m[i-1]||m[i+1]||m[i-w]||m[i+w]))a[i*4+3]=0;x.putImageData(d,0,0)}
  // a kép: bal szél x0, tengely y=4K; a forgatás után az orr lefelé, a gép jobb oldala (a rajzon fent) jobbra néz
  const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},x0=A.X0,ax=4*K;
  const turn=(src,from,to)=>{const c=mk(W,to-from),x=c.getContext('2d');x.save();x.translate(W/2,-from);x.rotate(Math.PI/2);x.drawImage(src,-x0,-ax);x.restore();

@@ -37,6 +37,8 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
  const img=(k,M,X,Y,x='')=>{const q=M/G.s;add(`<g transform="translate(${X} ${Y})"><g transform="${x}"><image href="${IM[k]}" x="${f(-G.ox*q)}" y="${f(-G.oy*q)}" width="${f(G.w*q)}" height="${f(G.h*q)}"/></g></g>`)};
  const gear=(x,y,r,t,c,bg)=>{let p=[];for(let i=0;i<t*4;i++){const a=i/(t*4)*6.283,e=i%4<2?r:r*.82;p.push([x+e*Math.cos(a),y+e*Math.sin(a)])}if(bg)fill(p,bg);add(`<path d="M${p.map(q=>f(q[0]+J(.5))+' '+f(q[1]+J(.5))).join('L')}Z" fill="none" stroke="${c||W}" stroke-width="1.5" stroke-linejoin="round"/>`);el(x,y,r*.3,r*.3,c)};
  const LI=1.6;
+ // a domború fej alakja: [hossz, sugár] a tövétől a csúcsig (data/jturn.js CONE, tools/head3d.py)
+ const DOME=[[-1.02,2.05],[-.83,2.02],[-.64,1.94],[-.45,1.82],[-.26,1.66],[-.07,1.46],[.13,1.22],[.32,.93],[.51,.58],[.62,.32],[.7,0]];
 
  if(n===1){head('Mi hol van?','A fúrógép oldalnézete a felszínen, kitolt futóművel');
   const M=73,X=1296,Y=652,p=(a,h)=>[X+a*M,Y+(h-LI)*M],g=(a,b)=>[X+a*M,Y+b*M];img('side',M,X,Y);
@@ -47,7 +49,7 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
   N(3,662,172,'Műszerárboc',['Radar, műszeróra, szélmérő.','Fúráskor behúzódik.'],p(-7.95,-4.0),[690,216],10);
   N(4,892,172,'Kormányhengerek',['Négy hidraulikus henger hajlítja','a gépet kanyarban.'],p(-4.9,-1.4),[985,216],10);
   N(5,1192,172,'Dörzspajzs',['Kanyarban kitolódik, és lehordja','a falat, hogy a farok is elférjen.'],p(-3,-2.05),[1240,216],14);
-  N(6,1330,322,'Fényszórók',['Elöl kettő, fent és lent.'],p(-1.7,-1.55),[1326,322],16);
+  N(6,1330,322,'Fényszórók',['Elöl kettő, fent és lent.'],p(-1.62,-2.42),[1326,322],16);
   N(7,1360,430,'Fúrófej',['Hornyolt kúp. Az első','kb. 1 m/s-mal halad,','a legjobb 65 m/s-mal.'],p(.05,-.6),[1392,510],-12,W,134);
   // bal
   N(8,46,392,'Létra',['A tetőre vezet.'],p(-12.95,-.6),[190,402],-14);
@@ -59,8 +61,8 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
   N(13,800,900,'Oxigénpalack',['Szénszálas nyomástartály,','a fülke levegőjéhez.'],p(-7.1,-.32),[865,876],-10);
   N(14,1030,900,'Csukló',['A gép dereka: az elejét','és a hátulját köti össze,','legfeljebb 55°-ig hajlik.'],p(-5.1,.42),[1078,876],8);
   N(15,1262,900,'Daráló',['Két, egymással szemben forgó','fogas henger aprít.'],p(-2.6,.5),[1300,876],-10);
-  N(16,1262,704,'Emelhető futómű',['A test 1,6 m-t emelkedik rajta,','a föld alatt behúzódik.'],g(-1.7,.75),[1256,698],8);
-  N(17,1262,772,'Osztott lánctalp',['Két egység, a csuklóval fordul.'],g(-1.2,1.6),[1256,768],8);
+  N(16,1262,704,'Emelhető futómű',['A test 1,6 m-t emelkedik rajta,','a föld alatt behúzódik.'],g(-2.44,.27),[1256,694],6);
+  N(17,1262,772,'Osztott lánctalp',['Két egység, a csuklóval fordul.'],g(-1.62,1.55),[1256,768],8);
   rc(60,992,900,92,W,1.5,B);[['Hossz','14,5 m'],['Szélesség','4,3 m'],['Járat','4,4 m'],['Kanyarsugár','9 m'],['Legénység','2 fő'],['Célmélység','6371 km']].forEach((q,i)=>{const u=82+i*148;T(u,1026,q[0],18,{o:.85});T(u,1062,q[1],29,{h:1,c:O});if(i)L(u-16,1002,u-16,1074,W,1)});
   const y=850;dim(g(-13.7,0)[0],y,g(.75,0)[0],y,'14,5 m',-60,-5);dim(1548,p(0,-4.55)[1],1548,g(0,2.2)[1],'kb. 8 m',-9,80,-90);stamp(1,'Oldalnézet')}
 
@@ -104,7 +106,7 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
   for(const[h0,h1]of[[-1.42,-.32],[.32,1.42]]){rc(x(-4.38),y(h0),1.85*M,(h1-h0)*M,W,1.5);for(let i=0;i<44;i++){const r=6+R()*8,cx=x(-4.38)+r+2+R()*(1.85*M-2*r-4),cy=y(h1)-r-1-R()*(h1-h0)*M*.55,k=5+(R()*3|0),q=[];for(let j=0;j<k;j++){const a=j/k*6.283+J(.3);q.push([cx+r*(1+J(.2))*Math.cos(a),cy+r*(1+J(.2))*Math.sin(a)])}poly(q,W,1.1,B)}}
   // fogaskoszorú, főcsapágy, a fej belseje
   gear(x(-2.25),y(0),.3*M,10,W,B);for(const h of[-1.5,1.22]){rc(x(-1.95),y(h),.28*M,.28*M,W,1.5,B);el(x(-1.81),y(h+.14),8,8)}rc(x(-2.02),y(-1.2),.13*M,2.4*M,W,1.5,B);for(let i=0;i<13;i++)L(x(-2.02),y(-1.1+i*.18),x(-1.89),y(-1.1+i*.18),W,1.1);
-  {const c=[p(-1.3,0),p(-1.3,1.5),p(-.8,1.12),p(-.2,.68),p(.3,.22),p(.5,0)];poly(c,W,1.8,'#174680');for(const a of[-.95,-.5,-.05])L(x(a),y(0),x(a),y(1.2-(a+.95)*.72),W,1.4);sh(-1.6,0,.42,0,.09)}
+  {const c=[p(-1.02,0),...DOME.map(q=>p(q[0]-.12,q[1]*.88))];poly(c,W,1.8,'#174680');for(const i of[2,4,6])L(x(DOME[i][0]-.12),y(0),x(DOME[i][0]-.12),y(DOME[i][1]*.88),W,1.4);sh(-1.6,0,.5,0,.09)}
   // energiaút
   const E=(a,b,k)=>ar(...p(...a),...p(...b),k,O,3);E([-12.35,-.05],[-11.7,-.35],-8);E([-10.35,-.62],[-9.9,-.45],-8);E([-9.75,.38],[-9.35,.98],8);E([-8.55,.78],[-6.4,.78],0);E([-5.75,.72],[-4.55,-.12],-8);E([-3.95,-.18],[-2.65,-.18],0);E([-1.45,.3],[.05,.3],0);
   // feliratok
@@ -127,10 +129,10 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
  if(n===3){head('Hogyan működik?','Fúrás közben: az árboc, a kazán és a futómű behúzva');
   const M=70,X=1130,Y=440,x=a=>X+a*M,y=h=>Y+h*M,p=(a,h)=>[x(a),y(h)],top=y(-2.22),bot=y(2.22);
   // kőzet és járat
-  const rock=[[60,215],[1540,215],[1540,665],[60,665]],tun=`M60 ${top}H${x(-1.4)}L${x(.85)} ${Y}L${x(-1.4)} ${bot}H60Z`;
+  const rock=[[60,215],[1540,215],[1540,665],[60,665]],dm=DOME.map(q=>[x(q[0]+.14),q[1]*M*1.08]),tun=`M60 ${top}`+dm.map(q=>`L${f(q[0])} ${f(Y-q[1])}`).join('')+dm.slice(0,-1).reverse().map(q=>`L${f(q[0])} ${f(Y+q[1])}`).join('')+`L${f(dm[0][0])} ${bot}H60Z`;
   add(`<clipPath id="rk" clip-rule="evenodd"><path clip-rule="evenodd" d="M60 215H1540V665H60Z ${tun}"/></clipPath><g clip-path="url(#rk)">`);hatch(rock,13,W,.3,1,1.1);for(let i=0;i<90;i++){const a=60+R()*1480,b=215+R()*450,r=5+R()*15,k=5+(R()*3|0),q=[];for(let j=0;j<k;j++){const t=j/k*6.283;q.push([a+r*(1+J(.25))*Math.cos(t),b+r*.7*(1+J(.25))*Math.sin(t)])}poly(q,W,1,'#1d5290')}
-  for(let i=0;i<9;i++){const a=x(.9)+J(12),b=Y+(i-4)*22;let d=`M${f(a-Math.abs(i-4)*22)} ${f(b)}`,u=a-Math.abs(i-4)*22,v=b;for(let j=0;j<5;j++){u+=9+R()*13;v+=J(10)+(i-4)*2;d+=`L${f(u)} ${f(v)}`}P(d,W,1.6)}add('</g>');
-  P(`M60 ${top}`+Array.from({length:52},(_,i)=>`L${f(60+(x(-1.4)-60)*(i+1)/52)} ${f(top+J(3))}`).join('')+`L${x(.9)} ${Y}L${x(-1.4)} ${bot}`+Array.from({length:52},(_,i)=>`L${f(x(-1.4)-(x(-1.4)-60)*(i+1)/52)} ${f(bot+J(3))}`).join(''),W,2.2);
+  for(let i=0;i<9;i++){const b=Y+(i-4)*30,h=Math.abs(i-4)*30/M/1.08,k=DOME.findIndex(q=>q[1]<=h),q0=DOME[k-1]||DOME[k],q1=DOME[k],a=x(q0[0]+.18+(q1[0]-q0[0])*(q0[1]-h)/((q0[1]-q1[1])||1))+J(6);let d=`M${f(a)} ${f(b)}`,u=a,v=b;for(let j=0;j<5;j++){u+=9+R()*13;v+=J(10)+(i-4)*2;d+=`L${f(u)} ${f(v)}`}P(d,W,1.6)}add('</g>');
+  P(`M60 ${top}`+Array.from({length:52},(_,i)=>`L${f(60+(x(-.95)-60)*(i+1)/52)} ${f(top+J(3))}`).join('')+dm.map(q=>`L${f(q[0]+J(2))} ${f(Y-q[1]+J(2))}`).join('')+dm.slice(0,-1).reverse().map(q=>`L${f(q[0]+J(2))} ${f(Y+q[1]+J(2))}`).join('')+Array.from({length:52},(_,i)=>`L${f(x(-.95)-(x(-.95)-60)*(i+1)/52)} ${f(bot+J(3))}`).join(''),W,2.2);
   img('up',M,X,Y);
   // forgás a fej körül, előretolás, törmelék útja
   P(`M${x(-.75)} ${y(-1.75)}Q${x(.35)} ${y(-1.3)} ${x(.2)} ${y(-.5)}`,O,3);ar(x(.23),y(-.7),x(.02),y(.05),-10,O,3);ar(x(1.25),Y,x(3.1),Y,0,O,4);T(x(1.45),Y-14,'előre',22,{h:1,c:O});
@@ -177,7 +179,7 @@ const draw=(n,G,IM,bare)=>{const TX=[],mc=document.createElement('canvas').getCo
   const part=(F,H)=>{const l=Math.hypot(F[0]-H[0],F[1]-H[1]),ux=(F[0]-H[0])/l,uy=(F[1]-H[1])/l;return(a,b)=>[H[0]+(ux*a-uy*b)*m,H[1]+(uy*a+ux*b)*m]};
   const u=part(A,C),v=part(C,E),h=2.15,pp=(g,l,c,w,bg)=>poly(l.map(t=>g(...t)),c,w,bg);
   pp(v,[[.0,-h+.5],[.5,-h],[7,-h],[7,h],[.5,h],[0,h-.5]],W,2.2,'#174680');pp(u,[[.5,-h],[7,-h],[7,h],[.5,h]],W,2.2,'#174680');
-  pp(u,[[7,-h],[7,h],[7.7,0]],W,2.2,'#174680');hatch([[7,-h],[7,h],[7.7,0]].map(t=>u(...t)),6);
+  const nz=[...DOME.map(q=>[7+(q[0]+1.02)*.45,-q[1]]),...DOME.slice(0,-1).reverse().map(q=>[7+(q[0]+1.02)*.45,q[1]])];pp(u,nz,W,2.2,'#174680');hatch(nz.map(t=>u(...t)),6);
   // hátul: kazán, tartály; elöl: fülke, két ülés
   el(...v(2,-.6),.75*m,.75*m,W,1.5);el(...v(2,-.6),.4*m,.4*m,W,1.3);pp(v,[[3.4,-1.5],[6,-1.5],[6,.3],[3.4,.3]],W,1.4);hatch([[3.4,-1.5],[6,-1.5],[6,.3],[3.4,.3]].map(t=>v(...t)),8,W,.4);pp(u,[[3.1,-1.4],[5.1,-1.4],[5.1,1.1],[3.1,1.1]],W,1.4);el(...u(4,-.65),10,10);el(...u(4,.4),10,10);pp(u,[[5.4,-1.6],[6.6,-1.6],[6.6,1.4],[5.4,1.4]],W,1.4);gear(...u(6,-.6),.42*m,10);gear(...u(6,.45),.42*m,10);
   // kormányhengerek a csukló két oldalán: kívül hosszú, belül rövid
