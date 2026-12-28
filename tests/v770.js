@@ -11,24 +11,24 @@ t('natív rész: engedély csak a GitHubos appban, saját csomag és nagyobb sor
  ok(rd('mobile/android/app/src/main/AndroidManifest.xml').includes(E));ok(new RegExp(E+'" tools:node="remove"').test(rd('mobile/android/app/src/play/AndroidManifest.xml')));ok(rd('mobile/play-check.sh').includes(E));
  ok(/getPackageName\(\)\.equals\(p\.packageName\)/.test(j));ok(/c <= installed\(\)/.test(j));ok(/STATUS_PENDING_USER_ACTION\) drop/.test(j));ok(/USER_ACTION_NOT_REQUIRED/.test(j));ok(j.indexOf('putLong(TRIED')<j.indexOf('s.commit('));ok(!/http:\/\//.test(j))});
 };
-if(require.main!==module)return;
 // ---- külön folyamatban: a próbák
 const T=[],eq=(a,b,m)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m||'')+' várt: '+JSON.stringify(b)+' kapott: '+JSON.stringify(a))},ok=(c,m)=>{if(!c)throw new Error(m||'feltétel hamis')};
 const tick=async()=>{for(let i=0;i<60;i++)await Promise.resolve()};
 // o: a telefon és a kiadás állapota; a visszaadott napló (log) a natív hívásokat és a kérdéseket gyűjti
 const mk=async(o={})=>{const log=[],LSV=o.ls||{},tm=[],ev={};let now=0;const st={native:217,silent:true,tried:0,hidden:false,apk:true,nat:219,build:221,web:221,commit:'status 1',idle:true,...o};
- const APK={info:async()=>({versionCode:st.native,silent:st.silent,tried:st.tried}),fetch:async a=>{log.push('fetch '+a.code);if(st.fail)throw new Error('HTTP 500');return{versionCode:st.web}},commit:async()=>{log.push('commit');return{ok:false,why:st.commit}},install:async()=>log.push('install'),addListener:async()=>null};
+ const APK={info:async()=>({free:st.free,versionCode:st.native,silent:st.silent,tried:st.tried}),fetch:async a=>{log.push('fetch '+a.code);if(st.fail)throw new Error('HTTP 500');st.sum=a.sum;return{versionCode:st.web}},commit:async()=>{log.push('commit');return{ok:false,why:st.commit}},install:async()=>log.push('install'),addListener:async()=>null};
  const UPD={getFailedUpdate:async()=>st.hang?new Promise(()=>{}):st.failed?{bundle:{version:st.failed}}:null,notifyAppReady:async a=>{st.ready=(st.ready||0)+1;const b={version:'b'+(st.cur0||st.build),status:st.sts||'pending'};/* a bővítmény a jelzés ELŐTTI állapotot adja vissza (8.54.2) */
-  const g=sb.__CAPGO_READY_GEN!==undefined?sb.__CAPGO_READY_GEN:a&&a.loadGeneration;if(!st.gen||g===st.gen)st.sts='success';return{bundle:b}},list:async()=>({bundles:[]}),download:async()=>({id:'x'}),next:async()=>log.push('next'),set:async()=>log.push('set')};
+  const g=sb.__CAPGO_READY_GEN!==undefined?sb.__CAPGO_READY_GEN:a&&a.loadGeneration;if(!st.gen||g===st.gen)st.sts='success';return{bundle:b}},addListener:async(n,f)=>{st.dlev=f},list:async()=>({bundles:st.bundles||[]}),delete:async a=>log.push('delete '+a.id),download:async()=>{if(st.dl)return st.dl(st);return{id:'x'}},next:async()=>log.push('next'),set:async()=>log.push('set')};
  const assets=[{name:'web-b'+st.web+'.zip',browser_download_url:'w'},{name:'websum-b'+st.web+'-'+'a'.repeat(64)+'.txt'},{name:'policy-w0-a0.txt'},{name:'native-00ff-b'+st.nat+'.txt'}];if(st.apk)assets.push({name:'DrillBear.apk',browser_download_url:'https://x/a.apk'});
  const document={get hidden(){return st.hidden},getElementById:()=>null,addEventListener:(n,f)=>{ev[n]=f}};
- const sb={console,document,navigator:{onLine:true},Date,Promise,Object,String,Error,localStorage:{getItem:k=>k in LSV?LSV[k]:null,setItem:(k,v)=>{LSV[k]=v}},setTimeout:(f,d)=>{tm.push([f,now+d])},setInterval:()=>{},fetch:async()=>({ok:true,json:async()=>({assets})}),
+ const sb={console,document,navigator:{onLine:!o.off},Date,Promise,Object,String,Error,localStorage:{getItem:k=>k in LSV?LSV[k]:null,setItem:(k,v)=>{LSV[k]=v}},setTimeout:(f,d)=>{const x=[f,now+d];tm.push(x);return x},clearTimeout:x=>{const i=tm.indexOf(x);if(i>=0)tm.splice(i,1)},setInterval:()=>{},fetch:async()=>{log.api=(log.api||0)+1;if(o.off)throw new TypeError('Failed to fetch');return st.api?{ok:false,status:st.api}:{ok:true,status:200,json:async()=>({assets})}},
   MM2:{on:()=>st.menu!==false,get cur(){return st.cur||null}},DIAG:{get busy(){return !!st.diag}},
   S:{get st(){return st.idle?'idle':'D'}},save:()=>log.push('save'),toast:()=>{},NAT:{ask:(m,k,f)=>{log.push('ask');sb.yes=f}},
-  NAPP:{build:st.build,C:{getPlatform:()=>st.ios?'ios':'android'},P:n=>n==='ApkUpdater'?(st.noApk?null:APK):UPD,t:hu=>hu}};
- sb.window=sb;vm.createContext(sb);vm.runInContext(rd('mobile/shim/native-app.js'),sb);
+  NAPP:{build:st.build,C:{getPlatform:()=>st.ios?'ios':'android'},P:n=>n==='ApkUpdater'?(st.noApk?null:APK):n==='CapacitorHttp'?(st.http?{get:async a=>st.http(a.url)}:null):UPD,t:hu=>hu}};
+ sb.window=sb;vm.createContext(sb);vm.runInContext(rd('mobile/shim/update-core.js')+rd('mobile/shim/native-app.js'),sb);
  const run=async()=>{for(let i=0;i<60&&tm.length;i++){tm.sort((a,b)=>a[1]-b[1]);const x=tm.shift();now=x[1];x[0]();await tick()}};/* időrendben, képzelt órával */
  await run();return{log,st,ev,run,LSV,sb,hide:async()=>{st.hidden=true;ev.visibilitychange();await tick()}}};
+module.exports.mk=mk;if(require.main!==module)return;
 T.push(['új natív rész, Android 12+: a háttérben letölti, kérdés nélkül; telepíteni csak akkor kezdi, amikor az app a háttérbe kerül, mentés után',async()=>{const g=await mk();eq(g.log.join(),'fetch 221');await g.hide();eq(g.log.join(),'fetch 221,save,commit')}]);
 T.push(['ha a natív rész változatlan, vagy az APK még nincs a kiadásban, vagy iOS / régi app fut: nem történik semmi',async()=>{for(const o of[{native:219},{native:221},{apk:false},{ios:true},{noApk:true},{nat:0}]){const g=await mk(o);eq(g.log.join(),'',JSON.stringify(o));await g.hide();ok(!g.log.includes('commit'),JSON.stringify(o))}}]);
 T.push(['ha a csendes telepítés nem lehetséges, verziónként egyszer kérdez; igennél a szokásos telepítő nyílik',async()=>{const ls={},g=await mk({silent:false,ls});eq(g.log.join(),'ask');g.sb.document.body={appendChild(){}};eq(ls['cq-apk-ask'],'219');

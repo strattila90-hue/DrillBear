@@ -59,6 +59,8 @@
  --radius-sm:4px;--radius-md:6px;--radius-lg:10px;
  --bw:1px;--bw-frame:2px;
  --edge-bronze:var(--c-bronze-600);--edge-copper:var(--c-copper-300);--edge-dark:#08090A;
+ /* kijelölés a Műhelyben (v7.91): élénk arany keret és fény */
+ --ws-sel:#ffd66b;--ws-glow:rgba(255,186,60,.62);--ws-glow-lo:rgba(255,186,60,.28);
 
  /* ---- árnyékok ---- */
  --sh-hi:inset 0 1px 0 rgba(255,236,200,.22);             /* felső fényél (domború fém) */

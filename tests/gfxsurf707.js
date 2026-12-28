@@ -168,16 +168,12 @@ t('WebGL-környezet helyreállítása: a sütött RenderTexture-ök (épületek,
  G.state='run';G.loss.fill(0);for(let i=0;i<=r.sb.GFXDATA.LOSS_MAX;i++){G.state=G.state==='fail'?'fail':'run';G.onLost({preventDefault(){}})}eq(G.state,'fail','ismételt vesztés → Canvas2D');eq(G.reason,'lost-repeat')});
 t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az sw.js GDEP_PRE listáján (= GDDATA.FILES), az alaplistán (A) nincs grafika; a telepítés a kép-lista hibájától nem bukik el',()=>{
  const vm=require('vm'),sw=rd('sw.js'),D=boot().sb.GDDATA,want=Object.keys(D.FILES).map(k=>D.DIR+D.FILES[k]).sort();eq(want.length,12);
- // szinkron „thenable” (a tesztfuttató nem vár ígéretre): ok/hiba azonnal továbbadva
- const F=x=>x&&typeof x.then==='function'&&'e' in x?x:P(x),P=(v,e)=>({then(f,r){try{return e?(r?F(r(e)):P(0,e)):F(f?f(v):v)}catch(x){return P(0,x)}},catch(r){return e?F(r(e)):P(v)},v,e});
- const ev={},added=[];let fail=false;const ctx={self:{addEventListener:(k,f)=>ev[k]=f,skipWaiting(){}},clients:{claim(){}},setTimeout,
-  caches:{open:()=>P({addAll:l=>{if(!l.some(x=>/^lang\/de/.test(x)))added.push(l.slice());/* v7.32: a nyelvcsomagok saját listája (LANG_PRE) – tests/i18n732.js */return fail&&l.some(x=>/assets\/gfx\//.test(x))?P(0,new Error('net')):P()}}),keys:()=>P([])}};
+ const ctx={self:{addEventListener(){}},clients:{},caches:{}};
  vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;this.__S=STORY_PRE;this.__W=WS_PRE;this.__H=SHEET_PRE;',ctx);
  eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
  ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');
- const inst=()=>{let pr;ev.install({waitUntil:p=>pr=p});return pr};
- let r=inst();ok(!r.e,'telepítés sikeres');eq(added.length,7);eq(added[0],ctx.__A);eq(added[1],ctx.__G);eq(added[2],ctx.__L);eq(added[3],ctx.__R);eq(added[4],ctx.__S,'v7.42: a kisfilm képei');eq(added[5],ctx.__W,'v7.83: a Műhely rajzai');eq(added[6],ctx.__H,'v7.89: a tervlapok a végén');
- fail=true;added.length=0;r=inst();ok(!r.e,'kép-hiba mellett is sikeres telepítés');eq(added.length,7,'egy kép-lista hibája után a következő lista is sorra kerül')});
+ // v7.94: a telepítés aszinkron, részletekben (tests/v794.js futtatja); itt a listák sorrendje és az, hogy csak az alaplista hibája végzetes
+ ok(/OPT=\[LANG_PRE,GDEP_PRE,GLAY_PRE,GREST_PRE,STORY_PRE,WS_PRE,SHEET_PRE\]/.test(sw));ok(/await put\(A,true\);for\(const L of OPT\)await put\(L\)/.test(sw)&&/hard\?job:job\.catch/.test(sw))});
 t('offline előtöltés (v7.04, tulajdonosi döntés): a GREST_PRE a világ, a gép, a részecske-atlasz és a felszín képei (a depó-listán kívül); a három lista együtt pontosan a teljes assets/gfx/ mappa, ismétlés nélkül',()=>{
  const vm=require('vm'),sw=rd('sw.js'),sb=boot().sb,ctx={self:{addEventListener(){}},clients:{},caches:{}};vm.runInNewContext(sw+';this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;',ctx);
  const fl=(D)=>Object.keys(D.FILES).map(k=>D.DIR+D.FILES[k]),G=new Set(ctx.__G);

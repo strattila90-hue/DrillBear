@@ -26,21 +26,26 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 
 /**
  * Az app (APK) önálló frissítése a GitHub-kiadásból. Csak https-ről tölt.
  * - install: letöltés, majd az Android telepítője; a felhasználó hagyja jóvá.
  * - fetch + commit (Android 12-től): letöltés a háttérben, majd csendes telepítés, amikor az app a háttérben van.
  *   Ha a rendszer mégis jóváhagyást kérne, a csendes telepítés elmarad, és a játék kérdez rá (install).
+ * A letöltés szakadás után onnan folytatódik, ahol abbamaradt; a kész fájl SHA-256 összegét ellenőrzi, ha a játék megadta.
  * Ha az „ismeretlen forrásból telepítés” nincs engedélyezve az appnak, az install a beállítás oldalát nyitja meg.
  */
 @CapacitorPlugin(name = "ApkUpdater")
 public class ApkUpdater extends Plugin {
-    private static final String FILE = "update.apk", TRIED = "tried";
+    private static final String FILE = "update.apk", TRIED = "tried", PART_KEY = "part";
+    private static final int TRIES = 4; // egy letöltésen belül ennyiszer próbálja folytatni
+    private static final long SPARE = 20L << 20; // ennyi szabad hely maradjon a letöltött fájl mellett
     private static final long HIDE_MS = 4000; // ennyit vár a háttérbe kerülés után: egy gyors visszalépés ne zárja be a játékot
     private final Object lock = new Object(); // egyszerre egy letöltés vagy telepítés dolgozik a fájllal
     private volatile boolean visible = true;
@@ -92,6 +97,7 @@ public class ApkUpdater extends Plugin {
             r.put("versionName", pi.versionName);
             r.put("canInstall", canInstall());
             r.put("silent", Build.VERSION.SDK_INT >= 31 && canInstall());
+            r.put("free", getContext().getCacheDir().getUsableSpace()); // szabad hely (bájt)
             r.put("tried", prefs().getLong(TRIED, 0)); // ezt a sorszámot már megpróbálta csendben telepíteni
             call.resolve(r);
         } catch (Exception e) {
@@ -116,7 +122,7 @@ public class ApkUpdater extends Plugin {
         new Thread(() -> {
             try {
                 synchronized (lock) {
-                    download(url, true);
+                    download(url, call.getString("sum", ""));
                 }
                 Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk());
                 Intent i = new Intent(Intent.ACTION_VIEW);
@@ -130,7 +136,7 @@ public class ApkUpdater extends Plugin {
         }).start();
     }
 
-    /** Letöltés a háttérben, kijelzés nélkül. Ha a kért (vagy újabb) sorszám már megvan, nem tölt újra. */
+    /** Letöltés a háttérben; a haladást a „progress” esemény jelzi. Ha a kért (vagy újabb) sorszám már megvan, nem tölt újra. */
     @PluginMethod
     public void fetch(PluginCall call) {
         final String url = call.getString("url");
@@ -145,7 +151,7 @@ public class ApkUpdater extends Plugin {
                 synchronized (lock) {
                     c = ready();
                     if (c == 0 || c < want) {
-                        download(url, false);
+                        download(url, call.getString("sum", ""));
                         c = ready();
                     }
                 }
@@ -214,7 +220,7 @@ public class ApkUpdater extends Plugin {
                 };
                 try (PackageInstaller.Session s = pi.openSession(id)) {
                     try (InputStream in = new FileInputStream(apk()); OutputStream out = s.openWrite(FILE, 0, apk().length())) {
-                        copy(in, out, 0);
+                        copy(in, out, 0, 0);
                         s.fsync(out);
                     }
                     if (visible) { // közben visszajött a játékos
@@ -251,18 +257,46 @@ public class ApkUpdater extends Plugin {
         }
     }
 
-    /** Az APK letöltése; csak teljes, ép fájl kerül a helyére. */
-    private void download(String url, boolean show) throws Exception {
-        HttpURLConnection c = null;
+    /** Az APK letöltése; csak teljes, ép fájl kerül a helyére. Szakadásnál folytatja; a félkész fájl a következő indításra is megmarad. */
+    private void download(String url, String sum) throws Exception {
         File part = new File(getContext().getCacheDir(), FILE + ".part");
+        String key = url + "#" + sum;
+        if (!key.equals(prefs().getString(PART_KEY, ""))) { // másik kiadás félkész fájlja
+            if (part.exists() && !part.delete()) throw new Exception("cannot store the file");
+            prefs().edit().putString(PART_KEY, key).commit();
+        }
+        for (int n = 1; ; n++) {
+            try {
+                pull(url, part);
+                break;
+            } catch (IOException e) {
+                if (n >= TRIES) throw e;
+                Thread.sleep(2000L * n);
+            }
+        }
+        if (!sum.isEmpty() && !sum.equalsIgnoreCase(sha256(part))) {
+            part.delete();
+            throw new Exception("bad checksum");
+        }
+        File f = apk();
+        if (f.exists() && !f.delete() || !part.renameTo(f)) throw new Exception("cannot store the file");
+    }
+
+    /** Egy letöltési kísérlet a félkész fájl végétől. A hálózati hiba IOException: azt a hívó folytatja; a többi végleges. */
+    private void pull(String url, File part) throws Exception {
+        HttpURLConnection c = null;
+        long from = part.exists() ? part.length() : 0;
         try {
             URL u = new URL(url);
+            int code;
             for (int hop = 0; ; hop++) {
                 c = (HttpURLConnection) u.openConnection();
                 c.setInstanceFollowRedirects(false);
                 c.setConnectTimeout(15000);
                 c.setReadTimeout(30000);
-                int code = c.getResponseCode();
+                c.setRequestProperty("Accept-Encoding", "identity");
+                if (from > 0) c.setRequestProperty("Range", "bytes=" + from + "-");
+                code = c.getResponseCode();
                 if (code >= 300 && code < 400 && hop < 6) {
                     URL next = new URL(u, c.getHeaderField("Location"));
                     c.disconnect();
@@ -270,31 +304,47 @@ public class ApkUpdater extends Plugin {
                     u = next;
                     continue;
                 }
-                if (code != 200) throw new Exception("HTTP " + code);
                 break;
             }
-            long total = c.getContentLengthLong();
-            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part)) {
-                copy(in, out, show ? total : 0);
+            if (code == 416) { // a félkész fájl nem illik a kiszolgálón lévőhöz (vagy már teljes): elölről
+                part.delete();
+                throw new IOException("incomplete download");
             }
-            if (total > 0 && part.length() != total) throw new Exception("incomplete download");
-            File f = apk();
-            if (f.exists() && !f.delete() || !part.renameTo(f)) throw new Exception("cannot store the file");
+            if (code >= 500) throw new IOException("HTTP " + code);
+            if (code != 200 && code != 206) throw new Exception("HTTP " + code);
+            if (code == 200) from = 0; // a kiszolgáló nem folytat: a teljes fájl jön
+            long len = c.getContentLengthLong(), total = len > 0 ? from + len : 0;
+            if (len > 0 && part.getParentFile().getUsableSpace() < len + SPARE) throw new Exception("no space");
+            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part, from > 0)) {
+                copy(in, out, from, total);
+            }
+            if (total > 0 && part.length() != total) throw new IOException("incomplete download");
         } finally {
             if (c != null) c.disconnect();
-            if (part.exists()) part.delete();
         }
     }
 
-    /** Másolás; ha total > 0, közben jelzi a haladást a játéknak. */
-    private void copy(InputStream in, OutputStream out, long total) throws Exception {
+    private static String sha256(File f) throws Exception {
+        MessageDigest d = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new FileInputStream(f)) {
+            byte[] b = new byte[65536];
+            int n;
+            while ((n = in.read(b)) > 0) d.update(b, 0, n);
+        }
+        StringBuilder s = new StringBuilder();
+        for (byte x : d.digest()) s.append(String.format("%02x", x & 0xff));
+        return s.toString();
+    }
+
+    /** Másolás; ha total > 0, közben jelzi a haladást a játéknak (done: a már meglévő rész). */
+    private void copy(InputStream in, OutputStream out, long done, long total) throws Exception {
         byte[] b = new byte[65536];
-        long done = 0, last = 0;
+        long last = done;
         int n;
         while ((n = in.read(b)) > 0) {
             out.write(b, 0, n);
             done += n;
-            if (total > 0 && done - last > total / 40) {
+            if (total > 0 && done - last > total / 100) {
                 last = done;
                 JSObject p = new JSObject();
                 p.put("p", (double) done / total);

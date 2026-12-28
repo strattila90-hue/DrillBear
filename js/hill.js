@@ -29,16 +29,18 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
  frame(dt,rx,ry){if(typeof S==='undefined')return;if(S.depth<.5&&ry<.6&&!(W.WIN&&WIN.seq)){/* csörlőzés közben a viszonyítási szint befagy */const t=HILL.E(rx),k=Math.min(1,dt*10);HILL.e0+=(t-HILL.e0)*k;if(Math.abs(t-HILL.e0)<.002)HILL.e0=t;S.e0=+HILL.e0.toFixed(3)}
   else if(typeof S.e0==='number'&&isFinite(S.e0)&&Math.abs(S.e0-HILL.e0)>.001&&S.depth>=.5&&!HILL._fz){HILL.e0=S.e0}
   HILL._fz=S.depth>=.5},
+ // v7.95: a jármű futófelülete: a talaj (a LIFT talapzatával), a bázison a sín teteje
+ V(x){return HILL.T(x)+W.GLN.rise(x)},
  // a gép dőlése és függőleges eltolása a lejtőn (pixelben K-val szorozva a hívó oldalon)
  tilt(dt,wx,face,ry,ang){const on=ry<.6?1:0,vert=Math.abs(Math.sin(ang||0)),f=face||1;
   // a lánctalp két támaszpontja (-10,4 és -2,2 m a fúrófej csúcsától): a gép e két pontra, a köztes terepre pedig fölé ül
-  const xa=wx-10.4*f,xb=wx-2.2*f,s0=Math.min(xa,xb),s1=Math.max(xa,xb),y0=HILL.T(s0),y1=HILL.T(s1),sl=(y1-y0)/(s1-s0);
-  let lift=0;for(let k=1;k<8;k++){const xs=s0+(s1-s0)*k/8;lift=Math.max(lift,HILL.T(xs)-(y0+sl*(xs-s0)))}
+  const xa=wx-10.4*f,xb=wx-2.2*f,s0=Math.min(xa,xb),s1=Math.max(xa,xb),y0=HILL.V(s0),y1=HILL.V(s1),sl=(y1-y0)/(s1-s0);
+  let lift=0;for(let k=1;k<8;k++){const xs=s0+(s1-s0)*k/8;lift=Math.max(lift,HILL.V(xs)-(y0+sl*(xs-s0)))}
   const target=on*(1-vert)*-Math.atan(sl);HILL.rot+=(target-HILL.rot)*Math.min(1,dt*9);
   // a talaj egyenetlensége (a burkolt bázistól ~40 m-re kezdődik): rögök, nyomvályúk – a gép a haladással együtt finoman bólint és ringatózik (a hely függvénye, állva nyugton van)
   const bm=on*(1-vert)*(bump(xa)+bump(xb))/2,bp=on*(1-vert)*(bump(xb)-bump(xa))/8.2;
   /* v6.15 B: újrahasznosított eredmény – képkockánként nincs új objektum (a hívó azonnal kiolvassa) */
-  const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0)-bm,R=HILL._tr;R.rot=HILL.rot-Math.atan(bp);R.dy=dy;return R},
+  const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0+W.GNDDATA.TRACK_FIX)-bm,R=HILL._tr;R.rot=HILL.rot-Math.atan(bp);R.dy=dy;return R},
  _tr:{rot:0,dy:0},
  // v6.15 A: a talaj egyenetlensége (m) a futómű görgőinek (js/suspbind.js)
  bump,

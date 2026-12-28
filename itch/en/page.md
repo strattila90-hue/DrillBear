@@ -23,7 +23,7 @@ You drill, bring up what you found, load it on a train, sell it and build a bett
 - **The LIFT and oil.** The LIFT takes you deeper, 2,000 metres per stage. The SG-3 rig drills on its own while it has pipe, and if it finds oil it can pay you by the hour.
 - **A short film.** A minute and a half, no words. A hand draws a man reading, the drawing comes to life and takes you down. At the end, something looks back.
 
-You have 375 real days to reach the core. After that, a daily penalty comes out of your income.
+There is no deadline: you can dig at your own pace.
 
 ## What's the difference between the demo and the full game?
 

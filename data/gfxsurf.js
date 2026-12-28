@@ -57,7 +57,7 @@ W.GSDATA=F({
   CY:F({X0:214.6,BOX:F([6.06,2.59]),STACK:F([F([0,0,0]),F([0,1,1]),F([0,2,2]),F([6.3,0,3]),F([6.3,1,4]),F([12.6,0,1])]),COL:F(['#b0452f','#2f6d8a','#c58a2a','#4e7a3a','#7a7f86']),RIB:.45}),
   CR:F({X0:234,X1:246,H:12.5,LEG:.6,BEAM:F([-1.5,15,1.1]),C:'#d4a017',TROL:F([241.5,1.8,.9]),HOOK_Z:5.2,LOAD_C:'#2f6d8a',SIGN:F([3.4,1,'#1e2127','#ffe28a'])}),
   BAKE:F([F([188,26.5]),F([213.5,34])]),TOP:15}),
- TRAIN:F({WL:3.4,LOCO_K:1.3,GAP:.15,HOME0:238,RUN:460,WHEEL_UP:.15,MAX:24,LOAD_W:.8,LOAD_C:'#c8a070'}),
+ TRAIN:F({WL:3.4,LOCO_K:1.3,GAP:.15,HOME0:238,RUN:460,WHEEL_UP:.22,MAX:24,LOAD_W:.8,LOAD_C:'#c8a070'}),
  // a base_parts.png cellái: x, y, w, h (képpont), szélesség, magasság (m)
  PARTS:F({
   silo:F([2,2,262,422,4.346,7.0]),chimney:F([268,2,154,361,2.56,6.0]),boiler:F([426,2,397,287,6.6,4.771]),trafo:F([2,428,283,267,4.7,4.434]),

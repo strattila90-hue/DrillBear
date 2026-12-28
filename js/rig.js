@@ -31,7 +31,7 @@ const RIG={hit:null,isOpen:false,vis:false,
  take(g,n){let q='';for(let i=0;i<3;i++){const k=TYPES[i],m=Math.min(n,g.inv[k]);g.inv[k]-=m;n-=m;q+=k.repeat(m)}g.p=q+g.p},
  // elszámolás az utolsó időbélyeg óta: fúrás vagy bevétel
  step(){const g=RIG.st(),now=Date.now();if(ref!==g){ref=g;was=false}/* másik mentés */
-  if(g.lg){if(now>=g.t&&now-g.t<D.PAY_S*1e3)return;const p=C.pay(g.t,now);g.t=p.t;if(p.ft>0){S.cash+=p.ft;g.sum+=p.ft;if(W.CTR)CTR.add(p.ft)}return}
+  if(g.lg){if(now>=g.t&&now-g.t<D.PAY_S*1e3)return;const p=C.pay(g.t,now);g.t=p.t;if(p.ft>0){S.cash+=p.ft;g.sum+=p.ft;}return}
   if(g.oil){g.t=now;return}
   const r=C.drill(g.d,g.p.length,RIG.stock(g),g.od,(now-g.t)/1e3,W.CREW?CREW.core():1),run=r.d>g.d;g.t=now;if(r.used>0)RIG.take(g,r.used);g.d=r.d;
   if(r.oil){g.oil=1;was=false;snd(110,.6);say('FIND');RIG.save()}else if(r.out&&(run||was)){was=false;say('OUT')}else was=run&&!r.out},

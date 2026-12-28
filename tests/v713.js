@@ -16,9 +16,9 @@ t('rate: a korlát a szorzók UTÁN érvényes (k nagy -> v ≤ V_lim), vRaw meg
  const R=boot().sb.ROP,o={};R.rate(o,3,3.3,5e6,12000e6,3e4,-1,4);ok(o.vRaw>3,'nyers: '+o.vRaw);ok(o.v<=1+1e-9,'puha: '+o.v);
  R.rate(o,3,3.3,5e6,12000e6,3e4,-1,0);eq(o.v,0);R.rate(o,NaN,NaN,NaN,NaN,NaN,NaN,NaN);ok(Number.isFinite(o.v)&&o.v>=0);
  const a={},b={};R.rate(a,1.2,1,250e6,300e6,3e4,-1,1);R.rate(b,1.2,3.3,250e6,12000e6,3e4,-1,1);ok(b.v>a.v*1.3,'gránitban a csúcsfej előnye: '+a.v.toFixed(2)+' -> '+b.v.toFixed(2));ok(b.v<=3)});
-t('játékban: a felső rétegben a csúcsfej (minden fejlesztés max) ~1 m/s, a fejlesztetlen kezdőgép lassú marad',()=>{
+t('játékban: a felső rétegben a csúcsfej (minden fejlesztés max) ~0,6 m/s (a 40 m/s-os felső határ hatvanada, v7.97), a fejlesztetlen kezdőgép lassú marad',()=>{
  const sp=(f,mx,d)=>{const g=boot(),S=g.T.S;if(mx)for(const k in S.u)S.u[k]=9;S.u.f=f;S.hf=f;S.hw=0;g.engineOn();S.fuel=1e9;S.set.sc=1;S.cg={};S.set.auto=0;S.sbx=1;S.depth=d;S.x=0;S.tn=[[0,0,0,d]];S.tr=[['D',d]];g.T.go('D');g.frames(30);const d0=S.depth;for(let i=0;i<180;i++){S.cg={};g.frames(1)}return (S.depth-d0)/(180*.0167)};
- const top=sp(9,1,10);ok(top>.7&&top<1.05,'csúcsfej az üledékben: '+top.toFixed(2)+' m/s');const st=sp(3,0,10);ok(st<.2,'kezdő: '+st.toFixed(3))});
+ const top=sp(9,1,10);ok(top>.5&&top<.67,'csúcsfej az üledékben: '+top.toFixed(2)+' m/s');const st=sp(3,0,10);ok(st<.2,'kezdő: '+st.toFixed(3))});
 group('Z90) v7.13: folyamatos diagnosztikai napló (DLOG) – előre lefoglalt körkörös puffer, másoláskor összeálló szöveg');
 t('add: a bejegyzés időbélyeget, kódot, számokat kap; a felvétel kezdete és teljes időtartama a fejlécben; HU és EN szöveg',()=>{
  const g=boot(),D=g.sb.DLOG;ok(D&&D.N>=1024,'puffer');D.clear();D.add(D.C.HITCH,73,1,'');D.add(D.C.RS,2,1,'');D.add(D.C.CAVE,5,420,'lake be/enter');

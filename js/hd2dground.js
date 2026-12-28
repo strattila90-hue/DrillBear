@@ -72,7 +72,7 @@ const GI=new Int8Array(C.GLOW_MAX);
 const CUTG=[];
 /* az átfúrt kristály fénye kialszik: rácscellánként megjegyzett válasz (hely: i, j hash), a járatlistának csak az új része kerül újra sorra */
 const TQ=256,TI=new Int32Array(TQ),TJ=new Int32Array(TQ),TN=new Int32Array(TQ),TH=new Uint8Array(TQ);let TA=null,TL=0;
-function cutOut(i,j,m,d){let tn=null;try{tn=S.tn}catch(e){}if(!tn||!W.PK||!PK.dseg)return false;if(tn!==TA||tn.length<TL||tn.length>=2999){TA=tn;TH.fill(0)}const n=TL=tn.length,q=(Math.imul(i,73)^Math.imul(j,151))&(TQ-1);
+function cutOut(i,j,m,d){let tn=null;try{tn=S.tn}catch(e){}if(!tn||!W.PK||!PK.dseg)return false;if(tn!==TA||tn.length<TL||tn.length>=PHYSDATA.TUN_MAX-1){TA=tn;TH.fill(0)}const n=TL=tn.length,q=(Math.imul(i,73)^Math.imul(j,151))&(TQ-1);
  if(!TH[q]||TI[q]!==i||TJ[q]!==j){TI[q]=i;TJ[q]=j;TN[q]=0;TH[q]=1}if(TH[q]===2)return true;
  for(let k=Math.max(0,TN[q]-2);k<n;k++){const t=tn[k];if(t&&PK.dseg(m,d,+t[0],+t[1],+t[2],+t[3])<C.CRY_CUT_M){TH[q]=2;return true}}TN[q]=n;return false}
 const HGND={

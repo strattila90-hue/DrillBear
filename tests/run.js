@@ -135,7 +135,7 @@ t('meglévő vízszintes járatban nem fúr újra: nincs új szakasz, nincs hoza
 t('esés után a hazatérés a verem mentén működik',()=>{const g=shaft([[0,0,0,300]]),T=g.T,S=T.S,N=g.sb.NET;S.st='D';until(g,()=>S.depth>299&&!N.falling,2500);S.st='idle';T.go('H');let f=0;for(;f<900&&S.st=='H';f++)g.frames(1);ok(f*16.7<8000,'hazaút '+(f*16.7/1000).toFixed(1)+' mp');eq(S.depth,0)});
 t('v7.16 járatlámpák megszűntek: fúráskor nem kerül ki lámpa, nem kerül pénzbe, nincs modul és beállítás-kapcsoló',()=>{const g=boot(),T=g.T,S=T.S;ok(g.sb.LMP===undefined,'nincs LMP');S.cash=1e6;S.mode='drill';S.x=0;S.depth=0;T.EV('step',1);for(let i=0;i<40;i++){S.depth+=1;T.EV('step',1)}ok(S.lamps===undefined,'nincs S.lamps');eq(S.cash,1e6);const fs=require('fs'),ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(!/lamps\.js/.test(ix)&&!/lamps\.js/.test(sw),'listákból kivéve');ok(!/S\.set\.alp|lámpatelepítés/.test(ix),'nincs kapcsoló');ok(!/window\.LMP/.test(ix),'nincs régi lámpa-rajz');ok(!fs.existsSync(__dirname+'/../js/lamps.js'))});
 t('mentés-migráció 3→4 (v7.16): régi járatok nem kapnak lámpát, a fékasszisztens alapértéke marad; a régi lámpalista elhagyva',()=>{const g=boot({store:{drillup1:legacy({v:3,tn:[[0,0,0,100],[0,100,40,100]],lamps:[[0,8,1],[0,16,1]]})}}),S=g.T.S;ok(S.lamps===undefined);eq(S.v,g.sb.Save.VER);eq(S.set.abk,1);eq(S.tn.length,2)});
-t('mentés-ellenőrzés: hibás régi lámpaadat nem akaszt meg, túl hosszú járatlista levágva',()=>{const g=boot({store:{drillup1:legacy({lamps:[[1,2]],tn:Array.from({length:3100},(_,i)=>[0,i,0,i+1])})}}),S=g.T.S;ok(S.lamps===undefined);eq(S.tn.length,3000)});
+t('mentés-ellenőrzés: hibás régi lámpaadat nem akaszt meg, túl hosszú járatlista levágva',()=>{const g=boot({store:{drillup1:legacy({lamps:[[1,2]],tn:Array.from({length:4600},(_,i)=>[0,i,0,i+1])})}}),S=g.T.S;ok(S.lamps===undefined);eq(S.tn.length,4500)});
 t('gép elvesztésekor a járatok megmaradnak',()=>{const g=boot(),T=g.T,S=T.S;S.tn=[[0,0,0,50]];S.depth=40;T.strand('teszt');eq(S.tn.length,1);eq(S.depth,0)});
 t('a generátor terhelése nem függ régi lámpalistától',()=>{const g=boot(),T=g.T,S=T.S,G=g.sb.GEN;const a=G.demand();S.lamps=Array.from({length:200},(_,i)=>[i,0,0]);eq(G.demand(),a)});
 t('kezelőfelület: fék gomb a sorban, 7 oszlop; a rajz hibátlan szabadesés + fékezés közben',()=>{const g=shaft([[0,0,0,300]],{abk:0}),T=g.T,S=T.S;ok(/id="bBK"/.test(g.sb.BK.btn()));S.st='D';let e=[];e=e.concat(g.frames(100));g.sb.BK.down();e=e.concat(g.frames(80));g.sb.BK.up();e=e.concat(g.frames(60));eq(e,[])});
@@ -316,7 +316,7 @@ t('szonda: nincs szeizmográf / készlet nélkül nem indul; a rajz hibátlan l�
 group('X) Domb-követés, páncél-kijelző, moraj, legrövidebb hazaút');
 t('domb: a gép a két támaszpontra ül (nem süpped be), mindkét irányban a lejtő felé dől, sík talajon vízszintes',()=>{const g=lg(),Hl=g.sb.HILL;Hl.e0=Hl.E(600);Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,600,1,0,0);let r=Hl.tilt(.05,600,1,0,0);ok(r.rot<-.05,'jobbra emelkedő: '+r.rot);
  Hl.e0=Hl.E(-600);Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,-600,-1,0,0);r=Hl.tilt(.05,-600,-1,0,0);ok(Math.abs(r.rot)>.02,'bal: '+r.rot);
- for(const[x,dy]of[[35,0],[4,-g.sb.LIFTDATA.DECK_H]/* v7.56: a LIFT talapzatán: annyival feljebb */]){Hl.e0=0;Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,x,1,0,0);r=Hl.tilt(.05,x,1,0,0);near(r.rot,0,1e-6);near(r.dy,dy,1e-6)}
+ const GD=g.sb.GNDDATA;for(const[x,dy]of[[35,-GD.RAIL_TOP-GD.TRACK_FIX]/* v7.95: a sín tetején */,[4,-g.sb.LIFTDATA.DECK_H-GD.TRACK_FIX]/* v7.56: a LIFT talapzatán: annyival feljebb */]){Hl.e0=0;Hl.rot=0;for(let i=0;i<60;i++)Hl.tilt(.05,x,1,0,0);r=Hl.tilt(.05,x,1,0,0);near(r.rot,0,1e-6);near(r.dy,dy,1e-6)}
  // a talp-vonal soha nem a terep alatt: a támaszpontok közti pontok a gép vonala fölött/azon vannak
  Hl.e0=Hl.E(700);for(let x=450;x<900;x+=25){const t=Hl.tilt(1,x,1,0,0);const xa=x-10.4,xb=x-2.2,sl=Math.tan(-t.rot);for(let k=0;k<=8;k++){const xs=xa+(xb-xa)*k/8,line=Hl.e0-t.dy+sl*(xs-(xa+xb)/2);ok(Hl.E(xs)<=line+.02,'sül x='+x)}}});
 t('páncél-kijelző a HUD-on (hő-sávval), minden állapotban hibátlan',()=>{const g=lg(),S=g.T.S;for(const hp of[100,70,30,5]){S.hp=hp;for(const d of[0,500]){S.depth=d;S.tr=d?[['D',d]]:[];eq(g.frames(6,30),[])}}ok(typeof g.sb.DMG.gauge==='function')});
@@ -861,6 +861,16 @@ require('./slots')({group,t,eq,near,ok,boot});
 require('./about')({group,t,eq,near,ok,boot});
 require('./play')({group,t,eq,near,ok,boot});
 require('./v790')({group,t,eq,near,ok,boot});
+require('./v791')({group,t,eq,near,ok,boot});
+require('./v792')({group,t,eq,near,ok,boot});
+require('./v793')({group,t,eq,near,ok,boot});
+require('./v794')({group,t,eq,near,ok,boot});
+require('./v795')({group,t,eq,near,ok,boot});
+require('./v797')({group,t,eq,near,ok,boot});
+require('./v798')({group,t,eq,near,ok,boot});
+require('./v799')({group,t,eq,near,ok,boot});
+require('./v801')({group,t,eq,near,ok,boot});
+require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});
 require('./v721')({group,t,eq,near,ok,boot});require('./v722')({group,t,eq,near,ok,boot});require('./v723')({group,t,eq,near,ok,boot});require('./v724')({group,t,eq,near,ok,boot});require('./v725')({group,t,eq,near,ok,boot});require('./v7251')({group,t,eq,near,ok,boot});require('./v7252')({group,t,eq,near,ok,boot});require('./v726')({group,t,eq,near,ok,boot});require('./v7262')({group,t,eq,near,ok,boot});require('./v727')({group,t,eq,near,ok,boot});require('./v728')({group,t,eq,near,ok,boot});require('./v730')({group,t,eq,near,ok,boot});require('./v731')({group,t,eq,near,ok,boot});require('./v731tap')({group,t,eq,near,ok,boot});require('./jskin')({group,t,eq,near,ok,boot});require('./jturn')({group,t,eq,near,ok,boot});require('./hatch')({group,t,eq,near,ok,boot});

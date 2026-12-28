@@ -34,6 +34,37 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
 
+## What's new in v8.01 – a new ending
+
+- **At the core:** the glowing rock closes in on the machine and cracks under the pressure.
+- **Coming home:** Max and Lina ride a lift platform down from the machine; Lina carries a scale of Gro'Mor.
+- **The hangar:** Max closes the book beside the muddy machine, in a workshop full of tools, maps and smaller machines.
+- **Closing credits** in all 12 languages.
+
+## What's new in v8.00 – three choices and a daily quake
+
+- **Three choices in the Workshop** (Modules tab): a drill head that is faster but wears more or gentler but slower (from 425 km), a light or an armored frame (from 2,200 km), and a sensor that sees further or handles the layers better (from 3,500 km). They are free and can be changed at the base at any time.
+- **A fresh quake every day** opens a pocket with a find near your machine. Follow the marker; if you miss it, an aftershock gives you another chance. Skipping a day costs nothing.
+- **Welcome back:** after a longer break the radio tells you how deep you are and how far the next sign is.
+
+## What's new in v7.99 – three layers that fight back
+
+- **Steam pressure (440–640 km):** water bound in the rock turns to steam around the hot machine. Stop or halve the load, or it blows out and throws you back.
+- **Vibrating crystals (around 2,200 km):** the bit's vibration makes the crystals ring. Go through slowly, or one comes down on you.
+- **Currents in the outer core (from 2,950 km):** the molten iron pushes the machine sideways. Steer against it with the left and right arrows, or the way gets longer.
+- None of them can destroy the machine, and there is no new button: the warning bar tells you what to do.
+
+## What's new in v7.98 – something is down there
+
+- **Five early signs on the way down:** at 425, 1,200, 2,200, 3,500 and 4,400 km something happens around the machine, and Max and Lina talk about it on the radio. Drilling does not stop.
+
+## What's new in v7.97 – a shorter way down, no deadline
+
+- **The deep layers go by faster:** from 4 km the drilling speeds up gradually, and below 35 km it is three times faster than before. Going down, the visible speed never goes above 40 m/s.
+- **A full hold lasts longer:** ore from below 35 km is lighter per metre and worth more per kilogram, so you go home less often and earn the same per metre. The value of the ore in older saves stays the same.
+- **No deadline and no penalty:** dig at your own pace.
+- **The slowest surface gear is really slow now** (v7.96).
+
 ## What's new in v7.75
 
 - **Measurements in the report:** if you run Diagnostics, its result is added to the report and the email by itself.

@@ -38,6 +38,7 @@ const CUT=[{k:'roller',t0:900,t1:1300,wH:1.5,sH:.25,w:.9,s:1},{k:'tci',t0:950,t1
  {k:'impreg',t0:1100,t1:1400,wH:3,sH:.35,w:1,s:1},{k:'hybrid',t0:1200,t1:1800,wH:2.5,sH:.3,w:.95,s:1.03},{k:'super',t0:2600,t1:4000,wH:2,sH:.3,w:1,s:1}];
 const ip=(d,c)=>{d=cl(num(d,0),0,RE);for(let i=1;i<PROF.length;i++)if(d<=PROF[i][0]){const a=PROF[i-1],b=PROF[i],f=(d-a[0])/(b[0]-a[0]);return a[c]+(b[c]-a[c])*f}return PROF[PROF.length-1][c]};
 const emit=(e,a)=>{const h=W.HK&&W.HK[e];if(h)for(const f of h.slice()){try{f(a)}catch(x){}}};
+const hot=x=>W.BCH?BCHC.heat(x,BCH.k('q')):x;/* v8.00: a váz döntése (js/build.js) */
 const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,lastX:null,flags:{},
  // ---- mélységprofil (tiszta függvények) ----
  tempC(d){return ip(d,1)},
@@ -94,9 +95,9 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   else if(k==='burst'){const dmg=g.lastBurst||5;if(!(S.sbx===1))S.hp=Math.max(5,Math.min(S.hp,S.hp-dmg));S.st='idle';S.mode='';msg(TX.rbB+' (−'+Math.round(dmg)+'%)');if(W.scr)scr(.6,140,40,.9,1)}
   else if(k==='cv30')msg(TX.cv30,1);else if(k==='cv75')msg(TX.cv75);else if(k==='pdcHot')msg(TX.pdcHot)}catch(e){}emit('gm.'+k,g)},
  // ---- szorzók a step()-hez ----
- spd(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*(W.GMO?GMOC.heatSpd(th.spd,GMO.k()):th.spd)/* v7.86: Gro'Mor kristálya */ /GM.drag(g,g.wi)*pf)}catch(e){return 1}},
+ spd(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*hot(W.GMO?GMOC.heatSpd(th.spd,GMO.k()):th.spd)/* v7.86: Gro'Mor kristálya */ /GM.drag(g,g.wi)*pf)}catch(e){return 1}},
  trv(){try{if(!(S.depth>2))return 1;const g=GM.ens();return Math.max(.25,1/GM.drag(g,g.wi)*(W.DRV?DRV.pf():1))}catch(e){return 1}},
- wearMul(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*(W.GMO?GMOC.heatWear(GM.thermal(g.ct,t).wear,GMO.k()):GM.thermal(g.ct,t).wear)*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
+ wearMul(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*hot(W.GMO?GMOC.heatWear(GM.thermal(g.ct,t).wear,GMO.k()):GM.thermal(g.ct,t).wear)*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
  // ---- a kért nevű állapot-nézetek ----
  geoState(){const g=GM.ens(),d=Math.max(0,num(S.depth,0));return{depthM:d,lithostaticMPa:GM.pressMPa(d),rockTempC:GM.tempC(d),gasPPM:num(g.gp,0),waterInflowLpm:num(g.wi,0),rockBurstRisk:g.rb,rockBurstCooldownS:g.rbc,convergencePct:g.cv}},
  wearState(){const g=GM.ens();return{bitWearPct:cl(num(S.hw,0),0,100),cutterTempC:g.ct,fatiguePct:g.fa,hullIntegrityPct:cl(num(S.hp,100),0,100),boreDragFactor:GM.drag(g,g.wi)}},

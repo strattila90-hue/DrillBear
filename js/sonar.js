@@ -45,7 +45,7 @@ const SON={t:0,X:0,D:0,R:0,dx:1,dd:0,bi:0,aheadL:-1,pingT:0,seed:12345,cvT:-1e9,
    let A=SEIS.amp(zp,z,r,r0,vp,P.SEIS_TVG);if(kd===b.K_ROCK&&A<.2)A*=.5+h2(Math.floor(x/r0),Math.floor(d/r0));if(kd===b.K_VEIN)A=Math.max(A,SON.vg);
    const o=bi*NR+k;AMP[o]=A;KIND[o]=kd;LI[o]=li;zp=z;if(kd!==b.K_ROCK&&kd!==b.K_SKY&&(ACC[kd]<0||r<ACC[kd]))ACC[kd]=r;if(ctr&&kd===b.K_VEIN&&(SON.ahead<0||r<SON.ahead))SON.ahead=r}},
  // képkockánként: mintavétel, frontok, utánvilágítás. x, d: a gép helye; st: haladási irány; dt: s
- step(dt,x,d,st,now){if(!SON.init())return;const b=BD(),P=PHYSDATA;dt=PHX.clamp(PHX.fin(dt,0),0,.25);SON.t+=dt;SON.X=PHX.fin(x,0);SON.D=PHX.fin(d,0);SON.dir(st);SON.R=SEIS.range(SON.D);
+ step(dt,x,d,st,now){if(!SON.init())return;const b=BD(),P=PHYSDATA;dt=PHX.clamp(PHX.fin(dt,0),0,.25);SON.t+=dt;SON.X=PHX.fin(x,0);SON.D=PHX.fin(d,0);SON.dir(st);SON.R=SEIS.range(SON.D)*(W.BCH?BCH.k('r'):1);/* v8.00: Messzelátó */
   SON.caves(PHX.fin(now,0));
   for(let i=0;i<b.BEAMS_PER_FRAME;i++){if(SON.bi===0){for(let k=0;k<6;k++)MINK[k]=ACC[k];ACC.fill(-1);SON.aheadL=SON.ahead;SON.ahead=-1}SON.beam(SON.bi);SON.bi=(SON.bi+1)%NB}
   // hullámfrontok: indítás, haladás; ahol a front áthalad, a cella felvillan
