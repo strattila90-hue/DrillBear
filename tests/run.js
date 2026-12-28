@@ -868,6 +868,7 @@ require('./v794')({group,t,eq,near,ok,boot});
 require('./v795')({group,t,eq,near,ok,boot});
 require('./v797')({group,t,eq,near,ok,boot});
 require('./undercarriage')({group,t,eq,near,ok,boot});
+require('./machskin')({group,t,eq,near,ok,boot});
 require('./v798')({group,t,eq,near,ok,boot});
 require('./v799')({group,t,eq,near,ok,boot});
 require('./v801')({group,t,eq,near,ok,boot});

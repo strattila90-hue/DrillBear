@@ -14,6 +14,7 @@ const ms=sw.match(/STORY_PRE=\[([^\]]*)\]/);if(!ms)throw new Error('sw.js: a STO
 // a Műhely alkatrész-rajzai (v7.83)
 const mw=sw.match(/WS_PRE=\[([^\]]*)\]/);if(!mw)throw new Error('sw.js: a WS_PRE lista nem található');files.push(...JSON.parse('['+mw[1].replace(/'/g,'"')+']'));
 // a tervlapok képei és betűi (v7.90)
+const mk=sw.match(/SKIN_PRE=\[([^\]]*)\]/);if(!mk)throw new Error('sw.js: a SKIN_PRE lista nem található');files.push(...JSON.parse('['+mk[1].replace(/'/g,'"')+']'));
 const mt=sw.match(/SHEET_PRE=\[([^\]]*)\]/);if(!mt)throw new Error('sw.js: a SHEET_PRE lista nem található');files.push(...JSON.parse('['+mt[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);

@@ -39,11 +39,11 @@ const HMACH={
  // a kész gépréteg (képpontokban, 0..bw × 0..bh) színezése; m = a gép transzformációja (méret a peremfényhez)
  /* v6.13: mask = kész sziluett-vászon (csak az alfája számít) – ekkor nincs külön maszkmásolat */
  /* v6.14: nor = peremfény nélkül (a három rétegű gép mozgó rétege: a peremfény a teljes sziluettből készül, js/mlayer.js) */
- grade(c,bw,bh,m,mask,nor){const d=D();if(!d||!(bw>0&&bh>0))return;if(!mask){mk=cv(mk,bw,bh);if(!mk)return}rm=cv(rm,bw,bh);if(!rm)return;const q=rm.getContext('2d');if(!q)return;
+ grade(c,bw,bh,m,mask,nor){const d=D(),mg=W.MSK?MSK.grade():null;/* v8.03: a szint féme a réz helyett: [szín, fátyol, erősségek] */if(!d||!(bw>0&&bh>0))return;if(!mask){mk=cv(mk,bw,bh);if(!mk)return}rm=cv(rm,bw,bh);if(!rm)return;const q=rm.getContext('2d');if(!q)return;
   c.save();c.setTransform(1,0,0,1,0,0);
   if(!mask){const g=mk.getContext('2d');if(!g){c.restore();return}g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,bw,bh);g.drawImage(c.canvas,0,0,bw,bh,0,0,bw,bh)}const MK=mask||mk;
-  c.globalCompositeOperation='color';c.globalAlpha=d.COL_A;c.fillStyle=d.COPPER;c.fillRect(0,0,bw,bh);
-  c.globalCompositeOperation='multiply';c.globalAlpha=d.OV_A;c.fillStyle=d.WARM;c.fillRect(0,0,bw,bh);
+  c.globalCompositeOperation='color';c.globalAlpha=mg?mg[2]:d.COL_A;c.fillStyle=mg?mg[0]:d.COPPER;c.fillRect(0,0,bw,bh);
+  c.globalCompositeOperation='multiply';c.globalAlpha=mg?mg[3]:d.OV_A;c.fillStyle=mg?mg[1]:d.WARM;c.fillRect(0,0,bw,bh);
   c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(MK,0,0,bw,bh,0,0,bw,bh);
   if(nor){c.restore();return}
   // peremfény: a maszk mínusz a lefelé tolt maszk = a felső él sávja

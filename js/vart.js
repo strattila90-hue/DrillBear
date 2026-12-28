@@ -85,7 +85,7 @@ const VART={
    x.save();x.translate(-12.0,-1.95);x.rotate((o.sp||0)*1.4+ts/90);x.fillStyle='rgba(30,32,36,.75)';for(let i=0;i<8;i++){x.rotate(Math.PI/4);x.beginPath();x.moveTo(0,0);x.lineTo(.36,-.07);x.lineTo(.36,.07);x.closePath();x.fill()}x.fillStyle='#c9ced4';x.beginPath();x.arc(0,0,.08,0,7);x.fill();x.restore();return true}
   if(!draw(x,{f:'reactor',x0:-12.5,y0:-3.0,w:3.5,h:1.6}))return false;
   const c=t===6?'190,140,255':'90,200,255',pu=.5+.5*Math.sin(ts/400);x.fillStyle=`rgba(${c},${(.18+.18*pu).toFixed(3)})`;x.beginPath();x.ellipse(-10.75,-2.2,1.2,.5,0,0,7);x.fill();
-  if(o.lw&&o.GL){const[a,b]=o.lw(-10.75,-2.2);o.GL.push({x:a,y:b,r:80,c,i:.3+.15*pu});if(o.lamp)o.lamp(a,b,55,.5)}return true},
+  if(o.lw&&o.GL){const[a,b]=o.lw(-10.75,-2.2);const eg=W.MSK?MSK.engine():null;/* v8.03: az idegen acélon a motor fénye is izzó narancs, és halványabb, hogy az erek látsszanak */o.GL.push({x:a,y:b,r:80,c:eg?eg[0]:c,i:(.3+.15*pu)*(eg?eg[1]:1)});if(o.lamp)o.lamp(a,b,55,.5)}return true},
  // lánctalp: illusztrált lánctagok, hajtó- és vezetőkerék, tartógörgők, futógörgők rugós-lengéscsillapítós felfüggesztéssel
  // v6.15 A: a futógörgők a független futómű (SUSP) elmozdulásával mozognak, a lengőkar szöge és a tekercsrugó összenyomódása ezt mutatja,
  // a lánc alsó szakasza a görgők pillanatnyi magasságát követi (egyik görgő sem válik el tőle). Zero-GC: előre lefoglalt pufferek, nincs closure.

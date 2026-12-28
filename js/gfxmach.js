@@ -48,14 +48,21 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  /* v7.25.1: szintszín – a festett test (páncélszint) és a fej hornyainak (fúrófej-szint) képe a szint anyagszínére festve ('color' keverés:
     a festés világossága és részletei maradnak, az árnyalat a szinté). Csak szintváltáskor / képbetöltéskor sül újra, képkockánként nincs költsége. */
  recol(k,dst,j,css,rep){const P=GMACH.P,e=GMACH.T[k],d=W.document,C=W.LVCOL;if(!P||!e||!e.src||!d||!d.createElement||!css)return false;const sw=e.src.width|0,sh=e.src.height|0;if(sw<2||sh<2)return false;
-  if(!GMACH.rc)GMACH.rc=[d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas')];const c=GMACH.rc[j];c.width=sw;c.height=sh;const g=c.getContext&&c.getContext('2d');if(!g)return false;
+  if(!GMACH.rc)GMACH.rc=[d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas')];const c=GMACH.rc[j];c.width=sw;c.height=sh;const g=c.getContext&&c.getContext('2d');if(!g)return false;
   g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,sw,sh);g.drawImage(e.src,0,0);g.globalCompositeOperation='color';g.globalAlpha=C&&Number.isFinite(C.RECOL_A)?C.RECOL_A:.7;g.fillStyle=css;g.fillRect(0,0,sw,sh);
   g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(e.src,0,0);g.globalCompositeOperation='source-over';
   const t=GMACH.T[dst];if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(P,c,rep),src:c,rc:true};return true},
  // a szint- és képállapot kulcsa; változáskor újrafest, és a két sprite-csoport textúráját közvetlenül cseréli
- lvTex(){const LV=W.LVT;if(!LV)return;const kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8);if(kk===GMACH.rk)return;GMACH.rk=kk;
-  if(GMACH.recol('body','bodyL',0,LV.fill('h',LV.lv[1]),false)&&GMACH.body)GMACH.body.texture=GMACH.T.bodyL.tex;
-  GMACH.recol('flute','fluteL',1,LV.fill('f',LV.lv[0]),true);GMACH.recol('spin','spinL',2,LV.fill('f',LV.lv[0]),false);GMACH.frames()},
+ lvTex(){const LV=W.LVT;if(!LV)return;const K=W.MSK,sb=!!K&&K.ready(0,LV.lv[1]),sh=!!K&&K.ready(1,LV.lv[0]),kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8)|(sb?4096:0)|(sh?8192:0);if(kk===GMACH.rk)return;GMACH.rk=kk;
+  /* v8.03: ha a szint anyagképe megvan (render/machskin.js), az kerül a gépre; különben a régi átszínezés */GMACH.sb=sb;GMACH.sh=sh;const hf=LV.lv[0],hh=LV.lv[1];
+  if(!(sb&&GMACH.skin('bodyL',0,K.img('b',hh),false)))GMACH.recol('body','bodyL',0,LV.fill('h',hh),false);if(GMACH.body&&GMACH.T.bodyL)GMACH.body.texture=GMACH.T.bodyL.tex;
+  if(!(sh&&GMACH.skin('fluteL',1,K.img('f',hf),true)))GMACH.recol('flute','fluteL',1,LV.fill('f',hf),true);if(!(sh&&GMACH.skin('spinL',2,K.img('h',hf),false)))GMACH.recol('spin','spinL',2,LV.fill('f',hf),false);
+  GMACH.sh=sh&&GMACH.skin('coneL',3,K.img('c',hf),false);if(GMACH.hm){GMACH.hm.texture=GMACH.sh?GMACH.T.coneL.tex:GMACH.T.cone.tex;GMACH.hm.width=D.HEAD_W;GMACH.hm.height=D.HEAD_H}GMACH.frames()},
+ sb:false,sh:false,
+ // v8.03: a szint anyagképe a recol() vásznára (ugyanaz a textúra frissül, nem gyűlnek a videokártyán a régi szintek)
+ skin(dst,j,im,rep){const d=W.document;if(!im||!d||!GMACH.P)return false;const w=im.width|0,h=im.height|0;if(w<2||h<2)return false;if(!GMACH.rc)GMACH.rc=[d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas')];
+  const c=GMACH.rc[j],t=GMACH.T[dst];if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext&&c.getContext('2d');if(!g)return false;g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.drawImage(im,0,0);
+  if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(GMACH.P,c,rep),src:c,rc:true};return true},
  // a fej képkockái (résztextúrák a szintszínű lapból); csak képbetöltéskor és szintváltáskor készül
  frames(){const P=GMACH.P,e=GMACH.T.spinL&&GMACH.T.spinL.tex?GMACH.T.spinL:GMACH.T.spin;if(!P||!e||!e.tex||!GMACH.hs||!P.Rectangle)return;const b=e.tex.baseTexture;if(b===GMACH.frb)return;GMACH.frb=b;const w=D.SPIN_W,h=D.SPIN_H;
   for(let i=0;i<D.SPIN_N;i++)GMACH.fr[i]=new P.Texture(b,new P.Rectangle(i%D.SPIN_COLS*w,(i/D.SPIN_COLS|0)*h,w,h));GMACH.hs.texture=GMACH.fr[0];GMACH.hs.width=D.HEAD_W;GMACH.hs.height=D.HEAD_H},
@@ -110,7 +117,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(q<Math.PI*r){const a=-Math.PI/2+q/r;Q[0]=xf+r*Math.cos(a);Q[1]=cy+r*Math.sin(a);Q[2]=a+Math.PI/2;return}q-=Math.PI*r;
   if(q<L2){Q[0]=xf-q;Q[1]=cy+r-GMACH.off(Q[0]);Q[2]=Math.PI;return}q-=L2;const a=Math.PI/2+q/r;Q[0]=xr+r*Math.cos(a);Q[1]=cy+r*Math.sin(a);Q[2]=a+Math.PI/2},
  off(lx){const X=GMACH.CX,Z=GMACH.CZ,n=GMACH.CN;if(n<2||lx<=X[0]||lx>=X[n-1])return 0;for(let i=1;i<n;i++)if(lx<=X[i]){const a=X[i-1],b=X[i];return b>a?Z[i-1]+(Z[i]-Z[i-1])*(lx-a)/(b-a):Z[i]}return 0},
- tex(){if(GMACH.tv===GMACH.ver)return;GMACH.tv=GMACH.ver;const L=GMACH.sp;for(let i=0;i<L.length;i++){const s=L[i],t=GMACH.T[s.gk].tex;if(s.texture!==t)s.texture=t}
+ tex(){if(GMACH.tv===GMACH.ver)return;GMACH.tv=GMACH.ver;const L=GMACH.sp;for(let i=0;i<L.length;i++){const s=L[i],t=GMACH.T[s.gk].tex;if(s.texture!==t)s.texture=t}GMACH.rk=-1;/* a szintképek újra a helyükre */
   GMACH.frames();for(const s of[GMACH.hm,GMACH.ha]){s.width=D.HEAD_W;s.height=D.HEAD_H}},
  // a lánctalp képkockánként: szalag-háló pontjai és UV-ja, görgők, kerekek (helyben írt pufferek)
  tracks(trk){const TV=W.THEMEDATA&&THEMEDATA.SUSPV,units=W.UCDATA?UCDATA.U:null;if(!TV||!units)return false;
@@ -134,8 +141,8 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  // a fej: forgás (csempe-görgetés), elmosódás, színezés, izzás
  headUpd(stroke,ht,heat){const H=GMACH.head,SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0;
   H.position.set(Number.isFinite(stroke)?stroke:0,0);const LV=W.LVT,tm=LV?LV.mul[0]:D.HEAD_TINT[cl(ht|0,0,9)],tn=LV&&GMACH.T.spinL&&GMACH.T.spinL.rc?0xffffff:tm;
-  if(GMACH.ha){const a=LV?LV.a[0]:0;GMACH.ha.visible=a>.01;if(a>.01){GMACH.ha.tint=LV.add[0];GMACH.ha.alpha=a}}
-  GMACH.phase(W.MBKC?MBKC.phase(ph,D.SPIN_NB,.5,D.SPIN_N):0,bl);GMACH.hs.tint=tn;GMACH.hm.tint=tm;
+  if(GMACH.ha){const a=GMACH.sh?MSKC.glow(MSKDATA,LV.lv[0],LV.t,MSK.still()):LV?LV.a[0]:0;GMACH.ha.visible=a>.01;if(a>.01){GMACH.ha.tint=LV.add[0];GMACH.ha.alpha=a}}
+  GMACH.phase(W.MBKC?MBKC.phase(ph,D.SPIN_NB,.5,D.SPIN_N):0,bl);GMACH.hs.tint=tn;GMACH.hm.tint=GMACH.sh?0xffffff:tm;
   const gw=W.GLW&&GLW.A[0]>0?GLW.A[0]:0,hv=Math.max(Number.isFinite(heat)?cl(heat,0,1):0,gw);if(hv>D.GLOW_MIN){let ct=0;try{ct=Number.isFinite(S.gm.ct)?S.gm.ct:0}catch(e){}if(W.GLW&&GLW.TE[0]>ct)ct=GLW.TE[0];
    const u=cl((ct-D.GLOW_LO_C)/(D.GLOW_HI_C-D.GLOW_LO_C),0,1),j=Math.round((D.GLOW_IR0+u*(1-D.GLOW_IR0))*63)*3,g=GMACH.gu;g[0]=GMACH.IR[j];g[1]=GMACH.IR[j+1];g[2]=GMACH.IR[j+2];
    GMACH.gf.uniforms.uAmt=hv;H.filters=GMACH.gfa}else H.filters=null},
@@ -164,7 +171,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   GMACH.hull.position.set(0,-LF);
   // test: színezés a páncélszint szerint, kosz, körvonal (képpontban T, a gép rendszerében T/s)
   let hl=0,hf=0;try{hl=S.u.h|0;hf=o.ht!=null?o.ht|0:S.u.f|0}catch(e){}const LV=W.LVT;if(LV){LV.upd((o.ts||0)/1000,hf);GMACH.lvTex()}GMACH.body.tint=LV?(GMACH.T.bodyL&&GMACH.T.bodyL.rc?0xffffff:LV.mul[1]):D.BODY_TINT[cl(hl,0,9)];
-  /* v7.25.1: szintfény és hőizzás a testen (ADD) */{const a=LV?LV.a[1]:0,b=GMACH.bad;b.visible=a>.01;if(b.visible){b.tint=LV.add[1];b.alpha=a}const g=W.GLW?GLW.A[1]:0,q=GMACH.bgl;q.visible=g>0;if(q.visible){q.tint=GLW.hex(1);q.alpha=g}}
+  /* v7.25.1: szintfény és hőizzás a testen (ADD) */{const a=GMACH.sb?MSKC.glow(MSKDATA,LV.lv[1],LV.t,MSK.still()):LV?LV.a[1]:0,b=GMACH.bad;b.visible=a>.01;if(b.visible){b.tint=LV.add[1];b.alpha=a}const g=W.GLW?GLW.A[1]:0,q=GMACH.bgl;q.visible=g>0;if(q.visible){q.tint=GLW.hex(1);q.alpha=g}}
   const dv=W.HMUD&&Number.isFinite(HMUD.v)?HMUD.v:0;GMACH.dirt.alpha=cl(dv,0,1)*D.DIRT_MAX;GMACH.dirt.visible=GMACH.dirt.alpha>.01;
   const sc=Math.hypot(m.a,m.b)||1,q=(Number.isFinite(T)?T:1.5)/sc;
   for(let i=0;i<GMACH.ol.length;i++){const d=i%D.OUTL_DIRS,an=Math.PI/4+d*Math.PI/2;GMACH.ol[i].position.set(D.BODY_X0+Math.cos(an)*q,D.BODY_Y0+Math.sin(an)*q)}

@@ -169,11 +169,11 @@ t('WebGL-környezet helyreállítása: a sütött RenderTexture-ök (épületek,
 t('offline előtöltés (7b-5, tulajdonosi döntés): a depó mind a 12 képe az sw.js GDEP_PRE listáján (= GDDATA.FILES), az alaplistán (A) nincs grafika; a telepítés a kép-lista hibájától nem bukik el',()=>{
  const vm=require('vm'),sw=rd('sw.js'),D=boot().sb.GDDATA,want=Object.keys(D.FILES).map(k=>D.DIR+D.FILES[k]).sort();eq(want.length,12);
  const ctx={self:{addEventListener(){}},clients:{},caches:{}};
- vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;this.__S=STORY_PRE;this.__W=WS_PRE;this.__H=SHEET_PRE;',ctx);
+ vm.runInNewContext(sw+';this.__A=A;this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;this.__S=STORY_PRE;this.__W=WS_PRE;this.__K=SKIN_PRE;this.__H=SHEET_PRE;',ctx);
  eq(ctx.__G.slice().sort(),want,'pontosan a depó 12 képe');for(const f of ctx.__G)ok(fs.existsSync(__dirname+'/../'+f),'létezik: '+f);
  ok(!ctx.__A.some(x=>/assets\/gfx\//.test(x)),'az alaplistán nincs grafika');
  // v7.94: a telepítés aszinkron, részletekben (tests/v794.js futtatja); itt a listák sorrendje és az, hogy csak az alaplista hibája végzetes
- ok(/OPT=\[LANG_PRE,GDEP_PRE,GLAY_PRE,GREST_PRE,STORY_PRE,WS_PRE,SHEET_PRE\]/.test(sw));ok(/await put\(A,true\);for\(const L of OPT\)await put\(L\)/.test(sw)&&/hard\?job:job\.catch/.test(sw))});
+ ok(/OPT=\[LANG_PRE,GDEP_PRE,GLAY_PRE,GREST_PRE,STORY_PRE,WS_PRE,SKIN_PRE,SHEET_PRE\]/.test(sw));ok(/await put\(A,true\);for\(const L of OPT\)await put\(L\)/.test(sw)&&/hard\?job:job\.catch/.test(sw))});
 t('offline előtöltés (v7.04, tulajdonosi döntés): a GREST_PRE a világ, a gép, a részecske-atlasz és a felszín képei (a depó-listán kívül); a három lista együtt pontosan a teljes assets/gfx/ mappa, ismétlés nélkül',()=>{
  const vm=require('vm'),sw=rd('sw.js'),sb=boot().sb,ctx={self:{addEventListener(){}},clients:{},caches:{}};vm.runInNewContext(sw+';this.__G=GDEP_PRE;this.__L=GLAY_PRE;this.__R=GREST_PRE;',ctx);
  const fl=(D)=>Object.keys(D.FILES).map(k=>D.DIR+D.FILES[k]),G=new Set(ctx.__G);
