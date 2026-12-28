@@ -82,7 +82,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  tick(ms){const w=Gov.wf;Gov.wf=0;if(w)Gov.frame(ms);else Gov.highT=0},
  /* v7.15: a cél képkockaideje (ms) – a képkocka-korlátból (MOB.fps), kijelző saját frissítésénél a mért kijelző-frekvenciából (DLOG.P.hz, legalább 60).
     Eddig a küszöbök fixen 60 fps-hez tartoztak: 120-as célnál 57 fps is „gyorsnak” számított. */
- per(full){let f=60;try{if(full&&W.MOB&&MOB.half&&MOB.half())f=S.set.fps==null?(Gov.c60?Gov.C60:0):+S.set.fps||0;else if(W.MOB&&MOB.fps)f=MOB.fps();if(!(f>0)){const h=W.DLOG&&DLOG.P?+DLOG.P.hz:0;f=h>=60&&h<=240?h:60}}catch(e){f=60}return 1000/f},
+ per(full){let f=60;try{if(full&&W.MOB&&MOB.half&&MOB.half())f=Gov.C60;/* v8.02: a tartalékból mindig a 60-as fokozatra lép ki, a mérce is az – a 120 Hz-es cél (6,25 ms) mellett örökre 30-on ragadhatott */else if(W.MOB&&MOB.fps)f=MOB.fps();if(!(f>0)){const h=W.DLOG&&DLOG.P?+DLOG.P.hz:0;f=h>=60&&h<=240?h:60}}catch(e){f=60}return 1000/f},
  /* v7.15: a takarékos szint (Gov.lr) csak automatikus képfrissítésnél (S.set.fps == null) jelent valamit (MOB.half: 30 fps-es rajzolás) –
     rögzített képfrissítésnél nem lép, és ha a játékos átállít, lenullázódik */
  lrOk(){try{return typeof S==='undefined'||!S.set||S.set.fps==null}catch(e){return true}},
@@ -94,7 +94,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
    if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}
    else if(lok&&!Gov.c60&&!Gov.lr&&pm<1000/Gov.C60-.5&&!(W.NET&&NET.falling)){Gov.c60=1;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS)}
    else if(lok&&Gov.lr<Gov.LR_MAX&&!(W.NET&&NET.falling)/* v7.25.2 F1: zuhanás közben nem lép a 30 fps-es tartalékra */){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS*(1<<Gov.lrN));Gov.lrN=Math.min(Gov.LR_BK,Gov.lrN+1)}}
-  else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr){/* v7.16: csak ha a teljes célhoz is bőven belefér (különben a 30-as cél miatt mindig „gyors” lenne -> ki-be kapcsolgatás) */if(Gov.ema<Gov.per(true)*Gov.HYST_K)Gov.lr--}else if(Gov.rs>rm){Gov.rs--;Gov.up=1}}},
+  else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr){/* v7.16: csak ha a teljes célhoz is bőven belefér (különben a 30-as cél miatt mindig „gyors” lenne -> ki-be kapcsolgatás) */if(Gov.ema<Gov.per(true)*Gov.HYST_K){Gov.lr--;if(Gov.per()<1000/Gov.C60-.5)Gov.c60=1}}else if(Gov.rs>rm){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
  // a vászon sűrűsége: kényszerített natív -> mindig a kijelzőé; Auto -> a lépcső szerint; kézi fokozat -> a régi sapkák (v5.90)
  dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}/* v7.10 (e) GPU-bontás: felbontás-szakaszok (1,5× és 1×) */if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Math.max(Gov.rs,Gov.rsMin())];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
