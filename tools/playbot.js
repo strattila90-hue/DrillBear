@@ -1,5 +1,5 @@
 // tools/playbot.js – végigjátszó program: a valódi játékmotorral (tests/harness.js) magától játszik, fejleszt és árul; ebből jön a tempó hangolása (data/pace.js).
-// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]
+// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]; BCH=1,2,0 a három döntés (fej, váz, szenzor)
 const {boot}=require('../tests/harness.js');
 const seed=+process.argv[2]||7,LIM=+process.argv[3]||60,VERB=process.argv[4]==='v';
 const g=boot({pace:1,seed,rusty:1}),sb=g.sb,T=g.T,S=()=>T.S;g.setMenu(false);
@@ -39,6 +39,6 @@ function dive(){need='';const s=S(),L=sb.LIFT;g.engineOn();let used=0;
    if(Math.abs(s.x)>8){sb.go('H');k=0;while(s.st!=='idle'&&k++<2000)tk('home')}if(Math.abs(s.x)>12){s.x=0;s.tr=[]}break}}
 }
 if(process.argv[5]){const s=S(),M=+process.argv[5],U=process.argv[6].split('').map(Number);['d','h','t','c','f'].forEach((k,i)=>s.u[k]=U[i]);s.hf=U[4];s.hw=0;for(const k in s.bd)s.bd[k]=sb.DEP.gain?Math.min(U[3],5):4;s.cash=1e9;s.fuel=T.tank()*.1;s.max=M;s.lf={n:Math.floor(M/2000)-1,s:0,k:0};s.tn=[[0,0,0,M]];s.x=0;while(MS[mi]<=M)mi++;t=(+process.argv[7])*3600}
-out('indul');try{while(!over()){atBase();fu0=S().fuel;dive()}}catch(e){out('KIVÉTEL '+e.stack.slice(0,500))}
+if(process.env.BCH)S().bch={c:process.env.BCH.split(',').map(Number),n:3};/* v8.00: a három döntés, pl. BCH=1,2,0 */out('indul');try{while(!over()){atBase();fu0=S().fuel;dive()}}catch(e){out('KIVÉTEL '+e.stack.slice(0,500))}
 out('VÉGE won='+S().won+' max '+(S().max/1000).toFixed(2)+' km, látogatás '+visits+', elveszett '+lost+', szintek '+JSON.stringify(S().u)+JSON.stringify(S().bd)+' lift '+sb.LIFT.n()+' pénz '+S().cash.toExponential(2));
 console.log(log.filter(l=>VERB?0:1).join('\n'));console.log('réteghelyzetek (0 indul, 1 megúszta, 2 baj):',JSON.stringify(EVN));console.log(JSON.stringify(why),JSON.stringify(Object.fromEntries(Object.entries(act).map(([k,v])=>[k,+(v/3600).toFixed(2)]))),T.DBG.err);
