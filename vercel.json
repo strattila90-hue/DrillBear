@@ -3,6 +3,12 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": ".",
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "elo": true
+    }
+  },
   "headers": [
     {
       "source": "/sw.js",
