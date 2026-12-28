@@ -12,7 +12,7 @@ t('FARC: tempó a két végén 1, közben a teljes érték; súly a középpontb
  ok(C.seed(5)!==5&&Number.isInteger(C.seed(5))&&C.seed(5)>0);ok(C.seed(NaN)>0)});
 t('a középpontban a gép átfordul: a túloldal üres járatokkal, saját magból, orral felfelé; a pénz, a gép és a gyűjtemény közös',()=>{const q=mk(R-50),S=q.S;S.cash=12345678;S.dp={Vas:5};const s0=q.g.sb.GEO.ens().seed;core(q);
  eq(S.won,1);eq(S.x,q.D.X0);near(S.depth,R,60);eq(S.tn.length<=1,true);eq(JSON.stringify(S.dp),'{}');ok(S.cash>=12345678);eq(S.u.d,8);ok(q.g.sb.GEO.ens().seed!==s0);eq(q.g.sb.VOL.nearest(0)[0],null);eq(q.F.st().w.dp.Vas,5);eq(q.g.sb.HYD.pose,1)});
-t('felfelé ötszörös tempó, a kőzet nem kerül a raktárba, a gép magától halad; az akna teteje megjegyződik',()=>{const q=core(mk(R-50)),S=q.S;at(q,3e6);S.cg={};q.go('U');q.g.frames(400);const d=S.depth;q.g.frames(300);const v=(d-S.depth)/5;ok(v>40&&v<130,'m/s '+v);
+t('felfelé ötszörös tempó, a kőzet nem kerül a raktárba, a gép magától halad; az akna teteje megjegyződik',()=>{const q=core(mk(R-50)),S=q.S;at(q,3e6);S.cg={};q.go('U');q.g.frames(400);const d=S.depth;q.g.frames(300);const v=(d-S.depth)/5;ok(v>120&&v<=q.g.sb.PACEDATA.VIS_MAX_MPS*q.D.K_UP,'m/s '+v);
  near(q.F.st().d,S.depth,5);eq(q.F.k(),q.D.K_UP);S.st='idle';eq(q.F.k(),1);eq(q.g.T.DBG.err||'','')});
 t('HAZA a felfelé útról az innenső bázisra visz, az ottani adatok sértetlenek; a középponton át oda tér vissza, ahol abbahagyta',()=>{const q=mk(R-50),S=q.S;S.dp={Kvarc:5};S.lf={n:3,s:0,k:0};const tn=S.tn;core(q);at(q,2e6);q.go('H');for(let i=0;i<600&&S.depth>0;i++)q.g.frames(1);
  eq(q.F.side(),0);eq(S.depth,0);ok(S.depth===0&&Math.abs(S.x)<60);eq(S.dp.Kvarc,5);eq(S.lf.n,3);ok(S.tn===tn);near(q.F.st().d,2e6,50);ok(q.g.sb.VOL.nearest(0)[0]);
