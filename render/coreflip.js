@@ -7,13 +7,13 @@ W.MODS=W.MODS||[];W.MODS.push('coreflip');
 const D=W.FLIPDATA,TAU=Math.PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)},sm5=u=>{u=cl(u,0,1);return u*u*u*(u*(u*6-15)+10)};
 const h1=n=>{const s=Math.sin(n*12.9898+78.233)*43758.5453;return s-Math.floor(s)};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(2,w|0);c.height=Math.max(2,h|0);return c};
-const FLIP={on:false,el:null,cv:null,x:null,t0:0,T:0,bg:null,mc:null,rk:null,snd:0,
+const FLIP={on:false,el:null,cv:null,x:null,t0:0,T:0,bg:null,mc:null,rk:null,snd:0,sd:false,tr:0,
  // a gép szöge t-kor (0: orral lefelé, 1: orral felfelé), lebegés közben alig észrevehető billegéssel
  turn(t){return FLIP.long?sm5((t-D.TURN[0])/(D.TURN[1]-D.TURN[0])):1},
  can(){return typeof document!=='undefined'&&!!document.body&&!!document.createElement&&!!mk(4,4).getContext},
  start(long){if(FLIP.on||!FLIP.can())return FLIP.end();try{const w=innerWidth,h=innerHeight,q=Math.min(2,W.devicePixelRatio||1)*(Math.max(w,h)>1300?.75:1);
    const el=FLIP.el=document.createElement('div');el.id='flipOv';const c=FLIP.cv=mk(w*q,h*q);el.appendChild(c);FLIP.x=c.getContext('2d');if(!FLIP.x)return FLIP.end();
-   FLIP.long=!!long&&!(W.NAT&&NAT.reduced&&NAT.reduced());FLIP.T=FLIP.long?D.T:D.T_SHORT;FLIP.snd=0;FLIP.bake(c.width,c.height);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();FLIP.skip()});
+   FLIP.long=!!long&&!(W.NAT&&NAT.reduced&&NAT.reduced());FLIP.T=FLIP.long?D.T:D.T_SHORT;FLIP.snd=0;FLIP.mc=null;FLIP.bake(c.width,c.height);el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();FLIP.skip()});
    document.body.appendChild(el);FLIP.t0=performance.now();FLIP.on=true;requestAnimationFrame(FLIP.loop)}catch(e){if(W.DBG)DBG.err='coreflip: '+(e.message||e);FLIP.end()}},
  skip(){const t=(performance.now()-FLIP.t0)/1e3;if(t>D.IN&&t<FLIP.T-D.OUT)FLIP.t0-=(FLIP.T-D.OUT-t)*1e3},
  loop(){if(!FLIP.on)return;const t=(performance.now()-FLIP.t0)/1e3;if(t>=FLIP.T)return FLIP.end();try{FLIP.draw(FLIP.x,FLIP.cv.width,FLIP.cv.height,t);FLIP.sound(t)}catch(e){if(W.DBG)DBG.err='coreflip: '+(e.message||e);return FLIP.end()}requestAnimationFrame(FLIP.loop)},
@@ -33,8 +33,7 @@ const FLIP={on:false,el:null,cv:null,x:null,t0:0,T:0,bg:null,mc:null,rk:null,snd
   // mélység: a szélek sötétbe, a közép fénybe vész
   g=x.createRadialGradient(c,c,0,c,c,c);g.addColorStop(0,'rgba(255,244,214,1)');g.addColorStop(.13,'rgba(255,226,160,.85)');g.addColorStop(.34,'rgba(255,160,70,.32)');g.addColorStop(.6,'rgba(60,16,4,.35)');g.addColorStop(1,'rgba(10,3,1,.94)');x.fillStyle=g;x.fillRect(0,0,n,n);
   // a gép: orra jobbra, a kép közepe a test közepe
-  const K=FLIP.K=Math.min(w/6.2,h/21),mw=16.4*K,mh=6.4*K,M=FLIP.mc=mk(mw,mh),y=M.getContext('2d');/* v8.04: a játék mai gépe (SHFX.side, kerete −14…1 × ±2 m); ha a térbeli modell nem rajzolható, a régi rajz */const sd=W.SHFX&&SHFX.side?SHFX.side(K):null;y.save();y.translate(15*K,mh*.5);if(sd)y.drawImage(sd,-14*K,-2*K,15*K,4*K);else if(W.CUT&&CUT.fx)CUT.fx.mach(y,K,1.2,{dr:false,sp:0,hyd:0});y.restore();
-  FLIP.lit=mk(mw,mh);
+  FLIP.K=Math.min(w/6.2,h/21);FLIP.rig();
   // kövek: törött lapokkal határolt testek, képpontonként árnyalva; a fény (a mag) balról fentről jön, a túloldalon izzó perem
   FLIP.rk=[];for(let j=0;j<6;j++){const s=128,q=mk(s,s),z=q.getContext('2d'),I=z.createImageData(s,s),P=I.data,N=15,V=[];
    for(let i=0;i<N;i++){const zc=1-1.55*(i+.5)/N,a=i*2.4+j*1.7+h1(i+j*17)*1.1,r=Math.sqrt(Math.max(0,1-zc*zc));V.push(Math.cos(a)*r,Math.sin(a)*r,zc,.62+.34*h1(i*3+j*7))}
@@ -43,7 +42,11 @@ const FLIP={on:false,el:null,cv:null,x:null,t0:0,T:0,bg:null,mc:null,rk:null,snd
      if(!ok||zt<zn)continue;const nx=V[f*4],ny=V[f*4+1],nz=V[f*4+2],gr=h1(X*1.31+y*57.7+j)*.16+h1((X>>2)*3.1+(y>>2)*17.3+j)*.16,l=Math.max(0,-nx*.55-ny*.6+nz*.5),rim=Math.max(0,nx*.7+ny*.6-nz*.25),ed=cl((zt-zn)*3,0,1),o=(y*s+X)*4,k=(.16+.95*l)*(.78+gr);
      P[o]=cl(150*k+210*rim+10,0,255);P[o+1]=cl(86*k+92*rim+5,0,255);P[o+2]=cl(52*k+26*rim+4,0,255);P[o+3]=255*ed}
    z.putImageData(I,0,0);FLIP.rk.push(q)}},
- draw(x,w,h,t){const L=FLIP.long,m=Math.min(w,h),cx=w/2,cy=h/2,f=FLIP.turn(t),K=FLIP.K,B=FLIP.bg,go=sm((t-(L?D.GO:.6))/1.6);
+ /* v8.04: a játék mai gépe (SHFX.side, kerete −14…1 × ±2 m). Ha a térbeli modell a jelenet elején még nem kész, a régi rajz látszik, és az átfordulás előtt néhányszor újra próbálja */
+ rig(){const K=FLIP.K,mw=16.4*K,mh=6.4*K,sd=W.SHFX&&SHFX.side?SHFX.side(K):null;FLIP.sd=!!sd;FLIP.tr=(sd||!FLIP.mc)?0:FLIP.tr;if(!sd&&FLIP.mc)return;
+  const M=FLIP.mc=mk(mw,mh),y=M.getContext('2d');y.save();y.translate(15*K,mh*.5);if(sd)y.drawImage(sd,-14*K,-2*K,15*K,4*K);else if(W.CUT&&CUT.fx)CUT.fx.mach(y,K,1.2,{dr:false,sp:0,hyd:0});y.restore();FLIP.lit=mk(mw,mh)},
+ draw(x,w,h,t){if(!FLIP.sd&&t<D.RETRY_S&&t*4>FLIP.tr){FLIP.tr=(t*4|0)+1;FLIP.rig()}
+  const L=FLIP.long,m=Math.min(w,h),cx=w/2,cy=h/2,f=FLIP.turn(t),K=FLIP.K,B=FLIP.bg,go=sm((t-(L?D.GO:.6))/1.6);
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
   // a néző lassan ellenkező irányba fordul: ettől érezni, hogy nincs fent és lent
   const cr=L?-.55*sm5((t-1.2)/8.4):-.55,z=1.02+(L?.16*Math.sin(Math.PI*cl((t-.5)/9.5,0,1)):.04)+.5*go*go*(t-(L?D.GO:.6))*.12;
