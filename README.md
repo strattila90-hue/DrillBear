@@ -34,6 +34,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
 
+## What's new in v7.98 – something is down there
+
+- **Five early signs on the way down:** at 425, 1,200, 2,200, 3,500 and 4,400 km something happens around the machine, and Max and Lina talk about it on the radio. Drilling does not stop.
+
 ## What's new in v7.97 – a shorter way down, no deadline
 
 - **The deep layers go by faster:** from 4 km the drilling speeds up gradually, and below 35 km it is three times faster than before. Going down, the visible speed never goes above 40 m/s.

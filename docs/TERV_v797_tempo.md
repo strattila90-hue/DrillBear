@@ -1,6 +1,6 @@
 # Terv: rövidebb út, sűrűbb történet, Gro'Mor korai jelei, napi visszatérés
 
-Állapot: **jóváhagyásra vár, kód még nincs.** Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
+Állapot: az 1. lépés kiadva (v7.97, mért út a középpontig 91 óra), a 2. lépés kész, kiadásra vár (v7.98); a 3. és 4. lépés még nincs elkezdve. Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
 
 ## 1. Mi viszi el most az időt (mérés: `tools/playbot.js`, 7-es mag)
 | Kiindulás | Most, km/ó | Az utak vége | Fúrás aránya az időből |

@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} Sanfte Kurve – drücke denselben Pfeil erneut, um enger zu drehen.",
 "LANE":"SPUR",
 "Plan a lane change":"Spurwechsel planen",
+"That beat wasn't our engine.":"Dieser Schlag kam nicht von unserem Motor.",
+"And it wasn't a quake. Write down the time.":"Und ein Beben war es auch nicht. Schreib die Uhrzeit auf.",
+"Four grooves in the wall. No drill made those.":"Vier Furchen in der Wand. Die stammen von keinem Bohrer.",
+"They're fresh. The rock is still warm inside them.":"Sie sind frisch. Das Gestein darin ist noch warm.",
+"Did you hear that too?":"Hast du das auch gehört?",
+"I didn't hear it. I felt it.":"Gehört nicht. Gespürt.",
+"The current turned. Then turned back. In rhythm.":"Die Strömung hat gedreht. Und dann zurück. Im Takt.",
+"As if it were breathing.":"Als würde es atmen.",
+"Again. Like a heartbeat.":"Schon wieder. Wie ein Herzschlag.",
+"The machine has picked it up. The whole frame is shaking with it.":"Die Maschine hat ihn übernommen. Der ganze Rahmen bebt mit.",
 };
 })(typeof window!=='undefined'?window:globalThis);

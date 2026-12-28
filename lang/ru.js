@@ -2947,5 +2947,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} Плавный поворот – нажми ту же стрелку ещё раз, чтобы повернуть круче.",
 "LANE":"ПОЛОСА",
 "Plan a lane change":"Спланировать смену полосы",
+"That beat wasn't our engine.":"Этот удар был не от нашего двигателя.",
+"And it wasn't a quake. Write down the time.":"И это не землетрясение. Запиши время.",
+"Four grooves in the wall. No drill made those.":"Четыре борозды на стене. Это не от бура.",
+"They're fresh. The rock is still warm inside them.":"Они свежие. Порода в них ещё тёплая.",
+"Did you hear that too?":"Ты тоже это слышал?",
+"I didn't hear it. I felt it.":"Не слышал. Почувствовал.",
+"The current turned. Then turned back. In rhythm.":"Течение развернулось. Потом обратно. В ритме.",
+"As if it were breathing.":"Словно оно дышит.",
+"Again. Like a heartbeat.":"Опять. Как биение сердца.",
+"The machine has picked it up. The whole frame is shaking with it.":"Машина переняла его. Вся рама дрожит в такт.",
 };
 })(typeof window!=='undefined'?window:globalThis);

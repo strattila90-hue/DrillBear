@@ -35,6 +35,7 @@ const SZ={COST,SCOST,buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
   if(SZ.lv()>0)for(const e of SZ.ev){if(!e.seen||e.src!=='gép')continue;const rk=e.sr/1000,tp=SZ.t-e.t0-rk/VP,ts=SZ.t-e.t0-rk/VS,A=Math.min(1,.15+e.I/5);
    if(tp>0&&tp<14)a+=A*.3*Math.exp(-tp*.5)*Math.sin(tp*38)*Math.min(1,tp*4);
    if(ts>0&&ts<20)a+=A*Math.exp(-ts*.28)*Math.sin(ts*21)*Math.min(1,ts*3)}
+  if(W.SGN)a+=SGN.wave();/* v7.98: a felesleges ütem és a szívverés (js/signs.js) */
   SZ.buf.copyWithin(0,1);SZ.buf[N-1]=Math.max(-1,Math.min(1,a))},
  // a legközelebbi, még meg nem érkezett észlelt hullám ETA-ja (mp)
  eta(){let p=null,s=null;for(const e of SZ.ev){if(!e.seen||e.src!=='gép'||e.done)continue;const rk=e.sr/1000,tp=e.t0+rk/VP-SZ.t,ts=e.t0+rk/VS-SZ.t;if(tp>0&&(p===null||tp<p))p=tp;if(ts>0&&(s===null||ts<s))s=ts}return{p,s}},

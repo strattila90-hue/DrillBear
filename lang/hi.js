@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} हल्का मोड़ – और तंग मोड़ के लिए वही तीर फिर से दबाएँ।",
 "LANE":"लेन",
 "Plan a lane change":"लेन बदलने की योजना",
+"That beat wasn't our engine.":"यह धमक हमारे इंजन की नहीं थी।",
+"And it wasn't a quake. Write down the time.":"और यह भूकंप भी नहीं था। समय लिख लो।",
+"Four grooves in the wall. No drill made those.":"दीवार पर चार खाँचे। ये किसी ड्रिल ने नहीं बनाए।",
+"They're fresh. The rock is still warm inside them.":"ये ताज़ा हैं। इनके अंदर की चट्टान अभी भी गर्म है।",
+"Did you hear that too?":"क्या तुमने भी वह सुना?",
+"I didn't hear it. I felt it.":"सुना नहीं। महसूस किया।",
+"The current turned. Then turned back. In rhythm.":"धारा पलट गई। फिर वापस। एक लय में।",
+"As if it were breathing.":"जैसे वह साँस ले रहा हो।",
+"Again. Like a heartbeat.":"फिर से। दिल की धड़कन जैसा।",
+"The machine has picked it up. The whole frame is shaking with it.":"मशीन ने भी इसे पकड़ लिया। पूरा ढाँचा इसके साथ काँप रहा है।",
 };
 })(typeof window!=='undefined'?window:globalThis);

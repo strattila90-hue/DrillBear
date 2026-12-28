@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} ゆるやかなカーブ：同じ矢印をもう一度押すと、より急に曲がります。",
 "LANE":"レーン",
 "Plan a lane change":"レーン変更を計画",
+"That beat wasn't our engine.":"今の一打、うちのエンジンじゃない。",
+"And it wasn't a quake. Write down the time.":"地震でもない。時刻を記録してくれ。",
+"Four grooves in the wall. No drill made those.":"壁に四本の溝。ドリルの跡じゃないな。",
+"They're fresh. The rock is still warm inside them.":"新しいわ。中の岩がまだ温かい。",
+"Did you hear that too?":"今の、あなたにも聞こえた？",
+"I didn't hear it. I felt it.":"聞こえてはいない。感じたんだ。",
+"The current turned. Then turned back. In rhythm.":"流れが向きを変えた。そしてまた戻った。一定のリズムで。",
+"As if it were breathing.":"まるで呼吸しているみたい。",
+"Again. Like a heartbeat.":"まただわ。心臓の鼓動みたい。",
+"The machine has picked it up. The whole frame is shaking with it.":"機体まで同調した。フレーム全体が震えている。",
 };
 })(typeof window!=='undefined'?window:globalThis);

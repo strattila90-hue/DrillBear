@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} انعطاف خفيف – اضغط السهم نفسه مرة أخرى لانعطاف أضيق.",
 "LANE":"مسار",
 "Plan a lane change":"تخطيط تغيير المسار",
+"That beat wasn't our engine.":"تلك الضربة لم تكن من محركنا.",
+"And it wasn't a quake. Write down the time.":"ولم تكن زلزالًا أيضًا. سجّلي الوقت.",
+"Four grooves in the wall. No drill made those.":"أربعة أخاديد في الجدار. لم يصنعها أي مثقاب.",
+"They're fresh. The rock is still warm inside them.":"إنها حديثة. ما زال الصخر دافئًا في داخلها.",
+"Did you hear that too?":"هل سمعتَ ذلك أنت أيضًا؟",
+"I didn't hear it. I felt it.":"لم أسمعه. شعرتُ به.",
+"The current turned. Then turned back. In rhythm.":"انعكس التيار. ثم عاد. بإيقاع منتظم.",
+"As if it were breathing.":"كأنه يتنفس.",
+"Again. Like a heartbeat.":"مرة أخرى. مثل نبض القلب.",
+"The machine has picked it up. The whole frame is shaking with it.":"الآلة التقطت الإيقاع. الهيكل كله يهتز معه.",
 };
 })(typeof window!=='undefined'?window:globalThis);

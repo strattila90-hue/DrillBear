@@ -2947,5 +2947,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} Giro suave: pulsa la misma flecha otra vez para girar más cerrado.",
 "LANE":"CARRIL",
 "Plan a lane change":"Planificar un cambio de carril",
+"That beat wasn't our engine.":"Ese golpe no fue nuestro motor.",
+"And it wasn't a quake. Write down the time.":"Y tampoco fue un temblor. Anota la hora.",
+"Four grooves in the wall. No drill made those.":"Cuatro surcos en la pared. No los hizo ninguna broca.",
+"They're fresh. The rock is still warm inside them.":"Son recientes. La roca aún está caliente por dentro.",
+"Did you hear that too?":"¿Tú también lo has oído?",
+"I didn't hear it. I felt it.":"No lo he oído. Lo he sentido.",
+"The current turned. Then turned back. In rhythm.":"La corriente ha girado. Y luego ha vuelto. Con ritmo.",
+"As if it were breathing.":"Como si respirara.",
+"Again. Like a heartbeat.":"Otra vez. Como un latido.",
+"The machine has picked it up. The whole frame is shaking with it.":"La máquina lo ha cogido. Todo el bastidor tiembla con él.",
 };
 })(typeof window!=='undefined'?window:globalThis);

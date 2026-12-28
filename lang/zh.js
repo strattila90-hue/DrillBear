@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} 缓弯——再按同一箭头可转得更急。",
 "LANE":"变道",
 "Plan a lane change":"规划变道",
+"That beat wasn't our engine.":"刚才那一下不是我们的发动机。",
+"And it wasn't a quake. Write down the time.":"也不是地震。把时间记下来。",
+"Four grooves in the wall. No drill made those.":"岩壁上有四道沟痕。这不是钻头留下的。",
+"They're fresh. The rock is still warm inside them.":"是新的。里面的岩石还是热的。",
+"Did you hear that too?":"你也听到了吗？",
+"I didn't hear it. I felt it.":"没听到。是感觉到的。",
+"The current turned. Then turned back. In rhythm.":"流向变了。然后又变回来。很有节奏。",
+"As if it were breathing.":"就像在呼吸。",
+"Again. Like a heartbeat.":"又来了。像心跳一样。",
+"The machine has picked it up. The whole frame is shaking with it.":"机器也跟上了。整个机架都在随之颤动。",
 };
 })(typeof window!=='undefined'?window:globalThis);

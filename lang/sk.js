@@ -2932,5 +2932,15 @@ W.I18N_PACK={
 "{i:arc} Gentle turn – press the same arrow again to turn tighter.":"{i:arc} Mierna zákruta – stlač tú istú šípku znova, ak chceš zatočiť ostrejšie.",
 "LANE":"PRUH",
 "Plan a lane change":"Naplánovať zmenu pruhu",
+"That beat wasn't our engine.":"Tento úder nebol náš motor.",
+"And it wasn't a quake. Write down the time.":"A nebolo to ani zemetrasenie. Zapíš si čas.",
+"Four grooves in the wall. No drill made those.":"Štyri ryhy v stene. Tie neurobil žiadny vrták.",
+"They're fresh. The rock is still warm inside them.":"Sú čerstvé. Hornina je v nich ešte teplá.",
+"Did you hear that too?":"Počul si to aj ty?",
+"I didn't hear it. I felt it.":"Nepočul. Cítil som to.",
+"The current turned. Then turned back. In rhythm.":"Prúd sa otočil. A potom späť. V rytme.",
+"As if it were breathing.":"Akoby to dýchalo.",
+"Again. Like a heartbeat.":"Znova. Ako tlkot srdca.",
+"The machine has picked it up. The whole frame is shaking with it.":"Stroj to prevzal. Celý rám sa chveje s ním.",
 };
 })(typeof window!=='undefined'?window:globalThis);
