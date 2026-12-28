@@ -1,6 +1,6 @@
 # TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
 
-Állapot: **1. lépés (specifikáció), 4. változat (közös tér, kész vonatmodellek), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+Állapot: **1. lépés (specifikáció), 4. változat, jóváhagyva; a 2. lépés (fizika és adatok) kész, a bekötés jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
 
 ![Látványterv](terv_depo2.jpg)
 
@@ -87,11 +87,15 @@ A gép hátsó rekesze (a két sárga abroncs között) a tároló helye. Fölö
 
 ### Képletek (SI, `core/game/depotlift.js`)
 
-- Emelőerő: `F = m·g`, nyomás: `p = F / (2·A)`, ahol `A = A0·(m/M0)^0,9` (nagyobb rakományhoz nagyobb henger, mint a felállítónál).
+- Emelőerő: `F = m·g`, nyomás: `p = F / (2·A)`, ahol `A = A0·(m/M0)^0,97` (nagyobb rakományhoz nagyobb henger, mint a felállítónál).
 - Emelés ideje: `t = m·g·h / (P·η)`, 1,0 és 2,5 s közé szorítva.
 - Billentőhenger: `F·r = m·g·x`; `r` a henger, `x` a súlypont erőkarja a csapra.
 - Kifolyás: `q = q_szalag · clamp((θ − φ)/(θmax − φ), 0, 1)`, `φ` a rézsűszög. `φ` alatt nem folyik semmi.
 - A tartályban lévő tömeg = `S.cg` összege. A készletet továbbra is egyedül a `DEP.step` mozgatja.
+
+- Üst: `f = 1 − a·tan θ / h`, illetve `f = h / (4·a·tan θ)`, ha már csak háromszög marad benne; az üst dőlése a benne lévő acélból adódik.
+- Öntősugár: `v = √(v0² + 2·g·y)`, szélesség `b = b0·√(v0/v)`. Hűlés: `T = T0 + (T1 − T0)·e^(−t/τ)`.
+- Teli silónál vagy lapváltáskor a tartály a maradékkal visszatér. Ha a játékos billentés közben elengedi a gombot, a tartály abban a szögben marad, és az anyag tovább folyik.
 
 Szélső esetek: 0 kg, csak lelet a gépen, teli siló billentés közben (a tartály visszaáll, a maradék a gépen marad), 10 000 t fölötti rakomány, `NaN`, lapváltás és bezárás ürítés közben, a gép elindul vagy nincs a bázison.
 
@@ -114,7 +118,7 @@ Két ágon készül: `claude/bold-clarke-ihzwu0` (tíz szint saját anyagból, v
 
 - A hátsó rekesz a megnézett két szint (5. és 9.) új testképén is **ugyanott van**.
 - A magasabb páncélszintek **zárt burkolata eltakarja** a rekeszt. Ezért a burkolaton is nyílik egy hátsó ajtó, a tartály pedig a szint anyagának színét kapja.
-- A `js/depotrig.js`-t a `bold-clarke` ág is módosítja, ezért ahhoz itt nem nyúlok; az oldalnézet külön fájl.
+- A `js/depotrig.js`-t a `bold-clarke` ág is módosította, ezért ahhoz itt nem nyúlok; az oldalnézet külön fájl. (Az új gép a v8.04-gyel a `main`-re került, és ebbe az ágba is bekerült.)
 
 Megoldás: a Depó nem tárol képet a gépről. A játék aktuális modelljéből süti az oldalnézetet, és csak szint-, festés- vagy képváltáskor süti újra. A gép kapcsolódási pontjai (rekesz, ajtó, far, talp) egyetlen táblában vannak: `data/depot2.js` `RIG`. Ha az új gép ettől eltér, csak ezt a táblát kell átírni.
 
@@ -126,6 +130,7 @@ Megoldás: a Depó nem tárol képet a gépről. A játék aktuális modelljéb�
 |---|---|
 | `data/depot2.js` | méretek, idők, színek, `RIG` tábla |
 | `core/game/depotlift.js` (`DLFC`) | képletek és fázisok, tiszta számítás |
+| `core/game/depotyard.js` (`DYRD`) | a tér vetítése, a vonat útja és töltése, a targoncák köre |
 | `js/depotlift.js` (`DLF`) | menete, nyomva tartás, Automata, bekötés a `DEP`-be |
 | `render/depot2/` (`yard`, `rig`, `lift`, `flow`, `train`, `foundry`, `life`) | háttér, gép, bölcső, anyag, vonat, öntöde, targoncák és emberek |
 | `core/physics/melt.js` | az olvadt acél felszíne és sugara, tiszta számítás |
@@ -152,7 +157,7 @@ Az izometrikus telep (daru, parkoló, alagút; az öntöde új rajzzal marad) le
 ## 9. Lépések
 
 1. Terv (ez).
-2. Fizika és adatok, tesztekkel; a képernyőn még semmi nem változik.
+2. Fizika és adatok, tesztekkel (`tests/depot2.js`): **kész**. A fájlok még nincsenek az `index.html`-ben, a játék nem változott.
 3. Bekötés: jelenet, gombok, hang, 12 nyelv, a `main`-en lévő új géppel.
 4. Audit: fps, hibák, új képernyőképek.
 
