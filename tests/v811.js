@@ -9,5 +9,6 @@ t('videokártya nélkül a sík rajz marad, és egyetlen szinten sem olvad a há
  eq(B.lift([200,10,10]),[200,10,10]);ok(B.lift([0,0,0]).every(Number.isFinite))});
 t('a mozgás csak CSS; „kevesebb mozgás” mellett áll, és a röntgensáv nem látszik; a sáv és a benne lévő rajz fedésben marad',()=>{const X=boot().sb,c=rd('ui/screens/blueprint.css'),K=[...c.matchAll(/@keyframes (\w+)/g)].map(m=>m[1]);ok(K.length>=6);for(const k of K)ok(X.NAT.PULSE.includes(k),k);
  ok(/\.bpsw\{[^}]*width:20%[^}]*opacity:0/.test(c)&&/width:500%/.test(c));const m=(n,p)=>+c.match(new RegExp('@keyframes '+n+'.*?'+p+'\\{transform:translateX\\((-?\\d+)%'))[1];for(const p of['30%','100%'])eq(m('bpsw',p)*.2+m('bpsx',p),0,p)});
+t('a géptől különálló foltok (füstmaradék) eltűnnek, a gép marad; üres kiindulópontnál semmi nem változik',()=>{const M=boot().sb.BPM,p=new Uint8ClampedArray(6*4*4),A=(x,y)=>p[(y*6+x)*4+3];for(const[x,y]of[[1,2],[2,2],[2,3],[5,0],[0,0]])p[(y*6+x)*4+3]=200;eq(M.alone(p,6,4,4,1),false);eq(A(5,0),200);eq(M.alone(p,6,4,-1,9),false);eq(M.alone(p,6,4,1,2),true);eq([A(1,2),A(2,2),A(2,3),A(5,0),A(0,0)],[200,200,200,0,0])});
 t('bekötés: szkript, stílus, gyorsítótár',()=>{const h=rd('index.html'),s=rd('sw.js');for(const f of['data/bpmach.js','render/bpmach.js','ui/screens/blueprint.css'])ok(h.includes(f)&&s.includes("'"+f+"'"),f)});
 };

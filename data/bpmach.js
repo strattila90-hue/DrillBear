@@ -8,6 +8,7 @@ W.BPMDATA=F({
  LINE:F([150,214,255]), // a tervrajz vonalszíne
  INK:F([.05,.2]),    // élerősség (0..1): ennél kezd látszani a vonal, ennél teljes
  FILL:.1,            // a gép belsejének halvány derengése a röntgensávban
+ CORE:F([-7,1.6]),SOLID:3, // a géptest egy biztos pontja (a felvételen, m) és a legkisebb számító átlátszatlanság (0..255)
  INTRO_S:1.3,        // megnyitáskor ennyi idő alatt áll össze a rajzból a gép
  SWEEP_S:7           // a röntgensáv egy köre
 });
