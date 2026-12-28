@@ -9,11 +9,15 @@
 W.MODS=W.MODS||[];W.MODS.push('hazhud');
 const num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 const TX={rock:'Kőzetütés-kockázat',conv:'Falösszenyomódás',gas:'Gáz',hyd:'Hidraulika',leak:'Hidraulikaszivárgás'};
+// a küszöbök egyetlen helye: 0 = nincs, 1 = figyelmeztetés, 2 = kritikus
+const lvR=v=>v>=.75?2:v>=.5?1:0,lvC=v=>v>=75?2:v>30?1:0,lvG=v=>v>=700?2:v>=300?1:0;
 const HZH={TX,HZ:10,acc:0,last:'',writes:0,
  // veszélyszintek a megadott küszöbökkel: 0 = nincs, 1 = figyelmeztetés, 2 = kritikus, 3 = víz
  lamps(v){const rb=num(v.rockBurstRisk,0),cv=num(v.convergencePct,0),gp=num(v.gasPPM,0),wi=num(v.waterInflowLpm,0);
-  return[{k:'rock',lv:rb>=.75?2:rb>=.5?1:0,txt:Math.round(rb*100)+'%'},{k:'conv',lv:cv>=75?2:cv>30?1:0,txt:Math.round(cv)+'%'},
-   {k:'gas',lv:gp>=700?2:gp>=300?1:0,txt:Math.round(gp)+''},{k:'water',lv:wi>0?3:0,txt:Math.max(1,Math.round(wi))+''}]},
+  return[{k:'rock',lv:lvR(rb),txt:Math.round(rb*100)+'%'},{k:'conv',lv:lvC(cv),txt:Math.round(cv)+'%'},
+   {k:'gas',lv:lvG(gp),txt:Math.round(gp)+''},{k:'water',lv:wi>0?3:0,txt:Math.max(1,Math.round(wi))+''}]},
+ // a legsúlyosabb kőzetütés / falösszenyomódás / gáz szint (a víz nem számít) a lamps() küszöbeivel, de objektum nélkül: a kamera (js/cam.js) a képkocka-ciklusból kérdezi
+ haz(){if(!W.GM)return 0;const g=GM.ens();return Math.max(lvR(num(g.rb,0)),lvC(num(g.cv,0)),lvG(num(g.gp,0)))},
  hyd(ht,lk){ht=num(ht,35);lk=num(lk,0);return{lv:ht>95?2:ht>75?1:0,leak:ht>95||lk>.01,t:Math.round(ht),w:Math.round(Math.max(0,Math.min(1,(ht-35)/80))*100)}},
  vals(){try{const a=W.GM?GM.geoState():{},b=W.DRV?DRV.driveState():{};return Object.assign({},a,b)}catch(e){return{}}},
  sig(H,sh){return H.lv+(H.leak?'L':'')+H.t+'#'+(sh?1:0)},
