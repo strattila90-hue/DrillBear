@@ -1,12 +1,12 @@
 # TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
 
-Állapot: **1. lépés (specifikáció), 2. változat, jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+Állapot: **1. lépés (specifikáció), 3. változat (festett és 3D-ben készült képekkel), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
 
 ![Látványterv](terv_depo2.jpg)
 
 **Mozgó, kipróbálható minta:** [terv_depo2.html](terv_depo2.html) (egy fájl, böngészőben nyílik; csak minta, a mentést nem érinti).
 
-A látványterv a játék saját képeiből készült (gép, mozdony, kocsi, munkás). Az arányok és a felület tervezettek, a számok példák.
+A képek forrása: lásd a 2.3 pontot. Az arányok és a felület tervezettek, a számok példák.
 
 ## 1. Cél
 
@@ -39,6 +39,16 @@ Az olvadt acél folyadékként viselkedik:
 - **A gép pihen:** megérkezés után a rugóin lejjebb ereszkedik, lassan „lélegzik”: emelkedik-süllyed, a kéménye ütemre pöfög, oldalt gőzt sóhajt, a motorfény vele lüktet.
 - **A két kezelő** (Max és Lina, a meglévő `js/hatch.js` figuráival) kiszáll, a gép farához sétál, és nézi az ürítést; indulás előtt visszaszáll.
 - Füstölő gyárkémény, kivilágított csarnokok a háttérben.
+
+### 2.3 Képek: nem kódból rajzolt formák (tulajdonosi döntés)
+
+A háttér, az épületek és az eszközök kész képek; a kód csak mozgatja és egymásra rakja őket.
+
+- **A játék meglévő festett képei:** gép, mozdony, kocsi, garat, munkás (a targonca vezetője is), kéményes torony, trafó, kazán, kapcsolószekrény, hordó, láda, kövek, hegyek, felhők, fenyő.
+- **3D-ben készült képek** (`tools/depot2/`, Blender, a játék tégla-, lemez- és famintáival, valódi fényekkel, a festett képekhez igazított tónussal és sötét kontúrral): téglacsarnok a kohóval, gyártelep, siló, szalaghíd, emelőbölcső és hengerek, tartály, a gép üres rekesze, öntőüst, futómacska, targonca, vágány, udvar.
+- **Kódból csak az rajzolódik, ami folyamatosan változik:** az olvadt acél felszíne és sugara, láng, szikra, füst, fény, az üst kötelei, a műszerek mutatója, az égbolt színe a napszak szerint.
+- Ha a tulajdonos saját festményt ad valamelyik tárgyhoz, az a kép egy az egyben cserélhető.
+- A képek mérete a mintában együtt kb. 0,8 MB; a Depó első megnyitásakor töltődnek be.
 
 ## 3. Az ürítés mechanikája
 
@@ -108,13 +118,13 @@ Módosul: `js/depot.js` (a kifolyás szorzója, felület), `js/depotui.js`, `ind
 
 **Mentés:** egy új beállítás, `S.set.da` (Automata). A félbehagyott fázis nem kerül mentésbe: betöltéskor a tartály a gépben van, a még ki nem ürített rakománnyal.
 
-**Új rajz kell:** a mozdony nyolc nemzedékéből oldalnézetben csak az első van meg. A többi hetet meg kell rajzolni.
+**Új rajz kell:** a mozdony nyolc nemzedékéből oldalnézetben csak az első van meg. A többi hét képe ugyanezzel a 3D-eljárással készül. A munkások járásához mozdulatképek kellenek.
 
 ## 7. Teljesítmény
 
 A mozdulatlan részek egyszer sülnek vászonra, képkockánként csak képmásolás és előre foglalt részecskék vannak. A fő ciklus nem foglal memóriát. A Depó nem használ többé külön Pixi-jelenetet, így annak képei sem töltődnek be. Cél: 60 fps telefonon.
 
-A rajz Canvas2D, előre sütött fényfoltokkal. A minta fej nélküli böngészőben, videokártya nélkül 360×780-as kijelzőn, kétszeres felbontásban 60 fps-sel futott, a leghosszabb képkocka 17 ms volt. Telefonon még nincs mérve; ha ott kevés, a fény, a szikra és a füst kerül Pixibe.
+A rajz Canvas2D, előre sütött fényfoltokkal. A minta fej nélküli böngészőben, videokártya nélkül 360×780-as kijelzőn, kétszeres felbontásban 60 fps-sel futott, a leghosszabb képkocka 17 ms volt (38 s, teljes kör, a kész képekkel). Telefonon még nincs mérve; ha ott kevés, a fény, a szikra és a füst kerül Pixibe.
 
 ## 8. A régi Depó
 
