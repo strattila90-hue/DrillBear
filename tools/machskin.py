@@ -10,7 +10,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert
 import ws_parts as w
 OUT=ROOT+'/assets/skin';HX=w.H;LV=list(range(10))
 RAMP=[('#1c0d07','#7c3d1c','#d08a52'),('#17130f','#6b5f50','#b5a68c'),('#2a1604','#a87222','#ffe08a'),('#1c2126','#7f8b96','#f2f7fb'),('#06162e','#3a76b8','#c4e6ff'),
-('#07080b','#2b3038','#9aa4b4'),('#0f4a5c','#74cbdc','#ffffff'),('#030406','#1a2029','#66768c'),('#1c0838','#8a4ee0','#f2ccff'),('#0b090d','#4b4049','#b9a49b')]
+('#07080b','#2b3038','#9aa4b4'),('#0f4a5c','#74cbdc','#ffffff'),('#030406','#1a2029','#66768c'),('#1c0838','#8a4ee0','#f2ccff'),('#0a080b','#3a3033','#8f7a6c')]
 def pats(h,wd,k,seed,vein=True):
     """mintatérképek; k: képpont / (1/64 m) – a minták a gépen mindenhol azonos méretűek"""
     H,W=max(8,int(h/k)),max(8,int(wd/k));up=lambda a,m=1:np.asarray(Image.fromarray(np.float32(a)).resize((wd,h),m),float);n=max(2,round(W/130));P={}
@@ -38,7 +38,7 @@ def mat(l,rgb,t,P,s,ink,vein=None):
     if l==2:o=o*(1+.16*np.clip(t-.6,0,1)[...,None])*(.94+.12*P['F'][...,None])
     if l==3:o=o*(.86+.28*P['br'][...,None]*s+.14*(1-s))
     if l==4:o=o*.78+.22*(HX('#8f6dff')*N[...,None]+HX('#37d0ff')*(1-N[...,None]))*(.3+T)
-    if l==5:ln=np.clip(1-P['cl']/3,0,1)[...,None]*s;o=o*(.8+.3*P['cf'][...,None])*(1-ln*.3)+HX('#ff9a3c')*ln*.5*(.35+T)
+    if l==5:ln=np.clip(1-P['cl']/3,0,1)[...,None]*s;o=o*(.8+.3*P['cf'][...,None])*(1-ln*.3)+HX('#ff9a3c')*ln*.95*(.45+T)
     if l==6:ln=np.clip(1-P['cl']/2.6,0,1)[...,None]*s;o=np.clip(o*P['cf'][...,None],0,1);o=o*(1-ln*.75)+ln*.85
     if l==7:o=o*(.72+.75*P['wv'][...,None]*s);ln=np.clip(1-P['vn']/3.6,0,1);g=HX('#25e0ff')*(ln+.55*np.clip(1-P['vn']/12,0,1)**2)[...,None]
     if l==8:
@@ -59,7 +59,7 @@ def flat(l):   # test és burkolat
     # burkolat (js/bitgfx.js BG.shell): −12,55…−5,35 × −2…1,28 m, a záródás vonala −0,15 m; hengeres árnyalás lemezenként
     k=96;W,h=round(7.2*k),round(3.28*k);y=(np.arange(h)+.5)/k-2;c=np.where(y<-.15,.97-.80*((y+2)/1.85)**.85,.74-.66*np.clip((y+.15)/1.43,0,1)**.9);c=c+.12*np.exp(-((y+1.72)/.09)**2)
     t=np.clip(np.repeat(c[:,None],W,1),0,1);im=Image.new('L',(W*2,h*2));D=ImageDraw.Draw(im);D.rounded_rectangle([0,0,W*2-1,h*2-1],int(.34*k*2),fill=255);al=np.asarray(im.resize((W,h),1),float)/255
-    g=np.repeat(t[...,None],3,2);save(np.dstack([mat(l,g,t,pats(h,W,k/64,12),np.full((h,W,1),1.),np.ones((h,W))),al]),f's{l+1}',80)
+    g=np.repeat(t[...,None],3,2);save(np.dstack([mat(l,g,t,pats(h,W,k/64,31 if l<2 else 12),np.full((h,W,1),1.),np.ones((h,W))),al]),f's{l+1}',80)
 # --- fej: a head3d.py alakja, fénye; a mintákat a felszín (x, s) pontján olvassa
 G={}
 def head():
