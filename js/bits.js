@@ -27,8 +27,6 @@ const BIT={
  install(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.hs[i]=[S.hf,S.hw];S.u.f=b[0];S.hf=b[0];S.hw=b[1];msg('{i:nut} Fúrófej cserélve: '+HD[S.u.f][0]+' ('+nf(S.hw,0)+'% kopás).');if(W.clank)clank(.6);view()},
  rc(){return repairPrice(S.hf,S.hw)},   // a felszerelt fej javításának ára (gyorsszerviz)
  repair(i){if(!BIT.ok())return;const b=i<0?[S.hf,S.hw]:S.hs[i];if(!b||b[1]<=0)return;const c=repairPrice(b[0],b[1]);if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;if(i<0)S.hw=0;else b[1]=0;if(W.hiss)hiss(.2);view()},
- // a felszerelt teljesen elkopott fej ára (a kötbér ennyi pénzt meghagy, js/contract.js)
- full(){return repairPrice(S.hf,100)},
  // v7.59: elkopott fejjel nem lehet fúrni, tehát pénzt sem keresni – a bázison a műhely ingyen megélezi, ha a pénz, az eladatlan készlet és a tartalék fejek együtt sem fedezik a javítást
  rescue(){if(!(S.hw>=100)||S.st!=='idle'||!(S.depth<=.01)||!base())return false;const c=repairPrice(S.hf,S.hw);if(S.cash>=c)return false;
   if(S.hs.some(b=>b[1]<RESC_W))return false;for(const n in S.cg)if(S.cg[n]>1)return false;for(const n in S.fin)if(S.fin[n]>0)return false;if(W.DEP&&(DEP.job||DEP.worth()+S.cash>=c))return false;

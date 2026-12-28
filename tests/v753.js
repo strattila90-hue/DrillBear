@@ -10,8 +10,8 @@ t('PACEP: kezdő fej 1 m/s, legjobb 65 m/s, közte egyenletes arány; keményebb
  near(P.bit(0,10),1,1e-9);near(P.bit(9,10),65,1e-9);const q=P.bit(1,10);for(let f=1;f<10;f++)near(P.bit(f,10)/P.bit(f-1,10),q,1e-9);ok(q>1.5&&q<1.7);
  eq(P.rock(0),1);ok(P.rock(1)<P.rock(.5)&&P.rock(1)>.3);eq(P.power(0,5),0);eq(P.power(5,0),1);near(P.power(5,5),1,1e-12);ok(P.power(1e-9,5)>=.4);ok(P.power(1e9,1)<=1.2);
  for(const a of[[0,10,0,0,0,0],[NaN,10,NaN,NaN,NaN,NaN],[1e9,10,1e9,1e9,1e-9,1e9],[-5,1,-1,-1,-1,-1]]){const v=P.speed(...a);ok(Number.isFinite(v)&&v>=0&&v<200,'v='+v)}});
-t('a játékban mérve: kezdő fej ~1 m/s, legjobb ~65 m/s, minden szint gyorsabb az előzőnél',()=>{const v=[];for(let l=0;l<10;l++)v.push(run(l).v);
- ok(v[0]>.7&&v[0]<1.1,'kezdő: '+v[0]);ok(v[9]>60&&v[9]<68,'legjobb: '+v[9]);for(let l=1;l<10;l++)ok(v[l]>v[l-1]*1.3,l+'. szint: '+v[l-1]+' -> '+v[l])});
+t('a játékban mérve: kezdő fej ~1 m/s, legjobb a 40 m/s-os felső határ alatt (v7.97), minden szint gyorsabb az előzőnél',()=>{const v=[];for(let l=0;l<10;l++)v.push(run(l).v);
+ ok(v[0]>.7&&v[0]<1.1,'kezdő: '+v[0]);ok(v[9]>36&&v[9]<40,'legjobb: '+v[9]);for(let l=1;l<10;l++)ok(v[l]>v[l-1]*(l<8?1.3:1.08),l+'. szint: '+v[l-1]+' -> '+v[l])});
 t('normál játékban az S.set.sc (régi mentés) hatástalan; Sandboxban gyorsít',()=>{const a=run(3,{sc:1}).v,b=run(3,{sc:3600}).v;near(a,b,.05);
  const c=run(3,{sc:60,sbx:1}).v,d=run(3,{sc:600,sbx:1}).v;ok(d>c*7&&d<c*12,'sandbox ×10: '+c+' -> '+d);const g=G(),S=g.T.S;S.sbx=1;S.set.sc=1;eq(g.sb.PACE.scale(),60);S.set.sc=NaN;eq(g.sb.PACE.scale(),60)});
 t('az üzemanyag időre fogy: a kezdő gép egy tankkal messzebb jut, mint a fizikai sebességgel; a gyors gép méterenként sem fogyaszt többet',()=>{

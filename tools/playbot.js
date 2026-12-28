@@ -1,4 +1,4 @@
-// tools/playbot.js – végigjátszó program: a valódi játékmotorral (tests/harness.js) magától játszik, fejleszt és árul; ebből jön a határidő (data/contract.js DEADLINE_D).
+// tools/playbot.js – végigjátszó program: a valódi játékmotorral (tests/harness.js) magától játszik, fejleszt és árul; ebből jön a tempó hangolása (data/pace.js).
 // Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]
 const {boot}=require('../tests/harness.js');
 const seed=+process.argv[2]||7,LIM=+process.argv[3]||60,VERB=process.argv[4]==='v';
@@ -34,7 +34,7 @@ function dive(){need='';const s=S(),L=sb.LIFT;g.engineOn();let used=0;
   let r='';if(s.st==='idle')r=T.cargoKg()>T.cap()*.97?'raktér':'megállt';else if(!lim(s.depth+Math.max(30,s.depth*.004))){r='hő/nyomás';need='h'}
   if((tm+=.1)>=60){if(s.depth-d0<3&&!r){r='kemény kő';need='f'}d0=s.depth;tm=0}
   if(r){if(r==='raktér')need='c';if(r==='megállt'&&idle===0){(s._st=s._st||{});sb.go('D');tk('drill',5);if(s.st==='D')continue}
-   why[r]=(why[r]||0)+1;sb.go('idle');tk('home',3);if(L.k())sb.go('U');else sb.go('H');let k=0;while((s.depth>.01||s.st!=='idle'||sb.WIN.on()||L.seq)&&k++<3000)L.seq?(g.frames(1,50),t+=.05,act.home+=.05):tk("home");if(s.depth>.01){out('??? nem jött haza '+s.depth+' '+s.st+' '+g.toasts.slice(-2));s.depth=0;s.x=0;s.tr=[]}
+   why[r]=(why[r]||0)+1;sb.go('idle');tk('home',3);sb.go('H');let k=0;while((s.depth>.01||s.st!=='idle'||sb.WIN.on()||L.seq)&&k++<3000)L.seq?(g.frames(1,50),t+=.05,act.home+=.05):tk("home");if(s.depth>.01){out('??? nem jött haza '+s.depth+' '+s.st+' '+g.toasts.slice(-2));s.depth=0;s.x=0;s.tr=[]}
    if(Math.abs(s.x)>8){sb.go('H');k=0;while(s.st!=='idle'&&k++<2000)tk('home')}if(Math.abs(s.x)>12){s.x=0;s.tr=[]}break}}
 }
 if(process.argv[5]){const s=S(),M=+process.argv[5],U=process.argv[6].split('').map(Number);['d','h','t','c','f'].forEach((k,i)=>s.u[k]=U[i]);s.hf=U[4];s.hw=0;for(const k in s.bd)s.bd[k]=sb.DEP.gain?Math.min(U[3],5):4;s.cash=1e9;s.fuel=T.tank()*.1;s.max=M;s.lf={n:Math.floor(M/2000)-1,s:0,k:0};s.tn=[[0,0,0,M]];s.x=0;while(MS[mi]<=M)mi++;t=(+process.argv[7])*3600}

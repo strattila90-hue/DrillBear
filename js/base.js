@@ -8,7 +8,7 @@ W.HK=W.HK||{};
 W.on=(e,f)=>{/* v7.05: a regisztráló modul neve a Diagnosztika profiljához (js/fprof.js) */if(typeof f==='function'&&f._m===undefined){try{const m=W.MODS;f._m=m&&m.length?m[m.length-1]:''}catch(x){}}(W.HK[e]=W.HK[e]||[]).push(f)};
 W.off=(e,f)=>{const h=W.HK[e];if(h){const i=h.indexOf(f);if(i>=0)h.splice(i,1)}};
 // ---------- mentés ----------
-const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=8;/* v7.14: 7 -> 8 – a visszaút-verem egyszeri tömörítése (MIG[7]); az adatszerkezet nem változik */
+const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=9;/* v7.97: 8 -> 9 – a mély ásványok tömörebbek: a készlet tömege átváltva, az értéke marad (MIG[8]). */ /* v7.14: 7 -> 8 – a visszaút-verem egyszeri tömörítése (MIG[7]); az adatszerkezet nem változik */
 const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{W.localStorage.removeItem(k)}catch(e){}}};
 const isObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const clone=v=>v==null||typeof v!=='object'?v:JSON.parse(JSON.stringify(v));
@@ -25,6 +25,8 @@ MIG[3]=o=>{if(o.set&&typeof o.set==='object'&&o.set.abk==null)o.set.abk=1};
 function addMig(from,fn){const prev=MIG[from];MIG[from]=prev?o=>{prev(o);fn(o)}:fn}
 /* v7.14 (7 -> 8): a régi, tömörítetlen visszaút-verem EGYSZER tömörül (ismételt tömörítés vándorolhatna – ezért nem minden betöltéskor) */
 MIG[7]=o=>{if(Array.isArray(o.tr)&&W.TPACK)try{TPACK.all(o.tr)}catch(e){}};
+/* v7.97 (8 -> 9): core/game/oremass.js */
+MIG[8]=o=>{if(W.OREM)OREM.fix(o)};
 function migrate(o,from){for(let v=from;v<VER;v++)if(MIG[v])MIG[v](o)}
 const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,len:0,
  load(init,san){let raw=ls.get(KEY),obj=null,src='new';

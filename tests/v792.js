@@ -6,9 +6,9 @@ module.exports=({group,t,eq,near,ok,boot})=>{
 group('v7.92) depó laptopon');
 t('v7.92 fekvő kijelzőn rácsos elrendezés: a jelenet felül teljes szélességben, a vásznat nem nagyítja a --uis, a gombsor igen',()=>{
  const c=rd('ui/screens/depot.css'),i=c.indexOf('@media (min-width:900px) and (min-aspect-ratio:4/3)');ok(i>0,'a fekvő szabály megvan');const m=c.slice(i);
- ok(/grid-template-areas:"sc sc sc" "tk up dl" "tk up bar"/.test(m),'a jelenet a teljes első sor');
+ ok(/grid-template-areas:"sc sc sc" "tk up bar"/.test(m),'a jelenet a teljes első sor');
  ok(/html\.dsk #v\.dp1>\.dpW,#v\.dp1>\.dpW\{zoom:1;max-width:none/.test(m),'a jelenet nincs nagyítva és nincs 1100 px-es korlát');
- ok(/html\.dsk \.dpW>\.dtx,html\.dsk \.dpW>\.upS,html\.dsk \.dpW>\.dpDl,html\.dsk \.dpW>\.dpBar\{zoom:var\(--uis,1\)\}/.test(m),'a gombsor nagyítva');
+ ok(/html\.dsk \.dpW>\.dtx,html\.dsk \.dpW>\.upS,html\.dsk \.dpW>\.dpBar\{zoom:var\(--uis,1\)\}/.test(m),'a gombsor nagyítva');
  // a régi oszlopos (telefonos) szabály változatlan
  ok(/\.dpW\{flex:1;min-height:0;display:flex;flex-direction:column/.test(c.slice(0,i)))});
 t('v7.92 a telek illesztése: alacsony vásznon ZOOM_WIDE, magason ZOOM_WIDE_BIG, köztük egyenletes; hibás magasságnál a régi érték',()=>{

@@ -23,7 +23,7 @@ Lefúrsz, felhozod, amit találtál, vonatra rakod, eladod, és a pénzből jobb
 - **LIFT és olaj.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
 - **Kisfilm.** Másfél perc, szöveg nélkül. Egy kéz megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
 
-375 valódi napod van a magig. Utána napi kötbér megy le a bevételedből.
+Nincs határidő, a saját tempódban áshatsz.
 
 ## Mi a különbség a próba és a teljes játék között?
 
