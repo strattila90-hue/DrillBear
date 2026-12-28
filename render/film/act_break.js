@@ -47,27 +47,20 @@ A.burst=(t,d)=>{const u=t-N.OUT,v=t-N.LAND,sh=G.calm?0:4+6*F.ss(t,0,.55)*(u<0?1:
  if(v>0){for(let k=0;k<34;k++){const p=(v-.12*h(k))/(.8+.7*h(k+1)),s=k&1?1:-1;G.puff(1,Q[0]+(.5-Q[3])*LG*M.K+s*(150+260*p*(.5+h(k+3))),N.EDGE-6-70*p*h(k+5),22+38*h(k+4),p,.65)}
   const r=F.win(t,N.LAND+.5,N.LAND+.8,N.STOP-.3,N.STOP);if(r>0)for(let k=0;k<14;k++){const p=(t*1.5+k/14)%1;G.puff(1,Q[0]+(h(k)-.35)*620-60*p,N.EDGE-3-26*p,9+13*h(k+2),p,.5*r)}steam(t,F.ss(v,.2,1))}
  front(t,F.ss(t,2.4,3),0);confetti(t-2.4);G.fill('#fff1cf',G.calm?.1*F.hit(u,0,.3):.5*F.hit(u,0,.12))};
-// ---- kiszállás ----
-const RG=16,GP=RG/N.MS,hang=d=>-86+Math.sqrt(2116-d*d);
-const ladder=e=>{if(e<=0)return;const x=G.x,X=M.LAD,a=M.SILL-6,b=F.lerp(a+20,N.EDGE+8,e);for(let k=0;k<2;k++){x.fillStyle=k?'#a06a3a':'#0d0705';const o=k?0:1.6,w=k?2.6:5.8;for(let y=N.EDGE+2;y>a;y-=RG)if(y-(N.EDGE-b)<=b&&y-(1-e)*180>a)x.fillRect(X-13,y-(1-e)*180-o,26,k?2.4:5.6);x.fillRect(X-15-o-(k?0:0),a-8,w,b-a+8);x.fillRect(X+12.4-o,a-8,w,b-a+8)}x.fillStyle='#ffc890';G.al(.6);x.fillRect(X-15,a-8,.9,b-a+8);x.fillRect(X+12.4,a-8,.9,b-a+8);x.globalAlpha=1};
-// az ajtónyílás kivágása a rét rendszerében
-const door=()=>{const x=G.x,D0=M.DOOR;x.beginPath();x.ellipse(Q[0]+(D0[0]-Q[3]*LG)*M.K,N.EDGE+(D0[1]-HG)*M.K,D0[2]*M.K,D0[3]*M.K,0,0,7)};
-const face=(n,mi,X,V,s,sq,dk)=>{const a=N.AT[n],x=G.x,i=G.I[a[0]];if(!i)return;x.save();x.translate(X,V);x.scale((mi?-s:s)*sq,s);x.drawImage(i,a[1],a[2],a[3],a[4],-a[3]/2,-a[4],a[3],a[4]);x.restore()};
-const foot=(X,V)=>{const x=G.x;x.fillStyle='#050302';G.al(.5);x.beginPath();x.ellipse(X,V,17,4,0,0,7);x.fill();x.globalAlpha=1};
-// kezelő: elölről (f), háttal a létrán (BK); Lina a megérkezése után magasra tartja a kristályt
-const FS=.5,crew=(t,c)=>{const X=M.LAD,s0=M.SILL,mi=0,S=N.MS,BK=c[1];if(t<c[2])return;
- if(t<c[3]){/* kilép az ajtóba, körülnéz, megfordul */const e=F.ss(t,c[2],c[2]+.2),q=F.seg(t,c[3]-.16,c[3]),x=G.x;x.save();door();x.clip();G.al(e);if(q<.5)face(c[0],mi,X,s0+1,FS*.52*(.86+.14*e),1-q,0);else G.back(BK,S*.95,X,s0+1,0,q,0,0,0,0,-20,hang(-5),23,hang(5));x.restore();x.globalAlpha=1;return}
- if(t<c[4]){/* létrán le, fokonként */const n0=(N.EDGE-s0)/RG,st=F.seg(t,c[3],c[4])*n0,n=Math.floor(st),f=st-n,od=n&1,r=od?1-F.sm(f):F.sm(f),V=s0+(n+F.sm(f))*RG;G.back(BK,S,X,V,(od?-1:1)*.035*Math.sin(f*3.14),1,0,r,1-r,1,-20,-GP*(4.4+r),23,-GP*(4.4+1-r));return}
- // lelép, megfordul, a helyére kocog, aztán ököllel int a tömegnek
- const q=F.seg(t,c[4],c[7]),w=F.sm(q),U=F.lerp(X,c[5],w),V=F.lerp(N.EDGE,c[6],w)-4*Math.abs(Math.sin(q*9.4))*(q<1?1:0)-(q>=1?5*Math.abs(Math.sin((t-c[7])*6+mi)):0),tw=F.seg(q,0,.22);foot(U,F.lerp(N.EDGE,c[6],w));if(tw<.5)G.back(BK,S,U,V,0,1-tw,0,0,0,0,-20,hang(-5),23,hang(5));else{const g=c[8]?F.ss(t,c[7],c[7]+.35):0;if(g>0){const x=G.x,s=.2*g;x.save();x.translate(U+34*FS*.6,V-240*FS*.6);x.scale(s,s);x.translate(-46,-196);G.sp('cr',0,0);x.restore()}face(c[0],mi,U,V,FS*.6,tw,0);if(g>0){const p=.8+.2*Math.sin(t*5);G.glow(3,U+10,V-92,46*g,54*g,.55*p);G.glow(1,U+10,V-92,90*g,90*g,.22*p)}}if(q<1&&q>.2)for(let k=0;k<3;k++)G.puff(1,U-8-8*k,N.EDGE+8,5+3*k,F.seg(q,.2+.2*k,.6+.2*k),.4)};
-A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min(7,Math.floor((op<.45?op/.45*4:4+(op-.45)/.55*4))),li=F.ss(op,.5,1),b=M.DOOR,le=F.seg(t,N.LADT[0],N.LADT[1]),fa=F.ss(t,2.9,3.6);rest();G.view(C.cheer,t,G.calm?0:2.4*F.hit(t,N.LADT[1],.15),0);field(t,1);x.save();x.translate(0,250*F.ss(G.w/G.h,.72,1.45));fire(t);x.restore();
+// ---- kiszállás: az ajtó alól emelőlap tolódik ki, Max és Lina azon ereszkedik le; a méretük a játékbeli kezelőké (N.CREW) ----
+const L=N.LIFT,lift=(V,e)=>{const x=G.x,a=M.LAD-L.W*e,b=M.LAD+L.W*e,g=N.EDGE;if(e<=0)return;for(let k=0;k<2;k++){const X=k?b-14:a+10;x.fillStyle='#0d0705';x.fillRect(X-3,M.SILL-14,10,g-M.SILL+18);x.fillStyle='#7d4a2c';x.fillRect(X-1,M.SILL-12,6,g-M.SILL+14);x.fillStyle='#d08a54';x.fillRect(X-1,M.SILL-12,1.6,g-M.SILL+14)}
+ x.fillStyle='#0d0705';x.fillRect(a-3,V-2,b-a+6,12);x.fillStyle='#4b4a4a';x.fillRect(a-1,V,b-a+2,8);x.save();x.beginPath();x.rect(a-1,V+2,b-a+2,6);x.clip();x.fillStyle='#e0a52c';for(let X=a-10;X<b+10;X+=12){x.beginPath();x.moveTo(X,V+8);x.lineTo(X+6,V+8);x.lineTo(X+12,V+2);x.lineTo(X+6,V+2);x.fill()}x.restore();
+ for(let q=0;q<2;q++){x.lineWidth=q?2:4.4;x.strokeStyle=q?'#c98a4c':'#0d0705';x.beginPath();for(let k=0;k<3;k++){const X=k===0?a+2:k===1?(a+b)/2:b-2;x.moveTo(X,V);x.lineTo(X,V-L.RAIL)}x.moveTo(a+1,V-L.RAIL);x.lineTo(b-1,V-L.RAIL);x.moveTo(a+2,V-L.RAIL*.52);x.lineTo(b-2,V-L.RAIL*.52);x.stroke()}};
+// a két kezelő a lapon: Max elöl, Lina két kézzel a pikkellyel
+const crew=(t,V)=>{const x=G.x,a=F.ss(t,L.IN[0],L.IN[1]),c=N.CREW[0],d=N.CREW[1],i=G.I.fd,f=N.AT.f1;if(a<=0||!i)return;const hop=G.calm?0:-5*Math.abs(Math.sin((t-L.T[1])*5))*F.ss(t,L.T[1]+.3,L.T[1]+.6),k=c[2]*N.PPM/c[3],q=d[2]*N.PPM/d[3];G.al(a);x.imageSmoothingEnabled=true;x.drawImage(i,f[1],f[2],f[3],f[4],M.LAD+c[1]-77*k,V+hop-275*k,f[3]*k,f[4]*k);x.save();x.translate(M.LAD+d[1],V);x.scale(q,q);G.sp('ln',0,0);x.restore();x.globalAlpha=1;const p=.8+.2*Math.sin(t*4);G.glow(3,M.LAD+d[1],V-34,44,50,.55*a*p)};
+A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min(7,Math.floor((op<.45?op/.45*4:4+(op-.45)/.55*4))),li=F.ss(op,.5,1),b=M.DOOR,le=F.out3(F.seg(t,L.OUT[0],L.OUT[1])),lv=F.lerp(M.SILL,N.EDGE-2,F.sm(F.seg(t,L.T[0],L.T[1]))),fa=F.ss(t,2.9,3.6);rest();G.view(C.cheer,t,G.calm?0:1.6*F.hit(t,L.T[1],.15),0);field(t,1);x.save();x.translate(0,250*F.ss(G.w/G.h,.72,1.45));fire(t);x.restore();
  E.cracks(700,0);E.pit(.2);shadow(1);E.slabs(99,0);E.stones(99,0);put(t,dr,.22);
  // a nyíló résen meleg fény ömlik ki
  if(li>0){G.glow(1,b[0]+8,b[1]-10,150,150,.42*li);G.glow(0,b[0]+6,b[1]-30,60,60,.4*li)}x.restore();
  if(li>0){G.glow(1,M.LAD,M.SILL+40,150,170,.2*li);G.glow(1,M.LAD+20,N.EDGE+12,190,34,.34*li)}
  // nyomáskiegyenlítés: gőz sziszeg ki a tömítés mentén
  for(let k=0;k<18;k++){const p=(t-.42-.35*h(k))/(.6+.5*h(k+1)),an=h(k+2)*PI2;G.puff(0,M.LAD+Math.cos(an)*(28+44*p),M.SILL-40+Math.sin(an)*(40+22*p)-16*p,8+14*h(k+3),p,.5)}
- ladder(F.out3(le));if(le>=1)for(let k=0;k<5;k++)G.puff(1,M.LAD+(k-2)*12,N.EDGE+6,8,F.seg(t,N.LADT[1],N.LADT[1]+.5),.5);
- crew(t,N.CREW[1]);crew(t,N.CREW[0]);E.slabs(99,1);E.stones(99,1);
+ lift(lv,le);crew(t,lv);if(t>L.T[1])for(let k=0;k<6;k++)G.puff(1,M.LAD+(k-2.5)*20,N.EDGE+6,8,F.seg(t,L.T[1],L.T[1]+.6),.5);
+ E.slabs(99,1);E.stones(99,1);
  steam(t,1);x.save();x.translate(0,150*(1-fa));front(t,1,0);x.restore();confetti(t+2.4);G.fill('#000',F.ss(t,5.7,5.98))};
 })(window);

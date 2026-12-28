@@ -87,9 +87,9 @@ const build=()=>{const{E,m,s,ch,mel,rp,h}=pen();
  return done(E)};
 // ---- zárófilm (FILM.FIN): fény, álom, az utolsó pont, két dobbanás ----
 const coda=()=>{const{E,m,s,ch,mel,rp,h}=pen();
- // 1 a belső mag: ragyogó dúr, a gép elhallgat, súlytalanság
+ // 1 a belső mag előtt: ragyogó, de nehéz akkordok; a kőzet rászorul a gépre, nyög és reped
  m(0,'cym',1.2,0,.5);s(0,'whs',2600,1.6,.6);[[38,50,57,62,66],[43,50,55,59,67],[35,47,54,59,66],[45,52,57,61,64]].forEach((N,i)=>{ch(i*1.2,'str',N,1.16,.5,.3);ch(i*1.2,'chr',N.slice(2),1.12,.62);m(i*1.2,'hrp',N[0],0,.6)});rp(0,.15,[62,66,69,74,78,81,86,90,67,71,74,79,83,86,91,95,66,71,74,78,83,86,90,95],'hrp',.6,.4);mel(.6,'flt',74,[[0,0,1],[1,7,2],[3,5,.5],[3.5,4,.5],[4,2,2.4]],.75);rp(3.6,.15,[64,69,73,76,81,85,88,93],'hrp',.4);
- s(.4,'drl',34,1.5,.4,18);s(2.2,'stm',1500,.8,.3);s(1.3,'tkl',5,1.2,.18);for(const[t,n]of[[1.2,98],[2.1,102],[2.7,105],[3.45,103]])m(t,'box',n,0,.34);s(3.3,'sub',48,1.6,.6);m(3.6,'ris',45,1.18,.34);
+ m(0,'str',26,4.5,.6,.4);m(0,'brm',31,2.2,.35);m(2.4,'brm',33,2.2,.4);s(0,'rum',70,4.7,.8);s(.1,'drl',36,4.4,.6,20);s(1.4,'sub',44,3.2,.8);[.8,1.28,1.76,2.24,2.72,3.3,3.9].forEach((t,i)=>s(t,'crk',10+2*i,.5,.45+.06*i));s(1.1,'mon',46,1.6,.5);s(2.9,'mon',42,1.7,.7);s(1.5,'tkl',9,1.2,.45);s(3,'tkl',14,1.5,.6);s(3.3,'sub',38,1.4,.9);m(3.5,'ris',45,1.28,.5);
  // 2 a szem: rácsodálkozás, aztán elalszik
  m(4.8,'cym',1.1,0,.35);m(4.8,'brm',31,1.6,.34);ch(4.8,'str',[43,50,58,62,67],2.3,.5,.25);ch(4.8,'chr',[58,62,67],2.2,.45);s(5.4,'hrt',0,0,.9);s(6.6,'hrt',0,0,.85);s(6.42,'whs',600,.26,.4);mel(5.4,'box',74,[[0,0,1],[1,7,1],[2,5,.5],[2.5,3,1]],.8);s(6.9,'mon',64,1.7,.55);
  ch(7.2,'str',[39,51,55,58,63],1.15,.42,.3);ch(8.4,'str',[38,50,57,62],1.6,.36,.4);m(8.4,'chr',54,1.5,.34);s(7.8,'wnd',260,1.8,.8);s(7.9,'hrt',0,0,.7);s(9.2,'hrt',0,0,.5);mel(7.5,'flt',74,[[0,3,1],[1,2,.5],[1.5,0,2]],.5);m(9.3,'box',86,0,.4);
@@ -105,23 +105,28 @@ const coda=()=>{const{E,m,s,ch,mel,rp,h}=pen();
  s(21,'rum',160,1.6,1);m(21,'ris',50,.58,1);s(21,'crk',18,.6,1);m(21.6,'cym',0,0,1);m(21.6,'tko',0,0,1);s(21.6,'thd',0,1.8,1);s(21.6,'sub',64,1.8,1);s(21.65,'tkl',24,1.6,1);s(21.7,'stm',900,2.4,1);s(21.6,'drl',62,2.6,.6,30);s(22.8,'thd',0,1,.8);m(22.8,'tko',0,0,1);s(22.85,'tkl',14,1,.8);s(23.4,'anv',.42,0,.4);
  const anthem=(t0,R,v)=>{R.forEach((N,i)=>{const t=t0+i*1.2;ch(t,'str',N,1.16,v,.06);ch(t,'chr',N.slice(2),1.12,v*.8);ch(t,'brs',N.slice(0,3),1,v*.65,.08);m(t,'tmp',N[0],0,.9);m(t+.6,'tmp',N[0],0,.6);rp(t,.15,[N[2],N[3],N[4],N[3]+12,N[4]+12,N[3]+12,N[4],N[3]],'hrp',.5)})},R1=[[38,50,57,62,66],[43,50,55,59,67],[45,52,57,61,64]];
  anthem(21.6,[R1[0],R1[1],R1[2]],.62);mel(21.6,'brs',62,MA.slice(0,7),.95);s(24,'stm',1500,1.4,.5);
- // 7 kiszállás: kerék, gőz, létra, lépések; aztán tűzijáték, taps
- for(let i=0;i<4;i++)s(25.9+i*.11,'clk',700+60*i,0,.5);s(26.25,'stm',1700,.8,.8);s(26.3,'whs',500,.5,.4);s(27.1,'anv',.5,0,.5);s(27.1,'tkl',5,.25,.5);for(const q of D.FIN.CREW)for(let i=0;i<7;i++)s(25.8+q[3]+(q[4]-q[3])*i/7,'tkl',2,.07,.42);
+ // 7 kiszállás: kerék, gőz, az emelőlap motorja, koppanás; aztán tűzijáték, taps
+ for(let i=0;i<4;i++)s(25.9+i*.11,'clk',700+60*i,0,.5);s(26.25,'stm',1700,.8,.8);s(26.3,'whs',500,.5,.4);{const q=D.FIN.LIFT,a=25.8+q.T[0],b=25.8+q.T[1];s(25.8+q.OUT[0],'whs',700,.35,.4);s(25.8+q.OUT[1],'clk',500,0,.8);s(a,'drl',50,b-a,.32,12);s(a,'clk',800,0,.6);s(b,'anv',.5,0,.45);s(b,'tkl',5,.3,.5);s(b,'stm',1500,.6,.45)}
  anthem(25.2,[R1[0],[47,54,59,62,66],[43,50,55,59,67]],.6);mel(25.2,'brs',62,MA.slice(5).map(a=>[a[0]-5,a[1],a[2]]),.9);mel(26.4,'str',74,MA.slice(0,5),.6);anthem(28.8,[R1[2],R1[0]],.66);mel(28.8,'brs',62,MA.slice(0,5),.85);for(const[t]of D.FIN.FIRE){s(25.8+t-.35,'whs',2400,.35,.3);s(25.8+t,'thd',0,.8,.42);s(25.8+t+.1,'tkl',10,.9,.3)}
  const clap=(a,b,v)=>{for(let t=a,i=0;t<b;t+=.05+.09*h(i++))s(t,'tkl',3,.12,v*(.4+.6*h(i+7)))};clap(26.2,31.6,.3);s(31.35,'whs',1200,.45,.4);
  const n8=E.length;
- // 8 díjátadó (ettől kezdve minden 2,4 mp-cel később szól, lásd alább): négy reflektor, négy ütés, aztán teljes fény; közelről az oklevél
+ // 8 díjátadó (ez a rész 2,4 mp-cel később szól, lásd alább): három reflektor, három ütés, aztán teljes fény; közelről az oklevél
  m(29.4,'trm',50,2.9,.35);m(29.4,'str',38,2.9,.4,.3);D.FIN.SPOT.forEach((q,i)=>{const t=29.4+q[0];s(t,'clk',900,0,.9);m(t,'tko',0,0,.75);ch(t,'brs',[[50,57],[54,62],[57,66],[62,69]][i],.42,.6)});m(31.6,'ris',50,.78,.8);
  m(32.4,'cym',0,0,1);anthem(32.4,[R1[1],R1[2],[38,50,57,62,66].slice()].slice(0,2),.6);mel(32.4,'brs',67,[[0,0,1],[1,4,1],[2,2,.5],[2.5,0,.5]],.9);clap(32.4,33.6,.34);m(33.6,'chr',69,1.7,.5);rp(33.6,.12,[74,78,81,86,90,93,98],'hrp',.55,.35);m(33.9,'box',98,0,.6);m(34.2,'box',102,0,.55);m(34.5,'box',105,0,.5);ch(34.8,'str',[50,57,62,66],.58,.4,.05);s(35.05,'pag',0,.4,.5);
  const n0=E.length;
- // 9 az utolsó pont, és a motívum (a 9–10. rész 27,6 mp-cel később szól, lásd alább)
- // az utolsó pont, és a motívum teljes fényében
- s(10.25,'pag',0,.4,.6);m(10.2,'str',69,1.1,.3,.4);m(10.2,'str',74,1.1,.24,.5);s(10.76,'scr',9,.1,1.4);m(10.82,'sig',98,0,1);m(10.82,'box',98,0,.7);s(10.82,'sub',60,1,.5);m(10.9,'ris',45,.5,.6);for(let i=0;i<5;i++)m(10.95+i*.09,'tmp',45,0,.2+.1*i);
- m(11.4,'cym',0,0,.9);m(11.4,'tko',0,0,.9);[[38,50,57,62,66],[43,50,55,59,67],[45,52,57,61,64]].forEach((N,i)=>{const t=11.4+i*1.2;ch(t,'str',N,1.16,.66,.06);ch(t,'chr',N.slice(2),1.12,.5);ch(t,'brs',N.slice(0,3),1,.42,.08);m(t,'tmp',N[0],0,.95);m(t+.6,'tmp',N[0],0,.6);rp(t,.15,[N[2],N[3],N[4],N[3]+12,N[4]+12,N[3]+12,N[4],N[3]],'hrp',.55)});mel(11.4,'brs',62,MA.slice(0,8),.95);mel(11.4,'str',74,MA.slice(0,8),.55);m(13.8,'cym',1.1,0,.4);
- // 10 a lámpa lassan a könyvre szűkül, a zenélődoboz félbehagyja, a borító jele még kettőt dobban
- ch(15,'str',[38,50,57,62,66],1.9,.42,.12);m(15,'chr',62,1.6,.3);s(15.1,'hum',0,2,.4);mel(15.3,'box',74,[[0,0,1],[1,7,1],[2,5,.5]],.95);s(16.1,'pag',0,.4,.45);s(17.3,'sub',50,1.2,.4);s(17.4,'wnd',170,3,.45);
- for(const t of[18,19.2]){s(t,'hrt',0,0,1.5);s(t,'sub',46,.8,.7)}m(18.05,'chr',38,1.7,.4);
- for(let i=n8;i<E.length;i++)E[i][0]+=i<n0?2.4:27.6;
+ // 9 a hangár (innen a valódi időben áll): zenélődoboz és meleg vonósok, lapzizegés; a könyv becsukódik, a hordóra kerül; a gépre nyíló képnél a motívum halkan a vonósoké
+ const T9=D.FIN.SC[8],Hd=W.HALLD,t9=t=>T9+t;s(t9(0),'hum',0,6,.4);s(t9(0),'wnd',150,14,.3);[[38,50,57,62],[43,50,55,59],[35,47,54,62]].forEach((N,i)=>ch(t9(i*2.4),'str',N,2.3,.34,.5));mel(t9(.6),'box',74,[[0,0,1],[1,7,1],[2,5,.5],[2.5,4,.5],[3,2,1]],.8);s(t9(1.7),'pag',0,.45,.5);s(t9(3.35),'pag',0,.3,.45);s(t9(Hd.CLAP),'thd',0,.3,.4);s(t9(Hd.CLAP),'clk',260,0,.8);mel(t9(4.2),'box',74,[[0,4,1],[1,2,1]],.6);
+ s(t9(5.3),'whs',500,.5,.22);s(t9(Hd.PUT),'thd',0,.35,.5);s(t9(Hd.PUT),'anv',.36,0,.22);s(t9(Hd.PUT+.05),'tkl',3,.3,.3);
+ [[38,50,57,62,66],[43,50,55,59,67],[45,52,57,61,64]].forEach((N,i)=>{ch(t9(7.2+i*1.2),'str',N,1.18,.42+.06*i,.3);rp(t9(7.2+i*1.2),.15,[N[1],N[2],N[3],N[4],N[3]+12,N[4],N[3],N[2]],'hrp',.4)});mel(t9(7.2),'flt',74,MA.slice(0,5),.6);m(t9(7.2),'cym',1.2,0,.25);
+ ch(t9(10.8),'str',[35,47,54,59,62],2.4,.4,.4);m(t9(10.8),'chr',50,2.2,.35);ch(t9(13.2),'str',[38,45,50],1.1,.28,.4);for(const b of[Hd.BEAT[0],Hd.BEAT[2]]){s(t9(b),'hrt',0,0,1.4);s(t9(b),'sub',46,.8,.7)}s(t9(11.7),'drp',1400,0,.4);s(t9(13),'drp',1200,0,.35);
+ // 10 vége főcím: a teljes motívum, előbb hárfán és zenélődobozon, aztán a nagyzenekar, végül visszacsendesedik
+ const TC=D.FIN.SC[9],tc=t=>TC+t,RC=[[38,50,57,62,66],[43,50,55,59,67],[35,47,54,62,66],[45,52,57,61,64]];s(TC,'wnd',200,3,.2);
+ for(let i=0;i<8;i++){const N=RC[i%4],t=tc(i*1.2);ch(t,'str',N,1.16,.3+.02*i,.3);rp(t,.15,[N[1],N[2],N[3],N[4],N[3]+12,N[4],N[3],N[2]],'hrp',.5)}mel(tc(0),'box',74,MA.slice(0,5),.85);mel(tc(4.8),'flt',74,MA.slice(0,8),.65);m(tc(8.4),'ris',45,1.18,.45);
+ anthem(tc(9.6),[RC[0],RC[1],RC[2],RC[3],RC[0],RC[1],RC[2],RC[3]],.56);m(tc(9.6),'cym',0,0,.7);m(tc(9.6),'tko',0,0,.7);mel(tc(9.6),'brs',62,MA.slice(0,8),.8);mel(tc(14.4),'str',74,MA.slice(0,8),.6);mel(tc(14.4),'brs',62,MA.slice(0,5),.7);m(tc(14.4),'cym',1.1,0,.4);
+ [[34,46,53,58,62],[36,48,55,60,64],[38,50,57,62,66],[43,50,55,59,67]].forEach((N,i)=>{const t=tc(19.2+i*1.2);ch(t,'str',N,1.16,.6,.1);ch(t,'chr',N.slice(2),1.14,.5);ch(t,'brs',N.slice(0,3),1.05,.4,.1);m(t,'tmp',N[0],0,.8);rp(t,.15,[N[2],N[3],N[4],N[3]+12,N[4]+12,N[3]+12,N[4],N[3]],'hrp',.5)});mel(tc(19.2),'str',74,[[0,3,1.5],[1.5,2,.5],[2,3,1],[3,5,1],[4,4,2],[6,7,2]],.7);m(tc(23.4),'ris',50,.58,.5);
+ anthem(tc(24),[RC[0],RC[1],RC[3]],.6);mel(tc(24),'brs',62,MA.slice(0,5),.9);m(tc(24),'cym',0,0,.8);ch(tc(27.6),'str',[38,50,57,62,66],2.6,.5,.1);ch(tc(27.6),'chr',[57,62,66],2.5,.45);m(tc(27.6),'tko',0,0,.5);rp(tc(27.6),.15,[50,57,62,66,69,74,78,81,86,90],'hrp',.45,.3);
+ ch(tc(30),'str',[38,45,57,62],3.4,.3,.6);mel(tc(30.3),'box',74,[[0,0,1],[1,7,1],[2,5,.5],[2.5,4,.5],[3,0,2]],.85);s(tc(33.4),'hrt',0,0,1.1);s(tc(33.4),'sub',44,.8,.5);
+ for(let i=n8;i<n0;i++)E[i][0]+=2.4;
  return done(E)};
 let L=null,Z=null;W.FNOTES={list(nm){return nm==='fin'?Z||(Z=coda()):L||(L=build())}};if(typeof module!=='undefined')module.exports=W.FNOTES;
 })(typeof window!=='undefined'?window:globalThis);

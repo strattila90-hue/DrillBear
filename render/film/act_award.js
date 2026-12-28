@@ -1,4 +1,4 @@
-/* DrillBear™ – a zárófilm díjátadója (v7.83): a sötét színpadon reflektor gyullad Maxon, aztán Linán, a harmadik kettejükre és a kristályra; teljes fényben tombol a közönség,
+/* DrillBear™ – a zárófilm díjátadója (v7.83): a sötét színpadon reflektor gyullad Maxon, aztán Linán, a harmadik kettejükre és a pikkelyre; teljes fényben tombol a közönség,
    végül közelről az oklevél – ugyanaz a lemez, amelyet a film után a játékos névre szólóan megkap (assets/cert). Számok: data/filmfin.js. */
 (function(W){
 'use strict';
@@ -10,12 +10,12 @@ const plate=t=>{const x=G.x,i=G.I.plate,w=G.w,H=G.h,u=t-N.CERT;if(!i)return;cons
  // fénycsík fut végig a fémen, a közepén izzik a Föld magja
  x.beginPath();x.rect(X,V,W0,H0);x.clip();x.globalCompositeOperation='lighter';const L=X-W0*.5+W0*2*F.seg(u,.15,1.4);x.save();x.transform(1,0,-.24,1,.24*(V+H0/2),0);for(let j=0;j<3;j++){const b=W0*[.5,.26,.12][j];G.al([.26,.24,.14][j]);x.drawImage(G.gl[j<2?1:0],L-b,V-H0*.9,b*2,H0*2.8)}x.restore();x.globalAlpha=1;G.glow(1,w/2,V+H0*.415,W0*.34,W0*.34,.35+.12*Math.sin(t*5));G.glow(0,w/2,V+H0*.415,W0*.09,W0*.09,.8);x.restore();
  G.fill('#fff1cf',G.calm?.1*F.hit(u,0,.2):.45*F.hit(u,0,.12));G.fill('#000',F.ss(t,5.75,5.98))};
-A.award=(t,d)=>{if(t>=N.CERT){plate(t);return}const x=G.x,fu=F.ss(t,N.FULL,N.FULL+.18);G.view(C.award,t,2.5*F.hit(t,N.FULL,.3),0);stage();
+A.award=(t,d)=>{if(t>=N.CERT){plate(t);if(t>N.CERT+.2&&W.HALL)W.HALL.step();return}const x=G.x,fu=F.ss(t,N.FULL,N.FULL+.18);G.view(C.award,t,2.5*F.hit(t,N.FULL,.3),0);stage();
  // sötét színpad; a reflektorok csóvájában a teljes fényű kép
  if(fu<1){x.fillStyle='#050203';G.al(.93*(1-fu));x.fillRect(-300,-900,2100,2300);x.globalAlpha=1;for(let k=0;k<N.SPOT.length;k++){const s=N.SPOT[k],u=t-s[0];if(u<=0)continue;const a=(1-fu)*(u<.06?.5:u<.1?.2:1);for(let j=0;j<5;j++){x.save();beam(s,20-j*7);x.clip();G.al(a*[.12,.18,.28,.42,.7][j]);stage();x.restore()}/* puha szélű csóva: egyre szűkebb, egyre erősebb rétegek */x.save();beam(s,8);x.clip();x.globalCompositeOperation='lighter';G.al(.3*a);x.drawImage(G.gl[1],s[2]-s[3]*1.5,-250,s[3]*3,1150);x.restore();x.globalAlpha=1;G.glow(1,s[2],N.FLOOR,s[3]*1.35,60,.4*a);G.dust(12,s[2]-s[3],100,s[2]+s[3],690,t,2.4,.6*a,k*31)}}
- // a kristály Lina kezében: a harmadik reflektornál éled fel
+ // Gro'Mor pikkelye Lina két kezében: a harmadik reflektornál éled fel
  {const c=N.CRY,u=F.ss(t,N.SPOT[2][0],N.SPOT[2][0]+.4),p=.8+.2*Math.sin(t*4.4);if(u>0){G.glow(3,c[0],c[1],64,78,.7*u*p);G.glow(1,c[0],c[1],130,130,.3*u*p);G.glow(4,c[0],c[1]-8,16,26,.5*u*p)}}
- // érmek és a kristály csillanása
+ // Max érmének és a pikkelynek a csillanása
  for(let k=0;k<N.SPOT.length;k++){const s=N.SPOT[k];A.star(N.MEDAL[k*2],N.MEDAL[k*2+1],16,F.win(t,s[0]+.22,s[0]+.32,s[0]+.38,s[0]+.56));if(fu>0)A.star(N.MEDAL[k*2],N.MEDAL[k*2+1],20,F.win(t,3.2+.17*k,3.3+.17*k,3.36+.17*k,3.55+.17*k))}
  // a közönség elöl: háttal, sötétben; a teljes fénynél felugrik
  const i=G.I.fg,jp=F.ss(t,N.FULL,N.FULL+.25);if(i)for(let k=0;k<13;k++){const a=N.AT['p'+(3+k)],s=1.95+.35*h(k),X=-110+k*122+30*h(k+4),V=752+46*(k&1)+150*(1-jp)*.5-Math.abs(Math.sin(t*(4.6+1.4*h(k+2))+k))*30*jp;x.drawImage(i,a[1],a[2],a[3],a[4],X,V,a[3]*s,a[4]*s);x.fillStyle='#070304';x.fillRect(X,V+a[4]*s-20,a[3]*s,400)}
