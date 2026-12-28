@@ -1,0 +1,103 @@
+# TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
+
+Állapot: **1. lépés (specifikáció), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+
+![Látványterv](terv_depo2.jpg)
+
+A látványterv a játék saját képeiből készült (gép, mozdony, kocsi, munkás). Az arányok és a felület tervezettek, a számok példák.
+
+## 1. Cél
+
+A Depó oldalnézetben mutatja az anyag teljes útját, balról jobbra: **gép → garat → szalag → siló → vonat.** Az ürítést a játékos végzi, valódi hidraulikával. A gombok sorrendje megegyezik az anyag útjával.
+
+**Nem változik:** árak, kapacitások, fejlesztések ára, minőségromlás, a vonat köre, a mentés mezői. Pénz továbbra is csak az elküldött vonatért jár (v7.55).
+
+## 2. A jelenet
+
+- **Felső szint (rakodó, téglafal ívekkel):** a gép orral balra, farral a garat felé áll. A Depó megnyitásakor betolat, és ott vár.
+- **Középen:** emelőbölcső, tölcséres garat, ferde bordás szalag.
+- **Alsó szint:** a vágány. A siló a vágány fölött áll, a kocsik alatta haladnak el, a mozdony jobbra viszi el őket.
+- Állóban a kamera a garat körüli részt mutatja nagyban (a gép eleje kilóghat), fekvőben az egész telep látszik.
+- A nap szaka a valós órát követi, mint most.
+
+## 3. Az ürítés mechanikája
+
+A gép hátsó rekesze (a két sárga abroncs között) a tároló helye. Fölötte a kazán van, ezért a tartály **egyenesen felfelé nem emelhető ki**: előbb hátrafelé, sínen kigördül, és csak utána emelkedik.
+
+| fázis | mi történik | ki indítja |
+|---|---|---|
+| 0 vár | a gép a garatnál áll | megnyitáskor magától |
+| 1 kigördül | hátsó ajtó nyílik, a tartály a bölcsőre gördül | KIEMELÉS (nyomva tartva) |
+| 2 emel | két teleszkópos henger | ugyanaz a gomb, folytatva |
+| 3 billent | a billentőhenger dönt, az anyag a garatba folyik | BILLENTÉS (nyomva tartva) |
+| 4 vissza | a tartály visszabillen, leereszkedik, visszagördül | magától |
+
+- A gomb elengedésére a hidraulika megáll és tartja a terhet, semmi nem vész el.
+- Az **Automata** kapcsolóval egy koppintás végigviszi az 1–4. fázist.
+- Teljes billentésnél pontosan a szalag mostani kg/s értéke érvényes. A kézi ürítés tehát nem hoz sem többet, sem kevesebbet.
+
+### Képletek (SI, `core/game/depotlift.js`)
+
+- Emelőerő: `F = m·g`, nyomás: `p = F / (2·A)`, ahol `A = A0·(m/M0)^0,9` (nagyobb rakományhoz nagyobb henger, mint a felállítónál).
+- Emelés ideje: `t = m·g·h / (P·η)`, 1,0 és 2,5 s közé szorítva.
+- Billentőhenger: `F·r = m·g·x`; `r` a henger, `x` a súlypont erőkarja a csapra.
+- Kifolyás: `q = q_szalag · clamp((θ − φ)/(θmax − φ), 0, 1)`, `φ` a rézsűszög. `φ` alatt nem folyik semmi.
+- A tartályban lévő tömeg = `S.cg` összege. A készletet továbbra is egyedül a `DEP.step` mozgatja.
+
+Szélső esetek: 0 kg, csak lelet a gépen, teli siló billentés közben (a tartály visszaáll, a maradék a gépen marad), 10 000 t fölötti rakomány, `NaN`, lapváltás és bezárás ürítés közben, a gép elindul vagy nincs a bázison.
+
+## 4. Gombok
+
+1. **Felül állapotsor:** Gép tartálya ▶ Siló ▶ Vonat, töltöttséggel. Koppintásra: Raktár, készlet, a vonat rakománya.
+2. **Négy lépés:** Kiemelés, Billentés, Vagontöltés, Indítás. A soron következő világít, a kész lépés pipát kap.
+3. **Egy nagy gomb** (a hüvelykujjnál): mindig a következő lépés. Mellette az Automata kapcsoló.
+4. **Fejlesztések:** Siló, Szalag, Vagonok, Mozdony egy sorban; a zöld nyíl jelzi, ha telik rá. A jelenetben is megnyithatók koppintással.
+
+A Vagontöltés a siló tolózárát nyitja: a kocsik egyenként a garat alá állnak és megtelnek. Ez csak látvány; a készletből az Indítás von le, ugyanazzal a rakodási tervvel (`SALE`), mint most. Félig töltve az Indítás még nem nyomható. A tömörítés a Raktár lapon marad.
+
+## 5. Felkészülés az új gépre
+
+Két ágon készül: `claude/bold-clarke-ihzwu0` (tíz szint saját anyagból, v8.03) és `claude/stoic-lovelace-nqx3k1` (új futómű). Megnéztem mindkettőt:
+
+- A hátsó rekesz a megnézett két szint (5. és 9.) új testképén is **ugyanott van**.
+- A magasabb páncélszintek **zárt burkolata eltakarja** a rekeszt. Ezért a burkolaton is nyílik egy hátsó ajtó, a tartály pedig a szint anyagának színét kapja.
+- A `js/depotrig.js`-t a `bold-clarke` ág is módosítja, ezért ahhoz itt nem nyúlok; az oldalnézet külön fájl.
+
+Megoldás: a Depó nem tárol képet a gépről. A játék aktuális modelljéből süti az oldalnézetet, és csak szint-, festés- vagy képváltáskor süti újra. A gép kapcsolódási pontjai (rekesz, ajtó, far, talp) egyetlen táblában vannak: `data/depot2.js` `RIG`. Ha az új gép ettől eltér, csak ezt a táblát kell átírni.
+
+**Sorrend:** a fizika most elkezdhető, mert nem érinti a gép rajzát. A gép bekötése akkor jön, amikor az új gép a `main`-en van.
+
+## 6. Fájlok
+
+| új | szerep |
+|---|---|
+| `data/depot2.js` | méretek, idők, színek, `RIG` tábla |
+| `core/game/depotlift.js` (`DLFC`) | képletek és fázisok, tiszta számítás |
+| `js/depotlift.js` (`DLF`) | menete, nyomva tartás, Automata, bekötés a `DEP`-be |
+| `render/depot2/` (`yard`, `rig`, `lift`, `flow`, `train`) | háttér, gép, bölcső, anyag, vonat |
+| `ui/screens/depot2.js`, `depot2.css` | állapotsor, lépések, fő gomb |
+| `audio/depot2.js` | hidraulika, zúduló kő, szalag, tolózár |
+| `tests/depot2.js` | tesztek |
+
+Módosul: `js/depot.js` (a kifolyás szorzója, felület), `js/depotui.js`, `index.html`, `sw.js`, `lang/*.js` (12 nyelv), a Depó kinézetét ellenőrző tesztek, README- és áruházi képek.
+
+**Mentés:** egy új beállítás, `S.set.da` (Automata). A félbehagyott fázis nem kerül mentésbe: betöltéskor a tartály a gépben van, a még ki nem ürített rakománnyal.
+
+**Új rajz kell:** a mozdony nyolc nemzedékéből oldalnézetben csak az első van meg. A többi hetet meg kell rajzolni.
+
+## 7. Teljesítmény
+
+A mozdulatlan részek egyszer sülnek vászonra, képkockánként csak képmásolás és legfeljebb 220 előre foglalt rög van. A fő ciklus nem foglal memóriát. A Depó nem használ többé külön Pixi-jelenetet, így annak képei sem töltődnek be. Cél: 60 fps telefonon.
+
+## 8. A régi Depó
+
+Az izometrikus telep (öntöde, daru, parkoló, alagút) lecserélődik. Az első kiadásban a kódja még megmarad, `DEPOT2.ON` kapcsolóval visszaállítható; a törlése külön, jóváhagyott lépés.
+
+## 9. Lépések
+
+1. Terv (ez).
+2. Fizika és adatok, tesztekkel; a képernyőn még semmi nem változik.
+3. Bekötés: jelenet, gombok, hang, 12 nyelv, a `main`-en lévő új géppel.
+4. Audit: fps, hibák, új képernyőképek.
+
+Minden lépés végén megállás jóváhagyásra.
