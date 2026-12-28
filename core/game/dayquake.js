@@ -10,7 +10,7 @@ const C={
  lead(v){return X.clamp(X.fin(v,0)*D.LEAD_S,D.LEAD[0],D.LEAD[1])},
  // oldalirányú eltolás, m
  side(a,b,lane){const n=D.LANES[Math.min(D.LANES.length-1,Math.floor(a*D.LANES.length))]*lane;return b<.5?-n:n},
- // elérte-e a gép a leletet a d0 → d1 (és x) úton
+ // elérte-e a gép a leletet a d0 és d1 közti úton, az x helyen
  hit(x,d0,d1,px,pd){return Math.abs(x-px)<=D.R_M&&Math.min(d0,d1)-D.R_M<=pd&&Math.max(d0,d1)+D.R_M>=pd},
  // elhagyta-e: s a haladás iránya (+1 le, −1 fel)
  miss(d,pd,s){return (d-pd)*s>D.MISS_M||Math.abs(d-pd)>D.FAR_M},
