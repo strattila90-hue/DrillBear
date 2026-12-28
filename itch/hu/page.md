@@ -17,11 +17,11 @@ Lefúrsz, felhozod, amit találtál, vonatra rakod, eladod, és a pénzből jobb
 - **Nem elég nyomni a gombot.** Ha gyengén terheled a fúrót, alig halad. Ha kemény kőben túl erősen, megakad, aztán eltörik a szár.
 - **Kanyarodni is lehet a föld alatt.** Kikerülöd a bajt, vagy mész az ásvány után. A régi járatok beomolhatnak.
 - **Depó.** Kirakodsz, olvasztasz, és te indítod a vonatot. Csak azért kapsz pénzt, amit elküldtél.
-- **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is.
+- **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is. A gép minden szinten másképp néz ki.
 - **Leletek.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányásztörténetek abban a mélységben, ahol megtörténtek. Lent Verne regényének nyomaira is rábukkanhatsz.
 - **Ha felrobban a géped, nincs vége.** Új géppel indulsz, és a régi roncsát ott találod, ahol elveszett.
 - **LIFT és olaj.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
-- **Kisfilm.** Másfél perc, szöveg nélkül. Egy kéz megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
+- **Kisfilm.** Majdnem két perc, szöveg nélkül. Egy kéz megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
 
 Nincs határidő, a saját tempódban áshatsz.
 

@@ -14,7 +14,7 @@ It runs in your browser, nothing to install. It ends at 4,000 metres, where the 
 **Controls:** the buttons on the dashboard, or W A S D / arrows to drill and drive, Shift slow, Space stop, H home, + and − zoom
 
 - Your save is in this browser. Export it if you want to be safe.
-- The short film, a minute and a half with a hand-drawn opening and ending, is in the demo too.
+- The short film, almost two minutes with a hand-drawn opening and ending, is in the demo too.
 - 12 languages. No ads, no account.
 - There are flashing lights in the game.
 

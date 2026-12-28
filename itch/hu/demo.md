@@ -14,7 +14,7 @@ Böngészőben fut, telepíteni nem kell. 4 000 méterig tart, ott kezdődik a g
 **Irányítás:** a műszerfal gombjai, vagy W A S D / nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
 
 - A mentésed ebben a böngészőben van. Ha biztosra mennél, exportáld.
-- A másfél perces, rajzolt keretű kisfilm a próbában is benne van.
+- A majdnem kétperces, rajzolt keretű kisfilm a próbában is benne van.
 - 12 nyelven megy. Nincs reklám, fiók sem kell.
 - Vannak benne felvillanó fények.
 
