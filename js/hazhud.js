@@ -9,11 +9,15 @@
 W.MODS=W.MODS||[];W.MODS.push('hazhud');
 const num=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
 const TX={rock:'Kőzetütés-kockázat',conv:'Falösszenyomódás',gas:'Gáz',hyd:'Hidraulika',leak:'Hidraulikaszivárgás'};
-const HZH={TX,HZ:10,acc:0,last:'',writes:0,
+const HZH={TX,HZ:10,acc:0,last:'',writes:0,risk:0,
+ // a kőzetütés, falösszenyomódás és gáz szintje (0–2); a lámpák és a kamera (js/cam.js) közös küszöbei
+ rockLv(r){return r>=.75?2:r>=.5?1:0},convLv(c){return c>=75?2:c>30?1:0},gasLv(p){return p>=700?2:p>=300?1:0},
+ // a legnagyobb szint a három közül (a vízbetörés nem számít); az upd() teszi a HZH.risk mezőbe
+ riskOf(v){return Math.max(HZH.rockLv(num(v.rockBurstRisk,0)),HZH.convLv(num(v.convergencePct,0)),HZH.gasLv(num(v.gasPPM,0)))},
  // veszélyszintek a megadott küszöbökkel: 0 = nincs, 1 = figyelmeztetés, 2 = kritikus, 3 = víz
  lamps(v){const rb=num(v.rockBurstRisk,0),cv=num(v.convergencePct,0),gp=num(v.gasPPM,0),wi=num(v.waterInflowLpm,0);
-  return[{k:'rock',lv:rb>=.75?2:rb>=.5?1:0,txt:Math.round(rb*100)+'%'},{k:'conv',lv:cv>=75?2:cv>30?1:0,txt:Math.round(cv)+'%'},
-   {k:'gas',lv:gp>=700?2:gp>=300?1:0,txt:Math.round(gp)+''},{k:'water',lv:wi>0?3:0,txt:Math.max(1,Math.round(wi))+''}]},
+  return[{k:'rock',lv:HZH.rockLv(rb),txt:Math.round(rb*100)+'%'},{k:'conv',lv:HZH.convLv(cv),txt:Math.round(cv)+'%'},
+   {k:'gas',lv:HZH.gasLv(gp),txt:Math.round(gp)+''},{k:'water',lv:wi>0?3:0,txt:Math.max(1,Math.round(wi))+''}]},
  hyd(ht,lk){ht=num(ht,35);lk=num(lk,0);return{lv:ht>95?2:ht>75?1:0,leak:ht>95||lk>.01,t:Math.round(ht),w:Math.round(Math.max(0,Math.min(1,(ht-35)/80))*100)}},
  vals(){try{const a=W.GM?GM.geoState():{},b=W.DRV?DRV.driveState():{};return Object.assign({},a,b)}catch(e){return{}}},
  sig(H,sh){return H.lv+(H.leak?'L':'')+H.t+'#'+(sh?1:0)},
@@ -21,7 +25,7 @@ const HZH={TX,HZ:10,acc:0,last:'',writes:0,
  // 10 Hz-es ütemező: true, ha most kell frissíteni
  due(dt){const p=1/HZH.HZ;HZH.acc+=num(dt,0);if(HZH.acc+1e-9<p)return false;HZH.acc=Math.min(p,Math.max(0,HZH.acc-p));return true},
  // állapot -> DOM, csak változáskor
- upd(force){const v=HZH.vals(),H=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate),sh=!!(W.ANOM&&ANOM.shadow()),s=HZH.sig(H,sh);
+ upd(force){const v=HZH.vals(),H=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate),sh=!!(W.ANOM&&ANOM.shadow()),s=HZH.sig(H,sh);HZH.risk=HZH.riskOf(v);
   const dom=HZH.ensure();if(!force&&s===HZH.last&&!dom.fresh)return false;HZH.last=s;HZH.writes++;HZH.render(dom,H,sh);return true},
  ensure(){const o={fresh:false};if(typeof document==='undefined'||typeof document.getElementById!=='function')return o;
   let hm=document.getElementById('hydM');const rb=document.getElementById('hydSlot')||document.getElementById('rpmBox');/* v5.83: a pult Energia-csoportjában saját helye van */

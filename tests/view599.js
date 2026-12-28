@@ -13,6 +13,10 @@ t('közeli kamera: föld alatt, veszély nélkül 2×; a felszínen és a bázis
 t('közeli kamera: kemény kőzetnél, zuhanáskor, csörlőnél visszatávolít, és a veszély után CLOSE_HOLD_S-ig kint marad',()=>{const g=deep(),C=cam(g),S=g.T.S;S.mode='drill';S.st='D';vm.runInContext('HEAT=1',g.sb);C.hold=0;C.ack=1;eq(C.target(.016),1);eq(C.why,'hard');
  vm.runInContext('HEAT=0',g.sb);let z=1;for(let i=0;i<60;i++)z=C.target(.05);eq(z,1,'3 mp után még kint');for(let i=0;i<40;i++)z=C.target(.05);eq(z,2,'5 mp után újra közel');
  g.sb.NET.falling=true;C.ack=1;eq(C.target(.016),1);eq(C.why,'fall');g.sb.NET.falling=false});
+t('közeli kamera: kőzetütésnél, falösszenyomódásnál és gáznál visszatávolít; vízbetörésnél és meleg hidraulikánál nem',()=>{const g=deep(),C=cam(g),S=g.T.S,H=g.sb.HZH;S.mode='drill';S.st='D';vm.runInContext('HEAT=0',g.sb);
+ const at=v=>{H.vals=()=>v;H.upd();C.hold=0;C.ack=1;const z=C.target(.016);return[z,C.why]};
+ for(const v of[{rockBurstRisk:.5},{rockBurstRisk:.8},{convergencePct:31},{gasPPM:300},{gasPPM:900}])eq(at(v),[1,'haz'],JSON.stringify(v));
+ for(const v of[{},{rockBurstRisk:.49,convergencePct:30,gasPPM:299},{waterInflowLpm:900},{hydraulicTempC:99},{rockBurstRisk:NaN}])eq(at(v),[2,''],JSON.stringify(v))});
 t('közeli kamera: akadály a fúrás irányában (kész járat, keményebb réteg) távolít; haladás módban a saját járat nem akadály',()=>{const g=deep({d:200,tn:[[0,0,0,200],[0,215,0,260]]}),C=cam(g),S=g.T.S;S.mode='drill';S.st='D';vm.runInContext('HEAT=0',g.sb);C.ack=1;C.hold=0;C.target(.016);eq(C.why,'tunnel');
  S.mode='travel';C.ack=1;C.hold=0;C.target(.016);ok(C.why!=='tunnel')});
 t('közeli kamera alatt a koppintás a nagyításon át talál (LOOK.map), a zoom véges és a képkocka hibátlan',()=>{const g=deep(),C=cam(g),S=g.T.S;C.z=2;const m=g.sb.LOOK.map(200,100);near(m[0],100/(g.sb.LOOK.z||1),1e-9);S.st='D';eq(g.frames(40,30),[]);ok(isFinite(C.z)&&C.z>=.5&&C.z<=2.01)});

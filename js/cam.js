@@ -20,7 +20,7 @@ const CAM={z:1,ox:0,oy:0,t:0,hold:0,ack:0,why:'',
   if(W.LAVA&&LAVA.in())return 'lava';
   const drill=S.mode==='drill';if(drill&&typeof HEAT!=='undefined'&&HEAT>=HARD_R)return 'hard';
   if(drill&&W.SSL&&SSL.last&&SSL.last.a>=SLIP_A)return 'slip';
-  if(W.HZH&&HZH.last&&/(^|\|)[12]:/.test(HZH.last))return 'haz';
+  if(W.HZH&&HZH.risk>0)return 'haz';
   const d=DV[S.st];if(!d)return '';
   const cap=W.BIT?BIT.cap():(typeof HD!=='undefined'?HD[S.u.f][1]:1e9),cs=W.CAV&&CAV.near?CAV.near(S.x-LOOK_AHEAD_M,S.x+LOOK_AHEAD_M,S.depth-LOOK_AHEAD_M,S.depth+LOOK_AHEAD_M):null;
   for(let k=LOOK_STEP_M;k<=LOOK_AHEAD_M;k+=LOOK_STEP_M){const px=S.x+d[0]*k,pd=S.depth+d[1]*k;if(pd<0)break;
