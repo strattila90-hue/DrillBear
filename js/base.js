@@ -63,16 +63,22 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  /* v7.19 K0: érintőképernyős eszközön Auto módban DPR_CAP fölötti kijelzőn a natív lépcső (0) tiltva – a telefonos mérés szerint a natív
     felbontásra (3,25×) lépés után a 2D-s játéktér elvesztette a grafikus gyorsítást, és csak az app újraindítása hozta vissza */
  DPR_CAP:2,
- RS:Object.freeze([0,2,1.5]),/* 0 = natív */SLOW_MS:20,FAST_MS:17.5,/* v7.15: 60 fps-es célnál; a tényleges küszöb a célidő SLOW_K / FAST_K-szorosa (Gov.per) */SLOW_K:1.2,FAST_K:1.05,/* v7.16: hiszterézis a takarékos szinthez: kilépni csak akkor, ha a munkaidő a TELJES célidő HYST_K-szorosa alatt van; minden újabb belépés a tartást duplázza (legfeljebb 2^LR_BK) */HYST_K:.75,LR_BK:3,lrN:0,DN_MS:5000,UP_MS:15000,COOL_MS:3e4,LR_MAX:1,/* v7.79: 60 fölötti (120 Hz-es) célnál, ha a legkisebb felbontás sem elég, előbb egyenletes 60 fps (c60), és csak ha az sem megy, 30. A felbontás c60 mellett vissza is élesedhet. Zuhanás közben nem érvényes */C60:60,c60:0,
+ /* v8.07: számítógépen a lépcső a játéktér képpontszámát is korlátozza (0 = nincs korlát): átlagos monitoron a DPR 1, ott a 2× / 1,5× lépcső semmit
+    sem változtatott, a nagy vászon pedig a telefonénak többszöröse. MIN: ennél kisebb sűrűségre nem megy; START: ennél több képpontnál egy lépcsővel lejjebbről indul */
+ PX:Object.freeze([0,1.5e6,9.5e5]),PX_MIN:.65,PX_START:4.2e6,
+ area(){const w=+W.innerWidth,h=+W.innerHeight;return w>0&&h>0?w*h:0},
+ // az Auto lépcső sűrűsége d kijelző-sűrűségnél
+ step(i,d){const c=Gov.RS[i],r=c?Math.min(d,c):d,px=Gov.PX[i],A=Gov.tch||!px?0:Gov.area();return A>0?Math.min(r,Math.max(Gov.PX_MIN,Math.sqrt(px/A))):r},
+ RS:Object.freeze([0,2,1.5]),/* 0 = natív */SLOW_MS:20,FAST_MS:17.5,/* v7.15: 60 fps-es célnál; a tényleges küszöb a célidő SLOW_K / FAST_K-szorosa (Gov.per) */SLOW_K:1.2,BAD_K:2.2,FAST_K:1.05,/* v7.16: hiszterézis a takarékos szinthez: kilépni csak akkor, ha a munkaidő a TELJES célidő HYST_K-szorosa alatt van; minden újabb belépés a tartást duplázza (legfeljebb 2^LR_BK) */HYST_K:.75,LR_BK:3,lrN:0,DN_MS:5000,UP_MS:15000,COOL_MS:3e4,LR_MAX:1,/* v7.79: 60 fölötti (120 Hz-es) célnál, ha a legkisebb felbontás sem elég, előbb egyenletes 60 fps (c60), és csak ha az sem megy, 30. A felbontás c60 mellett vissza is élesedhet. Zuhanás közben nem érvényes */C60:60,c60:0,
  natV:ls.get(NAT_KEY)==='1',
  nat(){return Gov.natV},
  setNat(v){Gov.natV=!!v;ls.set(NAT_KEY,v?'1':'0');if(v){Gov.rs=0;Gov.lr=0}Gov.lowT=Gov.highT=0;try{if(W.THEME&&THEME.flush)THEME.flush()}catch(e){}},
  // teljes látvány: Auto mód vagy kényszerített natív – a felbontást a lépcső adja (THEME.pd is ezt követi)
  full(){return Gov.natV||Gov.mode==='a'},
  init(m){Gov.setMode(m==null?'a':m)},
- setMode(m){Gov.c60=0;Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?2:0;Gov.lrN=0;Gov.tch=Gov.guess()===1;Gov.rs=Gov.mode==='a'&&!Gov.natV?Math.max(Gov.guess(),Gov.rsMin()):0;Gov.q=Gov.mode==='a'?2:Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
+ setMode(m){Gov.c60=0;Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?2:0;Gov.lrN=0;{const g=Gov.guess();Gov.tch=g===1;Gov.rs=Gov.mode==='a'&&!Gov.natV?Math.max(g?1:0,Gov.rsMin()):0}Gov.q=Gov.mode==='a'?2:Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
  // indulási lépcső: telefonon/táblán 2×-ről indul (sima futásnál felvált natívra), asztalon natív
- guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}return (n.maxTouchPoints||0)>0&&coarse?1:0},
+ guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}if((n.maxTouchPoints||0)>0&&coarse)return 1;const d=+W.devicePixelRatio||1;return Gov.area()*d*d>Gov.PX_START?2:0},
  /* v7.19 K0: a legkisebb megengedett lépcső – 1 (2×), ha érintőképernyős eszközön Auto módban a kijelző DPR-je DPR_CAP fölött van; a kézi
     „Natív felbontás” (natV) és a kézi fokozatok ezt nem érintik */
  rsMin(){if(Gov.mode!=='a'||Gov.natV||!Gov.tch)return 0;const d=+W.devicePixelRatio||1;return d>Gov.DPR_CAP?1:0},
@@ -88,7 +94,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  lrOk(){try{return typeof S==='undefined'||!S.set||S.set.fps==null}catch(e){return true}},
  frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;/* v7.09: a (d) GPU-bontás alatt a minőség nem lép */if(!(ms>0&&ms<1e3))return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
   const lok=Gov.lrOk();if(!lok){if(Gov.lr)Gov.lr=0;Gov.c60=0}const pm=Gov.per(),sl=pm*Gov.SLOW_K,fa=pm*Gov.FAST_K;
-  if(Gov.ema>sl){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<fa){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
+  if(Gov.ema>sl){Gov.lowT+=Gov.ema>Math.max(sl,Gov.SLOW_MS)*Gov.BAD_K?2*ms:ms;/* v8.07: nagyon lassú (kb. 23 fps alatti) képnél fele idő alatt lép */Gov.highT=0}else if(Gov.ema<fa){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
   const last=Gov.RS.length-1,rm=Gov.rsMin();if(!Gov.natV&&Gov.rs<rm)Gov.rs=rm;
   if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=pm;
    if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}
@@ -97,7 +103,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
   else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr){/* v7.16: csak ha a teljes célhoz is bőven belefér (különben a 30-as cél miatt mindig „gyors” lenne -> ki-be kapcsolgatás) *//* v8.02: a kiút a 60-as fokozat, a mérce is legfeljebb az – a 120 Hz-es céllal (6,25 ms) örökre 30-on ragadhatott */if(Gov.ema<Math.max(Gov.per(true),1000/Gov.C60)*Gov.HYST_K){Gov.lr--;if(Gov.per()<1000/Gov.C60-.5)Gov.c60=1}}else if(Gov.rs>rm){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},
  // a vászon sűrűsége: kényszerített natív -> mindig a kijelzőé; Auto -> a lépcső szerint; kézi fokozat -> a régi sapkák (v5.90)
- dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}/* v7.10 (e) GPU-bontás: felbontás-szakaszok (1,5× és 1×) */if(Gov.natV)return d;if(Gov.mode==='a'){const c=Gov.RS[Math.max(Gov.rs,Gov.rsMin())];return c?Math.min(d,c):d}return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
+ dpr(d){if(W.GPUB&&GPUB.on){const g=GPUB.dpr();if(g>0)return Math.min(d,g)}/* v7.10 (e) GPU-bontás: felbontás-szakaszok (1,5× és 1×) */if(Gov.natV)return d;if(Gov.mode==='a')return Gov.step(Math.max(Gov.rs,Gov.rsMin()),d);return Gov.lr>=2?Math.min(d,.75):Gov.lr?Math.min(d,1):Math.min(d,[1.5,1.5,2][Gov.q])},
  natHTML(){const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};return'<br><label><input type="checkbox" '+(Gov.natV?'checked':'')+' onchange="Gov.setNat(this.checked)"> {i:lens} '+L('Natív felbontás kényszerítése (a legélesebb kép; gyenge telefonon akadhat)','Force native resolution (sharpest image; may stutter on weak phones)')+'</label>'}};
 W.Gov=Gov;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,5 +1,5 @@
 /* Drill Up – élethű kőzetbontás a fúrófej előtt (a régi „lebegő sokszög” front helyett).
-   • A fej kúpos kontúrja mentén vékony, sötét zúzott sáv; benne apró, árnyalt kőzetszemcsék, amelyek a vágóélek
+   • A fej domború kontúrja mentén vékony, sötét zúzott sáv; benne apró, árnyalt kőzetszemcsék, amelyek a vágóélek
      forgásával a fej oldala felé, majd a fal mentén hátrafelé áramlanak (ahogy a fúrási iszap/forgács távozik).
    • A fej előtti ép kőzetben hajszálrepedések nőnek, kisebb lapok pattannak le (spalling), és beleesnek az áramba.
    • Rétegszínű por gomolyog a fej két oldalán.
@@ -15,13 +15,20 @@ const RGBC=new Map(),DEF_RGB=[150,130,105];
 const rgb=c=>{if(typeof c!=='string'||c[0]!=='#'||c.length<7)return DEF_RGB;let v=RGBC.get(c);if(!v){v=[1,3,5].map(k=>parseInt(c.substr(k,2),16));if(RGBC.size>64)RGBC.clear();RGBC.set(c,v)}return v};
 const CS=(r,g,b)=>W.COLC?COLC.rgb(r,g,b):'rgb('+(r|0)+','+(g|0)+','+(b|0)+')',CA=v=>W.COLC?COLC.a(v):Math.round(v*1000)/1000;
 const sh=(c,f)=>{const r=c[0],g=c[1],b=c[2];return f<0?CS(r*(1+f)|0,g*(1+f)|0,b*(1+f)|0):CS(r+(255-r)*f|0,g+(255-g)*f|0,b+(255-b)*f|0)};
-// a fúrófej elülső kontúrja (gép-lokális méter): s∈[-1,1] a két oldal között, s=0 a csúcs
-const HX=.62,BX=-1.55,BY=1.9;
+/* a fúrófej elülső kontúrja (gép-lokális méter): s∈[-1,1] a két oldal között, s=0 a csúcs.
+   v8.07: a domború fej valódi körvonala (data/jturn.js CONE: a csúcstól a legszélesebb pontig, egyenletes ívhosszal) – a régi, hegyes kúp
+   vonalán a törmeléksáv letakarta a kupola két oldalát, és a fej fúrás közben hegyesnek látszott. */
+const NP=32,PX=new Float64Array(NP+1),PY=new Float64Array(NP+1);let BX=-1.02,BY=2.08,PR=false;
+function prof(){const C=W.JTDATA&&W.JTDATA.CONE;if(!C||C.length<3)return false;let w=0;for(let i=1;i<C.length;i++)if(C[i][1]>C[w][1])w=i;const n=C.length-1;let L=0;
+ for(let i=n;i>w;i--)L+=Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1]);let k=n,a=0;
+ for(let q=0;q<=NP;q++){const t=L*q/NP;let l=Math.hypot(C[k][0]-C[k-1][0],C[k][1]-C[k-1][1]);while(k-1>w&&a+l<t){a+=l;k--;l=Math.hypot(C[k][0]-C[k-1][0],C[k][1]-C[k-1][1])}const f=cl((t-a)/Math.max(l,1e-6),0,1);PX[q]=C[k][0]+(C[k-1][0]-C[k][0])*f;PY[q]=C[k][1]+(C[k-1][1]-C[k][1])*f}
+ PY[0]=0;BX=PX[NP];BY=PY[NP];return true}
 /* v6.13 zero-GC: az eredmény egy újrahasznosított tömb (a hívók azonnal szétbontják) */const CO=[0,0,0,0];
-function cont(s){const a=Math.min(1,Math.abs(s)),sg=s<0?-1:1,o=CO;
- if(Math.abs(s)<=1){const x=BX+(HX-BX)*(1-Math.pow(a,1.25)),y=sg*BY*a;const dx=-(HX-BX)*1.25*Math.pow(Math.max(a,.02),.25),dy=BY;let nx=dy,ny=-sg*dx;const l=Math.hypot(nx,ny)||1;o[0]=x;o[1]=y;o[2]=nx/l;o[3]=ny/l;return o}
+function cont(s){if(!PR)PR=prof();const a=Math.min(1,Math.abs(s)),sg=s<0?-1:1,o=CO;
+ if(Math.abs(s)<=1&&PR){const u=a*NP,i=Math.min(NP-1,u|0),f=u-i,p=Math.max(0,i-1),q=Math.min(NP,i+2);o[0]=PX[i]+(PX[i+1]-PX[i])*f;o[1]=sg*(PY[i]+(PY[i+1]-PY[i])*f);
+  /* kifelé mutató normális a simított érintőből; a csúcson egyenesen előre */const dx=PX[q]-PX[p],dy=PY[q]-PY[p],l=Math.hypot(dx,dy)||1,k=Math.min(1,a*6);let nx=dy/l*k+1-k,ny=-dx/l*k;const m=Math.hypot(nx,ny)||1;o[2]=nx/m;o[3]=sg*ny/m;return o}
  // a fej mögött: a fal mentén hátra
- const e=Math.abs(s)-1;o[0]=BX-e*3.2;o[1]=sg*BY;o[2]=0;o[3]=sg;return o}
+ const e=Math.max(0,Math.abs(s)-1);o[0]=BX-e*3.2;o[1]=sg*BY;o[2]=0;o[3]=sg;return o}
 const CK=new Float64Array(12),SK=new Float64Array(16);
 const DUST=new Map();
 function puff(col){let c=DUST.get(col);if(c)return c;if(typeof document==='undefined')return null;c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(!g)return null;
@@ -78,7 +85,7 @@ function stone(x,cx,cy,z,sd,base,rot){const n=5+(h(sd+9)*3|0),P=SK;for(let i=0;i
  x.beginPath();x.moveTo(P[0],P[1]);for(let i=1;i<n;i++)x.lineTo(P[i*2],P[i*2+1]);x.closePath();x.fillStyle=sh(base,-.3+h(sd+11)*.35);x.fill();
  x.save();x.clip();x.fillStyle='rgba(0,0,0,.38)';x.beginPath();x.arc(cx+z*.45,cy+z*.5,z*.95,0,6.283);x.fill();x.fillStyle='rgba(255,246,228,.28)';x.beginPath();x.arc(cx-z*.55,cy-z*.55,z*.6,0,6.283);x.fill();x.restore();
  x.strokeStyle='rgba(10,7,4,.75)';x.lineWidth=Math.max(.8,z*.12);x.stroke()}
-GRD.stone=stone;
+GRD.stone=stone;GRD.cont=cont;/* teszthez is */
 W.GRD=GRD;
 if(W.on)on('world.front',V=>{try{GRD.world(V)}catch(e){if(W.DBG)DBG.err='grind: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);
