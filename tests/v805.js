@@ -13,7 +13,7 @@ const used=()=>{const S=new Set(),add=(dir,u)=>{const p=path.posix.normalize(pat
 module.exports=({group,t,eq,ok,boot})=>{
 group('v8.05) Körbejárás 3D-ben a játékban');
 t('v8.05 hálózat nélkül: az ablak minden fájlja az előtöltő listán van, és semmi más; a csomagok és az app-kiadás is viszik',()=>{const m=/WALK_PRE=\[([^\]]*)\]/.exec(rd('sw.js'));ok(m,'WALK_PRE');const L=all(m[1],/'([^']+)'/g);eq([...L].sort(),used());eq(new Set(L).size,L.length);
- for(const f of L)ok(fs.existsSync(path.join(ROOT,f)),f);ok(/OPT=\[[^\]]*WALK_PRE\]/.test(rd('sw.js')));ok(/WALK_PRE/.test(rd('tools/webfiles.js')));ok(rd('.github/workflows/mobile.yml').includes("'medve/**'"))});
+ for(const f of L)ok(fs.existsSync(path.join(ROOT,f)),f);ok(/OPT=\[[^\]]*WALK_PRE\b[^\]]*\]/.test(rd('sw.js')));ok(/WALK_PRE/.test(rd('tools/webfiles.js')));ok(rd('.github/workflows/mobile.yml').includes("'medve/**'"))});
 t('v8.05 az oldal minden felirata a játék szótárából jön, angolul az önálló oldallal azonosan, és mind a 10 további nyelven megvan',()=>{const T=text(),en=ev('lang/en.js').I18N_DICT,P=LN.map(k=>[k,ev('lang/'+k+'.js').I18N_PACK]),bad=[];let n=0;
  const see=(hu,e,k)=>{if(typeof hu==='function')return;if(typeof hu!=='string'){for(const q in hu)see(hu[q],e&&e[q],k+q+'.');return}
   if(/^(play|other|otherName|jointC)\.$/.test(k))return;/* a játékban nem látszik, illetve jel áll helyette */n++;if(en[hu]!==e)bad.push(k+' '+en[hu]+' ≠ '+e);if(k!=='name.')for(const [l,p] of P)if(!p[e])bad.push(l+': '+e)};
