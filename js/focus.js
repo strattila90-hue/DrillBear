@@ -9,7 +9,7 @@
 W.MODS=W.MODS||[];W.MODS.push('focus');
 const FOC={last:-1,want:null,
  // a fülek fő része (fülváltáskor ez kerül középre); ami nincs itt, az a tetejéről indul
- MAIN:{3:'#dpc'},
+ MAIN:{3:'#dpc,#dp2'},
  // kérés: a következő view() után ez az elem kerüljön középre ('top' = a tartalom eleje)
  ask(sel){FOC.want=sel||'top'},
  // az elem a görgető doboz közepére; ha magasabb a dobozánál, a teteje kerül a doboz tetejére

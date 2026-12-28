@@ -1,8 +1,8 @@
 'use strict';
-/* v8.07: fúrás közben is a domború fej látszik (js/grind.js, data/gfxmach.js), és számítógépen sincs akadás (render/machbake.js, js/base.js Gov) */
+/* v8.08: fúrás közben is a domború fej látszik (js/grind.js, data/gfxmach.js), és számítógépen sincs akadás (render/machbake.js, js/base.js Gov) */
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8');
-group('v8.07) Domború fej fúrás közben, egyenletes kép számítógépen');
+group('v8.08) Domború fej fúrás közben, egyenletes kép számítógépen');
 t('törmeléksáv: a kontúr a domború fej valódi körvonala; a csúcson előre, oldalt kifelé mutat; szimmetrikus, véges',()=>{const X=boot().sb,C=X.JTDATA.CONE,c=X.GRD.cont,at=s=>[...c(s)];
  const tip=at(0);near(tip[0],C[C.length-1][0],1e-6);near(tip[1],0,1e-9);near(tip[2],1,1e-6);near(tip[3],0,1e-6);const w=at(1),mx=Math.max(...C.map(q=>q[1]));near(w[1],mx,1e-6,'a legszélesebb pont');
  const rad=x=>{for(let i=1;i<C.length;i++)if(x<=C[i][0]){const f=(x-C[i-1][0])/(C[i][0]-C[i-1][0]);return C[i-1][1]+(C[i][1]-C[i-1][1])*f}return 0};
@@ -15,5 +15,5 @@ t('felbontás-lépcső számítógépen: átlagos monitoron (1×) is ténylegese
  G.natV=true;eq(G.dpr(1),1,'kényszerített natív');G.natV=false;const S=G0(800,500,1);S.rs=2;eq(S.dpr(1),1,'kis ablak: nincs mit csökkenteni');const T=G0(412,915,3,true);T.rs=1;eq(T.dpr(3),2);T.rs=2;eq(T.dpr(3),1.5);
  eq(G0(3840,2160,1).rs,1,'4K monitor: egy lépcsővel lejjebbről');eq(G0(NaN,0,1).dpr(1),1)});
 t('nagyon lassú képnél fele idő alatt lép',()=>{const n=ms=>{const G=G0(1920,1080,1);let T=0;while(!G.rs&&T<2e4){G.frame(ms);T+=ms}return T};const a=n(24),b=n(60);ok(b<a*.75,a+' '+b)});
-t('kiadás: VER 8.07, drillup-v343',()=>{ok(/VER='8\.07'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v343'"))});
+t('kiadás: VER 8.08, drillup-v344',()=>{ok(/VER='8\.08'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v344'"))});
 };

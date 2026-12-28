@@ -144,7 +144,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(GMACH.ha){const a=GMACH.sh?MSKC.glow(MSKDATA,LV.lv[0],LV.t,MSK.still()):LV?LV.a[0]:0;GMACH.ha.visible=a>.01;if(a>.01){GMACH.ha.tint=LV.add[0];GMACH.ha.alpha=a}}
   GMACH.phase(W.MBKC?MBKC.phase(ph,D.SPIN_NB,.5,D.SPIN_N):0,bl);GMACH.hs.tint=tn;GMACH.hm.tint=GMACH.sh?0xffffff:tm;
   const gw=W.GLW&&GLW.A[0]>0?GLW.A[0]:0,hv=Math.max(Number.isFinite(heat)?cl(heat,0,1):0,gw);if(hv>D.GLOW_MIN){let ct=0;try{ct=Number.isFinite(S.gm.ct)?S.gm.ct:0}catch(e){}if(W.GLW&&GLW.TE[0]>ct)ct=GLW.TE[0];
-   const u=cl((ct-D.GLOW_LO_C)/(D.GLOW_HI_C-D.GLOW_LO_C),0,1),/* v8.07: a szín GLOW_STEPS lépcsőben, hogy a hőfok apró ingadozása ne süttesse újra a fej képkockáit */j=Math.round((D.GLOW_IR0+Math.round(u*D.GLOW_STEPS)/D.GLOW_STEPS*(1-D.GLOW_IR0))*63)*3,g=GMACH.gu;g[0]=GMACH.IR[j];g[1]=GMACH.IR[j+1];g[2]=GMACH.IR[j+2];
+   const u=cl((ct-D.GLOW_LO_C)/(D.GLOW_HI_C-D.GLOW_LO_C),0,1),/* v8.08: a szín GLOW_STEPS lépcsőben, hogy a hőfok apró ingadozása ne süttesse újra a fej képkockáit */j=Math.round((D.GLOW_IR0+Math.round(u*D.GLOW_STEPS)/D.GLOW_STEPS*(1-D.GLOW_IR0))*63)*3,g=GMACH.gu;g[0]=GMACH.IR[j];g[1]=GMACH.IR[j+1];g[2]=GMACH.IR[j+2];
    GMACH.gf.uniforms.uAmt=hv;H.filters=GMACH.gfa}else H.filters=null},
  // a fej i. képkockája és az elmosódás (0…1)
  phase(i,bl){const t=GMACH.fr[i],s=GMACH.hs,m=GMACH.hm;if(t&&s.texture!==t)s.texture=t;m.alpha=bl*D.SPIN_BLUR_A;m.visible=bl>.01},

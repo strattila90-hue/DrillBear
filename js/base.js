@@ -63,7 +63,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  /* v7.19 K0: érintőképernyős eszközön Auto módban DPR_CAP fölötti kijelzőn a natív lépcső (0) tiltva – a telefonos mérés szerint a natív
     felbontásra (3,25×) lépés után a 2D-s játéktér elvesztette a grafikus gyorsítást, és csak az app újraindítása hozta vissza */
  DPR_CAP:2,
- /* v8.07: számítógépen a lépcső a játéktér képpontszámát is korlátozza (0 = nincs korlát): átlagos monitoron a DPR 1, ott a 2× / 1,5× lépcső semmit
+ /* v8.08: számítógépen a lépcső a játéktér képpontszámát is korlátozza (0 = nincs korlát): átlagos monitoron a DPR 1, ott a 2× / 1,5× lépcső semmit
     sem változtatott, a nagy vászon pedig a telefonénak többszöröse. MIN: ennél kisebb sűrűségre nem megy; START: ennél több képpontnál egy lépcsővel lejjebbről indul */
  PX:Object.freeze([0,1.5e6,9.5e5]),PX_MIN:.65,PX_START:4.2e6,
  area(){const w=+W.innerWidth,h=+W.innerHeight;return w>0&&h>0?w*h:0},
@@ -94,7 +94,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  lrOk(){try{return typeof S==='undefined'||!S.set||S.set.fps==null}catch(e){return true}},
  frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;/* v7.09: a (d) GPU-bontás alatt a minőség nem lép */if(!(ms>0&&ms<1e3))return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
   const lok=Gov.lrOk();if(!lok){if(Gov.lr)Gov.lr=0;Gov.c60=0}const pm=Gov.per(),sl=pm*Gov.SLOW_K,fa=pm*Gov.FAST_K;
-  if(Gov.ema>sl){Gov.lowT+=Gov.ema>Math.max(sl,Gov.SLOW_MS)*Gov.BAD_K?2*ms:ms;/* v8.07: nagyon lassú (kb. 23 fps alatti) képnél fele idő alatt lép */Gov.highT=0}else if(Gov.ema<fa){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
+  if(Gov.ema>sl){Gov.lowT+=Gov.ema>Math.max(sl,Gov.SLOW_MS)*Gov.BAD_K?2*ms:ms;/* v8.08: nagyon lassú (kb. 23 fps alatti) képnél fele idő alatt lép */Gov.highT=0}else if(Gov.ema<fa){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
   const last=Gov.RS.length-1,rm=Gov.rsMin();if(!Gov.natV&&Gov.rs<rm)Gov.rs=rm;
   if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=pm;
    if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}

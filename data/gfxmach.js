@@ -40,7 +40,7 @@ W.GMDATA=F({
  HEAD_X0:-1.84,HEAD_Y0:-2.24,HEAD_W:250/96,HEAD_H:430/96,
  // v8.02: előre sütött képkockák (tools/head3d.py, 96 px/m): NB penge körben, egy pengeosztásnyi forgás N kockában, a lapon COLS oszlopban
  SPIN_N:20,SPIN_COLS:5,SPIN_NB:6,SPIN_W:250,SPIN_H:430,
- SPIN_BLUR_A:0,              // nagy fordulaton a kockák átlagának átlátszatlansága × SPIN.blur; v8.07: 0 – az átlagkép sima kúppá mosta a domború fejet (kevés képkockánál mindig), a pengék mindig élesen látszanak
+ SPIN_BLUR_A:0,              // nagy fordulaton a kockák átlagának átlátszatlansága × SPIN.blur; v8.08: 0 – az átlagkép sima kúppá mosta a domború fejet (kevés képkockánál mindig), a pengék mindig élesen látszanak
  // fúrófej-szintenkénti színezés (S.u.f 0..9): fehér + 30% a szint színe
  HEAD_TINT:[0xe1c9bd,0xdcd6cf,0xeee3c9,0xeaecee,0xe2eaf1,0xc9cacd,0xebfafc,0xc1c2c4,0xe7d8ff,0xffd7ba],
  // izzás: a vágóél hőmérséklete (S.gm.ct, °C) az ironbow skálán (data/bridge.js IRON), erőssége a hő (0..1)

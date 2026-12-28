@@ -11,7 +11,7 @@ W.MBKDATA=Object.freeze({
  HEAD_SMAX:96,     // px/m: a fej képkockái (GMDATA.SPIN_N) ennél nagyobb léptékben nem sülnek (a forrásuk 96 px/m)
  BLUR_Q:2,         // a forgás-elmosódás fokai (0 = nincs, BLUR_Q = teljes)
  DIRT_Q:16,        // a kosz (HMUD.v 0…1) fokai
- COPY:true,        // sütés a Pixi-vászonról másolva (visszaolvasás nélkül), ha elfér rajta (v8.07)
+ COPY:true,        // sütés a Pixi-vászonról másolva (visszaolvasás nélkül), ha elfér rajta (v8.08)
  HEAT_Q:8,         // a hőizzás színének fokai (a GLW / ironbow színtábla mentén)
  HYST:.75,        // lépcsőnyi hiszterézis (a lépték és a körvonal kerekítésén): a határon ingadozó érték nem süt újra
  STABLE:8,         // ennyi változatlan lépték-lépcsős képkocka után süt (addig a régi út; mint MLAY.STABLE)

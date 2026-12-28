@@ -40,7 +40,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
    if(H){GM.dirt.visible=false;hd.visible=true;hd.position.set(0,0);if(ha)ha.visible=false;if(hd.filters)GM.gf.uniforms.uAmt=C.uq(KK[7],D.HEAT_Q)}
    else{hd.visible=false;GM.dirt.alpha=C.uq(KK[5],D.DIRT_Q)*W.GMDATA.DIRT_MAX;GM.dirt.visible=GM.dirt.alpha>.01}
    const M=GM.M;M.a=s;M.b=0;M.c=0;M.d=s;M.tx=D.PAD_PX-x0*s;M.ty=D.PAD_PX-y0*s;r.transform.setFromMatrix(M);
-   /* v8.07: ha a kép elfér a Pixi-vásznon, oda rajzol, és onnan másol egy 2D-vászonra: ez a videokártyán belül marad. A visszaolvasás (extract)
+   /* v8.08: ha a kép elfér a Pixi-vásznon, oda rajzol, és onnan másol egy 2D-vászonra: ez a videokártyán belül marad. A visszaolvasás (extract)
       megállítja a videokártyát – asztali gépen ez akadt minden új fej-képkockánál. A Pixi-vásznat a képkocka többi rajza úgyis újrarajzolja. */
    const V=G.view,d=W.document;if(D.COPY&&V&&w<=V.width&&h<=V.height&&d&&d.createElement){const c=d.createElement('canvas');c.width=w;c.height=h;const g=c.getContext&&c.getContext('2d');
     if(g){R.render(r,{clear:true});g.drawImage(V,0,0,w,h,0,0,w,h);cv=c;MBK.st.copy++}}

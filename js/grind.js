@@ -16,7 +16,7 @@ const rgb=c=>{if(typeof c!=='string'||c[0]!=='#'||c.length<7)return DEF_RGB;let 
 const CS=(r,g,b)=>W.COLC?COLC.rgb(r,g,b):'rgb('+(r|0)+','+(g|0)+','+(b|0)+')',CA=v=>W.COLC?COLC.a(v):Math.round(v*1000)/1000;
 const sh=(c,f)=>{const r=c[0],g=c[1],b=c[2];return f<0?CS(r*(1+f)|0,g*(1+f)|0,b*(1+f)|0):CS(r+(255-r)*f|0,g+(255-g)*f|0,b+(255-b)*f|0)};
 /* a fúrófej elülső kontúrja (gép-lokális méter): s∈[-1,1] a két oldal között, s=0 a csúcs.
-   v8.07: a domború fej valódi körvonala (data/jturn.js CONE: a csúcstól a legszélesebb pontig, egyenletes ívhosszal) – a régi, hegyes kúp
+   v8.08: a domború fej valódi körvonala (data/jturn.js CONE: a csúcstól a legszélesebb pontig, egyenletes ívhosszal) – a régi, hegyes kúp
    vonalán a törmeléksáv letakarta a kupola két oldalát, és a fej fúrás közben hegyesnek látszott. */
 const NP=32,PX=new Float64Array(NP+1),PY=new Float64Array(NP+1);let BX=-1.02,BY=2.08,PR=false;
 function prof(){const C=W.JTDATA&&W.JTDATA.CONE;if(!C||C.length<3)return false;let w=0;for(let i=1;i<C.length;i++)if(C[i][1]>C[w][1])w=i;const n=C.length-1;let L=0;
