@@ -21,7 +21,7 @@ document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc'&&c.id
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 DX.can=k=>DEP.gain(k)&&S.cash>=price(k)&&!(W.FREEZE&&FREEZE.DEPOT);
 // egy mérőgomb: maga a gomb telik alulról (pct 0..1), középen a rajz, rajta a felirat; zöld, ha fejleszthető. Az ár és a részletek a koppintásra nyíló ablakban.
-DX.btn=(k,act,fid,pct,ic,name,sid,sub)=>`<button class="du-tile${k&&DX.can(k)?' ntf':''} upT${k&&DX.can(k)?' ok':''}"${k?` id="up_${k}"`:''} onclick="${act}"><s class="fl"${fid?` id="${fid}"`:''} style="height:${(Math.max(0,Math.min(1,pct||0))*100).toFixed(1)}%"></s><span class="ic">${ic}</span><b>${name}</b><span class="vv"${sid?` id="${sid}"`:''}>${sub}</span></button>`;
+DX.btn=(k,act,fid,pct,ic,name,sid,sub)=>`<button class="du-tile upT${k&&DX.can(k)?' ok':''}"${k?` id="up_${k}"`:''} onclick="${act}"><s class="fl"${fid?` id="${fid}"`:''} style="height:${(Math.max(0,Math.min(1,pct||0))*100).toFixed(1)}%"></s><span class="ic">${ic}</span><b>${name}</b><span class="vv"${sid?` id="${sid}"`:''}>${sub}</span></button>`;
 DX.lvT=k=>{const l=DEP.lvl(k);return l>=MAXLV?'MAX':'Lv '+(l+1)};
 function tile(k){const m=k==='m'&&W.DUI;return DX.btn(k,`DX.open('${k}')`,'',(DEP.lvl(k)+1)/(MAXLV+1),pic(k),NAMES[k].replace(/ószalag$/,L('ó\u00ADszalag','ószalag')),m?'dtTt':'',m?DUI.train():DX.lvT(k))}
 // a Depó kapacitása a jelenet fölötti gomb (js/depotui.js); itt a szalag, a vagonok és a mozdony

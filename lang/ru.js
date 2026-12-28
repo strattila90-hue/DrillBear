@@ -1727,7 +1727,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"лавовое озеро в жерле",
 "rust heap":"груда ржавчины",
 "patched":"залатанный",
-"riveted brass":"клёпаная латунь",
+"riveted boiler steel":"клёпаная котельная сталь","nanodiamond":"наноалмаз","superhard material":"сверхтвёрдый материал","riveted brass":"клёпаная латунь",
 "titanium":"титан",
 "nano carbon fabric":"наноуглеродная ткань",
 "iridescent alloy":"переливчатый сплав",

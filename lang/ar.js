@@ -1711,7 +1711,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"بحيرة الحمم في الفوهة",
 "rust heap":"كومة صدأ",
 "patched":"مرقّع",
-"riveted brass":"نحاس أصفر مبرشم",
+"riveted boiler steel":"فولاذ مراجل مبرشم","nanodiamond":"ألماس نانوي","superhard material":"مادة فائقة الصلابة","riveted brass":"نحاس أصفر مبرشم",
 "titanium":"تيتانيوم",
 "nano carbon fabric":"نسيج نانو كربوني",
 "iridescent alloy":"سبيكة قزحية",

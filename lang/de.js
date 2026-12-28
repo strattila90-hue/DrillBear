@@ -1711,7 +1711,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"der Lavasee im Schlot",
 "rust heap":"Rosthaufen",
 "patched":"geflickt",
-"riveted brass":"genietetes Messing",
+"riveted boiler steel":"genieteter Kesselstahl","nanodiamond":"Nanodiamant","superhard material":"superhartes Material","riveted brass":"genietetes Messing",
 "titanium":"Titan",
 "nano carbon fabric":"Nanokarbongewebe",
 "iridescent alloy":"schillernde Legierung",

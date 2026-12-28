@@ -1,5 +1,6 @@
 # A Műhely alkatrész-rajzai szintenként (v7.83): a tulajdonos rajzaiból (tools/ws/*.webp) minden szint más anyagból.
 #   python3 tools/ws_parts.py             a szintképek: assets/ws/<modul><szint>.webp
+#   python3 tools/ws_parts.py hf          csak a megadott részek (h páncél, f fúrófej: a tools/ladder.py egymásra épülő sora)
 #   python3 tools/ws_parts.py cut <kép>   az alkatrészek kivágása a tulajdonos tablójából (1500 × 2000 arányú kép)
 # Az anyagok sora a data/lvcol.js MAT-tal egyezik (1 rozsdatemető … 10 olvadt idegen acél); a lánctalp 5 anyaga a TRK soré.
 import os,sys,numpy as np
@@ -55,11 +56,26 @@ def widman(h,w,seed):
         le=r.uniform(90,240,n)[z];ph=r.uniform(0,400,n)[z];wd=r.uniform(9,17,n)[z];on=(((u+ph)%(le*1.7))<le)&(f<wd)
         br=r.uniform(.55,1,n)[z];new=on&(B==0);B=np.where(new,br,B);E=np.maximum(E,np.where(new&((f<1.6)|(f>wd-1.6)),1.,0))
     return B,E
+def ladder_part(k,lv,l,rgb,al,t,V,warm):
+    # páncél és fúrófej: a gépen látható, egymásra épülő sor (tools/ladder.py)
+    import machskin as M
+    h,w=al.shape;s=np.full((h,w,1),.93)*(1-.75*blur(warm.astype(float),1.2)[...,None]);dm=1-np.clip((blur(np.abs(V-blur(V,2)),4)-.03)/.03,0,1)
+    # a táblák követik a rajz térbeli alakját: a páncél ferde henger, a fúrófej a csúcsa köré gyűrűző kúp
+    y,x=np.mgrid[0:h,0:w].astype(float);Y,X=np.nonzero(al>.5);x0,x1,y0,y1=X.min(),X.max(),Y.min(),Y.max()
+    if k=='h':
+        u=y-.17*(x-x.mean());q=u[al>.5];v=np.clip((u-q.min())/(q.max()-q.min())*2-1,-1,1);x=x+.13*w*np.sqrt(1-v*v);y=np.arcsin(v*.97)*.5*(q.max()-q.min())+3*96
+    else:
+        cx,cy=x0+.93*(x1-x0),y0+.60*(y1-y0);y=np.hypot(x-cx,(y-cy)*.86);x=np.arctan2(np.mgrid[0:h,0:w][0]-cy,cx-np.mgrid[0:h,0:w][1])*150*6/(2*np.pi)*1.27
+    P=M.ladder.maps(M.pats(h,w,1.25,8),y/1.25,x/1.25)
+    o=M.mat(l,rgb,t,P,s,np.clip((V-.02)/.12,0,1),None,dm);out=Image.fromarray((np.dstack([o,al])*255).astype('uint8'),'RGBA')
+    if l>=7:g=blur(al,16)*(1-al)*(.5 if l==7 else .95);G=np.zeros((h,w,4));G[...,:3]=H('#28d6f0');G[...,3]=np.clip(g*1.3,0,1);G=Image.fromarray((G*255).astype('uint8'),'RGBA');G.alpha_composite(out);out=G
+    out.thumbnail((W_PX,W_PX),1);out.save(f'{OUT}/{k}{lv+1}.webp',quality=82,method=6)
 def make(a):
     k,lv,l=a;im=Image.open(f'{SRC}/{k}.webp').convert('RGBA');P=46;c=Image.new('RGBA',(im.width+2*P,im.height+2*P));c.paste(im,(P,P));A=np.asarray(c,float)/255;h,w=A.shape[:2]
     rgb,al=A[...,:3],A[...,3].copy();mx,mn=rgb.max(2),rgb.min(2);sat=(mx-mn)/np.maximum(mx,1e-3);V=rgb@[.35,.5,.15]
     q=np.quantile(V[al>.5],[.12,.97]);t=np.clip((V-q[0])/(q[1]-q[0]),0,1)**.85
     warm=(sat>.38)&(rgb[...,0]>rgb[...,2]);trim=blur((warm&(k not in('t','l'))) | ((~warm)&(k=='t')),1.5)   # a kontrasztos díszítés kevésbé vált színt
+    if k in('h','f') and 0<l<9:return ladder_part(k,lv,l,rgb,al,t,V,warm)
     d,m,L=map(H,R[l]);tt=t[...,None];ramp=np.where(tt<.5,d+(m-d)*tt*2,m+(L-m)*(tt*2-1))
     s=(.92-.5*trim)[...,None] if l not in(0,9) else .92
     o=rgb*(1-s)+ramp*s;glow=np.zeros((h,w,3));N=noise(h,w,7,3+l);aura=None
@@ -107,4 +123,5 @@ if __name__=='__main__':
     if len(sys.argv)>2 and sys.argv[1]=='cut':cut(sys.argv[2]);sys.exit()
     os.makedirs(OUT,exist_ok=True)
     J=[(k,l,l) for k in 'dhftcg' for l in range(10)]+[('l',i,m) for i,m in enumerate((0,3,5,10,9))]
+    if len(sys.argv)>1:J=[j for j in J if j[0] in sys.argv[1]]   # csak a megadott részek, pl. hf
     with Pool(4) as p:p.map(make,J)

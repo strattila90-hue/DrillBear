@@ -1711,7 +1711,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"lávové jezero v sopouchu",
 "rust heap":"hromada rzi",
 "patched":"záplatované",
-"riveted brass":"nýtovaná mosaz",
+"riveted boiler steel":"nýtovaná kotlová ocel","nanodiamond":"nanodiamant","superhard material":"supertvrdý materiál","riveted brass":"nýtovaná mosaz",
 "titanium":"titan",
 "nano carbon fabric":"nanouhlíková tkanina",
 "iridescent alloy":"duhová slitina",

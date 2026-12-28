@@ -1711,7 +1711,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"मुख की लावा झील",
 "rust heap":"ज़ंग का ढेर",
 "patched":"पैबंद लगा",
-"riveted brass":"कीलकित पीतल",
+"riveted boiler steel":"कीलकित बॉयलर इस्पात","nanodiamond":"नैनो हीरा","superhard material":"अति-कठोर पदार्थ","riveted brass":"कीलकित पीतल",
 "titanium":"टाइटेनियम",
 "nano carbon fabric":"नैनो कार्बन वस्त्र",
 "iridescent alloy":"इंद्रधनुषी मिश्रधातु",

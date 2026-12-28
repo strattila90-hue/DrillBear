@@ -1727,7 +1727,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"el lago de lava de la chimenea",
 "rust heap":"montón de óxido",
 "patched":"remendado",
-"riveted brass":"latón remachado",
+"riveted boiler steel":"acero de caldera remachado","nanodiamond":"nanodiamante","superhard material":"material superduro","riveted brass":"latón remachado",
 "titanium":"titanio",
 "nano carbon fabric":"nanotejido de carbono",
 "iridescent alloy":"aleación iridiscente",

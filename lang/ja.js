@@ -1711,7 +1711,7 @@ W.I18N_PACK={
 "the lava lake in the vent":"火口の溶岩湖",
 "rust heap":"さびの山",
 "patched":"つぎはぎ",
-"riveted brass":"リベット留め真鍮",
+"riveted boiler steel":"リベット留めボイラー鋼","nanodiamond":"ナノダイヤモンド","superhard material":"超硬質素材","riveted brass":"リベット留め真鍮",
 "titanium":"チタン",
 "nano carbon fabric":"ナノカーボン織物",
 "iridescent alloy":"虹色合金",
