@@ -10,15 +10,17 @@ let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,
 const put=(q,a,b,c,e)=>{const s=D2.s;q.x=(a-D2.cx-D2.cam)*s;q.y=(b+D2.cy)*s;q.w=c*s;q.h=e*s};
 const D2={s:1,
  // a kép léptéke (képpont/m), bal széle, alja és a kamera útja w x h képpontos vászonnál; o: újrahasznosított eredmény
- fit(w,h,o){w=Math.max(1,+w||1);h=Math.max(1,+h||1);const s=Math.max(Math.min(w/C.W,h/C.H),w/C.W_MAX),vw=w/s,vh=h/s,all=C.RIGHT-C.X;o.s=s;o.cx=vw>=all?(C.X+C.RIGHT-vw)/2:C.X;o.cy=vh-C.BOT+Math.max(0,C.H-vh)*C.LOW;o.pan=Math.max(0,C.RIGHT-(o.cx+vw));o.load=cl(C.LOAD-vw/2-o.cx,0,o.pan);o.tilt=cl(C.TILT-vw-o.cx,0,o.pan);o.gk=cl(Math.min(w/C.REF[0],h/C.REF[1]),C.GK[0],C.GK[1]);return o},
+ fit(w,h,o,bar){w=Math.max(1,+w||1);h=Math.max(1,+h||1);const s=Math.max(Math.min(w/C.W,h/C.H),w/C.W_MAX),vw=w/s,vh=h/s,all=C.RIGHT-C.X;o.s=s;o.cx=vw>=all?(C.X+C.RIGHT-vw)/2:C.X;o.cy=vh-Math.max(C.BOT-Math.max(0,C.H-vh)*C.LOW,C.FREE+(bar>0&&bar<h/3?bar:0)/s);o.pan=Math.max(0,C.RIGHT-(o.cx+vw));o.load=cl(C.LOAD-vw/2-o.cx,0,o.pan);o.tilt=cl(C.TILT-vw-o.cx,0,o.pan);o.gk=cl(Math.min(w/C.REF[0],h/C.REF[1]),C.GK[0],C.GK[1]);return o},
  // hová nézzen a kamera: ürítéskor a gépre, vagontöltéskor a silóra, induló és érkező vonatnál a mozdonyra
  aim(){const F=W.DLF;if(F.L.ph!==0||F.hold)return F.L.ph>1&&F.L.ph<4?D2.tilt:0;if(DEP.trainAway())return Number.isFinite(F.off())?D2.pan:0;return F.full?D2.pan:F.load||F.act().k==='load'?D2.load:0},
  load:0,tilt:0,cx:0,cy:0,pan:0,cam:0,n:0,err:'',fail:0,ms:0,
  tr(t){return W.I18N&&I18N.tr?I18N.tr(t):t},
+ // a kezelőgombok magassága a kép aljától (képpont)
+ bar(cv){try{const g=document.getElementById('d2go'),r=g&&g.getBoundingClientRect(),c=cv.getBoundingClientRect();return r&&r.height>0?Math.max(0,c.bottom-r.top):0}catch(e){return 0}},
  size(cv){const nw=cv.clientWidth|0,nh=cv.clientHeight|0;if(nw<40||nh<40)return false;let nd=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);nd=Math.min(C.DPR,nd);
   const q=D2.dusk(),bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
   if(nw===w&&nh===h&&nd===d&&q===day&&L0)return true;w=nw;h=nh;d=nd;day=q;
-  D2.fit(w,h,D2);gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);
+  D2.fit(w,h,D2,D2.bar(cv));gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);
   L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);D2.n++;face=D2.faces(face);return true},
  // a napszak fokozata; csak percenként egyszer számolva
  dusk(){const n=Date.now();if(n-dt0>6e4||n<dt0){dt0=n;const t=new Date();dn=Math.round(W.D2Y.day(t.getHours()+t.getMinutes()/60)*8)/8}return dn},

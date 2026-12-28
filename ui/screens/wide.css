@@ -1,0 +1,56 @@
+/* ui/screens/wide.css – v8.10: széles kijelző (html.wide: js/desk.js, core/gfx/viewmode.js). A menü bal oldali oszlop, a Fúrás műszerfala jobb oldali oszlop,
+   középen teljes magasságú a világ. --wz: az oszlopok nagyítása; dron: a Fúrás lap van nyitva. Telefonon és álló táblagépen semmi nem érvényes ebből. */
+html.wide{--rl:calc(150px*var(--wz,1));--dw:calc(410px*var(--wz,1));--wcx:50%}
+html.wide.dron{--wcx:calc((100vw + var(--rl) - var(--dw))/2)}
+html.wide body:not(.cin){padding-left:var(--rl)}
+/* ---- a menüoszlop ---- */
+html.wide:root[data-theme="hd2d"] #nv{position:fixed;left:0;top:0;bottom:0;width:150px;height:auto;box-sizing:border-box;zoom:var(--wz,1);z-index:20;flex-direction:column;gap:6px;padding:8px;border-top:0;border-right:2px solid #b0813f;background:linear-gradient(90deg,#2a1d12,#140d08)}
+html.wide:root[data-theme="hd2d"] #nv .du-btn.du-btn--nav{flex:1 1 0;width:100%;min-height:0;flex-direction:column}
+html.wide #nv .du-btn--nav .ni{flex:0 1 74px;min-height:0;width:100%}
+html.wide #nv .ni img{max-width:118px;height:100%}
+html.wide #nv .du-btn--nav .nl{flex:none;width:100%;font-size:calc(23px*var(--nf,1));line-height:26px}
+html.wide #nv .ns{display:block;flex:none;font-size:14px;line-height:17px}
+html.wide #nv .nb{height:5px;margin-top:2px;flex:none}
+html.wide #nv .nc{inset-inline-end:8px;top:6px;min-width:23px;height:23px;line-height:23px;border-radius:12px;font-size:15px}
+/* ---- Fúrás ---- */
+html.wide.dron #top{position:fixed;right:0;top:0;width:410px;box-sizing:border-box;zoom:var(--wz,1);z-index:21;height:46px;border-left:2px solid #b0813f}
+html.wide.dron #top .brand{display:none}
+html.wide.dron #top #dSt .dT,html.wide.dron #top #dSt .dX{display:none}
+html.wide.dron #top #dSt .dAl b{display:none}
+html.wide.dron #v.dr{position:relative;padding:0}
+html.wide.dron #v.dr>.playw{position:absolute;left:0;top:0;bottom:0;right:var(--dw);height:auto;margin:0}
+html.wide.dron #v.dr>.playw>#stage{height:100%;margin:0}
+html.wide #v .dock.hudB.cdk{box-sizing:border-box;border-left:2px solid #b0813f;flex-direction:column;justify-content:flex-end;--gh:auto}
+html.wide .cdk .hbRow{flex:0 0 auto}
+html.wide .cdk .c-ins{min-height:0;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:4px}
+html.wide .cdk .c-ins .dGr{min-height:0;flex-direction:column;gap:8px;width:100%}
+html.wide .cdk .c-ins .dGr>*{flex:1 1 0;min-height:0;width:100%;max-width:none}
+html.wide .cdk .c-ins .dGr canvas.dG{max-height:210px;min-height:60px;margin:auto 0}
+html.wide .cdk .cTg.du-btn{display:none}
+/* a játéktéren lebegő elemek a világ közepéhez és széléhez igazodnak */
+html.wide #homeBig{right:16px;bottom:16px}
+html.wide.dron #wrnB{left:calc(var(--rl) + 12px)!important;right:calc(var(--dw) + 12px)!important;width:auto!important;max-width:520px}
+html.wide.dron #shP,html.wide.dron #rgP,html.wide.dron #almP,html.wide.dron .cdnBox,html.wide.dron #anPill,html.wide.dron #srfCard,html.wide.dron #stoCard,html.wide.dron #awCard{right:auto}
+/* ---- a többi fül: a menüoszlop mellett maradó teljes hely ---- */
+html.wide #v:not(.dr)>*{max-width:1240px}
+html.wide #v.wsv>*,html.wide #v.dp1>*{max-width:none}
+html.wide #v.cols{padding:14px 22px}
+html.wide #v.cols>.colw{columns:2;column-gap:26px;max-width:1500px}
+html.wide #v.cols>.colw>*{break-inside:avoid}
+html.wide #v.cols>.colw>:is(h2,h3,h4){break-after:avoid;margin-top:0}
+/* a régi szabályok !important értékei ellen: az első réteg !important-ja az erősebb */
+@layer dsbase{
+html.wide.dron #wrnB{left:calc(var(--rl) + 12px)!important;right:calc(var(--dw) + 12px)!important;width:auto!important;max-width:520px}
+
+html.wide:root[data-theme="hd2d"] #nv .du-btn.du-btn--nav{padding:4px 3px 6px!important}
+html.wide #nv .du-btn--nav .ni{height:auto!important}
+html.wide.dron #top #tbU{display:none!important}
+html.wide.dron #hd{font-size:14px!important}
+html.wide:root.dron body #toast#toast{position:fixed!important;left:var(--rl)!important;right:var(--dw)!important;top:0!important;height:24px!important;max-height:24px!important;line-height:24px!important;font-size:14px!important;background:none!important}
+html.wide:root.dron body #toast#toast.tshow{background:var(--plate-note)!important}
+html.wide #v .dock.hudB.cdk{position:absolute!important;left:auto!important;right:0!important;top:calc(46px)!important;bottom:0!important;width:410px!important;max-width:none!important;height:auto!important;margin:0!important;zoom:var(--wz,1)!important;display:flex!important}
+html.wide .cdk .c-ins{flex:1 1 0!important;display:flex!important}
+html.wide .cdk .c-ins .dGr{flex:1 1 0!important;display:flex!important}
+html.wide .cdk .c-ins .dGr canvas.dG{width:100%!important;height:100%!important}
+html.wide.dron #shP,html.wide.dron #rgP,html.wide.dron #almP,html.wide.dron .cdnBox,html.wide.dron #anPill,html.wide.dron #srfCard,html.wide.dron #stoCard,html.wide.dron #awCard{left:var(--wcx)!important}
+}

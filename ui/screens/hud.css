@@ -318,12 +318,12 @@ body:not([data-tab="0"]) #stoCard,body:not([data-tab="0"]) #srfCard{display:none
 .hbSide{max-width:420px}
 .hbFn{max-width:420px}
 @media (min-width:700px){
- .hbRow{justify-content:center;gap:22px}
- .hbSide{flex:0 1 420px}
+ html:not(.wide) .hbRow{justify-content:center;gap:22px}
+ html:not(.wide) .hbSide{flex:0 1 420px}
  .dock.hudB .lcd{max-width:640px;margin:0 auto 6px!important}
  .gauges.hudR{right:34px}
 }
-@media (min-width:700px){.hbRow{grid-template-columns:auto 420px;justify-content:center}}
+@media (min-width:700px){html:not(.wide) .hbRow{grid-template-columns:auto 420px;justify-content:center}}
 .gauges.hudR{top:clamp(90px,30%,150px)}
 @media (max-height:760px){.gauges.hudR canvas{height:62px}.gauges.hudR canvas.gi-olive{height:56px}.gauges.hudR{gap:6px}}
 @media (max-width:400px){
@@ -505,7 +505,7 @@ body.cin #mmap{display:none!important}
 .hbSide #bBK:active b{transform:translateY(2px);box-shadow:0 1px 0 #3a0a05,0 1px 2px rgba(0,0,0,.6),0 0 0 2px #2a2622,0 0 0 3px #8a8d92,0 0 12px rgba(255,60,40,.7)}
 .hbSide #bBK:active{transform:none}
 /* szélesebb kijelzőn sem nyúlik szét (nincs üres hézag a sorokban) */
-@media (min-width:700px){.hbRow{grid-template-columns:auto 270px;justify-content:center;gap:16px}.hbSide{flex:none;max-width:270px}}
+@media (min-width:700px){html:not(.wide) .hbRow{grid-template-columns:auto 270px;justify-content:center;gap:16px}html:not(.wide) .hbSide{flex:none;max-width:270px}}
 @media (max-width:380px){.joy.lev{width:124px;height:124px}.hbSide{height:136px}.hbMid,.hbMid .gauges.hudG,.hbMid .gauges.hudG canvas{height:68px}.hbMid .gauges.hudG{grid-template-columns:18px 18px minmax(0,1fr) minmax(0,1fr)}
  .hbSide #bBK .bl{font-size:8.5px!important;max-width:54px}.hbSide #bSP .spl{font-size:9px!important}}
 @media (prefers-reduced-motion:reduce){.lvH .lvK{transition:none}.lvH.kk .lvT{animation:none}}

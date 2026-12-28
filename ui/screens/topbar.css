@@ -67,7 +67,7 @@ body.cin #top,body.cin #nv{display:none!important}
 /* v5.62 – Depó: ürítés közben a kifizetés azonnali; a fejléc pénzösszege zölden felvillan, amikor jóváírás érkezik */
 #hd.cashUp{animation:cashUp .65s ease-out}
 @media (prefers-reduced-motion:reduce){#hd.cashUp{animation:none}}
-html.dsk #top,html.dsk #nv{zoom:var(--uis,1)}
+html.dsk:not(.wide) #top,html.dsk:not(.wide) #nv,html.wide:not(.dron) #top{zoom:var(--uis,1)}
 /* v5.94: kompakt játékképernyő – játék közben (html.cdkon) egy soros fejléc (állapotsor beköltözik) és csak ikonos navigáció */
 html.cdkon #top{min-height:0;padding:3px 8px;align-items:center;gap:8px;flex-wrap:nowrap}
 html.cdkon #top .rg{gap:6px;flex:none}

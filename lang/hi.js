@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"साइलो का गेट खोलता है",
 "the cars fill one by one":"डिब्बे एक-एक करके भरते हैं",
 "the bin rolls back into the machine":"टंकी मशीन में वापस जाती है",
+"{0} deep":"गहराई {0}",
+"1 upgrade":"1 अपग्रेड",
+"{0} upgrades":"{0} अपग्रेड",
+"{0}% full":"{0}% भरा",
+"Train ready":"ट्रेन तैयार",
+"New page":"नया पन्ना",
+"1 scene":"1 दृश्य",
+"{0} scenes":"{0} दृश्य",
+"starts {0} down":"{0} की गहराई पर शुरू",
 };
 })(typeof window!=='undefined'?window:globalThis);

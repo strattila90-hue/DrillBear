@@ -20,7 +20,10 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
  pd:null,pid:null,t0:0,stopTap:false,snapX:null,sk:-1,je:null,
  el(){return typeof document!=='undefined'&&document.getElementById?document.getElementById('joy'):null},
  // sebesség-szorzó: teljes; billentyűzeten Shift + irány = lassú menet
- k(){try{if(typeof S==='undefined'||S.st==='H'||S.st==='idle')return 1;if(W.KB&&KB.slow&&KB.last&&KB.last.st===S.st)return KB.SLOW||.25;if(JOY.g>0&&S.depth<=.01&&(S.st==='L'||S.st==='R'))return W.DRVC.speed(JOY.g,W._hv)}catch(e){}return 1},
+ // v8.10: dt-vel hívva (js: a szimuláció lépése) a felszínen álló helyzetből fokozatosan gyorsul; rv: a pillanatnyi szorzó, rs: melyik irányhoz tartozik
+ rv:0,rs:'',
+ k(dt){const to=JOY.k0();let s='';try{s=S.depth<=.01&&(S.st==='L'||S.st==='R')?S.st:''}catch(e){}if(!s||!(dt>=0)){if(!s)JOY.rs='';return to}if(JOY.rs!==s){JOY.rs=s;JOY.rv=0}return JOY.rv=W.DRVC.ramp(JOY.rv,to,dt)},
+ k0(){try{if(typeof S==='undefined'||S.st==='H'||S.st==='idle')return 1;if(W.KB&&KB.slow&&KB.last&&KB.last.st===S.st)return KB.SLOW||.25;if(JOY.g>0&&S.depth<=.01&&(S.st==='L'||S.st==='R'))return W.DRVC.speed(JOY.g,W._hv)}catch(e){}return 1},
  /* v7.95: fokozatok. A felszínen g a sebességfokozat (0: nincs, rendes sebesség; 1 lassú, 2 rendes, 3 gyors), föld alatt a kanyar szűkülő íve (js/arc.js) */
  g:0,
  // a kijelzett fokozat (1–3) a d nyílon, vagy 0
@@ -80,7 +83,7 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
   if(JOY.snapX!=null){if(!(st==='L'||st==='R'))JOY.snapX=null;else if(Math.abs(S.x-JOY.snapX)<=JOY.SNAP_OK||(st==='R'&&S.x>JOY.snapX)||(st==='L'&&S.x<JOY.snapX)){S.x=JOY.snapX;JOY.snapX=null;JOY.dir=null;JOY.go('D')}}
   if(JOY.dir&&st==='idle'&&!(W.HYD&&HYD.on&&HYD.on())&&JOY.snapX==null)JOY.dir=null;if(!JOY.dir||!surf())JOY.g=0;
   if(typeof document!=='undefined'&&document.getElementById){const js=document.getElementById('jSt'),mv=JOY.moving();if(js&&js._mv!==mv){js._mv=mv;js.classList.toggle('stop',mv);if(mv){js.setAttribute('data-stop',L('ÁLL','STOP'));js.setAttribute('role','button');js.setAttribute('aria-label',L('ÁLL – a gép megállítása','STOP – halt the machine'))}else{js.removeAttribute('data-stop');js.removeAttribute('role');js.removeAttribute('aria-label')}}}
-  const j=JOY.el(),a=JOY.act();let gd='',gn=0;for(let i=0;i<4&&!gn;i++)if((gn=JOY.gv(DS[i])))gd=DS[i];const k=(surf()?1:0)+2*(DS.indexOf(a)+1)+(JOY.pd?16*(DS.indexOf(JOY.pd)+1):0)+(gn?128*(gn+4*DS.indexOf(gd)):0);if(k===JOY.sk&&j===JOY.je)return;JOY.sk=k;JOY.je=j;
+  if(st==='idle')JOY.rs='';const j=JOY.el(),a=JOY.act();let gd='',gn=0;for(let i=0;i<4&&!gn;i++)if((gn=JOY.gv(DS[i])))gd=DS[i];const k=(surf()?1:0)+2*(DS.indexOf(a)+1)+(JOY.pd?16*(DS.indexOf(JOY.pd)+1):0)+(gn?128*(gn+4*DS.indexOf(gd)):0);if(k===JOY.sk&&j===JOY.je)return;JOY.sk=k;JOY.je=j;
   if(!j||!j.querySelectorAll)return;const sf=surf(),bs=j.querySelectorAll('.kpB');for(let i=0;i<bs.length;i++){const b=bs[i],d=b.getAttribute('data-d');b.classList.toggle('on',d===a);b.classList.toggle('dn',d===JOY.pd);b.classList.toggle('off',d==='U'&&sf);const g=d===gd?gn:0;if(b._g!==g){b._g=g;b.setAttribute('data-g',g)}}}};
 W.JOY=JOY;
 if(typeof document!=='undefined'&&document.addEventListener){

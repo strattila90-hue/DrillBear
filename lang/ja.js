@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"サイロのゲートを開く",
 "the cars fill one by one":"貨車が順番に満たされる",
 "the bin rolls back into the machine":"容器が機械の中へ戻る",
+"{0} deep":"深さ {0}",
+"1 upgrade":"強化 1件",
+"{0} upgrades":"強化 {0}件",
+"{0}% full":"{0}% 満載",
+"Train ready":"列車準備OK",
+"New page":"新しいページ",
+"1 scene":"1 シーン",
+"{0} scenes":"{0} シーン",
+"starts {0} down":"深さ {0} から始まる",
 };
 })(typeof window!=='undefined'?window:globalThis);

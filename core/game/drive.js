@@ -8,6 +8,8 @@ const DRVC={NG,NT,
  gear(g,act,d){g=g|0;if(!act||!(g>0))return 1;return act===d?Math.min(NG,g+1):Math.min(NG,g)-1},
  /* sebességszorzó; hv: a terep szerinti szorzó (0..1): ahol a motor vagy a tapadás már visszafogja a gépet, a gyors fokozat sem ad többet */
  speed(g,hv){const k=D.GEAR[g|0];if(!fin(k))return 1;if(k<=1)return k;return 1+(k-1)*(fin(hv)?Math.max(0,Math.min(1,hv)):1)},
+ /* v8.10: a sebességszorzó dt mp múlva, ha most k és a cél to (a lépésköztől független, zárt képlet) */
+ ramp(k,to,dt){const Z=D.START;if(!fin(to)||to<0)return 1;if(!(dt>=0)||dt>Z.UP_S)return to;k=fin(k)?Math.max(Z.V0,k):Z.V0;if(k>=to)return Math.max(to,k-Z.DEC*dt);const q=Z.A0/Z.A1;return Math.min(to,(k+q)*Math.exp(Z.A1*dt)-q)},
  // a méterenkénti fogyasztás szorzója a sebességszorzóból
  fuel(k){return fin(k)&&k>1?1+D.DRAG_K*(k*k-1):1},
  radius(s){return D.TURN_R[Math.max(0,Math.min(NT-1,s|0))]},

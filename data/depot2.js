@@ -24,7 +24,8 @@ W.DEPOT2=F({
  // X: a bal szél ürítéskor, BOT: a kép alja, RIGHT: a legjobb szél (mozdony); keskeny kijelzőn a kamera vagontöltéskor a LOAD helyre (a kép közepe), emeléskor a TILT-ig (a kép jobb széle: a garat is látszik) úszik
  // LOW: ha a H nem fér ki (fekvő telefon), a hiány ekkora része alul marad le; EASE: követés, HOLD_S: ujjal elhúzva ennyi mp-ig marad ott, DRAG_PX: ennyi képpont után számít húzásnak
  // REF: ekkora szélességnél / magasságnál 1-szeres a műszer (képpont), GK: a műszer legkisebb és legnagyobb nagyítása, TOP: az állapotsáv helye felül (képpont)
- CAM:F({W:21.5,H:30.8,W_MAX:75,X:-15.2,BOT:16.2,LOW:.36,RIGHT:29,LOAD:13.6,TILT:10.4,EASE:1.6,HOLD_S:6,DRAG_PX:8,DPR:2,REF:F([412,560]),GK:F([.75,1.5]),TOP:44,FADE:4}),
+ // FREE: a kerekek alja (m): a kezelőgombok ez alá esnek, különben eltakarnák a vonat kerekeit (v8.10)
+ CAM:F({W:21.5,H:30.8,W_MAX:75,X:-15.2,BOT:16.2,LOW:.36,RIGHT:29,LOAD:13.6,TILT:10.4,EASE:1.6,HOLD_S:6,DRAG_PX:8,DPR:2,FREE:11.6,REF:F([412,560]),GK:F([.75,1.5]),TOP:44,FADE:4}),
  // ---- a gép oldalképe: a játék modelljéből sül (render/depot2/rig.js), a gép saját rendszerében (a előre, b lefelé, m) ----
  RIG:F({
   K:60,BOX:F([-14.7,-5.6,1.05,2.17]),   // a sütés léptéke (képpont/m) és kivágása: a0, b0, a1, b1 (alul a lánctalp alja)

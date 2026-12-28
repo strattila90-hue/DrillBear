@@ -3087,5 +3087,14 @@ W.I18N_PACK={
 "opens the silo gate":"abre la compuerta del silo",
 "the cars fill one by one":"los vagones se llenan uno a uno",
 "the bin rolls back into the machine":"la tolva vuelve a la máquina",
+"{0} deep":"{0} abajo",
+"1 upgrade":"1 mejora",
+"{0} upgrades":"{0} mejoras",
+"{0}% full":"{0}% lleno",
+"Train ready":"Tren listo",
+"New page":"Página nueva",
+"1 scene":"1 escena",
+"{0} scenes":"{0} escenas",
+"starts {0} down":"empieza a {0} de profundidad",
 };
 })(typeof window!=='undefined'?window:globalThis);

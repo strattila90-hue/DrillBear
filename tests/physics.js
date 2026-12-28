@@ -159,7 +159,7 @@ t('raktár-jelző rajzolás: hibátlan, elrejthető (👁 menü), betöltés és
  X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false,'v6.11: alapból rejtve');X.PN.set('cgo',1);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,true);ok(X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));X.PN.set('cgo',0);X.CG.draw({x:P(),w:360,h:600,ts:1000});eq(X.CG.on,false);ok(!X.CG.hit(X.CG.r.x+5,X.CG.r.y+5));
  const fs=require('fs');ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/cargohud.js"></script>'));ok(fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/cargohud.js'"))});
 t('kompakt fejléc: az állapotsor a fejlécbe kerül, a navigáció gombjai felirat nélkül is megnevezettek',()=>{const fs=require('fs'),d=fs.readFileSync(__dirname+'/../js/drillui.js','utf8'),h=fs.readFileSync(__dirname+'/../index.html','utf8'),c=require('./css').legacy();
- ok(/t\.insertBefore\(s,rg\)/.test(d));ok(/aria-label="\$\{n\}"/.test(h));ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
+ ok(/t\.insertBefore\(s,rg\)/.test(d));eq((boot().sb.NAVU.html().match(/aria-label="[^"]+"/g)||[]).length,5);ok(/html\.cdkon #nv \.nl\{display:none\}/.test(c))});
 group('Z38) v5.94: Depó egy képernyőn');
 t('Depó: jelenet, tartályok, csempék és fő gomb egy keretben; nincs Részletek lap; a készlet a Depó kapacitás ablakában',()=>{const g=boot(),X=g.sb,S=g.T.S;S.depth=0;S.x=0;S.fin={};S.cg={Homok:g.T.cap()*.5};const h=X.DEP.html();
  ok(/^<div class="dpW">/.test(h));const top=h;ok(!/dpDet|dpI|dpZ/.test(h));ok(/id="dpc"/.test(top));ok(/id="dtx"/.test(top));ok(/id="upS"/.test(top));ok(/id="dpAct"/.test(top));ok(!/Depó készlet|Tehervonat/.test(top));

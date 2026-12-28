@@ -34,7 +34,7 @@ const BRG={T:['','','','','',''],vF:0,sF:'',nh:0,hv:0,lt:0,t:0,mT:-1e9,ST:null,s
    if(x<X+Wd&&x+w>X&&y<Y+Hd&&y+h>Y)o.push((HEL[i]&&(HEL[i].id||HEL[i].className))+'×'+(r?'rés':'szonár'))}}return o},
  // a lebegő gombok helye és a látható magasság (a kezelőpult fölött) – LAYOUT_MS-onként
  measure(c,now){if(now-BRG.mT<BD().LAYOUT_MS)return false;BRG.mT=now;const H0=c.clientHeight|0;let hv=H0;BRG.nh=0;
-  try{const b=c.getBoundingClientRect(),dk=document.querySelector('.dock.hudB');if(dk&&dk.offsetParent!==null){const a=dk.getBoundingClientRect();if(a.top>b.top+60)hv=a.top-b.top}
+  try{const b=c.getBoundingClientRect(),dk=document.querySelector('.dock.hudB');if(dk&&dk.offsetParent!==null&&!(W.DESK&&DESK.wide)){const a=dk.getBoundingClientRect();if(a.top>b.top+60)hv=a.top-b.top}
    const E=document.querySelectorAll(BD().HUD_SEL);for(let i=0;i<E.length&&BRG.nh<16;i++){const e=E[i];if(e.offsetParent===null)continue;const r=e.getBoundingClientRect();if(r.width<4||r.height<4)continue;
     const k=BRG.nh++;HEL[k]=e;HR[k*4]=r.left-b.left;HR[k*4+1]=r.top-b.top;HR[k*4+2]=r.width;HR[k*4+3]=r.height}}catch(e){}
   BRG.hv=Math.round(cl(hv,Math.min(H0,120),H0));return true},

@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"öffnet den Siloschieber",
 "the cars fill one by one":"die Wagen füllen sich nacheinander",
 "the bin rolls back into the machine":"der Behälter rollt zurück in die Maschine",
+"{0} deep":"{0} tief",
+"1 upgrade":"1 Ausbau",
+"{0} upgrades":"{0} Ausbauten",
+"{0}% full":"{0}% voll",
+"Train ready":"Zug bereit",
+"New page":"Neue Seite",
+"1 scene":"1 Szene",
+"{0} scenes":"{0} Szenen",
+"starts {0} down":"beginnt in {0} Tiefe",
 };
 })(typeof window!=='undefined'?window:globalThis);

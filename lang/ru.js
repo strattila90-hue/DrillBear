@@ -3087,5 +3087,14 @@ W.I18N_PACK={
 "opens the silo gate":"открывает задвижку силоса",
 "the cars fill one by one":"вагоны заполняются по очереди",
 "the bin rolls back into the machine":"бункер возвращается в машину",
+"{0} deep":"{0} вниз",
+"1 upgrade":"1 улучшение",
+"{0} upgrades":"{0}× улучшить",
+"{0}% full":"{0}% полно",
+"Train ready":"Поезд готов",
+"New page":"Новая страница",
+"1 scene":"1 сцена",
+"{0} scenes":"{0} сцен",
+"starts {0} down":"начинается на глубине {0}",
 };
 })(typeof window!=='undefined'?window:globalThis);

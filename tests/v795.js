@@ -39,7 +39,7 @@ const rig=(d,st)=>{const g=boot({pace:1}),S=g.T.S;for(const k of['d','h','t','c'
 const run=(g,n,f)=>{for(let i=0;i<n;i++){const S=g.T.S;S.cg={};g.engineOn();S.fuel=g.T.tank();const e=g.frames(1,16.7);if(e.length)throw new Error(e[0]);if(f&&f(i))return i}return n};
 const tap=(g,d)=>{g.sb.JOY.press(d);g.sb.JOY.release()};
 t('v7.95 felszín: a jobbra nyíl 1–2–3. fokozat, a balra lassít, 1-ről megáll, majd a másik irányba indul; a gyors gyorsabb és többet fogyaszt',()=>{const g=rig(0),S=g.T.S,J=g.sb.JOY,v=[],u=[];S.x=60;
- for(let k=1;k<=3;k++){tap(g,'R');eq(J.g,k);eq(S.st,'R');eq(J.gv('R'),k);run(g,30);g.engineOn();const x=S.x,f=S.fuel;for(let i=0;i<30;i++)g.frames(1,16.7);v.push(S.x-x);u.push((f-S.fuel)/(S.x-x))}
+ for(let k=1;k<=3;k++){tap(g,'R');eq(J.g,k);eq(S.st,'R');eq(J.gv('R'),k);run(g,300);/* v8.10: a fokozat fokozatosan áll be */near(J.rv,g.sb.DRVC.speed(k,g.sb._hv),1e-6);g.engineOn();const x=S.x,f=S.fuel;for(let i=0;i<30;i++)g.frames(1,16.7);v.push(S.x-x);u.push((f-S.fuel)/(S.x-x))}
  ok(v[0]<v[1]*.6&&v[2]>v[1]*1.5,v.map(a=>a.toFixed(2)).join());ok(u[2]>u[1]*1.2,'fogyasztás '+u.join());near(u[0],u[1],u[1]*.05);
  tap(g,'R');eq(J.g,3);eq(S.st,'R');tap(g,'L');eq(J.g,2);eq(S.st,'R');tap(g,'L');eq(J.g,1);tap(g,'L');eq(S.st,'idle');eq(J.g,0);tap(g,'L');eq(S.st,'L');eq(J.g,1);J.halt();eq(S.st,'idle');eq(J.g,0)});
 t('v7.95 felszín: nyomva tartva indul és elengedve megáll; fokozatváltó hosszú nyomás nem állítja meg',()=>{const g=rig(0),S=g.T.S,J=g.sb.JOY;S.x=60;J.press('R');g.advance(400);J.release();eq(S.st,'idle');tap(g,'R');J.press('R');g.advance(400);J.release();eq(S.st,'R');eq(J.g,2)});

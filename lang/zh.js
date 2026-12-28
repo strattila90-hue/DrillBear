@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"打开料仓闸门",
 "the cars fill one by one":"车厢依次装满",
 "the bin rolls back into the machine":"料箱滚回机器内",
+"{0} deep":"深 {0}",
+"1 upgrade":"1 项升级",
+"{0} upgrades":"{0} 项升级",
+"{0}% full":"已满 {0}%",
+"Train ready":"列车就绪",
+"New page":"新的一页",
+"1 scene":"1 个场景",
+"{0} scenes":"{0} 个场景",
+"starts {0} down":"始于 {0} 深处",
 };
 })(typeof window!=='undefined'?window:globalThis);

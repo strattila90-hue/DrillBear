@@ -125,8 +125,8 @@
 @media (max-width:340px){.cdk{--jw:68px}.cdk .joy.kpad .kpB[data-d=L] span,.cdk .joy.kpad .kpB[data-d=R] span{display:none}.cdk .c-ins.mini .dIv .dIvT{display:none}.cdk .c-ins.mini .dIv .dIvI{display:inline-flex}.cdk .enR .tb.sw{padding-inline:1px!important}.cdk .joy.kpad{padding-inline:4px;gap:7px 4px}.cdk .hydSlot{flex-basis:34px}.cdk .enR .dTk{flex-basis:32px}.cdk .enR{gap:3px}.cdk .cOps{min-width:44px}.cdk .enR .tb.sw .rkL{font-size:11px;letter-spacing:-.07em}.cdk .enR .tb.sw .rkV{font-size:12px;letter-spacing:-.07em}.cdk .cH{letter-spacing:0;left:10px}}
 @media (min-width:720px){.cdk .cTg.du-btn{display:none}}
 /* táblagép és asztali nézet: a számlálók egymás mellett, alattuk a két nagy óra – kitöltik a rekeszt */
-@media (min-width:720px){.cdk{--gh:140px}.cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}.cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
-@media (min-width:720px) and (max-width:1023px){#v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
+@media (min-width:720px){html:not(.wide) .cdk{--gh:140px}html:not(.wide) .cdk .c-ins{flex-flow:row wrap;align-content:space-evenly;row-gap:6px}html:not(.wide) .cdk .c-ins .dGr{flex:1 1 100%;gap:8px}}
+@media (min-width:720px) and (max-width:1023px){html:not(.wide) #v .dock.hudB.cdk{grid-template-columns:minmax(280px,.66fr) minmax(0,1fr)!important;--jw:96px;--gh:98px}}
 }
 /* v7.58: 320 px körüli kijelzőn a hosszabb nyelvek kapcsolófeliratai is elférnek */
 @media (max-width:340px){#srfCard .row .b small{font-size:11px;letter-spacing:-.03em}}

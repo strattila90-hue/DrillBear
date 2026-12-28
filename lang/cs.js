@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"otevře šoupě sila",
 "the cars fill one by one":"vozy se plní jeden po druhém",
 "the bin rolls back into the machine":"zásobník se vrací do stroje",
+"{0} deep":"{0} hluboko",
+"1 upgrade":"1 vylepšení",
+"{0} upgrades":"{0}× vylepšit",
+"{0}% full":"{0}% plné",
+"Train ready":"Vlak čeká",
+"New page":"Nová strana",
+"1 scene":"1 scéna",
+"{0} scenes":"{0} scén",
+"starts {0} down":"začíná v hloubce {0}",
 };
 })(typeof window!=='undefined'?window:globalThis);

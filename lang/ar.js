@@ -3072,5 +3072,14 @@ W.I18N_PACK={
 "opens the silo gate":"يفتح بوابة الصومعة",
 "the cars fill one by one":"تمتلئ العربات واحدة تلو الأخرى",
 "the bin rolls back into the machine":"تعود الحاوية إلى داخل الآلة",
+"{0} deep":"عمق {0}",
+"1 upgrade":"تطوير 1",
+"{0} upgrades":"تطوير {0}",
+"{0}% full":"{0}% ممتلئ",
+"Train ready":"القطار جاهز",
+"New page":"صفحة جديدة",
+"1 scene":"مشهد 1",
+"{0} scenes":"مشاهد: {0}",
+"starts {0} down":"يبدأ على عمق {0}",
 };
 })(typeof window!=='undefined'?window:globalThis);

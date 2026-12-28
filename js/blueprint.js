@@ -127,6 +127,8 @@ function parts(body,keys,tot,b){const one=k=>k==='l'?trkInfo(b):partInfo(BP.part
  if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);
  const top=BP.all?`<section class="wph wpma">${drawing(false,tot,p)}</section>`:WSP.hero(one(p.k),keys.indexOf(p.k)+1,BP.dx);
  return body(`<div class="wpg${BP.dx&&!BP.all?' dx':''}">${top}<div class="wpcs">${keys.map((k,n)=>{const q=one(k);q.sel=!BP.all&&k===BP.sel;return WSP.tile(q,n+1)}).join('')}${WSP.whole(tot,BP.all)}</div></div>`,'wsN')}
+/* v8.10: hány alkatrész fejlesztésére futja most (a menügomb zöld száma) */
+BP.canN=()=>{let n=0;for(let i=0;i<BP.parts.length;i++){const p=BP.parts[i],nx=p.k!=='l'&&p.t?p.t()[(S.u[p.k]||0)+1]:null;if(nx&&S.cash>=nx.at(-1))n++}if(W.TRK){const o=TRK.st(),q=TRK.MAT[o.m+1];if(q&&!(q.ash&&!o.ash)&&(o.own.includes(o.m+1)||S.cash>=Math.round(q.p*TRK.disc())))n++}return n};
 const nmS=p=>String(p.n).replace(/ \([^)]*\)$/,'');
 /* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
 BP.dx=false;

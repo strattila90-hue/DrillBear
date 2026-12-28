@@ -127,12 +127,12 @@ GAU.TR=TR;
 if(W.on)on('frame',dt=>{try{TR.step(dt,performance.now())}catch(e){}});
 let last=0,lastFit=0,GL=null;
 // a pult takarása a játékkép alján (W.HUDB, --hb) – akkor is, ha nincs jobb oldali műszeroszlop (v5.83: a műszerek a pultban vannak)
-function fitB(){try{const cv=document.getElementById('cv'),dk=document.querySelector('.dock');if(cv&&dk&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0}else W.HUDB=0}catch(e){}
+function fitB(){try{const cv=document.getElementById('cv'),dk=document.querySelector('.dock');if(cv&&dk&&!(W.DESK&&DESK.wide)&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0}else W.HUDB=0}catch(e){}
  try{const st=document.getElementById('stage');if(st&&st._hb!==W.HUDB){st._hb=W.HUDB;st.style.setProperty('--hb',(W.HUDB||0)+'px')}}catch(e){}}
 // a jobb oldali műszeroszlop: ami nem fér ki a játékkép aljáig (a vezérlőpult fölé), azt elrejti – kis kijelzőn nem lóg a pult alá
 function fitR(){const g=document.querySelector('.gauges.hudR');if(!g){fitB();W.GRR=null;return}const pw=g.parentElement&&g.parentElement.getBoundingClientRect();if(!pw)return;
  let lim=Math.min(pw.bottom,W.innerHeight||1e9);const dk=document.querySelector('.dock');if(dk){const r=dk.getBoundingClientRect();if(r.height>0&&r.top>pw.top+40)lim=Math.min(lim,r.top)}
- try{const cv=document.getElementById('cv');if(cv&&dk&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0/* rejtett pult (filmes mód) nem foglal helyet */}else W.HUDB=0}catch(e){}
+ try{const cv=document.getElementById('cv');if(cv&&dk&&!(W.DESK&&DESK.wide)&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0/* rejtett pult (filmes mód) nem foglal helyet */}else W.HUDB=0}catch(e){}
  try{const st=document.getElementById('stage');if(st&&st._hb!==W.HUDB){st._hb=W.HUDB;st.style.setProperty('--hb',(W.HUDB||0)+'px')}}catch(e){}
  try{const gr=g.getBoundingClientRect();document.querySelectorAll('#cinBtn,#pnBtn').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.right>gr.left+2&&r.left<gr.right-2&&r.top>pw.top+40)lim=Math.min(lim,r.top)})}catch(e){}
  /* v6.13: a láthatóság újramérése (display-írás + méretolvasás = kényszerített elrendezés) csak akkor, ha a hely vagy a műszerek változtak */

@@ -97,3 +97,5 @@
 @keyframes wpOld{0%{opacity:1}60%{opacity:1;filter:brightness(2.2) saturate(.4)}100%{opacity:0;filter:brightness(3)}}
 @keyframes wpFl{0%{opacity:0;transform:scale(.4)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
 @keyframes wpSk{0%{opacity:0}35%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+/* v8.10: álló táblagép – a nagy kártya felül, a nyolc alatta (egymás mellett keskeny, elnyúlt oszlopok lennének) */
+@media (min-width:760px) and (max-aspect-ratio:1/1){.wpg{grid-template-columns:1fr;grid-template-rows:minmax(0,.75fr) minmax(0,1fr)}}

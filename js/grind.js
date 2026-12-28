@@ -1,6 +1,5 @@
 /* Drill Up – élethű kőzetbontás a fúrófej előtt (a régi „lebegő sokszög” front helyett).
-   • A fej domború kontúrja mentén vékony, sötét zúzott sáv; benne apró, árnyalt kőzetszemcsék, amelyek a vágóélek
-     forgásával a fej oldala felé, majd a fal mentén hátrafelé áramlanak (ahogy a fúrási iszap/forgács távozik).
+   • A fej domború kontúrja mentén lágy szélű zúzalék, benne a fejjel együtt keringő, hátrafelé sodródó kőszemek (render/crush.js).
    • A fej előtti ép kőzetben hajszálrepedések nőnek, kisebb lapok pattannak le (spalling), és beleesnek az áramba.
    • Rétegszínű por gomolyog a fej két oldalán.
    • Súrlódási izzás a vágóéleken (hő szerint), kemény kőzetben / túlhevülésnél ívelt, izzó szikrák a vágóélekről.
@@ -41,9 +40,8 @@ const GRD={st:0,
   const L=F?null:typeof layer==='function'?layer(S.depth):null,base=rgb(F?F.col:L?L[4]:'#8a7558');
   const so=F?(F.so||0):GRD.st||0,P=(a,b)=>V.lw(a+so,b),px=Math.max(.6,K/30);
   x.save();x.lineCap='round';x.lineJoin='round';
-  // 1) zúzott sáv a kontúr előtt (sötét, szemcsés „kerf”)
-  {x.beginPath();const n=24;for(let i=0;i<=n;i++){const s=-1+2*i/n,[a,b,nx,ny]=cont(s),bw=.38+.4*(1-Math.min(1,Math.abs(s)))*(1+.08*Math.sin(T*5+i)),p=P(a+nx*bw,b+ny*bw);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}
-   for(let i=n;i>=0;i--){const s=-1+2*i/n,[a,b]=cont(s),p=P(a,b);x.lineTo(p[0],p[1])}x.closePath();x.fillStyle=CS(base[0]*.25|0,base[1]*.22|0,base[2]*.2|0);x.globalAlpha=.62;x.fill();x.globalAlpha=1}
+  // 1) v8.10: a fej körül örvénylő zúzalék – lágy szélű párna és a fejjel együtt keringő kőszemek (render/crush.js)
+  if(W.CRSH)CRSH.draw(x,P,cont,base,K,q,rt,V.ts||0);
   // 2) hajszálrepedések az ép kőzetben
   const NC=[4,7,10][q]||7;x.lineWidth=Math.max(1,K*.025);
   for(let i=0;i<NC;i++){const per=2.2+h(i)*2,cy=Math.floor(T/per+h(i+3)),ph=(T/per+h(i+3))%1,sd=i*91+cy*17,s0=(h(sd)-.5)*1.7,[a,b,nx,ny]=cont(s0),len=(.5+h(sd+1)*1.1)*(.6+hard*.9)*Math.min(1,ph*2.2),al=ph<.8?.7:.7*(1-(ph-.8)/.2);
@@ -54,13 +52,6 @@ const GRD={st:0,
   const NS=[3,6,9][q]||6;for(let i=0;i<NS;i++){const per=1.6+h(i+40)*1.4,ph=(T/per+h(i+41))%1,cy=Math.floor(T/per+h(i+41)),sd=i*53+cy*29,s0=(h(sd)-.5)*1.6,sg=s0<0?-1:1;
    const s=ph<.3?s0:s0+sg*(ph-.3)/.7*(1.35-Math.abs(s0)+.8),[a,b,nx,ny]=cont(s),d=ph<.3?.42+ph*.25:.5-(ph-.3)*.4,p=P(a+nx*d,b+ny*d),z=(.09+h(sd+2)*.16)*K,rot=h(sd+3)*6.28+ph*(3+h(sd+4)*6)*sg;
    x.globalAlpha=ph>.85?(1-ph)/.15:1;stone(x,p[0],p[1],Math.max(1.6,z),sd,base,rot)}
-  x.globalAlpha=1;
-  // 4) a vágóélek által elhordott forgács: apró, árnyalt szemcsék, a csúcstól oldalra, majd a fal mentén hátra
-  const NG=[30,60,150][q]||60,spd=.35+rt*1.1+(stall?0:0);
-  for(let i=0;i<NG;i++){const ph=(T*spd*(.7+h(i)*.6)+h(i+1))%1,sg=h(i+2)<.5?-1:1,s0=h(i+3)*.35,s=sg*(s0+ph*(1.9-s0)),[a,b,nx,ny]=cont(s),d=.04+h(i+4)*(.3+.38*(1-Math.min(1,Math.abs(s))))+Math.sin(T*7+i)*.015,p=P(a+nx*d,b+ny*d),r=Math.max(.7,(.025+h(i+5)*h(i+6)*.09)*K),f=h(i+7);
-   x.globalAlpha=ph>.9?(1-ph)*10:1;x.fillStyle=sh(base,f<.35?-.55:f<.7?-.25:.18);
-   if(r<1.3){x.fillRect(p[0]-r,p[1]-r,r*2,r*2);if(r>1.1){x.fillStyle='rgba(255,245,225,.35)';x.fillRect(p[0]-r,p[1]-r,r,r*.8)}}
-   else{x.beginPath();x.arc(p[0],p[1],r,0,6.283);x.fill();x.fillStyle='rgba(255,245,225,.3)';x.beginPath();x.arc(p[0]-r*.35,p[1]-r*.35,r*.45,0,6.283);x.fill();x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.arc(p[0]+r*.3,p[1]+r*.35,r*.5,0,6.283);x.fill()}}
   x.globalAlpha=1;
   // 5) por a fej két oldalán (előre renderelt, rétegszínű folt)
   {const lt=GRD.lt||0;GRD.lt=V.ts;GRD.ph=((GRD.ph||0)+(lt?cl((V.ts-lt)/1e3,0,.1):0)*(.35+rt*.3))%1}const GPH=GRD.ph;
