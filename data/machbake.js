@@ -8,7 +8,7 @@ W.MBKDATA=Object.freeze({
  SC_STEPS:8,       // a sütési lépték lépcsői oktávonként (2^(1/8) ≈ 9% – a nagyítás-animáció végén egy sütés)
  SC_MIN:2,         // px/m – ennél kisebb léptéken nincs sütés (a régi út fut)
  SC_MAX:400,       // px/m – ennél nagyobbon sincs (egy sütött test 18 m × 400 px/m szélesebb lenne a vászonkorlátnál)
- N_PH:16,          // a fej horony-periódusának (32 csempe-képpont) fázisai
+ HEAD_SMAX:96,     // px/m: a fej képkockái (GMDATA.SPIN_N) ennél nagyobb léptékben nem sülnek (a forrásuk 96 px/m)
  BLUR_Q:2,         // a forgás-elmosódás fokai (0 = nincs, BLUR_Q = teljes)
  DIRT_Q:16,        // a kosz (HMUD.v 0…1) fokai
  HEAT_Q:16,        // a hőizzás színének fokai (a GLW / ironbow színtábla mentén)

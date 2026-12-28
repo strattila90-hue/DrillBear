@@ -52,7 +52,7 @@ const BG={sphere,
  // a pajzs extra részletei (a mach pajzs-blokkjában, a stroke-eltolás után): fényléc, lemezhézagok, karcok
  shieldFx(x,o){const ts=o.ts||0,act=o.act,hl=o.hl|0;
   /* v7.16: a lámparúd a test tetővonala (−1,73) alatt – eddig 0,13 m-rel kilógott a festett testből */x.fillStyle='#1b1c1f';x.fillRect(-3.95,-1.72,1.5,.2);for(let i=0;i<3;i++){x.fillStyle=act?(Math.sin(ts/140+i*1.6)>-.2?'#fff2b0':'#b9a560'):'#4a4636';x.fillRect(-3.85+i*.45,-1.69,.3,.14)}
-  x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=.03;[-3.4,-2.6].forEach(px=>{x.beginPath();x.moveTo(px,-1.62);x.lineTo(px,1.62);x.stroke()});x.strokeStyle='rgba(255,255,255,.12)';[-3.37,-2.57].forEach(px=>{x.beginPath();x.moveTo(px,-1.62);x.lineTo(px,1.62);x.stroke()});
+  x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=.03;/* v8.02: a lemezhézag a daráló ablaka fölött véget ér */[-3.4,-2.6].forEach(px=>{x.beginPath();x.moveTo(px,-1.5);x.lineTo(px,-.7);x.stroke()});x.strokeStyle='rgba(255,255,255,.12)';[-3.37,-2.57].forEach(px=>{x.beginPath();x.moveTo(px,-1.5);x.lineTo(px,-.7);x.stroke()});
   const hp=clamp((100-S.hp)/100,0,1);if(hp>.05){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=.025;for(let i=0;i<4+hp*10;i++){const a=((i*53.7)%7)/7,y0=-1.5+a*3,x0=-4.5+((i*29.1)%2.6);x.beginPath();x.moveTo(x0,y0);x.lineTo(x0+.35,y0+.12);x.stroke()}}},
  // a gép testének részletei (a hátsó henger és az ablakok után, a lánctalp előtt)
  body(x,o){const ts=o.ts||0,act=o.act,hl=o.hl|0,c1=HC[hl][0],q=W.Gov?Gov.q:2,dirt=clamp(S.depth/2500,0,1);

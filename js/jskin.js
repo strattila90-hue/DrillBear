@@ -70,6 +70,9 @@ function cyl(x,a,b,c,d,w,k,two){const L=Math.hypot(c-a,d-b)||1,ux=(c-a)/L,uy=(d-
  if(two&&L-m>.5){const h=.5*(L-m),qx=mx+ux*h,qy=my+uy*h;line(x,mx,my,qx,qy,w*.8+.07,C.line);line(x,mx,my,qx,qy,w*.8,C.st);line(x,mx+nx*s*w*.12,my+ny*s*w*.12,qx+nx*s*w*.12,qy+ny*s*w*.12,w*.28,C.stL)}/* kétfokozatú rúd vastagabb tagja */
  // tömítőgallér
  line(x,mx-ux*.05,my-uy*.05,mx+ux*.05,my+uy*.05,w+.14,C.line);line(x,mx-ux*.03,my-uy*.03,mx+ux*.03,my+uy*.03,w+.07,'#d8b060')}
+/* v8.02: a kormányhenger konzolja: a falhoz (a futóműakna szemöldökéhez) csavarozott, kiálló lap; az aknaajtó mögötte csúszik */
+const lug=(x,a,b,sd)=>{const t=b-sd*D.LUG_H,w=D.LUG_W;for(let k=0;k<2;k++){x.fillStyle=k?C.st:C.line;const g=k?0:.045;x.beginPath();x.moveTo(a-w-g,t-sd*g);x.lineTo(a+w+g,t-sd*g);x.lineTo(a+w*.62+g,b+sd*(.17+g));x.lineTo(a-w*.62-g,b+sd*(.17+g));x.closePath();x.fill()}
+ line(x,a-w+.04,t+sd*.03,a+w-.04,t+sd*.03,.035,C.stL);for(let i=-1;i<2;i+=2)dot(x,a+i*w*.68,t+sd*.09,.04,'#d8b060')};
 const eye=(x,a,b,r)=>{dot(x,a,b,r+.045,C.line);dot(x,a,b,r,C.ring2);dot(x,a,b,r*.5,'#d8b060')};
 /* pajzs egy oldalon (sd: −1 felső, +1 alsó); e: löket, g: szemcse 0..1, ht: izzás 0..1 */
 A.shield=function(x,sd,e,g,ht){const cb=D.SH_B+e,sh=-Math.sqrt(Math.max(0,.72*.72-Math.pow(Math.min(.7,.12+e*.75),2)))+.71,ca=D.SH_A-sh*.35,inb=cb-D.SH_H/2;x.lineCap='round';
@@ -81,7 +84,7 @@ A.shield=function(x,sd,e,g,ht){const cb=D.SH_B+e,sh=-Math.sqrt(Math.max(0,.72*.7
  if(ht>.02){x.globalAlpha=ga*ht;x.drawImage(spH,X,Y-g*D.GRIT,w,H);/* v7.32: forrón fehér-sárga mag és fényudvar */const op=x.globalCompositeOperation;x.globalCompositeOperation='lighter';if(ht>.4){x.globalAlpha=ga*(ht-.4)/.6;x.drawImage(spH,X,Y-g*D.GRIT,w,H)}if(spL){x.globalAlpha=ga*ht*.7;x.drawImage(spL,X-.5,Y-1.1,w+1,2.4)}x.globalCompositeOperation=op;x.globalAlpha=ga}x.restore()};
 /* csukló + kormányhengerek (b: a hátsó tag helyi elfordulása) */
 A.joint=function(x,b){const c=Math.cos(b),s=Math.sin(b),hx=D.HX;x.lineCap='butt';
- for(let sd=-1;sd<=1;sd+=2){const da=D.CYL_R-hx,y=sd*D.CYL_B,ra=hx+da*c-y*s,rb=da*s+y*c;cyl(x,ra,rb,D.CYL_F,y,.27,D.CYL_T,true);eye(x,ra,rb,.15);eye(x,D.CYL_F,y,.15)}
+ for(let sd=-1;sd<=1;sd+=2){const da=D.CYL_R-hx,y=sd*D.CYL_B,ra=hx+da*c-y*s,rb=da*s+y*c;x.save();x.translate(ra,rb);x.rotate(b);lug(x,0,0,sd);x.restore();lug(x,D.CYL_F,y,sd);x.lineCap='butt';cyl(x,ra,rb,D.CYL_F,y,.27,D.CYL_T,true);eye(x,ra,rb,.15);eye(x,D.CYL_F,y,.15)}
  // villák: a két tag füle a csapon
  for(let i=0;i<2;i++){const da=i?.86:-.86,ex=i?hx+da:hx+da*c,ey=i?0:da*s;x.lineCap='round';line(x,hx,0,ex,ey,.5,C.line);line(x,hx,0,ex,ey,.41,i?C.st:C.stD);line(x,hx,-.09,ex,ey-.09,.07,i?C.stL:C.st);dot(x,ex,ey,.075,C.line);dot(x,ex,ey,.05,'#d8b060')}
  dot(x,hx,0,.5,C.line);dot(x,hx,0,.45,C.ring);x.strokeStyle=C.ring2;x.lineWidth=.05;x.beginPath();x.arc(hx,0,.4,0,TAU);x.stroke();
@@ -95,10 +98,12 @@ A.bellows=function(x,b){const hx=D.HX,H=D.BEL_H,r=D.CUT_R-hx-.06,f=D.CUT_F-hx+.0
  // külső perem
  x.strokeStyle=C.line;x.lineWidth=.07;for(let sd=-1;sd<=1;sd+=2){x.beginPath();for(let i=0;i<=8;i++){const q=b*(1-i/8),d=r+(f-r)*i/8,a=hx+d*Math.cos(q)-sd*H*Math.sin(q),y=d*Math.sin(q)+sd*H*Math.cos(q);if(i)x.lineTo(a,y);else x.moveTo(a,y)}x.stroke()}};
 /* a teljes új szerelvény a testen; tl: a test megemelése a lánctalpon (js/tbm.js) */
-A.hw=function(x,b,tl){x.save();if(tl)x.translate(0,-tl);x.lineJoin='round';A.shield(x,-1,A.e[0],A.g[0],A.fall||A.in<0?A.ht:0);A.shield(x,1,A.e[1],A.g[1],A.fall||A.in>0?A.ht:0);A.joint(x,b);x.restore()};
+A.hw=function(x,b,tl){x.save();if(tl)x.translate(0,-tl);x.lineJoin='round';A.shield(x,-1,A.e[0],A.g[0],A.fall||A.in<0?A.ht:0);low(x,tl);A.joint(x,b);x.restore()};
+/* az alsó pajzs a has középvonalán, a futómű mögött: kiengedett futóműnél a testbe süllyesztve, csak zárt aknaajtónál feszülhet ki */
+function low(x,tl){const U=W.UCG,p=U?U.shoe(tl||0,W.UCR?UCR.dep:1):1;if(!(p>0))return;x.save();x.beginPath();x.rect(-7,UCDATA.BELLY,6,3);x.clip();if(p<1)x.translate(0,-(1-p)*.5);A.shield(x,1,A.e[1]*p,A.g[1]*p,A.fall||A.in>0?A.ht*p:0);x.restore()}
 const lift=()=>{try{return W.TBM&&TBM.L&&TBM.on()?TBM.L:0}catch(e){return 0}};
-/* látható lánctalpnál (felszín közelében) a két lánctalpegység a TRK_X résnél válik szét; behúzott lánctalpnál a tagok széle a határ */
-function clipR(x,rear,tl){const B=D.BOX,c=rear?D.CUT_R:D.CUT_F,tr=W.GMACH&&GMACH.tr&&GMACH.tr.visible,y=Math.max(D.TRK_Y0,D.TRK_Y-tl),t=tr?D.TRK_X:c;x.beginPath();if(rear){x.moveTo(B[0],B[1]);x.lineTo(c,B[1]);x.lineTo(c,y);x.lineTo(t,y);x.lineTo(t,B[3]);x.lineTo(B[0],B[3])}else{x.moveTo(B[2],B[1]);x.lineTo(c,B[1]);x.lineTo(c,y);x.lineTo(t,y);x.lineTo(t,B[3]);x.lineTo(B[2],B[3])}x.closePath();x.clip()}
+/* a tagok széle a határ: v8.02 óta mindkét lánctalp teljes egészében a saját tagján ül */
+function clipR(x,rear){const B=D.BOX,c=rear?D.CUT_R:D.CUT_F;x.beginPath();if(rear)x.rect(B[0],B[1],c-B[0],B[3]-B[1]);else x.rect(c,B[1],B[2]-c,B[3]-B[1]);x.clip()}
 /* a géprajz helyettesítője (index.html drawF): x a gép métereiben áll, draw a meglévő mach(), OUT a meglévő OUTL */
 A.rend=function(x,draw,OUT){const jp=W._jph;W._jph=0;/* a v7.27 saját kettébontása itt nem kell */try{rend(x,draw,OUT)}finally{W._jph=jp}};
 function rend(x,draw,OUT){const b=A.bd;A.live=false;let m=null;
@@ -115,9 +120,9 @@ function rend(x,draw,OUT){const b=A.bd;A.live=false;let m=null;
  // oc képpont -> gépi méter: az (m·q) lineáris rész inverze
  const dt=(m.a*m.d-m.b*m.c)*q||1e-9,ia=m.d/dt,ib=-m.b/dt,ic=-m.c/dt,id=m.a/dt,ie=-(ia*te+ic*tf),iF=-(ib*te+id*tf),tl=lift(),hx=D.HX;
  const put=()=>{x.transform(ia,ib,ic,id,ie,iF);x.drawImage(oc,0,0)};
- x.save();x.translate(hx,-tl);x.rotate(b);x.translate(-hx,tl);clipR(x,true,tl);put();x.restore();
+ x.save();x.translate(hx,-tl);x.rotate(b);x.translate(-hx,tl);clipR(x,true);put();x.restore();
  x.save();x.translate(0,-tl);A.bellows(x,b);x.restore();
- x.save();clipR(x,false,tl);put();x.restore();
+ x.save();clipR(x,false);put();x.restore();
  A.hw(x,b,tl)}
 if(W.on)on('frame',dt=>{try{A.frame(dt)}catch(e){if(W.DBG)DBG.err='jskin: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

@@ -202,3 +202,11 @@ Az új elrendezéssel ellentétes régi tesztek (`susp615`, `v725`, `gfxmach705`
 5. **Audit, teljes tesztfutás, README- és bolti képek, videók**, `V` és `VER` emelése, CLAUDE.md frissítése.
 
 A 2. lépés végén a szabályzat szerint megállok, de látnivaló híján egyben is mehet a 3.-kal, ha ezt kéred.
+
+## Kiegészítés: a fúrófej (v8.02) és az elkészült játékbeli gép
+
+- **Domború fej.** A fej 20 előre elkészített, térben megvilágított képkockából forog (`tools/head3d.py` → `assets/gfx/head_spin.webp`): kupola, 6 csavarvonalú penge, vídiafogak, vágókoszorú. A játék képkockánként csak a megfelelő kockát mutatja, ezért nem fogyaszt többet a réginél. Nagy fordulaton a kockák átlaga (`head_cone.png`) adja az elmosódást; a térbeli forduláshoz a kiterített palást (`head_flutes.png`) tartozik.
+- **Kapcsolat a testtel.** A fej előrébb került: a testen álló, csavarozott védőlemez, előtte a fejjel forgó, 30 fogú réz fogaskoszorú, majd a vágókoszorú.
+- **Pontosított méretek.** Első lánctalp: kerekek −4,12 és −2,30 m-nél, két futógörgő (sugár 0,22 m) −3,42 és −2,90 m-nél. Minden méret: `data/undercarriage.js`.
+- **Apró elemek.** A kormányhengerek csapjai kiálló, a falhoz csavarozott konzolon ülnek, az aknaajtó mögöttük csúszik; a daráló burkolata csavarozott, a csúszda eleje hüvely; a hátsó szellőző a talpán áll; a két orrlámpa helyett kinyíló felső és a sárvédő orrán ülő alsó fényszóró van, fúráskor két résfény a fej mögött.
+- **Hátralévő.** A kisfilmek, a főmenü, a tervlapok, a festett és retusált képek, a README- és áruházi képek a játékbeli gép jóváhagyása után követik.

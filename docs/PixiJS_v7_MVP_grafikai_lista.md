@@ -36,8 +36,9 @@ Ami ebben a körben **marad Canvas2D**: a felszín, az ég, a hegyek, a bázis �
 | 4 | `track_link.png` | 64×64 | T, Cs ↔ | A lánctag. | UV-eltolás a lánc sebességével; a lánc pályája a `SUSP` görgői mentén. |
 | 5 | `wheel_road.png` | 80×80 | T | Futó- és feszítőgörgő (ez utóbbi 1,1-szeres nagyítással). | Forgatás; a függőleges helyzet a `SUSP` rugóútjából. Forgáspont: (40, 40). |
 | 6 | `wheel_sprocket.png` | 96×96 | T | A fogas hajtókerék. | Forgatás. Forgáspont: (48, 48). |
-| 7 | `head_cone.png` | 192×192 | M (alfa) | A fúrófej oldalnézeti sziluettje, a csúcs jobbra néz. | A 8. kép maszkja. Forgáspont: a fej tövének közepe, (0, 96). |
-| 8 | `head_flutes.png` | 128×64 | T, Cs ↔ | A spirális hornyok és élek egy teljes periódusa. A 16 forgásfázist és a 4 elmosott fázist egyetlen csík váltja ki. | UV-eltolás: `tilePosition.x = SPIN.ph / 2π · 128`. Nagy fordulaton elmosó szűrő (az F szakasz `DMAX` küszöbe szerint). A `tint` a fúrófej szintje szerint (`HD`, 10 szint). |
+| 7 | `head_cone.png` | 250×430 | Cs | v8.02: a fej képkockáinak átlaga (elmosódás, szintfény). | Készíti: `tools/head3d.py`. |
+| 7b | `head_spin.webp` | 1250×1720 | Cs | v8.02: a domború, forgó fej 20 képkockája (5 × 4, egyenként 250×430). | A kocka száma a `SPIN.ph`-ból (`GMDATA.SPIN_*`). Készíti: `tools/head3d.py`. |
+| 8 | `head_flutes.png` | 256×256 | T, Cs ↔ | v8.02: a fej kiterített palástja, fél fordulat (3 penge). | A térbeli forduláshoz (`js/jturn.js`). Készíti: `tools/head3d.py`. |
 
 **A fej izzása** nem külön kép. A shader a 8. kép **világosságát** használja vágóél-maszknak: a fényes élek izzanak. A szín a vágóél hőmérsékletéből jön (`S.gm.ct`), ugyanazzal az ironbow skálával, mint a periszkópban.
 

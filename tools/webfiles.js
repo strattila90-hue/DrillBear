@@ -24,8 +24,8 @@ const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
 const miss=[...html.matchAll(/<script src="([^"]+)"/g)].map(x=>x[1]).filter(s=>!files.includes(s));
 for(const s of miss){if(!fs.existsSync(path.join(ROOT,s)))throw new Error('Hiányzó szkript: '+s);
  fs.mkdirSync(path.dirname(path.join(OUT,s)),{recursive:true});fs.copyFileSync(path.join(ROOT,s),path.join(OUT,s))}
-// a PixiJS végleges textúrái (assets/gfx/*.png): a PWA nem tölti elő őket (csak a WebGL mód kéri, majd a sw.js futás közben eltárolja),
+// a PixiJS végleges textúrái (assets/gfx/*.png, *.webp): a PWA nem tölti elő őket (csak a WebGL mód kéri, majd a sw.js futás közben eltárolja),
 // az APK-ba viszont mind bekerül, hogy telepítés után hálózat nélkül is meglegyenek
 const GX=path.join(ROOT,'assets/gfx');let ngx=0;
-if(fs.existsSync(GX))for(const f of fs.readdirSync(GX)){if(!/\.png$/i.test(f))continue;const d=path.join(OUT,'assets/gfx',f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(GX,f),d);ngx++}
+if(fs.existsSync(GX))for(const f of fs.readdirSync(GX)){if(!/\.(png|webp)$/i.test(f))continue;const d=path.join(OUT,'assets/gfx',f);fs.mkdirSync(path.dirname(d),{recursive:true});fs.copyFileSync(path.join(GX,f),d);ngx++}
 return files.length+miss.length+ngx};

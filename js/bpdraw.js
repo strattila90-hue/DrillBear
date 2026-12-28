@@ -34,26 +34,26 @@ const BPD={KEYS,ready:false,busy:false,w:0,h:0,E:null,A:null,Q:null,Z:null,lk:''
   for(const k of ks){const i=new Image();IM[k]=i;i.onload=done;i.onerror=()=>{IM[k]=null;done()};i.src=d.IMG[k]}},
  ok(i){return!!(i&&i.complete&&i.naturalWidth)},
  /* a futómű a játék adataiból (felszíni, kiereszkedett állapot); a hiányzó modulnál a WSDATA tartaléka */
- geo(){const d=D(),G=W.GMDATA,TV=W.THEMEDATA&&W.THEMEDATA.SUSPV;let U=null;try{U=W.TRK&&TRK.units?TRK.units():null}catch(e){}
+ geo(){const d=D();
   const L=W.TBM&&Number.isFinite(TBM.LIFT)?TBM.LIFT:d.LIFT;
-  return{L,units:U&&U.length?U:d.TRK_UNITS,   cy:d.TRK_CY+L,r:d.TRK_R,nw:TV?TV.NW:d.ROAD_N,win:TV?TV.W_IN:d.ROAD_IN,wy:TV?TV.W_Y:d.ROAD_Y,wr:TV?TV.W_R:d.ROAD_R}},
+  return{L,units:W.UCDATA?UCDATA.U:[],cy:d.TRK_CY+L,r:d.TRK_R}},
  /* forrásvászon -> sík kitöltés fokozatai (Q), vonalak (E, 0..1), átlátszatlanság (A) és zónatérkép (Z) */
  build(){const d=D(),w=Math.round((d.X1-d.X0)*d.PPM),h=Math.round((d.Y1-d.Y0)*d.PPM),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(!g)return;
   g.setTransform(d.PPM,0,0,d.PPM,-d.X0*d.PPM,-d.Y0*d.PPM);g.lineJoin='round';g.lineCap='round';
   const B=d.BODY,Hd=d.HEAD,Bo=d.BOILER,M=d.MAST,q=BPD.geo(),R=q.r,cy=q.cy,rr=(x,y,ww,hh,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,ww,hh,r);else g.rect(x,y,ww,hh)};
   // futómű (a test mögött): lánctalp tömören, kerekek sík korongként, váz, talpbakok, hidraulikus lábak – a játék helyén (js/tbm.js legs)
-  for(const u of q.units){const xr=u[0],xf=u[1],L2=xf-xr;rr(xr-R,cy-R,L2+2*R,2*R,R);g.fillStyle='#5a5a5a';g.fill();
+  const belt=g=>{for(const u of q.units){const xr=u.xr,xf=u.xf,L2=xf-xr,cy=d.TRK_CY;rr(xr-R,cy-R,L2+2*R,2*R,R);g.fillStyle='#5a5a5a';g.fill();
    const disc=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#e2e2e2';g.fill();g.beginPath();g.arc(x,y,r*.4,0,7);g.fillStyle='#7a7a7a';g.fill()};
-   for(let i=0;i<q.nw;i++)disc(xr+q.win+i*(L2-2*q.win)/Math.max(1,q.nw-1),cy+q.wy,q.wr);disc(xr,cy,d.SPRK_R);disc(xf,cy,d.IDLER_R)}
-  // a futómű-váz, a sárvédő és a hidraulikus lábak a játék saját rajzával (js/tbm.js legs, data/gfxmach.js) – a rajzon ugyanaz a gép, mint a játékban
-  if(W.TBM&&TBM.legs){const mv=TBM.mv;TBM.mv=0;try{TBM.legs(g,{ts:0},q.L)}finally{TBM.mv=mv}}
+   for(const a of u.w)disc(a,cy+u.wy,u.r);disc(xr,cy,d.SPRK_R);disc(xf,cy,d.IDLER_R)}};
   // árboc
   g.strokeStyle='#e8e8e8';g.lineWidth=.16;g.beginPath();g.moveTo(M[0],M[1]);g.lineTo(M[0],M[2]);g.stroke();g.fillStyle='#bbb';g.fillRect(M[0]-M[3],M[2]-.32,2*M[3],.32);
   // kazán, test, díszítés, fúrófej (a játék képei, a játék helyén)
   if(BPD.ok(IM.boiler))g.drawImage(IM.boiler,Bo[0],Bo[1],Bo[2],Bo[3]);
   if(BPD.ok(IM.body))g.drawImage(IM.body,B[0],B[1],B[2],B[3]);else{g.fillStyle='#777';g.fillRect(-14.4,-1.8,13,3.55)}if(BPD.ok(IM.trim))g.drawImage(IM.trim,B[0],B[1],B[2],B[3]);
+  // a futómű a játék saját rajzával (render/undercarriage.js), a lánctalp és a kerekek sík korongként
+  if(W.UCR){g.save();g.translate(0,q.L);UCR.draw(g,q.L,0,belt);g.restore()}
   if(W.HATCH&&HATCH.on())HATCH.hull(g);else for(const v of d.WIN){g.fillStyle='#dcdcdc';rr(v[0]-.06,v[1]-.06,v[2]+.12,v[3]+.12,.08);g.fill();g.fillStyle='#262626';rr(v[0],v[1],v[2],v[3],.06);g.fill()}
-  if(BPD.ok(IM.cone))g.drawImage(IM.cone,Hd[0],Hd[1],Hd[2],Hd[3]);else{g.beginPath();g.moveTo(Hd[0]+.2,-1.8);g.lineTo(Hd[0]+Hd[2],0);g.lineTo(Hd[0]+.2,1.8);g.fillStyle='#999';g.fill()}
+  if(BPD.ok(IM.cone))g.drawImage(IM.cone,0,0,W.GMDATA?GMDATA.SPIN_W:IM.cone.width,W.GMDATA?GMDATA.SPIN_H:IM.cone.height,Hd[0],Hd[1],Hd[2],Hd[3]);else{g.beginPath();g.moveTo(Hd[0]+.2,-1.8);g.lineTo(Hd[0]+Hd[2],0);g.lineTo(Hd[0]+.2,1.8);g.fillStyle='#999';g.fill()}
   /* v7.27: csuklós gép – a kész rajz két részre bontva, a hátsó rész a csukló körül elfordítva; utána a csukló és a dörzspajzs */
   const g2=BPD.art(c,g,w,h,d);
   const id=g2.getImageData(0,0,w,h).data,n=w*h,Lm=new Float32Array(n),T=new Float32Array(n),A=new Uint8Array(n),E=new Float32Array(n),Q=new Uint8Array(n),Z=new Uint8Array(n);

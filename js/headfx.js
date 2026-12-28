@@ -25,10 +25,12 @@ const HEADFX={defer:false,pend:false,
  begin(HM){HEADFX.defer=!!HM;HEADFX.pend=false},
  // a mach hívja a fej rajza után (x: a fej transzformációja); halasztás nélkül azonnal rajzol
  mark(x,ph,blur,adv,heat,wear,stroke,lf){const s=HEADFX.s;s.ph=ph;s.blur=blur;s.adv=adv;s.heat=heat;s.wear=wear;s.stroke=stroke;s.lf=lf;
-  if(HEADFX.defer){HEADFX.pend=true;return}HEADFX.cone(x,ph,blur,adv,heat,wear,false)},
+  if(HEADFX.defer){HEADFX.pend=true;return}HEADFX.top(x,ph,blur,adv,heat,wear,false)},
+ // v8.02: a domború fej képkockája; amíg nincs betöltve, a régi, rajzolt élek
+ top(x,ph,blur,adv,heat,wear,sm){if(!(W.VART&&VART.spin&&VART.spin(x,ph,heat)))HEADFX.cone(x,ph,blur,adv,heat,wear,sm)},
  // a színezés után: c transzformációja = a gép rendszere (vagy m, ha megadva)
  post(c,m){const was=HEADFX.pend;HEADFX.pend=false;HEADFX.defer=false;if(!was)return;const s=HEADFX.s;c.save();if(m)c.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);
-  if(s.lf)c.translate(0,-s.lf);c.translate(s.stroke,0);if(W.MATFX)MATFX.front(c);HEADFX.cone(c,s.ph,s.blur,s.adv,s.heat,s.wear,true);c.restore()},
+  if(s.lf)c.translate(0,-s.lf);c.translate(s.stroke,0);if(W.MATFX)MATFX.front(c);HEADFX.top(c,s.ph,s.blur,s.adv,s.heat,s.wear,true);c.restore()},
  // a spirál-élek pontjai: EP[(k·(NS+1)+i)·3 + 0..2] = x, y, cos a (a néző felé fordulás); prof 0 = kúp, 1 = kupola
  pts(ph,prof,ns){const t=T();if(!t)return 0;const n=Math.min(NSM,ns|0),P=TAU/NE;
   for(let k=0;k<NE;k++)for(let i=0;i<=n;i++){const u=i/n,o=(k*(NSM+1)+i)*3;let px,r,a;

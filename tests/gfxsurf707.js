@@ -180,7 +180,7 @@ t('offline előtöltés (v7.04, tulajdonosi döntés): a GREST_PRE a világ, a g
  const want=[...fl(sb.GWDATA),...fl(sb.GMDATA),sb.FXDATA.FILE,...fl(sb.GSDATA)].filter(f=>!G.has(f));
  eq(ctx.__R.slice().sort(),[...new Set(want)].sort(),'a GREST_PRE = a modulok képei, a depó-lista nélkül');
  const all=[...ctx.__G,...ctx.__L,...ctx.__R];eq(new Set(all).size,all.length,'nincs ismétlés');
- const dir=fs.readdirSync(__dirname+'/../assets/gfx').filter(f=>/\.png$/.test(f)).map(f=>'assets/gfx/'+f).sort();eq(all.slice().sort(),dir,'a teljes assets/gfx/ mappa előtöltve')});
+ const dir=fs.readdirSync(__dirname+'/../assets/gfx').filter(f=>/\.(png|webp)$/.test(f)).map(f=>'assets/gfx/'+f).sort();eq(all.slice().sort(),dir,'a teljes assets/gfx/ mappa előtöltve')});
 t('offline előtöltés (v7.03, tulajdonosi döntés): a 11 kőzetréteg-textúra az sw.js GLAY_PRE listáján (= GWDATA.LAYER_FILES), mind létezik',()=>{
  const vm=require('vm'),sw=rd('sw.js'),D=boot().sb.GWDATA,want=D.LAYER_FILES.map(f=>D.DIR+f);eq(want.length,11);
  const ctx={self:{addEventListener(){}},clients:{},caches:{}};vm.runInNewContext(sw+';this.__L=GLAY_PRE;',ctx);

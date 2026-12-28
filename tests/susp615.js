@@ -3,7 +3,7 @@
 module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),vm=require('vm'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
 group('Z68) v6.15 A: független futómű és bólintás');
-const fresh=()=>{const g=boot(),sb=g.sb,SU=sb.SUSP;SU.wheels([-9.9,-9.025,-8.15,-4.75,-3.825,-2.9]);return{g,sb,SU,K:sb.PHYSDATA}};
+const fresh=()=>{const g=boot(),sb=g.sb,SU=sb.SUSP;SU.wheels(sb.UCDATA.U.flatMap(u=>Array.from(u.w)));return{g,sb,SU,K:sb.PHYSDATA}};
 const run=(SU,K,n,v,on)=>{for(let i=0;i<n;i++)SU.step(K.FIXED_DT_S,typeof v==='function'?v(i):v,on)};
 const allFin=SU=>{for(let i=0;i<SU.n;i++)if(!Number.isFinite(SU.Z[i])||!Number.isFinite(SU.V[i]))return false;return Number.isFinite(SU.th)&&Number.isFinite(SU.om)&&Number.isFinite(SU.pitch())};
 
@@ -48,9 +48,9 @@ t('rögprofil: determinisztikus, a bázis körül nincs kő, korlátos magasság
  const o=new Float32Array(3);let c=0;for(let i=-400;i<400;i++)if(R.cell(i,o)){c++;ok(Math.abs(o[0])>K.ROCK_FREE_M&&o[1]>0&&o[2]>=K.ROCK_HW_M[0]-1e-6)}ok(c>100,'kövek: '+c);eq(R.cell(NaN,o),false)});
 
 t('bekötés: a görgők helye a lánctalp-geometriából; off() a görgőknél = z, a forgóváz végén és a résben 0; TRK.units állandó',()=>{const {g,sb}=fresh(),B=sb.SUSPB,SU=sb.SUSP;B.ok=false;ok(B.init());
- eq(Array.from(SU.X).slice(0,SU.n).map(v=>+v.toFixed(3)),[-9.9,-9.025,-8.15,-4.75,-3.825,-2.9]);ok(sb.TRK.units()===sb.TRK.units()&&Object.isFrozen(sb.TRK.units()));
- const zs=[.05,.3,-.1,.2,0,-.15];zs.forEach((z,i)=>SU.Z[i]=z);for(let i=0;i<6;i++)near(B.off(SU.X[i]),zs[i],1e-6,'görgő '+i);
- for(const x of[-10.9,-7.15,-5.75,-1.9,-6.5,-12,0])eq(B.off(x),0,'x='+x);near(B.off((-9.9+-9.025)/2),(.05+.3)/2,1e-6,'lineáris a görgők közt');ok(g)});
+ eq(Array.from(SU.X).slice(0,SU.n).map(v=>+v.toFixed(3)),sb.UCDATA.U.flatMap(u=>Array.from(u.w)));ok(sb.TRK.units()===sb.TRK.units()&&Object.isFrozen(sb.TRK.units()));
+ eq(SU.n,5,'három hátsó és két első görgő');const zs=[.05,.3,-.1,.2,-.15];zs.forEach((z,i)=>SU.Z[i]=z);for(let i=0;i<5;i++)near(B.off(SU.X[i]),zs[i],1e-6,'görgő '+i);
+ for(const x of[-10.9,-7.15,-4.12,-2.3,-6.5,-12,0])eq(B.off(x),0,'x='+x);near(B.off((-9.9+-9.025)/2),(.05+.3)/2,1e-6,'lineáris a görgők közt');ok(g)});
 
 t('bólintás-transzformáció: csak a fő gép rajzánál él; a forgáspont helyben marad; tükrözött gépnél ellentétes irány; 0-nál ugyanaz a mátrix',()=>{const {sb}=fresh(),B=sb.SUSPB;
  B.al=.03;B.cur=0;eq(B.alpha(),0);const m={a:20,b:0,c:0,d:20,e:300,f:100};ok(B.mrot(m)===m,'cur=0 → változatlan');B.cur=1;near(B.alpha(),.03,1e-9);
@@ -65,20 +65,20 @@ t('játékban: a kövön álló görgő felrugózik, a mélyben kikapcsol; kemé
  for(let k=0;k<3;k++){SU.Z[0]=sb.PHYSDATA.SUSP_UP_M-.001;SU.V[0]=15;sb.SUSPB.tick(1/60,S.x,1,0,0)}n=sb.__ck;eq(n,1,'egy koccanás HIT_MS-en belül');
  S.depth=50;g.frames(5);eq(sb.SUSPB.on,false,'a mélyben ki')});
 
-t('VART.track: a lánc alsó szakasza a görgők pillanatnyi magasságát követi (egyik sem válik el), a görgő a lánc fölött ül',()=>{const g=boot(),sb=g.sb,SU=sb.SUSP,TV=sb.THEMEDATA.SUSPV;
+t('VART.track: a lánc alsó szakasza a görgők pillanatnyi magasságát követi (egyik sem válik el), a görgő a lánc fölött ül',()=>{const g=boot(),sb=g.sb,SU=sb.SUSP;
  // kamu kép és vászon: a rajz lefut, a hívásokat rögzítjük
  vm.runInContext('Image=function(){this.complete=true;this.naturalWidth=64}',sb);let cvN=0;const mk=()=>({width:64,height:64,id:++cvN,getContext:()=>new Proxy({},{get:()=>()=>{}})});sb.document.createElement=()=>mk();
- sb.SUSPB.ok=false;sb.SUSPB.init();const zs=[.05,.3,-.1,.2,0,-.15];zs.forEach((z,i)=>SU.Z[i]=z);
+ sb.SUSPB.ok=false;sb.SUSPB.init();const zs=[.05,.3,-.1,.2,-.15];zs.forEach((z,i)=>SU.Z[i]=z);
  const L=[];let T=[0,0];const x=new Proxy({},{get:(o,k)=>k==='getTransform'?()=>({a:40,b:0,c:0,d:40,e:0,f:0}):k==='translate'?(a,b)=>{T=[a,b]}:k==='drawImage'?(im,...r)=>{L.push([im.id,T[0],T[1]])}:()=>{}});
  const okd=sb.VART.track(x,{dep:0,trk:.37,pv:1,ts:0});eq(okd,true,'a rajz lefutott');
  const cnt={};for(const q of L)cnt[q[0]]=(cnt[q[0]]||0)+1;const lid=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];const links=L.filter(q=>q[0]===lid);
- const cyT=1.55,r=.45,wy0=cyT+TV.W_Y;let k=0;
- for(const [xr,xf] of sb.TRK.units()){const bot=links.filter(q=>q[1]>xr+.05&&q[1]<xf-.05&&q[2]>cyT+.1).sort((a,b)=>a[1]-b[1]);ok(bot.length>=6,'alsó tagok: '+bot.length);
-  for(let i=0;i<TV.NW;i++,k++){const wx=SU.X[k],z=SU.Z[k];const j=bot.findIndex(q=>q[1]>=wx);ok(j>0,'tag a görgő két oldalán');const a=bot[j-1],b=bot[j],cy=a[2]+(b[2]-a[2])*(wx-a[1])/(b[1]-a[1]);
+ const cyT=1.55,r=.45;let k=0;
+ for(const {xr,xf,w:WX,wy,r:WR} of sb.UCDATA.U){const wy0=cyT+wy;const bot=links.filter(q=>q[1]>xr+.05&&q[1]<xf-.05&&q[2]>cyT+.1).sort((a,b)=>a[1]-b[1]);ok(bot.length>=Math.floor((xf-xr)/.434)-1,'alsó tagok: '+bot.length);
+  for(let i=0;i<WX.length;i++,k++){const wx=SU.X[k],z=SU.Z[k];const j=bot.findIndex(q=>q[1]>=wx);ok(j>0,'tag a görgő két oldalán');const a=bot[j-1],b=bot[j],cy=a[2]+(b[2]-a[2])*(wx-a[1])/(b[1]-a[1]);
    // a merev lánctagok a csúcsnál húrt vágnak (≤ ~0,1 m), de a tag (fél vastagsága 0,4·osztás) a görgőhöz ér: nincs rés
-   near(cy,cyT+r-z,.1,'lánc a(z) '+k+'. görgő alatt');ok(cy-.4*.434<wy0-z+TV.W_R,'érintkezik ('+k+')');ok(cy>wy0-z,'a lánc a görgő agya alatt')
+   near(cy,cyT+r-z,.1,'lánc a(z) '+k+'. görgő alatt');ok(cy-.4*.434<wy0-z+WR,'érintkezik ('+k+')');ok(cy>wy0-z,'a lánc a görgő agya alatt')
    // a görgő (kép) ugyanazon a magasságon: a lánc középvonala a görgő alja fölött < 0,1 m-rel → érintkezik
-   const w=L.find(q=>q[0]!==lid&&Math.abs(q[1]-wx)<1e-6&&Math.abs(q[2]-(wy0-z))<1e-6);ok(w,'görgő a rugóút szerinti helyen ('+k+')');ok(Math.abs((wy0-z+TV.W_R)-(cyT+r-z)-.09)<1e-6)}}});
+   const w=L.find(q=>q[0]!==lid&&Math.abs(q[1]-wx)<1e-6&&Math.abs(q[2]-(wy0-z))<1e-6);ok(w,'görgő a rugóút szerinti helyen ('+k+')');ok(Math.abs((wy0-z+WR)-(cyT+r-z)-.09)<1e-6)}}});
 
 t('zero-GC: a futómű lépése, a bekötés és a lánctalp-rajz nem foglal (nincs new, [], {}, closure, push, template)',()=>{const {sb}=fresh();
  const body=f=>{const s=f.toString();return s.slice(s.indexOf('{')+1,s.lastIndexOf('}'))};

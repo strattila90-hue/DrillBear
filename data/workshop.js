@@ -11,18 +11,17 @@ W.WSDATA=F({
     harmonika, csapszeg, kormányhengerek és az elülső rész oldalán a dörzspajzs */
  ART_RAD:-.07,ART_Y:.1,ART_BELLOW:F([.34,-1.95,3.9,7]),ART_PIN_R:.32,ART_CYL:F([F([-.55,-1.9,2.6]),F([1.25,-1.9,2.6])]),ART_SH:F([.55,1.5,.07,.22]),
  // a festett képek (a játékkal közös fájlok, offline gyorsítótárban)
- IMG:F({body:'assets/gfx/mach_body.png',trim:'assets/gfx/mach_trim.png',cone:'assets/gfx/head_cone.png',boiler:'assets/veh/boiler.svg'}),
+ IMG:F({body:'assets/gfx/mach_body.png',trim:'assets/gfx/mach_trim.png',cone:'assets/gfx/head_spin.webp',boiler:'assets/veh/boiler.svg'}),
  BODY:F([-14.6,-2.15,18.25,4.5]),     // mach_body/mach_trim: bal felső sarok, szélesség, magasság (m) – data/gfxmach.js BODY_X0/Y0, 1168×288 px / 64 px/m
- HEAD:F([-1.75,-2,2.45,4]),           // head_cone – data/gfxmach.js HEAD_X0, HEAD_Y0, HEAD_W, HEAD_H
+ HEAD:F([-1.84,-2.24,250/96,430/96]),// a fej egy képkockája – data/gfxmach.js HEAD_X0, HEAD_Y0, HEAD_W, HEAD_H
  BOILER:F([-12.45,-4.6,3.2,3.15]),    // assets/veh/boiler.svg – js/vart.js ART.boiler
  MAST:F([-7.95,-1.95,-4.05,.34]),     // árboc: x, alsó y, felső y, a fej-doboz fél szélessége (m)
  // a kabin három ablaka (m, a festett test képéről mérve: 350–550 px, 50–125 px) – síkban, sötét üveggel, hogy a rajzon is kivehető legyen
  WIN:F([F([-9.13,-1.37,1.0,1.17]),F([-8.04,-1.37,1.0,1.17]),F([-6.95,-1.37,.95,1.17])]),
- // v7.25: a futómű a játék geometriájával (a felszíni, kiereszkedett állapot: js/tbm.js LIFT, legs; data/gfxmach.js LEG_X, FRAME_*;
+ // v7.25: a futómű a játék geometriájával (a felszíni, kiereszkedett állapot: js/tbm.js LIFT; data/undercarriage.js;
  // js/tracks.js UNITS; data/theme.js SUSPV) – a játék adatai az elsődlegesek, ezek csak tartalékok, ha egy modul hiányzik
  LIFT:1.6,
- TRK_UNITS:F([F([-10.9,-7.15]),F([-5.75,-1.9])]),
- TRK_R:.45,TRK_CY:1.55,ROAD_N:3,ROAD_IN:1,ROAD_Y:.2,ROAD_R:.34,SPRK_R:.54,IDLER_R:.45,
+ TRK_R:.45,TRK_CY:1.55,SPRK_R:.54,IDLER_R:.45,
  // színcsaládok (tulajdonos): kazán, generátor és tank réz; kabin borostyán; géptest, páncél és raktér acélkék; fúrófej narancssárga; lánctalp és futómű zöldes
  COL:F({d:'#d9783a',t:'#c98a4a',g:'#b8643a',h:'#4f8fd6',c:'#7fb4e6',f:'#ff7a1a',l:'#3fc47c',cab:'#f0a83a'}),
  // zónák elsőbbségi sorrendben: [kulcs, x0, y0, x1, y1] (m); ami egyikbe sem esik, az a géptest (h).
