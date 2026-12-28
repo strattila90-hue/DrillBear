@@ -14,5 +14,5 @@ t('falvezetés: a hosszú akna továbbra is a tengelyére tereli a gépet, a rö
 t('piros figyelmeztetés csak valódi veszélynél: automata fékkel, ha biztosan megáll, nincs; fék nélkül van; túl közeli talajnál van',()=>{const g=fall([[0,0,0,3000]]),S=g.T.S,N=g.sb.NET;S.depth=100;N.falling=true;N.bkIn=0;N.vz=N.lethalV()*1.1;ok(N.sure());eq(g.sb.WRN.fall(),null);S.set.abk=0;ok(!N.sure());ok(g.sb.WRN.fall().dead);
  S.set.abk=1;S.depth=2999;ok(!N.sure(),'1 m-en nem lehet megállni');ok(g.sb.WRN.fall());N.vz=0;ok(N.sure())});
 t('kijelzés: a nagy tábla és a villogó sáv kikerült, a zuhanás üzenete azonnal kint van (nem áll sorba)',()=>{const s=rd('js/tunnels.js');ok(!/a gödör aljáig|FALL_TAG|talajig '\+|ts\/110/.test(s));ok(/Math\.round\(NET\.vz\)\+' m\/s'/.test(s));ok(/now\(t\)\{/.test(rd('js/feel.js'))&&/FEEL\.now\(t\)/.test(s));});
-t('verzió: az oldal és a gyorsítótár száma együtt lép',()=>{ok(/VER='8\.04'/.test(rd('index.html'))&&/drillup-v340/.test(rd('sw.js')))});
+t('verzió: az oldal és a gyorsítótár száma együtt lép',()=>{ok(/VER='8\.05'/.test(rd('index.html'))&&/drillup-v341/.test(rd('sw.js')))});
 };

@@ -21,6 +21,7 @@ const STEP=[
  ()=>!!(W.CERT&&CERT.on)&&(CERT.close(),true),
  ()=>!!(W.BOOK&&BOOK.on)&&(BOOK.close(),true),
  ()=>!!(W.SHT&&SHT.on)&&(SHT.close(),true),
+ ()=>!!(W.WLK&&WLK.on)&&(WLK.close(),true),
  ()=>!!(W.CUT&&CUT.on)&&(CUT.end(),true),
  ()=>!!(W.CIN&&CIN.on)&&(CIN.exit(),true),
  ()=>{const e=id('dlogDlg');if(e)e.remove();return !!e},

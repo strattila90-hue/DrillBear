@@ -1,0 +1,172 @@
+/* A színpad: megjelenítő, fények, kamera, és a képkocka-ciklus. A csúszkák csak a want értékeit írják, a színpad ezeket simán követi.
+   Csak akkor rajzol, ha változott valami. */
+import * as T from '../vendor/three.medve.js';
+import { rig } from './pose.js';
+import { hangar, reflections, glowTexture } from './hangar.js';
+
+const RAD = Math.PI / 180, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
+export const RANGE = { el: [-6, 78], rpm: [0, 60], yaw: [-22, 22] };
+/* a gép befoglaló méretei a három.js rendszerében: [x tól-ig, y tól-ig, fél szélesség]; a felső rész (kazán, árboc) külön doboz */
+const HULL = [-8.95, 5.65, 2.25], TOP = [-7.6, -1.4, .75], MID = (HULL[0] + HULL[1]) / 2;
+
+/* Színleképezés: AgX, a Blender „Medium High Contrast” beállításával (1,2-es kontraszt a logaritmikus térben, 0,4 körül),
+   hogy az oldal és a Blenderben készült videó színei egyezzenek. */
+{
+  const C = T.ShaderChunk, src = C.tonemapping_pars_fragment, a = src.indexOf('vec3 AgXToneMapping'), b = src.indexOf('vec3 NeutralToneMapping', a);
+  const fn = src.slice(a, b).replace('AgXToneMapping', 'CustomToneMapping').replace('color = agxDefaultContrastApprox', 'color = clamp( ( color - 0.4 ) * 1.2 + 0.4, 0.0, 1.0 );\ncolor = agxDefaultContrastApprox');
+  C.tonemapping_pars_fragment = src.replace(/vec3 CustomToneMapping\([^{]*\{[^}]*\}/, () => fn);
+}
+
+export function stage(canvas, model, tex, calm) {
+  const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  r.toneMapping = T.CustomToneMapping; r.toneMappingExposure = 1.25;
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .3, 160), glow = glowTexture(), hall = hangar(tex, glow);
+  scene.background = new T.Color(0x0c0907); scene.add(hall.group);
+  scene.environment = reflections(r, tex); scene.environmentIntensity = 1;
+
+  // a gép
+  const N = model.nodes, MAT = model.materials, moves = rig(model), root = model.root;
+  scene.add(root);
+  const each = (n, f) => N[n].traverse(o => { if (o.isMesh) f(o); });
+  for (const n of ['shred0', 'shred1', 'shred2', 'shred3', 'augL', 'augR', 'anemo']) each(n, o => { o.castShadow = false; });
+  each('drill', o => { o.receiveShadow = false; });                     // a fej forog, az árnyékkép viszont áll
+  each('slits', o => { o.material = MAT.slit = MAT.slit || MAT.lampoff.clone(); o.castShadow = false; });
+  for (const k in MAT) { MAT[k].shadowSide = T.DoubleSide; MAT[k].aoMapIntensity = 1.2; }   // a héjak nyitottak: így nem szökik át fény az árnyékon
+  MAT.truss.side = T.DoubleSide;                                       // a láncszemek belülről is látszanak
+  // a lámpák színe a Blender-képekhez igazítva: a böngészőben erősebb a szórt fény
+  MAT.orb.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); MAT.orb.emissiveIntensity = .12;
+  MAT.bulb.emissive.setRGB(1, .56, .34, T.LinearSRGBColorSpace); MAT.bulb.emissiveIntensity = 2.8;
+  const hot = MAT.carbide; hot.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); const hotc = hot.color.clone();
+
+  // fő fény, éles árnyékkal; a többi fény a tükröződésképből jön
+  const sun = new T.DirectionalLight(0xffe2bd, 1.9);
+  sun.position.set(5, 17, 12); sun.target.position.set(MID, 2, 0); sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -9.5, right: 9.5, top: 7, bottom: -7, near: 4, far: 34 });
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; sun.shadow.radius = 2.5;
+  scene.add(sun, sun.target);
+  const cast = new T.Mesh(new T.PlaneGeometry(40, 30), new T.ShadowMaterial({ opacity: .42, color: 0x050302 }));
+  cast.rotation.x = -Math.PI / 2; cast.position.y = .012; cast.receiveShadow = true; scene.add(cast);
+
+  // fényudvar a fényszórókon: a helyük az izzók hálójából jön
+  const flares = [];
+  for (const n of ['pod', 'trkFL', 'trkFR']) each(n, o => {
+    if (o.material !== MAT.bulb) return;
+    const b = o.geometry.boundingBox, q = o.parent.scale.x, h = (b.max.z - b.min.z) / 2, two = b.max.y - b.min.y > h * 5;
+    for (const y of two ? [b.min.y + h, b.max.y - h] : [(b.min.y + b.max.y) / 2]) {
+      const f = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffc070, blending: T.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false }));
+      f.position.set((b.max.x) * q + .06, y * q, (b.min.z + b.max.z) / 2 * q); N[n].add(f); flares.push(f);
+    }
+  });
+  // gőz a kéményből
+  const puffs = calm ? [] : Array.from({ length: 9 }, (_, i) => {
+    const p = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0x9a8f84, depthWrite: false, transparent: true, opacity: 0, toneMapped: false }));
+    p.userData.t = i / 9; p.visible = false; scene.add(p);
+    return p;
+  });
+
+  const now = { az: 38, el: 9, near: 0, rpm: 0, yaw: 0, s: 0 }, want = { az: 38, el: 9, near: 0, rpm: calm ? 0 : 10, yaw: 0, s: 0 };
+  const S = { now, want, auto: !calm, lap: 0, vaz: 0, held: false, onFrame: null, dirty: true, insets: { top: 60, bottom: 60 } };
+  let W = 1, H = 1, dpr = 1, cap = Math.min(2, self.devicePixelRatio || 1), ph = .35, wind = 0, heat = 0, smooth = 0, count = 0;
+
+  function size() {
+    const b = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(1, Math.round(b.width)); H = Math.max(1, Math.round(b.height)); dpr = cap;
+    r.setPixelRatio(dpr); r.setSize(W, H, false);
+    cam.aspect = W / H; cam.fov = 2 * Math.atan(Math.tan(18 * RAD) * clamp(.86 / cam.aspect, 1, 1.5)) / RAD; S.dirty = true;
+  }
+
+  /* kamera: távol a teljes gép befér a képbe minden irányból; közel a néző a gép mellett, annak körvonalát követve jár */
+  const dir = new T.Vector3(), right = new T.Vector3(), up = new T.Vector3(), tgt = new T.Vector3(), pos = new T.Vector3(), v = new T.Vector3(), eye = new T.Vector3(), at = new T.Vector3(), gap = new T.Vector3();
+  function look() {
+    const a = now.az * RAD, e = now.el * RAD, c = Math.cos(a), d = Math.sin(a), ce = Math.cos(e), se = Math.sin(e), k = moves.k;
+    dir.set(c * ce, se, d * ce); right.set(d, 0, -c); up.set(-c * se, ce, -d * se);
+    const h1 = k.hull + 2.25, h2 = k.hull + mix(4.55, 2.2, k.mast);
+    tgt.set(MID, h1 * .5 + .25, 0);
+    const ty = Math.tan(cam.fov * RAD / 2), tx = ty * cam.aspect * .95; const vy = ty * (H - S.insets.top - S.insets.bottom) / H * .98;
+    let far = 0;
+    for (let b = 0; b < 2; b++) for (let i = 0; i < 8; i++) {
+      const Q = b ? TOP : HULL;
+      v.set(Q[i & 1], i & 2 ? (b ? h2 : h1) : (b ? h1 : 0), i & 4 ? Q[2] : -Q[2]).sub(tgt);
+      const z = v.dot(dir); far = Math.max(far, z + Math.abs(v.dot(right)) / tx, z + Math.abs(v.dot(up)) / vy);
+    }
+    far *= .92;                                                           // a doboz sarkai üresek, közelebb is elfér
+    const n = now.near, m = n * n * (3 - 2 * n) * .5 + n * .5;
+    pos.copy(dir).multiplyScalar(far).add(tgt);
+    at.set(MID + c * 5.2, mix(k.hull + .1, 3.1, .25), 0); const rr = Math.hypot(c * 5.3, d * 7.4) + Math.max(0, se) * 4.2;
+    eye.copy(dir).multiplyScalar(rr).add(at);
+    pos.lerp(eye, m); tgt.lerp(at, m); pos.y = Math.max(.45, pos.y);
+    cam.position.copy(pos); cam.lookAt(tgt);
+    cam.setViewOffset(W, H, 0, (S.insets.bottom - S.insets.top) / 2, W, H);
+    cam.updateMatrixWorld(); hall.look(pos);
+  }
+
+  /* a padlóárnyék téglalapjai a gép állásából */
+  function shade() {
+    const k = moves.k, y = now.yaw * RAD, c = Math.cos(y), d = Math.sin(y);
+    const put = (i, x, z, hx, hz, h, turn, str = .86) => {
+      const X = turn ? c * x + d * z : x, Z = turn ? c * z - d * x : z;
+      hall.box[i].set(X, Z, hx, hz); hall.rot[i].set(turn ? c : 1, turn ? -d : 0, .14 + h * .62, str / (1 + h * .34));
+    };
+    const belly = k.hull - 1.77, low = k.hull - k.axle - .6;
+    put(0, -4.7, 0, 4.0, 1.95, belly); put(1, 1.9, 0, 1.9, 1.9, belly, true); put(2, 4.1, 0, 1.2, 1.6, k.hull - 1.9, true);
+    for (const [i, q] of [[3, -1], [4, 1]]) put(i, -3.875, q * k.y, 2.35, .34, low, false, .8);
+    for (const [i, q] of [[5, -1], [6, 1]]) put(i, 1.94, q * k.y, 1.4, .34, low, true, .8);
+  }
+
+  function lights(dt) {
+    const x = now.rpm / RANGE.rpm[1], k = moves.k; heat += (x * x - heat) * Math.min(1, dt * .9);
+    hot.emissiveIntensity = heat * .85; hot.color.copy(hotc).multiplyScalar(1 - .85 * Math.min(1, heat * 2.5));   // sötétebb alapon narancs az izzás, nem rózsaszín
+    MAT.slit.emissiveIntensity = mix(.12, 2.2, k.slit);
+    for (const f of flares) {
+      f.getWorldPosition(v); const g = gap.copy(v).sub(cam.position), len = g.length(), face = Math.max(0, -(g.x * Math.cos(now.yaw * RAD) - g.z * Math.sin(now.yaw * RAD)) / len);
+      const on = f.parent === N.pod ? k.lamp : 1 - k.door; f.scale.setScalar(.35 + 2.1 * face * face); f.material.opacity = (.05 + .75 * face * face * face) * on; f.visible = on > .02;
+    }
+    if (puffs.length) {
+      N.chim.getWorldPosition(v); const live = 1 - k.eng;
+      for (const p of puffs) {
+        p.userData.t = (p.userData.t + dt * .16) % 1; const t = p.userData.t;
+        p.visible = live > .05; p.position.set(v.x + CHIM[0] - t * 1.5, v.y + CHIM[1] + t * 2.6, -CHIM[2] + v.z + Math.sin(t * 5 + p.id) * .16);
+        p.scale.setScalar(.45 + t * 2.1); p.material.opacity = .20 * live * Math.min(1, t * 6) * (1 - t);
+      }
+    }
+  }
+  // a kémény szája a saját csomópontjában
+  const box = new T.Box3(); N.chim.children[0].children.forEach(o => box.union(o.geometry.boundingBox));
+  const q = N.chim.children[0].scale.x, CHIM = [(box.min.x + box.max.x) / 2 * q, box.max.z * q, (box.min.y + box.max.y) / 2 * q];
+
+  const ease = (k, dt, f, eps) => { const d = want[k] - now[k]; if (!d) return false; now[k] = Math.abs(d) < eps ? want[k] : now[k] + d * (1 - Math.exp(-dt * f)); return true; };
+  let last = 0, posed = false, off = false;
+  function step(dt) {
+    let ch = S.dirty;
+    if (S.auto) { const d = dt * 10; want.az += d; S.lap += d; if (S.lap >= 360) S.auto = false; }
+    else if (!S.held && Math.abs(S.vaz) > 1) { want.az += S.vaz * dt; S.vaz *= Math.exp(-dt * 3.2); }
+    if (want.az >= 360 && now.az >= 359.9) { want.az -= 360; now.az -= 360; } if (want.az < 0) { want.az += 360; now.az += 360; }
+    for (const [k, f, e] of [['az', 11, .01], ['el', 11, .01], ['near', 9, .0005], ['rpm', 2.2, .02]]) ch = ease(k, dt, f, e) || ch;
+    // a futómű és a csukló a valódi gép tempójában mozdul
+    const go = (k, rate, f) => { const d = want[k] - now[k]; if (!d) return false; const q = clamp(d * (1 - Math.exp(-dt * f)), -rate * dt, rate * dt); now[k] = Math.abs(d) < rate * .002 ? want[k] : now[k] + q; return true; };
+    const a = go('s', .30, 7), b = go('yaw', 26, 7);
+    if (a || b || !posed) { moves.pose(now.s, now.yaw * RAD); shade(); r.shadowMap.needsUpdate = true; posed = ch = true; }
+    if (now.rpm > .05) { ph += now.rpm * Math.PI / 30 * dt; ch = true; }
+    if (!calm) { wind += dt * .9; }
+    if (ch) moves.spin(ph % (Math.PI * 2 * 5), wind);
+    return ch || (puffs.length > 0 && moves.k.eng < .95 && !S.idle);
+  }
+  /* ha a készülék nem bírja, előbb a felbontás csökken */
+  function govern(dt) {
+    if (dt > .2) return; smooth = smooth ? smooth * .95 + dt * .05 : dt;
+    if (++count > 45 && smooth > .027 && cap > 1) { cap = Math.max(1, cap - .35); count = 0; smooth = 0; size(); }
+  }
+  function render(dt = 0) { look(); lights(dt); r.render(scene, cam); S.dirty = false; if (S.onFrame) S.onFrame(); }
+  function frame(t) {
+    if (off) return;
+    requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = clamp(raw, 0, .05); last = t;   // az első képkocka ideje a start elé is eshet
+    if (step(dt)) { render(dt); if (!S.fixed) govern(raw); } else count = 0;
+  }
+  Object.assign(S, { size, step, render, renderer: r, scene, cam, sun, cast, hall, moves, start() { size(); last = performance.now(); requestAnimationFrame(frame); },
+    free() { off = true; r.dispose(); r.forceContextLoss(); } });   // a játék ablakának bezárásakor: a videokártya memóriája azonnal felszabadul
+  new ResizeObserver(() => { size(); }).observe(canvas.parentElement);
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); });
+  canvas.addEventListener('webglcontextrestored', () => { scene.environment = reflections(r, tex); r.shadowMap.needsUpdate = true; S.dirty = true; });
+  return S;
+}
