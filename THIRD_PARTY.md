@@ -15,6 +15,9 @@ Full licence texts / teljes licencszövegek: [licenses.txt](licenses.txt)
 | Zilla Slab (`assets/fonts/`) | The Mozilla Foundation | SIL OFL 1.1 |
 | IBM Plex Sans, Arabic, Devanagari (`assets/fonts/`) | IBM Corp. | SIL OFL 1.1 |
 | JetBrains Mono (`assets/fonts/`) | The JetBrains Mono Project Authors | SIL OFL 1.1 |
+| **3D view of the machine, web and app / a gép 3D nézete, web és alkalmazás (`medve/`; licence copy / másolat: [medve/vendor/LICENSES.txt](medve/vendor/LICENSES.txt))** | | |
+| three.js r187, used parts only (`medve/vendor/three.medve.js`) | three.js authors | MIT |
+| meshoptimizer 1.3.0 decoder, unmodified (`medve/vendor/meshopt_decoder.js`, `meshopt_decoder_reference.js`) | Arseny Kapoulkine | MIT |
 | **Android / iOS app only / csak az alkalmazásban** | | |
 | Capacitor (android, core, ios) 8.6.0 | Drifty Co. | MIT |
 | Capacitor Filesystem 8.1.5, ion-android/ios-filesystem | Ionic | MIT |

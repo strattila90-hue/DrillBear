@@ -11,13 +11,13 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('machbake');
-const NE=64,NK=12,MAXL=160,TAU=2*Math.PI;
+const NE=128,NK=12,MAXL=160,TAU=2*Math.PI;
 const E=[];for(let i=0;i<NE;i++)E.push({cv:null,w:0,h:0,k:new Float64Array(NK),u:0,used:0,mb:0,x0:0,y0:0,s:1});
 const KK=new Float64Array(NK),UU=new Float64Array(NE),US=new Uint8Array(NE),Q=new Float32Array(3),LO=new Float32Array(MAXL*3),SG=new Float32Array(3);
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 let RT=null;
 const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
- st:{frames:0,fall:0,bake:0,tint:0,evict:0,fS:0,fJ:0,fH:0,fB:0},/* visszaesés oka: S lépték (tartomány / beállás), J csukló, H a lánc hőizzása, B hiányzó sütés */
+ st:{frames:0,fall:0,bake:0,copy:0,tint:0,evict:0,fS:0,fJ:0,fH:0,fB:0},/* visszaesés oka: S lépték (tartomány / beállás), J csukló, H a lánc hőizzása, B hiányzó sütés */
  // a bekapcsolás feltételei (a sütéshez kell az extract)
  can(){const D=W.MBKDATA,G=W.GFX,GM=W.GMACH;return!!(D&&D.ON&&!MBK.off&&W.MBKC&&GM&&GM.want&&GM.want()&&G&&G.app&&G.app.renderer&&G.app.renderer.extract&&W.PIXI)},
  flush(){for(let i=0;i<NE;i++){const e=E[i];e.cv=null;e.used=0;e.mb=0;e.k.fill(NaN)}MBK.mb=0},
@@ -40,8 +40,12 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
    if(H){GM.dirt.visible=false;hd.visible=true;hd.position.set(0,0);if(ha)ha.visible=false;if(hd.filters)GM.gf.uniforms.uAmt=C.uq(KK[7],D.HEAT_Q)}
    else{hd.visible=false;GM.dirt.alpha=C.uq(KK[5],D.DIRT_Q)*W.GMDATA.DIRT_MAX;GM.dirt.visible=GM.dirt.alpha>.01}
    const M=GM.M;M.a=s;M.b=0;M.c=0;M.d=s;M.tx=D.PAD_PX-x0*s;M.ty=D.PAD_PX-y0*s;r.transform.setFromMatrix(M);
-   if(!RT)RT=P.RenderTexture.create({width:w,height:h,resolution:1});else if(RT.width!==w||RT.height!==h)RT.resize(w,h);
-   R.render(r,{renderTexture:RT,clear:true});cv=R.extract.canvas(RT)}
+   /* v8.08: ha a kép elfér a Pixi-vásznon, oda rajzol, és onnan másol egy 2D-vászonra: ez a videokártyán belül marad. A visszaolvasás (extract)
+      megállítja a videokártyát – asztali gépen ez akadt minden új fej-képkockánál. A Pixi-vásznat a képkocka többi rajza úgyis újrarajzolja. */
+   const V=G.view,d=W.document;if(D.COPY&&V&&w<=V.width&&h<=V.height&&d&&d.createElement){const c=d.createElement('canvas');c.width=w;c.height=h;const g=c.getContext&&c.getContext('2d');
+    if(g){R.render(r,{clear:true});g.drawImage(V,0,0,w,h,0,0,w,h);cv=c;MBK.st.copy++}}
+   if(!cv){if(!RT)RT=P.RenderTexture.create({width:w,height:h,resolution:1});else if(RT.width!==w||RT.height!==h)RT.resize(w,h);
+   R.render(r,{renderTexture:RT,clear:true});cv=R.extract.canvas(RT)}}
   catch(e){cv=null;if(W.DBG)DBG.err='mbk: '+(e.message||e)}
   finally{GM.tr.visible=vT;GM.mg.visible=vM;GM.jt.visible=vJ;GM.hr.visible=vR;hd.visible=vH;hd.position.x=hx;hull.position.y=hp;bd.rotation=br;bd.position.set(bpx,bpy);bd.pivot.set(bvx,bvy);
    for(let j=0;j<L.length;j++)L[j].visible=!!vis[j];GM.body.visible=vb;GM.trim.visible=vt;GM.dirt.visible=vd;GM.dirt.alpha=da;GM.bad.visible=va;if(ha)ha.visible=vha;GM.bgl.visible=vg;if(ha)ha.alpha=haA;GM.gf.uniforms.uAmt=gu;
@@ -87,7 +91,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   let ib=MBK.find(8);if(ib<0&&MBK.built<D.BUILD)ib=MBK.bake(1,s,bx0,by0,bwM,bhM,8);if(ib<0){MBK.st.fall++;MBK.st.fB++;return false}
   // 2. fej
   const SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0,f0=GM.hs,ha=GM.ha,sh=Math.min(s,D.HEAD_SMAX),hf=GM.head.filters;
-  KK[0]=2;KK[1]=sh;KK[2]=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N);KK[3]=C.q(bl,D.BLUR_Q);KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
+  KK[0]=2;KK[1]=sh;KK[2]=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N);KK[3]=GD.SPIN_BLUR_A>0?C.q(bl,D.BLUR_Q):0;KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
   KK[7]=hf?C.q(GM.gf.uniforms.uAmt,D.HEAT_Q):-1;KK[8]=hf?((GM.gu[0]*255|0)<<16)|((GM.gu[1]*255|0)<<8)|(GM.gu[2]*255|0):-1;KK[9]=GM.ver;KK[10]=MBK.gen;KK[11]=GM.rk;
   let ih=MBK.find(12);
   if(ih<0&&MBK.built<D.BUILD){/* a fej fázisa és elmosódása a sütés idejére (a prep() a pillanatnyit írta be) */GM.phase(KK[2],C.uq(KK[3],D.BLUR_Q));ih=MBK.bake(2,sh,GD.HEAD_X0-.05,GD.HEAD_Y0-.05,GD.HEAD_W+.1,GD.HEAD_H+.1,12)}

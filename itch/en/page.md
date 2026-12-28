@@ -16,8 +16,8 @@ You drill, bring up what you found, load it on a train, sell it and build a bett
 - **Real layers.** Soil, limestone, granite, mantle, core. Each one is where it is in real life, with its own heat, pressure and hardness.
 - **Holding the button isn't enough.** Push the drill too lightly and it barely moves. Push too hard in hard rock and it sticks, then the drill string snaps.
 - **You can steer underground.** Go around trouble or follow the minerals. Old tunnels can collapse.
-- **A depot.** You unload, smelt and send the train yourself. You only get paid for what you shipped.
-- **Upgrades.** Drill bit, engine, armour, generator, tracks and more. The machine looks different at every level.
+- **A depot.** You lift the hopper out of the machine with hydraulics, tip it out, smelt and send the train yourself. You only get paid for what you shipped.
+- **Upgrades.** Drill bit, engine, armour, generator, tracks and more. The machine looks different at every level, and you can walk around it in 3D.
 - **Finds.** 24 real minerals, fossils, 12 relics from films that never existed, and true mining stories at the depth where they happened. You can also come across traces of Jules Verne's novel down there.
 - **If your machine blows up, it's not over.** You start again with a new one, and the old wreck is still where you lost it.
 - **The LIFT and oil.** The LIFT takes you deeper, 2,000 metres per stage. The SG-3 rig drills on its own while it has pipe, and if it finds oil it can pay you by the hour.
@@ -31,21 +31,24 @@ There is no deadline: you can dig at your own pace.
 |---|---|---|
 | Depth | down to 4,000 m | all the way to the core, and out the other side |
 | Sandbox mode | no | yes |
-| Runs on | browser | Android |
+| Runs on | browser | Android and Windows |
 | Internet | needed to load | not needed |
 
-You pay once and that's it. No ads, nothing to buy in the game, no account.
+You pay once and get both the Android and the Windows version. You can move your save between them too. No ads, nothing to buy in the game, no account.
 
 ## Installing
 
 **Android 7 or newer:** open this page on your phone, download the `.apk` and open it. Your phone will ask for permission, because you're installing from the browser.
 
-**Updates:** I put new versions here. Install them over the old one and your save stays. Still, export it now and then, just to be safe.
+**Windows 10 or newer (64-bit):** download the `.zip`, unpack it and start the `DrillBear.exe` inside. There's nothing to install. Windows may warn you the first time, because the program isn't digitally signed. If you downloaded it from here, click "More info", then "Run anyway".
+
+**Updates:** I put new versions here. On Android, install the new one over the old one. On Windows, unpack it and start that one from then on. Your save stays on both. Still, export it now and then, just to be safe.
 
 ## Controls
 
 - **Phone or mouse:** the buttons on the dashboard
 - **Keyboard:** W A S D or arrows to drill and drive, Shift slow, Space stop, H home, + and − zoom
+- **Full screen on Windows:** F11
 
 ## Good to know
 

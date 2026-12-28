@@ -18,7 +18,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu;
    száma (MOB.fr) és ebből a nyugalmiak (MOB.frR) – a napló percenkénti állapotképe olvassa és nullázza. */
 const REST=Object.freeze({FPS:30,IDLE_MS:1500});
 const MOB={acc:0,last:0,kk:false,z0:null,rs:false,inT:0,mvT:0,fr:0,frR:0,REST,
- rest(ts){let t=+ts;if(!(t>0))t=0;try{if(S.st!=='idle'||(W.NET&&NET.falling)||(W.ARC&&ARC.pl)||(W.GRN&&GRN.act)||(W.CIN&&CIN.on)||(W.DIAG&&DIAG.busy)){MOB.mvT=t;return false}}catch(e){return false}
+ rest(ts){let t=+ts;if(!(t>0))t=0;try{if(S.st!=='idle'||(W.NET&&NET.falling)||(W.ARC&&ARC.pl)||(W.GRN&&GRN.act)||(W.CIN&&CIN.on)||(W.DIAG&&DIAG.busy)||(W.DLF&&DLF.busy())){MOB.mvT=t;return false}}catch(e){return false}
   if(MOB.mvT>t||MOB.inT>t){MOB.mvT=t;MOB.inT=t}return t-MOB.mvT>=REST.IDLE_MS&&t-MOB.inT>=REST.IDLE_MS},
  // a bemenet ideje (érintés, egér, görgő, billentyű): az első mozdulatra azonnal teljes képfrissítés
  poke(){try{MOB.inT=W.performance&&performance.now?performance.now():0}catch(e){}},

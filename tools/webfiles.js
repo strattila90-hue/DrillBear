@@ -16,6 +16,10 @@ const mw=sw.match(/WS_PRE=\[([^\]]*)\]/);if(!mw)throw new Error('sw.js: a WS_PRE
 // a tervlapok képei és betűi (v7.90)
 const mk=sw.match(/SKIN_PRE=\[([^\]]*)\]/);if(!mk)throw new Error('sw.js: a SKIN_PRE lista nem található');files.push(...JSON.parse('['+mk[1].replace(/'/g,'"')+']'));
 const mt=sw.match(/SHEET_PRE=\[([^\]]*)\]/);if(!mt)throw new Error('sw.js: a SHEET_PRE lista nem található');files.push(...JSON.parse('['+mt[1].replace(/'/g,'"')+']'));
+// a gép 3D-s, körbejárható oldala (v8.05)
+const mv=sw.match(/WALK_PRE=\[([^\]]*)\]/);if(!mv)throw new Error('sw.js: a WALK_PRE lista nem található');files.push(...JSON.parse('['+mv[1].replace(/'/g,'"')+']'));
+// a Depó 2.0 képei (v8.07)
+const md=sw.match(/DEP2_PRE=\[([^\]]*)\]/);if(!md)throw new Error('sw.js: a DEP2_PRE lista nem található');files.push(...JSON.parse('['+md[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);
  if(!fs.existsSync(src))throw new Error('Hiányzó fájl: '+f);

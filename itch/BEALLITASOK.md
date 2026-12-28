@@ -10,7 +10,7 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Kind of project | **Downloadable** | **HTML** |
 | Release status | Released | Demo, ha választható, különben Released |
 | Pricing | Paid, **6 USD** minimum | No payments |
-| Uploads | `DrillBear-android-8.04.apk` (Android); a Windows-csomag később jön, addig a leírásban sem szerepel | `DrillBear-demo-web-8.04.zip`, „played in the browser” bejelölve |
+| Uploads | `DrillBear-android-8.08.apk` („Android” bejelölve) és `DrillBear-windows-8.08.zip` („Windows” bejelölve) | `DrillBear-demo-web-8.08.zip`, „played in the browser” bejelölve |
 | Embed options | – | 1100 × 700, Mobile friendly, Fullscreen button |
 | Description | `en/page.md`, alatta `hu/page.md` | `en/demo.md`, alatta `hu/demo.md` |
 | Genre | Simulation | Simulation |
@@ -22,4 +22,5 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 - **Címek:** fizetős oldal https://strattila.itch.io/drillbear, próba https://strattila.itch.io/drillbear-demo. A szövegekben és a játék „Teljes játék” gombjában már ezek vannak, ezért a „Project URL” pontosan ez legyen.
 - **Generative AI disclosure:** Yes. A Code és a Text & Dialog biztosan jelölendő, mert ezek AI segítségével készültek. A Graphics és a Sound pontot aszerint jelöld, hogy a képek és hangok közül készült-e valami AI-jal.
 - **Gameplay video:** csak YouTube- vagy Vimeo-link adható meg; a videó: `docs/promo-en.mp4` (75 mp, az új befejezéssel).
+- **Ár fájlonként:** ne adj meg külön árat a feltöltött fájloknak, mert a leírás szerint egy vásárlással az androidos és a windowsos változat is jár.
 - **Kifizetés:** a fizetős oldalhoz az itch.io-fiókban be kell állítani a fizetést és az adózási adatokat. Ezt csak te tudod kitölteni.

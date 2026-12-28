@@ -10,7 +10,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('keepcv');
-const C=Object.freeze({IDS:['cv','dpc'],KEEP_MS:30000,SWEEP_MS:10000});
+const C=Object.freeze({IDS:['cv','dpc','dp2'],KEEP_MS:30000,SWEEP_MS:10000});
 const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const NOATTR={width:1,height:1};
 const VKC={C,bag:{},at:{},st:{kept:0,drop:0,fresh:0},

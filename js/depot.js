@@ -54,11 +54,11 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(DEP.job)return;
   const any=sum(S.cg)>1e-6||sum(S.fin)>0;if(!any)return toast('A gép raktára üres.');
   if(DEP.stock()>=val('s')-1e-6&&sum(S.cg)>1e-6)return toast('A depó tele van – adj el vonattal vagy fejleszd.');
-  DEP.job=true;DEP.jobT=0;DEP.refresh()},
+  DEP.job=true;DEP.jobT=0;if(W.DLF&&DLF.on())DLF.begin();DEP.refresh()},
  stop(){if(!DEP.job)return;DEP.job=false;DEP.refresh()},
- step(dt){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba
+ step(dt,q){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba; q: a kifolyás aránya 0..1 (Depó 2.0: js/depotlift.js), alapból 1
   if(!DEP.job)return;if(!base()||S.st!=='idle'){DEP.job=false;DEP.refresh();return}
-  DEP.age();DEP.clampCq();let budget=val('b')*dt,space=Math.max(0,val('s')-DEP.stock());
+  DEP.age();DEP.clampCq();let budget=val('b')*dt*(q>=0&&q<=1?q:1),space=Math.max(0,val('s')-DEP.stock());
   const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(S.cg).filter(n=>S.cg[n]>0).sort((a,b)=>val1(b)-val1(a)||S.cg[b]-S.cg[a]);
   for(const n of names){if(budget<=0||space<=0)break;const have=S.cg[n],m=Math.min(have,budget,space),fr=m/have,cm=(S.cq[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
    S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
@@ -119,7 +119,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   const w=o.tw;o.tw=(w&&typeof w==='object'&&[w.t0,w.t1,w.kg,w.cash].every(v=>typeof v==='number'&&isFinite(v))&&w.t1<=Date.now()+36e5&&w.t1>=w.t0)?{t0:w.t0,t1:w.t1,kg:Math.max(0,w.kg),cash:Math.max(0,w.cash)}:null;
   o.dT=num(o.dT,0,1e15,0);if(o.dT>Date.now()+864e5)o.dT=Date.now();},
  // ---------- felület ----------
- refresh(){try{if(tab==2||tab==3)view()}catch(e){}},
+ refresh(){try{if(tab==3&&W.D2U&&D2U.live()){D2U.tick();return}if(tab==2||tab==3)view()}catch(e){}},
  trainPhase(){ // 0..1 = a vonat távolsága az otthonától (0 itthon, 1 eltűnt); loaded: tele van-e
   const w=S.tw,t=now();if(!w||t>=w.t1)return{f:0,loaded:false,away:false,p:1};
   const p=(t-w.t0)/Math.max(1,w.t1-w.t0),e=u=>u*u*(3-2*u);
@@ -133,7 +133,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   for(const n in S.dpf){const f=FD.find(x=>x[0]==n),c=S.dpf[n];if(!f)continue;rows+=`<tr><td>${n} ×${c}</td><td>${fk(c*f[4])}</td><td>–</td><td>${ft(c*f[5])}</td></tr>`}
   return rows?`<table>${rows}</table><div>${L('A készlet értéke ma','Stock value today')}: <b>${ft(DEP.worth())}</b></div><div class="mu">${L('A tárolt anyag minősége napi '+DECAY*100+'%-ot romlik (legfeljebb '+Math.round((1-QMIN)*100)+'%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.','Stored material loses '+DECAY*100+'% quality per day (at most '+Math.round((1-QMIN)*100)+'%). Prices fluctuate ±15% daily; relics are bought by the museum.')}</div>`:''},
  // egy képernyő, görgetés nélkül: mérőgombok, a jelenet, fejlesztések, műveleti sáv
- html(){
+ html(){if(W.DLF&&DLF.on()&&W.D2U)return D2U.html();// Depó 2.0 (ui/screens/depot2.js); alatta a régi nézet (DEPOT2.ON = false)
   DEP.age();const b=base(),sk=DEP.stock(),cs=val('s'),away=DEP.trainAway(),w=S.tw,left=away?Math.max(0,Math.ceil((w.t1-now())/1e3)):0,ic=n=>W.ICN?ICN(n):'';
   return`<div class="dpW">${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<div class="dpSc"><canvas id="dpc" style="width:100%;height:100%;display:block;touch-action:manipulation"></canvas>`
    +(b?'':`<div class="dpNB">${ic('home')}<span>${L('Kirakodás, eladás és fejlesztés csak a bázison','Unloading, selling and upgrades only at base')}</span></div>`)+`</div>${W.DX?DX.strip():''}${DEP.bar()}</div>`},
@@ -191,12 +191,12 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   // gőz a mozdony kéményéből (állva is pöfög, menet közben erősebben)
   if(!lowq){for(let i=0;i<6;i++){const u=((t*(mv?1.1:.45)+i/6)%1),px=pos-wl*.24-u*(mv?44:8),py=ry-wl*.88-u*h*.2;x.fillStyle='rgba(235,235,240,'+(.5*(1-u))+')';x.beginPath();x.arc(px,py,3+u*7,0,7);x.fill()}}
  },
- sync(dt){DEP.ph+=dt*(DEP.job?1:0);DEP.step(dt);
-  if(DEP.job){DEP.tk-=dt;if(DEP.tk<=0){DEP.tk=.38;if(W.clank)clank(.1)}}
+ sync(dt){const d2=!!(W.DLF&&DLF.on());DEP.ph+=dt*(DEP.job?1:0);if(d2)DLF.sync(dt);else DEP.step(dt);
+  if(DEP.job&&!d2){DEP.tk-=dt;if(DEP.tk<=0){DEP.tk=.38;if(W.clank)clank(.1)}}
   DEP.uiT-=dt;if(DEP.uiT<=0){DEP.uiT=.25;
    {const sb=$('#dpAct');if(sb){const x=DEP.act();if(sb.disabled!==!!x.dis)sb.disabled=!!x.dis;if(sb._t!==x.t){sb._t=x.t;sb.textContent=x.t}if(DEP._k!==x.k){DEP._k=x.k;DEP.refresh()}}}
    {const aw=DEP.trainAway();if(!aw&&DEP.wasAway){DEP.wasAway=false;DEP.refresh()}if(aw)DEP.wasAway=true}}
-  if(typeof tab!=='undefined'&&tab==3)DEP.paint(dt)}};
+  if(typeof tab!=='undefined'&&tab==3){if(d2){if(W.D2S)D2S.paint(dt)}else DEP.paint(dt)}}};
 DEP.val=val;DEP.lv=lv;DEP.bp=bp;W.DEP=DEP;
 // régi mentések (4->5 után): a depó mezői, a rakomány-korlát alapból be
 if(W.Save)Save.addMig(5,o=>{o.dp=o.dp||{};o.dq=o.dq||{};o.dpf=o.dpf||{};o.cq=o.cq||{};o.bd=o.bd||{s:0,b:0,v:0,m:0};if(o.tw===undefined)o.tw=null;o.dT=o.dT||0});

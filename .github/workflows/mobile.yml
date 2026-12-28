@@ -9,7 +9,7 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: ['index.html', 'ui/**', 'lang/**', 'assets/**', 'vendor/**', 'js/**', 'data/**', 'core/**', 'render/**', 'audio/**', 'licenses.txt', 'manifest.webmanifest', 'icon*', 'tools/webfiles.js', 'sw.js', 'privacy.html', 'mobile/**', '.github/workflows/mobile.yml']
+    paths: ['index.html', 'ui/**', 'lang/**', 'assets/**', 'vendor/**', 'js/**', 'data/**', 'core/**', 'render/**', 'audio/**', 'medve/**', 'licenses.txt', 'manifest.webmanifest', 'icon*', 'tools/webfiles.js', 'sw.js', 'privacy.html', 'mobile/**', '.github/workflows/mobile.yml']
 
 permissions:
   contents: write

@@ -210,5 +210,5 @@ A 2. lépés végén a szabályzat szerint megállok, de látnivaló híján egy
 - **Pontosított méretek.** Első lánctalp: kerekek −4,12 és −2,30 m-nél, két futógörgő (sugár 0,22 m) −3,42 és −2,90 m-nél. Minden méret: `data/undercarriage.js`.
 - **Apró elemek.** A kormányhengerek csapjai kiálló, a falhoz csavarozott konzolon ülnek, az aknaajtó mögöttük csúszik; a daráló burkolata csavarozott, a csúszda eleje hüvely; a hátsó szellőző a talpán áll; a két orrlámpa helyett kinyíló felső és a sárvédő orrán ülő alsó fényszóró van, fúráskor két résfény a fej mögött.
 - **Elkészült a 4. lépés.** A két kisfilm, a főmenü, a négy tervlap, a Műhely futómű-, fej- és testrajza, a csarnok képe és a Depó tartalék képe az új géppel. A főmenü gombjainak íve a kupolás fejhez igazodik. A forduló térbeli gépen mind a négy talp valódi, kerek oszlopokon áll.
-- **Szándékosan változatlan.** A logó, az alkalmazás ikonja és a festett poszterkép (`medve_hero`): ezek a játék arculatához tartoznak, cseréjükről a tulajdonos dönt.
-- **Hátralévő.** README- és áruházi képek, videók (5. lépés).
+- **Logó és poszterkép (v8.06, tulajdonosi döntés).** A logó új fúrófejet és rövid, oszlopos lánctalpakat kapott (`tools/logo.js`), a festett poszterkép új, a géptesttel egyformán koszos fúrófejet a festmény tengelyében (`tools/hero_head.py`). Az alkalmazás ikonja szándékosan a régi: kicsiben a hegyes fúró jobban felismerhető.
+- **Kész.** README- és áruházi képek, promóvideók, játékbemutató, a promóoldal képei (v8.04).

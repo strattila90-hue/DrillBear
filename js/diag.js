@@ -90,7 +90,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   o.standalone=!!(W.NAT&&NAT.app);o.vibrate=!!n.vibrate;o.wake=!!(n.wakeLock);o.sw=!!(n.serviceWorker&&n.serviceWorker.controller);o.apk=!!W.Capacitor;o.audio=!!(W.AudioContext||W.webkitAudioContext);
   o.q=W.Gov?Gov.q:'?';o.mode=W.Gov?Gov.mode:'?';o.persisted=(W.NAT&&NAT.persisted)===true;return o},
  // ---- a depó látszik-e (a #dpc vászon mérete; teszt felülírhatja) ----
- dvis(){const d=W.document;if(!d||!d.getElementById)return false;const e=d.getElementById('dpc');return!!e&&e.isConnected!==false&&(e.clientWidth|0)>=C.DEP_MIN_PX&&(e.clientHeight|0)>=C.DEP_MIN_PX},
+ dvis(){const d=W.document;if(!d||!d.getElementById)return false;const e=d.getElementById('dpc')||d.getElementById('dp2');return!!e&&e.isConnected!==false&&(e.clientWidth|0)>=C.DEP_MIN_PX&&(e.clientHeight|0)>=C.DEP_MIN_PX},
  // ---- a fúrás nézet (világ) látszik-e: #v.dr, a #cv vászon, és nincs fölötte főmenü vagy párbeszéd (teszt felülírhatja) ----
  wvis(){const d=W.document;if(!d||!d.getElementById)return false;const v=d.getElementById('v'),c=d.getElementById('cv'),mm=d.getElementById('mm'),dl=d.getElementById('natDlg');
   return!!v&&/(^|\s)dr(\s|$)/.test(v.className||'')&&!!c&&(c.clientWidth|0)>=C.DEP_MIN_PX&&(c.clientHeight|0)>=C.DEP_MIN_PX&&!(mm&&(mm.clientHeight|0)>0)&&!dl},

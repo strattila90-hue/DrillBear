@@ -16,8 +16,8 @@ Lefúrsz, felhozod, amit találtál, vonatra rakod, eladod, és a pénzből jobb
 - **Valódi rétegek.** Talaj, mészkő, gránit, köpeny, mag. Mind ott van, ahol a valóságban, a saját hőjével, nyomásával és keménységével.
 - **Nem elég nyomni a gombot.** Ha gyengén terheled a fúrót, alig halad. Ha kemény kőben túl erősen, megakad, aztán eltörik a szár.
 - **Kanyarodni is lehet a föld alatt.** Kikerülöd a bajt, vagy mész az ásvány után. A régi járatok beomolhatnak.
-- **Depó.** Kirakodsz, olvasztasz, és te indítod a vonatot. Csak azért kapsz pénzt, amit elküldtél.
-- **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is. A gép minden szinten másképp néz ki.
+- **Depó.** Hidraulikával kiemeled a tartályt a gépből, kiborítod, olvasztasz, és te indítod a vonatot. Csak azért kapsz pénzt, amit elküldtél.
+- **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is. A gép minden szinten másképp néz ki, és 3D-ben körbe is járhatod.
 - **Leletek.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányásztörténetek abban a mélységben, ahol megtörténtek. Lent Verne regényének nyomaira is rábukkanhatsz.
 - **Ha felrobban a géped, nincs vége.** Új géppel indulsz, és a régi roncsát ott találod, ahol elveszett.
 - **LIFT és olaj.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
@@ -31,21 +31,24 @@ Nincs határidő, a saját tempódban áshatsz.
 |---|---|---|
 | Mélység | 4 000 méterig | a magig, és ki a túloldalon |
 | Sandbox mód | nincs | van |
-| Hol fut | böngészőben | Androidon |
+| Hol fut | böngészőben | Androidon és Windowson |
 | Internet | a betöltéshez kell | nem kell |
 
-Egyszer fizetsz, és kész. Nincs reklám, nincs vásárlás a játékban, fiók sem kell.
+Egyszer fizetsz, és az androidos meg a windowsos változat is a tiéd. A mentésedet is átviheted a kettő között. Nincs reklám, nincs vásárlás a játékban, fiók sem kell.
 
 ## Telepítés
 
 **Android 7 vagy újabb:** nyisd meg ezt az oldalt a telefonodon, töltsd le az `.apk` fájlt, és nyisd meg. A telefon engedélyt kér, mert böngészőből telepíted.
 
-**Frissítés:** az új verziót ide teszem fel. Telepítsd rá a régire, a mentésed megmarad. Azért néha exportáld, biztos ami biztos.
+**Windows 10 vagy újabb (64 bites):** töltsd le a `.zip` fájlt, csomagold ki, és indítsd el a benne lévő `DrillBear.exe` fájlt. Telepíteni nem kell. Az első indításkor a Windows figyelmeztethet, mert a programnak nincs digitális aláírása. Ha innen töltötted le, kattints a „További információ”, majd a „Futtatás mindenképpen” feliratra.
+
+**Frissítés:** az új verziót ide teszem fel. Androidon telepítsd rá a régire, Windowson csomagold ki, és onnantól azt indítsd el. A mentésed mindkettőn megmarad. Azért néha exportáld, biztos ami biztos.
 
 ## Irányítás
 
 - **Telefonon vagy egérrel:** a műszerfal gombjai
 - **Billentyűzeten:** W A S D vagy nyilak: fúrás és haladás, Shift: lassan, Szóköz: állj, H: haza, + és −: nagyítás
+- **Teljes képernyő Windowson:** F11
 
 ## Jó tudni
 
