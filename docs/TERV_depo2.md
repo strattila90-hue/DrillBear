@@ -1,8 +1,10 @@
 # TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
 
-Állapot: **1. lépés (specifikáció), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+Állapot: **1. lépés (specifikáció), 2. változat, jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
 
 ![Látványterv](terv_depo2.jpg)
+
+**Mozgó, kipróbálható minta:** [terv_depo2.html](terv_depo2.html) (egy fájl, böngészőben nyílik; csak minta, a mentést nem érinti).
 
 A látványterv a játék saját képeiből készült (gép, mozdony, kocsi, munkás). Az arányok és a felület tervezettek, a számok példák.
 
@@ -19,6 +21,24 @@ A Depó oldalnézetben mutatja az anyag teljes útját, balról jobbra: **gép �
 - **Alsó szint:** a vágány. A siló a vágány fölött áll, a kocsik alatta haladnak el, a mozdony jobbra viszi el őket.
 - Állóban a kamera a garat körüli részt mutatja nagyban (a gép eleje kilóghat), fekvőben az egész telep látszik.
 - A nap szaka a valós órát követi, mint most.
+
+### 2.1 Öntöde (látványelem, a tulajdonos kérése)
+
+A rakodó alatti nagy csarnokban, a vonat mögött működik. A játékmenetre nincs hatása. Egy ciklus 24 s: csapolás → csatorna → üst megtelik → futódaru viszi → négy formába önt → az öntecsek kihűlnek → vissza.
+
+Az olvadt acél folyadékként viselkedik:
+
+- **Felszín az üstben:** 28 pontos, csillapított hullámegyenlet; a beleömlő sugár és a daru gyorsulása lökdösi. A térfogat megmarad (a felszín átlaga 0). Döntött üstben a felszín vízszintes marad, és a peremig ér.
+- **Sugár:** szabadesés, a vastagsága a sebességgel csökken (`w = w0·√(v0/v)`, folytonosság).
+- **Öntecs:** sárgától vörösön át szürkéig hűl. Szikrák ballisztikusan, izzó fény a környezeten.
+- Fény: nincs villogás; „kevesebb mozgás” mellett a szikra és a lobogás tompított.
+
+### 2.2 Élő ipartelep
+
+- **Két targonca:** gyorsít, fékez, megemeli a villát, öntecset és ládát hord. Munkások járnak közöttük.
+- **A gép pihen:** megérkezés után a rugóin lejjebb ereszkedik, lassan „lélegzik”: emelkedik-süllyed, a kéménye ütemre pöfög, oldalt gőzt sóhajt, a motorfény vele lüktet.
+- **A két kezelő** (Max és Lina, a meglévő `js/hatch.js` figuráival) kiszáll, a gép farához sétál, és nézi az ürítést; indulás előtt visszaszáll.
+- Füstölő gyárkémény, kivilágított csarnokok a háttérben.
 
 ## 3. Az ürítés mechanikája
 
@@ -55,6 +75,10 @@ Szélső esetek: 0 kg, csak lelet a gépen, teli siló billentés közben (a tar
 
 A Vagontöltés a siló tolózárát nyitja: a kocsik egyenként a garat alá állnak és megtelnek. Ez csak látvány; a készletből az Indítás von le, ugyanazzal a rakodási tervvel (`SALE`), mint most. Félig töltve az Indítás még nem nyomható. A tömörítés a Raktár lapon marad.
 
+**Kinézet:** szegecselt acéllapok, rézkeret, a soron következő lépésen meleg fény és jelzőlámpa. A fő gomb rézlemez figyelmeztető csíkkal, benyomódik, és a haladást is mutatja. A fejlesztéseken a tárgy képe van.
+
+**Működés:** egy gomb csak akkor aktív, ha a lépés tényleg elvégezhető; tiltáskor kiírja az okát. Új fázishoz új lenyomás kell, így nem csúszik át véletlenül a következőre. Billentyűzettel is működik.
+
 ## 5. Felkészülés az új gépre
 
 Két ágon készül: `claude/bold-clarke-ihzwu0` (tíz szint saját anyagból, v8.03) és `claude/stoic-lovelace-nqx3k1` (új futómű). Megnéztem mindkettőt:
@@ -74,7 +98,8 @@ Megoldás: a Depó nem tárol képet a gépről. A játék aktuális modelljéb�
 | `data/depot2.js` | méretek, idők, színek, `RIG` tábla |
 | `core/game/depotlift.js` (`DLFC`) | képletek és fázisok, tiszta számítás |
 | `js/depotlift.js` (`DLF`) | menete, nyomva tartás, Automata, bekötés a `DEP`-be |
-| `render/depot2/` (`yard`, `rig`, `lift`, `flow`, `train`) | háttér, gép, bölcső, anyag, vonat |
+| `render/depot2/` (`yard`, `rig`, `lift`, `flow`, `train`, `foundry`, `life`) | háttér, gép, bölcső, anyag, vonat, öntöde, targoncák és emberek |
+| `core/physics/melt.js` | az olvadt acél felszíne és sugara, tiszta számítás |
 | `ui/screens/depot2.js`, `depot2.css` | állapotsor, lépések, fő gomb |
 | `audio/depot2.js` | hidraulika, zúduló kő, szalag, tolózár |
 | `tests/depot2.js` | tesztek |
@@ -87,11 +112,13 @@ Módosul: `js/depot.js` (a kifolyás szorzója, felület), `js/depotui.js`, `ind
 
 ## 7. Teljesítmény
 
-A mozdulatlan részek egyszer sülnek vászonra, képkockánként csak képmásolás és legfeljebb 220 előre foglalt rög van. A fő ciklus nem foglal memóriát. A Depó nem használ többé külön Pixi-jelenetet, így annak képei sem töltődnek be. Cél: 60 fps telefonon.
+A mozdulatlan részek egyszer sülnek vászonra, képkockánként csak képmásolás és előre foglalt részecskék vannak. A fő ciklus nem foglal memóriát. A Depó nem használ többé külön Pixi-jelenetet, így annak képei sem töltődnek be. Cél: 60 fps telefonon.
+
+A rajz Canvas2D, előre sütött fényfoltokkal. A minta fej nélküli böngészőben, videokártya nélkül 360×780-as kijelzőn, kétszeres felbontásban 60 fps-sel futott, a leghosszabb képkocka 17 ms volt. Telefonon még nincs mérve; ha ott kevés, a fény, a szikra és a füst kerül Pixibe.
 
 ## 8. A régi Depó
 
-Az izometrikus telep (öntöde, daru, parkoló, alagút) lecserélődik. Az első kiadásban a kódja még megmarad, `DEPOT2.ON` kapcsolóval visszaállítható; a törlése külön, jóváhagyott lépés.
+Az izometrikus telep (daru, parkoló, alagút; az öntöde új rajzzal marad) lecserélődik. Az első kiadásban a kódja még megmarad, `DEPOT2.ON` kapcsolóval visszaállítható; a törlése külön, jóváhagyott lépés.
 
 ## 9. Lépések
 
