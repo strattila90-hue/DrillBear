@@ -30,9 +30,9 @@ const rig=()=>{const g=boot({store:{du_gfx:'pixi',du_theme:'hd2d'}}),sb=g.sb,P=m
  const x={canvas:{width:1000,height:600},save(){},restore(){},setTransform(){},drawImage(v){if(v===G.view)cnt.blit++}};
  return{g,sb,P,G,cnt,imgs,x,GM:sb.GMACH,GP:sb.GFXP}};
 
-t('adatok: fagyasztott GMDATA/FXDATA; a 8 géprész és az fx-atlasz PNG-je a listázott @2x méretben; az atlasz cellái a képen belül; a nevek az MVP-listában',()=>{
+t('adatok: fagyasztott GMDATA/FXDATA; a 9 géprész és az fx-atlasz PNG-je a listázott @2x méretben; az atlasz cellái a képen belül; a nevek az MVP-listában',()=>{
  const g=boot(),D=g.sb.GMDATA,F=g.sb.FXDATA,doc=rd('docs/PixiJS_v7_MVP_grafikai_lista.md');ok(Object.isFrozen(D)&&Object.isFrozen(D.PH.body)&&Object.isFrozen(F)&&Object.isFrozen(F.FR.grain[0]));
- eq(Object.keys(D.FILES).length,8);for(const k in D.FILES){const p=png(D.FILES[k]);eq([p.w,p.h].join(),D.PH[k].join(),D.FILES[k]);ok(p.ct===6,D.FILES[k]+' RGBA');ok(doc.includes('`'+D.FILES[k]+'`'),'MVP-lista: '+D.FILES[k])}
+ eq(Object.keys(D.FILES).length,9);for(const k in D.FILES){ok(doc.includes('`'+D.FILES[k]+'`'),'MVP-lista: '+D.FILES[k]);if(/webp$/.test(D.FILES[k]))continue;/* a fej lapjának mérete: tests/surf716.js */const p=png(D.FILES[k]);eq([p.w,p.h].join(),D.PH[k].join(),D.FILES[k]);ok(p.ct===6,D.FILES[k]+' RGBA')}
  const a=png(F.FILE.split('/').pop());eq([a.w,a.h].join(),F.SIZE.join());ok(doc.includes('`fx_atlas.png`'));
  const cells=[F.FR.spark,F.FR.glow,F.FR.smoke].concat(F.FR.grain,F.FR.dust);for(const c of cells)ok(c[0]>=0&&c[1]>=0&&c[0]+c[2]<=F.SIZE[0]&&c[1]+c[3]<=F.SIZE[1],'cella: '+c.join());
  eq(F.FR.grain.length,4);eq(F.FR.dust.length,4);ok(F.GR_MAX>=128&&F.SP_MAX>=55&&F.PF_MAX>=6,'a pool a DFX/GRD csúcsát fedi')});
@@ -54,10 +54,10 @@ t('bekötés: szkriptsorrend (az adat a kód előtt; a gfxfx a grind/drillfx ut�
  const d=rd('js/drillfx.js'),gr=rd('js/grind.js');ok(/const PX=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(d)&&/GFXP\.puff\(/.test(d)&&/GFXP\.grain\(/.test(d),'DFX');
  ok(/const PXS=!!\(W\.GFXP&&GFXP\.want\(\)\)/.test(gr)&&/GFXP\.spark\(X0,Y0,X1,Y1,/.test(gr),'GRD szikrák')});
 
-t('aktiválás: csak mind a 8 végleges kép után (vagy QA-kényszerrel), futó Pixi + composite mellett, a Dioráma TBM-gépen (v7.14: Gov.q = 0-n is); overlay / leállt Pixi kikapcsol',()=>{
- const r=rig(),GM=r.GM;GM.form=()=>true;r.g.frames(1);ok(GM.app===r.G.app,'felépült');const MI=r.imgs.filter(i=>/assets\/gfx\/(mach|track|wheel|head)/.test(i.src||''));eq(MI.length,8,'8 kérés');
- eq(GM.want(),false,'még egy kép sincs');for(let i=0;i<7;i++){MI[i].width=MI[i].height=64;MI[i].onload()}eq(GM.real,7);eq(GM.want(),false,'7 kép: még a C2D');
- const v0=GM.ver;MI[7].onload();eq(GM.real,8);eq(GM.ver,v0+1);eq(GM.want(),true,'8 kép: Pixi');MI[7].onload();eq(GM.real,8,'kétszeri onload nem számít');
+t('aktiválás: csak mind a 9 végleges kép után (vagy QA-kényszerrel), futó Pixi + composite mellett, a Dioráma TBM-gépen (v7.14: Gov.q = 0-n is); overlay / leállt Pixi kikapcsol',()=>{
+ const r=rig(),GM=r.GM;GM.form=()=>true;r.g.frames(1);ok(GM.app===r.G.app,'felépült');const MI=r.imgs.filter(i=>/assets\/gfx\/(mach|track|wheel|head)/.test(i.src||''));eq(MI.length,9,'9 kérés');
+ eq(GM.want(),false,'még egy kép sincs');for(let i=0;i<8;i++){MI[i].width=MI[i].height=64;MI[i].onload()}eq(GM.real,8);eq(GM.want(),false,'8 kép: még a C2D');
+ const v0=GM.ver;MI[8].width=MI[8].height=64;MI[8].onload();eq(GM.real,9);eq(GM.ver,v0+1);eq(GM.want(),true,'9 kép: Pixi');MI[8].onload();eq(GM.real,9,'kétszeri onload nem számít');
  r.sb.Gov.q=0;eq(GM.want(),true,'v7.14: Gov.q = 0 is Pixi');r.sb.Gov.q=2;r.G.present='overlay';eq(GM.want(),false,'overlay');r.G.present='composite';r.G.state='fail';eq(GM.want(),false,'Pixi leállt');
  const z=rig();z.GM.form=()=>true;z.g.frames(1);eq(z.GM.want(),false);z.GM.force=true;eq(z.GM.want(),true,'QA-kényszer');z.GM.form=()=>false;eq(z.GM.want(),false,'nem TBM-gép')});
 
@@ -68,12 +68,12 @@ t('a lánc íve: a szalag zárt, folytonos (felső ív, első görgő, alsó ív
  GM.loop(-Pm*3.25,xr,xf,L2,Pm,R,cy);ok(Number.isFinite(GM.Q[0]),'negatív ívhossz');
  GM.CX.set([xr,-9,-8,xf]);GM.CZ.set([0,.1,.2,0]);GM.CN=4;eq(GM.off(xr-1),0);eq(GM.off(xf+1),0);near(GM.off(-8.5),.15,1e-6,'lineáris');GM.CN=1;eq(GM.off(-8.5),0)});
 
-t('fej: forgás = csempe-eltolás (SPIN.ph/2π·128 a csempe léptékében), elmosódás a blur-ral; izzás csak hőnél, az ironbow felső felével; NaN/Infinity bemenet biztonságos',()=>{
+t('fej: forgás = előre sütött képkocka a SPIN.ph szerint (egy pengeosztás SPIN_N kocka), elmosódás a blur-ral; izzás csak hőnél, az ironbow felső felével; NaN/Infinity bemenet biztonságos',()=>{
  const r=rig(),GM=r.GM,D=r.sb.GMDATA;GM.force=true;GM.form=()=>true;r.g.frames(1);ok(GM.head,'fej felépült');const SP=r.sb.SPIN;SP.ph=Math.PI;SP.blur=.6;
- GM.headUpd(.3,2,0);near(GM.fl[0].tilePosition.x,.5*D.FLUTE_REV_PX*GM.fts,1e-9,'fél fordulat');near(GM.fl[1].alpha,.6*D.FLUTE_BLUR_A,1e-9);eq(GM.head.filters,null,'hideg fej');eq(GM.head.position.x,.3);
+ GM.headUpd(.3,2,0);eq(GM.fr.length,D.SPIN_N);ok(GM.hs.texture===GM.fr[0],'fél fordulat = három teljes pengeosztás');SP.ph=Math.PI/D.SPIN_NB;GM.headUpd(.3,2,0);ok(GM.hs.texture===GM.fr[D.SPIN_N/2],'fél pengeosztás');near(GM.hm.alpha,.6*D.SPIN_BLUR_A,1e-9);eq(GM.head.filters,null,'hideg fej');eq(GM.head.position.x,.3);
  const S=r.g.T.S;S.gm=S.gm||{};S.gm.ct=D.GLOW_HI_C+500;GM.headUpd(0,2,1);ok(GM.head.filters&&GM.head.filters[0]===GM.gf);eq(GM.gf.uniforms.uAmt,1);
  const L=GM.IR.length/3-1;near(GM.gu[0],GM.IR[L*3],1e-6,'forró: a skála teteje');S.gm.ct=D.GLOW_LO_C-100;GM.headUpd(0,2,1);const j=Math.round(D.GLOW_IR0*L)*3;near(GM.gu[1],GM.IR[j+1],1e-6,'hideg él: a skála közepe (nem lila)');
- for(const v of [NaN,Infinity,-Infinity]){SP.ph=v;SP.blur=v;GM.headUpd(v,v,v);ok(Number.isFinite(GM.fl[0].tilePosition.x)&&Number.isFinite(GM.head.position.x)&&Number.isFinite(GM.fl[1].alpha))}
+ for(const v of [NaN,Infinity,-Infinity]){SP.ph=v;SP.blur=v;GM.headUpd(v,v,v);ok(GM.fr.includes(GM.hs.texture)&&Number.isFinite(GM.head.position.x)&&Number.isFinite(GM.hm.alpha))}
  ok(/precision highp float;/.test(GM.gf.frag)&&/uE\.z/.test(GM.gf.frag),'shader')});
 
 t('részecskék: a termelők a pool határán megállnak; ürítéskor a spriteok a poolból kapnak helyet/színt/képkockát, a maradék rejtve; a kivágás a befoglaló téglalap; Pixi nélkül a C2D rajzol',()=>{

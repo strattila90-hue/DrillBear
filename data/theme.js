@@ -229,19 +229,7 @@ W.THEMEDATA=Object.freeze({
  // v6.15 A: független futómű rajza (js/vart.js, js/suspbind.js) – a fizikai állandók a data/physics.js-ben (SUSP_*, PITCH_*, ROCK_*)
  SUSPV:Object.freeze({
   GAIN:1,          // a görgő-elmozdulás rajzolt nagysága (1 = valódi, m)
-  NW:3,            // futógörgő forgóvázanként
-  W_IN:1,          // az első/utolsó görgő távolsága a forgóváz végétől, m
-  W_Y:.2,          // a görgő agya a lánctalp tengelye alatt nyugalomban, m
-  W_R:.34,         // a görgő sugara, m
-  ARM_DX:.42,      // a lengőkar csuklója a görgő mögött, m
-  ARM_DY:-.18,     // … a lánctalp tengelyéhez képest, m
-  SPR_TOP:-.42,    // a tekercsrugó felső rögzítése a lánctalp tengelyéhez képest, m
-  SPR_DX:.18,      // a rugó felső pontja a görgő előtt, m
-  SPR_HUB:.14,     // a rugó alsó pontja a görgő agya fölött, m
-  SPR_N:9,         // menetek (cikkcakk-töréspontok)
-  SPR_W:.1,        // a menet fél szélessége, m
-  // a rugó színe az összenyomottság szerint (kirugózva -> ütközőn): réz -> izzó narancs
-  SPR_C:Object.freeze(['#8fa0a8','#c9a227','#d9a42a','#e8892a','#ff5a1f']),
+  // a görgők helye és a felfüggesztés méretei: data/undercarriage.js
   ROCK:Object.freeze(['#6b5f50','#8a7c69','#3d342b','#a89a84']),// kő: test, fény, árnyék, csillanás
   HIT_V:1.1,       // ennél gyorsabb ütközésnél (m/s) koccanás és rezgés
   HIT_MS:260       // két koccanás között legalább, ms

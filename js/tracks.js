@@ -26,7 +26,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 // v6.15 A: a kovácsolt izzás színei (9 fokozat) – képkockánként nincs új szöveg
 const GLC=Object.freeze([0,1,2,3,4,5,6,7,8].map(k=>'rgb(255,'+(110+k*10)+',30)'));
-const UNITS=Object.freeze([Object.freeze([-10.9,-7.15]),Object.freeze([-5.75,-1.9])]);
+const UNITS=Object.freeze(W.UCDATA?W.UCDATA.U.map(u=>Object.freeze([u.xr,u.xf])):[Object.freeze([-10.9,-7.15]),Object.freeze([-4.12,-2.3])]);/* v8.02: data/undercarriage.js */
 const TRK={MAT,SKIN,FORGE,
  st(){if(typeof S==='undefined'||!S)return{m:0,own:[0],sk:0,sko:[0],ash:0,lv:0};let o=S.trk;if(!o||typeof o!=='object'||Array.isArray(o))o=S.trk={};
   if(!(Number.isInteger(o.m)&&MAT[o.m]))o.m=0;if(!Array.isArray(o.own))o.own=[0];if(!o.own.includes(0))o.own.push(0);if(!(Number.isInteger(o.sk)&&SKIN[o.sk]))o.sk=0;if(!Array.isArray(o.sko))o.sko=[0];if(!o.sko.includes(0))o.sko.push(0);

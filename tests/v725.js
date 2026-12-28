@@ -9,20 +9,12 @@ const rec=()=>{const P=[],RC=[];let px=null;const fn=function(){for(let i=0;i+1<
 const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
 
 group('Z136) v7.25: rácsos futómű-váz a játékban, sík színes Műhely-rajz, 7 kártya egy sorban');
-t('futómű-váz: egy darabban köti össze a két lánctalpat, a lábak (a középső is) a felső övre ülnek, a test alá fér; behúzva nincs váz',()=>{
- const g=boot(),sb=g.sb,TBM=sb.TBM,G=sb.GMDATA,U=sb.TRK.units();ok(TBM&&TBM.truss&&G&&G.LEG_X,'betölt');ok(U.length>=2,'két lánctalp-egység');
- const r=rec(),L=TBM.LIFT,bot=TBM.truss(r.px,G,U,L);ok(Number.isFinite(bot),'a lábak alsó vége véges');
- const xs=r.P.map(p=>p[0]),ys=r.P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs);
- ok(x0<=U[0][1]&&x1>=U[U.length-1][0],'a váz átér a két egység közötti résen');ok(x0>=U[0][0]-1&&x1<=U[U.length-1][1]+1,'nem lóg ki a lánctalpak mögül');
- ok(Math.min(...ys)>=G.BODY_BOT-.06,'a váz a test alatt marad');ok(Math.max(...ys)<=G.TRK_TOP+L+.45,'a lánctalp felett');
- /* a felső öv (a leghosszabb, a legfelső sávban fekvő téglalap) az összes láb x-ét lefedi */
- const lg=r.RC.filter(q=>q[2]>5),yt=Math.min(...lg.map(q=>q[1])),top=lg.filter(q=>Math.abs(q[1]-yt)<.06);ok(top.length,'felső öv');
- for(const lx of G.LEG_X)ok(top.some(q=>q[0]<=lx&&q[0]+q[2]>=lx),'láb a felső övön: '+lx);
- ok(G.LEG_X.some(lx=>lx>U[0][1]&&lx<U[1][0]),'a középső láb a rés felett van, a váz tartja');ok(bot>G.BODY_BOT&&bot<G.TRK_TOP+L,'a láb vége a test és a lánctalp között');
- /* behúzva (kis kiemelés): csak a sárvédő, nincs váz, a lábak a régi helyükre esnek vissza */
- const r2=rec();ok(!Number.isFinite(TBM.truss(r2.px,G,U,.1)),'behúzva nincs váz');
- const r3=rec();TBM.legs(r3.px,{ts:0},L);ok(r3.P.every(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])),'véges rajz');TBM.legs(r3.px,{ts:0},0);TBM.legs(r3.px,{ts:0},NaN);
- noGC(TBM.truss.toString(),'TBM.truss')});
+t('v8.02 futómű rajza: kiengedve a láncrajzot is hívja, minden szám véges; behúzva csak a zárt ajtók (a lánc rejtve); hibás bemenet nem dob; nincs foglalás',()=>{
+ const g=boot(),sb=g.sb,U=sb.UCR,L=sb.TBM.LIFT;ok(U&&sb.UCG&&!sb.TBM.truss&&!sb.TBM.legs,'a rácsos váz megszűnt');
+ for(const k of['bay','door','beam','fen'])U.SP[k]=[{mw:1,mh:1,ox:0,oy:0,x0:0},{mw:1,mh:1,ox:0,oy:0,x0:0}];for(const k of['col','foot','link','arm','spr'])U.SP[k]={mw:1,mh:1};U.SP.st=[{mw:1,mh:1},{mw:1,mh:1},{mw:1,mh:1}];U.SP.ok=true;
+ let n=0,bad=0,belt=0;const x=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{n++;for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))bad++},set:(o,k,v)=>{o[k]=v;return true}});const run=(l,d)=>{n=belt=0;const r=U.draw(x,l,d,()=>belt++);return r};
+ ok(run(L,0));eq(belt,1);const full=n;ok(run(0,1));eq(belt,0,'zárt ajtónál a lánc nem rajzolódik');ok(n<full/4,'behúzva alig van rajz: '+n+' / '+full);ok(run(0,.5));eq(belt,1);
+ for(const v of[NaN,Infinity,-1,9])ok(run(v,v));eq(bad,0,'véges rajz');noGC(U.draw.toString().replace(/\/\*[\s\S]*?\*\//g,''),'UCR.draw')});
 t('Műhely-rajz: a terv színei (kazán réz, test acélkék, kabin borostyán, fej narancs, futómű zöld); generátor a testen belül hátul; csapok 1–7 egyszer',()=>{
  const g=boot(),sb=g.sb,D=sb.WSDATA,B=sb.BPD,BP=sb.BP,c=k=>hx(D.COL[k]);
  const d=c('d'),h=c('h'),cab=c('cab'),f=c('f'),l=c('l');
@@ -42,8 +34,8 @@ t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat
  /* v7.83: ez a kártyasor a Tesztüzemben él tovább */sb.TST.on=true;BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
  const v=(m[0].match(/class="bpv">([^<]*)</)||[])[1]||'';ok(/MW/.test(v),'MW: '+v);ok(!/%/.test(v),'nincs %: '+v);
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
-t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v337 (a v7.25 sorai megmaradtak)',()=>{
+t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v340 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER\s*=\s*'8\.02'/.test(rd('index.html')),'VER 7.26');
-ok(rd('sw.js').includes("V='drillup-v337'"),'sw v251')});
+ ok(/VER\s*=\s*'8\.04'/.test(rd('index.html')),'VER 7.26');
+ok(rd('sw.js').includes("V='drillup-v340'"),'sw v251')});
 };

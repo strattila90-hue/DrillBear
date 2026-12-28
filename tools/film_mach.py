@@ -1,4 +1,4 @@
-"""A kisfilm képeiben a gép cseréje a játék pontos gépére (osztott lánctalp, csukló, hornyolt fúrófej).
+"""A kisfilm képeiben a gép cseréje a játék pontos gépére (v8.02: behúzható futómű, aknaajtó, domború fej).
 Bemenet: a tools/film_mach.js két képe és a v7.79-es filmképek (git show a8fc461:assets/story/…). Kimenet: assets/story/{yd,p5c,bp,fb,fa}.webp
 Futtatás: python3 tools/film_mach.py <mappa> [yard|reveal|plan|parts|hat] – helyek és méretek: data/film.js AT, PPM."""
 import sys,io,subprocess,os
@@ -7,17 +7,16 @@ from PIL import Image,ImageDraw,ImageFilter
 D=sys.argv[1];R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');BASE='a8fc461'
 old=lambda n:Image.open(io.BytesIO(subprocess.check_output(['git','-C',R,'show',f'{BASE}:assets/story/{n}.webp']))).convert('RGBA')
 def save(im,n,q):im.save(f'{R}/assets/story/{n}.webp',quality=q,method=6,alpha_quality=90);print(n,im.size,os.path.getsize(f'{R}/assets/story/{n}.webp'))
-def load(n,top=0):
+def load(n,up=0):# up: fúrás közben – a hátsó szellőző nélkül; a kivágás közepe a gép tengelye
     a=np.array(Image.open(f'{D}/{n}.png').convert('RGBA'));a[...,3]=np.where(a[...,3]>238,255,0)
-    if top:# behúzott állás: a tető fölötti kémény és távcső nélkül
-        y=np.where((a[...,3]>0).sum(1)>900)[0][0];a[:y-6,:,3]=0
-    im=Image.fromarray(a);return im.crop(im.getbbox())
+    if up:a[:416,:300,3]=0
+    return Image.fromarray(a).crop((133,380,1652,840) if up else (133,50,1652,840))
 # egységes színvilág (tulajdonosi döntés): meleg, sötét acél és réz, mint a csarnok képén; a kék csak nyomokban marad, a króm nem ég ki
 def tone(im):
     a=np.array(im).astype(float);c=a[...,:3];l=(c@[.3,.5,.2])[...,None];cool=np.clip((c[...,2:]-c[...,:1])/28+.75,0,1)
     v=l/255;st=255*np.where(v<.62,v*.74+.02*v,.471+(v-.62)*.62);steel=st*[1.03,.99,.95]*.82+c*(st/np.maximum(l,1))*.18
     warm=np.clip((c-l)*1.12+l*.9,0,255);a[...,:3]=np.clip(steel*cool+warm*(1-cool),0,255);return Image.fromarray(a.astype('uint8'))
-S=tone(load('side'));U=tone(load('sideup',1));W,H=S.size;print('oldal',S.size,'fúró',U.size);assert (W,H)==(1519,790),(W,H)
+S=tone(load('side'));W,H=S.size;
 def scale(im,k):
     a=np.array(im).astype(float);a[...,:3]*=a[...,3:]/255;w,h=max(1,round(im.width*k)),max(1,round(im.height*k))
     ch=[np.array(Image.fromarray(a[...,i].astype('float32')).resize((w,h),Image.BOX)) for i in range(4)];al=np.maximum(ch[3],1e-3)/255
@@ -53,7 +52,11 @@ def yard():
     o=np.array(im);src=~hole;Y,X=np.mgrid[0:im.height,0:im.width]
     for v in range(208,296):o[v,256:305]=o[v-31*((v-208)//31+1),256:305]
     tw=(X>=256)&(X<305)&(Y>=208)&(Y<296);sky=(X>=305)&(X<436)&(Y<266)&hole;o[sky]=0;im=Image.fromarray(o);hole&=~tw&~sky;src&=(X>436)|(Y>436)
-    im=fill(im,hole&~solid(im.size,M,x,y),14,src);im.alpha_composite(M,(x,y));d=ImageDraw.Draw(im)
+    im=fill(im,hole&~solid(im.size,M,x,y),14,src)
+    # a has alatt átlátni: a jobb oldali, tiszta háttér (kerítés, beton) tükrözve ismételve, puha árnyékkal
+    o=np.array(im).astype(float);a0,a1,v0,v1=300,684,430,507;s0,w=712,58;ix=(a1-1-np.arange(a0,a1))%(2*w);ix=np.where(ix<w,ix,2*w-1-ix)+s0;k=np.clip((np.arange(a1-a0)+1)/14,0,1)[None,:,None]
+    sh=1-.5*np.clip((np.arange(v0,v1)-v0)/30,0,1)[:,None,None]*np.minimum(1,np.clip((a1-np.arange(a0,a1))/60,0,1))[None,:,None];o[v0:v1,a0:a1,:3]=o[v0:v1,a0:a1,:3]*(1-k)+o[v0:v1][:,ix,:3]*sh*k;o[v0:v1,a0:a1,3]=255;im=Image.fromarray(o.astype('uint8'))
+    im.alpha_composite(M,(x,y));d=ImageDraw.Draw(im)
     lx=352# létra: 0,3 m-es fokok
     for q in np.arange(500,274,-11.5):d.rectangle((lx-15,q-1,lx+15,q+2),fill='#0f1216');d.line((lx-14,q,lx+14,q),fill='#8b979e')
     for s in(-17,13):d.rectangle((lx+s-1,270,lx+s+5,511),fill='#0f1216');d.rectangle((lx+s,271,lx+s+4,510),fill='#55626a');d.line((lx+s+1,271,lx+s+1,510),fill='#95a3aa')
@@ -66,6 +69,9 @@ def reveal():
     fb=old('fb');man=fb.crop((302,676,380,852));t=.684;m2=scale(man,t)
     hole=mask(size,[(0,78,466,494),(440,88,478,88,752,226,752,246,640,318,470,362,440,362),(634,312,720,486),(0,480,24,508)]);cov=solid(size,M,x,y)
     im=fill(im,hole&~cov,9,~hole)
+    # a gép alatt mély árnyék: a fal és a padló csak sejlik
+    o=np.array(im).astype(float);v0,v1=345,489;x1=604;v=np.arange(v0,v1);k=(.9-.5*np.clip((v-v0-70)/70,0,1))[:,None]*np.clip((x1+26-np.arange(0,x1+26))/52,0,1)[None,:]
+    fl=np.where((v>430)[:,None,None],[[[46,40,36]]],[[[24,18,16]]]).astype(float);o[v0:v1,:x1+26,:3]=o[v0:v1,:x1+26,:3]*(1-k[...,None])+fl*k[...,None];im=Image.fromarray(o.astype('uint8'))
     c=Image.new('RGBA',size);c.paste(M,(x,y));im.alpha_composite(c)
     sh=Image.new('RGBA',size);ImageDraw.Draw(sh).ellipse((650,476,716,486),fill=(10,8,8,90));im.alpha_composite(sh);im.alpha_composite(m2,(round(677+(638-677)*t),round(482+(311-482)*t)));save(im.convert('RGB'),'p5c',86)
 # ---- tervrajz: a vonalak értéke a rajzolás sorrendje (a hegynél a legkisebb) ----
@@ -89,10 +95,15 @@ def hat():
 # ---- az építés darabjai és a fúró gép (orral lefelé) ----
 def parts():
     f=old('fb');fb=Image.new('RGBA',(1024,1280));fb.paste(f,(0,0));fb=helmet(helmet(fb,(876,676,952,706),(912,688,4)),(954,676,1005,706));fb.paste((0,0,0,0),(0,0,157,368));fb.paste((0,0,0,0),(0,369,1024,675));fb.paste((0,0,0,0),(0,676,301,945));fb.paste((0,0,0,0),(381,676,875,824))
-    A=np.array(S);Y,X=np.mgrid[0:H,0:W];box=((Y>204)&(Y<293))|((Y>486)&(Y<574));cone=(Y<602)&((X>=1281)|((X>=1262)&~box));plate=(X>962)&(X<1194)&(Y<619);trk=(Y>=598)&~plate&~cone;body=~cone&~trk&(X>=347)
+    A=np.array(S);Y,X=np.mgrid[0:H,0:W];cone=(Y<612)&(X>=1278)&~((Y<186)&(X<1296));trk=(Y>=598)&~cone&~((X>1250)&(X<1290)&(Y<609));body=~cone&~trk&(X>=347)
     # a vágásnál maradt, 1–2 képpontos kontúrcsíkok le a törzsről
-    al=Image.fromarray(((A[...,3]>40)&body).astype('uint8')*255);op=np.array(al.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)))>0;body&=op|((Y<=585)&(X<=1250))
-    for n,m,b,at in(('mt',trk,(347,596,1310,790),(0,369)),('mb',body,(347,0,1284,622),(400,884)),('mc',cone,(1259,182,1519,604),(0,676))):
+    al=Image.fromarray(((A[...,3]>40)&body).astype('uint8')*255);op=np.array(al.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)))>0;body&=op|(Y<=585)
+    for n,m,b,at in(('mt',trk,(347,596,1310,790),(0,369)),('mb',body,(347,0,1284,622),(400,884)),('mc',cone,(1278,150,1519,614),(640,0))):
         c=A.copy();c[~m,3]=0;p=scale(Image.fromarray(c).crop(b),KB);fb.paste(p,at);print(n,at,p.size,'helye:',round(748-(W-b[0])*KB),round(494-(H-b[1])*KB))
-    p=scale(U,.348).rotate(-90,expand=True);fb.paste(p,(860,0));print('d7',p.size);save(fb,'fb',86)
+    # a fúró gép orral lefelé (d7) fej nélkül, és a fej nyolc kockája (dh0–dh7); a 446. sortól a fej
+    for i in range(8):
+        p=scale(tone(load('u%d'%i,1)),.348).rotate(-90,expand=True)
+        if i==0:fb.paste(p.crop((0,0,p.width,446)),(860,0));print('d7',p.size)
+        fb.paste(p.crop((0,446,p.width,p.height)),(i%4*162,500+i//4*85))
+    save(fb,'fb',86)
 for f in sys.argv[2:] or['yard','reveal','plan','parts','hat']:globals()[f]()

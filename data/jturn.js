@@ -22,17 +22,18 @@ W.JTDATA=F({
  BEL:[[-5.55,-1.58,1.72,1.5],[-5.35,-1.52,1.62,1.42],[-5.15,-1.5,1.58,1.42],[-4.95,-1.52,1.6,1.42],[-4.7,-1.62,1.7,1.5]],BEL_N:3,
  /* sötét bélés a harmonika alatt */LINER:[[-5.6,-1.46,1.5,1.4],[-5.15,-1.42,1.46,1.36],[-4.65,-1.46,1.5,1.4]],BOLTS:16,// a fejgyűrű csavarjai
  FRONT:[[-4.7,-1.79,1.76,1.66],[-3.6,-1.79,1.76,1.74],[-2.4,-1.79,1.76,1.74],[-1.78,-1.79,1.76,1.72]],FRONT_N:2.5,
- FLANGE:[[-1.78,-1.98,1.98,1.94],[-1.3,-1.98,1.98,1.94]],FLANGE_N:2.1,
+ FLANGE:[[-1.8,-1.99,1.99,1.97],[-1.61,-1.99,1.99,1.97]],FLANGE_N:2.1,
  /* motor, kazán: fekvő test a tetőn */BOIL:[[-12.2,-2.2,-1.68,.3],[-11.95,-2.62,-1.68,.52],[-10.5,-2.62,-1.68,.52],[-10.25,-2.5,-1.68,.45]],BOIL_N:2.4,
- /* fúrófej: [a, sugár] */CONE:[[-1.42,1.72],[-1.14,1.5],[-.83,1.26],[-.52,1.02],[-.22,.78],[.09,.5],[.39,.25],[.72,.01]],
+ /* fúrófej: [a, sugár] */CONE:[[-1.22,2.02],[-1.02,2.08],[-.83,2.04],[-.64,1.93],[-.45,1.79],[-.26,1.61],[-.06,1.4],[.13,1.15],[.32,.87],[.51,.52],[.62,.27],[.7,.01]],GEAR:[[-1.56,-1.85,1.85,1.85],[-1.28,-1.85,1.85,1.85]],
  /* álló hengerek (kémények, árboc): a közép, sugár, h felső, h alsó */
  POST:[[-11,.4,-3.78,-2.55],[-10.4,.2,-3.1,-2.5],[-9.96,.21,-3.1,-1.7],[-9.5,.2,-2.95,-1.7],[-7.55,.13,-3.32,-1.95],[-12.75,.42,-2.7,-1.7]],
  /* dobozok: a0, a1, h0, h1, z félszélesség, w */
  BOX:[[-13.15,-12.05,-1.92,-1.7,1.1,1],[-9.25,-5.9,-2.12,-1.7,1.15,1],[-8.1,-7,-3.85,-3.28,.2,1],[-4.95,-2.3,-1.98,-1.7,.75,0],[-4.6,-2.32,-2.3,-1.84,.95,0]],
- /* a test alja alatti rátétek */LOW:[[-10.15,-5.95,1.72,2.02,.8,1],[-4.95,-2.3,1.7,1.9,.8,0],[-4.6,-2.32,1.84,2.24,.95,0]],
- /* futómű (b): rácsos váz és a két lánctalpegység; a váz homloklapjának festése a saját véglemezéről */
- TRUSS:[[-11.15,-6.42,.33,1.02,1.05,1],[-6.42,-1.68,.33,1.02,1.05,0]],PLATE:[-2.75,-1.8,.4,.98],
- TRK:[[-11.55,-6.42,1],[-6.42,-1.25,0]],TRK_B:[1,2.18],TRK_Z:[1,1.9],
+ /* a test alja alatti rátétek */LOW:[],
+ /* futómű (b): a keret és a kar oldallapja; az oszlopok (közép, sugár, felső, alsó b, w; helyük: data/undercarriage.js leg) és a két lánctalpegység */
+ TRUSS:[[-11.4,-6.7,.1,.98,1.05,1],[-4.6,-1.95,.1,.98,1.05,0]],
+ LEG:[[-10.1,.13,.1,.96,1],[-7.95,.13,.1,.96,1],[-3.78,.13,.1,.96,0],[-2.62,.13,.1,.96,0]],LEG_Z:1.06,
+ TRK:[[-11.55,-6.5,1],[-4.77,-1.7,0]],TRK_B:[1,2.18],TRK_Z:[1,1.9],
  LINK_Z:.015,         // a mozgó láncszalag a talp oldallapja előtt, m
  TREAD_IN:.13,        // a futófelület a lánckép külső széléhez képest beljebb, m
  /* fény: iránya a néző rendszerében (jobbra, le, a néző felé), környezeti és irányított rész, határok */
@@ -43,8 +44,7 @@ W.JTDATA=F({
  ISO_IN:.12,
  ISO_CAP:[-10.25,-2.09,.41,.45],ISO_CAPC:['#4a2817','#a9683f','#8a5030','#a9683f','#6d3d24'],// a kazán homloklapja: a, h, sugár (h, z); gyűrűk színei
  CONE_S:.34,          // |sin(yaw)| eddig úszik át az oldalkép fejfestése a körbefutó horonyfestésre
- FLUTES:2,            // a horonycsempe ismétlése körben (csempénként 4 horony)
- TEETH:[4,.115],       // vídiafogak soronként és sugaruk (m)
+ FLUTES:1,            // a palástkép ismétlése körben (a teljes kerület, 6 penge)
  SH:[-6.3,7.4,2.3,.5,.42]// talajárnyék: közép (a), félhossz, félszélesség, magasság, erősség
 });
 })(typeof window!=='undefined'?window:globalThis);

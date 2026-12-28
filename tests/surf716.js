@@ -29,14 +29,12 @@ t('Diagnosztika (f) öblítő bontás: módként indítható, a mérés alatt ö
  const g=boot(),D=g.sb.DIAG,F=g.sb.FPR;ok(D.mname('flush','hu').includes('Öblítő'));ok(D.mname('flush','en').includes('Flushed'));
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../js/diag.js','utf8');ok(/data-m="flush"/.test(src)&&/flush:60000/.test(src));
  F.fl=true;F.fx={getImageData(){}};D.cancel();ok(F.fl===true||F.fl===false);vm.runInContext("DIAG.arm('flush')",g.sb);D.cancel();ok(F.fl===false&&F.fx===null,'leállításkor kikapcsol')});
-t('fúrófej: nincs repedés (a sérülés-rajzban nincs izzó repedés és hiányzó darab), csiszolt fém térhatás: árnyalás (MULTIPLY) + fényél (ADD) a kúp alakjára sütve, egyszer, újrahasznált vásznakkal',()=>{
- const fs=require('fs'),dm=fs.readFileSync(__dirname+'/../js/damage.js','utf8'),gm=fs.readFileSync(__dirname+'/../js/gfxmach.js','utf8');
- ok(!/repedt|crk/.test(dm),'damage.js: nincs fej-repedés');ok(/cs\.blendMode=P\.BLEND_MODES\.MULTIPLY/.test(gm)&&/gl\.blendMode=P\.BLEND_MODES\.ADD/.test(gm)&&/GMACH\.shade\(\)/.test(gm));
- const g=boot(),D=g.sb.GMDATA,G=g.sb.GMACH;for(const k of['HEAD_SHADE','HEAD_GLOSS']){const a=D[k];ok(Array.isArray(a)&&a.length>2,k);for(let i=0;i<a.length;i++){ok(a[i][1]>=0&&a[i][1]<=1,k+' érték');ok(a[i][0]>=0&&a[i][0]<=1&&(!i||a[i][0]>a[i-1][0]),k+' növekvő')}}
- ok(D.HEAD_BASE_SH[1]>0&&D.HEAD_BASE_SH[1]<1&&D.HEAD_TIP_GL[1]>=0&&D.HEAD_TIP_GL[1]<=1);
- eq(G.shade(),false,'Pixi nélkül nem sül, nem dob');
- const tx=s=>({src:s,baseTexture:{n:0,update(){this.n++}}});G.P={Texture:{from:tx}};G.T.cone={src:{width:192,height:192},tex:null};let ok1=false;try{ok1=G.shade()}catch(e){ok1='hiba: '+e.message}
- if(ok1===true){const t0=G.ht[0],c0=G.hc[0];ok(t0&&G.ht[1]);G.shade();ok(G.ht[0]===t0&&G.hc[0]===c0,'újrasütéskor ugyanaz a textúra/vászon');eq(t0.baseTexture.n,1,'frissítés')}else ok(ok1===false,String(ok1))});
+t('fúrófej (v8.02): nincs repedés; a domború hatás előre sütött képkockákból jön: a lap mérete = kocka × oszlop × sor, a doboz egyezik a rajzzal és a Műhellyel; Pixi nélkül nem dob',()=>{
+ const fs=require('fs'),dm=fs.readFileSync(__dirname+'/../js/damage.js','utf8');ok(!/repedt|crk/.test(dm),'damage.js: nincs fej-repedés');
+ const g=boot(),D=g.sb.GMDATA,G=g.sb.GMACH,b=fs.readFileSync(__dirname+'/../assets/gfx/'+D.FILES.spin);eq(b.slice(8,12).toString(),'WEBP');
+ let w=0,h=0;if(b.slice(12,16).toString()==='VP8X'){w=1+b.readUIntLE(24,3);h=1+b.readUIntLE(27,3)}eq(w,D.SPIN_W*D.SPIN_COLS);eq(h,D.SPIN_H*Math.ceil(D.SPIN_N/D.SPIN_COLS));
+ near(D.HEAD_W/D.HEAD_H,D.SPIN_W/D.SPIN_H,1e-9,'nincs torzítás');near(D.HEAD_Y0,-D.HEAD_H/2,.01,'középen');eq(Array.from(g.sb.WSDATA.HEAD),[D.HEAD_X0,D.HEAD_Y0,D.HEAD_W,D.HEAD_H]);eq(g.sb.PHYSDATA.BIT_EDGES,D.SPIN_NB,'ugyanannyi penge, mint a fizikában');
+ G.frames()});
 t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a felszínen), A/B kapcsoló, villogók állnak, sötétítés foglalás nélkül, véges bemenetek',()=>{
  const g=boot(),F=g.sb.SFL,D=g.sb.THEMEDATA.HMACH.SURF_D;ok(F&&F.on);eq(F.frame(0,0),true);eq(F.frame(D+1,0),false,'mélyen a gép');eq(F.frame(0,D+1),false,'mélyen a kamera');eq(F.frame(NaN,undefined),true,'hibás bemenet = felszín');
  F.frame(0,0);eq(F.blink(1234,600),0,'felszínen nem villog');F.frame(500,500);ok(F.blink(600,600)===1&&F.blink(0,600)===0,'mélyen villog');F.on=false;eq(F.frame(0,0),false,'A/B: régi világítás');F.on=true;

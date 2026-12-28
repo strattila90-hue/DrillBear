@@ -32,6 +32,9 @@ const GRM={st:null,
   // 2. lejtő a darálótól a csiga-csatornáig
   x.strokeStyle='#202226';x.lineWidth=.26;x.beginPath();x.moveTo(pa[1][0],pa[1][1]);x.lineTo(pa[2][0],pa[2][1]);x.stroke();
   x.strokeStyle='#3a3f46';x.lineWidth=.14;x.stroke();
+  // v8.02: a lejtő eleje rövid, vastagabb hüvely (a kanyarban ebbe csúszik a hátsó vége), a daráló burkolata csavarokkal a falhoz fogva
+  const hx=pa[1][0]+(pa[2][0]-pa[1][0])*K.SLEEVE,hy=pa[1][1]+(pa[2][1]-pa[1][1])*K.SLEEVE;x.lineCap='butt';x.strokeStyle='#0c0d10';x.lineWidth=.38;x.beginPath();x.moveTo(pa[1][0]+.2,pa[1][1]-.015);x.lineTo(hx,hy);x.stroke();x.strokeStyle='#4b5058';x.lineWidth=.3;x.stroke();x.strokeStyle='#8d949d';x.lineWidth=.05;x.beginPath();x.moveTo(pa[1][0]+.18,pa[1][1]-.1);x.lineTo(hx,hy-.085);x.stroke();
+  for(let i=0;i<8;i++){const bx=Wn[0]+(i%4)*Wn[2]/3,by=i<4?Wn[1]:Wn[1]+Wn[3];x.fillStyle='#0c0d10';x.beginPath();x.arc(bx,by,.055,0,TAU);x.fill();x.fillStyle='#d8b060';x.beginPath();x.arc(bx,by,.035,0,TAU);x.fill()}
   // 3. csiga-csatorna: sötét vályú, tengely, a csiga fázisával hátrafelé haladó menetek
   x.globalAlpha=.86;x.fillStyle='#16171a';x.fillRect(ch[0],ch[1],ch[2],ch[3]);x.globalAlpha=1;
   x.strokeStyle='#5a4a34';x.lineWidth=.05;x.beginPath();x.moveTo(ch[0],ch[1]+ch[3]/2);x.lineTo(ch[0]+ch[2],ch[1]+ch[3]/2);x.stroke();

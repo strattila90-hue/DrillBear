@@ -20,10 +20,10 @@ W.JSKDATA=F({
  ROD_A:-3.45,ROD_B:1.05,       // a kitoló henger bekötése
  // ---- kormányhengerek (gépi m) ----
  CYL_R:-6.95,CYL_F:-3.75,CYL_B:1.4,// bekötés: hátsó tag, elülső tag, oldaltávolság
+ LUG_H:.36,LUG_W:.3,// a csap konzolja: magasság a falhoz, fél szélesség
  CYL_T:1.4,         // a köpeny hossza: a legrövidebb állásnál (MAX_B) is rövidebb a hengernél; a rúd kétfokozatú teleszkóp
  // ---- kivágás: a két tag és a harmonika ----
  CUT_R:-5.56,CUT_F:-4.76,BEL_H:1.52,   // a hátsó / az elülső tag széle, a harmonika fél magassága
- TRK_Y:1.8,TRK_Y0:1.1,TRK_X:-6.35,                // e mélység alatt (lánctalp) a két lánctalpegység közötti rés a vágás helye
  BOX:[-15.6,-5.6,3.4,3.6],             // a gép befoglalója a közbülső vásznon
  // ---- hő, szikra ----
  HEAT_S:1.2,COOL_S:2.5,

@@ -29,6 +29,6 @@ G.thought=t=>{const x=G.x,m=G.thc||(G.thc=bake()),A=D.AT,bob=Math.sin(t*1.3)*3,s
  const top=-D.R,L=F.ss(t,D.T1+.8,D.T1+1.4),p=F.sm(F.seg(t,D.T1+1.2,D.T2)),y=F.lerp(top,-D.R*D.STOP,p);
  x.fillStyle='#ffe9b8';for(let v=top;v<top*(1-L);v+=8)if(v>y)x.fillRect(-1.2,v,2.4,4);
  x.fillStyle='#0b0806';x.fillRect(-D.W*.34,top-2,D.W*.68,Math.max(0,y-top));
- if(L>0){const z=D.W/150;x.save();x.translate(0,y);x.scale(z,z);x.translate(-398,-480);x.imageSmoothingEnabled=true;G.al(L);G.sp('d7',0,0);x.restore();x.globalAlpha=1;G.glow(0,0,y,11,11,.9*p*(1-p*.3));G.spark(12,0,y,t,60,60,-2.8,-.3,1.5,5)}
+ if(L>0){const z=D.W/150;x.save();x.translate(0,y);x.scale(z,z);x.translate(-398,-480);x.imageSmoothingEnabled=true;G.al(L);G.rig(0,0,t);x.restore();x.globalAlpha=1;G.glow(0,0,y,11,11,.9*p*(1-p*.3));G.spark(12,0,y,t,60,60,-2.8,-.3,1.5,5)}
  x.restore()};
 })(window);

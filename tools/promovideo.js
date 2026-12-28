@@ -42,7 +42,7 @@ const run=a=>new Promise((ok,no)=>execFile('ffmpeg',['-v','error','-y',...a],{ma
   const h=new Date().getUTCHours(),off=12-h,c=await b.newContext({...VP,...(s.dsf?{deviceScaleFactor:s.dsf}:{}),serviceWorkers:'block',timezoneId:off===0?'Etc/GMT':'Etc/GMT'+(off>0?'-':'+')+Math.abs(off)});
   await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},s.lang||LANG);await c.addInitScript(clock);
   const p=await c.newPage();p.on('pageerror',e=>console.log(id,'HIBA',e.message));await p.goto(URL);await p.waitForTimeout(2500);
-  const st=k=>p.evaluate(k=>{for(let i=0;i<k;i++)__step(1e3/30)},k);await st(30);await p.waitForTimeout(500);if(BD.LIB)await p.evaluate(BD.LIB);await p.evaluate(s.js).catch(e=>console.log(id,'indítás',e.message.slice(0,200)));
+  const st=k=>p.evaluate(k=>{for(let i=0;i<k;i++)__step(1e3/30)},k);await st(30);await p.waitForTimeout(500);await p.evaluate('REL.find=()=>false');/* a véletlenül talált relikvia ablaka eltakarná a jelenetet */if(BD.LIB)await p.evaluate(BD.LIB);await p.evaluate(s.js).catch(e=>console.log(id,'indítás',e.message.slice(0,200)));
   await p.waitForFunction(()=>window.__r!==0,null,{timeout:40000});await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{display:none!important}}'});
   for(let i=0;i<s.w*10;i++){await st(3);if(i%5===0)await p.waitForTimeout(60)}
   const dir=path.join(tmp,'s_'+id);fs.mkdirSync(dir,{recursive:true});const nx=L[n+1],N=Math.round((s.len+(nx&&nx.x||0))*FPS);let j=0;

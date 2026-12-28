@@ -39,7 +39,7 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
   // talp + henger
   x.fillStyle='#2b2d31';x.fillRect(bx-r*1.15,by-r*.35,r*2.3,r*.45);
   const rk=Math.round(r*4)/4;let g=SPG._g&&SPG._g.k===rk&&SPG._g.x===x?SPG._g.g:null;if(!g){g=x.createLinearGradient(-rk,0,rk,0);g.addColorStop(0,'#4a4e55');g.addColorStop(.45,'#b9c0c8');g.addColorStop(1,'#3a3d42');SPG._g={k:rk,x,g}}
-  x.fillStyle=g;x.fillRect(cx-r*.8,cy-r*.9,r*1.6,r*1.5);
+  x.fillStyle=g;x.fillRect(cx-r*.8,cy-r*.9,r*1.6,by-r*.3-cy+r*.9);/* v8.02: a henger a talpán áll */
   // tekercs-bordák
   x.strokeStyle=on>.05?`rgba(120,200,255,${.45+.45*on})`:'#7a5a2a';x.lineWidth=Math.max(.6,r*.13);
   for(let i=0;i<4;i++){const yy=cy-r*.7+i*r*.36;x.beginPath();x.moveTo(cx-r*.8,yy);x.lineTo(cx+r*.8,yy);x.stroke()}

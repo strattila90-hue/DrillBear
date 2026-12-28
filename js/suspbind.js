@@ -17,8 +17,8 @@ const RC=new Float32Array(3),MR={a:1,b:0,c:0,d:1,e:0,f:0};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const SUSPB={cur:0,al:0,lx:NaN,on:false,hitT:0,ok:false,
  // a görgők helye a forgóvázakból (ugyanaz a képlet, mint a vart.js rajzában) – egyszer
- init(){if(SUSPB.ok||!W.SUSP)return SUSPB.ok;const t=T(),U=W.TRK&&TRK.units?TRK.units():null;if(!t||!U)return false;const xs=SUSPB._xs;let n=0;
-  for(let u=0;u<U.length;u++){const xr=U[u][0],xf=U[u][1],L2=xf-xr;for(let i=0;i<t.NW;i++)xs[n++]=xr+t.W_IN+i*(L2-2*t.W_IN)/Math.max(1,t.NW-1)}
+ init(){if(SUSPB.ok||!W.SUSP)return SUSPB.ok;const U=W.UCDATA&&UCDATA.U;if(!U)return false;const xs=SUSPB._xs;let n=0;
+  for(let u=0;u<U.length;u++)for(let i=0;i<U[u].w.length;i++)xs[n++]=U[u].w[i];
   SUSP.wheels(xs.subarray(0,n));SUSPB.ok=n>0;return SUSPB.ok},
  _xs:new Float32Array(16),
  // a test síkja (a HILL.tilt szerint: a két támaszpont húrja + emelés + a rög-egyenetlenség húrja) a wx helyen
@@ -48,9 +48,9 @@ const SUSPB={cur:0,al:0,lx:NaN,on:false,hitT:0,ok:false,
  // a rajzhoz: az i. görgő elmozdulása (m, fel +)
  z(i){return W.SUSP&&i<SUSP.n?SUSP.Z[i]:0},
  // tetszőleges x helyen (a gép rendszerében): a görgők közt lineáris, a forgóvázak végén és a köztük lévő résben 0 (a régi rajzhoz)
- off(lx){if(!W.SUSP||!SUSP.n||!W.TRK)return 0;const U=TRK.units(),t=T();if(!t)return 0;let k=0;
-  for(let u=0;u<U.length;u++){const xr=U[u][0],xf=U[u][1];if(lx<xr||lx>xf){k+=t.NW;continue}
-   let px=xr,pz=0;for(let i=0;i<=t.NW;i++){const qx=i<t.NW?SUSP.X[k+i]:xf,qz=i<t.NW?SUSP.Z[k+i]:0;if(lx<=qx)return qx>px?pz+(qz-pz)*(lx-px)/(qx-px):qz;px=qx;pz=qz}return 0}
+ off(lx){if(!W.SUSP||!SUSP.n||!W.UCDATA)return 0;const U=UCDATA.U;let k=0;
+  for(let u=0;u<U.length;u++){const xr=U[u].xr,xf=U[u].xf,nw=U[u].w.length;if(lx<xr||lx>xf){k+=nw;continue}
+   let px=xr,pz=0;for(let i=0;i<=nw;i++){const qx=i<nw?SUSP.X[k+i]:xf,qz=i<nw?SUSP.Z[k+i]:0;if(lx<=qx)return qx>px?pz+(qz-pz)*(lx-px)/(qx-px):qz;px=qx;pz=qz}return 0}
   return 0},
  // a kövek a világ hátsó rétegén: a talajvonalon, a látható szakaszon
  rocks(V){const t=T(),p=P();if(!t||!p||!W.ROCKS||!V||!V.x||!(V.K>0)||!W.HILL)return;if(typeof S!=='undefined'&&S.depth>2)return;const x=V.x,K=V.K,C=p.ROCK_CELL_M,w0=V.rx-V.cx/K,w1=V.rx+(V.w-V.cx)/K,c=t.ROCK;

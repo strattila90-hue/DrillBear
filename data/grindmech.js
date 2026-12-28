@@ -14,6 +14,7 @@ W.GRMDATA=F({
  CR_DMAX:.4,// a kirajzolt fázislépés korlátja (fogperiódus / képkocka) – nincs kocsikerék-hatás
  // a törmelék útja (sokszögvonal): daráló rés -> lejtő -> csiga-csatorna eleje -> csiga vége -> farok-garat
  PATH:[[-3.05,.22],[-3.05,.72],[-5.6,.91],[-13.0,.91],[-13.45,1.0]],
+ SLEEVE:.42,           // a lejtő eleji hüvely hossza a lejtő arányában
  CH:[-13.0,.66,7.3,.5],// a csiga-csatorna (a festett test alsó sávja) [x, y, w, h]
  FLIGHT_W:.07,         // a csigamenet vonalvastagsága
  FALL_T:1.1,           // a garatból kihulló darab ennyi ideig látszik

@@ -8,15 +8,15 @@ W.MMDDATA=F({
  COL:F({W:35,H:18.4}),     // az indító gomb: fél szélesség, magasság
  CONE:F({W:15,Y:75,H:19}), // a fúrófej kúpja: fél szélesség a tetején, kezdete, hossza
  HULL:17,                  // a gép testének fél szélessége
- ARC:F({Y:55,POW:4}),ARC_N:8,TXT_Y:.72,      // az almenük belső íve: Y-ig függőleges, onnan a hegyig boltívben szűkül
+ ARC:F({Y:55,POW:9}),ARC_N:8,TXT_Y:.72,      // az almenük belső íve: Y-ig függőleges, onnan a hegyig boltívben szűkül
  HITS:F([.03,.11,.22]),    // induláskor ennyi süllyedésnél törnek a gombsorok
  GAP:1.8,
  ROWS:F([F([43.2,16.5]),F([64.5,16.5]),F([85.8,16.5])]), // gombsorok: [y, magasság] – v7.39: magasabbak, hogy a nagy ikon alatt a felirat is elférjen
  // v7.76: a gép a játék saját rajza (assets/menu/mach.webp, bit.webp; tools/menu_mach.js): a kép szélessége, a teljes hossz és a test-fej határ képpontban, a kivágás bal széle, a fej kockái,
  // képpont/d, a gép hátuljának helye (y), a test és a fej sötétítése, egy fordulatra jutó horony
- MACH:F({IW:280,IL:862,CUT:712,X0:10,N:8,PPD:7.78,Y:-16.8,TINT:'#85786f',BTINT:'#7384a0',FLUTES:4}),
- // lámpák: hely a tengelytől és a gombsor tetejétől (d), sugár, szín, villogás periódusa (s, 0 = állandó) és mélysége
- LAMPS:F([F([4.6,-4.6,1.3,'255,60,40',2.6,.75]),F([12.6,31.1,.9,'255,196,110',0,0]),F([-11.8,46,1.5,'255,206,120',0,0]),F([11.8,46,1.5,'255,206,120',0,0]),F([0,48.6,1.6,'255,150,50',4.4,.35])]),
+ MACH:F({IW:280,IL:862,CUT:712,X0:10,N:8,PPD:7.78,Y:-16.8,TINT:'#85786f',BTINT:'#7384a0',FLUTES:6}),
+ // lámpák (hátsó helyzetjelző, két résfény a fej mögött, a csukló közepe): hely a tengelytől és a gombsor tetejétől (d), sugár, szín, villogás periódusa (s, 0 = állandó) és mélysége
+ LAMPS:F([F([4.6,-11.9,1.3,'255,60,40',2.6,.75]),F([-13.7,74.6,.9,'255,226,160',0,0]),F([13.7,74.6,.9,'255,226,160',0,0]),F([0,48.6,1.6,'255,150,50',4.4,.35])]),
  SCREEN:F({X:5,Y:28.2,W:4.6,H:3.6,BARS:5,RGB:'90,240,140'}), // a kis zöld kijelző
  // szemes háttér (assets/menu, tools/menu_eye.py): a szem közepe (d, a gombsor tetejétől), a kép mérete, a kőzetcsempe mérete; ellenfény a kezelő és a fej mögött [y, sugár, erő]; a sziluett színe
  EYE:F({Y:3,W:176,H:136,ROCK:150,SIDE:F([58,150,.86]),LEDGE:F({Y:34,W:230,H:86}),BACK:F([F([-27,20,.3]),F([34,26,.35]),F([92,24,.75])])}),

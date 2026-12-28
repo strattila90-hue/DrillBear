@@ -12,8 +12,8 @@ t('v7.89 lépték-lépcső: oktávonként SC_STEPS lépcső, monoton, a tartomá
  near(C.scq(64,D),64,1e-9);near(C.scq(64*Math.pow(2,1/D.SC_STEPS),D),64*Math.pow(2,1/D.SC_STEPS),1e-9);eq(C.scq(65,D),64,'1,5% eltérés ugyanaz a lépcső');
  let p=0;for(let s=D.SC_MIN;s<=D.SC_MAX;s*=1.013){const q=C.scq(s,D);ok(q>=p,'monoton '+s);ok(Math.abs(Math.log2(q/s))<=.5/D.SC_STEPS+1e-9,'legfeljebb fél lépcső '+s);p=q}
  for(const v of[0,-5,NaN,Infinity,-Infinity,undefined,null,'x',D.SC_MIN*.99,D.SC_MAX*1.01,1e9])eq(C.scq(v,D),0,String(v))});
-t('v7.89 fej-fázis: a horony-periódus (2·HALF_PX csempe-képpont) N_PH fázisa; negatív, nagyon nagy és hibás szögre is 0…N_PH−1',()=>{
- const R=GD.FLUTE_REV_PX,H=GD.FLUTE_HALF_PX,N=D.N_PH,per=2*Math.PI*2*H/R;/* egy horony-periódus szögben */
+t('v7.89 fej-fázis: egy pengeosztás SPIN_N képkockája; negatív, nagyon nagy és hibás szögre is 0…SPIN_N−1',()=>{
+ const R=GD.SPIN_NB,H=.5,N=GD.SPIN_N,per=2*Math.PI*2*H/R;/* egy pengeosztás szögben */
  eq(C.phase(0,R,H,N),0);eq(C.phase(per,R,H,N),0,'egy teljes periódus');eq(C.phase(per/2,R,H,N),N/2,'fél periódus');eq(C.phase(per*(1-.2/N),R,H,N),0,'a periódus vége visszafordul 0-ra');
  for(const v of[-1,-1e7,1e7,1e15,NaN,Infinity,undefined]){const i=C.phase(v,R,H,N);ok(Number.isInteger(i)&&i>=0&&i<N,String(v)+' → '+i)}
  for(let k=0;k<N;k++)eq(C.phase(per*k/N,R,H,N),k,'k='+k);eq(C.phase(1,R,H,0),0,'0 fázisszám sem oszt nullával')});
@@ -56,7 +56,7 @@ const RG=(()=>{const src=rd('tests/gfxmach705.js'),i0=src.indexOf('const mkP='),
 const mk=(o={})=>{const r=RG.rig(),sb=r.sb,GM=r.GM;GM.force=true;GM.form=()=>true;r.g.frames(1);const cnt=r.cnt;cnt.ext=0;
  r.P.RenderTexture={create:q=>({width:q.width,height:q.height,resize(w,h){this.width=w;this.height=h}})};
  if(!o.noext)r.G.app.renderer.extract={canvas:rt=>{cnt.ext++;return{width:rt.width,height:rt.height}}};
- const ops={draw:0,blit:0,bad:0};const x={canvas:{width:1000,height:600},imageSmoothingEnabled:true,globalAlpha:1,globalCompositeOperation:'source-over',save(){},restore(){},translate(){},rotate(){},beginPath(){},rect(){},clip(){},
+ const ops={draw:0,blit:0,bad:0};const x={canvas:{width:1000,height:600},imageSmoothingEnabled:true,globalAlpha:1,globalCompositeOperation:'source-over',save(){},restore(){},translate(){},rotate(){},beginPath(){},rect(){},clip(){},transform(){},strokeRect(){},fillRect(){},closePath(){},moveTo(){},lineTo(){},arc(){},fill(){},stroke(){},
   setTransform(...a){if(a.some(v=>!Number.isFinite(v)))ops.bad++},drawImage(v,...a){if(v===r.G.view)ops.blit++;else ops.draw++;if(a.some(q=>!Number.isFinite(q)))ops.bad++}};
  sb.TRK=sb.TRK||{};if(!sb.TRK.units||!sb.TRK.units())sb.TRK.units=()=>[[-12.6,-8.8],[-6.4,-2.6]];
  const m={a:40,b:0,c:0,d:40,e:600,f:300};GM.mo={trk:1.3,dep:0,stroke:.2,ts:0};return{r,sb,GM,MBK:sb.MBK,D:sb.MBKDATA,x,ops,cnt,m}};
@@ -65,16 +65,16 @@ t('v7.89 sütött út: STABLE képkocka után a test és a fej egyszer sül (2 e
  const q=mk();ok(q.MBK.can(),'feltételek');const n=run(q,q.D.STABLE+20);eq(n,20,'a STABLE-adik képkockán a test, utána a fej sül (képkockánként egy), onnan a sütött út');eq(q.cnt.ext,2,'test + fej');
  const r0=q.cnt.render,b0=q.ops.blit;run(q,30);eq(q.cnt.render,r0,'nincs Pixi-render');eq(q.ops.blit,b0,'nincs WebGL → 2D másolás');ok(q.ops.draw>30*10,'C2D-rajz: test, fej, láncszemek, kerekek');eq(q.ops.bad,0,'nincs NaN / Infinity');
  eq(q.MBK.size()>=2,true);ok(q.MBK.mb>0&&q.MBK.mb<=q.D.MAX_MB)});
-t('v7.89 fej-fázisok: forgó fejnél legfeljebb N_PH × (BLUR_Q+1) sütés, utána a fázisok a tárból jönnek; a kosz fokváltása egy test-sütés',()=>{
- const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.D.N_PH,'fázisok: '+e1);
+t('v7.89 fej-fázisok: forgó fejnél legfeljebb SPIN_N × (BLUR_Q+1) sütés, utána a fázisok a tárból jönnek; a kosz fokváltása egy test-sütés',()=>{
+ const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.sb.GMDATA.SPIN_N,'fázisok: '+e1);
  for(let i=0;i<200;i++){SP.ph=i*.37;run(q,1)}eq(q.cnt.ext-e0,e1,'második kör: mind a tárból');
  const HM=q.sb.HMUD;if(HM){const e2=q.cnt.ext;HM.v=.5;run(q,2);eq(q.cnt.ext-e2,1,'kosz: egy újrasütés');HM.v=.5+.2/q.D.DIRT_Q;run(q,2);eq(q.cnt.ext-e2,1,'fokon belül nincs újabb')}});
-t('v7.89 visszaesés: extract nélkül, du_mbk=0 / ON mellett, csuklószögnél, a lánc hőizzásánál és lépték-váltás közben a régi Pixi-út fut; a prep nem fut kétszer',()=>{
+t('v7.89 visszaesés: extract nélkül, du_mbk=0 / ON mellett, csuklószögnél és lépték-váltás közben a régi Pixi-út fut; a hőizzó lánc (v8.02) a sütött úton marad; a prep nem fut kétszer',()=>{
  const a=mk({noext:1});eq(run(a,30),0);ok(a.ops.blit>0,'régi út: másolás');
  const b=mk();b.MBK.off=true;eq(run(b,30),0);b.MBK.off=false;
  const c=mk();run(c,c.D.STABLE+2);c.sb._jph=.2;eq(c.MBK.draw(c.x,c.m,2,0,0,1000,600),false,'csukló');c.sb._jph=0;
  const d=mk();run(d,d.D.STABLE+2);let pc=0;const op=d.GM.prep;d.GM.prep=function(){pc++;return op.apply(this,arguments)};d.GM.tracks=function(){return true};const otr=d.GM.trkTint;d.GM.trkTint=function(){otr.call(this);d.GM.tr.filters=d.GM.tfa};
- eq(d.MBK.draw(d.x,d.m,2,0,0,1000,600),false,'hőizzó lánc');eq(pc,1);d.GM.render(d.x,d.m,2,0,0,1000,600);eq(pc,1,'a render nem készíti elő újra');eq(d.GM.pp,false);
+ eq(d.MBK.draw(d.x,d.m,2,0,0,1000,600),true,'hőizzó lánc: a render/machbake.js harmadik menete');eq(pc,1);d.m.a=d.m.d=61;eq(d.MBK.draw(d.x,d.m,2,0,0,1000,600),false,'új lépték');const p1=pc;d.GM.render(d.x,d.m,2,0,0,1000,600);ok(p1>=1&&pc<=2,'prep: '+pc);if(p1===2)eq(pc,2,'a render nem készíti elő újra');eq(d.GM.pp,false);
  const e=mk();run(e,e.D.STABLE+2);let n=0;const ex=e.cnt.ext;for(let i=0;i<20;i++){e.m.a=e.m.d=40*Math.pow(1.05,i);if(e.MBK.draw(e.x,e.m,2,0,0,1000,600))n++;else e.GM.render(e.x,e.m,2,0,0,1000,600)}ok(n<=3,'nagyítás-animáció alatt (a hiszterézis után) a régi út: '+n);eq(e.cnt.ext,ex,'közben nincs sütés');
  for(const v of[0,1e-9,NaN,1e6]){e.m.a=e.m.d=v;eq(e.MBK.draw(e.x,e.m,2,0,0,1000,600),false,'lépték '+v);e.GM.pp=false}});
 t('v7.89 színjátszó / izzó fény: a test és a fej hozzáadott fénye bármely színnel újrasütés nélkül (csatornánként egyszer sült kép); a régi kulcsban nincs szín',()=>{

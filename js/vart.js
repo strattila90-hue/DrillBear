@@ -14,10 +14,11 @@ function cget(k){const c=CACHE.get(k);if(c){CACHE.delete(k);CACHE.set(k,c)}retur
 function cput(k,c){const o=CACHE.get(k);if(o){CACHE.delete(k);PX-=o.width*o.height}CACHE.set(k,c);PX+=c.width*c.height;
  while((PX>BUDGET||CACHE.size>MAXN)&&CACHE.size>2){const e=CACHE.entries().next().value;CACHE.delete(e[0]);PX-=e[1].width*e[1].height;try{e[1].width=e[1].height=0}catch(_){}}}
 const ART={hull:{f:'hull',x0:-13.65,y0:-1.85,w:8.2,h:3.7},body:{f:'body',x0:-13.9,y0:-2.9,w:8.45,h:4.22},boiler:{f:'boiler',x0:-12.45,y0:-4.6,w:3.2,h:3.15}};
-function im(n){if(typeof Image==='undefined')return null;let i=IMG[n];if(!i){i=IMG[n]=new Image();i.src='assets/veh/'+n+'.svg'}return i.complete&&i.naturalWidth?i:null}
+let SPA=null;const SPN='spin',SPF=[];/* v8.02: a domború fej képkockái (assets/gfx/head_spin.webp) */
+function im(n){if(typeof Image==='undefined')return null;let i=IMG[n];if(!i){i=IMG[n]=new Image();i.src=n===SPN?W.GMDATA.DIR+W.GMDATA.FILES.spin:'assets/veh/'+n+'.svg'}return i.complete&&i.naturalWidth?i:null}
 const LH={};/* v6.15 A: az utolsó találat alkatrészenként – a forró úton nincs kulcs-szöveg */
-function spr(f,w,h,scale){const i=im(f);if(!i||typeof document==='undefined')return null;const pw=Math.max(8,Math.round(w*scale/8)*8);const lh=LH[f];if(lh&&lh.pw===pw&&lh.c.width>0)return lh.c;const ph=Math.max(8,Math.round(pw*h/w)),k=f+'|'+pw;
- let c=cget(k);if(!c){c=document.createElement('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d');if(!g)return null;g.drawImage(i,0,0,pw,ph);cput(k,c)}if(lh){lh.pw=pw;lh.c=c}else LH[f]={pw,c};return c}
+function spr(f,w,h,scale){const q=SPF.indexOf(f),i=im(q<0?f:SPN);if(!i||typeof document==='undefined')return null;const pw=Math.max(8,Math.round(w*scale/8)*8);const lh=LH[f];if(lh&&lh.pw===pw&&lh.c.width>0)return lh.c;const ph=Math.max(8,Math.round(pw*h/w)),k=f+'|'+pw;
+ let c=cget(k);if(!c){c=document.createElement('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d');if(!g)return null;if(q<0)g.drawImage(i,0,0,pw,ph);else{const D=W.GMDATA,k=q*2;g.drawImage(i,k%D.SPIN_COLS*D.SPIN_W,(k/D.SPIN_COLS|0)*D.SPIN_H,D.SPIN_W,D.SPIN_H,0,0,pw,ph)}cput(k,c)}if(lh){lh.pw=pw;lh.c=c}else LH[f]={pw,c};return c}
 function scl(x){try{const m=x.getTransform();return Math.hypot(m.a,m.b)||40}catch(e){return 40}}
 function draw(x,a){const c=spr(a.f,a.w,a.h,Math.min(160,Math.max(8,scl(x))));if(!c)return false;x.drawImage(c,a.x0,a.y0,a.w,a.h);return true}
 // forgatott alkatrész: a kép (box: -b..b) középpontja (cx,cy), méret 2·R méterben
@@ -35,7 +36,7 @@ function skn(a,scale,L){const b=spr(a.f,a.w,a.h,scale);if(!b||!W.LVS||L===3)retu
 const COMP=['wheel','sprocket','roller','link','gear','light','shield','diesel','turbine','reactor','head0','head1','head2','head3','head4','head5','head6','head7'];
 const OL='#1a1712';
 /* v6.15 A: a lánctalp rajzának újrahasznosított pufferei (zero-GC) */
-const UNITS0=[[-10.9,-7.15],[-5.75,-1.9]],GMAX=96,GPB=new Float32Array(2*GMAX),PO=new Float32Array(4),CX=new Float32Array(8),CZ=new Float32Array(8),CM=new Float32Array(8);let CN=0;
+const GMAX=96,GPB=new Float32Array(2*GMAX),PO=new Float32Array(4),CX=new Float32Array(8),CZ=new Float32Array(8),CM=new Float32Array(8);let CN=0;
 const clp=(v,a,b)=>v<a?a:v>b?b:v;
 // a lánc s ívhossznyi pontja -> PO = [x, y, szög, q] (q ≥ 0: felső szakasz, -1: ív, -2: alsó szakasz)
 function pos(s0,xr,xf,L2,Pm,r,cyT){let q=((s0%Pm)+Pm)%Pm;if(q<L2){PO[0]=xr+q;PO[1]=cyT-r;PO[2]=0;PO[3]=q;return}q-=L2;
@@ -69,6 +70,10 @@ const VART={
    if(hi){x.globalAlpha=ga*(u-.5)/.5;x.drawImage(hi,a.x0,a.y0,a.w,a.h)}x.globalAlpha=ga}
   const ht=o.ht||0;if(ht>0&&typeof HDC!=='undefined'&&HDC[ht]){x.save();x.globalAlpha=.16;x.globalCompositeOperation='source-atop';x.fillStyle=HDC[ht][0]||HDC[ht];x.beginPath();x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.fill();x.restore()}
   return true},
+ /* v8.02: a Pixi nélküli gép domború feje: minden második képkocka, a réz-színezés után (js/headfx.js); false, amíg a kép nem töltődött be */
+ spin(x,ph,heat){const D=W.GMDATA;if(!D||!W.MBKC||!im(SPN))return false;if(!SPF.length)for(let i=0;i<D.SPIN_N/2;i++)SPF.push('spin'+i);
+  const a=SPA||(SPA={f:'',x0:D.HEAD_X0,y0:D.HEAD_Y0,w:D.HEAD_W,h:D.HEAD_H});a.f=SPF[MBKC.phase(ph,D.SPIN_NB,.5,SPF.length)];const sc=Math.min(96,Math.max(8,scl(x))),c=spr(a.f,a.w,a.h,sc);if(!c)return false;x.drawImage(c,a.x0,a.y0,a.w,a.h);
+  const u=cl((heat||0)-.3,0,.9)/.9;if(u>.02){const h=hot(a,sc,u>.5?8:4),ga=x.globalAlpha;if(h){x.globalAlpha=ga*Math.min(1,u>.5?.5+(u-.5):u/.5);x.drawImage(h,a.x0,a.y0,a.w,a.h);x.globalAlpha=ga}}return true},
  gear(x,sp){return rot(x,'gear',-11.4,.8,.75*.85,sp*.3)},
  // meghajtás: 2–3 dízel, 4 gázturbina (forgó szívótorok), 5–6 reaktor (pulzáló izzás)
  engine(x,o){const t=o.tier,ts=o.ts||0;
@@ -80,48 +85,26 @@ const VART={
    x.save();x.translate(-12.0,-1.95);x.rotate((o.sp||0)*1.4+ts/90);x.fillStyle='rgba(30,32,36,.75)';for(let i=0;i<8;i++){x.rotate(Math.PI/4);x.beginPath();x.moveTo(0,0);x.lineTo(.36,-.07);x.lineTo(.36,.07);x.closePath();x.fill()}x.fillStyle='#c9ced4';x.beginPath();x.arc(0,0,.08,0,7);x.fill();x.restore();return true}
   if(!draw(x,{f:'reactor',x0:-12.5,y0:-3.0,w:3.5,h:1.6}))return false;
   const c=t===6?'190,140,255':'90,200,255',pu=.5+.5*Math.sin(ts/400);x.fillStyle=`rgba(${c},${(.18+.18*pu).toFixed(3)})`;x.beginPath();x.ellipse(-10.75,-2.2,1.2,.5,0,0,7);x.fill();
-  if(o.lw&&o.GL){const[a,b]=o.lw(-10.75,-2.2);o.GL.push({x:a,y:b,r:80,c,i:.3+.15*pu});if(o.lamp)o.lamp(a,b,55,.5)}return true},
+  if(o.lw&&o.GL){const[a,b]=o.lw(-10.75,-2.2);const eg=W.MSK?MSK.engine():null;/* v8.03: az idegen acélon a motor fénye is izzó narancs, és halványabb, hogy az erek látsszanak */o.GL.push({x:a,y:b,r:80,c:eg?eg[0]:c,i:(.3+.15*pu)*(eg?eg[1]:1)});if(o.lamp)o.lamp(a,b,55,.5)}return true},
  // lánctalp: illusztrált lánctagok, hajtó- és vezetőkerék, tartógörgők, futógörgők rugós-lengéscsillapítós felfüggesztéssel
  // v6.15 A: a futógörgők a független futómű (SUSP) elmozdulásával mozognak, a lengőkar szöge és a tekercsrugó összenyomódása ezt mutatja,
  // a lánc alsó szakasza a görgők pillanatnyi magasságát követi (egyik görgő sem válik el tőle). Zero-GC: előre lefoglalt pufferek, nincs closure.
  track(x,o){if(W.DMG&&DMG.trk())return false;const dep=o.dep||0,trk=o.trk||0,r=.45,cyT=1.55,sp0=.434,TV=W.THEMEDATA&&THEMEDATA.SUSPV;if(!TV)return false;
   const s=Math.min(160,Math.max(8,scl(x)));let lk=spr('link',1.2,.8,s*sp0);if(!lk)return false;if(W.TRK)try{lk=TRK.tint(lk)}catch(e){}
-  const units=W.TRK?TRK.units():UNITS0,NW=TV.NW,G=TV.GAIN,wy0=cyT+TV.W_Y,WR=TV.W_R;let gn=0,wk=0;
-  x.save();x.beginPath();x.rect(-13,-9+10.5*clp(dep*4,0,1),16,12);x.clip();x.translate(0,-dep*1.0);
-  // a két forgóváz közti csuklós híd (a test alatt)
-  {const a=units[0][1],b=units[1][0];x.fillStyle='#24221f';x.fillRect(a-.1,cyT-.5,b-a+.2,.34);x.strokeStyle=OL;x.lineWidth=.05;x.strokeRect(a-.1,cyT-.5,b-a+.2,.34);x.fillStyle='#4a4741';x.beginPath();x.arc((a+b)/2,cyT-.33,.13,0,7);x.fill()}
-  for(let ui=0;ui<units.length;ui++){const xr=units[ui][0],xf=units[ui][1],L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=Math.max(12,Math.round(Pm/sp0)),sp=Pm/N;
+  const UC=W.UCDATA;if(!UC)return false;const units=UC.U,G=TV.GAIN;let gn=0,wk=0;
+  x.save();x.translate(0,-UCG.rise(dep));/* v8.02: a kivágást (akna) és a vázat a render/undercarriage.js adja */
+  for(let ui=0;ui<units.length;ui++){const UU=units[ui],xr=UU.xr,xf=UU.xf,NW=UU.w.length,wy0=cyT+UU.wy,WR=UU.r,L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=Math.max(12,Math.round(Pm/sp0)),sp=Pm/N;
    // a görgők helye és elmozdulása -> a lánc alsó szakaszának töréspontjai (a forgóváz végein 0)
-   CX[0]=xr;CZ[0]=0;for(let i=0;i<NW;i++){const k=wk+i;CX[i+1]=xr+TV.W_IN+i*(L2-2*TV.W_IN)/Math.max(1,NW-1);const z=W.SUSPB?SUSPB.z(k)*G:0;CZ[i+1]=Number.isFinite(z)?z:0;CM[i]=W.SUSP&&k<SUSP.n?SUSP.comp(k):.41}
+   CX[0]=xr;CZ[0]=0;for(let i=0;i<NW;i++){const k=wk+i;CX[i+1]=UU.w[i];const z=W.SUSPB?SUSPB.z(k)*G:0;CZ[i+1]=Number.isFinite(z)?z:0}
    CX[NW+1]=xf;CZ[NW+1]=0;CN=NW+2;
-   // alváz-gerenda
-   x.fillStyle='#24221f';x.beginPath();x.rect(xr,cyT-.32,L2,.64);x.fill();x.strokeStyle=OL;x.lineWidth=.05;x.stroke();
-   x.fillStyle='#4a4741';x.fillRect(xr+.3,cyT-.24,L2-.6,.1);
-   // tartógörgő (középen)
-   {const wx=(xr+xf)/2;x.strokeStyle=OL;x.lineWidth=.07;x.beginPath();x.moveTo(wx,cyT-r+.18);x.lineTo(wx,cyT-.3);x.stroke();rot(x,'roller',wx,cyT-r+.2,.17,trk/.17)}
-   // lengőkarok + lengéscsillapítók (a görgők mögött): a kar a csuklóból a görgő agyáig – a szöge a rugóúttal változik
-   x.lineCap='round';
-   for(let i=0;i<NW;i++){const wx=CX[i+1],wy=wy0-CZ[i+1],px=wx-TV.ARM_DX,py=cyT+TV.ARM_DY,top=cyT-.3;
-    x.strokeStyle=OL;x.lineWidth=.14;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();x.strokeStyle='#6b675e';x.lineWidth=.08;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();
-    const mx=(px+wx)/2+.06,my=(py+wy)/2,hx=mx+.22,hy=top-.02;x.strokeStyle=OL;x.lineWidth=.11;x.beginPath();x.moveTo(mx,my);x.lineTo(hx,hy);x.stroke();
-    x.strokeStyle='#c9a227';x.lineWidth=.07;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.stroke();
-    x.strokeStyle='#d8dde2';x.lineWidth=.03;x.beginPath();x.moveTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.lineTo(mx,my);x.stroke();
-    x.fillStyle='#3a3834';x.beginPath();x.arc(px,py,.07,0,7);x.fill()}
    // lánctagok: a felső szakasz belóg, az alsó a görgőket követi
    for(let i=0;i<N;i++){pos(i*sp+trk,xr,xf,L2,Pm,r,cyT);let px=PO[0],py=PO[1],th=PO[2];const q=PO[3];
     if(q>=0)py+=.04*Math.sin(Math.PI*q/L2);else if(q===-2){const zo=offAt(px);py-=zo;th=Math.atan2((offAt(px+.05)-offAt(px-.05))/.1,-1)}
     x.save();x.translate(px,py);x.rotate(th);x.drawImage(lk,-.6*sp,-.4*sp,1.2*sp,.8*sp);x.restore();if(i%2===0&&gn<GMAX){GPB[2*gn]=px;GPB[2*gn+1]=py;gn++}}
    // futógörgők a lánc belső oldalán
-   for(let i=0;i<NW;i++){const wx=CX[i+1],wy=wy0-CZ[i+1];rot(x,'wheel',wx,wy,WR,trk/.31);if(W.TRK)TRK.hub(x,wx,wy,WR)}
-   // tekercsrugók (a görgők előtt): a felső rögzítéstől a görgő agya fölé – összenyomva rövidebb, sűrűbb és melegebb színű
-   for(let i=0;i<NW;i++){const wx=CX[i+1],wy=wy0-CZ[i+1],ax=wx+TV.SPR_DX,ay=cyT+TV.SPR_TOP,bx=wx+.05,by=wy-TV.SPR_HUB,dx=bx-ax,dy=by-ay,ln=Math.hypot(dx,dy)||1e-6,nx=-dy/ln*TV.SPR_W,ny=dx/ln*TV.SPR_W,n=TV.SPR_N;
-    x.strokeStyle=OL;x.lineWidth=.13;x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke();// rugóvezető rúd
-    x.beginPath();x.moveTo(ax,ay);for(let k=1;k<n;k++){const f=k/n,sg=k%2?1:-1;x.lineTo(ax+dx*f+nx*sg,ay+dy*f+ny*sg)}x.lineTo(bx,by);
-    x.lineWidth=.075;x.stroke();const ci=Math.round(clp(CM[i],0,1)*(TV.SPR_C.length-1));x.strokeStyle=TV.SPR_C[ci];x.lineWidth=.04;x.stroke();
-    x.fillStyle='#3a3834';x.beginPath();x.arc(ax,ay,.06,0,7);x.fill();x.beginPath();x.arc(bx,by,.05,0,7);x.fill()}
+   for(let i=0;i<NW;i++){const wx=CX[i+1],wy=wy0-CZ[i+1];rot(x,'wheel',wx,wy,WR,trk/WR);if(W.TRK)TRK.hub(x,wx,wy,WR)}
    // hajtókerék (hátul) és vezetőkerék (elöl) feszítőrugóval
    rot(x,'sprocket',xr,cyT,.54,trk/.45);if(W.TRK)TRK.hub(x,xr,cyT,.54);
-   x.strokeStyle=OL;x.lineWidth=.06;x.beginPath();for(let i=0;i<=10;i++){const qx=xf-.85+i*.06,qy=cyT+(i%2?.07:-.07);i?x.lineTo(qx,qy):x.moveTo(qx,qy)}x.stroke();x.strokeStyle='#b8432a';x.lineWidth=.03;x.stroke();
    rot(x,'wheel',xf,cyT,.5,trk/.46);if(W.TRK)TRK.hub(x,xf,cyT,.5);wk+=NW}
   if(W.TRK)try{TRK.glow(x,GPB,gn,o.ts)}catch(e){}
   x.restore();return true},

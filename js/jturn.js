@@ -31,16 +31,16 @@ function build(){const P=[],parts={};let F=null;
    const m=v(s[0],(s[1]+s[2])/2,0,1,0,0,s[0],0,cap>1?0:.5,0,wf(s[0]),1,2);for(let j=0;j<N;j++)q(m,r[j],r[(j+1)],m)}};
  const box=(b,lift,front)=>{const[a0,a1,h0,h1,z,w]=b,n=Math.max(1,Math.ceil((a1-a0)/2));
   for(const s of[1,-1])for(let i=0;i<n;i++){const x0=a0+(a1-a0)*i/n,x1=a0+(a1-a0)*(i+1)/n,p=v(x0,h0,s*z,0,0,s,x0,h0,0,0,w,lift,0),r=v(x1,h0,s*z,0,0,s,x1,h0,0,0,w,lift,0),t=v(x1,h1,s*z,0,0,s,x1,h1,0,0,w,lift,0),u=v(x0,h1,s*z,0,0,s,x0,h1,0,0,w,lift,0);if(s>0)q(p,u,t,r);else q(p,r,t,u)}
-  const f=front||[a1-Math.min(.45,(a1-a0)*.4),a1-.06,h0,h1];// homloklap: a saját végének festése
+  if(front===0)return;/* nyitott végű: nincs homloklap */const f=front||[a1-Math.min(.45,(a1-a0)*.4),a1-.06,h0,h1];// homloklap: a saját végének festése
   const p=v(a1,h0,z,1,0,0,f[0],f[2],0,0,w,lift,0),r=v(a1,h0,-z,1,0,0,f[1],f[2],0,0,w,lift,0),t=v(a1,h1,-z,1,0,0,f[1],f[3],0,0,w,lift,0),u=v(a1,h1,z,1,0,0,f[0],f[3],0,0,w,lift,0);q(p,u,t,r)};
- const post=o=>{const N=14,[a,r,h0,h1]=o,A=[],B=[];for(let j=0;j<=N;j++){const g=j/N*TAU,c=Math.cos(g),e=Math.sin(g);A.push(v(a+r*c,h0,r*e,c,0,e,a+r*c,h0,0,0,1,1,.3));B.push(v(a+r*c,h1,r*e,c,0,e,a+r*c,h1,0,0,1,1,.3))}for(let j=0;j<N;j++)q(A[j],A[j+1],B[j+1],B[j])};
+ const post=(o,oz=0,w=1,li=1)=>{const N=14,[a,r,h0,h1]=o,A=[],B=[];for(let j=0;j<=N;j++){const g=j/N*TAU,c=Math.cos(g),e=Math.sin(g);A.push(v(a+r*c,h0,oz+r*e,c,0,e,a+r*c,h0,0,0,w,li,.3));B.push(v(a+r*c,h1,oz+r*e,c,0,e,a+r*c,h1,0,0,w,li,.3))}for(let j=0;j<N;j++)q(A[j],A[j+1],B[j+1],B[j])};
  const one=()=>1,nul=()=>0,b0=D.BEL[0][0],b1=D.BEL[D.BEL.length-1][0];
  part('sup');post(D.POST[5]);post(D.POST[0]);tube(D.BOIL,D.BOIL_N,one,true);post(D.POST[1]);post(D.POST[2]);post(D.POST[3]);box(D.BOX[0],1);box(D.BOX[1],1);post(D.POST[4]);box(D.BOX[2],1);
  part('low');for(const b of D.LOW)box(b,1);
  part('rear');tube(D.REAR,D.REAR_N,one,2);/* sötét homlokfal a harmonika mögött */
  part('bel');const bw=a=>1-ss((a-b0)/(b1-b0));tube(D.LINER,D.BEL_N,bw,0,1);tube(D.BEL,D.BEL_N,bw,0);
- part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);
- part('truss');box(D.TRUSS[0],0,D.PLATE);box(D.TRUSS[1],0,D.PLATE);
+ part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);
+ part('truss');for(const b of D.TRUSS)box(b,0,0);for(const l of D.LEG)for(const z of[-D.LEG_Z,D.LEG_Z])post(l,z,l[4],0);/* v8.02: valódi, kerek teleszkópos oszlopok mind a négy talpon */
  // két lánctalp (0: z<0, 1: z>0) × két egység: külső és belső oldallap; a futófelület és a láncszalag pontjait a talp() írja
  G={trk:[]};const M=W.GMDATA?W.GMDATA.TRK_SEG:72;
  for(let s=0;s<2;s++)for(let u=0;u<2;u++){part('t'+s+u);const t=D.TRK[u],z0=(s?1:-1)*D.TRK_Z[s?0:1],z1=(s?1:-1)*D.TRK_Z[s?1:0],B=D.TRK_B,w=t[2],n=3,tr=[],l1=[],l0=[];
@@ -50,8 +50,8 @@ function build(){const P=[],parts={};let F=null;
   for(const e of[1,-1]){const z=e>0?z1+D.LINK_Z:z0-D.LINK_Z,L=e>0?l1:l0;for(let i=0;i<=M;i++)L.push(v(0,0,z,0,0,e,0,0,0,0,w,0,3),v(0,0,z,0,0,e,0,0,0,1,w,0,3));for(let i=0;i<M;i++){const a=L[i*2],b=L[i*2+1],c=L[i*2+3],d=L[i*2+2];if(e>0)q(a,b,c,d);else q(a,d,c,b)}}
   G.trk.push({s,u,tr:tr[0],l1:l1[0],l0:l0[0],M,ok:false})}
  // fúrófej: valódi kúp
- part('cone');{const C=D.CONE,N=36,R=[];let ln=0;const L=[0];for(let i=1;i<C.length;i++){ln+=Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1]);L.push(ln)}
-  for(let i=0;i<C.length;i++){const r=[];for(let j=0;j<=N;j++){const a=j/N*TAU,c=Math.cos(a),e=Math.sin(a);r.push(v(C[i][0],C[i][1]*e,C[i][1]*c,.72,.69*e,.69*c,C[i][0],C[i][1]*e*.985,j/N*D.FLUTES,L[i]/ln,0,1,1))}R.push(r)}
+ part('cone');{const C=D.CONE,N=36,R=[];const ln=C[C.length-1][0]-C[0][0];/* v8.02: a palástkép sorai a tengely mentén egyenletesek; a normális a domború alakból */const L=[],NX=[],NR=[];for(let i=0;i<C.length;i++){L.push(C[i][0]-C[0][0]);const p=C[Math.max(0,i-1)],o=C[Math.min(C.length-1,i+1)],h=Math.hypot(o[0]-p[0],o[1]-p[1])||1;NX.push((p[1]-o[1])/h);NR.push((o[0]-p[0])/h)}
+  for(let i=0;i<C.length;i++){const r=[];for(let j=0;j<=N;j++){const a=j/N*TAU,c=Math.cos(a),e=Math.sin(a);r.push(v(C[i][0],C[i][1]*e,C[i][1]*c,NX[i],NR[i]*e,NR[i]*c,C[i][0],C[i][1]*e*.985,j/N*D.FLUTES,L[i]/ln,0,1,1))}R.push(r)}
   for(let i=0;i+1<R.length;i++)for(let j=0;j<N;j++)q(R[i][j],R[i][j+1],R[i+1][j+1],R[i+1][j])}
  G.p=new Float32Array(P);G.nv=P.length/NP;G.v=new Float32Array(G.nv*ST);G.part={};let nf=0;for(const k in parts){G.part[k]=new Uint16Array(parts[k]);nf+=parts[k].length/4}
  G.ix=new Uint16Array(nf*6);G.n=0;
@@ -68,7 +68,7 @@ const M=W.JTN={off:0,mo:null,V:null,act:false,roll:0,py:0,lag:0,n:0,caps:0,S:{s:
     for(let e=0;e<2;e++){const a=(t.tr+i*2+e)*NP;p[a]=x0-nx*D.TREAD_IN;p[a+1]=y0-ny*D.TREAD_IN;p[a+3]=nx;p[a+4]=ny;p[a+5]=0;p[a+9]=uv[j]*2;
      const b=(t.l1+i*2+e)*NP,c=(t.l0+i*2+e)*NP;p[b]=p[c]=e?x1:x0;p[b+1]=p[c+1]=e?y1:y0;p[b+8]=p[c+8]=uv[j]}}}},
  /* a háló a pillanatnyi helyzetben. yaw: tájolás, lag: a hátsó tag késése, bd: a kanyarbeli csuklószög, lift: a test emelése, ph: a fej fázisa */
- pose(yaw,lag,bd,lift,ph,roll,gnd){const g=M.geo(),p=g.p,o=g.v,cs=Math.cos(yaw),sn=Math.sin(yaw),HX=W.JSKDATA?JSKDATA.HX:-5.15,S=M.S,pr=ss(Math.abs(sn)/D.EYE_S)/D.EYE,gb=gnd?D.GROUND:0,cr=Math.cos(roll),sr=Math.sin(roll),fl=ph/TAU*D.FLUTES;
+ pose(yaw,lag,bd,lift,ph,roll,gnd){const g=M.geo(),p=g.p,o=g.v,cs=Math.cos(yaw),sn=Math.sin(yaw),HX=W.JSKDATA?JSKDATA.HX:-5.15,S=M.S,pr=ss(Math.abs(sn)/D.EYE_S)/D.EYE,gb=gnd?D.GROUND:0,cr=Math.cos(roll),sr=Math.sin(roll),fl=-ph/TAU*D.FLUTES;
   const c1=Math.cos(lag),s1=Math.sin(lag),k1=Math.cos(bd),q1=Math.sin(bd),am=D.AMB,di=D.DIF;
   for(let i=0,a=0,b=0;i<g.nv;i++,a+=NP,b+=ST){const w=p[a+10],li=p[a+11];let X=p[a],Y=p[a+1],Z=p[a+2],nx=p[a+3],ny=p[a+4],nz=p[a+5];
    const l0=am+di*Math.max(0,ny*LY+Math.abs(nz)*LZ-Math.abs(nx)*.1);
@@ -91,10 +91,7 @@ const M=W.JTN={off:0,mo:null,V:null,act:false,roll:0,py:0,lag:0,n:0,caps:0,S:{s:
 const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function skins(P){const T=GMACH.T,e=T.fluteL&&T.fluteL.src?T.fluteL:T.flute,k=(GMACH.rk||0)+'|'+GMACH.ver+'|'+(S&&S.u?S.u.f:0);if(k===M.nk&&M.cn)return;M.nk=k;if(!M.cn){M.cn=mkc(512,256);M.td=mkc(256,64)}
  {const c=M.cn,x=c.getContext('2d');x.globalCompositeOperation='source-over';x.clearRect(0,0,512,256);for(let i=0;i<2;i++)x.drawImage(e.src,i*256,0,256,256);
-  const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.16,'rgba(0,0,0,.08)');g.addColorStop(.7,'rgba(255,255,255,.06)');g.addColorStop(1,'rgba(255,255,255,.3)');x.fillStyle=g;x.fillRect(0,0,512,256);
-  // vídiafogak a hornyok élén (a csempe átlója mentén)
-  for(let i=0;i<8;i++)for(let j=0;j<D.TEETH[0];j++){if((i+j)&1)continue;const v=.14+j*.2,y=v*256,r0=1-v*.9,rx=(D.TEETH[1]/(TAU*1.7*Math.max(.18,r0)))*512*D.FLUTES,ry=D.TEETH[1]/2.7*256,X=((i*64+18-(v*256)*.75)%512+512)%512;
-   for(let q=-1;q<2;q++){const cx=X+q*512;x.fillStyle='rgba(10,8,8,.75)';x.beginPath();x.ellipse(cx,y,rx*1.25,ry*1.25,0,0,7);x.fill();x.fillStyle='#8f8a84';x.beginPath();x.ellipse(cx,y,rx,ry,0,0,7);x.fill();x.fillStyle='#e9e4da';x.beginPath();x.ellipse(cx-rx*.2,y-ry*.2,rx*.55,ry*.55,0,0,7);x.fill()}}}
+}
  {const c=M.td,x=c.getContext('2d');x.fillStyle='#17110d';x.fillRect(0,0,128,64);const g=x.createLinearGradient(0,6,0,58);g.addColorStop(0,'#a9764c');g.addColorStop(.3,'#7a4f31');g.addColorStop(.75,'#4a2f1e');g.addColorStop(1,'#22160f');x.fillStyle=g;x.fillRect(3,8,122,48);
   x.fillStyle='#c79262';x.fillRect(3,18,122,5);x.fillStyle='#2a1a11';x.fillRect(3,30,122,6);x.fillRect(38,8,5,48);x.fillRect(85,8,5,48);x.fillStyle='#d9a876';for(const a of[20,64,107]){x.beginPath();x.arc(a,45,3.4,0,7);x.fill()}
   // jobb fél: a fejgyűrű homloklapja (balról jobbra a középtől a peremig, függőlegesen egy csavarosztás)
@@ -110,8 +107,8 @@ function capture(x,draw,OUT,sc){const w=x.canvas.width|0,h=x.canvas.height|0,B=D
  const s=Math.min((w-8)/(B[2]-B[0]),(h-8)/(B[3]-B[1]),Math.max(8,sc*D.CAP_Q))/* a képernyő léptékében: nincs szemcsésedés, és a körvonal is ugyanolyan vastag */;S.s=s;S.w=w;S.h=h;S.ox=4-B[0]*s;S.oy=4-B[1]*s;
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.setTransform(s,0,0,s,S.ox,S.oy);
  const o=M.mo,bd=J.bd,bc=J.bc,bs=J.bs;M.gl.length=0;o.GL=M.gl;o.lamp=()=>{};J.bd=0;J.bc=1;J.bs=0;if(W.SUSPB)SUSPB.cur=1;
- try{J.rend(g,q=>draw(q,o),OUT);if(M.V){/* a géptesten ülő, világ-rétegű rátétek (oxigéntartály, porszemcse-generátor) is a képre kerülnek */const V=M.V,q={x:g,K:s/J.scale(),dt:0,o:null,ts:V.ts,cx:0,cy:0,rx:V.rx,ry:V.ry,bm:{a:s,b:0,c:0,d:s},lw:(a,b)=>[S.ox+a*s,S.oy+(b-(W.TBM&&TBM.L&&TBM.on()?TBM.L:0))*s]};g.save();g.setTransform(1,0,0,1,0,0);try{if(W.O2&&O2.draw)O2.draw(q);if(W.SPG&&SPG.draw)SPG.draw(q)}catch(e){}g.restore()}}
- finally{J.bd=bd;J.bc=bc;J.bs=bs;if(W.SUSPB)SUSPB.cur=0}
+ M.baking=true;/* a lámpák fényudvara ilyenkor csak a gép képpontjaira kerül (js/vlight.js halo) */try{J.rend(g,q=>draw(q,o),OUT);if(M.V){/* a géptesten ülő, világ-rétegű rátétek (oxigéntartály, porszemcse-generátor) is a képre kerülnek */const V=M.V,q={x:g,K:s/J.scale(),dt:0,o:null,ts:V.ts,cx:0,cy:0,rx:V.rx,ry:V.ry,bm:{a:s,b:0,c:0,d:s},lw:(a,b)=>[S.ox+a*s,S.oy+(b-(W.TBM&&TBM.L&&TBM.on()?TBM.L:0))*s]};g.save();g.setTransform(1,0,0,1,0,0);try{if(W.O2&&O2.draw)O2.draw(q);if(W.SPG&&SPG.draw)SPG.draw(q)}catch(e){}g.restore()}}
+ finally{M.baking=false;J.bd=bd;J.bc=bc;J.bs=bs;if(W.SUSPB)SUSPB.cur=0}
  M.tc.baseTexture.setSize?M.tc.baseTexture.resource.resize(w,h):0;M.tc.baseTexture.update();M.caps++;return true}
 let shs=null;
 function shadow(x,yaw,K){const q=D.SH;if(!shs){shs=mkc(128,32);const g=shs.getContext('2d');g.setTransform(1,0,0,.25,0,0);const r=g.createRadialGradient(64,64,4,64,64,63);r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.55,'rgba(0,0,0,.62)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
