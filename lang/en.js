@@ -2246,7 +2246,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Áttörő":"Breaker",
 "Kímélő":"Gentle",
 "Könnyű":"Light",
-"Páncélozott":"Armoured",
+"Páncélozott":"Armored",
 "Messzelátó":"Far Sight",
 "Rezonátor":"Resonator",
 "+15% tempó":"+15% pace",

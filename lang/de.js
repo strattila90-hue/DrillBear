@@ -2962,7 +2962,7 @@ W.I18N_PACK={
 "Breaker":"Durchbrecher",
 "Gentle":"Schonend",
 "Light":"Leicht",
-"Armoured":"Gepanzert",
+"Armored":"Gepanzert",
 "Far Sight":"Fernblick",
 "Resonator":"Resonator",
 "+15% pace":"+15% Tempo",

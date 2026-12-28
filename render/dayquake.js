@@ -9,10 +9,11 @@ W.DQKR={draw(V){if(!V||!(V.K>0)||!W.DQK||!DQK.live())return;const q=DQK.mark();i
   x.restore()},
  // a kijelzők rétegében (a homály fölött, valódi képpontokban; V.h a látható magasság)
  hud(V){if(!off||!W.DQK||!DQK.live())return;const q=DQK.mark();if(!q)return;const x=V.x,E=M.EDGE,h=V.h,p=.5+.5*Math.sin(V.ts/1000*2*Math.PI/M.PER);x.save();{const dx=q.x-S.x,dy=q.d-S.depth,sd=Math.abs(dx)>=W.DAYQ.R_M,r=sd?dx>0:true,ax=r?V.w-E:E,ay=h*M.AT,z=10+2*p,a=Math.round(Math.abs(dx)),b=Math.round(Math.abs(dy)/10)*10;
-   if(a!==ta){ta=a;t1=DPT.fmt(a)}if(b!==tb||(dy>0)!==dn){tb=b;dn=dy>0;t2=(dn?'↓ ':'↑ ')+DPT.fmt(b)}
+   if(a!==ta){ta=a;t1=DPT.fmt(a)}if(b!==tb||(dy>0)!==dn){tb=b;dn=dy>0;t2=DPT.fmt(b)}
    x.globalAlpha=1;x.lineJoin='round';x.textAlign=r?'right':'left';x.textBaseline='middle';x.font='bold 13px sans-serif';x.strokeStyle='#2a1604';const tx=r?V.w-10:10;
    if(sd){const u=dx>0?1:-1;x.beginPath();x.moveTo(ax+u*z*1.5,ay);x.lineTo(ax-u*z*.6,ay-z);x.lineTo(ax-u*z*.6,ay+z);x.closePath();x.lineWidth=4;x.stroke();x.fillStyle='#ffd070';x.fill();x.lineWidth=4;x.strokeText(t1,tx,ay+24);x.fillStyle='#fff3d0';x.fillText(t1,tx,ay+24)}
-   x.lineWidth=4;x.strokeText(t2,tx,ay+42);x.fillStyle='#fff3d0';x.fillText(t2,tx,ay+42)}
+   // a mélység előtt kis rajzolt nyíl: le vagy fel
+   const t=tx+(r?-6:6),u=dn?5:-5,y=ay+42;x.beginPath();x.moveTo(t,y+u);x.lineTo(t-6,y-u*.8);x.lineTo(t+6,y-u*.8);x.closePath();x.lineWidth=4;x.stroke();x.fillStyle='#fff3d0';x.fill();x.strokeText(t2,tx+(r?-18:18),y);x.fillText(t2,tx+(r?-18:18),y)}
   x.restore()}};
 const safe=f=>V=>{try{f(V)}catch(e){if(W.DBG)DBG.err='napi rengés rajz: '+(e.message||e)}};
 if(W.on){on('world.front',safe(W.DQKR.draw));on('hud',safe(W.DQKR.hud))}

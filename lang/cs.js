@@ -2962,7 +2962,7 @@ W.I18N_PACK={
 "Breaker":"Prorážeč",
 "Gentle":"Šetrný",
 "Light":"Lehký",
-"Armoured":"Pancéřový",
+"Armored":"Pancéřový",
 "Far Sight":"Dalekohled",
 "Resonator":"Rezonátor",
 "+15% pace":"+15% tempo",

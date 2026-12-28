@@ -2977,7 +2977,7 @@ W.I18N_PACK={
 "Breaker":"Rompedora",
 "Gentle":"Cuidadosa",
 "Light":"Ligero",
-"Armoured":"Blindado",
+"Armored":"Blindado",
 "Far Sight":"Larga vista",
 "Resonator":"Resonador",
 "+15% pace":"+15% ritmo",

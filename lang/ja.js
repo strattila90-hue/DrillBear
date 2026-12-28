@@ -2962,7 +2962,7 @@ W.I18N_PACK={
 "Breaker":"突破型",
 "Gentle":"節約型",
 "Light":"軽量型",
-"Armoured":"装甲型",
+"Armored":"装甲型",
 "Far Sight":"遠見型",
 "Resonator":"共鳴器",
 "+15% pace":"+15% ペース",

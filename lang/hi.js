@@ -2962,7 +2962,7 @@ W.I18N_PACK={
 "Breaker":"भेदक",
 "Gentle":"किफ़ायती",
 "Light":"हल्का",
-"Armoured":"बख़्तरबंद",
+"Armored":"बख़्तरबंद",
 "Far Sight":"दूरदर्शी",
 "Resonator":"अनुनादक",
 "+15% pace":"+15% रफ़्तार",

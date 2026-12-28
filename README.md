@@ -36,7 +36,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 ## What's new in v8.00 – three choices and a daily quake
 
-- **Three choices in the Workshop** (Modules tab): a drill head that is faster but wears more or gentler but slower (from 425 km), a light or an armoured frame (from 2,200 km), and a sensor that sees further or handles the layers better (from 3,500 km). They are free and can be changed at the base at any time.
+- **Three choices in the Workshop** (Modules tab): a drill head that is faster but wears more or gentler but slower (from 425 km), a light or an armored frame (from 2,200 km), and a sensor that sees further or handles the layers better (from 3,500 km). They are free and can be changed at the base at any time.
 - **A fresh quake every day** opens a pocket with a find near your machine. Follow the marker; if you miss it, an aftershock gives you another chance. Skipping a day costs nothing.
 - **Welcome back:** after a longer break the radio tells you how deep you are and how far the next sign is.
 

@@ -134,7 +134,7 @@ function step(dt){if(window.LIFT&&LIFT.step())return;if(window.WIN&&WIN.step(dt)
  if(S.depth>=R){if(window.FAR&&FAR.core())return;S.st='idle';S.won=1;msg('{i:globe} ELÉRTED A FÖLD KÖZEPÉT!');return}
  if(S.fuel<=1e-6&&!emerg()){if(emStock()>0)S.st='idle';else if(window.SPG&&SPG.hold(m)){}else if(S.depth>0)FRNG.dry();else{S.st='idle';msg('Elfogyott az üzemanyag a felszínen.')}return}
  /* v7.77: a gép nem fordul vissza magától a tartalék-határnál (tulajdonosi döntés); a hatótávot a jelző mutatja (js/range.js) */
- if(S.depth>0){const r=Math.max(c.Tm/h[1],c.P/h[2])-1;if(r>0){S.hp-=(.02+r*.2)*(window.BCH?BCH.k('q'):1)*dt;if(S.hp<=0){if(window.DMG)DMG.explode('A páncél a hőtől és a nyomástól elvesztette a védőképességét.',{k:'heat',Tm:c.Tm,P:c.P,hT:h[1],hP:h[2]});else strand('A páncél összeroppant.')}}}}
+ if(S.depth>0){const r=Math.max(c.Tm/h[1],c.P/h[2])-1;if(r>0){S.hp-=(.02+r*.2)*dt*(window.BCH?BCH.k('q'):1);if(S.hp<=0){if(window.DMG)DMG.explode('A páncél a hőtől és a nyomástól elvesztette a védőképességét.',{k:'heat',Tm:c.Tm,P:c.P,hT:h[1],hP:h[2]});else strand('A páncél összeroppant.')}}}}
 // v5.91: hibrid időlépés (CLAUDE.md 2.3). Valós idejű játékban a fizika fix PHYSDATA.FIXED_DT_S lépésekkel, akkumulátorral fut,
 // a képfrissítéstől függetlenül; rövid akadásnál (GAP_S-ig) nagy lépéses felzárkóztatás; hosszabb kimaradás (háttér, bezárt játék) alatt a gép áll (v7.50).
 // Minden fizikai lépés után a fő állapot véges marad: NaN/Infinity esetén az utolsó érvényes értékek állnak vissza (physOk).

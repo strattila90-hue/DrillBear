@@ -2962,7 +2962,7 @@ W.I18N_PACK={
 "Breaker":"الخارق",
 "Gentle":"اللطيف",
 "Light":"خفيف",
-"Armoured":"مدرّع",
+"Armored":"مدرّع",
 "Far Sight":"بعيد النظر",
 "Resonator":"الرنّان",
 "+15% pace":"+15% سرعة",
