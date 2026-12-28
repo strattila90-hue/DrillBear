@@ -1,6 +1,6 @@
 # Terv: rövidebb út, sűrűbb történet, Gro'Mor korai jelei, napi visszatérés
 
-Állapot: az 1. lépés kiadva (v7.97, mért út a középpontig 91 óra), a 2. lépés kiadva (v7.98), a 3. lépés kész, kiadásra vár (v7.99); a 4. lépés még nincs elkezdve. Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
+Állapot: az 1. lépés kiadva (v7.97, mért út a középpontig 91 óra), a 2. lépés kiadva (v7.98), a 3. lépés kiadva (v7.99), a 4. lépés kész, kiadásra vár (v8.00). Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
 
 ## 1. Mi viszi el most az időt (mérés: `tools/playbot.js`, 7-es mag)
 | Kiindulás | Most, km/ó | Az utak vége | Fúrás aránya az időből |
@@ -108,3 +108,5 @@ Mentés: csak új mezők (`S.sg`, `S.bch`); a már túlhaladott jelek régi ment
 4. **Három döntés** és a napi rengés.
 
 Az 1. lépés után érdemes tesztelőknek kiadni.
+
+**A 4. lépés megvalósítva (v8.00).** Mérés a 8. szintű géppel, 2300 km-től, kb. 2,1 játékóra alatt megtett út: gyári 235 km, Áttörő + Könnyű 289 km (+23%), Kímélő + Páncélozott 204 km (−13%). A legjobb fejek már a 40 m/s-os látható határon fúrnak, ezért a tempó szorzója a határ után hat, és azt átlépheti (tulajdonosi döntés). A szenzor: Messzelátó +50% szonár-hatótáv, 2 km-rel a jelek előtt szól; Rezonátor −30% sodrás (1 km-rel előtte szól), −50% rengéskár.

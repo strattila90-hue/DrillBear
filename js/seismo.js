@@ -23,7 +23,7 @@ const SZ={COST,SCOST,buf:new Float32Array(N),t:0,acc:0,nq:60,ev:[],flash:0,
  // a rengés hatása a gépre, amikor az S-hullám megérkezik
  hit(e){e.done=1;if(S.depth<50)return;const I=e.I;if(I<2.4)return;
   if(window.NET)NET.shake=Math.max(NET.shake,Math.min(.6,(I-2.4)/3+.15));SZ.flash=1;
-  let dmg=0;if(I>=3.6&&window.NET&&NET.free(S.x,S.depth)){dmg=Math.min(25,(I-3.6)*6)*(1-.1*ERA('h'));S.hp=Math.max(1,S.hp-dmg)}if(dmg<.1)dmg=0;
+  let dmg=0;if(I>=3.6&&window.NET&&NET.free(S.x,S.depth)){dmg=Math.min(25,(I-3.6)*6)*(1-.1*ERA('h'))*(W.BCH?BCH.k('z'):1);S.hp=Math.max(1,S.hp-dmg)}if(dmg<.1)dmg=0;
   msg('{i:globe} Rengés! M'+e.M.toFixed(1)+' · '+nf(e.r/1000,1)+' km'+(dmg>0?' – a gép '+nf(dmg,1)+'%-ot sérült':''),dmg>0?0:1)},
  step(dt){SZ.t+=dt;
   if(S.depth>50){SZ.nq-=dt;if(SZ.nq<=0){SZ.nq=70+Math.random()*150;SZ.spawn()}}

@@ -86,7 +86,7 @@ BP.fixAll=function(){if(!base())return toast('{i:wrench} A szerviz csak a bázis
 BP.qs=function(){const L=BP.svcList();if(!L.length)return'';const b=base(),tot=L.reduce((a,q)=>a+q.c,0);
  return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span><span class="wsQi wsQs" aria-hidden="true">${q.ic} ${(q.l.match(/\d+%/)||[""])[0]}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="du-btn du-btn--primary b wsQb${S.cash<tot?' less':''}" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe<small>${ft(tot)}</small></button></div>`};
 // figyelmet kérő alfülek: pont a fül nevén (ne kelljen végigkattintgatni)
-BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;return a};
+BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;if(W.BCH&&BCH.todo())a.m=1;return a};
 // összecsukható kártya: egyszerre egy van nyitva, az állapot az újrarajzolást is túléli
 BP.op=null;BP.tg=function(el){const k=el.getAttribute('data-k');if(el.open)BP.op=k;else if(BP.op===k)BP.op=null;if(el.open&&W.document){try{document.querySelectorAll('details.wsx[open]').forEach(d=>{if(d!==el)d.open=false})}catch(e){}}};
 BP.acc=function(k,sum,body,lb){return`<details class="card wsx" data-k="${k}" ontoggle="BP.tg(this)"${BP.op===k?' open':''}><summary${lb?' class="hasLvb"':''}>${sum}</summary>${body}</details>`};
@@ -107,7 +107,7 @@ BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g
  if(BP.sub==='k')return body(svc());
  if(BP.sub==='l'&&W.TRK)return body(TRK.html());
  if(BP.sub==='f')return body(BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join(''));
- if(BP.sub==='m')return body(BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join(''));
+ if(BP.sub==='m')return body((W.BCH?BCH.html():'')+BP.extras.filter(f=>cat(f)==='m').map((f,k)=>BP.wrap(f(),'x'+k,W.LVB?LVB.forFn(f):'')).join(''));
  const keys=BP.keys(),tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),p=BP.part(BP.sel),n=keys.indexOf(p.k)+1;
  const tm=!!(W.TST&&TST.on);
  if(!tm&&W.WSP)return parts(body,keys,tot,b);

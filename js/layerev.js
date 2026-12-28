@@ -29,7 +29,7 @@ const LEV={i:-1,k:'',t:0,w:0,acc:0,o:{p:0,q:1,a:0,y:0,u:0},r:1,dir:1,d0:0,x0:0,l
  // egy fix lépés
  tick(h){const o=LEV.o,k=LEV.k;if(k==='steam'){C.steam(o,LEV.r,h);if(o.p>=A.PK)LEV.fail();else if(C.steamDone(o))LEV.end(1)}
   else if(k==='reso'){C.reso(o,LEV.r,h);if(o.a>=B.AK)LEV.fail();else if(LEV.m>=LEV.len)LEV.end(1)}
-  else if(k==='drift'&&S.st==='D'&&S.mode==='drill'){LEV.t+=h;C.drift(o,LEV.t,LEV.dir,h);if(LEV.t>=G.LEN)LEV.end(LEV.ex>G.GOOD*LEV.m?2:1)}},
+  else if(k==='drift'&&S.st==='D'&&S.mode==='drill'){LEV.t+=h;C.drift(o,LEV.t,LEV.dir,h,W.BCH?BCH.k('c'):1);if(LEV.t>=G.LEN)LEV.end(LEV.ex>G.GOOD*LEV.m?2:1)}},
  frame(dt){if(LEV.S0!==S){LEV.S0=S;LEV.z=null;LEV.push=LEV.burst=LEV.shard=0;LEV.aut=false;LEV.stop()}
   if(!LEV.live()){if(LEV.i>=0)LEV.stop();return}if(W.PAU&&PAU.held)return;
   if(LEV.burst>0)LEV.burst=Math.max(0,LEV.burst-dt);if(LEV.shard>0)LEV.shard=Math.max(0,LEV.shard-dt);if(LEV.push>0)LEV.back(dt);
