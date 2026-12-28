@@ -1,5 +1,6 @@
 """Depó 2.0 – a hiányzó tárgyak és a csarnok képei: 3D-modell, a játék tégla- és lemezmintáival, valódi fényekkel (Blender, Cycles).
-Futtatás (Python 3.13, külön venv): pip install bpy ; python wall.py ; python parts.py forklift forks wheel liftb cont belt ladle more silo town ground ; python pack.py
+Futtatás (Python 3.13, külön venv): pip install bpy ; python wall.py ; python parts.py wheel liftb cont belt ladle more town ; python yard.py ground track silo hopb beltb lift misc flst flturn 0 13 ; python rail.py 0 1 2 3 4 5 6 7 wheels wagon ; python pack2.py
+rail.py: 8 mozdony, 2 vagon, kerekek, hajtórúd; yard.py: udvar, vágány, siló, garat, szalag, targonca 13 irányból; view(): közös, 15°-os kamera.
 A képek a mappa out/ almappájába kerülnek; pack.py: tónus, sötét kontúr, a siló ablaka átlátszó."""
 import bpy,math,sys,os
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));A=ROOT+'/assets/gfx/';OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'out','');os.makedirs(OUT,exist_ok=True)
@@ -67,3 +68,14 @@ def shot(n,x0,z0,x1,z1,ppm,only=None):
     s.render.resolution_x=round((x1-x0)*ppm);s.render.resolution_y=round((z1-z0)*ppm);s.render.filepath=OUT+n+'.png';s.render.image_settings.color_mode='RGBA';bpy.ops.render.render(write_still=True);print('KESZ',n,flush=True)
 def std():
     return dict(st=mat('st',(.14,.165,.19),.75,.42,.12),dk=mat('dk',(.035,.04,.046),.6,.5,.15),cu=mat('cu',(.62,.25,.09),.9,.36,.1,(.12,.06,.04)),ye=mat('ye',(.72,.38,.03),.15,.42,.18),ch=mat('ch',(.82,.86,.9),1,.13),ru=mat('ru',(.012,.012,.013),0,.75),br=mat('br',(.75,.5,.2),.9,.3),rs=mat('rs',(.2,.13,.09),.5,.62,.5))
+# ---- közös térbeli kamera: párhuzamos vetítés, 15°-kal föntről. A kép függőlegesen 1/cos(15°)-kal nyújtott, ezért minden
+# x–z síkú méret valódi (a kerék kör marad), a mélység pedig y·tan(15°)-kal tolja a képet: Y = z + y·KD.
+PIT=math.radians(15);KD=math.tan(PIT)
+def view(n,x0,z0,x1,z1,ppm):
+    s=bpy.context.scene;c=bpy.data.cameras.new('c');c.type='ORTHO';c.sensor_fit='HORIZONTAL';c.ortho_scale=x1-x0;c.clip_end=300;o=bpy.data.objects.new('c',c);D=120
+    o.location=((x0+x1)/2,-D*math.cos(PIT),(z0+z1)/2+D*math.sin(PIT));o.rotation_euler=(math.pi/2-PIT,0,0);s.collection.objects.link(o);s.camera=o;r=s.render
+    r.resolution_x=round((x1-x0)*ppm);r.resolution_y=round((z1-z0)*ppm);r.pixel_aspect_x=1/math.cos(PIT);r.pixel_aspect_y=1;c.ortho_scale=x1-x0
+    r.filepath=OUT+n+'.png';r.image_settings.color_mode='RGBA';bpy.ops.render.render(write_still=True);print('KESZ',n,flush=True)
+def objs():return set(o for o in bpy.context.scene.objects if o.type=='MESH')
+def only(vis):
+    for o in objs():o.visible_camera=o in vis

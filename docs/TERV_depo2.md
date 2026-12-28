@@ -1,6 +1,6 @@
 # TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
 
-Állapot: **1. lépés (specifikáció), 3. változat (festett és 3D-ben készült képekkel), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+Állapot: **1. lépés (specifikáció), 4. változat (közös tér, kész vonatmodellek), jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
 
 ![Látványterv](terv_depo2.jpg)
 
@@ -48,7 +48,26 @@ A háttér, az épületek és az eszközök kész képek; a kód csak mozgatja �
 - **3D-ben készült képek** (`tools/depot2/`, Blender, a játék tégla-, lemez- és famintáival, valódi fényekkel, a festett képekhez igazított tónussal és sötét kontúrral): téglacsarnok a kohóval, gyártelep, siló, szalaghíd, emelőbölcső és hengerek, tartály, a gép üres rekesze, öntőüst, futómacska, targonca, vágány, udvar.
 - **Kódból csak az rajzolódik, ami folyamatosan változik:** az olvadt acél felszíne és sugara, láng, szikra, füst, fény, az üst kötelei, a műszerek mutatója, az égbolt színe a napszak szerint.
 - Ha a tulajdonos saját festményt ad valamelyik tárgyhoz, az a kép egy az egyben cserélhető.
-- A képek mérete a mintában együtt kb. 0,8 MB; a Depó első megnyitásakor töltődnek be.
+- A képek mérete a mintában együtt kb. 1 MB; a Depó első megnyitásakor töltődnek be.
+
+### 2.4 Közös tér (vonat, sín, járművek)
+
+Minden új kép ugyanazzal a kamerával készül: párhuzamos vetítés, 15°-kal föntről. Egy pont helye a képen: `Y = −(z + y · tan 15°)`, ahol `y` a távolság a sín tengelyétől (+ hátrafelé, − felénk). Az oldalnézeti méret így valódi marad, a játék oldalnézeti gépe pontosan beleillik, és a mélységből egyértelmű, mi áll mi előtt.
+
+| Sáv | y (m) | Mi van ott |
+|---|---|---|
+| Gyártelep | +14 | épületek, kémény |
+| Rakodó | +3,4 … +12 | csarnok, rajta a gép, az emelő és a garat |
+| Siló hátsó lábai | +2,3 | a vonat mögött |
+| Vágány | ±0,6 | két sínszál, talpfák, zúzottkő; a közeli kerék a közeli sínen gördül |
+| Siló első lábai | −2,3 | a vonat előtt |
+| Hátsó targoncasáv | −4,9 | balra; a bal görgősorról veszi fel az öntecset |
+| Első targoncasáv | −8,2 | jobbra; a jobb görgősorra rakja le |
+| Járda | −10,3-tól | ládák, hordók, munkások |
+
+- **Vonat:** 8 mozdony és 2 vagon (acél, fa). A kerekek fordulata a megtett útból jön (`szög = út / sugár`), a gőzösök hajtórúdja a kerékkel együtt jár. Az érc a vagon ládájában, az első perem mögött ül. A vonat csak zárt silókitöltőnél mozdul. Minden mozdony elfér a siló alatt (legfeljebb 3,2 m magas, a kiömlő alja 3,6 m).
+- **Targoncák:** zárt körön járnak: felvétel, tolatás, fordulás, lerakás, tolatás, fordulás. A forduláshoz 13 irányból készült kép van, üresen és rakottan; a másik oldal ezek tükörképe. A két jármű között mindig legalább 3,3 m van.
+- **Munkások:** a játék meglévő, nyolclépéses sétáló képei; az udvaron fehér, a gép kezelőin barna sisakkal.
 
 ## 3. Az ürítés mechanikája
 
@@ -118,13 +137,13 @@ Módosul: `js/depot.js` (a kifolyás szorzója, felület), `js/depotui.js`, `ind
 
 **Mentés:** egy új beállítás, `S.set.da` (Automata). A félbehagyott fázis nem kerül mentésbe: betöltéskor a tartály a gépben van, a még ki nem ürített rakománnyal.
 
-**Új rajz kell:** a mozdony nyolc nemzedékéből oldalnézetben csak az első van meg. A többi hét képe ugyanezzel a 3D-eljárással készül. A munkások járásához mozdulatképek kellenek.
+**Vonatmodellek:** elkészültek (2.4 pont).
 
 ## 7. Teljesítmény
 
 A mozdulatlan részek egyszer sülnek vászonra, képkockánként csak képmásolás és előre foglalt részecskék vannak. A fő ciklus nem foglal memóriát. A Depó nem használ többé külön Pixi-jelenetet, így annak képei sem töltődnek be. Cél: 60 fps telefonon.
 
-A rajz Canvas2D, előre sütött fényfoltokkal. A minta fej nélküli böngészőben, videokártya nélkül 360×780-as kijelzőn, kétszeres felbontásban 60 fps-sel futott, a leghosszabb képkocka 17 ms volt (38 s, teljes kör, a kész képekkel). Telefonon még nincs mérve; ha ott kevés, a fény, a szikra és a füst kerül Pixibe.
+A rajz Canvas2D, előre sütött fényfoltokkal. A minta fej nélküli böngészőben, videokártya nélkül 360×780-as kijelzőn, kétszeres felbontásban 60 fps-sel futott, a leghosszabb képkocka 17 ms volt (44 s, teljes kör, a közös térrel és a vonatmodellekkel). Telefonon még nincs mérve; ha ott kevés, a fény, a szikra és a füst kerül Pixibe.
 
 ## 8. A régi Depó
 

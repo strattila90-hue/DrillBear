@@ -108,7 +108,7 @@ def town():
     def st(x,h,r):
         cyl((x,1.5,0),(x,1.5,h),r*1.25,b,.02,40,r);cyl((x,1.5,h-.5),(x,1.5,h),r*1.15,m['cu'],.03);[cyl((x,1.5,h*k),(x,1.5,h*k+.15),r*(1.27-.25*k)+.03,m['st'],.01) for k in(.3,.55,.78)]
     st(5,15,.62);st(17,12.5,.5);hall(3,6,5,b,0,4);hall(10.6,8,6.6,p,3,5);hall(17.6,6.4,4.4,b,0,3);cyl((8.3,-1,0),(8.3,-1,3),1.2,m['cu'],.1);cyl((8.3,-1,3),(8.3,-1,3.6),1.2,m['cu'],.05,40,.3)
-    cyl((-.2,-.4,5.6),(21,-.4,5.6),.16,m['cu']);shot('town',-.6,0,21,15.2,48)
+    cyl((-.2,-.4,5.6),(21,-.4,5.6),.16,m['cu']);view('town',-.6,-.6,21,15.6,48)
 def ground():
     s=reset(1.6,.7);m=std();c=mat('cc',(.12,.11,.1),0,.5,.3,(.05,.045,.04),ns=3.5);bpy.ops.mesh.primitive_plane_add(size=1,location=(0,-20,0));o=bpy.context.object;o.scale=(90,40,1);o.data.materials.append(c)
     # beton: nedves foltok, táblák, sáv
