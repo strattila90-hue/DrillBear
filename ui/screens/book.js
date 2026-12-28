@@ -37,7 +37,7 @@ const BOOK={on:false,el:null,V:null,M:null,t:0,ac:0,ss:0,cn:-1,last:null,END,
  max(){try{return num(S.max)}catch(e){return 0}},seen(){try{return num(S.bk)}catch(e){return 0}},dep(){try{return Math.min(num(S.depth),BOOK.max())}catch(e){return 0}},
  // van-e a lapon új réteg (az egyetlen jelzés: egy pont a Tudás fülön)
  news(){return P.count(BOOK.max())>P.count(BOOK.seen())},
- card(){BOOK.M=null;return`<button type="button" class="du-btn du-tile bookC" onclick="BOOK.open()" aria-label="Könyv"><canvas id="bookMini" aria-hidden="true"></canvas>${BOOK.news()?'<span class="ok nw">{i:dot}</span>':''}</button>`},
+ card(){BOOK.M=null;return`<button type="button" class="du-btn du-tile bookC${BOOK.news()?' ntf':''}" onclick="BOOK.open()" aria-label="Könyv"><canvas id="bookMini" aria-hidden="true"></canvas>${BOOK.news()?'<span class="ok nw">{i:dot}</span>':''}</button>`},
  open(){if(BOOK.on||typeof document==='undefined'||!document.body)return false;try{aInit()}catch(e){}const el=document.createElement('div');el.id='bookOv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Könyv');
   el.innerHTML='<canvas id="bookCv" tabindex="0" role="slider" aria-label="Réteg" aria-valuemin="1"></canvas><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact bookF" aria-label="Bevezető animáció újra">{i:film}</button><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact bookX" aria-label="Bezárás">{i:close}</button>';
   try{BOOK.last=document.activeElement}catch(e){}document.body.appendChild(el);BOOK.el=el;BOOK.on=true;const cv=el.querySelector('canvas');
@@ -46,7 +46,7 @@ const BOOK={on:false,el:null,V:null,M:null,t:0,ac:0,ss:0,cn:-1,last:null,END,
  // csukva kerül elénk, és kinyílik; „kevesebb mozgás” beállításnál rögtön nyitva van
  unfold(){const V=BOOK.V;if(W.NAT&&NAT.reduced&&NAT.reduced()){snd('pag',0,.5,.9);return}try{V.O=O.make(V,still(V,V.A?V.fr:V.to,true));V.op=0;V.fd=0;O.draw(V,V.O,0,live,BOOK.t,112)}catch(e){V.O=null;V.fd=1;err(e)}},
  close(){if(!BOOK.on)return;BOOK.on=false;const el=BOOK.el;BOOK.el=BOOK.V=null;if(el){el.classList.add('out');setTimeout(()=>{try{el.remove()}catch(e){}if(!BOOK.on&&!BOOK.M&&!(W.INTRO&&(INTRO.on||INTRO.pr)))W.FSTG.free()},260)}snd('pag',0,.35,.6);
-  BOOK.M=null;try{const b=document.querySelector('.bookC'),o=b&&b.querySelector('.ok');if(o)o.remove();const l=BOOK.last;if(l&&l.focus&&document.contains(l))l.focus({preventScroll:true})}catch(e){}BOOK.last=null},
+  BOOK.M=null;try{const b=document.querySelector('.bookC'),o=b&&b.querySelector('.ok');if(o)o.remove();if(b)b.classList.remove('ntf');const l=BOOK.last;if(l&&l.focus&&document.contains(l))l.focus({preventScroll:true})}catch(e){}BOOK.last=null},
  // méret (nyitáskor, elforgatáskor): a gombok alatti/melletti helyre
  size(fr){const cv=BOOK.el.querySelector('canvas'),x=BOOK.el.querySelector('.bookX'),f=BOOK.el.querySelector('.bookF'),w=cv.clientWidth,o=BOOK.V,V=mkv(cv,x.offsetTop+x.offsetHeight+14,Math.max(w-x.offsetLeft,f.offsetLeft+f.offsetWidth)+12);if(!V)return false;const to=BOOK.max();V.dep=BOOK.dep();go(V,Math.min(fr,to),to);V.sel=o?o.sel:P.count(V.u<1?V.fr:to)-1;if(V.sel>=P.N)V.sel=P.N-1;BOOK.V=V;BOOK.aria();return true},
  aria(){const V=BOOK.V,cv=V&&V.cv;if(!cv)return;cv.setAttribute('aria-valuemax',String(Math.min(P.N,P.count(V.to))));cv.setAttribute('aria-valuenow',String(V.sel+1));cv.setAttribute('aria-valuetext',name(V.sel))},

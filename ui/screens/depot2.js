@@ -37,12 +37,12 @@ const U={
  tick(){if(!U.live())return;const a=F.act(),b=base(),t=a.k==='x'?a.why:GO[a.k][0],g=Q('d2go');
   if(last!==t){const p=last;last=t;const e=Q('d2gt');if(e){e.textContent=t;// váltáskor a felirat beúszik
     if(p&&e.animate&&!(W.NAT&&NAT.reduced&&NAT.reduced()))e.animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})}g._l=t.length>18}
-  txt('d2gs',U.sub(a));if(g.disabled!==!!a.dis)g.disabled=!!a.dis;cls(g,'d2go'+((F.hold&&!F.L.lk||F.run)&&!a.dis?' dn':'')+(g._l?' lg':'')+(a.k==='away'||a.k==='loading'||a.k==='back'?' run':''));bar('d2gp',a.pr);
+  txt('d2gs',U.sub(a));if(g.disabled!==!!a.dis)g.disabled=!!a.dis;cls(g,'d2go'+((F.hold&&!F.L.lk||F.run)&&!a.dis?' dn':'')+(g._l?' lg':'')+(!a.dis&&!F.hold&&!F.run?' ntf':'')+(a.k==='away'||a.k==='loading'||a.k==='back'?' run':''));bar('d2gp',a.pr);
   const cg=DEP.used(),st=Math.max(0,DEP.stock()-F.loaded()),ld=F.loaded(),sc=DEP.val('s');
   txt('d2t0',NB(fk(cg)));bar('d2b0',cg/Math.max(1,cap()));txt('d2t1',NB(fk(st)));bar('d2b1',st/Math.max(1,sc));txt('d2t2',NB(fk(ld)));bar('d2b2',ld/Math.max(1,DEP.val('v')));
   const nb=Q('d2nb');if(nb&&nb._b!==b){nb._b=b;nb.style.display=b?'none':''}
   const n=U.can();if(n!==n0){n0=n;cls(Q('d2up'),'d2up'+(n?' can':''));txt('d2un',n?String(n):'')}
-  if(open)for(const q of UP){const k=q[0],e=Q('up_'+k);if(!e)continue;const l=U.lv(k),c=b&&DX.can(k),mx=!DEP.gain(k);cls(e,'d2u'+(c?' can':'')+(mx?' max':''));txt('d2p'+k,mx?'MAX':price(k));if(e._l!==l){e._l=l;txt('d2l'+k,l);const m=e.querySelector&&e.querySelector('img');if(m)m.src=pic(k)}}},
+  if(open)for(const q of UP){const k=q[0],e=Q('up_'+k);if(!e)continue;const l=U.lv(k),c=b&&DX.can(k),mx=!DEP.gain(k);cls(e,'d2u'+(c?' can':'')+(mx?' max':''));cls(Q('d2p'+k),'d2buy'+(c?' ntf':''));txt('d2p'+k,mx?'MAX':price(k));if(e._l!==l){e._l=l;txt('d2l'+k,l);const m=e.querySelector&&e.querySelector('img');if(m)m.src=pic(k)}}},
  auto(){F.auto();const e=Q('d2au');if(e)e.setAttribute('aria-checked',S.set.da?'true':'false');U.tick()},
  // lenyomás a fő gombon; kattintás-esemény csak billentyű nélküli segédeszközről számít (e.detail = 0)
  press(k){down=Date.now();if(open)U.sheet(false);const a=F.act(),r=F.press(k==='go'?a.k:k);U.tick();return r},

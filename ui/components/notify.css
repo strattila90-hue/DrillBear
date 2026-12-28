@@ -1,0 +1,5 @@
+/* v8.10: egységes jelzés – amire most van pénz, vagy ahol most lépni lehet, az a gomb lüktet (tulajdonosi döntés).
+   Az elem az `ntf` osztályt kapja; a lüktetés ütemét a notify.js közösre állítja. „Kevesebb mozgás” mellett álló keret (NAT.PULSE). */
+.ntf{outline:3px solid var(--ntf,#7ff08c)!important;outline-offset:-3px!important;animation:ntf 1.6s ease-in-out infinite!important}
+.ntf:disabled,.ntf[hidden]{outline:0!important;animation:none!important}
+@keyframes ntf{0%,100%{outline-color:rgba(127,240,140,.12)}50%{outline-color:#9dffa8}}

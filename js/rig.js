@@ -37,7 +37,7 @@ const RIG={hit:null,isOpen:false,vis:false,
   if(r.oil){g.oil=1;was=false;snd(110,.6);say('FIND');RIG.save()}else if(r.out&&(run||was)){was=false;say('OUT')}else was=run&&!r.out},
  save(){try{save()}catch(e){}},
  // ---- kártya
- html(){const g=RIG.st(),p=RIG.phase(g),nm=v=>nf(v,0),bt=(cls,a,on,t,s)=>`<button type="button" class="du-btn du-btn--${cls}" data-a="${a}"${on?'':' disabled'}><span>${t}</span><b>${s}</b></button>`;
+ html(){const g=RIG.st(),p=RIG.phase(g),nm=v=>nf(v,0),bt=(cls,a,on,t,s)=>`<button type="button" class="du-btn du-btn--${cls}${on?' ntf':''}" data-a="${a}"${on?'':' disabled'}><span>${t}</span><b>${s}</b></button>`;
   const row=(a,b)=>`<div class="sgR"><span>${a}</span><b>${b}</b></div>`,st={drill:L('Fúr, olajat keres','Drilling, looking for oil'),stop:L('Áll: nincs fúrószár','Stopped: no drill pipe'),oil:L('Olajat talált!','It struck oil!'),pay:L('Olajat ad','Producing oil')}[p];
   let h=`<div class="shH"><b translate="no">SG-3</b><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact shX" data-a="x" aria-label="${L('Bezár','Close')}">{i:close}</button></div><p class="sgS s-${p}">${st}</p>`;
   h+=p==='pay'?`<div class="sgN"><b>${ft(D.HOUR_FT)}</b><small>${L('óránként','every hour')}</small></div>`+row(L('Eddig hozott','Earned so far'),ft(g.sum))+row(L('Mélység','Depth'),nm(g.d)+' m')+`<p class="sgT">${L('Kikapcsolt játéknál is fizet, legfeljebb 24 óráig.','It also pays while the game is closed, for up to 24 hours.')}</p>`

@@ -29,7 +29,7 @@ const SRF={INFO,H:[],card:null,seen:0,
   const I=INFO[id],l=SRF.lv(id),cs=SRF.cost(id),on=SRF.on(id),stars='{i:starF}'.repeat(l)+'{i:star}'.repeat(3-l);
   const fz=!!(window.FREEZE&&FREEZE.SURF),nx=fz?'<div class="mu">'+FREEZE.TXT.LOCK+'</div>':l<3?`<div class="mu">Következő szint: ${I.eff(l+1)}</div>`:'<div class="mu ok">Maximális szint</div>';
   c.innerHTML=`<div class="srh"><b>${I.e} ${I.n}</b><span class="srs">${stars}</span><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="SRF.close()">{i:close}</button></div><div class="mu">${I.ds}</div>${l>1?`<div class="srv">Most: <b>${I.eff(l)}</b></div>`:''}${nx}
-   <div class="row" style="margin-top:8px">${!fz&&(l<3||id==='lab'&&cs)?`<button class="du-btn du-btn--secondary b g" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
+   <div class="row" style="margin-top:8px">${!fz&&(l<3||id==='lab'&&cs)?`<button class="du-btn du-btn--secondary b g${cs<=S.cash&&cs?' ntf':''}" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
   const sh=id==='lab'&&!!W.SHOP;if(sh)c.innerHTML=SHOP.html(stars);if(c.classList)c.classList.toggle('shop',sh);c.style.display='block';SRF.card=id;clearTimeout(SRF._ct);SRF._ct=setTimeout(SRF.close,sh?SHOPDATA.OPEN_MS:14000)},
  close(){if(typeof document==='undefined'||!document.getElementById)return;const c=document.getElementById('srfCard');if(c)c.style.display='none';SRF.card=null},
  hit(id,x,y,w,h,k){SRF.H.push({id,x,y,w,h,k})},

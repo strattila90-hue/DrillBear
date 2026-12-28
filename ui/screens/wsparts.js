@@ -18,7 +18,7 @@ const WSP={up:null,
   const d=v=>`animation-delay:${(v-a/1e3).toFixed(2)}s`;
   return WSP.img(k,u.lv,'wpold').replace('style="',`style="${d(0)};`)+`<i class="wpfl" style="${d(0)}"></i>`+D.SPARK.map(q=>`<i class="wpsk" style="left:${q[0]}%;top:${q[1]}%;--x:${q[2]}px;--y:${q[3]}px;${d(q[4])}"></i>`).join('')},
  tile(q,n){const ok=q.can,mx=q.i>=q.mx,pc=q.price>0?cl(S.cash/q.price*100,0,100):0,sl=W.WSCARDS&&WSCARDS.ST[q.k]?WSCARDS.ST[q.k][L(0,1)]:'',w=WSP.bad(q.k,q.cp);
-  return`<button class="du-tile wpc${q.sel?' sel':''}${ok?' ok':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${n}. ${q.n} – ${q.i+1}/${q.mx+1}${q.val?' – '+q.val:''}">`+
+  return`<button class="du-tile wpc${q.sel?' sel':''}${ok?' ntf ok':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${n}. ${q.n} – ${q.i+1}/${q.mx+1}${q.val?' – '+q.val:''}">`+
    `<b class="wpt"><i>${n}.</i> <span class="wplg">${q.n}</span><span class="wpsh">${q.s}</span></b>${WSP.img(q.k,q.i)}`+
    (q.cp!=null?`<small class="wpst${w?' bad':''}">${q.cp}%<i> ${sl}</i></small>`:'')+
    `<span class="wppr">${mx?`${ic('check')}MAX`:q.price==null?'–':(ok?ic('up'):'')+(q.price?WSP.price(q.price,1):L('Felszerel','Fit'))}${ok||mx||!q.price?'':`<u><u style="width:${pc.toFixed(0)}%"></u></u>`}</span>`+

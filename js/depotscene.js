@@ -21,7 +21,7 @@ document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc'&&c.id
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 DX.can=k=>DEP.gain(k)&&S.cash>=price(k)&&!(W.FREEZE&&FREEZE.DEPOT);
 // egy mérőgomb: maga a gomb telik alulról (pct 0..1), középen a rajz, rajta a felirat; zöld, ha fejleszthető. Az ár és a részletek a koppintásra nyíló ablakban.
-DX.btn=(k,act,fid,pct,ic,name,sid,sub)=>`<button class="du-tile upT${k&&DX.can(k)?' ok':''}"${k?` id="up_${k}"`:''} onclick="${act}"><s class="fl"${fid?` id="${fid}"`:''} style="height:${(Math.max(0,Math.min(1,pct||0))*100).toFixed(1)}%"></s><span class="ic">${ic}</span><b>${name}</b><span class="vv"${sid?` id="${sid}"`:''}>${sub}</span></button>`;
+DX.btn=(k,act,fid,pct,ic,name,sid,sub)=>`<button class="du-tile upT${k&&DX.can(k)?' ntf ok':''}"${k?` id="up_${k}"`:''} onclick="${act}"><s class="fl"${fid?` id="${fid}"`:''} style="height:${(Math.max(0,Math.min(1,pct||0))*100).toFixed(1)}%"></s><span class="ic">${ic}</span><b>${name}</b><span class="vv"${sid?` id="${sid}"`:''}>${sub}</span></button>`;
 DX.lvT=k=>{const l=DEP.lvl(k);return l>=MAXLV?'MAX':'Lv '+(l+1)};
 function tile(k){const m=k==='m'&&W.DUI;return DX.btn(k,`DX.open('${k}')`,'',(DEP.lvl(k)+1)/(MAXLV+1),pic(k),NAMES[k].replace(/ószalag$/,L('ó\u00ADszalag','ószalag')),m?'dtTt':'',m?DUI.train():DX.lvT(k))}
 // a Depó kapacitása a jelenet fölötti gomb (js/depotui.js); itt a szalag, a vagonok és a mozdony
@@ -32,7 +32,7 @@ function modal(k){
  return`<div class="upBox"><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact upX" onclick="DX.close()">{i:close}</button><div class="upH">${pic(k)} <b>${NAMES[k]}</b> <u>Lv ${l+1}</u></div><div class="mu">${B.d}</div>
  <div class="upV"><div><small>Most</small><b>${vt(k,DEP.vAt(k,l))}</b></div>${W.FREEZE&&FREEZE.DEPOT?'':`<div class="arr">{i:arr}</div><div class="nx"><small>Lv ${l+2}</small><b>${can?vt(k,DEP.vAt(k,l+1)):'–'}</b></div>`}</div>
  ${W.FREEZE&&FREEZE.DEPOT?'':`<div class="mu">Ár: <b>${can?money(p):'–'}</b> · pénzed: ${money(S.cash)}</div>`}
- ${W.FREEZE&&FREEZE.DEPOT?'<div class="mu"><b>'+FREEZE.TXT.LOCK+'</b></div>':`<div class="row"><button class="du-btn du-btn--primary b" ${ok&&atBase?'':'disabled'} onclick="DEP.upgrade('${k}')">{i:arrU} +1 szint</button><button class="du-btn du-btn--secondary b g" ${ok&&atBase?'':'disabled'} onclick="DEP.upgradeMax('${k}',100)">{i:arrU}{i:arrU} Amennyire telik</button></div>`}
+ ${W.FREEZE&&FREEZE.DEPOT?'<div class="mu"><b>'+FREEZE.TXT.LOCK+'</b></div>':`<div class="row"><button class="du-btn du-btn--primary b${ok&&atBase?' ntf':''}" ${ok&&atBase?'':'disabled'} onclick="DEP.upgrade('${k}')">{i:arrU} +1 szint</button><button class="du-btn du-btn--secondary b g" ${ok&&atBase?'':'disabled'} onclick="DEP.upgradeMax('${k}',100)">{i:arrU}{i:arrU} Amennyire telik</button></div>`}
  ${W.FREEZE&&FREEZE.DEPOT?'':!atBase?'<div class="mu bad">Fejleszteni csak a bázison lehet ({i:home}).</div>':!can?'<div class="mu"><b>MAX</b> – elérted a legmagasabb szintet (Lv 20).</div>':ok?'':'<div class="mu bad">Nincs elég pénzed a következő szinthez.</div>'}
  ${pre&&!(W.FREEZE&&FREEZE.DEPOT)?`<div class="upP"><small>Következő szintek</small>${pre}</div>`:''}${k==='s'&&(st=DEP.stockHtml())?`<div class="upP">${st}</div>`:''}</div>`}
 const byId=id=>{try{return document.getElementById?document.getElementById(id):document.querySelector('#'+id)}catch(e){return null}};
