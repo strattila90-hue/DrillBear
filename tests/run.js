@@ -877,6 +877,7 @@ require('./depot2')({group,t,eq,near,ok,boot});
 require('./v804')({group,t,eq,near,ok,boot});
 require('./medve3d')({group,t,eq,near,ok,boot});
 require('./v805')({group,t,eq,near,ok,boot});
+require('./v806')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

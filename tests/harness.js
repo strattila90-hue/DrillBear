@@ -6,7 +6,7 @@ const ROOT=path.join(__dirname,'..');
 const P=()=>new Proxy(function(){},{get:(o,k)=>k=='sampleRate'?44100:k=='state'?'running':k=='length'?100:k=='currentTime'?0:k=='width'?50:k==Symbol.toPrimitive?()=>0:P(),apply:()=>P(),set:()=>true});
 const NAMES=['S','go','draw','drawF','hero','showMM','hideMM','step','sim','tick','calc','DBG','pd','pu','stp','tl','pr','hold','sanitizeSave','init','EV','save','D','H','T','C','HD','HR','LY','FD','R','fd','fk','ft','layer','cargoKg','cap','tank','base','emerg','view','sheetHTML','sell','fill','buy','repair','expSave','impSave','toast','msg','HEAT','sheetT','U','F','mass','acc','strand','tab','vs','names','price','Math'].filter(n=>n!=='Math');
 function boot(o={}){
- const store=Object.assign({du_lang:'hu'},o.dp2?{}:{du_dp2:'0'}/* v8.06: a régi Depó tesztjei a régi nézettel futnak; az új: boot({dp2:1}), tests/depot2.js */,o.store||{}),st={quota:false,sets:0},toasts=[];let menu=!!o.menu;
+ const store=Object.assign({du_lang:'hu'},o.dp2?{}:{du_dp2:'0'}/* v8.07: a régi Depó tesztjei a régi nézettel futnak; az új: boot({dp2:1}), tests/depot2.js */,o.store||{}),st={quota:false,sets:0},toasts=[];let menu=!!o.menu;
  const ls={getItem:k=>(k in store?store[k]:null),setItem:(k,v)=>{if(st.quota)throw new Error('QuotaExceededError');store[k]=String(v);st.sets++},removeItem:k=>{delete store[k]}};
  const ctx2d=P(),mkc=(w,h)=>({clientWidth:w,clientHeight:h,width:0,height:0,getContext:()=>ctx2d}),cv=mkc(360,420),mc=mkc(360,740),dpc=mkc(360,170);
  const stub=()=>({innerHTML:'',textContent:'',style:{setProperty(){}},className:'',classList:{add(){},remove(){},toggle(){}},remove(){},appendChild(){},click(){}});
