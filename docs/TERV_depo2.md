@@ -1,6 +1,6 @@
 # TERV – Depó 2.0 (oldalnézet, hidraulikus ürítés)
 
-Állapot: **1. lépés (specifikáció), 4. változat, jóváhagyva; a 2. lépés (fizika és adatok) kész, a bekötés jóváhagyásra vár.** Játékkód nem változott. Kiindulás: v8.02.
+Állapot: **1. lépés (specifikáció), 4. változat, jóváhagyva; a 2. lépés (fizika és adatok) és a 3. lépés (bekötés, v8.06) kész; a 4. lépés (audit) jóváhagyásra vár.** Eltérés a tervtől: az olvadt acél modulja `STEELC` (a `MELT` név foglalt), és a kijelző minden eszközön azonos kivágású (tulajdonosi kérés). A képek sorrendje: `tools/depot2/*.py`, végül `webp.py`. Kiindulás: v8.02.
 
 ![Látványterv](terv_depo2.jpg)
 

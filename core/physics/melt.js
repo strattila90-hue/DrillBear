@@ -1,9 +1,9 @@
-/* core/physics/melt.js – Depó 2.0: az olvadt acél (MELT). A felszín csillapított egydimenziós hullámegyenlet, az öntősugár szabadesés
+/* core/physics/melt.js – Depó 2.0: az olvadt acél (STEELC). A felszín csillapított egydimenziós hullámegyenlet, az öntősugár szabadesés
    a kontinuitással (vékonyodik, ahogy gyorsul), az üst dőlése a betöltött mennyiségből adódik. Tiszta számítás, SI; nem foglal: a tömböket a hívó adja. */
 (function(W){
 'use strict';
 const D=W.DEPOT2.MELT,P=W.PHYSDATA,G=P&&P.G>0?P.G:9.81,fin=Number.isFinite,cl=(v,a,b)=>v>a?(v<b?v:b):a,HF=Math.PI/2;
-const MELT={
+const STEELC={
  // a felszín egy képkockája. h kitérés, v sebesség (Float32Array); ax az üst gyorsulása (m/s²); hit a becsapódás helye 0..1 (<0: nincs); q erőssége.
  // A térfogat megmarad: az átlagos kitérés mindig nulla.
  wave(h,v,dt,ax,hit,q){if(!(dt>0)||!fin(dt))return;dt=Math.min(dt,D.DT_MAX);ax=fin(ax)?cl(ax,-40,40):0;q=fin(q)?cl(q,0,60):0;
@@ -20,7 +20,7 @@ const MELT={
  tilt(f){f=fin(f)?cl(f,0,1):0;if(f<=0)return HF;return f>=.5?Math.atan((1-f)*D.H/D.A):Math.atan(D.H/(4*D.A*f))},
  // hűlés (Newton): hőmérséklet t idővel az öntés után; izzás 0..1
  temp(t){t=t>0?t:0;return D.T_AMB+(D.T_POUR-D.T_AMB)*Math.exp(-t/D.TAU)},
- glow(t){return cl((MELT.temp(t)-500)/(D.T_POUR-500),0,1)}   // 500 °C alatt nem világít
+ glow(t){return cl((STEELC.temp(t)-500)/(D.T_POUR-500),0,1)}   // 500 °C alatt nem világít
 };
-W.MELT=Object.freeze(MELT);
+W.STEELC=Object.freeze(STEELC);
 })(typeof window!=='undefined'?window:globalThis);

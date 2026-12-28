@@ -1,9 +1,39 @@
 /* data/depot2.js – Depó 2.0: méretek, idők, hidraulika, udvar, vonat, öntöde. SI: m, kg, s, N, Pa, W, rad, °C.
-   Használja: core/game/depotlift.js (DLFC), core/game/depotyard.js (DYRD), core/physics/melt.js (MELT). Terv: docs/TERV_depo2.md */
+   Használja: core/game/depotlift.js (DLFC), core/game/depotyard.js (DYRD), core/physics/melt.js (STEELC). Terv: docs/TERV_depo2.md */
 (function(W){
 'use strict';
 const F=Object.freeze;
+const N=['wa','wau','wb','wbu','ws','wd','crod','load','siloR','silo','hop','belt','post','liftb','spout','ing','roll','stuff','fork','forks','ft','walk','walkb','town','wall','ground','track','wheel','rod','barrel','cradle','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','worker'];
+for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
+ ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0
+ // ---- képek (tools/depot2/webp.py) ----
+ IMG:F({DIR:'assets/depot2/',N:F(N),GFX:F({clouds:'assets/gfx/sky_clouds.png',ridge:'assets/gfx/sky_ridge.png',tree:'assets/gfx/tree_pine.png'}),FREE_MS:60000}),// ennyi idővel a fül elhagyása után a sütött rétegek felszabadulnak
+ // ---- a jelenet helyei (m): a rakodó járófelülete y = 0, lefelé nő ----
+ SCENE:F({
+  SILO_X:16.4,HOP_X:6.8,HOP_Y:-3.4,     // a siló tengelye; a garat tengelye és pereme
+  CRADLE_X:2.2,                         // az emelőbölcső közepe
+  BELT_A:F([6.8,-.8]),BELT_B:F([16.2,-6.5]),BELT_V:2.6, // a szalag két vége, sebessége (m/s)
+  GRAIN:F([-3.05,4.55,1.72]),           // a siló ablaka: teteje, alja, szélessége
+  BIN_IN:-4.1,BIN_Y:-3.42,DECK_Y:-3.35, // a tartály hátulja a gépben, alja a gépben és a bölcsőn
+  CHUNKS:160,ARR:F([-20,3.4]),          // zúduló kövek száma; a gép ennyi méterről ennyi mp alatt tolat be
+  OPS:F([3.1,.42,1.9,.55]),OPS_T:3.2,OPS_X:-5.4,// a két kezelő helye (x, y) és a séta ideje
+  MOLD:F([2.9,4.35,5.8,7.25]),LADLE_Y:5,TAP_X:-.25,CYC:24,T_TAP:8,T_CARRY:2.5,T_CAST:10.5 // öntöde: formák, az üst pereme, a csapolás helye; a ciklus szakaszai (s)
+ }),
+ // ---- kamera: látható szélesség (m), bal szél, alsó szél; széles kijelzőn az egész telep ----
+ // a kijelző minden eszközön ugyanaz a W x H méteres kép (arány: ui/screens/depot2.css .d2D), csak a nagyítása más; X: bal széle, BOT: alja; REF: ekkora szélességnél 1-szeres a műszer (képpont)
+ CAM:F({W:35.4,H:30.8,X:-15.5,BOT:16.2,REF:470,RIGHT:29,EASE:1.6,DPR:2.5}),
+ // ---- a gép oldalképe: a játék modelljéből sül (render/depot2/rig.js), a gép saját rendszerében (a előre, b lefelé, m) ----
+ RIG:F({
+  K:60,BOX:F([-14.7,-5.6,1.05,2.17]),   // a sütés léptéke (képpont/m) és kivágása: a0, b0, a1, b1 (alul a lánctalp alja)
+  REAR:-13.56,SPLIT:.38,                // a gép fara (a jelenetben x = 0); e fölött a rugózó test, alatta a futómű
+  BAY:F([-9.38,-2.95,2.84,1.75]),       // a tároló rekesze: elülső széle (a), teteje (b), szélesség, magasság
+  O2:F([-7.09,-2.31,.27,.4]),           // a tükrözés miatt újraírt felirat helye, mérete
+  SMOKE:F([-10.6,-9.2,-4.58,-9.73,-9.28,-4.39]), // a felvételről levett füst: a0, a1, alsó b (kétszer)
+  SHADE:F([.3,1]),                      // itt halványul el a festett talajárnyék és az izzó udvar alja (b)
+  PUFF:F([-10.9,-4.6,-9.9,-4.55,-9.5,-4.4]),EYE:F([-5.12,-1.58]), // kémények (a, b); a csukló lámpája
+  TINT:.5,RETRY_MS:1000
+ }),
  // ---- ürítés: a tartály kigördül, felemelkedik, kibillen, visszatér ----
  LIFT:F({
   TARE:400,            // az üres tartály tömege, kg

@@ -1,0 +1,34 @@
+/* render/depot2/kit.js – a Depó 2.0 rajzeszközei (D2K): képek betöltése, előre sütött fény, füst, kövek, részecsketár, apró segédek.
+   A rajzoló vászon mindig a D2K.x; méterben rajzolunk (a jelenet állítja a nagyítást). Képkockánként nincs foglalás. */
+(function(W){
+'use strict';
+const D=W.DEPOT2;if(!D)return;
+const I={},TAU=Math.PI*2,PN=260,P=new Float32Array(PN*7),HS=new Float32Array(1024);for(let i=0;i<1024;i++)HS[i]=((Math.sin(i*127.1)*43758.5)%1+1)%1;
+let pi=0;const cl=(v,a,b)=>v>a?(v<b?v:b):a,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const spot=f=>{const c=mk(128,128),g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);for(const s of f)q.addColorStop(s[0],s[1]);g.fillStyle=q;g.fillRect(0,0,128,128);return c};
+const strip=(h,s)=>{const c=mk(4,h),g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,h);s.forEach((v,i)=>q.addColorStop(i/(s.length-1),v));g.fillStyle=q;g.fillRect(0,0,4,h);return c};
+const K={I,x:null,T:0/* a jelenet órája, s */,ready:false,left:-1,err:'',CH:[],calm:false,TAU,cl,sm,mk,strip,P,
+ hs(i){return HS[(i|0)&1023]},
+ // a képek betöltése a Depó első megnyitásakor; hiányzó kép nem akasztja meg a jelenetet
+ load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;if(--K.left===0)try{K.prep();K.ready=true}catch(e){K.err=e.message||String(e)}};i.onload=()=>end(true);i.onerror=()=>end(false);i.src=u};
+  K.left=L.N.length+3;for(const n of L.N)go(n,L.DIR+n+'.webp');for(const n in L.GFX)go(n,L.GFX[n]);return false},
+ // egyszer: fényfoltok, kövek négy színben, a siló töltete, izzó öntecs, olvadt acél
+ prep(){K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);
+  K.STEEL=strip(128,['#fff2b4','#ffb238','#f0620f','#a82c08','#8a2206']);K.FIRE=strip(64,['#7a1c04','#ff7a18','#ffd36a']);K.DARK=strip(64,['#0d0a08','#1d140d']);
+  const C=['#c08f5c','#e0a058','#a08a78','#f0bc70'];K.CH.length=0;for(let i=0;i<8;i++){const c=mk(48,48),g=c.getContext('2d'),put=()=>{if(I.rock2){g.save();g.translate(24,24);g.rotate(i*.9);g.drawImage(I.rock2,-22,-17,44,34);g.restore()}};put();g.globalCompositeOperation='multiply';g.fillStyle=C[i%4];g.fillRect(0,0,48,48);g.globalCompositeOperation='destination-in';put();K.CH.push(c)}
+  {const c=mk(180,760),g=c.getContext('2d'),x=K.x;g.fillStyle='#2a1d12';g.fillRect(0,0,180,760);K.x=g;for(let i=0;i<900;i++)K.ck(i*5+(i%3),K.hs(i)*180,K.hs(i*7+300)*760,7+K.hs(i+7)*6);K.x=x;const q=g.createLinearGradient(0,0,180,0);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(.33,'rgba(0,0,0,0)');q.addColorStop(.66,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=q;g.fillRect(0,0,180,760);K.ORE=c}
+  if(I.ing){const h=mk(I.ing.width,I.ing.height),g=h.getContext('2d');g.drawImage(I.ing,0,0);g.globalCompositeOperation='source-atop';const q=g.createLinearGradient(0,0,0,h.height);q.addColorStop(0,'#ffb347');q.addColorStop(1,'#d8380a');g.globalAlpha=.8;g.fillStyle=q;g.fillRect(0,0,h.width,h.height);I.ingH=h}},
+ im(k,a,b,w,h){const i=I[k];if(i)K.x.drawImage(i,a,b,w,h)},
+ rect(a,b,w,h,c){K.x.fillStyle=c;K.x.fillRect(a,b,w,h)},
+ line(a,b,c,e,l,q){const x=K.x;x.strokeStyle=q;x.lineWidth=l;x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke()},
+ glow(a,b,r,k){const x=K.x;if(!(k>.01))return;x.globalCompositeOperation='lighter';x.globalAlpha=k<1?k:1;x.drawImage(K.GL,a-r,b-r,2*r,2*r);x.globalAlpha=1;x.globalCompositeOperation='source-over'},
+ shade(a,b,w,h,k){const x=K.x;x.globalAlpha=k;x.drawImage(K.SH,a,b,w,h);x.globalAlpha=1},
+ ck(i,a,b,r){const c=K.CH[((i%8)+8)%8];if(c)K.x.drawImage(c,a-r*1.5,b-r*1.5,r*3,r*3)},
+ // ---- részecskék: előre foglalt tár; k = 1 szikra (ballisztikus), 0 füst ----
+ emit(a,b,vx,vy,l,s,k){if(k&&K.calm)return;const o=pi*7;P[o]=a;P[o+1]=b;P[o+2]=vx;P[o+3]=vy;P[o+4]=P[o+5]=l;P[o+6]=k?s+10:s;pi=(pi+1)%PN},
+ parts(dt,k){const x=K.x;for(let i=0;i<PN;i++){const o=i*7;if(P[o+4]<=0)continue;const s=P[o+6]>=10;if((s?1:0)!==k)continue;P[o+4]-=dt;const u=cl(P[o+4]/P[o+5],0,1);if(s)P[o+3]+=9.81*dt;else{P[o+2]*=1-.5*dt;P[o+3]*=1-.35*dt}P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;
+  if(s){x.globalAlpha=u;K.line(P[o],P[o+1],P[o]-P[o+2]*.035,P[o+1]-P[o+3]*.035,.055,u>.6?'#fff3c0':'#ffa030')}else{const r=P[o+6]*(1.9-u*1.1);x.globalAlpha=u*.8;x.drawImage(K.SM,P[o]-r,P[o+1]-r,2*r,2*r)}}x.globalAlpha=1}
+};
+W.D2K=K;
+})(typeof window!=='undefined'?window:globalThis);
