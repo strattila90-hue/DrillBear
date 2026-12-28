@@ -1,6 +1,6 @@
 /* DrillBear – átfordulás a Föld középpontjában (FLIP). A súly eltűnik, a gép és a kövek lebegnek, a gép lassan átfordul, és orral felfelé indul tovább.
    Szöveg nélkül; koppintásra kihagyható. A játék állása már az indulás előtt átváltott (js/farside.js), a jelenet csak látvány: a kép az időtől függ.
-   A gép képe egyszer készül el (CUT.fx.mach), utána csak forog. Adat: data/coreflip.js. */
+   A gép képe egyszer készül el (SHFX.side), utána csak forog. Adat: data/coreflip.js. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('coreflip');
@@ -33,7 +33,7 @@ const FLIP={on:false,el:null,cv:null,x:null,t0:0,T:0,bg:null,mc:null,rk:null,snd
   // mélység: a szélek sötétbe, a közép fénybe vész
   g=x.createRadialGradient(c,c,0,c,c,c);g.addColorStop(0,'rgba(255,244,214,1)');g.addColorStop(.13,'rgba(255,226,160,.85)');g.addColorStop(.34,'rgba(255,160,70,.32)');g.addColorStop(.6,'rgba(60,16,4,.35)');g.addColorStop(1,'rgba(10,3,1,.94)');x.fillStyle=g;x.fillRect(0,0,n,n);
   // a gép: orra jobbra, a kép közepe a test közepe
-  const K=FLIP.K=Math.min(w/6.2,h/21),mw=16.4*K,mh=6.4*K,M=FLIP.mc=mk(mw,mh),y=M.getContext('2d');y.save();y.translate(15*K,mh*.5);if(W.CUT&&CUT.fx)CUT.fx.mach(y,K,1.2,{dr:false,sp:0,hyd:0});y.restore();
+  const K=FLIP.K=Math.min(w/6.2,h/21),mw=16.4*K,mh=6.4*K,M=FLIP.mc=mk(mw,mh),y=M.getContext('2d');/* v8.04: a játék mai gépe (SHFX.side, kerete −14…1 × ±2 m); ha a térbeli modell nem rajzolható, a régi rajz */const sd=W.SHFX&&SHFX.side?SHFX.side(K):null;y.save();y.translate(15*K,mh*.5);if(sd)y.drawImage(sd,-14*K,-2*K,15*K,4*K);else if(W.CUT&&CUT.fx)CUT.fx.mach(y,K,1.2,{dr:false,sp:0,hyd:0});y.restore();
   FLIP.lit=mk(mw,mh);
   // kövek: törött lapokkal határolt testek, képpontonként árnyalva; a fény (a mag) balról fentről jön, a túloldalon izzó perem
   FLIP.rk=[];for(let j=0;j<6;j++){const s=128,q=mk(s,s),z=q.getContext('2d'),I=z.createImageData(s,s),P=I.data,N=15,V=[];
