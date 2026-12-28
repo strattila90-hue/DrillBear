@@ -1,4 +1,4 @@
-/* Indítás, nyelv, csúszkák és ujjmozdulatok. */
+/* Indítás, nyelv, csúszkák és ujjmozdulatok. Önálló oldalként és a játék ablakában (ui/screens/walk.js) is ez fut. */
 import { TEXT } from './text.js';
 import { download, image, parse, unpack } from './glb.js';
 import * as T from '../vendor/three.medve.js';
@@ -8,13 +8,25 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* mentés nélkül is működik */ } } };
 
+/* ---- a játék ablakában a nyelv, a szótár és a különleges írásjegyek betűi a játéktól jönnek ---- */
+const G = document.documentElement.classList.contains('jatek') ? parent : null;
+if (G) {
+  const tr = v => typeof v === 'string' ? G.T(v) : typeof v === 'function' ? n => G.T(v(n)) : Array.isArray(v) ? v.map(tr) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, tr(x)]));
+  // a játék műszerein a fordulatszám minden nyelven rpm; a csukló szögét nyíl mutatja, mert a szó sok nyelven nem férne ki
+  TEXT.jatek = { ...tr(TEXT.hu), rpm: n => n + ' rpm', jointL: n => '← ' + n + '°', jointR: n => n + '° →', jointC: '0°' };
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../ui/theme/fonts-lang.css'; document.head.append(css);
+  addEventListener('keydown', e => { if (e.key === 'Escape') G.WLK.close(); });
+}
+
 /* ---- nyelv: a link végén #en vagy #hu, a korábbi választás, végül a böngésző nyelve ---- */
 const hash = location.hash.slice(1), saved = store.get('medve3d-lang');
-let lang = TEXT[hash] ? hash : TEXT[saved] ? saved : (navigator.language || 'hu').toLowerCase().startsWith('hu') ? 'hu' : 'en', S = null, model = null, part = '', miss = '';   // miss: '' | 'net' (megszakadt letöltés) | 'fail' (nem indul a 3D)
+let lang = G ? 'jatek' : TEXT[hash] ? hash : TEXT[saved] ? saved : (navigator.language || 'hu').toLowerCase().startsWith('hu') ? 'hu' : 'en', S = null, model = null, part = '', miss = '';   // miss: '' | 'net' (megszakadt letöltés) | 'fail' (nem indul a 3D)
+
+const code = () => G ? G.I18N.lang : lang;
 
 function words() {
   const t = TEXT[lang], d = document;
-  d.documentElement.lang = lang; d.title = t.name + (lang === 'hu' ? ' körbejárása' : ' walkaround');
+  d.documentElement.lang = code(); d.documentElement.classList.add('kesz'); d.title = t.name + (lang === 'hu' ? ' körbejárása' : ' walkaround');
   $('name').textContent = t.name; $('play').textContent = t.play; $('loadt').textContent = t[miss || 'load']; $('again').textContent = t.again;
   $('lang').textContent = t.other; $('lang').setAttribute('aria-label', t.otherName); $('lang').lang = lang === 'hu' ? 'en' : 'hu'; $('stage').setAttribute('aria-label', t.stage);
   for (const [id, k] of [['az', 'walk'], ['el', 'height'], ['near', 'near'], ['rpm', 'drill'], ['yaw', 'joint'], ['s', 'gear']]) d.querySelector(`label[for=${id}]`).textContent = t[k];
@@ -25,8 +37,9 @@ function words() {
     e.textContent = rest.length ? ' ' + rest.join(' ') : ''; b.replaceChildren(w, e);
   });
   part = '';
-  if (model) { model.materials.plate.map = model.images[lang === 'hu' ? 'plate_hu' : 'plate_en']; if (S) S.dirty = true; }
+  if (model) { model.materials.plate.map = model.images[code() === 'hu' ? 'plate_hu' : 'plate_en']; if (S) S.dirty = true; }
   if (S) show();
+  fit();
 }
 $('lang').onclick = () => { lang = lang === 'hu' ? 'en' : 'hu'; store.set('medve3d-lang', lang); words(); };
 
@@ -51,6 +64,30 @@ $('reset').onclick = () => { if (!S) return; Object.assign(S.want, START); if (S
 document.querySelectorAll('.marks button').forEach(b => { b.onclick = () => { if (!S) return; S.auto = false; S.vaz = 0; S.want.az = +b.dataset.az; show(); }; });
 $('desk').onsubmit = e => e.preventDefault();
 
+/* ---- szűk helyen a feliratok kisebb betűvel férnek el; amelyik még úgy sem, annak az értéke elmarad ---- */
+const SMALL = .84;
+function fit() {
+  const t = TEXT[lang], d = $('desk'), V = { el: [t.deg(88)], near: ['100%'], rpm: [t.stop, t.rpm(60)], yaw: [t.jointL(22), t.jointR(22), t.jointC], s: [t.surface, t.drilling] };
+  const box = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+  d.style.setProperty('--f', 1); d.style.setProperty('--m', 1);
+  let f = 1, m = 1;
+  for (const id in V) {
+    const o = $(id + '-o'), c = o.parentNode, was = o.textContent; c.classList.remove('only');
+    const w = Math.max(...V[id].map(v => { o.textContent = v; return box(o).width; })); o.textContent = was;
+    const k = (c.clientWidth - 8) / (box(c.firstElementChild).width + w);
+    if (k < SMALL) c.classList.add('only'); else f = Math.min(f, k);
+  }
+  // az irányok: az első balra, az utolsó jobbra zárt, a többi középre; a kiválasztott félkövér, ezért mind úgy mérve
+  const B = [...d.querySelectorAll('.marks button')], on = B.map(b => b.classList.contains('on')), mid = r => (r.left + r.right) / 2;
+  B.forEach(b => b.classList.add('on')); const M = B.map(box); B.forEach((b, i) => b.classList.toggle('on', on[i]));
+  for (let i = 1; i < 5; i++) {
+    const a = M[i - 1], b = M[i], first = i === 1, last = i === 4;
+    m = Math.min(m, ((last ? b.right : mid(b)) - (first ? a.left : mid(a)) - 6) / (a.width / (first ? 1 : 2) + b.width / (last ? 1 : 2)));
+  }
+  d.style.setProperty('--f', f); d.style.setProperty('--m', Math.max(m, SMALL));
+}
+addEventListener('resize', fit); if (document.fonts) document.fonts.addEventListener('loadingdone', fit);
+
 /* melyik alkatrész előtt áll a néző */
 function seen() {
   const n = S.now, a = (n.az % 360 + 360) % 360;
@@ -62,6 +99,7 @@ const fill = (e, p) => {   // a réz sáv a gombig ér; a csuklónál középrő
   if (e.id !== 'yaw') { e.style.setProperty('--p', p); return; }
   e.className = 'mid'; e.style.setProperty('--a', Math.min(p, .5)); e.style.setProperty('--w', Math.abs(p - .5));
 };
+for (const [id] of SL) { const e = $(id); fill(e, (e.value - e.min) / (e.max - e.min)); }   // betöltés közben is a helyén áll
 let was = '';
 function show() {
   const t = TEXT[lang], w = S.want, n = S.now;

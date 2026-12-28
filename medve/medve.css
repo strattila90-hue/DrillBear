@@ -48,20 +48,23 @@ nav{display:flex;align-items:center;gap:8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(180deg,#ECC078,#C98A3A 55%,#8A5319)}
 #load.off{opacity:0;pointer-events:none;transition:opacity .4s}
 #load.fail .bar,#load.fail #loadn,#again[hidden]{display:none}
+main:has(#load.fail) #desk{opacity:.4;pointer-events:none}
 
 /* kezelőpult */
 #desk{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:2px;padding:10px var(--r) max(8px,env(safe-area-inset-bottom,0px)) var(--l);border-top:2px solid var(--bronze);
   background:linear-gradient(180deg,rgba(255,226,180,.07),transparent 26px),repeating-linear-gradient(92deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),linear-gradient(180deg,#25272b,#17191D 60%,#101114);box-shadow:0 -1px 0 #08090A,0 -10px 26px rgba(0,0,0,.45)}
 #desk>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline}
-#desk label{font-weight:600;font-size:15px;line-height:1.25}
-#desk output{justify-self:end;font-size:14px;line-height:1.25;color:var(--sand);font-variant-numeric:tabular-nums;white-space:nowrap}
+#desk label{font-weight:600;font-size:calc(15px*var(--f,1));line-height:1.25}
+#desk output{justify-self:end;font-size:calc(14px*var(--f,1));line-height:1.25;color:var(--sand);font-variant-numeric:tabular-nums;white-space:nowrap}
 #desk input{grid-column:1/-1}
+#desk .only output{display:none}
 .walk{grid-column:1/-1}
 .walk label{font:700 18px/1.2 var(--title)!important;color:var(--copper-hi)}
 .walk output{font-size:15px!important;color:var(--parchment)!important}
 .marks{grid-column:1/-1;display:grid;grid-template-columns:.5fr 1fr 1fr 1fr .5fr;margin-top:-10px;padding:0 18px}
-.marks button{height:34px;padding:0;border:0;background:none;color:var(--sand);font-weight:400;font-size:14px;cursor:pointer;white-space:nowrap}
-.marks button:first-child{text-align:left;margin-left:-18px}.marks button:last-child{text-align:right;margin-right:-18px}
+.marks button{height:34px;padding:0;border:0;background:none;color:var(--sand);font-weight:400;font-size:calc(14px*var(--m,1));cursor:pointer;white-space:nowrap}
+.marks button:is(:first-child,:last-child){min-width:calc(100% + 18px)}
+.marks button:first-child{justify-self:start;text-align:left;margin-left:-18px}.marks button:last-child{justify-self:end;text-align:right;margin-right:-18px}
 .marks button.on{color:var(--copper-hi);font-weight:600}
 .gear{grid-column:1/2}
 #reset{align-self:end;height:44px;border:1px solid var(--bronze);border-radius:5px;background:linear-gradient(180deg,#2A2C30,#1b1d20);color:var(--parchment);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,236,200,.14)}
@@ -99,5 +102,13 @@ input.mid::-moz-range-track{background:linear-gradient(90deg,transparent calc(14
   .gear{grid-column:1/2}#reset{position:static}#part p{display:none}.marks span{display:none}h1{font-size:20px}
   input[type=range]{height:34px}
 }
+/* a játék ablakában (ui/screens/walk.js): a bezárógomb a játéké, a jobb felső sarokban; a kijelző kivágásait is az ablak hagyja ki */
+.jatek{--l:16px;--r:16px}
+.jatek nav{display:none}
+.jatek header{padding-top:10px;padding-right:76px}
+.jatek #desk{padding-bottom:10px}
+.jatek:not(.kesz) :is(header,#load,#desk,#part){visibility:hidden}
+@media(min-width:1100px) and (min-height:481px){.jatek header{padding-top:20px;padding-right:calc(max(4vw,24px) + 60px)}}
+@media(max-height:480px) and (min-width:560px){.jatek #desk{padding-top:58px}}
 @media(min-aspect-ratio:13/10){#stage{background-image:url(img/kezdo-fekvo.webp)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

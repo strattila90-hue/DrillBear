@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <!-- a /medve címet a tárhely átirányítás nélkül is kiszolgálja: záró perjel nélkül a relatív hivatkozások rossz helyre mutatnának -->
 <script>if(/\/medve$/.test(location.pathname))location.replace(location.pathname+'/'+location.hash)</script>
+<!-- a játék ablakában (ui/screens/walk.js): a játék nyelvén, saját nyelvváltó és játékgomb nélkül; a magyar feliratok a fordításig rejtve -->
+<script>try{if(parent!==self&&parent.WLK)document.documentElement.className='jatek'}catch(e){}</script>
 <title>M.E.D.V.E. 01 körbejárása</title>
 <meta name="claude:search" content="Interactive 3D viewer of the M.E.D.V.E. 01 (B.E.A.R. 01) steampunk drilling machine from the game DrillBear, standing in a brick hangar. Visitors walk around it with sliders: orbit, height, zoom, drill speed, joint angle and a transformation from surface to drilling mode. Dark iron and copper console, in Hungarian and English. Also known as a 3D turntable, model viewer or 360 view.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,7 +46,7 @@
   </section>
   <form id="desk">
     <div class="walk">
-      <label for="az">Körbejárás</label><output for="az" id="az-o">Elöl</output>
+      <label for="az">Körbejárás</label><output for="az" id="az-o">38°</output>
       <input id="az" type="range" min="0" max="360" step="1" value="38">
       <div class="marks"><button type="button" data-az="0"></button><button type="button" data-az="90"></button><button type="button" data-az="180"></button><button type="button" data-az="270"></button><button type="button" data-az="360"></button></div>
     </div>
@@ -58,7 +60,7 @@
 </main>
 <script>
 // ha maga a program sem töltődik le (megszakadt hálózat), az Újra gomb az egész oldalt tölti be újra
-function lost(){var hu=/^hu/i.test(navigator.language),$=function(i){return document.getElementById(i)};$('load').className='fail';$('loadt').textContent=hu?'A letöltés megszakadt.':'The download was interrupted.';$('again').textContent=hu?'Újra':'Try again';$('again').hidden=false;$('again').onclick=function(){location.reload()}}
+function lost(){var c=document.documentElement.classList,g=c.contains('jatek')&&parent,hu=/^hu/i.test(navigator.language),t=function(h,e){return g?g.T(h):hu?h:e},$=function(i){return document.getElementById(i)};c.add('kesz');$('load').className='fail';$('loadt').textContent=t('A letöltés megszakadt.','The download was interrupted.');$('again').textContent=t('Újra','Retry');$('again').hidden=false;$('again').onclick=function(){location.reload()}}
 </script>
 <script type="module" src="js/app.js" onerror="lost()"></script>
 </body>

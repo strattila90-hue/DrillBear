@@ -26,7 +26,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 == vendor/meshopt_decoder.js, vendor/meshopt_decoder_reference.js ==
-meshoptimizer (https://github.com/zeux/meshoptimizer), változtatás nélkül / unmodified
+meshoptimizer 1.3.0 (https://github.com/zeux/meshoptimizer), változtatás nélkül / unmodified
 
 MIT License
 

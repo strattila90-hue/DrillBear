@@ -1,12 +1,13 @@
-/* Feliratok magyarul és angolul. Az alkatrészek leírása a játék tervlapjáról való (data/sheets.js, lang/en.js). */
+/* Feliratok magyarul és angolul. Az alkatrészek leírása a játék tervlapjáról való (data/sheets.js, lang/en.js).
+   A játék ablakában a magyar szöveg a játék szótárán megy át: új vagy módosított szöveg a lang/ mind a 11 fájljába is kell. */
 export const TEXT = {
   hu: {
-    name: 'M.E.D.V.E. 01', sub: 'DrillBear™ fúrógép', play: 'Játszom', other: 'EN', otherName: 'English',
+    name: 'M.E.D.V.E. 01', play: 'Játszom', other: 'EN', otherName: 'English',
     walk: 'Körbejárás', height: 'Magasság', near: 'Közelség', drill: 'Fúrófej', joint: 'Csukló', gear: 'Futómű', reset: 'Alaphelyzet',
     front: 'Elöl', right: 'Jobb oldal', back: 'Hátul', left: 'Bal oldal',
     load: 'A gép begördül a hangárba', fail: 'A térbeli modell ezen a készüléken nem indult el. A kép a gépet elölről mutatja.',
     net: 'A letöltés megszakadt.', again: 'Újra',
-    stop: 'áll', rpm: n => n + '/perc', deg: n => (n > 0 ? '+' : '') + n + '°', surface: 'felszín', drilling: 'fúrás', moving: 'átalakul',
+    stop: 'áll', rpm: n => n + '/perc', deg: n => (n > 0 ? '+' : '') + n + '°', surface: 'felszín', drilling: 'fúrás',
     jointL: n => 'balra ' + n + '°', jointR: n => 'jobbra ' + n + '°', jointC: 'egyenes', stage: 'A gép térbeli képe. Húzással körbejárható.',
     parts: {
       bit: ['Fúrófej', 'Hornyolt kúp. Az első kb. 1 m/s-mal halad, a legjobb 65 m/s-mal.'],
@@ -22,12 +23,12 @@ export const TEXT = {
     },
   },
   en: {
-    name: 'B.E.A.R. 01', sub: 'DrillBear™ drilling machine', play: 'Play', other: 'HU', otherName: 'Magyar',
+    name: 'B.E.A.R. 01', play: 'Play', other: 'HU', otherName: 'Magyar',
     walk: 'Walk around', height: 'Height', near: 'Zoom', drill: 'Drill bit', joint: 'Joint', gear: 'Chassis', reset: 'Reset',
     front: 'Front', right: 'Right side', back: 'Rear', left: 'Left side',
     load: 'The machine is rolling into the hangar', fail: 'The 3D model did not start on this device. The picture shows the machine from the front.',
-    net: 'The download was interrupted.', again: 'Try again',
-    stop: 'stopped', rpm: n => n + ' rpm', deg: n => (n > 0 ? '+' : '') + n + '°', surface: 'surface', drilling: 'drilling', moving: 'changing',
+    net: 'The download was interrupted.', again: 'Retry',
+    stop: 'stopped', rpm: n => n + ' rpm', deg: n => (n > 0 ? '+' : '') + n + '°', surface: 'surface', drilling: 'drilling',
     jointL: n => 'left ' + n + '°', jointR: n => 'right ' + n + '°', jointC: 'straight', stage: 'The machine in 3D. Drag to walk around it.',
     parts: {
       bit: ['Drill bit', 'Fluted cone. The first moves at about 1 m/s, the best at 65 m/s.'],

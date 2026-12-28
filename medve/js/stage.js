@@ -136,7 +136,7 @@ export function stage(canvas, model, tex, calm) {
   const q = N.chim.children[0].scale.x, CHIM = [(box.min.x + box.max.x) / 2 * q, box.max.z * q, (box.min.y + box.max.y) / 2 * q];
 
   const ease = (k, dt, f, eps) => { const d = want[k] - now[k]; if (!d) return false; now[k] = Math.abs(d) < eps ? want[k] : now[k] + d * (1 - Math.exp(-dt * f)); return true; };
-  let last = 0, posed = false;
+  let last = 0, posed = false, off = false;
   function step(dt) {
     let ch = S.dirty;
     if (S.auto) { const d = dt * 10; want.az += d; S.lap += d; if (S.lap >= 360) S.auto = false; }
@@ -159,10 +159,12 @@ export function stage(canvas, model, tex, calm) {
   }
   function render(dt = 0) { look(); lights(dt); r.render(scene, cam); S.dirty = false; if (S.onFrame) S.onFrame(); }
   function frame(t) {
+    if (off) return;
     requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = clamp(raw, 0, .05); last = t;   // az első képkocka ideje a start elé is eshet
     if (step(dt)) { render(dt); if (!S.fixed) govern(raw); } else count = 0;
   }
-  Object.assign(S, { size, step, render, renderer: r, scene, cam, sun, cast, hall, moves, start() { size(); last = performance.now(); requestAnimationFrame(frame); } });
+  Object.assign(S, { size, step, render, renderer: r, scene, cam, sun, cast, hall, moves, start() { size(); last = performance.now(); requestAnimationFrame(frame); },
+    free() { off = true; r.dispose(); r.forceContextLoss(); } });   // a játék ablakának bezárásakor: a videokártya memóriája azonnal felszabadul
   new ResizeObserver(() => { size(); }).observe(canvas.parentElement);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); });
   canvas.addEventListener('webglcontextrestored', () => { scene.environment = reflections(r, tex); r.shadowMap.needsUpdate = true; S.dirty = true; });
