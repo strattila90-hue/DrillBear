@@ -26,11 +26,13 @@ const WRN={cur:null,acc:0,last:'',
   const z=WRN.crush();if(z)return z;
   const h=WRN.heat();if(h&&h.ttl<180){const s=Math.ceil(h.ttl);return{k:'heat',lv:s<30?3:2,t:L((h.hot?'{i:flame} TÚLHEVÜLÉS':'{i:press} TÚL NAGY NYOMÁS')+' – a páncél kb. '+s+' mp múlva felmond! Fordulj vissza: koppints ide ({i:home})',
    (h.hot?'{i:flame} OVERHEATING':'{i:press} PRESSURE TOO HIGH')+' – the armor fails in about '+s+' s! Turn back: tap here ({i:home})')}}
+  if(W.LEV){const e=LEV.warn();if(e)return e}/* v7.99: réteghelyzet (js/layerev.js) */
   const u=WRN.fuel();if(u)return{k:'fuel',lv:2,t:u.s===3?L('{i:fuel} Kifogyott az üzemanyag. A HAZA gomb így is felhoz.','{i:fuel} Out of fuel. The HOME button still brings you up.')
    :L('{i:fuel} Fogytán az üzemanyag: még '+DPT.live(u.m),'{i:fuel} Fuel is running low: '+DPT.live(u.m)+' left')};
   return null},
  // koppintás a sávra: a figyelmeztetéshez illő mentő lépés
  act(){const w=WRN.cur;if(!w)return false;try{if(w.k==='fall'){if(W.BK){BK.set(true);try{toast(L('{i:brake} Zuhanófék BE','{i:brake} Fall brake ON'))}catch(e){}}return true}
+  if(w.k==='lev'){LEV.tap();return true}
   if(w.k==='fuel'){FRNG.hush();return true}
   if(typeof S!=='undefined'&&S.st!=='H'&&typeof go==='function'){go('H');return true}}catch(e){}return false},
  ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.CIN&&CIN.on)return false;if(W.DMG&&DMG.B)return false;return true}catch(e){return false}},
@@ -39,7 +41,8 @@ const WRN={cur:null,acc:0,last:'',
   if(!b){b=document.createElement('button');b.id='wrnB';b.className='du-btn du-btn--danger';b.type='button';b.setAttribute('aria-live','assertive');b.addEventListener('click',e=>{e.stopPropagation();WRN.act();WRN.ui()});document.body.appendChild(b);
    const st=document.createElement('style');st.textContent='#wrnB{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 158px);z-index:8700;margin:0 auto;width:min(94vw,520px);padding:9px 12px;border-radius:12px;border:2px solid #ffb02e;background:rgba(70,14,6,.92);color:#fff3dc;font:bold 14px/1.3 var(--hd-font);text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.6)}#wrnB.l3{border-color:#ff3b2f;background:rgba(110,8,4,.95);animation:wrnP .8s infinite}@keyframes wrnP{50%{box-shadow:0 0 22px 4px rgba(255,59,47,.75)}}@media (prefers-reduced-motion:reduce){#wrnB.l3{animation:none}}';(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}
   /* ha a vízbetörés-sáv (#wBan) is látszik, alá kerül – ne takarják egymást */let top='';try{const wb=document.getElementById('wBan');if(wb&&wb.getBoundingClientRect){const r=wb.getBoundingClientRect();if(r.height>0&&wb.classList&&wb.classList.contains('on'))top=Math.round(r.bottom+6)+'px'}}catch(e){}if(b.style.top!==top)b.style.top=top;
-  const sig=w.lv+w.t;if(sig!==WRN.last){WRN.last=sig;b.textContent=w.t;b.className='du-btn du-btn--danger'+(w.lv>=3?' l3':'')}if(b.style.display!=='block')b.style.display='block'}
+  const pc=w.k==='lev'?Math.round(w.p*100)+'%':'';if(b._pc!==pc){b._pc=pc;if(b.style.setProperty)b.style.setProperty('--lev',pc||'0%')}
+  const sig=w.lv+w.t+(w.g?'g':'');if(sig!==WRN.last){WRN.last=sig;b.textContent=w.t;b.className='du-btn du-btn--danger'+(w.lv>=3?' l3':'')+(w.k==='lev'?' lev'+(w.g?' ok':''):'')}if(b.style.display!=='block')b.style.display='block'}
 };
 W.WRN=WRN;
 if(W.on)on('frame',dt=>{WRN.acc+=dt||0;if(WRN.acc<.25)return;WRN.acc=0;try{WRN.ui()}catch(e){if(W.DBG)DBG.err='warn: '+(e.message||e)}});

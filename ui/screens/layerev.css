@@ -1,0 +1,5 @@
+/* ui/screens/layerev.css – v7.99: a réteghelyzetek (js/layerev.js) sávja a figyelmeztető sávon: a töltés a veszély mértéke (--lev), a zöldes változat: jó úton */
+/* a rádióüzenet szalagja alatt áll, hogy mindkettő olvasható legyen */
+html #wrnB.lev{top:calc(var(--tpb,120px) + 24px);padding:5px 10px;font-size:13px;line-height:1.2;background:linear-gradient(90deg,rgba(214,92,22,.92) var(--lev,0%),rgba(52,20,8,.94) var(--lev,0%));color:#fff6e4;text-shadow:0 1px 2px #000,0 0 3px #000}
+html #wrnB.lev.l3{background:linear-gradient(90deg,rgba(214,34,18,.95) var(--lev,0%),rgba(84,10,6,.95) var(--lev,0%))}
+html #wrnB.lev.ok{border-color:#7fd08a;background:linear-gradient(90deg,rgba(52,122,62,.92) var(--lev,0%),rgba(16,40,22,.94) var(--lev,0%))}

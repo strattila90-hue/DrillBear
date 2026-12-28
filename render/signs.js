@@ -21,6 +21,7 @@ function groove(x,j,a,s0,s1,X0,K,sy,e){const n=Math.max(2,Math.ceil((s1-s0)/G.ST
  for(let p=e?1:0;p<2;p++)for(let i=0;i<=n;i++){const u=p?n-i:i,q=Math.floor(s0/G.STEP)+u,s=q*G.STEP,w=G.W*.5*C.taper(s-j*1.6,a[2]-3.2*(j&1),G)*(.72+.5*h(q*1.3+j*31+p*17)),X=X0+(o+C.sway(s,G)+(p?w:-w))*G.SIDE*K,yy=sy+s*K;(p===(e?1:0)&&!i)?x.moveTo(X,yy):x.lineTo(X,yy)}
  if(e)x.stroke();else{x.closePath();x.fill()}}
 const R={
+ sprite(){return cr||(cr=crystals())},
  claw(V,a){const K=V.K,sy=V.SY(a[1]),s0=Math.max(0,-20-sy)/K,s1=Math.min(a[2],(V.h+20-sy)/K);if(!(s1>s0))return;const X0=V.SX(a[0]);if(X0<-9*K||X0>V.w+9*K)return;const x=V.x;x.save();x.lineJoin='round';
   x.fillStyle='rgba(12,5,3,.86)';for(let j=0;j<G.N;j++)groove(x,j,a,s0,s1,X0,K,sy,false);x.strokeStyle='rgba(255,176,104,.62)';x.lineWidth=Math.max(1,.06*K);for(let j=0;j<G.N;j++)groove(x,j,a,s0,s1,X0,K,sy,true);x.restore()},
  crys(V,a){const K=V.K,sy=V.SY(a[1]),i0=Math.max(0,Math.floor((-40-sy)/K/Y.STEP)),i1=Math.min(Math.floor(a[2]/Y.STEP),Math.ceil((V.h+40-sy)/K/Y.STEP));if(!(i1>=i0))return;const X0=V.SX(a[0]);if(X0<-9*K||X0>V.w+9*K)return;if(!cr)cr=crystals();const x=V.x;x.save();

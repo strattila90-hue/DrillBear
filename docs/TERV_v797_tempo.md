@@ -1,6 +1,6 @@
 # Terv: rövidebb út, sűrűbb történet, Gro'Mor korai jelei, napi visszatérés
 
-Állapot: az 1. lépés kiadva (v7.97, mért út a középpontig 91 óra), a 2. lépés kész, kiadásra vár (v7.98); a 3. és 4. lépés még nincs elkezdve. Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
+Állapot: az 1. lépés kiadva (v7.97, mért út a középpontig 91 óra), a 2. lépés kiadva (v7.98), a 3. lépés kész, kiadásra vár (v7.99); a 4. lépés még nincs elkezdve. Alap: a tulajdonos 80 órás tempó- és mérföldkő-táblája (60–100 órás sáv).
 
 ## 1. Mi viszi el most az időt (mérés: `tools/playbot.js`, 7-es mag)
 | Kiindulás | Most, km/ó | Az utak vége | Fúrás aránya az időből |
@@ -70,6 +70,11 @@ A jel nem új átvezető, hanem 5–8 mp-es rádióüzenet a meglévő üzenetsz
 | Sodrás | külső mag, 2890–5150 km | a meglévő nyilakkal ellenkormányozni | hosszabb út, sérülés nincs |
 
 Egyik sem lehet végzetes, 50% épség alatt nem sebez (mint a találkozás). A kiváltó ok és a teendő a szalagon egy mondatban megjelenik. Képletek SI-ben, `core/physics/` alatt, `NaN` és 0 bemenetre védve.
+
+**Megvalósítva (v7.99).** Helyek: gőz 440–640 km (40 km-enként, 6), rezonancia 2120, 2160, 2240, 2280 km, sodrás 2950–4950 km (200 km-enként, 11). r = terhelés / optimális terhelés (automata: 1, álló gép: 0).
+- Gőz: `dp/dt = (P0·r·q − p)/τ`, `dq/dt = −p/(PK·T_B)`; kitörés `p ≥ PK`-nál. Tétlenül kb. 8,6 mp alatt tör ki, egy jól időzített megállással 14–16 mp alatt elmúlik.
+- Rezonancia: `H(r) = 1/√((1−r²)² + (2ζr)²)`, `da/dt = (A_s·H − a)/τ`; törés `a ≥ AK`-nál. Tétlenül kb. 7,7 mp, fél terheléssel átjut.
+- Sodrás: `dy/dt = c(t) + u`, `du/dt = −u/τ`; az út szorzója `1 + LOSS·(y/Y)²`. Tétlenül kb. 23%-kal hosszabb a 24 mp-es szakasz, kormányozva 1–5%-kal.
 
 ## 6. Három döntés a Műhelyben
 Bármikor, a bázison ingyen átállítható, így nem lehet elrontani a játékot.

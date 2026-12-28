@@ -3,10 +3,11 @@
 const {boot}=require('../tests/harness.js');
 const seed=+process.argv[2]||7,LIM=+process.argv[3]||60,VERB=process.argv[4]==='v';
 const g=boot({pace:1,seed,rusty:1}),sb=g.sb,T=g.T,S=()=>T.S;g.setMenu(false);
+sb.EPI.off=true;/* v7.99: az átvezetők nem futnak; a jelek és a réteghelyzetek igen, a program nem reagál rájuk – ez a legrosszabb eset */const EVN={},say0=sb.LEV.say;sb.LEV.say=n=>{const k=sb.LEV.k+n;EVN[k]=(EVN[k]||0)+1;say0(n)};
 const MS=[100,400,1000,2000,4000,10000,20000,35000,100000,200000,410000,660000,1e6,2e6,2.7e6,2.89e6,4e6,5.15e6,6.3709e6];
 let t=0,mi=0,why={},act={drill:0,fall:0,home:0,base:0,lift:0,wait:0},visits=0,lost=0,log=[],inc=0,wall=Date.now();
 const H=t=>(t/3600).toFixed(2)+' ó';const out=s=>{log.push(H(t)+' '+s);if(VERB)console.log(H(t),s)};
-function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(sb.DEP.job)sb.DEP.step(.1)}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
+function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(sb.DEP.job)sb.DEP.step(.1);sb.WRN.cur=null;sb.SGN.frame(.1);sb.LEV.frame(.1)}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
  while(mi<MS.length&&S().max>=MS[mi]){out('*** '+(MS[mi]/1000)+' km  látogatás '+visits+'  szintek '+JSON.stringify(S().u)+' lift '+sb.LIFT.n()+' pénz '+S().cash.toExponential(2));mi++}}
 const over=()=>Date.now()-wall>LIM*1000||S().won;
 const CAT={d:T.D,h:T.H,t:T.T,c:T.C,f:T.HD};
@@ -40,4 +41,4 @@ function dive(){need='';const s=S(),L=sb.LIFT;g.engineOn();let used=0;
 if(process.argv[5]){const s=S(),M=+process.argv[5],U=process.argv[6].split('').map(Number);['d','h','t','c','f'].forEach((k,i)=>s.u[k]=U[i]);s.hf=U[4];s.hw=0;for(const k in s.bd)s.bd[k]=sb.DEP.gain?Math.min(U[3],5):4;s.cash=1e9;s.fuel=T.tank()*.1;s.max=M;s.lf={n:Math.floor(M/2000)-1,s:0,k:0};s.tn=[[0,0,0,M]];s.x=0;while(MS[mi]<=M)mi++;t=(+process.argv[7])*3600}
 out('indul');try{while(!over()){atBase();fu0=S().fuel;dive()}}catch(e){out('KIVÉTEL '+e.stack.slice(0,500))}
 out('VÉGE won='+S().won+' max '+(S().max/1000).toFixed(2)+' km, látogatás '+visits+', elveszett '+lost+', szintek '+JSON.stringify(S().u)+JSON.stringify(S().bd)+' lift '+sb.LIFT.n()+' pénz '+S().cash.toExponential(2));
-console.log(log.filter(l=>VERB?0:1).join('\n'));console.log(JSON.stringify(why),JSON.stringify(Object.fromEntries(Object.entries(act).map(([k,v])=>[k,+(v/3600).toFixed(2)]))),T.DBG.err);
+console.log(log.filter(l=>VERB?0:1).join('\n'));console.log('réteghelyzetek (0 indul, 1 megúszta, 2 baj):',JSON.stringify(EVN));console.log(JSON.stringify(why),JSON.stringify(Object.fromEntries(Object.entries(act).map(([k,v])=>[k,+(v/3600).toFixed(2)]))),T.DBG.err);

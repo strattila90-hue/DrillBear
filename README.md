@@ -34,6 +34,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The depot on one screen (v7.31): workshop, two tracks, road, foundry with a tapping in progress, train and upgrade tiles" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
 
+## What's new in v7.99 – three layers that fight back
+
+- **Steam pressure (440–640 km):** water bound in the rock turns to steam around the hot machine. Stop or halve the load, or it blows out and throws you back.
+- **Vibrating crystals (around 2,200 km):** the bit's vibration makes the crystals ring. Go through slowly, or one comes down on you.
+- **Currents in the outer core (from 2,950 km):** the molten iron pushes the machine sideways. Steer against it with the left and right arrows, or the way gets longer.
+- None of them can destroy the machine, and there is no new button: the warning bar tells you what to do.
+
 ## What's new in v7.98 – something is down there
 
 - **Five early signs on the way down:** at 425, 1,200, 2,200, 3,500 and 4,400 km something happens around the machine, and Max and Lina talk about it on the radio. Drilling does not stop.
