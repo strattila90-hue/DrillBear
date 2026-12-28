@@ -32,6 +32,7 @@ const STEP=[
  ()=>!!(W.STEER&&STEER.mode)&&(STEER.set(0),true),
  ()=>shown('relCard')&&(REL.close(),true),
  ()=>shown('upM')&&(DX.close(),true),
+ ()=>!!(W.D2U&&D2U.open&&typeof tab!=='undefined'&&tab===3&&!id('mm'))&&(D2U.sheet(false),true),
  // főmenü: ablak › főmenü, beállítások › főmenü; a főmenü alatti lapokhoz innen nem nyúl
  ()=>{const m=id('mm');if(!m)return false;if(W.MM2&&MM2.cur){MM2.close();return true}if(!(W.MM2&&MM2.on())){showMM();return true}return false},
  ()=>!root()&&!!(W.SMAP&&SMAP.close()),

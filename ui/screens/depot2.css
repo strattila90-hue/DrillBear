@@ -1,77 +1,61 @@
-/* ui/screens/depot2.css – Depó 2.0 (ui/screens/depot2.js): szegecselt acéllapok, rézkeret, jelzőlámpák, rézlemez fő gomb. A jelenet kerete: depot.css .dpSc */
-.d2W{gap:6px}
-#v .d2p{--rv:radial-gradient(circle at 50% 50%,#d9a765 0 1.3px,#1b120a 1.6px 2.4px,transparent 2.8px);position:relative;min-width:0;margin:0;font:600 12px/1.15 var(--font-body);color:var(--text-1);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
- background:var(--rv) 0 0/14px 14px no-repeat,var(--rv) 100% 0/14px 14px no-repeat,var(--rv) 0 100%/14px 14px no-repeat,var(--rv) 100% 100%/14px 14px no-repeat,var(--tex-brushed),linear-gradient(#343a42,#1b1e23 60%,#14161a);
- border:1px solid #0a0806;border-radius:9px;box-shadow:inset 0 1px 0 #7b8692,inset 0 0 0 1px rgba(138,90,44,.55),0 3px 6px rgba(0,0,0,.6)}
-#v .d2p:focus-visible,#v .d2go:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-/* állapotsor */
-.d2F{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr) 13px minmax(0,1fr);gap:2px}
-.d2F em{align-self:center;justify-self:center;width:9px;height:12px;background:#6b4d28;clip-path:polygon(0 0,100% 50%,0 100%)}
-[dir=rtl] .d2F em{transform:scaleX(-1)}
-.d2F em.on{background:#ffb13d}
-#v .d2f{padding:6px 10px 7px;text-align:start}
-.d2f span{display:block;color:var(--text-2);font-size:12px;overflow-wrap:anywhere}
-.d2f b{display:block;margin-top:2px;font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.d2f i{display:block;height:7px;margin-top:4px;border-radius:4px;background:#0a0b0d;box-shadow:inset 0 1px 2px #000;overflow:hidden}
-.d2f u{display:block;height:100%;width:0;background:linear-gradient(#ffe19a,#d8892a 55%,#8a4c14);border-radius:4px;transition:width .15s linear}
-/* a négy lépés */
-.d2S,.d2U{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#v .d2s{min-height:58px;padding:7px 3px 6px;text-align:center;font-size:12px;letter-spacing:-.02em;color:#a39878;opacity:1}
-.d2s span,.d2u span{display:block;overflow-wrap:anywhere;hyphens:auto}
-.d2s svg{display:block;margin:0 auto 3px;width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.d2s:after{content:"";position:absolute;inset-inline-end:14px;top:9px;width:8px;height:8px;border-radius:50%;background:#2c2a26;box-shadow:inset 0 0 2px #000,0 0 0 1px rgba(0,0,0,.5)}
-#v .d2s.ok{color:#a4dca6}
-.d2s.ok:after{background:var(--lamp-go);box-shadow:0 0 7px #4bd062}
-#v .d2s.can{color:var(--text-1)}
-#v .d2s.on{color:#ffe0a0;border-color:#ffb950;box-shadow:inset 0 1px 0 #ffdc9a,inset 0 0 16px rgba(216,135,47,.33),0 0 10px rgba(216,135,47,.33)}
-.d2s.on:after{background:var(--lamp-new);box-shadow:0 0 9px #ff9a1a}
-/* fő gomb: rézlemez, figyelmeztető csíkkal */
-.d2G{flex:none;display:flex;gap:7px}
-#v .d2go{flex:1;min-width:0;min-height:68px;position:relative;overflow:hidden;margin:2px;padding:6px 22px 10px;border-radius:12px;border:2px solid #2a1608;color:#fff6dc;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
- background:linear-gradient(#e09a45,#b5651f 42%,#8a4615 60%,#6b330d);box-shadow:inset 0 2px 0 #ffe2ae,inset 0 -4px 0 #3f1c06,0 0 0 2px #d8a25a,0 5px 9px rgba(0,0,0,.7);font:700 21px/1.1 var(--font-display);text-shadow:0 2px 2px #3a1804,0 0 3px #3a1804}
-.d2go:before,.d2go:after{content:"";position:absolute;top:0;bottom:0;width:12px;background:repeating-linear-gradient(-45deg,#16120c 0 7px,#eeb02c 7px 14px)}
-.d2go:before{left:0}.d2go:after{right:0}
+/* ui/screens/depot2.css – Depó 2.0 (ui/screens/depot2.js), v8.09: a festmény tölti ki a lapot, minden kezelőelem rajta ül. A jelenet kerete: depot.css .dpSc */
+html #v.dp1:has(>.d2W){padding:0}
+html #v.dp1>.dpW.d2W{position:relative;display:block;flex:1 1 0;min-height:0;max-width:none;margin:0;overflow:hidden;--pad:12px}
+.d2D,.d2D>.dpSc{position:absolute;inset:0;min-height:0}
+.d2D>.dpSc{border:0;border-radius:0;box-shadow:none}
+.d2D canvas{cursor:grab}
+.d2W .dpNB{top:52px;bottom:auto}
+#v .d2W button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#v .d2W button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+html.dsk .d2F,html.dsk .d2G,html.dsk .d2P{zoom:var(--uis,1)}
+/* állapot: három vékony csík a festmény tetején */
+.d2F{position:absolute;inset-inline:var(--pad);top:4px;margin:0 auto;max-width:600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#v .d2f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-content:center;min-height:40px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#fff4dc;cursor:pointer;font:600 12px/1.15 var(--font-body);text-align:start;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 7px rgba(0,0,0,.8)}
+.d2f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d2f b{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d2f i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(8,8,10,.74);box-shadow:0 0 0 1px rgba(216,162,90,.6);overflow:hidden}
+.d2f u{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(#ffe19a,#d8892a 55%,#8a4c14);transition:width .15s linear}
+/* a fő gomb és a kerek Fejlesztés gomb */
+.d2G{position:absolute;inset-inline:var(--pad);bottom:12px;display:flex;gap:12px;align-items:center;justify-content:center}
+#v .d2go{flex:0 1 440px;min-width:0;min-height:62px;position:relative;overflow:hidden;margin:0;padding:6px 16px 9px;border-radius:14px;border:2px solid #2a1608;color:#fff6dc;cursor:pointer;touch-action:none;
+ background:linear-gradient(#e09a45,#b5651f 42%,#8a4615 60%,#6b330d);box-shadow:inset 0 2px 0 #ffe2ae,inset 0 -4px 0 #3f1c06,0 0 0 2px #d8a25a,0 6px 14px rgba(0,0,0,.8);font:700 21px/1.08 var(--font-display);text-shadow:0 2px 2px #3a1804,0 0 3px #3a1804}
 .d2go span{display:block;text-transform:uppercase;overflow-wrap:break-word}
 #v .d2go.lg{font-size:16px}.d2go.lg span{text-transform:none}
 .d2go small{display:block;margin-top:3px;font:600 12.5px/1.15 var(--font-body)}
 .d2go small:empty{display:none}
-.d2go i{position:absolute;left:12px;bottom:0;height:6px;max-width:calc(100% - 24px);width:0;background:#fff3b8;box-shadow:0 0 10px #ffd35c}
+.d2go i{position:absolute;left:0;bottom:0;height:6px;max-width:100%;width:0;background:#fff3b8;box-shadow:0 0 10px #ffd35c}
 #v .d2go.dn{transform:translateY(2px);filter:brightness(1.13);box-shadow:inset 0 3px 7px #3a1804,0 0 0 2px #ffd98a,0 0 18px rgba(255,154,42,.53)}
-#v .d2go:disabled{filter:saturate(.25) brightness(.68);cursor:default;opacity:1}
-#v .d2au{flex:0 0 84px;padding:4px 6px;font-size:12px;color:var(--text-1);overflow-wrap:anywhere}
-.d2au i{display:block;margin:0 auto 6px;width:46px;height:22px;border-radius:12px;background:#0c0d0f;box-shadow:inset 0 2px 4px #000,0 0 0 1px #6b4d28;position:relative}
-.d2au i:after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1cf,#b7823c 60%,#5a3412);transition:left .15s}
-.d2au[aria-checked=true] i{background:#2f6b35}.d2au[aria-checked=true] i:after{left:26px}
-/* fejlesztések: a tárgy képe, neve, szintje; zöld nyíl, ha telik rá */
-#v .d2u{min-height:60px;padding:5px 1px;text-align:center;font-size:12px;letter-spacing:-.04em}
-.d2u img{display:block;height:25px;max-width:88%;object-fit:contain;margin:0 auto 2px;filter:drop-shadow(0 2px 2px #000)}
-.d2u b{color:#ffd98a;font-size:12px}
-.d2u.can:after{content:"";position:absolute;inset-inline-end:14px;top:8px;width:12px;height:10px;background:#7ff08c;clip-path:polygon(50% 0,100% 100%,0 100%)}
-@media (max-height:640px){#v .d2go{min-height:56px;font-size:19px}#v .d2s{min-height:50px;padding-top:4px}.d2s svg{width:21px;height:21px}#v .d2u{min-height:50px}.d2u img{height:19px}}
-@media (prefers-reduced-motion:reduce){.d2f u,.d2au i:after{transition:none}}
-/* a kijelző: minden eszközön ugyanaz az arány és ugyanaz a kép (data/depot2.js CAM W:H), csak a mérete igazodik a helyhez */
-.d2D{flex:1 1 0;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
-.d2D>.dpSc{flex:none;width:100%;height:100%;width:min(100cqw,115cqh);height:min(100cqh,86.96cqw);min-height:0}
-/* fekvő kijelző (telefon, laptop, asztali gép): balra a kijelző, jobbra ugyanazok a gombok ugyanabban a sorrendben */
-@media (min-aspect-ratio:11/10){
- .dpW.d2W{display:grid;grid-template-columns:minmax(0,calc((100vh - 170px)*1.15)) minmax(290px,760px);justify-content:center;grid-template-rows:minmax(0,1fr) auto auto auto auto minmax(0,1fr);grid-template-areas:"sc ." "sc f" "sc s" "sc g" "sc u" "sc .";gap:8px 12px}
- .d2W>.d2D{grid-area:sc}.d2W>.d2F{grid-area:f}.d2W>.d2S{grid-area:s}.d2W>.d2G{grid-area:g}.d2W>.d2U{grid-area:u}
- html.dsk .d2W>.d2F,html.dsk .d2W>.d2S,html.dsk .d2W>.d2G,html.dsk .d2W>.d2U{zoom:var(--uis,1)}
+#v .d2go:disabled{cursor:default;opacity:1;color:#e6dcc6;background:linear-gradient(rgba(58,54,48,.9),rgba(24,22,20,.92));box-shadow:inset 0 1px 0 #857b69,0 0 0 2px #6e5c40,0 6px 14px rgba(0,0,0,.7);text-shadow:0 1px 2px #000}
+#v .d2go.run:disabled{color:#ffe9bd;box-shadow:inset 0 1px 0 #a48a5c,0 0 0 2px #b0813f,0 6px 14px rgba(0,0,0,.7)}
+#v .d2up{flex:0 0 60px;width:60px;height:60px;min-width:0;margin:0;padding:0;position:relative;overflow:visible;border-radius:50%;border:2px solid #0a0806;color:#ffe0a0;cursor:pointer;background:radial-gradient(circle at 40% 30%,#4a525c,#1b1e23 70%);box-shadow:0 0 0 2px #d8a25a,0 6px 14px rgba(0,0,0,.8)}
+.d2up svg{display:block;margin:auto;width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.d2up b{position:absolute;inset-inline-end:-5px;top:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#46c257;color:#08250c;font:700 14px/22px var(--font-body);text-align:center;box-shadow:0 1px 3px #000}
+.d2up b:empty{display:none}
+#v .d2up.can{color:#d6ffd9;box-shadow:0 0 0 3px #7ff08c,0 0 14px 2px rgba(90,240,110,.6),0 6px 14px rgba(0,0,0,.8)}
+/* futja fejlesztésre: lassú lüktetés (csak átlátszóság, nem rajzol újra) */
+.d2up.can:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #7ff08c;box-shadow:0 0 18px 4px rgba(90,240,110,.8);opacity:0;animation:d2pulse 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes d2pulse{0%,100%{opacity:0;transform:scale(.88)}50%{opacity:.95;transform:scale(1.04)}}
+/* a fejlesztések lapja a gomb fölött */
+.d2P{position:absolute;inset-inline:var(--pad);bottom:88px;margin:0 auto;max-width:560px;max-height:calc(100% - 140px);overflow-y:auto;padding:4px 12px;box-sizing:border-box;border-radius:14px;border:1px solid #8a5a2c;background:linear-gradient(rgba(38,43,50,.95),rgba(14,16,20,.97));box-shadow:inset 0 1px 0 #7b8692,0 10px 30px #000;color:var(--text-1);animation:d2in .18s ease-out}
+.d2P[hidden]{display:none}
+@keyframes d2in{from{opacity:0;transform:translateY(16px)}}
+.d2u{display:flex;align-items:center;gap:8px;min-height:58px;border-bottom:1px solid rgba(216,162,90,.22)}
+#v .d2n,#v .d2au{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:50px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:inherit;cursor:pointer;font:600 15px/1.2 var(--font-body);text-align:start}
+.d2n img{flex:0 0 54px;width:54px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 2px #000)}
+.d2n span,.d2au span{flex:1;min-width:0;overflow-wrap:anywhere}
+.d2n small,.d2au small{display:block;margin-top:2px;color:#ffd98a;font:600 12.5px/1.2 var(--font-body)}
+#v .d2buy{flex:0 0 auto;min-width:108px;min-height:44px;margin:0;padding:6px 10px;border-radius:9px;border:1px solid #000;background:#2a2d33;color:#b9ae98;font:700 14px/1.1 var(--font-body);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#v .d2u.can .d2buy{background:linear-gradient(#4fae5c,#26692f);color:#fff;text-shadow:0 1px 2px #06300d;box-shadow:inset 0 1px 0 #b8f0bf}
+#v .d2u.max .d2buy{background:none;border-color:transparent;box-shadow:none;color:#ffd98a}
+#v .d2au{width:100%;min-height:58px}
+.d2au i{flex:0 0 48px;height:24px;border-radius:12px;background:#0c0d0f;box-shadow:inset 0 2px 4px #000,0 0 0 1px #6b4d28;position:relative}
+.d2au i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1cf,#b7823c 60%,#5a3412);transition:left .15s}
+.d2au[aria-checked=true] i{background:#2f6b35}.d2au[aria-checked=true] i:after{left:27px}
+/* fekvő telefon: alacsony kép, kisebb gomb, a lap két oszlopban */
+@media (max-height:480px){
+ .d2G{bottom:7px}#v .d2go{min-height:48px;flex-basis:340px;font-size:18px;padding:4px 14px 7px}.d2go small{margin-top:1px;font-size:12px}#v .d2up{flex-basis:48px;width:48px;height:48px}.d2up svg{width:26px;height:26px}
+ .d2P{bottom:62px;max-width:720px;max-height:calc(100% - 68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.d2P[hidden]{display:none}.d2u{min-height:48px}#v .d2au{grid-column:1/-1;min-height:44px}
 }
-@media (max-height:460px) and (min-aspect-ratio:11/10){.dpW.d2W{gap:4px 10px}#v .d2s,#v .d2u{min-height:46px}#v .d2go{min-height:52px}#v .d2f{padding:3px 9px 4px}}
-/* nagyobb fekvő kijelzőn a gombok is arányosan nagyobbak */
-@media (min-height:700px) and (min-width:1200px) and (min-aspect-ratio:11/10){
- .dpW.d2W{gap:16px 18px}
- #v .d2f{padding:14px 16px}.d2f span{font-size:15px}.d2f b{font-size:16px}.d2f i{height:10px;margin-top:8px}
- #v .d2s{min-height:96px;font-size:16px}.d2s svg{width:40px;height:40px;margin-bottom:6px}
- #v .d2go{min-height:112px;font-size:32px}#v .d2go.lg{font-size:24px}.d2go small{font-size:17px}#v .d2au{flex-basis:130px;font-size:16px}
- #v .d2u{min-height:100px;font-size:16px}.d2u img{height:44px}.d2u b{font-size:15px}
-}
-/* magas álló kijelző: a kijelző alatti helyet a gombok töltik ki */
-@media (min-height:780px) and (max-aspect-ratio:11/10){
- .d2W{gap:9px}#v .d2f{padding:10px 11px 11px}
- #v .d2s{min-height:80px;font-size:13px}.d2s svg{width:34px;height:34px}
- #v .d2go{min-height:92px;font-size:25px}#v .d2go.lg{font-size:19px}.d2go small{font-size:14px}
- #v .d2u{min-height:84px;font-size:13px}.d2u img{height:38px}
-}
-@media (min-width:700px) and (min-height:900px) and (max-aspect-ratio:11/10){#v .d2s,#v .d2u,#v .d2au,.d2f span,#v .d2f b{font-size:17px}#v .d2go{font-size:32px}.d2go small{font-size:18px}.d2u b{font-size:16px}#v .d2au{flex-basis:140px}}
+/* táblagép, nagy kijelző */
+@media (min-width:700px) and (min-height:640px){.d2W .d2F{gap:18px}#v .d2f{font-size:14px}.d2f b{font-size:14.5px}#v .d2go{min-height:72px;font-size:25px}#v .d2go.lg{font-size:19px}.d2go small{font-size:14px}#v .d2up{flex-basis:70px;width:70px;height:70px}.d2P{bottom:98px}}
+@media (prefers-reduced-motion:reduce){.d2f u,.d2au i:after{transition:none}.d2P{animation:none}.d2up.can:before{animation:none;opacity:.7}}
