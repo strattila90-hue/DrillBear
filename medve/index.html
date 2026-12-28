@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<!-- a /medve címet a tárhely átirányítás nélkül is kiszolgálja: záró perjel nélkül a relatív hivatkozások rossz helyre mutatnának -->
+<script>if(/\/medve$/.test(location.pathname))location.replace(location.pathname+'/'+location.hash)</script>
+<title>M.E.D.V.E. 01 körbejárása</title>
+<meta name="claude:search" content="Interactive 3D viewer of the M.E.D.V.E. 01 (B.E.A.R. 01) steampunk drilling machine from the game DrillBear, standing in a brick hangar. Visitors walk around it with sliders: orbit, height, zoom, drill speed, joint angle and a transformation from surface to drilling mode. Dark iron and copper console, in Hungarian and English. Also known as a 3D turntable, model viewer or 360 view.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Járd körbe a DrillBear fúrógépét: hat csúszkával forgathatod, közelebb léphetsz, megpörgetheted a fúrófejet, és a felszíni alakból fúró alakba válthatod.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" type="image/png" href="img/ikon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrillBear">
+<meta property="og:url" content="https://drillbear.vercel.app/medve/">
+<meta property="og:title" content="Járd körbe a DrillBear fúrógépét 3D-ben!">
+<meta property="og:description" content="Csúszkákkal körbejárhatod, közelebb léphetsz, megpörgetheted a fúrófejet, és behúzhatod a futóművet. Letöltés és regisztráció nélkül, telefonon is.">
+<meta property="og:image" content="https://drillbear.vercel.app/medve/img/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A M.E.D.V.E. 01 fúrógép a hangárban, alatta a körbejáró csúszka">
+<meta property="og:locale" content="hu_HU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="medve.css">
+</head>
+<body>
+<main>
+  <section id="stage" data-model="model/medve.web.glb" data-size="2845516" aria-label="A gép térbeli képe. Húzással körbejárható.">
+    <canvas id="cv"></canvas>
+    <header>
+      <h1><span id="name">M.E.D.V.E. 01</span></h1>
+      <nav>
+        <button id="lang" type="button" lang="en" aria-label="English">EN</button>
+        <a id="play" href="https://drillbear.vercel.app">Játszom</a>
+      </nav>
+    </header>
+    <div id="part"><b></b><p></p></div>
+    <div id="load">
+      <p id="loadt" role="status">A gép begördül a hangárba</p>
+      <div class="bar" role="progressbar" aria-labelledby="loadt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+      <p id="loadn">0%</p>
+      <button id="again" type="button" hidden>Újra</button>
+    </div>
+  </section>
+  <form id="desk">
+    <div class="walk">
+      <label for="az">Körbejárás</label><output for="az" id="az-o">Elöl</output>
+      <input id="az" type="range" min="0" max="360" step="1" value="38">
+      <div class="marks"><button type="button" data-az="0"></button><button type="button" data-az="90"></button><button type="button" data-az="180"></button><button type="button" data-az="270"></button><button type="button" data-az="360"></button></div>
+    </div>
+    <div class="ctl"><label for="el">Magasság</label><output for="el" id="el-o"></output><input id="el" type="range" min="0" max="100" step="1" value="18"></div>
+    <div class="ctl"><label for="near">Közelség</label><output for="near" id="near-o"></output><input id="near" type="range" min="0" max="100" step="1" value="0"></div>
+    <div class="ctl"><label for="rpm">Fúrófej</label><output for="rpm" id="rpm-o"></output><input id="rpm" type="range" min="0" max="60" step="1" value="10"></div>
+    <div class="ctl"><label for="yaw">Csukló</label><output for="yaw" id="yaw-o"></output><input id="yaw" type="range" min="-22" max="22" step="1" value="0"></div>
+    <div class="ctl gear"><label for="s">Futómű</label><output for="s" id="s-o"></output><input id="s" type="range" min="0" max="100" step="1" value="0"></div>
+    <button id="reset" type="button">Alaphelyzet</button>
+  </form>
+</main>
+<script>
+// ha maga a program sem töltődik le (megszakadt hálózat), az Újra gomb az egész oldalt tölti be újra
+function lost(){var hu=/^hu/i.test(navigator.language),$=function(i){return document.getElementById(i)};$('load').className='fail';$('loadt').textContent=hu?'A letöltés megszakadt.':'The download was interrupted.';$('again').textContent=hu?'Újra':'Try again';$('again').hidden=false;$('again').onclick=function(){location.reload()}}
+</script>
+<script type="module" src="js/app.js" onerror="lost()"></script>
+</body>
+</html>
