@@ -211,4 +211,4 @@ A 2. lépés végén a szabályzat szerint megállok, de látnivaló híján egy
 - **Apró elemek.** A kormányhengerek csapjai kiálló, a falhoz csavarozott konzolon ülnek, az aknaajtó mögöttük csúszik; a daráló burkolata csavarozott, a csúszda eleje hüvely; a hátsó szellőző a talpán áll; a két orrlámpa helyett kinyíló felső és a sárvédő orrán ülő alsó fényszóró van, fúráskor két résfény a fej mögött.
 - **Elkészült a 4. lépés.** A két kisfilm, a főmenü, a négy tervlap, a Műhely futómű-, fej- és testrajza, a csarnok képe és a Depó tartalék képe az új géppel. A főmenü gombjainak íve a kupolás fejhez igazodik. A forduló térbeli gépen mind a négy talp valódi, kerek oszlopokon áll.
 - **Szándékosan változatlan.** A logó, az alkalmazás ikonja és a festett poszterkép (`medve_hero`): ezek a játék arculatához tartoznak, cseréjükről a tulajdonos dönt.
-- **Hátralévő.** README- és áruházi képek, videók (5. lépés).
+- **Kész.** README- és áruházi képek, promóvideók, játékbemutató, a promóoldal képei (v8.04).
