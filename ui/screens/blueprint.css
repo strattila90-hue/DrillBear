@@ -1,0 +1,19 @@
+/* DrillBear™ – v8.11: élő tervrajz a Műhelyben: a gép a rajzából áll össze, majd időnként röntgensáv fut át rajta. HTML: js/blueprint.js, képek: render/bpmach.js.
+   Csak átlátszóság, eltolás és egyszeri kivágás mozog; „kevesebb mozgás” mellett (NAT.PULSE) minden áll, a sáv nem látszik. */
+#v.wsv .bpbox{background:linear-gradient(rgba(120,185,245,.13) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(120,185,245,.13) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(rgba(120,185,245,.06) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(120,185,245,.06) 1px,transparent 1px) 0 0/16px 16px,radial-gradient(ellipse at 50% 45%,#1d3a55,#0c1a2a 80%)}
+#v.wsv #bpdC{animation:bpin var(--bi,1.3s) cubic-bezier(.4,0,.3,1) var(--bt,0s) 1 both}
+#v.wsv #bpdS{animation:bpan 3.2s ease-in-out infinite}
+#v.wsv #bpdS.fl{animation:bpdFl .7s ease-out 1}
+#v.wsv #bpdL{opacity:0;animation:bpln var(--bi,1.3s) ease-in var(--bt,0s) 1}
+#v.wsv .bpsw{position:absolute;left:0;top:0;bottom:0;width:20%;overflow:hidden;opacity:0;pointer-events:none;will-change:transform;
+ background:linear-gradient(90deg,rgba(12,32,52,0),rgba(12,32,52,.86) 30%,rgba(12,32,52,.9) 88%,rgba(120,210,255,.35) 98%,#c8f0ff);animation:bpsw var(--bs,7s) linear var(--bt,0s) infinite}
+#v.wsv .bpsw>canvas{position:absolute;left:0;top:0;width:500%;height:100%;max-width:none;max-height:none;margin:0;object-fit:contain;background:none;box-shadow:none;border-radius:0;will-change:transform;animation:bpsx var(--bs,7s) linear var(--bt,0s) infinite}
+#v.wsv .bpbox .pin .ld{stroke:#9fd4f5;stroke-dasharray:5 3;animation:bpds 1.6s linear infinite}
+#v.wsv .bpbox .pin.sel .ld{stroke:var(--c)}
+/* a sáv 100%-a = a saját szélessége: a doboz ötöde; a benne lévő rajz ugyanennyit mozog visszafelé, így a géppel fedésben marad */
+@keyframes bpsw{0%,30%{transform:translateX(-100%);opacity:1}90%,100%{transform:translateX(500%);opacity:1}}
+@keyframes bpsx{0%,30%{transform:translateX(20%)}90%,100%{transform:translateX(-100%)}}
+@keyframes bpin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bpln{0%,55%{opacity:1}to{opacity:0}}
+@keyframes bpds{to{stroke-dashoffset:-8}}
+@keyframes bpan{0%,100%{opacity:.35}50%{opacity:1}}

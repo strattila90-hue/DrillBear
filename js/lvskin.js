@@ -1,12 +1,12 @@
 /* Drill Up – szint-bőr: a fejlesztési szint (1–10) anyaga látszik a gép alkatrészein.
-   1 rozsdatemető (rozsda, lyukak) · 2 foltozott (ráhegesztett foltok) · 3 szegecselt sárgaréz · 4 alap acél · 5 titán ·
-   6 volfrámkarbid hatszög-lapok · 7 gyémánt fazetták · 8 nano szénszövet · 9 irizáló ibolya · 10 olvadt idegen acél (izzó erek).
+   1 rozsdatemető (rozsda, lyukak) · 2 foltozott (ráhegesztett foltok) · 3 szegecselt kazánacél · 4 alap acél · 5 titán ·
+   6 volfrámkarbid hatszög-lapok · 7 gyémánt fazetták · 8 nanogyémánt · 9 türkiz pajzsfény · 10 olvadt idegen acél (izzó erek).
    LVS.skin(x,rects,L,ts,o): a téglalapokra (a hívó koordinátáiban, o.u = 1 méter mérete) vágva rajzol. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('lvskin');
 const H=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
-const NAMES=['rozsdatemető','foltozott','szegecselt sárgaréz','acél','titán','volfrámkarbid','gyémánt','nano szénszövet','irizáló ötvözet','olvadt idegen acél'];
+const NAMES=['rozsdatemető','foltozott','szegecselt kazánacél','acél','titán','volfrámkarbid','gyémánt','nanogyémánt','szuperkemény anyag','olvadt idegen acél'];
 // mintázat-csempék (egyszer rajzolva; a minta a vászon transzformációjával méreteződik)
 const PT={};
 function tile(k){if(PT[k]!==undefined)return PT[k];const d=W.document;if(!d||!d.createElement){PT[k]=null;return null}
@@ -28,7 +28,7 @@ function pat(x,k,size){const t=tile(k);if(!t)return null;let m=PC.get(x);if(!m){
 const LVS={NAMES,
  name(L){return NAMES[Math.max(0,Math.min(9,L|0))]},
  // a szint jellemző színe (szint-tábla, ikonok)
- col(L){return['#9a4a22','#8a7560','#c8a24a','#b8c0c8','#9fb8d0','#4a4e58','#bdeff5','#30343c','#b07cff','#ff7a1a'][Math.max(0,Math.min(9,L|0))]},
+ col(L){return['#9a4a22','#8a7560','#8d7a6c','#b8c0c8','#6c9ad2','#4a4e58','#bdeff5','#2f8496','#28d6f0','#ff7a1a'][Math.max(0,Math.min(9,L|0))]},
  // v6.14: időben változó minta (csillanás, vándorló futtatás, lüktető erek) – a gép mozgó rétegébe kerül
  anim(L){L=L|0;return L===6||L===8||L===9},
  skin(x,R,L,ts,o){o=o||{};L=Math.max(0,Math.min(9,L|0));if(L===3||!R||!R.length)return;const q=W.Gov?Gov.q:2,u=o.u||1,sd=o.seed||1,A=o.a==null?1:o.a;
@@ -46,11 +46,11 @@ const LVS={NAMES,
     all((r,i)=>{if(r[2]<.5*u||r[3]<.18*u)return;const w=Math.min(r[2]*.4,(.35+.3*H(sd+i))*u),h=Math.min(r[3]*.6,(.2+.2*H(i+3))*u),px=r[0]+(.1+.6*H(sd+i*2.7))*(r[2]-w),py=r[1]+(.15+.5*H(i*1.9))*(r[3]-h);
      x.save();x.translate(px+w/2,py+h/2);x.rotate((H(i+5)-.5)*.12);x.fillStyle='rgba(98,92,84,.9)';x.fillRect(-w/2,-h/2,w,h);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(-w/2,-h/2,w,h*.18);
      x.strokeStyle='rgba(40,34,30,.9)';x.lineWidth=.035*u;x.setLineDash([.03*u,.02*u]);x.strokeRect(-w/2,-h/2,w,h);x.setLineDash([]);x.restore()})}}
-  else if(L===2){// sárgaréz: meleg tónus + nagy, domború szegecssor a szélek mentén
-   x.fillStyle='rgba(205,160,70,.22)';clip();x.fill();
+  else if(L===2){// kazánacél: sötét, meleg tónus + nagy, réz, domború szegecssor a szélek mentén
+   x.fillStyle='rgba(93,83,75,.3)';clip();x.fill();
    const pts=[];all(r=>{const s=.32*u,ins=.09*u;for(let a=r[0]+ins;a<r[0]+r[2]-ins+.001;a+=s){pts.push(a,r[1]+ins);if(r[3]>.3*u)pts.push(a,r[1]+r[3]-ins)}});
    x.fillStyle='rgba(70,46,14,.8)';x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]+.05*u,pts[i+1]);x.arc(pts[i],pts[i+1],.05*u,0,7)}x.fill();
-   x.fillStyle='#e8c068';x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]+.034*u,pts[i+1]-.01*u);x.arc(pts[i]-.006*u,pts[i+1]-.01*u,.034*u,0,7)}x.fill();
+   x.fillStyle='#d08a4c';x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]+.034*u,pts[i+1]-.01*u);x.arc(pts[i]-.006*u,pts[i+1]-.01*u,.034*u,0,7)}x.fill();
    if(q>=1){x.fillStyle='rgba(255,250,220,.8)';x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]-.004*u,pts[i+1]-.022*u);x.arc(pts[i]-.016*u,pts[i+1]-.022*u,.012*u,0,7)}x.fill()}}
   else if(L===4){// titán: hideg, eloxált kék-lila futtatás + finom csiszolás
    all(r=>{const g=x.createLinearGradient(r[0],r[1],r[0]+r[2],r[1]+r[3]);g.addColorStop(0,'rgba(120,160,220,.18)');g.addColorStop(.5,'rgba(170,140,220,.12)');g.addColorStop(1,'rgba(110,190,210,.18)');x.fillStyle=g;x.fillRect(r[0],r[1],r[2],r[3])});
@@ -63,9 +63,9 @@ const LVS={NAMES,
      x.globalAlpha=ga*A*s;x.beginPath();x.moveTo(cx-z,cy);x.lineTo(cx,cy-z*.2);x.lineTo(cx+z,cy);x.lineTo(cx,cy+z*.2);x.moveTo(cx,cy-z);x.lineTo(cx+z*.2,cy);x.lineTo(cx,cy+z);x.lineTo(cx-z*.2,cy);x.fill()}});x.globalAlpha=ga*A}}
   else if(L===7){// nano szénszövet
    const p=pat(x,'weave',.36*u);if(p){x.fillStyle=p;clip();x.fill()}else{x.fillStyle='rgba(20,22,28,.4)';clip();x.fill()}}
-  else if(L===8){// irizáló ötvözet: lassan vándorló szivárvány-futtatás
+  else if(L===8){// szuperkemény anyag: lassan vándorló türkiz pajzsfény
    all((r,i)=>{const sh=((ts/4000)+i*.2)%1,g=x.createLinearGradient(r[0]-r[2]*sh,r[1],r[0]+r[2]*(2-sh),r[1]+r[3]);
-    g.addColorStop(0,'rgba(160,90,255,.32)');g.addColorStop(.25,'rgba(80,200,255,.22)');g.addColorStop(.5,'rgba(255,110,220,.3)');g.addColorStop(.75,'rgba(120,255,200,.2)');g.addColorStop(1,'rgba(160,90,255,.32)');x.fillStyle=g;x.fillRect(r[0],r[1],r[2],r[3])})}
+    g.addColorStop(0,'rgba(12,40,56,.32)');g.addColorStop(.25,'rgba(40,214,240,.34)');g.addColorStop(.5,'rgba(12,40,56,.3)');g.addColorStop(.75,'rgba(40,214,240,.26)');g.addColorStop(1,'rgba(12,40,56,.32)');x.fillStyle=g;x.fillRect(r[0],r[1],r[2],r[3])})}
   else if(L===9){// olvadt idegen acél: sötét kéreg, lüktető izzó erek
    x.fillStyle='rgba(30,8,4,.42)';clip();x.fill();const pu=.65+.35*Math.sin(ts/380);
    x.lineCap='round';x.lineJoin='round';

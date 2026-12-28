@@ -11,7 +11,7 @@ const BP={sel:'d',sub:'g',parts:[],extras:[],
  register(p){BP.parts.push(p)},
  pick(k){if(k==='l'&&!W.TRK)return;BP.sel=k;BP.all=false;if(W.FOC)FOC.ask('.bpd');view()},
  // v7.83: a teljes gép műszaki rajza a nagy kártyán; „Részletek”: a teljes összevető tábla
- all:false,whole(){BP.all=true;BP.dx=false;view()},more(){BP.dx=!BP.dx;view()},
+ all:true/* v8.11: alapból a teljes gép (tulajdonosi döntés) */,whole(){BP.all=true;BP.dx=false;view()},more(){BP.dx=!BP.dx;view()},
  // érintés a rajzon: a legközelebbi csap (PIN_HIT sugarú, ~44px-es találati kör), így az egymásba érő körök sem tévesztenek
  hit(ev){try{const sv=ev.currentTarget,m=sv&&sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(m.inverse());
   let best=null,bd=PIN_HIT*PIN_HIT;sv.querySelectorAll('g.pin').forEach(g=>{const dx=q.x-(+g.dataset.x),dy=q.y-(+g.dataset.y),d=dx*dx+dy*dy;if(d<=bd){bd=d;best=g}});if(best)BP.pick(best.dataset.k)}catch(e){}},
@@ -121,7 +121,7 @@ BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g
  const draw=drawing(tm,tot,p);
  return body(`<div class="bpg"><div class="bpL">${draw}<div class="bpcs">${chips}</div></div>${p.k==='l'?trkPanel(n,b):partPanel(p,n,b)}</div>`,'wsG')};
 // a teljes gép műszaki rajza (Tesztüzemben a valódi gép)
-function drawing(tm,tot,p){return`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${tm?L('TESZTÜZEM – VALÓDI GÉP','TEST MODE – REAL MACHINE'):L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}">${tm?'<canvas id="tstC" class="bpcv tstV" aria-hidden="true"></canvas>':`<canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${svg()}`}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`}
+function drawing(tm,tot,p){return`<div class="bpw"><div class="bpTt">M.E.D.V.E. // ${tm?L('TESZTÜZEM – VALÓDI GÉP','TEST MODE – REAL MACHINE'):L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</div><div class="bpbox" style="${!tm&&W.BPM?BPM.css()+';':''}--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}">${tm?'<canvas id="tstC" class="bpcv tstV" aria-hidden="true"></canvas>':`<canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${W.BPM?BPM.html():''}${svg()}`}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`}
 /* v7.83: a Gépészet új nézete – a nagy kártya és a nyolc kis kártya adatai egy helyről (ui/screens/wsparts.js rajzolja) */
 function parts(body,keys,tot,b){const one=k=>k==='l'?trkInfo(b):partInfo(BP.part(k),b),p=BP.part(BP.sel);
  if(W.BPD)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);

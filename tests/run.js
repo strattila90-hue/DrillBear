@@ -108,10 +108,10 @@ t('mentés-migráció: 2-es mentés → generátor- és motor-mezők, hibás szi
 t('világítás: a generátor ellátottsága (0 ha ki/üres, <1 ha túlterhelt)',()=>{const g=base0(),T=g.T,S=T.S,G=g.sb.GEN;S.gon=0;eq(G.sat(),0);S.gon=1;S.gf=10;ok(G.sat()>0);S.depth=1000;S.mode='drill';ok(G.sat()<1,'a Gőzdinamó 30 kW-ja kevés a mély fúráshoz');S.u.g=UP.g+2;ok(G.sat()===1)});
 t('kezelőfelület: dock-kapcsolók, adatpanel',()=>{const g=base0(),T=g.T;T.go('idle');ok(/id="swM"/.test(g.sb.PW.dock())&&/id="swG"/.test(g.sb.PW.dock()));T.sheetT='info';const h=T.sheetHTML();ok(/Motor/.test(h)&&/Generátor/.test(h));g.sb.PW.live()});
 t('indítási animáció + generátor-rajz: kivétel nélkül minden szinten és állapotban',()=>{const g=base0(),T=g.T,S=T.S;let e=[];S.fuel=500;T.go('D');e=e.concat(g.frames(260));for(let lv=0;lv<10;lv++){S.u.g=lv;for(const on of[0,1]){S.gon=on;S.gf=on?5:0;e=e.concat(g.frames(8))}}eq(e,[])});
-t('blueprint: rajz, kiválasztás, százalék, fejlesztés a bázison',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;S.cash=1e10;let h=B.html();ok(/<svg/.test(h)&&/>Fejlesztés<small>/.test(h)/* v7.24 F: az ár a gomb második sorában */);for(const p of B.parts){B.sel=p.k;const html=B.html();ok(html.includes(p.n.replace(/ \([^)]*\)$/,'')),p.k);const pc=B.pct(p);ok(pc>=0&&pc<=100)}
+t('blueprint: rajz, kiválasztás, százalék, fejlesztés a bázison',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;B.all=false;S.cash=1e10;let h=B.html();ok(/<svg/.test(h)&&/>Fejlesztés<small>/.test(h)/* v7.24 F: az ár a gomb második sorában */);for(const p of B.parts){B.sel=p.k;const html=B.html();ok(html.includes(p.n.replace(/ \([^)]*\)$/,'')),p.k);const pc=B.pct(p);ok(pc>=0&&pc<=100)}
  B.pick('f');eq(B.sel,'f');const c0=S.cash,f0=S.u.f,price=T.HD[f0+1].at(-1);B.buy();eq(S.u.f,f0+1);eq(S.cash,c0-price)});
-t('blueprint: a bázison kívül nem fejleszthető, a gomb letiltva és indoklással',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;S.depth=50;B.sel='h';const h=B.html();ok(/Fejleszteni csak a bázison/.test(h)&&/disabled/.test(h));const c0=S.cash;B.buy();eq(S.cash,c0)});
-t('blueprint: maximális szinten nincs vásárlás, 100%',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;S.u.h=T.H.length-1;B.sel='h';const h=B.html();ok(/Maximális szint/.test(h));eq(B.pct(B.parts.find(p=>p.k==='h')),100)});
+t('blueprint: a bázison kívül nem fejleszthető, a gomb letiltva és indoklással',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;B.all=false;S.depth=50;B.sel='h';const h=B.html();ok(/Fejleszteni csak a bázison/.test(h)&&/disabled/.test(h));const c0=S.cash;B.buy();eq(S.cash,c0)});
+t('blueprint: maximális szinten nincs vásárlás, 100%',()=>{const g=base0(),T=g.T,S=T.S,B=g.sb.BP;B.all=false;S.u.h=T.H.length-1;B.sel='h';const h=B.html();ok(/Maximális szint/.test(h));eq(B.pct(B.parts.find(p=>p.k==='h')),100)});
 
 group('F) 2. fázis: járathálózat, szabadesés, fék, lámpák');
 const shaft=(tn,o={})=>{const g=boot();g.engineOn();const T=g.T,S=T.S;S.tn=tn;S.fuel=800;S.set.sc=o.sc||1;S.set.abk=o.abk===undefined?1:o.abk;S.depth=o.d||0;S.x=o.x||0;S.tr=o.tr||(S.depth>0?[['D',S.depth]]:[]);S.cg={};return g};
@@ -881,6 +881,7 @@ require('./v806')({group,t,eq,near,ok,boot});
 require('./v808')({group,t,eq,near,ok,boot});
 require('./v809')({group,t,eq,near,ok,boot});
 require('./v810')({group,t,eq,near,ok,boot});
+require('./v811')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

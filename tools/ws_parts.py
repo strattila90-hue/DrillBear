@@ -1,6 +1,6 @@
 # A Műhely alkatrész-rajzai szintenként (v7.83): a tulajdonos rajzaiból (tools/ws/*.webp) minden szint más anyagból.
 #   python3 tools/ws_parts.py             a szintképek: assets/ws/<modul><szint>.webp
-#   python3 tools/ws_parts.py hf          csak a megadott részek (h páncél, f fúrófej: a tools/ladder.py egymásra épülő sora)
+#   python3 tools/ws_parts.py hf          csak a megadott részek (a 2–9. szint a tools/ladder.py egymásra épülő sora, a lánctalp kivételével)
 #   python3 tools/ws_parts.py cut <kép>   az alkatrészek kivágása a tulajdonos tablójából (1500 × 2000 arányú kép)
 # Az anyagok sora a data/lvcol.js MAT-tal egyezik (1 rozsdatemető … 10 olvadt idegen acél); a lánctalp 5 anyaga a TRK soré.
 import os,sys,numpy as np
@@ -57,13 +57,14 @@ def widman(h,w,seed):
         br=r.uniform(.55,1,n)[z];new=on&(B==0);B=np.where(new,br,B);E=np.maximum(E,np.where(new&((f<1.6)|(f>wd-1.6)),1.,0))
     return B,E
 def ladder_part(k,lv,l,rgb,al,t,V,warm):
-    # páncél és fúrófej: a gépen látható, egymásra épülő sor (tools/ladder.py)
+    # a gépen látható, egymásra épülő sor (tools/ladder.py) a lánctalp kivételével minden alkatrészen
     import machskin as M
+    if k=='t':warm=(rgb.max(2)-rgb.min(2)>.38*rgb.max(2))&(rgb[...,1]<.64*rgb[...,0])   # a sárga tartálytest is anyagot vált, a rézcsövek nem
     h,w=al.shape;s=np.full((h,w,1),.93)*(1-.75*blur(warm.astype(float),1.2)[...,None]);dm=1-np.clip((blur(np.abs(V-blur(V,2)),4)-.03)/.03,0,1)
-    # a táblák követik a rajz térbeli alakját: a páncél ferde henger, a fúrófej a csúcsa köré gyűrűző kúp
+    # a táblák követik a rajz térbeli alakját: a fúrófej a csúcsa köré gyűrűző kúp, a többi ferde henger vagy doboz (lejtés, a gyűrűk íve)
     y,x=np.mgrid[0:h,0:w].astype(float);Y,X=np.nonzero(al>.5);x0,x1,y0,y1=X.min(),X.max(),Y.min(),Y.max()
-    if k=='h':
-        u=y-.17*(x-x.mean());q=u[al>.5];v=np.clip((u-q.min())/(q.max()-q.min())*2-1,-1,1);x=x+.13*w*np.sqrt(1-v*v);y=np.arcsin(v*.97)*.5*(q.max()-q.min())+3*96
+    if k!='f':
+        a,b={'h':(.17,.13),'d':(.2,.04),'t':(.17,.09),'c':(.26,0),'g':(.15,.1)}[k];u=y-a*(x-x.mean());q=u[al>.5];v=np.clip((u-q.min())/(q.max()-q.min())*2-1,-1,1);x=x+b*w*np.sqrt(1-v*v);y=(np.arcsin(v*.97) if b else v)*.5*(q.max()-q.min())+3*96
     else:
         cx,cy=x0+.93*(x1-x0),y0+.60*(y1-y0);y=np.hypot(x-cx,(y-cy)*.86);x=np.arctan2(np.mgrid[0:h,0:w][0]-cy,cx-np.mgrid[0:h,0:w][1])*150*6/(2*np.pi)*1.27
     P=M.ladder.maps(M.pats(h,w,1.25,8),y/1.25,x/1.25)
@@ -75,7 +76,7 @@ def make(a):
     rgb,al=A[...,:3],A[...,3].copy();mx,mn=rgb.max(2),rgb.min(2);sat=(mx-mn)/np.maximum(mx,1e-3);V=rgb@[.35,.5,.15]
     q=np.quantile(V[al>.5],[.12,.97]);t=np.clip((V-q[0])/(q[1]-q[0]),0,1)**.85
     warm=(sat>.38)&(rgb[...,0]>rgb[...,2]);trim=blur((warm&(k not in('t','l'))) | ((~warm)&(k=='t')),1.5)   # a kontrasztos díszítés kevésbé vált színt
-    if k in('h','f') and 0<l<9:return ladder_part(k,lv,l,rgb,al,t,V,warm)
+    if k!='l' and 0<l<9:return ladder_part(k,lv,l,rgb,al,t,V,warm)
     d,m,L=map(H,R[l]);tt=t[...,None];ramp=np.where(tt<.5,d+(m-d)*tt*2,m+(L-m)*(tt*2-1))
     s=(.92-.5*trim)[...,None] if l not in(0,9) else .92
     o=rgb*(1-s)+ramp*s;glow=np.zeros((h,w,3));N=noise(h,w,7,3+l);aura=None
