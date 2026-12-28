@@ -10,7 +10,7 @@ const scale=(t,p)=>{const x=G.x,q=H.SCALE,a=N.AT.sc,v=q.H*H.U,w=v*a[3]/a[4],u=.9
  G.glow(3,q.X+4,q.Y-v*.5,90,90,.45*u);x.save();x.translate(q.X,q.Y+14);x.scale(1,.24);G.glow(3,0,0,130,130,.5*u);x.restore()};
 const man=t=>{const x=G.x,L=H.ACT;let i=0;while(i+1<L.length&&t>=L[i+1][0])i++;const n=L[i][1],br=1+.0035*Math.sin(t*2.1);shade(H.SH[0],H.SH[1],H.SH[2]);
  // a letett könyv a végső képen is a hordón marad
- x.save();x.translate(M.X,H.FLOOR-M.H*M.K);x.scale(M.K,M.K);if(n==='si'){x.save();x.beginPath();x.rect(H.BOOKW[0],0,H.BOOKW[1],M.H);x.clip();G.sp(H.REST,0,0);x.restore()}
+ x.save();x.translate(M.X,H.FLOOR-M.H*M.K);x.scale(M.K,M.K);if(t>=H.DOWN)G.sp('bk',0,0);
  x.translate(0,M.H);x.scale(1,br);x.translate(0,-M.H);if(n.charCodeAt(0)===111)G.sp('xb',0,0);G.sp(n,0,0);x.restore()};
 A.read=(t,d)=>{const x=G.x,w=G.w,v=G.h,L=W.HALL.get(),B=H.B,q=H.NEAR;let p=0;for(let k=0;k<4;k++)p=Math.max(p,F.hit(t,H.BEAT[k],k&1?.42:.2)*(k&1?1:.7));
  G.view(H.CAM,t,.35*F.hit(t,H.PUT,.18),0);const s=G.V[0],cy=G.V[2],vh=v/s;x.imageSmoothingEnabled=true;x.drawImage(L.far,B[0],B[1],B[2]-B[0],B[3]-B[1]);

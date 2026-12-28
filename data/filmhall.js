@@ -8,9 +8,9 @@ W.HALLD=Object.freeze({U,B,
  LIGHT:[[0,'#fff2da'],[.25,'#f0c795'],[.55,'#bd8f6e'],[1,'#6e5244']],LAMP:[[-315,96],[-30,70],[1000,80]],
  // Max: 1,42 m magas, mint a játékban a gépből kiszálló kezelő; a képei 460×400-as keretben ülnek
  MAN:{K:1.42*U/332,X:15.3,H:400},SH:[116,595,46],
- // mikor melyik mozdulat látszik [mp, kép]; o0–o17 a kar és a könyv az xb alap fölött; a könyv összecsukása, a letétele
- ACT:[[0,'rd'],[3.4,'o0'],[3.52,'o1'],[3.62,'o2'],[3.72,'o3'],[3.95,'o4'],[5.2,'o5'],[5.32,'o6'],[5.43,'o7'],[5.54,'o8'],[5.65,'o9'],[5.76,'o10'],[5.88,'o11'],[6,'o12'],[6.1,'o13'],[6.45,'o14'],[6.56,'o15'],[6.66,'o16'],[6.78,'o17'],[7,'si']],CLAP:3.72,PUT:6.1,
- REST:'o17',BOOKW:[0,170],// a letett könyv kivágása a végső képhez: a keret x-tartománya
+ // mikor melyik mozdulat látszik [mp, kép]; o0–o20 a kar és a könyv az xb alap fölött: összecsukás, átlendítés, letétel, a kéz visszahúzása
+ ACT:[[0,'rd'],[3.4,'o0'],[3.52,'o1'],[3.62,'o2'],[3.72,'o3'],[4,'o4'],[5.1,'o5'],[5.2,'o6'],[5.29,'o7'],[5.38,'o8'],[5.47,'o9'],[5.56,'o10'],[5.65,'o11'],[5.75,'o12'],[5.87,'o13'],[6,'o14'],[6.4,'o15'],[6.52,'o16'],[6.63,'o17'],[6.74,'o18'],[6.84,'o19'],[6.95,'o20'],[7.7,'si']],CLAP:3.72,PUT:6,
+ DOWN:6.4,// ettől a könyv (bk) magában fekszik a hordón
  BARREL:[22,599,.7],// hordó: bal széle, talpa, magassága (m)
  SCALE:{X:188,Y:572,H:.86,A:.2},// a lánctalpnak támasztott pikkely: talppontja, magassága (m), dőlése (rad)
  BEAT:[11.4,11.64,12.6,12.84],// a pikkely kétszer dobban

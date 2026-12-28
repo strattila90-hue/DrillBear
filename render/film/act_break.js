@@ -4,14 +4,14 @@
 'use strict';
 const F=W.FTL,G=W.FSTG,D=W.FILM,N=D.FIN,C=N.CAM,A=W.FSC,h=F.h,PI2=Math.PI*2,M=N.MX,Y=W.FPH,E=G.gnd,P0=N.PIT;
 // ---- a rét: a festett kép fölött csillagos ég, alatta sötét föld; a szélek a kép szélső soraiból nyúlnak tovább ----
-const field=(t,jp)=>{const x=G.x,i=G.I.fm;if(!i)return;const w=i.width,H=i.height;x.imageSmoothingEnabled=true;x.fillStyle='#03050a';x.fillRect(-200,-900,1900,910);x.drawImage(i,0,0,w,3,-80,-260,w+160,262);x.fillStyle='#03050a';for(let k=0;k<13;k++){G.al(.16);x.fillRect(-200,-300,1900,14+k*20)}x.globalAlpha=1;x.fillStyle='#070503';x.fillRect(-200,H-2,1900,600);x.drawImage(i,-0,0);x.drawImage(i,0,0,4,H,-80,0,82,H);x.drawImage(i,w-4,0,4,H,w-2,0,82,H);
+const field=(t,jp)=>{const x=G.x,i=G.I.fm;if(!i)return;const w=i.width,H=i.height;x.imageSmoothingEnabled=true;x.fillStyle='#03050a';x.fillRect(-200,-900,1900,910);x.drawImage(i,0,0,w,3,-80,-260,w+160,262);x.fillStyle='#03050a';for(let k=0;k<13;k++){G.al(.16);x.fillRect(-200,-300,1900,14+k*20)}x.globalAlpha=1;x.fillStyle='#070503';x.fillRect(-200,H-2,1900,600);x.drawImage(i,-0,0);x.drawImage(i,0,0,4,H,-80,0,82,H);x.drawImage(i,w-4,0,4,H,w-2,0,82,H);G.sp('fe',0,0);G.sp('ff',0,0);
  for(let k=0;k<90;k++){G.al((.25+.6*h(k))*(.7+.3*Math.sin(t*2+k)));x.fillStyle=k%5?'#dfe6f2':'#ffd9a0';const q=k%7?2:3;x.fillRect(-60+1540*h(k+3),-740+820*h(k+5),q,q)}x.globalAlpha=1;
  // a két oldalsó tömeg oszloponként ugrál
  if(jp>0)for(const m of N.MOB){const c=m[2]/m[4];for(let k=0;k<m[4];k++){const v=-Math.abs(Math.sin(t*(5.4+1.8*h(k+m[0]))+k*1.7))*5*jp;x.drawImage(i,m[0]+k*c,m[1],c,m[3],m[0]+k*c,m[1]+v,c,m[3])}}
  // füzér izzói
  for(let k=0;k<9;k++)G.glow(1,60+k*122,k<4?232-26*k:150+Math.min(100,(k-4)*34),46,34,.1+.05*Math.sin(t*3+k))};
 // a háttal álló nézők; jp: ugrálás, w: integetés
-const front=(t,jp,wv)=>{const x=G.x;for(let k=0;k<16;k++){const n=P[k],f=4.6+1.6*h(k+9);G.sp(n,wv*2.4*Math.sin(t*3+k),-Math.abs(Math.sin(t*f+k*1.3))*(16*jp+3*wv))}for(let k=0;k<N.NEAR.length;k++){const m=N.NEAR[k],a=N.AT[m[0]],i=G.I.fg;if(!i)return;const v=-Math.abs(Math.sin(t*(4.4+h(k+30))+k*2.1))*(22*jp+4*wv),W0=a[3]*m[3],H0=a[4]*m[3];x.drawImage(i,a[1],a[2],a[3],a[4],m[1]+wv*3*Math.sin(t*2.6+k),m[2]+v,W0,H0);x.fillStyle='#070503';x.fillRect(m[1]-10,m[2]+H0-14,W0+20,60)}};
+const front=(t,jp,wv)=>{const x=G.x;x.save();x.translate(0,N.FRONT);for(let k=0;k<16;k++){const n=P[k],f=4.6+1.6*h(k+9);G.sp(n,wv*2.4*Math.sin(t*3+k),-Math.abs(Math.sin(t*f+k*1.3))*(16*jp+3*wv))}for(let k=0;k<N.NEAR.length;k++){const m=N.NEAR[k],a=N.AT[m[0]],i=G.I.fg;if(!i)return;const v=-Math.abs(Math.sin(t*(4.4+h(k+30))+k*2.1))*(22*jp+4*wv),W0=a[3]*m[3],H0=a[4]*m[3];x.drawImage(i,a[1],a[2],a[3],a[4],m[1]+wv*3*Math.sin(t*2.6+k),m[2]+v,W0,H0);x.fillStyle='#070503';x.fillRect(m[1]-10,m[2]+H0-14,W0+20,60)}x.restore()};
 const P=[];for(let k=0;k<16;k++)P.push('p'+k);
 // ---- a gép: P: [talaj x, y, dőlés, támaszpont a hosszán] ----
 const Q=new Float64Array(4),LG=1064,HG=553,END=N.LAND-N.OUT;
@@ -19,8 +19,11 @@ const pose=u=>{const q=F.seg(u,0,END*.5),e=1-(1-q)*(1-q),f=F.seg(u,END*.5,END),v
  // földet éréskor még egyszer felbillen, aztán előregurul a lánctalpán
  if(v>0){Q[2]=-.075*Math.exp(-3.4*v)*Math.abs(Math.sin(v*7.5));Q[0]+=M.ROLL*F.sm(F.seg(u+N.OUT,N.LAND+.45,N.STOP))}};
 const rest=()=>{pose(99)};
-const put=(t,dr,hot)=>{const x=G.x,fl=.85+.15*F.n1(t*29);x.save();if(Q[2]<-.12){x.beginPath();x.rect(-300,-1200,2200,1200+N.EDGE);x.ellipse(P0[0],P0[1],N.GR.HOLE*.97,N.GR.HOLE*N.GR.SQ*.9,0,0,Math.PI);x.clip()}x.translate(Q[0],Q[1]);x.rotate(Q[2]);x.scale(M.K,M.K);x.translate(-Q[3]*LG,-HG);G.sp('mx',0,0);if(dr>=0)G.sp(DR[dr],0,0);
+const put=(t,dr,hot)=>{const x=G.x,fl=.85+.15*F.n1(t*29);x.save();if(Q[2]<-.12){x.beginPath();x.rect(-300,-1200,2200,1200+N.EDGE);x.ellipse(P0[0],P0[1],N.GR.HOLE*.97,N.GR.HOLE*N.GR.SQ*.9,0,0,Math.PI);x.clip()}x.translate(Q[0],Q[1]);x.rotate(Q[2]);x.scale(M.K,M.K);x.translate(-Q[3]*LG,-HG);G.sp('mx',0,0);G.sp(MH[hd],0,0);if(dr>=0)G.sp(DR[dr],0,0);
  G.glow(1,M.TIP[0]-40,M.TIP[1],210*hot+60,170*hot+50,.6*fl*hot);G.glow(0,M.TIP[0]-14,M.TIP[1],80,64,.9*fl*hot);for(let k=1;k<3;k++){G.glow(0,M.LAMP[0],M.LAMP[k],46,46,.75);G.glow(1,M.LAMP[0]+70,M.LAMP[k],170,70,.32)}G.glow(1,M.HUB[0],M.HUB[1],60,60,.6)};
+// a fúrófej forgása: a feltöréskor teljes sebességgel, földet érés után lassulva megáll; a képkocka száma (egy negyed fordulat = 8 kocka)
+const MH=[];for(let k=0;k<8;k++)MH.push('mh'+k);let hd=0;
+const spin=t=>{const s=N.SPIN,u=F.cl(t-s[1],0,s[2]-s[1]);return Math.floor(32*s[0]*(Math.min(t,s[1])+u-u*u/(2*(s[2]-s[1]))))&7};A.spinf=spin;
 const DR=[];for(let k=0;k<8;k++)DR.push('md'+k);
 const shadow=a=>{const x=G.x;x.fillStyle='#050302';G.al(.6*a);x.beginPath();x.ellipse(Q[0]+(.5-Q[3])*LG*M.K-20,N.EDGE+2,330,17,0,0,7);x.fill();x.globalAlpha=1};
 const steam=(t,a)=>{for(let j=0;j<2;j++)for(let k=0;k<8;k++){const p=(t*.42+k/8+j*.06)%1,X=Q[0]+(M.CHIM[j][0]-Q[3]*LG)*M.K,V=N.EDGE+(M.CHIM[j][1]-HG)*M.K;G.puff(0,X-70*p*p+12*F.n1(k*3+t+j*9)*p,V-150*p,8+20*p+6*h(k+j),p,.6*a)}};
@@ -38,7 +41,7 @@ A.meadow=(t,d)=>{const q=F.ss(t,1.2,1.35),wv=1-q,u=t-1.2,f=push(u);G.view(C.mead
  if(u>0){E.cracks(f,.25*F.ss(u,.5,1.2));E.heave(t,f,26*F.ss(u,.1,1.2),.5*F.ss(u,.3,1.2));dirt(u,.38*q,18)}front(t,0,wv);G.fill('#000',1-F.ss(t,0,.35))};
 A.burst=(t,d)=>{const u=t-N.OUT,v=t-N.LAND,sh=G.calm?0:4+6*F.ss(t,0,.55)*(u<0?1:0)+18*F.hit(u,0,.5)+15*F.hit(v,0,.4)-4*F.ss(t,2,2.6);G.view(C.burst,t,sh,0);field(t,.9*F.ss(t,2.5,3.2));
  if(u<0){const b=F.lerp(26,92,F.in3(F.seg(t,0,N.OUT)))+6*F.ss(t,0,.3);E.cracks(380+260*F.ss(t,0,.5),.3+.7*F.ss(t,0,.5));E.heave(t,999,b,.55+.45*F.ss(t,0,.5));dirt(t+1.2,.55,26);front(t,0,0);return}
- const hot=1-F.ss(t,2.4,4.6);E.cracks(700,1-F.ss(u,.2,2.4));E.pit(1-.8*F.ss(u,.4,2.6));pose(u);shadow(F.ss(u,END*.7,END));E.slabs(u,0);E.stones(u,0);put(t,-1,.35+.65*hot);
+ const hot=1-F.ss(t,2.4,4.6);E.cracks(700,1-F.ss(u,.2,2.4));E.pit(1-.8*F.ss(u,.4,2.6));pose(u);hd=spin(t);shadow(F.ss(u,END*.7,END));E.slabs(u,0);E.stones(u,0);put(t,-1,.35+.65*hot);
  // izzó szikrák a fejről, föld pereg le a testről
  G.spark(50,M.TIP[0],M.TIP[1],t+3,520,900,-3.1,.6,3*hot+.4,31);const x=G.x;if(u<1.6)for(let k=0;k<44;k++){const T=.35+.4*h(k+70),w=u+h(k+71),c=Math.floor(w/T),y=w-c*T;x.fillStyle=h(k)>.5?'#6d4526':'#24140a';G.al(1-F.ss(u,1,1.6));const s=5+12*h(k+c*3);x.fillRect(1000*h(k+c*5)-y*60,120+300*h(k+c)+900*y*y,s*1.2,s)}x.globalAlpha=1;x.restore();
  E.slabs(u,1);E.stones(u,1);
@@ -53,7 +56,7 @@ const L=N.LIFT,lift=(V,e)=>{const x=G.x,a=M.LAD-L.W*e,b=M.LAD+L.W*e,g=N.EDGE;if(
  for(let q=0;q<2;q++){x.lineWidth=q?2:4.4;x.strokeStyle=q?'#c98a4c':'#0d0705';x.beginPath();for(let k=0;k<3;k++){const X=k===0?a+2:k===1?(a+b)/2:b-2;x.moveTo(X,V);x.lineTo(X,V-L.RAIL)}x.moveTo(a+1,V-L.RAIL);x.lineTo(b-1,V-L.RAIL);x.moveTo(a+2,V-L.RAIL*.52);x.lineTo(b-2,V-L.RAIL*.52);x.stroke()}};
 // a két kezelő a lapon: Max elöl, Lina két kézzel a pikkellyel
 const crew=(t,V)=>{const x=G.x,a=F.ss(t,L.IN[0],L.IN[1]),c=N.CREW[0],d=N.CREW[1],i=G.I.fd,f=N.AT.f1;if(a<=0||!i)return;const hop=G.calm?0:-5*Math.abs(Math.sin((t-L.T[1])*5))*F.ss(t,L.T[1]+.3,L.T[1]+.6),k=c[2]*N.PPM/c[3],q=d[2]*N.PPM/d[3];G.al(a);x.imageSmoothingEnabled=true;x.drawImage(i,f[1],f[2],f[3],f[4],M.LAD+c[1]-77*k,V+hop-275*k,f[3]*k,f[4]*k);x.save();x.translate(M.LAD+d[1],V);x.scale(q,q);G.sp('ln',0,0);x.restore();x.globalAlpha=1;const p=.8+.2*Math.sin(t*4);G.glow(3,M.LAD+d[1],V-34,44,50,.55*a*p)};
-A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min(7,Math.floor((op<.45?op/.45*4:4+(op-.45)/.55*4))),li=F.ss(op,.5,1),b=M.DOOR,le=F.out3(F.seg(t,L.OUT[0],L.OUT[1])),lv=F.lerp(M.SILL,N.EDGE-2,F.sm(F.seg(t,L.T[0],L.T[1]))),fa=F.ss(t,2.9,3.6);rest();G.view(C.cheer,t,G.calm?0:1.6*F.hit(t,L.T[1],.15),0);field(t,1);x.save();x.translate(0,250*F.ss(G.w/G.h,.72,1.45));fire(t);x.restore();
+A.cheer=(t,d)=>{const x=G.x,op=F.seg(t,N.OPEN[0],N.OPEN[1]),dr=op<=0?-1:Math.min(7,Math.floor((op<.45?op/.45*4:4+(op-.45)/.55*4))),li=F.ss(op,.5,1),b=M.DOOR,le=F.out3(F.seg(t,L.OUT[0],L.OUT[1])),lv=F.lerp(M.SILL,N.EDGE-2,F.sm(F.seg(t,L.T[0],L.T[1]))),fa=F.ss(t,2.9,3.6);rest();hd=spin(99);G.view(C.cheer,t,G.calm?0:1.6*F.hit(t,L.T[1],.15),0);field(t,1);x.save();x.translate(0,250*F.ss(G.w/G.h,.72,1.45));fire(t);x.restore();
  E.cracks(700,0);E.pit(.2);shadow(1);E.slabs(99,0);E.stones(99,0);put(t,dr,.22);
  // a nyíló résen meleg fény ömlik ki
  if(li>0){G.glow(1,b[0]+8,b[1]-10,150,150,.42*li);G.glow(0,b[0]+6,b[1]-30,60,60,.4*li)}x.restore();
