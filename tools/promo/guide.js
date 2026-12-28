@@ -78,7 +78,7 @@ const SC=l=>{const hu=l==='hu',x=(a,b)=>hu?a:b,at=(d,n)=>`hideMM();go('idle');fo
  // 6. veszélyek
  {id:'rob',kez:1,ch:6,js:at(900,5)+`;delete window.__keep;S.fuel=290`,w:2.5,n:9,f:2.15,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:[x('Veszély: a gép elpusztulhat','Danger: the machine can be lost'),x('Figyeld a páncélt, a hőt és a nyomást','Watch the armor, heat and pressure')],s:[[0,'rumble',1.6],[4,'boom',1.6]]},
  {id:'grm',ch:6,js:own('gromor').js,w:.3,n:16,f:1.6,mid:own('gromor').mid,cap:[x("5150 km: Gro'Mor","5,150 km: Gro'Mor"),x('Lopakodj csendben, és gyűjtsd össze a pikkelyt','Sneak quietly and collect the scale')],s:[[0,'rumble',2],[2,'hit'],[10,'rumble',2]]},
- {id:'koz',ch:6,js:own('kozep').js,w:1.1,n:9,x:.2,f:2.1,cap:[x('A cél: a Föld közepe','The goal: the center of the Earth'),x('6371 km mélyen nincs súlyod','6,371 km down you weigh nothing')],s:[[0,'hum',4.2]]},
+ {id:'koz',ch:6,js:own('kozep').js,mid:own('kozep').mid,w:1.6,n:9,x:.2,f:2.1,cap:[x('A cél: a Föld közepe','The goal: the center of the Earth'),x('6371 km mélyen nincs súlyod','6,371 km down you weigh nothing')],s:[[0,'hum',4.2]]},
  {id:'vege',js:own('szem').js.replace(/\[\[0,88\.6,[\d.]+,1\.25/,'[[0,88.6,99,.7'),w:.3,n:12,x:.3,logo2:[x('Próbáld ki ingyen','Try it for free'),x('Magyarul és további 11 nyelven','In English and 11 other languages'),'drillbear.vercel.app'],s:[]}];
  for(const s of L){s.js=`window.__len=${(s.n*B).toFixed(3)};`+s.js;if(s.logo2){s.end=s.logo2;s.at=.5}}
  return L};

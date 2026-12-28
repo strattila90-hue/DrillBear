@@ -6,17 +6,18 @@ const {chromium}=require('playwright'),fs=require('fs');
 const OUT=process.argv[2]||'raw',ONLY=process.argv[3]||'',URL=process.env.URL||'http://localhost:8000/';fs.mkdirSync(OUT,{recursive:true});
 // mindig nappali kép: olyan időzóna, ahol épp dél van
 const off=12-new Date().getUTCHours(),TZ=off===0?'Etc/GMT':'Etc/GMT'+(off>0?'-':'+')+Math.abs(off);
-const rich=`go('idle');S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cash=48500000;S.bd={s:5,b:4,v:4,m:4};S.cg={};`;
-const dive=d=>`hideMM();tab=0;view();S.x=0;S.tn=[[0,0,0,${d}]];S.tr=[['D',${d}]];S.depth=${d};S.max=${d};S.u.h=8;S.u.t=5;S.hp=100;S.cash=48500000;S.fuel=tank();go('D')`;
-/* a „lassú képkocka” üzenet a képfelvételről szól, nem a játékról: ne kerüljön a képekre */const NOSLOW=`{const o=toast;toast=(m,...a)=>/Slow frames|Lassúság/.test(m)?0:o(m,...a)}`;
+/* a gép minden darabja azonos szintű, különben a 10 szint anyagai összekeverednének a képen */const lev=n=>`for(const k in S.u)S.u[k]=Math.min(${n},U[k]?U[k][1].length-1:4);S.hf=S.u.f;`;
+const rich=`${lev(5)}go('idle');S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cash=48500000;S.bd={s:5,b:4,v:4,m:4};S.cg={};`;
+const dive=(d,n=5)=>`hideMM();${lev(n)}tab=0;view();S.x=0;S.tn=[[0,0,0,${d}]];S.tr=[['D',${d}]];S.depth=${d};S.max=${d};S.hp=100;S.cash=48500000;S.fuel=tank();go('D')`;
+/* a „lassú képkocka” üzenet a képfelvételről szól, nem a játékról: ne kerüljön a képekre */const NOSLOW=`REL.find=()=>false;{/* a véletlenül talált relikvia ablaka eltakarná a képet */const o=toast;toast=(m,...a)=>/Slow frames|Lassúság/.test(m)?0:o(m,...a)}`;
 const SC=[ // [név, kód, várakozás ms]
  ['menu',`showMM()`,2500],
  ['lang',`showMM();MM2.open('lang')`,1500],
  ['start',`hideMM();tab=0;view()`,3500],
  ['dive1',dive(900),5500], // ekkor látszik a bányatörténeti kártya
- ['dive2',dive(2500),12000],
- ['workshop',`hideMM();${rich}BP.sub='g';tab=1;view()`,3000],
- ['depot',`hideMM();${rich}tab=3;view()`,5000],
+ ['dive2',dive(2500,9),12000],
+ ['workshop',`hideMM();${rich}S.cash=4.85e9;BP.sub='g';tab=1;view()`,3000],
+ ['depot',`hideMM();${rich}S.cg={'Vasérc':60000,'Kavics':24000};tab=3;view()`,5000],
  // a főmenü képe feliratok és gombok nélkül: a fejléckép háttere (utolsó, mert a stílusa ott marad)
  ['eye',`showMM();MM2.close();document.head.insertAdjacentHTML('beforeend','<style>#mm *{visibility:hidden!important}#mm canvas{visibility:visible!important}</style>')`,2500]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

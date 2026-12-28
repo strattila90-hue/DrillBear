@@ -39,7 +39,7 @@ const SC=l=>[
  {id:'muhely',js:`hideMM();${rich}S.cash=9e12;BP.sub='g';tab=1;view()`,w:2,n:6,mid:['d','h','f','t','d','c'].map((k,i)=>[.1+i*.13,`for(let i=0;i<${2+i};i++)buy('${k}');view()`]),cap:['Fejleszd a gépedet','Upgrade your machine'],cam:[1,.5,0,1.06,.5,.2],s:[[.5,'clank'],[1.15,'clank'],[1.8,'clank'],[2.45,'clank'],[3.1,'clank'],[3.75,'clank']]},
  {id:'robbanas',js:`${at(900,5)};delete window.__keep;S.fuel=290`,w:2.5,n:8,f:2.15,mid:[[.02,`DMG.explode(CDN.TX.why,NUK.info())`]],cap:['Vigyázz: a gép felrobbanhat','Careful: the machine can blow up'],cam:[1,0,0,1.1,.2,.1],s:[[0,'rumble',1.4],[4,'boom',1.6]]},
  {id:'gromor',js:grm+at(5150e3,9)+`;S.ep={m:255};go('idle')`,w:.3,n:16,f:1.6,mid:[[0,steal]],cap:["Lopakodj el Gro'Mor mellett!","Sneak past Gro'Mor!"],cam:[1,.5,.4,1.03,.5,.45],s:[[0,'rumble',2],[2,'hit'],[10,'rumble',2]]},
- {id:'kozep',js:`${at(5600e3,9)};FLIP.start(true)`,w:1.1,n:8,x:.2,f:2.3,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
+ {id:'kozep',js:`${at(5600e3,9)}`,w:1.6,mid:[[0,`FLIP.start(true);FLIP.t0-=1100`]],n:8,x:.2,f:2.3,cap:['A Föld közepén nincs súlyod','At the centre of the Earth you weigh nothing'],cam:[1,.5,.5,1.08,.5,.5],s:[[0,'hum',4.8]]},
  ...['es','ar','ru','ja','hi','de','zh','uk'].map((k,i,A)=>({id:'ny_'+k,js:`showMM()`,w:1.6,n:1,lang:k,cap:['12 nyelven','In 12 languages'],co:i?i===A.length-1?'o':'-':'i',cam:[1,.5,.4,1.05,.5,.4],s:[[0,'hit']]})),
  {id:'szem',js:film([[0,88.6,8,1.25]]),w:.3,n:8,x:.3,cam:[1,.5,.5,1,.5,.5],s:[[0,'whoosh',.8]]},
  {id:'vege',js:film([[0,93.6,22]]),w:.3,n:22,cam:[1,.5,.5,1,.5,.5],end:['Próbáld ki ingyen · 12 nyelven','Try it for free · 12 languages'],at:6.72,s:[]}];
