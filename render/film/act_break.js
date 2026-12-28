@@ -23,7 +23,7 @@ const put=(t,dr,hot)=>{const x=G.x,fl=.85+.15*F.n1(t*29);x.save();if(Q[2]<-.12){
  G.glow(1,M.TIP[0]-40,M.TIP[1],210*hot+60,170*hot+50,.6*fl*hot);G.glow(0,M.TIP[0]-14,M.TIP[1],80,64,.9*fl*hot);for(let k=1;k<3;k++){G.glow(0,M.LAMP[0],M.LAMP[k],46,46,.75);G.glow(1,M.LAMP[0]+70,M.LAMP[k],170,70,.32)}G.glow(1,M.HUB[0],M.HUB[1],60,60,.6)};
 // a fúrófej forgása: a feltöréskor teljes sebességgel, földet érés után lassulva megáll; a képkocka száma (egy negyed fordulat = 8 kocka)
 const MH=[];for(let k=0;k<8;k++)MH.push('mh'+k);let hd=0;
-const spin=t=>{const s=N.SPIN,u=F.cl(t-s[1],0,s[2]-s[1]);return Math.floor(32*s[0]*(Math.min(t,s[1])+u-u*u/(2*(s[2]-s[1]))))&7};A.spinf=spin;
+const spin=t=>{const s=N.SPIN,u=F.cl(t-s[1],0,s[2]-s[1]);return Math.floor(48*s[0]*(Math.min(t,s[1])+u-u*u/(2*(s[2]-s[1]))))&7};A.spinf=spin;
 const DR=[];for(let k=0;k<8;k++)DR.push('md'+k);
 const shadow=a=>{const x=G.x;x.fillStyle='#050302';G.al(.6*a);x.beginPath();x.ellipse(Q[0]+(.5-Q[3])*LG*M.K-20,N.EDGE+2,330,17,0,0,7);x.fill();x.globalAlpha=1};
 const steam=(t,a)=>{for(let j=0;j<2;j++)for(let k=0;k<8;k++){const p=(t*.42+k/8+j*.06)%1,X=Q[0]+(M.CHIM[j][0]-Q[3]*LG)*M.K,V=N.EDGE+(M.CHIM[j][1]-HG)*M.K;G.puff(0,X-70*p*p+12*F.n1(k*3+t+j*9)*p,V-150*p,8+20*p+6*h(k+j),p,.6*a)}};

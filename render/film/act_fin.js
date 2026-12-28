@@ -5,7 +5,7 @@
 const F=W.FTL,G=W.FSTG,D=W.FILM,C=D.CAM,N=D.FIN,A=W.FSC,P=W.PIX,h=F.h,HH=P.HH,PI2=Math.PI*2;
 const EYE=[0x040305,0x24100a,0x5e2a0c,0xa45f12,0xe09a24,0xffcb56,0xffe99a,0xfffbe6],ROC=[0x040305,0x0f0b0c,0x201715,0x382a22,0x58443a,0x86705a,0xbda57c,0xf6e2b0];
 // ---- a játék gépe a képpontos kép fölött: (X,V) a közepe a képpontos képen, a: dőlés, sz: a hossza ott, z: a kép nagyítása ----
-const mach=(X,V,a,sz,z,al)=>{const x=G.x,q=z*G.w/P.w;x.save();G.scr();x.translate(G.w/2+(X-P.w/2)*q,G.h/2+(V-P.h/2)*q);x.rotate(a);const s=sz*q/529;x.scale(s,s);x.translate(-393,-215);G.al(al);G.sp('d7',0,0);x.globalAlpha=1;G.glow(0,398,264,60,60,.6*al);G.glow(1,350,383,60,60,.6*al);G.glow(1,446,383,60,60,.6*al);x.restore()};
+const mach=(X,V,a,sz,z,al,t)=>{const x=G.x,q=z*G.w/P.w;x.save();G.scr();x.translate(G.w/2+(X-P.w/2)*q,G.h/2+(V-P.h/2)*q);x.rotate(a);const s=sz*q/529;x.scale(s,s);x.translate(-393,-215);G.al(al);G.rig(0,0,t);x.globalAlpha=1;G.glow(0,398,264,60,60,.6*al);G.glow(1,331,392,60,60,.6*al);G.glow(1,465,392,60,60,.6*al);x.restore()};
 // ---- a belső mag előtt: tömör, izzó kőzet zárul a gépre, a hatalmas nyomástól reped; számok: N.CORE ----
 let RK=null,rw=0,rh=0;
 // a kőzetfal képe egyszer készül el: a játék belső mag anyaga, csak a mag felől kap fényt
@@ -27,7 +27,7 @@ A.core=t=>{const x=G.x,w=G.w,H=G.h,Q=N.CORE,z=Math.min(w,H)/390,cx=w/2,cy=H*.6,s
  // a mag fénye alulról
  const pu=1+.12*F.ss(t,3,4.6)+.04*Math.sin(t*2.6);G.glow(2,cx,cy+36*z,250*z*pu,210*z*pu,.55);G.glow(1,cx,cy+36*z,150*z*pu,120*z*pu,.75);G.glow(0,cx,cy+36*z,86*z*pu,64*z*pu,.95);G.glow(4,cx,cy+36*z,46*z*pu,34*z*pu,.9);
  // a gép: a fejénél és a test mentén, ahol a fal hozzáér, szikrázik
- x.save();x.translate(cx+(G.calm?0:F.n1(t*43)*1.2*z),ty);x.scale(Q.K*z,Q.K*z);x.translate(-398,-480);G.sp('d7',0,0);G.glow(1,398,470,120,120,.8);G.glow(0,398,480,50,44,1);G.glow(0,350,383,40,40,.8);G.glow(0,446,383,40,40,.8);G.glow(0,398,264,30,30,.6);G.spark(50,398,476,t+3,460,-200,-2.9,-.24,3,31);
+ x.save();x.translate(cx+(G.calm?0:F.n1(t*43)*1.2*z),ty);x.scale(Q.K*z,Q.K*z);x.translate(-398,-480);G.rig(0,0,t);G.glow(1,398,470,120,120,.8);G.glow(0,398,480,50,44,1);G.glow(0,331,392,40,40,.8);G.glow(0,465,392,40,40,.8);G.glow(0,398,264,30,30,.6);G.spark(50,398,476,t+3,460,-200,-2.9,-.24,3,31);
  for(let q=0;q<6;q++){const X=398+(q&1?70:-70),Y=20+q*62;G.glow(1,X,Y,34,60,.75*sq);if(sq>.15)G.spark(12,X,Y,t+q,260,500,q&1?-2.6:-.5,q&1?-1.4:-1.7,2.4,q*17)}x.restore();
  // a falról lepattanó lapok
  x.strokeStyle='#160904';x.lineWidth=1.4*z;for(let q=0;q<26;q++){const T=.5+.5*h(q),u=t+h(q+2),c=Math.floor(u/T),p=u-c*T,e=q*3+c*7,sd=h(e)>.5?1:-1,X=wall(ty-240*z*h(e+1),sd,cx,ty,z,sq)-sd*4*z,V=ty-250*h(e+1)*z+260*z*p*p,r=(1.4+4.4*h(e+3))*z,o=e+p*5;x.fillStyle=h(e+4)>.5?'#b8702e':'#5a2a10';x.beginPath();for(let n=0;n<6;n++){const a=n*1.047+.7*h(e+n+9),b=r*(.45+.75*h(e+n)),q=Math.cos(a)*b*1.5,g=Math.sin(a)*b*.8;x.lineTo(X+q*Math.cos(o)-g*Math.sin(o),V+q*Math.sin(o)+g*Math.cos(o))}x.closePath();G.al(F.ss(t,.8,1.6)*(1-F.ss(V,ty+6*z,ty+44*z)));x.fill();x.stroke()}x.globalAlpha=1;
@@ -54,6 +54,6 @@ A.wake=(t,d)=>{const zz=1.02+.05*F.ss(t,0,5),u=P.u,w=P.w,H=P.h,cx=P.cx,cy=P.cy+H
  // a gép súlytalanul lebeg a szem előtt
  const X=cx-Math.min(w*.3,56*u)+Math.sin(t*.8)*3*u,Y=cy-Math.min(H*.3,104*u)+Math.sin(t*1.3)*3*u;P.rad(X,Y-10*u,24*u,24*u,60);
  for(let k=0;k<46;k++){const y=(h(k)*H-t*(5+9*h(k+3))*u+H*3)%H,x=h(k+7)*w+Math.sin(t*.6+k)*3*u;const v=60+150*h(k+1)*(.3+.7*op),i=(y|0)*w+(x|0);if(x>=0&&x<w&&T[i]<v*.6&&!(Math.abs(x-cx)<R&&Math.abs(y-cy)<B*op))P.pt(x,y,v,1)}
- G.pix(zz,0,0);mach(X,Y,.34+.08*Math.sin(t*.9),58*u,zz,.95);
+ G.pix(zz,0,0);mach(X,Y,.34+.08*Math.sin(t*.9),58*u,zz,.95,t);
  G.fill('#ffe2a8',.8*(1-F.ss(t,0,.3)));G.fill('#000',F.ss(t,4.75,5.3));};
 })(window);

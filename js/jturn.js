@@ -31,16 +31,16 @@ function build(){const P=[],parts={};let F=null;
    const m=v(s[0],(s[1]+s[2])/2,0,1,0,0,s[0],0,cap>1?0:.5,0,wf(s[0]),1,2);for(let j=0;j<N;j++)q(m,r[j],r[(j+1)],m)}};
  const box=(b,lift,front)=>{const[a0,a1,h0,h1,z,w]=b,n=Math.max(1,Math.ceil((a1-a0)/2));
   for(const s of[1,-1])for(let i=0;i<n;i++){const x0=a0+(a1-a0)*i/n,x1=a0+(a1-a0)*(i+1)/n,p=v(x0,h0,s*z,0,0,s,x0,h0,0,0,w,lift,0),r=v(x1,h0,s*z,0,0,s,x1,h0,0,0,w,lift,0),t=v(x1,h1,s*z,0,0,s,x1,h1,0,0,w,lift,0),u=v(x0,h1,s*z,0,0,s,x0,h1,0,0,w,lift,0);if(s>0)q(p,u,t,r);else q(p,r,t,u)}
-  const f=front||[a1-Math.min(.45,(a1-a0)*.4),a1-.06,h0,h1];// homloklap: a saját végének festése
+  if(front===0)return;/* nyitott végű: nincs homloklap */const f=front||[a1-Math.min(.45,(a1-a0)*.4),a1-.06,h0,h1];// homloklap: a saját végének festése
   const p=v(a1,h0,z,1,0,0,f[0],f[2],0,0,w,lift,0),r=v(a1,h0,-z,1,0,0,f[1],f[2],0,0,w,lift,0),t=v(a1,h1,-z,1,0,0,f[1],f[3],0,0,w,lift,0),u=v(a1,h1,z,1,0,0,f[0],f[3],0,0,w,lift,0);q(p,u,t,r)};
- const post=o=>{const N=14,[a,r,h0,h1]=o,A=[],B=[];for(let j=0;j<=N;j++){const g=j/N*TAU,c=Math.cos(g),e=Math.sin(g);A.push(v(a+r*c,h0,r*e,c,0,e,a+r*c,h0,0,0,1,1,.3));B.push(v(a+r*c,h1,r*e,c,0,e,a+r*c,h1,0,0,1,1,.3))}for(let j=0;j<N;j++)q(A[j],A[j+1],B[j+1],B[j])};
+ const post=(o,oz=0,w=1,li=1)=>{const N=14,[a,r,h0,h1]=o,A=[],B=[];for(let j=0;j<=N;j++){const g=j/N*TAU,c=Math.cos(g),e=Math.sin(g);A.push(v(a+r*c,h0,oz+r*e,c,0,e,a+r*c,h0,0,0,w,li,.3));B.push(v(a+r*c,h1,oz+r*e,c,0,e,a+r*c,h1,0,0,w,li,.3))}for(let j=0;j<N;j++)q(A[j],A[j+1],B[j+1],B[j])};
  const one=()=>1,nul=()=>0,b0=D.BEL[0][0],b1=D.BEL[D.BEL.length-1][0];
  part('sup');post(D.POST[5]);post(D.POST[0]);tube(D.BOIL,D.BOIL_N,one,true);post(D.POST[1]);post(D.POST[2]);post(D.POST[3]);box(D.BOX[0],1);box(D.BOX[1],1);post(D.POST[4]);box(D.BOX[2],1);
  part('low');for(const b of D.LOW)box(b,1);
  part('rear');tube(D.REAR,D.REAR_N,one,2);/* sötét homlokfal a harmonika mögött */
  part('bel');const bw=a=>1-ss((a-b0)/(b1-b0));tube(D.LINER,D.BEL_N,bw,0,1);tube(D.BEL,D.BEL_N,bw,0);
  part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);
- part('truss');box(D.TRUSS[0],0,D.PLATE);box(D.TRUSS[1],0,D.PLATE);
+ part('truss');for(const b of D.TRUSS)box(b,0,0);for(const l of D.LEG)for(const z of[-D.LEG_Z,D.LEG_Z])post(l,z,l[4],0);/* v8.02: valódi, kerek teleszkópos oszlopok mind a négy talpon */
  // két lánctalp (0: z<0, 1: z>0) × két egység: külső és belső oldallap; a futófelület és a láncszalag pontjait a talp() írja
  G={trk:[]};const M=W.GMDATA?W.GMDATA.TRK_SEG:72;
  for(let s=0;s<2;s++)for(let u=0;u<2;u++){part('t'+s+u);const t=D.TRK[u],z0=(s?1:-1)*D.TRK_Z[s?0:1],z1=(s?1:-1)*D.TRK_Z[s?1:0],B=D.TRK_B,w=t[2],n=3,tr=[],l1=[],l0=[];
@@ -108,7 +108,7 @@ function capture(x,draw,OUT,sc){const w=x.canvas.width|0,h=x.canvas.height|0,B=D
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.setTransform(s,0,0,s,S.ox,S.oy);
  const o=M.mo,bd=J.bd,bc=J.bc,bs=J.bs;M.gl.length=0;o.GL=M.gl;o.lamp=()=>{};J.bd=0;J.bc=1;J.bs=0;if(W.SUSPB)SUSPB.cur=1;
  M.baking=true;/* a lámpák fényudvara ilyenkor csak a gép képpontjaira kerül (js/vlight.js halo) */try{J.rend(g,q=>draw(q,o),OUT);if(M.V){/* a géptesten ülő, világ-rétegű rátétek (oxigéntartály, porszemcse-generátor) is a képre kerülnek */const V=M.V,q={x:g,K:s/J.scale(),dt:0,o:null,ts:V.ts,cx:0,cy:0,rx:V.rx,ry:V.ry,bm:{a:s,b:0,c:0,d:s},lw:(a,b)=>[S.ox+a*s,S.oy+(b-(W.TBM&&TBM.L&&TBM.on()?TBM.L:0))*s]};g.save();g.setTransform(1,0,0,1,0,0);try{if(W.O2&&O2.draw)O2.draw(q);if(W.SPG&&SPG.draw)SPG.draw(q)}catch(e){}g.restore()}}
- finally{J.bd=bd;J.bc=bc;J.bs=bs;if(W.SUSPB)SUSPB.cur=0}
+ finally{M.baking=false;J.bd=bd;J.bc=bc;J.bs=bs;if(W.SUSPB)SUSPB.cur=0}
  M.tc.baseTexture.setSize?M.tc.baseTexture.resource.resize(w,h):0;M.tc.baseTexture.update();M.caps++;return true}
 let shs=null;
 function shadow(x,yaw,K){const q=D.SH;if(!shs){shs=mkc(128,32);const g=shs.getContext('2d');g.setTransform(1,0,0,.25,0,0);const r=g.createRadialGradient(64,64,4,64,64,63);r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.55,'rgba(0,0,0,.62)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
