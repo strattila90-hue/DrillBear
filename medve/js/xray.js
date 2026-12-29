@@ -39,7 +39,8 @@ export function xray(model) {
   walk(model.nodes.hull, false);
   let mode = 0;                                                               // 0 tömör, 1 átmenet, 2 röntgen
   return {
-    warm: () => { for (const q of L) { q.o.material = q.cut; q.g.visible = true; } return () => { for (const q of L) { q.o.material = q.base; q.g.visible = false; } mode = 0; }; },
+    /* csak tömör gépen: ha közben bekapcsolták a röntgenképet, az árnyalói már használatban vannak */
+    warm: () => { if (mode) return () => {}; for (const q of L) { q.o.material = q.cut; q.g.visible = true; } return () => { for (const q of L) { q.o.material = q.base; q.g.visible = false; } mode = 0; }; },
     /* v: 0 = tömör gép … 1 = röntgenkép; igaz, ha az árnyékot is újra kell rajzolni */
     set(v) {
       scan.value = FROM + (TO - FROM) * v; const m = v <= 0 ? 0 : v >= 1 ? 2 : 1;

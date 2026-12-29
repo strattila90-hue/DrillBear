@@ -75,7 +75,7 @@ export function stage(canvas, model, tex, calm) {
   const mark = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffb050, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false })); mark.visible = false; mark.renderOrder = 9; scene.add(mark); let markT = 0;
 
   const now = { az: 38, el: 9, near: 0, rpm: 0, yaw: 0, s: 0, arm: 0, door: 0, xr: 0 }, want = { ...now, rpm: calm ? 0 : 10 };   // arm: páncél fel, door: ajtó nyitva, xr: röntgenkép (0…1)
-  const S = { now, want, auto: !calm, lap: 0, vaz: 0, held: false, onFrame: null, dirty: true, insets: { top: 60, bottom: 60 } };
+  const S = { now, want, auto: !calm, lap: 0, vaz: 0, held: false, fr: { n: 0, s: 0, j: 0 }, onFrame: null, dirty: true, insets: { top: 60, bottom: 60 } };
   let W = 1, H = 1, dpr = 1, cap = Math.min(2, self.devicePixelRatio || 1), ph = .35, wind = 0, heat = 0, smooth = 0, count = 0;
 
   function size() {
@@ -148,7 +148,7 @@ export function stage(canvas, model, tex, calm) {
   const ease = (k, dt, f, eps) => { const d = want[k] - now[k]; if (!d) return false; now[k] = Math.abs(d) < eps ? want[k] : now[k] + d * (1 - Math.exp(-dt * f)); return true; };
   /* kapcsoló: egyenletesen halad a két állása között, „kevesebb mozgás” mellett azonnal vált */
   const turn = (k, to, d) => { const e = to - now[k]; if (!e) return false; now[k] = calm || Math.abs(e) <= d ? to : now[k] + Math.sign(e) * d; return true; };
-  let last = 0, posed = false, off = false;
+  let last = 0, posed = false, off = false, was = false;          // was: az előző képkocka is rajzolt, a kettő közti idő mérhető (S.fr: a játék hibajelentéséhez)
   function step(dt) {
     let ch = S.dirty;
     if (S.auto) { const d = dt * 10; want.az += d; S.lap += d; if (S.lap >= 360) S.auto = false; }
@@ -181,7 +181,7 @@ export function stage(canvas, model, tex, calm) {
   function frame(t) {
     if (off) return;
     requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = clamp(raw, 0, .05); last = t;   // az első képkocka ideje a start elé is eshet
-    if (step(dt)) { render(dt); if (!S.fixed) govern(raw); } else count = 0;
+    if (step(dt)) { render(dt); if (!S.fixed) govern(raw); if (was && raw < 1) { S.fr.n++; S.fr.s += raw; if (raw > .05) S.fr.j++; } was = true; } else { count = 0; was = false; }
   }
   /* melyik részre koppintottak (x, y: -1…1 a képen); csak nyitott vagy áttetsző gépen */
   S.pick = (x, y) => {

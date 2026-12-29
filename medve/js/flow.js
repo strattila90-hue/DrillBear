@@ -65,7 +65,7 @@ export const EXTRA = 5, LAST = CAP + EXTRA, END = LAST + WAY[1].w;              
 /* egy forduló állása: a raktár (m³), a tartály (0…1), és hogy hol tart: 'fill' | 'full' | 'home' */
 export function trip(D, o = {}) {
   D = clamp(D, 0, END); o.hold = clamp(D - WAY[0].w, 0, CAP); o.fuel = clamp(1 - energy(Math.min(D, LAST)) / (FUEL.H * FUEL.ETA * FUEL.V), 0, 1);
-  o.stage = D >= END ? 'home' : D - TURN > CAP ? 'full' : 'fill'; return o;
+  o.stage = D >= END ? 'home' : o.hold > CAP - 1e-9 ? 'full' : 'fill'; return o;
 }
 
 /* Hol tart az a szemcse, amelyet e térfogatnál vájt ki a fej, amikor már D-nél járunk? o-ba ír: x, y, z, r (szórás), k (szakasz), u (0…1 a szakaszon).

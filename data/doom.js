@@ -19,6 +19,7 @@ W.DOOMDATA=F({
  TAIL:-13.72,         // a gép fara
  N:48,                // szeletek
  PPM:34,              // a sütött roncs képpont/m
+ KEEP:8,              // ennyi megmaradó roncs képe marad a tárban (a sírkövek listája is legfeljebb 8, js/damage.js)
  CR_MIN:.42,CR_LEN:.22, // a legjobban behorpadt szelet magassága; a hossz rövidülése
  // --- kövek ---
  ROCKS:34,RK:F([.7,2.1]),RK_IMG:6,DROP:F([4,10]),G:9.81,

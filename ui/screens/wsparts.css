@@ -42,8 +42,10 @@
 #v .wph>.wpr{grid-column:2;grid-row:1/3}#v .wph>.wpa{grid-column:1;grid-row:1}#v .wph>.tstIn{grid-column:1/-1;margin:0}
 #v .wpg.dx .wph>.wpr,#v .wpg.dx .wph>.wpa{grid-column:1;grid-row:auto}#v .wpx .du-btn--compact{flex:0 1 auto;margin-left:auto}
 #v .wpx .du-btn--compact{min-height:32px;padding:3px 9px;font-size:12.5px;letter-spacing:0}
-@media (max-width:400px){#v .wpx .du-btn--compact{padding:3px 5px;font-size:12px}.wpnx img{width:36px}.wpnx .icn{display:none}
- #v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 1 auto!important;flex-wrap:wrap;justify-content:center;gap:0 6px;max-width:calc(100% - 62px)!important;line-height:1.1}}
+@media (max-width:400px){#v .wpx .du-btn--compact{padding:3px 5px;font-size:12px}.wpnx img{width:36px}.wpnx .icn{display:none}}
+/* „Mindent rendbe”: telefonon az ár a felirat mellé, vagy ha nem fér, alá kerül; a felirat szava nem törik */
+@media (max-width:480px){#v.wsv:has(>.wsN) .wsQ .wsQb{flex:0 1 auto!important;flex-wrap:wrap;justify-content:center;align-content:center!important;gap:0 6px!important;max-width:calc(100% - 62px)!important;padding:4px 12px!important;line-height:1.1!important}
+ #v.wsv:has(>.wsN) .wsQb small{white-space:nowrap}}
 .wpg.dx{grid-template-rows:1fr}.wpg.dx>.wpcs{display:none}
 #v .wpg.dx .wph{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) auto auto}
 .wpdt .bpt{width:100%;font-size:13px}.wpdt .bpt td,.wpdt .bpt th{padding:4px}
