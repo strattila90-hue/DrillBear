@@ -10,14 +10,14 @@
 <title>M.E.D.V.E. 01 körbejárása</title>
 <meta name="claude:search" content="Interactive 3D viewer of the M.E.D.V.E. 01 (B.E.A.R. 01) steampunk drilling machine from the game DrillBear, standing in a brick hangar. Visitors walk around it with sliders: orbit, height, zoom, drill speed, joint angle and a transformation from surface to drilling mode. Dark iron and copper console, in Hungarian and English. Also known as a 3D turntable, model viewer or 360 view.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Járd körbe a DrillBear fúrógépét: hat csúszkával forgathatod, közelebb léphetsz, megpörgetheted a fúrófejet, és a felszíni alakból fúró alakba válthatod.">
+<meta name="description" content="Járd körbe a DrillBear fúrógépét: csúszkákkal forgathatod, közelebb léphetsz, felnyithatod a páncélját és az ajtaját, és megnézheted belülről, fúrás közben.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="icon" type="image/png" href="img/ikon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DrillBear">
 <meta property="og:url" content="https://drillbear.vercel.app/medve/">
 <meta property="og:title" content="Járd körbe a DrillBear fúrógépét 3D-ben!">
-<meta property="og:description" content="Csúszkákkal körbejárhatod, közelebb léphetsz, megpörgetheted a fúrófejet, és behúzhatod a futóművet. Letöltés és regisztráció nélkül, telefonon is.">
+<meta property="og:description" content="Csúszkákkal körbejárhatod, felnyithatod a páncélját és az ajtaját, és belülről is megnézheted, hogyan jut a kőzet a raktárba. Letöltés és regisztráció nélkül, telefonon is.">
 <meta property="og:image" content="https://drillbear.vercel.app/medve/img/link.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,6 +56,7 @@
     <div class="ctl"><label for="rpm">Fúrófej</label><output for="rpm" id="rpm-o"></output><input id="rpm" type="range" min="0" max="60" step="1" value="10"></div>
     <div class="ctl"><label for="yaw">Csukló</label><output for="yaw" id="yaw-o"></output><input id="yaw" type="range" min="-22" max="22" step="1" value="0"></div>
     <div class="ctl gear"><label for="s">Futómű</label><output for="s" id="s-o"></output><input id="s" type="range" min="0" max="100" step="1" value="0"></div>
+    <div class="sw"><button id="arm" type="button" aria-pressed="false"><i></i><span>Páncélzat</span></button><button id="door" type="button" aria-pressed="false"><i></i><span>Ajtó</span></button><button id="xr" type="button" aria-pressed="false"><i></i><span>Belső nézet</span></button></div>
     <button id="reset" type="button">Alaphelyzet</button>
   </form>
 </main>

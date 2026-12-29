@@ -1,6 +1,6 @@
 # Terv: a 3D-nézet új kapcsolói (páncél, ajtó, belső nézet)
 
-Állapot: jóváhagyásra vár. Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
+Állapot: jóváhagyva és megépítve (v8.15). Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
 
 ## Mit lát a játékos
 Három új kapcsoló a csúszkák mellett:
@@ -31,3 +31,12 @@ Három új kapcsoló a csúszkák mellett:
 - Nyitott ajtó vagy felemelt páncél mellett a belső nézet előbb mindent visszacsuk.
 - „Kevesebb mozgás” mellett a kapcsolók azonnal váltanak, a szemcsék állnak.
 - Tesztek: 0 fordulat, legnagyobb fordulat, hibás bemenet, tömegmegmaradás; minden nyelven kiférő feliratok telefonon és laptopon.
+
+## Mi lett másképp az építés közben
+- **A raktár 17,5 t-t bír, nem 23-at.** A behúzott megfigyelőárboc a raktár közepén áll, ezért a tartály az árboc aknáját körülveszi: 8,45 m³ laza kőzet fér bele. A kijelző mindig tonnát ír, a százalékra nem volt szükség.
+- **A tartály, a turbina és a generátor hátul, a kazán mögött és alatt van.** A raktár alatti helyet a behúzott lánctalpak foglalják el. A hajtómű gőzturbina, mert a gépben kazán van.
+- **A hajtótengely a két lánctalpakna közötti keskeny gerincben fut**, a csuklónál kardánnal, a fejnél fogaskerékpárral.
+- **A kőzet zárt csigákon megy fel, a két kocsi között a csukló tengelyében ejtve át**, így kanyarban sem szóródik ki.
+- **A páncél két-két szárnya a tető gerincén nyílik fel**; az ajtó a szárnnyal együtt emelkedik.
+- Egy teljes kör (feltelik → a fölösleg hátul kihullik → kirakodás és tankolás) 24 fordulat/percnél kb. 53 mp.
+- További új fájlok: `medve/js/xray.js` (áttetsző burkolat, végigfutó fénysáv), `medve/js/kit.js` (térbeli alapformák).
