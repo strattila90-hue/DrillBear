@@ -154,9 +154,10 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 
 **Eltérés a tervtől:** 760 képpontnál keskenyebb kijelzőn a kártyán nem fér el külön pénz- és anyagsor görgetés nélkül. Itt csak az anyag sora látszik (vagy a pénzé, ha csak az hiányzik); az ár a gombon áll, hiány esetén pirosan.
 
-### 4. lépés: átnézés és kiadás
-- [ ] Hibakeresés a saját kódban, `node check.js`, teljes tesztfutás, teljes végigjátszás a kész játékkal.
-- [ ] `sw.js` `V`, `index.html` `VER`, `CLAUDE.md`; kiadás.
+### 4. lépés: átnézés és kiadás (kész)
+- [x] Saját kód átnézve; 14 100 véletlen lépés (kirakodás, vásárlás, eladás, újratöltés, gépvesztés): az anyag tömege végig megmaradt, NaN nem volt.
+- [x] Teljes végigjátszás a kész játékkal, két pályán: a Föld közepe 79,0 és 79,9 óránál (a mérőmodell 79,0–79,1-et mondott, a régi játék 90,8–91,2-t); elakadás és elveszett gép nem volt.
+- [x] `sw.js` `V`, `index.html` `VER`, `CLAUDE.md`, `README.md`; kiadás v8.19-ként (a szám tulajdonosi kérés).
 
 **Teljesítmény:** a félretevés csak kirakodáskor és vásárláskor fut, a képkockák alatt nincs új számítás.
 
@@ -172,4 +173,4 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 1. Terv: jóváhagyva.
 2. Számok és szabályok tesztekkel (`data/`, `core/`), a játékban még nem látszik: **kész.**
 3. Bekötés: műhelykártya, félretevés, automata tankolás, 12 nyelv: **kész.**
-4. Átnézés, teljes tesztfutás, új teljes végigjátszás a kész játékkal, majd kiadás.
+4. Átnézés, teljes tesztfutás, új teljes végigjátszás a kész játékkal, majd kiadás: **kész** (v8.19).
