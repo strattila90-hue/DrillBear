@@ -1,6 +1,6 @@
 # TERV – hajtogatott tér: a M.E.D.V.E. 01 tömegének és kapacitásának magyarázata
 
-Állapot: **megépült (v8.15).** Mind a négy lépés kész, az ellenőrzés eredménye a 9. pontban.
+Állapot: **megépült (v8.17).** Mind a négy lépés kész, az ellenőrzés eredménye a 9. pontban.
 
 ## 1. Miért kell
 A raktér valódi tartálya 3,2 × 2,2 × 1,95 m, azaz 13,7 m³ (`docs/TERV_3d_belso.md`). A tört kőzet 1,3-szor annyi helyet foglal, mint a tömör: a 4. szint 8 tonnája (3,9 m³) még bőven elfér, az 5. szint 30 tonnája (14,4 m³) már éppen kilóg. A 7. szinten 500 t érc kb. 241 m³, több, mint az egész gép; a 10. szinten 50 000 t kb. 24 100 m³. A 68 750 tonnás teli gép átlagos sűrűsége sokszorosa a legsűrűbb elemének, az ozmiuménak.

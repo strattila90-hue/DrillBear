@@ -36,7 +36,7 @@ nav{display:flex;align-items:center;gap:8px}
 #play:hover,#again:hover{filter:brightness(1.08)}
 #part{position:absolute;inset:auto 0 0;padding:34px var(--r) 12px var(--l);background:linear-gradient(180deg,transparent,rgba(12,9,7,.74) 62%,rgba(12,9,7,.9));pointer-events:none;transition:opacity .25s}
 #part b{display:block;font:700 20px/1.15 var(--title);color:var(--copper-hi)}
-#part p{margin:2px 0 0;max-width:62ch;font-size:15px;line-height:1.35;color:var(--parchment);min-height:2.7em}
+#part p{text-wrap:balance;margin:2px 0 0;max-width:62ch;font-size:15px;line-height:1.35;color:var(--parchment);min-height:2.7em}
 #part.swap{opacity:0}
 
 /* betöltés */
@@ -49,6 +49,7 @@ nav{display:flex;align-items:center;gap:8px}
 #load.off{opacity:0;pointer-events:none;transition:opacity .4s}
 #load.fail .bar,#load.fail #loadn,#again[hidden]{display:none}
 main:has(#load.fail) #desk{opacity:.4;pointer-events:none}
+main:has(#load:not(.off)) .sw{opacity:.4;pointer-events:none}   /* amíg a gép begurul, nincs mit nyitni */
 
 /* kezelőpult */
 #desk{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:2px;padding:10px var(--r) max(8px,env(safe-area-inset-bottom,0px)) var(--l);border-top:2px solid var(--bronze);
@@ -69,6 +70,14 @@ main:has(#load.fail) #desk{opacity:.4;pointer-events:none}
 .gear{grid-column:1/2}
 #reset{align-self:end;height:44px;border:1px solid var(--bronze);border-radius:5px;background:linear-gradient(180deg,#2A2C30,#1b1d20);color:var(--parchment);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,236,200,.14)}
 #reset:hover{border-color:var(--copper)}
+/* három kapcsoló: páncél, ajtó, belső nézet; bekapcsolva ég a lámpájuk */
+#desk>.sw{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:8px;margin-top:8px}
+.sw button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 6px;border:1px solid var(--bronze);border-radius:5px;background:linear-gradient(180deg,#2A2C30,#1b1d20);color:var(--parchment);font-size:calc(15px*var(--q,1));line-height:1.1;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,236,200,.14)}
+.sw button:hover{border-color:var(--copper)}
+.sw span{min-width:0}
+.sw i{flex:none;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#6b6257,#2b2621 70%);box-shadow:0 0 0 1.5px #0b0a09,0 0 0 2.5px var(--bronze)}
+.sw [aria-pressed=true]{border-color:var(--copper);background:linear-gradient(180deg,#4a3318,#2b1d10);color:var(--copper-hi);box-shadow:inset 0 2px 5px rgba(0,0,0,.55)}
+.sw [aria-pressed=true] i{background:radial-gradient(circle at 38% 32%,#fff3d2,#ffb23e 45%,#c4680f);box-shadow:0 0 0 1.5px #0b0a09,0 0 0 2.5px var(--copper-hi),0 0 10px 2px rgba(255,170,60,.65)}
 
 /* csúszka: süllyesztett vájat, réz gomb */
 input[type=range]{--p:0;--k:28px;--fill:calc(var(--k)/2 + (100% - var(--k))*var(--p));-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer;touch-action:none}
@@ -87,19 +96,24 @@ input.mid::-moz-range-track{background:linear-gradient(90deg,transparent calc(14
 @media(min-width:640px){
   #desk{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:20px;padding-top:12px;padding-bottom:12px}
   .gear{grid-column:auto}
+  #desk>.sw{grid-row:auto}
   #part{padding-bottom:18px}#part b{font-size:24px}#part p{font-size:16px;min-height:0}
   #reset{position:absolute;right:var(--r);bottom:calc(100% + 14px);padding:0 16px}
 }
 @media(min-width:1100px){
   #desk{padding-left:max(4vw,24px);padding-right:max(4vw,24px);column-gap:34px}
   header{padding-left:max(4vw,24px);padding-right:max(4vw,24px);padding-top:20px}
-  #part{padding-left:max(4vw,24px)}#reset{right:max(4vw,24px)}
+  #part{padding-left:max(4vw,24px)}#reset{right:max(4vw,24px)}#part p{max-width:min(62ch,100vw - 760px)}
+  /* széles kijelzőn a kapcsolók a kép jobb alsó sarkában állnak, az Alaphelyzet mellett */
+  #desk>.sw{position:absolute;grid-column:auto;right:calc(max(4vw,24px) + var(--rw,120px) + 10px);bottom:calc(100% + 14px);margin:0;grid-template-columns:repeat(3,auto)}
+  .sw button{padding:0 14px}
+  main:has(#load:not(.off)) .sw{visibility:hidden}
 }
 /* alacsony, fekvő telefon: a pult a kép mellé kerül */
 @media(max-height:480px) and (min-width:560px){
   main{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 300px}
   #desk{grid-template-columns:1fr 1fr;align-content:center;border-top:0;border-left:2px solid var(--bronze);overflow-y:auto;column-gap:16px}
-  .gear{grid-column:1/2}#reset{position:static}#part p{display:none}.marks span{display:none}h1{font-size:20px}
+  .gear{grid-column:1/2}#desk>.sw{grid-row:5;position:static}#reset{position:static}#part p{display:none}.marks span{display:none}h1{font-size:20px}
   input[type=range]{height:34px}
 }
 /* a játék ablakában (ui/screens/walk.js): a bezárógomb a játéké, a jobb felső sarokban; a kijelző kivágásait is az ablak hagyja ki */

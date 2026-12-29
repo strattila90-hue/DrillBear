@@ -43,11 +43,11 @@ export function rig(model) {
   const set = (n, m) => { N[n].matrix.copy(m); N[n].matrixWorldNeedsUpdate = true; };
   const shred = [0, 1, 2, 3].map(i => N['shred' + i].matrix.clone()), sides = [['L', 1], ['R', -1]];
 
-  /* forgó részek: a fej, a darálóhengerek, a szállítócsigák és a szélmérő (ph, wind: szög, rad) */
-  function spin(ph, wind) {
+  /* forgó részek: a fej, a darálóhengerek, a szállítócsigák és a szélmérő (ph, wind: szög, rad; aug: a külső csigák többletfordulata, rad) */
+  function spin(ph, wind, aug = 0) {
     set('drill', rx(-ph));
     for (let i = 0; i < 4; i++) set('shred' + i, mul(shred[i], ry(ph * 1.6 * (i % 2 ? 1 : -1))));
-    set('augL', mul(tr(0, 1.66, -.80), rx(ph * 2.2))); set('augR', mul(tr(0, -1.66, -.80), rx(-ph * 2.2)));
+    set('augL', mul(tr(0, 1.66, -.80), rx(ph * 2.2 + aug))); set('augR', mul(tr(0, -1.66, -.80), rx(-ph * 2.2 - aug)));
     set('anemo', mul(tr(-2.10, -.12, 4.07), rz(wind)));
   }
 
