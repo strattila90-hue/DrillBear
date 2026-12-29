@@ -2381,7 +2381,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Gáztartály lefúvatása": "Blow off the gas tank",
 "FEJKOPÁS": "BIT WEAR",
 "Hajtogatott tér": "Folded space",
-"Belső hely": "Space inside",
+"Belül": "Inside",
 "Ebből kívülről érződik": "Felt from outside",
 "150 tonna fölött a hajtogatott tér miatt a tömegnek kívülről csak egy része érződik, és a felfelé úthoz is csak ez számít.": "Above 150 tonnes, because of the folded space, only part of the mass is felt from outside, and only that part counts on the way up.",
 "A roncstelepi gép raktérfalában volt egy varratmentes fémlemez, amelyet senki nem tudott elvágni. Belül egymillió réteg van, mindegyik ezerszer vékonyabb a hajszálnál, köztük a vákuum energiája kisebb a semminél. Elég árammal ez széthajtja a teret, és egyszer kinyitva úgy marad: belül csarnoknyi hely nyílik, kívül a raktér ugyanakkora, és a súlynak is csak a töredéke érződik. A hatás valódi, Casimir-effektus a neve, de a mérhető ereje parányi. Az ilyen lemez kitalált.": "The cargo hold wall of the scrapyard machine contained a seamless metal plate that nobody could cut. It has a million layers, each a thousand times thinner than a hair, and the energy of the vacuum between them is less than nothing. With enough electricity this pushes space apart, and once opened it stays that way: inside there is room for a whole hall, outside the hold is still the same size, and only a fraction of the weight is felt. The effect is real, it is called the Casimir effect, but its measurable force is tiny. A plate like this is made up.",

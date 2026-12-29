@@ -51,7 +51,7 @@ A belső hely kiírásához: `V = max(13,7 m³; rakomány · 1,3 / 2700 kg/m³)`
 - A `mass()`-ból és a `calc().m`-ből él, ezért külön módosítás nélkül követi: emelkedés és haladás, lejtő (`js/hill.js`), esés és fék (`js/tunnels.js`), felállító (`js/hyd.js`), földet érés (`js/touchdown.js`), LIFT kötele (`js/lift.js`), felszínre toló karok (`js/surfpush.js`), feszítőtalpak (`js/uturn.js`), a terhelés kijelzése kN-ban (`js/wob.js`, `js/face.js`).
 - `ui/screens/store.js`: a tömeg sora a teljes tömeg, alatta 150 t fölött „Ebből kívülről érződik”. `js/lecture.js`: a képlethez tartozó külső tömeg, utána a teljes.
 - `data/desc.js`, `ui/screens/desc.js`: a leírás; akkor látszik, amikor a raktér vagy a tartály eléri a 6. szintet.
-- Műhely raktér-kártya (`js/blueprint.js`): „Belső hely” sor most és a következő szinten.
+- Műhely raktér-kártya (`js/blueprint.js`): „Belül” sor most és a következő szinten.
 - Szövegek 12 nyelven (`lang/*.js`).
 
 ## 6. Szélső esetek
@@ -72,3 +72,11 @@ A belső hely kiírásához: `V = max(13,7 m³; rakomány · 1,3 / 2700 kg/m³)`
 2. Számítás és teszt – kész.
 3. Bekötés és szövegek 12 nyelven – kész.
 4. Audit: teljes tesztfutás, mérés a végigjátszó programmal; `VER`, `V` és CLAUDE.md a kiadáskor.
+
+## 9. A 4. lépés (audit) eredménye
+- **Tempó** (`tools/playbot.js`, 7-es mag, a régi és az új számítás ugyanonnan indítva): 500 km-ről mindkettő 513,92 km-ig, 2900 km-ről mindkettő 2970,65 km-ig jutott; 5200 km-ről 61,1 km/h mindkettő. A játék elejétől indítva az 1000 km a régivel 21,08, az újjal 21,04 játékóra. A játékidő tehát nem változott.
+- **Teli gép felfelé:** a 6. szint 3,6 helyett 4,4 m/s; a 7. szinttől eddig is a motor határán, 5 m/s-mal ment. A 9–10. szint „túl nehéz” jelzése megszűnt.
+- **Zuhanás teli géppel:** a 6. szint 132 helyett 119, a 7. szint 160 helyett 157 m/s; a 8. szinttől változatlanul 160 m/s.
+- **Mértékegység, szélső értékek:** SI; 0, negatív, `NaN` és végtelen bemenetre is véges az eredmény. A fő ciklusban egy logaritmus fut, memóriafoglalás nincs.
+- **Kinézet:** a Műhely kártyája magyar, német, ukrán, spanyol és arab nyelven telefonon, magyarul laptopon is kifér görgetés nélkül.
+- **Eltérés a jóváhagyott szövegtől:** „milliárdnyi hajszálvékony réteg” helyett „egymillió réteg, mindegyik ezerszer vékonyabb a hajszálnál”, mert egymilliárd hajszálnyi réteg kb. 50 km vastag lenne; így a lemez néhány centiméter.

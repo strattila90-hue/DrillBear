@@ -148,7 +148,7 @@ const m3=e=>nf(FOLD.inner(e[1]))+' m³';// a raktér belső helye a hajtogatott 
 function partInfo(p,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):null,can=!!nx&&b&&S.cash>=price,one=(p.lab||[]).length===1,v=e=>p.u==='kg'?fk(p.v(e)):nf(p.v(e))+' '+p.u;
  let cp=null;const cd=p.cond?p.cond():null;if(cd&&Number.isFinite(cd.p))cp=Math.round(Math.max(0,Math.min(100,cd.p)));
  const A=one?[v(t[i])]:vals(p,t[i]),B=nx?(one?[v(nx)]:vals(p,nx)):[];
- return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]).concat(p.k==='c'&&W.FOLD?[['Belső hely',m3(t[i]),nx?m3(nx):'']]:[]),lvl:lvt(i,mx),
+ return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]).concat(p.k==='c'&&W.FOLD?[['Belül',m3(t[i]),nx?m3(nx):'']]:[]),lvl:lvt(i,mx),
   btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,price),
   det:cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`}}
 const condP=cd=>cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'';
