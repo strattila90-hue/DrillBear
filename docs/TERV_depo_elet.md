@@ -1,6 +1,14 @@
 # TERV – Élő Depó: a páncél köre, nagyítás, vasúti jelzők, karbantartók, hangok
 
-Állapot: **1. lépés (specifikáció, 2. változat), jóváhagyásra vár.** Kód még nincs. A látványterv a mostani Depóban készült, próbaképekkel.
+Állapot: **megépült (v8.14).** A látványterv a megépítés előtt készült.
+
+Eltérések a tervtől:
+
+- A cserélendő lemezek száma 9–14 (nem 8–24): ennyi cserélhető hely van a gép oldalán, így a körben mindig 14 lemez van.
+- Külön dupla felbontású képek nem készültek: a meglévők kétszeres nagyításban is élesek.
+- A hőremegés kimaradt, mert képkockánként a fél képet át kellene másolni hozzá.
+- A koksz a szénledobón át magától csúszik a kohó alá, ezért külön fűtő nem áll a tűznél.
+- A sín melletti kis lámpák kimaradtak; éjjel az udvar meglévő lámpái világítanak.
 
 ![Látványterv](terv_depo_elet.jpg)
 

@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 const F=Object.freeze;
-const N=['wa','wau','wb','wbu','ws','wd','crod','load','siloR','silo','hop','belt','post','liftb','spout','ing','roll','stuff','fork','forks','ft','walk','walkb','town','wall','ground','track','wheel','rod','barrel','cradle','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','worker'];
+const N=['wa','wau','wb','wbu','ws','wd','crod','load','siloR','silo','hop','belt','post','liftb','spout','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','rod','barrel','cradle','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach'];
 for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
  ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0
@@ -17,8 +17,8 @@ W.DEPOT2=F({
   GRAIN:F([-3.05,4.55,1.72]),           // a siló ablaka: teteje, alja, szélessége
   BIN_IN:-4.1,BIN_Y:-3.42,DECK_Y:-3.35, // a tartály hátulja a gépben, alja a gépben és a bölcsőn
   CHUNKS:160,ARR:F([-20,3.4]),          // zúduló kövek száma; a gép ennyi méterről ennyi mp alatt tolat be
-  OPS:F([3.1,.42,1.9,.55]),OPS_T:3.2,OPS_X:-5.4,// a két kezelő helye (x, y) és a séta ideje
-  MOLD:F([2.9,4.35,5.8,7.25]),LADLE_Y:5,TAP_X:-.25,CYC:24,T_TAP:8,T_CARRY:2.5,T_CAST:10.5 // öntöde: formák, az üst pereme, a csapolás helye; a ciklus szakaszai (s)
+  OPS:F([4.35,1.16,5.15,1.24]),OPS_T:3.6,OPS_X:-5.4,// a két kezelő útja az ajtótól (x), a helye (y) és a séta ideje
+  MOLD:F([2.9,4.35,5.8,7.25]),LADLE_Y:5,TAP_X:-.25,T_TAP:8,T_CARRY:2.5,T_CAST:10.5 // öntöde: formák, az üst pereme, a csapolás helye; a csapolás utáni szakaszok (s); a teljes kör: data/depotyard.js FURN
  }),
  // ---- kamera (v8.09): a kép kitölti a helyét; a nagyítás akkora, hogy legalább W x H méter látsszon, de szélességben legfeljebb W_MAX ----
  // X: a bal szél ürítéskor, BOT: a kép alja, RIGHT: a legjobb szél (mozdony); keskeny kijelzőn a kamera vagontöltéskor a LOAD helyre (a kép közepe), emeléskor a TILT-ig (a kép jobb széle: a garat is látszik) úszik
@@ -78,8 +78,8 @@ W.DEPOT2=F({
    F({L:9.2,W:F([F([1.2,.4,0]),F([2.3,.4,0]),F([6.2,.4,0]),F([7.3,.4,0])]),C:0,P:0}),
    F({L:8.2,W:F([F([1,.4,0]),F([2.1,.4,0]),F([6,.4,0]),F([7.1,.4,0])]),C:0,P:0})])
  }),
- // ---- targoncák: zárt kör két sávon; két jármű fél körrel eltolva ----
- TRUCK:F({Y_FAR:-4.9,Y_NEAR:-8.2,X_L:-1.6,X_R:13.6,BACK:2.6,T_WAIT:2.6,T_BACK:2.8,T_TURN:3.6,T_RUN:5.8,FORK_LO:.12,FORK_SET:.38,FORK_HI:.5}),
+ // ---- targoncák: zárt kör két sávon; két jármű fél körrel eltolva. Jobbról (koksztölcsér) balra (szénledobó) viszik a kosarat, üresen térnek vissza ----
+ TRUCK:F({Y_FAR:-4.9,Y_NEAR:-8.2,X_L:2,X_R:13.6,BACK:2.6,T_WAIT:2.6,T_BACK:2.8,T_TURN:3.6,T_RUN:5.8,FORK_LO:.12,FORK_SET:.38,FORK_HI:.5}),
  // ---- olvadt acél ----
  MELT:F({
   N:28,                // a felszín pontjai

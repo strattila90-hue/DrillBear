@@ -3096,5 +3096,7 @@ W.I18N_PACK={
 "1 scene":"1 escena",
 "{0} scenes":"{0} escenas",
 "starts {0} down":"empieza a {0} de profundidad",
+"Pinch with two fingers to lean in closer.":"Acércate con dos dedos.",
+"Use the mouse wheel to lean in closer.":"Acércate con la rueda del ratón.",
 };
 })(typeof window!=='undefined'?window:globalThis);

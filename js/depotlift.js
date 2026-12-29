@@ -13,7 +13,7 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
  n:0/* megtöltendő kocsik */,fr:0/* a vonat töltöttsége 0..1 */,cash:0,pkg:0,pT:0,w:new Float32Array(T.CARS),b0:1,b1:1,bp:0/* az anyag eleje, vége a szalagon; a szalag útja */,paid:0,paidT:0,tw0:0,
  on(){if(off===null)try{off=localStorage.getItem('du_dp2')==='0'}catch(e){off=false}return!!D.ON&&!off},
  // történik-e valami, amihez a teljes képfrissítés kell (js/mobfit.js)
- busy(){return DLF.on()&&typeof tab!=='undefined'&&tab==3&&(DLF.L.ph!==C.WAIT||DLF.arr<1||DLF.b0<1||DLF.load||DEP.trainAway())},
+ busy(){return DLF.on()&&typeof tab!=='undefined'&&tab==3&&(DLF.L.ph!==C.WAIT||DLF.arr<1||DLF.b0<1||DLF.load||DEP.trainAway()||!!W.D2Z&&D2Z.busy())},
  has(){return sum(S.cg)>1e-6||sum(S.fin)>0},
  stuffed(){return DEP.stock()>=DEP.val('s')-1e-6&&sum(S.cg)>1e-6},
  // a rakodási terv (ritkán számolva): hány kocsi telik meg és mennyire

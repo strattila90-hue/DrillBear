@@ -59,5 +59,5 @@ const I={
 };
 // lecsengés a megadott hosszon túl (mp)
 const TAIL={str:1.6,stc:.5,trm:.3,brs:.8,chr:1.6,box:2.2,hrp:1.7,flt:.6,tko:1.1,tmp:1.8,cym:3,hat:.2,snr:.5,ris:.1,brm:2.4,sub:2.7,son:2.6,rum:1,wnd:.8,whs:.6,clk:.15,hum:.4,pag:.85,scr:.1,drp:.4,thd:3,ror:1.5,mon:.8,bel:4,anv:1.4,tkl:.25,crk:.3,hrt:.7,drl:.5,arc:.1,stm:1.4,brd:.6,sig:1.6};
-W.FINST={I,hz,TAIL};if(typeof module!=='undefined')module.exports=W.FINST;
+W.FINST={I,hz,TAIL,H:Object.freeze({gn,fl,os,no,ev,hit,drive})/* építőelemek más hangokhoz (audio/depotinst.js) */};if(typeof module!=='undefined')module.exports=W.FINST;
 })(typeof window!=='undefined'?window:globalThis);

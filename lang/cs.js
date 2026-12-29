@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"1 scéna",
 "{0} scenes":"{0} scén",
 "starts {0} down":"začíná v hloubce {0}",
+"Pinch with two fingers to lean in closer.":"Dvěma prsty si to můžeš přiblížit.",
+"Use the mouse wheel to lean in closer.":"Kolečkem myši si to můžeš přiblížit.",
 };
 })(typeof window!=='undefined'?window:globalThis);

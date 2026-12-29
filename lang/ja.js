@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"1 シーン",
 "{0} scenes":"{0} シーン",
 "starts {0} down":"深さ {0} から始まる",
+"Pinch with two fingers to lean in closer.":"2本の指で近づいて見られます。",
+"Use the mouse wheel to lean in closer.":"マウスホイールで近づいて見られます。",
 };
 })(typeof window!=='undefined'?window:globalThis);

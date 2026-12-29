@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"مشهد 1",
 "{0} scenes":"مشاهد: {0}",
 "starts {0} down":"يبدأ على عمق {0}",
+"Pinch with two fingers to lean in closer.":"قرّب الصورة بإصبعين.",
+"Use the mouse wheel to lean in closer.":"قرّب الصورة بعجلة الفأرة.",
 };
 })(typeof window!=='undefined'?window:globalThis);

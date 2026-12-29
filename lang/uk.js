@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"1 сцена",
 "{0} scenes":"{0} сцен",
 "starts {0} down":"починається на глибині {0}",
+"Pinch with two fingers to lean in closer.":"Двома пальцями можна наблизити.",
+"Use the mouse wheel to lean in closer.":"Коліщатком миші можна наблизити.",
 };
 })(typeof window!=='undefined'?window:globalThis);

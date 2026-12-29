@@ -2370,4 +2370,6 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "1 jelenet": "1 scene",
 "{0} jelenet": "{0} scenes",
 "{0} mélyen kezdődik": "starts {0} down",
+"Két ujjal közelebb hajolhatsz.": "Pinch with two fingers to lean in closer.",
+"Egérgörgővel közelebb hajolhatsz.": "Use the mouse wheel to lean in closer.",
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

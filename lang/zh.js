@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"1 个场景",
 "{0} scenes":"{0} 个场景",
 "starts {0} down":"始于 {0} 深处",
+"Pinch with two fingers to lean in closer.":"用两根手指可以放大细看。",
+"Use the mouse wheel to lean in closer.":"滚动鼠标滚轮可以放大细看。",
 };
 })(typeof window!=='undefined'?window:globalThis);

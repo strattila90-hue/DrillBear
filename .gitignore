@@ -16,3 +16,6 @@ vitest.config.cts.timestamp-*.mjs
 # a subagentek ideiglenes munkapéldányai
 .claude/worktrees/
 __pycache__/
+
+# a Depó képeinek munkafájljai (Blender)
+tools/depot2/out/

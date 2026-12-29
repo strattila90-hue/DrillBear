@@ -20,6 +20,7 @@ const U={
  live(){return F.on()&&!!Q('d2go')},
  html(){DEP.age();last='';n0=-1;F.plan();const a=F.act();
   return`<div class="dpW d2W"><div class="d2D"><div class="dpSc"><canvas id="dp2" style="width:100%;height:100%;display:block;touch-action:none"></canvas><div class="dpNB" id="d2nb"${base()?' style="display:none"':''}>${W.ICN?ICN('home'):''}<span>Kirakodás, eladás és fejlesztés csak a bázison</span></div></div></div>
+  <div class="d2H" id="d2h" role="status" hidden>${W.MOB&&MOB.coarse()?'Két ujjal közelebb hajolhatsz.':'Egérgörgővel közelebb hajolhatsz.'}</div>
   <div class="d2F">${gauge(0,'Gép','tab=2;view()')}${gauge(1,'Siló',"DX.open('s')")}${gauge(2,'Vonat',"DX.open('v')")}</div>
   <div class="d2P" id="d2sh" role="group" aria-label="Fejlesztés"${open?'':' hidden'}>${UP.map(([k,n])=>`<div class="d2u" id="up_${k}"><button type="button" class="d2n" onclick="DX.open('${k}')"><img src="${pic(k)}" alt=""><span>${n}<small id="d2l${k}">${U.lv(k)}</small></span></button><button type="button" class="d2buy" id="d2p${k}" onclick="D2U.buy('${k}')"></button></div>`).join('')}
    <button type="button" id="d2au" class="d2au" role="switch" aria-checked="${S.set.da?'true':'false'}" onclick="D2U.auto()"><span>Automata<small>${ONE}</small></span><i></i></button></div>
@@ -45,7 +46,7 @@ const U={
   if(open)for(const q of UP){const k=q[0],e=Q('up_'+k);if(!e)continue;const l=U.lv(k),c=b&&DX.can(k),mx=!DEP.gain(k);cls(e,'d2u'+(c?' can':'')+(mx?' max':''));cls(Q('d2p'+k),'d2buy'+(c?' ntf':''));txt('d2p'+k,mx?'MAX':price(k));if(e._l!==l){e._l=l;txt('d2l'+k,l);const m=e.querySelector&&e.querySelector('img');if(m)m.src=pic(k)}}},
  auto(){F.auto();const e=Q('d2au');if(e)e.setAttribute('aria-checked',S.set.da?'true':'false');U.tick()},
  // lenyomás a fő gombon; kattintás-esemény csak billentyű nélküli segédeszközről számít (e.detail = 0)
- press(k){down=Date.now();if(open)U.sheet(false);const a=F.act(),r=F.press(k==='go'?a.k:k);U.tick();return r},
+ press(k){down=Date.now();if(open)U.sheet(false);if(W.D2Z)D2Z.home(true);/* a munka mindig az alapnézetben látszik */const a=F.act(),r=F.press(k==='go'?a.k:k);U.tick();return r},
  release(){if(F.hold){F.release();U.tick()}}
 };
 W.D2U=U;

@@ -28,10 +28,10 @@ const DYRD={K,HALF,LOOP:2*HALF,
    s.f+=d/T.T_FILL;if(s.f>=1){s.f=0;s.k++}}
   return s.k>=n&&s.g<=0},
  // ---- targonca t mp-nél a körben. o = [x, y, irányszög fok (0 jobbra, 180 balra), rakott 0/1, villa magassága, gurult út, egyenesben 0/1]
- truck(t,o){t=fin(t)?((t%DYRD.LOOP)+DYRD.LOOP)%DYRD.LOOP:0;const h=t>=HALF?1:0;if(h)t-=HALF;   // h=0: a bal oldali felvételtől, h=1: a jobb oldali lerakástól
+ truck(t,o){t=fin(t)?((t%DYRD.LOOP)+DYRD.LOOP)%DYRD.LOOP:0;const h=t>=HALF?1:0;if(h)t-=HALF;   // h=0: a bal oldali ürítéstől, h=1: a jobb oldali töltéstől
   const sg=h?-1:1,xs=h?Q.X_R:Q.X_L,x1=xs+sg*Q.BACK,y0=h?Q.Y_NEAR:Q.Y_FAR,a0=h?0:180;o[6]=1;o[5]=0;
-  if(t<Q.T_WAIT){const u=t/Q.T_WAIT;o[0]=xs;o[1]=y0;o[2]=a0;o[3]=(u<.5)===(h===1)?1:0;o[4]=h?Q.FORK_HI-(Q.FORK_HI-Q.FORK_SET)*sm(u*2):Q.FORK_SET+(Q.FORK_HI-Q.FORK_SET)*sm(u*2-1);return o}
-  t-=Q.T_WAIT;o[3]=h?0:1;
+  if(t<Q.T_WAIT){const u=t/Q.T_WAIT;o[0]=xs;o[1]=y0;o[2]=a0;o[3]=(u<.5)===(h===0)?1:0;o[4]=h?Q.FORK_HI-(Q.FORK_HI-Q.FORK_SET)*sm(u*2):Q.FORK_SET+(Q.FORK_HI-Q.FORK_SET)*sm(u*2-1);return o}
+  t-=Q.T_WAIT;o[3]=h;
   if(t<Q.T_BACK){const u=sm(t/Q.T_BACK),f=h?Q.FORK_SET:Q.FORK_HI;o[0]=xs+(x1-xs)*u;o[1]=y0;o[2]=a0;o[4]=f+(Q.FORK_LO-f)*u;o[5]=-Q.BACK*u;return o}
   t-=Q.T_BACK;
   if(t<Q.T_TURN){const u=sm(t/Q.T_TURN),q=u*Math.PI;o[0]=x1-sg*R*Math.sin(q);o[1]=MID+(h?-1:1)*R*Math.cos(q);o[2]=a0+180*u;o[4]=Q.FORK_LO;o[5]=-Q.BACK+R*q;o[6]=0;return o}

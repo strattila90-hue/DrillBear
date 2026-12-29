@@ -19,6 +19,8 @@ const G={up:null,lo:null,bin:null,n:0,err:'',rest:0,br:0,
   const M=R.SMOKE;for(let i=0;i<6;i+=3)x.clearRect((M[i]-B[0])*s,0,(M[i+1]-M[i])*s,(M[i+2]-B[1])*s);x.setTransform(1,0,0,1,0,0);
   // a festett talajárnyék és az izzó udvar alja lefelé elhalványul (a jelenetnek saját árnyéka van)
   {const y0=Math.max(0,Math.round((R.SHADE[0]-B[1])*s)),H=h-y0;if(H>0&&x.getImageData){const g=x.getImageData(0,y0,w,H),d=g.data,f=(R.SHADE[1]-R.SHADE[0])*s;for(let y=0;y<H;y++){const u=Math.max(0,1-y/f);for(let i=y*w*4+3,e=i+w*4;i<e;i+=4)if(d[i]<235)d[i]*=u}x.putImageData(g,0,y0)}}
+  // a géptől különálló foltok (a felvételre került füst) eltűnnek: a Depóban saját füst száll
+  if(W.BPM&&BPM.alone&&W.BPMDATA&&x.getImageData){const g=x.getImageData(0,0,w,h),c0=BPMDATA.CORE;if(BPM.alone(g.data,w,h,Math.round((B[2]-c0[0])*s),Math.round((c0[1]-B[1])*s)))x.putImageData(g,0,0)}
   // a tükrözött felirat helyett olvasható
   {const o=R.O2,a=(B[2]-o[0])*s,b=(o[1]-B[1])*s;x.fillStyle='#2f8a54';x.fillRect(a-o[2]/2*s,b-o[3]/2*s,o[2]*s,o[3]*s);x.fillStyle='#eafff0';x.textAlign='center';x.textBaseline='middle';x.font='700 '+(.17*s).toFixed(1)+'px "IBM Plex Sans",sans-serif';x.fillText('O₂',a,b)}
   G.cut(c);G.tint();return true},
@@ -32,6 +34,7 @@ const G={up:null,lo:null,bin:null,n:0,err:'',rest:0,br:0,
   K.shade(-14.4+dx,-.35,13.6,.85,.8);x.save();x.translate(dx,0);
   if(G.up){const a=X(B[2]);x.drawImage(G.lo,a,Y(R.SPLIT),BW,B[3]-R.SPLIT);x.drawImage(G.up,a,Y(B[1])+br,BW,G.up.height/(G.up.height+G.lo.height-2)*BH)}
   else if(K.I.mach){x.save();x.scale(-1,1);K.im('mach',0,-7.95+br*.5,14.79,7.95);x.restore()}
+  if(W.D2C)W.D2C.plates(br);
   // a hátsó rekesz ajtaja felgördül: mögötte az üres rekesz
   if(open>0){const b=R.BAY,a=X(b[0]),y=Y(b[1])+br,h=b[3]*Math.min(1,open);x.save();x.beginPath();x.rect(a-.12,y-.1+b[3]-h,b[2],h);x.clip();K.im('bay',a-.12,y-.1,b[2],b[3]);x.restore()}
   const p=R.PUFF;if(Math.random()<dt*(breath>.2?9:2.2))K.emit(X(p[0])+dx,Y(p[1])+br,.25+Math.random()*.3,-1.1-Math.random()*.5,2.6,.42,0);if(Math.random()<dt*2.5)K.emit(X(p[2])+dx,Y(p[3])+br,.2,-.8,1.6,.22,0);if(breath>.93&&Math.random()<dt*24)K.emit(-1.2+dx,-1.6,(Math.random()-.3)*1.8,-.15,1.5,.34,0);

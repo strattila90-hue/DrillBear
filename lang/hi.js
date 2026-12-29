@@ -3081,5 +3081,7 @@ W.I18N_PACK={
 "1 scene":"1 दृश्य",
 "{0} scenes":"{0} दृश्य",
 "starts {0} down":"{0} की गहराई पर शुरू",
+"Pinch with two fingers to lean in closer.":"दो उँगलियों से पास जाकर देखें।",
+"Use the mouse wheel to lean in closer.":"माउस व्हील से पास जाकर देखें।",
 };
 })(typeof window!=='undefined'?window:globalThis);

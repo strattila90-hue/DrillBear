@@ -11,6 +11,11 @@ html.dsk .d2F,html.dsk .d2G,html.dsk .d2P{zoom:var(--uis,1)}
 /* állapot: három vékony csík a festmény tetején */
 .d2F{position:absolute;inset-inline:var(--pad);top:4px;margin:0 auto;max-width:600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #v .d2f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-content:center;min-height:40px;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#fff4dc;cursor:pointer;font:600 12px/1.15 var(--font-body);text-align:start;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 7px rgba(0,0,0,.8)}
+/* nézelődés (render/depot2/zoom.js): nagyítva az állapotcsíkok elhalványulnak; egyszer megjelenő útmutató a fő gomb fölött */
+.d2F{transition:opacity .25s,visibility .25s}
+.d2W.zm .d2F{opacity:0;visibility:hidden;pointer-events:none}
+.d2H{position:absolute;inset-inline:var(--pad);bottom:92px;width:fit-content;max-width:calc(100% - 2*var(--pad));box-sizing:border-box;margin:0 auto;padding:8px 14px;border-radius:18px;border:1px solid #8a5a2c;background:rgba(18,20,24,.88);color:#ffe9bd;font:600 14px/1.25 var(--font-body);text-align:center;pointer-events:none;animation:d2in .3s ease-out}
+.d2H[hidden]{display:none}
 .d2f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .d2f b{font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .d2f i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(8,8,10,.74);box-shadow:0 0 0 1px rgba(216,162,90,.6);overflow:hidden}
@@ -54,8 +59,8 @@ html.dsk .d2F,html.dsk .d2G,html.dsk .d2P{zoom:var(--uis,1)}
 /* fekvő telefon: alacsony kép, kisebb gomb, a lap két oszlopban */
 @media (max-height:480px){
  .d2G{bottom:7px}#v .d2go{min-height:48px;flex-basis:340px;font-size:18px;padding:4px 14px 7px}.d2go small{margin-top:1px;font-size:12px}#v .d2up{flex-basis:48px;width:48px;height:48px}.d2up svg{width:26px;height:26px}
- .d2P{bottom:62px;max-width:720px;max-height:calc(100% - 68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.d2P[hidden]{display:none}.d2u{min-height:48px}#v .d2au{grid-column:1/-1;min-height:44px}
+ .d2H{bottom:66px}.d2P{bottom:62px;max-width:720px;max-height:calc(100% - 68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.d2P[hidden]{display:none}.d2u{min-height:48px}#v .d2au{grid-column:1/-1;min-height:44px}
 }
 /* táblagép, nagy kijelző */
 @media (min-width:700px) and (min-height:640px){.d2W .d2F{gap:18px}#v .d2f{font-size:14px}.d2f b{font-size:14.5px}#v .d2go{min-height:72px;font-size:25px}#v .d2go.lg{font-size:19px}.d2go small{font-size:14px}#v .d2up{flex-basis:70px;width:70px;height:70px}.d2P{bottom:98px}}
-@media (prefers-reduced-motion:reduce){.d2f u,.d2au i:after{transition:none}.d2P{animation:none}.d2up.can:before{animation:none;opacity:.7}}
+@media (prefers-reduced-motion:reduce){.d2F{transition:none}.d2H{animation:none}.d2f u,.d2au i:after{transition:none}.d2P{animation:none}.d2up.can:before{animation:none;opacity:.7}}

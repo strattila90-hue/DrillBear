@@ -1,16 +1,12 @@
-/* audio/depot2.js – a Depó 2.0 hangjai (D2SND) a gép hangszereivel (js/mechfx.js MX), a játék közös kimenetén: hidraulika, zúduló kő, szalag, tolózár. */
+/* audio/depot2.js – a Depó ürítésének és rakodásának hangjai (D2SND): hidraulika, zúduló kő, tolózár, reteszek. Az esemény a js/depotlift.js-ből (one), a folyamatos rész a rajzból (run) jön.
+   v8.14: a hangszerek az audio/depotinst.js-ben, a térbeli elhelyezés az audio/depotyard.js-ben (D2A) van. */
 (function(W){
 'use strict';
-const ok=()=>W.MX&&W.MX.tone&&MX.ok();let tm=0,tr=0;
+const D=W.DEPOT2;if(!D)return;
+const RIG=-6,HOP=D.SCENE.HOP_X,X={gate:D.SCENE.SILO_X,door:RIG,roll:RIG,home:RIG,lock:RIG+2},Y={gate:6.4,door:-2,roll:-1,home:-1,lock:-3},N={gate:'gate',door:'door',roll:'lock',home:'lock',lock:'relief'};let b0=false;
 W.D2SND={
- one(k){if(!ok())return;
-  if(k==='gate'){MX.noise(1500,420,.22,.16,1.1);MX.tone('triangle',210,120,.2,.12,900)}
-  else if(k==='door'){MX.noise(700,1500,.35,.12,1.2);MX.tone('triangle',160,130,.18,.1,700)}
-  else if(k==='roll'||k==='home'){MX.tone('sine',92,48,.32,.26,300);MX.noise(900,260,.2,.14,1)}
-  else if(k==='lock'){MX.tone('triangle',340,180,.14,.12,1200);MX.noise(2600,900,.18,.1,1.2,.05)}},
- // képkockánként: v a szelep nyitása, back: süllyed, q a kifolyás aránya, w a nyomás 0..1; a folyamatos hang rövid szakaszokból áll
- run(dt,v,back,q,w){tm-=dt;tr-=dt;if(!ok())return;
-  if(v>.1&&tm<=0){tm=.42;const f=back?64:72+46*w;MX.tone('sawtooth',f,f*(back?.94:1.04),.5,.045+.05*v*w,420);MX.noise(back?900:1700,back?700:1900,.45,.03+.02*v,1.6)}
-  if(q>.02&&tr<=0){tr=.2;MX.noise(420+260*Math.random(),160,.34,.07+.15*q,.8);if(Math.random()<.5)MX.tone('sine',90+50*Math.random(),45,.16,.1*q,260)}}
+ one(k){const A=W.D2A;if(!A||!N[k])return;A.view();A.play(N[k],X[k],Y[k],0,0,k==='home'?1.1:1);if(k==='lock')A.play('lock',X[k],Y[k],0,.04,.7)},
+ // képkockánként: v a szelep nyitása, back: süllyed, q a kifolyás aránya, w a nyomás 0..1
+ run(dt,v,back,q,w){const A=W.D2A;if(!A)return;A.loop('hydr',v>.05?.35+.65*Math.min(1,v):0,RIG,-1.5,Math.min(1,Math.max(0,w)),back?1:0);A.loop('rock',q>.02?.35+.65*Math.min(1,q):0,HOP,-2.6,Math.min(1,q));if(back&&!b0)A.play('relief',RIG,-2);b0=!!back;A.frame(dt)}
 };
 })(typeof window!=='undefined'?window:globalThis);
