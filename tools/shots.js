@@ -23,7 +23,7 @@ const SC=[ // [név, kód, várakozás ms]
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const LG=(process.env.LANGS||'hu,en,de,sk,cs,uk,ar,zh,ja,hi,es,ru').split(',');
 async function one(lang){const c=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:3,isMobile:true,hasTouch:true,timezoneId:TZ,serviceWorkers:'block'});
- await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},lang);
+ await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1');localStorage.setItem('du_d2z','1')},lang);
  if(process.env.PLAY)await c.addInitScript(()=>{window.PLAYBUILD=1});/* a Google Play-változat felülete: nincs Frissítés gomb */
  const p=await c.newPage();p.on('pageerror',e=>console.log(lang,'HIBA',e.message));await p.goto(URL);await p.waitForTimeout(6000);
  await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{color:transparent!important;background:#140f09!important}}'});await p.evaluate(NOSLOW);/* a teljesítmény-üzenet a lassú képfelvételé, nem a játéké */
@@ -35,10 +35,13 @@ async function one(lang){const c=await b.newContext({viewport:{width:360,height:
  await c.close()}
 // fekvő képek a számítógépes játékosoknak (itch.io), és a főmenü képe gombok és feliratok nélkül
 async function wide(lang){const c=await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1.5,timezoneId:TZ,serviceWorkers:'block'});
- await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1')},lang);
+ await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1');localStorage.setItem('du_d2z','1')},lang);
  const p=await c.newPage();p.on('pageerror',e=>console.log(lang,'HIBA',e.message));await p.goto(URL,{timeout:90000});await p.waitForTimeout(6000);
  await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{color:transparent!important;background:#140f09!important}}'});await p.evaluate(NOSLOW);
  for(const [n,js,w] of SC){if(n==='lang'||ONLY&&!ONLY.split(',').includes('w_'+n))continue;await p.evaluate(js).catch(e=>console.log(lang,n,e.message.slice(0,160)));await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/w_${n}_${lang}.png`})}
+ // a 3D körbejárás belső nézete, félig töltött raktárral (medve/)
+ if(!ONLY||ONLY.split(',').includes('w_inside')){await p.evaluate(`hideMM();WLK.open()`);await p.waitForFunction(()=>{const w=document.querySelector('#wlkOv iframe').contentWindow;return w.MEDVE&&w.document.querySelector('#load.off')},null,{timeout:90000});await p.waitForTimeout(4000);
+  await p.evaluate(()=>{const w=document.querySelector('#wlkOv iframe').contentWindow,M=w.MEDVE;M.auto=false;M.fixed=true;w.document.getElementById('xr').click();Object.assign(M.want,{az:94,el:8,near:.42});for(let i=0;i<760;i++)M.step(1/60);M.render(1/60)});await p.waitForTimeout(1500);await p.screenshot({path:`${OUT}/w_inside_${lang}.png`});await p.evaluate('WLK.close()')}
  if(lang==='en'&&(!ONLY||ONLY.split(',').includes('key'))){await p.evaluate('showMM()');await p.addStyleTag({content:'#mm .m3hud,#mm .m3hud *,#mm .m3t,#mm .m3t *,#mm .m3f,#mm .m3f *,#mm .m3b,#mm .m3b *,#mm .m3go,#mm .m3go *{visibility:hidden!important}'});await p.waitForTimeout(3000);await p.screenshot({path:`${OUT}/key.png`})}
  await c.close()}
 // a kisfilm két képe (nincs rajta szöveg, minden nyelvhez ugyanaz): a kéz rajzol; a megrajzolt szem a kézre néz

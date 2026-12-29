@@ -29,11 +29,18 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 **Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational · **Platforms:** web (PWA), Android, iOS
 
-<p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (64 s, with sound)</a></p>
+<p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (71 s, with sound)</a></p>
 
 ## Screenshots
 <p><img src="docs/screenshot-menu.png" alt="Main menu: the dragon eye, the miner standing on the drill, buttons on rock ledges" width="240"> &nbsp; <img src="docs/screenshot-drilling.png" alt="Drilling 2.5 km down: lamp light, instruments, drilling panel and the fall-brake lever" width="240"> &nbsp; <img src="docs/screenshot-depot.png" alt="The new depot: the tank lifted out of the machine empties into the hopper, with the foundry and the freight train below" width="240"> &nbsp; <img src="docs/screenshot-workshop.png" alt="Workshop: live blueprint of the whole machine and the eight part cards" width="240"> &nbsp; <img src="docs/screenshot-languages.png" alt="The language picker with letter badges: 12 languages" width="240"></p>
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
+<p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
+
+## What's new in v8.13–v8.16 – look inside the machine
+
+- **Inside view in 3D** ([open it in the browser](https://drillbear.vercel.app/medve/en.html), or from the Knowledge tab): three new switches open the armor, open the door, or turn the shell transparent. Then you can follow the rock from the drill head through the crusher and the augers into the hold, with the engine, the drive shaft and the fuel tank around it.
+- **A living depot:** the crew cuts the worn plates off the machine, the furnace melts them, the steam hammer forges new armor, and the crew welds it back on. Zoom in up to 2× to look around.
+- **Gauges with live pictures**, and a gas tank between them: tap it when it is full.
 
 ## What's new in v8.01 – a new ending
 
