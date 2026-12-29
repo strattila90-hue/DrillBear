@@ -1,6 +1,6 @@
 # Terv: a gép fejlesztéséhez alapanyag is kell
 
-Állapot: **jóváhagyásra vár, a játékhoz még nem nyúltam.** Alap: v8.17. Tulajdonosi döntés: az alapanyag kötelező, és a játékmenet nem lehet hosszabb.
+Állapot: a terv jóváhagyva; a 2. lépés (számok, szabályok, tesztek) kész, a játékban még nem látszik. Alap: v8.17, a kiadás v8.18. Tulajdonosi döntés: az alapanyag kötelező, és a játékmenet nem lehet hosszabb.
 
 ## 1. Miért
 
@@ -110,12 +110,12 @@ Minden alkatrészhez annyit, amennyi a legfejlettebb alkatrész szintje + 2-ig m
 | **6371 km, a Föld közepe** | **90,8–91,2** | **79,0–79,1** |
 
 - **Az eleje lassabb:** az első fél órában 20–23 helyett 8–11 fejlesztés jut. A 2. óra végére 24 (ma 26–29).
-- **410 és 1000 km között ugyanannyi**, onnan az új a gyorsabb, mert a 9. szint olcsóbb, és az automata tankolás nem viszi el a pénzt (6. pont).
+- **410 és 1000 km között ugyanannyi**, onnan az új a gyorsabb, mert a 9. szint olcsóbb.
 - **Beragadás vagy gépvesztés egyik futásban sem volt.**
 
 A mérés korlátai: a program nem vesz generátort, kazánt és lánctalpat, és nem téved el; egy ember ennél lassabb. A két oszlop egymáshoz mérve megbízható, az abszolút óraszám közelítés. A félretevés a futásokban egyszerűbb volt (alkatrészenként a következő két szint); a 4. pontban leírt szabályt rövid próbában néztem, az első kilométereken ugyanolyan gyors.
 
-**Még mérés alatt:** jobb-e, ha a 9. és a 10. szint a mai áron marad. A 4. pont ártáblázata ettől még változhat.
+**Miért olcsóbb a 9. szint:** külön futásban a mai árával is megmértem (660 km-től, a többi az új szabály szerint). Így 2000 km-ig 41,2 óra kell, 2890 km-ig 51,7: ugyanannyi, mint ma. A 12 órás gyorsulás tehát innen jön, ezért marad az olcsóbb ár.
 
 ## 6. Talált hiba: az automata tankolás elkölti a pénzt
 
@@ -128,7 +128,7 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 | Eset | Mi történik |
 |---|---|
 | Elveszett gép | Amit egyszer már megépítettél, azt anyag nélkül, csak pénzért építed újra. |
-| Régi mentés | Minden szint megmarad. A már átfúrt rétegek anyagából a következő szinthez való mennyiség jóváíródik, így senki nem kényszerül vissza. |
+| Régi mentés | Minden szint megmarad. A polc megkapja, amennyit egyetlen akna az eddigi legnagyobb mélységig adott volna, legfeljebb a célig, így senki nem kényszerül vissza. |
 | Túloldal | A műhely polca közös a két oldalon. |
 | Sandbox, Tesztüzem | Anyag nem kell. |
 | Próbaverzió (4 km-ig) | Vasérccel és rézérccel az 5. szintig lehet jutni. |
@@ -137,21 +137,36 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 
 ## 8. Megvalósítás
 
-**Új fájlok**
-- `data/upmat.js` (`UPMAT`): anyag és mennyiség szintenként, alkatrészek szorzói, a javítás árai.
-- `core/game/upmat.js` (`UMTC`): tiszta szabályok: `need(modul, szint)`, `short(...)`, `sweep(...)`, `credit(...)`; DOM nélkül, Node alatt tesztelve.
-- `js/upmat.js` (`UMT`): a polc, a félretevés, a mentés tisztítása.
-- `tests/v818.js`.
+### 2. lépés: számok és szabályok (kész)
+- [x] `data/upmat.js` (`UPMAT`): `MAT` anyag és mennyiség szintenként, `K` modulszorzók, `AHEAD` = 2, `FIX` a fejjavítás alapárai.
+- [x] `core/game/upmat.js` (`UMTC`), tiszta függvények, kg-ban: `mat(l)`, `need(k,l)`, `lay(LY,n)`, `fix(q,u)`, `short(s,k,l)`, `ok(s,k,l)`, `pay(s,k,l)`, `goal(s,u)`, `sweep(s,u,dp)`, `credit(s,u,max,LY)`. A `k` a modul (`d h t c f g`), az `l` a szint sorszáma (0–9), az `s` a polc.
+- [x] `tests/v818.js`: 11 teszt.
 
-**Módosuló fájlok:** `data/catalog.js` (árak, leletek), `js/power.js` (generátor), `js/bits.js` (javítás ára), `index.html` (`buy()`, szkriptlista, `VER`), `js/depot.js` (félretevés a kirakodás végén, a vonat terve előtt), `js/blueprint.js` és `ui/screens/wsparts.js` + `.css` (kártya, zöld szám), `js/fuelvis.js` (automata tankolás), `tools/playbot.js` (az új szabály), a 11 `lang/*.js`, `sw.js` (`A`, `V`), `CLAUDE.md`.
+### 3. lépés: bekötés
+- [ ] **Polc és mentés:** `js/upmat.js` (`UMT`). Az `S.mt` = {m, b} az `init()`-be kerül; mentés-verzió 10, a `MIG[9]` hívja a `credit`-et (a verzióemelés kell, mert az új játék és a régi mentés másként nem különböztethető meg). `sanitizeSave`: `UMTC.fix`. Sandboxban és Tesztüzemben anyag nem kell.
+- [ ] **Vásárlás:** `buy()` az `index.html`-ben: pénz és anyag együtt; hiánynál üzenet, semmi nem vonódik le.
+- [ ] **Félretevés:** `js/depot.js`, a kirakodás végén és a vonat terve előtt; a két oldal polca közös, készlete külön.
+- [ ] **Árak:** `data/catalog.js` (fejlesztések, leletek), `js/power.js` (generátor); a javítás ára az `UPMAT.FIX`-ből (`js/bits.js`).
+- [ ] **Kártya:** `js/blueprint.js` (`partInfo`, `canN`), `ui/screens/wsparts.js` + `.css`: anyagsor, hol található, a kis kártya csíkja a rosszabbikat mutatja, lüktetés csak ha mindkettő megvan.
+- [ ] **Automata tankolás:** `js/fuelvis.js`, legfeljebb 100 motoróra.
+- [ ] **Szövegek** 12 nyelven; `tools/playbot.js` az új szabállyal és oldalra fúrással a páncél határán.
 
-**Mentés:** egy új, elhagyható mező: `S.mt = {m: {anyag: kg}, b: {alkatrész: legmagasabb megépített szint}}`. Mentés-verziót nem kell emelni; a régi játék a mezőt figyelmen kívül hagyja.
+### 4. lépés: átnézés és kiadás
+- [ ] Hibakeresés a saját kódban, `node check.js`, teljes tesztfutás, teljes végigjátszás a kész játékkal.
+- [ ] `sw.js` `V`, `index.html` `VER`, `CLAUDE.md`; kiadás.
 
 **Teljesítmény:** a félretevés csak kirakodáskor és vásárláskor fut, a képkockák alatt nincs új számítás.
 
+### Amire a 3. lépésben külön teszt kell
+1. Gépvesztés után az újraépítés csak pénzbe kerül, és a gomb is ezt mutatja.
+2. Régi mentés a mélyben, elhanyagolt tankkal: nem kell visszamenni a felső rétegekbe.
+3. Kirakodás közben bezárt játék: az anyag nem vész el és nem duplázódik.
+4. A túloldalon kirakodott anyag is a közös polcra kerül.
+5. Megvan az anyag, de nincs pénz (és fordítva): a gomb szürke, a kiírás a valódi hiányt mondja.
+
 ## 9. Lépések
 
-1. **Ez a terv** (most itt tartunk).
-2. Számok és szabályok tesztekkel (`data/`, `core/`), a játékban még nem látszik.
+1. Terv: jóváhagyva.
+2. Számok és szabályok tesztekkel (`data/`, `core/`), a játékban még nem látszik: **kész.**
 3. Bekötés: műhelykártya, félretevés, automata tankolás, 12 nyelv.
 4. Átnézés, teljes tesztfutás, új teljes végigjátszás a kész játékkal, majd kiadás.
