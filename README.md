@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.24 – big prices, gravelly sediment
+
+- **Workshop prices you can read:** every amount is now set in a large, engraved blackletter face (New Rocker) in brass and gold, scaled to fill its card or button – on phones, tablets and laptops, in all 12 languages.
+- **The eight part cards fit better** next to the selected part on phones.
+- **New sediment layer (3–400 m):** greyer sandstone with fault offsets and gravel lenses; it no longer looks like a wooden plank.
+
 ## What's new in v8.23 – fewer hitches
 
 - **The spinning drill head is prepared once** instead of frame by frame, so starting to drill does much less work.

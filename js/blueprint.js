@@ -84,7 +84,7 @@ BP.fixAll=function(){if(!base())return toast('{i:wrench} A szerviz csak a bázis
  const sp=Math.round(c0-S.cash),left=BP.svcList();try{if(W.hiss)hiss(.25)}catch(e){}
  toast(done.length?'{i:wrench} Szerviz kész: '+done.join(' ')+' – '+ft(sp)+(left.length?' · pénz híján kimaradt: '+left.map(q=>q.ic).join(' '):''):'{i:coin} Nincs elég pénzed a szervizre.');view()};
 BP.qs=function(){const L=BP.svcList();if(!L.length)return'';const b=base(),tot=L.reduce((a,q)=>a+q.c,0);
- return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span><span class="wsQi wsQs" aria-hidden="true">${q.ic} ${(q.l.match(/\d+%/)||[""])[0]}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="du-btn du-btn--primary b wsQb${S.cash<tot?' less':''}${b&&0<S.cash?' ntf':''}" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe<small>${W.WSP?WSP.price(tot,1):ft(tot)}</small></button></div>`};
+ return`<div class="wsQ"><div class="wsQc">${L.map(q=>`<span class="wsQi">${q.ic} ${q.l}</span><span class="wsQi wsQs" aria-hidden="true">${q.ic} ${(q.l.match(/\d+%/)||[""])[0]}</span>`).join('')}${b?(S.cash<tot?'<span class="wsQi bad">pénz nem elég mindenre – a páncél és a tank előbb</span>':''):'<span class="wsQi mu">csak a bázison</span>'}</div><button class="du-btn du-btn--primary b wsQb${S.cash<tot?' less':''}${b&&0<S.cash?' ntf':''}" ${b&&S.cash>0?'':'disabled'} onclick="BP.fixAll()">{i:wrench} Mindent rendbe${W.WSP?WSP.amt(WSP.price(tot,1)):`<small>${ft(tot)}</small>`}</button></div>`};
 // figyelmet kérő alfülek: pont a fül nevén (ne kelljen végigkattintgatni)
 BP.attn=function(){const a={};for(const q of BP.svcList())a[q.tab]=1;if(W.BCH&&BCH.todo())a.m=1;return a};
 // összecsukható kártya: egyszerre egy van nyitva, az állapot az újrarajzolást is túléli
@@ -103,7 +103,7 @@ const SUBS=[['g','gear','Gépészet','Engine'],['k','wrench','Szerviz','Service'
 BP.html=function(){const b=base(),at=BP.attn();if(BP.sub==='l'&&!W.TRK)BP.sub='g';if(!BP.part(BP.sel))BP.sel='d';
  const tabs=`<div class="wsT" role="tablist">${SUBS.filter(x=>x[0]!=='l'||W.TRK).map(([k,ik,hu,en])=>`<button role="tab" aria-selected="${BP.sub===k}" class="du-btn du-btn--tab${BP.sub===k?' on':at[k]?' ntf':''}" onclick="BP.tab('${k}')">${ic(ik)}<span>${L(hu,en)}</span>${at[k]&&BP.sub!==k?`<i class="wsDot" aria-label="${L('figyelmet kér','needs attention')}"></i>`:''}</button>`).join('')}</div>`+BP.qs();
  /* v7.24 F: a fülek és a gyorsszerviz állnak, alattuk a tartalom (#v.wsv: a Gépészet görgetés nélkül kitölti a helyet, a listák belül görgetnek) */
- const body=(h,c)=>tabs+`<div class="wsB${c?' '+c:''}">${h}</div>`;
+ const body=(h,c)=>tabs+`<div class="wsB${c?' '+c:''}">${W.WSP&&!c?WSP.big(h):h}</div>`;
  if(BP.sub==='k')return body(svc());
  if(BP.sub==='l'&&W.TRK)return body(TRK.html());
  if(BP.sub==='f')return body(BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join(''));
@@ -134,7 +134,7 @@ const nmS=p=>String(p.n).replace(/ \([^)]*\)$/,'');
 /* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
 BP.dx=false;
 const head=(p,n,lvl,btn)=>`<div class="bph"><div class="bphL"><b>${ic(PIC[p.k]||'gear')}${n}. ${p.n}</b><span>${lvl}</span></div>${btn}</div>`;
-const upBtn=(on,fn,lab,price,sh)=>`<button class="du-btn du-btn--primary b bpbuy${on?' ntf':''}" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?`<small>${sh&&W.WSP?WSP.price(price):ft(price)}</small>`:''}</span></button>`;
+const upBtn=(on,fn,lab,price,sh)=>`<button class="du-btn du-btn--primary b bpbuy${on?' ntf':''}" ${on?'':'disabled'} onclick="${fn}">${ic('up')}<span>${lab}${price!=null?W.WSP?WSP.amt(sh?WSP.price(price):ft(price)):`<small>${ft(price)}</small>`:''}</span></button>`;
 const maxB=()=>`<div class="bpmax ok"><b>${L('Maximális szint','Maximum level')} {i:check}</b></div>`;
 const det=h=>`<details class="bpx"${BP.dx?' open':''} ontoggle="BP.dx=this.open"><summary>${L('Részletek','Details')}</summary>${h}</details>`;
 const lvt=(i,mx,nx)=>L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)+(nx?` {i:arr} <em class="nx">${i+2}/${mx+1}</em>`:'');
