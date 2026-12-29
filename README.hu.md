@@ -36,6 +36,27 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 <p><img src="docs/screenshot-laptop-hu.jpg" alt="Laptopon: képes menü a bal oldalon, a Depó teljes szélességben" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/"><img src="docs/screenshot-inside-hu.jpg" alt="Belső nézet 3D-ben: a burkolat áttetszővé válik, a kőzet a fúrófejtől a raktárig halad" width="900"></a></p>
 
+## Újdonságok a v8.21-ben – valósághű kőzet
+
+- **Látszik a festett kőzet:** a kőtömbök vastag fekete körvonala helyett hajszálrepedések vannak, a pixelkövek és a pixelcsigák eltűntek. Minden rétegnek a saját rajzolata látszik, a legtöbbé nagyobb méretben.
+- **Fényképes hatás:** finom filmszemcse és visszafogottabb színek a Fúrás lapon, a Depóban és a főmenüben. A gombok, a műszerek és a feliratok ugyanolyan élesek maradtak.
+- **Lassú telefonon** a szemcse magától kikapcsol. A játékmenet, az ércek és a mentések nem változtak.
+
+## Újdonságok a v8.20-ban – zárt páncél, kicsapódó ajtó, nagyobb robbanás
+
+- **A föld alatt csak a páncél látszik:** három acélhüvely csúszik össze a gép körül, a csuklónál lamellás gallérral. Előbb a lánctalp húzódik be; a bázison minden újra kinyílik. Fékezéskor csak a két fékpofa nyúlik ki a résein.
+- **A gáztartály a gép testében ül**, szegecselt fülkében, a páncélszint színében.
+- **A felszíni táblákat semmi nem takarja**, sem a gép, sem a daru, sem a LIFT, és egymásra sem csúsznak.
+- **Depó:** a tartály hátsó ajtaja billentéskor kicsapódik, a kő csúszdán ömlik a garatba. A kamera a géptől a vagonokig követi a rakományt; ha elhúzod vagy nagyítasz, te irányítod. Telefonon többet látsz a telepből.
+- **Nagyobb robbanás**, a réseken kitörő szúrólángokkal. A következő gép tiszta felszínről indul: nem marad se gödör, se roncs.
+
+## Újdonságok a v8.19-ben – a fejlesztéshez alapanyag is kell
+
+- **A pénz már nem elég:** a 3. szinttől minden motorhoz, páncélhoz, fúrófejhez, tankhoz, raktérhez és generátorhoz általad felhozott ásvány is kell: vas, réz, volfrám, kobalt, gyémánt, davemaoit, ozmium.
+- **A műhely magától félreteszi** kirakodás közben, a vonat ebből nem visz el. A fejlesztés kártyáján látod, mennyi van, mennyi kell, és melyik rétegben keresd.
+- **A régi mentések minden szintje megmarad**, és kezdőkészletet is kapnak. Ha elveszted a gépet, az újraépítés csak pénzbe kerül.
+- **Javítás:** az automata tankolás nem költi el minden pénzedet egy tele tank uránra. Legfeljebb 100 motoróra üzemanyagot tölt; a Tankolás gomb továbbra is teletölti a tankot.
+
 ## Újdonságok a v8.13–v8.16-ban – nézz bele a gépbe
 
 - **Belső nézet 3D-ben** ([megnyitás a böngészőben](https://drillbear.vercel.app/medve/), a játékban a Tudás fülről): három új kapcsoló nyitja a páncélt, az ajtót, vagy teszi áttetszővé a burkolatot. Ilyenkor végigkövetheted a kőzetet a fúrófejtől a darálón és a csigákon át a raktárig, körülötte a hajtómű, a hajtótengely és az üzemanyagtartály.
