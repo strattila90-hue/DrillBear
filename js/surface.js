@@ -94,8 +94,11 @@ SRF.front=function(V){const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;
   const wsx=V.SX(-46),tx=V.SX(-21),lp=V.SX(-13);
   if(wsx<V.w+40&&wsx+240>-40){SRF.hit('lp0',lp-8,Y0-82,34,82);SRF.hit('fu',tx,Y0-36,60,36);SRF.hit('ws',wsx,Y0-112,226,112);
  }
- for(let i=0;i<4;i++)SRF.sign(x,V,SRF.ids[i]);if(W.LIFT)SRF.sign(x,V,'lift');
 };
+/* v8.20: a névtáblák minden más elé kerülnek: a 'world.sign' esemény a világ elülső rétege után jön (index.html) */
+const SG=['ws','fu','tr','lab','lift'],SV={x:null,w:0,h:0,Ys:0,K:10,SX:null,ts:0,dt:0,z:1,mx:0},todo=id=>SRF.todo(id);
+SRF.signs=function(V){const Y0=V.Ys;if(!W.SIGN||!(Y0>-190&&Y0<V.h+190))return;const n=W.LIFT?5:4;SV.x=V.x;SV.w=V.w;SV.h=V.h;SV.Ys=Y0;SV.K=V.K||10;SV.SX=V.SX;SV.ts=V.ts;SV.dt=V.dt;SV.z=W.LOOK&&LOOK.zo||1;SV.mx=typeof S==='undefined'?0:S.x;
+ if(SIGN.lay)SIGN.lay(SV,SG,n,todo);for(let i=0;i<n;i++)SRF.sign(V.x,SV,SG[i])};
 SRF.ids=['ws','fu','tr','lab','lp0','lp1','lp2'];
 SRF.all=()=>{const o=SRF.st().on,any=SRF.ids.some(k=>o[k]),v=any?0:1;for(const k of SRF.ids)o[k]=v;try{beep(v?880:520,.06,.05,'square')}catch(e){}toast(v?'{i:bulb} Minden világítás be':'{i:moon} Minden világítás ki');try{save()}catch(e){}};
 SRF.btn=V=>{if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let b=document.getElementById('lgBtn');const show=V.day<.55&&V.Ys>-100&&V.Ys<V.h+100&&!(W.CIN&&CIN.on);
@@ -104,6 +107,7 @@ W.SRF=SRF;
 if(W.on){
  on('world.back',V=>{try{SRF.frame(V)}catch(e){DBG.err='surface: '+(e.message||e)}});
  on('world.front',V=>{try{SRF.front(V)}catch(e){DBG.err='surface2: '+(e.message||e)}});
+ on('world.sign',V=>{try{SRF.signs(V)}catch(e){DBG.err='surface3: '+(e.message||e)}});
 }
 // érintés a vásznon: világítás kapcsolás / szint-kártya
 if(typeof document!=='undefined'){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);

@@ -133,8 +133,8 @@ const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[
 M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};
 M.iso=function(cv,k,e,draw,OUT){if(!M.isoOk())return false;const P=W.PIXI,w=cv.width|0,h=cv.height|0,x=cv.getContext('2d');if(!x||w<16||h<16)return false;
  const mo=M.mo,T=W.TBM,L=T?T.L:0,u=T?T.u:0,li=T&&Number.isFinite(T.LIFT)?T.LIFT:D.LIFT,sp=W.SPIN?SPIN.ph:0;gpu(P);
- try{REST.ht=S0().u.f;M.mo=REST;if(T){T.L=li;T.u=1}if(!capture(x,draw,OUT,k*1.2))return false;skins(P);M.belt(0)}
- finally{M.mo=mo;if(T){T.L=L;T.u=u}if(W.SPIN)SPIN.ph=sp;M.act=false}
+ const J=W.JKT,jf=J?J.fx:null;try{if(J&&jf===null)J.fx=0;/* v8.20: a sütött állókép nyitott gépet mutat; a jelenetek a JKT.fx-szel kérhetnek zártat */REST.ht=S0().u.f;M.mo=REST;if(T){T.L=li;T.u=1}if(!capture(x,draw,OUT,k*1.2))return false;skins(P);M.belt(0)}
+ finally{if(J)J.fx=jf;M.mo=mo;if(T){T.L=L;T.u=u}if(W.SPIN)SPIN.ph=sp;M.act=false}
  const g=M.geo(),p=g.p,o=g.v,S=M.S,I=D.ISO,ll=Math.hypot(I[0],I[1],I[2]),ia=I[0]/ll,ib=I[1]/ll,iz=I[2]/ll,am=D.AMB,di=D.DIF;
  for(let i=0,a=0,b=0;i<g.nv;i++,a+=NP,b+=ST){const K=p[a+12],hl=p[a+11]?li:0,nx=p[a+3],ny=p[a+4],nz=p[a+5],in1=K===2&&p[a+6]===0?D.ISO_IN:0/* futófelület: a látható lánc széléig */,X=p[a]-nx*in1,Y=p[a+1]-hl-ny*in1,Z=p[a+2],l0=am+di*Math.max(0,ny*LY+Math.abs(nz)*LZ-Math.abs(nx)*.1),ds=nx*ia+ny*ib+nz*iz,l=am+di*Math.max(0,ds);
   o[b]=X-Z;o[b+1]=(X+Z)*.5+Y;o[b+2]=(p[a+6]*S.s+S.ox)/S.w;o[b+3]=((p[a+7]-hl)*S.s+S.oy)/S.h;o[b+4]=p[a+8];o[b+5]=p[a+9];

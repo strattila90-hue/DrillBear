@@ -26,6 +26,10 @@ W.SCCDATA=F({
 W.SIGNDATA=F({
  P:F({ws:F([-38.65,10.3,8.4,2.7,7,2.6]),fu:F([-21.6,10.3,8.6,2.7,0,0]),tr:F([20.1,10.3,8.8,2.7,0,3.2]),lab:F([29.4,10.3,8.8,2.7,7,2.6]),lift:F([0,16.3,8.8,2.7,15.7,3.2])}),
  LAMP_H:.75,GO_H:2.1,F1:1.55,F2:1.24,F_GO:1.3, // a szintlámpák sora és a zöld ársáv (m); betűméret egy és két sorban, illetve az ársávban (m)
+ /* v8.20: a táblák helye a képen (core/gfx/signlay.js), képernyő-képpontban: EDGE az oldalsó köz, TOP a kép teteje alatti sáv, GAP két tábla köze;
+    KEEP: az épület ekkora része látszódjon, HYST: ennyivel kevesebbnél tűnik csak el; FADE_S: az elhalványulás ideje (s); BOT_M: a lejjebb csúszó tábla alja legalább ilyen magasan marad a talaj fölött (m, a gép kéménye fölött);
+    GX: a gép közepe az orrától (m) – ütközésnél az ehhez közelebbi tábla marad */
+ LAY:F({EDGE:6,TOP:30,GAP:4,KEEP:.5,HYST:.08,FADE_S:.25,BOT_M:9.2,GX:7}),
  TAP:48,                         // a tábla koppintható magassága legalább (px)
  // a műhely és a tartály szintjeinek látványa: napelemek a tetőn [x, z, szélesség, magasság, dőlés, köz], álló tartályok [x, szélesség, magasság]
  WS_SOLAR:F([-39.2,7.4,1.5,1.2,.35,1.75]),FU_TANK:F([F([-23.65,1.05,4.2]),F([-22.5,1.05,3.2])]),

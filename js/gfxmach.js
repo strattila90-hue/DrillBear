@@ -192,7 +192,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const p=D.PAD_PX;let x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p));
   if(mgd){if(FX.bx0<x0)x0=FX.bx0;if(FX.by0<y0)y0=FX.by0;if(FX.bx1>x1)x1=Math.min(Wd,FX.bx1);if(FX.by1>y1)y1=Math.min(Hd,FX.by1)}
   GMACH.drew=true;if(x1-x0<1||y1-y0<1)return true;
-  const t0=W.GW?GW.now():0;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();if(GMACH.uc)MBK.under(x,m);
+  const t0=W.GW?GW.now():0;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(G.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();if(GMACH.uc&&!(W.JKT&&JKT.sealed()))MBK.under(x,m);
   if(W.GW){const dt=GW.now()-t0;GW.slowAdd(dt);GMACH.st.ms=dt}GMACH.st.frames++;GMACH.act=true;return true}
 };
 /* v7.14: a festett páncél színpárja a páncélszinthez (a fordulási 3D modellnek és az elölnézetnek) – a megszűnt js/c2dmach.js-ből; szintenként egyszer készül.

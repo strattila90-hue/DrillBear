@@ -27,7 +27,7 @@ const VL={
   let[a,b]=at(P.front);CN.push({x:a,y:b,dx:hx,dy:hy,len:(dr?60:210)*e,s:.46});lamp(a,b,dr?70:85,.6*e);GL.push({x:a,y:b,r:55,c:'255,225,150',i:.12*e});
   [a,b]=at(P.frontLow);CN.push({x:a,y:b,dx:hx,dy:hy,len:(dr?40:140)*e,s:.5});lamp(a,b,60,.4*e);
   // hátul: tolatólámpa hátrafelé
-  [a,b]=at(P.rear);CN.push({x:a,y:b,dx:-hx,dy:-hy,len:(dr?45:120)*e,s:.55});lamp(a,b,70,.5*e);GL.push({x:a,y:b,r:45,c:'255,70,50',i:.12*e});
+  [a,b]=at(P.rear);const hid=!!(window.JKT&&JKT.sealed());/* v8.20: zárt páncélnál a tolatólámpa takarásban van, csak a résablakok szórt fénye marad */if(!hid){CN.push({x:a,y:b,dx:-hx,dy:-hy,len:(dr?45:120)*e,s:.55});GL.push({x:a,y:b,r:45,c:'255,70,50',i:.12*e})}lamp(a,b,70,.5*e);
   // oldalra: munkalámpák a tetőről és a hasról – a járat falát/padlóját/mennyezetét világítják (a haladásra merőlegesen)
   [a,b]=at(P.sideTop);CN.push({x:a,y:b,dx:px,dy:py,len:38*e,s:.6});lamp(a,b,50,.4*e);
   [a,b]=at(P.sideBot);CN.push({x:a,y:b,dx:-px,dy:-py,len:34*e,s:.6});lamp(a,b,64,.6*e);/* v8.02: a két apró haslámpa fénye is ebben */

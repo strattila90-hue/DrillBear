@@ -41,18 +41,23 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  tile(c,P,k,x,y,w,h,tm,tint){const t=new P.TilingSprite(G0().T[k],w,h);t.position.set(x,y);const s=tm/(G0().T[k].width||256);t.tileScale.set(s,s);if(tint!=null)t.tint=tint;c.addChild(t);return t},
  rect(c,P,x,y,w,h,tint){const s=new P.Sprite(P.Texture.WHITE);s.position.set(x,y);s.width=w;s.height=h;s.tint=tint;c.addChild(s);return s},
  pt(c,P,k,x,yb,sc,tint){const p=D.PARTS[k],s=GBASE.part(P,k,.5,1);s.position.set(x,yb);s.width=p[4]*(sc||1);s.height=p[5]*(sc||1);if(tint!=null)s.tint=tint;c.addChild(s);return s},
+ /* v8.20: a műhely homlokzatán a név helyett (azt a gép előtti tábla írja ki) réz fogaskerék két szárnnyal; hm: a magassága (m) */
+ crest(c,P,x,y,hm){const s=hm*.5,X=x,Y=y,g=new P.Graphics(),T=D.CREST;for(let k=0;k<2;k++){const o=k?0:.07*s,C=k?T.C:T.EDGE,e=k?0:.05*s;g.beginFill(C);
+   for(let i=0;i<T.N;i++){const a=i/T.N*Math.PI*2,q=.17,r=1.02*s+e,b=.74*s;g.drawPolygon([X+Math.cos(a-q)*b,Y+o+Math.sin(a-q)*b,X+Math.cos(a-q*.7)*r,Y+o+Math.sin(a-q*.7)*r,X+Math.cos(a+q*.7)*r,Y+o+Math.sin(a+q*.7)*r,X+Math.cos(a+q)*b,Y+o+Math.sin(a+q)*b])}
+   g.drawCircle(X,Y+o,.8*s+e);for(const f of[-1,1])for(let i=0;i<3;i++){const w=(4.4-i*1.1)*s,x0=1.45*s;g.drawRect(f>0?X+x0:X-x0-w,Y+o+(i-1)*.5*s-.09*s-e/2,w,.18*s+e)}g.endFill()}
+  g.beginFill(T.EDGE);g.drawCircle(X,Y,.42*s);g.endFill();g.beginFill(T.HI);g.drawCircle(X,Y,.2*s);g.endFill();c.addChild(g)},
  text(c,P,str,x,y,hm,fillC){const ppm=GBASE.ppm,t=new P.Text(str,{fontFamily:D.FONT,fontSize:Math.round(hm*ppm),fontWeight:'bold',fill:fillC||'#ffffff',stroke:'#1a1410',strokeThickness:Math.max(1,Math.round(hm*ppm*.12))});
   t.anchor.set(.5,.5);t.position.set(x,y);t.scale.set(1/ppm,1/ppm);c.addChild(t);return t},
  fWS(lit){return(c,P,m0,top)=>{const S=G0(),w=D.WS,X=m=>m-m0,Y=z=>top-z,x0=w.X0,pg=D.GAIN.panel;
   /* v7.17: a festett műhelykép (render/scene.js), éjjel a fényréteggel; a felirat a kép fatábláján (HU/EN) */
-  if(W.SCN&&SCN.ws(c,P,X,Y,lit,(tx,ty,hm)=>GBASE.text(c,P,L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP'),tx,ty,hm)))return;
+  if(W.SCN&&SCN.ws(c,P,X,Y,lit,(tx,ty,hm)=>GBASE.crest(c,P,tx,ty,hm)))return;
   GBASE.pt(c,P,'chimney',X(x0+w.CHIM_X),Y(w.H),1);
   GBASE.tile(c,P,'brick',X(x0),Y(w.H),w.W,w.H,D.BRICK_M);
   const g=new P.Graphics(),M=new P.Matrix();M.scale(D.PANEL_M/(S.T.panel.width||256),D.PANEL_M/(S.T.panel.width||256));
   g.beginTextureFill({texture:S.T.panel,color:S.gainH(S.hx(w.ROOF_C),pg),matrix:M});const pts=[X(x0-.8),Y(w.H)];
   for(let i=0;i<w.TEETH;i++){pts.push(X(x0+3+i*8),Y(w.ROOF),X(x0+7+i*8),Y(w.H))}pts.push(X(x0+w.W+.8),Y(w.H));g.drawPolygon(pts).endFill();c.addChild(g);
   for(let i=0;i<w.WIN_X.length;i++)GBASE.pt(c,P,'win',X(x0+w.WIN_X[i]+1.2),Y(w.WIN_Y),1,lit?S.hx(D.LIT_WIN):null);
-  const sg=w.SIGN;GBASE.rect(c,P,X(x0+sg[0]),Y(sg[1]+sg[3]),sg[2],sg[3],S.hx(w.SIGN_C));GBASE.text(c,P,L('DRILLBEAR™ MŰHELY','DRILLBEAR™ WORKSHOP'),X(x0+sg[0]+sg[2]/2),Y(sg[1]+sg[3]/2),sg[3]*.7);
+  const sg=w.SIGN;GBASE.rect(c,P,X(x0+sg[0]),Y(sg[1]+sg[3]),sg[2],sg[3],S.hx(w.SIGN_C));GBASE.crest(c,P,X(x0+sg[0]+sg[2]/2),Y(sg[1]+sg[3]/2),sg[3]*.7);
   GBASE.pt(c,P,'door',X(x0+w.DOOR_X+D.PARTS.door[4]/2),Y(0),1,lit?S.hx(D.LIT_DOOR):null)}},
  fTank(){return(c,P,m0,top)=>{const p=D.PARTS.boiler,x=D.TANK.X0+p[4]/2-m0;GBASE.pt(c,P,'boiler',x,top,1)/* a név a táblán van: render/bldsign.js */}},
  fTrafo(lv){return(c,P,m0,top)=>{const S=G0(),T=D.TRAFO,X=m=>T.X0+m-m0,Y=z=>top-z,f=T.FENCE,pc=S.hx(T.POLE_C);

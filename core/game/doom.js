@@ -13,10 +13,8 @@ const DOOMC={h01,ss,
    o[i*3]=1-(1-D.CR_MIN)*c;o[i*3+1]=(h01(i>>2,seed+5)-.5)*1.1*c;o[i*3+2]=X.clamp(.25*u+.75*c,0,1)}return o},
  // a hossz rövidülése
  len(u){return 1-D.CR_LEN*ss(u)},
- // a villanás fényessége t mp-cel a robbanás után; pontosan egy csúcs
- flash(t,low){t=X.fin(t,-1);if(t<=0)return 0;const e=D.HOLD_S,s=D.SOUND_S;let v=t<D.RISE_S?t/D.RISE_S:t<e?1:t<s?1-(1-D.SIL_A)*ss((t-e)/(s-e)):D.SIL_A*Math.exp(-(t-s)/D.FADE_S*2.2);if(v<.004)v=0;return low?v*D.LOW_K:v},
- // a sziluett láthatósága
- sil(t){t=X.fin(t,-1);return ss((t-D.HOLD_S)/.3)*(1-ss((t-D.SOUND_S)/.35))},
+ // a villanás fényessége t mp-cel a robbanás után; pontosan egy, rövid csúcs
+ flash(t,low){t=X.fin(t,-1);if(t<=0)return 0;let v=t<D.RISE_S?t/D.RISE_S:t<=D.HOLD_S?1:Math.exp(-(t-D.HOLD_S)/D.FADE_S);if(v<.004)v=0;return low?v*D.LOW_K:v},
  // hely s méterrel a gép orra mögött a megtett úton; o: x, y, dx, dy (a felfelé mutató irány). Az út vége után egyenesen felfelé.
  back(o,tr,x,d,s){x=X.fin(x,0);d=X.fin(d,0);s=Math.max(0,X.fin(s,0));let dx=0,dy=-1;
   if(Array.isArray(tr))for(let k=tr.length-1;k>=0&&s>0;k--){const t=tr[k],l=t?X.fin(+t[1],0):0,m=t&&t[0];if(!(l>0))continue;
@@ -25,11 +23,7 @@ const DOOMC={h01,ss,
  // a drón útja az indulás után
  pod(t){t=Math.max(0,X.fin(t,0));const a=P.VMAX/P.ACC;return t<a?.5*P.ACC*t*t:.5*P.ACC*a*a+P.VMAX*(t-a)},
  // eső kő helye 0..1 az útján
- drop(t,h){t=X.fin(t,-1);if(t<=0)return 0;return X.clamp(.5*D.G*t*t/Math.max(1e-3,X.fin(h,1)),0,1)},
- // a mentett roncs ellenőrzése; hibásnál null
- ok(w){return w&&typeof w==='object'&&Number.isFinite(w.a)&&Number.isFinite(w.s)&&w.s>.2&&w.s<4?w:null},
- // a roncs ürege; o: x, d, rx, ry
- pocket(o,x,d,w,roof){const c=Math.cos(w.a),s=Math.sin(w.a),v=Math.abs(s)>.7;o.rx=(v?D.POCK_W:D.POCK_L)*w.s;o.ry=(v?D.POCK_L:D.POCK_W)*w.s;o.x=x-c*D.POCK_C*w.s;o.d=Math.max(o.ry+roof,d-s*D.POCK_C*w.s);return o}
+ drop(t,h){t=X.fin(t,-1);if(t<=0)return 0;return X.clamp(.5*D.G*t*t/Math.max(1e-3,X.fin(h,1)),0,1)}
 };
 W.DOOMC=Object.freeze(DOOMC);
 })(typeof window!=='undefined'?window:globalThis);

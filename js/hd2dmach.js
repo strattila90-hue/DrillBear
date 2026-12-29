@@ -54,7 +54,7 @@ const HMACH={
   c.globalCompositeOperation='lighter';c.globalAlpha=d.RIM_A;c.drawImage(rm,0,0,bw,bh,0,0,bw,bh);
   c.restore()},
  // a körvonal után, a fő vásznon (x transzformációja = m): ablakfény és gőz
- post(x,m,ts,lit){const d=D();if(!d)return;const TB=!!(W.TBM&&TBM.on&&TBM.on()),L=TB?(TBM.L||0):0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);if(L)x.translate(0,-L);
+ post(x,m,ts,lit){const d=D();if(!d||W.JKT&&JKT.sealed())return;/* v8.20: zárt páncél alatt nincs ablakfény és kéménygőz */const TB=!!(W.TBM&&TBM.on&&TBM.on()),L=TB?(TBM.L||0):0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);if(L)x.translate(0,-L);
   if(lit&&!(W.HATCH&&HATCH.on())){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
   if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS,u=HMACH.tuck(),dn=(1-u)*d.TUCK_M,ka=d.STEAM_A*(d.TUCK_A+(1-d.TUCK_A)*u);/* behúzott kéménynél a tetőnyíláson át, halványabban gőzöl */x.fillStyle=d.STEAM_C;
    for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=ka*(1-ph)*(ph<.08?ph/.08:1);

@@ -7,11 +7,21 @@ W.MSKDATA=F({
  DIR:'assets/skin/',
  // van-e képe a szintnek (0…9)
  HAS:[1,1,1,1,1,1,1,1,1,1],
- // a részek képei: b test, s burkolat (páncélszint); h fej-képkockák, c a fej átlaga, f kiterített palást (fúrófej-szint)
- HULL:['b','s'],HEAD:['h','c','f'],
+ // a részek képei: b test, z páncélhüvely (páncélszint); h fej-képkockák, c a fej átlaga, f kiterített palást (fúrófej-szint)
+ HULL:['b','z'],HEAD:['h','c','f'],
  KEEP:3,                      // ennyi szint képei maradnak a tárban részenként (váltásnál a legrégebbi felszabadul)
- // a burkolat helye (js/bitgfx.js BG.shell), m: x, y, szélesség, magasság; a két lemez közös éle
- SHELL:[-12.55,-2,7.2,3.28],SHELL_YM:-.15,
+ /* v8.20: a páncélhüvely (render/jacket.js, számítás: core/gfx/jacket.js, kép: tools/machskin.py jacket()). Gép-méter a hajótest rendszerében.
+    Fúrás közben három, egymásra csúszó hüvely zárja körbe a gépet: a far és a közép az S0 gyűrűtől indul hátra, illetve előre, az orr az S1 gyűrűtől előre. */
+ JKT:{X0:-14.45,X1:-1.62,R:2.16,PPM:96,  // a hüvely két vége, a kép fél magassága, a kép felbontása (képpont/m)
+  S0:-10.2,S1:-4.35,                     // a két gyűrű
+  T:[[0,.5],[.12,.72],[.6,1]],           // a far, a közép és az orr mozgása a zárás (0…1) arányában
+  LAM:[12.93,.8,1.94,6],                 // a csukló egy lamellája a képen: a kezdete a bal széltől, szélesség, fél magasság (m); a legyező lamelláinak száma
+  LIP:.09,                               // a csúszó él fél szélessége
+  NECK:[-2.1,-1.66,1.5],                 // a fúrófej löketkor kilátszó nyaka: két vége (a második a lökettel együtt mozog), fél magassága
+  LAMP_X:-1.79,                          // a két résfény helye a zárt orrgyűrűn
+  PAD:{IN:.14,U:.2,CLIP:2,A:[-4.62,-2.28],LID:.07},// fékpofa: behúzva ennyivel beljebb ül; a fék ekkora állásánál (0…1) van teljesen kint; a hüvely széle; a rés két vége; a toló fedél vastagsága
+  VENT:[-9.77,-1.9],FLUE:[-14.5,-.5],    // zárt páncélnál itt fúj ki a gáz és a kabin levegője; a motor füstje
+  DOOR:.9,SNAP_M:60},                    // a hüvelyek csak ennyire zárt aknaajtónál indulnak; ennél mélyebben betöltött játékban azonnal zárva
  /* szintfény a képeken (a data/lvcol.js add színével): alap és lüktetés 0…1; ahol 0, ott nincs hozzáadott fény */
  GLOW:[0,0,0,0,0,0,.03,.1,.17,.24],PULSE:[0,0,0,0,0,0,0,.06,.1,.14],PULSE_HZ:.22,
  /* a C2D rátétek (ajtó, árboc, csiga, burkolat) színezése a szint fémjére a réz helyett (js/hd2dmach.js grade): szín, fátyol, erősségek */

@@ -1,20 +1,24 @@
 /* Drill Up – gépi mozgások és hangok:
    • fúráskor/induláskor a kilógó tartozékok (antenna, jelzőfény, kalapács-kar, csörlő, szerszámok) behúzódnak, majd páncélburkolat zárja körbe a gépet
-     (kupola lefelé, szoknya felfelé, hidraulikus dugattyúkkal); megálláskor a bázison a burkolat kinyílik és a tartozékok kitolódnak
+     (v8.20: három egymásra csúszó hüvely, render/jacket.js); a bázison a burkolat kinyílik és a tartozékok kitolódnak
    • búgó, hidraulikus motorindítás a hajtómű szintje szerint (gőz / dízel / villany), járó motornál finom remegés
    MX.cl: 0 nyitva … 1 zárva. Fázisok: 0–0,5 a tartozékok behúzódása, 0,4–1 a burkolat zárása. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mechfx');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const MX={cl:0,pc:0,snd:{},
- want(){return (S.st!=='idle'||S.depth>5)?1:0},
+const MX={cl:0,up:0/* az első lépés megvolt-e */,pc:0,snd:{},
+ /* v8.20: a föld alatt mindig zárva (álló géppel is), a felszínen haladva nyitva. A felállítás már a zárással együtt megy: mire a fej a talajhoz ér, csak a páncél van kint. */
+ want(){const d=S.depth,H=W.HYD;if(d>1.2)return 1;if(H&&H.seq)return H.seq.dir>0?1:0;if(S.st==='D')return 1;return d>.05&&MX.cl>.5&&S.st!=='idle'?1:0},
+ /* behúzva tartandó-e a futómű: a felállítón emelt gépnél, a zárás közben (a tartozékok után, hogy a hüvelynek ne kelljen várnia), és amíg a hüvely ki nem nyílt */
+ gear(){const q=W.HYD&&HYD.seq;return MX.cl>.42||(q?q.dir>0&&!!W.ERC&&ERC.lift(q.p)>0:MX.cl>.399&&MX.want()===1)},
+ door(){return W.UCG&&W.TBM?UCG.door(TBM.L,W.UCR&&Number.isFinite(UCR.dep)?UCR.dep:1):1},
  rt(){return cl(MX.cl/.5,0,1)},
  sh(){return cl((MX.cl-.4)/.6,0,1)},
- step(dt){const tg=MX.want(),old=MX.cl,rate=tg?1/2.4:1/2;MX.cl=cl(MX.cl+Math.sign(tg-MX.cl)*Math.min(Math.abs(tg-MX.cl),dt*rate),0,1);const c=MX.cl;
+ step(dt){const tg=MX.want(),old=MX.cl,J=W.MSKDATA&&MSKDATA.JKT;if(!MX.up){MX.up=1;if(tg&&S.depth>(J?J.SNAP_M:60)){MX.cl=1;return}}/* mélyben folytatott játék: már zárva */if(J&&W.JKTC)MX.cl=JKTC.step(J,old,tg,MX.door(),dt);else MX.cl=cl(MX.cl+Math.sign(tg-MX.cl)*Math.min(Math.abs(tg-MX.cl),dt*(tg?1/2.4:1/2)),0,1);const c=MX.cl;
   // hangok a határátlépéseknél
   if(tg&&old<.001&&c>=.001)MX.sound('retract');
-  if(tg&&old<.4&&c>=.4)MX.sound('close');
+  if(tg&&old<=.4&&c>.4)MX.sound('close');
   if(tg&&old<1&&c>=.9999)MX.sound('locked');
   if(!tg&&old>.999&&c<.999)MX.sound('unlock');
   if(!tg&&old>.4&&c<=.4)MX.sound('retr-out')},

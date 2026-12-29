@@ -42,6 +42,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **A photographic look:** fine film grain and calmer colours on the drilling view, the depot and the main menu. Buttons, gauges and texts stay as sharp as before.
 - **On slow phones** the grain switches itself off. Gameplay, ores and saves have not changed.
 
+## What's new in v8.20 – sealed armor, a swinging hatch and a bigger blast
+
+- **Underground only the armor shows:** three steel sleeves slide together around the machine, with a segmented collar at the joint. The tracks fold in first; at the base everything opens again. When you brake, only the two brake pads reach out through their slots.
+- **The gas tank sits inside the hull** in a riveted niche, in the color of your armor level.
+- **Signs on the surface are never hidden** behind the machine, the crane or the lift, and they never overlap.
+- **Depot:** the tank has a swinging rear hatch that flies open as it tips, and the rock pours down a chute into the hopper. The camera follows the load from the machine to the wagons; drag or zoom and you are in control. On phones you see more of the yard.
+- **A bigger explosion** with jets of flame bursting through the seams. The next machine starts on clean ground: no crater, no wreck.
+
 ## What's new in v8.19 – upgrades need raw material
 
 - **Money alone is no longer enough:** from level 3 every engine, armour, drill bit, tank, hold and generator also needs ore you brought up yourself – iron, copper, tungsten, cobalt, diamond, davemaoite, osmium.

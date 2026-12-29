@@ -12,7 +12,7 @@ module.exports={mark,safe,ROOT};
 if(require.main===module){
  const[kind,dir]=process.argv.slice(2);if(!FLAGS[kind]||!dir)throw new Error('Használat: node tools/pack.js <demo|desktop> <célmappa>');
  const OUT=path.resolve(dir);if(!safe(OUT))throw new Error('A célmappa nem lehet a játék mappája: '+OUT);
- const n=require('./webfiles').copy(OUT),ix=path.join(OUT,'index.html');
- fs.writeFileSync(ix,mark(fs.readFileSync(ix,'utf8'),kind));
+ const ix=path.join(OUT,'index.html'),B=require('./bundle');require('./webfiles').copy(OUT);
+ fs.writeFileSync(ix,mark(fs.readFileSync(ix,'utf8'),kind));if(kind==='demo')B.bundle(OUT);const n=B.count(OUT);/* összevonás: tools/bundle.js */
  if(kind==='demo'&&n>MAX_FILES)throw new Error('Túl sok fájl az itch.io-hoz: '+n);
  console.log(kind+': '+n+' fájl')}
