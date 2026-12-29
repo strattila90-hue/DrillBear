@@ -101,12 +101,12 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
   say(rel?'{i:down} A karok elengedtek – a gép újra zuhan.':S.set.abk?'{i:down} Szabadesés – a gép az akna alján magától fékez.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET!');if(W.alarm3)alarm3()},
  // v7.45: az automata fék a hátralévő úton a sérülésmentes sebességre tud lassítani (a legrosszabb, felhevült fékkel is) – ilyenkor nincs veszély
  sure(){if(!S.set||!S.set.abk)return false;const vl=Math.min(6,NET.tol()*.5),v=NET.vz;return v<=vl||(v*v-vl*vl)/(2*Math.max(.3,NET.floor(S.x,S.depth)-S.depth))<=Math.max(1,AB*EMIN-G)},
- // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]/[home]: a csörlő a felúton a felszínre húzza, [down]: elengedi
+ // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – [up]: felfelé megy az aknában, [home]: a csörlő felhúzza, [down]: elengedi
  /* v7.23 (a): lefelé indított zuhanás bekapcsolt fékkel (a barlang levegőjében nem) */
  dn:false,dnB(cav){return !!(NET.dn&&typeof S!=='undefined'&&S&&S.st==='D'&&NET.bkIn>=.9&&!cav)},
  grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
-  msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
- slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
+  msg('{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up}: felfelé az aknában · {i:home}: haza a felszínre · {i:down}: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
+ slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){if(S.st==='U'){/* v8.12: felfelé menet kifogyva a karok megfogják, nem esik vissza */S.st='idle';S.mode='';S.bkh=1;return}S.st='idle';NET.begin()}},
  crash(v){NET.lv=+v||0;/* v7.15: a napló a becsapódás sebességét írja (a földet érés után NET.vz már 0) */const tol=VTOL[S.u.h],dmg=NET.fd<SAFE?0:Math.max(0,Math.pow(v/tol,2)-.36)*55;NET.shake=clamp(v/tol,0,1);if(v>W.SHKDATA.VMIN&&!(W.CAVG&&CAVG.wet(S.x,S.depth))){SHK.thud(S.x,S.depth,.35+.65*clamp(v/tol,0,1));if(W.MX)MX.thud(.25+.3*clamp(v/tol,0,1),64)}/* v7.50: megrajzolt puffanás */
   if(dmg>0){S.hp=Math.max(0,S.hp-dmg);if(W.CRH)CRH.hit(dmg);msg('{i:blast} Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
   else if(v>2){msg('{i:arrD} Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}

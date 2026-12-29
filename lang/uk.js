@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"Огляд",
 "IN USE":"ВИКОРИСТОВУЄТЬСЯ",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"Униз шахтою: гальмо падіння сповільнює машину й безпечно опускає на дно – там вона бурить далі.",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"Аварійне гальмо зупинило машину – розпірки тримають її в шахті. {i:up} або {i:home}: на поверхню · {i:down}: відпустити.",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"Аварійне гальмо зупинило машину – розпірки тримають її в шахті. {i:up}: вгору шахтою · {i:home}: додому на поверхню · {i:down}: відпустити.",
 "The arms let go – the machine is falling again.":"Розпірки відпустили – машина знову падає.",
 "Free fall – the machine brakes by itself at the shaft bottom.":"Вільне падіння – біля дна шахти машина гальмує сама.",
 "FREE FALL! Switch the FALL BRAKE ON!":"ВІЛЬНЕ ПАДІННЯ! Увімкни ГАЛЬМО ПАДІННЯ!",

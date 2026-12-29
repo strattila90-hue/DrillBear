@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"Přehled",
 "IN USE":"POUŽÍVÁ SE",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"Dolů šachtou: pádová brzda stroj zpomaluje a bezpečně ho položí na dno – tam vrtá dál.",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"Pádová brzda zastavila stroj – vzpěry ho drží v šachtě. {i:up} nebo {i:home}: zpět na povrch · {i:down}: uvolnit.",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"Pádová brzda zastavila stroj – vzpěry ho drží v šachtě. {i:up}: šachtou nahoru · {i:home}: domů na povrch · {i:down}: uvolnit.",
 "The arms let go – the machine is falling again.":"Ramena povolila – stroj znovu padá.",
 "Free fall – the machine brakes by itself at the shaft bottom.":"Volný pád – stroj na dně šachty zabrzdí sám.",
 "FREE FALL! Switch the FALL BRAKE ON!":"VOLNÝ PÁD! Zapni PÁDOVOU BRZDU!",

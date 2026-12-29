@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"نظرة عامة",
 "IN USE":"قيد الاستخدام",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"نزولًا في البئر: يبطئ مكبح السقوط الآلة ويضعها بأمان في القاع – وتواصل الحفر هناك.",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"أوقف مكبح الطوارئ الآلة – تثبتها الدعامات في البئر. {i:up} أو {i:home}: العودة للسطح · {i:down}: تحرير.",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"أوقف مكبح الطوارئ الآلة – تثبتها الدعامات في البئر. {i:up}: صعودًا في البئر · {i:home}: العودة إلى السطح · {i:down}: تحرير.",
 "The arms let go – the machine is falling again.":"تحررت الأذرع – الآلة تسقط من جديد.",
 "Free fall – the machine brakes by itself at the shaft bottom.":"سقوط حر – تكبح الآلة تلقائيًا عند قاع البئر.",
 "FREE FALL! Switch the FALL BRAKE ON!":"سقوط حر! شغّل مكبح السقوط!",

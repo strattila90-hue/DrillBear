@@ -1083,7 +1083,7 @@ W.I18N_PACK={
 "Overview":"Общий вид",
 "IN USE":"В РАБОТЕ",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"Спуск по стволу: тормоз падения замедляет машину и безопасно ставит её на дно – там она бурит дальше.",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"Аварийный тормоз остановил машину – распорки держат её в стволе. {i:up} или {i:home}: обратно на поверхность · {i:down}: отпустить.",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"Аварийный тормоз остановил машину – распорки держат её в стволе. {i:up}: вверх по стволу · {i:home}: домой на поверхность · {i:down}: отпустить.",
 "The arms let go – the machine is falling again.":"Распорки отпускают – машина снова падает.",
 "Free fall – the machine brakes by itself at the shaft bottom.":"Свободное падение – на дне ствола машина тормозит сама.",
 "FREE FALL! Switch the FALL BRAKE ON!":"СВОБОДНОЕ ПАДЕНИЕ! ВКЛЮЧИ ТОРМОЗ ПАДЕНИЯ!",

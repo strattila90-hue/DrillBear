@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"अवलोकन",
 "IN USE":"उपयोग में",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"कूप में नीचे: गिरावट ब्रेक मशीन धीमी कर तल पर सुरक्षित उतारता है – वहीं ड्रिलिंग जारी रहती है।",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"आपात ब्रेक ने मशीन रोक दी – टेक उसे कूप में थामे हैं। {i:up} या {i:home}: सतह पर वापस · {i:down}: छोड़ें।",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"आपात ब्रेक ने मशीन रोक दी – टेक उसे कूप में थामे हैं। {i:up}: कूप में ऊपर · {i:home}: सतह पर घर वापस · {i:down}: छोड़ें।",
 "The arms let go – the machine is falling again.":"भुजाएँ छूट गईं – मशीन फिर गिर रही है।",
 "Free fall – the machine brakes by itself at the shaft bottom.":"मुक्त गिरावट – कूप के तल पर मशीन खुद ब्रेक लगाती है।",
 "FREE FALL! Switch the FALL BRAKE ON!":"मुक्त गिरावट! गिरावट ब्रेक चालू करें!",

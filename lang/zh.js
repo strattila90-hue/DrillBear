@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"全景",
 "IN USE":"使用中",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"沿竖井下行:坠落制动使机器减速并安全落底 – 到底后继续钻进。",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"紧急制动已停住机器 – 支撑杆将其锁在竖井中。{i:up} 或 {i:home}:返回地表 · {i:down}:松开。",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"紧急制动已停住机器 – 支撑杆将其锁在竖井中。{i:up}:沿竖井向上 · {i:home}:返回地表基地 · {i:down}:松开。",
 "The arms let go – the machine is falling again.":"支撑臂已松开 – 机器再次下落。",
 "Free fall – the machine brakes by itself at the shaft bottom.":"自由落体 – 机器会在井底自动制动。",
 "FREE FALL! Switch the FALL BRAKE ON!":"自由落体!开启坠落制动!",

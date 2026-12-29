@@ -1083,7 +1083,7 @@ W.I18N_PACK={
 "Overview":"Vista general",
 "IN USE":"EN USO",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"Bajando por el pozo: el freno de caída frena la máquina y la posa con seguridad en el fondo; allí sigue perforando.",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"El freno de emergencia ha parado la máquina: los puntales la sujetan en el pozo. {i:up} o {i:home}: de vuelta a la superficie · {i:down}: soltar.",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"El freno de emergencia ha parado la máquina: los puntales la sujetan en el pozo. {i:up}: subir por el pozo · {i:home}: a casa, a la superficie · {i:down}: soltar.",
 "The arms let go – the machine is falling again.":"Los brazos se sueltan: la máquina vuelve a caer.",
 "Free fall – the machine brakes by itself at the shaft bottom.":"Caída libre: la máquina frena sola en el fondo del pozo.",
 "FREE FALL! Switch the FALL BRAKE ON!":"¡CAÍDA LIBRE! ¡Activa el FRENO DE CAÍDA!",
