@@ -40,7 +40,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 
 - **Workshop prices you can read:** every amount is now set in a large, stencilled industrial face (Big Shoulders Stencil), like the numbers painted on locomotives, scaled to fill its card or button – on phones, tablets and laptops, in all 12 languages.
 - **Green or red at a glance:** a price is green when you can buy it and red when you cannot.
-- **Two new original pieces of music:** a ticking clock and pipe organ that slowly build up while you drill, and a dawn piece on the surface when the sun rises (once a day). Everything is synthesised in the game, no audio files.
+- **Two new original pieces of music:** a ticking clock and pipe organ that slowly build up while you drill, and a cheerful, plucked morning tune on the surface when the sun rises (once a day). Everything is synthesised in the game, no audio files.
 - **The eight part cards fit better** next to the selected part on phones.
 - **New sediment layer (3–400 m):** greyer sandstone with fault offsets and gravel lenses; it no longer looks like a wooden plank.
 
