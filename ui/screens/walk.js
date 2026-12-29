@@ -18,6 +18,7 @@ const WLK={on:false,el:null,last:null,
  // hálózati hibánál a keretben a böngésző hibalapja áll, amelybe a játék nem lát bele
  check(){if(!WLK.on)return;let ok=false;try{ok=!!WLK.el.querySelector('iframe').contentDocument.getElementById('stage')}catch(e){}WLK.el.querySelector('.wlkE').hidden=ok},
  close(){if(!WLK.on)return;WLK.on=false;const el=WLK.el,l=WLK.last;WLK.el=WLK.last=null;
+  try{const m=el.querySelector('iframe').contentWindow.MEDVE;if(m&&W.DLOG)DLOG.walk(m.fr,m.renderer.getPixelRatio())}catch(e){}/* a hibajelentéshez: mennyire futott simán */
   try{const m=el.querySelector('iframe').contentWindow.MEDVE;if(m)m.free()}catch(e){}el.remove();
   try{if(l&&l.focus&&document.contains(l))l.focus({preventScroll:true})}catch(e){}},
  key(e){if(!WLK.on)return;if(e.key==='Escape'){WLK.close();e.preventDefault()}else if(e.key==='Tab'&&e.shiftKey&&WLK.el.contains(document.activeElement)){WLK.el.querySelector('iframe').focus();e.preventDefault()}e.stopPropagation()}

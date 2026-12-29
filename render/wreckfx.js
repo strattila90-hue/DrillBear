@@ -4,7 +4,7 @@
 'use strict';
 const D=W.DOOMDATA,C=W.DOOMC,N=D.N,LN=D.X1-D.X0,PI2=Math.PI*2,h=C.h01;
 const T=new Float32Array(N*3),TF=new Float32Array(N*3);C.crumple(TF,N,1,7);
-let pic=null,rocks=null,rk='';
+let pic=null,rocks=null,rk='',tick=0;const R=[];
 const cv=(w,q)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(q));return c};
 // tartalék: a játék saját géprajza, ha a festett oldalkép nem érhető el (Pixi nélkül)
 function live(){const k=D.PPM,c=cv(LN*k,2*D.HALF*k),x=c.getContext('2d');if(!x)return null;x.translate(-D.X0*k,D.HALF*k);x.scale(k,k);try{mach(x,{glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp(){},dep:0,heat:0,ht:S.u.f,stroke:0,trk:0,pv:0,grip:1,hyd:0,alarm:false,brk:0,bkT:0})}catch(e){return null}return c}
@@ -31,14 +31,18 @@ const WR={T,
   // kiszakadt lemezek: sötét lyukak világos, tépett éllel
   for(let i=0;i<6;i++){const a=-11.8+i*1.75+h(i,21),b=(h(i,22)-.5)*1.5,r=.3+.5*h(i,23);x.beginPath();for(let j=0;j<9;j++){const g=j/9*PI2,m=r*(.6+.6*h(i*9+j,24));j?x.lineTo(a+Math.cos(g)*m*1.3,b+Math.sin(g)*m):x.moveTo(a+Math.cos(g)*m*1.3,b+Math.sin(g)*m)}x.closePath();x.globalAlpha=.95;x.fillStyle='#030202';x.fill();x.globalAlpha=.5;x.lineWidth=.06;x.strokeStyle='#c98a55';x.stroke()}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';return WR._w=c},
- drop(){WR._w=null;WR._r=null;WR._k='';pic=null},
+ drop(){WR._w=null;R.length=0;pic=null},
  // parázsló rések (élő, kevés fényfolt): t mp a jelenetben vagy a játékidő
  ember(x,t,k){if(!W.NUKFX||!NUKFX.glow)return;x.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const f=.55+.45*Math.sin(t*(.9+h(i,31))+i*2.1);NUKFX.glow(x,i%3?2:3,-10.4+i*1.5,(h(i,32)-.5)*1.3,.9+.5*h(i,33),.35+.3*h(i,34),k*f)}x.globalAlpha=1;x.globalCompositeOperation='source-over'},
- // a megmaradt roncs az üregében: egyetlen kép (roncs + kövek), a hozzá tartozó adat szerint sütve
- _r:null,_k:'',rest(x,V,w,wx,wd){const k=V.K,key=w.a+'|'+w.s+'|'+w.g+'|'+(wx|0)+'|'+(wd|0),R=13*w.s,p=D.PPM;
-  if(WR._k!==key){WR._k=key;WR._r=null;const b=WR.wreck();if(b){const c=cv(2*R*p,2*R*p),y=c.getContext('2d');if(y){y.translate(R*p,R*p);y.scale(p,p);y.save();y.transform(Math.cos(w.a)*w.s,Math.sin(w.a)*w.s,-Math.sin(w.a)*w.s*w.g,Math.cos(w.a)*w.s*w.g,Math.cos(w.a)*6*w.s,Math.sin(w.a)*6*w.s);y.drawImage(b,D.X0,-D.HALF-.7,LN,2*D.HALF+1.4);y.restore();
-    y.translate(Math.cos(w.a)*6*w.s,Math.sin(w.a)*6*w.s);const o=WR.layout(new Float32Array(D.ROCKS*WR.LAY),w,WR.seed(wx,wd)),I=WR.rocks(wd);for(let i=0;i<D.ROCKS&&I.length;i++)WR.stone(y,I,o,i*WR.LAY,0,0,1,1);WR._r=c}}}
-  if(WR._r){const X=V.SX(wx-Math.cos(w.a)*6*w.s),Y=V.SY(wd-Math.sin(w.a)*6*w.s);x.drawImage(WR._r,X-R*k,Y-R*k,2*R*k,2*R*k)}},
+ // a megmaradt roncs az üregében: egyetlen kép (roncs + kövek). Minden roncsnak saját képe van a tárban (R), a sírkő adata (w) szerint:
+ // több látható roncsnál is csak egyszer sül. A tár KEEP képnél nagyobbra nem nő, a legrégebben rajzolt esik ki.
+ kept:()=>R.length,
+ bake(w,wx,wd){const b=WR.wreck(),r=13*w.s,p=D.PPM,c=b&&cv(2*r*p,2*r*p),y=c&&c.getContext('2d');if(!y)return null;
+  const ox=Math.cos(w.a)*6*w.s,oy=Math.sin(w.a)*6*w.s;y.translate(r*p,r*p);y.scale(p,p);y.save();y.transform(Math.cos(w.a)*w.s,Math.sin(w.a)*w.s,-Math.sin(w.a)*w.s*w.g,Math.cos(w.a)*w.s*w.g,ox,oy);y.drawImage(b,D.X0,-D.HALF-.7,LN,2*D.HALF+1.4);y.restore();
+  y.translate(ox,oy);const o=WR.layout(new Float32Array(D.ROCKS*WR.LAY),w,WR.seed(wx,wd)),I=WR.rocks(wd);for(let i=0;i<D.ROCKS&&I.length;i++)WR.stone(y,I,o,i*WR.LAY,0,0,1,1);return c},
+ rest(x,V,w,wx,wd){let e=null;for(let i=0;i<R.length;i++)if(R[i].w===w){e=R[i];break}
+  if(!e){if(R.length<D.KEEP)R.push(e={w,c:null,n:0});else{e=R[0];for(let i=1;i<R.length;i++)if(R[i].n<e.n)e=R[i];e.w=w}e.c=WR.bake(w,wx,wd)}
+  e.n=++tick;if(e.c){const k=V.K,r=13*w.s,X=V.SX(wx-Math.cos(w.a)*6*w.s),Y=V.SY(wd-Math.sin(w.a)*6*w.s);x.drawImage(e.c,X-r*k,Y-r*k,2*r*k,2*r*k)}},
  seed:(x,d)=>Math.abs(Math.round(x)*7+Math.round(d))%97,
  stone(x,I,o,q,X,Y,k,u){const z=o[q+2]*k*.62,g=o[q+3]+(1-u)*2.4,c=Math.cos(g),s=Math.sin(g),px=X+o[q]*k,py=Y+(o[q+1]-(1-u)*o[q+5])*k;x.transform(c,s,-s,c,px,py);x.drawImage(I[o[q+6]],-z,-z,z*2,z*2);/* vissza, mentés-veremmel nem terhelve */x.transform(c,-s,s,c,-(c*px+s*py),s*px-c*py)}
 };

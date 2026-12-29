@@ -25,7 +25,7 @@ function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s
  const i=sn++;STR[i]=s.length>120?s.slice(0,120):s;SIX.set(s,i);if(sn>=SN)STR[SN-1]='…';return i}
 // eseménykódok és szövegük (HU, EN); {a} {b} {s} helyettesítés csak a szöveg összeállításakor
 const C_={START:1,ENGINE:2,GSTATE:3,GAPH:4,GADEC:5,HITCH:6,FPS:7,RS:8,LR:9,Q:10,ERR:11,TURN:12,CAVE:13,GRAV:14,MODEL:15,M3D:16,ARMOR:17,
- SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58,ACCD:59,LKT:60,LKX:61,LKC:62};
+ SURF:18,CACHE:19,VIS:20,EMEM:21,VIEW:22,PREWARM:23,NOTE:24,LOST:25,PROF:26,PROFU:27,ARRIVE:28,FXG:29,RG:30,RGT:31,ST_TN:32,ST_CH:33,ST_SV:34,ST_FX:35,ST_POS:36,ST_CV:37,ST_CVN:38,ST_HEAP:39,RSCAP:40,DGB:41,DGE:42,DGX:43,DGR:44,ST_CVS:45,CVB:46,CVP:47,CVP0:48,CVPG:49,ST_HT:50,ST_HT0:51,ST_FR:52,ST_FRR:53,CXL:54,CXR:55,ST_CX:56,CVPW:57,ST_CVM:58,ACCD:59,LKT:60,LKX:61,LKC:62,WALK:63};
 const MSG=[];
 MSG[C_.START]=['Felvétel indul{s}','Recording started{s}'];
 MSG[C_.ENGINE]=['Motor: {s}','Engine: {s}'];
@@ -53,6 +53,7 @@ MSG[C_.LKC]=['   · kimart mélység {a} m, legkisebb sebességtényező {b}',' 
 MSG[C_.CAVE]=['Barlang: {s} (#{a}, {b} m)','Cave: {s} (#{a}, {b} m)'];
 MSG[C_.GRAV]=['Gravitáció: {s} ({a} m, {b} m/s)','Gravity: {s} ({a} m, {b} m/s)'];
 MSG[C_.MODEL]=['Gépkép: {s}','Machine look: {s}'];
+MSG[C_.WALK]=['Körbejárás 3D-ben: átlag {a} fps, 50 ms-nál hosszabb képkocka: {b} db, {s}','3D walk-around: average {a} fps, frames over 50 ms: {b}, {s}'];
 MSG[C_.M3D]=['Fordulási 3D modell: {s} (u3 {a})','Turn 3D model: {s} (u3 {a})'];
 MSG[C_.ARMOR]=['Páncélszint: {b} -> {a}','Armour level: {b} -> {a}'];
 MSG[C_.SURF]=['Felszín-újrarajzolás: {s}, {a} ms','Surface redraw: {s}, {a} ms'];
@@ -117,6 +118,8 @@ const WXL=Object.freeze(['napsütés/sun','eső/rain','vihar/storm','havazás/sn
 const LAB={turn:['ív','arc'],ev:['indul','start'],end:['vége','end']};
 const DLOG={C:Object.freeze(C_),N,
  i:0,n:0,drop:0,t0:now(),w0:Date.now(),on:true,
+ // a 3D ablak zárásakor (ui/screens/walk.js): f = {n képkocka, s összidő mp, j akadás}, q = képpont-szorzó
+ walk(f,q){if(f&&f.n>0&&f.s>0)DLOG.add(C_.WALK,Math.round(f.n/f.s),f.j|0,'x'+(Math.round(q*100)/100||1))},
  add(code,a,b,s){if(!DLOG.on)return;const k=DLOG.i;T[k]=now()-DLOG.t0;C[k]=code|0;A[k]=+a||0;B[k]=+b||0;X[k]=intern(s);
   DLOG.i=(k+1)%N;if(DLOG.n<N)DLOG.n++;else DLOG.drop++;return k},
  // ugyanaz a hiba rövid időn belül: csak a számláló nő (az 'a' mező), új bejegyzés nem
@@ -288,7 +291,7 @@ const DLOG={C:Object.freeze(C_),N,
   const fl=(W.NET&&NET.falling?1:0)|(cg&&cg.fall?2:0)|(cg&&cg.sink?4:0);if(fl!==P.fall){
    DLOG.add(C_.GRAV,Math.round(S_.depth||0),W.NET?Math.round(((fl?NET.vz:NET.lv)||0)*10)/10:0,/* v7.15: földet érésnél a becsapódás pillanatának sebessége (NET.lv) */fl&2?'barlangi esés/cave fall':fl&4?'süllyedés tóban/lake sink':fl&1?'zuhanás/fall':P.fall?'földet ért/landed':'nyugalom/rest');P.fall=fl}
   const gm=W.GMACH?GMACH.cur|0:0;if(gm!==P.gm){P.gm=gm;DLOG.add(C_.MODEL,gm,0,gm===2?'festett/painted (Pixi)':'régi rajz/legacy drawing')}
-  const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&mv.u3>.001?1:0;if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
+  const mv=W.MV||(typeof MV!=='undefined'?MV:null),m3=mv&&(mv.jt||mv.u3>.001)?1:0;/* jt: a festett gép térben (js/jturn.js); u3: a tartalékmodell */if(m3!==P.m3){P.m3=m3;DLOG.add(C_.M3D,mv?mv.u3:0,0,m3?'be/on':'ki/off')}
   const h=S_.u?S_.u.h|0:0;if(h!==P.h){if(P.h>=0)DLOG.add(C_.ARMOR,h,P.h,'');P.h=h}
   if(S_.st!==P.st){P.st=S_.st;if(P.arc||P.grn)P.vc++;else DLOG.add(C_.VIEW,Math.round(S_.depth||0),0,String(S_.st));if(S_.st==='H'&&!(t-P.hs<D.HSNAP_MS))/* v7.21 P2: a HAZA-állapotkép legfeljebb 10 mp-enként */{P.hs=t;DLOG.snap(' (HAZA/home)',t)}}
   /* v7.19 K0: állapotkép a bázisra érkezéskor és 60 mp-enként */
