@@ -180,6 +180,8 @@ Az adatok (képlet, keménység, sűrűség) és az egysoros jegyzetek a `js/min
 
 **Ősi idegen acél** – Varratmentes fém, a legjobb páncél és fúrófej anyaga: a játékban 9000 °C-ot és 1000 GPa-t bír, bőven többet, mint a Föld középpontjának 364 GPa-ja. *Kitalált.*
 
+**Hajtogatott tér** – A roncstelepi gép raktérfalában volt egy varratmentes fémlemez, amelyet senki nem tudott elvágni. Belül egymillió réteg van, mindegyik ezerszer vékonyabb a hajszálnál, köztük a vákuum energiája kisebb a semminél. Elég árammal ez széthajtja a teret, és egyszer kinyitva úgy marad: belül csarnoknyi hely nyílik, kívül a raktér ugyanakkora, és a súlynak is csak a töredéke érződik. A hatás valódi, Casimir-effektus a neve, de a mérhető ereje parányi. *Az ilyen lemez kitalált.*
+
 **Gro'Mor kristálya** – A mag kristálya, amely elvezeti a hőt: a forróság negyedével kevésbé lassítja és koptatja a fúrófejet. *Kitalált.*
 
 **Gro'Mor pikkelye** – Tíz lehullott darabból áll össze, 5150 km mélyen. *Kitalált.*

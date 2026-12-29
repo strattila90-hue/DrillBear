@@ -9,7 +9,7 @@ const bits=()=>{const v=S.lvk;return Number.isInteger(v)&&v>0?v:0};
 const cave=re=>{const f=W.CAV?CAV.found():{};for(const k in f)if(re.test(k))return true;return false};
 // mikor ismert egy különleges anyag
 const SEEN={'Kőolaj':()=>S.max>=OIL_M,'Földgáz':()=>S.max>=OIL_M,'Az üregek világító kristálya':()=>cave(/^cry/),
- 'Ősi idegen acél':()=>S.u.h>=ALIEN||S.u.f>=ALIEN||cave(/^ali/),"Gro'Mor kristálya":()=>!!(S.gr&&S.gr.k),"Gro'Mor pikkelye":()=>!!(S.gr&&S.gr.r)};
+ 'Ősi idegen acél':()=>S.u.h>=ALIEN||S.u.f>=ALIEN||cave(/^ali/),'Hajtogatott tér':()=>Math.max(S.u.c,S.u.t)>=FOLDDATA.LV0,"Gro'Mor kristálya":()=>!!(S.gr&&S.gr.k),"Gro'Mor pikkelye":()=>!!(S.gr&&S.gr.r)};
 const seen=k=>{try{return own(SEEN,k)&&!!SEEN[k]()}catch(e){return false}};
 const card=(k,t,on,c)=>on?`<div class="card" style="border-left:6px solid ${c}"><b>${k}</b><br><span class="mu">${t}</span></div>`:'<div class="card" style="opacity:.4"><b>???</b></div>';
 W.DSC={seen,

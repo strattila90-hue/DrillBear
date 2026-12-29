@@ -12,7 +12,7 @@ t('v7.90 az elért réteg ásványánál és a megtalált leletnél látszik a l
  S.max=6371e3;S.disc[NEW]=1;h=vl();ok(h.includes(D.M['Gyémánt'])&&h.includes(D.F[NEW]));ok(!h.includes(D.F.Mamutagyar));eq(w.DSC.m('nincs'),'');eq(w.DSC.f('toString'),'')});
 t('v7.90 láva kincsei: a megtalált bekerül a mentésbe, a hibás érték nem ront el semmit; különleges anyagok csak megszerezve',()=>{const g=boot(),w=g.sb,S=g.T.S,D=w.DESCD,X=w.DSC;S.lvk='x';ok(!X.html().includes(D.L['Pele haja']));ok(X.lava('Pele haja'));eq(S.lvk,2);ok(X.lava('Kimberlit-csepp'));eq(S.lvk,130);X.lava('Pele haja');eq(S.lvk,130);eq(X.lava('nincs ilyen'),false);
  let h=X.html();ok(h.includes('(2/8)')&&h.includes(D.L['Pele haja'])&&!h.includes(D.L['Kéntűk']));
- S.max=0;S.u.h=S.u.f=0;S.cav={};delete S.gr;for(const k in D.X)eq(X.seen(k),false,k);S.max=400;S.u.h=9;S.cav={'cry_1_2_0':1};S.gr={n:1,k:1,r:1};for(const k in D.X)eq(X.seen(k),true,k);
+ S.max=0;S.u.h=S.u.f=S.u.c=S.u.t=0;S.cav={};delete S.gr;for(const k in D.X)eq(X.seen(k),false,k);S.max=400;S.u.h=9;S.u.c=5;S.cav={'cry_1_2_0':1};S.gr={n:1,k:1,r:1};for(const k in D.X)eq(X.seen(k),true,k);
  S.lvk=0;w.LAVA.kind='vent';const c=S.cash;w.LAVA.find();ok(S.lvk>0&&S.cash>c)});
 t('v7.90 régi mentés: az elírt nevű lelet megmarad a rakományban, a depóban, a naplóban és a túloldal raktárában is; a darabszám összeadódik',()=>{const g=boot(),w=g.T,i=w.init,o=i();o.fin={[OLD]:2,[NEW]:1};o.disc={[OLD]:1};o.dpf={[OLD]:3};o.far={w:{dpf:{[OLD]:4}}};o.lvk=999;w.sanitizeSave(o,i);
  eq(o.fin,{[NEW]:3});eq(o.disc,{[NEW]:1});eq(o.dpf,{[NEW]:3});eq(o.far.w.dpf,{[NEW]:4});ok(!('lvk' in o));o.lvk=5;w.sanitizeSave(o,i);eq(o.fin,{[NEW]:3});eq(o.lvk,5);
