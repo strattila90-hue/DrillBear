@@ -19,6 +19,8 @@ const HSKY={
  tiles:{},spr:{},bp:null,bpx:null,bm:null,
  // két 'rgb(r,g,b)' szín keverése (csak csempe-készítéskor)
  mixC(a,b,t){const A=a.match(/\d+/g),B=b.match(/\d+/g);return'rgb('+Math.round(+A[0]+(B[0]-A[0])*t)+','+Math.round(+A[1]+(B[1]-A[1])*t)+','+Math.round(+A[2]+(B[2]-A[2])*t)+')'},
+ // v8.23: a nap és a hold ívének magassága (képpont): nagy ablakban a fix 150 délben is a hegyek mögé tette a napot
+ arc(Ys){const v=Ys*(C.ORB_K||0);return v>150?v:150},
  flush(){HSKY.tiles={};HSKY.bp=null;HSKY.bpx=null},
  mk(w,h){const t=document.createElement('canvas');t.width=Math.max(1,Math.round(w*C.DP));t.height=Math.max(1,Math.round(h*C.DP));const c=t.getContext('2d');c.scale(C.DP,C.DP);t.tw=w;t.th=h;return[t,c]},
  /* hegylánc: csúcsok fényes (bal) és árnyékos (jobb) oldallal, hósapkával */

@@ -58,7 +58,7 @@ function compose(q,ka,kb,ra,rb){const x=q.base.getContext('2d');if(!x)return;x.s
  const g=x.createRadialGradient(px,py,ri*.8,px,py,ri);g.addColorStop(0,'rgba(10,6,2,0)');g.addColorStop(1,'rgba(10,6,2,.6)');x.fillStyle=g;x.fillRect(px-ri,py-ri,ri*2,ri);x.restore();scale(x,q.w,q.h,ka,kb,ra,rb)}
 // friss-e a két kép; kettőnél többet egyszerre nem süt, közben D.REST_S szünet
 function pics(q,da,db,va,vb,oa,ob,dt,force){q.rest-=dt;const a=DIALP.sig(da.k,oa,dt),b=DIALP.sig(db.k,ob,dt),nw=q.rev!==DIALP.rev;if(q.rest>0&&!force)return false;
- const A=force||nw||a!==q.ps[0]||Math.abs(va-q.pv[0])>=D.STEP,B=force||nw||b!==q.ps[1]||Math.abs(vb-q.pv[1])>=D.STEP;if(!A&&!B)return false;q.rev=DIALP.rev;q.rest=D.REST_S;if(A)bakePic(q,0,da.k,va,oa,a);if(B)bakePic(q,1,db.k,vb,ob,b);compose(q,da.k,db.k,da.red,db.red);return true}
+ const A=force||nw||a!==q.ps[0]||Math.abs(va-q.pv[0])>=D.STEP,B=force||nw||b!==q.ps[1]||Math.abs(vb-q.pv[1])>=D.STEP;if(!A&&!B)return false;q.rev=DIALP.rev;q.rest=D.REST_S;if(A)bakePic(q,0,da.k,va,oa,a);if(B){if(A&&!force){/* v8.23: egy képkockában egy kép; a másik a következőben */q.ps[1]=-1;q.rest=0}else bakePic(q,1,db.k,vb,ob,b)}compose(q,da.k,db.k,da.red,db.red);return true}
 // a vászon mérete a saját (nagyítás nélküli) képpontjaiban; dp: vászonpont / képpont, a CSS-nagyítással együtt
 const BX={w:0,h:0,W:0,H:0,dp:1};
 function box(cv){const r=cv.getBoundingClientRect(),d=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=cv.offsetWidth||r.width;BX.W=Math.round(r.width*d);BX.H=Math.round(r.height*d);BX.dp=w>0?BX.W/w:d;BX.w=BX.W/BX.dp;BX.h=BX.H/BX.dp;return BX}

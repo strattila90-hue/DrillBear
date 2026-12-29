@@ -45,7 +45,7 @@ const D2={s:1,night:false,
  sharp(){const v=D2.v;if(v.z<=1||hv[2]===v.z&&hv[0]===v.x&&hv[1]===v.y)return false;const f=(p,c)=>{c=c||K.mk(1,1);c.width=Math.round(w*d);c.height=Math.round(h*d);const x=c.getContext('2d'),o=K.x;K.x=x;try{x.imageSmoothingQuality='high';D2.world();p()}finally{K.x=o}return c};K.L=-99;K.R=199;H0=f(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},H0);H1=f(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},H1);hv[0]=v.x;hv[1]=v.y;hv[2]=v.z;return true},
  free(){for(const c of[L0,L1,H0,H1])if(c)c.width=c.height=1;L0=L1=H0=H1=null;hv[2]=0;w=0},
  // ---- rajz ----
- paint(dt){const cv=typeof $==='function'?$('#dp2'):null;if(!cv||!cv.getContext)return;seen=Date.now();if(!K.load()||!K.ready)return;
+ paint(dt){const cv=typeof $==='function'?$('#dp2'):null;if(!cv||!cv.getContext)return;seen=Date.now();if(!K.load()&&K.left===0){K.prep();K.ready=true}if(!K.ready)return;
   try{K.x=cv.getContext('2d');if(!K.x||!D2.size(cv))return;K.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());dt=cl(+dt||0,0,.05);K.T+=dt;W.DLV.step(dt);D2.frame(dt);D2.fail=0}catch(e){D2.err=e.message||String(e);if(++D2.fail===1&&W.DBG)DBG.err='depot2: '+D2.err}},
  frame(dt){const x=K.x,F=W.DLF,b=base(),Y=W.D2Y,L=W.D2L;
   // kamera: a munkát követi; ujjal elhúzva egy ideig ott marad
@@ -78,7 +78,7 @@ const D2={s:1,night:false,
  // a nagyításból visszatérve a kamera onnan folytatja
  settle(x,keep){D2.cam=cl(x-D2.cx,0,D2.pan);hold=keep?C.HOLD_S:0},
  // nyugodt pillanatban, a bázison (js/depotrig.js tick, HAZA): a képek betöltése és a gép képe előre, hogy a fül akadás nélkül nyíljon
- warm(){try{if(!base())return;if(K.load()&&K.ready)W.D2G.sync(true)}catch(e){D2.err=e.message||String(e)}},
+ warm(){try{if(!base())return;if(K.load()&&K.ready)W.D2G.warm()}catch(e){D2.err=e.message||String(e)}},
  // a fül elhagyása után a nagy rétegek felszabadulnak
  tick(){const n=Date.now();if(n-lt<1000&&n>=lt)return;lt=n;if(L0&&n-seen>D.IMG.FREE_MS)D2.free()}
 };

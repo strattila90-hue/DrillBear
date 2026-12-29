@@ -3,7 +3,9 @@
    ez a másolás (GPU-szinkron) volt a gép költségének szinte egésze. Itt a Pixi csak SÜT (állapotváltáskor, RenderTexture + extract), a rajz C2D:
    1. statikus test – körvonal, festett test, díszítés, kosz: egy sütött kép (kulcs: lépték-lépcső, körvonal, test-kép és szín, kosz-fok);
       a szintfény és a hőizzás (ADD) a test színezett képe 'lighter' keveréssel, a pillanatnyi erősséggel (a lüktetés folytonos);
-   2. elülső: a fej – N_PH fázis × elmosódás-fok, a fej szintje, szintfénye és izzása szerint sütve; a löket eltolja;
+   2. elülső: a fej – v8.23: mind a SPIN_N képkocka egyetlen lapon, a képernyő léptékére kicsinyítve (sheet), Pixi nélkül; a hőizzás külön,
+      hozzáadott fényű lap (hot), a pillanatnyi erősséggel. Régen minden állás külön sült, és lépték- vagy hőfok-váltáskor elölről kezdődött
+      (telefonon az első 40 mp-ben 116 sütés, 60–110 ms-os akadásokkal). Ez a régi út (bake 2) csak tartalék;
    3. lánctalp – NEM sül: láncszem-csempék a szalag pályáján (MBKC.links, a mesh UV-ja szerint) és a kerekek, a lánc szintfénye 'lighter'.
    Visszaesés (a régi GMACH.render fut): nincs Pixi / extract, ki van kapcsolva (MBKDATA.ON, localStorage du_mbk=0), csuklószög (_jph),
    a lánctalp hőizzása (szűrő), lépték-váltás közben (STABLE), vagy egy kellő sütés még hiányzik (képkockánként legfeljebb BUILD sütés).
@@ -17,7 +19,7 @@ const KK=new Float64Array(NK),UU=new Float64Array(NE),US=new Uint8Array(NE),Q=ne
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 let RT=null;
 const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
- st:{frames:0,fall:0,bake:0,copy:0,tint:0,evict:0,fS:0,fJ:0,fH:0,fB:0},/* visszaesés oka: S lépték (tartomány / beállás), J csukló, H a lánc hőizzása, B hiányzó sütés */
+ st:{frames:0,fall:0,bake:0,sheet:0,hot:0,copy:0,tint:0,evict:0,fS:0,fJ:0,fH:0,fB:0},/* visszaesés oka: S lépték (tartomány / beállás), J csukló, H a lánc hőizzása, B hiányzó sütés */
  // a bekapcsolás feltételei (a sütéshez kell az extract)
  can(){const D=W.MBKDATA,G=W.GFX,GM=W.GMACH;return!!(D&&D.ON&&!MBK.off&&W.MBKC&&GM&&GM.want&&GM.want()&&G&&G.app&&G.app.renderer&&G.app.renderer.extract&&W.PIXI)},
  flush(){for(let i=0;i<NE;i++){const e=E[i];e.cv=null;e.used=0;e.mb=0;e.k.fill(NaN)}MBK.mb=0},
@@ -42,7 +44,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
    const M=GM.M;M.a=s;M.b=0;M.c=0;M.d=s;M.tx=D.PAD_PX-x0*s;M.ty=D.PAD_PX-y0*s;r.transform.setFromMatrix(M);
    /* v8.08: ha a kép elfér a Pixi-vásznon, oda rajzol, és onnan másol egy 2D-vászonra: ez a videokártyán belül marad. A visszaolvasás (extract)
       megállítja a videokártyát – asztali gépen ez akadt minden új fej-képkockánál. A Pixi-vásznat a képkocka többi rajza úgyis újrarajzolja. */
-   const V=G.view,d=W.document;if(D.COPY&&V&&w<=V.width&&h<=V.height&&d&&d.createElement){const c=d.createElement('canvas');c.width=w;c.height=h;const g=c.getContext&&c.getContext('2d');
+   const V=G.view,d=W.document;if(D.COPY&&V&&w<=V.width&&h<=V.height&&d&&d.createElement){const g=MBK.blank(kind,w,h),c=g&&g.canvas;
     if(g){R.render(r,{clear:true});g.drawImage(V,0,0,w,h,0,0,w,h);cv=c;MBK.st.copy++}}
    if(!cv){if(!RT)RT=P.RenderTexture.create({width:w,height:h,resolution:1});else if(RT.width!==w||RT.height!==h)RT.resize(w,h);
    R.render(r,{renderTexture:RT,clear:true});cv=R.extract.canvas(RT)}}
@@ -52,6 +54,26 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
    const mm=MBK.m,M=GM.M;if(mm){M.a=mm.a;M.b=mm.b;M.c=mm.c;M.d=mm.d;M.tx=mm.e;M.ty=mm.f;r.transform.setFromMatrix(M)}}
   if(!cv||!(cv.width>0))return -1;MBK.st.bake++;MBK.built++;return MBK.put(i,cv,cv.width,cv.height,x0,y0,s,n0)},
  vis:new Uint8Array(16),
+ // egy azonos méretű, a mostani képkockában nem használt régi lap vászna (a típusa k0); így váltáskor nem készül új vászon
+ reuse(k0,w,h){for(let i=0;i<NE;i++){const e=E[i];if(!e.used||e.k[0]!==k0||e.u===MBK.n||!e.cv||e.w!==w||e.h!==h)continue;const c=e.cv;MBK.mb-=e.mb;e.cv=null;e.used=0;e.mb=0;return c}return null},
+ blank(k0,w,h){const d=W.document;if(!d||!d.createElement)return null;let c=k0===2?null:MBK.reuse(k0,w,h);/* a fej régi állásai (2) a tárban maradnak */if(!c){c=d.createElement('canvas');c.width=w;c.height=h}const g=c.getContext&&c.getContext('2d');if(!g)return null;
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';return g},
+ /* v8.23: a fej összes képkockája egy lapon, s léptékben; a cella oldala side(), a rács SPIN_COLS széles. A szintszíneket már a forráskép tartalmazza. -1: a régi út fut */
+ sheet(s){const D=W.MBKDATA,C=W.MBKC,GD=W.GMDATA,GM=W.GMACH,t=GM.T.spinL;if(!(s>0&&s<1e4)||!D.SHEET||GD.SPIN_BLUR_A>0||!t||!t.rc||!t.src||GM.hs.tint!==0xffffff)return -1;
+  KK[0]=6;KK[1]=s;KK[2]=GM.rk;KK[3]=GM.ver;KK[4]=MBK.gen;let i=MBK.find(5);if(i>=0)return i;
+  const cw=C.side(GD.HEAD_W,s,D),ch=C.side(GD.HEAD_H,s,D),n=GD.SPIN_COLS,w=cw*n,h=ch*Math.ceil(GD.SPIN_N/n);if(!cw||!ch||w>D.MAX_PX||h>D.MAX_PX)return -1;
+  const g=MBK.blank(6,w,h);if(!g)return -1;i=MBK.slot(C.mb(w,h));if(i<0)return -1;const p=D.PAD_PX,W0=GD.SPIN_W,H0=GD.SPIN_H;
+  for(let k=0;k<GD.SPIN_N;k++){const a=k%n,b=k/n|0;g.drawImage(t.src,a*W0,b*H0,W0,H0,a*cw+p,b*ch+p,GD.HEAD_W*s,GD.HEAD_H*s)}
+  MBK.st.sheet++;MBK.built++;return MBK.put(i,g.canvas,w,h,GD.HEAD_X0-p/s,GD.HEAD_Y0-p/s,s,5)},
+ /* a hőizzás lapja a js/gfxmach.js FRAG képlete szerint: szín · (GLOW_BASE + (1 − GLOW_BASE) · e), e a világosság E0…E1 közti része. A küszöböt keverési módok
+    adják (color-burn: levonja E0-t, color-dodge: E1-nél 1), képpontot nem olvas vissza. ib a fej lapja, col a szín */
+ hot(ib,col){const GD=W.GMDATA,GM=W.GMACH,b=E[ib];KK[0]=7;KK[1]=b.s;KK[2]=GM.rk;KK[3]=GM.ver;KK[4]=MBK.gen;KK[5]=col;let i=MBK.find(6);if(i>=0)return i;
+  const g=MBK.blank(7,b.w,b.h);if(!g)return -1;i=MBK.slot(b.mb);if(i<0)return -1;const w=b.w,h=b.h,e0=GD.GLOW_E0,k=(1-e0)/Math.max(GD.GLOW_E1-e0,1e-6),B=GD.GLOW_BASE;
+  const f=(op,c)=>{g.globalCompositeOperation=op;g.fillStyle=c;g.fillRect(0,0,w,h)},v=q=>{q=Math.round(cl(q,0,1)*255);return'rgb('+q+','+q+','+q+')'};
+  f('source-over','#000');g.drawImage(b.cv,0,0);f('saturation','#808080');f('color-burn',v(1-e0));f('color-dodge',v(1-1/k));f('multiply',v(1-B));f('lighter',v(B));f('multiply','#'+((1<<24)|col).toString(16).slice(1));
+  g.globalCompositeOperation='destination-in';g.drawImage(b.cv,0,0);g.globalCompositeOperation='source-over';MBK.st.hot++;return MBK.put(i,g.canvas,w,h,b.x0,b.y0,b.s,6)},
+ // a lap k. képkockája a (x0 + dx) helyre
+ cell(x,e,k,dx,o){const GD=W.GMDATA,n=GD.SPIN_COLS,cw=e.w/n,ch=e.h/Math.ceil(GD.SPIN_N/n);x.drawImage(e.cv,(k%n)*cw,(k/n|0)*ch,cw,ch,e.x0+dx+o/e.s,e.y0+o/e.s,cw/e.s,ch/e.s)},
  /* színezett kép C2D-ben (a Pixi tint = szorzás): a forrás s léptékben, ráhagyással; kulcs a KK-ban (típus, s, szín, kép-verzió) */
  tint(src,wM,hM,s,col,n0){const D=W.MBKDATA,C=W.MBKC,d=W.document;if(!src||!d||!d.createElement)return -1;const w=C.side(wM,s,D),h=C.side(hM,s,D);if(!w||!h)return -1;
   const i=MBK.slot(C.mb(w,h));if(i<0)return -1;const cv=d.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext&&cv.getContext('2d');if(!g)return -1;
@@ -91,10 +113,12 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   const sl=!!(W.JKT&&JKT.sealed());/* v8.22: zárt páncélnál a test a nyílásokon át látszik; csak a behúzott futómű rajza marad el */let ib=MBK.find(8);if(ib<0&&MBK.built<D.BUILD)ib=MBK.bake(1,s,bx0,by0,bwM,bhM,8);if(ib<0){MBK.st.fall++;MBK.st.fB++;return false}
   // 2. fej
   const SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0,f0=GM.hs,ha=GM.ha,sh=Math.min(s,D.HEAD_SMAX),hf=GM.head.filters;
-  KK[0]=2;KK[1]=sh;KK[2]=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N);KK[3]=GD.SPIN_BLUR_A>0?C.q(bl,D.BLUR_Q):0;KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
+  const pc=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N),is=MBK.sheet(sh);let ih=is,ig=-1,ga=0;
+  if(is>=0){if(hf){ga=cl(GM.gf.uniforms.uAmt,0,1);ig=MBK.hot(is,((GM.gu[0]*255|0)<<16)|((GM.gu[1]*255|0)<<8)|(GM.gu[2]*255|0))}}
+  else{KK[0]=2;KK[1]=sh;KK[2]=pc;KK[3]=GD.SPIN_BLUR_A>0?C.q(bl,D.BLUR_Q):0;KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
   KK[7]=hf?C.q(GM.gf.uniforms.uAmt,D.HEAT_Q):-1;KK[8]=hf?((GM.gu[0]*255|0)<<16)|((GM.gu[1]*255|0)<<8)|(GM.gu[2]*255|0):-1;KK[9]=GM.ver;KK[10]=MBK.gen;KK[11]=GM.rk;
-  let ih=MBK.find(12);
-  if(ih<0&&MBK.built<D.BUILD){/* a fej fázisa és elmosódása a sütés idejére (a prep() a pillanatnyit írta be) */GM.phase(KK[2],C.uq(KK[3],D.BLUR_Q));ih=MBK.bake(2,sh,GD.HEAD_X0-.05,GD.HEAD_Y0-.05,GD.HEAD_W+.1,GD.HEAD_H+.1,12)}
+  ih=MBK.find(12);
+  if(ih<0&&MBK.built<D.BUILD){/* a fej fázisa és elmosódása a sütés idejére (a prep() a pillanatnyit írta be) */GM.phase(KK[2],C.uq(KK[3],D.BLUR_Q));ih=MBK.bake(2,sh,GD.HEAD_X0-.05,GD.HEAD_Y0-.05,GD.HEAD_W+.1,GD.HEAD_H+.1,12)}}
   if(ih<0){MBK.st.fall++;MBK.st.fB++;return false}
   // a test színezett képe a hozzáadott fényhez (ha kell)
   /* a hozzáadott fények (test: szintfény, hőizzás; fej: szintfény) színcsatornánként: a kép vörös, zöld és kék csatornája külön sül (egyszer
@@ -107,7 +131,9 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   /* v8.21: fényképes lágyítás – a kész kép halványan, fél képponttal arrébb még egyszer (render/photo.js) */const so=W.PHO?PHO.soft():0,sp=so>0?W.PHOTODATA.SOFT_PX:0;
   {x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);if(so>0){x.globalAlpha=so;x.drawImage(eb.cv,eb.x0-(p-sp)/s,eb.y0-(p-sp)/s,eb.w/s,eb.h/s);x.globalAlpha=1}}
   if(nb){if(bad.visible)MBK.add(x,1,bad.tint,bad.alpha,GD.BODY_X0,GD.BODY_Y0,s);if(bgl.visible)MBK.add(x,1,bgl.tint,bgl.alpha,GD.BODY_X0,GD.BODY_Y0,s)}
-  x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);if(so>0){x.globalAlpha=so;x.drawImage(eh.cv,eh.x0-(p-sp)/sh+GM.head.position.x,eh.y0-(p-sp)/sh,eh.w/sh,eh.h/sh);x.globalAlpha=1}
+  if(is>=0){const hx=GM.head.position.x;MBK.cell(x,eh,pc,hx,0);if(so>0){x.globalAlpha=so;MBK.cell(x,eh,pc,hx,sp);x.globalAlpha=1}
+   if(ig>=0){x.globalCompositeOperation='lighter';x.globalAlpha=ga;MBK.cell(x,E[ig],pc,hx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
+  else{x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);if(so>0){x.globalAlpha=so;x.drawImage(eh.cv,eh.x0-(p-sp)/sh+GM.head.position.x,eh.y0-(p-sp)/sh,eh.w/sh,eh.h/sh);x.globalAlpha=1}}
   if(nh)MBK.add(x,2,ha.tint,ha.alpha,GD.HEAD_X0+GM.head.position.x,GD.HEAD_Y0,sh);
   x.imageSmoothingEnabled=sm;x.restore();
   // 3. futómű: akna, oszlopok, lánctalp (render/undercarriage.js)

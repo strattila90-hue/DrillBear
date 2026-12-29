@@ -14,6 +14,7 @@ W.MODS=W.MODS||[];W.MODS.push('diag');
 // mérési paraméterek (ms, darab)
 const C=Object.freeze({
  CAP:8192,              // a gyűrűpuffer mérete (120 Hz-en 68 mp)
+ FL_DT:10000,          // v8.23: az (f) öblítő mérés képkockái (a mérés maga lassít) ennyiig számítanak
  MAX_DT:1000,           // ennél hosszabb képkocka-köz nem minta (háttérbe tett lap, alvás)
  HITCH_MS:50,           // „akadás”: ennél hosszabb képkocka
  POLL_MS:250,           // a várakozó állapot (depó látszik-e) ilyen sűrűn néz rá a DOM-ra
@@ -114,7 +115,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
     else if(M.mode==='depot'){if(v){if(M.vs===0)M.vs=ts;if(ts-M.vs>=C.DEP_SETTLE_MS)DIAG.begin(ts)}else M.vs=0}
     else{const D=W.GDEP;if(!v){if(M.cl===0)M.cl=ts;if((D&&D.st&&D.st.rel>M.r0)||ts-M.cl>=DIAG.relMs()+C.REL_SLACK_MS)M.rel=true}
      else{M.cl=0;if(M.rel)DIAG.begin(ts)}}}}
-  else{if(M.lt>0){const dt=ts-M.lt;if(dt>0&&dt<C.MAX_DT){RING[M.n%C.CAP]=dt;M.n++;M.sum+=dt;if(dt>C.HITCH_MS)M.hk++}}M.lt=ts;
+  else{if(M.lt>0){const dt=ts-M.lt;if(dt>0&&dt<(M.mode==='flush'?C.FL_DT:C.MAX_DT)){RING[M.n%C.CAP]=dt;M.n++;M.sum+=dt;if(dt>C.HITCH_MS)M.hk++}}M.lt=ts;
    const D=W.GDEP;if(D&&D.drew)M.pf++;if(M.mode!=='quick'){if(ts-M.pk>=C.POLL_MS){M.pk=ts;M.pv=DIAG.vis()}if(M.pv)M.vf++}
    if(M.mode==='gpu'&&W.GPUB)GPUB.at(ts-M.t0);if(ts-M.t0>=M.dur){DIAG.finish(ts);return}}
   M.raf=W.requestAnimationFrame(DIAG.tick)},

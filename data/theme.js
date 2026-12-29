@@ -61,6 +61,7 @@ W.THEMEDATA=Object.freeze({
  NIGHT_DARK:.34,               // éjszakai sötétítés (a klasszikusban .74) – a holdfényes táj látszódjon
  // felszíni háttér (js/hd2dsky.js): színpárok [éjjel, nappal] a látványtervből
  HSKY:Object.freeze({
+  ORB_K:.72,                  // v8.23: a nap és a hold ívének magassága az égbolt magasságához (legalább 150 képpont)
   TW:1200,DP:2,                 // csempe szélessége (px) és felbontása (v6.11: 2 = a 2×-es világpufferhez igazítva, éles fenyves)
   L:Object.freeze(['far','mt','wood','pine']),PF:Object.freeze([.04,.09,.17,.3]),DY:Object.freeze([-34,0,2,6]),// rétegek, parallaxis, függőleges eltolás (v6.13: + távoli, párás erdősáv)
   H:Object.freeze({far:150,mt:190,wood:104,pine:78}),PINES:150,WOODS:170,

@@ -894,6 +894,7 @@ require('./takaras')({group,t,eq,near,ok,boot});require('./v819')({group,t,eq,ne
 // v8.21 – fényképes szűrő, festett kőzet (docs/TERV_valosaghu.md)
 require('./v821')({group,t,eq,near,ok,boot});
 require('./v822')({group,t,eq,near,ok,boot});
+require('./v823')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

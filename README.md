@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.23 – fewer hitches
+
+- **The spinning drill head is prepared once** instead of frame by frame, so starting to drill does much less work.
+- **The depot gets ready in small steps** while the machine stands at the surface, not in one long frame.
+- **The sun and moon climb properly on big screens**; at noon the sun no longer sits on the mountain ridge.
+
 ## What's new in v8.22 – a real-looking surface, and armor you can see through
 
 - **The surface is painted now:** a meadow with a dirt road, worn concrete at the base, calmer mountains and forest. The striped grass bands and the hard white sun rays are gone.

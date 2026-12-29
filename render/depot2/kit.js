@@ -11,17 +11,14 @@ const strip=(h,s)=>{const c=mk(4,h),g=c.getContext('2d'),q=g.createLinearGradien
 const K={I,x:null,T:0/* a jelenet órája, s */,L:-99,R:99/* a látható rész széle, m */,ready:false,left:-1,err:'',CH:[],calm:false,TAU,cl,sm,mk,strip,P,
  hs(i){return HS[(i|0)&1023]},
  // a képek betöltése a Depó első megnyitásakor; hiányzó kép nem akasztja meg a jelenetet
- load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{let n=0;const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;if(--K.left===0)try{K.prep();K.ready=true}catch(e){K.err=e.message||String(e)}};i.onload=()=>end(true);i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u};
+ load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{let n=0;const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;--K.left};i.onload=()=>{if(i.decode)i.decode().then(()=>end(true),()=>end(true));else end(true)};/* v8.23: a kicsomagolás a háttérben, nem az első rajznál */i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u};
   K.left=L.N.length+4;for(const n of L.N)go(n,L.DIR+n+'.webp');go('life',L.DIR+'life.webp');for(const n in L.GFX)go(n,L.GFX[n]);return false},
- // egyszer: a közös lap kis képei külön vászonra, fényfoltok, kövek négy színben, a siló töltete, olvadt acél
- prep(){const E=W.DYDATA.SHEET;if(I.life){for(const n in E){const q=E[n],c=mk(q[2],q[3]);c.getContext('2d').drawImage(I.life,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);I[n]=c}I.life=null}
-  K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);
-  K.BL=spot([[0,'rgba(235,248,255,1)'],[.14,'rgba(150,205,255,.75)'],[1,'rgba(40,90,255,0)']]);K.RD=spot([[0,'rgba(255,120,90,1)'],[.2,'rgba(255,50,28,.6)'],[1,'rgba(255,20,10,0)']]);K.GR=spot([[0,'rgba(190,255,205,1)'],[.2,'rgba(60,255,110,.6)'],[1,'rgba(20,220,80,0)']]);
-  {const c=K.BEAM=mk(128,64),g=c.getContext('2d');for(let i=0;i<128;i++){const r=3+i*.22,q=g.createLinearGradient(0,32-r,0,32+r),a=(.62*(1-i/128)**1.4).toFixed(3);q.addColorStop(0,'rgba(255,226,160,0)');q.addColorStop(.5,'rgba(255,232,176,'+a+')');q.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=q;g.fillRect(i,32-r,1,2*r)}}
-  K.CK=mk(48,48);{const g=K.CK.getContext('2d');if(I.rock2)g.drawImage(I.rock2,2,7,44,34);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(14,14,18,.86)';g.fillRect(0,0,48,48)}
-  K.STEEL=strip(128,['#fff2b4','#ffb238','#f0620f','#a82c08','#8a2206']);K.FIRE=strip(64,['#7a1c04','#ff7a18','#ffd36a']);K.DARK=strip(64,['#0d0a08','#1d140d']);
-  const C=['#c08f5c','#e0a058','#a08a78','#f0bc70'];K.CH.length=0;for(let i=0;i<8;i++){const c=mk(48,48),g=c.getContext('2d'),put=()=>{if(I.rock2){g.save();g.translate(24,24);g.rotate(i*.9);g.drawImage(I.rock2,-22,-17,44,34);g.restore()}};put();g.globalCompositeOperation='multiply';g.fillStyle=C[i%4];g.fillRect(0,0,48,48);g.globalCompositeOperation='destination-in';put();K.CH.push(c)}
-  {const c=mk(180,760),g=c.getContext('2d'),x=K.x;g.fillStyle='#2a1d12';g.fillRect(0,0,180,760);K.x=g;for(let i=0;i<900;i++)K.ck(i*5+(i%3),K.hs(i)*180,K.hs(i*7+300)*760,7+K.hs(i+7)*6);K.x=x;const q=g.createLinearGradient(0,0,180,0);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(.33,'rgba(0,0,0,0)');q.addColorStop(.66,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=q;g.fillRect(0,0,180,760);K.ORE=c}},
+ /* egyszer: a közös lap kis képei külön vászonra, fényfoltok, kövek négy színben, a siló töltete, olvadt acél. v8.23: lépésekben, mert egyben a felszínen
+    álló gépnél egyetlen hosszú képkocka volt; prep(): ami még hátravan, azonnal */
+ prep(){while(K.part());},
+ // egy lépés; hamis, ha már kész. A közös lapból lépésenként SHEET_N kép
+ part(){const E=W.DYDATA.SHEET;if(I.life){let n=0;for(const k in E){if(I[k]&&I[k].sh)continue;if(n++>=SHEET_N)return true;const q=E[k],c=mk(q[2],q[3]);c.getContext('2d').drawImage(I.life,q[0],q[1],q[2],q[3],0,0,q[2],q[3]);c.sh=1;I[k]=c}I.life=null;return true}
+  if(st>=PREP.length)return false;PREP[st++]();return true},
  im(k,a,b,w,h){const i=I[k];if(i)K.x.drawImage(i,a,b,w,h)},
  // a data/depotyard.js PIC képei a talppontjuk (a, b) szerint; m: tükrözve
  pic(k,a,b,m){const i=I[k],q=W.DYDATA.PIC[k];if(!i||a+4.4<K.L||a-4.4>K.R)return;const x=K.x;if(m){x.save();x.translate(a,b);x.scale(-1,1);x.drawImage(i,q[0],q[1],q[2],q[3]);x.restore()}else x.drawImage(i,a+q[0],b+q[1],q[2],q[3])},
@@ -43,5 +40,16 @@ const K={I,x:null,T:0/* a jelenet órája, s */,L:-99,R:99/* a látható rész s
  parts(dt,k){const x=K.x;for(let i=0;i<PN;i++){const o=i*7;if(P[o+4]<=0)continue;const s=P[o+6]>=10;if((s?1:0)!==k)continue;P[o+4]-=dt;const u=cl(P[o+4]/P[o+5],0,1);if(s)P[o+3]+=9.81*dt;else{P[o+2]*=1-.5*dt;P[o+3]*=1-.35*dt}P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;
   if(s){x.globalAlpha=u;K.line(P[o],P[o+1],P[o]-P[o+2]*.035,P[o+1]-P[o+3]*.035,.055,u>.6?'#fff3c0':'#ffa030')}else{const r=P[o+6]*(1.9-u*1.1);x.globalAlpha=u*.8;x.drawImage(K.SM,P[o]-r,P[o+1]-r,2*r,2*r)}}x.globalAlpha=1}
 };
+// a Depó közös képei lépésenként
+const SHEET_N=6,PREP=[
+ ()=>{K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);},
+ ()=>{K.BL=spot([[0,'rgba(235,248,255,1)'],[.14,'rgba(150,205,255,.75)'],[1,'rgba(40,90,255,0)']]);K.RD=spot([[0,'rgba(255,120,90,1)'],[.2,'rgba(255,50,28,.6)'],[1,'rgba(255,20,10,0)']]);K.GR=spot([[0,'rgba(190,255,205,1)'],[.2,'rgba(60,255,110,.6)'],[1,'rgba(20,220,80,0)']]);},
+ ()=>{{const c=K.BEAM=mk(128,64),g=c.getContext('2d');for(let i=0;i<128;i++){const r=3+i*.22,q=g.createLinearGradient(0,32-r,0,32+r),a=(.62*(1-i/128)**1.4).toFixed(3);q.addColorStop(0,'rgba(255,226,160,0)');q.addColorStop(.5,'rgba(255,232,176,'+a+')');q.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=q;g.fillRect(i,32-r,1,2*r)}}},
+ ()=>{K.CK=mk(48,48);{const g=K.CK.getContext('2d');if(I.rock2)g.drawImage(I.rock2,2,7,44,34);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(14,14,18,.86)';g.fillRect(0,0,48,48)}},
+ ()=>{K.STEEL=strip(128,['#fff2b4','#ffb238','#f0620f','#a82c08','#8a2206']);K.FIRE=strip(64,['#7a1c04','#ff7a18','#ffd36a']);K.DARK=strip(64,['#0d0a08','#1d140d']);},
+ ()=>{const C=['#c08f5c','#e0a058','#a08a78','#f0bc70'];K.CH.length=0;for(let i=0;i<8;i++){const c=mk(48,48),g=c.getContext('2d'),put=()=>{if(I.rock2){g.save();g.translate(24,24);g.rotate(i*.9);g.drawImage(I.rock2,-22,-17,44,34);g.restore()}};put();g.globalCompositeOperation='multiply';g.fillStyle=C[i%4];g.fillRect(0,0,48,48);g.globalCompositeOperation='destination-in';put();K.CH.push(c)}},
+ ()=>{{const c=mk(180,760),g=c.getContext('2d'),x=K.x;g.fillStyle='#2a1d12';g.fillRect(0,0,180,760);K.x=g;for(let i=0;i<900;i++)K.ck(i*5+(i%3),K.hs(i)*180,K.hs(i*7+300)*760,7+K.hs(i+7)*6);K.x=x;const q=g.createLinearGradient(0,0,180,0);q.addColorStop(0,'rgba(0,0,0,.6)');q.addColorStop(.33,'rgba(0,0,0,0)');q.addColorStop(.66,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=q;g.fillRect(0,0,180,760);K.ORE=c}}];let st=0;
 W.D2K=K;
+// a betöltés után képkockánként egy lépés; ha a Depó közben megnyílik, a jelenet a maradékot egyszerre kéri (prep)
+if(W.on)W.on('frame',()=>{if(K.left!==0||K.ready)return;try{if(!K.part())K.ready=true}catch(e){K.err=e.message||String(e);K.ready=true}});
 })(typeof window!=='undefined'?window:globalThis);

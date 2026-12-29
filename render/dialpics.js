@@ -13,7 +13,9 @@ function ramp(R,t,o){t=cl(t,0,1);let i=1;while(i<R.length-1&&t>R[i][0])i++;const
 const CELL={};
 function cell(key,src,sx,sy,sw,sh,w,h){const q=CELL[key];if(q)return q.c;const e=CELL[key]={c:null};try{const i=new Image();i.onload=()=>{const c=mk(w,h),x=c.getContext('2d');if(x&&sw>0)x.drawImage(i,sx,sy,sw,sh,0,0,w,h);else if(x)x.drawImage(i,0,0,w,h);e.c=c;P.rev++};i.src=src}catch(_){}return null}
 // kiszámolt színmező n×n képponton
-const FO=[0,0,0];function field(n,fn){const c=mk(n,n),x=c.getContext('2d');n=c.width;if(!x||!x.createImageData)return c;const I=x.createImageData(n,n),d=I.data;for(let j=0,k=0;j<n;j++)for(let i=0;i<n;i++,k+=4){fn((i+.5)/n,(j+.5)/n,FO);d[k]=FO[0];d[k+1]=FO[1];d[k+2]=FO[2];d[k+3]=255}x.putImageData(I,0,0);return c}
+// segédvászon, amely csak egy rajz idejéig kell: méretenként egy, újrahasznosítva (v8.23)
+const TMP={};function tmp(k,w,h){w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));let c=TMP[k];if(!c)c=TMP[k]=mk(w,h);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h)}return c}
+const FO=[0,0,0];function field(n,fn,k){const c=tmp(k||'mező',n,n),x=c.getContext('2d');n=c.width;if(!x||!x.createImageData)return c;const I=x.createImageData(n,n),d=I.data;for(let j=0,k=0;j<n;j++)for(let i=0;i<n;i++,k+=4){fn((i+.5)/n,(j+.5)/n,FO);d[k]=FO[0];d[k+1]=FO[1];d[k+2]=FO[2];d[k+3]=255}x.putImageData(I,0,0);return c}
 /* ---- a rakomány összetétele: a legnehezebb MIX_N anyag és arányuk ---- */
 const MX={n:0,name:[],kg:[],sig:'',rev:0,t:0};
 function mix(dt){MX.t-=dt||0;if(MX.t>0)return MX.rev;MX.t=D.MIX_S;const N=D.MIX_N,G=S.cg||{};let n=0;for(const k in G){const w=+G[k];if(!(w>0))continue;let i=Math.min(n,N);while(i>0&&MX.kg[i-1]<w){if(i<N){MX.kg[i]=MX.kg[i-1];MX.name[i]=MX.name[i-1]}i--}if(i<N){MX.kg[i]=w;MX.name[i]=k;if(n<N)n++}}
@@ -41,9 +43,9 @@ const P={rev:0,mix,ramp,MX,
  /* hőkamera: a kőzet színe a hőmérséklet, a fúrófej hegye a legforróbb */
  temp(x,q,v){const tx=.40,ty=.80,H=D.HEAT,n=Math.min(q,D.FIELD_MAX),fv=(u,w)=>{const a=u-tx,b=(w-ty)*1.1,d=a*a+b*b;return .04+.74*v+.10*(w-.5)+(.50-.22*v)*Math.exp(-d/.05)+.12*Math.exp(-d/.22)};
   x.drawImage(field(n/2,(u,w,O)=>{const t=cl(fv(u,w),0,1),f=t*11-Math.floor(t*11);ramp(H,t,O);if(f<.07&&t<.99){O[0]*=.8;O[1]*=.8;O[2]*=.8}}),0,0,q,q);
-  const h=mk(q,q),y=h.getContext('2d'),E=D.HEAD,k=cell('head',E.SRC,0,0,E.W,E.H,E.W,E.H);if(!y)return;y.translate(q*tx,q*.47);y.rotate(Math.PI/2);if(k)y.drawImage(k,-q*.02,-q*.24,q*.28,q*.48);y.setTransform(1,0,0,1,0,0);
+  const h=tmp('hő',q,q),y=h.getContext('2d'),E=D.HEAD,k=cell('head',E.SRC,0,0,E.W,E.H,E.W,E.H);if(!y)return;y.translate(q*tx,q*.47);y.rotate(Math.PI/2);if(k)y.drawImage(k,-q*.02,-q*.24,q*.28,q*.48);y.setTransform(1,0,0,1,0,0);
   y.fillStyle='#6d747c';y.fillRect(q*(tx-.19),0,q*.38,q*.47);y.fillStyle='#3c4248';for(let i=0;i<4;i++)y.fillRect(q*(tx-.19),q*(.07+i*.11),q*.38,q*.012);y.fillRect(q*(tx-.19),0,q*.03,q*.47);y.fillRect(q*(tx+.16),0,q*.03,q*.47);
-  y.globalCompositeOperation='source-atop';y.globalAlpha=.62;y.drawImage(field(48,(u,w,O)=>ramp(H,cl(fv(u,w)+.10+.22*cl((w-.45)/.35,0,1),0,1),O)),0,0,q,q);
+  y.globalCompositeOperation='source-atop';y.globalAlpha=.62;y.drawImage(field(48,(u,w,O)=>ramp(H,cl(fv(u,w)+.10+.22*cl((w-.45)/.35,0,1),0,1),O),'fej'),0,0,q,q);
   x.save();x.shadowColor='rgba(5,8,30,.8)';x.shadowBlur=q*.05;x.drawImage(h,0,0);x.restore()},
  /* a raktér metszete: bordás acélfal, alulról megtelő valódi rakomány, szaggatott szintvonal */
  cargo(x,q,v){x.fillStyle=lin(x,0,0,0,q,['#4c5661','#2a3138','#171b20']);x.fillRect(0,0,q,q);
@@ -59,7 +61,7 @@ const P={rev:0,mix,ramp,MX,
  bit(x,q,v){const g=x.createRadialGradient(q*.42,q*.5,0,q*.42,q*.5,q*.8);g.addColorStop(0,'#6a5238');g.addColorStop(.6,'#33261a');g.addColorStop(1,'#140e09');x.fillStyle=g;x.fillRect(0,0,q,q);
   x.strokeStyle='rgba(255,220,150,.10)';x.lineWidth=.7;for(let i=1;i<9;i++){x.beginPath();x.moveTo(q*i/9,0);x.lineTo(q*i/9,q);x.moveTo(0,q*i/9);x.lineTo(q,q*i/9);x.stroke()}
   const lv=S.u&&S.u.f|0,src=W.WSP&&WSP.src?WSP.src('f',lv):'';if(!src)return;for(const k in CELL)if(k[0]==='F'&&k!=='F'+lv)delete CELL[k];const f=cell('F'+lv,src,0,0,0,0,460,450);if(!f)return;
-  const Z=460,c=mk(Z,450),y=c.getContext('2d');if(!y)return;y.drawImage(f,0,0);if(v>.02){y.globalCompositeOperation='source-atop';y.globalAlpha=Math.min(1,v)*.42;y.fillStyle='#3a1c0c';y.fillRect(0,0,Z,Z);y.globalAlpha=Math.min(1,v)*.8;const R=rng(5);y.strokeStyle='#e0b48a';for(let i=0;i<60*v;i++){y.lineWidth=1+R()*3;const a=R()*Z,b=R()*Z;y.beginPath();y.moveTo(a,b);y.lineTo(a+R()*50-10,b+R()*30-15);y.stroke()}}
+  const Z=460,c=tmp('bit',Z,450),y=c.getContext('2d');if(!y)return;y.drawImage(f,0,0);if(v>.02){y.globalCompositeOperation='source-atop';y.globalAlpha=Math.min(1,v)*.42;y.fillStyle='#3a1c0c';y.fillRect(0,0,Z,Z);y.globalAlpha=Math.min(1,v)*.8;const R=rng(5);y.strokeStyle='#e0b48a';for(let i=0;i<60*v;i++){y.lineWidth=1+R()*3;const a=R()*Z,b=R()*Z;y.beginPath();y.moveTo(a,b);y.lineTo(a+R()*50-10,b+R()*30-15);y.stroke()}}
   x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=q*.06;x.shadowOffsetY=q*.03;x.drawImage(c,-q*.015,q*.145,q*.87,q*.85);x.restore()}
 };
 W.DIALP=P;

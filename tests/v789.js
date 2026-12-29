@@ -62,11 +62,11 @@ const mk=(o={})=>{const r=RG.rig(),sb=r.sb,GM=r.GM;GM.force=true;GM.form=()=>tru
  const m={a:40,b:0,c:0,d:40,e:600,f:300};GM.mo={trk:1.3,dep:0,stroke:.2,ts:0};return{r,sb,GM,MBK:sb.MBK,D:sb.MBKDATA,x,ops,cnt,m}};
 const run=(q,n)=>{let ok2=0;for(let i=0;i<n;i++){const v=q.MBK.draw(q.x,q.m,2,0,0,1000,600);if(v)ok2++;else{q.GM.render(q.x,q.m,2,0,0,1000,600)}}return ok2};
 t('v7.89 sütött út: STABLE képkocka után a test és a fej egyszer sül (2 extract), utána nincs Pixi-render és nincs WebGL-másolás; a kép véges számokból áll',()=>{
- const q=mk();ok(q.MBK.can(),'feltételek');const n=run(q,q.D.STABLE+20);eq(n,20,'a STABLE-adik képkockán a test, utána a fej sül (képkockánként egy), onnan a sütött út');eq(q.cnt.ext,2,'test + fej');
+ const q=mk();q.MBK.sheet=()=>-1;/* v8.23: ez a tartalék út, a fejlap a tests/v823.js-ben */ok(q.MBK.can(),'feltételek');const n=run(q,q.D.STABLE+20);eq(n,20,'a STABLE-adik képkockán a test, utána a fej sül (képkockánként egy), onnan a sütött út');eq(q.cnt.ext,2,'test + fej');
  const r0=q.cnt.render,b0=q.ops.blit;run(q,30);eq(q.cnt.render,r0,'nincs Pixi-render');eq(q.ops.blit,b0,'nincs WebGL → 2D másolás');ok(q.ops.draw>30*10,'C2D-rajz: test, fej, láncszemek, kerekek');eq(q.ops.bad,0,'nincs NaN / Infinity');
  eq(q.MBK.size()>=2,true);ok(q.MBK.mb>0&&q.MBK.mb<=q.D.MAX_MB)});
 t('v7.89 fej-fázisok: forgó fejnél legfeljebb SPIN_N × (BLUR_Q+1) sütés, utána a fázisok a tárból jönnek; a kosz fokváltása egy test-sütés',()=>{
- const q=mk(),SP=q.sb.SPIN;run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.sb.GMDATA.SPIN_N,'fázisok: '+e1);
+ const q=mk(),SP=q.sb.SPIN;q.MBK.sheet=()=>-1;/* v8.23: ez a tartalék út, a fejlap a tests/v823.js-ben */run(q,q.D.STABLE+1);const e0=q.cnt.ext;for(let i=0;i<200;i++){SP.ph=i*.37;SP.blur=0;run(q,1)}const e1=q.cnt.ext-e0;ok(e1>0&&e1<=q.sb.GMDATA.SPIN_N,'fázisok: '+e1);
  for(let i=0;i<200;i++){SP.ph=i*.37;run(q,1)}eq(q.cnt.ext-e0,e1,'második kör: mind a tárból');
  const HM=q.sb.HMUD;if(HM){const e2=q.cnt.ext;HM.v=.5;run(q,2);eq(q.cnt.ext-e2,1,'kosz: egy újrasütés');HM.v=.5+.2/q.D.DIRT_Q;run(q,2);eq(q.cnt.ext-e2,1,'fokon belül nincs újabb')}});
 t('v7.89 visszaesés: extract nélkül, du_mbk=0 / ON mellett, csuklószögnél és lépték-váltás közben a régi Pixi-út fut; a hőizzó lánc (v8.02) a sütött úton marad; a prep nem fut kétszer',()=>{

@@ -10,7 +10,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('surfwarm');
-const K=Object.freeze({AWAY_M:40,/* ennél mélyebben „távol” a felszíntől */PREWARM_M:160,/* ettől a mélységtől felfelé menet előre épít */ARRIVE_N:45,/* az érkezés utáni ennyi képkocka költségét figyeli */SLOW_MS:4/* ennél hosszabb csempe-építés naplózva */});
+const K=Object.freeze({AWAY_M:40,/* ennél mélyebben „távol” a felszíntől */PREWARM_M:160,/* ettől a mélységtől felfelé menet előre épít */ARRIVE_N:45,/* az érkezés utáni ennyi képkocka költségét figyeli */SLOW_MS:4/* ennél hosszabb csempe-építés naplózva */,FREE_N:20/* ennyi fél mp folyamatos Pixi-ég után a tartalék csempék felszabadulnak */});
 const now=()=>{const p=W.performance;return p&&p.now?p.now():Date.now()};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const SWARM={K,away:false,k:0,arr:0,amx:0,nb:0,nl:0,dayV:1,dayT:-1e9,
@@ -39,12 +39,14 @@ const SWARM={K,away:false,k:0,arr:0,amx:0,nb:0,nl:0,dayV:1,dayT:-1e9,
  // a felszínen (a rajz előtt) az elveszett vásznú csempék pótlása; ritkítva (nem minden képkockán)
  heal(t){if(typeof S==='undefined'||!S||S.depth>2||!W.HSKY||!W.HSKY.tiles)return;if(t-SWARM.ht<500)return;SWARM.ht=t;const L=SWARM.layers();if(!L)return;
   for(let i=0;i<L.length;i++){const r=W.HSKY.tiles[L[i]];if(r&&r.t&&SWARM.lost(r.t)){r.b=-1;SWARM.nl++;if(W.DLOG)DLOG.add(DLOG.C.CACHE,0,0,'elveszett vászon/lost canvas: '+L[i])}}},
- ht:0
+ ht:0,
+ // v8.23: indításkor, a Pixi betöltése előtt négy nagy csempe még elkészül; ha már tartósan a Pixi adja az eget, felszabadulnak
+ fr:0,free(t){if(t-SWARM.ft<500)return;SWARM.ft=t;const H=W.HSKY;if(!H||!H.tiles||!SWARM.gpu()||!(W.GFX&&GFX.state==='run')){SWARM.fr=0;return}if(++SWARM.fr===K.FREE_N)H.flush()},ft:0
 };
 W.SWARM=SWARM;
 // a HSKY.tile építéseinek naplózása (mikor, mennyi ideig, mi miatt): csak hiányzó csempénél mér
 function wrap(){const H=W.HSKY;if(!H||H._sw)return;const o=H.tile;H._sw=1;H.tile=function(l,day){if(!SWARM.miss(l,day))return o(l,day);const t0=now(),r=o(l,day),ms=now()-t0;
   if(ms>=K.SLOW_MS&&W.DLOG&&!SWARM.inb)DLOG.add(DLOG.C.SURF,Math.round(ms*10)/10,0,'égbolt-csempe/sky tile '+l+(typeof S!=='undefined'&&S.depth<1?' (felszín/surface)':''));return r}}
 const ob=SWARM.build;SWARM.build=function(l,day,why){SWARM.inb=1;try{return ob(l,day,why)}finally{SWARM.inb=0}};
-if(W.on)W.on('frame',()=>{try{wrap();const t=now();SWARM.tick();SWARM.heal(t)}catch(e){}});
+if(W.on)W.on('frame',()=>{try{wrap();const t=now();SWARM.tick();SWARM.heal(t);SWARM.free(t)}catch(e){}});
 })(typeof window!=='undefined'?window:globalThis);

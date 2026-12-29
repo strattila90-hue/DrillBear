@@ -15,6 +15,7 @@ const C=Object.freeze({
  MAXS:256,      // legfeljebb ennyi mért egység (a 'frame' / 'world.*' hallgatók száma ~130)
  DEPTH:32,      // a hívási verem mélysége
  HITCH_MS:50,   // akadás
+ FL_DT:10000,   // v8.23: öblítő módban ennyi: a sok kivárás miatt egy képkocka 1 mp-nél is hosszabb lehet, és így 0 képkocka maradt
  MAX_DT:1000,   // ennél hosszabb köz nem minta (háttér, menü)
  TOP:14,        // a jelentésben helyzetenként ennyi legdrágább egység (v7.08: 10-ről 14-re, a drawF-szakaszok miatt)
  MIN_MS:.05     // ennél kisebb átlagos saját idő nem kerül a listába
@@ -55,7 +56,7 @@ const FPR={on:false,fl:false,fx:null,topN:0,/* v7.16: a jelentés hossza mérő 
   SELF[FPR.b*C.MAXS+SL[p]]+=el-CH[p];if(p>0)CH[p-1]+=el;else JS[FPR.b]+=el},
  // képkocka-határ: a sim() hívása (képkockánként egyszer, a rajzolás előtt)
  // az előző képkocka ideje az előző képkocka helyzetébe kerül (FR/IV), a most induló képkocka JS-ideje az új helyzetbe (JF/JS/SELF/NP)
- frame(){const t=FPR.now(),N=W.NET;if(FPR.lt>0){const dt=t-FPR.lt;if(dt>0&&dt<C.MAX_DT){const b=FPR.b;FR[b]++;IV[b]+=dt;if(dt>C.HITCH_MS)HK[b]++;if(dt>MX[b])MX[b]=dt}}
+ frame(){const t=FPR.now(),N=W.NET;if(FPR.lt>0){const dt=t-FPR.lt;if(dt>0&&dt<(FPR.fl?C.FL_DT:C.MAX_DT)){const b=FPR.b;FR[b]++;IV[b]+=dt;if(dt>C.HITCH_MS)HK[b]++;if(dt>MX[b])MX[b]=dt}}
   FPR.lt=t;FPR.b=N&&N.falling?1:0;JF[FPR.b]++},
  parts(n){if(FPR.on)NP[FPR.b]+=n},
  // szakaszjelölő: lezárja a csatorna előző szakaszát (ha még ugyanazon a mélységen nyitva van), és megnyitja a k-adikat
