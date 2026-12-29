@@ -6,8 +6,8 @@
 const F=Object.freeze;
 W.SCNDATA=F({
  DIR:'assets/scene/',
- FILES:F({ws:'ws_day.webp',wsl:'ws_light.webp',mine:'sky_mine.webp',cloud:'sky_clouds.webp',stars:'sky_stars.webp',tun:'tunnel_wall.webp',road:'road.webp'}),
- SIZE:F({ws:F([2048,944]),wsl:F([2048,944]),mine:F([2048,512]),cloud:F([1024,512]),stars:F([2048,512]),tun:F([512,512]),road:F([2048,256]),panel:F([2046,1246])}),
+ FILES:F({ws:'ws_day.webp',wsl:'ws_light.webp',mine:'sky_mine.webp',cloud:'sky_clouds.webp',stars:'sky_stars.webp',tun:'tunnel_wall.webp',road:'road.webp',mead:'meadow.webp'}),
+ SIZE:F({ws:F([2048,944]),wsl:F([2048,944]),mine:F([2048,512]),cloud:F([1024,512]),stars:F([2048,512]),tun:F([512,512]),road:F([2048,256]),mead:F([1024,720]),panel:F([2046,1246])}),
  PANEL:'panel_frame.webp',PANEL_SLICE:320,// a 9-szeletes keret sarka (kép-px): a díszes sarokelemek teljesen beleférnek
  // ---- műhely (méter; a kép a GBASE sütési sávját tölti ki: X0 .. X0+W, alja a talajszinten) ----
  WS:F({X0:-47,W:24,H:24*944/2048,

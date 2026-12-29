@@ -36,6 +36,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.22 – a real-looking surface, and armor you can see through
+
+- **The surface is painted now:** a meadow with a dirt road, worn concrete at the base, calmer mountains and forest. The striped grass bands and the hard white sun rays are gone.
+- **Overcast skies:** rain, storms and snow bring grey clouds instead of a sunny blue sky.
+- **Armor with windows:** when the sleeves close for drilling, three riveted openings let you see the machine at work. Still, nothing sticks out.
+- **The yellow gantry above the lift is gone**; the rail crane that follows the machine stays.
+
 ## What's new in v8.21 – the rock looks real
 
 - **Painted rock you can actually see:** the thick black outlines around the rock blocks are now hairline cracks, and the pixel stones and pixel snails are gone. Every layer shows its own texture, most of them at a larger scale.

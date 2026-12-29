@@ -73,7 +73,7 @@ t('égbolt-menet: egy render + egy beillesztés; sOn; a hegy/erdő csempe a C2D 
  const r=rig(),S=r.S,D=r.D,C=r.sb.THEMEDATA.HSKY;r.loadAll();const n0=r.cnt.render,b0=r.cnt.blit,V=r.V({rx:37.5});
  eq(S.sky(V),true);eq(r.cnt.render,n0+1);eq(r.cnt.blit,b0+1);eq(S.sOn,true);eq(S.moonS.visible,false,'nappal nincs hold');
  const T=S.ly[1],th=C.H.mt*D.SKY_HMUL[1],k=th/D.SIZE.ridge[1];near(T.height,th-D.SKY_TILE_PAD,1e-9);near(T.y,V.Ys-th+C.DY[1]+D.SKY_TILE_PAD,1e-9);eq(T.tilePosition.y,-D.SKY_TILE_PAD,'a felső átlátszó sávból indul');
- const U=S.lu[1];eq(U.blendMode,r.P.BLEND_MODES.ADD,'emelő: additív');ok(S.hz.every(h=>h.blendMode===r.P.BLEND_MODES.SRC_ATOP),'a köd csak a hegyre, az égre nem');eq(U.tilePosition.x,T.tilePosition.x);
+ const U=S.lu[1];eq(U.blendMode,r.P.BLEND_MODES.ADD,'emelő: additív');ok(S.hz.every(h=>h.blendMode===r.P.BLEND_MODES.SRC_ATOP),'a köd csak a hegyre, az égre nem');if(U.visible)eq(U.tilePosition.x,T.tilePosition.x);
  for(const ch of [16,8,0]){const c=S.mix(S.lc[1][0],S.lc[1][1],1),want=Math.round((c>>ch&255)*D.GAIN.ridge);eq((T.tint>>ch&255)+(U.visible?(U.tint>>ch&255):0),Math.min(510,want),'alap + emelő = a teljes erősítés')}near(T.tilePosition.x,-S.md(37.5*10*C.PF[1],D.SIZE.ridge[0]*k),1e-9,'parallaxis');
  eq(S.ly[0].tileScale.x<0,true,'a távoli gerinc tükrözve');ok(S.ly.every(l=>Number.isFinite(l.tint)&&l.tint>=0&&l.tint<=0xffffff),'tint');
  const c0=S.cs[0].x;S.sky(r.V({rx:37.5,dt:.05}));ok(S.cs[0].x!==c0,'sodródik');
@@ -116,7 +116,7 @@ t('zero-GC: az égbolt- és a talaj/bázis-menet képkockánkénti útja (sky, g
  for(const k of ['ground','band','pines','train','put','place','gy','lang'])noGC(B[k].toString(),'GBASE.'+k);
  noGC(B.bakeAll.toString(),'GBASE.bakeAll (a sütő-függvények előre elkészülnek)');ok(/if\(B\.key===key&&B\.rt&&B\.g===\(G\?G\.gen\|0:0\)\)return B;/.test(B.bake.toString()),'sütés: korai kilépés egyező kulcsnál (és változatlan GL-környezetnél)')});
 
-group('Z75) v7.0 7b-3: új depó-járművek, villanásmentes újranyitás, oldalnézeti sütés (labor, portáldaru, fúrótorony), ablakfény, nap');
+group('Z75) v7.0 7b-3: új depó-járművek, villanásmentes újranyitás, oldalnézeti sütés (labor, indítóállás, fúrótorony), ablakfény, nap');
 const T=boot().sb,DD=T.GDDATA,TD=T.GTDATA,HS=T.THEMEDATA.HSKY;
 t('adatok: fagyasztott GDDATA/GTDATA; acél garatos kocsi és nagysebességű mozdony a képen belül; kerekek, mach3 0,85–0,90, lámpafény és Nyugodt kép',()=>{
  ok(Object.isFrozen(DD)&&Object.isFrozen(DD.WAGON)&&Object.isFrozen(TD)&&Object.isFrozen(TD.GLOW)&&Object.isFrozen(TD.LAB)&&Object.isFrozen(TD.PAD)&&Object.isFrozen(TD.RIG));
@@ -131,8 +131,8 @@ t('adatok: fagyasztott GDDATA/GTDATA; acél garatos kocsi és nagysebességű mo
 t('fájlok: az új modulok az index.html-ben és az sw.js gyorsítótárában; a fa- és tetőcsempe a felszíni listában (a depó nem tölti)',()=>{
  const ix=rd('index.html'),sw=rd('sw.js');for(const f of ['data/gfxdepot.js','js/gfxdepot.js','data/gfxsite.js','js/gfxsite.js']){ok(ix.includes('src="'+f+'"'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  ok(ix.indexOf('js/gfxbase.js')<ix.indexOf('js/gfxsite.js'),'a GSITE a GBASE után');const D=T.GSDATA;eq(D.FILES.wood,'bld_wood.png');eq(D.FILES.roof,'bld_roof.png');ok(!DD.FILES.wood&&!DD.FILES.roof)});
-t('zero-GC: a GSITE (draw, block, glow, g1, hook, drew), a GDEP (frame, hold) és a HSKY.lz képkockánkénti útja nem foglal',()=>{
- const G=T.GSITE;for(const k of ['draw','block','glow','g1','hook','drew'])noGC(G[k].toString().replace(/GSITE\.fRig\(rv,nm,(false|true)\)/g,'0'),'GSITE.'+k);
+t('zero-GC: a GSITE (draw, block, glow, g1, drew), a GDEP (frame, hold) és a HSKY.lz képkockánkénti útja nem foglal',()=>{
+ const G=T.GSITE;for(const k of ['draw','block','glow','g1','drew'])noGC(G[k].toString().replace(/GSITE\.fRig\(rv,nm,(false|true)\)/g,'0'),'GSITE.'+k);
  ok(/GSITE\.rnm\[rv\]!==nm/.test(G.draw.toString()),'a torony sütő-függvénye csak névváltáskor készül');
  noGC(T.GDEP.frame.toString(),'GDEP.frame');noGC(T.GDEP.hold.toString().replace(/'build: '\+/g,''),'GDEP.hold');noGC(T.HSKY.lz.toString(),'HSKY.lz')});
 t('nap: távoli kamerán a hegygerinc ugrásmentesen süllyed (zo = 1-nél folytonos), közelről változatlan; teljes süllyesztésnél a delelő nap a csúcsok fölött',()=>{
@@ -142,7 +142,7 @@ t('nap: távoli kamerán a hegygerinc ugrásmentesen süllyed (zo = 1-nél folyt
  eq(H.lz(0,1),1);eq(H.lz(NaN,1),1);eq(H.lz(-1,1),1);
  const sun=20+150-15;for(let i=0;i<3;i++){const l=HS.L[i];ok(HS.H[l]*(1-HS.FAR_DROP[i])-HS.DY[i]*(1-HS.FAR_DROP[i])<sun,l+': a nap a gerinc fölött')}
  ok(/sc=W\.HSKY&&HSKY\.lz\?HSKY\.lz\(zo,i\)/.test(T.GSURF.sky.toString()),'a Pixi égbolt ugyanazt a léptéket használja')});
-t('oldalnézeti sütés: labor, portáldaru és fúrótorony egyszer sül, kétnyelvű felirattal; mozgásra nem sül újra; a C2D kihagyja, amit a Pixi rajzolt',()=>{
+t('oldalnézeti sütés: labor, indítóállás és fúrótorony egyszer sül, kétnyelvű felirattal; mozgásra nem sül újra; a C2D kihagyja, amit a Pixi rajzolt',()=>{
  const r=rig(),S=r.S,B=r.B,G=r.sb.GSITE;r.sb.SRF.lv=k=>k==='lab'?2:1;r.sb.RIG.st().lv=2;r.loadAll();ok(G.built,'felépült');
  B.ground(r.x,r.V(),false);ok(G.on.lab&&G.on.rig&&G.on.pad,'mind a három kirajzolva');ok(!r.cnt.text.includes('INDÍTÓÁLLÁS'),'v7.56: a LIFT nevét a tábla (render/bldsign.js) írja');
  ok(r.cnt.text.some(s=>/^SG-3 · /.test(s)),'torony-felirat');ok(G.drew('lab')&&G.drew('rig')&&G.drew('pad'),'a C2D kihagyja');

@@ -55,7 +55,7 @@ W.THEMEDATA=Object.freeze({
   vig:'8,6,4'
  }),
  // égbolt és háttér [éjjel, nappal] – a felszíni látványterv holdfényes kékjei; BG: [parallaxis, éjjel, nappal, magasság px] (távoli hegyek, közeli fenyves domb)
- SKY:Object.freeze({top:Object.freeze(['#0d1628','#3a7fd0']),low:Object.freeze(['#34506a','#b4dcf2']),
+ SKY:Object.freeze({top:Object.freeze(['#0d1628','#4a7fb8']),low:Object.freeze(['#34506a','#b4dcf2']),
   grass:Object.freeze(['#2a3a1e','#5a7a30']),
   BG:Object.freeze([])}),        // a parallax hegyeket Dioráma módban a js/hd2dsky.js rajzolja
  NIGHT_DARK:.34,               // éjszakai sötétítés (a klasszikusban .74) – a holdfényes táj látszódjon
@@ -68,12 +68,12 @@ W.THEMEDATA=Object.freeze({
   LZ:Object.freeze([.3,.45,.65,.85]),
   // v7.0 7b-3: távoli kamerán (zo<FAR_ZO[0]) a hegyrétegek fokozatosan (smoothstep) alacsonyabbak, hogy a nap delelő pályája kilásson; FAR_ZO[1]-nél teljes a süllyesztés, közelről (zo>=1) változatlan
   FAR_ZO:Object.freeze([1,.7]),FAR_DROP:Object.freeze([.42,.5,.25,0]),// v6.13: rétegenként a kameranagyítás ennyiedik hatványa hat (a távoli réteg alig nő a közelítéssel – dioráma-mélység)
-  HAZE:['#2a3a55','#c4d3e0'],HAZE_A:Object.freeze({far:.55,mt:.34,wood:.5,pine:0}),HAZE_TOP:.25,WOOD_MIX:.42,
+  /* v8.22: fakóbb, valószerűbb nappali színek (a hó nem ég ki, az erdő sötét fenyőzöld); az éjszakaiak a régiek */HAZE:['#2a3a55','#aebccb'],HAZE_A:Object.freeze({far:.6,mt:.55,wood:.42,pine:.1}),HAZE_TOP:.25,WOOD_MIX:.42,
   STRATA:4,STRATA_A:.2,STRATA_L:'rgba(255,255,255,.1)',FOOT:90,FOOT_H:.13,PINE_VAR:.35,
   TEETH:5,TOOTH:.035,DETAIL_PX:14,UNDER:'rgba(0,0,0,.22)',// v6.11 fenyő: ágszél-fogak száma, mélysége (a fa magasságához), részletek ettől a magasságtól (px), alsó árnyék
-  far:['#1d3150','#9fb6cc'],farL:['#2a4466','#b3c6d8'],farSnow:['#6f86a6','#e6eef6'],
-  mt:['#22385a','#5a6f8a'],mtL:['#3d5f88','#8199b6'],snowL:['#b8c8dc','#f4f8fb'],snowS:['#6f86a6','#c4d2e2'],
-  hill:['#141f22','#3a5a34'],pine:['#16242a','#2f5a34'],pine2:['#122028','#27503a'],pineL:['#24383c','#4a7a44'],trunk:['#1a1410','#4a3420'],
+  far:['#1d3150','#9fb6cc'],farL:['#2a4466','#5f6f82'],farSnow:['#6f86a6','#e6eef6'],
+  mt:['#22385a','#5a6f8a'],mtL:['#3d5f88','#46525f'],snowL:['#b8c8dc','#f4f8fb'],snowS:['#6f86a6','#c4d2e2'],
+  hill:['#141f22','#3a5a34'],pine:['#16242a','#253326'],pine2:['#122028','#27503a'],pineL:['#24383c','#4a7a44'],trunk:['#1a1410','#4a3420'],
   MOON:'#e8ecf2',MOON_GLOW:'190,210,240',SUN:'#fff1b8',SUN_GLOW:'255,214,140',
   BRICK:Object.freeze([12,6]),MORTAR:'#3a2a20',BRICKS:Object.freeze(['#7f4a32','#8a5236','#74432c','#90603e'])
  }),
@@ -103,17 +103,21 @@ W.THEMEDATA=Object.freeze({
  // Színpárok [éjjel, nappal]; DEPTH_M a sáv mélysége (m), OBL a vetítés rövidülése, PAR a hátsó sor lassabb görgése (parallaxis).
  HSLAB:Object.freeze({DEPTH_M:20,OBL:.3,DMIN:18,DMAX:84,BANDS:10,PAR:.22,LEDGE:Object.freeze([4,2,16]),LIP_H:7,ROWS:9,CELL:1.6,BASE:Object.freeze([-54,210]),ROAD:Object.freeze([.58,.8]),JOINT:6,
   NEAR:Object.freeze(['#18300f','#3c7a24']),FAR:Object.freeze(['#2a3a44','#8eae74']),ROADC:Object.freeze(['#2a2418','#8c7452']),RUT:Object.freeze(['#17130c','#5c4830']),
-  PAD:Object.freeze(['#2a2a2c','#9a958c']),PADF:Object.freeze(['#2e3034','#b4b0a6']),JNT:Object.freeze(['#18181a','#6e6a62']),TUFT:Object.freeze(['#12260e','#3a7428']),TUFT2:Object.freeze(['#26421a','#8ccc5a']),
+  PAD:Object.freeze(['#2a2a2c','#6f6a61']),PADF:Object.freeze(['#2e3034','#7a746a']),JNT:Object.freeze(['#18181a','#4a4740']),TUFT:Object.freeze(['#12260e','#3a7428']),TUFT2:Object.freeze(['#26421a','#8ccc5a']),
   STONE:Object.freeze(['#3a3a3c','#a29e94']),STONEH:Object.freeze(['#55555a','#d8d4c8']),PUD:Object.freeze(['#22303c','#a8c8da']),OIL:Object.freeze(['#101012','#3e3a36']),BUSH:Object.freeze(['#16300f','#3e7c2c']),
   // v6.08 2. szakasz: épületek mélysége – fajtánként [tető éjjel, tető nappal, oldalfal éjjel, oldalfal nappal]; 0 műhely, 1 tartály, 2 irányítóközpont, 3 raktár, 4 állomás, 5 energiaközpont, 6 beton, 7 sárga daru
   BLD:Object.freeze([Object.freeze(['#2a2c30','#5a5e66','#3a2018','#7a4630']),Object.freeze(['#30383e','#a8b4bc','#262c32','#6c7880']),Object.freeze(['#2c3036','#7c848e','#24282e','#5a626c']),
    Object.freeze(['#2a3036','#7a8a94','#20262c','#52606a']),Object.freeze(['#2e2a26','#8a7a68','#2a1e18','#6a4a38']),Object.freeze(['#2a2e34','#6e7884','#22262c','#4e5864']),Object.freeze(['#2a2a28','#8a8070','#1c1c1a','#5a5448']),Object.freeze(['#4a3a10','#e0b030','#3a2c0a','#a87e14'])]),
   SEAM:3,
+  /* v8.22: festett rét és beton (assets/scene/meadow.webp, tools/meadow.py): W_M a kép szélessége (m), ROWS sor, CELL a sor magassága, TOP a fűszálak kezdete, SOLID ettől zárt a fű,
+     STEP két sor távolsága, PAD_Y / PAD_H a beton helye (képpont), PAD_N ennyi csíkban görög, NIGHT az éjszakai árnyalás; LEDGE_A a rétegpárkány [világos lap, árnyék, él] ereje */
+  MEADOW:Object.freeze({W_M:24,ROWS:10,CELL:60,TOP:2,SOLID:26,STEP:25.6,PAD_Y:600,PAD_H:120,PAD_N:10,NIGHT:'#56617a',JNT_A:.5}),LEDGE_A:Object.freeze([.035,.2,.09]),
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
  // v6.10 Dioráma: véletlen időjárás a felszínen (js/hd2dweather.js). W: súlyok [nap, eső, vihar, hó]; DUR: tartam (s); TR: átúszás (s)
  HWX:Object.freeze({W:Object.freeze([.42,.26,.14,.18]),DUR:Object.freeze([120,300]),TR:20,DT_MAX:.25,
   VEIL:Object.freeze([.22,.38,.12]),VEIL_C:'#1e2530',VEIL_SNOW:'#c8d2e0',
-  RAYS:5,RAY_A:.07,RAY_C:'#fff2c8',RAY_X0:-.1,RAY_DX:.14,RAY_W:.07,RAY_SL:.35,RAY_MS:9000,
+  /* v8.22: borult ég a háttéren, az épületek mögött (render/skybake.js SKB.cast): K az eső, a vihar és a hó súlya; C [éjjel, nappal] szín fent és a látóhatárnál, A az erősség fent, a hegyeknél, a talajnál */
+  CAST:Object.freeze({K:Object.freeze([.85,1,.6]),TOP:Object.freeze(['#0d1118','#5d6771']),LOW:Object.freeze(['#171d26','#98a2aa']),A:Object.freeze([.97,.86,.34])}),
   POOL:1100,/* ebből egyszerre csak a talaj fölötti látszik */GND_DX:8,/* v7.49: a domb-vonal mintaköze, képpont */RAIN_N:260,STORM_N:1.6,RAIN_V:900,RAIN_L:14,RAIN_A:.55,RAIN_C:'#c8d8ec',WIND:.18,SPLASH:24,SPLASH_HZ:9,
   SNOW_N:220,SNOW_V:45,SNOW_SW:1.3,SNOW_AMP:14,SNOW_A:.85,SNOW_C:'#f4f8ff',SNOW_UP:1/90,SNOW_DN:1/240,SNOW_H:4,
   /* v7.16: a hósáv a nyitott aknák fölött kimarad (képpontban a járatfal szélessége), a felszínen dolgozó gép körül letaposott */
@@ -140,7 +144,7 @@ W.THEMEDATA=Object.freeze({
   CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
   // rétegenként (data/catalog.js LY sorrendjében): [sűrűség, arány, 1. fajta, 2. fajta, kristály-szín]; fajta: 0 semmi, 2 gyökér, 4 kristály, 5 parázs
   // v8.21: a pixelkő (1) és a pixelcsiga (3) megszűnt; a helyük üres, így a gyökerek, kristályok és zárványok pontosan a régi helyükön vannak
-  RULE:Object.freeze([Object.freeze([.6,.6,2,0,-1]),null,null,Object.freeze([.24,.4,4,0,0]),Object.freeze([.18,.45,4,0,1]),
+  RULE:Object.freeze([null/* v8.22: a pixelgyökerek helyett a festett talajkép saját gyökerei látszanak */,null,null,Object.freeze([.24,.4,4,0,0]),Object.freeze([.18,.45,4,0,1]),
    Object.freeze([.2,.5,4,0,2]),Object.freeze([.24,.62,4,0,3]),Object.freeze([.2,.55,5,4,4]),Object.freeze([.22,.7,5,0,4]),null,null]),
   ROOT:Object.freeze(['#5a3a20','#3a2414']),
   // kristályok: körvonal, test, fény (ez a derengés színe is), árnyék, csillanás – ametiszt, kék, olivin, türkiz (bioszféra), izzó narancs

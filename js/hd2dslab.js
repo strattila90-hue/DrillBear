@@ -19,7 +19,13 @@ function pal(b){if(PAL[b])return PAL[b];const t=D(),u=b/15,o={band:[]},far=mix(t
  for(let i=0;i<t.BANDS;i++)o.band.push(mix(far,near,i/(t.BANDS-1)));for(const k of KEYS)o[k]=mix(t[k][0],t[k][1],u);o.roof=[];o.side=[];o.seam=[];for(const q of t.BLD){o.roof.push(mix(q[0],q[1],u));o.side.push(mix(q[2],q[3],u));o.seam.push(mix(mix(q[0],q[1],u),'#000000',.3))}return PAL[b]=o}
 // vetítés: m méter, u mélység (0 hátul, 1 elöl) -> képernyő x (a hátsó sor lassabban görög)
 function sxF(m,u,cx,rx,K,fb){return cx+(m-rx)*K*(fb+(1-fb)*u)}
-const S={err:'',D:0,top:0,on:false,bk:15,
+/* v8.22: a festett rét (render/scene.js SCN 'mead') a napszak árnyalatával: a 16 fokozat közül a mostani, egyetlen vásznon; nappal maga a kép */
+let MC=null,MB=-1,MI=null;
+function mead(b){const Q=W.SCN;if(!Q||!Q.ok('mead'))return null;const im=Q.I.mead;if(b>=15)return im;if(MC&&MB===b&&MI===im)return MC;if(typeof document==='undefined')return im;if(!MC)MC=document.createElement('canvas');MC.width=im.width;MC.height=im.height;const g=MC.getContext('2d');if(!g)return im;
+ g.drawImage(im,0,0);g.globalCompositeOperation='multiply';g.fillStyle=mix(D().MEADOW.NIGHT,'#ffffff',b/15);g.fillRect(0,0,MC.width,MC.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);g.globalCompositeOperation='source-over';MB=b;MI=im;return MC}
+// a kép egy vízszintes sávja (sy, sh képpont) az y, dh helyre, a világhoz rögzítve, f: a sor görgése és mérete
+function band(x,im,sy,sh,y,dh,w,cx,rx,K,f){const tw=D().MEADOW.W_M*K*f;if(!(tw>8)||!(dh>0))return 0;let X=cx-rx*K*f;X-=Math.ceil(X/tw)*tw;let n=0;for(;X<w&&n<64;X+=tw,n++)x.drawImage(im,0,sy,im.width,sh,X,y,tw+.5,dh);return n}
+const S={err:'',n:0,band,mead,D:0,top:0,on:false,bk:15,
  // a fák mélysége (0 = elöl, 1 = hátul) a fa sorszámából; a hívó ennyivel feljebb és kisebbre rajzolja
  dep(k){const t=D();if(!t)return 0;return t.TREE_D[0]+(t.TREE_D[1]-t.TREE_D[0])*hs(+k*3.7+11)},
  // épület mélysége: a homlokzat (m0..m1 méter, h magas) mögé hátrafelé dm méter mély test – a tetőlap és a képernyő közepe felé néző oldalfal.
@@ -42,15 +48,12 @@ const S={err:'',D:0,top:0,on:false,bk:15,
  cut(x,LY,SY,Ys,w,h,rx,cx,K){const t=D();if(!t||!LY||typeof SY!=='function'||!(K>0)||!Number.isFinite(K)||!Number.isFinite(rx)||!Number.isFinite(Ys))return;const A=t.LEDGE[0],A2=t.LEDGE[1],SH=t.LEDGE[2],TF=SH*.45,ox=rx*K-cx;
   for(let i=0;i<LY.length;i++){const yb=SY(LY[i][2]);if(!Number.isFinite(yb)||yb<Ys+6||yb>h+SH)continue;
    // párkány teteje (világos lap)
-   x.fillStyle='rgba(255,232,190,.13)';x.beginPath();x.moveTo(-8,yb-TF);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb-TF);x.closePath();x.fill();
+   x.fillStyle='rgba(255,232,190,.13)';x.globalAlpha=t.LEDGE_A[0]/.13;x.beginPath();x.moveTo(-8,yb-TF);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb-TF);x.closePath();x.fill();
    // árnyék a párkány alatt
-   x.fillStyle='rgba(0,0,0,.42)';x.beginPath();x.moveTo(-8,yb+SH);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb+SH);x.closePath();x.fill();
+   x.globalAlpha=t.LEDGE_A[1]/.42;x.fillStyle='rgba(0,0,0,.42)';x.beginPath();x.moveTo(-8,yb+SH);for(let px=-8;px<=w+8;px+=8){const q=px+ox;x.lineTo(px,yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2))}x.lineTo(w+8,yb+SH);x.closePath();x.fill();
    x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,yb+SH,w,SH*.7);x.fillStyle='rgba(0,0,0,.09)';x.fillRect(0,yb+SH*1.7,w,SH*.8);
    // világos homlokél
-   x.strokeStyle='rgba(255,236,200,.42)';x.lineWidth=2;x.beginPath();for(let px=-8;px<=w+8;px+=8){const q=px+ox,y=yb-1+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2);if(px>-8)x.lineTo(px,y);else x.moveTo(px,y)}x.stroke();
-   // kiálló tömbök a párkányon (fény felül, árnyék alul és jobbra)
-   const g=52,k0=Math.floor(ox/g)-1;for(let k=k0;k*g-ox<w+g;k++){const v=hs(k*5.3+i*71);if(v<.5)continue;const X=k*g-ox+hs(k*2.1+i)*20,bw=14+v*26,bh=6+hs(k*7.7+i)*10,q=X+ox+bw*.5,Y=yb+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2)-bh;
-    x.fillStyle='rgba(0,0,0,.3)';x.fillRect(X+3,Y+bh,bw,4);x.fillRect(X+bw,Y+2,3,bh);x.fillStyle='rgba(255,236,205,.12)';x.fillRect(X,Y,bw,bh);x.fillStyle='rgba(255,240,215,.34)';x.fillRect(X,Y,bw,2)}}},
+   x.globalAlpha=t.LEDGE_A[2]/.42;x.strokeStyle='rgba(255,236,200,.42)';x.lineWidth=2;x.beginPath();for(let px=-8;px<=w+8;px+=8){const q=px+ox,y=yb-1+A*Math.sin(q*.03+i)+A2*Math.sin(q*.07+i*2);if(px>-8)x.lineTo(px,y);else x.moveTo(px,y)}x.stroke();x.globalAlpha=1}},/* v8.22: az áttetsző téglalapok megszűntek, a párkány éle halvány */
  // a perem: vastag, áthajló fűszegély, alatta mély árnyék a vágott falon
  lip(x,Ys,w,rx,cx,K,day){const t=D();if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;const C=PAL[S.bk]||pal(S.bk),Hl=t.LIP_H,ox=rx*K-cx;
   x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,Ys,w,Hl*2);x.fillStyle='rgba(0,0,0,.32)';x.fillRect(0,Ys+Hl*2,w,Hl*1.6);x.fillStyle='rgba(0,0,0,.16)';x.fillRect(0,Ys+Hl*3.6,w,Hl*2);x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,Ys+Hl*5.6,w,Hl*2);
@@ -58,10 +61,20 @@ const S={err:'',D:0,top:0,on:false,bk:15,
   x.fillStyle=C.TUFT2;x.fillRect(0,Ys-3,w,2);x.fillStyle='rgba(0,0,0,.25)';for(let px=0;px<=w;px+=9){const q=px+ox,v=hs(Math.floor(q/9)+3);if(v>.55)x.fillRect(px,Ys+Hl*(.8+v),2,Hl*(.6+v))}},
  // éjjel a lámpák fénytócsája a talajsávon (képernyő x, erősség 0..1)
  pool(x,X,a){if(!S.on||!(a>0)||!Number.isFinite(X))return;const y=S.top+S.D*.8,r=S.D*1.1;x.globalCompositeOperation='lighter';x.globalAlpha=.18*Math.min(1,a);x.fillStyle='#ffc070';x.beginPath();x.ellipse(X,y,r*1.6,r*.45,0,0,6.2832);x.fill();x.globalAlpha=.14*Math.min(1,a);x.beginPath();x.ellipse(X,y,r*.8,r*.22,0,0,6.2832);x.fill();x.globalAlpha=1;x.globalCompositeOperation='source-over'},
+  /* v8.22: festett rét soronként, hátulról előre, benne a földút; a bázison foltos beton halvány hézagokkal */
+ paint(x,im,Ys,w,rx,cx,K,Dp,top,C){const t=D(),M=t.MEADOW,fb=1-t.PAR,B0=t.BASE[0],B1=t.BASE[1],dy=Dp/M.ROWS,q=dy/M.STEP;let n=0;
+  const xa=sxF(B0,0,cx,rx,K,fb),xb=sxF(B1,0,cx,rx,K,fb),xc=sxF(B1,1,cx,rx,K,fb),xd=sxF(B0,1,cx,rx,K,fb),pad=xc>-50&&Math.min(xa,xd)<w+50,all=pad&&Math.max(xa,xd)<=0&&Math.min(xb,xc)>=w;
+  if(!all)for(let i=0;i<M.ROWS;i++)n+=band(x,im,i*M.CELL+M.TOP,M.SOLID+M.STEP-M.TOP,top+dy*i-(M.SOLID-M.TOP)*q,dy+(M.SOLID-M.TOP)*q+(i<M.ROWS-1?1:0),w,cx,rx,K,fb+(1-fb)*(i+.5)/M.ROWS);
+  if(pad){x.save();x.beginPath();x.moveTo(xa,top);x.lineTo(xb,top);x.lineTo(xc,Ys);x.lineTo(xd,Ys);x.closePath();x.clip();const h=M.PAD_H/M.PAD_N,d=Dp/M.PAD_N;for(let i=0;i<M.PAD_N;i++)n+=band(x,im,M.PAD_Y+i*h,h,top+d*i,d+(i<M.PAD_N-1?1:0),w,cx,rx,K,fb+(1-fb)*(i+.5)/M.PAD_N);x.restore();
+   x.strokeStyle=C.JNT;x.lineWidth=1;x.globalAlpha=M.JNT_A;x.beginPath();const j0=Math.ceil(Math.max(B0,rx-(cx+60)/(K*fb))/t.JOINT)*t.JOINT,j1=Math.min(B1,rx+(w-cx+60)/(K*fb));for(let m=j0;m<=j1;m+=t.JOINT){x.moveTo(sxF(m,0,cx,rx,K,fb),top);x.lineTo(sxF(m,1,cx,rx,K,fb),Ys)}
+   for(let k=1;k<4;k++){const u=k/4,yy=top+Dp*u;x.moveTo(Math.max(0,sxF(B0,u,cx,rx,K,fb)),yy);x.lineTo(Math.min(w,sxF(B1,u,cx,rx,K,fb)),yy)}x.stroke();x.globalAlpha=1;
+   x.fillStyle='rgba(0,0,0,.2)';x.fillRect(Math.max(0,xa),top,Math.min(w,xb)-Math.max(0,xa),Dp*.08)}
+  S.n=n},
  // a sáv képpont-magassága (a rajzolás után érvényes; 0, ha nem látszik)
  draw(x,Ys,w,h,rx,cx,K,day,ts){const t=D();S.on=false;S.D=0;if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;
   const Dp=cl(t.DEPTH_M*t.OBL*K,t.DMIN,t.DMAX),top=Ys-Dp;if(Ys<-4||top>h)return;S.D=Dp;S.top=top;S.on=true;
   S.bk=Math.round(cl(Number.isFinite(day)?day:1,0,1)*15);const C=pal(S.bk),N=t.BANDS;
+  const im=mead(S.bk);if(im){S.paint(x,im,Ys,w,rx,cx,K,Dp,top,C);return}/* amíg a kép nincs meg: a régi, sávos talaj */
   for(let i=0;i<N;i++){const y0=top+Dp*i/N;x.fillStyle=C.band[i];x.fillRect(0,Math.floor(y0),w,Math.ceil(Dp/N)+1)}
   x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,top,w,Dp*.1);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(0,top+Dp*.1,w,Dp*.1);// árnyék a távoli erdősáv tövében
   const fb=1-t.PAR,B0=t.BASE[0],B1=t.BASE[1];

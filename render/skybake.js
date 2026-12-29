@@ -80,7 +80,12 @@ SKB.grad=function(x,Ys,w,h,day,el,SKY,mix){if(!GC.c){const o=one(256);if(!o)retu
  const sun=Math.min(1,Math.max(0,1-Math.abs(el-.05)/.25))*.8,key=Math.round(day*(NQ-1))*NQ+Math.round(sun*(NQ-1));
  if(key!==GC.key){const d=Math.round(day*(NQ-1))/(NQ-1),u=Math.round(sun*(NQ-1))/(NQ-1);let t1=SKY?mix(SKY.low[0],SKY.low[1],d):mix('#101a3a','#a6e0ff',d);t1=mix(t1,'#f4894a',u);
   GC.top=SKY?mix(SKY.top[0],SKY.top[1],d):mix('#050918','#2f7ce0',d);vgrad(GC,GC.top,t1);GC.key=key}
- const y0=Ys-260;x.fillStyle=GC.top;if(y0>0)x.fillRect(0,0,w,Math.min(h,y0));x.drawImage(GC.c,0,0,1,256,0,y0,w,260);return true};
+ const y0=Ys-260;x.fillStyle=GC.top;/* v8.22: egy képpont átfedés – tört képpontnál a két rész között átlátszott a fekete háttér (vékony vízszintes vonal az égen) */if(y0>0)x.fillRect(0,0,w,Math.min(h,y0+1));x.drawImage(GC.c,0,0,1,256,0,y0,w,260);return true};
+// v8.22: a borult ég: felül tömör szürke, a hegyeknél ködös, a talajnál alig; a hegyek után, az épületek előtt rajzolódik (a: 0..1, HWX.cast)
+SKB.cast=function(x,Ys,w,a,day,mix){const C=W.THEMEDATA&&THEMEDATA.HWX.CAST;if(!C||!(a>.004)||!(Ys>4)||!(w>0)||!Number.isFinite(Ys)||!Number.isFinite(w))return false;if(!GC.oc){const o=one(256);if(!o)return false;GC.oc=o.c;GC.og=o.g;GC.oK=-1}
+ const k=Math.round(Math.min(1,Math.max(0,Number.isFinite(day)?day:1))*(NQ-1));if(k!==GC.oK){const g=GC.og,q=g.createLinearGradient(0,0,0,256),t=mix(C.TOP[0],C.TOP[1],k/(NQ-1)),l=mix(C.LOW[0],C.LOW[1],k/(NQ-1));q.addColorStop(0,t);q.addColorStop(1,l);
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,1,256);g.fillStyle=q;g.fillRect(0,0,1,256);g.globalCompositeOperation='destination-in';const m=g.createLinearGradient(0,0,0,256);m.addColorStop(0,'rgba(0,0,0,'+C.A[0]+')');m.addColorStop(.5,'rgba(0,0,0,'+C.A[1]+')');m.addColorStop(1,'rgba(0,0,0,'+C.A[2]+')');g.fillStyle=m;g.fillRect(0,0,1,256);g.globalCompositeOperation='source-over';GC.oK=k}
+ const g0=x.globalAlpha;x.globalAlpha=g0*Math.min(1,a);x.drawImage(GC.oc,0,0,1,256,0,0,w,Ys);x.globalAlpha=g0;return true};
 // a hegyvonulat-rétegek színe (a napszak lépcsőjén)
 SKB.bgCol=function(L,day,mix){const k=Math.round(day*(NQ-1));if(k!==GC.bgK||GC.bg.length!==L.length){const d=k/(NQ-1);GC.bg.length=0;for(let i=0;i<L.length;i++)GC.bg.push(mix(L[i][1],L[i][2],d));GC.bgK=k}return GC.bg};
 // domb: a talaj színe, a domb színátmenete (sütött sáv) és a zóna-színek (8 lépcső)

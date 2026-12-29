@@ -1,6 +1,6 @@
 # Terv: páncél fúrás közben, gáztartály a testben, feliratok, Depó-ajtó és kamera
 
-Állapot: **jóváhagyva, elkészült (v8.20).** Rajzterv: `docs/takaras-terv.jpg` (a képek próbaváltozattal, a valódi játékból készültek).
+Állapot: **jóváhagyva, elkészült (v8.20).** v8.22 (tulajdonosi kérés: a teljesen zárt páncél eltakarta a gépet): a hüvelyen három keretes, szegecselt nyílás van (`data/machskin.js` `JKT.WIN`), rajtuk át a gép látszik; kilógni továbbra sem lóg ki semmi. Rajzterv: `docs/takaras-terv.jpg` (a képek próbaváltozattal, a valódi játékból készültek).
 A tulajdonos kérései (v8.19 után):
 
 1. fúrás közben csak a páncél látsszon, semmi ne lógjon ki a nagy nyomásban és hőben;

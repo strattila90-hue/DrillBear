@@ -16,12 +16,8 @@ t('egyesített utófeldolgozás: a sziluett egyszer készül, a grade maszkja, �
 t('kamera és fénykúp: Dioráma módban 1,8× közelebb; nappal a felszínen nincs kimosó fénykúp, alkonyatkor fokozatosan jön',()=>{const D=boot().sb.THEMEDATA,h=rd('index.html');near(D.CAM_Z,1.03,1e-9);/* v7.11: hátrébb */
  eq(D.HMACH.CONE_DAY,1);ok(/x\.globalAlpha=1-HM\.CONE_DAY\*clamp\(day,0,1\);if\(!dr&&x\.globalAlpha>\.01\)for/.test(h));
  for(const day of[0,.5,1]){const a=1-D.HMACH.CONE_DAY*day;ok(a>=0&&a<=1)}});
-t('napsugarak: a háttérben (a távoli erdő mögött), nem a gép előtt; véges, rossz bemenetre nem rajzol',()=>{const g=boot(),H=g.sb.HWX,w=rd('js/hd2dweather.js'),s=rd('js/hd2dsky.js');
- ok(typeof H.rays==='function');const d=w.slice(w.indexOf(' draw(V){'),w.indexOf('W.HWX=H'));ok(!/RAY_SL/.test(d),'a draw (elülső réteg) már nem rajzol nyalábot');
- ok(/if\(l==='wood'&&W\.HWX&&HWX\.rays\)HWX\.rays\(x,w,Ys,day,V\.ts\)/.test(s));
- H.set(0);let c=ctx();H.rays(c,386,300,1,1234);ok(c.n.calls>0,'nappal, napsütésben rajzol');eq(c.bad.length,0);eq(c.globalAlpha,1);eq(c.globalCompositeOperation,'source-over');
- c=ctx();H.rays(c,386,300,0,0);eq(c.n.calls,0,'éjjel nem');for(const [w2,yb,dy] of[[0,300,1],[386,0,1],[386,NaN,1],[NaN,300,1],[386,300,NaN]]){c=ctx();H.rays(c,w2,yb,dy,NaN);eq(c.bad.length,0)}
- H.set(1);c=ctx();H.rays(c,386,300,1,0);eq(c.n.calls,0,'esőben nincs napsugár')});
+t('v8.22: a rajzolt napsugarak megszűntek (fehér nyalábok az égen)',()=>{const g=boot();eq(g.sb.HWX.rays,undefined);ok(!Object.keys(g.sb.THEMEDATA.HWX).some(k=>/^RAY/.test(k)));
+ for(const f of['js/hd2dweather.js','js/hd2dsky.js','js/gfxsurf.js'])ok(!/HWX\.rays|RAY_/.test(rd(f)),f)});
 t('dioráma-mélység: 4 parallaxis-réteg (+ párás erdősáv), légperspektíva a csempébe sütve, a távoli réteg alig nő a közelítéssel',()=>{const g=boot({store:{du_theme:'hd2d'}}),C=g.sb.THEMEDATA.HSKY,H=g.sb.HSKY;
  eq(C.L.length,4);ok(C.L.includes('wood'));eq(C.PF.length,4);eq(C.DY.length,4);eq(C.LZ.length,4);
  for(let i=1;i<4;i++){ok(C.PF[i]>C.PF[i-1],'közelebbi réteg gyorsabb');ok(C.LZ[i]>C.LZ[i-1],'közelebbi réteg jobban nő')}

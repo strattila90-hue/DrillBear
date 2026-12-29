@@ -17,6 +17,8 @@ const SWARM={K,away:false,k:0,arr:0,amx:0,nb:0,nl:0,dayV:1,dayT:-1e9,
  // a felszín napszaka (index.html drawF: el = sin((óra − 6)/12·π), day = clamp(3·el + 0,35, 0, 1)); másodpercenként frissül
  day(t){if(t-SWARM.dayT<1000)return SWARM.dayV;SWARM.dayT=t;const d=new Date(),hr=d.getHours()+d.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI);SWARM.dayV=cl(el*3+.35,0,1);return SWARM.dayV},
  layers(){const T=W.THEMEDATA;return T&&T.HSKY&&T.HSKY.L?T.HSKY.L:null},
+ // v8.22: ha az eget a js/gfxsurf.js adja, ezek a csempék sosem kerülnek a képre: ne készüljenek el (négy nagy vászon volt minden hazatéréskor)
+ gpu(){const G=W.GSURF;return!!(G&&G.want&&G.want())},
  // egy réteg csempéje hiányzik-e (rossz napszak, nincs, vagy elveszett a vászon tartalma)
  miss(l,day){const H=W.HSKY;if(!H||!H.tiles)return false;const r=H.tiles[l],bi=Math.round(cl(+day||0,0,1)*8);if(!r||!r.t||r.b!==bi)return true;return SWARM.lost(r.t)},
  lost(cv){try{const c=cv.getContext&&cv.getContext('2d');return!!(c&&c.isContextLost&&c.isContextLost())}catch(e){return false}},
@@ -27,7 +29,7 @@ const SWARM={K,away:false,k:0,arr:0,amx:0,nb:0,nl:0,dayV:1,dayT:-1e9,
  tick(){if(typeof S==='undefined'||!S)return;const d=+S.depth||0,t=now();
   if(d>K.AWAY_M){if(!SWARM.away){SWARM.away=true;SWARM.k=0}}
   const up=S.st==='H'||S.st==='U'||!!(W.WIN&&WIN.on&&WIN.on());
-  if(SWARM.away&&up&&d<K.PREWARM_M&&d>.5){const L=SWARM.layers();if(L&&W.HSKY&&W.THEME&&THEME.hd&&THEME.hd()){const day=SWARM.day(t);
+  if(SWARM.away&&up&&d<K.PREWARM_M&&d>.5){const L=SWARM.layers();if(L&&W.HSKY&&W.THEME&&THEME.hd&&THEME.hd()&&!SWARM.gpu()){const day=SWARM.day(t);
     // képkockánként legfeljebb egy hiányzó réteg
     for(let n=0;n<L.length;n++){const l=L[SWARM.k%L.length];SWARM.k++;if(SWARM.miss(l,day)){SWARM.build(l,day,'pre');break}}}}
   // érkezés: az első felszíni képkockák közül a leghosszabb (valódi képkocka-idő) a naplóba

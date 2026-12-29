@@ -1,4 +1,4 @@
-/* Drill Up – v6.10 Dioráma: véletlen időjárás a felszínen. Napsütés (nappal fénynyalábok, éjjel derült ég), eső, vihar
+/* Drill Up – v6.10 Dioráma: véletlen időjárás a felszínen. Napsütés (derült ég), eső, vihar
    (szél, sűrű eső, villám és mennydörgés) és havazás (a talajon megmaradó hóréteg) váltja egymást véletlenszerűen;
    egy-egy időjárás DUR másodpercig tart, a váltás TR másodperc alatt átúszik. Csak a felszín fölött látszik (a felszín
    vonaláig), a föld alatt semmi. Az eső a gépről lemossa a sarat (HWX.wet -> js/hd2dmud.js). „Kevesebb mozgás” rendszerbeállításnál nincs
@@ -29,12 +29,8 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   // villám (viharban), utána késleltetett mennydörgés
   H.fl=Math.max(0,H.fl-d*t.FLASH_DEC);const s=H.k(STORM);if(s>.5&&H.rnd()<t.BOLT_P*d){H.fl=1;H.bx=.1+.8*H.rnd();H.bs=1+Math.floor(H.rnd()*999);H.th=t.THUNDER_D[0]+(t.THUNDER_D[1]-t.THUNDER_D[0])*H.rnd()}
   if(H.th>=0){H.th-=d;if(H.th<0){try{if(W.MX&&MX.noise){MX.noise(220,50,2.4,.22,.7,0);MX.thud(.35,45)}}catch(e){}}}},
- // napsütés: nappal ferde fénynyalábok a bal felső sarokból – a háttérben (HSKY.para hívja a távoli erdősáv után), yb: a felszín vonala
- rays(x,w,yb,day,ts){const t=D();if(!t||!x||!(w>0)||!(yb>4)||!Number.isFinite(yb))return;const u=H.k(SUN),dd=Number.isFinite(day)?cl(day,0,1):1,sa=u*dd*t.RAY_A;if(!(sa>.004))return;
-  const tt=Number.isFinite(ts)?ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation;x.globalCompositeOperation='lighter';x.fillStyle=t.RAY_C;
-  for(let i=0;i<t.RAYS;i++){const a0=t.RAY_X0+i*t.RAY_DX+Math.sin(tt/t.RAY_MS+i)*.02,a1=a0+t.RAY_W*(.6+.4*hs(i+3));
-   x.globalAlpha=sa*(.5+.5*hs(i*1.7));x.beginPath();x.moveTo(w*a0,0);x.lineTo(w*a1,0);x.lineTo(w*(a1+t.RAY_SL),yb);x.lineTo(w*(a0+t.RAY_SL),yb);x.closePath();x.fill()}
-  x.globalAlpha=ga;x.globalCompositeOperation=op},
+ // v8.22: a borultság 0..1 (a napsütés 0, a vihar 1); az égre a render/skybake.js SKB.cast rajzolja
+ cast(){const t=D();if(!t||!t.CAST)return 0;const k=t.CAST.K,v=H.k(RAIN)*k[0]+H.k(STORM)*k[1]+H.k(SNOW)*k[2];return Number.isFinite(v)?cl(v,0,1):0},
  /* v7.16: a hósáv takarása 0..1 egy képernyő-x-nél: a nyitott aknák (a felszínről induló függőleges járatok és a felszín közelében fúró gép) fölött
     nincs hó, a szélén lágyan (SNOW_FEATHER_PX) jön vissza; a felszínen dolgozó gép körül letaposott (SNOW_TRAMPLE). Foglalás nélkül: HX előre lefoglalt. */
  HX:new Float32Array(16),hn:0,mx:NaN,mw:0,
@@ -64,7 +60,6 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,rnd:Math.random,
   const hp=V.h>0?V.h:H.gb,yb=Math.max(1,Math.min(H.gn?(H.gt+H.gb)/2:Ys,hp)),dn=hp/yb,r=H.k(RAIN),s=H.k(STORM),n=H.k(SNOW),u=H.k(SUN),ts=Number.isFinite(V.ts)?V.ts:0,ga=x.globalAlpha,op=x.globalCompositeOperation,lw=x.lineWidth;
   // borult ég: szürke fátyol a felszín fölött
   const ov=r*t.VEIL[0]+s*t.VEIL[1]+n*t.VEIL[2];if(ov>.005){x.globalAlpha=ov;x.fillStyle=n>r+s?t.VEIL_SNOW:t.VEIL_C;H.sky(x,w,yb)}
-  /* v6.13: a napsugár-nyalábokat a háttér rajzolja (HWX.rays, js/hd2dsky.js) a távoli erdő mögött – a gép elé kerülve kifakították a képet */
   // eső és vihar: ferde csíkok egyetlen útvonalban
   const ri=cl(r+s,0,1);if(ri>.01){const N=Math.floor(t.RAIN_N*cl(r+s*t.STORM_N,0,t.STORM_N)*dn),p=pool(t.POOL),sp=t.RAIN_V*(1+s*.4),wd=t.WIND*(.3+s),L=t.RAIN_L*(1+s*.5),tt=ts/1000;
    x.globalAlpha=t.RAIN_A*ri*(.7+.3*day);x.strokeStyle=t.RAIN_C;x.lineWidth=1;x.beginPath();

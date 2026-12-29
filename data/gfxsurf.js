@@ -18,7 +18,7 @@ W.GSDATA=F({
  SKY_TEX:F(['ridge','ridge','tree','tree']),
  SKY_HMUL:F([1,1,1.35,1.35]),// a kép magassága a C2D réteg magasságához (a hegyek a kép alsó ~65%-a)
  SKY_FLIP:F([-1,1,1,-1]),        // vízszintes tükrözés rétegenként (a két hegy- és erdőréteg ne legyen azonos)
- SKY_COL:F(['farL','mtL','pine','pine']),SKY_HAZE_MIX:F([0,0,.42,0]),// színkulcs a HSKY palettából; a távoli erdő a párába keveredik
+ SKY_COL:F(['farL','mtL','pine','pine']),SKY_HAZE_MIX:F([0,0,.1,0]),// színkulcs a HSKY palettából; a távoli erdő a párába keveredik
  HAZE_TOP:.25,                   // a köd a réteg ennyiedik magasságától lefelé erősödik (HSKY.HAZE_A rétegenként)
  // felhők: 2×2-es atlasz, a C2D ellipszisek helyén (Ys − 110 − i·22), lassú sodródással
  CLOUD_N:4,CLOUD_CELL:F([512,256]),CLOUD_W:150,CLOUD_Y0:110,CLOUD_DY:22,CLOUD_GAP:170,CLOUD_PAR:.1,CLOUD_V:2.5,

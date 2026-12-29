@@ -44,7 +44,7 @@ t('v7.16 F2 felszíni világítás ki: SFL.frame küszöb (gép és kamera is a 
  const fs=require('fs'),src=fs.readFileSync(__dirname+'/../render/surflight.js','utf8');ok(!/`|=>|\bnew\b|\[\]/.test(src.slice(src.indexOf(' dark('),src.indexOf('W.SFL='))),'dark(): nincs foglalás');
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('render/surflight.js')&&sw.includes('render/surflight.js'));
  ok(/const slo=window\.SFL\?SFL\.frame\(S\.depth,ry,\(!window\.GEN\|\|GEN\.running\(\)\)\?day:1\):false;/.test(ix)&&/if\(!slo&&px>-r/.test(ix)&&/lit:!slo\}/.test(ix)&&/if\(slo\)\{SFL\.dark\(/.test(ix),'bekötés');
- for(const f of['js/complex.js','js/complex2.js','js/pad.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
+ for(const f of['js/complex.js','js/complex2.js','js/surface.js'])ok(/V\.lit!==false/.test(fs.readFileSync(__dirname+'/../'+f,'utf8')),f)});
 t('v7.16 F2: felszíni képkockák hibátlanok éjjel és nappal, lámpa nélkül (LT üres), mélyen a régi világítás fut',()=>{
  const g=boot(),S=g.T.S;S.depth=0;S.x=0;g.T.S.gon=0;for(let i=0;i<4;i++)g.frames(1);ok(g.sb.SFL.cur,'felszín, generátor ki');/* v7.32: járó generátorral, sötétben a lámpák égnek (tests/play732.js) */S.depth=300;S.tr=[['D',300]];S.tn=[[0,0,0,300]];for(let i=0;i<8;i++)g.frames(1);ok(!g.sb.SFL.cur,'mélyen')});
 t('v7.16 F3 K1/K4: felszíni épületek és labor befagyasztva (szint és hatás marad, nincs pénzlevonás), fix SG-3 torony, a fúrószár (cső) vehető; v7.19: a depó fül újra fejleszthető; HU/EN',()=>{
@@ -78,9 +78,8 @@ t('v7.16 F3b sütött bázis (SBK): zóna/szél/nagyítás/domb esetén a régi 
  const gb=fs.readFileSync(__dirname+'/../js/gfxbase.js','utf8');ok(/if\(W\.SBK&&SBK\.ground\(x,V,hill\)\)\{S\.gOn=true;return true\}/.test(gb)&&/lay\(V,hill\)\{/.test(gb),'bekötés: GBASE.ground előbb a sütött utat próbálja');
  const ix=fs.readFileSync(__dirname+'/../index.html','utf8'),sw=fs.readFileSync(__dirname+'/../sw.js','utf8');ok(ix.includes('<script src="render/surfbake.js"></script>')&&sw.includes("'render/surfbake.js'"));
  ok(/\['SBK','ground'\]/.test(fs.readFileSync(__dirname+'/../js/fprof.js','utf8')))});
-t('v7.16 F3 K3: a daru futómacskája és a torony csigasora áll (nincs időfüggő lengés/emelés)',()=>{
- const fs=require('fs'),R=__dirname+'/../',pd=fs.readFileSync(R+'js/pad.js','utf8'),gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'render/sg3.js','utf8');
- const fr=pd.slice(pd.indexOf(' front(V){'));ok(/on=false/.test(fr.slice(0,300))&&/sw=0/.test(fr),'daru parkol, nincs lengés');ok(!/PAD\._w/.test(pd),'nincs lengés-állapot');
+t('v7.16 F3 K3: a torony csigasora áll (nincs időfüggő lengés/emelés)',()=>{
+ const fs=require('fs'),R=__dirname+'/../',gs=fs.readFileSync(R+'js/gfxsite.js','utf8'),rg=fs.readFileSync(R+'render/sg3.js','utf8');
  ok(/f=\.55\/\* v7\.16 K3/.test(gs),'Pixi csigasor fix');ok(!/sin\(|\bT\b|now/.test(rg.slice(rg.indexOf(' tower('),rg.indexOf('stroke()',rg.indexOf(' tower(')))),'C2D torony áll')});
 t('v7.16 F4/F5: olajtartály az SG-3 mellett, a depólánc fizikai sorrendben a meglévő épületek mögött (rakodógép -> garat -> szalag -> konténerudvar -> daru -> kocsik -> mozdony), fenyőmentes sáv, sütött zóna',()=>{
  const g=boot(),D=g.sb.GSDATA,O=D.OIL,Y=D.YARD,T=D.TRAIN,GT=g.sb.GTDATA;ok(O&&Y&&g.sb.GYARD,'adat és modul');
@@ -98,6 +97,7 @@ t('v7.16 F4/F5: olajtartály az SG-3 mellett, a depólánc fizikai sorrendben a 
  const dr=gy.slice(gy.indexOf(' draw(V,tint,lg)'),gy.indexOf('// a sütő-függvények'));ok(!/`|=>|\bnew\b|\[\]|\.push\(|function/.test(dr),'draw(): nincs foglalás');ok(!/\bts\b|BLK|Date\.now|performance/.test(gy),'mozdulatlan, nem villog');
  eq(g.sb.GYARD.draw({K:10},0xffffff,0),1e9,'felépítés nélkül nem rajzol');
  ok(/TR\.HOME0/.test(fs.readFileSync(R+'js/depot.js','utf8')),'a C2D vonat is az új otthonból indul')});
-t('v7.16: az indítóállás képen kívül nem hagy elavult horoghelyet (a daru horga nem lebeg máshol)',()=>{
- const g=boot(),P=g.sb.PAD;P._g={L:0,R:1,top:0,K:10,sx:0,Ys:0};P.back({x:{},Ys:1e5,h:800,K:10,SX:m=>m,w:400});eq(P._g,null)});
+t('v8.22: a sárga portáldaru egyik úton sem rajzolódik; a lap és a LIFT talapzata megmaradt',()=>{
+ const g=boot(),P=g.sb.PAD,G=g.sb.GSITE,D=g.sb.GTDATA.PAD,fs=require('fs'),pd=fs.readFileSync(__dirname+'/../js/pad.js','utf8');eq(P.front,undefined);eq(P._g,undefined);eq(G.hook,undefined);
+ for(const k of['GIRDER','LEGS','CAB','HOOK','TROLLEY'])ok(!(k in D),k);ok(/LIFTR\.deck\(c\)/.test(pd),'talapzat');ok(D.TOP>=g.sb.LIFTDATA.DECK_H,'a talapzat belefér a sütött képbe')});
 };

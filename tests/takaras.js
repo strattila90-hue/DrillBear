@@ -6,9 +6,11 @@ module.exports=({group,t,eq,near,ok,boot})=>{
 const rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),BAD=[NaN,Infinity,-Infinity,undefined,null,'x'],fin=Number.isFinite;
 // rajzvászon-csonk: n a valódi rajzhívások száma
 const ctx=()=>{const c={n:0},D=/^(drawImage|fillRect|strokeRect|fill|stroke|fillText|strokeText)$/;return{c,x:new Proxy({globalAlpha:1,canvas:{width:9,height:9}},{get:(o,k)=>k in o?o[k]:D.test(k)?()=>{c.n++}:k==='createLinearGradient'||k==='createRadialGradient'?()=>({addColorStop(){}}):k==='measureText'?()=>({width:10}):()=>{},set:(o,k,v)=>{o[k]=v;return true}})}};
+/* v8.22: mint a ctx, de külön számolja a kivágás (clip) nélküli rajzhívásokat: free */
+const clipCtx=()=>{const c={n:0,free:0},D=/^(drawImage|fillRect|strokeRect|fill|stroke|fillText|strokeText)$/;let k=0;const st=[];return{c,x:new Proxy({globalAlpha:1,canvas:{width:9,height:9}},{get:(o,p)=>p==='save'?()=>{st.push(k)}:p==='restore'?()=>{k=st.length?st.pop():0}:p==='clip'?()=>{k=1}:p in o?o[p]:D.test(p)?()=>{c.n++;if(!k)c.free++}:p==='createLinearGradient'||p==='createRadialGradient'?()=>({addColorStop(){}}):p==='measureText'?()=>({width:10}):()=>{},set:(o,p,v)=>{o[p]=v;return true}})}};
 const POSE={le:Math.PI/2,oldalra:0,kanyar:.7},view=(x,a)=>({x,K:40,cx:400,cy:300,rx:0,ry:900,Ys:-9000,w:800,h:600,dt:.016,ts:1000,sk:0,GL:[],CN:[],lamp(){},day:1,lit:true,SX:m=>400+m*40,SY:m=>300+m*40,lw:(p,q)=>[400+(p*Math.cos(a)-q*Math.sin(a))*40,300+(p*Math.sin(a)+q*Math.cos(a))*40]});
 
-group('v8.20: fúrás közben csak a páncél látszik');
+group('v8.20: fúrás közben zárt páncél; v8.22: a nyílásain át látszik a gép');
 t('hüvelyek: nyitva a helyükön, zárva összeérnek; közben egyik sem ugrik és nem megy vissza; hibás bemenet véges',()=>{const X=boot().sb,C=X.JKTC,D=X.MSKDATA.JKT,O=[0,0,0];C.lead(D,0,O);eq(O.join(),[D.S0,D.S0,D.S1].join());C.lead(D,1,O);eq(O.map(v=>+v.toFixed(9)).join(),[D.X0,D.S1,D.X1].join());
  let p=[D.S0,D.S0,D.S1];for(let k=0;k<=1.0001;k+=.01){C.lead(D,k,O);ok(O[0]<=p[0]+1e-9&&O[1]>=p[1]-1e-9&&O[2]>=p[2]-1e-9);ok(Math.abs(O[0]-p[0])<.4&&Math.abs(O[1]-p[1])<.4&&Math.abs(O[2]-p[2])<.4,'ugrás '+k);p=[...O]}
  for(const b of BAD){C.lead(D,b,O);ok(O.every(fin));ok(fin(C.pad(D,b,b))&&fin(C.fan(b,0,0)))}});
@@ -16,9 +18,9 @@ t('fedetlen szakaszok: nyitva az egész, zárva semmi; a darabok a kért szakasz
  for(let k=0;k<1;k+=.05){const n=C.open(D,C.lead(D,k,L),-13,-2,O);ok(n>=0&&n<=3);for(let i=0;i<n;i++)ok(O[i*2]>=-13-1e-9&&O[i*2+1]<=-2+1e-9&&O[i*2+1]>O[i*2])}});
 t('a záródás megvárja a behúzott futómű ajtaját; kinyílni bármikor tud; hosszú és hibás lépésnél is 0 és 1 közt marad',()=>{const X=boot().sb,C=X.JKTC,D=X.MSKDATA.JKT;let c=0;for(let i=0;i<600;i++)c=C.step(D,c,1,.2,1/60);ok(c<=.4+1e-9,'nyitott ajtónál nem csúszik össze: '+c);for(let i=0;i<600;i++)c=C.step(D,c,1,1,1/60);eq(c,1);for(let i=0;i<600;i++)c=C.step(D,c,0,0,1/60);eq(c,0);
  for(const b of BAD)for(const g of[0,1]){const v=C.step(D,.5,g,b,b);ok(v>=0&&v<=1);ok(fin(C.step(D,b,g,1,.01)))}ok(C.step(D,0,1,1,1e9)<=1)});
-t('zárt páncélnál a tíz szinten, függőlegesen, vízszintesen és kanyarban egyetlen külön rajzolt alkatrész sem látszik; nyitva mind megvan',()=>{const g=boot(),X=g.sb,S=g.T.S,J=X.JKT;S.depth=900;S.fuel=500;S.st='D';let shut=true;J.v=()=>shut?1:0;J.sealed=()=>shut;X.SPG.glow=0;
+t('zárt páncélnál a tíz szinten, függőlegesen, vízszintesen és kanyarban egyetlen külön rajzolt alkatrész sem lóg ki: csak a páncél nyílásaira vágva rajzolódik; nyitva mind megvan',()=>{const g=boot(),X=g.sb,S=g.T.S,J=X.JKT;S.depth=900;S.fuel=500;S.st='D';let shut=true;J.v=()=>shut?1:0;J.sealed=()=>shut;X.SPG.glow=0;
  const P={gáztartály:V=>X.GTKR.mach(V),palack:V=>X.O2.draw(V),generátor:V=>X.SPG.draw(V)};S.gt={p:9e5};
- for(let l=0;l<10;l++){for(const k in S.u)S.u[k]=l;for(const a in POSE)for(const n in P){const q=ctx();shut=true;P[n](view(q.x,POSE[a]));eq(q.c.n,0,n+' '+(l+1)+'. szint '+a);}}
+ for(let l=0;l<10;l++){for(const k in S.u)S.u[k]=l;for(const a in POSE)for(const n in P){const q=clipCtx();shut=true;P[n](view(q.x,POSE[a]));eq(q.c.free,0,n+' '+(l+1)+'. szint '+a);}}
  shut=false;for(const n in P){const q=ctx();P[n](view(q.x,0));ok(q.c.n>0,'nyitva látszik: '+n)}});
 t('fékezéskor a két fékpofa a páncél résein át kijön; fékezés nélkül semmi',()=>{const g=boot(),X=g.sb,J=X.JKT,A=X.JSK;J.v=()=>1;J.sealed=()=>true;let sh=0;const o=A.shield;A.shield=()=>{sh++};try{const q=ctx();A.fall=false;J.hw(q.x,0,0);eq(q.c.n+sh,0);A.fall=true;X.ARM.e=0;J.hw(q.x,0,0);eq(q.c.n+sh,0,'behúzva zárt a rés');X.ARM.e=1;J.hw(q.x,0,0);eq(sh,2);ok(q.c.n>0,'a rés fedelei')}finally{A.shield=o}
  const D=X.MSKDATA.JKT;near(X.JKTC.pad(D,.02,1),.02,1e-9);ok(X.JKTC.pad(D,0,0)<0,'behúzva a hüvely alatt');let p=-9;for(let u=0;u<=1;u+=.02){const v=X.JKTC.pad(D,.02*u,u);ok(v>=p-1e-9);p=v}});

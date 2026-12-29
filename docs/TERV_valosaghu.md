@@ -26,7 +26,13 @@
 
 **Kikapcsolás képkészítéshez:** `localStorage.du_pho = '0'`. Teszt: `tests/v821.js`.
 
-## 2. lépés – felszín (terv, jóváhagyásra vár)
+## 2. lépés – felszín (elkészült: v8.22)
+
+**Eltérés a tervtől:** a sárga daru megszűnt (az első javaslat). Az égen lévő vékony vízszintes vonalat nem a hegykép széle okozta, hanem az égszínátmenet két része közti, tört képpontnyi rés (`SKB.grad`): most egy képponttal átfedik egymást. A daru alatti betonlap sötétebb lett, hogy ne váljon el a környezetétől. Hazatéréskor a régi, a képre sosem kerülő égcsempék már nem készülnek el (`SWARM.gpu`).
+
+**Mérés:** szoftveres megjelenítőn a képkocka ideje a régivel azonos (viharban 63,1 → 62,6 ms); telefonon még nincs mérve. Teszt: `tests/v822.js`.
+
+Az alábbi az eredeti terv.
 
 **Amit a próba mutatott** (eldobható másolaton, a játék kódja nem változott): a festett hegy-, erdő-, felhő- és gyepképek jók. A rajzolt hatást a túl erős színezésük és a rájuk, melléjük kóddal rajzolt elemek adják. Új festmény nem kell.
 

@@ -16,6 +16,9 @@ W.MSKDATA=F({
   S0:-10.2,S1:-4.35,                     // a két gyűrű
   T:[[0,.5],[.12,.72],[.6,1]],           // a far, a közép és az orr mozgása a zárás (0…1) arányában
   LAM:[12.93,.8,1.94,6],                 // a csukló egy lamellája a képen: a kezdete a bal széltől, szélesség, fél magasság (m); a legyező lamelláinak száma
+  /* v8.22 (tulajdonosi döntés: a páncél ne takarja el a gépet): nyílások a három hüvelyen – [bal, jobb, fél magasság] a hüvely saját helyén (m);
+     alattuk zárva is a valódi gép látszik. WIN_R a sarok sugara, WIN_F a perem szélessége, WIN_SH a perem árnyéka a gépen (m) */
+  WIN:[[-13.5,-10.46,1.36],[-9.96,-6,1.42],[-4.02,-2.16,1.5]],WIN_R:.26,WIN_F:.09,WIN_SH:.34,
   LIP:.09,                               // a csúszó él fél szélessége
   NECK:[-2.1,-1.66,1.5],                 // a fúrófej löketkor kilátszó nyaka: két vége (a második a lökettel együtt mozog), fél magassága
   LAMP_X:-1.79,                          // a két résfény helye a zárt orrgyűrűn

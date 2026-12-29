@@ -16,9 +16,9 @@ t('rajz: normál, éjjel, rossz bemenet (NaN, 0, végtelen) – nem dob hibát, 
  for(let k=-50;k<50;k++){const d=H.dep(k);ok(d>=D.TREE_D[0]&&d<=D.TREE_D[1])}});
 t('zero-GC: a rajz képkockánként nem hoz létre closure-t, tömböt vagy szöveget (a színek napszakonként egyszer készülnek)',()=>{const s=rd('js/hd2dslab.js'),i=s.indexOf(' draw(x,Ys'),j=s.indexOf('\n};',i);ok(i>0&&j>i);
  ok(!/=>|\bnew\b|`|\[\s*\]|=\[|,\[|\+'|'\+/.test(s.slice(i,j)));ok(/if\(PAL\[b\]\)return PAL\[b\]/.test(s))});
-t('épületek mélysége: minden épület hívja (műhely, tartály, irányítóközpont, raktár, állomás, energiaközpont, daru, betonlap, trafó, labor); csak látható sávnál rajzol; rossz bemenetre nem ad ki nem véges számot',()=>{
+t('épületek mélysége: minden épület hívja (műhely, tartály, irányítóközpont, raktár, állomás, energiaközpont, betonlap, trafó, labor); csak látható sávnál rajzol; rossz bemenetre nem ad ki nem véges számot',()=>{
  const ix=rd('index.html');ok(/HSLAB\.bld\(x,V,-46,-24,9,10,0\);HSLAB\.bld\(x,V,-21,-15\.4,3\.2,2\.6,1\)/.test(ix));ok(/HSLAB\.bld\(x,V,CC\.x/.test(rd('js/complex.js'))&&/HSLAB\.bld\(x,V,WH\.x/.test(rd('js/complex.js')));
- ok(/HSLAB\.bld\(x,V,ST\.x/.test(rd('js/complex2.js'))&&/HSLAB\.bld\(x,V,EN\.x/.test(rd('js/complex2.js')));ok(/H\.post\(x,V,PAD\.X-PAD\.LEG/.test(rd('js/pad.js')));ok((rd('js/surface.js').match(/HSLAB\.bld\(/g)||[]).length>=3);
+ ok(/HSLAB\.bld\(x,V,ST\.x/.test(rd('js/complex2.js'))&&/HSLAB\.bld\(x,V,EN\.x/.test(rd('js/complex2.js')));ok(/HSLAB\.bld\(x,V,PAD\.X-10/.test(rd('js/pad.js')));ok((rd('js/surface.js').match(/HSLAB\.bld\(/g)||[]).length>=3);
  const g=boot(),H=g.sb.HSLAB,D=g.sb.THEMEDATA.HSLAB,HEX=/^#[0-9a-f]{6}$/i;for(const q of D.BLD)ok(q.length===4&&q.every(c=>HEX.test(c)));
  const V={K:10,cx:206,rx:0,Ys:400,w:412};{const {c,n}=cvs();H.on=false;H.bld(c,V,-10,10,9,10,0);eq(n.c,0,'rejtett sávnál semmit')}
  {const {c}=cvs();H.draw(c,400,412,915,0,206,10,1,0)}ok(H.on);

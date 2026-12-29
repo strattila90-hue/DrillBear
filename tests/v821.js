@@ -28,9 +28,9 @@ t('szűrő helye: a világképen, a kijelzők előtt; a színezés csak a világ
  ok(f.indexOf("PHO.grain(m,")>f.indexOf('fx.e(0);fx.end()'));ok(d.indexOf("PHO.grain(")>0&&d.indexOf("PHO.grain(")<d.indexOf('D2.gauges(dt);D2.money()'));ok(/PHO\.grain\(x,cw,ch,dp,ts,'menu'\)/.test(rd('js/mm2.js')));
  const sel=[...c.matchAll(/([^{}]+)\{[^}]*\}/g)].flatMap(m=>m[1].split(',')).map(s=>s.trim());eq(sel.sort(),['html.pho #cv','html.pho #dp2','html.pho #mc']);ok(!/blur/.test(c),'elmosás nincs: a vászonra írt feliratok élesek');
  const s=rd('render/photo.js');ok(!/=>|\bnew\b|\[\s*\]|`/.test(s.slice(s.indexOf(' grain(x'),s.indexOf('W.PHO=PHO'))))});
-t('kőzet: nincs pixelkő és pixelcsiga, a kristályok, gyökerek, zárványok helye és száma a régi; a tömbökből hajszálrepedés maradt',()=>{const H=W.THEMEDATA.HGND,K=W.THEMEDATA.HROCK,s=rd('js/hd2dground.js');ok(!/boulder|fossil|bould|\.fos\b/.test(s));ok(!('ROCK'in H)&&!('FOS'in H));
+t('kőzet: nincs pixelkő és pixelcsiga, a kristályok, zárványok helye és száma a régi; a tömbökből hajszálrepedés maradt',()=>{const H=W.THEMEDATA.HGND,K=W.THEMEDATA.HROCK,s=rd('js/hd2dground.js');ok(!/boulder|fossil|bould|\.fos\b/.test(s));ok(!('ROCK'in H)&&!('FOS'in H));
  // [sűrűség, arány] a kristályos rétegekben változatlan
- eq([0,3,4,5,6,7,8].map(i=>H.RULE[i].slice(0,2)),[[.6,.6],[.24,.4],[.18,.45],[.2,.5],[.24,.62],[.2,.55],[.22,.7]]);eq([0,3,4,5,6,7,8].map(i=>H.RULE[i][2]),[2,4,4,4,4,5,5]);eq(H.RULE[1],null);eq(H.RULE[2],null);
+ eq([3,4,5,6,7,8].map(i=>H.RULE[i].slice(0,2)),[[.24,.4],[.18,.45],[.2,.5],[.24,.62],[.2,.55],[.22,.7]]);eq([3,4,5,6,7,8].map(i=>H.RULE[i][2]),[4,4,4,4,5,5]);eq(H.RULE[0],null,'v8.22: a talajban a festett gyökerek látszanak');eq(H.RULE[1],null);eq(H.RULE[2],null);
  ok(K.TINT>0&&K.TINT<=.1&&K.SH<=.3&&K.JA>0&&K.JA<=.5&&K.JW<=1&&K.HI<=.15)});
 t('festett kőzetképek: rétegenként nagyítás, a folt-csempe nem a rétegcsempék többszöröse',()=>{const G=W.GWDATA;eq(G.LAYER_K.length,g.T.LY.length);ok(G.LAYER_K.every(k=>k>=1&&k<=2.5));ok(G.MACRO.A>0&&G.MACRO.A<=.5);
  for(const k of G.LAYER_K)for(const m of[G.MACRO.W,G.MACRO.H]){const r=m/(512/G.PPM*k);ok(Math.abs(r-Math.round(r))>.02,k+' '+r)}});

@@ -71,8 +71,7 @@ const HSKY={
  lz(zo,i){if(!(zo>0))return 1;if(zo>=1)return Math.pow(zo,C.LZ[i]-1);const a=C.FAR_ZO,d=C.FAR_DROP;if(!a||!d)return 1;let t=(a[0]-zo)/Math.max(a[0]-a[1],1e-6);t=t<0?0:t>1?1:t;return 1-(d[i]||0)*t*t*(3-2*t)},
  para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day==null?1:V.day;if(Ys<40)return;
   const zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1;
-  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i],sc=HSKY.lz(zo,i),tw=t.tw*sc,th=t.th*sc;let off=-((V.rx*K*f)%tw);if(off>0)off-=tw;const y=Ys-th+C.DY[i]*sc;for(let ox=off;ox<w;ox+=tw)x.drawImage(t,ox,y,tw,th);
-   /* v6.13: a napsugár-nyalábok a távoli erdő és a közeli fenyves közé kerülnek (eddig a gép elé, ami kifakította a képet) */if(l==='wood'&&W.HWX&&HWX.rays)HWX.rays(x,w,Ys,day,V.ts)}},
+  for(let i=0;i<C.L.length;i++){const l=C.L[i],t=HSKY.tile(l,day),f=C.PF[i],sc=HSKY.lz(zo,i),tw=t.tw*sc,th=t.th*sc;let off=-((V.rx*K*f)%tw);if(off>0)off-=tw;const y=Ys-th+C.DY[i]*sc;for(let ox=off;ox<w;ox+=tw)x.drawImage(t,ox,y,tw,th);}},
  // derengés-folt (egyszer készül színenként)
  glow(rgb){let s=HSKY.spr[rgb];if(s)return s;s=document.createElement('canvas');s.width=s.height=64;const c=s.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
   g.addColorStop(0,'rgba('+rgb+',.55)');g.addColorStop(.4,'rgba('+rgb+',.18)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(0,0,64,64);HSKY.spr[rgb]=s;return s},
