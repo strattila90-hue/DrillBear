@@ -81,9 +81,9 @@ t('csempe a világhoz rögzítve: egy csempényi görgetés után ugyanaz az elt
  near(B.tileScale.x,1*1/(320/320),1e-9,'a Canvas2D csempe 1:1');const p0=B.tilePosition.x,q0=B.tilePosition.y;
  r.draw(1200,32,1);eq(B.tilePosition.x,p0,'32 m = 1 csempe (vízszintes)');r.draw(1200+32,0,1);eq(B.tilePosition.y,q0,'függőleges');
  r.draw(1200,0.1,1);ok(Math.abs(((B.tilePosition.x-p0)+320)%320-319)<=1,'0,1 m = 1 képpont balra');
- // végleges kép: léptéke ppm / 64 × a réteg nagyítása (v8.20: LAYER_K), a csempe világmérete 512 / 64 = 8 m × ugyanennyi
+ // végleges kép: léptéke ppm / 64 × a réteg nagyítása (v8.21: LAYER_K), a csempe világmérete 512 / 64 = 8 m × ugyanennyi
  e.real=true;e.tex={width:512,height:512,baseTexture:{}};r.draw(1200,0,1);const Q=D.LAYER_K[2];near(B.tileScale.x,r.GW.ppm/D.PPM*Q,1e-9);const p1=B.tilePosition.x;r.draw(1200,8*Q,1);eq(B.tilePosition.x,p1,'8 m × nagyítás = 1 végleges csempe');
- // v8.20: a foltos tónus is a világhoz rögzített
+ // v8.21: a foltos tónus is a világhoz rögzített
  const M=r.GW.mac;if(M){r.draw(1200,0,1);const m0=M.tilePosition.x,m1=M.tilePosition.y;r.draw(1200,D.MACRO.W,1);ok(Math.abs(M.tilePosition.x-m0)<=1);r.draw(1200+D.MACRO.H,0,1);ok(Math.abs(M.tilePosition.y-m1)<=1)}});
 
 t('textúra-betöltő: a 11 réteg + 4 kép kérése az assets/gfx alól; sikeres betöltéskor csere (real, ver++), hiánynál a helyettesítő marad; egyszerre csak egy kör',()=>{

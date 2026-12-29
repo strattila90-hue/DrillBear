@@ -1,7 +1,7 @@
 /* DrillUp – „Dioráma” (HD-2D) föld alatti részletek, v6.03 (C szakasz). Csak Dioráma témában (js/theme.js) fut.
    • HGND.turf(...): pixeles fűszegély a felszín vonalán (fűcsomók, virágok) és alatta lelógó gyökerek – a világhoz rögzítve ismétlődik.
    • HGND.decor(...): a kőzetbe ágyazott részletek rétegenként, determinisztikus rácson (a hely a világkoordinátából jön, nem véletlen):
-     talajban gyökerek, a kéregben és a köpenyben világító kristályok, mélyen parázsló zárványok (v8.20: kő és ősmaradvány-csiga nincs, a festett kőzet adja).
+     talajban gyökerek, a kéregben és a köpenyben világító kristályok, mélyen parázsló zárványok (v8.21: kő és ősmaradvány-csiga nincs, a festett kőzet adja).
    • HGND.hole(d2) / HGND.glow(x, ts): a világító kristályok kivágják a föld alatti sötétséget, és halványan derengenek.
    • HGND.cut(d2, ...): „makett-keresztmetszet” – a felszín alatti első métereken a sötétség fokozatosan erősödik (a rétegek látszanak).
    A sprite-ok egyszer készülnek; a képkockában nincs allokáció (a kristályok helye előre lefoglalt Float32Array-be kerül).
@@ -32,7 +32,7 @@ function crystal(seed,P){const w=C.CRY_PX[0],h=C.CRY_PX[1],c=mk(w,h),g=c.getCont
   g.beginPath();g.moveTo(mx+nx,my+ny);g.lineTo(sx+nx,sy+ny);g.lineTo(ex,ey);g.lineTo(sx-nx,sy-ny);g.lineTo(mx-nx,my-ny);g.closePath();g.strokeStyle=P[0];g.lineWidth=1.4;g.stroke();
   const up=ny<0;face(up?1:-1,row?P[2]:P[1]);face(up?-1:1,row?P[1]:P[3]);if(row&&u>.8){g.fillStyle=P[4];g.globalAlpha=.8;g.fillRect(sx-.6,sy-.6,1.3,1.3);g.globalAlpha=1}}
  return c}
-/* v8.20: parázsló zárvány – lágy szélű, szabálytalan izzó folt (eddig pixeles pluszjel volt); P: [perem, izzás, mag] */
+/* v8.21: parázsló zárvány – lágy szélű, szabálytalan izzó folt (eddig pixeles pluszjel volt); P: [perem, izzás, mag] */
 function ember(P){const w=48,h=36,c=mk(w,h),g=c.getContext('2d');if(!g||!g.createRadialGradient)return c;
  const spot=(x,y,r,col,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(.4,col);q.addColorStop(1,col+'00');g.globalAlpha=a;g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
  for(let i=0;i<7;i++)spot(24+(fr(i*2.7+1)-.5)*22,18+(fr(i*4.1+2)-.5)*13,8+fr(i*1.9)*4,P[0],.7);

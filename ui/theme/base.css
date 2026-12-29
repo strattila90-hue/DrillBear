@@ -23,7 +23,7 @@ body{text-shadow:0 1px 0 rgba(0,0,0,.55)}
 /* a --hd-font és a --ui-font a ui/tokens.css-ben (Zilla Slab / IBM Plex Sans) */
 html,body{overscroll-behavior:none}
 :root[data-theme="hd2d"] body{background:var(--bg)}
-/* v8.20: a fényképes szűrő színezése; a html.pho osztályt a render/photo.js adja (gyenge minőségnél nincs). Csak a világ képeit érinti
+/* v8.21: a fényképes szűrő színezése; a html.pho osztályt a render/photo.js adja (gyenge minőségnél nincs). Csak a világ képeit érinti
    (Fúrás, Depó, főmenü háttere), a gombok és feliratok színe változatlan. Elmosás (blur) ne kerüljön ide: a vászonra írt feliratokat is elmosná. */
 html.pho #cv,html.pho #dp2{filter:contrast(1.08) saturate(.84) brightness(1.07)}
 html.pho #mc{filter:contrast(1.04) saturate(.88)}

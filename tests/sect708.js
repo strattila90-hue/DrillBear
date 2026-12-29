@@ -42,7 +42,7 @@ t('HDFX.post a vásznon: nincs önmagára másolás; a makett-homály forrása a
   const t0=H.tilt0;H.tilt0=function(){r.log.push('TILT0');return t0.apply(this,arguments)};TH.sv=same?1:0;
   const V={zo:1,K:10,cx:150,cy:150,dt:.016,day:1,Ys:-1,ry:100,rx:0,ts:0,x:m};let out;try{out=H.post(cv,bx,V,[{x:60,y:60,r:20,i:1}],20)}finally{H.tilt0=t0}
   return{log:r.log,out,m}};
- sb.PHO.set(false);/* v8.20: a fényképes szűrőnek saját save–restore párja van; itt a post állapotkezelése a kérdés, a szűrővel együtt lejjebb */
+ sb.PHO.set(false);/* v8.21: a fényképes szűrőnek saját save–restore párja van; itt a post állapotkezelése a kérdés, a szűrővel együtt lejjebb */
  const a=run(true),L=a.log,ti=L.indexOf('TILT0'),sc=L.indexOf('globalCompositeOperation=screen');
  eq(a.out,a.m);ok(ti>=0&&sc>ti,'a homály-forrás a halo előtt');ok(!L.some(l=>/^drawImage\(obj,0,0,300,300\)$/.test(l)),'nincs önmagára másolás');
  eq(L.filter(l=>l==='restore()').length,1);const ri=L.lastIndexOf('restore()');ok(L.slice(ri).join('|').includes('globalAlpha=1')&&L.slice(ri).join('|').includes('imageSmoothingEnabled=true'));eq(sb.THEME.sv,0);

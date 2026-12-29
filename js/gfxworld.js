@@ -26,7 +26,7 @@ const GW={
  build(P){const G=W.GFX,L=G.lay;GW.P=P;GW.app=G.app;W.GTX.init(P);GW.tv=-1;GW.hd=null;GW.bn=0;GW.bl=0;GW.bh=0;GW.sa=0;GW.sw=D.SLOW_WARM;
   GW.band.length=GW.base.length=GW.bs.length=0;for(let i=0;i<D.LAYER_FILES.length;i++){const q=new P.Sprite(P.Texture.WHITE);q.visible=false;L.rock.addChild(q);GW.base.push(q);GW.bs.push(null);
    const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.rock.addChild(t);GW.band.push(t)}
-  {const q=W.GTX.macro();GW.mac=q?new P.TilingSprite(P.Texture.from(q),1,1):null;if(GW.mac){GW.mac.texture.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GW.mac.visible=false;L.rock.addChild(GW.mac)}}/* v8.20: foltos tónus */
+  {const q=W.GTX.macro();GW.mac=q?new P.TilingSprite(P.Texture.from(q),1,1):null;if(GW.mac){GW.mac.texture.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GW.mac.visible=false;L.rock.addChild(GW.mac)}}/* v8.21: foltos tónus */
   GW.coreF=W.GFL.make(P,'core',W.GTX.get('noise').tex);
   GW.vC.length=GW.vM.length=GW.vP.length=0;const per=Math.ceil(D.VEIN_MAX/3);
   for(let k=0;k<3;k++){const c=new P.Container(),m=new P.Graphics();m.beginFill(0xffffff).drawRect(0,0,1,1).endFill();c.mask=m;L.rock.addChild(m);L.rock.addChild(c);GW.vC.push(c);GW.vM.push(m);
@@ -85,7 +85,7 @@ const GW={
    B.tileScale.set(k,k);B.tilePosition.set(Math.round(md(ox,tw)),Math.round(md(oy-a,tw)));
    if(li===D.CORE_LI){if(!B.filters)B.filters=[GW.coreF];W.GFL.set(GW.coreF,ox,oy,ppm,GW.t,0,1,W.GTX.get('noise').tex)}}
   GW.n.band=nb;
-  // v8.20: a világhoz rögzített foltos tónus a rétegsávok fölött (az erek, zsebek és járatok alatt)
+  // v8.21: a világhoz rögzített foltos tónus a rétegsávok fölött (az erek, zsebek és járatok alatt)
   {const M=GW.mac;if(M){const hm=Hd-top;M.visible=nb>0&&hm>0;if(M.visible){const mw=D.MACRO.W*ppm,mh=D.MACRO.H*ppm;M.x=0;M.y=top;M.width=Wd;M.height=hm;M.tileScale.set(mw/D.MACRO.PX,mh/D.MACRO.PX);M.tilePosition.set(Math.round(md(ox,mw)),Math.round(md(oy-top,mh)))}}}
   // 2) ércerek (core/terrain/veins.js) – sávonként külön, a sáv mélységtartományára vágva
   GW.veins(LY,Wd,Hd,top);

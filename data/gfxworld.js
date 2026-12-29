@@ -9,9 +9,9 @@ W.GWDATA=deep({
  // a 3–4. lépés képei (docs/PixiJS_v7_MVP_grafikai_lista.md 9–23.)
  LAYER_FILES:['layer_00_talaj.png','layer_01_uledek.png','layer_02_uledekes_kozet.png','layer_03_granit.png','layer_04_bazalt.png',
   'layer_05_peridotit.png','layer_06_ringwoodit.png','layer_07_bridgmanit.png','layer_08_d2.png','layer_09_kulso_mag.png','layer_10_belso_mag.png'],
- /* v8.20: a festett rétegképek nagyítása rétegenként (1 = 8 m-es csempe): nagyobb léptékben a kőzet szemcséje, padja látszik, és ritkábban ismétlődik */
+ /* v8.21: a festett rétegképek nagyítása rétegenként (1 = 8 m-es csempe): nagyobb léptékben a kőzet szemcséje, padja látszik, és ritkábban ismétlődik */
  LAYER_K:[1.4,2,1.9,1.7,1.7,1.6,1.5,1.6,1.6,1,1.4],
- /* v8.20: lassú, foltos tónuseltérés a rétegek fölött (fekete, a zaj az átlátszatlansága), hogy a csempe ismétlődése ne látszódjon: a folt-csempe
+ /* v8.21: lassú, foltos tónuseltérés a rétegek fölött (fekete, a zaj az átlátszatlansága), hogy a csempe ismétlődése ne látszódjon: a folt-csempe
     szélessége és magassága (m; nem a rétegcsempék többszöröse) és ereje */
  MACRO:{W:131,H:83,A:.42,PX:128},
  FILES:{wall:'wall_cut.png',cave:'cave_rock.png',vein:'vein_ore.png',noise:'fx_noise.png'},

@@ -32,7 +32,7 @@ const GTX={
     r=gg=b=Math.min(255,Math.round(55+ore*200+sp*90));a=Math.round(255*Math.min(1,core*(.35+.65*Math.max(ore,n*.5))+sp*core))}
    p[o]=r;p[o+1]=gg;p[o+2]=b;p[o+3]=a}
   g.putImageData(im,0,0);return c},
- /* v8.20: foltos tónus (GWDATA.MACRO): fekete csempe, az átlátszatlansága lassú, varrat nélküli zaj */
+ /* v8.21: foltos tónus (GWDATA.MACRO): fekete csempe, az átlátszatlansága lassú, varrat nélküli zaj */
  macro(){const d=W.document,m=D.MACRO,n=m.PX;if(!d||!d.createElement)return null;const c=d.createElement('canvas');c.width=c.height=n;const g=c.getContext&&c.getContext('2d');if(!g||!g.createImageData)return null;
   const im=g.createImageData(n,n),p=im.data;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const v=fbm(x/n*4,y/n*4,4,D.PH_SEED+71),o=(y*n+x)*4;p[o]=p[o+1]=p[o+2]=0;p[o+3]=Math.round(255*m.A*Math.min(1,Math.max(0,v*1.8-.4)))}g.putImageData(im,0,0);return c},
  mk(P,src,rep){const t=P.Texture.from(src);if(rep&&t.baseTexture&&P.WRAP_MODES)t.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;return t},

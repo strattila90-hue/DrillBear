@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.21 – the rock looks real
+
+- **Painted rock you can actually see:** the thick black outlines around the rock blocks are now hairline cracks, and the pixel stones and pixel snails are gone. Every layer shows its own texture, most of them at a larger scale.
+- **A photographic look:** fine film grain and calmer colours on the drilling view, the depot and the main menu. Buttons, gauges and texts stay as sharp as before.
+- **On slow phones** the grain switches itself off. Gameplay, ores and saves have not changed.
+
 ## What's new in v8.19 – upgrades need raw material
 
 - **Money alone is no longer enough:** from level 3 every engine, armour, drill bit, tank, hold and generator also needs ore you brought up yourself – iron, copper, tungsten, cobalt, diamond, davemaoite, osmium.

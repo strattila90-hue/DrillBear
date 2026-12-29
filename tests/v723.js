@@ -1,7 +1,7 @@
 'use strict';
 /* v7.23 (kapuőri jóváhagyás, tulajdonos döntése, egy körben):
    F1 – js/cv2d.js: a hiányzó willReadFrequently helyére false minden 2D-vásznon (a Chrome dokumentumszintű gyorsítás-tiltása ellen);
-   F2 – a visszaolvasott vásznak (realism csempe, cine szemcse; a hd2dground köve v8.20-ban megszűnt) kifejezett true;
+   F2 – a visszaolvasott vásznak (realism csempe, cine szemcse; a hd2dground köve v8.21-ban megszűnt) kifejezett true;
    F3 – napló: „Chrome dokumentumszintű gyorsítás-tiltás észlelve”;
    (a) – lefelé indított gép bekapcsolt zuhanófékkel: nem rögzít, épen leteszi, az akna alján tovább fúr; a fékasszisztens a felhevült
          fékkel számol (2026-12-20: gépvesztés 1383 m-en, 44,6 m/s);
@@ -30,7 +30,7 @@ t('F1: OffscreenCanvas 2D is; a burkoló nélküli környezetben (Node) nem dob;
  ok(/'js\/cv2d\.js'/.test(rd('sw.js')))});
 
 t('F2: a visszaolvasott vásznak kifejezett willReadFrequently:true beállítással készülnek',()=>{
- ok(!/getImageData/.test(rd('js/hd2dground.js')),'hd2dground: a pixelkő v8.20-ban megszűnt, azóta nem olvas vissza');
+ ok(!/getImageData/.test(rd('js/hd2dground.js')),'hd2dground: a pixelkő v8.21-ban megszűnt, azóta nem olvas vissza');
  /* v7.25.2: a realism csempe és a cine filmszemcse az Élethű effektekkel megszűnt – a visszaolvasásuk is */
  ok(!require('fs').existsSync(__dirname+'/../js/realism.js'),'realism.js törölve');ok(!/getImageData|grain\(\)/.test(rd('js/cine.js')),'cine: nincs szemcse');});
 

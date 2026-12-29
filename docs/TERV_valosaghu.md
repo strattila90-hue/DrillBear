@@ -4,7 +4,7 @@
 
 **Amit a próba mutatott:** a szűrő önmagában keveset segít. A rajzolt hatást két dolog adta, amely a festett kőzetképekre került rá: a kőtömbök vastag, fekete kontúrja és a pixelesen rajzolt kövek, csigák. Ezért a kőzet és a szűrő együtt készült el.
 
-## 1. lépés – kőzet és szűrő (jóváhagyva, elkészült)
+## 1. lépés – kőzet és szűrő (kiadva: v8.21)
 
 **Kőzet**
 - A kőtömbök (`js/hd2drock.js`, számok `THEMEDATA.HROCK`) kontúrjából hajszálrepedés, a tömbök tónusából alig látható eltérés maradt.
@@ -24,7 +24,7 @@
 
 **Nem változott:** játékmenet, ércek, mentés, gép, felszín.
 
-**Kikapcsolás képkészítéshez:** `localStorage.du_pho = '0'`. Teszt: `tests/v820.js`.
+**Kikapcsolás képkészítéshez:** `localStorage.du_pho = '0'`. Teszt: `tests/v821.js`.
 
 ## 2. lépés – felszín (nincs jóváhagyva)
 

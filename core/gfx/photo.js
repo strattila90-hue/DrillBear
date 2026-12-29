@@ -1,4 +1,4 @@
-/* DrillBear – a fényképes szűrő szabályai (v8.20). Tiszta számítás: nincs DOM, vászon, idő. Számok: data/theme.js, rajz: render/photo.js. */
+/* DrillBear – a fényképes szűrő szabályai (v8.21). Tiszta számítás: nincs DOM, vászon, idő. Számok: data/theme.js, rajz: render/photo.js. */
 (function(W){
 'use strict';
 const D=W.PHOTODATA;

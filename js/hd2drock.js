@@ -1,4 +1,4 @@
-/* Drill Up – v6.10 Dioráma: kőtömbös rétegek. v8.20: a festett kőzetkép fölött már csak hajszálrepedés és alig látható tónus. A föld alatti rétegek (index.html LY) a makett vágott falán repedezett
+/* Drill Up – v6.10 Dioráma: kőtömbös rétegek. v8.21: a festett kőzetkép fölött már csak hajszálrepedés és alig látható tónus. A föld alatti rétegek (index.html LY) a makett vágott falán repedezett
    kőtömbökként látszanak: hullámos rétegsíkok (padok), ferde, megtört függőleges ízületek (néha két tömb összenő),
    a tömbök teteje világos, alja és jobb éle árnyékos, tónusuk kissé eltér. Nincs szabályos tégla- vagy négyzetrács:
    a padvastagság, a tömbszélesség, az ízület dőlése és a perem hullámzása a világhoz rögzített hash-ből jön.

@@ -128,7 +128,7 @@ W.THEMEDATA=Object.freeze({
  // [pad-osztás (m), tömbszélesség min, max (m), kontraszt 0..1, ízület-dőlés (pad-osztás arányában), perem-hullám (m), pad-szórás (arány)]
  HROCK:Object.freeze({L:Object.freeze([null,Object.freeze([2.4,1.8,9,.85,1,.25,.5]),Object.freeze([1.9,1.6,7.5,1,1,.2,.45]),Object.freeze([3.2,1.8,6,1,1.2,.34,.6]),
    Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.55,KINK:.7,CH:3,
-   /* v8.20: a festett kőzet látszik, a tömbökből halvány tónuseltérés és hajszálrepedés maradt (TINT a tömbök tónusa, SH / SHW a pad alatti árnyék ereje és
+   /* v8.21: a festett kőzet látszik, a tömbökből halvány tónuseltérés és hajszálrepedés maradt (TINT a tömbök tónusa, SH / SHW a pad alatti árnyék ereje és
       szélessége, JA / JW az ízület repedésének ereje és szélessége, HI a világos perem) */TINT:.05,SH:.2,SHW:2.4,JA:.34,JW:.8,HI:.09,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60,
    /* v7.10: kötegelt rajz (js/hd2drock.js) – a tömbök tónusa NQ alfa-fokozatra kerekítve, egy rétegben legfeljebb CAP tömb */NQ:4,CAP:2048}),
  // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
@@ -139,7 +139,7 @@ W.THEMEDATA=Object.freeze({
   PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)
   CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
   // rétegenként (data/catalog.js LY sorrendjében): [sűrűség, arány, 1. fajta, 2. fajta, kristály-szín]; fajta: 0 semmi, 2 gyökér, 4 kristály, 5 parázs
-  // v8.20: a pixelkő (1) és a pixelcsiga (3) megszűnt; a helyük üres, így a gyökerek, kristályok és zárványok pontosan a régi helyükön vannak
+  // v8.21: a pixelkő (1) és a pixelcsiga (3) megszűnt; a helyük üres, így a gyökerek, kristályok és zárványok pontosan a régi helyükön vannak
   RULE:Object.freeze([Object.freeze([.6,.6,2,0,-1]),null,null,Object.freeze([.24,.4,4,0,0]),Object.freeze([.18,.45,4,0,1]),
    Object.freeze([.2,.5,4,0,2]),Object.freeze([.24,.62,4,0,3]),Object.freeze([.2,.55,5,4,4]),Object.freeze([.22,.7,5,0,4]),null,null]),
   ROOT:Object.freeze(['#5a3a20','#3a2414']),
@@ -425,7 +425,7 @@ W.THEMEDATA=Object.freeze({
   '#e8b860'    // belső mag: fehéren izzó arany
  ])
 });
-/* v8.20: fényképes szűrő – a filmszemcse, a gép lágyítása és a képszélek számai. Szabályok: core/gfx/photo.js, rajz: render/photo.js, színezés: ui/theme/base.css.
+/* v8.21: fényképes szűrő – a filmszemcse, a gép lágyítása és a képszélek számai. Szabályok: core/gfx/photo.js, rajz: render/photo.js, színezés: ui/theme/base.css.
    A világ képére kerül (Fúrás, Depó, főmenü), a gombokra és a kijelzők szövegére nem. */
 W.PHOTODATA=Object.freeze({
  KEY:'du_pho',      // localStorage: '0' = kikapcsolva (képkészítéshez, összehasonlításhoz)

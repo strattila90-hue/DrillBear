@@ -12,7 +12,7 @@ t('kőzetminták: nincs rács (tégla, járólap) – a régi kőtömb-rajzoló 
 t('kőzet-csempék: minden réteg csempéje és az izzó csempék hibátlanul elkészülnek Dioráma módban',()=>{const g=boot({store:{du_theme:'hd2d'}}),H=g.sb.HTEX,x=g.cv.getContext();H.flush();
  for(let li=0;li<11;li++){let e=null;try{H.tile(x,li)}catch(er){e=er.message}eq(e,null,'réteg '+li)}for(const li of[7,8]){let e=null;try{H.glow(x,li)}catch(er){e=er.message}eq(e,null,'izzás '+li)}});
 t('részletek adatai: rétegenként szabály (a mag kivételével), érvényes színek, korlátos méretek',()=>{const g=boot(),C=g.sb.THEMEDATA.HGND,LY=g.T.LY;eq(C.RULE.length,LY.length);
- for(let i=0;i<C.RULE.length;i++){const r=C.RULE[i];if(!r)continue;ok(r[0]>0&&r[0]<=1&&r[1]>=0&&r[1]<=1,'sűrűség '+i);for(const k of[r[2],r[3]])ok([0,2,4,5].includes(k),'v8.20: nincs pixelkő (1) és pixelcsiga (3): '+i);if(r[2]===4||r[3]===4)ok(r[4]>=0&&r[4]<C.CRY.length,'kristály '+i)}
+ for(let i=0;i<C.RULE.length;i++){const r=C.RULE[i];if(!r)continue;ok(r[0]>0&&r[0]<=1&&r[1]>=0&&r[1]<=1,'sűrűség '+i);for(const k of[r[2],r[3]])ok([0,2,4,5].includes(k),'v8.21: nincs pixelkő (1) és pixelcsiga (3): '+i);if(r[2]===4||r[3]===4)ok(r[4]>=0&&r[4]<C.CRY.length,'kristály '+i)}
  for(const p of C.CRY)for(const c of p)ok(HEX.test(c),c);for(const k of['ROOT','EMBER','GRASS_N','GRASS_D','FLOWER'])for(const c of C[k])ok(HEX.test(c),k+' '+c);
  ok(C.CELL>0&&C.MAX_CELLS>0&&C.GLOW_MAX>0&&C.CUT_M>0&&C.CUT_A0>=0&&C.CUT_A0<=1&&C.CUT_STEPS>0)});
 t('részletek: szélsőértékekre (0 vagy NaN lépték, a Föld közepe, távoli nézet) sem dob hibát; a kristály-fények száma korlátos; klasszikusban nincs',()=>{const g=boot({store:{du_theme:'hd2d'}}),H=g.sb.HGND,x=g.cv.getContext(),LY=g.T.LY,C=g.sb.THEMEDATA.HGND;ok(H);

@@ -1,4 +1,4 @@
-/* DrillBear – fényképes szűrő (v8.20): filmszemcse a kész világképen, a kijelzők és feliratok előtt.
+/* DrillBear – fényképes szűrő (v8.21): filmszemcse a kész világképen, a kijelzők és feliratok előtt.
    • PHO.grain(x, w, h, dp, ts, hely): a szemcse (Fúrás: js/hd2dfx.js post vége; Depó: render/depot2/scene.js; főmenü: js/mm2.js).
    • PHO.edge(x, w, h): sötétebb képszélek (Depó). • PHO.soft(): a gép pixeléleinek lágyítása – a render/machbake.js a már kész gépképet
      halványan, fél képponttal arrébb még egyszer kirajzolja. A vásznat önmagára másolni tilos: telefonon az a legdrágább lépés (tests/sect708.js).
