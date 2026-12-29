@@ -1,6 +1,6 @@
 # TERV – hajtogatott tér: a M.E.D.V.E. 01 tömegének és kapacitásának magyarázata
 
-Állapot: **1. lépés (specifikáció) jóváhagyva** (tulajdonos: „Mehet súllyal együtt”); a **2–3. lépés (számítás, bekötés, szövegek) kész, a 4. lépés (audit) eredménye a 9. pontban.** Kiadás csak a tulajdonos külön kérésére. Kiindulás: v8.14.
+Állapot: **megépült (v8.15).** Mind a négy lépés kész, az ellenőrzés eredménye a 9. pontban.
 
 ## 1. Miért kell
 A raktér valódi tartálya 3,2 × 2,2 × 1,95 m, azaz 13,7 m³ (`docs/TERV_3d_belso.md`). A tört kőzet 1,3-szor annyi helyet foglal, mint a tömör: a 4. szint 8 tonnája (3,9 m³) még bőven elfér, az 5. szint 30 tonnája (14,4 m³) már éppen kilóg. A 7. szinten 500 t érc kb. 241 m³, több, mint az egész gép; a 10. szinten 50 000 t kb. 24 100 m³. A 68 750 tonnás teli gép átlagos sűrűsége sokszorosa a legsűrűbb elemének, az ozmiuménak.
@@ -71,7 +71,7 @@ A belső hely kiírásához: `V = max(13,7 m³; rakomány · 1,3 / 2700 kg/m³)`
 1. Ez a terv – jóváhagyva.
 2. Számítás és teszt – kész.
 3. Bekötés és szövegek 12 nyelven – kész.
-4. Audit: teljes tesztfutás, mérés a végigjátszó programmal; `VER`, `V` és CLAUDE.md a kiadáskor.
+4. Audit: teljes tesztfutás, mérés a végigjátszó programmal – kész (9. pont).
 
 ## 9. A 4. lépés (audit) eredménye
 - **Tempó** (`tools/playbot.js`, 7-es mag, a régi és az új számítás ugyanonnan indítva): 500 km-ről mindkettő 513,92 km-ig, 2900 km-ről mindkettő 2970,65 km-ig jutott; 5200 km-ről 61,1 km/h mindkettő. A játék elejétől indítva az 1000 km a régivel 21,08, az újjal 21,04 játékóra. A játékidő tehát nem változott.
