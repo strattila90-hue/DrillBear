@@ -29,11 +29,18 @@ Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhe
 
 **Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő · **Platformok:** web (PWA), Android, iOS
 
-<p align="center"><a href="https://drillbear.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (64 mp, hanggal)</a></p>
+<p align="center"><a href="https://drillbear.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (71 mp, hanggal)</a></p>
 
 ## Képernyőképek
 <p><img src="docs/screenshot-menu-hu.png" alt="Főmenü: a sárkányszem, a fúrón álló bányász, sziklákon fekvő gombok" width="240"> &nbsp; <img src="docs/screenshot-drilling-hu.png" alt="Fúrás 2,5 km mélyen: lámpafény, műszerek, fúrópanel és a zuhanófék karja" width="240"> &nbsp; <img src="docs/screenshot-depot-hu.png" alt="Az új Depó: a gépből kiemelt tartály a garatba ürít, alatta öntöde és tehervonat" width="240"> &nbsp; <img src="docs/screenshot-workshop-hu.png" alt="Műhely: a teljes gép élő tervrajza és a nyolc alkatrész-kártya" width="240"> &nbsp; <img src="docs/screenshot-languages-hu.png" alt="Nyelvválasztó betűjelekkel: 12 nyelv" width="240"></p>
 <p><img src="docs/screenshot-laptop-hu.jpg" alt="Laptopon: képes menü a bal oldalon, a Depó teljes szélességben" width="900"></p>
+<p><a href="https://drillbear.vercel.app/medve/"><img src="docs/screenshot-inside-hu.jpg" alt="Belső nézet 3D-ben: a burkolat áttetszővé válik, a kőzet a fúrófejtől a raktárig halad" width="900"></a></p>
+
+## Újdonságok a v8.13–v8.16-ban – nézz bele a gépbe
+
+- **Belső nézet 3D-ben** ([megnyitás a böngészőben](https://drillbear.vercel.app/medve/), a játékban a Tudás fülről): három új kapcsoló nyitja a páncélt, az ajtót, vagy teszi áttetszővé a burkolatot. Ilyenkor végigkövetheted a kőzetet a fúrófejtől a darálón és a csigákon át a raktárig, körülötte a hajtómű, a hajtótengely és az üzemanyagtartály.
+- **Élő Depó:** a karbantartók levágják a gépről a kopott lemezt, a kohó beolvasztja, a gőzkalapács új páncélt kovácsol belőle, és azt visszahegesztik. Kétszeresre nagyítva is nézelődhetsz.
+- **Műszerek élő képekkel**, köztük gáztartállyal: koppints rá, ha megtelt.
 
 ## Újdonságok a v7.31-ben – megújult Depó
 <p><img src="docs/tapping-hu.jpg" alt="Csapolás az öntödében: megnyílik a csapolónyílás, a fehér-sárga fém a csatornán az üstökbe folyik, a nyílást lezárják, a fém kihűl és kérgesedik" width="560"></p>
