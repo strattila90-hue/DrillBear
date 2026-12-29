@@ -1,5 +1,5 @@
-/* DrillBear™ – v8.24: az összegek a Műhelyben (ui/screens/wsparts.js WSP.amt): nagy, vésett díszbetű, réz-arany színátmenettel, a gomb méretéhez igazodva.
-   Betű: New Rocker (Pablo Impallari, OFL), csak a számok és a latin betűk; más írásnál az egység a játék betűjével áll. */
+/* DrillBear™ – v8.24: az összegek a Műhelyben (ui/screens/wsparts.js WSP.amt): nagy, stencilezett ipari szám (mint a mozdonyok oldalán), a gomb méretéhez igazodva.
+   Betű: Big Shoulders Stencil 900 (The Big Shoulders Project Authors, OFL), csak a számok és a latin betűk; más írásnál az egység a játék betűjével áll. */
 @font-face{font-family:'DB Ar';font-weight:400;font-display:swap;src:url(../../assets/fonts/ar-latin.woff2) format('woff2')}
 .amt{display:inline-flex;align-items:baseline;gap:.14em;font:400 var(--az,30px)/1 'DB Ar',var(--hd-font);letter-spacing:0;white-space:nowrap;font-variant-numeric:lining-nums;direction:ltr;
  background:linear-gradient(#fffbe0 8%,#ffd866 40%,#f09a24 56%,#ffd27a 88%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #1a0c02) drop-shadow(0 2px 2px #1a0c02)}
@@ -9,7 +9,6 @@
 #v .wpc:not(.wpal){container-type:size}
 .wpc .wppr{left:5px;right:5px;top:20px;bottom:19px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0;background:none;box-shadow:none!important}
 .wpc .wppr .amt{--az:min(calc((100cqh - 43px)*.96),calc(94cqw/var(--n)))}
-.wpc:not(.ok) .wppr .amt{background-image:linear-gradient(#fff 8%,#e6d9c2 42%,#b09070 58%,#e2cfae 90%)}
 .wpc .wppr>u{width:100%;height:4px;margin-top:2px}
 /* két hasábos kártyák: az állapot az alsó sor végén, hogy a szám kapja a kártya közepét; a rajz a szám mögül kilátszik */
 @media (min-height:801px) and (max-width:759px){#v .wpc>.wpst{top:auto;bottom:4px;left:auto;right:7px}#v .wpc>.wpst i{display:none}.wpc:has(>.wpst) .wpft{right:48px}}
@@ -18,7 +17,6 @@
  .wpc .wppr>u{margin-top:1px}#v .wpc:not(.wpal)>img{height:calc(100% - 66px)}}
 @media (max-height:800px) and (max-width:759px){#v .wpc:not(.wpal)>img{top:17px;height:calc(100% - 46px)}.wpc .wppr .amt{--az:min(calc((100cqh - 40px)*.8),calc(96cqw/var(--n)))}}
 /* ---- gombok: az összeg a felirat alatt, a gomb teljes szélességében ---- */
-.bpbuy .amt,.amw .amt,.wsQb .amt{background-image:linear-gradient(#5a2300,#2a0f00 55%,#6a2c04);filter:drop-shadow(0 1px 0 rgba(255,240,190,.75))}
 #v .wpr .bpbuy{container-type:inline-size;padding:3px 4px}
 #v .wpr .bpbuy>.icn{display:none}
 #v .wpr .bpbuy span{width:100%}
@@ -26,14 +24,9 @@
 .amw{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;line-height:1.15}
 .amw>span{white-space:normal}
 .amw .amt{--az:32px}
-.du-btn--secondary .amw .amt{background-image:linear-gradient(#fffbe0 8%,#ffd866 40%,#f09a24 56%,#ffd27a 88%);filter:drop-shadow(0 1px 0 #1a0c02) drop-shadow(0 2px 2px #1a0c02)}
 .wsQb .amt{--az:30px}
 /* a többi fülön a gyorsszerviz gombja a teljes sort kitölti */
 @media (max-width:480px){#v.wsv:not(:has(>.wsN)) .wsQ .wsQb{flex:1 1 100%!important;justify-content:center}}
-#v .wpr:has(>.wpnd .no.mo) .bpbuy .amt{background-image:linear-gradient(#ffc2ae,#ff6a48 60%,#ffb09a);filter:drop-shadow(0 1px 0 #1a0c02) drop-shadow(0 2px 2px #1a0c02)}
-@media (max-width:480px){#v.wsv:has(>.wsN) .wsQb.less .amt{background-image:linear-gradient(#a81408,#6a0a02)}}
-/* letiltott gomb: az összeg akkor is olvasható */
-#v :disabled .amt{background-image:linear-gradient(#efe6d6,#a8977d);filter:drop-shadow(0 1px 0 #000)}
 /* a nyolc kártya a kiválasztott alkatrész mellett is görgetés nélkül elfér */
 @media (max-width:759px){.wpcs{grid-auto-rows:minmax(72px,1fr)}}
 @media (max-width:759px) and (max-height:800px){.wpcs{grid-auto-rows:minmax(62px,1fr)}}
@@ -41,3 +34,11 @@
 /* Lánctalp fül: az összetétel és a kinézet ára */
 #v .du-btn--secondary>.amt{--az:32px}
 #v .tkSw{container-type:inline-size}#v .tkSw small:has(.amt){opacity:1}#v .tkSw .amt{--az:min(26px,calc(94cqw/var(--n)))}
+/* ---- szín (tulajdonosi döntés): zöld, ha megveheted, piros, ha nem; a MAX és a szöveg csontszínű. A sárga gombon sötét, süllyesztett lapon áll, hogy olvasható maradjon ---- */
+#v .amt{--gr:linear-gradient(#f1ffe6 6%,#8dff6a 38%,#2fbf35 58%,#a4ff86 92%);background-image:var(--gr)}
+#v .wpc:not(.ok) .amt,#v :disabled .amt,#v .wsQb.less .amt{--gr:linear-gradient(#ffece6 6%,#ff8067 38%,#e02a1c 58%,#ff9a84 92%)}
+#v .wpc .amt.nt{--gr:linear-gradient(#fff 8%,#e6d9c2 42%,#b09070 58%,#e2cfae 90%)}
+#v .bpbuy .amt,#v .wsQb .amt,#v .du-btn--primary .amw .amt{justify-content:center;padding:1px .22em 2px;border-radius:6px;background:var(--gr) text,linear-gradient(#1c120a,#2b1c10) padding-box;filter:none;box-shadow:inset 0 2px 4px #000,0 1px 0 rgba(255,236,180,.6)}
+#v .bpbuy .amt{width:100%;box-sizing:border-box;--az:min(32px,calc(86cqw/var(--n)))!important}
+#v :disabled:has(.amt){opacity:1!important;filter:none!important}#v :disabled .amw>span,#v .bpbuy:disabled span{color:#b9a88c}
+#v :disabled .amt.nt{--gr:linear-gradient(#b8aa92,#7d705c)}

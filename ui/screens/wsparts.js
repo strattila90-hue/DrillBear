@@ -10,10 +10,10 @@ const WSP={up:null,
  sc(k,i){const m=Math.max(1,D.LV[k]-1);return D.SC0+(1-D.SC0)*cl(i,0,m)/m},
  img(k,i,c){return`<img class="${c||''}" src="${WSP.src(k,i)}" alt="" decoding="sync" draggable="false" style="--s:${WSP.sc(k,i).toFixed(3)}">`},
  price(v,t){return v>=(t?D.TILE_FT:D.SHORT_FT)&&W.GL&&GL.fm?GL.fm(v):ft(v)},
- /* v8.24: az összeg nagy, vésett díszbetűvel: a szám nagyban, az egység kisebben. --n: a szélesség em-ben, ebből számol a stílus akkora betűt, amekkora kitölti a gombot.
+ /* v8.24: az összeg nagy, stencilezett ipari számmal: a szám nagyban, az egység kisebben. --n: a szélesség em-ben, ebből számol a stílus akkora betűt, amekkora kitölti a gombot.
     A felosztás a lefordított szövegen történik (más nyelven elöl áll a pénznem, és rövidebb a szöveg) */
  amt(s,c){let t=String(s);try{if(W.I18N&&I18N.tr)t=I18N.tr(t)}catch(e){}const m=/^(\D*)(\d[\d\s.,\u00a0\u202f]*)(.*)$/.exec(t);if(!m)return`<b class="amt ${c||''}" style="--n:${(t.length*(t==='MAX'?D.AMT.C:D.AMT.W)).toFixed(2)}"><i>${t}</i></b>`;
-  const a=m[1].trim(),n=m[2].trim(),u=m[3].trim(),g=n.replace(/\d/g,'').length,w=(n.length-g)*D.AMT.N+g*D.AMT.S+(a.length+u.length)*D.AMT.U+(u?D.AMT.G:0);
+  const a=m[1].trim(),n=m[2].trim(),u=m[3].trim();if(n==='0')c='nt';/* nincs mit fizetni: semleges szín */const g=n.replace(/\d/g,'').length,w=(n.length-g)*D.AMT.N+g*D.AMT.S+(a.length+u.length)*D.AMT.U+(u?D.AMT.G:0);
   return`<b class="amt ${c||''}" style="--n:${w.toFixed(2)}">${a?`<u>${a}</u>`:''}<i>${n}</i>${u?`<u>${u}</u>`:''}</b>`},
  // a Műhely többi fülén a „Felirat – 45 000 Ft” gombok összege is ugyanilyen
  big(h){return h.replace(/(<button\b[^>]*>)([^<]*?) – ((?:\d[\d\s.,\u00a0\u202f]*(?:Mrd |M )?Ft|\$[\d\s.,\u00a0\u202f]+))<\/button>/g,(m,b,l,p)=>`${b}<span class="amw"><span>${l}</span>${WSP.amt(p)}</span></button>`)},
@@ -28,7 +28,7 @@ const WSP={up:null,
   return`<button class="du-tile wpc${q.sel?' sel':''}${ok?' ntf ok':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${n}. ${q.n} – ${q.i+1}/${q.mx+1}${q.val?' – '+q.val:''}">`+
    `<b class="wpt"><i>${n}.</i> <span class="wplg">${q.n}</span><span class="wpsh">${q.s}</span></b>${WSP.img(q.k,q.i)}`+
    (q.cp!=null?`<small class="wpst${w?' bad':''}">${q.cp}%<i> ${sl}</i></small>`:'')+
-   `<span class="wppr">${mx?WSP.amt('MAX'):q.price==null?'–':WSP.amt(q.price?WSP.price(q.price,1):L('Felszerel','Fit'))}${ok||mx||!q.price?'':`<u><u style="width:${pc.toFixed(0)}%"></u></u>`}</span>`+
+   `<span class="wppr">${mx?WSP.amt('MAX','nt'):q.price==null?'–':WSP.amt(q.price?WSP.price(q.price,1):L('Felszerel','Fit'))}${ok||mx||!q.price?'':`<u><u style="width:${pc.toFixed(0)}%"></u></u>`}</span>`+
    `<span class="wpft"><em>${q.i+1}/${q.mx+1}</em>${WSP.pips(q.i,q.mx)}</span></button>`},
  // v8.19: mi kell a következő szinthez – pénz és alapanyag, pipával vagy kereszttel; a hiányzó anyagnál csík és a lelőhelye (js/upmat.js row)
  needs(q){const m=q.mt;if(!m)return'';const li=(ok,a,b,c,k)=>`<li class="${ok?'ok':'no'}${k||''}">${ic(ok?'check':'close')}<span>${a}</span><b>${b}</b>${c||''}</li>`;

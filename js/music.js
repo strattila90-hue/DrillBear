@@ -70,12 +70,21 @@ const MUS={on:false,run:false,I:.25,deep:false,seed:((Date.now()/864e5)|0)%97,ba
    else{const x=mk('sine',1180),g=AC_.createGain();x.connect(g);g.connect(o);g.gain.setValueAtTime(.12*sv,t);g.gain.setTargetAtTime(0,t+.004,.03);x.start(t);x.stop(t+.25)}}},
  // egy ütem lejátszása
  playBar(t0){const stepT=60/STEP_BPM/4,ev=plan(MUS.bar,MUS.I,MUS.seed,MUS.deep);for(const e of ev){try{MUS.note(e.k,e.m,t0+e.s*stepT,e.d*stepT,e.v)}catch(x){}}MUS.bar++},
- tick(){try{if(!MUS.run||!MUS.out||AC.state!=='running')return;const barT=60/STEP_BPM*4,now=AC.currentTime;
+ // v8.24: melyik darab szól – fúrás: 'dock', napkelte a felszínen: 'dawn' (naponta egyszer), egyébként a szelíd háttérzene ('amb')
+ mode(){if(!W.SCORE||!W.SCOREC||!W.FINST||typeof S==='undefined')return'amb';const d=new Date(),sd=!!(W.FAR&&FAR.side&&FAR.side()),h=(d.getHours()+d.getMinutes()/60+(sd?12:0))%24;MUS.key=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()+(sd?'b':'');
+  if(MUS.md==='dawn'&&!(S.st&&S.st!=='idle')&&!((S.depth||0)>0))return'dawn';/* ha elindult, végigszól */
+  let seen=MUS.dawn;if(seen===undefined){try{seen=localStorage.getItem('du_dawn')}catch(e){}MUS.dawn=seen||''}
+  return SCOREC.mode(!!(S.st&&S.st!=='idle'),S.depth||0,h,MUS.dawn===MUS.key)},
+ seen(){MUS.dawn=MUS.key;try{localStorage.setItem('du_dawn',MUS.key)}catch(e){}},
+ md:'amb',key:'',
+ tick(){try{if(!MUS.run||!MUS.out||AC.state!=='running')return;const barT=60/STEP_BPM*4,now=AC.currentTime,md=MUS.mode();
+   if(md!==MUS.md){const at=Math.max(now+W.SCOREDATA.START_S,MUS.md==='amb'?Math.min(MUS.nextT,now+barT):Math.min(SCORE.end,now+3));MUS.md=md;if(md==='amb'){MUS.nextT=at;SCORE.k=''}else SCORE.begin(md,at)}
+   if(md!=='amb'){SCORE.deep=(S.depth||0)>W.SCOREDATA.dock.DEEP_M;const fin=SCORE.feed(AC,MUS.out,now);if(md==='dawn'){if(MUS.dawn!==MUS.key&&SCORE.bar>W.SCOREDATA.dawn.SEEN_BAR)MUS.seen();if(fin){MUS.seen();MUS.md='amb';MUS.nextT=now+1}}return}
    MUS.I+=(MUS.target()-MUS.I)*.25;MUS.deep=(S.depth||0)>35000;
    if(MUS.nextT<now)MUS.nextT=now+.08;
    while(MUS.nextT<now+.5){MUS.playBar(MUS.nextT);MUS.nextT+=barT}}catch(e){if(W.DBG)DBG.err='music: '+(e.message||e)}},
  start(){if(MUS.run||!MUS.ensure())return;MUS.run=true;MUS.nextT=0;MUS.timer=setInterval(MUS.tick,120)},
- stop(){MUS.run=false;if(MUS.timer){clearInterval(MUS.timer);MUS.timer=0}if(MUS.out&&typeof AC!=='undefined'&&AC)try{MUS.out.gain.setTargetAtTime(0,AC.currentTime,.3)}catch(e){}},
+ stop(){MUS.run=false;MUS.md='amb';if(MUS.timer){clearInterval(MUS.timer);MUS.timer=0}if(MUS.out&&typeof AC!=='undefined'&&AC)try{MUS.out.gain.setTargetAtTime(0,AC.currentTime,.3)}catch(e){}},
  // ~1 mp-enként: be/ki a hangerő, a lap láthatósága és a hangkörnyezet állapota szerint
  update(){try{const v=MUS.vol(),on=v>0&&S.set&&S.set.vol>0&&typeof AC!=='undefined'&&AC&&AC.state==='running'&&!(W.document&&W.document.hidden);
    if(!on){if(MUS.run)MUS.stop();return}

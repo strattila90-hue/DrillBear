@@ -9,7 +9,7 @@ W.WSPART=F({
  SC0:.84,                 // az első szint rajzának mérete a legfelsőhöz képest (szintről szintre nő)
  WARN:F({h:99.5,f:50,l:50}), // figyelmeztetés: páncél ez alatt, élesség ez alatt, lánctalpkopás e fölött (%)
  SHORT_FT:1e9,TILE_FT:1e6, // ettől az ártól rövid alak a gombon és a kis kártyán („300 Mrd Ft”, „1,5 M Ft”)
- AMT:F({N:.56,S:.26,U:.36,G:.16,C:.86,W:.62}), // v8.24: az összeg betűinek szélessége em-ben: számjegy, elválasztó, egység betűje, köz, a „MAX” betűje, más szó betűje
+ AMT:F({N:.54,S:.24,U:.36,G:.15,C:.62,W:.5}), // v8.24: az összeg betűinek szélessége em-ben: számjegy, elválasztó, egység betűje, köz, a „MAX” betűje, más szó betűje
  FX_MS:1100,              // a fejlesztés átalakulásának ideje
  // szikrák: [x, y, repülés x, y (px), késés (s)] – a rajz százalékában
  SPARK:F([F([18,40,-46,-38,0]),F([30,66,-34,30,.08]),F([44,28,-10,-52,.03]),F([52,70,8,44,.12]),F([62,34,26,-46,.06]),F([72,58,44,18,.02]),F([80,42,52,-22,.1]),F([38,48,-28,-20,.15]),F([58,50,30,-14,.18]),F([26,54,-50,8,.05])])
