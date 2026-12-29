@@ -82,6 +82,7 @@ const HDFX={lt0:0,lt1:0,
   HDFX.lt0=HDFX.lt1=0;// a gép lámpáinak tartománya képkockánként újra beállítódik (index.html, VL.light)
   // makett-homály, 2. fele: sávonként egyetlen nagyított másolás a vászonra
   FM(3);if(fx)fx.b();if(tl){m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';if(t1>0)m.drawImage(bl,0,0,bw,tb*sy,0,0,cv.width,tb);if(b1>b0)m.drawImage(bl,0,(hp-bb)*sy,bw,bb*sy,0,hp-bb,cv.width,bb);m.globalAlpha=1}if(fx){fx.e(0);fx.end()}
+  if(W.PHO)PHO.grain(m,cv.width,cv.height,k*dpw,V.ts,'world');/* v8.20: filmszemcse, a kijelzők előtt (render/photo.js) */
   if(b===cv){if(THEME.sv){m.restore();THEME.sv=0}m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='source-over';m.imageSmoothingEnabled=true}/* a kijelzők ugyanabból az állapotból indulnak, mint a pufferes úton */
   return m},
  TR:new Float64Array(9),// a makett-homály méretei a két fél között (nincs képkockánkénti foglalás)

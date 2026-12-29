@@ -1,4 +1,4 @@
-/* Drill Up – v6.10 Dioráma: kőtömbös rétegek. A föld alatti rétegek (index.html LY) a makett vágott falán repedezett
+/* Drill Up – v6.10 Dioráma: kőtömbös rétegek. v8.20: a festett kőzetkép fölött már csak hajszálrepedés és alig látható tónus. A föld alatti rétegek (index.html LY) a makett vágott falán repedezett
    kőtömbökként látszanak: hullámos rétegsíkok (padok), ferde, megtört függőleges ízületek (néha két tömb összenő),
    a tömbök teteje világos, alja és jobb éle árnyékos, tónusuk kissé eltér. Nincs szabályos tégla- vagy négyzetrács:
    a padvastagság, a tömbszélesség, az ízület dőlése és a perem hullámzása a világhoz rögzített hash-ből jön.
@@ -46,7 +46,7 @@ const H={
   x.globalAlpha=t.SH*ct;x.strokeStyle=t.DARK;x.lineWidth=t.SHW;x.beginPath();
   for(let i=0;i<N;i++){const o=i*GS;x.moveTo(G[o+5],G[o+11]-2.5);x.lineTo(G[o+4],G[o+10]-2.5);x.lineTo(G[o+3],G[o+9]-2.5)}x.stroke();
   // 4) ízületek (jobb él): sötét repedés – egy vonalhúzás
-  x.lineWidth=t.JW;x.beginPath();for(let i=0;i<N;i++){const o=i*GS;x.moveTo(G[o+2],G[o+8]);x.lineTo(G[o+12],G[o+13]);x.lineTo(G[o+3],G[o+9])}x.stroke();
+  x.globalAlpha=t.JA*ct;x.lineWidth=t.JW;x.beginPath();for(let i=0;i<N;i++){const o=i*GS;x.moveTo(G[o+2],G[o+8]);x.lineTo(G[o+12],G[o+13]);x.lineTo(G[o+3],G[o+9])}x.stroke();
   // 5) világos perem a tömb tetején és az ízület mellett
   if(q>=1){x.globalAlpha=t.HI*ct;x.strokeStyle=t.LITE;x.lineWidth=2;x.beginPath();
    for(let i=0;i<N;i++){const o=i*GS;x.moveTo(G[o]+1,G[o+6]+1.6);x.lineTo(G[o+1],G[o+7]+1.6);x.lineTo(G[o+2]-1,G[o+8]+1.6)}x.stroke();

@@ -114,7 +114,7 @@ const MM2={upd:false,tip:null,cur:null,
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(B.rock,0,0);const cl=lid(x,B,t);
   x.globalCompositeOperation='lighter';/* v5.93: a teljes képernyős izzás lassan és alig pulzál (laptopon villogásnak hatott); */const cm=1;x.globalAlpha=(.8+.05*cm*Math.sin(t*.6))*(1-.7*cl);x.drawImage(B.glow,0,0);x.globalAlpha=(.24+.03*cm*Math.sin(t*.45+2))*(1-.7*cl);x.drawImage(B.glow,0,0);x.globalAlpha=1;
   /* v6.13: Float32Array-részecsketár (por, parázs, gőz, szikra) – képkockánként foglalás nélkül */
-  if(W.MMHD){MMHD.draw(x,cw,ch,dp,t,dt,MM2.tip,hi);x.globalCompositeOperation='source-over';return}
+  if(W.MMHD){MMHD.draw(x,cw,ch,dp,t,dt,MM2.tip,hi);x.globalCompositeOperation='source-over';if(W.PHO)PHO.grain(x,cw,ch,dp,ts,'menu');return}
   // szikrák a fúrófejnél (tartalék út)
   const tp=MM2.tip;if(tp&&Math.random()<(hi?.9:.35))for(let i=0;i<2;i++){const a=-Math.PI*(.15+Math.random()*.75),s=(60+Math.random()*160)*dp;B.parts.push({k:2,x:tp[0]*dp,y:tp[1]*dp,vx:Math.cos(a)*s*(Math.random()<.3?-.4:1),vy:Math.sin(a)*(60+Math.random()*150)*dp,r:(.7+Math.random()*1.1)*dp,l:0,m:.35+Math.random()*.6})}
   const P=B.parts;for(let i=P.length-1;i>=0;i--){const p=P[i];

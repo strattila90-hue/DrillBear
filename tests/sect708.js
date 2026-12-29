@@ -42,10 +42,13 @@ t('HDFX.post a vásznon: nincs önmagára másolás; a makett-homály forrása a
   const t0=H.tilt0;H.tilt0=function(){r.log.push('TILT0');return t0.apply(this,arguments)};TH.sv=same?1:0;
   const V={zo:1,K:10,cx:150,cy:150,dt:.016,day:1,Ys:-1,ry:100,rx:0,ts:0,x:m};let out;try{out=H.post(cv,bx,V,[{x:60,y:60,r:20,i:1}],20)}finally{H.tilt0=t0}
   return{log:r.log,out,m}};
+ sb.PHO.set(false);/* v8.20: a fényképes szűrőnek saját save–restore párja van; itt a post állapotkezelése a kérdés, a szűrővel együtt lejjebb */
  const a=run(true),L=a.log,ti=L.indexOf('TILT0'),sc=L.indexOf('globalCompositeOperation=screen');
  eq(a.out,a.m);ok(ti>=0&&sc>ti,'a homály-forrás a halo előtt');ok(!L.some(l=>/^drawImage\(obj,0,0,300,300\)$/.test(l)),'nincs önmagára másolás');
  eq(L.filter(l=>l==='restore()').length,1);const ri=L.lastIndexOf('restore()');ok(L.slice(ri).join('|').includes('globalAlpha=1')&&L.slice(ri).join('|').includes('imageSmoothingEnabled=true'));eq(sb.THEME.sv,0);
  const b=run(false),L2=b.log;ok(L2.some(l=>/^drawImage\(obj,0,0,300,300\)$/.test(l)),'pufferrel: másolás');eq(L2.filter(l=>l==='restore()').length,0);
+ sb.PHO.set(true);{const L3=run(true).log,n=q=>L3.filter(l=>l===q).length;ok(!L3.some(l=>/^drawImage\(obj,0,0,300,300\)$/.test(l)),'a szűrővel sincs önmagára másolás');eq(n('restore()'),n('save()')+1,'a szűrő párja lezárt, plusz a világ állapota');
+  ok(L3.slice(L3.lastIndexOf('restore()')).join('|').includes('globalAlpha=1'))}
  const s=rd('js/hd2dfx.js'),k=s.indexOf(' post('),e=s.indexOf('return bl}',k);ok(k>0&&e>k);noGC(s.slice(k,e).replace(/HDFX\.bl=document\.createElement\('canvas'\)/,'').replace(/ TR:new Float64Array\(9\),/,''),'post + tilt0');
  const ix=rd('index.html');ok(/THEME\.wctx\(W0,H0,dp,cv\)/.test(ix));ok(/if\(wbx&&wbx\.canvas===cv\)\{if\(THEME\.sv\)wbx\.restore\(\);wbx\.save\(\);THEME\.sv=1\}/.test(ix))});
 t('a Dioráma képkockák hibátlanok a vásznon rajzolva (felszín, fúrás, zuhanás), és a save-verem nem nő',()=>{

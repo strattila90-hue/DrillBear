@@ -1,7 +1,7 @@
 /* DrillUp – „Dioráma” (HD-2D) föld alatti részletek, v6.03 (C szakasz). Csak Dioráma témában (js/theme.js) fut.
    • HGND.turf(...): pixeles fűszegély a felszín vonalán (fűcsomók, virágok) és alatta lelógó gyökerek – a világhoz rögzítve ismétlődik.
    • HGND.decor(...): a kőzetbe ágyazott részletek rétegenként, determinisztikus rácson (a hely a világkoordinátából jön, nem véletlen):
-     talajban gyökerek és kavicsok, üledékben kövek és ősmaradvány-csigák, a kéregben és a köpenyben világító kristályok, mélyen parázsló zárványok.
+     talajban gyökerek, a kéregben és a köpenyben világító kristályok, mélyen parázsló zárványok (v8.20: kő és ősmaradvány-csiga nincs, a festett kőzet adja).
    • HGND.hole(d2) / HGND.glow(x, ts): a világító kristályok kivágják a föld alatti sötétséget, és halványan derengenek.
    • HGND.cut(d2, ...): „makett-keresztmetszet” – a felszín alatti első métereken a sötétség fokozatosan erősödik (a rétegek látszanak).
    A sprite-ok egyszer készülnek; a képkockában nincs allokáció (a kristályok helye előre lefoglalt Float32Array-be kerül).
@@ -16,21 +16,9 @@ const h2=(i,j,k)=>fr(i*127.1+j*311.7+k*74.7);
 function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 // ---- sprite-ok (pixel-art, egyszer készülnek) ----
 function px(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x|0,y|0,w|0||1,h|0||1)}
-function blob(g,cx,cy,rx,ry,col){g.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const q=1-(dy*dy)/(ry*ry+.01);if(q<0)continue;const hw=Math.round(rx*Math.sqrt(q));g.fillRect(cx-hw,cy+dy,hw*2+1,1)}}
-// kő: szabálytalan sokszög (nem ovális), alul-jobbra árnyék, felül-balra keskeny fény; a színe a kőzetbe olvad
-function boulder(seed,P){const w=18,h=13,c=mk(w,h),g=c.getContext('2d',{willReadFrequently:true})/* v7.23 F2: visszaolvasott vászon (élesítés) */;if(!g)return c;const n=9,cx=9,cy=7,V=[];
- for(let i=0;i<n;i++){const a=i/n*6.2832,r=.72+fr(seed*7.3+i)*.36;V.push([cx+Math.cos(a)*7.4*r,cy+Math.sin(a)*5.2*r])}
- const poly=(dx,dy,sc)=>{g.beginPath();for(let i=0;i<n;i++){const x=cx+(V[i][0]-cx)*sc+dx,y=cy+(V[i][1]-cy)*sc+dy;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
- g.imageSmoothingEnabled=false;poly(0,0,1.08);g.fillStyle=P[0];g.fill();poly(0,0,1);g.fillStyle=P[1];g.fill();
- g.save();poly(0,0,1);g.clip();poly(2.2,2,1);g.fillStyle='rgba(0,0,0,.32)';g.fill();poly(-1.6,-1.6,.82);g.fillStyle=P[2];g.globalAlpha=.55;g.fill();g.globalAlpha=1;
- for(let k=0;k<5;k++){g.fillStyle=k%2?'rgba(0,0,0,.25)':'rgba(255,240,220,.18)';g.fillRect(3+fr(seed+k*1.7)*11|0,3+fr(seed+k*2.3)*7|0,1,1)}g.restore();
- // élesítés: a félig átlátszó élképpontok egészre kerekítve (pixel-art, nincs elmosott szél)
- try{const d=g.getImageData(0,0,w,h),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;g.putImageData(d,0,0)}catch(e){}return c}
 function root(seed,col,dk){const w=13,h=18,c=mk(w,h),g=c.getContext('2d');if(!g)return c;
  const br=(x,y,n,dx)=>{for(let i=0;i<n;i++){px(g,x,y,1,1,i%3?col:dk);y++;if(fr(seed+x*3.1+y)<.35)x+=dx}};
  br(6,0,17,fr(seed)>.5?1:-1);br(6,4,9,-1);br(7,7,8,1);br(5,10,6,-1);return c}
-function fossil(col,dk,lt){const c=mk(11,11),g=c.getContext('2d');if(!g)return c;blob(g,5,5,5,5,dk);blob(g,5,5,4,4,col);
- let a=0,r=3.6;for(let i=0;i<26;i++){px(g,5+Math.cos(a)*r,5+Math.sin(a)*r,1,1,dk);a+=.55;r-=.12}px(g,3,3,2,1,lt);return c}
 /* kristályüreg (geóda-metszet): szabálytalan, elnyúlt üreg a kőzetben, a faláról befelé növő, különböző méretű kristályokkal – nincs talpa, nincs
    „fel” iránya; a rajz helyenként elforgatva kerül a kőzetbe. CRY_PX: a kép mérete; P: [sötét, alap, világos, árnyék, csillanás] */
 function crystal(seed,P){const w=C.CRY_PX[0],h=C.CRY_PX[1],c=mk(w,h),g=c.getContext('2d');if(!g)return c;const f=k=>fr(seed*17.3+k*3.1),n=22,V=[],cx=w/2,cy=h/2,ph=f(1)*6.28;
@@ -44,10 +32,14 @@ function crystal(seed,P){const w=C.CRY_PX[0],h=C.CRY_PX[1],c=mk(w,h),g=c.getCont
   g.beginPath();g.moveTo(mx+nx,my+ny);g.lineTo(sx+nx,sy+ny);g.lineTo(ex,ey);g.lineTo(sx-nx,sy-ny);g.lineTo(mx-nx,my-ny);g.closePath();g.strokeStyle=P[0];g.lineWidth=1.4;g.stroke();
   const up=ny<0;face(up?1:-1,row?P[2]:P[1]);face(up?-1:1,row?P[1]:P[3]);if(row&&u>.8){g.fillStyle=P[4];g.globalAlpha=.8;g.fillRect(sx-.6,sy-.6,1.3,1.3);g.globalAlpha=1}}
  return c}
-function ember(P){const c=mk(10,8),g=c.getContext('2d');if(!g)return c;blob(g,5,4,4,3,P[0]);blob(g,5,4,3,2,P[1]);blob(g,4,3,1,1,P[2]);return c}
+/* v8.20: parázsló zárvány – lágy szélű, szabálytalan izzó folt (eddig pixeles pluszjel volt); P: [perem, izzás, mag] */
+function ember(P){const w=48,h=36,c=mk(w,h),g=c.getContext('2d');if(!g||!g.createRadialGradient)return c;
+ const spot=(x,y,r,col,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(.4,col);q.addColorStop(1,col+'00');g.globalAlpha=a;g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
+ for(let i=0;i<7;i++)spot(24+(fr(i*2.7+1)-.5)*22,18+(fr(i*4.1+2)-.5)*13,8+fr(i*1.9)*4,P[0],.7);
+ for(let i=0;i<5;i++)spot(23+(fr(i*3.3+5)-.5)*15,18+(fr(i*2.3+6)-.5)*8,4+fr(i*5.1)*3,P[1],.8);spot(21,17,4,P[2],.9);spot(27,19,2.6,P[2],.6);g.globalAlpha=1;return c}
 let SP=null;
 function sprites(){if(SP||typeof document==='undefined'||!document.createElement)return SP;try{
- const B=C.ROCK,s={bould:[boulder(1,B),boulder(2,B),boulder(3,B)],root:[root(1,C.ROOT[0],C.ROOT[1]),root(2,C.ROOT[0],C.ROOT[1])],fos:[fossil(C.FOS[0],C.FOS[1],C.FOS[2])],cry:[],emb:ember(C.EMBER)};
+ const s={root:[root(1,C.ROOT[0],C.ROOT[1]),root(2,C.ROOT[0],C.ROOT[1])],cry:[],emb:ember(C.EMBER)};
  for(let i=0;i<C.CRY.length;i++)for(let v=0;v<C.CRY_N;v++)s.cry.push(crystal(i*C.CRY_N+v,C.CRY[i]));SP=s}catch(e){SP=null}return SP}
 // ---- fűszegély (csík, napszakonként két árnyalat) ----
 const TURF=[null,null];
@@ -90,10 +82,10 @@ const HGND={
    const R=C.RULE[li];if(!R)continue;
    for(let i=i0;i<=i1;i++){const r=h2(i,j,1);if(r>R[0])continue;const t=h2(i,j,2),md=(j+fr(i*3.7+j)*.8+.1)*cell,mm=(i+fr(j*2.9+i)*.8+.1)*cell;if(md<C.MIN_D)continue;
     let sp=null,ci=-1;const kind=t<R[1]?R[2]:R[3];
-    if(kind===1)sp=S.bould[(i+j*3&0x7fffffff)%3];else if(kind===2)sp=S.root[(i&1)];else if(kind===3)sp=S.fos[0];else if(kind===4){ci=R[4];sp=S.cry[ci*C.CRY_N+(h2(i,j,4)*C.CRY_N|0)]}else if(kind===5)sp=S.emb;
-    if(!sp)continue;const cr=kind===4,cz=cr?C.CRY_Z[0]+(C.CRY_Z[1]-C.CRY_Z[0])*h2(i,j,5):1,sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,ww=(cr?C.CRY_W*cz:sp.width)*ps,hh=cr?ww*sp.height/sp.width:sp.height*ps;if(sx+ww<0||sx-ww>w||sy+ww<top&&sy+hh<top||sy-hh>h&&sy-ww>h)continue;
+    if(kind===2)sp=S.root[(i&1)];else if(kind===4){ci=R[4];sp=S.cry[ci*C.CRY_N+(h2(i,j,4)*C.CRY_N|0)]}else if(kind===5)sp=S.emb;
+    if(!sp)continue;const cr=kind===4,cz=cr?C.CRY_Z[0]+(C.CRY_Z[1]-C.CRY_Z[0])*h2(i,j,5):1,sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,em=kind===5,ww=(cr?C.CRY_W*cz:em?C.EMB_W:sp.width)*ps,hh=cr||em?ww*sp.height/sp.width:sp.height*ps;if(sx+ww<0||sx-ww>w||sy+ww<top&&sy+hh<top||sy-hh>h&&sy-ww>h)continue;
     if(x&&cr){/* elforgatva, simítva */x.save();x.imageSmoothingEnabled=true;x.translate(sx,sy);x.rotate(h2(i,j,6)*6.2832);if(h2(i,j,7)<.5)x.scale(1,-1);x.drawImage(sp,-ww/2,-hh/2,ww,hh);x.restore()}
-    else if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;x.drawImage(sp,X,Y,ww,hh)}
+    else if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;if(em)x.imageSmoothingEnabled=true;x.drawImage(sp,X,Y,ww,hh);if(em)x.imageSmoothingEnabled=false}
     if((kind===4||kind===5)&&gN<C.GLOW_MAX&&!cutOut(i,j,mm,md)){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=kind===4?1:.8;GI[gN]=kind===4?ci:-1;gN++}}}
   if(x)x.imageSmoothingEnabled=sm},
  ok(){return!!sprites()},

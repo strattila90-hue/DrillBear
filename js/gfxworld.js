@@ -15,7 +15,7 @@ const dark=(c,k)=>(Math.round((c>>16&255)*k)<<16)|(Math.round((c>>8&255)*k)<<8)|
 const md=(a,m)=>m>0?((a%m)+m)%m:0;
 const CT=['art','fun','lake','cry','ali','hell','nuk','wrk','sak'];
 const GW={
- on:false,cav:false,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
+ on:false,cav:false,mac:null,app:null,P:null,tv:-1,hd:null,t:0,cTex:null,
  pf:1,wa:1,wd:1,/* v7.14: alacsony minőségű látványprofil: mintalépték, falerősség, falsötétítés */
  s:1,az:1,tx:0,ty:0,ox:0,oy:0,ppm:1,top:0,Wd:0,Hd:0,
  band:[],base:[],bs:[],pP:[],bc:new Int32Array(16),coreF:null,vC:[],vM:[],vP:[],wP:[],cave:null,ce:[],cvT:0,
@@ -26,6 +26,7 @@ const GW={
  build(P){const G=W.GFX,L=G.lay;GW.P=P;GW.app=G.app;W.GTX.init(P);GW.tv=-1;GW.hd=null;GW.bn=0;GW.bl=0;GW.bh=0;GW.sa=0;GW.sw=D.SLOW_WARM;
   GW.band.length=GW.base.length=GW.bs.length=0;for(let i=0;i<D.LAYER_FILES.length;i++){const q=new P.Sprite(P.Texture.WHITE);q.visible=false;L.rock.addChild(q);GW.base.push(q);GW.bs.push(null);
    const t=new P.TilingSprite(P.Texture.WHITE,1,1);t.visible=false;L.rock.addChild(t);GW.band.push(t)}
+  {const q=W.GTX.macro();GW.mac=q?new P.TilingSprite(P.Texture.from(q),1,1):null;if(GW.mac){GW.mac.texture.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GW.mac.visible=false;L.rock.addChild(GW.mac)}}/* v8.20: foltos tónus */
   GW.coreF=W.GFL.make(P,'core',W.GTX.get('noise').tex);
   GW.vC.length=GW.vM.length=GW.vP.length=0;const per=Math.ceil(D.VEIN_MAX/3);
   for(let k=0;k<3;k++){const c=new P.Container(),m=new P.Graphics();m.beginFill(0xffffff).drawRect(0,0,1,1).endFill();c.mask=m;L.rock.addChild(m);L.rock.addChild(c);GW.vC.push(c);GW.vM.push(m);
@@ -80,10 +81,12 @@ const GW={
    if(B.texture!==e.tex){B.texture=e.tex}
    if((hdc||tv!==GW.tv)&&!e.real&&e.tex.baseTexture)e.tex.baseTexture.scaleMode=hd?SM.NEAREST:SM.LINEAR;
    B.visible=true;B.x=0;B.y=a;B.width=Wd;B.height=b-a;nb++;
-   let k,tw;if(e.real){k=ppm/D.PPM;tw=e.tex.width*k}else{k=s*az/((e.tex.width||1)/(e.tw||320));tw=e.tw*s*az}k*=GW.pf;tw*=GW.pf;
+   let k,tw;if(e.real){k=ppm/D.PPM*(D.LAYER_K[li]||1);tw=e.tex.width*k}else{k=s*az/((e.tex.width||1)/(e.tw||320));tw=e.tw*s*az}k*=GW.pf;tw*=GW.pf;
    B.tileScale.set(k,k);B.tilePosition.set(Math.round(md(ox,tw)),Math.round(md(oy-a,tw)));
    if(li===D.CORE_LI){if(!B.filters)B.filters=[GW.coreF];W.GFL.set(GW.coreF,ox,oy,ppm,GW.t,0,1,W.GTX.get('noise').tex)}}
   GW.n.band=nb;
+  // v8.20: a világhoz rögzített foltos tónus a rétegsávok fölött (az erek, zsebek és járatok alatt)
+  {const M=GW.mac;if(M){const hm=Hd-top;M.visible=nb>0&&hm>0;if(M.visible){const mw=D.MACRO.W*ppm,mh=D.MACRO.H*ppm;M.x=0;M.y=top;M.width=Wd;M.height=hm;M.tileScale.set(mw/D.MACRO.PX,mh/D.MACRO.PX);M.tilePosition.set(Math.round(md(ox,mw)),Math.round(md(oy-top,mh)))}}}
   // 2) ércerek (core/terrain/veins.js) – sávonként külön, a sáv mélységtartományára vágva
   GW.veins(LY,Wd,Hd,top);
   GW.pockets(Wd,Hd,top,hd);

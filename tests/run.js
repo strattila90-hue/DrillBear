@@ -890,6 +890,8 @@ require('./v813')({group,t,eq,near,ok,boot});
 require('./fold')({group,t,eq,near,ok,boot});
 // v8.19 – a gép fejlesztéséhez alapanyag is kell (docs/TERV_fejlesztes.md)
 require('./v819')({group,t,eq,near,ok,boot});
+// v8.20 – fényképes szűrő, festett kőzet (docs/TERV_valosaghu.md)
+require('./v820')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

@@ -33,7 +33,7 @@ W.THEMEDATA=Object.freeze({
  TILT_A:.5,                    // a homály legnagyobb átlátszatlansága a kép szélén
  // vignetta és színtónus
  VIG_IN:.42,                   // a vignetta belső sugara (a kép átlójának arányában)
- VIG_A:.42,                    // a sarkok sötétítése
+ VIG_A:.5,                    // a sarkok sötétítése
  GRADE_A:.16,                  // a színtónus erőssége (soft-light)
  // ragyogás (bloom, halo) a fényforrások körül, teljes felbontásban
  BLOOM_R:1.7,                  // a fény sugarának szorzója
@@ -127,7 +127,9 @@ W.THEMEDATA=Object.freeze({
  // v6.10 Dioráma: kőtömbös rétegek (js/hd2drock.js). L rétegenként (index.html LY): null = nincs tömb, különben
  // [pad-osztás (m), tömbszélesség min, max (m), kontraszt 0..1, ízület-dőlés (pad-osztás arányában), perem-hullám (m), pad-szórás (arány)]
  HROCK:Object.freeze({L:Object.freeze([null,Object.freeze([2.4,1.8,9,.85,1,.25,.5]),Object.freeze([1.9,1.6,7.5,1,1,.2,.45]),Object.freeze([3.2,1.8,6,1,1.2,.34,.6]),
-   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.28,KINK:.7,CH:3,TINT:.3,SH:.75,SHW:5,JW:2.2,HI:.6,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60,
+   Object.freeze([4.2,1.1,2.4,.95,.25,.1,.3])]),MERGE:.55,KINK:.7,CH:3,
+   /* v8.20: a festett kőzet látszik, a tömbökből halvány tónuseltérés és hajszálrepedés maradt (TINT a tömbök tónusa, SH / SHW a pad alatti árnyék ereje és
+      szélessége, JA / JW az ízület repedésének ereje és szélessége, HI a világos perem) */TINT:.05,SH:.2,SHW:2.4,JA:.34,JW:.8,HI:.09,LITE:'#fff1dc',DARK:'#000000',MAXR:60,MAXB:60,
    /* v7.10: kötegelt rajz (js/hd2drock.js) – a tömbök tónusa NQ alfa-fokozatra kerekítve, egy rétegben legfeljebb CAP tömb */NQ:4,CAP:2048}),
  // v6.09 Dioráma: akna-szerelvények (js/hd2dshaft.js); a távolságok képpontban az akna közepétől (a járat fél szélessége 22 px), a lépések méterben
  HSHAFT:Object.freeze({IN:19,SET_M:6,BRACE:.4,RUNG_M:.5,FLANGE_M:4,LAD:Object.freeze([-15,-9]),CAB:Object.freeze([2,5]),PIPE:9,COL:16,COL_H:9,HZ:4,
@@ -136,15 +138,15 @@ W.THEMEDATA=Object.freeze({
  HGND:Object.freeze({
   PIX:1.5,                      // egy sprite-képpont ennyi CSS-képpont (mint a világpuffer)
   CELL:5,MIN_D:1.2,MAX_CELLS:900,// a részletek rácsa (m), legkisebb mélység (m), legfeljebb ennyi cella képkockánként (távoli nézet)
-  // rétegenként (data/catalog.js LY sorrendjében): [sűrűség, arány, 1. fajta, 2. fajta, kristály-szín]; fajta: 1 kő, 2 gyökér, 3 ősmaradvány, 4 kristály, 5 parázs
-  RULE:Object.freeze([Object.freeze([.6,.6,2,1,-1]),Object.freeze([.34,.22,3,1,-1]),Object.freeze([.26,.3,3,1,-1]),Object.freeze([.24,.4,4,1,0]),Object.freeze([.18,.45,4,1,1]),
-   Object.freeze([.2,.5,4,1,2]),Object.freeze([.24,.62,4,1,3]),Object.freeze([.2,.55,5,4,4]),Object.freeze([.22,.7,5,1,4]),null,null]),
-  ROCK:Object.freeze(['#221810','#5e4a3a','#8a7460','#b8a08a']),// kő: körvonal, alap, fény, csillanás (barnás, a talajhoz illik)
-  ROOT:Object.freeze(['#5a3a20','#3a2414']),FOS:Object.freeze(['#d8c8a0','#5a4a34','#fff2d0']),
+  // rétegenként (data/catalog.js LY sorrendjében): [sűrűség, arány, 1. fajta, 2. fajta, kristály-szín]; fajta: 0 semmi, 2 gyökér, 4 kristály, 5 parázs
+  // v8.20: a pixelkő (1) és a pixelcsiga (3) megszűnt; a helyük üres, így a gyökerek, kristályok és zárványok pontosan a régi helyükön vannak
+  RULE:Object.freeze([Object.freeze([.6,.6,2,0,-1]),null,null,Object.freeze([.24,.4,4,0,0]),Object.freeze([.18,.45,4,0,1]),
+   Object.freeze([.2,.5,4,0,2]),Object.freeze([.24,.62,4,0,3]),Object.freeze([.2,.55,5,4,4]),Object.freeze([.22,.7,5,0,4]),null,null]),
+  ROOT:Object.freeze(['#5a3a20','#3a2414']),
   // kristályok: körvonal, test, fény (ez a derengés színe is), árnyék, csillanás – ametiszt, kék, olivin, türkiz (bioszféra), izzó narancs
   CRY:Object.freeze([Object.freeze(['#2a1440','#8a52d0','#c8a0ff','#5a2a90','#fff']),Object.freeze(['#102838','#3a8ac8','#9ad8ff','#1e5a88','#fff']),
    Object.freeze(['#18300e','#6aa83a','#c0f080','#3a6a1e','#fff']),Object.freeze(['#0a2c2c','#2ab8a8','#8af8e8','#147a70','#fff']),Object.freeze(['#401808','#e0601a','#ffc060','#902a08','#fff4c0'])]),
-  EMBER:Object.freeze(['#5a1a08','#e8501a','#ffd070']),
+  EMBER:Object.freeze(['#5a1a08','#e8501a','#ffd070']),EMB_W:13,// parázsló zárvány színei és szélessége (sprite-képpont)
   CRY_PX:Object.freeze([96,66]),CRY_N:5,CRY_W:20,CRY_CUT_M:2.4,CRY_Z:Object.freeze([.65,1.35]), // kristályüregek: képméret, változat színenként, szélesség (sprite-képpont) és szórása; CRY_CUT_M: ilyen közel haladó járat átfúrta (a fénye kialszik)
   GLOW_MAX:48,CRY_R:9,EMB_R:7,  // kristály-fények: legfeljebb ennyi, sugár (sprite-képpontban)
   HOLE_A:.85,GLOW_A:.5,GLOW_R:1.4,PULSE:.25,PULSE_MS:900,// a sötétség kivágása, a derengés erőssége / mérete, lüktetés
@@ -422,5 +424,21 @@ W.THEMEDATA=Object.freeze({
   '#c2601a',   // külső mag: olvadt narancs
   '#e8b860'    // belső mag: fehéren izzó arany
  ])
+});
+/* v8.20: fényképes szűrő – a filmszemcse, a gép lágyítása és a képszélek számai. Szabályok: core/gfx/photo.js, rajz: render/photo.js, színezés: ui/theme/base.css.
+   A világ képére kerül (Fúrás, Depó, főmenü), a gombokra és a kijelzők szövegére nem. */
+W.PHOTODATA=Object.freeze({
+ KEY:'du_pho',      // localStorage: '0' = kikapcsolva (képkészítéshez, összehasonlításhoz)
+ TILE:256,          // a szemcse-csempe oldala (képpont, kettő hatványa), varrat nélkül ismétlődik
+ SEED:7,
+ AMP:36,            // a sötét szemcse erőssége (átlátszatlanság 0..255; a legerősebb szemcse ekkora, az átlagos kb. az ötöde)
+ LIT:.5,            // a világos szemcse ennyiszer gyengébb (a sötét képrészen különben hóesésnek hatna)
+ CLUMP:.35,         // a szomszédos szemcsék összemosása (0: egyképpontos zaj, 1: foltos)
+ SIZE:.62,          // egy szemcse mérete (CSS-képpont)
+ HZ:12,             // ennyiszer vált a szemcse másodpercenként; „kevesebb mozgás” mellett áll
+ GRAIN:Object.freeze({world:1,depot:.7,menu:.6}), // erősség képernyőnként
+ SOFT_PX:.6,        // a gép lágyításának eltolása (a sütött gépkép képpontja)
+ SOFT_A:.42,        // az eltolt második rajz átlátszatlansága (0,5 fölött kettős kép látszana)
+ EDGE_IN:.55,EDGE_A:.34 // sötétebb képszélek a Depóban: a félátló ekkora részétől, legfeljebb ekkora erővel
 });
 })(typeof window!=='undefined'?window:globalThis);

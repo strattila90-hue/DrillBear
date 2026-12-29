@@ -104,9 +104,10 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   // --- rajz ---
   const p=D.PAD_PX,eb=E[ib],eh=E[ih];x.save();const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=1;x.globalCompositeOperation='source-over';
   x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const al=W.SUSPB?SUSPB.alpha():0;if(al){const px=SUSPB.piv(),py=SUSPB.pivY();x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-LF);
-  x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);
+  /* v8.20: fényképes lágyítás – a kész kép halványan, fél képponttal arrébb még egyszer (render/photo.js) */const so=W.PHO?PHO.soft():0,sp=so>0?W.PHOTODATA.SOFT_PX:0;
+  x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);if(so>0){x.globalAlpha=so;x.drawImage(eb.cv,eb.x0-(p-sp)/s,eb.y0-(p-sp)/s,eb.w/s,eb.h/s);x.globalAlpha=1}
   if(nb){if(bad.visible)MBK.add(x,1,bad.tint,bad.alpha,GD.BODY_X0,GD.BODY_Y0,s);if(bgl.visible)MBK.add(x,1,bgl.tint,bgl.alpha,GD.BODY_X0,GD.BODY_Y0,s)}
-  x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);
+  x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);if(so>0){x.globalAlpha=so;x.drawImage(eh.cv,eh.x0-(p-sp)/sh+GM.head.position.x,eh.y0-(p-sp)/sh,eh.w/sh,eh.h/sh);x.globalAlpha=1}
   if(nh)MBK.add(x,2,ha.tint,ha.alpha,GD.HEAD_X0+GM.head.position.x,GD.HEAD_Y0,sh);
   x.imageSmoothingEnabled=sm;x.restore();
   // 3. futómű: akna, oszlopok, lánctalp (render/undercarriage.js)
