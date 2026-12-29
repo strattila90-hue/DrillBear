@@ -888,6 +888,7 @@ require('./v814')({group,t,eq,near,ok,boot});
 require('./v813')({group,t,eq,near,ok,boot});
 // hajtogatott tér – a gép külső tömege (docs/TERV_hajtogatott_ter.md)
 require('./fold')({group,t,eq,near,ok,boot});
+require('./wreckimg')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});
