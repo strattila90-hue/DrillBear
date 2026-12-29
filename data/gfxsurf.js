@@ -66,6 +66,7 @@ W.GSDATA=F({
   rock1:F([865,699,145,110,2.4,1.821]),hook:F([2,869,44,108,.733,1.8]),worker:F([50,869,42,108,.7,1.8]),wheel:F([96,869,96,96,1.6,1.6]),
   rock2:F([196,869,120,93,2.0,1.55]),flood:F([320,869,72,86,1.2,1.433]),vent:F([396,869,72,79,1.2,1.317]),flatcar:F([472,869,205,73,3.4,1.211]),
   crate:F([681,869,72,73,1.2,1.217]),barrel:F([757,869,46,72,.767,1.2]),caster:F([807,869,48,59,.8,.983]),pebbles:F([859,869,96,52,1.6,.867])}),
+ CREST:F({N:10,C:0xc9973f,EDGE:0x2a1c10,HI:0xf2cf86}), // v8.20: a műhely homlokzatának réz jelvénye: fogak száma, réz, perem, csillogás
  FONT:'Georgia, serif'
 });
 })(typeof window!=='undefined'?window:globalThis);

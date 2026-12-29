@@ -1,5 +1,5 @@
 """A játékbeli gép szintenkénti anyaga (v8.03): test, zárt páncélburkolat és a forgó fúrófej minden képkockája.
-Futtatás a gyökérből: python3 tools/machskin.py [szint …]  ->  assets/skin/{b,s,h,c,f}<1..10>.webp   (b test, s burkolat, h fej-képkockák, c a fej átlaga, f kiterített palást)
+Futtatás a gyökérből: python3 tools/machskin.py [szint …]  ->  assets/skin/{b,z,h,c,f}<1..10>.webp   (b test, z páncélhüvely, h fej-képkockák, c a fej átlaga, f kiterített palást)
 Az anyagok sora a data/lvcol.js MAT-é. A 2–9. szint egymásra épülő szövete a tools/ladder.py-ban, a rozsda és az idegen acél itt van.
 A fej alakja és fénye a tools/head3d.py-ból jön: a minta a penge saját (x, s) rendszerében áll, ezért a forgással együtt fordul, és pengénként varrat nélkül ismétlődik."""
 import os,sys,numpy as np
@@ -38,15 +38,27 @@ def mat(l,rgb,t,P,s,ink,vein=None,dm=None):
 def norm(V,sel,g):q=np.quantile(V[sel],[.05,.97]);return np.clip((V-q[0])/(q[1]-q[0]),0,1)**g
 lum=lambda a:a@[.35,.5,.15]
 def save(a,n,q):Image.fromarray((np.clip(a,0,1)*255).round().astype('uint8')).save(f'{OUT}/{n}.webp',quality=q,method=6,alpha_quality=92)
-def flat(l):   # test és burkolat
+def flat(l):   # test
     A=np.asarray(Image.open(ROOT+'/assets/gfx/mach_body.png').convert('RGBA'),float)/255;rgb,al=A[...,:3],A[...,3];V=lum(rgb);h,W=V.shape;o1=np.full((h,W,1),.93)
     # a veszélyjelző csík és a sárgaréz megtartja a színét
     mx,mn=rgb.max(2),rgb.min(2);o1=o1*(1-.9*w.blur(((mx-mn)>.35*np.maximum(mx,.2)).astype(float),1)[...,None])
     save(np.dstack([mat(l,rgb,norm(V,al>.5,.9),pats(h,W,1,8),o1,np.clip((V-.02)/.12,0,1),None,1-np.clip((w.blur(np.abs(V-w.blur(V,2)),4)-.018)/.02,0,1)),al]),f'b{l+1}',84)   # a minták csak a sima lapokra kerülnek
-    # burkolat (js/bitgfx.js BG.shell): −12,55…−5,35 × −2…1,28 m, a záródás vonala −0,15 m; hengeres árnyalás lemezenként
-    k=96;W,h=round(7.2*k),round(3.28*k);y=(np.arange(h)+.5)/k-2;c=np.where(y<-.15,.97-.80*((y+2)/1.85)**.85,.74-.66*np.clip((y+.15)/1.43,0,1)**.9);c=c+.12*np.exp(-((y+1.72)/.09)**2)
-    t=np.clip(np.repeat(c[:,None],W,1),0,1);im=Image.new('L',(W*2,h*2));D=ImageDraw.Draw(im);D.rounded_rectangle([0,0,W*2-1,h*2-1],int(.34*k*2),fill=255);al=np.asarray(im.resize((W,h),1),float)/255
-    g=np.repeat(t[...,None],3,2);save(np.dstack([mat(l,g,t,pats(h,W,k/64,31 if l<2 else 12),np.full((h,W,1),1.),np.ones((h,W))),al]),f's{l+1}',82)
+# --- páncélhüvely (v8.20, render/jacket.js): három egymásra csúszó, körbezáró hüvely, lamellás gallér a csuklónál, lecsapott tat. A méretek a data/machskin.js JKT-jéval egyeznek
+ZX0,ZX1,ZR,ZGAP,ZLW,ZLH=-14.45,-1.62,2.16,.1,.8,1.94   # hossz, a kép fél magassága; a jobb szélen külön egy lamella (szélesség, fél magasság)
+def jacket(l):
+    k=96;W,H,g0,LW=round((ZX1-ZX0)*k),round(2*ZR*k),round(ZGAP*k),round(ZLW*k);WT=W+g0+LW;x=np.arange(WT)/k+ZX0;y=(np.arange(H)+.5)/k-ZR;lam=np.arange(WT)>=W+g0;xl=(np.arange(WT)-W-g0)/k
+    r=np.where(x<-5.75,1.86,np.where(x<-4.35,1.94,2.04));r=np.where((x>-10.2)&(x<=-5.75),1.92,r);r=np.minimum(r,1.18+(x-ZX0)*.95);r=np.where(x>-1.95,2.1,r);r=np.where(lam,ZLH,np.where(np.arange(WT)<W,r,1e-3))
+    n=y[:,None]/r[None];al=np.clip((1-np.abs(n))*r[None]*k,0,1);nn=np.clip(n,-1,1);nz=np.sqrt(1-nn**2)
+    t=np.clip(.10+.62*np.clip(-nn*.62+nz*.78,0,1)**1.3+.42*np.exp(-((nn+.52)/.13)**2)+.10*np.exp(-((nn-.86)/.08)**2),0,1);b=~lam
+    def seam(t,X,c,wd,d,hi,hw,ho,on):return np.clip(np.where(on[None],t*(1-d*np.exp(-((X-c)/wd)**2)[None])*(1+hi*np.exp(-((X-c-ho)/hw)**2)[None]),t),0,1)
+    for c in(-10.2,-5.75,-4.35,-1.95):t=seam(t,x,c-.05,.07,.85,.45,.05,.14,b)
+    for c in np.arange(-5.5,-4.36,.28):t=seam(t,x,c,.045,.75,.3,.045,.08,b)
+    t=seam(t,xl,ZLW-.02,.05,.7,.5,.05,-.09,lam)   # a lamella elülső éle: fényes perem, alatta árnyék
+    im=Image.new('RGBA',(WT,H));d=ImageDraw.Draw(im);q=lambda v:(v-ZX0)*k
+    def slit(a,b_,yy,h,col):p=[q(a),(yy+ZR)*k,q(b_),(yy+h+ZR)*k];d.rounded_rectangle([p[0]-7,p[1]-7,p[2]+7,p[3]+7],9,fill='#0c0d0fff',outline='#6d7277ff',width=3);d.rounded_rectangle(p,5,fill=col)
+    for a in(-9.1,-8.05,-7.0):slit(a,a+.72,-.86,.15,'#ffcf7aff')
+    slit(-9.98,-9.56,-1.6,.07,'#050506ff')   # a fedélzeti szelep nyílása: zárt páncélnál itt fúj ki a gáz és a kabin levegője
+    o=np.asarray(im,float)/255;c=mat(l,np.repeat(t[...,None],3,2),t,pats(H,WT,k/64,31 if l<2 else 12),np.full((H,WT,1),1.),np.ones((H,WT)));a=o[...,3:];save(np.dstack([c*(1-a)+o[...,:3]*a,al]),f'z{l+1}',30)
 # --- fej: a head3d.py alakja, fénye; a mintákat a felszín (x, s) pontján olvassa
 G={}
 def head():
@@ -86,7 +98,7 @@ def flute(l):  # kiterített palást (js/jturn.js): vízszintesen 3 penge, függ
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True);LV=[int(a)-1 for a in sys.argv[1:]] or LV
     with Pool(4) as p:
-        p.map(flat,LV);F=p.map(fr,range(20),1);p.map(flute,LV)
+        p.map(flat,LV);p.map(jacket,LV);F=p.map(fr,range(20),1);p.map(flute,LV)
     for l in LV:
         h,W=F[0][l].shape[:2];S=np.zeros((4*h,5*W,4),np.float32)
         for i,f in enumerate(F):r,c=divmod(i,5);S[r*h:r*h+h,c*W:c*W+W]=f[l]

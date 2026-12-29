@@ -39,7 +39,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
   x.save();x.lineCap='round';x.lineJoin='round';
   for(let si=0;si<2;si++){const sg=si?1:-1,q=lw(0,sg),ql=Math.hypot(q[0]-o0x,q[1]-o0y)||1;OUT[0]=(q[0]-o0x)/ql;OUT[1]=(q[1]-o0y)/ql;
    // ---- 1. fokozat: rácsszárnyak – a testre simulva pihennek, fékezéskor merőlegesre csapódnak ki ----
-   if(f>.03)for(let fi=0;fi<ARM.FIN.length;fi++){const a0=ARM.FIN[fi],bb=1.62,r=lw(a0,sg*bb),b2=lw(a0-.9,sg*bb),tip=lw(a0-.5*(1-f),sg*(bb+.5*f)),sd=lw(a0-.9-.5*(1-f),sg*(bb+.5*f));
+   if(f>.03&&!(W.JKT&&JKT.sealed()))for(let fi=0;fi<ARM.FIN.length;fi++){const a0=ARM.FIN[fi],bb=1.62,r=lw(a0,sg*bb),b2=lw(a0-.9,sg*bb),tip=lw(a0-.5*(1-f),sg*(bb+.5*f)),sd=lw(a0-.9-.5*(1-f),sg*(bb+.5*f));
     x.fillStyle='rgba(28,30,34,.9)';x.beginPath();x.moveTo(r[0],r[1]);x.lineTo(tip[0],tip[1]);x.lineTo(sd[0],sd[1]);x.lineTo(b2[0],b2[1]);x.closePath();x.fill();
     x.strokeStyle='#a9afb6';x.lineWidth=pxm(.06,K);x.stroke();
     x.save();x.clip();x.strokeStyle='rgba(196,204,212,.8)';x.lineWidth=pxm(.03,K);

@@ -93,11 +93,11 @@ t('talaj/bázis-menet: egy render + egy beillesztés; gOn; a hálók a domborzat
  const z=r.V({rx:3000});B.ground(r.x,z,false);eq(B.rail.me.visible,false,'a vágány 700 m-en túl nem látszik');
  eq(B.ground(r.x,r.V({Ys:-1000}),false),false,'a felszín a képen kívül: nincs menet');eq(S.gOn,false)});
 
-t('sütés: az épületek egyszer sülnek; újra csak lámpa-, szint- és nyelvváltáskor; a felirat kétnyelvű',()=>{
- const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;r.sb.GYARD=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75; a v7.16 F4/F5 depólánc (GYARD) külön: Z108 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(r.cnt.text.includes('DRILLBEAR™ MŰHELY')&&!r.cnt.text.includes('ÜZEMANYAG')/* v7.34: a név a táblán (render/bldsign.js) */,'magyar felirat');
+t('sütés: az épületek egyszer sülnek; újra csak lámpa-, szint- és nyelvváltáskor; a falon nincs név',()=>{
+ const r=rig(),S=r.S,B=r.B;r.sb.GSITE=undefined;r.sb.GYARD=undefined;/* a 7b-3 oldalnézeti sütések (GSITE) külön: Z75; a v7.16 F4/F5 depólánc (GYARD) külön: Z108 */r.loadAll();B.ground(r.x,r.V(),false);const b0=S.st.bake;eq(b0,4,'4 épület');ok(!r.cnt.text.includes('DRILLBEAR™ MŰHELY')&&!r.cnt.text.includes('ÜZEMANYAG'),'v8.20: a falon nincs név, azt a gép elé rajzolt tábla írja ki (render/bldsign.js)');
  const rt=r.cnt.rt;for(let i=0;i<5;i++)B.ground(r.x,r.V({rx:i*.3}),false);eq(S.st.bake,b0,'mozgás: nincs újrasütés');
  r.sb.SRF.on=()=>true;B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+1,'éjjel kigyúl a műhely ablaka: csak a műhely');
- r.sb.I18N.lang='en';B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+3,'nyelvváltás: műhely + tartály');ok(r.cnt.text.includes('DRILLBEAR™ WORKSHOP'),'angol felirat');
+ r.sb.I18N.lang='en';B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+3,'nyelvváltás: műhely + tartály');ok(!r.cnt.text.includes('DRILLBEAR™ WORKSHOP'),'angolul sincs név a falon');
  const lv=r.sb.SRF.lv;r.sb.SRF.lv=k=>k==='tr'?2:lv(k);B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+4,'2. trafó: csak a trafó');r.sb.SRF.lv=k=>k==='tr'?5:lv(k);B.ground(r.x,r.V({day:0}),false);eq(S.st.bake,b0+4,'magasabb szint: ugyanaz a kép');
  eq(r.cnt.rt,rt,'a RenderTexture újrahasznosítva');
  const b1=S.st.bake,p1=B.ppm;B.ground(r.x,r.V({day:0,K:10.5}),false);eq(S.st.bake,b1,'apró zoom: ugyanaz a lépcső');B.ground(r.x,r.V({day:0,K:40}),false);ok(B.ppm>p1,'nagy zoom: élesebb lépcső');eq(S.st.bake,b1+4,'lépcsőváltás: mind újrasül');ok(r.cnt.rs>=4,'átméretezés, nem új textúra');eq(r.cnt.rt,rt);

@@ -1,6 +1,6 @@
 /* DrillUp – v8.03: a gép szintenkénti anyaga. Adat: data/machskin.js, számítás: core/gfx/machskin.js, képek: tools/machskin.py.
    • MSK.img(k, szint): a kép, ha már betöltődött; különben elindítja a letöltést és null (addig a régi, színezett gép látszik).
-   • js/gfxmach.js lvTex: a test és a fej képe; js/bitgfx.js BG.shell: a zárt burkolat; js/hd2dmach.js grade: a rátétek fémszíne.
+   • js/gfxmach.js lvTex: a test és a fej képe; render/jacket.js: a páncélhüvely; js/hd2dmach.js grade: a rátétek fémszíne.
    • MSK.halo(x): az izzó udvar a gép mögé (index.html OUTL); a képe szintenként egyszer készül.
    Kikapcsolás a képkészítő eszközöknek: localStorage du_msk = 0. Képkockánként nincs foglalás. */
 (function(W){
@@ -18,9 +18,6 @@ const MSK=W.MSK={off:false,n:0/* a betöltött képek sorszáma: változásakor 
   return e.left===0&&!e.bad},
  load(part,l,id){const L=PARTS[part],e={left:L.length,bad:false,m:{},t:0};T.set(id,e);for(const k of L){const im=new W.Image();im.onload=()=>{e.left--;if(e.left===0&&!e.bad)MSK.n++};im.onerror=()=>{e.bad=true;/* később újra */if(typeof setTimeout==='function')setTimeout(()=>{if(T.get(id)===e){T.delete(id);const i=LRU.indexOf(id);if(i>=0)LRU.splice(i,1)}},15e3)};im.src=D.DIR+k+(l+1)+'.webp';e.m[k]=im}return e},
  img(k,l){const p=D.HULL.indexOf(k)>=0?0:1;return MSK.ready(p,l)?T.get(p*10+C.lv(l)).m[k]:null},
- // a burkolat egyik lemeze (top: felső) a gép méteres rendszerében; false: nincs kép
- shell(x,l,top,ts){const im=MSK.img('s',l);if(!im)return false;const B=D.SHELL,f=(D.SHELL_YM-B[1])/B[3],w=im.width,h=im.height,s0=top?0:h*f,sh=top?h*f:h*(1-f),y=top?B[1]:D.SHELL_YM,hh=top?B[3]*f:B[3]*(1-f);
-  x.drawImage(im,0,s0,w,sh,B[0],y,B[2],hh);const a=C.glow(D,l,ts/1000,MSK.still());if(a>.01){const g=x.globalAlpha,o=x.globalCompositeOperation;x.globalCompositeOperation='lighter';x.globalAlpha=g*a;x.drawImage(im,0,s0,w,sh,B[0],y,B[2],hh);x.globalAlpha=g;x.globalCompositeOperation=o}return true},
  grade(){try{const l=S.u.h|0;return MSK.on(l)&&MSK.ready(0,l)?D.GRADE[C.lv(l)]:null}catch(e){return null}},
  engine(){try{const l=S.u.h|0;return MSK.on(l)&&MSK.ready(0,l)?D.ENGINE[C.lv(l)]:null}catch(e){return null}},
  // az udvar képe: a test és a fej sziluettje elmosva, a gép nélkül; szintváltáskor egyszer

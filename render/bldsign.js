@@ -1,12 +1,13 @@
 /* Drill Up – az épületek névtáblái (adatok: SIGNDATA, data/scicenter.js). A tábla oszlopon áll, a gép kéménye fölött, ezért a gép nem takarja el.
+   v8.20: a táblák a jelenet legfelső rétegére kerülnek (a daru, a felállító és a LIFT elé, 'world.sign' esemény), a kép szélén beljebb csúsznak, és nem fedik egymást (core/gfx/signlay.js).
    Tartalma: név, három szintlámpa; zöld sáv nyíllal és az árral CSAK akkor, ha most van teendő (a bázison vagy, és van rá pénz).
    A tábla képe egyszer készül (név, szint, teendő, nyelv szerint), képkockánként épületenként egy drawImage. */
 (function(W){
 'use strict';
 const D=W.SIGNDATA;if(!D)return;
 const FONT='"Zilla Slab","IBM Plex Sans",Georgia,serif',TR=s=>{try{return W.I18N&&I18N.lang!=='hu'&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
-const mk=()=>({c:null,k:-1,h:0,lg:'',pc:0}),O={ws:mk(),fu:mk(),tr:mk(),lab:mk(),lift:mk()};
-const SIGN={O,n:0,
+const mk=()=>({c:null,k:-1,h:0,lg:'',pc:0}),O={ws:mk(),fu:mk(),tr:mk(),lab:mk(),lift:mk()},SL=W.SLAY,R=[];
+const SIGN={O,n:0,R,
  // az oszlopok alja: a még fel nem épült központnál a talaj
  leg(id,l){return id==='lab'&&l<1?0:D.P[id][4]},
  // a név sorai: egy sor, ha elég nagy betűvel kifér; különben a szóköznél vagy kötőjelnél kettőbe törve. f: betűméret (m)
@@ -25,11 +26,16 @@ const SIGN={O,n:0,
   o.h=H;SIGN.n++;return true},
  // az oszlopok: a gép mögött (world.back); maga a tábla a gép és a gőz előtt (world.front)
  posts(x,V,id,l){const p=D.P[id],K=V.K||D.PXM,cx=V.SX(p[0]),z=SIGN.leg(id,l),n=p[5]>0?2:1;if(cx<-p[2]*K||cx>V.w+p[2]*K)return;for(let i=0;i<n;i++){const a=cx+(n>1?(i?1:-1)*p[5]*K:0),pw=(n>1?.3:.5)*K,ph=(p[1]-z)*K+2;x.fillStyle=D.POST;x.fillRect(a-pw/2,V.Ys-p[1]*K-1,pw,ph);x.fillStyle=D.POST_HI;x.fillRect(a-pw/2+pw*.18,V.Ys-p[1]*K-1,pw*.22,ph);if(z<=0){x.fillStyle=D.POST;x.fillRect(a-pw*1.1,V.Ys-.35*K,pw*2.2,.35*K)}}},
+ /* az összes tábla helye ebben a képkockában; ids: a táblák, go(id): van-e rajta zöld ársáv. A kikapcsolt elrendezésnél (nincs SLAY) a tábla a saját épülete fölött áll */
+ lay(V,ids,n,go){if(!SL)return;const L=D.LAY,K=V.K||D.PXM,z=1/Math.max(1e-6,V.z||1);let k=0;
+  for(let i=0;i<n;i++){const id=ids[i],p=D.P[id],o=O[id];if(!p)continue;const q=o.q||(o.q={a:null,t:0,x:0,y:0,w:0,h:0,cx:0}),h=(p[3]+D.LAMP_H+(go(id)?D.GO_H:0))*K,top=V.Ys-p[1]*K-h;
+   SL.place(q,V.SX(p[0]),top,p[2]*K,h,V.w,L,z);if(q.y>top)q.y=Math.max(top,Math.min(q.y,V.Ys-L.BOT_M*K-h));R[k++]=q}
+  SL.clash(R,k,V.SX((V.mx||0)-L.GX),L,z);for(let i=0;i<k;i++)SL.ease(R[i],V.dt,L)},
  // egy tábla a világban; go: van-e teendő; c: az ára (Ft)
- draw(x,V,id,name,l,go,c){const o=O[id],p=D.P[id],K=V.K||D.PXM,cx=V.SX(p[0]),w=p[2]*K,X=cx-w/2;if(X>V.w+20||X+w<-20)return null;
+ draw(x,V,id,name,l,go,c){const o=O[id],p=D.P[id],K=V.K||D.PXM,cx=V.SX(p[0]),w=p[2]*K,q=o.q,X=q?q.x:cx-w/2;if(q?!(q.a>.01):X>V.w+20||X+w<-20)return null;
   const k=l*2+(go?1:0),pc=go?+c||0:0,lg=W.I18N?I18N.lang:'hu',ft_=W.document&&W.document.fonts&&W.document.fonts.status==='loaded'?1:0;if(o.k!==k||o.lg!==lg||o.ft!==ft_||o.pc!==pc){if(!SIGN.paint(o,p,TR(name),l,go,pc&&typeof ft==='function'?ft(pc):''))return null;o.k=k;o.lg=lg;o.ft=ft_;o.pc=pc}
-  const h=(o.h||p[3])*K,Y=V.Ys-p[1]*K-h;
-  x.drawImage(o.c,X,Y,w,h);if(go&&!(W.NAT&&NAT.reduced&&NAT.reduced())){x.globalAlpha=.35+.35*Math.sin((V.ts||0)/1000*6.2832/D.GLOW_S);x.strokeStyle=D.RIM_OK;x.lineWidth=3;x.strokeRect(X+1,Y+1,w-2,h-2);x.globalAlpha=1}
+  const h=(o.h||p[3])*K,Y=q?q.y:V.Ys-p[1]*K-h,al=q?q.a:1,ga=x.globalAlpha;if(al<1)x.globalAlpha=al;
+  x.drawImage(o.c,X,Y,w,h);if(al<1)x.globalAlpha=ga;if(go&&al>=1&&!(W.NAT&&NAT.reduced&&NAT.reduced())){x.globalAlpha=.35+.35*Math.sin((V.ts||0)/1000*6.2832/D.GLOW_S);x.strokeStyle=D.RIM_OK;x.lineWidth=3;x.strokeRect(X+1,Y+1,w-2,h-2);x.globalAlpha=1}
   SIGN.x=X;SIGN.y=Y;SIGN.w=w;SIGN.h=h;return SIGN}
 };
 W.SIGN=SIGN;

@@ -115,7 +115,7 @@ function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!s
 if(W.on){
  on('world.back',V=>{try{drawGen(V)}catch(e){}});
  // indítási ellenőrző sáv eltávolítva (felesleges animáció)
- on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)PP.s(pr,ERA('d')<2?'s':'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,(Math.random()-.5)*1.6,-1.2-Math.random()*2.2,1.6+Math.random()*1.4)}}});
+ on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=W.JKT&&JKT.sealed()?JKT.flue(V.lw):ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)PP.s(pr,ERA('d')<2?'s':'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,(Math.random()-.5)*1.6,-1.2-Math.random()*2.2,1.6+Math.random()*1.4)}}});
  on('step',dg=>{GEN.stepped=true;GEN.step(dg)});
  on('sim',real=>{if(S.st==='idle'&&!GEN.stepped)GEN.step(Math.min(real,900));GEN.stepped=false;
   if(S.st==='idle'&&S.depth<2&&S.gon){GEN.idleT+=real;if(GEN.idleT>300){S.gon=0;msg('{i:bolt} A generátor leállt (a bázison hosszan tétlen volt).')}}else GEN.idleT=0});

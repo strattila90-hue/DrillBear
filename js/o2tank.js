@@ -21,11 +21,13 @@ const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpo
   if(O2.vent>0){O2.vent=Math.max(0,O2.vent-dt);O2.p+=(.72-O2.p)*Math.min(1,dt*6)}else O2.p+=((W.DRV?DRV.o2f():1)-O2.p)*Math.min(1,dt*.8);/* a mutató a kabinlevegőt (DRV oxygenPct) követi */
   if(!under)return;O2.t-=dt;if(O2.t<=0){O2.t=40+Math.random()*50;O2.blow()}},
  blow(){O2.vent=.7;try{if(W.hiss)hiss(.5)}catch(e){}},
- draw(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||typeof S==='undefined')return;const x=V.x,lw=V.lw,K=V.K||8,px=m=>Math.max(.8,m*K);
+ draw(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||typeof S==='undefined')return;const c=W.JKT?JKT.cut(V,O2.A0-.4,O2.A1+1.1):0;if(c<2){O2.body(V,c);return}try{O2.body(V,c)}finally{V.x.restore()}},
+ /* hid: a páncélhüvely takarja (render/jacket.js), ilyenkor csak a lefúvás felhője marad */
+ body(V,hid){const x=V.x,lw=V.lw,K=V.K||8,px=m=>Math.max(.8,m*K);
   const p0=lw(O2.A0,O2.B),p1=lw(O2.A1,O2.B),o=lw(O2.A0,O2.B-1),dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy);if(len<4)return;
   // helyi rendszer: u a palack tengelye (a farok felől az orr felé), v „felfelé” (a test teteje felé)
   const ux=dx/len,uy=dy/len,vl=Math.hypot(o[0]-p0[0],o[1]-p0[1])||1,vx=(o[0]-p0[0])/vl,vy=(o[1]-p0[1])/vl,r=px(O2.R);
-  x.save();x.transform(ux,uy,vx,vy,p0[0],p0[1]);
+  if(hid!==1){x.save();x.transform(ux,uy,vx,vy,p0[0],p0[1]);
   // a helyi rendszerben +y a gép „felfelé” iránya: a fény felülről jön, az árnyék lefelé (−y) és előre (+x) esik
   const ol=cl(K*O2.OLK,O2.OL0,O2.OL1);
   // hátlap: a testhez csavarozott tartólemez (a palack ezen ül), négy csavarral
@@ -64,10 +66,10 @@ const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpo
   x.strokeStyle='#1a1b1e';x.lineWidth=Math.max(.8,r*.16);x.beginPath();x.moveTo(nx+r*1.0,r*.3);x.quadraticCurveTo(nx+r*1.3,r*1.6,nx+r*2.6,r*1.4);x.stroke();
   x.restore();
   // felirat a képernyőn mindig olvashatóan (nem tükrözve)
-  if(r>4){x.save();x.translate(p0[0]+ux*len*.49,p0[1]+uy*len*.49);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}
+  if(r>4){x.save();x.translate(p0[0]+ux*len*.49,p0[1]+uy*len*.49);x.rotate(Math.atan2(uy,ux)+(ux<0?Math.PI:0));x.fillStyle='#f4f1e6';x.font=`bold ${Math.max(5,r*.95)}px "JetBrains Mono",ui-monospace,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('O₂',0,0);x.restore()}}
   // lefúvás: fehér, gyorsan táguló felhő a szelepcsonkból (a gép helyi „felfelé” irányában)
   if(O2.vent>0&&typeof pr!=='undefined'&&Array.isArray(pr)&&V.rx!=null){const k=O2.vent/.7,n=V.dt*60*(1.2+2*k);
-   const sp=lw(O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05),up=[vx,vy];
+   const sp=W.JKT?JKT.vent(lw,O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05):lw(O2.A1+(O2.R*.22+.1),O2.B-O2.R*1.05),up=[vx,vy];
    for(let i=0;i<n+Math.random()*.6;i++){const l0=.5+Math.random()*.4;
     PP.du(pr,V.rx+(sp[0]-V.cx)/V.K,V.ry+(sp[1]-V.cy)/V.K,up[0]*(3+Math.random()*2)+(Math.random()-.5)*1.4,up[1]*(3+Math.random()*2)+(Math.random()-.5)*1.4,l0,2+Math.random()*3,'238,242,246')}}}};
 W.O2=O2;

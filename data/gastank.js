@@ -17,11 +17,14 @@ W.GTKDATA=F({
  DEPTH_M:2,          // ennél sekélyebben nem telik
  DT_MAX_S:1,         // egy lépésben legfeljebb ennyi valós idő számít (háttér, akadás után nem telik meg egyszerre)
  // a tartály a gépen, az oldalajtó mögött (azt nem takarja): tengelyének két vége és magassága a gép helyi rendszerében, sugár, m
- AT:F({A0:-12.95,A1:-9.4,B:-.5,R:.42}),
+ AT:F({A0:-12.8,A1:-9.55,B:-.47,R:.4}),
+ /* v8.20: a tartály a testbe süllyesztett fülkében ül. X0…X1, Y0…Y1 a fülke, LIP a peremének szélessége, G a nézőüveg (x, y, szélesség, magasság),
+    CL a két bilincs közepe és fél szélessége, PIPE a rézcső helye és felső vége, VALVE a fedélzeti szelep talpa (itt fúj ki a gőz) és mérete; PPM a sütött kép felbontása */
+ NICHE:F({X0:-13,X1:-9.35,Y0:-1.12,Y1:.12,LIP:.08,G:F([-12.05,-.6,1.75,.3]),CL:F([-12.45,-10.02,.1]),PIPE:F([-9.77,-1.62]),VALVE:F([-9.77,-1.56,.36]),PPM:110,TOP:-2.3}),
  // gőzsugár a gépen: darab / mp, egyszerre legfeljebb (képkockánként MAX), sebesség és szórás (m/s), élettartam (mp), sugár (m), szín, szivárgás tele tartálynál (db / mp)
  JET:F({N:170,POOL:128,MAX:16,V:15,DV:6,SPR:2.6,L:.55,DL:.5,R0:.32,DR:.4,COL:'238,243,247',LEAK:7}),
- // rajz: a sütött kép magassága a gépen (képpont); a pulton a gőzfelhők száma, élettartama (mp), a gőz magassága a kijelző fölött és kétoldalt (= dials.css .dGtJ), sebessége és sugara (CSS képpont)
- SPR_H:96,PUFF:F({N:64,MAX:10,L:.75,UP:74,SIDE:34,V:110,DV:170,R0:6,DR:8}),
+ // rajz: a pulton a gőzfelhők száma, élettartama (mp), a gőz magassága a kijelző fölött és kétoldalt (= dials.css .dGtJ), sebessége és sugara (CSS képpont)
+ PUFF:F({N:64,MAX:10,L:.75,UP:74,SIDE:34,V:110,DV:170,R0:6,DR:8}),
  PULSE_S:1.6         // a lüktetés üteme: ugyanaz, mint az ntf jelzésé (ui/components/notify.css)
 });
 })(typeof window!=='undefined'?window:globalThis);

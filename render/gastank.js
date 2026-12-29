@@ -41,6 +41,29 @@ function vessel(x,s,v,st,on,pul){const w=s.w,h=s.h,g=s.g,a0=x.globalAlpha,q=st==
  x.drawImage(s.b,-2,-2,w+4,h+4);const hot=cl((v-.6)/.4,0,1);if(hot>0){x.globalAlpha=a0*hot;x.drawImage(s.r,-2,-2,w+4,h+4);x.globalAlpha=a0}
  if(v>0){const k=v>=D.FULL?2:v>=D.WARN?1:0,sw=s.s.width*v,sh=s.s.height/3;if(sw>=1)x.drawImage(s.s,0,k*sh,sw,sh,g.x,g.y,g.w*v,g.h)}
  x.drawImage(s.t,g.x,g.y,g.w,g.h);x.restore()}
+/* ---- a gép oldalán: a fülke rétegei (méterben sütve); g: a szint féme (render/machskin.js grade) vagy null ---- */
+function nset(g){const N=D.NICHE,A=D.AT,z=N.PPM,X0=N.X0,X1=N.X1,Y0=N.Y0,Y1=N.Y1,w=X1-X0+.4,h=Y1-N.TOP+.2,G=N.G,L=N.LIP;
+ const lay=()=>{const c=mk(w*z,h*z),x=c.getContext('2d');if(x){x.scale(z,z);x.translate(.2-X0,-N.TOP);x.lineCap='round'}return x};
+ // a gép fémének színe a szürke alapra
+ const tint=x=>{if(!g)return;x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=Math.min(.85,g[2]*1.5);x.fillStyle=g[0];x.globalCompositeOperation='multiply';const c=x.canvas,m=mk(c.width,c.height),q=m.getContext('2d');if(q){q.drawImage(c,0,0);x.fillRect(0,0,c.width,c.height);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(m,0,0)}x.restore()};
+ const inn=x=>rr(x,X0+L,Y0+L,X1-X0-2*L,Y1-Y0-2*L,.12),tank=(x,k)=>{rr(x,A.A0,A.B-A.R,A.A1-A.A0,2*A.R,A.R*.92);x.fillStyle=lin(x,0,A.B-A.R,0,A.B+A.R,k?['#5a1608','#c8482c','#ff9a72','#8c2412','#2c0804']:['#20262b','#7d878f','#b8c1c8','#59636b','#14181b']);x.fill();x.strokeStyle='#0b0d0f';x.lineWidth=.04;x.stroke()};
+ const glassBox=x=>{const e=.045;rr(x,G[0]-e,G[1]-e,G[2]+2*e,G[3]+2*e,G[3]/2+e);x.fillStyle='#0a0d0c';x.fill();x.strokeStyle='#a87a3a';x.lineWidth=.05;x.stroke()};
+ let x=lay();const a=x&&x.canvas;if(!x){const c=mk(1,1);return{g,w,h,a:c,r:c,f:c,s:mk(1,3),t:c,v0:c,v1:c}}
+ // a keret és a mélyedés a gép féméből
+ rr(x,X0-.06,Y0-.06,X1-X0+.12,Y1-Y0+.12,.16);x.fillStyle=lin(x,0,Y0,0,Y1,['#aab1b7','#6b7278','#30353a']);x.fill();tint(x);x.strokeStyle='#0c0e10';x.lineWidth=.04;x.stroke();
+ inn(x);x.fillStyle=lin(x,0,Y0,0,Y1,['#050607','#0d1013','#1c2024','#2b3136']);x.fill();x.strokeStyle='#0a0b0c';x.stroke();x.fillStyle='#23282c';for(let i=0;i<7;i++)x.fillRect(X0+.3+i*.5,Y0+.1,.06,Y1-Y0-.2);
+ // rézcső a tartálytól a fedélzeti szelepig
+ for(const[c,b]of[['#140c06',.2],['#8a4e22',.14],['#e0a468',.045]]){x.strokeStyle=c;x.lineWidth=b;x.beginPath();x.moveTo(N.PIPE[0],A.B);x.lineTo(N.PIPE[0],N.PIPE[1]);x.stroke()}
+ x.fillStyle='#c08a3e';x.strokeStyle='#120b05';x.lineWidth=.025;for(const y of[Y0-.12,Y0-.34]){x.fillRect(N.PIPE[0]-.13,y,.26,.07);x.strokeRect(N.PIPE[0]-.13,y,.26,.07)}
+ tank(x,0);glassBox(x);
+ x=lay();const r=x.canvas;tank(x,1);glassBox(x);
+ // felső réteg: a bilincsek a gép féméből, a perem árnyéka a tartályon, szegecsek
+ x=lay();const f=x.canvas;for(let i=0;i<2;i++){const c=N.CL[i],b=N.CL[2];x.fillStyle=lin(x,0,Y0,0,Y1,['#3a4046','#8d959c','#cfd6db','#6a7178','#1c2024']);x.fillRect(c-b,Y0-.02,2*b,Y1-Y0+.04)}tint(x);
+ x.strokeStyle='#0b0d0f';x.lineWidth=.03;for(let i=0;i<2;i++){const c=N.CL[i],b=N.CL[2];x.strokeRect(c-b,Y0-.02,2*b,Y1-Y0+.04)}
+ x.save();inn(x);x.clip();let q=x.createLinearGradient(0,Y0,0,Y0+.62);q.addColorStop(0,'rgba(0,0,0,.92)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(X0,Y0,X1-X0,.62);q=x.createLinearGradient(X0,0,X0+.45,0);q.addColorStop(0,'rgba(0,0,0,.7)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(X0,Y0,.45,Y1-Y0);x.restore();
+ for(let i=0;i<=12;i++)for(const y of[Y0+.01,Y1-.01]){const b=X0+.12+i*(X1-X0-.24)/12;x.fillStyle='#1a1d20';x.beginPath();x.arc(b,y,.045,0,TAU);x.fill();x.fillStyle='#d2d8dd';x.beginPath();x.arc(b-.008,y-.01,.03,0,TAU);x.fill()}
+ // a nézőüveg a közös gáz- és üvegrajzból (det: az aránya a pulté)
+ const gw=G[2]/.53,gh=G[3]/.42,zz=z,vs=N.VALVE[2];return{g,w,h,a,r,f,s:gas(gw,gh,zz,true),t:glass(gw,gh,zz,true),v0:valve(vs,z,0),v1:valve(vs,z,1)}}
 let HAL=null,PUF=null,MS=null;function common(){if(!HAL){HAL=halo();PUF=puff()}}
 const reduced=()=>!!(W.NAT&&NAT.reduced&&NAT.reduced());
 // a közös lüktetés (ui/components/notify.css): 0 → 1 → 0
@@ -54,16 +77,20 @@ function run(x,P,n,dt,drag,ox,oy,K){let a=0;const A=x.globalAlpha,q=Math.exp(-dr
 const R=Math.random;
 const GTKR={sp:null,key:'',jk:0,
  /* ---- a gépen ---- */
- // a tartály a gép oldalán; a helyi rendszerben x a gép orra felé, y a gép alja felé
- mach(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live()||typeof document==='undefined')return;const x=V.x,A=D.AT,p=V.lw(A.A0,A.B),ax=p[0],ay=p[1],e=V.lw(A.A1,A.B),dx=e[0]-ax,dy=e[1]-ay,len=Math.hypot(dx,dy);if(!(len>6))return;const o=V.lw(A.A0,A.B+1),vl=Math.hypot(o[0]-ax,o[1]-ay)||1;
-  common();const lm=A.A1-A.A0,hm=A.R*2;if(!MS){const h=D.SPR_H;MS=set(h*lm/hm,h,1,false)}
-  const k=len/MS.w;x.save();x.transform(dx/len*k,dy/len*k,(o[0]-ax)/vl*k,(o[1]-ay)/vl*k,ax,ay);x.translate(0,-MS.h/2);
-  // tartólemez és vetett árnyék: a tartály a test oldallemezén ül
-  x.fillStyle='rgba(0,0,0,.5)';rr(x,MS.h*.05,MS.h*.12,MS.w,MS.h,MS.h/2);x.fill();
-  vessel(x,MS,GTK.v(),GTK.stage(),GTK.on,pulse());x.restore()},
+ /* a tartály a gép oldalán, süllyesztett fülkében (v8.20): alsó réteg (cső, fülke, tartály), izzó tartály, gáz, üveg, felső réteg (a perem árnyéka, bilincsek, szegecsek), szelep.
+    A fülke féme a páncélszint színét kapja (MSK.grade); a páncélhüvely alól csak a fedetlen része látszik (JKT.cut) */
+ mach(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live()||typeof document==='undefined')return;const N=D.NICHE,c=W.JKT?JKT.cut(V,N.X0-.1,N.X1+.1):0;if(c===1)return;try{GTKR.niche(V)}finally{if(c===2)V.x.restore()}},
+ niche(V){const x=V.x,N=D.NICHE,g=W.MSK?MSK.grade():null;let p=V.lw(N.X0,0);const ax=p[0],ay=p[1];p=V.lw(N.X0+1,0);const ux=p[0]-ax,uy=p[1]-ay;if(!(Math.hypot(ux,uy)*(N.X1-N.X0)>6))return;p=V.lw(N.X0,1);
+  common();if(!MS||MS.g!==g)MS=nset(g);const s=MS,G=N.G,v=GTK.v(),st=GTK.stage(),on=GTK.on,q=st===2,pul=pulse(),X=N.X0-.2,Y=N.TOP,w=s.w,h=s.h;
+  x.save();x.transform(ux,uy,p[0]-ax,p[1]-ay,ax,ay);x.translate(-N.X0,0);const a0=x.globalAlpha;x.drawImage(s.a,X,Y,w,h);
+  const hot=cl((v-.6)/.4,0,1);if(hot>0){x.globalAlpha=a0*hot;x.drawImage(s.r,X,Y,w,h);x.globalAlpha=a0}
+  if(v>0){const k=v>=D.FULL?2:v>=D.WARN?1:0,sw=s.s.width*v,sh=s.s.height/3;if(sw>=1)x.drawImage(s.s,0,k*sh,sw,sh,G[0],G[1],G[2]*v,G[3])}
+  x.drawImage(s.t,G[0],G[1],G[2],G[3]);
+  if(q||on&&v>.5){x.globalAlpha=a0*(.3+.5*pul);x.globalCompositeOperation='lighter';x.drawImage(HAL,N.X0-.1,N.Y0-.1,N.X1-N.X0+.2,N.Y1-N.Y0+.2);x.globalCompositeOperation='source-over';x.globalAlpha=a0}
+  x.drawImage(s.f,X,Y,w,h);const z=N.VALVE[2];x.drawImage(on?s.v1:s.v0,N.VALVE[0]-z,N.VALVE[1]-1.3*z,2*z,1.6*z);x.restore()},
  // a gőzsugár: a szelepből hátrafelé és kifelé, a járat levegőjében marad; mélyben a járatra vágva (render/smoke.js SMK)
  steam(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live())return;const J=D.JET,dt=cl(V.dt||0,0,.1),st=GTK.stage(),j=GTK.jet();if(!nw&&!(j>0)&&st<2)return;common();
-  if(j>0||st===2){aw=Math.min(J.MAX,aw+dt*(j>0?J.N*(.25+.75*j):J.LEAK));const A=D.AT,am=(A.A0+A.A1)/2;let p=V.lw(am,A.B-A.R*1.5),px=p[0],py=p[1];p=V.lw(am-1,A.B-A.R*1.5);const bx=(p[0]-px)/V.K,by=(p[1]-py)/V.K;p=V.lw(am,A.B-A.R*1.5-1);const ux=(p[0]-px)/V.K,uy=(p[1]-py)/V.K;
+  if(j>0||st===2){aw=Math.min(J.MAX,aw+dt*(j>0?J.N*(.25+.75*j):J.LEAK));/* a fedélzeti szelep, zárt páncélnál a hüvely nyílása */const hd=!!(W.JKT&&JKT.sealed()),am=hd?JKT.D.VENT[0]:D.NICHE.VALVE[0],bm=hd?JKT.D.VENT[1]:D.NICHE.VALVE[1]-D.NICHE.VALVE[2];let p=V.lw(am,bm),px=p[0],py=p[1];p=V.lw(am-1,bm);const bx=(p[0]-px)/V.K,by=(p[1]-py)/V.K;p=V.lw(am,bm-1);const ux=(p[0]-px)/V.K,uy=(p[1]-py)/V.K;
    while(aw>=1){aw--;const v=j>0?(J.V+(R()-.5)*2*J.DV)*(.35+.65*j):1.2,s=(R()-.5)*2*J.SPR*(j>0?1:.2),b=.86+R()*.1,u=.5-R()*.35;
     add(PW,iw,V.rx+(px-V.cx)/V.K,V.ry+(py-V.cy)/V.K,(bx*b+ux*u)*v+ux*s,(by*b+uy*u)*v+uy*s,(j>0?J.L:.5)+R()*J.DL,j>0?J.R0+R()*J.DR:.14+R()*.12);iw=(iw+1)%NW}}
   const x=V.x,K=V.K,ox=V.cx-V.rx*K,oy=V.cy-V.ry*K;x.save();if(W.SMK&&SMK.deep(S.x,S.depth)){if(SMK.path(x,S.tn,S.x,S.depth,ox,oy,K))x.clip()}

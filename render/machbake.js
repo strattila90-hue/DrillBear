@@ -88,7 +88,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   // 1. test
   const bx0=GD.BODY_X0-q-.02,by0=GD.BODY_Y0-q-.02,bwM=GD.PH.body[0]/GD.PPM+2*q+.04,bhM=GD.PH.body[1]/GD.PPM+2*q+.04;
   KK[0]=1;KK[1]=s;KK[2]=T8;KK[3]=GM.ver;KK[4]=GM.body.tint;KK[5]=C.q(GM.dirt.visible?GM.dirt.alpha/GD.DIRT_MAX:0,D.DIRT_Q);KK[6]=GM.rk;KK[7]=MBK.gen;
-  let ib=MBK.find(8);if(ib<0&&MBK.built<D.BUILD)ib=MBK.bake(1,s,bx0,by0,bwM,bhM,8);if(ib<0){MBK.st.fall++;MBK.st.fB++;return false}
+  const sl=!!(W.JKT&&JKT.sealed());/* v8.20: zárt páncélnál a test, a fényei és a futómű nem látszanak, így nem is készülnek el */let ib=sl?-1:MBK.find(8);if(!sl&&ib<0&&MBK.built<D.BUILD)ib=MBK.bake(1,s,bx0,by0,bwM,bhM,8);if(!sl&&ib<0){MBK.st.fall++;MBK.st.fB++;return false}
   // 2. fej
   const SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,bl=SP&&Number.isFinite(SP.blur)?cl(SP.blur,0,1):0,f0=GM.hs,ha=GM.ha,sh=Math.min(s,D.HEAD_SMAX),hf=GM.head.filters;
   KK[0]=2;KK[1]=sh;KK[2]=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N);KK[3]=GD.SPIN_BLUR_A>0?C.q(bl,D.BLUR_Q):0;KK[4]=f0.tint;KK[5]=0;KK[6]=0;/* a fej szintfénye nem a kulcsban: színcsatornánként rajzolódik (chan) */
@@ -100,17 +100,17 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   /* a hozzáadott fények (test: szintfény, hőizzás; fej: szintfény) színcsatornánként: a kép vörös, zöld és kék csatornája külön sül (egyszer
      léptékenként), és 'lighter' keveréssel, alfa × a szín csatornája erősséggel kerül rá – így bármely szín (színjátszás, izzás) újrasütés nélkül */
   const bad=GM.bad,bgl=GM.bgl,bs=GM.T.body&&GM.T.body.src,cs0=GM.T.cone&&GM.T.cone.src,bW=GD.PH.body[0]/GD.PPM,bH=GD.PH.body[1]/GD.PPM;
-  const nb=bad.visible||bgl.visible,nh=!!(ha&&ha.visible);if(nb&&!MBK.chan(bs,1,bW,bH,s)||nh&&!MBK.chan(cs0,2,GD.HEAD_W,GD.HEAD_H,sh)){MBK.st.fall++;MBK.st.fB++;return false}
+  const nb=!sl&&(bad.visible||bgl.visible),nh=!!(ha&&ha.visible);if(nb&&!MBK.chan(bs,1,bW,bH,s)||nh&&!MBK.chan(cs0,2,GD.HEAD_W,GD.HEAD_H,sh)){MBK.st.fall++;MBK.st.fB++;return false}
   // --- rajz ---
   const p=D.PAD_PX,eb=E[ib],eh=E[ih];x.save();const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=1;x.globalCompositeOperation='source-over';
   x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const al=W.SUSPB?SUSPB.alpha():0;if(al){const px=SUSPB.piv(),py=SUSPB.pivY();x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-LF);
-  x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);
+  if(!sl)x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);
   if(nb){if(bad.visible)MBK.add(x,1,bad.tint,bad.alpha,GD.BODY_X0,GD.BODY_Y0,s);if(bgl.visible)MBK.add(x,1,bgl.tint,bgl.alpha,GD.BODY_X0,GD.BODY_Y0,s)}
   x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);
   if(nh)MBK.add(x,2,ha.tint,ha.alpha,GD.HEAD_X0+GM.head.position.x,GD.HEAD_Y0,sh);
   x.imageSmoothingEnabled=sm;x.restore();
   // 3. futómű: akna, oszlopok, lánctalp (render/undercarriage.js)
-  if(GM.uc)MBK.under(x,m);
+  if(GM.uc&&!sl)MBK.under(x,m);
   GM.pp=false;GM.cur=2;MBK.act=true;MBK.st.frames++;if(W.GFXP)GFXP.pend=false;return true},
  E0:Object.freeze({}),
  /* v8.02: a futómű a kész testre; m a gép mátrixa – a sütött és a Pixi-másolós út is ezt hívja */
