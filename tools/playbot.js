@@ -13,26 +13,26 @@ const over=()=>Date.now()-wall>LIM*1000||S().won;
 const CAT={d:T.D,h:T.H,t:T.T,c:T.C,f:T.HD};
 let need='';
 function lim(d){const o=S().depth;S().depth=d;try{const c=T.calc(),h=T.H[S().u.h];return c.Tm<=h[1]*.97&&c.P<=h[2]*.97}finally{S().depth=o}}
-function shop(){let n=0;for(;;){const L=[];for(const k in CAT){const nx=CAT[k][S().u[k]+1];if(nx)L.push([nx.at(-1)*(k===need?.25:1),nx.at(-1),k])}
+function shop(){let n=0;for(;;){const L=[];for(const k in CAT){const nx=CAT[k][S().u[k]+1];if(nx&&!sb.UMT.ok(k,S().u[k]+1)){if(nx.at(-1)<=S().cash)why.anyag=(why.anyag||0)+1}/* v8.19: van rá pénz, de alapanyag még nincs */else if(nx)L.push([nx.at(-1)*(k===need?.25:1),nx.at(-1),k])}
   if(sb.LIFT.lim()>sb.LIFT.n())L.push([sb.LIFT.cost()*4,sb.LIFT.cost(),'LIFT']);
   for(const k of['s','v','m','b'])if(sb.DEP.gain(k)&&S().bd[k]<=S().u.c)L.push([sb.DEP.pAt(k,sb.DEP.lvl(k)+1)*(k==='m'||k==='b'?2:1),sb.DEP.pAt(k,sb.DEP.lvl(k)+1),'D'+k]);
   L.sort((a,b)=>a[0]-b[0]);const c=T.calc(),res=Math.min(S().cash*.35,use*3*c.f.p);const p=L.find(x=>x[1]<=S().cash-res);if(!p||n>400)break;
   const c0=S().cash;if(p[2]==='LIFT')sb.LIFT.buy(S().cash>sb.LIFT.cost()*20?1:0);else if(p[2][0]==='D')sb.DEP.upgrade(p[2][1]);else{T.buy(p[2]);out('vétel '+p[2]+(S().u[p[2]])+'  '+p[1].toExponential(1))}
   if(S().cash===c0)break;if(p[2]!=='LIFT'||!n)tk('base',30);n++}}
-let use=0,fu0=0;function atBase(){visits++;if(fu0)use=Math.max(use*.5,fu0-S().fuel);const s=S();tk('base',60);
+let use=0,fu0=0;let side=0;function atBase(){visits++;for(let i=0;i<400&&S().depth<=.01&&S().st!=='idle';i++){g.frames(1,50);t+=.05;act.home+=.05}/* a felszínen még gurul: megvárja, különben a LIFT nem indul */if(fu0)use=Math.max(use*.5,fu0-S().fuel);const s=S();tk('base',60);
  for(let r=0;r<40;r++){if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}if(T.cargoKg()>1||Object.keys(s.fin).length){sb.DEP.start();let k=0;while(sb.DEP.job&&k++<6000)tk('base')}
   if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}
   if(!(T.cargoKg()>T.cap()*.3))break;let k=0;while(sb.DEP.trainAway()&&k++<1200)tk('wait')}
- const fix=()=>{if(s.hw>15)sb.BIT.repair(-1);if(s.hp<99)T.repair();if(sb.WEAR&&sb.WEAR.tk()>30)sb.WEAR.repair();const want=Math.min(T.tank()*.95,Math.max(use*3,T.calc().fr*60*20));if(s.fuel<want&&s.cash>10)T.fill((want-s.fuel)/T.tank())};fix();shop();fix();tk('base',20);
+ const fix=()=>{if(s.hw>15)sb.BIT.repair(-1);if(s.hp<99)T.repair();if(sb.WEAR&&sb.WEAR.tk()>30)sb.WEAR.repair();const want=Math.min(T.tank()*.95,Math.max(use*3,T.calc().fr*60*20));if(s.fuel<want&&s.cash>10){const q=want-s.fuel,c=T.calc().f.p;T.fill((s.fuel>T.calc().fr*300?Math.min(q,s.cash*.6/c):q)/T.tank())}/* uránból nem költi el az utolsó pénzét */};fix();shop();fix();tk('base',20);
  if(s.fuel<1&&s.cash<10){let k=0;while(sb.DEP.trainAway()&&k++<1200)tk('wait')}}
 function dive(){need='';const s=S(),L=sb.LIFT;g.engineOn();let used=0;
  if(L.n()){for(let i=0;i<20&&!L.inUp();i++)tk('base',5);let k=L.n();while(k>0&&(!L.safe(k)||L.at(k,()=>!lim(k*2000+50))))k--;if(k>0){s.lf.s=k===L.n()?0:k;if(s.cash>=L.fare(k)){g.frames(2,16);sb.go('D');for(let i=0;i<400&&!(s.depth>0&&!L.seq);i++){g.frames(1,50);t+=.05;act.lift+=.05}if(s.depth>0){used=1;sb.go('R');for(let i=0;i<300&&s.x<18;i++)tk('drill');}}}}
- if(!used&&sb.HYD)sb.HYD.pose=1;sb.go('D');let d0=s.depth,tm=0,lost0=s.u.d,idle=0,x0=s.max;
+ if(!used&&sb.HYD)sb.HYD.pose=1;side=0;sb.go('D');let d0=s.depth,tm=0,lost0=s.u.d,idle=0,x0=s.max;
  for(;;){if(over())return;const f=sb.NET.falling;tk(f?'fall':sb.WIN.on()||s.st==='H'?'home':'drill');
   if(s.depth<=.01&&s.st==='idle'&&!sb.WIN.on()&&!f){if(++idle>10){why.haza=(why.haza||0)+1;break}continue}idle=0;
   if(s.u.d===0&&lost0>0&&s.depth<=0){lost++;out('!!! gép elveszett '+(s.log[0]&&JSON.stringify(s.log[0]).slice(0,160)));return}
   if(sb.WIN.on()||s.st==='H'||f)continue;
-  let r='';if(s.st==='idle')r=T.cargoKg()>T.cap()*.97?'raktér':'megállt';else if(!lim(s.depth+Math.max(30,s.depth*.004))){r='hő/nyomás';need='h'}
+  let r='';if(s.st==='idle')r=T.cargoKg()>T.cap()*.97?'raktér':'megállt';else if(!lim(s.depth+Math.max(30,s.depth*.004))){need='h';/* v8.19: a páncél határán oldalra fúr tovább, amíg meg nem telik: így gyűlik az anyag */if(s.st==='D'&&T.cargoKg()<T.cap()*.9&&!side){side=1;sb.go('idle');tk('drill',2);sb.go('R');why.oldalra=(why.oldalra||0)+1;continue}if(!side)r='hő/nyomás'}
   if((tm+=.1)>=60){if(s.depth-d0<3&&!r){r='kemény kő';need='f'}d0=s.depth;tm=0}
   if(r){if(r==='raktér')need='c';if(r==='megállt'&&idle===0){(s._st=s._st||{});sb.go('D');tk('drill',5);if(s.st==='D')continue}
    why[r]=(why[r]||0)+1;sb.go('idle');tk('home',3);sb.go('H');let k=0;while((s.depth>.01||s.st!=='idle'||sb.WIN.on()||L.seq)&&k++<3000)L.seq?(g.frames(1,50),t+=.05,act.home+=.05):tk("home");if(s.depth>.01){out('??? nem jött haza '+s.depth+' '+s.st+' '+g.toasts.slice(-2));s.depth=0;s.x=0;s.tr=[]}

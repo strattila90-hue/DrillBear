@@ -2148,7 +2148,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Мінерали йдуть у трюм (прилад ВАНТАЖ). Коли він повний, блимають кнопки ДОДОМУ й Депо: натисни ДОДОМУ, і машина сама підніметься. Роби так і коли мало пального!",
 "Depot and selling":"Депо й продаж",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"У депо розвантажуєш і продаєш здобич, розширюєш склад, конвеєр і потяг.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"У майстерні покращуй машину: двигун, броню, головку, гусениці й фрикційний щит. У сервісі все лагодиться однією кнопкою.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"У майстерні покращуй машину: двигун, броню, головку, гусениці й фрикційний щит. Для покращень потрібні гроші та сировина з глибин; майстерня відкладає її сама. У сервісі все лагодиться однією кнопкою.",
 "Turning":"Поворот",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"Машина шарнірна. Під землею бокова стрілка починає плавний поворот. Натисни ту саму стрілку ще раз, і поворот стане крутішим, усього три ступені. На поверхні це збільшує швидкість. Кнопка СМУГА переводить у паралельну смугу.",
 "Windows and Menu":"Вікна й меню",
@@ -3114,6 +3114,10 @@ W.I18N_PACK={
 "Drive shaft":"Привідний вал",
 "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.":"Проходить хребтом машини до головки. У шарнірі разом із ним згинається кардан.",
 "Elevator":"Підіймач",
+"{i:crane} Unloading done. The workshop set aside for upgrades: {0}":"{i:crane} Розвантаження завершено. Майстерня відклала на покращення: {0}",
+"Missing raw material: {0}":"Бракує сировини: {0}",
+"You built this before: it only takes money.":"Уже було збудовано: потрібні лише гроші.",
+"Money":"Гроші",
 "Enclosed screws carry the crushed rock from below the grinder to above the hold.":"Закриті гвинти підіймають подрібнену породу з-під дробарки над трюм.",
 };
 })(typeof window!=='undefined'?window:globalThis);

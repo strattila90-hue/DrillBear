@@ -112,7 +112,7 @@ const CDK={vis:false,acc:0,A:[],open:false,
     L('a páncél '+mmss(h.ttl)+' múlva felmond','armor fails in '+mmss(h.ttl)),home,hl);
   }}catch(e){}
   // üzemanyagszint: a hatótávval (js/range.js); üresen a HAZA gomb a mentő lépés
-  try{if(deep&&W.FRNG&&FRNG.stage()===3)add('fuel','fuel',2,'{i:fuel}',L('Kifogyott az üzemanyag','Out of fuel'),'',home,hl);else{const fr=typeof tank==='function'?S.fuel/Math.max(1e-9,tank()):1;
+  try{if(deep&&W.FRNG&&FRNG.stage()===3)add('fuel','fuel',2,'{i:fuel}',L('Kifogyott az üzemanyag','Out of fuel'),'',home,hl);else{const fr=W.FRNG?FRNG.lvl():1;
    if(fr<RANGEDATA.LOW)add('fuelLow','fuel',fr<RANGEDATA.CRIT?2:1,'{i:fuel}',L('Alacsony üzemanyagszint','Low fuel level'),Math.round(fr*100)+'%'+(W.FRNG?' · '+DPT.live(FRNG.m()):''),typeof base==='function'&&base()&&typeof fill==='function'?()=>{try{fill(1)}catch(e){}}:null,L('{i:fuel} Tankolás','{i:fuel} Refuel'))}}catch(e){}
   // páncél (ugyanazok a színhatárok, mint a páncél-kijelzőn)
   try{const hp=num(S.hp,100);if(hp<=30)add('hp',num(S.depth,0)>0?'crit':'fault',num(S.depth,0)>0?3:2,'{i:shield}',L('Páncél kritikus','Armor critical'),Math.round(hp)+'% · '+L('javítás a Műhelyben','repair in the Workshop'),home,hl);

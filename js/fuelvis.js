@@ -1,7 +1,7 @@
 /* Drill Up – tankolás látványa és egyszerűsítése.
    Az Üzemanyag-tároló mellett kútoszlop áll (kijelző, feltekert tömlő). Tankoláskor (gomb, műszer-koppintás vagy automatikus)
    a tömlő átível a gép töltőcsonkjához, benne borostyán színű üzemanyag áramlik, a kijelző pörgeti a litereket, a pisztoly kattan.
-   Egyszerűbb, gyorsabb: ha a gép hazaér a bázisra és nem teli a tank, magától teletankol (ha van rá pénz és be van kapcsolva az automata tankolás). */
+   Egyszerűbb, gyorsabb: ha a gép hazaér a bázisra és nem teli a tank, magától tankol (ha van rá pénz és be van kapcsolva az automata tankolás). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('fuelvis');
@@ -10,11 +10,11 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
  start(add){FV.t=FV.D;FV.amt=add;try{if(W.clk)clk(520)}catch(e){}try{if(W.beep){beep(140,.25,.05,'sine');setTimeout(()=>{try{beep(110,.35,.04,'sine')}catch(_){}},260)}}catch(e){}},
  upd(dt){if(typeof S==='undefined')return;const b=typeof base==='function'&&base();
   // bármely tankolás (gomb, műszer, automatikus) felismerése: a bázison hirtelen nőtt az üzemanyag
-  if(FV.last!=null&&b&&S.fuel>FV.last+Math.max(.5,(typeof tank==='function'?tank():100)*.004))FV.start(S.fuel-FV.last);FV.last=S.fuel;
-  // érkezés a bázisra: automatikus teletankolás
+  if(FV.last!=null&&b&&S.fuel>FV.last+Math.max(.5,(W.FRNG?FRNG.full():100)*.004))FV.start(S.fuel-FV.last);FV.last=S.fuel;
+  // érkezés a bázisra: automatikus tankolás, legfeljebb az üzemi töltetig (v8.19, FRNG.full: uránból a teli tank minden pénzt elvitt)
   // csak valódi hazaútnál ([up]/[home] menet a bázison kívül) – újraindulás, betöltés, teleport nem számít érkezésnek
   if(!b&&(S.st==='H'||S.st==='U'))FV.trav=1;else if(!b&&S.st!=='idle')FV.trav=0;
-  if(FV.trav&&b&&S.st==='idle'&&S.depth<2&&S.set&&S.set.auto){FV.trav=0;try{const tk=tank();if(S.fuel<tk*.98&&S.cash>1&&typeof fill==='function')fill(1)}catch(e){}}
+  if(FV.trav&&b&&S.st==='idle'&&S.depth<2&&S.set&&S.set.auto){FV.trav=0;try{if(S.fuel<FRNG.full()*.98&&S.cash>1)FRNG.top()}catch(e){}}
   if(FV.t>0)FV.t=Math.max(0,FV.t-dt)},
  // v6.15 B: a kútoszlop a hátsó rétegen áll (a gép elhalad előtte, nem takarja el); elöl csak a tankoláskor kinyúló tömlő
  pos(V){if(typeof S==='undefined'||!V||!V.SX||S.depth>=2)return false;const Y0=V.Ys;if(!(Y0>-120&&Y0<V.h+120))return false;const px=V.SX(-21)+66;if(px<-80||px>V.w+400)return false;FV.px=px;FV.py=Y0;return true},

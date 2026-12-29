@@ -2164,7 +2164,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Добытые минералы идут в трюм машины (прибор ГРУЗ). Когда он полон, мигают кнопки ДОМОЙ и Депо: нажми ДОМОЙ, и машина поднимется сама. Сделай так же, когда кончается топливо!",
 "Depot and selling":"Депо и продажа",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"В Депо ты разгружаешь и продаёшь добычу, расширяешь складской двор, конвейер и поезд.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"Улучшай машину в Мастерской: двигатель, броню, головку, гусеницы и фрикционный щит. В Сервисе всё чинится одной кнопкой.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"Улучшай машину в Мастерской: двигатель, броню, головку, гусеницы и фрикционный щит. Для улучшений нужны деньги и сырьё из глубин; мастерская откладывает его сама. В Сервисе всё чинится одной кнопкой.",
 "Turning":"Поворот",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"Машина шарнирная. Под землёй боковая стрелка начинает плавный поворот. Нажми ту же стрелку ещё раз, и поворот станет круче, всего три ступени. На поверхности это повышает скорость. Кнопка ПОЛОСА переводит в параллельную полосу.",
 "Windows and Menu":"Окна и меню",
@@ -3129,6 +3129,10 @@ W.I18N_PACK={
 "Drive shaft":"Приводной вал",
 "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.":"Идёт по хребту машины до головки. В шарнире вместе с ним сгибается кардан.",
 "Elevator":"Подъёмник",
+"{i:crane} Unloading done. The workshop set aside for upgrades: {0}":"{i:crane} Разгрузка окончена. Мастерская отложила на улучшения: {0}",
+"Missing raw material: {0}":"Не хватает сырья: {0}",
+"You built this before: it only takes money.":"Это уже было построено: нужны только деньги.",
+"Money":"Деньги",
 "Enclosed screws carry the crushed rock from below the grinder to above the hold.":"Закрытые винты поднимают дроблёную породу от дробилки наверх, над трюмом.",
 };
 })(typeof window!=='undefined'?window:globalThis);

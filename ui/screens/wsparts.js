@@ -17,17 +17,20 @@ const WSP={up:null,
  fx(k,i){const u=WSP.up;if(!u||u.k!==k||u.lv===i)return'';const a=Date.now()-u.t;if(a>D.FX_MS||(W.NAT&&NAT.reduced&&NAT.reduced())){WSP.up=null;return''}
   const d=v=>`animation-delay:${(v-a/1e3).toFixed(2)}s`;
   return WSP.img(k,u.lv,'wpold').replace('style="',`style="${d(0)};`)+`<i class="wpfl" style="${d(0)}"></i>`+D.SPARK.map(q=>`<i class="wpsk" style="left:${q[0]}%;top:${q[1]}%;--x:${q[2]}px;--y:${q[3]}px;${d(q[4])}"></i>`).join('')},
- tile(q,n){const ok=q.can,mx=q.i>=q.mx,pc=q.price>0?cl(S.cash/q.price*100,0,100):0,sl=W.WSCARDS&&WSCARDS.ST[q.k]?WSCARDS.ST[q.k][L(0,1)]:'',w=WSP.bad(q.k,q.cp);
+ tile(q,n){const ok=q.can,mx=q.i>=q.mx,pc=q.price>0?cl(Math.min(S.cash/q.price,q.mt?q.mt.p:1)*100,0,100):0,/* v8.19: pénz és alapanyag közül a rosszabbul álló */sl=W.WSCARDS&&WSCARDS.ST[q.k]?WSCARDS.ST[q.k][L(0,1)]:'',w=WSP.bad(q.k,q.cp);
   return`<button class="du-tile wpc${q.sel?' sel':''}${ok?' ntf ok':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')" aria-label="${n}. ${q.n} – ${q.i+1}/${q.mx+1}${q.val?' – '+q.val:''}">`+
    `<b class="wpt"><i>${n}.</i> <span class="wplg">${q.n}</span><span class="wpsh">${q.s}</span></b>${WSP.img(q.k,q.i)}`+
    (q.cp!=null?`<small class="wpst${w?' bad':''}">${q.cp}%<i> ${sl}</i></small>`:'')+
    `<span class="wppr">${mx?`${ic('check')}MAX`:q.price==null?'–':(ok?ic('up'):'')+(q.price?WSP.price(q.price,1):L('Felszerel','Fit'))}${ok||mx||!q.price?'':`<u><u style="width:${pc.toFixed(0)}%"></u></u>`}</span>`+
    `<span class="wpft"><em>${q.i+1}/${q.mx+1}</em>${WSP.pips(q.i,q.mx)}</span></button>`},
+ // v8.19: mi kell a következő szinthez – pénz és alapanyag, pipával vagy kereszttel; a hiányzó anyagnál csík és a lelőhelye (js/upmat.js row)
+ needs(q){const m=q.mt;if(!m)return'';const li=(ok,a,b,c,k)=>`<li class="${ok?'ok':'no'}${k||''}">${ic(ok?'check':'close')}<span>${a}</span><b>${b}</b>${c||''}</li>`;
+  return`<ul class="wpnd">${li(S.cash>=q.price,L('Pénz','Money'),WSP.price(q.price),'',' mo')}${m.old?`<li class="ok">${ic('check')}<span>${UMT.OLD}</span></li>`:li(m.ok,m.n,m.q,m.ok?'':`<u><u style="width:${(m.p*100).toFixed(0)}%"></u></u><small><i>${m.lay}</i>, <i class="at">${m.at}</i></small>`)}</ul>`},
  hero(q,n,dx){const nx=q.i<q.mx&&q.next;
   const row=r=>`<div><dt>${r[0]}</dt><dd>${r[1]}${r[2]&&r[2]!==r[1]?` <em>{i:arr} ${r[2]}</em>`:''}</dd></div>`;
   return`<section class="wph bpd${dx?' dx':''}" style="--c:${q.c}"><h3 class="wpt"><i>${n}.</i> <span>${q.n}</span></h3><span class="wplv">${q.lvl}</span>`+
    `<div class="wpa">${WSP.img(q.k,q.i,'wpcur')}${WSP.fx(q.k,q.i)}</div>`+
-   `<div class="wpr">${dx?`<div class="wpdt">${q.det}</div>`:`<div class="wpty">${q.type}</div><dl>${q.rows.map(row).join('')}</dl>${WSP.pips(q.i,q.mx)}`}${q.why}${q.btn}</div>`+
+   `<div class="wpr">${dx?`<div class="wpdt">${q.det}</div>`:`<div class="wpty">${q.type}</div><dl>${q.rows.map(row).join('')}</dl>${WSP.pips(q.i,q.mx)}`}${WSP.needs(q)}${q.why}${q.btn}</div>`+
    `<div class="wpx">${nx?`<span class="wpnx" aria-hidden="true">{i:arr}${WSP.img(q.k,q.i+1)}</span>`:''}<button class="du-btn du-btn--compact" aria-expanded="${!!dx}" onclick="BP.more()">${dx?L('Vissza','Back'):L('Részletek','Details')}</button></div>${W.TST?TST.btn():''}</section>`},
  // a nyolcadik kártya: a teljes gép (a kis vásznat a js/bpdraw.js festi)
  whole(tot,sel){return`<button class="du-tile wpc wpal${sel?' sel':''}" style="--c:#e0a34a" onclick="BP.whole()" aria-label="${L('Teljes gép','Whole machine')} – ${tot}%"><b class="wpt"><span class="wplg">${L('Teljes gép','Whole machine')}</span><span class="wpsh">${L('Teljes gép','Machine')}</span></b><canvas id="bpdM" aria-hidden="true"></canvas><span class="wpft"><em>${tot}%</em><i class="wpp"><s class="on" style="flex:${Math.max(1,tot)}"></s><s style="flex:${Math.max(1,100-tot)}"></s></i></span></button>`}

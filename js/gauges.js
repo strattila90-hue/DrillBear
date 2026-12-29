@@ -12,7 +12,7 @@ const lg=(v,mx)=>Math.log10(1+Math.max(0,v))/Math.log10(1+mx);
 const safe=f=>{try{const v=f();return isFinite(v)?v:0}catch(e){return 0}};
 // műszerek: típus, felirat, értékfüggvény (0..1), skála-feliratok, piros zóna kezdete (0..1), kijelzett érték szövege
 const DEF=[
- {k:'fuel',t:'tube',lab:'ÜZEMANYAG',sh:'ÜZEM.',v:()=>safe(()=>S.fuel/Math.max(1e-9,tank())),warnLow:.15},
+ {k:'fuel',t:'tube',lab:'ÜZEMANYAG',sh:'ÜZEM.',v:()=>safe(()=>FRNG.lvl()),warnLow:.15},
  {k:'spg',t:'tube',lab:'PORGEN.',sh:'PORG.',c:['#0b3350','#7fd8ff'],v:()=>safe(()=>W.SPG?cl(S.fuel/SPG.goal(),0,1)*(SPG.glow>.05||SPG.need()?1:0):0),lamp:()=>safe(()=>W.SPG&&SPG.glow>.05?1:0),tap:()=>{try{const p=W.SPG?Math.round(cl(S.fuel/SPG.goal(),0,1)*100):0;toast(W.SPG&&SPG.need()?'{i:vortex} Porszemcse-generátor: tölt, '+p+'% – utána a gép magától indul.':'{i:vortex} Porszemcse-generátor: pihen (csak akkor dolgozik, ha minden üzemanyag elfogyott).')}catch(e){}}},
  {k:'pres',t:'round',rim:'steel',lab:'NYOMÁS',unit:'MPa',v:()=>safe(()=>lg(lerp(PT,Math.max(0,S.depth))*1000,360000)),sc:['0','10','1k','100k'],sp:[0,lg(10,360000),lg(1000,360000),lg(1e5,360000)],red:.82},
  {k:'temp',t:'round',rim:'brass',lab:'HŐMÉRSÉKLET',unit:'°C',v:()=>safe(()=>{const d=Math.max(0,S.depth);const T=W.VOL?VOL.tm(S.x,d,lerp(TT,d)):lerp(TT,d);return Math.sqrt(Math.max(0,T)/6000)}),sc:['0','200','1500','6000'],sp:[0,Math.sqrt(200/6000),Math.sqrt(1500/6000),1],red:.78},

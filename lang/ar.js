@@ -2148,7 +2148,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"تذهب المعادن إلى مخزن الآلة (عداد الحمولة). عند امتلائه يومض زرا العودة والمستودع: اضغط العودة فتصعد الآلة وحدها. افعل ذلك أيضًا عند انخفاض الوقود!",
 "Depot and selling":"المستودع والبيع",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"في المستودع تفرّغ غنيمتك وتبيعها وتوسّع ساحة التخزين والسير والقطار.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"طوّر الآلة في الورشة: المحرك والدرع ورأس الحفر والجنازير ودرع الاحتكاك. وفي الصيانة تصلح كل شيء بزر واحد.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"طوّر الآلة في الورشة: المحرك والدرع ورأس الحفر والجنازير ودرع الاحتكاك. يحتاج التطوير إلى المال ومواد خام من الأعماق، والورشة تحتفظ بها من تلقاء نفسها. وفي الصيانة تصلح كل شيء بزر واحد.",
 "Turning":"الانعطاف",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"الآلة مفصلية. تحت الأرض يبدأ السهم الجانبي انعطافًا خفيفًا. اضغط السهم نفسه مرة أخرى ليصبح الانعطاف أضيق، على ثلاث درجات. وعلى السطح يزيد ذلك السرعة. زر «مسار» ينقلك إلى مسار موازٍ.",
 "Windows and Menu":"النوافذ والقائمة",
@@ -3114,6 +3114,10 @@ W.I18N_PACK={
 "Drive shaft":"عمود الإدارة",
 "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.":"يمتد في العمود الفقري للآلة حتى رأس الحفر، وعند المفصل ينثني معه مفصل كردان.",
 "Elevator":"المصعد",
+"{i:crane} Unloading done. The workshop set aside for upgrades: {0}":"{i:crane} اكتمل التفريغ. احتفظت الورشة للتطوير بـ: {0}",
+"Missing raw material: {0}":"تنقص المادة الخام: {0}",
+"You built this before: it only takes money.":"بنيته من قبل: يحتاج إلى المال فقط.",
+"Money":"المال",
 "Enclosed screws carry the crushed rock from below the grinder to above the hold.":"لوالب مغلقة ترفع الصخر المفتت من تحت الكسارة إلى أعلى المخزن.",
 };
 })(typeof window!=='undefined'?window:globalThis);

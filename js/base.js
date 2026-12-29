@@ -8,7 +8,7 @@ W.HK=W.HK||{};
 W.on=(e,f)=>{/* v7.05: a regisztráló modul neve a Diagnosztika profiljához (js/fprof.js) */if(typeof f==='function'&&f._m===undefined){try{const m=W.MODS;f._m=m&&m.length?m[m.length-1]:''}catch(x){}}(W.HK[e]=W.HK[e]||[]).push(f)};
 W.off=(e,f)=>{const h=W.HK[e];if(h){const i=h.indexOf(f);if(i>=0)h.splice(i,1)}};
 // ---------- mentés ----------
-const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=9;/* v7.97: 8 -> 9 – a mély ásványok tömörebbek: a készlet tömege átváltva, az értéke marad (MIG[8]). */ /* v7.14: 7 -> 8 – a visszaút-verem egyszeri tömörítése (MIG[7]); az adatszerkezet nem változik */
+const KEY='drillup1',BAK='drillup1_bak',BAK2='drillup1_bak2',VER=10;/* v8.19: 9 -> 10 – a fejlesztések alapanyagának polca, S.mt (js/upmat.js) */ /* v7.97: 8 -> 9 – a mély ásványok tömörebbek: a készlet tömege átváltva, az értéke marad (MIG[8]). */ /* v7.14: 7 -> 8 – a visszaút-verem egyszeri tömörítése (MIG[7]); az adatszerkezet nem változik */
 const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{W.localStorage.removeItem(k)}catch(e){}}};
 const isObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const clone=v=>v==null||typeof v!=='object'?v:JSON.parse(JSON.stringify(v));

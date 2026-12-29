@@ -12,7 +12,7 @@ W.MODS=W.MODS||[];W.MODS.push('statgen');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const h=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
- tk(){try{return Math.max(1,tank())}catch(e){return 800}},
+ tk(){try{return Math.max(1,W.FRNG?FRNG.full():tank())}catch(e){return 800}},// v8.19: az üzemi töltet; uránnal a tartály ennek sokezerszerese
  // a töltési cél (kg)
  goal(){return SPG.tk()*SPG.RES},
  // van-e más üzemanyag-forrás (raktár, bázisi tankolás pénzből)

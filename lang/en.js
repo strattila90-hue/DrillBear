@@ -2402,5 +2402,8 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Hajtótengely": "Drive shaft",
 "A gép gerincében fut a fejig. A csuklónál kardán hajlik vele.": "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.",
 "Felvonó": "Elevator",
+"{i:crane} Kirakodás kész. A műhely félretett a fejlesztésekhez: {0}": "{i:crane} Unloading done. The workshop set aside for upgrades: {0}",
+"Hiányzik az alapanyag: {0}": "Missing raw material: {0}",
+"Egyszer már megépítetted: csak pénz kell.": "You built this before: it only takes money.",
 "Zárt csigák viszik a zúzalékot a daráló alól a raktár fölé.": "Enclosed screws carry the crushed rock from below the grinder to above the hold.",
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

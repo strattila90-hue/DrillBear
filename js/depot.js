@@ -62,9 +62,9 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(S.cg).filter(n=>S.cg[n]>0).sort((a,b)=>val1(b)-val1(a)||S.cg[b]-S.cg[a]);
   for(const n of names){if(budget<=0||space<=0)break;const have=S.cg[n],m=Math.min(have,budget,space),fr=m/have,cm=(S.cq[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
    S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
-  DEP.clampCq();
+  DEP.clampCq();if(W.UMT&&UMT.sweep())space=Math.max(0,val('s')-DEP.stock());/* v8.19: ami a fejlesztésekhez kell, a műhely polcára kerül */
   const left=sum(S.cg);DEP.jobT+=dt;
-  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg('{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.');DEP.refresh();return}
+  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg(W.UMT&&UMT.note()||'{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.');DEP.refresh();return}
   if(space<=0){DEP.job=false;msg('{i:crane} A depó megtelt – a maradék a gépen marad. '+(DEP.trainAway()?'A vonat úton van: ha visszaért, adj el és ürítsd újra.':'Adj el vonattal, majd ürítsd újra.'));DEP.refresh()}},
  // a fő gomb: mindig a következő logikus lépés (a képernyő aljára rögzített sávban)
  primary(){const a=DEP.act();if(a.dis)return;a.fn()},

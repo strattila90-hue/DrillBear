@@ -26,7 +26,7 @@ const DESK={s:1,u:1,
  flash(){const f=DESK.fullNow=DESK.full();try{const H=W.HUDDATA,nb=document.querySelectorAll('#nv .du-btn--nav');for(let i=0;i<nb.length;i++){const on=f&&H&&i===H.NAV_DEPOT_I;if(nb[i].classList.contains('nvFull')!==on)nb[i].classList.toggle('nvFull',on)}const hb=DESK.el;if(hb&&hb.classList.contains('hFull')!==f)hb.classList.toggle('hFull',f)}catch(e){}return f},
  want(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on)||document.getElementById('mm'))return false;if(document.body.getAttribute('data-tab')&&document.body.getAttribute('data-tab')!=='0')return false;
   const away=S.depth>1.5||(typeof base==='function'&&!base());return !!away}catch(e){return false}},
- urg(){try{const fmax=typeof T!=='undefined'&&T[S.u.t]?T[S.u.t][1]:800,fl=S.fuel/fmax,hp=S.hp/100;if(fl<.15||hp<.25)return 2;if(fl<.3||hp<.45)return 1}catch(e){}return 0},
+ urg(){try{const fl=FRNG.lvl(),hp=S.hp/100;if(fl<.15||hp<.25)return 2;if(fl<.3||hp<.45)return 1}catch(e){}return 0},
  ui(){const st=document.getElementById('stage');if(!st)return;let b=document.getElementById('homeBig');
   if(!b){b=document.createElement('button');b.id='homeBig';b.className='du-btn du-btn--primary';b.type='button';
    b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path class="hR" d="M4 15 16 5l12 10"/><path class="hW" d="M8 13v13h16V13"/><path class="hD" d="M14 26v-7h4v7"/><path class="hA" d="M16 30v-8m-3.5 3 3.5-3.5 3.5 3.5"/></svg><span class="hT"><b>HAZA</b><small>vissza a bázisra</small></span>';
