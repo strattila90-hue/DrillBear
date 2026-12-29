@@ -1,4 +1,4 @@
-# TERV – új műszerek és gáztartály (jóváhagyásra vár)
+# TERV – új műszerek és gáztartály (jóváhagyva, elkészült a v8.13-ban)
 
 Képek: `docs/terv_muszerek/` (`laptop_tele.jpg`, `laptop_lefuvat.jpg`, `telefon_tele.jpg`, `allapotok.jpg`).
 A `proto.js.txt` a látványterv eldobható rajzoló kódja: mintának jó, a játékba nem kerül be változatlanul.
@@ -45,5 +45,5 @@ Módosul: `js/drillui.js` (`ins()`, `gauges`, riasztás gombja), `js/drivehaz.js
 - Esetek: 0 K / 0 m³ védelem, `NaN` a mentésben, koppintás üres tartálynál, kétszeri koppintás, szünet, HAZA, csörlő, túloldal, Sandbox, próbaverzió, 320 px széles kijelző, leghosszabb nyelv.
 - `tests/`: töltődés (normál, 0, maximum), lefúvatás, offline kimaradás, régi mentés, 12 nyelv, laptop- és telefonképek.
 
-## 5. Eldöntendő
-Mi történjen, ha a tele tartályt nem ürítik ki? A: 20%-kal lassabb fúrás, gázzsebben gázveszély (javasolt). B: semmi, a szelep magától lefúj. C: a páncél is sérül.
+## 5. Eldöntve (tulajdonosi döntés): A változat
+Mi történjen, ha a tele tartályt nem ürítik ki? **A: 20%-kal lassabb fúrás, gázzsebben gázveszély.** Elvetve – B: semmi, a szelep magától lefúj. C: a páncél is sérül.

@@ -7,7 +7,7 @@ sb.EPI.off=true;/* v7.99: az átvezetők nem futnak; a jelek és a réteghelyzet
 const MS=[100,400,1000,2000,4000,10000,20000,35000,100000,200000,410000,660000,1e6,2e6,2.7e6,2.89e6,4e6,5.15e6,6.3709e6];
 let t=0,mi=0,why={},act={drill:0,fall:0,home:0,base:0,lift:0,wait:0},visits=0,lost=0,log=[],inc=0,wall=Date.now();
 const H=t=>(t/3600).toFixed(2)+' ó';const out=s=>{log.push(H(t)+' '+s);if(VERB)console.log(H(t),s)};
-function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(sb.DEP.job)sb.DEP.step(.1);sb.WRN.cur=null;sb.SGN.frame(.1);sb.LEV.frame(.1)}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
+function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(sb.DEP.job)sb.DEP.step(.1);sb.WRN.cur=null;sb.SGN.frame(.1);sb.LEV.frame(.1);if(sb.GTK.stage()===2)sb.GTK.tap()}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
  while(mi<MS.length&&S().max>=MS[mi]){out('*** '+(MS[mi]/1000)+' km  látogatás '+visits+'  szintek '+JSON.stringify(S().u)+' lift '+sb.LIFT.n()+' pénz '+S().cash.toExponential(2));mi++}}
 const over=()=>Date.now()-wall>LIM*1000||S().won;
 const CAT={d:T.D,h:T.H,t:T.T,c:T.C,f:T.HD};

@@ -1,11 +1,11 @@
 /* DrillUp Core Quest – a Fúrás képernyő fedélzeti vezérlőfelülete (v5.83).
    Öt terület: A) felső állapotsáv (idő, mélység, oldaltávolság, páncél, rendszerállapot), B) szabad játéktér (a műszeroszlop a pultba került),
-   C) műszerfal (nyomás, hőmérséklet, raktár, fúrófej – egyforma órák, alattuk valós érték + zöld/sárga/piros állapotlámpa),
+   C) műszerfal (nyomás, hőmérséklet, raktár, fúrófej – két kettős óra élő képekkel, köztük a gáztartály),
    D) vezérlőpult csoportokba rendezve (MOZGÁS: joystick + állapot · FÚRÁS: fordulat, terhelés, fej · ENERGIA: üzemanyag, PORG., motor,
    generátor, HYD · MŰVELETEK: szonda, felszín, zuhanófék), E) alsó navigáció (változatlan).
    Riasztási rendszer: a meglévő jelzések (WRN előrejelzés, HZH veszélylámpák, hidraulika, páncél, fúrófej, fordulat, oxigén, üzemanyag, raktár)
    egy prioritásos listában: kritikus > túlmelegedés > nyomás > üzemanyag > meghibásodás > egyéb. A legsúlyosabb a felső sávban, a lista
-   a rendszerállapot-gombra koppintva. Művelet csak a játék meglévő függvényeivel és csak koppintásra történik ([home] haza, fék BE, szellőztetés, tankolás).
+   a rendszerállapot-gombra koppintva. Művelet csak a játék meglévő függvényeivel és csak koppintásra történik ([home] haza, fék BE, lefúvatás, tankolás).
    v5.84 (nagyobb játéktér): a műszerfal egysoros, tömör sávvá csukható (alacsony kijelzőn alapból az – a [caretD] gomb nyitja, a választás megmarad),
    a játéktér kerek eszközgombjai ([film] fülke [eye] [cap]) egyetlen eszközgomb mögé kerülnek, vékonyabb a felső sáv és a HAZA gomb,
    a páncél-kisablak pedig – mert a felső sáv és a műszerfal már mutatja – telefonon alapból rejtett (a [eye] Kijelzők listából visszakapcsolható).
@@ -20,15 +20,17 @@ const GN={drl:['FÚRÁS','DRILLING'],en:['ENERGIA','POWER'],ops:['MŰVELETEK','O
 // riasztási kategóriák (sorrend = prioritás azonos szinten belül)
 const CAT={crit:[0,'Kritikus veszély','Critical danger'],heat:[1,'Túlmelegedés','Overheating'],pres:[2,'Nyomásprobléma','Pressure problem'],
  fuel:[3,'Üzemanyaghiány','Fuel shortage'],fault:[4,'Meghibásodás','Malfunction'],other:[5,'Egyéb figyelmeztetés','Other warning']};
-const IVI={pres:'press',temp:'temp',cargo:'box',bit:'drill'};// összecsukott műszer-lapka ikonja keskeny kijelzőn (a felirat helyett)
-const INS=['pres','temp','cargo','bit'],PAIR=[['pres','temp'],['cargo','bit']],SH={pres:['NYOM.','PRES.'],temp:['HŐ','TEMP'],cargo:['RAKTÁR','CARGO'],bit:['FEJ','BIT']};
+const IVI={pres:'press',temp:'temp',cargo:'box',bit:'drill',gas:'cloud'};// összecsukott műszer-lapka ikonja keskeny kijelzőn (a felirat helyett)
+const INS=['pres','temp','gas','cargo','bit'],PAIR=[['pres','temp'],['cargo','bit']],SH={pres:['NYOM.','PRES.'],temp:['HŐ','TEMP'],cargo:['RAKTÁR','CARGO'],bit:['FEJ','BIT'],gas:['GÁZ','GAS']};
 const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- sablon-darabok (az index.html vDrill hívja) ----------
  h6(k){const g=GN[k];return g?`<h6 class="cH">${L(g[0],g[1])}</h6>`:''},
  grp(k,html){return`<div class="cGrp c-${k}">${CDK.h6(k)}${html}</div>`},
  ins(){const D=W.GAU?GAU.DEF:[],mi=CDK.mini(),iv=k=>`<div class="dIv" id="dIv_${k}" data-k="${k}" onclick="void 0" aria-label="${L(SH[k][0],SH[k][1])}"><i></i><small><b class="dIvT">${L(SH[k][0],SH[k][1])}</b><b class="dIvI">{i:${IVI[k]}}</b></small><span></span></div>`;
   return`<div class="cGrp c-ins${mi?' mini':''}" id="cIns">${CDK.h6('ins')}<button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact cTg" id="cTg" aria-expanded="${!mi}" aria-label="${CDK.tgLab(mi)}">${mi?'{i:caretD}':'{i:caretU}'}</button><div class="dGr hudI">`+PAIR.map(([a,b])=>{const da=D.find(q=>q.k===a),db=D.find(q=>q.k===b);if(!da||!db)return'';
-   return`<div class="dIn" data-k="${a}"><canvas class="dG" data-k="${a}" data-b="${b}" role="button" aria-label="${da.lab} · ${db.lab}" onclick="void 0"></canvas>${iv(a)}${iv(b)}</div>`}).join('')+'</div></div>'},
+   return`<div class="dIn" data-k="${a}"><canvas class="dG" data-k="${a}" data-b="${b}" role="button" aria-label="${da.lab} · ${db.lab}" onclick="void 0"></canvas>${iv(a)}${iv(b)}</div>`}).join(W.GTK?CDK.gasTile()+iv('gas'):'')+'</div></div>'},
+ // v8.13: a gáztartály kijelzője a két óra között; a második vászon a kicsapó gőzé (render/gastank.js). Összecsukva egy lapka (iv)
+ gasTile(){return`<button type="button" class="du-ctl dGt" id="dGt" aria-label="${L('Gáztartály lefúvatása','Blow off the gas tank')}"><canvas></canvas><canvas class="dGtJ" aria-hidden="true"></canvas></button>`},
  // ---------- v5.85: a teljes pult (az index.html vDrill hívja) ----------
  // MŰSZERFAL (2 kettős óra: NYOMÁS|HŐ, RAKTÁR|FEJ) · MOZGÁS (joystick) | FÚRÁS (automata fordulat, terhelés) + MŰVELETEK (szonda) · ENERGIA (2-az-1-ben tartály, MOTOR és GENERÁTOR billenőkapcsoló, HYD) | ZUHANÓFÉK (függőleges tolókar)
  // v5.90: tömör pult – a képernyő ~24%-a (korábban ~40%)
@@ -80,10 +82,10 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // a négy fő műszer: kijelzett szöveg + állapot (0 zöld, 1 sárga, 2 piros)
  insData(){const o={},c=CDK.calc(),h=CDK.armor();
   if(c){const P=num(c.P,0),T=num(c.Tm,0),rp=h&&h[2]?P/h[2]:0,rt=h&&h[1]?T/h[1]:0;
-   o.pres={t:P<1?Math.round(P*1000)+' MPa':dec(P,2)+' GPa',n:P<1?String(Math.round(P*1000)):dec(P,P<10?2:P<100?1:0),u:P<1?'MPa':'GPa',s:rp>=1?2:rp>=.85?1:0};o.temp={t:Math.round(T)+' °C',n:String(Math.round(T)),u:'°C',s:rt>=1?2:rt>=.85?1:0}}
+   o.pres={r:rp,t:P<1?Math.round(P*1000)+' MPa':dec(P,2)+' GPa',n:P<1?String(Math.round(P*1000)):dec(P,P<10?2:P<100?1:0),u:P<1?'MPa':'GPa',s:rp>=1?2:rp>=.85?1:0};o.temp={t:Math.round(T)+' °C',n:String(Math.round(T)),u:'°C',s:rt>=1?2:rt>=.85?1:0}}
   else{o.pres={t:'–',s:0};o.temp={t:'–',s:0}}
   let f=0;try{const d=W.GAU&&GAU.DEF.find(q=>q.k==='cargo');f=d?cl(num(d.v(),0),0,1):0}catch(e){}o.cargo={t:Math.round(f*100)+'%',u:'{i:'+IVI.cargo+'}',s:f>=.98?2:f>=.8?1:0};
-  const w=cl(num(typeof S!=='undefined'?S.hw:0,0),0,100);o.bit={t:L('kopás ','wear ')+Math.round(w)+'%',m:Math.round(w)+'%',n:Math.round(w)+'%',u:'{i:'+IVI.bit+'}',s:w>=80?2:w>=60?1:0};return o},
+  const w=cl(num(typeof S!=='undefined'?S.hw:0,0),0,100);o.bit={t:L('kopás ','wear ')+Math.round(w)+'%',m:Math.round(w)+'%',n:Math.round(w)+'%',u:'{i:'+IVI.bit+'}',s:w>=80?2:w>=60?1:0};if(W.GTK)o.gas={t:GTK.bar(),s:GTK.stage()};return o},
  // fúrási terhelés: a mostani kőzet keménysége a fúrófej határához képest (ugyanaz, mint a Fúrófej-lap „Terhelés” sora)
  loadData(){try{const c=CDK.calc();if(!c||typeof LY==='undefined'||typeof HR==='undefined')return null;const li=LY.indexOf(c.L),hd=HR[li],cp=W.BIT&&BIT.cap?BIT.cap():(typeof HD!=='undefined'&&HD[S.u.f]?HD[S.u.f][1]:0);
   if(!(hd>0)||!(cp>0))return null;const r=hd/cp;return{r,s:r>1?2:r>.8?1:0}}catch(e){return null}},
@@ -119,10 +121,12 @@ const CDK={vis:false,acc:0,A:[],open:false,
   try{if(W.HZH){const v=HZH.vals(),Ls=HZH.lamps(v),T=HZH.TX||{};for(const l of Ls){if(!l.lv)continue;
     if(l.k==='rock')add('rock','pres',l.lv===2?3:2,'{i:warn}',L(T.rock||'Kőzetütés-kockázat','Rock burst risk'),l.txt);
     else if(l.k==='conv')add('conv','pres',l.lv===2?3:2,'{i:squeeze}',L(T.conv||'Falösszenyomódás','Wall convergence'),l.txt);
-    else if(l.k==='gas')add('gas','other',l.lv===2?3:2,'{i:cloud}',L('Gáz','Gas'),l.txt+' ppm',W.DRV&&DRV.vent?()=>{try{DRV.vent()}catch(e){}}:null,L('{i:wind} Szellőztetés','{i:wind} Ventilate'));
+    else if(l.k==='gas')add('gas','other',l.lv===2?3:2,'{i:cloud}',L('Gáz','Gas'),l.txt+' ppm',W.GTK?()=>{try{GTK.tap(true)}catch(e){}}:null,L('{i:wind} Lefúvatás','{i:wind} Blow off'));
     /* v5.93: vízbetörés nem riaszt */}
    const hy=HZH.hyd(v.hydraulicTempC,v.hydraulicLeakRate);if(hy.lv||hy.leak)add('hyd','fault',hy.lv===2||hy.leak?2:1,'{i:oil}',hy.leak?L('Hidraulika: szivárgás / túlhevülés','Hydraulics: leak / overheating'):L('Hidraulika meleg','Hydraulics hot'),hy.t+' °C');
    const o2=v.oxygenPct;if(typeof o2==='number'&&isFinite(o2)){if(o2<10)add('o2','crit',3,'{i:o2}',L('Oxigén kritikus','Oxygen critical'),Math.round(o2)+'%');else if(o2<30)add('o2','other',2,'{i:o2}',L('Kevés oxigén','Low oxygen'),Math.round(o2)+'%')}}}catch(e){}
+  // v8.13: tele gáztartály (js/gastank.js)
+  try{if(W.GTK&&GTK.stage()===2)add('gtk','other',1,'{i:cloud}',L('Megtelt a gáztartály','Gas tank full'),L('a fúrás 20%-kal lassabb','drilling is 20% slower'),()=>{try{GTK.tap()}catch(e){}},L('{i:wind} Lefúvatás','{i:wind} Blow off'))}catch(e){}
   // fúrófej és fordulat
   try{const w=num(S.hw,0);if(w>=60)add('bit','fault',w>=95?3:w>=80?2:1,'{i:pick}',L('Fúrófej kopás','Drill bit wear'),Math.round(w)+'% · '+L('csere / javítás a Műhelyben','replace / repair in the Workshop'))}catch(e){}
   try{if(W.RPM&&RPM.ov&&RPM.ov()>0&&S.st!=='idle'&&S.mode==='drill')add('rpm','fault',2,'{i:gear}',L('Túl nagy fordulat','RPM too high'),L('a fúrófej gyorsan kopik – csökkentsd a fordulatot','the bit wears fast – lower the RPM'))}catch(e){}
@@ -156,7 +160,8 @@ const CDK={vis:false,acc:0,A:[],open:false,
    if(b)CDK.set(b,'la',L('Rendszerállapot – riasztások listája','System status – list of alarms'),'title');
    try{CDK.fit(s);const r=s.getBoundingClientRect();const v=(W.DESK&&DESK.wide?24:Math.round(r.bottom))+'px';/* széles kijelzőn a fejléc nem a világ fölött van */if(CDK.tpb!==v){CDK.tpb=v;document.documentElement.style.setProperty('--tpb',v)}}catch(e){}}
   // műszerfal-értékek
-  const I=CDK.insData(),gI=document.getElementById('cIns'),mi=gI&&gI.classList&&gI.classList.contains?gI.classList.contains('mini'):CDK.mini();for(const k of INS){const e=document.getElementById('dIv_'+k);if(!e)continue;const o=I[k]||{t:'–',s:0};CDK.set(e,'ic'+k,'dIv s'+o.s,'className');CDK.set(e.lastChild,'it'+k,mi&&o.m?o.m:o.t)}
+  const I=CDK.insData(),gI=document.getElementById('cIns'),mi=gI&&gI.classList&&gI.classList.contains?gI.classList.contains('mini'):CDK.mini();for(const k of INS){const e=document.getElementById('dIv_'+k);if(!e)continue;const o=I[k]||{t:'–',s:0};CDK.set(e,'ic'+k,'dIv s'+o.s+(k==='gas'&&o.s===2&&W.NTF?NTF.cls(!GTK.on):''),'className');CDK.set(e.lastChild,'it'+k,mi&&o.m?o.m:o.t)}
+  const gt=document.getElementById('dGt');if(gt&&W.GTK)CDK.set(gt,'gt','du-ctl dGt'+(W.NTF?NTF.cls(GTK.stage()===2&&!GTK.on):''),'className');
   const ld=CDK.loadData(),li=document.getElementById('dLbI'),lv=document.getElementById('dLv');if(li&&lv){const w=ld?Math.round(cl(ld.r,0,1.25)/1.25*100)+'%':'0%';if(li.style.width!==w)li.style.width=w;CDK.set(li,'lsc','s'+(ld?ld.s:0),'className');CDK.set(lv,'lv',ld?Math.round(ld.r*100)+'%':'–')}
   const bw=document.getElementById('dBw');if(bw){const o=I.bit;CDK.set(bw,'bw',L('FEJ ','BIT ')+Math.round(cl(num(S.hw,0),0,100))+'%');CDK.set(bw,'bwc','dBw s'+o.s,'className')}
   const js=document.getElementById('jSt');if(js)CDK.set(js,'js',CDK.jText());CDK._I=I;
@@ -172,92 +177,8 @@ const CDK={vis:false,acc:0,A:[],open:false,
   if(p._h!==h){p._h=h;p.innerHTML=h}}
 };
 W.CDK=CDK;
-// ---------- v5.90: kettős (2 az 1-ben) műszer – közös tengely, bal félív = az első érték, jobb félív = a második (mint a hajók iker-óráin) ----------
-// A számlap (keret, ívek, osztás, feliratok) előre rajzolva, képkockánként csak a két mutató, a lámpák és az értékek.
-const TAU=Math.PI*2,TL0=-Math.PI+.12,TL1=-Math.PI/2-.1,TR0=-.12,TR1=-Math.PI/2+.1;
-const GD={nd:{},key:{},face:{},last:0,tk:''};
-function rr(x,a,b,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else{x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}}
-const GG={px:0,py:0,R:0};// újrahasznosított geometria (nincs képkockánkénti objektum)
-// széles óra: a két érték nagy számmal a számlap két oldalán, a félkör középen; keskenyen az értékek a forgáspont alatti sávban
-const G2S=42,g2Wide=(w,h)=>w>=h*1.9&&w>=2*G2S+60;
-function g2Geo(w,h){if(g2Wide(w,h)){const S=Math.max(G2S,w*.2);GG.R=Math.max(14,Math.min(h-20,w/2-10-S));GG.px=w/2;GG.py=Math.min(h-6,h/2+GG.R/2+3);return GG}const py=h-(h>150?30:22);GG.px=w/2;GG.py=py;GG.R=Math.max(14,Math.min(py-10,w/2-12));return GG}
-// s = 0: bal félív (lentről felfelé nő), s = 1: jobb félív (lentről felfelé nő)
-function g2an(s,v){return s?TR0+(TR1-TR0)*v:TL0+(TL1-TL0)*v}
-function g2arc(x,G,r,s,v0,v1){const a=g2an(s,v0),b=g2an(s,v1);x.beginPath();x.arc(G.px,G.py,r,Math.min(a,b),Math.max(a,b));x.stroke()}
-// Kettős műszer (újradizájn F3): bronz tok szegecsekkel, pergamen számlap tustinta skálával, kúpos mutató, üveg-csillanás.
-// Minden statikus réteg (tok, számlap, skála, felirat; illetve agy + üveg) méretenként egyszer készül el, gyorsítótárból
-// rajzolódik; a képkockánként futó ág csak a mutatót, a lámpát és az értéket rajzolja – objektum- és szöveg-allokáció nélkül.
-// A színek a ui/tokens.css tokenjeiből jönnek (a felület újraépítésekor olvasva).
-/* v8.10: nagy számlapon (széles kijelző) nagyobb felirat és érték */const BIGR=88,FNLB='700 16px "JetBrains Mono",ui-monospace,monospace',FNVB='700 19px "JetBrains Mono",ui-monospace,monospace';
-const FNI='700 15px "JetBrains Mono",ui-monospace,monospace',FNW='700 16px "JetBrains Mono",ui-monospace,monospace',FNB='700 22px "JetBrains Mono",ui-monospace,monospace',FN=[],FNL='700 11px "JetBrains Mono",ui-monospace,monospace';for(let i=0;i<=2;i++)FN[i]='700 '+(11+i*.5)+'px "JetBrains Mono",ui-monospace,monospace';
-const PAL={};
-function tok(n,f){try{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f}catch(e){return f}}
-function palRead(){PAL.b3=tok('--c-bronze-300','#C9A774');PAL.b5=tok('--c-bronze-500','#9C7A4D');PAL.b6=tok('--c-bronze-600','#7D5E3A');PAL.b7=tok('--c-bronze-700','#5C4428');
- PAL.p1=tok('--c-parchment-100','#F7EFE2');PAL.p2=tok('--c-parchment-200','#EDE2CC');PAL.p4=tok('--c-parchment-400','#C8B898');PAL.p6=tok('--c-parchment-600','#9A8B70');
- PAL.ink=tok('--c-ink','#19110A');PAL.i9=tok('--c-iron-950','#0E0F11');PAL.i7=tok('--c-iron-700','#25282E');PAL.cu3=tok('--c-copper-300','#ECC078');PAL.cu7=tok('--c-copper-700','#8A5319');
- PAL.ok=tok('--c-gauge-green','#8FD06A');PAL.am=tok('--c-gauge-amber','#F0B44A');PAL.rd=tok('--c-gauge-red','#E2553D')}
-function rivet(x,px,py,r){const g=x.createRadialGradient(px-r*.35,py-r*.35,0,px,py,r);g.addColorStop(0,PAL.p1);g.addColorStop(.45,PAL.b3);g.addColorStop(1,PAL.b7);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}
-function gFace2(da,db,w,h,dp){const c=document.createElement('canvas');c.width=Math.round(w*dp);c.height=Math.round(h*dp);const x=c.getContext('2d');if(!x)return c;x.scale(dp,dp);palRead();
- const G=g2Geo(w,h),RW=G.R+5;
- // tok: szálcsiszolt bronz keret, belső élfény, négy szegecs
- let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,PAL.b3);g.addColorStop(.35,PAL.b5);g.addColorStop(1,PAL.b7);x.fillStyle=g;rr(x,0,0,w,h,6);x.fill();
- x.strokeStyle=PAL.ink;x.lineWidth=1;rr(x,.5,.5,w-1,h-1,6);x.stroke();
- if(W.DPLR){x.save();rr(x,0,0,w,h,6);x.clip();DPLR.soil(x,0,0,w,h,1);g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,244,210,.22)');g.addColorStop(.4,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(20,10,2,.5)');x.fillStyle=g;x.fillRect(0,0,w,h);x.restore()}
- x.globalAlpha=.55;x.strokeStyle=PAL.p1;rr(x,1.5,1.5,w-3,h-3,5);x.stroke();x.globalAlpha=1;
- rivet(x,5,5,2);rivet(x,w-5,5,2);rivet(x,5,h-5,2);rivet(x,w-5,h-5,2);
- // számlap-ablak: vastag sárgaréz gyűrű, sötét mélyedés, benne pergamen félkorong
- g=x.createLinearGradient(G.px-RW,G.py-RW,G.px+RW,G.py);g.addColorStop(0,'#fff0c4');g.addColorStop(.35,'#c08a3e');g.addColorStop(1,'#4a2f0e');x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW+4.5,Math.PI,TAU);x.lineTo(G.px+RW+4.5,G.py+3);x.lineTo(G.px-RW-4.5,G.py+3);x.closePath();x.fill();
- x.fillStyle=PAL.ink;x.beginPath();x.arc(G.px,G.py,RW+2,Math.PI,TAU);x.lineTo(G.px+RW+2,G.py+3);x.lineTo(G.px-RW-2,G.py+3);x.closePath();x.fill();
- g=x.createRadialGradient(G.px-RW*.25,G.py-RW*.55,RW*.1,G.px,G.py-RW*.2,RW*1.1);g.addColorStop(0,PAL.p1);g.addColorStop(.7,PAL.p2);g.addColorStop(1,PAL.p4);
- x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.lineTo(G.px+RW,G.py+1);x.lineTo(G.px-RW,G.py+1);x.closePath();x.fill();
- if(W.DPLR){x.save();x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.clip();DPLR.soil(x,G.px-RW,G.py-RW,RW*2,RW,.42);x.restore()}
- // a gyűrű árnyéka a számlapon
- g=x.createRadialGradient(G.px+1,G.py+3,RW*.62,G.px,G.py,RW);g.addColorStop(0,'rgba(20,10,2,0)');g.addColorStop(1,'rgba(20,10,2,.62)');x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.fill();
- // értéksáv: vasfekete mélyedés a forgáspont alatt
- const wide=g2Wide(w,h);x.strokeStyle=PAL.b7;x.lineWidth=1;
- if(wide){const bw=G.px-G.R-16;for(let s=0;s<2;s++){const X=s?w-5-bw:5;x.fillStyle=PAL.i9;rr(x,X,20,bw,h-25,4);x.fill();rr(x,X+.5,20.5,bw-1,h-26,4);x.stroke()}}
- else{x.fillStyle=PAL.i9;rr(x,6,G.py+4,w-12,h-G.py-8,3);x.fill();rr(x,6.5,G.py+4.5,w-13,h-G.py-9,3);x.stroke()}
- for(let s=0;s<2;s++){const d=s?db:da,red=d.red||1;
-  x.lineCap='butt';x.globalAlpha=.55;x.strokeStyle=PAL.ok;x.lineWidth=2.5;g2arc(x,G,G.R-3,s,0,red);x.globalAlpha=1;
-  if(d.red){x.strokeStyle=PAL.rd;x.lineWidth=4;g2arc(x,G,G.R-3,s,red,1)}
-  x.strokeStyle=PAL.ink;for(let i=0;i<=10;i++){const a=g2an(s,i/10),m=i%5===0,l=m?6.5:3.5;x.lineWidth=m?1.6:.9;x.beginPath();x.moveTo(G.px+Math.cos(a)*(G.R+1),G.py+Math.sin(a)*(G.R+1));x.lineTo(G.px+Math.cos(a)*(G.R+1-l),G.py+Math.sin(a)*(G.R+1-l));x.stroke()}
-  // felirat a félív belsejében (HUD-padló: 11px)
-  if(!wide){x.fillStyle=PAL.ink;x.font=G.R>BIGR?FNLB:FNL;x.textAlign='center';x.textBaseline='middle';x.fillText(L(SH[d.k][0],SH[d.k][1]),G.px+(s?1:-1)*G.R*.5,G.py-G.R*.36,G.R*.78)}}
- // elválasztó a két félív és a két érték között
- x.strokeStyle=PAL.ink;x.globalAlpha=.5;x.lineWidth=1;x.beginPath();x.moveTo(G.px+.5,G.py-RW);x.lineTo(G.px+.5,G.py-G.R+8);x.stroke();x.globalAlpha=1;
- if(!wide){x.strokeStyle=PAL.b7;x.beginPath();x.moveTo(G.px+.5,G.py+7);x.lineTo(G.px+.5,h-7);x.stroke()}
- return c}
-// fedőréteg: mutatóagy (sárgaréz) és – ha nincs nyugodt kép – üveg-csillanás a számlap bal felső részén
-function gGlass2(w,h,dp){const c=document.createElement('canvas');c.width=Math.round(w*dp);c.height=Math.round(h*dp);const x=c.getContext('2d');if(!x)return c;x.scale(dp,dp);
- const G=g2Geo(w,h),RW=G.R+5;
- {x.save();x.beginPath();x.arc(G.px,G.py,RW,Math.PI,TAU);x.closePath();x.clip();
-  let g=x.createLinearGradient(G.px-RW,G.py-RW,G.px+RW*.2,G.py-RW*.1);g.addColorStop(0,'rgba(255,255,255,.42)');g.addColorStop(.5,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(255,255,255,0)');
-  x.fillStyle=g;x.beginPath();x.ellipse(G.px-RW*.35,G.py-RW*.72,RW*.85,RW*.32,-.38,0,TAU);x.fill();
-  x.globalAlpha=.18;x.strokeStyle='#fff';x.lineWidth=1;x.beginPath();x.arc(G.px,G.py,RW-2.5,Math.PI*1.08,Math.PI*1.42);x.stroke();x.restore()}
- const g=x.createRadialGradient(G.px-1.4,G.py-1.4,0,G.px,G.py,5);g.addColorStop(0,PAL.p1);g.addColorStop(.4,PAL.cu3);g.addColorStop(1,PAL.cu7);
- x.fillStyle=g;x.beginPath();x.arc(G.px,G.py,4.6,0,TAU);x.fill();x.strokeStyle=PAL.ink;x.lineWidth=.8;x.stroke();
- return c}
-function needle2(x,G,a,len,col){const ca=Math.cos(a),sa=Math.sin(a),tl=Math.min(len*.2,12),bw=2.1;
- // árnyék, majd a kúpos mutató ellensúlyos farokkal
- for(let p=0;p<2;p++){const ox=p?0:1.2,oy=p?0:1.8;x.fillStyle=p?col:'rgba(0,0,0,.3)';x.beginPath();
-  x.moveTo(G.px+ox+ca*len,G.py+oy+sa*len);x.lineTo(G.px+ox-sa*bw,G.py+oy+ca*bw);x.lineTo(G.px+ox-ca*tl-sa*bw*1.3,G.py+oy-sa*tl+ca*bw*1.3);
-  x.lineTo(G.px+ox-ca*tl+sa*bw*1.3,G.py+oy-sa*tl-ca*bw*1.3);x.lineTo(G.px+ox+sa*bw,G.py+oy-ca*bw);x.closePath();x.fill()}}
-function gDraw2(cv,da,db,va,vb,oa,ob,force){const r=cv.getBoundingClientRect();if(!(r.width>4&&r.height>4))return;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=r.width,h=r.height,W2=Math.round(w*dp),H2=Math.round(h*dp);
- const fid=da.k+'|'+db.k,fk=fid+':'+W2+'x'+H2+':'+(EN()?1:0);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;force=true}
- if(!GD.face[fid]||GD.face[fid].k!==fk){GD.face[fid]={k:fk,c:gFace2(da,db,w,h,dp),g:gGlass2(w,h,dp)};force=true}
- const key=va.toFixed(3)+'|'+vb.toFixed(3)+'|'+oa.t+'|'+oa.s+'|'+ob.t+'|'+ob.s;if(!force&&GD.key[fid]===key)return;GD.key[fid]=key;
- const x=cv.getContext('2d');if(!x)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W2,H2);x.drawImage(GD.face[fid].c,0,0);x.setTransform(dp,0,0,dp,0,0);
- const G=g2Geo(w,h),wide=g2Wide(w,h),bw=G.px-G.R-16;
- for(let s=0;s<2;s++){const o=s?ob:oa,a=g2an(s,cl(s?vb:va,0,1.02));
-  needle2(x,G,a,G.R-2,o.s>=2?PAL.rd:PAL.ink);
-  // állapotlámpa a saját felső sarkában (nyugodt képben izzás nélkül)
-  const lc=o.s>=2?PAL.rd:o.s===1?PAL.am:PAL.ok,lx=wide?(s?w-5-bw/2:5+bw/2):s?w-11:11;x.fillStyle=PAL.ink;x.beginPath();x.arc(lx,11,4.4,0,TAU);x.fill();
-  x.fillStyle=lc;x.shadowColor=lc;x.shadowBlur=5;x.beginPath();x.arc(lx,11,3.2,0,TAU);x.fill();x.shadowBlur=0;
-  // érték a saját fél alján: 11–12px, keskenyebb helyen vízszintesen sűrítve (maxWidth), nem kisebb betűvel
-  x.fillStyle=o.s>=2?PAL.rd:o.s===1?PAL.am:PAL.p2;x.textAlign='center';
-  if(wide){const big=h>90;x.textBaseline='middle';x.font=big?FNB:FNW;x.fillText(o.n||o.t,lx,o.u?h*.5+1:h*.5+7,bw-4);if(o.u){x.fillStyle=PAL.b3;x.font=o.u.charCodeAt(0)===123?FNI:FNL;x.fillText(o.u,lx,h*.5+(big?22:16),bw-4)}}
-  else{x.textBaseline='alphabetic';x.font=G.R>BIGR?FNVB:FN[w<100?0:2];x.fillText(w<140&&o.m?o.m:o.t,G.px+(s?1:-1)*w/4+(s?-2:2),h-(h>150?9:7),w/2-14)}}
- x.setTransform(1,0,0,1,0,0);x.drawImage(GD.face[fid].g,0,0)}
+// ---------- a műszerfal rajza: a két kettős óra render/dials.js (DIAL), a gáztartály render/gastank.js (GTKR) ----------
+const GD={nd:{},tk:''},rr=(x,a,b,w,h,r)=>DIAL.rr(x,a,b,w,h,r);
 // a hatótáv számlálója: a szöveg csak változáskor íródik
 function fmDraw(t){const b=document.getElementById('dFmV');if(!b||!W.FRNG)return;const q=FRNG.text(FRNG.m()),e=document.getElementById('dFm');CDK.set(b,'fm',q[0]);CDK.set(document.getElementById('dFmU'),'fu',q[1]);CDK.set(e,'fc','dFm'+(t.low?' low':'')+(q[0].length>4?' lg':''),'className')}
 function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;const t=CDK.tkData();fmDraw(t);const r=c.getBoundingClientRect();if(!(r.width>4&&r.height>4))return;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),w=r.width,h=r.height,W2=Math.round(w*dp),H2=Math.round(h*dp);
@@ -272,7 +193,7 @@ function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;cons
  if(!t.act){x.fillStyle='#ff4a36';x.fillRect(Math.round(L0+ww*RANGEDATA.LOW),2,2,h-4)}
  x.fillStyle='rgba(255,255,255,.12)';x.fillRect(L0,3,ww,3);x.restore();
  const lb=document.getElementById('dTkV');if(lb){const s=(t.act?'{i:vortex} ':'{i:fuel} ')+Math.round(v*100)+'%';if(lb._v!==s){lb._v=s;lb.textContent=s}}}
-CDK.gDraw=gDraw2;CDK.g2an=g2an;CDK.tkDraw=tkDraw;
+CDK.g2an=W.DIAL&&DIAL.an;CDK.tkDraw=tkDraw;
 // ---------- a zuhanás előrejelzése: a játéktér bal felső kis kijelzője (js/tunnels.js) és a csippanás innen olvas ----------
 // NET.eta(): hány mp múlva kell legkésőbb a zuhanóféket BE kapcsolni, hogy a gép ne csapódjon be (1 mp tartalék a reakcióra). Csak olvas, a fizikát nem módosítja.
 const MS=()=>{const u=W.I18N_UNITS;return u&&u.m&&u.s&&W.I18N&&I18N.lang!=='hu'?u.m+'/'+u.s:'m/s'};
@@ -300,11 +221,13 @@ CDK.fallTx=function(){const st=ctState(),v=Math.round(num(W.NET&&NET.vz,0)),m=st
  CT.a=v+' '+MS();CT.m=m>=0?'{i:down} '+DPT.fmt(m):'';const I=ctInfo(st);CT.c=I.lc;CT.b=st.k==='cd'?L('FÉK BE','BRAKE ON IN')+' '+dec(t/10,1)+L(' mp',' s'):st.k==='now'||st.k==='late'||st.k==='brkX'?I.lab:'';return CT};
 CDK.ctTick=function(){if(CDK.vis)ctSfx(ctState())};
 CDK.ctState=ctState;CDK.ctInfo=ctInfo;CDK.CT=CT;
+const NOI={t:'–',s:0};// nincs adat
 // a négy érték mutatója (két kettős órán) rugózva követi a valós értéket (~30 fps, csak ha látszik és változik)
-CDK.gauges=function(dt,force){if(typeof document==='undefined'||!document.querySelectorAll||!CDK.vis)return;const g=document.getElementById('cIns');if(!g||g.classList.contains('mini'))return;
+CDK.gauges=function(dt,force){if(typeof document==='undefined'||!document.querySelectorAll||!CDK.vis)return;const g=document.getElementById('cIns');if(!W.DIAL||!g||g.classList.contains('mini'))return;
  const D=W.GAU?GAU.DEF:[],I=CDK._I||CDK.insData(),sm=(k,d)=>{let v=0;try{v=cl(num(d.v(),0),0,1.02)}catch(e){}const n=GD.nd[k]==null?v:GD.nd[k]+(v-GD.nd[k])*Math.min(1,(dt||.033)*7);GD.nd[k]=Math.abs(n-v)<.0008?v:n;return GD.nd[k]};
  for(const cv of document.querySelectorAll('.cdk canvas.dG')){const a=cv.getAttribute('data-k'),b=cv.getAttribute('data-b'),da=D.find(q=>q.k===a),db=D.find(q=>q.k===b);if(!da||!db)continue;
-  gDraw2(cv,da,db,sm(a,da),sm(b,db),I[a]||{t:'–',s:0},I[b]||{t:'–',s:0},force)}};
+  DIAL.draw(cv,da,db,sm(a,da),sm(b,db),I[a]||NOI,I[b]||NOI,force,dt)}
+ if(W.GTKR)GTKR.panel(dt,force)};
 // kettős órán a koppintás oldala dönt: bal fél = első érték, jobb fél = második
 CDK.gSide=function(cv,cx){const a=cv.getAttribute('data-k'),b=cv.getAttribute('data-b');if(!b)return a;try{const r=cv.getBoundingClientRect();return cx>r.left+r.width/2?b:a}catch(e){return a}};
 // ---------- a kiemelt figyelmeztető sáv (WRN): a legsúlyosabb riasztás nem veszhet el ----------
@@ -441,8 +364,9 @@ if(W.on)on('frame',dt=>{CDK.acc+=dt||0;if(CDK.acc<.25)return;CDK.acc=0;try{hookW
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest('#cTg')){e.preventDefault();e.stopPropagation();CDK.tgIns();return}
  if(t.closest('#dTk')){e.preventDefault();e.stopPropagation();CDK.tkTap(e);return}
+ if(t.closest('#dGt')){e.preventDefault();e.stopPropagation();if(W.GTK)GTK.tap();return}
  const gc=t.closest('.cdk canvas.dG');if(gc){const k=CDK.gSide(gc,e.clientX),d=W.GAU&&GAU.DEF.find(q=>q.k===k);if(d&&d.tap){e.preventDefault();e.stopPropagation();try{d.tap()}catch(_){}}return}
- const c=t.closest('.c-ins.mini .dIv');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.getAttribute('data-k'),d=W.GAU&&GAU.DEF.find(q=>q.k===k);if(d&&d.tap){try{d.tap()}catch(_){}}else CDK.tgIns()});
+ const c=t.closest('.c-ins.mini .dIv');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.getAttribute('data-k'),d=W.GAU&&GAU.DEF.find(q=>q.k===k);if(k==='gas'&&W.GTK)GTK.tap();else if(d&&d.tap){try{d.tap()}catch(_){}}else CDK.tgIns()});
 // a riasztási lista bezárul, ha mellé koppintasz
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('pointerdown',e=>{if(!CDK.open)return;const p=document.getElementById&&document.getElementById('almP');if(p&&!p.contains(e.target)&&!(e.target&&e.target.closest&&e.target.closest('#dAl'))){CDK.open=false;p.remove()}},true);
 })(typeof window!=='undefined'?window:globalThis);

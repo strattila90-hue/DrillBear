@@ -883,6 +883,7 @@ require('./v809')({group,t,eq,near,ok,boot});
 require('./v810')({group,t,eq,near,ok,boot});
 require('./v811')({group,t,eq,near,ok,boot});
 require('./v812')({group,t,eq,near,ok,boot});
+require('./v813')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});
