@@ -7,6 +7,7 @@ const D=W.DEPOT2,K=W.D2K;if(!D||!K||!W.D2F||!W.D2Y||!W.D2G||!W.D2L||!W.D2T||!W.D
 const C=D.CAM,V=D.SCENE,DL=D.LIFT,{cl,sm}=K,BAR=1e5,DEG=180/Math.PI,OUT=8/* a sütött réteg túlnyúlása, képpont */;
 const DIAL=[{x:33,n:'',i:-1},{x:99,n:'',i:-1}],HIT=['s','b','v','m'].map(k=>({x:0,y:0,w:0,h:0,k,z:2}));
 let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,h=0,d=0,day=-1,L0=null,L1=null,H0=null,H1=null,hv=[0,0,0]/* az éles nagyított rétegek helye: x, y, nagyítás (0: nincs) */,face=null,op=0,ga=0/* a műszerek láthatósága */,hold=0/* ujjal elhúzva: ennyi mp-ig nem követ */,gx=-1,gc=0,moved=false,pr=0,lt=0,pay='',seen=0,dn=0,dt0=-1e9;
+const TG={x:0,y:0,w:1,z:1},AU={z:1,x:0,y:0,vz:0,vx:0,vy:0};let st=0/* mióta ér a kő a silóig (s) */,lg=0/* a munka végén ennyi mp-ig marad még ott a kamera */,barH=0/* a kezelőgombok sávja a kép alján, képpont */;
 const put=(q,a,b,c,e)=>{const s=D2.s*D2.v.z;q.x=(a-D2.v.x)*s;q.y=(b-D2.v.y)*s;q.w=c*s;q.h=e*s};
 const D2={s:1,night:false,
  // nagyítás és a látható rész bal felső sarka (m); v.z = 1: az alapnézet, amely a kamerát követi. b: az alapnézet határai (DZMC, render/depot2/zoom.js D2Z)
@@ -15,6 +16,15 @@ const D2={s:1,night:false,
  fit(w,h,o,bar){w=Math.max(1,+w||1);h=Math.max(1,+h||1);const s=Math.max(Math.min(w/C.W,h/C.H),w/C.W_MAX),vw=w/s,vh=h/s,all=C.RIGHT-C.X;o.s=s;o.cx=vw>=all?(C.X+C.RIGHT-vw)/2:C.X;o.cy=vh-Math.max(C.BOT-Math.max(0,C.H-vh)*C.LOW,C.FREE+(bar>0&&bar<h/3?bar:0)/s);o.pan=Math.max(0,C.RIGHT-(o.cx+vw));o.load=cl(C.LOAD-vw/2-o.cx,0,o.pan);o.tilt=cl(C.TILT-vw-o.cx,0,o.pan);o.gk=cl(Math.min(w/C.REF[0],h/C.REF[1]),C.GK[0],C.GK[1]);return o},
  // hová nézzen a kamera: ürítéskor a gépre, vagontöltéskor a silóra, induló és érkező vonatnál a mozdonyra
  aim(){const F=W.DLF;if(F.L.ph!==0||F.hold)return F.L.ph>1&&F.L.ph<4?D2.tilt:0;if(DEP.trainAway())return Number.isFinite(F.off())?D2.pan:0;return F.full?D2.pan:F.load||F.act().k==='load'?D2.load:0},
+ /* v8.20: a kamera magától: munka közben közelít és végigköveti az anyagot (kiemelés, billentés, szalag, siló, vagon), utána visszaáll az alapnézetbe. A játékos keze az első (D2Z, elhúzás);
+    „kevesebb mozgás” mellett csak a régi, oldalirányú követés jár. auto: éppen a magától mozgó kamera viszi a képet */
+ auto:false,
+ follow(dt){const v=D2.v,b=D2.b,F=W.DLF,T=C.SHOT;st=F.b0<1&&F.b1>=1?st+dt:0;const to=D2.aim();let sh=!K.calm&&!!W.DZMC&&DZMC.shot(TG,T,F.L.ph,F.b0,F.b1,F.load,st);if(sh)lg=T.STAY;else if(D2.auto&&lg>0&&!K.calm){lg-=dt;sh=true}
+  if(!sh&&v.z<=1){D2.auto=false;D2.cam+=(to-D2.cam)*Math.min(1,dt*C.EASE);if(Math.abs(to-D2.cam)<.01)D2.cam=to;return}
+  if(sh&&lg<T.STAY);/* a munka végén még ott marad */else if(sh){TG.z=cl(b.w/TG.w,1,b.w>=C.RIGHT-C.X?T.Z_ALL:T.Z);TG.y+=(barH-C.TOP)/2/D2.s/TG.z}else{TG.z=1;TG.x=D2.cx+to+b.w/2;TG.y=b.t+b.h/2}DZMC.hold(TG,b);
+  if(!D2.auto){D2.auto=true;const z=Math.max(1,v.z);if(v.z<=1){v.x=D2.cx+D2.cam;v.y=b.t}AU.z=z;AU.x=v.x+b.w/z/2;AU.y=v.y+b.h/z/2;AU.vz=AU.vx=AU.vy=0}
+  DZMC.follow(AU,TG,T.T,dt);v.z=Math.max(1,AU.z);v.x=AU.x-b.w/v.z/2;v.y=AU.y-b.h/v.z/2;DZMC.clamp(v,b);D2.cam=cl(v.x-D2.cx,0,D2.pan);
+  if(!sh&&AU.z<1.004&&Math.abs(AU.x-TG.x)<.05&&Math.abs(AU.y-TG.y)<.05){v.z=1;D2.auto=false}},
  load:0,tilt:0,cx:0,cy:0,pan:0,cam:0,n:0,err:'',fail:0,ms:0,
  tr(t){return W.I18N&&I18N.tr?I18N.tr(t):t},
  // a kezelőgombok magassága a kép aljától (képpont)
@@ -22,7 +32,7 @@ const D2={s:1,night:false,
  size(cv){const nw=cv.clientWidth|0,nh=cv.clientHeight|0;if(nw<40||nh<40)return false;let nd=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);nd=Math.min(C.DPR,nd);
   const q=D2.dusk(),bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
   if(nw===w&&nh===h&&nd===d&&q===day&&L0)return true;w=nw;h=nh;d=nd;day=q;
-  D2.fit(w,h,D2,D2.bar(cv));gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);D2.night=day>1;{const b=D2.b;b.l=D2.cx;b.t=-D2.cy;b.w=w/D2.s;b.h=h/D2.s;b.r=D2.cx+D2.pan+b.w;if(W.DZMC&&D2.v.z>1)DZMC.clamp(D2.v,b)}hv[2]=0;
+  barH=D2.bar(cv);D2.fit(w,h,D2,barH);gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);D2.night=day>1;{const b=D2.b;b.l=D2.cx;b.t=-D2.cy;b.w=w/D2.s;b.h=h/D2.s;b.r=D2.cx+D2.pan+b.w;if(W.DZMC&&D2.v.z>1)DZMC.clamp(D2.v,b)}hv[2]=0;
   L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);D2.n++;face=D2.faces(face);return true},
  // a napszak fokozata; csak percenként egyszer számolva
  dusk(){const n=Date.now();if(n-dt0>6e4||n<dt0){dt0=n;const t=new Date();dn=Math.round(W.D2Y.day(t.getHours()+t.getMinutes()/60)*8)/8}return dn},
@@ -39,11 +49,11 @@ const D2={s:1,night:false,
   try{K.x=cv.getContext('2d');if(!K.x||!D2.size(cv))return;K.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());dt=cl(+dt||0,0,.05);K.T+=dt;W.DLV.step(dt);D2.frame(dt);D2.fail=0}catch(e){D2.err=e.message||String(e);if(++D2.fail===1&&W.DBG)DBG.err='depot2: '+D2.err}},
  frame(dt){const x=K.x,F=W.DLF,b=base(),Y=W.D2Y,L=W.D2L;
   // kamera: a munkát követi; ujjal elhúzva egy ideig ott marad
-  if(W.D2Z)D2Z.step(dt);if(D2.v.z>1);else if(gx>=0)hold=C.HOLD_S;else if(hold>0)hold-=dt;else{const to=D2.aim();D2.cam+=(to-D2.cam)*Math.min(1,dt*C.EASE);if(Math.abs(to-D2.cam)<.01)D2.cam=to}
+  {const z=W.D2Z;if(z)z.step(dt);if(gx>=0||z&&z.touch()){hold=C.HOLD_S;D2.auto=false}else if(z&&(z.man||z.going()))D2.auto=false;else if(hold>0){hold-=dt;D2.auto=false}else D2.follow(dt)}
   {const v=D2.v;if(v.z<=1){v.z=1;v.x=D2.cx+D2.cam;v.y=-D2.cy}K.L=v.x;K.R=v.x+D2.b.w/v.z}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';D2.blit(L0);D2.world();if(Math.random()<dt*3)K.emit(24.6,-7.7,.18,-.95,3.6,.7,0);
   W.D2F.draw(dt);W.D2T.draw(dt);W.D2Q.draw();L.grain(dt);D2.blit(L1);D2.world();L.belt();W.D2M.birds();
-  const go=b&&F.seen?1-sm(F.arr):1,dx=V.ARR[0]*go,br=b&&F.seen?W.D2G.draw(dt,dx,L.door(F.L)):0;W.D2C.draw(dt);W.D2N.hoist(dt);L.hopBack();L.box(br);L.hopFront();
+  const go=b&&F.seen?1-sm(F.arr):1,dx=V.ARR[0]*go,br=b&&F.seen?W.D2G.draw(dt,dx,L.door(F.L)):0;W.D2C.draw(dt);W.D2N.hoist(dt);L.hopBack();L.box(br);L.chute();L.hopFront();
   // a két kezelő kiszáll és nézi; ha nincs mit üríteni, visszaszáll
   {const on=b&&F.arr>=1&&(F.has()||F.L.ph>0),p=op;op=b?cl(op+(on?dt:-dt)/V.OPS_T,0,1):0;if(op>0)for(let i=0;i<4;i+=2){const a=V.OPS_X+op*V.OPS[i];if(op<1)W.D2P.walk(a,V.OPS[i+1],op>=p?1:-1,1,a*4.5+i);else W.D2P.idle(a,V.OPS[i+1],1,1)}}
   K.parts(dt,0);Y.yard(dt);K.parts(dt,1);D2.hits();x.setTransform(d,0,0,d,0,0);D2.gauges(dt);D2.money();

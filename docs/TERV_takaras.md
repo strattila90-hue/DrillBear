@@ -1,6 +1,6 @@
 # Terv: páncél fúrás közben, gáztartály a testben, feliratok, Depó-ajtó és kamera
 
-Állapot: **jóváhagyásra vár.** Rajzterv: `docs/takaras-terv.jpg` (a képek próbaváltozattal, a valódi játékból készültek).
+Állapot: **jóváhagyva, elkészült (v8.20-ba kerül).** Rajzterv: `docs/takaras-terv.jpg` (a képek próbaváltozattal, a valódi játékból készültek).
 A tulajdonos kérései (v8.19 után):
 
 1. fúrás közben csak a páncél látsszon, semmi ne lógjon ki a nagy nyomásban és hőben;
@@ -33,7 +33,7 @@ A tulajdonos kérései (v8.19 után):
 - A táblák rajza a `world.front` legvégére kerül, a daru, a felállító és a LIFT után: semmi nem takarja őket.
 - A kép szélén a tábla beljebb csúszik, amíg az épületből legalább a fele látszik; a LIFT táblája a képernyő teteje alá ereszkedik.
 - Két tábla nem fedheti egymást: a távolabbi elhalványul. A tábla mindig a gép kéménye fölött marad.
-- A falra festett nevek (Műhely, Depó), amelyeket a gép eltakar, megszűnnek.
+- A falra festett műhelynév, amelyet a gép eltakart, megszűnt; helyén réz fogaskerék-címer áll. A rakodódaru „DEPÓ” felirata 13,6 m magasan marad: azt a gép nem takarja el.
 - Fájlok: `render/bldsign.js`, `js/surface.js`, `data/scicenter.js` (`SIGNDATA`), tiszta elrendezés `core/gfx/signlay.js` (tesztelhető).
 
 ## 4. Depó
@@ -42,7 +42,7 @@ A tulajdonos kérései (v8.19 után):
   h az ajtó magassága (m). A zár 20°-os dőlésnél old, ekkor kicsapódik; visszaengedve becsapódik (hang, por, rövid lengés).
 - A kő nem a felső élen, hanem alul, a nyíláson át ömlik ki, rövid csúszdán a garatba; sebessége v = √(2·g·s·(sin α − μ·cos α)).
 - **Kamera:** telefonon 21,5 m helyett 27 m széles alapkép (a garat rögtön látszik). Munka közben közelít, és végigköveti az anyagot:
-  kiemelés → billentés → szalag → siló → vagon, a végén visszaáll. Ujjal elhúzva vagy nagyítva a mostani módon a játékosé az irányítás.
+  kiemelés → billentés → szalag → siló → vagon, a végén visszaáll. Hosszú ürítésnél (6 mp után) kihúz: a tartály, a szalag és a siló együtt látszik. Ujjal elhúzva vagy nagyítva a mostani módon a játékosé az irányítás.
   Laptopon az egész telep eleve látszik, ott csak finom közelítés van. „Kevesebb mozgás” mellett a kamera nem közelít.
 - Fájlok: `core/physics/flap.js` (új), `core/game/depotzoom.js`, `data/depot2.js`, `render/depot2/lift.js`, `render/depot2/scene.js`, `render/depot2/zoom.js`,
   `audio/depot2.js`. Készlet, ár, mentés nem változik.

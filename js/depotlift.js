@@ -9,11 +9,11 @@ W.MODS=W.MODS||[];W.MODS.push('depotlift');
 const D=W.DEPOT2,C=W.DLFC,Y=W.DYRD;if(!D||!C||!Y)return;
 const T=D.TRAIN,SC=D.SCENE,cl=(v,a,b)=>v>a?(v<b?v:b):a,sum=o=>{let t=0;for(const n in o)t+=o[n];return t};
 let off=null;const A={k:'none',step:0,dis:1,why:'',pr:0};
-const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* minden kocsi tele */,q:0,kg0:0,kg:0,arr:1,seen:false,
- n:0/* megtöltendő kocsik */,fr:0/* a vonat töltöttsége 0..1 */,cash:0,pkg:0,pT:0,w:new Float32Array(T.CARS),b0:1,b1:1,bp:0/* az anyag eleje, vége a szalagon; a szalag útja */,paid:0,paidT:0,tw0:0,
+const DLF={L:C.make(),D:W.FLAP?FLAP.make():null/* a tartály hátsó ajtaja (core/physics/flap.js) */,F:Y.fillMake(),hold:false,run:0,load:false,full:false/* minden kocsi tele */,q:0,kg0:0,kg:0,arr:1,seen:false,
+ n:0/* megtöltendő kocsik */,fr:0/* a vonat töltöttsége 0..1 */,cash:0,pkg:0,pT:0,w:new Float32Array(T.CARS),b0:1,b1:1,bp:0/* az anyag eleje, vége a szalagon; a szalag útja */,paid:0,paidT:0,tw0:0,dust:0/* az ajtó most csapódott be: a rajz egy porfelhőt ad hozzá */,
  on(){if(off===null)try{off=localStorage.getItem('du_dp2')==='0'}catch(e){off=false}return!!D.ON&&!off},
  // történik-e valami, amihez a teljes képfrissítés kell (js/mobfit.js)
- busy(){return DLF.on()&&typeof tab!=='undefined'&&tab==3&&(DLF.L.ph!==C.WAIT||DLF.arr<1||DLF.b0<1||DLF.load||DEP.trainAway()||!!W.D2Z&&D2Z.busy())},
+ busy(){return DLF.on()&&typeof tab!=='undefined'&&tab==3&&(DLF.L.ph!==C.WAIT||DLF.arr<1||DLF.b0<1||DLF.load||DLF.D&&!DLF.D.on||DEP.trainAway()||!!W.D2Z&&D2Z.busy())},
  has(){return sum(S.cg)>1e-6||sum(S.fin)>0},
  stuffed(){return DEP.stock()>=DEP.val('s')-1e-6&&sum(S.cg)>1e-6},
  // a rakodási terv (ritkán számolva): hány kocsi telik meg és mennyire
@@ -42,7 +42,7 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
  // a DEP.start() hívja, ha a kirakodás elindult (a Raktár lapról és a végigjátszóból is)
  begin(){DLF.kg0=DLF.kg=sum(S.cg);if(typeof tab==='undefined'||tab!=3){DLF.run=1;DLF.arr=1}},
  snd(k){try{if(W.D2SND&&(typeof tab==='undefined'||tab==3))D2SND.one(k)}catch(e){}},
- reset(){C.reset(DLF.L);DLF.hold=false;DLF.run=0;DLF.q=0},
+ reset(){C.reset(DLF.L);if(DLF.D)FLAP.reset(DLF.D);DLF.hold=false;DLF.run=0;DLF.q=0},
  sync(dt){dt=cl(+dt||0,0,1);const L=DLF.L,b=base(),ok=b&&S.st==='idle',here=typeof tab!=='undefined'&&tab==3;
   // a gép: ha elment, a tartály is vele ment; visszatérve betolat
   if(!b){if(L.ph!==C.WAIT)DLF.reset();DLF.seen=false}
@@ -53,6 +53,7 @@ const DLF={L:C.make(),F:Y.fillMake(),hold:false,run:0,load:false,full:false/* mi
   DLF.kg=sum(S.cg);const p0=L.ph,q=DLF.arr<1?0:C.step(L,dt,DLF.hold,!!DLF.run&&DEP.job,DLF.kg,DLF.stuffed());
   if(L.ph!==p0){if(L.ph!==C.LIFT&&L.ph!==C.ROLL)DLF.hold=false;/* a következő szakaszhoz új lenyomás kell; a letiltódó gomb felengedése el is maradhat */if(L.ph===C.TILT){DLF.kg0=DLF.kg;DLF.snd('lock')}else if(L.ph===C.ROLL)DLF.snd('door');else if(L.ph===C.LIFT)DLF.snd('roll');else if(L.ph===C.WAIT)DLF.snd('home');try{if(here&&W.FEEL&&FEEL.hap)FEEL.hap(18)}catch(e){}}
   DLF.q=0;if(q>0&&DEP.job){DLF.q=q;DEP.step(dt,q)}
+  if(DLF.D){const d=DLF.D;FLAP.step(d,dt,L.ti,DLF.kg0>0?DLF.kg/DLF.kg0:0,DLF.q);if(d.ev&&here){if(d.ev&FLAP.BANG)DLF.snd('flapo');if(d.ev&FLAP.SHUT)DLF.snd('flapc');DLF.dust=d.ev&FLAP.SHUT?1:DLF.dust}}
   if(L.ph===C.WAIT&&DEP.job&&!DLF.hold&&!DLF.run&&DLF.arr>=1)DEP.job=false;
   if(L.ph===C.WAIT&&!DEP.job)DLF.run=0;
   // a szalagon utazó anyag

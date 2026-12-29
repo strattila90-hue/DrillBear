@@ -1,5 +1,5 @@
 /* render/depot2/zoom.js – Depó, nézelődés (D2Z), v8.14: két ujj, egérgörgő vagy dupla koppintás 1x és 2x között; nagyítva egy ujjal minden irányba húzható.
-   Az alapnézet változatlan, nagyítva a kamera nem követi a munkát. Fő gomb, Vissza, Esc: vissza az alapnézetbe. Számítás: core/game/depotzoom.js (DZMC), számok: data/depotyard.js ZOOM. */
+   Nagyítva a kamera nem követi a munkát; elhúzás után néhány másodpercig vár (v8.20: egyébként magától közelít és követi az anyagot, D2S.follow). Fő gomb, Vissza, Esc: vissza az alapnézetbe. Számítás: core/game/depotzoom.js (DZMC), számok: data/depotyard.js ZOOM. */
 (function(W){
 'use strict';
 const S=W.D2S,Z=W.DZMC,D=W.DYDATA;if(!S||!Z||!D)return;
@@ -7,27 +7,30 @@ const Q=D.ZOOM,A={z:1,x:0,y:0},B={z:1,x:0,y:0},P=[{id:-1,x:0,y:0},{id:-1,x:0,y:0
 let tw=-1/* átúszás 0..1; -1: áll */,still=0,sx=0,sy=0,sz=1,moved=false,pd=0,tap=0,tx=0,ty=0,tm=0,cls=false,box=null,hint=-1,seen=null;
 const lone=()=>P[0].id>=0&&P[1].id<0,two=()=>P[0].id>=0&&P[1].id>=0;
 const Z2={
- on(){return S.v.z>1},
- busy(){return P[0].id>=0||tw>=0||S.v.z>1&&still<Q.T_SHARP},
+ man:false/* a játékos nagyított (v8.20: a magától közelítő kamera nem számít nézelődésnek) */,
+ on(){return Z2.man&&S.v.z>1},
+ touch(){return P[0].id>=0},
+ going(){return tw>=0},
+ busy(){return P[0].id>=0||tw>=0||S.auto||S.v.z>1&&still<Q.T_SHARP},
  // a látható rész indulásakor az alapnézetből
  sync(){const v=S.v;if(v.z<=1){v.z=1;v.x=S.cx+S.cam;v.y=-S.cy}},
  // azonnali nagyítás a kép (u, v) pontja körül (0..1)
- to(z,u,v){Z2.sync();tw=-1;Z.at(S.v,z,u,v,S.b);if(S.v.z<=1)S.settle(S.v.x,true);Z2.used()},
+ to(z,u,v){Z2.sync();tw=-1;Z.at(S.v,z,u,v,S.b);Z2.man=S.v.z>1;if(!Z2.man)S.settle(S.v.x,true);Z2.used()},
  // sima átmenet: k = 2 közelebb az (u, v) ponthoz, k = 1 vissza az alapnézetbe
- glide(z,u,v,keep){Z2.sync();const s=S.v;A.z=s.z;A.x=s.x;A.y=s.y;B.z=s.z;B.x=s.x;B.y=s.y;Z.at(B,z,u,v,S.b);if(z<=1){B.x=cl(s.x+S.b.w/s.z/2-S.b.w/2,S.b.l,Math.max(S.b.l,S.b.r-S.b.w));B.y=S.b.t}tw=0;Z2.keep=keep!==false;Z2.used()},
+ glide(z,u,v,keep){Z2.sync();const s=S.v;A.z=s.z;A.x=s.x;A.y=s.y;B.z=s.z;B.x=s.x;B.y=s.y;Z.at(B,z,u,v,S.b);if(z<=1){B.x=cl(s.x+S.b.w/s.z/2-S.b.w/2,S.b.l,Math.max(S.b.l,S.b.r-S.b.w));B.y=S.b.t}tw=0;Z2.man=z>1;Z2.keep=keep!==false;Z2.used()},
  keep:true,
- home(follow){if(S.v.z<=1&&tw<0||tw>=0&&B.z<=1)return false;Z2.glide(1,.5,.5,!follow);return true},
+ home(follow){if(!Z2.man&&tw<0||S.v.z<=1&&tw<0||tw>=0&&B.z<=1)return false;Z2.glide(1,.5,.5,!follow);return true},
  // egyszer-egyszer mutatott útmutató
  used(){if(seen!==true){seen=true;try{localStorage.setItem('du_d2z','1')}catch(e){}}const h=el('d2h');if(h)h.hidden=true;hint=-2},
  step(dt){const v=S.v;if(tw>=0){tw=Math.min(1,tw+dt/Q.T_SNAP);Z.mix(v,A,B,tw,S.b);if(tw>=1){tw=-1;if(v.z<=1){v.z=1;S.settle(v.x,Z2.keep)}}}
-  if(v.z>1){if(v.x===sx&&v.y===sy&&v.z===sz)still+=dt;else{still=0;sx=v.x;sy=v.y;sz=v.z}if(still>=Q.T_SHARP&&tw<0&&P[1].id<0)S.sharp()}
-  const c=v.z>1.01,e=el('dp2');if(c!==cls||e!==box){cls=c;box=e;/* a lap újraépülhet nagyítás közben */const b=e&&e.closest&&e.closest('.d2W');if(b)b.classList.toggle('zm',c)}
+  if(v.z>1){if(v.x===sx&&v.y===sy&&v.z===sz)still+=dt;else{still=0;sx=v.x;sy=v.y;sz=v.z}if(still>=Q.T_SHARP&&tw<0&&P[1].id<0&&Z2.man)S.sharp()}
+  const c=v.z>1.01&&Z2.man,e=el('dp2');if(c!==cls||e!==box){cls=c;box=e;/* a lap újraépülhet nagyítás közben */const b=e&&e.closest&&e.closest('.d2W');if(b)b.classList.toggle('zm',c)}
   if(seen===null)try{seen=localStorage.getItem('du_d2z')==='1'}catch(e){seen=true}
   if(!seen&&hint>-2){hint=hint<0?0:hint+dt;const h=el('d2h');if(h){const s=hint>Q.HINT&&hint<Q.HINT+7;if(h.hidden===s)h.hidden=!s}if(hint>Q.HINT+7)Z2.used()}}
 };
 W.D2Z=Z2;
 // másik lapról visszatérve mindig az alapnézet fogad
-if(W.on)W.on('frame',()=>{if((S.v.z>1||tw>=0)&&typeof tab!=='undefined'&&tab!=3){S.v.z=1;tw=-1;P[0].id=P[1].id=-1;S.drop()}});
+if(W.on)W.on('frame',()=>{if((S.v.z>1||tw>=0)&&typeof tab!=='undefined'&&tab!=3){S.v.z=1;tw=-1;Z2.man=S.auto=false;P[0].id=P[1].id=-1;S.drop()}});
 if(typeof document==='undefined'||!document.addEventListener)return;
 const on=(n,f,c)=>document.addEventListener(n,f,c||false),me=e=>e.target&&e.target.id==='dp2';
 // a mutató helye a vászon CSS-képpontjaiban (a nagy kijelző CSS-nagyításával is)
