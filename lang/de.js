@@ -2148,7 +2148,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Mineralien kommen in den Laderaum (Anzeige LADUNG). Ist er voll, blinken HEIM und Depot: Drücke HEIM, und die Maschine fährt von selbst hoch. Mach es auch, wenn der Kraftstoff knapp wird!",
 "Depot and selling":"Depot und Verkauf",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"Im Depot entlädst und verkaufst du deine Beute und baust Lagerplatz, Förderband und Zug aus.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"Verbessere die Maschine in der Werkstatt: Motor, Panzerung, Bohrkopf, Ketten und Reibschild. Unter Service reparierst du alles mit einer Taste.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"Verbessere die Maschine in der Werkstatt: Motor, Panzerung, Bohrkopf, Ketten und Reibschild. Verbesserungen kosten Geld und Rohstoff aus der Tiefe; die Werkstatt legt ihn selbst zurück. Unter Service reparierst du alles mit einer Taste.",
 "Turning":"Wenden",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"Die Maschine hat ein Gelenk. Unter der Erde startet ein Seitenpfeil eine sanfte Kurve. Drücke denselben Pfeil erneut für eine engere Kurve, in drei Stufen. An der Oberfläche erhöht das die Geschwindigkeit. Mit SPUR wechselst du in eine parallele Spur.",
 "Windows and Menu":"Fenster und Menü",
@@ -3114,6 +3114,10 @@ W.I18N_PACK={
 "Drive shaft":"Antriebswelle",
 "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.":"Sie läuft im Rückgrat der Maschine bis zum Bohrkopf. Am Gelenk knickt eine Kardanwelle mit.",
 "Elevator":"Aufzug",
+"{i:crane} Unloading done. The workshop set aside for upgrades: {0}":"{i:crane} Entladen fertig. Die Werkstatt hat für Verbesserungen zurückgelegt: {0}",
+"Missing raw material: {0}":"Rohstoff fehlt: {0}",
+"You built this before: it only takes money.":"Schon einmal gebaut: Es kostet nur Geld.",
+"Money":"Geld",
 "Enclosed screws carry the crushed rock from below the grinder to above the hold.":"Geschlossene Schnecken heben das Gestein vom Mahlwerk über den Laderaum.",
 };
 })(typeof window!=='undefined'?window:globalThis);

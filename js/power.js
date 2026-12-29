@@ -5,7 +5,7 @@
 W.MODS=W.MODS||[];W.MODS.push('power');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // áramfejlesztő szintek: [név, villamos kW, hatásfok, üzemanyag, tank kg, ár]  (az ár az utolsó elem, mint a többi fejlesztési táblában)
-W.GN=[['Rozsdás kézi dinamó (rozsdatemető)',12,.05,'coal',80,0],['Foltozott gőzdinamó',20,.07,'coal',110,6e4],['Gőzdinamó',30,.10,'coal',150,1.2e5],['Dízel aggregátor',120,.30,'diesel',400,2.5e5],['Ipari dízelgenerátor',400,.35,'diesel',1200,3e6],['Gázturbinás generátor',1500,.38,'diesel',4000,6e7],['Kompakt reaktor-generátor',6000,.33,'uran',8,1.5e9],['Gyorsneutronos reaktor-generátor',25000,.36,'uran',20,3e10],['Fúziós generátor (hipotetikus)',1e5,.42,'uran',40,6e11],['Ősmag-generátor (idegen acél)',4e5,.5,'uran',80,8e12]];
+W.GN=[['Rozsdás kézi dinamó (rozsdatemető)',12,.05,'coal',80,0],['Foltozott gőzdinamó',20,.07,'coal',110,6e4],['Gőzdinamó',30,.10,'coal',150,2e5],['Dízel aggregátor',120,.30,'diesel',400,8e5],['Ipari dízelgenerátor',400,.35,'diesel',1200,3e6],['Gázturbinás generátor',1500,.38,'diesel',4000,6e7],['Kompakt reaktor-generátor',6000,.33,'uran',8,1.5e9],['Gyorsneutronos reaktor-generátor',25000,.36,'uran',20,3e10],['Fúziós generátor (hipotetikus)',1e5,.42,'uran',40,6e11],['Ősmag-generátor (idegen acél)',4e5,.5,'uran',80,8e12]];
 // régi mentések: semleges kezdőérték (az eddigi világítás megmarad: induló üzemanyaggal bekapcsolt generátor)
 if(W.Save)Save.addMig(2,o=>{o.u=o.u&&typeof o.u==='object'?o.u:{};if(o.u.g==null)o.u.g=0;if(o.gf==null)o.gf=60;if(o.gon==null)o.gon=1;o.en=0});
 

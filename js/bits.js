@@ -7,7 +7,7 @@ const MAXS=8,LIFE=[600,1200,2000,3000,8000,25000,80000,3e5,1e6,4e6]; // egy új 
 const RESC_W=60; // végső tartalék: ennyi kopásra élezi vissza a műhely ingyen a teljesen elkopott fejet, ha a javítás semmiből sem fizethető
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 if(W.Save)Save.addMig(4,o=>{o.u=o.u&&typeof o.u==='object'?o.u:{};o.hf=Number.isInteger(o.u.f)?o.u.f:0;if(typeof o.hw!=='number')o.hw=0;if(!Array.isArray(o.hs))o.hs=[]});
-const price=t=>Math.max(15000,Math.round((HD[t][2]||0)*.5));
+const price=t=>Math.max(15000,Math.round((UPMAT.FIX[t]||0)*.5))/* v8.18: nem a fejlesztés árából, hanem saját táblából (data/upmat.js) */;
 const repairPrice=(t,w)=>Math.round(price(t)*.6*w/100);
 const BIT={
  cap(){return HD[S.u.f][1]*(1-.35*Math.pow(S.hw/100,1.5))},

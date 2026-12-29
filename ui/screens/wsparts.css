@@ -37,6 +37,24 @@
 #v .wpr .bpbuy small{font-size:13px;font-weight:700}
 .wpr .bpmax{text-align:center;padding:8px}
 #v .wpr .bpm{margin:0;font-size:12px;line-height:1.25}
+/* v8.18: a következő szint feltételei: pénz és alapanyag */
+.wpnd{list-style:none;margin:0;padding:5px 7px;display:flex;flex-direction:column;gap:3px;border-radius:7px;background:rgba(18,13,9,.6);box-shadow:inset 0 0 0 1px #6a4c2c;font:600 12.5px/1.25 var(--ui-font)}
+.wpnd li{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;min-width:0}
+.wpnd li>span{min-width:0;overflow-wrap:anywhere}
+.wpnd li>span:last-child{flex:1 1 0}
+.wpnd li>b{margin-left:auto;white-space:nowrap}
+.wpnd .icn{flex:none;width:13px;height:13px}
+.wpnd .ok .icn,.wpnd .ok>b{color:#8fe07a}
+.wpnd .no .icn,.wpnd .no>b{color:#ff8a70}
+.wpnd u{text-decoration:none;display:block;height:4px;border-radius:2px}
+.wpnd li>u{flex:1 0 100%;background:#120d09;overflow:hidden}
+.wpnd u>u{background:#d9964e;height:100%}
+.wpnd small{flex:1 0 100%;font:500 12px/1.25 var(--ui-font);color:#c2ab85}
+.wpnd small>i{font-style:normal}
+.wpnd .at{white-space:nowrap}
+/* keskeny kijelzőn a nyolc kártyának görgetés nélkül el kell férnie: egyetlen sor – az anyag, vagy ha csak a pénz hiányzik, a pénz; az ár a gombon áll, hiány esetén pirosan */
+@media (max-width:759px){.wpnd{padding:0;gap:2px;background:none;box-shadow:none;font-size:12.5px}.wpnd li.mo.ok,.wpnd li.mo.no:has(+.no){display:none}.wpr:has(>.wpnd)>.wpp{display:none}.wpnd li>u{height:3px}
+ #v .wpr:has(>.wpnd .mo.no) .bpbuy small{color:#ff8a70}}
 /* Részletek: a nagy kártya az egész helyet elfoglalja, a tábla elfér */
 #v .wph>.wpx{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
 #v .wph>.wpr{grid-column:2;grid-row:1/3}#v .wph>.wpa{grid-column:1;grid-row:1}#v .wph>.tstIn{grid-column:1/-1;margin:0}

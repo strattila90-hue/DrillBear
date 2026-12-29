@@ -24,7 +24,7 @@ W.BP=BP;
 BP.register({k:'d',lab:['Teljesítmény','Hatásfok','Üzemanyag'],n:'Meghajtás',t:()=>D,st:e=>`${nf(e[1],3)} MW · η ${Math.round(e[2]*100)}% · ${F[e[3]].n}`,fx:'Fúrási és haladási teljesítmény, üzemanyagfajta.',s:'Meghajtás',c:pc('d','#ff9a3c'),u:'MW',v:e=>e[1],cond:()=>null});
 BP.register({k:'h',lab:['Hőtűrés','Nyomástűrés','Tömeg'],n:'Páncél és pajzs',t:()=>H,st:e=>`${nf(e[1])} °C · ${nf(e[2],3)} GPa · ${nf(e[3],2)} t`,fx:'Mélységi hő- és nyomástűrés.',s:'Páncél',c:pc('h','#6fb4ff'),u:'°C',v:e=>e[1],cond:()=>({l:'Páncél állapota',p:S.hp})});
 BP.register({k:'f',lab:['Kőzetszilárdság-határ'],n:'Fúrófej',t:()=>HD,st:e=>`kőzetszilárdság-határ ${e[1]} MPa`,fx:'Milyen kemény kőzet bontható.',s:'Fúrófej',c:pc('f','#ff5f6d'),u:'MPa',v:e=>e[1],cond:()=>({l:'Fúrófej élessége',p:W.BIT?100-S.hw:100})});
-BP.register({k:'t',lab:['Kapacitás'],n:'Üzemanyagtartály',t:()=>T,st:e=>fk(e[1]),fx:'Hatótáv egy tankolással.',s:'Tank',c:pc('t','#ffd23c'),u:'kg',v:e=>e[1],cond:()=>({l:'Tank töltöttsége',p:S.fuel/tank()*100})});
+BP.register({k:'t',lab:['Kapacitás'],n:'Üzemanyagtartály',t:()=>T,st:e=>fk(e[1]),fx:'Hatótáv egy tankolással.',s:'Tank',c:pc('t','#ffd23c'),u:'kg',v:e=>e[1],cond:()=>({l:'Tank töltöttsége',p:FRNG.lvl()*100})});
 BP.register({k:'c',lab:['Kapacitás'],n:'Raktér',t:()=>C,st:e=>fk(e[1]),fx:'Egy úton hazahozható rakomány.',s:'Raktér',c:pc('c','#5fd68a'),u:'kg',v:e=>e[1],cond:()=>({l:'Raktér telítettsége',p:(W.DEP?DEP.used():cargoKg())/cap()*100})});
 BP.register({k:'g',lab:['Teljesítmény','Üzemanyag','Tank'],n:'Áramfejlesztő (felszíni)',t:()=>W.GN||[['–']],st:e=>e[1]?`${e[1]} kW · ${F[e[3]].n} · tank ${fk(e[4])}`:'–',fx:'Világítás, a hajtómotor tehermentesítése (+~9% fúrási teljesítmény).',s:'Generátor',c:pc('g','#c78bff'),u:'kW',v:e=>e[1]||0,cond:()=>{const g=W.GN&&GN[S.u.g];return g&&g[4]?{l:'Generátor-tank',p:S.gf/g[4]*100}:null}});
 const sel=k=>BP.sel===k?' sel':'';
@@ -73,7 +73,7 @@ const dots=(i,mx)=>{let o='';for(let n=0;n<=mx;n++)o+=`<s${n<=i?' class="on"':''
 BP.armC=()=>(100-S.hp)*2e3*ARMK()*(W.SRF?SRF.disc('ws'):1);
 BP.svcList=function(){const L=[],add=(k,ic,l,need,c,fn,tab)=>{if(need)L.push({k,ic,l,c:Math.max(0,Math.round(c)),fn,tab})};
  try{add('h','{i:shield}','páncél '+Math.round(S.hp)+'%',S.hp<99.95,BP.armC(),()=>repair(),'k')}catch(e){}
- try{const f=calc().f,miss=tank()-S.fuel;add('t','{i:fuel}','tank '+Math.round(S.fuel/tank()*100)+'%',miss>tank()*.005,miss*f.p*(W.SRF?SRF.disc('fu'):1),()=>fill(1),'k')}catch(e){}
+ try{const f=calc().f,m=FRNG.full(),miss=m-S.fuel;add('t','{i:fuel}','tank '+Math.round(FRNG.lvl()*100)+'%',miss>m*.005,miss*f.p*(W.SRF?SRF.disc('fu'):1),()=>FRNG.top(),'k')}catch(e){}
  try{if(W.BIT&&BIT.rc)add('f','{i:nut}','fúrófej kopás '+Math.round(S.hw)+'%',S.hw>.5,BIT.rc(),()=>BIT.repair(-1),'f')}catch(e){}
  try{if(W.WEAR)add('l','{i:track}','lánctalp kopás '+Math.round(WEAR.tk())+'%',WEAR.tk()>.5,WEAR.cost(),()=>WEAR.repair(),'l')}catch(e){}
  try{if(W.GEN){const g=GN[S.u.g];if(g&&g[4]){const fu=F[g[3]];add('g','{i:bolt}','generátor '+Math.round(S.gf/g[4]*100)+'%',g[4]-S.gf>g[4]*.005,(g[4]-S.gf)*fu.p,()=>GEN.fill(1),'k')}}}catch(e){}
@@ -128,7 +128,8 @@ function parts(body,keys,tot,b){const one=k=>k==='l'?trkInfo(b):partInfo(BP.part
  const top=BP.all?`<section class="wph wpma">${drawing(false,tot,p)}</section>`:WSP.hero(one(p.k),keys.indexOf(p.k)+1,BP.dx);
  return body(`<div class="wpg${BP.dx&&!BP.all?' dx':''}">${top}<div class="wpcs">${keys.map((k,n)=>{const q=one(k);q.sel=!BP.all&&k===BP.sel;return WSP.tile(q,n+1)}).join('')}${WSP.whole(tot,BP.all)}</div></div>`,'wsN')}
 /* v8.10: hány alkatrész fejlesztésére futja most (a menügomb zöld száma) */
-BP.canN=()=>{let n=0;for(let i=0;i<BP.parts.length;i++){const p=BP.parts[i],nx=p.k!=='l'&&p.t?p.t()[(S.u[p.k]||0)+1]:null;if(nx&&S.cash>=nx.at(-1))n++}if(W.TRK){const o=TRK.st(),q=TRK.MAT[o.m+1];if(q&&!(q.ash&&!o.ash)&&(o.own.includes(o.m+1)||S.cash>=Math.round(q.p*TRK.disc())))n++}return n};
+const matOk=(k,l)=>!W.UMT||UMT.ok(k,l);// v8.18: megvan-e az alapanyag a szinthez
+BP.canN=()=>{let n=0;for(let i=0;i<BP.parts.length;i++){const p=BP.parts[i],nx=p.k!=='l'&&p.t?p.t()[(S.u[p.k]||0)+1]:null;if(nx&&S.cash>=nx.at(-1)&&matOk(p.k,(S.u[p.k]||0)+1))n++}if(W.TRK){const o=TRK.st(),q=TRK.MAT[o.m+1];if(q&&!(q.ash&&!o.ash)&&(o.own.includes(o.m+1)||S.cash>=Math.round(q.p*TRK.disc())))n++}return n};
 const nmS=p=>String(p.n).replace(/ \([^)]*\)$/,'');
 /* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
 BP.dx=false;
@@ -140,16 +141,16 @@ const lvt=(i,mx,nx)=>L(`${i+1}/${mx+1}. szint`,`Level ${i+1}/${mx+1}`)+(nx?` {i:
 /* v7.25.1: a szint anyaga (szintszín, data/lvcol.js) a fúrófejnél, a páncélnál és a lánctalpnál – ugyanaz a szín, mint a rajzon és a játékban */
 const mat=(k,lv)=>W.LVT&&(k==='f'||k==='h'||k==='l')?` <i class="bpmat" style="--m:${LVT.fill(k,lv)}">${L('Anyag','Material')}: ${LVT.name(k,lv)}</i>`:'';
 function partPanel(p,n,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,cd=p.cond?p.cond():null;
- const tm=!!(W.TST&&TST.on),btn=tm?'':nx?upBtn(b&&S.cash>=price,'BP.buy()',L('Fejlesztés','Upgrade'),price):maxB();
+ const tm=!!(W.TST&&TST.on),btn=tm?'':nx?upBtn(b&&S.cash>=price&&matOk(p.k,i+1),'BP.buy()',L('Fejlesztés','Upgrade'),price):maxB();
  const why=tm?TST.ctl(p.k):whyP(nx,b,price);
  return`<div class="bpd" style="--c:${p.c}">${head(p,n,lvt(i,mx,nx)+mat(p.k,i),btn)}${why}${det(cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`)}${W.TST?TST.btn():''}</div>`}
 const m3=e=>nf(FOLD.inner(e[1]))+' m³';// a raktér belső helye a hajtogatott térrel (core/physics/fold.js)
 // egy modul minden adata a kártyákhoz: szint, ár, megvehető-e, sorok (címke, most, következő), típus, állapot %, gomb, teljes tábla
-function partInfo(p,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):null,can=!!nx&&b&&S.cash>=price,one=(p.lab||[]).length===1,v=e=>p.u==='kg'?fk(p.v(e)):nf(p.v(e))+' '+p.u;
+function partInfo(p,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):null,mt=nx&&W.UMT?UMT.row(p.k,i+1):null,can=!!nx&&b&&S.cash>=price&&(!mt||mt.ok),one=(p.lab||[]).length===1,v=e=>p.u==='kg'?fk(p.v(e)):nf(p.v(e))+' '+p.u;
  let cp=null;const cd=p.cond?p.cond():null;if(cd&&Number.isFinite(cd.p))cp=Math.round(Math.max(0,Math.min(100,cd.p)));
  const A=one?[v(t[i])]:vals(p,t[i]),B=nx?(one?[v(nx)]:vals(p,nx)):[];
- return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]).concat(p.k==='c'&&W.FOLD?[['Belül',m3(t[i]),nx?m3(nx):'']]:[]),lvl:lvt(i,mx),
-  btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,price),
+ return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,mt,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]).concat(p.k==='c'&&W.FOLD?[['Belül',m3(t[i]),nx?m3(nx):'']]:[]),lvl:lvt(i,mx),
+  btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,mt?0:price),/* v8.18: ha anyag is kell, a hiányzó pénzt a kártya anyagsora mutatja */
   det:cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`}}
 const condP=cd=>cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'';
 const whyP=(nx,b,price)=>nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';

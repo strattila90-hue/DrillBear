@@ -142,14 +142,17 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 - [x] `core/game/upmat.js` (`UMTC`), tiszta függvények, kg-ban: `mat(l)`, `need(k,l)`, `lay(LY,n)`, `fix(q,u)`, `short(s,k,l)`, `ok(s,k,l)`, `pay(s,k,l)`, `goal(s,u)`, `sweep(s,u,dp)`, `credit(s,u,max,LY)`. A `k` a modul (`d h t c f g`), az `l` a szint sorszáma (0–9), az `s` a polc.
 - [x] `tests/v818.js`: 11 teszt.
 
-### 3. lépés: bekötés
-- [ ] **Polc és mentés:** `js/upmat.js` (`UMT`). Az `S.mt` = {m, b} az `init()`-be kerül; mentés-verzió 10, a `MIG[9]` hívja a `credit`-et (a verzióemelés kell, mert az új játék és a régi mentés másként nem különböztethető meg). `sanitizeSave`: `UMTC.fix`. Sandboxban és Tesztüzemben anyag nem kell.
-- [ ] **Vásárlás:** `buy()` az `index.html`-ben: pénz és anyag együtt; hiánynál üzenet, semmi nem vonódik le.
-- [ ] **Félretevés:** `js/depot.js`, a kirakodás végén és a vonat terve előtt; a két oldal polca közös, készlete külön.
-- [ ] **Árak:** `data/catalog.js` (fejlesztések, leletek), `js/power.js` (generátor); a javítás ára az `UPMAT.FIX`-ből (`js/bits.js`).
-- [ ] **Kártya:** `js/blueprint.js` (`partInfo`, `canN`), `ui/screens/wsparts.js` + `.css`: anyagsor, hol található, a kis kártya csíkja a rosszabbikat mutatja, lüktetés csak ha mindkettő megvan.
-- [ ] **Automata tankolás:** `js/fuelvis.js`, legfeljebb 100 motoróra.
-- [ ] **Szövegek** 12 nyelven; `tools/playbot.js` az új szabállyal és oldalra fúrással a páncél határán.
+### 3. lépés: bekötés (kész)
+- [x] **Polc és mentés:** `js/upmat.js` (`UMT`). Az `S.mt` = {m, b} az `init()`-be kerül; mentés-verzió 10, a `MIG[9]` hívja a `credit`-et (a verzióemelés kell, mert az új játék és a régi mentés másként nem különböztethető meg). `sanitizeSave`: `UMTC.fix`. Sandboxban és Tesztüzemben anyag nem kell.
+- [x] **Vásárlás:** `buy()` az `index.html`-ben: pénz és anyag együtt; hiánynál üzenet, semmi nem vonódik le.
+- [x] **Félretevés:** `js/depot.js`, a kirakodás végén és a vonat terve előtt; a két oldal polca közös, készlete külön.
+- [x] **Árak:** `data/catalog.js` (fejlesztések, leletek), `js/power.js` (generátor); a javítás ára az `UPMAT.FIX`-ből (`js/bits.js`).
+- [x] **Kártya:** `js/blueprint.js` (`partInfo`, `canN`), `ui/screens/wsparts.js` + `.css`: anyagsor, hol található, a kis kártya csíkja a rosszabbikat mutatja, lüktetés csak ha mindkettő megvan.
+- [x] **Automata tankolás:** `js/fuelvis.js`, legfeljebb 100 motoróra (`RANGEDATA.AUTO_H`, `RANGE.full`, `FRNG.full()`, `FRNG.lvl()`). Ugyanehhez az üzemi töltethez mér a „Mindent rendbe” gomb, az üzemanyag-mérő, a kevés üzemanyag jelzése és a porszemcse-generátor is: ezek eddig a teli tankhoz mértek, ezért 46 kg uránnál 0%-ot és riasztást mutattak volna, a szerviz pedig 300 milliárd Ft-ot kért volna.
+- [x] **Szövegek** 12 nyelven; `tools/playbot.js` az új szabállyal és oldalra fúrással a páncél határán.
+- [x] `tests/v818.js`: további 20 teszt a játékban, benne az alábbi öt eset.
+
+**Eltérés a tervtől:** 760 képpontnál keskenyebb kijelzőn a kártyán nem fér el külön pénz- és anyagsor görgetés nélkül. Itt csak az anyag sora látszik (vagy a pénzé, ha csak az hiányzik); az ár a gombon áll, hiány esetén pirosan.
 
 ### 4. lépés: átnézés és kiadás
 - [ ] Hibakeresés a saját kódban, `node check.js`, teljes tesztfutás, teljes végigjátszás a kész játékkal.
@@ -168,5 +171,5 @@ A 7. szintű meghajtás dúsított uránnal megy: motoróránként (játékidőb
 
 1. Terv: jóváhagyva.
 2. Számok és szabályok tesztekkel (`data/`, `core/`), a játékban még nem látszik: **kész.**
-3. Bekötés: műhelykártya, félretevés, automata tankolás, 12 nyelv.
+3. Bekötés: műhelykártya, félretevés, automata tankolás, 12 nyelv: **kész.**
 4. Átnézés, teljes tesztfutás, új teljes végigjátszás a kész játékkal, majd kiadás.

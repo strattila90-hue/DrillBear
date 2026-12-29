@@ -11,7 +11,7 @@ t('ismeretlen irány a futó játékban (hibás hívás): a lépés megáll, nem
  const g=boot(),S=g.T.S;try{g.engineOn()}catch(e){}S.st='S';eq(g.frames(60),[]);eq(S.st,'idle')});
 t('v7-es mentés tömörítetlen visszaút-verme betöltéskor egyszer tömörül, a végpont azonos',()=>{
  const g=boot({store:{drillup1:JSON.stringify({v:7,cash:1e5,depth:30,x:0,tr:Array.from({length:30},()=>['D',1]),st:'idle',fuel:300})}}),S=g.T.S;
- eq(S.tr.length,1);near(S.tr[0][1],30,1e-9);eq(S.v,9)});
+ eq(S.tr.length,1);near(S.tr[0][1],30,1e-9);eq(S.v,g.sb.Save.VER)});
 t('felület: a Műhely Gépészet füle angolul rövid, a depó szalagcsempe magyarul elválasztható, a logó keskeny kijelzőn rövidül',()=>{
  const fs=require('fs'),R=__dirname+'/../';
  ok(/\['g','gear','Gépészet','Engine'\]/.test(fs.readFileSync(R+'js/blueprint.js','utf8')),'Engine');

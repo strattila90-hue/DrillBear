@@ -2164,7 +2164,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Los minerales extraídos van a la bodega de la máquina (indicador CARGA). Cuando está llena, parpadean los botones A CASA y Depósito: pulsa A CASA y la máquina sube sola. ¡Haz lo mismo cuando quede poco combustible!",
 "Depot and selling":"Depósito y venta",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"En el Depósito descargas y vendes lo extraído, y amplías el patio, la cinta y el tren.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. In Service you can fix everything with one button.":"Mejora la máquina en el Taller: motor, blindaje, broca, orugas y escudo de fricción. En Servicio puedes arreglarlo todo con un botón.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"Mejora la máquina en el Taller: motor, blindaje, broca, orugas y escudo de fricción. Las mejoras cuestan dinero y materia prima de las profundidades; el taller la aparta solo. En Servicio puedes arreglarlo todo con un botón.",
 "Turning":"Giros",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"La máquina es articulada. Bajo tierra, una flecha lateral inicia un giro suave. Pulsa la misma flecha otra vez para cerrar el giro, en tres pasos. En la superficie eso aumenta la velocidad. El botón CARRIL te pasa a un carril paralelo.",
 "Windows and Menu":"Ventanas y menú",
@@ -3129,6 +3129,10 @@ W.I18N_PACK={
 "Drive shaft":"Eje de transmisión",
 "It runs through the spine of the machine to the bit. At the joint a cardan bends with it.":"Recorre la espina de la máquina hasta la broca. En la articulación se dobla con un cardán.",
 "Elevator":"Elevador",
+"{i:crane} Unloading done. The workshop set aside for upgrades: {0}":"{i:crane} Descarga terminada. El taller apartó para mejoras: {0}",
+"Missing raw material: {0}":"Falta materia prima: {0}",
+"You built this before: it only takes money.":"Ya lo construiste una vez: solo cuesta dinero.",
+"Money":"Dinero",
 "Enclosed screws carry the crushed rock from below the grinder to above the hold.":"Tornillos cerrados suben la roca triturada desde el triturador hasta encima de la bodega.",
 };
 })(typeof window!=='undefined'?window:globalThis);
