@@ -1,4 +1,4 @@
-/* core/game/upmat.js – a fejlesztések alapanyagának tiszta szabályai (UMTC, v8.18). Node alatt is fut. Tömeg kg, mélység m.
+/* core/game/upmat.js – a fejlesztések alapanyagának tiszta szabályai (UMTC, v8.19). Node alatt is fut. Tömeg kg, mélység m.
    A polc: {m: {ásvány: kg}, b: {modul: a valaha megépített legmagasabb szint}}. Egy szinthez egyszer kell anyag: gépvesztés után csak pénz. */
 (function(W){
 'use strict';

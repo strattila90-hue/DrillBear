@@ -1,4 +1,4 @@
-/* DrillBear – a fejlesztések alapanyagának polca (UMT, v8.18). Szabályok: core/game/upmat.js (UMTC), számok: data/upmat.js (UPMAT).
+/* DrillBear – a fejlesztések alapanyagának polca (UMT, v8.19). Szabályok: core/game/upmat.js (UMTC), számok: data/upmat.js (UPMAT).
    Mentés: S.mt = {m: {ásvány: kg}, b: {modul: a valaha megépített legmagasabb szint}}; a két oldal (js/farside.js) közös polca.
    Félretevés kirakodáskor (js/depot.js), vásárláskor (buy, index.html) és betöltéskor; képkockánként nem fut. A sor a kártyán: ui/screens/wsparts.js.
    Sandboxban és Tesztüzemben nem kell anyag. */

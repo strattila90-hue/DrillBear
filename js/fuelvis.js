@@ -11,7 +11,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
  upd(dt){if(typeof S==='undefined')return;const b=typeof base==='function'&&base();
   // bármely tankolás (gomb, műszer, automatikus) felismerése: a bázison hirtelen nőtt az üzemanyag
   if(FV.last!=null&&b&&S.fuel>FV.last+Math.max(.5,(W.FRNG?FRNG.full():100)*.004))FV.start(S.fuel-FV.last);FV.last=S.fuel;
-  // érkezés a bázisra: automatikus tankolás, legfeljebb az üzemi töltetig (v8.18, FRNG.full: uránból a teli tank minden pénzt elvitt)
+  // érkezés a bázisra: automatikus tankolás, legfeljebb az üzemi töltetig (v8.19, FRNG.full: uránból a teli tank minden pénzt elvitt)
   // csak valódi hazaútnál ([up]/[home] menet a bázison kívül) – újraindulás, betöltés, teleport nem számít érkezésnek
   if(!b&&(S.st==='H'||S.st==='U'))FV.trav=1;else if(!b&&S.st!=='idle')FV.trav=0;
   if(FV.trav&&b&&S.st==='idle'&&S.depth<2&&S.set&&S.set.auto){FV.trav=0;try{if(S.fuel<FRNG.full()*.98&&S.cash>1)FRNG.top()}catch(e){}}

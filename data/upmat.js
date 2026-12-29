@@ -1,6 +1,6 @@
-/* data/upmat.js – v8.18: a gép fejlesztéséhez alapanyag is kell (UPMAT). Terv: docs/TERV_fejlesztes.md. Szabály: core/game/upmat.js (UMTC).
+/* data/upmat.js – v8.19: a gép fejlesztéséhez alapanyag is kell (UPMAT). Terv: docs/TERV_fejlesztes.md. Szabály: core/game/upmat.js (UMTC).
    Tulajdonosi döntés: az anyag kötelező, pénzzel nem váltható ki, a játékmenet nem lehet hosszabb. A kazán (b) és a lánctalp tisztán pénzért van.
-   MAT: a szint sorszáma szerint (0 = kezdő) [ásvány, alapmennyiség kg]; mind elérhető az eggyel gyengébb páncéllal (tests/v818.js).
+   MAT: a szint sorszáma szerint (0 = kezdő) [ásvány, alapmennyiség kg]; mind elérhető az eggyel gyengébb páncéllal (tests/v819.js).
    K: a modul szorzója. AHEAD: a polc a legfejlettebb alkatrész szintje + ennyi szintig gyűjt.
    FIX: a fúrófej javításának és a tartalék fejnek az alapára szintenként, Ft – a fejlesztés árától független. */
 (function(W){

@@ -128,7 +128,7 @@ function parts(body,keys,tot,b){const one=k=>k==='l'?trkInfo(b):partInfo(BP.part
  const top=BP.all?`<section class="wph wpma">${drawing(false,tot,p)}</section>`:WSP.hero(one(p.k),keys.indexOf(p.k)+1,BP.dx);
  return body(`<div class="wpg${BP.dx&&!BP.all?' dx':''}">${top}<div class="wpcs">${keys.map((k,n)=>{const q=one(k);q.sel=!BP.all&&k===BP.sel;return WSP.tile(q,n+1)}).join('')}${WSP.whole(tot,BP.all)}</div></div>`,'wsN')}
 /* v8.10: hány alkatrész fejlesztésére futja most (a menügomb zöld száma) */
-const matOk=(k,l)=>!W.UMT||UMT.ok(k,l);// v8.18: megvan-e az alapanyag a szinthez
+const matOk=(k,l)=>!W.UMT||UMT.ok(k,l);// v8.19: megvan-e az alapanyag a szinthez
 BP.canN=()=>{let n=0;for(let i=0;i<BP.parts.length;i++){const p=BP.parts[i],nx=p.k!=='l'&&p.t?p.t()[(S.u[p.k]||0)+1]:null;if(nx&&S.cash>=nx.at(-1)&&matOk(p.k,(S.u[p.k]||0)+1))n++}if(W.TRK){const o=TRK.st(),q=TRK.MAT[o.m+1];if(q&&!(q.ash&&!o.ash)&&(o.own.includes(o.m+1)||S.cash>=Math.round(q.p*TRK.disc())))n++}return n};
 const nmS=p=>String(p.n).replace(/ \([^)]*\)$/,'');
 /* v7.25: a kiválasztott modul sora – név, szint (most -> következő), egy fejlesztés gomb; a Most/Következő táblázat és az állapot a „Részletek” lenyitóban (az állapota újrarajzolást is túléli) */
@@ -150,7 +150,7 @@ function partInfo(p,b){const t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price
  let cp=null;const cd=p.cond?p.cond():null;if(cd&&Number.isFinite(cd.p))cp=Math.round(Math.max(0,Math.min(100,cd.p)));
  const A=one?[v(t[i])]:vals(p,t[i]),B=nx?(one?[v(nx)]:vals(p,nx)):[];
  return{k:p.k,n:nmS(p),s:p.s,c:p.c,i,mx,price,can,mt,cp,next:!!nx,val:A[0],type:t[i][0]+mat(p.k,i),rows:A.map((a,j)=>[(p.lab||[])[j]||'',a,B[j]]).concat(p.k==='c'&&W.FOLD?[['Belül',m3(t[i]),nx?m3(nx):'']]:[]),lvl:lvt(i,mx),
-  btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,mt?0:price),/* v8.18: ha anyag is kell, a hiányzó pénzt a kártya anyagsora mutatja */
+  btn:nx?upBtn(can,'BP.buy()',L('Fejlesztés','Upgrade'),price,1):maxB(),why:whyP(nx,b,mt?0:price),/* v8.19: ha anyag is kell, a hiányzó pénzt a kártya anyagsora mutatja */
   det:cmpTable(p,t[i],nx)+condP(cd)+`<div class="mu bpfx">${p.fx}</div>`}}
 const condP=cd=>cd?`<div class="bpcd"><span>${cd.l}</span><b>${Math.round(cd.p)}%</b><div class="bar bpb"><i style="width:${Math.max(0,Math.min(100,cd.p))}%"></i></div></div>`:'';
 const whyP=(nx,b,price)=>nx&&!b?`<div class="mu bad bpm">${L('Fejleszteni csak a bázison lehet.','Upgrades only at base.')}</div>`:nx&&S.cash<price?`<div class="mu bad bpm">${L('Nincs elég pénzed.','Not enough money.')}</div>`:'';

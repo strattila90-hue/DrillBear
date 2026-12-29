@@ -36,6 +36,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.19 – upgrades need raw material
+
+- **Money alone is no longer enough:** from level 3 every engine, armour, drill bit, tank, hold and generator also needs ore you brought up yourself – iron, copper, tungsten, cobalt, diamond, davemaoite, osmium.
+- **The workshop sets it aside by itself** while you unload; the train never takes it. The upgrade card shows how much you have, how much you need and in which layer to look for it.
+- **Old saves keep every level** and start with a stock. If you lose the machine, rebuilding only costs money.
+- **Fix:** automatic refuelling no longer spends all your money on a full tank of uranium. It loads at most 100 engine hours; the Refuel button still fills the tank.
+
 ## What's new in v8.13–v8.16 – look inside the machine
 
 - **Inside view in 3D** ([open it in the browser](https://drillbear.vercel.app/medve/en.html), or from the Knowledge tab): three new switches open the armor, open the door, or turn the shell transparent. Then you can follow the rock from the drill head through the crusher and the augers into the hold, with the engine, the drive shaft and the fuel tank around it.

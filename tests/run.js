@@ -102,7 +102,7 @@ t('generátor: be/ki kapcsoló, üres tankkal nem kapcsol be',()=>{const g=base0
 t('generátor: bekapcsolva ~7% gyorsabb fúrás (tehermentesíti a motort)',()=>{const g=base0(),T=g.T,S=T.S;S.depth=1000;S.gf=60;S.gon=0;const a=T.calc().v;S.gon=1;const b=T.calc().v;ok(b/a>1.05&&b/a<1.09,'arány '+(b/a).toFixed(3))});
 t('generátor: elfogyó üzemanyag leállítja',()=>{const g=base0(),T=g.T,S=T.S;S.gon=1;S.gf=.0005;g.sb.GEN.step(100);eq(S.gon,0);eq(S.gf,0);ok(S.log.some(m=>/generátor üzemanyaga elfogyott/.test(m)))});
 t('generátor: fúrás közben fogy a tank (esemény-kampó)',()=>{const g=base0(),T=g.T,S=T.S;g.engineOn();S.fuel=800;S.gon=1;S.gf=60;S.set.sc=60;T.go('D');g.frames(200);ok(S.gf<60,'a tank nem fogyott')});
-t('generátor: fejlesztés (üzemanyagtípus-váltás visszatérít, tankot ürít)',()=>{const g=base0(),T=g.T,S=T.S;S.cash=1e7;S.gf=100;S.mt.m={'Vasérc':280};/* v8.18: alapanyag is kell */const c0=S.cash;T.buy('g');eq(S.u.g,UP.g+1);eq(S.gf,0);eq(S.gon,0);eq(Math.round(S.cash),Math.round(c0-8e5+100*40*.8))});
+t('generátor: fejlesztés (üzemanyagtípus-váltás visszatérít, tankot ürít)',()=>{const g=base0(),T=g.T,S=T.S;S.cash=1e7;S.gf=100;S.mt.m={'Vasérc':280};/* v8.19: alapanyag is kell */const c0=S.cash;T.buy('g');eq(S.u.g,UP.g+1);eq(S.gf,0);eq(S.gon,0);eq(Math.round(S.cash),Math.round(c0-8e5+100*40*.8))});
 t('gép elvesztésekor a felszíni generátor szintje megmarad, a motor leáll',()=>{const g=base0(),T=g.T,S=T.S;S.u.g=UP.g+2;S.u.d=UP.d+3;S.en=1;S.depth=100;T.strand('teszt');eq(S.u.g,UP.g+2);eq(S.u.d,0);eq(S.en,0);eq(S.depth,0)});
 t('mentés-migráció: 2-es mentés → generátor- és motor-mezők, hibás szint levágva',()=>{const g=boot({store:{drillup1:legacy({v:2,u:{d:1,h:1,t:1,c:1,f:0}})}});eq([g.T.S.u.g,g.T.S.gf,g.T.S.gon,g.T.S.en],[0,60,1,0]);eq(g.T.S.v,g.sb.Save.VER);const g2=boot({store:{drillup1:legacy({v:2,u:{d:1,h:1,t:1,c:1,f:0,g:99},gf:9999,gon:1})}});eq(g2.T.S.u.g,0);ok(g2.T.S.gf<=80.0001)});
 t('világítás: a generátor ellátottsága (0 ha ki/üres, <1 ha túlterhelt)',()=>{const g=base0(),T=g.T,S=T.S,G=g.sb.GEN;S.gon=0;eq(G.sat(),0);S.gon=1;S.gf=10;ok(G.sat()>0);S.depth=1000;S.mode='drill';ok(G.sat()<1,'a Gőzdinamó 30 kW-ja kevés a mély fúráshoz');S.u.g=UP.g+2;ok(G.sat()===1)});
@@ -888,8 +888,8 @@ require('./v814')({group,t,eq,near,ok,boot});
 require('./v813')({group,t,eq,near,ok,boot});
 // hajtogatott tér – a gép külső tömege (docs/TERV_hajtogatott_ter.md)
 require('./fold')({group,t,eq,near,ok,boot});
-// v8.18 – a gép fejlesztéséhez alapanyag is kell (docs/TERV_fejlesztes.md)
-require('./v818')({group,t,eq,near,ok,boot});
+// v8.19 – a gép fejlesztéséhez alapanyag is kell (docs/TERV_fejlesztes.md)
+require('./v819')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

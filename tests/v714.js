@@ -64,7 +64,7 @@ t('egyszeri tömörítés: ismételve a verem vándorolna (mért: 2,2 m > 1,5 m)
  const g=boot(),T=g.sb.TPACK,A=g.sb.ARC,K=g.sb.PHYSDATA;const a1=A.legs('D','L',6,16).map(l=>[l[0],l[1]]),a2=A.legs('L','D',6,16).map(l=>[l[0],l[1]]);
  const tr=[['D',300]].concat(a1);T.tail(tr,0,1);const done=JSON.stringify(tr),n1=tr.length;const i0=tr.length;for(const e of a2)tr.push(e);T.tail(tr,0,i0);
  eq(JSON.stringify(tr.slice(0,n1-1)),JSON.stringify(JSON.parse(done).slice(0,n1-1)),'az előző ív tömörített része érintetlen (csak az utolsó, azonos irányú elem nőhet – veszteségmentes összevonás)');ok(tr.length<n1+a2.length);
- eq(g.sb.Save.VER,10,'mentés-verzió 10 (v8.18)');ok(/MIG\[7\]=o=>\{if\(Array\.isArray\(o\.tr\)&&W\.TPACK\)try\{TPACK\.all\(o\.tr\)\}/.test(rd('js/base.js')));ok(!/TPACK\.all/.test(rd('index.html')),'nem minden betöltéskor');
+ eq(g.sb.Save.VER,10,'mentés-verzió 10 (v8.19)');ok(/MIG\[7\]=o=>\{if\(Array\.isArray\(o\.tr\)&&W\.TPACK\)try\{TPACK\.all\(o\.tr\)\}/.test(rd('js/base.js')));ok(!/TPACK\.all/.test(rd('index.html')),'nem minden betöltéskor');
  const old=[['D',300]].concat(A.legs('D','L',12,16).map(l=>[l[0],l[1]])),raw=JSON.stringify({v:7,cash:100,depth:312,x:-12,tr:old,tn:[[0,0,0,300]],st:'idle',u:{d:1,h:1,t:1,c:1,g:1,f:1}});
  const h=boot({store:{drillup1:raw}}),S=h.T.S;ok(S.tr.length<old.length,'v7 mentés: tömörült '+old.length+' -> '+S.tr.length);{const s0=T.sums(old),s1=T.sums(S.tr);for(const q in s0)near(s1[q],s0[q],1e-9,q)}eq(S.depth,312);
  const P0=walk(old),P1=walk(S.tr);ok(hd(P0,P1)<=K.TRAIL_TOL_M+1e-9&&hd(P1,P0)<=K.TRAIL_TOL_M+1e-9);

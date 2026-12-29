@@ -10,7 +10,7 @@ const FRNG={st:0,t0:0,
  m(){if(typeof S==='undefined')return 0;C=C||mkCalc();const c=calc(C),cp=W.BIT?BIT.cap():HD[S.u.f][1],hd=HR[LY.indexOf(c.L)],r=Math.min(1,PHX.div(hd,cp));RANGE.load(LO,r,cargoKg()/Math.max(1e-6,cap()));
   const k=LO.spd*(W.BIT?BIT.spd():1)*(W.GM?GM.spd():1);ROP.rate(RO,c.v,HSP[S.u.f],hd*UNIT.MPA,cp*UNIT.MPA,c.m,W.WOB?WOB.w():-1,k);
   const up=W.FAR&&FAR.asc()&&S.st==='U',pk=PACE.mul(c,RO,k)*(up?FAR.k():1);return RANGE.metres(S.fuel,c.fr,LO.fuel,RO.v,pk)},
- // v8.18: az üzemi töltet (kg), a jelzők szintje hozzá mérve (0..1), és a feltöltés eddig (ennél több csak a Tankolás gombbal)
+ // v8.19: az üzemi töltet (kg), a jelzők szintje hozzá mérve (0..1), és a feltöltés eddig (ennél több csak a Tankolás gombbal)
  full(){const d=D[S.u.d];return RANGE.full(tank(),d[1]*UNIT.MW,d[2],F[d[3]].e*UNIT.MJ)},
  lvl(){return PHX.clamp(PHX.div(S.fuel,FRNG.full()),0,1)},
  top(){const m=FRNG.full()-S.fuel;if(m>0)fill(m/tank())},
