@@ -1,6 +1,6 @@
 # Terv: a 3D-nézet új kapcsolói (páncél, ajtó, belső nézet)
 
-Állapot: jóváhagyva és megépítve (v8.15). Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
+Állapot: jóváhagyva és megépítve (v8.16). Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
 
 ## Mit lát a játékos
 Három új kapcsoló a csúszkák mellett:
