@@ -3091,5 +3091,11 @@ W.I18N_PACK={
 "Blow off the gas tank":"Odfouknout plynovou nádrž",
 "CARGO":"NÁKLAD",
 "BIT WEAR":"OPOTŘEBENÍ",
+"Folded space":"Složený prostor",
+"Space inside":"Místo uvnitř",
+"Felt from outside":"Z toho je cítit zvenku",
+"Above 150 tonnes, because of the folded space, only part of the mass is felt from outside, and only that part counts on the way up.":"Nad 150 tun je kvůli složenému prostoru zvenku cítit jen část hmotnosti a na cestě nahoru se počítá jen tato část.",
+"The cargo hold wall of the scrapyard machine contained a seamless metal plate that nobody could cut. It has a million layers, each a thousand times thinner than a hair, and the energy of the vacuum between them is less than nothing. With enough electricity this pushes space apart, and once opened it stays that way: inside there is room for a whole hall, outside the hold is still the same size, and only a fraction of the weight is felt. The effect is real, it is called the Casimir effect, but its measurable force is tiny. A plate like this is made up.":"Ve stěně nákladového prostoru stroje ze šrotiště byla kovová deska beze švů, kterou nikdo nedokázal proříznout. Má milion vrstev, každá je tisíckrát tenčí než vlas, a energie vakua mezi nimi je menší než nic. S dostatkem proudu to roztáhne prostor a po otevření to tak zůstane: uvnitř je místa jako v hale, zvenku je nákladový prostor stejně velký a i z hmotnosti je cítit jen zlomek. Jev je skutečný, jmenuje se Casimirův jev, ale jeho měřitelná síla je nepatrná. Taková deska je vymyšlená.",
+"This is the mass felt from outside; the full mass with the folded space is {0} tonnes.":"Toto je hmotnost, kterou je cítit zvenku; se složeným prostorem je to celkem {0} tun.",
 };
 })(typeof window!=='undefined'?window:globalThis);

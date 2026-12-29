@@ -3091,5 +3091,11 @@ W.I18N_PACK={
 "Blow off the gas tank":"Стравити газовий бак",
 "CARGO":"ВАНТАЖ",
 "BIT WEAR":"ЗНОС",
+"Folded space":"Згорнутий простір",
+"Space inside":"Місце всередині",
+"Felt from outside":"З них відчутно ззовні",
+"Above 150 tonnes, because of the folded space, only part of the mass is felt from outside, and only that part counts on the way up.":"Понад 150 тонн через згорнутий простір ззовні відчувається лише частина маси, і на шляху вгору рахується тільки вона.",
+"The cargo hold wall of the scrapyard machine contained a seamless metal plate that nobody could cut. It has a million layers, each a thousand times thinner than a hair, and the energy of the vacuum between them is less than nothing. With enough electricity this pushes space apart, and once opened it stays that way: inside there is room for a whole hall, outside the hold is still the same size, and only a fraction of the weight is felt. The effect is real, it is called the Casimir effect, but its measurable force is tiny. A plate like this is made up.":"У стінці трюму машини зі звалища була металева пластина без швів, яку ніхто не міг розрізати. У ній мільйон шарів, кожен у тисячу разів тонший за волосину, а енергія вакууму між ними менша за ніщо. Коли струму досить, це розсуває простір, і, раз відкрившись, він таким і лишається: усередині місця як у цеху, зовні трюм такий самий, і від ваги відчувається лише частка. Ефект справжній, він зветься ефектом Казимира, але його вимірювана сила мізерна. Така пластина вигадана.",
+"This is the mass felt from outside; the full mass with the folded space is {0} tonnes.":"Це маса, відчутна ззовні; зі згорнутим простором разом {0} тонн.",
 };
 })(typeof window!=='undefined'?window:globalThis);

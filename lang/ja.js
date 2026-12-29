@@ -3091,5 +3091,11 @@ W.I18N_PACK={
 "Blow off the gas tank":"ガスタンクを排気",
 "CARGO":"貨物",
 "BIT WEAR":"ヘッド摩耗",
+"Folded space":"折りたたまれた空間",
+"Space inside":"内部の広さ",
+"Felt from outside":"うち外から感じる分",
+"Above 150 tonnes, because of the folded space, only part of the mass is felt from outside, and only that part counts on the way up.":"150トンを超えると、折りたたまれた空間のため外からは質量の一部しか感じられず、上りでもその分だけが効く。",
+"The cargo hold wall of the scrapyard machine contained a seamless metal plate that nobody could cut. It has a million layers, each a thousand times thinner than a hair, and the energy of the vacuum between them is less than nothing. With enough electricity this pushes space apart, and once opened it stays that way: inside there is room for a whole hall, outside the hold is still the same size, and only a fraction of the weight is felt. The effect is real, it is called the Casimir effect, but its measurable force is tiny. A plate like this is made up.":"廃品置き場のマシンの貨物室の壁には、誰にも切れない継ぎ目のない金属板があった。中には百万の層があり、一枚一枚は髪の毛の千分の一の薄さで、層の間の真空のエネルギーは「無」よりも低い。十分な電力があると空間が押し広げられ、一度開くとそのまま保たれる。中には工場ほどの広さが生まれ、外から見た貨物室の大きさは変わらず、重さもごく一部しか感じられない。この効果は実在し、カシミール効果と呼ばれるが、測定できる力はごくわずか。このような板は架空。",
+"This is the mass felt from outside; the full mass with the folded space is {0} tonnes.":"これは外から感じる質量で、折りたたまれた空間を含めると合計{0}トン。",
 };
 })(typeof window!=='undefined'?window:globalThis);

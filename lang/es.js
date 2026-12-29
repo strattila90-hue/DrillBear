@@ -3106,5 +3106,11 @@ W.I18N_PACK={
 "Blow off the gas tank":"Purgar el depósito de gas",
 "CARGO":"CARGA",
 "BIT WEAR":"DESGASTE",
+"Folded space":"Espacio plegado",
+"Space inside":"Espacio interior",
+"Felt from outside":"Se nota por fuera",
+"Above 150 tonnes, because of the folded space, only part of the mass is felt from outside, and only that part counts on the way up.":"Por encima de 150 toneladas, debido al espacio plegado, por fuera solo se nota una parte de la masa, y solo esa parte cuenta en la subida.",
+"The cargo hold wall of the scrapyard machine contained a seamless metal plate that nobody could cut. It has a million layers, each a thousand times thinner than a hair, and the energy of the vacuum between them is less than nothing. With enough electricity this pushes space apart, and once opened it stays that way: inside there is room for a whole hall, outside the hold is still the same size, and only a fraction of the weight is felt. The effect is real, it is called the Casimir effect, but its measurable force is tiny. A plate like this is made up.":"En la pared de la bodega de la máquina del desguace había una placa de metal sin costuras que nadie pudo cortar. Tiene un millón de capas, cada una mil veces más fina que un pelo, y entre ellas la energía del vacío es menor que nada. Con bastante corriente, eso separa el espacio, y una vez abierto se queda así: dentro cabe una nave entera, por fuera la bodega mide lo mismo y del peso solo se nota una fracción. El efecto es real, se llama efecto Casimir, pero su fuerza medible es minúscula. Una placa así es inventada.",
+"This is the mass felt from outside; the full mass with the folded space is {0} tonnes.":"Esta es la masa que se nota por fuera; con el espacio plegado son {0} toneladas en total.",
 };
 })(typeof window!=='undefined'?window:globalThis);

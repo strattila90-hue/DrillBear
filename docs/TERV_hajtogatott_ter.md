@@ -1,9 +1,9 @@
 # TERV – hajtogatott tér: a M.E.D.V.E. 01 tömegének és kapacitásának magyarázata
 
-Állapot: **1. lépés (specifikáció) jóváhagyva** (tulajdonos: „Mehet súllyal együtt”); a **2. lépés (számítás és teszt) kész, jóváhagyásra vár.** Kiindulás: v8.14.
+Állapot: **1. lépés (specifikáció) jóváhagyva** (tulajdonos: „Mehet súllyal együtt”); a **2–3. lépés (számítás, bekötés, szövegek) kész, a 4. lépés (audit) eredménye a 9. pontban.** Kiadás csak a tulajdonos külön kérésére. Kiindulás: v8.14.
 
 ## 1. Miért kell
-Az 5. szintig a rakomány elfér a gépben, a 6. a határeset. A 7. szinten 500 t érc kb. 185 m³, több, mint az egész gép; a 10. szinten 50 000 t kb. 18 500 m³. A 68 750 tonnás teli gép átlagos sűrűsége sokszorosa a legsűrűbb elemének, az ozmiuménak.
+A raktér valódi tartálya 3,2 × 2,2 × 1,95 m, azaz 13,7 m³ (`docs/TERV_3d_belso.md`). A tört kőzet 1,3-szor annyi helyet foglal, mint a tömör: a 4. szint 8 tonnája (3,9 m³) még bőven elfér, az 5. szint 30 tonnája (14,4 m³) már éppen kilóg. A 7. szinten 500 t érc kb. 241 m³, több, mint az egész gép; a 10. szinten 50 000 t kb. 24 100 m³. A 68 750 tonnás teli gép átlagos sűrűsége sokszorosa a legsűrűbb elemének, az ozmiuménak.
 
 **Cél:** egyetlen, nyíltan kitalált dolog magyarázza a térfogatot és a súlyt is, és a játék számítása ne mondjon ellent a szövegnek.
 **Nem cél:** a kapacitás, az árak, a Depó, a vonatok és a mentések átszámolása.
@@ -13,7 +13,7 @@ A gép raktérfalában lévő idegen lemez negatív energiával (a valódi, de p
 
 Szöveg a Tudás fülre:
 
-> **Hajtogatott tér.** A roncstelepi gép raktérfalában volt egy varratmentes fémlemez, amelyet senki nem tudott elvágni. Belül milliárdnyi hajszálvékony réteg van, köztük a vákuum energiája kisebb a semminél. Elég árammal ez széthajtja a teret: belül csarnoknyi hely nyílik, kívül a raktér ugyanakkora marad, és a súlynak is csak a töredéke érződik. A hatás valódi, Casimir-effektus a neve, de a mérhető ereje parányi. Az ilyen lemez kitalált.
+> **Hajtogatott tér.** A roncstelepi gép raktérfalában volt egy varratmentes fémlemez, amelyet senki nem tudott elvágni. Belül egymillió réteg van, mindegyik ezerszer vékonyabb a hajszálnál, köztük a vákuum energiája kisebb a semminél. Elég árammal ez széthajtja a teret, és egyszer kinyitva úgy marad: belül csarnoknyi hely nyílik, kívül a raktér ugyanakkora, és a súlynak is csak a töredéke érződik. A hatás valódi, Casimir-effektus a neve, de a mérhető ereje parányi. Az ilyen lemez kitalált.
 
 ## 3. Megközelítések
 | | Mellette | Ellene |
@@ -41,23 +41,23 @@ Az M0-nál törés nélkül csatlakozik (ott a meredeksége is 1), és mindig n�
 
 A teli gép átlagos sűrűsége a test 147 m³-ével számolva (`SHELLDATA`) legfeljebb kb. 7 300 kg/m³, a tömör acélé alatt.
 
-A belső hely kiírásához: `V = rakomány / 2700 kg/m³` (az átlagos kőzet sűrűsége).
+A belső hely kiírásához: `V = max(13,7 m³; rakomány · 1,3 / 2700 kg/m³)` (tömör kőzet sűrűsége, 1,3-as lazulás).
 
 ## 5. Fájlok
-**2. lépés (kész):** `data/fold.js` (`FOLDDATA`), `core/physics/fold.js` (`FOLD.outer`, `FOLD.room`), `tests/fold.js`.
+**2. lépés (kész):** `data/fold.js` (`FOLDDATA`), `core/physics/fold.js` (`FOLD.outer`, `FOLD.room`, `FOLD.inner`), `tests/fold.js`.
 
-**3. lépés (bekötés):**
+**3. lépés (bekötés, kész):**
 - `index.html`: a két új fájl a szkriptlistában; `mass()` a külső tömeget adja, a teljes tömeg `massIn()` néven érhető el. `sw.js`: `A` lista.
 - A `mass()`-ból és a `calc().m`-ből él, ezért külön módosítás nélkül követi: emelkedés és haladás, lejtő (`js/hill.js`), esés és fék (`js/tunnels.js`), felállító (`js/hyd.js`), földet érés (`js/touchdown.js`), LIFT kötele (`js/lift.js`), felszínre toló karok (`js/surfpush.js`), feszítőtalpak (`js/uturn.js`), a terhelés kijelzése kN-ban (`js/wob.js`, `js/face.js`).
-- `ui/screens/store.js`: a tömeg sora: kívülről érezhető, alatta a teljes belső tömeg. `js/lecture.js` ugyanígy.
+- `ui/screens/store.js`: a tömeg sora a teljes tömeg, alatta 150 t fölött „Ebből kívülről érződik”. `js/lecture.js`: a képlethez tartozó külső tömeg, utána a teljes.
 - `data/desc.js`, `ui/screens/desc.js`: a leírás; akkor látszik, amikor a raktér vagy a tartály eléri a 6. szintet.
-- Műhely raktér-kártya: egy sor a belső hellyel (a 6. szinttől).
+- Műhely raktér-kártya (`js/blueprint.js`): „Belső hely” sor most és a következő szinten.
 - Szövegek 12 nyelven (`lang/*.js`).
 
 ## 6. Szélső esetek
 - 0, negatív, `NaN`, végtelen tömeg: 0 az eredmény, nem jut ki hibás szám.
 - Vegyes szintek (pl. nagy raktér kis motorral): a képlet csak a tömeget nézi, ezért nincs ugrás fejlesztéskor.
-- Kifogyott tank: a tér nem csukódik vissza, a rakomány és a súly marad. A 3. lépésben a szövegbe ezért bekerül: egyszer kinyitva úgy marad.
+- Kifogyott tank: a tér nem csukódik vissza, a rakomány és a súly marad. A szöveg ezért mondja, hogy egyszer kinyitva úgy marad.
 - Túloldal és a mag: a fogyó súly szorzója (`FAR.weight()`) a külső tömegre hat, mint eddig.
 - Régi mentés: a mentésben nincs tömeg, ezért nincs mit átváltani.
 
@@ -70,5 +70,5 @@ A belső hely kiírásához: `V = rakomány / 2700 kg/m³` (az átlagos kőzet s
 ## 8. Lépések, mindegyik végén jóváhagyás
 1. Ez a terv – jóváhagyva.
 2. Számítás és teszt – kész.
-3. Bekötés és szövegek 12 nyelven.
+3. Bekötés és szövegek 12 nyelven – kész.
 4. Audit: teljes tesztfutás, mérés a végigjátszó programmal; `VER`, `V` és CLAUDE.md a kiadáskor.
