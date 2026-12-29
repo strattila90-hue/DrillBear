@@ -22,7 +22,7 @@ W.BOOMD=F({
  PARTS:20,PART_V:F([11,28]),PART_S:F([.9,1.6]),G:9.81,REST:.35,FRIC:.6,SPIN:16, // sebesség m/s, méret, visszapattanás, súrlódás, forgás rad/s
  // --- szúróláng: L = JET_K·d·√(p/p0) (lendületvezérelt gázsugár lángja; d: a rés egyenértékű átmérője) ---
  JET_K:200,P0:101325,JET_MAX:46,JET_RISE_S:.16,JET_FPS:26,JET_W:.42, // legnagyobb hossz, kicsapás ideje, képkocka/mp, a kép magassága a hosszhoz
- // a robbanás előtt a gépből: T kezdet, X, Y hely és A irány a gép rendszerében (π = hátrafelé), D0 → D1 a táguló rés, P nyomás (Pa)
+ // a robbanás előtt a gépből: T kezdet, X, Y hely és A irány a gép rendszerében (π = hátrafelé), D0-tól D1-ig a táguló rés, P nyomás (Pa)
  JETS:F([F({T:2.1,X:-11.2,Y:-.9,A:3.42,D0:.0035,D1:.0085,P:2.2e6}),
   F({T:2.65,X:-13.5,Y:.2,A:3.12,D0:.006,D1:.0165,P:2.4e6}),
   F({T:3.05,X:-5.3,Y:1.5,A:2.78,D0:.003,D1:.0075,P:2.2e6}),

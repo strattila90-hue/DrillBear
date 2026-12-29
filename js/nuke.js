@@ -11,11 +11,6 @@ const NUK={TX,O,
  // a robbanás adatai a jelenlegi helyen; a DMG.explode második paramétere
  info(){const w=BLAST.yieldKt(S.u.f),d=S.depth;BLAST.under(U,w,K.ROCK_RHO,d);BLAST.pulse(PU,w);O.w=w;O.mb=U.mb;O.vent=U.vent;O.r=BLAST.room(w,K.ROCK_RHO,d);O.k=O.r||PHX.clamp(Math.min(U.cavM,d),K.CAV_R_MIN,K.CAV_R_MAX);O.crack=Math.min(U.crackM,O.k*K.CRACK_K);
   return{k:'core',w,mb:U.mb,r:O.r}},
- // lassított idő: a detonáció utáni t mp a jelenetben -> a valós idő, s
- real(t){return t<=0?0:BLAST.real(O.w,t/K.NK_FLASH_S)},
- light(t){return t<=0?0:BLAST.light(O.w,NUK.real(t))},
- // a tágulás aránya 0..1 (az üreg a villanás lassított idejénél hosszabban nő, ezért saját léptéke van)
- grow(t){const u=PHX.clamp(t/K.NK_GROW_S,0,1);return U.cavM>0?BLAST.cavity(U,u*U.growS)/U.cavM:0},
  boom(B,dt){DOOM.tick(B,dt);/* a közös jelenet: js/doom.js */
   const t=B.t-K.NK_PRE_S;if(W.NUKFX)NUKFX.cam(t,dt);if(B.t>=K.NK_END_S){if(W.LOOK)LOOK.reset();DMG.finish()}},
  HAP:[400,80,200,60,120],
