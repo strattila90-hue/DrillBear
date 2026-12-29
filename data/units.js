@@ -9,6 +9,7 @@ W.UNIT=Object.freeze({
  MJ:1e6,      // MJ -> J (MJ/kg -> J/kg, MJ/m³ -> J/m³)
  MPA:1e6,     // MPa -> Pa
  GPA:1e9,     // GPa -> Pa
+ BAR:1e5,     // bar -> Pa
  TONNE:1e3,   // t -> kg
  HOUR:3600,   // h -> s
  RPM:2*Math.PI/60 // fordulat/perc -> rad/s

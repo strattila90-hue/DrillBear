@@ -63,13 +63,13 @@ t('betűpadló a forrásban: soron belüli stílusban nincs 12px alatti betű; a
  // a főmenü illesztője (MM2.fit) sem zsugorít 12px alá
  ok(/f>b\*\.7&&f>12\.25/.test(rd('js/mm2.js')),'MM2.fit padló')});
 
-t('kettős HUD-műszer: statikus réteg gyorsítótárból; a képkockánkénti ág nem hoz létre színátmenetet, vásznat, tömböt vagy objektumot',()=>{const s=rd('js/drillui.js');
- const fn=n=>{const i=s.indexOf('function '+n+'(');ok(i>=0,n);const j=s.indexOf('\nfunction ',i+10);return s.slice(i,j<0?s.length:j)};
+t('kettős HUD-műszer: statikus réteg gyorsítótárból; a képkockánkénti ág nem hoz létre színátmenetet, vásznat, tömböt vagy objektumot',()=>{const s=rd('render/dials.js');/* v8.13: a két óra rajza a render/dials.js-ben */
+ const fn=n=>{const i=s.indexOf('function '+n+'(');ok(i>=0,n);const j=s.slice(i+10).search(/\n(function |const |W\.)/);ok(j>0,n+' vége');return s.slice(i,i+10+j)};
  const dyn=fn('gDraw2')+fn('needle2');
- ok(!/create(Linear|Radial)Gradient|createElement|new |\[\s*[^\]]|\{\s*[a-z]+\s*:/.test(dyn.replace(/GD\.face\[fid\]=\{k:fk,c:gFace2\(da,db,w,h,dp\),g:gGlass2\(w,h,dp\)\}/,'').replace(/GD\.(face|key)\[fid\]/g,'').replace(/FN\[[^\]]*\]/g,'')),'allokáció a képkockánkénti ágban');
- ok(/const GG=\{px:0,py:0,R:0\}/.test(s)&&/function g2Geo\(w,h\)\{[^}]*return GG\}/.test(s),'újrahasznosított geometria');
+ ok(!/create(Linear|Radial)Gradient|createElement|new |\[\s*[^\]]|\{\s*[a-z]+\s*:/.test(dyn.replace(/REC\[da\.k\]/g,'')),'allokáció a képkockánkénti ágban');
+ ok(/const GG=\{px:0,py:0,R:0,ri:0,big:false\}/.test(s)&&/function g2Geo\(w,h\)\{[^}]*return GG\}/.test(s),'újrahasznosított geometria');
  /* v7.25.2: a Nyugodt kép megszűnt – az üveg-csillanás és a lámpa-izzás mindig rajzolódik, a kulcsban nincs calm-jel */
- ok(/GD\.face\[fid\]\.k!==fk/.test(s)&&!/calm/.test(s),'a gyorsítótár kulcsa: méret és nyelv');
+ ok(/q\.w!==b\.w\|\|q\.h!==b\.h\|\|q\.dp!==b\.dp\|\|q\.en!==EN\(\)/.test(s)&&!/calm/.test(s),'a gyorsítótár kulcsa: méret és nyelv');
  ok(/x\.shadowColor=lc;x\.shadowBlur=5/.test(fn('gDraw2')),'lámpa-izzás');
  ok(/getPropertyValue\(n\)/.test(s)&&/--c-bronze-300/.test(fn('palRead')),'színek a tokenekből');
  ok(/function glass\(x,cx,cy,r\)\{const g=x\.createLinearGradient/.test(rd('js/gauges.js'))&&!/CALM/.test(rd('js/gauges.js')),'a kerek műszerek üvege mindig rajzolódik')});

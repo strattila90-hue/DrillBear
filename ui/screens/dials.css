@@ -1,0 +1,31 @@
+/* DrillBear – v8.13: a műszerfal két élő képes órája és köztük a gáztartály. Telefonon egy sorban (óra | tartály | óra), széles kijelzőn egymás alatt.
+   A rajz: render/dials.js, render/gastank.js; az elrendezés alapja: js/drillui.js, dash.css, wide.css. Összecsukva a tartály az ötödik lapka. */
+@layer dsbase{
+.cdk{--gtw:72px;--ghp:84px}
+.cdk .c-ins:not(.mini) .dGr{grid-template-columns:minmax(0,1fr) var(--gtw) minmax(0,1fr)!important}
+.cdk .c-ins:not(.mini) .dIn canvas.dG{height:var(--ghp)!important;border-radius:6px}
+.cdk .dGt{position:relative;display:block;min-width:0;width:100%;height:var(--ghp);margin:0;padding:0;border:0;border-radius:6px;background:none;cursor:pointer;box-shadow:0 3px 5px rgba(0,0,0,.75)}
+.cdk .dGt>canvas:first-child{display:block;width:100%;height:100%;border-radius:6px}
+/* a kicsapó gőz a kijelző fölé nyúlik; koppintást nem fog */
+.cdk .dGt>.dGtJ{display:none;position:absolute;left:-34px;bottom:0;width:calc(100% + 68px);height:calc(100% + 74px);pointer-events:none;z-index:6}
+.cdk .c-ins.mini .dGt{display:none}
+/* nyitva a nyit-csuk gomb a rekesz felső keretén ül, így az órák a teljes szélességet kapják */
+.cdk .c-ins:not(.mini) .cTg.du-btn{position:absolute!important;top:-10px!important;right:12px!important;width:44px!important;min-width:44px!important;height:16px!important;flex:none!important}
+.cdk .c-ins:not(.mini) .cTg::after{inset:-12px -6px 0!important}
+.cdk .c-ins.mini .dGr{grid-template-columns:minmax(0,1.42fr) minmax(0,1.24fr) minmax(0,1.38fr) minmax(0,1.6fr) minmax(0,.98fr)!important;gap:3px!important}
+.cdk .c-ins.mini .dIv{padding-inline:3px!important}
+.cdk .c-ins.mini .dIv span{font-size:13px!important}
+}
+@media (max-width:340px){@layer dsbase{.cdk{--gtw:60px;--ghp:76px}.cdk .c-ins.mini .dIv span{font-size:12px!important;letter-spacing:-.07em}}}
+/* álló táblagép: a két óra egymás mellett, alattuk a tartály a teljes szélességben */
+@media (min-width:720px){@layer dsbase{html:not(.wide) .cdk{--ghp:140px;--gtp:64px}
+html:not(.wide) .cdk .c-ins:not(.mini) .dGr{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html:not(.wide) .cdk .dGt{grid-column:1/-1;order:3;height:var(--gtp)}}}
+@media (min-width:720px) and (max-width:1023px){@layer dsbase{html:not(.wide) .cdk{--ghp:104px;--gtp:58px}}}
+/* széles kijelző: Nyomás–Hő, alatta a tartály, legalul Raktár–Fej */
+@layer dsbase{
+html.wide .cdk .c-ins .dGr>.dGt{flex:0 0 88px!important;height:88px}
+html.wide .cdk .c-ins .dGr>.dIn{display:flex!important}
+html.wide .cdk .c-ins .dGr canvas.dG{height:100%!important;max-height:240px!important;margin:auto 0!important}
+}
+@media (max-height:620px){@layer dsbase{html.wide .cdk .c-ins .dGr>.dGt{flex-basis:60px!important;height:60px}}}
