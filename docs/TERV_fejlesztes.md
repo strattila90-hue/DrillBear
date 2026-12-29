@@ -95,16 +95,27 @@ Minden alkatrészhez annyit, amennyi a legfejlettebb alkatrész szintje + 2-ig m
 
 ## 5. Hosszabb lesz-e a játék?
 
-**A teljes mérés még fut, ez részeredmény.** Két-két végigjátszás (7-es és 23-as kezdés), az új szabály már a 6. pont javításával:
+**Nem. A teljes út 91 óráról 79 órára rövidül**, benne a 60–100 órás célban. Négy teljes végigjátszás a játék saját kódjával (`tools/playbot.js` ideiglenes másolata, 7-es és 23-as kezdés), órában:
 
 | Mélység | Ma | Új szabállyal |
 |---|---|---|
-| 4 km | 0,4–1,2 óra | 1,3 óra |
-| 35 km | 2,1–2,4 óra | 3,1–3,2 óra |
-| 100 km | 3,7–4,4 óra | 4,8–4,9 óra |
-| 200 km | 5,8–6,3 óra | 6,5–6,7 óra |
+| 1 km | 0,2–0,3 | 0,6–0,7 |
+| 4 km (a próbaverzió vége) | 0,4–1,2 | 1,3 |
+| 35 km | 2,1–2,4 | 3,1–3,2 |
+| 100 km | 3,7–4,4 | 4,8–4,9 |
+| 410 km | 8,7–9,3 | 9,2–9,3 |
+| 1000 km | 20,7–21,2 | 20,9–21,1 |
+| 2000 km | 40,4–41,0 | 31,2–31,3 |
+| 4000 km | 61,5–62,0 | 49,8–49,9 |
+| **6371 km, a Föld közepe** | **90,8–91,2** | **79,0–79,1** |
 
-A mérés a félretevés egyszerűbb változatával készült (alkatrészenként a következő két szint). A fent leírt szabályt külön, rövid próbában néztem, az első kilométereken ugyanolyan gyors.
+- **Az eleje lassabb:** az első fél órában 20–23 helyett 8–11 fejlesztés jut. A 2. óra végére 24 (ma 26–29).
+- **410 és 1000 km között ugyanannyi**, onnan az új a gyorsabb, mert a 9. szint olcsóbb, és az automata tankolás nem viszi el a pénzt (6. pont).
+- **Beragadás vagy gépvesztés egyik futásban sem volt.**
+
+A mérés korlátai: a program nem vesz generátort, kazánt és lánctalpat, és nem téved el; egy ember ennél lassabb. A két oszlop egymáshoz mérve megbízható, az abszolút óraszám közelítés. A félretevés a futásokban egyszerűbb volt (alkatrészenként a következő két szint); a 4. pontban leírt szabályt rövid próbában néztem, az első kilométereken ugyanolyan gyors.
+
+**Még mérés alatt:** jobb-e, ha a 9. és a 10. szint a mai áron marad. A 4. pont ártáblázata ettől még változhat.
 
 ## 6. Talált hiba: az automata tankolás elkölti a pénzt
 
