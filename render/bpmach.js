@@ -21,8 +21,12 @@ const M={pic:null,line:null,n:0,err:'',
   const X=a=>(a-d.X0)*P,Y=b=>(b+dy-d.Y0)*P,Q=R.SMOKE;for(let i=0;i<6;i+=3)x.clearRect(X(Q[i]),0,(Q[i+1]-Q[i])*P,Math.max(0,Y(Q[i+2])));
   // a festett talajárnyék lefelé eltűnik (a gép a tervlapon áll)
   const y0=Math.max(0,Math.round(Y(R.SHADE[0]))),f=(R.SHADE[1]-R.SHADE[0])*P,g=x.getImageData(0,0,W0,H0),p=g.data;
-  for(let y=y0;y<H0;y++){const u=Math.max(0,1-(y-y0)/f);for(let i=y*W0*4+3,e=i+W0*4;i<e;i+=4)if(p[i]<235)p[i]*=u}x.putImageData(g,0,0);
+  for(let y=y0;y<H0;y++){const u=Math.max(0,1-(y-y0)/f);for(let i=y*W0*4+3,e=i+W0*4;i<e;i+=4)if(p[i]<235)p[i]*=u}M.alone(p,W0,H0,Math.round(X(D.CORE[0])),Math.round(Y(D.CORE[1])));x.putImageData(g,0,0);
   M.pic=c;M.line=M.lines(p,W0,H0);return true},
+ // ami nem ér a géphez (a felvételen félbevágott füstpamacs), eltűnik: kitöltés a géptest egy pontjából
+ alone(p,a,b,x,y){const s0=y*a+x;if(!(x>=0&&x<a&&y>=0&&y<b)||p[s0*4+3]<D.SOLID)return false;const on=new Uint8Array(a*b),q=new Int32Array(a*b);let n=1;q[0]=s0;on[s0]=1;
+  const go=i=>{if(!on[i]&&p[i*4+3]>=D.SOLID){on[i]=1;q[n++]=i}};for(let k=0;k<n;k++){const i=q[k],c=i%a;if(c>0)go(i-1);if(c<a-1)go(i+1);if(i>=a)go(i-a);if(i<a*b-a)go(i+a)}
+  for(let i=0;i<on.length;i++)if(!on[i])p[i*4+3]=0;return true},
  // tervrajz a képből: élkiemelés (Sobel) egyetlen világoskék színnel, a belseje halványan dereng
  lines(p,a,b){const c=mk(a,b),x=c.getContext('2d'),o=x.createImageData(a,b),q=o.data,L=new Float32Array(a*b),C=D.LINE,i0=D.INK[0],i1=D.INK[1];
   for(let i=0,j=0;i<L.length;i++,j+=4)L[i]=((p[j]*.3+p[j+1]*.59+p[j+2]*.11)*.8+50)*p[j+3]/65025;

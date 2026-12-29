@@ -1,5 +1,5 @@
 /* DrillUp Core Quest – csörlős felhúzás (WIN).
-   A föld alól a gép nem fúr / nem fordul felfelé, és nem járja végig a bejárt utat: a [home] (Felszín) vagy a [up] gombra
+   A föld alól a gép nem fúr / nem fordul felfelé, és nem járja végig a bejárt utat: v8.12: kizárólag a [home] (HAZA) gombra
    a mentődaru leengedi a drótkötelet, a horog a gép farkát fogja meg, és a gépet ott, ahol van, függőlegesen, orral lefelé lógva
    felhúzza a terep felszínére (dombon is). Fent a daru a hidraulikus felállítóval vízszintesre forgatja és lefekteti; a [home] innen a felszínen vezet haza.
    • v7.57: rövid átmenet bármilyen mélyről (data/hoist.js, core/game/hoist.js): a kötél megrántja és emeli a gépet, a kép elsötétül, és a gép

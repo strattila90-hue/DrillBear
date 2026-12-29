@@ -1167,7 +1167,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Közeli":"Close-up","Áttekintés":"Overview",
 "HASZNÁLATBAN":"IN USE",
 "{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.":"{i:brake} Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.",
-"{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up} vagy {i:home}: vissza a felszínre a felúton · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.",
+"{i:brake} A zuhanófék megállította a gépet – a karok rögzítik az aknában. {i:up}: felfelé az aknában · {i:home}: haza a felszínre · {i:down}: elengedés.":"{i:brake} The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.",
 "{i:down} A karok elengedtek – a gép újra zuhan.":"{i:down} The arms let go – the machine is falling again.",
 "{i:down} Szabadesés – a gép az akna alján magától fékez.":"{i:down} Free fall – the machine brakes by itself at the shaft bottom.",
 "{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET!":"{i:warn} FREE FALL! Switch the FALL BRAKE ON!",

@@ -16,8 +16,8 @@ const SC=[ // [név, kód, várakozás ms]
  ['start',`hideMM();tab=0;view()`,3500],
  ['dive1',dive(900),5500], // ekkor látszik a bányatörténeti kártya
  ['dive2',dive(2500,9),12000],
- ['workshop',`hideMM();${rich}S.cash=4.85e9;BP.sub='g';tab=1;view()`,3000],
- ['depot',`hideMM();${rich}S.cg={'Vasérc':60000,'Kavics':24000};tab=3;view()`,5000],
+ ['workshop',`hideMM();${rich}S.cash=4.85e9;BP.sub='g';BP.all=true;tab=1;view()`,6500],
+ ['depot',`hideMM();${rich}S.dp={'Vasérc':90000,'Kavics':60000};S.cg={'Vasérc':cap()*.5,'Kavics':cap()*.3};S.set.da=1;tab=3;view();DLF.arr=1;DLF.press('lift')`,11000]/* ürítés közben */,
  // a főmenü képe feliratok és gombok nélkül: a fejléckép háttere (utolsó, mert a stílusa ott marad)
  ['eye',`showMM();MM2.close();document.head.insertAdjacentHTML('beforeend','<style>#mm *{visibility:hidden!important}#mm canvas{visibility:visible!important}</style>')`,2500]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
@@ -30,7 +30,7 @@ async function one(lang){const c=await b.newContext({viewport:{width:360,height:
  for(const [n,js,w] of SC){if(ONLY&&!ONLY.split(',').includes(n))continue;await p.evaluate(js).catch(e=>console.log(lang,n,e.message.slice(0,160)));await p.waitForTimeout(w);
   await p.screenshot({path:`${OUT}/${n}_${lang}.png`})}
  /* bemutató GIF képkockái (angol): főmenü, indulás, mélyfúrás, depó */
- if(lang==='en'&&(!ONLY||ONLY.split(',').includes('gif'))){let i=0;const seq=[[`showMM()`,6,1800],[`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,22,1200],[dive(900),16,2500],[`${rich}tab=3;view()`,14,3500]];fs.mkdirSync(OUT+'/gif',{recursive:true});
+ if(lang==='en'&&(!ONLY||ONLY.split(',').includes('gif'))){let i=0;const seq=[[`showMM()`,6,1800],[`hideMM();S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cg={};S.fuel=tank();tab=0;view();go('D')`,22,1200],[dive(900),16,2500],[`${rich}S.cg={'Vasérc':cap()*.5,'Kavics':cap()*.3};S.set.da=1;tab=3;view();DLF.arr=1;DLF.press('lift')`,16,2500]];fs.mkdirSync(OUT+'/gif',{recursive:true});
   for(const [js,n,w] of seq){await p.evaluate(js).catch(e=>console.log('gif',e.message));await p.waitForTimeout(w);for(let k=0;k<n;k++)await p.screenshot({path:`${OUT}/gif/${String(i++).padStart(3,'0')}.jpg`,type:'jpeg',quality:92,scale:'css'})}}
  await c.close()}
 // fekvő képek a számítógépes játékosoknak (itch.io), és a főmenü képe gombok és feliratok nélkül

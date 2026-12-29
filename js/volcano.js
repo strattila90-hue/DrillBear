@@ -2,7 +2,7 @@
 (function(W){
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const rn=n=>((Math.sin(n*127.1)*43758.5)%1+1)%1;
-const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=(W.EDGEDATA&&W.EDGEDATA.X_M)||1150/* v7.24: data/edge.js */,HE_M=5;
+const K=10,PAR=.12,VR=190,PIT=14,HOT=40,COND=6,CH_D=8500,CH_RX=650,CH_RY=420,TLAVA=1150,EDGE=(W.EDGEDATA&&W.EDGEDATA.X_M)||1150/* v7.24: data/edge.js */,HE_M=5,UP_M=4/* m: ilyen mélyen áll meg a FEL a pálya szélén túl */;
 const SITES=[
  {id:'R',x:1000,kind:'strato',name:'Tűzhegy',type:'rétegvulkán (sztratovulkán)',per:23,erup:8,off:3,wind:1},
  {id:'L',x:-1000,kind:'shield',name:'Lávapajzs',type:'pajzsvulkán',per:31,erup:12,off:11,wind:-1}];
@@ -65,6 +65,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
     és a csörlő csak a szélen belül (EDGE − HE_M) veszi át. Igaz = a csörlőt most ki kell hagyni. */
  he:0,
  hOut(){if(typeof S==='undefined'||!(S.depth>0)||!(Math.abs(+S.x)>EDGE))return false;VOL.he=1;return true},
+ /* v8.12: a FEL a szélen túl a felszín alatt megáll (kijönni csak a pályán lehet), nem indít hazautat */
+ upCap(l){if(!(Math.abs(+S.x)>EDGE)||!(S.depth>0))return l;const r=S.depth-UP_M;if(l<r)return l;S.st='idle';S.mode='';if(typeof toast==='function')toast('{i:mountain} A pálya széle – tovább nem lehet menni a felszínen.');return Math.max(0,r)},
  heTick(){if(!VOL.he)return;if(typeof S==='undefined'||S.st!=='H'||!(S.depth>0)){VOL.he=0;return}
   if(Math.abs(S.x)<=EDGE-HE_M&&!(W.NET&&NET.falling)&&W.WIN&&WIN.start())VOL.he=0},
  sayH(){if(typeof msg==='function')msg('{i:volcano} A HAZA nem indul: a vulkán forró zónája elzárja a felszíni utat. Fúrj le, és menj el a vulkán alatt!');

@@ -1067,7 +1067,7 @@ W.I18N_PACK={
 "Overview":"全体",
 "IN USE":"使用中",
 "Going down the shaft: the fall brake slows the machine and sets it down safely at the bottom – it keeps drilling there.":"立坑を下降中:落下ブレーキが減速し、底に安全に着地 – そこから掘削を続けます。",
-"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up} or {i:home}: back up to the surface · {i:down}: release.":"緊急ブレーキで停止 – 支柱が立坑内で固定しています。{i:up}か{i:home}:地表へ · {i:down}:解除。",
+"The emergency brake stopped the machine – the struts lock it in the shaft. {i:up}: up the shaft · {i:home}: home to the surface · {i:down}: release.":"緊急ブレーキで停止 – 支柱が立坑内で固定しています。{i:up}:立坑を上へ · {i:home}:地表へ帰還 · {i:down}:解除。",
 "The arms let go – the machine is falling again.":"アームが外れました – マシンは再び落下します。",
 "Free fall – the machine brakes by itself at the shaft bottom.":"自由落下 – 立坑の底でマシンが自動で減速します。",
 "FREE FALL! Switch the FALL BRAKE ON!":"自由落下!落下ブレーキをオンに!",
