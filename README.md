@@ -36,6 +36,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.20 – sealed armor, a swinging hatch and a bigger blast
+
+- **Underground only the armor shows:** three steel sleeves slide together around the machine, with a segmented collar at the joint. The tracks fold in first; at the base everything opens again. When you brake, only the two brake pads reach out through their slots.
+- **The gas tank sits inside the hull** in a riveted niche, in the color of your armor level.
+- **Signs on the surface are never hidden** behind the machine, the crane or the lift, and they never overlap.
+- **Depot:** the tank has a swinging rear hatch that flies open as it tips, and the rock pours down a chute into the hopper. The camera follows the load from the machine to the wagons; drag or zoom and you are in control. On phones you see more of the yard.
+- **A bigger explosion** with jets of flame bursting through the seams. The next machine starts on clean ground: no crater, no wreck.
+
 ## What's new in v8.19 – upgrades need raw material
 
 - **Money alone is no longer enough:** from level 3 every engine, armour, drill bit, tank, hold and generator also needs ore you brought up yourself – iron, copper, tungsten, cobalt, diamond, davemaoite, osmium.
