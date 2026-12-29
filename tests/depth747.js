@@ -2,8 +2,8 @@
 /* v7.47: a mélység egységes kiírása (js/depth.js), egyetlen nagy kijelző a felső sávban. */
 module.exports=({group,t,eq,ok,boot})=>{
 const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
-t('széles óra: a két értékdoboz és a számlap nem ér össze, keskenyen a régi elrendezés; ikon vagy mértékegység minden értékhez',()=>{const s=rd('js/drillui.js'),a=s.indexOf('const G2S='),src=s.slice(a,s.indexOf('return GG}',s.indexOf('return GG}',a)+5)+10),f=new Function('const GG={px:0,py:0,R:0};'+src+';return[g2Geo,g2Wide]')();let n=0;
- for(let w=100;w<=420;w+=4)for(const h of[60,68,104,140]){const G=f[0](w,h);ok(G.R>=14&&G.py<=h-5&&G.py-G.R-9.5>=-1.5,w+'x'+h);if(f[1](w,h)){n++;ok(G.px-G.R-16>=30,'értékdoboz '+w+'x'+h)}}ok(n>20);
+t('kettős óra (v8.13): a számlap minden méretben a vásznon belül marad, és nem ér az alatta lévő értéksávba; ikon vagy mértékegység minden értékhez',()=>{const X=boot().sb,f=X.DIAL.geo,D=X.DIALDATA;let n=0,nb=0;
+ for(let w=100;w<=620;w+=4)for(const h of[60,68,76,84,104,140,180,240]){const G=f(w,h),rim=G.big?7.5:6,band=h-G.py-8;ok(G.R>=14&&G.ri>6&&G.ri<G.R,w+'x'+h);ok(G.py-G.R-rim>=0&&G.px-G.R-rim>=0,'kilóg '+w+'x'+h);ok(band>=(G.big?20:13)&&G.py+4+band<=h-4,'értéksáv '+w+'x'+h);eq(G.big,h>D.BIG_H);n++;if(G.big)nb++}ok(n>900&&nb>300);
  const g=boot(),I=g.sb.CDK.insData();for(const k of['pres','temp','cargo','bit'])ok(/^(MPa|GPa|°C|\{i:\w+\})$/.test(I[k].u||'')&&/^[\d.,]+%?$/.test(I[k].n||I[k].t),k)});
 group('Z160) v7.47: egységes mélységkijelzés');
 t('forma: 10 km alatt méter, afölött kilométer; ezres- és tizedesjel; 0, határ, a Föld közepe',()=>{const D=boot().sb.DPT,n=s=>s.replace(/\u00a0/g,' ');

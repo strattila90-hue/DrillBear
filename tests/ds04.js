@@ -64,7 +64,7 @@ t('betűpadló a forrásban: soron belüli stílusban nincs 12px alatti betű; a
  ok(/f>b\*\.7&&f>12\.25/.test(rd('js/mm2.js')),'MM2.fit padló')});
 
 t('kettős HUD-műszer: statikus réteg gyorsítótárból; a képkockánkénti ág nem hoz létre színátmenetet, vásznat, tömböt vagy objektumot',()=>{const s=rd('render/dials.js');/* v8.13: a két óra rajza a render/dials.js-ben */
- const fn=n=>{const i=s.indexOf('function '+n+'(');ok(i>=0,n);const j=s.indexOf('\nfunction ',i+10);return s.slice(i,j<0?s.length:j)};
+ const fn=n=>{const i=s.indexOf('function '+n+'(');ok(i>=0,n);const j=s.slice(i+10).search(/\n(function |const |W\.)/);ok(j>0,n+' vége');return s.slice(i,i+10+j)};
  const dyn=fn('gDraw2')+fn('needle2');
  ok(!/create(Linear|Radial)Gradient|createElement|new |\[\s*[^\]]|\{\s*[a-z]+\s*:/.test(dyn.replace(/REC\[da\.k\]/g,'')),'allokáció a képkockánkénti ágban');
  ok(/const GG=\{px:0,py:0,R:0,ri:0,big:false\}/.test(s)&&/function g2Geo\(w,h\)\{[^}]*return GG\}/.test(s),'újrahasznosított geometria');
