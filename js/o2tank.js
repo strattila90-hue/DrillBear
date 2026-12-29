@@ -21,7 +21,7 @@ const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpo
   if(O2.vent>0){O2.vent=Math.max(0,O2.vent-dt);O2.p+=(.72-O2.p)*Math.min(1,dt*6)}else O2.p+=((W.DRV?DRV.o2f():1)-O2.p)*Math.min(1,dt*.8);/* a mutató a kabinlevegőt (DRV oxygenPct) követi */
   if(!under)return;O2.t-=dt;if(O2.t<=0){O2.t=40+Math.random()*50;O2.blow()}},
  blow(){O2.vent=.7;try{if(W.hiss)hiss(.5)}catch(e){}},
- draw(V){if(!V||!V.lw||typeof S==='undefined')return;const x=V.x,lw=V.lw,K=V.K||8,px=m=>Math.max(.8,m*K);
+ draw(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||typeof S==='undefined')return;const x=V.x,lw=V.lw,K=V.K||8,px=m=>Math.max(.8,m*K);
   const p0=lw(O2.A0,O2.B),p1=lw(O2.A1,O2.B),o=lw(O2.A0,O2.B-1),dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy);if(len<4)return;
   // helyi rendszer: u a palack tengelye (a farok felől az orr felé), v „felfelé” (a test teteje felé)
   const ux=dx/len,uy=dy/len,vl=Math.hypot(o[0]-p0[0],o[1]-p0[1])||1,vx=(o[0]-p0[0])/vl,vy=(o[1]-p0[1])/vl,r=px(O2.R);

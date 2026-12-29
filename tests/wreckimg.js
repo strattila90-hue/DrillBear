@@ -1,16 +1,7 @@
 'use strict';
-/* A megmaradó roncsok képe: minden roncs egyszer sül, több látható roncsnál is (render/wreckfx.js). Tesztelői jelentés: két sekély roncs a bázis alatt
-   képkockánként két új, 0,8 megapixeles vásznat készített, ettől akadozott a felszín. */
+/* Tesztelői jelentésből: a 3D nézet és a fordulás a naplóban, a javítás ára. (A megmaradó roncsok képének tesztjei v8.20-ban megszűntek: roncs a
+   következő játékban nincs, lásd tests/boom.js.) */
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('Roncsok képe: egyszer sül, akárhány roncs látszik');
-const V={K:20,SX:x=>x*20,SY:d=>d*20};
-const env=n=>{const g=boot(),X=g.sb,S=g.T.S;S.tb=[];for(let i=0;i<n;i++)S.tb.push({d:9,t:100+i,x:i*20,w:30+i,wk:{a:1.57,g:1,s:1,o:0,x:i*20,d:30+i}});
- const D=X.document,ce=D.createElement;let made=0;D.createElement=function(k){if(k==='canvas')made++;return ce.apply(D,arguments)};const x=ce.call(D,'canvas').getContext('2d');
- const draw=()=>{const a=made;for(const c of X.NUK.list())X.CAV.d_wrk(x,c,V,0,0,100,80,20,1);return made-a};return{g,X,S,draw,undo(){D.createElement=ce}}};
-t('egy, két és nyolc roncs: az első kép után egyetlen új vászon sem készül',()=>{for(const n of[1,2,8]){const e=env(n);eq(e.X.NUK.list().length,n);ok(e.draw()>=n,'az első rajz süt');for(let i=0;i<5;i++)eq(e.draw(),0,n+' roncs, '+i+'. képkocka');e.undo()}});
-t('nukleáris üregben fekvő roncs (más fektetés, számolt adat) sem sül újra képkockánként',()=>{const e=env(2);e.S.tb=e.S.tb.concat([0,1].map(i=>({d:9,t:300+i,x:200+i*60,w:200,r:20,wk:{a:1.57,g:1,s:1,o:0}})));eq(e.X.NUK.list().filter(c=>c.t==='nuk'&&c.wk).length,2);ok(e.draw()>0);for(let i=0;i<5;i++)eq(e.draw(),0);e.undo()});
-t('a tár nem nő korlátlanul: a sírkövek listájából kikerült roncs képe is kikerül',()=>{const e=env(8),W=e.X.WRFX,D=e.X.DOOMDATA;e.draw();for(let k=0;k<6;k++){e.S.tb=e.S.tb.slice(1).concat({d:9,t:200+k,x:300+k*20,w:40,wk:{a:0,g:1,s:1,o:0,x:300+k*20,d:40}});e.draw();ok(W.kept()<=D.KEEP,'tárolt képek: '+W.kept());eq(e.draw(),0)}W.drop();eq(W.kept(),0);e.undo()});
-t('a gép új képe (új robbanás) után is minden roncs látszik, hiba nélkül; üres listánál nem süt',()=>{const e=env(2);e.draw();e.X.WRFX.prep();e.draw();eq(e.draw(),0);e.S.tb=[];eq(e.draw(),0);e.undo();eq(e.g.frames(5),[])});
 group('Hibajelentés: a 3D nézet és a fordulás a naplóban; a javítás ára a Műhelyben');
 t('a 3D ablak zárásakor egy sor kerül a naplóba (fps, akadások, felbontás); üres vagy hibás mérésnél semmi',()=>{const X=boot().sb,L=X.DLOG;L.on=true;const n=L.n;for(const f of[null,undefined,{n:0,s:0,j:0},{n:5,s:0,j:0},{n:NaN,s:1}])L.walk(f,2);eq(L.n,n);L.walk({n:120,s:4,j:3},1.654);eq(L.n,n+1);
  ok(/Körbejárás 3D-ben: átlag 30 fps, 50 ms-nál hosszabb képkocka: 3 db, x1[.,]65/.test(L.text(0)),L.text(0).slice(-200));ok(/3D walk-around: average 30 fps/.test(L.text(1)))});

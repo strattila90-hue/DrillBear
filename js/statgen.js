@@ -32,7 +32,7 @@ const SPG={RES:.015,RATE:.0006,res:null,told:0,glow:0,
   if(SPG.res&&S.st==='idle'&&S.fuel>=SPG.goal()-1e-6){const s=SPG.res;SPG.res=null;SPG.resuming=1;try{go(s)}catch(e){}SPG.resuming=0}
   if(SPG.res&&S.st!=='idle')SPG.res=null},
  // eszköz a gép tetején (gép-lokális méter: a előre, b lefelé)
- draw(V){if(!V.lw)return;const x=V.x,K=V.K||10,T=(V.ts||0)/1e3,a0=-12.75,b0=-1.62,P=(a,b)=>V.lw(a,b),on=SPG.glow;
+ draw(V){if(W.DMG&&DMG.gone())return;if(!V.lw)return;const x=V.x,K=V.K||10,T=(V.ts||0)/1e3,a0=-12.75,b0=-1.62,P=(a,b)=>V.lw(a,b),on=SPG.glow;
   const r=Math.max(2,K*.34),[gx,gy]=P(a0,b0-.5);
   // a géptesttel együtt forog/dől (a test pontos transzformációjából), helyi koordinátákban rajzol: a gradiens gyorsítótárazható
   x.save();x.translate(gx,gy);x.rotate(W.bodyRot?bodyRot(V)+(W.JSK?JSK.rot(V,a0):0):0);const cx=0,cy=0,bx=0,by=.5*K;

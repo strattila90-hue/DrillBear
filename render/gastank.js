@@ -55,14 +55,14 @@ const R=Math.random;
 const GTKR={sp:null,key:'',jk:0,
  /* ---- a gépen ---- */
  // a tartály a gép oldalán; a helyi rendszerben x a gép orra felé, y a gép alja felé
- mach(V){if(!V||!V.lw||!W.GTK||!GTK.live()||typeof document==='undefined')return;const x=V.x,A=D.AT,p=V.lw(A.A0,A.B),ax=p[0],ay=p[1],e=V.lw(A.A1,A.B),dx=e[0]-ax,dy=e[1]-ay,len=Math.hypot(dx,dy);if(!(len>6))return;const o=V.lw(A.A0,A.B+1),vl=Math.hypot(o[0]-ax,o[1]-ay)||1;
+ mach(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live()||typeof document==='undefined')return;const x=V.x,A=D.AT,p=V.lw(A.A0,A.B),ax=p[0],ay=p[1],e=V.lw(A.A1,A.B),dx=e[0]-ax,dy=e[1]-ay,len=Math.hypot(dx,dy);if(!(len>6))return;const o=V.lw(A.A0,A.B+1),vl=Math.hypot(o[0]-ax,o[1]-ay)||1;
   common();const lm=A.A1-A.A0,hm=A.R*2;if(!MS){const h=D.SPR_H;MS=set(h*lm/hm,h,1,false)}
   const k=len/MS.w;x.save();x.transform(dx/len*k,dy/len*k,(o[0]-ax)/vl*k,(o[1]-ay)/vl*k,ax,ay);x.translate(0,-MS.h/2);
   // tartólemez és vetett árnyék: a tartály a test oldallemezén ül
   x.fillStyle='rgba(0,0,0,.5)';rr(x,MS.h*.05,MS.h*.12,MS.w,MS.h,MS.h/2);x.fill();
   vessel(x,MS,GTK.v(),GTK.stage(),GTK.on,pulse());x.restore()},
  // a gőzsugár: a szelepből hátrafelé és kifelé, a járat levegőjében marad; mélyben a járatra vágva (render/smoke.js SMK)
- steam(V){if(!V||!V.lw||!W.GTK||!GTK.live())return;const J=D.JET,dt=cl(V.dt||0,0,.1),st=GTK.stage(),j=GTK.jet();if(!nw&&!(j>0)&&st<2)return;common();
+ steam(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live())return;const J=D.JET,dt=cl(V.dt||0,0,.1),st=GTK.stage(),j=GTK.jet();if(!nw&&!(j>0)&&st<2)return;common();
   if(j>0||st===2){aw=Math.min(J.MAX,aw+dt*(j>0?J.N*(.25+.75*j):J.LEAK));const A=D.AT,am=(A.A0+A.A1)/2;let p=V.lw(am,A.B-A.R*1.5),px=p[0],py=p[1];p=V.lw(am-1,A.B-A.R*1.5);const bx=(p[0]-px)/V.K,by=(p[1]-py)/V.K;p=V.lw(am,A.B-A.R*1.5-1);const ux=(p[0]-px)/V.K,uy=(p[1]-py)/V.K;
    while(aw>=1){aw--;const v=j>0?(J.V+(R()-.5)*2*J.DV)*(.35+.65*j):1.2,s=(R()-.5)*2*J.SPR*(j>0?1:.2),b=.86+R()*.1,u=.5-R()*.35;
     add(PW,iw,V.rx+(px-V.cx)/V.K,V.ry+(py-V.cy)/V.K,(bx*b+ux*u)*v+ux*s,(by*b+uy*u)*v+uy*s,(j>0?J.L:.5)+R()*J.DL,j>0?J.R0+R()*J.DR:.14+R()*.12);iw=(iw+1)%NW}}

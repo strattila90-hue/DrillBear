@@ -34,7 +34,7 @@ const ARM={e:0,pe:0,f:0,pf:0,pn:0,PC:new Float32Array(24)/* v7.24 D: a betétek 
  pin(x,p,r){x.fillStyle='#1d1f22';x.beginPath();x.arc(p[0],p[1],r+.7,0,TAU);x.fill();x.fillStyle='#aeb3b9';x.beginPath();x.arc(p[0],p[1],r,0,TAU);x.fill();x.fillStyle='#d9a63a';x.beginPath();x.arc(p[0],p[1],r*.4,0,TAU);x.fill()},
  /* v7.05: zero-GC – a köztes pontok egy 64 elemű, újrahasznosított [x,y] gyűrűből jönnek (egy szakaszban legfeljebb ~20 él egyszerre),
     a segédfüggvények modulszintűek (nincs képkockánkénti closure), a ciklusok indexesek, a hőszínek egyszer elkészülő táblából. A rajz változatlan. */
- draw(V){if(ARM.tele!==false)ARM.pn=0;/* v7.26: lemezkarral a fékbetét-pontokat (szikra) a js/blade.js írja */const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=ARM.hot,ab=ARM.abs(),
+ draw(V){if(W.DMG&&DMG.gone())return;if(ARM.tele!==false)ARM.pn=0;/* v7.26: lemezkarral a fékbetét-pontokat (szikra) a js/blade.js írja */const e=ARM.e,f=ARM.f;if((e<.03&&f<.03)||!V||!V.lw)return;const x=V.x,lw=V.lw,K=V.K||8,n=W.NET,hot=ARM.hot,ab=ARM.abs(),
    o0=lw(0,0),o1=lw(1,0),o0x=o0[0],o0y=o0[1],axl=Math.hypot(o1[0]-o0x,o1[1]-o0y)||1;AX[0]=(o1[0]-o0x)/axl;AX[1]=(o1[1]-o0y)/axl;
   x.save();x.lineCap='round';x.lineJoin='round';
   for(let si=0;si<2;si++){const sg=si?1:-1,q=lw(0,sg),ql=Math.hypot(q[0]-o0x,q[1]-o0y)||1;OUT[0]=(q[0]-o0x)/ql;OUT[1]=(q[1]-o0y)/ql;

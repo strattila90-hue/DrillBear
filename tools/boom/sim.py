@@ -1,7 +1,7 @@
 # A robbanás képkockáinak számítása: térbeli, táguló, égő gáz (félig-Lagrange szállítás, nyomás FFT-vel, örvényerősítés, hűlés, korom).
 # Fordítás: gcc -O3 -march=native -fopenmp -shared -fPIC adv.c -o adv.so -lm   (a tools/boom mappában)
-# A tervhez használt futás: python3 sim.py 128 k 3 40 3.2 2.4 1.2   (rács, kimenet neve, mag, kockák, tágulás, korom, örvénylés)
-# Kimenet: k_00.npy … (fény r, g, b és takarás); a képpé alakítás és a vázlat (vazlat.js) még nem a végleges eszköz.
+# A tervhez használt futás: python3 sim.py 128 k 3 22 3.2 2.4 1.2   (rács, kimenet neve, mag, lépéspárok, tágulás, korom, örvénylés)
+# Kimenet: k_00.npy … k_31.npy (fény r, g, b és takarás); a szúróláng: jet.py; a játék képe: atlas.py.
 import numpy as np, ctypes as ct, scipy.fft as F, scipy.ndimage as N, sys, time
 from PIL import Image
 n=int(sys.argv[1]);nx,ny,nz=n,n,int(n*.75);out=sys.argv[2];seed=int(sys.argv[3]);NF=int(sys.argv[4]);SUB=2;EX=float(sys.argv[5]) if len(sys.argv)>5 else 3.2;TB=float(sys.argv[7]) if len(sys.argv)>7 else 1;SO=float(sys.argv[6]) if len(sys.argv)>6 else 2.6
@@ -54,7 +54,7 @@ for st in range(NF*SUB):
     L.adv(P(S[0]),P(S[1]),P(S[2]),ct.c_float(1.0),nx,ny,nz,6,(fp*6)(*[P(a) for a in S]),(fp*6)(*[P(a) for a in O]))
     v=O[:3];T,so,fuel=[a*ED for a in O[3:]]
     cool=(.0055+.022*T**3)+.17*np.maximum(N.uniform_filter(T,3,mode='wrap')*0+np.abs(T-N.uniform_filter(T,5,mode='wrap')),0);T2=np.maximum(T-cool*np.minimum(1,T*6),0);so=so+np.maximum(T-T2,0)*SO;so*=(.997 if t<20 else .975);T=T2
-    if st%SUB==SUB-1:
+    if st<28 or st%4==3:# az égő szakasz minden lépése kép, a füsté csak minden negyedik
         # kép: a mélység mentén elölről hátra; a füstöt a tűz fénye világítja
         em=bb(np.clip(T,0,1))*(np.clip(T*3,0,1)**1.2)[...,None];lum=em.mean(-1);gl=N.gaussian_filter(lum,n*.045)+.5*N.gaussian_filter(lum,n*.016)
         ab=so*.17*KN+np.clip(T,0,1)*.16*KN;tr=np.exp(-np.concatenate([np.zeros_like(ab[...,:1]),np.cumsum(ab,-1)[...,:-1]],-1))

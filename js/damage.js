@@ -1,7 +1,7 @@
 /* Drill Up – sérülés, roncsolódás, robbanás, teljes újrakezdés és emlékhely (sírkő).
    S.dm = {t:láncleesett, c:ütés-sérülés (szikrázik; a fej rajza ép marad), m:olvadás 0..1, pend:{rec,why,t}}   S.tb = [{d:rekordmélység,t:idő,why}]
    A horpadás a páncél-állapotból (S.hp) következik, ezért javítással (hp=100) magától eltűnik.
-   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> js/doom.js jelenete -> a játék NULLÁRÓL indul, csak a sírkő és a roncs marad. */
+   A robbanás: a páncél védőképessége elfogy (hő vagy ütés) -> js/doom.js jelenete -> a játék NULLÁRÓL indul, csak a sírkő marad. */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('damage');
@@ -76,20 +76,19 @@ const DMG={P:[],B:null,hot:0,lastHp:100,tt:0,
    else if(p.k==='spark'){x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(255,${230-u*100|0},120,${1-u})`;x.lineWidth=.045;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.05,p.y-p.vy*.05);x.stroke();x.globalCompositeOperation='source-over'}
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
- explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}try{if(W.DLOG){const k=info&&info.k;DLOG.lost(why||'A páncél elvesztette a védőképességét.',S.depth,k==='impact'||k==='heat'||k==='lava'||k==='fuel'?k:'other',info&&info.v,info&&info.tol)}}catch(e){}/* v7.15: a robbanás oka a diagnosztikai naplóba */const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};if(info&&info.k==='core'&&info.w){D.pend.x=S.x;D.pend.r=info.r;D.pend.y=info.w}
-  D.pend.wk=DOOM.mark();if(!D.pend.r)D.pend.x=S.x;/* v7.79: a roncs helye (js/doom.js) */
+ explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése ([tape] Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}try{if(W.DLOG){const k=info&&info.k;DLOG.lost(why||'A páncél elvesztette a védőképességét.',S.depth,k==='impact'||k==='heat'||k==='lava'||k==='fuel'?k:'other',info&&info.v,info&&info.tol)}}catch(e){}/* v7.15: a robbanás oka a diagnosztikai naplóba */const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
   DMG.B={t:0,kind:info&&info.k==='crush'?'crush':info&&info.k==='core'&&info.w&&W.NUK?'nuke':'',x:S.x,d:S.depth,podT:0};
   S.hp=0;/* v7.46: a páncél nem lehet negatív */S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg(DMG.B.kind==='nuke'?NUK.TX.go:DMG.B.kind?CRH.TX.go:'{i:flame} A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
  boom(dt){const B=DMG.B;if(B.kind==='crush')return CRH.boom(B,dt);if(B.kind==='nuke')return NUK.boom(B,dt);DOOM.boom(B,dt)},
  // a végleges, kíméletlen újrakezdés (a sírkő kivételével MINDENT elveszít a játékos)
  finish(){const p=(S.dm&&S.dm.pend)||{rec:S.max||0,why:'Felrobbant.',t:Date.now()};
-  const tb=(Array.isArray(S.tb)?S.tb:[]).concat([Object.assign({d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0},p.r>0?{x:p.x,r:p.r,y:p.y}:null,p.wk?{x:p.x,wk:p.wk}:null)]).slice(-8);
+  const tb=(Array.isArray(S.tb)?S.tb:[]).concat([Object.assign({d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0})]).slice(-8);/* v8.20: üreg és roncs nem marad */
   DMG.B=null;DOOM.done();DMG.P.length=0;DMG.lastHp=100;
   const bb=S.bb;const set=S.set;S=init();if(set)S.set=set;/* a beállítások (hang, nyelv, grafika) nem vesznek el */S.tb=tb;if(bb)S.bb=bb;/* a fekete doboz jelentése túléli az újrakezdést */S.v=window.Save?Save.VER:S.v;
   if(W.NET){NET.falling=false;NET.vz=0;NET.shake=0}try{W.BIT&&BIT.reset();W.DEP&&DEP.reset()}catch(e){}
   try{if(window.Save&&Save.fill){}}catch(e){}
   try{save()}catch(e){}try{view()}catch(e){}
-  msg('{i:skull} Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(p.r>0&&W.NUK)msg(NUK.TX.cav);if(W.BB&&BB.get())setTimeout(()=>{try{msg('{i:tape} A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
+  msg('{i:skull} Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(W.BB&&BB.get())setTimeout(()=>{try{msg('{i:tape} A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
  // ---- rajzolás a világban
  world(V){const x=V.x,tb=S.tb;DMG.tombR=null;
   // sírkő a műhely mellett, a felszínen

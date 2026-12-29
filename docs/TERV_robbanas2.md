@@ -1,4 +1,4 @@
-# Komolyabb robbanás, megmaradó lyuk nélkül (terv, jóváhagyásra vár)
+# Komolyabb robbanás, megmaradó lyuk nélkül (jóváhagyva, elkészült: v8.20)
 
 Tulajdonosi kérés: a robbanás utáni lyuk a következő játékra tűnjön el; a robbanás legyen komolyabb. A v7.79 terve (`TERV_robbanas.md`) ennyiben módosul.
 Kép: `docs/robbanas-terv.jpg` (fent a mostani, lent a terv; a játékban futó vázlatból).
@@ -9,7 +9,9 @@ Kép: `docs/robbanas-terv.jpg` (fent a mostani, lent a terv; a játékban futó 
 3. **Tűzgolyó, ~2,5 mp:** a gép helyén üreget szakít a kőzetbe, a láng a járaton felfelé is kicsap, a páncéldarabok szétrepülnek és visszapattannak,
    lökéshullám fut végig a kőzeten, izzó repedések nyílnak. A hang a lökéshullámmal jön (ma 1,35 mp késéssel).
 4. **Füst és omlás:** a korom a járaton át elszívódik, látszik a parázsló roncs, majd a mennyezet beomlik.
-5. **Új játék:** sem lyuk, sem roncs nincs a mélyben. A felszíni sírkő és a „Mi történt?” ablak marad.
+5. **Szúrólángok** (a tulajdonos utólagos kérése): az égő gép négy résén, a legénység elrepülése után, sziszegve; a robbanáskor a járaton végig és
+   hét repedésen át. Hossz: L = K·d·√(p/p₀) (lendületvezérelt gázsugár lángja), a rés a robbanásig tágul.
+6. **Új játék:** sem lyuk, sem roncs nincs a mélyben. A felszíni sírkő és a „Mi történt?” ablak marad.
 
 ## Hogyan
 - **Tűz:** előre kiszámított, térbeli áramlás képkockái (`tools/boom/`), ~40 kocka egy képen (`assets/scene/boom.webp`, ~450 KB). A jelenet első
@@ -24,4 +26,4 @@ Kép: `docs/robbanas-terv.jpg` (fent a mostani, lent a terv; a játékban futó 
 ## Szélső esetek
 - „Kevesebb mozgás”: tompított felvillanás, rázkódás nélkül. Felszín közelében az üreg nem lóg a talaj fölé. Összeroppanás: a régi jelenet marad.
 - Gyenge telefon: képkockánként 4–8 képrajzolás, nincs képpontonkénti számítás; mérés kiadás előtt.
-- A `v751`, `v779`, `wreckimg` tesztek a megmaradó üreget várják: az új döntés szerint íródnak át, a többi elvárásuk marad.
+- A `v751`, `v779`, `wreckimg` tesztek a megmaradó üreget várták: az új döntés szerint átírva, a többi elvárásuk maradt.
