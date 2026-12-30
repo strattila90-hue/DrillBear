@@ -12,13 +12,14 @@ const D2Y={
  back(n){const x=K.x,a=Math.min(1,n|0),u=n-a,g=x.createLinearGradient(0,-26,0,5);for(let i=0;i<4;i++)g.addColorStop(i/3,mix(SKY[a][i],SKY[a+1][i],u));x.fillStyle=g;x.fillRect(-90,-70,220,90);x.globalAlpha=.6;K.im('clouds',-32,-25,70,17);x.globalAlpha=.9;K.im('ridge',-36,-7.2,78,14.6);K.im('ridge',42,-7.2,78,14.6);K.im('ridge',-114,-7.2,78,14.6);x.globalAlpha=1;
   for(let q=-101;q<112;q+=32)K.im('ground',q,6.9,34,9.5);for(const t of[10,13,42,45])K.im('tree',t,.4,4,7.2);
   for(const q of[19,41]){K.shade(q+.2,6.95,7.2,1,.85);K.shade(q+14,6.95,8,1,.85);K.shade(q+6.4,6.2,9.6,1,.85);K.im('town',q,-8.15,21.6,16.2)}K.im('stuff',11.2,FY(6)-2.7,6.3,3.1);
-  K.im('wall',-73.2,-2.4,33.8,12.75);K.im('wall',-48.6,-2.4,33.8,12.75);K.im('wall',-24,-2.4,33.8,12.75);K.im('chim',-24.6,-11,4,9.4);
+  K.im('wall',-73.2,-2.4,33.8,12.75);K.im('wall',-48.6,-2.4,33.8,12.75);K.im('wall',-24,-2.4,33.8,12.75);K.im('side',9,-2.25,4,12.95);K.im('chim',-24.6,-11,4,9.4);
+  for(let q=-73.2;q<0;q+=24.6)K.im('apron',q,-10,36.8,11.13);// v8.44: a tető burkolata és a támfal
   for(const[k,q,w,h]of[['trafo',-21.6,4.35,4.1],['cab',-16.6,1.95,2.65],['barl',-18.6,.8,1.25]]){K.shade(q-.2,-1.38,w+.5,.5,.7);K.im(k,q,-1.1-h,w,h)}
   K.im('post',9.7,-2.53,1.4,13.3);for(let q=-84;q<108;q+=12)K.im('track',q,10.4,12.02,1.45);K.lap('t'+W.D2L.cur.s,'siloR',C.SILO_X-3.5,-6.9,7,19.1)},
- front(){K.lap('t'+W.D2L.cur.s,'silo',C.SILO_X-3.5,-6.9,7,19.1);K.lap('t'+W.D2L.cur.b,'belt',5.8,-7.3,11.4,8.9)},
+ front(){K.lap('t'+W.D2L.cur.s,'silo',C.SILO_X-3.5,-6.9,7,19.1);K.lap('t'+W.D2L.cur.b,'belt',5.62,-8.14,11.4,8.9)},
  // éjjel: hűvös sötét a sütött rétegen, meleg fény az ablakoknál és a lámpáknál
  night(n,k,lit){const x=K.x,u=cl(n-1,0,1);if(u<=0)return;x.globalCompositeOperation='source-atop';x.fillStyle='rgba(6,10,30,'+(k*u).toFixed(3)+')';x.fillRect(-90,-70,220,120);x.globalCompositeOperation='source-over';if(!lit)return;
-  for(const q of[19,41])for(let i=0;i<5;i++)K.glow(q+3+i*3.6,3.4-(i%2)*1.6,2.2,.3*u);for(let i=0;i<6;i++)K.glow(-22+i*5.6,2.2,3,.2*u)},
+  for(const q of[19,41])for(let i=0;i<5;i++)K.glow(q+3+i*3.6,3.4-(i%2)*1.6,2.2,.3*u);for(let i=0;i<6;i++)K.glow(-22+i*5.6,2.2,3,.2*u);for(let i=0;i<4;i++)K.glow(-17.93+i*8.2,-6.5,3.4,.55*u)/* a támfal lámpái */},
  // egy targonca az o tömb szerint: egyenesben részekből, fordulás közben a 13 irányból készült képből
  truck(dt){const x=K.x,y=FY(o[1]);K.shade(o[0]-2,y-.42,4,.84,.55);const a=((o[2]%360)+360)%360,mir=a>90&&a<270,yaw=mir?180-a:a>180?a-360:a;x.save();x.translate(o[0],y);if(mir)x.scale(-1,1);
   if(o[6]){K.im('forks',1.3,-o[4]-1,1.8,1.25);W.D2O.basket(o[4]-.02,o[3]);K.im('fork',-1.9,-2.8,3.65,3.2);for(let i=0;i<2;i++){const r=TEX[i][1];x.save();x.translate(TEX[i][0],-r+.17);x.rotate(o[5]/r);K.im('wheel',-r,-r,2*r,2*r);x.restore()}}

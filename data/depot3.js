@@ -15,8 +15,11 @@ W.DEPOT3=F({
  // a fejlesztések kinézete (s: siló, b: szalag és körbuktató): ettől a szinttől (0 = az alap) a következő fokozat
  LOOK:F({s:F([0,2,5,9,14]),b:F([0,2,5,9,14])}),
  // a képlapok beosztása (képpont): t0..t4 = egy fokozat részei, swap = az emelő és a törőhenger (tools/depot2/tier_pack.py)
- SHEET:F({silo:F([0,0,392,1070]),siloR:F([392,0,392,1070]),belt:F([784,0,684,534]),ring:F([784,534,484,484]),stand:F([1268,534,464,416]),mast:F([0,0,336,552]),deck:F([336,0,350,255]),crush:F([336,255,130,130])}),
+ SHEET:F({silo:F([0,0,392,1070]),siloR:F([392,0,392,1070]),belt:F([784,0,684,534]),ring:F([784,534,484,484]),ringB:F([1770,534,352,352]),bar:F([1980,0,101,94]),stand:F([1268,534,502,448]),standB:F([1468,0,502,448]),
+  mast:F([0,0,392,600]),mastB:F([392,0,392,600]),deck:F([784,0,378,284]),deckB:F([784,284,378,284]),crush:F([784,568,130,130]),contS:F([914,568,176,140]),contT:F([0,600,180,144])}),
+ // v8.44: enyhén ferde nézet (tools/depot2/oblique.py KX, KD): egy méter mélység képe jobbra és felfelé; a tartály, illetve a két gyűrű távolsága a mélységben (m)
+ OB:F({D:F([.3,-.268]),TANK:2.2,RING:2.24}),
  // a gyűrű közepe a jelenetben (m), a képe és az állványáé; a tartály helye a gyűrűben; a garat ennyi idő alatt fogy ki láthatóan (s); a vásárlás jelenete: ennyi idő múlva cserélődik a rész, ennyi a teljes (s)
- VIEW:F({X:6.8,Y:-6.6,R:2.2,BIN:.95,T_HOP:3.4,BUY:F([.8,2.6])})
+ VIEW:F({X:6.8,Y:-6.6,R:2.2,BAR:1.95,BIN:.95,T_HOP:3.4,BUY:F([.8,2.6])})
 });
 })(typeof window!=='undefined'?window:globalThis);
