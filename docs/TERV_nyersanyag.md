@@ -73,7 +73,7 @@ Egy másik ág az fps-en és hibajavításokon dolgozik; ezért a munka zöme ú
 1. (kész) Tiszta szabályok és tesztek (idő, kopás, következő lépés minden sora, szélső értékek, régi mentés).
 2. (kész) Kereső felület és a fő gomb, 12 nyelven, görgetés nélkül 360×640-en, 390×844-en és laptopon.
 3. (kész) Automata fúrás réteghez és nagyobb távolságra, célsáv, Folytatás.
-4. Rávezetés.
+4. (kész) Rávezetés.
 5. Mérés: `tools/playbot.js` két maggal előtte és utána, a cél legfeljebb ~90 óra a Föld közepéig; képkockaidő előtte és utána; teljes tesztfutás.
 
 ## 9. Döntések (tulajdonos: mindkettő igen)

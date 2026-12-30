@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} 自动钻探：机器自行前往矿石处。按任意方向键即可收回操控。",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} 前方有洞穴，机器已停下。如有空间，按“继续”可绕行。",
 "About {0} trips; the shaft stays.":"约需往返 {0} 次，竖井会保留。",
-"Resume":"继续"
+"Resume":"继续",
+"This upgrade needs {0}. What it gives: {1}.":"这次升级需要：{0}。效果：{1}。",
+"This button shows where to find it.":"这个按钮会告诉你在哪里找。",
+"The scanner shows where to find it.":"扫描仪会告诉你在哪里找。",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"这里能看到缺哪种矿石、有什么用。点一下你要找的。",
+"The machine drives there by itself. Any direction button takes over.":"机器会自动开过去。按任意方向键即可接管。",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"矿石到手！运回基地：车间会替你留好，然后就能升级。",
+"No more tips":"不再显示提示",
+"Show the tips again":"再次显示提示"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} स्वचालित खुदाई: मशीन खुद अयस्क तक जाती है। कोई भी दिशा बटन नियंत्रण वापस देता है।",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} आगे गुफ़ा है, मशीन रुक गई है। जगह हो तो \"जारी रखें\" उसके बगल से निकल जाएगा।",
 "About {0} trips; the shaft stays.":"लगभग {0} चक्कर, शाफ़्ट बना रहेगा।",
-"Resume":"जारी रखें"
+"Resume":"जारी रखें",
+"This upgrade needs {0}. What it gives: {1}.":"इस सुधार के लिए चाहिए: {0}। इससे मिलेगा: {1}।",
+"This button shows where to find it.":"यह बटन दिखाएगा कि यह कहाँ मिलेगा।",
+"The scanner shows where to find it.":"स्कैनर दिखाएगा कि यह कहाँ मिलेगा।",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"यहाँ दिखता है कि कौन-सा अयस्क कम है और किस काम का है। जो चाहिए उस पर टैप करें।",
+"The machine drives there by itself. Any direction button takes over.":"मशीन वहाँ खुद जाती है। कोई भी दिशा बटन दबाकर नियंत्रण लें।",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"अयस्क मिल गया! इसे घर ले जाएँ: कार्यशाला इसे अलग रख देगी, फिर सुधार करें।",
+"No more tips":"और सुझाव नहीं",
+"Show the tips again":"सुझाव फिर दिखाएँ"
 };
 })(typeof window!=='undefined'?window:globalThis);

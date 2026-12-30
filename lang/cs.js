@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Samočinné vrtání: stroj jede pro rudu sám. Kterékoli směrové tlačítko ti vrátí řízení.",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Před námi je jeskyně, stroj zastavil. Pokračování ji objede, je-li místo.",
 "About {0} trips; the shaft stays.":"Asi {0} jízd, šachta zůstane.",
-"Resume":"Pokračovat"
+"Resume":"Pokračovat",
+"This upgrade needs {0}. What it gives: {1}.":"Na toto vylepšení je potřeba: {0}. Co přinese: {1}.",
+"This button shows where to find it.":"Tohle tlačítko ukáže, kde to najdeš.",
+"The scanner shows where to find it.":"Skener ukáže, kde to najdeš.",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"Tady vidíš, která ruda chybí a k čemu je. Klepni na tu, kterou hledáš.",
+"The machine drives there by itself. Any direction button takes over.":"Stroj tam dojede sám. Kterýmkoli směrovým tlačítkem ho převezmeš.",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Rudu máš! Odvez ji domů: dílna ji odloží a můžeš vylepšovat.",
+"No more tips":"Už žádné tipy",
+"Show the tips again":"Ukázat tipy znovu"
 };
 })(typeof window!=='undefined'?window:globalThis);

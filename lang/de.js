@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Selbstfahrt: Die Maschine fährt allein zum Erz. Jede Richtungstaste gibt dir die Steuerung zurück.",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Vor uns liegt eine Höhle, die Maschine hat angehalten. „Fortsetzen“ umfährt sie, wenn Platz ist.",
 "About {0} trips; the shaft stays.":"Etwa {0} Fahrten, der Schacht bleibt.",
-"Resume":"Fortsetzen"
+"Resume":"Fortsetzen",
+"This upgrade needs {0}. What it gives: {1}.":"Für diesen Ausbau brauchst du: {0}. Das bringt er: {1}.",
+"This button shows where to find it.":"Dieser Knopf zeigt dir, wo du es findest.",
+"The scanner shows where to find it.":"Der Scanner zeigt dir, wo du es findest.",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"Hier siehst du, welches Erz fehlt und wofür es gut ist. Tippe auf das gesuchte.",
+"The machine drives there by itself. Any direction button takes over.":"Die Maschine fährt von allein hin. Mit jeder Richtungstaste übernimmst du.",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Du hast das Erz! Bring es nach Hause: Die Werkstatt legt es beiseite, dann kannst du ausbauen.",
+"No more tips":"Keine Tipps mehr",
+"Show the tips again":"Tipps noch mal zeigen"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} الحفر التلقائي: الآلة تذهب وحدها إلى الخام. أي زر اتجاه يعيد إليك القيادة.",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} أمامنا كهف وقد توقفت الآلة. زر المتابعة يلتف حوله إن وُجد متسع.",
 "About {0} trips; the shaft stays.":"نحو {0} رحلات، والبئر تبقى.",
-"Resume":"متابعة"
+"Resume":"متابعة",
+"This upgrade needs {0}. What it gives: {1}.":"هذه الترقية تحتاج إلى: {0}. ما تمنحه: {1}.",
+"This button shows where to find it.":"يُظهر لك هذا الزر مكانه.",
+"The scanner shows where to find it.":"يُظهر لك الماسح مكانه.",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"هنا ترى أي خام ينقصك ولأي غرض. اضغط على الذي تبحث عنه.",
+"The machine drives there by itself. Any direction button takes over.":"الآلة تذهب إلى هناك وحدها. أي زر اتجاه يعيد إليك القيادة.",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"حصلت على الخام! خذه إلى القاعدة: ستحتفظ به الورشة ثم يمكنك الترقية.",
+"No more tips":"لا مزيد من النصائح",
+"Show the tips again":"إظهار النصائح مجددًا"
 };
 })(typeof window!=='undefined'?window:globalThis);

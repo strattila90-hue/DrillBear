@@ -16,6 +16,7 @@ W.ORCD=F({
  LOW_PX:300,LOW_UP:.12, // ennél alacsonyabb térképen (képpont) a magasság ekkora része marad alul a gomboknak
  TICK_S:1,          // nyitott keresőnél ennyi időnként frissülnek a feliratok (s)
  BAR_S:.5,BAR_PLAN_S:2, // a célsáv frissítése, illetve az útvonal újraszámolása (s)
+ TIP_PX:10, // a rávezetés buborékának köze az elemhez, a kép széléhez (képpont)
  GUIDE:F({ws:4,cat:8,go:16,home:32}) // a rávezetés látott lépései az S.sth bitjein (1 és 2: js/steer.js)
 });
 })(typeof window!=='undefined'?window:globalThis);

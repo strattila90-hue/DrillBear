@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} 自動掘削：機械が自分で鉱石へ向かいます。方向ボタンを押すと操作が戻ります。",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} 前方に洞窟があり、機械は停止しました。「続ける」で、余裕があれば迂回します。",
 "About {0} trips; the shaft stays.":"約 {0} 往復。立坑は残ります。",
-"Resume":"続ける"
+"Resume":"続ける",
+"This upgrade needs {0}. What it gives: {1}.":"この強化に必要：{0}。効果：{1}。",
+"This button shows where to find it.":"このボタンで場所がわかります。",
+"The scanner shows where to find it.":"スキャナーで場所がわかります。",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"足りない鉱石とその用途がわかります。探したいものをタップしてください。",
+"The machine drives there by itself. Any direction button takes over.":"機械が自動で向かいます。方向ボタンでいつでも操作を引き継げます。",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"鉱石がそろいました！基地へ運ぶと工房が取り置き、強化できます。",
+"No more tips":"ヒントはもう不要",
+"Show the tips again":"ヒントをもう一度"
 };
 })(typeof window!=='undefined'?window:globalThis);

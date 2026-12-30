@@ -3195,6 +3195,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Автобуріння: машина сама їде по руду. Будь-яка кнопка напрямку поверне тобі керування.",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Попереду печера, машина зупинилася. «Продовжити» обійде її, якщо є місце.",
 "About {0} trips; the shaft stays.":"Приблизно {0} рейсів, шахта залишиться.",
-"Resume":"Продовжити"
+"Resume":"Продовжити",
+"This upgrade needs {0}. What it gives: {1}.":"Для цього покращення потрібно: {0}. Що воно дасть: {1}.",
+"This button shows where to find it.":"Ця кнопка покаже, де це знайти.",
+"The scanner shows where to find it.":"Сканер покаже, де це знайти.",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"Тут видно, якої руди бракує і для чого вона. Торкнися тієї, яку шукаєш.",
+"The machine drives there by itself. Any direction button takes over.":"Машина доїде туди сама. Будь-яка кнопка напрямку поверне тобі керування.",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Руда є! Відвези її додому: майстерня відкладе її, і можна покращувати.",
+"No more tips":"Більше без порад",
+"Show the tips again":"Показати поради знову"
 };
 })(typeof window!=='undefined'?window:globalThis);

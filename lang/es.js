@@ -3210,6 +3210,14 @@ W.I18N_PACK={
 "{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Perforación automática: la máquina va sola hasta el mineral. Cualquier botón de dirección te devuelve el control.",
 "{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Hay una cueva delante y la máquina se ha parado. Continuar la rodea si hay sitio.",
 "About {0} trips; the shaft stays.":"Unos {0} viajes; el pozo se queda.",
-"Resume":"Continuar"
+"Resume":"Continuar",
+"This upgrade needs {0}. What it gives: {1}.":"Para esta mejora hace falta: {0}. Lo que aporta: {1}.",
+"This button shows where to find it.":"Este botón te muestra dónde encontrarlo.",
+"The scanner shows where to find it.":"El escáner te muestra dónde encontrarlo.",
+"Here you can see which ore is missing and what it is for. Tap the one you are looking for.":"Aquí ves qué mineral falta y para qué sirve. Toca el que buscas.",
+"The machine drives there by itself. Any direction button takes over.":"La máquina va sola hasta allí. Cualquier botón de dirección te devuelve el control.",
+"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"¡Ya tienes el mineral! Llévalo a casa: el taller lo guarda y podrás mejorar.",
+"No more tips":"No más consejos",
+"Show the tips again":"Mostrar los consejos otra vez"
 };
 })(typeof window!=='undefined'?window:globalThis);

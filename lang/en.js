@@ -2458,5 +2458,14 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:pick} Odafúrás: a gép magától megy az ércért. Bármelyik iránygomb visszaadja az irányítást.":"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.",
 "{i:warn} Üreg van előttünk, a gép megállt. A Folytatás kikerüli, ha van rá hely.":"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.",
 "Kb. {0} fordulóban, az akna megmarad.":"About {0} trips; the shaft stays.",
-"Folytatás":"Resume"
+"Folytatás":"Resume",
+"Ehhez a fejlesztéshez {0} kell. Amit ad: {1}.":"This upgrade needs {0}. What it gives: {1}.",
+"Ez a gomb megmutatja, hol találod.":"This button shows where to find it.",
+"A szkenner megmutatja, hol találod.":"The scanner shows where to find it.",
+"Itt látod, melyik érc hiányzik, és mire való. Koppints arra, amelyiket keresed.":"Here you can see which ore is missing and what it is for. Tap the one you are looking for.",
+"A gép magától odamegy. Bármelyik iránygombbal átveheted.":"The machine drives there by itself. Any direction button takes over.",
+"Megvan az érc! Vidd haza: a műhely félreteszi, és mehet a fejlesztés.":"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.",
+"Több tippet nem kérek":"No more tips",
+"Értem":"Got it",
+"Útmutató újra":"Show the tips again"
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);
