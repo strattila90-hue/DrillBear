@@ -29,7 +29,7 @@ const SIGN={O,n:0,R,
  /* az összes tábla helye ebben a képkockában; ids: a táblák, go(id): van-e rajta zöld ársáv. A kikapcsolt elrendezésnél (nincs SLAY) a tábla a saját épülete fölött áll */
  lay(V,ids,n,go){if(!SL)return;const L=D.LAY,K=V.K||D.PXM,z=1/Math.max(1e-6,V.z||1);let k=0;
   for(let i=0;i<n;i++){const id=ids[i],p=D.P[id],o=O[id];if(!p)continue;const q=o.q||(o.q={a:null,t:0,x:0,y:0,w:0,h:0,cx:0}),h=(p[3]+D.LAMP_H+(go(id)?D.GO_H:0))*K,top=V.Ys-p[1]*K-h;
-   SL.place(q,V.SX(p[0]),top,p[2]*K,h,V.w,L,z);if(q.y>top)q.y=Math.max(top,Math.min(q.y,V.Ys-L.BOT_M*K-h));R[k++]=q}
+   SL.place(q,V.SX(p[0]),top,p[2]*K,h,V.w,L,z,W.TUB?TUB.ins():0);if(q.y>top)q.y=Math.max(top,Math.min(q.y,V.Ys-L.BOT_M*K-h));R[k++]=q}
   SL.clash(R,k,V.SX((V.mx||0)-L.GX),L,z);for(let i=0;i<k;i++)SL.ease(R[i],V.dt,L)},
  // egy tábla a világban; go: van-e teendő; c: az ára (Ft)
  draw(x,V,id,name,l,go,c){const o=O[id],p=D.P[id],K=V.K||D.PXM,cx=V.SX(p[0]),w=p[2]*K,q=o.q,X=q?q.x:cx-w/2;if(q?!(q.a>.01):X>V.w+20||X+w<-20)return null;

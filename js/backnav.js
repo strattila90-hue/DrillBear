@@ -37,6 +37,7 @@ const STEP=[
  ()=>!!(W.D2Z&&D2Z.on()&&typeof tab!=='undefined'&&tab===3&&!id('mm'))&&D2Z.home(),
  // főmenü: ablak › főmenü, beállítások › főmenü; a főmenü alatti lapokhoz innen nem nyúl
  ()=>{const m=id('mm');if(!m)return false;if(W.MM2&&MM2.cur){MM2.close();return true}if(!(W.MM2&&MM2.on())){showMM();return true}return false},
+ ()=>!root()&&!!(W.TUB&&TUB.close()),
  ()=>!root()&&!!(W.SMAP&&SMAP.close()),
  ()=>!root()&&!!(W.RIG&&RIG.isOpen)&&(RIG.close(),true),
  ()=>!root()&&!!(W.SHD&&SHD.open)&&(SHD.toggle(false),true),

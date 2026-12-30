@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.37 – more world, less dashboard
+- **Tube gauges at the edges:** on phones, pressure and heat share one split brass tube on the left, cargo and drill-bit wear one on the right. Tap a tube for the large, live dial.
+- **A slim gas bottle** lies across the top; tap it to blow off the gas.
+- **The controls stay put:** direction keys, switches and the brake lever are where they were, and the game view is much taller.
+
 ## What's new in v8.36 – clear skies and a ship's horn
 - **Rain is rare now:** at most one spell of rain, storm or snow per real day; otherwise the sun shines.
 - **A deep ship's horn** calls the crew back aboard when you set off while they are still outside.
