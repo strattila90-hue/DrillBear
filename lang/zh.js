@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"由 LIFT 送下去，费用：",
 "Drill there":"钻过去",
 "Auto drilling: ":"自动钻进：",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 地面高温:{0} °C,你的装甲只能承受 {1} °C。不要在这里向下钻!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 地面高温:{0} °C,你的装甲只能承受 {1} °C。不要在这里向下钻!",
+"VENT":"泄压",
+"Pressure relief":"释放压力"
 };
 })(typeof window!=='undefined'?window:globalThis);

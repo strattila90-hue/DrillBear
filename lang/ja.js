@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"LIFT で下ろします。運賃：",
 "Drill there":"そこまで掘る",
 "Auto drilling: ":"自動掘進：",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 高温の地面:{0} °C、装甲の耐熱は{1} °C。ここで下へ掘らないで!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 高温の地面:{0} °C、装甲の耐熱は{1} °C。ここで下へ掘らないで!",
+"VENT":"減圧",
+"Pressure relief":"圧力を逃がす"
 };
 })(typeof window!=='undefined'?window:globalThis);

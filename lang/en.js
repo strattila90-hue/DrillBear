@@ -2435,5 +2435,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Üreg van az úton, ide neked kell vezetned.":"There is a cave on the way; you have to drive this one yourself.",
 "A LIFT viszi le, a menetdíj: ":"The LIFT takes it down, fare: ",
 "Odafúrás":"Drill there",
-"Odafúrás: ":"Auto drilling: "
+"Odafúrás: ":"Auto drilling: ",
+"LEENGED":"VENT",
+"Nyomáscsökkentés":"Pressure relief"
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

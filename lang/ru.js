@@ -3188,6 +3188,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"Вниз её везёт ЛИФТ, плата: ",
 "Drill there":"Бурить туда",
 "Auto drilling: ":"Автобурение: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} ГОРЯЧИЙ ГРУНТ: {0} °C, твоя броня выдерживает {1} °C. Не бури здесь вниз!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} ГОРЯЧИЙ ГРУНТ: {0} °C, твоя броня выдерживает {1} °C. Не бури здесь вниз!",
+"VENT":"СБРОС",
+"Pressure relief":"Сброс давления"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -31,6 +31,8 @@ function valve(s,z,open){const c=mk(2*s*z,1.6*s*z),x=c.getContext('2d');if(!x)re
  x.fillStyle=lin(x,-s*.22,0,s*.22,0,['#5a3a14','#ffe0a0','#8a5a20']);x.fillRect(-s*.2,-s*.55,s*.4,s*.6);x.fillRect(-s*.34,-s*.22,s*.68,s*.2);x.strokeStyle='#120b05';x.lineWidth=Math.max(.6,s*.05);x.strokeRect(-s*.34,-s*.22,s*.68,s*.2);
  x.translate(0,-s*.76);x.rotate(open?.5:0);for(let p=0;p<2;p++){x.strokeStyle=p?'#d23a22':'#120b05';x.lineWidth=s*(p?.18:.30);x.beginPath();x.ellipse(0,0,s*.6,s*.2,0,0,TAU);x.stroke()}x.lineWidth=s*.1;x.beginPath();x.moveTo(-s*.55,0);x.lineTo(s*.55,0);x.stroke();return c}
 function puff(){const c=mk(64,64),x=c.getContext('2d');if(!x)return c;const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba('+D.JET.COL+',.55)');g.addColorStop(1,'rgba('+D.JET.COL+',0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c}
+// a szelepből álló sugár: tövénél keskeny, fehér, kifelé szélesedő és elhalványuló, egymásra rakott lágy foltokból
+function plume(){const c=mk(256,96),x=c.getContext('2d');if(!x)return c;const Q=rng(11);for(let i=0;i<90;i++){const u=i/90,X=8+u*205,r=5+u*34,Y=48+(Q()-.5)*r*.7,g=x.createRadialGradient(X,Y,0,X,Y,r),a=(.62*(1-u)+.05).toFixed(3);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(1,'rgba('+D.JET.COL+',0)');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}return c}
 function halo(){const c=mk(128,64),x=c.getContext('2d');if(!x)return c;x.scale(1,.5);const g=x.createRadialGradient(64,64,8,64,64,64);g.addColorStop(0,'rgba(255,96,40,.8)');g.addColorStop(.5,'rgba(255,60,20,.3)');g.addColorStop(1,'rgba(255,50,10,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return c}
 function set(w,h,z,det){return{w,h,det,g:GL(w,h,det),b:body(w,h,z,det,0),r:body(w,h,z,det,1),s:gas(w,h,z,det),t:glass(w,h,z,det),v0:valve(h*.42,z,0),v1:valve(h*.42,z,1),vs:h*.42}}
 /* ---- a kész rétegek kirakása; v: töltés, st: 0–2, on: nyitott szelep, pul: lüktetés 0–1 ---- */
@@ -64,16 +66,16 @@ function nset(g){const N=D.NICHE,A=D.AT,z=N.PPM,X0=N.X0,X1=N.X1,Y0=N.Y0,Y1=N.Y1,
  for(let i=0;i<=12;i++)for(const y of[Y0+.01,Y1-.01]){const b=X0+.12+i*(X1-X0-.24)/12;x.fillStyle='#1a1d20';x.beginPath();x.arc(b,y,.045,0,TAU);x.fill();x.fillStyle='#d2d8dd';x.beginPath();x.arc(b-.008,y-.01,.03,0,TAU);x.fill()}
  // a nézőüveg a közös gáz- és üvegrajzból (det: az aránya a pulté)
  const gw=G[2]/.53,gh=G[3]/.42,zz=z,vs=N.VALVE[2];return{g,w,h,a,r,f,s:gas(gw,gh,zz,true),t:glass(gw,gh,zz,true),v0:valve(vs,z,0),v1:valve(vs,z,1)}}
-let HAL=null,PUF=null,MS=null;function common(){if(!HAL){HAL=halo();PUF=puff()}}
+let HAL=null,PUF=null,PLU=null,MS=null;function common(){if(!HAL){HAL=halo();PUF=puff();PLU=plume()}}
 const reduced=()=>!!(W.NAT&&NAT.reduced&&NAT.reduced());
 // a közös lüktetés (ui/components/notify.css): 0 → 1 → 0
 function pulse(){if(reduced())return .5;let t=0;try{t=document.timeline.currentTime||0}catch(e){}if(!(t>0))t=W.performance?performance.now():0;return .5-.5*Math.cos(t/1e3/D.PULSE_S*TAU)}
 /* ---- gőzfelhők: [x, y, vx, vy, kor, élettartam, sugár] × N ---- */
-const NW=D.JET.POOL,ST=7,PW=new Float32Array(NW*ST),PP_=new Float32Array(D.PUFF.N*ST);let iw=0,ip=0,aw=0,ap=0,nw=0,np=0;
+const NW=D.JET.POOL,ST=7,PW=new Float32Array(NW*ST),PP_=new Float32Array(D.PUFF.N*ST),PL=new Float32Array(6);/* a szelep helye és irányai a világban */let iw=0,ip=0,aw=0,ap=0,nw=0,np=0;
 function add(P,i,x,y,vx,vy,L,r){const o=i*ST;P[o]=x;P[o+1]=y;P[o+2]=vx;P[o+3]=vy;P[o+4]=0;P[o+5]=L;P[o+6]=r}
 // léptet és rajzol; ox, oy, K: az egység helye és léptéke a vásznon; visszaadja az élő felhők számát
-function run(x,P,n,dt,drag,ox,oy,K){let a=0;const A=x.globalAlpha,q=Math.exp(-drag*dt);for(let i=0;i<n;i++){const o=i*ST,L=P[o+5];if(!(P[o+4]<L))continue;P[o+4]+=dt;P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;P[o+2]*=q;P[o+3]*=q;
-  const u=P[o+4]/L;if(u>=1)continue;a++;const r=P[o+6]*(.45+1.9*u)*K,al=(u<.08?u/.08:1-(u-.08)/.92);x.globalAlpha=A*al*.9;x.drawImage(PUF,ox+P[o]*K-r,oy+P[o+1]*K-r,r*2,r*2)}x.globalAlpha=A;return a}
+function run(x,P,n,dt,drag,ox,oy,K,soft){let a=0;const A=x.globalAlpha,q=Math.exp(-drag*dt);for(let i=0;i<n;i++){const o=i*ST,L=P[o+5];if(!(P[o+4]<L))continue;P[o+4]+=dt;P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;P[o+2]*=q;P[o+3]*=q;
+  const u=P[o+4]/L;if(u>=1)continue;a++;const r=P[o+6]*(.45+1.9*u)*K,al=(u<.08?u/.08:1-(u-.08)/.92);x.globalAlpha=A*al*.9;x.drawImage(soft&&i%5&&W.SMK&&SMK.puff(0,i%3)||PUF,ox+P[o]*K-r,oy+P[o+1]*K-r,r*2,r*2)}x.globalAlpha=A;return a}
 const R=Math.random;
 const GTKR={sp:null,key:'',jk:0,
  /* ---- a gépen ---- */
@@ -91,10 +93,16 @@ const GTKR={sp:null,key:'',jk:0,
  // a gőzsugár: a szelepből hátrafelé és kifelé, a járat levegőjében marad; mélyben a járatra vágva (render/smoke.js SMK)
  steam(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live())return;const J=D.JET,dt=cl(V.dt||0,0,.1),st=GTK.stage(),j=GTK.jet();if(!nw&&!(j>0)&&st<2)return;common();
   if(j>0||st===2){aw=Math.min(J.MAX,aw+dt*(j>0?J.N*(.25+.75*j):J.LEAK));/* a fedélzeti szelep, zárt páncélnál a hüvely nyílása */const hd=!!(W.JKT&&JKT.sealed()),am=hd?JKT.D.VENT[0]:D.NICHE.VALVE[0],bm=hd?JKT.D.VENT[1]:D.NICHE.VALVE[1]-D.NICHE.VALVE[2];let p=V.lw(am,bm),px=p[0],py=p[1];p=V.lw(am-1,bm);const bx=(p[0]-px)/V.K,by=(p[1]-py)/V.K;p=V.lw(am,bm-1);const ux=(p[0]-px)/V.K,uy=(p[1]-py)/V.K;
-   while(aw>=1){aw--;const v=j>0?(J.V+(R()-.5)*2*J.DV)*(.35+.65*j):1.2,s=(R()-.5)*2*J.SPR*(j>0?1:.2),b=.86+R()*.1,u=.5-R()*.35;
-    add(PW,iw,V.rx+(px-V.cx)/V.K,V.ry+(py-V.cy)/V.K,(bx*b+ux*u)*v+ux*s,(by*b+uy*u)*v+uy*s,(j>0?J.L:.5)+R()*J.DL,j>0?J.R0+R()*J.DR:.14+R()*.12);iw=(iw+1)%NW}}
+   /* mélyben a szelep a járat falánál van: a sugár beljebbről indul és a gép háta fölé fordul, különben a kőzet takarná */const dp=!!(W.SMK&&SMK.deep(S.x,S.depth)),q=dp?J.DEEP_IN:0,sg=dp?-1:1;PL[0]=V.rx+(px-V.cx)/V.K-ux*q;PL[1]=V.ry+(py-V.cy)/V.K-uy*q;PL[2]=bx;PL[3]=by;PL[4]=ux*sg;PL[5]=uy*sg;
+   // hátrafelé a fő sugár, előre a gép háta mentén a kisebb; közte apró, gyors páracseppek
+   while(aw>=1){aw--;const f=j>0&&R()<J.FWD?-1:1,dr=j>0&&R()<J.DROP,v=j>0?(J.V+(R()-.5)*2*J.DV)*(.35+.65*j)*(f<0?.75:1)*(dr?1.35:1):1.2,s=(R()-.5)*2*J.SPR*(j>0?1:.2),b=(.86+R()*.1)*f,u=dp?.12-R()*.1:.5-R()*.35;
+    add(PW,iw,PL[0],PL[1],(bx*b+PL[4]*u)*v+ux*s,(by*b+PL[5]*u)*v+uy*s,dr?.18+R()*.2:(j>0?J.L:.5)+R()*J.DL,dr?.09+R()*.08:j>0?J.R0+R()*J.DR:.14+R()*.12);iw=(iw+1)%NW}}
   const x=V.x,K=V.K,ox=V.cx-V.rx*K,oy=V.cy-V.ry*K;x.save();if(W.SMK&&SMK.deep(S.x,S.depth)){if(SMK.path(x,S.tn,S.x,S.depth,ox,oy,K))x.clip()}
-  nw=run(x,PW,NW,dt,2.4,ox,oy,K);x.restore()},
+  nw=run(x,PW,NW,dt,2.4,ox,oy,K,true);if(j>0)GTKR.plume(x,ox,oy,K,j,V.ts||0);x.restore()},
+ // a szelepnél álló két sugár (hátra és előre) és a nyitás nyomáshulláma
+ plume(x,ox,oy,K,j,ts){const J=D.JET,X=ox+PL[0]*K,Y=oy+PL[1]*K,a0=x.globalAlpha,fl=reduced()?1:.9+.1*Math.sin(ts*.09)*Math.sin(ts*.037);
+  for(let i=0;i<2;i++){const f=i?-1:1,L=J.PLUME[0]*(.35+.65*j)*(i?.6:1)*fl,H=J.PLUME[1]*(i?.8:1);x.save();x.transform((PL[2]*.94*f+PL[4]*.3)*K,(PL[3]*.94*f+PL[5]*.3)*K,PL[4]*K,PL[5]*K,X,Y);x.globalAlpha=a0*Math.min(1,.35+.65*j);x.drawImage(PLU,-.15,-H,L,2*H);x.restore()}
+  const u=W.GTK.t/J.WAVE[0];if(u<1&&!reduced()){x.globalAlpha=a0*.5*(1-u);x.strokeStyle='#f4f8ff';x.lineWidth=Math.max(1,K*.22*(1-u));x.beginPath();x.arc(X,Y,K*(.4+J.WAVE[1]*Math.sqrt(u)),0,TAU);x.stroke()}x.globalAlpha=a0},
  /* ---- a műszerfalon ---- */
  // a kijelző lapja, sütött rétegei; w, h: a gomb mérete CSS képpontban
  bake(w,h,dp){common();const det=w>h*1.9,c=mk(w*dp,h*dp),x=c.getContext('2d');let X,Y,ww,hh;if(det){X=16;ww=w-130;hh=Math.min(h*(h>70?.55:.5),ww*.24);Y=h-10-hh-(h>70?6:1)}else{X=7;ww=w-14;hh=Math.min(ww*.48,h*.34);Y=(h-19)*.56-hh*.32}

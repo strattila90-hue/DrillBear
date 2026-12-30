@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"Dolů ho sveze LIFT, jízdné: ",
 "Drill there":"Vrtat tam",
 "Auto drilling: ":"Samočinné vrtání: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HORKÁ PŮDA: {0} °C, tvůj pancíř snese {1} °C. Tady nevrtej dolů!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HORKÁ PŮDA: {0} °C, tvůj pancíř snese {1} °C. Tady nevrtej dolů!",
+"VENT":"UPUSTIT",
+"Pressure relief":"Snížení tlaku"
 };
 })(typeof window!=='undefined'?window:globalThis);

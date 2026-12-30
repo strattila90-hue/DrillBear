@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"LIFT इसे नीचे ले जाएगी, किराया: ",
 "Drill there":"वहाँ तक खोदें",
 "Auto drilling: ":"स्वचालित खुदाई: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} गर्म ज़मीन: {0} °C, तुम्हारा कवच {1} °C सहता है। यहाँ नीचे मत खोदो!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} गर्म ज़मीन: {0} °C, तुम्हारा कवच {1} °C सहता है। यहाँ नीचे मत खोदो!",
+"VENT":"दाब छोड़ें",
+"Pressure relief":"दाब कम करें"
 };
 })(typeof window!=='undefined'?window:globalThis);

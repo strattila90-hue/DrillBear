@@ -6,7 +6,7 @@ const F=Object.freeze;
 W.TUBD=F({
  W_MAX:720,H_MIN:520,            // ennél keskenyebb, legalább ilyen magas, álló ablakban él; másutt a pult régi órái maradnak
  PAIR:F([F(['pres','temp']),F(['cargo','bit'])]),
- LAB:F({pres:F(['NYOM.','PRES.']),temp:F(['HŐ','TEMP']),cargo:F(['RAKT.','CARGO']),bit:F(['FEJ','BIT']),gas:F(['GÁZ','GAS'])}),
+ LAB:F({pres:F(['NYOM.','PRES.']),temp:F(['HŐ','TEMP']),cargo:F(['RAKT.','CARGO']),bit:F(['FEJ','BIT']),gas:F(['GÁZ','GAS']),vent:F(['LEENGED','VENT'])}),
  RIM:3,SPINE:3,TICKS:20,SS_MAX:3, // keret, a középső rézléc, osztások száma, legnagyobb képpontsűrűség
  INSET:64,                       // a jelek (nyilak, „?”) ennyivel beljebb állnak meg, hogy ne kerüljenek a csövek alá
  EASE:7,EPS:.0008,               // a szint ennyi 1/mp sebességgel követi az értéket; ennél kisebb eltérésnél a helyére ugrik

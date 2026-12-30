@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"ينزلها المصعد LIFT، الأجرة: ",
 "Drill there":"احفر إلى هناك",
 "Auto drilling: ":"الحفر التلقائي: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} أرض ساخنة: {0} °C، ودرعك يتحمل {1} °C. لا تحفر هنا إلى الأسفل!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} أرض ساخنة: {0} °C، ودرعك يتحمل {1} °C. لا تحفر هنا إلى الأسفل!",
+"VENT":"تنفيس",
+"Pressure relief":"تخفيف الضغط"
 };
 })(typeof window!=='undefined'?window:globalThis);

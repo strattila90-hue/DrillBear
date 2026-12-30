@@ -3173,6 +3173,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"Der LIFT bringt sie hinunter, Fahrpreis: ",
 "Drill there":"Hinbohren",
 "Auto drilling: ":"Selbstfahrt: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HEISSER BODEN: {0} °C, deine Panzerung hält {1} °C aus. Bohre hier nicht nach unten!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HEISSER BODEN: {0} °C, deine Panzerung hält {1} °C aus. Bohre hier nicht nach unten!",
+"VENT":"ABLASS",
+"Pressure relief":"Druck ablassen"
 };
 })(typeof window!=='undefined'?window:globalThis);

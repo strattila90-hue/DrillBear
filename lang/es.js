@@ -3188,6 +3188,8 @@ W.I18N_PACK={
 "The LIFT takes it down, fare: ":"La baja el LIFT, tarifa: ",
 "Drill there":"Perforar hasta allí",
 "Auto drilling: ":"Perforación automática: ",
-"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} SUELO CALIENTE: {0} °C; tu blindaje soporta {1} °C. ¡No perfores hacia abajo aquí!"
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} SUELO CALIENTE: {0} °C; tu blindaje soporta {1} °C. ¡No perfores hacia abajo aquí!",
+"VENT":"SOLTAR",
+"Pressure relief":"Aliviar la presión"
 };
 })(typeof window!=='undefined'?window:globalThis);
