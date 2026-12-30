@@ -6,6 +6,9 @@ import { hangar, reflections, glowTexture } from './hangar.js';
 import { panels } from './panels.js';
 import { xray } from './xray.js';
 import { inside } from './inside.js';
+import { tuck, jacket } from './jacket.js';
+import { levels } from './level.js';
+import { gastank } from './gastank.js';
 import { loosen, mined, advance } from './flow.js';
 
 const RAD = Math.PI / 180, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
@@ -21,7 +24,7 @@ const HULL = [-8.95, 5.65, 2.25], TOP = [-7.6, -1.4, .75], MID = (HULL[0] + HULL
   C.tonemapping_pars_fragment = src.replace(/vec3 CustomToneMapping\([^{]*\{[^}]*\}/, () => fn);
 }
 
-export function stage(canvas, model, tex, calm) {
+export function stage(canvas, model, tex, calm, data) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   r.toneMapping = T.CustomToneMapping; r.toneMappingExposure = 1.25;
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
@@ -37,13 +40,15 @@ export function stage(canvas, model, tex, calm) {
   each('drill', o => { o.receiveShadow = false; });                     // a fej forog, az árnyékkép viszont áll
   each('slits', o => { o.material = MAT.slit = MAT.slit || MAT.lampoff.clone(); o.castShadow = false; });
   for (const k in MAT) { MAT[k].shadowSide = T.DoubleSide; MAT[k].aoMapIntensity = 1.2; }   // a héjak nyitottak: így nem szökik át fény az árnyékon
-  // nyíló páncéllapok és ajtó, röntgenkép, a gép belseje; gyenge készüléken feleannyi kőzetdarabbal
-  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3, PAN = panels(model), XR = xray(model), IN = inside(model, { light: weak });
+  // ajtó, gáztartály, röntgenkép, a gép belseje, páncélhüvely, szintanyagok; gyenge készüléken feleannyi kőzetdarabbal
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3, PAN = panels(model), GT = gastank(model), hullMat = [...tuck(model, data.skin.JKT)], XR = xray(model), IN = inside(model, { light: weak });
   MAT.truss.side = T.DoubleSide;                                       // a láncszemek belülről is látszanak
   // a lámpák színe a Blender-képekhez igazítva: a böngészőben erősebb a szórt fény
   MAT.orb.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); MAT.orb.emissiveIntensity = .12;
   MAT.bulb.emissive.setRGB(1, .56, .34, T.LinearSRGBColorSpace); MAT.bulb.emissiveIntensity = 2.8;
-  const hot = MAT.carbide; hot.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); const hotc = hot.color.clone();
+  N.hull.traverse(o => { if (o.isMesh && o.material.userData.free) hullMat.push(o.material); });
+  const LV = levels(model, data, () => { S.dirty = true; }), JK = jacket(model, data.skin.JKT, data.jkt, LV.mat);
+  const hot = MAT.carbide; hot.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); const hotc = hot.color.clone(); LV.bind(JK, [...new Set(hullMat)], [MAT.blade, MAT.gullet, MAT.carbide], hotc);
 
   // fő fény, éles árnyékkal; a többi fény a tükröződésképből jön
   const sun = new T.DirectionalLight(0xffe2bd, 1.9);
@@ -74,7 +79,7 @@ export function stage(canvas, model, tex, calm) {
   // a koppintás helye a gépen: rövid fényfolt
   const mark = new T.Sprite(new T.SpriteMaterial({ map: glow, color: 0xffb050, blending: T.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, toneMapped: false })); mark.visible = false; mark.renderOrder = 9; scene.add(mark); let markT = 0;
 
-  const now = { az: 38, el: 9, near: 0, rpm: 0, yaw: 0, s: 0, arm: 0, door: 0, xr: 0 }, want = { ...now, rpm: calm ? 0 : 10 };   // arm: páncél fel, door: ajtó nyitva, xr: röntgenkép (0…1)
+  const now = { az: 38, el: 9, near: 0, rpm: 0, yaw: 0, s: 0, arm: 0, door: 0, xr: 0 }, want = { ...now, rpm: calm ? 0 : 10 };   // arm: páncélhüvely zárva, door: ajtó nyitva, xr: röntgenkép (0…1)
   const S = { now, want, auto: !calm, lap: 0, vaz: 0, held: false, fr: { n: 0, s: 0, j: 0 }, onFrame: null, dirty: true, insets: { top: 60, bottom: 60 } };
   let W = 1, H = 1, dpr = 1, cap = Math.min(2, self.devicePixelRatio || 1), ph = .35, wind = 0, heat = 0, smooth = 0, count = 0;
 
@@ -96,7 +101,7 @@ export function stage(canvas, model, tex, calm) {
     let far = 0;
     for (let b = 0; b < 2; b++) for (let i = 0; i < 8; i++) {
       const Q = b ? TOP : HULL;
-      v.set(Q[i & 1], i & 2 ? (b ? h2 : h1 + now.arm * .8) : (b ? h1 : 0), (i & 4 ? 1 : -1) * (Q[2] + (b ? 0 : now.arm * 1.2))).sub(tgt);   // a nyitott szárnyakkal szélesebb
+      v.set(Q[i & 1], i & 2 ? (b ? h2 : h1) : (b ? h1 : 0), (i & 4 ? 1 : -1) * Q[2]).sub(tgt);
       const z = v.dot(dir); far = Math.max(far, z + Math.abs(v.dot(right)) / tx, z + Math.abs(v.dot(up)) / vy);
     }
     far *= .92 + .08 * now.xr;                                           // a doboz sarkai üresek, közelebb is elfér; az áttetsző gép egészben látszik
@@ -148,6 +153,8 @@ export function stage(canvas, model, tex, calm) {
   const ease = (k, dt, f, eps) => { const d = want[k] - now[k]; if (!d) return false; now[k] = Math.abs(d) < eps ? want[k] : now[k] + d * (1 - Math.exp(-dt * f)); return true; };
   /* kapcsoló: egyenletesen halad a két állása között, „kevesebb mozgás” mellett azonnal vált */
   const turn = (k, to, d) => { const e = to - now[k]; if (!e) return false; now[k] = calm || Math.abs(e) <= d ? to : now[k] + Math.sign(e) * d; return true; };
+  // zárt hüvely alól a gép kiálló részei nem vethetnek árnyékot: ilyenkor a hüvely árnyéka él
+  const hullCast = []; N.hull.traverse(o => { if (o.isMesh && o.castShadow && !/^(drill)$/.test((o.parent.parent || {}).name)) hullCast.push(o); }); let shut = false;
   let last = 0, posed = false, off = false, was = false;          // was: az előző képkocka is rajzolt, a kettő közti idő mérhető (S.fr: a játék hibajelentéséhez)
   function step(dt) {
     let ch = S.dirty;
@@ -157,16 +164,19 @@ export function stage(canvas, model, tex, calm) {
     for (const [k, f, e] of [['az', 11, .01], ['el', 11, .01], ['near', 9, .0005], ['rpm', 2.2, .02]]) ch = ease(k, dt, f, e) || ch;
     // a futómű és a csukló a valódi gép tempójában mozdul
     const go = (k, rate, f) => { const d = want[k] - now[k]; if (!d) return false; const q = clamp(d * (1 - Math.exp(-dt * f)), -rate * dt, rate * dt); now[k] = Math.abs(d) < rate * .002 ? want[k] : now[k] + q; return true; };
-    const a = go('s', .30, 7), b = go('yaw', 26, 7);
-    if (a || b || !posed) { moves.pose(now.s, now.yaw * RAD); shade(); r.shadowMap.needsUpdate = true; posed = ch = true; }
-    // a röntgenkép csak zárt gépen indul, a páncél és az ajtó csak tömör gépen nyílik
-    const p = turn('arm', now.xr > 0 ? 0 : want.arm, .5 * dt), d = turn('door', now.xr > 0 ? 0 : want.door, .45 * dt), x = turn('xr', want.xr && !now.arm && !now.door ? 1 : 0, .8 * dt);
-    if (p || d) { PAN.move(now.arm, now.door); r.shadowMap.needsUpdate = true; }
+    // sorrend, mint a játékban: előbb a futómű aknaajtaja zár, utána a hüvely; visszafelé fordítva
+    const hold = now.arm > 0 && want.s < now.s, a = !hold && go('s', .30, 7), b = go('yaw', 26, 7);
+    if (a || b || !posed) { moves.pose(now.s, now.yaw * RAD); JK.pose(now.yaw * RAD, moves.k.hull); shade(); r.shadowMap.needsUpdate = true; posed = ch = true; }
+    // a hüvely csak zárt búvárajtónál csúszik, a röntgenkép csak hüvely nélkül és zárt ajtónál indul
+    const armed = want.arm && want.s > .98 && !now.xr && moves.k.door >= data.skin.JKT.DOOR ? 1 : 0, slide = now.arm !== armed;
+    const p = !now.door && turn('arm', armed, .42 * dt), d = turn('door', now.xr > 0 || slide ? 0 : want.door, .45 * dt), x = turn('xr', want.xr && !now.arm && !now.door ? 1 : 0, .8 * dt);
+    if (p) { JK.set(now.arm); const full = now.arm >= 1; if (full !== shut) { shut = full; for (const m of hullCast) m.castShadow = !full; JK.shadow(full); } }
+    if (d) PAN.move(now.door); if (p || d) r.shadowMap.needsUpdate = true;
     if (x && XR.set(now.xr)) r.shadowMap.needsUpdate = true;
-    if (p || d || x) { IN.show(now.arm > 0 || now.xr > 0, now.door > 0 && !now.arm && !now.xr); IN.fly.visible = now.xr > 0; ch = true; }
+    if (p || d || x) { IN.show(now.xr > 0, now.door > 0 && !now.xr); IN.fly.visible = now.xr > 0; ch = true; }
     if (now.rpm > .05) { ph += now.rpm * Math.PI / 30 * dt; ch = true; }
     if (now.xr > 0 && !calm && (now.rpm > .05 || IN.home)) { IN.flow(dt, loosen(mined(advance(now.rpm))) * clamp(now.s * 2 - 1, 0, 1)); ch = true; }   // csak fúró állásban van mit kivájni, a behúzódás végén indul be
-    if (ch && (now.arm > 0 || now.xr > 0)) { IN.spin(ph); if (now.xr > 0) IN.grains(now.yaw * RAD); }
+    if (ch && now.xr > 0) { IN.spin(ph); IN.grains(now.yaw * RAD); }
     if (mark.visible) ch = true;
     if (!calm) { wind += dt * .9; }
     if (ch) moves.spin(ph % (Math.PI * 2 * 5), wind, IN.aug);
@@ -183,14 +193,14 @@ export function stage(canvas, model, tex, calm) {
     requestAnimationFrame(frame); const raw = (t - last) / 1000, dt = clamp(raw, 0, .05); last = t;   // az első képkocka ideje a start elé is eshet
     if (step(dt)) { render(dt); if (!S.fixed) govern(raw); if (was && raw < 1) { S.fr.n++; S.fr.s += raw; if (raw > .05) S.fr.j++; } was = true; } else { count = 0; was = false; }
   }
-  /* melyik részre koppintottak (x, y: -1…1 a képen); csak nyitott vagy áttetsző gépen */
+  /* melyik részre koppintottak (x, y: -1…1 a képen); csak áttetsző gépen */
   S.pick = (x, y) => {
-    if (!(now.arm > .5 || now.xr > .5)) return null; const h = moves.k.hull; v.set(x, y, .5).unproject(cam).sub(cam.position).normalize(); eye.set(v.x, -v.z, v.y); at.set(cam.position.x, -cam.position.z, cam.position.y - h);
+    if (!(now.xr > .5)) return null; const h = moves.k.hull; v.set(x, y, .5).unproject(cam).sub(cam.position).normalize(); eye.set(v.x, -v.z, v.y); at.set(cam.position.x, -cam.position.z, cam.position.y - h);
     const k = IN.pick(at, eye, now.yaw * RAD, (1 - moves.k.eng) * 1.69, gap); if (k && !calm) { mark.position.set(gap.x, gap.z + h, -gap.y); mark.visible = true; markT = 0; S.dirty = true; } return k;
   };
   /* az árnyalók előre elkészülnek, hogy az első kapcsoláskor ne akadjon meg a kép */
   S.warm = () => { const undo = XR.warm(); try { if (r.compileAsync) r.compileAsync(scene, cam).catch(() => {}); } finally { undo(); } };
-  Object.assign(S, { PAN, XR, IN, size, step, render, renderer: r, scene, cam, sun, cast, hall, moves, start() { size(); last = performance.now(); requestAnimationFrame(frame); },
+  Object.assign(S, { PAN, XR, IN, JK, LV, GT, size, step, render, renderer: r, scene, cam, sun, cast, hall, moves, start() { size(); last = performance.now(); requestAnimationFrame(frame); },
     free() { off = true; r.dispose(); r.forceContextLoss(); } });   // a játék ablakának bezárásakor: a videokártya memóriája azonnal felszabadul
   new ResizeObserver(() => { size(); }).observe(canvas.parentElement);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); });

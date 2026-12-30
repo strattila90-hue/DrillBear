@@ -1,28 +1,25 @@
-/* A páncél nyíló lapjai és a búvárajtó. A modellben a burkolat egyetlen háló: betöltéskor, hely szerint válik szét, a modellfájl nem nő.
-   Hat szárny van: a hátsó kocsin két oldalt egy-egy (oldallap és féltető, a tető gerincén csapra fogva), és ugyanígy az elsőn; a bal és a jobb ajtó
-   a hátsó szárnyakban ül. A gerinc, a merevítő gyűrűk, a kormányhengerek bakjai és a daráló háza a vázon marad. */
+/* A búvárajtók. A modellben a burkolat egyetlen háló: betöltéskor, hely szerint válik szét, a modellfájl nem nő.
+   A hátsó kocsi két oldallapja külön háló (az ajtó mögött lyuk nyílik rajta), a bal és a jobb ajtó ebben ül. A páncélhüvely: jacket.js. */
 import * as T from '../vendor/three.medve.js';
 import { clamp, smooth } from './kit.js';
 
-/* [tag, x tól-ig, csap y, csap z, nyitott szög (rad), alsó él] */
-const WINGS = [['rear', -8.11, -.865, .46, 2.02, 1.22, -.62], ['front', .87, 2.93, .20, 2.06, .95, .30]];
-/* ami a szárny helyén áll, de a vázon marad: [tag, x tól-ig, z tól-ig, legkisebb |y|] */
-const FIXED = [['rear', -2.20, -1.48, 1.08, 1.66, 1.40], ['front', 1.04, 1.76, 1.04, 1.64, 1.20], ['front', 1.25, 3.0, -.7, .70, 1.34]];
+/* az oldallap: [tag, x tól-ig, legkisebb |y|, felső él, -, alsó él] */
+const SIDE = ['rear', -8.11, -.865, .46, 2.02, 0, -.62];
+/* ami az oldallap helyén áll, de a vázon marad: [x tól-ig, z tól-ig, legkisebb |y|] */
+const FIXED = [-2.20, -1.48, 1.08, 1.66, 1.40];
 const HOOPS = [[-7.33, -7.16], [-4.43, -4.25]];                    // sárgaréz gyűrűk a hátsó kocsin
 const DOOR = { x: -3.36, z: .41, w: .475, h: .70, hinge: [-3.97, 1.79], open: 1.95, wheel: [-3.36, .41] };
 
 const inDoor = (x, z, g = 0) => { const r = DOOR.w + g, h = DOOR.h + g - r, q = Math.max(0, Math.abs(z - DOOR.z) - h); return Math.hypot(x - DOOR.x, q) < r; };
 
-/* melyik darabhoz tartozik egy háromszög: '' = váz, 'L' | 'R' = szárny, 'DL' | 'DR' = ajtó, 'WL' | 'WR' = kézikerék; b: az összefüggő rész doboza */
+/* melyik darabhoz tartozik egy háromszög: '' = váz, 'L' | 'R' = oldallap, 'DL' | 'DR' = ajtó, 'WL' | 'WR' = kézikerék; b: az összefüggő rész doboza */
 function owner(w, mat, x, y, z, b) {
   const a = Math.abs(y), s = y > 0 ? 'L' : 'R', small = b[3] - b[0] < 1.6 && b[5] - b[2] < 1.6;
   if (x < w[1] || x > w[2] || a < w[3] || z < w[6]) return '';
-  if (w[0] === 'rear') {
-    if (mat === 'brass' && HOOPS.some(h => b[0] >= h[0] && b[3] <= h[1])) return '';
-    if (z < 1.3 ? a < 1.66 : a + (z - 1.3) * .98 < 1.62) return '';
-  } else if (Math.hypot(a, z) < 1.40) return '';
-  if (small && mat !== 'steel' && mat !== 'copper') for (const f of FIXED) if (f[0] === w[0] && b[0] >= f[1] && b[3] <= f[2] && b[2] >= f[3] && b[5] <= f[4] && Math.min(Math.abs(b[1]), Math.abs(b[4])) >= f[5]) return '';
-  if (w[0] === 'rear' && small && a > 1.72 && b[0] > DOOR.x - DOOR.w - .02 && b[3] < DOOR.x + DOOR.w + .02 && b[2] > DOOR.z - DOOR.h - .02 && b[5] < DOOR.z + DOOR.h + .02 && inDoor((b[0] + b[3]) / 2, (b[2] + b[5]) / 2)) {
+  if (mat === 'brass' && HOOPS.some(h => b[0] >= h[0] && b[3] <= h[1])) return '';
+  if (z < 1.3 ? a < 1.66 : a + (z - 1.3) * .98 < 1.62) return '';
+  if (small && mat !== 'steel' && mat !== 'copper') { const f = FIXED; if (b[0] >= f[0] && b[3] <= f[1] && b[2] >= f[2] && b[5] <= f[3] && Math.min(Math.abs(b[1]), Math.abs(b[4])) >= f[4]) return ''; }
+  if (small && a > 1.72 && b[0] > DOOR.x - DOOR.w - .02 && b[3] < DOOR.x + DOOR.w + .02 && b[2] > DOOR.z - DOOR.h - .02 && b[5] < DOOR.z + DOOR.h + .02 && inDoor((b[0] + b[3]) / 2, (b[2] + b[5]) / 2)) {
     const r = Math.hypot(Math.max(DOOR.x - b[0], b[3] - DOOR.x), Math.max(DOOR.z - b[2], b[5] - DOOR.z));
     return (r < .34 && a > 1.93 ? 'W' : 'D') + s;
   }
@@ -85,28 +82,25 @@ function split(w, mesh) {
   return new Map([...out].map(([k, o]) => [k, make(o)]));
 }
 
-/* -> {move(arm, door), wings, seen} ; arm, door: 0 = zárva … 1 = nyitva */
+/* -> {move(door), W} ; door: 0 = zárva … 1 = nyitva */
 export function panels(model) {
   const N = model.nodes, W = {}, two = new Map(), m = new T.Matrix4(), t = new T.Matrix4();
-  const both = (mat, hole) => { const k = mat.name + !!hole; if (!two.has(k)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; if (hole) bore(c, hole); two.set(k, c); } return two.get(k); };
-  for (const w of WINGS) {
+  const both = (mat, hole, free) => { const k = mat.name + !!hole + !!free; if (!two.has(k)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; if (free) c.userData.free = true; if (hole) bore(c, hole); two.set(k, c); } return two.get(k); };
+  {
+    const w = SIDE;
     const node = N[w[0]], inner = node.children.find(c => !c.name && c.children.some(o => o.isMesh)), q = inner.scale.x;
     const group = k => W[w[0] + k] = W[w[0] + k] || (() => { const g = new T.Object3D(); g.matrixAutoUpdate = false; g.name = w[0] + k; const s = new T.Object3D(); s.scale.setScalar(q); s.updateMatrix(); g.add(s); g.userData = { w, s: k.endsWith('L') ? 1 : -1 }; return g; })();
     for (const mesh of [...inner.children]) {
       const S = split(w, mesh); if (S.size === 1 && S.has('')) continue;
       for (const [k, list] of S) for (const g of list) {
         if (!k) { if (g.index.count === mesh.geometry.index.count) continue; const o = new T.Mesh(g, mesh.material); o.castShadow = o.receiveShadow = true; inner.add(o); continue; }
-        const o = new T.Mesh(g, both(mesh.material, k.length === 1 && w[0] === 'rear' && /^(steel|copper|copper_dk)$/.test(mesh.material.name) && q)); o.castShadow = o.receiveShadow = true; group(k).children[0].add(o);
+        const o = new T.Mesh(g, both(mesh.material, k.length === 1 && /^(steel|copper|copper_dk)$/.test(mesh.material.name) && q, k.length > 1)); o.castShadow = o.receiveShadow = true; group(k).children[0].add(o);
       }
       inner.remove(mesh);
     }
     for (const k of ['L', 'R']) { const g = group(k); node.add(g); if (W[w[0] + 'D' + k]) { g.add(W[w[0] + 'D' + k]); if (W[w[0] + 'W' + k]) W[w[0] + 'D' + k].add(W[w[0] + 'W' + k]); } }
   }
-  function move(arm, door) {
-    for (const n of ['rearL', 'rearR', 'frontL', 'frontR']) {
-      const g = W[n], { w, s } = g.userData, a = smooth(clamp(arm * 1.35 - (w[0] === 'front' ? 0 : .35), 0, 1)) * w[5] * s;
-      g.matrix.makeTranslation(0, s * w[3], w[4]).multiply(m.makeRotationX(a)).multiply(t.makeTranslation(0, -s * w[3], -w[4])); g.matrixWorldNeedsUpdate = true;
-    }
+  function move(door) {
     for (const k of ['L', 'R']) {
       const s = k === 'L' ? 1 : -1, d = W['rearD' + k], h = W['rearW' + k], turn = smooth(clamp(door / .4, 0, 1)) * Math.PI * 1.5, a = smooth(clamp((door - .35) / .65, 0, 1)) * DOOR.open;
       if (d) { d.matrix.makeTranslation(DOOR.hinge[0], s * DOOR.hinge[1], 0).multiply(m.makeRotationZ(s * a)).multiply(t.makeTranslation(-DOOR.hinge[0], -s * DOOR.hinge[1], 0)); d.matrixWorldNeedsUpdate = true; }
@@ -114,7 +108,7 @@ export function panels(model) {
     }
     hole.value = door > .3 ? 1 : 0;
   }
-  move(0, 0);
+  move(0);
   return { move, W, DOOR };
 }
 

@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.30 – the 3D machine wears your armor
+
+- **Telescopic armor in 3D:** three sleeves slide over the machine, with a ribbed collar at the joint that bends in turns and framed windows on both sides.
+- **Your own level:** opened from the Workshop, the 3D machine shows the material of your hull and drill bit. On the web page a slider goes through all ten levels.
+- **Gas tank** in the engine bay, and a tap in the inside view names each part.
+
 ## What's new in v8.29 – find the ore, drill there
 
 - **Auto drilling:** pick the ore an upgrade still needs on the scanner map, press "Drill there", and the machine drives itself to the vein and drills it out. The dashed line shows the route.

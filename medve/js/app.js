@@ -1,8 +1,9 @@
 /* Indítás, nyelv, csúszkák és ujjmozdulatok. Önálló oldalként és a játék ablakában (ui/screens/walk.js) is ez fut. */
-import { TEXT } from './text.js';
+import { TEXT, WEB } from './text.js';
 import { download, image, parse, unpack } from './glb.js';
 import * as T from '../vendor/three.medve.js';
 import { stage, RANGE } from './stage.js';
+import { gamedata } from './level.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -30,7 +31,7 @@ function words() {
   $('name').textContent = t.name; $('play').textContent = t.play; $('loadt').textContent = t[miss || 'load']; $('again').textContent = t.again;
   $('lang').textContent = t.other; $('lang').setAttribute('aria-label', t.otherName); $('lang').lang = lang === 'hu' ? 'en' : 'hu'; $('stage').setAttribute('aria-label', t.stage);
   for (const [id, k] of [['az', 'walk'], ['el', 'height'], ['near', 'near'], ['rpm', 'drill'], ['yaw', 'joint'], ['s', 'gear']]) d.querySelector(`label[for=${id}]`).textContent = t[k];
-  $('reset').textContent = t.reset; for (const [id, k] of [['arm', 'arm'], ['door', 'hatch'], ['xr', 'inner']]) $(id).lastElementChild.textContent = t[k];
+  $('reset').lastElementChild.textContent = t.reset; if (!G) d.querySelector('label[for=lv]').textContent = WEB[lang].level; for (const [id, k] of [['arm', 'arm'], ['door', 'hatch'], ['xr', 'inner']]) $(id).lastElementChild.textContent = t[k];
   // a második szó szűk helyen elmarad: „Jobb oldal” -> „Jobb”
   d.querySelectorAll('.marks button').forEach((b, i) => {
     const [w, ...rest] = [t.front, t.right, t.back, t.left, t.front][i].split(' '), e = d.createElement('span');
@@ -57,24 +58,26 @@ let active = '';
 for (const [id, , set] of SL) {
   const e = $(id);
   e.addEventListener('pointerdown', () => { active = id; }); for (const n of ['pointerup', 'pointercancel']) e.addEventListener(n, () => { active = ''; }); e.addEventListener('blur', () => { active = ''; });
-  e.addEventListener('input', () => { if (!S) return; S.auto = false; S.vaz = 0; S.want[id] = set(+e.value); show(); });
+  e.addEventListener('input', () => { if (!S) return; S.auto = false; S.vaz = 0; S.want[id] = set(+e.value); if (id === 's' && S.want.arm && S.want.s < .99) { S.want.arm = 0; back = null; } show(); });
 }
+/* a fejlesztési szint: a játékból a saját gépé, az önálló oldalon választható */
+let level = 0, data = null, leveled = 0;
+$('lv').addEventListener('input', () => { level = +$('lv').value - 1; leveled = performance.now() + 6000; if (S) { S.LV.set(level, level); S.auto = false; show(); } });
 const START = { az: 38, el: 9, near: 0, rpm: calm ? 0 : 10, yaw: 0, s: 0, arm: 0, door: 0, xr: 0 };
-$('reset').onclick = () => { if (!S) return; Object.assign(S.want, START); if (S.now.az > 218) S.want.az += 360; S.auto = false; S.vaz = 0; back = picked = null; show(); };
+$('reset').onclick = () => { if (!S) return; Object.assign(S.want, START); if (S.now.az > 218) S.want.az += 360; S.auto = false; S.vaz = 0; back = picked = null; if (!G) { level = leveled = 0; $('lv').value = 1; S.LV.set(0, 0); } show(); };
 document.querySelectorAll('.marks button').forEach(b => { b.onclick = () => { if (!S) return; S.auto = false; S.vaz = 0; S.want.az = +b.dataset.az; show(); }; });
 $('desk').onsubmit = e => e.preventDefault();
 
-/* ---- kapcsolók: a páncél és az ajtó együtt is nyitható; a belső nézet előbb mindkettőt visszazárja, és fúró állásba húzza a gépet ---- */
+/* ---- kapcsolók: a páncél és az ajtó együtt is élhet; a páncél és a belső nézet kizárja egymást, és mindkettő fúró állásba húzza a gépet ---- */
 const SIDE = { arm: [62, 14, null], door: [74, 5, .55], xr: [78, 8, null] };       // honnan látszik jól: irány (a túloldalról a tükörképe), magasság, közelség
-let back = null, picked = null, since = 0;                                         // back: a belső nézet előtti futómű és fordulat; picked: [koppintott rész, meddig látszik]
+let back = null, picked = null, since = 0;                                         // back: a páncél vagy a belső nézet előtti futómű és fordulat; picked: [koppintott rész, meddig látszik]
 function turnTo([a, el, near]) {
   const w = S.want, n = w.az % 360, b = n > 180 ? 360 - a : a; w.az += (b - n + 540) % 360 - 180; w.el = el; if (near != null) w.near = Math.max(w.near, near); S.auto = false; S.vaz = 0;
 }
 function flip(id, on) {
   const w = S.want; w[id] = on ? 1 : 0; picked = null; since = performance.now(); S.auto = false;
-  if (id === 'xr') {
-    if (on) { back = back || { s: w.s, rpm: w.rpm }; w.arm = w.door = 0; w.s = 1; if (!calm) w.rpm = Math.max(w.rpm, 24); } else if (back) { Object.assign(w, back); back = null; }
-  } else if (on && w.xr) { w.xr = 0; if (back) { Object.assign(w, back); back = null; } }
+  if (id !== 'door' && on) { w.arm = +(id === 'arm'); w.xr = +(id === 'xr'); back = back || { s: w.s, rpm: w.rpm }; w.s = 1; w.rpm = back.rpm; if (w.xr) { w.door = 0; if (!calm) w.rpm = Math.max(w.rpm, 24); } }
+  else { if (on) w.xr = 0; if (back && !w.arm && !w.xr) { Object.assign(w, back); back = null; } }
   if (on) turnTo(SIDE[id]); S.dirty = true; show();
 }
 for (const id in SIDE) $(id).onclick = () => { if (S) flip(id, !S.want[id]); };
@@ -110,6 +113,7 @@ addEventListener('resize', fit); if (document.fonts) document.fonts.addEventList
 /* melyik alkatrész előtt áll a néző */
 function seen() {
   const t = performance.now(), w = S.want; if (picked && t < picked[1]) return picked[0];
+  if (!G && t < leveled) return 'level';
   if (w.xr) return t - since < 7000 ? 'inner' : S.IN.home ? 'home' : S.IN.stage === 'full' ? 'full' : 'hold';
   if (w.door) return 'door'; if (w.arm) return 'arm';
   const n = S.now, a = (n.az % 360 + 360) % 360;
@@ -121,7 +125,8 @@ const fill = (e, p) => {   // a réz sáv a gombig ér; a csuklónál középrő
   if (e.id !== 'yaw') { e.style.setProperty('--p', p); return; }
   e.className = 'mid'; e.style.setProperty('--a', Math.min(p, .5)); e.style.setProperty('--w', Math.abs(p - .5));
 };
-for (const [id] of SL) { const e = $(id); fill(e, (e.value - e.min) / (e.max - e.min)); }   // betöltés közben is a helyén áll
+for (const id of ['lv', ...SL.map(q => q[0])]) { const e = $(id); fill(e, (e.value - e.min) / (e.max - e.min)); }   // betöltés közben is a helyén áll
+const named = () => { const n = data.col.MAT[level].n[lang === 'hu' ? 0 : 1]; return [WEB[lang].nth(level + 1), n[0].toUpperCase() + n.slice(1) + '.']; };
 let was = '';
 function show() {
   const t = TEXT[lang], w = S.want, n = S.now;
@@ -130,10 +135,11 @@ function show() {
     if (active !== id && (id === 'az' ? (e.value - v) % 360 : e.value - v)) e.value = v;   // 0° és 360° ugyanaz: a gomb nem ugrik a másik végre
     fill(e, (+e.value - e.min) / (e.max - e.min));
   }
-  const side = Math.round((n.az % 360 + 360) % 360 / 90) % 4, y = Math.round(-w.yaw), k = [side, y, Math.round(w.rpm), Math.round(w.s * 100), Math.round(w.el), Math.round(w.near * 100), $('az').value, w.arm, w.door, w.xr, lang].join();
+  const side = Math.round((n.az % 360 + 360) % 360 / 90) % 4, y = Math.round(-w.yaw), k = [side, y, Math.round(w.rpm), Math.round(w.s * 100), Math.round(w.el), Math.round(w.near * 100), $('az').value, level, w.arm, w.door, w.xr, lang].join();
   if (k !== was) {
     was = k;
     $('az-o').textContent = $('az').value + '°';
+    if (!G) { $('lv-o').textContent = level + 1; fill($('lv'), level / 9); }
     $('el-o').textContent = t.deg(Math.round(w.el)); $('near-o').textContent = Math.round(w.near * 100) + '%';
     $('rpm-o').textContent = w.rpm < .5 ? t.stop : t.rpm(Math.round(w.rpm));
     $('yaw-o').textContent = y ? y > 0 ? t.jointR(y) : t.jointL(-y) : t.jointC;
@@ -141,10 +147,10 @@ function show() {
     document.querySelectorAll('.marks button').forEach((b, i) => b.classList.toggle('on', i === side || i === 4 && !side));
     for (const id in SIDE) $(id).setAttribute('aria-pressed', !!w[id]);
   }
-  const p = seen();
-  if (p !== part) {
-    const first = !part; part = p; const box = $('part');
-    const put = () => { box.children[0].textContent = TEXT[lang].parts[part][0]; box.children[1].textContent = TEXT[lang].parts[part][1]; box.classList.remove('swap'); };
+  const p = seen(), id = p + (p === 'level' ? level : '');
+  if (id !== part) {
+    const first = !part; part = id; const box = $('part');
+    const put = () => { const [a, b] = part.startsWith('level') ? named() : TEXT[lang].parts[part]; box.children[0].textContent = a; box.children[1].textContent = b; box.classList.remove('swap'); };
     if (first || calm) put(); else { box.classList.add('swap'); clearTimeout(box.t); box.t = setTimeout(put, 180); }
   }
 }
@@ -185,8 +191,9 @@ async function boot() {
     const ext = probe.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext();
     const [glb, ...pics] = await Promise.all(FILES.map(([u]) => download(u, bytes)));
     const tex = await Promise.all(pics.map(async b => { const i = await image(new Blob([b], { type: 'image/webp' }), true), t = new T.Texture(i); t.flipY = !(self.ImageBitmap && i instanceof ImageBitmap); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; }));
+    data = await gamedata(G);
     model = await parse(FILES[0][0].endsWith('.json') ? unpack(glb) : glb, 8);
-    S = stage($('cv'), model, { wall: tex[0], near: tex[1], far: tex[2], wallFill: 1 }, calm);
+    S = stage($('cv'), model, { wall: tex[0], near: tex[1], far: tex[2], wallFill: 1 }, calm, data); if (G) S.LV.set(...G.WLK.lv()); else S.LV.set(level, level);
     self.MEDVE = S;                                   // a képkészítő és ellenőrző eszközöknek
     const inset = () => { S.insets.top = document.querySelector('header').offsetHeight * .8; S.insets.bottom = $('part').offsetHeight - 30; S.dirty = true; };
     new ResizeObserver(inset).observe($('part')); inset(); S.onFrame = show; words(); touch($('cv')); S.start();

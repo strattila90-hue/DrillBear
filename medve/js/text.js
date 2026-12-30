@@ -20,8 +20,9 @@ export const TEXT = {
       steer: ['Kormányhengerek', 'Négy hidraulikus henger hajlítja a gépet kanyarban.'],
       boiler: ['Kazán és kémény', 'Magától tüzel, és ha túl nagy a nyomás, magától enged a szelepen.'],
       gear: ['Emelhető futómű', 'A test 1,6 m-t emelkedik rajta, a föld alatt behúzódik.'],
-      arm: ['Páncélzat', 'A lapok a tető gerincén nyílnak fel. Koppints egy részre, és megtudod, mi az.'],
-      inner: ['Belső nézet', 'A fej kivájja a kőzetet, a daráló aprítja, a felvonó a raktárba hordja.'],
+      arm: ['Páncélzat', 'Fúrás előtt három hüvely csúszik a gépre. Az ablakain át látszik, mi van alatta.'],
+      gas: ['Gáztartály', 'A fúrásból felszabaduló gázt gyűjti. Ha tele van, le kell engedni.'],
+      inner: ['Belső nézet', 'A fej kivájja a kőzetet, a daráló aprítja, a felvonó a raktárba hordja. Koppints egy részre!'],
       hold: ['Raktár', 'Kivehető tartály: kb. 17 tonna laza kőzet fér bele. A Depóban egyben emelik ki.'],
       full: ['Tele a raktár', 'A fölösleget a két külső csiga hátraviszi, és a farokgaraton kihullik.'],
       home: ['Kirakodás és tankolás', 'A gép a bázison kiürül és megtankol, aztán indul a következő forduló.'],
@@ -51,8 +52,9 @@ export const TEXT = {
       steer: ['Steering cylinders', 'Four hydraulic cylinders bend the machine in turns.'],
       boiler: ['Boiler and chimney', 'It fires itself, and if the pressure gets too high, it vents through the valve on its own.'],
       gear: ['Lifting chassis', 'The hull rises 1.6 m on it; underground it retracts.'],
-      arm: ['Armor', 'The plates open along the roof ridge. Tap a part to find out what it is.'],
-      inner: ['Inside view', 'The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold.'],
+      arm: ['Armor', 'Before drilling, three sleeves slide over the machine. Its windows show what is underneath.'],
+      gas: ['Gas tank', 'It collects the gas released by drilling. When it is full, you vent it.'],
+      inner: ['Inside view', 'The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!'],
       hold: ['Hold', 'A removable container for about 17 tons of loose rock. The Depot lifts it out in one piece.'],
       full: ['The hold is full', 'The two outer screws carry the surplus back, and it falls out of the tail chute.'],
       home: ['Unloading and refueling', 'At the base the machine is emptied and refueled, then the next trip begins.'],
@@ -64,3 +66,6 @@ export const TEXT = {
     },
   },
 };
+
+/* csak az önálló oldalon: a játékban a saját gép szintje látszik, választó nincs */
+export const WEB = { hu: { level: 'Szint', nth: n => n + '. szint' }, en: { level: 'Level', nth: n => 'Level ' + n } };

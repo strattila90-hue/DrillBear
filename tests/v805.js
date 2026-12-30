@@ -8,7 +8,7 @@ const text=()=>{const c=vm.createContext({});vm.runInContext(rd('medve/js/text.j
 const used=()=>{const S=new Set(),add=(dir,u)=>{const p=path.posix.normalize(path.posix.join(dir,u));if(S.has(p)||!p.startsWith('medve/'))return;S.add(p);
   if(p.endsWith('.html')){const h=rd(p);for(const x of all(h,/(?:src|data-model)="([^"]+)"/g).concat(all(h,/<link[^>]+href="([^":]+)"/g)))add('medve',x)}
   else if(p.endsWith('.css'))for(const x of all(rd(p),/url\(([^)]+)\)/g))add('medve',x);
-  else if(p.startsWith('medve/js/')){const s=rd(p);for(const x of all(s,/(?:from|import\()\s*'([^']+)'/g))add('medve/js',x);for(const x of all(s,/'(img\/[^']+)'/g))add('medve',x)}};
+  else if(p.startsWith('medve/js/')){const s=rd(p);for(const x of all(s,/(?:from|import\()\s*'([^']+)'/g))add('medve/js',x);for(const x of all(s,/'(img\/[^']+)'/g))add('medve',x);if(s.includes('img/pancel${'))for(let i=1;i<=10;i++)add('medve','img/pancel'+i+'.webp')}};
  add('','medve/index.html');for(const x of all(rd('ui/screens/walk.css'),/url\(([^)]+)\)/g))add('ui/screens',x);return[...S].sort()};
 module.exports=({group,t,eq,ok,boot})=>{
 group('v8.05) Körbejárás 3D-ben a játékban');

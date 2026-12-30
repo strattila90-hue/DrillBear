@@ -13,6 +13,8 @@ const WLK={on:false,el:null,last:null,
   x.addEventListener('click',WLK.close);q('.wlkE button').addEventListener('click',WLK.load);f.addEventListener('load',WLK.check);
   q('.wlkF').addEventListener('focus',()=>x.focus());/* a Tab a keret végéről a bezárógombra ér vissza, nem a mögötte lévő lapra */
   WLK.el=el;WLK.on=true;WLK.load();document.body.appendChild(el);try{x.focus({preventScroll:true,focusVisible:false})}catch(e){}return true},
+ // a saját gép szintjei a 3D modellnek: páncél, fúrófej (0…9)
+ lv(){try{return[S.u.h|0,S.u.f|0]}catch(e){return[0,0]}},
  load(){if(!WLK.on)return;WLK.el.querySelector('.wlkE').hidden=true;WLK.el.querySelector('iframe').src=PAGE},
  // hálózati hibánál a keretben a böngésző hibalapja áll, amelybe a játék nem lát bele
  check(){if(!WLK.on)return;let ok=false;try{ok=!!WLK.el.querySelector('iframe').contentDocument.getElementById('stage')}catch(e){}WLK.el.querySelector('.wlkE').hidden=ok},

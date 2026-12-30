@@ -24,7 +24,7 @@ export function xray(model) {
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vScan; uniform float uScan;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vScan > uScan) discard;')
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1., .5, .16) * smoothstep(.30, 0., uScan - vScan) * 1.6;');
     };
-    c.customProgramCacheKey = () => 'sav' + (was === T.MeshStandardMaterial.prototype.onBeforeCompile ? '' : '-ajto'); return c;
+    c.customProgramCacheKey = () => 'sav' + mat.customProgramCacheKey(); return c;
   };
   const ghost = (mat, faint) => {
     const k = mat.name + faint; let g = ghosts.get(k); if (g) return g;
@@ -44,7 +44,7 @@ export function xray(model) {
     /* v: 0 = tömör gép … 1 = röntgenkép; igaz, ha az árnyékot is újra kell rajzolni */
     set(v) {
       scan.value = FROM + (TO - FROM) * v; const m = v <= 0 ? 0 : v >= 1 ? 2 : 1;
-      if (m === 1) for (const [a, c] of cuts) c.emissiveIntensity = a.emissiveIntensity;
+      if (m === 1) for (const [a, c] of cuts) { c.emissiveIntensity = a.emissiveIntensity; c.color.copy(a.color); }
       if (m === mode) return false; mode = m;
       for (const q of L) { q.o.material = m === 1 ? q.cut : q.base; q.o.visible = m !== 2; q.g.visible = m !== 0; q.o.castShadow = q.cast && m === 0; }
       return true;

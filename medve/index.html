@@ -56,8 +56,9 @@
     <div class="ctl"><label for="rpm">Fúrófej</label><output for="rpm" id="rpm-o"></output><input id="rpm" type="range" min="0" max="60" step="1" value="10"></div>
     <div class="ctl"><label for="yaw">Csukló</label><output for="yaw" id="yaw-o"></output><input id="yaw" type="range" min="-22" max="22" step="1" value="0"></div>
     <div class="ctl gear"><label for="s">Futómű</label><output for="s" id="s-o"></output><input id="s" type="range" min="0" max="100" step="1" value="0"></div>
+    <div class="ctl lv"><label for="lv">Szint</label><output for="lv" id="lv-o">1</output><input id="lv" type="range" min="1" max="10" step="1" value="1"></div>
     <div class="sw"><button id="arm" type="button" aria-pressed="false"><i></i><span>Páncélzat</span></button><button id="door" type="button" aria-pressed="false"><i></i><span>Ajtó</span></button><button id="xr" type="button" aria-pressed="false"><i></i><span>Belső nézet</span></button></div>
-    <button id="reset" type="button">Alaphelyzet</button>
+    <button id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg><span>Alaphelyzet</span></button>
   </form>
 </main>
 <script>
