@@ -36,10 +36,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.38 – more world, less dashboard
+## What's new in v8.39 – more world, less dashboard
 - **Tube gauges at the edges:** on phones, pressure and heat share one split brass tube on the left, cargo and drill-bit wear one on the right. Tap a tube for the large, live dial.
-- **A slim gas bottle** lies across the top; tap it to blow off the gas.
-- **Pressure relief button:** the foot of the left tube is a red button you can press any time. The blast is much louder, with two steam jets and a shock wave on the machine.
+- **Pressure relief button:** the foot of the left tube is a red button you can press any time; it fills up with the gas tank. The blast is much louder, with two steam jets and a shock wave on the machine.
 - **Pack button:** the foot of the right tube compresses the cargo, even while drilling: 35% less space for 12% less value.
 - **The controls stay put:** direction keys, switches and the brake lever are where they were, and the game view is much taller.
 

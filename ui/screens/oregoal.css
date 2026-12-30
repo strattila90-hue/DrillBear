@@ -7,9 +7,9 @@ html.uiz #oreG.sf{bottom:calc(var(--hb,0px)/var(--uiz,1) + 14px)}
 html.uiz #oreG.sf.up{bottom:calc(var(--hb,0px)/var(--uiz,1) + 86px)}
 /* alacsony kijelzőn az épület gombja fölött a gépre lógna: ott kimarad */
 @media (max-height:700px){#oreG.sf.up{display:none}}
-/* v8.38: telefonon a képszéli csövek közé, a gázpalack alá (ui/screens/tubes.css); szűk helyen érckép nélkül */
-html.tub #oreG:not(.sf){top:92px;left:66px;right:66px;width:auto;max-width:340px;margin-inline:auto}
-@media (max-height:720px){html.tub #oreG:not(.sf){top:54px}}
+/* v8.38: telefonon a képszéli csövek közé (ui/screens/tubes.css); szűk helyen érckép nélkül */
+html.tub #oreG:not(.sf){top:48px;left:66px;right:66px;width:auto;max-width:340px;margin-inline:auto}
+@media (max-height:720px){html.tub #oreG:not(.sf){top:8px}}
 @media (max-width:340px){html.tub #oreG:not(.sf) .ogI>:first-child:not(.ogT){display:none!important}html.tub #oreG:not(.sf) .ogG{padding:0 6px;font-size:13px}}
 #oreG[hidden]{display:none}
 .ogI{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--c-parchment-100);text-align:start;cursor:pointer;overflow:hidden}
