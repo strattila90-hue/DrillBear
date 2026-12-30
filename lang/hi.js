@@ -3155,14 +3155,12 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"कम पड़ रहा अयस्क, गुफ़ाएँ और तेल दिखाता है",
 "It is on the Science page of the dashboard":"यह डैशबोर्ड के विज्ञान पन्ने पर है",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} अपग्रेड का अयस्क मिल गया: {0}, {1}",
-"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} स्वचालित खुदाई: मशीन खुद शिरा तक जाती है। कोई भी दिशा बटन नियंत्रण आपको लौटा देता है।",
 "{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} चट्टान तनाव में है: मशीन उसके शांत होने तक रुकती है, फिर आगे बढ़ती है।",
 "{i:pick} The machine has reached the end of the vein.":"{i:pick} मशीन शिरा के अंत तक पहुँच गई।",
 "Repair the bit before auto drilling.":"स्वचालित खुदाई से पहले ड्रिल हेड की मरम्मत करें।",
 "The rock on the way needs a stronger bit.":"रास्ते की चट्टान के लिए ज़्यादा मज़बूत ड्रिल हेड चाहिए।",
 "The hold is full: unload first.":"माल कक्ष भरा है: पहले खाली करें।",
 "Not enough fuel for the trip: refuel first.":"इस रास्ते के लिए ईंधन कम है: पहले ईंधन भरें।",
-"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"यहाँ से स्वचालित खुदाई के लिए बहुत दूर है: शाफ़्ट या LIFT से पास जाएँ।",
 "There is a cave on the way; you have to drive this one yourself.":"रास्ते में गुफा है, यहाँ आपको खुद चलाना होगा।",
 "The LIFT takes it down, fare: ":"LIFT इसे नीचे ले जाएगी, किराया: ",
 "Drill there":"वहाँ तक खोदें",
@@ -3193,6 +3191,10 @@ W.I18N_PACK={
 "Repair the bit":"ड्रिल बिट सुधारें",
 "Better drill bit":"बेहतर ड्रिल बिट",
 "Better armor":"बेहतर कवच",
-"Take over":"नियंत्रण लें"
+"Take over":"नियंत्रण लें",
+"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} स्वचालित खुदाई: मशीन खुद अयस्क तक जाती है। कोई भी दिशा बटन नियंत्रण वापस देता है।",
+"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} आगे गुफ़ा है, मशीन रुक गई है। जगह हो तो \"जारी रखें\" उसके बगल से निकल जाएगा।",
+"About {0} trips; the shaft stays.":"लगभग {0} चक्कर, शाफ़्ट बना रहेगा।",
+"Resume":"जारी रखें"
 };
 })(typeof window!=='undefined'?window:globalThis);

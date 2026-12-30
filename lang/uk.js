@@ -3155,14 +3155,12 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"Показує потрібну руду, печери й нафту",
 "It is on the Science page of the dashboard":"Він на науковій сторінці пульта",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} Руда для поліпшення є: {0}, {1}",
-"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} Автобуріння: машина сама їде до жили. Будь-яка кнопка напрямку повертає тобі керування.",
 "{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} Порода напружена: машина чекає, доки вона заспокоїться, і їде далі.",
 "{i:pick} The machine has reached the end of the vein.":"{i:pick} Машина дійшла до кінця жили.",
 "Repair the bit before auto drilling.":"Перед автобурінням відремонтуй бурову головку.",
 "The rock on the way needs a stronger bit.":"Порода на шляху потребує міцнішої бурової головки.",
 "The hold is full: unload first.":"Трюм повний: спершу розвантаж.",
 "Not enough fuel for the trip: refuel first.":"На дорогу замало пального: спершу заправся.",
-"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"Звідси задалеко для автобуріння: під'їдь ближче шахтою або ЛІФТОМ.",
 "There is a cave on the way; you have to drive this one yourself.":"На шляху печера, тут треба керувати самому.",
 "The LIFT takes it down, fare: ":"Униз її везе ЛІФТ, плата: ",
 "Drill there":"Бурити туди",
@@ -3193,6 +3191,10 @@ W.I18N_PACK={
 "Repair the bit":"Полагодити головку",
 "Better drill bit":"Краща головка",
 "Better armor":"Краща броня",
-"Take over":"Перейняти керування"
+"Take over":"Перейняти керування",
+"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Автобуріння: машина сама їде по руду. Будь-яка кнопка напрямку поверне тобі керування.",
+"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Попереду печера, машина зупинилася. «Продовжити» обійде її, якщо є місце.",
+"About {0} trips; the shaft stays.":"Приблизно {0} рейсів, шахта залишиться.",
+"Resume":"Продовжити"
 };
 })(typeof window!=='undefined'?window:globalThis);

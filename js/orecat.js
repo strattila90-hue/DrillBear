@@ -5,6 +5,8 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('orecat');
 const C=W.ORCC;let B=null,CO=null;
+// a raktárba kerülő anyag méterenként (kg/m), mint az index.html step()-jében; felfelé úton semmi
+const PER=l=>{if(W.FAR&&FAR.asc())return 0;let s=0;for(const x of l[5])s+=x[1]*(x[2]<100?.05:1);return s};
 const need=(k,l)=>OREF.need(k,l),bad=(k,l)=>need(k,l)>1e-6?need(k,l):0;
 const OREC={
  // a kiválasztott cél, vagy null; ami közben megépült, már nem cél
@@ -17,7 +19,7 @@ const OREC={
  first(){return C.pick(S.u,bad)||C.ORES.find(o=>OREC.state(o)==='have')||C.ORES.find(o=>OREC.state(o)==='later')||''},
  // tempó, kopás, fogyasztás a d mélységben, w kopott fejjel (a trip számára); a játék saját képletei, az állapot visszaáll
  at(d,w,o){const d0=S.depth,h0=S.hw,f0=S.fuel;CO=CO||mkCalc();try{S.depth=d;S.hw=w;S.fuel=Math.max(f0,1);const c=calc(CO),i=LY.indexOf(c.L),r=Math.min(1.2,PHX.div(HR[i],HD[S.u.f][1])),m=FRNG.m();
-   o.h=HR[i];o.v=PACE.here(c);o.q=PHX.div(S.fuel,m);o.w=100/BIT.life(S.u.f)*(.12+1.6*r*r)/.264/PACEP.deep(d)*(W.BCH?BCH.k('w'):1)*GM.wearMul()}finally{S.depth=d0;S.hw=h0;S.fuel=f0}},
+   o.h=HR[i];o.v=PACE.here(c);o.q=PHX.div(S.fuel,m);o.c=PER(c.L);o.w=100/BIT.life(S.u.f)*(.12+1.6*r*r)/.264/PACEP.deep(d)*(W.BCH?BCH.k('w'):1)*GM.wearMul()}finally{S.depth=d0;S.hw=h0;S.fuel=f0}},
  // a terv friss szakaszai a trip-nek: [d kezdet, d vég, hossz, …]; a már kifúrt eleje és a visszaút kimarad
  segs(p){const A=[];let d=p.d,back=0,L=0;const M=p.M;for(let i=0;i<M.length;i++){const s=ORRC.len([M[i]]);if(M[i].bk)back+=s;L+=s}let skip=Math.max(0,L-back-p.fr);
   for(const m of M){const s=ORRC.len([m]),a=d;d=m.d;if(m.bk||!(s>0))continue;const u=Math.min(skip,s);skip-=u;if(s-u>1e-6)A.push(a+(m.d-a)*u/s,m.d,s-u)}return A},
@@ -25,10 +27,9 @@ const OREC={
  // keresés a célhoz; később kellő ércnél csak a réteg, telér nem készül
  look(){const g=OREC.goal();if(W.OREG&&!OREG.act)OREG.see=null;if(!g){OREF.res=null;return null}
   if(g.l>(S.u[g.k]|0)+1){const q=UMTC.lay(LY,g.o);OREF.res={r:'later',o:g.o,k:g.k,l:g.l,m:0,n:q?q[0]:'',d0:q?q[1]:0,d1:q?q[2]:0,t:0};return OREF.res}
-  const R=OREF.find(g.k,g.l);if(R.r==='dep'&&!OREG.act)OREG.look();return R},
+  const R=OREF.find(g.k,g.l);if((R.r==='dep'||R.r==='lay')&&!OREG.act)OREG.look();return R},
  // miért nem indul: az ORCC.next akadály-kulcsa; a kopás miatt gyenge fejnek javítás kell, nem fejlesztés
- stop(){const R=OREF.res;if(!R)return'none';if(R.r==='hard'){const i=LY.findIndex(l=>l[0]===R.n);return HR[i]<=HD[S.u.f][1]?'bit':'hard'}if(R.r==='heat')return'heat';if(R.r!=='dep')return R.r;const s=OREG.see;if(!s)return'none';
-  return s.r==='fuel'&&base()&&S.fuel>=tank()*.995?'far':s.r},
+ stop(){const R=OREF.res;if(!R)return'none';if(R.r==='hard'){const i=LY.findIndex(l=>l[0]===R.n);return HR[i]<=HD[S.u.f][1]?'bit':'hard'}if(R.r==='heat')return'heat';if(R.r!=='dep'&&R.r!=='lay')return R.r;const s=OREG.see;return s?s.r:'none'},
  // az üzemanyag, amit a gomb tölt (kg): előbb az üzemi töltet, ha az sem elég, a teli tank
  fuelAdd(){const m=FRNG.full()-S.fuel;return Math.max(0,m>tank()*.005&&!S.set.auto?m:tank()-S.fuel)},
  fuelCost(){return Math.round(OREC.fuelAdd()*calc().f.p*(W.SRF?SRF.disc('fu'):1))},

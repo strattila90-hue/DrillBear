@@ -21,6 +21,12 @@ const C={VX,VY,
    if(a<2*R){x+=g*DV.sLen(a,R);d=q.d;add({t:'L',h:e,to:v,R,p:a});h=e;continue}
    x+=VX[h]*R;d+=VY[v]*R;add({t:'A',h,to:v,R});h=v}
   return null},
+ /* réteghez, lefelé: az (x, d) helyről, h irányból a b mélységig (m) */
+ fall(x,d,h,b,R){if(!num(x)||!num(d)||!num(b)||!(h in VX)||!(R>0))return null;const M=[];if(VX[h]){x+=VX[h]*R;d+=R;M.push({t:'A',h,to:'D',R,x,d})}const s=b-d;if(s>D.EPS)M.push({t:'S',h:'D',s,x,d:b,fin:1});return M.length?M:null},
+ /* egy üreg kikerülése: ív oldalra (g), vízszintesen az xt oszlopig, ív vissza lefelé; v: a kerülő szakasza. Lefelé álló gépből, legalább 2R oldalútra */
+ detour(x,d,g,xt,R){const s=(xt-x)*g-2*R;if(!(s>=-1e-6)||!num(d)||!(R>0))return null;const e=g>0?'R':'L',M=[{t:'A',h:'D',to:e,R,x:x+g*R,d:d+R,v:1}];if(s>D.EPS)M.push({t:'S',h:e,s,x:xt-g*R,d:d+R,v:1});M.push({t:'A',h:e,to:'D',R,x:xt,d:d+2*R,v:1});return M},
+ // az (x0,d0)–(x1,d1) szakaszon hány méter után ér a c üreghez (pad ráhagyással); Infinity, ha nem éri el
+ near(c,x0,d0,x1,d1,pad){if(!C.hits(c,x0,d0,x1,d1,pad))return Infinity;const a=c.rx+pad,b=c.ry+pad,ux=(x0-c.x)/a,uy=(d0-c.d)/b,vx=(x1-x0)/a,vy=(d1-d0)/b,q=vx*vx+vy*vy,k=ux*vx+uy*vy,e=ux*ux+uy*uy-1;if(e<=0||!(q>0))return 0;return Math.max(0,(-k-Math.sqrt(Math.max(0,k*k-q*e)))/q)*Math.hypot(x1-x0,d1-d0)},
  // a terv hossza (m)
  len(M){let s=0;for(const m of M)s+=m.t==='A'?m.R*Math.PI/2:m.t==='L'?2*m.R*DV.sTh(m.p,m.R):m.s;return s},
  // a terv pontjai a térképhez: [x, d, x, d …]

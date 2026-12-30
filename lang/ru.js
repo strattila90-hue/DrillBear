@@ -3170,14 +3170,12 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"Показывает недостающую руду, пещеры и нефть",
 "It is on the Science page of the dashboard":"Он на научной странице пульта",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} Руда для улучшения собрана: {0}, {1}",
-"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} Автобурение: машина сама идёт к жиле. Любая кнопка направления вернёт тебе управление.",
 "{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} Порода напряжена: машина ждёт, пока она успокоится, и едет дальше.",
 "{i:pick} The machine has reached the end of the vein.":"{i:pick} Машина дошла до конца жилы.",
 "Repair the bit before auto drilling.":"Перед автобурением почини буровую головку.",
 "The rock on the way needs a stronger bit.":"Порода на пути требует более прочной буровой головки.",
 "The hold is full: unload first.":"Трюм полон: сначала разгрузись.",
 "Not enough fuel for the trip: refuel first.":"На дорогу мало топлива: сначала заправься.",
-"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"Отсюда слишком далеко для автобурения: подберись ближе по шахте или на ЛИФТЕ.",
 "There is a cave on the way; you have to drive this one yourself.":"На пути пещера, здесь нужно вести самому.",
 "The LIFT takes it down, fare: ":"Вниз её везёт ЛИФТ, плата: ",
 "Drill there":"Бурить туда",
@@ -3208,6 +3206,10 @@ W.I18N_PACK={
 "Repair the bit":"Починить головку",
 "Better drill bit":"Головка получше",
 "Better armor":"Броня получше",
-"Take over":"Взять управление"
+"Take over":"Взять управление",
+"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Автобурение: машина сама едет за рудой. Любая кнопка направления вернёт тебе управление.",
+"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Впереди пещера, машина остановилась. «Продолжить» обойдёт её, если есть место.",
+"About {0} trips; the shaft stays.":"Около {0} рейсов, шахта останется.",
+"Resume":"Продолжить"
 };
 })(typeof window!=='undefined'?window:globalThis);

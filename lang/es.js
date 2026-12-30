@@ -3170,14 +3170,12 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"Muestra el mineral que falta, cuevas y petróleo",
 "It is on the Science page of the dashboard":"Está en la página Ciencia del panel",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} Ya tienes el mineral para la mejora: {0}, {1}",
-"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} Perforación automática: la máquina va sola hasta la veta. Cualquier botón de dirección te devuelve el control.",
 "{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} La roca está en tensión: la máquina espera a que se calme y luego sigue.",
 "{i:pick} The machine has reached the end of the vein.":"{i:pick} La máquina ha llegado al final de la veta.",
 "Repair the bit before auto drilling.":"Repara la broca antes de la perforación automática.",
 "The rock on the way needs a stronger bit.":"La roca del camino necesita una broca más fuerte.",
 "The hold is full: unload first.":"La bodega está llena: descarga primero.",
 "Not enough fuel for the trip: refuel first.":"No hay combustible suficiente para el trayecto: reposta primero.",
-"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"Está demasiado lejos para la perforación automática: acércate por un pozo o en el LIFT.",
 "There is a cave on the way; you have to drive this one yourself.":"Hay una cueva en el camino; aquí tienes que conducir tú.",
 "The LIFT takes it down, fare: ":"La baja el LIFT, tarifa: ",
 "Drill there":"Perforar hasta allí",
@@ -3208,6 +3206,10 @@ W.I18N_PACK={
 "Repair the bit":"Reparar la broca",
 "Better drill bit":"Mejor broca",
 "Better armor":"Mejor blindaje",
-"Take over":"Tomar el control"
+"Take over":"Tomar el control",
+"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} Perforación automática: la máquina va sola hasta el mineral. Cualquier botón de dirección te devuelve el control.",
+"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} Hay una cueva delante y la máquina se ha parado. Continuar la rodea si hay sitio.",
+"About {0} trips; the shaft stays.":"Unos {0} viajes; el pozo se queda.",
+"Resume":"Continuar"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -3155,14 +3155,12 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"显示缺少的矿石、洞穴和石油",
 "It is on the Science page of the dashboard":"在仪表板的科学页上",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} 升级所需的矿石已备齐：{0}，{1}",
-"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} 自动钻进：钻机会自己开到矿脉。按任意方向键即可收回控制。",
 "{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} 岩石应力过大：钻机先停下，等它稳定后再继续。",
 "{i:pick} The machine has reached the end of the vein.":"{i:pick} 钻机已到达矿脉尽头。",
 "Repair the bit before auto drilling.":"自动钻进前请先修理钻头。",
 "The rock on the way needs a stronger bit.":"途中的岩石需要更强的钻头。",
 "The hold is full: unload first.":"货舱已满：请先卸货。",
 "Not enough fuel for the trip: refuel first.":"燃料不够走完这段路：请先加油。",
-"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"从这里自动钻进太远：请通过竖井或 LIFT 靠近一些。",
 "There is a cave on the way; you have to drive this one yourself.":"途中有洞穴，这段路需要你亲自驾驶。",
 "The LIFT takes it down, fare: ":"由 LIFT 送下去，费用：",
 "Drill there":"钻过去",
@@ -3193,6 +3191,10 @@ W.I18N_PACK={
 "Repair the bit":"修理钻头",
 "Better drill bit":"更好的钻头",
 "Better armor":"更好的装甲",
-"Take over":"接管"
+"Take over":"接管",
+"{i:pick} Auto drilling: the machine drives itself to the ore. Any direction button gives you back control.":"{i:pick} 自动钻探：机器自行前往矿石处。按任意方向键即可收回操控。",
+"{i:warn} There is a cave ahead, the machine has stopped. Resume goes around it if there is room.":"{i:warn} 前方有洞穴，机器已停下。如有空间，按“继续”可绕行。",
+"About {0} trips; the shaft stays.":"约需往返 {0} 次，竖井会保留。",
+"Resume":"继续"
 };
 })(typeof window!=='undefined'?window:globalThis);
