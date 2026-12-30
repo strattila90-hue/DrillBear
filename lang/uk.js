@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"Уся руда для наступних поліпшень уже є.",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}: {1}. Саме стільки бракує для: {2}, рівень {3}.",
 "{0}: {1}. This rock needs a stronger bit.":"{0}: {1}. Для цієї породи потрібна міцніша бурова головка.",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}: {1}. Так глибоко твоя броня ще не дістає.",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}: {1}. Так глибоко твоя броня ще не дістає.",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}: {1}. Під час буріння тут вона швидко назбирається, окрема жила не потрібна.",
 "Scanner installed: it shows the ore you are missing.":"Сканер встановлено: він показує руду, якої бракує.",
 "Shows the ore you are missing, caves and oil":"Показує потрібну руду, печери й нафту",

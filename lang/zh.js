@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"下一批升级所需的矿石已齐全。",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}：{1}。正好是这项升级还缺的量：{2}，{3}级。",
 "{0}: {1}. This rock needs a stronger bit.":"{0}：{1}。这种岩石需要更强的钻头。",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}：{1}。你的装甲还到不了那么深。",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}：{1}。你的装甲还到不了那么深。",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}：{1}。在这里钻进很快就能凑齐，不需要单独的矿脉。",
 "Scanner installed: it shows the ore you are missing.":"扫描仪已安装：它会显示缺少的矿石。",
 "Shows the ore you are missing, caves and oil":"显示缺少的矿石、洞穴和石油",

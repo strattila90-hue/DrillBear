@@ -2417,7 +2417,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Minden érc megvan a következő fejlesztésekhez.": "You have all the ore for the next upgrades.",
 "{0}: {1}. Pont ennyi hiányzik ehhez: {2}, {3}. szint.": "{0}: {1}. Exactly what you need for: {2}, level {3}.",
 "{0}: {1}. Ehhez a kőzethez erősebb fúrófej kell.": "{0}: {1}. This rock needs a stronger bit.",
-"{0}: {1}. Oda a mostani páncél nem ér le.": "{0}: {1}. Your armour cannot go that deep yet.",
+"{0}: {1}. Oda a mostani páncél nem ér le.": "{0}: {1}. Your armor cannot go that deep yet.",
 "{0}: {1}. Itt fúrva gyorsan összejön, külön telér nem kell.": "{0}: {1}. Drilling here collects it quickly; no separate vein needed.",
 "Szkenner beszerelve: megmutatja a hiányzó ércet.": "Scanner installed: it shows the ore you are missing.",
 "Megmutatja a hiányzó ércet, a barlangokat és az olajat": "Shows the ore you are missing, caves and oil",

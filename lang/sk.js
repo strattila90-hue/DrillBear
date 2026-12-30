@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"Máš všetku rudu na ďalšie vylepšenia.",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}: {1}. Presne toľko chýba na: {2}, úroveň {3}.",
 "{0}: {1}. This rock needs a stronger bit.":"{0}: {1}. Táto hornina chce silnejšiu vŕtaciu hlavu.",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}: {1}. Tak hlboko tvoj pancier ešte nesiaha.",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}: {1}. Tak hlboko tvoj pancier ešte nesiaha.",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}: {1}. Vŕtaním sa tu rýchlo nazbiera, zvláštna žila netreba.",
 "Scanner installed: it shows the ore you are missing.":"Skener nainštalovaný: ukazuje chýbajúcu rudu.",
 "Shows the ore you are missing, caves and oil":"Ukáže chýbajúcu rudu, jaskyne a ropu",

@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"لديك كل الخام اللازم للترقيات التالية.",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}: {1}. هذا بالضبط ما ينقص من أجل: {2}، المستوى {3}.",
 "{0}: {1}. This rock needs a stronger bit.":"{0}: {1}. هذا الصخر يحتاج إلى رأس حفر أقوى.",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}: {1}. درعك لا يصل إلى هذا العمق بعد.",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}: {1}. درعك لا يصل إلى هذا العمق بعد.",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}: {1}. الحفر هنا يجمعه بسرعة، ولا حاجة إلى عرق منفصل.",
 "Scanner installed: it shows the ore you are missing.":"تم تركيب الماسح: يبيّن الخام الناقص.",
 "Shows the ore you are missing, caves and oil":"يبيّن الخام الناقص والكهوف والنفط",

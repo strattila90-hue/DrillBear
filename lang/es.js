@@ -3168,7 +3168,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"Tienes todo el mineral para las próximas mejoras.",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}: {1}. Justo lo que falta para: {2}, nivel {3}.",
 "{0}: {1}. This rock needs a stronger bit.":"{0}: {1}. Esta roca necesita un cabezal más fuerte.",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}: {1}. Tu blindaje aún no llega tan hondo.",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}: {1}. Tu blindaje aún no llega tan hondo.",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}: {1}. Perforando aquí se junta rápido; no hace falta una veta aparte.",
 "Scanner installed: it shows the ore you are missing.":"Escáner instalado: muestra el mineral que falta.",
 "Shows the ore you are missing, caves and oil":"Muestra el mineral que falta, cuevas y petróleo",

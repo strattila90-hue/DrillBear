@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"अगले अपग्रेड के लिए सारा अयस्क मौजूद है।",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}: {1}. इसके लिए ठीक इतना ही चाहिए: {2}, स्तर {3}.",
 "{0}: {1}. This rock needs a stronger bit.":"{0}: {1}. इस चट्टान के लिए ज़्यादा मज़बूत ड्रिल हेड चाहिए।",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}: {1}. तुम्हारा कवच अभी इतनी गहराई तक नहीं जा सकता।",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}: {1}. तुम्हारा कवच अभी इतनी गहराई तक नहीं जा सकता।",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}: {1}. यहाँ खोदने से यह जल्दी जमा हो जाता है, अलग शिरा की ज़रूरत नहीं।",
 "Scanner installed: it shows the ore you are missing.":"स्कैनर लग गया: यह कम पड़ रहा अयस्क दिखाता है।",
 "Shows the ore you are missing, caves and oil":"कम पड़ रहा अयस्क, गुफ़ाएँ और तेल दिखाता है",

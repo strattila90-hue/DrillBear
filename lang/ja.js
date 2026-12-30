@@ -3153,7 +3153,7 @@ W.I18N_PACK={
 "You have all the ore for the next upgrades.":"次の強化に必要な鉱石はすべてそろっています。",
 "{0}: {1}. Exactly what you need for: {2}, level {3}.":"{0}：{1}。次の強化にちょうど足りる量です：{2}、レベル{3}。",
 "{0}: {1}. This rock needs a stronger bit.":"{0}：{1}。この岩にはもっと強いドリルヘッドが必要です。",
-"{0}: {1}. Your armour cannot go that deep yet.":"{0}：{1}。今の装甲ではそこまで潜れません。",
+"{0}: {1}. Your armor cannot go that deep yet.":"{0}：{1}。今の装甲ではそこまで潜れません。",
 "{0}: {1}. Drilling here collects it quickly; no separate vein needed.":"{0}：{1}。ここを掘ればすぐに集まるので、専用の鉱脈は不要です。",
 "Scanner installed: it shows the ore you are missing.":"スキャナーを設置：足りない鉱石を示します。",
 "Shows the ore you are missing, caves and oil":"足りない鉱石、洞窟、石油を示します",

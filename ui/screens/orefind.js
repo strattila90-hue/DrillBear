@@ -22,7 +22,7 @@ const OREFU={
  say(){const R=OREF.res;if(!R||R.r==='ok')return OREF.off()||OREF.wants(k0).length?'':L('Minden érc megvan a következő fejlesztésekhez.','You have all the ore for the next upgrades.');const f=(s,...a)=>TR(s).replace(/\{(\d)\}/g,(m,i)=>a[i]),o=TR(R.o),n=TR(R.n.replace(/ \([^)]*\)$/,'')),at=n+', '+nf(R.d0/1e3,1)+'–'+nf(R.d1/1e3,1)+'\u00a0km';
   if(R.r==='dep'){const q=OREF.mark();if(!q)return'';const dx=OREFC.cx(q)-S.x,dd=q.d-S.depth;return f(L('{0}: {1}. Pont ennyi hiányzik ehhez: {2}, {3}. szint.','{0}: {1}. Exactly what you need for: {2}, level {3}.'),o,fk(OREFC.left(q)),TR(PART[q.k]),q.l+1)+(SMAP.way(dx,dd)?' '+SMAP.way(dx,dd)+'.':'')}
   if(R.r==='hard')return f(L('{0}: {1}. Ehhez a kőzethez erősebb fúrófej kell.','{0}: {1}. This rock needs a stronger bit.'),o,at);
-  if(R.r==='heat')return f(L('{0}: {1}. Oda a mostani páncél nem ér le.','{0}: {1}. Your armour cannot go that deep yet.'),o,at);
+  if(R.r==='heat')return f(L('{0}: {1}. Oda a mostani páncél nem ér le.','{0}: {1}. Your armor cannot go that deep yet.'),o,at);
   return f(L('{0}: {1}. Itt fúrva gyorsan összejön, külön telér nem kell.','{0}: {1}. Drilling here collects it quickly; no separate vein needed.'),o,at)},
  // a hiányzó ércek gombjai a nagy térképen
  chips(){const e=$i('smO');if(!e)return;const R=OREF.res,A=OREF.wants(k0);e.innerHTML=A.map(q=>`<button type="button" class="du-ctl orC${R&&R.o===q.o?' on':''}" data-a="ore" data-k="${q.k}" data-l="${q.l}" aria-pressed="${!!(R&&R.o===q.o)}">${W.ORB?ORB.icon(q.o,34):''}<span>${TR(q.o)}<b>${fk(q.m)}</b></span></button>`).join('');e.hidden=!A.length},
