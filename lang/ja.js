@@ -3159,5 +3159,17 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"足りない鉱石、洞窟、石油を示します",
 "It is on the Science page of the dashboard":"操作盤の科学ページにあります",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} 強化用の鉱石がそろいました：{0}、{1}",
+"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} 自動掘進：マシンが自分で鉱脈へ向かいます。方向ボタンを押すと操縦が戻ります。",
+"{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} 岩に力がたまっています。落ち着くまで止まり、その後再開します。",
+"{i:pick} The machine has reached the end of the vein.":"{i:pick} マシンが鉱脈の端に着きました。",
+"Repair the bit before auto drilling.":"自動掘進の前にドリルヘッドを修理してください。",
+"The rock on the way needs a stronger bit.":"途中の岩にはもっと強いドリルヘッドが必要です。",
+"The hold is full: unload first.":"貨物室がいっぱいです。先に荷下ろししてください。",
+"Not enough fuel for the trip: refuel first.":"この道のりには燃料が足りません。先に給油してください。",
+"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"ここからは自動掘進には遠すぎます。立坑か LIFT で近づいてください。",
+"There is a cave on the way; you have to drive this one yourself.":"途中に洞窟があります。ここは自分で操縦してください。",
+"The LIFT takes it down, fare: ":"LIFT で下ろします。運賃：",
+"Drill there":"そこまで掘る",
+"Auto drilling: ":"自動掘進："
 };
 })(typeof window!=='undefined'?window:globalThis);

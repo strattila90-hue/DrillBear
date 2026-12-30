@@ -57,7 +57,7 @@ def widman(h,w,seed):
         br=r.uniform(.55,1,n)[z];new=on&(B==0);B=np.where(new,br,B);E=np.maximum(E,np.where(new&((f<1.6)|(f>wd-1.6)),1.,0))
     return B,E
 def tone(k,lv,o,al):
-    """v8.29 (tulajdonosi kérés): a játékbeli gép színe (tools/machskin.py matt + dusk); a gyári lánctalp kékes acél, mint a data/lvcol.js TRK[0]"""
+    """v8.30 (tulajdonosi kérés): a játékbeli gép színe (tools/machskin.py matt + dusk); a gyári lánctalp kékes acél, mint a data/lvcol.js TRK[0]"""
     import machskin as M
     if k=='l':
         if lv:return o

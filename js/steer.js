@@ -10,7 +10,7 @@ const D=W.DRIVEDATA,C=W.DRVC,L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:
 const DASH=[7,6],NOD=[],TOP=4.5;
 const STEER={mode:0,el:null,
  // elérhető-e most a sávváltás
- can(){try{return !!(W.GRN&&W.ARC&&W.GRID)&&GRN.on()&&S.depth>TOP&&!GRN.act&&(!ARC.pl||STEER.mode>0)&&S.st!=='H'&&!!GRN.cur()&&!(W.NET&&NET.falling)&&!(W.WIN&&WIN.on())&&!(W.SFP&&SFP.on())&&!(W.CIN&&CIN.on)&&!(W.CH&&CH.at(S.x,S.depth))}catch(e){return false}},
+ can(){try{return !!(W.GRN&&W.ARC&&W.GRID)&&GRN.on()&&S.depth>TOP&&!GRN.act&&!(W.OREG&&OREG.act)&&(!ARC.pl||STEER.mode>0)&&S.st!=='H'&&!!GRN.cur()&&!(W.NET&&NET.falling)&&!(W.WIN&&WIN.on())&&!(W.SFP&&SFP.on())&&!(W.CIN&&CIN.on)&&!(W.CH&&CH.at(S.x,S.depth))}catch(e){return false}},
  set(m){STEER.mode=m?1:0;if(m)try{toast(L('{i:target} Koppints egy sávra a gép előtt: eddig a pontig áll át, és megy tovább.','{i:target} Tap a lane ahead of the machine: it changes over by that point and keeps going.'))}catch(e){}STEER.ui()},
  /* a terv a koppintott pontból (világ-m). Visszaad: 0 elindult, 1 most nem lehet, 2 nem sávra koppintott, 3 nem fér el */
  pick(mx,md){if(!STEER.can()||ARC.pl||!Number.isFinite(mx+md))return 1;const cur=GRN.cur(),hz=GRID.VX[cur]!==0,sg=GRID.VX[cur]||GRID.VY[cur],u=hz?S.x:S.depth,own=hz?S.depth:S.x,k=C.laneOf((hz?md:mx)-own),a=((hz?mx:md)-u)*sg;if(!k||!(a>0))return 2;

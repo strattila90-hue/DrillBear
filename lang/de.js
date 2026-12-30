@@ -3159,5 +3159,17 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"Zeigt fehlendes Erz, Höhlen und Öl",
 "It is on the Science page of the dashboard":"Er ist auf der Forschungsseite des Pults",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} Das Erz für den Ausbau ist da: {0}, {1}",
+"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} Selbstfahrt: Die Maschine fährt allein zur Ader. Jede Richtungstaste gibt dir die Steuerung zurück.",
+"{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} Das Gestein steht unter Spannung: Die Maschine wartet, bis es sich beruhigt, und fährt dann weiter.",
+"{i:pick} The machine has reached the end of the vein.":"{i:pick} Die Maschine hat das Ende der Ader erreicht.",
+"Repair the bit before auto drilling.":"Repariere vor der Selbstfahrt den Bohrkopf.",
+"The rock on the way needs a stronger bit.":"Das Gestein auf dem Weg braucht einen stärkeren Bohrkopf.",
+"The hold is full: unload first.":"Der Laderaum ist voll: Entlade zuerst.",
+"Not enough fuel for the trip: refuel first.":"Zu wenig Treibstoff für den Weg: Tanke zuerst.",
+"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"Von hier zu weit für die Selbstfahrt: Komm durch einen Schacht oder mit dem LIFT näher heran.",
+"There is a cave on the way; you have to drive this one yourself.":"Auf dem Weg liegt eine Höhle; hier musst du selbst fahren.",
+"The LIFT takes it down, fare: ":"Der LIFT bringt sie hinunter, Fahrpreis: ",
+"Drill there":"Hinbohren",
+"Auto drilling: ":"Selbstfahrt: "
 };
 })(typeof window!=='undefined'?window:globalThis);

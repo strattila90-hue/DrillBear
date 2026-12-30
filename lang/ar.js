@@ -3159,5 +3159,17 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"يبيّن الخام الناقص والكهوف والنفط",
 "It is on the Science page of the dashboard":"تجده في صفحة العلوم على لوحة القيادة",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} خام الترقية جاهز: {0}، {1}",
+"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} الحفر التلقائي: تتوجه الآلة وحدها إلى العرق. أي زر اتجاه يعيد إليك التحكم.",
+"{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} الصخر مشدود: تنتظر الآلة حتى يهدأ ثم تتابع.",
+"{i:pick} The machine has reached the end of the vein.":"{i:pick} وصلت الآلة إلى نهاية العرق.",
+"Repair the bit before auto drilling.":"أصلح رأس الحفر قبل الحفر التلقائي.",
+"The rock on the way needs a stronger bit.":"الصخر في الطريق يحتاج إلى رأس حفر أقوى.",
+"The hold is full: unload first.":"المخزن ممتلئ: أفرغه أولًا.",
+"Not enough fuel for the trip: refuel first.":"الوقود لا يكفي للطريق: تزوّد أولًا.",
+"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"المكان بعيد جدًا للحفر التلقائي من هنا: اقترب عبر بئر أو بالمصعد LIFT.",
+"There is a cave on the way; you have to drive this one yourself.":"يوجد كهف في الطريق، عليك القيادة بنفسك هنا.",
+"The LIFT takes it down, fare: ":"ينزلها المصعد LIFT، الأجرة: ",
+"Drill there":"احفر إلى هناك",
+"Auto drilling: ":"الحفر التلقائي: "
 };
 })(typeof window!=='undefined'?window:globalThis);
