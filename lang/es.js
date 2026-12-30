@@ -3225,6 +3225,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Bodega compactada – espacio libre: {0} (el material compactado vale un {1}% menos).",
 "PACK":"PRENSAR",
 "VENT":"SOLTAR",
-"Pressure relief":"Aliviar la presión"
+"Pressure relief":"Aliviar la presión",
+"Got it, head home":"Ya lo tenemos, a casa",
+"Drilling the ore":"Perforando el mineral",
+"On my way · {0} to go":"En camino · faltan {0}",
+"Follow the line · {0} to go":"Sigue la línea · faltan {0}",
+"Drop this goal":"Descartar este objetivo",
+"Which ore shall we look for?":"¿Qué mineral buscamos?"
 };
 })(typeof window!=='undefined'?window:globalThis);

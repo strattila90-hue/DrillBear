@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Laderaum verdichtet – freier Platz: {0} (verdichtetes Material bringt {1}% weniger).",
 "PACK":"PRESSEN",
 "VENT":"ABLASS",
-"Pressure relief":"Druck ablassen"
+"Pressure relief":"Druck ablassen",
+"Got it, head home":"Geschafft, ab nach Hause",
+"Drilling the ore":"Ich bohre das Erz ab",
+"On my way · {0} to go":"Unterwegs · noch {0}",
+"Follow the line · {0} to go":"Folge der Linie · noch {0}",
+"Drop this goal":"Dieses Ziel verwerfen",
+"Which ore shall we look for?":"Welches Erz suchen wir?"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2474,5 +2474,11 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "{i:press} Raktár tömörítve – szabad hely: {0} (a tömörített anyag ára −{1}%).":"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).",
 "LEENGED":"VENT",
 "TÖMÖRÍT":"PACK",
-"Nyomáscsökkentés":"Pressure relief"
+"Nyomáscsökkentés":"Pressure relief",
+"Megvan, irány haza":"Got it, head home",
+"Fúrom az ércet":"Drilling the ore",
+"Odamegyek · még {0}":"On my way · {0} to go",
+"Kövesd a vonalat · még {0}":"Follow the line · {0} to go",
+"Cél elvetése":"Drop this goal",
+"Melyik ércet keressük?":"Which ore shall we look for?"
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

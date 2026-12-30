@@ -898,7 +898,7 @@ require('./v823')({group,t,eq,near,ok,boot});
 require('./v824')({group,t,eq,near,ok,boot});
 require('./muhely3')({group,t,eq,near,ok,boot});
 require('./orefind')({group,t,eq,near,ok,boot});
-require('./oredrive')({group,t,eq,near,ok,boot});require('./orecat')({group,t,eq,near,ok,boot});
+require('./oredrive')({group,t,eq,near,ok,boot});require('./orecat')({group,t,eq,near,ok,boot});require('./oreline')({group,t,eq,near,ok,boot});
 require('./v825')({group,t,eq,near,ok,boot});
 require('./site825')({group,t,eq,near,ok,boot});
 require('./front826')({group,t,eq,near,ok,boot});

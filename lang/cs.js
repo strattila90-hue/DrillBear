@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Náklad stlačen – volné místo: {0} (stlačený materiál má o {1}% nižší cenu).",
 "PACK":"STLAČIT",
 "VENT":"UPUSTIT",
-"Pressure relief":"Snížení tlaku"
+"Pressure relief":"Snížení tlaku",
+"Got it, head home":"Máme to, jedeme domů",
+"Drilling the ore":"Vrtám rudu",
+"On my way · {0} to go":"Jedu tam · ještě {0}",
+"Follow the line · {0} to go":"Sleduj čáru · ještě {0}",
+"Drop this goal":"Zrušit tento cíl",
+"Which ore shall we look for?":"Kterou rudu hledáme?"
 };
 })(typeof window!=='undefined'?window:globalThis);

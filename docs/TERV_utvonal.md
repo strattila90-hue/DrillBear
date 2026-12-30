@@ -1,4 +1,4 @@
-# TERV – izzó útvonal az érchez (jóváhagyásra vár)
+# TERV – izzó útvonal az érchez (kész)
 
 **Kérés:** vörösen izzó vonal jelölje az utat a keresett érchez; látszódjon, mit csinál éppen a gép; X-szel elvethető, és a térképen másik érc választható.
 

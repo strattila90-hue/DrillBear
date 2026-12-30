@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} 货舱已压缩 – 可用空间：{0}（压缩后的材料售价降低{1}%）。",
 "PACK":"压缩",
 "VENT":"泄压",
-"Pressure relief":"释放压力"
+"Pressure relief":"释放压力",
+"Got it, head home":"找到了，回家吧",
+"Drilling the ore":"正在钻采矿石",
+"On my way · {0} to go":"正在前往 · 还有 {0}",
+"Follow the line · {0} to go":"沿红线走 · 还有 {0}",
+"Drop this goal":"放弃这个目标",
+"Which ore shall we look for?":"要找哪种矿石？"
 };
 })(typeof window!=='undefined'?window:globalThis);
