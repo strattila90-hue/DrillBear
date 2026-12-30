@@ -1,0 +1,104 @@
+# Terv: „Két ütés” – a nyitófilm, a nyolc átvezető és a zárófilm új rendezésben
+
+Állapot: **jóváhagyásra vár.** A játékban még semmi nem változott. Kész: a négy kulcskép (`docs/film3/`), a 26 mp-es hangulatfilm (`docs/film3/hangulat.mp4`) és az előállításuk (`tools/film3/run.sh`).
+
+## 1. Mi a baj a mostani filmekkel
+1. **Legalább öt rajzstílus keveredik:** ceruzarajz, durva képpontos árnyképek, rajzfilmes figurák, festett fülke és lény, kóddal rajzolt szem és Föld.
+2. **Nincs miért aggódni.** Max azért indul el, mert könyvet olvasott. Lina a nyitófilmben meg sem jelenik.
+3. **Gro'Mor titka elfogy:** a szemét a nyitófilm végén, az 5. és a 6. átvezetőben és a zárófilmben is látjuk.
+4. **Nincs csend:** a nyitófilmben 25 jelenet fut le 106 mp alatt, átlagosan 4 mp jut egyre.
+5. **A vége nem válaszol az elejére:** a hiányzó könyvlapból oklevél lesz.
+
+## 2. A történet egy mondatban
+Két gyerek kopogást hall a föld alól; felnőve lemennek megkeresni, és minél mélyebbre jutnak, annál tovább tart, míg hazaér a hangjuk.
+
+**Témák:** ígéret, idő, távolság. Az Interstellarból a gondolkodásmódot vesszük át (apró ember, óriási tér, csend, orgona, valódi fizika), képet, dallamot, mondatot nem.
+
+### Három vörös fonal
+- **Két ütés.** A Föld szívverése: két ütés, szünet. Gyerekként ezt hallják meg, a műszer ezt rajzolja, a végén egy új gyerek hallja meg.
+- **A kettétépett lap.** Lina lerajzolja a hangot, kettétépi, a fele Maxé. A két fél a fülkében egymás mellett van, a mag után összeillesztik.
+- **A kopogás haza.** A rádió lent nem működik, ezért a gép kőzeten át kopog. A felszínen az öreg szerelő figyel, és visszakopog. Az út a Föld valódi hullámsebességeivel (a játékban lévő `FILM.EARTH.V`), egy irányba:
+
+| Mélység | Idő |
+|---|---|
+| 35 km | 5 mp |
+| 1200 km | 2 perc |
+| 4850 km | 8 perc |
+| 6371 km | 10 perc |
+
+## 3. Nyitófilm, kb. 96 mp, felirat nélkül, 10 jelenet a mostani 25 helyett
+| # | Mp | Kép | Hang |
+|---|---|---|---|
+| 1 | 7 | sötét; egy gyerek füle a földön, fűszálak ellenfényben | két ütés, szünet |
+| 2 | 11 | **búzamező, két gyerek, messze a bányatorony** *(kulcskép)* | szél, egyetlen orgonahang |
+| 3 | 8 | a füzetlap: Lina ceruzája a hullámot rajzolja; a lap kettéválik | papír |
+| 4 | 8 | ugyanaz a félbetépett lap, felnőtt kézben, egy régi könyvben, amelynek hiányzik az utolsó oldala | óraketyegés indul |
+| 5 | 10 | hangár éjjel, lassú kameraút a gép mellett; a műszer ugyanazt a görbét rajzolja | |
+| 6 | 7 | alvó város felülről, minden ütésre kialszik egy sor ablak | épülő orgona |
+| 7 | 12 | **hajnal, a gép és a két ember** *(kulcskép)* | csúcs |
+| 8 | 7 | a fülke: két kéz, a két fél lap a műszerfalon | minden elhallgat |
+| 9 | 16 | egyetlen hosszú beállítás a járat alján, felfelé: az ég fénykörré, majd ponttá zsugorodik | csak a gép és a légzés |
+| 10 | 10 | sötét; a reflektor sziklafalat pásztáz, és **a szikla megmozdul** | két ütés; vége |
+
+Gro'Mor szeme a nyitófilmben **nem látszik**.
+
+## 4. A nyolc átvezető
+A helyük, a sorrendjük, a kihagyás és a mentés nem változik. Csak kép, hang és szöveg cserélődik; a számok a kopogás útjai.
+
+| Jelenet | Kép | Felirat |
+|---|---|---|
+| 1. indulás | az ablakban távolodó fénykör | L: „Szólj, ha már nem látszik az ég.” M: „Még látszik.” … „Most már nem.” |
+| 2. 400 m | a mező; a két gyerek a földre hajol | M: „Az csak a víz.” L: „A víz nem kopog kettőt.” |
+| 3. 35 km | a gép kalapácsa a falon; fent az öreg szerelő a műszer előtt | L: „Öt másodperc, mire felér.” M: „Akkor még közel vagyunk.” |
+| 4. 1200 km | izzó tó, a gép az árnyékos oldalon | M: „Két perc. Lehet, hogy már nem is figyel.” L: „Figyel.” |
+| 5. 4850 km | üres szonár, rajta egy vonal: a gyerekkori görbe | L: „Ez nem a válasz. Ez a mi rajzunk.” M: „Valami velünk egyszerre dobban.” |
+| 6. 5150 km | **a pikkelyfal** *(kulcskép)*; a legvégén nyílik ki először a szem | M: „Ez nem hegy.” L: „Oltsd le a lámpát. Hadd aludjon.” |
+| 7. az ajándék | lehull egy pikkely, a lény elúszik; előttük a mag fénye | L: „Tudta, hogy itt vagyunk.” M: „Szerintem hívott.” |
+| 8. a közép | **a mag** *(kulcskép)*, a fülkében lebeg a két fél lap | M: „Itt két és fél évvel kevesebb telt el, mint odafent.” L: „Akkor még el sem indultunk.” |
+
+A 8. jelenet mondata valódi tény: az erősebb gravitációs idődilatáció miatt a Föld közepe kb. 2,5 évvel fiatalabb a felszínénél (Uggerhøj, Mikkelsen, Faye: *The young centre of the Earth*, 2016).
+
+## 5. Zárófilm, kb. 78 mp + főcím
+| # | Mp | Kép |
+|---|---|---|
+| 1 | 10 | a mag előtt a gép; a két fél lap összeér, a rajz folytatódik |
+| 2 | 8 | a szem lassan lecsukódik: elengedi őket |
+| 3 | 10 | emelkedés; a kopogás egyre gyorsabban ér haza: tíz perc, két perc, öt másodperc |
+| 4 | 12 | üres mező a túloldalon, köd, hajnal; az öreg szerelő egyedül, a műszerrel; a mutató megmozdul |
+| 5 | 14 | a feltörés: előbb a csend, aztán a föld |
+| 6 | 10 | nyílik az ajtó, fény; három alak, tömeg nélkül |
+| 7 | 14 | sok évvel később: ugyanaz a mező, egy kislány a földre teszi a fülét. Két ütés. Vágás feketére, főcím. |
+
+- **A középpontnál** csak az 1–2. jelenet megy, mint most. **A teljes film** a túloldali feltörés után, egyszer magától.
+- A névre szóló oklevél a film után, a játékban változatlanul megjön.
+
+## 6. Egységes kép
+- **Egyetlen világ:** minden jelenet ugyanabban a térbeli világban készül, a játék valódi gépmodelljével (`medve/model`), fénykövetéssel számolt fénnyel. Kódból a játék csak mozgat, világít és port szór, alakot nem rajzol.
+- **Szabályok:** jelenetenként egy fényforrás; 2,35 : 1 képarány; borostyán és hideg kék, más szín alig; az ember mindig kicsi; egy jelenet legalább 7 mp.
+- **Emberek:** távolról ellenfényben. A próbaképen a hajnali két alak még csak jelzés, a gyerekek a jóváhagyott festett figuráid. Közeli archoz jó minőségű festett kép kell (7. pont, 1. döntés).
+
+### Miért nem kész videófájl
+| | Rétegelt kép (javasolt) | Videófájl |
+|---|---|---|
+| Méret | becslés: 5–7 MB | becslés: 25–40 MB |
+| Álló és fekvő telefon | mindkettő saját képpel | két külön film kellene |
+| Felirat, kihagyás, „kevesebb mozgás” | marad | nehezebb |
+
+Jelenetenként háttér, előtér és mélységkép készül, a kamera a mélység szerint mozog, ahogy a hangulatfilmben. A lejátszó, a mentés és a zenemotor marad. A képek csak a film előtt töltődnek be; a mostani 1,25 MB-os tesztkorlátot emelni kell.
+
+## 7. Döntések
+1. **Arcok:** (a) nincs közeli arc, csak alakok és kezek ellenfényben – *javasolt, minden eszköz megvan hozzá*; (b) festett közelik képkészítővel, ehhez a te fiókod kell.
+2. **Zene:** a filmek orgonás, órás zenét kapnak a játék saját fúrási témájából (`dock`). Ez felülírja a korábbi „a zene változatlan” döntést.
+3. **Kimarad:** a rajzoló kéz, a tengeri szörnyek, a tömeg a réten, a díjátadó és a hangárban olvasó Max.
+4. **Új szereplő:** az öreg szerelő a felszínen, név nélkül.
+5. **A befektető** (3. átvezető) kimarad, mert a szála sehova sem vezet.
+
+## 8. Lépések, mindegyik végén jóváhagyás
+1. **Nyitófilm:** 10 jelenet álló és fekvő képpel, zenével; videó, majd bekötés.
+2. **Átvezetők:** 8 jelenet, feliratok mind a 12 nyelven.
+3. **Zárófilm** és főcím.
+4. A már nem használt régi rajzok és képek eltávolítása, teljes teszt, kiadás.
+
+Érintett részek: `data/film.js`, `filmlook.js`, `filmfin.js`, `scenes.js`; `render/film/`, `render/scene/`; `audio/filmnotes.js`, `audio/scenes.js`; `assets/story/`; `lang/*.js`; `index.html`, `sw.js`; a filmek tesztjei. A könyv a Tudás fülön és a főcím megmarad.
+
+**Kockázatok:** a rétegek szélén nagy kameramozgásnál torzulás látszik, ezért minden közeli tárgy külön réteg. Gyenge telefonon a mélységmozgást egyszerű közelítés váltja. Ha egy kép nem töltődik be, a film kimarad, a játék megy tovább.
