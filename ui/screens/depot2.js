@@ -1,5 +1,5 @@
 /* ui/screens/depot2.js – a Depó 2.0 kezelőfelülete (D2U), v8.09: a festmény tölti ki a lapot, rajta egyetlen fő gomb, amely mindig a következő lépést mutatja
-   (Kiemelés -> Billentés -> Vagontöltés -> Vonat indítása), felül három vékony állapotcsík, a fő gomb mellett a kerek Fejlesztés gomb.
+   (Csere -> Ürítés -> Vagontöltés -> Vonat indítása), felül három vékony állapotcsík, a fő gomb mellett a kerek Fejlesztés gomb.
    A kerek gomb lüktet és számot mutat, ha futja fejlesztésre; a felugró lapon a négy fejlesztés az árával és az Automata kapcsoló.
    A HTML a fül megnyitásakor készül, utána csak a változó szövegek és méretek íródnak (tick, 0,1 mp-enként). Működés: js/depotlift.js (DLF), stílus: depot2.css.
    A gomb csak akkor aktív, ha a lépés tényleg elvégezhető; tiltáskor az okát írja ki. */
@@ -9,7 +9,7 @@ W.MODS=W.MODS||[];W.MODS.push('depot2ui');
 const D=W.DEPOT2,F=W.DLF;if(!D||!F)return;
 const Q=i=>{try{return document.getElementById?document.getElementById(i):null}catch(e){return null}},P=n=>D.IMG.DIR+n+'.webp',NB=s=>String(s).replace(/ /g,'\u00a0');
 // a fő gomb: művelet -> cím, alcím
-const GO={lift:['Kiemelés','tartsd nyomva a hidraulikához'],tilt:['Billentés','tartsd nyomva, amíg kiürül'],back:['Tartály vissza','a tartály visszagördül a gépbe'],load:['Vagontöltés','nyitja a siló tolózárát'],loading:['Vagontöltés','a kocsik sorban megtelnek'],ship:['Vonat indítása',''],away:['Úton',''],none:['Nincs mit kirakodni vagy eladni',''],x:['','']},ONE='egy koppintás, a hidraulika végigviszi';
+const GO={lift:['Tartálycsere','tartsd nyomva: a tele ki, az üres be'],dump:['Ürítés','a gép már mehet fúrni'],load:['Vagontöltés','tartsd nyomva, a kocsik között engedd el'],loading:['Vagontöltés','a kocsik sorban megtelnek'],ship:['Vonat indítása',''],away:['Úton',''],none:['Nincs mit kirakodni vagy eladni',''],x:['','']},ONE='egy koppintás, a hidraulika végigviszi';
 const UP=[['s','Siló'],['b','Szalag'],['v','Vagonok'],['m','Mozdony']],SHORT_FT=1e7/* e fölött rövid ár, hogy a gombra kiférjen */;
 const pic=k=>P(k==='s'?'icoS':k==='b'?'icoB':k==='v'?(W.D2T?D2T.car():'wa'):'l'+(W.D2T?D2T.tier():0));
 const gauge=(id,n,act)=>`<button type="button" class="d2f" onclick="${act}"><span>${n}</span><b id="d2t${id}"></b><i><u id="d2b${id}"></u></i></button>`;
@@ -32,13 +32,13 @@ const U={
  get open(){return open},
  // a fejlesztések lapja: kinyit, becsuk
  sheet(v){open=v==null?!open:!!v;const e=Q('d2sh'),b=Q('d2up');if(e)e.hidden=!open;if(b)b.setAttribute('aria-expanded',String(open));U.tick()},
- buy(k){DEP.upgrade(k);U.tick()},
+ buy(k){const l=DEP.lvl(k);DEP.upgrade(k);if(DEP.lvl(k)>l){U.sheet(false);if(W.D2Z)D2Z.home(true);if(W.D2L)D2L.buy(k)}U.tick()},
  // a két szöveg a fő gombon; az ár és a tömeg itt kerül bele
- sub(a){if(a.k==='ship')return(F.cash>0?'+'+NB(ft(F.cash))+' · ':'')+NB(fk(F.pkg));if(a.k==='away')return Math.max(0,Math.ceil((S.tw.t1-Date.now())/1e3))+' mp';if((a.k==='lift'||a.k==='tilt')&&(S.set.da||F.run))return ONE;return GO[a.k][1]},
+ sub(a){if(a.k==='ship')return(F.cash>0?'+'+NB(ft(F.cash))+' · ':'')+NB(fk(F.pkg));if(a.k==='away')return Math.max(0,Math.ceil((S.tw.t1-Date.now())/1e3))+' mp';if((a.k==='lift'||a.k==='load')&&(S.set.da||F.run))return ONE;if(a.k==='dump'&&F.has())return F.stall?'a siló tele: megvárja a vonatot':'a garat még tele: a szalag előbb elhordja';return GO[a.k][1]},
  tick(){if(!U.live())return;const a=F.act(),b=base(),t=a.k==='x'?a.why:GO[a.k][0],g=Q('d2go');
   if(last!==t){const p=last;last=t;const e=Q('d2gt');if(e){e.textContent=t;// váltáskor a felirat beúszik
     if(p&&e.animate&&!(W.NAT&&NAT.reduced&&NAT.reduced()))e.animate([{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})}g._l=t.length>18}
-  txt('d2gs',U.sub(a));if(g.disabled!==!!a.dis)g.disabled=!!a.dis;cls(g,'d2go'+((F.hold&&!F.L.lk||F.run)&&!a.dis?' dn':'')+(g._l?' lg':'')+(!a.dis&&!F.hold&&!F.run?' ntf':'')+(a.k==='away'||a.k==='loading'||a.k==='back'?' run':''));bar('d2gp',a.pr);
+  txt('d2gs',U.sub(a));if(g.disabled!==!!a.dis)g.disabled=!!a.dis;cls(g,'d2go'+((F.hold||F.run)&&!a.dis?' dn':'')+(g._l?' lg':'')+(!a.dis&&!F.hold&&!F.run?' ntf':'')+(a.k==='away'||a.k==='loading'||a.k==='dump'?' run':''));bar('d2gp',a.pr);
   const cg=DEP.used(),st=Math.max(0,DEP.stock()-F.loaded()),ld=F.loaded(),sc=DEP.val('s');
   txt('d2t0',NB(fk(cg)));bar('d2b0',cg/Math.max(1,cap()));txt('d2t1',NB(fk(st)));bar('d2b1',st/Math.max(1,sc));txt('d2t2',NB(fk(ld)));bar('d2b2',ld/Math.max(1,DEP.val('v')));
   const nb=Q('d2nb');if(nb&&nb._b!==b){nb._b=b;nb.style.display=b?'none':''}
@@ -63,5 +63,5 @@ document.addEventListener('keyup',e=>{if(!key||e.key!==' '&&e.key!=='Enter')retu
 document.addEventListener('click',e=>{
  // a festményre koppintva a nyitott lap becsukódik, a mögötte lévő épület nem nyílik meg
  if(open&&e.target&&e.target.id==='dp2'){U.sheet(false);e.stopPropagation();return}
- const k=hit(e);if(!k||e.detail!==0||Date.now()-down<700)return;if(U.press(k)){if(F.hold)F.run=1;U.release()}},true);
+ const k=hit(e);if(!k||e.detail!==0||Date.now()-down<700)return;if(U.press(k)){if(F.hold)F.all();U.release()}},true);
 })(typeof window!=='undefined'?window:globalThis);

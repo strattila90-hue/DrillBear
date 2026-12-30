@@ -6,7 +6,7 @@
 const I=W.D2I,D=W.DYDATA,Q=W.DSNC,N=W.DLIN,C=W.DCRW,Y=W.DYRD;if(!I||!D||!Q||!N||!C||!Y)return;
 const S0=D.SOUND,G=S0.G,X=D.LINE.X,O=D.POST,B=D.CREW,V=W.DEPOT2.SCENE,TR=W.DEPOT2.TRUCK,PH=C.PH,LN=['hydr','rig','rock','belt','train','truck','furn','water','grind','weld','grain'],R={},P=new Float32Array(S0.VOICES),E=new Float32Array(S0.VOICES),NV=[],cl=(v,a,b)=>v>a?(v<b?v:b):a;
 for(const k of LN)R[k]={n:null,g:null,p:null,v:0,x:0,y:0,a:0,b:0,z:0};
-let c0=null,bus=null,nv=0,tl=0,seen=-9,hot=false,off0=NaN,sp=0,sd=0,jd=0,aw0=0,br=false,mv=false,sh=0,vw={x:0,y:0,w:1,h:1,z:1};
+let c0=null,bus=null,nv=0,tl=0,seen=-9,hot=false,off0=NaN,sp=0,sd=0,jd=0,aw0=0,br=false,mv=false,gr=false,sh=0,vw={x:0,y:0,w:1,h:1,z:1};
 const ctx=()=>A.ac||(typeof AC!=='undefined'?AC:null),vol=()=>A.ac?1:typeof S!=='undefined'&&S.set&&S.set.vol>0?cl(S.set.vol/100,0,1):0,now=()=>A.ac?A.at:ctx().currentTime;
 const A={
  ac:null/* felvételhez: másik hangkörnyezet (OfflineAudioContext) és az idő benne */,at:0,err:'',
@@ -48,12 +48,12 @@ const A={
   if(!br&&!aw&&W.DLV.ev&2&&W.DLV.arm>.5)A.play('bell',O.SIGNAL,8,0,.3,2);const go=sp>.12;if(mv&&!go){A.play('couple',xm,9.5,aw||o<=0?5:3,0,.8);if(kd===0)A.play('steam',x,9,.9)}mv=go;const u=cl(sp/9,0,1);
   if(kd===0&&go){let r=.6;for(let i=0;i<l.W.length;i++)if(l.W[i][2]){r=l.W[i][1];break}sd+=Math.abs(d);const q=Math.PI*r/2/* negyed fordulat: négy kipufogás körönként */;if(sd>=q){sd=sd%q;A.play('chuff',x+3,4,u,0,1-.35*u)}}
   jd+=Math.abs(d);if(jd>=4.1){jd%=4.1;A.play('clank',xm+6,9.6,.7,0,.35*Math.min(1,.4+u));A.play('clank',xm+6,9.6,.7,cl(.5/Math.max(1,sp),.05,.3),.25*Math.min(1,.4+u))}
-  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);A.loop('grain',F.F.g>.6&&F.load?1:0,V.SILO_X,7.6)},
+  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);const q=F.F,on=q.g>.6&&q.k<F.n&&q.f<1;if(on&&!gr)A.play('dump',V.SILO_X,8.6,q.f);if(!on&&gr)A.play('clank',V.SILO_X,7,.9,.12,.5);gr=on;A.loop('grain',on?1:0,V.SILO_X,7.6,cl(q.f,0,1))},
  whistle(x,k,d){A.play('whistle',x,5.5,k===0?d:-d);W.DLV.whistle()},
  // ---- folyamatos hangok ----
  rb:.2,
  steady(dt){const L=W.DLV.L,c=W.DLV.C,F=W.DLF,h=L.h,ar=F.seen&&F.arr<1?F.arr:-1,q=N.fire(L.q),p=c.pause?-1:c.ph;A.loop('rig',ar>=0?.3+2.8*ar*(1-ar):0,-6+V.ARR[0]*(1-ar)*.6,-1,4*ar*(1-ar));if(ar>=0){A.rb-=dt;if(A.rb<=0){A.rb=1.1;A.play('bell',-6+V.ARR[0]*(1-ar)*.6,-3,0,0,1.6)}}else A.rb=.2;A.loop('furn',.5+.5*q,-5.15,5.5,q);
-  const on=L.p1&&h>6.6||L.p2&&h<4.7;A.loop('water',on?1:0,X[2],10,L.p2&&h<3?1-h/3:0);A.loop('belt',F.b0<1?1:0,11,-3);
+  const on=L.p1&&h>6.6||L.p2&&h<4.7;A.loop('water',on?1:0,X[2],10,L.p2&&h<3?1-h/3:0);A.loop('belt',F.b0<1&&!F.stall?1:0,11,-3);
   const a=c.up>=1&&p===PH.CUT&&c.t>.25,g=c.up>=1&&p===PH.GRIND;A.loop('grind',a||g?1:c.up>=1&&p===PH.CUT?.6:0,c.sx,-2.3,a?.75+.25*Math.sin(c.t*2.6):g?.9:0);A.loop('weld',c.up>=1&&p===PH.WELD&&c.t%1.7>.25?1:0,c.sx,-2.3);
   const t=L.tk%Y.HALF;A.loop('truck',L.tk%Y.HALF>0?1:.35,8,11,t>TR.T_WAIT?1:0)},
  // ---- a képkocka vége: másik lapon néhány tizedmásodperc múlva csend, aztán a folyamatos hangok felszabadulnak ----

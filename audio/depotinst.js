@@ -43,6 +43,8 @@ const ONE={
  door(c,o,t,v){const g=gn(c,o,0);ev(g.gain,t,.06,.5*v,.3,.05);no(c,fl(c,fl(c,g,'lowpass',900,.6),'highpass',160,.6),t,t+.8);for(let i=0;i<5;i++)puff(c,o,t+.06+i*.07,.16*v,'bandpass',1500,.006,.9);puff(c,o,t+.42,.8*v,'lowpass',300,.05,.7);low(c,o,t+.42,92,52,.6*v,.07);ring(c,o,t+.42,350,.2*v,PLATE,.5)},
  gate(c,o,t,v){const g=gn(c,o,0),f=fl(c,g,'bandpass',1500,1.1);ev(g.gain,t,.03,.6*v,.24,.04);no(c,f,t,t+.5);ring(c,o,t+.27,470,.5*v,PLATE,.6);low(c,o,t+.27,130,60,.5*v,.05)},
  // ócskavas zuhan a kohó torkába, felcsap a láng
+ // az első tömbök az üres kocsi fenekén: tompa, mély döndülések és a láda kongása; x: mennyire van már benne kő 0..1
+ dump(c,o,t,v,x){x=x||0;for(let i=0;i<4;i++){const p=t+[0,.09,.21,.3][i]+rnd(0,.02),q=(1-.16*i)*(1-.6*x)*v;puff(c,o,p,1.1*q,'lowpass',260+60*i,.06,.7);low(c,o,p,88-6*i,46,.7*q,.09);puff(c,o,p,.5*q,'bandpass',263,.12,6)}},
  charge(c,o,t,v){for(let i=0;i<13;i++){const p=t+Math.pow(i/13,.8)*1.5+rnd(0,.06);ring(c,o,p,rnd(420,1050),rnd(.16,.4)*v,PLATE,.6);puff(c,o,p,.16*v,'bandpass',rnd(900,2400),.02,.8)}low(c,o,t+.2,96,44,.5*v,.2);no(c,swell(c,o,t+.35,1.7,.6*v,'lowpass',260,900,.6),t+.35,t+3.4)},
  tap(c,o,t,v){low(c,o,t,90,42,.6*v,.12);no(c,swell(c,o,t,2.6,.62*v,'bandpass',380,1050,.6),t,t+4.6);const g=gn(c,o,0);ev(g.gain,t+.1,.3,.3*v,2.2,.4);rb(c,fl(c,g,'highpass',2600),t+.1,t+4.2,1.7)},
  pour(c,o,t,v){no(c,swell(c,o,t,1.8,.55*v,'bandpass',520,760,.7),t,t+3.2);const g=gn(c,o,0);ev(g.gain,t,.2,.34*v,1.6,.3);rb(c,fl(c,g,'highpass',3000),t,t+3,2)},
@@ -56,10 +58,12 @@ const ONE={
  arm(c,o,t,v,x){if(!x){puff(c,o,t,.35*v,'bandpass',1900,.05,1.4);ring(c,o,t+.05,980,.3*v,PLATE,.7)}low(c,o,t+.02,160,80,.5*v,.04);ring(c,o,t+.02,700,.46*v,PLATE,.6);if(x){ring(c,o,t+.21,720,.22*v,PLATE,.5);ring(c,o,t+.33,730,.1*v,PLATE,.4)}},
  birds(c,o,t,v){for(let b=0;b<4;b++)for(let i=0,p=b*.09;i<9;i++,p+=.085+.006*i)puff(c,o,t+p,.4*v*(1-i/10),'bandpass',760+140*b,.017,1.1)}
 };
-const DUR={hammer:.9,clank:.8,set:.6,whistle:1.4,chuff:.35,couple:.9,brake:2.4,steam:1,relief:.8,lock:.7,door:.8,gate:.7,charge:2.6,tap:3.4,pour:2.4,winch:3.4,coke:1.4,shovel:1,wrench:.8,bell:1,arm:.7,birds:1.2};
+const DUR={hammer:.9,clank:.8,set:.6,whistle:1.4,chuff:.35,couple:.9,brake:2.4,steam:1,relief:.8,lock:.7,door:.8,gate:.7,dump:1.1,charge:2.6,tap:3.4,pour:2.4,winch:3.4,coke:1.4,shovel:1,wrench:.8,bell:1,arm:.7,birds:1.2};
 const tg=(p,v,t,k)=>p.setTargetAtTime(v,t,k||.08);
 // közös váz: g a hangerő, S a megállítandó források
 const mk=(g,S,set)=>({set(t,v,a,b){tg(g.gain,v,t);if(set)set(t,v,a||0,b||0)},stop(t){for(const s of S)try{s.stop(t)}catch(e){}}});
+// az acélkocsi oldala és alja: [sáv közepe Hz, jóság, erő]
+const WAGON=[[128,5,2.6],[263,7,2],[540,9,1.3]];
 const LOOP={
  // hidraulika: a = terhelés 0..1 (nyomás), b = 1 süllyedés. Állandó fordulatú villanymotor (100 Hz és felhangja) és az olaj zúgása; a terhelés csak a hangerőt és a színt viszi, a hangmagasságot nem
  hydr(c,o,t){const g=gn(c,o,0),m=gn(c,g,.4),u=os(c,m,'sine',100,t),z=os(c,gn(c,m,.45),'sine',200,t),y=os(c,gn(c,m,.16),'sine',401,t),w=gn(c,g,1.5),f=fl(c,w,'lowpass',700,.5),n=no(c,fl(c,f,'highpass',140,.5),t),q=gn(c,g,.2),s=no(c,fl(c,fl(c,q,'highpass',1500,.5),'lowpass',3800,.5),t);
@@ -68,7 +72,9 @@ const LOOP={
  rig(c,o,t){const g=gn(c,o,0),m=gn(c,g,.5),l=c.createGain();l.gain.value=.5;l.connect(m.gain);const q=os(c,l,'sawtooth',4,t),a=rb(c,fl(c,m,'bandpass',820,.7),t,0,.7),n=no(c,fl(c,gn(c,g,.55),'lowpass',190,.8),t),u=os(c,gn(c,fl(c,g,'lowpass',300,.9),.3),'sawtooth',52,t);return mk(g,[q,a,n,u],(T,v,p)=>{tg(q.frequency,1.5+7*p,T,.15);tg(u.frequency,44+16*p,T,.15)})},
  // zúduló kő: a = mennyiség; ömlő kövek két, eltérő sebességű mintából és a garat mély morajlása
  rock(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',3200,.4),a=sb(c,gn(c,f,.72),t,1),b=sb(c,gn(c,f,.7),t,.72),r=gn(c,g,1.5),n=no(c,fl(c,fl(c,r,'lowpass',210,.5),'highpass',45,.5),t);return mk(g,[a,b,n],(T,v,q)=>{tg(f.frequency,2200+2600*q,T,.15);tg(r.gain,.4+.7*q,T,.15)})},
- grain(c,o,t){const g=gn(c,o,0),a=rb(c,fl(c,g,'bandpass',900,.5),t,0,.8),n=no(c,fl(c,gn(c,g,.5),'lowpass',420,.6),t);return mk(g,[a,n])},
+ // kő az acélkocsiba: a = a kocsi töltöttsége 0..1. Üresen a kövek a lemezt verik (a láda három mélyebb, tompán csengő sávja), telve már csak kő hull kőre: tompább, halkabb. Csak szűrt zaj, szinusz nincs
+ grain(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',3600,.4),a=sb(c,gn(c,f,.8),t,.9),x=gn(c,g,1),b=sb(c,gn(c,x,.25),t,.6);for(const[F,Q,K]of WAGON){const h=fl(c,gn(c,x,K),'bandpass',F,Q);b.connect(h)}
+  const r=gn(c,g,.9),n=no(c,fl(c,fl(c,r,'lowpass',170,.5),'highpass',45,.5),t);return mk(g,[a,b,n],(T,v,q)=>{tg(f.frequency,4200-2200*q,T,.12);tg(x.gain,1.15-.95*q,T,.12);tg(r.gain,.5+.5*q,T,.15)})},
  belt(c,o,t){const g=gn(c,o,0),a=rb(c,fl(c,g,'bandpass',700,.8),t,0,.45),u=os(c,gn(c,fl(c,g,'lowpass',300),.3),'sawtooth',49,t),n=no(c,fl(c,gn(c,g,.25),'lowpass',500),t);return mk(g,[a,u,n])},
  // gördülő szerelvény: a = sebesség 0..1, b: 0 gőzös, 1 dízel, 2 villany
  train(c,o,t){const g=gn(c,o,1),r=gn(c,g,0),f=fl(c,r,'lowpass',160,.7),n=no(c,f,t),s=rb(c,fl(c,gn(c,r,.35),'bandpass',420,.7),t,0,.5),e=gn(c,g,0),l=fl(c,e,'lowpass',330,1),u=os(c,l,'sawtooth',41,t),z=os(c,l,'square',82.6,t);return{set(T,v,a,b){tg(r.gain,1.5*v*Math.min(1,a*3),T,.12);tg(f.frequency,140+420*a,T,.15);tg(e.gain,b===1?v*(.3+.4*a):b===2?v*.16*(.4+a):0,T,.2);tg(u.frequency,b===2?120+160*a:38+22*a,T,.25);tg(z.frequency,(b===2?120+160*a:38+22*a)*2.01,T,.25)},stop(T){for(const q of[n,s,u,z])try{q.stop(T)}catch(e){}}}},

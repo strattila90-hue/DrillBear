@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"Jedu tam · ještě {0}",
 "Follow the line · {0} to go":"Sleduj čáru · ještě {0}",
 "Drop this goal":"Zrušit tento cíl",
-"Which ore shall we look for?":"Kterou rudu hledáme?"
+"Which ore shall we look for?":"Kterou rudu hledáme?",
+"Swap bin":"Výměna nádoby",
+"hold: full one out, empty one in":"drž: plná ven, prázdná dovnitř",
+"Dumping":"Vysypání",
+"the machine can go and drill":"stroj už může vrtat",
+"hold, let go between the wagons":"drž, mezi vozy pusť",
+"Spot on!":"Přesně!",
+"Nice work!":"Dobrá práce!",
+"silo full: waiting for the train":"silo je plné: čeká na vlak",
+"hopper still full: the conveyor clears it first":"násypka je ještě plná: pás ji nejdřív vyprázdní",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} Silo je plné: hornina čeká v násypce na vlak.",
+"The hopper is still full: the conveyor clears it first.":"Násypka je ještě plná: pás ji nejdřív vyprázdní.",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} vylepšeno: Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2,17 +2,22 @@
    A rajzoló vászon mindig a D2K.x; méterben rajzolunk (a jelenet állítja a nagyítást). Képkockánként nincs foglalás. */
 (function(W){
 'use strict';
-const D=W.DEPOT2;if(!D)return;
-const FL=['#ff6a14','#ffae34','#ffe79a'],I={},TAU=Math.PI*2,PN=260,P=new Float32Array(PN*7),HS=new Float32Array(1024);for(let i=0;i<1024;i++)HS[i]=((Math.sin(i*127.1)*43758.5)%1+1)%1;
+const D=W.DEPOT2,SH=W.DEPOT3&&W.DEPOT3.SHEET;if(!D||!SH)return;
+const FL=['#ff6a14','#ffae34','#ffe79a'],I={},WT={},TAU=Math.PI*2,PN=260,P=new Float32Array(PN*7),HS=new Float32Array(1024);for(let i=0;i<1024;i++)HS[i]=((Math.sin(i*127.1)*43758.5)%1+1)%1;
 let pi=0;const cl=(v,a,b)=>v>a?(v<b?v:b):a,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const spot=f=>{const c=mk(128,128),g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);for(const s of f)q.addColorStop(s[0],s[1]);g.fillStyle=q;g.fillRect(0,0,128,128);return c};
 const strip=(h,s)=>{const c=mk(4,h),g=c.getContext('2d'),q=g.createLinearGradient(0,0,0,h);s.forEach((v,i)=>q.addColorStop(i/(s.length-1),v));g.fillStyle=q;g.fillRect(0,0,4,h);return c};
 const K={I,x:null,T:0/* a jelenet órája, s */,L:-99,R:99/* a látható rész széle, m */,ready:false,left:-1,err:'',CH:[],calm:false,TAU,cl,sm,mk,strip,P,
  hs(i){return HS[(i|0)&1023]},
+ // egy kép; k: a neve, u: a helye. A K.left a még hiányzó alapképek száma
+ get(k,u,x){const L=D.IMG;let n=0;const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;if(!x)--K.left};i.onload=()=>{if(i.decode)i.decode().then(()=>end(true),()=>end(true));else end(true)};/* v8.23: a kicsomagolás a háttérben, nem az első rajznál */i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u},
+ // egy fokozat lapja (t0..t4) csak akkor töltődik be, amikor kell
+ want(t){const k='t'+t;if(WT[k]||typeof W.Image!=='function')return;WT[k]=1;K.get(k,D.IMG.DIR+k+'.webp',1)},
+ // egy rész a lapról: k a lap, n a rész neve (data/depot3.js SHEET)
+ lap(k,n,a,b,w,h){const i=I[k],q=SH[n];if(i)K.x.drawImage(i,q[0],q[1],q[2],q[3],a,b,w,h)},
  // a képek betöltése a Depó első megnyitásakor; hiányzó kép nem akasztja meg a jelenetet
- load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG,go=(k,u)=>{let n=0;const i=new W.Image(),end=ok=>{if(ok)I[k]=i;else K.err='kép: '+k;--K.left};i.onload=()=>{if(i.decode)i.decode().then(()=>end(true),()=>end(true));else end(true)};/* v8.23: a kicsomagolás a háttérben, nem az első rajznál */i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u};
-  K.left=L.N.length+4;for(const n of L.N)go(n,L.DIR+n+'.webp');go('life',L.DIR+'life.webp');for(const n in L.GFX)go(n,L.GFX[n]);return false},
+ load(){if(K.left>=0||typeof W.Image!=='function')return K.ready;const L=D.IMG;K.left=L.N.length+4;const go=K.get;for(const n of L.N)go(n,L.DIR+n+'.webp');go('life',L.DIR+'life.webp');for(const n in L.GFX)go(n,L.GFX[n]);return false},
  /* egyszer: a közös lap kis képei külön vászonra, fényfoltok, kövek négy színben, a siló töltete, olvadt acél. v8.23: lépésekben, mert egyben a felszínen
     álló gépnél egyetlen hosszú képkocka volt; prep(): ami még hátravan, azonnal */
  prep(){while(K.part());},

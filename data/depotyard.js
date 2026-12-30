@@ -65,7 +65,7 @@ W.DYDATA=F({
  // ---- hangok (audio/depotyard.js): hangerő, elsőbbség (nagyobb: fontosabb), hallótávolság (m) ----
  SOUND:F({VOICES:8,MASTER:.8,PAN:.75,ZOOM:.9,FALL:.55,T_LOOP:.06,T_FREE:4,// egyszerre szóló hangok; közös szint; oldalra húzás; nagyításkor közelebb; távolság; a folyamatos hangok frissítése és felszabadítása (s)
   // [hangerő, elsőbbség]
-  G:F({hydr:F([.11,9]),rig:F([.5,8]),rock:F([.6,8]),belt:F([.13,4]),train:F([.14,8]),truck:F([.06,2]),furn:F([.42,3]),water:F([.045,3]),grind:F([.1,5]),weld:F([.1,4]),grain:F([.6,8]),
+  G:F({hydr:F([.11,9]),rig:F([.5,8]),rock:F([.6,8]),belt:F([.13,4]),train:F([.14,8]),truck:F([.06,2]),furn:F([.42,3]),water:F([.045,3]),grind:F([.1,5]),weld:F([.1,4]),grain:F([.6,8]),dump:F([.5,8]),
    brake:F([.24,7]),whistle:F([.4,9]),chuff:F([.34,6]),couple:F([.34,7]),clank:F([.26,5]),steam:F([.2,5]),charge:F([.4,5]),tap:F([.34,5]),pour:F([.3,5]),hammer:F([.6,7]),winch:F([.17,4]),coke:F([.2,3]),shovel:F([.13,2]),
    wrench:F([.13,3]),set:F([.28,4]),bell:F([.09,2]),arm:F([.24,6]),relief:F([.28,8]),lock:F([.42,9]),gate:F([.36,8]),door:F([.32,8]),birds:F([.16,2])})
  })

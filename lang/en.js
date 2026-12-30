@@ -2480,5 +2480,17 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Odamegyek · még {0}":"On my way · {0} to go",
 "Kövesd a vonalat · még {0}":"Follow the line · {0} to go",
 "Cél elvetése":"Drop this goal",
-"Melyik ércet keressük?":"Which ore shall we look for?"
+"Melyik ércet keressük?":"Which ore shall we look for?",
+"Tartálycsere":"Swap bin",
+"tartsd nyomva: a tele ki, az üres be":"hold: full one out, empty one in",
+"Ürítés":"Dumping",
+"a gép már mehet fúrni":"the machine can go and drill",
+"tartsd nyomva, a kocsik között engedd el":"hold, let go between the wagons",
+"Pontos!":"Spot on!",
+"Szép munka!":"Nice work!",
+"a siló tele: megvárja a vonatot":"silo full: waiting for the train",
+"a garat még tele: a szalag előbb elhordja":"hopper still full: the conveyor clears it first",
+"{i:crane} A siló megtelt: a kő a garatban megvárja a vonatot.":"{i:crane} The silo is full: the rock waits in the hopper for the train.",
+"A garat még tele: a szalag előbb elhordja.":"The hopper is still full: the conveyor clears it first.",
+"{i:crane} {0} fejlesztve: Lv {1}":"{i:crane} {0} upgraded: Lv {1}"
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

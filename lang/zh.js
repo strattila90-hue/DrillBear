@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"正在前往 · 还有 {0}",
 "Follow the line · {0} to go":"沿红线走 · 还有 {0}",
 "Drop this goal":"放弃这个目标",
-"Which ore shall we look for?":"要找哪种矿石？"
+"Which ore shall we look for?":"要找哪种矿石？",
+"Swap bin":"更换料箱",
+"hold: full one out, empty one in":"按住：满箱出，空箱进",
+"Dumping":"倾倒",
+"the machine can go and drill":"机器可以去钻探了",
+"hold, let go between the wagons":"按住，车厢之间松开",
+"Spot on!":"精准！",
+"Nice work!":"干得漂亮！",
+"silo full: waiting for the train":"料仓已满：等待火车",
+"hopper still full: the conveyor clears it first":"料斗还满着：先由输送带运走",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} 料仓已满：岩石在料斗里等待火车。",
+"The hopper is still full: the conveyor clears it first.":"料斗还满着：先由输送带运走。",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}已升级：Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

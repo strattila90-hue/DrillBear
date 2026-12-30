@@ -1,13 +1,13 @@
 // tools/playbot.js – végigjátszó program: a valódi játékmotorral (tests/harness.js) magától játszik, fejleszt és árul; ebből jön a tempó hangolása (data/pace.js).
-// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]; BCH=1,2,0 a három döntés (fej, váz, szenzor); ORE=1 érckeresés szkennerrel
+// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]; BCH=1,2,0 a három döntés (fej, váz, szenzor); ORE=1 érckeresés szkennerrel; DP2=1 az új Depó (a program mindent végigvár: a legrosszabb eset)
 const {boot}=require('../tests/harness.js');
 const seed=+process.argv[2]||7,LIM=+process.argv[3]||60,VERB=process.argv[4]==='v';
-const g=boot({pace:1,seed,rusty:1}),sb=g.sb,T=g.T,S=()=>T.S;g.setMenu(false);
+const DP2=!!process.env.DP2,g=boot({pace:1,seed,rusty:1,dp2:DP2?1:0}),sb=g.sb,T=g.T,S=()=>T.S;g.setMenu(false);
 sb.EPI.off=true;/* v7.99: az átvezetők nem futnak; a jelek és a réteghelyzetek igen, a program nem reagál rájuk – ez a legrosszabb eset */const EVN={},say0=sb.LEV.say;sb.LEV.say=n=>{const k=sb.LEV.k+n;EVN[k]=(EVN[k]||0)+1;say0(n)};
 const MS=[100,400,1000,2000,4000,10000,20000,35000,100000,200000,410000,660000,1e6,2e6,2.7e6,2.89e6,4e6,5.15e6,6.3709e6];
 let t=0,mi=0,why={},act={drill:0,fall:0,home:0,base:0,lift:0,wait:0},visits=0,lost=0,log=[],inc=0,wall=Date.now();
 const H=t=>(t/3600).toFixed(2)+' ó';const out=s=>{log.push(H(t)+' '+s);if(VERB)console.log(H(t),s)};
-function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(sb.DEP.job)sb.DEP.step(.1);sb.WRN.cur=null;sb.SGN.frame(.1);sb.LEV.frame(.1);if(sb.GTK.stage()===2)sb.GTK.tap()}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
+function tk(k,n=1){for(let i=0;i<n;i++){g.advance(100);T.sim();t+=.1;act[k]+=.1;if(DP2)sb.DEP.sync(.1);else if(sb.DEP.job)sb.DEP.step(.1);sb.WRN.cur=null;sb.SGN.frame(.1);sb.LEV.frame(.1);if(sb.GTK.stage()===2)sb.GTK.tap()}if(g.sb.__timers.length>50)g.sb.__timers.length=0;
  while(mi<MS.length&&S().max>=MS[mi]){out('*** '+(MS[mi]/1000)+' km  látogatás '+visits+'  szintek '+JSON.stringify(S().u)+' lift '+sb.LIFT.n()+' pénz '+S().cash.toExponential(2));mi++}}
 const over=()=>Date.now()-wall>LIM*1000||S().won;
 const CAT={d:T.D,h:T.H,t:T.T,c:T.C,f:T.HD};
@@ -21,9 +21,10 @@ function shop(){let n=0;for(;;){const L=[];for(const k in CAT){const nx=CAT[k][S
   if(S().cash===c0)break;if(p[2]!=='LIFT'||!n)tk('base',30);n++}}
 /* v8.27: ORE=1 – a szkennert megveszi, és minden hiányzó érc telérét kifúrja: az út és a telér ideje (a kitérő átlaga + a telér) és a hozam jóváírása, a pálya nem változik */
 const ORE=!!process.env.ORE;let ot=0,oreN=0;function oreGo(){if(!sb.SMAP.own())return;const s=S();for(const q of sb.OREF.wants(need)){const R=sb.OREF.find(q.k,q.l),m=sb.OREF.mark();if(R.r!=='dep'||!m||s.depth<R.d0||s.depth>R.d1)continue;const e=(sb.ORFD.T_WAY[0]+sb.ORFD.T_WAY[1])/2+sb.ORFD.T_LEN;t+=e;act.drill+=e;const kg=Math.min(m.m*(1-m.g),sb.ORB.room());sb.DEP.add(m.o,kg);m.g=1;oreN++;out('telér '+m.o+' '+Math.round(kg)+' kg → '+q.k+(q.l+1))}}
+/* a vonat megtöltése az új Depóban, majd indítás */const ship=()=>{if(DP2){const F=sb.DLF;S().set.da=1;F.plan();let k=0;while(!F.full&&k++<600){if(!F.load)F.press('load');tk('base')}F.release()}sb.DEP.ship()};
 let use=0,fu0=0;let side=0;function atBase(){visits++;if(ORE&&!sb.SMAP.own()&&S().cash>sb.MAPDATA.COST*2&&sb.OREF.wants('').length){S().cash-=sb.MAPDATA.COST;const m=sb.SMAP.st();m.own=m.on=1;out('szkenner')}for(let i=0;i<400&&S().depth<=.01&&S().st!=='idle';i++){g.frames(1,50);t+=.05;act.home+=.05}/* a felszínen még gurul: megvárja, különben a LIFT nem indul */if(fu0)use=Math.max(use*.5,fu0-S().fuel);const s=S();tk('base',60);
- for(let r=0;r<40;r++){if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}if(T.cargoKg()>1||Object.keys(s.fin).length){sb.DEP.start();let k=0;while(sb.DEP.job&&k++<6000)tk('base')}
-  if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}
+ for(let r=0;r<40;r++){if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;ship();inc+=s.cash-c}if(T.cargoKg()>1||Object.keys(s.fin).length){sb.DEP.start();let k=0;while((sb.DEP.job||DP2&&!sb.DLF.free())&&k++<6000){if(DP2&&sb.DLF.stall&&!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;ship();inc+=s.cash-c}tk('base')}}
+  if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;ship();inc+=s.cash-c}
   if(!(T.cargoKg()>T.cap()*.3))break;let k=0;while(sb.DEP.trainAway()&&k++<1200)tk('wait')}
  const fix=()=>{if(s.hw>15)sb.BIT.repair(-1);if(s.hp<99)T.repair();if(sb.WEAR&&sb.WEAR.tk()>30)sb.WEAR.repair();const want=Math.min(T.tank()*.95,Math.max(use*3,T.calc().fr*60*20));if(s.fuel<want&&s.cash>10){const q=want-s.fuel,c=T.calc().f.p;T.fill((s.fuel>T.calc().fr*300?Math.min(q,s.cash*.6/c):q)/T.tank())}/* uránból nem költi el az utolsó pénzét */};fix();shop();fix();tk('base',20);
  if(s.fuel<1&&s.cash<10){let k=0;while(sb.DEP.trainAway()&&k++<1200)tk('wait')}}

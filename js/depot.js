@@ -3,7 +3,7 @@
      S.dp  {ásvány: kg}   a depó készlete          S.dq {ásvány: 0..1}  a készlet minőségi tényezője (ár-szorzó)
      S.dpf {lelet: db}    a depóba kirakott leletek S.cq {ásvány: kg}    a gép raktárának TÖMÖRÍTETT része (S.cg része)
      S.bd  {s,b,v,m}      épületszintek             S.tw {t0,t1,kg,cash} a vonat útja (időbélyegekből számolt, a háttérben is fut)
-     S.dT  utolsó öregítés időbélyege
+     S.dT  utolsó öregítés időbélyege       S.dh {cg,cq,fin} Depó 3: a kicserélt tartály, garat tartalma, amíg a szalag el nem hordja (null: üres)
    A raktér-korlátot az eredeti fúrási lépés érvényesíti (megtelt raktér -> a fúrás leáll); a tömörítés a DEP.room()-on keresztül helyet szabadít.
    Tömörítés: a tömörített rész a hely 65%-át foglalja, de az értéke 12%-kal kisebb. Tárolás: a depóban a minőség naponta 1,5%-ot
    romlik (valós idő, 75%-ig). Eladáskor az ár = napi ár × minőség. 
@@ -54,20 +54,25 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  start(){
   if(!base())return toast('Kirakodni csak a bázison lehet.');if(S.st!=='idle')return toast('Állítsd meg a gépet.');
   if(DEP.job)return;
-  const any=sum(S.cg)>1e-6||sum(S.fin)>0;if(!any)return toast('A gép raktára üres.');
+  const any=sum(S.cg)>1e-6||sum(S.fin)>0;if(!any)return toast('A gép raktára üres.');const d3=W.DLF&&DLF.on();
+  if(d3){if(!DLF.free())return toast(DLF.WHY)}else // Depó 3: teli silónál is cserélhető, a kő a garatban megvárja a vonatot
   if(DEP.stock()>=val('s')-1e-6&&sum(S.cg)>1e-6)return toast('A depó tele van – adj el vonattal vagy fejleszd.');
-  DEP.job=true;DEP.jobT=0;if(W.DLF&&DLF.on())DLF.begin();DEP.refresh()},
+  DEP.job=true;DEP.jobT=0;if(d3)DLF.begin();DEP.refresh()},
  stop(){if(!DEP.job)return;DEP.job=false;DEP.refresh()},
- step(dt,q){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba; q: a kifolyás aránya 0..1 (Depó 2.0: js/depotlift.js), alapból 1
+ step(dt){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba (a régi Depóban; az új: drain)
   if(!DEP.job)return;if(!base()||S.st!=='idle'){DEP.job=false;DEP.refresh();return}
-  DEP.age();DEP.clampCq();let budget=val('b')*dt*(q>=0&&q<=1?q:1),space=Math.max(0,val('s')-DEP.stock());
-  const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(S.cg).filter(n=>S.cg[n]>0).sort((a,b)=>val1(b)-val1(a)||S.cg[b]-S.cg[a]);
-  for(const n of names){if(budget<=0||space<=0)break;const have=S.cg[n],m=Math.min(have,budget,space),fr=m/have,cm=(S.cq[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
-   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
-  DEP.clampCq();if(W.UMT&&UMT.sweep())space=Math.max(0,val('s')-DEP.stock());/* v8.19: ami a fejlesztésekhez kell, a műhely polcára kerül */
-  const left=sum(S.cg);DEP.jobT+=dt;
+  DEP.age();const space=DEP.pull(S,val('b')*dt),left=sum(S.cg);DEP.jobT+=dt;
   if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg(W.UMT&&UMT.note()||'{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.');DEP.refresh();return}
   if(space<=0){DEP.job=false;msg('{i:crane} A depó megtelt – a maradék a gépen marad. '+(DEP.trainAway()?'A vonat úton van: ha visszaért, adj el és ürítsd újra.':'Adj el vonattal, majd ürítsd újra.'));DEP.refresh()}},
+ // legfeljebb budget kg a h rakományból (h: a gép = S, vagy a garatban lévő S.dh) a készletbe, a legértékesebb elöl; vissza: a maradék hely
+ pull(h,budget){const K=h.cg,Q=h.cq;for(const n in Q)if(!(K[n]>1e-9)||!(Q[n]>0))delete Q[n];else if(Q[n]>K[n])Q[n]=K[n];
+  let space=Math.max(0,val('s')-DEP.stock());const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(K).filter(n=>K[n]>0).sort((a,b)=>val1(b)-val1(a)||K[b]-K[a]);
+  for(const n of names){if(budget<=0||space<=0)break;const have=K[n],m=Math.min(have,budget,space),fr=m/have,cm=(Q[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
+   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;K[n]=have-m;if(K[n]<1e-9){delete K[n];delete Q[n]}else if(Q[n])Q[n]-=cm;budget-=m;space-=m}
+  if(W.UMT&&UMT.sweep())space=Math.max(0,val('s')-DEP.stock());/* v8.19: ami a fejlesztésekhez kell, a műhely polcára kerül */return space},
+ // Depó 3: a garatból a silóba, akkor is, ha a gép már elment. S.dh = {cg, cq, fin}; lim: ennyi ömlött már ki (kg), all: minden kiömlött. Igaz, ha a teli siló állítja meg
+ drain(dt,lim,all){const h=S.dh;if(!h)return false;DEP.age();const sp=DEP.pull(h,Math.min(Math.max(0,lim),val('b')*dt)),left=sum(h.cg);if(left>1e-6||!all)return sp<=0&&left>1e-6;
+  for(const n in h.fin)S.dpf[n]=(S.dpf[n]||0)+h.fin[n];S.dh=null;if(W.ding)ding();msg(W.UMT&&UMT.note()||'{i:crane} Kirakodás kész. Pénzt az elküldött vonatért kapsz.');DEP.refresh();return false},
  // a fő gomb: mindig a következő logikus lépés (a képernyő aljára rögzített sávban)
  primary(){const a=DEP.act();if(a.dis)return;a.fn()},
  act(){const b=base(),away=DEP.trainAway(),has=sum(S.cg)>1e-6||sum(S.fin)>0,p=DEP.plan();
@@ -118,6 +123,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   const f={};if(o.dpf&&typeof o.dpf==='object'&&!Array.isArray(o.dpf))for(const n in o.dpf)if(FD.some(x=>x[0]==n)&&Number.isFinite(o.dpf[n])&&o.dpf[n]>0)f[n]=Math.min(1e9,Math.floor(o.dpf[n]));o.dpf=f;
   for(const n in o.cq){const c=o.cg&&o.cg[n]||0;if(!(c>0))delete o.cq[n];else if(o.cq[n]>c)o.cq[n]=c}
   const bd={},ob=o.bd&&typeof o.bd==='object'?o.bd:{};for(const k in BLD)bd[k]=Number.isInteger(ob[k])?Math.min(MAXL,Math.max(0,ob[k])):0;o.bd=bd;
+  {const h=o.dh,cp=(a,k)=>{const r={};if(a&&typeof a==='object')for(const n in a)if(k(n)&&Number.isFinite(a[n])&&a[n]>0)r[n]=Math.min(a[n],CLAMP);return r};if(h&&typeof h==='object'){const c=cp(h.cg,n=>known.has(n)),q=cp(h.cq,n=>c[n]>0),i=cp(h.fin,n=>FD.some(x=>x[0]==n));for(const n in i)i[n]=Math.max(1,Math.floor(i[n]));for(const n in q)q[n]=Math.min(q[n],c[n]);o.dh=sum(c)>0||sum(i)>0?{cg:c,cq:q,fin:i}:null}else o.dh=null}// a garatban lévő rakomány
   const w=o.tw;o.tw=(w&&typeof w==='object'&&[w.t0,w.t1,w.kg,w.cash].every(v=>typeof v==='number'&&isFinite(v))&&w.t1<=Date.now()+36e5&&w.t1>=w.t0)?{t0:w.t0,t1:w.t1,kg:Math.max(0,w.kg),cash:Math.max(0,w.cash)}:null;
   o.dT=num(o.dT,0,1e15,0);if(o.dT>Date.now()+864e5)o.dT=Date.now();},
  // ---------- felület ----------
