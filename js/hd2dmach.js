@@ -58,7 +58,7 @@ const HMACH={
   if(lit&&!(W.HATCH&&HATCH.on())){const w=d.WIN;x.globalCompositeOperation='lighter';x.globalAlpha=d.WIN_A;x.fillStyle=d.WIN_C;x.fillRect(w[0],w[1],w[2],w[3]);x.globalCompositeOperation='source-over'}
   if(TB){const n=d.STEAM_N,r0=d.STEAM_R[0],r1=d.STEAM_R[1],t=(ts||0)/d.STEAM_MS,u=HMACH.tuck(),dn=(1-u)*d.TUCK_M,ka=d.STEAM_A*(d.TUCK_A+(1-d.TUCK_A)*u);/* behúzott kéménynél a tetőnyíláson át, halványabban gőzöl */x.fillStyle=d.STEAM_C;
    for(let i=0;i<d.STACKS.length;i++){const s=d.STACKS[i];for(let k=0;k<n;k++){const ph=(t+k/n+i*.37)%1;x.globalAlpha=ka*(1-ph)*(ph<.08?ph/.08:1);
-    x.beginPath();x.arc(s[0]-ph*.7-Math.sin(ph*6+i)*.12,s[2]+dn-.1-ph*d.STEAM_RISE,r0+(r1-r0)*ph,0,7);x.fill()}}}
+    const px=s[0]-ph*.7-Math.sin(ph*6+i)*.12,py=s[2]+dn-.1-ph*d.STEAM_RISE,r=(r0+(r1-r0)*ph)*1.35,q=W.SMK?SMK.puff(0,(k+i)%3):null;/* v8.35: lágy pamacs a korong helyett */if(q)x.drawImage(q,px-r,py-r,r*2,r*2)}}}
   x.restore()}
 };
 W.HMACH=HMACH;

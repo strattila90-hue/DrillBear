@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"继续游戏",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone:Safari {i:arr} 分享 {i:arr} 添加到主屏幕。Android请从浏览器菜单安装。",
 "Automatic turnaround at the reserve limit":"到达储备下限自动返航",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"关闭页面后钻进仍在“继续”:下次打开时结算(最多7天)。若途中燃料耗尽,机器将丢失并重新开始。",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"游戏关闭时会暂停：你将从上次离开的地方继续。燃料耗尽时机器会停下，但不会丢失。",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"油箱耗尽时,机器会燃烧货舱里的煤、腐殖质、琥珀和硫(核动力机器用铀矿石)。",
 "New fuel type: refuel!":"新燃料类型:请加油!",
 "Resting now.":"正在休息。",

@@ -39,7 +39,7 @@ t('B) depó: a világító ablakok listája előre lefoglalt (Float32Array), bet
 t('B) depó: Dioráma módban éjjel és nappal is hibátlan a rajz (minden szinten)',()=>{for(const lv of[0,3,6]){const{sb}=paint({du_theme:'hd2d'},2.625,412,520,lv);ok(!sb.HDEP.err,sb.HDEP.err);ok(!sb.DG.err,sb.DG.err)}});
 t('B) felszíni fények: Dioráma módban a felszín közelében csak az előre néző kúp vág a sötétbe és világít, a gép lámpái gyengébben oszlatják az éjszakát; a klasszikus ág változatlan',()=>{const h=rd('index.html'),D=boot().sb.THEMEDATA.HMACH;
  ok(D.SURF_D>0&&D.SURF_D<=100&&D.CONE_FWD>0&&D.CONE_FWD<1&&D.CONE_DAY>=0&&D.CONE_DAY<=1&&D.HOLE_A>0&&D.HOLE_A<=1);
- ok(/if\(sf&&c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\)continue;cone\(c,d2,'rgba\(0,0,0,\.95\)'\)/.test(h),'sötétség-lyuk');ok(/if\(sf&&c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\)continue;cone\(c,x,HM\.CONE\)/.test(h),'fénykúp');
+ ok(/if\(sf&&c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\)continue;cone\(c,d2,'rgba\(0,0,0,\.95\)'\)/.test(h),'sötétség-lyuk');ok(/if\(sf&&\(c\.dx\*hx\+c\.dy\*hy<HM\.CONE_FWD\|\|ry<1&&window\.LCONE&&LCONE\.ok\(\)\)\)continue;cone\(c,x,HM\.CONE\)/.test(h),'fénykúp');
  ok(/else CN\.forEach\(c=>cone\(c,x,'rgba\(255,230,160,\.22\)'\)\)/.test(h),'klasszikus kúp változatlan');ok(/const HM=wbx&&window\.THEMEDATA\?THEMEDATA\.HMACH:null,sf=HM&&/.test(h),'klasszikusban nincs szűrés')});
 t('B) felszíni fények: a Dioráma képkocka hibátlan felszínen éjjel és 140 m mélyen (a szűrt kúpok és a gyengített lámpák mellett)',()=>{for(const d of[0,140]){const g=boot({store:{du_theme:'hd2d'}});g.engineOn();const S=g.T.S;S.x=0;S.depth=d;S.tn=d?[[0,0,0,d]]:[];S.tr=d?[['D',d]]:[];S.fuel=5e4;S.st=d?'D':'idle';eq(g.frames(30,30),[],'mélység '+d)}});
 };

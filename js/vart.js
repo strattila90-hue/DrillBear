@@ -108,9 +108,7 @@ const VART={
    rot(x,'wheel',xf,cyT,.5,trk/.46);if(W.TRK)TRK.hub(x,xf,cyT,.5);wk+=NW}
   if(W.TRK)try{TRK.glow(x,GPB,gn,o.ts)}catch(e){}
   x.restore();return true},
- boiler(x,o){draw(x,ART.boiler);
-  // füst a kémény tetejéből
-  const t=(o.ts||0)/1000;for(let k=0;k<5;k++){const ph=(t*.55+k/5)%1;x.fillStyle=`rgba(225,228,232,${(.5*(1-ph)).toFixed(3)})`;x.beginPath();x.arc(-10.96-ph*1.2,-4.5-ph*2.2,.22+ph*.7,0,7);x.fill()}}};
+ boiler(x,o){draw(x,ART.boiler)}/* v8.35: a füst a géptől külön, lágyan rajzolódik (HMACH.post, render/smoke.js) – itt sötét körvonalat kapott */};
 W.VART=VART;
 VART.preload=()=>{im('body');im('boiler');COMP.forEach(im)};VART.preload();
 })(typeof window!=='undefined'?window:globalThis);

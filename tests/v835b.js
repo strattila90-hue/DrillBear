@@ -1,0 +1,18 @@
+'use strict';
+/* v8.35: füst a kéményből dőlve is, fénysugár és fényfolt a talajon, villanyvezeték, rajzolt sziklák nélküli homok. */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8');
+group('Z835b) v8.35: füst, lámpafény, villanyvezeték');
+t('a kazán füstje a kirajzolt gép helyzetéből indul; rajz előtt a régi képlet él',()=>{const g=boot(),X=g.sb,M=X.STM,ix=rd('index.html');ok(/MWV\.lw=lw;MWV\.cx=cx/.test(ix)&&/BMX=BMP;[^;]*const\[a,b\]=window\.JKT/.test(ix.replace(/\/\*.*?\*\//g,'')));ok(rd('js/steam.js').includes('M.rx+(q[0]-M.cx)/M.K'));const q=M.wp(-11,-3.9);ok(q.every(Number.isFinite));near(X.SMK.CH[0],-11,.2)});
+t('a talajra vetett folt: 0…1, a széleken 0, a lámpa felé fényesebb, ívelt vég; hibás bemenetre 0',()=>{const L=boot().sb.LCONE;let mx=0;for(let u=-.1;u<=1.1;u+=.02)for(let v=-1.1;v<=1.1;v+=.05){const p=L.pool(u,v);ok(p>=0&&p<=1);mx=Math.max(mx,p)}ok(mx>.6);eq(L.pool(0,0),0);eq(L.pool(1,0),0);eq(L.pool(.5,1),0);ok(L.pool(.3,0)>L.pool(.8,0));ok(L.pool(.92,0)>L.pool(.92,.9));eq(L.pool(NaN,0),0)});
+t('fénysugár: véges számok, a vászon állapota visszaáll; generátor nélkül és hibás helyre nem rajzol',()=>{const g=boot(),X=g.sb,L=X.LCONE;let bad=0,n=0,sv=0;const x={globalAlpha:1,globalCompositeOperation:'source-over',save(){sv++},restore(){sv--},beginPath(){},closePath(){},clip(){},moveTo(...a){c(a)},lineTo(...a){c(a)},transform(...a){c(a)},drawImage(i,...a){n++;c(a)}},c=a=>{for(const v of a)if(!Number.isFinite(v))bad++};
+ const lw=(a,b)=>[200+a*10,280+b*10];eq(L.surf(x,lw,10,0,1,300,200,560,1),false);eq(n,0);const o=L.ok;L.ok=()=>true;for(const f of[1,-1])for(const d of[0,.5,1,NaN])for(const rx of[0,560,-745])L.surf(x,lw,10,1,f,300,200,rx,d);L.surf(x,()=>[NaN,NaN],10,1,1,300,200,0,1);L.ok=o;eq(bad,0);eq(sv,0)});
+t('villanyvezeték: egyenletes sor a teljes pályán, a kép a lapon belül, a képet készítő program számaival; telephelyi csarnokkal nem ütközik',()=>{const X=boot().sb,D=X.YARDDATA,l=D.LINE,Z=X.SCNDATA.SIZE.yp,p=rd('tools/yard/props_fix.py');eq([l.D,l.ARM],p.match(/SPAN, ARM[^=]*= (\d+), ([\d.]+)/).slice(1).map(Number));eq([l.Z1,l.Z0],p.match(/TOP, BOT = ([\d.]+), ([\d.]+)/).slice(1).map(Number));ok(l.S[1]+l.S[3]<=Z[1]&&l.S[0]+l.S[2]<=Z[0]);ok(l.X0+l.D*(l.N-1)>900);
+ for(const q of D.FAR_PROPS.concat(D.PROPS)){ok(q[0]!=='tower');if(q[2]>l.Y&&q[0]==='hall')for(let i=0;i<l.N;i++){const m=l.X0+i*l.D;ok(m<q[1]-14||m>q[1]+14,m+' '+q)}}});
+t('vezeték rajza: dombon és síkon véges, kevés másolás; a homokos felszínen nincs rajzolt szikla a vulkántól távol',()=>{const X=boot().sb,Y=X.SYARD,L0=Y.L,h0=Y.hill;let n=0,bad=0;const x=new Proxy({},{get:(o,k)=>(...a)=>{if(k==='drawImage')n++;for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))bad++},set:()=>true});Y.L=[0,0,0,{c:{}}];try{for(const h of[false,true])for(const rx of[-1100,-300,20,560,745,1100]){n=0;Y.hill=h;Y.line(x,300,400,rx,200,10);ok(n<=8,rx+': '+n);if(Math.abs(rx)<900)ok(n>=1,'látszik '+rx)}}finally{Y.L=L0;Y.hill=h0}eq(bad,0);ok(/o\.yard&&z<\.3/.test(rd('js/hillgfx.js')))});
+t('gépvesztés és újrakezdés után a gép fekve áll, a félbemaradt felállítás és csörlőzés eldobva; mélyben mentett állás függőleges',()=>{const g=boot(),X=g.sb,H=X.HYD,q=s=>require("vm").runInContext(s,X);
+ q("S.x=30;S.depth=0;S.tr=[];HYD.sync();HYD.start(1)");ok(H.seq);q("strand('Teszt.')");ok(!H.seq);eq(H.pose,0);
+ q("S.depth=400;S.x=60");H.sync();eq(H.pose,1);q("strand('Teszt.')");eq(H.pose,0);eq(q("S.st"),'idle');
+ q("S.depth=400");H.sync();H.start(1);X.WIN.post=1;q("DMG.finish()");eq(H.pose,0);ok(!H.seq);ok(!X.WIN.post);
+ q("S=Object.assign(init(),{depth:500})");H.sync();eq(H.pose,1);q("S=init()");H.sync();eq(H.pose,0)});
+};

@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"متابعة اللعب",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone: ‏Safari {i:arr} مشاركة {i:arr} إضافة إلى الشاشة الرئيسية. على Android ثبّتها من قائمة المتصفح.",
 "Automatic turnaround at the reserve limit":"عودة تلقائية عند حد الاحتياطي",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"يستمر الحفر بعد إغلاق الصفحة: يُحتسب عند فتحها (7 أيام كحد أقصى). إن نفد الوقود في الطريق تُفقد الآلة وتبدأ من جديد.",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"تتوقف اللعبة عند إغلاقها: تتابع من حيث توقفت. وإذا نفد الوقود تتوقف الآلة لكنها لا تضيع.",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"عند فراغ الخزان تحرق الآلة الفحم والدبال والكهرمان والكبريت من المخزن (خام اليورانيوم للآلة النووية).",
 "New fuel type: refuel!":"نوع وقود جديد: تزوّد!",
 "Resting now.":"في راحة الآن.",

@@ -1435,7 +1435,7 @@ W.I18N_PACK={
 "Continue game":"Продолжить игру",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone: Safari {i:arr} Поделиться {i:arr} На экран «Домой». На Android установи из меню браузера.",
 "Automatic turnaround at the reserve limit":"Автоматический разворот на границе резерва",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"Бурение «идёт» и после закрытия страницы: оно рассчитается, когда ты откроешь её снова (макс. 7 дней). Если топливо кончится в пути, машина потеряна и ты начинаешь заново.",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"Когда игра закрыта, она стоит: вы продолжите с того же места. Если топливо закончится, машина остановится, но не пропадёт.",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"Когда бак пуст, машина сжигает из трюма уголь, гумус, янтарь и серу (атомная машина – урановую руду).",
 "New fuel type: refuel!":"Новый вид топлива: заправься!",
 "Resting now.":"Сейчас отдыхает.",

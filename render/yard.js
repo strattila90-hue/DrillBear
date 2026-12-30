@@ -57,6 +57,11 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
  slopeS(x,Ys,w,rx,cx,K){const o=Y.L[SL],n=D.SLICE.N*2,d=D.TILE/n,q=o.c.width/n,s=D.STRIP,th=(s.Z1-s.Z0)*K;for(let i=Math.floor((rx-cx/K)/d),z=Math.floor((rx+(w-cx)/K)/d);i<=z;i++){const m=i*d,j=((i%n)+n)%n,e0=Y.e(m),e1=Y.e(m+d);x.save();x.transform(1,(e0-e1)/d,0,1,cx+(m-rx)*K,Ys-e0*K);x.drawImage(o.c,j*q,0,q,o.c.height,0,-s.Z1*K,d*K+.6,th);x.restore();Y.n++}},
  // egy tárgysor eleme; p = [tárgy, hely, mélység]
  prop(x,p,Ys,w,rx,cx,K){const s=D.SPR[p[0]],f=C.f(p[2]),kf=K*f,X=C.sx(p[1],rx,cx,K,f)+s[4]*kf,ww=s[5]*kf;if(X>w||X+ww<0)return;x.drawImage(Y.L[3].c,s[0],s[1],s[2],s[3],X,Ys-C.z(p[2])*K-(s[6]-D.GND+(Y.hill?Y.e(p[1]):0))*kf,ww,s[6]*kf);Y.n++},
+ // v8.35: villanyvezeték: oszlopok és a köztük belógó drót (oszlopközönként egy-egy kép); a talp a lejtőbe süllyed, a talaj fölötti része látszik
+ line(x,Ys,w,rx,cx,K){const l=D.LINE,s=D.SPR.tower,q=l.S,f=C.f(l.Y),kf=K*f,z=C.z(l.Y)*K,c=Y.L[3].c,i0=Math.max(0,Math.floor((C.sx(0,rx,cx,K,f)*-1/kf-l.X0)/l.D)-1);
+  for(let i=i0;i<l.N;i++){const m=l.X0+i*l.D,X=C.sx(m,rx,cx,K,f);if(X-8*kf>w)break;if(X+(l.D+8)*kf<0)continue;const e=Y.hill?Y.e(m):0,yb=Ys-z-e*kf,g=Y.hill?(Y.e(m+l.FOOT)-Y.e(m-l.FOOT))/(2*l.FOOT):0,dn=Math.abs(g)*l.FOOT*kf;
+   if(i<l.N-1){const e1=Y.hill?Y.e(m+l.D):0;x.save();x.transform(1,(e-e1)/l.D,0,1,X,yb+dn);x.drawImage(c,q[0],q[1],q[2],q[3],-l.ARM*kf,-l.Z1*kf,(l.D+2*l.ARM)*kf,(l.Z1-l.Z0)*kf);x.restore();Y.n++}
+   if(X+8*kf<0)continue;const lx=X+s[4]*kf,ww=s[5]*kf,ty=yb+dn-(s[6]-D.GND)*kf;if(dn>.5){x.save();x.beginPath();x.moveTo(lx,ty-2);x.lineTo(lx+ww,ty-2);x.lineTo(lx+ww,yb-g*7*kf+.3*kf);x.lineTo(lx,yb+g*7*kf+.3*kf);x.closePath();x.clip()}x.drawImage(c,s[0],s[1],s[2],s[3],lx,ty,ww,s[6]*kf);if(dn>.5)x.restore();Y.n++}},
  draw(x,Ys,w,h,rx,cx,K,V,hill){if(W.SITEB)SITEB.on=false;if(W.FRB)FRB.on=false;const a=Y.A;Y.n=0;if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||!hill&&(Ys<D.STRIP.Z0*K||Ys-D.ZT*2*K>h))return false;Y.hill=!!hill;
   const g0=x.globalAlpha,L=Y.L,T=L[0],kT=T.k;x.globalAlpha=g0*a;
   if(hill)Y.slopeG(x,Ys,w,rx,cx,K);else for(let i=C.first(rx,cx,K),n=C.last(rx,cx,w,K);i<=n;i++){const m=i*D.TILE;x.save();x.transform(1,0,C.shear(m,rx),1,cx+(m-rx)*K,Ys);x.drawImage(T.c,0,-D.ZT*K,T.c.width/kT,T.c.height/kT);x.restore();Y.n++}
@@ -66,6 +71,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   {const o=L[1],ww=o.c.width/o.k,fm=C.fz(D.ZT);for(let i=0;i<D.TRACKS.length;i++){const m=D.TRACKS[i],q=(m-rx)*K,x0=cx+q,x1=cx+q*fm;if(Math.max(x0,x1)<-ww||Math.min(x0,x1)>w+ww)continue;x.save();if(hill){const e=Y.e(m);if(!C.slope(TM,m,m,m+1,e,e,rx,cx,Ys,K)){x.restore();continue}x.transform(1,Y.e(m)-Y.e(m+1),TM[1],TM[2],TM[3],TM[4])}else x.transform(1,0,C.shear(m,rx),1,x0,Ys);x.drawImage(o.c,-ww/2,-D.ZT*K,ww,o.c.height/o.k);x.restore();Y.n++}}
   // az elülső csík: a tárgyak és az épületek alatt
   if(hill)Y.slopeS(x,Ys,w,rx,cx,K);else{const o=L[SL],tw=D.TILE*K,s=D.STRIP,th=(s.Z1-s.Z0)*K;let X=C.sx(0,rx,cx,K,1);X-=Math.ceil(X/tw)*tw;for(;X<w&&Y.n<64;X+=tw,Y.n++)x.drawImage(o.c,X,Ys-s.Z1*K,tw+.5,th)}
+  Y.line(x,Ys,w,rx,cx,K);
   // tárgyak
   for(let i=0;i<D.FAR_PROPS.length;i++)Y.prop(x,D.FAR_PROPS[i],Ys,w,rx,cx,K);
   {const at=!hill||!(Math.abs(W.HILL?HILL.e0:0)>D.SLICE.E0),B=at&&W.SITEB&&SITEB.begin(V)?SITEB:null,F=at&&W.FRB&&FRB.begin(V)?FRB:null;let st=!F;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);if(!st&&p[2]<W.FRBD.SH_Y){if(B)B.upto(x,W.FRBD.SH_Y);F.still(x);st=true}Y.prop(x,p,Ys,w,rx,cx,K)}if(B)B.upto(x,0);if(F){if(!st)F.still(x);F.draw(x)}}

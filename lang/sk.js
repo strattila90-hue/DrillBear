@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"Pokračovať v hre",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone: Safari {i:arr} Zdieľať {i:arr} Pridať na plochu. V Androide nainštaluj z menu prehliadača.",
 "Automatic turnaround at the reserve limit":"Automatický návrat pri rezerve",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"Vŕtanie „beží“ aj po zatvorení stránky: zúčtuje sa pri otvorení (max. 7 dní). Ak cestou dôjde palivo, stroj sa stratí a začínaš odznova.",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"Keď je hra zatvorená, stojí: pokračuješ tam, kde si skončil. Ak dôjde palivo, stroj zastane, ale nestratí sa.",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"Keď sa nádrž vyprázdni, stroj spaľuje uhlie, humus, jantár a síru z nákladu (jadrový stroj uránovú rudu).",
 "New fuel type: refuel!":"Nový druh paliva: natankuj!",
 "Resting now.":"Teraz odpočíva.",

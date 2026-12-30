@@ -25,13 +25,14 @@ const STM={rp:0,vl:0,rl:0,ch:0,pf:0,A:null,
  need(){const B=STM.B(),o=STM.st();return o&&o.lk?B[3]:STM.chain()?B[3]*1.6:0},
  active(){return typeof S!=='undefined'&&S&&(S.depth>.5||S.st!=='idle'||S.en)},
  // világkoordináta a gép helyi (méteres) pontjához
- wp(a,b){const d=(typeof yaw!=='undefined'&&Math.cos(yaw)<0)?-1:1,A=typeof ang!=='undefined'?ang:0,cA=Math.cos(A),sA=Math.sin(A);
+ wp(a,b){/* v8.35: a kirajzolt gép valódi helyzetéből (dőlés, csukló) */try{const M=MWV;if(BMX&&M.lw&&M.K>0){const q=M.lw(a,b);return[M.rx+(q[0]-M.cx)/M.K,M.ry+(q[1]-M.cy)/M.K]}}catch(e){}
+  const d=(typeof yaw!=='undefined'&&Math.cos(yaw)<0)?-1:1,A=typeof ang!=='undefined'?ang:0,cA=Math.cos(A),sA=Math.sin(A);
   return[(typeof rx!=='undefined'?rx:S.x)+d*a*cA-b*sA,(typeof ry!=='undefined'?ry:S.depth)+d*a*sA+b*cA]},
  puff(a,b,n,o){if(typeof pr==='undefined'||!Array.isArray(pr))return;o=o||{};for(let i=0;i<n;i++){const[x,y]=STM.wp(a+(Math.random()-.5)*.3,b);const l0=(o.l||1.3)*(.7+Math.random()*.6);
    PP.du(pr,x,y,(o.vx||0)+(Math.random()-.5)*(o.sp||1.2),(o.vy==null?-2.4:o.vy)+(Math.random()-.5)*.8,l0,o.r||(3+Math.random()*3),o.col||'232,235,240')}},
  spark(a,b,n){if(typeof pr==='undefined'||!Array.isArray(pr))return;for(let i=0;i<n;i++){const[x,y]=STM.wp(a,b);PP.s(pr,'sp',x,y,(Math.random()-.3)*5,-1-Math.random()*4,.3+Math.random()*.4)}},
  // ---- a gép magától tüzel (szakaszos adagoló) ----
- stoke(){const o=STM.st();if(!o||STM.B()[2]===2||!(S.fuel>1e-6))return;o.f=cl(o.f+STOKE,0,1);STM.spark(-6.8,.9,6);STM.puff(-11.15,-2.4,2,{col:'90,90,95',vy:-1.8,r:3,l:1.6});try{clank(.09)}catch(e){}},
+ stoke(){const o=STM.st();if(!o||STM.B()[2]===2||!(S.fuel>1e-6))return;o.f=cl(o.f+STOKE,0,1);STM.spark(-6.8,.9,6);STM.puff(-11,-3.8,2,{col:'90,90,95',vy:-1.8,r:3,l:1.6});try{clank(.09)}catch(e){}},
  // ---- fizika (valós idejű lépés) ----
  hard(){try{return W.FACE?FACE.hard():0}catch(e){return 0}},
  load(){const en=!!S.en,act=S.st!=='idle';return !en?0:!act?.1:(S.mode==='drill'?.7+.3*cl(STM.hard(),0,1):.45)},
@@ -50,7 +51,7 @@ const STM={rp:0,vl:0,rl:0,ch:0,pf:0,A:null,
   if(vent>0&&o.p>.05){o.p=Math.max(0,o.p-vent*dt);STM.vl+=(1-STM.vl)*Math.min(1,dt*10);if(Math.random()<dt*14)STM.puff(-9.4,-2.4,1,{vy:-3.2,sp:1.4,r:4+Math.random()*3,l:1.5})}
   else STM.vl+=(0-STM.vl)*Math.min(1,dt*6);
   // kémény: a nyomással és a terheléssel arányos füst
-  if(en&&Math.random()<dt*(2+8*L*o.p)){STM.puff(-11.15,-2.4,1,{vy:-2.2,sp:.8,r:3,l:1.8,col:o.f>.5?'150,150,155':'80,80,86'})}
+  if(en&&Math.random()<dt*(2+8*L*o.p)){STM.puff(-11,-3.8,1,{vy:-2.2,sp:.8,r:3,l:1.8,col:o.f>.5?'150,150,155':'80,80,86'})}
   // szivárgás és leesett lánc: a gép magától javítja, a kazán szintje szerinti idő alatt (v7.38 előtt kézzel kellett)
   const nd=STM.need();if(nd>0){STM.rp+=dt;STM.rcl=(STM.rcl||0)-dt;if(STM.rcl<=0){STM.rcl=.45;try{clank(.14)}catch(e){}STM.spark(-6.2,.6,3)}
    if(STM.rp>=nd)STM.fix()}

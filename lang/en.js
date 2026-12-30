@@ -1470,7 +1470,7 @@ W.I18N_LONG=W.I18N_LONG.concat([[/\{i:moon\} Éjszaka a napelemek nem termelnek 
 "{i:play} Játék folytatása":"{i:play} Continue game",
 "iPhone: Safari {i:arr} Megosztás {i:arr} Főképernyőhöz adás. Androidon a böngésző menüjéből telepíthető.":"iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.",
 "Automatikus visszafordulás a tartalék-határnál":"Automatic turnaround at the reserve limit",
-"A fúrás a lap bezárása után is „fut\": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.":"Drilling keeps “running” after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out halfway, the machine is lost and you have to start over.",
+"A játék bezárva áll: onnan folytatod, ahol abbahagytad. Ha elfogy az üzemanyag, a gép megáll, de nem vész el.":"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.",
 "Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).":"When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).",
 "Új üzemanyag-típus: tankolj újra!":"New fuel type: refuel!",
 "Most pihen.":"Resting now.",
@@ -1633,7 +1633,6 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "útépítés":"road building","réz":"copper","ékkő":"gemstone","CaSiO₃ perovszkit":"CaSiO₃ perovskite",
 "Már a felszínen vagy.":"You are already on the surface.","Már a bázison vagy.":"You are already at the base.","A műhely csak a felszínen, álló géppel érhető el.":"The workshop is only available on the surface with the machine stopped.","A piac csak a felszínen érhető el.":"The market is only available on the surface.",
 "– több pénzre nem futotta.":"– you couldn't afford more.","Az árak naponta ±15%-ot ingadoznak. A leleteket múzeum veszi meg.":"Prices fluctuate ±15% daily. Relics are bought by the museum.",
-"A fúrás a lap bezárása után is „fut\": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.":"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.",
 "Rácsos irányítás":"Grid steering","íves fordulók (fél-U, szűk ív, teljes U), koppintásos célzás, helybenfordulás":"curved turns (half U, tight arc, full U), tap to aim, turning on the spot",
 "a vonat körének ideje":"the train's round-trip time","Ásványok: {0}":"Minerals: {0}",
 })})(typeof window!=='undefined'?window:globalThis);

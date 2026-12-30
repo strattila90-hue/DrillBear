@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"Spiel fortsetzen",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone: Safari {i:arr} Teilen {i:arr} Zum Home-Bildschirm. Auf Android über das Browsermenü installieren.",
 "Automatic turnaround at the reserve limit":"Automatische Umkehr an der Reservegrenze",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"Das Bohren „läuft“ auch nach dem Schließen weiter: Beim nächsten Öffnen wird abgerechnet (max. 7 Tage). Geht unterwegs der Kraftstoff aus, ist die Maschine verloren und du beginnst von vorn.",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"Geschlossen steht das Spiel still: Du machst dort weiter, wo du aufgehört hast. Geht der Treibstoff aus, bleibt die Maschine stehen, geht aber nicht verloren.",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"Ist der Tank leer, verbrennt die Maschine Kohle, Humus, Bernstein und Schwefel aus dem Laderaum (Uranerz bei der Nuklearmaschine).",
 "New fuel type: refuel!":"Neue Kraftstoffart: tanken!",
 "Resting now.":"Ruht gerade.",

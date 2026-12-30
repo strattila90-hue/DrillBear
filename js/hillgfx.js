@@ -35,7 +35,7 @@ const HG={
   // 4) sziklák (2,4 m-es rács, a hely szerint determinisztikus): beágyazva, fény felül-balról
   /* v8.34: képkockánként foglalás nélkül: a körvonal előre lefoglalt tömbben, a színek lépcsőnként egyszer */
   const k0=Math.floor(m0/2.4),k1=Math.ceil(m1/2.4),dq=Math.round(cl(day,0,1)*16);x.lineWidth=1;
-  for(let k=k0;k<=k1;k++){const r=h1(k*1.7),m=k*2.4+h1(k*3.3)*1.6;if(Math.abs(m)<300)continue;const g=Math.abs(HILL.g(m)),z=HILL.zone(m),p=.22+g*1.1+z*.5;if(r>p)continue;
+  for(let k=k0;k<=k1;k++){const r=h1(k*1.7),m=k*2.4+h1(k*3.3)*1.6;if(Math.abs(m)<300)continue;const g=Math.abs(HILL.g(m)),z=HILL.zone(m),p=.22+g*1.1+z*.5;if(r>p||o.yard&&z<.3)continue;/* v8.35: a homokos felszínen a képnek saját kövei vannak; rajzolt szikla csak a vulkánnál */
    const s=(.42+h1(k*5.1)*(.9+z*.8))*K,px=X(m),py=Y(m)+s*.35;if(px<-s*2||px>w+s*2)continue;
    const n=6+(k&1);for(let j=0;j<n;j++){const a=Math.PI+j/(n-1)*Math.PI,rr=s*(.75+.35*h1(k*9.1+j));PX[j]=px+Math.cos(a)*rr*1.25;PY[j]=py+Math.sin(a)*rr*.95}
    x.fillStyle=rockC(k%3?0:1,Math.round(cl(z,0,1)*16),dq);x.beginPath();x.moveTo(px-s*1.3,py+1);for(let j=0;j<n;j++)x.lineTo(PX[j],PY[j]);x.lineTo(px+s*1.3,py+1);x.closePath();x.fill();x.strokeStyle='rgba(20,14,8,.55)';x.lineWidth=Math.max(1,s*.06);x.stroke();

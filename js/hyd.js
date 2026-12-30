@@ -12,7 +12,10 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),D=W.ERECTDATA,E=W.ERC,PH=D.PH,PRE=PH
 const HYD={pose:null,seq:null,told:0,A:null,
  on(){return !!HYD.seq},
  enabled(){try{return S.set.erect!==0}catch(e){return true}},
- sync(){if(typeof S==='undefined'||!S)return;if(HYD.pose===null)HYD.pose=S.depth>1.5?1:0;if(!HYD.seq&&S.depth>1.5)HYD.pose=1},
+ /* v8.35: új gép (pusztulás, gépvesztés) vagy új játékállás: a régi gép félbemaradt vagy befejezett felállítása nem maradhat meg; a kép is azonnal a helyére áll */
+ own:null,
+ reset(){if(HYD.seq){HYD.seq=null;HYD.snd(false)}if(W.WIN){WIN.seq=null;WIN.post=0}if(typeof S==='undefined'||!S)return;HYD.own=S;HYD.pose=S.depth>1.5?1:0;try{ang=HYD.pose?Math.PI/2:0;yaw=0;rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth;if(W.HILL&&!(S.depth>0)){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3)}}catch(e){}},
+ sync(){if(typeof S==='undefined'||!S)return;if(HYD.own!==S){if(HYD.own)HYD.reset();HYD.own=S}if(HYD.pose===null)HYD.pose=S.depth>1.5?1:0;if(!HYD.seq&&S.depth>1.5)HYD.pose=1},
  // az aktuális szög: 0 = vízszintes, π/2 = függőleges (lefelé néz)
  // a szekvencia a gép tényleges (éppen látható) szögéből indul, így a kép sosem ugrik
  ang(){const q=HYD.seq;if(!q)return HYD.pose>=.5?HYD.side()*Math.PI/2:0;return (q.sd||1)*E.move(q.a0||0,q.dir>0?Math.PI/2:0,E.lift(q.p))},

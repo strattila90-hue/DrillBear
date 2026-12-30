@@ -15,6 +15,9 @@ const MMD={
  // egy gomb belső éle pontokban, a gomb legszélesebb pontjától mérve: [y arány, behúzás (d)]
  arc(row,n){const r=D.ROWS[row],m=MMD.edge(r[0]+r[1]),q=[];for(let i=0;i<=n;i++)q.push([i/n,MMD.edge(r[0]+r[1]*i/n)-m]);return q},
  clip(row,side,px){const P=MMD.arc(row,D.ARC_N).map(q=>{const v=`calc(var(--d)*${q[1].toFixed(2)} + ${px}px)`;return(side<0?`calc(100% - ${v})`:v)+' '+(q[0]*100).toFixed(1)+'%'});return'polygon('+(side<0?['5% 0',...P,'5% 100%','0 86%','0 14%']:['95% 0','100% 14%','100% 86%','95% 100%',...P.reverse()]).join(',')+')'},
+ /* v8.35: a gép mögött beomló járat: a törmelék a gép hátuljával együtt halad lefelé, így nem marad üres hasadék. f: süllyedés (0…1); visszatéréskor ugyanez visszafelé */
+ fillY(f){return cl(D.MACH.Y-D.FILL.UP+cl(fin(f,0),0,1)*D.DROP-D.FILL.Y,0,D.FILL.H)},
+ fill(f){const y=MMD.fillY(f),E=D.FILL.EDGE,n=E.length-1;if(!(y>0))return'inset(0 0 100% 0)';let s='polygon(0 0,100% 0';for(let i=n;i>=0;i--)s+=`,${(i/n*100).toFixed(1)}% ${(cl((y+E[i])/D.FILL.H,0,1)*100).toFixed(1)}%`;return s+')'},
  // indulás: [süllyedés 0…1, forgás 1/s, hő 0…1, áttetszőség] az idő szerint
  pose(t,o){const p=cl(fin(t,0),0,D.RUN_S),a=cl(p/D.SPIN_S,0,1),b=cl((p-D.SPIN_S*.8)/(D.RUN_S-D.SPIN_S*.8),0,1);o[0]=b*b*(1.6-.6*b);o[1]=D.IDLE_RPS+(D.MAX_RPS-D.IDLE_RPS)*a*a;o[2]=D.IDLE_HEAT+(1-D.IDLE_HEAT)*a*(2-a);o[3]=1-cl((p-(D.RUN_S-D.FADE_S))/D.FADE_S,0,1);return o},o:[0,0,0,1],
  // mekkora süllyedésnél törik a sor
@@ -23,7 +26,7 @@ const MMD={
  // ---- a gombsor ----
  btn(row,side,cls,act,ic,tx,ex){const r=D.ROWS[row],a=MMD.edge(r[0]),b=MMD.edge(r[0]+r[1]);return`<button class="du-btn du-btn--secondary m3b pr ${side<0?'l':'r'} r${row}${cls?' '+cls:''}" style="--y:${r[0]};--h:${r[1]};--i:${b.toFixed(2)};--s:${Math.max(0,a-b).toFixed(2)};--p:${Math.max(0,MMD.edge(r[0]+r[1]*D.TXT_Y)-b).toFixed(2)};--cp:${MMD.clip(row,side,0)};--ci:${MMD.clip(row,side,1.5)}" onclick="${act}"${ex||''}>${ic}<span>${tx}</span></button>`},
  // t: a gomb egyetlen felirata; hosszú feliratnál kisebb betű
- html(t,B){return`<div class="m3dz"><div class="m3di" style="--dH:${D.H};--dW:${D.W};--dR:${D.RIDER.HEAD}">${B}<canvas id="m3sk" aria-hidden="true" style="--su:${D.SHARD_BOX[0]-D.ROWS[0][0]};--sd:${D.SHARD_BOX[1]}"></canvas><div class="m3dw" id="m3dw" style="--cw:${D.COL.W};--sh:${D.SHAFT};--mw:${W.MMMACH?MMMACH.W.toFixed(2):36};--mt:${D.MACH.Y}"><canvas id="m3dr" aria-hidden="true"></canvas><canvas id="m3rd" aria-hidden="true" onclick="MMD.wave()" style="--ru:${D.RIDER.UP};--rd:${D.RIDER.DOWN};--rh:${D.RIDER.HALF}"></canvas><button class="du-btn du-btn--primary m3go" id="m3go" onclick="MMD.start()" style="--ch:${D.COL.H};--cy:${C.Y};--ct:${C.Y+C.H-D.COL.H};--in:${D.COL.W-D.HULL}"><span class="m3gi${t.length>10?' lg':''}"><i class="ar" aria-hidden="true"></i><span class="t">${t}</span></span></button></div></div></div><canvas id="m3fx" aria-hidden="true"></canvas>`},
+ html(t,B){return`<div class="m3dz"><div class="m3di" style="--dH:${D.H};--dW:${D.W};--dR:${D.RIDER.HEAD}">${B}<canvas id="m3sk" aria-hidden="true" style="--su:${D.SHARD_BOX[0]-D.ROWS[0][0]};--sd:${D.SHARD_BOX[1]}"></canvas><div class="m3bf" id="m3bf" aria-hidden="true" style="--y:${D.FILL.Y};--w:${D.FILL.W};--h:${D.FILL.H};clip-path:${MMD.fill(0)}"></div><div class="m3dw" id="m3dw" style="--cw:${D.COL.W};--sh:${D.SHAFT};--mw:${W.MMMACH?MMMACH.W.toFixed(2):36};--mt:${D.MACH.Y}"><canvas id="m3dr" aria-hidden="true"></canvas><canvas id="m3rd" aria-hidden="true" onclick="MMD.wave()" style="--ru:${D.RIDER.UP};--rd:${D.RIDER.DOWN};--rh:${D.RIDER.HALF}"></canvas><button class="du-btn du-btn--primary m3go" id="m3go" onclick="MMD.start()" style="--ch:${D.COL.H};--cy:${C.Y};--ct:${C.Y+C.H-D.COL.H};--in:${D.COL.W-D.HULL}"><span class="m3gi${t.length>10?' lg':''}"><i class="ar" aria-hidden="true"></i><span class="t">${t}</span></span></button></div></div></div><canvas id="m3fx" aria-hidden="true"></canvas>`},
  // a bányász integet, ha rákoppintanak (a játék nem indul el tőle)
  wave(){if(MMD.mode||MMD.wv>0)return;MMD.wv=D.RIDER.WAVE_S;MMD.hap(12)},
  rider(s){const c=q('#m3rd');if(!c||!c.getContext||!W.MMRD)return;const V=D.RIDER,w=Math.round(V.HALF*2*s),h=Math.round((V.UP+V.DOWN)*s);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x){const o=MMRD.pose(MMD.clock,MMD.hold,MMD.wv,MMD.calm(),MMRD.o),t=MMD.calm()?0:MMD.clock;if(D.SIL&&W.MMSL)MMSL.draw(x,s,w/2,(V.UP+D.SIL.SINK)*s,o,D.SIL.C);else MMRD.draw(x,s,w/2,V.UP*s,o,t)}},
@@ -41,7 +44,7 @@ const MMD={
  shat(b,rev,delay){if(W.MMSH)MMSH.add(b,rev,delay/1000)},
  reb(){for(const b of document.querySelectorAll('#mm .m3b'))MMD.shat(b,true,b.classList.contains('r2')?60:b.classList.contains('r1')?170:280)},
  // a fej helye: f 0 (fent) … 1 (a képen kívül)
- place(f){const w=q('#m3dw');if(!w)return;const u=MMD.unit();w.style.transform=f>0?`translate3d(${MMD.mode===1?(Math.random()-.5)*u*.7:0}px,${f*D.DROP*u}px,0)`:MMD.mode===1?`translate3d(${(Math.random()-.5)*u*.8}px,${(Math.random()-.5)*u*.5}px,0)`:''},
+ place(f){const w=q('#m3dw');if(!w)return;const b=q('#m3bf');if(b&&b.style)b.style.clipPath=MMD.fill(f);const u=MMD.unit();w.style.transform=f>0?`translate3d(${MMD.mode===1?(Math.random()-.5)*u*.7:0}px,${f*D.DROP*u}px,0)`:MMD.mode===1?`translate3d(${(Math.random()-.5)*u*.8}px,${(Math.random()-.5)*u*.5}px,0)`:''},
  unit(){const e=q('#mm .m3di');return e&&e.clientHeight?e.clientHeight/D.H:4},
  paint(){const c=q('#m3dr');if(!c||!c.getContext||!W.MMMACH)return;const dp=Math.min(W.Gov&&Gov.dust&&!Gov.dust()?D.LOW_DPR:2,W.devicePixelRatio||1),s=MMD.unit()*dp,w=Math.round(MMMACH.W*s),h=Math.round(MMMACH.H*s);if(w<10)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x)MMMACH.draw(x,w,h,s,MMD.ph,MMD.heat,MMD.clock,MMD.calm());/* a bányász lassan mozog: elég minden második kocka */if(MMD.mode||MMD.wv>0||(MMD.odd=!MMD.odd))MMD.rider(s)},odd:false,
  // ---- szikra és por ----
@@ -57,6 +60,7 @@ const MMD={
   if(M.mode===1){if(M.calm()){if(r)r.style.opacity=String(cl(1-M.t/D.CALM_S,0,1));if(M.t>=D.CALM_S)M.end();return}
    M.pose(M.t,o);M.ph=(M.ph-0+dt*o[1]*6.2832)%6.2832;M.heat=o[2];M.place(o[0]);M.paint();const z=q('#mm .m3di'),fc=q('#m3fx');if(r){const lo=q('#mm .m3lo');if(lo&&lo.style)lo.style.setProperty('--p',o[2].toFixed(3));const m=q('#mm');if(o[3]<1&&m)m.style.opacity=o[3].toFixed(3)}
    if(z&&fc&&z.getBoundingClientRect){const a=z.getBoundingClientRect(),b=fc.getBoundingClientRect(),cx=a.left-b.left+a.width/2,ty=a.top-b.top+(C.Y+C.H+o[0]*D.DROP)*u;if(M.t>D.SPIN_S*.5&&ty<b.height+60)M.emit(cx,ty,3,0);
+    const fy=M.fillY(o[0]);if(fy>0&&fy<D.FILL.H)/* a beomló kő pora */M.emit(cx+(Math.random()-.5)*u*26,a.top-b.top+(D.FILL.Y+fy)*u,2,1);
     while(M.hit<D.ROWS.length&&o[0]>=M.hitAt(M.hit)){for(const e of document.querySelectorAll('#mm .m3b.r'+M.hit))M.shat(e,false,0);const y=a.top-b.top+(D.ROWS[M.hit][0]+D.ROWS[M.hit][1]/2)*u;for(const k of[-1,1]){M.emit(cx+k*u*18,y,14,0);M.emit(cx+k*u*22,y,9,1)}M.snd('hit');M.hap(45);M.hit++}}
    M.fx(dt);if(M.t>=D.RUN_S)M.end();return}
   // visszatérés: ugyanaz a mozgás visszafelé
