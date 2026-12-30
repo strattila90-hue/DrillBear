@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"Їду туди · ще {0}",
 "Follow the line · {0} to go":"Тримайся лінії · ще {0}",
 "Drop this goal":"Скасувати цю ціль",
-"Which ore shall we look for?":"Яку руду шукаємо?"
+"Which ore shall we look for?":"Яку руду шукаємо?",
+"Swap bin":"Заміна бункера",
+"hold: full one out, empty one in":"тримай: повний назовні, порожній усередину",
+"Dumping":"Висипання",
+"the machine can go and drill":"машина вже може бурити",
+"hold, let go between the wagons":"тримай, між вагонами відпускай",
+"Spot on!":"Точно!",
+"Nice work!":"Чудова робота!",
+"silo full: waiting for the train":"силос повний: чекає на потяг",
+"hopper still full: the conveyor clears it first":"воронка ще повна: спершу її звільнить конвеєр",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} Силос повний: порода чекає у воронці на потяг.",
+"The hopper is still full: the conveyor clears it first.":"Воронка ще повна: спершу її звільнить конвеєр.",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} покращено: Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

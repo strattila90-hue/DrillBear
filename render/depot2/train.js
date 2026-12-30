@@ -18,6 +18,6 @@ W.D2T={
    if(l.C&&f){const a=Y.roll(s,f[1]),cx=Math.cos(a)*l.C,cy=Math.sin(a)*l.C,y=G-f[1]+NW+.03;rod(lx+e[0]+cx,y+cy,lx+l.P-.75+cx,G-.5);rod(lx+f[0]+cx,y+cy,lx+e[0]+cx,y+cy)}
    K.im(LN[k],lx-.35,G-3.5,l.L+.75,3.9);const p=STACK[k];if(p&&Math.random()<dt*(3+mv*4))K.emit(lx+p[0],G-p[1],-mv*.3,-1.2,2.2,.42,0);if(k<3&&Math.random()<dt*(1+mv*3))K.emit(lx+l.P+.4,G-.4,.6,-.1,1,.25,0);{const q=l.L-.1,h=G-(k<3?2.9:1.45);W.D2Q.beam(lx+q,h,W.D2S.night?1:.45);if(k<6)K.glow(lx+(k<3?1.1:l.L*.5),G-2.35,.9,W.D2S.night?.55:.28)}W.D2Q.tail(Y.wagon(C.SILO_X,s,T.CARS-1));if(k===7)K.glow(lx+4,G-1.95,1.9,.35+.12*Math.sin(K.T*7))}else last=NaN;
   // a siló kiömlője és az ömlő anyag
-  K.im('spout',C.SILO_X-.7,6.6+.78*gt,1.4,1.1);if(gt>.6&&F.load)for(let i=0;i<60;i++){const u=(i*.618+K.T*2.2)%1;K.ck(i,C.SILO_X+(K.hs(i)-.5)*.8,7.45+.78*gt+u*.75,.11)}}
+  K.im('spout',C.SILO_X-.7,6.6+.78*gt,1.4,1.1);if(gt>.6&&F.F.f<1)for(let i=0;i<60;i++){const u=(i*.618+K.T*2.2)%1;K.ck(i,C.SILO_X+(K.hs(i)-.5)*.8,7.45+.78*gt+u*.75,.11)}}
 };
 })(typeof window!=='undefined'?window:globalThis);

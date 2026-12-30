@@ -14,8 +14,8 @@ const D2Y={
   for(const q of[19,41]){K.shade(q+.2,6.95,7.2,1,.85);K.shade(q+14,6.95,8,1,.85);K.shade(q+6.4,6.2,9.6,1,.85);K.im('town',q,-8.15,21.6,16.2)}K.im('stuff',11.2,FY(6)-2.7,6.3,3.1);
   K.im('wall',-73.2,-2.4,33.8,12.75);K.im('wall',-48.6,-2.4,33.8,12.75);K.im('wall',-24,-2.4,33.8,12.75);K.im('chim',-24.6,-11,4,9.4);
   for(const[k,q,w,h]of[['trafo',-21.6,4.35,4.1],['cab',-16.6,1.95,2.65],['barl',-18.6,.8,1.25]]){K.shade(q-.2,-1.38,w+.5,.5,.7);K.im(k,q,-1.1-h,w,h)}
-  K.im('post',9.7,-2.53,1.4,13.3);for(let q=-84;q<108;q+=12)K.im('track',q,10.4,12.02,1.45);K.im('siloR',C.SILO_X-3.5,-6.9,7,19.1)},
- front(){K.im('silo',C.SILO_X-3.5,-6.9,7,19.1);K.im('belt',5.8,-7.3,11.4,8.9)},
+  K.im('post',9.7,-2.53,1.4,13.3);for(let q=-84;q<108;q+=12)K.im('track',q,10.4,12.02,1.45);K.lap('t'+W.D2L.cur.s,'siloR',C.SILO_X-3.5,-6.9,7,19.1)},
+ front(){K.lap('t'+W.D2L.cur.s,'silo',C.SILO_X-3.5,-6.9,7,19.1);K.lap('t'+W.D2L.cur.b,'belt',5.8,-7.3,11.4,8.9)},
  // éjjel: hűvös sötét a sütött rétegen, meleg fény az ablakoknál és a lámpáknál
  night(n,k,lit){const x=K.x,u=cl(n-1,0,1);if(u<=0)return;x.globalCompositeOperation='source-atop';x.fillStyle='rgba(6,10,30,'+(k*u).toFixed(3)+')';x.fillRect(-90,-70,220,120);x.globalCompositeOperation='source-over';if(!lit)return;
   for(const q of[19,41])for(let i=0;i<5;i++)K.glow(q+3+i*3.6,3.4-(i%2)*1.6,2.2,.3*u);for(let i=0;i<6;i++)K.glow(-22+i*5.6,2.2,3,.2*u)},

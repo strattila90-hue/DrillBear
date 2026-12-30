@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"向かっています · あと{0}",
 "Follow the line · {0} to go":"線をたどって · あと{0}",
 "Drop this goal":"この目標をやめる",
-"Which ore shall we look for?":"どの鉱石を探しますか？"
+"Which ore shall we look for?":"どの鉱石を探しますか？",
+"Swap bin":"タンク交換",
+"hold: full one out, empty one in":"長押し：満タンを出し、空を入れる",
+"Dumping":"放出",
+"the machine can go and drill":"マシンはもう掘削に出られる",
+"hold, let go between the wagons":"長押し、貨車の間で離す",
+"Spot on!":"ぴったり！",
+"Nice work!":"お見事！",
+"silo full: waiting for the train":"サイロ満杯：列車を待機中",
+"hopper still full: the conveyor clears it first":"ホッパーがまだ満杯：先にコンベヤーが運び出す",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} サイロが満杯：岩石はホッパーで列車を待っています。",
+"The hopper is still full: the conveyor clears it first.":"ホッパーがまだ満杯：先にコンベヤーが運び出します。",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}を強化：Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

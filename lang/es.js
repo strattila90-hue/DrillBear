@@ -3231,6 +3231,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"En camino · faltan {0}",
 "Follow the line · {0} to go":"Sigue la línea · faltan {0}",
 "Drop this goal":"Descartar este objetivo",
-"Which ore shall we look for?":"¿Qué mineral buscamos?"
+"Which ore shall we look for?":"¿Qué mineral buscamos?",
+"Swap bin":"Cambiar depósito",
+"hold: full one out, empty one in":"mantén: sale el lleno, entra el vacío",
+"Dumping":"Volcado",
+"the machine can go and drill":"la máquina ya puede ir a perforar",
+"hold, let go between the wagons":"mantén y suelta entre vagones",
+"Spot on!":"¡Exacto!",
+"Nice work!":"¡Buen trabajo!",
+"silo full: waiting for the train":"silo lleno: espera al tren",
+"hopper still full: the conveyor clears it first":"tolva aún llena: antes la vacía la cinta",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} El silo está lleno: la roca espera al tren en la tolva.",
+"The hopper is still full: the conveyor clears it first.":"La tolva aún está llena: antes la vacía la cinta.",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} mejorado: Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"रास्ते में · {0} बाकी",
 "Follow the line · {0} to go":"रेखा पर चलें · {0} बाकी",
 "Drop this goal":"यह लक्ष्य छोड़ें",
-"Which ore shall we look for?":"कौन सा अयस्क ढूँढें?"
+"Which ore shall we look for?":"कौन सा अयस्क ढूँढें?",
+"Swap bin":"टंकी बदलें",
+"hold: full one out, empty one in":"दबाए रखें: भरी बाहर, खाली अंदर",
+"Dumping":"खाली करना",
+"the machine can go and drill":"मशीन अब खुदाई पर जा सकती है",
+"hold, let go between the wagons":"दबाए रखें, डिब्बों के बीच छोड़ें",
+"Spot on!":"एकदम सही!",
+"Nice work!":"बहुत बढ़िया!",
+"silo full: waiting for the train":"साइलो भरा है: ट्रेन का इंतज़ार",
+"hopper still full: the conveyor clears it first":"हॉपर अभी भरा है: पहले कन्वेयर उसे खाली करेगा",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} साइलो भर गया: पत्थर हॉपर में ट्रेन का इंतज़ार कर रहा है।",
+"The hopper is still full: the conveyor clears it first.":"हॉपर अभी भरा है: पहले कन्वेयर उसे खाली करेगा।",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} अपग्रेड हुआ: Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

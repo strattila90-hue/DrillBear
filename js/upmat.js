@@ -27,7 +27,7 @@ const UMT={got:{},st,free:()=>free(S),
  miss(k,l){const r=UMT.row(k,l);return r?'Hiányzik az alapanyag: '+r.n+', '+r.q:''},
  // félretevés az o állapot készletéből; a készlet minősége és az előre kifizetett rész követi. Igaz, ha mozgott valami
  sweep(o){o=o||S;if(free(o))return false;const s=o===S?st():fix(o),d=o.dp;for(let i=0;i<NM.length;i++)P[i]=s.m[NM[i]]||0;if(!C.sweep(s,o.u,d))return false;
-  for(let i=0;i<NM.length;i++){const n=NM[i],a=(s.m[n]||0)-P[i];if(a===0)continue;if(a>0&&o===S&&W.DEP&&DEP.job)UMT.got[n]=(UMT.got[n]||0)+a;
+  for(let i=0;i<NM.length;i++){const n=NM[i],a=(s.m[n]||0)-P[i];if(a===0)continue;if(a>0&&o===S&&W.DEP&&(DEP.job||S.dh))UMT.got[n]=(UMT.got[n]||0)+a;
    if(!(d[n]>0)){if(o.dq)delete o.dq[n];if(o.dpp)delete o.dpp[n]}else if(a>0){if(o.dpp&&o.dpp[n]){o.dpp[n]-=a;if(!(o.dpp[n]>1e-6))delete o.dpp[n]}}
    else if(o.dq&&o.dq[n]!=null)o.dq[n]=PHX.clamp(PHX.div(o.dq[n]*(d[n]+a)-a,d[n]),0,1)}return true},
  // a kirakodás alatt félretett anyag egy sorban, és a számláló nullázása; '' ha nem volt

@@ -3216,6 +3216,18 @@ W.I18N_PACK={
 "On my way · {0} to go":"في الطريق · بقي {0}",
 "Follow the line · {0} to go":"اتبع الخط · بقي {0}",
 "Drop this goal":"إلغاء هذا الهدف",
-"Which ore shall we look for?":"أي خام نبحث عنه؟"
+"Which ore shall we look for?":"أي خام نبحث عنه؟",
+"Swap bin":"تبديل الحاوية",
+"hold: full one out, empty one in":"اضغط مطولًا: الممتلئة تخرج والفارغة تدخل",
+"Dumping":"التفريغ",
+"the machine can go and drill":"يمكن للآلة أن تحفر الآن",
+"hold, let go between the wagons":"اضغط مطولًا واترك بين العربات",
+"Spot on!":"دقيق!",
+"Nice work!":"عمل رائع!",
+"silo full: waiting for the train":"الصومعة ممتلئة: بانتظار القطار",
+"hopper still full: the conveyor clears it first":"القمع ما زال ممتلئًا: السير يفرغه أولًا",
+"{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} الصومعة ممتلئة: الصخر ينتظر القطار في القمع.",
+"The hopper is still full: the conveyor clears it first.":"القمع ما زال ممتلئًا: السير يفرغه أولًا.",
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} تمت ترقية {0}: Lv {1}"
 };
 })(typeof window!=='undefined'?window:globalThis);

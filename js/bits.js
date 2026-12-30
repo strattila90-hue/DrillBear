@@ -29,7 +29,7 @@ const BIT={
  repair(i){if(!BIT.ok())return;const b=i<0?[S.hf,S.hw]:S.hs[i];if(!b||b[1]<=0)return;const c=repairPrice(b[0],b[1]);if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;if(i<0)S.hw=0;else b[1]=0;if(W.hiss)hiss(.2);view()},
  // v7.59: elkopott fejjel nem lehet fúrni, tehát pénzt sem keresni – a bázison a műhely ingyen megélezi, ha a pénz, az eladatlan készlet és a tartalék fejek együtt sem fedezik a javítást
  rescue(){if(!(S.hw>=100)||S.st!=='idle'||!(S.depth<=.01)||!base())return false;const c=repairPrice(S.hf,S.hw);if(S.cash>=c)return false;
-  if(S.hs.some(b=>b[1]<RESC_W))return false;for(const n in S.cg)if(S.cg[n]>1)return false;for(const n in S.fin)if(S.fin[n]>0)return false;if(W.DEP&&(DEP.job||DEP.worth()+S.cash>=c))return false;
+  if(S.hs.some(b=>b[1]<RESC_W))return false;for(const n in S.cg)if(S.cg[n]>1)return false;for(const n in S.fin)if(S.fin[n]>0)return false;if(W.DEP&&(DEP.job||S.dh||DEP.worth()+S.cash>=c))return false;
   S.hw=RESC_W;msg('{i:nut} A műhely ingyen megélezte az elkopott fúrófejet, hogy újra fúrni tudj.');return true},
  sell(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.cash+=Math.round(price(b[0])*.4*(1-b[1]/100));S.hs.splice(i,1);view()},
  afterBuy(k){if(k!=='f')return;if(S.hs.length<MAXS)S.hs.push([S.hf,S.hw]);S.hf=S.u.f;S.hw=0}, // a régi fej a raktárba kerül

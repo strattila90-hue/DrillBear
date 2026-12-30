@@ -13,6 +13,10 @@ W.DEPOT3=F({
  // a rakomány arányából a kocsik száma: legalább MIN, legfeljebb MAX
  CARS:F([2,5]),
  // a fejlesztések kinézete (s: siló, b: szalag és körbuktató): ettől a szinttől (0 = az alap) a következő fokozat
- LOOK:F({s:F([0,2,5,9,14]),b:F([0,2,5,9,14])})
+ LOOK:F({s:F([0,2,5,9,14]),b:F([0,2,5,9,14])}),
+ // a képlapok beosztása (képpont): t0..t4 = egy fokozat részei, swap = az emelő és a törőhenger (tools/depot2/tier_pack.py)
+ SHEET:F({silo:F([0,0,392,1070]),siloR:F([392,0,392,1070]),belt:F([784,0,684,534]),ring:F([784,534,484,484]),stand:F([1268,534,464,416]),mast:F([0,0,336,552]),deck:F([336,0,350,255]),crush:F([336,255,130,130])}),
+ // a gyűrű közepe a jelenetben (m), a képe és az állványáé; a tartály helye a gyűrűben; a garat ennyi idő alatt fogy ki láthatóan (s); a vásárlás jelenete: ennyi idő múlva cserélődik a rész, ennyi a teljes (s)
+ VIEW:F({X:6.8,Y:-6.6,R:2.2,BIN:.95,T_HOP:3.4,BUY:F([.8,2.6])})
 });
 })(typeof window!=='undefined'?window:globalThis);
