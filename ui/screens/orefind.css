@@ -1,0 +1,31 @@
+/* ui/screens/orefind.css – érckeresés (v8.26): a szkenner helye a pult Tudomány oldalán, a hiányzó ércek sora a nagy térképen, a „Keresés” gomb a Műhelyben. */
+@layer screens{
+/* a minitérkép helye a pulton: vétel, illetve a telér jelvénye a kép sarkában */
+.orN{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center}
+.orN p{margin:0;font:500 14px/1.25 var(--font-body);color:var(--c-parchment-100)}
+.orN small{font:400 13px/1.2 var(--font-body);color:var(--c-parchment-400)}
+#oreB{width:100%;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px}
+#oreB b{font-weight:600}
+.sciR.map:not(:has(.sciD>*)) .sciN{flex:1 1 100%!important}
+.sciR.map:not(:has(.sciD>*)) .sciD{display:none}
+.smQ{position:absolute;left:7px;top:7px;z-index:2;max-width:calc(100% - 14px);box-sizing:border-box;padding:3px 7px;border-radius:6px;background:#ffe21f;color:#14110a;font:600 12.5px/1.2 var(--font-body);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.smQ[hidden],.smQ:empty,.sciN.off .smQ{display:none}
+#sciMap .smV{flex:none;display:inline-flex;align-items:center;gap:5px;font:600 var(--text-xs)/1 var(--font-body);font-style:normal;color:#4cf08a}
+#sciMap .smV::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+#sciMap .smO{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#sciMap .smO[hidden]{display:none}
+.orC{flex:1 0 auto;max-width:220px;display:flex;align-items:center;min-height:46px;margin:0;padding:3px 10px 3px 6px;border:1.5px solid #3a4560;border-radius:9px;background:#151b2a;color:#e8eef8;font:500 14px/1.2 var(--font-body);text-align:start;cursor:pointer}
+.orC b{display:block;font-weight:600;color:#fff}
+.orC.on{border-color:#ffe21f;background:#232a3c}
+.orC:active{filter:brightness(1.2)}
+.mwN li>span>i{font-style:normal}
+.mwN li>span>b{font-weight:500;white-space:nowrap}
+.mwN .orB{flex:none;min-height:34px;padding:2px 10px;font-size:14px}
+.mwN .orB.du-btn>span{white-space:nowrap}
+.mwN .orB b{font-weight:600;margin-inline-start:6px;white-space:nowrap}
+/* telefonon két sorban: marad hely az érc nevének és mélységének */
+@container mw (max-width:430px){.mwN .orB{flex-direction:column;gap:0;min-height:40px;padding:2px 8px;line-height:1.15}.mwN .orB b{margin:0;font-size:13px}.mwN li.mi small{font-size:12.5px}}
+/* alacsony telefonon a réteg neve egy sorban marad, a térkép úgyis kiírja */
+@container mw (max-height:560px) and (max-width:719px){.mwN li{min-height:36px;padding:2px 0}.mwN li.mi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mwN li>span>b{white-space:normal}.mwN .orB{min-height:38px;padding:2px 7px;font-size:13px;line-height:1.1}
+ .mwH p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mwH h2{font-size:19px;line-height:1.1}.mwP .mwD>div{flex-wrap:nowrap}.mwP .mwD dt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mwP .mwD dd{flex:none;max-width:85%;font-size:13px}}
+}

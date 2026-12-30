@@ -1,5 +1,5 @@
 // tools/playbot.js – végigjátszó program: a valódi játékmotorral (tests/harness.js) magától játszik, fejleszt és árul; ebből jön a tempó hangolása (data/pace.js).
-// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]; BCH=1,2,0 a három döntés (fej, váz, szenzor)
+// Használat: node tools/playbot.js <mag> <legfeljebb ennyi valós mp> [v] [kezdő mélység m] [szintek: hajtás páncél tank raktár fej, pl. 77787] [kezdő játékóra]; BCH=1,2,0 a három döntés (fej, váz, szenzor); ORE=1 érckeresés szkennerrel
 const {boot}=require('../tests/harness.js');
 const seed=+process.argv[2]||7,LIM=+process.argv[3]||60,VERB=process.argv[4]==='v';
 const g=boot({pace:1,seed,rusty:1}),sb=g.sb,T=g.T,S=()=>T.S;g.setMenu(false);
@@ -19,7 +19,9 @@ function shop(){let n=0;for(;;){const L=[];for(const k in CAT){const nx=CAT[k][S
   L.sort((a,b)=>a[0]-b[0]);const c=T.calc(),res=Math.min(S().cash*.35,use*3*c.f.p);const p=L.find(x=>x[1]<=S().cash-res);if(!p||n>400)break;
   const c0=S().cash;if(p[2]==='LIFT')sb.LIFT.buy(S().cash>sb.LIFT.cost()*20?1:0);else if(p[2][0]==='D')sb.DEP.upgrade(p[2][1]);else{T.buy(p[2]);out('vétel '+p[2]+(S().u[p[2]])+'  '+p[1].toExponential(1))}
   if(S().cash===c0)break;if(p[2]!=='LIFT'||!n)tk('base',30);n++}}
-let use=0,fu0=0;let side=0;function atBase(){visits++;for(let i=0;i<400&&S().depth<=.01&&S().st!=='idle';i++){g.frames(1,50);t+=.05;act.home+=.05}/* a felszínen még gurul: megvárja, különben a LIFT nem indul */if(fu0)use=Math.max(use*.5,fu0-S().fuel);const s=S();tk('base',60);
+/* v8.26: ORE=1 – a szkennert megveszi, és minden hiányzó érc telérét kifúrja: az út és a telér ideje (a kitérő átlaga + a telér) és a hozam jóváírása, a pálya nem változik */
+const ORE=!!process.env.ORE;let ot=0,oreN=0;function oreGo(){if(!sb.SMAP.own())return;const s=S();for(const q of sb.OREF.wants(need)){const R=sb.OREF.find(q.k,q.l),m=sb.OREF.mark();if(R.r!=='dep'||!m||s.depth<R.d0||s.depth>R.d1)continue;const e=(sb.ORFD.T_WAY[0]+sb.ORFD.T_WAY[1])/2+sb.ORFD.T_LEN;t+=e;act.drill+=e;const kg=Math.min(m.m*(1-m.g),sb.ORB.room());sb.DEP.add(m.o,kg);m.g=1;oreN++;out('telér '+m.o+' '+Math.round(kg)+' kg → '+q.k+(q.l+1))}}
+let use=0,fu0=0;let side=0;function atBase(){visits++;if(ORE&&!sb.SMAP.own()&&S().cash>sb.MAPDATA.COST*2&&sb.OREF.wants('').length){S().cash-=sb.MAPDATA.COST;const m=sb.SMAP.st();m.own=m.on=1;out('szkenner')}for(let i=0;i<400&&S().depth<=.01&&S().st!=='idle';i++){g.frames(1,50);t+=.05;act.home+=.05}/* a felszínen még gurul: megvárja, különben a LIFT nem indul */if(fu0)use=Math.max(use*.5,fu0-S().fuel);const s=S();tk('base',60);
  for(let r=0;r<40;r++){if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}if(T.cargoKg()>1||Object.keys(s.fin).length){sb.DEP.start();let k=0;while(sb.DEP.job&&k++<6000)tk('base')}
   if(!sb.DEP.trainAway()&&sb.DEP.plan().out.length){const c=s.cash;sb.DEP.ship();inc+=s.cash-c}
   if(!(T.cargoKg()>T.cap()*.3))break;let k=0;while(sb.DEP.trainAway()&&k++<1200)tk('wait')}
@@ -32,6 +34,7 @@ function dive(){need='';const s=S(),L=sb.LIFT;g.engineOn();let used=0;
   if(s.depth<=.01&&s.st==='idle'&&!sb.WIN.on()&&!f){if(++idle>10){why.haza=(why.haza||0)+1;break}continue}idle=0;
   if(s.u.d===0&&lost0>0&&s.depth<=0){lost++;out('!!! gép elveszett '+(s.log[0]&&JSON.stringify(s.log[0]).slice(0,160)));return}
   if(sb.WIN.on()||s.st==='H'||f)continue;
+  if(ORE&&s.st==='D'&&(ot-=.1)<=0){ot=30;oreGo()}
   let r='';if(s.st==='idle')r=T.cargoKg()>T.cap()*.97?'raktér':'megállt';else if(!lim(s.depth+Math.max(30,s.depth*.004))){need='h';/* v8.19: a páncél határán oldalra fúr tovább, amíg meg nem telik: így gyűlik az anyag */if(s.st==='D'&&T.cargoKg()<T.cap()*.9&&!side){side=1;sb.go('idle');tk('drill',2);sb.go('R');why.oldalra=(why.oldalra||0)+1;continue}if(!side)r='hő/nyomás'}
   if((tm+=.1)>=60){if(s.depth-d0<3&&!r){r='kemény kő';need='f'}d0=s.depth;tm=0}
   if(r){if(r==='raktér')need='c';if(r==='megállt'&&idle===0){(s._st=s._st||{});sb.go('D');tk('drill',5);if(s.st==='D')continue}

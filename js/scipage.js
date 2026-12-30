@@ -12,14 +12,14 @@ const SCI={pg:0,hh:0,
  sz(){try{return GEO.ens().sz.lv|0}catch(e){return 0}},
  lab(){try{return GEO.ens().lab.lv|0}catch(e){return 0}},
  map(){return !!W.SMAP&&SMAP.own()},
- has(){return SCI.sz()>0||SCI.lab()>0},
+ has(){return SCI.sz()>0||SCI.lab()>0||SCI.map()||!!W.OREFU&&OREFU.want()},
  // ---------- sablon (js/drillui.js dock) ----------
  probe(){return`<div class="hbFn cGrp cOps"><h6 class="cH">${L('SZONDA','PROBE')}</h6><div class="fP">${W.SP?SP.btn():''}</div></div>`},
  // a fül a játéktér jobb szélén, közvetlenül a műszerfal fölött; a pultból nem vesz el helyet
  tab(){const st=$i('stage');if(!st||!st.appendChild)return null;let b=$i('sciTb');const on=SCI.has()&&!!$i('sciP')&&!(W.CIN&&CIN.on);if(!b){if(!on||!(W.HUDB>0))return null;/* új játéktér: a pult ismert magassága azonnal érvényes, a fül egy képkockára sem kerül a pultra */if(st._hb===undefined&&st.style&&st.style.setProperty){st._hb=W.HUDB;st.style.setProperty('--hb',W.HUDB+'px')}b=document.createElement('button');b.id='sciTb';b.type='button';b.className='du-ctl sciTb';b.innerHTML='<span class="sciAr" id="sciTi" aria-hidden="true">'+D.ART.micro+'</span>';
    b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();SCI.go()});st.appendChild(b);b._new=1}const d=on?'':'none';if(b.style.display!==d||b._new===1){b.style.display=d;b._new=2;/* a kártyák a fül mellett keskenyebbek (hud.css) */const B=document.body;if(B&&B.classList)B.classList.toggle('sciOn',on)}return on?b:null},
- page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0,m=SCI.map();
-  return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${m?SMAP.tile():''}<div class="sciD">`
+ page(){if(!SCI.has()){SCI.pg=0;return''}const z=SCI.sz()>0,l=SCI.lab()>0,own=SCI.map(),m=own||!!W.OREFU&&OREFU.want();
+  return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${own?SMAP.tile():m?OREFU.offer():''}<div class="sciD">`
   +(z?`<div class="cGrp sciZ"><h6 class="cH">${L('SZEIZMOGRÁF','SEISMOGRAPH')}</h6><i class="sciC"><canvas id="sciZc"></canvas></i><div class="sciT"><b id="sciZr"></b><span id="sciZe"></span></div></div>`:'')
   +(l?`<div class="cGrp sciL"><h6 class="cH">${L('MINTA','SAMPLE')}</h6><div class="sciM"><i class="sciC"><canvas id="sciLc"></canvas></i><div class="sciT"><b id="sciLn"></b><span id="sciLd"></span><span id="sciLm"></span></div></div></div>`:'')
   +`</div></div><div class="sciB"><button type="button" class="du-btn du-btn--danger sciS" id="sciS" onclick="JOY.halt()">{i:stop} ${L('ÁLL','STOP')}</button>`
@@ -50,11 +50,13 @@ const SCI={pg:0,hh:0,
   const m=$i('sciS');if(m&&m.classList)m.classList.toggle('dim',!JOY.moving())},
  // a fül kiemelése, ha a szeizmográf közeledő rengést jelez
  place(){const b=SCI.tab();if(!b)return;if(b._new){b._new=0;SCI.apply(false)}
+  const nt=!SCI.pg&&!!W.OREFU&&OREFU.buyable()&&OREFU.want();if(b._nt!==nt){b._nt=nt;if(b.classList)b.classList.toggle('ntf',nt)}
   let q=false;try{const e=SZ.eta();q=SCI.sz()>0&&(e.p!==null||e.s!==null)}catch(e){}if(b._q!==q){b._q=q;if(b.classList)b.classList.toggle('q',q)}},
  frame(dt){if(typeof tab==='undefined'||tab!==0)return;const P=$i('sciP');if(!P){if(seen){seen=0;SCI.tab()}return}
   if(P._sci!==1){P._sci=1;seen=1;SCI.apply(false)}
   tb-=dt;if(tb<=0){tb=D.TEXT_S;SCI.place();if(SCI.pg)SCI.text()}
   if(!SCI.pg)return;ta-=dt;if(ta<=0){ta=D.DRAW_S;if(SCI.sz())SCI.wave();if(SCI.lab())SCI.rock()}
+  if(W.OREFU&&ta===D.DRAW_S)OREFU.sync();
   if(SCI.map()){tm-=dt;if(tm<=0){tm=W.MAPDATA.DRAW_S;SMAP.sync();if(SMAP.on()&&!SMAP.open_)SMAP.mini()}}}
 };
 W.SCI=SCI;

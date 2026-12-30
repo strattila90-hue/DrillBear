@@ -3,13 +3,13 @@ Bemenet: assets/ores/ores_*.webp (a 24 kézzel rajzolt ásvány – ezek az Ásv
 Kimenet: assets/ores/vein_*.webp, 1024x1024: soronként egy ásvány, 4 oszlop = 4 változat (256x128-as cellák).
 Egy darab: összenőtt kristályszemcsék (Voronoi-cellák, mindegyik a rajzolt kristály más, elforgatott részletét mutatja)
 szabálytalan, zajos körvonalban; a peremén a kőzet árnyéka fekszik rá (beágyazás), körülötte leszakadt szemcsék.
-Futtatás: python tools/ores_vein.py [kimeneti mappa] [upper|mid|deep]"""
+Futtatás: python tools/ores_vein.py [kimeneti mappa] [upper|mid|deep|need]"""
 import os, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'ores')
-OUT = sys.argv[1] if len(sys.argv) > 1 else R
+OUT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else R
 W, H, SS = 256, 128, 2
 # ásvány: (atlasz, oszlop, sor, szemcse px, nyújtás, dőlés szórása, forrás-kivágás x0,y0,x1,y1 a cellán belül)
 G = [('upper', [(26, 2.0, .5, .28, .16, .80, .70), (30, 1.1, .3, .22, .15, .85, .80), (24, 1.2, 9, .18, .15, .82, .80), (24, 3.2, .35, .25, .20, .80, .70),
@@ -17,7 +17,9 @@ G = [('upper', [(26, 2.0, .5, .28, .16, .80, .70), (30, 1.1, .3, .22, .15, .85, 
      ('mid', [(26, 1.1, 9, .18, .15, .80, .68), (30, 1.0, .4, .20, .15, .82, .80), (20, 1.6, 9, .20, .15, .80, .62), (20, 1.8, 9, .15, .55, .50, .85),
               (24, 1.2, 9, .15, .15, .80, .68), (24, 1.4, 9, .28, .32, .70, .75), (24, 1.0, 9, .25, .18, .78, .66), (28, 3.0, .3, .30, .20, .75, .72)]),
      ('deep', [(24, 1.3, 9, .28, .18, .80, .62), (24, 1.8, .6, .28, .18, .78, .72), (24, 1.3, 9, .28, .18, .78, .72), (28, 1.0, 9, .20, .18, .82, .72),
-               (26, 2.0, .5, .28, .18, .78, .72), (26, 1.2, 9, .18, .18, .80, .75), (24, 1.1, 9, .18, .18, .80, .80), (24, 2.0, .5, .28, .20, .78, .72)])]
+               (26, 2.0, .5, .28, .18, .78, .72), (26, 1.2, 9, .18, .18, .80, .75), (24, 1.1, 9, .18, .18, .80, .80), (24, 2.0, .5, .28, .20, .78, .72)]),
+     # v8.26: a fejlesztésekhez kellő öt érc (tools/ores_need.py)
+     ('need', [(26, 1.0, .25, .20, .15, .80, .78), (26, 1.1, 9, .20, .18, .80, .78), (24, 2.4, .4, .28, .20, .78, .72), (26, 1.0, .15, .18, .18, .82, .80), (28, 1.2, 9, .20, .18, .80, .80)])]
 def noise(rng, h, w, s, o=4):
     v = np.zeros((h, w)); a = 1.; t = 0.
     for _ in range(o):
@@ -82,7 +84,7 @@ def piece(src, g, k, seed):
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ''
 for ai, (nm, gs) in enumerate(G):
     if ONLY and nm != ONLY: continue
-    im = np.asarray(Image.open(os.path.join(R, 'ores_%s.webp' % nm)).convert('RGBA')).astype(float) / 255; o = np.zeros((8 * H, 4 * W, 4), 'uint8')
+    im = np.asarray(Image.open(os.path.join(R, 'ores_%s.webp' % nm)).convert('RGBA')).astype(float) / 255; o = np.zeros((len(gs) * H, 4 * W, 4), 'uint8')
     for q, g in enumerate(gs):
         c = im[(q // 4) * 256:(q // 4 + 1) * 256, (q % 4) * 256:(q % 4 + 1) * 256]
         # az átlátszó részek helyére a legközelebbi rajzolt képpont kerül (a kivágás soha nem fut üresbe)
