@@ -3159,5 +3159,17 @@ W.I18N_PACK={
 "Shows the ore you are missing, caves and oil":"Ukáže chýbajúcu rudu, jaskyne a ropu",
 "It is on the Science page of the dashboard":"Je na vedeckej strane panela",
 "{i:pick} You have the ore for the upgrade: {0}, {1}":"{i:pick} Ruda na vylepšenie je pohromade: {0}, {1}",
+"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.":"{i:pick} Samočinné vŕtanie: stroj ide k žile sám. Ktorékoľvek smerové tlačidlo ti vráti riadenie.",
+"{i:timer} The rock is under strain: the machine waits until it settles, then carries on.":"{i:timer} Hornina je napätá: stroj počká, kým sa upokojí, a potom pokračuje.",
+"{i:pick} The machine has reached the end of the vein.":"{i:pick} Stroj dorazil na koniec žily.",
+"Repair the bit before auto drilling.":"Pred samočinným vŕtaním oprav vrtnú hlavu.",
+"The rock on the way needs a stronger bit.":"Hornina na ceste vyžaduje silnejšiu vrtnú hlavu.",
+"The hold is full: unload first.":"Nákladný priestor je plný: najprv vylož.",
+"Not enough fuel for the trip: refuel first.":"Na cestu je málo paliva: najprv natankuj.",
+"Too far for auto drilling from here: get closer through a shaft or by LIFT.":"Odtiaľto je to na samočinné vŕtanie priďaleko: choď bližšie šachtou alebo LIFTOM.",
+"There is a cave on the way; you have to drive this one yourself.":"Na ceste je jaskyňa, tu musíš riadiť ty.",
+"The LIFT takes it down, fare: ":"Dole ho odvezie LIFT, cestovné: ",
+"Drill there":"Vŕtať tam",
+"Auto drilling: ":"Samočinné vŕtanie: "
 };
 })(typeof window!=='undefined'?window:globalThis);

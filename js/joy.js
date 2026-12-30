@@ -31,7 +31,7 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
  // az irányparancs elé: a felszínen az 1. fokozat, föld alatt a legenyhébb kanyar
  pre(d){const s=surf();JOY.g=s&&(d==='L'||d==='R')?1:0;if(W.ARC)ARC.ws=!s&&W.GRN&&GRN.on()?0:-1},
  /* újabb nyomás menet közben: fokozatváltás vagy szűkebb kanyar. Igaz, ha a nyomás ezzel el van intézve */
- again(d){try{if(W.LEV&&LEV.steer(d)){JOY.sk=-1;return true}/* v7.99: sodrásban ellenkormányzás */if(!surf()){if(!(W.ARC&&ARC.tight(d)))return false;JOY.sk=-1;return true}
+ again(d){try{if(W.OREG&&OREG.act){OREG.cancel();return false}/* v8.29: bármelyik nyíl átveszi az odafúrást */if(W.LEV&&LEV.steer(d)){JOY.sk=-1;return true}/* v7.99: sodrásban ellenkormányzás */if(!surf()){if(!(W.ARC&&ARC.tight(d)))return false;JOY.sk=-1;return true}
    const a=JOY.act();if((d!=='L'&&d!=='R')||(a!=='L'&&a!=='R')||!(JOY.g>0))return false;const g=W.DRVC.gear(JOY.g,a,d);JOY.sk=-1;if(!g){JOY.go(null);return true}JOY.g=g;return true}catch(e){return false}},
  thrOf(){return 1},
  dirOf(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U')},

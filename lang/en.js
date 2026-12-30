@@ -2423,4 +2423,16 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Megmutatja a hiányzó ércet, a barlangokat és az olajat": "Shows the ore you are missing, caves and oil",
 "A pult Tudomány oldalán van": "It is on the Science page of the dashboard",
 "{i:pick} Megvan az érc a fejlesztéshez: {0}, {1}": "{i:pick} You have the ore for the upgrade: {0}, {1}",
+"{i:pick} Odafúrás: a gép magától megy a telérhez. Bármelyik iránygomb visszaadja az irányítást.":"{i:pick} Auto drilling: the machine drives itself to the vein. Any direction button gives you back control.",
+"{i:timer} Feszül a kőzet: a gép megáll, amíg megnyugszik, aztán folytatja.":"{i:timer} The rock is under strain: the machine waits until it settles, then carries on.",
+"{i:pick} A gép a telér végére ért.":"{i:pick} The machine has reached the end of the vein.",
+"Az odafúráshoz előbb javítsd meg a fúrófejet.":"Repair the bit before auto drilling.",
+"Az úton lévő kőzethez erősebb fúrófej kell.":"The rock on the way needs a stronger bit.",
+"Tele van a raktér: előbb rakodj ki.":"The hold is full: unload first.",
+"Kevés az üzemanyag az úthoz: tankolj előbb.":"Not enough fuel for the trip: refuel first.",
+"Innen túl messze van az odafúráshoz: menj közelebb, aknán vagy a LIFT-tel.":"Too far for auto drilling from here: get closer through a shaft or by LIFT.",
+"Üreg van az úton, ide neked kell vezetned.":"There is a cave on the way; you have to drive this one yourself.",
+"A LIFT viszi le, a menetdíj: ":"The LIFT takes it down, fare: ",
+"Odafúrás":"Drill there",
+"Odafúrás: ":"Auto drilling: "
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

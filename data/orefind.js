@@ -19,7 +19,7 @@ W.ORFD=F({
  CELL_M:4,GLOW:F([.72,1.6]),FILL:.9,PIECE_M:F([3.4,5.8]),ASP:.5, // a kőzetben látszó érc: rácsköz (m), betöltöttség a telér tengelyén, egy darab hossza (m), magasság / hossz; GLOW: ennél nagyobb véletlennél fényudvar is, ekkora mérettel (m)
  // az érc színe a térképen
  COL:F({'Vasérc':'#ff8a5c','Rézérc':'#ffb45e','Wolfram':'#cfe0ff','Kobalt':'#6ea8ff','Gyémánt':'#d8fbff','Davemaoit':'#ffd27a','Ozmium':'#9fc6ff'}),
- HUD:F({EDGE:28,AT:.6,PER:1.6}), // a képen kívüli telér nyila: távolság a kép szélétől (px), magasság (a kép arányában), lüktetés (s)
+ HUD:F({EDGE:28,AT:.44,PER:1.6}), // a képen kívüli telér nyila: távolság a kép szélétől (px), magasság (a kép arányában), lüktetés (s)
  UI_S:.5            // a játéktér gombjának frissítése (s)
 });
 })(typeof window!=='undefined'?window:globalThis);
