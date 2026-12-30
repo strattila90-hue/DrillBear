@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"Stroj tam dojede sám. Kterýmkoli směrovým tlačítkem ho převezmeš.",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Rudu máš! Odvez ji domů: dílna ji odloží a můžeš vylepšovat.",
 "No more tips":"Už žádné tipy",
-"Show the tips again":"Ukázat tipy znovu"
+"Show the tips again":"Ukázat tipy znovu",
+"Repair the armor":"Opravit pancíř",
+"The armor is damaged and would not hold down there: repair it first.":"Pancíř je poškozený a tam dole by nevydržel: nejdřív ho oprav.",
+"This depth needs stronger armor.":"Do této hloubky je potřeba silnější pancíř."
 };
 })(typeof window!=='undefined'?window:globalThis);

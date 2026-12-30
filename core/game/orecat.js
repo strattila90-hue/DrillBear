@@ -39,12 +39,12 @@ const C={ORES,
  /* hány fordulóban ér oda (az akna közben megmarad): c: {tank teli tank (kg), hold a raktár (kg), fuel, room}; 1, ha egyből */
  legs(r,c){if(!r)return 1;const n=(m,now,full)=>m>now&&full>0?1+Math.ceil((m-now)/full):1,k=Math.max(n(r.m*D.FUEL_K,c.fuel,c.tank),n(X.fin(r.c,0),Math.max(0,c.room),c.hold),r.w>D.WEAR_MAX?2:1);return isFinite(k)?k:1},
  /* a fő gomb. c: {st érc állapota, own szkenner, act megy az automata, base a bázison, r az akadály, shelf a polcon elég, cargo van belőle a gépben, cash van pénz a fejlesztésre}
-    'buy' szkenner, 'fuel' tankolás, 'fix' fej javítása, 'unload' kirakodás, 'bit' / 'armor' jobb fej / páncél, 'home' HAZA, 'go' odafúrás, 'halt' átveszem, 'up' fejlesztés,
+    'buy' szkenner, 'fuel' tankolás, 'fix' fej javítása, 'mend' páncél javítása, 'unload' kirakodás, 'bit' / 'armor' jobb fej / páncél, 'home' HAZA, 'go' odafúrás, 'halt' átveszem, 'up' fejlesztés,
     'cash' pénz hiányzik, '' nincs teendő */
  next(c){if(c.st==='later'||c.st==='done')return'';if(c.act)return'halt';
   if(c.st==='have')return !c.base?'home':!c.shelf?'unload':c.cash?'up':'cash';
   if(!c.own)return c.base?'buy':'home';
-  switch(c.r){case'':return'go';case'hard':return'bit';case'heat':return'armor';case'fuel':return c.base?'fuel':'home';case'bit':return c.base?'fix':'home';case'room':return c.base?'unload':'home'}return''},
+  switch(c.r){case'':return'go';case'hard':return'bit';case'heat':return'armor';case'fuel':return c.base?'fuel':'home';case'bit':return c.base?'fix':'home';case'hull':return c.base?'mend':'home';case'room':return c.base?'unload':'home'}return''},
  // a rávezetés lépése, amelyet itt még nem látott: a hely neve ('ws' Műhely, 'cat' katalógus, 'go' indulás, 'home' megvan az érc) vagy ''
  guide(seen,where,n){const b=D.GUIDE[where];if(!b||(seen|0)&b)return'';if(where==='go'&&n!=='go'||where==='home'&&n!=='home')return'';return where}
 };

@@ -43,7 +43,10 @@ const OREG={act:0,own:0,n:0,g:1,both:0,st:'',m:null,h:'',tg:0,k:0,idle:0,wt:0,to
  // ---- akadályok: '' ha indulhat, különben az ok (ORCC.block, és 'cave' a kikerülhetetlen üreg)
  why(q,o){if(!q||!o)return'none';if(BIT.broken())return'bit';const b=OREG.base(),F=FRNG.full(),r=o.tr=OREC.trip(o);if(!r)return'none';
   const w=ORCC.block(r,OREG.lim={base:b,h:BIT.cap(),h0:HD[S.u.f][1],w0:S.hw,fuel:b&&S.set.auto?Math.max(S.fuel,F):S.fuel,low:Math.min(r.m*ORCD.FUEL_K,F*ORCD.LOW_K),full:S.fuel>=tank()*.995,room:ORB.room()-D.ROOM_KG,tank:tank(),hold:cap()});if(w)return w;
+  let z=S.depth;for(const m of o.M)if(m.d>z)z=m.d;const u=OREG.holds(z);if(u)return u;
   const c=OREG.cave(o.M,o.x,o.d,o.sk);return c&&c.i===0&&o.sk<=D.EPS&&c.s<=OREG.gap(o.M[0].h)+D.EPS&&!OREG.dodge(o.M,o.x,o.d)?'cave':''},lim:null,
+ /* bírja-e a páncél a d mélységet: '' igen, 'heat' ép páncéllal sem, 'hull' csak a sérülés miatt nem (js/shield.js terhelés, data/wreck.js CR_WARN) */
+ holds(d){if(!(d>0)||S.sbx)return'';const h=H[S.u.h];try{return at(d,()=>{const c=calc();return c.Tm>h[1]||c.P>h[2]?'heat':SHD.load()>=WRECK.CR_WARN?S.hp<99.9?'hull':'heat':''})}finally{SHD.load()}},
  // a térképnek: a terv, az ok és a pontok
  look(){const q=OREG.cur();if(!q)return OREG.see=null;const o=OREG.plan(q);OREG.pts=o?C.points(o.M,o.x,o.d):null;return OREG.see={r:OREG.why(q,o),k:o?o.k:0,o}},see:null,
  // a felszínen állva vagy a mélyben; szabadesés, csörlő, felállítás közben nem
@@ -85,6 +88,8 @@ const OREG={act:0,own:0,n:0,g:1,both:0,st:'',m:null,h:'',tg:0,k:0,idle:0,wt:0,to
  floor(f){return OREG.act&&OREG.st==='S'&&OREG.h==='D'?Math.min(f,Math.max(OREG.tg,S.depth)):f},
  held(){return OREG.act===1&&OREG.st==='S'&&OREG.h==='D'&&OREG.tg-S.depth<=D.EPS},
  frame(dt){if(!OREG.act)return;if(W.PAU&&PAU.held)return;OREG.nt-=dt;if(!OREG.alive()){OREG.end();return}
+  // a páncél közben meggyengült: megáll, mielőtt a kőzet összeroppantaná (felfelé menet nem)
+  if(S.depth>0&&OREG.h!=='U'&&!NET.falling&&SHD.sq>=WRECK.CR_HOLD){OREG.halt();msg(CRH.TX.hold);return}
   if(OREG.st==='E'){if(LIFT.on()){OREG.idle=0;return}if(LIFT.k()===OREG.k&&S.depth>1){S.st='idle';OREG.next();return}OREG.stop(dt);return}
   if(OREG.st==='G'){OREG.ground(dt);return}
   if(NET.falling){OREG.idle=0;return}if(OREG.calm())return;

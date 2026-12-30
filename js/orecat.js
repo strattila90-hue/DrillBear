@@ -37,10 +37,10 @@ const OREC={
  // a fő gomb: {id, c ár (Ft) vagy 0, on megnyomható}
  next(){const g=OREC.goal();if(!g)return{id:'',c:0,on:false};const up=g.l===(S.u[g.k]|0)+1,p=OREC.price(g.k,g.l),
    id=C.next({st:!up?'later':bad(g.k,g.l)?'miss':'have',own:SMAP.own(),act:!!(W.OREG&&OREG.act),base:!!base(),r:OREC.stop(),shelf:UMT.ok(g.k,g.l),cash:S.cash>=p}),
-   c=id==='fix'?BIT.rc():id==='fuel'?OREC.fuelCost():id==='buy'?MAPDATA.COST:id==='up'?p:0;return{id,c,on:id==='fuel'?S.cash>0:id==='go'?OREG.ready():S.cash>=c}},
+   c=id==='fix'?BIT.rc():id==='mend'?BP.armC():id==='fuel'?OREC.fuelCost():id==='buy'?MAPDATA.COST:id==='up'?p:0;return{id,c,on:id==='fuel'?S.cash>0:id==='go'?OREG.ready():S.cash>=c}},
  /* a fő gomb megnyomva; igaz, ha a kereső bezárható (máshová visz) */
  act(id){const g=OREC.goal();if(!g)return false;const part=k=>{tab=1;BP.sheet=null;BP.sub='g';BP.pick(k);return true};
-  if(id==='buy')SMAP.buy();else if(id==='fuel'){const a=OREC.fuelAdd();if(a>0)fill(a/tank())}else if(id==='fix')BIT.repair(-1);
+  if(id==='buy')SMAP.buy();else if(id==='fuel'){const a=OREC.fuelAdd();if(a>0)fill(a/tank())}else if(id==='fix')BIT.repair(-1);else if(id==='mend')repair();
   else if(id==='home'){go('H');return true}else if(id==='unload'){tab=3;view();return true}
   else if(id==='bit')return part('f');else if(id==='armor')return part('h');else if(id==='up')return part(g.k);
   else if(id==='go')return OREG.start();else if(id==='halt')OREG.halt();return false}

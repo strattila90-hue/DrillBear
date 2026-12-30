@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"Die Maschine fährt von allein hin. Mit jeder Richtungstaste übernimmst du.",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Du hast das Erz! Bring es nach Hause: Die Werkstatt legt es beiseite, dann kannst du ausbauen.",
 "No more tips":"Keine Tipps mehr",
-"Show the tips again":"Tipps noch mal zeigen"
+"Show the tips again":"Tipps noch mal zeigen",
+"Repair the armor":"Panzerung reparieren",
+"The armor is damaged and would not hold down there: repair it first.":"Die Panzerung ist beschädigt und würde dort unten nicht halten: erst reparieren.",
+"This depth needs stronger armor.":"Für diese Tiefe brauchst du eine stärkere Panzerung."
 };
 })(typeof window!=='undefined'?window:globalThis);

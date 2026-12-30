@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"الآلة تذهب إلى هناك وحدها. أي زر اتجاه يعيد إليك القيادة.",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"حصلت على الخام! خذه إلى القاعدة: ستحتفظ به الورشة ثم يمكنك الترقية.",
 "No more tips":"لا مزيد من النصائح",
-"Show the tips again":"إظهار النصائح مجددًا"
+"Show the tips again":"إظهار النصائح مجددًا",
+"Repair the armor":"إصلاح الدرع",
+"The armor is damaged and would not hold down there: repair it first.":"الدرع متضرر ولن يصمد في الأسفل: أصلحه أولًا.",
+"This depth needs stronger armor.":"يحتاج هذا العمق إلى درع أقوى."
 };
 })(typeof window!=='undefined'?window:globalThis);

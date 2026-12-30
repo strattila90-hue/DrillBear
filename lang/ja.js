@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"機械が自動で向かいます。方向ボタンでいつでも操作を引き継げます。",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"鉱石がそろいました！基地へ運ぶと工房が取り置き、強化できます。",
 "No more tips":"ヒントはもう不要",
-"Show the tips again":"ヒントをもう一度"
+"Show the tips again":"ヒントをもう一度",
+"Repair the armor":"装甲を修理",
+"The armor is damaged and would not hold down there: repair it first.":"装甲が傷んでいて、下では持ちません。先に修理してください。",
+"This depth needs stronger armor.":"この深さにはもっと強い装甲が必要です。"
 };
 })(typeof window!=='undefined'?window:globalThis);

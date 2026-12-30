@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"मशीन वहाँ खुद जाती है। कोई भी दिशा बटन दबाकर नियंत्रण लें।",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"अयस्क मिल गया! इसे घर ले जाएँ: कार्यशाला इसे अलग रख देगी, फिर सुधार करें।",
 "No more tips":"और सुझाव नहीं",
-"Show the tips again":"सुझाव फिर दिखाएँ"
+"Show the tips again":"सुझाव फिर दिखाएँ",
+"Repair the armor":"कवच की मरम्मत",
+"The armor is damaged and would not hold down there: repair it first.":"कवच क्षतिग्रस्त है और नीचे टिक नहीं पाएगा: पहले मरम्मत करें।",
+"This depth needs stronger armor.":"इस गहराई के लिए मज़बूत कवच चाहिए।"
 };
 })(typeof window!=='undefined'?window:globalThis);

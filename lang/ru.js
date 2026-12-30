@@ -3218,6 +3218,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"Машина доедет туда сама. Любая кнопка направления вернёт тебе управление.",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"Руда есть! Отвези её домой: мастерская отложит её, и можно улучшать.",
 "No more tips":"Больше без подсказок",
-"Show the tips again":"Показать подсказки снова"
+"Show the tips again":"Показать подсказки снова",
+"Repair the armor":"Починить броню",
+"The armor is damaged and would not hold down there: repair it first.":"Броня повреждена и внизу не выдержит: сначала почини её.",
+"This depth needs stronger armor.":"Для этой глубины нужна броня покрепче."
 };
 })(typeof window!=='undefined'?window:globalThis);

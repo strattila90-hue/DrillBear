@@ -3203,6 +3203,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"机器会自动开过去。按任意方向键即可接管。",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"矿石到手！运回基地：车间会替你留好，然后就能升级。",
 "No more tips":"不再显示提示",
-"Show the tips again":"再次显示提示"
+"Show the tips again":"再次显示提示",
+"Repair the armor":"修理装甲",
+"The armor is damaged and would not hold down there: repair it first.":"装甲受损，在那么深的地方撑不住：请先修理。",
+"This depth needs stronger armor.":"这个深度需要更强的装甲。"
 };
 })(typeof window!=='undefined'?window:globalThis);

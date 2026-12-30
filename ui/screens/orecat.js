@@ -4,7 +4,7 @@
 'use strict';
 const L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu,TR=s=>W.I18N&&I18N.tr?I18N.tr(s):s,$i=id=>typeof document!=='undefined'&&document.getElementById?document.getElementById(id):null;
 const F=(s,...a)=>TR(s).replace(/\{(\d)\}/g,(m,i)=>a[i]),short=n=>TR(String(n).replace(/ \([^)]*\)$/,'')),km=(a,b)=>nf(a/1e3,1)+'–'+nf(b/1e3,1)+'\u00a0km';
-const LAB={buy:['Szkenner','Scanner'],fuel:['Tankolás','Refuel'],fix:['Fej javítása','Repair the bit'],unload:['Kirakodás','Unload'],bit:['Jobb fúrófej','Better drill bit'],armor:['Jobb páncél','Better armor'],home:['HAZA','HOME'],go:['Odafúrás','Drill there'],halt:['Átveszem','Take over'],up:['Fejlesztés','Upgrade']};
+const LAB={buy:['Szkenner','Scanner'],fuel:['Tankolás','Refuel'],fix:['Fej javítása','Repair the bit'],mend:['Páncél javítása','Repair the armor'],unload:['Kirakodás','Unload'],bit:['Jobb fúrófej','Better drill bit'],armor:['Jobb páncél','Better armor'],home:['HAZA','HOME'],go:['Odafúrás','Drill there'],halt:['Átveszem','Take over'],up:['Fejlesztés','Upgrade']};
 let t0=0;
 const LG=r=>OREG.lim?ORCC.legs(r,OREG.lim):1;
 const ORECU={

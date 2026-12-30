@@ -2467,5 +2467,8 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Megvan az érc! Vidd haza: a műhely félreteszi, és mehet a fejlesztés.":"You have the ore! Take it home: the workshop sets it aside, and you can upgrade.",
 "Több tippet nem kérek":"No more tips",
 "Értem":"Got it",
-"Útmutató újra":"Show the tips again"
+"Útmutató újra":"Show the tips again",
+"Páncél javítása":"Repair the armor",
+"Sérült a páncél, odalent nem bírná: előbb javítsd meg.":"The armor is damaged and would not hold down there: repair it first.",
+"Ehhez a mélységhez erősebb páncél kell.":"This depth needs stronger armor."
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

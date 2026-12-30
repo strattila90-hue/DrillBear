@@ -3218,6 +3218,9 @@ W.I18N_PACK={
 "The machine drives there by itself. Any direction button takes over.":"La máquina va sola hasta allí. Cualquier botón de dirección te devuelve el control.",
 "You have the ore! Take it home: the workshop sets it aside, and you can upgrade.":"¡Ya tienes el mineral! Llévalo a casa: el taller lo guarda y podrás mejorar.",
 "No more tips":"No más consejos",
-"Show the tips again":"Mostrar los consejos otra vez"
+"Show the tips again":"Mostrar los consejos otra vez",
+"Repair the armor":"Reparar el blindaje",
+"The armor is damaged and would not hold down there: repair it first.":"El blindaje está dañado y no aguantaría ahí abajo: repáralo primero.",
+"This depth needs stronger armor.":"Esta profundidad exige un blindaje más fuerte."
 };
 })(typeof window!=='undefined'?window:globalThis);
