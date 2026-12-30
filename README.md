@@ -36,7 +36,15 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.39 – more world, less dashboard
+## What's new in v8.40 – one gas gauge
+- **The gas bottle is gone** from the middle of the phone screen. The red relief button fills up with the gas instead, with the exact pressure below it.
+
+## What's new in v8.39 – follow the glowing line
+- **A red-hot line** runs through the rock from the drill tip to the ore you picked, bends and all; the same line is on the big map. It burns brighter while the machine drives itself and flares up once when it reaches the ore.
+- **You always see what you are doing:** the goal bar says it in one short sentence, with the distance left.
+- **Changed your mind?** The X on the goal bar drops the goal and opens the map, so you can pick another ore. The ore you have already drilled stays yours.
+
+## What's new in v8.38 – more world, less dashboard
 - **Tube gauges at the edges:** on phones, pressure and heat share one split brass tube on the left, cargo and drill-bit wear one on the right. Tap a tube for the large, live dial.
 - **Pressure relief button:** the foot of the left tube is a red button you can press any time; it fills up with the gas tank. The blast is much louder, with two steam jets and a shock wave on the machine.
 - **Pack button:** the foot of the right tube compresses the cargo, even while drilling: 35% less space for 12% less value.

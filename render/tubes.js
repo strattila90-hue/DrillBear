@@ -1,5 +1,5 @@
 /* render/tubes.js – v8.38: a telefonos műszerek a játékkép szélén (TUB, tulajdonosi döntés). Bal oldalt a nyomás és a hő, jobb oldalt a raktár és a fúrófej
-   egy-egy közös, középen osztott csőben. A gáz szintje a piros gombon telik (v8.39: külön palack nincs). A csőre koppintva a régi, élő képes kettős óra nyílik meg nagyban (DIAL).
+   egy-egy közös, középen osztott csőben. A gáz szintje a piros gombon telik (v8.40: külön palack nincs). A csőre koppintva a régi, élő képes kettős óra nyílik meg nagyban (DIAL).
    A keret, az üveg és a folyadék egyszer sül; képkockánként csak a változott cső rajzolódik, foglalás nélkül. Az értékek a CDK.insData-ból jönnek.
    Számok: data/tubes.js, szabályok: core/gfx/tubes.js, kinézet: ui/screens/tubes.css. */
 (function(W){

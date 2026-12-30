@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Вантаж ущільнено – вільне місце: {0} (ущільнений матеріал дешевший на {1}%).",
 "PACK":"СТИСНУТИ",
 "VENT":"СКИНУТИ",
-"Pressure relief":"Скидання тиску"
+"Pressure relief":"Скидання тиску",
+"Got it, head home":"Є, їдемо додому",
+"Drilling the ore":"Бурю руду",
+"On my way · {0} to go":"Їду туди · ще {0}",
+"Follow the line · {0} to go":"Тримайся лінії · ще {0}",
+"Drop this goal":"Скасувати цю ціль",
+"Which ore shall we look for?":"Яку руду шукаємо?"
 };
 })(typeof window!=='undefined'?window:globalThis);

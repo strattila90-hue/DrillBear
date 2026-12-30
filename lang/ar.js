@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} تم ضغط المخزن – المساحة المتاحة: {0} (سعر المادة المضغوطة أقل بنسبة {1}%).",
 "PACK":"ضغط",
 "VENT":"تنفيس",
-"Pressure relief":"تخفيف الضغط"
+"Pressure relief":"تخفيف الضغط",
+"Got it, head home":"حصلنا عليه، لنعد إلى القاعدة",
+"Drilling the ore":"أحفر الخام",
+"On my way · {0} to go":"في الطريق · بقي {0}",
+"Follow the line · {0} to go":"اتبع الخط · بقي {0}",
+"Drop this goal":"إلغاء هذا الهدف",
+"Which ore shall we look for?":"أي خام نبحث عنه؟"
 };
 })(typeof window!=='undefined'?window:globalThis);

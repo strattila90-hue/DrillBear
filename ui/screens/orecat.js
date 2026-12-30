@@ -11,11 +11,13 @@ const ORECU={
  // megnyitás: k, l az alkatrész és a szint; nélkülük a mentett cél, vagy az első hiányzó érc
  open(k,l){if(typeof tab!=='undefined'&&tab!==0){tab=0;view()}if(!SMAP.on())SMAP.toggle();SMAP.open();if(!SMAP.open_)return;if(OREF.off()){ORECU.draw();return}
   if(k)OREC.set(k,l);else if(!OREC.goal()){const o=OREC.first(),q=o&&OREC.uses(o)[0];if(q)OREC.set(q.k,q.l)}ORECU.look()},
+ // a célsáv X-e: a térkép kiválasztott cél nélkül, a játékos választ
+ ask(){if(typeof tab!=='undefined'&&tab!==0){tab=0;view()}if(!SMAP.on())SMAP.toggle();ORECU.none='';ORECU.free=1;SMAP.open();if(SMAP.open_)ORECU.look()},free:0,
  // egy érc a katalógusból; ugyanannak az ércnek a másik alkatrésze
  ore(o){const g=OREC.goal(),A=OREC.uses(o);if(!A.length){S.og=null;ORECU.none=o;ORECU.look();return}const q=A.find(p=>g&&p.k===g.k)||A[0];OREC.set(q.k,q.l);ORECU.look()},none:'',
  part(k){const g=OREC.goal(),q=g&&OREC.uses(g.o).find(p=>p.k===k);if(q){OREC.set(q.k,q.l);ORECU.look()}},
  // a cél megkeresése és a térkép odaállítása
- look(){if(OREC.goal())ORECU.none='';OREC.look();SMAP.sel=null;ORECU.draw();SMAP.info();ORECU.frame();SMAP.lim();SMAP.big()},
+ look(){if(OREC.goal()){ORECU.none='';ORECU.free=0}OREC.look();SMAP.sel=null;ORECU.draw();SMAP.info();ORECU.frame();SMAP.lim();SMAP.big()},
  frame(){const R=OREF.res,q=OREF.mark(),v=SMAP.v,c=$i('sciBc'),as=c&&c.clientWidth?c.clientHeight/c.clientWidth:1;v.fol=!R;if(!R)return;if(R.r==='dep'&&q){v.x=(S.x+OREFC.cx(q))/2;v.d=(Math.max(0,S.depth)+q.d)/2;v.span=PHX.clamp(Math.max(Math.abs(OREFC.cx(q)-S.x)+q.s,Math.abs(q.d-Math.max(0,S.depth))/Math.max(.3,as))*D.FIT,MAPDATA.SPAN[0],MAPDATA.SPAN[1]);if(c&&c.clientHeight<D.LOW_PX)v.d+=v.span*as*D.LOW_UP;/* alacsony térképen a gombok alul sorban állnak: feljebb kerül a kép */
    if(Math.abs(q.d-S.depth)>v.span*as){v.x=OREFC.cx(q);v.d=q.d;v.span=Math.min(v.span,Math.max(q.s*4,MAPDATA.SPAN_BIG))}}
   else if(R.r==='lay'&&W.OREG&&OREG.see&&OREG.see.o){const e=OREG.see.o.M.at(-1),d=Math.max(0,S.depth);v.x=(S.x+e.x)/2;v.d=(d+e.d)/2;v.span=PHX.clamp(Math.max(Math.abs(e.x-S.x),Math.abs(e.d-d)/Math.max(.3,as))*D.FIT,MAPDATA.SPAN[0],MAPDATA.SPAN[1])}
@@ -29,7 +31,7 @@ const ORECU={
  gain(k,l){const p=BP.part(k),t=p&&p.t(),a=t&&t[l-1],b=t&&t[l];if(!b)return'';const x=String(p.st(a)).split(' · ')[0],y=String(p.st(b)).split(' · ')[0],f=e=>p.u==='kg'?fk(p.v(e)):nf(p.v(e))+' '+p.u;return`<em>${(p.lab||[]).length===1?f(a):TR(x)} {i:arr} ${(p.lab||[]).length===1?f(b):TR(y)}</em>`},
  // [cím, mire, hol, út] a kiválasztott célhoz
  rows(){const r=ORECU.rows0();r[3]=r[3].replace(/\.{2,}/g,'.');return r},
- rows0(){const g=OREC.goal();if(!g)return ORECU.none?[TR(ORECU.none),TR(L('Minden fejlesztésed megvan ebből.','You already have every upgrade that uses it.')),'','']:[TR(L('Minden érc megvan a következő fejlesztésekhez.','You have all the ore for the next upgrades.')),'','',''];
+ rows0(){const g=OREC.goal();if(!g)return ORECU.none?[TR(ORECU.none),TR(L('Minden fejlesztésed megvan ebből.','You already have every upgrade that uses it.')),'','']:ORECU.free&&OREC.first()&&OREC.state(OREC.first())==='miss'?[TR(L('Melyik ércet keressük?','Which ore shall we look for?')),'','','']:[TR(L('Minden érc megvan a következő fejlesztésekhez.','You have all the ore for the next upgrades.')),'','',''];
   const R=OREF.res||{r:'ok'},m=OREF.need(g.k,g.l),A=OREC.uses(g.o),q=OREF.mark(),N=OREC.next().id,later=R.r==='later',nm=TR(g.o),why=OREFU.PART;
   const head=later?F(L('{0}: később kell','{0}: needed later'),nm):m>1e-6?F(L('{0}: még {1} kell','{0}: {1} more needed'),nm,fk(m)):F(L('{0}: megvan, ami kell','{0}: you have enough'),nm);
   const par=(A.length>1?`<span class="ocQ">${A.map(p=>`<button type="button" class="du-ctl ocP${p.k===g.k?' on':''}" data-a="part" data-k="${p.k}" aria-pressed="${p.k===g.k}">${WSP.icon(p.k,p.l)}<b class="ocV">${TR(why[p.k])}</b></button>`).join('')}</span>`:'')+`<span>${TR(why[g.k])}, ${F(L('{0}. szint','level {0}'),g.l+1)}: ${ORECU.gain(g.k,g.l)}</span>`;

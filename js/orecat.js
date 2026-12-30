@@ -12,6 +12,8 @@ const OREC={
  // a kiválasztott cél, vagy null; ami közben megépült, már nem cél
  goal(){if(!S.og)return null;const q=C.fix(S.og);if(!q||q.l<=(S.u[q.k]|0)){S.og=null;return null}return q},
  set(k,l){const o=UMTC.mat(l);S.og=o?{k,l,o}:null;return OREC.goal()},
+ // a cél elvetése: az automata megáll, a vonal és a nyíl eltűnik; a kifúrt érc és a telér megmarad
+ drop(){if(W.OREG){OREG.halt();OREG.see=OREG.pts=null}S.og=null;OREF.res=null;try{save()}catch(e){}},
  state(o){return C.state(o,S.u,bad)},
  // az érchez tartozó alkatrészek: a következő szintek, hiányzók elöl; ha csak később kell: az első ilyen alkatrész
  uses(o){return C.uses(o,S.u,bad)},

@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} माल दबाया गया – खाली जगह: {0} (दबी सामग्री की कीमत {1}% कम)।",
 "PACK":"दबाएँ",
 "VENT":"दाब छोड़ें",
-"Pressure relief":"दाब कम करें"
+"Pressure relief":"दाब कम करें",
+"Got it, head home":"मिल गया, घर चलो",
+"Drilling the ore":"अयस्क खोद रहा हूँ",
+"On my way · {0} to go":"रास्ते में · {0} बाकी",
+"Follow the line · {0} to go":"रेखा पर चलें · {0} बाकी",
+"Drop this goal":"यह लक्ष्य छोड़ें",
+"Which ore shall we look for?":"कौन सा अयस्क ढूँढें?"
 };
 })(typeof window!=='undefined'?window:globalThis);

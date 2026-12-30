@@ -48,7 +48,9 @@ const OREG={act:0,own:0,n:0,g:1,both:0,st:'',m:null,h:'',tg:0,k:0,idle:0,wt:0,to
  /* bírja-e a páncél a d mélységet: '' igen, 'heat' ép páncéllal sem, 'hull' csak a sérülés miatt nem (js/shield.js terhelés, data/wreck.js CR_WARN) */
  holds(d){if(!(d>0)||S.sbx)return'';const h=H[S.u.h];try{return at(d,()=>{const c=calc();return c.Tm>h[1]||c.P>h[2]?'heat':SHD.load()>=WRECK.CR_WARN?S.hp<99.9?'hull':'heat':''})}finally{SHD.load()}},
  // a térképnek: a terv, az ok és a pontok
- look(){const q=OREG.cur();if(!q)return OREG.see=null;const o=OREG.plan(q);OREG.pts=o?C.points(o.M,o.x,o.d):null;return OREG.see={r:OREG.why(q,o),k:o?o.k:0,o}},see:null,
+ look(){const q=OREG.cur();if(!q)return OREG.see=null;const o=OREG.plan(q);OREG.pts=o?C.points(o.M,o.x,o.d):null;OREG.see={r:OREG.why(q,o),k:o?o.k:0,o};if(OREG.see.r==='cave'){const c=OREG.cave(o.M,o.x,o.d,o.sk);if(c)OREG.pts=OREG.upto(OREG.pts,c.s)}return OREG.see},
+ // a pontsor első s métere (a kikerülhetetlen üregig)
+ upto(P,s){const R=[P[0],P[1]];for(let i=2;i<P.length;i+=2){const l=Math.hypot(P[i]-P[i-2],P[i+1]-P[i-1]);if(l>=s){const u=l>0?Math.max(0,s)/l:0;R.push(P[i-2]+(P[i]-P[i-2])*u,P[i-1]+(P[i+1]-P[i-1])*u);break}R.push(P[i],P[i+1]);s-=l}return R},see:null,
  // a felszínen állva vagy a mélyben; szabadesés, csörlő, felállítás közben nem
  ready(){return!(NET.falling||W.WIN&&WIN.on()||W.LIFT&&LIFT.on()||W.SFP&&SFP.on()||W.DMG&&DMG.gone&&DMG.gone())&&S.st!=='H'},
  // ---- indulás, vége

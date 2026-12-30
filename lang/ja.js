@@ -3210,6 +3210,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} 貨物室を圧縮 – 空き容量：{0}（圧縮した素材の価格は{1}%安くなります）。",
 "PACK":"圧縮",
 "VENT":"減圧",
-"Pressure relief":"圧力を逃がす"
+"Pressure relief":"圧力を逃がす",
+"Got it, head home":"手に入れた、帰ろう",
+"Drilling the ore":"鉱石を掘削中",
+"On my way · {0} to go":"向かっています · あと{0}",
+"Follow the line · {0} to go":"線をたどって · あと{0}",
+"Drop this goal":"この目標をやめる",
+"Which ore shall we look for?":"どの鉱石を探しますか？"
 };
 })(typeof window!=='undefined'?window:globalThis);

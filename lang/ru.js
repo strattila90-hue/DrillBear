@@ -3225,6 +3225,12 @@ W.I18N_PACK={
 "{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Груз уплотнён – свободное место: {0} (уплотнённый материал дешевле на {1}%).",
 "PACK":"СЖАТЬ",
 "VENT":"СБРОС",
-"Pressure relief":"Сброс давления"
+"Pressure relief":"Сброс давления",
+"Got it, head home":"Есть, едем домой",
+"Drilling the ore":"Бурю руду",
+"On my way · {0} to go":"Еду туда · ещё {0}",
+"Follow the line · {0} to go":"Держись линии · ещё {0}",
+"Drop this goal":"Отменить эту цель",
+"Which ore shall we look for?":"Какую руду ищем?"
 };
 })(typeof window!=='undefined'?window:globalThis);
