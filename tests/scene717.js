@@ -7,9 +7,9 @@ const root=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(root,f),'ut
 // WebP-fejléc: VP8X (kiterjesztett) vagy VP8 / VP8L -> szélesség, magasság
 const wp=f=>{const b=fs.readFileSync(path.join(root,f));if(b.toString('latin1',0,4)!=='RIFF'||b.toString('latin1',8,12)!=='WEBP')return null;const c=b.toString('latin1',12,16);
  if(c==='VP8X')return[1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];if(c==='VP8L'){const v=b.readUInt32LE(21);return[(v&16383)+1,((v>>14)&16383)+1]}if(c==='VP8 ')return[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383];return null};
-t('adatok és fájlok: fagyasztott SCNDATA; mind a 9 kép WebP a megadott méretben; az sw.js alap-listáján (offline) a két modullal; a betöltési sorrend',()=>{
+t('adatok és fájlok: fagyasztott SCNDATA; mind a 12 kép WebP a megadott méretben; az sw.js alap-listáján (offline) a két modullal; a betöltési sorrend',()=>{
  const g=boot(),D=g.sb.SCNDATA,sw=rd('sw.js'),ix=rd('index.html');ok(Object.isFrozen(D)&&Object.isFrozen(D.WS)&&Object.isFrozen(D.FILES));
- const all=Object.entries(D.FILES).concat([['panel',D.PANEL]]);eq(all.length,9);
+ const all=Object.entries(D.FILES).concat([['panel',D.PANEL]]);eq(all.length,12);
  for(const [k,f] of all){const p=D.DIR+f,s=wp(p);ok(s,'WebP: '+f);eq(s.join(),D.SIZE[k].join(),f);ok(sw.includes("'"+p+"'"),'sw: '+f)}
  eq(D.SIZE.panel.join(),'2046,1246','a panelkeret körbevágva, nem nyújtva');ok(sw.includes("'data/scene.js'")&&sw.includes("'render/scene.js'"));
  const i=s=>ix.indexOf('<script src="'+s+'"></script>');ok(i('js/gfxbase.js')>0&&i('js/gfxbase.js')<i('data/scene.js')&&i('data/scene.js')<i('render/scene.js'))});
@@ -20,7 +20,7 @@ t('műhely: a kép a sütési sávban, a tábla, az ablakok és a lámpa a képe
 t('tartalék: kép nélkül minden ág a régi rajzot hagyja (false), nem dob; a hibás kép nem töltődik újra',()=>{
  const g=boot(),S=g.sb.SCN,x={drawImage(){throw new Error('nem rajzolhat')},fill(){throw new Error('nem')}};
  eq(S.stars(x,800,300,.2),false);eq(S.tun(x),false);eq(S.ws({addChild(){throw 0}},{},m=>m,z=>z,true,null),false);eq(S.sky(),false);
- const imgs=[];g.sb.Image=class{constructor(){imgs.push(this)}};S.I={};S.n=0;S.loading=0;eq(S.load(),8);eq(S.load(),0,'betöltés közben nem indul újra');
+ const imgs=[];g.sb.Image=class{constructor(){imgs.push(this)}};S.I={};S.n=0;S.loading=0;eq(S.load(),11);eq(S.load(),0,'betöltés közben nem indul újra');
  for(const im of imgs)im.onerror();eq(S.loading,0);eq(S.load(),0,'hiba után nincs ismételt kérés');ok(!S.ok('ws'))});
 t('csillagok és járatfal: a kész képpel a rajz foglalás nélküli; a csillagok áttetszősége a napszakkal, a minta a világhoz rögzítve',()=>{
  const g=boot(),S=g.sb.SCN,D=g.sb.SCNDATA;const im={ok:true,width:2048,height:512};S.I.stars=im;S.I.tun={ok:true,width:512,height:512};S.on=true;

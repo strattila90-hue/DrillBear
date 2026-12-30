@@ -20,7 +20,7 @@ const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:
    im.onload=()=>{SCN.loading--;im.ok=true;SCN.n++;SCN.ver++;SCN.loaded(k)};im.onerror=()=>{SCN.loading--};im.src=D.DIR+D.FILES[k]}return c},
  ok(k){const im=SCN.I[k];return!!(SCN.on&&im&&im.ok&&im.width>0)},
  // betöltés után: a sütött képek érvénytelenítése (újrasütés a következő képkockákban)
- loaded(k){try{if(k==='ws'||k==='wsl'||k==='road'){if(W.GSURF)GSURF.ver++}
+ loaded(k){try{if(k==='ws'||k==='wsl'||k==='road'||k==='yg'||k==='yf'||k==='yp'){if(W.GSURF)GSURF.ver++}
   else if(k==='tun'){SCN.pat=null;if(W.WCH&&WCH.flush)WCH.flush()}
   else if(k==='mine'||k==='cloud'){SCN.app=null}}catch(e){}},
  // ---- égbolt: a sziluett és a felhőatlasz a GSURF sprite-jaira (új Pixi-példánynál újra) ----

@@ -74,7 +74,7 @@ const S={err:'',n:0,band,mead,D:0,top:0,on:false,bk:15,
  draw(x,Ys,w,h,rx,cx,K,day,ts){const t=D();S.on=false;S.D=0;if(!t||!(K>0)||!Number.isFinite(K)||!Number.isFinite(Ys)||!Number.isFinite(rx))return;
   const Dp=cl(t.DEPTH_M*t.OBL*K,t.DMIN,t.DMAX),top=Ys-Dp;if(Ys<-4||top>h)return;S.D=Dp;S.top=top;S.on=true;
   S.bk=Math.round(cl(Number.isFinite(day)?day:1,0,1)*15);const C=pal(S.bk),N=t.BANDS;
-  const im=mead(S.bk);if(im){S.paint(x,im,Ys,w,rx,cx,K,Dp,top,C);return}/* amíg a kép nincs meg: a régi, sávos talaj */
+  if(W.SYARD&&SYARD.A>=1)return;/* v8.25: a bázison a homokos udvar takarja (render/yard.js) */const im=mead(S.bk);if(im){S.paint(x,im,Ys,w,rx,cx,K,Dp,top,C);return}/* amíg a kép nincs meg: a régi, sávos talaj */
   for(let i=0;i<N;i++){const y0=top+Dp*i/N;x.fillStyle=C.band[i];x.fillRect(0,Math.floor(y0),w,Math.ceil(Dp/N)+1)}
   x.fillStyle='rgba(0,0,0,.22)';x.fillRect(0,top,w,Dp*.1);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(0,top+Dp*.1,w,Dp*.1);// árnyék a távoli erdősáv tövében
   const fb=1-t.PAR,B0=t.BASE[0],B1=t.BASE[1];

@@ -60,9 +60,9 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
   {const cw=D.CLOUD_W,ca=D.CLOUD_A[0]+(D.CLOUD_A[1]-D.CLOUD_A[0])*day,span=w+cw*2,ga=x.globalAlpha;x.globalAlpha=ca;
    for(let i=0;i<D.CLOUD_N;i++){const q=md(i*D.CLOUD_GAP-rx*K*D.CLOUD_PAR+S.t*D.CLOUD_V,span)-cw,y=Ys-D.CLOUD_Y0-i*D.CLOUD_DY;x.drawImage(cO.c,i*cO.tw,0,cO.tw,cO.th,q-cw/2,y-cw/4,cw,cw/2);n++}x.globalAlpha=ga}
   // rétegek: egy kivágott drawImage rétegenként (a parallaxis a forrás eltolása)
-  const tmp=SKB.T;for(let i=0;i<4;i++){const o=SKB.L[i];SKB.dim(i,zo,C,tmp);const r=tmp.th/o.th;if(!(r>0))continue;
+  /* v8.25: a bázison a homokos udvar és a gyársor van a helyükön (render/yard.js) */const tmp=SKB.T,ya=W.SYARD?1-SYARD.A:1,g1=x.globalAlpha;x.globalAlpha=g1*ya;if(ya>0)for(let i=0;i<4;i++){const o=SKB.L[i];SKB.dim(i,zo,C,tmp);const r=tmp.th/o.th;if(!(r>0))continue;
    const y=Ys-tmp.th+C.DY[i]*tmp.sc,sx=md(rx*K*C.PF[i]/r,o.tw),vw=w/r,sw=Math.min(vw,o.n*o.tw-sx);if(!(sw>0))continue;
-   x.drawImage(o.c,sx*o.k,0,sw*o.k,o.c.height,0,y,sw*r,o.c.height/o.k*r);n++}
+   x.drawImage(o.c,sx*o.k,0,sw*o.k,o.c.height,0,y,sw*r,o.c.height/o.k*r);n++}x.globalAlpha=g1;
   SKB.st.draws=n;S.sOn=true;S.st.sky++;return true}
 };
 // ---- v7.16 F1 noGC: a Canvas2D ég- és domb-ág segédei (index.html drawF, 1. szakasz) ----

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""DrillBear™ – v8.24: az üledékréteg képe (assets/gfx/layer_01_uledek.png).
+"""DrillBear™ – v8.24: szürkébb, kavicsos üledékréteg. NEM ez van a játékban: v8.25-től (tulajdonosi döntés) az eredeti barna festmény,
+a tools/sediment_src.png másolata az assets/gfx/layer_01_uledek.png.
 Az eredeti festett homokkőből (tools/sediment_src.png) indul: szürkébb, törésekkel eltolt rétegek, közöttük kavicslencsék.
-Minden irányban ismételhető; véletlen csak rögzített maggal. Futtatás: python3 tools/sediment.py [ki.png]"""
+Minden irányban ismételhető; véletlen csak rögzített maggal. Futtatás: python3 tools/sediment.py ki.png"""
 import sys, os
 import numpy as np
 from PIL import Image
 from scipy.ndimage import map_coordinates, gaussian_filter
 D = os.path.dirname(os.path.abspath(__file__)); N = 512; K = 2; M = N*K
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(D, '..', 'assets', 'gfx', 'layer_01_uledek.png')
+OUT = sys.argv[1]
 R = np.random.default_rng(824)
 Y, X = np.mgrid[0:M, 0:M].astype(float)
 def noise(s, seed, ax=1.):
