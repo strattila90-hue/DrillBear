@@ -29,6 +29,11 @@ body.sciOn #tub .tbR{bottom:calc(var(--hb,0px) + 164px)}
 #tub .tbO:not(:last-child):has(+.tuV){margin-bottom:0}
 #tub .tuV{position:static;flex:0 0 54px;width:46px;margin:-2px 0 2px;padding:4px;border-radius:7px 7px 23px 23px;background:linear-gradient(90deg,#5a3a14,#f0cf8d 22%,#b28a4d 50%,#6b4a20 80%,#2a1906);box-shadow:0 0 0 1px #1c1108,0 3px 5px #000b}
 #tub .tuV>i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;border-radius:4px 4px 19px 19px;background:linear-gradient(90deg,#6e130a,#e2432b 30%,#c42e1a 60%,#5c0f08);box-shadow:inset 0 2px 1px #ffb09a99,inset 0 -5px 5px #3a0804,0 0 0 1.5px #1a0805;transition:transform .08s,filter .08s}
+/* a gomb alulról telik, ahogy a gáztartály (--g, %) */
+#tub #tuV>i{position:relative;overflow:hidden}
+#tub #tuV>i::before{content:'';position:absolute;inset:0;background:#2a0502b8;clip-path:inset(0 0 var(--g,0%) 0)}
+#tub #tuV svg{position:relative}
+#tbGV{--c:#7ddc7a}#tbGV.s1{--c:#ffc04a}
 #tub .tuV svg{width:30px;height:30px;fill:none;stroke:#fff3dc;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #000a)}
 #tub .tuV:active>i{transform:translateY(2px);filter:brightness(.8);box-shadow:inset 0 3px 6px #2a0502,0 0 0 1.5px #1a0805}
 #tub .tuV.go>i{filter:brightness(1.35) saturate(1.1)}
@@ -37,18 +42,13 @@ body.sciOn #tub .tbR{bottom:calc(var(--hb,0px) + 164px)}
 #tub .tuP.off>i{filter:saturate(.35) brightness(.62)}
 #tub .tuP.go>i{transform:translateY(2px);filter:brightness(1.3)}
 #tub .tbN{flex:none;margin-bottom:3px;max-width:66px;text-align:center;font:700 12px/13px var(--font-body);letter-spacing:-.03em;color:#ffd0a8;text-shadow:0 1px 2px #000,0 0 5px #000}
-/* a fekvő gázpalack */
-#tub .tbG{left:50%;top:42px;width:190px;height:44px;margin-left:-95px;border-radius:14px}
-#tub .tbG>canvas{display:block;width:190px;height:32px;margin-top:6px;filter:drop-shadow(0 3px 4px #000c)}
-#tub .tbG>b{position:absolute;left:46px;width:85px;top:17px;text-align:center;white-space:nowrap;font:700 12px/14px var(--font-body);letter-spacing:-.02em;color:#f3ead6;text-shadow:0 1px 2px #000,0 0 3px #000}
-#tub .tbG.full>b{color:#fff}
 /* a nagy, élő képes óra a csőre koppintva */
-#tbC{position:absolute;left:66px;right:66px;top:92px;height:150px;pointer-events:auto;border-radius:8px;box-shadow:0 8px 22px #000d}
+#tbC{position:absolute;left:66px;right:66px;top:82px;height:150px;pointer-events:auto;border-radius:8px;box-shadow:0 8px 22px #000d}
 #tbC>canvas{display:block;width:100%;height:100%;cursor:pointer}
 #tub #tbC>.xb{position:absolute!important;top:-30px!important;right:-22px!important;margin:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #8a6424;background:#1c1510;color:#ffe2a4}
 body.cin #tub,body.ckon #tub,body.rgOn #tub{display:none!important}
 /* alacsony telefon: feljebb kezdődik, az érték előtt színes pont áll, név nélkül */
-@media (max-height:720px){#tub .tbT{top:8px}#tub .tbG{top:2px}#tbC{top:52px;height:128px}
+@media (max-height:720px){#tub .tbT{top:8px}#tbC{top:42px;height:128px}
 #tub .tbV small{display:none}#tub .tbV b{font-size:12px}#tub .tbV b::before{content:'';display:inline-block;width:7px;height:7px;margin-inline-end:2px;border-radius:50%;background:var(--c)}
 #tub .tbT{bottom:calc(var(--hb,0px) + 78px)}body.sciOn #tub .tbR{bottom:calc(var(--hb,0px) + 154px)}
 body.sciOn #tub .tbR .tbN{display:none}body.sciOn #tub .tbR .tuV{flex-basis:46px}}
