@@ -43,7 +43,7 @@ const ORECU={
  // csak akkor ír, ha változott
  draw(){const e=$i('smO');if(!e||!W.SMAP)return;const h=ORECU.body();if(e._h===h)return;e._h=h;e.innerHTML=h;e.hidden=!h;ORECU.fit(e)},
  // a hosszú feliratok kicsinyítése a csempén belül (12 nyelv)
- fit(e){if(!e.querySelectorAll)return;const A=e.querySelectorAll('.ocT span,.ocT small'),n=A.length,R=[];for(let i=0;i<n;i++){const w=A[i].scrollWidth,v=A[i].clientWidth;R.push(v>0&&w>v?v/w*.98:1)}for(let i=0;i<n;i++)if(R[i]<1)A[i].style.fontSize=(12*Math.max(.7,R[i])).toFixed(1)+'px'},
+ fit(e){if(!e.querySelectorAll)return;const A=e.querySelectorAll('.ocT span,.ocT small'),n=A.length,R=[];for(let i=0;i<n;i++){const w=A[i].scrollWidth,v=A[i].clientWidth;R.push(v>0&&w>v?v/w*.98:1)}for(let i=0;i<n;i++)if(R[i]<1)A[i].style.fontSize=(12*Math.max(.64,R[i])).toFixed(1)+'px'},
  // nyitott keresőnél másodpercenként: útvonal és feliratok
  tick(dt){t0-=dt;if(t0>0)return;t0=D.TICK_S;if(OREF.off())return;if(OREF.res&&OREF.res.r==='dep'&&W.OREG&&!OREG.act&&OREF.mark())OREG.look();ORECU.draw()},
  act(id){const c=OREC.act(id);if(c)SMAP.close();else if(SMAP.open_)ORECU.look()},
