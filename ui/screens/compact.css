@@ -20,6 +20,10 @@ html.tub.cdkon .cdk .joy.kpad .kpB b,html.tub.cdkon .cdk .joy.kpad .kpB b .icn{h
 html.tub.cdkon .cdk .c-brk{padding-top:6px!important;padding-bottom:4px!important}
 html.tub.cdkon .cdk .c-drl>.dDr,html.tub.cdkon .cdk .c-drl>.dWb{flex:1 1 0!important;overflow:hidden}
 html.tub.cdkon .cdk .c-drl .dRp,html.tub.cdkon .cdk .c-drl small,html.tub.cdkon .cdk .c-drl b{line-height:14px!important}
+/* az AUTO / KÉZI gomb érintési területe a sorból is kilóg: legalább 44 képpont */
+html.tub.cdkon .cdk .c-drl>.dWb{overflow:visible!important}
+html.tub.cdkon .cdk #dWbM{position:relative!important;z-index:3!important;overflow:visible!important}
+html.tub.cdkon .cdk #dWbM::after{content:""!important;position:absolute!important;inset:-20px -6px -10px!important}
 /* kézi terhelésnél a csúszka a KÉZI gomb mellett, egy sorban marad, az érintési területe kilóg a sorból */
 html.tub.cdkon .cdk .c-drl>.dWb:not(.au){position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:15px 15px!important;align-content:center!important;align-items:center!important;overflow:visible!important}
 html.tub.cdkon .cdk .dWb:not(.au)>input{width:100%!important;min-width:0!important;height:40px!important;margin-block:-13px!important}
