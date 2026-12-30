@@ -44,7 +44,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   const a=C.alpha(V.rx);if(!(a>0))return 0;
   const Z=W.ZM,k=Math.min(D.K_MAX,((W.THEME&&THEME.dpw)||1)*(V.zo>0&&Number.isFinite(V.zo)?V.zo:1)*(Z&&Z.az>0?Z.az:1)),key=Y.key(V);Y.K=K;let miss=false,left=1;
   for(let i=0;i<NL;i++){const o=Y.L[i],old=o.key!==key||((i<2||i===SL)&&Math.abs(o.k/k-1)>D.K_TOL);if(old&&left>0){left--;if(i<2)Y.bakeG(i,key,k);else if(i===SL)Y.bakeS(key,k);else Y.bakeP(i,key)}if(o.key<0)miss=true}
-  if(miss)return 0;return Y.A=a},
+  if(left>0&&W.YGATE)YGATE.frame(key);if(miss)return 0;return Y.A=a},
  // az udvar: homok, gyársor, vágányok, tárgyak – hátulról előre
  // a terep magassága a kamera szintjéhez képest (m)
  e(m){return W.HILL?HILL.E(m)-HILL.e0:0},
@@ -74,7 +74,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   Y.line(x,Ys,w,rx,cx,K);
   // tárgyak
   for(let i=0;i<D.FAR_PROPS.length;i++)Y.prop(x,D.FAR_PROPS[i],Ys,w,rx,cx,K);
-  {const at=!hill||!(Math.abs(W.HILL?HILL.e0:0)>D.SLICE.E0),B=at&&W.SITEB&&SITEB.begin(V)?SITEB:null,F=at&&W.FRB&&FRB.begin(V)?FRB:null;let st=!F;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);if(!st&&p[2]<W.FRBD.SH_Y){if(B)B.upto(x,W.FRBD.SH_Y);F.still(x);st=true}Y.prop(x,p,Ys,w,rx,cx,K)}if(B)B.upto(x,0);if(F){if(!st)F.still(x);F.draw(x)}}
+  {const at=!hill||!(Math.abs(W.HILL?HILL.e0:0)>D.SLICE.E0),B=at&&W.SITEB&&SITEB.begin(V)?SITEB:null,F=at&&W.FRB&&FRB.begin(V)?FRB:null,G=W.YGATE&&YGATE.begin()?YGATE:null;let st=!F;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);if(!st&&p[2]<W.FRBD.SH_Y){if(B)B.upto(x,W.FRBD.SH_Y);F.still(x);st=true}if(G)G.upto(x,p[2],Ys,w,rx,cx,K);Y.prop(x,p,Ys,w,rx,cx,K)}if(B)B.upto(x,0);if(F&&!st)F.still(x);if(G){G.upto(x,0,Ys,w,rx,cx,K);if(F){G.rail(x,1,Ys,w,rx,cx,K);G.rail(x,-1,Ys,w,rx,cx,K)}}if(F)F.draw(x)}
   x.globalAlpha=g0;Y.st.draw++;return true}
 };
 W.SYARD=Y;

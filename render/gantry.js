@@ -46,11 +46,13 @@ const GANTR={bake,
  X(V,m){return V.SX?V.SX(m):V.cx+(m-V.rx)*V.K},
  back(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
   // darusín a pálya hosszában, ahol nincs vágány
-  const r0=Math.max(-20,GANTR.X(V,D.X0-L-3)),r1=Math.min(V.w+20,GANTR.X(V,W.GNDDATA.RAIL_X[0]));if(r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
-  const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;const n=W.FRB?FRB.crane(V):null;/* v8.28: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
-  const on=W.BLK?BLK(V.ts,700):Math.floor(V.ts/700)%2;x.fillStyle=on?'#ff3b2f':'#6a1410';for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*(L-1.2)*K,Y-(Z+BH+1.8)*K,.22*K,0,TAU);x.fill()}
-  if(V.day<.55&&V.lit!==false&&V.GL)V.GL.push({x:X+(-L+2.7)*K,y:Y-(Z-1.1)*K,r:3*K,c:'255,190,110',i:.35})},
- front(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
+  const YG=W.YGATE&&W.FRB&&FRB.on&&YGATE.rdy()?YGATE:null;/* v8.43: két sín és két keret a térben (render/yardgate.js) */const r0=Math.max(-20,GANTR.X(V,D.X0-L-3)),r1=Math.min(V.w+20,GANTR.X(V,W.GNDDATA.RAIL_X[0]));if(!YG&&r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
+  const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;if(YG&&YG.crane(V,G.c[0],1)){GANTR.cab(V,X,Y,K);return}const n=W.FRB?FRB.crane(V):null;/* v8.28: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
+  const on=W.BLK?BLK(V.ts,700):Math.floor(V.ts/700)%2;x.fillStyle=on?'#ff3b2f':'#6a1410';for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*(L-1.2)*K,Y-(Z+BH+(n?.2:1.8))*K,.22*K,0,TAU);x.fill()}
+  GANTR.cab(V,X,Y,K)},
+ cab(V,X,Y,K){if(V.day<.55&&V.lit!==false&&V.GL)V.GL.push({x:X+(-L+2.7)*K,y:Y-(Z-1.1)*K,r:3*K,c:'255,190,110',i:.35})},
+ front(V){GANTR.hook(V);const G=W.GANT;if(G&&G.ok&&G.here()&&V.K>0&&V.Ys>-20*V.K&&V.Ys<V.h+TOP*V.K&&W.YGATE&&W.FRB&&FRB.on)YGATE.crane(V,G.c[0],-1)},
+ hook(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
   // a farki emelőfül helye a megrajzolt gépen
   if(V.lw&&G.work()){const p=V.lw(D.LUG[0],D.LUG[1]);G.lug[0]=V.rx+(p[0]-V.cx)/K;G.lug[1]=(Y-p[1])/K+.9;G.lug[2]=1;
    if(G.hold){const w=.42*K;x.strokeStyle='#14161a';x.lineWidth=Math.max(1.5,.2*K);x.beginPath();x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]-w*1.6,p[1]);x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]+w*1.6,p[1]);x.stroke();

@@ -36,6 +36,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.43 – a gate, green trees and a bigger picture
+- **The site has an entrance:** a brick gate with a sign, barrier and guard hut, a fence, trees, hedges and grass, and a container truck on its way out.
+- **The gantry crane stands in space:** two frames on two rails, one behind the machine and one in front of it, so the machine really drives through.
+- **Drilling in looks right:** the machine sinks into a shaft mouth with a rim of loose earth. Buildings sit in the ground with a soft shadow and drifted sand.
+- **Sun and moon** rise from behind the horizon and keep their size when you zoom.
+- **Smoother turns:** the tail no longer kicks out when you change direction underground.
+- **More game, less dashboard:** the empty gaps in the phone dashboard are gone. The picture grew from 59% to 66% of the screen, on small phones from 45% to 53%.
+
 ## What's new in v8.41 – tracks with depth, nothing in the way
 - **Undercarriage in 3D:** the inner pair of crawler tracks now shows behind the outer one. Axles, cross-beams and side rails connect the two, so you can see what carries the machine.
 - **No more overlapping labels on phones:** HOME no longer covers the goal bar, the free-fall speed sits clear of the gauges, and targets outside the picture are shown in one tidy line: ore, distance to the side, depth.
