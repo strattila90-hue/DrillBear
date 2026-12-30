@@ -34,8 +34,8 @@ t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat
  /* v7.83: ez a kártyasor a Tesztüzemben él tovább */sb.TST.on=true;BP.sel='d';const H=BP.html(),m=H.match(/<button class="du-tile bpc[^"]*" style="[^"]*" onclick="BP\.pick\('d'\)"[\s\S]*?<\/button>/);ok(m,'meghajtás-kártya');
  const v=(m[0].match(/class="bpv">([^<]*)</)||[])[1]||'';ok(/MW/.test(v),'MW: '+v);ok(!/%/.test(v),'nincs %: '+v);
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
-t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v371 (a v7.25 sorai megmaradtak)',()=>{
+t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v372 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER='8\.35'/.test(rd('index.html')),'VER 7.26');
-ok(rd('sw.js').includes("V='drillup-v371'"),'sw v251')});
+ ok(/VER='8\.36'/.test(rd('index.html')),'VER 7.26');
+ok(rd('sw.js').includes("V='drillup-v372'"),'sw v251')});
 };

@@ -25,7 +25,7 @@ t('sár: a föld alatt koszolódik (fúrva gyorsabban), a felszínen tisztul, es
  for(const v of[0,.3,1]){M.v=v;const {c,n}=cvs();c.globalAlpha=1;c.globalCompositeOperation='source-over';M.paint(c);ok(!n.bad);eq(c.globalAlpha,1);eq(c.globalCompositeOperation,'source-over');if(v===0)eq(n.c,0)}});
 t('időjárás: váltakozik (nap, eső, vihar, hó), átúszik, a hó gyűlik és olvad, a villám elhalványul; minden 0..1 között',()=>{const g=boot(),H=g.sb.HWX,T=g.sb.THEMEDATA.HWX;ok(Object.isFrozen(T));eq(T.W.length,4);ok(T.DUR[0]>0&&T.DUR[1]>=T.DUR[0]&&T.TR>0);
  ok(rd('index.html').indexOf('js/hd2dweather.js')>0&&rd('sw.js').includes("'js/hd2dweather.js'"));
- const seen={};let x=1;H.rnd=()=>{x=(x*16807)%2147483647;return x/2147483647};H.set(0);for(let i=0;i<30000;i++){H.upd(.25);seen[H.kind()]=1;for(let k=0;k<4;k++)ok(H.k(k)>=0&&H.k(k)<=1+1e-9);ok(H.wet()>=0&&H.wet()<=1)}
+ const seen={};let x=1;H.rnd=()=>{x=(x*16807)%2147483647;return x/2147483647};let dy=0;H.day=()=>++dy;/* v8.36: naponta egy csapadék, ezért itt minden kérdéskor új nap van */H.set(0);for(let i=0;i<60000;i++){H.upd(.25);seen[H.kind()]=1;for(let k=0;k<4;k++)ok(H.k(k)>=0&&H.k(k)<=1+1e-9);ok(H.wet()>=0&&H.wet()<=1)}
  ok(seen.sun&&seen.rain&&seen.storm&&seen.snow,'mind előfordul: '+Object.keys(seen));
  H.set(3);H.t=1e9;H.snow=0;for(let i=0;i<400;i++)H.upd(.25);ok(H.snow>.5);H.set(0);H.t=1e9;for(let i=0;i<2000;i++)H.upd(.25);eq(H.snow,0);
  H.set(2);H.t=1e9;H.rnd=()=>.001;H.upd(.1);ok(H.fl>.9);H.rnd=()=>.99;for(let i=0;i<20;i++)H.upd(.1);ok(H.fl<.05);eq(H.wet(),1);

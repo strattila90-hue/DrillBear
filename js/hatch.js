@@ -24,7 +24,7 @@ const H=W.HATCH={off:0,wr:0/* a go() már burkolva */,idle:0,call:0/* 1: a ját�
  /* v7.30: irányparancs, amíg kint vannak: true = a parancsot a HATCH kezeli (a gép vár). Az 'idle' és a HAZA ('H') azonnal megy. */
  want(s){if(s==='idle'||s==='H'||!s){H.pend='';return false}if(!H.out()){H.pend='';return false}
   const fresh=!H.pend;H.pend=s;if(!H.call){H.call=1;if(H.ph===1){H.ph=2;H.back=0;for(let i=0;i<2;i++){const m=H.M[i];m.cig=0;if(m.s===3)m.s=4;else if(m.s===2)m.s=5;else if(m.s===1)m.s=0}}}
-  if(fresh)try{if(typeof toast==='function')toast('{i:home} A legénység visszaszáll…')}catch(e){}return true},
+  if(fresh&&W.HORN)HORN.blow();if(fresh)try{if(typeof toast==='function')toast('{i:home} A legénység visszaszáll…')}catch(e){}return true},
  fire(d){try{if(typeof go==='function')go(d)}catch(e){if(W.DBG)DBG.err='hatch: '+(e.message||e)}},
  reset(){for(let i=0;i<2;i++){const m=H.M[i];m.s=0;m.t=0;m.k=0;m.at=0;m.cig=0;m.drag=0;m.a=D.X;m.b=D.Y+D.RY;m.v=m.v1=1;m.tw=0;m.al=1}H.ph=0;H.t=0;H.back=0;H.al=1;H.idle=0;H.call=0},
  snd(o){try{if(o){if(typeof hiss==='function')hiss(.3)}if(typeof clank==='function')clank(.3)}catch(e){}},
