@@ -170,7 +170,7 @@ t('Depó angolul: a gombok és a sáv szövege fordított; a nézet osztálya é
 
 group('Z39) v5.94: Műhely egy képernyőn és design audit');
 t('Műhely: három fül, a Gépészeten a kiválasztott alkatrész és hét kis kép szinttel',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;B.all=false;S.depth=0;S.x=0;B.sub='g';B.sel='d';const h=B.html();
- eq((h.match(/role="tab"/g)||[]).length,3);ok(/class="mwP bpd"/.test(h));eq((h.match(/class="mwKi/g)||[]).length,B.parts.length+(g.sb.TRK?1:0));ok(/\d+\/\d+\. szint/.test(h),'szint');ok(!/MEGHAJTÁS · /.test(h),'a tervrajz nem ismétli a nevet')});
+ eq((h.match(/role="tab"/g)||[]).length,3);ok(/class="mwP bpd"/.test(h));eq((h.match(/class="du-ctl mwKi/g)||[]).length,B.parts.length+(g.sb.TRK?1:0));ok(/\d+\/\d+\. szint/.test(h),'szint');ok(!/MEGHAJTÁS · /.test(h),'a tervrajz nem ismétli a nevet')});
 t('Műhely: a Szervizen csak szerviz, a Modulokon a felszerelés, a Haladás-kártyák a Tudás fülön',()=>{const g=boot(),B=g.sb.BP,S=g.T.S;S.depth=0;S.x=0;B.sub='k';let h=B.html();ok(!/<details class="card wsx"/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás/.test(h));
  B.sub='m';h=B.html();ok(/Szeizmográf/.test(h));ok(!/Beszámolók|Mérföldkövek|Pályafutás|Kihívások/.test(h));const pg=B.prog();ok(/Beszámolók/.test(pg)&&/Mérföldkövek/.test(pg)&&/Pályafutás/.test(pg)&&/Kihívások/.test(pg));ok(/^<h3 class="kgH">Haladás<\/h3>/.test(pg));
  ok(/BP\.prog\(\)/.test(require('fs').readFileSync(__dirname+'/../index.html','utf8')))});

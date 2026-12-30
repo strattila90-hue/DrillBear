@@ -10,7 +10,7 @@ t('a rajzok száma egyezik a katalógus szintjeivel, és minden szint rajza más
  for(const k in D.LV){const h=new Set();for(let i=1;i<=D.LV[k];i++)h.add(rd(D.DIR+k+i+D.EXT));eq(h.size,D.LV[k],k)}});
 t('rajz és méret: normál, 0 és szélső szint, hibás bemenet',()=>{const P=boot().sb.WSP;eq(P.src('d',0),'assets/ws/d1.webp');eq(P.src('d',9),'assets/ws/d10.webp');eq(P.src('d',99),'assets/ws/d10.webp');eq(P.src('l',-3),'assets/ws/l1.webp');eq(P.src('t',NaN),'assets/ws/t1.webp');ok(P.sc('d',0)<P.sc('d',5)&&P.sc('d',5)<P.sc('d',9));eq(P.sc('d',9),1)});
 t('hét kis kép; megvehető: zöld lámpa; legfelső szinten nincs gomb',()=>{const g=boot(),S=g.T.S,BP=g.sb.BP;S.depth=0;S.x=0;BP.sub='g';BP.all=false;BP.sel='d';S.cash=0;let h=BP.html();
- eq((h.match(/class="mwKi/g)||[]).length,7);eq((h.match(/mwKi[^"]* ok"/g)||[]).length,0);ok(!/NaN|undefined|Infinity/.test(h));
+ eq((h.match(/class="du-ctl mwKi/g)||[]).length,7);eq((h.match(/mwKi[^"]* ok"/g)||[]).length,0);ok(!/NaN|undefined|Infinity/.test(h));
  S.cash=1e15;S.mt.m={'Vasérc':1e4,'Rézérc':1e3};h=BP.html();ok((h.match(/mwKi[^"]* ok"/g)||[]).length>=6);
  for(const p of BP.parts){S.u[p.k]=p.t().length-1;BP.sel=p.k;const q=BP.html();ok(/Maximális szint/.test(q)&&!/BP\.buy/.test(q),p.k);ok(!/NaN|undefined|Infinity/.test(q),p.k)}});
 t('fejlesztés: a régi rajz a kártyán marad az átalakulásig; pénz nélkül nincs átalakulás; „kevesebb mozgás” mellett sincs',()=>{const g=boot(),S=g.T.S,BP=g.sb.BP,P=g.sb.WSP;BP.all=false;S.depth=0;S.x=0;BP.sub='g';BP.sel='h';S.cash=1e9;S.mt.m={'Rézérc':100};const i=S.u.h;BP.buy();eq(S.u.h,i+1);const h=BP.html();ok(/wpold/.test(h)&&/wpsk/.test(h));ok(h.includes('assets/ws/h'+(i+1)+'.webp'));
