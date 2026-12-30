@@ -110,8 +110,8 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
  c2d(x,cx,cy,rx,ry,K,w,h){if(!ORB.ok()||!(K>0))return 0;const n=ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K,K),CW=VN.W,CH=VN.H;
   /* v7.14: legalacsonyabb minőségen (THEMEDATA.LOQ) a zseb nagyobb – a felskálázott képen is kiemelkedik */
   const LQ=W.THEME&&THEME.lo&&THEME.lo()?W.THEMEDATA.LOQ:null,zf=LQ?LQ.POCK:1;
-  for(let q=0;q<n;q++){const o=ORB.VO[q],u0=ORB.V0[q],uw=ORB.V1[q]-u0,bw=ORB.VW[q]*K*zf,bh=ORB.VH[q]*K*zf,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K;
-   x.save();x.translate(X,Y);x.rotate(ORB.VA[q]);if(ORB.VF[q]<0)x.scale(1,-1);x.drawImage(ORB.img[o>>3],(ORB.VT[q]+u0)*CW,(o&7)*CH,uw*CW,CH,(u0-.5)*bw,-bh*.5,uw*bw,bh);x.restore()}return n},
+  for(let q=0;q<n;q++){const o=ORB.VO[q],u0=ORB.V0[q],uw=ORB.V1[q]-u0,bw=ORB.VW[q]*K*zf,bh=ORB.VH[q]*K*zf,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K,cv=W.HILL?HILL.cov(ORB.VX[q],ORB.VD[q],ORB.VH[q]*.5):1;if(!(cv>0))continue;/* v8.34: a domboldalon a levegőbe kerülő darab nem látszik */
+   x.save();if(cv<1)x.globalAlpha*=cv;x.translate(X,Y);x.rotate(ORB.VA[q]);if(ORB.VF[q]<0)x.scale(1,-1);x.drawImage(ORB.img[o>>3],(ORB.VT[q]+u0)*CW,(o&7)*CH,uw*CW,CH,(u0-.5)*bw,-bh*.5,uw*bw,bh);x.restore()}return n},
  /* v7.10: fényudvar a sötétség fölött (index.html, a fények után, „lighter” keveréssel): a távoli, kis zseb is kivehető.
     Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog. Nincs foglalás:
     a meleg folt egyszer készül (gsp). */
@@ -120,8 +120,8 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
   const g=c.createRadialGradient(32,32,0,32,32,32),R=P.GLOW_RGB;g.addColorStop(0,'rgba('+R+',1)');g.addColorStop(.45,'rgba('+R+',.4)');g.addColorStop(1,'rgba('+R+',0)');c.fillStyle=g;c.fillRect(0,0,64,64);ORB.gsp=s;return s},
  glow(x,cx,cy,rx,ry,K,w,h){ORB.tick();if(!(K>0)||!x)return 0;ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K,K);const n=ORB.gn;if(!n)return 0;const sp=ORB.gsprite();if(!sp)return 0;
   const a0=x.globalAlpha,op=x.globalCompositeOperation,span=Math.max(1,P.GLOW_NONE_PX-P.GLOW_FULL_PX);x.globalCompositeOperation='lighter';
-  for(let q=0;q<n;q++){const s=ORB.GS[q]*K,f=Math.min(1,Math.max(P.GLOW_FLOOR,(P.GLOW_NONE_PX-s)/span)),z=Math.max(s*P.GLOW_K,P.GLOW_MIN_PX),X=cx+(ORB.GX[q]-rx)*K,Y=cy+(ORB.GD[q]-ry)*K;
-   x.globalAlpha=P.GLOW_A*f;x.drawImage(sp,X-z*.5,Y-z*.5,z,z)}
+  for(let q=0;q<n;q++){const s=ORB.GS[q]*K,f=Math.min(1,Math.max(P.GLOW_FLOOR,(P.GLOW_NONE_PX-s)/span)),z=Math.max(s*P.GLOW_K,P.GLOW_MIN_PX),X=cx+(ORB.GX[q]-rx)*K,Y=cy+(ORB.GD[q]-ry)*K,cv=W.HILL?HILL.cov(ORB.GX[q],ORB.GD[q],0):1;if(!(cv>0))continue;
+   x.globalAlpha=P.GLOW_A*f*cv;x.drawImage(sp,X-z*.5,Y-z*.5,z,z)}
   x.globalAlpha=a0;x.globalCompositeOperation=op;return n},
  // Pixi: ásványonként 4 változat a három atlaszból, [ásvány·4 + változat] (Pixi-példányonként egyszer; a GW.build után újra)
  pixi(Px,app){if(ORB.ptex&&ORB.papp===app)return true;if(!ORB.ok()||!Px)return false;try{const B=ORB.img.map(im=>Px.BaseTexture.from(im)),T=[];

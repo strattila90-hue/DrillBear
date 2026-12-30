@@ -653,7 +653,7 @@ t('kifogyott üzemanyag: elveszett gép, a jelentés a visszaút igényét és a
  const a=B.analyze(r);ok(/üzemanyag/.test(a.title));ok(a.how.some(w=>/automatikus visszatérés ki/.test(w)));ok(a.tips.some(w=>/ÜZEMANYAG/.test(w)))});
 t('angolul is: a jelentés szövege a nyelv szerint',()=>{const g=boot({store:{du_lang:'en'}}),B=g.sb.BB;const r={k:'impact',why:'x',t:Date.now(),d:120,rec:300,u:{h:0},abk:0,info:{v:15,tol:10,fd:50,bk:0},smp:[],log:[],ov:{s:0,hp:0},hp0:100};const a=B.analyze(r);ok(/wrecked/.test(a.title),a.title);ok(a.tips.some(w=>/FALL BRAKE ON/.test(w)))});
 group('Z21) v5.80: életmentő előrejelzés (túlterhelés, halálos zuhanás, üzemanyag) + sírkő-koppintás');
-t('túlterhelés: visszaszámlálás a páncél felmondásáig, ugyanazzal a képlettel, mint a játék; állva nincs',()=>{const g=boot(),Wr=g.sb.WRN,S=g.T.S;ok(Wr);ok(/S\.hp-=\(\.02\+r\*\.2\)\*dt/.test(require('fs').readFileSync(__dirname+'/../index.html','utf8')));
+t('túlterhelés: visszaszámlálás a páncél felmondásáig, ugyanazzal a képlettel, mint a játék; állva nincs',()=>{const g=boot(),Wr=g.sb.WRN,S=g.T.S;ok(Wr);ok(/S\.hp-=VHT\.rate\(r,S\.depth,/.test(require('fs').readFileSync(__dirname+'/../index.html','utf8')));
  S.depth=2300;S.u.h=UP.h+0;S.st='D';S.hp=50;const h=Wr.heat();ok(h&&h.r>0,'túlterhelt');near(h.ttl,50/((.02+h.r*.2)*Wr.k()),1e-6);S.set.sc=20;S.mode='drill';eq(Wr.k(),20);S.mode='travel';eq(Wr.k(),3);S.st='H';eq(Wr.k(),1,'hazafelé valós idő');S.st='D';S.mode='';S.set.sc=1;eq(Wr.pick(),null,'3 percnél több idő: még nincs sáv');
  S.hp=10;let w=Wr.pick();ok(w&&w.k==='heat'&&w.lv===2&&/mp múlva felmond/.test(w.t),w&&w.t);S.hp=1;w=Wr.pick();eq(w.lv,3);S.st='idle';eq(Wr.pick(),null,'állva a páncél nem fogy');
  S.st='D';Wr.cur=Wr.pick();S.tr=[['D',2300]];ok(Wr.act());eq(S.st,'H','koppintás: haza')});
@@ -904,6 +904,7 @@ require('./site825')({group,t,eq,near,ok,boot});
 require('./front826')({group,t,eq,near,ok,boot});
 require('./night827')({group,t,eq,near,ok,boot});
 require('./v833')({group,t,eq,near,ok,boot});
+require('./v834')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

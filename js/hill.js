@@ -31,6 +31,8 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
   HILL._fz=S.depth>=.5},
  // v7.95: a jármű futófelülete: a talaj (a LIFT talapzatával), a bázison a sín teteje
  V(x){return HILL.T(x)+W.GLN.rise(x)},
+ // v8.34: az x helyen, d mélyen (a kamera szintjétől), r sugárral beágyazott rajz láthatósága: a lejtő fölé nem lóghat ki
+ cov(x,d,r){return W.GLN.cover(d,r,HILL.e0-HILL.E(x))},
  // a gép dőlése és függőleges eltolása a lejtőn (pixelben K-val szorozva a hívó oldalon)
  tilt(dt,wx,face,ry,ang){const on=ry<.6?1:0,vert=Math.abs(Math.sin(ang||0)),f=face||1;
   // a lánctalp két támaszpontja (-10,4 és -2,2 m a fúrófej csúcsától): a gép e két pontra, a köztes terepre pedig fölé ül

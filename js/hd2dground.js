@@ -83,10 +83,12 @@ const HGND={
    for(let i=i0;i<=i1;i++){const r=h2(i,j,1);if(r>R[0])continue;const t=h2(i,j,2),md=(j+fr(i*3.7+j)*.8+.1)*cell,mm=(i+fr(j*2.9+i)*.8+.1)*cell;if(md<C.MIN_D)continue;
     let sp=null,ci=-1;const kind=t<R[1]?R[2]:R[3];
     if(kind===2)sp=S.root[(i&1)];else if(kind===4){ci=R[4];sp=S.cry[ci*C.CRY_N+(h2(i,j,4)*C.CRY_N|0)]}else if(kind===5)sp=S.emb;
-    if(!sp)continue;const cr=kind===4,cz=cr?C.CRY_Z[0]+(C.CRY_Z[1]-C.CRY_Z[0])*h2(i,j,5):1,sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,em=kind===5,ww=(cr?C.CRY_W*cz:em?C.EMB_W:sp.width)*ps,hh=cr||em?ww*sp.height/sp.width:sp.height*ps;if(sx+ww<0||sx-ww>w||sy+ww<top&&sy+hh<top||sy-hh>h&&sy-ww>h)continue;
+    if(!sp)continue;const cv=W.HILL?HILL.cov(mm,md,0):1;if(!(cv>0))continue;/* v8.34: a lejtő fölé nem lóghat ki */const cr=kind===4,cz=cr?C.CRY_Z[0]+(C.CRY_Z[1]-C.CRY_Z[0])*h2(i,j,5):1,sx=cx+(mm-rx)*K,sy=cy+(md-ry)*K,em=kind===5,ww=(cr?C.CRY_W*cz:em?C.EMB_W:sp.width)*ps,hh=cr||em?ww*sp.height/sp.width:sp.height*ps;if(sx+ww<0||sx-ww>w||sy+ww<top&&sy+hh<top||sy-hh>h&&sy-ww>h)continue;
+    const ga=x?x.globalAlpha:1;if(x&&cv<1)x.globalAlpha=ga*cv;
     if(x&&cr){/* elforgatva, simítva */x.save();x.imageSmoothingEnabled=true;x.translate(sx,sy);x.rotate(h2(i,j,6)*6.2832);if(h2(i,j,7)<.5)x.scale(1,-1);x.drawImage(sp,-ww/2,-hh/2,ww,hh);x.restore()}
     else if(x){const X=Math.round((sx-ww/2)*zs)/zs,Y=Math.round((sy-hh/2)*zs)/zs;if(em)x.imageSmoothingEnabled=true;x.drawImage(sp,X,Y,ww,hh);if(em)x.imageSmoothingEnabled=false}
-    if((kind===4||kind===5)&&gN<C.GLOW_MAX&&!cutOut(i,j,mm,md)){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=kind===4?1:.8;GI[gN]=kind===4?ci:-1;gN++}}}
+    if(x&&cv<1)x.globalAlpha=ga;
+    if((kind===4||kind===5)&&gN<C.GLOW_MAX&&!cutOut(i,j,mm,md)){const o=gN*4;GX[o]=sx;GX[o+1]=sy;GX[o+2]=(kind===4?C.CRY_R:C.EMB_R)*ps;GX[o+3]=(kind===4?1:.8)*cv;GI[gN]=kind===4?ci:-1;gN++}}}
   if(x)x.imageSmoothingEnabled=sm},
  ok(){return!!sprites()},
  /* a sötétítő rétegben (destination-out módban) kivágja a kristályok fényét */

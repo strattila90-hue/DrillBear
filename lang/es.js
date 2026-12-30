@@ -2093,7 +2093,7 @@ W.I18N_PACK={
 "Automatic":"Automático",
 "Smaller":"Más pequeño",
 "Large":"Grande",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"Automático: 30 fps en teléfonos lentos. 60 fps: recomendado, fluido. 30 fps: ahorra batería. Nativo de la pantalla: 120 Hz o más, gran carga.",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"Automático: 30 fps en teléfonos lentos. 60 fps: recomendado, fluido. 30 fps: ahorra batería. Nativo de la pantalla: 120 Hz o más, gran carga; si el teléfono se calienta o no da abasto, cambia a 60 fps.",
 "30 fps (saver)":"30 fps (ahorro)",
 "Display native (120 Hz+)":"Nativo de la pantalla (120 Hz+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"Pala fresadora lateral: al girar la máquina va en posición de cuerda, el cabezal interior fresa la roca y la hidráulica exterior la empuja hacia la curva; la cola se queda en el camino perforado.",
@@ -3187,6 +3187,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"Hay una cueva en el camino; aquí tienes que conducir tú.",
 "The LIFT takes it down, fare: ":"La baja el LIFT, tarifa: ",
 "Drill there":"Perforar hasta allí",
-"Auto drilling: ":"Perforación automática: "
+"Auto drilling: ":"Perforación automática: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} SUELO CALIENTE: {0} °C; tu blindaje soporta {1} °C. ¡No perfores hacia abajo aquí!"
 };
 })(typeof window!=='undefined'?window:globalThis);

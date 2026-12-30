@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"自动",
 "Smaller":"较小",
 "Large":"大",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"自动:慢机30 fps。60 fps:推荐,流畅。30 fps:省电。屏幕上限:120 Hz以上,负载高。",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"自动:慢机30 fps。60 fps:推荐,流畅。30 fps:省电。屏幕上限:120 Hz以上,负载高;手机发热或跟不上时切换到60 fps。",
 "30 fps (saver)":"30 fps(省电)",
 "Display native (120 Hz+)":"屏幕上限(120 Hz以上)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"侧磨桨:转弯时机器以弦姿行进,内侧磨头铣削岩石,外侧液压将其推入弯道 – 尾部留在已钻通道内。",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"途中有洞穴，这段路需要你亲自驾驶。",
 "The LIFT takes it down, fare: ":"由 LIFT 送下去，费用：",
 "Drill there":"钻过去",
-"Auto drilling: ":"自动钻进："
+"Auto drilling: ":"自动钻进：",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 地面高温:{0} °C,你的装甲只能承受 {1} °C。不要在这里向下钻!"
 };
 })(typeof window!=='undefined'?window:globalThis);

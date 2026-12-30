@@ -8,9 +8,9 @@ const ZM={au:1,sup:false,
  // a mélyben koppintásra nincs nagyítás: a fúrás közbeni véletlen érintés a gép végét kivitte a képből (két ujjal ott is nagyítható: js/look.js); a filmes kamera marad
  can(){return !(S.depth>0)||!!(W.CIN&&CIN.on)},
  z:1,t:1,MAX:2.4,cx:0,cy:0,w:0,h:0,
- on(px,py){const z=ZM.z;if(W.LOOK){const u=LOOK.map(px,py);px=u[0]-LOOK.px;py=u[1]-LOOK.py}return Math.abs(px-(ZM.w/2-50))<95&&Math.abs(py-ZM.h/2)<48*z},
+ on(px,py){const z=ZM.z;if(W.LOOK){const u=LOOK.map(px,py);px=u[0]-LOOK.px*z;py=u[1]-LOOK.py*z}return Math.abs(px-(ZM.w/2-50))<95&&Math.abs(py-ZM.h/2)<48*z},
  toggle(){if(!ZM.can()){ZM.t=1;return}if(ZM.au>1&&ZM.t<=1){ZM.sup=true;ZM.au=1;try{beep(420,.05,.04,'sine')}catch(e){}return}ZM.t=ZM.t>1?1:ZM.MAX;try{beep(ZM.t>1?620:420,.05,.04,'sine')}catch(e){}},
- apply(x,dp,cx,cy,w,h){ZM.w=w;ZM.h=h;const z=ZM.z;ZM.az=1;ZM.atx=0;ZM.aty=0;/* v6.00: az utoljára alkalmazott nagyítás számként (a Dioráma halo ebből számol, allokáció nélkül) */cx+=(ZM.ox||0)-50;cy+=(ZM.oy||0);if(z>1.001){let tx=cx*(1-z);if(ZM.au>1&&ZM.t<=1&&ZM.mcx!=null){const M=ZM.mcx,k=Math.min(1,(z-1)/(ZM.au-1)),S0=w*.44,Sx=M+(S0-M)*k;tx=Sx-z*M}let ty=cy*(1-z);
+ apply(x,dp,cx,cy,w,h){ZM.w=w;ZM.h=h;const z=ZM.z;ZM.az=1;ZM.atx=0;ZM.aty=0;/* v6.00: az utoljára alkalmazott nagyítás számként (a Dioráma halo ebből számol, allokáció nélkül) *//* v8.34: a nagyítás rögzített pontja a gép elhúzás nélküli helye – így húzáskor a világ mozog, a nagyított rész pedig a kirajzolt képen belül marad (különben fekete volt a háttér) */const lx=W.LOOK?LOOK.px:0,ly=W.LOOK?LOOK.py:0;cx+=(ZM.ox||0)-50-lx;cy+=(ZM.oy||0)-ly;if(z>1.001){let tx=cx*(1-z);if(ZM.au>1&&ZM.t<=1&&ZM.mcx!=null){const M=ZM.mcx-lx,k=Math.min(1,(z-1)/(ZM.au-1)),S0=w*.44,Sx=M+(S0-M)*k;tx=Sx-z*M}let ty=cy*(1-z);
    // filmes kamera: a vezetőfülke kerül a kép közepére (nem a fúrófej), a nagyítással arányosan átúszva
    if(ZM.fc&&ZM.fp&&isFinite(ZM.fp[0])&&isFinite(ZM.fp[1])){const k=Math.min(1,(z-1)/.35),q=k*k*(3-2*k),sx=w/2+(ZM.dx||0),sy=cy-(W.CAM?CAM.oy:0)-(ZM.oy||0)+(ZM.dy||0);tx+=(sx-z*ZM.fp[0]-tx)*q;ty+=(sy-z*ZM.fp[1]-ty)*q}
    ZM.az=z;ZM.atx=tx;ZM.aty=ty;x.setTransform(dp*z,0,0,dp*z,dp*tx,dp*ty)}},

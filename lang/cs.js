@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"Automaticky",
 "Smaller":"Menší",
 "Large":"Velké",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"Automaticky: 30 fps na pomalých telefonech. 60 fps: doporučeno, plynulé. 30 fps: šetří baterii. Maximum displeje: 120 Hz+, velká zátěž.",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"Automaticky: 30 fps na pomalých telefonech. 60 fps: doporučeno, plynulé. 30 fps: šetří baterii. Maximum displeje: 120 Hz+, velká zátěž; když se telefon zahřívá nebo nestíhá, přepne na 60 fps.",
 "30 fps (saver)":"30 fps (úsporné)",
 "Display native (120 Hz+)":"Maximum displeje (120 Hz+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"Boční brusné pádlo: v zatáčce jede stroj v tětivové poloze, vnitřní brusná hlava frézuje horninu a vnější hydraulika ho tlačí do oblouku – zadek zůstává ve vyvrtané dráze.",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"Na cestě je jeskyně, tady musíš řídit ty.",
 "The LIFT takes it down, fare: ":"Dolů ho sveze LIFT, jízdné: ",
 "Drill there":"Vrtat tam",
-"Auto drilling: ":"Samočinné vrtání: "
+"Auto drilling: ":"Samočinné vrtání: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HORKÁ PŮDA: {0} °C, tvůj pancíř snese {1} °C. Tady nevrtej dolů!"
 };
 })(typeof window!=='undefined'?window:globalThis);

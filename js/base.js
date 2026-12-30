@@ -93,12 +93,12 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
     rögzített képfrissítésnél nem lép, és ha a játékos átállít, lenullázódik */
  lrOk(){try{return typeof S==='undefined'||!S.set||S.set.fps==null}catch(e){return true}},
  frame(ms){if(Gov.mode!=='a'||(W.GPUB&&GPUB.on))return;/* v7.09: a (d) GPU-bontás alatt a minőség nem lép */if(!(ms>0&&ms<1e3))return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
-  const lok=Gov.lrOk();if(!lok){if(Gov.lr)Gov.lr=0;Gov.c60=0}const pm=Gov.per(),sl=pm*Gov.SLOW_K,fa=pm*Gov.FAST_K;
+  const lok=Gov.lrOk(),l6=lok||S.set.fps===0;/* v8.34: „kijelző saját” mellett is van egyenletes 60-as fokozat (melegedés); a 30-as csak automatikusnál */if(!lok&&Gov.lr)Gov.lr=0;if(!l6)Gov.c60=0;const pm=Gov.per(),sl=pm*Gov.SLOW_K,fa=pm*Gov.FAST_K;
   if(Gov.ema>sl){Gov.lowT+=Gov.ema>Math.max(sl,Gov.SLOW_MS)*Gov.BAD_K?2*ms:ms;/* v8.08: nagyon lassú (kb. 23 fps alatti) képnél fele idő alatt lép */Gov.highT=0}else if(Gov.ema<fa){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
   const last=Gov.RS.length-1,rm=Gov.rsMin();if(!Gov.natV&&Gov.rs<rm)Gov.rs=rm;
   if(Gov.lowT>Gov.DN_MS){Gov.lowT=0;Gov.ema=pm;
    if(!Gov.natV&&Gov.rs<last){Gov.rs++;if(Gov.up){Gov.dn=Math.min(3,(Gov.dn||0)+1);Gov.up=0}Gov.cool=Gov.COOL_MS*(1<<(Gov.dn||0))}
-   else if(lok&&!Gov.c60&&!Gov.lr&&pm<1000/Gov.C60-.5&&!(W.NET&&NET.falling)){Gov.c60=1;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS)}
+   else if(l6&&!Gov.c60&&!Gov.lr&&pm<1000/Gov.C60-.5&&!(W.NET&&NET.falling)){Gov.c60=1;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS)}
    else if(lok&&Gov.lr<Gov.LR_MAX&&!(W.NET&&NET.falling)/* v7.25.2 F1: zuhanás közben nem lép a 30 fps-es tartalékra */){Gov.lr++;Gov.cool=Math.max(Gov.cool,Gov.COOL_MS*(1<<Gov.lrN));Gov.lrN=Math.min(Gov.LR_BK,Gov.lrN+1)}}
   else if(Gov.highT>Gov.UP_MS&&Gov.cool<=0){Gov.highT=0;if(Gov.lr){/* v7.16: csak ha a teljes célhoz is bőven belefér (különben a 30-as cél miatt mindig „gyors” lenne -> ki-be kapcsolgatás) *//* v8.02: a kiút a 60-as fokozat, a mérce is legfeljebb az – a 120 Hz-es céllal (6,25 ms) örökre 30-on ragadhatott */if(Gov.ema<Math.max(Gov.per(true),1000/Gov.C60)*Gov.HYST_K){Gov.lr--;if(Gov.per()<1000/Gov.C60-.5)Gov.c60=1}}else if(Gov.rs>rm){Gov.rs--;Gov.up=1}}},
  parts(){return [70,120,260][Gov.q]},rate(){return [.4,.7,1][Gov.q]},dust(){return Gov.q>0},

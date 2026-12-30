@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"स्वचालित",
 "Smaller":"छोटा",
 "Large":"बड़ा",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"स्वचालित: धीमे फ़ोन पर 30 fps। 60 fps: अनुशंसित, सहज। 30 fps: बैटरी बचत। डिस्प्ले अधिकतम: 120 Hz+, भारी भार।",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"स्वचालित: धीमे फ़ोन पर 30 fps। 60 fps: अनुशंसित, सहज। 30 fps: बैटरी बचत। डिस्प्ले अधिकतम: 120 Hz+, भारी भार; फ़ोन गर्म होने या पिछड़ने पर 60 fps पर आ जाता है।",
 "30 fps (saver)":"30 fps (बचत)",
 "Display native (120 Hz+)":"डिस्प्ले अधिकतम (120 Hz+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"पार्श्व घिसाई पैडल: मोड़ में मशीन जीवा मुद्रा में चलती है, भीतरी हेड शैल काटता है और बाहरी हाइड्रोलिक्स धकेलता है – पिछला भाग खुदे मार्ग में रहता है।",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"रास्ते में गुफा है, यहाँ आपको खुद चलाना होगा।",
 "The LIFT takes it down, fare: ":"LIFT इसे नीचे ले जाएगी, किराया: ",
 "Drill there":"वहाँ तक खोदें",
-"Auto drilling: ":"स्वचालित खुदाई: "
+"Auto drilling: ":"स्वचालित खुदाई: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} गर्म ज़मीन: {0} °C, तुम्हारा कवच {1} °C सहता है। यहाँ नीचे मत खोदो!"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"تلقائي",
 "Smaller":"أصغر",
 "Large":"كبير",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"تلقائي: 30 fps على الهواتف البطيئة. 60 fps: موصى به وسلس. 30 fps: يوفر البطارية. أقصى الشاشة: 120Hz+، حمل كبير.",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"تلقائي: 30 fps على الهواتف البطيئة. 60 fps: موصى به وسلس. 30 fps: يوفر البطارية. أقصى الشاشة: 120Hz+، حمل كبير؛ وينتقل إلى 60 fps إذا سخن الهاتف أو لم يعد يلحق.",
 "30 fps (saver)":"30 fps (موفّر)",
 "Display native (120 Hz+)":"أقصى الشاشة (120Hz+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"مجداف الطحن الجانبي: في المنعطف تسير الآلة على وتر القوس، ويطحن الرأس الداخلي الصخر وتدفعها الهيدروليكا الخارجية – تبقى المؤخرة في المسار المحفور.",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"يوجد كهف في الطريق، عليك القيادة بنفسك هنا.",
 "The LIFT takes it down, fare: ":"ينزلها المصعد LIFT، الأجرة: ",
 "Drill there":"احفر إلى هناك",
-"Auto drilling: ":"الحفر التلقائي: "
+"Auto drilling: ":"الحفر التلقائي: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} أرض ساخنة: {0} °C، ودرعك يتحمل {1} °C. لا تحفر هنا إلى الأسفل!"
 };
 })(typeof window!=='undefined'?window:globalThis);

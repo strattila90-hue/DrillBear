@@ -19,9 +19,9 @@ const YRDC={
     A talaj minden sora ugyanaz a domb, f méretarányban: Y = Ys − K·(z + f·e). Az f és a z a képen elsőfokú, ezért az eredmény pontosan affin.
     o = [b, c, d, e, f] a setTransform(1, b, c, d, e, f) számai; hamis, ha a szelet a szem fölött van (hátulja nem látszik). */
  slope(o,a,m0,m1,e0,e1,rx,cx,Ys,K){const d=D(),s=(num(e1,0)-num(e0,0))/Math.max(1e-6,m1-m0),ea=num(e0,0)+s*(a-m0),q=(a-rx)/d.H;o[0]=-s;o[1]=q;o[2]=1-ea/d.H;o[3]=cx+(a-rx)*K;o[4]=Ys-K*ea;return 1-(num(e0,0)+num(e1,0))/2/d.H>d.SLICE.D_MIN},
- // az első és az utolsó látható csempe száma (a felső, legsűrűbb sor szerint)
- first(rx,cx,K){const d=D();return Math.floor((rx-cx/(K*YRDC.fz(d.ZT)))/d.TILE)},
- last(rx,cx,w,K){const d=D();return Math.floor((rx+(w-cx)/(K*YRDC.fz(d.ZT)))/d.TILE)},
+ // az első és az utolsó látható csempe száma; v8.34: a felső (legsűrűbb) és az alsó sor közül mindig a tágabb – ha a kamera közepe a képen kívül van, az alsó az
+ first(rx,cx,K){const d=D(),q=-cx/K;return Math.floor((rx+Math.min(q,q/YRDC.fz(d.ZT)))/d.TILE)},
+ last(rx,cx,w,K){const d=D();const q=(w-cx)/K;return Math.floor((rx+Math.max(q,q/YRDC.fz(d.ZT)))/d.TILE)},
  // az árnyalat lépcsője (egész): napszak és borultság
  key(day,cast){const d=D();return Math.round(cl(num(day,1),0,1)*d.DQ)*(d.CQ+1)+Math.round(cl(num(cast,0),0,1)*d.CQ)},
  // a napszak-borultság lépcsők száma: e fölött a kulcs az eső és a hó lépcsőjét is hordozza (kulcs = árnyalat + KN·wx)

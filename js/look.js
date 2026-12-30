@@ -37,10 +37,10 @@ const LOOK={z:1,px:0,py:0,zo:1,W0:0,H0:0,last:0,gt:0,IDLE:4500,MAX:3,LIM:6000,PA
  clampP(){const zo=LOOK.zo>1e-6&&LOOK.zo<1e6?LOOK.zo:1,L=LOOK.LIM;let lx=LOOK.PAN_K*LOOK.W0/zo,ly=LOOK.PAN_K*LOOK.H0/zo;if(!(lx>0&&lx<L))lx=L;if(!(ly>0&&ly<L))ly=L;
   const x=LOOK.px,y=LOOK.py;LOOK.px=x===x?cl(x,-lx,lx):0;LOOK.py=y===y?cl(y,-ly,ly):0},
  // húzás: a világ az ujjal együtt mozog
- pan(dx,dy){const s=LOOK.zo||1;LOOK.px+=dx/s;LOOK.py+=dy/s;LOOK.clampP();LOOK.mark()},
+ pan(dx,dy){const s=(LOOK.zo||1)*(W.ZM&&ZM.az>1?ZM.az:1);/* v8.34: a ránagyított gépnél is az ujjal együtt */LOOK.px+=dx/s;LOOK.py+=dy/s;LOOK.clampP();LOOK.mark()},
  // nagyítás r-szeresére az (sx,sy) képernyőpont körül: a pont alatti világpont helyben marad
- zoomAt(r,sx,sy){if(!(r>0))return;const z0=LOOK.z,z1=cl(z0*r,Math.min(z0,LOOK.minZ()),LOOK.MAX);if(z1===z0)return;const zo0=LOOK.zo||1,zo1=zo0*z1/z0,[cx,cy]=LOOK.C();
-  LOOK.px+=(sx-cx)*(1/zo1-1/zo0);LOOK.py+=(sy-cy)*(1/zo1-1/zo0);LOOK.z=z1;LOOK.zo=zo1;LOOK.clampP();LOOK.mark()},
+ zoomAt(r,sx,sy){if(!(r>0))return;const z0=LOOK.z,z1=cl(z0*r,Math.min(z0,LOOK.minZ()),LOOK.MAX);if(z1===z0)return;const zo0=LOOK.zo||1,zo1=zo0*z1/z0,[cx,cy]=LOOK.C(),q=(1/zo1-1/zo0)/(W.ZM&&ZM.az>1?ZM.az:1);
+  LOOK.px+=(sx-cx)*q;LOOK.py+=(sy-cy)*q;LOOK.z=z1;LOOK.zo=zo1;LOOK.clampP();LOOK.mark()},
  // billentyűzet: nagyítás a kép közepe körül
  key(r){if(!LOOK.ok())return false;const[cx,cy]=LOOK.C();LOOK.zoomAt(r,cx,cy);return true},
  // gyors visszaállás (dupla koppintás, 0 billentyű)
