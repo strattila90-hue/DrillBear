@@ -10,6 +10,10 @@
 W.MODS=W.MODS||[];W.MODS.push('hillgfx');
 const cl=(v,a,b)=>v<a?a:v>b?b:v,h1=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 const mixc=(a,b,t)=>{const p=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)],A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const PX=new Float32Array(8),PY=new Float32Array(8),RC=[],LC=[];
+// a szikla színe: alapszín (2), vulkánközelség (0..16), napszak (0..16) – kérésre egyszer készül
+const rockC=(b,z,d)=>{const i=(b*17+z)*17+d;return RC[i]||(RC[i]=mixc(HX(mixc(b?'#9a8a70':'#8c8374','#2c2725',z/16)),'#000000',(1-d/16)*.55))},liteC=d=>LC[d]||(LC[d]='rgba(255,240,215,'+(.16+.16*d/16).toFixed(3)+')');
+const HX=c=>'#'+c.slice(4,-1).split(',').map(v=>(+v).toString(16).padStart(2,'0')).join('');
 const LX=872;/* a Hamuúr helye (m): a Tűzhegy (x=1000) előtti fennsík pereme */
 const HG={
  q(){return W.Gov?Gov.q:2},
@@ -29,13 +33,14 @@ const HG={
   // 3) hamu és vulkáni törmelék a zónában
   x.lineWidth=K*.35;for(let i=1;i<hp.length;i++){const m=rx+(i*st-cx)/K,z=HILL.zone(m);if(z<=.02)continue;x.strokeStyle=`rgba(120,112,108,${.45*z})`;x.beginPath();x.moveTo((i-1)*st,hp[i-1]-.5);x.lineTo(i*st,hp[i]-.5);x.stroke()}
   // 4) sziklák (2,4 m-es rács, a hely szerint determinisztikus): beágyazva, fény felül-balról
-  const RK=[],k0=Math.floor(m0/2.4),k1=Math.ceil(m1/2.4);
+  /* v8.34: képkockánként foglalás nélkül: a körvonal előre lefoglalt tömbben, a színek lépcsőnként egyszer */
+  const k0=Math.floor(m0/2.4),k1=Math.ceil(m1/2.4),dq=Math.round(cl(day,0,1)*16);x.lineWidth=1;
   for(let k=k0;k<=k1;k++){const r=h1(k*1.7),m=k*2.4+h1(k*3.3)*1.6;if(Math.abs(m)<300)continue;const g=Math.abs(HILL.g(m)),z=HILL.zone(m),p=.22+g*1.1+z*.5;if(r>p)continue;
-   const s=(.42+h1(k*5.1)*(.9+z*.8))*K,px=X(m),py=Y(m)+s*.35;if(px<-s*2||px>w+s*2)continue;RK.push([px,py,s,k,z])}
-  for(const[px,py,s,k,z]of RK){const n=6+(k&1),pts=[];for(let j=0;j<n;j++){const a=Math.PI+j/(n-1)*Math.PI,rr=s*(.75+.35*h1(k*9.1+j));pts.push([px+Math.cos(a)*rr*1.25,py+Math.sin(a)*rr*.95])}
-   const base=mixc(mixc(k%3?'#8c8374':'#9a8a70','#2c2725',z),'#000000',(1-day)*.55);x.fillStyle=base;x.beginPath();x.moveTo(px-s*1.3,py+1);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(px+s*1.3,py+1);x.closePath();x.fill();x.strokeStyle='rgba(20,14,8,.55)';x.lineWidth=Math.max(1,s*.06);x.stroke();
-   x.fillStyle=`rgba(255,240,215,${.16+.16*day})`;x.beginPath();x.moveTo(pts[1][0],pts[1][1]);x.lineTo(pts[2][0],pts[2][1]);x.lineTo(pts[3][0],pts[3][1]);x.lineTo(px-s*.1,py-s*.35);x.closePath();x.fill();
-   x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(pts[n-2][0],pts[n-2][1]);x.lineTo(pts[n-1][0],pts[n-1][1]);x.lineTo(px+s*1.3,py+1);x.lineTo(px+s*.2,py+1);x.closePath();x.fill();
+   const s=(.42+h1(k*5.1)*(.9+z*.8))*K,px=X(m),py=Y(m)+s*.35;if(px<-s*2||px>w+s*2)continue;
+   const n=6+(k&1);for(let j=0;j<n;j++){const a=Math.PI+j/(n-1)*Math.PI,rr=s*(.75+.35*h1(k*9.1+j));PX[j]=px+Math.cos(a)*rr*1.25;PY[j]=py+Math.sin(a)*rr*.95}
+   x.fillStyle=rockC(k%3?0:1,Math.round(cl(z,0,1)*16),dq);x.beginPath();x.moveTo(px-s*1.3,py+1);for(let j=0;j<n;j++)x.lineTo(PX[j],PY[j]);x.lineTo(px+s*1.3,py+1);x.closePath();x.fill();x.strokeStyle='rgba(20,14,8,.55)';x.lineWidth=Math.max(1,s*.06);x.stroke();
+   x.fillStyle=liteC(dq);x.beginPath();x.moveTo(PX[1],PY[1]);x.lineTo(PX[2],PY[2]);x.lineTo(PX[3],PY[3]);x.lineTo(px-s*.1,py-s*.35);x.closePath();x.fill();
+   x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(PX[n-2],PY[n-2]);x.lineTo(PX[n-1],PY[n-1]);x.lineTo(px+s*1.3,py+1);x.lineTo(px+s*.2,py+1);x.closePath();x.fill();
    if(z>.55){const gl=.45+.35*Math.sin(ts/420+k);x.strokeStyle=`rgba(255,${120+60*gl|0},40,${(z-.55)*2*gl})`;x.lineWidth=Math.max(1,s*.07);x.beginPath();x.moveTo(px-s*.6,py-s*.2);x.lineTo(px-s*.1,py-s*.45);x.lineTo(px+s*.2,py-s*.15);x.lineTo(px+s*.7,py-s*.4);x.stroke()}}
   // 5) fűcsomók (a zónától távol), szélben ringatva – egy kötegelt útvonal két árnyalattal
   if(!o.yard){const gA=mixc('#1c3a16','#6db352',day),gB=mixc('#14280f','#3f7a30',day),sw=Math.sin(ts/1100),step=q>=2?.45:q>=1?.8:1.3;

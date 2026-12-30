@@ -36,7 +36,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   try{fill(c,P,m0,top);c.scale.set(ppm,ppm);c.position.set(0,0);
    const tw=Math.ceil(wm*ppm),th=Math.ceil(hm*ppm);if(!B.rt)B.rt=P.RenderTexture.create({width:tw,height:th,resolution:1});else if(B.rt.width!==tw||B.rt.height!==th)B.rt.resize(tw,th);
    G.app.renderer.render(c,{renderTexture:B.rt,clear:true});B.s.texture=B.rt;B.key=key;B.g=G?G.gen|0:0;B.m0=m0;B.top=top;B.wm=wm;B.hm=hm;S.st.bake++}
-  finally{try{c.destroy({children:true,texture:false,baseTexture:false})}catch(e){}}return B},
+  finally{/* v8.34: a feliratok saját vászna is felszabadul – eddig minden újrasütés ott hagyta a memóriában */try{for(let i=c.children.length-1;i>=0;i--){const t=c.children[i];if(P.Text&&t instanceof P.Text){c.removeChild(t);t.destroy(true)}}}catch(e){}try{c.destroy({children:true,texture:false,baseTexture:false})}catch(e){}}return B},
  // a sütés segédei (méterben; X: a bal széltől, Y: a tetőtől lefelé)
  tile(c,P,k,x,y,w,h,tm,tint){const t=new P.TilingSprite(G0().T[k],w,h);t.position.set(x,y);const s=tm/(G0().T[k].width||256);t.tileScale.set(s,s);if(tint!=null)t.tint=tint;c.addChild(t);return t},
  rect(c,P,x,y,w,h,tint){const s=new P.Sprite(P.Texture.WHITE);s.position.set(x,y);s.width=w;s.height=h;s.tint=tint;c.addChild(s);return s},
@@ -99,8 +99,12 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  ground(x,V,hill){const S=G0();S.gOn=false;if(!V||!S.want()||!GBASE.r)return false;const K=V.K||10,Ys=V.Ys,rx=V.rx;
   if(!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys+D.TURF_M[1]*K<0||Ys-20*K>V.h)return false;
   /* v7.16 F3: a bázis sávja előre sütött 2D csempékből (render/surfbake.js) – Pixi-render és visszaolvasás nélkül */if(W.SBK&&SBK.ground(x,V,hill)){S.gOn=true;return true}
+  if(hill&&GBASE.bare(V)){/* v8.34: a homokos domboldalon a Pixi-sávok teljesen átlátszók – egy egész képernyős WebGL-menet és másolás marad ki */S.gOn=true;return true}
   if(!S.prep(x,V.zo))return false;const top=GBASE.lay(V,hill);
   S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
+ // nincs mit rajzolni: a homok teljes erővel takarja a füvet, utat, sínt, a bázis épületei és a vonat a képen kívül vannak
+ bare(V){const Z=D.SBAKE.ZONE,Y=W.SYARD;if(!Y||!(Y.A>=1))return false;const mL=V.rx-(V.cx+60)/V.K,mR=V.rx+(V.w-V.cx+60)/V.K;if(mR>Z[0]-6&&mL<Z[1]+60/* a legtöbb kocsis vonat vége */)return false;
+  try{const p=W.DEP?DEP.trainPhase():null;if(p&&p.f>0&&p.f<1)return false}catch(e){return false}return true},
  // az elrendezés (a sütés is ezt használja): a talaj, a vágány, az épületek, a vonat és a fenyők helye; a tető y-a (CSS px)
  lay(V,hill){const S=G0(),K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
   const day=S.cl(Number.isFinite(V.day)?V.day:1,0,1),dn=S.grey(1-D.NIGHT_K*(1-day)),mL=rx-(cx+20)/K,mR=rx+(w-cx+20)/K;let top=Ys;GBASE.yb=Ys;

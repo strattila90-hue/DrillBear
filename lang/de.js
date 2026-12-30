@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"Automatisch",
 "Smaller":"Kleiner",
 "Large":"Groß",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"Automatisch: 30 fps auf langsamen Handys. 60 fps: empfohlen, flüssig. 30 fps: schont den Akku. Display-Maximum: 120 Hz+, hohe Last.",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"Automatisch: 30 fps auf langsamen Handys. 60 fps: empfohlen, flüssig. 30 fps: schont den Akku. Display-Maximum: 120 Hz+, hohe Last; wird das Handy warm oder zu langsam, schaltet es auf 60 fps.",
 "30 fps (saver)":"30 fps (sparsam)",
 "Display native (120 Hz+)":"Display-Maximum (120 Hz+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"Seitenschleif-Paddel: In der Kurve fährt die Maschine in Sehnenlage, der innere Schleifkopf fräst das Gestein und die äußere Hydraulik drückt sie hinein – das Heck bleibt in der gebohrten Spur.",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"Auf dem Weg liegt eine Höhle; hier musst du selbst fahren.",
 "The LIFT takes it down, fare: ":"Der LIFT bringt sie hinunter, Fahrpreis: ",
 "Drill there":"Hinbohren",
-"Auto drilling: ":"Selbstfahrt: "
+"Auto drilling: ":"Selbstfahrt: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HEISSER BODEN: {0} °C, deine Panzerung hält {1} °C aus. Bohre hier nicht nach unten!"
 };
 })(typeof window!=='undefined'?window:globalThis);

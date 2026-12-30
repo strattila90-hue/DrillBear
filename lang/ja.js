@@ -2077,7 +2077,7 @@ W.I18N_PACK={
 "Automatic":"自動",
 "Smaller":"小さめ",
 "Large":"大きめ",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"自動:低速機は30 fps。60 fps:推奨、滑らか。30 fps:省電力。画面最大:120 Hz以上、高負荷。",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"自動:低速機は30 fps。60 fps:推奨、滑らか。30 fps:省電力。画面最大:120 Hz以上、高負荷;端末が熱い、または追いつかない時は60 fpsに切り替え。",
 "30 fps (saver)":"30 fps(省電力)",
 "Display native (120 Hz+)":"画面の最大(120 Hz以上)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"側面研削パドル:旋回時は弦の姿勢で進み、内側の研削ヘッドが岩を削り外側の油圧が押し込みます – 後部は掘った道に収まります。",
@@ -3172,6 +3172,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"途中に洞窟があります。ここは自分で操縦してください。",
 "The LIFT takes it down, fare: ":"LIFT で下ろします。運賃：",
 "Drill there":"そこまで掘る",
-"Auto drilling: ":"自動掘進："
+"Auto drilling: ":"自動掘進：",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 高温の地面:{0} °C、装甲の耐熱は{1} °C。ここで下へ掘らないで!"
 };
 })(typeof window!=='undefined'?window:globalThis);

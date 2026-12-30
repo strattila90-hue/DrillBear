@@ -13,5 +13,5 @@ t('a kamera a munkát követi: gép, garat, siló, mozdony',()=>{const g=G(),X=g
 t('Fejlesztés gomb: annyit mutat, ahányra futja; bázison kívül semmit; a vásárlás a lapról egy szintet lép és a pénz pontosan annyival kevesebb',()=>{const g=G(),X=g.sb,S=g.T.S,U=X.D2U,DEP=X.DEP;S.bd={s:0,b:0,v:0,m:0};S.cash=0;eq(U.can(),0);const p=DEP.pAt('s',1);S.cash=1e15;eq(U.can(),4);U.buy('s');eq(S.bd.s,1);eq(S.cash,1e15-p);S.depth=80;eq(U.can(),0);U.buy('s');eq(S.bd.s,1,'bázison kívül nem vehető');S.depth=0;S.cash=0;U.buy('b');eq(S.bd.b,0,'pénz nélkül nem vehető');
  ok(U.lv('s').includes('{i:arr}'));S.bd.s=19;eq(U.lv('s'),'MAX')});
 t('a lap nyitható, csukható; a Vissza gomb is becsukja; a lüktetés „kevesebb mozgás” mellett áll',()=>{const U=G().sb.D2U;eq(U.open,false);U.sheet();eq(U.open,true);U.sheet(false);eq(U.open,false);ok(/D2U\.open[^\n]*D2U\.sheet\(false\)/.test(rd('js/backnav.js')));const c=rd('ui/screens/depot2.css');ok(/@keyframes d2pulse/.test(c));ok(/prefers-reduced-motion:reduce\)\{[^\n]*d2up\.can:before\{animation:none/.test(c))});
-t('kiadás: VER 8.33, drillup-v369',()=>{ok(/VER='8\.33'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v369'"))});
+t('kiadás: VER 8.34, drillup-v370',()=>{ok(/VER='8\.34'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v370'"))});
 };

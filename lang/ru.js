@@ -2093,7 +2093,7 @@ W.I18N_PACK={
 "Automatic":"Автоматически",
 "Smaller":"Меньше",
 "Large":"Большой",
-"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load.":"Автоматически: 30 к/с на медленных телефонах. 60 к/с: рекомендуется, плавно. 30 к/с: экономит батарею. Родная частота экрана: 120 Гц и выше, большая нагрузка.",
+"Automatic: 30 fps on slow phones. 60 fps: recommended, smooth. 30 fps: saves battery. Display native: 120 Hz+, heavy load; switches to 60 fps when the phone gets warm or cannot keep up.":"Автоматически: 30 к/с на медленных телефонах. 60 к/с: рекомендуется, плавно. 30 к/с: экономит батарею. Родная частота экрана: 120 Гц и выше, большая нагрузка; если телефон греется или не успевает, переключает на 60 к/с.",
 "30 fps (saver)":"30 к/с (экономия)",
 "Display native (120 Hz+)":"Родная частота экрана (120 Гц+)",
 "Side-grinder paddle: in a turn the machine runs in chord pose, the inner grinder head mills the rock and the outer hydraulics push it into the turn – the tail stays in the drilled path.":"Боковая фреза: в повороте машина идёт по хорде, внутренняя фреза срезает породу, а внешняя гидравлика вталкивает её в поворот – хвост остаётся в пробуренном ходе.",
@@ -3187,6 +3187,7 @@ W.I18N_PACK={
 "There is a cave on the way; you have to drive this one yourself.":"На пути пещера, здесь нужно вести самому.",
 "The LIFT takes it down, fare: ":"Вниз её везёт ЛИФТ, плата: ",
 "Drill there":"Бурить туда",
-"Auto drilling: ":"Автобурение: "
+"Auto drilling: ":"Автобурение: ",
+"{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} ГОРЯЧИЙ ГРУНТ: {0} °C, твоя броня выдерживает {1} °C. Не бури здесь вниз!"
 };
 })(typeof window!=='undefined'?window:globalThis);
