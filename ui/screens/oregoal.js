@@ -10,7 +10,7 @@ const shown=k=>{const e=$i(k);return !!(e&&e.style.display&&e.style.display!=='n
 // ami miatt a keresést elölről kell kezdeni: más cél, közben fejlesztett gép, másik oldal
 const sig=g=>g.k+g.l+'|'+S.u.f+'.'+S.u.h+'.'+S.hf+'|'+(W.FAR&&FAR.side()?1:0);
 const OREGB={
- ok(){return typeof S!=='undefined'&&!!S&&!!S.og&&!!W.SMAP&&SMAP.own()&&(typeof tab==='undefined'||tab===0)&&!OREF.off()&&!SMAP.open_&&!$i('mm')&&!shown('wrnB')&&!(W.PAU&&PAU.held)&&!(W.TST&&TST.on)},
+ ok(){return typeof S!=='undefined'&&!!S&&!!S.og&&!!W.SMAP&&SMAP.own()&&(typeof tab==='undefined'||tab===0)&&!OREF.off()&&!SMAP.open_&&!$i('mm')&&!shown('wrnB')&&!(W.TUB&&TUB.on&&shown('stoCard')&&(S.depth<=.01||innerHeight<=D.LOW_H))/* v8.41: a beszámoló kártyája itt ugyanoda kerül */&&!(W.PAU&&PAU.held)&&!(W.TST&&TST.on)},
  // az útvonal frissítése, ha esedékes
  plan(g,dt){const k=sig(g);tp-=dt;if(OREG.act)return;if(k!==key||!OREF.res||OREF.res.k!==g.k||OREF.res.l!==g.l){key=k;tp=D.BAR_PLAN_S;OREC.look();return}
   if(tp>0||NET.falling)return;tp=D.BAR_PLAN_S;if(OREF.res.r==='ok'?OREF.need(g.k,g.l)>1e-6:OREF.res.r!=='dep'&&OREF.res.r!=='lay'||OREF.res.r==='dep'&&!OREF.mark())OREC.look();else OREG.look()},
@@ -26,16 +26,19 @@ const OREGB={
  html(v){return`<button type="button" class="du-ctl ogI" data-o="i" aria-label="${L('Nyersanyag-kereső','Ore finder')}: ${TR(v.o)}">${W.ORB?ORB.icon(v.o,32):''}<span class="ogT"><b>${TR(v.o)}</b><small></small></span><i class="ogP"><i></i></i></button>${v.lb?`<button type="button" class="du-btn du-btn--${v.id==='halt'?'secondary':'primary'} ogG${v.on&&v.id!=='halt'?' ntf':''}" data-o="g" data-n="${v.id}" ${v.on?'':'disabled'}>${v.lb}</button>`:''}<button type="button" class="du-btn du-btn--secondary du-btn--icon ogX" data-o="x" aria-label="${L('Cél elvetése','Drop this goal')}">{i:close}</button><div class="ogS" data-o="i" role="status"></div>`},
  // a változó részek a gombok újraépítése nélkül, hogy a koppintás ne vesszen el
  put(b,v){if(!b.querySelector)return;const q=b.querySelector('.ogT small'),p=b.querySelector('.ogP i'),s=b.querySelector('.ogS'),w=Math.round(v.p*100)+'%';if(q&&q.textContent!==v.tx)q.textContent=v.tx;if(p&&p.style.width!==w)p.style.width=w;if(s){if(s.textContent!==v.st)s.textContent=v.st;s.hidden=!v.st}},
- ui(){const st=$i('stage');let b=$i('oreG');if(!OREGB.ok()||!st){if(b&&!b.hidden)b.hidden=true;return}
-  const v=OREGB.view();if(!v){if(b)b.hidden=true;return}
+ ui(){const st=$i('stage');let b=$i('oreG');if(!OREGB.ok()||!st){if(b&&!b.hidden)b.hidden=true;OREGB.box(null);return}
+  const v=OREGB.view();if(!v){if(b)b.hidden=true;OREGB.box(null);return}
   if(!b){b=document.createElement('div');b.id='oreG';b.setAttribute('role','group');b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',e=>{e.stopPropagation();const q=e.target.closest&&e.target.closest('[data-o]');if(q)OREGB.tap(q.dataset.o,q.dataset.n)});st.appendChild(b)}
-  if(b.hidden)b.hidden=false;/* a felszínen a talaj elé kerül, hogy az épületek tábláit ne takarja */const c=S.depth<=.01?(shown('bldGo')?'sf up':'sf'):'';if(b.className!==c)b.className=c;const h=OREGB.html(v);if(b._h!==h){b._h=h;b.innerHTML=h}OREGB.put(b,v);if(v.nw&&!was)ORLN.flash();was=v.nw},
+  if(b.hidden)b.hidden=false;/* a felszínen a talaj elé kerül, hogy az épületek tábláit ne takarja *//* v8.41: ha a HAZA gomb is kint van, fölé kerül; alacsony kijelzőn fölülre, a csövek közé */const hm=S.depth<=.01&&!!(W.TUB&&TUB.on&&W.DESK&&DESK.hb),lo=typeof innerHeight==='number'&&innerHeight<=D.LOW_H,c=S.depth<=.01&&!(hm&&lo)?(hm||shown('bldGo')?'sf up':'sf'):'';if(b.className!==c)b.className=c;const h=OREGB.html(v);if(b._h!==h){b._h=h;b.innerHTML=h}OREGB.put(b,v);OREGB.box(b,c);if(v.nw&&!was)ORLN.flash();was=v.nw},
+ // a sáv helye a vásznon (a kijelzők képpontjában): top a felső sáv alja, low a felszíni sáv teteje; 0, ha nincs – a rajzolt feliratok ehhez igazodnak
+ top:0,low:0,
+ box(b,c){OREGB.top=OREGB.low=0;if(!b||b.hidden||!b.getBoundingClientRect)return;const v=$i('cv');if(!v||!v.getBoundingClientRect)return;const r=b.getBoundingClientRect(),q=v.getBoundingClientRect(),k=(q.width>0&&v.clientWidth>0?q.width/v.clientWidth:1)*(W.DESK&&DESK.s||1);if(!(r&&r.height>0))return;if(c)OREGB.low=(r.top-q.top)/k;else OREGB.top=(r.bottom-q.top)/k},
  tap(a,id){try{beep(1300,.015,.05,'square')}catch(e){}if(a==='i'){ORECU.open();return}
   // X: ezt most nem; a térképen másik érc választható
   if(a==='x'){OREC.drop();OREGB.ui();ORECU.ask();return}
   // pénzbe kerülő lépés előtt a kereső nyílik: ott az ár is látszik
   if(OREC.next().c>0){ORECU.open();return}OREC.act(id);OREGB.ui()},
- frame(dt){t-=dt;if(t>0)return;t=D.BAR_S;if(typeof S==='undefined'||!S.og){const b=$i('oreG');if(b&&!b.hidden)b.hidden=true;return}if(OREGB.ok()){const g=OREC.goal();if(g&&g.l===(S.u[g.k]|0)+1)OREGB.plan(g,D.BAR_S)}OREGB.ui()}
+ frame(dt){t-=dt;if(t>0)return;t=D.BAR_S;if(typeof S==='undefined'||!S.og){const b=$i('oreG');if(b&&!b.hidden)b.hidden=true;OREGB.box(null);return}if(OREGB.ok()){const g=OREC.goal();if(g&&g.l===(S.u[g.k]|0)+1)OREGB.plan(g,D.BAR_S)}OREGB.ui()}
 };
 W.OREGB=OREGB;
 if(W.on)on('frame',dt=>{try{OREGB.frame(dt)}catch(e){if(W.DBG)DBG.err='célsáv: '+(e.message||e)}});

@@ -7,7 +7,7 @@
 W.MODS=W.MODS||[];W.MODS.push('undercarriage');
 const D=W.UCDATA,C=W.UCG,TAU=Math.PI*2,P=.06;if(!D||!C)return;
 const K={ln:'#0c0d10',dk:'#17191d',st:'#4b5058',stL:'#8d949d',stD:'#2a2d33',cop:'#a8623a',copL:'#e2a276',copD:'#5c311c',br:'#d8b060',cr:'#e9edf1',crD:'#7c858e'};
-const O=new Float64Array(9),SP={ok:false,bay:[],door:[],beam:[],fen:[]};
+const O=new Float64Array(9),SP={ok:false,bay:[],door:[],beam:[],rail:[],fen:[],brk:null};
 const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=Math.ceil((w+2*P)*D.PPM);c.height=Math.ceil((h+2*P)*D.PPM);const x=c.getContext('2d');if(!x||!x.setTransform)return null;x.setTransform(D.PPM,0,0,D.PPM,P*D.PPM,P*D.PPM);x.lineJoin='round';x.lineCap='round';f(x,w,h);c.mw=w;c.mh=h;return c};
 const box=(x,a,b,w,h,r,f,lw)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fillStyle=f;x.fill();if(lw!==0){x.strokeStyle=K.ln;x.lineWidth=lw||.04;x.stroke()}};
 const gv=(x,h,q)=>{const g=x.createLinearGradient(0,0,0,h);for(let i=0;i<q.length;i++)g.addColorStop(i/(q.length-1),q[i]);return g};
@@ -32,6 +32,13 @@ function bake(){if(SP.ok||typeof document==='undefined')return SP.ok;const H=D.B
    box(x,L-.95,-.085,.42,.17,.04,gv(x,.1,[K.copL,K.cop]),.03);box(x,L-.55,-.05,.32,.1,.02,K.cr,.025);box(x,L-.3,-.1,.3,.2,.06,K.st,.035);
    // felső támgörgő a láncszalag alatt
    const m=L*.5;box(x,m-.05,-.4,.1,.15,.02,K.st,.025);dot(x,m,-.4,.115,K.ln);dot(x,m,-.4,.09,K.stL);dot(x,m,-.4,.04,K.br)});SP.beam[u].ox=.15;SP.beam[u].oy=.6;
+  /* v8.41: külső oldalkeret a kerekek előtt: csapágyházak a hajtó- és a vezetőkerék tengelyén, köztük a tartó, amelyen a karok és a rugók ülnek */
+  SP.rail[u]=mk(L+.5,1,(x,w)=>{x.translate(.25,.6);x.beginPath();x.moveTo(-.02,.15);x.lineTo(-.16,.02);x.lineTo(-.1,-.14);x.lineTo(.22,-.3);x.lineTo(L-.22,-.3);x.lineTo(L+.1,-.14);x.lineTo(L+.16,.02);x.lineTo(L+.02,.15);x.lineTo(L-.16,.08);x.lineTo(L-.34,-.12);x.lineTo(.34,-.12);x.lineTo(.16,.08);x.closePath();
+   const g=x.createLinearGradient(0,-.3,0,.15);g.addColorStop(0,'#59606a');g.addColorStop(.5,'#3c4149');g.addColorStop(1,'#25282d');x.fillStyle=g;x.fill();x.strokeStyle=K.ln;x.lineWidth=.04;x.stroke();x.fillStyle='rgba(255,255,255,.22)';x.fillRect(.24,-.285,L-.48,.02);
+   for(let a=.42;a<L-.35;a+=.33)rv(x,a,-.17);for(const a of q.w){const e=a-x0;box(x,e+D.ARM[0]-.09,-.24,.18,.2,.05,K.st,.03);box(x,e+D.SPR_T[0]-.1,-.33,.2,.12,.04,K.st,.03)}
+   for(const e of[0,L]){dot(x,e,0,.16,K.ln);dot(x,e,0,.13,K.stD);dot(x,e,0,.095,K.cop);dot(x,e,0,.05,K.br);for(let i=0;i<6;i++)dot(x,e+.112*Math.cos(i*1.047),.112*Math.sin(i*1.047),.014,K.br)}
+   // láncfeszítő: a henger a keretben, a dugattyú a vezetőkerék csapágyházát tolja
+   box(x,L-.86,-.06,.34,.12,.03,gv(x,.06,[K.copL,K.cop]),.025);box(x,L-.53,-.035,.36,.07,.02,K.cr,.02)});SP.rail[u].ox=.25;SP.rail[u].oy=.6;
   // sárvédő a felső láncszakasz fölött, az elsőn a lámpakonzollal
   const a0=q.xr-.5,a1=u?D.LAMP.LOW[0]-.2:q.xf+.42;SP.fen[u]=mk(a1-a0,.4,(x,w)=>{x.beginPath();x.moveTo(0,.32);x.lineTo(.3,.05);x.lineTo(w-(u?.02:.3),.05);x.lineTo(w,u?.05:.32);x.lineTo(w,u?.17:.36);if(!u){x.lineTo(w-.33,.16)}x.lineTo(.33,.16);x.lineTo(.02,.38);x.closePath();x.fillStyle=gv(x,.38,['#6b727c','#434851','#2a2d33']);x.fill();x.strokeStyle=K.ln;x.lineWidth=.04;x.stroke();x.fillStyle='rgba(255,255,255,.28)';x.fillRect(.34,.065,w-.7,.02);for(let a=.5;a<w-.4;a+=.5)rv(x,a,.115)});SP.fen[u].x0=a0}
  // oszlop: réz köpeny, acél első fokozat, króm második (vízszintes árnyalás, magasságban nyújtható)
@@ -43,6 +50,8 @@ function bake(){if(SP.ok||typeof document==='undefined')return SP.ok;const H=D.B
  SP.arm=mk(.7,.22,(x,w,h)=>{x.beginPath();x.moveTo(.1,.02);x.lineTo(w-.1,.05);x.arc(w-.1,h/2,.06,-1.57,1.57);x.lineTo(.1,h-.02);x.arc(.1,h/2,.09,1.57,-1.57);x.closePath();x.fillStyle=gv(x,h,['#aab1ba','#666d77','#33373e']);x.fill();x.strokeStyle=K.ln;x.lineWidth=.035;x.stroke();pin(x,.1,h/2,.055);pin(x,w-.1,h/2,.055)});
  // rugóstag: lengéscsillapító rúd és menetek; hossz mentén (x) nyújtva
  SP.spr=mk(.5,.24,(x,w,h)=>{box(x,0,h/2-.035,w,.07,.02,K.cr,.025);box(x,0,h/2-.055,w*.42,.11,.02,K.st,.025);x.lineWidth=.062;x.strokeStyle=K.ln;const N=6,z=()=>{x.beginPath();for(let i=0;i<N;i++){const a=.04+i*(w-.1)/N;x.moveTo(a,h-.02);x.lineTo(a+.05,.02)}x.stroke()};z();x.lineWidth=.036;x.strokeStyle='#e09a3c';z();x.lineWidth=.012;x.strokeStyle='#ffdf9a';z();for(const a of[0,w])box(x,a-.02,.03,.04,h-.06,.01,K.stL,.02)});
+ // az alsó fényszóró konzolja a keret orrán
+ SP.brk=mk(.62,.3,(x,w,h)=>{x.beginPath();x.moveTo(0,h);x.lineTo(.12,h);x.lineTo(w-.06,.14);x.lineTo(w,.14);x.lineTo(w,.02);x.lineTo(w-.16,.02);x.closePath();x.fillStyle=gv(x,h,[K.stL,K.st,K.stD]);x.fill();x.strokeStyle=K.ln;x.lineWidth=.035;x.stroke();rv(x,w-.08,.08)});
  SP.ok=!!(SP.st[0]&&SP.spr&&SP.bay[0]);return SP.ok}
 /* kép a helyén: (a, b) a rajz bal felső sarka méterben, w/h a rajzolt méret */
 function put(x,s,a,b,w,h){const k=w/s.mw,q=h/s.mh;x.drawImage(s,a-P*k,b-P*q,w+2*P*k,h+2*P*q)}
@@ -50,23 +59,34 @@ function put(x,s,a,b,w,h){const k=w/s.mw,q=h/s.mh;x.drawImage(s,a-P*k,b-P*q,w+2*
 function span(x,s,ax,ay,bx,by,inn){const dx=bx-ax,dy=by-ay,l=Math.sqrt(dx*dx+dy*dy);if(!(l>1e-4))return;const c=dx/l,q=dy/l,k=l/(s.mw-2*inn),w=s.mw*k;x.save();x.transform(c,q,-q,c,ax,ay);put(x,s,-inn*k,-s.mh/2,w,s.mh);x.restore()}
 const UCR={dep:0,st:{full:0,shut:0},SP,
  ok:bake,
- /* x a gép méteres rendszerében áll; L a test emelése, belt(x, rise): a láncszalag és a kerekek rajza (a gép rendszerében, rise méterrel feljebb) */
- draw(x,L,dep,belt){if(!bake())return false;const dr=C.door(L,dep),ax=C.axle(L,dep),H=D.BELLY-D.BAY_Y,B=W.SUSPB,al=B?B.alpha():0,px=al?B.piv():0,py=al?B.pivY():0,sm=x.imageSmoothingEnabled;L=C.L(L);x.save();x.imageSmoothingEnabled=true;
+ /* x a gép méteres rendszerében áll; L a test emelése, belt(x, rise): a láncszalag és a kerekek rajza (a gép rendszerében, rise méterrel feljebb);
+    m a gép mátrixa a térbeli részhez (render/ucdepth.js), nélküle a futómű sík */
+ draw(x,L,dep,belt,m){if(!bake())return false;const dr=C.door(L,dep),ax=C.axle(L,dep),H=D.BELLY-D.BAY_Y,B=W.SUSPB,al=B?B.alpha():0,px=al?B.piv():0,py=al?B.pivY():0,sm=x.imageSmoothingEnabled;L=C.L(L);x.save();x.imageSmoothingEnabled=true;
   if(al){x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-L);
   const op=1-dr;for(let u=0;u<D.U.length;u++){const b=D.U[u].bay,w=b[1]-b[0];if(op>D.OPEN_A)put(x,SP.bay[u],b[0],D.BAY_Y,w,H);if(dr>D.OPEN_A)UCR.door(x,u,b[0],w,H,dr);UCR.rim(x,b[0],w,H)}
   if(op<=D.OPEN_A){x.restore();x.imageSmoothingEnabled=sm;UCR.st.shut++;return true}UCR.st.full++;
   x.beginPath();for(let u=0;u<D.U.length;u++){const b=D.U[u].bay;x.rect(b[0]+.02,D.BAY_Y,b[1]-b[0]-.04,H-dr*H)}if(dr===0)x.rect(-16,D.BELLY-.01,20,9);x.clip();
-  C.leg(O,L,dep);const y0=O[0],y1=O[1],y2=O[2],W3=D.LEG_W,gw=W.GLW?GLW.A[3]:0;
-  for(let u=0;u<D.U.length;u++){const g=D.U[u].leg;C.knee(O,y0,y2);const kx=O[0],ky=O[1];
-   if(y2-y0>.05){span(x,SP.link,g[0],y0,g[0]+kx,ky,.1);span(x,SP.link,g[0],y2,g[0]+kx,ky,.1)}
-   for(let i=0;i<g.length;i++){const a=g[i];if(y2>y1+.01){put(x,SP.st[2],a-W3[2]/2,y1-.05,W3[2],y2-y1+.05);put(x,SP.col,a-.17,y1-.05,.34,.09)}if(y1>y0+.01)put(x,SP.st[1],a-W3[1]/2,y0-.05,W3[1],y1-y0);if(y0>D.BAY_Y-.1){put(x,SP.st[0],a-W3[0]/2,D.BAY_Y-.1,W3[0],y0-D.BAY_Y+.1);put(x,SP.col,a-.23,y0-.06,.46,.12)}
-    put(x,SP.foot,a-.25,y2-.13,.5,.3);if(gw>0){x.save();x.globalCompositeOperation='lighter';x.globalAlpha*=gw;x.fillStyle=GLW.css(3);x.fillRect(a-W3[1]/2,y0,W3[1],y2-y0);x.restore()}}}
+  const Z3=W.UCD&&m&&UCD.on()&&UCD.prep()?D.D3:null,rise=C.rise(dep),cy=D.CY-rise;
+  C.leg(O,L,dep);const y0=O[0],y1=O[1],y2=O[2];
+  if(Z3){/* v8.41: hátulról előre: belső lánctalp, túlsó oszlopok, kereszttartók, közelebbi oszlopok */UCR.gnd(x,L,al,px,py,1);UCD.far(x,m,cy);UCR.gnd(x,L,al,px,py,-1);C.off(O,Z3.LEG[1]);const fx=O[0],fy=O[1];
+   for(let u=0;u<D.U.length;u++){UCD.girder(x,u,ax,Z3.LEG[1]);UCR.legs(x,D.U[u].leg,fx,y0+fy,y1+fy,y2+fy,.62,false)}
+   for(let u=0;u<D.U.length;u++)for(let i=0;i<D.U[u].leg.length;i++)UCD.bridge(x,D.U[u].leg[i],ax);
+   C.off(O,Z3.LEG[0]);const nx=O[0],ny=O[1];for(let u=0;u<D.U.length;u++){UCR.legs(x,D.U[u].leg,nx,y0+ny,y1+ny,y2+ny,1,true);UCD.girder(x,u,ax,Z3.LEG[0])}}
+  else for(let u=0;u<D.U.length;u++)UCR.legs(x,D.U[u].leg,0,y0,y1,y2,1,true);
   // innen a talajon álló rész: a test bólintása és emelése nélkül
-  x.translate(0,L);if(al){x.translate(px,py);x.rotate(-al);x.translate(-px,-py)}const rise=C.rise(dep),cy=D.CY-rise;
-  for(let u=0;u<D.U.length;u++){const s=SP.beam[u];put(x,s,D.U[u].xr-s.ox,cy-s.oy,s.mw,s.mh)}
+  UCR.gnd(x,L,al,px,py,1);
+  if(Z3)for(let u=0;u<D.U.length;u++)UCD.near(x,u,cy);
+  else for(let u=0;u<D.U.length;u++){const s=SP.beam[u];put(x,s,D.U[u].xr-s.ox,cy-s.oy,s.mw,s.mh)}
   if(belt)belt(x,rise);
-  let k=0;for(let u=0;u<D.U.length;u++){const q=D.U[u];for(let i=0;i<q.w.length;i++,k++){let z=B?B.z(k):0;if(!Number.isFinite(z))z=0;C.strut(O,u,i,z);span(x,SP.arm,O[0],cy+O[1],O[2],cy+O[3],.1);span(x,SP.spr,O[4],cy+O[5],O[6],cy+O[7],0)}const f=SP.fen[u];put(x,f,f.x0,cy-.83,f.mw,f.mh)}
+  let k=0;for(let u=0;u<D.U.length;u++){const q=D.U[u];if(Z3){const s=SP.rail[u];put(x,s,q.xr-s.ox,cy-s.oy,s.mw,s.mh)}for(let i=0;i<q.w.length;i++,k++){let z=B?B.z(k):0;if(!Number.isFinite(z))z=0;C.strut(O,u,i,z);span(x,SP.arm,O[0],cy+O[1],O[2],cy+O[3],.1);span(x,SP.spr,O[4],cy+O[5],O[6],cy+O[7],0)}if(!Z3){const f=SP.fen[u];put(x,f,f.x0,cy-.83,f.mw,f.mh)}else if(u)put(x,SP.brk,D.LAMP.LOW[0]-.62,cy+D.LAMP.LOW[1]-.05,SP.brk.mw,SP.brk.mh)}
   x.restore();x.imageSmoothingEnabled=sm;return true},
+ // átlépés a test és a talaj rendszere között (k 1: a talajéra, -1: vissza)
+ gnd(x,L,al,px,py,k){if(k>0)x.translate(0,L);if(al){x.translate(px,py);x.rotate(-k*al);x.translate(-px,-py)}if(k<0)x.translate(0,-L)},
+ /* egy lánctalp teleszkópos oszlopai (g a helyük) dx eltolással; y0, y1, y2 a köpeny, az első fokozat és a talp alja; d a fényük; sci: ollós karral */
+ legs(x,g,dx,y0,y1,y2,d,sci){const W3=D.LEG_W,gw=W.GLW?GLW.A[3]:0,T=D.BAY_Y-.1;if(sci&&y2-y0>.05){C.knee(O,y0,y2);const kx=O[0],ky=O[1];span(x,SP.link,g[0]+dx,y0,g[0]+dx+kx,ky,.1);span(x,SP.link,g[0]+dx,y2,g[0]+dx+kx,ky,.1)}
+  for(let i=0;i<g.length;i++){const a=g[i]+dx;if(y2>y1+.01){put(x,SP.st[2],a-W3[2]/2,y1-.05,W3[2],y2-y1+.05);put(x,SP.col,a-.17,y1-.05,.34,.09)}if(y1>y0+.01)put(x,SP.st[1],a-W3[1]/2,y0-.05,W3[1],y1-y0);if(y0>T){put(x,SP.st[0],a-W3[0]/2,T,W3[0],y0-T);put(x,SP.col,a-.23,y0-.06,.46,.12)}
+   put(x,SP.foot,a-.25,y2-.13,.5,.3);if(d<1){x.globalAlpha=1-d;x.fillStyle='#0b0e14';x.fillRect(a-W3[0]/2,T,W3[0],y2-T);x.globalAlpha=1}
+   if(gw>0){x.save();x.globalCompositeOperation='lighter';x.globalAlpha*=gw;x.fillStyle=GLW.css(3);x.fillRect(a-W3[1]/2,y0,W3[1],y2-y0);x.restore()}}},
  // az ajtó: zárva a nyílást fedi, nyitáskor felfelé, a fal mögé csúszik (a képe alsó része marad kint)
  door(x,u,a,w,H,dr){const s=SP.door[u],kp=D.PPM,sy=(P+(1-dr)*H)*kp;x.drawImage(s,P*kp,sy,w*kp,dr*H*kp,a,D.BAY_Y,w,dr*H)},
  // a nyílás kerete: sötét él, fölötte szegecselt szemöldök

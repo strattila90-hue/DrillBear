@@ -19,6 +19,12 @@ const UCG={
   O[0]=Math.min(b,a);O[1]=Math.min(a,b+o*.5);O[2]=a;return O},
  /* az ollós kar könyöke: O = [x eltérés, y]; a két vége (0, y0) és (0, y1) */
  knee(O,y0,y1){const h=Math.max(0,fin(y1)-fin(y0))/2;O[0]=Math.sqrt(Math.max(0,D.SCI*D.SCI-h*h));O[1]=fin(y0)+h;return O},
+ // v8.41: a w mélységben (m) lévő pont eltolása a képen: O = [előre, le] (m); hibás bemenetre 0
+ off(O,w){const q=D.D3;w=Math.max(0,fin(w));O[0]=q.KX*w;O[1]=-q.KY*w;return O},
+ // látszik-e (> 0) a láncszem futófelülete, ha a lánc érintője th szögben áll (0: a felső szakasz)
+ face(th){const q=D.D3;return Math.sin(fin(th))*q.KX+Math.cos(fin(th))*q.KY},
+ // a lánc előre sütött állása (0…n−1): trk a megtett út, p egy láncszem hossza (m)
+ step(trk,p,n){if(!(p>0)||!(n>0))return 0;const u=fin(trk)/p;return Math.floor((u-Math.floor(u))*n)%n},
  /* a fényszórók lencséje a hajótest rendszerében; run: fúrás közben a résfény ég */
  lens(O,k,L,dep){const M=D.LAMP,u=UCG.lamp(L);if(u<.5){O[0]=M.SLIT[0];O[1]=k?M.SLIT[1]:-M.SLIT[1];return O}
   if(k){O[0]=M.LOW[0];O[1]=UCG.axle(L,dep)+M.LOW[1]}else{O[0]=M.TOP[0]+M.R;O[1]=M.TOP[1]+(1-u)*M.SINK}return O}

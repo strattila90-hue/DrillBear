@@ -26,6 +26,10 @@ W.UCDATA=F({
  PAD:{X:-7.4,HL:1.4,H:.28,Y0:1.66,EXT:.36,ROD:[-8.2,-6.5]},
  // fényszórók: felső (a vállból kiemelkedik), alsó (az első futóműkereten), résfény a fúrófej mögött
  LAMP:{TOP:[-1.94,-2.26],SINK:.95,L0:1.05,LOW:[-1.72,-.78],SLIT:[-1.7,1.8],R:.23,ROOF:-1.8},
+ /* v8.41: térbeli futómű. A mélység (m, a lánc külső élétől befelé) a képen ferdén látszik: méterenként KX előre, KY fölfelé.
+    W a láncszem szélessége, LEG a közelebbi és a túlsó oszlopsor mélysége, FAR a belső (túlsó) lánctalp felénk eső éle, TOP a láncszem teteje a lánc középvonalától,
+    BR a kereszttartó közepe a tengelytől és magassága, BRW a szélessége, GIR az oszlopokat összekötő hossztartó közepe és magassága, N a lánc előre sütött állásai, PP a felbontásuk (képpont/m), DIM a belső pár fénye (szorzó szín), PAD a futófelület színe lánckép nélkül */
+ D3:{KX:.12,KY:.25,W:1.1,LEG:[1.25,2.35],FAR:2.6,TOP:.13,BR:[-.74,.2],BRW:.36,GIR:[-.68,.15],N:6,PP:80,DIM:0x8f949c,PAD:[66,72,84]},
  PPM:112,           // a kész alkatrészképek felbontása, képpont/m
  OPEN_A:.012        // ennél kisebb rés nem látszik
 });

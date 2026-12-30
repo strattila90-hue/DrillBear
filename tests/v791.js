@@ -32,6 +32,6 @@ t('v7.91 MOB.kick: nyugalmi 30 fps mellett is az újraépítés utáni első ké
  let skip=false;for(let i=0;i<4&&!skip;i++)skip=!M.due(ts+=16.7);ok(skip,'van kihagyott képkocka');M.kick();ok(M.due(ts+=16.7),'kick után rajzol');ok(!M.kk)});
 t('v7.91 bekötés: view() a VKC-n át, a diagnosztikai újraépítés view(true); betöltés, gyorsítótár, verzió',()=>{const ix=rd('index.html'),sw=rd('sw.js'),dg=rd('js/diag.js');
  ok(/function view\(fresh\)\{[^}]*KC\.forget\(\);else KC\.take\(\)\}/.test(ix));ok(/const h=vs\[tab\]\(\);\$\('#v'\)\.innerHTML=[^;]*:h\}if\(KC&&!fresh\)KC\.put\(\);if\(window\.MOB&&MOB\.kick\)MOB\.kick\(\);/.test(ix));
- ok(dg.includes('view(true)'));ok(ix.indexOf('js/mobfit.js')<ix.indexOf('js/keepcv.js'));ok(sw.includes("'js/keepcv.js'"));ok(/VER='8\.40'/.test(ix));ok(sw.includes("V='drillup-v376'"));
+ ok(dg.includes('view(true)'));ok(ix.indexOf('js/mobfit.js')<ix.indexOf('js/keepcv.js'));ok(sw.includes("'js/keepcv.js'"));ok(/VER='8\.41'/.test(ix));ok(sw.includes("V='drillup-v377'"));
  ok(!/on\('frame'|requestAnimationFrame/.test(rd('js/keepcv.js')))});
 };

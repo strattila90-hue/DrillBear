@@ -10,11 +10,13 @@ html.uiz #oreG.sf.up{bottom:calc(var(--hb,0px)/var(--uiz,1) + 86px)}
 /* v8.38: telefonon a képszéli csövek közé (ui/screens/tubes.css); szűk helyen érckép nélkül */
 html.tub #oreG:not(.sf){top:48px;left:66px;right:66px;width:auto;max-width:340px;margin-inline:auto}
 @media (max-height:720px){html.tub #oreG:not(.sf){top:8px}}
-html.tub #oreG:not(.sf) .ogI{gap:4px;padding:0 4px}
-html.tub #oreG:not(.sf) .ogI>:first-child:not(.ogT){zoom:.7}
-html.tub #oreG:not(.sf) .ogT small{font-size:12px}
-html.tub #oreG:not(.sf) .ogG{padding:0 7px;font-size:14px;max-width:38%}
-@media (max-width:370px){html.tub #oreG:not(.sf) .ogI>:first-child:not(.ogT){display:none!important}html.tub #oreG:not(.sf) .ogG{padding:0 5px;font-size:12.5px}}
+/* v8.41: a felszínen is a két cső közé kerül, hogy a hőfokot és a fej értékét ne takarja */
+html.tub #oreG.sf{left:66px;right:66px;width:auto;max-width:340px;margin-inline:auto}
+html.tub #oreG .ogI{gap:4px;padding:0 4px}
+html.tub #oreG .ogI>:first-child:not(.ogT){zoom:.7}
+html.tub #oreG .ogT small{font-size:12px}
+html.tub #oreG .ogG{padding:0 7px;font-size:14px;max-width:38%}
+@media (max-width:370px){html.tub #oreG .ogI>:first-child:not(.ogT){display:none!important}html.tub #oreG .ogG{padding:0 5px;font-size:12.5px}}
 #oreG[hidden]{display:none}
 .ogI{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--c-parchment-100);text-align:start;cursor:pointer;overflow:hidden}
 .ogI>i:first-child{flex:none;margin:0!important}

@@ -4,6 +4,8 @@
 html.tub .cdk .c-ins{display:none!important}
 :root[data-theme="hd2d"].tub.cdkon #nv .du-btn.du-btn--nav{min-height:52px!important}
 html.tub.cdkon #nv .du-btn--nav .ni{height:30px!important}
+/* v8.41: a beszámoló kártyája és a figyelmeztető sáv a két cső közé fér, a műszereket nem takarja */
+html.tub #stoCard{width:min(calc(100vw - 132px),360px)!important}
 html.tub.cdkon #nv .ns,html.tub.cdkon #nv .nb{display:none!important}
 #tub button{all:unset;box-sizing:border-box;position:absolute;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 }
@@ -51,4 +53,24 @@ body.cin #tub,body.ckon #tub,body.rgOn #tub{display:none!important}
 @media (max-height:720px){#tub .tbT{top:8px}#tbC{top:42px;height:128px}
 #tub .tbV small{display:none}#tub .tbV b{font-size:12px}#tub .tbV b::before{content:'';display:inline-block;width:7px;height:7px;margin-inline-end:2px;border-radius:50%;background:var(--c)}
 #tub .tbT{bottom:calc(var(--hb,0px) + 78px)}body.sciOn #tub .tbR{bottom:calc(var(--hb,0px) + 154px)}
+html.tub #wrnB{width:calc(100vw - 132px)!important;font-size:13px!important;line-height:1.2!important;padding:7px 6px!important}
 body.sciOn #tub .tbR .tbN{display:none}body.sciOn #tub .tbR .tuV{flex-basis:46px}}
+/* v8.41: a legkisebb kijelzőn (320×568) a csövek rövidebbek, hogy a számaik a SÁV és a HAZA gomb fölött maradjanak */
+@media (max-height:600px){#tub .tbN{display:none}#tub .tbO{min-height:36px}#tub .tuV{flex-basis:44px}html.tub #bldGo{min-width:0!important;max-width:calc(100vw - 132px)!important;padding:8px 10px!important}}
+@media (max-height:600px){html.tub #stoCard{width:calc(100vw - 144px)!important}body.sciOn #tub .tbR .tbV{display:none}
+body.sciOn #tub .tbR{top:4px;bottom:calc(var(--hb,0px) + 126px)}body.sciOn #tub .tbR .tbO{min-height:20px;margin-bottom:2px}body.sciOn #tub .tbR .tuV{flex-basis:44px}
+html.tub #sciTb{height:50px!important;bottom:calc(var(--hb,0px) + 68px)!important}html.tub #sciTb .sciAr{height:42px!important}}
+/* v8.41: a kicsi gombok érintési területe legalább 44 px, a kinézetük változatlan */
+#top #dAl,#top #dSt .dA,.cdk #dTk,#bAbk{position:relative}
+#top #dAl::after,#top #dSt .dA::after,.cdk #dTk::after,#bAbk::after{content:'';position:absolute;inset:-9px 0}
+#top #dAl::after{inset:-8px 0 -8px -10px}/* jobbra nem nyúlhat ki: a fejléc szélességmérője (CDK.fit) túlcsordulásnak venné */
+#top #dSt .dA::after{inset:-3px 0 -3px -6px}
+.cdk #dTk::after{inset:-4px 0 -9px}
+#bAbk::after{inset:-4px -2px -2px}
+/* hosszú név (ukrán, német): a szó kisebb betűvel fér a cső alá */
+#tub .tbV small{overflow:visible;white-space:nowrap}
+html[lang=uk] #tub .tbV small,html[lang=ru] #tub .tbV small{font-size:11px;letter-spacing:-.06em}
+html[lang=uk] #tub .tbR .tbV,html[lang=ru] #tub .tbR .tbV{width:66px;transform:translateX(-4px)}
+#top #dSt{overflow:clip;overflow-clip-margin:12px}
+/* a nyersanyag-kereső alatt a játék áll: a figyelmeztető sáv ne lógjon a Bezár gombjára */
+body:has(>#sciMap) #wrnB{display:none!important}
