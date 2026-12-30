@@ -132,7 +132,7 @@ try{if(typeof toast==='function')toast(tr('{i:swords} A Hamuúr útját állja a
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,14):x.rect(bx,by,bw,bh);x.fill();x.shadowBlur=0;x.stroke();
   const sw=(b.a*.6)%1.4;const sg=x.createLinearGradient(bx+bw*(sw-.3),0,bx+bw*sw,0);sg.addColorStop(0,'rgba(255,200,120,0)');sg.addColorStop(.5,'rgba(255,200,120,.18)');sg.addColorStop(1,'rgba(255,200,120,0)');x.fillStyle=sg;x.fillRect(bx,by,bw,bh);
   x.textAlign='center';x.fillStyle='#ffb050';x.font='bold 12px "Zilla Slab",Georgia,serif';x.fillText(tr('{i:gift} A HAMUÚR AJÁNDÉKA'),w/2,by+22);x.fillStyle='#fff0d8';x.font='bold 19px "Zilla Slab",Georgia,serif';x.fillText(tr('Tűzhegy lángjában kovácsolt lánctalp'),w/2,by+48);
-  x.fillStyle='#e8c89a';x.font='12px "Zilla Slab",Georgia,serif';x.fillText(tr('Felszerelve · a Műhely {i:arr} Lánctalp fülön tovább kovácsolható'),w/2,by+72);x.restore()}};
+  x.fillStyle='#e8c89a';x.font='12px "Zilla Slab",Georgia,serif';x.fillText(tr('Felszerelve · a Műhelyben tovább kovácsolható'),w/2,by+72);x.restore()}};
 W.AF=AF;
 if(W.on){on('frame',dt=>{try{AF.tick(+dt||.016)}catch(e){if(W.DBG)DBG.err='hamuúr-harc: '+(e.message||e)}});
  // a világ-transzformációt a world.front rétegben jegyezzük fel, a rajz a hud rétegben készül (az éjszakai sötétítés és a vászon-kijelzők fölött)

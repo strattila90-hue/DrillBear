@@ -1,6 +1,6 @@
 # Terv: Műhely 3.0, ásványkeresés a térképen, odafúrás, friss 3D modell
 
-Állapot: jóváhagyásra vár, kód még nem készült. Látványterv: `docs/terv_muhely3.jpg` (forrása `docs/terv_muhely3.html`). A képen az összegek és a telér távolsága minta, a wolfram képe helykitöltő (galenit).
+Állapot: **jóváhagyva**. Az 1. kiadás (Műhely és Fúrófej) elkészült: v8.25. Látványterv: `docs/terv_muhely3.jpg` (forrása `docs/terv_muhely3.html`). A képen az összegek és a telér távolsága minta, a wolfram képe helykitöltő (galenit).
 
 ## 1. Mi a baj most
 - A Műhelyben öt fül van, alattuk a szervizsor, a nagy kártya és nyolc kis kártya. Egy képernyőn nyolc ár látszik, pirosan vagy zölden.
@@ -50,7 +50,7 @@ Egyenes fúrással ennyi út kell egy meghajtás-szinthez:
 
 **A játékos útja**
 1. A Műhelyben a hiányzó érc mellett **Keresés**.
-2. Megnyílik a térkép: az érc rétege színes, benne a telérek.
+2. Megnyílik a már meglévő minimap (`js/scimap.js`, `SMAP`), új térkép nem készül: az érc rétege színes, benne a telérek.
 3. Egy telérre koppintva: távolság, idő, hozam, mire elég, és az útvonal.
 4. **Odafúrás**: a gép egyenes – ív – egyenes úton odamegy és végigfúrja. Bármelyik iránygomb azonnal visszaadja az irányítást.
 5. Fúrás közben a képen kívüli telért nyíl és távolság jelzi, a pulton kis számláló mutatja, mennyi van meg az ércből.
@@ -60,7 +60,8 @@ Egyenes fúrással ennyi út kell egy meghajtás-szinthez:
 - Kitérő: 30–60 másodperc valódi fúrás az aktuális fejjel, így a mélyben sem lesz több száz kilométer.
 - Hozam: pontosan a kijelölt fejlesztéshez hiányzó mennyiség, fölösleg nincs, ezért pénzt nem lehet vele termelni.
 - Nem kötelező: egyenesen fúrva az érc ugyanúgy összejön, mint ma.
-- A keresés ingyenes és a játék elejétől elérhető. A megvehető térképkijelző (1,5 M Ft) továbbra is az üregeket, tavakat, olajat mutatja.
+- A kereséshez előbb meg kell venni a szkennert (tulajdonosi döntés). A gombja jól látható helyen van: a hiányzó érc sorában és a minimap helyén is.
+- **A szkenner képe (a tulajdonos videója szerint):** sötét kékesszürke, szemcsés háttér; a járat fala apró pontokból áll, közel rózsaszín, távolabb szürkésfehér, majd zöld; a gép vékony fehér körben, halvány drótkerettel; belőle rózsaszín és élénkzöld lézersugarak futnak legyezőben, a végükön izzó pont; mögötte szaggatott fehér út, körülötte sárga, táguló körök. Szaggatott sárga vonal köti a kis élő térképhez: kék sáv pontozott kék felső és zöld alsó fal között, sárga jelölő a gép helyén. A `render/scanner.js` (`GSCAN`) részei újrahasználhatók.
 - Nem indul, és megmondja, miért: túl kemény réteg, kevés üzemanyag, tele raktér, elkopott fej, üreg az úton. Tele raktérnél megáll, a kijelölés megmarad.
 - A bázisról kijelölve a gép az aknán lemegy, onnan kanyarodik.
 - Sandboxban és Tesztüzemben nincs, mert ott nem kell anyag.
@@ -94,11 +95,12 @@ A Páncél kapcsoló a hüvelyek kicsúszását mutatja. Az ajtó és a belső n
 
 ## 8. Sorrend: négy külön kiadás
 1. **Műhely és Fúrófej:** új felépítés, betűk, lánctalp és szerviz áthelyezése, a 3D gomb átkerül a Gépészetbe.
-2. **Keresés a térképen:** tiszta számítás és teszt, öt érckép, térkép, playbot-mérés.
+2. **Keresés a minimapon:** a szkenner megvétele és képe, tiszta számítás és teszt, öt érckép, playbot-mérés.
 3. **Odafúrás:** útvonal, jelzés, hozam, megszakítás.
 4. **3D modell:** hüvelyek, gallér, ablakok, gáztartály, szintanyagok.
 
-## 9. Döntés kell
-1. **Árak:** mehet-e a stencilezett, zöld-piros szám helyett a nyugodt, csontszínű? Javaslat: igen.
-2. **Odafúrás:** magától vezessen a gép, vagy csak nyíl mutassa az irányt? Javaslat: magától, bármikor átvehetően.
-3. **Hozam:** egy telér egy fejlesztésre legyen elég? Javaslat: igen; a mérés után finomítható.
+## 9. Döntések (tulajdonos)
+1. **Árak:** nyugodt, csontszínű számok a stencilezett, zöld-piros helyett.
+2. **Odafúrás:** a gép magától megy, bármelyik iránygomb átveszi.
+3. **Hozam:** egy telér egy fejlesztésre elég; mérés után finomítható.
+4. **Térkép:** a meglévő minimapot használja, de előbb szkennert kell venni; a szkenner képe a küldött videót követi.

@@ -1,4 +1,4 @@
-/* DrillBear™ – a gép körbejárása 3D-ben (v8.05): kártya a Tudás fülön, a tervlapok mellett, és a teljes képernyős ablak.
+/* DrillBear™ – a gép körbejárása 3D-ben (v8.05): teljes képernyős ablak. v8.25: a Műhely „teljes gép” nézetéből nyílik (ui/screens/wsparts.js).
    Az ablakban a weboldal csúszkás oldala fut (medve/index.html), külön keretben: csak nyitáskor töltődik be, záráskor a videokártya memóriája is felszabadul.
    Az oldal a nyelvet és a szótárat a játéktól veszi (window.T, medve/js/app.js); az Esc a keretből is ide jut. Stílus: ui/screens/walk.css. */
 (function(W){
@@ -6,7 +6,6 @@
 W.MODS=W.MODS||[];W.MODS.push('walk');
 const PAGE='medve/index.html',NAME='Körbejárás 3D-ben';
 const WLK={on:false,el:null,last:null,
- html(){return`<button type="button" class="du-btn du-tile wlkC" onclick="WLK.open()"><b>${NAME}</b><span>Nézd meg a gépet minden oldaláról</span></button>`},
  open(){if(WLK.on||typeof document==='undefined'||!document.body)return false;const el=document.createElement('div');
   el.id='wlkOv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',NAME);
   el.innerHTML=`<button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact wlkX" aria-label="Bezárás">{i:close}</button><iframe title="${NAME}"></iframe><div class="wlkE" role="alert" hidden><p>A letöltés megszakadt.</p><button type="button" class="du-btn du-btn--primary">Újra</button></div><i class="wlkF" tabindex="0"></i>`;

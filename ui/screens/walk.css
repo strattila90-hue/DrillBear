@@ -1,12 +1,6 @@
-/* DrillBear™ – a gép körbejárása 3D-ben (v8.05): a Tudás fül kártyája és az ablak (ui/screens/walk.js). Réteg: screens.
+/* DrillBear™ – a gép körbejárása 3D-ben (v8.05): az ablak (ui/screens/walk.js). Réteg: screens.
    A csúszkás oldal saját stílusa: medve/medve.css (a játékban a „.jatek” szabályokkal). */
 @layer screens{
-/* a kép jobb oldalt teljes magasságban áll; széles kártyán a bal széle a sötét alapba olvad */
-.wlkC{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;width:100%;max-width:620px;height:auto;min-height:128px;margin:0 auto 14px;padding:14px 16px;text-align:start;white-space:normal;
- border-color:var(--edge-bronze);background:linear-gradient(90deg,#17110c calc(100% - 358px),rgba(23,17,12,.7) calc(100% - 232px),transparent calc(100% - 138px)),url(../../medve/img/kartya.webp) 100% 50%/auto 100% no-repeat #17110c}
-.wlkC>*{max-width:52%}
-.wlkC b{font:700 24px/1.08 var(--font-display);color:var(--c-copper-300);overflow-wrap:break-word;text-wrap:balance}
-.wlkC span{font-size:var(--text-xs);line-height:1.35;letter-spacing:0;color:var(--text-1);text-wrap:balance}
 body:has(#wlkOv)::after{content:none}
 #wlkOv{position:fixed;inset:0;z-index:9500;box-sizing:border-box;overflow:hidden;background:var(--bg-app);
  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}

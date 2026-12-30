@@ -2,9 +2,9 @@
    Elv: a felirat előbb tördelődik (elválasztással, ha a böngésző ismeri a nyelvet), nem csonkul és nem lóg ki; a gomb magassága nő.
    Új feliratnál ide vedd fel az elemet, ne rögzített szélességet adj neki. */
 @layer screens{
-.bpt td,.bpt th,.mn,#v .wsT button span,#v .lgF button,#v .lgF button span,.upT .vv,#nv .nl,.m3pt .nm,.m3pt .sx,.mrw b,.mrw small{
+.bpt td,.bpt th,.mn,#v .lgF button,#v .lgF button span,.upT .vv,#nv .nl,.m3pt .nm,.m3pt .sx,.mrw b,.mrw small{
  white-space:normal;overflow-wrap:anywhere;hyphens:auto;text-overflow:clip}
-#v .wsT button span,#nv .nl{line-height:1.1}
+#nv .nl{line-height:1.1}
 #nv .nl{letter-spacing:normal;text-align:center}
 /* orosz: a „Мастерская” fül és a „ВПРАВО” gomb keskeny telefonon is teljes szó */
 @media (max-width:419.98px){:lang(ru) #nv .du-btn.du-btn--nav .nl{letter-spacing:-.06em;overflow:visible}}
@@ -26,9 +26,6 @@
 #v .knRs{grid-template-columns:repeat(auto-fit,minmax(76px,1fr))}
 #v .knR span{max-width:100%}
 /* Műhely: a teendők sora és a javítógomb egymás alá törik, ha nem férnek el egymás mellett */
-#v .wsQ{flex-wrap:wrap;height:auto}
-#v .wsQ .wsQc{flex:1 1 50%}
-#v .wsQ .wsQb{flex:0 1 auto;max-width:100%}
 /* garázs-ablak: a gomb és az ár a szöveg alá kerül, így a megnevezésnek a teljes szélesség jut */
 .m3pt{grid-template-columns:auto minmax(0,1fr)}
 .m3up{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:var(--sp-3)}
