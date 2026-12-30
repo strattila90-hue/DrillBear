@@ -128,7 +128,7 @@ M.draw=function(x,K,yaw,dt,gnd,draw,OUT){const P=W.PIXI;let m;try{m=x.getTransfo
  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(GFX.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();return true};
 /* álló kép a depóhoz (js/depotrig.js): ugyanaz a háló és festés 2:1 izometriában, kinyitott futóművel, a cv vászonra; k: képpont/m.
    A gép (a, b, z) pontja a képen: ((a−z)·k + e[0], ((a+z)/2 + b)·k + e[1]). true = elkészült. Csak sütéskor fut, nem képkockánként.
-   v8.43: side – csak az oldalkép felvétele kell (M.cv, M.S), a térbeli kép kimarad. */
+   v8.44: side – csak az oldalkép felvétele kell (M.cv, M.S), a térbeli kép kimarad. */
 const RK={t00:0,t01:0,truss:1,t10:2,t11:2,low:3,rear:4,sup:5,bel:6,front:7,cone:8};
 const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp:()=>{},dep:0,heat:0,ht:0,stroke:0,trk:0,pv:0,grip:1,main:1,hyd:0,alarm:false,brk:0,bkT:0};
 M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};

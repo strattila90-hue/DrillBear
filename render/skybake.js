@@ -46,7 +46,7 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
   const w=V.w,Ys=V.Ys,K=V.K||10,rx=V.rx,day=cl(Number.isFinite(V.day)?V.day:1,0,1),zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1,x=V.x;if(!(Ys>=40)||!Number.isFinite(rx)||!(w>0))return false;
   if(!S.tx(zo))return false;const dq=Math.round(day*(DQ-1)),kNow=S.k;
   // melyik elem szorul sütésre (az első), és kész-e mind
-  /* v8.43: a homokos udvar által teljesen eltakart rétegek nem sülnek (eddig nagyításkor képkockánként újra) */const vis=!(W.SYARD&&SYARD.A>=1);
+  /* v8.44: a homokos udvar által teljesen eltakart rétegek nem sülnek (eddig nagyításkor képkockánként újra) */const vis=!(W.SYARD&&SYARD.A>=1);
   let need=-1,all=true;if(vis)for(let i=0;i<4;i++){const o=SKB.L[i];if(o.ok)SKB.dim(i,zo,C,SKB.T);if(o.ok&&o.dq===dq&&o.w*SKB.T.th/o.th>=w&&Math.abs(o.k/kNow-1)<TOL)continue;if(!o.ok)all=false;if(need<0)need=i}
   const cO=SKB.cld,mO=SKB.moon;if(need<0&&!(cO.ok&&cO.dq===dq&&Math.abs(cO.k/kNow-1)<.25))need=4;if(!cO.ok)all=false;
   if(need<0&&m&&!(mO.ok&&Math.abs(mO.k/kNow-1)<.25))need=5;if(m&&!mO.ok)all=false;

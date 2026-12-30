@@ -1,4 +1,4 @@
-/* js/hitchjob.js – v8.43: mi futott éppen akadáskor (HJOB). A ritka, nagyobb munkák (sütések, Depó gépképe, mentés, lapváltás) idejét méri, és a két
+/* js/hitchjob.js – v8.44: mi futott éppen akadáskor (HJOB). A ritka, nagyobb munkák (sütések, Depó gépképe, mentés, lapváltás) idejét méri, és a két
    képkocka közti legnagyobbat adja a naplónak (js/dlog.js: poll, hitch). Munkánként két óraolvasás; szöveget, objektumot nem hoz létre. */
 (function(W){
 'use strict';

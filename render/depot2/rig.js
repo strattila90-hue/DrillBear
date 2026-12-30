@@ -21,7 +21,7 @@ const G={up:null,lo:null,bin:null,n:0,err:'',rest:0,br:0,
  shot(J){const T=W.TBM,m=W.mach||mach,q=W.JTDATA.SRC,t=K.mk(Math.ceil((q[2]-q[0])*R.K)+8,Math.ceil((q[3]-q[1])*R.K)+8),ms=T&&T.mast;
   if(ms)T.mast=function(x,o){const u=T.cu;T.cu=u*.7;try{ms.call(T,x,o)}finally{T.cu=u}};// rövidebbre tolt árboc: a teteje is a képen van
   try{if(!J.iso(t,R.K,[t.width/2,t.height/2],m,W.OUTL||OUTL,true))return false}finally{if(ms)T.mast=ms}return{J,n:J.caps,i:-1}},
- // v8.43: a másolás külön képkocka; hamis, ha közben új felvétel készült (forduló gép)
+ // v8.44: a másolás külön képkocka; hamis, ha közben új felvétel készült (forduló gép)
  copy(q){const J=q.J;if(J.caps!==q.n)return false;const s=J.S.s,w=Math.round(BW*s),h=Math.round(BH*s),c=K.mk(w,h),x=c.getContext('2d',{willReadFrequently:true})/* a képpontjait többször olvassuk: egyetlen visszaolvasás a videokártyáról */;x.translate(w,0);x.scale(-1,1);x.drawImage(J.cv,B[0]*s+J.S.ox,B[1]*s+J.S.oy,w,h,0,0,w,h);
   const M=R.SMOKE;for(let i=0;i<6;i+=3)x.clearRect((M[i]-B[0])*s,0,(M[i+1]-M[i])*s,(M[i+2]-B[1])*s);x.setTransform(1,0,0,1,0,0);q.c=c;q.x=x;q.w=w;q.h=h;q.s=s;return true},
  // a felvétel következő lépése; hamis, ha ez volt az utolsó

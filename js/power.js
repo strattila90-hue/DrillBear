@@ -93,16 +93,16 @@ function audio(){if(typeof AC==='undefined'||!AC)return;if(!AU)audioInit();if(!A
 const rr=(x,a,b,c,d,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);else x.rect(a,b,c,d)};
 function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S.u.g,g=GN[lv],Wm=6+1.2*lv,x0=V.SX(-64),W2=Wm*10;if(x0>V.w+40||x0+W2<-40)return;
  const run=GEN.running(),sh=run?Math.sin(V.ts/37)*.5*GEN.lf:0;
- x.fillStyle='#4a4742';x.fillRect(x0-6,Y0-3,W2+12,5);
+ const yk=W.YGATE?YGATE.gen(V,Wm):0;/* v8.43: festett generátor az udvaron */if(!yk){x.fillStyle='#4a4742';x.fillRect(x0-6,Y0-3,W2+12,5);
  x.fillStyle=['#5b6b4f','#4f6a7a','#6b5b4f','#4a5560','#dfe3e8'][typeof ERA==='function'?ERA('g'):Math.min(4,lv)];x.fillRect(x0,Y0-28+sh,W2,25);if(window.LVS)LVS.skin(x,[[x0,Y0-28+sh,W2,20]],lv,V.ts,{u:10,seed:7});x.fillStyle='rgba(0,0,0,.25)';x.fillRect(x0,Y0-8+sh,W2,5);
  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;for(let i=1;i<Math.floor(W2/9);i++){x.beginPath();x.moveTo(x0+i*9,Y0-27+sh);x.lineTo(x0+i*9,Y0-4+sh);x.stroke()}
  const fx=x0+W2-14,fy=Y0-16+sh,fa=run?V.ts/40*(.4+GEN.lf):0;x.fillStyle='#222';x.beginPath();x.arc(fx,fy,8,0,7);x.fill();x.strokeStyle='#8a8e95';x.lineWidth=2;for(let i=0;i<3;i++){const a=fa+i*2.094;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+7*Math.cos(a),fy+7*Math.sin(a));x.stroke()}
  if(g[3]==='uran'){x.fillStyle='#e8ecef';x.beginPath();x.arc(x0+W2*.35,Y0-28+sh,W2*.22,Math.PI,0);x.fill();if(run)V.GL.push({x:x0+W2*.35,y:Y0-34,r:60,c:'90,200,255',i:.25})}
  else{x.fillStyle='#2c2c2c';x.fillRect(x0+W2*.3,Y0-50+sh,6,24);x.fillRect(x0+W2*.3-2,Y0-52+sh,10,3)}
- x.fillStyle='#8c9aa5';rr(x,x0+4,Y0-13,W2*.24,10,3);x.fill();
- const led=!S.gon?'#777':S.gf<=1e-6?'#ff3b2f':GEN.sat()<.7?'#ffb020':'#35d06a';x.fillStyle=led;x.beginPath();x.arc(x0+8,Y0-22+sh,2.5,0,7);x.fill();
- x.strokeStyle='#1b1b1d';x.lineWidth=2;x.beginPath();x.moveTo(x0+W2,Y0-20);x.quadraticCurveTo((x0+W2+V.SX(-46))/2,Y0+6,V.SX(-46),Y0-10);x.stroke();
- if(run&&V.dt>0&&g[3]!=='uran'&&Math.random()<V.dt*7*GEN.lf)PP.s(pr,g[3]==='coal'?'s':'k',-64+Wm*.3+.3,-5.2,.5,-1.6,2.4);
+ x.fillStyle='#8c9aa5';rr(x,x0+4,Y0-13,W2*.24,10,3);x.fill()}
+ const led=!S.gon?'#777':S.gf<=1e-6?'#ff3b2f':GEN.sat()<.7?'#ffb020':'#35d06a';x.fillStyle=led;x.beginPath();if(yk)x.arc(x0+33.5*yk,Y0-15.5*yk,2.2,0,7);else x.arc(x0+8,Y0-22+sh,2.5,0,7);x.fill();
+ x.strokeStyle='#1b1b1d';x.lineWidth=2;x.beginPath();const x9=yk?x0+70*yk:x0+W2;x.moveTo(x9,Y0-(yk?12*yk:20));x.quadraticCurveTo((x9+V.SX(-46))/2,Y0+6,V.SX(-46),Y0-10);x.stroke();
+ if(run&&V.dt>0&&g[3]!=='uran'&&Math.random()<V.dt*7*GEN.lf)PP.s(pr,g[3]==='coal'?'s':'k',yk?-64+2.05*yk:-64+Wm*.3+.3,yk?-5.3*yk:-5.2,.5,-1.6,2.4);
  if(run&&V.day<.6&&V.lit!==false)V.lamp(x0+8,Y0-22,50,.6)}
 function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!starting&&ENG.flash<=0)return;
  const x=V.x,p=ENG.pre(),cx=V.w/2,y0=44;x.save();x.globalAlpha=starting?1:clamp(ENG.flash,0,1);

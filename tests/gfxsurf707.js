@@ -48,7 +48,7 @@ t('bekötés: szkriptsorrend (adat a kód előtt, a gfxsurf a gfxbase előtt, a 
  for(const f of ['data/gfxsurf.js','js/gfxsurf.js','js/gfxbase.js']){ok(ix(f)>0,f);ok(s.includes("'"+f+"'"),'sw: '+f)}
  ok(ix('data/gfxsurf.js')<ix('js/gfxsurf.js')&&ix('js/gfxsurf.js')<ix('js/gfxbase.js')&&ix('js/gfxfx.js')<ix('data/gfxsurf.js'));ok(!/assets\/gfx\//.test(s.replace(/const GDEP_PRE=\[[^\]]*\];/,'').replace(/const GLAY_PRE=\[[^\]]*\];/,'').replace(/const GREST_PRE=\[[^\]]*\];/,'')),'nincs előtöltve (a depó-listán kívül)');
  ok(/const GSK=!!\(wbx&&window\.GSURF&&GSURF\.want\(\)\);if\(window\.GSURF\)\{GSURF\.sOn=false;GSURF\.gOn=false\}/.test(h),'képkockánként nullázva');
- ok(/if\(orb&&GSK\)\{[^}]*HSKY\.orb\(x,1,mx,my,12,true\);GSURF\.moon\(mx,my,12\)\}/.test(h),'hold: C2D derengés + Pixi korong');
+ ok(/HSKY\.orb\(x,1,oB\[0\],oB\[1\],oB\[2\],GSK\);if\(GSK\)GSURF\.moon\(oB\[0\],oB\[1\],oB\[2\]\)\}/.test(h),'hold: C2D derengés + Pixi korong');
  ok(/GBASE\.pre\(x,V\);gsg=GBASE\.ground\(x,V,false\)/.test(h)&&/if\(!gsg&&wbx&&window\.HGND\)HGND\.turf\(/.test(h),'sík: a fűszegély helyén');
  ok(/GBASE\.pre\(x,V\);GBASE\.ground\(x,V,true\)/.test(h),'domb: a HGFX.surf után');ok(/PXS=!!\(window\.GSURF&&GSURF\.gOn\)/.test(h),'műhely-blokk');
  ok(/if\(W\.GSURF&&GSURF\.sky\(V\)\)\{if\(W\.HWX&&HWX\.rays\)HWX\.rays\(/.test(rd('js/complex.js')),'complex.js');ok(/if\(W\.GSURF&&GSURF\.gOn\)return;/.test(rd('js/depot.js')),'depot.js');

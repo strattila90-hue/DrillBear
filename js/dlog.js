@@ -18,7 +18,7 @@ const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
-const T=new Float64Array(N),C=new Uint16Array(N),A=new Float64Array(N),B=new Float64Array(N),X=new Int16Array(N),HM=new Float32Array(N),HS=new Float32Array(N);/* v8.43: akadásnál a legnagyobb munka és a képkocka teljes számítása (ms) */
+const T=new Float64Array(N),C=new Uint16Array(N),A=new Float64Array(N),B=new Float64Array(N),X=new Int16Array(N),HM=new Float32Array(N),HS=new Float32Array(N);/* v8.44: akadásnál a legnagyobb munka és a képkocka teljes számítása (ms) */
 const STR=new Array(SN);for(let i=0;i<SN;i++)STR[i]='';const SIX=new Map();let sn=1;// 0 = üres szöveg
 function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s);const k=SIX.get(s);if(k!==undefined)return k;
  if(sn>=SN)return SN-1;// betelt: az utolsó rekesz gyűjti a többit
@@ -127,7 +127,7 @@ const DLOG={C:Object.freeze(C_),N,
   if(DLOG.n&&C[l]===C_.ERR&&X[l]===si&&t-T[l]<D.ERR_MERGE_MS){A[l]++;T[l]=t;return l}return DLOG.add(C_.ERR,1,0,s)},
  // akadás: az 1 mp-en belüli egymás utáni akadások egy sorba kerülnek (a = a legnagyobb, b = darabszám), így a napló nem telik meg
  hitch(dt,t){const l=(DLOG.i+N-1)%N,tt=t-DLOG.t0;if(DLOG.n&&C[l]===C_.HITCH&&tt-T[l]<D.FPS_WIN_MS){if(dt>A[l]){A[l]=Math.round(dt);DLOG.job(l)}B[l]++;return l}const k=DLOG.add(C_.HITCH,Math.round(dt),1,'');if(k!==undefined)DLOG.job(k);return k},
- // v8.43: mi futott közben (js/hitchjob.js)
+ // v8.44: mi futott közben (js/hitchjob.js)
  job(k){const H=W.HJOB;if(!H)return;const s=H.name();X[k]=intern(s);HM[k]=s?H.ms:0;HS[k]=H.js},
  clear(){DLOG.i=0;DLOG.n=0;DLOG.drop=0;DLOG.t0=now();DLOG.w0=Date.now();DLOG.add(C_.START,0,0,'')},
  ver(){let v='?';try{v=String(VER)}catch(e){}return 'v'+v},
