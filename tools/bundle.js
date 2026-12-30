@@ -1,8 +1,8 @@
 // A webes próbacsomag összevonása: az itch.io böngészős játékai legfeljebb 1000 fájlból állhatnak. Csak az index.html-ben közvetlenül egymás után
-// betöltött, önmagába zárt (függvénybe csomagolt) data/ és core/ fájlokat fűzi egybe, a sorrend megtartásával; a játék forrása nem változik.
+// betöltött, önmagába zárt (függvénybe csomagolt) data/, core/ és (v8.41) render/ fájlokat fűzi egybe, a sorrend megtartásával; a játék forrása nem változik.
 'use strict';
 const fs=require('fs'),path=require('path');
-const TAG=/<script src="((?:data|core)\/[^"]+\.js)"><\/script>/g;
+const TAG=/<script src="((?:data|core|render)\/[^"]+\.js)"><\/script>/g;
 // önmagába zárt-e: megjegyzések nélkül egyetlen (function(…){…})(…) kifejezés, tehát összefűzve sem hat a szomszédjára (a fájl elején álló 'use strict' az egész összevont fájlra hatna, ezért az ilyen marad külön)
 const closed=s=>{s=s.replace(/^\uFEFF/,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'').trim();return/^\((?:function\s*\(|\(\w*\)=>)/.test(s)&&/\}\)?\s*\([^()]*(?:\([^()]*\))?[^()]*\)\)?;?$/.test(s)};
 // a célmappa index.html-jét és fájljait írja át; visszaadja, hány fájllal lett kevesebb

@@ -1,0 +1,19 @@
+'use strict';
+/* v8.41: térbeli futómű (UCD) és fedés nélküli feliratok (EDGL, OREGB.box) */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const fs=require('fs'),rd=f=>fs.readFileSync(__dirname+'/../'+f,'utf8');
+const clean=(s,a,b)=>{const i=s.indexOf(a),q=s.slice(i,s.indexOf(b,i+a.length)).replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');ok(i>=0&&q.length>60,a);ok(!/createElement|Gradient|\bnew |=\{|=\[|=>/.test(q),'zero-GC: '+a)};
+group('v8.41) Térbeli futómű, feliratok fedés nélkül');
+t('a belső pár eltolása, a futófelület és a lánc lépése: normál, 0 és hibás bemenet',()=>{const G=boot().sb.UCG,D=boot().sb.UCDATA.D3,O=[9,9];G.off(O,2);near(O[0],D.KX*2,1e-9);near(O[1],-D.KY*2,1e-9);
+ for(const v of[0,-1,NaN,undefined]){G.off(O,v);eq(O[0]+0,0);ok(Math.abs(O[1])===0,String(v))}G.off(O,Infinity);ok(Number.isFinite(O[0])&&Number.isFinite(O[1]));
+ near(G.face(0),D.KY,1e-9);near(G.face(Math.PI/2),D.KX,1e-9);ok(Number.isFinite(G.face(NaN)));
+ eq(G.step(0,.3,6),0);eq(G.step(.15,.3,6),3);eq(G.step(.3*7,.3,6)<=5,true);for(const a of[[NaN,.3,6],[1,0,6],[1,.3,0],[1,NaN,6],[Infinity,.3,6]])eq(G.step(...a),0,String(a));for(let x=-3;x<3;x+=.07){const k=G.step(x,.3,6);ok(k>=0&&k<6&&k===Math.floor(k))}});
+t('a térbeli rajz képkockánként nem foglal, sütés alatt nem él, mátrix nélkül a sík rajz marad',()=>{const s=rd('render/ucdepth.js');for(const n of['near','far','bridge','girder']){const i=s.indexOf('\n '+n+'(');if(i>=0)clean(s,'\n '+n+'(','},\n')}ok(/JTN\.baking/.test(s));ok(/draw\(x,L,dep,belt,m\)/.test(rd('render/undercarriage.js')))});
+t('a célok sora: a gomb fölött, egymás fölé; a szűk képre kicsinyül, a csövek közt marad',()=>{const W=boot().sb,E=W.EDGL,D=W.TUBD.LINE;W.DESK.hb=null;W.OREGB.low=0;eq(E.y(500,0),500-D.BOT-D.UP);W.DESK.hb={x:200,y:400,x2:300};eq(E.y(500,0),400-D.UP);eq(E.y(500,1),400-D.UP-D.H);W.OREGB.low=300;eq(E.y(500,0),400-D.UP,'a célsáv és a gomb közti résben');W.DESK.hb=null;eq(E.y(500,0),300-D.UP);W.OREGB.low=0;
+ let sc=0,tx=[];const x=new Proxy({},{get:(o,k)=>k==='measureText'?s=>({width:s.length*20}):k==='scale'?a=>{sc=a}:k==='fillText'?s=>tx.push(s):k in o?o[k]:()=>{},set:(o,k,v)=>{o[k]=v;return true}}),V={x,w:320,h:400,ts:1000};W.TUB.on=true;
+ E.line(V,'Vasérc',-1,'460 m',1,'500 m','#fff','#000');ok(sc>0&&sc<1);eq(tx.join('|'),'Vasérc|460 m|500 m');eq(E.rows(1000),1);E.line(V,'',0,'',1,'5 m','#fff','#000');eq(E.rows(1000),2);eq(E.rows(1000+D.KEEP),0);eq(E.rows(NaN),0);clean(rd('render/edgeline.js'),' line(','\n};')});
+t('mindkét képen kívüli jel ezt a sort használja; a „?” és az irányfelirat kikerüli a célsávot; zuhanáskor nincs „?”',()=>{for(const f of['render/orefind.js','render/dayquake.js'])ok(/EDGL\.line\(/.test(rd(f)),f);const d=rd('js/dread.js');ok(/EDGL\.rows/.test(d)&&/OREGB\.top/.test(d)&&/NET\.falling/.test(d));ok(/OREGB\.low/.test(rd('index.html')));ok(/TUB\.ins\(\)/.test(rd('js/tunnels.js')))});
+t('a célsáv helye a vászonhoz mérve; rejtve vagy elem nélkül 0',()=>{const W=boot().sb,B=W.OREGB,g=W.document.getElementById;try{W.document.getElementById=i=>i==='cv'?{clientWidth:400,getBoundingClientRect:()=>({top:60,width:400})}:null;W.DESK.s=1;const r={getBoundingClientRect:()=>({top:460,bottom:510,height:50})};B.box(r,'sf');eq([B.low,B.top],[400,0]);B.box(r,'');eq([B.low,B.top],[0,450]);r.hidden=true;B.box(r,'');eq([B.low,B.top],[0,0]);B.box(null);eq([B.low,B.top],[0,0])}finally{W.document.getElementById=g}});
+t('kis gombok érintési területe; a figyelmeztetés nem kerül a kereső Bezár gombjára',()=>{const c=rd('ui/screens/tubes.css');for(const q of['#dAl::after','#dTk::after','#bAbk::after'])ok(c.includes(q),q);ok(/body:has\(>#sciMap\) #wrnB\{display:none/.test(c))});
+t('lista: az új fájlok betöltődnek és a gyorsítótárba kerülnek',()=>{const h=rd('index.html'),w=rd('sw.js');for(const f of['render/ucdepth.js','render/edgeline.js']){ok(h.includes('"'+f+'"'),f);ok(w.includes("'"+f+"'"),f)}});
+};

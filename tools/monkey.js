@@ -12,7 +12,7 @@ function rng(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+
 // az oldalon fut: a pillanatnyi képernyő hibái
 function audit(){const R=[],W=innerWidth,H=innerHeight,HUN=typeof I18N!=='undefined'&&I18N.lang!=='hu',
   // nyitott ablak vagy menü esetén csak azt nézi; a szándékos fedőlapok (részletlap, bemutató, üzenet) nem számítanak takarásnak
-  OV='#natDlg,#lngM,.lngPop,#tutBox,#sh,#m3w,#almP,#sciMap,#toast,#wrnB,#lecBox,#relCard,#upM',ROOT=['#introSkip','#bookOv','#natDlg','#lngM','#m3w','#mm','#upM','#sciMap','#knc'].map(q=>document.querySelector(q)).find(e=>e&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}))&&e.getBoundingClientRect().height>20)||document.body,
+  OV='#natDlg,#lngM,.lngPop,#tutBox,#sh,#m3w,#almP,#sciMap,#toast,#wrnB,#lecBox,#relCard,#upM,#pauOv,#wlkOv,#stoCard',ROOT=['#introSkip','#bookOv','#natDlg','#lngM','#m3w','#mm','#upM','#sciMap','#knc'].map(q=>document.querySelector(q)).find(e=>e&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}))&&e.getBoundingClientRect().height>20)||document.body,
   nm=e=>{let s=e.id?'#'+e.id:e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).filter(c=>!/^du-/.test(c)||e.className.split(' ').length<3).slice(0,2).join('.'):'');return s},
   path=e=>{const p=[];for(let n=e;n&&n!==document.body&&p.length<4;n=n.parentElement){p.unshift(nm(n));if(n.id)break}return p.join('>')};
  const vis=e=>{if(e.checkVisibility&&!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1&&r.right>2&&r.bottom>2&&r.left<W-2&&r.top<H-2};

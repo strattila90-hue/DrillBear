@@ -225,8 +225,9 @@ if(W.on){
   if(NET.falling){x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=1.5;const sp=NET.vz;for(let i=0;i<26;i++){const px=(i*47.3)%w,q=((V.ts*sp*.0012*(.7+i%4*.15)+i*.37)%1),py=V.h*(1-q);x.beginPath();x.moveTo(px,py);x.lineTo(px,py+Math.min(60,6+sp*.8));x.stroke()}
    // v7.45: csak a sebesség, kicsiben és villogás nélkül; v7.47: mellette a talajig hátralévő méter, alatta (ha kell) a fékezésig hátralévő idő (CDK.fallTx, js/drillui.js); a veszélyt a js/warn.js sávja
    x.font='700 12px "JetBrains Mono",ui-monospace,monospace';x.textAlign='left';x.textBaseline='middle';const F=W.CDK&&CDK.fallTx?CDK.fallTx():null,tx=F?F.a:Math.round(NET.vz)+' m/s',t1=x.measureText(tx).width,tw=Math.max(t1+(F&&F.m?12+x.measureText(F.m).width:0),F&&F.b?x.measureText(F.b).width:0);
-   const bh=F&&F.b?40:22,cx=Number.isFinite(V.cx)?V.cx:w/2,cy=Number.isFinite(V.cy)?V.cy:V.h/2,FX=Math.max(FALL_V.X,Math.round(cx-Math.max(FALL_V.MIN,FALL_V.HALF*(V.K||0))-FALL_V.GAP-tw-16)),FY=Math.max(Math.min(FALL_V.TOP,V.h-bh-8),Math.min(V.h-bh-8,Math.round(cy-bh/2)));
-   x.fillStyle='rgba(10,8,6,.72)';rr(x,FX,FY,tw+16,bh,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FX+8,FY+11.5);if(F&&F.m)x.fillText(F.m,FX+20+t1,FY+11.5);if(F&&F.b){x.fillStyle=F.c;x.fillText(F.b,FX+8,FY+29)}x.textBaseline='alphabetic'}
+   /* v8.41: csöves elrendezésnél a cső és a gép közt kevés a hely: a sebesség, a hátralévő méter és a fékezés ideje egymás alatt */
+   const I=W.TUB?TUB.ins():0,st=I>0,ww=st?Math.max(t1,F&&F.m?x.measureText(F.m).width:0,F&&F.b?x.measureText(F.b).width:0):tw,bh=st?22+(F&&F.m?17:0)+(F&&F.b?17:0):F&&F.b?40:22,cx=Number.isFinite(V.cx)?V.cx:w/2,cy=Number.isFinite(V.cy)?V.cy:V.h/2,FX=Math.max(st?I+4:FALL_V.X,Math.round(cx-Math.max(FALL_V.MIN,FALL_V.HALF*(V.K||0))-FALL_V.GAP-ww-16)),FY=Math.max(Math.min(FALL_V.TOP,V.h-bh-8),Math.min(V.h-bh-8,Math.round(cy-bh/2)));
+   x.fillStyle='rgba(10,8,6,.72)';rr(x,FX,FY,ww+16,bh,6);x.fill();x.fillStyle='#f4ecdc';x.fillText(tx,FX+8,FY+11.5);let q=FY+11.5;if(F&&F.m){if(st)q+=17;x.fillText(F.m,st?FX+8:FX+20+t1,q)}if(F&&F.b){q=st?q+17:FY+29;x.fillStyle=F.c;x.fillText(F.b,FX+8,q)}x.textBaseline='alphabetic'}
   if(NET.shake>.02&&!(W.DMG&&DMG.B)){x.fillStyle=`rgba(255,60,30,${NET.shake*.35})`;x.fillRect(0,0,V.w,V.h)}
   x.restore()});
 }

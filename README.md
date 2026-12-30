@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.41 – tracks with depth, nothing in the way
+- **Undercarriage in 3D:** the inner pair of crawler tracks now shows behind the outer one. Axles, cross-beams and side rails connect the two, so you can see what carries the machine.
+- **No more overlapping labels on phones:** HOME no longer covers the goal bar, the free-fall speed sits clear of the gauges, and targets outside the picture are shown in one tidy line: ore, distance to the side, depth.
+- **Easier to tap:** the small status buttons react to a larger area, and a warning can no longer sit on the ore finder's close button.
+
 ## What's new in v8.40 – one gas gauge
 - **The gas bottle is gone** from the middle of the phone screen. The red relief button fills up with the gas instead, with the exact pressure below it.
 
