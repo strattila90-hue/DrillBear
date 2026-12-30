@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"الرافعة: يمسك كبل الرافعة الفولاذي بمؤخرة الآلة ويسحبها إلى منصة الانطلاق…",
 "The machine is on the surface, at the launch pad.":"الآلة على السطح عند منصة الانطلاق.",
 "Drilling and travel power, fuel type.":"قدرة الحفر والحركة، نوع الوقود.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"التفريغ في القاعدة فقط. الضغط ممكن في أي مكان والآلة متوقفة.",
+"Unloading only at the base. Compacting works anywhere, any time.":"التفريغ في القاعدة فقط. يمكن الضغط في أي مكان وأي وقت.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"نفد الوقود كله – يجمع مولّد الغبار الساكن قليلًا من الوقود من غبار الهواء. بعد الشحن تتابع الآلة وحدها.",
 "Static dust generator":"مولّد الغبار الساكن",
 "built-in reserve":"احتياطي مدمج",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"احفر إلى هناك",
 "Auto drilling: ":"الحفر التلقائي: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} أرض ساخنة: {0} °C، ودرعك يتحمل {1} °C. لا تحفر هنا إلى الأسفل!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} تم ضغط المخزن – المساحة المتاحة: {0} (سعر المادة المضغوطة أقل بنسبة {1}%).",
+"PACK":"ضغط",
 "VENT":"تنفيس",
 "Pressure relief":"تخفيف الضغط"
 };

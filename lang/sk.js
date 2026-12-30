@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"Navijak: oceľové lano žeriava zachytí stroj za chvost a vytiahne ho na štartovisko…",
 "The machine is on the surface, at the launch pad.":"Stroj je na povrchu, na štartovisku.",
 "Drilling and travel power, fuel type.":"Výkon vŕtania a jazdy, druh paliva.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"Vykládka iba na základni. Stláčať sa dá všade pri stojacom stroji.",
+"Unloading only at the base. Compacting works anywhere, any time.":"Vykladanie len na základni. Stláčať možno kdekoľvek a kedykoľvek.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"Palivo došlo – statický prachový generátor zbiera trochu paliva z prachu vo vzduchu. Po nabití stroj sám pokračuje.",
 "Static dust generator":"Statický prachový generátor",
 "built-in reserve":"vstavaná rezerva",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"Vŕtať tam",
 "Auto drilling: ":"Samočinné vŕtanie: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HORÚCA PÔDA: {0} °C, tvoj pancier znesie {1} °C. Tu nevŕtaj nadol!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Náklad stlačený – voľné miesto: {0} (stlačený materiál má o {1}% nižšiu cenu).",
+"PACK":"STLAČIŤ",
 "VENT":"UPUSTIŤ",
 "Pressure relief":"Zníženie tlaku"
 };

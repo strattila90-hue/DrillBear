@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"Winde: Das Stahlseil des Krans packt die Maschine am Heck und zieht sie zum Startplatz hoch…",
 "The machine is on the surface, at the launch pad.":"Die Maschine steht an der Oberfläche am Startplatz.",
 "Drilling and travel power, fuel type.":"Bohr- und Fahrleistung, Kraftstoffart.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"Entladen nur an der Basis. Verdichten geht überall bei stehender Maschine.",
+"Unloading only at the base. Compacting works anywhere, any time.":"Entladen nur an der Basis. Verdichten geht überall und jederzeit.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"Der Kraftstoff ist ganz aufgebraucht – der statische Staubgenerator sammelt etwas Kraftstoff aus der Luft. Danach fährt die Maschine von selbst weiter.",
 "Static dust generator":"Statischer Staubgenerator",
 "built-in reserve":"eingebaute Reserve",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"Hinbohren",
 "Auto drilling: ":"Selbstfahrt: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} HEISSER BODEN: {0} °C, deine Panzerung hält {1} °C aus. Bohre hier nicht nach unten!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Laderaum verdichtet – freier Platz: {0} (verdichtetes Material bringt {1}% weniger).",
+"PACK":"PRESSEN",
 "VENT":"ABLASS",
 "Pressure relief":"Druck ablassen"
 };

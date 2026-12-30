@@ -35,21 +35,22 @@ let box=null,ac=9,def=null;
 const get=k=>{if(!def||!def[k]){def={};const A=W.GAU?GAU.DEF:[];for(let i=0;i<A.length;i++)def[A[i].k]=A[i]}return def[k]};
 const val=k=>{const d=get(k);let v=0;try{v=d?d.v():0}catch(e){}return v};
 const lab=k=>`<span class="tbV" id="tbV_${k}"><small>${L(D.LAB[k])}</small><b>–</b></span>`;
-const TUB={on:false,open:-1,T,
+const BTN=i=>!!(i?W.DEP&&DEP.compress:W.GTK),ICO=['M9 21v-6h6v6M12 15v-3M6 12h12M12 9V2M8.6 5.4 12 2l3.4 3.4M6 8.5 3 5.5M18 8.5l3-3','M4 3h16M12 3v6M8.8 6.4 12 9.6l3.2-3.2M5 13h14v7H5zM5 16.5h14'];
+const TUB={on:false,open:-1,go:0/* a prés még ennyi ideig dolgozik, mp */,T,
  // csöves elrendezés-e; a html.tub osztály rejti el a pult óráit (ui/screens/tubes.css)
  fit(){const o=!(W.DESK&&DESK.wide)&&C.on(W.innerWidth||0,W.innerHeight||0),ch=o!==TUB.on;TUB.on=o;const e=document.documentElement;if(e&&e.classList&&e.classList.toggle)e.classList.toggle('tub',o);if(ch&&!o)TUB.close();return o},
  // a jelek helye: a csövek között (a „?” jel, a napi rengés és a telér nyila)
  keep(x,w,r){return TUB.on?C.keep(x,w,r):x},
  ins(){return TUB.on?D.INSET:0},
- // v8.37 (tulajdonosi döntés): a bal cső alsó fele a nyomáscsökkentés gombja, bármikor nyomható
- btn(){return`<button type="button" class="du-ctl tuV" id="tuV" aria-label="${W.I18N&&I18N.lang!=='hu'?'Pressure relief':'Nyomáscsökkentés'}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-6h6v6M12 15v-3M6 12h12M12 9V2M8.6 5.4 12 2l3.4 3.4M6 8.5 3 5.5M18 8.5l3-3"/></svg></i></button><span class="tbN">${L(D.LAB.vent)}</span>`},
- html(){let h='';for(let i=0;i<2;i++){const k=D.PAIR[i];h+=`<div class="tbT tb${i?'R':'L'}" id="tb${i}"><button type="button" class="du-ctl tbO" aria-label="${L(D.LAB[k[0]])} · ${L(D.LAB[k[1]])}"><canvas></canvas></button>${!i&&W.GTK?TUB.btn():''}${lab(k[0])}${lab(k[1])}</div>`}
+ /* v8.37 (tulajdonosi döntés): a csövek alján egy-egy alacsony gomb, bármikor nyomható: balra a nyomáscsökkentés (GTK.tap), jobbra a raktár tömörítése (DEP.compress) */
+ btn(i){const k=i?'press':'vent';return`<button type="button" class="du-ctl tuV" id="${i?'tuP':'tuV'}" aria-label="${i?L(D.LAB.press):W.I18N&&I18N.lang!=='hu'?'Pressure relief':'Nyomáscsökkentés'}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></i></button><span class="tbN">${L(D.LAB[k])}</span>`},
+ html(){let h='';for(let i=0;i<2;i++){const k=D.PAIR[i];h+=`<div class="tbT tb${i?'R':'L'}" id="tb${i}"><button type="button" class="du-ctl tbO" aria-label="${L(D.LAB[k[0]])} · ${L(D.LAB[k[1]])}"><canvas></canvas></button>${BTN(i)?TUB.btn(i):''}${lab(k[0])}${lab(k[1])}</div>`}
   return h+(W.GTK?`<button type="button" class="du-ctl tbG" id="tbG" aria-label="${W.I18N&&I18N.lang!=='hu'?'Blow off the gas tank':'Gáztartály lefúvatása'}"><canvas></canvas><b id="tbGV"></b></button>`:'')},
  // a játéktér újraépülhet: ilyenkor a műszerek is újra a helyükre kerülnek
  mount(){const st=$('stage');if(!st||!st.appendChild||!st.querySelector)return false;const lg=W.I18N?I18N.lang:'hu';if(box&&box.parentNode===st&&box.isConnected&&box._l===lg)return true;if(box&&box.remove)box.remove();
   box=document.createElement('div');box.id='tub';box._l=lg;box.innerHTML=TUB.html();box.addEventListener('pointerdown',e=>e.stopPropagation());box.addEventListener('click',TUB.tap);st.appendChild(box);
   for(let i=0;i<2;i++){const t=T[i],b=$('tb'+i);t.cv=b&&b.querySelector('canvas');t.p[0]=t.p[1]=-1}const g=$('tbG');BT.cv=g&&g.firstElementChild;BT.q=-1;TUB.open=-1;return true},
- tap(e){const t=e.target&&e.target.closest?e.target:null;if(!t)return;e.stopPropagation();if(t.closest('#tbG,#tuV')){GTK.tap();return}if(t.closest('.xb')){TUB.close();return}
+ tap(e){const t=e.target&&e.target.closest?e.target:null;if(!t)return;e.stopPropagation();if(t.closest('#tbG,#tuV')){GTK.tap();return}if(t.closest('#tuP')){if(DEP.compress()){TUB.go=D.PRESS_S;ac=9}return}if(t.closest('.xb')){TUB.close();return}
   const c=t.closest('#tbCv');if(c){const d=get(CDK.gSide(c,e.clientX));if(d&&d.tap){TUB.close();try{d.tap()}catch(_){}}return}
   const b=t.closest('.tbT');if(b){const i=b.id==='tb1'?1:0;if(TUB.open===i)TUB.close();else TUB.show(i)}},
  // a nagy, élő képes óra
@@ -59,7 +60,7 @@ const TUB={on:false,open:-1,T,
  tube(t,I,dt,force){const cv=t.cv;if(!cv)return;const ka=t.k[0],kb=t.k[1],oa=I[ka]||NO,ob=I[kb]||NO,a=C.ease(t.v[0],val(ka),dt),b=C.ease(t.v[1],val(kb),dt),sa=oa.s>=2?1:0,sb=ob.s>=2?1:0;t.v[0]=a;t.v[1]=b;
   if(!force&&t.sp&&a===t.p[0]&&b===t.p[1]&&sa===t.b[0]&&sb===t.b[1])return;
   const w=cv.offsetWidth,h=cv.offsetHeight,z=Math.min(D.SS_MAX,Math.max(1,W.devicePixelRatio||1));if(!(w>12&&h>40))return;let s=t.sp;
-  if(!s||s.w!==w||s.h!==h||s.z!==z){const da=get(ka),db=get(kb);s=t.sp=bake(w,h,z,ka,kb,da&&da.red,db&&db.red,!t.i&&!!W.GTK)}if(!s)return;if(cv.width!==s.a.width||cv.height!==s.a.height){cv.width=s.a.width;cv.height=s.a.height}
+  if(!s||s.w!==w||s.h!==h||s.z!==z){const da=get(ka),db=get(kb);s=t.sp=bake(w,h,z,ka,kb,da&&da.red,db&&db.red,BTN(t.i))}if(!s)return;if(cv.width!==s.a.width||cv.height!==s.a.height){cv.width=s.a.width;cv.height=s.a.height}
   t.p[0]=a;t.p[1]=b;t.b[0]=sa;t.b[1]=sb;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.drawImage(s.a,0,0);x.setTransform(z,0,0,z,0,0);
   x.save();rr(x,s.m,s.m,w-2*s.m,s.ih,s.R);x.clip();for(let i=0;i<2;i++){const v=i?b:a,H=s.ih*v,q=s.s[i],X=i?w/2+D.SPINE/2:s.m;if(!(H*z>=1))continue;x.drawImage(q,(i?sb:sa)*q.width/2,q.height-H*z,q.width/2,H*z,X,s.m+s.ih-H,s.hw,H);x.fillStyle='rgba(255,255,255,.65)';x.fillRect(X,s.m+s.ih-H,s.hw,1.4)}x.restore();
   x.setTransform(1,0,0,1,0,0);x.drawImage(s.f,0,0)},
@@ -73,9 +74,10 @@ const TUB={on:false,open:-1,T,
  text(I){for(let i=0;i<2;i++)for(let j=0;j<2;j++){const k=T[i].k[j],e=$('tbV_'+k),o=I[k]||NO;if(!e)continue;CDK.set(e,'c','tbV s'+o.s,'className');CDK.set(e.lastChild,'t',k==='pres'&&o.n?o.n+' '+o.u/* rövidebb, 3 jegy */:o.m||o.t)}
   for(let i=0;i<2;i++){const o=Math.max((I[T[i].k[0]]||NO).s,(I[T[i].k[1]]||NO).s);CDK.set($('tb'+i),'b','tbT tb'+(i?'R':'L')+(o>=2?' bad':''),'className')}
   const q=$('tuV');if(q&&W.GTK)CDK.set(q,'p','du-ctl tuV'+(GTK.on?' go':'')+(W.NTF?NTF.cls(GTK.stage()===2&&!GTK.on):''),'className');
+  const c=$('tuP');if(c){const f=DEP.fresh()>D.FRESH_KG;CDK.set(c,'p','du-ctl tuV tuP'+(TUB.go>0?' go':f?'':' off')+(W.NTF?NTF.cls(f&&(I.cargo||NO).s===2):''),'className')}
   const g=$('tbG');if(g&&W.GTK){const s=GTK.stage();CDK.set(g,'g','du-ctl tbG'+(s===2?' full':'')+(W.NTF?NTF.cls(s===2&&!GTK.on):''),'className');CDK.set($('tbGV'),'t',s===2&&!GTK.on?GTK.word():L(D.LAB.gas)+' '+GTK.bar())}},
  // ~30 képkocka/mp, a CDK.gauges hívja (js/drillui.js)
- frame(dt,force){if(!TUB.on||!TUB.mount())return;const I=CDK._I||CDK.insData();TUB.tube(T[0],I,dt,force);TUB.tube(T[1],I,dt,force);TUB.bottle(dt,force);if(TUB.open>=0)TUB.card(I,dt);ac+=dt;if(ac<.25)return;ac=0;TUB.text(I);
+ frame(dt,force){if(!TUB.on||!TUB.mount())return;const I=CDK._I||CDK.insData();TUB.tube(T[0],I,dt,force);TUB.tube(T[1],I,dt,force);TUB.bottle(dt,force);if(TUB.open>=0)TUB.card(I,dt);if(TUB.go>0)TUB.go-=dt;ac+=dt;if(ac<.25)return;ac=0;TUB.text(I);
   // méretváltás (elfordítás, a pult magassága): a következő képkocka újraméri
   for(let i=0;i<2;i++){const t=T[i],s=t.sp;if(s&&t.cv&&(t.cv.offsetWidth!==s.w||t.cv.offsetHeight!==s.h))t.p[0]=-1}}
 };

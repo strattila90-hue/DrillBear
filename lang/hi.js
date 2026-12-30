@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"विंच: क्रेन की इस्पात रस्सी मशीन को पीछे से पकड़कर प्रस्थान मंच तक खींचती है…",
 "The machine is on the surface, at the launch pad.":"मशीन सतह पर प्रस्थान मंच पर है।",
 "Drilling and travel power, fuel type.":"ड्रिलिंग और चाल शक्ति, ईंधन प्रकार।",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"उतराई केवल बेस पर। संपीड़न रुकी मशीन पर कहीं भी।",
+"Unloading only at the base. Compacting works anywhere, any time.":"उतराई केवल बेस पर। दबाना कहीं भी, कभी भी संभव है।",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"सारा ईंधन ख़त्म – स्थैतिक धूल जनरेटर हवा की धूल से थोड़ा ईंधन जुटाता है। चार्ज होते ही मशीन ख़ुद चलेगी।",
 "Static dust generator":"स्थैतिक धूल जनरेटर",
 "built-in reserve":"अंतर्निर्मित रिज़र्व",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"वहाँ तक खोदें",
 "Auto drilling: ":"स्वचालित खुदाई: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} गर्म ज़मीन: {0} °C, तुम्हारा कवच {1} °C सहता है। यहाँ नीचे मत खोदो!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} माल दबाया गया – खाली जगह: {0} (दबी सामग्री की कीमत {1}% कम)।",
+"PACK":"दबाएँ",
 "VENT":"दाब छोड़ें",
 "Pressure relief":"दाब कम करें"
 };

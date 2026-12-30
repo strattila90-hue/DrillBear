@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"绞盘:起重机钢缆抓住机器尾部,将其拉上发射台…",
 "The machine is on the surface, at the launch pad.":"机器已在地表的发射台。",
 "Drilling and travel power, fuel type.":"钻进与行驶功率、燃料类型。",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"只能在基地卸货。机器停止时可随处压缩。",
+"Unloading only at the base. Compacting works anywhere, any time.":"只能在基地卸货。压缩可随时随地进行。",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"燃料全部耗尽 – 静电粉尘发电机从空气粉尘中收集少量燃料。充能后机器会自动继续。",
 "Static dust generator":"静电粉尘发电机",
 "built-in reserve":"内置储备",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"钻过去",
 "Auto drilling: ":"自动钻进：",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 地面高温:{0} °C,你的装甲只能承受 {1} °C。不要在这里向下钻!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} 货舱已压缩 – 可用空间：{0}（压缩后的材料售价降低{1}%）。",
+"PACK":"压缩",
 "VENT":"泄压",
 "Pressure relief":"释放压力"
 };

@@ -6,9 +6,10 @@ const F=Object.freeze;
 W.TUBD=F({
  W_MAX:720,H_MIN:520,            // ennél keskenyebb, legalább ilyen magas, álló ablakban él; másutt a pult régi órái maradnak
  PAIR:F([F(['pres','temp']),F(['cargo','bit'])]),
- LAB:F({pres:F(['NYOM.','PRES.']),temp:F(['HŐ','TEMP']),cargo:F(['RAKT.','CARGO']),bit:F(['FEJ','BIT']),gas:F(['GÁZ','GAS']),vent:F(['LEENGED','VENT'])}),
+ LAB:F({pres:F(['NYOM.','PRES.']),temp:F(['HŐ','TEMP']),cargo:F(['RAKT.','CARGO']),bit:F(['FEJ','BIT']),gas:F(['GÁZ','GAS']),vent:F(['LEENGED','VENT']),press:F(['TÖMÖRÍT','PACK'])}),
  RIM:3,SPINE:3,TICKS:20,SS_MAX:3, // keret, a középső rézléc, osztások száma, legnagyobb képpontsűrűség
  INSET:64,                       // a jelek (nyilak, „?”) ennyivel beljebb állnak meg, hogy ne kerüljenek a csövek alá
+ PRESS_S:.9,FRESH_KG:.001,      // a tömörítés gombja ennyi ideig világít; ennél kevesebb friss anyagnál halvány
  EASE:7,EPS:.0008,               // a szint ennyi 1/mp sebességgel követi az értéket; ennél kisebb eltérésnél a helyére ugrik
  // folyadékszínek: [bal szél, fény, jobb szél]; a veszély színe közös
  COL:F({pres:F(['#2d6c9c','#9ad8ff','#2a6592']),temp:F(['#a8361a','#ffa468','#9c3016']),cargo:F(['#a3620f','#ffd07a','#965a0e']),bit:F(['#3c7d3a','#b2f0a4','#357034'])}),

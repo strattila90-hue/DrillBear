@@ -1611,7 +1611,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"Лебёдка: стальной трос крана хватает машину за хвост и поднимает на стартовую площадку…",
 "The machine is on the surface, at the launch pad.":"Машина на поверхности, на стартовой площадке.",
 "Drilling and travel power, fuel type.":"Мощность бурения и хода, вид топлива.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"Разгрузка только на базе. Сжимать можно где угодно, когда машина стоит.",
+"Unloading only at the base. Compacting works anywhere, any time.":"Разгрузка только на базе. Уплотнять можно где угодно и когда угодно.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"Топливо кончилось совсем – статический пылевой генератор собирает немного из пыли в воздухе. Зарядившись, машина поедет дальше сама.",
 "Static dust generator":"Статический пылевой генератор",
 "built-in reserve":"встроенный резерв",
@@ -3189,6 +3189,8 @@ W.I18N_PACK={
 "Drill there":"Бурить туда",
 "Auto drilling: ":"Автобурение: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} ГОРЯЧИЙ ГРУНТ: {0} °C, твоя броня выдерживает {1} °C. Не бури здесь вниз!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Груз уплотнён – свободное место: {0} (уплотнённый материал дешевле на {1}%).",
+"PACK":"СЖАТЬ",
 "VENT":"СБРОС",
 "Pressure relief":"Сброс давления"
 };

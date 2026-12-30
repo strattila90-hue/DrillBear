@@ -1534,7 +1534,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"{i:hook} Csörlő: a daru drótkötele a farkánál fogva felhúzza a gépet az indítóálláshoz…":"{i:hook} Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…"
 ,"{i:hook} A gép a felszínen, az indítóálláson.":"{i:hook} The machine is on the surface, at the launch pad."
 ,"Fúrási és haladási teljesítmény, üzemanyagfajta.":"Drilling and travel power, fuel type."
-,"Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.":"Unloading only at the base. Compacting works anywhere with the machine stopped."
+,"Kirakodás csak a bázison. Tömöríteni bárhol, bármikor lehet.":"Unloading only at the base. Compacting works anywhere, any time."
 ,"{i:vortex} Elfogyott minden üzemanyag – a statikus porszemcse-generátor a levegő porából gyűjt egy kevés üzemanyagot. Töltés után a gép magától továbbindul.":"{i:vortex} All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself."
 ,"Statikus porszemcse-generátor":"Static dust generator","(beépített tartalék)":"(built-in reserve)","Most pihen.":"Resting now."
 ,"TŰZ":"FIRE","KÉZI":"MANUAL","ADAGOLÓ":"FEEDER","Tüzel":"Stoke","Szelep":"Valve","Javít":"Repair"
@@ -2436,6 +2436,8 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "A LIFT viszi le, a menetdíj: ":"The LIFT takes it down, fare: ",
 "Odafúrás":"Drill there",
 "Odafúrás: ":"Auto drilling: ",
+"{i:press} Raktár tömörítve – szabad hely: {0} (a tömörített anyag ára −{1}%).":"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).",
 "LEENGED":"VENT",
+"TÖMÖRÍT":"PACK",
 "Nyomáscsökkentés":"Pressure relief"
 });W.I18N_LONG.push([/Ez a kívülről érezhető tömeg; a hajtogatott térrel együtt összesen ([^ ]+) tonna\./g,"This is the mass felt from outside; the full mass with the folded space is $1 tonnes."]);W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

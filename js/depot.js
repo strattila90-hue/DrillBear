@@ -37,12 +37,14 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  room(){return cap()-DEP.used()},
  clampCq(){for(const n in S.cq){const c=S.cg[n]||0;if(!(c>1e-9)||!(S.cq[n]>0))delete S.cq[n];else if(S.cq[n]>c)S.cq[n]=c}},
  add(n,a){S.cg[n]=(S.cg[n]||0)+a}, // fúrás közben ide érkezik minden kitermelt ásvány
+ // van-e még tömörítetlen rakomány (kg)
+ fresh(){let a=0;for(const n in S.cg)a+=Math.max(0,S.cg[n]-(S.cq[n]||0));return a},
+ // v8.37 (tulajdonosi kérés): a cső alatti gombbal menet közben is, bármikor
  compress(){
-  if(S.st!=='idle')return toast('Tömörítés csak álló gépnél lehetséges.');
   DEP.clampCq();let fresh=0;for(const n in S.cg)if(S.cg[n]>0){fresh+=S.cg[n]-(S.cq[n]||0);S.cq[n]=S.cg[n]}
-  if(fresh<=1e-6)return toast('Nincs mit tömöríteni.');
+  if(fresh<=1e-6){toast('Nincs mit tömöríteni.');return false}
   const f=DEP.room();msg('{i:press} Raktár tömörítve – szabad hely: '+fk(Math.max(0,f))+' (a tömörített anyag ára −'+Math.round((1-CVAL)*100)+'%).');
-  if(W.hiss)hiss(.35);if(W.clank)clank(.5);DEP.refresh()},
+  if(W.MX)MX.sound('press');try{if(W.FEEL)FEEL.hap([20,60,90])}catch(e){}DEP.refresh();return true},
  // ---------- depó: készlet, öregedés ----------
  stock(){return sum(S.dp)},
  age(){const t=now();if(!(S.dT>0)||S.dT>t+864e5){S.dT=t;return}const days=(t-S.dT)/864e5;if(days<1/1440)return;S.dT=t;
@@ -126,7 +128,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(p<.4)return{f:e(p/.4),loaded:true,away:true,p};if(p<.6)return{f:1,loaded:false,away:true,p};return{f:e(1-(p-.6)/.4),loaded:false,away:true,p}},
  holdCard(){const u=DEP.used(),c=cap(),cz=sum(S.cq),b=base(),has=sum(S.cg)>1e-6||sum(S.fin)>0;
   return`<div class="card">{i:box} <b>A gép raktára</b><div class="mu">Foglalt hely: <span id="dtUse">${fk(u)} / ${fk(c)}</span>${cz>0?` · tömörítve: ${fk(cz)} (−${Math.round((1-CVAL)*100)}% érték)`:''}</div>${W.DUI&&tab==3?DUI.rows():`<div class="bar"><i style="width:${Math.min(100,u/c*100)}%"></i></div>`}
-  <div class="row"><button class="du-btn du-btn--primary b" ${b&&S.st==='idle'&&has?'':'disabled'} onclick="DEP.${DEP.job?'stop':'start'}()">${DEP.job?'{i:stop} Megállít':'{i:arrD} Kirakodás'}</button><button class="du-btn du-btn--secondary b g" style="flex:.6" ${S.st==='idle'&&sum(S.cg)>sum(S.cq)+1e-6?'':'disabled'} onclick="DEP.compress()">{i:press} Tömörítés</button></div>${b?'':'<div class="mu">Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.</div>'}</div>`},
+  <div class="row"><button class="du-btn du-btn--primary b" ${b&&S.st==='idle'&&has?'':'disabled'} onclick="DEP.${DEP.job?'stop':'start'}()">${DEP.job?'{i:stop} Megállít':'{i:arrD} Kirakodás'}</button><button class="du-btn du-btn--secondary b g" style="flex:.6" ${sum(S.cg)>sum(S.cq)+1e-6?'':'disabled'} onclick="DEP.compress()">{i:press} Tömörítés</button></div>${b?'':'<div class="mu">Kirakodás csak a bázison. Tömöríteni bárhol, bármikor lehet.</div>'}</div>`},
  // a tárolt készlet táblázata (a Depó kapacitás ablakában)
  stockHtml(){DEP.age();let rows='';
   for(const n in S.dp){const kg=S.dp[n];if(kg<=0)continue;const bb=bp(n);if(bb==null)continue;const q=DEP.q(n),u=price(n,bb)*q;rows+=`<tr><td>${W.DUI?'<i class="dtc" style="background:hsl('+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0)+',55%,52%)"></i>':''}${n}</td><td>${fk(kg)}</td><td>${Math.round(q*100)}%</td><td>${ft(kg*u)}</td></tr>`}

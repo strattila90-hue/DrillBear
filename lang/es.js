@@ -1611,7 +1611,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"Cabrestante: el cable de acero de la grúa agarra la máquina por la cola y la sube a la plataforma de salida…",
 "The machine is on the surface, at the launch pad.":"La máquina está en la superficie, en la plataforma de salida.",
 "Drilling and travel power, fuel type.":"Potencia de perforación y marcha, tipo de combustible.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"Descarga solo en la base. Comprimir se puede en cualquier sitio con la máquina parada.",
+"Unloading only at the base. Compacting works anywhere, any time.":"Descarga solo en la base. Se puede compactar en cualquier lugar y momento.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"Se acabó todo el combustible: el generador electrostático de polvo saca un poco del polvo del aire. Cuando se cargue, la máquina seguirá sola.",
 "Static dust generator":"Generador electrostático de polvo",
 "built-in reserve":"reserva integrada",
@@ -3189,6 +3189,8 @@ W.I18N_PACK={
 "Drill there":"Perforar hasta allí",
 "Auto drilling: ":"Perforación automática: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} SUELO CALIENTE: {0} °C; tu blindaje soporta {1} °C. ¡No perfores hacia abajo aquí!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Bodega compactada – espacio libre: {0} (el material compactado vale un {1}% menos).",
+"PACK":"PRENSAR",
 "VENT":"SOLTAR",
 "Pressure relief":"Aliviar la presión"
 };

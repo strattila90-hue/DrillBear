@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"Лебідка: сталевий трос крана чіпляє машину за корму й тягне на стартовий майданчик…",
 "The machine is on the surface, at the launch pad.":"Машина на поверхні, на стартовому майданчику.",
 "Drilling and travel power, fuel type.":"Потужність буріння й руху, тип пального.",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"Розвантаження лише на базі. Ущільнювати можна будь-де, коли машина стоїть.",
+"Unloading only at the base. Compacting works anywhere, any time.":"Розвантаження лише на базі. Ущільнювати можна будь-де й будь-коли.",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"Пальне скінчилося – статичний пиловий генератор збирає трохи з пилу в повітрі. Зарядившись, машина рушить сама.",
 "Static dust generator":"Статичний пиловий генератор",
 "built-in reserve":"вбудований резерв",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"Бурити туди",
 "Auto drilling: ":"Автобуріння: ",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} ГАРЯЧИЙ ҐРУНТ: {0} °C, твоя броня витримує {1} °C. Не бури тут униз!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} Вантаж ущільнено – вільне місце: {0} (ущільнений матеріал дешевший на {1}%).",
+"PACK":"СТИСНУТИ",
 "VENT":"СКИНУТИ",
 "Pressure relief":"Скидання тиску"
 };

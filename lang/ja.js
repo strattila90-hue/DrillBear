@@ -1595,7 +1595,7 @@ W.I18N_PACK={
 "Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…":"ウインチ:クレーンの鋼索が後部をつかみ、発進台まで引き上げます…",
 "The machine is on the surface, at the launch pad.":"マシンは地表の発進台にいます。",
 "Drilling and travel power, fuel type.":"掘削・走行出力、燃料の種類。",
-"Unloading only at the base. Compacting works anywhere with the machine stopped.":"荷下ろしは基地のみ。圧縮は停止中ならどこでも可能。",
+"Unloading only at the base. Compacting works anywhere, any time.":"荷下ろしは基地のみ。圧縮はいつでもどこでも可能。",
 "All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself.":"燃料が尽きました – 静電粉塵発電機が空中の粉塵から少し燃料を集めます。充填後は自動で進みます。",
 "Static dust generator":"静電粉塵発電機",
 "built-in reserve":"内蔵予備",
@@ -3174,6 +3174,8 @@ W.I18N_PACK={
 "Drill there":"そこまで掘る",
 "Auto drilling: ":"自動掘進：",
 "{i:flame} HOT GROUND: {0} °C, your armor withstands {1} °C. Do not drill down here!":"{i:flame} 高温の地面:{0} °C、装甲の耐熱は{1} °C。ここで下へ掘らないで!",
+"{i:press} Hold packed – free space: {0} (packed material sells for {1}% less).":"{i:press} 貨物室を圧縮 – 空き容量：{0}（圧縮した素材の価格は{1}%安くなります）。",
+"PACK":"圧縮",
 "VENT":"減圧",
 "Pressure relief":"圧力を逃がす"
 };
