@@ -19,10 +19,12 @@ const YRDC={
  // az első és az utolsó látható csempe száma (a felső, legsűrűbb sor szerint)
  first(rx,cx,K){const d=D();return Math.floor((rx-cx/(K*YRDC.fz(d.ZT)))/d.TILE)},
  last(rx,cx,w,K){const d=D();return Math.floor((rx+(w-cx)/(K*YRDC.fz(d.ZT)))/d.TILE)},
- // a homokperem mélysége (m) az m méternél: csipkés, a csempével együtt ismétlődik
- edge(m){const e=D().EDGE,n=Math.round(D().TILE/e.CELL),h=i=>{const v=Math.sin((((i%n)+n)%n)*127.1+41.7)*43758.5453;return v-Math.floor(v)},p=num(m,0)/e.CELL,i=Math.floor(p),u=p-i,v=h(i)*(1-u)+h(i+1)*u;return e.D*(e.MIN+(1-e.MIN)*v)},
  // az árnyalat lépcsője (egész): napszak és borultság
- key(day,cast){const d=D();return Math.round(cl(num(day,1),0,1)*d.DQ)*(d.CQ+1)+Math.round(cl(num(cast,0),0,1)*d.CQ)}
+ key(day,cast){const d=D();return Math.round(cl(num(day,1),0,1)*d.DQ)*(d.CQ+1)+Math.round(cl(num(cast,0),0,1)*d.CQ)},
+ // a napszak-borultság lépcsők száma: e fölött a kulcs az eső és a hó lépcsőjét is hordozza (kulcs = árnyalat + KN·wx)
+ kn(){const d=D();return(d.DQ+1)*(d.CQ+1)},
+ // az eső (nedvesség) és a hó lépcsője: 0 száraz, 1..WET_N nedves, fölötte a hó; a hó az erősebb
+ wx(damp,snow){const x=D().WX,s=Math.round(cl(num(snow,0),0,1)*x.SNOW_N),w=Math.round(cl(num(damp,0),0,1)*x.WET_N);return s>0?x.WET_N+s:w}
 };
 W.YRDC=YRDC;
 })(typeof window!=='undefined'?window:globalThis);

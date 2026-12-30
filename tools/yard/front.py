@@ -79,7 +79,7 @@ def m_(k):return S.m[k]
 def crane():
     """rácsos, kékes acél bakdaru: két négyoszlopos láb, szekrényes rácstartó, futókocsik, hágcsók, vezetőfülke"""
     from kit import box,cyl,mat
-    L,Z,BH,OV=11.7,19.6,1.2,1.6;bl=mat('crn',(.085,.135,.205),.45,.55,.3,(.13,.075,.05));bd=mat('crd',(.05,.08,.125),.45,.55,.3);ye=S.m['ye']
+    L,Z,BH,OV=11.7,19.4,1.7,1.0;bl=mat('crn',(.052,.062,.088),.35,.6,.3,(.075,.05,.04));bd=mat('crd',(.03,.036,.052),.35,.6,.3);ye=S.m['ye']
     def go():
         for s in(-1,1):
             c=s*L;w=lambda z:1.0-.38*(z-1.6)/(Z-1.6);n=9;h=(Z-1.6)/n
@@ -94,25 +94,25 @@ def crane():
                 for y in(-.55,.55):cyl((c+u,y-.14,.62),(c+u,y+.14,.62),.4,S.black,24);cyl((c+u,y-.17,.62),(c+u,y+.17,.62),.27,S.steel,20);
                 box(c+u,.8,1.1,.4,bd,0,1)
             # hágcsó védőkosárral a külső oldalon
-            x=c+s*1.5
-            for u in(0,.44*s):cyl((x+u,-.3,1.6),(x+u,-.3,Z+1),.045,ye,8)
+            x=c+s*1.62
+            for u in(0,.44*s):cyl((x+u,-.3,1.0),(x+u,-.3,Z+1),.06,ye,8)
             for i in range(34):cyl((x,-.3,1.8+i*.47),(x+.44*s,-.3,1.8+i*.47),.028,ye,6)
             for i in range(4):cyl((c+s*w(4+i*3.6),-.3,4+i*3.6),(x,-.3,4+i*3.6),.035,ye,6)
             # sarokmerevítő
             for y in(-.7,.7):cyl((s*(L-.6),y,Z-3),(s*(L-3.3),y,Z+.1),.13,bl,10)
-        # rácstartó
-        a=L+OV;N=17
+        # rácstartó: X-mezők, a lábak fölött sűrűbb csomópont (v8.27, a tulajdonos mintaképe szerint)
+        a=L+OV;N=13
         for y in(-.75,.75):
-            for z in(Z+.12,Z+BH-.12):box(0,z,2*a,.24,bl if y<0 else bd,y,.24)
-            for i in range(N+1):x=-a+.15+(2*a-.3)*i/N;box(x,Z+BH/2,.13,BH,bl if y<0 else bd,y,.13)
+            m_=bl if y<0 else bd
+            for z in(Z+.13,Z+BH-.13):box(0,z,2*a,.26,m_,y,.26)
+            for i in range(N+1):x=-a+.13+(2*a-.26)*i/N;box(x,Z+BH/2,.16,BH,m_,y,.16)
             for i in range(N):
-                x=-a+.15+(2*a-.3)*i/N;d=(2*a-.3)/N;q=i%2;cyl((x,y,Z+(.15 if q else BH-.15)),(x+d,y,Z+(BH-.15 if q else .15)),.075,bl if y<0 else bd,8)
-        box(0,Z+.02,2*a,.12,bd,0,.7);[S.hazard(s*(a-.7)-.7,1.4,Z+BH/2,-.93,BH-.5) for s in(-1,1)]
-        box(0,Z+BH/2,7.6,1.0,S.orange,-.93,.08);[box(0,Z+BH/2+u*.5,7.7,.07,S.m['br'],-.95,.1) for u in(-1,1)]
-        S.rail(-a+.1,a-.1,Z+BH,-.7,ye)
-        for s in(-1,1):box(s*(L-1.2),Z+BH+.62,2.3,1.2,bd,.1,1.3);box(s*(L-1.2),Z+BH+1.25,2.45,.1,S.steel,.1,1.45);[box(s*(L-1.2),Z+BH+.3+k*.22,1.5,.1,S.black,-.57,.05) for k in range(4)];cyl((s*(L-1.2),0,Z+BH+1.3),(s*(L-1.2),0,Z+BH+1.62),.05,S.dk,8)
-        # vezetőfülke
-        x=-L+2.7;box(x,Z-1.3,2.6,2.5,bl,0,1.7);box(x,Z-1.05,2.2,1.25,S.glow('cab',(1,.68,.34),1.3),-.87,.05);[box(x+k*1.1,Z-1.05,.1,1.3,bd,-.9,.06) for k in(-1,0,1)];box(x,Z-2.2,2.66,.2,ye,-.86,.08);box(x,Z-.02,2.8,.14,bd,0,1.9)
+                x=-a+.13+(2*a-.26)*i/N;d=(2*a-.26)/N
+                for q in(0,1):cyl((x,y,Z+(.2 if q else BH-.2)),(x+d,y,Z+(BH-.2 if q else .2)),.085,m_,8)
+        box(0,Z+.02,2*a,.12,bd,0,.7)
+        for s in(-1,1):box(s*L,Z+BH/2,.5,.5,bl,-.9,.08)
+        # vezetőfülke a bal láb belső oldalán, kicsi
+        x=-L+2.1;box(x,Z-1.0,1.7,1.9,bl,0,1.4);box(x,Z-.85,1.4,.95,S.glow('cab',(1,.68,.34),1.1),-.72,.05);[box(x+k*.7,Z-.85,.08,1.0,bd,-.75,.06) for k in(-1,0,1)];box(x,Z-.02,1.9,.12,bd,0,1.6)
         for k in(-4,4):box(k,Z-.2,.7,.3,S.dk,-.4,.5);box(k,Z-.38,.55,.06,S.glow('fl%d'%k,(1,.85,.6),4),-.4,.4)
     S.tag('cr',go);return('cr',)
 def build(n):

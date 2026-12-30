@@ -5,7 +5,7 @@ A tulajdonos két mintaképe és a jóváhagyott látványterv alapján. A ját�
 1. **Udvar és távlat – kész (v8.25).** Homokos udvar, hátrafutó vágányok, konténerek, csarnokok, víztornyok, távoli gyársor. A hegyek és az erdő csak a bázison tűnik el. A kőzet a barna festmény.
 2. **Épületek – kész (v8.25).** Új, tetős irányítóközpont, alkatrészraktár, személyzeti épület és energetikai központ, nappali rajzzal és éjjeli saját fénnyel; a koppintás és a mozgó részek megmaradtak.
 3. **Daru, árnyékok, gép – KÉSZ.** Rácsos, kékes acél daru (3 m-rel alacsonyabb), vetett árnyékok, mattabb gép; a 10 páncélszint megkülönböztethető marad (`render/gantry.js`, `render/machskin.js`, `render/machbake.js`).
-4. **Éjszaka, időjárás, mérés** (`render/surflight.js`, `js/hd2dweather.js`).
+4. **Éjszaka, időjárás, mérés – KÉSZ.** A kinézet és a távlat a mintaképhez igazítva, éjjeli ablakfények, tócsák, hótakaró (`render/yardwx.js`, `tools/yard/ref.py`).
 
 ## Az 1. lépés működése
 - A szem 17 m magasan, 70 m-re van a gépek síkjától: ami `y` méterrel hátrébb áll, `17·y/(70+y)` m magasan, `70/(70+y)` méretben látszik.
@@ -27,3 +27,14 @@ A tulajdonos két mintaképe és a jóváhagyott látványterv alapján. A ját�
 - Rácsos, karcsúbb daru; a tervezett 3 m-es süllyesztés nem fér el (a felállított gép emelőfüle 17,2 m-en van, fölötte horog és kötél kell), ezért a teteje csak 0,7 m-rel került lejjebb; a futómacska és a horog egyszer sül.
 - Vetett árnyékok egyetlen napirányból (1 m magasság 0,85 m balra, 0,75 m hátra), előre kiszámolva, éjjel és borult időben eltűnnek, illetve halványulnak.
 - Matt gép: csak a képek változtak, futás közbeni költsége nincs.
+
+## A 4. lépés működése (éjszaka, időjárás, mintakép szerinti távlat)
+
+- **Forrás:** a felszín képei a tulajdonos nappali mintaképéből készülnek (`tools/yard/ref_day.jpg`): homok, elülső sín, konténerek, kerítés, vasúti kocsi, a személyzeti és az energetikai épület homlokzata. Előállítás: `tools/yard/ref.py ground far props site` (a másik két épület a `site.py` rajza, a mintakép színeire hangolva).
+- **Távlat:** az épületek 68–72 m-rel hátrébb állnak és nagyobbak (a képen ugyanakkorák), a talaj a képen 8,5 m magasan ér a falukhoz, a látóhatár 15,6 m-en van. A kamera a talajt lejjebb viszi (`SURF_SFY` 0,1), így a daru teteje is látszik telefonon.
+- **Elülső csík** (`YARDDATA.STRIP`): a gép alatt keresztben futó sín, előtte homok kövekkel és perem. Az aszfaltút, a rajzolt sín és a négy lámpaoszlop az udvaron megszűnt.
+- **Daru:** X-rácsos főtartó, sötétebb acél, kívül sárga létra. A felirat lekerült róla.
+- **Gép:** sötétebb, szürkésbarna (`tools/machskin.py` `dusk()`), a gyári lánctalp kékes acél.
+- **Éjszaka:** a képek éjszakai színe `NIGHT`, a távoli soroké `NIGHT_FAR`, a homok hátrafelé sötétbe vész (`DEEP`). Az udvaron a sötétítő réteg, a lámpák párája és a fénykúp gyengébb (`LIGHT`). Meleg ablakok a `site_light.webp`-ben.
+- **Időjárás** (`render/yardwx.js`, `YWX`): esőben sötétebb homok és tócsák, lassú száradás (`HWX.damp`); hóban takaró a homokon és a tetőkön, hósapka a tárgyakon és a darun. Csak a lapok sütésekor fut, képkockánként nem kerül semmibe.
+- Teszt: `tests/night827.js`.

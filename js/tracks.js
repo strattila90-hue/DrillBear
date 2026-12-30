@@ -22,6 +22,7 @@ const SKIN=[
  {n:'Versenypiros',c:'#d24030',hub:'#ff5a3a',p:9000},
  {n:'Izzó hamu',c:'#ff7a2a',hub:'#ff9a3a',glow:1,ash:1}];
 const FORGE=[90000,160000,260000,400000,600000];
+const STEEL='#8a96b4';// v8.27: a gyári lánctalp sötét, kékes acél (a tulajdonos mintaképe)
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 // v6.15 A: a kovácsolt izzás színei (9 fokozat) – képkockánként nincs új szöveg
@@ -112,8 +113,8 @@ const TRK={MAT,SKIN,FORGE,
   return o+'</svg>'},
  // ---- a rajzhoz: színezett lánctag-sprite és agyfedél ----
  _tc:new Map(),
- tint(lk){const m=TRK.mat(),s=TRK.skin();const col=m.col;if(!col||typeof document==='undefined')return lk;const TL=TRK._tl;if(TL.lk===lk&&TL.col===col&&TL.c)return TL.c;/* v6.15 A: utolsó találat – nincs kulcs-szöveg képkockánként */const k=col+'|'+lk.width;let c=TRK._tc.get(k);if(c){TL.lk=lk;TL.col=col;TL.c=c;return c}
-  c=document.createElement('canvas');c.width=lk.width;c.height=lk.height;const g=c.getContext('2d');if(!g)return lk;g.drawImage(lk,0,0);g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);
+ tint(lk){const m=TRK.mat(),s=TRK.skin();const col=m.col||STEEL;if(typeof document==='undefined')return lk;const TL=TRK._tl;if(TL.lk===lk&&TL.col===col&&TL.c)return TL.c;/* v6.15 A: utolsó találat – nincs kulcs-szöveg képkockánként */const k=col+'|'+lk.width;let c=TRK._tc.get(k);if(c){TL.lk=lk;TL.col=col;TL.c=c;return c}
+  c=document.createElement('canvas');c.width=lk.width;c.height=lk.height;const g=c.getContext('2d');if(!g)return lk;g.drawImage(lk,0,0);if(!m.col){g.globalCompositeOperation='color';g.fillStyle=col;g.fillRect(0,0,c.width,c.height)}g.globalCompositeOperation='multiply';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);
   g.globalCompositeOperation='screen';g.fillStyle='rgba(40,40,40,1)';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(lk,0,0);if(TRK._tc.size>30)TRK._tc.clear();TRK._tc.set(k,c);TL.lk=lk;TL.col=col;TL.c=c;return c},_tl:{lk:null,col:null,c:null},
  hub(x,wx,wy,r){const s=TRK.skin();if(!s.c&&TRK.st().m!==4)return;x.fillStyle=s.hub;x.beginPath();x.arc(wx,wy,r*.36,0,7);x.fill();if(s.shine){x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(wx-r*.1,wy-r*.1,r*.12,0,7);x.fill()}},
  // kovácsolt izzás a lánctagokon (a futómű után, additívan)

@@ -20,7 +20,7 @@ W.LVCOL=F({
   {n:['olvadt idegen acél','molten alien steel'],fill:'#ff7a1a',mul:0xffb07a,add:0xff4a08,a:.26,fx:2}],
  // lánctalp-anyag (js/tracks.js TRK.MAT, S.trk.m 0..4)
  TRK:[
-  {n:['kopott, rozsdás acél','worn rusty steel'],fill:'#8a5236',mul:0xa86c4c,add:0x000000,a:0,  fx:0},
+  {n:['kopott, rozsdás acél','worn rusty steel'],fill:'#4c5462',mul:0x76829c,add:0x000000,a:0,  fx:0},
   {n:['mangánacél','manganese steel'],          fill:'#8fa0b4',mul:0xc8d6ea,add:0x080c14,a:.08,fx:0},
   {n:['gumibetétes kompozit','rubber composite'],fill:'#3c4650',mul:0x707c88,add:0x00180c,a:.1, fx:0},
   {n:['titán-kerámia','titanium ceramic'],      fill:'#d4e2f0',mul:0xf8fcff,add:0x4a6a8a,a:.3, fx:0},

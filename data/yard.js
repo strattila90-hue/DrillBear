@@ -1,24 +1,28 @@
 /* DrillBear v8.25 – a bázis homokos udvara a távlattal: méretek, képek, tárgyak helye. Csak adat, fagyasztva.
-   Képletek: core/gfx/yard.js (YRDC); rajz: render/yard.js (SYARD); a képeket a tools/yard/yard.py készíti (a H, D, TILE, ZT, FM, FZ, SPR számai azonosak).
+   Képletek: core/gfx/yard.js (YRDC); rajz: render/yard.js (SYARD); a képeket a tools/yard/ref.py készíti a tulajdonos mintaképéből (a H, D, TILE, ZT, STRIP számai azonosak).
    Távlat: a szem H magasan, D távol van a gépek síkjától; ami y méterrel hátrébb áll, az a képen z = H·y/(D+y) magasan, D/(D+y) méretben látszik. */
 (function(W){
 'use strict';
 const F=Object.freeze;
 W.YARDDATA=F({H:17,D:70,
  TILE:48,ZT:11.2,GW:1536,TW:128,GH:352,TM:4,LAP:.12,   // homokcsempe: szélesség (m), felső széle a képen (m), képméret (a csempe, a vágánycsík, a magasság képpontban), a vágánycsík szélessége (m), átfedés (m)
- EDGE:F({D:.95,CELL:.4,MIN:.55,LIP:.12,DARK:.62}),     // a kiálló homokperem a vágott falon: legnagyobb mélysége, a csipkézés lépése (m), a legkisebb mélység aránya, a világos él (m), az alja sötétítése
- FM:300,FZ:9,FF:.22,FB:11.7,                            // gyársor: egy periódus (m), a kép alsó széle ennyivel van a talaja alatt (m), méretaránya, a talaja ilyen magasan van a képen (m)
+ STRIP:F({Z0:-1.3,Z1:1.45,H:88}),                       // az elülső csík: alja, teteje (m), képsorai a homokcsempe alatt (keresztben futó sín, kövek, perem)
+ FM:300,FZ:5/.22,FF:.22,FB:15.6,FP:.09,                            // gyársor: egy periódus (m), a kép alsó széle ennyivel van a talaja alatt (m), méretaránya, a talaja ilyen magasan van a képen (m), ennyire mozdul a kamerával
  // a láthatóság: a kamera helye szerint áttűnik a rétbe [kezd, teljes, teljes vége, vége] (m); a jobb szélen a domb előtt (HILL) és HILL_PAD-del korábban ér véget
  ZONE:F([-95,-70,250,285]),FADE:25,HILL_X:330,HILL_PAD:4,
- NIGHT:'#46526e',CAST:'#8d949b',DQ:15,CQ:5,             // éjszakai és borult árnyalat (szorzó szín), napszak- és borultság-lépcsők
+ NIGHT:'#727885',NIGHT_FAR:'#2c2e38',DEEP:F([.38,3.2]),CAST:'#8d949b',DQ:15,CQ:5,             // éjszakai és borult árnyalat (szorzó szín), napszak- és borultság-lépcsők
+ LIGHT:F({DARK:.35,HALO:.3,GLOW:.45,CONE:.45}),                   // éjjel az udvaron a sötétítő réteg, a lámpák fénypárája és a fényszóró kúpja ennyivel szorzódik (a képek már éjszakai színűek)
+ // eső és hó nyoma (render/yardwx.js): lépcsők száma, a borultság mellé jövő sötétítés (nedves), a hó színe, a takaró ereje (homok, elülső csík), a homokperem a csíkon belül, sapka (képpont a 22 képpont/m-es lapon), tócsák
+ WX:F({WET_N:2,SNOW_N:3,WET:'#d6d6da',SNOW_C:'#dfe6ee',SAND:F([.80,.74]),LIP:.93,ROOF:.86,CAP:5,CAP_A:.95,FAR:.55,
+  POOLS:9,PZ:F([-.75,1.7]),FLAT:.13,WET_C:'#3a2f24',POOL_C:'#aab6c4',DRIFTS:26,DRIFT_D:'#9fb0c4',DRIFT_L:'#ffffff',UP:1/12,DN:1/150}),
  K_MAX:3.5,K_TOL:.08,                                   // a sütés legnagyobb képpontsűrűsége, ennyi eltérésnél sül újra
  TRACKS:F([-62,17,50,88,133,171,203,254]),              // a hátrafutó vágányok helye (m)
  // a tárgyak a lapon: x, y, szélesség, magasság (képpont), bal szél, szélesség, magasság (m); a talaj a kép aljától 1 m-re
  GND:1,
- SPR:F({tower:F([0,0,182,494,-7,14,38]),cont:F([186,0,520,220,-12,26,11]),hall:F([0,498,495,218,-16,33,14.5]),trail:F([499,498,374,110,-8,17,5]),crate:F([0,720,340,100,-8,17,5]),pipe:F([344,720,260,68,-6,13,3.4])}),
+ SPR:F({tower:F([0,0,182,494,-7,14,38]),stack:F([186,0,280,235,-6.5,13,10.91]),cont:F([470,0,520,220,-12,26,11]),hall:F([0,498,495,218,-16,33,14.53]),flat:F([0,720,535,210,0,12.62,4.95]),trail:F([539,720,374,110,-8,17,5]),crate:F([0,934,340,100,-8,17,5]),fence:F([344,934,629,74,-20.5,41,4.82]),pipe:F([0,1038,260,68,-6,13,3.4])}),
  // [tárgy, hely (m), ennyivel hátrébb (m)] – hátulról előre
- PROPS:F([F(['hall',140,62]),F(['tower',95,54]),F(['hall',208,50]),F(['cont',133,50]),F(['hall',34,46]),F(['tower',-8,44]),F(['hall',-44,40]),F(['tower',196,40]),F(['hall',228,39]),F(['tower',262,38]),
-  F(['cont',204,34]),F(['trail',46,30]),F(['cont',6,28]),F(['trail',205,27]),F(['cont',-78,26]),F(['cont',236,25]),F(['cont',44,22]),F(['trail',-38,20]),
-  F(['pipe',38,17]),F(['pipe',150,14]),F(['crate',-17,13]),F(['crate',100,12]),F(['pipe',240,12]),F(['crate',184,10]),F(['pipe',4,9])])
+ PROPS:F([F(['hall',228,128]),F(['tower',74,126]),F(['hall',-92,124]),F(['fence',109,119]),F(['fence',-14,118]),F(['tower',250,116]),F(['cont',214,112]),F(['stack',119.5,108]),F(['stack',14,104]),F(['cont',-66,100]),
+  F(['hall',-46,84]),F(['trail',214,80]),F(['tower',-24,74]),F(['hall',240,70]),F(['cont',-86,52]),F(['cont',222,46]),F(['pipe',62,34]),F(['crate',97,30]),F(['pipe',214,26]),
+  F(['crate',-18,20]),F(['pipe',176,13]),F(['flat',157.3,7.8]),F(['flat',82,7.8]),F(['pipe',236,7])])
 });
 })(typeof window!=='undefined'?window:globalThis);

@@ -7,7 +7,7 @@ W.GANTDATA=F({
  X0:-40,X1:218,      // a daru közepe e két hely között járhat (a bázis hossza)
  PARK_X:-31,         // itt áll, ha a gép nincs a bázison
  LEG:11.7,           // a két láb fél távolsága
- BEAM_Z:19.6,BEAM_H:1.2,OVER:1.6, // a főtartó alja, magassága és túlnyúlása a lábon
+ BEAM_Z:19.4,BEAM_H:1.7,OVER:1, // a főtartó alja, magassága és túlnyúlása a lábon
  RAIL_Z:.22,         // a darusín teteje a talaj fölött (a bázis vágányával azonos)
  V:12,A:6,           // a daruhíd legnagyobb sebessége és gyorsulása
  TV:6.5,TA:9,        // a futómacska sebessége és gyorsulása

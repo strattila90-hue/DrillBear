@@ -15,12 +15,12 @@ const T={en:!off,on:false,n:0,sh:0,L:[],F:[],G:[1,0,0],ct:null,tx:{},st:{bake:0,
  ok(){return!!(T.en&&W.SCN&&SCN.ok('fd')&&SCN.ok('fl'))},
  init(){if(T.L.length)return true;for(let i=0;i<3;i++){const o=mk();if(!o){T.L.length=0;return false}T.L.push(o)}for(let i=0;i<NP;i++)T.F.push(C.fit(D.P[i],1,Q[D.P[i][0]][4],[0,0,0]));C.fit(D.G,0,0,T.G);return true},
  lit(V){return V.day<W.SITEBD.LIT&&V.lit!==false},
- key(V){return YRDC.key(V.day,W.HWX&&HWX.cast?HWX.cast():0)*2+(T.lit(V)?1:0)},
+ key(V){return SYARD.key(V)*2+(T.lit(V)?1:0)},
  // egy lap: 0 a daru alatti rész (építmények, árnyékok), 1 a daru
  bake(i,key){const o=T.L[i],m=T.L[2],g=o.g,im=SCN.I.fd,r=Q.cr,y=i?r[1]:T.y0(),h=i?r[3]:im.height-y,w=i?r[2]:im.width,X=i?r[0]:0,q=SYARD.tint(key>>1),lit=i&&key&1;o.c.width=w;o.c.height=h;o.y=y;g.drawImage(im,X,y,w,h,0,0,w,h);
+  const sn=W.YWX?YWX.snow(Math.floor((key>>1)/YRDC.kn())):0;if(sn>0){const x=W.YARDDATA.WX;if(i)YWX.caps(o,x.CAP*1.2*sn,x.CAP_A);else for(let k=0;k<D.SNOW.length;k++){const r=Q[D.SNOW[k]];YWX.cover(g,r[0],r[1]-y,r[2],r[3],x.ROOF*sn)}}
   if(q!=='rgb(255,255,255)'||lit){m.c.width=w;m.c.height=h;m.g.drawImage(o.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle=q;g.fillRect(0,0,w,h);if(lit){g.globalCompositeOperation='lighter';g.drawImage(SCN.I.fl,0,0,w,h)}
    g.globalCompositeOperation='destination-in';g.drawImage(m.c,0,0);g.globalCompositeOperation='source-over';m.c.width=m.c.height=1}
-  if(i){const s=D.SIGN;g.textAlign='center';g.textBaseline='middle';g.font='bold '+s[1]*D.PPM+D.FONT;g.fillStyle=lit?s[4]:s[3];g.fillText(s[0],w/2,(r[8]-W.GANTDATA.BEAM_Z-W.GANTDATA.BEAM_H/2)*D.PPM,s[2]*D.PPM);g.textBaseline='alphabetic';g.textAlign='start'}
   o.key=key;T.st.bake++},
  // a daru a kép tetején áll: alatta kezdődik a többi (a kisebb lap olcsóbb)
  y0(){let y=1e9;for(const k in Q)if(k!=='cr'&&k!=='sf'&&k!=='lf')y=Math.min(y,Q[k][1]);return y},

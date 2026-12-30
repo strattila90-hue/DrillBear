@@ -8,7 +8,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.environ.get('SITE_OUT',os
 H,D=17.,70.
 PPM=32;SS=1.5;SIDE=26.                      # képpont/m, túlmintázás, az oldalfalak szemszöge: ennyi méterrel oldalról
 # épület: szélesség, magasság, hátrébb (m), nagyítás, mélység, tetőemelkedés, a homlokzat túlnyúlása bal/jobb/alul, a tetőtárgyak sávjának magassága
-B={'cc':(16,13.6,33,1.22,11,1.5,.5,1.9,.5,3.4),'wh':(30,11,33,1.22,13,2.4,.6,.6,.5,4.4),'st':(15,8.6,31,1.22,12,2.1,.6,.6,.5,4.4),'en':(22,10.5,27,1.22,13,1.9,.6,.6,.5,6.6)}
+B={'cc':(16,13.6,72,1.5,11,3.2,.5,1.9,.5,3.4),'wh':(30,11,72,1.4,13,4.2,.6,.6,.5,4.4),'st':(15,8.6,70,1.76,12,4.2,.6,.6,.5,4.4),'en':(22,10.5,68,1.7,13,4.4,.6,.6,.5,6.6)}
 SMALL={'yd':(-.6,21.4,5.6),'car':(-.4,7.2,3.3),'br':(-.2,3.4,8.6)} # önálló tárgyak: bal szél, szélesség, magasság
 LIT=False
 def eye(b):w,h,y,k=B[b][:4];return (D+y)/k,H/k # a szem távolsága a homlokzattól és magassága, az épület saját méterében

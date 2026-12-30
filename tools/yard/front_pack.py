@@ -1,5 +1,5 @@
 """A front.py munkaképeiből: assets/scene/front_day.webp (síkok, homlokfalak, daru, árnyékok) és front_light.webp (a daru éjjeli fénye, fél felbontás).
-Kiírja a data/frontbld.js SPR sorát. Az árnyékokat a nap irányából számolja (1 m magasság 0,85 m-t balra, 0,75 m-t hátra), a talajsíkra, a játék távlatában."""
+Kiírja a data/frontbld.js SPR sorát. Az árnyékokat a nap irányából számolja (1 m magasság 0,85 m-t balra, 1,3 m-t hátra), a talajsíkra, a játék távlatában."""
 import os,sys,numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter,map_coordinates
@@ -7,7 +7,7 @@ import importlib.util
 HERE=os.path.dirname(os.path.abspath(__file__))
 def mod(n,f):
     q=importlib.util.spec_from_file_location(n,os.path.join(HERE,f));m=importlib.util.module_from_spec(q);q.loader.exec_module(m);return m
-A=mod('dbfront','front.py');S=A.S;PP=S.PPM;SP=16;SX,SY=.85,.75;W=2048
+A=mod('dbfront','front.py');S=A.S;PP=S.PPM;SP=16;SX,SY=.85,1.3;W=2048
 def warm(a):
     w=np.clip((a[...,:1]-a[...,2:3])*7+.55,.12,1);g=np.clip(a*np.array([1.17,1.03,.80]),0,1);g=g*g*(3-2*g)*.35+g*.65;return a*(1-w)+g*w
 def load(k,box,n=0):
@@ -40,7 +40,7 @@ def machine():
     a[...,3]=m;return a
 def run():
     L=[(k,load(k,A.F[k][1:]),A.F[k][:5]) for k in('cr','sf','lf')]+[(k,load(k,v[1:5]),v[:5]) for k,v in A.P.items()]
-    cr=L[0][1];xs=(-14-16,14,3.1);L+=[('hs',ground(-52,64,3.6,6,solid(SOLID)),(6,-52,64,0,3.6)),('hc',ground(*xs,0,sheet(cr,-14,0)),(0,xs[0],xs[1],0,xs[2])),('hm',ground(-22,1,1.5,-7,sheet(machine(),-15.4,0)),(-7,-22,1,0,1.5))]
+    cr=L[0][1];xs=(-14-16,14,5.1);L+=[('hs',ground(-52,64,3.6,6,solid(SOLID)),(6,-52,64,0,3.6)),('hc',ground(*xs,0,sheet(cr,-14,0)),(0,xs[0],xs[1],0,xs[2])),('hm',ground(-22,1,2.5,-7,sheet(machine(),-15.4,0)),(-7,-22,1,0,2.5))]
     for k,a,b in L:
         if k=='lf':z=b[4]-(np.arange(a.shape[0])+.5)/PP;a[...,:3]*=(1-.62*np.clip((-z)/.55+.25,0,1)*(z<.05))[:,None,None]
     L[2:]=sorted(L[2:],key=lambda q:-q[1].shape[0]);X=Y=rh=0;P=np.zeros((2600,W,4));N=np.zeros((2600,W,3));out=[]

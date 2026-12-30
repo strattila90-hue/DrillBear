@@ -14,7 +14,7 @@ t('egyesített utófeldolgozás: a sziluett egyszer készül, a grade maszkja, �
  eq((b.match(/x\.drawImage\(olF/g)||[]).length,1,'egyetlen nagyítás a világra');ok(!/x\.drawImage\(olS/.test(b),'nincs külön natív árnyék-másolás');
  ok(b.indexOf('f.globalAlpha=CA.A')<b.indexOf('f.drawImage(olC'),'az árnyék a gép alá kerül')});
 t('kamera és fénykúp: Dioráma módban 1,8× közelebb; nappal a felszínen nincs kimosó fénykúp, alkonyatkor fokozatosan jön',()=>{const D=boot().sb.THEMEDATA,h=rd('index.html');near(D.CAM_Z,1.03,1e-9);/* v7.11: hátrébb */
- eq(D.HMACH.CONE_DAY,1);ok(/x\.globalAlpha=1-HM\.CONE_DAY\*clamp\(day,0,1\);if\(!dr&&x\.globalAlpha>\.01\)for/.test(h));
+ eq(D.HMACH.CONE_DAY,1);ok(/x\.globalAlpha=1-HM\.CONE_DAY\*clamp\(day,0,1\);if\(yN\)x\.globalAlpha\*=1-yN\*\(1-NL\.CONE\);if\(!dr&&x\.globalAlpha>\.01\)for/.test(h));
  for(const day of[0,.5,1]){const a=1-D.HMACH.CONE_DAY*day;ok(a>=0&&a<=1)}});
 t('v8.22: a rajzolt napsugarak megszűntek (fehér nyalábok az égen)',()=>{const g=boot();eq(g.sb.HWX.rays,undefined);ok(!Object.keys(g.sb.THEMEDATA.HWX).some(k=>/^RAY/.test(k)));
  for(const f of['js/hd2dweather.js','js/hd2dsky.js','js/gfxsurf.js'])ok(!/HWX\.rays|RAY_/.test(rd(f)),f)});

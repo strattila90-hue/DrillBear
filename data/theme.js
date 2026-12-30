@@ -286,7 +286,7 @@ W.THEMEDATA=Object.freeze({
   STEAM_N:5,STEAM_MS:2600,STEAM_RISE:2.2,STEAM_R:Object.freeze([.16,.62]),STEAM_A:.5,STEAM_C:'rgba(236,232,224,1)',// gőz a kéményekből
   CONE:'rgba(255,214,128,.3)',  // a fényszórók fénykúpja (meleg, erősebb a klasszikusnál)
   CONE0:.14,                    // a kúp hosszának ennyi részén erősödik fel (a gép teste fölött átlátszó marad)
-  SURF_SFY:.03,                 // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
+  SURF_SFY:.1,                // felszíni kamera: a gép a kép közepe táján, hogy alatta a rétegek is látsszanak (klasszikus: .17)
   HOLE_A:.35,                   // v6.02: a gép lámpái ennyire oszlatják a sötétséget a gép körül (előre a fénykúp világít)
   SURF_D:20,CONE_FWD:.5,CONE_DAY:1 // v6.02: a felszín közelében (m) csak az előre néző (cos ≥ .5) kúp látszik; v6.13: nappal nem látszik (szürkén kimosta a tájat), szürkületben fokozatosan erősödik
  }),

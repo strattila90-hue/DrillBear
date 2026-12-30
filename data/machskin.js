@@ -28,7 +28,7 @@ W.MSKDATA=F({
  /* szintfény a képeken (a data/lvcol.js add színével): alap és lüktetés 0…1; ahol 0, ott nincs hozzáadott fény */
  GLOW:[0,0,0,0,0,0,.03,.1,.17,.24],PULSE:[0,0,0,0,0,0,0,.06,.1,.14],PULSE_HZ:.22,
  /* a C2D rátétek (ajtó, árboc, csiga, burkolat) színezése a szint fémjére a réz helyett (js/hd2dmach.js grade): szín, fátyol, erősségek */
- GRADE:[['#96583a','#b8957a',.5,.3],['#806654','#b0a08c',.45,.3],['#746c66','#b6aea4',.45,.3],['#848c94','#bcc4cc',.5,.2],['#587898','#a8bccf',.45,.25],['#4c5058','#9aa0aa',.45,.3],['#565c64','#aeb8c0',.4,.25],['#3e4854','#90a2ae',.4,.3],['#38424e','#8798a4',.4,.3],['#5a4c52','#c0b0aa',.3,.2]],
+ GRADE:[['#594338','#776b61',.5,.3],['#5b4f47','#827a71',.45,.3],['#5b5753','#908c86',.45,.3],['#72787e','#a3a8ae',.5,.2],['#4f667e','#93a1af',.45,.25],['#42454b','#858a91',.45,.3],['#4b4f55','#979ea4',.4,.25],['#363e46','#7e8b94',.4,.3],['#313941','#76828b',.4,.3],['#4c4246','#a49894',.3,.2]],
  // izzó udvar a gép körül (a pajzs fénye: a 8. szinten halvány, a 9.-en erős, a 10.-en izzó): szín (r,g,b), erősség; csak a hozzá tartozó páncélszinten
  AURA:[null,null,null,null,null,null,null,['37,214,240',.28],['37,224,255',.55],['255,90,16',.62]],
  AURA_PX:14,AURA_M:.75,       // az udvar képe: képpont/m, a ragyogás szélessége (m)
