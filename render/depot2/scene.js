@@ -57,7 +57,7 @@ const D2={s:1,night:false,
   const go=b&&F.seen?1-sm(F.arr):1,dx=V.ARR[0]*go,br=b&&F.seen?W.D2G.draw(dt,dx,L.door(dt)):0;W.D2C.draw(dt);W.D2N.hoist(dt);L.box(br);L.hopBack();L.ring();L.hopFront(dt);
   // a két kezelő kiszáll és nézi; ha nincs mit üríteni, visszaszáll
   {const on=b&&F.arr>=1&&(F.has()||F.L.ph>0),p=op;op=b?cl(op+(on?dt:-dt)/V.OPS_T,0,1):0;if(op>0)for(let i=0;i<4;i+=2){const a=V.OPS_X+op*V.OPS[i];if(op<1)W.D2P.walk(a,V.OPS[i+1],op>=p?1:-1,1,a*4.5+i);else W.D2P.idle(a,V.OPS[i+1],1,1)}}
-  K.parts(dt,0);Y.yard(dt);K.parts(dt,1);D2.hits();if(W.PHO){PHO.edge(x,x.canvas.width,x.canvas.height);PHO.grain(x,x.canvas.width,x.canvas.height,d,K.T*1000,'depot')}x.setTransform(d,0,0,d,0,0);D2.gauges(dt);D2.good();D2.money();
+  K.parts(dt,0);Y.yard(dt);K.parts(dt,1);D2.hits();if(W.PHO){PHO.edge(x,x.canvas.width,x.canvas.height);PHO.grain(x,x.canvas.width,x.canvas.height,d,K.T*1000,'depot')}x.setTransform(d,0,0,d,0,0);D2.gauges(dt);D2.money();D2.good();
   if(W.D2SND){const s=F.L,p=s.ph,r=s.rp,k=p>0?s.v:r===A3.TURN||r===A3.RET?.8*s.w/R3.RING.W:r===A3.UP||r===A3.DOWN?.45:0;D2SND.run(dt,k,p===0,F.q,p>0?pr/(DL.P_MAX/BAR):.35)}},
  // ---- koppintható helyek (DX.hits, js/depotscene.js) ----
  hits(){const H=W.DX&&DX.hits;if(!H)return;if(H.length!==4||H[0]!==HIT[0]){H.length=0;for(let i=0;i<4;i++)H.push(HIT[i])}

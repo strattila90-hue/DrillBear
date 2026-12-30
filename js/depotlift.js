@@ -77,7 +77,7 @@ const DLF={L:C.make(),F:C.rollMake(),hold:false,run:0,la:0,load:false,full:false
   if(DLF.n>0&&(DLF.load||F.k>0||F.g>0||F.v>0)){const my=!DLF.la;DLF.full=C.roll(F,dt,DLF.n,DLF.load&&DLF.hold,DLF.load&&!!DLF.la);
    if(F.ev&R.OPEN)DLF.snd('gate');if(F.ev&R.GOOD&&my&&DLF.load){DLF.okT=1.1;DLF.ok=F.ok>=DLF.n?2:1;try{if(W.FEEL&&FEEL.hap)FEEL.hap(14)}catch(e){}}
    if(DLF.full&&DLF.load){DLF.load=false;DLF.la=0;DLF.hold=false}}
-  else{DLF.full=false;if(!DLF.n){DLF.load=false;DLF.la=0;F.g=0}}
+  else{DLF.full=false;if(!DLF.n){DLF.load=false;DLF.la=0;if(F.k||F.f||F.g)C.rollReset(F)}}
   for(let i=0;i<T.CARS;i++)DLF.w[i]=i<F.k?1:i===F.k?F.f:0},
  // a szerelvény eltolása a rakodóhelytől (m); NaN: nincs a képen
  off(){const w=S.tw;return DLF.F.x+(DEP.trainAway()?Y.away((Date.now()-w.t0)/1e3,(w.t1-w.t0)/1e3):0)},
