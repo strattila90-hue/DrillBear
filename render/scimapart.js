@@ -1,4 +1,4 @@
-/* A szkenner térképének rajza (js/scimap.js és a minitérkép, js/cam.js hívja): lézeres letapogatás képe (v8.26, a tulajdonos videója szerint). A felderített
+/* A szkenner térképének rajza (js/scimap.js és a minitérkép, js/cam.js hívja): lézeres letapogatás képe (v8.27, a tulajdonos videója szerint). A felderített
    kőzetet, a járat falát és a talált helyek körvonalát apró fénypontok adják: a gép közelében rózsaszín, távolabb fehér, messze zöld; a járat belseje kék sáv,
    közepén szaggatott úttal, a fel nem derített rész szemcsés sötétkék. base() – pontfelhő, járat, jelek (vászonra sütve, csak változáskor); live() – a gép fehér
    körben, lézersugarakkal és táguló sárga körökkel (o.t: idő, 0 = áll), és a sárga vonal a telérhez (o.ore); ruler() – mélységskála. A pontok a világhoz rögzítettek (hely szerinti hash), ezért mozgás közben nem

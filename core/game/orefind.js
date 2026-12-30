@@ -1,4 +1,4 @@
-/* core/game/orefind.js – a felderített telér tiszta szabályai (OREFC, v8.26). Node alatt is fut; SI. Számok: data/orefind.js (ORFD).
+/* core/game/orefind.js – a felderített telér tiszta szabályai (OREFC, v8.27). Node alatt is fut; SI. Számok: data/orefind.js (ORFD).
      kitérő s = v·t;  hossz l = v·T_LEN;  hozam q = m / (l·USE)  kg/m
    A telér vízszintes sáv: az (x, d) ponttól e (±1) irányban l hosszú, fél vastagsága w. */
 (function(W){

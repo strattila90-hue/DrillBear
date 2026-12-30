@@ -105,7 +105,7 @@ const SHAPE_W=Object.freeze({v:Object.freeze([.7,.15,.15]),b:Object.freeze([.15,
 const SHAPE_OF=Object.freeze({quartz:'v',calcite:'v',limonite:'n',gypsum:'b',halite:'b',gibbsite:'n',pyrite:'v',galena:'v',chalcopyrite:'v',
  fluorite:'v',copper:'v',silver:'v',gold:'v',amethyst:'n',garnet:'n',kyanite:'b',olivine:'n',corundum:'n',diamond:'n',ringwoodite:'b',
  bridgmanite:'b',platinum:'n',iridium:'n',osmium:'n'});
-/* v8.26: a fejlesztésekhez kellő, zsebben nem előforduló ércek képei (tools/ores_need.py): a beágyazott darabok a VEIN negyedik atlaszában, az ORES utáni sorszámokkal */
+/* v8.27: a fejlesztésekhez kellő, zsebben nem előforduló ércek képei (tools/ores_need.py): a beágyazott darabok a VEIN negyedik atlaszában, az ORES utáni sorszámokkal */
 const NEED=Object.freeze({ICON:'assets/ores/ores_need.webp',ORE:Object.freeze(['Vasérc','Rézérc','Wolfram','Kobalt','Davemaoit'])});
 const ORESDATA={ATLAS,VEIN,ORES,NEED,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
  /* az új ásványok képlete, sűrűsége (t/m³) és felhasználása a raktár és a rétegnapló MI-táblájához (index.html) */

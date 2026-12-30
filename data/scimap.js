@@ -8,7 +8,7 @@ W.MAPDATA=F({
  SPAN0:900,SPAN_BIG:2400,SPAN:F([200,16000]),ZOOM:1.6,   // a kép szélessége (m): kicsiben, nagyban, határok; gomb-lépés
  TAP_PX:26,TN_MAX:1500,
  C:F({BG:'#0b0f1a',BG0:'rgba(11,15,26,0)',BG2:'#1a2030',GRAIN:'#2c3548',PANEL:'rgba(11,15,26,.86)',TXT:'#dfe8f4',TUN:'#ff5fc4',LUMEN:'#1d4486',PATH:'rgba(255,255,255,.75)',PIN:'#ffe21f',DISC:'#10141f',GND:'#9fe8c0',SONDE:'#ffffff',OIL:'#ffbe50',GAS:'#96f5ff',ME:'#ffffff',GLOW:'rgba(255,214,150,.42)',GLOW0:'rgba(255,170,60,0)'}),
- /* v8.26: a szkenner képe (a tulajdonos videója szerint). A pontok színe a géptől távolodva (a képátló TINT_R részéig); a kőzetpontok ereje; a járat fél szélessége (px: kicsi, nagy);
+ /* v8.27: a szkenner képe (a tulajdonos videója szerint). A pontok színe a géptől távolodva (a képátló TINT_R részéig); a kőzetpontok ereje; a járat fél szélessége (px: kicsi, nagy);
     háttérszemcsék; szaggatások; sugárnyalábok: szám (nagy, kicsi), sugár nyalábonként, nyílás (rad), váltás (s), fajták: [szög tól, ig, hossz tól, ig (a gép jelének sugarában), szín]; a sárga körök ideje; élőkép üteme (s) */
  TINT:F([F([0,'#ff4fc0']),F([.2,'#ff6fcb']),F([.36,'#e9e6ee']),F([.55,'#a9e8c0']),F([.8,'#3fe07c'])]),TINT_R:.62,CLOUD_A:.62,TUN_PX:F([4,7.5]),GRAIN_N:900,
  DASH_PATH:F([4,4]),DASH_BAND:F([7,5]),DASH_PIN:F([5,5]),RING_PER:2.4,LIVE_S:.066,

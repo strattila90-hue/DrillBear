@@ -1,4 +1,4 @@
-/* data/orefind.js – v8.26: a hiányzó érc keresése a térképen (ORFD). Terv: docs/TERV_muhely3.md 4. Szabály: core/game/orefind.js (OREFC), működés: js/orefind.js (OREF),
+/* data/orefind.js – v8.27: a hiányzó érc keresése a térképen (ORFD). Terv: docs/TERV_muhely3.md 4. Szabály: core/game/orefind.js (OREFC), működés: js/orefind.js (OREF),
    rajz: render/orefind.js (OREFR), felület: ui/screens/orefind.js (OREFU). SI.
    Telér csak hiányzó ércből van, és csak ott, ahol az egyenes fúrás T_MIN-nél tovább tartana; a benne lévő érc pontosan a hiány. */
 (function(W){

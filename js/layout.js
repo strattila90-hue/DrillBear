@@ -8,7 +8,7 @@ const LAY={dk:-1,nh:-1,tab:-1,
   const el=d.querySelector('.dock')||d.getElementById&&d.getElementById('nv');if(!el||!el.getBoundingClientRect)return false;
   const top=el.getBoundingClientRect().top,v=W.DESK&&DESK.wide?12/* v8.10: a menü és a pult oldalt van, a világ alja szabad */:Math.round(Math.max(0,(W.innerHeight||0)-top));
   if(v>0&&v!==LAY.dk){LAY.dk=v;d.documentElement.style.setProperty('--dk',v+'px')}
-  {const n=d.getElementById&&d.getElementById('nv'),r=n&&n.getBoundingClientRect&&n.getBoundingClientRect(),h=r&&r.top>(W.innerHeight||0)/2?Math.round((W.innerHeight||0)-r.top):0;if(h!==LAY.nh){LAY.nh=h;d.documentElement.style.setProperty('--nvh',h+'px')}}/* v8.26: a menüsor magassága (oldalt álló menünél 0) */
+  {const n=d.getElementById&&d.getElementById('nv'),r=n&&n.getBoundingClientRect&&n.getBoundingClientRect(),h=r&&r.top>(W.innerHeight||0)/2?Math.round((W.innerHeight||0)-r.top):0;if(h!==LAY.nh){LAY.nh=h;d.documentElement.style.setProperty('--nvh',h+'px')}}/* v8.27: a menüsor magassága (oldalt álló menünél 0) */
   {const mm=d.getElementById&&d.getElementById('mm'),o=mm&&mm.style.display!=='none'&&mm.getBoundingClientRect().width>0?'1':'0';if(d.body&&d.body.getAttribute('data-mm')!==o)d.body.setAttribute('data-mm',o)}
   if(d.body&&typeof tab!=='undefined'&&tab!==LAY.tab){LAY.tab=tab;d.body.setAttribute('data-tab',String(tab))}return true},
  t:0};

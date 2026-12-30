@@ -1,4 +1,4 @@
-/* DrillBear – szkenner és térképe (v8.26-tól a hiányzó ércet is mutatja: js/orefind.js, ui/screens/orefind.js). Megvehető a Műhelyben a hiányzó érc soránál, a pult Tudomány oldalán és a Tudományos központban. Kicsiben a pult Tudomány oldalán (js/scipage.js), koppintásra nagyban
+/* DrillBear – szkenner és térképe (v8.27-tól a hiányzó ércet is mutatja: js/orefind.js, ui/screens/orefind.js). Megvehető a Műhelyben a hiányzó érc soránál, a pult Tudomány oldalán és a Tudományos központban. Kicsiben a pult Tudomány oldalán (js/scipage.js), koppintásra nagyban
    (húzás, csippentés, görgő, gombok; koppintás egy jelen: mi az és merre van). Csak a felderített területet mutatja (core/terrain/survey.js):
    a gép és a járatok közelét, meg a szondák körét. A meg nem erősített olaj- és gázmező szaggatott jelet kap; a Pokol bejárata csak felfedezés után látszik.
    Állapot a mentésben: S.geo.mp = {own, on, f:{üreg-azonosító:1}}. Rajzolni csak változáskor rajzol (elmozdult a gép, új jel, más nézet), legfeljebb DRAW_S-enként; álló gépnél és kikapcsolva egyáltalán nem. */

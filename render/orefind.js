@@ -1,4 +1,4 @@
-/* render/orefind.js – a felderített telér nyila és távolsága, amíg a képen kívül van, fúrás közben a kifúrt része (OREFR, v8.26). Csak olvas; képkockánként nincs új objektum.
+/* render/orefind.js – a felderített telér nyila és távolsága, amíg a képen kívül van, fúrás közben a kifúrt része (OREFR, v8.27). Csak olvas; képkockánként nincs új objektum.
    A kőzetben látszó darabokat az OREF.vis adja a js/orebind.js rajzához, a térkép jeleit a render/scimapart.js. */
 (function(W){
 'use strict';

@@ -101,7 +101,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
       ORB.put(PK.SX[e],PK.SD[e],PK.SA[e],Lw,H,PK.PO[q],fl,vt,a?u0+a*us:0,z<SUB-1?u0+(z+1)*us:1)}
      if(hv(id,k+40)<P.DR_SP&&ORB.n<NP){const w=(hv(id,k+60)-.5)*2,g=fl*(H*.55),a=PK.SA[e];ORB.put(PK.SX[e]+PK.SU[e]*w*h-PK.SV[e]*g,PK.SD[e]+PK.SV[e]*w*h+PK.SU[e]*g,a+w,H*1.7,H*.85,PK.PO[q],-fl,3,0,1)}}
     if(gw>0){const g=ORB.gn++;ORB.GX[g]=gx/gw;ORB.GD[g]=gd/gw;ORB.GS[g]=PK.PZ[q]*P.SPR_K}}}
-  if(W.OREF)OREF.vis(x0,x1,d0,d1);/* v8.26: a felderített telér darabjai */return ORB.n},
+  if(W.OREF)OREF.vis(x0,x1,d0,d1);/* v8.27: a felderített telér darabjai */return ORB.n},
  put(x,d,a,w,h,o,f,v,u0,u1){const n=ORB.n++;ORB.VX[n]=x;ORB.VD[n]=d;ORB.VA[n]=a;ORB.VW[n]=w;ORB.VH[n]=h;ORB.VO[n]=o;ORB.VF[n]=f;ORB.VT[n]=v;ORB.V0[n]=u0;ORB.V1[n]=u1},
  // ---- képek ----
  load(){if(ORB.img.length||typeof Image==='undefined')return;for(let a=0;a<VN.ATLAS.length;a++){const im=new Image();im.decoding='async';im.onload=()=>{ORB.ld++};im.onerror=()=>{};im.src=VN.ATLAS[a];ORB.img.push(im)}},

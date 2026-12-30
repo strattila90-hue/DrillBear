@@ -1,8 +1,8 @@
 'use strict';
-/* v8.26: a hiányzó érc keresése a szkennerrel – telér, hozam, mentés, vétel, térkép (docs/TERV_muhely3.md, 2. kiadás) */
+/* v8.27: a hiányzó érc keresése a szkennerrel – telér, hozam, mentés, vétel, térkép (docs/TERV_muhely3.md, 2. kiadás) */
 const fs=require('fs'),path=require('path'),vm=require('vm'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('v8.26: érckeresés a szkennerrel');
+group('v8.27: érckeresés a szkennerrel');
 const mk=()=>{const g=boot(),S=g.T.S;for(const k in S.u)S.u[k]=k==='b'?1:5;S.hf=5;S.depth=0;S.x=0;S.st='idle';S.tn=[];S.cg={};S.mt={m:{},b:{}};S.ot=undefined;S.max=3000;S.cash=1e9;return{g,S,W:g.sb}};
 const A=mk(),C=A.W.OREFC,D=A.W.ORFD,K=A.W.UPMAT.K,TOP=A.W.UPMAT.MAT.length-1;
 t('telér helye: a kitérő és a hossz a sebességgel arányos, a rétegben és a páncél határán belül marad; szélsőértékek',()=>{for(const v of[0,.01,1,20,65,1e9,NaN,Infinity])for(const a of[0,.5,1,NaN])for(const b of[0,.9]){const p=C.plan(0,1000,v,800,5000,a,b);ok(p,'v='+v);ok(Object.values(p).every(Number.isFinite));ok(p.d-p.w>=800&&p.d+p.w<=5000);near(p.s,C.v(v)*D.T_LEN,1e-9);ok(Math.abs(p.x)>=D.SIDE_MIN);eq(Math.sign(p.x),p.e)}

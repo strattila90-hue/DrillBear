@@ -1,4 +1,4 @@
-/* ui/screens/orefind.js – az érckeresés felülete (OREFU, v8.26): a „Keresés” gomb a Műhelyben (ui/screens/wsparts.js), a szkenner helye a pult Tudomány
+/* ui/screens/orefind.js – az érckeresés felülete (OREFU, v8.27): a „Keresés” gomb a Műhelyben (ui/screens/wsparts.js), a szkenner helye a pult Tudomány
    oldalán (js/scipage.js), és a hiányzó ércek sora a nagy térképen (js/scimap.js). Szabály és mentés: js/orefind.js (OREF). Stílus: ui/screens/orefind.css. */
 (function(W){
 'use strict';

@@ -1,4 +1,4 @@
-"""DrillBear – a fejlesztésekhez kellő, addig kép nélküli öt érc ikonja (v8.26): vasérc, rézérc, wolfram, kobalt, davemaoit.
+"""DrillBear – a fejlesztésekhez kellő, addig kép nélküli öt érc ikonja (v8.27): vasérc, rézérc, wolfram, kobalt, davemaoit.
 A meglévő, kézzel festett ásványképek (assets/ores/ores_*.webp) alakjából, új anyaggal: a festmény fényei és élei megmaradnak, a színsáv az új ércé.
 Kimenet: assets/ores/ores_need.webp (4×2-es rács, 256 px-es cellák, sorrend: data/orefind.js ART.ORE).
 Utána: python3 tools/ores_vein.py '' need – a kőzetbe ágyazott darabok (vein_need.webp)."""

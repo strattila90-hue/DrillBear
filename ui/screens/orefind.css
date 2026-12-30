@@ -1,4 +1,4 @@
-/* ui/screens/orefind.css – érckeresés (v8.26): a szkenner helye a pult Tudomány oldalán, a hiányzó ércek sora a nagy térképen, a „Keresés” gomb a Műhelyben. */
+/* ui/screens/orefind.css – érckeresés (v8.27): a szkenner helye a pult Tudomány oldalán, a hiányzó ércek sora a nagy térképen, a „Keresés” gomb a Műhelyben. */
 @layer screens{
 /* a minitérkép helye a pulton: vétel, illetve a telér jelvénye a kép sarkában */
 .orN{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center}

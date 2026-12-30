@@ -1,4 +1,4 @@
-/* DrillBear – a hiányzó érc keresése (OREF, v8.26). Számok: data/orefind.js (ORFD), szabály: core/game/orefind.js (OREFC), a szkenner: js/scimap.js (SMAP),
+/* DrillBear – a hiányzó érc keresése (OREF, v8.27). Számok: data/orefind.js (ORFD), szabály: core/game/orefind.js (OREFC), a szkenner: js/scimap.js (SMAP),
    rajz: render/orefind.js (OREFR) és render/scimapart.js, felület: ui/screens/orefind.js (OREFU). Terv: docs/TERV_muhely3.md 4.
    A telér csak annyi ércet ad, amennyi a kijelölt fejlesztéshez hiányzik; nem kötelező, egyenesen fúrva is összejön.
    Mentés: S.ot = {n sorszám, o érc, k alkatrész, l szint, x, d, e irány, s hossz, w fél vastagság, m tömeg, g kifúrt rész}, oldalanként (FARDATA.KEYS). */
