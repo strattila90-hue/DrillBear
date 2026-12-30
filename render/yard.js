@@ -36,13 +36,13 @@ const Y={on:!off,A:0,L:[],kD:0,n:0,st:{bake:0,draw:0},
  // a gyársor (2) és a tárgyak lapja (3): az eredeti felbontásban
  bakeP(i,key){const o=Y.L[i],im=SCN.I[KS[i-1]];o.c.width=im.width;o.c.height=im.height;o.g.drawImage(im,0,0);Y.shade(o,key);o.key=key;o.k=1;Y.st.bake++},
  // képkockánként egyszer, az ég előtt: a láthatóság és legfeljebb egy sütés
- frame(V){Y.A=0;if(!V||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return 0;const K=V.K,w=V.w;if(!(K>0)||!(w>0)||!Number.isFinite(V.Ys)||!Number.isFinite(V.rx)||!Number.isFinite(V.cx))return 0;
+ frame(V){if(W.SITEB)SITEB.on=false;Y.A=0;if(!V||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return 0;const K=V.K,w=V.w;if(!(K>0)||!(w>0)||!Number.isFinite(V.Ys)||!Number.isFinite(V.rx)||!Number.isFinite(V.cx))return 0;
   const half=Math.max(V.cx,w-V.cx)/K,a=C.alpha(V.rx,half);if(!(a>0)||(W.HILL&&HILL.vis&&HILL.vis(V.rx-half,V.rx+half)))return 0;
   const Z=W.ZM,k=Math.min(D.K_MAX,((W.THEME&&THEME.dpw)||1)*(V.zo>0&&Number.isFinite(V.zo)?V.zo:1)*(Z&&Z.az>0?Z.az:1)),key=C.key(V.day,W.HWX&&HWX.cast?HWX.cast():0);Y.K=K;let miss=false,left=1;
   for(let i=0;i<NL;i++){const o=Y.L[i],old=o.key!==key||(i<2&&Math.abs(o.k/k-1)>D.K_TOL);if(old&&left>0){left--;if(i<2)Y.bakeG(i,key,k);else Y.bakeP(i,key)}if(o.key<0)miss=true}
   if(miss)return 0;return Y.A=a},
  // az udvar: homok, gyársor, vágányok, tárgyak – hátulról előre
- draw(x,Ys,w,h,rx,cx,K){const a=Y.A;Y.n=0;if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys<-D.EDGE.D*K||Ys-D.ZT*2*K>h)return false;
+ draw(x,Ys,w,h,rx,cx,K,V){if(W.SITEB)SITEB.on=false;const a=Y.A;Y.n=0;if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys<-D.EDGE.D*K||Ys-D.ZT*2*K>h)return false;
   const g0=x.globalAlpha,L=Y.L,T=L[0],kT=T.k;x.globalAlpha=g0*a;
   for(let i=C.first(rx,cx,K),n=C.last(rx,cx,w,K);i<=n;i++){const m=i*D.TILE;x.save();x.transform(1,0,C.shear(m,rx),1,cx+(m-rx)*K,Ys);x.drawImage(T.c,0,-D.ZT*K,T.c.width/kT,T.c.height/kT);x.restore();Y.n++}
   // gyársor
@@ -50,7 +50,7 @@ const Y={on:!off,A:0,L:[],kD:0,n:0,st:{bake:0,draw:0},
   // vágányok
   {const o=L[1],ww=o.c.width/o.k,fm=C.fz(D.ZT);for(let i=0;i<D.TRACKS.length;i++){const m=D.TRACKS[i],q=(m-rx)*K,x0=cx+q,x1=cx+q*fm;if(Math.max(x0,x1)<-ww||Math.min(x0,x1)>w+ww)continue;x.save();x.transform(1,0,C.shear(m,rx),1,x0,Ys);x.drawImage(o.c,-ww/2,-D.ZT*K,ww,o.c.height/o.k);x.restore();Y.n++}}
   // tárgyak
-  {const o=L[3];for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i],s=D.SPR[p[0]],f=C.f(p[2]),kf=K*f,X=C.sx(p[1],rx,cx,K,f)+s[4]*kf,ww=s[5]*kf;if(X>w||X+ww<0)continue;x.drawImage(o.c,s[0],s[1],s[2],s[3],X,Ys-C.z(p[2])*K-(s[6]-D.GND)*kf,ww,s[6]*kf);Y.n++}}
+  {const o=L[3],B=W.SITEB&&SITEB.begin(V)?SITEB:null;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);const s=D.SPR[p[0]],f=C.f(p[2]),kf=K*f,X=C.sx(p[1],rx,cx,K,f)+s[4]*kf,ww=s[5]*kf;if(X>w||X+ww<0)continue;x.drawImage(o.c,s[0],s[1],s[2],s[3],X,Ys-C.z(p[2])*K-(s[6]-D.GND)*kf,ww,s[6]*kf);Y.n++}if(B)B.upto(x,0)}
   x.globalAlpha=g0;Y.st.draw++;return true}
 };
 W.SYARD=Y;

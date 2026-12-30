@@ -897,6 +897,7 @@ require('./v822')({group,t,eq,near,ok,boot});
 require('./v823')({group,t,eq,near,ok,boot});
 require('./v824')({group,t,eq,near,ok,boot});
 require('./v825')({group,t,eq,near,ok,boot});
+require('./site825')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

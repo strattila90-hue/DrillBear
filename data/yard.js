@@ -17,8 +17,8 @@ W.YARDDATA=F({H:17,D:70,
  GND:1,
  SPR:F({tower:F([0,0,182,494,-7,14,38]),cont:F([186,0,520,220,-12,26,11]),hall:F([0,498,495,218,-16,33,14.5]),trail:F([499,498,374,110,-8,17,5]),crate:F([0,720,340,100,-8,17,5]),pipe:F([344,720,260,68,-6,13,3.4])}),
  // [tárgy, hely (m), ennyivel hátrébb (m)] – hátulról előre
- PROPS:F([F(['hall',109,48]),F(['hall',34,46]),F(['tower',-8,44]),F(['tower',95,42]),F(['hall',222,42]),F(['hall',-44,40]),F(['tower',186,40]),F(['hall',172,38]),F(['tower',262,38]),
-  F(['trail',72,30]),F(['cont',6,28]),F(['trail',188,27]),F(['cont',-78,26]),F(['cont',236,25]),F(['cont',120,24]),F(['cont',62,22]),F(['cont',158,20]),F(['trail',-38,20]),
-  F(['pipe',38,17]),F(['pipe',146,14]),F(['crate',-17,13]),F(['crate',104,12]),F(['pipe',240,12]),F(['crate',184,10]),F(['pipe',4,9])])
+ PROPS:F([F(['hall',140,62]),F(['tower',95,54]),F(['hall',208,50]),F(['cont',133,50]),F(['hall',34,46]),F(['tower',-8,44]),F(['hall',-44,40]),F(['tower',196,40]),F(['hall',228,39]),F(['tower',262,38]),
+  F(['cont',204,34]),F(['trail',46,30]),F(['cont',6,28]),F(['trail',205,27]),F(['cont',-78,26]),F(['cont',236,25]),F(['cont',44,22]),F(['trail',-38,20]),
+  F(['pipe',38,17]),F(['pipe',150,14]),F(['crate',-17,13]),F(['crate',100,12]),F(['pipe',240,12]),F(['crate',184,10]),F(['pipe',4,9])])
 });
 })(typeof window!=='undefined'?window:globalThis);

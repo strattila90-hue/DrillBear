@@ -258,7 +258,8 @@ function ccDyn(x,V,sx,Y0,K){const ts=V.ts,night=V.day<.55&&V.lit!==false,m=v=>v*
  // éjjel: meleg ablakfény, hideg monitorfény
  if(night){V.lamp(X(8),Y(-6.6),m(9),.75);V.lamp(X(8),Y(-11),m(8),.6);V.lamp(X(2.5),Y(-2),m(4),.6);V.lamp(X(9.8),Y(-2.3),m(6),.55);
   V.GL.push({x:X(8),y:Y(-7.1),r:m(7),c:'80,200,255',i:.18});V.GL.push({x:X(8),y:Y(-11),r:m(6),c:'255,190,110',i:.12});V.GL.push({x:X(2.5),y:Y(-3.7),r:m(2.2),c:'255,220,150',i:.35})}}
-function whDyn(x,V,sx,Y0,K){const ts=V.ts,night=V.day<.55&&V.lit!==false,m=v=>v*K,X=v=>sx+v*K,Y=v=>Y0+v*K,cut=12;
+const WV=[4,WH.h+2.55,8,WH.h+2.55];/* a tetőventilátorok helye: x, z */
+function whDyn(x,V,sx,Y0,K,P){P=P||WV;const ts=V.ts,night=V.day<.55&&V.lit!==false,m=v=>v*K,X=v=>sx+v*K,Y=v=>Y0+v*K,cut=12;
  // futódaru-híd a darupályán, futómacska, kötél, horog, láda
  const t=(Math.sin(ts/4200)+1)/2,bx=X(cut+1+t*(WH.w-cut-4)),dropT=(Math.sin(ts/1900)+1)/2,hy=Y(-9.6+dropT*4.2);
  x.fillStyle='#e0a800';x.fillRect(bx-m(1.4),Y(-10.6),m(2.8),m(.5));x.fillStyle='#ffd54a';x.fillRect(bx-m(1.4),Y(-10.6),m(2.8),m(.1));x.fillStyle='#8a6a00';x.fillRect(bx-m(1.4),Y(-10.18),m(2.8),m(.08));
@@ -278,7 +279,7 @@ function whDyn(x,V,sx,Y0,K){const ts=V.ts,night=V.day<.55&&V.lit!==false,m=v=>v*
  const lift=(Math.sin(ts/900)+1)/2*m(.8);x.fillStyle='#5d6670';x.fillRect(fx+dir*m(.95),fy-m(2.1),m(.12)*dir,m(2));x.fillRect(fx+dir*m(.95),fy-m(.35)-lift,dir*m(.8),m(.1));
  if(W.BLK?BLK(ts,350):Math.floor(ts/350)%2){x.fillStyle='#ff9a1a';x.fillRect(fx-m(.15),fy-m(2.2),m(.25),m(.15))}
  // tetőventilátorok
- for(const vx of[4,8]){const cxp=X(vx),cyp=Y(-WH.h-2.55),a=ts/90+vx;x.strokeStyle='#1a1d21';x.lineWidth=1.4;x.beginPath();for(let b=0;b<4;b++){const q=a+b*1.57;x.moveTo(cxp,cyp);x.lineTo(cxp+Math.cos(q)*m(.45),cyp+Math.sin(q)*m(.18))}x.stroke()}
+ for(let i=0;i<4;i+=2){const cxp=X(P[i]),cyp=Y(-P[i+1]),a=ts/90+4+i*2;x.strokeStyle='#1a1d21';x.lineWidth=1.4;x.beginPath();for(let b=0;b<4;b++){const q=a+b*1.57;x.moveTo(cxp,cyp);x.lineTo(cxp+Math.cos(q)*m(.45),cyp+Math.sin(q)*m(.18))}x.stroke()}
  if(night){V.lamp(X(20),Y(-6),m(10),.7);V.lamp(X(5.6),Y(-2),m(5),.5);for(const lx of[15.5,21.2,26.8])V.GL.push({x:X(lx),y:Y(-9.1),r:m(1.6),c:'255,225,160',i:.4});V.GL.push({x:X(10.95),y:Y(-3),r:m(1.4),c:'255,225,160',i:.4})}}
 function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.55&&V.lit!==false;
  // betonút a komplexum előtt (szegéllyel, dilatációs hézagokkal)
@@ -286,8 +287,8 @@ function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.
  x.fillStyle='#f2b705';for(let v=64;v<200;v+=3){const p=X(v);if(p>-10&&p<V.w+10){x.fillRect(p,Ys+K*.12,K*1.4,K*.06);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(p+K*2.2,Ys-K*.02,1,K*.36);x.fillStyle='#f2b705'}}
  // iparvasút a raktár előtt (sín + talpfák)
  const r0=X(86),r1=X(148);x.fillStyle='#3a2e24';for(let v=86;v<148;v+=.9){const p=X(v);if(p>-10&&p<V.w+10)x.fillRect(p,Ys+K*.28,K*.45,K*.18)}x.fillStyle='#9aa3ad';x.fillRect(r0,Ys+K*.22,r1-r0,K*.09);x.fillStyle='#d4d9de';x.fillRect(r0,Ys+K*.22,r1-r0,Math.max(1,K*.025));
- // csőhíd az irányítóközpont és a raktár között (rácsos híd, árnyalt csövek)
- const p0=X(CC.x+CC.w+1.6),p1=X(WH.x);if(p1>p0){x.fillStyle='#3a3f46';x.fillRect(p0,Ys-K*8.25,p1-p0,K*.3);x.fillStyle='#6a727c';x.fillRect(p0,Ys-K*8.25,p1-p0,K*.06);
+ // csőhíd az irányítóközpont és a raktár között (rácsos híd, árnyalt csövek); a tetős épületeknél a képen van
+ const p0=X(CC.x+CC.w+1.6),p1=X(WH.x);if(p1>p0&&!(W.SITEB&&SITEB.on)){x.fillStyle='#3a3f46';x.fillRect(p0,Ys-K*8.25,p1-p0,K*.3);x.fillStyle='#6a727c';x.fillRect(p0,Ys-K*8.25,p1-p0,K*.06);
   x.strokeStyle='#4b5057';x.lineWidth=Math.max(1,K*.07);x.beginPath();for(let v=CC.x+CC.w+1.6;v<WH.x;v+=1.2){x.moveTo(X(v),Ys-K*7.95);x.lineTo(X(v+.6),Ys-K*8.25);x.lineTo(X(v+1.2),Ys-K*7.95)}x.stroke();
   for(const[o,col,hi]of[[7.65,'#c9562a','#f08a5a'],[7.25,'#2f6fb0','#6aa8e8'],[6.9,'#9aa1aa','#e1e5ea']]){x.fillStyle=col;x.fillRect(p0,Ys-K*o-K*.14,p1-p0,K*.28);x.fillStyle=hi;x.fillRect(p0,Ys-K*o-K*.1,p1-p0,Math.max(1,K*.05));x.fillStyle='rgba(0,0,0,.3)';x.fillRect(p0,Ys-K*o+K*.08,p1-p0,K*.06)}
   for(const v of[CC.x+CC.w+2.2,WH.x-.6]){x.fillStyle='#3a3f46';x.fillRect(X(v)-K*.15,Ys-K*8,K*.3,K*8);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(X(v)-K*.15,Ys-K*8,K*.06,K*8);x.fillStyle='#2b3036';x.fillRect(X(v)-K*.3,Ys-K*.3,K*.6,K*.3)}}
@@ -299,6 +300,7 @@ function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.
 
 CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!document.createElement)return;const x=V.x,Ys=V.Ys,K=V.K||10;CX.hit=[];if(!(Ys>-300&&Ys<V.h+200))return;
  outdoor(x,V);
+ if(W.SITEB&&SITEB.on){/* v8.25: a tetős épületek már kint vannak az udvaron (render/sitebld.js); itt csak a kattintható terület */let q=SITEB.hit('cc');if(q)CX.hit.push(q);q=SITEB.hit('wh');if(q)CX.hit.push(q);return}
  const cc=V.SX(CC.x),wh=V.SX(WH.x),yd=V.SX(YARD.x),N=V.day<.55&&V.lit!==false;
  if(W.HSLAB){HSLAB.bld(x,V,CC.x,CC.x+CC.w,CC.h,12,2);HSLAB.bld(x,V,WH.x,WH.x+WH.w,WH.h,14,3)}/* v6.08: mélység (Dioráma) */
  if(cc<V.w+40&&cc+(CC.w+3)*K>-40){blit(x,V,sprite('cc',CC.w+2,CC.h+6.2,1,ccStatic,N),CC.x);ccDyn(x,V,cc,Ys,K);CX.hit.push({id:'cc',x:cc,y:Ys-CC.h*K,w:CC.w*K,h:CC.h*K})}
@@ -310,9 +312,9 @@ function card(id){if(typeof document==='undefined'||!document.getElementById)ret
  let h='';if(id==='cc'){const q=W.QS&&QS.html?QS.html():'';h=`<div class="srh"><b>{i:radio} Irányítóközpont</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Küldetések és feladatok: a napi és heti kihívások állása. Teljesítéskor a jutalom automatikusan jár.</div><div class="cxq">${q}</div>`}
  else{h=`<div class="srh"><b>{i:box} Alkatrészraktár</b><button class="du-btn du-btn--secondary du-btn--icon du-btn--compact srx" aria-label="Bezár" onclick="document.getElementById('cxCard').style.display='none'">{i:close}</button></div><div class="mu">Alkatrészek és nyersanyagok: a rakomány, a készletek és az eladás.</div><div class="row" style="margin-top:8px"><button class="du-btn du-btn--primary b" onclick="document.getElementById('cxCard').style.display='none';tab=2;view()">{i:box} Raktár megnyitása</button></div>`}
  c.innerHTML=h;c.style.display='block';try{beep(560,.05,.05,'triangle')}catch(e){}}
-CX.card=card;CX.lib={R,F,hazard,rivets,bolt,sprite,blit,OL,mixC,lg,hg,srnd,gshadow,ao,clad,corr,brick,glass,win,plaque,pipeH,pipeV,rail,cornice};W.CX=CX;
+CX.card=card;CX.dyn={cc:ccDyn,wh:whDyn};CX.lib={R,F,hazard,rivets,bolt,sprite,blit,OL,mixC,lg,hg,srnd,gshadow,ao,clad,corr,brick,glass,win,plaque,pipeH,pipeV,rail,cornice};W.CX=CX;
 if(W.on){on('world.sky',V=>{try{para(V)}catch(e){if(W.DBG)DBG.err='complex-sky: '+(e.message||e)}});on('world.back',V=>{try{CX.world(V)}catch(e){if(W.DBG)DBG.err='complex: '+(e.message||e)}})}
 if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;if(W.LOOK&&LOOK.busy())return;
-  const r=e.target.getBoundingClientRect(),px0=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py0=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top),[px,py]=W.LOOK?LOOK.map(px0,py0):[px0,py0];for(const H of CX.hit)if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h){card(H.id);break}},true)}
+  const r=e.target.getBoundingClientRect(),px0=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py0=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top),[px,py]=W.LOOK?LOOK.map(px0,py0):[px0,py0];if(W.SITEB&&SITEB.front(px,py))return;for(const H of CX.hit)if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h){card(H.id);break}},true)}
 })(typeof window!=='undefined'?window:globalThis);
