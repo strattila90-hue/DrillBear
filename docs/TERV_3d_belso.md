@@ -1,6 +1,6 @@
 # Terv: a 3D-nézet új kapcsolói (páncél, ajtó, belső nézet)
 
-Állapot: jóváhagyva és megépítve (v8.16). A v8.30-tól a felnyíló szárnyak helyett a játék csúszó páncélhüvelyei vannak (`docs/TERV_muhely3.md` 5. pont). Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
+Állapot: jóváhagyva és megépítve (v8.16). A v8.31-tól a felnyíló szárnyak helyett a játék csúszó páncélhüvelyei vannak (`docs/TERV_muhely3.md` 5. pont). Hely: `medve/` (önálló oldal) és ugyanez a játékban a Tudás fülről (`ui/screens/walk.js`).
 
 ## Mit lát a játékos
 Három új kapcsoló a csúszkák mellett:
