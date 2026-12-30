@@ -212,9 +212,9 @@ const CTX={idle:['','',''],grip:['RÖGZÍTVE','LOCKED','#4fd06a'],auto:['AUTO F�
  cd:['FÉK BE … MÚLVA','BRAKE ON IN',''],now:['FÉK BE MOST!','BRAKE ON NOW!','#ff3b2f',1],late:['KÉSŐ · FÉK BE!','TOO LATE · BRAKE!','#ff3b2f',1]};
 function ctInfo(st){const c=CTX[st.k]||CTX.idle;let lc=c[2];if(st.k==='cd')lc=st.t>5?'#4fd06a':st.t>2?'#f0b030':'#ff3b2f';const hot=!!c[3]||(st.k==='cd'&&st.t<=2);
  return{lab:L(c[0],c[1]),lc,bl:hot,lv:hot?3:st.k==='cd'&&st.t<=5?2:0}}
-// hangjelzés: 3-2-1 másodpercnél rövid csippanás, „MOST!” (és késő) pillanatában hosszabb, magasabb hang + rezgés
-function ctSfx(st){try{if(st.k==='cd'){const s=Math.ceil(st.t);if(s<CT.beep&&s<=3&&s>=1){if(typeof beep==='function')beep(880,.07,.05)}CT.beep=s;CT.now=false;return}
-  if(st.k==='now'||st.k==='late'){if(!CT.now){CT.now=true;if(typeof beep==='function')beep(1320,.2,.08);if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate([60,40,60])}return}
+// hangjelzés: 3-2-1 másodpercnél tompa, mély ütés, „MOST!” (és késő) pillanatában két ütés és gőzsóhaj + rezgés (audio/fall.js)
+function ctSfx(st){try{if(st.k==='cd'){const s=Math.ceil(st.t);if(s<CT.beep&&s<=3&&s>=1){if(W.FSND)FSND.cue(s)}CT.beep=s;CT.now=false;return}
+  if(st.k==='now'||st.k==='late'){if(!CT.now){CT.now=true;if(W.FSND)FSND.cue(0);if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate([60,40,60])}return}
   CT.beep=99;CT.now=false}catch(e){}}
 // a kis kijelző szövege: a = sebesség, m = hátralévő méter a talajig, b = teendő a fékkel (csak ha kell), c = b színe; új szöveg csak változáskor készül
 CDK.fallTx=function(){const st=ctState(),v=Math.round(num(W.NET&&NET.vz,0)),m=st.m==null?-1:Math.floor(st.m),t=st.k==='cd'?Math.ceil(st.t*10):-1,key=v+'|'+m+'|'+st.k+'|'+t;if(CT.key===key)return CT;CT.key=key;

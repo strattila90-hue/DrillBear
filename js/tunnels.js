@@ -35,7 +35,7 @@ const eStep=(s,tgt)=>{const h=EC[CH],fl=EC[CFL],T=s[T_],eff=T<1?1:Math.max(.4,1-
 const eLand=s=>s[FD_]<SAFE||s[VI_]<=EC[CVS];
 // teljes fék a pálya i. állapotából: sértetlen marad-e (EC[CDB]: a fékút)
 const eBrake=i=>{const s=EB;eGet(i,s);const d0=s[D_];for(let k=0;k<10000;k++){const r=eStep(s,1);if(r===1){EC[CDB]=s[D_]-d0;return true}if(r===2){EC[CDB]=s[D_]-d0;return eLand(s)}}EC[CDB]=s[D_]-d0;return true};
-const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,bkP:0/* v7.24 D: a fék súrlódási teljesítménye (W) – csak a szikrák olvassák */,fin:0,asp:0,shake:0,alarmT:0,idx:null,
+const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,bkP:0/* v7.24 D: a fék súrlódási teljesítménye (W) – csak a szikrák olvassák */,fin:0,asp:0,shake:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)
  tol(){return VTOL[(S.u&&S.u.h)|0]||VTOL[0]},lethalV(){const hp=Math.max(0,+S.hp||0);return NET.tol()*Math.sqrt(.36+hp/55)},
  // ---------- gyors keresés: 32 m-es rács (az utolsó, éppen növekvő szakasz és a nagyon hosszúak külön listában) ----------
@@ -95,7 +95,7 @@ const NET={lv:0,hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,b
  // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
  vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;NET.dn=q!=='cave'&&S.st==='D'&&NET.bkIn>=.9&&!rel;/* v7.32: csak az INDULÁSKOR már behúzott fék jelent lassított leereszkedést; a zuhanás közben behúzott fék LE állásban is megállítja és rögzíti a gépet */S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+ begin(q){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;NET.dn=q!=='cave'&&S.st==='D'&&NET.bkIn>=.9&&!rel;/* v7.32: csak az INDULÁSKOR már behúzott fék jelent lassított leereszkedést; a zuhanás közben behúzott fék LE állásban is megállítja és rögzíti a gépet */S.mode='';if(rel&&BK.on)BK.set(false);/* [down]-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
   if(q==='cave'){msg(W.CAVG&&CAVG.wet(S.x,S.depth)?'{i:drop} A gép a tóba merül – lassan süllyed a fenékre.':'{i:cave} A barlangban nincs alatta talaj – a gép a barlang aljára zuhan! A ZUHANÓFÉK itt is fékez.');if(!(W.CAVG&&CAVG.wet(S.x,S.depth))&&W.alarm3)alarm3();return}
   if(NET.dnB(false)){msg('{i:brake} Lefelé az aknában: a zuhanófék lassít, és épen leteszi a gépet az akna aljára – ott tovább fúr.');return}
   say(rel?'{i:down} A karok elengedtek – a gép újra zuhan.':NET.ab()?'{i:down} Szabadesés – a gép az akna alján magától fékez.':'{i:warn} SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET!');if(W.alarm3)alarm3()},
@@ -217,7 +217,6 @@ if(W.on){
  on('frame',dt=>{if(S.bkh&&(S.depth<=0||!NET.openBelow(S.x,S.depth)))S.bkh=0; // kiért az aknából (felszín, oldaljárat, akna alja)
   if(!NET.falling){NET.bk+=((S.bkh?1:clamp(+NET.bkIn||0,0,1))-NET.bk)*Math.min(1,dt/.25);NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,dt/.08);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
   NET.shake=Math.max(0,NET.shake-dt/.8);
-  if(NET.falling&&NET.vz>12&&NET.bk<.5){NET.alarmT+=dt;if(NET.alarmT>.35){NET.alarmT=0;if(W.beep)beep(1500,.1,.1)}}
   NET.t=(NET.t||0)+dt;if(NET.t>=.08){NET.t=0;try{aud()}catch(e){}const b=$('#bBK');if(b)b.classList.toggle('on',NET.bk>.1);const mm=$('#mmap');if(mm&&mm._fl!==NET.falling){mm._fl=NET.falling;mm.classList.toggle('fall',NET.falling)} /* v5.99: zuhanáskor a minitérkép a sáv alá húzódik */}});
  on('world.front',V=>{if(NET.bk>.2&&NET.vz>4&&V.lw){const n=V.dt*60*NET.bk*Math.min(1,NET.vz/30);for(let i=0;i<n+Math.random();i++)[-1,1].forEach(sg=>{const[a,b]=V.lw(W.JKT&&JKT.sealed()?-3.45:-7.4,sg*1.95);PP.s(pr,'sp',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,(Math.random()-.5)*5,(Math.random()-.3)*5,.3+Math.random()*.4)});
    if(NET.bkT>1&&Math.random()<V.dt*8){const[a,b]=V.lw(W.JKT&&JKT.sealed()?-3.45:-7.4,1.9);PP.s(pr,'k',V.rx+(a-V.cx)/V.K,V.ry+(b-V.cy)/V.K,0,-1.5,2)}}});

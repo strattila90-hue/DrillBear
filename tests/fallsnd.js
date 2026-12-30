@@ -1,0 +1,14 @@
+'use strict';
+/* zuhanás és vagontöltés hangja: nincs pittyogás; morajlás, tompa ütések; kő az acélkocsiban. */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const rd=f=>require('fs').readFileSync(__dirname+'/../'+f,'utf8');
+const mock=()=>{const o={bad:0,on:0,off:0,osc:[]},c=(...a)=>{for(const v of a)if(!Number.isFinite(v)||v<0)o.bad++},pr=()=>({value:0,setValueAtTime(v,q){c(v,q)},linearRampToValueAtTime(v,q){c(v,q)},exponentialRampToValueAtTime(v,q){c(v,q);if(!(v>0))o.bad++},setTargetAtTime(v,q,r){c(v,q);if(!(r>0))o.bad++}}),
+ node=k=>({k,connect(){},disconnect(){},frequency:pr(),gain:pr(),Q:pr(),playbackRate:pr(),start(){o.on++},stop(q){if(q!==undefined)c(q);o.off++}});
+ o.c={sampleRate:8000,currentTime:1,state:'running',destination:{},createBiquadFilter:node,createGain:node,createBufferSource:node,createOscillator(){const n=node();o.osc.push(n);return n},createBuffer(a,n){const d=new Float32Array(n);return{sampleRate:8000,getChannelData:()=>d}}};return o};
+group('FS) zuhanás és vagontöltés hangja');
+t('zuhanás: a hangerő a sebességgel nő, fékezve halkul; 0, végtelen és hibás érték is 0..1 közt marad',()=>{const F=boot().sb.FSND;eq(F.level(0,0),0);ok(F.level(20,0)<F.level(60,0));ok(F.level(60,1)<F.level(60,0));for(const v of[NaN,Infinity,-5,1e9])for(const b of[NaN,0,1,9]){const k=F.level(v,b);ok(k>=0&&k<=1,v+' '+b)}});
+t('zuhanás: a visszaszámlálás ütései mélyek (200 Hz alatt), minden hang leáll, nincs hibás szám',()=>{const X=boot().sb,F=X.FSND,o=mock();for(let s=0;s<3;s++)F.hit(o.c,o.c.destination,1+s,.3);F.now(o.c,o.c.destination,5,1);eq(o.bad,0);eq(o.on,o.off);ok(X.FSNDD.HIT.F.every(f=>f>30&&f<200));ok(X.FSNDD.HIT.G[0]>X.FSNDD.HIT.G[2],'az utolsó a legerősebb')});
+t('zuhanás: a folyamatos hang csak esés közben él, földet érve elhal és felszabadul',()=>{const X=boot().sb,F=X.FSND,o=mock(),vm=require('vm');o.c.currentTime=2;X.__c=o.c;try{vm.runInContext('AC=__c;S.set.vol=80',X)}catch(e){}const N=X.NET,f0=N.falling;N.falling=true;N.vz=40;N.bk=0;for(let i=0;i<30;i++)F.tick(.1);ok(o.on>0,'szól');N.falling=false;for(let i=0;i<60;i++)F.tick(.1);ok(o.off>=1,'felszabadul');eq(o.bad,0);N.falling=f0});
+t('zuhanás közben nincs csipogás a kódban',()=>{ok(!/beep\(/.test(rd('js/tunnels.js')));const d=rd('js/drillui.js');ok(!/beep\(/.test(d));ok(/FSND\.cue\(0\)/.test(d)&&/FSND\.cue\(s\)/.test(d))});
+t('vagontöltés: ömlő kő mintából, szinusz nélkül; a töltöttség szerint tompul; kocsinként egy lezúdulás',()=>{const s=rd('audio/depotinst.js'),a=s.indexOf(' grain(c,o,t)'),g=s.slice(a,s.indexOf(' belt(c,o,t)'));ok(!/os\(|rb\(/.test(g));const X=boot({dp2:1}).sb,I=X.D2I;if(!I)return;const o=mock(),l=I.LOOP.grain(o.c,{},1);for(const q of[0,.5,1])l.set(1,1,q);l.stop(2);eq(o.bad,0);eq(o.osc.length,0);ok(o.off>=o.on);o.on=o.off=0;for(const q of[0,1])I.ONE.dump(o.c,{},1,1,q);eq(o.bad,0);eq(o.on,o.off);ok(X.DYDATA.SOUND.G.dump&&I.DUR.dump>0)});
+};

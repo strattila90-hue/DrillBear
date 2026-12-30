@@ -6,7 +6,7 @@
 const I=W.D2I,D=W.DYDATA,Q=W.DSNC,N=W.DLIN,C=W.DCRW,Y=W.DYRD;if(!I||!D||!Q||!N||!C||!Y)return;
 const S0=D.SOUND,G=S0.G,X=D.LINE.X,O=D.POST,B=D.CREW,V=W.DEPOT2.SCENE,TR=W.DEPOT2.TRUCK,PH=C.PH,LN=['hydr','rig','rock','belt','train','truck','furn','water','grind','weld','grain'],R={},P=new Float32Array(S0.VOICES),E=new Float32Array(S0.VOICES),NV=[],cl=(v,a,b)=>v>a?(v<b?v:b):a;
 for(const k of LN)R[k]={n:null,g:null,p:null,v:0,x:0,y:0,a:0,b:0,z:0};
-let c0=null,bus=null,nv=0,tl=0,seen=-9,hot=false,off0=NaN,sp=0,sd=0,jd=0,aw0=0,br=false,mv=false,sh=0,vw={x:0,y:0,w:1,h:1,z:1};
+let c0=null,bus=null,nv=0,tl=0,seen=-9,hot=false,off0=NaN,sp=0,sd=0,jd=0,aw0=0,br=false,mv=false,gr=false,sh=0,vw={x:0,y:0,w:1,h:1,z:1};
 const ctx=()=>A.ac||(typeof AC!=='undefined'?AC:null),vol=()=>A.ac?1:typeof S!=='undefined'&&S.set&&S.set.vol>0?cl(S.set.vol/100,0,1):0,now=()=>A.ac?A.at:ctx().currentTime;
 const A={
  ac:null/* felvételhez: másik hangkörnyezet (OfflineAudioContext) és az idő benne */,at:0,err:'',
@@ -48,7 +48,7 @@ const A={
   if(!br&&!aw&&W.DLV.ev&2&&W.DLV.arm>.5)A.play('bell',O.SIGNAL,8,0,.3,2);const go=sp>.12;if(mv&&!go){A.play('couple',xm,9.5,aw||o<=0?5:3,0,.8);if(kd===0)A.play('steam',x,9,.9)}mv=go;const u=cl(sp/9,0,1);
   if(kd===0&&go){let r=.6;for(let i=0;i<l.W.length;i++)if(l.W[i][2]){r=l.W[i][1];break}sd+=Math.abs(d);const q=Math.PI*r/2/* negyed fordulat: négy kipufogás körönként */;if(sd>=q){sd=sd%q;A.play('chuff',x+3,4,u,0,1-.35*u)}}
   jd+=Math.abs(d);if(jd>=4.1){jd%=4.1;A.play('clank',xm+6,9.6,.7,0,.35*Math.min(1,.4+u));A.play('clank',xm+6,9.6,.7,cl(.5/Math.max(1,sp),.05,.3),.25*Math.min(1,.4+u))}
-  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);A.loop('grain',F.F.g>.6&&F.load?1:0,V.SILO_X,7.6)},
+  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);const q=F.F,on=q.g>.6&&q.k<F.n;if(on&&!gr)A.play('dump',V.SILO_X,8.6,q.f);if(!on&&gr)A.play('clank',V.SILO_X,7,.9,.12,.5);gr=on;A.loop('grain',on?1:0,V.SILO_X,7.6,cl(q.f,0,1))},
  whistle(x,k,d){A.play('whistle',x,5.5,k===0?d:-d);W.DLV.whistle()},
  // ---- folyamatos hangok ----
  rb:.2,
