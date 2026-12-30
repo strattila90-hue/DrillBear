@@ -36,6 +36,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.42 – the Depot never stands still
+
+- **Bin swap:** hold the button and the full bin rolls out while an empty one rolls in. The machine can go back to drilling after about four seconds.
+- **Rotary tipper:** a big ring turns the bin over, the rock pours into the hopper, goes through a crusher and rides the conveyor to the silo, even while you are already underground.
+- **Rolling train:** the wagons fill on the move. Let go between two wagons for a clean load.
+- **Upgrades you can see:** the silo, conveyor and ring change their look at levels 1, 3, 6, 10 and 15, and the camera moves in to show it.
+- **Better sound:** real pouring rock while loading, and a deep rumble instead of beeping while you fall.
+
 ## What's new in v8.41 – tracks with depth, nothing in the way
 - **Undercarriage in 3D:** the inner pair of crawler tracks now shows behind the outer one. Axles, cross-beams and side rails connect the two, so you can see what carries the machine.
 - **No more overlapping labels on phones:** HOME no longer covers the goal bar, the free-fall speed sits clear of the gauges, and targets outside the picture are shown in one tidy line: ore, distance to the side, depth.

@@ -1,6 +1,6 @@
 # TERV – Depó 3: ürítés üresjárat nélkül
 
-Állapot: **az 1–4. lépés kész a munkaágon; az 5. lépés (ellenőrzés) után a kiadás külön jóváhagyásra vár.** Eltérés a tervtől: a buktatás nem külön gombnyomás, magától megy; teli silónál is cserélhető a tartály, a kő a garatban várja meg a vonatot. Kiindulás: v8.39.
+Állapot: **mind az öt lépés kész, a v8.42-ben jelenik meg.** Eltérés a tervtől: a buktatás nem külön gombnyomás, magától megy; teli silónál is cserélhető a tartály, a kő a garatban várja meg a vonatot. Kiindulás: v8.39.
 
 ![Látványterv és időterv](terv_depo3.jpg)
 
