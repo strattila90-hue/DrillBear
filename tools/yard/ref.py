@@ -1,4 +1,4 @@
-"""DrillBear – v8.26: a felszín képei a tulajdonos mintaképéből (tools/yard/ref_day.jpg: a nappali mintakép világ-része, 22,45 képpont/m).
+"""DrillBear – v8.28: a felszín képei a tulajdonos mintaképéből (tools/yard/ref_day.jpg: a nappali mintakép világ-része, 22,45 képpont/m).
 Futtatás a venv-ből: python tools/yard/ref.py ground far props site   (az irányítóközpont és a raktár homlokzata a site.py munkaképeiből: SITE_OUT; az udvar régi tárgyai: old_yard_*.webp, a yard.py korábbi képei)
 Kiírja a data/yard.js és a data/sitebld.js SPR sorait. A méretek a data/yard.js, data/sitebld.js számaival egyeznek (tests/night827.js ellenőrzi)."""
 import sys,os,math

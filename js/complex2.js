@@ -139,7 +139,7 @@ function enDyn(x,V,sx,Y0,K,P){P=P||EX;const ts=V.ts,night=V.day<.55&&V.lit!==fal
 const hits=[];
 function world(V){if(typeof S==='undefined'||!W.CX||!CX.lib||typeof document==='undefined'||!document.createElement)return;const x=V.x,Ys=V.Ys,K=V.K||10,L=CX.lib;hits.length=0;if(!(Ys>-300&&Ys<V.h+200))return;
  const s=V.SX(ST.x),e=V.SX(EN.x),N=V.day<.55&&V.lit!==false;
- if(W.SITEB&&SITEB.on){/* v8.26: tetős épületek (render/sitebld.js) */let q=SITEB.hit('st');if(q)hits.push(q);q=SITEB.hit('en');if(q)hits.push(q);return}
+ if(W.SITEB&&SITEB.on){/* v8.28: tetős épületek (render/sitebld.js) */let q=SITEB.hit('st');if(q)hits.push(q);q=SITEB.hit('en');if(q)hits.push(q);return}
  if(W.HSLAB){HSLAB.bld(x,V,ST.x,ST.x+ST.w,ST.h,9,4);HSLAB.bld(x,V,EN.x,EN.x+EN.w,EN.h,12,5)}/* v6.08: mélység (Dioráma) */
  if(s<V.w+40&&s+(ST.w+8)*K>-40){L.blit(x,V,L.sprite('st',ST.w+7,ST.h+2.4,1,stStatic,N),ST.x);stDyn(x,V,s,Ys,K);hits.push({id:'st',x:s,y:Ys-ST.h*K,w:ST.w*K,h:ST.h*K})}
  if(e<V.w+40&&e+EN.w*K>-40){L.blit(x,V,L.sprite('en',EN.w,EN.h+4.4,1,enStatic,N),EN.x);enDyn(x,V,e,Ys,K);hits.push({id:'en',x:e,y:Ys-EN.h*K,w:EN.w*K,h:EN.h*K})}}

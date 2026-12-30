@@ -26,7 +26,7 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,damp:0,rnd:Math.ran
   if(H.nxt>=0){H.f+=d/t.TR;if(H.f>=1){H.cur=H.nxt;H.nxt=-1;H.f=0;H.t=t.DUR[0]+(t.DUR[1]-t.DUR[0])*H.rnd()}}else H.t-=d;
   // hó a talajon: havazáskor gyűlik, különben olvad
   H.snow=cl(H.snow+d*(H.k(SNOW)>.5?t.SNOW_UP:-t.SNOW_DN),0,1);
-  /* v8.26: a homok nedvessége: esőben gyorsan nő, lassan szárad (render/yardwx.js) */const Q=W.YARDDATA&&YARDDATA.WX;if(Q)H.damp=cl(H.damp+d*(H.wet()>.3?Q.UP:-Q.DN),0,1);
+  /* v8.28: a homok nedvessége: esőben gyorsan nő, lassan szárad (render/yardwx.js) */const Q=W.YARDDATA&&YARDDATA.WX;if(Q)H.damp=cl(H.damp+d*(H.wet()>.3?Q.UP:-Q.DN),0,1);
   // villám (viharban), utána késleltetett mennydörgés
   H.fl=Math.max(0,H.fl-d*t.FLASH_DEC);const s=H.k(STORM);if(s>.5&&H.rnd()<t.BOLT_P*d){H.fl=1;H.bx=.1+.8*H.rnd();H.bs=1+Math.floor(H.rnd()*999);H.th=t.THUNDER_D[0]+(t.THUNDER_D[1]-t.THUNDER_D[0])*H.rnd()}
   if(H.th>=0){H.th-=d;if(H.th<0){try{if(W.MX&&MX.noise){MX.noise(220,50,2.4,.22,.7,0);MX.thud(.35,45)}}catch(e){}}}},
@@ -71,7 +71,7 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,damp:0,rnd:Math.ran
   if(n>.01){const N=Math.floor(t.SNOW_N*n*dn),p=pool(t.POOL),tt=ts/1000;x.globalAlpha=t.SNOW_A*n;x.fillStyle=t.SNOW_C;
    for(let i=0;i<N&&i*4<p.length;i++){const o=i*4,yy=((p[o+1]+tt*t.SNOW_V*p[o+2]/hp)%1)*hp,xx=((p[o]*w+Math.sin(tt*t.SNOW_SW+p[o+3])*t.SNOW_AMP)%w+w)%w,z=p[o+2]>1.1?2:1.4;if(yy>H.gy(xx))continue;x.fillRect(xx,yy,z,z)}}
   // hóréteg a talajon
-  if(H.snow>.02&&H.gt<(V.h||1e9)&&!(W.SYARD&&SYARD.A>.5)){/* v8.26: az udvaron a hó a festett lapokra sül */const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,H.gy(0)+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,H.gy(px)-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));if(H.gn)for(let px=w+8;px>0;px-=8)x.lineTo(px,H.gy(px)+1);else x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
+  if(H.snow>.02&&H.gt<(V.h||1e9)&&!(W.SYARD&&SYARD.A>.5)){/* v8.28: az udvaron a hó a festett lapokra sül */const nh=H.holes(V,t);x.globalAlpha=Math.min(1,H.snow*1.4);x.fillStyle=t.SNOW_C;x.beginPath();x.moveTo(0,H.gy(0)+1);for(let px=0;px<=w+8;px+=8)x.lineTo(px,H.gy(px)-H.snow*t.SNOW_H*(.7+.3*Math.sin(px*.07+(V.rx||0)))*H.cover(px,nh,t));if(H.gn)for(let px=w+8;px>0;px-=8)x.lineTo(px,H.gy(px)+1);else x.lineTo(w+8,Ys+1);x.closePath();x.fill()}
   // villám: villanás és cikcakkos csatorna a felhőtől a felszínig
   if(H.fl>.02){const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());if(!calm){x.globalCompositeOperation='lighter';x.globalAlpha=H.fl*t.FLASH_A;x.fillStyle=t.FLASH_C;H.sky(x,w,yb)}
    if(H.fl>.35){const bx=H.bx*w,seg=t.BOLT_SEG,by=Math.max(0,Math.min(H.gy(bx),hp));x.globalCompositeOperation='lighter';for(let pass=0;pass<2;pass++){x.globalAlpha=(pass?1:.35)*H.fl;x.strokeStyle=t.FLASH_C;x.lineWidth=pass?1.8:6;x.beginPath();x.moveTo(bx,0);

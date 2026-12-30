@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DrillBear™ – v8.24: szürkébb, kavicsos üledékréteg. NEM ez van a játékban: v8.26-től (tulajdonosi döntés) az eredeti barna festmény,
+"""DrillBear™ – v8.24: szürkébb, kavicsos üledékréteg. NEM ez van a játékban: v8.28-től (tulajdonosi döntés) az eredeti barna festmény,
 a tools/sediment_src.png másolata az assets/gfx/layer_01_uledek.png.
 Az eredeti festett homokkőből (tools/sediment_src.png) indul: szürkébb, törésekkel eltolt rétegek, közöttük kavicslencsék.
 Minden irányban ismételhető; véletlen csak rögzített maggal. Futtatás: python3 tools/sediment.py ki.png"""

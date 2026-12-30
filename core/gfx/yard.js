@@ -1,4 +1,4 @@
-/* DrillBear v8.26 – a homokos udvar távlata: tiszta számítás (YRDC), felület és rajz nélkül. Adat: data/yard.js.
+/* DrillBear v8.28 – a homokos udvar távlata: tiszta számítás (YRDC), felület és rajz nélkül. Adat: data/yard.js.
    A hosszak méterben, a képernyő K képpont/m. Hibás bemenetre véges, semleges érték jön. */
 (function(W){
 'use strict';

@@ -47,7 +47,7 @@ const GANTR={bake,
  back(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
   // darusín a pálya hosszában, ahol nincs vágány
   const r0=Math.max(-20,GANTR.X(V,D.X0-L-3)),r1=Math.min(V.w+20,GANTR.X(V,W.GNDDATA.RAIL_X[0]));if(r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
-  const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;const n=W.FRB?FRB.crane(V):null;/* v8.26: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
+  const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;const n=W.FRB?FRB.crane(V):null;/* v8.28: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
   const on=W.BLK?BLK(V.ts,700):Math.floor(V.ts/700)%2;x.fillStyle=on?'#ff3b2f':'#6a1410';for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*(L-1.2)*K,Y-(Z+BH+1.8)*K,.22*K,0,TAU);x.fill()}
   if(V.day<.55&&V.lit!==false&&V.GL)V.GL.push({x:X+(-L+2.7)*K,y:Y-(Z-1.1)*K,r:3*K,c:'255,190,110',i:.35})},
  front(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
@@ -56,7 +56,7 @@ const GANTR={bake,
    if(G.hold){const w=.42*K;x.strokeStyle='#14161a';x.lineWidth=Math.max(1.5,.2*K);x.beginPath();x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]-w*1.6,p[1]);x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]+w*1.6,p[1]);x.stroke();
     x.fillStyle=C.Y;x.beginPath();x.arc(p[0]-w*1.6,p[1],.24*K,0,TAU);x.arc(p[0]+w*1.6,p[1],.24*K,0,TAU);x.fill();x.fillStyle=C.BLK;x.beginPath();x.arc(p[0]-w*1.6,p[1],.1*K,0,TAU);x.arc(p[0]+w*1.6,p[1],.1*K,0,TAU);x.fill()}}
   const X=GANTR.X(V,G.c[0]+G.t[0]);if(X<-3*K||X>V.w+3*K)return;const b=Y-Z*K,h=Y-G.z*K;
-  // v8.26: a futómacska és a csigaház képe egyszer sül, képkockánként két másolás és a kötelek
+  // v8.28: a futómacska és a csigaház képe egyszer sül, képkockánként két másolás és a kötelek
   const g=GANTR.gear();if(g)x.drawImage(g,0,0,GW,GW,X-1.2*K,b-.5*K,2.4*K,2.4*K);
   x.strokeStyle='#15181c';x.lineWidth=Math.max(1,.09*K);x.beginPath();for(let i=0;i<4;i++){const o=(i-1.5)*.24*K;x.moveTo(X+o,b+.6*K);x.lineTo(X+o,h-.7*K)}x.stroke();
   if(g)x.drawImage(g,GW,0,GW,GW,X-1.2*K,h-1.2*K,2.4*K,2.4*K)},

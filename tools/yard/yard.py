@@ -1,4 +1,4 @@
-"""DrillBear – v8.26: a bázis homokos udvarának képei (data/yard.js, render/yard.js).
+"""DrillBear – v8.28: a bázis homokos udvarának képei (data/yard.js, render/yard.js).
 Futtatás (Python 3.13, külön venv): pip install bpy numpy pillow ; python tools/yard/yard.py ground far props pack
 ground: a talaj felülről, soronként a játék távlatába (H, D) átszámolva; far: a távoli gyársor, körbeérő; props: az udvar tárgyai árnyékkal.
 A munkaképek a YARD_OUT mappába (alap: a rendszer átmeneti mappája) kerülnek. A méretek a data/yard.js számaival egyeznek (tests/v825.js ellenőrzi)."""

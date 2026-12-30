@@ -41,7 +41,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,glow:0},ng:0,lv:{lab:
  skin(c,P,k,x,y,w,h,tm,col,gain){GB().rect(c,P,x,y,w,h,G0().hx(col));const t=GSITE.tex(c,P,k,x,y,w,h,tm,G0().gainH(G0().hx(col),gain));t.alpha=D.SKIN_A;return t},
  // indítóállás (pad.js _dr)
  fPad(){return(c,P,m0,top)=>{const A=D.PAD,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0();
-  // v8.26: a talapzat és a két feljáró képe (render/frontbld.js); amíg nincs meg, a rajzolt alak, feljárókkal együtt
+  // v8.28: a talapzat és a két feljáró képe (render/frontbld.js); amíg nincs meg, a rajzolt alak, feljárókkal együtt
   if(W.FRB&&FRB.part(c,P,'lf',X,Y))return;{const q=W.LIFTDATA,w=q.DECK_W,h=q.DECK_H,g=new P.Graphics();for(let f=-1;f<=1;f+=2){g.beginFill(S.hx(q.C.CON));g.drawPolygon([X(f*(w+q.RAMP)),Y(-.05),X(f*w),Y(h),X(f*w),Y(-.05)]);g.endFill()}c.addChild(g)}
   const sl=A.SLAB;R(c,P,X(sl[0]),Y(0),sl[1],sl[2],S.hx(A.SLAB_C));R(c,P,X(sl[0]),Y(-sl[2]),sl[1],.2,0x3a3732);R(c,P,X(sl[0]),Y(0),sl[1],.08,0x7a756b);
   const we=A.WELL;const wz=W.LIFTDATA.DECK_H;R(c,P,X(-.9),Y(wz+.2),1.8,.3,S.hx(we[2]));R(c,P,X(we[0]),Y(wz+.23),we[1],.08,0xd9dde2);

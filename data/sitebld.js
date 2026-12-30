@@ -1,4 +1,4 @@
-/* DrillBear v8.26 – a bázis tetős épületei: helyük az udvaron, méreteik, a képek kivágásai, a táblák feliratai. Csak adat, fagyasztva.
+/* DrillBear v8.28 – a bázis tetős épületei: helyük az udvaron, méreteik, a képek kivágásai, a táblák feliratai. Csak adat, fagyasztva.
    Képletek: core/gfx/sitebld.js (SBLC); rajz: render/sitebld.js (SITEB); a képeket a tools/yard/site.py és site_pack.py készíti (a B, SPR, SMALL számai azonosak).
    Az épületen belüli méretek a régi rajzéi, ezért a mozgó részek (monitorfal, futódaru, targonca, emberek, füst) a helyükön maradnak. */
 (function(W){

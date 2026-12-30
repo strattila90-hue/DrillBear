@@ -226,7 +226,7 @@ function tile(layer,day,hgt){const db=Math.round(day*8)/8,key=layer+'|'+db+'|'+h
    c.fillRect(bx+130,G*.2,9,G*.8);if(i%2===0){c.beginPath();c.moveTo(bx+150,G);c.quadraticCurveTo(bx+160,G*.6,bx+156,G*.38);c.lineTo(bx+186,G*.38);c.quadraticCurveTo(bx+182,G*.6,bx+192,G);c.fill()}
    if(i%3===1){c.fillRect(bx-20,G*.15,4,G*.85);c.fillRect(bx-60,G*.15,70,3)}}}
  CX.tiles[key]=t;return t}
-function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(W.SYARD)SYARD.frame(V);/* v8.26: homokos udvar */if(Ys<40)return;if(W.HSKY&&W.THEME&&THEME.hd()){/* v6.08: a hegyek a térbeli talajsáv hátsó szélén érnek véget (js/hd2dslab.js) */const sl=W.HSLAB&&HSLAB.on?HSLAB.D:0;V.Ys=Ys-sl;try{/* v7.0 7. lépés: a hegyek, az erdősáv, a felhők és a hold a Pixi égbolt-menetből (js/gfxsurf.js); a napsugár utána */if(W.GSURF&&GSURF.sky(V)){if(W.HWX&&HWX.rays)HWX.rays(x,w,V.Ys,day,V.ts)}else HSKY.para(V)}finally{V.Ys=Ys}return}/* v6.00: Dioráma témában havas hegyek és fenyves (js/hd2dsky.js) */
+function para(V){const x=V.x,w=V.w,Ys=V.Ys,K=V.K||10,day=V.day;if(W.SYARD)SYARD.frame(V);/* v8.28: homokos udvar */if(Ys<40)return;if(W.HSKY&&W.THEME&&THEME.hd()){/* v6.08: a hegyek a térbeli talajsáv hátsó szélén érnek véget (js/hd2dslab.js) */const sl=W.HSLAB&&HSLAB.on?HSLAB.D:0;V.Ys=Ys-sl;try{/* v7.0 7. lépés: a hegyek, az erdősáv, a felhők és a hold a Pixi égbolt-menetből (js/gfxsurf.js); a napsugár utána */if(W.GSURF&&GSURF.sky(V)){if(W.HWX&&HWX.rays)HWX.rays(x,w,V.Ys,day,V.ts)}else HSKY.para(V)}finally{V.Ys=Ys}return}/* v6.00: Dioráma témában havas hegyek és fenyves (js/hd2dsky.js) */
  const layers=[['mt',.08,170],['ind',.22,110],['fo',.38,60]];
  for(const[l,f,hgt]of layers){const t=tile(l,day,Math.round(hgt));let off=-((V.rx*K*f)%t.tw);if(off>0)off-=t.tw;for(let ox=off;ox<w;ox+=t.tw)x.drawImage(t,ox,Ys-t.th,t.tw,t.th)}
  // ipari füst és légiakadály-fények a sziluett kéményein
@@ -283,7 +283,7 @@ function whDyn(x,V,sx,Y0,K,P){P=P||WV;const ts=V.ts,night=V.day<.55&&V.lit!==fal
  if(night){V.lamp(X(20),Y(-6),m(10),.7);V.lamp(X(5.6),Y(-2),m(5),.5);for(const lx of[15.5,21.2,26.8])V.GL.push({x:X(lx),y:Y(-9.1),r:m(1.6),c:'255,225,160',i:.4});V.GL.push({x:X(10.95),y:Y(-3),r:m(1.4),c:'255,225,160',i:.4})}}
 function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.55&&V.lit!==false;
  // betonút a komplexum előtt (szegéllyel, dilatációs hézagokkal)
- const a=X(64),b=X(200);if(b<-20||a>V.w+20)return;if(!(W.SITEB&&SITEB.on)){/* v8.26: a homokos udvaron az utat és a vágányt a festett elülső csík adja */x.fillStyle='#6d7176';x.fillRect(a,Ys-K*.12,b-a,K*.5);x.fillStyle='#8c9096';x.fillRect(a,Ys-K*.12,b-a,K*.1);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(a,Ys+K*.34,b-a,K*.04);
+ const a=X(64),b=X(200);if(b<-20||a>V.w+20)return;if(!(W.SITEB&&SITEB.on)){/* v8.28: a homokos udvaron az utat és a vágányt a festett elülső csík adja */x.fillStyle='#6d7176';x.fillRect(a,Ys-K*.12,b-a,K*.5);x.fillStyle='#8c9096';x.fillRect(a,Ys-K*.12,b-a,K*.1);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(a,Ys+K*.34,b-a,K*.04);
  x.fillStyle='#f2b705';for(let v=64;v<200;v+=3){const p=X(v);if(p>-10&&p<V.w+10){x.fillRect(p,Ys+K*.12,K*1.4,K*.06);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(p+K*2.2,Ys-K*.02,1,K*.36);x.fillStyle='#f2b705'}}
  // iparvasút a raktár előtt (sín + talpfák)
  const r0=X(86),r1=X(148);x.fillStyle='#3a2e24';for(let v=86;v<148;v+=.9){const p=X(v);if(p>-10&&p<V.w+10)x.fillRect(p,Ys+K*.28,K*.45,K*.18)}x.fillStyle='#9aa3ad';x.fillRect(r0,Ys+K*.22,r1-r0,K*.09);x.fillStyle='#d4d9de';x.fillRect(r0,Ys+K*.22,r1-r0,Math.max(1,K*.025));}
@@ -300,7 +300,7 @@ function outdoor(x,V){const K=V.K||10,Ys=V.Ys,X=v=>V.SX(v),ts=V.ts,night=V.day<.
 
 CX.world=function(V){if(typeof S==='undefined'||typeof document==='undefined'||!document.createElement)return;const x=V.x,Ys=V.Ys,K=V.K||10;CX.hit=[];if(!(Ys>-300&&Ys<V.h+200))return;
  outdoor(x,V);
- if(W.SITEB&&SITEB.on){/* v8.26: a tetős épületek már kint vannak az udvaron (render/sitebld.js); itt csak a kattintható terület */let q=SITEB.hit('cc');if(q)CX.hit.push(q);q=SITEB.hit('wh');if(q)CX.hit.push(q);return}
+ if(W.SITEB&&SITEB.on){/* v8.28: a tetős épületek már kint vannak az udvaron (render/sitebld.js); itt csak a kattintható terület */let q=SITEB.hit('cc');if(q)CX.hit.push(q);q=SITEB.hit('wh');if(q)CX.hit.push(q);return}
  const cc=V.SX(CC.x),wh=V.SX(WH.x),yd=V.SX(YARD.x),N=V.day<.55&&V.lit!==false;
  if(W.HSLAB){HSLAB.bld(x,V,CC.x,CC.x+CC.w,CC.h,12,2);HSLAB.bld(x,V,WH.x,WH.x+WH.w,WH.h,14,3)}/* v6.08: mélység (Dioráma) */
  if(cc<V.w+40&&cc+(CC.w+3)*K>-40){blit(x,V,sprite('cc',CC.w+2,CC.h+6.2,1,ccStatic,N),CC.x);ccDyn(x,V,cc,Ys,K);CX.hit.push({id:'cc',x:cc,y:Ys-CC.h*K,w:CC.w*K,h:CC.h*K})}

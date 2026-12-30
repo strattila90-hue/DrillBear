@@ -45,7 +45,7 @@ const HMACH={
   c.globalCompositeOperation='color';c.globalAlpha=mg?mg[2]:d.COL_A;c.fillStyle=mg?mg[0]:d.COPPER;c.fillRect(0,0,bw,bh);
   c.globalCompositeOperation='multiply';c.globalAlpha=mg?mg[3]:d.OV_A;c.fillStyle=mg?mg[1]:d.WARM;c.fillRect(0,0,bw,bh);
   c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(MK,0,0,bw,bh,0,0,bw,bh);
-  if(nor||!(d.RIM_A>0)){c.restore();return}/* v8.26: a matt gépen nincs peremcsillogás (öt teljes másolás is kimarad) */
+  if(nor||!(d.RIM_A>0)){c.restore();return}/* v8.28: a matt gépen nincs peremcsillogás (öt teljes másolás is kimarad) */
   // peremfény: a maszk mínusz a lefelé tolt maszk = a felső él sávja
   const sc=Math.hypot(m.a,m.b),o=Math.max(1,Math.round(sc*d.RIM_M)),ux=m.c/(Math.hypot(m.c,m.d)||1),uy=m.d/(Math.hypot(m.c,m.d)||1);
   q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.globalCompositeOperation='source-over';q.clearRect(0,0,bw,bh);q.drawImage(MK,0,0,bw,bh,0,0,bw,bh);

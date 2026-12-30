@@ -2,7 +2,7 @@
 /* A bázis homokos udvara és távlata (docs/TERV_felszin_telep.md, 1. lépés); a barna üledékréteg */
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('v8.26: homokos udvar a bázison');
+group('v8.28: homokos udvar a bázison');
 const g=boot(),W=g.sb,D=W.YARDDATA,C=W.YRDC,Y=W.SYARD,H=W.HILL;
 const ctx=()=>{const n={bad:0,l:[]},q=new Proxy({globalAlpha:1},{get:(o,k)=>k in o?o[k]:(...a)=>{for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad++;n.l.push([k,...a])}});return{c:q,n,of:k=>n.l.filter(r=>r[0]===k)}};
 

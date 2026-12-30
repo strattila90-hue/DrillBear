@@ -1,4 +1,4 @@
-/* DrillBear v8.26 – a gépek síkjában álló építmények távlati részei: a LIFT betonlapja és feljárói, a műhely és a csarnok teteje és oldalfala, a vetett árnyékok, a rácsos daru.
+/* DrillBear v8.28 – a gépek síkjában álló építmények távlati részei: a LIFT betonlapja és feljárói, a műhely és a csarnok teteje és oldalfala, a vetett árnyékok, a rácsos daru.
    Csak adat, fagyasztva. Képlet: core/gfx/sitebld.js (SBLC.fit, SBLC.plane); rajz: render/frontbld.js (FRB); a képeket a tools/yard/front.py és front_pack.py készíti. */
 (function(W){
 'use strict';

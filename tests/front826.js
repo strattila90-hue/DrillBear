@@ -2,7 +2,7 @@
 /* A felszín 3. lépése (docs/TERV_felszin_telep.md): LIFT-beton, tetők, daru, vetett árnyékok, matt gép */
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('v8.26: daru, feljárók, tetők, árnyékok');
+group('v8.28: daru, feljárók, tetők, árnyékok');
 const g=boot(),W=g.sb,D=W.FRBD,C=W.SBLC,F=W.FRB,Y=W.YARDDATA,L=W.LIFTDATA;
 const ctx=()=>{const n={bad:0,l:[]},q=new Proxy({globalAlpha:1},{get:(o,k)=>k in o?o[k]:(...a)=>{for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad++;n.l.push([k,...a]);return k==='measureText'?{width:9}:{addColorStop(){}}}});return{c:q,n,of:k=>n.l.filter(r=>r[0]===k)}};
 const view=(q,rx,w,o)=>Object.assign({x:q.c,K:10,w,h:800,cx:w/2,cy:400,Ys:330,rx,ry:0,day:1,ts:1234,zo:1,lit:true,GL:[],SX:m=>(m-rx)*10+w/2},o);

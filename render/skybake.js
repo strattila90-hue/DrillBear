@@ -60,7 +60,7 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
   {const cw=D.CLOUD_W,ca=D.CLOUD_A[0]+(D.CLOUD_A[1]-D.CLOUD_A[0])*day,span=w+cw*2,ga=x.globalAlpha;x.globalAlpha=ca;
    for(let i=0;i<D.CLOUD_N;i++){const q=md(i*D.CLOUD_GAP-rx*K*D.CLOUD_PAR+S.t*D.CLOUD_V,span)-cw,y=Ys-D.CLOUD_Y0-i*D.CLOUD_DY;x.drawImage(cO.c,i*cO.tw,0,cO.tw,cO.th,q-cw/2,y-cw/4,cw,cw/2);n++}x.globalAlpha=ga}
   // rétegek: egy kivágott drawImage rétegenként (a parallaxis a forrás eltolása)
-  /* v8.26: a bázison a homokos udvar és a gyársor van a helyükön (render/yard.js) */const tmp=SKB.T,ya=W.SYARD?1-SYARD.A:1,g1=x.globalAlpha;x.globalAlpha=g1*ya;if(ya>0)for(let i=0;i<4;i++){const o=SKB.L[i];SKB.dim(i,zo,C,tmp);const r=tmp.th/o.th;if(!(r>0))continue;
+  /* v8.28: a bázison a homokos udvar és a gyársor van a helyükön (render/yard.js) */const tmp=SKB.T,ya=W.SYARD?1-SYARD.A:1,g1=x.globalAlpha;x.globalAlpha=g1*ya;if(ya>0)for(let i=0;i<4;i++){const o=SKB.L[i];SKB.dim(i,zo,C,tmp);const r=tmp.th/o.th;if(!(r>0))continue;
    const y=Ys-tmp.th+C.DY[i]*tmp.sc,sx=md(rx*K*C.PF[i]/r,o.tw),vw=w/r,sw=Math.min(vw,o.n*o.tw-sx);if(!(sw>0))continue;
    x.drawImage(o.c,sx*o.k,0,sw*o.k,o.c.height,0,y,sw*r,o.c.height/o.k*r);n++}x.globalAlpha=g1;
   SKB.st.draws=n;S.sOn=true;S.st.sky++;return true}
@@ -80,7 +80,7 @@ SKB.grad=function(x,Ys,w,h,day,el,SKY,mix,K){if(!GC.c){const o=one(256);if(!o)re
  const sun=Math.min(1,Math.max(0,1-Math.abs(el-.05)/.25))*.8,key=Math.round(day*(NQ-1))*NQ+Math.round(sun*(NQ-1));
  if(key!==GC.key){const d=Math.round(day*(NQ-1))/(NQ-1),u=Math.round(sun*(NQ-1))/(NQ-1);let t1=SKY?mix(SKY.low[0],SKY.low[1],d):mix('#101a3a','#a6e0ff',d);t1=mix(t1,'#f4894a',u);
   GC.top=SKY?mix(SKY.top[0],SKY.top[1],d):mix('#050918','#2f7ce0',d);vgrad(GC,GC.top,t1);GC.key=key}
- const y0=Ys-260;x.fillStyle=GC.top;/* v8.22: egy képpont átfedés – tört képpontnál a két rész között átlátszott a fekete háttér (vékony vízszintes vonal az égen) */if(y0>0)x.fillRect(0,0,w,Math.min(h,y0+1));/* v8.26: a homokos udvar takarta alsó rész kimarad */const v=W.SYARD&&SYARD.A>=1&&K>0?cl(260-(W.YARDDATA.FB-1.5)*K,40,260):260;x.drawImage(GC.c,0,0,1,256*v/260,0,y0,w,v);return true};
+ const y0=Ys-260;x.fillStyle=GC.top;/* v8.22: egy képpont átfedés – tört képpontnál a két rész között átlátszott a fekete háttér (vékony vízszintes vonal az égen) */if(y0>0)x.fillRect(0,0,w,Math.min(h,y0+1));/* v8.28: a homokos udvar takarta alsó rész kimarad */const v=W.SYARD&&SYARD.A>=1&&K>0?cl(260-(W.YARDDATA.FB-1.5)*K,40,260):260;x.drawImage(GC.c,0,0,1,256*v/260,0,y0,w,v);return true};
 // v8.22: a borult ég: felül tömör szürke, a hegyeknél ködös, a talajnál alig; a hegyek után, az épületek előtt rajzolódik (a: 0..1, HWX.cast)
 SKB.cast=function(x,Ys,w,a,day,mix){const C=W.THEMEDATA&&THEMEDATA.HWX.CAST;if(!C||!(a>.004)||!(Ys>4)||!(w>0)||!Number.isFinite(Ys)||!Number.isFinite(w))return false;if(!GC.oc){const o=one(256);if(!o)return false;GC.oc=o.c;GC.og=o.g;GC.oK=-1}
  const k=Math.round(Math.min(1,Math.max(0,Number.isFinite(day)?day:1))*(NQ-1));if(k!==GC.oK){const g=GC.og,q=g.createLinearGradient(0,0,0,256),t=mix(C.TOP[0],C.TOP[1],k/(NQ-1)),l=mix(C.LOW[0],C.LOW[1],k/(NQ-1));q.addColorStop(0,t);q.addColorStop(1,l);

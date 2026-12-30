@@ -1,4 +1,4 @@
-/* DrillBear v8.26 – a gépek síkjában álló építmények távlati részei (FRB): a LIFT betonlapja és két feljárója, a műhely és a csarnok teteje és oldalfala,
+/* DrillBear v8.28 – a gépek síkjában álló építmények távlati részei (FRB): a LIFT betonlapja és két feljárója, a műhely és a csarnok teteje és oldalfala,
    az álló építmények, a daru és a gép vetett árnyéka; a rácsos daru képe (render/gantry.js kéri).
    Számok: data/frontbld.js, képlet: SBLC.plane (core/gfx/sitebld.js), képek: assets/scene/front_day.webp, front_light.webp (render/scene.js SCN tölti be).
    - Minden lap egyetlen drawImage egyetlen egyenes vonalú átalakítással; a hátulról látszó és a képen kívüli lapok kimaradnak.

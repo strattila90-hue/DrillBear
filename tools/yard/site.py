@@ -1,4 +1,4 @@
-"""DrillBear – v8.26, 2. lépés: a bázis tetős épületeinek képei (data/sitebld.js, render/sitebld.js).
+"""DrillBear – v8.28, 2. lépés: a bázis tetős épületeinek képei (data/sitebld.js, render/sitebld.js).
 Futtatás (Python 3.13, külön venv): python tools/yard/site.py cc wh st en small pack   (SITE_OUT: munkamappa; részenként külön is futtatható)
 Minden épület a játék szemszögéből készül (a szem 17 m magasan, a gépek síkjától 70 m-re), rétegenként: homlokzat, tető, bal és jobb oldalfal, tetőn álló tárgyak,
 és ugyanez éjjel, csak a saját fényével. A homlokzat nyílásai a játék mozgó részeinek (monitorfal, futódaru, targonca, emberek) helyén vannak.

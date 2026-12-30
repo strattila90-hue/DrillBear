@@ -22,7 +22,7 @@ const SKIN=[
  {n:'Versenypiros',c:'#d24030',hub:'#ff5a3a',p:9000},
  {n:'Izzó hamu',c:'#ff7a2a',hub:'#ff9a3a',glow:1,ash:1}];
 const FORGE=[90000,160000,260000,400000,600000];
-const STEEL='#8a96b4';// v8.26: a gyári lánctalp sötét, kékes acél (a tulajdonos mintaképe)
+const STEEL='#8a96b4';// v8.28: a gyári lánctalp sötét, kékes acél (a tulajdonos mintaképe)
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 // v6.15 A: a kovácsolt izzás színei (9 fokozat) – képkockánként nincs új szöveg

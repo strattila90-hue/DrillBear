@@ -1,4 +1,4 @@
-"""DrillBear – v8.26: az épületek lapja (site_day.webp, site_light.webp) a mintakép anyagaiból; a ref.py hívja (site).
+"""DrillBear – v8.28: az épületek lapja (site_day.webp, site_light.webp) a mintakép anyagaiból; a ref.py hívja (site).
 st, en: a mintakép homlokzata, a daru mögötti rész kiegészítve; cc, wh: a site.py homlokzata a mintakép színeivel. A tető és az oldalfal a játék távlatában (SBLC) számolt négyszög."""
 import sys,numpy as np
 from PIL import Image

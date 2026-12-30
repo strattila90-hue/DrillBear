@@ -36,7 +36,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.26 – a new surface base
+## What's new in v8.28 – a new surface base
 
 - **A sandy yard with real depth:** a rail line under the machine, containers, a flat car, fences and a far row of factories replace the meadow at the base.
 - **Roofed buildings and a lattice crane** with cast shadows, seen from the same height as the machine; you can still tap the buildings.

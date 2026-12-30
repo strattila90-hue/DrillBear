@@ -67,7 +67,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   GBASE.tile(c,P,'lattice',X(T.MAST_X-T.MAST_W/2),Y(T.MAST_H),T.MAST_W,T.MAST_H,T.MAST_W,S.gainH(S.hx(T.MAST_C),D.GAIN.lattice));
   GBASE.rect(c,P,X(T.MAST_X-T.ARM[0]/2),Y(T.MAST_H+T.ARM[1]),T.ARM[0],T.ARM[1],S.hx(T.ARM_C));
   for(let i=0;i<T.INS.length;i++)GBASE.rect(c,P,X(T.MAST_X+T.INS[i])-.08,Y(T.MAST_H),.16,.6,S.hx(T.INS_C))}},
- fShed(){return(c,P,m0,top)=>{if(W.FRB&&FRB.part(c,P,'sf',m=>m-m0,z=>top-z))return;/* v8.26: a csarnok új homlokzata */const S=G0(),H=D.SHED,X=m=>m-m0,Y=z=>top-z,pg=D.GAIN.panel;
+ fShed(){return(c,P,m0,top)=>{if(W.FRB&&FRB.part(c,P,'sf',m=>m-m0,z=>top-z))return;/* v8.28: a csarnok új homlokzata */const S=G0(),H=D.SHED,X=m=>m-m0,Y=z=>top-z,pg=D.GAIN.panel;
   GBASE.tile(c,P,'panel',X(H.X0),Y(H.Y0+H.H),H.W,H.H,D.PANEL_M,S.gainH(S.hx(H.WALL_C),pg));
   const g=new P.Graphics(),M=new P.Matrix(),k=D.PANEL_M/(S.T.panel.width||256);M.scale(k,k);g.beginTextureFill({texture:S.T.panel,color:S.gainH(S.hx(H.ROOF_C),pg),matrix:M});
   g.drawPolygon([X(H.X0-H.EAVE),Y(H.Y0+H.H),X(H.X0+H.W/2),Y(H.ROOF),X(H.X0+H.W+H.EAVE),Y(H.Y0+H.H)]).endFill();c.addChild(g)}},
@@ -83,7 +83,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  place(k,V,tint){const B=GBASE.B[k],s=B.s,K=V.K,x0=V.cx+(B.m0-V.rx)*K,w=B.wm*K;s.visible=x0+w>-20&&x0<V.w+20;if(!s.visible)return 1e9;
   s.x=x0;s.y=V.Ys-B.top*K;s.width=w;s.height=B.hm*K;s.tint=tint;return s.y},
  // a HSLAB mélység-dobozai a sütött épületek MÖGÉ (a C2D ezeket a homlokzat előtt rajzolta; GSURF.gOn alatt ott kimaradnak)
- pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;if(W.FRB&&FRB.on){/* v8.26: a tetők, oldalfalak már kint vannak (render/frontbld.js) */if(W.GSITE)GSITE.pre(x,V);return}try{H.bld(x,V,-46,-24,5.6,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
+ pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;if(W.FRB&&FRB.on){/* v8.28: a tetők, oldalfalak már kint vannak (render/frontbld.js) */if(W.GSITE)GSITE.pre(x,V);return}try{H.bld(x,V,-46,-24,5.6,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
  gy(m,V,hill){return hill&&W.HILL?V.Ys-(HILL.E(m)-HILL.e0)*V.K:V.Ys},
  // a domborzatot követő sáv: a világhoz rögzített u, függőleges kihúzás (fű, talpfa függőleges marad)
  band(Sb,V,hill,m0,m1,per,up,dn,vb){const K=V.K,N=D.MESH_MAX,v=Sb.v,uv=Sb.uv;if(!(m1>m0)){Sb.me.visible=false;return 0}
@@ -92,7 +92,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
    v[o]=x;v[o+1]=y-up;v[o+2]=x;v[o+3]=y+dn;uv[o]=u;uv[o+1]=D.UV_EPS;uv[o+2]=u;uv[o+3]=vb-D.UV_EPS;if(y-up<ym)ym=y-up;if(y+dn>yb)yb=y+dn;if(mm>=m1){i++;break}}
   for(let j=i;j<N;j++){const o=j*4,p=(i-1)*4;v[o]=v[p];v[o+1]=v[p+1];v[o+2]=v[p+2];v[o+3]=v[p+3];uv[o]=uv[p];uv[o+1]=uv[p+1];uv[o+2]=uv[p+2];uv[o+3]=uv[p+3]}
   Sb.vb.update();Sb.ub.update();Sb.me.visible=true;if(yb>GBASE.yb)GBASE.yb=yb;return ym},
- roadBand(V,hill,mL,mR,day){const R=W.SCNDATA&&SCNDATA.ROAD,Sb=GBASE.road,S=G0();if(!Sb)return;Sb.me.alpha=GBASE.turf.me.alpha;/* v8.26: az udvaron nincs aszfaltút */if(!R||!W.SCN||!SCN.ok('road')){Sb.me.visible=false;return}
+ roadBand(V,hill,mL,mR,day){const R=W.SCNDATA&&SCNDATA.ROAD,Sb=GBASE.road,S=G0();if(!Sb)return;Sb.me.alpha=GBASE.turf.me.alpha;/* v8.28: az udvaron nincs aszfaltút */if(!R||!W.SCN||!SCN.ok('road')){Sb.me.visible=false;return}
   if(!GBASE.roadT){const P=GBASE.P,t=P.Texture.from(SCN.I.road);if(t.baseTexture&&P.WRAP_MODES)t.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GBASE.roadT=t;Sb.me.texture=t;GBASE.roadN=S.hx(R.NIGHT)}
   const th=R.M[1]*V.K,a=Math.max(mL,R.X[0]),b=Math.min(mR,R.X[1]);if(!(b>a)){Sb.me.visible=false;return}GBASE.band(Sb,V,hill,a,b,R.M[0],th*R.GND_V,th*(1-R.GND_V),1);Sb.me.tint=S.mix(GBASE.roadN,0xffffff,day)},
  // a talaj- és bázis-menet: true = a Pixi rajzolta (a C2D fűszegély, épületszerkezet, vágány, vonat és fenyők kimarad)
@@ -105,12 +105,12 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  lay(V,hill){const S=G0(),K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
   const day=S.cl(Number.isFinite(V.day)?V.day:1,0,1),dn=S.grey(1-D.NIGHT_K*(1-day)),mL=rx-(cx+20)/K,mR=rx+(w-cx+20)/K;let top=Ys;GBASE.yb=Ys;
   // talaj
-  const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);GBASE.turf.me.alpha=W.SYARD?SYARD.grass(!!(W.SBK&&V===SBK.Vb)):1;/* v8.26: a homokos udvaron nincs fű */
+  const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);GBASE.turf.me.alpha=W.SYARD?SYARD.grass(!!(W.SBK&&V===SBK.Vb)):1;/* v8.28: a homokos udvaron nincs fű */
   top=Math.min(top,y1);
   // v7.17: földút a bázis előtt (render/scene.js képe; amíg nincs meg, nincs út)
   GBASE.roadBand(V,hill,mL,mR,day);
   // vágány
-  const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);GBASE.rail.me.alpha=GBASE.turf.me.alpha;/* v8.26: az udvaron a festett sín látszik (SYARD elülső csíkja) */
+  const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);GBASE.rail.me.alpha=GBASE.turf.me.alpha;/* v8.28: az udvaron a festett sín látszik (SYARD elülső csíkja) */
   void y2;
   // sütött épületek
   let lit=day<.55&&!(W.SFL&&SFL.cur);try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);
@@ -133,7 +133,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  put(s,m0,len,hk,V,hill,dn){const K=V.K,mc=m0+len/2,X=V.cx+(mc-V.rx)*K,H=W.HILL;s.visible=X>-len*K&&X<V.w+len*K;if(!s.visible)return;
   s.x=X;s.y=GBASE.gy(mc,V,hill)-D.TRAIN.WHEEL_UP*K;s.rotation=hill&&H?-Math.atan(H.g(mc)):0;s.width=len*K;s.height=len*hk*K;s.tint=dn;if(s.y-s.height<GBASE.tp)GBASE.tp=s.y-s.height},
  // fenyők: ugyanaz a hely, magasság és mélység, mint a C2D ciklusban (index.html), csak a kép más
- pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;const fa=!hill&&W.SYARD?1-SYARD.A:1;/* v8.26: a homokos udvarral együtt eltűnnek */
+ pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;const fa=!hill&&W.SYARD?1-SYARD.A:1;/* v8.28: a homokos udvarral együtt eltűnnek */
   const tint=S.gainH(S.mix(GBASE.pc[0],GBASE.pc[1],day),D.GAIN.pine);
   for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length&&fa>.01;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
    if(W.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;let tx=cx+(m-rx)*K,hh=60+rnd(k+5)*60,Yt=Ys-(Em-(H?H.e0:0))*K;
