@@ -12,8 +12,9 @@ const C={ORES,
  /* az érc állapota. u: a mostani szintek, need(k, l): ennyi hiányzik még (kg)
     'miss' a következő szinthez hiányzik, 'have' a következő szinthez megvan, 'later' csak későbbi szinthez kell, 'done' már semmihez */
  state(o,u,need){let r='done';for(const k of KS){const n=lvl(u[k])+1;for(let l=n;l<=TOP;l++){if(!M[l]||M[l][0]!==o)continue;if(l>n){if(r==='done')r='later';continue}if(need(k,l)>0)return'miss';r='have'}}return r},
- // mely alkatrészek következő szintjéhez hiányzik: [{k, l, m}], a legkisebb hiány elöl
- parts(o,u,need){const a=[];for(const k of KS){const l=lvl(u[k])+1;if(l>TOP||!M[l]||M[l][0]!==o)continue;const m=need(k,l);if(m>0)a.push({k,l,m})}return a.sort((p,q)=>p.m-q.m)},
+ /* az érchez tartozó alkatrészek: [{k, l, m hiány}] a következő szintekhez, a hiányzók elöl; ha ott már nem kell, az első későbbi szint */
+ uses(o,u,need){const a=[];let f=null;for(const k of KS){const n=lvl(u[k])+1;for(let l=n;l<=TOP;l++){if(!M[l]||M[l][0]!==o)continue;if(l===n)a.push({k,l,m:need(k,l)});else if(!f||l-n<f.g)f={k,l,m:0,g:l-n};break}}
+  return a.length?a.sort((p,q)=>(q.m>0)-(p.m>0)||p.m-q.m):f?[{k:f.k,l:f.l,m:0}]:[]},
  // megnyitáskor ez van kiválasztva: a legkorábbi szintű hiányzó érc; '' ha nem hiányzik semmi
  pick(u,need){for(const o of ORES)if(C.state(o,u,need)==='miss')return o;return''},
  // a mentett cél javítása: {k alkatrész, l szint, o érc} vagy null

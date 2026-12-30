@@ -10,6 +10,9 @@ W.ORCD=F({
  FUEL_K:1.15,       // az üzemanyag tartaléka az úthoz
  LAY_K:1.05,        // a rétegben ennyivel hosszabb fúrás, hogy a végén biztosan elég legyen
  PAD_M:3,           // ennyivel a réteg határán belül (m)
+ FIT:1.45,          // a gép és a telér ennyiszeres kerettel fér a térképre
+ LOW_PX:300,LOW_UP:.12, // ennél alacsonyabb térképen (képpont) a magasság ekkora része marad alul a gomboknak
+ TICK_S:1,          // nyitott keresőnél ennyi időnként frissülnek a feliratok (s)
  GUIDE:F({ws:4,cat:8,go:16,home:32}) // a rávezetés látott lépései az S.sth bitjein (1 és 2: js/steer.js)
 });
 })(typeof window!=='undefined'?window:globalThis);

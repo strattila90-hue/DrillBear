@@ -31,7 +31,7 @@ const OREG={act:0,own:0,n:0,g:1,both:0,st:'',m:null,h:'',tg:0,k:0,idle:0,wt:0,to
   const f0=S.fuel;let m=0;try{if(OREG.top()&&S.set.auto&&base())S.fuel=Math.max(f0,FRNG.full());m=at(q.d,()=>FRNG.m())}finally{S.fuel=f0}if(m<o.fr*D.FUEL_K)return'fuel';
   return OREG.cave(o)?'cave':''},
  // a térképnek: a terv, az ok és a pontok
- look(){const q=W.OREF&&OREF.mark();if(!q)return OREG.see=null;const o=OREG.plan(q);OREG.pts=o?C.points(o.M,o.x,o.d):null;return OREG.see={r:OREG.why(q,o),k:o?o.k:0}},see:null,
+ look(){const q=W.OREF&&OREF.mark();if(!q)return OREG.see=null;const o=OREG.plan(q);OREG.pts=o?C.points(o.M,o.x,o.d):null;return OREG.see={r:OREG.why(q,o),k:o?o.k:0,o}},see:null,
  // a felszínen állva vagy a mélyben; szabadesés, csörlő, felállítás közben nem
  ready(){return!(NET.falling||W.WIN&&WIN.on()||W.LIFT&&LIFT.on()||W.SFP&&SFP.on()||W.DMG&&DMG.gone&&DMG.gone())&&S.st!=='H'},
  // ---- indulás, vége

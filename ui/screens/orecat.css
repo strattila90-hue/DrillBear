@@ -1,0 +1,44 @@
+/* ui/screens/orecat.css – a nyersanyag-kereső (ui/screens/orecat.js): katalógus, magyarázat, fő gomb a térkép alatt; széles kijelzőn a térkép mellett. */
+@layer screens{
+#sciMap .smF{flex:none;padding:8px 10px 10px;color:var(--c-parchment-100);background:var(--c-leather-900);border-top:1px solid var(--c-bronze-700)}
+#sciMap .smF:not(:has(#smO:not([hidden]))){display:none}
+#sciMap .smO{display:flex;flex-direction:column;gap:6px;overflow:visible}
+#sciMap .smO[hidden]{display:none}
+/* egy jel részletei a térkép alján, a jelmagyarázat a tetején */
+#sciMap .smI{position:absolute;inset-inline-start:8px;bottom:8px;max-width:calc(100% - 70px);padding:6px 10px;border-radius:8px;background:rgba(11,15,26,.88);color:#e8eef8;font:500 14px/1.25 var(--font-body);min-height:0;pointer-events:none}
+#sciMap .smI:empty{display:none}
+#sciMap .smL{display:flex;gap:2px 12px;position:absolute;inset:0 0 auto 0;z-index:3;flex-wrap:wrap;overflow:visible;padding:8px 10px;background:rgba(11,15,26,.94);color:#e8eef8;font-size:13px}
+#sciMap .smL[hidden]{display:none}
+@media (max-height:700px){#sciMap .smI{bottom:58px;max-width:calc(100% - 16px)}}
+.ocC{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ocT{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;min-height:68px;margin:0;padding:4px 1px 5px;border:1.5px solid var(--c-leather-700);border-radius:8px;background:var(--c-leather-800);color:var(--c-parchment-100);cursor:pointer;overflow:hidden}
+.ocT>i:first-child{margin:0!important;flex:none}
+.ocT span,.ocT small{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;font:500 12px/1.2 var(--font-body)}
+.ocT small{font-weight:400;color:var(--c-parchment-400)}
+.ocT.have small,.ocT.done small{color:var(--ok)}
+.ocT.later>*{opacity:.6}
+.ocT.on{border-color:var(--c-copper-300);background:var(--c-leather-700)}
+.ocT.on>*{opacity:1}
+.ocT:active{filter:brightness(1.2)}
+.ocB{position:absolute;left:0;right:0;bottom:0;height:3px;background:#0008}
+.ocB i{display:block;height:3px;background:var(--ok)}
+.ocN{margin:2px 0 0;font:700 19px/1.15 var(--font-display);color:var(--c-parchment-100)}
+.ocD{margin:0}
+.ocD>div{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--c-leather-700);font:400 14.5px/1.25 var(--font-body)}
+.ocD dt{flex:none;min-width:46px;color:var(--c-parchment-400)}
+.ocD dd{margin:0;min-width:0;color:var(--c-parchment-100)}
+.ocD dd em{direction:ltr;unicode-bidi:isolate;font-style:normal;color:var(--ok);white-space:nowrap}
+/* ha egy érc több alkatrészhez kell: kis képes váltógombok */
+.ocP{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:44px;height:44px;margin:0;padding:0;border:1.5px solid var(--c-leather-700);border-radius:8px;background:var(--c-leather-800);cursor:pointer}
+.ocP{position:relative}
+.ocP .mwKp{left:3px;top:3px;width:36px;height:36px;transform:none}
+.ocP.on{border-color:var(--c-copper-300);background:var(--c-leather-700)}
+.ocQ{display:flex;gap:3px;margin-bottom:4px}
+.ocV{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ocGo{width:100%;min-height:50px;font-size:18px;gap:10px}
+.ocGo b{font-weight:600}
+@media (max-height:700px){.ocT{min-height:60px;padding:2px 1px 4px}.ocT>i:first-child{width:28px!important;height:28px!important}.ocN{font-size:17px}.ocD>div{padding:2px 0;font-size:14px}.ocGo{min-height:46px}}
+html.wide #sciMap{left:var(--rl)}
+/* laptop, fekvő tábla: bal oldalt a térkép, jobbra a kereső */
+@media (min-width:900px) and (min-aspect-ratio:4/3){#sciMap{display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr)}#sciMap .smH{grid-column:1/-1}#sciMap .smF{min-height:0;border-top:0;border-inline-start:1px solid var(--c-bronze-700);padding:16px;overflow-y:auto}#sciMap .smC:has(+.smF #smO[hidden]){grid-column:1/-1}#sciMap .smO{gap:12px}}
+}

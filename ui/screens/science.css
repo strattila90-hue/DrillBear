@@ -69,16 +69,12 @@ body.cin #sciTb,body.ckon #sciTb{display:none!important}
 #sciMap .smH{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2);font:700 var(--text-base)/1.2 var(--font-display,var(--font-body));color:var(--c-parchment-100)}
 #sciMap .smH b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sciMap .smC{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-#sciMap .smH .smSw{flex:none;min-width:132px}
+#sciMap .smH .du-btn{flex:none;width:44px;height:44px;font-size:20px}
 #sciMap #sciBc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #sciMap .smB{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
 #sciMap .smB .du-btn{width:44px;height:44px;font-size:20px}
 /* alacsony képernyőn (320×568, 360×640, fekvő) egymás mellett, hogy a fejléc ne takarja a felsőt */
 @media (max-height:700px){#sciMap .smB{flex-direction:row}}
-#sciMap .smF{padding:var(--sp-1) var(--sp-2);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--c-parchment-100);font:500 var(--text-sm)/1.25 var(--font-body)}
-#sciMap .smI{min-height:1.25em}
-/* v8.27: egy görgethető sor, hogy a térképnek több hely maradjon */
-#sciMap .smL{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px 12px;font-size:var(--text-xs);color:var(--c-parchment-400)}
 #sciMap .smL span{flex:none;display:inline-flex;align-items:center;gap:4px}
 #sciMap .smL canvas{width:22px;height:22px}
 /* a Tudományos központ boltja */
