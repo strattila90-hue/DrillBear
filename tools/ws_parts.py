@@ -56,6 +56,13 @@ def widman(h,w,seed):
         le=r.uniform(90,240,n)[z];ph=r.uniform(0,400,n)[z];wd=r.uniform(9,17,n)[z];on=(((u+ph)%(le*1.7))<le)&(f<wd)
         br=r.uniform(.55,1,n)[z];new=on&(B==0);B=np.where(new,br,B);E=np.maximum(E,np.where(new&((f<1.6)|(f>wd-1.6)),1.,0))
     return B,E
+def tone(k,lv,o,al):
+    """v8.29 (tulajdonosi kérés): a játékbeli gép színe (tools/machskin.py matt + dusk); a gyári lánctalp kékes acél, mint a data/lvcol.js TRK[0]"""
+    import machskin as M
+    if k=='l':
+        if lv:return o
+        L=(o@[.3,.59,.11])[...,None];return np.clip((L+(o-L)*.12)*np.array(H('#76829c'))*2.7,0,1)
+    return np.clip(M.dusk(M.matt(np.dstack([o,al]),lv==9),lv)[...,:3]*((1.75,1.45,1.25)[lv] if lv<3 else 1.1),0,1)   # sötét kártyán, kicsiben is látszódjon
 def ladder_part(k,lv,l,rgb,al,t,V,warm):
     # a gépen látható, egymásra épülő sor (tools/ladder.py) a lánctalp kivételével minden alkatrészen
     import machskin as M
@@ -68,7 +75,7 @@ def ladder_part(k,lv,l,rgb,al,t,V,warm):
     else:
         cx,cy=x0+.93*(x1-x0),y0+.60*(y1-y0);y=np.hypot(x-cx,(y-cy)*.86);x=np.arctan2(np.mgrid[0:h,0:w][0]-cy,cx-np.mgrid[0:h,0:w][1])*150*6/(2*np.pi)*1.27
     P=M.ladder.maps(M.pats(h,w,1.25,8),y/1.25,x/1.25)
-    o=M.mat(l,rgb,t,P,s,np.clip((V-.02)/.12,0,1),None,dm);out=Image.fromarray((np.dstack([o,al])*255).astype('uint8'),'RGBA')
+    o=M.mat(l,rgb,t,P,s,np.clip((V-.02)/.12,0,1),None,dm);o=tone(k,lv,np.clip(o,0,1),al);out=Image.fromarray((np.dstack([o,al])*255).astype('uint8'),'RGBA')
     if l>=7:g=blur(al,16)*(1-al)*(.5 if l==7 else .95);G=np.zeros((h,w,4));G[...,:3]=H('#28d6f0');G[...,3]=np.clip(g*1.3,0,1);G=Image.fromarray((G*255).astype('uint8'),'RGBA');G.alpha_composite(out);out=G
     out.thumbnail((W_PX,W_PX),1);out.save(f'{OUT}/{k}{lv+1}.webp',quality=82,method=6)
 def make(a):
@@ -110,6 +117,7 @@ def make(a):
         e,_=voro(h,w,40,13);ln=np.clip(1-e/2.2,0,1);o=o*(1-ln[...,None]*.6);glow+=H('#3fa8e8')*(ln*.7+.5*blur(ln,4))[...,None];aura='#4f9fd8'
     ink=np.clip((V-.02)/.12,0,1)[...,None]
     o=np.clip(o*(.25+.75*ink)+glow*(.35+.65*ink),0,1)
+    o=tone(k,lv,o,al)
     out=Image.fromarray((np.dstack([o,al])*255).astype('uint8'),'RGBA')
     if aura:
         g=blur(al,16)*(.95 if l==9 else .75)*(1-al);C=np.zeros((h,w,4));C[...,:3]=H(aura);C[...,3]=np.clip(g*1.5,0,1);G=Image.fromarray((C*255).astype('uint8'),'RGBA');G.alpha_composite(out);out=G
