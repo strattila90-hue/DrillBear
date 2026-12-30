@@ -12,7 +12,7 @@ const T=D.TRAIN,SC=D.SCENE,V=C.EV,R=C.REV,cl=(v,a,b)=>v>a?(v<b?v:b):a,sum=o=>{le
 let off=null;const A={k:'none',step:0,dis:1,why:'',pr:0};
 const DLF={L:C.make(),F:C.rollMake(),hold:false,run:0,la:0,load:false,full:false/* minden kocsi tele */,arr:1,seen:false,
  WHY:'A garat még tele: a szalag előbb elhordja.',
- kg0:0/* a kicserélt tartály rakománya */,hv:0/* a garat látható töltöttsége 0..1 */,q:0/* éppen zúdul-e a kő */,stall:false/* a teli siló miatt áll a szalag */,
+ kg0:0/* a kicserélt tartály rakománya */,hv:0/* a garat látható töltöttsége 0..1 */,q:0/* éppen zúdul-e a kő */,stall:false/* a teli siló miatt áll a szalag */,dT:0/* az utolsó átrakás óta eltelt idő */,
  n:0/* megtöltendő kocsik */,fr:0/* a vonat töltöttsége 0..1 */,cash:0,pkg:0,pT:0,w:new Float32Array(T.CARS),b0:1,b1:1,bp:0/* az anyag vége, eleje a szalagon; a szalag útja */,paid:0,paidT:0,okT:0/* a „Pontos!” felirat ideje */,ok:0,tw0:0,
  on(){if(off===null)try{off=localStorage.getItem('du_dp2')==='0'}catch(e){off=false}return!!D.ON&&!off},
  // történik-e valami, amihez a teljes képfrissítés kell (js/mobfit.js)
@@ -66,7 +66,7 @@ const DLF={L:C.make(),F:C.rollMake(),hold:false,run:0,la:0,load:false,full:false
  events(e){if(e&V.LOCK)DLF.snd('lock');if(e&V.TOP)DLF.snd('top');if(e&V.FREE)DLF.snd('free');if(e&V.POUR)DLF.snd('pour');if(e&V.BACK)DLF.snd('back');if(e&V.HOME)DLF.snd('home');try{if(e&(V.LOCK|V.FREE|V.POUR)&&W.FEEL&&FEEL.hap)FEEL.hap(e&V.POUR?40:18)}catch(x){}},
  // a garat és a szalag: dp az éppen kiömlött rész
  belt(dt,dp){const L=DLF.L;let left=0;DLF.q=dp>0?1:0;
-  if(S.dh){let k=sum(S.dh.cg);if(!(DLF.kg0>=k))DLF.kg0=k;const st=DEP.drain(dt,k-DLF.kg0*(1-L.p),L.p>=1);if(st&&!DLF.stall)msg('{i:crane} A siló megtelt: a kő a garatban megvárja a vonatot.');DLF.stall=st;left=S.dh&&DLF.kg0>0?Math.max(0,sum(S.dh.cg)/DLF.kg0-(1-L.p)):0}else DLF.stall=false;
+  if(S.dh){let k=sum(S.dh.cg);if(!(DLF.kg0>=k))DLF.kg0=k;let st=DLF.stall;DLF.dT+=dt;/* fúrás közben és teli silónál elég ritkábban: a készlet számítása foglal */if(!(DLF.stall||typeof tab==='undefined'||tab!=3)||DLF.dT>=.25){st=DEP.drain(DLF.dT,k-DLF.kg0*(1-L.p),L.p>=1);DLF.dT=0}if(st&&!DLF.stall)msg('{i:crane} A siló megtelt: a kő a garatban megvárja a vonatot.');DLF.stall=st;left=S.dh&&DLF.kg0>0?Math.max(0,sum(S.dh.cg)/DLF.kg0-(1-L.p)):0}else DLF.stall=false;
   DLF.hv=cl(DLF.hv+dp,0,1);if(DLF.stall){DLF.hv=Math.max(DLF.hv,left);return}
   DLF.hv=Math.max(left,DLF.hv-dt/Q.VIEW.T_HOP);if(DLF.hv>0&&DLF.b0>=1)DLF.b0=DLF.b1=0;
   if(DLF.b0<1){const v=dt*SC.BELT_V/9.4;DLF.b1=Math.min(1,DLF.b1+v);if(!(DLF.hv>0))DLF.b0=Math.min(1,DLF.b0+v);DLF.bp+=dt*SC.BELT_V}},
