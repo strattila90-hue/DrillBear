@@ -15,5 +15,5 @@ t('felbontás-lépcső számítógépen: átlagos monitoron (1×) is ténylegese
  G.natV=true;eq(G.dpr(1),1,'kényszerített natív');G.natV=false;const S=G0(800,500,1);S.rs=2;eq(S.dpr(1),1,'kis ablak: nincs mit csökkenteni');const T=G0(412,915,3,true);T.rs=1;eq(T.dpr(3),2);T.rs=2;eq(T.dpr(3),1.5);
  eq(G0(3840,2160,1).rs,1,'4K monitor: egy lépcsővel lejjebbről');eq(G0(NaN,0,1).dpr(1),1)});
 t('nagyon lassú képnél fele idő alatt lép',()=>{const n=ms=>{const G=G0(1920,1080,1);let T=0;while(!G.rs&&T<2e4){G.frame(ms);T+=ms}return T};const a=n(24),b=n(60);ok(b<a*.75,a+' '+b)});
-t('kiadás: VER 8.38, drillup-v374',()=>{ok(/VER='8\.38'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v374'"))});
+t('kiadás: VER 8.39, drillup-v375',()=>{ok(/VER='8\.39'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v375'"))});
 };

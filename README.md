@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.39 – follow the glowing line
+- **A red-hot line** runs through the rock from the drill tip to the ore you picked, bends and all; the same line is on the big map. It burns brighter while the machine drives itself and flares up once when it reaches the ore.
+- **You always see what you are doing:** the goal bar says it in one short sentence, with the distance left.
+- **Changed your mind?** The X on the goal bar drops the goal and opens the map, so you can pick another ore. The ore you have already drilled stays yours.
+
 ## What's new in v8.38 – more world, less dashboard
 - **Tube gauges at the edges:** on phones, pressure and heat share one split brass tube on the left, cargo and drill-bit wear one on the right. Tap a tube for the large, live dial.
 - **A slim gas bottle** lies across the top; tap it to blow off the gas.
