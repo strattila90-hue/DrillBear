@@ -10,6 +10,8 @@ const WSP={up:null,
  // a rajz mérete a szinttel nő (SC0 … 1)
  sc(k,i){const m=Math.max(1,D.LV[k]-1);return D.SC0+(1-D.SC0)*cl(i,0,m)/m},
  img(k,i,c){return`<img class="${c||''}" src="${WSP.src(k,i)}" alt="" decoding="sync" draggable="false" style="--s:${WSP.sc(k,i).toFixed(3)}">`},
+ // a kis gomb képe: egyetlen közös lap egy kockája (assets/nav/parts.webp, a stílusban)
+ icon(k,i){const I=D.ICON,r=Math.max(0,I.ROW.indexOf(k)),l=cl(i|0,0,D.LV[k]-1);return`<i class="mwKp" style="background-position:${(l/(I.N-1)*100).toFixed(2)}% ${(r/(I.ROW.length-1)*100).toFixed(2)}%"></i>`},
  price(v){return v>=D.SHORT_FT&&W.GL&&GL.fm?GL.fm(v):ft(v)},
  // kopott vagy fogytán: a kis képen borostyán lámpa
  bad(k,p){return p!=null&&(k==='l'?p>=D.WARN.l:D.WARN[k]!=null&&p<D.WARN[k])},
@@ -27,7 +29,7 @@ const WSP={up:null,
  needs(q){if(q.price==null||!q.act)return'';const m=q.mt,mo=S.cash>=q.price,li=(ok,a,s,b)=>`<li class="${ok?'hv':'mi'}">${ok?ic('check'):'<i></i>'}<span>${a}${s?`<small>${s}</small>`:''}</span>${b?`<b>${b}</b>`:''}</li>`;
   return`<ul class="mwN">${li(mo,L('Pénz','Money'),mo?'':L('még {0} kell','{0} more needed').replace('{0}',WSP.price(q.price-S.cash)),WSP.price(q.price))}${!m?'':m.old?`<li class="hv">${ic('check')}<span><small>${UMT.OLD}</small></span></li>`:m.ok||!W.OREFU?li(m.ok,m.n,m.ok?'':`<i>${m.lay}</i>, <i>${m.at}</i>`,m.q):`<li class="mi"><i></i><span><i>${m.n}</i> <b>${m.q}</b><small><i>${m.lay}</i>, <i>${m.at}</i></small></span>${OREFU.btn(q.k,q.i+1)}</li>`}</ul>`},
  // a hét kis kép: szint, zöld lámpa, ha most fejleszthető, borostyán, ha javítani kell
- thumbs(Q){return`<nav class="mwK" aria-label="${L('Alkatrészek','Parts')}">${Q.map(q=>`<button class="du-ctl mwKi${!BP.all&&BP.sel===q.k?' sel':''}${q.can?' ntf ok':WSP.bad(q.k,q.cp)?' wr':''}" onclick="BP.pick('${q.k}')" aria-label="${q.n}, ${q.i+1}/${q.mx+1}">${WSP.img(q.k,q.i)}<em>${q.i+1}</em></button>`).join('')}</nav>`},
+ thumbs(Q){return`<nav class="mwK" aria-label="${L('Alkatrészek','Parts')}">${Q.map(q=>`<button class="du-ctl mwKi${!BP.all&&BP.sel===q.k?' sel':''}${q.can?' ntf ok':WSP.bad(q.k,q.cp)?' wr':''}" onclick="BP.pick('${q.k}')" aria-label="${q.n}, ${q.i+1}/${q.mx+1}">${WSP.icon(q.k,q.i)}<em>${q.i+1}</em></button>`).join('')}</nav>`},
  hero(q){const ar=(d,p,l)=>`<button class="du-ctl mwA ${d<0?'l':'r'}" onclick="BP.step(${d})" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg></button>`;
   return`<section class="mwP bpd">${WSP.head(q.n,`<span>${q.type.replace(/ <i class="bpmat[^]*$/,'')}</span>, <span>${q.lvl}</span>`,WSP.link(L('Részletek','Details'),'BP.more()'),1)}`+
    `<div class="mwV" onpointerdown="WSP.grab(event)" onpointerup="WSP.drop(event)" onpointercancel="WSP.drop()"><div class="wpa">${WSP.img(q.k,q.i,'wpcur')}${WSP.fx(q.k,q.i)}</div>${ar(-1,BACK,L('Előző alkatrész','Previous part'))}${ar(1,FWD,L('Következő alkatrész','Next part'))}</div>`+

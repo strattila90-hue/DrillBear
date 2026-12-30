@@ -47,10 +47,11 @@
 .mwN .icn{flex:none;width:16px;height:16px;color:var(--mw-go)}
 .mwN li>i{flex:none;box-sizing:border-box;width:16px;height:16px;border:2px solid #8a7a60;border-radius:50%}
 /* ---- a hét kis kép ---- */
-.mwK{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.mwKi{position:relative;height:56px;min-width:0;padding:0;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-card);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mwKi img{position:absolute;left:4px;right:4px;top:3px;width:calc(100% - 8px);height:calc(100% - 17px);object-fit:contain;transform:scale(var(--s,1));pointer-events:none}
-.mwKi em{position:absolute;right:5px;bottom:2px;font:600 13px/1 var(--font-body);color:var(--mw-dim)}
+.mwK{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mwKi{position:relative;container-type:size;height:56px;min-width:0;padding:0;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-card);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* egyszerű, nagy formák, a gombot kitöltve (tools/ws_icons.py) */
+.mwKp{position:absolute;left:50%;top:calc(50% - 50cqh + 2px);width:min(100cqw - 2px,100cqh - 4px);aspect-ratio:1;transform:translateX(-50%);background:url(../../assets/nav/parts.webp) 0 0/1000% 700% no-repeat;pointer-events:none}
+.mwKi em{position:absolute;right:5px;bottom:2px;font:600 13px/1 var(--font-body);color:#fff0d2;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #000}
 .mwKi.sel{border:2px solid var(--ws-sel);background:#3a2814;box-shadow:0 0 10px var(--ws-glow)}
 .mwKi.sel em{color:#ffe7b4}
 .mwKi.ok::after,.mwKi.wr::after{content:'';position:absolute;left:5px;bottom:4px;width:8px;height:8px;border-radius:50%;background:var(--mw-go);box-shadow:0 0 7px var(--mw-go)}

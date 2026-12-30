@@ -6,6 +6,8 @@ const F=Object.freeze;
 W.WSPART=F({
  DIR:'assets/ws/',EXT:'.webp',
  LV:F({d:10,h:10,f:10,t:10,c:10,g:10,l:5}), // hány szintrajz van modulonként
+ // a hét kis gomb egyszerűsített képei egyetlen lapon (tools/ws_icons.py): oszlop a szint, sor az alkatrész
+ ICON:F({N:10,ROW:'dhftcgl'}),
  SC0:.84,                 // az első szint rajzának mérete a legfelsőhöz képest (szintről szintre nő)
  WARN:F({h:99.5,f:50,l:50}), // figyelmeztetés: páncél ez alatt, élesség ez alatt, lánctalpkopás e fölött (%)
  SHORT_FT:1e6,             // ettől az ártól rövid alak („1,5 M Ft”, „300 Mrd Ft”)
