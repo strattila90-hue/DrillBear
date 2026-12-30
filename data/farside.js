@@ -9,6 +9,6 @@ W.FARDATA=Object.freeze({
  CORE_M:3.48e6,     // a mag sugara: ezen belül a súly a középpontig egyenletesen nullára csökken
  CLEAR_M:40,        // a felfelé akna körül ennyire nincs barlang
  SEED:0x5bd1e995,   // a túloldal világának magja az innensőéből
- KEYS:Object.freeze(['tn','tr','dp','dq','dpp','dpf','tw','dT','lf','cav','pk','pkv','pkm','ho','ch','lk','e0']) // oldalanként külön tárolt mentésmezők
+ KEYS:Object.freeze(['tn','tr','dp','dq','dpp','dpf','tw','dT','lf','cav','pk','pkv','pkm','ho','ch','lk','e0','ot']) // oldalanként külön tárolt mentésmezők
 });
 })(typeof window!=='undefined'?window:globalThis);

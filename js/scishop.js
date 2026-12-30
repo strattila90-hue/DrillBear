@@ -1,4 +1,4 @@
-/* Drill Up – a Tudományos központ boltja: labor, szeizmográf, szonda és térképkijelző egy kártyán (az épületre vagy a táblájára koppintva,
+/* Drill Up – a Tudományos központ boltja: labor, szeizmográf, szonda és szkenner egy kártyán (az épületre vagy a táblájára koppintva,
    js/surface.js showCard). A vásárlást a LAB / SZ / SMAP meglévő függvényei végzik; itt csak a lista készül. Kinézet: ui/screens/science.css. */
 (function(W){
 'use strict';
@@ -12,10 +12,10 @@ const SHOP={
   +SHOP.row('{i:micro}',L('Labor','Lab'),lv(l),[L('Kőzet, hő, nyomás, szilárdság','Rock, heat, pressure, strength'),L('Ásványok és sűrűség; szonda 1,5 km','Minerals and density; probe 1.5 km'),L('Olaj- és gázjelzés; szonda 2 km','Oil and gas detection; probe 2 km'),L('Teljes elemzés','Full analysis')][l],l<3?CL()[l+1]:0,true,'lab',l?U:B)
   +SHOP.row('{i:dish}',L('Szeizmográf','Seismograph'),lv(z),[L('Rengésjelzés 2 km-ig','Quake warning up to 2 km'),L('Rengésjelzés 4 km-ig','Quake warning up to 4 km'),L('Rengésjelzés 6 km-ig','Quake warning up to 6 km'),L('Rengésjelzés 6 km-ig','Quake warning up to 6 km')][z],z<3?CS()[z+1]:0,true,'sz',z?U:B)
   +SHOP.row('{i:pin}',L('Szonda','Probe'),n+'/8',z?L('Felderíti a környékét a térképen','Reveals its surroundings on the map'):L('Előbb szeizmográf kell','Needs a seismograph first'),n<8?SZ.SCOST:0,z>0,'sn',B)
-  +SHOP.row('{i:map}',L('Térképkijelző','Map display'),m?L('megvan','owned'):'',m?L('A pult Tudomány oldalán kapcsolod be','Switch it on on the Science page of the dashboard'):l?L('Barlangok, tavak, olaj- és gázmezők','Caves, lakes, oil and gas fields'):L('Előbb a labor kell','Needs the lab first'),m?0:MAPDATA.COST,l>0,'mp',B)},
+  +SHOP.row('{i:map}',L('Szkenner','Scanner'),m?L('megvan','owned'):'',m?L('A pult Tudomány oldalán van','It is on the Science page of the dashboard'):L('Megmutatja a hiányzó ércet, a barlangokat és az olajat','Shows the ore you are missing, caves and oil'),m?0:MAPDATA.COST,true,'mp',B)},
  do(a){if(a==='lab')LAB.buy();else if(a==='sz')SZ.buy();else if(a==='sn')SZ.buySensor();else if(a==='mp')SMAP.buy();try{save()}catch(e){}SRF.showCard('lab')},
  // van-e első vétel, amire most telik (a labor szintjét a SRF.todo nézi)
- cost(){try{const g=GEO.ens(),a=g.sz.lv<1&&S.cash>=CS()[1]?CS()[1]:0,b=g.lab.lv>0&&!SMAP.own()&&S.cash>=MAPDATA.COST?MAPDATA.COST:0;return a&&b?Math.min(a,b):a||b}catch(e){return 0}},
+ cost(){try{const g=GEO.ens(),a=g.sz.lv<1&&S.cash>=CS()[1]?CS()[1]:0,b=!SMAP.own()&&S.cash>=MAPDATA.COST?MAPDATA.COST:0;return a&&b?Math.min(a,b):a||b}catch(e){return 0}},
  todo(){return SHOP.cost()>0}
 };
 W.SHOP=SHOP;

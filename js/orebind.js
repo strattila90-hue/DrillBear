@@ -101,7 +101,7 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
       ORB.put(PK.SX[e],PK.SD[e],PK.SA[e],Lw,H,PK.PO[q],fl,vt,a?u0+a*us:0,z<SUB-1?u0+(z+1)*us:1)}
      if(hv(id,k+40)<P.DR_SP&&ORB.n<NP){const w=(hv(id,k+60)-.5)*2,g=fl*(H*.55),a=PK.SA[e];ORB.put(PK.SX[e]+PK.SU[e]*w*h-PK.SV[e]*g,PK.SD[e]+PK.SV[e]*w*h+PK.SU[e]*g,a+w,H*1.7,H*.85,PK.PO[q],-fl,3,0,1)}}
     if(gw>0){const g=ORB.gn++;ORB.GX[g]=gx/gw;ORB.GD[g]=gd/gw;ORB.GS[g]=PK.PZ[q]*P.SPR_K}}}
-  return ORB.n},
+  if(W.OREF)OREF.vis(x0,x1,d0,d1);/* v8.27: a felderített telér darabjai */return ORB.n},
  put(x,d,a,w,h,o,f,v,u0,u1){const n=ORB.n++;ORB.VX[n]=x;ORB.VD[n]=d;ORB.VA[n]=a;ORB.VW[n]=w;ORB.VH[n]=h;ORB.VO[n]=o;ORB.VF[n]=f;ORB.VT[n]=v;ORB.V0[n]=u0;ORB.V1[n]=u1},
  // ---- képek ----
  load(){if(ORB.img.length||typeof Image==='undefined')return;for(let a=0;a<VN.ATLAS.length;a++){const im=new Image();im.decoding='async';im.onload=()=>{ORB.ld++};im.onerror=()=>{};im.src=VN.ATLAS[a];ORB.img.push(im)}},
@@ -125,12 +125,13 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
   x.globalAlpha=a0;x.globalCompositeOperation=op;return n},
  // Pixi: ásványonként 4 változat a három atlaszból, [ásvány·4 + változat] (Pixi-példányonként egyszer; a GW.build után újra)
  pixi(Px,app){if(ORB.ptex&&ORB.papp===app)return true;if(!ORB.ok()||!Px)return false;try{const B=ORB.img.map(im=>Px.BaseTexture.from(im)),T=[];
-   for(let k=0;k<OD.ORES.length;k++)for(let v=0;v<VN.N;v++)T.push(new Px.Texture(B[k>>3],new Px.Rectangle(v*VN.W,(k&7)*VN.H,VN.W,VN.H)));ORB.ptex=T;ORB.papp=app;return true}catch(e){ORB.ptex=null;return false}},
+   for(let k=0;k<OD.ORES.length+OD.NEED.ORE.length;k++)for(let v=0;v<VN.N;v++)T.push(new Px.Texture(B[k>>3],new Px.Rectangle(v*VN.W,(k&7)*VN.H,VN.W,VN.H)));ORB.ptex=T;ORB.papp=app;return true}catch(e){ORB.ptex=null;return false}},
  // az Ásványtár / raktár ikonja (HTML) – az atlasz cellája CSS-háttérként
- icon(nm,px){const k=ORB.byName.get(nm);if(k===undefined)return'';const o=OD.ORES[k],z=px||40;
-  return'<i aria-hidden="true" style="display:inline-block;width:'+z+'px;height:'+z+'px;vertical-align:middle;margin-right:6px;background:url('+OD.ATLAS[o[4]]+') '+(o[5]*100/3).toFixed(3)+'% '+(o[6]*100)+'%/400% 200% no-repeat"></i>'},
+ icon(nm,px){const k=ORB.byName.get(nm);if(k===undefined)return'';const e=k-OD.ORES.length,o=e<0?OD.ORES[k]:[0,0,0,0,-1,e%4,e>>2],z=px||40;
+  return'<i aria-hidden="true" style="display:inline-block;width:'+z+'px;height:'+z+'px;vertical-align:middle;margin-right:6px;background:url('+(o[4]<0?OD.NEED.ICON:OD.ATLAS[o[4]])+') '+(o[5]*100/3).toFixed(3)+'% '+(o[6]*100)+'%/400% 200% no-repeat"></i>'},
  L};
 for(let k=0;k<OD.ORES.length;k++)ORB.byName.set(OD.ORES[k][1],k);
+for(let k=0;k<OD.NEED.ORE.length;k++)ORB.byName.set(OD.NEED.ORE[k],OD.ORES.length+k);
 /* A7 (v7.20): nincs zseb, amelynek horgonya barlang levegőjében (mint a CAVG.inAir, de a CAVG állapotának érintése nélkül) vagy
    lávában van. Csak gyorsítótár-hiánykor fut (cellánként egyszer). */
 ORB.excl=function(x,d){try{if(W.LAVA&&LAVA.where(x,d))return true}catch(e){}

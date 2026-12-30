@@ -98,14 +98,16 @@ const POCKET=Object.freeze({
  CACHE:1024          // a zsebcellák gyorsítótára (kétutas, előre lefoglalt), cella
 });
 /* a kőzetbe ágyazott darabok atlasza (tools/ores_vein.py): atlaszonként 8 ásvány (sor), 4 változat (oszlop): 0–1 összefüggő, 2 töredezett, 3 szórt szemcsék */
-const VEIN=Object.freeze({ATLAS:Object.freeze(['assets/ores/vein_upper.webp','assets/ores/vein_mid.webp','assets/ores/vein_deep.webp']),W:256,H:128,N:4});
+const VEIN=Object.freeze({ATLAS:Object.freeze(['assets/ores/vein_upper.webp','assets/ores/vein_mid.webp','assets/ores/vein_deep.webp','assets/ores/vein_need.webp']),W:256,H:128,N:4});
 /* v7.20: az alakfajta ásvány szerint (tulajdonos döntése): v = telér (repedés), b = réteges (karmolás), n = fészek / gumó.
    SHAPE_W[osztály] = [repedés, karmolás, fészek] súlyok. */
 const SHAPE_W=Object.freeze({v:Object.freeze([.7,.15,.15]),b:Object.freeze([.15,.7,.15]),n:Object.freeze([.15,.15,.7])});
 const SHAPE_OF=Object.freeze({quartz:'v',calcite:'v',limonite:'n',gypsum:'b',halite:'b',gibbsite:'n',pyrite:'v',galena:'v',chalcopyrite:'v',
  fluorite:'v',copper:'v',silver:'v',gold:'v',amethyst:'n',garnet:'n',kyanite:'b',olivine:'n',corundum:'n',diamond:'n',ringwoodite:'b',
  bridgmanite:'b',platinum:'n',iridium:'n',osmium:'n'});
-const ORESDATA={ATLAS,VEIN,ORES,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
+/* v8.27: a fejlesztésekhez kellő, zsebben nem előforduló ércek képei (tools/ores_need.py): a beágyazott darabok a VEIN negyedik atlaszában, az ORES utáni sorszámokkal */
+const NEED=Object.freeze({ICON:'assets/ores/ores_need.webp',ORE:Object.freeze(['Vasérc','Rézérc','Wolfram','Kobalt','Davemaoit'])});
+const ORESDATA={ATLAS,VEIN,ORES,NEED,POCKET,SHAPE_W,SHAPE_OF,CELL_PX:256,COLS:4,ROWS:2,
  /* az új ásványok képlete, sűrűsége (t/m³) és felhasználása a raktár és a rétegnapló MI-táblájához (index.html) */
  MI:Object.freeze({'Kvarc':['SiO₂',2.65,'optika, elektronika (rezgőkvarc)'],'Kalcit':['CaCO₃',2.71,'optika, mész, töltőanyag'],
   'Limonit':['FeO(OH)·nH₂O',3.6,'vasérc, okker festékföld'],'Gipsz':['CaSO₄·2H₂O',2.32,'gipszkarton, vakolat'],'Bauxit (gibbsit)':['Al(OH)₃',2.34,'alumínium'],

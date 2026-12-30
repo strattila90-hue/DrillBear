@@ -1,6 +1,6 @@
 # Terv: Műhely 3.0, ásványkeresés a térképen, odafúrás, friss 3D modell
 
-Állapot: **jóváhagyva**. Az 1. kiadás (Műhely és Fúrófej) elkészült: v8.25. Látványterv: `docs/terv_muhely3.jpg` (forrása `docs/terv_muhely3.html`). A képen az összegek és a telér távolsága minta, a wolfram képe helykitöltő (galenit).
+Állapot: **jóváhagyva**. Az 1. kiadás (Műhely és Fúrófej) elkészült: v8.25. A 2. kiadás (szkenner, felderített telér, térkép): v8.27. Eltérések a tervtől: a szkennerhez nem kell labor, ára 400 000 Ft; egyszerre egy telér van; a nagy térkép a pultot is fedi, mert nyitott térképnél a játék áll. Látványterv: `docs/terv_muhely3.jpg` (forrása `docs/terv_muhely3.html`). A képen az összegek és a telér távolsága minta, a wolfram képe helykitöltő (galenit).
 
 ## 1. Mi a baj most
 - A Műhelyben öt fül van, alattuk a szervizsor, a nagy kártya és nyolc kis kártya. Egy képernyőn nyolc ár látszik, pirosan vagy zölden.

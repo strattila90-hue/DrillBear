@@ -15,7 +15,7 @@ const st=()=>{let q=S.mt;if(!q||q!==ok)q=ok=fix(S);for(let i=0;i<KS.length;i++){
 const down=k=>k<1?k:k<1e4?Math.floor(k*10+1e-6)/10:Math.floor(k/10+1e-6)*10;
 // „18 / 40 kg”: a közös mértékegység egyszer
 const qty=(a,b)=>{const x=fk(down(a)),y=fk(b),i=x.lastIndexOf(' '),j=y.lastIndexOf(' ');return(!(a>0)?'0':x.slice(i)===y.slice(j)?x.slice(0,i):x)+' / '+y};
-const UMT={got:{},st,
+const UMT={got:{},st,free:()=>free(S),
  DONE:'{i:crane} Kirakodás kész. A műhely félretett a fejlesztésekhez: ',OLD:'Egyszer már megépítetted: csak pénz kell.',
  // megvan-e a k modul l. szintjéhez az anyag, és mennyire (0..1)
  ok(k,l){return free(S)||C.ok(st(),k,l)},
