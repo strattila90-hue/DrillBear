@@ -36,6 +36,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.33 – sand from edge to edge
+
+- **The new sandy surface covers the whole track**, over the hills too, up to both volcanoes: sand, rails, pylons, sheds and containers instead of the old meadow.
+- **Every close button is easy to reach:** at least 44 pixels, always in the top corner, staying there while the card scrolls, with no text over or under it. On small phones the Science Centre card no longer pushes its button off the screen, and the volcano notice can be closed.
+- **Test mode is laid out anew:** machine, parts, level buttons and the heat slider all fit on the screen without scrolling, on phones and laptops.
+- **New sound for unloading at the Depot:** a steady motor hum and real tumbling rock.
+
 ## What's new in v8.32 – clearer workshop icons
 
 - The seven part buttons in the Workshop have new, simple icons that fill the button; every level still shows its own material.

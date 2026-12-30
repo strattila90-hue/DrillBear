@@ -150,8 +150,8 @@ t('kopás és sérülés: a kopott fúrófej és lánctalp sötétebb, sérülé
  S.hw=NaN;S.hp=-50;S.fuel=-1;let o=B.st('d');ok([o.hw,o.hp,o.fuel,o.cargo,o.gen].every(Number.isFinite),'NaN/negatív bemenet: véges');eq(o.hp,0);S.hp=1e9;S.hw=1e9;o=B.st('d');eq(o.hp,100);eq(o.hw,100);
  const c=B.col('f',{hw:1e9});ok(c.every(v=>v>=0&&v<=255),'szín 0..255');eq(B.hex('rossz').join(),'255,255,255');ok(Number.isFinite(B.vx(0))&&Number.isFinite(B.vh()))});
 t('HU/EN címtábla és felirat; a fejlesztés felvillantja a csoportot (Nyugodt képben nem villog); bekötés: szkriptsor, sw, PULSE',()=>{
- const g=boot(),BP=g.sb.BP;BP.all=true;let h=BP.html();ok(h.includes('M.E.D.V.E. // MŰSZAKI ÁTTEKINTÉS')&&h.includes('Fejlettség')&&h.includes('A gép szerkezeti rajza'));
- const e=boot({store:{du_lang:'en'}});e.sb.BP.all=true;h=e.sb.BP.html();ok(h.includes('M.E.D.V.E. // TECHNICAL OVERVIEW')&&h.includes('Progress')&&h.includes('Machine structure drawing'),'angol');
+ const g=boot(),BP=g.sb.BP;BP.all=true;let h=BP.html();ok(h.includes('M.E.D.V.E. // <span>MŰSZAKI ÁTTEKINTÉS')&&h.includes('Fejlettség')&&h.includes('A gép szerkezeti rajza'));
+ const e=boot({store:{du_lang:'en'}});e.sb.BP.all=true;h=e.sb.BP.html();ok(h.includes('M.E.D.V.E. // <span>TECHNICAL OVERVIEW')&&h.includes('Progress')&&h.includes('Machine structure drawing'),'angol');
  const S=g.T.S;S.cash=1e9;S.mt.m={'Vasérc':210};S.depth=0;S.x=0;BP.sel='t';const u=S.u.t;BP.buy();eq(S.u.t,u+1,'fejlesztés');eq(g.sb.BPD.flashK,'t');ok(g.sb.BPD.flash>0);
  const src=rd('js/bpdraw.js');ok(src.includes("const calm=!!(W.NAT&&NAT.reduced&&NAT.reduced())")&&src.includes('!calm&&BPD.flash'),'kevesebb mozgás: nincs felvillanás');ok(rd('js/appshell.js').includes("'bpdFl'"),'PULSE lista');
  ok(rd('index.html').includes('<script src="data/workshop.js"></script><script src="js/bpdraw.js"></script><script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/workshop.js','js/bpdraw.js','data/wscards.js','js/blueprint.js'"));

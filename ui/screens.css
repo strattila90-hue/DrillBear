@@ -112,13 +112,13 @@ label:has(>input[type=checkbox]),label:has(>input[type=radio]){display:flex;alig
 .tutHi{outline:3px solid var(--accent-hi);outline-offset:2px;border-radius:var(--radius-sm)}
 
 /* v7.28: bezárás-gombok egységesen – a fejlécsor jobb szélén (a cím nem tolja el), egyforma érintési méret; a fix helyűeket nem mozdítja */
-.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX,.shX,.xb{margin-left:auto;flex:0 0 auto;align-self:flex-start;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .m3mh h2{flex:1 1 auto;min-width:0}
 
 /* v7.28 (tulajdonos): a bezárás-gomb lekerekített, teljesen kitöltött piros négyzet, középen kitöltő fehér X */
-.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
+.m3x,.srx,.upX,.rgX,.bbX,.aX,.kncX,.shX,.xb{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:var(--radius-sm);border:1px solid var(--c-redcopper-400);
  background:linear-gradient(180deg,var(--c-redcopper-600),var(--c-redcopper-800));color:var(--c-parchment-100);box-shadow:var(--sh-hi,none);font-size:24px;line-height:1}
-.m3x .icn,.srx .icn,.upX .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn{width:26px;height:26px;stroke-width:3}
+.m3x .icn,.srx .icn,.upX .icn,.rgX .icn,.bbX .icn,.aX .icn,.kncX .icn,.shX .icn,.xb .icn{width:26px;height:26px;stroke-width:3}
 
 /* v7.30 (tulajdonos): visszajelző LED a zuhanófék karján – KI: sötét, részben húzva: borostyán, BE: zöld; nem villog */
 .bkV .bkT{display:inline-flex;align-items:center;gap:4px}

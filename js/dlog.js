@@ -177,13 +177,13 @@ const DLOG={C:Object.freeze(C_),N,
  show(){const d=W.document;if(!d||!d.body||!d.createElement)return;let m=d.getElementById('dlogDlg');if(m)m.remove();const en=DLOG.en(),L=(h,e)=>en?e:h;
   m=d.createElement('div');m.id='dlogDlg';m.className='natDlgX';m.setAttribute('role','dialog');
   m.style.cssText='position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;background:#000a;padding:10px';
-  m.innerHTML='<div class="nd" style="width:min(100%,620px);background:#15120e;border:1px solid #6b5636;border-radius:12px;padding:10px;color:#f0e6d2">'
+  m.innerHTML='<div class="nd" style="width:min(100%,620px);background:#15120e;border:1px solid #6b5636;border-radius:12px;padding:10px;color:#f0e6d2"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact xb" aria-label="Bezár" data-x2>{i:close}</button>'
    +'<div style="font-weight:600;margin-bottom:6px" data-h></div><pre data-t style="white-space:pre-wrap;font:12px/1.35 ui-monospace,monospace;max-height:60vh;overflow:auto;margin:0;user-select:text;-webkit-user-select:text"></pre>'
    +'<div class="nb" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="du-btn du-btn--primary b" data-c></button><button type="button" class="du-btn du-btn--secondary b" data-r></button><button type="button" class="du-btn du-btn--secondary b" data-x></button></div></div>';
   d.body.appendChild(m);const P=m.querySelector('[data-t]'),H=m.querySelector('[data-h]'),bc=m.querySelector('[data-c]'),br=m.querySelector('[data-r]'),bx=m.querySelector('[data-x]');
   const fill=()=>{P.textContent=DLOG.text(en);H.textContent=L('Diagnosztikai napló – ','Diagnostic log – ')+DLOG.span(DLOG.dur())+' · '+DLOG.n+L(' bejegyzés',' entries');P.scrollTop=P.scrollHeight};
   bc.textContent=L('Másolás','Copy');br.textContent=L('Frissítés','Refresh');bx.textContent=L('Bezár','Close');
-  bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
+  bc.onclick=()=>DLOG.copy(bc);br.onclick=fill;bx.onclick=()=>m.remove();const b2=m.querySelector('[data-x2]');if(b2)b2.onclick=bx.onclick;m.onclick=e=>{if(e&&e.target===m)m.remove()};fill();return m},
  /* v7.19 K0: állapotkép (ritka: 60 mp-enként és eseménykor) – a járatlista egyszeri bejárása, foglalás nélkül; tag: állandó szöveg */
  /* v7.19 K0: a Diagnosztika hívja (nem képkockánként): k = 'b' indul, 'e' vége, 'x' megszakítva, 'r' vászon-újraépítés */
  diag(k,mode,a,b){const n=DGN[mode]||'?';if(k==='b')DLOG.add(C_.DGB,0,0,n);else if(k==='e')DLOG.add(C_.DGE,+a||0,+b||0,n);else if(k==='x')DLOG.add(C_.DGX,0,0,n);else if(k==='r')DLOG.add(C_.DGR,0,0,mode==='w'?'világpuffer, effekt-pufferek, látható vászon / world buffer, effect buffers, visible canvas':'világpuffer, effekt-pufferek / world buffer, effect buffers')},

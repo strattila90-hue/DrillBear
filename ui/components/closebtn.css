@@ -1,0 +1,19 @@
+/* DrillBear – bezáró (X) gombok közös szabálya, v8.33 (tulajdonosi döntés): mindenhol a jobb felső sarokban, legalább 44×44 képpont,
+   a tartalom görgetésekor is a helyén marad, és szöveg nem kerül alá vagy fölé. Új ablak bezáró gombja is ezt kapja: .xb (szövegfolyamban, sarokba úszva). */
+.m3x,.srx,.bbX,.aX,.kncX,.upX,.shX,.xb{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;box-sizing:border-box;touch-action:manipulation;z-index:5}
+/* a kártya sarkába úszó gombok: a szöveg körbefolyja, görgetéskor velük marad */
+.upX,.bbX,.kncX,.xb{position:sticky!important;top:0!important;right:auto!important;left:auto!important;float:right;margin:0 0 6px 10px!important}
+[dir="rtl"] .upX,[dir="rtl"] .bbX,[dir="rtl"] .kncX,[dir="rtl"] .xb{float:left;margin:0 10px 6px 0!important}
+.kncX~.kncH,.upX~.upH{min-width:0}
+/* fejléces kártyák: a fejléc a gombbal együtt a görgetett tartalom fölött marad */
+#cxCard .srh,#srfCard .srh,#awCard .srh,#stoCard .sth,#shP .shH,#rgP .shH,#almP .aH{position:sticky;top:0;z-index:4;background:#1d1610;min-height:44px}
+#cxCard .srh b,#srfCard .srh b,#awCard .srh b,#stoCard .sth b,#shP .shH b,#rgP .shH b,#almP .aH b{min-width:0;overflow-wrap:anywhere}
+/* hosszú kártyák: a cím is fent marad, így a szöveg görgetéskor nem csúszik a gomb alá */
+.kncC .kncH,.upBox .upH{position:sticky;top:0;z-index:4;background-color:#1d1610;padding-inline-end:54px!important}
+.upBox .upH{min-height:44px;box-sizing:border-box}
+.kncC .kncX,.upBox .upX{margin-bottom:-44px!important}
+/* a felszíni kártyák gombja is a közös piros */
+#stoCard .srx,#srfCard .srx,#awCard .srx{background:linear-gradient(180deg,var(--c-redcopper-600),var(--c-redcopper-800))!important;border:1px solid var(--c-redcopper-400)!important;border-radius:var(--radius-sm)!important}
+/* a Tudományos központ kártyája hosszú: kis kijelzőn a felső sáv alatt kezdődik és belül görget, különben a gombja kicsúszna a képből */
+#srfCard.shop{top:calc(var(--tpb,56px) + 28px)!important;bottom:auto!important;max-height:calc(100dvh - var(--tpb,56px) - 112px)!important;overflow-y:auto!important}
+#natDlg .nb{flex-wrap:wrap}

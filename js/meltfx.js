@@ -104,7 +104,7 @@ const MFX={dirty:1,vt:0,live:null,lx:null,src:null,sx:null,work:null,wx:null,frz
  // a látható vászon: csarnok, tócsa, gép / töredékek, villanás, lökéshullám
  paint(c,t){const d=W.WSDATA;if(!d)return;const dpr=Math.min(2,W.devicePixelRatio||1),cw=Math.max(1,Math.round((c.clientWidth||300)*dpr)),ch=Math.max(1,Math.round((c.clientHeight||180)*dpr));
   if(c.width!==cw)c.width=cw;if(c.height!==ch)c.height=ch;const x=c.getContext('2d');if(!x)return;
-  const bt=t-D.BOOM_S,z=bt>0?1+(D.ZOOM_OUT-1)*ease(bt/D.ZOOM_S):1,s0=cw/(d.X1-d.X0),s=s0*z,e=bt>0?ease(bt/D.ZOOM_S):0,
+  const bt=t-D.BOOM_S,z=bt>0?1+(D.ZOOM_OUT-1)*ease(bt/D.ZOOM_S):1,s0=Math.min(cw/(d.X1-d.X0),ch/(d.Y1-d.Y0))/* alacsony ablakban a magasság a szűkebb */,s=s0*z,e=bt>0?ease(bt/D.ZOOM_S):0,
    camX=(d.X0+d.X1)/2+((D.WALL_L+D.WALL_R)/2-(d.X0+d.X1)/2)*e,camY=(d.Y0+d.Y1)/2+((MFX.gy-.3*ch/s)-(d.Y0+d.Y1)/2)*e,
    ox=cw/2-camX*s,oy=ch/2-camY*s,gyp=MFX.gy*s+oy;
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#141920';x.fillRect(0,0,cw,ch);

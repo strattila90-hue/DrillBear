@@ -13,9 +13,12 @@ const YRDC={
  sx(m,rx,cx,K,f){return cx+(m-rx)*K*f},
  // a nyírás: az a méternél kezdődő csempe képe képpontonként ennyit csúszik el (egyetlen másolással pontos távlat)
  shear(a,rx){return(num(a,0)-num(rx,0))/D().H},
- // mennyire látszik az udvar (0..1) a kamera helye és a látott fél szélesség (m) szerint
- alpha(rx,half){const d=D(),q=d.ZONE;if(!Number.isFinite(rx))return 0;const e=Math.min(q[3],d.HILL_X-d.HILL_PAD-Math.max(0,num(half,0))),s=Math.min(q[2],e-d.FADE);
-  const u=rx<q[1]?(rx-q[0])/(q[1]-q[0]):rx>s?(e-rx)/Math.max(1e-6,e-s):1,c=cl(u,0,1);return c*c*(3-2*c)},
+ // mennyire látszik az udvar (0..1) a kamera helye szerint: a teljes pályán 1
+ alpha(rx){const q=D().ZONE;if(!Number.isFinite(rx))return 0;const u=rx<q[1]?(rx-q[0])/(q[1]-q[0]):rx>q[2]?(q[3]-rx)/(q[3]-q[2]):1,c=cl(u,0,1);return c*c*(3-2*c)},
+ /* domboldal: az a méternél kezdődő homokcsempe [m0, m1] szelete egyetlen átalakítással a terepre fektetve; e0, e1 a szelet két végének magassága a kamera szintjéhez képest (m).
+    A talaj minden sora ugyanaz a domb, f méretarányban: Y = Ys − K·(z + f·e). Az f és a z a képen elsőfokú, ezért az eredmény pontosan affin.
+    o = [b, c, d, e, f] a setTransform(1, b, c, d, e, f) számai; hamis, ha a szelet a szem fölött van (hátulja nem látszik). */
+ slope(o,a,m0,m1,e0,e1,rx,cx,Ys,K){const d=D(),s=(num(e1,0)-num(e0,0))/Math.max(1e-6,m1-m0),ea=num(e0,0)+s*(a-m0),q=(a-rx)/d.H;o[0]=-s;o[1]=q;o[2]=1-ea/d.H;o[3]=cx+(a-rx)*K;o[4]=Ys-K*ea;return 1-(num(e0,0)+num(e1,0))/2/d.H>d.SLICE.D_MIN},
  // az első és az utolsó látható csempe száma (a felső, legsűrűbb sor szerint)
  first(rx,cx,K){const d=D();return Math.floor((rx-cx/(K*YRDC.fz(d.ZT)))/d.TILE)},
  last(rx,cx,w,K){const d=D();return Math.floor((rx+(w-cx)/(K*YRDC.fz(d.ZT)))/d.TILE)},

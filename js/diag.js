@@ -234,7 +234,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   if(W.DLOG&&DLOG.diag)try{DLOG.diag('r',w?'w':'')}catch(e){}return w},
  show(){const d=W.document;if(!d||!d.body||!d.createElement||!d.getElementById)return;let m=d.getElementById('natDlg');if(m)m.remove();
   DIAG.askHint();m=d.createElement('div');m.id='natDlg';
-  m.innerHTML='<div class="nd" style="width:min(100%,560px)"><div class="nm" id="dgT" style="white-space:pre-wrap;font-size:12px;max-height:55vh;overflow:auto"></div>'
+  m.innerHTML='<div class="nd" style="width:min(100%,560px)"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact xb" aria-label="Bezár" data-c2>{i:close}</button><div class="nm" id="dgT" style="white-space:pre-wrap;font-size:12px;max-height:55vh;overflow:auto"></div>'
    +'<div class="nb" style="flex-wrap:wrap"><button class="du-btn du-btn--secondary b g" data-m="depot"></button><button class="du-btn du-btn--secondary b g" data-m="reopen"></button><button class="du-btn du-btn--secondary b g" data-m="play"></button><button class="du-btn du-btn--secondary b g" data-m="gpu"></button><button class="du-btn du-btn--secondary b g" data-m="flush"></button><button class="du-btn du-btn--secondary b g" data-rb style="flex:1 1 100%"></button></div>'
    +'<div class="nb" style="margin-top:8px"><button class="du-btn du-btn--secondary b g" data-c></button><button class="du-btn du-btn--secondary b g" data-lg></button><button class="du-btn du-btn--primary b" data-o></button></div></div>';d.body.appendChild(m);
   const T=m.querySelector('#dgT'),bo=m.querySelector('[data-o]'),bc=m.querySelector('[data-c]');bc.textContent=L('Bezár','Close');const bl=m.querySelector('[data-lg]');if(bl){bl.textContent=L('Napló','Log');bl.onclick=()=>{if(W.DLOG)DLOG.show()}};bo.textContent='{i:clip} '+L('Másolás','Copy');
@@ -242,7 +242,7 @@ const DIAG={busy:false,last:null,done:null,res:{},hint:null,gpuInfo:null,C,RING,
   m.querySelectorAll('[data-m]').forEach(b=>{const k=b.getAttribute('data-m');b.textContent=lab[k];b.style.flex='1 1 100%';b.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();if(DIAG.arm(k))m.remove()}});
   const fill=()=>{if(!m.isConnected)return;const r=DIAG.report();DIAG.last=r;T.textContent=(M.on&&M.mode==='quick'?'{i:timer} '+L('Gyors mérés folyamatban (6 mp)… közben játssz vagy fúrj, hogy valós terhelést mérjen.','Quick measurement running (6 s)… play or drill meanwhile to measure a real load.')+'\n\n':'')+DIAG.text(r)};
   const rb=m.querySelector('[data-rb]');if(rb){rb.textContent='{i:repeat} '+L('Játéktér-vászon újraépítése (próba)','Rebuild world canvas (test)');rb.onclick=()=>{DIAG.rebuild();rb.textContent='{i:check} '+L('Újraépítve – zárd be, játssz tovább, és nézd, javul-e a képkockaidő','Rebuilt – close, keep playing and see whether the frame time improves')}};
-  bc.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();m.remove()};
+  bc.onclick=()=>{if(M.on&&M.mode==='quick')DIAG.cancel();m.remove()};const b2=m.querySelector('[data-c2]');if(b2)b2.onclick=bc.onclick;
   bo.onclick=async()=>{try{await navigator.clipboard.writeText(DIAG.text(DIAG.report()));bo.textContent='{i:check} '+L('Másolva','Copied')}catch(e){bo.textContent=L('Nem másolható','Cannot copy')}};
   if(!M.on)DIAG.arm('quick',()=>fill());fill()}
 };

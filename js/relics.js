@@ -43,7 +43,7 @@ const R={list:REL,RC,
   const n=R.count();for(const[k,rw]of MS)if(n===k){S.cash+=rw;try{msg('{i:trophy} '+k+' relikvia a falon! Jutalom: '+ft(rw),true)}catch(e){}}
   R.card(id);return true},
  card(id){try{const r=REL.find(q=>q.id===id);if(!r||typeof document==='undefined'||!document.body)return;let c=document.getElementById('relCard');if(!c){c=document.createElement('div');c.id='relCard';document.body.appendChild(c)}
-  c.innerHTML=`<div class="rcIn"><div class="rcK">{i:film} ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="du-btn du-btn--secondary b g" onclick="REL.close()">Tovább fúrok</button><button class="du-btn du-btn--primary b" onclick="REL.close();tab=4;view()">{i:hall} Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
+  c.innerHTML=`<div class="rcIn"><button type="button" class="du-btn du-btn--secondary du-btn--icon du-btn--compact xb" aria-label="Bezár" onclick="REL.close()">{i:close}</button><div class="rcK">{i:film} ÚJ RELIKVIA · ${R.count()}/${REL.length}</div><img src="${R.img(id)}" alt=""><b>${r.n}</b><div class="rcF">${r.film}</div><p>${r.t}</p><div class="rcB"><button class="du-btn du-btn--secondary b g" onclick="REL.close()">Tovább fúrok</button><button class="du-btn du-btn--primary b" onclick="REL.close();tab=4;view()">{i:hall} Dicsőségfal</button></div></div>`;c.style.display='flex'}catch(e){}},
  close(){const c=document.getElementById('relCard');if(c)c.style.display='none'},
  open(id){R.card(id)},
  give(id){return R.find(id)},

@@ -17,6 +17,7 @@ const HG={
  surf(o){if(!W.HILL)return;const{x,hp,cx,rx,K,Ys,w,day,ts}=o,st=6,e0=HILL.e0||0,q=HG.q(),Y=m=>Ys-(HILL.E(m)-e0)*K,X=m=>cx+(m-rx)*K;
   if(!hp||hp.length<2)return;const m0=rx+(-20-cx)/K,m1=rx+(w+20-cx)/K;if(m1<300&&m0>-260)return;
   x.save();x.lineJoin='round';x.lineCap='round';
+  if(!o.yard){/* v8.33: a homokos felszínen humusz és fű nincs, a sziklák és a hasadékok maradnak */
   // 1) humuszos termőréteg a felszín alatt (sötét sáv), és a vulkán felé hamuréteg
   x.strokeStyle=`rgba(28,18,9,${.32+.1*day})`;x.lineWidth=Math.max(6,1.3*K);x.beginPath();for(let i=0;i<hp.length;i++){const y=hp[i]+.7*K;i?x.lineTo(i*st,y):x.moveTo(0,y)}x.stroke();
   // 1b) a lejtővel párhuzamos talajszintek (B- és C-szint), finom színsávokkal
@@ -24,6 +25,7 @@ const HG={
   // 2) fény és árnyék a lejtő dőlése szerint (a nap felől nézve): emelkedő oldal világos peremet, lejtő árnyékot kap
   const sunL=day>.15;for(let i=1;i<hp.length;i++){const d=hp[i]-hp[i-1];if(Math.abs(d)<.8)continue;const up=d<0;
    x.strokeStyle=up?`rgba(255,236,190,${sunL?cl(-d/st,0,1)*.32*day:0})`:`rgba(0,0,0,${cl(d/st,0,1)*.28})`;if(up&&!sunL)continue;x.lineWidth=up?2:K*.9;x.beginPath();x.moveTo((i-1)*st,hp[i-1]+(up?.5:K*.45));x.lineTo(i*st,hp[i]+(up?.5:K*.45));x.stroke()}
+  }
   // 3) hamu és vulkáni törmelék a zónában
   x.lineWidth=K*.35;for(let i=1;i<hp.length;i++){const m=rx+(i*st-cx)/K,z=HILL.zone(m);if(z<=.02)continue;x.strokeStyle=`rgba(120,112,108,${.45*z})`;x.beginPath();x.moveTo((i-1)*st,hp[i-1]-.5);x.lineTo(i*st,hp[i]-.5);x.stroke()}
   // 4) sziklák (2,4 m-es rács, a hely szerint determinisztikus): beágyazva, fény felül-balról
@@ -36,7 +38,7 @@ const HG={
    x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(pts[n-2][0],pts[n-2][1]);x.lineTo(pts[n-1][0],pts[n-1][1]);x.lineTo(px+s*1.3,py+1);x.lineTo(px+s*.2,py+1);x.closePath();x.fill();
    if(z>.55){const gl=.45+.35*Math.sin(ts/420+k);x.strokeStyle=`rgba(255,${120+60*gl|0},40,${(z-.55)*2*gl})`;x.lineWidth=Math.max(1,s*.07);x.beginPath();x.moveTo(px-s*.6,py-s*.2);x.lineTo(px-s*.1,py-s*.45);x.lineTo(px+s*.2,py-s*.15);x.lineTo(px+s*.7,py-s*.4);x.stroke()}}
   // 5) fűcsomók (a zónától távol), szélben ringatva – egy kötegelt útvonal két árnyalattal
-  {const gA=mixc('#1c3a16','#6db352',day),gB=mixc('#14280f','#3f7a30',day),sw=Math.sin(ts/1100),step=q>=2?.45:q>=1?.8:1.3;
+  if(!o.yard){const gA=mixc('#1c3a16','#6db352',day),gB=mixc('#14280f','#3f7a30',day),sw=Math.sin(ts/1100),step=q>=2?.45:q>=1?.8:1.3;
    for(const[col,ph]of[[gB,0],[gA,1]]){x.strokeStyle=col;x.lineWidth=Math.max(1,K*.11);x.beginPath();
     for(let m=Math.floor(m0/step)*step;m<=m1;m+=step){const r=h1(m*3.7+ph);if(r<.3)continue;const z=HILL.zone(m);if(z>.45||Math.abs(m)<330)continue;const px=X(m)+(r-.5)*K*.4,py=Y(m)-1,hh=K*(.35+.55*h1(m*7.3+ph))*(1-z*1.6),lean=(sw*.25+(h1(m*1.9)-.5)*.6+Math.sin(ts/700+m)*.08)*hh;
      x.moveTo(px,py);x.quadraticCurveTo(px+lean*.3,py-hh*.6,px+lean,py-hh);x.moveTo(px+K*.08,py);x.quadraticCurveTo(px+K*.08+lean*.5,py-hh*.4,px+K*.08+lean*.8,py-hh*.7)}x.stroke()}}

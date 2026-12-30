@@ -9,6 +9,13 @@ const{gn,fl,ev,hit,drive}=H,os=(c,o,y,f,t,e)=>H.os(c,o,y,f,t,e||1e7/* folyamatos
 const RB=new WeakMap(),rub=c=>{let b=RB.get(c);if(b)return b;const n=c.sampleRate*2|0;b=c.createBuffer(1,n,c.sampleRate);const d=b.getChannelData(0);let s=4711;const r=()=>(s=(s*16807)%2147483647)/2147483647;
   for(let i=0;i<260;i++){const p=r()*n|0,f=(300+2600*r()*r())*2*Math.PI/c.sampleRate,k=1/(c.sampleRate*(.003+.012*r())),a=.12+.5*r()*r(),m=Math.min(3200,5/k|0);for(let j=0;j<m;j++)d[(p+j)%n]+=a*Math.exp(-j*k)*(Math.sin(f*j)*.55+(r()-.5))}RB.set(c,b);return b};
 const rb=(c,o,t,e,q)=>{const x=c.createBufferSource();x.buffer=rub(c);x.loop=true;x.playbackRate.value=q||1;x.connect(o);x.start(t,(t*1.37)%1.9);if(e)x.stop(e);return x};
+// v8.33: ömlő kő. Csak szűrt zajlökések (nincs benne szinusz, attól bugyborékolt): sok apró szem, kevesebb ököl nagyságú, ritkán nagy tömb; 4 mp-es, körbejátszható minta
+const SB=new WeakMap(),stone=c=>{let b=SB.get(c);if(b)return b;const R=c.sampleRate,n=R*4|0;b=c.createBuffer(1,n,R);const d=b.getChannelData(0);let s=9173;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(const[N,hi,lo,T0,T1,A]of STONE)for(let i=0;i<N;i++){const p=r()*n|0,h=1-Math.exp(-6.2832*(hi*(.6+.8*r()))/R),l=1-Math.exp(-6.2832*lo/R),k=1/(R*(T0+T1*r())),a=A*(.25+.75*r()*r()),m=Math.min(n>>2,5/k|0),up=R*.0006;let u=0,w=0;for(let j=0;j<m;j++){u+=h*(r()*2-1-u);w+=l*(u-w);d[(p+j)%n]+=a*Math.min(1,j/up)*Math.exp(-j*k)*(u-w)}}
+  SB.set(c,b);return b};
+// [darab, felső és alsó határ (Hz), lecsengés: legkisebb és szórás (s), erő]
+const STONE=[[1500,6500,1400,.002,.006,.27],[190,2300,350,.008,.02,1.5],[26,750,90,.03,.05,3.4]];
+const sb=(c,o,t,q)=>{const x=c.createBufferSource();x.buffer=stone(c);x.loop=true;x.playbackRate.value=q||1;x.connect(o);x.start(t,(t*1.37)%3.9);return x};
 // fémtest: sajátfrekvenciák [arány, erő, lecsengés s]
 const PLATE=[[1,.5,.16],[2.3,.34,.11],[3.9,.24,.07],[5.4,.16,.05],[8.1,.1,.03]],BELL=[[1,.4,.7],[2.76,.24,.35],[5.4,.12,.14]];
 const ring=(c,o,t,f,v,M,k)=>{for(const m of M){const g=gn(c,o,0);hit(g.gain,t,m[1]*v,m[2]*(k||1));os(c,g,'sine',f*m[0],t,t+m[2]*(k||1)*7)}};
@@ -29,9 +36,11 @@ const ONE={
  couple(c,o,t,v,x){for(let i=0,p=0;i<(x||5);i++,p+=.15-.014*i){low(c,o,t+p,130,64,.5*v,.05);ring(c,o,t+p,610+rnd(-60,60),.42*v,PLATE,.55);puff(c,o,t+p,.2*v,'bandpass',1800,.014,.8)}},
  brake(c,o,t,v,x){const d=x||2,g=gn(c,o,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2*v,t+d*.35);g.gain.linearRampToValueAtTime(.3*v,t+d*.85);g.gain.linearRampToValueAtTime(0,t+d);const u=os(c,g,'triangle',1890,t,t+d+.05),l=c.createGain();l.gain.value=26;l.connect(u.detune);os(c,l,'sine',7.3,t,t+d);u.frequency.linearRampToValueAtTime(1690,t+d);no(c,fl(c,gn(c,g,1.1),'bandpass',3100,2.2),t,t+d+.05);puff(c,o,t+d,.3*v,'highpass',2600,.2)},
  steam(c,o,t,v,x){const d=x||.8;no(c,swell(c,o,t,d,.6*v,'highpass',3200,1900,.5),t,t+d*2)},
- relief(c,o,t,v){low(c,o,t,150,70,.5*v,.05);no(c,swell(c,o,t,.55,.55*v,'bandpass',3400,1500,.8),t,t+1.2)},
+ // nyomás leeresztése: tompa szelepkattanás és rövid, egyenletes sziszegés (a szűrő nem csúszik, attól vicces volt)
+ relief(c,o,t,v){puff(c,o,t,.5*v,'lowpass',420,.03,.7);const g=gn(c,o,0);ev(g.gain,t,.012,.3*v,.1,.09);no(c,fl(c,fl(c,g,'highpass',1800,.5),'lowpass',5200,.5),t,t+.9)},
  lock(c,o,t,v){ring(c,o,t,380,.5*v,PLATE,.5);low(c,o,t,140,62,.6*v,.06);ring(c,o,t+.11,300,.6*v,PLATE,.7);low(c,o,t+.11,110,50,.8*v,.08)},
- door(c,o,t,v){const g=gn(c,o,0),f=fl(c,g,'bandpass',620,1.2);ev(g.gain,t,.05,.42*v,.34,.05);f.frequency.linearRampToValueAtTime(1100,t+.4);rb(c,f,t,t+.7,.8);low(c,o,t+.4,120,58,.7*v,.07);ring(c,o,t+.4,350,.3*v,PLATE,.6)},
+ // hátsó aknaajtó: görgőn guruló acéllap, a végén tömör ütközés
+ door(c,o,t,v){const g=gn(c,o,0);ev(g.gain,t,.06,.5*v,.3,.05);no(c,fl(c,fl(c,g,'lowpass',900,.6),'highpass',160,.6),t,t+.8);for(let i=0;i<5;i++)puff(c,o,t+.06+i*.07,.16*v,'bandpass',1500,.006,.9);puff(c,o,t+.42,.8*v,'lowpass',300,.05,.7);low(c,o,t+.42,92,52,.6*v,.07);ring(c,o,t+.42,350,.2*v,PLATE,.5)},
  gate(c,o,t,v){const g=gn(c,o,0),f=fl(c,g,'bandpass',1500,1.1);ev(g.gain,t,.03,.6*v,.24,.04);no(c,f,t,t+.5);ring(c,o,t+.27,470,.5*v,PLATE,.6);low(c,o,t+.27,130,60,.5*v,.05)},
  // ócskavas zuhan a kohó torkába, felcsap a láng
  charge(c,o,t,v){for(let i=0;i<13;i++){const p=t+Math.pow(i/13,.8)*1.5+rnd(0,.06);ring(c,o,p,rnd(420,1050),rnd(.16,.4)*v,PLATE,.6);puff(c,o,p,.16*v,'bandpass',rnd(900,2400),.02,.8)}low(c,o,t+.2,96,44,.5*v,.2);no(c,swell(c,o,t+.35,1.7,.6*v,'lowpass',260,900,.6),t+.35,t+3.4)},
@@ -52,12 +61,13 @@ const tg=(p,v,t,k)=>p.setTargetAtTime(v,t,k||.08);
 // közös váz: g a hangerő, S a megállítandó források
 const mk=(g,S,set)=>({set(t,v,a,b){tg(g.gain,v,t);if(set)set(t,v,a||0,b||0)},stop(t){for(const s of S)try{s.stop(t)}catch(e){}}});
 const LOOP={
- // hidraulika: a = terhelés 0..1 (nyomás), b = 1 süllyedés; a szivattyú alaphangja 9 dugattyú x fordulat
- hydr(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',620,.9),w=drive(c,f),m=gn(c,w,.3),u=os(c,m,'sawtooth',72,t),z=os(c,m,'square',144,t),q=gn(c,g,.12),n=fl(c,q,'bandpass',1700,1.4),s=no(c,n,t);return mk(g,[u,z,s],(T,v,a,b)=>{const F=b?66:92-20*a;tg(u.frequency,F,T,.12);tg(z.frequency,F*2.01,T,.12);tg(f.frequency,b?380:460+520*a,T,.1);tg(q.gain,b?.34:.1+.16*a,T,.1);tg(n.frequency,b?1150:1900,T,.12)})},
+ // hidraulika: a = terhelés 0..1 (nyomás), b = 1 süllyedés. Állandó fordulatú villanymotor (100 Hz és felhangja) és az olaj zúgása; a terhelés csak a hangerőt és a színt viszi, a hangmagasságot nem
+ hydr(c,o,t){const g=gn(c,o,0),m=gn(c,g,.4),u=os(c,m,'sine',100,t),z=os(c,gn(c,m,.45),'sine',200,t),y=os(c,gn(c,m,.16),'sine',401,t),w=gn(c,g,1.5),f=fl(c,w,'lowpass',700,.5),n=no(c,fl(c,f,'highpass',140,.5),t),q=gn(c,g,.2),s=no(c,fl(c,fl(c,q,'highpass',1500,.5),'lowpass',3800,.5),t);
+  return mk(g,[u,z,y,n,s],(T,v,a,b)=>{tg(m.gain,b?.1:.3+.25*a,T,.15);tg(w.gain,b?1.1:1.2+.7*a,T,.15);tg(f.frequency,b?520:650+350*a,T,.15);tg(q.gain,b?.3:.14+.12*a,T,.15)})},
  // tolató gép: a = sebesség 0..1; a láncszemek csattogása a sebességgel sűrűsödik
  rig(c,o,t){const g=gn(c,o,0),m=gn(c,g,.5),l=c.createGain();l.gain.value=.5;l.connect(m.gain);const q=os(c,l,'sawtooth',4,t),a=rb(c,fl(c,m,'bandpass',820,.7),t,0,.7),n=no(c,fl(c,gn(c,g,.55),'lowpass',190,.8),t),u=os(c,gn(c,fl(c,g,'lowpass',300,.9),.3),'sawtooth',52,t);return mk(g,[q,a,n,u],(T,v,p)=>{tg(q.frequency,1.5+7*p,T,.15);tg(u.frequency,44+16*p,T,.15)})},
- // zúduló kő: a = mennyiség
- rock(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',1500,.5),a=rb(c,f,t,0,.62),b=rb(c,gn(c,f,.7),t,0,1.05),r=gn(c,g,.8),n=no(c,fl(c,r,'lowpass',170,.7),t);return mk(g,[a,b,n],(T,v,q)=>tg(f.frequency,900+1700*q,T,.12))},
+ // zúduló kő: a = mennyiség; ömlő kövek két, eltérő sebességű mintából és a garat mély morajlása
+ rock(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',3200,.4),a=sb(c,gn(c,f,.72),t,1),b=sb(c,gn(c,f,.7),t,.72),r=gn(c,g,1.5),n=no(c,fl(c,fl(c,r,'lowpass',210,.5),'highpass',45,.5),t);return mk(g,[a,b,n],(T,v,q)=>{tg(f.frequency,2200+2600*q,T,.15);tg(r.gain,.4+.7*q,T,.15)})},
  grain(c,o,t){const g=gn(c,o,0),a=rb(c,fl(c,g,'bandpass',900,.5),t,0,.8),n=no(c,fl(c,gn(c,g,.5),'lowpass',420,.6),t);return mk(g,[a,n])},
  belt(c,o,t){const g=gn(c,o,0),a=rb(c,fl(c,g,'bandpass',700,.8),t,0,.45),u=os(c,gn(c,fl(c,g,'lowpass',300),.3),'sawtooth',49,t),n=no(c,fl(c,gn(c,g,.25),'lowpass',500),t);return mk(g,[a,u,n])},
  // gördülő szerelvény: a = sebesség 0..1, b: 0 gőzös, 1 dízel, 2 villany

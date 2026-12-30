@@ -1,0 +1,49 @@
+/* DrillBear – a Műhely Tesztüzeme (js/testmode.js), v8.33: minden kezelőelem egyszerre látszik, görgetés nélkül.
+   Fent jelvény, Kilépés és Menü; alattuk a gép (a maradék helyet tölti ki), hét alkatrész, szintgombok, hőcsúszka. Csak html.tston mellett él. */
+.tstIn{width:100%;margin-top:8px;display:flex;gap:8px;align-items:center;justify-content:center}.tstIn small{display:block;font-weight:400;opacity:.75;font-size:12px}
+/* felső sáv: a pénz, a frissítés és a Sandbox-jelvény itt nem kell, így a Kilépés és a Menü mindig a képen marad */
+html.tston #top .brand,html.tston #top #sbxB,html.tston #top #hd,html.tston #top #tbU,html.tston #top #tbP{display:none!important}
+.tstB{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;color:#ffc9a0;font:700 14px/1.2 var(--hd-font);letter-spacing:.04em}
+.tstB .icn{flex:none;color:#ff8a4a}.tstB>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#top .tstX{flex:none;min-width:44px;min-height:44px;margin-inline-end:8px;padding:0 14px}
+html.tston #v.wsv .mwT{display:none!important}
+html.tston #v.wsv .wsB.wsG{flex:1 1 0;min-height:0;padding-top:8px;overflow:hidden}
+html.tston #v.wsv .wsG>.bpg{display:flex;flex-direction:column;gap:6px;height:100%}
+html.tston #v.wsv .wsG .bpL{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:6px}
+html.tston #v.wsv .wsG .bpw{flex:1 1 0;min-height:0;box-sizing:border-box;display:flex;flex-direction:column}
+html.tston #v.wsv .wsG .bpbox{flex:1 1 0;min-height:0;width:100%;max-height:none;aspect-ratio:auto;margin:0}
+html.tston #v.wsv .bpcv.tstV{background:#12161c;width:100%;height:100%}
+html.tston #v.wsv .wsG .bpc{min-height:44px}
+html.tston #v.wsv .wsG .bpst{display:none}
+html.tston #v.wsv .wsG .bpi{max-height:30px}
+html.tston #v.wsv .wsG .bpd{flex:none;padding:8px 10px}
+html.tston #v.wsv .wsG .bpx,html.tston #v.wsv .wsG .bpfx{display:none}
+.tstC{margin-top:6px;display:flex;flex-direction:column;gap:6px}.tstLv{display:flex;gap:8px}.tstLv button{flex:1;min-width:0;min-height:48px}.tstR{width:100%;min-height:48px}
+.tstHt{padding:4px 12px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid #4a3a28}
+.tstHl{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}.tstHl b{color:#ffb060;font-size:18px;font-variant-numeric:tabular-nums}
+#tstH{display:block;width:100%;height:44px;margin:0;accent-color:#ff8a3a;touch-action:none}
+.tstMk{position:relative;height:34px;font-size:12px;line-height:1.25;color:#c8b090}
+.tstM{position:absolute;top:0;transform:translateX(-50%);font-style:normal;text-align:center;white-space:nowrap}
+.tstM:last-child{transform:translateX(-78%)}
+.tstM:before{content:'';position:absolute;left:50%;top:-10px;width:2px;height:8px;background:#ff8a3a}.tstM:last-child:before{left:78%}.tstM b{display:block;color:#ffb060}
+.tstNt{font-size:12px;line-height:1.35;margin:4px 0}
+@media (max-height:780px) and (max-width:899px){.tstNt{display:none}}
+/* széles vagy alacsony, fekvő kijelző: balra a gép, jobbra a vezérlés */
+@media (min-width:900px),(orientation:landscape) and (max-height:520px){
+ html.tston #v.wsv .wsG>.bpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);grid-template-rows:minmax(0,1fr);gap:12px;align-items:stretch}
+ html.tston #v.wsv .wsG .bpL{height:100%}
+ html.tston #v.wsv .wsG .bpd{align-self:start;max-height:100%;box-sizing:border-box;overflow-y:auto}
+}
+@media (min-width:900px){html.tston #v.wsv .wsG .bpi{max-height:48px}.tstMk{margin-top:4px}}
+/* kis telefon: a névtábla és a fejlettség helye is a gépé, a név és a szint egy sorban */
+@media (max-height:740px) and (max-width:899px){
+ html.tston #v.wsv .wsG .bpTt,html.tston #v.wsv .wsG .bpo{display:none}
+ html.tston #v.wsv .wsG .bpw{padding:6px}
+ html.tston #v.wsv .wsG .bphL{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;width:100%}
+ html.tston #v.wsv .wsG .bpd{padding:6px 10px}
+ html.tston #v.wsv .wsG .bpmat,html.tston #v.wsv .wsG .bpdt{display:none!important}
+ html.tston #v.wsv .wsG .bpc{position:relative;padding:3px}
+ html.tston #v.wsv .wsG .bpk{position:absolute;top:2px;left:2px}
+ html.tston #v.wsv .wsG .bpi{margin-top:12px}
+ html.tston #v.wsv .wsB.wsG{padding-top:4px}
+}

@@ -133,7 +133,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  put(s,m0,len,hk,V,hill,dn){const K=V.K,mc=m0+len/2,X=V.cx+(mc-V.rx)*K,H=W.HILL;s.visible=X>-len*K&&X<V.w+len*K;if(!s.visible)return;
   s.x=X;s.y=GBASE.gy(mc,V,hill)-D.TRAIN.WHEEL_UP*K;s.rotation=hill&&H?-Math.atan(H.g(mc)):0;s.width=len*K;s.height=len*hk*K;s.tint=dn;if(s.y-s.height<GBASE.tp)GBASE.tp=s.y-s.height},
  // fenyők: ugyanaz a hely, magasság és mélység, mint a C2D ciklusban (index.html), csak a kép más
- pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;const fa=!hill&&W.SYARD?1-SYARD.A:1;/* v8.28: a homokos udvarral együtt eltűnnek */
+ pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;const fa=W.SYARD?1-SYARD.A:1;/* v8.28: a homokos udvarral együtt eltűnnek */
   const tint=S.gainH(S.mix(GBASE.pc[0],GBASE.pc[1],day),D.GAIN.pine);
   for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length&&fa>.01;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
    if(W.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;let tx=cx+(m-rx)*K,hh=60+rnd(k+5)*60,Yt=Ys-(Em-(H?H.e0:0))*K;

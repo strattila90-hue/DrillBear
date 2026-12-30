@@ -5,7 +5,8 @@
    • Hőcsúszka 0–1300 °C: a gép azonnal azon a hőn izzik (GLW.snap). A végponton (HOLD_S után) indul az olvadás és a robbanás
      (core/physics/meltdown.js, rajz: js/meltfx.js) – csak a Műhely valódi gépnézetében.
    • Kilépés / Visszaállítás: az oldal újratölt a belépés előtti mentésből (mint a SBX.enter/exit); a normál játék mentését nem érinti.
-   Képkockánként nincs foglalás (a feliratok csak értékváltozáskor frissülnek). */
+   Képkockánként nincs foglalás (a feliratok csak értékváltozáskor frissülnek).
+   • Kinézet: ui/screens/testmode.css (html.tston). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('testmode');
@@ -56,20 +57,11 @@ const TST={on:false,T:D.T_AMB_C,hold:0,pre:null,ph:0,shown:NaN,bt:0,
    `<div class="tstHt"><div class="tstHl"><span>${ic('flame')} ${L('Hőpróba','Heat test')}</span><b id="tstTv">${Math.round(b?MELT.temp(MELT.t):TST.T)} °C</b></div><input id="tstH" type="range" min="${D.T_MIN}" max="${D.T_MAX}" step="${D.T_STEP}" value="${TST.T}" ${b?'disabled':''} oninput="TST.heat(this.value)" aria-label="${L('Hőmérséklet','Temperature')}"><div class="tstMk">${mk}</div>`+
    `<div class="mu tstNt">${L('A csúszka végén (1300 °C) a gép megolvad és felrobban – csak itt, a Műhelyben. A mentett játékot nem érinti.','At the end of the slider (1300 °C) the machine melts and explodes – only here in the Workshop. Your saved game is not affected.')}</div></div></div>`},
  // felső sáv: „TESZTÜZEM” jelvény + Kilépés
- badge(){if(typeof document==='undefined'||!document.getElementById)return;let b=$('tstB');
-  if(TST.on&&!b){const t=$('top');if(!t)return;b=document.createElement('span');b.id='tstB';b.className='tstB';b.innerHTML=`${ic('flask')} ${L('TESZTÜZEM','TEST MODE')} <button class="du-btn du-btn--compact tstX" onclick="TST.exit()">${L('Kilépés','Exit')}</button>`;
+ badge(){if(typeof document==='undefined'||!document.getElementById)return;let b=$('tstB');const de=document.documentElement;if(de&&de.classList&&de.classList.toggle)de.classList.toggle('tston',TST.on);
+  if(TST.on&&!b){const t=$('top');if(!t)return;b=document.createElement('span');b.id='tstB';b.className='tstB';b.innerHTML=`${ic('flask')}<span>${L('TESZTÜZEM','TEST MODE')}</span><button class="du-btn du-btn--compact tstX" onclick="TST.exit()">${L('Kilépés','Exit')}</button>`;
    const br=t.querySelector&&t.querySelector('.brand');if(br&&br.after)br.after(b);else t.appendChild(b)}
   else if(!TST.on&&b&&b.remove)b.remove()}
 };
 W.TST=TST;
-if(typeof document!=='undefined'&&document.createElement&&document.head){const st=document.createElement('style');st.textContent=`
-.tstIn{width:100%;margin-top:8px;display:flex;gap:8px;align-items:center;justify-content:center}.tstIn small{display:block;font-weight:400;opacity:.75;font-size:11px}
-.tstB{margin-left:8px;padding:2px 4px 2px 8px;border-radius:8px;background:#4a1f12;color:#ffc9a0;font:bold 10px var(--hd-font);letter-spacing:.05em;border:1px solid #ff8a4a;align-self:center;display:inline-flex;gap:6px;align-items:center}
-.tstX{background:#ff8a4a;color:#2a1208;border:0;border-radius:6px;font:bold 10px var(--hd-font);padding:3px 7px;cursor:pointer}
-.tstC{margin-top:8px;display:flex;flex-direction:column;gap:10px}.tstLv{display:flex;gap:8px}.tstLv button{flex:1}.tstR{width:100%}
-.tstHt{padding:8px 10px 6px;border-radius:10px;background:rgba(0,0,0,.25);border:1px solid #4a3a28}.tstHl{display:flex;justify-content:space-between;align-items:center;font-weight:700}.tstHl b{color:#ffb060;font-size:16px}
-#tstH{width:100%;margin:8px 0 2px;accent-color:#ff8a3a}.tstMk{position:relative;height:30px;font-size:10px;color:#c8b090}
-.tstM{position:absolute;top:0;transform:translateX(-50%);font-style:normal;text-align:center;white-space:nowrap;border-left:0}.tstM:before{content:'';position:absolute;left:50%;top:-6px;width:2px;height:6px;background:#ff8a3a}.tstM b{display:block;color:#ffb060}
-.tstNt{font-size:11px;margin-top:4px}.bpcv.tstV{background:#12161c}`;(document.head||document.body).appendChild(typeof LAYER==='function'?LAYER(st):st)}
 if(typeof W.on==='function')W.on('frame',dt=>{try{TST.frame(dt)}catch(e){if(W.DBG)DBG.err='testmode: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);
