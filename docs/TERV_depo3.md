@@ -1,6 +1,6 @@
 # TERV – Depó 3: ürítés üresjárat nélkül
 
-Állapot: **1. lépés: a hangok elkészültek; a 2–5. lépés jóváhagyásra vár.** Kiindulás: v8.39.
+Állapot: **az 1. (hangok), a 2. (számítás, tesztek) és a 3. lépés (képek, bemutató) kész; a 4. lépés (bekötés a játékba) jóváhagyásra vár.** Kiindulás: v8.39.
 
 ![Látványterv és időterv](terv_depo3.jpg)
 
@@ -27,11 +27,26 @@ A gép állása összesen kb. 20 s, a vonaté ugyanennyi. A három munka egymás
 
 ## 3. Az új menet
 
-1. **Csere, kb. 4 s.** Kétszintes emelő: az alsó szinten az üres tartály vár, a tele a felsőre gördül. Egyetlen emeléssel az üres a gép rekeszéhez, a tele a buktatóhoz ér; mindkettő egyszerre csúszik a helyére. A gép ettől kezdve mehet.
+1. **Csere, kb. 4 s.** Kétszintes emelő: az alsó szinten az üres tartály vár, a tele a felsőre gördül. Egyetlen emeléssel az üres a gép rekeszéhez, a tele a buktatóhoz ér; mindkettő egyszerre csúszik a helyére. A gép ettől kezdve mehet (számítva: 3,3–3,9 s). Ürítés után az emelő egy szinttel följebb megy, és az alsó szintre veszi vissza az üreset.
 2. **Körbuktató.** A gyűrű nekilendül, a kő egyszerre zúdul le, por, dörgés; a gyűrű visszafordul, az üres tartály az emelő alsó szintjére kerül. Mindig két tartály van.
 3. **Törő és szalag.** A garat alján két forgó, fogas henger; a szalagra már aprított kő kerül.
 4. **Siló.** A szintje láthatóan nő és fogy egyszerre.
 5. **Vonat.** Amint egy kocsira való van a silóban, a vonat gurulva tölt. A kocsik láthatóan megtelnek; annyi kocsi kerül a siló alá, amennyit a rakomány indokol (2–5).
+
+## 3/b. A fejlesztés látszódjon (tulajdonosi kérés)
+
+![A gép és az öt fokozat](terv_depo3_gep.jpg)
+
+Eddig csak a mozdony (8 kép) és a vagon (2 kép) változott, a siló és a szalag soha. Az új rend:
+
+| Fejlesztés | Mi változik a képen |
+|---|---|
+| Kapacitás | a siló: rozsdás, foltozott → kazánacél → abroncsozott vastag acél → titánkék, fénylő vezetékkel → izzó idegen acél (1., 3., 6., 10., 15. szint) |
+| Szalag | a szalag és a körbuktató ugyanilyen fokozatokban |
+| Vagonok | vagon képe, és a rakomány szerint 2–5 kocsi |
+| Mozdony | nyolc mozdony, mint eddig |
+
+Vásárláskor a kamera ráközelít az új részre, és az a szemünk előtt cserélődik ki.
 
 ## 4. A játékos dolga
 
@@ -47,8 +62,8 @@ A gép állása összesen kb. 20 s, a vonaté ugyanennyi. A három munka egymás
 ## 6. Műszaki rész
 
 - **Új mentésmező:** `S.dh` = {cg, cq, fin}: a buktatóban lévő tartály tartalma. A szalag ebből visz a depóba a megszokott `DEP.step` úton, akkor is, ha a gép már elment. A csere pillanatában a `S.cg`, `S.cq`, `S.fin` ide kerül. Oldalanként külön (`FARDATA.KEYS`).
-- **Képletek (SI):** a gyűrű forgása: `J·θ'' = M_hajtás − m·g·e·sin θ − c·θ'`; a kiömlés a szabad felszín szöge és a rézsűszög (35°) különbségéből; tömeg végig megmarad. Gurulva töltés: `v = L_kocsi / t_töltés`, a zsilip útja a rés idejéhez kötve.
-- **Fájlok:** `data/depot3.js`, `core/game/depotswap.js` (csere, gyűrű), `core/game/depotyard.js` `fill` (gurulva), `js/depotlift.js`, `js/depot.js` (`step`), `render/depot2/lift.js`, `train.js`, `audio/depot2.js`, `core/game/depotzoom.js` (képkivágások), `lang/*` (12 nyelv), `index.html`, `sw.js`; képek: `tools/depot2/tippler.py`.
+- **Képletek (SI):** a gyűrű forgása: korlátozott gyorsulás és szögsebesség, fékezés `ω² = 2·A·Δθ` szerint, nehezebb tartállyal lassabb; a kő a rézsűszög (35°) fölött indul, 128°-nál mind kiömlött. Gurulva töltés: `v = L_kocsi / t_töltés`, a zsilip útja a rés idejéhez kötve.
+- **Fájlok:** `data/depot3.js`, `core/game/depotswap.js` (csere, gyűrű), `core/game/depotyard.js` `fill` (gurulva), `js/depotlift.js`, `js/depot.js` (`step`), `render/depot2/lift.js`, `train.js`, `audio/depot2.js`, `core/game/depotzoom.js` (képkivágások), `lang/*` (12 nyelv), `index.html`, `sw.js`; képek: `tools/depot2/tippler.py`, majd `tippler_pack.py`.
 - **Szélső esetek:** tele depó (a buktató megvárja a vonatot, a következő csere addig nem indul, a gomb megmondja, miért); lapváltás, bezárás menet közben; gépvesztés; túloldal; üres raktár, csak lelet; NaN és negatív tömeg.
 - **Teljesítmény:** a gyűrű és a tartály 1-1 képmásolás, a kövek a mai készletből; a képkocka nem lehet drágább.
 - **Tempó:** a rövidebb várakozás hatását a `tools/playbot.js` méri; a cél változatlan (60–100 óra a Föld közepéig).

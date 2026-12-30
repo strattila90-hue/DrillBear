@@ -907,7 +907,7 @@ require('./v833')({group,t,eq,near,ok,boot});
 require('./v834')({group,t,eq,near,ok,boot});
 require('./v835')({group,t,eq,near,ok,boot});
 require('./v835b')({group,t,eq,near,ok,boot});
-require('./v836')({group,t,eq,near,ok,boot});require('./fallsnd')({group,t,eq,near,ok,boot});
+require('./v836')({group,t,eq,near,ok,boot});require('./fallsnd')({group,t,eq,near,ok,boot});require('./depot3')({group,t,eq,near,ok,boot});
 require('./v838')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
