@@ -63,7 +63,7 @@ t('2. szakasz zero-GC: az akna-fal, az izzás és a parallaxis képkockánként 
 t('3. szakasz – gép: réz-acél adatok érvényesek; a rajzolók hibátlanok jó, rossz és 0-s bemenetre; mindig bekapcsolva (v7.14)',()=>{
  const g=boot(),H=g.sb.HMACH,D=g.sb.THEMEDATA.HMACH,c=g.cv.getContext();ok(H.on(),'v7.14: mindig be (Dioráma)');
  for(const k of['COPPER','WARM','RIM'])ok(HEX.test(D[k]),k);for(const a of[D.COP,D.BRS])for(const x of a)ok(HEX.test(x),x);
- for(const k of['COL_A','OV_A','RIM_A','WIN_A','STEAM_A','CONE0'])ok(D[k]>0&&D[k]<=1,k);ok(D.SURF_SFY>=0&&D.SURF_SFY<.17,'a horizont lejjebb, mint klasszikusban');
+ for(const k of['COL_A','OV_A','WIN_A','STEAM_A','CONE0'])ok(D[k]>0&&D[k]<=1,k);ok(D.SURF_SFY>=0&&D.SURF_SFY<.17,'a horizont lejjebb, mint klasszikusban');
  ok(D.STACKS.every(s=>s[2]<s[1]&&s[3]>0),'kémény felfelé nő');ok(D.PIPE[0]<D.PIPE[2]&&D.FLANGE>0&&D.RIVET[2]>0,'véges ciklusok');
  const M={a:20,b:0,c:0,d:20,e:100,f:100};g.sb.TBM.on=()=>true;g.sb.TBM.L=1.6;
  H.props(c);H.grade(c,120,60,M);H.grade(c,0,0,M);H.grade(c,NaN,5,M);H.grade(c,50,50,{a:0,b:0,c:0,d:0,e:0,f:0});

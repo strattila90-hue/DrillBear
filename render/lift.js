@@ -109,7 +109,7 @@ const LIFTR={hd:0,
  // ---- képkocka
  frame(dt){const L=W.LIFT;if(!L)return;const k=L.k(),q=L.seq,on=q&&!q.pull||k>0||L.inUp()&&Math.abs(S.x-L.face()*D.NOSE)<.05&&!L.busy();LIFTR.hd+=((on?1:0)-LIFTR.hd)*Math.min(1,(dt>0?dt:0)*(q?9:4));if(on&&LIFTR.hd>.995)LIFTR.hd=1},
  txt:'',tk:-1,tl:'',
- back(V){const L=W.LIFT,n=L.n(),x=V.x,K=V.K||10,X=V.SX(0);if(X>-17*K&&X<V.w+17*K&&V.Ys>-K&&V.Ys<V.h+K){x.save();x.translate(X,V.Ys);x.scale(K,K);LIFTR.ramps(x);x.restore()}if(!n)return;const up=(1-LIFTR.hd)*UP,dy=L.dy();if(X<-20*K||X>V.w+20*K)return;
+ back(V){const L=W.LIFT,n=L.n(),x=V.x,K=V.K||10,X=V.SX(0);if(!n)return;const up=(1-LIFTR.hd)*UP,dy=L.dy();if(X<-20*K||X>V.w+20*K)return;
   if(V.Ys>-(PIT+1)*K&&V.Ys<V.h+20*K){x.save();x.translate(X,V.Ys);x.scale(K,K);LIFTR.pit(x);x.save();x.beginPath();x.rect(-20,-22,40,22-H0+.02);x.rect(-D.SHAFT_W,-H0,2*D.SHAFT_W,PIT);x.clip();LIFTR.top(x,dy,up,L.mag,V.ts);x.restore();x.restore();
    if(V.day!=null&&V.day<.55&&V.lit!==false&&V.lamp)for(const f of FF)V.lamp(X+f*6*K,V.Ys-7*K,60,.6);return}
   const k=Math.round(V.ry/D.STEP_M);if(!(k>=1&&k<=n))return;const Y=V.SY(LC.depth(k));if(Y<-10*K||Y>V.h+20*K)return;

@@ -37,7 +37,10 @@ def mat(l,rgb,t,P,s,ink,vein=None,dm=None):
     i=ink[...,None];return np.clip(o*(.3+.7*i)+g*(.4+.6*i),0,1)
 def norm(V,sel,g):q=np.quantile(V[sel],[.05,.97]);return np.clip((V-q[0])/(q[1]-q[0]),0,1)**g
 lum=lambda a:a@[.35,.5,.15]
-def save(a,n,q):Image.fromarray((np.clip(a,0,1)*255).round().astype('uint8')).save(f'{OUT}/{n}.webp',quality=q,method=6,alpha_quality=92)
+def matt(a,ember=False):
+    """v8.26 (tulajdonosi kérés): matt, poros fém – a csillanás tompább, a szín kicsit fakóbb; a saját fényű erek (telített és világos) érintetlenek"""
+    c=a[...,:3];L=c@np.array([.3,.59,.11]);mx=c.max(-1);g=np.clip((mx-.62)/.2,0,1)*np.clip((mx-c.min(-1)-.5)/.2,0,1);g=np.clip((mx-.6)/.2,0,1) if ember else g;t=np.where(L>.42,.42+.3*np.tanh((L-.42)/.42),L);q=(L[...,None]+(c-L[...,None])*.8)*(t/np.maximum(L,1e-3))[...,None]*np.array([1.,.985,.96]);o=a.copy();o[...,:3]=q+(c-q)*g[...,None];return o
+def save(a,n,q):a=matt(np.clip(a,0,1),n[1:]=='10');Image.fromarray((np.clip(a,0,1)*255).round().astype('uint8')).save(f'{OUT}/{n}.webp',quality=q,method=6,alpha_quality=92)
 def flat(l):   # test
     A=np.asarray(Image.open(ROOT+'/assets/gfx/mach_body.png').convert('RGBA'),float)/255;rgb,al=A[...,:3],A[...,3];V=lum(rgb);h,W=V.shape;o1=np.full((h,W,1),.93)
     # a veszélyjelző csík és a sárgaréz megtartja a színét

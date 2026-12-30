@@ -76,11 +76,11 @@ SKB.BG0=BG0;SKB.SKV={x:null,w:0,h:0,cx:0,Ys:0,rx:0,ry:0,ts:0,dt:0,day:1,hr:12,K:
 // a domb-tömb nézete: csak méretváltáskor készül új (különben ugyanaz a Float32Array-nézet)
 SKB.hpN=function(n){n=Math.max(0,Math.min(HP_MAX,n|0));if(SKB.hp.length!==n){SKB.hp=SKB.HPB.subarray(0,n);SKB.tp=SKB.TPB.subarray(0,n)}return SKB.hp};
 // az égbolt színátmenete: fölötte a felső szín, Ys-260..Ys között a sütött 1 px-es sáv (mint a régi createLinearGradient)
-SKB.grad=function(x,Ys,w,h,day,el,SKY,mix){if(!GC.c){const o=one(256);if(!o)return false;GC.c=o.c;GC.g=o.g}
+SKB.grad=function(x,Ys,w,h,day,el,SKY,mix,K){if(!GC.c){const o=one(256);if(!o)return false;GC.c=o.c;GC.g=o.g}
  const sun=Math.min(1,Math.max(0,1-Math.abs(el-.05)/.25))*.8,key=Math.round(day*(NQ-1))*NQ+Math.round(sun*(NQ-1));
  if(key!==GC.key){const d=Math.round(day*(NQ-1))/(NQ-1),u=Math.round(sun*(NQ-1))/(NQ-1);let t1=SKY?mix(SKY.low[0],SKY.low[1],d):mix('#101a3a','#a6e0ff',d);t1=mix(t1,'#f4894a',u);
   GC.top=SKY?mix(SKY.top[0],SKY.top[1],d):mix('#050918','#2f7ce0',d);vgrad(GC,GC.top,t1);GC.key=key}
- const y0=Ys-260;x.fillStyle=GC.top;/* v8.22: egy képpont átfedés – tört képpontnál a két rész között átlátszott a fekete háttér (vékony vízszintes vonal az égen) */if(y0>0)x.fillRect(0,0,w,Math.min(h,y0+1));x.drawImage(GC.c,0,0,1,256,0,y0,w,260);return true};
+ const y0=Ys-260;x.fillStyle=GC.top;/* v8.22: egy képpont átfedés – tört képpontnál a két rész között átlátszott a fekete háttér (vékony vízszintes vonal az égen) */if(y0>0)x.fillRect(0,0,w,Math.min(h,y0+1));/* v8.26: a homokos udvar takarta alsó rész kimarad */const v=W.SYARD&&SYARD.A>=1&&K>0?cl(260-(W.YARDDATA.ZT-1.5)*K,40,260):260;x.drawImage(GC.c,0,0,1,256*v/260,0,y0,w,v);return true};
 // v8.22: a borult ég: felül tömör szürke, a hegyeknél ködös, a talajnál alig; a hegyek után, az épületek előtt rajzolódik (a: 0..1, HWX.cast)
 SKB.cast=function(x,Ys,w,a,day,mix){const C=W.THEMEDATA&&THEMEDATA.HWX.CAST;if(!C||!(a>.004)||!(Ys>4)||!(w>0)||!Number.isFinite(Ys)||!Number.isFinite(w))return false;if(!GC.oc){const o=one(256);if(!o)return false;GC.oc=o.c;GC.og=o.g;GC.oK=-1}
  const k=Math.round(Math.min(1,Math.max(0,Number.isFinite(day)?day:1))*(NQ-1));if(k!==GC.oK){const g=GC.og,q=g.createLinearGradient(0,0,0,256),t=mix(C.TOP[0],C.TOP[1],k/(NQ-1)),l=mix(C.LOW[0],C.LOW[1],k/(NQ-1));q.addColorStop(0,t);q.addColorStop(1,l);

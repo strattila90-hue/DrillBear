@@ -32,7 +32,7 @@ const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
   },
  // v8.22: a sárga portáldaru megszűnt; a lap és a talapzat maradt
  back(V){const x=V.x,Ys=V.Ys,K=V.K||10;if(!(Ys>-260&&Ys<V.h+120))return;const sx=V.SX(PAD.X);if(sx+16*K<-60||sx-16*K>V.w+60)return;if(W.GSITE&&GSITE.drew('pad'))return;/* v7.0 7b: Pixi-módban a js/gfxsite.js sütött képe */
-  if(W.HSLAB)HSLAB.bld(x,V,PAD.X-10,PAD.X+10,.5,7,6);
+  if(W.HSLAB&&!(W.FRB&&FRB.on))HSLAB.bld(x,V,PAD.X-10,PAD.X+10,.5,7,6);
   const d=(x.getTransform?x.getTransform().a:1)||1;let cv=null;try{cv=PAD._st(K,d)}catch(e){}if(cv)x.drawImage(cv,sx-16*K,Ys-2.5*K,32*K,4*K);else try{x.save();x.translate(sx,Ys);PAD._dr(x,K);x.restore()}catch(e){}}};
 W.PAD=PAD;
 if(W.on){on('sim',()=>{try{if(typeof S!=='undefined')PAD.sim()}catch(e){}});

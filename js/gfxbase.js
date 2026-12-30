@@ -67,7 +67,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   GBASE.tile(c,P,'lattice',X(T.MAST_X-T.MAST_W/2),Y(T.MAST_H),T.MAST_W,T.MAST_H,T.MAST_W,S.gainH(S.hx(T.MAST_C),D.GAIN.lattice));
   GBASE.rect(c,P,X(T.MAST_X-T.ARM[0]/2),Y(T.MAST_H+T.ARM[1]),T.ARM[0],T.ARM[1],S.hx(T.ARM_C));
   for(let i=0;i<T.INS.length;i++)GBASE.rect(c,P,X(T.MAST_X+T.INS[i])-.08,Y(T.MAST_H),.16,.6,S.hx(T.INS_C))}},
- fShed(){return(c,P,m0,top)=>{const S=G0(),H=D.SHED,X=m=>m-m0,Y=z=>top-z,pg=D.GAIN.panel;
+ fShed(){return(c,P,m0,top)=>{if(W.FRB&&FRB.part(c,P,'sf',m=>m-m0,z=>top-z))return;/* v8.26: a csarnok új homlokzata */const S=G0(),H=D.SHED,X=m=>m-m0,Y=z=>top-z,pg=D.GAIN.panel;
   GBASE.tile(c,P,'panel',X(H.X0),Y(H.Y0+H.H),H.W,H.H,D.PANEL_M,S.gainH(S.hx(H.WALL_C),pg));
   const g=new P.Graphics(),M=new P.Matrix(),k=D.PANEL_M/(S.T.panel.width||256);M.scale(k,k);g.beginTextureFill({texture:S.T.panel,color:S.gainH(S.hx(H.ROOF_C),pg),matrix:M});
   g.drawPolygon([X(H.X0-H.EAVE),Y(H.Y0+H.H),X(H.X0+H.W/2),Y(H.ROOF),X(H.X0+H.W+H.EAVE),Y(H.Y0+H.H)]).endFill();c.addChild(g)}},
@@ -83,7 +83,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  place(k,V,tint){const B=GBASE.B[k],s=B.s,K=V.K,x0=V.cx+(B.m0-V.rx)*K,w=B.wm*K;s.visible=x0+w>-20&&x0<V.w+20;if(!s.visible)return 1e9;
   s.x=x0;s.y=V.Ys-B.top*K;s.width=w;s.height=B.hm*K;s.tint=tint;return s.y},
  // a HSLAB mélység-dobozai a sütött épületek MÖGÉ (a C2D ezeket a homlokzat előtt rajzolta; GSURF.gOn alatt ott kimaradnak)
- pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;try{H.bld(x,V,-46,-24,5.6,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
+ pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;if(W.FRB&&FRB.on){/* v8.26: a tetők, oldalfalak már kint vannak (render/frontbld.js) */if(W.GSITE)GSITE.pre(x,V);return}try{H.bld(x,V,-46,-24,5.6,10,0);H.bld(x,V,-21,-15.4,3.2,2.6,1);const T=D.TRAFO.X0;H.bld(x,V,T+.4,T+3.4,2.9,2.4,5);if((W.SRF?SRF.lv('tr'):1)>=2)H.bld(x,V,T+5.2,T+7.75,2.5,2,5);if(W.GSITE)GSITE.pre(x,V)}catch(e){}},
  gy(m,V,hill){return hill&&W.HILL?V.Ys-(HILL.E(m)-HILL.e0)*V.K:V.Ys},
  // a domborzatot követő sáv: a világhoz rögzített u, függőleges kihúzás (fű, talpfa függőleges marad)
  band(Sb,V,hill,m0,m1,per,up,dn,vb){const K=V.K,N=D.MESH_MAX,v=Sb.v,uv=Sb.uv;if(!(m1>m0)){Sb.me.visible=false;return 0}
@@ -133,12 +133,12 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  put(s,m0,len,hk,V,hill,dn){const K=V.K,mc=m0+len/2,X=V.cx+(mc-V.rx)*K,H=W.HILL;s.visible=X>-len*K&&X<V.w+len*K;if(!s.visible)return;
   s.x=X;s.y=GBASE.gy(mc,V,hill)-D.TRAIN.WHEEL_UP*K;s.rotation=hill&&H?-Math.atan(H.g(mc)):0;s.width=len*K;s.height=len*hk*K;s.tint=dn;if(s.y-s.height<GBASE.tp)GBASE.tp=s.y-s.height},
  // fenyők: ugyanaz a hely, magasság és mélység, mint a C2D ciklusban (index.html), csak a kép más
- pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;
+ pines(V,hill,day){const K=V.K,rx=V.rx,w=V.w,cx=V.cx,Ys=V.Ys,S=G0(),H=W.HILL,SL=W.HSLAB,TS=W.THEMEDATA&&THEMEDATA.HSLAB;let u=0,top=1e9;const fa=!hill&&W.SYARD?1-SYARD.A:1;/* v8.26: a homokos udvarral együtt eltűnnek */
   const tint=S.gainH(S.mix(GBASE.pc[0],GBASE.pc[1],day),D.GAIN.pine);
-  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
+  for(let k=Math.floor((rx-w/K)/11)-1;k<=(rx+w/K)/11+1&&u<GBASE.pine.length&&fa>.01;k++){const m=k*11+rnd(k)*6;if(m>D.PINE_FREE[0]&&m<D.PINE_FREE[1])continue;const Em=H?H.E(m):0;
    if(W.VOL&&Math.abs(Math.abs(m)-1000)<205)continue;if(Em>70&&Math.abs(m)>600)continue;let tx=cx+(m-rx)*K,hh=60+rnd(k+5)*60,Yt=Ys-(Em-(H?H.e0:0))*K;
    if(!hill&&SL&&SL.on&&TS){const dq=SL.dep(k);Yt-=dq*SL.D;hh*=1-.3*dq;tx=cx+(m-rx)*K*(1-TS.PAR*dq)}
-   const ph=hh*D.PINE_HK;if(tx<-ph||tx>w+ph)continue;const s=GBASE.pine[u++];s.visible=true;s.x=tx;s.y=Yt;s.height=ph;s.width=ph*D.PINE_AR;s.tint=tint;if(Yt-ph<top)top=Yt-ph}
+   const ph=hh*D.PINE_HK;if(tx<-ph||tx>w+ph)continue;const s=GBASE.pine[u++];s.visible=true;s.alpha=fa;s.x=tx;s.y=Yt;s.height=ph;s.width=ph*D.PINE_AR;s.tint=tint;if(Yt-ph<top)top=Yt-ph}
   for(let i=u;i<GBASE.pine.length;i++)GBASE.pine[i].visible=false;GBASE.n.pine=u;return top}
 };
 // a sütő-függvények egyszer készülnek (a képkocka nem hoz létre closure-t)

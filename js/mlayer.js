@@ -99,7 +99,7 @@ const MLAY={dbg:null,off:false,cur:0,nO:8,tqf:1,sw:0,sh:0,o:null,c1:'',c2:'',he:
   CS.clearRect(0,0,sw,sh);CS.drawImage(ss,0,0,sw,sh,0,0,sw,sh);CS.save();MLAY.clip(CS,0,0,0);CS.drawImage(dm,0,0,sw,sh,0,0,sw,sh);CS.globalCompositeOperation='source-in';CS.fillStyle=SIL;CS.fillRect(0,0,sw,sh);CS.restore();
   // peremfény a mozgó részek felső élén – a teljes sziluetthez mérve (belső él nem kap fényt)
   const hd=HM&&W.THEMEDATA&&THEMEDATA.HMACH;
-  if(hd){const o2=Math.max(1,Math.round(ssc*r*hd.RIM_M)),ln=Math.hypot(c,d)||1,ux=c/ln,uy=d/ln;
+  if(hd&&hd.RIM_A>0){const o2=Math.max(1,Math.round(ssc*r*hd.RIM_M)),ln=Math.hypot(c,d)||1,ux=c/ln,uy=d/ln;
    Q.clearRect(0,0,sw,sh);Q.save();MLAY.clip(Q,0,0,0);Q.drawImage(dm,0,0,sw,sh,0,0,sw,sh);Q.globalCompositeOperation='source-in';Q.fillStyle=hd.RIM;Q.fillRect(0,0,sw,sh);
    Q.globalCompositeOperation='destination-out';Q.drawImage(cs,0,0,sw,sh,Math.round(ux*o2),Math.round(uy*o2),sw,sh);Q.restore();
    CC.save();MLAY.clip(CC,0,0,0);CC.globalCompositeOperation='lighter';CC.globalAlpha=hd.RIM_A;CC.drawImage(qq,0,0,sw,sh,0,0,sw,sh);CC.restore()}

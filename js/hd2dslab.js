@@ -31,8 +31,8 @@ const S={err:'',n:0,band,mead,D:0,top:0,on:false,bk:15,
  // épület mélysége: a homlokzat (m0..m1 méter, h magas) mögé hátrafelé dm méter mély test – a tetőlap és a képernyő közepe felé néző oldalfal.
  // A homlokzatot a hívó utána rajzolja rá. Csak akkor rajzol, ha a talajsáv látszik (Dioráma, felszín). k: épületfajta (HSLAB.BLD)
  bld(x,V,m0,m1,h,dm,k,z0){const t=D();if(!S.on||!t||!V)return;const K=V.K,cx=V.cx,rx=V.rx,Ys=V.Ys;if(!(K>0)||!Number.isFinite(K)||!Number.isFinite(m0)||!Number.isFinite(m1)||!(m1>m0)||!(h>0)||!(dm>0))return;
-  const C=PAL[S.bk]||pal(S.bk),fb=1-t.PAR,ub=Math.max(0,1-dm/t.DEPTH_M),f1=fb+(1-fb)*ub,dy=(1-ub)*S.D,i=(k|0)%t.BLD.length,
-   X0=cx+(m0-rx)*K,X1=cx+(m1-rx)*K,Ya=Ys-(z0>0&&z0<h?z0:0)*K,Yt=Ys-h*K,B0=cx+(m0-rx)*K*f1,B1=cx+(m1-rx)*K*f1,Bt=Yt-dy,Bb=Ya-dy;if(Math.max(X1,B1)<-20||Math.min(X0,B0)>V.w+20)return;
+  const C=PAL[S.bk]||pal(S.bk),fb=1-t.PAR,ub=Math.max(0,1-dm/t.DEPTH_M),yd=!!(W.SYARD&&SYARD.A>=1),f1=yd?YRDC.f(dm):fb+(1-fb)*ub,i=(k|0)%t.BLD.length,/* v8.26: az udvaron ugyanaz a távlat */
+   X0=cx+(m0-rx)*K,X1=cx+(m1-rx)*K,Ya=Ys-(z0>0&&z0<h?z0:0)*K,Yt=Ys-h*K,B0=cx+(m0-rx)*K*f1,B1=cx+(m1-rx)*K*f1,Bt=yd?Ys-YRDC.z(dm)*K-(Ys-Yt)*f1:Yt-(1-ub)*S.D,Bb=yd?Ys-YRDC.z(dm)*K-(Ys-Ya)*f1:Ya-(1-ub)*S.D;if(Math.max(X1,B1)<-20||Math.min(X0,B0)>V.w+20)return;
   // oldalfal: a képernyő közepe felé néző oldal (a hátsó él a közép felé tolódik)
   x.fillStyle=C.side[i];x.beginPath();if((X0+X1)*.5>cx){x.moveTo(X0,Yt);x.lineTo(B0,Bt);x.lineTo(B0,Bb);x.lineTo(X0,Ya)}else{x.moveTo(X1,Yt);x.lineTo(B1,Bt);x.lineTo(B1,Bb);x.lineTo(X1,Ya)}x.closePath();x.fill();
   {const L=(X0+X1)*.5>cx,Fx=L?X0:X1,Bx=L?B0:B1;x.strokeStyle=C.seam[i];x.lineWidth=1;x.beginPath();const nh=Math.max(1,Math.floor(h/t.SEAM));for(let q=1;q<=nh;q++){const z=q/(nh+1);x.moveTo(Fx,Ya-(Ya-Yt)*z);x.lineTo(Bx,Bb-(Bb-Bt)*z)}x.stroke();

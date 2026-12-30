@@ -94,7 +94,7 @@ const HGND={
  /* halvány, lüktető derengés ('lighter' módban hívandó) */
  glow(x,ts){if(!gN)return;const ga=x.globalAlpha,p=1-C.PULSE+C.PULSE*Math.sin((ts||0)/C.PULSE_MS);for(let i=0;i<gN;i++){const o=i*4,ci=GI[i],s=ci>=0?gcol(ci):gcol(C.CRY.length-1);if(!s)continue;const r=GX[o+2]*C.GLOW_R;x.globalAlpha=C.GLOW_A*GX[o+3]*p;x.drawImage(s,GX[o]-r,GX[o+1]-r,r*2,r*2)}x.globalAlpha=ga},
  /* a föld alatti sötétség a felszín alatt fokozatosan erősödik: ys a felszín (d2-koordinátában), L a hossz (px), a a végső átlátszatlanság */
- cut(d,ys,w,h,L,a){if(!(L>0))return false;const k=Math.max(0,Math.min(C.CUT_STEPS,Math.round(a*C.CUT_STEPS)));let g=CUTG[k];
+ cut(d,ys,w,h,L,a){if(!(L>0))return false;const k=Math.max(0,Math.min(C.CUT_STEPS,Math.round(a*C.CUT_STEPS)));if(!k)return true;let g=CUTG[k];
   if(!g){const av=k/C.CUT_STEPS;g=CUTG[k]=d.createLinearGradient(0,0,0,1);g.addColorStop(0,'rgba(3,2,2,'+(av*C.CUT_A0).toFixed(3)+')');g.addColorStop(1,'rgba(3,2,2,'+av.toFixed(3)+')')}
   d.save();d.translate(0,ys);d.scale(1,L);d.fillStyle=g;d.fillRect(0,0,w,1);d.restore();d.fillStyle=CUTS[k]||(CUTS[k]='rgba(3,2,2,'+(k/C.CUT_STEPS).toFixed(3)+')');d.fillRect(0,ys+L,w,h-ys-L);return true}
 };

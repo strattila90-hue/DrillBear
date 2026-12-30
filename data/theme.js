@@ -270,7 +270,7 @@ W.THEMEDATA=Object.freeze({
  HMACH:Object.freeze({
   COPPER:'#b8642c',COL_A:.55,   // a test színezése: réz árnyalat 'color' keveréssel, ennyire erős (a fényesség marad)
   WARM:'#c98a5a',OV_A:.5,       // meleg 'multiply' fátyol: sötétebb, telítettebb réz (éjjel se fakuljon ki)
-  RIM:'#ffe0a8',RIM_A:.5,RIM_M:.07,// peremfény a felső élen: szín, erősség, vastagság méterben (legalább 1 képpont)
+  RIM:'#ffe0a8',RIM_A:0,RIM_M:.07,// peremfény a felső élen: szín, erősség, vastagság méterben (legalább 1 képpont)
   COP:Object.freeze(['#6a3418','#b8622c','#e8a060','#ffd8a0']),// réz: árnyék, alap, fény, csillanás
   BRS:Object.freeze(['#5a4410','#b08a2a','#e6c45a','#fff0b0']),// sárgaréz
   IRON:'#2a2622',

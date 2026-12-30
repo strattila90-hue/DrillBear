@@ -49,7 +49,7 @@ const HDFX={lt0:0,lt1:0,
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   // színtónus: nappal meleg, éjjel hűvös kék; a mélyben meleg borostyán, forróságnál erősebb
   x.setTransform(dpw,0,0,dpw,0,0);x.globalCompositeOperation='soft-light';
-  if(sky){const ys=cl(V.Ys,0,hv);x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fillRect(0,0,w,ys);x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fillRect(0,0,w,ys);
+  if(sky){const ys=cl(V.Ys,0,hv);/* v8.26: a nulla erősségű réteg kimarad */if(day>.002){x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fillRect(0,0,w,ys)}if(day<.998){x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fillRect(0,0,w,ys)}
    x.globalAlpha=D.GRADE_A;x.fillStyle=C_DAY;x.fillRect(0,ys,w,hv-ys)}
   else{x.globalAlpha=D.GRADE_A*(1+cl(T/4000,0,.6));x.fillStyle=C_DEEP;x.fillRect(0,0,w,hv)}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';

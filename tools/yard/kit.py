@@ -20,6 +20,13 @@ def cyl(p,q,r,m,v=20,t=1):
     return obj(mesh(('c',v,t),lambda b:bmesh.ops.create_cone(b,cap_ends=True,segments=v,radius1=1,radius2=t,depth=1),m,2),(p+q)/2,d.to_track_quat('Z','Y').to_euler(),(r,r,d.length))
 def ball(x,y,z,r,m,s=(1,1,1)):return obj(mesh('ball',lambda b:bmesh.ops.create_icosphere(b,subdivisions=2,radius=1),m,1),(x,y,z),(0,0,0),(r*s[0],r*s[1],r*s[2]))
 def roof(x,w,z,d0,d1,rise,m):return box(x,z+rise/2,w,.18,m,(d0+d1)/2,math.hypot(d1-d0,rise),(math.atan2(rise,d1-d0),0,0))
+def wedge(x0,x1,y0,y1,z,a,b,m):
+    """függőleges fal ferde tetővel: z-től elöl a, hátul b magas"""
+    me=bpy.data.meshes.new('w');v=[(x,y,z+k) for x in(x0,x1) for y,k in((y0,0),(y1,0),(y1,max(b,.001)),(y0,max(a,.001)))]
+    me.from_pydata(v,[],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]);me.materials.append(m);return obj(me,(0,0,0))
+def quad(p,m):
+    """tetszőleges síklap négy sarokponttal"""
+    me=bpy.data.meshes.new('q');me.from_pydata([tuple(q) for q in p],[],[(0,1,2,3)]);me.materials.append(m);return obj(me,(0,0,0))
 def scene(sun=5,amb=.85,spp=24):
     """a látványterv napja: jobbról, elölről süt, az árnyék balra hátra esik"""
     G.clear();s=reset(0,1);s.cycles.samples=spp;s.cycles.max_bounces=3;s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=-.1

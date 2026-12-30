@@ -1,0 +1,30 @@
+'use strict';
+/* A felszín 3. lépése (docs/TERV_felszin_telep.md): LIFT-beton, tetők, daru, vetett árnyékok, matt gép */
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
+module.exports=({group,t,eq,near,ok,boot})=>{
+group('v8.26: daru, feljárók, tetők, árnyékok');
+const g=boot(),W=g.sb,D=W.FRBD,C=W.SBLC,F=W.FRB,Y=W.YARDDATA,L=W.LIFTDATA;
+const ctx=()=>{const n={bad:0,l:[]},q=new Proxy({globalAlpha:1},{get:(o,k)=>k in o?o[k]:(...a)=>{for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))n.bad++;n.l.push([k,...a]);return k==='measureText'?{width:9}:{addColorStop(){}}}});return{c:q,n,of:k=>n.l.filter(r=>r[0]===k)}};
+const view=(q,rx,w,o)=>Object.assign({x:q.c,K:10,w,h:800,cx:w/2,cy:400,Ys:330,rx,ry:0,day:1,ts:1234,zo:1,lit:true,GL:[],SX:m=>(m-rx)*10+w/2},o);
+const live=f=>{const L0=F.L,ok0=F.ok,k0=F.key;try{F.L=[];F.init();for(const o of F.L){o.key=7;o.y=0;o.c={width:900,height:500}}F.ok=()=>true;F.key=()=>7;return f()}finally{F.L=L0;F.ok=ok0;F.key=k0;F.on=false}};
+const img=(x,y,z,rx)=>{const f=Y.D/(Y.D+y);return[rx+(x-rx)*f,Y.H-(Y.H-z)*f]};
+
+t('síkok: a képből egyenes vonalú átalakítással kapott pont pontosan a vetített helyen van, bárhol áll a kamera',()=>{const f=[0,0,0],o=[0,0,0];for(const p of D.P.concat([['hs'].concat(D.G)])){const q=D.SPR[p[0]],xb=q[4];C.fit(p,1,xb,f);
+ for(const[u,v]of[[0,0],[1,0],[0,1],[.4,.7]]){const w=i=>p[1+i]+(p[4+i]-p[1+i])*u+(p[7+i]-p[1+i])*v,a=img(w(0),w(1),w(2),xb);for(const rx of[xb,xb-20,xb+13]){const b=img(w(0),w(1),w(2),rx);C.plane(f,xb,rx,o);near(o[0]+o[1]*a[0]+o[2]*a[1],b[0],1e-6,p[0]);near(a[1],b[1],1e-9)}}}});
+t('hibás bemenet: véges, semleges',()=>{const o=[0,0,0];C.fit([NaN,0,0,1,0,0,2,0,0],0,0,o);eq(o.join(),'1,0,0');C.plane([1,0,0],0,NaN,o);eq(o.join(),'0,1,0');C.fit([0,NaN,0,1,Infinity,0,0,5,0],0,NaN,o);ok(o.every(Number.isFinite))});
+t('a részek összeérnek: a feljáró a betonlaphoz és a talajhoz, a tető a homlokzathoz, a két tetősík a gerincben',()=>{const p=k=>D.P.find(q=>q[0]===k),e=(a,i,b,j)=>eq(a.slice(i,i+3).join(),b.slice(j,j+3).join());
+ const lt=p('lt'),ll=p('ll'),lr=p('lr');e(ll,1,lt,1);e(lr,1,lt,4);eq(lt[3],L.DECK_H);near(lt[4],L.DECK_W,1e-9);near(lr[4],L.DECK_W+L.RAMP,1e-9);eq(lr[6],0);eq(ll[8],lt[8]);e(p('wd'),1,p('we'),1);e(p('sd'),1,p('se'),1);e(p('wd'),7,p('we'),7);
+ const h=W.HILL;if(h&&h.T)near(h.T(L.DECK_W+L.RAMP/2)-h.E(L.DECK_W+L.RAMP/2),L.DECK_H/2,.05);
+ for(const id of['cc','wh','st','en'])ok(rd('tools/yard/site.py').includes("flank('"+id+"'"),id)});
+t('rajz: legfeljebb 14 másolás, véges számok, helyreálló állapot; hátulról látszó lap kimarad; éjjel nincs árnyék',()=>live(()=>{for(const day of[1,0])for(const rx of[-60,-20,14,27,45,100])for(const w of[412,1366]){const q=ctx(),V=view(q,rx,w,{day});eq(F.begin(V),true);F.still(q.c);F.draw(q.c);eq(q.n.bad,0,'x '+rx);eq(q.of('save').length,q.of('restore').length);const n=q.of('drawImage').length;ok(n<=14,n);eq(q.c.globalAlpha,1);
+  const s=q.of('drawImage').map(r=>r[2]+','+r[4]),has=k=>s.includes(D.SPR[k][0]+','+D.SPR[k][2]);if(!day)for(const k of['hs','hc','hm'])ok(!has(k),k);if(rx===14)ok(has('lt')&&has('lr'));if(rx===45){ok(!has('sl'));if(w>999)ok(has('sr'))}if(rx===14)ok(!has('sr'))}}));
+t('nem drágább, mint előtte: a feljárók képkockánkénti sokszögei, a régi dobozok és a daru vektoros részei megszűntek; a horog két másolás',()=>live(()=>{const q=ctx(),V=view(q,14,412);F.begin(V);const H=W.HSLAB,o0=H.on,b0=H.bld;let n=0;try{H.on=true;H.bld=()=>{n++};W.GBASE.pre(q.c,V)}finally{H.on=o0;H.bld=b0}eq(n,0);ok(!/LIFTR\.ramps\(x\)/.test(String(W.LIFTR.back)));
+  const G=W.GANT,S=g.T.S;S.x=14;S.depth=0;G.frame(.02);const r=ctx();W.GANTR.gc={};try{W.GANTR.front(view(r,14,1366))}finally{W.GANTR.gc=null}eq(r.of('drawImage').length,2);ok(r.of('fillRect').length+r.of('fill').length<=4);ok(r.of('stroke').length<=2);eq(r.n.bad,0)}));
+t('a takart és a nulla erősségű rétegek nem rajzolódnak: csillag és ég a homok mögött, éjszakai szín nappal, peremfény a matt gépen',()=>{const S=W.SCN,A0=W.SYARD.A,K0=W.SYARD.K,i0=S.I.stars;try{S.I.stars={ok:true,width:2048,height:512};S.on=true;for(const[a,cut]of[[0,0],[1,1]]){W.SYARD.A=a;W.SYARD.K=10;const q=ctx();S.stars(q.c,100,300,0);const r=q.of('drawImage')[0];near(r[7]+r[9],cut?300-(Y.ZT-1.5)*10:300-W.SCNDATA.STARS.TOP+W.SCNDATA.STARS.H,1e-6);near(r[5]/512,r[9]/W.SCNDATA.STARS.H,1e-9)}}finally{S.I.stars=i0;W.SYARD.A=A0;W.SYARD.K=K0}
+ eq(W.THEMEDATA.HMACH.RIM_A,0);ok(/if\(day<\.998\)/.test(rd('js/hd2dfx.js')));let n=0;eq(W.HGND.cut({save(){n++},fillRect(){n++}},10,100,100,50,0),true);eq(n,0)});
+t('kép nélkül a régi rajz marad; a foglalásmentes út',()=>{eq(F.ok(),false);const q=ctx();eq(F.begin(view(q,14,412)),false);F.still(q.c);F.draw(q.c);eq(q.n.l.length,0);eq(F.crane(view(q,14,412)),null);eq(F.part(null,null,'lf'),false);
+ for(const f of[F.begin,F.still,F.draw,F.put,F.mach,F.key,C.plane]){const s=String(f).replace(/\/\*[^]*?\*\//g,'').replace(/^[^{]*\{/,'');ok(!/=>|\bnew\b|`|\.map\(|=\[|=\{|create\w+Gradient/.test(s),s.slice(0,60))}});
+t('a daru képe a daru adataihoz illik',()=>{const G=W.GANTDATA,T=rd('tools/yard/front.py');ok(T.includes('L,Z,BH,OV='+G.LEG+','+G.BEAM_Z+','+G.BEAM_H+','+G.OVER));const q=D.SPR.cr;ok(q[8]>G.BEAM_Z+G.BEAM_H+1.8&&q[6]>=G.LEG+2.05)});
+t('képek és listák: a kivágások a lapon belül, nem fedik egymást; együtt 300 KB alatt',()=>{const Z=W.SCNDATA.SIZE,sw=rd('sw.js'),ix=rd('index.html'),K=Object.keys(D.SPR),c=D.SPR.cr;eq(Z.fl.join(),[c[2]/2,Math.floor(c[3]/2)].join());for(const k of K){const a=D.SPR[k];ok(a[0]+a[2]<=Z.fd[0]&&a[1]+a[3]<=Z.fd[1],k);near(a[2]/(a[6]-a[5]),k[0]==='h'?D.SP:D.PPM,.6,k);for(const j of K)if(j<k){const b=D.SPR[j];ok(a[0]>=b[0]+b[2]||b[0]>=a[0]+a[2]||a[1]>=b[1]+b[3]||b[1]>=a[1]+a[3],k+j)}}
+ let n=0;for(const f of['front_day','front_light']){const p='assets/scene/'+f+'.webp',d=fs.readFileSync(path.join(R,p));n+=d.length;ok(sw.includes("'"+p+"'"),p)}ok(n<300*1024,n);for(const f of['data/frontbld.js','render/frontbld.js'])ok(sw.includes("'"+f+"'")&&ix.includes('src="'+f+'"'),f)});
+};

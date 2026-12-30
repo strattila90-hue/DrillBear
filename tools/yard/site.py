@@ -52,6 +52,12 @@ def man(x,z,y):
     from kit import cyl,ball
     cyl((x,y,z),(x,y,z+.95),.24,black,10,.17);ball(x,y,z+1.18,.17,black)
 def rz(b,y,d0):h,dp,r=B[b][1],B[b][4],B[b][5];return h+r*(y-d0)/(dp-d0)+.1 # a tető magassága y méterrel hátrébb
+def flank(b,d0,d1,mm):
+    """a két oldalfal lezárása: a hátrafelé emelkedő tető alatti ék és a lábazat (d0..d1: a tető két széle)"""
+    from kit import wedge,box
+    w,h,_,_,dp,r=B[b][:6];q=lambda y:r*(y-d0)/(d1-d0)
+    for x in(.16,w-.16):wedge(x-.15,x+.15,0,dp,h-.05,q(max(0,d0)),q(dp),mm);wedge(x-.2,x+.2,0,dp,h+q(max(0,d0))-.14,.12,q(dp)-q(max(0,d0))+.12,dk)
+    for x in(-.17,w+.17):box(x,.28,.52,.6,conc,dp/2+.2,dp+.5)
 def bcc():
     from kit import box,cyl,roof,ball
     w,h=16,13.6
@@ -89,7 +95,7 @@ def bcc():
             box(w+.85,z,1.5,.07,dk,.8,1.5);p=(w+.12 if a>0 else w+1.58);q=(w+1.58 if a>0 else w+.12)
             if i<6:cyl((p,y,z),(q,y,z+1.42),.07,dk,8);cyl((p,y,z+.8),(q,y,z+2.2),.045,m['ye'],8);[box(p+(q-p)*t/6,z+1.42*t/6,.26,.04,steel,y,.5) for t in range(1,6)]
         rail(w,w+1.6,9.3,.05,m['ye'])
-    def side():box(.16,h/2,.3,h,panel,5.6,11);box(w-.16,h/2,.3,h,panel,5.6,11);[box(x,5.2,.12,1.7,glow('sd',e=.5),5.5+q*3.2,1.7) for x in(-.0,w) for q in(-1,0,1)]
+    def side():flank('cc',.9,11,panel);box(.16,h/2,.3,h,panel,5.6,11);box(w-.16,h/2,.3,h,panel,5.6,11);[box(x,5.2,.12,1.7,glow('sd',e=.5),5.5+q*3.2,1.7) for x in(-.0,w) for q in(-1,0,1)]
     def tops():
         # klímagép, berendezésház, radar talpa, kémény (elöl a tetőn: a forgó részek itt mozognak)
         box(12.6,14.4,3.7,1.6,white,1.2,.6);[cyl((11.6+i*1.05,.86,14.65),(11.6+i*1.05,.95,14.65),.46,black,24) for i in range(3)]
@@ -131,7 +137,7 @@ def bwh():
         [box(cut+.6+i*1.2,.66,.6,.03,m['ye'],.5,.12) for i in range(15)]
         box(cut,h/2,.5,h-.2,dk,.05,.5);box(w-.2,h/2,.45,h-.2,dk,.05,.5);box(.15,h/2,.35,h-.2,dk,.05,.6);box(w/2,h-.12,w+.5,.26,dk,.1,.8)
         [lamp(x,1.6,8.7,130,(1,.72,.42),.4) for x in(15.5,21.2,26.8)];lamp(5.6,3,3,60);lamp(10.95,-.9,3,14)
-    def side():box(.16,h/2,.3,h,panel,6.5,13);box(w-.16,h/2,.3,h,panel,6.5,13);[box(x,h/2,.12,h,dk,.3+q*3.1,.3) for x in(-.05,w+.05) for q in range(5)];[box(x,7.4,.1,1.2,glow('sd',e=.35),1.9+q*3.1,2) for x in(-.03,w+.03) for q in range(4)]
+    def side():flank('wh',-.5,13,panel);box(.16,h/2,.3,h,panel,6.5,13);box(w-.16,h/2,.3,h,panel,6.5,13);[box(x,h/2,.12,h,dk,.3+q*3.1,.3) for x in(-.05,w+.05) for q in range(5)];[box(x,7.4,.1,1.2,glow('sd',e=.35),1.9+q*3.1,2) for x in(-.03,w+.03) for q in range(4)]
     def tops():[(cyl((x,4,rz('wh',3.5,-.5)),(x,4,h+2.9),.5,white,20),cyl((x,4,h+2.9),(x,4,h+3.15),.72,dk,20)) for x in(4,8,20)]
     front_(front,side,lambda:[roof(w/2,w+.9,h,-.5,13,2.4,rf)]+[box(15+i*5,rz('wh',6.6,-.5)+.05,3.6,.12,glass,6.6,2.8,(.176,0,0)) for i in(0,2)],tops)
 def bst():
@@ -163,7 +169,7 @@ def bst():
         box(7.5,8.18,10.2,.6,sign,-.14,.12);[box(7.5,z,10.3,.06,m['br'],-.15,.16) for z in(7.88,8.49)]
         cyl((w-.2,-.2,.5),(w-.2,-.2,8.4),.1,dk,10)
         lamp(3,1.2,3.4,22);lamp(11.5,1.2,3.3,42);lamp(4,1.2,7.2,42);lamp(11,1.2,7.2,34,(.9,.8,.7));lamp(6.9,-1,3.5,22)
-    def side():box(.2,h/2,.4,h,brick,6,12);box(w-.2,h/2,.4,h,brick,6,12);[box(x,z,.1,1.7,glow('sd%g'%z,e=.4),2.4+q*3.4,1.6) for x in(-.02,w+.02) for q in range(3) for z in(2.4,6.2)];[box(x,4.35,.3,.35,conc,6,12.2) for x in(0,w)]
+    def side():flank('st',.3,12.2,brick);box(.2,h/2,.4,h,brick,6,12);box(w-.2,h/2,.4,h,brick,6,12);[box(x,z,.1,1.7,glow('sd%g'%z,e=.4),2.4+q*3.4,1.6) for x in(-.02,w+.02) for q in range(3) for z in(2.4,6.2)];[box(x,4.35,.3,.35,conc,6,12.2) for x in(0,w)]
     def tops():
         z=rz('st',1.92,.3);box(2,(z+11.2)/2,.95,11.2-z,brick,2.4,.95);box(2,11.3,1.2,.2,conc,2.4,1.2)
         z=rz('st',3,.3);cyl((6,3.4,z+1.1),(8,3.4,z+1.1),.55,pip,24);[box(x,z+.35,.12,.7,dk,3.4,.8) for x in(6.3,7.7)]
@@ -198,7 +204,7 @@ def ben():
         for i in range(5):cyl((11.2+i*2.6,-2.3,.7),(11.2+i*2.6,-2.3,2.5),.06,dk,8)
         [cyl((11.2,-2.3,z),(21.6,-2.3,z),.035,dk,8) for z in(1.2,1.8,2.4)]
         lamp(3,.6,7.6,260,(1,.55,.25),.4);lamp(7,.6,7.6,260,(1,.55,.25),.4);lamp(16,-1.6,9.2,30);lamp(5,-1.4,8.2,20)
-    def side():box(.2,h/2,.4,h,panel,6.5,13);box(w-.2,h/2,.4,h,panel,6.5,13);[box(x,h/2,.14,h,dk,.4+q*3.05,.35) for x in(-.05,w+.05) for q in range(5)];[box(x,6,.1,2.6,glow('sd',e=.3),1.9+q*3.05,1.9) for x in(-.03,w+.03) for q in(1,2)]
+    def side():flank('en',-.5,13,panel);box(.2,h/2,.4,h,panel,6.5,13);box(w-.2,h/2,.4,h,panel,6.5,13);[box(x,h/2,.14,h,dk,.4+q*3.05,.35) for x in(-.05,w+.05) for q in range(5)];[box(x,6,.1,2.6,glow('sd',e=.3),1.9+q*3.05,1.9) for x in(-.03,w+.03) for q in(1,2)]
     def tops():
         cu=mat('capr',(.36,.10,.04),.4,.6,.4)
         for x,z in((2.45,3.2),(6.95,4.2),(16.5,3.6)):cyl((x,4,rz('en',3.3,-.5)),(x,4,h+z),.7,dk,28);[cyl((x,4,h+q),(x,4,h+q+.16),.76,m['br'] if i else white,28) for i,q in enumerate((z-.9,1.6))];cyl((x,4,h+z),(x,4,h+z+.12),.8,cu,28)
@@ -229,7 +235,7 @@ def shot(path,tags):
     from kit import bpy
     s=bpy.context.scene
     for o in s.objects:
-        if o.type=='MESH':o.visible_camera=o.get('t','F') in tags
+        if o.type=='MESH':o.visible_camera=(o.get('t','F')==tags if len(tags)>1 and isinstance(tags,str) else o.get('t','F') in tags)
     s.render.filepath=path;bpy.ops.render.render(write_still=True)
 def boxes(b):
     """a rétegek kivágása a homlokzat síkjában (x0,x1,z0,z1) és az oldalfalak képszélessége"""

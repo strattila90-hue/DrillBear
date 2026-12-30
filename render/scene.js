@@ -32,7 +32,7 @@ const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:
   if(SCN.ok('mine')&&SCN.ok('cloud'))SCN.app=S.sky0;return did},
  // ---- csillagok (C2D, az égbolt-ágban): true = a csíkkép kirajzolva ----
  stars(x,w,Ys,day){if(!SCN.ok('stars')||!(w>0)||!Number.isFinite(Ys))return false;const C=D.STARS,im=SCN.I.stars,h=C.H,tw=h*im.width/im.height,y=Ys-C.TOP;if(!(tw>1))return false;
-  const ga=x.globalAlpha;x.globalAlpha=Math.max(0,Math.min(1,(1-day)*C.A));for(let sx=0;sx<w;sx+=tw)x.drawImage(im,sx,y,tw,h);x.globalAlpha=ga;SCN.st.stars++;return true},
+  const ga=x.globalAlpha;x.globalAlpha=Math.max(0,Math.min(1,(1-day)*C.A));/* v8.26: a homokos udvar takarta alsó sáv kimarad */const Y=W.SYARD,v=Y&&Y.A>=1&&Y.K>0?Math.max(1,Math.min(h,Ys-(W.YARDDATA.ZT-1.5)*Y.K-y)):h;for(let sx=0;sx<w;sx+=tw)x.drawImage(im,0,0,im.width,im.height*v/h,sx,y,tw,v);x.globalAlpha=ga;SCN.st.stars++;return true},
  // ---- járat: a világ origójának helye ebben a rajzban (tunLoop), majd a kitöltés a mintával ----
  o(ox,oy){SCN.ox=ox;SCN.oy=oy},
  mkPat(x){if(SCN.pat)return SCN.pat;if(!SCN.ok('tun'))return null;const d=W.document;if(!d||!d.createElement)return null;

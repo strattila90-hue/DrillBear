@@ -41,6 +41,8 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,glow:0},ng:0,lv:{lab:
  skin(c,P,k,x,y,w,h,tm,col,gain){GB().rect(c,P,x,y,w,h,G0().hx(col));const t=GSITE.tex(c,P,k,x,y,w,h,tm,G0().gainH(G0().hx(col),gain));t.alpha=D.SKIN_A;return t},
  // indítóállás (pad.js _dr)
  fPad(){return(c,P,m0,top)=>{const A=D.PAD,R=GB().rect,X=m=>A.X+m-m0,Y=z=>top-z,S=G0();
+  // v8.26: a talapzat és a két feljáró képe (render/frontbld.js); amíg nincs meg, a rajzolt alak, feljárókkal együtt
+  if(W.FRB&&FRB.part(c,P,'lf',X,Y))return;{const q=W.LIFTDATA,w=q.DECK_W,h=q.DECK_H,g=new P.Graphics();for(let f=-1;f<=1;f+=2){g.beginFill(S.hx(q.C.CON));g.drawPolygon([X(f*(w+q.RAMP)),Y(-.05),X(f*w),Y(h),X(f*w),Y(-.05)]);g.endFill()}c.addChild(g)}
   const sl=A.SLAB;R(c,P,X(sl[0]),Y(0),sl[1],sl[2],S.hx(A.SLAB_C));R(c,P,X(sl[0]),Y(-sl[2]),sl[1],.2,0x3a3732);R(c,P,X(sl[0]),Y(0),sl[1],.08,0x7a756b);
   const we=A.WELL;const wz=W.LIFTDATA.DECK_H;R(c,P,X(-.9),Y(wz+.2),1.8,.3,S.hx(we[2]));R(c,P,X(we[0]),Y(wz+.23),we[1],.08,0xd9dde2);
   // a talapzat (render/lift.js deck alakja; a rámpákat a LIFTR.ramps rajzolja): oszlopos homlokfal, sárga-fekete él
@@ -93,8 +95,8 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,glow:0},ng:0,lv:{lab:
  // a C2D kihagyja-e a szerkezetet (ebben a képkockában a Pixi rajzolta)
  drew(k){const S=G0();return!!(S&&S.gOn&&GSITE.on[k])},
  // a HSLAB mélység-dobozai a sütött építmények mögé (GBASE.pre hívja; a C2D GSITE.drew alatt kihagyja őket)
- pre(x,V){const H=W.HSLAB;if(!H||!H.on||!V)return;let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}
-  if(l>=1){const h=W.SCCDATA.HALL,t=W.SCCDATA.TOWER;H.bld(x,V,D.LAB.X+h.X,D.LAB.X+h.X+h.W,h.Z1,3,4,.4);H.bld(x,V,D.LAB.X+t.X,D.LAB.X+t.X+t.W,t.Z1,3,4,.4)}const X=D.PAD.X;H.bld(x,V,X-10,X+10,.5,7,6)}
+ pre(x,V){const H=W.HSLAB,f=W.FRB&&FRB.on;if(!H||!H.on||!V)return;let l=0;try{l=W.SRF?SRF.lv('lab')|0:0}catch(e){}
+  if(l>=1){const h=W.SCCDATA.HALL,t=W.SCCDATA.TOWER;H.bld(x,V,D.LAB.X+h.X,D.LAB.X+h.X+h.W,h.Z1,3,4,.4);H.bld(x,V,D.LAB.X+t.X,D.LAB.X+t.X+t.W,t.Z1,3,4,.4)}const X=D.PAD.X;if(!f)H.bld(x,V,X-10,X+10,.5,7,6)}
 };
 // a sütő-függvények egyszer készülnek (a képkocka nem hoz létre closure-t); a torony neve a szinthez kötött, szintváltáskor készül újra
 GSITE.fL=[];for(let l=0;l<=3;l++){GSITE.fL.push(SCC.fill(l,false));GSITE.fL.push(SCC.fill(l,true))}
