@@ -1,4 +1,4 @@
-/* data/tubes.js – v8.37: a telefonos műszerek a játékkép szélén (TUBD): két összeépített csőműszer (Nyomás–Hő, Raktár–Fej) és a fekvő gázpalack.
+/* data/tubes.js – v8.38: a telefonos műszerek a játékkép szélén (TUBD): két összeépített csőműszer (Nyomás–Hő, Raktár–Fej) és a fekvő gázpalack.
    Méretek CSS képpontban. Szabályok: core/gfx/tubes.js, rajz és működés: render/tubes.js, kinézet: ui/screens/tubes.css. */
 (function(W){
 'use strict';

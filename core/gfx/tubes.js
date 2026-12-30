@@ -1,4 +1,4 @@
-/* core/gfx/tubes.js – v8.37: a képszéli csőműszerek tiszta szabályai (TUBC). Node alatt is fut. Számok: data/tubes.js. */
+/* core/gfx/tubes.js – v8.38: a képszéli csőműszerek tiszta szabályai (TUBC). Node alatt is fut. Számok: data/tubes.js. */
 (function(W){
 'use strict';
 const D=W.TUBD||(typeof require==='function'?require('../../data/tubes.js'):null),fin=v=>typeof v==='number'&&isFinite(v);

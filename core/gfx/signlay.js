@@ -6,7 +6,7 @@
 'use strict';
 const num=v=>+v===+v&&v!==Infinity&&v!==-Infinity?+v:0,cl=v=>v<0?0:v>1?1:v;
 const SLAY={
- // egy tábla helye; o: a rekord, cx: a saját (épület feletti) közepe, top: a saját teteje, w, h: mérete, sw: a kép szélessége, D: SIGNDATA.LAY, z: képpont-szorzó, ins: a képszéli műszerek sávja (v8.37, elhagyható)
+ // egy tábla helye; o: a rekord, cx: a saját (épület feletti) közepe, top: a saját teteje, w, h: mérete, sw: a kép szélessége, D: SIGNDATA.LAY, z: képpont-szorzó, ins: a képszéli műszerek sávja (v8.38, elhagyható)
  place(o,cx,top,w,h,sw,D,z,ins){cx=num(cx);top=num(top);w=Math.max(1e-6,num(w));h=num(h);sw=num(sw);z=num(z)||1;const e=Math.max(D.EDGE,num(ins))*z,vis=(Math.min(sw,cx+w/2)-Math.max(0,cx-w/2))/w;
   o.w=w;o.h=h;o.cx=cx;o.x=w+2*e>sw?(sw-w)/2:Math.max(e,Math.min(sw-w-e,cx-w/2));o.y=Math.max(D.TOP*z,top);o.s=vis>=D.KEEP||!!o.s&&vis>=D.KEEP-D.HYST;o.t=o.s?1:0;return o},
  // ütközés: a géphez (gx) közelebbi tábla marad; L: a rekordok állandó tömbje, n: a darabszáma

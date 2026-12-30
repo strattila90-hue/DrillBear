@@ -12,7 +12,7 @@ let BUS=null;function bus(){if(!BUS||BUS.ac!==AC){const c=AC.createWaveShaper(),
 W.GTKS={
  // k: a kezdő nyomás, 0–1. A hang addig tart, amíg a tartály kiürül
  dur:k=>Math.max(D.BURST_S,D.TAU_S*Math.log(Math.max(1.6,k*D.P_MAX/D.P_EPS))),
- // v8.37: a régi hang GAIN-szerese; nyitáskor ütés és mély dörej, utána éles sziszegés
+ // v8.38: a régi hang GAIN-szerese; nyitáskor ütés és mély dörej, utána éles sziszegés
  vent(k){if(!ok())return;const T=GTKS.dur(k),g=(.55+.45*k)*D.GAIN,o=bus();MX.thud(.16+.12*k,85);layer('lowpass',900,110,.6,Math.min(T,.9),.5*g,o);layer('highpass',4200,2400,.4,T,.34*g,o);layer('bandpass',6200,1500,.7,T,.55*g,o);layer('bandpass',1100,380,.6,T*.8,.3*g,o)},
  full(){if(!ok())return;MX.tone('sine',212,196,.5,.12);MX.tone('triangle',640,590,.35,.05,0,.05);layer('highpass',5200,4200,.5,.5,.06)}
 };

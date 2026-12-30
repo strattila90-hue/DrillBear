@@ -16,7 +16,7 @@ const DESK={s:1,u:1,
  wide:false,wz:1,
  uis(){try{const w=W.innerWidth||0,h=W.innerHeight||0,wd=!!W.VMODE&&VMODE.wide(w,h);const v=wd?VMODE.content(w,h):Math.round(cl(Math.min(w/1000,h/620),1,2)*20)/20;
   /* v8.10: széles kijelző – menü balra, műszerfal jobbra (ui/screens/wide.css). A pult HTML-je is más, ezért váltáskor újrarajzol */
-  {const z=wd?VMODE.zoom(w,h):1,de=document.documentElement;if(z!==DESK.wz||wd!==DESK.wide){const ch=wd!==DESK.wide;DESK.wz=z;DESK.wide=wd;de.style.setProperty('--wz',String(z));de.classList.toggle('wide',wd);if(ch&&DESK._set&&typeof view==='function')try{view()}catch(e){}}}/* laptopon (1366×768) már ~1,25×, 1920×1080-on ~1,55× */
+  {const z=wd?VMODE.zoom(w,h):1,de=document.documentElement;if(z!==DESK.wz||wd!==DESK.wide){const ch=wd!==DESK.wide;DESK.wz=z;DESK.wide=wd;if(W.TUB)TUB.fit();/* v8.38: a csövek a már friss széles / keskeny állapotból döntsenek, különben visszakeskenyítve eltűntek */de.style.setProperty('--wz',String(z));de.classList.toggle('wide',wd);if(ch&&DESK._set&&typeof view==='function')try{view()}catch(e){}}}/* laptopon (1366×768) már ~1,25×, 1920×1080-on ~1,55× */
   const g=Math.round(cl(Math.min(v,h/760),1,2)*20)/20;/* a jobb oldali műszeroszlop a magassághoz igazodik, hogy mind a 4 óra kiférjen */
   if(v!==DESK.u||g!==DESK.g||!DESK._set){DESK.u=v;DESK.g=g;DESK._set=1;document.documentElement.style.setProperty('--uis',String(v));document.documentElement.style.setProperty('--uisG',String(g));document.documentElement.classList.toggle('dsk',v>1.04)}}catch(e){}},
  // ---- HAZA gomb ----

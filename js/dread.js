@@ -42,7 +42,7 @@ const DR={eyes:null,eT:6,ping:0,pT:4,tgt:null,tT:0,ban:null,lastMax:-1,
   if(DR.tgt&&S.depth>6){const c=DR.tgt.c,dx=c.x-S.x,dd=c.d-S.depth,a=Math.atan2(dd,dx),cx=w/2,cy=h/2,mx=w/2-46,my=h/2-46,k=Math.min(mx/Math.max(1e-3,Math.abs(Math.cos(a))),my/Math.max(1e-3,Math.abs(Math.sin(a)))),D=W.DESK,hb=D&&D.hb;let py=cy+Math.sin(a)*k,px=cx+Math.cos(a)*k;
    /* a jobb szélen álló mélységvonalzó (js/gauge.js: bal széle w−64) elé – ne takarják egymást */if((V.h||h)-114>=160&&px>w-RULER_W-26)px=Math.max(46,w-RULER_W-26);
    /* az alsó irányfelirat sávja (DESK.dl) és a HAZA gomb fölött marad, a távolság feliratával együtt */py=Math.min(py,(D&&D.dl>0?D.dl:h-34)-MARK_B);if(hb&&px+MARK_R>hb.x)py=Math.min(py,hb.y-MARK_B);py=Math.max(MARK_R,py);
-   if(W.TUB&&TUB.on){px=TUB.keep(px,w,MARK_R);if(hb)py=Math.min(py,hb.y-MARK_B)}/* v8.37: a képszéli csövek között, a SÁV és a HAZA gomb fölött */
+   if(W.TUB&&TUB.on){px=TUB.keep(px,w,MARK_R);if(hb)py=Math.min(py,hb.y-MARK_B)}/* v8.38: a képszéli csövek között, a SÁV és a HAZA gomb fölött */
    const p=.55+.45*Math.sin(t*3.2),d=DR.tgt.dist;x.save();x.translate(px,py);x.globalAlpha=.55+.35*p;x.fillStyle='rgba(6,20,18,.75)';x.strokeStyle=`rgba(120,255,210,${.6+.4*p})`;x.lineWidth=2;x.beginPath();x.arc(0,0,17,0,7);x.fill();x.stroke();
    x.rotate(a);x.fillStyle='rgba(140,255,220,.9)';x.beginPath();x.moveTo(24,0);x.lineTo(17,-6);x.lineTo(17,6);x.closePath();x.fill();x.rotate(-a);
    x.fillStyle='#bfffea';x.font='bold 18px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText('?',0,6);x.font='bold 10px "JetBrains Mono",ui-monospace,monospace';x.fillStyle='rgba(200,255,235,.9)';x.fillText('~'+(d<1000?Math.round(d/10)*10+' m':nf(d/1000,1)+' km'),0,31);x.restore()}

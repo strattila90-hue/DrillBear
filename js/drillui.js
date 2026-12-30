@@ -223,7 +223,7 @@ CDK.ctTick=function(){if(CDK.vis)ctSfx(ctState())};
 CDK.ctState=ctState;CDK.ctInfo=ctInfo;CDK.CT=CT;
 const NOI={t:'–',s:0};// nincs adat
 // a négy érték mutatója (két kettős órán) rugózva követi a valós értéket (~30 fps, csak ha látszik és változik)
-CDK.gauges=function(dt,force){if(typeof document==='undefined'||!document.querySelectorAll||!CDK.vis)return;if(W.TUB&&TUB.on){TUB.frame(dt||.033,force);return}/* v8.37: telefonon a műszerek a kép szélén */const g=document.getElementById('cIns');if(!W.DIAL||!g||g.classList.contains('mini'))return;
+CDK.gauges=function(dt,force){if(typeof document==='undefined'||!document.querySelectorAll||!CDK.vis)return;if(W.TUB&&TUB.on){TUB.frame(dt||.033,force);return}/* v8.38: telefonon a műszerek a kép szélén */const g=document.getElementById('cIns');if(!W.DIAL||!g||g.classList.contains('mini'))return;
  const D=W.GAU?GAU.DEF:[],I=CDK._I||CDK.insData(),sm=(k,d)=>{let v=0;try{v=cl(num(d.v(),0),0,1.02)}catch(e){}const n=GD.nd[k]==null?v:GD.nd[k]+(v-GD.nd[k])*Math.min(1,(dt||.033)*7);GD.nd[k]=Math.abs(n-v)<.0008?v:n;return GD.nd[k]};
  for(const cv of document.querySelectorAll('.cdk canvas.dG')){const a=cv.getAttribute('data-k'),b=cv.getAttribute('data-b'),da=D.find(q=>q.k===a),db=D.find(q=>q.k===b);if(!da||!db)continue;
   DIAL.draw(cv,da,db,sm(a,da),sm(b,db),I[a]||NOI,I[b]||NOI,force,dt)}

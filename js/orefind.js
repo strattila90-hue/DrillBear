@@ -22,9 +22,9 @@ const OREF={res:null,
  // meddig bírja a páncél a d0–d1 sávban (m); NaN, ha a tetején sem
  safe(d0,d1){const h=H[S.u.h],f=d=>at(d,()=>{const c=calc();return c.Tm<=h[1]*D.HEAT_K&&c.P<=h[2]*D.HEAT_K});if(!f(d0))return NaN;if(f(d1))return d1;for(let i=0;i<24;i++){const m=(d0+d1)/2;if(f(m))d0=m;else d1=m}return d0},
  /* keresés a k alkatrész l. szintjéhez. r: 'dep' telér, 'lay' csak a réteg (gyorsan összejön), 'hard' kemény a fejnek, 'heat' gyenge a páncél, 'ok' nem hiányzik */
- find(k,l){const o=UMTC.mat(l),m=OREF.need(k,l),L=UMTC.lay(LY,o),R=OREF.res={r:'ok',o,k,l,m,n:'',d0:0,d1:0,t:0};if(!(m>1e-6)||!L||OREF.off())return R;
+ find(k,l){const o=UMTC.mat(l),m=OREF.need(k,l),L=UMTC.lay(LY,o),R=OREF.res={r:'ok',o,k,l,m,n:'',d0:0,d1:0,t:0,q:0,s:0};if(!(m>1e-6)||!L||OREF.off())return R;
   R.n=L[0];R.d0=L[1];R.d1=L[2];if(HR[LY.indexOf(L)]>BIT.cap()){R.r='hard';return R}const s=OREF.safe(L[1]+1,L[2]-1);if(!(s>L[1]+1)){R.r='heat';return R}
-  const v=at(L[1]+(s-L[1])*.1,()=>PACE.here(calc())),q=L[5].find(x=>x[0]===o)[1];R.t=C.time(m,q,v);R.r='lay';if(!C.worth(m,q,v))return R;
+  const v=at(L[1]+(s-L[1])*.1,()=>PACE.here(calc())),q=L[5].find(x=>x[0]===o)[1];R.t=C.time(m,q,v);R.r='lay';R.q=q*(L[5].find(x=>x[0]===o)[2]<100?.05:1);/* az olcsó kőzetanyagból a step() is ennyit ad (index.html bk) */R.s=s;if(!C.worth(m,q,v))return R;
   const c=OREF.mark();if(c&&c.o===o&&!C.far(c,S.x,S.depth)){R.r='dep';c.k=k;c.l=l;c.m=c.m*c.g+m;c.g=1-m/c.m;return R}
   // honnan indul a kitérő: a gép helyéről, ha a rétegben van, különben a járatok rétegbe eső pontjától, végül az akna alól
   if(S.depth>=L[1]&&S.depth<=s){AP[0]=S.x;AP[1]=S.depth}else if(!C.anchor(S.tn,L[1],s,S.depth>L[2]?L[2]:Math.max(S.depth,S.max||0),AP)){AP[0]=S.x;AP[1]=L[1]}

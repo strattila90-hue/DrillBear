@@ -39,7 +39,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  add(n,a){S.cg[n]=(S.cg[n]||0)+a}, // fúrás közben ide érkezik minden kitermelt ásvány
  // van-e még tömörítetlen rakomány (kg)
  fresh(){let a=0;for(const n in S.cg)a+=Math.max(0,S.cg[n]-(S.cq[n]||0));return a},
- // v8.37 (tulajdonosi kérés): a cső alatti gombbal menet közben is, bármikor
+ // v8.38 (tulajdonosi kérés): a cső alatti gombbal menet közben is, bármikor
  compress(){
   DEP.clampCq();let fresh=0;for(const n in S.cg)if(S.cg[n]>0){fresh+=S.cg[n]-(S.cq[n]||0);S.cq[n]=S.cg[n]}
   if(fresh<=1e-6){toast('Nincs mit tömöríteni.');return false}

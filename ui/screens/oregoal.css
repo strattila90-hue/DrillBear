@@ -1,0 +1,26 @@
+/* ui/screens/oregoal.css – célsáv a Fúrás lap tetején (ui/screens/oregoal.js) */
+@layer screens{
+#oreG{position:absolute;top:8px;left:8px;z-index:6;display:flex;align-items:stretch;gap:6px;box-sizing:border-box;width:min(calc(100% - 16px),340px);height:48px;padding:2px;border:1px solid var(--c-bronze-700);border-radius:10px;background:rgba(24,17,12,.88)}
+#oreG.sf{top:auto;bottom:calc(var(--hb,0px) + 14px);width:min(calc(100% - 72px),340px)}
+#oreG.sf.up{bottom:calc(var(--hb,0px) + 86px)}
+html.uiz #oreG.sf{bottom:calc(var(--hb,0px)/var(--uiz,1) + 14px)}
+html.uiz #oreG.sf.up{bottom:calc(var(--hb,0px)/var(--uiz,1) + 86px)}
+/* alacsony kijelzőn az épület gombja fölött a gépre lógna: ott kimarad */
+@media (max-height:700px){#oreG.sf.up{display:none}}
+/* v8.38: telefonon a képszéli csövek közé, a gázpalack alá (ui/screens/tubes.css); szűk helyen érckép nélkül */
+html.tub #oreG:not(.sf){top:92px;left:66px;right:66px;width:auto;max-width:340px;margin-inline:auto}
+@media (max-height:720px){html.tub #oreG:not(.sf){top:54px}}
+@media (max-width:340px){html.tub #oreG:not(.sf) .ogI>:first-child:not(.ogT){display:none!important}html.tub #oreG:not(.sf) .ogG{padding:0 6px;font-size:13px}}
+#oreG[hidden]{display:none}
+.ogI{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--c-parchment-100);text-align:start;cursor:pointer;overflow:hidden}
+.ogI>i:first-child{flex:none;margin:0!important}
+.ogT{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ogT b,.ogT small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ogT b{font:600 14px/1.2 var(--font-body)}
+.ogT small{font:400 13px/1.2 var(--font-body);color:var(--c-parchment-300,var(--c-parchment-400))}
+.ogP{position:absolute;left:6px;right:6px;bottom:1px;height:3px;border-radius:2px;background:#0009}
+.ogP i{display:block;height:3px;border-radius:2px;background:var(--ok)}
+.ogG{flex:none;max-width:52%;min-height:44px;height:44px;padding:0 12px;font-size:15px;line-height:1.05;white-space:normal}
+body.cin #oreG,body.rgOn #oreG{display:none}
+html.uiz #oreG{zoom:var(--uiz,1)}
+}

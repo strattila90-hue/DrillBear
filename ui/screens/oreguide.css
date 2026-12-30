@@ -1,0 +1,16 @@
+/* ui/screens/oreguide.css – a rávezetés buboréka (ui/screens/oreguide.js) */
+@layer screens{
+#oreT{position:fixed;z-index:75;box-sizing:border-box;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:12px 14px 8px;border:2px solid var(--c-copper-300);border-radius:12px;background:var(--c-leather-800);color:var(--c-parchment-100);box-shadow:0 8px 24px rgba(0,0,0,.6);animation:oreT .25s ease-out}
+#oreT p{margin:0 0 6px;font:500 15.5px/1.35 var(--font-body)}
+#oreT em{font-style:normal;color:var(--ok);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#oreT>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#oreT .otN{min-height:44px;margin:0;padding:0 4px 0 0;border:0;background:none;color:var(--c-parchment-400);font:400 13.5px/1.2 var(--font-body);text-align:start;cursor:pointer}
+#oreT .otY{min-height:44px;padding:0 18px;font-size:16px}
+#oreT>i{position:absolute;left:var(--ax,50%);width:14px;height:14px;margin-left:-8px;background:var(--c-leather-800);border:solid var(--c-copper-300);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#oreT.up>i{bottom:-9px}
+#oreT.dn>i{top:-9px;transform:rotate(225deg)}
+@keyframes oreT{from{opacity:0;translate:0 6px}}
+@media (prefers-reduced-motion:reduce){#oreT{animation:none}}
+/* a „?” lapján: az útmutató újra */
+#sciMap .smL .smAg{flex:none;min-height:44px;margin-inline-start:auto;font-size:14px}
+}

@@ -8,7 +8,7 @@ W.DQKR={draw(V){if(!V||!(V.K>0)||!W.DQK||!DQK.live())return;const q=DQK.mark();i
   x.save();if(X>-40&&X<V.w+40&&Y>-40&&Y<h+40){if(!gl)gl=glow();const r=M.R*K*(1.7+.2*p);x.drawImage(gl,X-r,Y-r,2*r,2*r);x.globalAlpha=.9-.5*p;x.lineWidth=Math.max(1.5,.12*K);x.strokeStyle='#ffe9a8';x.beginPath();x.arc(X,Y,M.R*K*(1.1+.7*p),0,6.2832);x.stroke()}
   x.restore()},
  // a kijelzők rétegében (a homály fölött, valódi képpontokban; V.h a látható magasság)
- hud(V){if(!off||!W.DQK||!DQK.live())return;const q=DQK.mark();if(!q)return;const x=V.x,I=W.TUB?TUB.ins():0/* a képszéli csövek (v8.37) */,E=M.EDGE+I,h=V.h,p=.5+.5*Math.sin(V.ts/1000*2*Math.PI/M.PER);x.save();{const dx=q.x-S.x,dy=q.d-S.depth,sd=Math.abs(dx)>=W.DAYQ.R_M,r=sd?dx>0:true,ax=r?V.w-E:E,ay=h*M.AT,z=10+2*p,a=Math.round(Math.abs(dx)),b=Math.round(Math.abs(dy)/10)*10;
+ hud(V){if(!off||!W.DQK||!DQK.live())return;const q=DQK.mark();if(!q)return;const x=V.x,I=W.TUB?TUB.ins():0/* a képszéli csövek (v8.38) */,E=M.EDGE+I,h=V.h,p=.5+.5*Math.sin(V.ts/1000*2*Math.PI/M.PER);x.save();{const dx=q.x-S.x,dy=q.d-S.depth,sd=Math.abs(dx)>=W.DAYQ.R_M,r=sd?dx>0:true,ax=r?V.w-E:E,ay=h*M.AT,z=10+2*p,a=Math.round(Math.abs(dx)),b=Math.round(Math.abs(dy)/10)*10;
    if(a!==ta){ta=a;t1=DPT.fmt(a)}if(b!==tb||(dy>0)!==dn){tb=b;dn=dy>0;t2=DPT.fmt(b)}
    x.globalAlpha=1;x.lineJoin='round';x.textAlign=r?'right':'left';x.textBaseline='middle';x.font='bold 13px sans-serif';x.strokeStyle='#2a1604';const tx=r?V.w-10-I:10+I;
    if(sd){const u=dx>0?1:-1;x.beginPath();x.moveTo(ax+u*z*1.5,ay);x.lineTo(ax-u*z*.6,ay-z);x.lineTo(ax-u*z*.6,ay+z);x.closePath();x.lineWidth=4;x.stroke();x.fillStyle='#ffd070';x.fill();x.lineWidth=4;x.strokeText(t1,tx,ay+24);x.fillStyle='#fff3d0';x.fillText(t1,tx,ay+24)}

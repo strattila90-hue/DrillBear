@@ -1,4 +1,4 @@
-/* render/tubes.js – v8.37: a telefonos műszerek a játékkép szélén (TUB, tulajdonosi döntés). Bal oldalt a nyomás és a hő, jobb oldalt a raktár és a fúrófej
+/* render/tubes.js – v8.38: a telefonos műszerek a játékkép szélén (TUB, tulajdonosi döntés). Bal oldalt a nyomás és a hő, jobb oldalt a raktár és a fúrófej
    egy-egy közös, középen osztott csőben; felül a fekvő gázpalack (koppintásra leereszt). A csőre koppintva a régi, élő képes kettős óra nyílik meg nagyban (DIAL).
    A keret, az üveg és a folyadék egyszer sül; képkockánként csak a változott cső rajzolódik, foglalás nélkül. Az értékek a CDK.insData-ból jönnek.
    Számok: data/tubes.js, szabályok: core/gfx/tubes.js, kinézet: ui/screens/tubes.css. */
@@ -42,7 +42,7 @@ const TUB={on:false,open:-1,go:0/* a prés még ennyi ideig dolgozik, mp */,T,
  // a jelek helye: a csövek között (a „?” jel, a napi rengés és a telér nyila)
  keep(x,w,r){return TUB.on?C.keep(x,w,r):x},
  ins(){return TUB.on?D.INSET:0},
- /* v8.37 (tulajdonosi döntés): a csövek alján egy-egy alacsony gomb, bármikor nyomható: balra a nyomáscsökkentés (GTK.tap), jobbra a raktár tömörítése (DEP.compress) */
+ /* v8.38 (tulajdonosi döntés): a csövek alján egy-egy alacsony gomb, bármikor nyomható: balra a nyomáscsökkentés (GTK.tap), jobbra a raktár tömörítése (DEP.compress) */
  btn(i){const k=i?'press':'vent';return`<button type="button" class="du-ctl tuV" id="${i?'tuP':'tuV'}" aria-label="${i?L(D.LAB.press):W.I18N&&I18N.lang!=='hu'?'Pressure relief':'Nyomáscsökkentés'}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></i></button><span class="tbN">${L(D.LAB[k])}</span>`},
  html(){let h='';for(let i=0;i<2;i++){const k=D.PAIR[i];h+=`<div class="tbT tb${i?'R':'L'}" id="tb${i}"><button type="button" class="du-ctl tbO" aria-label="${L(D.LAB[k[0]])} · ${L(D.LAB[k[1]])}"><canvas></canvas></button>${BTN(i)?TUB.btn(i):''}${lab(k[0])}${lab(k[1])}</div>`}
   return h+(W.GTK?`<button type="button" class="du-ctl tbG" id="tbG" aria-label="${W.I18N&&I18N.lang!=='hu'?'Blow off the gas tank':'Gáztartály lefúvatása'}"><canvas></canvas><b id="tbGV"></b></button>`:'')},

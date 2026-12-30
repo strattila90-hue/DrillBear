@@ -44,7 +44,7 @@ const MX={cl:0,up:0/* az első lépés megvolt-e */,pc:0,snd:{},
  sound(k){try{
   if(k==='retract'){MX.hum(140,210,.9,.05,16);MX.tone('sawtooth',320,170,.8,.03,900);MX.noise(5200,2600,.5,.06,1.2,.1);MX.thud(.2,120,.9)}
   else if(k==='close'){MX.hum(70,150,1.35,.1,9);MX.noise(300,160,1.3,.1,.7,0,true);MX.noise(7000,3500,.6,.08,1.1,.05);MX.tone('sawtooth',110,60,1.2,.04,300)}
-  else if(k==='press'){MX.hum(70,190,.75,.16,10);MX.noise(420,150,.75,.18,.8,0,true);MX.thud(.6,85,.72);MX.noise(5200,1800,.45,.14,.8,.78)}// v8.37: a raktár tömörítése: hidraulika, koppanás, levegő
+  else if(k==='press'){MX.hum(70,190,.75,.16,10);MX.noise(420,150,.75,.18,.8,0,true);MX.thud(.6,85,.72);MX.noise(5200,1800,.45,.14,.8,.78)}// v8.38: a raktár tömörítése: hidraulika, koppanás, levegő
   else if(k==='locked'){MX.thud(.45,80);MX.noise(7500,3000,.55,.12,1.1,.12);MX.tone('square',900,700,.07,.05,2200,.04)}
   else if(k==='unlock'){MX.thud(.3,100);MX.noise(7000,3200,.45,.1,1.1,.05);MX.hum(150,70,1.2,.09,9,.15)}
   else if(k==='retr-out'){MX.hum(200,150,.9,.05,16);MX.tone('sawtooth',170,330,.8,.03,900);MX.noise(5200,2400,.4,.06,1.2);MX.thud(.18,110,.85)}

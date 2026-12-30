@@ -28,7 +28,7 @@ const GTK={on:false/* a szelep nyitva */,t:0/* nyitás óta, mp */,k0:0/* a lef�
   const a=C.stage(g.p);g.p=C.fill(g.p,dt,W.DRV?DRV.gasAt(S.x,S.depth):0);if(a<2&&C.stage(g.p)===2)GTK.filled()},
  filled(){try{if(W.GTKS)GTKS.full()}catch(e){}try{if(W.FEEL)FEEL.hap([40,50,40])}catch(e){}
   msg('{i:cloud} Megtelt a gáztartály: a fúrás 20%-kal lassabb. Koppints rá!',GTK.said);GTK.said=true},
- // a nyomáscsökkentés gombja (v8.37, tulajdonosi döntés): bármikor nyomható, üres tartálynál is rövidet fúj, és a járat gázát is kiszellőzteti
+ // a nyomáscsökkentés gombja (v8.38, tulajdonosi döntés): bármikor nyomható, üres tartálynál is rövidet fúj, és a járat gázát is kiszellőzteti
  tap(){if(!GTK.live()||W.GM&&GM.paused()||GTK.on)return false;GTK.on=true;GTK.t=0;GTK.k0=C.frac(GTK.st().p);
   try{if(W.GTKS)GTKS.vent(GTK.k0)}catch(e){}try{if(W.FEEL)FEEL.hap([25,15,180])}catch(e){}
   try{if(W.DRV)DRV.vent(true)}catch(e){}try{if(W.MOB)MOB.kick()}catch(e){}return true},
