@@ -1,4 +1,4 @@
-/* DrillBear v8.25 – a bázis homokos udvara a távlattal: méretek, képek, tárgyak helye. Csak adat, fagyasztva.
+/* DrillBear v8.26 – a bázis homokos udvara a távlattal: méretek, képek, tárgyak helye. Csak adat, fagyasztva.
    Képletek: core/gfx/yard.js (YRDC); rajz: render/yard.js (SYARD); a képeket a tools/yard/ref.py készíti a tulajdonos mintaképéből (a H, D, TILE, ZT, STRIP számai azonosak).
    Távlat: a szem H magasan, D távol van a gépek síkjától; ami y méterrel hátrébb áll, az a képen z = H·y/(D+y) magasan, D/(D+y) méretben látszik. */
 (function(W){

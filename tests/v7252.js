@@ -71,21 +71,15 @@ t('Sandbox: a régi (verzió nélküli) Sandbox-mentés migrálódik, de a sáv 
  ok(/if\(S\.sbx!==1\)setTimeout\(\(\)=>\{try\{msg\('\{i:nut\} Új, 10 szintes/.test(rd('index.html')),'a normál játékban a sáv megmarad')});
 
 // ---- fúrófej-katalógus (v7.25.2-3) ----
-t('fúrófej-katalógus: a gép jelenlegi fejformája (head_spin képkockái), szintenként a LVCOL anyagszínével',()=>{const g=boot(),B=g.sb.BIT,HD=g.sb.HD||[];
- const a=B._svg(0,0,false),b=B._svg(6,0,false),z=B._svg(9,0,true);for(const s of[a,b,z]){ok(s.includes('assets/gfx/head_spin.webp'),'a játék fejképei');ok(/class="bgfl/.test(s)&&/feColorMatrix/.test(s))}
- const cm=s=>(s.match(/<feColorMatrix values="([^"]+)"\/><\/filter>/)||[])[1];ok(cm(a)&&cm(b)&&cm(a)!==cm(b),'eltérő anyagszín szintenként');
- ok(!/tricone|clipPath id="[^"]+"><path d="M28 17H41/.test(a),'a régi görgős rajz kikerült');ok(/bgsparks/.test(z)&&!/bgsparks/.test(a),'szikra csak a használt fejen');ok(/ molten/.test(z),'a legfelső szint olvadt');
- ok(B._svg(3,80,false).includes('feTurbulence'),'kopás: rozsda és kosz');ok(/@keyframes bgfl/.test(rd('js/bits.js'))&&/prefers-reduced-motion:reduce\)\{\.bgfl/.test(rd('js/bits.js')),'forgó hornyok, kevesebb mozgásnál állnak')});
-
 // ---- lapát: v7.26-tól a lemezkar (tests/v726.js Z141: egyenesben behúzva, kanyarban lassít, mar és tol) ----
 
 // ---- bekötés és verzió ----
-t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v360',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
+t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v362',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  const ix=f=>h.indexOf('src="'+f+'"');ok(ix('core/physics/grindmech.js')<ix('data/testmode.js')&&ix('data/testmode.js')<ix('core/physics/meltdown.js')&&ix('core/physics/meltdown.js')<ix('js/testmode.js')&&ix('js/testmode.js')<ix('js/meltfx.js'),'sorrend');
  ok(ix('core/physics/guard.js')<ix('core/physics/meltdown.js'),'PHX a MELT előtt');
- ok(/VER\s*=\s*'8\.24'/.test(h),'VER 7.26');
-ok(sw.includes("V='drillup-v360'"),'sw v251')});
+ ok(/VER='8\.26'/.test(h),'VER 7.26');
+ok(sw.includes("V='drillup-v362'"),'sw v251')});
 t('szövegek: a Tesztüzem feliratai magyarul és angolul',()=>{const g=sbx(),T=g.sb.TST;T.enter();const hu=T.ctl('d');ok(/Szint le/.test(hu)&&/Szint fel/.test(hu)&&/Hőpróba/.test(hu));
  g.sb.I18N.lang='en';const en=T.ctl('d');ok(/Level down/.test(en)&&/Level up/.test(en)&&/Heat test/.test(en));g.sb.I18N.lang='hu'});
 

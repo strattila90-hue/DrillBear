@@ -7,7 +7,6 @@
 /* Műhely: a fejlesztés gomb a görgethető terület aljához tapad, amíg a kártya látszik (mindig elérhető) */
 .bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08}
 /* ===== v5.72 lánctalp-fül (tracks.js) ===== */
-.wsT button{font-size:clamp(11.5px,3.4vw,14px)!important;padding-left:2px!important;padding-right:2px!important}
 .tkHero{display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,#2a221a,#15110d)!important}
 .tkPrev{width:100%;display:flex;justify-content:center;padding:6px 0 2px}
 .tkPrev .tkSvg{width:min(100%,320px);height:auto}
@@ -51,17 +50,7 @@
 .tkRow .tkTx>.mu{font-size:12px;line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
 .tkRow .b{min-width:84px;padding:8px 8px}
 .wsx .tkSk{margin-top:4px}
-/* ---- v5.94 Műhely: egy képernyő, ikonos alfülek ---- */
-#v .wsT{gap:2px;margin:-6px 0 8px}
-#v .wsT button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 6px!important;font:700 12px/1.1 var(--ui-font)!important;letter-spacing:.01em}
-#v .wsT button .icn{width:22px;height:22px}
-#v .wsT button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-/* v7.91 (tulajdonos): a kiválasztott fül élénk (a gomb alapstílusa rétegen kívül van, ezért !important): rézlap, arany keret és felirat, fény; a többi fül marad sötét vas */
-#v .wsT .du-btn--tab.on{--btn-top:#8a5c26!important;--btn-bot:#3f2a12!important;--btn-edge:var(--ws-sel)!important;--btn-ink:#ffe7a8!important;color:#ffe7a8!important;box-shadow:var(--sh-sunk),var(--sh-hi),inset 0 0 0 1px var(--ws-sel),inset 0 -3px 0 var(--ws-sel),0 0 12px var(--ws-glow)!important}
-#v .wsT .du-btn--tab.on .icn{color:var(--ws-sel)!important}
-#v .wsDot{top:3px;right:calc(50% - 20px)}
-#v .wsQ{margin-bottom:8px;padding:6px 8px}
-#v .wsQb{font-family:var(--ui-font)}
+/* ---- v5.94: a tervrajz és az alkatrészlista (v8.25 óta csak a Tesztüzemben; a Műhely stílusa: wsparts.css, bittree.css) ---- */
 .bpg{display:flex;flex-direction:column;gap:8px}
 .bpL{display:flex;flex-direction:column;gap:8px;min-width:0}
 #v .bpw{position:relative;margin:0;padding:6px}
@@ -112,9 +101,6 @@
 @media (min-width:900px){#v .tkMore{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}#v .tkMore>*{margin:0!important}#v .tkMore>.tkForge{grid-column:1/-1}#v .tkHero{grid-template-columns:260px 1fr}#v .tkHero .tkPrev .tkSvg{width:250px}#v .tkIc .tkSvg{width:84px}}
 /* v5.97: keskeny telefonon (≤ 400 px) a rendszer-csempék felirata kiférjen („Meghajtás”, „Generátor”, ne „Megh…”) */
 @media (max-width:400px){#v .tkIc .tkSvg{width:48px}#v .tkRow{gap:6px;padding:8px!important}#v .bpc{column-gap:5px;padding:6px 5px;font-size:11.5px}#v .bpc b{width:24px;height:24px}#v .bpc b .icn{width:16px;height:16px}}
-.wsT{display:flex;gap:4px;margin:-4px 0 10px;border-bottom:1px solid #4a3a28}
-.wsT button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9a585;font:700 14px var(--hd-font);padding:10px 4px 8px;cursor:pointer}
-.wsT button.on{color:#ffc65a;border-bottom-color:#ffb02e}
 .bpw{position:relative;border-radius:12px;padding:10px;margin-bottom:8px;background:
  radial-gradient(circle at 9px 9px,#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 9px) 9px,#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),
  radial-gradient(circle at 9px calc(100% - 9px),#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#e8c38a 0 2px,#5a3d1c 2.6px,transparent 3.2px),
@@ -176,15 +162,6 @@
 .bpo{margin-bottom:6px}
 .bpcs{margin-bottom:8px}
 .bpd{padding:10px 12px}
-.wsT button{position:relative}
-.wsDot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--lamp-bad);box-shadow:var(--lamp-ring)}
-.wsQ{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 8px 7px 10px;border-radius:12px;border:1px solid #6a5028;background:linear-gradient(165deg,#3a2a16,#1e160d)}
-.wsQc{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 9px;font-size:12px;color:#e8d9b8}
-.wsQi{white-space:nowrap}
-.wsQi.bad,.wsQi.mu{white-space:normal;font-size:11px}
-.wsQb{flex:none;margin:0!important;padding:7px 12px;display:flex;flex-direction:column;align-items:center;line-height:1.15;background:linear-gradient(#ffcd5a,#e8860f);color:#2a1604;font-weight:700}
-.wsQb small{font-size:11px;font-weight:700}
-.wsQb:disabled{opacity:.45}
 .wsS{padding:6px 12px}
 .wsR{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,220,170,.08)}
 .wsR:last-child{border-bottom:0}
@@ -208,7 +185,6 @@
 .bpbuy:disabled{opacity:.45}
 /* v7.24 F: Műhely – a fülek és a gyorsszerviz állnak, alattuk a tartalom görög; a Gépészet tetején a rajz teljes szélességben, a saját arányában (a kép az elsődleges) */
 #v.wsv{display:flex;flex-direction:column;overflow:hidden}
-#v.wsv>.wsT,#v.wsv>.wsQ{flex:none}
 #v.wsv>.wsB{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #v.wsv .wsG>.bpg{display:flex;flex-direction:column;gap:6px}
 #v.wsv .wsG .bpL{display:flex;flex-direction:column;gap:6px}
@@ -299,10 +275,6 @@
 #v.wsv .bpfix{min-height:44px;padding:4px 10px}
 #v.wsv .bplk{margin:0 0 0 6px!important;min-height:44px;padding:4px 10px}
 /* gyorsszerviz: egy sor, a gomb a jobb szélen */
-#v.wsv .wsQ{margin:0 0 6px;padding:4px 6px 4px 10px}
-#v.wsv .wsQc{font-size:12px}
-#v.wsv .wsQb{flex-direction:row;gap:6px;min-height:44px;padding:6px 10px}
-#v.wsv .wsQb small{font-size:12px}
-@media (max-height:700px){#v.wsv .wsT{margin:-6px 0 6px}#v.wsv .wsT button{padding-top:3px!important;padding-bottom:3px!important;min-height:44px;gap:1px!important}#v.wsv .wsT button .icn{width:18px;height:18px}#v.wsv .wsQ{margin-bottom:4px;padding-top:2px;padding-bottom:2px}#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}#v.wsv .wsG .bpw{padding:19px 6px 6px}#v.wsv .bpbox{width:92%;margin:0 auto}#v.wsv .wsG .bpi{max-height:26px}#v.wsv .wsG .bpc small.bpst{margin:0}#v.wsv .bph{gap:6px}#v.wsv .bpbuy{min-height:44px;padding:3px 10px}#v.wsv .wsG .bpd{padding:4px 8px}#v.wsv .bpx>summary{min-height:28px}}
+@media (max-height:700px){#v.wsv .wsG .bpfx{display:none}#v.wsv .wsG>.bpg,#v.wsv .wsG .bpL{gap:4px}#v.wsv .wsG .bpc{min-height:44px}#v.wsv .wsG .bpw{padding:19px 6px 6px}#v.wsv .bpbox{width:92%;margin:0 auto}#v.wsv .wsG .bpi{max-height:26px}#v.wsv .wsG .bpc small.bpst{margin:0}#v.wsv .bph{gap:6px}#v.wsv .bpbuy{min-height:44px;padding:3px 10px}#v.wsv .wsG .bpd{padding:4px 8px}#v.wsv .bpx>summary{min-height:28px}}
 @media (min-width:900px){#v.wsv .wsG>.bpg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
 @keyframes bpdFl{0%{opacity:1;filter:brightness(2.4) drop-shadow(0 0 14px var(--g))}100%{filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 8px var(--g))}}

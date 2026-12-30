@@ -1,4 +1,4 @@
-/* DrillUp Core Quest – lánctalp-fejlesztés (Műhely -> Lánctalp fül) és a kettéosztott futómű.
+/* DrillUp Core Quest – lánctalp-fejlesztés (Műhely, a lánctalp Részletek lapja) és a kettéosztott futómű.
    • A gépnek két lánctalp-egysége van (hátsó és első forgóváz), a csuklós szakasz alatt réssel – a rajz (vart.js) ezt kérdezi le: TRK.units().
    • Összetétel (anyag): tapadás, kopásállóság, felszíni sebesség, hőtűrés. Sorban vásárolható; a Tűzhegy lángjában kovácsolt lánctalpat
      nem lehet megvenni: a Hamuúr adja ajándékba (TRK.gift()), utána a Műhelyben öt szinten tovább kovácsolható.
@@ -22,7 +22,7 @@ const SKIN=[
  {n:'Versenypiros',c:'#d24030',hub:'#ff5a3a',p:9000},
  {n:'Izzó hamu',c:'#ff7a2a',hub:'#ff9a3a',glow:1,ash:1}];
 const FORGE=[90000,160000,260000,400000,600000];
-const STEEL='#8a96b4';// v8.27: a gyári lánctalp sötét, kékes acél (a tulajdonos mintaképe)
+const STEEL='#8a96b4';// v8.26: a gyári lánctalp sötét, kékes acél (a tulajdonos mintaképe)
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const tr=s=>{try{return W.I18N&&I18N.tr?I18N.tr(s):s}catch(e){return s}};
 // v6.15 A: a kovácsolt izzás színei (9 fokozat) – képkockánként nincs új szöveg
@@ -55,7 +55,7 @@ const TRK={MAT,SKIN,FORGE,
  done(m){try{msg(m)}catch(e){}try{if(W.clank)clank(.5)}catch(e){}try{save()}catch(e){}try{view()}catch(e){}},
  // ---- a Hamuúr ajándéka ----
  gift(){const o=TRK.st();if(o.ash)return false;o.ash=1;if(!o.own.includes(4))o.own.push(4);o.m=4;if(!o.sko.includes(5))o.sko.push(5);o.sk=5;S.tk=0;TRK.flash=1;
-  try{msg('{i:gift} '+tr('A Hamuúr ajándéka')+': '+tr('Tűzhegy lángjában kovácsolt lánctalp')+' – '+tr('felszerelve. A Műhely {i:arr} Lánctalp fülön tovább kovácsolható.'))}catch(e){}try{save()}catch(e){}return true},
+  try{msg('{i:gift} '+tr('A Hamuúr ajándéka')+': '+tr('Tűzhegy lángjában kovácsolt lánctalp')+' – '+tr('felszerelve. A Műhelyben, a lánctalp részleteinél tovább kovácsolható.'))}catch(e){}try{save()}catch(e){}return true},
  // ---- műhely-fül ----
  html(){const o=TRK.st(),b=TRK.isBase(),k=TRK.disc(),m=TRK.mat(),sk=TRK.skin(),pc=v=>Math.round((v-1)*100);
   let wNew=false;try{wNew=!!W.WEAR&&WEAR.tk()<.05}catch(e){}/* v5.95: új lánctalpnál a kopás-sor a fejlécbe kerül (nincs külön kártya -> nincs görgetés) */
@@ -67,7 +67,7 @@ const TRK={MAT,SKIN,FORGE,
   let later='',nl=0,rows='';/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
    let btn;if(cur)btn=`<button class="du-btn du-btn--primary b" disabled>{i:check} ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="du-btn du-btn--primary b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
-   else if(q.ash)btn=`<button class="du-btn du-btn--primary b" disabled>{i:lock} ${tr('Csak ajándékba')}</button>`;else btn=`<button class="du-btn du-btn--secondary b g${b&&p<=S.cash&&prevOk?' ntf':''}" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${W.WSP?WSP.amt(ft(p)):ft(p)}</button>`;
+   else if(q.ash)btn=`<button class="du-btn du-btn--primary b" disabled>{i:lock} ${tr('Csak ajándékba')}</button>`;else btn=`<button class="du-btn du-btn--secondary b g${b&&p<=S.cash&&prevOk?' ntf':''}" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
    const row=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
    <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopásarány')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
    if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))rows+=row;else{later+=row;nl++}});
@@ -78,7 +78,7 @@ const TRK={MAT,SKIN,FORGE,
    h+=`<div class="card tkForge"><b>{i:flame} ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
    ${nx?`<button class="du-btn du-btn--secondary b g${b&&p<=S.cash?' ntf':''}" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} {i:check}</b></div>`}</div>`}
   const skH=`<div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
-   return`<button class="du-btn du-btn--tab tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'{i:check}':tr('megvan')):W.WSP?WSP.amt(ft(s.p||0)):ft(s.p||0)}</small></button>`}).join('')+'</div>';
+   return`<button class="du-btn du-btn--tab tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'{i:check}':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
   h+=W.BP&&BP.acc?BP.acc('skin',`{i:palette} <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
   h+='</div>';
   if(!b)h+=`<div class="mu bad">${tr('Anyagcsere és kovácsolás csak a bázison.')}</div>`;

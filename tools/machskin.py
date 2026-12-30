@@ -41,7 +41,7 @@ def matt(a,ember=False):
     """v8.26 (tulajdonosi kérés): matt, poros fém – a csillanás tompább, a szín kicsit fakóbb; a saját fényű erek (telített és világos) érintetlenek"""
     c=a[...,:3];L=c@np.array([.3,.59,.11]);mx=c.max(-1);g=np.clip((mx-.62)/.2,0,1)*np.clip((mx-c.min(-1)-.5)/.2,0,1);g=np.clip((mx-.6)/.2,0,1) if ember else g;t=np.where(L>.42,.42+.3*np.tanh((L-.42)/.42),L);q=(L[...,None]+(c-L[...,None])*.8)*(t/np.maximum(L,1e-3))[...,None]*np.array([1.,.985,.96]);o=a.copy();o[...,:3]=q+(c-q)*g[...,None];return o
 def dusk(a,l):
-    """v8.27 (a tulajdonos mintaképe): sötétebb, szürkésbarna gép; az 1–3. szint a leginkább, az izzó és türkiz részek érintetlenek"""
+    """v8.26 (a tulajdonos mintaképe): sötétebb, szürkésbarna gép; az 1–3. szint a leginkább, az izzó és türkiz részek érintetlenek"""
     c=a[...,:3];L=c@np.array([.3,.59,.11]);ke=np.clip((c.max(-1)-.72)/.15,0,1)*np.clip((c.max(-1)-c.min(-1)-.4)/.2,0,1);ke=ke*(l>2);s,k=((.50,.70),(.60,.76),(.70,.80))[l] if l<3 else (.85,.86);d=(L[...,None]+(c-L[...,None])*s)*k;o=a.copy();o[...,:3]=np.clip(d*(1-ke[...,None])+c*ke[...,None],0,1);return o
 def save(a,n,q):a=dusk(matt(np.clip(a,0,1),n[1:]=='10'),int(n[1:])-1);Image.fromarray((np.clip(a,0,1)*255).round().astype('uint8')).save(f'{OUT}/{n}.webp',quality=q,method=6,alpha_quality=92)
 def flat(l):   # test

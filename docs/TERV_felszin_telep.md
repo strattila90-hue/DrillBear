@@ -2,8 +2,8 @@
 
 A tulajdonos két mintaképe és a jóváhagyott látványterv alapján. A játékmenet, a mentés, a műszerfal és a feliratok nem változnak; minden lépés után képek és jóváhagyás.
 
-1. **Udvar és távlat – kész (v8.25).** Homokos udvar, hátrafutó vágányok, konténerek, csarnokok, víztornyok, távoli gyársor. A hegyek és az erdő csak a bázison tűnik el. A kőzet a barna festmény.
-2. **Épületek – kész (v8.25).** Új, tetős irányítóközpont, alkatrészraktár, személyzeti épület és energetikai központ, nappali rajzzal és éjjeli saját fénnyel; a koppintás és a mozgó részek megmaradtak.
+1. **Udvar és távlat – kész (v8.26).** Homokos udvar, hátrafutó vágányok, konténerek, csarnokok, víztornyok, távoli gyársor. A hegyek és az erdő csak a bázison tűnik el. A kőzet a barna festmény.
+2. **Épületek – kész (v8.26).** Új, tetős irányítóközpont, alkatrészraktár, személyzeti épület és energetikai központ, nappali rajzzal és éjjeli saját fénnyel; a koppintás és a mozgó részek megmaradtak.
 3. **Daru, árnyékok, gép – KÉSZ.** Rácsos, kékes acél daru (3 m-rel alacsonyabb), vetett árnyékok, mattabb gép; a 10 páncélszint megkülönböztethető marad (`render/gantry.js`, `render/machskin.js`, `render/machbake.js`).
 4. **Éjszaka, időjárás, mérés – KÉSZ.** A kinézet és a távlat a mintaképhez igazítva, éjjeli ablakfények, tócsák, hótakaró (`render/yardwx.js`, `tools/yard/ref.py`).
 

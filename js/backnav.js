@@ -43,6 +43,8 @@ const STEP=[
  ()=>{const e=!root()&&id('pnPop');if(e)e.remove();return !!e},
  ()=>{if(root())return false;if(hide('cxCard')||hide('awCard'))return true;if(shown('srfCard')){if(W.SRF&&SRF.close)SRF.close();return hide('srfCard')||true}if(shown('stoCard')){STO.close();return true}return false},
  ()=>!root()&&typeof sheetT!=='undefined'&&!!sheetT&&(shT(sheetT),true),
+ // Műhely: felugró lap › alkatrész › teljes gép
+ ()=>{if(root()||typeof tab==='undefined'||tab!==1||!W.BP)return false;if(BP.sheet){BP.more();return true}if(BP.sub==='g'&&!BP.all&&!(W.TST&&TST.on)){BP.whole();return true}return false},
  ()=>!root()&&typeof tab!=='undefined'&&tab!==0&&(tab=0,view(),true),
  ()=>!root()&&!!(W.ZM&&ZM.t>1)&&(ZM.t=1,true),
  ()=>!root()&&(showMM(),true)

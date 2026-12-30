@@ -92,7 +92,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
    v[o]=x;v[o+1]=y-up;v[o+2]=x;v[o+3]=y+dn;uv[o]=u;uv[o+1]=D.UV_EPS;uv[o+2]=u;uv[o+3]=vb-D.UV_EPS;if(y-up<ym)ym=y-up;if(y+dn>yb)yb=y+dn;if(mm>=m1){i++;break}}
   for(let j=i;j<N;j++){const o=j*4,p=(i-1)*4;v[o]=v[p];v[o+1]=v[p+1];v[o+2]=v[p+2];v[o+3]=v[p+3];uv[o]=uv[p];uv[o+1]=uv[p+1];uv[o+2]=uv[p+2];uv[o+3]=uv[p+3]}
   Sb.vb.update();Sb.ub.update();Sb.me.visible=true;if(yb>GBASE.yb)GBASE.yb=yb;return ym},
- roadBand(V,hill,mL,mR,day){const R=W.SCNDATA&&SCNDATA.ROAD,Sb=GBASE.road,S=G0();if(!Sb)return;Sb.me.alpha=GBASE.turf.me.alpha;/* v8.27: az udvaron nincs aszfaltút */if(!R||!W.SCN||!SCN.ok('road')){Sb.me.visible=false;return}
+ roadBand(V,hill,mL,mR,day){const R=W.SCNDATA&&SCNDATA.ROAD,Sb=GBASE.road,S=G0();if(!Sb)return;Sb.me.alpha=GBASE.turf.me.alpha;/* v8.26: az udvaron nincs aszfaltút */if(!R||!W.SCN||!SCN.ok('road')){Sb.me.visible=false;return}
   if(!GBASE.roadT){const P=GBASE.P,t=P.Texture.from(SCN.I.road);if(t.baseTexture&&P.WRAP_MODES)t.baseTexture.wrapMode=P.WRAP_MODES.REPEAT;GBASE.roadT=t;Sb.me.texture=t;GBASE.roadN=S.hx(R.NIGHT)}
   const th=R.M[1]*V.K,a=Math.max(mL,R.X[0]),b=Math.min(mR,R.X[1]);if(!(b>a)){Sb.me.visible=false;return}GBASE.band(Sb,V,hill,a,b,R.M[0],th*R.GND_V,th*(1-R.GND_V),1);Sb.me.tint=S.mix(GBASE.roadN,0xffffff,day)},
  // a talaj- és bázis-menet: true = a Pixi rajzolta (a C2D fűszegély, épületszerkezet, vágány, vonat és fenyők kimarad)
@@ -105,12 +105,12 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  lay(V,hill){const S=G0(),K=V.K||10,Ys=V.Ys,w=V.w,rx=V.rx,cx=V.cx;
   const day=S.cl(Number.isFinite(V.day)?V.day:1,0,1),dn=S.grey(1-D.NIGHT_K*(1-day)),mL=rx-(cx+20)/K,mR=rx+(w-cx+20)/K;let top=Ys;GBASE.yb=Ys;
   // talaj
-  const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);GBASE.turf.me.alpha=W.SYARD?SYARD.grass(!!(W.SBK&&V===SBK.Vb)):1;/* v8.25: a homokos udvaron nincs fű */
+  const th=D.TURF_M[1]*K,gv=D.TURF_GND_V,y1=GBASE.band(GBASE.turf,V,hill,mL,mR,D.TURF_M[0],th*gv,th*(1-gv),1);GBASE.turf.me.tint=S.mix(GBASE.nightT,0xffffff,day);GBASE.turf.me.alpha=W.SYARD?SYARD.grass(!!(W.SBK&&V===SBK.Vb)):1;/* v8.26: a homokos udvaron nincs fű */
   top=Math.min(top,y1);
   // v7.17: földút a bázis előtt (render/scene.js képe; amíg nincs meg, nincs út)
   GBASE.roadBand(V,hill,mL,mR,day);
   // vágány
-  const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);GBASE.rail.me.alpha=GBASE.turf.me.alpha;/* v8.27: az udvaron a festett sín látszik (SYARD elülső csíkja) */
+  const rh=D.RAIL_M*2*K,y2=GBASE.band(GBASE.rail,V,hill,Math.max(mL,D.RAIL_X[0]),Math.min(mR,D.RAIL_X[1]),D.RAIL_M,D.RAIL_TOP_M*K,rh-D.RAIL_TOP_M*K,1);GBASE.rail.me.tint=S.mix(GBASE.nightR,0xffffff,day);GBASE.rail.me.alpha=GBASE.turf.me.alpha;/* v8.26: az udvaron a festett sín látszik (SYARD elülső csíkja) */
   void y2;
   // sütött épületek
   let lit=day<.55&&!(W.SFL&&SFL.cur);try{lit=lit&&(!W.SRF||SRF.on('ws'))}catch(e){}GBASE.bakeAll(lit,K);

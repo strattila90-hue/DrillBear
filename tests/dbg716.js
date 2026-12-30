@@ -14,7 +14,7 @@ t('v7-es mentés tömörítetlen visszaút-verme betöltéskor egyszer tömörü
  eq(S.tr.length,1);near(S.tr[0][1],30,1e-9);eq(S.v,g.sb.Save.VER)});
 t('felület: a Műhely Gépészet füle angolul rövid, a depó szalagcsempe magyarul elválasztható, a logó keskeny kijelzőn rövidül',()=>{
  const fs=require('fs'),R=__dirname+'/../';
- ok(/\['g','gear','Gépészet','Engine'\]/.test(fs.readFileSync(R+'js/blueprint.js','utf8')),'Engine');
+ ok(/\['g','Gépészet','Engine'\]/.test(fs.readFileSync(R+'js/blueprint.js','utf8')),'Engine');
  const d=fs.readFileSync(R+'js/depotscene.js','utf8');ok(/ó\\u00ADszalag/.test(d),'lágy kötőjel a szalagnál');
  const h=fs.readFileSync(R+'index.html','utf8');ok(/DrillBear™<\/b>/.test(h),'logó szakasz');
 

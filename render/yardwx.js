@@ -1,4 +1,4 @@
-/* DrillBear v8.27 – eső és hó nyoma az udvaron (YWX): nedves, sötétebb homok sekély tócsákkal; hótakaró a homokon és a tetőkön, hósapka a tárgyak felső élein.
+/* DrillBear v8.26 – eső és hó nyoma az udvaron (YWX): nedves, sötétebb homok sekély tócsákkal; hótakaró a homokon és a tetőkön, hósapka a tárgyak felső élein.
    Csak a lapok sütésekor fut (SYARD.shade, SITEB.bake, FRB.bake), képkockánként semmibe nem kerül. Lépcsők: YRDC.wx, számok: data/yard.js WX. */
 (function(W){
 'use strict';

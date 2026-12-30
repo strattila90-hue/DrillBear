@@ -1,4 +1,4 @@
-/* DrillBear v8.25 – a bázis tetős épületei az udvaron (SITEB): irányítóközpont, alkatrészraktár, személyzeti épület, energetikai központ, konténerrakodó, parkoló.
+/* DrillBear v8.26 – a bázis tetős épületei az udvaron (SITEB): irányítóközpont, alkatrészraktár, személyzeti épület, energetikai központ, konténerrakodó, parkoló.
    Számok: data/sitebld.js, képletek: core/gfx/sitebld.js (SBLC), képek: assets/scene/site_day.webp, site_light.webp (render/scene.js SCN tölti be).
    - Épületenként egy lap sül 2D vászonra a napszak, a borultság, a világítás és a nyelv lépcsőjével (képkockánként legfeljebb egy): nappali rajz, árnyalat, éjjel a saját fény, feliratok.
    - Képkockánként rétegenként egy másolás: árnyék, oldalfal (nyújtva), tető (nyírva), tetőtárgyak (mélység szerint elcsúszva), homlokzat, végül a régi mozgó részek
@@ -49,7 +49,7 @@ const T={en:!off,on:false,i:0,j:0,n:0,L:[],P:{},H:[],V:null,ga:1,lk:'',ln:0,st:{
   {const r=s.F;x.drawImage(m,r[0],r[1],r[2],r[3],X-b.OL*K,Y-(b.H+b.FT)*K,r[2]*p*K,r[3]*p*K)}
   // a mozgó részek
   const a=T.P[b.id],t=D.PTS[b.id];if(a)for(let k=0;k<2;k++){a[k*2]=t[k*3]+C.shift(b,t[k*3+1],c);a[k*2+1]=C.z(b,t[k*3+1],t[k*3+2])}
-  const F=W.CX&&CX.dyn&&CX.dyn[b.id]||W.CX2&&CX2.dyn&&CX2.dyn[b.id];if(F&&b.id!=='st'){/* v8.27: a személyzeti épület homlokzata festett, mozgó rész nélkül */x.save();F(x,V,X,Y,K,a);x.restore()}
+  const F=W.CX&&CX.dyn&&CX.dyn[b.id]||W.CX2&&CX2.dyn&&CX2.dyn[b.id];if(F&&b.id!=='st'){/* v8.26: a személyzeti épület homlokzata festett, mozgó rész nélkül */x.save();F(x,V,X,Y,K,a);x.restore()}
   hit.x=X;hit.y=Y-b.H*K;hit.w=b.W*K;hit.h=b.H*K;hit.on=true;T.n++},
  // vetett árnyék a homokon: a nap jobbról, elölről süt (az udvar tárgyaival egyformán); borult időben és éjjel halványul
  shade(x,b,c,X,Y,K){const q=D.SHADOW,V=T.V,a=q.A*Math.max(0,Math.min(1,(V.day-.3)/.7))*(1-.8*(W.HWX&&HWX.cast?HWX.cast():0));x.fillStyle=q.C;

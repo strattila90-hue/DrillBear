@@ -100,7 +100,7 @@ def crane():
             for i in range(4):cyl((c+s*w(4+i*3.6),-.3,4+i*3.6),(x,-.3,4+i*3.6),.035,ye,6)
             # sarokmerevítő
             for y in(-.7,.7):cyl((s*(L-.6),y,Z-3),(s*(L-3.3),y,Z+.1),.13,bl,10)
-        # rácstartó: X-mezők, a lábak fölött sűrűbb csomópont (v8.27, a tulajdonos mintaképe szerint)
+        # rácstartó: X-mezők, a lábak fölött sűrűbb csomópont (v8.26, a tulajdonos mintaképe szerint)
         a=L+OV;N=13
         for y in(-.75,.75):
             m_=bl if y<0 else bd

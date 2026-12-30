@@ -1,4 +1,4 @@
-/* DrillBear v8.25 – a bázis tetős épületeinek távlata: tiszta számítás (SBLC), felület és rajz nélkül. Adat: data/sitebld.js, data/yard.js.
+/* DrillBear v8.26 – a bázis tetős épületeinek távlata: tiszta számítás (SBLC), felület és rajz nélkül. Adat: data/sitebld.js, data/yard.js.
    Egy épület a saját méterében: x a homlokzat bal szélétől, z a talajtól, y a homlokzat síkjától hátrafelé.
    A képek a homlokzat közepe előtt állva készültek; ha a kamera c méterrel oldalt áll, az y mélységben lévő pont c·(1 − s) métert csúszik, s = d/(d+y).
    Sík tetőnél ez a képen magasság szerint egyenletes (nyírás), oldalfalnál egyszerű vízszintes nyújtás: rétegenként egyetlen másolás a pontos távlat.

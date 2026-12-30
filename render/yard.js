@@ -1,4 +1,4 @@
-/* DrillBear v8.25 – a bázis homokos udvara (SYARD): távlatban futó homok, hátrafutó vágányok, udvari tárgyak, távoli gyársor.
+/* DrillBear v8.26 – a bázis homokos udvara (SYARD): távlatban futó homok, hátrafutó vágányok, udvari tárgyak, távoli gyársor.
    Számok: data/yard.js, képletek: core/gfx/yard.js (YRDC), képek: assets/scene/yard_*.webp (render/scene.js SCN tölti be).
    - Öt lap sül 2D vászonra (homokcsempe, vágánycsík, gyársor, tárgyak, elülső csík) a napszak és a borultság lépcsőjével; képkockánként legfeljebb egy.
      A homokcsempe soronként a távlat szerint keskenyedik, ezért a kamera mozgása pontosan egy nyírás: csempénként egyetlen drawImage.

@@ -33,7 +33,6 @@ html.wide.dron #wrnB{left:calc(var(--rl) + 12px)!important;right:calc(var(--dw) 
 html.wide.dron #shP,html.wide.dron #rgP,html.wide.dron #almP,html.wide.dron .cdnBox,html.wide.dron #anPill,html.wide.dron #srfCard,html.wide.dron #stoCard,html.wide.dron #awCard{right:auto}
 /* ---- a többi fül: a menüoszlop mellett maradó teljes hely ---- */
 html.wide #v:not(.dr)>*{max-width:1240px}
-html.wide #v.wsv:has(>.wsN){max-width:none}
 html.wide #v.wsv>*,html.wide #v.dp1>*{max-width:none;margin-left:0;margin-right:0;align-self:stretch}
 html.wide #v.cols{padding:14px 22px}
 html.wide #v.cols>.colw{columns:2;column-gap:26px;max-width:1500px}

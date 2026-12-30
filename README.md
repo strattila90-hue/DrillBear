@@ -36,12 +36,23 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.24 – big prices, gravelly sediment
+## What's new in v8.26 – a new surface base
 
-- **Workshop prices you can read:** every amount is now set in a large, stencilled industrial face (Big Shoulders Stencil), like the numbers painted on locomotives, scaled to fill its card or button – on phones, tablets and laptops, in all 12 languages.
-- **Green or red at a glance:** a price is green when you can buy it and red when you cannot.
+- **A sandy yard with real depth:** a rail line under the machine, containers, a flat car, fences and a far row of factories replace the meadow at the base.
+- **Roofed buildings and a lattice crane** with cast shadows, seen from the same height as the machine; you can still tap the buildings.
+- **Night and weather you can see:** warm windows after dark, wet sand and puddles in the rain, snow on the ground, the roofs and the crane.
+- **Darker, matt metal on the machine** and a brown sediment layer again.
+
+## What's new in v8.25 – a new Workshop
+
+- **One thing at a time:** the machine or a single part fills the screen, with seven small pictures below. No scrolling, on phones or laptops, in all 12 languages.
+- **Drill bits as a development line:** ten bits in ascending order on a steel rail. Drag, use the slider or tap to see what you own, what is fitted and what comes next.
+- **Clear requirements:** the money and the ore you still need are listed in plain words above one button.
+- **Tracks and the 3D walk-around** have moved to the machine itself.
+
+## What's new in v8.24 – music, gravelly sediment
+
 - **Two new original pieces of music:** a ticking clock and pipe organ that slowly build up while you drill, and a cheerful, plucked morning tune on the surface when the sun rises (once a day). Everything is synthesised in the game, no audio files.
-- **The eight part cards fit better** next to the selected part on phones.
 - **New sediment layer (3–400 m):** greyer sandstone with fault offsets and gravel lenses; it no longer looks like a wooden plank.
 
 ## What's new in v8.23 – fewer hitches

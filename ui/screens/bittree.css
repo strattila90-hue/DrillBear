@@ -1,0 +1,47 @@
+/* DrillBear™ – v8.25: a Műhely Fúrófej füle: tíz fej egy acélsínen (ui/screens/bittree.js). A sín helyét egyetlen szám adja: --p a középen álló fej, --n a fej sorszáma. */
+@layer screens{
+.btT{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px}
+.btR{position:relative;flex:1 1 0;min-height:112px;margin:0 -14px;overflow:hidden;container:btr/size;touch-action:pan-y;cursor:grab;--w:clamp(104px,34cqw,190px)}
+.btR *{--w:clamp(104px,34cqw,190px)}
+/* sín: az acél végig, a réz a megszerzett fejekig */
+.btB{position:absolute;left:0;right:0;bottom:33px;height:10px;background:linear-gradient(#5b5f66,#24262a);border-top:1px solid #878c94;box-sizing:border-box}
+.btB>i{position:absolute;left:0;top:1px;height:6px;width:100%;transform-origin:0 0;background:linear-gradient(#f3cc8a,#a96d26);transform:translateX(calc(50cqw - 100% + (var(--n) - var(--p))*var(--w)));transition:transform .28s ease-out}
+.btI{position:absolute;left:50%;top:0;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);padding:0;border:0;background:none;color:var(--mw-dim);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateX(calc((var(--n) - var(--p))*var(--w)));transition:transform .28s ease-out}
+.btT.dr .btI,.btT.dr .btB>i,.btT.dr .btI>.wpa{transition:none}
+.btI>.wpa{position:absolute;left:-14%;right:-14%;top:4px;bottom:46px;transform-origin:50% 100%;transform:scale(calc(1 - .42*min(1,max(var(--n) - var(--p),var(--p) - var(--n)))));transition:transform .28s ease-out}
+.btI.next>.wpa>img,.btI.late>.wpa>img{filter:saturate(.45) brightness(.72) drop-shadow(0 12px 11px rgba(0,0,0,.62))}
+.btI.next.cur>.wpa>img,.btI.late.cur>.wpa>img{filter:saturate(.8) brightness(.92) drop-shadow(0 12px 11px rgba(0,0,0,.62))}
+.btI>s{position:absolute;left:50%;bottom:25px;box-sizing:border-box;width:26px;height:26px;margin-left:-13px;border:1px solid #878c94;border-radius:50%;background:#2a2c30;color:#c8b898;font:600 14px/24px var(--font-body);text-decoration:none}
+.btI.on>s,.btI.own>s,.btI.can>s{background:#c98a3a;border-color:#ffe2a8;color:#19110a}
+.btI.on>s{box-shadow:0 0 0 3px #17130f,0 0 0 5px #ffd98f}
+.btI.ntf2>s{box-shadow:0 0 0 3px #17130f,0 0 0 5px var(--mw-go)}
+.btI>em{position:absolute;left:-6px;right:-6px;bottom:2px;font:400 13.5px/1.2 var(--font-body);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btI.on>em,.btI.cur>em{color:#ffe7b4}
+.btI:focus-visible{outline:none}.btI:focus-visible>s{box-shadow:var(--ring)}
+/* csúszka */
+#v input.btS{-webkit-appearance:none;appearance:none;flex:none;width:100%;height:36px;min-height:36px;margin:0;padding:0;background:linear-gradient(#0c0b0a,#0c0b0a) 0 50%/100% 6px no-repeat;border-radius:3px;cursor:pointer;touch-action:none}
+.btS::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe6b0,#c98a3a 60%,#7a4712);box-shadow:0 2px 4px #000}
+.btS::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffe6b0,#c98a3a 60%,#7a4712)}
+.btS:focus-visible{outline:none;box-shadow:var(--ring)}
+/* a következő fej és a két változat */
+.btN{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:3px 12px 3px 8px;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-card);color:var(--mw-ink);font:400 15px/1.2 var(--font-body);text-align:start;cursor:pointer}
+.btN img{flex:none;width:42px;height:38px;object-fit:contain}
+.btN>span{flex:1;min-width:0}.btN>.btP{flex:none;font-weight:600;white-space:nowrap}
+.btN small{display:block;font-size:13px;color:var(--mw-dim)}.btN b{font-weight:600}
+.btO{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btO button{min-width:0;min-height:52px;padding:4px 8px;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-card);color:var(--mw-ink);cursor:pointer}
+.btO b{display:block;font:600 15.5px/1.2 var(--mw-h)}.btO small{display:block;font:400 13px/1.25 var(--font-body);color:var(--mw-dim)}
+.btO .sel{border:2px solid var(--ws-sel);background:#3a2814;box-shadow:0 0 10px var(--ws-glow)}.btO .sel b{color:#ffe7b4}
+/* Részletek */
+.btL,.btW{list-style:none;margin:0 0 12px;padding:0}
+.btL li{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid #2a221a}
+.btL i{flex:none;width:18px;height:18px;border-radius:4px}.btL span{flex:1}.btL b{font-weight:600;white-space:nowrap}
+.btL .mi{color:#8d7f69}.btL .mi i{opacity:.3}
+.btW li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-bottom:1px solid #2a221a}
+.btW img{width:46px;height:42px;object-fit:contain}.btW li>span{flex:1 1 140px;min-width:0}.btW small{display:block;color:var(--mw-dim)}
+.btW div{display:flex;flex-wrap:wrap;gap:6px}
+@container mw (max-height:560px) and (max-width:719px){.btR{min-height:96px}.btT{gap:0}.btH h2{font-size:19px}.btN b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btF:has(.btO) .btN,.btF:has(.btO) .mwD>div:nth-child(n+3){display:none}.btN{min-height:42px;font-size:14px}.btN img{height:30px}.btO button{min-height:44px;padding:2px 6px}.btO small{font-size:12px}#v input.btS{height:30px;min-height:30px}}
+@container mw (min-width:720px){.mwI:has(>.btT){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:28px;align-items:stretch}.btF{align-self:center;gap:14px}}
+@container mw (min-width:720px) and (max-height:330px){.btR{min-height:80px}.btT{gap:0}#v input.btS{height:28px;min-height:28px}.btN{display:none}.btO button{min-height:40px;padding:1px 6px}.btF{gap:6px}}
+@container mw (min-width:720px) and (max-aspect-ratio:1/1){.mwI:has(>.btT){display:flex}.btF{align-self:stretch}}
+}
