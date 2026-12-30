@@ -21,6 +21,7 @@ html.tub #oreG:not(.sf) .ogG{padding:0 7px;font-size:14px;max-width:38%}
 .ogT{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
 .ogT b,.ogT small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ogT b{font:600 14px/1.2 var(--font-body)}
+html:lang(ja).tub .ogT b{font-size:11.5px;letter-spacing:-.03em}/* a leghosszabb ércnév is elfér */
 .ogT small{font:400 13px/1.2 var(--font-body);color:var(--c-parchment-300,var(--c-parchment-400))}
 .ogP{position:absolute;left:6px;right:6px;bottom:1px;height:3px;border-radius:2px;background:#0009}
 .ogP i{display:block;height:3px;border-radius:2px;background:var(--ok)}
