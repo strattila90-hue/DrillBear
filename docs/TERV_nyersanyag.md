@@ -1,6 +1,6 @@
 # Terv: nyersanyag-kereső – egy felület, érthető lépések
 
-Állapot: **jóváhagyásra vár**, kód még nem készült. Alap: v8.33. Előzmény: `docs/TERV_muhely3.md` 4.
+Állapot: **jóváhagyva** (mindkét döntés: igen). Az 1. lépés (szabályok, tesztek) kész: `data/orecat.js` (`ORCD`), `core/game/orecat.js` (`ORCC`), `tests/orecat.js`; a játékba még nincs bekötve. Alap: v8.34. Előzmény: `docs/TERV_muhely3.md` 4.
 
 ## 1. Mi a baj ma (kipróbálva, 390×844-es képen)
 - Az **Odafúrás gomb többnyire szürke**. 5. szintű géppel a bázisról és egy 2600 m-es akna aljáról is „túl messze” a wolfram, mert 240 mp-nél hosszabb friss fúrásra nem indul (`ORGD.T_MAX`).
@@ -50,8 +50,9 @@ A lépés akkor jelenik meg, amikor a játékos odaér, a játékot nem állítj
 
 ## 5. Számítás (SI)
 - Idő: `t = Σ s_i / v(d_i)`, ahol `s_i` a friss fúrás rétegenkénti hossza (m), `v` a `PACE.here` tempója (m/s, legalább 0,1). Hosszú úton 16 mintavételi pont.
-- Üzemanyag: a hatótáv az út legrosszabb pontján × tartalék (`ORGD.FUEL_K` = 1,15) nem lehet kevesebb a friss útnál.
-- Kopás: a mostani képlet, de rétegenként összegezve, nem végig a legkeményebb kőzettel.
+- Üzemanyag: az úton összegzett fogyasztás × tartalék (`ORCD.FUEL_K` = 1,15).
+- Ha teli tank vagy új fej sem elég az egész úthoz, akkor is indul, több fordulóban: az akna megmarad. A mélyben megszakított út mindig folytatható, amíg van üzemanyag és a fej bírja.
+- Kopás: a mostani képlet, de rétegenként összegezve, nem végig a legkeményebb kőzettel. A bekötésnél a `GM.wearMul()` és a `BCH.k('w')` szorzó is kell, a `BIT.wear` ezekkel fogyaszt.
 - Réteg: a szükséges friss út `l = m / q` (kg / (kg/m)), a réteg és a páncél határáig.
 - Széle: nulla hiány, nulla hozam, 0 vagy végtelen tempó → nincs indulás, `NaN` nem jut ki.
 
@@ -75,6 +76,6 @@ Egy másik ág az fps-en és hibajavításokon dolgozik; ezért a munka zöme ú
 4. Rávezetés.
 5. Mérés: `tools/playbot.js` két maggal előtte és utána, a cél legfeljebb ~90 óra a Föld közepéig; képkockaidő előtte és utána; teljes tesztfutás.
 
-## 9. Döntés kell
+## 9. Döntések (tulajdonos: mindkettő igen)
 1. **Távolság:** induljon-e az automata bármilyen messzire, amíg az üzemanyag, a fej, a páncél és a raktér bírja? Javaslat: igen.
 2. **Célsáv:** kerülhet-e a Fúrás lapra ez az egy új sáv, csak kiválasztott cél mellett? Javaslat: igen.
