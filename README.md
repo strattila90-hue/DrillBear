@@ -39,7 +39,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 ## What's new in v8.37 – more world, less dashboard
 - **Tube gauges at the edges:** on phones, pressure and heat share one split brass tube on the left, cargo and drill-bit wear one on the right. Tap a tube for the large, live dial.
 - **A slim gas bottle** lies across the top; tap it to blow off the gas.
-- **Pressure relief button:** the lower half of the left tube is a red button you can press any time. The blast is much louder, with two steam jets and a shock wave on the machine.
+- **Pressure relief button:** the foot of the left tube is a red button you can press any time. The blast is much louder, with two steam jets and a shock wave on the machine.
 - **The controls stay put:** direction keys, switches and the brake lever are where they were, and the game view is much taller.
 
 ## What's new in v8.36 – clear skies and a ship's horn
