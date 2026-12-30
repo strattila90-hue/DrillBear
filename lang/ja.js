@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"ゲームを続ける",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone:Safari {i:arr} 共有 {i:arr} ホーム画面に追加。Androidはブラウザメニューからインストール。",
 "Automatic turnaround at the reserve limit":"予備燃料の限界で自動帰還",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"ページを閉じても掘削は「進行」し、次に開いた時に精算されます(最大7日)。途中で燃料が切れるとマシンを失い最初からになります。",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"ゲームを閉じている間は止まっています。続きは中断した場所から。燃料が切れると機械は止まりますが、失われることはありません。",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"タンクが空になると貨物室の石炭・腐植・琥珀・硫黄を燃やします(原子力機はウラン鉱石)。",
 "New fuel type: refuel!":"燃料の種類が変更:給油を!",
 "Resting now.":"休止中。",

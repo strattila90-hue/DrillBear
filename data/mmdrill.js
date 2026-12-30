@@ -25,6 +25,8 @@ W.MMDDATA=F({
  BLINK:F({GAP_S:F([7,14]),CLOSE_S:.12,HOLD_S:.06,OPEN_S:.24,CLOSE:F([.34,.7,1])}),
  IDLE_RPS:.12,MAX_RPS:3.2,IDLE_FPS:60,LOW_FPS:30,LOW_DPR:1.25,/* gyenge gépen ritkábban és kisebb felbontásban rajzol */IDLE_HEAT:.16,
  RUN_S:1.65,SPIN_S:.5,FADE_S:.3,BACK_S:1.05,CALM_S:.16,DROP:150, // indulás, felpörgés, áttűnés, visszatérés, „kevesebb mozgás”; a lesüllyedés útja (d)
+ // v8.35: a lefelé induló gép mögött beomló járat (assets/menu/fill.webp, tools/menu_fill.py): a kép helye és mérete (d); ennyivel a gép hátulja fölött van a törmelék alja (a kezelő feje fölött); az alja ennyire egyenetlen
+ FILL:F({Y:36,W:56,H:82,UP:21,EDGE:F([0,3.2,-1.6,2.4,-2.6,1.2,3.4,-1.2,2])}),
  SHARD:F([4,2]),SHARD_S:.75,SPARKS:150,     // egy gomb darabjai (oszlop, sor; cellánként 2 háromszög), a szétrepülés ideje (js/mmshard.js)
  SHARD_BOX:F([22,34]),SHARD_DPR:1.5          // a darabok vászna ennyivel nyúlik a gombsorok fölé és a gombsor alá (d); felbontás-korlát
 })})(typeof window!=='undefined'?window:globalThis);

@@ -8,7 +8,8 @@ W.LAMPDATA=Object.freeze({
  DECAY:1.25,            // a fény csökkenése a távolsággal (hatványkitevő)
  EDGE:.95,              // a szél lágysága (0 kemény … 1 a tengelytől végig lágy)
  WARM:[255,220,146],A:.5,HOLE_A:1,// a fény színe és erőssége; a sötétség oszlatása
- DAY_CONE:.2,DAY_LEN:15,DAY_S:.36,// nappal: halvány kúp erőssége, hossza (m), fél nyílásszöge
+ /* v8.35: a felszínen a két fényszóró sugara lefelé hajlik, és ívelt szélű fényfoltot vet a talajra: a folt közepe a lámpa előtt, hossza, magassága a képen (m), nyílásszög; erősség nappal és sötétben (borús ég félúton) */
+ SURF:{FWD:8.5,LEN:13,HGT:3,S:.2,BEAM:[.38,.72],POOL:[.5,.7],PW:256,PH:64},
  GLOW_R:1.15,GLOW_A:.85,REAR_A:.55 // nappal: a lámpatestek fényfoltja (m), erőssége; a hátsó piros lámpáé
 });
 })(typeof window!=='undefined'?window:globalThis);

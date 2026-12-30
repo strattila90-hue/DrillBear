@@ -20,7 +20,7 @@ const OREFU={
   return f?' '+f:s.k?' '+L('A LIFT viszi le, a menetdíj: ','The LIFT takes it down, fare: ')+ft(LIFT.fare(s.k))+'.':''},
  // ---- a pult Tudomány oldala: a minitérkép helye (js/scipage.js, js/scimap.js) ----
  // kell-e a szkenner helye a pulton: megvan, vagy már hiányzik érc a következő szinthez (fél mp-enként számol)
- want(){const t=Date.now();if(OREFU.S0!==S||Math.abs(t-tu)>D.UI_S*1e3){tu=t;OREFU.S0=S;wn=OREF.wants().length>0}return wn},S0:null,
+ want(){if(typeof S==='undefined')return false;/* v8.35: érintés betöltés közben */const t=Date.now();if(OREFU.S0!==S||Math.abs(t-tu)>D.UI_S*1e3){tu=t;OREFU.S0=S;wn=OREF.wants().length>0}return wn},S0:null,
  // vétel a minitérkép helyén
  offer(){const c=OREFU.buyable();return`<div class="cGrp sciN orN" id="sciN"><h6 class="cH">${L('SZKENNER','SCANNER')}</h6><p>${L('Megmutatja, hol van a fejlesztéshez hiányzó érc.','Shows where to find the ore you need for upgrades.')}</p><button type="button" id="oreB" class="du-btn ${c?'du-btn--primary ntf':'du-btn--secondary'}" ${c?'':'disabled'} onclick="SMAP.buy()"><span>${L('Beszerzés','Buy')}</span><b>${WSP.price(MAPDATA.COST)}</b></button>${base()?'':`<small>${L('csak a bázison','only at base')}</small>`}</div>`},
  // a minitérkép sarkában: a telér és a kifúrt rész, különben a keresés

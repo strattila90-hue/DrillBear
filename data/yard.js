@@ -22,12 +22,13 @@ W.YARDDATA=F({H:17,D:70,
  // a tárgyak a lapon: x, y, szélesség, magasság (képpont), bal szél, szélesség, magasság (m); a talaj a kép aljától 1 m-re
  GND:1,
  SPR:F({tower:F([0,0,182,494,-7,14,38]),stack:F([186,0,280,235,-6.5,13,10.91]),cont:F([470,0,520,220,-12,26,11]),hall:F([0,498,495,218,-16,33,14.53]),flat:F([0,720,535,210,0,12.62,4.95]),trail:F([539,720,374,110,-8,17,5]),crate:F([0,934,340,100,-8,17,5]),fence:F([344,934,629,74,-20.5,41,4.82]),pipe:F([0,1038,260,68,-6,13,3.4])}),
+ // v8.35: villanyvezeték a pálya mögött: az első oszlop helye, darab, oszlopköz (m), ennyivel hátrébb (m); a vezeték képe a lapon [x, y, szélesség, magasság], a legalsó és a legfelső pont magassága, a kar hossza (m); lejtőn a talp fél szélessége (m)
+ LINE:F({X0:-970,N:21,D:95,Y:112,S:F([0,1110,1024,165]),Z0:20.2,Z1:37.2,ARM:4.6,FOOT:3.6}),
  // [tárgy, hely (m), ennyivel hátrébb (m)] – hátulról előre
  // v8.33: a bázison kívüli tárgyak, hátulról előre; a lejtőn csak keskeny oszlop áll
- FAR_PROPS:F([F(['tower',-905,126]),F(['tower',-800,126]),F(['tower',-705,126]),F(['tower',-610,126]),F(['tower',-515,126]),F(['tower',-420,126]),F(['hall',-330,126]),F(['tower',-255,126]),F(['hall',-180,126]),F(['tower',345,126]),F(['tower',440,126]),F(['tower',535,126]),F(['tower',630,126]),F(['tower',725,126]),F(['tower',820,126]),F(['tower',915,126]),
-  F(['stack',-290,108]),F(['cont',-222,104]),F(['stack',-140,108]),F(['hall',318,104]),F(['stack',378,100]),F(['fence',-300,88]),F(['fence',-170,86]),F(['trail',-118,76]),F(['cont',300,74]),F(['fence',345,70]),F(['cont',-252,50]),F(['pipe',-196,34]),F(['crate',-128,28]),F(['pipe',290,30]),F(['crate',336,24]),F(['trail',-276,20]),F(['crate',-228,12]),F(['pipe',-160,11]),F(['flat',312,7.8])]),
- PROPS:F([F(['hall',228,128]),F(['tower',74,126]),F(['hall',-92,124]),F(['fence',109,119]),F(['fence',-14,118]),F(['tower',250,116]),F(['cont',214,112]),F(['stack',119.5,108]),F(['stack',14,104]),F(['cont',-66,100]),
-  F(['hall',-46,84]),F(['trail',214,80]),F(['tower',-24,74]),F(['hall',240,70]),F(['cont',-86,52]),F(['cont',222,46]),F(['pipe',62,34]),F(['crate',97,30]),F(['pipe',214,26]),
+ FAR_PROPS:F([F(['hall',-330,126]),F(['hall',-180,126]),  F(['stack',-290,108]),F(['cont',-222,104]),F(['stack',-140,108]),F(['hall',318,104]),F(['stack',378,100]),F(['fence',-300,88]),F(['fence',-170,86]),F(['trail',-118,76]),F(['cont',300,74]),F(['fence',345,70]),F(['cont',-252,50]),F(['pipe',-196,34]),F(['crate',-128,28]),F(['pipe',290,30]),F(['crate',336,24]),F(['trail',-276,20]),F(['crate',-228,12]),F(['pipe',-160,11]),F(['flat',312,7.8])]),
+ PROPS:F([F(['hall',228,128]),F(['hall',-92,124]),F(['fence',109,119]),F(['fence',-14,118]),F(['cont',214,112]),F(['stack',119.5,108]),F(['stack',14,104]),F(['cont',-66,100]),
+  F(['hall',-46,84]),F(['trail',214,80]),F(['hall',240,70]),F(['cont',-86,52]),F(['cont',222,46]),F(['pipe',62,34]),F(['crate',97,30]),F(['pipe',214,26]),
   F(['crate',-18,20]),F(['pipe',176,13]),F(['flat',157.3,7.8]),F(['flat',82,7.8]),F(['pipe',236,7])])
 });
 })(typeof window!=='undefined'?window:globalThis);

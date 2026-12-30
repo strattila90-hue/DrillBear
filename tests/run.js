@@ -791,7 +791,7 @@ t('a pult magassága: kisebb joystick, egysoros műszerfal; a tömör mód egyet
  const g=boot(),h=require('vm').runInContext('vDrill()',g.sb);ok(/class="hbR1"><div class="cGrp c-drl">[\s\S]*class="hbFn cGrp cOps"[\s\S]*class="cGrp c-en"/.test(h),'FÚRÁS + SZONDA egy sorban, alatta ENERGIA')});
 t('v5.90: angolul nem marad magyar szöveg a Menü fülön, a tankolási üzenetekben, a szint-jelzőben és a vásznak feliratában',()=>{const e=boot({store:{du_lang:'en'}}),I=e.sb.I18N,hu=/[őűŐŰ]|[áéíóöú]\S*\s|\b(és|szint|évek|tankol)/;
  for(const s of ['Főmenü','{i:play} Játék folytatása','Automatikus tankolás a bázison','Új üzemanyag-típus: tankolj újra!','{i:bolt} Új generátor-üzemanyag (Dúsított urán): tankold újra.','3/10. szint','1870-es évek · 970 m','{i:lens} Lelet: Kvarc','Most pihen.','NYOMÁS · HŐMÉRSÉKLET','RAKTÁR · FÚRÓFEJ',
-  'Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).','A fúrás a lap bezárása után is „fut": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.'])ok(!hu.test(I.tr(s)),s+' → '+I.tr(s));
+  'Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).','A játék bezárva áll: onnan folytatod, ahol abbahagytad. Ha elfogy az üzemanyag, a gép megáll, de nem vész el.'])ok(!hu.test(I.tr(s)),s+' → '+I.tr(s));
  const HD=require('vm').runInContext('HD',e.sb);for(const h of HD){const n=h[0].replace(' fúrófej','');ok(I.tr(n)!==n,'fúrófej rövid neve: '+n)}
  ok(/if\(skip\.has\(n\.tagName\)\)return;for\(let c=n\.firstChild/.test(require('fs').readFileSync(__dirname+'/../js/i18n.js','utf8')),'a vászon felirata is fordítódik')});
 t('v5.90: jelenetek álló kijelzőn – a barlang függőleges, a Pokol kapuja középen, az alagút vége lekerekített, a víz a falak között; minden jelenet hibátlanul fut',()=>{const g=boot(),C=g.sb.CUT,src=require('fs').readFileSync(__dirname+'/../js/cutscene.js','utf8');
@@ -905,6 +905,8 @@ require('./front826')({group,t,eq,near,ok,boot});
 require('./night827')({group,t,eq,near,ok,boot});
 require('./v833')({group,t,eq,near,ok,boot});
 require('./v834')({group,t,eq,near,ok,boot});
+require('./v835')({group,t,eq,near,ok,boot});
+require('./v835b')({group,t,eq,near,ok,boot});
 require('./v800')({group,t,eq,near,ok,boot});
 require('./v719')({group,t,eq,near,ok,boot});
 require('./v720')({group,t,eq,near,ok,boot});

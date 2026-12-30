@@ -1419,7 +1419,7 @@ W.I18N_PACK={
 "Continue game":"खेल जारी रखें",
 "iPhone: Safari {i:arr} Share {i:arr} Add to Home Screen. On Android, install it from the browser menu.":"iPhone: Safari {i:arr} साझा करें {i:arr} होम स्क्रीन में जोड़ें। Android पर ब्राउज़र मेनू से इंस्टॉल करें।",
 "Automatic turnaround at the reserve limit":"रिज़र्व सीमा पर स्वतः वापसी",
-"Drilling keeps \"running\" after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out on the way, the machine is lost and you start over.":"पेज बंद करने पर भी ड्रिलिंग \"चलती\" है: खोलने पर हिसाब होता है (अधिकतम 7 दिन)। रास्ते में ईंधन ख़त्म हुआ तो मशीन खो जाएगी और फिर से शुरू करना होगा।",
+"The game stands still while it is closed: you continue where you left off. If the fuel runs out, the machine stops but is not lost.":"बंद होने पर खेल रुका रहता है: आप वहीं से आगे बढ़ते हैं जहाँ छोड़ा था। ईंधन ख़त्म होने पर मशीन रुक जाती है, पर खोती नहीं।",
 "When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).":"टैंक ख़ाली होने पर मशीन माल कक्ष से कोयला, ह्यूमस, एम्बर और गंधक जलाती है (परमाणु मशीन यूरेनियम अयस्क)।",
 "New fuel type: refuel!":"नया ईंधन प्रकार: भरें!",
 "Resting now.":"अभी विश्राम में।",
