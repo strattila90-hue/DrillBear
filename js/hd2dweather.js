@@ -18,11 +18,15 @@ const H={cur:SUN,nxt:-1,f:0,t:0,fl:0,bx:.5,bs:1,th:-1,snow:0,damp:0,rnd:Math.ran
  // mennyire esik (a sár lemosásához): eső 1, vihar 1,4 -> korlátozva 1
  wet(){return cl(H.k(RAIN)+1.4*H.k(STORM),0,1)},
  kind(){return ['sun','rain','storm','snow'][H.nxt>=0&&H.f>.5?H.nxt:H.cur]},
- // következő időjárás súlyozott véletlennel (nem ugyanaz, mint a mostani)
- pick(){const t=D(),w=t.W;let s=0;for(let i=0;i<w.length;i++)if(i!==H.cur)s+=w[i];let r=H.rnd()*s;for(let i=0;i<w.length;i++){if(i===H.cur)continue;r-=w[i];if(r<=0)return i}return H.cur===SUN?RAIN:SUN},
+ /* v8.36 (tulajdonosi döntés): valódi naponta legfeljebb egyszer jön csapadék (eső, vihar vagy hó), egyébként süt a nap. A nap jele: localStorage du_rain */
+ day(){const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()},
+ last:null,seen(){if(H.last===null){H.last=0;try{H.last=+localStorage.getItem('du_rain')||0}catch(e){}}return H.last},
+ mark(){H.last=H.day();try{localStorage.setItem('du_rain',String(H.last))}catch(e){}},
+ // következő időjárás: csapadék után napsütés; napsütés után csak akkor csapadék (súlyozott véletlennel), ha ma még nem volt
+ pick(){const t=D(),w=t.W;if(H.cur!==SUN)return SUN;if(H.seen()===H.day()||H.rnd()>=t.DAY_P)return SUN;H.mark();let s=0;for(let i=0;i<w.length;i++)if(i!==H.cur)s+=w[i];let r=H.rnd()*s;for(let i=0;i<w.length;i++){if(i===H.cur)continue;r-=w[i];if(r<=0)return i}return RAIN},
  set(i){if(i>=0&&i<4){H.cur=i;H.nxt=-1;H.f=0;H.t=0}},
  upd(dt){const t=D();if(!t||!(dt>0)||!Number.isFinite(dt))return;const d=Math.min(dt,t.DT_MAX);
-  if(H.t<=0&&H.nxt<0){if(H.t===0&&H.cur===SUN&&!H.st){H.st=1;H.t=t.DUR[0]+(t.DUR[1]-t.DUR[0])*H.rnd();return}H.nxt=H.pick();H.f=0}
+  if(H.t<=0&&H.nxt<0){if(H.t===0&&H.cur===SUN&&!H.st){H.st=1;H.t=t.DUR[0]+(t.DUR[1]-t.DUR[0])*H.rnd();return}const n=H.pick();if(n===H.cur){H.t=t.DUR[0]+(t.DUR[1]-t.DUR[0])*H.rnd();return}H.nxt=n;H.f=0}
   if(H.nxt>=0){H.f+=d/t.TR;if(H.f>=1){H.cur=H.nxt;H.nxt=-1;H.f=0;H.t=t.DUR[0]+(t.DUR[1]-t.DUR[0])*H.rnd()}}else H.t-=d;
   // hó a talajon: havazáskor gyűlik, különben olvad
   H.snow=cl(H.snow+d*(H.k(SNOW)>.5?t.SNOW_UP:-t.SNOW_DN),0,1);

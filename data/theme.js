@@ -115,7 +115,7 @@ W.THEMEDATA=Object.freeze({
   MEADOW:Object.freeze({W_M:24,ROWS:10,CELL:60,TOP:2,SOLID:26,STEP:25.6,PAD_Y:600,PAD_H:120,PAD_N:10,NIGHT:'#56617a',JNT_A:.5}),LEDGE_A:Object.freeze([.035,.2,.09]),
   FLOW:Object.freeze(['#ffd84a','#ff7aa0','#ffffff','#9ad0ff']),LIP:Object.freeze(['#4a5a3a','#d8e8a0']),TREE_D:Object.freeze([.15,.95])}),
  // v6.10 Dioráma: véletlen időjárás a felszínen (js/hd2dweather.js). W: súlyok [nap, eső, vihar, hó]; DUR: tartam (s); TR: átúszás (s)
- HWX:Object.freeze({W:Object.freeze([.42,.26,.14,.18]),DUR:Object.freeze([120,300]),TR:20,DT_MAX:.25,
+ HWX:Object.freeze({W:Object.freeze([.42,.26,.14,.18]),DUR:Object.freeze([120,300]),TR:20,DT_MAX:.25,DAY_P:.3,/* v8.36: ha ma még nem volt csapadék, ekkora eséllyel kezdődik a 2–5 percenkénti döntéskor */
   VEIL:Object.freeze([.22,.38,.12]),VEIL_C:'#1e2530',VEIL_SNOW:'#c8d2e0',
   /* v8.22: borult ég a háttéren, az épületek mögött (render/skybake.js SKB.cast): K az eső, a vihar és a hó súlya; C [éjjel, nappal] szín fent és a látóhatárnál, A az erősség fent, a hegyeknél, a talajnál */
   CAST:Object.freeze({K:Object.freeze([.85,1,.6]),TOP:Object.freeze(['#0d1118','#5d6771']),LOW:Object.freeze(['#171d26','#98a2aa']),A:Object.freeze([.97,.86,.34])}),

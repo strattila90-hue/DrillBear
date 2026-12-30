@@ -27,6 +27,8 @@ W.HATCHDATA=F({
  // v7.30: ha a játékos indítana, amíg kint vannak, a gép megvárja őket: futva vissza, létrán fel, ajtó be, és csak utána indul
  CALL_RUN:3.2,CALL_CLIMB:2.2,// visszahíváskor: futás és létramászás sebessége (gépi m/s)
  CALL_MAX_S:8,              // a várakozás felső korlátja (s): utána a legénység bent van, a gép indul
+ /* v8.36: a gép mély hajókürtje hívja vissza a legénységet: alaphangok (Hz), az elhangolás (Hz), hossz és le-, felfutás (s), szűrő (Hz: indulás, teljes), hangerő; két fúvás: [kezdet, hossz] */
+ HORN:{F:[73.4,110,146.8],DET:.7,ON:.16,OFF:.45,LP:[260,1150],G:.6,BLOW:[[0,.55],[.8,1.7]]},
  LIVE_S:.5,                 // ha a legénységet ennyi ideje nem rajzolta a játék (másik lap), nincs várakozás
  POSE_K:11,TURN_S:.16,       // a testtartás simítása (1/s), megfordulás ideje
  LADDER:.34,RUNG:.3,         // létra szélessége, fokainak távolsága

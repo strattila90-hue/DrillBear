@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.36 – clear skies and a ship's horn
+- **Rain is rare now:** at most one spell of rain, storm or snow per real day; otherwise the sun shines.
+- **A deep ship's horn** calls the crew back aboard when you set off while they are still outside.
+
 ## What's new in v8.35 – light, smoke and a tunnel that caves in
 
 - When you press Continue in the main menu, rock falls in behind the machine instead of leaving an empty hole between the ledges.
