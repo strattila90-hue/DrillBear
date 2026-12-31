@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.49 – vibration and messages
+
+- **Vibration on more phones:** the Android app now tells the system that the vibration belongs to a game, so a phone with touch vibration turned off should no longer mute it. The test in Settings offers three modes: press until you feel it.
+- **Readable messages:** larger text, long messages are shown in full, and they stay longer.
+
 ## What's new in v8.48 – glowing bit in the dark
 
 - **Generator off means dark:** the wide light around the bit is gone; only the deep red, metallic glow of the working bit remains.

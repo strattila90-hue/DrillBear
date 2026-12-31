@@ -22,18 +22,24 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
  mmClose(){if(!FEEL.pend)return;const t=FEEL.pend;FEEL.pend='';if(FEEL.rt)clearTimeout(FEEL.rt);FEEL.rt=setTimeout(()=>{FEEL.rt=0;if(!FEEL.mm())FEEL.toast(t);else FEEL.pend=t},FEEL.RESUME_MS)},
  toast(t){t=String(t==null?'':t);const e=document.getElementById('toast');if(!e)return;if(!FEEL.sysOn&&FEEL.mm()){FEEL.pend=t;return}const on=e.classList.contains('tshow');
   if(on&&t===FEEL.cur){if(Date.now()-FEEL.st<6000)FEEL.arm(t);return}/* ismételt azonos szöveg legfeljebb 6 s-ig hosszabbít */
-  if(on&&(Date.now()-FEEL.st<1200||Date.now()<FEEL.lk)){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
+  const lf=FEEL.st+FEEL.need(FEEL.cur)-Date.now();if(on&&(lf>0||Date.now()<FEEL.lk)){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}/* a kint lévőt végig el lehet olvasni, utána jön a következő */clearTimeout(FEEL.tt);FEEL.tt=setTimeout(FEEL.hide,Math.max(lf,FEEL.lk-Date.now(),50));return}
   FEEL.show(t)},
  // v7.98: rádióüzenet – azonnal megjelenik, és ms ideig más üzenet nem szorítja ki (az sorba áll)
  lk:0,radio(t,ms){if(FEEL.mm())return;FEEL.q.length=0;FEEL.now(t);FEEL.lk=Date.now()+ms},
  // azonnal: a kint lévő üzenet helyére lép, nem áll sorba (pl. a zuhanás kezdete)
  now(t){if(!FEEL.sysOn&&FEEL.mm()){FEEL.pend=t;return}FEEL.show(t)},
+ /* v8.49 (tulajdonosi kérés: maradjon tovább kint): ennyi ideig látszik egy üzenet; ha másik vár, akkor is legalább az elolvasásához kellő ideig */
+ TIME:{MIN:4200,MAX:11000,BASE:2600,CH:75,NEED_MIN:2600,NEED_MAX:6500,NEED_CH:50},
+ need(t){const T=FEEL.TIME;return Math.max(T.NEED_MIN,Math.min(T.NEED_MAX,1000+String(t||'').length*T.NEED_CH))},
+ life(t){const T=FEEL.TIME;return Math.max(T.MIN,Math.min(T.MAX,T.BASE+String(t||'').length*T.CH))},
+ // a széles kijelző kivételével a hosszú üzenet két-három sorba törve, egészben látszik (ui/screens/compact.css); a sáv magassága a --th
+ wrap(e){try{if(document.documentElement.classList.contains('wide'))return false;const h=e.offsetHeight;if(h>0&&h!==FEEL.th){FEEL.th=h;e.style.setProperty('--th',h+'px')}return h>0}catch(x){return false}},th:0,
  // ha a szöveg nem fér ki egy sorba, végiggördül (nem vág le belőle); a kijelzés ideje a hosszával nő
  RUN:{WAIT_MS:60,MIN:3,PX_MS:16,ADD_MS:2600},
- run(e,t){const R=FEEL.RUN;clearTimeout(FEEL.rn);e.classList.remove('tlong');FEEL.rn=setTimeout(()=>{if(FEEL.cur!==t||!e.style||!e.style.setProperty)return;const d=e.scrollWidth-e.clientWidth;if(!(d>=R.MIN)||(W.NAT&&NAT.reduced&&NAT.reduced()))return;
-  const ms=R.ADD_MS+d*R.PX_MS;e.style.setProperty('--td',-(d+2)+'px');e.style.setProperty('--tt',ms+'ms');e.classList.add('tlong');clearTimeout(FEEL.tt);FEEL.tt=setTimeout(FEEL.hide,ms)},R.WAIT_MS)},
+ run(e,t){const R=FEEL.RUN;clearTimeout(FEEL.rn);e.classList.remove('tlong');FEEL.rn=setTimeout(()=>{if(FEEL.cur!==t||!e.style||!e.style.setProperty||FEEL.wrap(e))return;const d=e.scrollWidth-e.clientWidth;if(!(d>=R.MIN)||(W.NAT&&NAT.reduced&&NAT.reduced()))return;
+  const ms=Math.max(R.ADD_MS+d*R.PX_MS,FEEL.life(t));e.style.setProperty('--td',-(d+2)+'px');e.style.setProperty('--tt',ms+'ms');e.classList.add('tlong');clearTimeout(FEEL.tt);FEEL.tt=setTimeout(FEEL.hide,ms)},R.WAIT_MS)},
  show(t){const e=document.getElementById('toast');if(!e)return;if(FEEL.qt){clearTimeout(FEEL.qt);FEEL.qt=0;if(FEEL.q.length){FEEL.q.push(t);t=FEEL.q.shift()}}FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t);FEEL.run(e,t)},
- arm(t){clearTimeout(FEEL.tt);const ms=Math.max(2400,Math.min(6000,1600+t.length*42));FEEL.tt=setTimeout(FEEL.hide,ms)},
+ arm(t){clearTimeout(FEEL.tt);FEEL.tt=setTimeout(FEEL.hide,FEEL.life(t))},
  hide(){FEEL.lk=0;const e=document.getElementById('toast');if(!e)return;e.classList.remove('tshow');e.setAttribute('aria-hidden','true');FEEL.cur='';clearTimeout(FEEL.tt);
   if(FEEL.q.length&&!FEEL.qt){FEEL.qt=setTimeout(()=>{FEEL.qt=0;const n=FEEL.q.shift();if(n!=null)FEEL.show(n)},260)}},/* a sorban álló időzítő külön mezőben: egy közben érkező üzenet nem törli */
  // ---- haptika ----

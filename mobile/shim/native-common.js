@@ -11,10 +11,17 @@ const t=(hu,e)=>W.I18N&&W.I18N.lang!=='hu'?e:hu;
 W.NAPP={build:+W.APPBUILD||0,C,P,t,update(){}};
 
 // --- rezgés: a WebView nem rezget, a natív Haptics igen ---
-if(HAP){
- const vib=p=>{try{const a=Array.isArray(p)?p:[p];let d=0;for(let i=0;i<a.length;i+=2)d+=+a[i]||0;if(d>0)HAP.vibrate({duration:Math.min(d,1000)}).catch(()=>{})}catch(e){}return true};
- /* v8.48: erősség szerinti koppanás (LIGHT, MEDIUM, HEAVY) és a próba nyers rezgése (az ígéret a natív rész válasza) */
- W.NAPP.tap=k=>{HAP.impact({style:k>2?'HEAVY':k>1?'MEDIUM':'LIGHT'}).catch(()=>{})};W.NAPP.vib=ms=>HAP.vibrate({duration:ms});
+// v8.49: a saját Buzz bővítmény (Buzz.java) megmondja az Androidnak, hogy ez játék rezgése; régebbi APK-ban és iOS-en a Haptics marad.
+// way: 1 játék, 2 ébresztő módja, 3 a rendszer érintésjelzése – a Beállítások próbája választja ki, melyik érezhető (localStorage du_vib)
+const BUZ=P('Buzz');
+if(HAP||BUZ){
+ const N=W.NAPP;
+ if(BUZ){N.ways=3;try{N.way=Math.min(3,Math.max(1,+localStorage.getItem('du_vib')||1))}catch(e){N.way=1}
+  N.setWay=k=>{N.way=k;try{localStorage.setItem('du_vib',String(k))}catch(e){}};N.vibInfo=()=>BUZ.info()}
+ const go=(ms,amp)=>BUZ.play({ms,amp,way:N.way});
+ const vib=p=>{try{const a=Array.isArray(p)?p:[p];let d=0;for(let i=0;i<a.length;i+=2)d+=+a[i]||0;if(d>0){d=Math.min(d,1000);(BUZ?go(d,255):HAP.vibrate({duration:d})).catch(()=>{})}}catch(e){}return true};
+ /* v8.48: erősség szerinti koppanás és a próba nyers rezgése (az ígéret a natív rész válasza) */
+ N.tap=k=>{const H=W.BITFD&&W.BITFD.HAP;(BUZ&&H?go(H.NAT_MS[k-1],H.AMP[k-1]):HAP.impact({style:k>2?'HEAVY':k>1?'MEDIUM':'LIGHT'})).catch(()=>{})};N.vib=ms=>BUZ?go(ms,255):HAP.vibrate({duration:ms});
  try{Object.defineProperty(Navigator.prototype,'vibrate',{value:vib,configurable:true,writable:true})}catch(e){try{navigator.vibrate=vib}catch(x){}}
 }
 

@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         Extras.register(this); // src/github: az app önálló frissítése; src/play: üres
         registerPlugin(ThermalProbe.class); // v7.20: akkumulátor-hő és hőállapot a naplóba (melegedés mérése)
+        registerPlugin(Buzz.class); // v8.49: rezgés megnevezett céllal (játék), hogy az érintési rezgés kikapcsolása ne némítsa el
         super.onCreate(savedInstanceState);
         // fúrás közben ne aludjon el a kijelző (a WebView-ban nincs Wake Lock API)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
