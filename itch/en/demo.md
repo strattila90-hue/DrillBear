@@ -5,7 +5,7 @@
 
 ---
 
-Hi! This is the free demo of DrillBear. You get a rusty steam drill. You drill, bring up what you found, send it off by train, upgrade the machine from the money and go deeper. Keep an eye on the heat, the wear and the fuel.
+Hi! This is the free demo of DrillBear. You get a rusty steam drill. You drill, bring up what you found, send it off by train, upgrade the machine from the money and the minerals, and go deeper. Keep an eye on the heat, the wear and the fuel.
 
 It runs in your browser, nothing to install. It ends at 4,000 metres, where the granite begins. That's roughly an hour of play or more, but above that line you can drill, sell and upgrade for as long as you like.
 

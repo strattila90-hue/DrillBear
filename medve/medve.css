@@ -73,7 +73,7 @@ main:has(#load:not(.off)) .sw{opacity:.4;pointer-events:none}   /* amíg a gép 
 #reset svg{display:none;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* a szint csúszkája csak az önálló oldalon van; telefonon az Alaphelyzet gombja ezért jelként a képre kerül */
 .jatek .lv{display:none!important}
-@media(max-width:639px){html:not(.jatek) :is(#reset){position:absolute;right:var(--r);bottom:calc(100% + 14px);width:44px;padding:0}html:not(.jatek) #reset svg{display:none;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:639px){html:not(.jatek) :is(#reset){position:absolute;right:var(--r);bottom:calc(100% + 14px);width:44px;padding:0}html:not(.jatek) #reset svg{display:none;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}}
 /* három kapcsoló: páncél, ajtó, belső nézet; bekapcsolva ég a lámpájuk */
 #desk>.sw{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:8px;margin-top:8px}
 .sw button{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 6px;border:1px solid var(--bronze);border-radius:5px;background:linear-gradient(180deg,#2A2C30,#1b1d20);color:var(--parchment);font-size:calc(15px*var(--q,1));line-height:1.1;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,236,200,.14)}
