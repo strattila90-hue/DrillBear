@@ -1,7 +1,7 @@
-# A búvárajtó jelenete: nyílik (kerék, retesz, tömítés, zsanér) → lábak a hágcsón → az ember bent megfordul, megfogja és behúzza az ajtót → belülről reteszel.
+# A búvárajtó jelenete: nyílik (kerék, retesz, kéder, zsanér) → lábak a hágcsón; innen a műszerfal jön (kabin.py). Tulajdonosi döntés: a becsukás kimaradt; N=340-nel a 188. kockától ma is lefut.
 # Kockák (24/mp); a hang (telepsnd.py) és a gőz (telepkep.py) is innen veszi: python3 telepfilm.py k6 [próbakocka …]
 import math,numpy as np
-N=340;LAB=36# LAB: ennyivel később jár a lepcso.py órája
+N=190;LAB=36# LAB: ennyivel később jár a lepcso.py órája
 KEREK=(8,32);RES=38;NYIL=(40,84);CUT=(85,188,276)# kerék forog; a tömítés elenged; kinyílik; vágások
 FORD=((190,200,0,0,95),(199,211,1,0,140),(210,220,0,95,180),(219,227,1,140,180))# a forduló lépései: tól, ig, láb, szög
 FOG=236;HUZ=(238,268);ZAR=(288,322);KATT=322# megfogja; behúzza (268: csattan); belül elforgatja; a retesz beugrik
@@ -14,7 +14,7 @@ def jelenet(t):
   import bpy,bmesh,lepcso as Lp,telep,telepfilm as F
   from telep import V,Mx,tube,ell,mat,light,sky,lamps,DX,DZ,DH,DW
   F.bas(N,spp=18,exp=.45);s=F.s;sky(-150,4.6,9,1.0);lamps(0,0);q,Rr,leg,wz,body=telep.k6body();cz=wz+DH;OM=Rr(0).copy();Rw=lambda a:Rr(a)@OM.inverted()
-  st,_=mat('acel',(.33,.33,.34),.28,1);dk,_=mat('sotet',(.06,.06,.065),.45,.9);br,_=mat('rez2',(.72,.46,.16),.3,1);gu,_=mat('gumi',(.012,.012,.013),.75);re,_=mat('piros2',(.20,.014,.010),.4,.2);iv,_=mat('lap2',(.8,.74,.6),.5);bl,_=mat('tinta2',(.02,.02,.02),.5)
+  st,_=mat('acel',(.33,.33,.34),.28,1);dk,_=mat('sotet',(.06,.06,.065),.45,.9);br,_=mat('rez2',(.72,.46,.16),.3,1);gu,_=mat('gumi',(.030,.030,.033),.42);re,_=mat('piros2',(.20,.014,.010),.4,.2);iv,_=mat('lap2',(.8,.74,.6),.5);bl,_=mat('tinta2',(.02,.02,.02),.5)
   def E(p=(0,0,0),par=None):e=bpy.data.objects.new('E',None);s.collection.objects.link(e);e.location=p;e.parent=par;return e
   def bx(p,d,m,par=None,bev=.004):
     bpy.ops.mesh.primitive_cube_add(size=1,location=p);o=bpy.context.object;o.scale=d;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m);o.parent=par;w=o.modifiers.new('b','BEVEL');w.width=bev;w.segments=2;return o
@@ -36,7 +36,8 @@ def jelenet(t):
     for k in(-1,1):cy((-3.98,-1.94,cz+z+k*.031),(-3.98,-1.94,cz+z+k*.085),.040,dk);bx((-4.045,-1.955,cz+z+k*.058),(.11,.03,.050),dk)
     cy((-3.98,-1.94,cz+z-.10),(-3.98,-1.94,cz+z+.10),.017,st);[ell((-3.98,-1.94,cz+z+k*.102),(.024,.024,.014),br) for k in(-1,1)]
   # tömítés: gumi körben az ajtó belső peremén
-  R_=.440;C=[P(R_*math.cos(a),-1.712,(DH-DW)*(1 if math.sin(a)>=0 else -1)+R_*math.sin(a)) for a in np.linspace(0,2*math.pi,49)[:-1]];tube([(*c,.016) for c in C+[C[0]]],gu,D)
+  R_=.440;C=[P(R_*math.cos(a),-1.712,(DH-DW)*(1 if math.sin(a)>=0 else -1)+R_*math.sin(a)) for a in np.linspace(0,2*math.pi,49)[:-1]];kor=lambda R,y,r,par=None:tube([(*P(R*math.cos(a),y,(DH-DW)*(1 if math.sin(a)>=0 else -1)+R*math.sin(a)),r) for a in[*np.linspace(0,2*math.pi,49)[:-1],0]],gu,par)
+  kor(.449,-1.716,.025,D);kor(.418,-1.713,.012,D);kor(.476,-1.80,.017,D);kor(.434,-1.905,.019)# kédergumi: gömbölyű tömítőajak és belső ajak az ajtólapon, élvédő a peremén, ellendarab a kereten
   bk=telep.rocky((.085,.034,.016),22,.16,.5);b=bmesh.new();f=b.faces.new([b.verts.new(P(1.05*(c[0]-DX),-1.7165,1.03*(c[2]-cz))) for c in C]);m=bpy.data.meshes.new('hat');b.to_mesh(m);b.free();o=bpy.data.objects.new('hat',m);s.collection.objects.link(o);m.materials.append(bk);o.parent=D
   # belső szerkezet: hátlap, agy, reteszrudak vezetőkben, forgattyúkarok, fogantyú, nyomásmérő
   bx(P(.02,-1.713,0),(.52,.012,.60),dk,D);[cy(P(x,-1.71,z),P(x,-1.698,z),.011,br,D,6) for x in(-.21,.25) for z in(-.27,-.09,.09,.27)]

@@ -34,12 +34,19 @@ def goz(a,f):# az ajtó tömítése elenged: a rés mentén kicsapó, táguló p
     if q<=0:continue
     s_=c[1];py=(-.1+1.15*s_)*h;px=(.835-.10*max(0,s_-.72)/.28-.06*max(0,.12-s_)/.12)*w;v=(30+75*c[2])*(1-np.exp(-q*3.2))/1.6;an=(-.5+c[3])*1.5+(0 if c[6]<.72 else np.pi);px+=v*np.cos(an);py+=v*np.sin(an)*.6-9*q*q-5*q;r=5+26*(1-np.exp(-q*1.5))*(.6+.6*c[4]);D+=.46*np.exp(-q*2.1)*min(1,q/.06)*np.exp(-((x-px)**2+(y-py)**2)/(2*r*r))
   o=int(t*30);D=D*np.clip(_NO[60+o:60+o+h*2:2,200-o*2:200-o*2+w*2:2]*1.9-.35,0,1.3);D=cv2.resize(1-np.exp(-D*1.25),(W,H),interpolation=cv2.INTER_CUBIC)[...,None];return a*(1-.62*D)+D*.62*np.array((.98,.80,.62),np.float32)
+def para(a,f,x0,y0,g=.4,sd=3,dx=.25):# egy illesztésnél szivárgó, fölszálló gőzfonal a fülkében (x0,y0: a kép arányában)
+  goz(a,-1) if _NO is not None else goz(a,39);h,w=136,320;y,x=np.mgrid[0:h,0:w].astype(np.float32);D=np.zeros((h,w),np.float32);r_=np.random.default_rng(sd).random((400,3));t=f/24+4
+  for i in range(int((t-2.6)*11),int(t*11)):
+    q=t-i/11;c=r_[i%400];e=q/2.6
+    if not 0<e<1:continue
+    px=x0*w+q*w*.05*dx*4+np.sin(q*2.1+c[0]*3+f*.02)*5*e;py=y0*h-q*26+c[1]*4;r=2.2+17*e;D+=.30*np.sin(np.pi*e)**.7*(1-e)*np.exp(-((x-px)**2+(y-py)**2)/(2*r*r))
+  o=(f*2)%300;D=D*np.clip(_NO[o:o+h*2:2,300:300+w*2:2]*2-.4,0,1.4);D=cv2.resize(D,(W,H),interpolation=cv2.INTER_CUBIC)[...,None].clip(0,1);return a*(1-g*D)+g*D*np.array((.80,.58,.38),np.float32)
 def frame(f):
   k=0
   for s,n in L:
     if f<k+n:break
     k+=n
-  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=goz(a,f-k+1) if s=='k6' else a;a=P.post(a,f,f)
+  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=goz(a,f-k+1) if s=='k6' else para(para(a,f-k,.13,.72),f-k,.80,.45,.32,7,-.15) if s=='pult' else para(a,f-k,.90,.55,.38,5,-.2) if s=='start' else a;a=P.post(a,f,f)
   if f<36:a=a*(f/36)**1.5
   if f>=NF-20:a=a*((NF-f)/20)**1.2
   return np.uint8(np.clip(a,0,1)*255)

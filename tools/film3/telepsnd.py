@@ -26,7 +26,7 @@ STP=((0,.12),(.085,.44))
 def step(s,g=1,pan=0,k=0):# bakancs a vaslépcsőn: valódi léptek, a lépcső testének kongásával
   smp('step-metal',s,.34*g,pan,(.80,.86,.77,.9)[k%4]);smp('clang-2',s,.035*g,pan,(.62,.70,.58,.66)[k%4],hi=1500);boom(s,.10*g,78,.05,pan);smp('cloth-rustle',s-.16,.035*g,pan,1.1,al=False,b=.45)
 # ---- hajnal: szellő, tücskök, madárszó ----
-E1=T('trafo');Z=T('k8',18)
+E1=T('pult');Z=T('k8',18)
 bed('wind-open',0,E1+2,.014,lambda q:.85,lambda q:.7+.3*np.sin(2*np.pi*.09*q+1),0,3,2,1.4);bed('wind-open',0,E1+2,.008,lambda q:1.15,lambda q:1,.5,3,2,1.1,lo=500)
 bed('night-crickets',.3,E1,.012,lambda q:1,lambda q:1 if q<T('k3') else .5,-.4,2,1,2.2,lo=1800);bed('night-crickets',.8,Z,.007,lambda q:.93,lambda q:1 if q<T('k3') else(.45 if q<E1 else .12),.6,2,.3,2.0,lo=1800)
 for s,g,p,r in((2.4,.045,-.6,.95),(6.9,.030,.6,1.06),(16.4,.030,.5,.9),(22.6,.024,-.6,1.02),(29.4,.026,.4,.95)):smp('chirp-robin',s,g,p,r,al=False,lo=900)
@@ -53,20 +53,18 @@ for q,g in((.42,.55),(.60,.7),(.86,1)):retesz(_a+(_b-_a)*q,g,-.15+.2*q,1+.05*q)
 smp('car_trunk-slam',K6(_J.RES),.10,0,.62,hi=900);boom(K6(_J.RES),.36,48,.12);szivas(_J.RES,1.7,.115)
 nyik(_J.NYIL[0]+2,_J.NYIL[1],.075,-.35,.62);smp('gate-metal',K6(_J.NYIL[1]-2),.10,-.45,.62,.5);boom(K6(_J.NYIL[1]-2),.16,58,.12,-.4)
 for i,f in enumerate(sorted(q[0]+_L.D_-1 for K in _L.STEP for q in K)):step(K6(f+_J.LAB),1-.05*i,(-.15,.15)[i%2],i)# a bakancs a lepcso.py érkezéseire koppan
-for i,q in enumerate(_J.FORD):step(K6(q[1]-1),.62,(.12,-.12)[q[2]],i+1);smp('cloth-rustle',K6(q[0]),.045,0,.9+.05*i,al=False,b=.4)# megfordul a vaspadlón
-smp('hands-rub',K6(_J.FOG)-.05,.09,-.3,.8,al=False,b=.3);smp('switch-heater',K6(_J.FOG),.13,-.3,.55);smp('cloth-rustle',K6(_J.HUZ[0]),.07,-.2,.8,al=False,b=.8)# rámarkol
-nyik(_J.HUZ[0]+1,_J.HUZ[1]-1,.090,-.2,.70);bed('wind-open',K6(_J.HUZ[0]+8),K6(_J.HUZ[1]),.05,lambda q:.6+.5*q,lambda q:min(1,q),0,.3,.03,.5)
-f=_J.HUZ[1]-1;smp('door-slam',K6(f),.66,0,.56);smp('impact-metal',K6(f),.34,0,.66,b=2.4,out=.8);smp('car_trunk-slam',K6(f),.30,0,.55);boom(K6(f),.60,50,.17)# csattan
-# belül: kerék, kilincsmű, rudak a fészekbe, szivattyú, a retesz beugrik
-_a,_b=_J.ZAR;IN.append((K6(_J.CUT[2]),K6(_J.N)));smp('hands-rub',K6(_a-4),.08,.2,.85,al=False,b=.3);_ze(_a,_b,.085,.1,.80);bed('swing-creak',K6(_a),K6(_b),.03,lambda q:.8,lambda q:1,.1,.1,.1,.3)
-for q,g in((.55,.5),(.74,.65)):retesz(_a+(_b-_a)*q,g,-.35,1.12)
-retesz(_J.KATT,1.35,-.3,.94);smp('switch-industrial',K6(_J.KATT),.26,-.3,.62,b=.8);smp('impact-metal',K6(_J.KATT),.16,-.2,.8,b=1.2,out=.5);szivas(_J.ZAR[0]+14,1.9,.075,0,True);smp('hiss-4',K6(_J.KATT+3),.05,.3,.9,al=False,out=.3)
 # ---- áram: késes kapcsoló, ív, mágneskapcsolók, trafózúgás ----
-c=T('trafo',28);IN+=[(T('trafo'),T('k7')),(T('pult'),T('k8'))]
-smp('hands-rub',T('trafo',2),.05,-.2,.9,.55,1.1,al=False);smp('door-creak',T('trafo',7),.05,0,1.5,.1,1.2,al=False,lo=300)
+c=T('pult',70);IN+=[(T('pult'),T('k7')),(T('start'),T('k8'))]
+# ---- a fülke élete: szellőző, csepegő gőz, reccsenő lemez, koccanó kulcs, ketyegő műszerek
+for a_,b_,g_ in((T('pult'),T('k7'),1),(T('start'),T('k8'),1.25)):
+  bed('grinder-angle',a_,b_,.007*g_,(lambda q:.10 if a_+q<c else min(.30,.10+.12*(a_+q-c))) if g_==1 else (lambda q:.30),lambda q:.7+.3*np.sin(q*13),-.6,.15,.1,.4,a=.3,b=1.9,hi=1600)
+  bed('generator-1',a_,b_,.010*g_,lambda q:.42,lambda q:1,.2,.15,.1,.5,a=.3,b=4,hi=420);bed('hiss-1',a_,b_,.0055,lambda q:.8,lambda q:max(0,np.sin(q*1.4+.6))**3,.55,.1,.1,.3,lo=1800)
+  for k in range(int((b_-a_)*3.1)):smp('tick-metal',a_+.2+k/3.1+rng.uniform(0,.12),rng.uniform(.010,.024),rng.uniform(-.8,.8),rng.uniform(.8,1.5),lo=900)
+for s_,g_,p_,r_ in((T('pult',14),.05,-.6,.62),(T('pult',112),.045,.6,.55),(T('start',14),.05,.5,.6)):smp('lever-2',s_,g_,p_,r_)
+for s_ in(T('pult',20),T('pult',88),T('start',58)):smp('chain-rattle',s_,.022,.4,1.25,al=False,b=.7,lo=700)
 x=cut('electric-1',.4,1.1,.95,250,out=.12);x*=np.repeat(rng.random(len(x)//700+1)>.38,700)[:len(x)]*np.interp(np.arange(len(x))/len(x),[0,.12,.45,1],[.3,1,.5,0]);put(x,c-.27,.26)
 smp('switch-heater',c,.70,0,.52);smp('switch-industrial',c,.75,0,.70);smp('clang-1',c+.004,.12,0,.62,hi=2600);boom(c+.01,.6,52,.14)
-bed('fridge-hum',c,T('k9'),.026,lambda q:1,lambda q:np.interp(q,[0,.05,.7,3,T('k7')-c,T('pult')-c,T('k8',20)-c,T('k9')-c],[0,1,.6,.5,.28,.55,.3,0]),0,.02,.3,1.2,lo=75)
+bed('fridge-hum',c,T('k9'),.026,lambda q:1,lambda q:np.interp(q,[0,.05,.7,3,T('k7')-c,T('start')-c,T('k8',20)-c,T('k9')-c],[0,1,.6,.5,.28,.55,.3,0]),0,.02,.3,1.2,lo=75)
 def hum(a,b,g,sp):# 50 Hz-es hálózati zúgás felharmonikusokkal
   n=int((b-a)*R);q=np.arange(n)/R;x=sum(np.sin(2*np.pi*50*k*q*(1+.00005*k)+k*k)*w for k,w in((1,.35),(2,1),(4,.55),(6,.38),(8,.16),(12,.1)));u=np.interp(q,*zip(*sp));put(x*u*(1+.05*lp(nz(n),5)/.01*.2),a,g)
 hum(c,T('k9'),.018,[(0,0),(.05,.9),(.7,.5),(3,.42),(T('k7')-c,.3),(T('k8')-c,.35),(T('k8',20)-c,.3),(T('k9')-c-.1,0)])
@@ -74,19 +72,20 @@ for k,(o,g) in enumerate(((14,.8),(23,.65),(32,.6))):smp('switch-industrial',c+o
 smp('switch-wall',T('k7',13),.42,-.2,.62,.18);smp('switch-industrial',T('k7',33),.62,.1,.66,b=2);smp('switch-heater',T('k7',33),.35,.1,.6);boom(T('k7',33),.3,58,.15)
 x=cut('electric-1',1.0,2.6,1.2,1800,out=1.0);put(x*np.exp(-np.arange(len(x))/R*2.2),T('k7',34),.05,.1)# az izzó ívlámpák sercegése
 # ---- pult: a kar fogról fogra, átkattan; billenőkapcsolók; ENGINE START ----
-smp('hands-rub',T('pult',22),.07,-.3,.85,1.6,1.95,al=False);smp('cloth-rustle',T('pult',28),.09,-.3,.8,al=False)
+smp('hands-rub',T('pult',27),.07,-.3,.85,1.6,1.95,al=False);smp('cloth-rustle',T('pult',6),.08,-.3,.85,al=False);smp('cloth-rustle',T('pult',38),.09,-.3,.8,al=False)
 x=S('ratchet-wrench');RT=[]# a racsni külön fogai
 i=int(.38*R)
 while i<len(x)-3000 and len(RT)<14:
   if abs(x[i])>.35:RT.append(i);i+=int(.016*R)
   i+=1
 for k in range(9):
-  s=T('pult',30)+34/24*(.12+.76*k/8)+rng.uniform(-.012,.012);i=RT[k%len(RT)];y=flt(np.interp(np.arange(int(.075*R))*.5,np.arange(2000),x[max(0,i-60):max(0,i-60)+2000]),120);put(y/abs(y).max()*np.exp(-np.arange(len(y))/R*28),s,.20+.02*k,-.3);smp(('lever-1','lever-2')[k%2],s,.20+.015*k,-.3,(.5,.56,.47)[k%3])
-s=T('pult',64);smp('gate-metal',s,.30,-.3,.95,.5,2.2,out=.7);smp('switch-industrial',s,.60,-.3,.60,b=1.6,out=.6);smp('lever-1',s,.5,-.3,.42);boom(s,.35,60,.09,-.3)
-for k in range(8):smp(('switch-panel','toggle-rocker_on','switch-lamp','toggle-latch')[k%4],T('pult',66)+k*4/24,(.22,.22,.2,.2)[k%4],.2+.05*(k%3),(.82,.75,.86,.8)[k%4],*((0,None) if k%4!=2 else(0,.2)))# sorra felkapcsolt körök
-bed('garage_door-open',T('pult',66),T('start'),.012,lambda q:.6,lambda q:min(1,q/.4),0,.2,.4,.6,hi=1200)# szivattyú felfut a fal mögött
-b0=T('start',28);smp('cloth-rustle',b0-.42,.06,.2,1,al=False);smp('hands-rub',b0-.13,.05,.2,1.2,.6,.72,al=False)
-smp('switch-push',b0,.75,.2,.55,b=.13);smp('switch-industrial',b0,.55,.2,.82,b=1.0,out=.4);smp('lever-1',b0+.012,.42,.2,.62);boom(b0,.35,82,.05,.2);smp('switch-push',b0+.30,.30,.2,.62,.14)# lenyomás: rugó, érintkező, burkolat; visszaengedés
+  e_=(k+.6)/9.4;u_=np.linspace(0,1,400);s=T('pult',36)+34/24*np.interp(e_,(u_*u_*(3-2*u_))**1.35,u_)# a kar szögéhez kötött fogak
+  i=RT[k%len(RT)];y=flt(np.interp(np.arange(int(.075*R))*.5,np.arange(2000),x[max(0,i-60):max(0,i-60)+2000]),120);put(y/abs(y).max()*np.exp(-np.arange(len(y))/R*28),s,.20+.02*k,-.3);smp(('lever-1','lever-2')[k%2],s,.20+.015*k,-.3,(.5,.56,.47)[k%3])
+s=c;smp('gate-metal',s,.36,-.3,.95,.5,2.2,out=.7);smp('switch-industrial',s,.60,-.3,.60,b=1.6,out=.6);smp('lever-1',s,.5,-.3,.42);boom(s,.35,60,.09,-.3)
+for k in range(8):smp(('switch-panel','toggle-rocker_on','switch-lamp','toggle-latch')[k%4],c+.16+k*3/24,(.13,.13,.11,.11)[k%4],.2+.05*(k%3),(.82,.75,.86,.8)[k%4],*((0,None) if k%4!=2 else(0,.2)))# sorra felkapcsolt körök
+bed('garage_door-open',c+.1,T('k7'),.012,lambda q:.6,lambda q:min(1,q/.4),0,.2,.4,.6,hi=1200)# szivattyú felfut a fal mögött
+b0=T('start',40);smp('cloth-rustle',b0-.42,.06,.2,1,al=False);smp('hands-rub',b0-.13,.05,.2,1.2,.6,.72,al=False)
+smp('switch-push',b0,.75,.2,.55,b=.13);smp('switch-industrial',b0,.55,.2,.82,b=1.0,out=.4);smp('lever-1',b0+.012,.42,.2,.62);boom(b0,.35,82,.05,.2);smp('switch-push',b0+1.0,.30,.2,.62,.14)# lenyomás: rugó, érintkező, burkolat; visszaengedés
 smp('switch-industrial',b0+.10,.38,-.2,.9,b=.9,out=.4)# az önindító behúzó mágnese
 # önindító: valódi dízel tekerése lelassítva, egyre gyorsabban
 ig=T('k8',20);n=int((ig-b0-.1)*R);q=np.arange(n)/R;u=q/q[-1];pr=np.cumsum(2.9+3.4*u)/R;y=tex('car_engine-start',n/R,lambda s:.52+.26*s*R/n,rng,.18,.80,.22)[:n];pul=.22+1.0*np.abs(np.sin(np.pi*pr))**1.6;put(y*pul*np.minimum(1,q/.05)*(.55+.45*u)*np.clip((q[-1]-q)/.05,0,1),b0+.14,.085)
