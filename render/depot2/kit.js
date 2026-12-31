@@ -13,8 +13,8 @@ const K={I,x:null,T:0/* a jelenet órája, s */,L:-99,R:99/* a látható rész s
  hs(i){return HS[(i|0)&1023]},
  // egy kép; k: a neve, u: a helye. A K.left a még hiányzó alapképek száma
  get(k,u,x){const L=D.IMG;let n=0;const i=new W.Image(),end=ok=>{if(ok){I[k]=i;if(K.on1)K.lend1(k)}else K.err='kép: '+k;if(!x)--K.left};i.onload=()=>{if(i.decode)i.decode().then(()=>end(true),()=>end(true));else end(true)};/* v8.23: a kicsomagolás a háttérben, nem az első rajznál */i.onerror=()=>{if(++n<L.TRY)setTimeout(()=>{i.src=u},L.TRY_MS*n);else end(false)};i.src=u},
- // egy fokozat lapja (t0..t4) csak akkor töltődik be, amikor kell
- want(t){const k='t'+t;if(WT[k]||typeof W.Image!=='function')return;WT[k]=1;K.get(k,D.IMG.DIR+k+'.webp',1)},
+ // egy fokozat lapja (t0..t4: siló, w0..w4: szalag, gyűrű, garat, emelő) csak akkor töltődik be, amikor kell
+ want(k){if(WT[k]||typeof W.Image!=='function')return;WT[k]=1;K.get(k,D.IMG.DIR+k+'.webp',1)},
  // egy rész a lapról: k a lap, n a rész neve (data/depot3.js SHEET)
  lap(k,n,a,b,w,h){const i=I[k],q=SH[n];if(i)K.x.drawImage(i,q[0],q[1],q[2],q[3],a,b,w,h)},
  // a képek betöltése a Depó első megnyitásakor; hiányzó kép nem akasztja meg a jelenetet

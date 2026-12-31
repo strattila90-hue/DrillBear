@@ -1,13 +1,13 @@
 """A Depó 2.0 kész képei: a rail.py / wall.py / yard.py / parts.py kimenetéből (o_*.png, tömörítve pack.py, pack2.py) a játék WebP-képei.
 Futtatás: python3 tools/depot2/webp.py <mappa az o_*.png képekkel> [<mappa a mach.png, silo.png képekkel>]
 Az emberek, a lemezsor, a kis tárgyak és a targonca lapja (life.webp, ft.webp): man.py, life.py, life_pack.py.
-A fokozatok lapjai (t0..t4, swap): tippler.py, tippler_pack.py, tier_pack.py.
+A fokozatok lapjai (t0..t4, w0..w4, swap): tippler.py, oblique.py, majd oblique_pack.py.
 Kimenet: assets/depot2/*.webp (a lista: data/depot2.js IMG, sw.js DEP2_PRE)."""
 import os,sys
 from PIL import Image
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');O=os.path.join(R,'assets','depot2');os.makedirs(O,exist_ok=True)
 Z=sys.argv[1];M=sys.argv[2] if len(sys.argv)>2 else None
-N=[*['l%d%s'%(n,u) for n in range(8) for u in('','u')],'wa','wau','wb','wbu','ws','wd','crod','load','hop','post','spout','roll','stuff','fork','forks','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim']
+N=[*['l%d%s'%(n,u) for n in range(8) for u in('','u')],'wa','wau','wb','wbu','ws','wd','crod','load','post','spout','roll','stuff','fork','forks','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim']
 def enc(im,n,q=80,w=None):
     if w and im.width>w:im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im.save(os.path.join(O,n+'.webp'),'WEBP',quality=q,method=6)

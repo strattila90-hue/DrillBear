@@ -34,7 +34,7 @@ W.DYDATA=F({
   CART:2.2,CART_X:-1.35,SACK:-2.15, // az ócskavas-kocsi és a lemezhordó helye az állványhoz képest
   HATCH:-5.2,TIP_X:-3.95,T_TIP:3.4,T_LOAD:1.6,
   STACK:-12.9,SACK_X:-11.35,PER:7,// a kész lemezek rakata; egy oszlopban ennyi
-  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.24,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
+  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.16,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
  }),
  // ---- a többi ember és tárgy helye ----
  POST:F({
@@ -44,7 +44,7 @@ W.DYDATA=F({
   SIGNAL:28.35,SIGNALMAN:26.75,WASH:F([-12.03,4.2]),CAT:F([-6.2,13.24])
  }),
  SIGNAL:F({T_PULL:.7,T_ARM:.8,UP:.79}),        // a jelzőőr előbb húz, a kar utána emelkedik (rad)
- BIRDS:F({N:5,T_BACK:26,V:3.4,Y:-6.06}),       // galambok a siló korlátján; induláskor felszállnak, ennyi idő múlva visszatérnek
+ BIRDS:F({N:5,T_BACK:26,V:3.4,AT:F([-.92,-7.17,-.62,-7.25,1.35,-6.06,2.2,-5.9,2.7,-5.68])}),// galambok az átadófej tetején és a siló korlátjának hátsó ívén (x a siló tengelyétől, y; páronként); induláskor felszállnak, ennyi idő múlva visszatérnek
  // ---- nagyítás ----
  ZOOM:F({MAX:2,WHEEL:.0016,WHEEL_MAX:240,T_SNAP:.32,T_SHARP:.2,PAD:.08,DBL_MS:290,DBL_PX:34,HINT:3}),
  // ---- a figura részei az assets/depot2/man.webp lapon (tools/depot2/man.py írja ki): x, szélesség, magasság, csukló (x, y), a másik csukló (x, y) ----

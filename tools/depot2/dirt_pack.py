@@ -1,4 +1,4 @@
-"""Bányapor és sár (v8.45) a Depó képeire: python3 tools/depot2/dirt_pack.py – az udvar (ground.webp) sáros keréknyomokkal és homokfoltokkal, a gép sárrétege (mud.webp), a támfal alsó, poros sávja (apron.webp; az oblique_pack.py után).
+"""Bányapor és sár (v8.45) a Depó képeire: python3 tools/depot2/dirt_pack.py [ground|mud|wall] – az udvar (ground.webp) sáros keréknyomokkal és homokfoltokkal, a gép sárrétege (mud.webp), a támfal alsó, poros sávja (apron.webp; az oblique_pack.py után).
 Az udvar tiszta képe az első futáskor az out/o_ground.png-be kerül, mindig abból készül az új. A minták a játék ismétlődéséhez igazodnak (udvar: 32 m)."""
 import os
 import numpy as np
@@ -37,6 +37,7 @@ def mud():
     c=np.array([112,86,60.])*(1+.18*n3+.2*n1)[...,None]*light(z*6+n3*.4,.2)[...,None];o=np.zeros((h,w,4));o[...,:3]=c;o[...,3]=al*sm(0,.12,y)*255;save(np.asarray(Image.fromarray(np.clip(o,0,255).astype('uint8'),'RGBA').resize((640,144),Image.LANCZOS)).astype(float),'mud',62)
 def wall():
     # poros, sárral fröccsentett alsó sáv: a padló vonala y = 9,3 m-nél
-    a=arr(os.path.join(A,'apron.webp'));h,w=a.shape[:2];P=round(24.6*K);fl=440;n1=fbm(w,h,150,60,4,21,P);n2=fbm(w,h,16,34,4,22,P);y=(fl-np.arange(h))[:,None]/K
-    k=np.where(y>0,np.exp(-np.maximum(0,y)/(1.15+.5*n1.clip(-1,1)))*(.36+.26*n2),0).clip(0,.55);top=.14*sm(.1,.8,n1+.4*n2)*(y>0);k=np.maximum(k,top)[...,None];a[...,:3]*=1-k+k*np.array([.66,.545,.41]);save(a,'apron',76)
-ground();mud();wall()
+    a=arr(os.path.join(A,'apron.webp'));h,w=a.shape[:2];K=72;P=round(24.6*K);fl=566;n1=fbm(w,h,150,60,4,21,P);n2=fbm(w,h,16,34,4,22,P);y=(fl-np.arange(h))[:,None]/K
+    k=np.where(y>0,np.exp(-np.maximum(0,y)/(1.15+.5*n1.clip(-1,1)))*(.36+.26*n2),0).clip(0,.55);top=.14*sm(.1,.8,n1+.4*n2)*(y>0);k=np.maximum(k,top)[...,None];a[...,:3]*=1-k+k*np.array([.66,.545,.41]);save(a,'apron',64)
+import sys
+for f in sys.argv[1:] or('ground','mud','wall'):globals()[f]()   # csak a megadott rész: ground, mud, wall

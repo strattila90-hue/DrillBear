@@ -29,8 +29,8 @@ const M={
  // a hátfal: a képe a metszet alakjára vágva, a mélység irányában
  back(x,li,at){const i=M.ton('mback','#cfc6ba'),b=O.BACK,s=J.REAR;if(!i)return;at(x);x.save();
   // a letört él: hátrafelé egyre világosabb gyűrűk, lentről árnyékban
-  const f=x.createLinearGradient(0,-1.9-li,0,1.6-li);f.addColorStop(0,'#5c574f');f.addColorStop(.45,'#3a3631');f.addColorStop(1,'#1a1714');x.fillStyle=f;
-  for(let k=10;k>=0;k--){const u=k/10,e=v=>s[0][v]+(s[1][v]-s[0][v])*u;x.beginPath();ring(x,e(0),e(1),e(2),e(3),J.REAR_N,li);x.fill()}x.beginPath();ring(x,s[0][0],s[0][1],s[0][2],s[0][3],J.REAR_N,li);x.clip();
+  const rf=M.ton('roof'),p=rf&&x.createPattern?x.createPattern(rf,'repeat'):null,f=x.createLinearGradient(0,-1.9-li,0,1.6-li);if(p&&p.setTransform&&W.DOMMatrix){const z=O.ROOF_L/rf.width;p.setTransform(new W.DOMMatrix([z,0,0,z,0,0]))/* v8.54: lemezelt él a sima szürke folt helyett */;f.addColorStop(0,'rgba(190,180,165,.28)');f.addColorStop(.4,'rgba(20,16,12,.25)');f.addColorStop(1,'rgba(8,6,5,.72)')}else{f.addColorStop(0,'#5c574f');f.addColorStop(.45,'#3a3631');f.addColorStop(1,'#1a1714')}
+  x.beginPath();for(let k=10;k>=0;k--){const u=k/10,e=v=>s[0][v]+(s[1][v]-s[0][v])*u;ring(x,e(0),e(1),e(2),e(3),J.REAR_N,li)}if(p&&W.DOMMatrix){x.fillStyle=p;x.fill()}x.fillStyle=f;x.fill();x.beginPath();ring(x,s[0][0],s[0][1],s[0][2],s[0][3],J.REAR_N,li);x.clip();
   x.transform(C[0],C[1],0,1,b[0]-C[2]*C[0],b[1]-li-C[2]*C[1]);x.scale(-1,1);x.drawImage(i,-b[2]*.38,-b[3]*.36,b[2]*.76,b[3]*.72);x.restore()},
  // egy lemezkép a páncélszint színével
  ton(k,f){const i=K.I[k];if(!i)return null;const c=K.mk(i.width,i.height),g=c.getContext('2d'),L=W.LVCOL&&W.LVCOL.MAT[S.u.h]||null;g.drawImage(i,0,0);g.globalCompositeOperation='multiply';g.fillStyle=f||O.TONE;g.fillRect(0,0,c.width,c.height);if(L){g.globalAlpha=D.RIG.TINT;g.fillStyle='#'+L.mul.toString(16).padStart(6,'0');g.fillRect(0,0,c.width,c.height);g.globalAlpha=1}return c},
