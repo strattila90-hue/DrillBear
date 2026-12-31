@@ -10,6 +10,7 @@ W.BPMDATA=F({
  FILL:.1,            // a gép belsejének halvány derengése a röntgensávban
  CORE:F([-7,1.6]),SOLID:3, // a géptest egy biztos pontja (a felvételen, m) és a legkisebb számító átlátszatlanság (0..255)
  INTRO_S:1.3,        // megnyitáskor ennyi idő alatt áll össze a rajzból a gép
+ BANDS:3,RETRY_MS:1000, // a tervrajz ennyi sávban, külön képkockákban készül; sikertelen sütés után ennyi idővel próbálja újra (v8.52)
  SWEEP_S:7           // a röntgensáv egy köre
 });
 })(typeof window!=='undefined'?window:globalThis);

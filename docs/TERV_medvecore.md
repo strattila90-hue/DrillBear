@@ -214,6 +214,17 @@ A v8.47 lépésenkénti előkészítése (`SYARD.take`, `D2I.prep`, `D2G.next`) 
 
 **Következmény:** a lapváltás elrendezésmérése (1. tétel) ezen a telefonon nem ok, ezért hátrébb kerül. Előre lép a 2. tétel: a Műhely és a Depó gépképének szétosztása.
 
+### 2(b) tétel: a gépképek szétosztása (kész, v8.52)
+A felvétel egyben marad, minden más munka képkockánként egy lépés. A Műhely képéhez a nem használt térbeli kép kimaradt. Mérés: ugyanaz a jelenet, 4-szeresére lassított processzor, 3–3 futás, a leghosszabb egybefüggő munka ms-ban:
+
+| Kép | Előtte | Utána |
+|---|---|---|
+| Műhely gépképe | 584–744 | 201–318 |
+| Depó gépképe, lépés (a felvétel nélkül) | 131–182 futásonként | 71–83 |
+| Depó gépképe, felvétel (nem változott) | 230–343 | 237–300 |
+
+A lassított, videokártya nélküli gépen mért számok csak egymáshoz viszonyítva érvényesek; a telefonos értéket a következő napló adja. A kész képek egyeznek (átlagos eltérés 0,003 / 255 alatt, ugyanannyi, mint két egyforma futás közt). A Műhely képe a felszínen állva előre elkészül, így a lap nem üresen nyílik.
+
 ## Logó
 A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után, külön jóváhagyással kerülhet be.
 

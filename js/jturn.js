@@ -130,13 +130,15 @@ M.draw=function(x,K,yaw,dt,gnd,draw,OUT){const P=W.PIXI;let m;try{m=x.getTransfo
    A gép (a, b, z) pontja a képen: ((a−z)·k + e[0], ((a+z)/2 + b)·k + e[1]). true = elkészült. Csak sütéskor fut, nem képkockánként.
    v8.44: ob = true – csak az oldalkép felvétele kell (M.cv, M.S), a térbeli kép kimarad.
    v8.45: ob = {c: [cx, cy, z0], only, pass(i, kép, felvétel, elhelyezés, emelés)}: enyhén ferde oldalnézet a már kész felvételből a Depó 2.0-hoz (render/depot2/rigob.js):
-   az (a, b, z) pont képe (a + (z−z0)·cx, b + (z−z0)·cy); a z0 síkban álló oldallap helyben marad; only: csak ez az egy menet rajzolódik. */
+   az (a, b, z) pont képe (a + (z−z0)·cx, b + (z−z0)·cy); a z0 síkban álló oldallap helyben marad; only: csak ez az egy menet rajzolódik.
+   v8.52: ob.tile = i: a menetnek csak az i. darabja készül; a visszatérés 2, amíg van hátra (a pass() csak az utolsó után fut). */
 const RK={t00:0,t01:0,truss:1,t10:2,t11:2,low:3,rear:4,sup:5,bel:6,front:7,cone:8};
 const RKO={t00:0,t01:0,truss:1,t10:2,t11:2,cone:3,front:4,bel:5,rear:6,low:7,sup:8},RKS=[3,8,9];
 const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp:()=>{},dep:0,heat:0,ht:0,stroke:0,trk:0,pv:0,grip:1,main:1,hyd:0,alarm:false,brk:0,bkT:0};
 // a színpad w x h méretű képe a világ vásznánál nagyobb képnél is, átméretezés nélkül: darabonként eltolva, egy közös vászonra másolva
-function tiles(w,h,k,e){const c=M.tl||(M.tl=mkc(2,2)),x=c.getContext('2d'),W0=GFX.w,H0=GFX.h;if(c.width!==w||c.height!==h){c.width=w;c.height=h}else x.clearRect(0,0,w,h);
- for(let b=0;b<h;b+=H0)for(let a=0;a<w;a+=W0){const p=Math.min(W0,w-a),q=Math.min(H0,h-b);M.mt.set(k,0,0,k,e[0]-a,e[1]-b);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.drawImage(GFX.view,0,0,p,q,a,b,p,q)}return c}
+// v8.52: only: csak ez az egy darab készül (képkockánként egy); null, amíg van hátra
+function tiles(w,h,k,e,only){const c=M.tl||(M.tl=mkc(2,2)),x=c.getContext('2d'),W0=GFX.w,H0=GFX.h,one=only>=0;if(c.width!==w||c.height!==h){c.width=w;c.height=h}else if(!(only>0))x.clearRect(0,0,w,h);let n=0;
+ for(let b=0;b<h;b+=H0)for(let a=0;a<w;a+=W0){if(one&&n++!==only)continue;const p=Math.min(W0,w-a),q=Math.min(H0,h-b);M.mt.set(k,0,0,k,e[0]-a,e[1]-b);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.drawImage(GFX.view,0,0,p,q,a,b,p,q)}return one&&only+1<n?null:c}
 M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};
 M.iso=function(cv,k,e,draw,OUT,ob){if(!M.isoOk())return false;const P=W.PIXI,w=cv.width|0,h=cv.height|0,x=cv.getContext('2d');if(!x||w<16||h<16)return false;
  const mo=M.mo,T=W.TBM,L=T?T.L:0,u=T?T.u:0,li=T&&Number.isFinite(T.LIFT)?T.LIFT:D.LIFT,sp=W.SPIN?SPIN.ph:0;gpu(P);
@@ -155,7 +157,7 @@ M.iso=function(cv,k,e,draw,OUT,ob){if(!M.isoOk())return false;const P=W.PIXI,w=c
  /* v8.47: az oldalnézet a világ vásznán, darabokban készül (tiles): az oda-vissza átméretezés minden menetben megállította a videokártyát */if(ob&&GFX.w>=64&&GFX.h>=64)GFX.size(GFX.w,GFX.h);else GFX.size(w,h);M.vb.update();M.ib.update();M.mesh.start=0;M.mesh.size=n;const U=M.mesh.shader.uniforms,ti=GMACH.U[0]?GMACH.U[0].me.tint:0xffffff;U.uMix=1;U.uLink=GMACH.T.link.tex;U.uTint[0]=(ti>>16&255)/255;U.uTint[1]=(ti>>8&255)/255;U.uTint[2]=(ti&255)/255;
  M.mt.set(k,0,0,k,e[0],e[1]);M.root.transform.setFromMatrix(M.mt);
  // ferde nézet: három menet (0: futómű, 1: test és fej, 2: a tető tárgyai); a hívó rétegenként rakja össze
- if(ob){let a=0,c=0;for(let i=0;i<3;i++){while(c<Q.length&&(Q[c][0]/1e4|0)<RKS[i])c++;const f=a;for(;a<c;a++);let i0=0,i1=0;for(let j=0;j<c;j++){const l=Q[j][1]!==Q[j][4]?6:3;if(j<f)i0+=l;i1+=l}if(i!==ob.only)continue;M.mesh.start=i0;M.mesh.size=i1-i0;ob.pass(i,tiles(w,h,k,e),M.cv,S,li)}M.mesh.start=0;return true}
+ if(ob){let a=0,c=0;for(let i=0;i<3;i++){while(c<Q.length&&(Q[c][0]/1e4|0)<RKS[i])c++;const f=a;for(;a<c;a++);let i0=0,i1=0;for(let j=0;j<c;j++){const l=Q[j][1]!==Q[j][4]?6:3;if(j<f)i0+=l;i1+=l}if(i!==ob.only)continue;M.mesh.start=i0;M.mesh.size=i1-i0;const z=tiles(w,h,k,e,ob.tile);if(!z){M.mesh.start=0;return 2}ob.pass(i,z,M.cv,S,li)}M.mesh.start=0;return true}
  GFX.app.renderer.render(M.stage);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(GFX.view,0,0,w,h,0,0,w,h);
  // a kazán homloklapja, majd a kémények, az árboc és a távcső a felvételből, a néző felé állítva; a kémények tetején kerek nyílás
  const px=(a,b,z)=>[(a-z)*k+e[0],((a+z)*.5+b)*k+e[1]],oval=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(X,Y,r*1.414*k,r*.707*k,0,0,TAU);x.fill()};
