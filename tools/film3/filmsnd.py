@@ -71,6 +71,7 @@ hall=[]
 for c in(0,1):
   q=np.arange(int(3.4*R))/R;r=np.random.default_rng(30+c);ir=lp(r.normal(0,1,len(q))*np.exp(-q*1.9),3800);ir/=np.sqrt((ir**2).sum());hall.append(mu[:,c]*1.0+.5*fftconvolve(mu[:,c],ir)[:N]+fx[:,c]+.2*fftconvolve(fx[:,c],ir)[:N])
 o=np.stack(hall,1);o*=np.clip((DUR-t)/1,0,1)[:,None];o=np.tanh(o/np.percentile(abs(o),99.93)*1.05)*.84
+o*=.58# a gépindítás legyen a film leghangosabb része
 i=int(AT['indit']*R);n=min(len(INDW),N-i);o[i:i+n]=o[i:i+n]*np.exp(-np.arange(n)/R*2.5)[:,None]+INDW[:n]
 w=wave.open('film.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes(np.int16(o*32767).tobytes());w.close()
 if __name__=='__main__':
