@@ -214,7 +214,7 @@ def k6():
   light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);cam((DX+2.1,-5.2,wz-.75),(DX-.02,-2.2,wz-.42),40,5,3.6)
 def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
   o,h,D=door(1);import bmesh,numpy as np;T=h.matrix_world.copy();me=o.data.copy();b=bmesh.new();b.from_mesh(me);b.verts.ensure_lookup_table();A_=np_(h.matrix_world.inverted()@o.matrix_world,np.array([v.co for v in o.data.vertices]));D=[v for v in D if np.hypot(A_[v][:,0]-DX,np.maximum(0,abs(A_[v][:,2]-DZ)-(DH-DW))).max()<.5];K=np.concatenate(D);S_=set(K.tolist());bmesh.ops.delete(b,geom=[v for v in b.verts if v.index not in S_],context='VERTS');b.to_mesh(me);b.free();q=bpy.data.objects.new('ajto',me);s.collection.objects.link(q)
-  hx,hy=-3.97,-1.79;OM=o.matrix_world.copy();Rr=lambda a:T@Mx.Translation((hx,hy,0))@Mx.Rotation(-1.95*a,4,'Z')@Mx.Translation((-hx,-hy,0))@T.inverted()@OM;q.matrix_world=Rr(1)
+  hx,hy=-3.98,-1.94;OM=o.matrix_world.copy();Rr=lambda a:T@Mx.Translation((hx,hy,0))@Mx.Rotation(-1.85*a,4,'Z')@Mx.Translation((-hx,-hy,0))@T.inverted()@OM;q.matrix_world=Rr(1)
   b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[b.verts[i] for i in S_],context='VERTS');b.to_mesh(o.data);b.free()
   # a burkolat az ajtó helyén átlátszó (a hajótest rendszerében mérve)
   for i,mt in enumerate(list(o.data.materials)):
@@ -250,13 +250,16 @@ def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
     def st(c,P):
       for q_,p in zip(c.data.splines[0].bezier_points,P):q_.co=p;q_.handle_left_type=q_.handle_right_type='AUTO'
     def u(o_,hid):
-      p,l,r,an,k_,h_=o_[:3]+tuple(V(x) for x in o_[3:]);e.location=p;e.rotation_euler=(r,0,0);up=V(e.matrix_world.to_3x3()@V((0,0,1)));an0=an-(k_-an).normalized()*.05
+      p,l,r,an,k_,h_=o_[:3]+tuple(V(x) for x in o_[3:6]);e.location=p;e.rotation_euler=(r,0,o_[6] if len(o_)>6 else 0);up=V(e.matrix_world.to_3x3()@V((0,0,1)));an0=an-(k_-an).normalized()*.05
       st(S1,[an0,an.lerp(k_,.08),an.lerp(k_,.3),an.lerp(k_,.5)]);st(S2,[an.lerp(k_,.42),an.lerp(k_,.62),an.lerp(k_,.88),k_.lerp(h_,.10),k_.lerp(h_,.5),h_])
       for o in A:o.hide_render=hid
     return u
   jk=rocky((.06,.036,.02),8,.12,.85);B_=[ell((0,0,.02),(.19,.14,.16),pn),tube([(0,-.01,-.10,.215),(0,0,.0,.21),(0,.0,.28,.178),(0,.03,.55,.21),(0,.05,.78,.15)],jk),tube([(-.23,.05,.72,.06),(-.29,-.03,.45,.052),(-.27,.10,.20,.043)],jk),tube([(.23,.05,.72,.06),(.29,-.03,.45,.052),(.27,.10,.20,.043)],jk),ell((-.265,.13,.15),(.04,.05,.055),bo),ell((.265,.13,.15),(.04,.05,.055),bo)];Y_=[V(o.location) for o in B_]
-  def body(h_,hid):
-    for o,v in zip(B_,Y_):o.location=v+V(h_)+V((0,0,.10));o.hide_render=hid
+  def body(h_,hid,rot=None):# rot: a törzs fordulása és dőlése; ilyenkor a karokat külön rajzolja (ajto.py)
+    for i_,(o,v) in enumerate(zip(B_,Y_)):
+      o.hide_render=hid or(rot is not None and i_>1);o.location=(rot@v if rot is not None else v)+V(h_)+V((0,0,.10))
+      if rot is not None:o.rotation_mode='QUATERNION';o.rotation_quaternion=rot.to_quaternion()
+      else:o.rotation_mode='XYZ';o.rotation_euler=(0,0,0)
   light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);return q,Rr,(leg(),leg()),wz,body
 if __name__=='__main__':
   for n in sys.argv[1:]:globals()[n]();shoot(n)

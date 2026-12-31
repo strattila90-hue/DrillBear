@@ -1,5 +1,8 @@
 # A felvételek készítői (kivonat az earshot listájából)
 
+- "Pages that Turn #9" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pages-that-turn-9-s2216.html>
+- "Pages that Turn #5" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pages-that-turn-5-s2212.html>
+- "Pages that turn #6" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pages-that-turn-6-s2213.html>
 - "Switch on a power strip" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-on-a-power-strip-s0027.html>
 - "Electric switch #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-switch-2-s0052.html>
 - "Industrial switch #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/industrial-switch-1-s3061.html>
@@ -11,6 +14,7 @@
 - "Old switch" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/old-switch-s0540.html>
 - "Electric switch" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-switch-s0026.html>
 - "Switch desk lamp" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-desk-lamp-s0036.html>
+- VCSL by Versilian Studios (CC0 1.0), <https://github.com/sgossner/VCSL>
 - "rpg-audio/dropLeather" by Kenney (kenney.nl) (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
 - "Car trunk #1" by Joseph Sardin (CC0 1.0), <https://bigsoundbank.com/car-trunk-1-s1512.html>
 - "Car trunk #2" by Joseph Sardin (CC0 1.0), <https://bigsoundbank.com/car-trunk-2-s1525.html>
@@ -24,10 +28,16 @@
 - "Metal barrier: Closure #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html>
 - "Metal barrier: Opening #3" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinding-metal-barrier-opening-3-s2357.html>
 - "Falling sheet steel bar #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html>
+- "Pencil #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-2-s3233.html>
+- "Pencil, signature #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-2-s3237.html>
+- "Pencil, signature #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/pencil-signature-1-s3236.html>
+- "Nail and Hammer #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/nail-and-hammer-1-s0005.html>
 - "Drill" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/drill-s0184.html>
 - "Drill" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/drill-s0791.html>
 - "Tractor #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/tractor-1-s0132.html>
 - "Small Tractor" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-tractor-s0499.html>
+- "Screwing into wood" by Fwughox_Official (CC0 1.0), <https://freesound.org/people/Fwughox_Official/sounds/747175/>
+- "Electric screwdriver #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-screwdriver-1-s1572.html>
 - "Small ratchet" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-ratchet-s0794.html>
 - "Large ratchet" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/large-ratchet-s0795.html>
 - "Grinder (230mm), short using" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinder-230mm-short-using-s0851.html>
@@ -49,5 +59,11 @@
 - "Car, Starting and Departure" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/car-starting-and-departure-s0189.html>
 - "Small gasoline engine" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-gasoline-engine-s0966.html>
 - "Fridge" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/fridge-s1157.html>
+- "Industry Workshop" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/industry-workshop-s0503.html>
+- "Strong Wind in a Village" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/strong-wind-in-a-village-s0625.html>
+- "Wind in a cornfield" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/wind-in-a-cornfield-s1097.html>
 - "Campaign at Night #4" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/campaign-at-night-4-s1880.html>
 - "Jumping on dirt road #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html>
+- "Vacuum cleaner Bomann 1600 Watt" by ohrpilot (CC0 1.0), <https://freesound.org/people/ohrpilot/sounds/182007/>: `vacuum/cleaner`
+- "Vacuum Cleaner" by AO-SoundPawz (CC0 1.0), <https://freesound.org/people/AO-SoundPawz/sounds/542149/>: `vacuum/cleaner`
+- "Swing, very loaded" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/swing-very-loaded-s1093.html>: `swing/creak`

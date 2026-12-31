@@ -3,7 +3,7 @@ from telep import *
 import telep,time
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
 FPS=24;s=None;UPD=[]
-FULL=dict(k2=((36,72),(104,140)),k7=((12,42),),k8=((1,192),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((6,180),),trafo=((1,96),),pult=((26,70),),start=((1,72),))# itt minden kocka kell: gyors mozgás
+FULL=dict(k2=((36,72),(104,140)),k7=((12,42),),k8=((1,192),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,280),(284,328)),trafo=((1,96),),pult=((26,70),),start=((1,72),))# itt minden kocka kell: gyors mozgás
 def film(name,n,ups,test=()):
   global s
   s.frame_start=1;s.frame_end=n;s.render.fps=24;s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG';D=OUT+'mech/'+name+'/';os.makedirs(D,exist_ok=True)
@@ -210,21 +210,6 @@ def k14(t):
       if q>=0:z=.25*g+vz*q-4.9*q*q;e=a+.35*q*2;rr=1.75+vr*q;o.location=(HX+math.cos(e)*rr,math.sin(e)*rr,max(.02,z));o.rotation_euler=(w*q,w*.7*q,a)
   D=[(plume(((HX,0,-.2),(HX+.6,.4,4.2)),1.9,3.4,.5,(.42,.29,.19),5,.7,.6),lambda f:0 if f<C else min(1,(f-C)/20),.03)];s.cycles.volume_step_rate=1.6
   ck(n,((HX+9.4,3.2,.9),(HX,.0,2.0)),((HX+7.6,1.2,.7),(HX+.1,.0,1.35)),33,4,am=.02,shake=lambda f:sh(f)*.35);film('k14',n,[smoke_u(D),u],t)
-def k6(t):# a lépések, a csípő és a térd a lepcso.py-ból jön, amely az ütközést is vizsgálja
-  import lepcso as Lp
-  n=192;telep.film6=1;bas(n,spp=18,exp=.45);sky(-150,4.6,9,1.0);lamps(0,0);q,Rr,leg,wz,body=telep.k6body()
-  op=lambda f:ss((f-8)/36)*(1-ss((f-153)/28))
-  def u(f):
-    q.matrix_world=Rr(op(f));hid=f<49 or f>176
-    for j,o in enumerate(Lp.pose(f)):leg[j](o,hid)
-    body(Lp.hip(f),hid)
-  c=ck(n,((DX+2.2,-5.3,wz),(DX,-2.2,wz)),((DX+1.8,-5.0,wz),(DX,-2,wz)),58,3.6,am=.012,L2=50)
-  c.animation_data_clear();c.data.animation_data_clear()
-  def cu(f):# a kamera a bakancsokat követi, a végén az ajtón marad
-    if f<49:y,z,e=-2.1,wz+.40,0# első rész: nyílik az ajtó; utána vágás a lábakra
-    else:
-      W=[(lambda a,b:(max(-2.9,(a[1]+b[1])/2),min(a[2],b[2])))(Lp.foot(0,min(f,140)+k)[0],Lp.foot(1,min(f,140)+k)[0]) for k in range(-14,15)];y=min(-2.1,sum(w[0] for w in W)/29);z=sum(w[1] for w in W)/29;e=ss((f-118)/36);z=min(z,wz)+.24+.24*e
-    u_=(f-1)/(n-1);p=V((DX+(1.5 if f<49 else 2.3-.6*e)-.4*u_,y-3.1,z+.12));g=V((DX-.08*e,y,z))+V((nz(f,14,.06),0,nz(f,16,.06)))*.012;c.data.lens=44 if f<49 else 46-3*e;c.location=p;c.rotation_quaternion=(g-p).to_track_quat('-Z','Y')
-  film('k6',n,[u,cu],t)
+def k6(t):import ajto;ajto.jelenet(t)# búvárajtó, zsanér, retesz, forduló ember: ajto.py
 if __name__=='__main__':
   k=sys.argv[1];globals()[k]([int(a) for a in sys.argv[2:]])

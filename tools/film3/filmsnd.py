@@ -2,7 +2,7 @@
 import os,subprocess,sys
 os.environ['PART']='1'
 from mechsnd import *
-sys.path.insert(0,'..');from cut import AT,DUR
+sys.path.insert(0,'..');from cut import AT,DUR,HEG,szel
 N=int(R*DUR);t=np.arange(N)/R;import mechsnd as K
 fx=np.zeros((N,2));K.N=N;K.dry=fx;w=wave.open('ind.wav');m=np.frombuffer(w.readframes(-1),np.int16).reshape(-1,2)/32768
 INDW=m*1.0# a kész indításhang a végén kerül bele, hogy a csendje csend maradjon
@@ -17,10 +17,26 @@ def call(at,g,L=3.4,pan=0):# a föld hívása: mély, hosszan dagadó búgás, m
   y=lp(x,95)+.9*bp(x,130,260)+.7*bp(x,330,560)*np.interp(q,[0,.9,1.8,L],[.1,1,.5,.1])+.35*bp(x,800,1500)*np.interp(q,[0,1,1.6,L],[0,1,.25,0]);y=np.tanh(y/y.std()*.8);put(y*np.minimum(1,(q/.75))**1.8*np.exp(-np.maximum(0,q-1.1)*1.25)*np.minimum(1,(L-q)/.3),at,.17*g,pan)
 for s in(.9,3.9):
   call(AT['ful']+s,1.0);n=int(2.4*R);x=np.zeros(n);k=rng.integers(0,n,900);x[k]=rng.normal(0,1,900)*np.sin(np.pi*k/n);x=bp(fftconvolve(x,np.exp(-np.arange(60)/9))[:n],2200,8500);put(x/x.std()*np.sin(np.pi*np.arange(n)/n)**1.2,AT['ful']+s+.35,.012,.1)# a szemcsék pergése
-wind(.3,AT['field']+10.5,.035);wind(AT['field'],AT['field']+11,.03,500,2600,.21)
-x=bp(rng.normal(0,1,int(.5*R)),1500,7000);x*=np.sin(np.pi*np.arange(len(x))/len(x))**2;put(x/x.std(),AT['konyv']+.05,.014)
+wind(.3,AT['field']+3,.03)
+def bed(n,s0_,s1_,g,rate=1,vol=lambda q:1,pan=0,fa=.4,fr=.4,L_=.9,**k):x=tex(n,s1_-s0_,(rate if callable(rate) else lambda q:rate),rng,L=L_,**k);q=np.arange(len(x))/R;v=np.interp(q,np.arange(0,s1_-s0_+.1,.05),[vol(p) for p in np.arange(0,s1_-s0_+.1,.05)]);put(x*g*v*np.minimum(1,q/fa)*np.clip((s1_-s0_-q)/fr,0,1),s0_,1,pan)
+F_=AT['field'];gu=lambda q,p:.75+.25*np.sin(q*1.9+p)+.12*np.sin(q*4.3+p*2)
+for pan,p in((-.5,0),(.5,1.3)):bed('wind-trees',F_,F_+9.2,.085,lambda q:.8+.25*szel(q),lambda q:(.10+.9*szel(q))*gu(q,p),pan,.8,.5,1.3);bed('wind-gale',F_+.8,F_+9.3,.060,lambda q:.7+.3*szel(q),lambda q:szel(q)**1.4*gu(q,p+.6),-pan,.5,.5,1.5)# szél a gabonában, egyre erősebben
+# a tervkönyv asztala: valódi üzemcsarnok a háttérben, kalapács, üllő, hegesztés, csavarhúzó
+K_=AT['konyv'];M_=AT['muszer']
+for pan in(-.6,.6):bed('factory-workshop',K_-.1,M_+2.4,.036,.93+.05*pan,lambda q:1 if q<M_-K_ else max(0,1-(q-(M_-K_))/2.4)**1.5,pan,.7,.3,1.6)
+def tav(n,s,g,pan=0,r=1,hi=2600,**k):smp(n,s,g,pan,r,hi=hi,**k);smp(n,s+.043,g*.4,-pan*.7,r*.99,hi=hi*.6,**k);smp(n,s+.121,g*.22,pan*.4,r*.98,hi=hi*.45,**k)# távoli: tompább, a falakról visszaverődik
+for k in range(4):tav('anvil-strike',K_+.75+k*.62,.085*(1-.06*k),-.5,.70+.01*(k%2),5200);tav('hammer-nail',K_+.75+k*.62,.11,-.5,.62,1800,b=.3)
+for k in range(3):tav('hammer-nail',K_+3.0+k*.31,.10,.55,.8,3200,b=.3)
+for k in range(5):tav('anvil-strike',K_+5.05+k*.62,.075,-.5,.70+.01*(k%2),4800);tav('hammer-nail',K_+5.05+k*.62,.10,-.5,.62,1800,b=.3)
+for a_,b_ in HEG:# az ívhegesztés sercegése a kép villanásával együtt
+  n=int((b_-a_)*R);x=tex('electric-1',b_-a_,lambda q:1.15,rng,.4,3.2,.12,lo=500)[:n];g_=np.repeat([np.random.default_rng(400+i).choice((.15,.5,.8,1.05),p=(.2,.25,.3,.25)) for i in range(int(round(a_*24)),int(round(b_*24))+2)],R//24+1)[:n];x=x*(.45+.6*g_)*env(n,.02,.03);put(flt(x,0,6500),K_+a_,.030,.65);tav('hiss-3',K_+b_,.03,.65,.8,4000,al=False)
+bed('grinder-angle',K_+2.7,K_+4.0,.013,lambda q:.8-.08*q,lambda q:1,-.75,.12,.35,.3,a=.3,b=1.9,hi=5200)
+tav('screwdriver-screw',K_+6.0,.05,.3,1,4000,a=.9,b=2.3,al=False);smp('chain-rattle',K_+3.9,.035,-.3,.7,al=False,hi=4500)
+smp('pencil-write',M_+.6,.05,0,.8,.1,2.6,al=False,lo=300,out=.4);smp('page-turn',M_+4.3,.05,.2,.8,al=False)# a toll sercegése; a legenda lapja
+smp('page-turn',AT['konyv']+.02,.16,.1,.9,al=False)
 call(AT['muszer']+.45,.75);n=int(2.7*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1200,5200);put(x/x.std()*abs(np.sin(2*np.pi*4.6*q))*np.interp(q,[0,.5,1,2.7],[.15,.5,1,.05]),AT['muszer']+.55,.03)# a hívás és a mérő tolla
-n=int(3.6*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
+n=int(4*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
+call(AT['muszer']+4.9,.55,3.2)# a legenda képére halkan felel a mély
 call(AT['varos']+.9,1.25)
 for k,s in enumerate((1.35,1.95,2.55,3.15)):smp('switch-industrial',AT['varos']+s+.05,.30-.03*k,(-.4,.3,-.1,.4)[k],(.72,.66,.7,.6)[k],b=1.8,out=.6);smp('switch-heater',AT['varos']+s+.05,.14,0,.55)# városrészenként lekapcsoló főkapcsolók
 wind(AT['varos'],AT['indit'],.022)

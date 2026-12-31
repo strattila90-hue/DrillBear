@@ -35,12 +35,32 @@ def hop(s,g=1,pan=0):# szöcske: pattanás a szálon, szárnyzizzenés
 hop(T('k2',40),1,.4);hop(T('k2',108),1.1,-.3)
 for s,r in((T('k4',30),.8),(T('k4',88),.65),(T('k5',40),.72)):smp('lever-2',s,.05,.2,r)# a naptól melegedő lemez pattanása
 # ---- ajtó: retesz, nyikorgás, léptek, csapódás ----
-smp('ratchet-wrench',T('k6',2),.10,0,.62,.40,.62,al=False);smp('lock-latch',T('k6',6),.40,0,.62);smp('switch-industrial',T('k6',8),.20,0,.72,b=.8)
-smp('door-creak',T('k6',10),.20,-.1,.78,.08,1.45,al=False,out=.2);smp('gate-metal',T('k6',45),.13,-.2,.8,.5)
-for i,f in enumerate(sorted(q[0]+_L.D_-1 for K in _L.STEP for q in K)):step(T('k6',f),1-.05*i,(-.15,.15)[i%2],i)# a bakancs a lepcso.py érkezéseire koppan
-smp('door-creak',T('k6',154),.13,0,.92,1.9,2.9,al=False,out=.25)
-smp('door-slam',T('k6',181),.62,0,.60);smp('impact-metal',T('k6',181),.30,0,.72,b=2.4,out=.8);boom(T('k6',181),.45,52,.14)
-smp('ratchet-wrench',T('k6',184),.13,0,.55,1.12,1.32,al=False);smp('lock-latch',T('k6',191),.34,0,.55)
+import ajto as _J
+K6=lambda f:T('k6',f)
+_ze=lambda a,b,g,pan,r:bed('ratchet-wrench',K6(a),K6(b),g,lambda q:r+.12*np.sin(np.pi*min(1,q/((b-a)/24))),lambda q:1,pan,.06,.06,.12,a=.35,b=1.35)# kilincsmű a kerék alatt
+def retesz(f,g,pan=0,r=1):# vastag acélrúd a fészekben: száraz fém kattanás, mély test, a szekrény kongása
+  smp('lock-latch',K6(f),.46*g,pan,.58*r);smp('gate-metal',K6(f),.17*g,pan,.72*r,b=.7,lo=250);smp('lever-1',K6(f)+.035,.16*g,pan,.60*r);smp('clang-3',K6(f)+.004,.05*g,pan,.55*r,hi=2600);boom(K6(f),.24*g,64,.07,pan)
+def szivas(f,L_,g,pan=0,be=False):# vákuum: a résen besüvítő levegő; be: a szivattyú leszívja a zsilipet
+  e=(lambda q:min(1,q/.05)*np.exp(-q/(L_*.32))) if not be else (lambda q:np.sin(np.pi*min(1,q/L_)**.7)**1.2)
+  for p_,k in((-.35,1),(.35,.93)):
+    bed('hiss-1',K6(f),K6(f)+L_,g*.60,lambda q:(k*(1.15-.45*q/L_) if not be else k*(.75+.55*q/L_)),e,pan+p_,.02,.15,.25,lo=700)
+    bed('vacuum-cleaner',K6(f),K6(f)+L_,g*.42,lambda q:(k*(1.05-.55*q/L_) if not be else k*(.55+.5*q/L_)),e,pan+p_,.03,.2,.4,lo=160,hi=5200)
+def nyik(a,b,g,pan,r,n=1.4):# zsanér: ritkuló, egyenetlen nyikorgás a két csapon
+  for k,(p_,x) in enumerate(((0,1),(.12,.84))):bed('door-creak',K6(a)+.05*k,K6(b),g*(1-.3*k),lambda q:r*x*(1+.18*np.sin(q*2.3+k)),lambda q:(.35+.65*abs(np.sin(q*2.9+k*1.7)))*np.sin(np.pi*min(1,q/((b-a)/24)))**.5,pan+p_,.1,.25,.5,hi=4800)
+# nyílik: kerék, három rúd ki a fészekből, a tömítés elenged, a nehéz lap elindul
+_a,_b=_J.KEREK;_ze(_a,_b,.055,-.1,.72);smp('chain-rattle',K6(_a),.03,-.1,.6,al=False,b=.9);smp('toggle-latch',K6(_a-3),.16,-.1,.7)
+for q,g in((.42,.55),(.60,.7),(.86,1)):retesz(_a+(_b-_a)*q,g,-.15+.2*q,1+.05*q)
+smp('car_trunk-slam',K6(_J.RES),.10,0,.62,hi=900);boom(K6(_J.RES),.36,48,.12);szivas(_J.RES,1.7,.115)
+nyik(_J.NYIL[0]+2,_J.NYIL[1],.075,-.35,.62);smp('gate-metal',K6(_J.NYIL[1]-2),.10,-.45,.62,.5);boom(K6(_J.NYIL[1]-2),.16,58,.12,-.4)
+for i,f in enumerate(sorted(q[0]+_L.D_-1 for K in _L.STEP for q in K)):step(K6(f+_J.LAB),1-.05*i,(-.15,.15)[i%2],i)# a bakancs a lepcso.py érkezéseire koppan
+for i,q in enumerate(_J.FORD):step(K6(q[1]-1),.62,(.12,-.12)[q[2]],i+1);smp('cloth-rustle',K6(q[0]),.045,0,.9+.05*i,al=False,b=.4)# megfordul a vaspadlón
+smp('hands-rub',K6(_J.FOG)-.05,.09,-.3,.8,al=False,b=.3);smp('switch-heater',K6(_J.FOG),.13,-.3,.55);smp('cloth-rustle',K6(_J.HUZ[0]),.07,-.2,.8,al=False,b=.8)# rámarkol
+nyik(_J.HUZ[0]+1,_J.HUZ[1]-1,.090,-.2,.70);bed('wind-open',K6(_J.HUZ[0]+8),K6(_J.HUZ[1]),.05,lambda q:.6+.5*q,lambda q:min(1,q),0,.3,.03,.5)
+f=_J.HUZ[1]-1;smp('door-slam',K6(f),.66,0,.56);smp('impact-metal',K6(f),.34,0,.66,b=2.4,out=.8);smp('car_trunk-slam',K6(f),.30,0,.55);boom(K6(f),.60,50,.17)# csattan
+# belül: kerék, kilincsmű, rudak a fészekbe, szivattyú, a retesz beugrik
+_a,_b=_J.ZAR;IN.append((K6(_J.CUT[2]),K6(_J.N)));smp('hands-rub',K6(_a-4),.08,.2,.85,al=False,b=.3);_ze(_a,_b,.085,.1,.80);bed('swing-creak',K6(_a),K6(_b),.03,lambda q:.8,lambda q:1,.1,.1,.1,.3)
+for q,g in((.55,.5),(.74,.65)):retesz(_a+(_b-_a)*q,g,-.35,1.12)
+retesz(_J.KATT,1.35,-.3,.94);smp('switch-industrial',K6(_J.KATT),.26,-.3,.62,b=.8);smp('impact-metal',K6(_J.KATT),.16,-.2,.8,b=1.2,out=.5);szivas(_J.ZAR[0]+14,1.9,.075,0,True);smp('hiss-4',K6(_J.KATT+3),.05,.3,.9,al=False,out=.3)
 # ---- áram: késes kapcsoló, ív, mágneskapcsolók, trafózúgás ----
 c=T('trafo',28);IN+=[(T('trafo'),T('k7')),(T('pult'),T('k8'))]
 smp('hands-rub',T('trafo',2),.05,-.2,.9,.55,1.1,al=False);smp('door-creak',T('trafo',7),.05,0,1.5,.1,1.2,al=False,lo=300)
