@@ -1,18 +1,18 @@
 # TERV – MedveCore (`MCORE`): mérés, keret, gyorsítás
 
-**Állapot:** az 1. lépés (mérés) kész, a 2. lépés jóváhagyásra vár. Játékfájl még nem változott.
+**Állapot:** az 1. lépés (mérés) kész, a 2. lépés jóváhagyásra vár. Ez a munka játékfájlt még nem változtatott; az ág a v8.47-re épül.
 
 ## Röviden
 - **Az átlagos képkocka jó.** A telefonon 106 fps a tartós játék és 120 fps a Depó.
 - **A gond az akadás:** ritka, 50–219 ms-os képkockák, főleg lapváltáskor és menüből visszatérve.
-- **Javasolt sorrend a 3. lépésben:** a napló kiegészítése → lapváltások szétosztása (b) → foglalás (c). A 115 `frame`-hallgató (a) és az indulás (e) keveset ígér, a Pixi-másolás (d) kimarad.
+- **Javasolt sorrend a 3. lépésben:** a napló kiegészítése → lapváltások rövidítése (b) → foglalás (c). A 115 `frame`-hallgató (a) és az indulás (e) keveset ígér, a Pixi-másolás (d) kimarad.
 
 ## 1. Mérés
 
 ### Hogyan mértünk
 | | Telefon | Konténer |
 |---|---|---|
-| Verzió | v8.46 | v8.45 |
+| Verzió | v8.46 | v8.45 (az akadások oka v8.47-en is) |
 | Eszköz | 2506BPN68G, Mali-G925, Android 17, 120 Hz | fej nélküli Chromium, szoftveres WebGL, 394×853, 60 fps |
 | Mire jó | valódi sebesség, valódi akadások | JS-idő modulonként, foglalás, előtte-utána összevetés |
 | Mire nem | medián és 99% nincs a jelentésben; csak 868 m-ig fúrt | a videokártya terhelésére |
@@ -115,22 +115,25 @@ A szemétgyűjtés átlagban 0,05–0,13 ms képkockánként.
 A film, a könyv, az átvezetők, a szkenner, az oklevél és a tervlapok kódja együtt kb. 15 ms, lassított processzorral kb. 50 ms; a Depóé 14, illetve 48 ms. A JS tehát az indulásnak csak kis része.
 
 ### Mi okozza a hosszú képkockákat
-Két néma futás a telefonos napló útvonalán. A számok csak JS-időt mutatnak; ahol két szám áll, az a két futás.
+Verziónként két néma futás a telefonos napló útvonalán. A v8.47 a mérés közben jelent meg, és több előkészítést már lépésekre bontott, ezért azt is megmértük. A számok csak JS-időt mutatnak (ms, 1. / 2. futás).
 
-| Mikor | Munka | ms |
-|---|---|---|
-| Műhely megnyitása | a gép tervrajzának sütése (`render/bpmach.js` `bake`) | 83 / 81 |
-| Depó megnyitása | a kohó zajának előállítása (`audio/depotinst.js` `furn`) | 48 / 44 |
-| Menü → játék | a pult első rajza (`js/drillui.js` `tick`) | 43 / 34 |
-| Menü → játék | csövek (`render/tubes.js` `frame`) | 10 / 12 |
-| Lapváltások után | elrendezés mérése (`js/layout.js` `measure`) | 11–42 |
-| Lapváltások után | képernyőméret mérése (`js/desk.js` `uis`) | 12–17 |
-| Lapváltások | menüsor állapotsora (`ui/components/nav.js` `tick`) | 14–18 |
-| Első indulás | hangrendszer (`aInit`) | 36 / 35 |
-| Menü megnyitása | kőszilánkok (`js/mmshard.js` `add`) | 22 / 16 |
-| Első zuhanás | a videokártya programjainak fordítása (Pixi) | 12 / 10 |
+| Mikor | Munka | v8.45 | v8.47 |
+|---|---|---|---|
+| Műhely megnyitása | a gép tervrajzának sütése (`render/bpmach.js` `bake`) | 83 / 81 | 73 / 61 |
+| Menü megnyitása | elrendezés mérése (`js/layout.js` `measure`) | 42 / 40 | 61 / 55 |
+| Többi lapváltás után | ugyanaz | 11–18 | 11–19 |
+| Lapváltások után | képernyőméret mérése (`js/desk.js` `uis`) | 12–17 | 9–20 |
+| Menü → játék | a pult első rajza (`js/drillui.js` `tick`) | 43 / 34 | 35 / 27 |
+| Menü → játék | csövek (`render/tubes.js` `frame`) | 10 / 12 | 12 / 11 |
+| Első indulás | hangrendszer (`aInit`) | 36 / 35 | 36 / 32 |
+| Menü megnyitása | kőszilánkok (`js/mmshard.js` `add`) | 22 / 16 | 22 / 21 |
+| Műhely megnyitása | menüsor állapotsora (`ui/components/nav.js` `tick`) | 15 / 18 | 15 / 14 |
+| Első zuhanás | a videokártya programjainak fordítása (Pixi) | 12 / 10 | 11 / 10 |
+| Depó megnyitása | a kohó zajának előállítása | 48 / 44 | **megszűnt** |
 
-Valódi rajzolással ide jön még az ég hegyrétege, az épületek sütése (egy futásban 72, illetve 75 ms), és 3000 km-en a gép sütése (három futás leghosszabbjai: 390, 466, 533 ms). Ezek szoftveres rajzolás számai; a telefonon ilyen mélyen még nem mértünk.
+A két verzió közti kisebb különbségek a szóráson belül vannak: egyedül a kohó zajának megszűnése biztos javulás.
+
+Valódi rajzolással, v8.45-ön ide jött még az ég hegyrétege és az épületek sütése (egy futásban 72, illetve 75 ms), és 3000 km-en a gép sütése (három futás leghosszabbjai: 390, 466, 533 ms). Ezek szoftveres rajzolás számai. Az épületek sütését a v8.47 szétosztotta; a gép sütését 3000 km-en telefonon még nem mértük.
 
 **Feltevés, nem bizonyított:** a telefon három hosszú, 103–212 ms-os számítása 4,5–5,6 mp-cel egy megszakított mérés után jött, valószínűleg a menüből a játékba visszalépve. A 3/0. pont ezt eldönti.
 
@@ -167,9 +170,9 @@ Normál eset (feliratkozás, küldés, leiratkozás; `MCORE.quality() === Gov`),
 
 | Sor | Mit | Miért itt | Mikor marad bent |
 |---|---|---|---|
-| 0 | A napló mérje a `frame`-hallgatókat és az érintéskezelést is, és nevezze meg a fenti táblázat munkáit | a 32 telefonos akadásból 30-nál nem tudjuk az okot | a képkocka mérhetően nem drágább |
-| 1 (b) | Közös, időkeretes munkasor (`core/engine/jobs.js`) a `D2K.part` mintájára; tételenként: Műhely gépképe, a kohó zaja, a pult első rajza, a Depó gépképe | ezek a legnagyobb megnevezett kiugrások | a leghosszabb képkocka rövidül, mindhárom futásban |
-| 2 (b) | Elrendezés mérése lapváltáskor: egy közös mérés a mostani többszöri helyett | 11–42 ms, de nem sütés: munkasorral nem osztható szét | ugyanígy |
+| 0 | A napló mérje a `frame`-hallgatókat és az érintéskezelést is, és nevezze meg a fenti táblázat munkáit | a 32 telefonos akadásból 30-nál nincs megnevezve az ok | a képkocka mérhetően nem drágább |
+| 1 (b) | Elrendezés és képernyőméret mérése lapváltáskor: egy közös mérés a mostani többszöri helyett | a leggyakoribb ok, 11–61 ms; ezt munkasorral nem lehet szétosztani | a leghosszabb képkocka rövidül, mindhárom futásban |
+| 2 (b) | Közös, időkeretes munkasor (`core/engine/jobs.js`) a `D2K.part` mintájára; tételenként: a Műhely gépképe, a pult első rajza, a kőszilánkok | a megmaradt nagy, egyszeri munkák | ugyanígy |
 | 3 (c) | Foglalás: `js/grind.js`, `render/crush.js`, `lw`, a futómű lánca | 95–157 KB / képkocka, a saját kód része olcsón csökkenthető | a KB / képkocka a szóráson túl csökken |
 | 4 (a) | `frame`-hallgatók | mind együtt 0,3–0,4 ms; csak a `drillui` (0,06–0,11) látszik ki | csak ha a 0. sor új adatot hoz |
 | – (e) | Indulás | a ritka képernyők késleltetése kb. 15 ms-ot hozna | nem javaslom; a képek betöltését külön kellene megmérni |
@@ -177,11 +180,14 @@ Normál eset (feliratkozás, küldés, leiratkozás; `MCORE.quality() === Gov`),
 
 **Mit tudunk kimutatni:** a JS-idő mediánja futásonként kb. 0,8 ms-ot szór (3,9–4,7), ezért kisebb nyereséget a teljes képkockán nem lehet bizonyítani. Ilyenkor a modul saját idejét vetjük össze.
 
+A v8.47 lépésenkénti előkészítése (`SYARD.take`, `D2I.prep`, `D2G.next`) megmarad; a munkasor nem váltja ki, csak az új tételeket kezeli. Minden tétel előtt friss `main`-en újra mérünk.
+
 **Elfogadás minden tételnél:** ugyanaz a jelenet előtte és utána, legalább 3–3 futás; a szóráson belüli javulást visszavonjuk; kép előtte és utána, látható eltérés nélkül; `node check.js` és a teljes tesztsor zöld. Az előkészített munka közben megnyitott lap a maradékot egyszerre készíti el, hiányos kép nem jelenhet meg.
 
 ## Logó
 A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után, külön jóváhagyással kerülhet be.
 
 ## Ami még hiányzik
+- **telefonos napló v8.47-en:** a mostani napló v8.46-os, több akadása azóta megszűnhetett;
 - telefonos (c) mérés 2000–3000 km mélyen: a gép sütése ott a legnagyobb gyanúsított;
 - a 3/0. pont utáni napló, amely a most megnevezetlen akadásokat is megmondja.
