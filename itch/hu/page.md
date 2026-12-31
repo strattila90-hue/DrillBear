@@ -19,7 +19,7 @@ Lefúrsz, felhozod, amit találtál, vonatra rakod, eladod, és a pénzből jobb
 - **Depó.** Kirakodsz, olvasztasz, és te indítod a vonatot. Csak azért kapsz pénzt, amit elküldtél.
 - **Fejlesztések.** Fúrófej, motor, páncél, generátor, lánctalp és még más is. A gép minden szinten másképp néz ki.
 - **Leletek.** 24 valódi ásvány, ősmaradványok, 12 relikvia soha nem létezett filmekből, és igaz bányásztörténetek abban a mélységben, ahol megtörténtek. Lent Verne regényének nyomaira is rábukkanhatsz.
-- **Ha felrobban a géped, nincs vége.** Új géppel indulsz, és a régi roncsát ott találod, ahol elveszett.
+- **Ha felrobban a géped, elölről kezded.** Elvész a pénz, a fejlesztés és a rakomány. A felszínen sírkő őrzi, milyen mélyre jutottál.
 - **LIFT és olaj.** A LIFT kétezer méterenként visz egyre mélyebbre. Az SG-3 torony magától fúr, amíg van szára, és ha olajat talál, óránként fizethet.
 - **Kisfilm.** Majdnem két perc, szöveg nélkül. Egy kéz megrajzol egy olvasó embert, a rajz életre kel, és levisz a mélybe. A végén valami visszanéz.
 

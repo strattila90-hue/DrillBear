@@ -5,7 +5,7 @@ Hungarian version: [STORE_LISTING.md](STORE_LISTING.md)
 **Developer:** MedveApp Studio™ · 2900 Komárom, Hungary · medveapp90@gmail.com
 **App title (max 30):** DrillBear™: Dig to the Core
 **Short description (max 80):** Drill to the Earth's core! Real layers, machine upgrades, a depot. Offline.
-**Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational
+**Category:** Games → Simulation · **Tags:** simulation, mining, drilling, tycoon, educational
 **Privacy policy URL:** https://drillbear.vercel.app/privacy.html
 
 ## Full description (max 4000)
@@ -38,7 +38,7 @@ MedveApp Studio™ · medveapp90@gmail.com
 - Promo poster 1080×1350: `docs/poster-en.jpg` · Icon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-en-1024x500.jpg` · Phone screenshots 1080×1920 with captions: `play/screens-en/s1–s7.jpg`; the same in the other languages: `play/screens-<de|sk|cs|uk|ar|zh|ja|hi|es|ru>/` and `play/feature-graphic-<code>-1024x500.jpg` (made by `tools/shots.js` + `tools/promo.js`)
 
 ## Discovery tips (ASO)
-- Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, idle, mining, geology.
+- Title and short description carry the main search terms: drilling, dig, simulator/simulation, tycoon, mining, geology.
 - Put the strongest screenshot first (drilling) and keep captions short; they are readable in the search list.
 - Ask happy players for a rating after a milestone; ratings and retention move ranking more than keywords.
 - Add a 30-second gameplay video (portrait) to the listing.

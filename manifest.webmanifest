@@ -1,7 +1,7 @@
 {
  "name": "DrillBear™",
  "short_name": "DrillBear™",
- "description": "Fúrásszimulátor és idle tycoon: irányíts egy lánctalpas fúrógépet a felszíntől a Föld magjáig, 6 371 km valós méterekben. Ingyenes, offline is játszható, 10 nyelven, reklám és regisztráció nélkül.",
+ "description": "Fúrásszimulátor és bányász-tycoon: irányíts egy lánctalpas fúrógépet a felszíntől a Föld magjáig, 6 371 km valós méterekben. Ingyenes, offline is játszható, 10 nyelven, reklám és regisztráció nélkül.",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",

@@ -21,13 +21,13 @@
 Drill down to the Earth's core – 6,371 km – in real meters. A tracked drilling machine, real geological layers, temperature and pressure, wear and armor, a depot with a freight train, minerals, fossils and collectible film relics. Single-player, offline-capable, no ads, no accounts, no tracking.
 
 ## About the game
-**DrillBear™** is a drilling simulator and idle tycoon about one simple goal: reach the centre of the Earth. You start with a rusty, steam-powered tracked drill at the surface. Below you lie 6,371 km of real geology – soil, sedimentary rock, granite, the crust, the mantle, the outer and the inner core – each layer with its real depth, temperature, pressure and rock strength.
+**DrillBear™** is a drilling simulator and mining tycoon about one simple goal: reach the centre of the Earth. You start with a rusty, steam-powered tracked drill at the surface. Below you lie 6,371 km of real geology – soil, sedimentary rock, granite, the crust, the mantle, the outer and the inner core – each layer with its real depth, temperature, pressure and rock strength.
 
 Every run is a loop: **drill → watch heat, wear and load → bring the cargo home → unload and sell it by freight train → upgrade → go deeper.** The physics are honest: the rate of penetration depends on the weight on bit, the RPM, the rock strength and bit wear; push too hard into hard rock and the drill string sticks and can snap. Deeper down it gets hotter, harder and more dangerous – lava, gas, water inrush and collapsing tunnels.
 
-On the way you dig up minerals, fossils and 12 original film relics, read reports from real drilling history (from the Wieliczka salt mine to the Kola Superdeep Borehole) when you pass their depth, and build up a depot with a storage yard, conveyor, wagons and a locomotive. Short sessions or long dives – it also keeps working while you are away.
+On the way you dig up minerals, fossils and 12 original film relics, read reports from real drilling history (from the Wieliczka salt mine to the Kola Superdeep Borehole) when you pass their depth, and build up a depot with a storage yard, conveyor, wagons and a locomotive. Short sessions or long dives: while you are away the machine stops and waits for you. The SG-3 oil rig is the exception: once it has struck oil and you have built its logistics, it keeps earning for up to 24 hours.
 
-**Category:** Games → Simulation · **Tags:** simulation, tycoon, idle, mining, educational · **Platforms:** web (PWA), Android, iOS
+**Category:** Games → Simulation · **Tags:** simulation, mining, drilling, tycoon, educational · **Platforms:** web (PWA), Android, iOS
 
 <p align="center"><a href="https://drillbear.vercel.app/docs/promo-en.mp4"><img src="docs/promo-en.gif" alt="DrillBear™ gameplay" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-en.mp4">🎬 Watch the promo video (71 s, with sound)</a></p>
 

@@ -21,13 +21,13 @@
 Fúrj le a Föld magjáig – 6 371 km – valós méterekben. Lánctalpas fúrógép, valódi földtani rétegek, hőmérséklet és nyomás, kopás és páncél, depó tehervonattal, ásványok, kövületek és gyűjthető filmes relikviák. Egyjátékos, offline is működik, nincs hirdetés, regisztráció vagy követés.
 
 ## A játékról
-A **DrillBear™** fúrásszimulátor és idle-tycoon egyetlen céllal: eljutni a Föld középpontjáig. Egy rozsdás, gőzhajtású lánctalpas fúrógéppel indulsz a felszínről. Alattad 6 371 km valódi földtan vár – talaj, üledékes kőzet, gránit, kéreg, köpeny, külső és belső mag –, minden réteg a valódi mélységével, hőmérsékletével, nyomásával és kőzetszilárdságával.
+A **DrillBear™** fúrásszimulátor és bányász-tycoon egyetlen céllal: eljutni a Föld középpontjáig. Egy rozsdás, gőzhajtású lánctalpas fúrógéppel indulsz a felszínről. Alattad 6 371 km valódi földtan vár – talaj, üledékes kőzet, gránit, kéreg, köpeny, külső és belső mag –, minden réteg a valódi mélységével, hőmérsékletével, nyomásával és kőzetszilárdságával.
 
 Minden kör ugyanaz a hurok: **fúrsz → figyeled a hőt, a kopást és a terhelést → hazahozod a rakományt → kirakodod és tehervonattal eladod → fejlesztesz → mélyebbre mész.** A fizika becsületes: a haladási sebesség a fúrási terheléstől, a fordulatszámtól, a kőzet szilárdságától és a fúrófej kopásától függ; ha kemény kőzetben túl erősen nyomod, a fúrószár megakad, és el is törhet. Lejjebb egyre forróbb, keményebb és veszélyesebb: láva, gáz, vízbetörés, omló járatok.
 
-Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót nagyobb kapacitással, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés – távollétedben is halad.
+Útközben ásványokat, ősmaradványokat és 12 eredeti filmes relikviát ásol ki, a megfelelő mélységben valódi fúrástörténeti beszámolókat olvashatsz (a wieliczkai sóbányától a Kola-szupermélyfúrásig), és felépíted a depót nagyobb kapacitással, szállítószalaggal, vagonokkal és mozdonnyal. Rövid játék vagy hosszú merülés: amíg nem játszol, a gép áll, és megvár. Kivétel az SG-3 olajfúró: ha olajat talált, és kiépítetted a logisztikáját, legfeljebb 24 óráig távollétedben is termel.
 
-**Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő · **Platformok:** web (PWA), Android, iOS
+**Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, bányászat, fúrás, tycoon, ismeretterjesztő · **Platformok:** web (PWA), Android, iOS
 
 <p align="center"><a href="https://drillbear.vercel.app/docs/promo-hu.mp4"><img src="docs/promo-hu.gif" alt="DrillBear™ játékmenet" width="300"></a><br><a href="https://drillbear.vercel.app/docs/promo-hu.mp4">🎬 Promóvideó megnézése (71 mp, hanggal)</a></p>
 

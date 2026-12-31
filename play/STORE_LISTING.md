@@ -5,7 +5,7 @@ Angol változat: [STORE_LISTING.en.md](STORE_LISTING.en.md)
 **Fejlesztő:** MedveApp Studio™ · 2900 Komárom · medveapp90@gmail.com
 **Cím (max 30):** DrillBear™: Fúrás a magig
 **Rövid leírás (max 80):** Fúrj le a Föld magjáig! Valódi rétegek, gépfejlesztés, depó. Offline.
-**Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, tycoon, idle, bányászat, ismeretterjesztő
+**Kategória:** Játékok → Szimuláció · **Címkék:** szimuláció, bányászat, fúrás, tycoon, ismeretterjesztő
 **Adatvédelmi nyilatkozat:** https://drillbear.vercel.app/privacy.html
 
 ## Hosszú leírás (max 4000)
@@ -38,7 +38,7 @@ MedveApp Studio™ · medveapp90@gmail.com
 - Promóciós poszter 1080×1350: `docs/poster-hu.jpg` (angolul: `docs/poster-en.jpg`) · Ikon 512×512: `play/icon-512.png` · Feature graphic: `play/feature-graphic-1024x500.jpg` · Telefonos képernyőképek 1080×1920 felirattal: `play/screens/s1–s7.jpg`; a többi nyelven: `play/screens-<en|de|sk|cs|uk|ar|zh|ja|hi|es|ru>/` és `play/feature-graphic-<kód>-1024x500.jpg` (a `tools/shots.js` és a `tools/promo.js` készíti)
 
 ## Felfedezhetőség (ASO)
-- A cím és a rövid leírás a fő keresőszavakat tartalmazza: fúrás, szimulátor, tycoon, idle, bányászat, földtan.
+- A cím és a rövid leírás a fő keresőszavakat tartalmazza: fúrás, szimulátor, tycoon, bányászat, földtan.
 - A legerősebb képernyőkép (fúrás) legyen az első; a felirat rövid, mert a találati listában is látszik.
 - Kérj értékelést az elégedett játékosoktól egy mérföldkő után; az értékelés és a visszatérés többet számít a kulcsszavaknál.
 - Tölts fel 30 másodperces, álló formátumú játékmenet-videót.

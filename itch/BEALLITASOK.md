@@ -14,7 +14,7 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Embed options | – | 1100 × 700, Mobile friendly, Fullscreen button |
 | Description | `en/page.md`, alatta `hu/page.md` | `en/demo.md`, alatta `hu/demo.md` |
 | Genre | Simulation | Simulation |
-| Tags | drilling, mining, tycoon, idle, management, geology, educational, singleplayer | ugyanezek |
+| Tags | drilling, mining, tycoon, management, geology, educational, singleplayer | ugyanezek |
 | Cover image | `en/cover-630x500.png` | ugyanez |
 | Screenshots | `en/1-main.jpg` – `en/7-inside.jpg` (hét kép, ebben a sorrendben) | ugyanezek |
 | Banner (Edit theme) | `en/banner-960x300.png` | ugyanez |
