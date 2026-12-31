@@ -25,7 +25,9 @@ F0=np.zeros((720,1280,3),np.uint8);fi,fo=FADE.get(n,(0,0));M=rng.random((46,5));
 for i in range(N):
   t=i/24;u=i/max(1,N-1)
   if kind=='off':pr.stdin.write(F0.tobytes());continue
-  if kind=='seq':a=im(f'mech/{n}/{i+1:04d}.png')
+  if kind=='seq':
+    a=im(f'mech/{n}/{i+1:04d}.png')
+    if n in('gear','joint','roof','legs','head'):import mechfx;a=mechfx.fx(n,i,a)
   elif kind=='varos':
     a=V[0].copy()
     for k,o in enumerate(OFF):a-=(V[k]-V[k+1])*(1-np.exp(-max(0,t-o)*9) if t>o else 0)

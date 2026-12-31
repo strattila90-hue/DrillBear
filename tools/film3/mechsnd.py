@@ -50,6 +50,14 @@ n=int((CUT-a-.5)*R);q=np.arange(n)/R;w=np.where(q<2.6,1.86*q*q/2.6,4.836);ph=np.
 r=lp(rng.normal(0,1,n),130);r/=r.std();g2=bp(rng.normal(0,1,n),300,1500);g2/=g2.std();e2=bp(rng.normal(0,1,n),2200,6500);e2/=e2.std();am=.55+.45*np.cos(ph)
 fade=np.minimum(1,(n/R-q)/.012);put((r*(.05+.2*u**1.5)*(.7+.3*am)+g2*.085*u**2*am+e2*.03*u**3*am**2)*np.minimum(1,q/.2)*fade,a+.5)
 if not PART:beat(CUT+.75,1)
+# tűz: lobogó moraj a kazánból (a felnyíló tetőnél erősebb), pattogó parázs, szikrazápor az ütéseknél és a felizzó fejnél
+n=int((CUT-1.3)*R);q=1.3+np.arange(n)/R;x=bp(rng.normal(0,1,n),60,420,1);fl=lp(rng.normal(0,1,n),7,1);fl/=fl.std();e=np.interp(q,[1.3,2.4,6.1,6.9,7.7,8.0,8.5,12.1,13.5,CUT],[0,.5,.35,1.3,1.5,.4,.3,.2,.6,1.2]);put(x/x.std()*np.clip(.8+.35*fl,.1,2)*e*np.minimum(1,(n/R+1.3-q)/.012)*.05,1.3)
+def crack(at,g,L=.012):m=int(L*R);x=bp(rng.normal(0,1,m),1500,9500);put(x/x.std()*np.exp(-np.arange(m)/m*5),at,g,rng.uniform(-.5,.5))
+for k in range(60):crack(rng.uniform(1.5,8),.05*rng.uniform(.2,1)**2+.008)
+for s_ in(T['joint']+1.05,T['joint']+2.3,T['roof']+1.92,T['legs']+2.08,T['legs']+3.33):
+  for k in range(34):crack(s_+rng.exponential(.16),.05*rng.random()+.01,.006)
+for k in range(230):
+  u=rng.random()**.6;crack(T['head']+1.6+u*(CUT-T['head']-1.62),.045*u*rng.random()+.006,.007)
 # orgona és óra
 hz=lambda m:440*2**((m-69)/12)
 def chord(c,s,b,g,h):
