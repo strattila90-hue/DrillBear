@@ -4,26 +4,24 @@ os.environ['PART']='1'
 from mechsnd import *
 sys.path.insert(0,'..');from cut import AT,DUR
 N=int(R*DUR);t=np.arange(N)/R;import mechsnd as K
-fx=np.zeros((N,2));K.N=N;K.dry=fx;w=wave.open('mech_resz.wav');m=np.frombuffer(w.readframes(-1),np.int16).reshape(-1,2)/32768
-i0=int((AT['gear']-T['gear'])*R);a=int(1.1*R);b=min(len(m),N-i0);fx[i0+a:i0+b]+=m[a:b]*1.1
+fx=np.zeros((N,2));K.N=N;K.dry=fx;w=wave.open('ind.wav');m=np.frombuffer(w.readframes(-1),np.int16).reshape(-1,2)/32768
+INDW=m*1.0# a kész indításhang a végén kerül bele, hogy a csendje csend maradjon
 K.R=R
 def wind(s,e,g,lo=180,hi=900,p=.13):
   n=int((e-s)*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),lo,hi,1);put(x/x.std()*g*env(n,1.2,1.2)*(.6+.4*np.sin(2*np.pi*p*q+1)),s)
-BT=[(1.0,1),(1.3,.7),(2.9,1),(3.2,.7),(4.8,1),(5.1,.7)]
-def hb(at,g):put(thud(44,.13),at,.95*g);put(thud(95,.05,.3),at,.3*g)# a mélyebb ütéshez felhang is, hogy telefonon is hallatsszon
-for s,g in BT:hb(AT['ful']+s,g*1.05);x=bp(rng.normal(0,1,int(.3*R)),2500,8000);x*=np.exp(-np.arange(len(x))/R*22);put(x/x.std(),AT['ful']+s+.02,.012*g)
+def call(at,g,L=3.4,pan=0):# a föld hívása: mély, hosszan dagadó búgás, mintha maga a kőzet szólna; nem ütés
+  n=int(L*R);q=np.arange(n)/R;f=np.interp(q,[0,.5,1.1,L],[41,58,54,34])*(1+.012*np.sin(2*np.pi*4.3*q+1)+.02*lp(rng.normal(0,1,n),6)/.018*.3);p=2*np.pi*np.cumsum(f)/R
+  x=sum(np.sin(k*p+k*k*.7)/k**.85 for k in range(1,17));rg=bp(rng.normal(0,1,n),60,900,1);x=x/x.std()*(1+.45*lp(rng.normal(0,1,n),28)/.04*.35)+.5*rg/rg.std()
+  y=lp(x,95)+.9*bp(x,130,260)+.7*bp(x,330,560)*np.interp(q,[0,.9,1.8,L],[.1,1,.5,.1])+.35*bp(x,800,1500)*np.interp(q,[0,1,1.6,L],[0,1,.25,0]);y=np.tanh(y/y.std()*.8);put(y*np.minimum(1,(q/.75))**1.8*np.exp(-np.maximum(0,q-1.1)*1.25)*np.minimum(1,(L-q)/.3),at,.17*g,pan)
+for s in(.9,3.9):
+  call(AT['ful']+s,1.0);n=int(2.4*R);x=np.zeros(n);k=rng.integers(0,n,900);x[k]=rng.normal(0,1,900)*np.sin(np.pi*k/n);x=bp(fftconvolve(x,np.exp(-np.arange(60)/9))[:n],2200,8500);put(x/x.std()*np.sin(np.pi*np.arange(n)/n)**1.2,AT['ful']+s+.35,.012,.1)# a szemcsék pergése
 wind(.3,AT['field']+10.5,.035);wind(AT['field'],AT['field']+11,.03,500,2600,.21)
-# papír: lapozó zörej, tépés szemcsékből
-A0=AT['lap'];nt=int(1.15*R);q=np.arange(nt)/R;gr=np.zeros(nt);ix=(rng.random(420)**.8*nt).astype(int);gr[ix]=rng.normal(0,1,420);x=bp(fftconvolve(gr,np.exp(-np.arange(400)/60))[:nt]+.03*rng.normal(0,1,nt),1400,9000);put(x/abs(x).max()*np.minimum(1,q/.03)*np.exp(-q*1.1),A0+4.2,.3)
 x=bp(rng.normal(0,1,int(.5*R)),1500,7000);x*=np.sin(np.pi*np.arange(len(x))/len(x))**2;put(x/x.std(),AT['konyv']+.05,.014)
-for k in range(3):# a mérő tolla
-  for o,g in((.256,1),(.64,.7)):
-    s=AT['muszer']+k*1.6+o
-    if s<AT['hangar']:hb(s,.55*g);x=bp(rng.normal(0,1,int(.13*R)),1200,5200);put(x/x.std()*env(len(x),.01,.06),s-.04,.03*g)
+call(AT['muszer']+.45,.75);n=int(2.7*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1200,5200);put(x/x.std()*abs(np.sin(2*np.pi*4.6*q))*np.interp(q,[0,.5,1,2.7],[.15,.5,1,.05]),AT['muszer']+.55,.03)# a hívás és a mérő tolla
 n=int(3.6*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
 wind(AT['hangar'],AT['varos'],.03,70,300)
-for s in(1.2,2.8,4.4):hb(AT['varos']+s,1);hb(AT['varos']+s+.3,.7)
-for s in(1.2,1.5,2.8,3.1):click(AT['varos']+s+.05,.8,700,3)
+call(AT['varos']+.9,1.25)
+for s in(1.35,1.95,2.55,3.15):click(AT['varos']+s+.05,.7,700,3)
 wind(AT['varos'],AT['dawn']+10,.022)
 for k in range(12):click(AT['fulke']+k*.5,.55,2600,5,.2*(-1)**k)
 slam(AT['fulke']+.1,.35,330,0,11)
@@ -35,8 +33,7 @@ for k in range(5):
 for k in range(16):click(s0+rng.uniform(3,15.5),rng.uniform(.1,.35),rng.uniform(1300,2900),int(k%5),rng.uniform(-.6,.6))
 # szikla: mély tér, súrlódó pikkelyek, két ütés
 s1=AT['szikla'];n=int(10*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),75);put(x/x.std()*.05*np.minimum(1,q/3),s1);n=int(2.6*R);x=bp(rng.normal(0,1,n),110,480);g_=(rng.random(n)>.9985)*rng.normal(0,1,n);y=bp(fftconvolve(g_,np.exp(-np.arange(1500)/260))[:n],180,1800);put((x/x.std()*.07+y/y.std()*.05)*env(n,.7,1),s1+6.2)
-for s,g in((8.75,1.5),(9.04,1.1)):hb(s1+s,g);x=lp(rng.normal(0,1,int(1.6*R)),60);x*=np.exp(-np.arange(len(x))/R*3);put(x/x.std(),s1+s,.13*g)
-hb(AT['ki3']+.95,.8);hb(AT['ki3']+1.25,.55)
+call(s1+8.3,1.7,4.2)
 # ---- zene: 24 ütem a mezőtől a hajnal végéig ----
 mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['fulke']-M0)/24;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
 PROG=[[[36,60,63,67],[36,60,63,68],[39,58,63,67],[35,59,62,67]],[[41,60,65,68],[36,60,63,67],[37,61,65,68],[31,59,62,67]]]
@@ -68,17 +65,13 @@ for f_,b0,tr,g in((TUNE,12,0,.018),(TUNE,16,0,.022),(TUNE,20,12,.024),(TOP,20,0,
   for b_,k,L,m_ in f_[b0//4%2]:org(M0+(b0+b_)*BAR+k*ST,L*ST*.97,m_+tr,g*lev(b0+b_),((1,1),(2,.55),(3,.2),(4,.3),(6,.1)),.04,.2)
 # a fülkében elhallgat: egyetlen kitartott hang; az indítás alatt mély lüktetés; a mélyben egy távoli akkord
 org(AT['fulke']-.02,5.4,72,.012,FL,.05,2)
-g0=AT['gear'];
-for k in range(int((AT['ki1']-g0)/(2*ST))):
-  s=g0+k*2*ST;u=(s-g0)/15.1;org(s,ST*1.5,36+(3 if u>.45 else 0)+(-4 if u>.72 else 0),.02+.045*u,((1,1),(2,.8),(3,.4),(4,.25)),.006,.05)
-for m_,o in((60,0),(63,.45),(67,.62),(71,.8)):org(g0+15.1*o,15.1*(1-o),m_,.012+.012*o,((1,1),(2,.5),(4,.25)),.8,.02)
 for m_ in(48,55,63):org(AT['akna']+5,8.5,m_,.007,FL,3,3)
 for m_ in(36,43,48):org(AT['szikla']+1,7.4,m_,.014,FL,3.5,.3)
-i=int(AT['ki1']*R);mu[i:i+int(.9*R)]*=0
 hall=[]
 for c in(0,1):
   q=np.arange(int(3.4*R))/R;r=np.random.default_rng(30+c);ir=lp(r.normal(0,1,len(q))*np.exp(-q*1.9),3800);ir/=np.sqrt((ir**2).sum());hall.append(mu[:,c]*1.0+.5*fftconvolve(mu[:,c],ir)[:N]+fx[:,c]+.2*fftconvolve(fx[:,c],ir)[:N])
 o=np.stack(hall,1);o*=np.clip((DUR-t)/1,0,1)[:,None];o=np.tanh(o/np.percentile(abs(o),99.93)*1.05)*.84
+i=int(AT['indit']*R);n=min(len(INDW),N-i);o[i:i+n]=o[i:i+n]*np.exp(-np.arange(n)/R*2.5)[:,None]+INDW[:n]
 w=wave.open('film.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes(np.int16(o*32767).tobytes());w.close()
 if __name__=='__main__':
   print(round(DUR,2))

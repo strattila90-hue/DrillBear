@@ -1,27 +1,28 @@
-# A kettétépett lap: python3 paper.py lap|konyv|fulke [próba]  –  lap: a füzetlap szétválik; konyv: a fél lap a régi könyvben; fulke: a két fél a műszerfalon
+# A föld hívása papíron: python3 paper.py konyv|muszer|fulke [próba]  –  konyv: régi metszet a hullámról; muszer: a rengésmérő ugyanazt rajzolja; fulke: a szalag a műszerfalon
 from lib import *
 import numpy as np
 sh=sys.argv[1];test='t' in sys.argv[2:]
 s=init(w=640 if test else 1280,h=272 if test else 544,spp=12 if test else 48,exp=.1);[bpy.data.objects.remove(o) for o in list(bpy.data.objects)]
 from PIL import Image,ImageDraw,ImageFilter
-def beat(x):# két ütés, szünet (a szívverés görbéje), x: periódusban
-  q=x%1;g=lambda c,w:math.exp(-((q-c)/w)**2)
-  return g(.16,.018)-.45*g(.21,.02)+.62*g(.4,.02)-.28*g(.455,.024)
+def call(u):# a hívás egyetlen, dagadó hullámcsomag (u: mp a kezdettől): halk előfutam, majd hosszan elhaló morajlás
+  if u<=0:return 0
+  A=.16*math.exp(-((u-.28)/.16)**2)+(1-math.exp(-max(0,u-.45)*4.5))*math.exp(-max(0,u-.95)*1.5);return A*(.8*math.sin(2*math.pi*(4.6*u-.32*u*u))+.28*math.sin(2*math.pi*7.3*u+1))
 def page():
   W,H=2048,1024;r=np.random.default_rng(4);n=Image.fromarray(np.uint8(r.normal(128,40,(64,128)).clip(0,255))).resize((W,H),Image.BICUBIC);n=np.asarray(n,float)/255-.5;f=r.normal(0,1,(H,W))
   a=np.stack([(.80+.10*n+.012*f)*k for k in(1,.90,.70)],2);im=Image.fromarray(np.uint8(np.clip(a,0,1)*255));d=ImageDraw.Draw(im,'RGBA')
   for y in range(70,H,74):d.line([(0,y),(W,y+3)],fill=(70,90,120,46),width=3)
   for k in range(5):# grafit: több, kissé remegő vonal
     P=[]
-    for x in range(120,W-110,3):P.append((x,H*.52-beat((x-120)/455)*300+5*noise.noise(V((x*.012,k*7,0)))+k*1.3-2+1.6*r.normal()))
+    for x in range(120,W-110,2):P.append((x,H*.52-call((x-300)/420)*290+5*noise.noise(V((x*.012,k*7,0)))+k*1.3-2+1.6*r.normal()))
     d.line(P,fill=(28,26,30,150),width=5)
   im=im.filter(ImageFilter.GaussianBlur(.8));im.save(OUT+'page.png')
 page()
-def edge(y):return .035*noise.noise(V((y*5,1,0)))+.016*noise.noise(V((y*21,2,0)))+.006*noise.noise(V((y*70,3,0)))
+WHOLE=1
+def edge(y):return 0 if WHOLE else .035*noise.noise(V((y*5,1,0)))+.016*noise.noise(V((y*21,2,0)))+.006*noise.noise(V((y*70,3,0)))
 def half(side,curl=.02,seed=0):# a lap bal vagy jobb fele, valódi tépett széllel (egység: 0,2 m széles lap)
   nx,ny=70,220;W,H=.21,.105;vs=[];uv=[];fs=[]
   for j in range(ny+1):
-    y=j/ny;e=.5+edge(y*2)
+    y=j/ny;e=1 if side<0 else 0
     for i in range(nx+1):
       u=(i/nx)*e if side<0 else e+(i/nx)*(1-e);z=curl*(.35*noise.noise(V((u*3+seed,y*2,0)))+(abs(u-.5)*2)**3*.35+.5*(y-.5)**2);vs.append(((u-.5)*W,(y-.5)*H,z+.0006+curl*.55));uv.append((u,y))
   for j in range(ny):
@@ -40,21 +41,6 @@ def box(p,d,m,r=0,bev=.002):
   bpy.ops.mesh.primitive_cube_add(size=1,location=p,rotation=(0,0,r));o=bpy.context.object;o.scale=d;bpy.ops.object.transform_apply(location=False,rotation=False);b=o.modifiers.new('b','BEVEL');b.width=bev;b.segments=3;o.data.materials.append(m);return o
 s.world.use_nodes=True;next(x for x in s.world.node_tree.nodes if x.type=='BACKGROUND').inputs[0].default_value=(.01,.009,.012,1)
 FR=[1]
-if sh=='lap':
-  w=wood((.16,.09,.045))
-  for i in range(-4,5):box((0,i*.082,-.012),(1.6,.08,.02),w,0,.003)
-  a=half(-1,.016);b=half(1,.016,3)
-  rk=rocky((.1,.07,.045),30,.5);random.seed(8)
-  for i in range(110):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=random.uniform(.0006,.0022),location=(random.uniform(-.3,.3),random.uniform(-.13,.16),.001));bpy.context.object.data.materials.append(rk)
-  light('AREA',(-.5,.55,.17),(0,0,0),13,(1,.62,.32),.05);light('AREA',(.5,-.2,.6),(0,0,0),2.2,(.5,.65,1),.4)
-  cam((-.012,-.17,.135),(0,.004,0),46,5.6)
-  T=7*24;A=int(4.2*24)
-  for f,d in((1,0),(A,0),(A+9,.0022),(A+22,.009),(T,.017)):
-    for o,q in((a,-1),(b,1)):o.location.x=q*d;o.rotation_euler.z=-q*d*2.6;o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_euler',frame=f)
-  c=s.camera
-  for f,x in((1,-.055),(T,.02)):c.location=(-.012+x,-.17+abs(x)*.1,.135);c.keyframe_insert('location',frame=f)
-  FR=range(1,T+1)
 if sh in('konyv','fulke'):
   lea,b=mat('bor',(.07,.022,.012),.5);t=lea.node_tree;v=t.nodes.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=260;u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.35;u.inputs['Distance'].default_value=.0015;t.links.new(v.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal'])
 if sh=='konyv':
@@ -84,11 +70,25 @@ if sh=='konyv':
       l=r.randint(22,92);d.rounded_rectangle((x,y,min(805,x+l),y+11),3,fill=(82+r.randint(0,25),62,44));x+=l+13
     y+=27
   P=P.filter(ImageFilter.GaussianBlur(1.3));P.save(OUT+'print.png');M2={}
-  m,b=mat('ny',(1,1,1),.9);i=m.node_tree.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(OUT+'print.png');m.node_tree.links.new(i.outputs[0],b.inputs['Base Color']);M2[-1]=m;M2[1]=pg
+  # jobb oldal: a hullám régi metszete, alatta sűrű, függőleges vonalkázás és szöveg
+  Q=Image.new('RGB',(900,1270),(214,190,146));d=ImageDraw.Draw(Q);cy=470;ink=(58,38,26);d.rectangle((90,235,810,705),outline=ink,width=5);d.rectangle((101,246,799,694),outline=ink,width=2)
+  pts=[(x,cy-call((x-170)/178)*200) for x in range(112,790)]
+  for x,y_ in pts[::5]:d.line((x,y_,x,cy+(y_-cy)*.12),fill=(120,88,62),width=1)
+  d.line((112,cy,788,cy),fill=(120,88,62),width=2);d.line(pts,fill=ink,width=6,joint='curve')
+  y=760
+  while y<1150:
+    x=95
+    while x<790:l=r.randint(22,92);d.rounded_rectangle((x,y,min(805,x+l),y+11),3,fill=(82+r.randint(0,25),62,44));x+=l+13
+    y+=27
+  y=120
+  while y<215:
+    x=95
+    while x<790:l=r.randint(22,92);d.rounded_rectangle((x,y,min(805,x+l),y+11),3,fill=(82+r.randint(0,25),62,44));x+=l+13
+    y+=27
+  Q.filter(ImageFilter.GaussianBlur(1.1)).save(OUT+'print2.png')
+  m,b=mat('ny',(1,1,1),.9);i=m.node_tree.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(OUT+'print.png');m.node_tree.links.new(i.outputs[0],b.inputs['Base Color']);M2[-1]=m
+  m,b=mat('ny2',(1,1,1),.9);i=m.node_tree.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(OUT+'print2.png');m.node_tree.links.new(i.outputs[0],b.inputs['Base Color']);M2[1]=m
   for k in range(14):leaf(-1,k,k==0);leaf(1,k,k==0)
-  st=half(1,.004);st.scale=(.09,2.25,1);st.location=(.0085,0,.0145)# tépett csonk a gerincnél
-  st.data.materials.clear();st.data.materials.append(pg)
-  h=half(-1,.012);h.location=(.118,-.012,.0205);h.rotation_euler=(.01,.02,.14)
   br,_=mat('rez',(.8,.42,.14),.35,1);gl,b=mat('uv',(1,.9,.7),.02);b.inputs['Transmission Weight'].default_value=1
   bpy.ops.mesh.primitive_cylinder_add(radius=.045,depth=.05,location=(-.29,.17,.012));bpy.context.object.data.materials.append(br)
   bpy.ops.mesh.primitive_uv_sphere_add(radius=.006,location=(-.29,.17,.085));fl,_=mat('lang',(0,0,0),1,0,(1,.5,.14),260);o=bpy.context.object;o.scale=(1,1,2.6);o.data.materials.append(fl)
@@ -110,7 +110,7 @@ if sh=='fulke':
   for k in range(13):
     for y in(-.17,.17):cyl(-.6+k*.1,y,.006,.005,br)
   for k in range(7):x=-.18+k*.06;cyl(x,-.105,.009,.008,br);o=cyl(x,-.105,.0032,.036,ir);o.rotation_euler=(.45*(1 if k%3 else -1),0,0)
-  a=half(-1,.012);b=half(1,.012,3);a.location=(-.0035,.045,.0015);b.location=(.0045,.0435,.0015);a.rotation_euler.z=.03;b.rotation_euler.z=-.045
+  a=half(-1,.012);a.location=(-.0005,.045,.0015);a.rotation_euler.z=.03
   for x in(-.075,.08):box((x,.094,.004),(.016,.02,.004),br,0,.001)
   light('AREA',(-.35,.35,.3),(0,.03,0),6,(1,.55,.24),.08);light('AREA',(.6,-.1,.5),(0,0,0),3.5,(.4,.6,1),.3)
   cam((.0,-.33,.27),(0,.012,.0),30,5)
@@ -118,7 +118,7 @@ if sh=='muszer':# a rengésmérő: a papírszalag fut, a toll ugyanazt a görbé
   ir,_=mat('vas',(.05,.047,.045),.45,.85);br,_=mat('rez',(.75,.36,.12),.28,1);W=.5;im=Image.open(OUT+'page.png').resize((2048,1024)).crop((0,60,2048,80)).resize((4096,900));a=np.asarray(im,float);r0=np.random.default_rng(2);a=np.clip(214+r0.normal(0,3,(900,4096,1))-np.array([0,16,52]),0,255);im=Image.fromarray(np.uint8(a));d=ImageDraw.Draw(im,'RGBA')
   for x in range(0,4096,64):d.line((x,0,x,900),fill=(150,60,40,60),width=2)
   for y in range(0,900,64):d.line((0,y,4096,y),fill=(150,60,40,60),width=2)
-  PER=1.6;SP=.11;PX=4096/1.2;Y=lambda tt:beat((tt-.0)/PER)*.032# szalagsebesség m/s
+  SP=.11;PX=4096/1.2;Y=lambda tt:call(tt-3.75)*.034# szalagsebesség m/s
   T=int(3.6*24);x0=.02;P=[]# a papír x=(tű) − SP·(most−t)
   for i in range(0,4096,2):P.append((i,450-Y((i/PX)/SP)*PX))
   d.line(P,fill=(24,22,34,255),width=9);im.save(OUT+'szalag.png')

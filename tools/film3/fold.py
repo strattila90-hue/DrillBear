@@ -1,7 +1,7 @@
 # A fúrás útja és a többi új helyszín: python3 fold.py ful|varos|hangar|akna|szikla [próba]
 from lib import *
 import json
-sh=sys.argv[1];test='t' in sys.argv[2:];BT=[(1.0,1),(1.3,.7),(2.9,1),(3.2,.7),(4.8,1),(5.1,.7)];PK=dict(ful=int(6.6*24),varos=0,hangar=8*24,akna=16*24,szikla=10*24)[sh]
+sh=sys.argv[1];test='t' in sys.argv[2:];CL=(.9,3.9)# a föld hívásának kezdete;PK=dict(ful=int(6.6*24),varos=0,hangar=8*24,akna=16*24,szikla=10*24)[sh]
 s=init(w=640 if test else 1280,h=272 if test else 544,spp=(10 if test else 36))
 def clear():[bpy.data.objects.remove(o) for o in list(bpy.data.objects)]
 def bg(c):s.world.use_nodes=True;next(x for x in s.world.node_tree.nodes if x.type=='BACKGROUND').inputs[0].default_value=(*c,1)
@@ -35,7 +35,7 @@ if sh=='varos':# alvó város; ablaksorok L csoportban, a kialvás a vágásnál
   bpy.ops.mesh.primitive_cylinder_add(vertices=4,radius=5,depth=44,location=(26,190,20),rotation=(0,0,math.pi/4));bpy.context.object.data.materials.append(wall);bpy.ops.mesh.primitive_cone_add(vertices=4,radius1=6,depth=20,location=(26,190,52),rotation=(0,0,math.pi/4));bpy.context.object.data.materials.append(roof)
   mo=light('SUN',(0,0,0),None,1.7,(.45,.62,1),.02);mo.rotation_euler=V((-.55,-.35,-.5)).to_track_quat('-Z','Y').to_euler()
   fog((900,900,46),(0,420,18),.0016,(.75,.85,1),.3);cam((-14,-92,62),(8,150,6),30)
-if sh=='ful':# a föld felszíne közelről, ellenfényben: a homokszemek minden ütésre megugranak
+if sh=='ful':# a föld felszíne közelről, ellenfényben: a homokszemek a föld hívására táncolni kezdenek
   clear();s.view_settings.exposure=-.75;bg((.09,.035,.012));random.seed(5)
   gz=lambda x,y:.02*noise.noise(V((x*3,y*3,0)))+.006*noise.noise(V((x*14,y*14,0)))+.002*noise.noise(V((x*60,y*60,0)))
   gr=rocky((.075,.043,.022),40,.7);terrain(3,3,420,lambda x,y:gz(x,y+1),gr,(0,1,0));terrain(60,60,60,lambda x,y:-.04+.05*noise.noise(V((x*.3,y*.3,0))),gr,(0,31,0))
@@ -59,11 +59,14 @@ if sh=='ful':# a föld felszíne közelről, ellenfényben: a homokszemek minden
     if rr<.006:
       # ballisztikus ugrás: v = √(2gh), a gyenge második ütés kisebb
       o.keyframe_insert('location',frame=1);o.keyframe_insert('rotation_euler',frame=1);X=V((x,y,z))
-      for tb,g in BT:
-        hh=random.uniform(.004,.02)*g*(.0016/max(rr,.0012))**.4;T=2*math.sqrt(2*hh/9.81)*2.2;f0=tb*24+1+random.uniform(0,.8);dr=V((random.uniform(-1,1),random.uniform(-1,1),0))*hh*.35;R1=R0+V([random.uniform(-2,2) for _ in range(3)])
-        for q in range(7):
-          a=q/6;o.location=X+dr*a+V((0,0,4*hh*a*(1-a)));o.rotation_euler=R0.lerp(R1,a);o.keyframe_insert('location',frame=f0+a*T*24);o.keyframe_insert('rotation_euler',frame=f0+a*T*24)
-        X=X+dr;R0=R1
+      # a hívás hullámként fut át a talajon balról jobbra; a szemcsék remegni, táncolni kezdenek, aztán elcsitulnak
+      for c0 in CL:
+        tb=max(c0+.35+(x+.5)*.75+random.uniform(0,.12),(o.get('v') or 0));e_=c0+2.55+x*.3
+        while tb<e_:
+          u=(tb-c0-.35)/2.2;g=math.sin(math.pi*min(1,max(.02,u)))**.8;hh=random.uniform(.0015,.0085)*g*(.0016/max(rr,.0012))**.4+1e-5;T=2*math.sqrt(2*hh/9.81)*1.9;f0=tb*24+1;dr=V((random.uniform(-.6,1),random.uniform(-1,1),0))*hh*.4;R1=R0+V([random.uniform(-1,1) for _ in range(3)])
+          for q in range(5):
+            a=q/4;o.location=X+dr*a+V((0,0,4*hh*a*(1-a)));o.rotation_euler=R0.lerp(R1,a);o.keyframe_insert('location',frame=f0+a*T*24);o.keyframe_insert('rotation_euler',frame=f0+a*T*24)
+          X=X+dr;R0=R1;tb+=T+random.uniform(.01,.10);o['v']=tb
       for fc in [c for lay in o.animation_data.action.layers for st in lay.strips for cb in st.channelbags for c in cb.fcurves]:
         for kp in fc.keyframe_points:kp.interpolation='LINEAR'
   sm,_=mat('sun',(0,0,0),1,0,(1,.55,.2),40);bpy.ops.mesh.primitive_uv_sphere_add(radius=2.6,location=(-9,150,13));o=bpy.context.object;o.data.materials.append(sm);o.visible_diffuse=o.visible_volume_scatter=False
@@ -118,7 +121,7 @@ if sh=='szikla':
       q=(V(tx)-l.location).to_track_quat('-Z','Y')
       if pr and q.dot(pr)<0:q.negate()
       pr=q;l.rotation_quaternion=q;l.keyframe_insert('rotation_quaternion',frame=fr)
-  # a pikkelyek egy lélegzetre megemelkednek, alattuk fény; két ütés
+  # a pikkelyek egy lélegzetre megemelkednek, alattuk fény; a végén a hívás: egyetlen, dagadó fény
   S=[o for o in bpy.data.objects if o.name.split('.')[0]=='s']
   for o in S:
     o.rotation_mode='XYZ';d=abs(o.location.x-18)*.35;r0=o.rotation_euler.copy();l0=o.location.copy();up=(l0-V((l0.x,52,8))).normalized()
@@ -126,7 +129,7 @@ if sh=='szikla':
     for fr,k in((1,0),(150+d*.5,0),(186+d*.5,1),(PK+20,.55)):
       e=r0.copy();e.rotate_axis('X',.17*k);o.rotation_euler=e;o.location=l0+up*.9*k;o.keyframe_insert('rotation_euler',frame=fr);o.keyframe_insert('location',frame=fr)
   E=gb.inputs['Emission Strength']
-  for fr,v in((1,0),(160,0),(184,2),(190,.8),(206,.8),(210,7),(214,1.4),(217,5),(224,.7),(PK,.5)):E.default_value=v;E.keyframe_insert('default_value',frame=fr)
+  for fr,v in((1,0),(160,0),(184,2),(190,.8),(205,.7),(212,2.6),(221,6.5),(229,3.2),(PK,.6)):E.default_value=v;E.keyframe_insert('default_value',frame=fr)
   light('AREA',(60,-10,60),(20,20,10),7000,(.3,.45,.75),40)
   for d in(-4,0,3):light('POINT',V((-34,-6,-9))+f*d+V((f.y,-f.x,0))*3.6+V((0,0,3)),None,90,(1,.55,.25),.3)
   fog((260,70,80),(0,-20,20),.0042,(1,.92,.84),.55);cm=cam((-58,-46,-6.4),(-10,10,6),28);key(cm,'location',((1,(-60,-48,-6.6)),(PK,(-51,-39,-6))))

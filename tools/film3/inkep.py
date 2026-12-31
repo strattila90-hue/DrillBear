@@ -78,7 +78,8 @@ if __name__=='__main__':
     with Pool(3) as p:
       for k,a in enumerate(p.imap(frame,F)):S.paste(Image.fromarray(a).resize((640,272)),(k%3*640,k//3*272))
     S.save(O+'pt.jpg');sys.exit()
-  pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 24 -i - -i {O}ind.wav -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart {O}inditas.mp4'.split(),stdin=subprocess.PIPE);B=np.zeros((720,1280,3),np.uint8)
+  SG=len(sys.argv)>1 and sys.argv[1]=='seg'
+  pr=subprocess.Popen((f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 24 -i - -c:v libx264 -crf 13 -preset fast -pix_fmt yuv420p -video_track_timescale 24000 {O}seg/indit.mp4' if SG else f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 24 -i - -i {O}ind.wav -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart {O}inditas.mp4').split(),stdin=subprocess.PIPE);B=np.zeros((720,1280,3),np.uint8)
   with Pool(4) as p:
     for a in p.imap(frame,range(NF),4):B[88:632]=a;pr.stdin.write(B.tobytes())
   pr.stdin.close();pr.wait()
