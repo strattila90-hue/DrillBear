@@ -36,8 +36,9 @@ hop(T('k2',40),1,.4);hop(T('k2',108),1.1,-.3)
 for s in(T('k4',30),T('k4',88),T('k5',40)):click(s,.35,1500,int(s)%5,.2)# a naptól melegedő lemez pattanása
 # ---- ajtó, lépések ----
 put(metal(260,.1,.8,3),T('k6',3),.28);click(T('k6',7),1,900,2);creak(T('k6',8),T('k6',46),.13);put(metal(190,.14,.9,4),T('k6',47),.16)
-for i,f in enumerate((64,78,92,106,120,133,146)):step(T('k6',f),1-.06*i+(0 if i<5 else -.2),(-.15,.15)[i%2])
-creak(T('k6',153),T('k6',178),.10,250,190);slam(T('k6',179),.75,128,0,12)
+import lepcso as _L
+for i,f in enumerate(sorted(q[0]+_L.D_-1 for K in _L.STEP for q in K)):step(T('k6',f),1-.05*i,(-.15,.15)[i%2])# a bakancs a lepcso.py érkezéseire koppan
+creak(T('k6',154),T('k6',180),.10,250,190);slam(T('k6',181),.75,128,0,12)
 for k in range(5):click(T('k6',183)+k*.055,.5,760,k)
 # ---- áram: késes kapcsoló, ív, mágneskapcsolók, trafózúgás ----
 c=T('trafo',28);creak(T('trafo',6),T('trafo',22),.05,420,380)

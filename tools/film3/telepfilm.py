@@ -11,7 +11,8 @@ def film(name,n,ups,test=()):
   if name not in('trafo','pult','start'):s.render.use_motion_blur=True;s.render.motion_blur_shutter=.45
   if os.environ.get('NB'):s.render.use_motion_blur=False
   if name not in('trafo','pult','start'):s.cycles.samples=int(os.environ.get('SP',10 if name in('k1','k7','k8','k14') else 8))
-  for f in test or [f for f in range(1,n+1) if f==n or f%2 or any(a<=f<=b for a,b in FULL.get(name,()))]:
+  PA,PB=map(int,os.environ.get('RESZ','0/1').split('/'))
+  for f in test or [f for f in range(1,n+1) if f==n or f%2 or any(a<=f<=b for a,b in FULL.get(name,()))][PA::PB]:
     p=(OUT+'tt_%s_%d.png'%(name,f)) if test else D+'%04d.png'%f
     if not test and os.path.exists(p):continue
     t=time.time();s.frame_set(f)
@@ -209,33 +210,21 @@ def k14(t):
       if q>=0:z=.25*g+vz*q-4.9*q*q;e=a+.35*q*2;rr=1.75+vr*q;o.location=(HX+math.cos(e)*rr,math.sin(e)*rr,max(.02,z));o.rotation_euler=(w*q,w*.7*q,a)
   D=[(plume(((HX,0,-.2),(HX+.6,.4,4.2)),1.9,3.4,.5,(.42,.29,.19),5,.7,.6),lambda f:0 if f<C else min(1,(f-C)/20),.03)];s.cycles.volume_step_rate=1.6
   ck(n,((HX+9.4,3.2,.9),(HX,.0,2.0)),((HX+7.6,1.2,.7),(HX+.1,.0,1.35)),33,4,am=.02,shake=lambda f:sh(f)*.35);film('k14',n,[smoke_u(D),u],t)
-def k6(t):
-  n=192;telep.film6=1;bas(n,spp=18,exp=.45);sky(-150,4.6,9,1.0);lamps(0,0);q,Rr,leg,wz,ry=telep.k6body();y,zf=ry
-  # a hágcsó fokai: 0 a legfelső; a két láb váltva lép, végül befelé
-  op=lambda f:ss((f-8)/40)*(1-ss((f-152)/28))
-  foot=[(-.12,[(0,6),(52,4),(80,2),(108,0),(134,-1.02)]),(.10,[(0,5),(66,3),(94,1),(121,-1)])]
-  def pos_(K,f):
-    a=K[0][1];st=0
-    for t0,b in K[1:]:
-      e=ss((f-t0)/13)
-      if f>=t0+13:a=b;continue
-      if f>t0:return a+(b-a)*e,math.sin(e*math.pi)
-      break
-    return a,0
-  def xyz(i):
-    if i>=0:return V((0,y(zf(i)),zf(i)))
-    e=min(1,-i);return V((0,y(zf(0)),zf(0))).lerp(V((0,-1.35,wz+.04)),e)
+def k6(t):# a lépések, a csípő és a térd a lepcso.py-ból jön, amely az ütközést is vizsgálja
+  import lepcso as Lp
+  n=192;telep.film6=1;bas(n,spp=18,exp=.45);sky(-150,4.6,9,1.0);lamps(0,0);q,Rr,leg,wz,body=telep.k6body()
+  op=lambda f:ss((f-8)/36)*(1-ss((f-153)/28))
   def u(f):
-    q.matrix_world=Rr(op(f));H=[]
-    for sd,K in foot:i,l=pos_(K,f);p=xyz(i);H.append((p+V((DX+sd,-.16*l,.05*l)),l))
-    top=max(H[0][0].z,H[1][0].z);low=min(H[0][0].z,H[1][0].z);hz=low+.62+.30*(1-(top-low)/.7)+.12;hy=(H[0][0].y+H[1][0].y)/2-.12;off=ss((f-138)/12)*1.0;hy+=off*.6
-    for j,(p,l) in enumerate(H):leg[j](p+V((0,off*.7,0)),V((DX+(-.09,.09)[j],hy,hz+.1)),l,f>150)
+    q.matrix_world=Rr(op(f));hid=f<49 or f>176
+    for j,o in enumerate(Lp.pose(f)):leg[j](o,hid)
+    body(Lp.hip(f),hid)
   c=ck(n,((DX+2.2,-5.3,wz),(DX,-2.2,wz)),((DX+1.8,-5.0,wz),(DX,-2,wz)),58,3.6,am=.012,L2=50)
   c.animation_data_clear();c.data.animation_data_clear()
   def cu(f):# a kamera a bakancsokat követi, a végén az ajtón marad
-    g=lambda f:min(xyz(pos_(K,f)[0]).z for _,K in foot);z=sum(g(min(f,134)+k) for k in range(-12,13))/25;e=ss((f-122)/34);z=z+.22+.30*e
-    if f<49:z=wz+.30# első rész: nyílik az ajtó; utána vágás a lábakra
-    u_=(f-1)/(n-1);p=V((DX+(1.5 if f<49 else 1.9)-.4*u_,-5.2,z+.1));q=V((DX-.08*e,-2.1,z))+V((nz(f,14,.06),0,nz(f,16,.06)))*.012;c.data.lens=44 if f<49 else 50-6*e;c.location=p;c.rotation_quaternion=(q-p).to_track_quat('-Z','Y')
+    if f<49:y,z,e=-2.1,wz+.40,0# első rész: nyílik az ajtó; utána vágás a lábakra
+    else:
+      W=[(lambda a,b:(max(-2.9,(a[1]+b[1])/2),min(a[2],b[2])))(Lp.foot(0,min(f,140)+k)[0],Lp.foot(1,min(f,140)+k)[0]) for k in range(-14,15)];y=min(-2.1,sum(w[0] for w in W)/29);z=sum(w[1] for w in W)/29;e=ss((f-118)/36);z=min(z,wz)+.24+.24*e
+    u_=(f-1)/(n-1);p=V((DX+(1.5 if f<49 else 2.3-.6*e)-.4*u_,y-3.1,z+.12));g=V((DX-.08*e,y,z))+V((nz(f,14,.06),0,nz(f,16,.06)))*.012;c.data.lens=44 if f<49 else 46-3*e;c.location=p;c.rotation_quaternion=(g-p).to_track_quat('-Z','Y')
   film('k6',n,[u,cu],t)
 if __name__=='__main__':
   k=sys.argv[1];globals()[k]([int(a) for a in sys.argv[2:]])

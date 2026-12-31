@@ -213,7 +213,7 @@ def k6():
   leg(DX+.10,y(zf(0))+.0,zf(0),(DX+.12,y(zf(0))-.02,zf(0)+.50),(DX+.05,-2.5,zf(0)+.98));leg(DX-.12,y(zf(2)),zf(2),(DX-.13,y(zf(2))-.03,zf(2)+.52),(DX-.05,-2.55,zf(0)+.96))
   light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);cam((DX+2.1,-5.2,wz-.75),(DX-.02,-2.2,wz-.42),40,5,3.6)
 def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
-  o,h,D=door(1);import bmesh,numpy as np;T=h.matrix_world.copy();me=o.data.copy();b=bmesh.new();b.from_mesh(me);b.verts.ensure_lookup_table();K=np.concatenate(D);S_=set(K.tolist());bmesh.ops.delete(b,geom=[v for v in b.verts if v.index not in S_],context='VERTS');b.to_mesh(me);b.free();q=bpy.data.objects.new('ajto',me);s.collection.objects.link(q)
+  o,h,D=door(1);import bmesh,numpy as np;T=h.matrix_world.copy();me=o.data.copy();b=bmesh.new();b.from_mesh(me);b.verts.ensure_lookup_table();A_=np_(h.matrix_world.inverted()@o.matrix_world,np.array([v.co for v in o.data.vertices]));D=[v for v in D if np.hypot(A_[v][:,0]-DX,np.maximum(0,abs(A_[v][:,2]-DZ)-(DH-DW))).max()<.5];K=np.concatenate(D);S_=set(K.tolist());bmesh.ops.delete(b,geom=[v for v in b.verts if v.index not in S_],context='VERTS');b.to_mesh(me);b.free();q=bpy.data.objects.new('ajto',me);s.collection.objects.link(q)
   hx,hy=-3.97,-1.79;OM=o.matrix_world.copy();Rr=lambda a:T@Mx.Translation((hx,hy,0))@Mx.Rotation(-1.95*a,4,'Z')@Mx.Translation((-hx,-hy,0))@T.inverted()@OM;q.matrix_world=Rr(1)
   b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[b.verts[i] for i in S_],context='VERTS');b.to_mesh(o.data);b.free()
   # a burkolat az ajtó helyén átlátszó (a hajótest rendszerében mérve)
@@ -233,24 +233,30 @@ def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
   bx((DX,-1.1,wz-.0),(1.0,1.3,.05),st);bx((DX,-.3,wz+1),(1.8,.06,2.4),wl);[bx((DX+q*.8,-.95,wz+1),(.06,1.3,2.4),wl) for q in(-1,1)]
   for i in range(5):bx((DX-.6+i*.3,-.36,wz+.9),(.05,.06,2),st)
   light('AREA',(DX,-1.0,wz+1.9),(DX,-1.2,wz),60,(1,.6,.28),.5)
-  # hágcsó: két szár, fokok
-  for x in(-.36,.36):tube([(DX+x,-1.95,wz+.02,.03),(DX+x,-2.35,wz-.15,.03),(DX+x,-2.95,.0,.03)],ye)
-  y=lambda z:-2.35-.6*(wz-.15-z)/(wz-.15);n=8
-  for i in range(n):z=wz-.2-i*.31;z>.1 and bx((DX,y(z),z),(.72,.2,.035),st)
+  # lehajtható hágcsó (lepcso.py): két lapos szár, fokok, korlát; a láb a fokok előtt, szabadon mozog
+  import lepcso as Lp
+  def beam(p,q_,d,m):p,q_=V(p),V(q_);o_=bx((p+q_)/2,(d[0],d[1],(q_-p).length),m);o_.rotation_euler=(q_-p).to_track_quat('Z','Y').to_euler();return o_
+  for x in(-Lp.RX,Lp.RX):
+    beam((DX+x,Lp.ty(-.55),Lp.tz(-.55)-.03),(DX+x,Lp.ty(12),Lp.tz(12)-.03),(.03,.10),ye);w_=.055 if x>0 else -.055
+    if x>0:tube([(DX+x+w_+.05,-1.97,wz+.62,.017),(DX+x+w_,Lp.ty(0)+.02,wz+.60,.017),(DX+x+w_,Lp.ty(1),Lp.tz(1)+.72,.017),(DX+x+w_,Lp.ty(11),Lp.tz(11)+.72,.017)],ye)
+    else:tube([(DX+x+w_,Lp.ty(3.3),Lp.tz(3.3)-.02,.017),(DX+x+w_,Lp.ty(3.3),Lp.tz(3.3)+.60,.017),(DX+x+w_,Lp.ty(3.8),Lp.tz(3.8)+.72,.017),(DX+x+w_,Lp.ty(11),Lp.tz(11)+.72,.017)],ye)# a nyíló ajtó útja szabad
+    for i in((1,4,7,10) if x>0 else(6,9)):tube([(DX+x+w_,Lp.ty(i),Lp.tz(i)-.02,.014),(DX+x+w_,Lp.ty(i),Lp.tz(i)+.35,.014),(DX+x+w_,Lp.ty(i),Lp.tz(i)+.72,.014)],ye)
+  for i in range(Lp.N):o_=bx((DX,Lp.ty(i),Lp.tz(i)-Lp.TH/2),(Lp.RX*2-.03,Lp.TD,Lp.TH),st);md=o_.modifiers.new('b','BEVEL');md.width=.006
   # két láb: nadrág, magas szárú bakancs
   pn=rocky((.05,.055,.065),7,.12,.9);bo,bb=mat('bak',(.05,.028,.016),.42);so,_=mat('talp',(.012,.011,.01),.8);br,_=mat('fuzo',(.6,.36,.1),.35,.9)
   def leg():# csuklós láb: boka, térd, csípő; u(láb helye, csípő, emelés, rejtve)
-    e=bpy.data.objects.new('lab',None);s.collection.objects.link(e);ell((0,.075,.055),(.052,.125,.05),bo,e);ell((0,-.045,.06),(.047,.065,.058),bo,e);ell((0,.15,.05),(.05,.055,.043),bo,e);q=bx((0,0,0),(.1,.31,.03),so);q.parent=e;q.location=(0,.05,.014);md=q.modifiers.new('b','BEVEL');md.width=.03;md.segments=4
-    for i in range(6):z=.10+i*.035;tube([(-.03,.035-i*.008,z,.004),(.03,.035-i*.008,z,.004)],br,e)
-    S1=tube([(0,0,0,.05),(0,0,.1,.053),(0,0,.2,.067)],bo);S2=tube([(0,0,0,.082),(0,0,.1,.080),(0,0,.25,.089),(0,0,.4,.108),(0,0,.6,.13)],pn);A=[S1,S2]+list(e.children)
+    e=bpy.data.objects.new('lab',None);s.collection.objects.link(e);ell((0,.075,.055),(.052,.125,.05),bo,e);ell((0,-.045,.06),(.047,.065,.058),bo,e);ell((0,.15,.05),(.05,.055,.043),bo,e);q=bx((0,0,0),(.092,.285,.03),so);q.parent=e;q.location=(0,.053,.014);md=q.modifiers.new('b','BEVEL');md.width=.03;md.segments=4
+    S1=tube([(0,0,k_*.1,r_) for k_,r_ in enumerate((.052,.054,.066,.080))],bo);S2=tube([(0,0,k_*.1,r_) for k_,r_ in enumerate((.076,.080,.092,.100,.115,.125))],pn);A=[S1,S2]+list(e.children)
     def st(c,P):
       for q_,p in zip(c.data.splines[0].bezier_points,P):q_.co=p;q_.handle_left_type=q_.handle_right_type='AUTO'
-    def u(p,h,l,hid):
-      e.location=p;e.rotation_euler=(-.35*l,0,0);an=p+V((0,-.03,.12));d=h-an;L_=d.length;a_,b_=.42,.44;L2=min(L_,a_+b_-.005);n=(d.normalized().cross(V((1,0,0)))).normalized();n=n if n.y>0 else -n;x=(a_*a_-b_*b_+L2*L2)/(2*L2);k=an+d.normalized()*x+n*math.sqrt(max(0,a_*a_-x*x))
-      st(S1,[an-V((0,0,.05)),an+V((0,0,.02)),an.lerp(k,.42)]);st(S2,[an.lerp(k,.36),an.lerp(k,.62),k,k.lerp(h,.5),h])
+    def u(o_,hid):
+      p,l,r,an,k_,h_=o_[:3]+tuple(V(x) for x in o_[3:]);e.location=p;e.rotation_euler=(r,0,0);up=V(e.matrix_world.to_3x3()@V((0,0,1)));an0=an-(k_-an).normalized()*.05
+      st(S1,[an0,an.lerp(k_,.08),an.lerp(k_,.3),an.lerp(k_,.5)]);st(S2,[an.lerp(k_,.42),an.lerp(k_,.62),an.lerp(k_,.88),k_.lerp(h_,.10),k_.lerp(h_,.5),h_])
       for o in A:o.hide_render=hid
     return u
-  zf=lambda i:wz-.2-i*.31+.018
-  light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);return q,Rr,(leg(),leg()),wz,(y,zf)
+  jk=rocky((.06,.036,.02),8,.12,.85);B_=[ell((0,0,.02),(.19,.14,.16),pn),tube([(0,-.01,-.10,.215),(0,0,.0,.21),(0,.0,.28,.178),(0,.03,.55,.21),(0,.05,.78,.15)],jk),tube([(-.23,.05,.72,.06),(-.29,-.03,.45,.052),(-.27,.10,.20,.043)],jk),tube([(.23,.05,.72,.06),(.29,-.03,.45,.052),(.27,.10,.20,.043)],jk),ell((-.265,.13,.15),(.04,.05,.055),bo),ell((.265,.13,.15),(.04,.05,.055),bo)];Y_=[V(o.location) for o in B_]
+  def body(h_,hid):
+    for o,v in zip(B_,Y_):o.location=v+V(h_)+V((0,0,.10));o.hide_render=hid
+  light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);return q,Rr,(leg(),leg()),wz,body
 if __name__=='__main__':
   for n in sys.argv[1:]:globals()[n]();shoot(n)
