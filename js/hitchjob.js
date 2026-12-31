@@ -9,7 +9,7 @@ const LIST=Object.freeze([['D2G','shot','Depó gépképe, felvétel / Depot mach
  ['SKB','bakeL','ég: hegy, erdő / sky: hills, forest'],['SKB','bakeC','ég: felhők / sky: clouds'],['SKB','bakeM','ég: hold / sky: moon'],
  ['SBK','bakeT','bázis csempéje / base tile'],['SBK','bakeTr','vonat képei / train pictures'],['SYARD','bakeG','homokos udvar / sand yard'],['SYARD','bakeP','udvari tárgyak / yard props'],['SYARD','bakeS','udvar szelete / yard slice'],
  ['SITEB','bake','épületek / buildings'],['FRB','bake','daru, csarnok / crane, hall'],['LIFTR','bake','LIFT'],['WCH','bake','kőzetdarab / rock chunk'],
- ['MBK','bake','gép sütése / machine bake'],['MBK','sheet','fúrófej lapja / drill head sheet'],['MBK','hot','izzó fúrófej lapja / hot drill head sheet'],['Save','save','mentés / save'],['','view','lap felépítése / page build']].map(Object.freeze));
+ ['MBK','bake','gép sütése / machine bake'],['MBK','sheet','fúrófej lapja / drill head sheet'],['MBK','hot','izzó fúrófej lapja / hot drill head sheet'],['Save','save','mentés / save'],['','view','lap felépítése / page build'],['D2I','prep','Depó hangmintái / Depot sound samples'],['D2S','size','Depó rétegei / Depot layers'],['YGATE','frame','kapu, kerítés / gate, fence']].map(Object.freeze));
 const FR=Object.freeze(['sim','drawF']);// a képkocka teljes számítása és rajza: összegezve
 const now=()=>W.performance&&W.performance.now?W.performance.now():Date.now();
 const H={LIST,MIN_MS,i:-1,ms:0,js:0,on:false,

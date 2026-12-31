@@ -36,6 +36,16 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.47 – smoother homecoming and Depot
+
+- **Coming home:** the yard, the buildings and the crane are repainted for the time of day one by one, while the winch still pulls the machine up in the dark.
+- **Opening the Depot:** its sounds, pictures and layers are prepared in small steps, so the first opening no longer freezes for a moment.
+
+## What's new in v8.46 – a new machine in the main menu, and a cooler phone
+
+- **The main menu shows the real 3D machine from above,** in front of the dragon's eye. The start button is a brass plate sunk into the front hull: it goes in when pressed, the steering cylinders push the hull forward, the head spins up and the machine drills away with the miner on its back.
+- **The phone stays cooler when you leave it alone:** without a touch the picture is redrawn less and less often, also while drilling. The first touch brings back full speed at once, and the game itself never slows down.
+
 ## What's new in v8.45 – a Depot with depth, and a proper mine's dirt
 
 - The machine, the lift, the tipping ring, the containers and the conveyor now show their sides and tops, on all five upgrade levels. Both pairs of tracks are visible.

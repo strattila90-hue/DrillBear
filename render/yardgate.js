@@ -12,7 +12,7 @@ const T={en:!off,o:null,i:0,n:0,V:null,st:{bake:0},
  rdy(){return!!(T.o&&T.o.key>=0&&T.ok())},
  // SYARD.frame hívja, ha ebben a képkockában más még nem sült; true = most sült
  frame(key){if(!T.ok())return false;let o=T.o;if(!o){const d=W.document,c=d&&d.createElement?d.createElement('canvas'):null,g=c&&c.getContext&&c.getContext('2d');if(!g)return false;o=T.o={c,g,key:-1,k:1}}
-  if(o.key===key)return false;const im=SCN.I.gt,g=o.g,w=im.width,h=im.height;o.c.width=w;o.c.height=h;g.drawImage(im,0,0);const q=Q.gate,s=D.SIGN,p=q[2]/q[5];
+  if(o.key===key||!SCN.hot('gt')||!SYARD.take(o.key<0))return false;const im=SCN.px('gt'),g=o.g,w=im.width,h=im.height;o.c.width=w;o.c.height=h;g.drawImage(im,0,0);const q=Q.gate,s=D.SIGN,p=q[2]/q[5];
   g.font='bold '+(s.H*p*1.35)+'px "Zilla Slab",Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=s.C;g.fillText(s.T,q[0]+(s.X-q[4])*p,q[1]+(q[6]-q[7]-s.Z)*p,s.W*p);
   const sn=W.YWX?YWX.snow(Math.floor(key/C.kn())):0;if(sn>0)YWX.caps(o,W.YARDDATA.WX.CAP*sn,W.YARDDATA.WX.CAP_A);SYARD.shade(o,key);o.key=key;T.st.bake++;return true},
  // egy tárgy a talajra állítva: m hely, y mélység, len: a kerítés levágott hossza

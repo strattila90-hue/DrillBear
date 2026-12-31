@@ -5,11 +5,11 @@ import numpy as np
 from PIL import Image
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-FX, FY, FW, FH = 6, 36, 56, 82                                      # képpont / d, a kép teteje (d a gombsortól), mérete: data/mmdrill.js FILL
+FX, FY, FW, FH = 6, 36, 66, 82                                      # képpont / d, a kép teteje (d a gombsortól), mérete: data/mmdrill.js FILL
 rng = np.random.default_rng(11)
 n = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
 sm = lambda t: t * t * (3 - 2 * t)
-half = lambda v: 17 * (1 - np.clip((v - 55) / 39, 0, 1) ** 9)       # data/mmdrill.js HULL, ARC, CONE
+half = lambda v: 19.6 * (1 - np.clip((v - 55) / 39, 0, 1) ** 9)       # data/mmdrill.js HULL, ARC, CONE
 yy, xx = np.mgrid[0:FH * FX, 0:FW * FX].astype(float)
 X, Y = xx / FX - FW / 2, yy / FX + FY
 c = np.asarray(Image.open(R + '/gfx/cave_rock.png').convert('L').resize((512, 512), Image.LANCZOS)).astype(float) / 255
@@ -18,7 +18,7 @@ c = np.asarray(Image.open(R + '/gfx/cave_rock.png').convert('L').resize((512, 51
 P = []
 for _ in range(6000):
     y = rng.uniform(FY + 4.5, FY + FH - 4)
-    w = 17 if y < 88 else 17 - (y - 88) * .35
+    w = 19.6 if y < 88 else 19.6 - (y - 88) * .35
     x, r = rng.uniform(-w - 1.5, w + 1.5), rng.choice([1.6, 3.0, 4.6, 6.4], p=[.22, .26, .28, .24])
     y = max(y, 41 + r * .75 + rng.uniform(0, 1.5))                   # a kupac teteje egyenetlen, a párkányok magasságában
     if all((x - a) ** 2 + (y - b) ** 2 > ((r + q) * .8) ** 2 for a, b, q in P):

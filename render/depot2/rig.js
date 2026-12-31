@@ -14,7 +14,9 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,n:0,err:'',
   try{if(G.bake(J)){key=k;G.n++}}catch(e){G.err=e.message||String(e)}return!!G.up},
  /* v8.23: előre, a felszínen állva: a kulcs változásakor a felvétel, a többi lépés képkockánként egy (tick); ha közben a Depó megnyílik, a sync egyben megsüti */
  warm(){const J=W.JTN;if(job)return;const k=G.k();if(k!==wk){wk=k;return}/* csak ha a kinézet már egy ellenőrzés óta nem változott (a szint képe közben töltődhet) */if(k===key&&G.up||!J||!J.iso||!J.isoOk||!J.isoOk())return;const n=Date.now();if(n-t0<R.RETRY_MS&&n>=t0)return;t0=n;jk=k;try{job=G.shot(J)}catch(e){job=null;G.err=e.message||String(e)}},
- tick(){if(!job||typeof S==='undefined'||S.st!=='idle')return;if(G.k()!==jk){job=null;return}try{if(G.step(job))return;key=jk;G.n++}catch(e){G.err=e.message||String(e)}job=null},
+ tick(){if(!job||typeof S==='undefined'||S.st!=='idle'&&!(typeof tab!=='undefined'&&tab==3))return;if(G.k()!==jk){job=null;return}try{if(G.step(job))return;key=jk;G.n++}catch(e){G.err=e.message||String(e)}job=null},
+ // v8.47: nyitott Depónál is lépésenként; addig az előző (vagy a tartalék) kép látszik
+ next(){const n=Date.now();if(job||G.up&&n-tk<R.CHECK_MS&&n>=tk)return;tk=n;const k=G.k();if(k===key&&G.up)return;wk=k;G.warm()},
  // egyben: a felvétel és minden lépése
  bake(J){job=null;const q=G.shot(J);if(!q)return false;while(G.step(q));return true},
  // a felvétel a játék modelljéről: a futómű és a test külön réteg, ferde nézetben (render/depot2/rigob.js), tükrözve
@@ -25,7 +27,8 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,n:0,err:'',
  flip(q,i){const c=K.mk(q.w,q.h),x=c.getContext('2d',{willReadFrequently:true})/* a képpontjait többször olvassuk */;x.translate(q.w,0);x.scale(-1,1);x.drawImage(i,0,0);x.setTransform(1,0,0,1,0,0);i.width=1;return x},
  // a felvétel következő lépése (v8.45: mindegyik külön képkocka); hamis, ha ez volt az utolsó
  step(q){const i=q.i++;if(i<-1){if(W.D2O3.pass(q.q,i+4))return true;throw new Error('a felvétel közben megváltozott')}
-  if(i<0){q.lx=G.flip(q,q.q.lo);q.lo=q.lx.canvas;q.x=G.flip(q,q.q.up);q.c=q.x.canvas;q.q=null;return true}const{c,x,w,h,s,lx}=q;
+  /* v8.47: két kép, két képkockában */if(i<0&&!q.lx){q.lx=G.flip(q,q.q.lo);q.i=-1;return true}
+  if(i<0){q.lo=q.lx.canvas;q.x=G.flip(q,q.q.up);q.c=q.x.canvas;q.q=null;return true}const{c,x,w,h,s,lx}=q;
   // a festett talajárnyék és az izzó udvar alja lefelé elhalványul (a jelenetnek saját árnyéka van)
   if(i===0){const y0=Math.max(0,Math.round((R.SHADE[0]-B[1])*s)),H=h-y0;if(H>0&&lx.getImageData){const g=lx.getImageData(0,y0,w,H),d=g.data,f=(R.SHADE[1]-R.SHADE[0])*s;for(let y=0;y<H;y++){const u=Math.max(0,1-y/f);for(let i=y*w*4+3,e=i+w*4;i<e;i+=4)if(d[i]<235)d[i]*=u}lx.putImageData(g,0,y0)}return true}
   // a géptől különálló foltok (a felvételre került füst) eltűnnek: a Depóban saját füst száll
@@ -42,7 +45,7 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,n:0,err:'',
  tint(){const i=K.I.cont,w=K.I.swap;if(i)G.bin=G.ton(i,0,0,i.width,i.height);if(w){G.side=G.ton(w,...SH.contS);G.top=G.ton(w,...SH.contT)}},
  ton(i,sx,sy,w,h){const c=K.mk(w,h),g=c.getContext('2d'),L=W.LVCOL&&LVCOL.MAT[S.u.h]||null;g.drawImage(i,sx,sy,w,h,0,0,w,h);if(L){g.globalCompositeOperation='multiply';g.globalAlpha=R.TINT;g.fillStyle='#'+L.mul.toString(16).padStart(6,'0');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(i,sx,sy,w,h,0,0,w,h)}return c},
  // dx: a betolatás hátralévő útja; busy: ürítés közben nem süllyed tovább. Visszaadja a rugózás eltolását (m)
- draw(dt,dx,open){const x=K.x,T=K.T;G.sync();
+ draw(dt,dx,open){const x=K.x,T=K.T;G.next();
   G.rest=K.cl(G.rest+dt/4*(Math.abs(dx)<.01?1:-1),0,1);const breath=Math.sin(T*1.25),am=K.calm?.4:1,br=G.br=(.035*breath*(1-.35*G.rest)+.09*sm(G.rest)+(Math.abs(dx)>.01?.03*Math.sin(T*11):0))*am;
   K.shade(-13.2+dx,-7.6,17,7.4,.3);/* a falra vetett árnyék */K.shade(-14+dx,-1.55,15.4,2.1,.75);K.shade(-14.4+dx,-.35,13.6,.85,.8);x.save();x.translate(dx,0);
   if(G.up){const a=X(B[2]),y=Y(B[1]),l=G.lb,u=G.ub;x.drawImage(G.lo,a+l[0]*BW,y+l[1]*BH,l[2]*BW,l[3]*BH);x.drawImage(G.up,a+u[0]*BW,y+br+u[1]*BH,u[2]*BW,u[3]*BH)}

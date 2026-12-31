@@ -118,7 +118,7 @@ t('R1: az első érintésre azonnal teljes képfrissítés (a következő rAF-en
  const src=M.rest.toString()+M.due.toString()+M.period.toString();ok(!/=>|\bnew\b|\[\]|`|\.push\(|\.map\(/.test(src.replace(/\/\*[\s\S]*?\*\//g,'')),'zero-GC')});
 
 t('R1: a minőségszabályzó nyugalomban a munkaidőből tanul, a napló fps-célja nyugalomban 30 (nincs hamis fps-esés vagy minőségvesztés)',()=>{
- const{sb,S,M}=restRig();ok(/const hf0=window\.MOB&&\(\(MOB\.half&&MOB\.half\(\)\)\|\|MOB\.rs\)/.test(rd('index.html')));
+ const{sb,S,M}=restRig();ok(/const hf0=window\.MOB&&\(\(MOB\.half&&MOB\.half\(\)\)\|\|MOB\.rs\|\|MOB\.sv\)/.test(rd('index.html')));
  S.set.fps=0;M.rs=true;eq(sb.DLOG.target(),30);M.rs=false;ok(sb.DLOG.target()>=60);S.set.fps=60;M.rs=true;eq(sb.DLOG.target(),30);M.rs=false;eq(sb.DLOG.target(),60);
  // 30 fps nyugalomban 10 mp: nincs fps-esés-sor
  sb.DLOG.clear();S.set.fps=0;M.inT=0;M.mvT=0;for(let t=5e4;t<6e4;t+=1000/120)if(M.due(t))sb.DLOG.poll(t);ok(!/Fps-esés/.test(sb.DLOG.text(false)),'nincs hamis fps-esés')});
@@ -128,7 +128,7 @@ t('H1–H2: a napló állapotképe kiírja az akkumulátor hőmérsékletét, t�
  ok(/akkumulátor-hő: nem mérhető \(böngésző vagy régi app\)/.test(D.text(false)));ok(/battery temperature: .*not measurable \(browser or old app\)/.test(D.text(true)));
  // a natív bővítmény (szinkron then-nel)
  H.pl={read:()=>({then:(f)=>f({temp:36.4,level:78,plugged:false,status:1})})};H.av=1;H.t=-1e9;H.poll(2e5);eq(H.ok,1);near(H.temp,36.4,1e-9);
- M.fr=0;M.frR=0;M.mvT=3e5;M.inT=0;for(let t=3e5;t<3e5+5000;t+=1000/120)M.due(t);const fr=M.fr,frR=M.frR;ok(fr>0&&frR>0&&frR<fr,'képkockák '+fr+'/'+frR);
+ M.fr=0;M.frR=0;M.mvT=3e5;M.inT=3e5;for(let t=3e5;t<3e5+5000;t+=1000/120)M.due(t);const fr=M.fr,frR=M.frR;ok(fr>0&&frR>0&&frR<fr,'képkockák '+fr+'/'+frR);
  D.clear();D.P.frT=2e5;D.snap('',2.6e5);const hu=D.text(false),en=D.text(true);
  ok(/akkumulátor 36\.4 °C, töltöttség 78%, hőállapot: enyhe\/light/.test(hu),hu);ok(/battery 36\.4 °C, charge 78%, thermal status: enyhe\/light/.test(en));
  ok(new RegExp('rajzolt képkockák '+fr+' \\(60 mp alatt\\)').test(hu),'képkockák');ok(new RegExp('ebből nyugalmi '+frR+' \\('+Math.round(100*frR/fr)+'%\\), nyugalmi korlát 30 fps').test(hu));ok(/frames drawn .* of which at rest/s.test(en));eq(M.fr,0);eq(M.frR,0);
