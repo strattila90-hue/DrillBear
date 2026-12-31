@@ -3,7 +3,7 @@ from telep import *
 import telep,time,huvely
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
 FPS=24;s=None;UPD=[]
-FULL=dict(n1=((1,92),),z2=((1,44),),z3=((1,46),),k2=((36,72),(104,140)),k7=((12,42),),k8=((1,104),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
+FULL=dict(n1=((1,92),),n2=((1,24),),z1=((28,46),),z2=((1,44),),z3=((1,46),),k2=((36,72),(104,140)),k7=((12,42),),k8=((1,104),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
 def film(name,n,ups,test=()):
   global s
   s.frame_start=1;s.frame_end=n;s.render.fps=24;s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG';D=OUT+'mech/'+name+'/';os.makedirs(D,exist_ok=True)
