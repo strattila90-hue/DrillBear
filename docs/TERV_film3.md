@@ -2,6 +2,11 @@
 
 Állapot: **a tulajdonos a 7. pont kérdéseit eldöntötte, a forgatás indítása még jóváhagyásra vár.** A játékban még semmi nem változott. Kész: a négy kulcskép (`docs/film3/`), a 26 mp-es hangulatfilm (`docs/film3/hangulat.mp4`) és az előállításuk (`tools/film3/run.sh`).
 
+## 0. Tulajdonosi módosítások (az alábbi leírással szemben ezek érvényesek)
+- **Nincs laptépés és nincs két fél lap**, egyik filmben sem. A vörös fonal a hullám rajza: a régi könyv metszete → a rengésmérő szalagja → a szalag a műszerfalon.
+- **Nincs „két ütés”, szívverés.** A föld „hív”: egyetlen, mély, hosszan dagadó búgás (`tools/film3/filmsnd.py` `call`), a képen remegés, nem ütés. Az átvezetőkben és a zárófilmben is ez szóljon a kopogás és a dobbanás helyén.
+- **Gépindítás:** dinamikus, egyre gyorsuló vágás, fél mp csend, kilövés fénykapuk között (`tools/film3/invag.py`, `inkep.py`, `insnd.py`, `fut.py`).
+
 ## 1. Mi a baj a mostani filmekkel
 1. **Legalább öt rajzstílus keveredik:** ceruzarajz, durva képpontos árnyképek, rajzfilmes figurák, festett fülke és lény, kóddal rajzolt szem és Föld.
 2. **Nincs miért aggódni.** Max azért indul el, mert könyvet olvasott. Lina a nyitófilmben meg sem jelenik.
