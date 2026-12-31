@@ -1,6 +1,6 @@
 # TERV – MedveCore (`MCORE`): mérés, keret, gyorsítás
 
-**Állapot:** az 1. lépés (mérés) kész, a 2. lépés jóváhagyásra vár. Ez a munka játékfájlt még nem változtatott; az ág a v8.47-re épül.
+**Állapot:** az 1. lépés (mérés) kész, a 2. lépés (vékony keret) elkészült, a 3. lépés jóváhagyásra vár. Az ág a v8.47-re épül, kiadás még nem készült belőle.
 
 ## Röviden
 - **Az átlagos képkocka jó.** A telefonon 106 fps a tartós játék és 120 fps a Depó.
@@ -140,7 +140,7 @@ Valódi rajzolással, v8.45-ön ide jött még az ég hegyrétege és az épüle
 ## 2. lépés: vékony keret
 
 ### Fájlok
-- **új:** `data/mcore.js` (`MCOREDATA`: név, verzió, tartalékértékek), `core/engine/mcore.js` (`MCORE`), `tests/mcore.js`
+- **új:** `data/mcore.js` (`MCOREDATA`: név, verzió, a meglévő részek neve), `core/engine/mcore.js` (`MCORE`), `tests/mcore.js`
 - **módosul:** `index.html` (két `<script>` sor a `js/base.js` után, és egy sor, amely az `EV`-t átadja), `sw.js` `A` lista
 - **csomagolók:** a `tools/webfiles.js` és a `mobile.yml` útvonalai a `core/` és `data/` mappát már tartalmazzák; a kész csomagban ellenőrizzük
 - a `CLAUDE.md` egy bekezdést kap: új kód az `MCORE`-t használja
