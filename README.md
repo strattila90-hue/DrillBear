@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.49 – the log names the cause of stutters
+
+- **Clearer problem reports:** when a frame is late, the diagnostic log now names the module, the touch handler or the browser work behind it. The data stays on your phone until you send a report.
+- **MedveCore:** the game's own engine has a name and a thin common interface; gameplay, visuals and saves are unchanged.
+
 ## What's new in v8.48 – glowing bit in the dark
 
 - **Generator off means dark:** the wide light around the bit is gone; only the deep red, metallic glow of the working bit remains.
