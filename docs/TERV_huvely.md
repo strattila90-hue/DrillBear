@@ -1,6 +1,6 @@
 # Terv: hova húzódnak be a páncélhüvelyek, és mi mozgatja őket
 
-Állapot: **jóváhagyásra vár**, játékkód még nem készült. Kép: `docs/huvely-terv.jpg` (a valódi 3D-modellre rajzolva).
+Állapot: **megépült a v8.55-ben** a 3D-nézetben és a játékban (a 4. lépés, a filmek, a főmenü, a tervlapok és a Műhely képei külön döntésre vár). Kép: `docs/huvely-terv.jpg` (a valódi 3D-modellre rajzolva).
 
 ## Miért nem jó a mai mozgás
 - Nyitáskor a hüvelyek a két gyűrűnél eltűnnek (`medve/js/jacket.js` `clip`, a játékban a `JKT` vágása), nincs helyük.
@@ -23,7 +23,7 @@ Három álló tok, bennük egymásba tolódó, íves szeletek. Csak a tető mozo
 
 ## Számítás (SI)
 - Tömeg: n · hossz · 1,64 rad · 2,13 m · 0,012 m · 7850 kg/m³ = 1192, 1277, 711 kg.
-- Sima indulás és megállás T = 3 s alatt: v_max = 1,5·s/T, a_max = 6·s/T². F = m·(a + g·(sin 20° + 0,05)) = 7,2; 7,9; 3,7 kN. Háromszoros tartalékkal (sár) a legnagyobb 24 kN. P = F·v_max, tartalék nélkül legfeljebb 14 kW.
+- Sima indulás és megállás T = 2,4 s alatt (a tervbeli 3 s helyett, hogy a zárás ne tartsa fel az indulást): v_max = 1,5·s/T, a_max = 6·s/T². F = m·(a + g·(sin 20° + 0,05)) = 8,7; 9,6; 4,2 kN. Háromszoros tartalékkal (sár) a legnagyobb 29 kN. P = F·v_max, tartalék nélkül legfeljebb 21 kW.
 
 ## Ami a gép kinézetén változik
 1. A far szűkülő kúpja helyett hengeres tok.
@@ -37,4 +37,4 @@ Három álló tok, bennük egymásba tolódó, íves szeletek. Csak a tető mozo
 3. A játék rajza: `render/jacket.js`, ugyanazokból a számokból, képkockánként legfeljebb a mai költséggel; a nyílásokat, fékpofát, fúvókákat használó részek ellenőrzése.
 4. A gép képeit használó helyek (filmek, főmenü, tervlapok, Műhely) külön döntés.
 
-Szélső esetek: menet közbeni irányváltás; mélyben betöltött mentés (azonnal zárva); nyitott aknaajtó (nem indul); „kevesebb mozgás” (azonnal vált); a zárás a mai időnél nem tarthatja fel tovább az indulást, ha a tulajdonos így dönt.
+Szélső esetek: menet közbeni irányváltás; mélyben betöltött mentés (azonnal zárva); nyitott aknaajtó (nem indul); a zárás a felállítás ideje alatt lezajlik.

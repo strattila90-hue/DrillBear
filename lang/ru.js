@@ -3115,7 +3115,7 @@ W.I18N_PACK={
 "Armor":"Броня",
 "Door":"Дверь",
 "Inside view":"Вид изнутри",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"Перед бурением на машину надвигаются три гильзы. Сквозь окна видно, что под ними.",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"Перед бурением бронеплиты выдвигаются одна из другой и закрывают крышу. Бока машины остаются на виду.",
 "Gas tank":"Газовый баллон",
 "It collects the gas released by drilling. When it is full, you vent it.":"Собирает газ, который выделяется при бурении. Когда полон, его надо стравить.",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"Головка рушит породу, дробилка измельчает её, подъёмник несёт в трюм. Коснись детали!",

@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"कवच",
 "Door":"दरवाज़ा",
 "Inside view":"भीतरी दृश्य",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"ड्रिलिंग से पहले तीन आवरण मशीन पर सरक आते हैं। उनकी खिड़कियों से अंदर का हिस्सा दिखता है।",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"ड्रिलिंग से पहले कवच की प्लेटें एक-दूसरे में से सरककर छत को ढक लेती हैं। मशीन की बगलें दिखती रहती हैं।",
 "Gas tank":"गैस टंकी",
 "It collects the gas released by drilling. When it is full, you vent it.":"ड्रिलिंग से निकली गैस जमा करती है। भर जाने पर इसे खाली करना पड़ता है।",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"हेड चट्टान काटता है, पीसने वाला उसे चूरता है, एलिवेटर उसे माल कक्ष तक ले जाता है। किसी हिस्से पर टैप करो!",

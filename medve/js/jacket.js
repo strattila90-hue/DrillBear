@@ -1,144 +1,105 @@
-/* A páncélhüvely: három, egymásra csúszó hüvely, lamellás gallérral a csuklónál és keretes ablakokkal, mint a játékban (render/jacket.js).
-   A hosszméretek, az ablakok és a mozgás rendje a játék adataiból jönnek (data/machskin.js JKT, core/gfx/jacket.js JKTC).
-   A hüvely nem lóghat túl a fúrófejen, ezért ami a gép oldalán ennél jobban kiáll, azt az árnyaló a hüvely alá húzza be, ahogy a hüvely ráér. */
+/* A páncélhüvely (v8.55): három álló tokból íves tetőszeletek csúsznak ki egymásból, két vezetősínen; a gép oldala nyitva marad, a csukló gallérja mindig a helyén van.
+   A hosszméretek, a szeletek és a mozgás rendje a játék adataiból jönnek (data/machskin.js JKT, core/gfx/jacket.js JKTC).
+   A páncél nem lóghat túl a fúrófejen, ezért a gép bordáit az árnyaló a páncél alá süllyeszti; ami ennél magasabb, azt akkor húzza be, amikor a szelet ráér. */
 import * as T from '../vendor/three.medve.js';
-import { Kit, clamp } from './kit.js';
 
 export const PIVOT = 5.15;                                                   // a játék gép-métere + ennyi = a modell x-e (a csukló itt a 0)
-const RADIUS = [2.10, 2.14, 2.17, 2.19], TUCK = .035;                        // sugár: far, közép, gallér, orr; ennyivel a hüvely belső fala alá húzódik a kiálló rész
-const JOINT = [-.60, .80], LAMELLA = [6, .17];                               // a gallér két vége; lamellák száma és átfedése (m)
-const VERTS = 12;                                                            // a palást osztása az ablak fölött és alatt, oldalanként
+const R0 = 2.10, STEP = .018, SHEET = .012;                                  // a legbelső szelet sugara; szeletenként ennyivel kintebb (lemez + hézag); a lemez vastagsága
+const TOK = 2.18, COLLAR = 2.17, SKIN = 2.085, RIB = 2.33;                   // a tokok és a gallér sugara; a gép bordái ekkora sugáron belül maradnak; ami e fölött van, csak a szelet alatt húzódik be
+const LAMELLA = .17, SEG = 40;                                               // a gallér lamelláinak átfedése (m); osztás a teljes körön
 
-/* az ablak fél magassága az x helyen, legömbölyített sarokkal; az ablakon kívül 0 */
-export function opening(w, r, x) {
-  if (!(x > w[0] && x < w[1])) return 0; const d = Math.min(x - w[0], w[1] - x); return d >= r ? w[2] : w[2] - r + Math.sqrt(Math.max(0, r * r - (r - d) * (r - d)));
-}
-/* a hüvely sugara: a far csonkakúpban szűkül */
-export const radius = (R, x0, x) => Math.min(R, 1.18 + Math.max(0, x - x0) * .95);
-
-/* egy hüvely palástja az a…b szakaszon, két oldalt ablakkal; u, v: hely a kiterített anyagképen (span: a teljes hossz) */
-export function tube(a, b, R, win, r, span, taper) {
-  const X = [a, b], e = 1e-4; for (let x = a + .4; x < b - .1; x += .4) if (!win || x < win[0] - .1 || x > win[1] + .1) X.push(x);
-  if (taper) X.push(a + (R - 1.18) / .95);
-  if (win) { for (let i = 0; i <= 7; i++) { const d = r * (1 - Math.cos(i / 7 * Math.PI / 2)); X.push(win[0] + Math.max(e, d), win[1] - Math.max(e, d)); } X.push(win[0] - e, win[1] + e); }
-  X.sort((p, q) => p - q);
-  const p = [], n = [], u = [], I = [], row = 2 * (VERTS + 1);
-  for (const s of [1, -1]) {
-    const base = p.length / 3;
-    for (const x of X) {
-      const q = taper ? radius(R, a, x) : R, h = win ? Math.asin(clamp(opening(win, r, x) / q, 0, 1)) : 0, k = taper && q < R ? .69 : 0, l = Math.hypot(1, k);
-      for (const t of [1, -1]) for (let i = 0; i <= VERTS; i++) {
-        const w = t * (h + (Math.PI / 2 - h) * i / VERTS), c = Math.cos(w), z = Math.sin(w);
-        p.push(x, s * c * q, z * q); n.push(-k / l, s * c / l, z / l); u.push((x - span[0]) / (span[1] - span[0]), .5 + w / Math.PI);
-      }
-    }
-    for (let j = 0; j < X.length - 1; j++) for (let t = 0; t < 2; t++) for (let i = 0; i < VERTS; i++) {
-      const c = base + j * row + t * (VERTS + 1) + i, d = c + row; if ((s > 0) === (t === 0)) I.push(c, c + 1, d, d, c + 1, d + 1); else I.push(c, d, c + 1, d, d + 1, c + 1);
-    }
+/* íves lemez az a…b szakaszon, r belső sugárral és d vastagsággal, a w0…w1 szögek közt (0 a bal oldal, π/2 a tető); u, v: hely a kiterített anyagképen (span: a teljes hossz) */
+export function shell(a, b, r, d, w0, w1, span) {
+  const p = [], n = [], u = [], I = [], N = Math.max(4, Math.ceil((w1 - w0) / (Math.PI * 2) * SEG * 1.5)), full = w1 - w0 > 6.28;
+  const strip = (P, Q, flip) => {                                             // P, Q: a szögből pont és normális
+    const k = p.length / 3;
+    for (let i = 0; i <= N; i++) { const w = w0 + (w1 - w0) * i / N, c = Math.cos(w), s = Math.sin(w); for (const [x, q, nx, nr] of [P, Q]) { p.push(x, c * q, s * q); n.push(nx, c * nr, s * nr); u.push((x - span[0]) / (span[1] - span[0]), .5 + Math.asin(Math.max(-1, Math.min(1, s))) / Math.PI); } }
+    for (let i = 0; i < N; i++) { const e = k + i * 2; if (flip) I.push(e, e + 2, e + 1, e + 1, e + 2, e + 3); else I.push(e, e + 1, e + 2, e + 1, e + 3, e + 2); }
+  };
+  strip([a, r + d, 0, 1], [b, r + d, 0, 1], false); strip([a, r, 0, -1], [b, r, 0, -1], true);
+  strip([b, r + d, 1, 0], [b, r, 1, 0], false); strip([a, r + d, -1, 0], [a, r, -1, 0], true);
+  if (!full) for (const [w, t] of [[w0, -1], [w1, 1]]) {
+    const k = p.length / 3, c = Math.cos(w), s = Math.sin(w);
+    for (const [x, q] of [[a, r], [b, r], [a, r + d], [b, r + d]]) { p.push(x, c * q, s * q); n.push(0, -s * t, c * t); u.push((x - span[0]) / (span[1] - span[0]), .5 + Math.asin(s) / Math.PI); }
+    if (t > 0) I.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); else I.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+  }
+  for (let i = 0; i < I.length; i += 3) {                                    // minden háromszög a saját normálisa felé nézzen
+    const [A, B, C] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3], e = [0, 1, 2].map(k => p[B + k] - p[A + k]), f = [0, 1, 2].map(k => p[C + k] - p[A + k]);
+    if ((e[1] * f[2] - e[2] * f[1]) * n[A] + (e[2] * f[0] - e[0] * f[2]) * n[A + 1] + (e[0] * f[1] - e[1] * f[0]) * n[A + 2] < 0) [I[i + 1], I[i + 2]] = [I[i + 2], I[i + 1]];
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Float32Array(n), 3));
   g.setAttribute('uv', new T.BufferAttribute(new Float32Array(u), 2)); g.setIndex(new T.BufferAttribute(new Uint16Array(I), 1)); return g;
 }
 
-/* az ablak kerete a hengerpaláston, szegecsekkel */
-function frame(K, mat, stud, win, r, R, f) {
-  const P = [], [x0, x1, h] = win, c = [[x1 - r, h - r, 0], [x0 + r, h - r, 1], [x0 + r, r - h, 2], [x1 - r, r - h, 3]];
-  for (const [x, z, q] of c) for (let i = 0; i <= 5; i++) { const w = (q + i / 5) * Math.PI / 2; P.push([x, z, Math.cos(w), Math.sin(w)]); }
-  // a hosszú, függőleges szakaszokat felosztja, hogy a hengert kövesse
-  const L = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], ax = a[0] + a[2] * r, az = a[1] + a[3] * r, bx = b[0] + b[2] * r, bz = b[1] + b[3] * r, m = Math.max(1, Math.round(Math.abs(bz - az) / .3)); for (let j = 0; j < m; j++) { const t = j / m; L.push([ax + (bx - ax) * t, az + (bz - az) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]); } }
-  for (const s of [1, -1]) {
-    const at = ([x, z, nx, nz], out, up) => { const Z = clamp(z + nz * out, -R + .01, R - .01), y = Math.sqrt(R * R - Z * Z), k = (R + up) / R; return [x + nx * out, s * y * k, Z * k]; };
-    for (let i = 0; i < L.length; i++) {
-      const a = L[i], b = L[(i + 1) % L.length], S = [[-.005, -.10], [-.005, .05], [2 * f, .05], [2 * f, -.01]];
-      for (let j = 0; j < 3; j++) { const q = [at(a, ...S[j]), at(b, ...S[j]), at(b, ...S[j + 1]), at(a, ...S[j + 1])]; K.quad(mat, ...(s > 0 ? q.reverse() : q)); }
-    }
-    const n = Math.max(2, Math.round((x1 - x0) / .62)), put = (x, z) => { const a = at([x, z, 0, 0], 0, .04), b = at([x, z, 0, 0], 0, .085); K.turn(stud, a, b, [[0, .048], [.022, .040], [.045, 0]], 8); };
-    for (let i = 0; i <= n; i++) for (const q of [1, -1]) put(x0 + .12 + (x1 - x0 - .24) * i / n, q * (h + f));
-  }
-}
-
-/* az árnyaló közös adatai: a hüvelyek élei (far, közép, orr) és hogy él-e a behúzás; a csukló szöge és a hajótest magassága */
+/* az árnyaló közös adatai: a hüvelyek élei (far, közép, orr) és a behúzás módja (1 nyitva, 2 zárás közben); a csukló szöge és a hajótest magassága */
 const U = { uLead: { value: new T.Vector4(0, 0, 0, 0) }, uAxis: { value: new T.Vector4(1, 0, 0, 0) } };
-let RING = [0, 0];
 const f3 = v => v.toFixed(3);
-const TUCKED = () => `
+const TUCKED = D => { const P = x => f3(x + PIVOT), J = D.COL; return `
 if (uLead.w > .5) {
   vec4 jw = modelMatrix * vec4(transformed, 1.); vec3 q = vec3(jw.x, -jw.z, jw.y - uAxis.z);
-  float a = uAxis.w * clamp((q.x - (${f3(JOINT[0])})) / ${f3(JOINT[1] - JOINT[0])}, 0., 1.), c = cos(a), s = sin(a);
-  vec3 l = vec3(c * q.x + s * q.y, c * q.y - s * q.x, q.z); float m = 99.;
-  if (l.x > uLead.x && l.x <= ${f3(RING[0])}) m = min(${f3(RADIUS[0])}, 1.18 + (l.x - uLead.x) * .95);
-  else if (l.x > ${f3(RING[0])} && l.x < uLead.y) m = ${f3(RADIUS[1])};
-  else if (l.x > ${f3(RING[1])} && l.x < uLead.z) m = ${f3(RADIUS[3])};
-  float r = length(l.yz); m -= ${f3(TUCK)};
-  if (r > m) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
-}`;
-/* a hajótest minden anyaga megkapja a behúzást; az ajtóé nem, mert az ajtó az ablakon át kinyílik */
+  float a = uAxis.w * clamp((q.x - (${P(J[0])})) / ${f3(J[1] - J[0])}, 0., 1.), c = cos(a), s = sin(a);
+  vec3 l = vec3(c * q.x + s * q.y, c * q.y - s * q.x, q.z); float r = length(l.yz), m = ${f3(SKIN)};
+  if (l.x > ${P(D.X0)} && l.x < ${P(D.X1)}) {
+    bool on = l.x < ${P(D.TOK[0][1])} || (l.x > ${P(J[0])} && l.x < ${P(J[1])});
+    if (uLead.w > 1.5) on = on || l.z < 0. || l.x < uLead.x || (l.x > uLead.y && l.x < ${P(D.TOK[2][1])}) || (l.x > ${P(J[1])} && l.x < uLead.z);
+    if (r > m && (on || r < ${f3(RIB)})) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
+  }
+}`; };
+/* a hajótest minden anyaga megkapja a behúzást; az ajtóé nem, mert az ajtó az oldalán kinyílik. A jacket() előtt hívandó: a páncél a saját anyagát nem húzza be */
 export function tuck(model, D) {
-  RING = [D.S0 + PIVOT, D.S1 + PIVOT]; const seen = new Set(), code = TUCKED();
-  model.nodes.hull.traverse(o => {
-    if (!o.isMesh || seen.has(o.material) || o.material.userData.free) return; const m = o.material, was = m.onBeforeCompile, key = m.customProgramCacheKey(); seen.add(m);
+  const seen = new Set(), code = TUCKED(D), dark = new T.MeshBasicMaterial();  // dark: az árnyékképhez, hogy a behúzott borda ne vessen árnyékot a páncélra
+  const add = m => {
+    const was = m.onBeforeCompile, key = m.customProgramCacheKey();
     m.onBeforeCompile = s => {
       was.call(m, s); Object.assign(s.uniforms, U);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uLead, uAxis;').replace('#include <project_vertex>', '#include <project_vertex>' + code);
     };
     m.customProgramCacheKey = () => 'behuz' + key;
-  });
+  };
+  add(dark);
+  model.nodes.hull.traverse(o => { if (!o.isMesh || o.material.userData.free) return; o.customDepthMaterial = dark; if (!seen.has(o.material)) { seen.add(o.material); add(o.material); } });
   return seen;
 }
 
-/* -> {set(k), pose(yaw, hull), mat, group} ; k: 0 = nyitva … 1 = zárva */
+/* -> {set(k), pose(yaw, hull), face, steel} ; k: 0 = nyitva … 1 = zárva */
 export function jacket(model, D, C, mat) {
-  const N = model.nodes, M = model.materials, steel = M.steel_lt.clone(), stud = M.chrome.clone(), P = x => x + PIVOT, span = [P(D.X0), P(D.X1)], S0 = P(D.S0), S1 = P(D.S1), win = D.WIN.map(w => [P(w[0]), P(w[1]), w[2]]);
-  for (const m of [steel, stud]) { m.vertexColors = false; m.aoMap = null; }
-  steel.color.multiplyScalar(.75);
-  // a megvezető gyűrűn túl (a már kicsúszott hüvely mögötti szakasz) semmi nem látszik
-  const cut = m => { const c = m.clone(), u = { value: new T.Vector4(1, 0, 0, 9e3) }; c.side = c.shadowSide = T.DoubleSide; c.userData = { free: true, cut: u }; if (m.userData.glow) c.userData.glow = m.userData.glow; clip(c, u); return c; };
-  const all = [], face = [];
-  const node = (parent, name) => { const o = new T.Object3D(); o.name = name; o.matrixAutoUpdate = false; parent.add(o); all.push(o); return o; };
-  const mesh = (to, g, m) => { const o = new T.Mesh(g, m); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; to.add(o); return o; };
-  const ring = (K, x, R, w = .09, up = .045) => K.turn(steel, [x - w, 0, 0], [x + w, 0, 0], [[0, R - .09], [0, R + up], [2 * w, R + up], [2 * w, R - .09], [0, R - .09]], 56);
+  const N = model.nodes, P = x => x + PIVOT, span = [P(D.X0), P(D.X1)], steel = model.materials.steel_lt.clone(), coat = mat.clone(), a0 = D.ANG * Math.PI / 180, ROOF = [a0, Math.PI - a0], BAND = [-a0, Math.PI + a0], RING = [0, Math.PI * 2];
+  steel.name = 'sin'; steel.vertexColors = false; steel.aoMap = null; steel.onBeforeCompile = () => {}; steel.customProgramCacheKey = () => 'sin'; steel.color.multiplyScalar(.55);
+  coat.name = 'pancel'; if (mat.userData.glow) { coat.userData.glow = mat.userData.glow; glow(coat, mat.userData.glow); }
+  for (const m of [steel, coat]) m.shadowSide = T.DoubleSide;
+  const node = (parent, name) => { const o = new T.Object3D(); o.name = name; o.matrixAutoUpdate = false; parent.add(o); return o; };
+  const put = (to, m, a, b, r, d, w, at = 0) => { const o = new T.Mesh(shell(a, b, r, d, w[0], w[1], [span[0] - at, span[1] - at]), m); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; to.add(o); return o; };
 
-  // a három hüvely: saját anyagmásolat, mert mindegyiket máshol vágja a gyűrűje
-  const Z = [[N.hull, span[0], S0, RADIUS[0], win[0], true], [N.hull, S0, JOINT[0], RADIUS[1], win[1], false], [N.front, S1, span[1], RADIUS[3], win[2], false]].map(([to, a, b, R, w, taper], i) => {
-    const o = node(to, 'huvely' + i), skin = cut(mat); face.push(skin); mesh(o, tube(a, b, R, w, D.WIN_R, span, taper), skin);
-    const K = new Kit(); frame(K, steel, stud, w, D.WIN_R, R, D.WIN_F); if (i === 0) ring(K, a + .09, 1.18 + .08); if (i === 2) ring(K, b - .09, R);
-    const parts = K.done('keret'); for (const q of parts.children) { q.material = cut(q.material); } o.add(parts);
-    return { o, m: [skin, ...parts.children.map(q => q.material)], a, b };
-  });
-  // a gallér lamellái: a hüvely élével érkeznek, és a kanyarral fokozatosan elfordulnak
-  const n = LAMELLA[0], step = (JOINT[1] - JOINT[0]) / n, coat = mat.clone(); coat.side = coat.shadowSide = T.DoubleSide; coat.userData.free = true; if (mat.userData.glow) glow(coat, mat.userData.glow); face.push(coat);
-  const lam = Array.from({ length: n }, (_, i) => {
-    const o = node(N.hull, 'lamella' + i), h = step / 2 + LAMELLA[1] / 2, R = RADIUS[2] + (i % 2 ? .012 : -.012), at = JOINT[0] + (i + .5) * step; mesh(o, tube(-h, h, R, null, 0, [span[0] - at, span[1] - at], false), coat);
-    const K = new Kit(); ring(K, h - .03, R, .03, .018); o.add(K.done('perem')); return o;
-  });
-  const K0 = new Kit(); ring(K0, S0, RADIUS[1] + .01, .12, .05); const r0 = node(N.hull, 'gyuru0'); r0.add(K0.done('gyuru'));
-  const K1 = new Kit(); ring(K1, S1, RADIUS[3] + .01, .12, .05); const r1 = node(N.front, 'gyuru1'); r1.add(K1.done('gyuru'));
+  // ami mindig a helyén áll: a három tok, az orrgyűrű, a két vezetősín
+  const back = node(N.hull, 'tokF'), nose = node(N.front, 'tokO'), [F, K, O] = D.TOK;
+  put(back, coat, P(F[0]), P(F[1]), TOK, SHEET, RING); for (const x of F) put(back, steel, P(x) - .05, P(x) + .05, TOK - .03, .065, RING);
+  put(back, coat, P(K[0]), P(K[1]), TOK, SHEET, ROOF); put(back, steel, P(K[0]) - .04, P(K[0]) + .05, TOK - .02, .05, ROOF);
+  put(nose, coat, P(O[0]), P(O[1]), TOK, SHEET, ROOF); put(nose, steel, P(O[1]) - .05, P(O[1]) + .04, TOK - .02, .05, ROOF);
+  put(nose, steel, P(D.NOSE[0]), P(D.NOSE[1]), TOK - .05, .05, BAND);
+  const w = D.RAIL / 2.1; for (const e of [a0 - w, Math.PI - a0]) { put(back, steel, P(F[1]), P(K[1]), R0 - .01, .05, [e, e + w]); put(nose, steel, P(O[0]), P(D.NOSE[0]), R0 - .01, .05, [e, e + w]); }
 
-  const lead = new Float64Array(3), a = new T.Matrix4(), b = new T.Matrix4(); let k = -1, yaw = 0;
-  function rings() { for (let i = 0; i < n; i++) { const end = lead[1] + PIVOT, x = Math.min(JOINT[0] + (i + .5) * step, end - .12); lam[i].visible = k > 0 && end > JOINT[0] + .02; lam[i].matrix.copy(a.makeRotationZ(yaw * (i + .5) / n)).multiply(b.makeTranslation(x, 0, 0)); lam[i].matrixWorldNeedsUpdate = true; } }
+  // a gallér lamellái a kanyarral fokozatosan elfordulnak
+  const n = D.LAM[3], J = [P(D.COL[0]), P(D.COL[1])], step = (J[1] - J[0]) / n;
+  const lam = Array.from({ length: n }, (_, i) => { const o = node(N.hull, 'lamella' + i), h = step / 2 + LAMELLA / 2, at = J[0] + (i + .5) * step, r = COLLAR + (i % 2 ? .012 : -.012); put(o, coat, -h, h, r, SHEET, RING, at); put(o, steel, h - .06, h, r + .01, .025, RING); return o; });
+
+  // a szeletek: a tok melletti a legkülső; a far első szelete viszi a zárógyűrűt
+  const cut = D.SL.map((s, i) => Array.from({ length: s.N }, (_, j) => {
+    const o = node(i === 2 ? N.front : N.hull, 'szelet' + i + j), r = R0 + STEP * (s.N - 1 - j), e = P(s.FIX + s.DIR * (j + 1) * s.STEP), b = e - s.DIR * s.LEN;
+    put(o, coat, Math.min(e, b), Math.max(e, b), r, SHEET, ROOF); const x = e - s.DIR * .025; put(o, steel, x - .025, x + .025, r + .004, .016, ROOF);
+    if (i === 0 && j === s.N - 1) { put(o, coat, e + D.LOCK[0], e, r + .014, SHEET, BAND); put(o, steel, e - D.LOCK[1], e + D.LOCK[1], r + .02, .045, BAND); }
+    return o;
+  }));
+
+  const lead = new Float64Array(3), a = new T.Matrix4(), b = new T.Matrix4(); let k = -1;
   function set(v) {
-    if (v === k) return; k = v; C.lead(D, v, lead); const on = v > 0;
-    const d = [lead[0] - D.X0, Math.min(0, lead[1] + PIVOT - JOINT[0]), lead[2] - D.X1];
-    for (let i = 0; i < 3; i++) {
-      const o = Z[i].o; o.visible = on && Math.abs(d[i]) < Z[i].b - Z[i].a - .01; o.matrix.makeTranslation(d[i], 0, 0); o.matrixWorldNeedsUpdate = true;
-      for (const m of Z[i].m) m.userData.cut.value.set(i ? 1 : -1, d[i], i === 2 ? S1 : S0, 0);
-    }
-    const g = clamp(v * 10, 0, 1); for (const r of [r0, r1]) { r.visible = on; r.matrix.makeScale(1, .94 + .06 * g, .94 + .06 * g); r.matrixWorldNeedsUpdate = true; }
-    U.uLead.value.set(lead[0] + PIVOT, lead[1] + PIVOT, lead[2] + PIVOT, on ? 1 : 0); rings();
+    if (v === k) return; k = v; C.lead(D, v, lead);
+    cut.forEach((q, i) => q.forEach((o, j) => { o.matrix.makeTranslation(C.shift(D, i, j, v), 0, 0); o.matrixWorldNeedsUpdate = true; }));
+    U.uLead.value.set(P(lead[0]), P(lead[1]), P(lead[2]), v > 0 ? 2 : 1);
   }
   set(0);
-  return { set, face, steel, pose(y, h) { yaw = y; U.uAxis.value.set(1, 0, h, y); rings(); }, shadow(on) { for (const o of all) o.traverse(q => { if (q.isMesh) q.castShadow = on; }); } };
+  return { set, face: [coat], steel, pose(y, h) { U.uAxis.value.set(1, 0, h, y); for (let i = 0; i < n; i++) { lam[i].matrix.copy(a.makeRotationZ(y * (i + .5) / n)).multiply(b.makeTranslation(J[0] + (i + .5) * step, 0, 0)); lam[i].matrixWorldNeedsUpdate = true; } } };
 }
 
-const CLIP = 'if (uCut.x * (vAx + uCut.y - uCut.z) < 0.) discard;';
-function clip(m, u) {
-  const g = m.userData.glow;
-  m.onBeforeCompile = s => {
-    s.uniforms.uCut = u; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vAx;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAx = position.x;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAx; uniform vec4 uCut;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + CLIP); if (g) shine(s, g);
-  };
-  m.customProgramCacheKey = () => 'huvely' + !!g;
-}
 /* matt, poros fém (a csillanás tompább), és a szint saját fénye: az anyagkép élénk, telített erei világítanak */
 function shine(s, u) {
   s.uniforms.uGlow = u;
@@ -147,4 +108,4 @@ function shine(s, u) {
     .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.directSpecular *= .22; reflectedLight.indirectSpecular *= .55;')
     .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ vec3 g = diffuseColor.rgb; float t = max(g.r, max(g.g, g.b)), w = t - min(g.r, min(g.g, g.b)); totalEmissiveRadiance += g * smoothstep(.16, .36, w) * uGlow; }');
 }
-function glow(m, u) { m.onBeforeCompile = s => shine(s, u); m.customProgramCacheKey = () => 'lamella'; }
+function glow(m, u) { m.onBeforeCompile = s => shine(s, u); m.customProgramCacheKey = () => 'pancel'; }

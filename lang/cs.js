@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"Pancíř",
 "Door":"Dveře",
 "Inside view":"Pohled dovnitř",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"Před vrtáním se na stroj nasunou tři pouzdra. Okny je vidět, co je pod nimi.",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"Před vrtáním se pancéřové pláty vysunou jeden z druhého a zakryjí střechu. Boky stroje zůstanou vidět.",
 "Gas tank":"Plynová nádrž",
 "It collects the gas released by drilling. When it is full, you vent it.":"Sbírá plyn uvolněný při vrtání. Když je plná, vypustíš ji.",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"Hlava vrtá horninu, drtič ji drtí a výtah ji nosí do skladu. Klepni na díl!",

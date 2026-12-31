@@ -41,13 +41,13 @@ export function stage(canvas, model, tex, calm, data) {
   each('slits', o => { o.material = MAT.slit = MAT.slit || MAT.lampoff.clone(); o.castShadow = false; });
   for (const k in MAT) { MAT[k].shadowSide = T.DoubleSide; MAT[k].aoMapIntensity = 1.2; }   // a héjak nyitottak: így nem szökik át fény az árnyékon
   // ajtó, gáztartály, röntgenkép, a gép belseje, páncélhüvely, szintanyagok; gyenge készüléken feleannyi kőzetdarabbal
-  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3, PAN = panels(model), GT = gastank(model), hullMat = [...tuck(model, data.skin.JKT)], XR = xray(model), IN = inside(model, { light: weak });
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3, PAN = panels(model), GT = gastank(model), hullMat = [...tuck(model, data.skin.JKT)];
+  N.hull.traverse(o => { if (o.isMesh && o.material.userData.free) hullMat.push(o.material); });
+  const LV = levels(model, data, () => { S.dirty = true; }), JK = jacket(model, data.skin.JKT, data.jkt, LV.mat), XR = xray(model), IN = inside(model, { light: weak });
   MAT.truss.side = T.DoubleSide;                                       // a láncszemek belülről is látszanak
   // a lámpák színe a Blender-képekhez igazítva: a böngészőben erősebb a szórt fény
   MAT.orb.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); MAT.orb.emissiveIntensity = .12;
   MAT.bulb.emissive.setRGB(1, .56, .34, T.LinearSRGBColorSpace); MAT.bulb.emissiveIntensity = 2.8;
-  N.hull.traverse(o => { if (o.isMesh && o.material.userData.free) hullMat.push(o.material); });
-  const LV = levels(model, data, () => { S.dirty = true; }), JK = jacket(model, data.skin.JKT, data.jkt, LV.mat);
   const hot = MAT.carbide; hot.emissive.setRGB(1, .20, .001, T.LinearSRGBColorSpace); const hotc = hot.color.clone(); LV.bind(JK, [...new Set(hullMat)], [MAT.blade, MAT.gullet, MAT.carbide], hotc);
 
   // fő fény, éles árnyékkal; a többi fény a tükröződésképből jön
@@ -153,8 +153,6 @@ export function stage(canvas, model, tex, calm, data) {
   const ease = (k, dt, f, eps) => { const d = want[k] - now[k]; if (!d) return false; now[k] = Math.abs(d) < eps ? want[k] : now[k] + d * (1 - Math.exp(-dt * f)); return true; };
   /* kapcsoló: egyenletesen halad a két állása között, „kevesebb mozgás” mellett azonnal vált */
   const turn = (k, to, d) => { const e = to - now[k]; if (!e) return false; now[k] = calm || Math.abs(e) <= d ? to : now[k] + Math.sign(e) * d; return true; };
-  // zárt hüvely alól a gép kiálló részei nem vethetnek árnyékot: ilyenkor a hüvely árnyéka él
-  const hullCast = []; N.hull.traverse(o => { if (o.isMesh && o.castShadow && !/^(drill)$/.test((o.parent.parent || {}).name)) hullCast.push(o); }); let shut = false;
   let last = 0, posed = false, off = false, was = false;          // was: az előző képkocka is rajzolt, a kettő közti idő mérhető (S.fr: a játék hibajelentéséhez)
   function step(dt) {
     let ch = S.dirty;
@@ -169,8 +167,8 @@ export function stage(canvas, model, tex, calm, data) {
     if (a || b || !posed) { moves.pose(now.s, now.yaw * RAD); JK.pose(now.yaw * RAD, moves.k.hull); shade(); r.shadowMap.needsUpdate = true; posed = ch = true; }
     // a hüvely csak zárt búvárajtónál csúszik, a röntgenkép csak hüvely nélkül és zárt ajtónál indul
     const armed = want.arm && want.s > .98 && !now.xr && moves.k.door >= data.skin.JKT.DOOR ? 1 : 0, slide = now.arm !== armed;
-    const p = !now.door && turn('arm', armed, .42 * dt), d = turn('door', now.xr > 0 || slide ? 0 : want.door, .45 * dt), x = turn('xr', want.xr && !now.arm && !now.door ? 1 : 0, .8 * dt);
-    if (p) { JK.set(now.arm); const full = now.arm >= 1; if (full !== shut) { shut = full; for (const m of hullCast) m.castShadow = !full; JK.shadow(full); } }
+    const p = !now.door && turn('arm', armed, dt / data.skin.JKT.MOVE_S), d = turn('door', now.xr > 0 || slide ? 0 : want.door, .45 * dt), x = turn('xr', want.xr && !now.arm && !now.door ? 1 : 0, .8 * dt);
+    if (p) JK.set(now.arm);
     if (d) PAN.move(now.door); if (p || d) r.shadowMap.needsUpdate = true;
     if (x && XR.set(now.xr)) r.shadowMap.needsUpdate = true;
     if (p || d || x) { IN.show(now.xr > 0, now.door > 0 && !now.xr); IN.fly.visible = now.xr > 0; ch = true; }

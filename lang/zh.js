@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"装甲",
 "Door":"舱门",
 "Inside view":"内部视图",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"钻进前，三节套筒滑出罩住机器，透过窗口能看到里面。",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"钻进前，装甲板一层层滑出，盖住车顶。机器两侧仍然可见。",
 "Gas tank":"储气罐",
 "It collects the gas released by drilling. When it is full, you vent it.":"收集钻进时释放的气体。装满后需要排放。",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"钻头破岩，粉碎机打碎，升运机送进货舱。点按一个部件！",

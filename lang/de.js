@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"Panzerung",
 "Door":"Tür",
 "Inside view":"Innenansicht",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"Vor dem Bohren gleiten drei Hülsen über die Maschine. Durch die Fenster siehst du, was darunter ist.",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"Vor dem Bohren schieben sich Panzerplatten auseinander und decken das Dach ab. Die Seiten bleiben sichtbar.",
 "Gas tank":"Gastank",
 "It collects the gas released by drilling. When it is full, you vent it.":"Er sammelt das beim Bohren frei werdende Gas. Ist er voll, lässt du es ab.",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"Der Bohrkopf löst das Gestein, das Mahlwerk zerkleinert es, der Aufzug bringt es in den Laderaum. Tippe auf ein Teil!",

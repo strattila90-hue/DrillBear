@@ -3115,7 +3115,7 @@ W.I18N_PACK={
 "Armor":"Blindaje",
 "Door":"Puerta",
 "Inside view":"Vista interior",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"Antes de perforar, tres camisas se deslizan sobre la máquina. Por sus ventanas se ve lo que hay debajo.",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"Antes de perforar, las placas de blindaje salen unas de otras y cubren el techo. Los costados quedan a la vista.",
 "Gas tank":"Depósito de gas",
 "It collects the gas released by drilling. When it is full, you vent it.":"Recoge el gas que libera la perforación. Cuando se llena, hay que purgarlo.",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"La broca arranca la roca, el triturador la muele y el elevador la lleva a la bodega. ¡Toca una pieza!",

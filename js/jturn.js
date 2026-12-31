@@ -37,9 +37,12 @@ function build(){const P=[],parts={};let F=null;
  const one=()=>1,nul=()=>0,b0=D.BEL[0][0],b1=D.BEL[D.BEL.length-1][0];
  part('sup');post(D.POST[5]);post(D.POST[0]);tube(D.BOIL,D.BOIL_N,one,true);post(D.POST[1]);post(D.POST[2]);post(D.POST[3]);box(D.BOX[0],1);box(D.BOX[1],1);post(D.POST[4]);box(D.BOX[2],1);
  part('low');for(const b of D.LOW)box(b,1);
- part('rear');tube(D.REAR,D.REAR_N,one,2);/* sötét homlokfal a harmonika mögött */
+ /* v8.55: a páncél tokjai: a fartok teljes gyűrű (csak a fordulásnál, az álló képeken nem), a nyak és az orr tokja íves lap a tetőn */
+ const arch=(a,b,r,w)=>{const N=8,g=D.ARCH_A*Math.PI/180,A=[],B=[];for(let j=0;j<=N;j++){const q=g+(Math.PI-2*g)*j/N,c=Math.cos(q),e=-Math.sin(q);A.push(v(a,r*e,r*c,0,e,c,a,r*e,0,0,w,1,0));B.push(v(b,r*e,r*c,0,e,c,b,r*e,0,0,w,1,0))}for(let j=0;j<N;j++)q(A[j],B[j],B[j+1],A[j+1])};
+ part('stern');tube(D.STERN,2,one,0);
+ part('rear');tube(D.REAR,D.REAR_N,one,2);arch(...D.ARCH[0],1);/* sötét homlokfal a harmonika mögött */
  part('bel');const bw=a=>1-ss((a-b0)/(b1-b0));tube(D.LINER,D.BEL_N,bw,0,1);tube(D.BEL,D.BEL_N,bw,0);
- part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);
+ part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);arch(...D.ARCH[1],0);
  part('truss');for(const b of D.TRUSS)box(b,0,0);for(const l of D.LEG)for(const z of[-D.LEG_Z,D.LEG_Z])post(l,z,l[4],0);/* v8.02: valódi, kerek teleszkópos oszlopok mind a négy talpon */
  // két lánctalp (0: z<0, 1: z>0) × két egység: külső és belső oldallap; a futófelület és a láncszalag pontjait a talp() írja
  G={trk:[]};const M=W.GMDATA?W.GMDATA.TRK_SEG:72;
@@ -55,7 +58,7 @@ function build(){const P=[],parts={};let F=null;
   for(let i=0;i+1<R.length;i++)for(let j=0;j<N;j++)q(R[i][j],R[i][j+1],R[i+1][j+1],R[i+1][j])}
  G.p=new Float32Array(P);G.nv=P.length/NP;G.v=new Float32Array(G.nv*ST);G.part={};let nf=0;for(const k in parts){G.part[k]=new Uint16Array(parts[k]);nf+=parts[k].length/4}
  G.ix=new Uint16Array(nf*6);G.n=0;
- const T=['t00','t01','t10','t11'];G.o1=['t00','t01','truss','low','sup','rear','bel','front','t10','t11','cone'];G.o2=['t10','t11','truss','low','sup','rear','bel','front','t00','t01','cone'];G.isT={};for(const t of T)G.isT[t]=1;G.isT.truss=1;return G}
+ const T=['t00','t01','t10','t11'];G.o1=['t00','t01','truss','low','sup','rear','stern','bel','front','t10','t11','cone'];G.o2=['t10','t11','truss','low','sup','rear','stern','bel','front','t00','t01','cone'];G.isT={};for(const t of T)G.isT[t]=1;G.isT.truss=1;return G}
 const M=W.JTN={off:0,mo:null,V:null,act:false,roll:0,py:0,lag:0,n:0,caps:0,S:{s:1,ox:0,oy:0,w:1,h:1},
  on(){return!!(D.ON&&!M.off&&W.JSK&&JSK.on())},
  /* a fordulás látszik-e ebben a képkockában, és a festett Pixi-gép rajzolható-e textúrába */

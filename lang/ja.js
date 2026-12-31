@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"装甲",
 "Door":"ドア",
 "Inside view":"内部ビュー",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"掘削の前に三つのスリーブが機体を覆う。窓から中が見える。",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"掘削の前に装甲板が次々とせり出し、屋根を覆う。機体の側面は見えたまま。",
 "Gas tank":"ガスタンク",
 "It collects the gas released by drilling. When it is full, you vent it.":"掘削で出たガスをためる。満タンになったら放出する。",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"ヘッドが岩を削り、破砕機が砕き、昇降機が貨物室へ運ぶ。部品をタップ！",

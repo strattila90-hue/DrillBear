@@ -2392,7 +2392,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "Páncélzat": "Armor",
 "Ajtó": "Door",
 "Belső nézet": "Inside view",
-"Fúrás előtt három hüvely csúszik a gépre. Az ablakain át látszik, mi van alatta.": "Before drilling, three sleeves slide over the machine. Its windows show what is underneath.",
+"Fúrás előtt páncéllemezek csúsznak ki egymásból a tető fölé. A gép oldala szabadon látszik.": "Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.",
 "Gáztartály": "Gas tank",
 "A fúrásból felszabaduló gázt gyűjti. Ha tele van, le kell engedni.": "It collects the gas released by drilling. When it is full, you vent it.",
 "A fej kivájja a kőzetet, a daráló aprítja, a felvonó a raktárba hordja. Koppints egy részre!": "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!",

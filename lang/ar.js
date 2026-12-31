@@ -3100,7 +3100,7 @@ W.I18N_PACK={
 "Armor":"الدرع",
 "Door":"الباب",
 "Inside view":"منظر داخلي",
-"Before drilling, three sleeves slide over the machine. Its windows show what is underneath.":"قبل الحفر تنزلق ثلاثة أغلفة فوق الآلة. ومن نوافذها ترى ما تحتها.",
+"Before drilling, armor plates slide out from one another over the roof. The sides stay open to view.":"قبل الحفر تنزلق صفائح الدرع بعضها من بعض لتغطي السقف. ويبقى جانبا الآلة ظاهرين.",
 "Gas tank":"خزان الغاز",
 "It collects the gas released by drilling. When it is full, you vent it.":"يجمع الغاز المنطلق أثناء الحفر. وعندما يمتلئ تفرغه.",
 "The bit cuts the rock, the grinder crushes it, the elevator carries it to the hold. Tap a part!":"يقتلع الرأس الصخر، وتطحنه الكسارة، ويحمله المصعد إلى المخزن. المس أي جزء!",
