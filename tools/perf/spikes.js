@@ -15,7 +15,7 @@ const STEPS=[['menü -> játék',`S.tn=[[0,0,0,800]];S.tr=[];S.depth=0;S.x=0;S.f
  const m=await p.evaluate(()=>({t:__m,d:S.depth,err:DBG.err||''})),{profile:P}=await cdp.send('Profiler.stop');await b.close();
  const N=new Map(P.nodes.map(n=>[n.id,n])),par=new Map();for(const n of P.nodes)for(const k of n.children||[])par.set(k,n.id);
  const lab=n=>{const f=n.callFrame;return f.url?f.url.replace(/^.*?:\d+\//,'').replace(/\?.*/,'')+' '+(f.functionName||'?')+':'+(f.lineNumber+1):''};
- let t=P.startTime/1000,off=null;const T=[];for(let i=0;i<P.samples.length;i++){t+=P.timeDeltas[i]/1000;T.push(t);if(off===null&&N.get(P.samples[i]).callFrame.functionName==='__MARK')off=t-m.t}
+ let t=P.startTime/1000,off=null;const T=[];for(let i=0;i<P.samples.length;i++){t+=P.timeDeltas[i]/1000;T.push(t);if(off===null&&N.get(P.samples[i]).callFrame.functionName.endsWith('__MARK'))off=t-m.t}
  // egy „feladat”: összefüggő, nem üres mintasor (0,4 ms-nál rövidebb szünettel)
  const idle=i=>{const f=N.get(P.samples[i]).callFrame.functionName;return f==='(idle)'||f==='(program)'},out=[];let a=-1,last=-1;
  for(let i=0;i<=P.samples.length;i++){if(i<P.samples.length&&!idle(i)){if(a<0)a=i;last=i;continue}if(a>=0&&(i===P.samples.length||T[i]-T[last]>.4)){if(T[last]-T[a]>LIM)out.push([a,last]);a=-1}}
