@@ -17,22 +17,25 @@ const T={en:!off,on:false,n:0,sh:0,L:[],F:[],G:[1,0,0],ct:null,tx:{},st:{bake:0,
  lit(V){return V.day<W.SITEBD.LIT&&V.lit!==false},
  key(V){return SYARD.key(V)*2+(T.lit(V)?1:0)},
  // egy lap: 0 a daru alatti rész (építmények, árnyékok), 1 a daru
- bake(i,key){const o=T.L[i],m=T.L[2],g=o.g,im=SCN.I.fd,r=Q.cr,y=i?r[1]:T.y0(),h=i?r[3]:im.height-y,w=i?r[2]:im.width,X=i?r[0]:0,q=SYARD.tint(key>>1),lit=i&&key&1;o.c.width=w;o.c.height=h;o.y=y;g.drawImage(im,X,y,w,h,0,0,w,h);
+ bake(i,key){const o=T.L[i],m=T.L[2],g=o.g,im=SCN.px('fd'),r=Q.cr,y=i?r[1]:T.y0(),h=i?r[3]:im.height-y,w=i?r[2]:im.width,X=i?r[0]:0,q=SYARD.tint(key>>1),lit=i&&key&1;o.c.width=w;o.c.height=h;o.y=y;g.drawImage(im,X,y,w,h,0,0,w,h);
   const sn=W.YWX?YWX.snow(Math.floor((key>>1)/YRDC.kn())):0;if(sn>0){const x=W.YARDDATA.WX;if(i)YWX.caps(o,x.CAP*1.2*sn,x.CAP_A);else for(let k=0;k<D.SNOW.length;k++){const r=Q[D.SNOW[k]];YWX.cover(g,r[0],r[1]-y,r[2],r[3],x.ROOF*sn)}}
-  if(q!=='rgb(255,255,255)'||lit){m.c.width=w;m.c.height=h;m.g.drawImage(o.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle=q;g.fillRect(0,0,w,h);if(lit){g.globalCompositeOperation='lighter';g.drawImage(SCN.I.fl,0,0,w,h)}
+  if(q!=='rgb(255,255,255)'||lit){m.c.width=w;m.c.height=h;m.g.drawImage(o.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle=q;g.fillRect(0,0,w,h);if(lit){g.globalCompositeOperation='lighter';g.drawImage(SCN.px('fl'),0,0,w,h)}
    g.globalCompositeOperation='destination-in';g.drawImage(m.c,0,0);g.globalCompositeOperation='source-over';m.c.width=m.c.height=1}
   o.key=key;T.st.bake++},
  // a daru a kép tetején áll: alatta kezdődik a többi (a kisebb lap olcsóbb)
  y0(){let y=1e9;for(const k in Q)if(k!=='cr'&&k!=='sf'&&k!=='lf')y=Math.min(y,Q[k][1]);return y},
+ may(o,k){return SCN.hot('fd',k&1?'fl':'')&&SYARD.take(o.key<0)},
+ // v8.47: a két lap még a föld alatt, hazafelé (SYARD.pre)
+ pre(V){if(T.begin(V)){T.on=false;T.crane(V)}},
  // a daru kész lapja, vagy null (akkor a régi daru rajzolódik)
- crane(V){if(!V||!T.ok()||!T.init())return null;const o=T.L[1],k=T.key(V);if(o.key!==k&&T.cb!==V.ts){T.cb=V.ts;T.bake(1,k)}return o.key<0?null:o.c},
+ crane(V){if(!V||!T.ok()||!T.init())return null;const o=T.L[1],k=T.key(V);if(o.key!==k&&T.cb!==V.ts&&T.may(o,k)){T.cb=V.ts;T.bake(1,k)}return o.key<0?null:o.c},
  // a daru három darabban, egész képpontos forráshatárokkal (nincs köztük rés)
  pieces(x,c,X,Y,K){const q=Q.cr,p=D.PPM;for(let i=0;i<D.CR.length;i++){const r=D.CR[i],sx=Math.round((r[0]-q[5])*p),sy=Math.round((q[8]-r[3])*p),sw=Math.min(c.width-sx,Math.round((r[1]-r[0])*p)),sh=Math.min(c.height-sy,Math.round((r[3]-r[2])*p));x.drawImage(c,sx,sy,sw,sh,X+q[5]*K+sx*K/p,Y-q[8]*K+sy*K/p,sw*K/p,sh*K/p)}},
  // egy lap a világba: f a mélység-illesztés, xb a kép szeme, q a kép adata, p képpont/m, dx: a kép eltolása a világban
  put(x,V,q,f,p,dx){const K=V.K;C.plane(f,q[4],V.rx-dx,o3);if(!(o3[1]>.02))return;const a=o3[1]*K,c=-o3[2]*K,e=V.cx+(o3[0]+dx-V.rx)*K,z0=-q[8],z1=-q[7],l=e+q[5]*a+Math.min(c*z0,c*z1),r=e+q[6]*a+Math.max(c*z0,c*z1);if(!(l<V.w&&r>0))return;
   x.save();x.transform(a,0,c,K,e,V.Ys);x.drawImage(T.L[0].c,q[0],q[1]-T.L[0].y,q[2],q[3],q[5],z0,q[2]/p,q[3]/p);x.restore();T.n++},
  // a képkocka elején: készen van-e
- begin(V){T.on=false;T.n=0;if(!V||!(V.K>0)||!T.ok()||!T.init())return false;const o=T.L[0],k=T.key(V);if(o.key!==k)T.bake(0,k);
+ begin(V){T.on=false;T.n=0;if(!V||!(V.K>0)||!T.ok()||!T.init())return false;const o=T.L[0],k=T.key(V);if(o.key!==k&&T.may(o,k))T.bake(0,k);if(o.key<0)return false;
   T.sh=D.SH_A*Math.max(0,Math.min(1,(V.day-.3)/.7))*(1-.8*(W.HWX&&HWX.cast?HWX.cast():0));T.V=V;return T.on=true},
  // az álló építmények árnyéka a homokon (a közeli tárgyak előtt)
  still(x){if(!T.on||!(T.sh>.01))return;const a=x.globalAlpha;x.globalAlpha=a*T.sh;T.put(x,T.V,Q.hs,T.G,D.SP,0);x.globalAlpha=a},

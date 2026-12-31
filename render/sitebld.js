@@ -18,19 +18,22 @@ const T={en:!off,on:false,i:0,j:0,n:0,L:[],P:{},H:[],V:null,ga:1,lk:'',ln:0,st:{
  lit(V){return V.day<D.LIT&&V.lit!==false},
  key(V){const k=W.I18N?I18N.lang:'hu';if(k!==T.lk){T.lk=k;T.ln++}return(SYARD.key(V)*2+(T.lit(V)?1:0))*16+(T.ln&15)},
  // egy lap: a nappali kép kivágása, szorzó árnyalat, éjjel a saját fény, végül a feliratok; ax, az: a méter-rendszer kezdőpontja a lapon (képpont)
- bake(o,key,r,id,ax,az,lit){const g=o.g,t=T.L[N+NT],w=r[2],h=r[3],im=SCN.I.sd;o.c.width=w;o.c.height=h;g.drawImage(im,r[0],r[1],w,h,0,0,w,h);const q=SYARD.tint(key>>5),wx=W.YARDDATA.WX,sn=W.YWX?YWX.snow(Math.floor((key>>5)/YRDC.kn())):0;if(sn>0){const R=D.SPR[id]&&D.SPR[id].R;if(R)YWX.cover(g,R[0],R[1],R[2],R[3],wx.ROOF*sn);YWX.caps(o,wx.CAP*1.4*sn,wx.CAP_A)}
+ bake(o,key,r,id,ax,az,lit){const g=o.g,t=T.L[N+NT],w=r[2],h=r[3],im=SCN.px('sd');o.c.width=w;o.c.height=h;g.drawImage(im,r[0],r[1],w,h,0,0,w,h);const q=SYARD.tint(key>>5),wx=W.YARDDATA.WX,sn=W.YWX?YWX.snow(Math.floor((key>>5)/YRDC.kn())):0;if(sn>0){const R=D.SPR[id]&&D.SPR[id].R;if(R)YWX.cover(g,R[0],R[1],R[2],R[3],wx.ROOF*sn);YWX.caps(o,wx.CAP*1.4*sn,wx.CAP_A)}
   if(q!=='rgb(255,255,255)'||lit){t.c.width=w;t.c.height=h;t.g.drawImage(o.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle=q;g.fillRect(0,0,w,h);
-   if(lit){g.globalCompositeOperation='lighter';g.drawImage(SCN.I.sl,r[0]/2,r[1]/2,w/2,h/2,0,0,w,h)}
+   if(lit){g.globalCompositeOperation='lighter';g.drawImage(SCN.px('sl'),r[0]/2,r[1]/2,w/2,h/2,0,0,w,h)}
    g.globalCompositeOperation='destination-in';g.drawImage(t.c,0,0);g.globalCompositeOperation='source-over';t.c.width=t.c.height=1}
   const X=D.TXT[id];if(X){const dk=1-(1-(key>>5)%YRDC.kn()/(YARDDATA.DQ*(YARDDATA.CQ+1)))*.45;g.textAlign='center';g.textBaseline='middle';for(let i=0;i<X.length;i++){const s=X[i],x=ax+s[1]*D.PPM,y=az-s[2]*D.PPM;g.font=(s[7]?'bold ':'')+s[3]*D.PPM+D.FONT;
    g.fillStyle='rgba(0,0,0,.45)';g.fillText(s[0],x+1.2,y+1.6,s[4]*D.PPM);g.fillStyle=lit?s[6]:s[5];g.globalAlpha=lit?1:Math.min(1,dk);g.fillText(s[0],x,y,s[4]*D.PPM);g.globalAlpha=1}g.textBaseline='alphabetic';g.textAlign='start'}
   o.key=key;T.st.bake++},
  // a képkocka elején (SYARD.draw): kész-e minden látható lap; legfeljebb egy sütés
+ may(o,lit){return SCN.hot('sd',lit?'sl':'')&&SYARD.take(o.key<0)},
+ // v8.47: még a föld alatt, hazafelé: minden lap a mostani napszakra (SYARD.pre)
+ all:false,pre(V){T.all=true;try{T.begin(V)}finally{T.all=false;T.on=false}},
  begin(V){T.on=false;T.i=T.j=T.n=0;T.V=null;if(!V||!T.ok()||!W.SYARD||!(V.K>0)||!T.init())return false;const key=T.key(V),lit=T.lit(V);let left=1,miss=false;
-  for(let i=0;i<N;i++){const b=D.B[i],o=T.L[i];if(!T.vis(V,C.x0(b)-5,b.W*b.K+10,b.Y)&&o.key<0)continue;if(o.key!==key&&left>0){left--;const s=D.SPR[b.id],f=s.F;T.bake(o,key,s.AT,b.id,f[0]+b.OL*D.PPM,f[1]+(b.H+b.FT)*D.PPM,lit)}if(o.key<0)miss=true}
-  for(let i=0;i<NT;i++){const q=D.THINGS[i],s=D.SMALL[q[0]],o=T.L[N+i];if(!T.vis(V,q[1]+s[4],s[5],q[2])&&o.key<0)continue;if(o.key!==key&&left>0){left--;T.bake(o,key,s,q[0],-s[4]*D.PPM,s[6]*D.PPM,lit)}if(o.key<0)miss=true}
+  for(let i=0;i<N;i++){const b=D.B[i],o=T.L[i];if(!T.vis(V,C.x0(b)-5,b.W*b.K+10,b.Y)&&o.key<0)continue;if(o.key!==key&&left>0&&T.may(o,lit)){left--;const s=D.SPR[b.id],f=s.F;T.bake(o,key,s.AT,b.id,f[0]+b.OL*D.PPM,f[1]+(b.H+b.FT)*D.PPM,lit)}if(o.key<0)miss=true}
+  for(let i=0;i<NT;i++){const q=D.THINGS[i],s=D.SMALL[q[0]],o=T.L[N+i];if(!T.vis(V,q[1]+s[4],s[5],q[2])&&o.key<0)continue;if(o.key!==key&&left>0&&T.may(o,lit)){left--;T.bake(o,key,s,q[0],-s[4]*D.PPM,s[6]*D.PPM,lit)}if(o.key<0)miss=true}
   if(miss)return false;T.V=V;T.on=true;return true},
- vis(V,m,w,y){const f=YRDC.f(y)*V.K,X=V.cx+(m-V.rx)*f;return X<V.w+40&&X+w*f>-40},
+ vis(V,m,w,y){if(T.all)return true;const f=YRDC.f(y)*V.K,X=V.cx+(m-V.rx)*f;return X<V.w+40&&X+w*f>-40},
  // minden, ami y méternél hátrébb vagy ugyanott áll, és még nincs kirajzolva
  upto(x,y){if(!T.on)return;T.ga=x.globalAlpha;while(T.i<N&&D.B[T.i].Y>=y)T.bld(x,T.i++);if(T.i<N)return;while(T.j<NT&&D.THINGS[T.j][2]>=y)T.thing(x,T.j++)},
  // a rakodó és a parkoló: egyetlen kép, a talaj a kép aljától 0,2 m-re

@@ -36,11 +36,11 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
  // a 4 felhő egy vászonra, egymás mellé (a napszak színével; az átlátszóság képkockánként globalAlpha)
  // v8.46: a Pixi-kép csak egyszer, fehéren készül (CR), a napszak színét sima 2D-rajz teszi rá: nincs WebGL-visszamásolás hajnalban és hazaérkezéskor
  bakeC(dq){const S=W.GSURF,o=SKB.cld,day=dq/(DQ-1),cw=D.CLOUD_W,ch=cw*.5,cc=S.mix(S.cC[0],S.cC[1],day),kk=S.k,cD=Math.max(1,Math.round(cw*kk)),hD=Math.max(1,Math.round(ch*kk)),r=SKB.raw||(SKB.raw=mk());if(!r)return false;
-  if(!(r.ok&&r.k===kk)){SKB.hideAll();for(let i=0;i<S.cs.length;i++){const s=S.cs[i];s.visible=true;s.x=i*cw+cw/2;s.y=ch/2;s.width=cw;s.height=ch;s.alpha=1;s.tint=0xffffff}
-   try{r.ok=SKB.grab(r,cD*S.cs.length,hD,cD/cw);r.k=kk}finally{SKB.hideAll();SKB.showAll()}}
+  if(!(r.ok&&Math.abs(r.k/kk-1)<.25)){SKB.hideAll();for(let i=0;i<S.cs.length;i++){const s=S.cs[i];s.visible=true;s.x=i*cw+cw/2;s.y=ch/2;s.width=cw;s.height=ch;s.alpha=1;s.tint=0xffffff}
+   try{r.ok=SKB.grab(r,cD*S.cs.length,hD,cD/cw);r.k=kk;r.tw=cD;r.th=hD}finally{SKB.hideAll();SKB.showAll()}}
   if(!r.ok)return false;const g=o.g,w=r.c.width,h=r.c.height;if(o.c.width!==w||o.c.height!==h){o.c.width=w;o.c.height=h}else g.clearRect(0,0,w,h);
   g.globalCompositeOperation='source-over';g.drawImage(r.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#'+(cc&0xffffff).toString(16).padStart(6,'0');g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';g.drawImage(r.c,0,0);g.globalCompositeOperation='source-over';
-  o.ok=true;o.dq=dq;o.k=kk;o.tw=cD;o.th=hD;SKB.st.bake++;return true},
+  o.ok=true;o.dq=dq;o.k=r.k;o.tw=r.tw;o.th=r.th;SKB.st.bake++;return true},
  // a holdsarló (maszkkal) egy kis vászonra, D.MOON_R sugárral
  bakeM(){const S=W.GSURF,o=SKB.moon,r=D.MOON_R,kk=S.k,dD=Math.max(2,Math.round(2*r*kk));SKB.hideAll();const mo=S.moonS,mm=S.moonM;mo.visible=mm.visible=true;
   mo.x=r;mo.y=r;mo.width=mo.height=2*r;mm.position.set(r,r);mm.scale.set(r,r);let ok=false;try{ok=SKB.grab(o,dD,dD,dD/(2*r))}finally{SKB.hideAll();SKB.showAll()}

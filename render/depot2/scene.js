@@ -9,6 +9,7 @@ const DIAL=[{x:33,n:'',i:-1},{x:99,n:'',i:-1}],HIT=['s','b','v','m'].map(k=>({x:
 const phase=()=>{const s=W.DLF.L;return s.ph>0?1:s.rp>0&&s.rp<A3.RET?3:0};// a kamera szakasza: 1 csere, 3 buktatás
 let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,h=0,d=0,day=-1,L0=null,L1=null,H0=null,H1=null,hv=[0,0,0]/* az éles nagyított rétegek helye: x, y, nagyítás (0: nincs) */,face=null,op=0,ga=0/* a műszerek láthatósága */,hold=0/* ujjal elhúzva: ennyi mp-ig nem követ */,gx=-1,gc=0,moved=false,old=false/* a sütött rétegek elavultak: új fokozat */,pr=0,lt=0,pay='',seen=0,dn=0,dt0=-1e9;
 const TG={x:0,y:0,w:1,z:1},AU={z:1,x:0,y:0,vz:0,vx:0,vy:0};let st=0/* mióta ér a kő a silóig (s) */,lg=0/* a munka végén ennyi mp-ig marad még ott a kamera */,barH=0/* a kezelőgombok sávja a kép alján, képpont */;
+let part=0/* v8.47: a két nagy réteg és a számlapok külön képkockában sülnek */;const PREP_MS=6;let wl=false/* ezen a bázison-léten már elő voltak készítve a képek */;
 const put=(q,a,b,c,e)=>{const s=D2.s*D2.v.z;q.x=(a-D2.v.x)*s;q.y=(b-D2.v.y)*s;q.w=c*s;q.h=e*s};
 const D2={s:1,night:false,
  // nagyítás és a látható rész bal felső sarka (m); v.z = 1: az alapnézet, amely a kamerát követi. b: az alapnézet határai (DZMC, render/depot2/zoom.js D2Z)
@@ -32,9 +33,10 @@ const D2={s:1,night:false,
  bar(cv){try{const g=document.getElementById('d2go'),r=g&&g.getBoundingClientRect(),c=cv.getBoundingClientRect();return r&&r.height>0?Math.max(0,c.bottom-r.top):0}catch(e){return 0}},
  size(cv){const nw=cv.clientWidth|0,nh=cv.clientHeight|0;if(nw<40||nh<40)return false;let nd=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);nd=Math.min(C.DPR,nd);
   const q=D2.dusk(),bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
-  if(nw===w&&nh===h&&nd===d&&q===day&&L0&&!old)return true;old=false;w=nw;h=nh;d=nd;day=q;
+  if(nw===w&&nh===h&&nd===d&&q===day&&L0&&!old&&!part)return true;
+  if(part===1&&nw===w&&nh===h&&nd===d&&!old){L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);part=2;return false}if(part===2&&nw===w&&nh===h&&nd===d&&!old){face=D2.faces(face);part=0;D2.n++;return true}old=false;w=nw;h=nh;d=nd;day=q;
   barH=D2.bar(cv);D2.fit(w,h,D2,barH);gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);D2.night=day>1;{const b=D2.b;b.l=D2.cx;b.t=-D2.cy;b.w=w/D2.s;b.h=h/D2.s;b.r=D2.cx+D2.pan+b.w;if(W.DZMC&&D2.v.z>1)DZMC.clamp(D2.v,b)}hv[2]=0;
-  L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);D2.n++;face=D2.faces(face);return true},
+  L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);part=1;return false},
  // a napszak fokozata; csak percenként egyszer számolva
  dusk(){const n=Date.now();if(n-dt0>6e4||n<dt0){dt0=n;const t=new Date();dn=Math.round(W.D2Y.day(t.getHours()+t.getMinutes()/60)*8)/8}return dn},
  // a vászonnál szélesebb réteg: a kamera a mozdony felé is elmozdulhat
@@ -44,9 +46,9 @@ const D2={s:1,night:false,
   const q=c===L0?H0:H1;if(!(hv[2]===v.z&&hv[0]===v.x&&hv[1]===v.y))x.drawImage(c,-(v.x-D2.cx)*k*v.z,-(v.y+D2.cy)*k*v.z,c.width*v.z,c.height*v.z);if(hv[2]===v.z&&q)x.drawImage(q,Math.round((hv[0]-v.x)*k*v.z),Math.round((hv[1]-v.y)*k*v.z))},
  // nagyítva, megállás után: a látható rész a kijelző teljes élességével újrasül
  sharp(){const v=D2.v;if(v.z<=1||hv[2]===v.z&&hv[0]===v.x&&hv[1]===v.y)return false;const f=(p,c)=>{c=c||K.mk(1,1);c.width=Math.round(w*d);c.height=Math.round(h*d);const x=c.getContext('2d'),o=K.x;K.x=x;try{x.imageSmoothingQuality='high';D2.world();p()}finally{K.x=o}return c};K.L=-99;K.R=199;H0=f(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},H0);H1=f(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},H1);hv[0]=v.x;hv[1]=v.y;hv[2]=v.z;return true},
- free(){for(const c of[L0,L1,H0,H1])if(c)c.width=c.height=1;L0=L1=H0=H1=null;hv[2]=0;w=0},
+ free(){for(const c of[L0,L1,H0,H1])if(c)c.width=c.height=1;L0=L1=H0=H1=null;hv[2]=0;w=0;part=0},
  // ---- rajz ----
- paint(dt){const cv=typeof $==='function'?$('#dp2'):null;if(!cv||!cv.getContext)return;seen=Date.now();if(!K.load()&&K.left===0){K.prep();K.ready=true}if(!K.ready)return;
+ paint(dt){const cv=typeof $==='function'?$('#dp2'):null;if(!cv||!cv.getContext)return;seen=Date.now();if(!K.load()&&K.left===0&&K.prep(PREP_MS))K.ready=true;if(!K.ready)return;K.lend();if(!K.hot())return;
   try{K.x=cv.getContext('2d');if(!K.x)return;K.calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());dt=cl(+dt||0,0,.05);if(W.D2L.tiers(dt))old=true;if(!D2.size(cv))return;K.T+=dt;W.DLV.step(dt);D2.frame(dt);D2.fail=0}catch(e){D2.err=e.message||String(e);if(++D2.fail===1&&W.DBG)DBG.err='depot2: '+D2.err}},
  frame(dt){const x=K.x,F=W.DLF,b=base(),Y=W.D2Y,L=W.D2L;
   // kamera: a munkát követi; ujjal elhúzva egy ideig ott marad
@@ -81,9 +83,9 @@ const D2={s:1,night:false,
  // a nagyításból visszatérve a kamera onnan folytatja
  settle(x,keep){D2.cam=cl(x-D2.cx,0,D2.pan);hold=keep?C.HOLD_S:0},
  // nyugodt pillanatban, a bázison (js/depotrig.js tick, HAZA): a képek betöltése és a gép képe előre, hogy a fül akadás nélkül nyíljon
- warm(){try{if(!base())return;W.D2L.pre();if(K.load()&&K.ready)W.D2G.warm()}catch(e){D2.err=e.message||String(e)}},
+ warm(){try{if(!base())return;W.D2L.pre();if(K.load()&&K.ready){if(!wl){wl=true;K.lend()}W.D2G.warm()}}catch(e){D2.err=e.message||String(e)}},
  // a fül elhagyása után a nagy rétegek felszabadulnak
- tick(){const n=Date.now();if(n-lt<1000&&n>=lt)return;lt=n;if(L0&&n-seen>D.IMG.FREE_MS)D2.free()}
+ tick(){const n=Date.now();if(n-lt<1000&&n>=lt)return;lt=n;if(L0&&n-seen>D.IMG.FREE_MS)D2.free();if(wl&&!base())wl=false;if(K.on1&&n-Math.max(seen,K.lt)>D.IMG.FREE_MS)K.back()}
 };
 W.D2S=D2;
 if(W.on)on('frame',()=>D2.tick());

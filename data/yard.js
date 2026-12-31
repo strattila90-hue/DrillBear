@@ -17,7 +17,7 @@ W.YARDDATA=F({H:17,D:70,
  // eső és hó nyoma (render/yardwx.js): lépcsők száma, a borultság mellé jövő sötétítés (nedves), a hó színe, a takaró ereje (homok, elülső csík), a homokperem a csíkon belül, sapka (képpont a 22 képpont/m-es lapon), tócsák
  WX:F({WET_N:2,SNOW_N:3,WET:'#d6d6da',SNOW_C:'#dfe6ee',SAND:F([.80,.74]),LIP:.93,ROOF:.86,CAP:5,CAP_A:.95,FAR:.55,
   POOLS:9,PZ:F([-.75,1.7]),FLAT:.13,WET_C:'#3a2f24',POOL_C:'#aab6c4',DRIFTS:26,DRIFT_D:'#9fb0c4',DRIFT_L:'#ffffff',UP:1/12,DN:1/150}),
- K_MAX:3.5,K_TOL:.08,                                   // a sütés legnagyobb képpontsűrűsége, ennyi eltérésnél sül újra
+ K_MAX:3.5,GAP:2,/* egy meglévő lap legfeljebb ennyi képkockánként sül újra */PRE_M:160,/* fölfelé haladva ettől a mélységtől készülnek előre (m) */K_TOL:.08,                                   // a sütés legnagyobb képpontsűrűsége, ennyi eltérésnél sül újra
  TRACKS:F([-262,-207,-152,-105,-62,17,50,88,133,171,203,254,305,352]),              // a hátrafutó vágányok helye (m)
  // a tárgyak a lapon: x, y, szélesség, magasság (képpont), bal szél, szélesség, magasság (m); a talaj a kép aljától 1 m-re
  GND:1,

@@ -26,7 +26,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
  shade(o,key,far){const g=o.g,w=o.c.width,h=o.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;/* a szorzás az átlátszó részt is kitölti: utána a másolat vágja vissza */const t=Y.tint(key,far);if(t!=='rgb(255,255,255)'){const m=Y.L[NL]||(Y.L[NL]=mk());if(m){m.c.width=w;m.c.height=h;m.g.drawImage(o.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle=t;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';g.drawImage(m.c,0,0);m.c.width=m.c.height=1}}
   g.globalCompositeOperation='source-over'},
  // egy talajlap (0: homokcsempe, 1: vágánycsík) sora soronként, a távlat szerint keskenyedve; a vágány közepe, a homok bal széle a rögzített pont
- bakeG(i,key,k){const o=Y.L[i],im=SCN.I.yg,g=o.g,K=Y.K*k,wm=i?D.TM:D.TILE,sx=i?D.GW:0,sw=i?D.TW:D.GW,h=Math.ceil(D.ZT*K),w=Math.ceil((wm+(i?0:D.LAP))*K);
+ bakeG(i,key,k){const o=Y.L[i],im=SCN.px('yg'),g=o.g,K=Y.K*k,wm=i?D.TM:D.TILE,sx=i?D.GW:0,sw=i?D.TW:D.GW,h=Math.ceil(D.ZT*K),w=Math.ceil((wm+(i?0:D.LAP))*K);
   o.c.width=w;o.c.height=h;g.imageSmoothingEnabled=true;
   for(let r=0;r<h;r++){const z=D.ZT-(r+.5)/K,f=C.fz(z),dw=wm*K*f,sy=Math.min(D.GH-1,Math.max(0,(1-z/D.ZT)*D.GH-.5)),x0=i?w/2-dw/2:0;
    g.drawImage(im,sx,sy,sw,1,x0,r,dw,1);if(!i)g.drawImage(im,0,sy,D.LAP/wm*sw,1,dw,r,D.LAP*K*f,1)}
@@ -34,17 +34,25 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
  // éjjel a homok hátrafelé sötétbe vész: a távoli sorok sötétítése, DEEP: a legtávolabbi sor ereje, ettől a magasságtól (m)
  deep(o,key,K){const u=1-Math.floor(key%C.kn()/(D.CQ+1))/D.DQ;if(!(u>0))return;const g=o.g,h=o.c.height,q=g.createLinearGradient(0,0,0,h-D.DEEP[1]*K);q.addColorStop(0,'rgba(6,7,12,'+(1-D.DEEP[0])*u+')');q.addColorStop(1,'rgba(6,7,12,0)');g.fillStyle=q;g.fillRect(0,0,o.c.width,h)},
  // az elülső csík (4): a gép alatt futó sín, előtte homok kövekkel, perem; a világgal együtt mozog
- bakeS(key,k){const o=Y.L[SL],im=SCN.I.yg,K=Y.K*k,s=D.STRIP;o.c.width=Math.ceil(D.TILE*K);o.c.height=Math.ceil((s.Z1-s.Z0)*K);o.g.imageSmoothingEnabled=true;o.g.drawImage(im,0,D.GH,D.GW,s.H,0,0,o.c.width,o.c.height);if(W.YWX)YWX.ground(o,SL,Math.floor(key/C.kn()),K);Y.shade(o,key);o.key=key;o.k=k;Y.st.bake++},
+ bakeS(key,k){const o=Y.L[SL],im=SCN.px('yg'),K=Y.K*k,s=D.STRIP;o.c.width=Math.ceil(D.TILE*K);o.c.height=Math.ceil((s.Z1-s.Z0)*K);o.g.imageSmoothingEnabled=true;o.g.drawImage(im,0,D.GH,D.GW,s.H,0,0,o.c.width,o.c.height);if(W.YWX)YWX.ground(o,SL,Math.floor(key/C.kn()),K);Y.shade(o,key);o.key=key;o.k=k;Y.st.bake++},
  // a gyársor (2) és a tárgyak lapja (3): az eredeti felbontásban
- bakeP(i,key){const o=Y.L[i],im=SCN.I[KS[i-1]];o.c.width=im.width;o.c.height=im.height;o.g.drawImage(im,0,0);{const s=W.YWX?YWX.snow(Math.floor(key/C.kn())):0;if(s>0){YWX.caps(o,D.WX.CAP*s,D.WX.CAP_A);if(i===2){const n=D.FZ/(D.FM*o.c.height/o.c.width);YWX.cover(o.g,0,o.c.height*(1-n),o.c.width,o.c.height*n,D.WX.SAND[0]*s);YWX.cover(o.g,0,0,o.c.width,o.c.height*(1-n),D.WX.FAR*s*.5)}}}Y.shade(o,key,i===2);if(i===2)Y.av(o.c);o.key=key;o.k=1;Y.st.bake++},
+ bakeP(i,key){const o=Y.L[i],im=SCN.px(KS[i-1]);o.c.width=im.width;o.c.height=im.height;o.g.drawImage(im,0,0);{const s=W.YWX?YWX.snow(Math.floor(key/C.kn())):0;if(s>0){YWX.caps(o,D.WX.CAP*s,D.WX.CAP_A);if(i===2){const n=D.FZ/(D.FM*o.c.height/o.c.width);YWX.cover(o.g,0,o.c.height*(1-n),o.c.width,o.c.height*n,D.WX.SAND[0]*s);YWX.cover(o.g,0,0,o.c.width,o.c.height*(1-n),D.WX.FAR*s*.5)}}}Y.shade(o,key,i===2);if(i===2)Y.av(im,key);o.key=key;o.k=1;Y.st.bake++},
  // a távoli síkság átlagszíne (a gyársor kép alsó sora) a lejtő mögötti kitöltéshez
- fc:'',av(c){try{const n=D.SLICE.CROP,d=Y.L[2].g.getImageData(0,c.height-n-2,c.width,2).data;let r=0,g=0,b=0,k=0;for(let i=0;i<d.length;i+=28){r+=d[i];g+=d[i+1];b+=d[i+2];k++}if(k)Y.fc='rgb('+Math.round(r/k)+','+Math.round(g/k)+','+Math.round(b/k)+')'}catch(e){Y.fc=''}},
+ // v8.47: kicsi, a processzoron tartott vásznon újraszámolva: a kész lap visszaolvasása megállította a videokártyát
+ fc:'',vc:null,av(im,key){try{const n=D.SLICE.CROP;if(!Y.vc){const c=W.document.createElement('canvas');c.width=64;c.height=2;Y.vc=c.getContext('2d',{willReadFrequently:true})}const v=Y.vc;v.globalCompositeOperation='source-over';v.drawImage(im,0,im.height-n-2,im.width,2,0,0,64,2);if(W.YWX)YWX.cover(v,0,0,64,2,D.WX.SAND[0]*YWX.snow(Math.floor(key/C.kn())));v.globalCompositeOperation='multiply';v.fillStyle=Y.tint(key,true);v.fillRect(0,0,64,2);const d=v.getImageData(0,0,64,2).data;let r=0,g=0,b=0,k=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];k++}if(k)Y.fc='rgb('+Math.round(r/k)+','+Math.round(g/k)+','+Math.round(b/k)+')'}catch(e){Y.fc=''}},
+ /* v8.47: képkockánként az egész felszínen (udvar, épületek, daru, kapu) legfeljebb EGY lap sül; ha a régi változata megvan, csak minden GAP-edik képkockában.
+    Hazaérkezéskor eddig 4-5 sült egyszerre */
+ lim:false,left:1,fn:0,take(miss){if(!Y.lim)return true;if(Y.left<=0||!miss&&Y.fn%D.GAP)return false;Y.left=0;return true},
  // képkockánként egyszer, az ég előtt: a láthatóság és legfeljebb egy sütés
  frame(V){if(W.SITEB)SITEB.on=false;if(W.FRB)FRB.on=false;Y.A=0;if(!V||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return 0;const K=V.K,w=V.w;if(!(K>0)||!(w>0)||!Number.isFinite(V.Ys)||!Number.isFinite(V.rx)||!Number.isFinite(V.cx))return 0;
   const a=C.alpha(V.rx);if(!(a>0))return 0;
-  const Z=W.ZM,k=Math.min(D.K_MAX,((W.THEME&&THEME.dpw)||1)*(V.zo>0&&Number.isFinite(V.zo)?V.zo:1)*(Z&&Z.az>0?Z.az:1)),key=Y.key(V);Y.K=K;let miss=false,left=1;
-  for(let i=0;i<NL;i++){const o=Y.L[i],old=o.key!==key||((i<2||i===SL)&&Math.abs(o.k/k-1)>D.K_TOL);if(old&&left>0){left--;if(i<2)Y.bakeG(i,key,k);else if(i===SL)Y.bakeS(key,k);else Y.bakeP(i,key)}if(o.key<0)miss=true}
-  if(left>0&&W.YGATE)YGATE.frame(key);if(miss)return 0;return Y.A=a},
+  return Y.fresh(V)?0:Y.A=a},
+ // a lapok frissítése; igaz, ha valamelyik még hiányzik
+ fresh(V){const K=V.K,Z=W.ZM,k=Math.min(D.K_MAX,((W.THEME&&THEME.dpw)||1)*(V.zo>0&&Number.isFinite(V.zo)?V.zo:1)*(Z&&Z.az>0?Z.az:1)),key=Y.key(V);Y.K=K;let miss=false,left=1;
+  for(let i=0;i<NL;i++){const o=Y.L[i],g=i<2||i===SL,old=o.key!==key||(g&&Math.abs(o.k/k-1)>D.K_TOL);if(old&&left>0&&SCN.hot(g?'yg':KS[i-1])&&Y.take(o.key<0)){left--;if(i<2)Y.bakeG(i,key,k);else if(i===SL)Y.bakeS(key,k);else Y.bakeP(i,key)}if(o.key<0)miss=true}
+  if(left>0&&W.YGATE)YGATE.frame(key);return miss},
+ // v8.47: hazafelé, amíg a felszín nem látszik (a csörlő sötétje alatt is): a lapok előre elkészülnek a mostani napszakra
+ pre(V){if(V.Ys>0||!(V.K>0)||typeof S==='undefined'||!(S.st==='H'||W.WIN&&WIN.on()||S.st==='U'&&S.depth<D.PRE_M)||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return;Y.fresh(V);if(W.SITEB)SITEB.pre(V);if(W.FRB)FRB.pre(V)},
  // az udvar: homok, gyársor, vágányok, tárgyak – hátulról előre
  // a terep magassága a kamera szintjéhez képest (m)
  e(m){return W.HILL?HILL.E(m)-HILL.e0:0},
@@ -78,4 +86,5 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   x.globalAlpha=g0;Y.st.draw++;return true}
 };
 W.SYARD=Y;
+if(W.on){W.on('frame',()=>{Y.lim=true;Y.left=1;Y.fn++});W.on('world.back',V=>{try{Y.pre(V)}catch(e){if(W.DBG)DBG.err='yard-pre: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

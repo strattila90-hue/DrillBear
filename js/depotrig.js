@@ -5,7 +5,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('depotrig');
 const D=W.DRIGDATA;if(!D)return;
-const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',ask:false,err:'',wt:0,tp:0,
+const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',ask:false,err:'',wt:0,tp:0,it:0,
  // a kinézet kulcsa: szintek, a betöltött képek változata, kosz
  k(){const L=W.LVT,G=W.GMACH,m=W.HMUD&&Number.isFinite(W.HMUD.v)?Math.min(3,Math.max(0,W.HMUD.v*4|0)):0;return((L?L.level(1):0)&15)|(((L?L.level(0):0)&15)<<4)|(((L?L.level(2):0)&15)<<8)|(((G?G.ver:0)&255)<<12)|(m<<20)|((W.MSK?MSK.n&63:0)<<22)/* v8.03: a szint anyagképének megérkezésekor is új kép */},
  // naprakész-e a kép; ha nem, újrasüti. true = van használható kép
@@ -19,7 +19,7 @@ const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',
  fresh(){const p=W.PNT?PNT.st():null;return R.on&&R.k()===R.key&&(p?p.c:'')===R.pc&&(p?p.s:'')===R.ps},
  // v8.07: a Depó 2.0 a saját oldalképét készíti elő, az izometrikus kép ilyenkor nem kell
  warm(){if(W.DLF&&DLF.on()&&W.D2S){D2S.warm();return}try{if(!R.fresh()||!R.url)R.ico();R.ask=false}catch(e){R.err=e.message||String(e)}},
- tick(now){if(now-R.wt<D.WARM_MS&&now>=R.wt)return;R.wt=now;if(R.on&&R.url&&R.fresh()||now-R.tp<D.CALM_MS||typeof S==='undefined'||!S||S.st!=='idle'||W.LIFT&&LIFT.seq)return;R.warm()},
+ tick(now){if(now-R.wt<D.WARM_MS&&now>=R.wt)return;R.wt=now;if(typeof S!=='undefined'&&S&&S.st!=='idle')R.it=now;if(now-R.it<D.CALM_MS&&now>=R.it)return;/* v8.47: érkezés után is vár, hogy ne a hazatérés képkockáira essen */if(R.on&&R.url&&R.fresh()||now-R.tp<D.CALM_MS||typeof S==='undefined'||!S||S.st!=='idle'||W.LIFT&&LIFT.seq)return;R.warm()},
  // a Pixi-depó gépe: sp a sprite, m = HDEP.MACH, mo = a dokkhelytől mért eltolás (+x); false = a régi kép marad
  place(P,sp,m,mo,s,ox,oy){if(!R.sync())return false;if(!R.tx){const b=new P.BaseTexture(R.cv);if(P.MIPMAP_MODES)b.mipmap=P.MIPMAP_MODES.ON;R.tx=new P.Texture(b)}
   if(sp.texture!==R.tx){sp.texture=R.tx;sp.anchor.set(D.E[0]/D.W,(D.E[1]+D.GROUND*D.K)/D.H)}

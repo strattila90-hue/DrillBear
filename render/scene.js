@@ -8,7 +8,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('scene');
-const D=W.SCNDATA,KEYS=Object.keys(D.FILES),NK=KEYS.length;
+const D=W.SCNDATA,KEYS=Object.keys(D.FILES),NK=KEYS.length,HOLD_MS=4000;
 const md=(a,m)=>m>0?((a%m)+m)%m:0;
 const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:0,oy:0,st:{tun:0,stars:0,fb:0},
  /* v7.18: fb = átmeneti tartalékrajz (a sütött járatdarab még nem kész / nagyításváltás): a járat egyszínű, a darab elkészülte után a minta visszajön;
@@ -18,6 +18,11 @@ const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:
  load(){if(!D||typeof W.Image!=='function'||SCN.loading||SCN.n>=NK)return 0;let c=0;
   for(let i=0;i<NK;i++){const k=KEYS[i];if(SCN.I[k])continue;const im=new W.Image();SCN.I[k]=im;im.ok=false;c++;SCN.loading++;
    im.onload=()=>{SCN.loading--;im.ok=true;SCN.n++;SCN.ver++;SCN.loaded(k)};im.onerror=()=>{SCN.loading--};im.src=D.DIR+D.FILES[k]}return c},
+ /* v8.47: a sütések forrásképe kicsomagolva (ImageBitmap), a háttérszálon: a böngésző a régen használt képet eldobja, és az első rajznál a képkocka közben
+    bontaná ki újra. hot(a, b): igaz, ha mindkettő kész; px(k): a kép; HOLD_MS használat nélküli idő után felszabadul */
+ B:{},hot(a,b){const r=SCN.need(a);return(!b||SCN.need(b))&&r},px(k){const q=SCN.B[k];return q&&q.b||SCN.I[k]},
+ need(k){if(!W.IMGB||!IMGB.ok())return true;let q=SCN.B[k];const t=Date.now();if(q){q.t=t;return q.ok}q=SCN.B[k]={b:null,ok:false,t};IMGB.get(SCN.I[k]).then(b=>{if(SCN.B[k]===q){q.b=b;q.ok=true}else b.close()},()=>{q.ok=true});return false},
+ sweep(){const t=Date.now();for(const k in SCN.B){const q=SCN.B[k];if(q.ok&&(t-q.t>HOLD_MS||t<q.t)){if(q.b)q.b.close();delete SCN.B[k]}}},
  ok(k){const im=SCN.I[k];return!!(SCN.on&&im&&im.ok&&im.width>0)},
  // betöltés után: a sütött képek érvénytelenítése (újrasütés a következő képkockákban)
  loaded(k){try{if(k==='ws'||k==='wsl'||k==='road'||k==='yg'||k==='yf'||k==='yp'){if(W.GSURF)GSURF.ver++}
@@ -52,5 +57,5 @@ const SCN={on:true,I:{},n:0,loading:0,ver:0,app:null,T:null,cl:null,pat:null,ox:
 };
 W.SCN=SCN;
 // előtöltés az első képkockákban; az égbolt-textúrák cseréje, amint a GSURF égbolt-gyökere elkészült (új Pixi-példánynál újra)
-if(W.on)W.on('frame',()=>{if(!SCN.on)return;if(SCN.n<NK&&!SCN.loading)SCN.load();if(SCN.n>0&&W.GSURF&&GSURF.sky0&&SCN.app!==GSURF.sky0)try{SCN.sky()}catch(e){if(W.DBG)DBG.err='scene: '+(e.message||e)}});
+if(W.on)W.on('frame',()=>{SCN.sweep();if(!SCN.on)return;if(SCN.n<NK&&!SCN.loading)SCN.load();if(SCN.n>0&&W.GSURF&&GSURF.sky0&&SCN.app!==GSURF.sky0)try{SCN.sky()}catch(e){if(W.DBG)DBG.err='scene: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

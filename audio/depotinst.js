@@ -6,13 +6,18 @@
 const H=W.FINST&&W.FINST.H;if(!H)return;
 const{gn,fl,ev,hit,drive}=H,os=(c,o,y,f,t,e)=>H.os(c,o,y,f,t,e||1e7/* folyamatos: a stop() állítja le */),no=(c,o,t,e)=>H.no(c,o,t,e||1e7),rnd=(a,b)=>a+(b-a)*Math.random();
 // törmelék: véletlen kőkoccanások egy 2 mp-es, körbejátszható mintában
-const RB=new WeakMap(),rub=c=>{let b=RB.get(c);if(b)return b;const n=c.sampleRate*2|0;b=c.createBuffer(1,n,c.sampleRate);const d=b.getChannelData(0);let s=4711;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  for(let i=0;i<260;i++){const p=r()*n|0,f=(300+2600*r()*r())*2*Math.PI/c.sampleRate,k=1/(c.sampleRate*(.003+.012*r())),a=.12+.5*r()*r(),m=Math.min(3200,5/k|0);for(let j=0;j<m;j++)d[(p+j)%n]+=a*Math.exp(-j*k)*(Math.sin(f*j)*.55+(r()-.5))}RB.set(c,b);return b};
+/* v8.47: a két minta szemenként épül (GEN); a prep() képkockánként csak pár ezredmásodpercet dolgozik rajta, mert egyben a Depó első megnyitásakor akadt.
+   Ha mégis előbb kell (felvétel), a rub / stone azonnal befejezi. */
+const BUF=new WeakMap(),fin=(c,k)=>{let m=BUF.get(c);if(!m)BUF.set(c,m={});let q=m[k];if(!q){q=m[k]={b:null,g:null};const n=c.sampleRate*(k?4:2)|0;q.b=c.createBuffer(1,n,c.sampleRate);q.g=GEN[k](q.b.getChannelData(0),n,c.sampleRate)}return q},full=(c,k)=>{const q=fin(c,k);if(q.g){while(!q.g.next().done);q.g=null}return q.b};
+const rub=c=>full(c,0),GEN=[function*(d,n,R){let s=4711;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<260;i++){const p=r()*n|0,f=(300+2600*r()*r())*2*Math.PI/R,k=1/(R*(.003+.012*r())),a=.12+.5*r()*r(),m=Math.min(3200,5/k|0);for(let j=0;j<m;j++)d[(p+j)%n]+=a*Math.exp(-j*k)*(Math.sin(f*j)*.55+(r()-.5));if(i%4===3)yield}},
+ function*(d,n,R){let s=9173;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(const[N,hi,lo,T0,T1,A]of STONE)for(let i=0;i<N;i++){const p=r()*n|0,h=1-Math.exp(-6.2832*(hi*(.6+.8*r()))/R),l=1-Math.exp(-6.2832*lo/R),k=1/(R*(T0+T1*r())),a=A*(.25+.75*r()*r()),m=Math.min(n>>2,5/k|0),up=R*.0006;let u=0,w=0;for(let j=0;j<m;j++){u+=h*(r()*2-1-u);w+=l*(u-w);d[(p+j)%n]+=a*Math.min(1,j/up)*Math.exp(-j*k)*(u-w)}if(N<200||i%8===7)yield}}];
+// legfeljebb ms ezredmásodpercnyi munka; igaz, amíg van hátra
+const tnow=()=>W.performance&&W.performance.now?W.performance.now():Date.now(),prep=(c,ms)=>{const t=tnow();for(let k=0;k<GEN.length;k++){const q=fin(c,k);while(q.g){if(q.g.next().done){q.g=null;break}if(tnow()-t>=ms)return true}}return false};
 const rb=(c,o,t,e,q)=>{const x=c.createBufferSource();x.buffer=rub(c);x.loop=true;x.playbackRate.value=q||1;x.connect(o);x.start(t,(t*1.37)%1.9);if(e)x.stop(e);return x};
 // v8.33: ömlő kő. Csak szűrt zajlökések (nincs benne szinusz, attól bugyborékolt): sok apró szem, kevesebb ököl nagyságú, ritkán nagy tömb; 4 mp-es, körbejátszható minta
-const SB=new WeakMap(),stone=c=>{let b=SB.get(c);if(b)return b;const R=c.sampleRate,n=R*4|0;b=c.createBuffer(1,n,R);const d=b.getChannelData(0);let s=9173;const r=()=>(s=(s*16807)%2147483647)/2147483647;
-  for(const[N,hi,lo,T0,T1,A]of STONE)for(let i=0;i<N;i++){const p=r()*n|0,h=1-Math.exp(-6.2832*(hi*(.6+.8*r()))/R),l=1-Math.exp(-6.2832*lo/R),k=1/(R*(T0+T1*r())),a=A*(.25+.75*r()*r()),m=Math.min(n>>2,5/k|0),up=R*.0006;let u=0,w=0;for(let j=0;j<m;j++){u+=h*(r()*2-1-u);w+=l*(u-w);d[(p+j)%n]+=a*Math.min(1,j/up)*Math.exp(-j*k)*(u-w)}}
-  SB.set(c,b);return b};
+const stone=c=>full(c,1);
 // [darab, felső és alsó határ (Hz), lecsengés: legkisebb és szórás (s), erő]
 const STONE=[[1500,6500,1400,.002,.006,.27],[190,2300,350,.008,.02,1.5],[26,750,90,.03,.05,3.4]];
 const sb=(c,o,t,q)=>{const x=c.createBufferSource();x.buffer=stone(c);x.loop=true;x.playbackRate.value=q||1;x.connect(o);x.start(t,(t*1.37)%3.9);return x};
@@ -87,5 +92,5 @@ const LOOP={
  grind(c,o,t){const g=gn(c,o,0),f=fl(c,g,'lowpass',3400,.7),u=os(c,gn(c,f,.28),'sawtooth',183,t),z=os(c,gn(c,f,.14),'square',366,t),q=gn(c,g,0),n=no(c,fl(c,q,'bandpass',4300,1.3),t),y=no(c,fl(c,gn(c,q,.6),'bandpass',2350,5),t);return mk(g,[u,z,n,y],(T,v,a)=>{const F=183*(1-.16*a);tg(u.frequency,F,T,.09);tg(z.frequency,F*2.01,T,.09);tg(q.gain,1.3*a,T,.05)})},
  weld(c,o,t){const g=gn(c,o,0),m=gn(c,g,.5),l=c.createGain();l.gain.value=.5;l.connect(m.gain);const q=os(c,l,'square',100,t),n=no(c,fl(c,m,'bandpass',5000,.8),t),k=rb(c,fl(c,g,'highpass',2400),t,0,2.6),u=os(c,gn(c,m,.16),'sawtooth',100,t);return mk(g,[q,n,k,u])}
 };
-W.D2I=Object.freeze({ONE,LOOP,DUR,rub});
+W.D2I=Object.freeze({ONE,LOOP,DUR,rub,stone,prep});
 })(typeof window!=='undefined'?window:globalThis);
