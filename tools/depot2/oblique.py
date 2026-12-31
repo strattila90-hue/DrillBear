@@ -1,5 +1,5 @@
 """Depó 4 képei: ugyanaz a jelenet enyhén ferde nézetben. A néző felé álló lap a helyén marad, a mélység jobbra és felfelé látszik: X = x + y·KX, Y = z + y·KD.
-Futtatás (Python 3.13, venv: bpy, pillow): python oblique.py wall|side|roof|back|tank|lift|ring [0..4]|stand [0..4]|belt [0..4]; utána oblique_pack.py. KX, KD a data/depot3.js OB.D és a data/depot2.js RIG.OB.C értékeivel azonos."""
+Futtatás (Python 3.13, venv: bpy, pillow): python oblique.py wall|side|roof|back|tank|port|lift|ring|stand|belt|hop|head [0..4]; utána oblique_pack.py. KX, KD a data/depot3.js OB.D és a data/depot2.js RIG.OB.C értékeivel azonos."""
 import sys
 MY=sys.argv[1:];sys.argv=sys.argv[:1]
 import random
@@ -157,22 +157,79 @@ def tank():
     box(w/2,-.5,w,.1,m['ru'],0,d,0);[box(x,-.2,.13,.6,m['cu'],0,d,.03) for x in(.065,w-.065)];[box(w/2,-.2,w,.6,m['cu'],y,.13,.03) for y in(-d/2+.065,d/2-.065)]
     [ball(.2+i*.26,y,.1,.035,m['br']) for i in range(10) for y in(-d/2+.065,d/2-.065)]
     c=bpy.data.cameras.new('c');c.type='ORTHO';c.ortho_scale=w;o=bpy.data.objects.new('c',c);o.location=(w/2,0,30);s.collection.objects.link(o);s.camera=o;r=s.render;r.resolution_x=220;r.resolution_y=176;r.filepath=OUT+'contT.png';r.image_settings.color_mode='RGBA';bpy.ops.render.render(write_still=True)
+def port():
+    # a gép hátsó ajtaja (v8.54): a géptestből kiálló keret; a nyílás síkja x = .3, y a mélység a gép oldalától. portO: nyitva, görgősorral, portC: leengedett redőnnyel. Számok: data/depot3.js PORT
+    X=.3;y0,y1=.42,3.02;z0,z1=3.18,5.78;a0,a1=.56,2.88;b0,b1=3.32,5.52
+    for n in 'OC':
+        reset(3,.95);soft();m=std();p=mat('pl',(.34,.33,.31),.55,.5,.1,(.2,.12,.07),ns=1.4);bl=mat('blk',(.012,.011,.01),0,.95);L=1.05;cx=X-L/2
+        box(cx,(z0+z1)/2,L,z1-z0,p,(y0+a0)/2,a0-y0,.02);box(cx,(z0+z1)/2,L,z1-z0,p,(a1+y1)/2,y1-a1,.02);box(cx,(b1+z1)/2,L,z1-b1,p,(y0+y1)/2,y1-y0,.02);box(cx,(z0+b0)/2,L,b0-z0,p,(y0+y1)/2,y1-y0,.02)
+        box(X-.95,(b0+b1)/2,.04,b1-b0,bl,(a0+a1)/2,a1-a0,0)
+        for y in(y0+.02,y1-.02):box(X,(z0+z1)/2,.1,z1-z0+.06,m['st'],y,.13,.02)
+        for z in(z0+.02,z1-.02):box(X,z,.1,.13,m['st'],(y0+y1)/2,y1-y0+.1,.02)
+        [ball(X+.05,y,z,.032,m['br']) for y in(y0+.02,y1-.02) for z in[z0+.12+i*.262 for i in range(10)]];[ball(X+.05,y,z1-.02,.032,m['br']) for y in[y0+.2+i*.244 for i in range(10)]]
+        box(X-L+.06,(z0+z1)/2,.12,z1-z0+.05,m['cu'],y0-.02,.06,.015);[ball(x,y0-.02,z,.03,m['br']) for x in(X-.86,X-.14) for z in[z0+.15+i*.33 for i in range(8)]];box(X-.5,(z0+z1)/2,.5,1.5,p,y0-.02,.05,.02)
+        for i in range(7):box(X-.9+i*.14,z1+.01,.05,.05,m['st'],(y0+y1)/2,y1-y0-.2,.01)
+        if n=='O':
+            for i in range(5):cyl((X-.08-i*.19,a0,b0+.015),(X-.08-i*.19,a1,b0+.015),.055,m['ch'],.005,20)
+            box(X-.08,b1-.05,.2,.12,m['ye'],(a0+a1)/2,a1-a0,.02)
+        else:
+            for i in range(12):box(X-.06,b0+.09+i*(b1-b0)/12,.07,(b1-b0)/12-.018,m['st'] if i else m['ye'],(a0+a1)/2,a1-a0,.02)
+        lamp(X+2.2,1.2,5.2,46,(1,.82,.6),.6);ob('port'+n,-.9,3.0,2.35,6.75,80)
+def hop():
+    # a garat, alján a törőházzal (v8.54): a tölcsér szája z = 3.4; a ház homloklapján ablak, a két hengert a játék rajzolja bele (data/depot3.js CRUSH)
+    import bmesh
+    k=tippler.k;reset(3,.85);m=std();b=m['bd'];n=64;bm=bmesh.new();V=[[bm.verts.new((math.cos(math.tau*i/n)*r,math.sin(math.tau*i/n)*r,z)) for i in range(n)] for r,z in((1.75,3.4),(1.72,2.75),(.84,2.16),(.84,1.9))]
+    for a,c in zip(V,V[1:]):[bm.faces.new((a[i],a[(i+1)%n],c[(i+1)%n],c[i])) for i in range(n)]
+    me=bpy.data.meshes.new('s');bm.to_mesh(me);o=bpy.data.objects.new('s',me);bpy.context.scene.collection.objects.link(o);o.data.materials.append(b);[setattr(q,'use_smooth',True) for q in me.polygons];o.modifiers.new('e','EDGE_SPLIT');o.modifiers.new('t','SOLIDIFY').thickness=.07
+    for z,r in((3.4,1.8),(2.75,1.76)):tor(0,0,z,r,.07,m['cu'] if z>3 else m['st'],'z')
+    [ball(math.cos(a)*1.78,math.sin(a)*1.78,z,.045,m['br']) for z in(3.22,2.93) for a in[math.pi*(1+(i+.5)/16) for i in range(16)]]
+    if 'gl' in m:tor(0,0,3.07,1.79,.03,m['gl'],'z')
+    if k>=2:
+        for i in range(8):a=math.pi*(1+(i+.5)/8);cyl((math.cos(a)*1.66,math.sin(a)*1.66,2.66),(math.cos(a)*.92,math.sin(a)*.92,2.17),.05,m['cu'],.01,12)
+    for a in(.6,2.54,3.74,5.68):x,y=math.cos(a)*1.85,math.sin(a)*1.85;box(x,1.4,.2,2.8,m['st'],y,.2,.03);box(x,.05,.5,.1,m['dk'],y,.5,.02)
+    # a ház: homloklapja y = -.8, a mélység itt is jobbra dől
+    O0=objs();f=-.8;w,z0,z1=1.02,1.0,2.18;q=(-.75,.75,1.294,2.034)
+    for x0,x1 in((-w,q[0]),(q[1],w)):box((x0+x1)/2,(z0+z1)/2,x1-x0,z1-z0,b,f+.75,1.5,.02)
+    box(0,(z0+q[2])/2,1.52,q[2]-z0,b,f+.75,1.5,.01);box(0,(q[3]+z1)/2,1.52,z1-q[3],b,f+.75,1.5,.01);box(0,1.66,1.52,.8,mat('blk',(.012,.011,.01),0,.95),f+.8,.05,0)
+    for x in(q[0]-.05,q[1]+.05):box(x,1.664,.1,.94,m['cu'],f-.02,.07,.015)
+    for z in(q[2]-.05,q[3]+.05):box(0,z,1.7,.1,m['cu'],f-.02,.07,.015)
+    [ball(sx*(w-.09),f-.02,z0+.1+i*.196,.03,m['br']) for sx in(-1,1) for i in range(6)];box(0,z0+.02,2*w+.12,.09,m['st'],f+.75,1.6,.02);box(0,z1,2*w+.12,.09,m['st'],f+.75,1.6,.02)
+    box(w+.16,1.5,.34,.5,m['st'],f+.6,.6,.04);cyl((w+.16,f+.3,1.5),(w+.16,f+.12,1.5),.17,m['cu'],.02);box(0,.92,1.1,.16,m['ru'],f+.75,1.1,.02)
+    bpy.context.view_layer.update();S=Matrix.Identity(4);S[0][1]=KX;S[0][3]=-KX*f
+    for o in objs()-O0:o.data.transform(S@o.matrix_world);o.matrix_world=Matrix.Identity(4)
+    lview('hopO%d'%k,-2.2,-.7,2.2,4.1,85)
+def head():
+    # zárt átadófej a szalag végén (v8.54): a dob és az átesés burkolata, karimája a siló tetejének gallérján ül. A homloklap síkja y = -.75; a siló közepe a képen x = 16.4
+    k=tippler.k;reset(3,.9);m=std();b=m['bd'];c=16.4-.75*KX;f=-.75
+    bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;me=o.data;P=((15.35,5.98),(16.98,5.98),(16.98,7.02),(16.5,7.42),(15.35,7.1));import bmesh
+    bm=bmesh.new();A=[bm.verts.new((x,f,z)) for x,z in P];B=[bm.verts.new((x,-f,z)) for x,z in P];bm.faces.new(A);bm.faces.new(B[::-1]);[bm.faces.new((A[(i+1)%5],A[i],B[i],B[(i+1)%5])) for i in range(5)];bm.normal_update();bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);fin(o,b,.04)
+    for i in range(5):
+        p,q=P[i],P[(i+1)%5];cyl((p[0],f-.01,p[1]),(q[0],f-.01,q[1]),.05,m['cu'],.01,12)
+        for j in range(1,6):u=j/6;ball(p[0]+(q[0]-p[0])*u,f-.05,p[1]+(q[1]-p[1])*u,.028,m['br'])
+    for x in(15.72,16.7):box(x,6.55,.09,1.05,m['st'],f-.02,.07,.015)
+    box(15.33,6.42,.05,.8,m['ru'],0,1.36,0);[box(15.29,6.4,.03,.74,m['dk'],-.6+i*.17,.14,.005) for i in range(8)]   # gumifüggöny a szalag belépésénél
+    cyl((16.2,f-.16,6.55),(16.2,f+.02,6.55),.4,m['st'],.02,40);cyl((16.2,f-.2,6.55),(16.2,f-.14,6.55),.13,m['br'],.01)   # a dob csapágyháza, előtte forog a kerék
+    if 'gl' in m:tor(16.2,f-.17,6.55,.4,.025,m['gl']);box(16.2,7.02,1.1,.05,m['gl'],f-.03,.04,.01)
+    cyl((c,0,5.9),(c,0,6.06),.86,m['cu'],.02,64);cyl((c,0,5.62),(c,0,5.92),.84,b,.02,64);cyl((c,0,5.62),(c,0,5.74),1.02,m['st'],.02,64)
+    [ball(c+math.cos(a)*.95,math.sin(a)*.95,5.76,.035,m['br']) for a in[math.pi*(1+(i+.5)/14) for i in range(14)]]
+    cyl((15.9,.1,7.15),(15.9,.1,7.75),.09,m['st'],.01);cyl((15.9,.1,7.72),(15.9,.1,7.8),.17,m['cu'],.02)   # szellőző
+    cyl((16.98,f+.3,6.5),(17.02,f+.3,6.5),.2,m['cu'],.01);ob('head%d'%k,14.9,5.3,17.9,8.2,85,f)
 def lift():
     # az emelő oszlopai és kocsija, külön a hátsó (B) és az elülső (F) fele: köztük áll a tartály
-    reset(3,.9);m=std();B=[];F=[]
+    k=tippler.k;reset(3,.9);m=std();B=[];F=[]
     for x in(-1.72,1.72):
         for y,t in((-1.05,F),(1.05,B)):t.append(box(x,3.3,.2,6.6,m['st'],y,.2,.03));t+=[ball(x,y-.12,.35+i*.4,.03,m['br']) for i in range(16)];t.append(cyl((x,y,6.6),(x,y,6.75),.2,m['cu'],.02));t.append(cyl((x,y-.23,.2),(x,y-.23,2.2),.13,m['cu'],.02));t.append(box(x,.1,.6,.2,m['dk'],y,.7,.03))
         for i in range(6):B.append(cyl((x,-1.05,.7+i*1.1),(x,1.05,(.7+i*1.1)+(.55 if i%2 else -.35)),.05,m['st'],.01,8))
         B.append(box(x,.08,.3,.16,m['dk'],0,2.1,.03))
     B.append(cyl((-1.72,1.05,6.5),(1.72,1.05,6.5),.08,m['st'],.01));F0,B0=set(F),set(B)
-    ob('mastB1',-2.1,0,2.8,7.5,80,-1.15,B0);only(objs());ob('mastF1',-2.1,0,2.8,7.5,80,-1.15,F0)
+    ob('mastB%d'%k,-2.1,0,2.8,7.5,80,-1.15,B0);only(objs());ob('mastF%d'%k,-2.1,0,2.8,7.5,80,-1.15,F0)
     reset(3,.9);m=std();B=[];F=[]
     for z in(0,2.1):
         F.append(box(0,z-.12,3.2,.24,m['ye'],-.96,.12,.03));B.append(box(0,z-.14,3.2,.2,m['st'],.06,1.9,.04));B.append(box(0,z-.12,3.2,.24,m['ye'],.96,.1,.03));B+=[cyl((-1.4+i*.35,-.86,z+.02),(-1.4+i*.35,.9,z+.02),.075,m['ch'],.005) for i in range(9)]
         F+=[ball(-1.45+i*.29,-1.03,z-.12,.04,m['dk']) for i in range(11)]
     for x in(-1.52,1.52):
         for y,t in((-.95,F),(.95,B)):t.append(box(x,.95,.14,2.1,m['st'],y,.14,.02))
-    F0,B0=set(F),set(B);ob('deckB1',-1.75,-.3,2.45,2.85,90,-1.02,B0);only(objs());ob('deckF1',-1.75,-.3,2.45,2.85,90,-1.02,F0)
+    F0,B0=set(F),set(B);ob('deckB%d'%k,-1.75,-.3,2.45,2.85,90,-1.02,B0);only(objs());ob('deckF%d'%k,-1.75,-.3,2.45,2.85,90,-1.02,F0)
 def ring():
     # elülső és hátsó gyűrű szemből (a játék forgatja), az őket összekötő rúd ferdén: nyolc példányban forog velük
     k=tippler.k
@@ -196,7 +253,7 @@ def stand():
         B+=[cyl((sx*gx,-.95,gz),(sx*gx,.95,gz),.09,m['ch'],.01),cyl((sx*(b-.1),-1.12,3.1),(sx*(b-.1),1.12,3.1),.08,m['st'],.01),cyl((sx*(b+.05),-1.12,.6),(sx*(b-.08),1.12,3.0),.05,m['st'],.01,8),cyl((sx*(b-.08),-1.12,3.0),(sx*(b+.05),1.12,.6),.05,m['st'],.01,8)]
     x,z=b+.12,3.75;F+=[box(x-.15,z-.45,.9,.14,m['dk'],-1.3,.6,.02),cyl((x,-1.6,z),(x,-.4,z),.42,m['bd'],.04),cyl((x,-1.66,z),(x,-1.58,z),.29,m['cu'],.03)]+[ball(x+math.cos(a)*.36,-1.6,z+math.sin(a)*.36,.03,m['br']) for a in[i*math.tau/8 for i in range(8)]]
     if 'gl' in m:F.append(cyl((x,-1.7,z),(x,-1.65,z),.11,m['gl'],.01))
-    F0,B0=set(F),set(B);ob('standB%d'%k,-2.9,-.1,3.7,5.8,76,-1.25,B0);only(objs());ob('standF%d'%k,-2.9,-.1,3.7,5.8,76,-1.25,F0)
+    F0,B0=set(F),set(B);ob('standB%d'%k,-2.9,-.1,3.7,6.6,76,-1.25,B0);only(objs());ob('standF%d'%k,-2.9,-.1,3.7,6.6,76,-1.25,F0)
 def belt():
     # a ferde szalag: mélységgel, védőkorláttal; a szalag síkja és vége ugyanott, mint eddig (yard.beltb)
     k=tippler.k;import yard;P=Vector((6.8,0,.8));Q=Vector((16.2,0,6.5));d=Q-P;L=d.length;reset(3,.85);m=std()
@@ -210,7 +267,7 @@ def belt():
     for x in(-.2,L+.2):cyl((x,-.6,0),(x,.6,0),.22,m['dk'],.03)
     for i in range(16):x=.35+i*.74;ball(x,-.67,.02,.045,m['br'])
     if 'gl' in m:cyl((0,-.68,-.62),(L,-.68,-.62),.03,m['gl'],0,10)
-    X=d.normalized();Yv=Vector((0,1,0));Zv=X.cross(Yv);R=Matrix((X,Yv,Zv)).transposed().to_4x4();R.translation=P;yard.group(R);ob('beltO%d'%k,5.8,-.6,17.2,8.3,60,-.6)
+    X=d.normalized();Yv=Vector((0,1,0));Zv=X.cross(Yv);R=Matrix((X,Yv,Zv)).transposed().to_4x4();R.translation=P;yard.group(R);ob('beltO%d'%k,5.8,-.6,17.2,8.3,80,-.6)
 if __name__=='__main__':
     J=[]
     for a in MY:

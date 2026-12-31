@@ -36,6 +36,13 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.54 – a more precise Depot
+
+- **Back door:** the tank now rolls out through a framed door at the back of the machine instead of sliding through its side.
+- **Emptying:** the ore pours over the lower edge of the tank, at its natural slope angle, and falls into the hopper.
+- **Conveyor and silo:** a closed transfer head joins them; the crusher rollers now turn inside a housing under the hopper.
+- **One look:** hopper, crusher, lift and transfer head follow the same five upgrade looks as the conveyor, with sharper pictures.
+
 ## What's new in v8.53 – smoother page changes
 
 - **Workshop and Depot:** the picture of your machine is now prepared in short steps, so opening these pages should hold up the game for a much shorter time.

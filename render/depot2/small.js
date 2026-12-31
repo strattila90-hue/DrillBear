@@ -2,12 +2,12 @@
 (function(W){
 'use strict';
 const K=W.D2K,D=W.DYDATA,U=W.D2P;if(!K||!D||!U)return;
-const O=D.POST,B=D.BIRDS,F=D.FURN,SX=W.DEPOT2.SCENE.SILO_X,PX=[-2.7,-2.2,1.35,2.2,2.7],TAP=[-5.1,8.05],BX=-2.55/* a kohász kokszkosara */,{sm,cl,hs}=K;
+const O=D.POST,B=D.BIRDS,F=D.FURN,SX=W.DEPOT2.SCENE.SILO_X,PB=B.AT,TAP=[-5.1,8.05],BX=-2.55/* a kohász kokszkosara */,{sm,cl,hs}=K;
 let wx=O.SMELT[0];
 W.D2M={
  // felszállás után elrepülnek, majd egyenként visszatérnek
- birds(){if(!K.on(SX,5))return;const t=W.DLV.bird;for(let i=0;i<B.N;i++){const x0=SX+PX[i],d=i<2?-1:1,s=t-i*.13,bk=B.T_BACK+i*1.3;if(s<0||t>bk+3){const u=(K.T*.6+hs(i)*9)%5,h=u<.4?Math.sin(u/.4*Math.PI)*.05:0;K.pic('bird0',x0,B.Y+h,i%2===0);continue}
-   const r=t>bk?bk+3-t:s;if(r>7)continue;const g=t>bk?-d:d,x=x0+d*B.V*r*(.5+r*.14),y=B.Y-1.5*r-.4*r*r+.12*Math.sin(K.T*13+i);K.pic((K.T*7+i*.4)%1<.5?'bird1':'bird2',x,y,g<0)}},
+ birds(){if(!K.on(SX,5))return;const t=W.DLV.bird;for(let i=0;i<B.N;i++){const x0=SX+PB[i*2],y0=PB[i*2+1],d=i<2?-1:1,s=t-i*.13,bk=B.T_BACK+i*1.3;if(s<0||t>bk+3){const u=(K.T*.6+hs(i)*9)%5,h=u<.4?Math.sin(u/.4*Math.PI)*.05:0;K.pic('bird0',x0,y0+h,i%2===0);continue}
+   const r=t>bk?bk+3-t:s;if(r>7)continue;const g=t>bk?-d:d,x=x0+d*B.V*r*(.5+r*.14),y=y0-1.5*r-.4*r*r+.12*Math.sin(K.T*13+i);K.pic((K.T*7+i*.4)%1<.5?'bird1':'bird2',x,y,g<0)}},
  cat(){const c=O.CAT;if(!K.on(c[0],1))return;const x=K.x,s=1+.025*Math.sin(K.T*1.6);K.shade(c[0]-.4,c[1]-.1,.85,.2,.5);x.save();x.translate(c[0],c[1]);x.scale(1,s);K.pic2('cat');x.restore()},
  wash(){const a=O.WASH[0],b=O.WASH[1];if(!K.on(a+2,3))return;const x=K.x;x.save();x.translate(a,b);x.transform(1,0,K.calm?0:.018*Math.sin(K.T*1.1),1,0,0);x.scale(.72,.72);K.line(-.1,.03,3.75,.03,.05,'#c9b48c');K.pic2('wash');x.restore()},
  // kohász: kokszot lapátol a tűzre; az olvasztás végén hosszú rúddal mintát vesz, megnézi, és int a csapoláshoz

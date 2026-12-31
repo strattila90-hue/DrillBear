@@ -44,7 +44,7 @@ W.DYDATA=F({
   SIGNAL:28.35,SIGNALMAN:26.75,WASH:F([-12.03,4.2]),CAT:F([-6.2,13.24])
  }),
  SIGNAL:F({T_PULL:.7,T_ARM:.8,UP:.79}),        // a jelzőőr előbb húz, a kar utána emelkedik (rad)
- BIRDS:F({N:5,T_BACK:26,V:3.4,Y:-6.06}),       // galambok a siló korlátján; induláskor felszállnak, ennyi idő múlva visszatérnek
+ BIRDS:F({N:5,T_BACK:26,V:3.4,AT:F([-.92,-7.17,-.62,-7.25,1.35,-6.06,2.2,-5.9,2.7,-5.68])}),// galambok az átadófej tetején és a siló korlátjának hátsó ívén (x a siló tengelyétől, y; páronként); induláskor felszállnak, ennyi idő múlva visszatérnek
  // ---- nagyítás ----
  ZOOM:F({MAX:2,WHEEL:.0016,WHEEL_MAX:240,T_SNAP:.32,T_SHARP:.2,PAD:.08,DBL_MS:290,DBL_PX:34,HINT:3}),
  // ---- a figura részei az assets/depot2/man.webp lapon (tools/depot2/man.py írja ki): x, szélesség, magasság, csukló (x, y), a másik csukló (x, y) ----

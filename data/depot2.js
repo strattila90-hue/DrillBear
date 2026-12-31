@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 const F=Object.freeze;
-const N=['wa','wau','wb','wbu','ws','wd','crod','load','hop','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','apron','side','roof','mback','mud'];
+const N=['wa','wau','wb','wbu','ws','wd','crod','load','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','apron','side','roof','mback','mud'];
 for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
  ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0

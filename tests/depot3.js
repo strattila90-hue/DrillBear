@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 module.exports=({group,t,eq,near,ok})=>{
 group('Depó 3) csere, körbuktató, guruló vonat');
-const sb={Math,Number,Object};vm.createContext(sb);for(const f of['data/units.js','data/physics.js','data/depot2.js','data/depot3.js','core/game/depotswap.js'])vm.runInContext(rd(f),sb,{filename:f});
+const sb={Math,Number,Object};vm.createContext(sb);for(const f of['data/units.js','data/physics.js','data/depot2.js','data/depot3.js','core/game/depotpour.js','core/game/depotswap.js'])vm.runInContext(rd(f),sb,{filename:f});
 const A=sb.SWPC,D=sb.DEPOT3,fin=Number.isFinite,BAD=[0,-1,NaN,Infinity,-Infinity,undefined];
 const run=(m,dt,go=true)=>{const s=A.make();ok(A.start(s,m));let T=0,free=0,ev=0,p=0,max=0;for(let i=0;i<1e5&&A.busy(s);i++){A.step(s,dt,go);T+=dt;ev|=s.ev;ok(s.p>=p,'a kő nem folyik vissza');p=s.p;max=Math.max(max,s.a);if(!free&&s.ev&A.EV.FREE)free=T}return{T,free,ev,s,max}};
 t('csere: a gép 5 mp-en belül szabad, könnyű és nehéz tartállyal is; a buktató utána magától végigmegy, minden esemény egyszer jön',()=>{for(const m of[0,600,3e5,1e12]){const r=run(m,1/60);ok(r.free>3&&r.free<5,m+': '+r.free);near(r.free,A.wait(m)+D.SWAP.T_VALVE/2,.1);ok(r.T<16,'teljes kör '+r.T);eq(r.ev,63);eq(r.s.p,1);near(r.max,D.RING.END,1e-9);ok(A.ready(r.s));eq([r.s.sl,r.s.lf,r.s.st,r.s.a],[0,0,0,0])}});
