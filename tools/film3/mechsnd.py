@@ -26,7 +26,8 @@ def hiss(at,L=.7,g=1,pan=0):
   n=int(L*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1800,9000);put(x/x.std()*np.exp(-q/(L*.3))*np.minimum(1,q/.012),at,.1*g,pan)
 def beat(at,g=1):
   for o,a in((0,1),(.3,.72)):put(thud(44,.13),at+o,.95*g*a)
-beat(.25,.8)
+PART=os.environ.get('PART')=='1'# a teljes filmhez: szívverés és zene nélkül
+if not PART:beat(.25,.8)
 # fogaskerekek: kapcsoló, motor, fogankénti kattanás a valódi szögsebességből
 a=T['gear'];click(a+.06,1.5,1500);click(a+.13,1,2300);hyd(a+.3,a+2.4,.35,110,420)
 F=J['gear']['mv']['drill'];an=np.unwrap([np.arctan2(m[6],m[5]) for m in F])*1.6;an=abs(an-an[0]);step=2*np.pi/12;k=1
@@ -48,7 +49,7 @@ a=T['head'];click(a+.3,1.6,900,2);slam(a+.48,.5,260,0,10)
 n=int((CUT-a-.5)*R);q=np.arange(n)/R;w=np.where(q<2.6,1.86*q*q/2.6,4.836);ph=np.cumsum(w)/R*6;u=np.clip(q/2.9,0,1)
 r=lp(rng.normal(0,1,n),130);r/=r.std();g2=bp(rng.normal(0,1,n),300,1500);g2/=g2.std();e2=bp(rng.normal(0,1,n),2200,6500);e2/=e2.std();am=.55+.45*np.cos(ph)
 fade=np.minimum(1,(n/R-q)/.012);put((r*(.05+.2*u**1.5)*(.7+.3*am)+g2*.085*u**2*am+e2*.03*u**3*am**2)*np.minimum(1,q/.2)*fade,a+.5)
-beat(CUT+.75,1)
+if not PART:beat(CUT+.75,1)
 # orgona és óra
 hz=lambda m:440*2**((m-69)/12)
 def chord(c,s,b,g,h):
@@ -56,12 +57,12 @@ def chord(c,s,b,g,h):
   e=np.clip((t-s+.2)/1,0,1)*np.clip((b+.25-t)/.5,0,1)
   for m in c:
     for k,v in((1,1),(2,.5),(3,.16),(4,.22),(6,.07))[:h]:mus+=e*g*v*np.sin(2*np.pi*hz(m)*k*t+m*k)*(.03 if m<50 else .02)
-chord([36,48],1.2,6.1,.6,2);chord([36,48,60,63],6.1,8.5,.8,3);chord([39,51,58,63,67],8.5,12.1,1,4);chord([35,47,59,62,67,71],12.1,CUT-.25,1.5,5);mus*=np.clip((CUT-t)/.01,0,1)
+chord([36,48],1.2,6.1,.6,2);chord([36,48,60,63],6.1,8.5,.8,3);chord([39,51,58,63,67],8.5,12.1,1,4);chord([35,47,59,62,67,71],12.1,CUT-.25,1.5,5);mus*=0 if PART else np.clip((CUT-t)/.01,0,1)
 bt=60/104
 for i in range(int((CUT-1.2)/bt)):click(1.2+i*bt,.3,3100,5,.4*(-1)**i)
 s=dry+mus[:,None]*(.6+.9*np.clip((t-6)/8,0,1))[:,None];o=[]
 for c in(0,1):
   q=np.arange(int(2.4*R))/R;r=np.random.default_rng(20+c);ir=lp(r.normal(0,1,len(q))*np.exp(-q*2.6),3600);ir/=np.sqrt((ir**2).sum());o.append(s[:,c]+.3*fftconvolve(s[:,c],ir)[:N])
 o=np.stack(o,1);o*=np.clip((D-t)/.6,0,1)[:,None];pk=np.percentile(abs(o),99.95);o=np.tanh(o/pk*1.15)*.86
-w=wave.open('mech.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes(np.int16(o*32767).tobytes());w.close()
+w=wave.open('mech_resz.wav' if PART else 'mech.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes(np.int16(o*32767).tobytes());w.close()
 for i in range(0,18,1):print(i,round(20*np.log10(1e-6+np.sqrt((o[i*R:(i+1)*R]**2).mean())),1),end=' | ')
