@@ -41,6 +41,7 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **Back door:** the tank now rolls out through a framed door at the back of the machine instead of sliding through its side.
 - **Emptying:** the ore pours over the lower edge of the tank, at its natural slope angle, and falls into the hopper.
 - **Conveyor and silo:** a closed transfer head joins them; the crusher rollers now turn inside a housing under the hopper.
+- **Firm footing:** machines, carts and workers now all stand on the roof, with proper feet and shadows.
 - **One look:** hopper, crusher, lift and transfer head follow the same five upgrade looks as the conveyor, with sharper pictures.
 
 ## What's new in v8.53 – smoother page changes

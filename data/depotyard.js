@@ -34,7 +34,7 @@ W.DYDATA=F({
   CART:2.2,CART_X:-1.35,SACK:-2.15, // az ócskavas-kocsi és a lemezhordó helye az állványhoz képest
   HATCH:-5.2,TIP_X:-3.95,T_TIP:3.4,T_LOAD:1.6,
   STACK:-12.9,SACK_X:-11.35,PER:7,// a kész lemezek rakata; egy oszlopban ennyi
-  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.24,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
+  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.16,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
  }),
  // ---- a többi ember és tárgy helye ----
  POST:F({

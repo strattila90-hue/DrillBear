@@ -7,7 +7,7 @@ const C=D.SCENE,L=D.LIFT,V=Q.VIEW,H=Q.SWAP.H,PO=W.PORC,PX=C.CRADLE_X,HX=C.HOP_X,
 const BX0=C.BIN_IN,BXD=PX-CW/2,BXR=V.X-CW/2,YR=V.Y+V.BIN;// a tartály bal széle a gépben, az emelőn, a gyűrűben; az alja a gyűrűben
 const cur={s:-1,b:-1};let lvl=-1,door=0,cr=0,bk='',bt=0,bf=false,got=0;// a látható fokozat; siló szintje, rekeszajtó, törőhenger szöge; fejlesztés: mi, mióta, megvolt-e a csere
 const tier=k=>A3.look(Q.LOOK[k],DEP.lvl(k));
-const OD=Q.OB.D,TX=OD[0]*Q.OB.TANK,TY=OD[1]*Q.OB.TANK,RX=OD[0]*Q.OB.RING,RY=OD[1]*Q.OB.RING;// a tartály és a gyűrű mélysége a képen
+const OD=Q.OB.D,TX=OD[0]*Q.OB.TANK,TY=OD[1]*Q.OB.TANK,RX=OD[0]*Q.OB.RING,RY=OD[1]*Q.OB.RING,SK=OD[0]/OD[1];// a tartály és a gyűrű mélysége a képen
 /* egy tartály: x a bal széle, y az alja, k a benne lévő kő (0..1); e: a mélység látható része, a: a vászon elforgatása. A homloklap mögött csak a néző felé eső
    oldalak látszanak: a mélység iránya a képen állandó, ezért forgás közben mindig más lap fordul elő */
 function bin(x0,y0,k,e,a){const x=K.x,G=W.D2G,c=Math.cos(a),n=Math.sin(a),u=e*(TX*c+TY*n),v=e*(TY*c-TX*n),b=G.side,t=G.top,h=L.HT;x.save();x.translate(x0,y0-h);
@@ -50,9 +50,9 @@ const D2L=W.D2L={cur,
  // a kő a tartály alsó peremén ömlik ki, és szabadon esik a garatba (core/game/depotpour.js); minden kő onnan indult, ahol a perem az indulásakor járt. Esés közben a sugár összeszűkül
  pour(a,om){const n=C.CHUNKS,T=Q.POUR.T,ym=HY+.3-V.Y;let m=0;for(let i=0;i<n;i++){const t=((i*.618+K.T/T)%1)*T;PO.at(J,a,om,t);if(!(J.f>0)||hs(i+33)>.25+.75*J.f||J.y>ym)continue;m++;const c=1-.45*t/T,z=.5+(hs(i+140)-.5)*.8*c,q=(hs(i+77)-.5)*.45*c;K.ck(i,V.X+J.x+q+z*TX,V.Y+J.y+q*.5+z*TY,.09+(i%4)*.034)}
   if(m>4&&Math.random()<.45){const q=Math.random()<.5?-1:1;K.emit(HX+q*(.9+Math.random()*.7),-3.5,q*(.4+Math.random()*1.2),-.6-Math.random()*.8,1.7,.5,K.calm?0:2)}},
- hopBack(){K.lap('w'+cur.b,'hop',HX-2.2,-4.1,4.4,4.8);const h=W.DLF.hv;if(h>.01)for(let i=0;i<44;i++){const e=hs(i)*K.TAU,q=Math.sqrt(hs(i+50));K.ck(i,HX+Math.cos(e)*q*1.4,HY+.5-.45*Math.sqrt(h)+Math.sin(e)*q*.3-(1-q)*.35*h,.15)}},
+ hopBack(){K.lap('w'+cur.b,'hop',HX-2.2,-4.1,4.4,4.8);const h=W.DLF.hv;if(h>.01)for(let i=0;i<44;i++){const e=hs(i)*K.TAU,q=Math.sqrt(hs(i+50));K.ck(i,HX+Math.cos(e)*q*1.4+Math.sin(e)*q*.3*SK,HY+.5-.45*Math.sqrt(h)+Math.sin(e)*q*.3-(1-q)*.35*h,.15)}},
  // a garat elülső fele: a szájnyílás fölötti anyagot nem takarja; alján, a törőház ablakában a két henger
- hopFront(dt){const x=K.x,F=W.DLF,k='w'+cur.b,q=Q.CRUSH,on=F.hv>0&&!F.stall;x.save();x.beginPath();x.rect(HX-3,HY,6,9);x.ellipse(HX,HY,1.7,.44,0,0,Math.PI);x.clip('evenodd');K.lap(k,'hop',HX-2.2,-4.1,4.4,4.8);x.restore();if(on)cr+=dt*4;
+ hopFront(dt){const x=K.x,F=W.DLF,k='w'+cur.b,q=Q.CRUSH,on=F.hv>0&&!F.stall;x.save();x.beginPath();x.rect(HX-3,HY,6,9);x.transform(1,0,SK,1,-SK*HY,0);x.ellipse(HX,HY,1.7,.44,0,0,Math.PI);x.transform(1,0,-SK,1,SK*HY,0);x.clip('evenodd');K.lap(k,'hop',HX-2.2,-4.1,4.4,4.8);x.restore();if(on)cr+=dt*4;
   x.save();x.beginPath();x.rect(HX-q.W/2,q.Y-q.H/2,q.W,q.H);x.clip();if(on)for(let i=0;i<9;i++){const u=(hs(i+3)+K.T*1.6)%1;K.ck(i,HX+(hs(i+20)-.5)*.5*(1.6-u),q.Y-q.H*.62+u*q.H*1.2,.1)}
   for(let i=-1;i<2;i+=2){x.save();x.translate(HX+i*q.DX,q.Y);x.rotate(-i*cr);K.lap(k,'crush',-q.S/2,-q.S/2,q.S,q.S);x.restore()}x.restore();if(on&&Math.random()<dt*7)K.emit(HX,-.75,(Math.random()-.5)*.8,-.3,1,.3,0)},
  belt(){const x=K.x,F=W.DLF;x.save();x.translate(A[0],A[1]);x.rotate(BA);const st=.21,o=F.bp%st;if(F.b0<1)for(let a=o;a<BL-.1;a+=st){const u=a/BL,n=Math.round((a-F.bp)/st);if(F.b0<u&&u<F.b1){K.ck(n*3,a,-.13,.12);K.ck(n*5+1,a+.1,-.22-.06*(n&1),.1)}}

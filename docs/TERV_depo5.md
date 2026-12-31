@@ -38,3 +38,5 @@ Képkockánként nincs új foglalás, a kövek száma nem nő. A lapok legfeljeb
 ## Megvalósítva (v8.54)
 Eltérések a tervtől: a sugár rajza a `render/depot2/lift.js` `pour` függvényében maradt, külön fájl nem kellett; a siló külön lapon (`t0..t4`), minden más a `w0..w4` lapon van; a hátfal új képe helyett a hátsó ajtó kerete kapott képet, a letört élt a meglévő lemezkép borítja; a galambok az átadófejre és a korlátra kerültek; a kő a mozgó perem sebességének 70%-át viszi magával, így a garatba esik.
 Rajzolási műveletek egy képkockán, előtte / utána: alaphelyzet 255 / 256, ömlés 564 / 516, kigördülés 319 / 328. A képkocka ideje szoftveres rajzolással, 3–3 futásból: a különbség a futások szórásán belül van.
+
+Tulajdonosi kiegészítés: a szerkezetek lába és a tető rajza egységes. A tető előrébb ér, a garat és a szalag lábai a közös ferde nézetben állnak, a szalag alsó vége lábat kapott, minden talp alatt sütött árnyék van, a tető képe 56 helyett 72 képpont/m.

@@ -17,7 +17,7 @@ W.DEPOT2=F({
   GRAIN:F([-3.05,4.55,1.72]),           // a siló ablaka: teteje, alja, szélessége
   BIN_IN:-4.1,BIN_Y:-3.42,DECK_Y:-3.35, // a tartály hátulja a gépben, alja a gépben és a bölcsőn
   CHUNKS:160,ARR:F([-20,3.4]),          // zúduló kövek száma; a gép ennyi méterről ennyi mp alatt tolat be
-  OPS:F([4.35,1.16,5.15,1.24]),OPS_T:3.6,OPS_X:-5.4,// a két kezelő útja az ajtótól (x), a helye (y) és a séta ideje
+  OPS:F([4.35,1.08,5.15,1.15]),OPS_T:3.6,OPS_X:-5.4,// a két kezelő útja az ajtótól (x), a helye (y) és a séta ideje
   MOLD:F([2.9,4.35,5.8,7.25]),LADLE_Y:5,TAP_X:-.25,T_TAP:8,T_CARRY:2.5,T_CAST:10.5 // öntöde: formák, az üst pereme, a csapolás helye; a csapolás utáni szakaszok (s); a teljes kör: data/depotyard.js FURN
  }),
  // ---- kamera (v8.09): a kép kitölti a helyét; a nagyítás akkora, hogy legalább W x H méter (v8.20: telefonon 21,5 helyett 27 m, hogy a garat rögtön látszódjon) látsszon, de szélességben legfeljebb W_MAX ----

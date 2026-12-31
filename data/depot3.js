@@ -26,6 +26,8 @@ W.DEPOT3=F({
   contS:F([0,0,176,140]),contT:F([180,0,180,144]),portO:F([0,152,260,300]),portC:F([268,152,260,300])}),
  // v8.45: enyhén ferde nézet (tools/depot2/oblique.py KX, KD): egy méter mélység képe jobbra és felfelé; a tartály, illetve a két gyűrű távolsága a mélységben (m)
  OB:F({D:F([.3,-.268]),TANK:2.2,RING:2.24}),
+ // a gépek talpai a tetőn, hátulról előre: közép x, y, szélesség (m)
+ FEET:F([1.14,-0.59,0.7,5.11,-0.64,1,5.58,-0.58,0.55,4.58,-0.59,0.7,9.91,-0.64,1,8.64,-0.58,0.55,7.7,-0.32,0.45,9.3,-0.32,0.45,0.51,-0.03,0.75,4.44,-0.03,1.05,4.96,0,0.6,3.95,-0.03,0.75,9.24,-0.03,1.05,8.02,0,0.6,7.6,0,0.45,9.2,0,0.45]),
  // a gyűrű közepe a jelenetben (m), a képe és az állványáé; a tartály helye a gyűrűben; a garat ennyi idő alatt fogy ki láthatóan (s); a vásárlás jelenete: ennyi idő múlva cserélődik a rész, ennyi a teljes (s)
  VIEW:F({X:6.8,Y:-6.6,R:2.2,BAR:1.95,BIN:.95,T_HOP:3.4,BUY:F([.8,2.6])})
 });

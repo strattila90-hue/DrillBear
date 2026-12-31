@@ -37,10 +37,11 @@ def con(n,col,sc=.35,ns=5):
 def soft():
     s=bpy.context.scene;s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.25
 def bulb(x,y,z,m):cyl((x,y+.5,z+.35),(x,y,z+.35),.045,m['dk']);cyl((x,y,z),(x,y,z+.38),.34,m['cu'],.01,32,.07);ball(x,y,z-.02,.13,mat('blb',(1,.78,.45),emit=6))
+YF=-3.5   # a tető elülső széle (v8.54): az állvány, a kocsik, a pihenő is a tetőn áll, nem a szegély előtt
 def dirt(X0,X1,PER=24.6,d=.05):
     """homok és sár a tetőn: valódi domborzat. A fal tövében összehordott bucka, a láncok kinyomott sara bordanyommal, talicska két kereke, a garat körül kihullott anyag; ahol a magasság 0 alatt van, a beton látszik. A PER szerint ismétlődik (a játék 24,6 m-enként rakja egymás mellé)"""
     import numpy as np
-    rng=np.random.default_rng(5);nx=int((X1-X0)/d)+1;ny=int(10.45/d)+1;x=np.linspace(X0,X1,nx)[None,:];y=np.linspace(-1.12,9.33,ny)[:,None];u=2*np.pi*x/PER
+    rng=np.random.default_rng(5);nx=int((X1-X0)/d)+1;ny=int((9.33-YF-.1)/d)+1;x=np.linspace(X0,X1,nx)[None,:];y=np.linspace(YF+.1,9.33,ny)[:,None];u=2*np.pi*x/PER
     def fbm(k0,oc,seed,sq=1.0):
         r=np.random.default_rng(seed);o=np.zeros((ny,nx));a=1.0;t=0
         for i in range(oc):
@@ -52,7 +53,7 @@ def dirt(X0,X1,PER=24.6,d=.05):
     n1=fbm(3,5,1);n2=fbm(9,5,2);n3=fbm(40,3,3);sm=lambda a,b,v:(lambda q:q*q*(3-2*q))(np.clip((v-a)/(b-a),0,1))
     h=.10*n1+.05*n2-.055                                                     # szórt homokfoltok
     h=np.maximum(h,(.62+.3*n1)*np.exp(-np.maximum(0,9.25-y)/(.62+.22*n2))-.06)   # a fal tövében
-    h=np.maximum(h,.17*np.exp(-((y+.75)/.34)**2)*(.5+.9*n1)-.03)                # a szegélynél
+    h=np.maximum(h,.17*np.exp(-((y-YF-.47)/.34)**2)*(.5+.9*n1)-.03)                # a szegélynél
     lane=np.zeros((ny,nx))
     for c in(.62,4.1):
         q=np.abs(y-c);inn=1-sm(.5,.66,q);wet=sm(-.75,.1,n1+.35*n2);tread=.5+.5*np.sign(np.sin(2*np.pi*(x/PER*82+q*.9)))   # nyílhegy alakú bordanyom
@@ -73,7 +74,7 @@ def dirt(X0,X1,PER=24.6,d=.05):
     # kövek a homokban: csak ahol van anyag
     ro=[mat('rk%d'%i,c,0,.9) for i,c in enumerate(((.2,.15,.11),(.32,.24,.16),(.13,.11,.1)))];n=0
     while n<230:
-        a=float(rng.uniform(X0+PER*.25,X1-.5));b=float(rng.uniform(-.8,9));hh=h[min(ny-1,int((b+1.12)/d)),min(nx-1,int((a-X0)/d))]
+        a=float(rng.uniform(X0+PER*.25,X1-.5));b=float(rng.uniform(YF+.4,9));hh=h[min(ny-1,int((b-YF-.1)/d)),min(nx-1,int((a-X0)/d))]
         if hh<.03:continue
         r=float(rng.uniform(.03,.085))*(1.7 if abs(a-6.9)<2 and abs(b-3.3)<2 else 1);n+=1
         for q in((a,a-PER) if a-PER>X0 else (a,)):
@@ -81,10 +82,10 @@ def dirt(X0,X1,PER=24.6,d=.05):
 def wall():
     # a csarnok lapos teteje: betontáblák, vágányvas a gép két oldali láncának, vízelvezető; mögötte 7 m magas támfal
     reset(2.6,.95);soft();m=std();random.seed(7);f=con('fl',(.4,.375,.335));w=con('wl',(.66,.62,.55));e=con('ed',(.56,.525,.46));X0,X1,Y1=-34,9.4,9.3
-    box((X0+X1)/2,-.3,X1-X0,.6,f,(Y1-1.3)/2,Y1+1.3,.0)
-    for i in range(11):box(-32.8+i*4.1,.002,.06,.012,m['ru'],4,10.6,0)
-    for y in(3.55,6.6):box((X0+X1)/2,.002,X1-X0,.012,m['ru'],y,.06,0)
-    box((X0+X1)/2,-.2,X1-X0,.62,e,-1.16,.42,.05);box((X0+X1)/2,.115,X1-X0,.02,m['ye'],-1.2,.12,0)   # szegély
+    box((X0+X1)/2,-.2,X1-X0,.4,f,(Y1+YF)/2,Y1-YF,.0)
+    for i in range(11):box(-32.8+i*4.1,.002,.06,.012,m['ru'],(Y1+YF)/2,Y1-YF,0)
+    for y in(-1.15,3.55,6.6):box((X0+X1)/2,.002,X1-X0,.012,m['ru'],y,.06,0)
+    box((X0+X1)/2,-.13,X1-X0,.4,e,YF,.42,.05);box((X0+X1)/2,.075,X1-X0,.02,m['ye'],YF-.03,.12,0)   # szegély
     for y in(.62,4.1):   # járólemezek a láncok alatt
         for i in range(18):
             x=-32.2+i*2.05
@@ -112,7 +113,7 @@ def wall():
     for y in(3.7,5.5,7.3,9.1):cyl((X1-.12,y,.2),(X1-.12,y,1.35),.05,m['ye'])
     for z in(.8,1.33):cyl((X1-.12,3.7,z),(X1-.12,9.1,z),.045,m['ye'])
     dirt(X0,X1)
-    ob('apron',-24,-.78,12.8,10.35,56)
+    ob('apron',-24,-1.4,12.8,10.35,72)
 def side():
     # az épület jobb oldala: tégla, pillérek, ablakok, ereszcsatorna; csak az oldalfal látszik
     reset(1.7,.5);soft();m=std();s=bpy.context.scene;b=tex('brk','bld_brick.png',2.6,(1,.82,.72));c=con('ed',(.56,.525,.46));G=-9.94;X=9.4;q=[]
@@ -178,7 +179,7 @@ def port():
 def hop():
     # a garat, alján a törőházzal (v8.54): a tölcsér szája z = 3.4; a ház homloklapján ablak, a két hengert a játék rajzolja bele (data/depot3.js CRUSH)
     import bmesh
-    k=tippler.k;reset(3,.85);m=std();b=m['bd'];n=64;bm=bmesh.new();V=[[bm.verts.new((math.cos(math.tau*i/n)*r,math.sin(math.tau*i/n)*r,z)) for i in range(n)] for r,z in((1.75,3.4),(1.72,2.75),(.84,2.16),(.84,1.9))]
+    k=tippler.k;reset(3,.85);m=std();b=m['bd'];n=64;Z0=.3;bm=bmesh.new();V=[[bm.verts.new((math.cos(math.tau*i/n)*r,math.sin(math.tau*i/n)*r,z)) for i in range(n)] for r,z in((1.75,3.4),(1.72,2.75),(.84,2.16),(.84,1.9))]
     for a,c in zip(V,V[1:]):[bm.faces.new((a[i],a[(i+1)%n],c[(i+1)%n],c[i])) for i in range(n)]
     me=bpy.data.meshes.new('s');bm.to_mesh(me);o=bpy.data.objects.new('s',me);bpy.context.scene.collection.objects.link(o);o.data.materials.append(b);[setattr(q,'use_smooth',True) for q in me.polygons];o.modifiers.new('e','EDGE_SPLIT');o.modifiers.new('t','SOLIDIFY').thickness=.07
     for z,r in((3.4,1.8),(2.75,1.76)):tor(0,0,z,r,.07,m['cu'] if z>3 else m['st'],'z')
@@ -186,7 +187,7 @@ def hop():
     if 'gl' in m:tor(0,0,3.07,1.79,.03,m['gl'],'z')
     if k>=2:
         for i in range(8):a=math.pi*(1+(i+.5)/8);cyl((math.cos(a)*1.66,math.sin(a)*1.66,2.66),(math.cos(a)*.92,math.sin(a)*.92,2.17),.05,m['cu'],.01,12)
-    for a in(.6,2.54,3.74,5.68):x,y=math.cos(a)*1.85,math.sin(a)*1.85;box(x,1.4,.2,2.8,m['st'],y,.2,.03);box(x,.05,.5,.1,m['dk'],y,.5,.02)
+    for a in(.6,2.54,3.74,5.68):x,y=math.cos(a)*1.85,math.sin(a)*1.85;box(x,(2.8+Z0)/2,.2,2.8-Z0,m['st'],y,.2,.03);box(x,Z0+.05,.5,.1,m['dk'],y,.5,.02)   # a garat közepe 1,12 m-rel beljebb áll: a talp síkja a képen ennyivel feljebb van
     # a ház: homloklapja y = -.8, a mélység itt is jobbra dől
     O0=objs();f=-.8;w,z0,z1=1.02,1.0,2.18;q=(-.75,.75,1.294,2.034)
     for x0,x1 in((-w,q[0]),(q[1],w)):box((x0+x1)/2,(z0+z1)/2,x1-x0,z1-z0,b,f+.75,1.5,.02)
@@ -196,8 +197,8 @@ def hop():
     [ball(sx*(w-.09),f-.02,z0+.1+i*.196,.03,m['br']) for sx in(-1,1) for i in range(6)];box(0,z0+.02,2*w+.12,.09,m['st'],f+.75,1.6,.02);box(0,z1,2*w+.12,.09,m['st'],f+.75,1.6,.02)
     box(w+.16,1.5,.34,.5,m['st'],f+.6,.6,.04);cyl((w+.16,f+.3,1.5),(w+.16,f+.12,1.5),.17,m['cu'],.02);box(0,.92,1.1,.16,m['ru'],f+.75,1.1,.02)
     bpy.context.view_layer.update();S=Matrix.Identity(4);S[0][1]=KX;S[0][3]=-KX*f
-    for o in objs()-O0:o.data.transform(S@o.matrix_world);o.matrix_world=Matrix.Identity(4)
-    lview('hopO%d'%k,-2.2,-.7,2.2,4.1,85)
+    for o in objs()-O0:o.data.transform(S@o.matrix_world);o.matrix_world=Matrix.Identity(4);o['sh']=1
+    ob('hopO%d'%k,-2.2,-.7,2.2,4.1,85)
 def head():
     # zárt átadófej a szalag végén (v8.54): a dob és az átesés burkolata, karimája a siló tetejének gallérján ül. A homloklap síkja y = -.75; a siló közepe a képen x = 16.4
     k=tippler.k;reset(3,.9);m=std();b=m['bd'];c=16.4-.75*KX;f=-.75
@@ -267,7 +268,12 @@ def belt():
     for x in(-.2,L+.2):cyl((x,-.6,0),(x,.6,0),.22,m['dk'],.03)
     for i in range(16):x=.35+i*.74;ball(x,-.67,.02,.045,m['br'])
     if 'gl' in m:cyl((0,-.68,-.62),(L,-.68,-.62),.03,m['gl'],0,10)
-    X=d.normalized();Yv=Vector((0,1,0));Zv=X.cross(Yv);R=Matrix((X,Yv,Zv)).transposed().to_4x4();R.translation=P;yard.group(R);ob('beltO%d'%k,5.8,-.6,17.2,8.3,80,-.6)
+    X=d.normalized();Yv=Vector((0,1,0));Zv=X.cross(Yv);R=Matrix((X,Yv,Zv)).transposed().to_4x4();R.translation=P;yard.group(R)
+    for a in(.55,2.45):   # a szalag alsó végének lábai a tetőn
+        x=6.8+a*d.x/L+.62*d.z/L;z=.8+a*d.z/L-.62*d.x/L
+        for y in(-.6,.6):box(x,z/2+.05,.13,z,m['st'],y,.13,.02);box(x,.05,.42,.1,m['dk'],y,.4,.02);ball(x,y-.08,z,.05,m['br'])
+        cyl((x,-.6,.35),(x,.6,z-.1),.035,m['st'],.0,8)
+    ob('beltO%d'%k,5.8,-.6,17.2,8.3,80,-.6)
 if __name__=='__main__':
     J=[]
     for a in MY:
