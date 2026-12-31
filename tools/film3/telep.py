@@ -212,5 +212,45 @@ def k6():
   zf=lambda i:wz-.2-i*.31+.018
   leg(DX+.10,y(zf(0))+.0,zf(0),(DX+.12,y(zf(0))-.02,zf(0)+.50),(DX+.05,-2.5,zf(0)+.98));leg(DX-.12,y(zf(2)),zf(2),(DX-.13,y(zf(2))-.03,zf(2)+.52),(DX-.05,-2.55,zf(0)+.96))
   light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);cam((DX+2.1,-5.2,wz-.75),(DX-.02,-2.2,wz-.42),40,5,3.6)
+def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
+  o,h,D=door(1);import bmesh,numpy as np;T=h.matrix_world.copy();me=o.data.copy();b=bmesh.new();b.from_mesh(me);b.verts.ensure_lookup_table();K=np.concatenate(D);S_=set(K.tolist());bmesh.ops.delete(b,geom=[v for v in b.verts if v.index not in S_],context='VERTS');b.to_mesh(me);b.free();q=bpy.data.objects.new('ajto',me);s.collection.objects.link(q)
+  hx,hy=-3.97,-1.79;OM=o.matrix_world.copy();Rr=lambda a:T@Mx.Translation((hx,hy,0))@Mx.Rotation(-1.95*a,4,'Z')@Mx.Translation((-hx,-hy,0))@T.inverted()@OM;q.matrix_world=Rr(1)
+  b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[b.verts[i] for i in S_],context='VERTS');b.to_mesh(o.data);b.free()
+  # a burkolat az ajtó helyén átlátszó (a hajótest rendszerében mérve)
+  for i,mt in enumerate(list(o.data.materials)):
+    n=mt.copy();o.data.materials[i]=n;t=n.node_tree;L=t.links.new;N=t.nodes.new;out=next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL');src=out.inputs[0].links[0].from_socket;tc=N('ShaderNodeTexCoord');tc.object=h;sp=N('ShaderNodeSeparateXYZ');L(tc.outputs['Object'],sp.inputs[0])
+    def M(op,a,b_=None):
+      k=N('ShaderNodeMath');k.operation=op
+      for j,v in enumerate((a,b_)):
+        if v is None:continue
+        if isinstance(v,(int,float)):k.inputs[j].default_value=v
+        else:L(v,k.inputs[j])
+      return k.outputs[0]
+    r=DW-.045;dz=M('MAXIMUM',M('SUBTRACT',M('ABSOLUTE',M('SUBTRACT',sp.outputs[2],DZ)),DH-DW),0);dx=M('SUBTRACT',sp.outputs[0],DX);d=M('SQRT',M('ADD',M('MULTIPLY',dx,dx),M('MULTIPLY',dz,dz)));a=M('MULTIPLY',M('LESS_THAN',d,r),M('LESS_THAN',sp.outputs[1],-1.2));tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');L(a,mx.inputs[0]);L(src,mx.inputs[1]);L(tr.outputs[0],mx.inputs[2]);L(mx.outputs[0],out.inputs[0])
+  W=lambda x,y,z:T@V((x,y,z));wz=W(0,0,DZ-DH).z;print('kuszob',wz)
+  st,_=mat('lep',(.10,.105,.11),.5,.7);wl,_=mat('bel',(.10,.075,.055),.6,.3);ye,_=mat('sarga',(.7,.4,.04),.5)
+  def bx(p,d,m,r=(0,0,0)):bpy.ops.mesh.primitive_cube_add(size=1,location=p,rotation=r);o_=bpy.context.object;o_.scale=d;o_.data.materials.append(m);return o_
+  bx((DX,-1.1,wz-.0),(1.0,1.3,.05),st);bx((DX,-.3,wz+1),(1.8,.06,2.4),wl);[bx((DX+q*.8,-.95,wz+1),(.06,1.3,2.4),wl) for q in(-1,1)]
+  for i in range(5):bx((DX-.6+i*.3,-.36,wz+.9),(.05,.06,2),st)
+  light('AREA',(DX,-1.0,wz+1.9),(DX,-1.2,wz),60,(1,.6,.28),.5)
+  # hágcsó: két szár, fokok
+  for x in(-.36,.36):tube([(DX+x,-1.95,wz+.02,.03),(DX+x,-2.35,wz-.15,.03),(DX+x,-2.95,.0,.03)],ye)
+  y=lambda z:-2.35-.6*(wz-.15-z)/(wz-.15);n=8
+  for i in range(n):z=wz-.2-i*.31;z>.1 and bx((DX,y(z),z),(.72,.2,.035),st)
+  # két láb: nadrág, magas szárú bakancs
+  pn=rocky((.05,.055,.065),7,.12,.9);bo,bb=mat('bak',(.05,.028,.016),.42);so,_=mat('talp',(.012,.011,.01),.8);br,_=mat('fuzo',(.6,.36,.1),.35,.9)
+  def leg():# csuklós láb: boka, térd, csípő; u(láb helye, csípő, emelés, rejtve)
+    e=bpy.data.objects.new('lab',None);s.collection.objects.link(e);ell((0,.075,.055),(.052,.125,.05),bo,e);ell((0,-.045,.06),(.047,.065,.058),bo,e);ell((0,.15,.05),(.05,.055,.043),bo,e);q=bx((0,0,0),(.1,.31,.03),so);q.parent=e;q.location=(0,.05,.014);md=q.modifiers.new('b','BEVEL');md.width=.03;md.segments=4
+    for i in range(6):z=.10+i*.035;tube([(-.03,.035-i*.008,z,.004),(.03,.035-i*.008,z,.004)],br,e)
+    S1=tube([(0,0,0,.05),(0,0,.1,.053),(0,0,.2,.067)],bo);S2=tube([(0,0,0,.082),(0,0,.1,.080),(0,0,.25,.089),(0,0,.4,.108),(0,0,.6,.13)],pn);A=[S1,S2]+list(e.children)
+    def st(c,P):
+      for q_,p in zip(c.data.splines[0].bezier_points,P):q_.co=p;q_.handle_left_type=q_.handle_right_type='AUTO'
+    def u(p,h,l,hid):
+      e.location=p;e.rotation_euler=(-.35*l,0,0);an=p+V((0,-.03,.12));d=h-an;L_=d.length;a_,b_=.42,.44;L2=min(L_,a_+b_-.005);n=(d.normalized().cross(V((1,0,0)))).normalized();n=n if n.y>0 else -n;x=(a_*a_-b_*b_+L2*L2)/(2*L2);k=an+d.normalized()*x+n*math.sqrt(max(0,a_*a_-x*x))
+      st(S1,[an-V((0,0,.05)),an+V((0,0,.02)),an.lerp(k,.42)]);st(S2,[an.lerp(k,.36),an.lerp(k,.62),k,k.lerp(h,.5),h])
+      for o in A:o.hide_render=hid
+    return u
+  zf=lambda i:wz-.2-i*.31+.018
+  light('AREA',(DX-2.5,-6.5,wz+.6),(DX,-2.2,wz-.4),160,(1,.7,.45),1);return q,Rr,(leg(),leg()),wz,(y,zf)
 if __name__=='__main__':
   for n in sys.argv[1:]:globals()[n]();shoot(n)

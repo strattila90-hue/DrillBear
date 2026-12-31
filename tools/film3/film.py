@@ -5,7 +5,7 @@ sys.path.insert(0,'..');from cut import *
 from PIL import Image
 from scipy.ndimage import map_coordinates as mc,maximum_filter as mf,gaussian_filter as gf
 n=sys.argv[1]
-if n=='indit':os.execvp('python3',['python3','../inkep.py','seg'])
+if n=='indit':os.execvp('python3',['python3','../telepkep.py'])
 kind,d=[(k,d) for a,k,d in SEG if a==n][0];N=round(d*24);os.makedirs('seg',exist_ok=True);w,h=1280,544
 pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 24 -i - -c:v libx264 -crf 13 -preset fast -pix_fmt yuv420p -video_track_timescale 24000 seg/{n}.mp4'.split(),stdin=subprocess.PIPE)
 im=lambda f:np.asarray(Image.open(f).convert('RGB').resize((w,h),Image.LANCZOS),float)/255

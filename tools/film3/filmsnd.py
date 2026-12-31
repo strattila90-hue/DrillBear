@@ -19,12 +19,9 @@ wind(.3,AT['field']+10.5,.035);wind(AT['field'],AT['field']+11,.03,500,2600,.21)
 x=bp(rng.normal(0,1,int(.5*R)),1500,7000);x*=np.sin(np.pi*np.arange(len(x))/len(x))**2;put(x/x.std(),AT['konyv']+.05,.014)
 call(AT['muszer']+.45,.75);n=int(2.7*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1200,5200);put(x/x.std()*abs(np.sin(2*np.pi*4.6*q))*np.interp(q,[0,.5,1,2.7],[.15,.5,1,.05]),AT['muszer']+.55,.03)# a hívás és a mérő tolla
 n=int(3.6*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
-wind(AT['hangar'],AT['varos'],.03,70,300)
 call(AT['varos']+.9,1.25)
 for s in(1.35,1.95,2.55,3.15):click(AT['varos']+s+.05,.7,700,3)
-wind(AT['varos'],AT['dawn']+10,.022)
-for k in range(12):click(AT['fulke']+k*.5,.55,2600,5,.2*(-1)**k)
-slam(AT['fulke']+.1,.35,330,0,11)
+wind(AT['varos'],AT['indit'],.022)
 # akna: a gép moraja távolodik a csendbe, légzés a sisakban, lehulló kavics
 s0=AT['akna'];n=int(16*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),150);y=bp(rng.normal(0,1,n),300,1100);f=np.exp(-q/5.5);put((x/x.std()*.09+y/y.std()*.022)*f*np.minimum(1,q/.5)*(.8+.2*np.sin(2*np.pi*4.6*q)),s0)
 for k in range(5):
@@ -34,8 +31,8 @@ for k in range(16):click(s0+rng.uniform(3,15.5),rng.uniform(.1,.35),rng.uniform(
 # szikla: mély tér, súrlódó pikkelyek, két ütés
 s1=AT['szikla'];n=int(10*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),75);put(x/x.std()*.05*np.minimum(1,q/3),s1);n=int(2.6*R);x=bp(rng.normal(0,1,n),110,480);g_=(rng.random(n)>.9985)*rng.normal(0,1,n);y=bp(fftconvolve(g_,np.exp(-np.arange(1500)/260))[:n],180,1800);put((x/x.std()*.07+y/y.std()*.05)*env(n,.7,1),s1+6.2)
 call(s1+8.3,1.7,4.2)
-# ---- zene: 24 ütem a mezőtől a hajnal végéig ----
-mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['fulke']-M0)/24;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
+# ---- zene: 12 ütem a mezőtől a város végéig; a gépindítás zenéje a telepsnd.py-ban ----
+mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['indit']-M0)/12;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
 PROG=[[[36,60,63,67],[36,60,63,68],[39,58,63,67],[35,59,62,67]],[[41,60,65,68],[36,60,63,67],[37,61,65,68],[31,59,62,67]]]
 ARP=[[0,1,2,1,3,1,2,1,0,1,2,1,3,2,1,2],[0,2,1,3,2,1,3,2,0,2,1,3,2,3,1,2]]
 TUNE=[[[0,0,12,67],[0,12,4,65],[1,0,16,63],[2,0,8,70],[2,8,8,67],[3,0,12,62],[3,12,4,59]],[[0,0,8,68],[0,8,8,72],[1,0,12,67],[1,12,4,63],[2,0,8,65],[2,8,8,68],[3,0,16,67]]]
@@ -48,23 +45,22 @@ def org(at,L,m,g,stop=((1,1),(2,.5),(3,.18),(4,.24),(6,.08),(8,.06)),a=.03,r=.18
     if hz(m)*k<9000:x+=b_*np.sin(2*np.pi*hz(m)*k*q+k*m+v*k*20)
   x*=np.minimum(1,q/a)*np.clip((L+r-q)/r,0,1)*g;mu[i:i+n,0]+=x*(1-.5*max(0,pan));mu[i:i+n,1]+=x*(1+.5*min(0,pan))
 FL=((1,1),(2,.22),(3,.06))
-lev=lambda b_:np.interp(b_,[0,5,8,12,16,19,22,24],[.45,.5,.62,.8,.9,1.25,1.5,1.35])
+lev=lambda b_:np.interp(b_,[0,3,6,9,10,12],[.45,.5,.75,.9,.8,.5])
 org(M0+.4,BAR*4.6,67,.012,FL,2.5,2)# egyetlen hang a mező fölött
-for b_ in range(24):
+for b_ in range(12):
   c=PROG[b_//4%2][b_%4];s=M0+b_*BAR;g=lev(b_)
   if b_>=2:
     for m_ in c[1:]:org(s,BAR,m_,.011*g,FL if b_<12 else ((1,1),(2,.5),(4,.2)),.35 if b_<12 else .08,.5)
-  if b_>=5:org(s,BAR,c[0],.028*g,((1,1),(2,.6),(3,.25)) if b_>=12 else FL,.2,.4)
+  if b_>=3:org(s,BAR,c[0],.028*g,((1,1),(2,.6),(3,.25)) if b_>=12 else FL,.2,.4)
   if b_>=19:org(s,BAR,c[0]-12 if c[0]>40 else c[0],.02*g,((1,1),(2,.8),(3,.5),(4,.3)),.05,.3)
-  if b_>=5:
+  if b_>=2:
     for k in range(0,16,2 if b_<8 else 1):
       n_=c[1+ARP[b_//4%2][k]%3]+12*(ARP[b_//4%2][k]==3)+(12 if b_>=8 else 0);org(s+k*ST,ST*(.95 if b_<12 else .8),n_,.0125*g*(1.25 if k%4==0 else 1),FL if b_<12 else ((1,1),(2,.4),(4,.12)),.008,.09,.6*(-1)**k)
   if 8<=b_:
     for k in range(4):click(s+k*BAR/4,.34 if b_<16 else .45,3100,5,.4*(-1)**k)
-for f_,b0,tr,g in((TUNE,12,0,.018),(TUNE,16,0,.022),(TUNE,20,12,.024),(TOP,20,0,.013)):
+for f_,b0,tr,g in((TUNE,4,0,.015),(TUNE,8,0,.018)):
   for b_,k,L,m_ in f_[b0//4%2]:org(M0+(b0+b_)*BAR+k*ST,L*ST*.97,m_+tr,g*lev(b0+b_),((1,1),(2,.55),(3,.2),(4,.3),(6,.1)),.04,.2)
 # a fülkében elhallgat: egyetlen kitartott hang; az indítás alatt mély lüktetés; a mélyben egy távoli akkord
-org(AT['fulke']-.02,5.4,72,.012,FL,.05,2)
 for m_ in(48,55,63):org(AT['akna']+5,8.5,m_,.007,FL,3,3)
 for m_ in(36,43,48):org(AT['szikla']+1,7.4,m_,.014,FL,3.5,.3)
 hall=[]

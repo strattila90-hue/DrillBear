@@ -35,6 +35,7 @@ def tor(p,R,r,m,par=None,rot=(0,0,0)):
 def txt(p,t,z,m,par=None,rot=(0,0,0),ex=.0006):
   c=bpy.data.curves.new('t','FONT');c.body=t;c.size=z;c.align_x='CENTER';c.align_y='CENTER';c.extrude=ex;o=bpy.data.objects.new('t',c);s.collection.objects.link(o);return add(o,p,rot,m,par)
 def screw(x,y,z,par,r=.006):cy((x,y,z),r,.005,bras,par,v=6 if rg.random()<.5 else 20);bx((x,y,z+.0026),(r*1.6,.0012,.0008),ink,par,(0,0,rg.random()*3))
+NE=[];LA=[]
 def gauge(x,y,r,par,a=.3,red=1,lab=''):# óra a lap síkjában (+z kifelé)
   h=r*.32;cy((x,y,h/2),r*1.13,h,rg.choice((bras,bras,cop,st)),par,bev=r*.06);cy((x,y,h*.98),r*.97,.003,ivory,par);tor((x,y,h),r*1.03,r*.085,bras,par)
   n=rg.choice((20,24,30))
@@ -43,9 +44,9 @@ def gauge(x,y,r,par,a=.3,red=1,lab=''):# óra a lap síkjában (+z kifelé)
   if red:
     for i in range(7):t=1.5+i*.1;bx((x+math.sin(t)*r*.88,y+math.cos(t)*r*.88,h*.98+.002),(r*.09,r*.05,.0006),redp,par,(0,0,-t),.0001)
   if lab:txt((x,y-r*.42,h*.98+.002),lab,r*.26,ink,par)
-  t=-2.2+4.4*a;bx((x+math.sin(t)*r*.3,y+math.cos(t)*r*.3,h*.98+.006),(r*.035,r*.95,.0015),ink,par,(0,0,-t),.0003);cy((x,y,h*.98+.006),r*.09,.006,bras,par)
+  ne=E((x,y,h*.98+.006),(0,0,-(-2.2+4.4*a)));ne.parent=par;NE.append((ne,a));bx((0,r*.3,0),(r*.035,r*.95,.0015),ink,ne,bev=.0003);cy((x,y,h*.98+.006),r*.09,.006,bras,par)
   m,b=mat('uveg%d'%rg.randrange(9**9),(1,1,1),.03);b.inputs['Transmission Weight'].default_value=0;b.inputs['Alpha'].default_value=.07;cy((x,y,h*1.12),r,.0015,m,par)
-def lampj(x,y,c,on,par,r=.011):cy((x,y,.004),r*1.45,.01,bras,par);ell((x,y,.010),(r,r,r*.8),(G_ if on else OF)[c],par)
+def lampj(x,y,c,on,par,r=.011):cy((x,y,.004),r*1.45,.01,bras,par);LA.append((ell((x,y,.010),(r,r,r*.8),(G_ if on else OF)[c],par),c,on))
 def toggle(x,y,up,par,k=1):cy((x,y,.004),.012*k,.009,bras,par,v=6);q=cy((x,y+(.012 if up else -.012)*k,.022*k),.0042*k,.034*k,chr_,par,(-.6 if up else .6,0,0));ell((x,y+(.022 if up else -.022)*k,.037*k),(.0062*k,)*3,chr_,par)
 def valve(x,y,r,par,m=None):
   m=m or redp;tor((x,y,.05),r,r*.12,m,par);cy((x,y,.027),r*.16,.055,bras,par);[bx((x,y,.05),(r*1.9,r*.14,r*.1),m,par,(0,0,i*math.pi/3+.3)) for i in range(3)]
@@ -102,6 +103,7 @@ def panel():# zsúfolt műszerfal: a lap síkja x–y, kifelé +z; kb. 1,5 × 0,
     for p in pts[1:-1]:rg.random()<.7 and tor(p,r*1.15,r*.3,bras,P,(math.pi/2,rg.random()*3,0))
   for x,y,w,h,a in((.33,.02,.085,.06,.12),(-.50,-.055,.10,.05,-.07),(.72,-.10,.07,.09,.05)):# ragasztott cédulák
     q=bx((x,y,.034),(w,h,.0012),pap,P,(.05,.04,a));[bx((x-.004,y+h*.28-i*h*.19,.0352),(w*rg.uniform(.45,.75),.0022,.0004),ink,P,(.05,.04,a),.0001) for i in range(4)]
+  q=bx((-.20,-.335,.074),(.29,.082,.0012),pap,P,(.04,.02,.05));w=E((-.20,-.335,.0752),(.04,.02,.05));w.parent=P;tube([(-.13+.26*i/90,.026*math.exp(-((i-40)/15)**2)*math.sin(i*.95)*(1+.3*math.sin(i*.4)),.0008,.0007) for i in range(91)],ink,w);[bx((-.20+q_*.125,-.335+q_*.006,.0755),(.03,.05,.0008),ivory,P,(0,0,.05+q_*.1)) for q_ in(-1,1)]
   return P
 def startb(P,x,y,press=0):# sárga-fekete keretű indítógomb
   bx((x,y,.012),(.215,.215,.02),st,P);y_=simple('sargaf',(.62,.36,.03),.45,0,.3,30)
@@ -121,7 +123,7 @@ if sh in('pult','start'):
   bx((lx,-.42,.02),(.22,.30,.03),cra,P);[screw(lx+u*.095,-.42+v*.135,.036,P) for u in(-1,1) for v in(-1,1)];
   for q in(-1,1):
     for i in range(15):a=-.9+i*.12;bx((lx+q*.032,-.42+math.sin(a)*.155,.03+math.cos(a)*.155-.05),(.012,.021,.022),bras if i%2 else st,P,(-a,0,0),.001)
-  a=.35;kn=(lx,-.42+math.sin(a)*.33,.0+math.cos(a)*.33);tube([(lx,-.42,.0,.011),(*kn,.009)],chr_,P);cy(tuple(V((lx,-.42,0)).lerp(V(kn),.93)),.0165,.115,wood,P,(-a,0,0),.012);cy(tuple(V((lx,-.42,0)).lerp(V(kn),.73)),.02,.012,bras,P,(-a,0,0))
+  BE=set(s.objects);a=.35;kn=(lx,-.42+math.sin(a)*.33,.0+math.cos(a)*.33);tube([(lx,-.42,.0,.011),(*kn,.009)],chr_,P);cy(tuple(V((lx,-.42,0)).lerp(V(kn),.93)),.0165,.115,wood,P,(-a,0,0),.012);cy(tuple(V((lx,-.42,0)).lerp(V(kn),.73)),.02,.012,bras,P,(-a,0,0));KAR=[o for o in s.objects if o not in BE]
   light('AREA',(-.9,-1.2,1.5),(0,0,.1),34,(1,.74,.46),.4);light('AREA',(1.3,-.6,1.2),(.2,0,.1),20,(.5,.68,1),.5);light('AREA',(.1,.55,1.0),(0,0,.2),5,(1,.6,.3),.3)
   if sh=='pult':
     q=V((lx,-.42,0)).lerp(V(kn),.93);h=E(tuple(q+V((.013,-.020,.045))),(0,0,0));h.parent=P;h.rotation_euler=(0,0,0)
@@ -137,15 +139,59 @@ if sh=='trafo':# kapcsolószekrény: késes főkapcsoló, porcelán szigetelők,
   bg((.012,.016,.024));P=E((0,0,0),(math.pi/2,0,0));bx((0,0,-.05),(1.9,.95,.04),face,P);bx((0,0,-.02),(1.0,.72,.03),ham,P);[screw(a*.47,b*.33,-.003,P,.009) for a in(-1,1) for b in(-1,1)];bx((0,.40,-.02),(.30,.04,.01),bras,P);txt((0,.40,-.0145),'FŐKAPCSOLÓ · 6000 V',.018,ink,P)
   for x in(-.26,0,.26):
     for y in(.21,-.12):bx((x,y,.02),(.09,.10,.05),cer,P,bev=.012);[bx((x+q*.012,y,.075),(.007,.05,.07),cop,P) for q in(-1,1)]
-    a=.62;bx((x,-.12+math.cos(a)*.165,.075+math.sin(a)*.165),(.014,.36,.032),cop,P,(a,0,0));tube([(x,.26,.03,.013),(x,.36,.05,.013),(x+.02,.50,.02,.013)],rub,P);tube([(x,-.17,.03,.013),(x-.02,-.32,.06,.013),(x,-.5,.02,.013)],rub,P)
-  a=.62;yy,zz=-.12+math.cos(a)*.35,.075+math.sin(a)*.35;bx((0,yy,zz),(.66,.03,.035),wood,P,(a,0,0));bx((0,yy+.05,zz+.03),(.03,.13,.03),chr_,P,(a,0,0));cy((0,yy+.12,zz+.06),.02,.12,rub,P,(math.pi/2+a,0,0))
+    a=.62;BE=set(s.objects);bx((x,-.12+math.cos(a)*.165,.075+math.sin(a)*.165),(.014,.36,.032),cop,P,(a,0,0));KES=(KES if x>-.2 else [])+[o for o in s.objects if o not in BE];tube([(x,.26,.03,.013),(x,.36,.05,.013),(x+.02,.50,.02,.013)],rub,P);tube([(x,-.17,.03,.013),(x-.02,-.32,.06,.013),(x,-.5,.02,.013)],rub,P)
+  BE=set(s.objects);a=.62;yy,zz=-.12+math.cos(a)*.35,.075+math.sin(a)*.35;bx((0,yy,zz),(.66,.03,.035),wood,P,(a,0,0));bx((0,yy+.05,zz+.03),(.03,.13,.03),chr_,P,(a,0,0));cy((0,yy+.12,zz+.06),.02,.12,rub,P,(math.pi/2+a,0,0));KES+=[o for o in s.objects if o not in BE]
   for y in(.17,-.02,-.21):# tekercsek jobbra
     bx((.70,y,.03),(.25,.15,.08),grn,P);cy((.70,y,.10),.048,.12,cop,P,(0,math.pi/2,0));[tor((.65+i*.011,y,.10),.048,.0055,cop,P,(0,math.pi/2,0)) for i in range(10)];lampj(.86,y,'r' if y<0 else 'g',y>.1,P)
   q=E((-.70,.17,-.03));q.parent=P;gauge(0,0,.10,q,.42,1,'V');q=E((-.70,-.10,-.03));q.parent=P;gauge(0,0,.075,q,.12,1,'A');[toggle(-.80+i*.07,-.26,i%2,P,1.2) for i in range(4)]
   # szikraív az érintkezőknél
-  ar=L0('iv',(.45,.62,1),130)
+  BE=set(s.objects);ar=L0('iv',(.45,.62,1),130)
   for x in(-.26,0,.26):
     p=V((x+.02,.17,.13));e=V((x+.02,-.12+math.cos(a)*.30,.075+math.sin(a)*.30+.02));pts=[(*(p.lerp(e,t/7)+V((rg.uniform(-.014,.014),rg.uniform(-.012,.012),.0))*(0<t<7)),.0026) for t in range(8)];tube(pts,ar,P);l=light('POINT',(0,0,0),None,5,(.5,.66,1),.02);l.parent=P;l.location=p.lerp(e,.5)+V((0,0,.03))
+  IVEK=[o for o in s.objects if o not in BE]
   light('AREA',(-1.0,-1.6,1.0),(0,0,0),42,(1,.7,.42),.5);light('AREA',(1.2,-.9,.7),(0,0,0),14,(.5,.68,1),.5);cam((.62,-1.22,-.10),(.05,-.05,.05),31,5,1.2)
-if 'p' in sys.argv[2:]:s.cycles.samples=12
-shoot(sh)
+if 'film' not in sys.argv:
+  if 'p' in sys.argv[2:]:s.cycles.samples=12
+  shoot(sh);sys.exit()
+# ---- mozgó változat: python3 belso.py <kép> film [próbakocka …]
+import telepfilm as TF
+from telepfilm import ss,film
+TF.s=s;ts=[int(q) for q in sys.argv[3:]];s.cycles.samples=16;c=s.camera
+def piv(O,p):
+  e=E(p);e.parent=P
+  for o in O:o.location=V(o.location)-V(p);o.parent=e
+  return e
+def needles(f0,k=1,am=.03):# a mutatók f0-tól a helyükre lendülnek, utána finoman remegnek
+  g=random.Random(3);I=[(g.uniform(0,10),g.uniform(.6,1.5),g.uniform(6,13)) for _ in NE]
+  def u(f):
+    for (e,a),(d,z,w) in zip(NE,I):t=max(0,(f-f0-d)/24);v=a*k*(1-math.exp(-t*4*z)*math.cos(t*w));e.rotation_euler[2]=-(-2.2+4.4*min(1,max(0,v+(am*(noise.noise(V((f*.31,d*9,0)))) if t else 0))))
+  return u
+def lamps_(f0,st=2.5):# a lámpák sorban kigyulladnak
+  R=[(o,c_,f0+i*st) for i,(o,c_,on) in enumerate(q for q in LA if q[2])]
+  def u(f):
+    for o,c_,t in R:
+      m=(G_ if f>=t else OF)[c_]
+      if o.data.materials[0]!=m:o.data.materials[0]=m
+  return u
+def camf(n,A,B,am=.0012):
+  c.rotation_mode='QUATERNION';p0=c.location.copy();q0=c.rotation_quaternion.copy() if False else c.matrix_world.to_quaternion()
+  def u(f):e=ss((f-1)/(n-1));j=lambda k:noise.noise(V((f*.09,k*7.7,2)));c.location=p0+V(A).lerp(V(B),e)+V((j(1),j(2),j(3)))*am*4
+  return u
+bpy.context.view_layer.update();c.rotation_euler=c.rotation_euler
+if sh=='trafo':
+  L_=piv(KES,(0,-.12,.075));con=28
+  def u(f):
+    b=1.35-1.35*ss((f-6)/(con-6))**1.6;b+=.05*math.exp(-(f-con)*.35)*math.sin((f-con)*1.4) if f>con else 0;L_.rotation_euler[0]=b-.62;sp=con-7<=f<con+3
+    for i,o in enumerate(IVEK):o.hide_render=not sp or (o.type!='LIGHT' and (f>=con-1 or (f+i)%3==0))
+  film('trafo',96,[u,needles(con,1,.02),lamps_(con+14,9),camf(96,(.06,.05,.02),(-.05,-.06,0))],ts)
+if sh=='pult':
+  K_=piv(KAR+[h],(lx,-.42,0))
+  def u(f):b=-.55+1.0*ss((f-30)/34);K_.rotation_euler[0]=-(b-.35)+(.004*math.sin(f*2.1) if f>66 else 0)
+  film('pult',120,[u,needles(64),lamps_(66,4),camf(120,(-.05,-.10,.05),(.03,.04,-.01))],ts)
+if sh=='start':
+  h0=h.location.copy();cap=min((o for o in s.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==redp and abs(o.location.x-.27)<.01 and abs(o.location.y+.372)<.01),key=lambda o:0);z0=cap.location.z+.012
+  def u(f):
+    a=ss((f-10)/12);b=ss((f-24)/5);r=ss((f-52)/12);h.location=h0+V((0,-.05*(1-a),.055*(1-a)+.012*(1-b)+.02*r));cap.location.z=z0-.013*b+.013*ss((f-50)/4)
+    q=max(0,f-29);k=.0028*min(1,q/8)
+    if q:c.location=c.location+V((math.sin(f*2.9),math.sin(f*2.3+1),math.sin(f*3.7)))*k
+  film('start',72,[camf(72,(-.03,-.05,.03),(.02,.03,-.01)),u,needles(-90),lambda f:needles.__call__ and None],ts)
