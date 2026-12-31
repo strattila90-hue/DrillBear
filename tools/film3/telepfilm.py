@@ -3,7 +3,7 @@ from telep import *
 import telep,time
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
 FPS=24;s=None;UPD=[]
-FULL=dict(k2=((36,72),(104,140)),k7=((12,42),),k8=((1,192),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((46,152),),trafo=((1,96),),pult=((26,70),),start=((1,72),))# itt minden kocka kell: gyors mozgás
+FULL=dict(k2=((36,72),(104,140)),k7=((12,42),),k8=((1,192),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((6,180),),trafo=((1,96),),pult=((26,70),),start=((1,72),))# itt minden kocka kell: gyors mozgás
 def film(name,n,ups,test=()):
   global s
   s.frame_start=1;s.frame_end=n;s.render.fps=24;s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG';D=OUT+'mech/'+name+'/';os.makedirs(D,exist_ok=True)
