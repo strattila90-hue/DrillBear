@@ -10,6 +10,7 @@ const SH={
  gear:[2.4,t=>0,t=>0,t=>{const u=Math.max(0,t-.35);return u<1.2?.55*u*u:.55*1.44+1.32*(u-1.2)}],
  legs:[3.6,t=>lerp(.06,1,(t-.2)/3.2),t=>0,t=>0],
  roof:[2.4,t=>lerp(0,.46,(t-.15)/2.0),t=>0,t=>0],
+ fut:[2,t=>0,t=>.018*Math.sin(t*5.1),t=>9*t],
  head:[4.2,t=>1,t=>0,t=>{const a=Math.max(0,t-.5);return a<2.6?.62*a*a*a/2.6:.62*6.76+4.836*(a-2.6)}]};
 const out={};for(const k in SH){const[D,s,y,p]=SH[k],F=[];for(let i=0;i<Math.round(D*FPS);i++){const t=i/FPS;R.pose(s(t),y(t));R.spin(p(t),t*2);const f={};for(const n in N)if(n!=='root')f[n]=N[n].matrix.elements.map(v=>+v.toFixed(5));F.push(f)}
  const mv=Object.keys(F[0]).filter(n=>n==='hull'||F.some(f=>f[n].some((v,q)=>Math.abs(v-F[0][n][q])>1e-5))),r={d:D,first:F[0],mv:{}};for(const n of mv)r.mv[n]=F.map(f=>f[n]);out[k]=r;console.log(k,F.length,mv.length)}
