@@ -132,7 +132,7 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   {x.drawImage(eb.cv,eb.x0-p/s,eb.y0-p/s,eb.w/s,eb.h/s);if(so>0){x.globalAlpha=so;x.drawImage(eb.cv,eb.x0-(p-sp)/s,eb.y0-(p-sp)/s,eb.w/s,eb.h/s);x.globalAlpha=1}}
   if(nb){if(bad.visible)MBK.add(x,1,bad.tint,bad.alpha,GD.BODY_X0,GD.BODY_Y0,s);if(bgl.visible)MBK.add(x,1,bgl.tint,bgl.alpha,GD.BODY_X0,GD.BODY_Y0,s)}
   if(is>=0){const hx=GM.head.position.x;MBK.cell(x,eh,pc,hx,0);if(so>0){x.globalAlpha=so;MBK.cell(x,eh,pc,hx,sp);x.globalAlpha=1}
-   if(ig>=0){x.globalCompositeOperation='lighter';x.globalAlpha=ga;MBK.cell(x,E[ig],pc,hx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
+   if(ig>=0){/* v8.48: munkahőn a vörös előbb átfesti az acélt, hogy ne szürkén, hanem fémes mélyvörösen izzon */const bk=W.BITFR?ga*W.BITFD.STEEL*(1-BITFR.hot()):0;if(bk>.01){x.globalCompositeOperation='multiply';x.globalAlpha=cl(bk,0,1);MBK.cell(x,E[ig],pc,hx,0)}x.globalCompositeOperation='lighter';x.globalAlpha=ga;MBK.cell(x,E[ig],pc,hx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}}
   else{x.drawImage(eh.cv,eh.x0-p/sh+GM.head.position.x,eh.y0-p/sh,eh.w/sh,eh.h/sh);if(so>0){x.globalAlpha=so;x.drawImage(eh.cv,eh.x0-(p-sp)/sh+GM.head.position.x,eh.y0-(p-sp)/sh,eh.w/sh,eh.h/sh);x.globalAlpha=1}}
   if(nh)MBK.add(x,2,ha.tint,ha.alpha,GD.HEAD_X0+GM.head.position.x,GD.HEAD_Y0,sh);
   x.imageSmoothingEnabled=sm;x.restore();

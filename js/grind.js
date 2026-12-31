@@ -60,7 +60,7 @@ const GRD={st:0,
   const glow=cl((heat-.3)/.8,0,1),spk=!F&&W.SPIN&&SPIN.om>0?/* v6.15 F: a vágóélek kerületi sebessége (ω·R) × a kőzet keménysége / a fej hője */cl(Math.max(SPIN.spark(hard,heat),stall?1:0),0,PHYSDATA.SPARK_KMAX):cl(Math.max(hard*1.4-.2,glow*1.2,stall?1:0),0,1)*(.4+rt*.6);
   x.globalCompositeOperation='lighter';
   if(glow>0){x.beginPath();const n=20;for(let i=0;i<=n;i++){const s=-.95+1.9*i/n,[a,b,nx,ny]=cont(s),p=P(a+nx*.06,b+ny*.06);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}
-   const fl=.8+.2*Math.sin(T*31)*Math.sin(T*17);x.strokeStyle=CS(255,70+glow*90|0,20);x.globalAlpha=CA(.35*glow*fl);x.lineWidth=Math.max(2,K*.22);x.stroke();x.strokeStyle=CS(255,170+glow*70|0,60+glow*90|0);x.globalAlpha=CA(.55*glow*fl);x.lineWidth=Math.max(1,K*.06);x.stroke();x.globalAlpha=1}
+   const fl=.8+.2*Math.sin(T*31)*Math.sin(T*17),hk=F||!W.BITFR?1:BITFR.hot();x.strokeStyle=CS(150+105*hk|0,(70+glow*90)*(.25+.75*hk)|0,12+8*hk|0);x.globalAlpha=CA(.35*glow*fl);x.lineWidth=Math.max(2,K*.22);x.stroke();x.strokeStyle=CS(190+65*hk|0,(170+glow*70)*(.22+.78*hk)|0,(60+glow*90)*(.2+.8*hk)|0);x.globalAlpha=CA(.55*glow*fl);x.lineWidth=Math.max(1,K*.06);x.stroke();x.globalAlpha=1}
   /* PixiJS 6. lépés: a szikrák az atlasz csíkjával, additívan (js/gfxfx.js) */const PXS=!!(W.GFXP&&GFXP.want());
   if(spk>.05){const NSP=Math.round(([10,22,34][q]||22)*spk)/* v6.15 F: legfeljebb ×1,6 (SPARK_KMAX) */,g=9.5*K;
    for(let i=0;i<NSP;i++){const per=.32+h(i+70)*.35,ph=(T/per+h(i+71))%1,cy=Math.floor(T/per+h(i+71)),sd=i*37+cy*13,s0=(h(sd)-.5)*1.8,sg=s0<0?-1:1,[a,b,nx,ny]=cont(s0);

@@ -13,6 +13,8 @@ W.NAPP={build:+W.APPBUILD||0,C,P,t,update(){}};
 // --- rezgés: a WebView nem rezget, a natív Haptics igen ---
 if(HAP){
  const vib=p=>{try{const a=Array.isArray(p)?p:[p];let d=0;for(let i=0;i<a.length;i+=2)d+=+a[i]||0;if(d>0)HAP.vibrate({duration:Math.min(d,1000)}).catch(()=>{})}catch(e){}return true};
+ /* v8.48: erősség szerinti koppanás (LIGHT, MEDIUM, HEAVY) és a próba nyers rezgése (az ígéret a natív rész válasza) */
+ W.NAPP.tap=k=>{HAP.impact({style:k>2?'HEAVY':k>1?'MEDIUM':'LIGHT'}).catch(()=>{})};W.NAPP.vib=ms=>HAP.vibrate({duration:ms});
  try{Object.defineProperty(Navigator.prototype,'vibrate',{value:vib,configurable:true,writable:true})}catch(e){try{navigator.vibrate=vib}catch(x){}}
 }
 
