@@ -162,7 +162,7 @@ const DLOG={C:Object.freeze(C_),N,
  // v7.14: a fordulások összesítője: [ARC, GRID, PIVOT indulások, összevont állapotváltások] (csak másoláskor számol)
  turns(){const o=[0,0,0,0],a=intern('ARC'),g=intern('GRID'),p=intern('PIVOT');for(let k=0;k<DLOG.n;k++){const j=DLOG.at(k);if(C[j]!==C_.TURN)continue;if(A[j]){if(X[j]===a)o[0]++;else if(X[j]===g)o[1]++;else if(X[j]===p)o[2]++}else o[3]+=B[j]}return o},
  // v7.14: a cél képfrissítés (fps) – a képkocka-korlát, vagy korlát nélkül a mért legjobb ablak (legalább 60)
- target(){let f=60;try{if(W.MOB&&MOB.fps)f=MOB.fps();/* v7.20 R1: nyugalomban a nyugalmi korlát a cél */if(W.MOB&&MOB.rs&&MOB.REST)return f>0?Math.min(f,MOB.REST.FPS):MOB.REST.FPS}catch(e){}if(f>0)return f;const h=DLOG.P.hz;return h>=60?h:60},
+ target(){let f=60;try{if(W.MOB&&MOB.fps)f=MOB.fps();/* v7.20 R1: nyugalomban a nyugalmi korlát a cél */if(W.MOB&&(MOB.rs||MOB.sv)&&MOB.lim){const l=MOB.lim();return f>0?Math.min(f,l):l}}catch(e){}if(f>0)return f;const h=DLOG.P.hz;return h>=60?h:60},
  // v7.14: gépvesztés (index.html strand) – ritka esemény, a szöveg az ok
  /* v7.15: az ok kategóriája (k) és becsapódásnál a sebesség (v, m/s) és a páncél tűrése (tol, m/s) is – a robbanás (DMG.explode) ágából is hívódik */
  lost(why,d,k,v,tol){const L=KL[k]||'';let s=String(why||'?');if(L)s='['+L+'] '+s;const vv=+v;if(vv>0&&isFinite(vv))s+=' (v '+(Math.round(vv*10)/10)+' m/s'+(+tol>0?', tűrés/tolerance '+(Math.round(+tol*10)/10)+' m/s':'')+')';DLOG.add(C_.LOST,Math.round(+d||0),0,s)},
@@ -260,12 +260,12 @@ const DLOG={C:Object.freeze(C_),N,
    DLOG.add(C_.ST_CX,X.lost,X.rest,cs)}
   let hm=null;try{hm=W.performance&&W.performance.memory}catch(e){hm=null}if(hm&&hm.usedJSHeapSize>0)DLOG.add(C_.ST_HEAP,Math.round(hm.usedJSHeapSize/1048576),Math.round((hm.jsHeapSizeLimit||0)/1048576),'');
   const Hh=W.HEAT;if(Hh){if(Hh.ok){const k=Hh.st+1;DLOG.add(C_.ST_HT,Hh.temp,Hh.lvl,(Hh.plug?THP:THS)[k>=0&&k<THS.length?k:0])}else DLOG.add(C_.ST_HT0,0,0,Hh.av?'még nincs mérés / no reading yet':'nem mérhető (böngésző vagy régi app) / not measurable (browser or old app)')}
-  const M=W.MOB;if(M&&M.fr>=0){const tt=P.sn,el=P.frT>0?Math.round((tt-P.frT)/1e3):0;P.frT=tt;DLOG.add(C_.ST_FR,M.fr,el,'');DLOG.add(C_.ST_FRR,M.frR,M.fr>0?Math.round(100*M.frR/M.fr):0,M.REST?M.REST.FPS+' fps':'-');M.fr=0;M.frR=0}},
+  const M=W.MOB;if(M&&M.fr>=0){const tt=P.sn,el=P.frT>0?Math.round((tt-P.frT)/1e3):0;P.frT=tt;DLOG.add(C_.ST_FR,M.fr,el,'');DLOG.add(C_.ST_FRR,M.frR,M.fr>0?Math.round(100*M.frR/M.fr):0,M.lim?M.lim()+' fps':'-');M.fr=0;M.frR=0}},
  // --- képkockánkénti figyelés: csak primitív összehasonlítás, nincs foglalás ---
  P:{rr:0,frT:0,hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1,az:0,cbT:0,cbS:'',cpT:0,hs:-1e9},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
-  {const rr=W.MOB&&MOB.rs?1:0;if(rr!==P.rr){P.rr=rr;P.fn=0;P.fw=0}}/* v7.20 R1: nyugalmi váltáskor új fps-ablak (nincs hamis fps-esés) */
+  {const rr=W.MOB?MOB.sv?2+MOB.sv:MOB.rs?1:0:0;if(rr!==P.rr){P.rr=rr;P.fn=0;P.fw=0}}/* v7.20 R1: nyugalmi váltáskor új fps-ablak (nincs hamis fps-esés) */
   if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
    if(dt<D.GAP_MS){P.fn++;P.fw+=dt;if(P.fw>=D.FPS_WIN_MS){const f=1e3*P.fn/P.fw,hz=Math.round(f/30)*30;if(hz>P.hz&&hz<=240)P.hz=hz;const tg=DLOG.target();
     if(f<tg*D.FPS_FRAC&&t-P.fl>=D.FPS_GAP_MS){P.fl=t;DLOG.add(C_.FPS,Math.round(f),tg,'');DLOG.profStart(t)}P.fn=0;P.fw=0}}}
