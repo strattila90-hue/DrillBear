@@ -13,7 +13,7 @@ def fbm(w,h,cx,cy,oc,seed,per):
         p=lambda j,k:g[np.ix_(yi+j,(xi+k)%nx)];o+=a*((p(0,0)*(1-fx)+p(0,1)*fx)*(1-fy)+(p(1,0)*(1-fx)+p(1,1)*fx)*fy);t+=a;a*=.55
     return o/t*1.7
 def arr(p):return np.asarray(Image.open(p).convert('RGBA')).astype(float)
-def save(a,n,q):f=os.path.join(A,n+'.webp');Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').save(f,'WEBP',quality=q,method=6);print(n,a.shape[1],a.shape[0],os.path.getsize(f)//1024,'KB')
+def save(a,n,q):f=os.path.join(A,n+'.webp');Image.fromarray(np.clip(a,0,255).astype('uint8'),'RGBA').save(f,'WEBP',quality=q,alpha_quality=50,method=6);print(n,a.shape[1],a.shape[0],os.path.getsize(f)//1024,'KB')
 def light(h,k):gy,gx=np.gradient(h);return np.clip(1+k*(gx*.7+gy*1.1),.45,1.5)   # a fény balról fentről jön: az emelkedő oldal világos
 def ground():
     f=os.path.join(O,'o_ground.png')
@@ -34,7 +34,7 @@ def mud():
     z=n1*.4+n2*.55+(y-.62)*2.1;al=sm(-.05,.45,z)*.72;r=np.random.default_rng(3);yy,xx=np.mgrid[0:h,0:w]
     for i in range(420):   # cseppek
         q=r.random()**.6;cy=int(h*q);cx=int(r.integers(4,w-4));s=r.uniform(.9,3.1)*(.5+.7*q);a,b=max(0,cy-9),min(h,cy+9);c,d=max(0,cx-9),min(w,cx+9);e=np.hypot((xx[a:b,c:d]-cx)*1.15,(yy[a:b,c:d]-cy)*.8);al[a:b,c:d]=np.maximum(al[a:b,c:d],(1-sm(s*.7,s*1.3,e))*(.35+.45*q))
-    c=np.array([112,86,60.])*(1+.18*n3+.2*n1)[...,None]*light(z*6+n3*.4,.2)[...,None];o=np.zeros((h,w,4));o[...,:3]=c;o[...,3]=al*sm(0,.12,y)*255;save(o,'mud',70)
+    c=np.array([112,86,60.])*(1+.18*n3+.2*n1)[...,None]*light(z*6+n3*.4,.2)[...,None];o=np.zeros((h,w,4));o[...,:3]=c;o[...,3]=al*sm(0,.12,y)*255;save(np.asarray(Image.fromarray(np.clip(o,0,255).astype('uint8'),'RGBA').resize((640,144),Image.LANCZOS)).astype(float),'mud',62)
 def wall():
     # poros, sárral fröccsentett alsó sáv: a padló vonala y = 9,3 m-nél
     a=arr(os.path.join(A,'apron.webp'));h,w=a.shape[:2];P=round(24.6*K);fl=440;n1=fbm(w,h,150,60,4,21,P);n2=fbm(w,h,16,34,4,22,P);y=(fl-np.arange(h))[:,None]/K

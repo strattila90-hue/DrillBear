@@ -13,7 +13,7 @@ def old(n,lap,x,y,w,h):
 def put(f,wh,L,q):
     s=Image.new('RGBA',wh)
     for i,x,y in L:s.paste(i,(x,y))
-    s.save(os.path.join(A,f+'.webp'),'WEBP',quality=q,method=6)
+    s.save(os.path.join(A,f+'.webp'),'WEBP',quality=q,alpha_quality=60,method=6)
 for k in range(5):
     t='t%d'%k;put(t,(2124,1070),[(old('silo%d'%k,t,0,0,392,1070),0,0),(old('siloR%d'%k,t,392,0,392,1070),392,0),(P('beltO%d'%k),784,0),(P('ringF%d'%k),784,534),(P('standF%d'%k),1268,534),(P('standB%d'%k),1468,0),(P('ringB%d'%k),1770,534),(P('bar%d'%k),1980,0)],74)
 put('swap',(1162,744),[(P('mastF1'),0,0),(P('mastB1'),392,0),(P('deckF1'),784,0),(P('deckB1'),784,284),(old('crush1','swap',336,255,130,130),784,568),(P('contS'),914,568),(P('contT').resize((180,144)),0,600)],78)
