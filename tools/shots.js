@@ -1,4 +1,4 @@
-/* Friss képernyőképek a README-hez, a poszterhez és az itch.io-hoz (nyers: álló 1080×2400; fekvő 1920×1080: w_*; feliratok nélküli főmenü: key.png; a kisfilm rajzolt eleje és vége: film1.png, film2.png).
+/* Friss képernyőképek a README-hez, a poszterhez és az itch.io-hoz (nyers: álló 1080×2400; fekvő 1920×1080: w_*; a főmenü csak az indító gombbal: key_<nyelv>.png, külön hívva (szűrő: key) élesebb; a kisfilm rajzolt eleje és vége: film1.png, film2.png).
    Használat: python3 -m http.server 8000 a repó gyökerében, majd: node tools/shots.js <kimeneti mappa> [szűrő] ; utána node tools/promo.js <ugyanaz a mappa> [Play-mappa]
    Gyorsabb, ha nyelvenként külön fut: LANGS=hu node tools/shots.js … */
 'use strict';
@@ -9,7 +9,7 @@ const off=12-new Date().getUTCHours(),TZ=off===0?'Etc/GMT':'Etc/GMT'+(off>0?'-':
 /* a gép minden darabja azonos szintű, különben a 10 szint anyagai összekeverednének a képen */const lev=n=>`for(const k in S.u)S.u[k]=Math.min(${n},U[k]?U[k][1].length-1:4);S.hf=S.u.f;`;
 const rich=`${lev(5)}go('idle');S.depth=0;S.x=0;S.tn=[[0,0,0,0]];S.tr=[];S.cash=48500000;S.bd={s:5,b:4,v:4,m:4};S.cg={};`;
 const dive=(d,n=5)=>`hideMM();${lev(n)}tab=0;view();S.x=0;S.tn=[[0,0,0,${d}]];S.tr=[['D',${d}]];S.depth=${d};S.max=${d};S.hp=100;S.cash=48500000;S.fuel=tank();go('D')`;
-/* a „lassú képkocka” üzenet a képfelvételről szól, nem a játékról: ne kerüljön a képekre */const NOSLOW=`REL.find=()=>false;{/* a véletlenül talált relikvia ablaka eltakarná a képet */const o=toast;toast=(m,...a)=>/Slow frames|Lassúság/.test(m)?0:o(m,...a)}`;
+/* a „lassú képkocka” üzenet a képfelvételről szól, nem a játékról: ne kerüljön a képekre */const NOSLOW=`REL.find=()=>false;{/* a véletlenül talált relikvia ablaka eltakarná a képet */toast=()=>0/* üzenetsáv ne takarjon semmit */}`;
 const SC=[ // [név, kód, várakozás ms]
  ['menu',`showMM()`,2500],
  ['lang',`showMM();MM2.open('lang')`,1500],
@@ -34,15 +34,16 @@ async function one(lang){const c=await b.newContext({viewport:{width:360,height:
   for(const [js,n,w] of seq){await p.evaluate(js).catch(e=>console.log('gif',e.message));await p.waitForTimeout(w);for(let k=0;k<n;k++)await p.screenshot({path:`${OUT}/gif/${String(i++).padStart(3,'0')}.jpg`,type:'jpeg',quality:92,scale:'css'})}}
  await c.close()}
 // fekvő képek a számítógépes játékosoknak (itch.io), és a főmenü képe gombok és feliratok nélkül
-async function wide(lang){const c=await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1.5,timezoneId:TZ,serviceWorkers:'block'});
+async function wide(lang){const c=await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:ONLY==='key'?3:1.5,timezoneId:TZ,serviceWorkers:'block'});
  await c.addInitScript(l=>{(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1'));localStorage.setItem('du_lang',l);localStorage.setItem('du_tut','1');localStorage.setItem('du_d2z','1')},lang);
+ if(process.env.PLAY)await c.addInitScript(()=>{window.PLAYBUILD=1});
  const p=await c.newPage();p.on('pageerror',e=>console.log(lang,'HIBA',e.message));await p.goto(URL,{timeout:90000});await p.waitForTimeout(6000);
  await p.addStyleTag({content:'@layer dsbase{html:root body #toast#toast#toast{color:transparent!important;background:#140f09!important}}'});await p.evaluate(NOSLOW);
  for(const [n,js,w] of SC){if(n==='lang'||ONLY&&!ONLY.split(',').includes('w_'+n))continue;await p.evaluate(js).catch(e=>console.log(lang,n,e.message.slice(0,160)));await p.waitForTimeout(w);await p.screenshot({path:`${OUT}/w_${n}_${lang}.png`})}
  // a 3D körbejárás belső nézete, félig töltött raktárral (medve/)
  if(!ONLY||ONLY.split(',').includes('w_inside')){await p.evaluate(`hideMM();WLK.open()`);await p.waitForFunction(()=>{const w=document.querySelector('#wlkOv iframe').contentWindow;return w.MEDVE&&w.document.querySelector('#load.off')},null,{timeout:90000});await p.waitForTimeout(4000);
   await p.evaluate(()=>{const w=document.querySelector('#wlkOv iframe').contentWindow,M=w.MEDVE;M.auto=false;M.fixed=true;w.document.getElementById('xr').click();Object.assign(M.want,{az:94,el:8,near:.42});for(let i=0;i<760;i++)M.step(1/60);M.render(1/60)});await p.waitForTimeout(1500);await p.screenshot({path:`${OUT}/w_inside_${lang}.png`});await p.evaluate('WLK.close()')}
- if(lang==='en'&&(!ONLY||ONLY.split(',').includes('key'))){await p.evaluate('showMM()');await p.addStyleTag({content:'#mm .m3hud,#mm .m3hud *,#mm .m3t,#mm .m3t *,#mm .m3f,#mm .m3f *,#mm .m3b,#mm .m3b *,#mm .m3go,#mm .m3go *{visibility:hidden!important}'});await p.waitForTimeout(3000);await p.screenshot({path:`${OUT}/key.png`})}
+ if(!ONLY||ONLY.split(',').includes('key')){await p.evaluate('showMM()');await p.addStyleTag({content:'#mm .m3hud,#mm .m3hud *,#mm .m3t,#mm .m3t *,#mm .m3f,#mm .m3f *,#mm .m3b,#mm .m3b *{visibility:hidden!important}'});await p.waitForTimeout(3000);await p.screenshot({path:`${OUT}/key_${lang}.png`})}
  await c.close()}
 // a kisfilm két képe (nincs rajta szöveg, minden nyelvhez ugyanaz): a kéz rajzol; a megrajzolt szem a kézre néz
 async function film(){const c=await b.newContext({viewport:{width:360,height:800},deviceScaleFactor:3,serviceWorkers:'block'}),p=await c.newPage();await p.addInitScript(()=>(localStorage.setItem('du_ep','0'),localStorage.setItem('du_intro','1')));p.on('pageerror',e=>console.log('film HIBA',e.message));await p.goto(URL);await p.waitForFunction(()=>window.FSC&&FSC.last);

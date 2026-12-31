@@ -10,16 +10,17 @@ Két oldal kell, mert az itch.io leírása szerint a böngészőben játszható 
 | Kind of project | **Downloadable** | **HTML** |
 | Release status | Released | Demo, ha választható, különben Released |
 | Pricing | Paid, **6 USD** minimum | No payments |
-| Uploads | `DrillBear-android-8.05.apk` („Android” bejelölve) és `DrillBear-windows-8.05.zip` („Windows” bejelölve) | `DrillBear-demo-web-8.05.zip`, „played in the browser” bejelölve |
+| Uploads | `DrillBear-android-8.51.apk` („Android” bejelölve) és `DrillBear-windows-8.51.zip` („Windows” bejelölve) | `DrillBear-demo-web-8.51.zip`, „played in the browser” bejelölve |
 | Embed options | – | 1100 × 700, Mobile friendly, Fullscreen button |
-| Description | `en/page.md`, alatta `hu/page.md` | `en/demo.md`, alatta `hu/demo.md` |
+| Description | `leiras-teljes.html` (angol fent, magyar alatta) | `leiras-demo.html` (angol fent, magyar alatta) |
 | Genre | Simulation | Simulation |
-| Tags | drilling, mining, tycoon, idle, management, geology, educational, singleplayer | ugyanezek |
+| Tags | drilling, mining, tycoon, management, geology, educational, singleplayer | ugyanezek |
 | Cover image | `en/cover-630x500.png` | ugyanez |
-| Screenshots | `en/1-main.jpg` – `en/7-inside.jpg` (hét kép, ebben a sorrendben) | ugyanezek |
+| Screenshots | `en/1-main.jpg` – `en/8-depot-wide.jpg` (nyolc kép, ebben a sorrendben) | ugyanezek |
 | Banner (Edit theme) | `en/banner-960x300.png` | ugyanez |
 
 - **Címek:** fizetős oldal https://strattila.itch.io/drillbear, próba https://strattila.itch.io/drillbear-demo. A szövegekben és a játék „Teljes játék” gombjában már ezek vannak, ezért a „Project URL” pontosan ez legyen.
+- **Leírás beillesztése:** a két `leiras-*.html` az `en/` és a `hu/` szövegeiből készül: `python3 tools/itchdesc.py`. Az itch.io szerkesztőjében kapcsolj HTML-nézetre (`<>`), és oda illeszd be. A cím és a rövid leírás a fájl elején, megjegyzésben áll.
 - **Generative AI disclosure:** Yes. A Code és a Text & Dialog biztosan jelölendő, mert ezek AI segítségével készültek. A Graphics és a Sound pontot aszerint jelöld, hogy a képek és hangok közül készült-e valami AI-jal.
 - **Gameplay video:** csak YouTube- vagy Vimeo-link adható meg; a videó: `docs/promo-en.mp4` (75 mp, az új befejezéssel).
 - **Ár fájlonként:** ne adj meg külön árat a feltöltött fájloknak, mert a leírás szerint egy vásárlással az androidos és a windowsos változat is jár.
