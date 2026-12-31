@@ -9,6 +9,12 @@ if n=='indit':os.execvp('python3',['python3','../telepkep.py'])
 kind,d=[(k,d) for a,k,d in SEG if a==n][0];N=round(d*24);os.makedirs('seg',exist_ok=True);w,h=1280,544
 pr=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 24 -i - -c:v libx264 -crf 13 -preset fast -pix_fmt yuv420p -video_track_timescale 24000 seg/{n}.mp4'.split(),stdin=subprocess.PIPE)
 im=lambda f:np.asarray(Image.open(f).convert('RGB').resize((w,h),Image.LANCZOS),float)/255
+from telepkep import mid
+def seq(s,i):# kocka; a kihagyottat a két szomszédból becsli
+  q=lambda j:np.asarray(Image.open(f'mech/{s}/{j:04d}.png').convert('RGB'),np.float32)/255
+  if os.path.exists(f'mech/{s}/{i:04d}.png'):return q(i)
+  E_=[int(e[:4]) for e in os.listdir('mech/'+s) if len(e)==8];a=max((e for e in E_ if e<i),default=min(E_));b=min((e for e in E_ if e>i),default=a)
+  return q(a) if a==b else np.clip(mid(q(a),q(b),(i-a)/(b-a)),0,1)
 y,x=np.mgrid[0:h,0:w].astype(float);rng=np.random.default_rng(9);sm=lambda u:u*u*(3-2*u)
 def warp(a,C):return np.stack([mc(a[...,c],C,order=1,mode='nearest') for c in range(a.shape[2])],2)
 def zoom(k,dx=0,dy=0):return [(y-h*.52)/k+h*.52+dy,(x-w/2)/k+w/2+dx]
@@ -19,7 +25,7 @@ if kind=='plate':
     for r in range(h):
       if near[r].any():z[r][mf(near[r],15)]=np.median(z[r][~near[r]])
   else:b=full
-  if n=='field':z[:308]=np.median(z[:200])# az ég és a nap egyben mozog, ne torzuljon a gyerekek mellett
+  if n=='field':z[:308]=np.median(z[:200]);z[308:]=np.median(z[308:],axis=1)[:,None]# az ég és a nap egyben mozog, a búza soronként egyenletesen
   z=gf(mf(z,9),3)
   if n in('konyv','fulke'):z=np.clip((z-z.min())/(z.max()-z.min()+1e-6),0,1)
 if kind=='varos':
@@ -32,14 +38,14 @@ for i in range(N):
   t=i/24;u=i/max(1,N-1)
   if kind=='off':pr.stdin.write(F0.tobytes());continue
   if kind=='seq':
-    a=im(f'mech/{n}/{i+1:04d}.png')
+    a=np.clip(cv2.resize(seq(n,i+1),(w,h),interpolation=cv2.INTER_LANCZOS4).astype(float),0,1)
     if n in('gear','joint','roof','legs','head'):import mechfx;a=mechfx.fx(n,i,a)
   elif kind=='varos':
     a=V[0].copy()
     for k,o in enumerate(OFF):a-=(V[k]-V[k+1])*(1-np.exp(-max(0,t-o)*3.6) if t>o else 0)
     a=warp(a,zoom(1.02+.09*u,0,-10*u))
   else:
-    if SZ:q=np.asarray(Image.open(f'mech/field/{i+1:04d}.png').convert('RGB').resize((w,h-218),Image.LANCZOS),float)/255;b=sky.copy();b[218:]=q;b=sky*(1-fe)+b*fe
+    if SZ:q=np.clip(cv2.resize(seq('field',i+1),(w,h-218),interpolation=cv2.INTER_LANCZOS4).astype(float),0,1);b=sky.copy();b[218:]=q;b=sky*(1-fe)+b*fe
     if HG is not None:
       e_=max((min(1,(t-p0)/.04,(p1-t)/.05) for p0,p1 in HEG if p0<t<p1),default=0);b=b0*(1+.018*np.sin(t*9)+.012*np.sin(t*23+1))+HG*e_*(.40+.09*np.sin(t*17)+.07*np.sin(t*29+2))# lágy vibrálás, nem villogás
     k=1.015+pu*u*z+.015*u;e=(u-.5)*z;a=warp(b,[np.clip((y-h*.52)/k+h*.52+sy*e,0,h-1),np.clip((x-w/2)/k+w/2+sx*e,0,w-1)])

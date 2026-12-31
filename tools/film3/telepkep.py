@@ -20,12 +20,26 @@ def src(s,i,n):
   if not os.path.exists(fp(s,b)):b=a
   if not os.path.exists(fp(s,a)):return np.zeros((408,960,3),np.float32)
   return ld(s,a) if a==b else mid(ld(s,a),ld(s,b),(i-a)/(b-a))
+_NO=None
+def goz(a,f):# az ajtó tömítése elenged: a rés mentén kicsapó, táguló pára (f: a k6 kockája)
+  global _NO
+  import ajto as J
+  t=(f-J.RES)/24
+  if not 0<t<2.2:return a
+  if _NO is None:
+    g=np.random.default_rng(5);_NO=sum(cv2.resize(g.normal(0,1,(12*2**k,16*2**k)).astype(np.float32),(1200,720),interpolation=cv2.INTER_CUBIC)*.6**k for k in range(5));_NO=np.clip(.5+_NO/_NO.std()*.28,0,1)
+  g=np.random.default_rng(8);h,w=204,480;y,x=np.mgrid[0:h,0:w].astype(np.float32);D=np.zeros((h,w),np.float32)
+  for c in g.random((70,7)):
+    q=t-c[0]**1.6*.5
+    if q<=0:continue
+    s_=c[1];py=(-.1+1.15*s_)*h;px=(.835-.10*max(0,s_-.72)/.28-.06*max(0,.12-s_)/.12)*w;v=(30+75*c[2])*(1-np.exp(-q*3.2))/1.6;an=(-.5+c[3])*1.5+(0 if c[6]<.72 else np.pi);px+=v*np.cos(an);py+=v*np.sin(an)*.6-9*q*q-5*q;r=5+26*(1-np.exp(-q*1.5))*(.6+.6*c[4]);D+=.46*np.exp(-q*2.1)*min(1,q/.06)*np.exp(-((x-px)**2+(y-py)**2)/(2*r*r))
+  o=int(t*30);D=D*np.clip(_NO[60+o:60+o+h*2:2,200-o*2:200-o*2+w*2:2]*1.9-.35,0,1.3);D=cv2.resize(1-np.exp(-D*1.25),(W,H),interpolation=cv2.INTER_CUBIC)[...,None];return a*(1-.62*D)+D*.62*np.array((.98,.80,.62),np.float32)
 def frame(f):
   k=0
   for s,n in L:
     if f<k+n:break
     k+=n
-  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=P.post(a,f,f)
+  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=goz(a,f-k+1) if s=='k6' else a;a=P.post(a,f,f)
   if f<36:a=a*(f/36)**1.5
   if f>=NF-20:a=a*((NF-f)/20)**1.2
   return np.uint8(np.clip(a,0,1)*255)

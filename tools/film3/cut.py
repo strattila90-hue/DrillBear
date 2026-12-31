@@ -8,6 +8,6 @@ DUR=t
 # lassú úsztatás a jelenet elején, végén (mp); a többi kemény vágás
 FADE=dict(ful=(1.4,.5),field=(1.1,.35),konyv=(.6,0),hangar=(.5,.3),varos=(.5,.5),dawn=(1,.6),fulke=(.35,0),akna=(.6,1.6),szikla=(1.2,0))
 # rétegelt képek: háttér nagyítás, elcsúszás x, y (képpont); előtér ugyanígy
-MOVE=dict(field=((.09,18,3),(.10,-22,4)),dawn=((.13,-34,2),(.13,-52,3)),konyv=((.13,-26,-12),None),fulke=((.12,14,-8),None))
+MOVE=dict(field=((.09,18,3),None),dawn=((.13,-34,2),(.13,-52,3)),konyv=((.13,-26,-12),None),fulke=((.12,14,-8),None))
 HEG=((1.3,2.5),(4.1,6.0))# a tervkönyv jelenetében ekkor hegesztenek a háttérben (mp): a kép villanása és a hang is ebből jön
 def szel(t):g=min(1,max(0,(t-1.2)/5.2));return g*g*(3-2*g)# a mezőn feltámadó szél ereje
