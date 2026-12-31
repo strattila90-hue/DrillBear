@@ -199,6 +199,21 @@ A v8.47 lépésenkénti előkészítése (`SYARD.take`, `D2I.prep`, `D2G.next`) 
 
 **Elfogadás minden tételnél:** ugyanaz a jelenet előtte és utána, legalább 3–3 futás; a szóráson belüli javulást visszavonjuk; kép előtte és utána, látható eltérés nélkül; `node check.js` és a teljes tesztsor zöld. Az előkészített munka közben megnyitott lap a maradékot egyszerre készíti el, hiányos kép nem jelenhet meg.
 
+### Telefonos napló a 0. tétellel (v8.50, 2026-12-31)
+18 akadássor 40 mp alatt, menü, Műhely, Depó megnyitásával; a második fele alatt képernyőfelvétel is futott.
+
+| Ok | ms |
+|---|---|
+| Műhely gépképe (`BPM.bake`) | 101 |
+| Depó gépképe, lépés (`D2G.step`) / felvétel (`D2G.shot`) | 90 / 33 |
+| a képkocka rajza (`drawF` maradéka) | 68, 42 |
+| Pixi-világ rajza (`GW.draw`) | 36, 34, 17 |
+| kényszerített elrendezés | legfeljebb 4 |
+| a fő szál 73 és 191 ms-ig dolgozott, ebből a kód 9 és 45 ms: a többi a böngésző saját munkája | – |
+| a fő szál szabad volt (videokártya, kijelző vagy a felvétel) | 8 sor, 51–86 ms-os képkocka |
+
+**Következmény:** a lapváltás elrendezésmérése (1. tétel) ezen a telefonon nem ok, ezért hátrébb kerül. Előre lép a 2. tétel: a Műhely és a Depó gépképének szétosztása.
+
 ## Logó
 A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után, külön jóváhagyással kerülhet be.
 

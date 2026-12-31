@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.51 – steady machine when zoomed in
+
+- **No more shaking:** the slight trembling of the idling machine no longer grows with the zoom; it stays barely visible at any distance.
+
 ## What's new in v8.50 – vibration and messages
 
 - **Vibration on more phones:** the Android app now tells the system that the vibration belongs to a game, so a phone with touch vibration turned off should no longer mute it. The test in Settings offers three modes: press until you feel it.

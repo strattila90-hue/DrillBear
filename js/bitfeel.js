@@ -14,7 +14,7 @@ const BITF={ts:1,th:1,was:false,age:9,seed:0,n:0,o:new Float64Array(2),
   if((BITF.ts-=dt)<=0){BITF.ts=C.wait(D.SPARK.EVERY,D.SPARK.VAR,h,Math.random());BITF.age=0;BITF.seed=Math.random()*1e3;BITF.n++;BITF.tap(3);BITF.th=Math.max(BITF.th,H.EVERY[1]);return}
   if((BITF.th-=dt)<=0){BITF.th=C.wait(H.EVERY,H.VAR,h,Math.random());BITF.tap(h>H.HARD?2:1)}},
  // álló gép, járó motor: alig látható remegés (képpont); „kevesebb mozgás” mellett nincs
- trem(ts,still){const e=!still&&typeof S!=='undefined'&&S.st==='idle'&&W.ENG&&!(W.PAU&&PAU.held)?ENG.rpm:0;return C.trem(BITF.o,ts/1e3,e)}
+ trem(ts,still){const e=!still&&typeof S!=='undefined'&&S.st==='idle'&&W.ENG&&!(W.PAU&&PAU.held)?ENG.rpm:0;return C.trem(BITF.o,ts/1e3,e,(W.LOOK&&LOOK.zo>0?LOOK.zo:1)*(W.ZM&&ZM.az>0?ZM.az:1))}
 };
 W.BITF=BITF;
 if(W.on)W.on('frame',dt=>{try{BITF.step(dt)}catch(e){if(W.DBG)DBG.err='bitfeel: '+(e.message||e)}});

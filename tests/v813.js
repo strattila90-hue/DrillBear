@@ -32,5 +32,5 @@ t('képek: a raktár a legnehezebb anyagokból áll össze, csak változásra je
  S.u.f=3;eq(P.sig('bit',{s:0},0),4);const o=[0,0,0];for(const v of[-1,0,.5,1,9]){P.ramp(W.DIALDATA.HEAT,v,o);ok(o.every(c=>c>=0&&c<=255))}});
 t('a gép oldalán az ajtó és az oxigénpalack szabadon marad; a forduló gép képére is rákerül; képkockánként nincs új tömb',()=>{const W=boot().sb,A=W.GTKDATA.AT,H=W.HATCHDATA;ok(A.A1<H.X-H.RX&&A.A0>-14.5,'az ajtó mögött');ok(/if\(W\.GTKR\)GTKR\.mach\(q\)/.test(rd('js/jturn.js')));const s=rd('render/gastank.js'),f=n=>{const i=s.indexOf('\n '+n+'('),j=s.indexOf('\n /*',i+5);return s.slice(i,j)};for(const n of['steam','jet'])ok(!/createElement|Gradient|new |=\{|=\[/.test(f(n)),n)});
 t('lista: az új fájlok betöltődnek és a gyorsítótárba kerülnek',()=>{const h=rd('index.html'),w=rd('sw.js');for(const f of['data/gastank.js','core/physics/gastank.js','js/gastank.js','render/gastank.js','audio/gastank.js','data/dials.js','render/dialpics.js','render/dials.js','ui/screens/dials.css']){ok(h.includes('"'+f+'"'),f);ok(w.includes("'"+f+"'"),f)}});
-t('kiadás: VER 8.40, drillup-v386',()=>{ok(/VER='8\.50'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v386'"))});
+t('kiadás: VER 8.40, drillup-v387',()=>{ok(/VER='8\.51'/.test(rd('index.html')));ok(rd('sw.js').includes("V='drillup-v387'"))});
 };
