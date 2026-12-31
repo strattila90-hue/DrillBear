@@ -28,7 +28,7 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
  lk:0,radio(t,ms){if(FEEL.mm())return;FEEL.q.length=0;FEEL.now(t);FEEL.lk=Date.now()+ms},
  // azonnal: a kint lévő üzenet helyére lép, nem áll sorba (pl. a zuhanás kezdete)
  now(t){if(!FEEL.sysOn&&FEEL.mm()){FEEL.pend=t;return}FEEL.show(t)},
- /* v8.49 (tulajdonosi kérés: maradjon tovább kint): ennyi ideig látszik egy üzenet; ha másik vár, akkor is legalább az elolvasásához kellő ideig */
+ /* v8.50 (tulajdonosi kérés: maradjon tovább kint): ennyi ideig látszik egy üzenet; ha másik vár, akkor is legalább az elolvasásához kellő ideig */
  TIME:{MIN:4200,MAX:11000,BASE:2600,CH:75,NEED_MIN:2600,NEED_MAX:6500,NEED_CH:50},
  need(t){const T=FEEL.TIME;return Math.max(T.NEED_MIN,Math.min(T.NEED_MAX,1000+String(t||'').length*T.NEED_CH))},
  life(t){const T=FEEL.TIME;return Math.max(T.MIN,Math.min(T.MAX,T.BASE+String(t||'').length*T.CH))},

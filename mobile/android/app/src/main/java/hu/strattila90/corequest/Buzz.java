@@ -20,7 +20,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
- * v8.49: rezgés megnevezett céllal. A cél nélküli rövid rezgést az Android érintési visszajelzésnek veszi, és eldobja,
+ * v8.50: rezgés megnevezett céllal. A cél nélküli rövid rezgést az Android érintési visszajelzésnek veszi, és eldobja,
  * ha a telefonon az érintés rezgése ki van kapcsolva; a játék rezgése (média) ettől független.
  * play({ms, amp, way}): way 1 = játék (média), 2 = ébresztő módja (kímélő módban is szól), 3 = a rendszer saját érintésjelzése.
  * info(): csak olvas – mi tilthatja a rezgést; a játék a Beállítások próbájánál írja ki (js/appshell.js) és teszi a naplóba.

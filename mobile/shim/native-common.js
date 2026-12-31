@@ -11,7 +11,7 @@ const t=(hu,e)=>W.I18N&&W.I18N.lang!=='hu'?e:hu;
 W.NAPP={build:+W.APPBUILD||0,C,P,t,update(){}};
 
 // --- rezgés: a WebView nem rezget, a natív Haptics igen ---
-// v8.49: a saját Buzz bővítmény (Buzz.java) megmondja az Androidnak, hogy ez játék rezgése; régebbi APK-ban és iOS-en a Haptics marad.
+// v8.50: a saját Buzz bővítmény (Buzz.java) megmondja az Androidnak, hogy ez játék rezgése; régebbi APK-ban és iOS-en a Haptics marad.
 // way: 1 játék, 2 ébresztő módja, 3 a rendszer érintésjelzése – a Beállítások próbája választja ki, melyik érezhető (localStorage du_vib)
 const BUZ=P('Buzz');
 if(HAP||BUZ){

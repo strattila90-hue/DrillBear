@@ -13,7 +13,7 @@ NAT.hap=p=>{try{if(typeof S!=='undefined'&&S.set&&S.set.hap===0)return;if(naviga
 // v8.48: koppanás három erősséggel (1 gyenge, 2 közepes, 3 erős); böngészőben a hossza különbözik
 NAT.tap=k=>{if(NAT.hapOff()||!W.BITFD)return;k=k>2?3:k>1?2:1;try{if(W.NAPP&&NAPP.tap)NAPP.tap(k);else{const P=Object.getPrototypeOf(W.navigator);if(P&&P.vibrate)P.vibrate.call(W.navigator,BITFD.HAP.TAP_MS[k-1])}}catch(e){}};
 // próba a Beállításokból: hosszú, erős rezgés a kapcsolótól függetlenül; az eredmény a naplóba kerül (a hibajelentés része).
-// v8.49: az appban három mód van; rövid időn belül újra megnyomva a következőt kéri, és az marad érvényben, amelyiknél a játékos megállt
+// v8.50: az appban három mód van; rövid időn belül újra megnyomva a következőt kéri, és az marad érvényben, amelyiknél a játékos megállt
 NAT.vt=0;
 NAT.hapTest=()=>{const N=W.NAPP,H=W.BITFD&&W.BITFD.HAP,ms=H?H.TEST_MS:600,T=q=>W.I18N&&I18N.tr?I18N.tr(q):q,now=Date.now();
  const say=(ok,why,q)=>{let t=ok?'A telefon elfogadta a rezgést. Ha nem érezted, az Android beállításaiban kapcsold be a rezgést.':'Ez a készülék itt nem tud rezegni.';

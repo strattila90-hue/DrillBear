@@ -1,4 +1,4 @@
-/* ui/components/toast-long.css – v8.49 (tulajdonosi kérés): az üzenetszalag nagyobb betűvel, a hosszú üzenet két-három sorban, egészben (a széles kijelző kivételével).
+/* ui/components/toast-long.css – v8.50 (tulajdonosi kérés): az üzenetszalag nagyobb betűvel, a hosszú üzenet két-három sorban, egészben (a széles kijelző kivételével).
    A magasság a --th (js/feel.js wrap); a sáv a megszokott 20 px-es helyéről lóg lefelé, a Fúrás lapon: ui/screens/compact.css. Külön <link>: lásd ott. */
 @layer dsbase{
 html:not(.wide):root body #toast#toast.tshow{height:auto!important;max-height:none!important;min-height:26px!important;flex:0 0 auto!important;margin:0 0 calc(20px - var(--th,26px))!important;padding:3px 12px!important;font-size:14px!important;line-height:20px!important;white-space:normal!important;-webkit-line-clamp:none!important}
