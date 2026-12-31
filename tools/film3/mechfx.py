@@ -13,7 +13,7 @@ def heat(sh,t):
   hit=lambda a,g=1,d=3.2:g*np.exp(-(t-a)*d) if t>=a else 0
   return dict(gear=lambda:.15+.95*ss(t,.15,1.1),joint=lambda:.35+hit(1.05,.8)+hit(2.3,.9),roof=lambda:.95*(1-ss(t,1.75,2.0)*.75)+hit(1.92,.3),legs=lambda:.55+.35*ss(t,.3,1.6)+hit(2.08,.4),head=lambda:ss(t,.7,3.4)**1.6)[sh]()*fl(t,len(sh))
 # füstlapok: név, horgony, léptek (m a lap teljes szélességén), a horgony helye a lapon, eltolás időben, erősség
-S=dict(gear=[('gear','a',3.6,(.5,0),0,.8)],joint=[('jetL','a',3.4,(.93,.3),0,.8),('jetR','b',3.4,(.07,.3),0,.8)],roof=[('chim','chim',4.6,(.4,.03),0,1.7),('chim','cowl',2.1,(.4,.05),9,1.1),('roof','m',4.2,(.5,.26),0,1.7)],legs=[('legs','c',12.5,(.46,.12),0,.85)],head=[('head','tip',6.4,(.5,.45),0,.9)])
+S=dict(gear=[('gear','a',3.6,(.5,0),0,.8)],joint=[('jetL','a',2.6,(.93,.31),0,1.3),('jetR','b',2.6,(.07,.31),0,1.3)],roof=[('chim','chim',4.6,(.4,.03),0,1.7),('chim','cowl',2.1,(.4,.05),9,1.1),('roof','m',4.2,(.5,.26),0,1.7)],legs=[('legs','c',14.5,(.46,.09),0,1.5)],head=[('head','tip',6.4,(.5,.45),0,.9)])
 def sparks(sh):# valódi ballisztika a képsíkban (m, m/s): x0, y0, vx, vy, születés, élettartam, méret
   r=np.random.default_rng(len(sh)*13+1);A=[]
   if sh=='head':
@@ -32,6 +32,7 @@ def sparks(sh):# valódi ballisztika a képsíkban (m, m/s): x0, y0, vx, vy, sz�
       for i in range(110):A.append(('c',x0+r.uniform(-2.6,2.6),r.uniform(.3,.8),r.uniform(-3,3),r.uniform(-.5,3.4),a+r.uniform(0,.05),r.uniform(.2,.6),r.uniform(.6,1.4),1))
   return A
 def pt(P,k,i,sh):
+  if sh=='joint':a=P[k][i];return [a[0]+(235 if k=='a' else -195),a[1]+40,a[2]]
   if sh!='roof' or k=='chim':return P[k][min(i,len(P[k])-1)]
   # a tető a géppel együtt süllyed
   z=ld('hz',lambda:[m[13] for m in json.load(open(O+'mech.json'))['roof']['mv']['hull']]);dz=z[i]-z[0];a,b=P['a'][i],P['b'][i];m=[(u+v)/2 for u,v in zip(a,b)]

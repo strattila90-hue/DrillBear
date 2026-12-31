@@ -8,11 +8,11 @@ bl=lambda t,a,b,q=.08:np.clip((t-a)/q,0,1)*np.clip((b-t)/q,0,1)
 
 K=dict(
  chim=dict(n=(96,176,72),d=58,pre=40,E=[(.4,.06,6.5,(.3,3.2,0),.075,lambda t:1-np.clip((t-.7)/.7,0,1))],fire=.75,key=.8,fade=.994),
- jetL=dict(n=(144,104,64),d=60,E=[(.93,.3,5,(-10,1.3,.5),.012,lambda t:bl(t,1.06,1.5))],fire=.35,key=1.25,fade=.984,ex=.6,rho=.3),
- jetR=dict(n=(144,104,64),d=60,E=[(.07,.3,5,(10,1.5,.5),.012,lambda t:bl(t,2.02,2.5))],fire=.35,key=1.25,fade=.984,ex=.6,rho=.3),
+ jetL=dict(n=(144,104,64),d=60,E=[(0.93,.3+.012*k,1.7,(-1*(9-2*k),1.2+1.6*k,(k-1)*1.2),.02,lambda t,k=k:bl(t,1.06+.02*k,1.06+.3,.04)) for k in range(3)],fire=.35,key=1.0,fade=.972,ex=.16,rho=.26,cu=2.2),
+ jetR=dict(n=(144,104,64),d=60,E=[(0.07,.3+.012*k,1.7,(1*(9-2*k),1.2+1.6*k,(k-1)*1.2),.02,lambda t,k=k:bl(t,2.31+.02*k,2.31+.3,.04)) for k in range(3)],fire=.35,key=1.0,fade=.972,ex=.16,rho=.26,cu=2.2),
  roof=dict(n=(144,104,64),d=58,E=[(.2+.6*u,.08+.36*.6*u,1.7+1.2*q,((q-.5)*3,4.5+3.5*w,2*(w-.5)),.03,lambda t,b=.10*abs((u*7)%1-.5),c=.12*q:bl(t,1.89+b,2.02+b+c,.05)) for u,q,w in[((i+.5)/16,(i*.618)%1,(i*.382+.3)%1) for i in range(16)]],fire=.7,key=.75,fade=.972,ex=.12,rho=.2,cu=2.6),
  gear=dict(n=(144,104,56),d=58,pre=50,E=[(x,.03,7,(0,1.6,.1),.06,lambda t:.55) for x in(.22,.5,.78)],fire=.9,key=.12,fade=.986,rho=.13),
- legs=dict(n=(208,80,56),d=86,E=[(x,.12,4.6,(vx*2.2,.5,.9),.02,lambda t,a=a:bl(t,a,a+.55)) for x,vx,a in((.12,-3.4,.4),(.5,3,.4),(.2,-4.4,2.05),(.45,1.5,2.05),(.7,4.2,2.05),(.3,-3,3.33),(.62,3,3.33))],fire=.6,key=1.1,fade=.986,ex=.55,rho=.3,floor=1),
+ legs=dict(n=(256,64,56),d=86,pre=60,E=[(.06+.86*u,.05+.05*w,2.6+2.6*q,((q-.5)*11,.5+1.5*w,3*(w-.5)),.012,lambda t,b=.1*w,c=.3*q,p=w*6.28:.22+.2*np.sin(t*5+p)+.75*bl(t,2.06+b,2.4+c,.12)+.75*bl(t,3.3+b,3.9,.12)) for u,q,w in [((i+.5)/40+.012*np.sin(i*2.4),(i*.618)%1,(i*.382+.3)%1) for i in range(40)]],fire=.16,key=.62,fade=.987,ex=.05,rho=.075,floor=1,cu=2.6),
  head=dict(n=(128,144,64),d=101,E=[(.5,.42,6,(2.6,1.2,0),.07,lambda t:np.clip((t-1.7)/1.6,0,1)*.8),(.5,.5,5,(-2.8,1.4,0),.07,lambda t:np.clip((t-1.7)/1.6,0,1)*.6)],fire=1.0,key=.3,fade=.988,rho=.17))
 nm=sys.argv[1];k=K[nm];nx,ny,nz=k['n'];rng=np.random.default_rng(len(nm)*7+nx);t0=time.time()
 Y0,X0,Z0=[a.astype(f32) for a in np.meshgrid(np.arange(ny),np.arange(nx),np.arange(nz),indexing='ij')];X,Y,Z=[a.transpose(1,0,2) for a in(X0,Y0,Z0)]
@@ -30,7 +30,7 @@ for st in range((pre+k['d'])*SUB):
   t=(st/SUB-pre)/24;q0=float(np.exp(.55*np.sin(st*.31)+.35*np.sin(st*.83+1))*.75)
   Q=np.zeros_like(so)
   for m,e in EM:
-    g=e[5](max(t,0) if pre else t)
+    g=float(e[5](max(t,0) if pre else t))
     if g>0:
       a=m*float(g)
       for i in range(3):v[i]+=a*(e[3][i]*(.75+.35*q0)-v[i])*.55
