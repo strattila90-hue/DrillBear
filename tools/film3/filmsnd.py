@@ -7,8 +7,10 @@ N=int(R*DUR);t=np.arange(N)/R;import mechsnd as K
 fx=np.zeros((N,2));K.N=N;K.dry=fx;w=wave.open('ind.wav');m=np.frombuffer(w.readframes(-1),np.int16).reshape(-1,2)/32768
 INDW=m*1.0# a kész indításhang a végén kerül bele, hogy a csendje csend maradjon
 K.R=R
-def wind(s,e,g,lo=180,hi=900,p=.13):
-  n=int((e-s)*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),lo,hi,1);put(x/x.std()*g*env(n,1.2,1.2)*(.6+.4*np.sin(2*np.pi*p*q+1)),s)
+from hangtar import S,cut,onset,tex,flt
+def smp(n,s,g=1,pan=0,r=1,a=0,b=None,lo=0,hi=0,al=True,out=.03):x=cut(n,a,b,r,lo,hi,out);put(x,s-(onset(x)/R if al else 0),g,pan)
+def wind(s,e,g,lo=180,hi=900,p=.13):# valódi szél, szemcsékből összefűzve
+  x=tex('wind-open',e-s,lambda q:.85 if lo<400 else 1.15,rng,L=1.4,lo=lo*.6,hi=hi*2.2);q=np.arange(len(x))/R;put(x*g*env(len(x),1.2,1.2)*(.6+.4*np.sin(2*np.pi*p*q+1)),s)
 def call(at,g,L=3.4,pan=0):# a föld hívása: mély, hosszan dagadó búgás, mintha maga a kőzet szólna; nem ütés
   n=int(L*R);q=np.arange(n)/R;f=np.interp(q,[0,.5,1.1,L],[41,58,54,34])*(1+.012*np.sin(2*np.pi*4.3*q+1)+.02*lp(rng.normal(0,1,n),6)/.018*.3);p=2*np.pi*np.cumsum(f)/R
   x=sum(np.sin(k*p+k*k*.7)/k**.85 for k in range(1,17));rg=bp(rng.normal(0,1,n),60,900,1);x=x/x.std()*(1+.45*lp(rng.normal(0,1,n),28)/.04*.35)+.5*rg/rg.std()
@@ -20,14 +22,14 @@ x=bp(rng.normal(0,1,int(.5*R)),1500,7000);x*=np.sin(np.pi*np.arange(len(x))/len(
 call(AT['muszer']+.45,.75);n=int(2.7*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1200,5200);put(x/x.std()*abs(np.sin(2*np.pi*4.6*q))*np.interp(q,[0,.5,1,2.7],[.15,.5,1,.05]),AT['muszer']+.55,.03)# a hívás és a mérő tolla
 n=int(3.6*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
 call(AT['varos']+.9,1.25)
-for s in(1.35,1.95,2.55,3.15):click(AT['varos']+s+.05,.7,700,3)
+for k,s in enumerate((1.35,1.95,2.55,3.15)):smp('switch-industrial',AT['varos']+s+.05,.30-.03*k,(-.4,.3,-.1,.4)[k],(.72,.66,.7,.6)[k],b=1.8,out=.6);smp('switch-heater',AT['varos']+s+.05,.14,0,.55)# városrészenként lekapcsoló főkapcsolók
 wind(AT['varos'],AT['indit'],.022)
 # akna: a gép moraja távolodik a csendbe, légzés a sisakban, lehulló kavics
 s0=AT['akna'];n=int(16*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),150);y=bp(rng.normal(0,1,n),300,1100);f=np.exp(-q/5.5);put((x/x.std()*.09+y/y.std()*.022)*f*np.minimum(1,q/.5)*(.8+.2*np.sin(2*np.pi*4.6*q)),s0)
 for k in range(5):
   for o,g,lo in((0,.7,700),(1.35,1,420)):
     m_=int(1.05*R);x=bp(rng.normal(0,1,m_),lo,lo*3.4);put(x/x.std()*np.sin(np.pi*np.arange(m_)/m_)**1.6*.02*g*min(1,.25+k*.25),s0+1.5+k*2.9+o)
-for k in range(16):click(s0+rng.uniform(3,15.5),rng.uniform(.1,.35),rng.uniform(1300,2900),int(k%5),rng.uniform(-.6,.6))
+for k in range(16):smp(('break-rock','dig-1','impactMining_000','land-dirt')[k%4],s0+rng.uniform(3,15.5),rng.uniform(.015,.06),rng.uniform(-.6,.6),rng.uniform(.8,1.5),0,.5,lo=250,out=.2)
 # szikla: mély tér, súrlódó pikkelyek, két ütés
 s1=AT['szikla'];n=int(10*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),75);put(x/x.std()*.05*np.minimum(1,q/3),s1);n=int(2.6*R);x=bp(rng.normal(0,1,n),110,480);g_=(rng.random(n)>.9985)*rng.normal(0,1,n);y=bp(fftconvolve(g_,np.exp(-np.arange(1500)/260))[:n],180,1800);put((x/x.std()*.07+y/y.std()*.05)*env(n,.7,1),s1+6.2)
 call(s1+8.3,1.7,4.2)

@@ -1,6 +1,6 @@
 # A nyitófilm egy jelenete → out/seg/<név>.mp4: python3 film.py <név>
 import sys,os,subprocess,numpy as np;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import post as P
+import post as P,cv2;cv2.setNumThreads(1)
 sys.path.insert(0,'..');from cut import *
 from PIL import Image
 from scipy.ndimage import map_coordinates as mc,maximum_filter as mf,gaussian_filter as gf
@@ -45,7 +45,7 @@ for i in range(N):
   # a föld hívása: lassú, dagadó remegés, nem ütés
   c0={'szikla':8.45,'varos':.9}.get(n)
   if c0 and t>c0:q=t-c0;s=5.5*(q/.7)*np.exp(1-q/.7)*(1 if q<4 else 0);dy,dx=[int(round(s*(np.sin(q*w1)+.6*np.sin(q*w2+1))/1.6)) for w1,w2 in((38,61),(31,53))];a=np.pad(a,((20,20),(20,20),(0,0)),'edge')[20+dy:20+dy+h,20+dx:20+dx+w]
-  a=P.post(np.clip(a,0,1),int(rng.integers(1e9)));f=1
+  a=P.post(np.clip(a,0,1),int(rng.integers(1e9)),i);f=1
   if fi:f*=sm(min(1,t/fi))
   if fo:f*=sm(min(1,max(0,(d-t)/fo)))
   F=F0.copy();F[88:632]=np.uint8(np.clip(a*f,0,1)*255);pr.stdin.write(F.tobytes())

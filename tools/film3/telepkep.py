@@ -25,7 +25,7 @@ def frame(f):
   for s,n in L:
     if f<k+n:break
     k+=n
-  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=P.post(a.astype(float),f)
+  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=P.post(a,f,f)
   if f<36:a=a*(f/36)**1.5
   if f>=NF-20:a=a*((NF-f)/20)**1.2
   return np.uint8(np.clip(a,0,1)*255)
