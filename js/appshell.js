@@ -8,8 +8,14 @@ const NAT=W.NAT=W.NAT||{app:false};
 // ---- rezgés (Beállítások: S.set.hap === 0 -> ki)
 // közös kapu: a közvetlen navigator.vibrate hívások is követik a kapcsolót (az eredeti függvényt híváskor keresi, mert az appban a natív rész adja)
 NAT.hapOff=()=>typeof S!=='undefined'&&!!S&&!!S.set&&S.set.hap===0;
-try{const n=W.navigator,P=n&&Object.getPrototypeOf(n);if(P&&typeof P.vibrate==='function'&&!Object.prototype.hasOwnProperty.call(n,'vibrate'))n.vibrate=p=>NAT.hapOff()?false:P.vibrate.call(n,p)}catch(e){}
+try{const n=W.navigator,P=n&&Object.getPrototypeOf(n);if(P&&typeof P.vibrate==='function'&&!Object.prototype.hasOwnProperty.call(n,'vibrate'))n.vibrate=p=>NAT.hapOff()?false:P.vibrate.call(n,W.BITFC?BITFC.pat(p):p)/* v8.48: 7–12 ms-os lökést sok telefon motorja nem ad vissza */}catch(e){}
 NAT.hap=p=>{try{if(typeof S!=='undefined'&&S.set&&S.set.hap===0)return;if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+// v8.48: koppanás három erősséggel (1 gyenge, 2 közepes, 3 erős); böngészőben a hossza különbözik
+NAT.tap=k=>{if(NAT.hapOff()||!W.BITFD)return;k=k>2?3:k>1?2:1;try{if(W.NAPP&&NAPP.tap)NAPP.tap(k);else{const P=Object.getPrototypeOf(W.navigator);if(P&&P.vibrate)P.vibrate.call(W.navigator,BITFD.HAP.TAP_MS[k-1])}}catch(e){}};
+// próba a Beállításokból: hosszú, erős rezgés a kapcsolótól függetlenül; az eredmény a naplóba kerül (a hibajelentés része)
+NAT.hapTest=()=>{const say=(ok,why)=>{try{if(W.DLOG)DLOG.add(DLOG.C.NOTE,0,0,'Rezgés próba / vibration test: '+(ok?'ok':'NEM / NO')+(why?' ('+why+')':'')+(W.NAPP&&NAPP.tap?' · app':' · web'))}catch(e){}
+  const t=ok?'A telefon elfogadta a rezgést. Ha nem érezted, az Android beállításaiban kapcsold be a rezgést.':'Ez a készülék itt nem tud rezegni.';if(W.FEEL&&FEEL.sys)FEEL.sys(t);else if(typeof toast==='function')toast(t);return ok};
+ const ms=W.BITFD?BITFD.HAP.TEST_MS:600;try{if(W.NAPP&&NAPP.vib)return NAPP.vib(ms).then(()=>say(true),e=>say(false,String(e&&e.message||e).slice(0,60)));const P=Object.getPrototypeOf(W.navigator);return Promise.resolve(say(!!(P&&P.vibrate&&P.vibrate.call(W.navigator,ms))))}catch(e){return Promise.resolve(say(false,String(e.message||e).slice(0,60)))}};
 // ---- saját párbeszédablak
 NAT.ask=(msg,ok,fn,cancel)=>{if(!d||!d.body||!d.getElementById||!d.createElement){return fn&&fn()}
  let m=d.getElementById('natDlg');if(m)m.remove();m=d.createElement('div');m.id='natDlg';

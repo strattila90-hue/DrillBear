@@ -1,6 +1,6 @@
 # TERV – MedveCore (`MCORE`): mérés, keret, gyorsítás
 
-**Állapot:** az 1. lépés (mérés) kész, a 2. lépés (vékony keret) elkészült, a 3. lépés jóváhagyásra vár. Az ág a v8.47-re épül, kiadás még nem készült belőle.
+**Állapot:** az 1. lépés (mérés) kész, a 2. lépés (vékony keret) elkészült, a 3. lépés jóváhagyásra vár. Az ág a v8.48-ra épül, kiadás még nem készült belőle.
 
 ## Röviden
 - **Az átlagos képkocka jó.** A telefonon 106 fps a tartós játék és 120 fps a Depó.
