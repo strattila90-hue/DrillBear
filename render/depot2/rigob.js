@@ -14,14 +14,14 @@ const M={
     hogy ne akadjon): 0 futómű, 1 test, 2 a tető tárgyai. Hamis, ha a modell nem rajzolható, vagy közben új felvétel készült.
     v8.53: egy menet is több képkocka (a világ vásznának darabjai, majd a tömör belső): 2, amíg van hátra */
  shot(T,k,w,h,e,draw,OUT){J=W.JTDATA;if(!J)return null;const t=K.mk(w,h);if(!T.iso(t,k,e,draw,OUT,true))return null;return{T,t,k,w,h,e,n:T.caps,up:K.mk(w,h),lo:K.mk(w,h),i:0/* a menet következő darabja */,li:NaN/* a belsőre váró menet emelése */}},
- pass(q,only){const{T,k,w,h,e}=q,L=q.lo.getContext('2d'),U=q.up.getContext('2d');if(q.li===q.li){const l=q.li;q.li=NaN;M.fill(U,q,l);return true}if(T.caps!==q.n)return false;
+ pass(q,only){const{T,k,w,h,e}=q,L=q.lo.getContext('2d'),U=q.up.getContext('2d');if(Number.isFinite(q.li)){const l=q.li;q.li=NaN;M.fill(U,q,l);return true}if(T.caps!==q.n)return false;
   const at=x=>x.setTransform(k,0,0,k,e[0],e[1]),raw=x=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over'};
   const r=T.iso(q.t,k,e,null,null,{c:C,only,tile:q.i,pass(i,v,cap,S,l){
    if(i===0){raw(L);L.drawImage(v,0,0,w,h,0,0,w,h);// a lánctalpak közti sötét belső
     L.globalCompositeOperation='destination-over';at(L);for(const s of[1,-1])for(const q of J.TRK){for(const v of[J.TRK_Z[1],(J.TRK_Z[0]+J.TRK_Z[1])/2,J.TRK_Z[0]]){const m=.09,b0=J.TRK_B[0]+m,b1=J.TRK_B[1]-m,r=(b1-b0)/2,z=s*v-C[2];L.fillStyle='#0d0b0a';L.beginPath();L.roundRect(q[0]+m+z*C[0],b0+z*C[1],q[1]-q[0]-2*m,2*r,r);L.fill()}}raw(L);return}
    raw(U);U.drawImage(v,0,0,w,h,0,0,w,h);if(i===2){M.post(U,cap,S,l,k,e);return}
    M.back(U,l,at);raw(U);M.roof(U,l,at);raw(U);q.li=l}});
-  if(r===2){q.i++;return 2}q.i=0;return r&&q.li===q.li?2:r},
+  if(r===2){q.i++;return 2}q.i=0;return r&&Number.isFinite(q.li)?2:r},
  // tömör belső a test mögé
  fill(U,q,l){U.globalCompositeOperation='destination-over';U.setTransform(q.k,0,0,q.k,q.e[0],q.e[1]);core(U,J.GEAR,2,l,'#17120e');core(U,J.FLANGE,J.FLANGE_N,l,'#241b15');core(U,J.FRONT,J.FRONT_N,l,'#1a1613');core(U,J.BEL,J.BEL_N,l,'#14100e');core(U,J.REAR,J.REAR_N,l,'#1b1816');core(U,[[-1.3,-1.8,1.8,1.8],[-1.1,-1.95,1.95,1.95]],2,l,'#17120e');U.setTransform(1,0,0,1,0,0);U.globalCompositeOperation='source-over'},
  // a tető kész lemezképe a páncélszint színével; a hátfal
