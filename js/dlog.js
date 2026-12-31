@@ -18,7 +18,7 @@ const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
 // a bejegyzés-mezők: idő (ms a felvétel kezdetétől), kód, két szám, internált szöveg indexe
-const T=new Float64Array(N),C=new Uint16Array(N),A=new Float64Array(N),B=new Float64Array(N),X=new Int16Array(N),HM=new Float32Array(N),HS=new Float32Array(N);/* v8.44: akadásnál a legnagyobb munka és a képkocka teljes számítása (ms) */
+const T=new Float64Array(N),C=new Uint16Array(N),A=new Float64Array(N),B=new Float64Array(N),X=new Int16Array(N),HM=new Float32Array(N),HS=new Float32Array(N),HE=new Float64Array(N);/* HE: az akadás vége (performance.now) – ehhez keresi ki a böngésző jelentését (core/engine/longframe.js) *//* v8.44: akadásnál a legnagyobb munka és a képkocka teljes számítása (ms) */
 const STR=new Array(SN);for(let i=0;i<SN;i++)STR[i]='';const SIX=new Map();let sn=1;// 0 = üres szöveg
 function intern(s){if(s==null||s==='')return 0;if(typeof s!=='string')s=String(s);const k=SIX.get(s);if(k!==undefined)return k;
  if(sn>=SN)return SN-1;// betelt: az utolsó rekesz gyűjti a többit
@@ -126,9 +126,9 @@ const DLOG={C:Object.freeze(C_),N,
  err(s){if(!s)return;const t=now()-DLOG.t0,l=(DLOG.i+N-1)%N,si=intern(s);
   if(DLOG.n&&C[l]===C_.ERR&&X[l]===si&&t-T[l]<D.ERR_MERGE_MS){A[l]++;T[l]=t;return l}return DLOG.add(C_.ERR,1,0,s)},
  // akadás: az 1 mp-en belüli egymás utáni akadások egy sorba kerülnek (a = a legnagyobb, b = darabszám), így a napló nem telik meg
- hitch(dt,t){const l=(DLOG.i+N-1)%N,tt=t-DLOG.t0;if(DLOG.n&&C[l]===C_.HITCH&&tt-T[l]<D.FPS_WIN_MS){if(dt>A[l]){A[l]=Math.round(dt);DLOG.job(l)}B[l]++;return l}const k=DLOG.add(C_.HITCH,Math.round(dt),1,'');if(k!==undefined)DLOG.job(k);return k},
+ hitch(dt,t){const l=(DLOG.i+N-1)%N,tt=t-DLOG.t0;if(DLOG.n&&C[l]===C_.HITCH&&tt-T[l]<D.FPS_WIN_MS){if(dt>A[l]){A[l]=Math.round(dt);HE[l]=t;DLOG.job(l)}B[l]++;return l}const k=DLOG.add(C_.HITCH,Math.round(dt),1,'');if(k!==undefined){HE[k]=t;DLOG.job(k)}return k},
  // v8.44: mi futott közben (js/hitchjob.js)
- job(k){const H=W.HJOB;if(!H)return;const s=H.name();X[k]=intern(s);HM[k]=s?H.ms:0;HS[k]=H.js},
+ job(k){const H=W.HJOB;if(!H)return;const s=H.name();X[k]=intern(s);HM[k]=s?H.out:0;HS[k]=H.js},
  clear(){DLOG.i=0;DLOG.n=0;DLOG.drop=0;DLOG.t0=now();DLOG.w0=Date.now();DLOG.add(C_.START,0,0,'')},
  ver(){let v='?';try{v=String(VER)}catch(e){}return 'v'+v},
  // a k-adik legrégebbi bejegyzés (0 = legrégebbi) puffer-indexe
@@ -143,7 +143,7 @@ const DLOG={C:Object.freeze(C_),N,
  span(ms){const s=Math.round(Math.max(0,ms)/1e3),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,p=DLOG.p2;return(h?h+':'+p(m):String(m))+':'+p(r)},
  num(v){return!isFinite(v)?'?':Math.abs(v)>=100||v===Math.round(v)?String(Math.round(v)):v.toFixed(Math.abs(v)<1?2:1)},
  line(k,en){const j=DLOG.at(k),m=MSG[C[j]]||['#{a}','#{a}'],s=STR[X[j]]||'',ci=en?1:0;let a=DLOG.num(A[j]);
-  let b=DLOG.num(B[j]);if(C[j]===C_.HITCH)b=(B[j]>1?(en?' (worst of '+Math.round(B[j])+' within 1 s)':' (a legnagyobb '+Math.round(B[j])+' közül, 1 mp-en belül)'):'')+(HS[j]>0?(en?' · JS ':' · számítás ')+Math.round(HS[j])+' ms':'')+(s?(en?' · during: ':' · közben: ')+s+' '+Math.round(HM[j])+' ms':'');
+  let b=DLOG.num(B[j]);if(C[j]===C_.HITCH)b=(B[j]>1?(en?' (worst of '+Math.round(B[j])+' within 1 s)':' (a legnagyobb '+Math.round(B[j])+' közül, 1 mp-en belül)'):'')+(HS[j]>0?(en?' · JS ':' · számítás ')+Math.round(HS[j])+' ms':'')+(s?(en?' · during: ':' · közben: ')+s+' '+Math.round(HM[j])+' ms':'')+(W.LFRC?LFRC.text(HE[j]-A[j],HE[j],en):'');
   if(C[j]===C_.ERR)a=A[j]>1?' (x'+Math.round(A[j])+')':'';else if(C[j]===C_.TURN){a=A[j]?LAB.ev[ci]:LAB.end[ci];b=!A[j]&&B[j]>0?(en?' – '+Math.round(B[j])+' state changes merged':' – '+Math.round(B[j])+' állapotváltás összevonva'):''}
   else if(C[j]===C_.FPS)b=DLOG.num(B[j]);
   else if(C[j]===C_.FPS&&!s)a=DLOG.num(A[j]);

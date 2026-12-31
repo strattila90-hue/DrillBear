@@ -170,13 +170,28 @@ Normál eset (feliratkozás, küldés, leiratkozás; `MCORE.quality() === Gov`),
 
 | Sor | Mit | Miért itt | Mikor marad bent |
 |---|---|---|---|
-| 0 | A napló mérje a `frame`-hallgatókat és az érintéskezelést is, és nevezze meg a fenti táblázat munkáit | a 32 telefonos akadásból 30-nál nincs megnevezve az ok | a képkocka mérhetően nem drágább |
+| 0 (kész) | A napló mérje a `frame`-hallgatókat és az érintéskezelést is, és nevezze meg a fenti táblázat munkáit | a 32 telefonos akadásból 30-nál nincs megnevezve az ok | a képkocka mérhetően nem drágább |
 | 1 (b) | Elrendezés és képernyőméret mérése lapváltáskor: egy közös mérés a mostani többszöri helyett | a leggyakoribb ok, 11–61 ms; ezt munkasorral nem lehet szétosztani | a leghosszabb képkocka rövidül, mindhárom futásban |
 | 2 (b) | Közös, időkeretes munkasor (`core/engine/jobs.js`) a `D2K.part` mintájára; tételenként: a Műhely gépképe, a pult első rajza, a kőszilánkok | a megmaradt nagy, egyszeri munkák | ugyanígy |
 | 3 (c) | Foglalás: `js/grind.js`, `render/crush.js`, `lw`, a futómű lánca | 95–157 KB / képkocka, a saját kód része olcsón csökkenthető | a KB / képkocka a szóráson túl csökken |
 | 4 (a) | `frame`-hallgatók | mind együtt 0,3–0,4 ms; csak a `drillui` (0,06–0,11) látszik ki | csak ha a 0. sor új adatot hoz |
 | – (e) | Indulás | a ritka képernyők késleltetése kb. 15 ms-ot hozna | nem javaslom; a képek betöltését külön kellene megmérni |
 | – (d) | Pixi → Canvas2D másolás | a telefonon 0,1 ms | nem javaslom |
+
+### 0. tétel: az akadásnapló (kész)
+- **Képkocka-figyelők:** az `EV('frame')` figyelőnként egy óraolvasással mér; a leghosszabbnak a modulneve kerül a naplóba (`js/hitchjob.js`, `lap`).
+- **Saját idő:** az egymásba ágyazott munkák közül a tényleges okozó neve látszik. A `sim` / `drawF` neve csak akkor, ha a meg nem nevezett maradékuk 25 ms-nál hosszabb.
+- **12 új megnevezett munka** (Műhely gépképe, elrendezés mérése, műszerfal, kőszilánkok, hangrendszer, menü nyitása és zárása stb.). A „Depó hangmintái” sor eddig sosem mért, mert a `D2I` le van zárva; most a `D2A.warm` méri.
+- **Érintés, időzítő, a böngésző munkája:** a böngésző saját jelentéséből (Long Animation Frames, Chrome és WebView 123-tól), csak 50 ms fölötti képkockánál: `core/engine/longframe.js`, `js/longframe.js`. Régebbi böngészőben ez a rész kimarad. Az adat a telefonon marad, címből csak a fájlnév látszik.
+
+| Mérés (néma mód) | Előtte | Utána |
+|---|---|---|
+| 115 üres figyelő egy körben | 0,0008 ms | 0,046 ms |
+| 700 m, JS-medián, 3 futás | 6,1 / 6,4 / 6,0 ms | 6,2 / 6,2 / 6,2 ms |
+| felszín, 3 futás | 4,8 / 4,5 / 4,2 ms | 4,8 / 3,8 / 4,1 ms |
+| Depó, 3 futás | 1,5 / 1,7 / 1,5 ms | 1,6 / 1,7 / 1,5 ms |
+
+A többlet a teljes képkockán a futások szórásán belül marad.
 
 **Mit tudunk kimutatni:** a JS-idő mediánja futásonként kb. 0,8 ms-ot szór (3,9–4,7), ezért kisebb nyereséget a teljes képkockán nem lehet bizonyítani. Ilyenkor a modul saját idejét vetjük össze.
 
@@ -190,4 +205,4 @@ A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után
 ## Ami még hiányzik
 - **telefonos napló v8.47-en:** a mostani napló v8.46-os, több akadása azóta megszűnhetett;
 - telefonos (c) mérés 2000–3000 km mélyen: a gép sütése ott a legnagyobb gyanúsított;
-- a 3/0. pont utáni napló, amely a most megnevezetlen akadásokat is megmondja.
+- telefonos napló a 0. tétellel (kiadás után): ez nevezi meg a most ismeretlen akadásokat.
