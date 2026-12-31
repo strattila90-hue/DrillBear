@@ -1,0 +1,126 @@
+# A gép új páncélja (a játék v8.55-ös mozgása) a filmben: három álló tokból egymásból kicsúszó, íves tetőszeletek, zárógyűrű, a csukló gallérja, vezetősínek.
+# Méretek és mozgás: data/machskin.js JKT, core/gfx/jacket.js JKTC (origin/main); a film gépén x = játék-méter + 5.15, a tengely z = 3.75.
+from lib import *
+import json,numpy as np
+from mathutils import Matrix as Mx
+PX=5.15;AZ=3.75;R0,STP,SH=2.10,.018,.012;TK,CO,SKIN,RIB,LAP=2.18,2.17,2.085,2.33,1.98
+SL=((-13.5,1,4,.825,.905),(-6.64,-1,4,.89,.97),(-3.63,1,3,.67,.72));TOK=((-14.45,-13.5),(-6.68,-5.75),(-4.35,-3.6));COL=(-5.75,-4.35);NOSE=(-1.86,-1.62);X0,X1=-14.45,-1.62;A0=math.radians(43);ROOF=(A0,math.pi-A0);BAND=(-A0,math.pi+A0);RING=(0,2*math.pi)
+ss=lambda t:(t:=min(1,max(0,t)))*t*(3-2*t);P=lambda x:x+PX
+def edge(i,j,k):f,d,n,st,_=SL[i];return f+d*min(ss(k)*n*st,(j+1)*st)
+TETO=('engine','chim','mast','pod','lcov','mcovL','mcovR','rod0','rod1','rod2','rod3','roofdL','roofdR')+tuple('sc%d'%i for i in range(12))
+def femk(n,tint,rough,sc=.55,met=.92,wear=(.55,.40,.26)):# a gép saját fémszövete, sötétebb tónusban, kopott élekkel és porral
+  m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;L=t.links.new;N=t.nodes.new;b=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED');u=N('ShaderNodeUVMap');u.uv_map='UVMap';mp=N('ShaderNodeMapping');mp.inputs['Scale'].default_value=(sc,sc,1);L(u.outputs[0],mp.inputs[0])
+  def im(k,nc):i=N('ShaderNodeTexImage');i.image=bpy.data.images[k];L(mp.outputs[0],i.inputs[0]);i.image.colorspace_settings.name='Non-Color' if nc else 'sRGB';return i
+  def mx(k,f,a,c):
+    x=N('ShaderNodeMixRGB');x.blend_type=k
+    for s_,v in zip(x.inputs,(f,a,c)):
+      if hasattr(v,'node'):L(v,s_)
+      else:s_.default_value=(*v,1) if isinstance(v,tuple) else v
+    return x.outputs[0]
+  c=mx('MULTIPLY',1,im('metal_c',0).outputs[0],tint);g=N('ShaderNodeNewGeometry');r=N('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.52;r.color_ramp.elements[1].position=.60;L(g.outputs['Pointiness'],r.inputs[0]);c=mx('MIX',r.outputs[0],c,wear)
+  o=N('ShaderNodeTexCoord');z=N('ShaderNodeTexNoise');z.inputs['Scale'].default_value=1.3;z.inputs['Detail'].default_value=8;L(o.outputs['Object'],z.inputs['Vector']);q=N('ShaderNodeValToRGB');q.color_ramp.elements[0].position=.48;q.color_ramp.elements[1].position=.72;q.color_ramp.elements[1].color=(.55,.55,.55,1);L(z.outputs[0],q.inputs[0]);c=mx('MIX',q.outputs[0],c,(.085,.052,.030));L(c,b.inputs['Base Color'])
+  sp=N('ShaderNodeSeparateColor');L(im('metal_orm',1).outputs[0],sp.inputs[0]);a=N('ShaderNodeMath');a.operation='MULTIPLY_ADD';a.inputs[1].default_value=.55;a.inputs[2].default_value=rough;a.use_clamp=True;L(sp.outputs[1],a.inputs[0]);L(a.outputs[0],b.inputs['Roughness']);b.inputs['Metallic'].default_value=met
+  w=N('ShaderNodeNormalMap');w.uv_map='UVMap';w.inputs[0].default_value=.8;L(im('metal_n',1).outputs[0],w.inputs[1]);L(w.outputs[0],b.inputs['Normal']);return m
+class Epit:# egy alkatrész hálója több anyaggal
+  def __init__(s):s.v=[];s.f=[];s.m=[];s.uv=[]
+  def iv(s,a,b,r,d,w,mi=0,seg=64):# íves lemez a…b közt, letört élekkel
+    n=max(6,int((w[1]-w[0])/(2*math.pi)*seg*1.5));e=min(d*.4,(b-a)*.3,.012);pr=[(a,r),(a,r+d-e),(a+e,r+d),(b-e,r+d),(b,r+d-e),(b,r)];k=len(s.v);full=w[1]-w[0]>6.28;c=len(pr)
+    for i in range(n+1):
+      t=w[0]+(w[1]-w[0])*i/n
+      for x,q in pr:s.v.append((x,-math.cos(t)*q,math.sin(t)*q))
+    for i in range(n):
+      for j in range(c):
+        j2=(j+1)%c;s.f.append((k+i*c+j,k+i*c+j2,k+(i+1)*c+j2,k+(i+1)*c+j));s.m.append(mi);T=[w[0]+(w[1]-w[0])*q/n for q in(i,i+1)];off=.21*(j if j!=2 else 0);s.uv+=[(pr[j][0]+a*.37,T[0]*r+off),(pr[j2][0]+a*.37,T[0]*r+off+.02*(j!=2)),(pr[j2][0]+a*.37,T[1]*r+off+.02*(j!=2)),(pr[j][0]+a*.37,T[1]*r+off)]
+    if not full:
+      for i in(0,n):q=tuple(k+i*c+j for j in range(c));s.f.append(q if i else q[::-1]);s.m.append(mi);s.uv+=[(.1*j,.05) for j in range(c)]
+  def sz(s,x,t,r,q=.020,h=.006,mi=1,n=8):# lapos szegecsfej
+    k=len(s.v);U=(0,-math.cos(t),math.sin(t));W=(0,math.sin(t),math.cos(t))
+    for a,b in((q,0),(q*.92,h*.6),(q*.5,h)):
+      for i in range(n):
+        c_,s_=math.cos(i*2*math.pi/n)*a,math.sin(i*2*math.pi/n)*a;s.v.append((x+c_,U[1]*(r+b)+W[1]*s_,U[2]*(r+b)+W[2]*s_))
+    for l in(0,1):
+      for i in range(n):j=(i+1)%n;s.f.append((k+l*n+i,k+l*n+j,k+(l+1)*n+j,k+(l+1)*n+i));s.m.append(mi);s.uv+=[(.3,.3),(.32,.3),(.32,.32),(.3,.32)]
+    s.f.append(tuple(k+2*n+i for i in range(n)));s.m.append(mi);s.uv+=[(.3+.01*i,.3) for i in range(n)]
+  def sor(s,x,w,r,l=.16,**k):# szegecssor az íven
+    n=max(2,int((w[1]-w[0])*r/l));full=w[1]-w[0]>6.28
+    for i in range(n if full else n+1):s.sz(x,w[0]+(w[1]-w[0])*((i+.5)/n if full else .02+.96*i/n),r,**k)
+  def bx(s,c,d,t,r,mi=0):# hasáb az íven: c az x közép, d (x,ív,sugár) méret, t szög, r a talp sugara
+    k=len(s.v);U=V((0,-math.cos(t),math.sin(t)));W=V((0,math.sin(t),math.cos(t)))
+    for z in(0,1):
+      for a,b in((-1,-1),(1,-1),(1,1),(-1,1)):h=1-.12*z;p=V((c+a*d[0]/2*h,0,0))+W*(b*d[1]/2*h)+U*(r+z*d[2]);s.v.append(tuple(p))
+    for q in((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):s.f.append(tuple(k+i for i in q));s.m.append(mi);s.uv+=[(.1,.1),(.1+d[0],.1),(.1+d[0],.1+d[1]),(.1,.1+d[1])]
+  def ob(s,n,par,ms,at=(0,0,0)):
+    me=bpy.data.meshes.new(n);me.from_pydata(s.v,[],s.f);u=me.uv_layers.new(name='UVMap');u.data.foreach_set('uv',np.array(s.uv,np.float32).ravel());me.polygons.foreach_set('material_index',s.m);[me.materials.append(m) for m in ms];me.validate();me.update()
+    import bmesh;b=bmesh.new();b.from_mesh(me);bmesh.ops.recalc_face_normals(b,faces=b.faces);b.to_mesh(me);b.free();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.parent=par;o.location=at
+    me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.set_sharp_from_angle(angle=.6);return o
+def _co(o):co=np.empty(len(o.data.vertices)*3,np.float32);o.data.vertices.foreach_get('co',co);return co.reshape(-1,3)
+def rakd(n,r=lambda f:0,k=lambda f:0):
+  """n kocka; r(f): a tető tartozékai (0 kint … 1 behúzva); k(f): a szeletek (0 tokban … 1 zárva). A gép alaphelyzetében, a bas() elején hívandó. Vissza: szótár az objektumokkal"""
+  B=bpy.data.objects;hull,front=B['hull'],B['front'];J=json.load(open(OUT+'mech.json'))['kar']['mv'];C4=Mx.Rotation(math.pi/2,4,'X');CI=C4.inverted();m4=lambda e:C4@Mx([[e[a+4*c] for c in range(4)] for a in range(4)])@CI
+  def tart(o,q):q=18+56*min(1,max(0,q));i=min(166,int(q));u=q-i;o.matrix_basis=m4([a+(b-a)*u for a,b in zip(J[o.name][i],J[o.name][i+1])])
+  T=[B[q] for q in TETO if q in B and q in J]
+  for o in T:o.animation_data_clear();o.rotation_mode='QUATERNION';tart(o,1)
+  bpy.context.view_layer.update();HV=Mx.Translation(V((0,0,hull.matrix_world.translation.z)));HI=HV.inverted();sk=[];src=hull
+  KG=np.linspace(0,1,200);LE=[np.array([P(edge(i,SL[i][2]-1,q)) for q in KG]) for i in range(3)]
+  def sub(o):
+    for c in o.children:
+      if c.name in('drill','slits') or c.name.startswith('hv'):continue
+      yield c;yield from sub(c)
+  for o in list(sub(src)):
+    if o.type!='MESH' or not len(o.data.vertices):continue
+    mozgo=any(p in T for p in [o,*[q for q in (o.parent,o.parent.parent if o.parent else None,o.parent.parent.parent if o.parent and o.parent.parent else None) if q]])
+    M=np.array(HI@o.matrix_world);co=_co(o);q=co@M[:3,:3].T+M[:3,3];x,y,z=q.T;R=np.hypot(y,z);te=z>math.sin(A0-.05)*R;be=(x>P(X0))&(x<P(NOSE[0]))&(R>LAP)
+    if not (be&(te|((x>P(COL[0]))&(x<P(COL[1])))|(x<P(TOK[0][1])))).any():continue
+    mindig=be&((x<P(TOK[0][1]))|((x>P(COL[0]))&(x<P(COL[1])))|(te&(((x>P(TOK[1][0]))&(x<P(TOK[1][1])))|((x>P(TOK[2][0]))&(x<P(TOK[2][1]))))))|(be&te&(R<RIB))
+    if mozgo:mindig[:]=False
+    kes=be&te&~mindig;MI=np.linalg.inv(M);h=q.copy();f=np.minimum(SKIN,LAP+(R-LAP)*.30)/np.maximum(R,1e-6)# a bordák nem vágódnak le, csak laposabbak lesznek
+    h[:,1]*=f;h[:,2]*=f;h=h@MI[:3,:3].T+MI[:3,3]
+    if o.data.users>1:o.data=o.data.copy()
+    if mindig.any():co=np.where(mindig[:,None],h,co).astype(np.float32);o.data.vertices.foreach_set('co',co.ravel());o.data.update()
+    if kes.any():# magas tárgy: akkor húzódik a páncél alá, amikor a szelet ráér
+      kk=np.full(len(x),.0);fa=x<P(-10.2);mi=(x>=P(-10.2))&(x<P(TOK[1][0]));no=x>P(COL[1])
+      kk[fa]=np.interp(x[fa]-.12,LE[0],KG);kk[mi]=np.interp(-x[mi]-.12,-LE[1],KG);kk[no]=np.interp(x[no]-.12,LE[2],KG);o.shape_key_add(name='alap');b=np.clip((kk*7).astype(int),0,6)
+      for j in range(7):
+        s_=kes&(b==j)
+        if s_.any():K=o.shape_key_add(name='be%d'%j);K.data.foreach_set('co',np.where(s_[:,None],h,co).astype(np.float32).ravel());sk.append((K,j/7))
+  def tart_(p,n_):e=bpy.data.objects.new(n_,None);bpy.context.collection.objects.link(e);e.parent=p;e.matrix_parent_inverse=p.matrix_world.inverted();e.matrix_basis=HV;return e# z fölfelé, a gép tengelyén
+  hull,front=tart_(hull,'hv_h'),tart_(front,'hv_f')
+  ac=femk('hv_acel',(.150,.132,.118),.22,wear=(.34,.24,.15));sl=femk('hv_szelet',(.235,.200,.172),.16,.8,wear=(.42,.29,.17));sr=femk('hv_rez',(.50,.27,.095),.12,1.2,1,(.80,.55,.26));vil=femk('hv_sin',(.21,.19,.17),.12,1.5,1,(.45,.40,.34));MS=[ac,sr,sl,vil,B['rear.001'].data.materials['hazard'] if 0 else None];hz=bpy.data.materials.new('hv_csik');hz.use_nodes=True;t=hz.node_tree;b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');g=t.nodes.new('ShaderNodeUVMap');g.uv_map='UVMap';w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=1.15;w.bands_direction='DIAGONAL';w.inputs['Distortion'].default_value=.15;c=t.nodes.new('ShaderNodeValToRGB');c.color_ramp.interpolation='CONSTANT';c.color_ramp.elements[0].color=(.018,.017,.016,1);c.color_ramp.elements[1].position=.5;c.color_ramp.elements[1].color=(.42,.20,.015,1);t.links.new(g.outputs[0],w.inputs[0]);t.links.new(w.outputs[0],c.inputs[0]);t.links.new(c.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.55;MS[4]=hz
+  back=Epit();nose=Epit();F,Kk,O=TOK
+  back.iv(P(F[0]),P(F[1]),TK,SH,RING);[back.iv(P(x)-.05,P(x)+.05,TK-.03,.065,RING,1) for x in F];[back.sor(P(x),RING,TK+SH,.17,q=.026,h=.012) for x in(F[0]+.12,F[1]-.12)]
+  for E,(a,b_),q in((back,Kk,Kk[0]),(nose,O,O[1])):E.iv(P(a),P(b_),TK,SH,ROOF);E.iv(P(q)-.045,P(q)+.045,TK-.02,.05,ROOF,1);[E.sor(P(x),ROOF,TK+SH,.17,q=.026,h=.012) for x in(a+.13,b_-.13)]
+  nose.iv(P(NOSE[0]),P(NOSE[1]),TK-.05,.05,BAND,1)
+  w=.12/2.1
+  for e in(A0-w,math.pi-A0):
+    for E,a,b_ in((back,F[1],Kk[1]),(nose,O[0],NOSE[0])):
+      E.iv(P(a),P(b_),R0-.01,.05,(e,e+w),0);E.iv(P(a),P(b_),R0+.04,.012,(e+w*.3,e+w*.7),3)
+      for i in range(int((b_-a)/.09)):E.bx(P(a)+.05+i*.09,(.045,.075,.018),e+w*.5,R0+.045,3)# a hajtólánc szemei
+  o0=back.ob('hv_tok',hull,MS);o1=nose.ob('hv_tokO',front,MS)
+  n6=6;st=(COL[1]-COL[0])/n6
+  E=Epit()
+  for i in range(n6):h_=st/2+.085;at=P(COL[0]+(i+.5)*st);q=CO+(.012 if i%2 else -.012);E.iv(at-h_,at+h_,q,SH,RING);E.iv(at+h_-.06,at+h_,q+.01,.025,RING,1);E.sor(at-.02,RING,q+SH,.21,q=.020,h=.008)
+  E.ob('hv_galler',hull,MS);S=[]
+  for i,(fx,d,N_,sp_,ln) in enumerate(SL):
+    for j in range(N_):
+      E=Epit();q=R0+STP*(N_-1-j);e=P(fx+d*(j+1)*sp_);b_=e-d*ln;a_,z_=min(e,b_),max(e,b_);E.iv(a_,z_,q,SH,ROOF,2);x=e-d*.03;E.iv(x-.03,x+.03,q+.004,.016,ROOF,1);[E.sor(p,ROOF,q+SH,.15,q=.018,h=.0045) for p in(e-d*.11,e-d*(ln-.14))]
+      for t_ in(1.05,1.571,2.09):[E.sz(a_+.2+(z_-a_-.4)*m/5,t_,q+SH,q=.018,h=.0045) for m in range(6)]
+      for t_ in(1.05,2.09):E.iv(a_+.04,z_-.04,q+SH-.001,.0035,(t_-.012,t_+.012),0)# hosszvarrat
+      LK=[]
+      if i==0 and j==N_-1:# zárógyűrű és a négy rézkapocs
+        E.iv(e-.26,e,q+.014,.014,BAND,4);E.iv(e-.26,e-.22,q+.02,.03,BAND);E.iv(e-.10,e+.10,q+.02,.045,BAND);E.sor(e,BAND,q+.065,.20,q=.030,h=.016)
+      o=E.ob('hv_sz%d%d'%(i,j),front if i==2 else hull,MS);S.append((i,j,o))
+      if i==0 and j==N_-1:
+        for t_ in(.62,1.10,math.pi-1.10,math.pi-.62):
+          Z=Epit();Z.bx(e-.03,(.30,.15,.05),t_,q+.064,1);Z.bx(e+.0,(.07,.24,.07),t_,q+.09,0);Z.sz(e-.03,t_,q+.16,q=.035,h=.02,mi=3);LK.append(Z.ob('hv_zar',o,MS))
+        ZR=LK
+  for f in range(1,n+1):
+    rr,kk=r(f),k(f)
+    for o in T:
+      tart(o,rr)
+      for p in('location','rotation_quaternion','scale'):o.keyframe_insert(p,frame=f)
+    for i,j,o in S:o.location.x=edge(i,j,kk)-SL[i][0]-SL[i][1]*(j+1)*SL[i][3];o.keyframe_insert('location',frame=f)
+    c=ss((kk-.93)/.07) if not callable(getattr(k,'zar',None)) else k.zar(f)
+    for o in ZR:o.location.x=-.16*(1-c);o.keyframe_insert('location',frame=f)
+    for K,a in sk:K.value=ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
+    if f==1 and all((r(g),k(g))==(rr,kk) for g in(2,n//2,n)):break
+  return dict(szelet=S,zar=ZR)

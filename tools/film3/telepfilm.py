@@ -1,16 +1,16 @@
 # A gépindítás mozgó képei a telephelyen: python3 telepfilm.py <kép> [próbakocka …] → out/mech/<kép>/0001.png …; a belső képek: belso.py <kép> film
 from telep import *
-import telep,time
+import telep,time,huvely
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
 FPS=24;s=None;UPD=[]
-FULL=dict(k2=((36,72),(104,140)),k7=((12,42),),k8=((1,192),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
+FULL=dict(n1=((1,92),),z2=((1,44),),z3=((1,46),),k2=((36,72),(104,140)),k7=((12,42),),k8=((1,104),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
 def film(name,n,ups,test=()):
   global s
   s.frame_start=1;s.frame_end=n;s.render.fps=24;s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG';D=OUT+'mech/'+name+'/';os.makedirs(D,exist_ok=True)
   s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.05
   if name not in('trafo','pult','start'):s.render.use_motion_blur=True;s.render.motion_blur_shutter=.45
   if os.environ.get('NB'):s.render.use_motion_blur=False
-  if name not in('trafo','pult','start'):s.cycles.samples=int(os.environ.get('SP',10 if name in('k1','k7','k8','k14') else 8))
+  if name not in('trafo','pult','start'):s.cycles.samples=int(os.environ.get('SP',10 if name=='k7' else 8))
   PA,PB=map(int,os.environ.get('RESZ','0/1').split('/'))
   for f in test or [f for f in range(1,n+1) if f==n or f%2 or any(a<=f<=b for a,b in FULL.get(name,()))][PA::PB]:
     p=(OUT+'tt_%s_%d.png'%(name,f)) if test else D+'%04d.png'%f
@@ -21,7 +21,7 @@ def film(name,n,ups,test=()):
     if not test:os.replace(p+'.tmp.png',p)
     print('KOCKA',name,f,round(time.time()-t,1),flush=True)
 def nz(f,k,w=.55):return noise.noise(V((f*w,k*9.1,3.3)))
-def bas(n,pose='all',pos=None,roll=None,shake=None,spp=12,exp=.1,step=1):
+def bas(n,pose='all',pos=None,roll=None,shake=None,spp=12,exp=.1,step=1,hv=(0,0)):
   """pos(f) → (előre m, billenés, süllyedés); roll: gurul-e a lánctalp; shake(f): rázkódás (m)"""
   global s,M0;s=init(w=960,h=408,spp=spp,exp=exp);telep.s=s;s.frame_start=1;s.frame_end=n if roll else 1;s.cycles.use_light_tree=True;s.cycles.max_bounces=4;M0=root();telep.M0=M0;J=json.load(open(OUT+'mech.json'))[pose]
   for k,e in J['first'].items():
@@ -37,6 +37,7 @@ def bas(n,pose='all',pos=None,roll=None,shake=None,spp=12,exp=.1,step=1):
         for p in('location','rotation_quaternion','scale'):o.keyframe_insert(p,frame=i+1)
   for o in bpy.data.objects:
     if o.name.startswith('stand'):o.hide_render=True
+  h_=[q if callable(q) else (lambda f,q=q:q) for q in hv];huvely.rakd(n,*h_)# páncél: (tartozékok behúzva, szeletek zárva)
   bpy.context.view_layer.update();lanc.rig((lambda f:pos(f)[0]) if roll else (lambda f:0));s.frame_end=n
   P=V((3.7,0,3.75));M0.rotation_mode='QUATERNION'
   for f in range(1,n+1):
@@ -100,11 +101,11 @@ def people():# a két fő alak a dawn.py-ból
   T=open(os.path.dirname(os.path.abspath(__file__))+'/dawn.py').read();i=T.index('def loft(');j=T.index("bo,_=mat('bor'");k=T.index('adult((9.9');g=dict(globals());exec(T[i:j]+T[j:k],g);return g
 # ---------- képek
 def k1(t):
-  n=216;bas(n,spp=14,exp=.42);sky(103,5,4.5,1.15,glow=(-.22,1));korong(101.5,6.4,9);o=bpy.context.object;lamps(0,0);haze(.0008);light('AREA',(-26,-40,16),(0,0,3),16000,(1,.66,.42),14);grass(-26,30,-37,-28,5200,(.3,.95),seed=2);p=o.location.copy()
+  n=216;bas(n,hv=(1,1),spp=14,exp=.42);sky(103,5,4.5,1.15,glow=(-.22,1));korong(101.5,6.4,9);o=bpy.context.object;lamps(0,0);haze(.0008);light('AREA',(-26,-40,16),(0,0,3),16000,(1,.66,.42),14);grass(-26,30,-37,-28,5200,(.3,.95),seed=2);p=o.location.copy()
   for f in(1,n):o.location=p+V((0,0,-22+24*(f-1)/n));o.keyframe_insert('location',frame=f)
   ck(n,((6,-70,4.4),(9,0,7.6)),((-.5,-43,3.0),(.5,0,5.2)),40,am=.05);film('k1',n,[wind()],t)
 def k2(t):
-  n=144;bas(n,spp=20,exp=.5);sky(-140,4.6,9,1.1);lamps(0,0);grass(-3,5,-15.6,-13.6,900,(.12,.42),.4,seed=4);grass(-14,14,-13.2,-9.5,2600,(.15,.5),seed=5);w=wind(.05);m,_=mat('szal',(.12,.17,.035),.5)
+  n=144;bas(n,hv=(1,1),spp=20,exp=.5);sky(-140,4.6,9,1.1);lamps(0,0);grass(-3,5,-15.6,-13.6,900,(.12,.42),.4,seed=4);grass(-14,14,-13.2,-9.5,2600,(.15,.5),seed=5);w=wind(.05);m,_=mat('szal',(.12,.17,.035),.5)
   A=grp(lambda:tube([(.30,-15.9,0,.006),(.34,-15.95,.3,.005),(.50,-15.98,.52,.0035),(.74,-16,.60,.0012)],m));B=grp(lambda:tube([(1.12,-15.9,0,.006),(1.10,-15.9,.28,.005),(1.0,-15.9,.45,.003),(.88,-15.9,.50,.001)],m));e1=under(A,(.3,-15.9,0));e2=under(B,(1.12,-15.9,0))
   land=62;h0=(.52,-15.975,.549);sw=lambda f:.012*math.sin(f*.1)+(.10*math.exp(-(f-land)/16)*math.sin((f-land)*.55) if f>land else 0)
   a=jumper((.985,-15.9,.475),2.95,1.4,40,(.85,1.05),4.2);b=hopper(h0,.25,1.5,0,.4);
@@ -117,13 +118,13 @@ def k2(t):
     if f<=108:[setattr(o,'hide_render',True) for q in(J.A,) for o in q.children]
   ck(n,((.66,-17.05,.60),(.70,-15.9,.57)),((.80,-16.95,.66),(.80,-15.9,.63)),40,3.2,(1.10,1.0),am=.006);film('k2',n,[w,a,J,u,v],t)
 def k3(t):
-  n=144;bas(n,spp=14,exp=.3);sky(-55,4.6,11,.8);lamps(0,0);grass(5,16,-12,-6.4,1500,(.12,.4),seed=6);w=wind();ck(n,((15.5,-9.0,1.0),(2.5,0,3.0)),((13.2,-1.8,2.6),(2.4,.2,3.75)),30,am=.03);film('k3',n,[w],t)
+  n=144;bas(n,hv=(1,1),spp=14,exp=.3);sky(-55,4.6,11,.8);lamps(0,0);grass(5,16,-12,-6.4,1500,(.12,.4),seed=6);w=wind();ck(n,((15.5,-9.0,1.0),(2.5,0,3.0)),((13.2,-1.8,2.6),(2.4,.2,3.75)),30,am=.03);film('k3',n,[w],t)
 def k4(t):
-  n=168;bas(n,spp=14,exp=.5);light('AREA',(0,-16,7),(-1,0,3.5),700,(.75,.85,1),9);l=sky(-150,6.2,8,1.0);lamps(0,0);d=V((math.cos(math.radians(-150)),math.sin(math.radians(-150)),math.tan(math.radians(8))));bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.scale=(60,.2,40);o.visible_camera=False;o.visible_diffuse=o.visible_glossy=False;y=-24
+  n=168;bas(n,hv=(1,1),spp=14,exp=.5);light('AREA',(0,-16,7),(-1,0,3.5),700,(.75,.85,1),9);l=sky(-150,6.2,8,1.0);lamps(0,0);d=V((math.cos(math.radians(-150)),math.sin(math.radians(-150)),math.tan(math.radians(8))));bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.scale=(60,.2,40);o.visible_camera=False;o.visible_diffuse=o.visible_glossy=False;y=-24
   for f in(1,16,124,n):o.location=(d.x/abs(d.y)*(-y-2)+30-10+(0 if f<=16 else 22*(f-16)/108),y,8);o.keyframe_insert('location',frame=f)
   ck(n,((-6.4,-8.6,3.6),(-6.0,0,4.1)),((3.4,-8.6,3.4),(3.2,0,3.9)),32,ez=.7,am=.03);film('k4',n,[],t)
 def k5(t):
-  n=120;bas(n,spp=14,exp=.45);sky(-165,5,9,1.1,glow=(.3,1));lamps(0,0);haze(.0012);ck(n,((-17,-6.5,3.6),(0,1.5,4.0)),((-15,-9.8,8.8),(1.5,3.2,4.2)),28,am=.04);film('k5',n,[],t)
+  n=120;bas(n,hv=(1,1),spp=14,exp=.45);sky(-165,5,9,1.1,glow=(.3,1));lamps(0,0);haze(.0012);ck(n,((-17,-6.5,3.6),(0,1.5,4.0)),((-15,-9.8,8.8),(1.5,3.2,4.2)),28,am=.04);film('k5',n,[],t)
 def k0(t):# a két ember háttal, a gép előtt; elindulnak felé
   n=132;bas(n,spp=16,exp=.45);sky(-165,5,9,1.1,glow=(.1,1));lamps(0,0);haze(.0012);g=people();A={}
   for i,a in enumerate(((3.3,-17.6,1.82,98,'k1','h1',False),(4.35,-17.9,1.68,80,'k2','h2',True))):
@@ -194,10 +195,10 @@ def k12(t):
   bas(n,pos=lambda f:(x(f),0,0),roll=1,spp=16,exp=.15,shake=lambda f:.03+(.12*math.exp(-(f-93)/5) if f>=93 else 0));sky(-150,4,9,.9);lamps(0,1,2500);follow();armk()(0);haze(.003);ck(n,((HX+6.4,2.9,7.0),(HX-7,-.4,3.4)),((HX+5.9,2.2,6.4),(HX-6,-.3,3.3)),26,am=.03,shake=lambda f:.01+(.10*math.exp(-(f-93)/5) if f>=93 else 0));film('k12',n,[],t)
 til=lambda f:math.radians(90)*ss((f-14)/140)
 def k13(t):
-  n=168;bas(n,'kar',pos=lambda f:(xe,til(f),0),spp=14,exp=.4,shake=lambda f:.015+(.09*math.exp(-(f-154)/5) if f>=154 else 0));sky(-155,4,9,1.3);lamps(0,1,2500);follow();a=armk();haze(.001);grass(-2,46,-22,-15,3200,(.2,.7),seed=9);w=wind();ck(n,((12,-27,1.7),(20,0,4.6)),((14.5,-31,3.2),(22.5,0,8.2)),30,am=.05,shake=lambda f:.06*math.exp(-(f-154)/5) if f>=154 else 0);film('k13',n,[w,lambda f:a(til(f))],t)
+  n=168;bas(n,'kar',hv=(1,1),pos=lambda f:(xe,til(f),0),spp=14,exp=.4,shake=lambda f:.015+(.09*math.exp(-(f-154)/5) if f>=154 else 0));sky(-155,4,9,1.3);lamps(0,1,2500);follow();a=armk();haze(.001);grass(-2,46,-22,-15,3200,(.2,.7),seed=9);w=wind();ck(n,((12,-27,1.7),(20,0,4.6)),((14.5,-31,3.2),(22.5,0,8.2)),30,am=.05,shake=lambda f:.06*math.exp(-(f-154)/5) if f>=154 else 0);film('k13',n,[w,lambda f:a(til(f))],t)
 def k14(t):
   n=192;C=66;sk=lambda f:.0+1.62*ss((f-8)/(C-8))+(0 if f<C else 2.1*((f-C)/126)**1.15);sh=lambda f:.02 if f<C else .06+.12*math.exp(-(f-C)/8)
-  bas(n,'furo',pos=lambda f:(xe,math.radians(90),sk(f)),spp=16,exp=.25,shake=sh);[setattr(o,'hide_render',True) for o in s.objects if o.name.startswith('perem')];sky(-150,4.6,10,.8);armk()(math.radians(90));light('AREA',(HX+6,5,3),(HX,0,1),500,(1,.62,.35),2)
+  bas(n,'furo',hv=(1,1),pos=lambda f:(xe,math.radians(90),sk(f)),spp=16,exp=.25,shake=sh);[setattr(o,'hide_render',True) for o in s.objects if o.name.startswith('perem')];sky(-150,4.6,10,.8);armk()(math.radians(90));light('AREA',(HX+6,5,3),(HX,0,1),500,(1,.62,.35),2)
   soil(0);R=bpy.data.objects['rog'];rg=random.Random(4);bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1);b=bpy.context.object;r=R.data.materials[0];b.data.materials.append(r);b.hide_render=True
   for v in b.data.vertices:v.co*=1+.35*noise.noise(v.co*1.6)
   Q=[]
@@ -210,6 +211,20 @@ def k14(t):
       if q>=0:z=.25*g+vz*q-4.9*q*q;e=a+.35*q*2;rr=1.75+vr*q;o.location=(HX+math.cos(e)*rr,math.sin(e)*rr,max(.02,z));o.rotation_euler=(w*q,w*.7*q,a)
   D=[(plume(((HX,0,-.2),(HX+.6,.4,4.2)),1.9,3.4,.5,(.42,.29,.19),5,.7,.6),lambda f:0 if f<C else min(1,(f-C)/20),.03)];s.cycles.volume_step_rate=1.6
   ck(n,((HX+9.4,3.2,.9),(HX,.0,2.0)),((HX+7.6,1.2,.7),(HX+.1,.0,1.35)),33,4,am=.02,shake=lambda f:sh(f)*.35);film('k14',n,[smoke_u(D),u],t)
+# ---- a páncél mozgása: nyílik (n1 szeletek, n2 kémény és kazán), a dokkolóban zárul (z1 tartozékok, z2 szeletek, z3 zárógyűrű)
+def n1(t):
+  n=92;k=lambda f:1-min(1,max(0,(f-18)/68));k.zar=lambda f:1-ss((f-7)/8)
+  bas(n,hv=(1,k),spp=14,exp=.5,shake=lambda f:.012*(math.exp(-abs(f-19)/3)+math.exp(-abs(f-86)/3))+.0025*(18<f<86));sky(-150,5,9,1.15);lamps(0,0);light('AREA',(-7,-7,9),(-5,0,5.6),420,(1,.70,.45),2.5);ck(n,((-1.7,-4.6,8.0),(-5.3,-.2,5.55)),((-1.0,-5.2,8.2),(-5.2,-.1,5.5)),31,4,am=.012);film('n1',n,[],t)
+def n2(t):
+  n=76;bas(n,hv=(lambda f:1-min(1,max(0,(f-5)/60)),0),spp=14,exp=.45,shake=lambda f:.003+.012*math.exp(-abs(f-66)/3));sky(-155,5,9,1.1,glow=(.2,1));lamps(0,0);haze(.001);ck(n,((-10.6,-7.4,5.4),(-5.0,0,6.1)),((-10.2,-7.9,5.0),(-5.0,0,6.6)),33,5.6,am=.02);film('n2',n,[],t)
+def dokk(n,hv,ex,sh,**q):bas(n,pos=lambda f:(xe,0,0),hv=hv,spp=14,exp=ex,shake=sh);sky(-150,4.2,9,1.15);lamps(0,1,2500);follow();armk()(0)
+ZK=lambda f:min(1,max(0,(f-3)/70))# a szeletek útja a z2 első kockájától; a z3 a 44. kockánál folytatja
+def z1(t):
+  n=46;dokk(n,(lambda f:min(1,max(0,(f-1)/42)),0),.45,lambda f:.012);ck(n,((xe-11.6,-6.9,7.6),(xe-4.6,0,6.3)),((xe-11.0,-7.2,7.9),(xe-4.4,0,5.9)),33,5.6,am=.02);film('z1',n,[],t)
+def z2(t):
+  n=44;k=lambda f:ZK(f);k.zar=lambda f:0;dokk(n,(1,k),.5,lambda f:.010+.02*math.exp(-abs(f-4)/2));light('AREA',(xe-6,-7,9),(xe-5,0,5.6),420,(1,.70,.45),2.5);ck(n,((xe-9.3,-2.9,7.05),(xe-5.6,-.35,5.75)),((xe-8.7,-3.1,7.1),(xe-4.7,-.35,5.7)),28,4,am=.014,shake=lambda f:.003);film('z2',n,[],t)
+def z3(t):
+  n=46;k=lambda f:ZK(f+44);k.zar=lambda f:ss((f-32)/4);dokk(n,(1,k),.5,lambda f:.009+(.05*math.exp(-(f-29)/3) if f>=29 else 0)+(.03*math.exp(-(f-36)/3) if f>=36 else 0));light('AREA',(xe-3,-6,8.6),(xe-5,0,5.6),380,(1,.70,.45),2);ck(n,((xe-3.3,-3.5,6.75),(xe-5.05,-.75,5.62)),((xe-3.5,-3.1,6.7),(xe-5.05,-.75,5.62)),38,3.6,am=.012,shake=lambda f:.03*math.exp(-(f-29)/3) if f>=29 else .002);film('z3',n,[],t)
 def k6(t):import ajto;ajto.jelenet(t)# búvárajtó, zsanér, retesz, forduló ember: ajto.py
 if __name__=='__main__':
   k=sys.argv[1];globals()[k]([int(a) for a in sys.argv[2:]])
