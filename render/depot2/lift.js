@@ -43,7 +43,7 @@ const D2L=W.D2L={cur,
   x.save();x.translate(V.X,V.Y);x.rotate(s.a);if(s.st>=1&&s.bk<=0&&s.rp>0)bin(-CW/2,V.BIN,1-s.p,1,s.a);K.lap(k,'ring',-r,-r,2*r,2*r);x.restore()},
  // a kő a tartály szájától szabadon esik a garatba
  pour(a,z){const sx=Math.sin(a),cy=-Math.cos(a),mx=V.X+sx*.85,my=V.Y+cy*.85,h=Math.max(.6,HY+.15-my),T=Math.sqrt(2*h/G0),n=C.CHUNKS*z|0;for(let i=0;i<n;i++){const e=hs(i),u=((i*.618+K.T/T)%1)*T,v=u/T,q=(hs(i+77)-.5)*(1.9-.5*v),z=hs(i+140)*(1-.55*v);K.ck(i,mx+(HX-mx)*v+q+z*TX,my+G0*u*u/2+(e-.5)*.3+z*TY,.09+(i%4)*.034)}
-  if(Math.random()<.45){const q=Math.random()<.5?-1:1;K.emit(HX+q*(.9+Math.random()*.7),-3.5,q*(.4+Math.random()*1.2),-.6-Math.random()*.8,1.7,.5,0)}},
+  if(Math.random()<.45){const q=Math.random()<.5?-1:1;K.emit(HX+q*(.9+Math.random()*.7),-3.5,q*(.4+Math.random()*1.2),-.6-Math.random()*.8,1.7,.5,K.calm?0:2)}},
  hopBack(){K.im('hop',HX-2.2,-4.1,4.4,4.8);const h=W.DLF.hv;if(h>.01)for(let i=0;i<44;i++){const e=hs(i)*K.TAU,q=Math.sqrt(hs(i+50));K.ck(i,HX+Math.cos(e)*q*1.4,HY+.5-.45*Math.sqrt(h)+Math.sin(e)*q*.3-(1-q)*.35*h,.15)}},
  // a garat elülső fele: a szájnyílás fölötti anyagot nem takarja; alján a két törőhenger
  hopFront(dt){const x=K.x,F=W.DLF;x.save();x.beginPath();x.rect(HX-3,HY,6,9);x.ellipse(HX,HY,1.7,.44,0,0,Math.PI);x.clip('evenodd');K.im('hop',HX-2.2,-4.1,4.4,4.8);x.restore();if(F.hv>0&&!F.stall)cr+=dt*4;

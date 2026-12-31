@@ -40,14 +40,14 @@ const K={I,x:null,T:0/* a jelenet órája, s */,L:-99,R:99/* a látható rész s
  glow(a,b,r,k,c){const x=K.x;if(!(k>.01)||a+r<K.L||a-r>K.R)return;x.globalCompositeOperation='lighter';x.globalAlpha=k<1?k:1;x.drawImage(c||K.GL,a-r,b-r,2*r,2*r);x.globalAlpha=1;x.globalCompositeOperation='source-over'},
  shade(a,b,w,h,k){const x=K.x;x.globalAlpha=k;x.drawImage(K.SH,a,b,w,h);x.globalAlpha=1},
  ck(i,a,b,r){const c=K.CH[((i%8)+8)%8];if(c)K.x.drawImage(c,a-r*1.5,b-r*1.5,r*3,r*3)},
- // ---- részecskék: előre foglalt tár; k = 1 szikra (ballisztikus), 0 füst ----
- emit(a,b,vx,vy,l,s,k){if(k&&K.calm)return;const o=pi*7;P[o]=a;P[o+1]=b;P[o+2]=vx;P[o+3]=vy;P[o+4]=P[o+5]=l;P[o+6]=k?s+10:s;pi=(pi+1)%PN},
- parts(dt,k){const x=K.x;for(let i=0;i<PN;i++){const o=i*7;if(P[o+4]<=0)continue;const s=P[o+6]>=10;if((s?1:0)!==k)continue;P[o+4]-=dt;const u=cl(P[o+4]/P[o+5],0,1);if(s)P[o+3]+=9.81*dt;else{P[o+2]*=1-.5*dt;P[o+3]*=1-.35*dt}P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;
-  if(s){x.globalAlpha=u;K.line(P[o],P[o+1],P[o]-P[o+2]*.035,P[o+1]-P[o+3]*.035,.055,u>.6?'#fff3c0':'#ffa030')}else{const r=P[o+6]*(1.9-u*1.1);x.globalAlpha=u*.8;x.drawImage(K.SM,P[o]-r,P[o+1]-r,2*r,2*r)}}x.globalAlpha=1}
+ // ---- részecskék: előre foglalt tár; k = 1 szikra (ballisztikus), 0 füst, 2 homokszínű bányapor (v8.45) ----
+ emit(a,b,vx,vy,l,s,k){if(k&&K.calm)return;const o=pi*7;P[o]=a;P[o+1]=b;P[o+2]=vx;P[o+3]=vy;P[o+4]=P[o+5]=l;P[o+6]=s+k*10;pi=(pi+1)%PN},
+ parts(dt,k){const x=K.x;for(let i=0;i<PN;i++){const o=i*7;if(P[o+4]<=0)continue;const v=P[o+6],s=v>=10&&v<20;if((s?1:0)!==k)continue;P[o+4]-=dt;const u=cl(P[o+4]/P[o+5],0,1);if(s)P[o+3]+=9.81*dt;else{P[o+2]*=1-.5*dt;P[o+3]*=1-.35*dt}P[o]+=P[o+2]*dt;P[o+1]+=P[o+3]*dt;
+  if(s){x.globalAlpha=u;K.line(P[o],P[o+1],P[o]-P[o+2]*.035,P[o+1]-P[o+3]*.035,.055,u>.6?'#fff3c0':'#ffa030')}else{const r=(v<20?v:v-20)*(1.9-u*1.1);x.globalAlpha=v<20?u*.8:4*u*(1-u)*.7;x.drawImage(v<20?K.SM:K.DU,P[o]-r,P[o+1]-r,2*r,2*r)}}x.globalAlpha=1}
 };
 // a Depó közös képei lépésenként
 const SHEET_N=6,PREP=[
- ()=>{K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);},
+ ()=>{K.GL=spot([[0,'rgba(255,190,90,1)'],[.25,'rgba(255,120,30,.5)'],[1,'rgba(255,70,0,0)']]);K.SM=spot([[0,'rgba(225,215,205,.55)'],[.5,'rgba(190,180,172,.26)'],[1,'rgba(170,160,150,0)']]);K.DU=spot([[0,'rgba(196,160,112,.5)'],[.5,'rgba(176,140,96,.24)'],[1,'rgba(160,126,86,0)']]);K.SH=spot([[0,'rgba(0,0,0,.8)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);},
  ()=>{K.BL=spot([[0,'rgba(235,248,255,1)'],[.14,'rgba(150,205,255,.75)'],[1,'rgba(40,90,255,0)']]);K.RD=spot([[0,'rgba(255,120,90,1)'],[.2,'rgba(255,50,28,.6)'],[1,'rgba(255,20,10,0)']]);K.GR=spot([[0,'rgba(190,255,205,1)'],[.2,'rgba(60,255,110,.6)'],[1,'rgba(20,220,80,0)']]);},
  ()=>{{const c=K.BEAM=mk(128,64),g=c.getContext('2d');for(let i=0;i<128;i++){const r=3+i*.22,q=g.createLinearGradient(0,32-r,0,32+r),a=(.62*(1-i/128)**1.4).toFixed(3);q.addColorStop(0,'rgba(255,226,160,0)');q.addColorStop(.5,'rgba(255,232,176,'+a+')');q.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=q;g.fillRect(i,32-r,1,2*r)}}},
  ()=>{K.CK=mk(48,48);{const g=K.CK.getContext('2d');if(I.rock2)g.drawImage(I.rock2,2,7,44,34);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(14,14,18,.86)';g.fillRect(0,0,48,48)}},

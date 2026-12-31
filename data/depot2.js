@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 const F=Object.freeze;
-const N=['wa','wau','wb','wbu','ws','wd','crod','load','hop','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','apron','side','roof','mback'];
+const N=['wa','wau','wb','wbu','ws','wd','crod','load','hop','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','apron','side','roof','mback','mud'];
 for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
  ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0
@@ -35,9 +35,10 @@ W.DEPOT2=F({
   BAY:F([-9.38,-2.95,2.84,1.75]),       // a tároló rekesze: elülső széle (a), teteje (b), szélesség, magasság
   O2:F([-7.09,-2.31,.27,.4]),           // a tükrözés miatt újraírt felirat helye, mérete
   SMOKE:F([-10.6,-9.2,-4.58,-9.73,-9.28,-4.39]), // a felvételről levett füst: a0, a1, alsó b (kétszer)
+  MUD:F([-1.2,2.2,.95,-2.3,.75,.8]),    // sár a gépen: felső és alsó b, erősség – a futóműé, majd a testé (v8.45)
   SHADE:F([.3,1]),                      // itt halványul el a festett talajárnyék és az izzó udvar alja (b)
   PUFF:F([-10.9,-4.6,-9.9,-4.55,-9.5,-4.4]),EYE:F([-5.12,-1.58]), // kémények (a, b); a csukló lámpája
-  /* v8.44: enyhén ferde nézet: C = [a mélység képe x, y irányban, a helyben maradó oldallap síkja]; ROOF: tetőlemezek [a0, a1, h, félszélesség, hely a képen], ROOF_L: a tetőkép hossza (m); BACK: a hátfal síkja, közepe, szélessége, magassága; TONE: a két kép alaptónusa */
+  /* v8.45: enyhén ferde nézet: C = [a mélység képe x, y irányban, a helyben maradó oldallap síkja]; ROOF: tetőlemezek [a0, a1, h, félszélesség, hely a képen], ROOF_L: a tetőkép hossza (m); BACK: a hátfal síkja, közepe, szélessége, magassága; TONE: a két kép alaptónusa */
   OB:F({C:F([.3,.268,1.72]),ROOF:F([F([-12.9,-5.62,-1.79,1.36,0]),F([-4.62,-1.86,-1.79,1.02,8.2])]),ROOF_L:11,BACK:F([-13.72,.03,3.24,3.62]),TONE:'#a39b90'}),
   TINT:.5,CHECK_MS:500,RETRY_MS:1000
  }),

@@ -37,6 +37,47 @@ def con(n,col,sc=.35,ns=5):
 def soft():
     s=bpy.context.scene;s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.25
 def bulb(x,y,z,m):cyl((x,y+.5,z+.35),(x,y,z+.35),.045,m['dk']);cyl((x,y,z),(x,y,z+.38),.34,m['cu'],.01,32,.07);ball(x,y,z-.02,.13,mat('blb',(1,.78,.45),emit=6))
+def dirt(X0,X1,PER=24.6,d=.05):
+    """homok és sár a tetőn: valódi domborzat. A fal tövében összehordott bucka, a láncok kinyomott sara bordanyommal, talicska két kereke, a garat körül kihullott anyag; ahol a magasság 0 alatt van, a beton látszik. A PER szerint ismétlődik (a játék 24,6 m-enként rakja egymás mellé)"""
+    import numpy as np
+    rng=np.random.default_rng(5);nx=int((X1-X0)/d)+1;ny=int(10.45/d)+1;x=np.linspace(X0,X1,nx)[None,:];y=np.linspace(-1.12,9.33,ny)[:,None];u=2*np.pi*x/PER
+    def fbm(k0,oc,seed,sq=1.0):
+        r=np.random.default_rng(seed);o=np.zeros((ny,nx));a=1.0;t=0
+        for i in range(oc):
+            f=k0*2**i
+            for j in range(5):
+                m=int(r.integers(max(1,f//2),f*2+1));w=r.uniform(-1,1)*f*2*np.pi/PER*1.6*sq;o+=a*np.sin(m*u+w*y+r.uniform(0,6.283)+1.1*np.sin(y*.7+r.uniform(0,6.283)))/5
+            t+=a*.4;a*=.56
+        return o/t
+    n1=fbm(3,5,1);n2=fbm(9,5,2);n3=fbm(40,3,3);sm=lambda a,b,v:(lambda q:q*q*(3-2*q))(np.clip((v-a)/(b-a),0,1))
+    h=.10*n1+.05*n2-.055                                                     # szórt homokfoltok
+    h=np.maximum(h,(.62+.3*n1)*np.exp(-np.maximum(0,9.25-y)/(.62+.22*n2))-.06)   # a fal tövében
+    h=np.maximum(h,.17*np.exp(-((y+.75)/.34)**2)*(.5+.9*n1)-.03)                # a szegélynél
+    lane=np.zeros((ny,nx))
+    for c in(.62,4.1):
+        q=np.abs(y-c);inn=1-sm(.5,.66,q);wet=sm(-.75,.1,n1+.35*n2);tread=.5+.5*np.sign(np.sin(2*np.pi*(x/PER*82+q*.9)))   # nyílhegy alakú bordanyom
+        t=.062+.02*n2+.045*wet-.05*(1-tread)*wet;h=np.where(inn*wet>.25,np.maximum(np.minimum(h,.05),t*inn),np.where(inn>.4,np.minimum(h,.02),h));lane=np.maximum(lane,inn*wet)
+        h=np.maximum(h,(.15+.09*n1+.05*n3)*np.exp(-((q-.8)/.17)**2)*sm(-.6,.4,n1+.3*n2)-.015)   # a lánc által kitolt perem
+    for o in(0,.42):   # talicska: két hullámos keréknyom
+        c=2.25+.42*np.sin(2*u+.6)+.2*np.sin(3*u)+o;q=np.abs(y-c);h+=np.where(q<.24,-.055*np.exp(-(q/.075)**2)+.028*np.exp(-((q-.15)/.05)**2),0);lane=np.maximum(lane,.8*np.exp(-(q/.1)**2))
+    r=np.hypot((x-6.9)/1.9,(y-3.3)/2.0);h=np.maximum(h,(.42+.16*n2+.08*n3)*(1-sm(.1,1.05,r))-.05)   # a garat alatt
+    r=np.hypot((x-1.9)/1.5,(y-6.6)/1.1);h=np.maximum(h,(.22+.12*n2)*(1-sm(.1,1,r))-.05)
+    h+=.012*n3;h=np.where(x>X1-.3,-.05,h)
+    V=np.stack([np.broadcast_to(x,h.shape),np.broadcast_to(y,h.shape),h],-1).reshape(-1,3);I=np.arange(nx*ny).reshape(ny,nx);Fc=np.stack([I[:-1,:-1],I[:-1,1:],I[1:,1:],I[1:,:-1]],-1).reshape(-1,4)
+    k=(h>-.03).reshape(-1);Fc=Fc[k[Fc].any(1)];me=bpy.data.meshes.new('dirt');me.from_pydata(V.tolist(),[],Fc.tolist());me.shade_smooth()
+    a=me.color_attributes.new('c','FLOAT_COLOR','POINT');dry=np.array([.40,.295,.185]);mud=np.array([.12,.075,.045]);m=np.clip(lane*.95+.25*n2-.05,0,1)[...,None];c=(dry*(1-m)+mud*m)*(1+.16*n3+.12*n1)[...,None];a.data.foreach_set('color',np.concatenate([np.clip(c,0,1),np.ones((ny,nx,1))],-1).astype('f').reshape(-1))
+    M=bpy.data.materials.new('dirt');M.use_nodes=True;t=M.node_tree;N=t.nodes;L=t.links;p=N.get('Principled BSDF');p.inputs['Roughness'].default_value=.95;q=N.new('ShaderNodeVertexColor');q.layer_name='c';z=N.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=16;z.inputs['Detail'].default_value=5
+    g=N.new('ShaderNodeNewGeometry');L.new(g.outputs['Position'],z.inputs['Vector']);w=N.new('ShaderNodeValToRGB');w.color_ramp.elements[0].position=.3;w.color_ramp.elements[1].position=.7;w.color_ramp.elements[0].color=(.62,.6,.57,1);w.color_ramp.elements[1].color=(1.15,1.13,1.1,1);L.new(z.outputs[0],w.inputs[0])
+    mx=N.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;L.new(q.outputs[0],mx.inputs[6]);L.new(w.outputs[0],mx.inputs[7]);L.new(mx.outputs[2],p.inputs['Base Color']);bu=N.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.55;bu.inputs['Distance'].default_value=.03;L.new(z.outputs[0],bu.inputs['Height']);L.new(bu.outputs[0],p.inputs['Normal'])
+    me.materials.append(M);o=bpy.data.objects.new('dirt',me);bpy.context.collection.objects.link(o)
+    # kövek a homokban: csak ahol van anyag
+    ro=[mat('rk%d'%i,c,0,.9) for i,c in enumerate(((.2,.15,.11),(.32,.24,.16),(.13,.11,.1)))];n=0
+    while n<230:
+        a=float(rng.uniform(X0+PER*.25,X1-.5));b=float(rng.uniform(-.8,9));hh=h[min(ny-1,int((b+1.12)/d)),min(nx-1,int((a-X0)/d))]
+        if hh<.03:continue
+        r=float(rng.uniform(.03,.085))*(1.7 if abs(a-6.9)<2 and abs(b-3.3)<2 else 1);n+=1
+        for q in((a,a-PER) if a-PER>X0 else (a,)):
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=r,location=(q,b,hh+r*.2));e=bpy.context.object;e.scale=(1,.8,.7);e.rotation_euler=(n,n*2,n*3);e.data.materials.append(ro[n%3])
 def wall():
     # a csarnok lapos teteje: betontáblák, vágányvas a gép két oldali láncának, vízelvezető; mögötte 7 m magas támfal
     reset(2.6,.95);soft();m=std();random.seed(7);f=con('fl',(.4,.375,.335));w=con('wl',(.66,.62,.55));e=con('ed',(.56,.525,.46));X0,X1,Y1=-34,9.4,9.3
@@ -70,6 +111,7 @@ def wall():
     box(X1-.12,.14,.24,.28,e,6.4,5.8,.04)
     for y in(3.7,5.5,7.3,9.1):cyl((X1-.12,y,.2),(X1-.12,y,1.35),.05,m['ye'])
     for z in(.8,1.33):cyl((X1-.12,3.7,z),(X1-.12,9.1,z),.045,m['ye'])
+    dirt(X0,X1)
     ob('apron',-24,-.78,12.8,10.35,56)
 def side():
     # az épület jobb oldala: tégla, pillérek, ablakok, ereszcsatorna; csak az oldalfal látszik

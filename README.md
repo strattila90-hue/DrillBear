@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.45 – a Depot with depth, and a proper mine's dirt
+
+- The machine, the lift, the tipping ring, the containers and the conveyor now show their sides and tops, on all five upgrade levels. Both pairs of tracks are visible.
+- A light concrete wall stands behind the machine, and the building has a real roof with floor plates, a drain and a railing.
+- Sand has drifted against the wall, the tracks have pressed their pattern into the mud, tyre marks cross the yard, and the wind carries dust over the floor.
+
 ## What's new in v8.43 – a gate, green trees and a bigger picture
 - **The site has an entrance:** a brick gate with a sign, barrier and guard hut, a fence, trees, hedges and grass, and a container truck on its way out.
 - **The gantry crane stands in space:** two frames on two rails, one behind the machine and one in front of it, so the machine really drives through.
