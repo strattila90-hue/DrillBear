@@ -95,6 +95,9 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     if o.data.users>1:o.data=o.data.copy()
     if mindig.any():co=np.where(mindig[:,None],h,co).astype(np.float32);o.data.vertices.foreach_set('co',co.ravel());o.data.update()
     if SU:o.shape_key_add(name='alap');K=o.shape_key_add(name='sullyed');K.data.foreach_set('co',np.where(SU[1][:,None],SU[2],co).astype(np.float32).ravel());sk.append((K,-1))
+    if o.name.startswith(('roofd','mcov')):# tetőajtó: becsukódva, egyben simul a fedélzetbe, mielőtt a szeletek elindulnak
+      if kes.any():o.shape_key_add(name='alap');K=o.shape_key_add(name='simul');K.data.foreach_set('co',np.where(kes[:,None],h,co).astype(np.float32).ravel());sk.append((K,-2))
+      continue
     if kes.any():# magas tárgy: akkor húzódik a páncél alá, amikor a szelet ráér
       kk=np.full(len(x),.0);fa=x<P(-10.2);mi=(x>=P(-10.2))&(x<P(TOK[1][0]));no=x>P(COL[1])
       kk[fa]=np.interp(x[fa]-.12,LE[0],KG);kk[mi]=np.interp(-x[mi]-.12,-LE[1],KG);kk[no]=np.interp(x[no]-.12,LE[2],KG);o.data.shape_keys or o.shape_key_add(name='alap');b=np.clip((kk*7).astype(int),0,6)
@@ -139,6 +142,6 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     for i,j,o in S:o.location.x=edge(i,j,kk)-SL[i][0]-SL[i][1]*(j+1)*SL[i][3];o.keyframe_insert('location',frame=f)
     c=ss((kk-.93)/.07) if not callable(getattr(k,'zar',None)) else k.zar(f)
     for o in ZR:o.location.x=-.16*(1-c);o.keyframe_insert('location',frame=f)
-    for K,a in sk:K.value=ss((rr-.35)/.5) if a<0 else ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
+    for K,a in sk:K.value=ss((rr-.9)/.1) if a==-2 else ss((rr-.35)/.5) if a<0 else ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
     if f==1 and all((r(g),k(g))==(rr,kk) for g in(2,n//2,n)):break
   return dict(szelet=S,zar=ZR)
