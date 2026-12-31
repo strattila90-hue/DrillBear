@@ -14,7 +14,7 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,n:0,err:'',
   try{if(G.bake(J)){key=k;G.n++}}catch(e){G.err=e.message||String(e)}return!!G.up},
  /* v8.23: előre, a felszínen állva: a kulcs változásakor a felvétel, a többi lépés képkockánként egy (tick); ha közben a Depó megnyílik, a sync egyben megsüti */
  warm(){const J=W.JTN;if(job)return;const k=G.k();if(k!==wk){wk=k;return}/* csak ha a kinézet már egy ellenőrzés óta nem változott (a szint képe közben töltődhet) */if(k===key&&G.up||!J||!J.iso||!J.isoOk||!J.isoOk())return;const n=Date.now();if(n-t0<R.RETRY_MS&&n>=t0)return;t0=n;jk=k;try{job=G.shot(J)}catch(e){job=null;G.err=e.message||String(e)}},
- tick(){if(!job||typeof S==='undefined'||S.st!=='idle'&&!(typeof tab!=='undefined'&&tab==3))return;if(G.k()!==jk){job=null;return}try{if(G.step(job))return;key=jk;G.n++;/* v8.52: a Műhely képe is előre elkészül, hogy a lapja ne üresen nyíljon */if(W.BPM&&typeof tab!=='undefined'&&tab!=3)BPM.sync()}catch(e){G.err=e.message||String(e)}job=null},
+ tick(){if(!job||typeof S==='undefined'||S.st!=='idle'&&!(typeof tab!=='undefined'&&tab==3))return;if(G.k()!==jk){job=null;return}try{if(G.step(job))return;key=jk;G.n++;/* v8.53: a Műhely képe is előre elkészül, hogy a lapja ne üresen nyíljon */if(W.BPM&&typeof tab!=='undefined'&&tab!=3)BPM.sync()}catch(e){G.err=e.message||String(e)}job=null},
  // v8.47: nyitott Depónál is lépésenként; addig az előző (vagy a tartalék) kép látszik
  next(){const n=Date.now();if(job||G.up&&n-tk<R.CHECK_MS&&n>=tk)return;tk=n;const k=G.k();if(k===key&&G.up)return;wk=k;G.warm()},
  // egyben: a felvétel és minden lépése
@@ -26,7 +26,7 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,n:0,err:'',
  // tükrözve (orral balra), olvasható vászonra
  flip(q,i){const c=K.mk(q.w,q.h),x=c.getContext('2d',{willReadFrequently:true})/* a képpontjait többször olvassuk */;x.translate(q.w,0);x.scale(-1,1);x.drawImage(i,0,0);x.setTransform(1,0,0,1,0,0);i.width=1;return x},
  // a felvétel következő lépése (v8.45: mindegyik külön képkocka); hamis, ha ez volt az utolsó
- step(q){const i=q.i++;if(i<-1){const r=W.D2O3.pass(q.q,i+4);if(r===2)q.i=i;/* v8.52: a menetből még van hátra */if(r)return true;throw new Error('a felvétel közben megváltozott')}
+ step(q){const i=q.i++;if(i<-1){const r=W.D2O3.pass(q.q,i+4);if(r===2)q.i=i;/* v8.53: a menetből még van hátra */if(r)return true;throw new Error('a felvétel közben megváltozott')}
   /* v8.47: két kép, két képkockában */if(i<0&&!q.lx){q.lx=G.flip(q,q.q.lo);q.i=-1;return true}
   if(i<0){q.lo=q.lx.canvas;q.x=G.flip(q,q.q.up);q.c=q.x.canvas;q.q=null;return true}const{c,x,w,h,s,lx}=q;
   // a festett talajárnyék és az izzó udvar alja lefelé elhalványul (a jelenetnek saját árnyéka van)

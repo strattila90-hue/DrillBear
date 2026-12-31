@@ -12,7 +12,7 @@ function core(x,S,n,li,f){for(let i=0;i+1<S.length;i++){const p=S[i],q=S[i+1],m=
 const M={
  /* a két réteg k képpont/m léptékkel, w x h méretben, a gép origója e. A shot() csak a felvételt kéri, a pass() egy-egy menetet rajzol (külön képkockában,
     hogy ne akadjon): 0 futómű, 1 test, 2 a tető tárgyai. Hamis, ha a modell nem rajzolható, vagy közben új felvétel készült.
-    v8.52: egy menet is több képkocka (a világ vásznának darabjai, majd a tömör belső): 2, amíg van hátra */
+    v8.53: egy menet is több képkocka (a világ vásznának darabjai, majd a tömör belső): 2, amíg van hátra */
  shot(T,k,w,h,e,draw,OUT){J=W.JTDATA;if(!J)return null;const t=K.mk(w,h);if(!T.iso(t,k,e,draw,OUT,true))return null;return{T,t,k,w,h,e,n:T.caps,up:K.mk(w,h),lo:K.mk(w,h),i:0/* a menet következő darabja */,li:NaN/* a belsőre váró menet emelése */}},
  pass(q,only){const{T,k,w,h,e}=q,L=q.lo.getContext('2d'),U=q.up.getContext('2d');if(q.li===q.li){const l=q.li;q.li=NaN;M.fill(U,q,l);return true}if(T.caps!==q.n)return false;
   const at=x=>x.setTransform(k,0,0,k,e[0],e[1]),raw=x=>{x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over'};

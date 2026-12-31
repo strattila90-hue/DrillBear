@@ -1,8 +1,8 @@
 'use strict';
-/* v8.52: a Műhely és a Depó gépképe képkockánként egy rövid lépésben sül (render/bpmach.js step, render/depot2/rigob.js pass, js/jturn.js tiles) */
+/* v8.53: a Műhely és a Depó gépképe képkockánként egy rövid lépésben sül (render/bpmach.js step, render/depot2/rigob.js pass, js/jturn.js tiles) */
 const fs=require('fs'),R=require('path').join(__dirname,'..')+'/',rd=f=>fs.readFileSync(R+f,'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('Z852) v8.52: a gépképek sütése több képkockára osztva');
+group('Z853) v8.53: a gépképek sütése több képkockára osztva');
 const cv=W=>{const mk=()=>{const c={width:1,height:1,put:0,getContext:()=>x},x=new Proxy({canvas:c,getImageData:(a,b,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){c.put++}},{get:(o,k)=>k in o?o[k]:()=>{},set:(o,k,v)=>{o[k]=v;return true}});return c};W.document.createElement=mk},
  J=()=>{const o={caps:0,S:{s:10,ox:0,oy:0},cv:{},ob:null,isoOk:()=>true,iso(...a){o.ob=a[5];o.caps++;return true}};return o};
 t('Műhely: a kép lépésenként készül el, csak az oldalkép felvételéből; addig az előző kép marad; kész után nincs több munka',()=>{const g=boot({dp2:1}),W=g.sb,M=W.BPM,j=J();cv(W);W.window.JTN=W.JTN=j;W.D2G.k=()=>'a';

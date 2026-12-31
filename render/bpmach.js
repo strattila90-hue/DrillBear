@@ -9,7 +9,7 @@ let key='',ac=0,t0=0,open=false,job=null/* a folyamatban lévő sütés */,bad='
 const M={pic:null,line:null,n:0,err:'',
  k(){return W.D2G?D2G.k():''},
  stale(){return M.k()!==key},
- /* v8.52: igaz, ha a gép képe látszik vagy készül; változáskor képkockánként egy lépésben sül újra (step), addig az előző kép marad. Egyben a megnyitáskor
+ /* v8.53: igaz, ha a gép képe látszik vagy készül; változáskor képkockánként egy lépésben sül újra (step), addig az előző kép marad. Egyben a megnyitáskor
     egyetlen, ~100 ms-os képkocka volt a telefonon */
  sync(){if(typeof document==='undefined'||!W.D2G||!W.DEPOT2)return false;const J=W.JTN,k=M.k();if(job||k===key&&M.pic)return true;if(!J||!J.iso||!J.isoOk||!J.isoOk())return!!M.pic;const n=Date.now();if(k===bad&&n-tb<D.RETRY_MS&&n>=tb)return!!M.pic;
   job={i:0,k,c:null,x:null,g:null,L:null,o:null};return true},
@@ -42,7 +42,7 @@ const M={pic:null,line:null,n:0,err:'',
   for(let i=0;i<on.length;i++)if(!on[i])p[i*4+3]=0;return true},
  // tervrajz a képből: élkiemelés (Sobel) egyetlen világoskék színnel, a belseje halványan dereng
  lum(p,a,b){const L=new Float32Array(a*b);for(let i=0,j=0;i<L.length;i++,j+=4)L[i]=((p[j]*.3+p[j+1]*.59+p[j+2]*.11)*.8+50)*p[j+3]/65025;return L},
- // y0..y1 sorok (v8.52: sávonként, külön képkockában)
+ // y0..y1 sorok (v8.53: sávonként, külön képkockában)
  lines(p,L,q,a,b,y0,y1){const C=D.LINE,i0=D.INK[0],i1=D.INK[1];
   for(let y=Math.max(1,y0),e1=Math.min(b-1,y1);y<e1;y++)for(let X=1;X<a-1;X++){const i=y*a+X,gx=L[i-a+1]+2*L[i+1]+L[i+a+1]-L[i-a-1]-2*L[i-1]-L[i+a-1],gy=L[i+a-1]+2*L[i+a]+L[i+a+1]-L[i-a-1]-2*L[i-a]-L[i-a+1],
    e=Math.min(1,Math.max(0,(Math.sqrt(gx*gx+gy*gy)/4-i0)/(i1-i0))),j=i*4,v=Math.max(e,D.FILL*p[j+3]/255);if(v<=0)continue;q[j]=C[0];q[j+1]=C[1];q[j+2]=C[2];q[j+3]=v*255}},

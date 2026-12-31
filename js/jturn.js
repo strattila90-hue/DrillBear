@@ -131,12 +131,12 @@ M.draw=function(x,K,yaw,dt,gnd,draw,OUT){const P=W.PIXI;let m;try{m=x.getTransfo
    v8.44: ob = true – csak az oldalkép felvétele kell (M.cv, M.S), a térbeli kép kimarad.
    v8.45: ob = {c: [cx, cy, z0], only, pass(i, kép, felvétel, elhelyezés, emelés)}: enyhén ferde oldalnézet a már kész felvételből a Depó 2.0-hoz (render/depot2/rigob.js):
    az (a, b, z) pont képe (a + (z−z0)·cx, b + (z−z0)·cy); a z0 síkban álló oldallap helyben marad; only: csak ez az egy menet rajzolódik.
-   v8.52: ob.tile = i: a menetnek csak az i. darabja készül; a visszatérés 2, amíg van hátra (a pass() csak az utolsó után fut). */
+   v8.53: ob.tile = i: a menetnek csak az i. darabja készül; a visszatérés 2, amíg van hátra (a pass() csak az utolsó után fut). */
 const RK={t00:0,t01:0,truss:1,t10:2,t11:2,low:3,rear:4,sup:5,bel:6,front:7,cone:8};
 const RKO={t00:0,t01:0,truss:1,t10:2,t11:2,cone:3,front:4,bel:5,rear:6,low:7,sup:8},RKS=[3,8,9];
 const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp:()=>{},dep:0,heat:0,ht:0,stroke:0,trk:0,pv:0,grip:1,main:1,hyd:0,alarm:false,brk:0,bkT:0};
 // a színpad w x h méretű képe a világ vásznánál nagyobb képnél is, átméretezés nélkül: darabonként eltolva, egy közös vászonra másolva
-// v8.52: only: csak ez az egy darab készül (képkockánként egy); null, amíg van hátra
+// v8.53: only: csak ez az egy darab készül (képkockánként egy); null, amíg van hátra
 function tiles(w,h,k,e,only){const c=M.tl||(M.tl=mkc(2,2)),x=c.getContext('2d'),W0=GFX.w,H0=GFX.h,one=only>=0;if(c.width!==w||c.height!==h){c.width=w;c.height=h}else if(!(only>0))x.clearRect(0,0,w,h);let n=0;
  for(let b=0;b<h;b+=H0)for(let a=0;a<w;a+=W0){if(one&&n++!==only)continue;const p=Math.min(W0,w-a),q=Math.min(H0,h-b);M.mt.set(k,0,0,k,e[0]-a,e[1]-b);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.drawImage(GFX.view,0,0,p,q,a,b,p,q)}return one&&only+1<n?null:c}
 M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};

@@ -214,7 +214,7 @@ A v8.47 lépésenkénti előkészítése (`SYARD.take`, `D2I.prep`, `D2G.next`) 
 
 **Következmény:** a lapváltás elrendezésmérése (1. tétel) ezen a telefonon nem ok, ezért hátrébb kerül. Előre lép a 2. tétel: a Műhely és a Depó gépképének szétosztása.
 
-### 2(b) tétel: a gépképek szétosztása (kész, v8.52)
+### 2(b) tétel: a gépképek szétosztása (kész, v8.53)
 A felvétel egyben marad, minden más munka képkockánként egy lépés. A Műhely képéhez a nem használt térbeli kép kimaradt. Mérés: ugyanaz a jelenet, 4-szeresére lassított processzor, 3–3 futás, a leghosszabb egybefüggő munka ms-ban:
 
 | Kép | Előtte | Utána |
