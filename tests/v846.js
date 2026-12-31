@@ -18,5 +18,5 @@ t('magára hagyva fúrás közben is ritkul a rajz, az első érintésre azonnal
  M.inT=301010;ok(M.due(301020));eq(M.sv,0);n=draws(M,301021,1000);ok(n>=58,'érintés után '+n);
  for(const f of[()=>{M.dn=true},()=>{sb.NET.falling=true},()=>{sb.DIAG.busy=true}]){z();sb.DIAG.busy=false;f();ok(draws(M,3e5,1000)>=58)}sb.DIAG.busy=false;
  z();S.st='idle';n=draws(M,3e5,1000);ok(n<=8,'állva 5 perc után '+n);S.st='D'});
-t('felhők: a napszak színe sima 2D-rajzzal kerül rájuk, a Pixi-kép csak egyszer készül',()=>{const s=rd('render/skybake.js'),b=s.slice(s.indexOf(' bakeC(dq)'),s.indexOf(' // a holdsarló'));ok(/r\.ok&&r\.k===kk/.test(b)&&/'multiply'/.test(b)&&/'destination-in'/.test(b));eq((b.match(/SKB\.grab\(/g)||[]).length,1)});
+t('felhők: a napszak színe sima 2D-rajzzal kerül rájuk, a Pixi-kép csak egyszer készül',()=>{const s=rd('render/skybake.js'),b=s.slice(s.indexOf(' bakeC(dq)'),s.indexOf(' // a holdsarló'));ok(/r\.ok&&Math\.abs\(r\.k\/kk-1\)<\.25/.test(b)&&/'multiply'/.test(b)&&/'destination-in'/.test(b));eq((b.match(/SKB\.grab\(/g)||[]).length,1)});
 };
