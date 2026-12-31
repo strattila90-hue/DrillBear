@@ -73,13 +73,31 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     if not (be&(te|((x>P(COL[0]))&(x<P(COL[1])))|(x<P(TOK[0][1])))).any():continue
     mindig=be&((x<P(TOK[0][1]))|((x>P(COL[0]))&(x<P(COL[1])))|(te&(((x>P(TOK[1][0]))&(x<P(TOK[1][1])))|((x>P(TOK[2][0]))&(x<P(TOK[2][1]))))))|(be&te&(R<RIB))
     if mozgo:mindig[:]=False
-    kes=be&te&~mindig;MI=np.linalg.inv(M);h=q.copy();f=np.minimum(SKIN,LAP+(R-LAP)*.30)/np.maximum(R,1e-6)# a bordák nem vágódnak le, csak laposabbak lesznek
+    MI=np.linalg.inv(M)
+    if o.name.startswith('cyl'):# kormányhenger: egyben kerül beljebb a gallér alá
+      c_=q[:,1:].mean(0);c_/=np.hypot(*c_);h=q.copy();u_=R.max()-SKIN+.02;h[:,1:]-=c_*u_;h=(h@MI[:3,:3].T+MI[:3,3]).astype(np.float32);o.data=o.data.copy();o.data.vertices.foreach_set('co',h.ravel());o.data.update();continue
+    if o.name.startswith('rear'):# hátsó szellőző, kapaszkodók, csonkok: egyben süllyednek a fedélzet alá a kazánnal együtt
+      from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components as cc
+      _,ix=np.unique(np.round(co,4),axis=0,return_inverse=True);ix=ix.ravel();e=np.empty(len(o.data.edges)*2,np.int64);o.data.edges.foreach_get('vertices',e);e=ix[e].reshape(-1,2);m_=ix.max()+1;_,lb=cc(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(m_,m_)),directed=False);lb=lb[ix];nl=lb.max()+1
+      mn=np.full((nl,3),9.);mxx=np.full((nl,3),-9.);np.minimum.at(mn,lb,q);np.maximum.at(mxx,lb,q);rm=np.zeros(nl);np.maximum.at(rm,lb,R);jo=(mxx[:,0]<-2.6)&(mxx[:,0]-mn[:,0]<1.3)&(mn[:,2]>1.2)|((rm>RIB)&(mxx[:,0]<-7)&(mxx[:,0]-mn[:,0]<.1)&(mxx[:,2]>1.8));tl=[i for i in np.flatnonzero(jo&(rm>RIB))];cs=[]
+      if os.environ.get('NEZ'):[print('SZIGET',i,mn[i].round(2),mxx[i].round(2),rm[i].round(2),jo[i]) for i in np.flatnonzero((rm>RIB)&~jo&(mxx[:,2]>1.4))]
+      for i in tl:# egymáshoz érő darabok egy csoportban
+        bb=[mn[i]-.06,mxx[i]+.06];ch=[c for c in cs if (c[0]<bb[1]).all() and (c[1]>bb[0]).all()];cs=[c for c in cs if not any(c is d for d in ch)]
+        for c in ch:bb=[np.minimum(bb[0],c[0]),np.maximum(bb[1],c[1])]
+        cs.append(bb)
+      le_=np.zeros(len(x))
+      for a_,b_ in cs:
+        g_=[i for i in np.flatnonzero(jo) if (mn[i]>=a_-.05).all() and (mxx[i]<=b_+.05).all()];w_=np.isin(lb,g_);d_=(z[w_&te]-np.sqrt(np.maximum(.2,1.96**2-y[w_&te]**2))).max();le_[w_]=np.maximum(le_[w_],d_);print('SULLYED',np.round(a_,2),np.round(b_,2),len(g_),round(float(d_),2))
+      w_=le_>0;be&=~w_;mindig&=~w_;h=q.copy();h[:,2]-=le_;h=h@MI[:3,:3].T+MI[:3,3];o.shape_key_add(name='alap') if o.data.users==1 and 0 else None;SU=(o,w_,h)
+    else:SU=None
+    kes=be&te&~mindig;h=q.copy();f=np.minimum(SKIN,LAP+(R-LAP)*.30)/np.maximum(R,1e-6)# a bordák nem vágódnak le, csak laposabbak lesznek
     h[:,1]*=f;h[:,2]*=f;h=h@MI[:3,:3].T+MI[:3,3]
     if o.data.users>1:o.data=o.data.copy()
     if mindig.any():co=np.where(mindig[:,None],h,co).astype(np.float32);o.data.vertices.foreach_set('co',co.ravel());o.data.update()
+    if SU:o.shape_key_add(name='alap');K=o.shape_key_add(name='sullyed');K.data.foreach_set('co',np.where(SU[1][:,None],SU[2],co).astype(np.float32).ravel());sk.append((K,-1))
     if kes.any():# magas tárgy: akkor húzódik a páncél alá, amikor a szelet ráér
       kk=np.full(len(x),.0);fa=x<P(-10.2);mi=(x>=P(-10.2))&(x<P(TOK[1][0]));no=x>P(COL[1])
-      kk[fa]=np.interp(x[fa]-.12,LE[0],KG);kk[mi]=np.interp(-x[mi]-.12,-LE[1],KG);kk[no]=np.interp(x[no]-.12,LE[2],KG);o.shape_key_add(name='alap');b=np.clip((kk*7).astype(int),0,6)
+      kk[fa]=np.interp(x[fa]-.12,LE[0],KG);kk[mi]=np.interp(-x[mi]-.12,-LE[1],KG);kk[no]=np.interp(x[no]-.12,LE[2],KG);o.data.shape_keys or o.shape_key_add(name='alap');b=np.clip((kk*7).astype(int),0,6)
       for j in range(7):
         s_=kes&(b==j)
         if s_.any():K=o.shape_key_add(name='be%d'%j);K.data.foreach_set('co',np.where(s_[:,None],h,co).astype(np.float32).ravel());sk.append((K,j/7))
@@ -121,6 +139,6 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     for i,j,o in S:o.location.x=edge(i,j,kk)-SL[i][0]-SL[i][1]*(j+1)*SL[i][3];o.keyframe_insert('location',frame=f)
     c=ss((kk-.93)/.07) if not callable(getattr(k,'zar',None)) else k.zar(f)
     for o in ZR:o.location.x=-.16*(1-c);o.keyframe_insert('location',frame=f)
-    for K,a in sk:K.value=ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
+    for K,a in sk:K.value=ss((rr-.35)/.5) if a<0 else ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
     if f==1 and all((r(g),k(g))==(rr,kk) for g in(2,n//2,n)):break
   return dict(szelet=S,zar=ZR)
