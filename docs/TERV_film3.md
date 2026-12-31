@@ -5,7 +5,11 @@
 ## 0. Tulajdonosi módosítások (az alábbi leírással szemben ezek érvényesek)
 - **Nincs laptépés és nincs két fél lap**, egyik filmben sem. A vörös fonal a hullám rajza: a régi könyv metszete → a rengésmérő szalagja → a szalag a műszerfalon.
 - **Nincs „két ütés”, szívverés.** A föld „hív”: egyetlen, mély, hosszan dagadó búgás (`tools/film3/filmsnd.py` `call`), a képen remegés, nem ütés. Az átvezetőkben és a zárófilmben is ez szóljon a kopogás és a dobbanás helyén.
-- **Gépindítás:** dinamikus, egyre gyorsuló vágás, fél mp csend, kilövés fénykapuk között (`tools/film3/invag.py`, `inkep.py`, `insnd.py`, `fut.py`).
+- **Gépindítás (2. változat, a tulajdonos leírása szerint; a fénykapus csarnokos változat elvetve):** ipari telephely napkeltekor, egymásra épülő, nem ismétlődő képek, több idő a látványra. Képes forgatókönyv: `docs/film3/telep.jpg`.
+  1. távoli, oldalnézetes kép, a kamera közelít – 2. szöcskék a fűszálakon – 3–5. a gép szemből, oldalról (végigfutó napfény), hátulról – 6. nyílik az oldalajtó, csak a fellépő lábak, az ajtó becsukódik – 7. kattanás: áram a gépen – 8. felgyulladnak a lámpák – 9–10. zsúfolt műszerfal: egy kéz meghúzza a kart, ENGINE START – 11. füst, gőz, remegő alkatrészek – 12. a szöcskék és a madarak elugranak – 13. a lánctalp cammogva megindul – 14. halad a hidraulikus karhoz, megáll – 15. dokkolás a kar szemszögéből – 16. felállítás – 17. a fej felpörög és a talajba fúr – 18. a járat bejárata távolodik.
+  - Helyszín a játék udvarának modelljeiből: `tools/film3/telepepit.py` → `out/telep.blend`; képek `telep.py`, belső képek `belso.py`, forgatókönyv `forgato.py`.
+  - A lánctalp valóban forog: `tools/film3/lanc.py` a modell futóművét darabokra bontja, a szemek a hurok mentén járnak, a kerekek a megtett úthoz igazodva forognak.
+  - Hang: hajnali csend, tücskök → kattanás, trafó búgása → önindító, motor → lánccsörgés → hidraulika → fúrás; a zene csak az indulásnál lép be.
 
 ## 1. Mi a baj a mostani filmekkel
 1. **Legalább öt rajzstílus keveredik:** ceruzarajz, durva képpontos árnyképek, rajzfilmes figurák, festett fülke és lény, kóddal rajzolt szem és Föld.

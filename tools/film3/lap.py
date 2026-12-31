@@ -1,0 +1,3 @@
+# kulcsképek kontaktlapja: python3 lap.py ki.jpg kép …
+import sys;from PIL import Image;import os
+f=[p for p in sys.argv[2:] if os.path.exists('out/'+p)];S=Image.new('RGB',(1920,(len(f)+1)//2*408));[S.paste(Image.open('out/'+p).convert('RGB').resize((960,408)),(i%2*960,i//2*408)) for i,p in enumerate(f)];S.save('out/'+sys.argv[1],quality=88)
