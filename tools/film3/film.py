@@ -1,5 +1,5 @@
 # A nyitófilm egy jelenete → out/seg/<név>.mp4: python3 film.py <név>
-import sys,os,subprocess,numpy as np
+import sys,os,subprocess,numpy as np;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import post as P
 sys.path.insert(0,'..');from cut import *
 from PIL import Image
@@ -17,6 +17,7 @@ if kind=='plate':
     for r in range(h):
       if near[r].any():z[r][mf(near[r],15)]=np.median(z[r][~near[r]])
   else:b=full
+  if n=='field':z[:308]=np.median(z[:200])# az ég és a nap egyben mozog, ne torzuljon a gyerekek mellett
   z=gf(mf(z,9),3)
   if n in('konyv','fulke'):z=np.clip((z-z.min())/(z.max()-z.min()+1e-6),0,1)
 if kind=='varos':
