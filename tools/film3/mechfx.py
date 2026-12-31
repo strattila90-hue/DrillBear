@@ -13,7 +13,7 @@ def heat(sh,t):
   hit=lambda a,g=1,d=3.2:g*np.exp(-(t-a)*d) if t>=a else 0
   return dict(gear=lambda:.15+.95*ss(t,.15,1.1),joint=lambda:.35+hit(1.05,.8)+hit(2.3,.9),roof=lambda:.95*(1-ss(t,1.75,2.0)*.75)+hit(1.92,.3),legs=lambda:.55+.35*ss(t,.3,1.6)+hit(2.08,.4),head=lambda:ss(t,.7,3.4)**1.6)[sh]()*fl(t,len(sh))
 # füstlapok: név, horgony, léptek (m a lap teljes szélességén), a horgony helye a lapon, eltolás időben, erősség
-S=dict(gear=[('gear','a',3.6,(.5,0),0,.8)],joint=[('jetL','a',2.6,(.93,.31),0,1.3),('jetR','b',2.6,(.07,.31),0,1.3)],roof=[('chim','chim',4.6,(.4,.03),0,1.7),('chim','cowl',2.1,(.4,.05),9,1.1),('roof','m',4.2,(.5,.26),0,1.7)],legs=[('legs','c',14.5,(.46,.09),0,1.5)],head=[('head','tip',6.4,(.5,.45),0,.9)])
+S=dict(gear=[('gear','a',3.6,(.5,0),0,.8)],joint=[('jetL','a',2.6,(.93,.31),0,1.3),('jetR','b',2.6,(.07,.31),0,1.3)],roof=[('chim','chim',4.6,(.4,.03),0,1.7),('chim','cowl',2.1,(.4,.05),9,1.1),('roof','m',4.2,(.5,.26),0,1.7)],legs=[('legs','c',14.5,(.46,.09),0,1.5)],head=[('head','tip',6.4,(.5,.3),0,.45)])
 def sparks(sh):# valódi ballisztika a képsíkban (m, m/s): x0, y0, vx, vy, születés, élettartam, méret
   r=np.random.default_rng(len(sh)*13+1);A=[]
   if sh=='head':
@@ -41,7 +41,8 @@ def pt(P,k,i,sh):
   return [m[0],m[1]-dz*m[2],m[2]]
 def fx(sh,i,a):
   t=i/24;P=ld('p'+sh,lambda:json.load(open(O+'pt_'+sh+'.json')));g=np.asarray(Image.open(O+f'mech/{sh}_g/{i+1:04d}.png').convert('RGB').resize((W,H),Image.LANCZOS),float)/255
-  a=1-(1-a)*(1-np.clip(g*heat(sh,t),0,1))
+  k=heat(sh,t);r=np.clip(g[...,0]*k,0,1);hot=np.clip(g[...,1]*k,0,1);g=np.stack([r,np.minimum(hot,r*(.34+.5*hot*r)),np.minimum(g[...,2]*k,r*.12+.45*np.clip(hot-.7,0,1))],2)# a forró fém színe vöröstől sárgáig, zöldes árnyalat nélkül
+  a=1-(1-a)*(1-np.clip(g,0,1))
   for nm,k,wm,an,dt,op in S[sh]:
     F=ld('s'+nm,lambda:np.load(O+'fs/'+nm+'.npy'));x,y,pm=pt(P,k,i,sh);f=ndi.gaussian_filter(F[min(i+dt,len(F)-1)].astype(np.float32),(.7,.7,0));sc=wm*pm/f.shape[1];h,w=f.shape[0]*sc,f.shape[1]*sc;x0,y0=x-an[0]*w,y-(1-an[1])*h
     L=np.stack([np.asarray(Image.fromarray(f[...,c]).transform((W,H),Image.AFFINE,(1/sc,0,-x0/sc,0,1/sc,-y0/sc),Image.BICUBIC)) for c in range(4)],2).clip(0,1)
