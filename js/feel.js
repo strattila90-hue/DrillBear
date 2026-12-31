@@ -32,7 +32,7 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
  TIME:{MIN:4200,MAX:11000,BASE:2600,CH:75,NEED_MIN:2600,NEED_MAX:6500,NEED_CH:50},
  need(t){const T=FEEL.TIME;return Math.max(T.NEED_MIN,Math.min(T.NEED_MAX,1000+String(t||'').length*T.NEED_CH))},
  life(t){const T=FEEL.TIME;return Math.max(T.MIN,Math.min(T.MAX,T.BASE+String(t||'').length*T.CH))},
- // a széles kijelző kivételével a hosszú üzenet két-három sorba törve, egészben látszik (ui/screens/compact.css); a sáv magassága a --th
+ // a széles kijelző kivételével a hosszú üzenet két-három sorba törve, egészben látszik (ui/components/toast-long.css); a sáv magassága a --th
  wrap(e){try{if(document.documentElement.classList.contains('wide'))return false;const h=e.offsetHeight;if(h>0&&h!==FEEL.th){FEEL.th=h;e.style.setProperty('--th',h+'px')}return h>0}catch(x){return false}},th:0,
  // ha a szöveg nem fér ki egy sorba, végiggördül (nem vág le belőle); a kijelzés ideje a hosszával nő
  RUN:{WAIT_MS:60,MIN:3,PX_MS:16,ADD_MS:2600},

@@ -4,10 +4,7 @@
 @layer dsbase{
 /* az üres üzenetsáv nem foglal helyet: a kép alatta kezdődik, üzenet csak átmenetileg fedi */
 html.tub.cdkon:root body #toast#toast{margin:0 0 calc(-1*var(--th,26px))!important}
-/* v8.49 (tulajdonosi kérés): nagyobb betű, a hosszú üzenet két-három sorban, egészben; a többi lapon a megszokott 20 px-es helyéről lóg lefelé */
-html:not(.wide):root body #toast#toast.tshow{height:auto!important;max-height:none!important;min-height:26px!important;flex:0 0 auto!important;margin:0 0 calc(20px - var(--th,26px))!important;padding:3px 12px!important;font-size:14px!important;line-height:20px!important;white-space:normal!important;-webkit-line-clamp:none!important}
 html.tub.cdkon:root body:not([data-mm="1"]) #toast#toast.tshow{margin:0 0 calc(-1*var(--th,26px))!important}
-html:not(.wide):root body[data-mm="1"] #toast#toast.tshow{margin:0!important}
 html.tub.cdkon:root body #toast#toast:not(.tshow){background:none!important}
 /* a pult */
 html.tub.cdkon .cdk.dock{padding-top:12px!important;padding-bottom:3px!important}
