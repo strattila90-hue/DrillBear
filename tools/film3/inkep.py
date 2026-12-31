@@ -35,7 +35,7 @@ def sparks(a,s,i):
     if max(abs(c) for c in A+B)<4000:d.line([(2*A[0],2*A[1]),(2*B[0],2*B[1])],fill=(int(255*m),int((80+150*k*k)*m),int((12+110*k**3)*m)),width=max(2,int(sz*min(pm,220)/60)))
   k=np.asarray(im.resize((W,H),Image.LANCZOS),np.float32)/255;b=np.asarray(im.resize((W//2,H//2)).filter(ImageFilter.GaussianBlur(4)).resize((W,H),Image.BICUBIC),np.float32)/255;return 1-(1-np.clip(a,0,1))*(1-np.clip(k*1.2+b*1.2,0,1))
 def zoomb(a,g,cx,cy):# sugárirányú elmosás: sebesség
-  o=a.copy();im=[Image.fromarray(np.uint8(np.clip(a[...,c],0,1)*255)) for c in range(3)];n=6
+  o=a.copy();im=[Image.fromarray(np.uint8(np.clip(a[...,c],0,1)*255)) for c in range(3)];n=max(6,int(g*170))
   for k in range(1,n):z=1/(1+g*k/n);o+=np.stack([np.asarray(q.transform((W,H),Image.AFFINE,(z,0,cx*(1-z),0,z,cy*(1-z)),Image.BILINEAR),np.float32)/255 for q in im],2)
   return o/n
 def frame(f):
@@ -70,7 +70,7 @@ def frame(f):
   am*=0 if s=='szem' and u<7 else 1
   dy,dx=[int(round(am*g.uniform(-1,1))) for _ in(0,1)];a=np.pad(a,((40,40),(40,40),(0,0)),'edge')[40+dy:40+dy+H,40+dx:40+dx+W];e=1+(.9 if s=='roham' and u<2 else .35 if u==0 and s not in('szem','suhan','suhan2') else 0)
   a=P.post(np.clip(a*e,0,1),f)
-  if s=='vege' and u>=n-3:k=(u-n+4)/3;a=a*(1-k)+np.array([1,.62,.25])*k
+  if s=='vege' and u>=n-3:k=(u-n+4)/3*.62;a=a*(1-k)+np.array([1,.62,.25])*k
   return np.uint8(np.clip(a,0,1)*255)
 if __name__=='__main__':
   if len(sys.argv)>1 and sys.argv[1]=='p':

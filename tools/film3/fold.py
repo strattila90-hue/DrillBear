@@ -1,7 +1,7 @@
 # A fúrás útja és a többi új helyszín: python3 fold.py ful|varos|hangar|akna|szikla [próba]
 from lib import *
 import json
-sh=sys.argv[1];test='t' in sys.argv[2:];CL=(.9,3.9)# a föld hívásának kezdete;PK=dict(ful=int(6.6*24),varos=0,hangar=8*24,akna=16*24,szikla=10*24)[sh]
+sh=sys.argv[1];test='t' in sys.argv[2:];CL=(.9,3.9);PK=dict(ful=int(6.6*24),varos=0,hangar=8*24,akna=16*24,szikla=10*24)[sh]
 s=init(w=640 if test else 1280,h=272 if test else 544,spp=(10 if test else 36))
 def clear():[bpy.data.objects.remove(o) for o in list(bpy.data.objects)]
 def bg(c):s.world.use_nodes=True;next(x for x in s.world.node_tree.nodes if x.type=='BACKGROUND').inputs[0].default_value=(*c,1)
