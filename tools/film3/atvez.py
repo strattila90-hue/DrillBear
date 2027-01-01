@@ -1,9 +1,11 @@
-# Az átvezetők kulcsképei a nyitófilm gépével: python3 atvez.py <2|4|7> [minta] → out/atvez/<n>.png. A gép a telepfilm.py-ból, zárt páncéllal; a barlang itt épül (m)
-import sys,os,math;K=sys.argv[1];SP=int(sys.argv[2]) if len(sys.argv)>2 else 40;sys.argv=sys.argv[:1]
+# Az átvezetők kulcsképei a nyitófilm gépével: python3 atvez.py <2|4|7> [minta] → out/atvez/<n>.png; mozgó változat: python3 atvez.py <n> <minta> m [próbakocka …] → out/atvez/m<n>/. A gép a telepfilm.py-ból, zárt páncéllal; a barlang itt épül (m)
+import sys,os,math;K=sys.argv[1];SP=int(sys.argv[2]) if len(sys.argv)>2 else 40;MZ=len(sys.argv)>3;PR=[int(q) for q in sys.argv[4:]];sys.argv=sys.argv[:1]
 from telepfilm import *
 import telepfilm as F,random,bmesh,numpy as np
 from mathutils import noise
-bas(2,hv=(1,1),spp=SP,exp=.0);s=bpy.context.scene;M=next(o for o in bpy.data.objects if o.name.startswith('root') or o==F.M0);be={M,*M.children_recursive}
+import atvmoz as Z;from scipy.interpolate import PchipInterpolator as PC_
+UT=({'2':PC_([-20,1,60,135,400],[-6.5,-6.0,-3.2,0,0]),'4':lambda f:-3.0+5.6*(f-1)/199}.get(K) if MZ else None)# a gép útja (m)
+bas(Z.N[K] if UT else 2,pos=(lambda f:(float(UT(f)),0,0)) if UT else None,roll=UT and True,shake=(lambda f:.006) if UT else None,hv=(1,1),spp=SP,exp=.0);s=bpy.context.scene;M=next(o for o in bpy.data.objects if o.name.startswith('root') or o==F.M0);be={M,*M.children_recursive}
 for o in list(bpy.data.objects):
   if o not in be and o.type!='CAMERA':o.hide_render=True
 s.world.use_nodes=True;nt=s.world.node_tree;b=next(x for x in nt.nodes if x.type=='BACKGROUND');[nt.links.remove(l) for i in b.inputs for l in list(i.links)];b.inputs[0].default_value=(.02,.025,.04,1);b.inputs[1].default_value=.25
@@ -19,14 +21,16 @@ def szikla(n,c0,c1,rough=.85,iz=None):# réteges, repedezett kőzet; iz: izzó r
     for sc,am,sz,er in((.085,9,.20,1),(.30,3.5,.07,.45)):
       mx=N('ShaderNodeVectorMath');mx.operation='MULTIPLY_ADD';L((w1 if sc<.2 else w2).outputs['Color'],mx.inputs[0]);mx.inputs[1].default_value=(am,am,am);L(g.outputs['Position'],mx.inputs[2]);w=N('ShaderNodeTexVoronoi');w.feature='DISTANCE_TO_EDGE';w.inputs['Scale'].default_value=sc;L(mx.outputs[0],w.inputs['Vector'])
       ny=mt('MULTIPLY',mt('POWER',tg.outputs[0],3.0),sz*6);e_=mt('POWER',mt('MAXIMUM',mt('SUBTRACT',1,mt('DIVIDE',w.outputs[0],mt('ADD',ny,.004))),0),1.6);e_=mt('MULTIPLY',e_,er);out=e_ if out is None else mt('MAXIMUM',out,e_)
-    cr=N('ShaderNodeValToRGB');c=cr.color_ramp.elements;c[0].position=0;c[0].color=(.5,.012,.001,1);c[1].position=1;c[1].color=(1,.46,.10,1);k_=c.new(.45);k_.color=(1,.14,.012,1);L(out,cr.inputs[0]);L(cr.outputs[0],b.inputs['Emission Color']);L(mt('MULTIPLY',out,iz[1]),b.inputs['Emission Strength'])
+    cr=N('ShaderNodeValToRGB');c=cr.color_ramp.elements;c[0].position=0;c[0].color=(.5,.012,.001,1);c[1].position=1;c[1].color=(1,.46,.10,1);k_=c.new(.45);k_.color=(1,.14,.012,1);L(out,cr.inputs[0]);L(cr.outputs[0],b.inputs['Emission Color']);me_=N('ShaderNodeMath');me_.operation='MULTIPLY';L(out,me_.inputs[0]);me_.inputs[1].default_value=iz[1];L(me_.outputs[0],b.inputs['Emission Strength']);UPS.append(lambda f:setattr(me_.inputs[1],'default_value',iz[1]*(1+.10*math.sin(f*.11)+.06*math.sin(f*.29+1))))
+    for w_,v_ in((w1,.006),(w2,.016)):w_.noise_dimensions='4D';UPS.append(lambda f,w_=w_,v_=v_:setattr(w_.inputs['W'],'default_value',f*v_))# a kéregtáblák lassan vándorolnak
   return m
 def lap(h,m,x0,x1,y0,y1,n=260):
   xs=np.linspace(x0,x1,n);ys=np.linspace(y0,y1,n);vs=[(x,y,h(x,y)) for y in ys for x in xs];me=bpy.data.meshes.new('t');me.from_pydata(vs,[],[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)]);me.shade_smooth();me.materials.append(m);o=bpy.data.objects.new('t',me);s.collection.objects.link(o);return o
 def kod(sz,hely,su,c=(1,1,1),an=.45):
   bpy.ops.mesh.primitive_cube_add(size=1,location=hely);o=bpy.context.object;o.scale=sz;m=bpy.data.materials.new('kod');m.use_nodes=True;t=m.node_tree;[t.nodes.remove(x) for x in t.nodes if x.type=='BSDF_PRINCIPLED'];v=t.nodes.new('ShaderNodeVolumePrincipled');v.inputs['Density'].default_value=su;v.inputs['Color'].default_value=(*c,1);v.inputs['Anisotropy'].default_value=an;t.links.new(v.outputs[0],next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL').inputs['Volume']);o.data.materials.append(m)
+LS=[];UPS=[];IZ=[]
 def lampa(e=1):# a gép két fényszórója
-  for y in(-1.15,1.15):light('SPOT',(7.6,y,2.0),(40,y*5,1.0),90000*e,(1,.84,.62),.1,34,.6)
+  for y in(-1.15,1.15):LS.append(light('SPOT',(7.6,y,2.0),(40,y*5,1.0),90000*e,(1,.84,.62),.1,34,.6))
 def cseppko(m,N,ter,top,bot,seed=1):
   rg=random.Random(seed)
   for _ in range(N):
@@ -38,7 +42,7 @@ def cseppko(m,N,ter,top,bot,seed=1):
 if K=='2':# víz: cseppkőbarlang, fekete tó, a fényszórók sugara
   m=szikla('sz',(.075,.06,.045),(.26,.21,.16),.38);bot=lambda x,y:.9*fb(x,y,2,.05)*min(1,max(0,(abs(y)-3.2)/4))+max(0,abs(y)-9)*.45-min(1,max(0,(x-9.5)/5))*2.2-.04+max(0,x-46)*.5;top=lambda x,y:13.5-.016*(y*y)+3.4*fb(x,y,9,.055)-max(0,x-34)*.25
   lap(bot,m,-22,62,-34,34);lap(top,m,-22,62,-34,34);cseppko(m,120,lambda r:(r.uniform(9,54),r.choice((-1,1))*r.uniform(1,22)),top,bot,4)
-  bpy.ops.mesh.primitive_plane_add(size=120,location=(40,0,-.62));w=bpy.data.materials.new('viz');w.use_nodes=True;wb=next(x for x in w.node_tree.nodes if x.type=='BSDF_PRINCIPLED');wb.inputs['Base Color'].default_value=(.004,.010,.012,1);wb.inputs['Roughness'].default_value=.03;q=w.node_tree.nodes.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=9;u=w.node_tree.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.10;u.inputs['Distance'].default_value=.05;w.node_tree.links.new(q.outputs[0],u.inputs['Height']);w.node_tree.links.new(u.outputs[0],wb.inputs['Normal']);bpy.context.object.data.materials.append(w)
+  bpy.ops.mesh.primitive_plane_add(size=120,location=(40,0,-.62));w=bpy.data.materials.new('viz');w.use_nodes=True;wb=next(x for x in w.node_tree.nodes if x.type=='BSDF_PRINCIPLED');wb.inputs['Base Color'].default_value=(.004,.010,.012,1);wb.inputs['Roughness'].default_value=.03;q=w.node_tree.nodes.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=9;q.noise_dimensions='4D';UPS.append(lambda f,q=q:setattr(q.inputs['W'],'default_value',f*.022));u=w.node_tree.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.10;u.inputs['Distance'].default_value=.05;w.node_tree.links.new(q.outputs[0],u.inputs['Height']);w.node_tree.links.new(u.outputs[0],wb.inputs['Normal']);bpy.context.object.data.materials.append(w)
   lampa(1.5);light('AREA',(14,-15,10),(2,0,2),900,(.45,.62,1),6);light('AREA',(-12,-8,8),(0,0,3),420,(1,.66,.36),4);light('AREA',(38,8,8),(30,0,0),1500,(.35,.65,.9),8);kod((84,70,20),(20,0,7),.010,(.9,.95,1))
   light('AREA',(-3,-9,7.5),(1,0,3),900,(1,.70,.42),3);cam((-12.5,-11.8,4.6),(13.5,1.6,3.3),25)
 if K=='4':# a kohó pereme: izzó tó, a gép ellenfényben
@@ -51,13 +55,28 @@ if K=='7':# ajándék: a lehullott kristálylap a gép fényében, mögötte az 
   m=szikla('sz',(.03,.022,.018),(.13,.09,.07),.7);bot=lambda x,y:.9*fb(x,y,2,.07)*min(1,max(0,(abs(y)-3.2)/3)+max(0,(x-12)/6))+max(0,-y-12)*.3
   lap(bot,m,-30,90,-30,60,420);T=open(os.path.dirname(os.path.abspath(__file__))+'/../gromor_lap.py').read();i=T.index('SV=[');j=T.index("E.rotation_euler=");T=T[i:j].replace("bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;","").replace("def mat(n):m=bpy.data.materials.new(n)","def mat_(n):m=bpy.data.materials.new(n)").replace("=mat('","=mat_('");g=dict(globals());exec(T,g);E_=g['E'];E_.scale=(1.25,)*3;E_.location=(16.5,-.6,3.1);E_.rotation_euler=(math.radians(68),math.radians(14),math.radians(-64))
   # a háttérben a lény oldala: egymást fedő, parázsló lapok
-  P=[c.data for c in E_.children if c.name.startswith('d')];lm=szikla('lm',(.16,.05,.02),(.55,.22,.08),.25);rg=random.Random(5);me=bpy.data.meshes.new('pk');me.from_pydata([(-1,0,0),(0,-.25,.35),(1,0,0),(.75,1.7,.25),(0,2.9,.0),(-.75,1.7,.25),(0,1.4,.55)],[],[(0,1,6),(1,2,6),(2,3,6),(3,4,6),(4,5,6),(5,0,6)]);me.materials.append(lm)
+  P=[c.data for c in E_.children if c.name.startswith('d')];lm=szikla('lm',(.16,.05,.02),(.55,.22,.08),.25);rg=random.Random(5);TE=[];me=bpy.data.meshes.new('pk');me.from_pydata([(-1,0,0),(0,-.25,.35),(1,0,0),(.75,1.7,.25),(0,2.9,.0),(-.75,1.7,.25),(0,1.4,.55)],[],[(0,1,6),(1,2,6),(2,3,6),(3,4,6),(4,5,6),(5,0,6)]);me.materials.append(lm)
   for k in range(-3,20):
     a=math.radians(-35+k*9);
     for i in range(44):
-      x=-8+i*2.6+(k%2)*1.3;c=V((x,44-13*math.cos(a),7+13*math.sin(a)));o=bpy.data.objects.new('pk',me);s.collection.objects.link(o);o.location=c;n=V((0,-math.cos(a),math.sin(a)));t=V((-.85,-.5*math.sin(a),-.5*math.cos(a))).normalized();y=(t-n*t.dot(n)).normalized();o.rotation_euler=Mx((y.cross(n),y,n)).transposed().to_euler();o.rotation_euler.rotate_axis('X',rg.uniform(.10,.30));q=rg.uniform(1.25,1.6);o.scale=(q,q,q)
+      x=-8+i*2.6+(k%2)*1.3;c=V((x,44-13*math.cos(a),7+13*math.sin(a)));o=bpy.data.objects.new('pk',me);s.collection.objects.link(o);o.location=c;n=V((0,-math.cos(a),math.sin(a)));t=V((-.85,-.5*math.sin(a),-.5*math.cos(a))).normalized();y=(t-n*t.dot(n)).normalized();o.rotation_euler=Mx((y.cross(n),y,n)).transposed().to_euler();o.rotation_euler.rotate_axis('X',rg.uniform(.10,.30));q=rg.uniform(1.25,1.6);o.scale=(q,q,q);TE.append((o,x,k,a))
   lampa(1.1);light('AREA',(30,30,1),(30,44,8),26000,(1,.40,.12),26);light('AREA',(-4,-14,9),(6,0,2),900,(.42,.58,1),5);light('POINT',(16.2,.6,1.6),None,260,(.15,1,.8),.4);light('AREA',(20,-7,7),(16,0,3),900,(1,.72,.45),2);kod((130,90,34),(28,14,12),.0065,(1,.85,.7),.5)
   cam((-3.6,-14.5,3.1),(13.5,3,4.0),29)
+  if MZ:
+    ZO=E_.location.z;RO=E_.rotation_euler.copy();HO=9.2;gp=next(l for l in s.objects if l.type=='LIGHT' and l.data.type=='POINT' and l.data.energy==260)
+    def test_(f):# a test lélegzik és lassan elvonul; a végére elfogy mögüle a fény
+      for o,x,k,a in TE:d=.055*f;b_=1+.022*math.sin(f*.045-x*.12);o.location=(x+d-5,44-13*b_*math.cos(a),7+13*b_*math.sin(a))
+    def esik(f):# a kristálylap szabadon esik, a földet érve megbillen és megáll
+      a,b_=Z.ESES;u=(f-a)/(b_-a);E_.hide_render=f<a;[setattr(c_,'hide_render',f<a) for c_ in E_.children_recursive]
+      t=max(0,(f-b_)/24);E_.location.z=ZO+HO*(1-min(1,max(0,u))**2)+(.16*abs(math.sin(t*7.5))*math.exp(-t*4.2) if f>b_ else 0);e=(1-min(1,max(0,u)));E_.rotation_euler=(RO.x+e*.9+(.07*math.exp(-t*3)*math.sin(t*9) if f>b_ else 0),RO.y-e*.5,RO.z+e*.7);gp.data.energy=0 if f<a else 260*(.55+.45*min(1,max(0,(f-b_)/40)))*(1+.14*math.sin(f*.13));gp.location.z=E_.location.z-1.5
+    nr=next(l for l in s.objects if l.type=='LIGHT' and l.data.type=='AREA' and l.data.energy==26000);UPS.append(lambda f:setattr(nr.data,'energy',26000*(1-.88*Z.sima((f-120)/95))))# a test fénye elhalkul, ahogy távolodik
+    UPS+=[test_,esik]
 for o in bpy.data.objects:# a díszletfény ne tükröződjön a vízben
   if o.type=='LIGHT' and o.data.type=='AREA' and K=='2':o.visible_glossy=False
+if MZ:# kamera: egyetlen lassú, ugyanabba az irányba tartó mozdulat
+  KU={'2':(((-15.6,-13.4,6.2),(9.5,1.0,3.0),25),((-12.3,-11.6,4.5),(14.5,1.8,3.4),25)),'4':(((-17.5,-20.5,7.4),(1.2,7,2.9),29),((-11.5,-20.5,4.9),(6.6,7,2.5),30)),'7':(((-4.9,-15.3,3.5),(12.4,3,4.6),28),((-2.2,-13.2,2.8),(14.3,2.4,3.7),30))}[K];c_=s.camera;c_.rotation_mode='QUATERNION';LO=[l.location.copy() for l in LS]
+  def kam(f):
+    u=Z.sima((f-1)/(Z.N[K]-1))*.55+.45*(f-1)/(Z.N[K]-1);p=V(KU[0][0]).lerp(V(KU[1][0]),u);t=V(KU[0][1]).lerp(V(KU[1][1]),u);p+=V((nz(f,11,.03),nz(f,12,.03),nz(f,13,.03)))*.03;t+=V((nz(f,14,.03),nz(f,15,.03),nz(f,16,.03)))*.05;c_.location=p;c_.rotation_quaternion=(t-p).to_track_quat('-Z','Y');c_.data.lens=KU[0][2]+(KU[1][2]-KU[0][2])*u
+    for l,o in zip(LS,LO):l.location=o+V(((float(UT(f)) if UT else 0),0,0))
+  UPS.append(kam);s.render.use_motion_blur=False;Z.futtat(bpy,K,UPS,OUT,PR);sys.exit()
 os.makedirs(OUT+'atvez',exist_ok=True);s.render.use_motion_blur=False;s.frame_set(1);s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.filepath=OUT+'atvez/'+K+'.png';bpy.ops.render.render(write_still=True)
