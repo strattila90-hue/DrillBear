@@ -1,0 +1,43 @@
+# Átadás: a DensityCore motor gyorsítása
+
+Állapot: 2027. január 1., v8.66. Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
+
+## Hol tart
+- Élő verzió: **v8.66** a weben és az appban (`v8.66-b321`), gyorsítótár `drillup-v402`, commit `44e61157`.
+- Teljes tesztsor: 2469 sikeres, 0 hiba; `node check.js` rendben.
+
+## Az utolsó kiadások
+
+| Verzió | Mi változott | Mért eredmény (számítógépes böngésző) |
+|---|---|---|
+| v8.61 | Szabad út a gépnek, a telep épületei hátrébb állnak | látványjavítás |
+| v8.63 | A bázis épületei képkockánként egyesével készülnek | leghosszabb képkocka kb. 190 → 50–57 ms |
+| v8.65 | A csőműszerek lapváltáskor megmaradnak | öt visszalépésnél 52 → 12 új vászon |
+| v8.65 | A Depó háttere részletekben készül | egy képkockában 8,5 → 2,9 millió képpont |
+| v8.66 | Hazaérkezéskor nem méreteződik át a fő rajzvászon | 4 → 0 átméretezés, a gép képe képpontra azonos |
+
+## Telefonos kiindulás (v8.64, Mali-G925, 120 Hz)
+- Tartós játék: 104,5 kép/mp, 1 akadás 60 mp alatt.
+- Megmaradt akadások: lapváltás környékén 55–93 ms, hazaérkezéskor 104 ms, háttérből visszatérve 58 és 80 ms.
+- A v8.65 és a v8.66 hatása telefonon még nincs mérve. Hogy a 104 ms-ot az átméretezés okozta, valószínű, de nem bizonyított.
+
+## Következő lépések
+1. Telefonos napló a v8.66-ról: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
+2. Ha a hazaérkezés még akad: az épületek (4,4 millió képpont) és a daru (2,5 millió) forrásképének első feltöltését kell szétbontani.
+3. Ha már sima: a háttérből való visszatérés.
+4. Később: a vonat képei (30–40 ms), a műhely és a csarnok forrásképének első feltöltése (45–65 ms), a `render/yardback.js` „Depó” táblája (0,75 millió képpont).
+
+## Mérőeszközök (`tools/perf/`, közben helyi `http.server` fut)
+- `tabswitch.js`: lapváltás, a Depó nyitása
+- `homebake.js`: hazaérkezés
+- `basetile.js`: a bázis képei
+- `resize.js`: a játékkép átméretezése üzenet közben
+
+## Megállapodás szerinti szabályok
+- Nincs újraírás, TypeScript, bundler, keretrendszer, tömeges fájlmozgatás; globális név nem nevezhető át.
+- Gyorsításnál a látvány, a játékmenet és a mentés nem változhat.
+- Gyorsítás csak méréssel fogadható el: ugyanaz a jelenet előtte-utána, legalább 3 futás. A szóráson belüli javulást vissza kell vonni.
+- Tesztet kikapcsolni vagy gyengíteni tilos.
+- Kiadás csak a tulajdonos jóváhagyásával és zöld teljes tesztsorral (`node tests/par.js 4`, kb. 10 perc).
+- Kiadás előtt a `main`-t be kell fésülni, és a rajta lévő utáni számot használni. A szám három helyen van: `index.html` `VER`, `sw.js` `V`, **és a tesztek mintái** (`drillup-vNNN`, `8\.NN`).
+- Egyszerre egy kiadás fusson; az `elo` ághoz kézzel nem nyúlunk; pull request csak külön kérésre készül.
