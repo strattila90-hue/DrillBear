@@ -12,7 +12,7 @@ W.MODS=W.MODS||[];W.MODS.push('jacket');
 const LD=new Float64Array(3),OP=new Float64Array(4),E0=Object.freeze({}),cl=(v,a,b)=>v<a?a:v>b?b:v;
 const lift=()=>W.TBM&&TBM.on&&TBM.on()&&Number.isFinite(TBM.L)?TBM.L:0;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
-let NCK=null,HOT=null,FIX=null,ALL=null,SRC=null,G0=0;
+let NCK=null,HOT=null,FIX=null,ALL=null,SRC=null,PB=false,G0=0;
 // a nyak képe: függőleges, hengeres árnyalás; egyszer sül
 function strip(w,S){const c=mk(w,128),x=c.getContext('2d');if(!x)return c;const g=x.createLinearGradient(0,0,0,128);for(let i=0;i<S.length;i+=2)g.addColorStop(S[i],S[i+1]);x.fillStyle=g;x.fillRect(0,0,w,128);return c}
 function common(){if(NCK||typeof document==='undefined')return!!NCK;NCK=strip(8,[0,'#0c0d0f',.16,'#3a4047',.28,'#8d959d',.42,'#4b5259',.8,'#1a1d21',1,'#060708']);return true}
@@ -22,10 +22,10 @@ function hot(g){if(!HOT)HOT=new Array(17).fill('');const i=Math.round(cl(g,0,1.2
 function blit(c,im,a,b,da,y1){const q=im.height/(2*D.R),w=b-a,h=(y1===undefined?D.R:y1)+D.R;if(!(w>1e-3))return;c.drawImage(im,(a-D.X0)*q,0,w*q,h*q,a+da,-D.R,w,h)}
 /* a szint két kész képe: ALL a zárt páncél a két zárt aknaajtóval, FIX a mindig álló részek; alattuk a két kormányhenger, mert a gallér takarja a közepüket. Szintenként egyszer készül (SRC: a forrás).
    A szint fényének legkisebb értéke (G0) bele van sütve, így a felszínen nem kell második másolás */
-function build(im,l){if(SRC===im)return;const s=W.MSK.px?MSK.px(im):im/* a kicsomagolt másolat */,h=im.height,q=h/(2*D.R),w=Math.round((D.X1-D.X0)*q),A=ALL&&ALL.width===w&&ALL.height===h?ALL:mk(w,h),F=FIX&&FIX.width===w&&FIX.height===h?FIX:mk(w,h);G0=Math.max(0,W.MSKDATA.GLOW[l]-W.MSKDATA.PULSE[l])||0;
+function build(im,l){const pb=!!W.PBD&&PBD.on()/* v8.71: a kormányhengerek képe a festett gépével együtt vált */;if(SRC===im&&PB===pb)return;const s=W.MSK.px?MSK.px(im):im/* a kicsomagolt másolat */,h=im.height,q=h/(2*D.R),w=Math.round((D.X1-D.X0)*q),A=ALL&&ALL.width===w&&ALL.height===h?ALL:mk(w,h),F=FIX&&FIX.width===w&&FIX.height===h?FIX:mk(w,h);G0=Math.max(0,W.MSKDATA.GLOW[l]-W.MSKDATA.PULSE[l])||0;
  for(let p=0;p<2;p++){const x=(p?F:A).getContext('2d');if(!x||!x.setTransform)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(q,0,0,q,-D.X0*q,D.R*q);x.lineJoin='round';if(!p&&W.UCR&&W.UCDATA&&UCR.ok())for(let u=0;u<UCDATA.U.length;u++){const b=UCDATA.U[u].bay,H=UCDATA.BELLY-UCDATA.BAY_Y;UCR.door(x,u,b[0],b[1]-b[0],H,1);UCR.rim(x,b[0],b[1]-b[0],H)}if(W.JSK&&JSK.joint)JSK.joint(x,0);
   for(let g=0;g<(G0>.01?2:1);g++){if(g){x.globalCompositeOperation='lighter';x.globalAlpha=G0}if(!p)blit(x,s,D.X0,D.X1,0);else parts(x,s)}x.globalCompositeOperation='source-over';x.globalAlpha=1}
- ALL=A;FIX=F;SRC=im}
+ ALL=A;FIX=F;PB=pb;SRC=im}
 // a tokok, a gallér, az orrgyűrű; k: a sínekkel együtt (a zárógyűrű helyén a szomszédos sínszakasz)
 function parts(x,im,k){const T=D.TOK,E=-D.EDGE,s=D.S0+D.LOCK[0]-.02,e=D.S0+D.LOCK[1]+.02,q=im.height/(2*D.R);blit(x,im,T[0][0],T[0][1],0);blit(x,im,T[1][0],T[1][1],0,E);blit(x,im,D.COL[0],D.COL[1],0);blit(x,im,T[2][0],T[2][1],0,E);blit(x,im,D.NOSE[0],D.X1,0);if(k===0)return;
  const r=(a,b,d)=>x.drawImage(im,(a-D.X0)*q,(E+D.R)*q,(b-a)*q,(D.R-E)*q,a+d,E,b-a,D.R-E);r(T[0][1],s,0);r(s-(e-s),s,e-s);r(e,D.COL[0],0);r(D.COL[1],D.NOSE[0],0)}

@@ -6,7 +6,7 @@ Mind a hat tervet a tulajdonos képek alapján jóváhagyta (2027. január 1.). 
 |---|---|---|
 | 1 | **ÁLL gomb:** a felszínen, menet közben a szürke FEL helyén piros ÁLL; egy nyomás, rövid, látható fékezés | 1. |
 | 2 | **Együtt mozgó test:** bólintáskor a gáztartály, a tetőlemezek és az orr lámpái a testtel dőlnek | 1. |
-| 3 | **Festett géptest:** sík, festett oldalkép, mind a 10 szinten; nem kódrajz, nem 3D | 2. |
+| 3 | **Festett géptest:** sík, festett oldalkép, mind a 10 szinten; nem kódrajz, nem 3D | 2. – kész (v8.71) |
 | 4 | **Láncos megfogás:** rácsos gerenda, két lánc, a gép acélgyűrűire hegesztett emelőfülek; heveder nincs, a daru elülső kerete nem takar | 3. |
 | 5 | **Hátsó futómű behúzása:** a két emelőhenger végig vezeti a lánctalpat, retesz, párhuzamos felhúzás, bicskaként csukódás, ajtó, zöld lámpa | 3. |
 | 6 | **Új Műhely-lap:** mindig a lógó gép látszik, a kiválasztott rész neonfénnyel kiemelve; alatta Fejlesztés, Működése, Története | 4. |
@@ -39,3 +39,15 @@ Mind a hat tervet a tulajdonos képek alapján jóváhagyta (2027. január 1.). 
 
 ### B) Együtt mozgó test
 A bólintás (`SUSPB.al`) csak a sütött testet forgatja, a külön rajzolt részek a `V.lw` leképezésből dolgoznak. Javítás egy helyen: a `V.lw` megkapja a bólintást a hátsó támasz körül; a lánctalp marad a talajon. Teszt: a tartály és az orr lámpájának helye a testhez képest legfeljebb 0,1 képpontot tér el bármekkora bólintásnál.
+
+---
+
+## 2. kiadás: festett géptest (v8.71)
+
+- **Kép:** a javított 3D-modell (v8.68) oldalnézete ortografikusan kiszámolva, majd átfestve (ecsetnyomok, sötét körvonal, kopás), szintenként a `tools/ladder.py` anyagával: `tools/paint/`.
+- **Lapok:** test `b1…b10` (1258×499), páncél `z1…z10` (1319×415), közös alkatrészlap `parts.webp` (1100×428).
+- **Mozog:** fúrófej, fogaskerekek, csiga, motor és kémény, árboc, felső fényszóró, oldalajtó, kormányhengerek, futómű, páncél.
+- **Ugyanez a gép:** felszín, járat, páncélba zárva, ívben, a darun, a Műhely és a Depó képén, a térbeli fordulóban, a roncs- és az átfordulás-jelenetben.
+- **Mérés** (szoftveres rajz, v8.70 és v8.71 felváltva): felszínen 81,6 → 69,0 ms képkockánként (−15%); 300 m mélyen 180,9 ↔ 180,3 ms, nincs mérhető különbség, mert ott a kőzet rajza a meghatározó.
+- **Betöltés:** a test és az alkatrészlap megérkezéséig a régi gép látszik; a Depó és a Műhely képe a megérkezéskor magától újrasül (`DRIG.k`).
+- **Még a régi gép látszik:** filmek, főmenü, tervlapok, a Műhely kis ikonjai.

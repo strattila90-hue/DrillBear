@@ -39,7 +39,7 @@ W.DEPOT2=F({
   SHADE:F([.3,1]),                      // itt halványul el a festett talajárnyék és az izzó udvar alja (b)
   PUFF:F([-10.9,-4.6,-9.9,-4.55,-9.5,-4.4]),EYE:F([-5.12,-1.58]), // kémények (a, b); a csukló lámpája
   /* v8.45: enyhén ferde nézet: C = [a mélység képe x, y irányban, a helyben maradó oldallap síkja]; ROOF: tetőlemezek [a0, a1, h, félszélesség, hely a képen], ROOF_L: a tetőkép hossza (m); BACK: a hátfal síkja, közepe, szélessége, magassága; TONE: a két kép alaptónusa */
-  OB:F({C:F([.3,.268,1.72]),ROOF:F([F([-12.9,-5.62,-1.79,1.36,0]),F([-4.62,-1.86,-1.79,1.02,8.2])]),ROOF_L:11,BACK:F([-13.72,.03,3.24,3.62]),TONE:'#a39b90'}),
+  OB:F({C:F([.3,.268,1.72]),ROOF:F([F([-12.9,-6.62,-1.95,1.36,0]),F([-3.66,-1.86,-1.95,1.02,8.2])]),ROOF_L:11,BACK:F([-13.72,.03,3.24,3.62]),TONE:'#a39b90'}),
   TINT:.5,CHECK_MS:500,RETRY_MS:1000
  }),
  // ---- az emelő hidraulikája és a tartály (a menet számai: data/depot3.js) ----

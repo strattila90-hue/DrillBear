@@ -22,7 +22,7 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,po:null,pc:
  // a felvétel a játék modelljéről: a futómű és a test külön réteg, ferde nézetben (render/depot2/rigob.js), tükrözve
  shot(J){const T=W.TBM,O=W.D2O3,m=W.mach||mach,s=R.K,w=Math.round(BW*s),h=Math.round(BH*s),ms=T&&T.mast;if(!O)return null;let q;
   if(ms)T.mast=function(x,o){const u=T.cu;T.cu=u*.7;try{ms.call(T,x,o)}finally{T.cu=u}};// rövidebbre tolt árboc: a teteje is a képen van
-  try{q=O.shot(J,s,w,h,[-B[0]*s,-B[1]*s],m,W.OUTL||OUTL)}finally{if(ms)T.mast=ms}return q?{q,w,h,s,i:-4}:false},
+  const P=W.PBD;if(P)P.mir=true;/* v8.71: a kész képet a flip tükrözi, a névtábla így olvasható marad */try{q=O.shot(J,s,w,h,[-B[0]*s,-B[1]*s],m,W.OUTL||OUTL)}finally{if(ms)T.mast=ms;if(P)P.mir=false}return q?{q,w,h,s,i:-4}:false},
  // tükrözve (orral balra), olvasható vászonra
  flip(q,i){const c=K.mk(q.w,q.h),x=c.getContext('2d',{willReadFrequently:true})/* a képpontjait többször olvassuk */;x.translate(q.w,0);x.scale(-1,1);x.drawImage(i,0,0);x.setTransform(1,0,0,1,0,0);i.width=1;return x},
  // a felvétel következő lépése (v8.45: mindegyik külön képkocka); hamis, ha ez volt az utolsó
@@ -34,7 +34,7 @@ const G={up:null,lo:null,ub:null,lb:null,bin:null,side:null,top:null,po:null,pc:
   // a géptől különálló foltok (a felvételre került füst) eltűnnek: a Depóban saját füst száll
   if(i===1){if(W.BPM&&BPM.alone&&W.BPMDATA&&x.getImageData){const g=x.getImageData(0,0,w,h),c0=BPMDATA.CORE;if(BPM.alone(g.data,w,h,Math.round((B[2]-c0[0])*s),Math.round((c0[1]-B[1])*s)))x.putImageData(g,0,0)}return true}
   // a tükrözött felirat helyett olvasható
-  if(i===2){const o=R.O2,a=(B[2]-o[0])*s,b=(o[1]-B[1])*s;x.fillStyle='#2f8a54';x.fillRect(a-o[2]/2*s,b-o[3]/2*s,o[2]*s,o[3]*s);x.fillStyle='#eafff0';x.textAlign='center';x.textBaseline='middle';x.font='700 '+(.17*s).toFixed(1)+'px "IBM Plex Sans",sans-serif';x.fillText('O₂',a,b);return true}
+  if(i===2){if(W.PBD&&PBD.src())return true;/* v8.71: a festett gép felirata magától olvasható (PBD.mir) */const o=R.O2,a=(B[2]-o[0])*s,b=(o[1]-B[1])*s;x.fillStyle='#2f8a54';x.fillRect(a-o[2]/2*s,b-o[3]/2*s,o[2]*s,o[3]*s);x.fillStyle='#eafff0';x.textAlign='center';x.textBaseline='middle';x.font='700 '+(.17*s).toFixed(1)+'px "IBM Plex Sans",sans-serif';x.fillText('O₂',a,b);return true}
   if(i===3){G.tint();/* v8.45: sár a futóművön, fröccsenés a test alján (tools/depot2/dirt_pack.py) */const d=K.I.mud,M=R.MUD;if(d)for(let k=0;k<2;k++){const g=k?x:lx,o=k*3;g.save();g.globalCompositeOperation='source-atop';g.globalAlpha=M[o+2];g.drawImage(d,0,(M[o]-B[1])*s,w,(M[o+1]-M[o])*s);g.restore()}return true}
   if(i===4){q.a=G.trim(x,w,h);return true}
   q.b=G.trim(lx,w,h);G.up=q.a.c;G.lo=q.b.c;G.ub=q.a.b;G.lb=q.b.b;return false},

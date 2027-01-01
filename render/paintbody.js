@@ -1,4 +1,4 @@
-/* render/paintbody.js – v8.70: a festett géptest (PBD). Terv: docs/TERV_gep_muhely.md. Számok: data/paintbody.js (PBDATA).
+/* render/paintbody.js – v8.71: a festett géptest (PBD). Terv: docs/TERV_gep_muhely.md. Számok: data/paintbody.js (PBDATA).
    A test egyetlen festett kép szintenként (MSK 'b'), a mozgó részek egy közös lapról jönnek: motor, kémény, árboc, csiga, fogaskerekek, kormányhenger, fényszóró, az oldalajtó szárnya.
    A kép sötét körvonala a festményen van, ezért a gép rétege nem kap körvonal-másolatokat és színező menetet (index.html OUTL) – ez a gép rajzának legdrágább része volt.
    Amíg a szint képe vagy a közös lap nem töltődött be: PBD.on() hamis, és a régi, színezett gép látszik.
@@ -7,19 +7,19 @@
 'use strict';
 const D=W.PBDATA;if(!D)return;W.MODS=W.MODS||[];W.MODS.push('paintbody');
 const TAU=Math.PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,P=D.SPR,Q=D.PX,I=D.IMG;
-let IM=null,BM=null,st=0,DL=null,DS=null,CV=null,CS=null,cur=0,want=0,n=0;
+let IM=null,BM=null,rd=false,st=0,DL=null,DS=null,CV=null,CS=null,cur=0,want=0,n=0;
 const mk=(w,h)=>{const c=W.document.createElement('canvas');c.width=w;c.height=h;return c};
 // a közös lap: az első kérésre töltődik, hiba esetén később újra
-function sheet(){if(BM)return BM;if(IM&&IM.complete&&IM.naturalWidth>0)return IM;if(st||typeof W.Image!=='function')return null;st=1;const i=new W.Image();i.onerror=()=>{IM=null;st=0;PBD.miss++;if(PBD.miss>3)st=1};i.onload=()=>{if(W.IMGB&&IMGB.ok())IMGB.get(i).then(b=>{BM=b},()=>0)};i.decoding='async';i.src=D.PARTS;IM=i;return null}
+function sheet(){if(BM)return BM;if(rd&&IM&&IM.complete&&IM.naturalWidth>0)return IM;if(st||typeof W.Image!=='function')return null;st=1;const i=new W.Image();i.onerror=()=>{IM=null;st=0;PBD.miss++;if(PBD.miss>3)st=1};i.onload=()=>{if(W.IMGB&&IMGB.ok())/* csak kicsomagolva számít késznek (CLAUDE.md v8.70) */IMGB.get(i).then(b=>{BM=b;rd=true},()=>{rd=true});else rd=true};i.decoding='async';i.src=D.PARTS;IM=i;return null}
 // a test most látszó szintje
 const lv=()=>{const K=W.MSK;if(K.hull)return K.hull();try{return S.u.h|0}catch(e){return-1}};
 // a szint képének saját, kicsomagolt másolata (a böngésző a nem rajzolt képet fél perc után eldobja)
 function cvs(im){if(CS===im)return CV;if(typeof document==='undefined')return null;if(!CV)CV=mk(im.width,im.height);const g=CV.getContext('2d');if(!g||!g.setTransform)return null;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,CV.width,CV.height);g.drawImage(W.MSK.px?MSK.px(im):im,0,0);CS=im;PBD.ver++;return CV}
 // a lap egy darabja a saját helyén, (dx, dy) eltolással
 function put(x,n,dx,dy){const p=P[n];x.drawImage(BM||IM,p[0],p[1],p[2],p[3],p[4]+dx,p[5]+dy,p[2]/Q,p[3]/Q)}
-const PBD=W.PBD={off:false,ver:0,miss:0,D,
+const PBD=W.PBD={off:false,mir:false/* igaz, amíg olyan kép készül, amelyet utána tükröznek (Depó) */,ver:0,miss:0,D,
  // a szint festett képe, ha használható (a régi, kisebb testkép nem az)
- src(){if(!D.ON||PBD.off||!W.MSK)return null;const l=lv(),b=l<0?null:MSK.img('b',l);return b&&b.width===Math.round(I[2]*Q)&&sheet()?b:null},
+ src(){if(!D.ON||PBD.off||!W.MSK)return null;const h=sheet(),l=lv(),b=l<0?null:MSK.img('b',l);return h&&b&&b.width===Math.round(I[2]*Q)?b:null},
  on(){const G=W.GMACH,B=W.MBK;return!!(B&&G&&G.want&&G.want()&&B.can()&&W.TBM&&TBM.on&&TBM.on()&&!(Math.abs(W._jph||0)>1e-3&&!(W.JSK&&JSK.on()))/* csuklóban a JSK két darabban teszi ki a kész képet */&&PBD.src())},
  /* a kész gépkép s léptékben (px/m), p képpont ráhagyással a g vászonra; flip: balra néző gépen a feliratok visszafordítva; dq: a sár foka (0…1) */
  paint(g,s,p,flip,dq){const c=cvs(PBD.src()),w=I[2]*s,h=I[3]*s;if(!c)return false;g.drawImage(c,p,p,w,h);
@@ -32,6 +32,7 @@ const PBD=W.PBD={off:false,ver:0,miss:0,D,
   const g=B.blank(8,w,h);if(!g||!PBD.paint(g,s,M.PAD_PX,flip,C.uq(dq,M.DIRT_Q)))return-1;K[0]=8;K[1]=s;K[2]=lv();K[3]=flip?1:0;K[4]=dq;K[5]=PBD.ver;K[6]=B.gen;i=B.slot(C.mb(w,h));if(i<0)return-1;PBD.st.bake++;const p=M.PAD_PX/s;return B.put(i,g.canvas,w,h,I[0]-p,I[1]-p,s,7)},
  // a hőizzás képe: a test a szín szorzatával, hozzáadva rajzolódik
  heat(s,col){const B=W.MBK,K=B.key;K[0]=9;K[1]=s;K[2]=lv();K[3]=col;K[4]=PBD.ver;K[5]=B.gen;const i=B.find(6);return i>=0?i:B.tint(CV,I[2],I[3],s,col,6)},
+ glow(x,e,a){x.globalAlpha=cl(a,0,1);x.drawImage(e.cv,I[0]+e.x0,I[1]+e.y0,e.w/e.s,e.h/e.s)},
  st:{frames:0,bake:0},
  /* a kép a gép rendszerében: a tető fölé nyúló részek d méterrel lejjebb (a tető alá süllyedve) */
  show(x,e,d){const c=e.cv,s=e.s,h=(D.CUT-e.y0)*s,H=e.h-h;if(d<=0){x.drawImage(c,e.x0,e.y0,e.w/s,e.h/s);return}const v=h-d*s;if(v>1)x.drawImage(c,0,0,e.w,v,e.x0,e.y0+d,e.w/s,v/s);x.drawImage(c,0,h,e.w,H,e.x0,D.CUT,e.w/s,H/s)},
@@ -40,13 +41,13 @@ const PBD=W.PBD={off:false,ver:0,miss:0,D,
   const sc=Math.hypot(m.a,m.b);if(!(sc>.5)||!Number.isFinite(sc)||!GM.prep(x,m,T))return false;B.m=m;
   /* a sütés léptéke: nagyítás közben a régi kép rajzolódik átméretezve, és csak a megállás után készül új */let s=C.scq(Math.min(sc,Q),M);if(!s)return false;
   if(!(W.JTN&&JTN.baking)){if(s!==want){want=s;n=0}if(!cur||++n>=M.STABLE&&!(Math.abs(Math.log2(Math.min(sc,Q)/cur))*M.SC_STEPS<=M.HYST))cur=s;s=cur}
-  const sl=!!(W.JKT&&JKT.sealed()),ib=PBD.bake(s,m.a*m.d-m.b*m.c<0);if(ib<0)return false;
+  const sl=!!(W.JKT&&JKT.sealed()),ib=PBD.bake(s,m.a*m.d-m.b*m.c<0!==PBD.mir);if(ib<0)return false;
   const SP=W.SPIN,ph=SP&&Number.isFinite(SP.ph)?SP.ph:0,sh=Math.min(s,M.HEAD_SMAX),pc=C.phase(ph,GD.SPIN_NB,.5,GD.SPIN_N),is=B.sheet(sh);if(is<0)return false;
   const f=GM.head.filters?cl(GM.gf.uniforms.uAmt,0,1):0,ig=f>0?B.hot(is,((GM.gu[0]*255|0)<<16)|((GM.gu[1]*255|0)<<8)|(GM.gu[2]*255|0)):-1,ha=GM.ha,bg=GM.bgl,gi=bg.visible?PBD.heat(s,bg.tint&0xe0e0e0|0x101010):-1;
   const o=GM.mo||B.E0,LF=Number.isFinite(TBM.L)?TBM.L:0,u=cl(Number.isFinite(TBM.cu)?TBM.cu:1,0,1),d=(1-u*u*(3-2*u))*D.SINK,hx=GM.head.position.x,es=B.entry(is);
   x.save();const sm=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;x.globalAlpha=1;x.globalCompositeOperation='source-over';x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const al=W.SUSPB?SUSPB.alpha():0;if(al)SUSPB.rotM(x);x.translate(0,-LF);
   const e=B.entry(ib);PBD.show(x,e,d);
-  /* szintfény: a festmény saját fénylő részei erősödnek; hőizzás */if(GM.bad.visible&&GM.sb||gi>=0){x.globalCompositeOperation='lighter';if(GM.bad.visible&&GM.sb){x.globalAlpha=cl(GM.bad.alpha,0,1);PBD.show(x,e,d)}if(gi>=0){x.globalAlpha=cl(bg.alpha,0,1);const q=B.entry(gi);x.drawImage(q.cv,I[0]+q.x0,I[1]+q.y0,q.w/q.s,q.h/q.s)}x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  /* szintfény a szint színével, hőizzás: a test színezett képe hozzáadva */const bd=GM.bad,gs=bd.visible&&bd.alpha>.01&&bd.tint?PBD.heat(s,bd.tint):-1;if(gs>=0||gi>=0){x.globalCompositeOperation='lighter';if(gs>=0)PBD.glow(x,B.entry(gs),bd.alpha);if(gi>=0)PBD.glow(x,B.entry(gi),bg.alpha);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   B.cell(x,es,pc,hx,0);if(ig>=0){const bk=W.BITFR?f*W.BITFD.STEEL*(1-BITFR.hot()):0;if(bk>.01){x.globalCompositeOperation='multiply';x.globalAlpha=cl(bk,0,1);B.cell(x,B.entry(ig),pc,hx,0)}x.globalCompositeOperation='lighter';x.globalAlpha=f;B.cell(x,B.entry(ig),pc,hx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   if(ha&&ha.visible&&ha.alpha>.01){x.globalCompositeOperation='lighter';x.globalAlpha=cl(ha.alpha,0,1);B.cell(x,es,pc,hx,0);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   x.imageSmoothingEnabled=sm;x.restore();if(GM.uc&&!sl)B.under(x,m);GM.pp=false;GM.cur=2;B.act=true;PBD.st.frames++;if(W.GFXP)GFXP.pend=false;return true},

@@ -7,7 +7,7 @@ W.MODS=W.MODS||[];W.MODS.push('depotrig');
 const D=W.DRIGDATA;if(!D)return;
 const R={on:false,cv:null,tx:null,app:null,key:-1,pc:'',ps:'',t:-1e9,n:0,url:'',ask:false,err:'',wt:0,tp:0,it:0,
  // a kinézet kulcsa: szintek, a betöltött képek változata, kosz
- k(){const L=W.LVT,G=W.GMACH,m=W.HMUD&&Number.isFinite(W.HMUD.v)?Math.min(3,Math.max(0,W.HMUD.v*4|0)):0;return((L?L.level(1):0)&15)|(((L?L.level(0):0)&15)<<4)|(((L?L.level(2):0)&15)<<8)|(((G?G.ver:0)&255)<<12)|(m<<20)|((W.MSK?MSK.n&63:0)<<22)/* v8.03: a szint anyagképének megérkezésekor is új kép */},
+ k(){const L=W.LVT,G=W.GMACH,m=W.HMUD&&Number.isFinite(W.HMUD.v)?Math.min(3,Math.max(0,W.HMUD.v*4|0)):0;return((L?L.level(1):0)&15)|(((L?L.level(0):0)&15)<<4)|(((L?L.level(2):0)&15)<<8)|(((G?G.ver:0)&255)<<12)|(m<<20)|((W.MSK?MSK.n&63:0)<<22)/* v8.03: a szint anyagképének megérkezésekor is új kép */|(W.PBD&&PBD.src()?1<<28:0)/* v8.71: a festett gép alkatrészlapjának megérkezésekor is */},
  // naprakész-e a kép; ha nem, újrasüti. true = van használható kép
  sync(){const J=W.JTN;if(!J||!J.iso||typeof document==='undefined')return R.on;const k=R.k(),p=W.PNT?PNT.st():null,c=p?p.c:'',s=p?p.s:'';if(R.on&&k===R.key&&c===R.pc&&s===R.ps)return true;
   const now=Date.now();if(now-R.t<D.RETRY_MS&&R.t<=now&&!R.on||!J.isoOk())return R.on;R.t=now;

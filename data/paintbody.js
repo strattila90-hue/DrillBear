@@ -1,6 +1,6 @@
-/* data/paintbody.js – v8.70: a festett géptest (terv: docs/TERV_gep_muhely.md). CLAUDE.md 2.1 data/: csak adat.
+/* data/paintbody.js – v8.71: a festett géptest (terv: docs/TERV_gep_muhely.md). CLAUDE.md 2.1 data/: csak adat.
    Hosszak m-ben a gép hajótest-rendszerében (x előre, y lefelé). A képek: assets/skin/b<szint>.webp (test), z<szint>.webp (páncél), assets/skin/parts.webp (mozgó részek);
-   előállításuk: tools/paint/ (glb.mjs → render.py → levels.py, parts.py). Rajz: render/paintbody.js (PBD). */
+   előállításuk: tools/paint/ (glb.mjs -> render.py -> levels.py, parts.py). Rajz: render/paintbody.js (PBD). */
 (function(W){
 'use strict';
 const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Object.freeze(o)};

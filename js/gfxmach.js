@@ -54,9 +54,10 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   const t=GMACH.T[dst];if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(P,c,rep),src:c,rc:true};return true},
  // a szint- és képállapot kulcsa; változáskor újrafest, és a két sprite-csoport textúráját közvetlenül cseréli
  lvTex(){const LV=W.LVT;if(!LV)return;const K=W.MSK,sb=!!K&&K.ready(0,LV.lv[1]),sh=!!K&&K.ready(1,LV.lv[0]);if(K&&(GMACH.sb&&!sb&&K.wait(0,LV.lv[1])||GMACH.sh&&!sh&&K.wait(1,LV.lv[0])))return;/* az új szint képe töltődik: addig az előzőé marad, fölösleges átszínezés nélkül */
-  const kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8)|(sb?4096:0)|(sh?8192:0);if(kk===GMACH.rk)return;GMACH.rk=kk;
-  /* v8.03: ha a szint anyagképe megvan (render/machskin.js), az kerül a gépre; különben a régi átszínezés */GMACH.sb=sb;GMACH.sh=sh;const hf=LV.lv[0],hh=LV.lv[1];
-  if(!(sb&&GMACH.skin('bodyL',0,K.img('b',hh),false)))GMACH.recol('body','bodyL',0,LV.fill('h',hh),false);if(GMACH.body&&GMACH.T.bodyL)GMACH.body.texture=GMACH.T.bodyL.tex;
+  /* v8.71: a festett gép (render/paintbody.js) maga rajzolja a testet; ha nem tud futni, a régi, átszínezett test marad, mert a festett kép mérete más */const pb=sb&&!!W.PBD&&PBD.on(),im=sb&&!pb?K.img('b',LV.lv[1]):null,own=!!im&&im.width===D.PH.body[0];
+  const kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8)|(sb?4096:0)|(sh?8192:0)|(pb?16384:0);if(kk===GMACH.rk)return;GMACH.rk=kk;
+  /* v8.03: ha a szint anyagképe megvan (render/machskin.js), az kerül a gépre; különben a régi átszínezés */GMACH.sb=pb||own;GMACH.sh=sh;const hf=LV.lv[0],hh=LV.lv[1];
+  if(!pb&&!(own&&GMACH.skin('bodyL',0,im,false)))GMACH.recol('body','bodyL',0,LV.fill('h',hh),false);if(GMACH.body&&GMACH.T.bodyL)GMACH.body.texture=GMACH.T.bodyL.tex;
   if(!(sh&&GMACH.skin('fluteL',1,K.img('f',hf),true)))GMACH.recol('flute','fluteL',1,LV.fill('f',hf),true);if(!(sh&&GMACH.skin('spinL',2,K.img('h',hf),false)))GMACH.recol('spin','spinL',2,LV.fill('f',hf),false);
   GMACH.sh=sh&&GMACH.skin('coneL',3,K.img('c',hf),false);if(GMACH.hm){GMACH.hm.texture=GMACH.sh?GMACH.T.coneL.tex:GMACH.T.cone.tex;GMACH.hm.width=D.HEAD_W;GMACH.hm.height=D.HEAD_H}GMACH.frames()},
  sb:false,sh:false,

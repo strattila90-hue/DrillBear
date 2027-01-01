@@ -14,6 +14,8 @@ def level(a,m,l,seed,hull=(.03,.62)):
     al=a[...,3];V=lum(a[...,:3]);h,w=V.shape;px=w/18.25;R=(m[...,0]*m[...,3])[...,None];G=(m[...,1]*m[...,3]*(1-m[...,0]))[...,None];sel=(R[...,0]>.5)&(al>.9)
     q=np.quantile(V[sel],[.03,.985]);t=np.clip((V-q[0])/(q[1]-q[0]),0,1)**.82
     P=ms.pats(h,w,px/64,seed);k=max(1,px/64);e=ms.w.blur(np.abs(V-ms.w.blur(V,2*k)),3*k);dm=1-np.clip((e-.014)/.02,0,1)   # a minták csak a sima lapokra kerülnek
+    if l==9:   # az izzó erek mindenhol egyforma vékonyak: a cellahatár valódi távolsága (a mező meredeksége két közeli cella között lapos, ott az ér szétterülne)
+        g=np.hypot(*np.gradient(P['vn']))*k;P['vn']=P['vn']*2/np.clip(g,.25,2)
     o=ms.mat(l,a[...,:3],t,P,np.full((h,w,1),.96),np.ones((h,w)),None,dm)
     c=a[...,:3]
     if l<2:   # a két első szinten a réz is fakó és rozsdás
@@ -21,7 +23,8 @@ def level(a,m,l,seed,hull=(.03,.62)):
     elif l in(5,6):c=c*np.array([.86,.84,.86])
     elif l in(7,8):c=c*np.array([.66,.72,.8])
     elif l==9:c=ms.mat(9,c,t,P,np.full((h,w,1),.5),np.ones((h,w)),None,dm*.5)
-    if l>1:o=ms.dusk(ms.matt(np.clip(np.dstack([o,al]),0,1)),l)[...,:3]*1.12   # ugyanaz a sötét, matt szín, mint a fejé (tools/machskin.py)
+    f=lambda o:ms.dusk(ms.matt(np.clip(np.dstack([o,al]),0,1),l==9),l)[...,:3];o=f(o)*(1.25 if l<2 else 1.12)
+    if l==9:u=np.exp(-P['vn']/(9*k))[...,None]*HX('#ff5a12')*.42;o=o+u;c=f(c)+u   # ugyanaz a sötét, matt szín, mint a fejé (tools/machskin.py)
     i=a[...,:3]*{0:.8,1:.9}.get(l,1.);o=i*(1-np.clip(R+G,0,1))+o*R+c*G;return np.dstack([np.clip(o,0,1),al])
 def small(a,k):
     """kicsinyítés k arányban, az átlátszó szélek színe nélkül"""

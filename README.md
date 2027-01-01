@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.71 – a painted machine
+- **A hand-painted look.** The body of the machine is now one painted picture on each of its ten levels: worn copper, riveted steel, a ladder, a nameplate, a caged gas tank. Nothing on it looks drawn by code any more.
+- **Only what moves, moves.** The gears turn, the auger carries, the engine and the mast rise out of the roof, the headlight pops up, the door swings open – all painted in the same style.
+- **The same machine everywhere:** on the surface, in the shaft, on the crane, in the Workshop and in the Depot, and "M.E.D.V.E. 01" stays readable in both directions.
+- **Lighter to draw.** On the surface a frame takes about 15% less work than before.
+
 ## What's new in v8.70 – smoother drilling
 - **No more recurring stutter while drilling.** After a longer break at the surface the browser had to unpack the ore pictures again in the middle of drilling. Now they are prepared in the background.
 - **Smoother upgrades.** When you buy new armor or a new drill head, the machine changes its look without a hitch, and the old look stays until the new one is ready.

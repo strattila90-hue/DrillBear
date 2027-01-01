@@ -1,5 +1,6 @@
 """A játékbeli gép szintenkénti anyaga (v8.03): test, zárt páncélburkolat és a forgó fúrófej minden képkockája.
-Futtatás a gyökérből: python3 tools/machskin.py [-z] [szint …]  (-z: csak a páncélhüvely)  ->  assets/skin/{b,z,h,c,f}<1..10>.webp   (b test, z páncélhüvely, h fej-képkockák, c a fej átlaga, f kiterített palást)
+v8.71 óta a test (b) és a páncél (z) festett kép: a tools/paint/ állítja elő. Ez az eszköz alapból csak a fejet készíti (h, c, f); a régi b és z: -regi (a festettet felülírja!).
+Futtatás a gyökérből: python3 tools/machskin.py [-regi [-z]] [szint …]  (-z: csak a páncélhüvely)  ->  assets/skin/{b,z,h,c,f}<1..10>.webp   (b test, z páncélhüvely, h fej-képkockák, c a fej átlaga, f kiterített palást)
 Az anyagok sora a data/lvcol.js MAT-é. A 2–9. szint egymásra épülő szövete a tools/ladder.py-ban, a rozsda és az idegen acél itt van.
 A fej alakja és fénye a tools/head3d.py-ból jön: a minta a penge saját (x, s) rendszerében áll, ezért a forgással együtt fordul, és pengénként varrat nélkül ismétlődik."""
 import os,sys,numpy as np
@@ -115,12 +116,14 @@ def flute(l):  # kiterített palást (js/jturn.js): vízszintesen 3 penge, függ
     xi=np.clip(((x-g['X0'])*g['S_']).astype(int),0,g['W']*g['SS']-1);j=((np.arange(256)+.5)/256*g['NA']/2).astype(int);X,I=np.meshgrid(xi,j,indexing='ij');K=g['M_'][X,I]
     r=shadeall(A,X,I,K,np.ones_like(X,bool),np.zeros_like(X,bool),1)[l].transpose(1,0,2);r[...,3]=1;save(r,f'f{l+1}',84)
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True);LV=[int(a)-1 for a in sys.argv[1:] if a!='-z'] or LV
+    os.makedirs(OUT,exist_ok=True);RG='-regi' in sys.argv;LV=[int(a)-1 for a in sys.argv[1:] if a[0]!='-'] or LV
     if '-z' in sys.argv:   # csak a páncélhüvely
+        if not RG:sys.exit('A páncél képe festett: tools/paint/levels.py jak. A régi kép: -regi -z')
         with Pool(4) as p:p.map(jacket,LV)
         sys.exit()
     with Pool(4) as p:
-        p.map(flat,LV);p.map(jacket,LV);F=p.map(fr,range(20),1);p.map(flute,LV)
+        if RG:p.map(flat,LV);p.map(jacket,LV)
+        F=p.map(fr,range(20),1);p.map(flute,LV)
     for l in LV:
         h,W=F[0][l].shape[:2];S=np.zeros((4*h,5*W,4),np.float32)
         for i,f in enumerate(F):r,c=divmod(i,5);S[r*h:r*h+h,c*W:c*W+W]=f[l]

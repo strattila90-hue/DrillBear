@@ -142,7 +142,7 @@ function sprites(){if(sp)return true;if(typeof document==='undefined'||!document
  for(const k in o)if(!o[k])return false;sp=o;return true}
 H.spr=sprites;H.sheet=k=>sprites()?sp[k]:null;
 /* bekötés: a legénység rajza helyett az ajtó; a palack az ajtó mellé kerül */
-if(D.ON){if(W.BG&&BG.crew){const old=BG.crew;BG.crew=function(x,o){if(H.on())H.hull(x,o);else old(x,o)}}
+if(D.ON){if(W.BG&&BG.crew){const old=BG.crew;BG.crew=function(x,o){if(H.on())H.hull(x,o);else if(!(o&&o.hyd!==undefined&&W.GMACH&&GMACH.on&&W.PBD&&PBD.on()))old(x,o)}}
  if(W.O2&&O2.A0!==undefined){O2.A0=D.O2[0];O2.A1=D.O2[1];O2.B=D.O2[2];O2.R=D.O2[3]}}
 /* v7.30: amíg kint a legénység, az indítás csak visszahívja őket; a gép utánuk magától indul (HAZA és megálló azonnal) */
 /* a go() az index.html fő szkriptjében születik, e fájl után: a burkolás az első rajzolt képkockánál történik (egyszer) */
