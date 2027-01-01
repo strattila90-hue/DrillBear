@@ -65,7 +65,7 @@ gm,_=mat('tal',(.03,.027,.025),.9);bpy.ops.mesh.primitive_plane_add(size=900,loc
 fog((560,160,170),(140,20,40),.0034,(1,.92,.84),.55)
 cm=cam((-60,-48,-6.6),(-10,10,6),28)
 c_=next(o for o in bpy.data.objects if o.type=='CAMERA')
-LP=((1,-24,-3),(70,-2,3),(130,20,9),(240,22,10))
+LP=((1,-24,-3),(70,-2,3),(130,20,9),(264,22.3,10.1))
 def all_(f):
   for (q,l0,rad,e,j,x) in KR:
     k=emelk(f,x);r=e.copy();r.rotate_axis('X',j+.24*k);q.rotation_euler=r;q.location=l0+rad*.9*k
@@ -74,7 +74,7 @@ def all_(f):
       if a[0]<=f<=b[0]:u=sik((f-a[0])/(b[0]-a[0]));x=a[1]+(b[1]-a[1])*u;z=a[2]+(b[2]-a[2])*u
     l.rotation_quaternion=(V((x+sg*6,8,z))-l.location).to_track_quat('-Z','Y')
   # első hívás: a tövekben felparázslik; második: a fény végigfut az egész hegyen, majd kihuny
-  fr=np.interp(f,[1,150,176,196,202,214,224,240],[-90,-90,12,20,26,150,430,520]);lv=np.interp(f,[1,150,170,182,196,203,216,226,234,240],[0,0,.045,.075,.02,.5,1,1,.35,.08])
+  fr=np.interp(f,[1,150,176,196,202,214,224,264],[-90,-90,12,20,26,150,430,600]);lv=np.interp(f,[1,150,170,182,196,203,216,245,254,264],[0,0,.045,.075,.02,.5,1,1,.35,.08])
   for a,b in DR:a.outputs[0].default_value=float(fr);b.outputs[0].default_value=float(lv)
   HK.data.energy=7000*(1-.85*min(1,lv))
   u=(f-1)/(PK-1);P=V((-60,-48,-6.6)).lerp(V((-52,-41,-6.2)),u);r=sik((f-196)/36);T=V((-10,10,6)).lerp(V((12,2,13.5)),r);c_.location=P+V((nz(f,1,.3),nz(f,2,.3),nz(f,3,.3)))*.14*sik((f-198)/6);c_.rotation_mode='QUATERNION';c_.rotation_quaternion=(T-P).to_track_quat('-Z','Y');c_.data.lens=28-8*r
@@ -84,7 +84,7 @@ if te:
   for f in map(int,A_[1:]):all_(f);s.render.filepath=OUT+'eb_%d.png'%f;bpy.ops.render.render(write_still=True)
 else:
   import os;D=OUT+'mech/ebred/';os.makedirs(D,exist_ok=True);s.cycles.samples=10
-  L_=sorted({*range(1,150,3),*range(150,196,2),*range(196,241)});p_=int(A_[0])# a kihagyottakat a film.py a szomszédokból pótolja
+  L_=sorted({*range(1,150,3),*range(150,196,2),*range(196,265)});p_=int(A_[0])# a kihagyottakat a film.py a szomszédokból pótolja
   for f in L_[p_::int(A_[1])]:
     if os.path.exists(D+'%04d.png'%f):continue
     all_(f);s.render.filepath=D+'%04d.tmp.png'%f;bpy.ops.render.render(write_still=True);os.replace(D+'%04d.tmp.png'%f,D+'%04d.png'%f);print('KOCKA',f,flush=True)

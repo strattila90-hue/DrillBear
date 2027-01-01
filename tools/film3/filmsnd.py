@@ -50,6 +50,11 @@ for k in range(16):smp(('break-rock','dig-1','impactMining_000','land-dirt')[k%4
 s1=AT['szikla'];n=int(10*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),75);put(x/x.std()*.05*np.minimum(1,q/3),s1);n=int(2.6*R);x=bp(rng.normal(0,1,n),110,480);g_=(rng.random(n)>.9985)*rng.normal(0,1,n);y=bp(fftconvolve(g_,np.exp(-np.arange(1500)/260))[:n],180,1800);put((x/x.std()*.07+y/y.std()*.05)*env(n,.7,1),s1+6.2)
 FT=os.environ.get('FELTAR')# a feltárulás (mely.py) hangja, a későbbi jelenethez
 if not FT:call(s1+8.3,1.7,4.2)
+if not FT:# az ébredés: a fellobbanó fény hosszú, forró lélegzete, feszülő kristály; a végén elhal
+  n=int(3.2*R);q=np.arange(n)/R;v=np.interp(q,[0,.25,.9,1.9,2.9,3.2],[0,.25,1,.8,.1,0])
+  for pan in(-.6,.6):x=lp(rng.normal(0,1,n),130);y=bp(rng.normal(0,1,n),220,900);z=bp(rng.normal(0,1,n),2600,7000);put((x/x.std()*.10+y/y.std()*.045*(1+.3*np.sin(q*3+pan))+z/z.std()*.009*(rng.random(n)>.9))*v,s1+8.1,1,pan)
+  for k in range(6):smp(('break-rock','dig-1')[k%2],s1+8.2+k*.17,.07+.01*k,(-.8,-.45,-.1,.2,.5,.8)[k],.42+.05*k,0,1.1,lo=90,hi=4200,out=.6)
+  for k in range(3):x=tex('electric-1',.6,lambda q:.8+.1*k,rng,.25,3.2,.12,lo=700);put(x*env(len(x),.02,.3)*.022,s1+8.5+k*.5,1,(-.3,.3,.7)[k])
 else:
   for k,(b_,g_) in enumerate(((1.45,.45),(3.05,.65),(4.65,.9))):call(s1+b_,g_,2.6,(-.2,.2,0)[k])# a fény minden hívásra felizzik a testén
   call(s1+8.0,1.7,4.2)
