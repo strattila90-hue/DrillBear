@@ -46,7 +46,7 @@ def frame(f):
   for s,n in L:
     if f<k+n:break
     k+=n
-  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=goz(a,f-k+1) if s=='k6' else para(para(a,f-k,.13,.72),f-k,.80,.45,.32,7,-.15) if s=='pult' else para(a,f-k,.90,.55,.38,5,-.2) if s=='start' else a;a=P.post(a,f,f)
+  a=src(s,f-k+1,n);a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);b=cv2.GaussianBlur(a,(0,0),1.3);a=np.clip(a+(a-b)*.35,0,1);a=goz(a,f-k+1) if s=='k6' else para(a,f-k,.13,.78,.36*min(1,max(0,(120-f+k)/30))) if s=='kab' and f-k<120 else para(a,f-k,.90,.60,.34*min(1,(f-k-150)/40),7,-.15) if s=='kab' and f-k>150 else a
   if f<36:a=a*(f/36)**1.5
   if f>=NF-20:a=a*((NF-f)/20)**1.2
   return np.uint8(np.clip(a,0,1)*255)
