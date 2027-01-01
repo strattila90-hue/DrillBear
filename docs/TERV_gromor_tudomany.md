@@ -1,4 +1,4 @@
-# Gro'Mor legendája és tudományos alakja (terv, jóváhagyásra vár)
+# Gro'Mor legendája és tudományos alakja (az új alak mindenhol: tulajdonosi döntés)
 
 Alapötlet: **a legenda és a valóság két külön kép.** A szarvas sárkányfej az, amit az emberek elképzeltek. Ami odalent él, annak nincs szeme, szája, végtagja – de a régi rajzolók mégsem tévedtek akkorát.
 
@@ -42,12 +42,22 @@ Alapötlet: **a legenda és a valóság két külön kép.** A szarvas sárkány
 
 A folyékony vas átlátszatlan, ezért szabad szemmel senki nem láthatja. A kép azt mutatja, amit a gép műszerei kirajzolnak: így a lézerszkenneres találkozás is hitelesebb lesz.
 
-## Hol változna
+## Hol változik (tulajdonosi döntés: **mindenhol az új Gro'Mor**)
 
-- **Nyitófilm:** a könyvben marad a régi, szarvas rajz (ez a legenda); az utolsó, mélybeli jelenetben a sötét pikkelyfal helyett az új, izzó kristálytest dereng fel.
-- **Átvezetők és zárófilm:** már az új alakkal készülnek.
-- **Játék (külön lépésben):** a szkenneres találkozás pontfelhője, a pikkely képe és neve (kristálylap), a Tudás fül szövege 12 nyelven. A mentés és a szabályok nem változnak.
-- A `CLAUDE.md` „egyetlen, szarvas fej” szabálya úgy módosulna: a szarvas fej csak a régi könyvben és rajzokon szerepel, a valódi lény mindenhol az új alak.
+A régi, szarvas-szemes sárkányfej sehol nem marad, a legendás könyvben sem. Az alakot egyetlen kép adja (`tools/film3/gromor_minta.jpg`), a háttértől a `tools/film3/gromor_maszk.py` választja le.
+
+| Hely | Mi lesz | Állapot |
+|---|---|---|
+| Nyitófilm, a legendás könyv | metszet az új alakról, mindkét lapon (`tools/film3/lapok.py`) | kész |
+| Nyitófilm vége | sötét kristályhegy, amely belülről kigyullad | kész |
+| Átvezetők, zárófilm | az új stílusú filmekkel együtt | képes terv után |
+| Játék: lézerszkenner | a fej pontfelhője (`data/gmhead.js`) az új alakból; szempont nincs | jóváhagyásra vár |
+| Játék: a könyv lapja és borítója (`render/bookpage.js`, `data/gromor.js` `HEAD`) | az új fej oldalról | jóváhagyásra vár |
+| Játék: 6. átvezető (`render/scene/act_deep.js`) | az új alak a mélyben | jóváhagyásra vár |
+| Játék: a pikkely képe és neve, a kártyák és a leírás | kristálylap, 12 nyelven | jóváhagyásra vár |
+| Játék: főmenü (`assets/menu/` sárkányszem) | a lénynek nincs szeme, ezért itt külön döntés kell | kérdés |
+
+A mentés, a szabályok és a nehézség nem változik. Az új alak kiadásakor a `CLAUDE.md` „egyetlen, szarvas fej” pontja is átíródik.
 
 ## Mintakép (a tulajdonos képe)
 

@@ -61,19 +61,21 @@ def sorok(d,t,y,s,x0=150,x1=W-150,ini=True):# sorkizárt szöveg iniciáléval
     y+=int(s*1.22);k+=1
   return y
 def dísz(d,y,w=300):c=W//2;d.line((c-w,y,c-26,y),fill=255,width=4);d.line((c+26,y,c+w,y),fill=255,width=4);d.polygon([(c,y-15),(c+15,y),(c,y+15),(c-15,y)],fill=255)
+def leny(x0,y0,x1,y1,w,h,mag):# az új Gro'Mor a tulajdonos mintaképéből: a lény világos, tagolt; mögötte a mag nyugodt, egyszínű gömb (mag: világossága)
+  import gromor_maszk as GM,cv2
+  a=cv2.imread(H+'/gromor_minta.jpg')[...,::-1].astype(np.float32)/255;m=GM.maszk();l=a@np.float32([.25,.55,.2]);b=gf(l,45);v=np.sqrt(gf((l-b)**2*m,45)/(gf(m,45)+.02))+.03
+  c=np.clip(.60+.25*(l-b)/v+.10*(l-.4),.05,1);Y,X=np.mgrid[0:a.shape[0],0:a.shape[1]].astype(np.float32);R=np.hypot(X-1240,Y-1310)/1058;g=np.where(R<1,mag*(.35+.65*np.sqrt(np.clip(1-R*R*.85,0,1)))+.35*(l-b),.10+.10*np.exp(-(R-1)*6));g=gf(g,1.2);ar=np.clip(gf(m,9)*1.5,0,1)*(1-m);g=g*(1-.75*ar)
+  q=g*(1-m)+c*m;M=np.float32([[w/(x1-x0),0,-x0*w/(x1-x0)],[0,h/(y1-y0),-y0*h/(y1-y0)]]);q=q*np.clip((1449-Y)/170,0,1)**.8 if y1>1449 else q;return np.clip(cv2.warpAffine(q,M,(w,h),flags=cv2.INTER_AREA,borderValue=.03),0,1)
 def legenda():
   # bal lap: cím, és a mag köré tekeredett test
   im,d=szoveg();c=W//2;d.text((c,275),'Gro’Mor',font=ft('fellsc',275),fill=255,anchor='ms');d.text((c,400),'legendája',font=ft('fellsc',150),fill=255,anchor='ms');dísz(d,470)
-  g=np.asarray(Image.open(A+'assets/story/gc.webp').convert('RGB').resize((1200,1200),Image.LANCZOS),float)/255;L=g@[.35,.45,.2];y,x=np.mgrid[0:1200,0:1200]
-  L=np.clip(.10+1.25*np.clip(L-.02,0,1)**.62,0,1);r=np.hypot(x-600,y-600);ed=np.clip((575+6*noise(1200,1200,40)-r)/14,0,1);m=metszet(L,ed);a=np.asarray(im,float)/255;a[520:1720,150:1350]=np.maximum(a[520:1720,150:1350],m);im=Image.fromarray(np.uint8(a*255));d=ImageDraw.Draw(im)
+  L=leny(140,-560,2390,1690,1200,1200,.62);y,x=np.mgrid[0:1200,0:1200];r=np.hypot(x-600,y-600);ed=np.clip((575+6*noise(1200,1200,40)-r)/14,0,1);m=metszet(L,ed);a=np.asarray(im,float)/255;a[520:1720,150:1350]=np.maximum(a[520:1720,150:1350],m);im=Image.fromarray(np.uint8(a*255));d=ImageDraw.Draw(im)
   d.ellipse((c-592,1120-592,c+592,1120+592),outline=255,width=6);d.ellipse((c-606,1120-606,c+606,1120+606),outline=255,width=2)
   f=ft('fell',62)
   for i,t in enumerate(('A Föld szíve köré tekeredve alszik,','és álmában lélegzik a világ.')):d.text((c,1830+i*76),t,font=f,fill=255,anchor='ms')
   d.text((c,2030),'I',font=ft('fellsc',52),fill=255,anchor='ms');lap('leg1.png',np.asarray(im,float)/255)
-  # jobb lap: a szarvas fej a sziklák között
-  im,d=szoveg();G=Image.open(A+'assets/story/gm.webp');w,h=1200,1000;bg=np.zeros((h,w));y,x=np.mgrid[0:h,0:w];an=np.arctan2(y-430,x-600);r=np.hypot(x-600,(y-430)*1.15)
-  bg=.16+.62*np.exp(-(r/470)**2)+.10*np.sin(an*38+noise(w,h,80))*np.clip(r/400,0,1)*np.exp(-(r/620)**2);bg-=.30*np.clip((r-430-70*noise(w,h,90))/120,0,1);U=G.crop((0,0,560,430)).resize((1064,817),Image.LANCZOS);q=np.zeros((h,w,4));q[60:877,68:1132]=np.asarray(U,float)/255
-  l=q[...,:3]@[.30,.5,.2];l=np.clip(.06+1.5*l**.80,0,1);bg=bg*(1-q[...,3])+l*q[...,3];m=metszet(np.clip(bg,0,1),1.0,6.5,-.3);a=np.asarray(im,float)/255;a[150:1150,150:1350]=m;im=Image.fromarray(np.uint8(a*255));d=ImageDraw.Draw(im)
+  # jobb lap: a hajlott szarvú kristályfej közelről, a tulajdonos mintaképéből
+  im,d=szoveg();bg=leny(1290,70,2490,1070,1200,1000,.34);m=metszet(np.clip(bg,0,1),1.0,6.5,-.3);a=np.asarray(im,float)/255;a[150:1150,150:1350]=m;im=Image.fromarray(np.uint8(a*255));d=ImageDraw.Draw(im)
   d.rectangle((138,138,1362,1162),outline=255,width=6);d.rectangle((124,124,1376,1176),outline=255,width=2)
   d.text((c,1262),'Gro’Mor, a mélység lakója',font=ft('fell',66),fill=255,anchor='ms')
   y=sorok(d,'Mondják a régi bányászok, hogy a föld nem néma. Aki fülét a sziklához tapasztja, hosszú, mély hívást hallhat, mely alulról jön, onnan, hová fény soha nem ér. Nem ártó szándék szól benne, hanem várakozás. Csak az jut el hozzá, aki maga is lefelé indul, és nem fordul vissza.',1330,66);dísz(d,min(1960,y+40),200);d.text((c,2050),'II',font=ft('fellsc',52),fill=255,anchor='ms');lap('leg2.png',np.asarray(im,float)/255)
