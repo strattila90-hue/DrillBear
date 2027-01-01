@@ -864,7 +864,7 @@ require('./v790')({group,t,eq,near,ok,boot});
 require('./v791')({group,t,eq,near,ok,boot});
 require('./v792')({group,t,eq,near,ok,boot});
 require('./v793')({group,t,eq,near,ok,boot});
-require('./v794')({group,t,eq,near,ok,boot});
+require('./v794')({group,t,eq,near,ok,boot});require('./release')({group,t,eq,near,ok,boot});
 require('./v795')({group,t,eq,near,ok,boot});
 require('./v797')({group,t,eq,near,ok,boot});
 require('./undercarriage')({group,t,eq,near,ok,boot});

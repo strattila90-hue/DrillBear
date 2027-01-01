@@ -27,8 +27,8 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
 
-  # v6.04: gyors frissítés – a játékcsomag (web-bN.zip) Gradle nélkül, ~1 perc alatt kiadásba kerül; az app automatikusan
-  # letölti és átvált rá. Az APK és az IPA később ugyanebbe a kiadásba kerül fel.
+  # A játékcsomag (web-bN.zip) Gradle nélkül, ~1 perc alatt készül el és kerül a kiadásba; az APK és az IPA később ugyanide kerül fel.
+  # Az appok akkor töltik le, amikor az APK is fent van, és a kiadás lesz a legfrissebb (~2 perccel később).
   web:
     needs: tests
     runs-on: ubuntu-latest
@@ -69,22 +69,21 @@ jobs:
             const e=process.env,p=require("./mobile/update-policy.json"),u=`https://github.com/${e.GITHUB_REPOSITORY}/releases/download/${e.TAG}/`;
             require("fs").writeFileSync("dist/latest.json",JSON.stringify({tag:e.TAG,web:{n:+e.N,url:u+`web-b${e.N}.zip`,sum:e.SUM,size:+e.SIZE},minWeb:p.minWeb|0,minApk:p.minApk|0,nat:+e.K}))'
           cat dist/latest.json; ls dist
-      - if: env.DO_RELEASE == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-          tag_name: ${{ steps.ver.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: DrillBear™ ${{ steps.ver.outputs.tag }}
-          make_latest: true
-          body: |
+      # a kiadás még nem „legfrissebb”: azt csak az APK feltöltése után kapja meg (mobile/release.js)
+      - name: Kiadás létrehozása, játékcsomag feltöltése
+        if: env.DO_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          NOTES: |
             **DrillBear™** – fúrásszimulátor és idle tycoon a Föld magjáig · *Játékok → Szimuláció* · ingyenes, offline, 12 nyelven.
             ▶ [Játék a böngészőben](https://drillbear.vercel.app) · 🎬 [Promóvideó](https://drillbear.vercel.app/docs/promo-hu.mp4) · 🎬 [Promo video (EN)](https://drillbear.vercel.app/docs/promo-en.mp4) · [Újdonságok](https://github.com/strattila90-hue/DrillBear/blob/main/README.hu.md)
 
             **Android:** töltsd le a `DrillBear-….apk` fájlt a telefonon, nyisd meg (értesítés vagy Fájlok → Letöltések), és engedélyezd az „ismeretlen forrásból” telepítést.
             Ha már fent van az app: magától frissül (pár percen belül, amikor a gép áll) – vagy a játékban a **Frissítés** gomb. A mentés megmarad.
             **iOS:** Safari → Megosztás → „Főképernyőhöz adás”.
-            (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni. Az APK néhány perccel később érkezik.)
+            (`web-b…zip`: az app által letöltött játékcsomag – kézzel nem kell vele foglalkozni.)
+        run: node mobile/release.js add "$TAG" dist/*
 
   android:
     needs: web
@@ -157,12 +156,15 @@ jobs:
         run: ls dist
       - uses: actions/upload-artifact@v4
         with: { name: android, path: dist/* }
-      - if: env.DO_RELEASE == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-          tag_name: ${{ needs.web.outputs.tag }}
-          make_latest: true
+      # a letöltési link (releases/latest/download/DrillBear.apk) és az appok frissítője csak a teljes, ellenőrzött kiadásra vált át
+      - name: APK feltöltése, majd a „legfrissebb” jelzés
+        if: env.DO_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.web.outputs.tag }}
+        run: |
+          node mobile/release.js add "$TAG" dist/*
+          node mobile/release.js latest "$TAG" latest.json web-b$BUILD_NUMBER.zip DrillBear.apk CoreQuest.apk apk.json
 
   # Google Play-változat (hu.medveapp.drillbear): önfrissítés nélkül. Nem kerül a nyilvános kiadásba, csak a futás mellékletei közé ("play").
   play:
@@ -236,9 +238,9 @@ jobs:
           zip -qr ../../../dist/DrillBear-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with: { name: ios, path: dist/* }
-      - if: env.DO_RELEASE == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/*
-          tag_name: ${{ needs.android.outputs.tag }}
-          make_latest: true
+      - name: IPA feltöltése a kiadásba
+        if: env.DO_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.android.outputs.tag }}
+        run: node mobile/release.js add "$TAG" dist/*
