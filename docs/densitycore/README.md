@@ -34,4 +34,6 @@ A DensityCore a **DrillBear™** könnyű, kétdimenziós játékmotorja. Egyetl
 
 ## Files / Fájlok
 
-Logos: `logo-on-dark`, `logo-on-light`, `mark`, `mark-mono-*`, `icon`. Regenerate the wordmark / a felirat újragyártása: `python3 tools/engine_logo.py`.
+One colour, no gradients: a bear head whose jaw is a drill bit. / Egyszínű, színátmenet nélkül: medvefej, amelynek az alja fúrófej.
+
+`logo-on-dark`, `logo-on-light`, `mark` (white / fehér), `mark-black`, `icon`. Regenerate / újragyártás: `python3 tools/engine_logo.py`, `node tools/engine_logo_png.js`.

@@ -20,6 +20,6 @@ t('az MCORE nélkül is elindul a játék',()=>{const g=boot({skip:FILES});ok(!g
 t('a motor nem nyúl DOM-hoz; a fájlok szerepelnek a listákban, sorrendben',()=>{ok(!/document|localStorage|navigator|requestAnimationFrame|canvas/i.test(rd(FILES[1])));const h=rd('index.html'),s=rd('sw.js');let p=h.indexOf('<script src="js/base.js"');for(const f of FILES){const i=h.indexOf('<script src="'+f+'"');ok(i>p,f);p=i;ok(s.includes("'"+f+"'"),f)}ok(rd('.github/workflows/mobile.yml').includes("'core/**'"))});
 t('logó: induláskor beágyazva (külön letöltés nélkül), a főmenü alján kicsiben; a kép a forrással azonos és a gyorsítótárban van',()=>{
  const b=rd('ui/theme/boot.css'),m=/url\("data:image\/svg\+xml,([^"]+)"\)/.exec(b);ok(m,'beágyazott logó');eq(decodeURIComponent(m[1]).replace(/'/g,'"'),rd('docs/densitycore/logo-on-dark.svg').trim().replace(/'/g,'"'));ok(/bootHide 0s 9s/.test(b)&&/bootShow 0s 9s/.test(b));
- eq(rd('assets/logo/densitycore.svg'),rd('docs/densitycore/mark.svg'));ok(rd('sw.js').includes("'assets/logo/densitycore.svg'"));
- ok(/class="m3eng" translate="no"><span>Density<i>Core<\/i>/.test(boot().sb.MM2.html()));ok(/\.m3eng::before\{[^}]*densitycore\.svg/.test(rd('ui/screens/mainmenu.css')))});
+ eq(rd('assets/logo/densitycore.svg'),rd('docs/densitycore/mark.svg'));ok(rd('sw.js').includes("'assets/logo/densitycore.svg'"));ok(!/Gradient|mask/.test(rd('docs/densitycore/mark.svg')));eq(new Set(rd('docs/densitycore/mark.svg').match(/#[0-9A-F]{6}/g)).size,1,'egyszínű');
+ ok(/class="m3eng" translate="no"><span>DensityCore<\/span>/.test(boot().sb.MM2.html()));ok(/\.m3eng::before\{[^}]*densitycore\.svg/.test(rd('ui/screens/mainmenu.css')))});
 };
