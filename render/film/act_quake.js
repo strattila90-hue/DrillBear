@@ -97,7 +97,6 @@ A.earth=(t,d)=>{const u=P.u,w=P.w,H=P.h,cx=P.cx,e=F.ss(t,.35,1.75),EA=D.EARTH,K=
      v+=s*(k===0?70:k===1?290:215)*b*Math.sqrt(b)}}}
   T[i]=v;M[i]=v>70&&e>.7?1:0}
  // a sárkány szeme felizzik, majd a mag nagy szeme veszi át a fényt
- const wk=F.ss(t,2.4,2.5)*(1-F.ss(t,2.95,3.2))*(.88+.12*Math.sin(t*31));if(wk>0){const X=cx+W.WYRM.EX*R,V=cy+W.WYRM.EY*R;const X2=cx+W.WYRM.EX2*R;P.rad((X+X2)/2,V,20*u,14*u,80*wk);if(wk>.45){P.dsc(X,V,1.5*u,1.2*u,255,1);P.dsc(X2,V,1.5*u,1.2*u,255,1)}}
  // fúrótorony és a karcolás
  if(z*62>.7){const s=62*u*z,b=top+1*u;P.limb(cx-.2*s,b,Math.max(.5,1.1*u*z),cx-.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);P.limb(cx+.2*s,b,Math.max(.5,1.1*u*z),cx+.03*s,b-s,Math.max(.5,.9*u*z),10,3,0);for(let k=0;k<5;k++){const a=k/5,c=(k+1)/5;P.limb(cx-(.2-.17*a)*s,b-a*s,.6*u*z,cx+(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0);P.limb(cx+(.2-.17*a)*s,b-a*s,.6*u*z,cx-(.2-.17*c)*s,b-c*s,.6*u*z,10,3,0)}P.dsc(cx,b-s,Math.max(1,2.2*u*z),Math.max(1,2.2*u*z),250,1);P.rad(cx,b-s*.5,34*u*z,44*u*z,60);P.bx(cx-.34*s,b-.12*s,cx-.2*s,b,12,3);P.bx(cx-.31*s,b-.08*s,cx-.27*s,b-.04*s,220,1)}
  P.limb(cx,top,Math.max(.5,1.2*u*z),cx,top+R*EA.HOLE/EA.R,Math.max(.5,1*u*z),240,1,0);P.dsc(cx,top,(1.4+.5*Math.sin(t*9))*u,(1.4+.5*Math.sin(t*9))*u,235,1);P.rad(cx,top,8*u,8*u,60);

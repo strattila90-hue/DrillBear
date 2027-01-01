@@ -100,18 +100,18 @@ Ellenőrizve: a leghosszabb felirat 59 karakter (kínai, japán: 26 alatt). Mind
 
 | nyelv | cím | LINA (6a) | LINA (6b) | MAX (6c) |
 |---|---|---|---|---|
-| magyar | A találkozás | Várj! Ne mozdulj! Nézd a szemét… | Körbeöleli a magot. Mintha a bolygó szíve volna. | Csak porszemek vagyunk neki. |
-| angol | The Encounter | Wait! Don't move! Look at its eye… | It embraces the core, like the heart of the planet. | We're just specks of dust to it. |
-| német | Die Begegnung | Warte! Nicht bewegen! Sieh dir das Auge an… | Es umschlingt den Kern, wie das Herz des Planeten. | Für ihn sind wir nur Staubkörner. |
-| spanyol | El encuentro | ¡Espera! ¡No te muevas! Mira su ojo… | Abraza el núcleo, como el corazón del planeta. | Para él solo somos motas de polvo. |
-| szlovák | Stretnutie | Počkaj! Nehýb sa! Pozri sa mu do oka… | Objíma jadro, akoby bol srdcom planéty. | Sme preňho len zrnká prachu. |
-| cseh | Setkání | Počkej! Nehýbej se! Podívej se mu do oka… | Objímá jádro, jako by byl srdcem planety. | Jsme pro něj jen zrnka prachu. |
-| ukrán | Зустріч | Чекай! Не рухайся! Подивись на його око… | Він обіймає ядро, наче серце планети. | Для нього ми лише порошинки. |
-| orosz | Встреча | Подожди! Не двигайся! Посмотри на его глаз… | Он обнимает ядро, словно сердце планеты. | Для него мы лишь пылинки. |
-| arab | اللقاء | انتظر! لا تتحرك! انظر إلى عينه… | إنه يحتضن النواة كأنه قلب الكوكب. | نحن بالنسبة إليه مجرد ذرات غبار. |
-| kínai | 相遇 | 等等！别动！看它的眼睛…… | 它环抱着地核，仿佛是地球的心脏。 | 对它来说，我们只是尘埃。 |
-| japán | 遭遇 | 待って！動かないで！あの目を見て… | 核を抱いている。まるで惑星の心臓ね。 | 彼にとって僕らは塵にすぎない。 |
-| hindi | मुलाक़ात | रुको! हिलो मत! उसकी आँख देखो… | यह केंद्र को घेरे है, मानो ग्रह का हृदय हो। | उसके लिए हम बस धूल के कण हैं। |
+| magyar | A találkozás | Várj! Ne mozdulj! Nézd, hogy lélegzik… | Körbeöleli a magot. Mintha a bolygó szíve volna. | Csak porszemek vagyunk neki. |
+| angol | The Encounter | Wait! Don't move! Look, it's breathing… | It embraces the core, like the heart of the planet. | We're just specks of dust to it. |
+| német | Die Begegnung | Warte! Nicht bewegen! Schau, es atmet… | Es umschlingt den Kern, wie das Herz des Planeten. | Für ihn sind wir nur Staubkörner. |
+| spanyol | El encuentro | ¡Espera! ¡No te muevas! Mira, respira… | Abraza el núcleo, como el corazón del planeta. | Para él solo somos motas de polvo. |
+| szlovák | Stretnutie | Počkaj! Nehýb sa! Pozri, dýcha… | Objíma jadro, akoby bol srdcom planéty. | Sme preňho len zrnká prachu. |
+| cseh | Setkání | Počkej! Nehýbej se! Podívej, dýchá… | Objímá jádro, jako by byl srdcem planety. | Jsme pro něj jen zrnka prachu. |
+| ukrán | Зустріч | Чекай! Не рухайся! Дивись, він дихає… | Він обіймає ядро, наче серце планети. | Для нього ми лише порошинки. |
+| orosz | Встреча | Подожди! Не двигайся! Смотри, он дышит… | Он обнимает ядро, словно сердце планеты. | Для него мы лишь пылинки. |
+| arab | اللقاء | انتظر! لا تتحرك! انظر، إنه يتنفس… | إنه يحتضن النواة كأنه قلب الكوكب. | نحن بالنسبة إليه مجرد ذرات غبار. |
+| kínai | 相遇 | 等等！别动！看，它在呼吸…… | 它环抱着地核，仿佛是地球的心脏。 | 对它来说，我们只是尘埃。 |
+| japán | 遭遇 | 待って！動かないで！見て、息をしている… | 核を抱いている。まるで惑星の心臓ね。 | 彼にとって僕らは塵にすぎない。 |
+| hindi | मुलाक़ात | रुको! हिलो मत! देखो, वह साँस ले रहा है… | यह केंद्र को घेरे है, मानो ग्रह का हृदय हो। | उसके लिए हम बस धूल के कण हैं। |
 
 ## 7. Az ajándék – a 6. után, vágás nélkül, 16 mp
 

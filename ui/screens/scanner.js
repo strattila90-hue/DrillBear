@@ -24,10 +24,10 @@ const U={
  // ---- kártyák: start | short | pause | win ----
  card(k){mode=k;G.run=false;L=R=false;const B=(c,t,f)=>`<button type="button" class="du-btn ${c} du-btn--block" onclick="${f}">${t}</button>`,home=B('du-btn--secondary','HAZA','GMO.leave()');
   const rules='<ul><li><b>BALRA / JOBBRA</b> <span>Vedd fel a türkiz darabokat, de ne érj Gro\'Mor testéhez.</span></li><li><b>TELJES</b> <span>Gyors, de messziről meghallja.</span></li><li><b>CSENDES</b> <span>Lassú, és csak közelről hallja.</span></li><li><b>ÁLLJ</b> <span>Nem hall, és kikerül.</span></li><li><b>Koppints a képre</b> <span>Szondát lősz ki, a hangja elcsalja.</span></li></ul><p>A szkenner csak a körbeforduló sugár alatt frissít, közben ő tovább mozog.</p>';
-  E.K.innerHTML='<div class="gsI">'+(k==='win'?`<h2>${G.full?'Összeállt a pikkely!':"Gro'Mor továbbengedett"}</h2>${G.full?`<img src="${W.GMOU.SCL}" alt=""><p>A pikkely a Dicsőségfalra került.</p>`:''}`+B('du-btn--primary','Tovább fúrok','GMO.pass()'):
+  E.K.innerHTML='<div class="gsI">'+(k==='win'?`<h2>${G.full?'Összeállt a kristálylap!':"Gro'Mor továbbengedett"}</h2>${G.full?`<img src="${W.GMOU.SCL}" alt=""><p>A kristálylap a Dicsőségfalra került.</p>`:''}`+B('du-btn--primary','Tovább fúrok','GMO.pass()'):
    k==='pause'?'<h2>Szünet</h2>'+B('du-btn--primary','FOLYTATÁS','GSC.go()')+home:
-   k==='short'?"<h2>Gro'Mor közel</h2><p>Szedj fel három pikkelydarabot, és továbbenged.</p>"+B('du-btn--primary','INDULÁS','GSC.go()')+home:
-   "<h2>Gyűjtsd össze a pikkelyt!</h2><p>Gro'Mor elhullatta egy pikkelyét, tíz darabra tört. Ha összeáll, továbbenged.</p>"+rules+B('du-btn--primary','INDULÁS','GSC.go()')+home)+'</div>';E.K.hidden=false;try{E.K.querySelector('button').focus({preventScroll:true})}catch(e){}},
+   k==='short'?"<h2>Gro'Mor közel</h2><p>Szedj fel három kristálydarabot, és továbbenged.</p>"+B('du-btn--primary','INDULÁS','GSC.go()')+home:
+   "<h2>Gyűjtsd össze a kristálylapot!</h2><p>Gro'Mor elhullatta egy kristálylapját, tíz darabra tört. Ha összeáll, továbbenged.</p>"+rules+B('du-btn--primary','INDULÁS','GSC.go()')+home)+'</div>';E.K.hidden=false;try{E.K.querySelector('button').focus({preventScroll:true})}catch(e){}},
  go(){if(!el||!G.on||mode==='win')return;try{aInit();if(AC.state!=='running'&&AC.resume)AC.resume()}catch(e){}mode='';E.K.hidden=true;U.touch();G.run=true;try{document.activeElement.blur()}catch(e){}},
  pause(){if(el&&G.run&&!G.sim.won)U.card('pause')},
  win(){if(!el)return false;U.card('win');return true},

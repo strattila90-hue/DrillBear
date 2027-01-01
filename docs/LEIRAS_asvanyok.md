@@ -184,4 +184,4 @@ Az adatok (képlet, keménység, sűrűség) és az egysoros jegyzetek a `js/min
 
 **Gro'Mor kristálya** – A mag kristálya, amely elvezeti a hőt: a forróság negyedével kevésbé lassítja és koptatja a fúrófejet. *Kitalált.*
 
-**Gro'Mor pikkelye** – Tíz lehullott darabból áll össze, 5150 km mélyen. *Kitalált.*
+**Gro'Mor kristálylapja** – Tíz lehullott darabból áll össze, 5150 km mélyen. *Kitalált.*

@@ -52,13 +52,13 @@ A régi, szarvas-szemes sárkányfej sehol nem marad, a legendás könyvben sem.
 | Nyitófilm: az alvó kisváros | kimaradt (tulajdonosi döntés), a film végén közös poros szűrő: `tools/film3/poros.py` | kész |
 | Nyitófilm vége | sötét kristályhegy, amely belülről kigyullad | kész |
 | Átvezetők, zárófilm | az új stílusú filmekkel együtt | képes terv után |
-| Játék: lézerszkenner | a fej pontfelhője (`data/gmhead.js`) az új alakból; szempont nincs | jóváhagyásra vár |
-| Játék: a könyv lapja és borítója (`render/bookpage.js`, `data/gromor.js` `HEAD`) | az új fej oldalról | jóváhagyásra vár |
-| Játék: 6. átvezető (`render/scene/act_deep.js`) | az új alak a mélyben | jóváhagyásra vár |
-| Játék: a pikkely képe és neve, a kártyák és a leírás | kristálylap, 12 nyelven | jóváhagyásra vár |
+| Játék: lézerszkenner | a fej pontfelhője (`data/gmhead.js`) az új alakból, `tools/gromor_kristaly.py`; szempont nincs | kész (kiadásra vár) |
+| Játék: a könyv lapja és borítója (`render/bookpage.js`, `data/gromor.js` `HEAD`) | az új fej oldalról | kész (kiadásra vár) |
+| Játék: 6. átvezető (`render/scene/act_deep.js`) | az új alak a mélyben | kész (kiadásra vár) |
+| Játék: a pikkely képe és neve, a kártyák és a leírás | kristálylap, 12 nyelven | kész (kiadásra vár) |
 | Játék: főmenü (`assets/menu/` sárkányszem) | a lénynek nincs szeme, ezért itt külön döntés kell | kérdés |
 
-A mentés, a szabályok és a nehézség nem változik. Az új alak kiadásakor a `CLAUDE.md` „egyetlen, szarvas fej” pontja is átíródik.
+A mentés, a szabályok és a nehézség nem változik. A `CLAUDE.md` új pontja írja le. A régi fej a két régi filmben marad, amíg az új filmek be nem kerülnek.
 
 ## Mintakép (a tulajdonos képe)
 

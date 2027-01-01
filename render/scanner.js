@@ -8,12 +8,12 @@ const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;
 const SV=[[0,0],[20,-7],[40,0],[3,18],[22,14],[37,19],[1,36],[17,33],[39,34],[5,52],[24,50],[35,51],[20,68]],PC=[[0,1,4,3],[1,2,5,4],[3,4,7],[3,7,6],[4,5,8],[4,8,7],[6,7,10,9],[7,8,11,10],[9,10,12],[10,11,12]],MX=new Float32Array(10),MY=new Float32Array(10);
 for(let n=0;n<10;n++){for(const i of PC[n]){MX[n]+=SV[i][0]/PC[n].length;MY[n]+=SV[i][1]/PC[n].length}}
 let P=null,tile=null,glow=null,teal=null,beam=null,dc=null,dx=null,di=null,db=null,cv=null,x=null,w=0,h=0,K=1,Q=1,cam=0,camx=0,sw=0,spin=0,dir=1,had=0,shown=0,fly=9,fx=0,fy=0,first=true;
-// a pontok: pikkelyívek és perem a testen, a fej a játék festett fejéből
+// a pontok: hegyes kristálylapok és perem a testen, a fej a mintaképből (data/gmhead.js)
 function points(){const A=[],N=D.N,TH=W.STLC.TH,add=(i,f,o,b,e)=>A.push(i,f,o,b,e);
  for(let i=2;i<N;i++){const t=TH[i];for(const e of[-1,1])for(let j=0;j<14;j++)add(i,j/14,e*t*(.985+Math.random()*.03),1,0);
-  const m=t>30?6:t>14?4:t>7?2:1;for(let r=0;r<2;r++)for(let q=0;q<m;q++)for(let j=0;j<11;j++){const u=(j+.5)/11,c=((q+u+(r?.5:0))/m*2-1);if(Math.abs(c)<=.96)add(i,r*.5+.46*Math.sin(u*Math.PI),Math.sin(c*1.45)*t,.85-.4*Math.abs(c),0)}
+  const m=t>30?6:t>14?4:t>7?2:1;for(let r=0;r<2;r++)for(let q=0;q<m;q++)for(let j=0;j<11;j++){const u=(j+.5)/11,c=((q+u+(r?.5:0))/m*2-1);if(Math.abs(c)<=.96)add(i,r*.5+.46*(1-Math.abs(u*2-1)),Math.sin(c*1.45)*t,.85-.4*Math.abs(c),0)}
   if(t>4)for(const e of[-1,1])for(let j=0;j<9;j++)add(i,j/9,e*t*(1+.28*j/9),.9,0)}
- const H=W.GMHEAD,k=208/H.W,T=H.P,z=i=>T.charCodeAt(i)-48;for(let i=0;i+4<T.length;i+=5){const b=z(i+4);add(0,(z(i)*10+z(i+1)-H.W/2)*k,(z(i+2)*10+z(i+3)-H.H*.56)*k,b===9?1:.3+b*.085,b===9?2:1)}
+ const H=W.GMHEAD,k=1.12,T=H.P,z=i=>T.charCodeAt(i)-48;for(let i=0;i+4<T.length;i+=5){const b=z(i+4);add(0,(z(i)*10+z(i+1)-H.CX)*k,(z(i+2)*10+z(i+3)-H.CY)*k,Math.min(1,.38+b*.08),1)}
  const n=A.length/5;P={n,i:new Uint8Array(n),f:new Float32Array(n),o:new Float32Array(n),b:new Float32Array(n),e:new Uint8Array(n),x:new Float32Array(n),y:new Float32Array(n),t:new Float32Array(n)};
  for(let k=0;k<n;k++){P.i[k]=A[k*5];P.f[k]=A[k*5+1];P.o[k]=A[k*5+2];P.b[k]=A[k*5+3];P.e[k]=A[k*5+4]}}
 function radial(a,b){const c=mkc(128,128),q=c.getContext('2d'),g=q.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,a);g.addColorStop(1,b);q.fillStyle=g;q.fillRect(0,0,128,128);return c}

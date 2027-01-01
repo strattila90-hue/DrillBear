@@ -28,36 +28,40 @@ const forge=t=>{const x=G.x,i=G.I.mg,o=x.imageSmoothingEnabled;x.fillStyle='#200
  if(e<1){G.glow(0,tip,ty,70,70,.85);G.glow(1,tip,ty,150,130,.5);G.spark(18,tip,ty,t,170,260,-2.9,-.2,2,7)}};
 const O4={win:forge,tone:'#d08a5c',ta:.34,key:[1,.95],red:0,m:'max',l:'l0',scr:(a,b,w,H,t)=>E.depth(a,b,w,H,t,'1200 km',t>4?'#7cf09a':'#ff7a4a')};
 A.forge=t=>{const r=1-F.ss(t,3.8,4.3);O4.red=r*(G.calm?.6:.55+.35*Math.sin(t*5));O4.sh=1.2*(1-F.ss(t,4.5,6));E.cabin(t,O4);const g=1-r;if(g>0){const x=G.x,c=GRN();E.cam('cab',t,0);x.globalCompositeOperation='lighter';for(let k=0;k<6;k++){const q=D.CAB.LAMP[k],z=k>3?95:44;G.al(g*(k>3?.62:.9));x.drawImage(c,q[0]-z,q[1]-z,z*2,z*2)}G.al(g*.3);x.drawImage(c,86,560,660,420);/* a pult zöld derengése: fekvő képen is látszik a váltás */G.nor()}G.fill('#000',1-F.ss(t,0,.3))};
-// ---- 5. a jel: szonárkép a festett műszerben, rajta pikkelyes fal, végül a szem ----
+// ---- 5. a jel: szonárkép a festett műszerben, rajta mozgó kristályfal, végül Gro'Mor feje ----
+// a fej a szonár zöldjében; egyszer készül
+const seen=()=>{if(seen.c)return seen.c;const i=G.I.gk;if(!i)return null;const c=document.createElement('canvas');c.width=c.height=420;const q=c.getContext('2d');q.drawImage(i,0,0,420,420);q.globalCompositeOperation='color';q.fillStyle='#2fe08c';q.fillRect(0,0,420,420);q.globalCompositeOperation='destination-in';q.drawImage(i,0,0,420,420);return seen.c=c};G.fr.push(()=>{seen.c=null});
 const SO=[413.5,339,166];
-A.scope=t=>{const x=G.x,[X,Y,R]=SO,a=E.at('gs'),i=G.I[a[0]],sw=(t*1.1)%PI2;E.cam('scope',t);E.bg('sn');x.save();x.beginPath();x.arc(X,Y,R,0,PI2);x.clip();x.fillStyle='#04100d';x.fillRect(X-R,Y-R,2*R,2*R);
+A.scope=t=>{const x=G.x,[X,Y,R]=SO,sw=(t*1.1)%PI2;E.cam('scope',t);E.bg('sn');x.save();x.beginPath();x.arc(X,Y,R,0,PI2);x.clip();x.fillStyle='#04100d';x.fillRect(X-R,Y-R,2*R,2*R);
  // Gro'Mor oldala lassan elhúzódik és lélegzik
- const z=1.16+.02*Math.sin(t*.9),dx=30*Math.sin(t*.16)-6*t%1,w=380*z;if(i){const o=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;G.al(.8);x.drawImage(i,a[1]+1,a[2]+1,378,378,X-w/2+dx-20,Y-w/2+26-t*1.5,w,w);x.globalAlpha=1;x.imageSmoothingEnabled=o}
+ const gv=G.I.gv,o0=x.imageSmoothingEnabled,c=seen();x.imageSmoothingEnabled=true;if(gv){const w=520+8*Math.sin(t*.9);x.drawImage(gv,470+t*9,470+t*7,w,w,X-R,Y-R,2*R,2*R);x.globalCompositeOperation='color';x.fillStyle='#1fbf7c';x.fillRect(X-R,Y-R,2*R,2*R);x.globalCompositeOperation='multiply';x.fillStyle='#5fc79a';x.fillRect(X-R,Y-R,2*R,2*R);G.nor()}
  // letapogatás: a sugár előtt sötétebb, mögötte felizzik
  for(let k=0;k<40;k++){x.fillStyle=`rgba(2,12,10,${.62*k/40})`;x.beginPath();x.moveTo(X,Y);x.arc(X,Y,R+2,sw-(k+1)*PI2/40-.01,sw-k*PI2/40);x.fill()}G.add();for(let k=0;k<16;k++){x.fillStyle=`rgba(70,255,160,${.2*(1-k/16)})`;x.beginPath();x.moveTo(X,Y);x.arc(X,Y,R+2,sw-(k+1)*.045,sw-k*.045);x.fill()}G.nor();
  x.strokeStyle='rgba(130,255,190,.3)';x.lineWidth=1.2;for(let r=R/4;r<R;r+=R/4){x.beginPath();x.arc(X,Y,r,0,PI2);x.stroke()}x.beginPath();x.moveTo(X-R,Y);x.lineTo(X+R,Y);x.moveTo(X,Y-R);x.lineTo(X,Y+R);x.stroke();
- // a szem kinyílik
- const o=F.ss(t,9,10.6);if(o>0){const H=88*o,W2=150;G.glow(2,X,Y+18,170,120,.6*o);x.save();x.beginPath();x.moveTo(X-W2,Y+18);x.quadraticCurveTo(X,Y+18-H*1.7,X+W2,Y+18);x.quadraticCurveTo(X,Y+18+H*1.7,X-W2,Y+18);x.clip();G.al(Math.min(1,o*2));E.sp('ey',X-352*.4,Y+18-272*.4,.8);x.restore();x.globalAlpha=1;G.glow(1,X,Y+18,90,80,.3*o+.08*Math.sin(t*3)*o)}
+ // a falból kiválik a szarvas fej körvonala (szeme nincs)
+ const o=F.ss(t,8.6,10.8);if(o>0){x.fillStyle='rgba(2,14,10,'+(.72*o)+')';x.fillRect(X-R,Y-R,2*R,2*R);if(c){const w=2*R*(1.02-.06*o),q=4*Math.sin(t*.8);G.al(o);x.drawImage(c,X-w*.52,Y-w*.47+q,w,w);G.add();G.al(o*(.25+.2*Math.sin(t*3)));x.drawImage(c,X-w*.52,Y-w*.47+q,w,w);G.nor();x.globalAlpha=1}}x.imageSmoothingEnabled=o0;
  for(let y=Y-R;y<Y+R;y+=3){x.fillStyle='rgba(0,0,0,.2)';x.fillRect(X-R,y,2*R,1)}
  const g=x.createRadialGradient(X,Y,R*.6,X,Y,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R);x.restore();const n=G.I.sn;if(n)x.drawImage(n,230,155,370,370,230,155,370,370);
  G.glow(5,X,Y,250,250,.24*(1-.6*o));G.glow(1,X,Y,240,240,.25*o);for(const l of[[76,472],[754,472]])G.glow(1,l[0],l[1],46,46,.5+.3*Math.sin(t*4));G.fill('#000',1-F.ss(t,0,.5))};
-// ---- 6. a találkozás: Gro'Mor teljes valójában, nyugodt tekintettel ----
-// a festmény két, gépen kívül álló alakja helyére a mellette lévő szikla és láva kerül (itt mindenki a fülkében ül)
-const OUT=[[579,1020,22,49,557,1016],[643,1153,16,49,628,1153],[643,1153,14,38,615,1153]];
-A.meet=t=>{const x=G.x,br=Math.sin(t*.8);E.cam('meet',t);const i=G.I.gb;G.im('gb',0,0);if(i)for(const c of OUT)x.drawImage(i,c[0],c[1],c[2],c[3],c[4],c[5],c[2],c[3]);if(i)for(let y=694;y<890;y+=7)x.drawImage(i,0,y,782,7,Math.sin(y*.11+t*3.1)+Math.sin(y*.047-t*1.7),y,782,7);G.glow(1,400,420,460,460,.3);
- x.save();x.beginPath();x.rect(-200,-600,1200,600+W.GROMOR.LAKE);x.clip();G.gromor(5*br,4*Math.sin(t*1.3),0,.012*br,.16+.05*Math.sin(t*.9),1,.75,t);x.restore();G.glow(1,470,W.GROMOR.LAKE,340,60,.6);for(let k=0;k<16;k++){const p=(t*.06+k/16+h(k)*.07)%1;x.globalAlpha=F.cl(.3*Math.sin(p*Math.PI),0,1);x.drawImage(G.pf[k%3?2:1],-160+1100*p-100,W.GROMOR.LAKE-70+60*h(k+4),200,96)}x.globalAlpha=1;
- G.glow(0,512,990,70,56,.75);G.glow(1,560,900,190,130,.34);G.dust(50,140,200,700,1000,t+3,3,.7,17,'#ffae4a');G.fill('#000',1-F.ss(t,0,.6))};
-// ---- 7. az ajándék: a gyűjtőkar befogja a kristályt, a háttérben elvonuló pikkelyek ----
+// ---- 6. a találkozás: a peremen álló géptől a magot ölelő testen át Gro'Mor fejéig; a tulajdonos festménye két rétegben (tools/gromor_kristaly.py) ----
+const GX=1237,NX=1560,NY=900;// a fej rétegének helye a háttéren; a nyak töve, eköré mozdul
+// dx, dy: a háttér eltolása a jelenetben; li: a lapok felizzása a szívverésre
+const wyrm=(t,li)=>{const x=G.x,i=G.I.gv,k=G.I.gk,o=x.imageSmoothingEnabled;if(!i||!k)return;x.imageSmoothingEnabled=true;const w=i.width,H=i.height;
+ // a kép fölött és alatt a saját tükörképe folytatódik, sötétedve
+ for(const s of[-1,1]){x.save();x.translate(0,s<0?0:2*H);x.scale(1,-1);x.drawImage(i,0,s<0?0:H-300,w,300,0,s<0?0:H-300,w,300);x.restore()}x.fillStyle='rgba(8,2,1,.6)';x.fillRect(0,-300,w,300);x.fillRect(0,H,w,300);
+ x.drawImage(i,0,0);const r=.008*Math.sin(t*.62),y=5*Math.sin(t*.8);x.save();x.translate(NX,NY);x.rotate(r);x.translate(GX-NX+3*Math.sin(t*.5),y-NY);x.drawImage(k,0,0);if(li>0){G.add();G.al(.34*li);x.drawImage(k,0,0);G.nor();x.globalAlpha=1}x.restore();
+ if(li>0){G.add();G.al(.16*li);x.drawImage(i,0,0);G.nor();x.globalAlpha=1}x.imageSmoothingEnabled=o};
+const pulse=t=>{const p=(t%3.2)/3.2;return p<.12?p/.12:Math.pow(1-(p-.12)/.88,2.2)};
+A.meet=t=>{const li=pulse(t);E.cam('meet',t);wyrm(t,li);G.glow(1,1010,760,520,420,.16+.16*li);G.glow(0,500,1168,120,46,.3+.05*Math.sin(t*9));G.dust(70,60,200,2400,1200,t+3,4,.7,17,'#ffb45a');G.fill('#000',1-F.ss(t,0,.6))};
+// ---- 7. az ajándék: a gyűjtőkar befogja a kristályt, a háttérben Gro'Mor kristálylapos teste vonul ----
 // az omlás: a játék kőzetképéből egyszer kivágott, árnyalt tömbök hullanak a járat tetejéről (8,3 mp-től); fog: időpontok, gyorsulás kép-egységben
 const ST=()=>{let L=ST.c;if(L)return L;const im=G.I[W.FILM.ROCK[5]];if(!im)return[];L=ST.c=[];for(let k=0;k<6;k++){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d'),n=9;q.beginPath();for(let j=0;j<n;j++){const a=j/n*PI2+.4*h(k*9+j),R=40+22*h(k*13+j*3);q.lineTo(64+Math.cos(a)*R,64+Math.sin(a)*R*.86)}q.closePath();q.clip();q.drawImage(im,h(k)*(im.width-200),h(k+4)*(im.height-200),200,200,0,0,128,128);
  const v=q.createLinearGradient(20,10,96,122);v.addColorStop(0,'rgba(255,190,120,.3)');v.addColorStop(.4,'rgba(30,12,8,.35)');v.addColorStop(1,'rgba(4,2,2,.93)');q.fillStyle=v;q.fillRect(0,0,128,128);L.push(c)}return L};
 G.fr.push(()=>{ST.c=null;GRN.c=null});
 const FALL0=8.3,FALLG=620;
 const fall=(t,a,b,z0,z1,Y0)=>{const L=ST(),x=G.x;if(!L.length||t<FALL0)return;const o=x.imageSmoothingEnabled;x.imageSmoothingEnabled=true;for(let k=a;k<b;k++){const u=t-FALL0-3.6*h(k*1.7+2);if(u<0)continue;const Y=Y0-140+40*u+FALLG*.5*u*u,z=z0+(z1-z0)*h(k*3+1),X=60+700*h(k*5+7)+30*u*(h(k)-.5);if(Y>1100)continue;x.save();x.translate(X,Y);x.rotate(h(k+9)*6+u*(h(k+3)-.5)*5);x.drawImage(L[k%L.length],-64*z,-64*z,128*z,128*z);x.restore();if(u<.5)G.puff(2,X,Y0+20,60*z+30,u/.5,.4)}x.imageSmoothingEnabled=o};
-A.gift=t=>{const x=G.x,e=F.out3(F.seg(t,.6,3)),X=F.lerp(-470,0,e),sm=x.imageSmoothingEnabled,qk=G.calm?0:7*F.win(t,8.2,8.7,11.6,13);E.cam('gift',t,qk);x.fillStyle='#070303';x.fillRect(-900,-900,2700,2700);const i=G.I.gb;x.imageSmoothingEnabled=true;if(i){for(let k=-1;k<2;k++){x.save();x.translate(k?(k<0?0:1564):0,0);if(k)x.scale(-1,1);x.drawImage(i,0,0,782,880,0,0,782,880);x.restore()}for(let y=694;y<880;y+=7)x.drawImage(i,0,y,782,7,Math.sin(y*.11+t*3.1)+Math.sin(y*.047-t*1.7),y,782,7)}
- // Gro'Mor nyaka közelről, ahogy elsiklik a kar mögött
- const a=W.FILM.AT.gn,g=G.I[a[0]];if(g){x.save();x.translate(612-t*5,318+5*Math.sin(t*.8));x.rotate(.1+.01*Math.sin(t*.6));x.scale(1.25,1.25);x.drawImage(g,a[1],a[2],a[3],a[4],-228,-375,a[3],a[4]);x.restore()}x.imageSmoothingEnabled=sm;
- for(let k=0;k<14;k++){const p=(t*.05+k/14)%1;x.globalAlpha=.34*Math.sin(p*Math.PI);x.drawImage(G.pf[k%3?2:1],-200+1100*p-100,560+130*h(k+4),260,130)}x.globalAlpha=1;G.fill('#0a0303',.16);E.cam('gift',t,qk);G.glow(1,430,760,520,200,.45);
+A.gift=t=>{const x=G.x,e=F.out3(F.seg(t,.6,3)),X=F.lerp(-470,0,e),sm=x.imageSmoothingEnabled,qk=G.calm?0:7*F.win(t,8.2,8.7,11.6,13);E.cam('gift',t,qk);x.fillStyle='#070303';x.fillRect(-900,-900,2700,2700);x.save();x.translate(-880-t*9,-330+4*Math.sin(t*.7));wyrm(t,.6*pulse(t));x.restore();x.imageSmoothingEnabled=sm;
+ for(let k=0;k<14;k++){const p=(t*.05+k/14)%1;x.globalAlpha=.34*Math.sin(p*Math.PI);x.drawImage(G.pf[k%3?2:1],-200+1100*p-100,560+130*h(k+4),260,130)}x.globalAlpha=1;G.fill('#0a0303',.42);E.cam('gift',t,qk);G.glow(1,430,760,520,200,.45);
  // lebegő szilánkok
  for(let k=0;k<12;k++){const z=.12+.24*h(k),Y=120+620*h(k+3)+10*Math.sin(t+k),Q=200+440*h(k+5)+8*Math.cos(t*.8+k);if(Y>300&&Y<590)continue;G.glow(k&1?1:3,Q,Y,110*z,110*z,.6);E.sp('cr',Q-46*z,Y-104*z,z,0,h(k)*6+t*.2)}
 fall(t,0,64,.16,.62,0);
