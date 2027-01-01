@@ -3240,6 +3240,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} الورشة بعيدة. زر العودة يأخذك إلى القاعدة.",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} انتظر حتى تتوقف الآلة.",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} إلى الورشة! تتدحرج الآلة وحدها تحت الرافعة.",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"تُفتح الورشة تحت الرافعة، في المقطع المحدد. اضغط هنا: تذهب الآلة وحدها."
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"تُفتح الورشة تحت الرافعة، في المقطع المحدد. اضغط زر «الورشة»: تذهب الآلة وحدها.",
+"Unloading, selling and upgrades only at the base":"التفريغ والبيع والترقية في القاعدة فقط"
 };
 })(typeof window!=='undefined'?window:globalThis);

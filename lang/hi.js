@@ -3240,6 +3240,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} वर्कशॉप दूर है। होम बटन आपको बेस पर ले जाता है।",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} मशीन के रुकने तक रुकें।",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} वर्कशॉप चलें! मशीन खुद क्रेन के नीचे पहुँचती है।",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"वर्कशॉप क्रेन के नीचे, चिह्नित हिस्से पर खुलती है। यहाँ टैप करें: मशीन खुद वहाँ जाएगी।"
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"वर्कशॉप क्रेन के नीचे, चिह्नित हिस्से पर खुलती है। «वर्कशॉप» बटन टैप करें: मशीन खुद वहाँ जाएगी।",
+"Unloading, selling and upgrades only at the base":"उतारना, बेचना और अपग्रेड केवल बेस पर"
 };
 })(typeof window!=='undefined'?window:globalThis);

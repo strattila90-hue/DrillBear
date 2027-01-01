@@ -3240,6 +3240,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} Die Werkstatt ist weit weg. Die HEIM-Taste bringt dich zur Basis.",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} Warte, bis die Maschine steht.",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} Auf zur Werkstatt! Die Maschine rollt von selbst unter den Kran.",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"Die Werkstatt öffnet unter dem Kran, auf dem markierten Abschnitt. Tippe hier: Die Maschine rollt von selbst dorthin."
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"Die Werkstatt öffnet unter dem Kran, auf dem markierten Abschnitt. Tippe auf „Werkstatt“: Die Maschine rollt von selbst dorthin.",
+"Unloading, selling and upgrades only at the base":"Entladen, Verkaufen und Ausbauen nur an der Basis"
 };
 })(typeof window!=='undefined'?window:globalThis);

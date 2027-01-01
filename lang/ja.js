@@ -3240,6 +3240,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} 工房は遠くにあります。帰還ボタンで基地へ戻れます。",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} マシンが止まるまで待ってください。",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} 工房へ！マシンが自動でクレーンの下へ進みます。",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"工房はクレーンの下の印のある区間で開きます。ここをタップ：マシンが自動で向かいます。"
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"工房はクレーンの下の印のある区間で開きます。「工房」ボタンをタップ：マシンが自動で向かいます。",
+"Unloading, selling and upgrades only at the base":"荷下ろし・売却・強化は基地でのみ可能"
 };
 })(typeof window!=='undefined'?window:globalThis);

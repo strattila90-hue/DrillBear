@@ -14,9 +14,10 @@ W.ERECTDATA=F({
  BOG:F({A:-9.025,IN:1.13,CY:1.55,R:.6,OUT:3.1,NEAR:.62,SIDE:.82}),
  CG:F([-7,.1]),      // a gép súlypontja
  // teleszkópos henger: a cső hossza és a fokozatok száma; egy fokozat legfeljebb STAGE_K-szor a cső hossza (a többi átfedés)
- BARREL:2.85,STAGES:4,STAGE_K:.9,
+ BARREL:2.85,STAGES:4,STAGE_K:.95,
  // a renderelt henger (tools/bay/render.py) a saját méretében: cső, legkisebb hossz, a két rúd, a felső szem nyaka; K: kicsinyítés; W: a fokozatok vastagsága a képhez képest, a legvastagabbtól; LUG: a csapágylemez mérete
  IMG:F({B:3.75,LMIN:3.95,ROD1:3.6,EYE2:3.6,NECK:.42,K:.76,W:F([1,.86,.74]),W2:.82,LUG:.4}),
+ FT_MIN:5.2,         // lejtőn a lánctalp közepe legalább ennyivel a forgáspont mögött áll: a gép alá nem csúszhat
  N_CYL:2,A0:.027,M0:3e4,A_EXP:.9, // hengerek száma; egy henger dugattyúfelülete (m²) M0 tömegnél, nagyobb gépnél (m/M0)^A_EXP-szeres
  P_MAX:35e6,         // a nyomásmérő végállása, Pa
  POWER:1.15e6,        // a szivattyú teljesítménye M0 tömegnél, W; a tömeggel PW_EXP hatvánnyal nő

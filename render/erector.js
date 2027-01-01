@@ -9,7 +9,7 @@ const P0=new Float64Array(15),I0=D.IMG;
 const px=(V,m)=>V.cx+(m-V.rx)*V.K;
 const ERR={
  /* a lánctalp közepének távolsága a forgásponttól (gép-m) a terephez: amelynél a fekvő gépnél a cső elfér, állónál a rúd elér a csapig. Egyszer, induláskor */
- foot(x,sd){const H=W.HILL,m1=E.max(),k=Math.tan(D.SLOPE_MAX);let best=-D.BOG.A,bd=1e9;for(let f=-D.BOG.A+2;f>=4;f-=.25){let g=H?(H.E(x-sd*f*SC)-H.E(x))/SC:0;g=cl(g,-k*f,k*f);
+ foot(x,sd){const H=W.HILL,m1=E.max(),k=Math.tan(D.SLOPE_MAX);let best=-D.BOG.A,bd=1e9;for(let f=-D.BOG.A+2;f>=D.FT_MIN;f-=.2){let g=H?(H.E(x-sd*f*SC)-H.E(x))/SC:0;g=cl(g,-k*f,k*f);
    const L1=Math.hypot(f+D.FOOT[0]-D.BOG.A-D.PIN[1],-D.PIN[0]-g-D.FOOT[1]),dl=Math.max(0,L1-m1)+Math.abs(f+D.BOG.A)*.02;if(dl<bd-1e-9){bd=dl;best=f}}return best},
  /* egy teleszkópos henger az (ax, ay) talpcsaptól a (bx, by) felső csapig; m: képpont / gép-m; dim: a hátrébb álló, sötétebb; f: 1 vagy −1 (tükrözött gép, hogy az olajcső mindig alul legyen).
     Renderelt darabok (data/bay.js): a fokozatok egymásban csúsznak, ezért a legvékonyabb rajzolódik először */

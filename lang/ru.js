@@ -3255,6 +3255,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} Мастерская далеко. Кнопка ДОМОЙ отвезёт на базу.",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} Подожди, пока машина остановится.",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} В мастерскую! Машина сама катится под кран.",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"Мастерская открывается под краном, на отмеченном участке. Нажми здесь: машина сама туда поедет."
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"Мастерская открывается под краном, на отмеченном участке. Нажми «Мастерская»: машина сама туда поедет.",
+"Unloading, selling and upgrades only at the base":"Разгрузка, продажа и улучшения только на базе"
 };
 })(typeof window!=='undefined'?window:globalThis);

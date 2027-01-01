@@ -3255,6 +3255,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} El Taller está lejos. El botón CASA te lleva a la base.",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} Espera a que la máquina se detenga.",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} ¡Al taller! La máquina rueda sola hasta la grúa.",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"El Taller abre bajo la grúa, en el tramo marcado. Toca aquí: la máquina va sola."
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"El Taller abre bajo la grúa, en el tramo marcado. Toca «Taller»: la máquina va sola.",
+"Unloading, selling and upgrades only at the base":"Descarga, venta y mejoras solo en la base"
 };
 })(typeof window!=='undefined'?window:globalThis);

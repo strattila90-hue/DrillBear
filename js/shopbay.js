@@ -22,7 +22,7 @@ const WBAY={at:false,u:0,act:0,to:0,vm:D.V,cb:null,next:'',own:null,sw:0,sh:0,of
   if(WBAY.act){WBAY.cb=go_;return false}
   if(!(S.depth<=.01)||!(Math.abs(WBAY.mid()-D.X)<=D.FAR)){WBAY.out();WBAY.say(S.depth>.01?L('{i:wrench} A Műhely csak fent, a daru alatt nyílik. A HAZA gomb felhoz.','{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.'):L('{i:wrench} A Műhely messze van. A HAZA gomb a bázisra visz.','{i:wrench} The Workshop is far away. The HOME button takes you to the base.'));return false}
   if(WBAY.busy()){WBAY.out();WBAY.say(L('{i:wrench} Várd meg, míg a gép megáll.','{i:wrench} Wait until the machine stops.'));return false}
-  const d=C.dir(+S.x,WBAY.side());if(!d&&!(W.HYD&&HYD.pose>.5)){if(S.st!=='idle')go('idle');WBAY.park(go_);return true}
+  const d=C.dir(+S.x,WBAY.side()),mv=!!(W.HYD&&(HYD.seq||HYD.pose>.5)||W.GRN&&GRN.piv)/* épp mozdul vagy áll: előbb megfordul, lefekszik, és a helyére gurul */;if(!d&&!mv){if(S.st!=='idle')go('idle');WBAY.park(go_);return true}
   WBAY.out();WBAY.start(d||WBAY.side(),go_);return false},
  page(){tab=1;if(W.BP){BP.sheet=null;if(BP.sub==='g')BP.all=true}view()},
  // másik lapról vissza a játékhoz, hogy az odagurulás látszódjon

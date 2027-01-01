@@ -3240,6 +3240,7 @@ W.I18N_PACK={
 "{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} Dílna je daleko. Tlačítko DOMŮ tě vezme na základnu.",
 "{i:wrench} Wait until the machine stops.":"{i:wrench} Počkej, až stroj zastaví.",
 "{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} Jede se do dílny! Stroj sám dojede pod jeřáb.",
-"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"Dílna se otevírá pod jeřábem, na vyznačeném úseku. Ťukni sem: stroj tam dojede sám."
+"The Workshop opens under the crane, on the marked section. Tap the Workshop button: the machine rolls there by itself.":"Dílna se otevírá pod jeřábem, na vyznačeném úseku. Ťukni na „Dílna“: stroj tam dojede sám.",
+"Unloading, selling and upgrades only at the base":"Vykládka, prodej a vylepšení jen na základně"
 };
 })(typeof window!=='undefined'?window:globalThis);
