@@ -1,4 +1,4 @@
-# A nyitófilm utolsó jelenete a tulajdonos mintaképéből (gromor_minta.jpg): python3 mely.py [kocka …] → out/mech/szikla/
+# Gro'Mor feltárulása (a későbbi találkozáshoz) a tulajdonos mintaképéből (gromor_minta.jpg): python3 mely.py [kocka …] → out/mech/feltarul/
 import os,sys,numpy as np,cv2;from multiprocessing import Pool
 H_=os.path.dirname(os.path.abspath(__file__));O=H_+'/out/';cv2.setNumThreads(1);N=240;W,H=1280,544;S=1.288
 def B(a,s):return cv2.GaussianBlur(a,(0,0),s)
@@ -54,12 +54,12 @@ def kocka(i):
     zo=.5+1.6*c[2]**2;qx=(c[0]+t*.018*zo*(c[3]-.3)+.006*np.sin(t*(1+c[4])+c[5]*6))%1*W;qy=(c[1]-t*.045*zo)%1*H;cv2.circle(P,(int(qx*8),int(qy*8)),int(8*(.5+.7*zo*c[5])),float((.35+.65*c[4])*(.6+.4*np.sin(t*5+c[5]*40))),-1,cv2.LINE_AA,3)
   P=B(P,.7)+.5*B(P,3);im+=P[...,None]*np.float32((.10,.42,1))*min(1,ex)*.9
   return np.uint8(np.clip(im,0,1)*255)
-def ir(i):d=O+'mech/szikla/';cv2.imwrite(d+'%04d.png'%(i+1),kocka(i));return i
+def ir(i):d=O+'mech/feltarul/';cv2.imwrite(d+'%04d.png'%(i+1),kocka(i));return i
 if __name__=='__main__':
   if sys.argv[1:]:
     L=[int(x) for x in sys.argv[1:]];c=3;M=np.zeros((((len(L)+2)//3)*272,1920,3),np.uint8)
     for j,i in enumerate(L):M[j//c*272:j//c*272+272,j%c*640:j%c*640+640]=cv2.resize(kocka(i),(640,272),interpolation=cv2.INTER_AREA)
     cv2.imwrite(O+'h.jpg',M)
   else:
-    os.makedirs(O+'mech/szikla',exist_ok=True)
+    os.makedirs(O+'mech/feltarul',exist_ok=True)
     with Pool(3) as p:list(p.imap(ir,range(N)))
