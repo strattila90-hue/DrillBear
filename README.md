@@ -36,6 +36,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.57 – front track repaired in the 3D view
+- **Walk around in 3D:** the rear end of the lowered front crawler track was pulled up to the armour collar. It now keeps its full shape.
+
 ## What's new in v8.56 – less memory churn while drilling
 - **Smoother drilling:** the rock debris around the drill head, the particles and the cave search create far less temporary data, so the browser has less to clean up. The picture is unchanged.
 
