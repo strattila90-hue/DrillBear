@@ -1,11 +1,14 @@
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
 # Az itch.io három csomagja: webes próba (.zip), Android (.apk, teljes játék), Windows (.zip, teljes játék).
-# Csak kézzel vagy az itch/BUILD fájl módosítására fut; nem készít nyilvános kiadást, a csomagok a futás mellékletei.
+# Csak kézzel vagy itch-* címkére fut; nem készít nyilvános kiadást, a csomagok a futás mellékletei.
 name: Itch build
 
 on:
   workflow_dispatch:
   push:
-    paths: ['itch/BUILD']
+    tags: ['itch-*']
 
 permissions:
   contents: read
@@ -22,6 +25,7 @@ jobs:
   demo:
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,9 +39,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: itch-demo-web, path: dist/*, if-no-files-found: error }
 
+  # Windows-gép kell: az önpróba a valódi .exe-t indítja el
   windows:
     needs: tests
     runs-on: windows-latest
+    timeout-minutes: 15
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
@@ -66,6 +72,7 @@ jobs:
   android:
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       PLAY_BUILD: '1'
       # minden futással nő, így az új változat a régire telepíthető

@@ -1,22 +1,28 @@
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
 # Önálló (offline) Android APK és iOS IPA készítése a játékból – Capacitor.
-# Automatikusan lefut, ha a main ágon változik a játék (vagy kézzel: Actions → "Mobile build" → Run workflow).
-# Minden main-futás GitHub Release-t készít (v<VER>-b<sorszám>), benne:
+# Csak kézzel (Actions → "Mobile build" → Run workflow, a main ágon) vagy v* címkére fut, a main-re érkező commitra NEM.
+# Amíg nem indítod el, a telefonos appok a régi változaton maradnak. Minden ilyen futás GitHub Release-t készít (v<VER>-b<sorszám>), benne:
 #   DrillBear-….apk és web-b<sorszám>.zip (kézi indításnál DrillBear-unsigned.ipa is) – a web-csomagot tölti le az app a Frissítés gombra.
 name: Mobile build
 
 on:
   workflow_dispatch:
+    inputs:
+      ios:
+        description: 'iOS-csomag is (macOS-gép, a legdrágább)'
+        type: boolean
+        default: false
   push:
     tags: ['v*']
-    branches: [main]
-    paths: ['index.html', 'ui/**', 'lang/**', 'assets/**', 'vendor/**', 'js/**', 'data/**', 'core/**', 'render/**', 'audio/**', 'medve/**', 'licenses.txt', 'manifest.webmanifest', 'icon*', 'tools/webfiles.js', 'sw.js', 'privacy.html', 'mobile/**', '.github/workflows/mobile.yml']
 
 permissions:
   contents: write
 
 concurrency:
   group: mobile-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   BUILD_NUMBER: ${{ github.run_number }}
@@ -32,6 +38,7 @@ jobs:
   web:
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       tag: ${{ steps.ver.outputs.tag }}
     steps:
@@ -88,6 +95,7 @@ jobs:
   android:
     needs: web
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       tag: ${{ steps.ver.outputs.tag }}
     env:
@@ -170,6 +178,7 @@ jobs:
   play:
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       PLAY_BUILD: '1'
       VERSION_CODE: ${{ github.run_number }}
@@ -212,11 +221,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: play, path: dist/* }
 
-  # Az iOS-csomag csak kézi indításra készül (Actions → "Mobile build" → Run workflow): a macOS-gép a legdrágább
+  # Az iOS-csomag csak kézi indításra, a bepipált „iOS-csomag is” mellett készül: a macOS-gép a legdrágább
   ios:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
     needs: android
     runs-on: macos-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1

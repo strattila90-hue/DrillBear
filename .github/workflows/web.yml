@@ -1,3 +1,6 @@
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
 # A weboldal (drillbear.vercel.app) védelme: a Vercel az `elo` ágat teszi ki, ezt pedig csak ez a feladat lépteti előre,
 # zöld tesztsor után. Hibás teszttel az oldal a régi, működő változaton marad. Az `elo` ágra kézzel ne tegyél fel semmit.
 name: Web release
@@ -5,15 +8,16 @@ name: Web release
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# sorban futnak; ha közben több változás is jött, elég a legújabbat kitenni
+# új push leállítja a korábbi futást: elég a legújabbat kitenni (az elo ág léptetése egyetlen hívás, félbe nem maradhat)
 concurrency:
   group: web-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   tests:
@@ -23,6 +27,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:

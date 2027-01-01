@@ -15,7 +15,7 @@ Minden `main`-re kerülő játékváltozásnál a GitHub Actions („Mobile buil
 A feltöltést a `mobile/release.js` végzi: a kiadás csak akkor lesz a „legfrissebb”, amikor az APK is fent van és ép, addig a fenti link és az appok az előző kiadást látják. Átmeneti GitHub-hibánál magától újrapróbálja; ha végleg elbukik, a hibás feladat újraindítható (Actions → Re-run failed jobs).
 
 ## Frissítés a játékon belül
-**Automatikusan:** induláskor (és visszatéréskor legfeljebb 6 óránként) az app a háttérben megnézi a legújabb kiadást, letölti az új `web-bN.zip` csomagot, és a **következő indításkor** azzal indul (játék közben nem szakít meg). Kézzel azonnal is lehet:
+**Automatikusan** (a csomagot előbb kézzel kell elkészíttetni: Actions → „Mobile build” → Run workflow a `main`-en, vagy `v*` címke): induláskor (és visszatéréskor legfeljebb 6 óránként) az app a háttérben megnézi a legújabb kiadást, letölti az új `web-bN.zip` csomagot, és a **következő indításkor** azzal indul (játék közben nem szakít meg). Kézzel azonnal is lehet:
 
 Menü → **Frissítés** gomb (rajta a verzió és a csomagszám, pl. `v5.18·12`):
 1. megnézi a GitHub legújabb kiadását (`releases/latest`),
