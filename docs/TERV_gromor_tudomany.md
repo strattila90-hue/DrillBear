@@ -49,6 +49,7 @@ A régi, szarvas-szemes sárkányfej sehol nem marad, a legendás könyvben sem.
 | Hely | Mi lesz | Állapot |
 |---|---|---|
 | Nyitófilm, a legendás könyv | metszet az új alakról, mindkét lapon (`tools/film3/lapok.py`) | kész |
+| Nyitófilm: az alvó kisváros | kimaradt (tulajdonosi döntés), a film végén közös poros szűrő: `tools/film3/poros.py` | kész |
 | Nyitófilm vége | sötét kristályhegy, amely belülről kigyullad | kész |
 | Átvezetők, zárófilm | az új stílusú filmekkel együtt | képes terv után |
 | Játék: lézerszkenner | a fej pontfelhője (`data/gmhead.js`) az új alakból; szempont nincs | jóváhagyásra vár |

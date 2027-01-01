@@ -28,8 +28,6 @@ if kind=='plate':
   if n=='field':z[:308]=np.median(z[:200]);z[308:]=np.median(z[308:],axis=1)[:,None]# az ég és a nap egyben mozog, a búza soronként egyenletesen
   z=gf(mf(z,9),3)
   if n in('konyv','fulke'):z=np.clip((z-z.min())/(z.max()-z.min()+1e-6),0,1)
-if kind=='varos':
-  V=[im('varos%d.png'%k) for k in range(5)];OFF=[1.35,1.95,2.55,3.15]
 SZ=n=='field'# a búza kockánként számolt, az ég áll; szálló pelyva a szélben
 if SZ:sky=im('t_szel100.png');CH=rng.random((150,6));fe=np.clip((np.arange(h)-226)/26,0,1)[:,None,None];gd=np.cumsum([.15+2.2*szel(q/24)+.5*szel(q/24)*np.sin(q/9) for q in range(N)])/24
 HG=im('heg_konyv.png') if n=='konyv' else None;b0=b if kind=='plate' else None
@@ -40,10 +38,6 @@ for i in range(N):
   if kind=='seq':
     a=np.clip(cv2.resize(seq(n,i+1),(w,h),interpolation=cv2.INTER_LANCZOS4).astype(float),0,1)
     if n in('gear','joint','roof','legs','head'):import mechfx;a=mechfx.fx(n,i,a)
-  elif kind=='varos':
-    a=V[0].copy()
-    for k,o in enumerate(OFF):a-=(V[k]-V[k+1])*(1-np.exp(-max(0,t-o)*3.6) if t>o else 0)
-    a=warp(a,zoom(1.02+.09*u,0,-10*u))
   else:
     if SZ:q=np.clip(cv2.resize(seq('field',i+1),(w,h-218),interpolation=cv2.INTER_LANCZOS4).astype(float),0,1);b=sky.copy();b[218:]=q;b=sky*(1-fe)+b*fe
     if HG is not None:
@@ -61,7 +55,7 @@ for i in range(N):
       if on:cv2.line(l,(int((px-ln)*8),int((py+ln*.13*np.sin(c[4]*9+t*3))*8)),(int(px*8),int(py*8)),float(on*(.35+.5*c[3])),1 if d_<1.2 else 2,cv2.LINE_AA,3)
     l=cv2.GaussianBlur(l,(0,0),.9);a=1-(1-a)*(1-np.clip(l,0,1)[...,None]*np.array((.95,.68,.38))*.75)
   # a föld hívása: lassú, dagadó remegés, nem ütés
-  c0={'szikla':8.45,'varos':.9}.get(n)
+  c0={'szikla':8.45}.get(n)
   if c0 and t>c0:q=t-c0;s=5.5*(q/.7)*np.exp(1-q/.7)*(1 if q<4 else 0);dy,dx=[int(round(s*(np.sin(q*w1)+.6*np.sin(q*w2+1))/1.6)) for w1,w2 in((38,61),(31,53))];a=np.pad(a,((20,20),(20,20),(0,0)),'edge')[20+dy:20+dy+h,20+dx:20+dx+w]
   a=P.post(np.clip(a,0,1),int(rng.integers(1e9)),i);f=1
   if fi:f*=sm(min(1,t/fi))

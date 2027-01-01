@@ -37,9 +37,6 @@ smp('page-turn',AT['konyv']+.02,.16,.1,.9,al=False)
 call(AT['muszer']+.45,.75);n=int(2.7*R);q=np.arange(n)/R;x=bp(rng.normal(0,1,n),1200,5200);put(x/x.std()*abs(np.sin(2*np.pi*4.6*q))*np.interp(q,[0,.5,1,2.7],[.15,.5,1,.05]),AT['muszer']+.55,.03)# a hívás és a mérő tolla
 n=int(4*R);x=bp(rng.normal(0,1,n),2200,6000);put(x/x.std()*env(n,.1,.1),AT['muszer'],.005)
 call(AT['muszer']+4.9,.55,3.2)# a legenda képére halkan felel a mély
-call(AT['varos']+.9,1.25)
-for k,s in enumerate((1.35,1.95,2.55,3.15)):smp('switch-industrial',AT['varos']+s+.05,.30-.03*k,(-.4,.3,-.1,.4)[k],(.72,.66,.7,.6)[k],b=1.8,out=.6);smp('switch-heater',AT['varos']+s+.05,.14,0,.55)# városrészenként lekapcsoló főkapcsolók
-wind(AT['varos'],AT['indit'],.022)
 # akna: a gép moraja távolodik a csendbe, légzés a sisakban, lehulló kavics
 s0=AT['akna'];n=int(16*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),150);y=bp(rng.normal(0,1,n),300,1100);f=np.exp(-q/5.5);put((x/x.std()*.09+y/y.std()*.022)*f*np.minimum(1,q/.5)*(.8+.2*np.sin(2*np.pi*4.6*q)),s0)
 for k in range(5):
@@ -62,8 +59,8 @@ else:
   for pan in(-.55,.55):x=lp(rng.normal(0,1,n),110);y=bp(rng.normal(0,1,n),160,520);put((x/x.std()*.075+y/y.std()*.022*(1+.5*np.sin(q*2.1+pan*5)))*v,s1,1,pan)
   for k in range(7):x=tex('electric-1',.5,lambda q:.9+.06*k,rng,.25,3.2,.12,lo=700);put(x*env(len(x),.02,.25)*.035,s1+3.4+k*.78,1,(-.6,.2,.6)[k%3])
   for k in range(5):smp(('break-rock','dig-1')[k%2],s1+4.4+k*.95,.05,(-.7,.5,0)[k%3],.55+.05*k,0,.9,lo=120,hi=3000,out=.5)# egymáson csúszó kristálylapok
-# ---- zene: 12 ütem a mezőtől a város végéig; a gépindítás zenéje a telepsnd.py-ban ----
-mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['indit']-M0)/12;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
+# ---- zene: 10 ütem a mezőtől a legendás könyv végéig; a gépindítás zenéje a telepsnd.py-ban ----
+mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['indit']-M0)/10;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
 PROG=[[[36,60,63,67],[36,60,63,68],[39,58,63,67],[35,59,62,67]],[[41,60,65,68],[36,60,63,67],[37,61,65,68],[31,59,62,67]]]
 ARP=[[0,1,2,1,3,1,2,1,0,1,2,1,3,2,1,2],[0,2,1,3,2,1,3,2,0,2,1,3,2,3,1,2]]
 TUNE=[[[0,0,12,67],[0,12,4,65],[1,0,16,63],[2,0,8,70],[2,8,8,67],[3,0,12,62],[3,12,4,59]],[[0,0,8,68],[0,8,8,72],[1,0,12,67],[1,12,4,63],[2,0,8,65],[2,8,8,68],[3,0,16,67]]]
@@ -76,9 +73,9 @@ def org(at,L,m,g,stop=((1,1),(2,.5),(3,.18),(4,.24),(6,.08),(8,.06)),a=.03,r=.18
     if hz(m)*k<9000:x+=b_*np.sin(2*np.pi*hz(m)*k*q+k*m+v*k*20)
   x*=np.minimum(1,q/a)*np.clip((L+r-q)/r,0,1)*g;mu[i:i+n,0]+=x*(1-.5*max(0,pan));mu[i:i+n,1]+=x*(1+.5*min(0,pan))
 FL=((1,1),(2,.22),(3,.06))
-lev=lambda b_:np.interp(b_,[0,3,6,9,10,12],[.45,.5,.75,.9,.8,.5])
+lev=lambda b_:np.interp(b_,[0,3,6,8,9,10],[.45,.5,.75,.9,.8,.5])
 org(M0+.4,BAR*4.6,67,.012,FL,2.5,2)# egyetlen hang a mező fölött
-for b_ in range(12):
+for b_ in range(10):
   c=PROG[b_//4%2][b_%4];s=M0+b_*BAR;g=lev(b_)
   if b_>=2:
     for m_ in c[1:]:org(s,BAR,m_,.011*g,FL if b_<12 else ((1,1),(2,.5),(4,.2)),.35 if b_<12 else .08,.5)
@@ -90,7 +87,7 @@ for b_ in range(12):
   if 8<=b_:
     for k in range(4):click(s+k*BAR/4,.34 if b_<16 else .45,3100,5,.4*(-1)**k)
 for f_,b0,tr,g in((TUNE,4,0,.015),(TUNE,8,0,.018)):
-  for b_,k,L,m_ in f_[b0//4%2]:org(M0+(b0+b_)*BAR+k*ST,L*ST*.97,m_+tr,g*lev(b0+b_),((1,1),(2,.55),(3,.2),(4,.3),(6,.1)),.04,.2)
+  for b_,k,L,m_ in f_[b0//4%2]:b0+b_<10 and org(M0+(b0+b_)*BAR+k*ST,L*ST*.97,m_+tr,g*lev(b0+b_),((1,1),(2,.55),(3,.2),(4,.3),(6,.1)),.04,.2)
 # a fülkében elhallgat: egyetlen kitartott hang; az indítás alatt mély lüktetés; a mélyben egy távoli akkord
 for m_ in(48,55,63):org(AT['akna']+5,8.5,m_,.007,FL,3,3)
 for m_ in(36,43,48):org(AT['szikla']+1,7.4,m_,.014,FL,3.5,.3)
