@@ -1,4 +1,4 @@
-/* MedveCore (MCORE) – a motor vékony kerete: egyetlen átadó felület a meglévő részekhez. Saját állapota, sora, másolata nincs:
+/* DensityCore (MCORE) – a motor vékony kerete: egyetlen átadó felület a meglévő részekhez. Saját állapota, sora, másolata nincs:
    minden hívás a meglévő objektumhoz megy, a hívás pillanatában. DOM nélkül, Node alatt is fut. Hiányzó résznél null, illetve hatástalan
    hívás (false), kivétel nélkül. A régi hívások (on, EV, Gov, Save, GFX) változatlanul élnek; új kód az MCORE-t használja. */
 (function(W){'use strict';

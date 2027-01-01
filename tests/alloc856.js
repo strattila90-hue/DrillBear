@@ -1,5 +1,5 @@
 'use strict';
-/* v8.56 (MedveCore 3/c): kevesebb foglalás fúrás közben – törmelékrajz (js/grind.js, render/crush.js), részecskeszínek (js/gfxfx.js), barlangmag (js/caves.js).
+/* v8.56 (DensityCore 3/c): kevesebb foglalás fúrás közben – törmelékrajz (js/grind.js, render/crush.js), részecskeszínek (js/gfxfx.js), barlangmag (js/caves.js).
    A kép nem változhat: a gyorsított számítás a régivel egyezik. */
 const fs=require('fs'),R=require('path').join(__dirname,'..')+'/',rd=f=>fs.readFileSync(R+f,'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{

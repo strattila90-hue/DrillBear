@@ -1,4 +1,4 @@
-/* DrillBear – a MedveCore-terv mérése (docs/TERV_medvecore.md). Playwright, fej nélküli Chromium. Fejlesztői eszköz, a játék nem tölti be.
+/* DrillBear – a DensityCore-terv mérése (docs/TERV_medvecore.md). Playwright, fej nélküli Chromium. Fejlesztői eszköz, a játék nem tölti be.
    Öt jelenet: felszin, m700, km3000, depo, muhely. Egy futás = új böngésző, rögzített véletlen, három külön szakasz, hogy a mérés ne torzítsa önmagát:
      A  képkockaidő és JS-munka, profilozó nélkül (--ms, alap 60 mp); mellette a ritka nagy munkák (HJOB.add) és a DLOG akadás-sorai
      B  modulonkénti saját idő a játék profilozójával (FPR, js/fprof.js) és fájlonként a V8 mintavételezőjével (--prof, alap 20 mp)

@@ -1,4 +1,4 @@
-/* MedveCore – hosszú képkockák a böngésző saját mérése szerint (LFRC, terv: docs/TERV_medvecore.md 3/0.). Tiszta szabályok, DOM nélkül.
+/* DensityCore – hosszú képkockák a böngésző saját mérése szerint (LFRC, terv: docs/TERV_medvecore.md 3/0.). Tiszta szabályok, DOM nélkül.
    A Chrome „long-animation-frame” bejegyzéséből (csak LONG.MS fölött jön) összegzi: mennyi volt a kód, a stílus és elrendezés, és melyik
    hívás volt a legnagyobb – érintéskezelő, időzítő, a rajzolás. Az utolsó LONG.N bejegyzés marad meg. Idő: ms, a performance.now() szerint. */
 (function(W){'use strict';if(!W.MCOREDATA)return;

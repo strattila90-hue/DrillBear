@@ -1,4 +1,4 @@
-# TERV – MedveCore (`MCORE`): mérés, keret, gyorsítás
+# TERV – DensityCore (`MCORE`): mérés, keret, gyorsítás
 
 **Állapot:** az 1. lépés (mérés), a 2. lépés (vékony keret) és a napló kiegészítése kiadva. A 3 (c) foglaláscsökkentés első része a v8.56-ban (lásd a dokumentum végén).
 
@@ -148,7 +148,7 @@ Valódi rajzolással, v8.45-ön ide jött még az ég hegyrétege és az épüle
 ### Felület
 | `MCORE` | Mit ad | Meglévő rész |
 |---|---|---|
-| `NAME`, `VERSION` | „MedveCore”, `1.0.0`; a játék verziójától független | – |
+| `NAME`, `VERSION` | „DensityCore”, `1.0.0`; a játék verziójától független | – |
 | `on`, `off` | feliratkozás, leiratkozás | `on`, `off` (`HK`) |
 | `emit(név, a, b)` | esemény küldése | `EV` |
 | `quality()` | a szabályozó | `Gov` |
@@ -226,7 +226,7 @@ A felvétel egyben marad, minden más munka képkockánként egy lépés. A Műh
 A lassított, videokártya nélküli gépen mért számok csak egymáshoz viszonyítva érvényesek; a telefonos értéket a következő napló adja. A kész képek egyeznek (átlagos eltérés 0,003 / 255 alatt, ugyanannyi, mint két egyforma futás közt). A Műhely képe a felszínen állva előre elkészül, így a lap nem üresen nyílik.
 
 ## Logó
-A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után, külön jóváhagyással kerülhet be.
+A `docs/densitycore/` készen áll, a játékba nincs bekötve. A 2. lépés után, külön jóváhagyással kerülhet be.
 
 ## Ami még hiányzik
 - **telefonos napló v8.47-en:** a mostani napló v8.46-os, több akadása azóta megszűnhetett;

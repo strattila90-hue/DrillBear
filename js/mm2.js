@@ -60,7 +60,7 @@ function html(){const o=data(),sb=SLOTS.act()==='x',up=MM2.upd,b=MMD.btn;
  <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.TESZT?TESZT.btn():''}${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
  <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div>${W.DEMOUI?DEMOUI.tag():''}</div>
  ${MMD.html(o.has?L('FOLYTATÁS','CONTINUE'):L('JÁTÉK KEZDÉSE','START PLAYING'),B)}
- <div class="m3f"><div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span><span class="m3eng" translate="no"><span>Medve<i>Core</i></span></span></div>${W.UPDU?UPDU.html():''}</div>
+ <div class="m3f"><div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span><span class="m3eng" translate="no"><span>Density<i>Core</i></span></span></div>${W.UPDU?UPDU.html():''}</div>
 </div>
 <div id="m3w"></div></div>`}
 
