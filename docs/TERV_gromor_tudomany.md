@@ -48,3 +48,7 @@ A folyékony vas átlátszatlan, ezért szabad szemmel senki nem láthatja. A k�
 - **Átvezetők és zárófilm:** már az új alakkal készülnek.
 - **Játék (külön lépésben):** a szkenneres találkozás pontfelhője, a pikkely képe és neve (kristálylap), a Tudás fül szövege 12 nyelven. A mentés és a szabályok nem változnak.
 - A `CLAUDE.md` „egyetlen, szarvas fej” szabálya úgy módosulna: a szarvas fej csak a régi könyvben és rajzokon szerepel, a valódi lény mindenhol az új alak.
+
+## Mintakép (a tulajdonos képe)
+
+`tools/film3/gromor_minta.jpg`: ez adja Gro'Mor kinézetét. A nyitófilm zárójelenete ebből készül (`tools/film3/mely.py`), a képen lévő kis gép helyén a film saját gépével (`melygep.py`). Próba: `docs/film3/gromor.mp4`.

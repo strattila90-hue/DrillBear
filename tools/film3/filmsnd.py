@@ -48,7 +48,12 @@ for k in range(5):
 for k in range(16):smp(('break-rock','dig-1','impactMining_000','land-dirt')[k%4],s0+rng.uniform(3,15.5),rng.uniform(.015,.06),rng.uniform(-.6,.6),rng.uniform(.8,1.5),0,.5,lo=250,out=.2)
 # szikla: mély tér, súrlódó pikkelyek, két ütés
 s1=AT['szikla'];n=int(10*R);q=np.arange(n)/R;x=lp(rng.normal(0,1,n),75);put(x/x.std()*.05*np.minimum(1,q/3),s1);n=int(2.6*R);x=bp(rng.normal(0,1,n),110,480);g_=(rng.random(n)>.9985)*rng.normal(0,1,n);y=bp(fftconvolve(g_,np.exp(-np.arange(1500)/260))[:n],180,1800);put((x/x.std()*.07+y/y.std()*.05)*env(n,.7,1),s1+6.2)
-call(s1+8.3,1.7,4.2)
+for k,(b_,g_) in enumerate(((1.45,.45),(3.05,.65),(4.65,.9))):call(s1+b_,g_,2.6,(-.2,.2,0)[k])# a fény minden hívásra felizzik a testén
+call(s1+8.0,1.7,4.2)
+n=int(10.5*R);q=np.arange(n)/R;v=np.interp(q,[0,2.6,5.6,8.4,10.5],[.03,.12,.75,1,0])# az izzó vas morajlása és a villámok sercegése a feltárulással együtt erősödik
+for pan in(-.55,.55):x=lp(rng.normal(0,1,n),110);y=bp(rng.normal(0,1,n),160,520);put((x/x.std()*.075+y/y.std()*.022*(1+.5*np.sin(q*2.1+pan*5)))*v,s1,1,pan)
+for k in range(7):x=tex('electric-1',.5,lambda q:.9+.06*k,rng,.25,3.2,.12,lo=700);put(x*env(len(x),.02,.25)*.035,s1+3.4+k*.78,1,(-.6,.2,.6)[k%3])
+for k in range(5):smp(('break-rock','dig-1')[k%2],s1+4.4+k*.95,.05,(-.7,.5,0)[k%3],.55+.05*k,0,.9,lo=120,hi=3000,out=.5)# egymáson csúszó kristálylapok
 # ---- zene: 12 ütem a mezőtől a város végéig; a gépindítás zenéje a telepsnd.py-ban ----
 mu=np.zeros((N,2));M0=AT['field'];BAR=(AT['indit']-M0)/12;ST=BAR/16;hz=lambda m:440*2**((m-69)/12)
 PROG=[[[36,60,63,67],[36,60,63,68],[39,58,63,67],[35,59,62,67]],[[41,60,65,68],[36,60,63,67],[37,61,65,68],[31,59,62,67]]]
@@ -81,6 +86,7 @@ for f_,b0,tr,g in((TUNE,4,0,.015),(TUNE,8,0,.018)):
 # a fülkében elhallgat: egyetlen kitartott hang; az indítás alatt mély lüktetés; a mélyben egy távoli akkord
 for m_ in(48,55,63):org(AT['akna']+5,8.5,m_,.007,FL,3,3)
 for m_ in(36,43,48):org(AT['szikla']+1,7.4,m_,.014,FL,3.5,.3)
+for j,(m_,g_) in enumerate(((24,.030),(36,.024),(43,.018),(48,.016),(55,.013),(60,.012),(64,.011),(67,.010))):org(AT['szikla']+3.0+j*.33,6.9-j*.33,m_,g_,FL,2.2,1.2)# a lény feltárul: az orgona rétegenként telik meg
 hall=[]
 for c in(0,1):
   q=np.arange(int(3.4*R))/R;r=np.random.default_rng(30+c);ir=lp(r.normal(0,1,len(q))*np.exp(-q*1.9),3800);ir/=np.sqrt((ir**2).sum());hall.append(mu[:,c]*1.0+.5*fftconvolve(mu[:,c],ir)[:N]+fx[:,c]+.2*fftconvolve(fx[:,c],ir)[:N])
