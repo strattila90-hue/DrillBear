@@ -2,10 +2,12 @@
    A hosszméretek, a szeletek és a mozgás rendje a játék adataiból jönnek (data/machskin.js JKT, core/gfx/jacket.js JKTC).
    A páncél nem lóghat túl a fúrófejen, ezért a gép bordáit az árnyaló a páncél alá süllyeszti; ami ennél magasabb, azt akkor húzza be, amikor a szelet ráér. */
 import * as T from '../vendor/three.medve.js';
+import { PINS, STEER } from './pose.js';
 
 export const PIVOT = 5.15;                                                   // a játék gép-métere + ennyi = a modell x-e (a csukló itt a 0)
 const R0 = 2.10, STEP = .018, SHEET = .012;                                  // a legbelső szelet sugara; szeletenként ennyivel kintebb (lemez + hézag); a lemez vastagsága
 const TOK = 2.18, COLLAR = 2.17, SKIN = 2.085, RIB = 2.33;                   // a tokok és a gallér sugara; a gép bordái ekkora sugáron belül maradnak; ami e fölött van, csak a szelet alatt húzódik be
+const EDGE = 2.0;                                                            // e sugár alatt a géptest változatlan; fölötte puhán tömörödik, de a SKIN-t sosem éri el
 const LAMELLA = .17, SEG = 40;                                               // a gallér lamelláinak átfedése (m); osztás a teljes körön
 
 /* íves lemez az a…b szakaszon, r belső sugárral és d vastagsággal, a w0…w1 szögek közt (0 a bal oldal, π/2 a tető); u, v: hely a kiterített anyagképen (span: a teljes hossz) */
@@ -31,19 +33,26 @@ export function shell(a, b, r, d, w0, w1, span) {
   g.setAttribute('uv', new T.BufferAttribute(new Float32Array(u), 2)); g.setIndex(new T.BufferAttribute(new Uint16Array(I), 1)); return g;
 }
 
-/* az árnyaló közös adatai: a hüvelyek élei (far, közép, orr) és a behúzás módja (1 nyitva, 2 zárás közben); a csukló szöge és a hajótest magassága */
+/* az árnyaló közös adatai: a hüvelyek élei (far, közép, orr) és a behúzás állása (0 kikapcsolva, 1 nyitva … 2 minden behúzva); a csukló szöge és a hajótest magassága */
 const U = { uLead: { value: new T.Vector4(0, 0, 0, 0) }, uAxis: { value: new T.Vector4(1, 0, 0, 0) } };
 const f3 = v => v.toFixed(3);
 const LOW = 2.6;                                                         // a gép alatt ennél távolabb a kiengedett futómű van: azt nem húzza be
-const TUCKED = D => { const P = x => f3(x + PIVOT), J = D.COL; return `
+/* a süllyesztett sugár: folytonos és sorrendtartó, ezért két egymás fölötti lap sosem kerül egy síkba; on: 1 = minden behúzva, 0 = a RIB-nél magasabb tárgyak a helyükön */
+const PRESS = `float press(float r, float on) { float t = max(0., r - ${f3(EDGE)}), p = min(r, ${f3(EDGE)}) + t * ${f3(SKIN - EDGE)} / (t + ${f3(SKIN - EDGE)}); return mix(p, r, (1. - on) * smoothstep(${f3(RIB)}, ${f3(RIB + .3)}, r)); }`;
+/* a kormányhengerek bakjai (1) a hengerekkel együtt mozdulnak: nyitott páncélnál a helyükön állnak, különben a csap mellől elcsúsznának (pose.js PINS) */
+const pin = (i, q) => f3(Math.atan2(PINS[i][q + 2], PINS[i][q + 1]));
+const SEAT = `float seat(float x, float y, float z) { float p = x > 0. ? ${f3(PINS[0][3])} : ${f3((PINS[0][0] + PINS[1][0]) / 2)}, q = x > 0. ? (z < 0. ? ${pin(1, 3)} : ${pin(0, 3)}) : (z < 0. ? ${pin(1, 0)} : ${pin(0, 0)}), u = max(abs(x - p) / .42, abs(atan(z, abs(y)) - q) / .2); return 1. - smoothstep(1., 1.35, u); }`;
+const TUCKED = D => { const P = x => f3(x + PIVOT), J = D.COL, S = D.SL; return `
 if (uLead.w > .5) {
   vec4 jw = modelMatrix * vec4(transformed, 1.); vec3 q = vec3(jw.x, -jw.z, jw.y - uAxis.z);
-  float a = uAxis.w * clamp((q.x - (${P(J[0])})) / ${f3(J[1] - J[0])}, 0., 1.), c = cos(a), s = sin(a);
-  vec3 l = vec3(c * q.x + s * q.y, c * q.y - s * q.x, q.z); float r = length(l.yz), m = ${f3(SKIN)};
-  if (l.x > ${P(D.X0)} && l.x < ${P(D.X1)}) {
-    bool on = l.x < ${P(D.TOK[0][1])} || (l.x > ${P(J[0])} && l.x < ${P(J[1])});
-    if (uLead.w > 1.5) on = on || l.z < 0. || l.x < uLead.x || (l.x > uLead.y && l.x < ${P(D.TOK[2][1])}) || (l.x > ${P(J[1])} && l.x < uLead.z);
-    if (r > m && (on || r < ${f3(RIB)}) && (l.z > 0. || r < ${f3(LOW)})) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
+  float a = uAxis.w * clamp((q.x - (${P(J[0])})) / ${f3(J[1] - J[0])}, 0., 1.), c = cos(a), s = sin(a), w = uLead.w - 1.;
+  vec3 l = vec3(c * q.x + s * q.y, c * q.y - s * q.x, q.z); float r = length(l.yz);
+  if (r > ${f3(EDGE)} && l.x > ${P(D.X0)} && l.x < ${P(D.X1)} && (l.z > 0. || r < ${f3(LOW)})) {
+    bool lid = l.x < uLead.x || (l.x > uLead.y && l.x < ${P(S[1].FIX)}) || (l.x > ${P(J[0])} && l.x < ${P(J[1])}) || (l.x > ${P(S[2].FIX)} && l.x < uLead.z);
+    bool tok = l.x > ${P(S[1].FIX)} && l.x < ${P(S[2].FIX)};
+    float k = lid ? 0. : seat(l.x, l.y, l.z), on = lid ? 1. : l.z < 0. || tok ? w : w * k;   // k: bak; zárás elején egészben húzódik be
+    l.yz *= mix(press(r, on), r, (1. - w) * k) / r;
+    q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition;
   }
 }`; };
 /* A kormányhengerek a pontonkénti behúzástól laposak lennének: saját anyagot kapnak, és egyben mozdulnak a páncél alá (pose.js steer).
@@ -64,7 +73,7 @@ export function tuck(model, D) {
     const was = m.onBeforeCompile, key = m.customProgramCacheKey();
     m.onBeforeCompile = s => {
       was.call(m, s); Object.assign(s.uniforms, U);
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uLead, uAxis;').replace('#include <project_vertex>', '#include <project_vertex>' + code);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uLead, uAxis;\n' + PRESS + '\n' + SEAT).replace('#include <project_vertex>', '#include <project_vertex>' + code);
     };
     m.customProgramCacheKey = () => 'behuz' + key;
   };
@@ -72,6 +81,13 @@ export function tuck(model, D) {
   model.nodes.hull.traverse(o => { if (!o.isMesh || o.material.userData.free) return; o.customDepthMaterial = dark; if (!seen.has(o.material)) { seen.add(o.material); add(o.material); } });
   return seen;
 }
+
+/* a gallér i. lamellája: a lemez belső sugara, a szegély belső sugara és vastagsága; a páros lamellák a páratlanok alatt futnak, a szegélyük is */
+const lamella = i => { const o = i % 2, r = COLLAR + (o ? .012 : -.012); return { r, b: r + .006, d: o ? .023 : .014 }; };
+/* a két vezetősín szögtartománya: a belső élük kicsit a szeletek széle alá ér */
+const rails = (a, w) => [[a - w, a + .012], [Math.PI - a - .012, Math.PI - a + w]];
+/* a fargyűrű támaszai a géptest végén: hat sugárirányú acéllap [szög (rad), külső sugár]; a tetőn a betolt szeletek alatt végződnek, oldalt és alul a gyűrűt tartják */
+const struts = a0 => [66, 114, 18, 162, -66, -114].map(g => { const a = g * Math.PI / 180; return [a, a > a0 && a < Math.PI - a0 ? SKIN : TOK]; });
 
 /* -> {set(k), pose(yaw, hull), face, steel} ; k: 0 = nyitva … 1 = zárva */
 export function jacket(model, D, C, mat) {
@@ -85,14 +101,15 @@ export function jacket(model, D, C, mat) {
   // ami mindig a helyén áll: a három tok, az orrgyűrű, a két vezetősín
   const back = node(N.hull, 'tokF'), nose = node(N.front, 'tokO'), [F, K, O] = D.TOK;
   put(back, coat, P(F[0]), P(F[1]), TOK, SHEET, RING); for (const x of F) put(back, steel, P(x) - .05, P(x) + .05, TOK - .03, .065, RING);
+  for (const [a, q] of struts(a0)) { const x = P(F[1]); put(back, steel, x - .17, x, 1.3, q - 1.3, [a - .018, a + .018]); put(back, steel, x - .21, x + .04, q - .035, .035, [a - .05, a + .05]); }
   put(back, coat, P(K[0]), P(K[1]), TOK, SHEET, ROOF); put(back, steel, P(K[0]) - .04, P(K[0]) + .05, TOK - .02, .05, ROOF);
   put(nose, coat, P(O[0]), P(O[1]), TOK, SHEET, ROOF); put(nose, steel, P(O[1]) - .05, P(O[1]) + .04, TOK - .02, .05, ROOF);
   put(nose, steel, P(D.NOSE[0]), P(D.NOSE[1]), TOK - .05, .05, BAND);
-  const w = D.RAIL / 2.1; for (const e of [a0 - w, Math.PI - a0]) { put(back, steel, P(F[1]), P(K[1]), R0 - .01, .05, [e, e + w]); put(nose, steel, P(O[0]), P(D.NOSE[0]), R0 - .01, .05, [e, e + w]); }
+  for (const e of rails(a0, D.RAIL / 2.1)) { put(back, steel, P(F[1]), P(K[1]), R0 - .01, .05, e); put(nose, steel, P(O[0]), P(D.NOSE[0]), R0 - .01, .05, e); }
 
   // a gallér lamellái a kanyarral fokozatosan elfordulnak
   const n = D.LAM[3], J = [P(D.COL[0]), P(D.COL[1])], step = (J[1] - J[0]) / n;
-  const lam = Array.from({ length: n }, (_, i) => { const o = node(N.hull, 'lamella' + i), h = step / 2 + LAMELLA / 2, at = J[0] + (i + .5) * step, r = COLLAR + (i % 2 ? .012 : -.012); put(o, coat, -h, h, r, SHEET, RING, at); put(o, steel, h - .06, h, r + .01, .025, RING); return o; });
+  const lam = Array.from({ length: n }, (_, i) => { const o = node(N.hull, 'lamella' + i), h = step / 2 + LAMELLA / 2, at = J[0] + (i + .5) * step, q = lamella(i); put(o, coat, -h, h, q.r, SHEET, RING, at); put(o, steel, h - .06, h, q.b, q.d, RING); return o; });
 
   // a szeletek: a tok melletti a legkülső; a far első szelete viszi a zárógyűrűt
   const cut = D.SL.map((s, i) => Array.from({ length: s.N }, (_, j) => {
@@ -106,7 +123,7 @@ export function jacket(model, D, C, mat) {
   function set(v) {
     if (v === k) return; k = v; C.lead(D, v, lead);
     cut.forEach((q, i) => q.forEach((o, j) => { o.matrix.makeTranslation(C.shift(D, i, j, v), 0, 0); o.matrixWorldNeedsUpdate = true; }));
-    U.uLead.value.set(P(lead[0]), P(lead[1]), P(lead[2]), v > 0 ? 2 : 1);
+    const w = Math.min(1, v / STEER.BY); U.uLead.value.set(P(lead[0]), P(lead[1]), P(lead[2]), 1 + w * w * (3 - 2 * w));
   }
   set(0);
   return { set, face: [coat], steel, pose(y, h) { U.uAxis.value.set(1, 0, h, y); for (let i = 0; i < n; i++) { lam[i].matrix.copy(a.makeRotationZ(y * (i + .5) / n)).multiply(b.makeTranslation(J[0] + (i + .5) * step, 0, 0)); lam[i].matrixWorldNeedsUpdate = true; } } };
