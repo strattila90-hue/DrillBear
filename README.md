@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.65 – smoother switching between screens
+- **Back to drilling without a stutter:** the tube gauges at the edge of the picture are kept instead of being rebuilt every time you return.
+- **Depot opens more evenly:** its large background pictures are prepared one per frame instead of all at once.
+
 ## What's new in v8.64 – sparks go out where they should
 - **No more stray glowing lines in the rock:** sparks and grit that had already died out stayed on the screen and slid along when you zoomed. Now they disappear.
 
