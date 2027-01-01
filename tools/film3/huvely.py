@@ -114,6 +114,13 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
       b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[b.verts[i] for i in np.flatnonzero(KI)],context='VERTS');b.to_mesh(o.data);b.free()
   def tart_(p,n_):e=bpy.data.objects.new(n_,None);bpy.context.collection.objects.link(e);e.parent=p;e.matrix_parent_inverse=p.matrix_world.inverted();e.matrix_basis=HV;return e# z fölfelé, a gép tengelyén
   hull,front=tart_(hull,'hv_h'),tart_(front,'hv_f')
+  bpy.context.view_layer.update();ZS={}# a tetőajtó a saját (lelapított) külső éle körül fordul: a zsanér nem maradhat a régi magasságban, mert a nyitott szárny a levegőben lógna
+  for o in T:
+    if not o.name.startswith(('roofd','mcov')):continue
+    w=np.concatenate([_co(c)@np.array(c.matrix_world)[:3,:3].T+np.array(c.matrix_world)[:3,3] for c in o.children if c.type=='MESH']);p=o.matrix_world.translation;sg=1 if p.y>0 else -1;e_=w[sg*w[:,1]>(sg*w[:,1]).max()-.03]
+    d=V((0,sg*(sg*e_[:,1]).max()-p.y,e_[:,2].max()-p.z));ZS[o.name]=((o.parent.matrix_world@o.matrix_parent_inverse).to_3x3().inverted()@d,o.matrix_basis.to_quaternion());print('ZSANER',o.name,[round(x,3) for x in d])
+  def zsan(o):
+    if o.name in ZS:d,q0=ZS[o.name];o.location+=d-(o.matrix_basis.to_quaternion()@q0.inverted())@d
   ac=femk('hv_acel',(.150,.132,.118),.22,wear=(.34,.24,.15));sl=femk('hv_szelet',(.235,.200,.172),.16,.8,wear=(.42,.29,.17));sr=femk('hv_rez',(.50,.27,.095),.12,1.2,1,(.80,.55,.26));vil=femk('hv_sin',(.21,.19,.17),.12,1.5,1,(.45,.40,.34));MS=[ac,sr,sl,vil,B['rear.001'].data.materials['hazard'] if 0 else None];hz=bpy.data.materials.new('hv_csik');hz.use_nodes=True;t=hz.node_tree;b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');g=t.nodes.new('ShaderNodeUVMap');g.uv_map='UVMap';w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=1.15;w.bands_direction='DIAGONAL';w.inputs['Distortion'].default_value=.15;c=t.nodes.new('ShaderNodeValToRGB');c.color_ramp.interpolation='CONSTANT';c.color_ramp.elements[0].color=(.018,.017,.016,1);c.color_ramp.elements[1].position=.5;c.color_ramp.elements[1].color=(.42,.20,.015,1);t.links.new(g.outputs[0],w.inputs[0]);t.links.new(w.outputs[0],c.inputs[0]);t.links.new(c.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.55;MS[4]=hz
   ak=bpy.data.materials.new('hv_akna');ak.use_nodes=True;b=next(q for q in ak.node_tree.nodes if q.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(.045,.040,.036,1);b.inputs['Roughness'].default_value=.55;b.inputs['Metallic'].default_value=.6
   for (nv_,x0,x1,y_),al,pr in zip(NYIL,(-.0,-.25,.6),(hull,hull,front)):# az emelőakna belülről: bordás falak, sárgaréz vezetősínek
@@ -159,7 +166,7 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
   for f in range(1,n+1):
     rr,kk=r(f),k(f)
     for o in T:
-      tart(o,rr)
+      tart(o,rr);zsan(o)
       for p in('location','rotation_quaternion','scale'):o.keyframe_insert(p,frame=f)
     for i,j,o in S:o.location.x=edge(i,j,kk)-SL[i][0]-SL[i][1]*(j+1)*SL[i][3];o.keyframe_insert('location',frame=f)
     c=ss((kk-.93)/.07) if not callable(getattr(k,'zar',None)) else k.zar(f)
