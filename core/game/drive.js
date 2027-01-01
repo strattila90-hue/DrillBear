@@ -10,6 +10,8 @@ const DRVC={NG,NT,
  speed(g,hv){const k=D.GEAR[g|0];if(!fin(k))return 1;if(k<=1)return k;return 1+(k-1)*(fin(hv)?Math.max(0,Math.min(1,hv)):1)},
  /* v8.10: a sebességszorzó dt mp múlva, ha most k és a cél to (a lépésköztől független, zárt képlet) */
  ramp(k,to,dt){const Z=D.START;if(!fin(to)||to<0)return 1;if(!(dt>=0)||dt>Z.UP_S)return to;k=fin(k)?Math.max(Z.V0,k):Z.V0;if(k>=to)return Math.max(to,k-Z.DEC*dt);const q=Z.A0/Z.A1;return Math.min(to,(k+q)*Math.exp(Z.A1*dt)-q)},
+ /* v8.69: fékezés (ÁLL): a szorzó dt mp múlva, nulláig; hibás vagy hosszú lépésnél (felzárkózás) a gép már áll */
+ brake(k,dt){if(!(dt>=0)||dt>D.START.UP_S||!fin(k)||!(k>0))return 0;return Math.max(0,k-D.BRAKE.DEC*dt)},
  // a méterenkénti fogyasztás szorzója a sebességszorzóból
  fuel(k){return fin(k)&&k>1?1+D.DRAG_K*(k*k-1):1},
  radius(s){return D.TURN_R[Math.max(0,Math.min(NT-1,s|0))]},

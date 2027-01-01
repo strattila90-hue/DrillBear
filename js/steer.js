@@ -24,7 +24,7 @@ const STEER={mode:0,el:null,
   try{toast(r===3?L('{i:target} Itt nem fér el a sávváltás – válassz másik pontot.','{i:target} The lane change does not fit here – pick another point.'):L('{i:target} Koppints egy sávra a gép előtt: eddig a pontig áll át, és megy tovább.','{i:target} Tap a lane ahead of the machine: it changes over by that point and keeps going.'))}catch(e){}return 5},
  // egyszeri útmutató az első indulásnál, illetve az első föld alatti kanyarnál (mentésben: S.sth bitjei)
  hint(){try{const s=S.depth<=.5,p=W.ARC&&ARC.pl,b=s&&W.JOY&&JOY.g>0?1:!s&&p&&p.sg>=0?2:0;if(!b||(S.sth|0)&b)return;S.sth=(S.sth|0)|b;
-  toast(b===1?L('{i:arc} Három sebesség: ugyanaz a nyíl újra gyorsít, az ellenkező lassít.','{i:arc} Three speeds: the same arrow again speeds up, the opposite one slows down.'):L('{i:arc} Enyhe kanyar – nyomd meg újra ugyanazt a nyilat, ha szűkebben fordulnál.','{i:arc} Gentle turn – press the same arrow again to turn tighter.'))}catch(e){}},
+  toast(b===1?L('{i:arc} Három sebesség: ugyanaz a nyíl újra gyorsít, az ellenkező lassít, az ÁLL megállít.','{i:arc} Three speeds: the same arrow again speeds up, the opposite one slows down, STOP halts.'):L('{i:arc} Enyhe kanyar – nyomd meg újra ugyanazt a nyilat, ha szűkebben fordulnál.','{i:arc} Gentle turn – press the same arrow again to turn tighter.'))}catch(e){}},
  // ---- rajz (js/gridnav.js draw hívja) ----
  draw(x,V){const K=V.K,cx=V.cx,cy=V.cy,rx=V.rx,ry=V.ry,g=W.GRIDDATA;if(!(K>0)||!(S.depth>0))return;const ga=x.globalAlpha,lw=x.lineWidth;
   // a kézi kanyar hátralévő útja

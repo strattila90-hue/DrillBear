@@ -48,6 +48,15 @@
 .cdk .joy.kpad .kpB.on{color:#07240a;background:radial-gradient(70% 58% at 50% 44%,rgba(230,255,214,.7),rgba(150,240,120,.3) 58%,transparent 76%),radial-gradient(130% 120% at 50% 50%,transparent 60%,rgba(6,40,8,.6) 100%),linear-gradient(180deg,rgba(96,214,74,.72),rgba(28,120,28,.8)),var(--tx-brs,#4fb040);
  box-shadow:0 5px 0 #17430f,0 5px 0 1px #061604,0 0 14px rgba(124,255,106,.5),inset 0 1.5px 0 rgba(238,255,228,.85),inset 0 -2px 3px rgba(10,60,8,.6)}
 .cdk .joy.kpad .kpB.on.dn{transform:translateY(5px);box-shadow:0 0 0 1px #061604,0 0 14px rgba(124,255,106,.5),inset 0 3px 6px rgba(10,60,8,.7)}
+/* v8.69: a felszínen guruló gépnél a FEL helyén piros ÁLL (js/joy.js rolls) */
+.cdk .joy.kpad .kpB>.kpS{display:none}
+.cdk .joy.kpad .kpB.stp>b:not(.kpS),.cdk .joy.kpad .kpB.stp>span:not(.kpS){display:none}
+.cdk .joy.kpad .kpB.stp>b.kpS{display:flex;filter:drop-shadow(0 1px 1px rgba(70,5,5,.8))}
+.cdk .joy.kpad .kpB.stp>b.kpS .icn{fill:currentColor;stroke-width:2}
+.cdk .joy.kpad .kpB.stp>span.kpS{display:block;text-shadow:0 1px 1px rgba(70,5,5,.8)}
+.cdk .joy.kpad .kpB.stp{color:#fff1e6;background:radial-gradient(70% 58% at 50% 40%,rgba(255,196,170,.55),rgba(255,120,90,.16) 58%,transparent 76%),radial-gradient(130% 120% at 50% 50%,transparent 60%,rgba(70,4,4,.6) 100%),linear-gradient(180deg,rgba(232,66,46,.86),rgba(150,22,18,.9)),var(--tx-brs,#c8372a);
+ box-shadow:0 5px 0 #560b08,0 5px 0 1px #1a0403,0 0 14px rgba(255,80,50,.5),inset 0 1.5px 0 rgba(255,225,205,.8),inset 0 -2px 3px rgba(80,5,5,.6)}
+.cdk .joy.kpad .kpB.stp.dn{transform:translateY(5px);box-shadow:0 0 0 1px #1a0403,0 0 14px rgba(255,80,50,.5),inset 0 3px 6px rgba(80,5,5,.75)}
 
 /* ---- FÚRÁS: két üvegablak ---- */
 .cdk .c-drl{display:flex;flex-flow:column nowrap;align-items:stretch;gap:4px}
