@@ -1,7 +1,7 @@
 # (a gép először a telephely napkeltéjében látszik: a csarnok, a régi hajnal és a fülke kimaradt, mert ismétlés volna)
 # A nyitófilm vágókönyve: jelenet, hossz (mp), kép. seq: kiszámolt kockák, plate: rétegelt álló kép kameramozgással, varos: soronként kialvó ablakok, ind: a gépindítás (inkep.py), off: fekete
 SEG=[('ki0','off',.8),('ful','seq',6.6),('field','plate',9),('konyv','plate',7.5),('muszer','seq',8),('varos','varos',6.4),
- ('indit','ind',2798/24),('akna','seq',16),('ki2','off',.6),('szikla','seq',10),('ki3','off',2.4)]
+ ('indit','ind',2856/24),('akna','seq',16),('ki2','off',.6),('szikla','seq',10),('ki3','off',2.4)]
 AT={};t=0
 for n,k,d in SEG:AT[n]=t;t+=round(d*24)/24
 DUR=t

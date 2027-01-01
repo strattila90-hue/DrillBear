@@ -3,7 +3,7 @@ from telep import *
 import telep,time,huvely
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
 FPS=24;s=None;UPD=[]
-FULL=dict(n1=((1,92),),n2=((1,24),),z1=((28,46),),z2=((1,44),),z3=((1,46),),k2=((36,72),(104,140)),k7=((12,42),),k8=((1,104),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
+FULL=dict(n1=((1,92),),n2=((1,108),),z1=((1,72),),z2=((1,44),),z3=((1,46),),k2=((36,72),(104,140)),k7=((12,42),),k8=((1,104),),k9=((20,96),),k10=((1,168),),k12=((80,112),),k13=((150,162),),k14=((1,192),),k6=((1,54),(82,190)),trafo=((1,96),),pult=((34,82),),start=((26,72),))# itt minden kocka kell: gyors mozgás
 def film(name,n,ups,test=()):
   global s
   s.frame_start=1;s.frame_end=n;s.render.fps=24;s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG';D=OUT+'mech/'+name+'/';os.makedirs(D,exist_ok=True)
@@ -203,7 +203,7 @@ def k14(t):
   for v in b.data.vertices:v.co*=1+.35*noise.noise(v.co*1.6)
   Q=[]
   for i in range(420):
-    a=rg.uniform(0,math.tau);k=rg.uniform(.02,.10)*(.7+.6*rg.random());o=bpy.data.objects.new('r',b.data);o.scale=(k,k*rg.uniform(.6,1),k*rg.uniform(.6,1));s.collection.objects.link(o);Q.append((o,a,rg.uniform(C,C+36) if i<330 else rg.uniform(C,n),rg.uniform(1.0,3.4),rg.uniform(2.0,6.2),rg.uniform(26,44),rg.uniform(-9,9)))
+    a=rg.uniform(0,math.tau);k=rg.uniform(.02,.10)*(.7+.6*rg.random());o=bpy.data.objects.new('r',b.data);o.scale=(k,k*rg.uniform(.6,1),k*rg.uniform(.6,1));s.collection.objects.link(o);Q.append((o,a,rg.uniform(C,C+36) if i<330 else rg.uniform(C,n),rg.uniform(.8,2.6),rg.uniform(1.4,4.6),rg.uniform(24,36),rg.uniform(-9,9)))
   def u(f):
     g=0 if f<C else ss((f-C)/70)**.7;R.scale=(1,1,max(.001,g));R.location=(0,0,0);R.hide_render=f<C
     for o,a,t0,vr,vz,L,w in Q:
@@ -215,12 +215,14 @@ def k14(t):
 def n1(t):
   n=92;k=lambda f:1-min(1,max(0,(f-18)/68));k.zar=lambda f:1-ss((f-7)/8)
   bas(n,hv=(1,k),spp=14,exp=.5,shake=lambda f:.012*(math.exp(-abs(f-19)/3)+math.exp(-abs(f-86)/3))+.0025*(18<f<86));sky(-150,5,9,1.15);lamps(0,0);light('AREA',(-7,-7,9),(-5,0,5.6),420,(1,.70,.45),2.5);ck(n,((-1.7,-4.6,8.0),(-5.3,-.2,5.55)),((-1.0,-5.2,8.2),(-5.2,-.1,5.5)),31,4,am=.012);film('n1',n,[],t)
+# a tető szerkezete: előbb a két ajtószárny nyílik ki, utána emeli ki az ollós emelő a kazánt; befelé fordított sorrendben (r: 1 bent … 0 kint)
+def emel(u):return 1-.20*ss(u/.30) if u<.30 else .80*(1-ss((u-.30)/.70))
 def n2(t):
-  n=76;bas(n,hv=(lambda f:1-min(1,max(0,(f-5)/60)),0),spp=14,exp=.45,shake=lambda f:.003+.012*math.exp(-abs(f-66)/3));sky(-155,5,9,1.1,glow=(.2,1));lamps(0,0);haze(.001);ck(n,((-10.6,-7.4,5.4),(-5.0,0,6.1)),((-10.2,-7.9,5.0),(-5.0,0,6.6)),33,5.6,am=.02);film('n2',n,[],t)
+  n=108;bas(n,hv=(lambda f:emel((f-5)/94),0),spp=14,exp=.48,shake=lambda f:.003+.010*math.exp(-abs(f-33)/2)+.014*math.exp(-abs(f-99)/3));sky(-150,5,9,1.15);lamps(0,0);light('AREA',(-8,-6,10),(-5.6,0,5.4),420,(1,.70,.45),2.5);ck(n,((-9.1,-2.7,8.9),(-5.6,-.1,5.35)),((-9.9,-4.9,7.3),(-5.3,0,6.2)),31,4.5,am=.014);film('n2',n,[],t)
 def dokk(n,hv,ex,sh,**q):bas(n,pos=lambda f:(xe,0,0),hv=hv,spp=14,exp=ex,shake=sh);sky(-150,4.2,9,1.15);lamps(0,1,2500);follow();armk()(0)
 ZK=lambda f:min(1,max(0,(f-3)/70))# a szeletek útja a z2 első kockájától; a z3 a 44. kockánál folytatja
 def z1(t):
-  n=46;dokk(n,(lambda f:min(1,max(0,(f-1)/42)),0),.45,lambda f:.012);ck(n,((xe-11.6,-6.9,7.6),(xe-4.6,0,6.3)),((xe-11.0,-7.2,7.9),(xe-4.4,0,5.9)),33,5.6,am=.02);film('z1',n,[],t)
+  n=72;dokk(n,(lambda f:emel(1-min(1,max(0,(f-3)/66))),0),.48,lambda f:.010+.02*math.exp(-abs(f-48)/2)+.02*math.exp(-abs(f-69)/2));light('AREA',(xe-8,-6,10),(xe-5.6,0,5.4),420,(1,.70,.45),2.5);ck(n,((xe-9.9,-4.6,7.7),(xe-5.3,0,6.0)),((xe-9.3,-3.1,8.3),(xe-5.6,-.1,5.5)),31,4.5,am=.014);film('z1',n,[],t)
 def z2(t):
   n=44;k=lambda f:ZK(f);k.zar=lambda f:0;dokk(n,(1,k),.5,lambda f:.010+.02*math.exp(-abs(f-4)/2));light('AREA',(xe-6,-7,9),(xe-5,0,5.6),420,(1,.70,.45),2.5);ck(n,((xe-9.3,-2.9,7.05),(xe-5.6,-.35,5.75)),((xe-8.7,-3.1,7.1),(xe-4.7,-.35,5.7)),28,4,am=.014,shake=lambda f:.003);film('z2',n,[],t)
 def z3(t):

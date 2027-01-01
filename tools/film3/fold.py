@@ -95,16 +95,12 @@ if sh=='akna':# a járat alján, felfelé nézve: az ég fénykörré zsugorodik
   for j in range(m+1):
     z=-j*.5*(1+j/500)
     for i in range(n):
-      a=i/n*math.tau;q=V((math.cos(a)*1.6,math.sin(a)*1.6,z*.35));r=2.55+.42*noise.fractal(q,1,2,4)+.07*math.sin(z*5.2+a);vs.append((math.cos(a)*r,math.sin(a)*r,z))
+      a=i/n*math.tau;q=V((math.cos(a)*1.6,math.sin(a)*1.6,z*.35));r=2.42+.13*noise.fractal(q*2.2,1,2,5)+.05*math.sin(z*7+a*2)# kerek furat a fej csavarvonalas nyomával;vs.append((math.cos(a)*r,math.sin(a)*r,z))
   for j in range(m):
     for i in range(n):a=j*n+i;b=j*n+(i+1)%n;fs.append((a,b,b+n,a+n))
   me=bpy.data.meshes.new('ak');me.from_pydata(vs,[],fs);me.shade_smooth();me.materials.append(rk);bpy.context.collection.objects.link(bpy.data.objects.new('ak',me))
   sk,_=mat('eg',(0,0,0),1,0,(.5,.68,1),3.5);bpy.ops.mesh.primitive_circle_add(radius=30,fill_type='NGON',location=(0,0,14));bpy.context.object.data.materials.append(sk)
   light('AREA',(0,0,10),(0,0,-50),7000,(.7,.8,1),6)
-  tb,_=mat('fa',(.1,.055,.025),.8)
-  for z in range(-3,-60,-6):
-    for a in range(6):
-      bpy.ops.mesh.primitive_cylinder_add(radius=.11,depth=2.75,location=(2.3*math.cos(a*1.047),2.3*math.sin(a*1.047),z),rotation=(math.pi/2,0,a*1.047));bpy.context.object.data.materials.append(tb)
   cm=cam((.5,-.3,-2),(.1,0,40),22);l1=light('POINT',(.9,.7,-3),None,90,(1,.52,.2),.2);l2=light('POINT',(-.8,-.7,-3),None,130,(1,.4,.14),.2);l1.parent=l2.parent=None
   Z=[(1,-2)]+[(int(1+(PK-1)*u),-2-300*u**2.3) for u in(.12,.25,.37,.5,.62,.75,.87,1)]
   for f,z in Z:

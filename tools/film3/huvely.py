@@ -53,6 +53,7 @@ class Epit:# egy alkatrész hálója több anyaggal
     me=bpy.data.meshes.new(n);me.from_pydata(s.v,[],s.f);u=me.uv_layers.new(name='UVMap');u.data.foreach_set('uv',np.array(s.uv,np.float32).ravel());me.polygons.foreach_set('material_index',s.m);[me.materials.append(m) for m in ms];me.validate();me.update()
     import bmesh;b=bmesh.new();b.from_mesh(me);bmesh.ops.recalc_face_normals(b,faces=b.faces);b.to_mesh(me);b.free();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.parent=par;o.location=at
     me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.set_sharp_from_angle(angle=.6);return o
+NYIL=(('rear.001',-7.08,-4.43,.66),('rear.001',-3.13,-1.87,.36),('front.001',2.79,3.47,.585))
 def _co(o):co=np.empty(len(o.data.vertices)*3,np.float32);o.data.vertices.foreach_get('co',co);return co.reshape(-1,3)
 def rakd(n,r=lambda f:0,k=lambda f:0):
   """n kocka; r(f): a tető tartozékai (0 kint … 1 behúzva); k(f): a szeletek (0 tokban … 1 zárva). A gép alaphelyzetében, a bas() elején hívandó. Vissza: szótár az objektumokkal"""
@@ -60,19 +61,30 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
   def tart(o,q):q=18+56*min(1,max(0,q));i=min(166,int(q));u=q-i;o.matrix_basis=m4([a+(b-a)*u for a,b in zip(J[o.name][i],J[o.name][i+1])])
   T=[B[q] for q in TETO if q in B and q in J]
   for o in T:o.animation_data_clear();o.rotation_mode='QUATERNION';tart(o,1)
-  bpy.context.view_layer.update();HV=Mx.Translation(V((0,0,hull.matrix_world.translation.z)));HI=HV.inverted();sk=[];src=hull
-  KG=np.linspace(0,1,200);LE=[np.array([P(edge(i,SL[i][2]-1,q)) for q in KG]) for i in range(3)]
+  bpy.context.view_layer.update();HV=Mx.Translation(V((0,0,hull.matrix_world.translation.z)));HI=HV.inverted();src=hull
   def sub(o):
     for c in o.children:
       if c.name in('drill','slits') or c.name.startswith('hv'):continue
       yield c;yield from sub(c)
+  import bmesh
+  for nv_,hx0,hx1,hy in NYIL:# valódi nyílás a tetőajtók alatt: a fedélzet, a keret és a mennyezet lemeze is ki van vágva
+    o=B[nv_];M=np.array(HI@o.matrix_world);MI=Mx(np.linalg.inv(M).tolist());o.data=o.data.copy() if o.data.users>1 else o.data;b=bmesh.new();b.from_mesh(o.data);hz0=1.55;L3=MI.to_3x3().inverted().transposed().to_4x4()
+    def fc():
+      q=Mx(M.tolist());out=[]
+      for f_ in b.faces:
+        w_=[q@v.co for v in f_.verts]
+        if max(v.x for v in w_)>hx0 and min(v.x for v in w_)<hx1 and max(v.y for v in w_)>-hy and min(v.y for v in w_)<hy and max(v.z for v in w_)>hz0:out.append(f_)
+      return out
+    for p_,n_ in(((hx0,0,0),(1,0,0)),((hx1,0,0),(1,0,0)),((0,-hy,0),(0,1,0)),((0,hy,0),(0,1,0))):
+      g=fc();g=list({*g,*[e for f_ in g for e in f_.edges],*[v for f_ in g for v in f_.verts]});bmesh.ops.bisect_plane(b,geom=g,plane_co=MI@V(p_),plane_no=(MI.to_3x3()@V(n_)).normalized(),dist=1e-5)
+    q_=Mx(M.tolist());kd=[f_ for f_ in fc() if (lambda c:hx0<c.x<hx1 and abs(c.y)<hy and c.z>hz0)(q_@f_.calc_center_median())];bmesh.ops.delete(b,geom=kd,context='FACES');b.to_mesh(o.data);b.free();print('NYILAS',nv_,len(kd))
   for o in list(sub(src)):
     if o.type!='MESH' or not len(o.data.vertices):continue
     mozgo=any(p in T for p in [o,*[q for q in (o.parent,o.parent.parent if o.parent else None,o.parent.parent.parent if o.parent and o.parent.parent else None) if q]])
     M=np.array(HI@o.matrix_world);co=_co(o);q=co@M[:3,:3].T+M[:3,3];x,y,z=q.T;R=np.hypot(y,z);te=z>math.sin(A0-.05)*R;be=(x>P(X0))&(x<P(NOSE[0]))&(R>LAP)
     if not (be&(te|((x>P(COL[0]))&(x<P(COL[1])))|(x<P(TOK[0][1])))).any():continue
     mindig=be&((x<P(TOK[0][1]))|((x>P(COL[0]))&(x<P(COL[1])))|(te&(((x>P(TOK[1][0]))&(x<P(TOK[1][1])))|((x>P(TOK[2][0]))&(x<P(TOK[2][1]))))))|(be&te&(R<RIB))
-    if mozgo:mindig[:]=False
+    ajto_=o.name.startswith(('roofd','mcov'));mindig=be&te if ajto_ else (mindig&False if mozgo else mindig|(be&te))# fém nem gyűrődik: minden borda eleve olyan lapos, hogy a szelet elférjen fölötte
     MI=np.linalg.inv(M)
     if o.name.startswith('cyl'):# kormányhenger: egyben kerül beljebb a gallér alá
       c_=q[:,1:].mean(0);c_/=np.hypot(*c_);h=q.copy();u_=R.max()-SKIN+.02;h[:,1:]-=c_*u_;h=(h@MI[:3,:3].T+MI[:3,3]).astype(np.float32);o.data=o.data.copy();o.data.vertices.foreach_set('co',h.ravel());o.data.update();continue
@@ -85,28 +97,37 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
         bb=[mn[i]-.06,mxx[i]+.06];ch=[c for c in cs if (c[0]<bb[1]).all() and (c[1]>bb[0]).all()];cs=[c for c in cs if not any(c is d for d in ch)]
         for c in ch:bb=[np.minimum(bb[0],c[0]),np.maximum(bb[1],c[1])]
         cs.append(bb)
-      le_=np.zeros(len(x))
-      for a_,b_ in cs:
-        g_=[i for i in np.flatnonzero(jo) if (mn[i]>=a_-.05).all() and (mxx[i]<=b_+.05).all()];w_=np.isin(lb,g_);d_=(z[w_&te]-np.sqrt(np.maximum(.2,1.96**2-y[w_&te]**2))).max();le_[w_]=np.maximum(le_[w_],d_);print('SULLYED',np.round(a_,2),np.round(b_,2),len(g_),round(float(d_),2))
-      w_=le_>0;be&=~w_;mindig&=~w_;h=q.copy();h[:,2]-=le_;h=h@MI[:3,:3].T+MI[:3,3];o.shape_key_add(name='alap') if o.data.users==1 and 0 else None;SU=(o,w_,h)
-    else:SU=None
-    kes=be&te&~mindig;h=q.copy();f=np.minimum(SKIN,LAP+(R-LAP)*.30)/np.maximum(R,1e-6)# a bordák nem vágódnak le, csak laposabbak lesznek
+      le_=np.zeros(len(x));ki=np.zeros(len(x),bool)
+      for a_,b_ in cs:# a gombaszellőző mindig leeresztve áll; a tető merev kapaszkodói és csonkjai nem férnének a páncél alá: nincsenek
+        g_=[i for i in np.flatnonzero(jo) if (mn[i]>=a_-.05).all() and (mxx[i]<=b_+.05).all()];w_=np.isin(lb,g_);d_=(z[w_&te]-np.sqrt(np.maximum(.2,1.96**2-y[w_&te]**2))).max()
+        if len(g_)>10:le_[w_]=d_
+        else:ki|=w_
+      w_=(le_>0)|ki;be&=~w_;mindig&=~w_;h=q.copy();h[:,2]-=le_;h=(h@MI[:3,:3].T+MI[:3,3]).astype(np.float32);co=np.where((le_>0)[:,None],h,co).astype(np.float32)
+      import bmesh;o.data=o.data.copy();o.data.vertices.foreach_set('co',co.ravel());KI=ki
+    else:KI=None
+    h=q.copy();f=np.minimum(SKIN,LAP+(R-LAP)*.30)/np.maximum(R,1e-6)# a bordák nem vágódnak le, csak laposabbak
     h[:,1]*=f;h[:,2]*=f;h=h@MI[:3,:3].T+MI[:3,3]
     if o.data.users>1:o.data=o.data.copy()
     if mindig.any():co=np.where(mindig[:,None],h,co).astype(np.float32);o.data.vertices.foreach_set('co',co.ravel());o.data.update()
-    if SU:o.shape_key_add(name='alap');K=o.shape_key_add(name='sullyed');K.data.foreach_set('co',np.where(SU[1][:,None],SU[2],co).astype(np.float32).ravel());sk.append((K,-1))
-    if o.name.startswith(('roofd','mcov')):# tetőajtó: becsukódva, egyben simul a fedélzetbe, mielőtt a szeletek elindulnak
-      if kes.any():o.shape_key_add(name='alap');K=o.shape_key_add(name='simul');K.data.foreach_set('co',np.where(kes[:,None],h,co).astype(np.float32).ravel());sk.append((K,-2))
-      continue
-    if kes.any():# magas tárgy: akkor húzódik a páncél alá, amikor a szelet ráér
-      kk=np.full(len(x),.0);fa=x<P(-10.2);mi=(x>=P(-10.2))&(x<P(TOK[1][0]));no=x>P(COL[1])
-      kk[fa]=np.interp(x[fa]-.12,LE[0],KG);kk[mi]=np.interp(-x[mi]-.12,-LE[1],KG);kk[no]=np.interp(x[no]-.12,LE[2],KG);o.data.shape_keys or o.shape_key_add(name='alap');b=np.clip((kk*7).astype(int),0,6)
-      for j in range(7):
-        s_=kes&(b==j)
-        if s_.any():K=o.shape_key_add(name='be%d'%j);K.data.foreach_set('co',np.where(s_[:,None],h,co).astype(np.float32).ravel());sk.append((K,j/7))
+    if KI is not None and KI.any():
+      b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();bmesh.ops.delete(b,geom=[b.verts[i] for i in np.flatnonzero(KI)],context='VERTS');b.to_mesh(o.data);b.free()
   def tart_(p,n_):e=bpy.data.objects.new(n_,None);bpy.context.collection.objects.link(e);e.parent=p;e.matrix_parent_inverse=p.matrix_world.inverted();e.matrix_basis=HV;return e# z fölfelé, a gép tengelyén
   hull,front=tart_(hull,'hv_h'),tart_(front,'hv_f')
   ac=femk('hv_acel',(.150,.132,.118),.22,wear=(.34,.24,.15));sl=femk('hv_szelet',(.235,.200,.172),.16,.8,wear=(.42,.29,.17));sr=femk('hv_rez',(.50,.27,.095),.12,1.2,1,(.80,.55,.26));vil=femk('hv_sin',(.21,.19,.17),.12,1.5,1,(.45,.40,.34));MS=[ac,sr,sl,vil,B['rear.001'].data.materials['hazard'] if 0 else None];hz=bpy.data.materials.new('hv_csik');hz.use_nodes=True;t=hz.node_tree;b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');g=t.nodes.new('ShaderNodeUVMap');g.uv_map='UVMap';w=t.nodes.new('ShaderNodeTexWave');w.inputs['Scale'].default_value=1.15;w.bands_direction='DIAGONAL';w.inputs['Distortion'].default_value=.15;c=t.nodes.new('ShaderNodeValToRGB');c.color_ramp.interpolation='CONSTANT';c.color_ramp.elements[0].color=(.018,.017,.016,1);c.color_ramp.elements[1].position=.5;c.color_ramp.elements[1].color=(.42,.20,.015,1);t.links.new(g.outputs[0],w.inputs[0]);t.links.new(w.outputs[0],c.inputs[0]);t.links.new(c.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.55;MS[4]=hz
+  ak=bpy.data.materials.new('hv_akna');ak.use_nodes=True;b=next(q for q in ak.node_tree.nodes if q.type=='BSDF_PRINCIPLED');b.inputs['Base Color'].default_value=(.045,.040,.036,1);b.inputs['Roughness'].default_value=.55;b.inputs['Metallic'].default_value=.6
+  for (nv_,x0,x1,y_),al,pr in zip(NYIL,(-.0,-.25,.6),(hull,hull,front)):# az emelőakna belülről: bordás falak, sárgaréz vezetősínek
+    vs=[];fs=[]
+    def hb(x,y,z,d):k=len(vs);vs.extend((x+a*d[0]/2,y+b_*d[1]/2,z+c*d[2]/2) for c in(-1,1) for a,b_ in((-1,-1),(1,-1),(1,1),(-1,1)));fs.extend(tuple(k+i for i in q) for q in((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)))
+    zt=1.90 if pr is hull else 1.64;h_=zt-al;zc=(zt+al)/2
+    for q in(-1,1):
+      hb((x0+x1)/2,q*(y_+.02),zc,(x1-x0+.08,.03,h_));hb((x0 if q<0 else x1)+q*.02,0,zc,(.03,y_*2,h_))
+      for i in range(max(2,int((x1-x0)/.33))):hb(x0+.12+i*.33,q*(y_+.002),zc,(.05,.02,h_))
+      for z in(zt-.02,zt-.45,zt-.9):
+        if z>al:hb((x0+x1)/2,q*(y_+.0),z,(x1-x0,.024,.05))
+    me=bpy.data.meshes.new('hv_ak');me.from_pydata(vs,[],fs);me.materials.append(ak);o=bpy.data.objects.new('hv_akna',me);bpy.context.collection.objects.link(o);o.parent=pr
+    if al==0:
+      for x in(x0+.10,x1-.10):
+        l=bpy.data.objects.new('hv_fény',bpy.data.lights.new('hv_f','POINT'));l.data.energy=9;l.data.color=(1,.52,.2);l.data.shadow_soft_size=.05;bpy.context.collection.objects.link(l);l.parent=pr;l.location=(x,.56,1.15)
   back=Epit();nose=Epit();F,Kk,O=TOK
   back.iv(P(F[0]),P(F[1]),TK,SH,RING);[back.iv(P(x)-.05,P(x)+.05,TK-.03,.065,RING,1) for x in F];[back.sor(P(x),RING,TK+SH,.17,q=.026,h=.012) for x in(F[0]+.12,F[1]-.12)]
   for E,(a,b_),q in((back,Kk,Kk[0]),(nose,O,O[1])):E.iv(P(a),P(b_),TK,SH,ROOF);E.iv(P(q)-.045,P(q)+.045,TK-.02,.05,ROOF,1);[E.sor(P(x),ROOF,TK+SH,.17,q=.026,h=.012) for x in(a+.13,b_-.13)]
@@ -142,6 +163,5 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     for i,j,o in S:o.location.x=edge(i,j,kk)-SL[i][0]-SL[i][1]*(j+1)*SL[i][3];o.keyframe_insert('location',frame=f)
     c=ss((kk-.93)/.07) if not callable(getattr(k,'zar',None)) else k.zar(f)
     for o in ZR:o.location.x=-.16*(1-c);o.keyframe_insert('location',frame=f)
-    for K,a in sk:K.value=ss((rr-.9)/.1) if a==-2 else ss((rr-.35)/.5) if a<0 else ss((kk-a+.10)/.10) if a>0 else ss(kk/.03);K.keyframe_insert('value',frame=f)
     if f==1 and all((r(g),k(g))==(rr,kk) for g in(2,n//2,n)):break
   return dict(szelet=S,zar=ZR)

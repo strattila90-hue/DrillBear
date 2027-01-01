@@ -67,11 +67,15 @@ def kapocs(s,g):# a négy rézkapocs sorban becsapódik (vagy kiugrik)
   boom(s,.30*g,60,.08)
 smp('hiss-1',T('n1',3),.10,-.2,.75,al=False);kapocs(T('n1',9),.9);pancel(T('n1',18),T('n1',87),lambda q:1-min(1,q*24/68),1,0)
 s=T('n1',86);smp('car_trunk-slam',s,.30,-.3,.5);smp('impact-metal',s,.26,.3,.55,b=1.8,out=.7);boom(s,.6,46,.2);smp('hiss-4',s+.08,.12,.2,.7,al=False)
-a,b=T('n2',4),T('n2',66);smp('lever-1',a,.24,-.2,.5);smp('door-creak',a+.05,.10,-.2,.55,.1,1.0,al=False);bed('garage_door-open',a+.25,b,.034,lambda q:.62+.12*q/2,lambda q:1,-.1,.25,.25,.5,a=.5,b=6.8);bed('generator-1',a+.2,b,.016,lambda q:.75+.1*q,lambda q:1,.2,.25,.25,.4,a=.2,b=4.4);bed('hiss-1',a+.4,b,.010,lambda q:.7,lambda q:1,.4,.3,.3,.3,lo=900)
-for f,p,q in((22,-.3,.62),(40,.3,.7),(54,0,.58)):smp('ratchet-wrench',T('n2',f),.10,p,q,.35,.9);smp('lever-2',T('n2',f),.10,p,q)
-smp('impact-metal',b,.32,-.1,.6,b=1.8,out=.7);smp('lock-latch',b+.02,.34,-.1,.6);boom(b,.45,50,.15);smp('hiss-2',b+.1,.14,-.2,.65,al=False)
-a,b=T('z1',2),T('z1',43);bed('garage_door-open',a,b,.050,lambda q:.80-.12*q/2,lambda q:1,-.1,.15,.15,.5,a=.5,b=6.8);bed('generator-1',a,b,.022,lambda q:.85-.12*q,lambda q:1,.2,.15,.2,.4,a=.2,b=4.4);smp('hiss-4',a,.26,-.2,.62,al=False);smp('door-creak',a+.5,.10,.1,.5,.1,1.1,al=False)
-for f,g in((30,.7),(43,1)):s=T('z1',f);smp('car_trunk-slam',s,.36*g,-.15,.55);smp('gate-metal',s,.22*g,.1,.62,.5,1.6,out=.5);boom(s,.5*g,52,.14)
+# tetőajtók, utána az ollós emelő (telepfilm.py emel()): n2 5–33 ajtó, 33–99 emelés; z1 3–49 süllyedés, 49–69 ajtó
+def emelo(a,b,r,g,p=-.1):bed('garage_door-open',a,b,.046*g,lambda q:r*(1+.10*q/(b-a)),lambda q:1,p,.18,.2,.5,a=.5,b=6.8);bed('generator-1',a-.1,b+.05,.021*g,lambda q:r*1.1,lambda q:1,.2,.2,.25,.4,a=.2,b=4.4);bed('hiss-1',a+.1,b,.010*g,lambda q:.7,lambda q:1,.4,.3,.3,.3,lo=900)
+def ajtok(a,b,be):
+  smp('lever-1',a,.26,-.2,.5);smp('lock-latch',a,.26,.1,.62);bed('door-creak',a+.05,b,.060,lambda q:.46+.10*np.sin(q*2.1),lambda q:.3+.7*abs(np.sin(q*2.6)),-.2,.08,.15,.5,hi=4500);bed('generator-1',a,b,.016,lambda q:.7,lambda q:1,.2,.1,.15,.4,a=.2,b=4.4)
+  for d_,p,g in((0,-.3,1),(.07,.3,.8)):smp('car_trunk-slam',b+d_,(.44 if be else .26)*g,p,.52);smp('gate-metal',b+d_,(.26 if be else .18)*g,p,.60,.5,1.8,out=.6);boom(b+d_,(.55 if be else .3)*g,54,.13,p)
+ajtok(T('n2',5),T('n2',33),0);a,b=T('n2',35),T('n2',99);emelo(a,b,.62,.9)
+for f,p,q in((48,-.3,.62),(64,.3,.7),(80,0,.58)):smp('ratchet-wrench',T('n2',f),.10,p,q,.35,.9);smp('lever-2',T('n2',f),.10,p,q)
+smp('impact-metal',b,.36,-.1,.56,b=1.8,out=.7);smp('lock-latch',b+.02,.36,-.1,.6);boom(b,.5,50,.15);smp('hiss-2',b+.1,.15,-.2,.65,al=False)
+smp('hiss-4',T('z1',2),.26,-.2,.62,al=False);emelo(T('z1',3),T('z1',49),.80,1.15);s=T('z1',49);smp('car_trunk-slam',s,.26,-.1,.55);boom(s,.35,52,.12);ajtok(T('z1',51),T('z1',69),1)
 pancel(T('z2',3),T('z3',29),lambda q:min(1,q*24/70),1.7,1)
 s=T('z3',29);smp('impact-metal',s,.62,0,.52,b=2.6,out=1.0);smp('car_trunk-slam',s,.55,-.1,.46);smp('gate-metal',s,.40,.2,.5,.5,2.2,out=.8);smp('clang-3',s,.12,.1,.5,hi=1800);boom(s,1.0,44,.3);kapocs(T('z3',34),1.5);smp('hiss-1',T('z3',38),.24,-.2,.55,al=False)
 # ---- áram: késes kapcsoló, ív, mágneskapcsolók, trafózúgás ----
@@ -115,7 +119,7 @@ for k in np.flatnonzero(np.diff(np.floor(pr))>0):boom(b0+.14+k/R,.22+.22*k/n,54,
 for f in(4,11):boom(T('k8',f),.7,58,.1);smp('hiss-3',T('k8',f),.10,0,.6,out=.3,al=False);smp('break-rock',T('k8',f),.16,0,.6,b=.4,hi=900)# félrerobbanások
 # ---- motor: lassú, nehéz járás ----
 end=D;m=lambda k,f=0:T(k,f)-ig
-RP=[(0,300),(.16,1500),(.5,1050),(1.6,540),(m('k9'),520),(m('k10'),520),(m('k10',12),700),(m('k10',40),860),(m('k11'),820),(m('k11',140),620),(m('k11',170),470),(m('k12',90),560),(m('k12',100),470),(m('z1'),470),(m('z1',10),640),(m('z3',28),640),(m('z3',36),490),(m('k13',12),470),(m('k13',24),760),(m('k13',150),800),(m('k14'),560),(m('k14',30),900),(m('k14',64),1300),(m('k14',70),980),(m('k14',130),1240),(end-ig,1320)]
+RP=[(0,300),(.16,1500),(.5,1050),(1.6,540),(m('k9'),520),(m('k10'),520),(m('k10',12),700),(m('k10',40),860),(m('k11'),820),(m('k11',140),620),(m('k11',170),470),(m('k12',90),560),(m('k12',100),470),(m('z1'),470),(m('z1',10),620),(m('z3',28),640),(m('z3',36),490),(m('k13',12),470),(m('k13',24),760),(m('k13',150),800),(m('k14'),560),(m('k14',30),900),(m('k14',64),1300),(m('k14',70),980),(m('k14',130),1240),(end-ig,1320)]
 LD=[(0,.9),(.2,1),(.9,.5),(2,.38),(m('k9'),.36),(m('k10',12),.45),(m('k10',30),.85),(m('k11'),.7),(m('k11',165),.3),(m('k12',92),.45),(m('k13'),.3),(m('k13',24),.62),(m('k14'),.4),(m('k14',60),.75),(m('k14',68),1),(end-ig,1)]
 VO=[(0,1),(m('k9')-.02,.9),(m('k9'),.5),(m('k10')-.02,.55),(m('k10'),1),(m('k11')-.02,1),(m('k11'),.62),(m('k12')-.02,.6),(m('k12'),.95),(m('z1')-.02,.9),(m('z1'),.6),(m('z2')-.02,.6),(m('z2'),.42),(m('k13')-.02,.42),(m('k13'),.6),(m('k14')-.02,.65),(m('k14'),1),(end-ig,1.1)]# közelség képenként
 # valódi felvételek (traktor, nagy dízel, generátor, gőzmozdony), a fordulat szerint változó sebességgel; a hengerek üteme lüktetteti őket
@@ -190,10 +194,11 @@ def bars(s0,n,B,lv,arp,bass,tune):
       for b_,k,L_,m_ in TUNE:
         if b_+o==b:org(s+k*B/16,L_*B/16*.97,m_+(12 if o>tune else 0),.021*g,PR,.04,.2)
 B1=(T('k6')-1.0)/17;bars(.6,17,B1,lambda b:np.interp(b,[0,5,12,16],[.28,.42,.62,.4]),4,3,99);org(.6+17*B1,3.2,60,.004,FL,.3,3)
-Z0=T('k8',20);B2=(end-Z0)/22;bars(Z0,22,B2,lambda b:np.interp(b,[0,3,6,13,18,21],[.62,.72,.95,1.05,1.3,1.6]),1,0,4)
-for b in range(6,22):
-  for k in range(4 if b>=18 else 2):boom(Z0+(b+k/(4 if b>=18 else 2))*B2,.35+.03*(b-6),50,.12)
+exec(open(os.path.dirname(os.path.abspath(__file__))+'/telepzene.py').read())
 # ---- keverés ----
+if os.environ.get('MERES'):# zene és zörej aránya képenként, a zene külön fájlban
+  for n,k in L:i,j=int(A[n]*R),int((A[n]+k/24)*R);print('ARANY',n,*[round(20*np.log10(1e-6+np.sqrt((x[i:j]**2).mean())),1) for x in(mus*1.15,bus)])
+  w=wave.open('zene.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes(np.int16(np.clip(mus/abs(mus).max()*.9,-1,1)*32767).tobytes());w.close()
 o=[];wi=np.zeros(N)
 for a,b in IN:wi[int(a*R):int(b*R)]=1
 wi=np.convolve(wi,np.ones(900)/900,'same')
