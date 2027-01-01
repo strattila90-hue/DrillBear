@@ -639,7 +639,7 @@ Rules for every workflow:
 4. macOS and Windows runners only when Linux cannot do the job.
 5. The same test does not run twice on the same code.
 
-Until the lock is lifted, do not wait for a green CI: report the results of local tests. Update this notice once the lock is gone.
+Until the lock is lifted, do not wait for a green CI: report the results of local tests. Update this notice once the lock is gone. What to do, step by step (in Hungarian): [docs/FOLYTATAS.md](docs/FOLYTATAS.md).
 
 ## Contributing
 Bug reports, ideas and pull requests are welcome – see [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are a good place to start.

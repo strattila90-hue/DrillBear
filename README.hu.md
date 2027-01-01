@@ -117,7 +117,7 @@ Szabályok minden workflow-ra:
 4. macOS- és Windows-gép csak akkor, ha Linuxon nem megy.
 5. Ugyanaz a teszt ne fusson kétszer ugyanarra a kódra.
 
-A zárolás feloldásáig ne várj zöld CI-re: a helyi tesztek eredményét kell jelenteni. Feloldás után ezt a figyelmeztetést frissíteni kell.
+A zárolás feloldásáig ne várj zöld CI-re: a helyi tesztek eredményét kell jelenteni. Feloldás után ezt a figyelmeztetést frissíteni kell. A teendők sorrendben: [docs/FOLYTATAS.md](docs/FOLYTATAS.md).
 
 ## Közreműködés
 Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRIBUTING.md](CONTRIBUTING.md). A `good first issue` címkéjű feladatok jó kezdőpontok.
