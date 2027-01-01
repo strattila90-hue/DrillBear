@@ -18,4 +18,8 @@ t('hibás bekötés, nem függvény hallgató, hibázó hangforrás: nem ront el
 t('a js/base.js nélkül is elindul a játék',()=>{const g=boot({skip:['js/base.js']}),M=g.sb.MCORE;eq(M.save(),null);eq(M.quality(),null);eq(M.has('events'),false);eq(M.on('x',()=>{}),false)});
 t('az MCORE nélkül is elindul a játék',()=>{const g=boot({skip:FILES});ok(!g.sb.MCORE);g.T.go('R');eq(g.T.S.st,'R')});
 t('a motor nem nyúl DOM-hoz; a fájlok szerepelnek a listákban, sorrendben',()=>{ok(!/document|localStorage|navigator|requestAnimationFrame|canvas/i.test(rd(FILES[1])));const h=rd('index.html'),s=rd('sw.js');let p=h.indexOf('<script src="js/base.js"');for(const f of FILES){const i=h.indexOf('<script src="'+f+'"');ok(i>p,f);p=i;ok(s.includes("'"+f+"'"),f)}ok(rd('.github/workflows/mobile.yml').includes("'core/**'"))});
+t('logó: induláskor beágyazva (külön letöltés nélkül), a főmenü alján kicsiben; a kép a forrással azonos és a gyorsítótárban van',()=>{
+ const b=rd('ui/theme/boot.css'),m=/url\("data:image\/svg\+xml,([^"]+)"\)/.exec(b);ok(m,'beágyazott logó');eq(decodeURIComponent(m[1]).replace(/'/g,'"'),rd('docs/medvecore/logo-on-dark.svg').trim().replace(/'/g,'"'));ok(/bootHide 0s 9s/.test(b)&&/bootShow 0s 9s/.test(b));
+ eq(rd('assets/logo/medvecore.svg'),rd('docs/medvecore/mark.svg'));ok(rd('sw.js').includes("'assets/logo/medvecore.svg'"));
+ ok(/class="m3eng" translate="no"><span>Medve<i>Core<\/i>/.test(boot().sb.MM2.html()));ok(/\.m3eng::before\{[^}]*medvecore\.svg/.test(rd('ui/screens/mainmenu.css')))});
 };
