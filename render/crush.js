@@ -24,11 +24,12 @@ const CRSH={
  grain(i,o){const G=D.GRAIN,u=(ph*(G.V0+G.V1*h(i))+h(i+1))%1,a=om*(1-.35*u)*(i%7?1:.8)+h(i+2)*TAU,sn=Math.sin(a),f=Math.cos(a)>0?1:0,e=Math.abs(sn);
   o[0]=u*G.S_MAX;o[1]=G.D0+h(i+3)*G.D1*(1-.5*u);o[2]=sn;o[3]=f;o[4]=G.R0+h(i+4)*h(i+5)*G.R1;o[5]=cl(u*9,0,1)*cl((1-u)*6,0,1)*(f?.2+.8*e*e*e:e*e*e*e);return o},
  O:new Float64Array(6),
- draw(x,P,cont,b,K,q,rt,ts){CRSH.upd(ts,rt);const I=CRSH.get(b);if(!I)return false;const A=D.PAD,G=D.GRAIN,Z=D.SHEET,O=CRSH.O;
+ // M: a gép méteres rendszeréből a képre vivő átalakítás hat száma (js/grind.js mat)
+ draw(x,M,cont,b,K,q,rt,ts){const m0=M[0],m1=M[1],m2=M[2],m3=M[3],m4=M[4],m5=M[5];CRSH.upd(ts,rt);const I=CRSH.get(b);if(!I)return false;const A=D.PAD,G=D.GRAIN,Z=D.SHEET,O=CRSH.O;
   const n=A.N[q]||A.N[1],w=ph*A.V*n%1;
-  for(let sg=-1;sg<2;sg+=2)for(let i=0;i<=n;i++){const u=(i+w)/(n+1),s=u*A.S_MAX,c=cont(sg*Math.max(s,.001)),R=A.R0+(A.R1-A.R0)*Math.min(1,s),p=P(c[0]+c[2]*A.OFF,c[1]+c[3]*A.OFF),r=R*K;x.globalAlpha=A.A*cl(u*8+.35,0,1)*cl((1-u)*4,0,1);x.drawImage(I.p,p[0]-r,p[1]-r,r*2,r*2)}
-  const m=G.N[q]||G.N[1];for(let i=0;i<m;i++){CRSH.grain(i,O);const c=cont(O[2]<0?-O[0]:O[0]),e=Math.abs(O[2]),p=P(c[0]+c[2]*O[1],(c[1]+c[3]*O[1])*e),r=Math.max(1.1,O[4]*K*1.3);if(!(O[5]>.02))continue;x.globalAlpha=O[5];
-   x.drawImage(I.c,((i+(om*1.7+i)*2|0)%Z.ROT)*Z.PX,(i%Z.KIND)*Z.PX,Z.PX,Z.PX,p[0]-r,p[1]-r,r*2,r*2)}
+  for(let sg=-1;sg<2;sg+=2)for(let i=0;i<=n;i++){const u=(i+w)/(n+1),s=u*A.S_MAX,c=cont(sg*Math.max(s,.001)),R=A.R0+(A.R1-A.R0)*Math.min(1,s),pa=c[0]+c[2]*A.OFF,pb=c[1]+c[3]*A.OFF,r=R*K;x.globalAlpha=A.A*cl(u*8+.35,0,1)*cl((1-u)*4,0,1);x.drawImage(I.p,m0+m2*pa+m4*pb-r,m1+m3*pa+m5*pb-r,r*2,r*2)}
+  const m=G.N[q]||G.N[1];for(let i=0;i<m;i++){CRSH.grain(i,O);if(!(O[5]>.02))continue;const c=cont(O[2]<0?-O[0]:O[0]),e=Math.abs(O[2]),pa=c[0]+c[2]*O[1],pb=(c[1]+c[3]*O[1])*e,r=Math.max(1.1,O[4]*K*1.3);x.globalAlpha=O[5];
+   x.drawImage(I.c,((i+(om*1.7+i)*2|0)%Z.ROT)*Z.PX,(i%Z.KIND)*Z.PX,Z.PX,Z.PX,m0+m2*pa+m4*pb-r,m1+m3*pa+m5*pb-r,r*2,r*2)}
   x.globalAlpha=1;return true}
 };
 W.CRSH=CRSH;

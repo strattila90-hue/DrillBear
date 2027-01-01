@@ -98,8 +98,8 @@ A.bellows=function(x,b){const hx=D.HX,H=D.BEL_H,r=D.CUT_R-hx-.06,f=D.CUT_F-hx+.0
  // külső perem
  x.strokeStyle=C.line;x.lineWidth=.07;for(let sd=-1;sd<=1;sd+=2){x.beginPath();for(let i=0;i<=8;i++){const q=b*(1-i/8),d=r+(f-r)*i/8,a=hx+d*Math.cos(q)-sd*H*Math.sin(q),y=d*Math.sin(q)+sd*H*Math.cos(q);if(i)x.lineTo(a,y);else x.moveTo(a,y)}x.stroke()}};
 /* a teljes új szerelvény a testen; tl: a test megemelése a lánctalpon (js/tbm.js) */
-/* v8.20: a páncélhüvely alól csak a fedetlen rész, zárva csak a kitolt fékpofa látszik (render/jacket.js) */
-A.hw=function(x,b,tl){if(W.JKT&&JKT.v()>0)JKT.hw(x,b,tl);else A.hw0(x,b,tl)};
+/* v8.55: ha a páncél a gépen van, a kormányhengerek az ő képén vannak, itt csak a fékpofák rajzolódnak (render/jacket.js) */
+A.hw=function(x,b,tl){if(W.JKT&&JKT.up())JKT.hw(x,b,tl);else A.hw0(x,b,tl)};
 A.hw0=function(x,b,tl){x.save();if(tl)x.translate(0,-tl);x.lineJoin='round';A.shield(x,-1,A.e[0],A.g[0],A.fall||A.in<0?A.ht:0);low(x,tl);A.joint(x,b);x.restore()};
 /* az alsó pajzs a has középvonalán, a futómű mögött: kiengedett futóműnél a testbe süllyesztve, csak zárt aknaajtónál feszülhet ki */
 function low(x,tl){const U=W.UCG,p=U?U.shoe(tl||0,W.UCR?UCR.dep:1):1;if(!(p>0))return;x.save();x.beginPath();x.rect(-7,UCDATA.BELLY,6,3);x.clip();if(p<1)x.translate(0,-(1-p)*.5);A.shield(x,1,A.e[1]*p,A.g[1]*p,A.fall||A.in>0?A.ht*p:0);x.restore()}
@@ -123,7 +123,7 @@ function rend(x,draw,OUT){const b=A.bd;A.live=false;let m=null;
  const dt=(m.a*m.d-m.b*m.c)*q||1e-9,ia=m.d/dt,ib=-m.b/dt,ic=-m.c/dt,id=m.a/dt,ie=-(ia*te+ic*tf),iF=-(ib*te+id*tf),tl=lift(),hx=D.HX;
  const put=()=>{x.transform(ia,ib,ic,id,ie,iF);x.drawImage(oc,0,0)};
  x.save();x.translate(hx,-tl);x.rotate(b);x.translate(-hx,tl);clipR(x,true);put();x.restore();
- if(!(W.JKT&&JKT.sealed()&&JKT.fan(x,b))){x.save();x.translate(0,-tl);A.bellows(x,b);x.restore()}
+ if(!(W.JKT&&JKT.fan(x,b))){x.save();x.translate(0,-tl);A.bellows(x,b);x.restore()}
  x.save();clipR(x,false);put();x.restore();
  A.hw(x,b,tl)}
 if(W.on)on('frame',dt=>{try{A.frame(dt)}catch(e){if(W.DBG)DBG.err='jskin: '+(e.message||e)}});

@@ -29,7 +29,7 @@ t('késleltetett mentés: 2 mp-cel a megállás után, mozgás közben legfeljeb
  const src=rd('index.html');ok(/ASV\.start\(save\)/.test(src));ok(!/setInterval\(tick,250\);setInterval\(save,5e3\)/.test(src),'nincs feltétel nélküli 5 mp-es mentés')});
 t('zero-GC rajzoló segédek: lw() gyűrűpufferből, chunk() és a kőzetbontás előre lefoglalt tömbökkel; a HUD-pénz csak változáskor',()=>{const src=rd('index.html'),gr=rd('js/grind.js');
  ok(/o=LWR\[LWI=\(LWI\+1\)&LWM\]/.test(src));ok(/const ZFP=\[0,0\]/.test(src)&&/ZM\.fp=ZFP/.test(src),'a kamera-fókusz másolat, nem a puffer');ok(/const CHK=new Float64Array/.test(src));ok(!/pts\.push\(\[px\+Math\.cos/.test(src));
- ok(!/rgba\(12,8,5,\$\{/.test(gr)&&/const CO=\[0,0,0,0\]/.test(gr)&&/CK=new Float64Array/.test(gr));ok(/hd\._t!==v/.test(src));
+ ok(!/rgba\(12,8,5,\$\{/.test(gr)&&/const CO=new Float64Array\(4\)/.test(gr)&&/CK=new Float64Array/.test(gr));ok(/hd\._t!==v/.test(src));
  const g=boot(),SP=vm.runInContext('SPCOL',g.sb);ok(SP(.3)===SP(.3));eq(SP(0),'rgb(255,200,120)');eq(SP(-1),'rgb(255,200,120)');eq(SP(1e9),'rgb(255,360,420)','felső korlát: l legfeljebb 2 s')});
 t('műszeroszlop: a láthatóság újramérése csak geometria-változáskor (nincs félmásodpercenkénti kényszerített elrendezés)',()=>{const s=rd('js/gauges.js');ok(/if\(g\._fk!==fk\)\{g\._fk=fk;/.test(s))});
 };

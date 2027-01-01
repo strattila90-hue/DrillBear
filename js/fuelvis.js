@@ -19,7 +19,8 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
  // v6.15 B: a kútoszlop a hátsó rétegen áll (a gép elhalad előtte, nem takarja el); elöl csak a tankoláskor kinyúló tömlő
  pos(V){if(typeof S==='undefined'||!V||!V.SX||S.depth>=2)return false;const Y0=V.Ys;if(!(Y0>-120&&Y0<V.h+120))return false;const px=V.SX(-21)+66;if(px<-80||px>V.w+400)return false;FV.px=px;FV.py=Y0;return true},
  px:0,py:0,_g:null,_gc:null,
- back(V){if(!FV.pos(V))return;const x=V.x,on=FV.t>0,k=on?1-FV.t/FV.D:0;
+ back(V0){const V=W.YBK?YBK.in(V0):V0;try{if(FV.pos(V))FV.well(V)}finally{if(W.YBK)YBK.out(V0)}},
+ well(V){const x=V.x,on=FV.t>0,k=on?1-FV.t/FV.D:0;
   x.save();x.translate(FV.px,FV.py);
   // kútoszlop: betonlábazat, piros-fehér ház, kijelző, pisztolytartó (a színátmenet a saját rendszerben, egyszer készül)
   x.fillStyle='#6d6a64';x.fillRect(-3,-4,24,4);
@@ -34,7 +35,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
    x.fillStyle='#2b2b2b';x.fillRect(18,-24,5,5)}
   x.restore()},
  // tankoláskor a tömlő a gép töltőcsonkjáig (a gép előtt)
- draw(V){if(!(FV.t>0)||!V||!V.lw||!FV.pos(V))return;const x=V.x,k=1-FV.t/FV.D,ox=FV.px+18,oy=FV.py-18;
+ draw(V){if(!(FV.t>0)||!V||!V.lw||!FV.pos(V))return;const x=V.x,k=1-FV.t/FV.D,bk=W.YBK&&YBK.on,ox=bk?YBK.X(V,-21)+84*YBK.f:FV.px+18,oy=bk?YBK.Y(V,1.8):FV.py-18;/* v8.61: a kút az épületekkel hátrébb áll */
   x.save();x.lineCap='round';x.lineJoin='round';
   {const f=V.lw(-8.2,-1.25),ext=cl(k*4,0,1),ret=cl((1-k)*5,0,1),e=Math.min(ext,ret),
      ex=ox+(f[0]-ox)*e,ey=oy+(f[1]-oy)*e,mx=(ox+ex)/2,my=Math.max(oy,ey)+18*e+6;

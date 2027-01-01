@@ -10,19 +10,23 @@ W.MSKDATA=F({
  // a részek képei: b test, z páncélhüvely (páncélszint); h fej-képkockák, c a fej átlaga, f kiterített palást (fúrófej-szint)
  HULL:['b','z'],HEAD:['h','c','f'],
  KEEP:3,                      // ennyi szint képei maradnak a tárban részenként (váltásnál a legrégebbi felszabadul)
- /* v8.20: a páncélhüvely (render/jacket.js, számítás: core/gfx/jacket.js, kép: tools/machskin.py jacket()). Gép-méter a hajótest rendszerében.
-    Fúrás közben három, egymásra csúszó hüvely zárja körbe a gépet: a far és a közép az S0 gyűrűtől indul hátra, illetve előre, az orr az S1 gyűrűtől előre. */
- JKT:{X0:-14.45,X1:-1.62,R:2.16,PPM:96,  // a hüvely két vége, a kép fél magassága, a kép felbontása (képpont/m)
-  S0:-10.2,S1:-4.35,                     // a két gyűrű
-  T:[[0,.5],[.12,.72],[.6,1]],           // a far, a közép és az orr mozgása a zárás (0…1) arányában
+ /* v8.55: a páncélhüvely (render/jacket.js, medve/js/jacket.js; számítás: core/gfx/jacket.js; kép: tools/machskin.py jacket(); terv: docs/TERV_huvely.md).
+    Gép-méter a hajótest rendszerében, x az orr felé nő. Három álló tokból íves tetőszeletek csúsznak ki, egymásból; oldalt végig nyitott, alul a zárt aknaajtók védenek. */
+ JKT:{X0:-14.45,X1:-1.62,R:2.16,PPM:96,  // a páncél két vége, a kép fél magassága, a kép felbontása (képpont/m)
+  S0:-10.2,                              // itt ér össze a far- és a középső hüvely (a zárógyűrű helye)
+  // a három hüvely: az álló vég, a mozgás iránya, a szeletek száma, egy szelet útja és hossza (far, középső, orr)
+  SL:[{FIX:-13.5,DIR:1,N:4,STEP:.825,LEN:.905},{FIX:-6.64,DIR:-1,N:4,STEP:.89,LEN:.97},{FIX:-3.63,DIR:1,N:3,STEP:.67,LEN:.72}],
+  T:[[0,1],[0,1],[0,1]],                 // a három hüvely mozgása a zárás (0…1) arányában
+  MOVE_S:2.4,                            // a csúszás ideje (s)
+  TOK:[[-14.45,-13.5],[-6.68,-5.75],[-4.35,-3.6]], // a tokok: far (teljes gyűrű), nyak és orr (csak a tetőn)
+  COL:[-5.75,-4.35],NOSE:[-1.86,-1.62],  // a mindig a helyén álló gallér és orrgyűrű
+  LOCK:[-.26,.1],                        // a zárógyűrű a farhüvely élén: ennyivel mögötte kezdődik, ennyivel előtte ér véget
+  ANG:43,EDGE:1.47,                      // a tető széle: szög a vízszintestől (fok), magasság a tengelytől (m)
+  RAIL:.12,                              // a vezetősín szélessége (m)
   LAM:[12.93,.8,1.94,6],                 // a csukló egy lamellája a képen: a kezdete a bal széltől, szélesség, fél magasság (m); a legyező lamelláinak száma
-  /* v8.22 (tulajdonosi döntés: a páncél ne takarja el a gépet): nyílások a három hüvelyen – [bal, jobb, fél magasság] a hüvely saját helyén (m);
-     alattuk zárva is a valódi gép látszik. WIN_R a sarok sugara, WIN_F a perem szélessége, WIN_SH a perem árnyéka a gépen (m) */
-  WIN:[[-13.5,-10.46,1.36],[-9.96,-6,1.42],[-4.02,-2.16,1.5]],WIN_R:.26,WIN_F:.09,WIN_SH:.34,
-  LIP:.09,                               // a csúszó él fél szélessége
+  WIN:[[-13.5,-5.75,-1.47,1.86],[-4.35,-1.86,-1.47,1.86]], // a nyitott oldalak [bal, jobb, felső, alsó] (m): zárva is a valódi gép látszik
   NECK:[-2.1,-1.66,1.5],                 // a fúrófej löketkor kilátszó nyaka: két vége (a második a lökettel együtt mozog), fél magassága
-  LAMP_X:-1.79,                          // a két résfény helye a zárt orrgyűrűn
-  PAD:{IN:.14,U:.2,CLIP:2,A:[-4.62,-2.28],LID:.07},// fékpofa: behúzva ennyivel beljebb ül; a fék ekkora állásánál (0…1) van teljesen kint; a hüvely széle; a rés két vége; a toló fedél vastagsága
+  PAD:{IN:.27,U:.2,CLIP:[2,1.82],A:[-4.62,-2.28],LID:.07},// fékpofa: behúzva ennyivel beljebb ül; a fék ekkora állásánál (0…1) van teljesen kint; a páncél széle fent, lent; a rés két vége; a toló fedél vastagsága
   VENT:[-9.77,-1.9],FLUE:[-14.5,-.5],    // zárt páncélnál itt fúj ki a gáz és a kabin levegője; a motor füstje
   DOOR:.9,SNAP_M:60},                    // a hüvelyek csak ennyire zárt aknaajtónál indulnak; ennél mélyebben betöltött játékban azonnal zárva
  /* szintfény a képeken (a data/lvcol.js add színével): alap és lüktetés 0…1; ahol 0, ott nincs hozzáadott fény */

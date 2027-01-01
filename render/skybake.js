@@ -32,11 +32,15 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
   U.tint=S.over(cc,g);U.visible=U.tint>0;if(U.visible){U.x=0;U.y=T.y;U.width=T.width;U.height=T.height;U.tileScale.set(k*D.SKY_FLIP[i],k);U.tilePosition.set(0,-pd)}
   const ha=C.HAZE_A[l]||0;H.visible=ha>0;if(ha>0){H.x=0;H.y=th*D.HAZE_TOP;H.width=T.width;H.height=th*(1-D.HAZE_TOP);H.tint=S.mix(S.hzC[0],S.hzC[1],day);H.alpha=ha}
   let ok=false;try{ok=SKB.grab(o,n*twD,thD,kk)}finally{SKB.hideAll();SKB.showAll()}
-  if(ok){o.ok=true;o.dq=dq;o.k=kk;o.tw=tw;o.th=th;o.n=n;o.w=w;SKB.st.bake++}return ok},
+  if(ok){o.ok=true;o.dq=dq;o.k=kk;o.tw=tw;o.th=th;o.n=n;o.w=(n-1)*tw/* a valóban lefedett szélesség: kizoomoláskor nem kell képkockánként új */;SKB.st.bake++}return ok},
  // a 4 felhő egy vászonra, egymás mellé (a napszak színével; az átlátszóság képkockánként globalAlpha)
- bakeC(dq){const S=W.GSURF,o=SKB.cld,day=dq/(DQ-1),cw=D.CLOUD_W,ch=cw*.5,cc=S.mix(S.cC[0],S.cC[1],day),kk=S.k,cD=Math.max(1,Math.round(cw*kk)),hD=Math.max(1,Math.round(ch*kk));
-  SKB.hideAll();for(let i=0;i<S.cs.length;i++){const s=S.cs[i];s.visible=true;s.x=i*cw+cw/2;s.y=ch/2;s.width=cw;s.height=ch;s.alpha=1;s.tint=cc}
-  let ok=false;try{ok=SKB.grab(o,cD*S.cs.length,hD,cD/cw)}finally{SKB.hideAll();SKB.showAll()}if(ok){o.ok=true;o.dq=dq;o.k=kk;o.tw=cD;o.th=hD;SKB.st.bake++}return ok},
+ // v8.46: a Pixi-kép csak egyszer, fehéren készül (CR), a napszak színét sima 2D-rajz teszi rá: nincs WebGL-visszamásolás hajnalban és hazaérkezéskor
+ bakeC(dq){const S=W.GSURF,o=SKB.cld,day=dq/(DQ-1),cw=D.CLOUD_W,ch=cw*.5,cc=S.mix(S.cC[0],S.cC[1],day),kk=S.k,cD=Math.max(1,Math.round(cw*kk)),hD=Math.max(1,Math.round(ch*kk)),r=SKB.raw||(SKB.raw=mk());if(!r)return false;
+  if(!(r.ok&&Math.abs(r.k/kk-1)<.25)){SKB.hideAll();for(let i=0;i<S.cs.length;i++){const s=S.cs[i];s.visible=true;s.x=i*cw+cw/2;s.y=ch/2;s.width=cw;s.height=ch;s.alpha=1;s.tint=0xffffff}
+   try{r.ok=SKB.grab(r,cD*S.cs.length,hD,cD/cw);r.k=kk;r.tw=cD;r.th=hD}finally{SKB.hideAll();SKB.showAll()}}
+  if(!r.ok)return false;const g=o.g,w=r.c.width,h=r.c.height;if(o.c.width!==w||o.c.height!==h){o.c.width=w;o.c.height=h}else g.clearRect(0,0,w,h);
+  g.globalCompositeOperation='source-over';g.drawImage(r.c,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#'+(cc&0xffffff).toString(16).padStart(6,'0');g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';g.drawImage(r.c,0,0);g.globalCompositeOperation='source-over';
+  o.ok=true;o.dq=dq;o.k=r.k;o.tw=r.tw;o.th=r.th;SKB.st.bake++;return true},
  // a holdsarló (maszkkal) egy kis vászonra, D.MOON_R sugárral
  bakeM(){const S=W.GSURF,o=SKB.moon,r=D.MOON_R,kk=S.k,dD=Math.max(2,Math.round(2*r*kk));SKB.hideAll();const mo=S.moonS,mm=S.moonM;mo.visible=mm.visible=true;
   mo.x=r;mo.y=r;mo.width=mo.height=2*r;mm.position.set(r,r);mm.scale.set(r,r);let ok=false;try{ok=SKB.grab(o,dD,dD,dD/(2*r))}finally{SKB.hideAll();SKB.showAll()}
@@ -46,12 +50,13 @@ const SKB={on:true,L:[],cld:null,moon:null,st:{bake:0,draws:0,fb:0},
   const w=V.w,Ys=V.Ys,K=V.K||10,rx=V.rx,day=cl(Number.isFinite(V.day)?V.day:1,0,1),zo=V.zo>0&&Number.isFinite(V.zo)?V.zo:1,x=V.x;if(!(Ys>=40)||!Number.isFinite(rx)||!(w>0))return false;
   if(!S.tx(zo))return false;const dq=Math.round(day*(DQ-1)),kNow=S.k;
   // melyik elem szorul sütésre (az első), és kész-e mind
-  let need=-1,all=true;for(let i=0;i<4;i++){const o=SKB.L[i];if(o.ok&&o.dq===dq&&o.w>=w&&Math.abs(o.k/kNow-1)<TOL)continue;if(!o.ok)all=false;if(need<0)need=i}
+  /* v8.44: a homokos udvar által teljesen eltakart rétegek nem sülnek (eddig nagyításkor képkockánként újra) */const vis=!(W.SYARD&&SYARD.A>=1);
+  let need=-1,all=true;if(vis)for(let i=0;i<4;i++){const o=SKB.L[i];if(o.ok)SKB.dim(i,zo,C,SKB.T);if(o.ok&&o.dq===dq&&o.w*SKB.T.th/o.th>=w&&Math.abs(o.k/kNow-1)<TOL)continue;if(!o.ok)all=false;if(need<0)need=i}
   const cO=SKB.cld,mO=SKB.moon;if(need<0&&!(cO.ok&&cO.dq===dq&&Math.abs(cO.k/kNow-1)<.25))need=4;if(!cO.ok)all=false;
   if(need<0&&m&&!(mO.ok&&Math.abs(mO.k/kNow-1)<.25))need=5;if(m&&!mO.ok)all=false;
   if(need>=0&&S.prep(x,zo)){try{if(need<4)SKB.bakeL(need,dq,zo,w,C);else if(need===4)SKB.bakeC(dq);else SKB.bakeM()}catch(e){SKB.on=false;if(W.DBG)DBG.err='skybake: '+(e.message||e);return false}
    if(need<4&&!SKB.L[need].ok)all=false;if(need===4&&!cO.ok)all=false;if(need===5&&!mO.ok)all=false;
-   if(!all){all=true;for(let i=0;i<4;i++)if(!SKB.L[i].ok)all=false;if(!cO.ok||(m&&!mO.ok))all=false}}
+   if(!all){all=true;if(vis)for(let i=0;i<4;i++)if(!SKB.L[i].ok)all=false;if(!cO.ok||(m&&!mO.ok))all=false}}
   if(!all){SKB.st.fb++;return false}
   const calm=!!(W.CALM&&CALM.on());S.t+=calm?0:cl(+V.dt||0,0,.1);let n=0;
   // hold (a sarló), a felhők mögött

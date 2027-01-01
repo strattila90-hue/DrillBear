@@ -5,7 +5,7 @@
 
 ---
 
-Szia! Ez a DrillBear ingyenes próbája. Kapsz egy rozsdás gőzfúrót. Lefúrsz, felhozod, amit találtál, vonattal elküldöd, a pénzből fejleszted a gépet, és mész mélyebbre. Közben figyeld a hőt, a kopást és az üzemanyagot.
+Szia! Ez a DrillBear ingyenes próbája. Kapsz egy rozsdás gőzfúrót. Lefúrsz, felhozod, amit találtál, vonattal elküldöd, a pénzből és az ásványokból fejleszted a gépet, és mész mélyebbre. Közben figyeld a hőt, a kopást és az üzemanyagot.
 
 Böngészőben fut, telepíteni nem kell. 4 000 méterig tart, ott kezdődik a gránit. Ez nagyjából egy óra játék vagy több, de fölötte addig fúrsz, adsz el és fejlesztesz, ameddig akarsz.
 

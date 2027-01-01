@@ -2,13 +2,13 @@
 (function(W){
 'use strict';
 // a géptest fél magassága az x helyen; v8.02-től a fúrófej domború: az alakja a térbeli gépé (data/jturn.js CONE), a kép szélénél (HF) levágva
-const HF=1.98,CN=W.JTDATA&&W.JTDATA.CONE||[[-1.7,1.8],[.72,.01]],N=CN.length,NX0=CN[0][0],NX1=CN[N-1][0];
+const HF=1.98,X0=-14,CN=W.JTDATA&&W.JTDATA.CONE||[[-1.7,1.8],[.72,.01]],N=CN.length,NX0=CN[0][0],NX1=CN[N-1][0];
 function nose(x){for(let i=1;i<N;i++)if(x<=CN[i][0]){const a=CN[i-1],b=CN[i];return Math.min(HF,a[1]+(b[1]-a[1])*(x-a[0])/Math.max(1e-6,b[0]-a[0]))}return 0}
 /* v8.20: ha a gépen zárva van a páncélhüvely (render/jacket.js), a jelenetek képe is azt mutatja; zs: a mostani kép ilyen-e */
 let zs=false;const shut=()=>!!(W.JKT&&W.MX&&MX.cl>.5&&JKT.src());
-const rad0=x=>x<-13.72?0:x<-13.1?1.2+(x+13.72)*.97:x<-5.55?1.8:x<-4.7?1.45:x<NX0?1.8:x<NX1?nose(x):0,rad=x=>!zs||x>=NX0?rad0(x):x<-14?0:Math.min(x<-4.35?1.9:HF,1.18+(x+14.45)*.95);
+const rad=x=>x<X0?0:x<NX0?1.9:x<NX1?nose(x):0;/* v8.55: a far hengeres tok, a gallér nyitva is a gépen van */
 // a test sokszöge, majd a fejé (a festett vállgyűrűvel együtt)
-function hull(x){x.beginPath();if(zs){x.moveTo(-14,-HF);x.lineTo(NX0,-HF)}else{x.moveTo(-13.68,-1.25);x.lineTo(-13.08,-1.87);x.lineTo(-1.9,-1.87);x.lineTo(-1.8,-HF);x.lineTo(NX0,-HF)}for(let i=0;i<N;i++)x.lineTo(CN[i][0]+.03,-Math.min(HF,CN[i][1]+.03));for(let i=N-1;i>=0;i--)x.lineTo(CN[i][0]+.03,Math.min(HF,CN[i][1]+.03));x.lineTo(NX0,HF);if(zs)x.lineTo(-14,HF);else{x.lineTo(-1.8,HF);x.lineTo(-1.9,1.87);x.lineTo(-13.08,1.87);x.lineTo(-13.68,1.25)}x.closePath()}
+function hull(x){x.beginPath();x.moveTo(X0,-HF-.12);x.lineTo(NX0,-HF-.12);for(let i=0;i<N;i++)x.lineTo(CN[i][0]+.03,-Math.min(HF,CN[i][1]+.03));for(let i=N-1;i>=0;i--)x.lineTo(CN[i][0]+.03,Math.min(HF,CN[i][1]+.03));x.lineTo(NX0,HF+.12);x.lineTo(X0,HF+.12);x.closePath()}
 let shot=null,sk='';
 // a játék festett oldalképe a gépről, a pajzson belüli rész; a szint vagy a festés változásakor készül újra
 // felvétel járatban haladó gépről: nincs megemelve, a talpak behúzva, az aknaajtó zárva

@@ -15,20 +15,20 @@ const A={
  out(){const c=ctx();if(c!==c0){c0=c;bus=c.createGain();bus.gain.value=0;bus.connect(c.destination);nv=0;NV.length=0;for(const k of LN){R[k].n=null;R[k].z=0}}return bus},
  view(){const s=W.D2S;if(s&&s.v&&s.b){vw.x=s.v.x;vw.y=s.v.y;vw.z=s.v.z;vw.w=s.b.w/s.v.z;vw.h=s.b.h/s.v.z}},
  lvl(x,y){return Q.gain(x,y,vw.x,vw.w,vw.y,vw.h,vw.z)},
- // egyszeri hang a kép (x, y) pontjából; wait s múlva; q további szorzó
- play(k,x,y,p,wait,q){const g=G[k],f=I.ONE[k];if(!g||!f||!A.ok())return false;const v=A.lvl(x,y)*g[0]*(q===undefined?1:q);if(v<.006)return false;const o=A.out(),t=now()+(wait||0)+.005;
+ // egyszeri hang a kép (x, y) pontjából; wait s múlva; q további szorzó; v8.67: 'rec' a felvétel (p a neve, r a sebessége)
+ play(k,x,y,p,wait,q,r){const g=G[k],f=I.ONE[k];if(!g||!f||!A.ok())return false;const v=A.lvl(x,y)*g[0]*(q===undefined?1:q);if(v<.006)return false;const o=A.out(),t=now()+(wait||0)+.005;
   for(let i=nv-1;i>=0;i--)if(E[i]<=t)A.drop(i,0);const s=Q.slot(g[1],P,nv);if(s<0)return false;if(s<nv)A.drop(s,t);const c=c0,m=c.createGain(),n=c.createStereoPanner?c.createStereoPanner():null;m.gain.value=v;if(n){n.pan.value=Q.pan(x,vw.x,vw.w);m.connect(n);n.connect(o)}else m.connect(o);
-  P[nv]=g[1];E[nv]=t+Math.max(I.DUR[k],k==='whistle'||k==='winch'||k==='brake'?Math.abs(p||0)+.4:0);NV[nv]=m;nv++;try{f(c,m,t,1,p)}catch(e){A.err=k+': '+(e.message||e)}return true},
+  P[nv]=g[1];E[nv]=t+Math.max(k==='rec'&&p?W.DRECD.ONE[p]/(r||1):I.DUR[k],k==='whistle'||k==='winch'||k==='brake'?Math.abs(p||0)+.4:0);NV[nv]=m;nv++;try{f(c,m,t,1,p,r)}catch(e){A.err=k+': '+(e.message||e)}return true},
  // hely felszabadítása; t > 0: a még szóló hang gyorsan elhal
  drop(i,t){const m=NV[i];if(t&&m)try{m.gain.setTargetAtTime(0,t,.03)}catch(e){}nv--;P[i]=P[nv];E[i]=E[nv];NV[i]=NV[nv];NV[nv]=null},
  // folyamatos hang célértéke; a következő frissítéskor jut érvényre
  loop(k,v,x,y,a,b){const r=R[k];r.v=v;r.x=x;r.y=y;r.a=a||0;r.b=b||0},
  loops(dt){const t=now(),o=A.out(),T=S0.T_LOOP;for(let i=0;i<LN.length;i++){const k=LN[i],r=R[k],v=r.v>0?r.v*G[k][0]*A.lvl(r.x,r.y):0;
-   if(!r.n){if(v<.003)continue;r.g=c0.createGain();r.g.gain.value=0;r.p=c0.createStereoPanner?c0.createStereoPanner():null;if(r.p){r.g.connect(r.p);r.p.connect(o)}else r.g.connect(o);r.n=I.LOOP[k](c0,r.g,t);r.n.set(t,1,r.a,r.b)}
+   if(!r.n){if(v<.003)continue;r.g=c0.createGain();r.g.gain.value=0;r.p=c0.createStereoPanner?c0.createStereoPanner():null;if(r.p){r.g.connect(r.p);r.p.connect(o)}else r.g.connect(o);r.n=(W.D2R&&D2R.loop(k,c0,r.g,t))||I.LOOP[k](c0,r.g,t);r.n.set(t,1,r.a,r.b)}
    if(v<.003){r.z+=dt;r.g.gain.setTargetAtTime(0,t,T*1.5);if(r.z>S0.T_FREE)A.free(k,t);continue}r.z=0;r.g.gain.setTargetAtTime(v,t,T*1.5);if(r.p)r.p.pan.setTargetAtTime(Q.pan(r.x,vw.x,vw.w),t,T);r.n.set(t,1,r.a,r.b)}},
  free(k,t){const r=R[k];if(!r.n)return;r.n.stop(t+.1);const p=r.p||r.g;try{setTimeout(()=>{try{p.disconnect()}catch(e){}},400)}catch(e){}r.n=null;r.g=r.p=null;r.z=0},
  // képkockánként a rajz után (render/depot2/scene.js)
- frame(dt){if(!A.ok()||!W.DLV)return;A.view();const t=now();seen=t;if(!hot||c0!==ctx()){hot=true;A.out()}tl-=dt;A.events();A.train(dt);A.steady(dt);if(tl<=0){tl=S0.T_LOOP;bus.gain.setTargetAtTime(vol()*S0.MASTER,t,.12);A.loops(S0.T_LOOP)}},
+ frame(dt){if(!A.ok()||!W.DLV)return;if(!A.ac&&W.D2R)D2R.load(ctx());/* v8.47: amíg a hangminták készülnek, csend van, nem akadás */if(!A.ac&&I.prep(ctx(),D.SOUND.PREP_MS))return;A.view();const t=now();seen=t;if(!hot||c0!==ctx()){hot=true;A.out()}tl-=dt;A.events();A.train(dt);A.steady(dt);if(tl<=0){tl=S0.T_LOOP;bus.gain.setTargetAtTime(vol()*S0.MASTER,t,.12);A.loops(S0.T_LOOP)}},
  // ---- események ----
  events(){const L=W.DLV.L,c=W.DLV.C,e=L.ev,V1=N.EV,k=C.EV,h=L.h;
   if(e){if(e&V1.HIT)A.play('hammer',X[1],10.6,N.blows(h)-1);if(e&V1.HOOK)A.play('clank',O.HOOK_X,9.8,.2,0,.6);if(e&V1.LIFT)A.play('winch',O.HOIST[0],0,3.3);if(e&V1.SET)A.play('set',B.STACK,0,0);if(e&V1.MOVE)A.play('winch',X[1],11,2.6,0,.55);if(e&V1.SINK)A.play('set',V.MOLD[Math.max(0,L.rel)],9,1,0,.5);
@@ -48,7 +48,7 @@ const A={
   if(!br&&!aw&&W.DLV.ev&2&&W.DLV.arm>.5)A.play('bell',O.SIGNAL,8,0,.3,2);const go=sp>.12;if(mv&&!go){A.play('couple',xm,9.5,aw||o<=0?5:3,0,.8);if(kd===0)A.play('steam',x,9,.9)}mv=go;const u=cl(sp/9,0,1);
   if(kd===0&&go){let r=.6;for(let i=0;i<l.W.length;i++)if(l.W[i][2]){r=l.W[i][1];break}sd+=Math.abs(d);const q=Math.PI*r/2/* negyed fordulat: négy kipufogás körönként */;if(sd>=q){sd=sd%q;A.play('chuff',x+3,4,u,0,1-.35*u)}}
   jd+=Math.abs(d);if(jd>=4.1){jd%=4.1;A.play('clank',xm+6,9.6,.7,0,.35*Math.min(1,.4+u));A.play('clank',xm+6,9.6,.7,cl(.5/Math.max(1,sp),.05,.3),.25*Math.min(1,.4+u))}
-  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);const q=F.F,on=q.g>.6&&q.k<F.n&&q.f<1;if(on&&!gr)A.play('dump',V.SILO_X,8.6,q.f);if(!on&&gr)A.play('clank',V.SILO_X,7,.9,.12,.5);gr=on;A.loop('grain',on?1:0,V.SILO_X,7.6,cl(q.f,0,1))},
+  A.loop('train',go||kd?1:0,xm+6,8.5,u,kd);const q=F.F,on=q.g>.6&&q.k<F.n&&q.f<1;if(on&&!gr){const u=W.DRECD&&DRECD.DUMP;if(!(u&&W.D2R&&D2R.has(u[0])&&A.play('rec',V.SILO_X,8.6,u[0],0,G.dump[0]*u[2]*(1-.6*cl(q.f,0,1)),u[1])))A.play('dump',V.SILO_X,8.6,q.f)}if(!on&&gr)A.play('clank',V.SILO_X,7,.9,.12,.5);gr=on;A.loop('grain',on?1:0,V.SILO_X,7.6,cl(q.f,0,1))},
  whistle(x,k,d){A.play('whistle',x,5.5,k===0?d:-d);W.DLV.whistle()},
  // ---- folyamatos hangok ----
  rb:.2,
@@ -57,7 +57,9 @@ const A={
   const a=c.up>=1&&p===PH.CUT&&c.t>.25,g=c.up>=1&&p===PH.GRIND;A.loop('grind',a||g?1:c.up>=1&&p===PH.CUT?.6:0,c.sx,-2.3,a?.75+.25*Math.sin(c.t*2.6):g?.9:0);A.loop('weld',c.up>=1&&p===PH.WELD&&c.t%1.7>.25?1:0,c.sx,-2.3);
   const t=L.tk%Y.HALF;A.loop('truck',L.tk%Y.HALF>0?1:.35,8,11,t>TR.T_WAIT?1:0)},
  // ---- a képkocka vége: másik lapon néhány tizedmásodperc múlva csend, aztán a folyamatos hangok felszabadulnak ----
- tick(){if(!hot||A.ac)return;const c=ctx();if(!c||c!==c0)return;const t=c.currentTime,idle=t-seen;if(idle<.35&&vol()>0)return;bus.gain.setTargetAtTime(0,t,.08);off0=NaN;mv=false;if(idle>1.5||!(vol()>0)){for(const k of LN)if(R[k].n)A.free(k,t);hot=false}}
+ // v8.47: a hangminták előre, a bázison állva, amikor a Depó képei már készen vannak (js/depotrig.js nyomán)
+ pc:null,warm(){const c=ctx();if(A.ac||!c||A.pc===c||!(vol()>0)||c.state!=='running'||!W.D2K||!D2K.ready)return;if(!I.prep(c,D.SOUND.PREP_MS)&&(!W.D2R||D2R.load(c)))A.pc=c},
+ tick(){A.warm();if(!hot||A.ac)return;const c=ctx();if(!c||c!==c0)return;const t=c.currentTime,idle=t-seen;if(idle<.35&&vol()>0)return;bus.gain.setTargetAtTime(0,t,.08);off0=NaN;mv=false;if(idle>1.5||!(vol()>0)){for(const k of LN)if(R[k].n)A.free(k,t);hot=false}}
 };
 W.D2A=A;
 if(W.on)W.on('frame',()=>{try{A.tick()}catch(e){A.err=e.message||String(e)}});

@@ -34,7 +34,7 @@ W.DYDATA=F({
   CART:2.2,CART_X:-1.35,SACK:-2.15, // az ócskavas-kocsi és a lemezhordó helye az állványhoz képest
   HATCH:-5.2,TIP_X:-3.95,T_TIP:3.4,T_LOAD:1.6,
   STACK:-12.9,SACK_X:-11.35,PER:7,// a kész lemezek rakata; egy oszlopban ennyi
-  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.24,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
+  SEAT:F([-9.5,-7.9]),CHESS:-8.7,Y3:1.16,PARK:-3.6 // a pihenő helye, az állvány helye munka nélkül
  }),
  // ---- a többi ember és tárgy helye ----
  POST:F({
@@ -44,7 +44,7 @@ W.DYDATA=F({
   SIGNAL:28.35,SIGNALMAN:26.75,WASH:F([-12.03,4.2]),CAT:F([-6.2,13.24])
  }),
  SIGNAL:F({T_PULL:.7,T_ARM:.8,UP:.79}),        // a jelzőőr előbb húz, a kar utána emelkedik (rad)
- BIRDS:F({N:5,T_BACK:26,V:3.4,Y:-6.06}),       // galambok a siló korlátján; induláskor felszállnak, ennyi idő múlva visszatérnek
+ BIRDS:F({N:5,T_BACK:26,V:3.4,AT:F([-.92,-7.17,-.62,-7.25,1.35,-6.06,2.2,-5.9,2.7,-5.68])}),// galambok az átadófej tetején és a siló korlátjának hátsó ívén (x a siló tengelyétől, y; páronként); induláskor felszállnak, ennyi idő múlva visszatérnek
  // ---- nagyítás ----
  ZOOM:F({MAX:2,WHEEL:.0016,WHEEL_MAX:240,T_SNAP:.32,T_SHARP:.2,PAD:.08,DBL_MS:290,DBL_PX:34,HINT:3}),
  // ---- a figura részei az assets/depot2/man.webp lapon (tools/depot2/man.py írja ki): x, szélesség, magasság, csukló (x, y), a másik csukló (x, y) ----
@@ -63,9 +63,9 @@ W.DYDATA=F({
  // a képek helye az assets/depot2/life.webp lapon: x, y, szélesség, magasság (a tools/depot2/life_pack.py írja)
  SHEET:F({arm:F([200,1576,198,72]),bask0:F([638,1297,135,117]),bask1:F([775,1297,135,117]),bil:F([400,1576,108,72]),bird0:F([369,1470,90,90]),bird1:F([461,1470,90,90]),bird2:F([553,1470,90,90]),cat:F([510,1576,114,72]),chess:F([537,1297,99,138]),chute:F([0,1297,225,171]),funnel:F([464,1071,176,224]),hammer:F([128,0,342,585]),hatch:F([873,1470,198,81]),heap:F([0,1071,462,224]),hoist:F([874,0,189,423]),hook:F([912,1297,44,108]),lid:F([0,1576,198,81]),lunch:F([1044,1576,46,45]),man:F([472,0,400,440]),mast:F([0,0,126,662]),pit:F([642,1071,378,198]),plat:F([626,1576,261,63]),plf:F([889,1576,153,54]),plo:F([759,1470,112,86]),plu:F([645,1470,112,86]),ram:F([771,664,126,270]),sack:F([227,1297,108,158]),scart:F([337,1297,198,144]),seat:F([290,1470,77,94]),spray:F([0,664,279,405]),stage:F([281,664,261,387]),tools:F([544,664,225,329]),wash:F([0,1470,288,104])}),
  // ---- hangok (audio/depotyard.js): hangerő, elsőbbség (nagyobb: fontosabb), hallótávolság (m) ----
- SOUND:F({VOICES:8,MASTER:.8,PAN:.75,ZOOM:.9,FALL:.55,T_LOOP:.06,T_FREE:4,// egyszerre szóló hangok; közös szint; oldalra húzás; nagyításkor közelebb; távolság; a folyamatos hangok frissítése és felszabadítása (s)
+ SOUND:F({PREP_MS:3/* a hangminták előkészítése képkockánként legfeljebb ennyi ms */,VOICES:8,MASTER:.8,PAN:.75,ZOOM:.9,FALL:.55,T_LOOP:.06,T_FREE:4,// egyszerre szóló hangok; közös szint; oldalra húzás; nagyításkor közelebb; távolság; a folyamatos hangok frissítése és felszabadítása (s)
   // [hangerő, elsőbbség]
-  G:F({hydr:F([.11,9]),rig:F([.5,8]),rock:F([.6,8]),belt:F([.13,4]),train:F([.14,8]),truck:F([.06,2]),furn:F([.42,3]),water:F([.045,3]),grind:F([.1,5]),weld:F([.1,4]),grain:F([.6,8]),dump:F([.5,8]),
+  G:F({rec:F([1,9]),hydr:F([.11,9]),rig:F([.5,8]),rock:F([.6,8]),belt:F([.13,4]),train:F([.14,8]),truck:F([.06,2]),furn:F([.42,3]),water:F([.045,3]),grind:F([.1,5]),weld:F([.1,4]),grain:F([.6,8]),dump:F([.5,8]),
    brake:F([.24,7]),whistle:F([.4,9]),chuff:F([.34,6]),couple:F([.34,7]),clank:F([.26,5]),steam:F([.2,5]),charge:F([.4,5]),tap:F([.34,5]),pour:F([.3,5]),hammer:F([.6,7]),winch:F([.17,4]),coke:F([.2,3]),shovel:F([.13,2]),
    wrench:F([.13,3]),set:F([.28,4]),bell:F([.09,2]),arm:F([.24,6]),relief:F([.28,8]),lock:F([.42,9]),gate:F([.36,8]),door:F([.32,8]),birds:F([.16,2])})
  })

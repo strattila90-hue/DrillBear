@@ -37,6 +37,8 @@ const GSURF={T:{},real:0,loading:0,ver:0,force:false,app:null,P:null,sOn:false,g
  // közös előkészítés egy menethez: Pixi-példány, méret, transzformáció
  prep(x,zo){const G=W.GFX,P=W.PIXI;if(!x||!x.canvas||!G||!G.app||!P)return false;if(GSURF.app!==G.app&&!GSURF.boot(P))return false;
   const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);GSURF.Wd=Wd;GSURF.Hd=Hd;return GSURF.tx(zo)},
+ // v8.61: a hátsó sík menete f-szeres méretben (render/yardback.js)
+ back(){if(W.YBK&&YBK.on&&YBK.done)GSURF.k*=YBK.f},
  // a kész kép sávja (CSS-képpont y0..y1) -> a világ-puffer, ugyanoda
  blit(x,root,y0,y1){const G=W.GFX;root.scale.set(GSURF.k,GSURF.k);root.position.set(GSURF.e,GSURF.f);G.app.renderer.render(root);G.frames++;
   const a=Math.max(0,Math.floor(GSURF.k*y0+GSURF.f)),b=Math.min(GSURF.Hd,Math.ceil(GSURF.k*y1+GSURF.f));if(b-a<1)return;

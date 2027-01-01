@@ -76,7 +76,7 @@ const GSITE={on:{lab:false,rig:false,pad:false},st:{bake:0,glow:0},ng:0,lv:{lab:
   if(rv>=1){const A=D.RIG,H=A.H0+A.HK*rv,tp=A.TOWER_Z+H+2.2+A.SIGN[1]+.3;if(GSITE.rnm[rv]!==nm){GSITE.rnm[rv]=nm;GSITE.fR[rv*2]=GSITE.fRig(rv,nm,false);GSITE.fR[rv*2+1]=GSITE.fRig(rv,nm,true)}
    Bs.bake('rig',base+rv*2+(night?1:0),A.X-4.2,tp,12.4,tp,GSITE.fR[rv*2+(night?1:0)]);top=Math.min(top,Bs.place('rig',V,tint));on.rig=rg.s.visible;if(on.rig)GSITE.block(V,rv,tint)}else rg.s.visible=false;
   // indítóállás
-  {const A=D.PAD;Bs.bake('pad',base+lg*2,A.X-A.W/2,A.TOP,A.W,A.TOP+A.BELOW,GSITE.fPd);top=Math.min(top,Bs.place('pad',V,tint));on.pad=GB().B.pad.s.visible}
+  if(W.YBK&&YBK.on){GB().B.pad.s.visible=false;on.pad=true}/* v8.61: a LIFT eleje a gép síkjában: FRB.face */else{const A=D.PAD;Bs.bake('pad',base+lg*2,A.X-A.W/2,A.TOP,A.W,A.TOP+A.BELOW,GSITE.fPd);top=Math.min(top,Bs.place('pad',V,tint));on.pad=GB().B.pad.s.visible}
   GSITE.glow(V,day);return top},
  // a csigasor (rig.js: tb = Ys − 30 − H·f px, f = 0,45 + 0,2·sin(ts/2000) fúrás közben, különben 0,55)
  block(V,lv,tint){const A=D.RIG,K=V.K,H=A.H0+A.HK*lv,f=.55/* v7.16 K3: a csigasor áll */,zt=3+H*f,zc=A.TOWER_Z+H+.2,x0=V.cx+(A.X-V.rx)*K,rb=GSITE.rb;

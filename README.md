@@ -36,6 +36,111 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.67 – the machine stands up by itself
+- **Self-erecting machine.** The rear tracks stay on the ground, and two telescopic cylinders rise out of the bay between the track runs and push the body upright. Then they pull the tracks back into their bay. No frame, no crane.
+- **The Workshop has its own place.** A 24 m section under the gantry crane is marked out. Tap Workshop anywhere on the surface and the machine rolls there by itself; the crane lifts it and the Workshop opens on that very scene.
+- **Recorded sounds in the Depot.** Unloading now plays real recordings instead of generated ones.
+- **Cleaner hillsides at night.** The horizontal light edge across slopes is gone, and dunes are no longer cut off at the top.
+- **No grey picture after a break.** Coming back to the game redraws it at once, without a tap.
+
+## What's new in v8.66 – a calmer arrival home
+- **Less stutter when the machine returns to the surface:** the machine's picture for the Depot and the Workshop is now prepared without resizing the game canvas.
+
+## What's new in v8.65 – smoother switching between screens
+- **Back to drilling without a stutter:** the tube gauges at the edge of the picture are kept instead of being rebuilt every time you return.
+- **Depot opens more evenly:** its large background pictures are prepared one per frame instead of all at once.
+
+## What's new in v8.64 – sparks go out where they should
+- **No more stray glowing lines in the rock:** sparks and grit that had already died out stayed on the screen and slid along when you zoomed. Now they disappear.
+
+## What's new in v8.63 – smoother surface at both ends of the site
+- **Lighter picture on the surface:** left of the workshop and right of the depot the game no longer redraws invisible scenery in every frame.
+- **No big hitch at the base:** the buildings' pictures are prepared one per frame, behind the menu and on the way home.
+
+## What's new in v8.61 – a clear track across the whole site
+
+- The machine's track is now empty: the workshop, fuel store, transformer, science centre, oil rig, generator and the ore train all stand about 9 m behind it, in true perspective.
+- The train runs on its own track, and the flat-coloured containers, old crane and conveyor are replaced by painted containers further back in the yard.
+- The DEPOT sign now hangs on a warehouse in the background. Only the LIFT and the gantry crane remain in the machine's path, because the machine uses them.
+
+## What's new in v8.60 – round steering cylinders in the 3D view
+- **Walk around in 3D:** the four steering cylinders stay round. They run under the joint collar and sink into the body as a whole when the armour closes.
+
+## What's new in v8.59 – smoother play while messages appear
+- **No more stutter with the message bar:** every message that slid in used to resize the game picture several times, and the whole world was rebuilt each time. Now the picture keeps its size.
+- **Cleaner log:** when the phone is left alone and the game slows the picture down on purpose, the log no longer counts it as stutter.
+
+## What's new in v8.58 – meet DensityCore
+
+- **DensityCore:** the game's own engine has a new name and a new one-colour logo: a bear head whose jaw is a drill bit. You see it while the game starts and, small, at the bottom of the main menu. Gameplay and saves are unchanged.
+
+## What's new in v8.57 – front track repaired in the 3D view
+- **Walk around in 3D:** the rear end of the lowered front crawler track was pulled up to the armour collar. It now keeps its full shape.
+
+## What's new in v8.56 – less memory churn while drilling
+- **Smoother drilling:** the rock debris around the drill head, the particles and the cave search create far less temporary data, so the browser has less to clean up. The picture is unchanged.
+
+## What's new in v8.54 – a more precise Depot
+
+- **Back door:** the tank now rolls out through a framed door at the back of the machine instead of sliding through its side.
+- **Emptying:** the ore pours over the lower edge of the tank, at its natural slope angle, and falls into the hopper.
+- **Conveyor and silo:** a closed transfer head joins them; the crusher rollers now turn inside a housing under the hopper.
+- **Firm footing:** machines, carts and workers now all stand on the roof, with proper feet and shadows.
+- **One look:** hopper, crusher, lift and transfer head follow the same five upgrade looks as the conveyor, with sharper pictures.
+
+## What's new in v8.53 – smoother page changes
+
+- **Workshop and Depot:** the picture of your machine is now prepared in short steps, so opening these pages should hold up the game for a much shorter time.
+
+## What's new in v8.52 – the 3D view on wide screens
+
+- **Walk around in 3D:** on computers and wide screens the sliders and buttons of the 3D view are back in their proper place and style.
+
+## What's new in v8.51 – steady machine when zoomed in
+
+- **No more shaking:** the slight trembling of the idling machine no longer grows with the zoom; it stays barely visible at any distance.
+
+## What's new in v8.50 – vibration and messages
+
+- **Vibration on more phones:** the Android app now tells the system that the vibration belongs to a game, so a phone with touch vibration turned off should no longer mute it. The test in Settings offers three modes: press until you feel it.
+- **Readable messages:** larger text, long messages are shown in full, and they stay longer.
+
+## What's new in v8.49 – the log names the cause of stutters
+
+- **Clearer problem reports:** when a frame is late, the diagnostic log now names the module, the touch handler or the browser work behind it. The data stays on your phone until you send a report.
+- **MedveCore:** the game's own engine has a name and a thin common interface; gameplay, visuals and saves are unchanged.
+
+## What's new in v8.48 – glowing bit in the dark
+
+- **Generator off means dark:** the wide light around the bit is gone; only the deep red, metallic glow of the working bit remains.
+- **Sparks:** now and then the bit throws a small burst of sparks, more often in hard rock.
+- **You can feel it:** short taps while drilling, stronger in hard rock and when a spark flies, and a new vibration test in Settings. Button taps are now long enough for every phone to play.
+- **Idling engine:** the standing machine trembles very slightly.
+
+## What's new in v8.47 – smoother homecoming and Depot
+
+- **Coming home:** the yard, the buildings and the crane are repainted for the time of day one by one, while the winch still pulls the machine up in the dark.
+- **Opening the Depot:** its sounds, pictures and layers are prepared in small steps, so the first opening no longer freezes for a moment.
+
+## What's new in v8.46 – a new machine in the main menu, and a cooler phone
+
+- **The main menu shows the real 3D machine from above,** in front of the dragon's eye. The start button is a brass plate sunk into the front hull: it goes in when pressed, the steering cylinders push the hull forward, the head spins up and the machine drills away with the miner on its back.
+- **The phone stays cooler when you leave it alone:** without a touch the picture is redrawn less and less often, also while drilling. The first touch brings back full speed at once, and the game itself never slows down.
+
+## What's new in v8.45 – a Depot with depth, and a proper mine's dirt
+
+- The machine, the lift, the tipping ring, the containers and the conveyor now show their sides and tops, on all five upgrade levels. Both pairs of tracks are visible.
+- A light concrete wall stands behind the machine, and the building has a real roof with floor plates, a drain and a railing.
+- Sand has drifted against the wall, the tracks have pressed their pattern into the mud, tyre marks cross the yard, and the wind carries dust over the floor.
+
+## What's new in v8.43 – a gate, green trees and a bigger picture
+- **The site has an entrance:** a brick gate with a sign, barrier and guard hut, a fence, trees, hedges and grass, and a container truck on its way out.
+- **The gantry crane stands in space:** two frames on two rails, one behind the machine and one in front of it, so the machine really drives through.
+- **Drilling in looks right:** the machine sinks into a shaft mouth with a rim of loose earth. Buildings sit in the ground with a soft shadow and drifted sand.
+- **Sun and moon** rise from behind the horizon and keep their size when you zoom.
+- **Smoother turns:** the tail no longer kicks out when you change direction underground.
+- **More game, less dashboard:** the empty gaps in the phone dashboard are gone. The picture grew from 59% to 66% of the screen, on small phones from 45% to 53%.
+
 ## What's new in v8.42 – the Depot never stands still
 
 - **Bin swap:** hold the button and the full bin rolls out while an empty one rolls in. The machine can go back to drilling after about four seconds.

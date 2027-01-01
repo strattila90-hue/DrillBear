@@ -68,11 +68,11 @@ t('a lánc íve: a szalag zárt, folytonos (felső ív, első görgő, alsó ív
  GM.loop(-Pm*3.25,xr,xf,L2,Pm,R,cy);ok(Number.isFinite(GM.Q[0]),'negatív ívhossz');
  GM.CX.set([xr,-9,-8,xf]);GM.CZ.set([0,.1,.2,0]);GM.CN=4;eq(GM.off(xr-1),0);eq(GM.off(xf+1),0);near(GM.off(-8.5),.15,1e-6,'lineáris');GM.CN=1;eq(GM.off(-8.5),0)});
 
-t('fej: forgás = előre sütött képkocka a SPIN.ph szerint (egy pengeosztás SPIN_N kocka), elmosódás a blur-ral; izzás csak hőnél, az ironbow felső felével; NaN/Infinity bemenet biztonságos',()=>{
+t('fej: forgás = előre sütött képkocka a SPIN.ph szerint (egy pengeosztás SPIN_N kocka), elmosódás a blur-ral; izzás csak hőnél, munkahőn mélyvörös, túlhevülve az ironbow teteje; NaN/Infinity bemenet biztonságos',()=>{
  const r=rig(),GM=r.GM,D=r.sb.GMDATA;GM.force=true;GM.form=()=>true;r.g.frames(1);ok(GM.head,'fej felépült');const SP=r.sb.SPIN;SP.ph=Math.PI;SP.blur=.6;
  GM.headUpd(.3,2,0);eq(GM.fr.length,D.SPIN_N);ok(GM.hs.texture===GM.fr[0],'fél fordulat = három teljes pengeosztás');SP.ph=Math.PI/D.SPIN_NB;GM.headUpd(.3,2,0);ok(GM.hs.texture===GM.fr[D.SPIN_N/2],'fél pengeosztás');near(GM.hm.alpha,.6*D.SPIN_BLUR_A,1e-9);eq(GM.head.filters,null,'hideg fej');eq(GM.head.position.x,.3);
  const S=r.g.T.S;S.gm=S.gm||{};S.gm.ct=D.GLOW_HI_C+500;GM.headUpd(0,2,1);ok(GM.head.filters&&GM.head.filters[0]===GM.gf);eq(GM.gf.uniforms.uAmt,1);
- const L=GM.IR.length/3-1;near(GM.gu[0],GM.IR[L*3],1e-6,'forró: a skála teteje');S.gm.ct=D.GLOW_LO_C-100;GM.headUpd(0,2,1);const j=Math.round(D.GLOW_IR0*L)*3;near(GM.gu[1],GM.IR[j+1],1e-6,'hideg él: a skála közepe (nem lila)');
+ const L=GM.IR.length/3-1;near(GM.gu[0],GM.IR[L*3],1e-6,'forró: a skála teteje');S.gm.ct=D.GLOW_LO_C-100;GM.headUpd(0,2,1);for(let k=0;k<3;k++)near(GM.gu[k],r.sb.BITFD.RED[k],1e-6,'munkahőn mélyvörös, nem lila (v8.48)');
  for(const v of [NaN,Infinity,-Infinity]){SP.ph=v;SP.blur=v;GM.headUpd(v,v,v);ok(GM.fr.includes(GM.hs.texture)&&Number.isFinite(GM.head.position.x)&&Number.isFinite(GM.hm.alpha))}
  ok(/precision highp float;/.test(GM.gf.frag)&&/uE\.z/.test(GM.gf.frag),'shader')});
 

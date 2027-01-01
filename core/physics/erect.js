@@ -35,7 +35,13 @@ const ERC={
  // a gép szöge: a0-ból a1-be, az emelés u részénél (a henger egyenletesen tolja, a szög ebből adódik)
  move(a0,a1,u){a0=ang(a0);a1=ang(a1);if(!(u>0))return a0;if(u>=1)return a1;const l0=ERC.len(a0),l1=ERC.len(a1);return ERC.angle(l0+(l1-l0)*ERC.stroke(u))},
  // a művelet szakaszai p (0..1) szerint: talpak, bölcső, emelés
- lift(p){const H=D.PH,a=H.LEG+H.CLAMP,b=1-H.LOCK-H.OUT;return cl((p-a)/(b-a),0,1)},
+ // dir < 0: lefekvés, a szakaszok fordított sorrendben
+ lift(p,dir){if(dir<0)return 1-ERC.lift(1-p);const H=D.PH,a=H.LEG+H.CLAMP,b=1-H.LOCK-H.OUT;return cl((p-a)/(b-a),0,1)},
+ // a hátsó lánctalp helyzete: 0 a talajon … 1 az aknájában (felálláskor a végén húzódik be, lefekvéskor az elején ereszkedik le)
+ bay(p,dir){if(dir<0)p=1-p;return cl((p-1+D.PH.OUT)/D.PH.OUT,0,1)},
+ /* a lánctalp közepe a test rendszerében a behúzás u részénél: o = [a, b, elfordulás a testhez képest (0: párhuzamos, 1: derékszögben)]; a0, b0: a talajon álló helye */
+ bog(u,a0,b0,o){const B=D.BOG,s=v=>v<=0?0:v>=1?1:v*v*(3-2*v);u=fin(u)?cl(u,0,1):0;const e=s(u/B.NEAR),q=s((u-.1)/(B.SIDE-.1)),n=s((u-B.SIDE)/(1-B.SIDE));
+  o[0]=a0+(B.A-a0)*q;o[1]=b0+(B.OUT-b0)*e+(B.IN-B.OUT)*n;o[2]=1-e;return o},
  legs(p){return Math.min(cl(p/D.PH.LEG,0,1),cl((1-p)/D.PH.OUT,0,1))},
  clamp(p){const H=D.PH;return Math.min(cl((p-H.LEG)/H.CLAMP,0,1),cl((1-H.OUT-p)/H.LOCK,0,1))}
 };

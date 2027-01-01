@@ -42,7 +42,7 @@ t('felszín: hegy- és fenyőcsempék napszak-fokozatonként gyorsítótárazva 
  for(const l of g.sb.THEMEDATA.HSKY.L){const a=H.tile(l,.5),b=H.tile(l,.52);ok(a&&a===b,l);ok(a.tw===g.sb.THEMEDATA.HSKY.TW&&a.th>0)}
  ok(H.tile('mt',0)!==H.tile('mt',1),'nappal más, mint éjjel');ok(H.tile('mt',NaN));g.sb.THEME.set('classic');eq(Object.keys(H.tiles).length,0)});
 t('felszín: Dioráma ágak a hegyekre (complex.js), napra/holdra, fenyőkre és a téglafalra; klasszikusban a régi rajz',()=>{const ix=rd('index.html');
- ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{[^]*?try\{[^]*?(?:else )?HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}return\}/.test(rd('js/complex.js')));ok(/if\(orb\)HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)HSKY\.orb\(x,1,/.test(ix));
+ ok(/if\(W\.HSKY&&W\.THEME&&THEME\.hd\(\)\)\{[^]*?try\{[^]*?(?:else )?HSKY\.para\(V\)\}finally\{V\.Ys=Ys\}return\}/.test(rd('js/complex.js')));ok(/if\(orb\)\{ORBC\.place\([^;]*;HSKY\.orb\(x,0,/.test(ix)&&/if\(orb\)\{ORBC\.place\([^;]*;HSKY\.orb\(x,1,/.test(ix));
  ok(/if\(SKY&&window\.HSKY\)\{HSKY\.pine\(x,tx2,Yt,hh,day\);continue\}/.test(ix));ok(/HSKY\.brick\(x,x0,Y0-90\)/.test(ix)&&/else\{x\.fillStyle='#7b6a58'/.test(ix))});
 t('föld alatt: minden rétegnek pixeles csempéje van (216 képpont × Q = 320 CSS-képpont), izzás csak az alsó köpenyben és a D″ rétegben',()=>{const g=boot({store:{du_theme:'hd2d'}}),X=g.sb.HTEX,D=g.sb.THEMEDATA.HTEX,P=g.sb.P||null;const ctx=g.cv.getContext();
  for(let i=0;i<g.T.LY.length;i++){const t=X.tile(ctx,i);ok(t&&t.c,'csempe '+i);near(t.dp,D.TP*(D.Q||1)/D.TS,1e-12);eq(t.c.width,D.TP*(D.Q||1));ok(X.tile(ctx,i)===t,'gyorsítótár '+i)}
@@ -69,7 +69,7 @@ t('3. szakasz – gép: réz-acél adatok érvényesek; a rajzolók hibátlanok 
  H.props(c);H.grade(c,120,60,M);H.grade(c,0,0,M);H.grade(c,NaN,5,M);H.grade(c,50,50,{a:0,b:0,c:0,d:0,e:0,f:0});
  for(const ts of[0,1e9,NaN,undefined])for(const lit of[true,false])H.post(c,M,ts,lit);g.sb.TBM.on=()=>false;H.props(c);H.post(c,M,0,true)});
 t('3. szakasz – bekötés: a körvonal-réteg (OUTL) Dioráma módban hívja; a gép lámpái nem kapnak halót és fényfoltot; a kúp a lámpától távolabb erősödik',()=>{const ix=rd('index.html'),fx=rd('js/hd2dfx.js');
- ok(/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null,JS=PXA&&window\.JKT\?JKT\.v\(\):0;if\(HM\)HM\.props\(c\);DOME\(c,m,bx,by\);if\(HM\)HM\.grade\(c,bw,bh,m\);/.test(ix),'v8.22: zárt páncélnál is elkészülnek, a nyílásokban látszanak (JKT.trim vágja)');ok(/if\(HM\)HM\.post\(x,(?:window\.SUSPB\?SUSPB\.mrot\(m\):)?m,HM\.ts,HM\.lit\)\}/.test(ix),'v6.15 A: a fények a bólintott géppel forognak');
+ ok(/const HM=window\.HMACH&&HMACH\.on\(\)\?HMACH:null,JS=PXA&&window\.JKT\?JKT\.up\(\):0;if\(HM\)HM\.props\(c\);DOME\(c,m,bx,by\);if\(HM\)HM\.grade\(c,bw,bh,m\);/.test(ix),'v8.22: zárt páncélnál is elkészülnek, a nyílásokban látszanak (JKT.trim vágja)');ok(/if\(HM\)HM\.post\(x,(?:window\.SUSPB\?SUSPB\.mrot\(m\):)?m,HM\.ts,HM\.lit\)\}/.test(ix),'v6.15 A: a fények a bólintott géppel forognak');
  ok(/if\(wbx\)\{HDFX\.lt0=lt0\+1;HDFX\.lt1=LT\.length\}/.test(ix));ok(/if\(wbx&&i>=HDFX\.lt0&&i<HDFX\.lt1\)return;/.test(ix));ok(/if\(HDFX\.lt1>0&&i>=HDFX\.lt0-1&&i<HDFX\.lt1\)continue;/.test(fx),'v6.03: az első fényszóró sem kap halót');ok(/HDFX\.lt0=HDFX\.lt1=0;/.test(fx));
  ok(/<script src="js\/hd2dmach\.js"><\/script>/.test(ix));ok(rd('sw.js').includes("'js/hd2dmach.js'"))});
 t('3. szakasz – felszíni kamera: Dioráma (v7.14: mindig) – a felszínen véges, nem negatív eltolás; mélyben nincs eltolás',()=>{

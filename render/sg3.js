@@ -27,7 +27,7 @@ const SG3R={
   if(u<m){o.x=X1+(X0-X1)*(1-(1-u/m)*(1-u/m));o.back=true}else if(u<m+R.LOAD_S){o.x=X0;o.back=true}else{const k=(u-m-R.LOAD_S)/m;o.x=X0+(X1-X0)*k*k;o.back=false}
   o.a=Math.max(0,Math.min(1,(X1-o.x)/R.FADE_M));return o},
  // a fúrószál a föld alatt: a kút, a szárak a kötésekkel, alul a fúrófej
- string(V,g,run){const x=V.x,K=V.K,X=V.SX(D.X),y0=V.Ys,y1=V.SY(g.d);if(!(g.d>0)||y1<-40||y0>V.h+40||X<-40*K||X>V.w+40*K)return;const a=Math.max(y0,-20),b=Math.min(y1,V.h+20);
+ string(V,g,run){const x=V.x,K=V.K,X=W.YBK?YBK.X(V,D.X):V.SX(D.X)/* v8.61: a torony alatt marad */,y0=V.Ys,y1=V.SY(g.d);if(!(g.d>0)||y1<-40||y0>V.h+40||X<-40*K||X>V.w+40*K)return;const a=Math.max(y0,-20),b=Math.min(y1,V.h+20);
   if(g.oil&&y1<V.h+R.POOL[1]*K){x.globalAlpha=.88;x.fillStyle=OIL;x.beginPath();x.ellipse(X,y1,R.POOL[0]*K,R.POOL[1]*K,0,0,TAU);x.fill();x.globalAlpha=.5;x.strokeStyle=OILH;x.lineWidth=.35*K;x.stroke();x.globalAlpha=.28;x.fillStyle=OILH;x.beginPath();x.ellipse(X-R.POOL[0]*.3*K,y1-R.POOL[1]*.45*K,R.POOL[0]*.35*K,R.POOL[1]*.16*K,0,0,TAU);x.fill();x.globalAlpha=1}
   const hw=R.HOLE_W*K,w=R.PIPE_W*K;x.fillStyle='#0c0805';x.fillRect(X-hw/2,a,hw,b-a);x.fillStyle='#4d535b';x.fillRect(X-w/2,a,w,b-a);x.fillStyle='#aeb6bf';x.fillRect(X-w*.28,a,w*.3,b-a);x.fillStyle='#e6ebf0';x.fillRect(X-w*.2,a,w*.1,b-a);
   // kötések: a szárral együtt süllyednek
@@ -49,8 +49,10 @@ const SG3R={
  // tartalék torony WebGL nélkül
  tower(V,H){const x=V.x,K=V.K,X=V.SX(D.X),Y=V.Ys;x.fillStyle='#c73a2c';x.fillRect(X-3*K,Y-2.6*K,6*K,2.6*K);x.strokeStyle='#d8dde2';x.lineWidth=.2*K;x.beginPath();x.moveTo(X-1.5*K,Y-2.6*K);x.lineTo(X-.3*K,Y-H*K);x.moveTo(X+1.5*K,Y-2.6*K);x.lineTo(X+.3*K,Y-H*K);for(let i=0;i<8;i++){const a=2.6+(H-2.6)*i/8,b=2.6+(H-2.6)*(i+1)/8,p=1.5-1.2*i/8,q=1.5-1.2*(i+1)/8;x.moveTo(X-p*K,Y-a*K);x.lineTo(X+q*K,Y-b*K);x.moveTo(X+p*K,Y-a*K);x.lineTo(X-q*K,Y-b*K)}x.stroke();
   x.fillStyle='#ffe28a';x.font='bold '+Math.round(1.1*K)+'px "Zilla Slab",Georgia,serif';x.textAlign='center';x.fillText('SG-3',X,Y-(H+.8)*K);x.textAlign='left'},
- draw(V){RIG.hit=null;RIG.vis=false;if(typeof S==='undefined'||!RIG.here())return;const g=RIG.st(),x=V.x,K=V.K,X=V.SX(D.X),A=W.GTDATA.RIG,H=A.TOWER_Z+A.H0+A.HK*g.lv,calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());
-  SG3R.string(V,g,RIG.phase(g)==='drill');const Y=V.Ys;if(!(Y>-30*K&&Y<V.h+30*K))return;
+ draw(V){if(W.YBK&&YBK.on&&typeof S!=='undefined'&&RIG.here()){const g=RIG.st();SG3R.string(V,g,RIG.phase(g)==='drill');const q=YBK.in(V);try{SG3R.site(q,true)}finally{YBK.out(V)}const H=RIG.hit,f=YBK.f;if(H){H.x*=f;H.y*=f;H.w*=f;H.h*=f}return}SG3R.site(V,false)},
+ // bk: a hátsó síkban; a szár akkor már megvan
+ site(V,bk){RIG.hit=null;RIG.vis=false;if(typeof S==='undefined'||!RIG.here())return;const g=RIG.st(),x=V.x,K=V.K,X=V.SX(D.X),A=W.GTDATA.RIG,H=A.TOWER_Z+A.H0+A.HK*g.lv,calm=!!(W.NAT&&NAT.reduced&&NAT.reduced());
+  if(!bk)SG3R.string(V,g,RIG.phase(g)==='drill');const Y=V.Ys;if(!(Y>-30*K&&Y<V.h+30*K))return;
   if(X>-30*K&&X<V.w+30*K){RIG.vis=true;if(!(W.GSITE&&GSITE.drew('rig')))SG3R.tower(V,H);
    x.fillStyle=(W.BLK?BLK(V.ts,500):Math.floor(V.ts/500)%2)?'#ff3b30':'#7a1a14';x.beginPath();x.arc(X,Y-(H+.7)*K,.26*K,0,TAU);x.fill();
    if(V.day<.55&&V.lit!==false){V.lamp(X,Y-4*K,14*K,.8);V.GL.push({x:X,y:Y-(H+.7)*K,r:2.6*K,c:'255,60,40',i:.5})}

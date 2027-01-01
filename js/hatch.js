@@ -15,7 +15,7 @@ const man=i=>({i,s:0,t:0,a:D.X,b:D.Y+D.RY,k:0,at:0,f:1/* arc: +1 az orr felé */
 const H=W.HATCH={off:0,wr:0/* a go() már burkolva */,idle:0,call:0/* 1: a játékos visszahívta, a gép vár */,pend:''/* a várakozó irányparancs */,seen:-1e9/* az utolsó rajzolt képkocka (performance.now) */,open:0/* 0 csukva … 1 nyitva */,ph:0/* 0 zárva, 1 kint a legénység, 2 visszaszállás */,t:0,back:0,al:1,M:[man(0),man(1)],mx:new Float64Array(6),wx:0,wy:0,P:new Float32Array(D.PUFF*4),pn:0,
  on(){return!!(D.ON&&!H.off)},
  /* állhat-e kint a legénység ebben a képkockában */
- calm(V){if(typeof S==='undefined'||S.st!=='idle'||!(S.depth<=D.DEPTH_M)||S.win||S.sfp)return false;const m=V.bm;if(!m||!(Math.abs(m.b)<Math.abs(m.a)*D.TILT))return false;
+ calm(V){if(typeof S==='undefined'||S.st!=='idle'||!(S.depth<=D.DEPTH_M)||S.win||S.sfp||W.WBAY&&WBAY.at/* v8.67: a darun lóg */)return false;const m=V.bm;if(!m||!(Math.abs(m.b)<Math.abs(m.a)*D.TILT))return false;
   if(!W.TBM||!(TBM.L>=D.LIFT)||(W.JTN&&JTN.act))return false;const n=W.NET;if(n&&n.falling)return false;
   return!((W.DMG&&DMG.gone&&DMG.gone())||(W.CUT&&CUT.on)||(W.CIN&&CIN.on)||(W.AF&&AF.st)||(W.HYD&&HYD.on&&HYD.on())||(W.SFP&&SFP.on&&SFP.on())||(W.WIN&&WIN.on&&WIN.on()))},
  now(){try{return W.performance&&performance.now?performance.now():Date.now()}catch(e){return 0}},

@@ -1,9 +1,9 @@
 /* core/game/depotswap.js – Depó 3: tartálycsere, körbuktató, gurulva töltött vonat (SWPC). Tiszta, determinisztikus számítás, Node alatt is fut; futás közben nem foglal.
-   Két független menet egy állapotban: a gépé (ph) és a buktatóé (rp), ezért a gép a csere után azonnal elmehet. Készlethez, pénzhez nem nyúl. SI: m, kg, s, rad. Számok: data/depot3.js.
+   Két független menet egy állapotban: a gépé (ph) és a buktatóé (rp), ezért a gép a csere után azonnal elmehet. Készlethez, pénzhez nem nyúl. SI: m, kg, s, rad. Számok: data/depot3.js; a kiömlés: core/game/depotpour.js (előbb töltődik be).
    A két szint miatt az emelő állása lf: 0 = a felső szint a gépnél; 1 = a felső a buktatónál, az alsó a gépnél; 2 = az alsó a buktatónál (oda csúszik vissza az üres). */
 (function(W){
 'use strict';
-const D=W.DEPOT3,S=D.SWAP,R=D.RING,Q=D.ROLL,P=W.DEPOT2.TRAIN.PITCH,fin=Number.isFinite,cl=(v,a,b)=>v>a?(v<b?v:b):a,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
+const D=W.DEPOT3,S=D.SWAP,R=D.RING,Q=D.ROLL,P=W.DEPOT2.TRAIN.PITCH,O=W.PORC,fin=Number.isFinite,cl=(v,a,b)=>v>a?(v<b?v:b):a,sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const WAIT=0,OUT=1,LIFT=2,SET=3,IDLE=0,TURN=1,HOLD=2,RET=3,UP=4,IN=5,DOWN=6,DT=.02,N_MAX=600,HO=Q.OPEN/2;
 const EV={LOCK:1,TOP:2,FREE:4,POUR:8,BACK:16,HOME:32},REV={OPEN:1,FULL:2,GOOD:4,CLIP:8,END:16};
 // 0..1: mennyire nehéz a tartály (logaritmusban)
@@ -20,8 +20,8 @@ const SWPC={WAIT,OUT,LIFT,SET,IDLE,TURN,HOLD,RET,UP,IN,DOWN,EV,REV,heavy,
  lift(m){return S.T_LIFT[0]+(S.T_LIFT[1]-S.T_LIFT[0])*heavy(m)},
  // a gép ennyi idő után mehet (s)
  wait(m){return S.T_OUT+SWPC.lift(m)+S.T_SET},
- // a kiömlött rész a gyűrű szögéből: a rézsűszög alatt 0, ALL-nál 1
- poured(a){return fin(a)?sm((a-R.PHI)/(R.ALL-R.PHI)):0},
+ // a kiömlött rész a gyűrű szögéből (core/game/depotpour.js): a rézsűszög alatt 0, ALL-nál 1
+ poured(a){return O.out(a)},
  // egy lépés; go: a gép menete haladhat (nyomva vagy automata), vissza: a kiömlött rész 0..1
  step(s,dt,go){s.ev=0;if(!(dt>0)||!fin(dt))return s.p;if(!fix(s))return s.p;const n=Math.min(N_MAX,Math.max(1,Math.ceil(dt/DT-1e-9))),d=dt/n;for(let i=0;i<n;i++)sub(s,Math.min(d,.1),go);return s.p},
  // ---- a gurulva töltött vonat. s: k kocsi, x a siló helye a szerelvényen (m; 0: az első kocsi közepe), v, g zsilip 0..1, f a k. kocsi töltöttsége, ok pontos kocsik, ho a zsilip nyitva maradt ennyi ideje, st megállt-e

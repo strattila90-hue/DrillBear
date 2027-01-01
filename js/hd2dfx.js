@@ -49,7 +49,9 @@ const HDFX={lt0:0,lt1:0,
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   // színtónus: nappal meleg, éjjel hűvös kék; a mélyben meleg borostyán, forróságnál erősebb
   x.setTransform(dpw,0,0,dpw,0,0);x.globalCompositeOperation='soft-light';
-  if(sky){const ys=cl(V.Ys,0,hv);/* v8.28: a nulla erősségű réteg kimarad */if(day>.002){x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fillRect(0,0,w,ys)}if(day<.998){x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fillRect(0,0,w,ys)}
+  const hp=sky&&day<.998&&V.hp&&V.hp.length>1?V.hp:null;
+  if(hp){/* v8.67: éjjel, domboldalon a színtónus határa a terepet követi; a vízszintes él kettévágta a képet */if(day>.002){HDFX.part(x,hp,0);x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fill()}HDFX.part(x,hp,0);x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fill();HDFX.part(x,hp,hv);x.globalAlpha=D.GRADE_A;x.fillStyle=C_DAY;x.fill()}
+  else if(sky){const ys=cl(V.Ys,0,hv);/* v8.28: a nulla erősségű réteg kimarad */if(day>.002){x.globalAlpha=D.GRADE_A*day;x.fillStyle=C_DAY;x.fillRect(0,0,w,ys)}if(day<.998){x.globalAlpha=D.GRADE_A*1.4*(1-day);x.fillStyle=C_NIGHT;x.fillRect(0,0,w,ys)}
    x.globalAlpha=D.GRADE_A;x.fillStyle=C_DAY;x.fillRect(0,ys,w,hv-ys)}
   else{x.globalAlpha=D.GRADE_A*(1+cl(T/4000,0,.6));x.fillStyle=C_DEEP;x.fillRect(0,0,w,hv)}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
@@ -57,6 +59,8 @@ const HDFX={lt0:0,lt1:0,
   const key=Math.round(w)*100003+Math.round(hv);if(HDFX.vgK!==key||HDFX.vgX!==x){const cx=w/2,cy=hv/2,R=Math.hypot(cx,cy),g=x.createRadialGradient(cx,cy,R*D.VIG_IN,cx,cy,R*1.05);
    g.addColorStop(0,C_VIG0);g.addColorStop(1,C_VIG1);HDFX.vg=g;HDFX.vgK=key;HDFX.vgX=x}
   x.globalAlpha=D.VIG_A;x.fillStyle=HDFX.vg;x.fillRect(0,0,w,hv);x.globalAlpha=1},
+ // a terepvonal fölötti (to = 0) vagy alatti (to = a kép alja) rész körvonala; hp: 6 képpontonként a talaj magassága
+ part(x,hp,to){const n=hp.length,e=to>0?to+5:-5;x.beginPath();x.moveTo(0,hp[0]);for(let i=1;i<n;i++)x.lineTo(i*6,hp[i]);x.lineTo((n-1)*6,e);x.lineTo(0,e);x.closePath()},
  // meleg halo-folt (egyszer készül)
  sprite(){if(HDFX.spr)return HDFX.spr;const s=document.createElement('canvas');s.width=s.height=96;const c=s.getContext('2d'),g=c.createRadialGradient(48,48,0,48,48,48);
   g.addColorStop(0,'rgba('+P.warm+',1)');g.addColorStop(.35,'rgba('+P.warm+',.45)');g.addColorStop(1,'rgba('+P.warm+',0)');c.fillStyle=g;c.fillRect(0,0,96,96);HDFX.spr=s;return s},

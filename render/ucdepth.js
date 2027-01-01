@@ -64,11 +64,11 @@ const UCD={S,TR,FR,GU,
  trk(){const o=W.GMACH.mo;return o&&Number.isFinite(o.trk)?o.trk:0},
  k(u){const B=W.MBKC,G=W.GMDATA,U=D.U[u];return C.step(UCD.trk(),B.lm(B.per(U.xr,U.xf,G.TRK_R),G.LINK_M)/2,Q3.N)},
  /* a belső pár a talajon álló rendszerben; cy a tengely magassága */
- far(x,m,cy){const k=UCD.k(0),c=FR[k]||(FR[k]=far(k));if(!c)return;C.off(O,Q3.FAR);const G=W.GMACH,x0=D.U[0].xr+X0;
+ far(x,m,cy,only){/* only: csak ez a lánctalp (v8.67), különben mindkettő */const k=UCD.k(0),c=FR[k]||(FR[k]=far(k));if(!c)return;C.off(O,Q3.FAR);const G=W.GMACH,x0=D.U[0].xr+X0;
   // árnyék a két lánctalp között a talajon
-  for(let u=0;u<D.U.length;u++){const U=D.U[u];x.globalAlpha=.34;x.fillStyle='#000';x.beginPath();x.moveTo(U.xr-.3,cy+.6);x.lineTo(U.xf+.4,cy+.6);x.lineTo(U.xf+.4+O[0],cy+.62+O[1]);x.lineTo(U.xr-.3+O[0],cy+.62+O[1]);x.closePath();x.fill();x.globalAlpha=1}
-  x.drawImage(c,x0+O[0],cy+Y0+O[1],c.width/Q3.PP,HH);
-  const dy=cy-W.GMDATA.TRK_CY+O[1];for(let u=0;u<D.U.length;u++){const U=G.U[u];UCD.wheel(x,m,U.sk,'sprk',O[0],dy);UCD.wheel(x,m,U.id,'road',O[0],dy)}},
+  for(let u=0;u<D.U.length;u++){if(only>=0&&only!==u)continue;const U=D.U[u];x.globalAlpha=.34;x.fillStyle='#000';x.beginPath();x.moveTo(U.xr-.3,cy+.6);x.lineTo(U.xf+.4,cy+.6);x.lineTo(U.xf+.4+O[0],cy+.62+O[1]);x.lineTo(U.xr-.3+O[0],cy+.62+O[1]);x.closePath();x.fill();x.globalAlpha=1}
+  if(only>=0){const c0=only?D.U[1].xr+X0-x0:0,c1=only?c.width/Q3.PP:D.U[1].xr+X0-x0;x.drawImage(c,c0*Q3.PP,0,(c1-c0)*Q3.PP,c.height,x0+O[0]+c0,cy+Y0+O[1],c1-c0,HH)}else x.drawImage(c,x0+O[0],cy+Y0+O[1],c.width/Q3.PP,HH);
+  const dy=cy-W.GMDATA.TRK_CY+O[1];for(let u=0;u<D.U.length;u++){if(only>=0&&only!==u)continue;const U=G.U[u];UCD.wheel(x,m,U.sk,'sprk',O[0],dy);UCD.wheel(x,m,U.id,'road',O[0],dy)}},
  wheel(x,m,s,k,dx,dy){const t=s.tint,p=s.position,a=p.x;s.tint=Q3.DIM;p.x=a+dx;x.save();W.MBK.spr(x,m,s,k,dy);x.restore();p.x=a;s.tint=t},
  /* kereszttartó az a helyen álló oszloppár talpánál */
  bridge(x,a,cy){const c=S.br;C.off(O,Q3.LEG[0]-.15);x.drawImage(c,a-Q3.BRW/2+O[0]-c.mx,cy+Q3.BR[0]-Q3.BR[1]/2+O[1]-c.my,c.mw,c.mh)},

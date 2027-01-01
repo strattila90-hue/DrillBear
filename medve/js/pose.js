@@ -20,7 +20,10 @@ function aim(px, py, pz, dx, dy, dz) {
   return M().makeBasis(X, Y, Z).setPosition(px, py, pz);
 }
 
-const PINS = [[-1.84, 1.90, 1.43, 1.40, 1.52, 1.40], [-1.80, 1.68, -1.40, 1.40, 1.68, -1.40]];   // kormányhengerek: hátsó és elülső csap
+/* Kormányhengerek (bal felső, bal alsó; a jobb oldal tükörkép): a hátsó és az elülső csap iránya [x, y, z]. A henger és a rúd külön merev darab, a közös
+   pontjuk a csukló gallérja alatt van (JOINT_X), ezért mindkettő kerek marad. Sugár a gép tengelyétől: [hátsó csap, közös pont, elülső csap], nyitott, illetve zárt páncélnál. */
+const PINS = [[-1.84, 1.90, 1.43, 1.40, 1.52, 1.40], [-1.80, 1.68, -1.40, 1.40, 1.68, -1.40]], JOINT_X = -.40;
+export const STEER = { OPEN: [[2.378, 1.93, 2.066], [2.187, 1.93, 2.13]], SHUT: [[1.89, 1.89, 1.89], [1.89, 1.89, 1.89]], BY: .3 };   // BY: a záródás ekkora részéig behúzódnak
 const CHUTE = [-.40, 1.68, -.72, 2.08, 1.76, -.66];                                              // teleszkópos csúszda
 const LIFT_X = -5.76, OPEN_ROOF = -194 * Math.PI / 180, OPEN_MAST = -188 * Math.PI / 180;
 
@@ -49,6 +52,19 @@ export function rig(model) {
     for (let i = 0; i < 4; i++) set('shred' + i, mul(shred[i], ry(ph * 1.6 * (i % 2 ? 1 : -1))));
     set('augL', mul(tr(0, 1.66, -.80), rx(ph * 2.2 + aug))); set('augR', mul(tr(0, -1.66, -.80), rx(-ph * 2.2 - aug)));
     set('anemo', mul(tr(-2.10, -.12, 4.07), rz(wind)));
+  }
+
+  /* a négy kormányhenger; arm: a páncél állása, 0 nyitva … 1 zárva (elhagyva az előző marad) */
+  const at = (p, q, r) => r / Math.hypot(p[q + 1], p[q + 2]);
+  let arm = 0;
+  function steer(yaw, v = arm) {
+    arm = v; const c = Math.cos(yaw), d = Math.sin(yaw), w = ss(v / STEER.BY);
+    for (let i = 0; i < 4; i++) {
+      const y = i < 2 ? 1 : -1, p = PINS[i & 1], O = STEER.OPEN[i & 1], Z = STEER.SHUT[i & 1], mid = O[1] + (Z[1] - O[1]) * w;
+      const a = at(p, 0, O[0] + (Z[0] - O[0]) * w), b = at(p, 3, O[2] + (Z[2] - O[2]) * w), l = Math.hypot(p[1] + p[4], p[2] + p[5]);
+      const ay = y * p[1] * a, az = p[2] * a, jy = y * (p[1] + p[4]) / l * mid, jz = (p[2] + p[5]) / l * mid, fy = y * p[4] * b, bx = c * p[3] - d * fy, by = d * p[3] + c * fy, bz = p[5] * b;
+      set('cb' + i, aim(p[0], ay, az, JOINT_X - p[0], jy - ay, jz - az)); set('cr' + i, aim(bx, by, bz, bx - JOINT_X, by - jy, bz - jz));
+    }
   }
 
   /* a futómű állása (s) és a csukló szöge (yaw, rad) */
@@ -86,13 +102,12 @@ export function rig(model) {
       const x = c * bx - d * by, y = d * bx + c * by;
       set(A, aim(ax, ay, az, x - ax, y - ay, bz - az)); set(B, aim(x, y, bz, x - ax, y - ay, bz - az));
     };
-    i = 0;
+    steer(yaw);
     for (const y of [1, -1]) {
-      for (const p of PINS) { link('cb' + i, 'cr' + i, p[0], y * p[1], p[2], p[3], y * p[4], p[5]); i++; }
       const t = y > 0 ? 'L' : 'R';
       link('ha' + t, 'hb' + t, CHUTE[0], y * CHUTE[1], CHUTE[2], CHUTE[3], y * CHUTE[4], CHUTE[5]);
     }
     return k;
   }
-  return { pose, spin, k };
+  return { pose, spin, steer, k };
 }

@@ -1,0 +1,53 @@
+# A felvételek készítői (kivonat az earshot listájából)
+
+- "Switch on a power strip" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-on-a-power-strip-s0027.html>
+- "Electric switch #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-switch-2-s0052.html>
+- "Industrial switch #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/industrial-switch-1-s3061.html>
+- "Industrial switch #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/industrial-switch-2-s3062.html>
+- "Industrial Switch #3" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/industrial-switch-3-s3063.html>
+- "Switch #5" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-5-s0321.html>
+- "Light switch" by Lightnessko (CC0 1.0), <https://freesound.org/people/Lightnessko/sounds/390327>
+- "Light Switch On 2" by deleted_user_4772965 (CC0 1.0), <https://freesound.org/people/deleted_user_4772965/sounds/256840>
+- "Old switch" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/old-switch-s0540.html>
+- "Electric switch" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/electric-switch-s0026.html>
+- "Switch desk lamp" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/switch-desk-lamp-s0036.html>
+- "rpg-audio/dropLeather" by Kenney (kenney.nl) (CC0 1.0), <https://kenney.nl/assets/rpg-audio>
+- "Car trunk #1" by Joseph Sardin (CC0 1.0), <https://bigsoundbank.com/car-trunk-1-s1512.html>
+- "Car trunk #2" by Joseph Sardin (CC0 1.0), <https://bigsoundbank.com/car-trunk-2-s1525.html>
+- "Freezer closure" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/freezer-closure-s0446.html>
+- "Door closures" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/door-closures-s0545.html>
+- "Creaking Door #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/creaking-door-2-s3205.html>
+- "Creaking Door #8" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/creaking-door-8-s3211.html>
+- "Medium chain #2" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/medium-chain-2-s0361.html>
+- "Medium Chain #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/medium-chain-1-s0360.html>
+- "Small chain #3" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-chain-3-s0357.html>
+- "Metal barrier: Closure #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinding-metal-barrier-closure-1-s2358.html>
+- "Metal barrier: Opening #3" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinding-metal-barrier-opening-3-s2357.html>
+- "Falling sheet steel bar #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/falling-sheet-steel-bar-1-s1771.html>
+- "Drill" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/drill-s0184.html>
+- "Drill" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/drill-s0791.html>
+- "Tractor #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/tractor-1-s0132.html>
+- "Small Tractor" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-tractor-s0499.html>
+- "Small ratchet" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-ratchet-s0794.html>
+- "Large ratchet" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/large-ratchet-s0795.html>
+- "Grinder (230mm), short using" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinder-230mm-short-using-s0851.html>
+- "Grinder: Cutting" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/grinder-cutting-s1118.html>
+- "Metro: Stopping and Leaving" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/metro-stopping-and-leaving-s3043.html>
+- "Metro: Stopping and starting #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/metro-stopping-and-starting-1-s3039.html>
+- "Jackhammer on concrete #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/jackhammer-on-concrete-s0552.html>
+- "Steam locomotive #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/steam-locomotive-1-s3016.html>
+- "Steam locomotive, stop" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/steam-locomotive-stop-s3015.html>
+- "Rubbing hands" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/rubbing-hands-s0663.html>
+- "Automatic Garage Roller Door Opening.wav" by freesoundjon01 (CC0 1.0), <https://freesound.org/people/freesoundjon01/sounds/202666/>
+- "Flight of a pigeon" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/flight-of-a-pigeon-s0476.html>
+- "Robin #5" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/robin-5-s1671.html>
+- "Robin #7" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/robin-7-s1673.html>
+- "Robin #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/robin-1-s1667.html>
+- "Passage of a train #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/train-passes-s0900.html>
+- "Passage of a train #6" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/passage-of-a-train-6-s3416.html>
+- "Big diesel engine" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/big-diesel-engine-s0967.html>
+- "Car, Starting and Departure" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/car-starting-and-departure-s0189.html>
+- "Small gasoline engine" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/small-gasoline-engine-s0966.html>
+- "Fridge" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/fridge-s1157.html>
+- "Campaign at Night #4" by Joseph Sardin (BigSoundBank.com) (CC0 1.0), <https://bigsoundbank.com/campaign-at-night-4-s1880.html>
+- "Jumping on dirt road #1" by BigSoundBank (bigsoundbank.com) (CC0 1.0), <https://bigsoundbank.com/jumping-on-dirt-road-1-s1837.html>

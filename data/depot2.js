@@ -3,7 +3,7 @@
 (function(W){
 'use strict';
 const F=Object.freeze;
-const N=['wa','wau','wb','wbu','ws','wd','crod','load','hop','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach'];
+const N=['wa','wau','wb','wbu','ws','wd','crod','load','post','spout','swap','roll','stuff','fork','forks','ft','town','wall','ground','track','wheel','cont','pulley','ladle','trol','bay','barl','cab','trafo','rock2','chim','mach','apron','side','roof','mback','mud'];
 for(let i=0;i<8;i++)N.push('l'+i,'l'+i+'u');
 W.DEPOT2=F({
  ON:true,              // false: a régi, izometrikus Depó (js/hd2ddepot.js); egy böngészőben kikapcsolható: du_dp2 = 0
@@ -17,7 +17,7 @@ W.DEPOT2=F({
   GRAIN:F([-3.05,4.55,1.72]),           // a siló ablaka: teteje, alja, szélessége
   BIN_IN:-4.1,BIN_Y:-3.42,DECK_Y:-3.35, // a tartály hátulja a gépben, alja a gépben és a bölcsőn
   CHUNKS:160,ARR:F([-20,3.4]),          // zúduló kövek száma; a gép ennyi méterről ennyi mp alatt tolat be
-  OPS:F([4.35,1.16,5.15,1.24]),OPS_T:3.6,OPS_X:-5.4,// a két kezelő útja az ajtótól (x), a helye (y) és a séta ideje
+  OPS:F([4.35,1.08,5.15,1.15]),OPS_T:3.6,OPS_X:-5.4,// a két kezelő útja az ajtótól (x), a helye (y) és a séta ideje
   MOLD:F([2.9,4.35,5.8,7.25]),LADLE_Y:5,TAP_X:-.25,T_TAP:8,T_CARRY:2.5,T_CAST:10.5 // öntöde: formák, az üst pereme, a csapolás helye; a csapolás utáni szakaszok (s); a teljes kör: data/depotyard.js FURN
  }),
  // ---- kamera (v8.09): a kép kitölti a helyét; a nagyítás akkora, hogy legalább W x H méter (v8.20: telefonon 21,5 helyett 27 m, hogy a garat rögtön látszódjon) látsszon, de szélességben legfeljebb W_MAX ----
@@ -30,13 +30,16 @@ W.DEPOT2=F({
   SHOT:F({BUY:F({s:F([14.9,-1,21]),b:F([9,-3.8,17]),v:F([9,7,19]),m:F([22,7,17])}),LIFT:F([1.6,-4,18.5]),TILT:F([5.4,-4.8,15.5]),SILO:F([14.3,-1.6,18.5]),ALL:F([8.6,.5,27]),LOAD:F([13.6,4.6,20]),T:.62,F0:.12,SEE:6,STAY:2,Z:1.5,Z_ALL:1.16})}),
  // ---- a gép oldalképe: a játék modelljéből sül (render/depot2/rig.js), a gép saját rendszerében (a előre, b lefelé, m) ----
  RIG:F({
-  K:60,BOX:F([-14.7,-5.6,1.05,2.17]),   // a sütés léptéke (képpont/m) és kivágása: a0, b0, a1, b1 (alul a lánctalp alja)
-  REAR:-13.56,SPLIT:.38,                // a gép fara (a jelenetben x = 0); e fölött a rugózó test, alatta a futómű
+  K:60,BOX:F([-14.95,-6.05,1.05,2.17]),   // a sütés léptéke (képpont/m) és kivágása: a0, b0, a1, b1 (alul a lánctalp alja)
+  REAR:-13.56,                // a gép fara (a jelenetben x = 0)
   BAY:F([-9.38,-2.95,2.84,1.75]),       // a tároló rekesze: elülső széle (a), teteje (b), szélesség, magasság
   O2:F([-7.09,-2.31,.27,.4]),           // a tükrözés miatt újraírt felirat helye, mérete
   SMOKE:F([-10.6,-9.2,-4.58,-9.73,-9.28,-4.39]), // a felvételről levett füst: a0, a1, alsó b (kétszer)
+  MUD:F([-1.2,2.2,.95,-2.3,.75,.8]),    // sár a gépen: felső és alsó b, erősség – a futóműé, majd a testé (v8.45)
   SHADE:F([.3,1]),                      // itt halványul el a festett talajárnyék és az izzó udvar alja (b)
   PUFF:F([-10.9,-4.6,-9.9,-4.55,-9.5,-4.4]),EYE:F([-5.12,-1.58]), // kémények (a, b); a csukló lámpája
+  /* v8.45: enyhén ferde nézet: C = [a mélység képe x, y irányban, a helyben maradó oldallap síkja]; ROOF: tetőlemezek [a0, a1, h, félszélesség, hely a képen], ROOF_L: a tetőkép hossza (m); BACK: a hátfal síkja, közepe, szélessége, magassága; TONE: a két kép alaptónusa */
+  OB:F({C:F([.3,.268,1.72]),ROOF:F([F([-12.9,-5.62,-1.79,1.36,0]),F([-4.62,-1.86,-1.79,1.02,8.2])]),ROOF_L:11,BACK:F([-13.72,.03,3.24,3.62]),TONE:'#a39b90'}),
   TINT:.5,CHECK_MS:500,RETRY_MS:1000
  }),
  // ---- az emelő hidraulikája és a tartály (a menet számai: data/depot3.js) ----

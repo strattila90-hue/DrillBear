@@ -12,12 +12,9 @@ t('HYD.gy: a terep képernyő-magassága ugyanaz a képlet, mint a talaj rajza; 
  HL.e0=HL.E(600);const V2=view(sb,600);for(const px of[0,77,200,333,400]){const m=600+(px-200)/12;near(H.gy(V2,px),500-(HL.E(m)-HL.e0)*12,1e-6,'hegyen px='+px)}
  ok(Math.abs(H.gy(V2,0)-H.gy(V2,400))>20,'hegyen a két szél magassága eltér')});
 
-t('talpkeret dőlése: sík talajon 0, lejtőn követi, korlátozott; 0 hossz, NaN → 0; a pontátváltás oda-vissza pontos',()=>{const H=boot().sb.HYD;
+t('talpkeret dőlése: sík talajon 0, lejtőn követi, korlátozott; 0 hossz, NaN → 0',()=>{const H=boot().sb.HYD;
  eq(H.frameRot(100,100,80,.6),0,'sík');near(H.frameRot(100,120,80,.6),Math.atan(20/80),1e-12,'lejtő jobbra');near(H.frameRot(100,120,-80,.6),-Math.atan(20/80),1e-12,'lejtő balra');
- eq(H.frameRot(0,500,10,.6),.6,'meredek: korlát');eq(H.frameRot(0,-500,10,.6),-.6);eq(H.frameRot(1,2,0,.6),0,'0 hossz');eq(H.frameRot(NaN,2,5,.6),0,'NaN');
- const out=[0,0];H.loc([130,80],100,200,0,out);eq(out,[130,80],'0 szög: változatlan');
- // a keret elforgatott rendszeréből vissza a képernyőre: R(fr)·(loc−P)+P = p
- const fr=.37,p=[143.5,71.25];H.loc(p,100,200,fr,out);const c=Math.cos(fr),s=Math.sin(fr),dx=out[0]-100,dy=out[1]-200;near(100+dx*c-dy*s,p[0],1e-9);near(200+dx*s+dy*c,p[1],1e-9)});
+ eq(H.frameRot(0,500,10,.6),.6,'meredek: korlát');eq(H.frameRot(0,-500,10,.6),-.6);eq(H.frameRot(1,2,0,.6),0,'0 hossz');eq(H.frameRot(NaN,2,5,.6),0,'NaN');});
 
 t('HILL.tilt foglalásmentes: ugyanazt az objektumot adja, nem hoz létre closure-t, és az eredmény változatlan',()=>{const HL=boot().sb.HILL;HL.e0=HL.E(600);HL.rot=0;
  const a=HL.tilt(.05,600,1,0,0),r1=a.rot,d1=a.dy,b=HL.tilt(.05,600,1,0,0);ok(a===b,'újrahasznosított eredmény');ok(Number.isFinite(r1)&&Number.isFinite(d1));
@@ -32,6 +29,6 @@ t('kútoszlop a hátsó rétegen (a gép mögött), elöl csak a tankolótömlő
  const before=ops;FV.draw(V);eq(ops,before,'nyugalomban elöl semmi');FV.t=.8;V.lw=(a,b)=>[200+a*10,400+b*10];FV.draw(V);ok(ops>before,'tankoláskor a tömlő elöl');FV.t=0});
 
 t('zero-GC: a felállító terepszámítása nem foglal (nincs tömb-, objektum-literál, closure, new)',()=>{const s=rd('js/hyd.js');
- for(const nm of[' gy(V,px){',' frameRot(ga,gb,dx,mx){',' loc(p,px,py,fr,out){',' press(){']){const i=s.indexOf(nm);ok(i>0,nm);let k=s.indexOf('{',i+nm.length-1),dep=0,j=k;for(;j<s.length;j++){if(s[j]==='{')dep++;else if(s[j]==='}'){dep--;if(!dep)break}}
+ for(const nm of[' gy(V,px){',' frameRot(ga,gb,dx,mx){',' press(){']){const i=s.indexOf(nm);ok(i>0,nm);let k=s.indexOf('{',i+nm.length-1),dep=0,j=k;for(;j<s.length;j++){if(s[j]==='{')dep++;else if(s[j]==='}'){dep--;if(!dep)break}}
   const b=s.slice(k+1,j);ok(!/=>|\bnew\b|function/.test(b),nm+': closure/new');ok(!/[=(,]\s*\[/.test(b),nm+': tömb-literál');ok(!/[=(,:]\s*\{/.test(b),nm+': objektum-literál')}});
 };

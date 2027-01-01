@@ -37,9 +37,12 @@ function build(){const P=[],parts={};let F=null;
  const one=()=>1,nul=()=>0,b0=D.BEL[0][0],b1=D.BEL[D.BEL.length-1][0];
  part('sup');post(D.POST[5]);post(D.POST[0]);tube(D.BOIL,D.BOIL_N,one,true);post(D.POST[1]);post(D.POST[2]);post(D.POST[3]);box(D.BOX[0],1);box(D.BOX[1],1);post(D.POST[4]);box(D.BOX[2],1);
  part('low');for(const b of D.LOW)box(b,1);
- part('rear');tube(D.REAR,D.REAR_N,one,2);/* sötét homlokfal a harmonika mögött */
+ /* v8.55: a páncél tokjai: a fartok teljes gyűrű (csak a fordulásnál, az álló képeken nem), a nyak és az orr tokja íves lap a tetőn */
+ const arch=(a,b,r,w)=>{const N=8,g=D.ARCH_A*Math.PI/180,A=[],B=[];for(let j=0;j<=N;j++){const q=g+(Math.PI-2*g)*j/N,c=Math.cos(q),e=-Math.sin(q);A.push(v(a,r*e,r*c,0,e,c,a,r*e,0,0,w,1,0));B.push(v(b,r*e,r*c,0,e,c,b,r*e,0,0,w,1,0))}for(let j=0;j<N;j++)q(A[j],B[j],B[j+1],A[j+1])};
+ part('stern');tube(D.STERN,2,one,0);
+ part('rear');tube(D.REAR,D.REAR_N,one,2);arch(...D.ARCH[0],1);/* sötét homlokfal a harmonika mögött */
  part('bel');const bw=a=>1-ss((a-b0)/(b1-b0));tube(D.LINER,D.BEL_N,bw,0,1);tube(D.BEL,D.BEL_N,bw,0);
- part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);
+ part('front');box(D.BOX[3],1);tube(D.FRONT,D.FRONT_N,nul,false);box(D.BOX[4],1);tube(D.FLANGE,D.FLANGE_N,nul,true);tube(D.GEAR,2,nul,false);arch(...D.ARCH[1],0);
  part('truss');for(const b of D.TRUSS)box(b,0,0);for(const l of D.LEG)for(const z of[-D.LEG_Z,D.LEG_Z])post(l,z,l[4],0);/* v8.02: valódi, kerek teleszkópos oszlopok mind a négy talpon */
  // két lánctalp (0: z<0, 1: z>0) × két egység: külső és belső oldallap; a futófelület és a láncszalag pontjait a talp() írja
  G={trk:[]};const M=W.GMDATA?W.GMDATA.TRK_SEG:72;
@@ -55,7 +58,7 @@ function build(){const P=[],parts={};let F=null;
   for(let i=0;i+1<R.length;i++)for(let j=0;j<N;j++)q(R[i][j],R[i][j+1],R[i+1][j+1],R[i+1][j])}
  G.p=new Float32Array(P);G.nv=P.length/NP;G.v=new Float32Array(G.nv*ST);G.part={};let nf=0;for(const k in parts){G.part[k]=new Uint16Array(parts[k]);nf+=parts[k].length/4}
  G.ix=new Uint16Array(nf*6);G.n=0;
- const T=['t00','t01','t10','t11'];G.o1=['t00','t01','truss','low','sup','rear','bel','front','t10','t11','cone'];G.o2=['t10','t11','truss','low','sup','rear','bel','front','t00','t01','cone'];G.isT={};for(const t of T)G.isT[t]=1;G.isT.truss=1;return G}
+ const T=['t00','t01','t10','t11'];G.o1=['t00','t01','truss','low','sup','rear','stern','bel','front','t10','t11','cone'];G.o2=['t10','t11','truss','low','sup','rear','stern','bel','front','t00','t01','cone'];G.isT={};for(const t of T)G.isT[t]=1;G.isT.truss=1;return G}
 const M=W.JTN={off:0,mo:null,V:null,act:false,roll:0,py:0,lag:0,n:0,caps:0,S:{s:1,ox:0,oy:0,w:1,h:1},
  on(){return!!(D.ON&&!M.off&&W.JSK&&JSK.on())},
  /* a fordulás látszik-e ebben a képkockában, és a festett Pixi-gép rajzolható-e textúrába */
@@ -126,27 +129,39 @@ M.draw=function(x,K,yaw,dt,gnd,draw,OUT){const P=W.PIXI;let m;try{m=x.getTransfo
  const o=G.v,ix=G.ix;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<n;i++){const j=ix[i]*ST,X=t.a*o[j]+t.c*o[j+1]+t.tx,Y=t.b*o[j]+t.d*o[j+1]+t.ty;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
  x0=Math.max(0,Math.floor(x0-1));y0=Math.max(0,Math.floor(y0-1));x1=Math.min(w,Math.ceil(x1+1));y1=Math.min(h,Math.ceil(y1+1));if(x1-x0<1||y1-y0<1)return true;
  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(GFX.view,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore();return true};
-/* álló kép a depóhoz (js/depotrig.js): ugyanaz a háló és festés 2:1 izometriában, kinyitott futóművel, a cv vászonra; k: képpont/m.
-   A gép (a, b, z) pontja a képen: ((a−z)·k + e[0], ((a+z)/2 + b)·k + e[1]). true = elkészült. Csak sütéskor fut, nem képkockánként. */
+/* Álló kép a depóhoz (js/depotrig.js): ugyanaz a háló és festés 2:1 izometriában, kinyitott futóművel, a cv vászonra; k: képpont/m.
+   A gép (a, b, z) pontja a képen: ((a−z)·k + e[0], ((a+z)/2 + b)·k + e[1]). true = elkészült. Csak sütéskor fut, nem képkockánként.
+   v8.44: ob = true – csak az oldalkép felvétele kell (M.cv, M.S), a térbeli kép kimarad.
+   v8.45: ob = {c: [cx, cy, z0], only, pass(i, kép, felvétel, elhelyezés, emelés)}: enyhén ferde oldalnézet a már kész felvételből a Depó 2.0-hoz (render/depot2/rigob.js):
+   az (a, b, z) pont képe (a + (z−z0)·cx, b + (z−z0)·cy); a z0 síkban álló oldallap helyben marad; only: csak ez az egy menet rajzolódik.
+   v8.53: ob.tile = i: a menetnek csak az i. darabja készül; a visszatérés 2, amíg van hátra (a pass() csak az utolsó után fut). */
 const RK={t00:0,t01:0,truss:1,t10:2,t11:2,low:3,rear:4,sup:5,bel:6,front:7,cone:8};
+const RKO={t00:0,t01:0,truss:1,t10:2,t11:2,cone:3,front:4,bel:5,rear:6,low:7,sup:8},RKS=[3,8,9];
 const REST={glow:0,ts:0,ph:0,sp:0,sk:0,dr:false,act:false,lit2:false,lw:(a,b)=>[a,b],GL:[],lamp:()=>{},dep:0,heat:0,ht:0,stroke:0,trk:0,pv:0,grip:1,main:1,hyd:0,alarm:false,brk:0,bkT:0};
+// a színpad w x h méretű képe a világ vásznánál nagyobb képnél is, átméretezés nélkül: darabonként eltolva, egy közös vászonra másolva
+// v8.53: only: csak ez az egy darab készül (képkockánként egy); null, amíg van hátra
+function tiles(w,h,k,e,only){const c=M.tl||(M.tl=mkc(2,2)),x=c.getContext('2d'),W0=GFX.w,H0=GFX.h,one=only>=0;if(c.width!==w||c.height!==h){c.width=w;c.height=h}else if(!(only>0))x.clearRect(0,0,w,h);let n=0;
+ for(let b=0;b<h;b+=H0)for(let a=0;a<w;a+=W0){if(one&&n++!==only)continue;const p=Math.min(W0,w-a),q=Math.min(H0,h-b);M.mt.set(k,0,0,k,e[0]-a,e[1]-b);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.drawImage(GFX.view,0,0,p,q,a,b,p,q)}return one&&only+1<n?null:c}
 M.isoOk=()=>{const X=W.GFX;return!!(M.on()&&X&&X.state==='run'&&X.app&&W.PIXI&&W.GMACH&&GMACH.want()&&!(W.DMG&&DMG.gone()))};
-M.iso=function(cv,k,e,draw,OUT){if(!M.isoOk())return false;const P=W.PIXI,w=cv.width|0,h=cv.height|0,x=cv.getContext('2d');if(!x||w<16||h<16)return false;
+M.iso=function(cv,k,e,draw,OUT,ob){if(!M.isoOk())return false;const P=W.PIXI,w=cv.width|0,h=cv.height|0,x=cv.getContext('2d');if(!x||w<16||h<16)return false;
  const mo=M.mo,T=W.TBM,L=T?T.L:0,u=T?T.u:0,li=T&&Number.isFinite(T.LIFT)?T.LIFT:D.LIFT,sp=W.SPIN?SPIN.ph:0;gpu(P);
- const J=W.JKT,jf=J?J.fx:null;try{if(J&&jf===null)J.fx=0;/* v8.20: a sütött állókép nyitott gépet mutat; a jelenetek a JKT.fx-szel kérhetnek zártat */REST.ht=S0().u.f;M.mo=REST;if(T){T.L=li;T.u=1}if(!capture(x,draw,OUT,k*1.2))return false;skins(P);M.belt(0)}
+ const J=W.JKT,jf=J?J.fx:null;try{if(J&&jf===null)J.fx=0;/* v8.20: a sütött állókép nyitott gépet mutat; a jelenetek a JKT.fx-szel kérhetnek zártat */REST.ht=S0().u.f;M.mo=REST;if(T){T.L=li;T.u=1}if(!(ob&&ob!==true)&&!capture(x,draw,OUT,k*1.2))return false;if(ob===true)return true;skins(P);M.belt(0)}
  finally{if(J)J.fx=jf;M.mo=mo;if(T){T.L=L;T.u=u}if(W.SPIN)SPIN.ph=sp;M.act=false}
  const g=M.geo(),p=g.p,o=g.v,S=M.S,I=D.ISO,ll=Math.hypot(I[0],I[1],I[2]),ia=I[0]/ll,ib=I[1]/ll,iz=I[2]/ll,am=D.AMB,di=D.DIF;
  for(let i=0,a=0,b=0;i<g.nv;i++,a+=NP,b+=ST){const K=p[a+12],hl=p[a+11]?li:0,nx=p[a+3],ny=p[a+4],nz=p[a+5],in1=K===2&&p[a+6]===0?D.ISO_IN:0/* futófelület: a látható lánc széléig */,X=p[a]-nx*in1,Y=p[a+1]-hl-ny*in1,Z=p[a+2],l0=am+di*Math.max(0,ny*LY+Math.abs(nz)*LZ-Math.abs(nx)*.1),ds=nx*ia+ny*ib+nz*iz,l=am+di*Math.max(0,ds);
-  o[b]=X-Z;o[b+1]=(X+Z)*.5+Y;o[b+2]=(p[a+6]*S.s+S.ox)/S.w;o[b+3]=((p[a+7]-hl)*S.s+S.oy)/S.h;o[b+4]=p[a+8];o[b+5]=p[a+9];
+  o[b]=ob?X+(Z-ob.c[2])*ob.c[0]:X-Z;o[b+1]=ob?Y+(Z-ob.c[2])*ob.c[1]:(X+Z)*.5+Y;o[b+2]=(p[a+6]*S.s+S.ox)/S.w;o[b+3]=((p[a+7]-hl)*S.s+S.oy)/S.h;o[b+4]=p[a+8];o[b+5]=p[a+9];
   o[b+6]=K===1?cl(l*1.12,.42,1.3):K===2?cl(l,.4,1.15):cl(l/l0,D.L_MIN,D.L_MAX);o[b+7]=K===1?D.SPEC*.6*Math.pow(Math.max(0,ds),D.SPEC_P):0;o[b+8]=K}
  // a látható lapok hátulról előre: részenként, azon belül a néző iránya (1, 1, fel) szerinti mélységben
- const Q=[];for(const n in RK){const F=g.part[n],tk=g.isT[n]&&n!=='truss'?g.trk[(n[1]==='1'?2:0)+(n[2]==='1'?1:0)]:null;if(!F||tk&&!tk.ok)continue;
+ const Q=[],RQ=ob?RKO:RK;for(const n in RQ){const F=g.part[n],tk=g.isT[n]&&n!=='truss'?g.trk[(n[1]==='1'?2:0)+(n[2]==='1'?1:0)]:null;if(!F||tk&&!tk.ok)continue;
   for(let i=0;i<F.length;i+=4){const A=F[i],B=F[i+1],C=F[i+2],E=F[i+3],a=A*ST,b=B*ST,c=C*ST,f=E*ST,s=A===E?(o[b]-o[a])*(o[c+1]-o[a+1])-(o[b+1]-o[a+1])*(o[c]-o[a]):(o[c]-o[a])*(o[f+1]-o[b+1])-(o[c+1]-o[a+1])*(o[f]-o[b]);
-   const K=p[A*NP+12];
-   if(n==='sup'&&K>.1&&K<1||n==='sup'&&p[A*NP+7]<-3.2)continue;/* kémények, árboc, távcső: lent, saját képpel */if(K===3?!(p[A*NP+5]>0):K!==2&&!(s<0)||K===2&&!tk&&!(s<0))continue;let d=0;for(const v of[A,B,C,E])d+=p[v*NP]+p[v*NP+2]-p[v*NP+1]*.82;Q.push([RK[n]*1e4+d,A,B,C,E])}}
+   const K=p[A*NP+12];if(ob&&(n==='truss'&&K===0||n==='bel'&&K===2))continue;
+   if(n==='sup'&&K>.1&&K<1||n==='sup'&&p[A*NP+7]<-3.2)continue;/* kémények, árboc, távcső: lent, saját képpel */if(K===3?!(p[A*NP+5]>0):K!==2&&!(s<0)||K===2&&!tk&&!(s<0))continue;let d=0;for(const v of[A,B,C,E])d+=ob?p[v*NP+2]-p[v*NP]*ob.c[0]-p[v*NP+1]*ob.c[1]:p[v*NP]+p[v*NP+2]-p[v*NP+1]*.82;Q.push([RQ[n]*1e4+(ob?500:0)+d,A,B,C,E])}}
  Q.sort((a,b)=>a[0]-b[0]);let n=0;const ix=g.ix;for(const q of Q){ix[n++]=q[1];ix[n++]=q[2];ix[n++]=q[3];if(q[1]!==q[4]){ix[n++]=q[1];ix[n++]=q[3];ix[n++]=q[4]}}if(!n)return false;
- GFX.size(w,h);M.vb.update();M.ib.update();M.mesh.start=0;M.mesh.size=n;const U=M.mesh.shader.uniforms,ti=GMACH.U[0]?GMACH.U[0].me.tint:0xffffff;U.uMix=1;U.uLink=GMACH.T.link.tex;U.uTint[0]=(ti>>16&255)/255;U.uTint[1]=(ti>>8&255)/255;U.uTint[2]=(ti&255)/255;
- M.mt.set(k,0,0,k,e[0],e[1]);M.root.transform.setFromMatrix(M.mt);GFX.app.renderer.render(M.stage);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(GFX.view,0,0,w,h,0,0,w,h);
+ /* v8.47: az oldalnézet a világ vásznán, darabokban készül (tiles): az oda-vissza átméretezés minden menetben megállította a videokártyát */if(ob&&GFX.w>=64&&GFX.h>=64)GFX.size(GFX.w,GFX.h);else GFX.size(w,h);M.vb.update();M.ib.update();M.mesh.start=0;M.mesh.size=n;const U=M.mesh.shader.uniforms,ti=GMACH.U[0]?GMACH.U[0].me.tint:0xffffff;U.uMix=1;U.uLink=GMACH.T.link.tex;U.uTint[0]=(ti>>16&255)/255;U.uTint[1]=(ti>>8&255)/255;U.uTint[2]=(ti&255)/255;
+ M.mt.set(k,0,0,k,e[0],e[1]);M.root.transform.setFromMatrix(M.mt);
+ // ferde nézet: három menet (0: futómű, 1: test és fej, 2: a tető tárgyai); a hívó rétegenként rakja össze
+ if(ob){let a=0,c=0;for(let i=0;i<3;i++){while(c<Q.length&&(Q[c][0]/1e4|0)<RKS[i])c++;const f=a;for(;a<c;a++);let i0=0,i1=0;for(let j=0;j<c;j++){const l=Q[j][1]!==Q[j][4]?6:3;if(j<f)i0+=l;i1+=l}if(i!==ob.only)continue;M.mesh.start=i0;M.mesh.size=i1-i0;const z=tiles(w,h,k,e,ob.tile);if(!z){M.mesh.start=0;return 2}ob.pass(i,z,M.cv,S,li)}M.mesh.start=0;return true}
+ GFX.app.renderer.render(M.stage);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(GFX.view,0,0,w,h,0,0,w,h);
  // a kazán homloklapja, majd a kémények, az árboc és a távcső a felvételből, a néző felé állítva; a kémények tetején kerek nyílás
  const px=(a,b,z)=>[(a-z)*k+e[0],((a+z)*.5+b)*k+e[1]],oval=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(X,Y,r*1.414*k,r*.707*k,0,0,TAU);x.fill()};
  {const q=D.ISO_CAP,c=px(q[0],q[1]-li,0);x.save();x.transform(-k,k*.5,0,k,c[0],c[1]);for(let i=0;i<D.ISO_CAPC.length;i++){x.fillStyle=D.ISO_CAPC[i];x.beginPath();x.ellipse(0,0,q[3]*(1-i*.16),q[2]*(1-i*.16),0,0,TAU);x.fill()}x.restore()}

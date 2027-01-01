@@ -68,7 +68,7 @@ W.D2C={
   const X=a-d*.78;at(X,y+.08,d,3,mv?LEG.WALK:0,X*4.5*d,.06,a-d*.48,y-1.42,a-d*.44,y-1.38,mv?0:.05*Math.sin(K.T*.6),0,'',0)},
  // pihenő: két láda, sakktábla, uzsonna; csak munka nélkül ülnek itt
  rest(c){const y=Q.Y3;if(!K.on(Q.CHESS,3))return;const a=c.up<=0&&(c.ph===P.REST||c.ph===P.BACK&&!(c.mv&1)),b=c.up<=0&&(c.ph===P.REST||(c.ph===P.BACK||c.ph===P.OIL)&&!(c.mv&2)),T=K.T;
-  K.pic('seat',Q.SEAT[0]-.12,y);K.pic('seat',Q.SEAT[1]+.12,y);K.pic('chess',Q.CHESS,y+.02);
+  for(let i=0;i<3;i++)K.shade((i<2?Q.SEAT[i]:Q.CHESS)-.55,y-.2,1.2,.36,.7);K.pic('seat',Q.SEAT[0]-.12,y);K.pic('seat',Q.SEAT[1]+.12,y);K.pic('chess',Q.CHESS,y+.02);
   if(a){const u=T%9,m=u<1.6?sm(u/.5)*sm((1.6-u)/.4):0;M.man(Q.SEAT[0],y+.06,1,0,LEG.SIT,0,.1+.06*m,.32+.3*m,.78+.12*m,.3,.72,.16,0,'',0)}
   if(b){const u=(T+4.5)%9,m=u<1.6?sm(u/.5)*sm((1.6-u)/.4):0,g=(T%23)<2.4;M.man(Q.SEAT[1],y+.06,-1,0,LEG.SIT,0,.1+.06*m,g?.16:.32+.3*m,g?1.12:.78+.12*m,.3,.72,g?-.12:.16,0,'',0)}
   K.pic('lunch',Q.SEAT[1]+.55,y+.02)}
