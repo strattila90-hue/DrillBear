@@ -35,7 +35,7 @@ const FV={t:0,D:1.6,amt:0,last:null,trav:0,
    x.fillStyle='#2b2b2b';x.fillRect(18,-24,5,5)}
   x.restore()},
  // tankoláskor a tömlő a gép töltőcsonkjáig (a gép előtt)
- draw(V){if(!(FV.t>0)||!V||!V.lw||!FV.pos(V))return;const x=V.x,k=1-FV.t/FV.D,bk=W.YBK&&YBK.on,ox=bk?YBK.X(V,-21)+84*YBK.f:FV.px+18,oy=bk?YBK.Y(V,1.8):FV.py-18;/* v8.60: a kút az épületekkel hátrébb áll */
+ draw(V){if(!(FV.t>0)||!V||!V.lw||!FV.pos(V))return;const x=V.x,k=1-FV.t/FV.D,bk=W.YBK&&YBK.on,ox=bk?YBK.X(V,-21)+84*YBK.f:FV.px+18,oy=bk?YBK.Y(V,1.8):FV.py-18;/* v8.61: a kút az épületekkel hátrébb áll */
   x.save();x.lineCap='round';x.lineJoin='round';
   {const f=V.lw(-8.2,-1.25),ext=cl(k*4,0,1),ret=cl((1-k)*5,0,1),e=Math.min(ext,ret),
      ex=ox+(f[0]-ox)*e,ey=oy+(f[1]-oy)*e,mx=(ox+ex)/2,my=Math.max(oy,ey)+18*e+6;

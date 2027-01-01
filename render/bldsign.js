@@ -26,7 +26,7 @@ const SIGN={O,n:0,R,
   o.h=H;SIGN.n++;return true},
  // az oszlopok: a gép mögött (world.back); maga a tábla a gép és a gőz előtt (world.front)
  posts(x,V,id,l){const p=D.P[id],K=V.K||D.PXM,cx=V.SX(p[0]),z=SIGN.leg(id,l),n=p[5]>0?2:1;if(cx<-p[2]*K||cx>V.w+p[2]*K)return;for(let i=0;i<n;i++){const a=cx+(n>1?(i?1:-1)*p[5]*K:0),pw=(n>1?.3:.5)*K,ph=(p[1]-z)*K+2;x.fillStyle=D.POST;x.fillRect(a-pw/2,V.Ys-p[1]*K-1,pw,ph);x.fillStyle=D.POST_HI;x.fillRect(a-pw/2+pw*.18,V.Ys-p[1]*K-1,pw*.22,ph);if(z<=0){x.fillStyle=D.POST;x.fillRect(a-pw*1.1,V.Ys-.35*K,pw*2.2,.35*K)}}},
- // v8.60: a tábla az épületével együtt áll hátrébb; a LIFT a gép síkjában marad
+ // v8.61: a tábla az épületével együtt áll hátrébb; a LIFT a gép síkjában marad
  X(V,id){const m=D.P[id][0];return W.YBK&&YBK.on&&id!=='lift'?YBK.X(V,m):V.SX(m)},
  /* az összes tábla helye ebben a képkockában; ids: a táblák, go(id): van-e rajta zöld ársáv. A kikapcsolt elrendezésnél (nincs SLAY) a tábla a saját épülete fölött áll */
  lay(V,ids,n,go){if(!SL)return;const L=D.LAY,K=V.K||D.PXM,z=1/Math.max(1e-6,V.z||1);let k=0;

@@ -1,4 +1,4 @@
-/* DrillBear v8.60 – a bázis építményeinek saját síkja (YBK): a műhely, a tároló, a trafó, a csarnok, a központ, az SG-3 és a vonat
+/* DrillBear v8.61 – a bázis építményeinek saját síkja (YBK): a műhely, a tároló, a trafó, a csarnok, a központ, az SG-3 és a vonat
    a gép vonala MÖGÖTT áll, hogy a gép sínje szabad legyen. Számok: data/yard.js BACK, távlat: core/gfx/yard.js (YRDC).
    Az eltolás egyetlen kicsinyítés: a hátsó sík rajzai ugyanazzal a kóddal, egy átszámolt nézettel (v) készülnek, a vászon f-szeres méretarányában,
    ezért a sütött csempék és a mozgó részek maguktól a helyükre kerülnek, új sütés és képkockánkénti foglalás nélkül.

@@ -1,8 +1,8 @@
 'use strict';
-/* v8.60: a bázis építményei a gép vonala mögött (render/yardback.js YBK), a gép sínje szabad */
+/* v8.61: a bázis építményei a gép vonala mögött (render/yardback.js YBK), a gép sínje szabad */
 const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(R,f),'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('v8.60: szabad út a gépnek a telephelyen');
+group('v8.61: szabad út a gépnek a telephelyen');
 const W=boot().sb,D=W.YARDDATA,C=W.YRDC,K=W.YBK,Y=W.SYARD,F=W.FRB;
 const ctx=()=>{const l=[];return new Proxy({l,globalAlpha:1},{get:(o,k)=>k in o?o[k]:(...a)=>{l.push([k,...a]);return{addColorStop(){}}}})};
 const view=(rx,o)=>{const V=Object.assign({x:ctx(),K:10,w:400,h:800,cx:200,cy:400,Ys:330,rx,ry:7,day:1,ts:5,dt:.016,zo:1,lit:true,L:[],GL:[]},o);V.lamp=(...a)=>V.L.push(a);V.SX=m=>(m-rx)*V.K+V.cx;V.SY=m=>V.cy+(m-7)*V.K;return V};

@@ -27,7 +27,7 @@ const SG3R={
   if(u<m){o.x=X1+(X0-X1)*(1-(1-u/m)*(1-u/m));o.back=true}else if(u<m+R.LOAD_S){o.x=X0;o.back=true}else{const k=(u-m-R.LOAD_S)/m;o.x=X0+(X1-X0)*k*k;o.back=false}
   o.a=Math.max(0,Math.min(1,(X1-o.x)/R.FADE_M));return o},
  // a fúrószál a föld alatt: a kút, a szárak a kötésekkel, alul a fúrófej
- string(V,g,run){const x=V.x,K=V.K,X=W.YBK?YBK.X(V,D.X):V.SX(D.X)/* v8.60: a torony alatt marad */,y0=V.Ys,y1=V.SY(g.d);if(!(g.d>0)||y1<-40||y0>V.h+40||X<-40*K||X>V.w+40*K)return;const a=Math.max(y0,-20),b=Math.min(y1,V.h+20);
+ string(V,g,run){const x=V.x,K=V.K,X=W.YBK?YBK.X(V,D.X):V.SX(D.X)/* v8.61: a torony alatt marad */,y0=V.Ys,y1=V.SY(g.d);if(!(g.d>0)||y1<-40||y0>V.h+40||X<-40*K||X>V.w+40*K)return;const a=Math.max(y0,-20),b=Math.min(y1,V.h+20);
   if(g.oil&&y1<V.h+R.POOL[1]*K){x.globalAlpha=.88;x.fillStyle=OIL;x.beginPath();x.ellipse(X,y1,R.POOL[0]*K,R.POOL[1]*K,0,0,TAU);x.fill();x.globalAlpha=.5;x.strokeStyle=OILH;x.lineWidth=.35*K;x.stroke();x.globalAlpha=.28;x.fillStyle=OILH;x.beginPath();x.ellipse(X-R.POOL[0]*.3*K,y1-R.POOL[1]*.45*K,R.POOL[0]*.35*K,R.POOL[1]*.16*K,0,0,TAU);x.fill();x.globalAlpha=1}
   const hw=R.HOLE_W*K,w=R.PIPE_W*K;x.fillStyle='#0c0805';x.fillRect(X-hw/2,a,hw,b-a);x.fillStyle='#4d535b';x.fillRect(X-w/2,a,w,b-a);x.fillStyle='#aeb6bf';x.fillRect(X-w*.28,a,w*.3,b-a);x.fillStyle='#e6ebf0';x.fillRect(X-w*.2,a,w*.1,b-a);
   // kötések: a szárral együtt süllyednek

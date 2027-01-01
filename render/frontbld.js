@@ -42,7 +42,7 @@ const T={en:!off,on:false,n:0,sh:0,L:[],F:[],G:[1,0,0],ct:null,tx:{},st:{bake:0,
  // a síkok, majd a daru és a gép árnyéka
  draw(x){if(!T.on)return;const V=T.V,a=x.globalAlpha;const bk=!!(W.YBK&&YBK.on);for(let i=bk?D.BN:0;i<NP;i++)T.put(x,V,Q[D.P[i][0]],T.F[i],D.PPM,0);if(bk)T.face(x,V);
   if(T.sh>.01){x.globalAlpha=a*T.sh;const G=W.GANT;if(G&&G.ok&&G.here())T.put(x,V,Q.hc,T.G,D.SP,G.c[0]);T.mach(x,V);x.globalAlpha=a}T.st.draw++},
- // v8.60: a műhely és a csarnok teteje, oldalfala a hátsó sík nézetével (YBK.base)
+ // v8.61: a műhely és a csarnok teteje, oldalfala a hátsó sík nézetével (YBK.base)
  back(x,q){for(let i=0;i<D.BN;i++)T.put(x,q,Q[D.P[i][0]],T.F[i],D.PPM,0)},
  // a LIFT betonlapjának eleje a gép síkjában (a hátsó sík csempéin nincs rajta)
  face(x,V){const q=Q.lf,K=V.K,X=V.cx+(q[5]-V.rx)*K,w=(q[6]-q[5])*K;if(X>V.w||X+w<0)return;x.drawImage(T.L[0].c,q[0],q[1]-T.L[0].y,q[2],q[3],X,V.Ys-q[8]*K,w,(q[8]-q[7])*K);T.n++},

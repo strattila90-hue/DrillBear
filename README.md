@@ -36,11 +36,14 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.60 – a clear track across the whole site
+## What's new in v8.61 – a clear track across the whole site
 
 - The machine's track is now empty: the workshop, fuel store, transformer, science centre, oil rig, generator and the ore train all stand about 9 m behind it, in true perspective.
 - The train runs on its own track, and the flat-coloured containers, old crane and conveyor are replaced by painted containers further back in the yard.
 - The DEPOT sign now hangs on a warehouse in the background. Only the LIFT and the gantry crane remain in the machine's path, because the machine uses them.
+
+## What's new in v8.60 – round steering cylinders in the 3D view
+- **Walk around in 3D:** the four steering cylinders stay round. They run under the joint collar and sink into the body as a whole when the armour closes.
 
 ## What's new in v8.59 – smoother play while messages appear
 - **No more stutter with the message bar:** every message that slid in used to resize the game picture several times, and the whole world was rebuilt each time. Now the picture keeps its size.

@@ -32,7 +32,7 @@ const SRF={INFO,H:[],card:null,seen:0,
    <div class="row" style="margin-top:8px">${!fz&&(l<3||id==='lab'&&cs)?`<button class="du-btn du-btn--secondary b g${cs<=S.cash&&cs?' ntf':''}" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
   const sh=id==='lab'&&!!W.SHOP;if(sh)c.innerHTML=SHOP.html(stars);if(c.classList)c.classList.toggle('shop',sh);c.style.display='block';SRF.card=id;clearTimeout(SRF._ct);SRF._ct=setTimeout(SRF.close,sh?SHOPDATA.OPEN_MS:14000)},
  close(){if(typeof document==='undefined'||!document.getElementById)return;const c=document.getElementById('srfCard');if(c)c.style.display='none';SRF.card=null},
- q:1,/* v8.60: a hátsó sík méretaránya rajz közben */hit(id,x,y,w,h,k){const f=SRF.q;SRF.H.push({id,x:x*f,y:y*f,w:w*f,h:h*f,k})},
+ q:1,/* v8.61: a hátsó sík méretaránya rajz közben */hit(id,x,y,w,h,k){const f=SRF.q;SRF.H.push({id,x:x*f,y:y*f,w:w*f,h:h*f,k})},
  tap(px,py){if(window.PN&&PN.at(px,py))return false;if(window.CAM&&CAM.z<.99)return false;if(window.ZM&&(ZM.t>1||ZM.z>1.02||ZM.on(px,py)))return false;const k=window.LOOK?LOOK.z:1,[ux,uy]=window.LOOK?LOOK.map(px,py):[px,py];for(let i=SRF.H.length-1;i>=0;i--){const r=SRF.H[i];const hit=ux>=r.x&&ux<=r.x+r.w&&uy>=r.y&&uy<=r.y+r.h;if(hit){if(r.k==='sign'||window.SFL&&SFL.on&&INFO[r.id])SRF.showCard(r.id);else if(!(window.SFL&&SFL.on))SRF.toggle(r.id);return true}}return false},
  // ---- rajz
  // van-e most teendő az épülettel: a bázison vagy, és van pénz a következő szintre (a központnál a térképkijelzőre is)
