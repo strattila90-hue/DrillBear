@@ -46,8 +46,19 @@ if (uLead.w > .5) {
     if (r > m && (on || r < ${f3(RIB)}) && (l.z > 0. || r < ${f3(LOW)})) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
   }
 }`; };
+/* A kormányhengerek a pontonkénti behúzástól laposak lennének: saját anyagot kapnak, és egyben mozdulnak a páncél alá (pose.js steer).
+   A rúd belső hüvelye rövidebb, hogy a gallér mögött ne bukkanjon elő. */
+function round(model) {
+  const own = new Map();
+  for (let i = 0; i < 4; i++) for (const n of ['cb' + i, 'cr' + i]) model.nodes[n].traverse(o => {
+    if (!o.isMesh) return; const m = o.material;
+    if (!own.has(m)) { const c = m.clone(); c.userData.free = true; own.set(m, c); } o.material = own.get(m);
+    if (n[1] === 'r' && m.name === 'steel_lt') { o.geometry.computeBoundingBox(); const x = o.geometry.boundingBox.max.x * o.scale.x + o.position.x; o.position.x = x + (o.position.x - x) * .2; o.scale.x *= .2; o.updateMatrix(); }
+  });
+}
 /* a hajótest minden anyaga megkapja a behúzást; az ajtóé nem, mert az ajtó az oldalán kinyílik. A jacket() előtt hívandó: a páncél a saját anyagát nem húzza be */
 export function tuck(model, D) {
+  round(model);
   const seen = new Set(), code = TUCKED(D), dark = new T.MeshBasicMaterial();  // dark: az árnyékképhez, hogy a behúzott borda ne vessen árnyékot a páncélra
   const add = m => {
     const was = m.onBeforeCompile, key = m.customProgramCacheKey();

@@ -168,7 +168,7 @@ export function stage(canvas, model, tex, calm, data) {
     // a hüvely csak zárt búvárajtónál csúszik, a röntgenkép csak hüvely nélkül és zárt ajtónál indul
     const armed = want.arm && want.s > .98 && !now.xr && moves.k.door >= data.skin.JKT.DOOR ? 1 : 0, slide = now.arm !== armed;
     const p = !now.door && turn('arm', armed, dt / data.skin.JKT.MOVE_S), d = turn('door', now.xr > 0 || slide ? 0 : want.door, .45 * dt), x = turn('xr', want.xr && !now.arm && !now.door ? 1 : 0, .8 * dt);
-    if (p) JK.set(now.arm);
+    if (p) { JK.set(now.arm); moves.steer(now.yaw * RAD, now.arm); }
     if (d) PAN.move(now.door); if (p || d) r.shadowMap.needsUpdate = true;
     if (x && XR.set(now.xr)) r.shadowMap.needsUpdate = true;
     if (p || d || x) { IN.show(now.xr > 0, now.door > 0 && !now.xr); IN.fly.visible = now.xr > 0; ch = true; }
