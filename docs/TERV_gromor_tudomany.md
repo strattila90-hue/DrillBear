@@ -52,3 +52,7 @@ A folyékony vas átlátszatlan, ezért szabad szemmel senki nem láthatja. A k�
 ## Mintakép (a tulajdonos képe)
 
 `tools/film3/gromor_minta.jpg`: ez adja Gro'Mor kinézetét. A nyitófilm zárójelenete ebből készül (`tools/film3/mely.py`), a képen lévő kis gép helyén a film saját gépével (`melygep.py`). Próba: `docs/film3/gromor.mp4`.
+
+## Ébredés (a nyitófilm vége)
+
+Gro'Mor alva sötét: a külseje megszilárdult, fekete kristályhegynek látszik. Ébredéskor belülről gyullad ki, a fény végigfut a testén, a távolban egy pillanatra a szarvas fej is látszik, majd minden kialszik. Számítása: `tools/film3/ebred.py`, próba: `docs/film3/ebredes.mp4`. A világos feltárulás (`mely.py`, `gromor.mp4`) a későbbi találkozásé vagy a zárófilmé.
