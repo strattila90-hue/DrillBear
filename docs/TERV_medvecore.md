@@ -246,4 +246,7 @@ Néma mód, 26 mp bemelegítés, 3–3 futás, a régi (v8.55) és az új egymá
 - **Barlangmag** (`js/caves.js` `seed`): érvényes magnál nem építi újra az `S.geo`-t.
 - A JS-idő a szóráson belül azonos: a nyereség a ritkább szemétgyűjtés.
 - **A mérés buktatója:** a foglalás a játék indulása után kb. 35 mp-ig a duplája is lehet, amíg a V8 le nem fordítja a forró függvényeket. Rövid bemelegítéssel mért számot ne vess össze hosszúval.
-- **Nyitott:** a `drawF` bájtkódja 73,7 KB, a V8 pedig 61,4 KB fölött nem fordít a legfelső fokozatra (TurboFan), ezért végig a középsőn (Maglev) fut. Szakaszokra bontása külön tervet és jóváhagyást igényel.
+- **`drawF` szétbontása: elvetve.** A bájtkódja 73,7 KB, ezért a V8 nem fordítja a legfelső fokozatra (TurboFan, 61,4 KB-os határ). Kényszerítve (`%OptimizeFunctionOnNextCall`, megemelt határ) a teljes képkocka JS-ideje 700 m-en 4,5–4,7 helyett 4,5–4,8 ms, a felszínen 5,5–5,7 helyett 5,0–5,5 ms: a szóráson belül. A bontás kockázatot hozna nyereség nélkül.
+
+## Lapváltások újramérése (v8.56)
+Két néma futás: menü → játék 48 és 61 ms (műszerfal első rajza, elrendezés), első indulás 66 és 51 ms (hangrendszer), menü megnyitása 35 ms (elrendezés), Műhely 29 és 24 ms, Depó 30 ms. A korábbi 61–83 ms-os Műhely-csúcs megszűnt. Ami maradt, nagyrészt kényszerített elrendezés, ez a telefonon legfeljebb 4 ms volt (v8.50-es napló), ezért nem nyúlunk hozzá. Új telefonos napló (v8.56) dönti el, van-e még mit gyorsítani.
