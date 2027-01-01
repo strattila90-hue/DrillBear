@@ -105,6 +105,20 @@ A Google Play-változat (`hu.medveapp.drillbear`) külön, önfrissítés nélk�
 ## Technológia
 Sima JavaScript, HTML5 canvas és CSS – nincs keretrendszer, nincs csomagoló, nincs futásidejű függőség. Telepíthető PWA service workerrel; az Android/iOS változat ugyanezeket a fájlokat csomagolja Capacitorral. A tesztek sima Node-szkriptek (`tests/`).
 
+## GitHub Actions költség és zárolás
+
+> **Figyelem (2027. január 1-jei állapot):** a GitHub-fiók számlázási okból zárolt, a rendezése folyamatban van. Az Actions költségkerete 0 USD, a keret elérésekor a használat leáll. A zárolás alatt egyetlen workflow sem indul: nincs APK-építés, webes kiadás és CI-teszt a GitHubon. Helyben fejleszteni, tesztelni, commitolni és pusholni továbbra is lehet.
+
+Szabályok minden workflow-ra:
+
+1. Minden feladatnak van `timeout-minutes` értéke: 15 vagy 20 perc.
+2. `concurrency` + `cancel-in-progress: true`: az új push leállítja a korábbi futást.
+3. APK csak `v*` címkére vagy kézi indításra (`workflow_dispatch`) épül, commitra nem.
+4. macOS- és Windows-gép csak akkor, ha Linuxon nem megy.
+5. Ugyanaz a teszt ne fusson kétszer ugyanarra a kódra.
+
+A zárolás feloldásáig ne várj zöld CI-re: a helyi tesztek eredményét kell jelenteni. Feloldás után ezt a figyelmeztetést frissíteni kell.
+
 ## Közreműködés
 Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRIBUTING.md](CONTRIBUTING.md). A `good first issue` címkéjű feladatok jó kezdőpontok.
 
