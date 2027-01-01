@@ -17,12 +17,12 @@ J={1:(236,[(.9,3.5,L,'Szólj, ha már nem látszik az ég.'),(4.6,6.2,M,'Még l�
 3:(190,[(2.5,5.0,L,'Öt másodperc, mire ez felér hozzájuk.'),(5.3,7.6,M,'Akkor még közel vagyunk.')]),
 4:(200,[(1.6,3.7,L,'A páncél ezt nem bírja.'),(4.1,7.5,M,'Akkor nem átmegyünk. Megkerüljük.')]),
 5:(200,[(2.0,3.8,M,'Ez egy fal.'),(5.2,7.9,L,'A falak nem fordulnak meg.')]),
-6:(240,[(4.4,6.2,M,'Ez nem hegy.'),(6.8,9.7,L,'Oltsd le a lámpát. Hadd aludjon.')]),
+6:(252,[(5.2,6.8,M,'Ez nem hegy.'),(7.3,10.0,L,'Oltsd le a lámpát. Hadd aludjon.')]),
 7:(220,[(3.9,6.0,L,'Tudta, hogy itt vagyunk.'),(6.4,8.8,M,'Ezt nekünk hagyta.')]),
 8:(216,[(1.0,4.9,M,'Itt két és fél évvel kevesebb telt el, mint odafent.'),(5.5,8.5,L,'Akkor még el sem indultunk.')])}
 def ut(k,i):# a kép sorszáma a kész kockák közt
   if k==1:return 'mech/akna',96+i*(384-96)/235
-  if k==6:return 'mech/ebred',1+i*263/239
+  if k==6:return 'mech/ebred',float(np.interp(i,[0,80,251],[30,178,264]))# a sötét eleje gyorsabb, a fellobbanás lassú
   return 'atvez/m%d'%k,i+1
 _L={}
 def kep(d,x):
@@ -95,10 +95,10 @@ def hang(k):
     visszhang(.35,1.8,2600);zene([(0,(38,)),(3.9,(38,44)),(5.4,(37,44,49))],.030)
   if k==6:# az ébredés: a fény végigfut, a kristály feszül, hosszú, forró lélegzet
     mely(.028);bed('tractor-idle',0,5,.05,.55,lambda u:1-Z.sima(u/5),-.7,hi=600)
-    u=np.arange(N)/R;v=np.interp(u,[0,1.6,4,6.5,T],[.02,.15,1,.55,.12])
+    u=np.arange(N)/R;v=np.interp(u,[0,3.0,5.0,7.5,T],[.02,.12,.7,1,.45])
     for p in(-.6,.6):x=flt(rng.normal(0,1,N),110);y=flt(rng.normal(0,1,N),180,620);put((x/x.std()*.075+y/y.std()*.024*(1+.5*np.sin(u*2.1+p*5)))*v,0,1,p)
-    for q in range(9):smp(('break-rock','dig-1')[q%2],1.7+q*.33,.05+.012*q,-.8+q*.19,.42+.05*q,0,1.1,lo=90,hi=4200,out=.5)
-    smp('switch-lamp',9.1,.14,-.6);visszhang(.5,3.2,2600);zene([(0,(31,38)),(2.2,(34,41,46)),(5.0,(36,43,48,55)),(7.6,(31,38,43))],.046)
+    for q in range(9):smp(('break-rock','dig-1')[q%2],3.3+q*.42,.05+.012*q,-.8+q*.19,.42+.05*q,0,1.1,lo=90,hi=4200,out=.5)
+    visszhang(.5,3.2,2600);zene([(0,(31,38)),(3.2,(34,41,46)),(5.2,(36,43,48,55)),(8.2,(31,38,43))],.046)
   if k==7:# a lap zuhan, földet ér, cseng; mögötte a test súrlódva elvonul
     a,b=Z.ESES[0]/24,Z.ESES[1]/24;mely(.022);bed('tractor-idle',0,T,.05,.6,None,-.7,hi=900);bed('wind-gale',a,b+.1,.20,lambda q:.7+.6*q,lambda q:min(1,(q/(b-a))**2),.3,hi=1800)
     smp('impactMining_001',b,.55,.25,.5,hi=1800);smp('rumble-quake',b,.42,.2,1.1,0,1.6,hi=200,al=False,out=.8);smp('land-dirt',b+.03,.30,.3,.7)
