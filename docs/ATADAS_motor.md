@@ -1,10 +1,12 @@
 # Átadás: a DensityCore motor gyorsítása
 
-Állapot: 2027. január 1., v8.66. Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
+Állapot: 2027. január 1.; a motor utolsó kiadása v8.66, az élő verzió v8.67. Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
 
 ## Hol tart
-- Élő verzió: **v8.66** a weben és az appban (`v8.66-b321`), gyorsítótár `drillup-v402`, commit `44e61157`.
-- Teljes tesztsor: 2469 sikeres, 0 hiba; `node check.js` rendben.
+- Élő verzió a weben és az appban: **v8.67** (`v8.67-b322`), gyorsítótár `drillup-v403`, commit `c40adadf`. Ezt egy másik beszélgetés adta ki, a v8.66 benne van. A következő szabad szám: v8.68 / `drillup-v404` (kiadás előtt ellenőrizni).
+- A motorgyorsítás utolsó kiadása: **v8.66** (`v8.66-b321`), commit `44e61157`; teljes tesztsora 2469 sikeres, 0 hiba, `node check.js` rendben.
+- A munkaágon (`claude/festive-cannon-hogt39`) a v8.66 és ez a jegyzet van, a v8.67 még nincs: folytatás előtt a `main`-t be kell fésülni.
+- A v8.67 érinti a nyitott pontokat: új a háttérből való visszatérés (`js/revive.js`), a rögzített daru, a műhelyállás és az önálló felállás. Ezek teljesítményét a motor oldaláról még senki nem mérte, a lenti számok mind régebbi verzióból valók.
 
 ## Az utolsó kiadások
 
@@ -22,9 +24,9 @@
 - A v8.65 és a v8.66 hatása telefonon még nincs mérve. Hogy a 104 ms-ot az átméretezés okozta, valószínű, de nem bizonyított.
 
 ## Következő lépések
-1. Telefonos napló a v8.66-ról: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
+1. Telefonos napló a v8.67-ről: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
 2. Ha a hazaérkezés még akad: az épületek (4,4 millió képpont) és a daru (2,5 millió) forrásképének első feltöltését kell szétbontani.
-3. Ha már sima: a háttérből való visszatérés.
+3. Ha már sima: a háttérből való visszatérés, a v8.67 változása után újramérve.
 4. Később: a vonat képei (30–40 ms), a műhely és a csarnok forrásképének első feltöltése (45–65 ms), a `render/yardback.js` „Depó” táblája (0,75 millió képpont).
 
 ## Mérőeszközök (`tools/perf/`, közben helyi `http.server` fut)
