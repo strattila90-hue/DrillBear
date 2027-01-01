@@ -36,6 +36,6 @@ t('kártyák: 7 egy sorban görgetés nélkül, sík ikon, HU/EN állapotfelirat
  eq((H.match(/class="du-tile bpc/g)||[]).length,7,'7 kártya')});
 t('bekötés: szkriptsor, sw, VER 7.26.1 és drillup-v401 (a v7.25 sorai megmaradtak)',()=>{
  ok(rd('index.html').includes('<script src="data/wscards.js"></script><script src="js/blueprint.js"></script>'));ok(rd('sw.js').includes("'data/wscards.js'"));
- ok(/VER='8\.64'/.test(rd('index.html')),'VER 7.26');
+ ok(/VER='8\.65'/.test(rd('index.html')),'VER 7.26');
 ok(rd('sw.js').includes("V='drillup-v401'"),'sw v251')});
 };
