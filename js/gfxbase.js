@@ -100,7 +100,7 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   if(!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||Ys+D.TURF_M[1]*K<0||Ys-20*K>V.h)return false;
   /* v7.16 F3: a bázis sávja előre sütött 2D csempékből (render/surfbake.js) – Pixi-render és visszaolvasás nélkül */if(W.SBK&&SBK.ground(x,V,hill)){S.gOn=true;return true}
   if(hill&&GBASE.bare(V)){/* v8.34: a homokos domboldalon a Pixi-sávok teljesen átlátszók – egy egész képernyős WebGL-menet és másolás marad ki */S.gOn=true;return true}
-  if(!S.prep(x,V.zo))return false;const top=GBASE.lay(V,hill);
+  if(!S.prep(x,V.zo))return false;S.back();const top=GBASE.lay(V,hill);
   S.blit(x,GBASE.r,top-2,GBASE.yb+2);S.st.gnd++;S.gOn=true;return true},
  // nincs mit rajzolni: a homok teljes erővel takarja a füvet, utat, sínt, a bázis épületei és a vonat a képen kívül vannak
  bare(V){const Z=D.SBAKE.ZONE,Y=W.SYARD;if(!Y||!(Y.A>=1))return false;const mL=V.rx-(V.cx+60)/V.K,mR=V.rx+(V.w-V.cx+60)/V.K;if(mR>Z[0]-6&&mL<Z[1]+60/* a legtöbb kocsis vonat vége */)return false;

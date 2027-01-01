@@ -38,10 +38,14 @@ const T={en:!off,on:false,n:0,sh:0,L:[],F:[],G:[1,0,0],ct:null,tx:{},st:{bake:0,
  begin(V){T.on=false;T.n=0;if(!V||!(V.K>0)||!T.ok()||!T.init())return false;const o=T.L[0],k=T.key(V);if(o.key!==k&&T.may(o,k))T.bake(0,k);if(o.key<0)return false;
   T.sh=D.SH_A*Math.max(0,Math.min(1,(V.day-.3)/.7))*(1-.8*(W.HWX&&HWX.cast?HWX.cast():0));T.V=V;return T.on=true},
  // az álló építmények árnyéka a homokon (a közeli tárgyak előtt)
- still(x){if(!T.on||!(T.sh>.01))return;const a=x.globalAlpha;x.globalAlpha=a*T.sh;T.put(x,T.V,Q.hs,T.G,D.SP,0);x.globalAlpha=a},
+ still(x){if(!T.on||!(T.sh>.01))return;const a=x.globalAlpha;x.globalAlpha=a*T.sh;const q=W.YBK?YBK.in(T.V):T.V;T.put(x,q,Q.hs,T.G,D.SP,0);if(W.YBK)YBK.out(T.V);x.globalAlpha=a},
  // a síkok, majd a daru és a gép árnyéka
- draw(x){if(!T.on)return;const V=T.V,a=x.globalAlpha;for(let i=0;i<NP;i++)T.put(x,V,Q[D.P[i][0]],T.F[i],D.PPM,0);
+ draw(x){if(!T.on)return;const V=T.V,a=x.globalAlpha;const bk=!!(W.YBK&&YBK.on);for(let i=bk?D.BN:0;i<NP;i++)T.put(x,V,Q[D.P[i][0]],T.F[i],D.PPM,0);if(bk)T.face(x,V);
   if(T.sh>.01){x.globalAlpha=a*T.sh;const G=W.GANT;if(G&&G.ok&&G.here())T.put(x,V,Q.hc,T.G,D.SP,G.c[0]);T.mach(x,V);x.globalAlpha=a}T.st.draw++},
+ // v8.60: a műhely és a csarnok teteje, oldalfala a hátsó sík nézetével (YBK.base)
+ back(x,q){for(let i=0;i<D.BN;i++)T.put(x,q,Q[D.P[i][0]],T.F[i],D.PPM,0)},
+ // a LIFT betonlapjának eleje a gép síkjában (a hátsó sík csempéin nincs rajta)
+ face(x,V){const q=Q.lf,K=V.K,X=V.cx+(q[5]-V.rx)*K,w=(q[6]-q[5])*K;if(X>V.w||X+w<0)return;x.drawImage(T.L[0].c,q[0],q[1]-T.L[0].y,q[2],q[3],X,V.Ys-q[8]*K,w,(q[8]-q[7])*K);T.n++},
  // a gép árnyéka: a felszínen, vízszintes géppel; balra néző gépnél a kép az orra köré tükrözve
  mach(x,V){if(typeof S==='undefined'||!(S.depth<=.01)||W.HYD&&(HYD.seq||HYD.pose>.02))return;const s=W.HYD?HYD.side():1,m=Number.isFinite(V.mx)?V.mx:S.x;T.put(x,V,s<0?T.ml:Q.hm,T.G,D.SP,s<0?m+15:m)},
  // egy homlokfal a bázis sütött képébe (Pixi); true = a kép került be

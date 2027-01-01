@@ -37,6 +37,6 @@ const T={en:!off,o:null,i:0,n:0,V:null,st:{bake:0},
  mouths(V,front){if(!(V.Ys>-3*V.K&&V.Ys<V.h+3*V.K)||typeof S==='undefined')return;for(let i=0;i<S.tn.length;i++){const t=S.tn[i];if(t[0]!==t[2]||t[1]===t[3]||Math.min(t[1],t[3])>.5||!T.can(t[0]))continue;const X=V.SX(t[0]);if(X>-6*V.K&&X<V.w+6*V.K)T.mouth(V.x,X,V.Ys,V.K,Math.max(t[1],t[3]),front)}}
 };
 W.YGATE=T;
-if(W.on)on('world.back',V=>{try{if(!T.rdy()||!(W.SYARD.A>=1)||SYARD.hill||!(V.Ys>-3*V.K&&V.Ys<V.h+3*V.K))return;for(let i=0;i<D.FRONT.length;i++){const q=D.FRONT[i];T.spr(V.x,'ft',q[0],0,q[1],V.Ys,V.w,V.rx,V.cx,V.K,0)}}catch(e){if(W.DBG)DBG.err='ygate: '+(e.message||e)}});
+if(W.on)on('world.back',V=>{try{if(!T.rdy()||!(W.SYARD.A>=1)||SYARD.hill||!(V.Ys>-3*V.K&&V.Ys<V.h+3*V.K))return;const B=W.YBK?YBK.in(V):V;for(let i=0;i<D.FRONT.length;i++){const q=D.FRONT[i];T.spr(V.x,'ft',q[0],0,q[1],B.Ys,B.w,B.rx,B.cx,B.K,0)}if(W.YBK)YBK.out(V)}catch(e){if(W.DBG)DBG.err='ygate: '+(e.message||e)}});
 if(W.on)on('world.front',V=>{try{if(T.rdy())T.mouths(V,true)}catch(e){if(W.DBG)DBG.err='ygate: '+(e.message||e)}});
 })(typeof window!=='undefined'?window:globalThis);

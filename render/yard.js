@@ -70,7 +70,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   for(let i=i0;i<l.N;i++){const m=l.X0+i*l.D,X=C.sx(m,rx,cx,K,f);if(X-8*kf>w)break;if(X+(l.D+8)*kf<0)continue;const e=Y.hill?Y.e(m):0,yb=Ys-z-e*kf,g=Y.hill?(Y.e(m+l.FOOT)-Y.e(m-l.FOOT))/(2*l.FOOT):0,dn=Math.abs(g)*l.FOOT*kf;
    if(i<l.N-1){const e1=Y.hill?Y.e(m+l.D):0;x.save();x.transform(1,(e-e1)/l.D,0,1,X,yb+dn);x.drawImage(c,q[0],q[1],q[2],q[3],-l.ARM*kf,-l.Z1*kf,(l.D+2*l.ARM)*kf,(l.Z1-l.Z0)*kf);x.restore();Y.n++}
    if(X+8*kf<0)continue;const lx=X+s[4]*kf,ww=s[5]*kf,ty=yb+dn-(s[6]-D.GND)*kf;if(dn>.5){x.save();x.beginPath();x.moveTo(lx,ty-2);x.lineTo(lx+ww,ty-2);x.lineTo(lx+ww,yb-g*7*kf+.3*kf);x.lineTo(lx,yb+g*7*kf+.3*kf);x.closePath();x.clip()}x.drawImage(c,s[0],s[1],s[2],s[3],lx,ty,ww,s[6]*kf);if(dn>.5)x.restore();Y.n++}},
- draw(x,Ys,w,h,rx,cx,K,V,hill){if(W.SITEB)SITEB.on=false;if(W.FRB)FRB.on=false;const a=Y.A;Y.n=0;if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||!hill&&(Ys<D.STRIP.Z0*K||Ys-D.ZT*2*K>h))return false;Y.hill=!!hill;
+ draw(x,Ys,w,h,rx,cx,K,V,hill){if(W.SITEB)SITEB.on=false;if(W.FRB)FRB.on=false;const a=Y.A;Y.n=0;if(W.YBK){YBK.on=false;YBK.done=false}if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||!hill&&(Ys<D.STRIP.Z0*K||Ys-D.ZT*2*K>h))return false;Y.hill=!!hill;const BK=W.YBK&&YBK.begin(V)?YBK:null;let bd=!BK;/* v8.60: az építmények síkja a gép mögött */
   const g0=x.globalAlpha,L=Y.L,T=L[0],kT=T.k;x.globalAlpha=g0*a;
   if(hill)Y.slopeG(x,Ys,w,rx,cx,K);else for(let i=C.first(rx,cx,K),n=C.last(rx,cx,w,K);i<=n;i++){const m=i*D.TILE;x.save();x.transform(1,0,C.shear(m,rx),1,cx+(m-rx)*K,Ys);x.drawImage(T.c,0,-D.ZT*K,T.c.width/kT,T.c.height/kT);x.restore();Y.n++}
   // gyársor
@@ -82,7 +82,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   Y.line(x,Ys,w,rx,cx,K);
   // tárgyak
   for(let i=0;i<D.FAR_PROPS.length;i++)Y.prop(x,D.FAR_PROPS[i],Ys,w,rx,cx,K);
-  {const at=!hill||!(Math.abs(W.HILL?HILL.e0:0)>D.SLICE.E0),B=at&&W.SITEB&&SITEB.begin(V)?SITEB:null,F=at&&W.FRB&&FRB.begin(V)?FRB:null,G=W.YGATE&&YGATE.begin()?YGATE:null;let st=!F;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);if(!st&&p[2]<W.FRBD.SH_Y){if(B)B.upto(x,W.FRBD.SH_Y);F.still(x);st=true}if(G)G.upto(x,p[2],Ys,w,rx,cx,K);Y.prop(x,p,Ys,w,rx,cx,K)}if(B)B.upto(x,0);if(F&&!st)F.still(x);if(G){G.upto(x,0,Ys,w,rx,cx,K);if(F){G.rail(x,1,Ys,w,rx,cx,K);G.rail(x,-1,Ys,w,rx,cx,K)}}if(F)F.draw(x)}
+  {const at=!hill||!(Math.abs(W.HILL?HILL.e0:0)>D.SLICE.E0),B=at&&W.SITEB&&SITEB.begin(V)?SITEB:null,F=at&&W.FRB&&FRB.begin(V)?FRB:null,G=W.YGATE&&YGATE.begin()?YGATE:null;let st=!F;/* a tetős épületek a mélységük szerint, a tárgyak között */for(let i=0;i<D.PROPS.length;i++){const p=D.PROPS[i];if(B)B.upto(x,p[2]);if(!st&&p[2]<W.FRBD.SH_Y){if(B)B.upto(x,W.FRBD.SH_Y);F.still(x);st=true}if(!bd&&p[2]<=D.BACK.Y){if(G)G.upto(x,D.BACK.Y,Ys,w,rx,cx,K);BK.base(V,hill);bd=true}if(G)G.upto(x,p[2],Ys,w,rx,cx,K);Y.prop(x,p,Ys,w,rx,cx,K);if(BK&&p[3])BK.sign(x,p,Ys,rx,cx,K)}if(B)B.upto(x,0);if(F&&!st)F.still(x);if(!bd){if(G)G.upto(x,D.BACK.Y,Ys,w,rx,cx,K);BK.base(V,hill)}if(G){G.upto(x,0,Ys,w,rx,cx,K);if(F){G.rail(x,1,Ys,w,rx,cx,K);G.rail(x,-1,Ys,w,rx,cx,K)}}if(F)F.draw(x)}
   x.globalAlpha=g0;Y.st.draw++;return true}
 };
 W.SYARD=Y;

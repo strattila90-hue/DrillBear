@@ -32,7 +32,7 @@ const SRF={INFO,H:[],card:null,seen:0,
    <div class="row" style="margin-top:8px">${!fz&&(l<3||id==='lab'&&cs)?`<button class="du-btn du-btn--secondary b g${cs<=S.cash&&cs?' ntf':''}" ${S.cash>=cs&&cs?'':'disabled'} onclick="SRF.up('${id}')">{i:arrU} Fejlesztés${cs?' · '+nf(cs,0)+' Ft':''}</button>`:''}</div>`;
   const sh=id==='lab'&&!!W.SHOP;if(sh)c.innerHTML=SHOP.html(stars);if(c.classList)c.classList.toggle('shop',sh);c.style.display='block';SRF.card=id;clearTimeout(SRF._ct);SRF._ct=setTimeout(SRF.close,sh?SHOPDATA.OPEN_MS:14000)},
  close(){if(typeof document==='undefined'||!document.getElementById)return;const c=document.getElementById('srfCard');if(c)c.style.display='none';SRF.card=null},
- hit(id,x,y,w,h,k){SRF.H.push({id,x,y,w,h,k})},
+ q:1,/* v8.60: a hátsó sík méretaránya rajz közben */hit(id,x,y,w,h,k){const f=SRF.q;SRF.H.push({id,x:x*f,y:y*f,w:w*f,h:h*f,k})},
  tap(px,py){if(window.PN&&PN.at(px,py))return false;if(window.CAM&&CAM.z<.99)return false;if(window.ZM&&(ZM.t>1||ZM.z>1.02||ZM.on(px,py)))return false;const k=window.LOOK?LOOK.z:1,[ux,uy]=window.LOOK?LOOK.map(px,py):[px,py];for(let i=SRF.H.length-1;i>=0;i--){const r=SRF.H[i];const hit=ux>=r.x&&ux<=r.x+r.w&&uy>=r.y&&uy<=r.y+r.h;if(hit){if(r.k==='sign'||window.SFL&&SFL.on&&INFO[r.id])SRF.showCard(r.id);else if(!(window.SFL&&SFL.on))SRF.toggle(r.id);return true}}return false},
  // ---- rajz
  // van-e most teendő az épülettel: a bázison vagy, és van pénz a következő szintre (a központnál a térképkijelzőre is)
@@ -81,23 +81,23 @@ const SRF={INFO,H:[],card:null,seen:0,
  frame(V){if(typeof S==='undefined')return;SRF.H=[];try{SRF.btn(V)}catch(e){}
   // naplemente: egyszeri útmutató
   if(V.day<.55&&V.lit!==false&&!SRF.seen&&V.Ys>-100){SRF.seen=1;toast('{i:moon} Beesteledett – érintsd meg az épületet vagy a lámpát a világításhoz.')}
-  const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;const night=V.day<.55&&V.lit!==false;
+  const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;const night=V.day<.55&&V.lit!==false,V0=V;if(W.YBK){V=YBK.in(V0);SRF.q=YBK.f}try{
   SRF.lampPost(x,V,'lp1',9,night);SRF.lampPost(x,V,'lp2',47,night);
   SRF.trafo(x,V,night);SRF.lab(x,V,night);
   SRF.lvls(x,V);
-  SRF.post(x,V,'ws');SRF.post(x,V,'fu');if(W.LIFT)SRF.post(x,V,'lift');
+  SRF.post(x,V,'ws');SRF.post(x,V,'fu');
   // légvezeték: trafó -> lámpák, labor
-  if(SRF._pole){const p=SRF._pole,lb=SRF.lv('lab')>=1,pts=[V.SX(9)+16,lb?V.SX(26+SCCDATA.HALL.X):V.SX(47)+16];x.strokeStyle='rgba(20,20,22,.8)';x.lineWidth=1;for(const q of pts){const ex=q,ey=lb&&q===pts[1]?Y0-SCCDATA.HALL.Z1*10-4:Y0-76;x.beginPath();x.moveTo(p.x,p.y+2);x.quadraticCurveTo((p.x+ex)/2,Math.max(p.y,ey)+10,ex,ey);x.stroke()}}SRF._pole=null}
+  if(SRF._pole){const p=SRF._pole,lb=SRF.lv('lab')>=1,pts=[V.SX(9)+16,lb?V.SX(26+SCCDATA.HALL.X):V.SX(47)+16];x.strokeStyle='rgba(20,20,22,.8)';x.lineWidth=1;for(const q of pts){const ex=q,ey=lb&&q===pts[1]?Y0-SCCDATA.HALL.Z1*10-4:Y0-76;x.beginPath();x.moveTo(p.x,p.y+2);x.quadraticCurveTo((p.x+ex)/2,Math.max(p.y,ey)+10,ex,ey);x.stroke()}}SRF._pole=null}finally{SRF.q=1;if(W.YBK)YBK.out(V0)}if(W.LIFT)SRF.post(x,V0,'lift')}
 };
-SRF.front=function(V){const x=V.x,Y0=V.Ys;if(!(Y0>-190&&Y0<V.h+190))return;
+SRF.front=function(V){if(!(V.Ys>-190&&V.Ys<V.h+190))return;if(W.YBK){V=YBK.view(V);SRF.q=YBK.f}const Y0=V.Ys;
   // a meglévő épületek találati területei (rajzuk az index.html-ben van)
   const wsx=V.SX(-46),tx=V.SX(-21),lp=V.SX(-13);
   if(wsx<V.w+40&&wsx+240>-40){SRF.hit('lp0',lp-8,Y0-82,34,82);SRF.hit('fu',tx,Y0-36,60,36);SRF.hit('ws',wsx,Y0-112,226,112);
- }
+ }SRF.q=1;
 };
 /* v8.20: a névtáblák minden más elé kerülnek: a 'world.sign' esemény a világ elülső rétege után jön (index.html) */
-const SG=['ws','fu','tr','lab','lift'],SV={x:null,w:0,h:0,Ys:0,K:10,SX:null,ts:0,dt:0,z:1,mx:0},todo=id=>SRF.todo(id);
-SRF.signs=function(V){const Y0=V.Ys;if(!W.SIGN||!(Y0>-190&&Y0<V.h+190))return;const n=W.LIFT?5:4;SV.x=V.x;SV.w=V.w;SV.h=V.h;SV.Ys=Y0;SV.K=V.K||10;SV.SX=V.SX;SV.ts=V.ts;SV.dt=V.dt;SV.z=W.LOOK&&LOOK.zo||1;SV.mx=typeof S==='undefined'?0:S.x;
+const SG=['ws','fu','tr','lab','lift'],SV={x:null,w:0,h:0,Ys:0,K:10,SX:null,cx:0,rx:0,ts:0,dt:0,z:1,mx:0},todo=id=>SRF.todo(id);
+SRF.signs=function(V){const Y0=V.Ys;if(!W.SIGN||!(Y0>-190&&Y0<V.h+190))return;const n=W.LIFT?5:4;SV.x=V.x;SV.w=V.w;SV.h=V.h;SV.Ys=Y0;SV.K=V.K||10;SV.SX=V.SX;SV.cx=V.cx;SV.rx=V.rx;SV.ts=V.ts;SV.dt=V.dt;SV.z=W.LOOK&&LOOK.zo||1;SV.mx=typeof S==='undefined'?0:S.x;
  if(SIGN.lay)SIGN.lay(SV,SG,n,todo);for(let i=0;i<n;i++)SRF.sign(V.x,SV,SG[i])};
 SRF.ids=['ws','fu','tr','lab','lp0','lp1','lp2'];
 SRF.all=()=>{const o=SRF.st().on,any=SRF.ids.some(k=>o[k]),v=any?0:1;for(const k of SRF.ids)o[k]=v;try{beep(v?880:520,.06,.05,'square')}catch(e){}toast(v?'{i:bulb} Minden világítás be':'{i:moon} Minden világítás ki');try{save()}catch(e){}};
