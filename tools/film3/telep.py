@@ -230,8 +230,8 @@ def k6body():# → ajtó, ajtóállás(0…1), lábak, küszöb, hágcsó
   W=lambda x,y,z:T@V((x,y,z));wz=W(0,0,DZ-DH).z;print('kuszob',wz)
   st,_=mat('lep',(.10,.105,.11),.5,.7);wl,_=mat('bel',(.10,.075,.055),.6,.3);ye,_=mat('sarga',(.7,.4,.04),.5)
   def bx(p,d,m,r=(0,0,0)):bpy.ops.mesh.primitive_cube_add(size=1,location=p,rotation=r);o_=bpy.context.object;o_.scale=d;o_.data.materials.append(m);return o_
-  bx((DX,-1.1,wz-.0),(1.0,1.3,.05),st);bx((DX,-.3,wz+1),(1.8,.06,2.4),wl);[bx((DX+q*.8,-.95,wz+1),(.06,1.3,2.4),wl) for q in(-1,1)]
-  for i in range(5):bx((DX-.6+i*.3,-.36,wz+.9),(.05,.06,2),st)
+  bx((DX,-.2,wz-.0),(1.0,3.1,.05),st);bx((DX,1.3,wz+1),(1.8,.06,2.4),wl);[bx((DX+q*.8,-.2,wz+1),(.06,2.9,2.4),wl) for q in(-1,1)]
+  for i in range(5):bx((DX-.6+i*.3,1.24,wz+.9),(.05,.06,2),st)
   light('AREA',(DX,-1.0,wz+1.9),(DX,-1.2,wz),60,(1,.6,.28),.5)
   # lehajtható hágcsó (lepcso.py): két lapos szár, fokok, korlát; a láb a fokok előtt, szabadon mozog
   import lepcso as Lp

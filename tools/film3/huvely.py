@@ -80,6 +80,7 @@ def rakd(n,r=lambda f:0,k=lambda f:0):
     q_=Mx(M.tolist());kd=[f_ for f_ in fc() if (lambda c:hx0<c.x<hx1 and abs(c.y)<hy and c.z>hz0)(q_@f_.calc_center_median())];bmesh.ops.delete(b,geom=kd,context='FACES');b.to_mesh(o.data);b.free();print('NYILAS',nv_,len(kd))
   for o in list(sub(src)):
     if o.type!='MESH' or not len(o.data.vertices):continue
+    if o.data.name.startswith('trk') or (o.parent and o.parent.name.startswith(('trk','sAF','sAR','sBF','sBR','stF','stR'))):continue# a futómű a burkolaton kívül jár: a gallér lapítása nem érheti (ettől tűnt el az első lánctalp hátulja)
     mozgo=any(p in T for p in [o,*[q for q in (o.parent,o.parent.parent if o.parent else None,o.parent.parent.parent if o.parent and o.parent.parent else None) if q]])
     M=np.array(HI@o.matrix_world);co=_co(o);q=co@M[:3,:3].T+M[:3,3];x,y,z=q.T;R=np.hypot(y,z);te=z>math.sin(A0-.05)*R;be=(x>P(X0))&(x<P(NOSE[0]))&(R>LAP)
     if not (be&(te|((x>P(COL[0]))&(x<P(COL[1])))|(x<P(TOK[0][1])))).any():continue

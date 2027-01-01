@@ -8,9 +8,9 @@ ty=lambda i:Y0-GO*i
 tz=lambda i:Z0-RISE*i
 FY=-.075# a lábfej eredője a fok közepétől: a talp eleje a fokon, a sarok kint
 D_=15# egy lépés hossza kockában
-STEP=[[(48,6,4),(76,4,2),(104,2,0),(136,0,-1)],[(62,5,3),(90,3,1),(120,1,-1)]]# kocka, honnan, hova (-1: bent)
+STEP=[[(48,6,4),(76,4,2),(104,2,0),(136,0,-1),(163,-1,-2)],[(62,5,3),(90,3,1),(120,1,-1),(150,-1,-2),(176,-2,-3)]]# kocka, honnan, hova (-1: bent)
 START=(6,5)
-def rest(i,j):return np.array([DX+(-SX,SX)[j],ty(i)+FY,tz(i)]) if i>=0 else np.array([DX+(-SX,SX)[j],INY+(.0,.16)[j],INZ])
+def rest(i,j):return np.array([DX+(-SX,SX)[j],ty(i)+FY,tz(i)]) if i>=0 else np.array([DX+(-SX,SX)[j],INY+(.0,.16)[j]+(-1-i)*(.62,.56)[j],INZ])
 def foot(j,f):# → hely, sarokemelés
   p=rest(START[j],j)
   for t,a,b in STEP[j]:

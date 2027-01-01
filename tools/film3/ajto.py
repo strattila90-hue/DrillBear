@@ -1,8 +1,9 @@
-# A búvárajtó jelenete: nyílik (kerék, retesz, kéder, zsanér) → lábak a hágcsón; innen a műszerfal jön (kabin.py). Tulajdonosi döntés: a becsukás kimaradt; N=340-nel a 188. kockától ma is lefut.
+# A búvárajtó jelenete egyetlen beállításban: nyílik (kerék, retesz, kéder, zsanér) → a kezelő a hágcsón megvárja, fellép, és bemegy a sötétbe; innen a műszerfal jön (kab.py).
+# Tulajdonosi döntés: nem fordul meg, nem csukja be az ajtót; a régi forduló rész (CUT, FORD, FOG) csak akkor futna, ha a CUT a képen belül volna.
 # Kockák (24/mp); a hang (telepsnd.py) és a gőz (telepkep.py) is innen veszi: python3 telepfilm.py k6 [próbakocka …]
 import math,numpy as np
-N=190;LAB=36# LAB: ennyivel később jár a lepcso.py órája
-KEREK=(8,32);RES=38;NYIL=(40,84);CUT=(85,188,276)# kerék forog; a tömítés elenged; kinyílik; vágások
+N=224;LAB=40# LAB: ennyivel később jár a lepcso.py órája
+KEREK=(8,32);RES=38;NYIL=(40,84);CUT=(0,9000,9001)# kerék forog; a tömítés elenged; kinyílik; vágások
 FORD=((190,200,0,0,95),(199,211,1,0,140),(210,220,0,95,180),(219,227,1,140,180))# a forduló lépései: tól, ig, láb, szög
 FOG=236;HUZ=(238,268);ZAR=(288,322);KATT=322# megfogja; behúzza (268: csattan); belül elforgatja; a retesz beugrik
 ss=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u)
@@ -83,7 +84,7 @@ def jelenet(t):
     x=V(x).normalized();y=V(y);y=(y-x*y.dot(x)).normalized();z=x.cross(y);m=Mx((x,y,z)).transposed().to_4x4();m.translation=V(g)-m.to_3x3()@V((.100,0,-.036));H.matrix_world=m;el=m@V((-.43,0,-.057));pts(UA,[el,el.lerp(V(sh),.3),el.lerp(V(sh),.65),V(sh)])
   def pts(c,Q):
     for b,p in zip(c.data.splines[0].bezier_points,Q):b.co=p;b.handle_left_type=b.handle_right_type='AUTO'
-  light('AREA',(DX+.35,-.55,cz+.62),(DX,-1.7,cz),15,(1,.66,.36),.35);light('AREA',(DX-.75,-.75,cz-.35),(DX,-1.7,cz),4,(.45,.65,1),.3)
+  light('AREA',(DX+.35,-.55,cz+.62),(DX,-1.7,cz),6,(1,.66,.36),.35);light('AREA',(DX-.75,-.75,cz-.35),(DX,-1.7,cz),4,(.45,.65,1),.3)
   light('AREA',(DX+1.5,-4.4,wz+1.5),(DX-.1,-1.6,wz+.7),42,(1,.74,.5),1.2);DE=s.objects[-1] if s.objects[-1].type=='LIGHT' else [o for o in s.objects if o.type=='LIGHT'][-1]# derítés a forduló emberre
   Y3=lambda a:Mx.Rotation(a,3,'Z')
   def alak(f):
@@ -123,10 +124,9 @@ def jelenet(t):
   c=F.ck(N,((DX+2.2,-5.3,wz),(DX,-2.2,wz)),((DX+1.8,-5.0,wz),(DX,-2,wz)),58,3.6,am=.012,L2=50);c.animation_data_clear();c.data.animation_data_clear()
   def cu(f):
     nz=F.nz;f_=f-LAB;c.data.dof.use_dof=True;fs=2.8
-    if f<CUT[0]:# a zsanér és a kerék, balról; a nyíló ajtó a kép felé fordul
-      e=ss(f/84);p=V((DX+1.05-.25*e,-4.35+.25*e,cz+.16));g=V((DX-.22,-1.95,cz-.03));L=44
-    elif f<CUT[1]:
-      W=[(lambda a,b:(max(-2.9,(a[1]+b[1])/2),min(a[2],b[2])))(Lp.foot(0,min(f_,140)+k)[0],Lp.foot(1,min(f_,140)+k)[0]) for k in range(-14,15)];y=min(-2.1,sum(w_[0] for w_ in W)/29);z=min(sum(w_[1] for w_ in W)/29,wz);e=ss((f_-118)/36);z+=.24+.24*e;p=V((DX+2.3-.6*e-.4*(f_-1)/191,y-3.1,z+.12));g=V((DX-.08*e,y,z));L=46-3*e
+    if f<CUT[1]:# a kerék közelijéből a kamera lejjebb és hátrébb ereszkedik a várakozó lábakhoz, aztán velük emelkedik az ajtóig
+      e=ss(f/84);pa=V((DX+1.05-.25*e,-4.35+.25*e,cz+.16));ga=V((DX-.22,-1.95,cz-.03))
+      W=[(lambda a,b:(max(-2.9,(a[1]+b[1])/2),min(a[2],b[2])))(Lp.foot(0,min(f_,140)+k)[0],Lp.foot(1,min(f_,140)+k)[0]) for k in range(-14,15)];y=min(-2.1,sum(w_[0] for w_ in W)/29);z=min(sum(w_[1] for w_ in W)/29,wz);e=ss((f_-112)/44);z+=.24+.34*e;pb=V((DX+2.1-.9*e,y-3.0-.1*e,z+.14));gb=V((DX-.05*e,y+.3*e,z));v=ss((f-66)/42);p=pa.lerp(pb,v)+V((.25,-.55,0))*math.sin(math.pi*v)*.6;g=ga.lerp(gb,v);L=44+(44-44)*v
     elif f<CUT[2]:e=ss((f-CUT[1])/88);p=V((DX+.72-.12*e,-4.75+.30*e,wz+.86));g=V((DX-.20,-1.95,wz+.735));L=40
     else:e=ss((f-CUT[2])/64);p=V((DX+.36-.05*e,-.60-.10*e,cz+.13));g=V((DX+.03+.03*e,-1.68,cz+.015));L=25;fs=4
     g=g+V((nz(f,14,.06),0,nz(f,16,.06)))*(.012 if f<CUT[2] else .004);c.data.lens=L;c.location=p;c.rotation_mode='QUATERNION';c.rotation_quaternion=(g-p).to_track_quat('-Z','Y');c.data.dof.focus_object=None;c.data.dof.focus_distance=(g-p).length;c.data.dof.aperture_fstop=fs
