@@ -35,7 +35,7 @@ t('v8.55 nyitott oldalak: a páncélon belül, egymást nem fedik, a tokokat és
 t('zárt páncél: a gép képe elkészül, a rátétek a nyílásokra és a fejre vágva; képkockánként nincs új kép',()=>{ok(!/JKT\.mach/.test(rd('index.html')+rd('render/machbake.js')),'nincs korai kilépés');eq(J.mach,undefined);
  const q=ctx();J.trim(q.c);const r=q.of('rect');eq(r.length,3);for(let i=0;i<2;i++){const w=D.WIN[i];ok(r[i][2]<=w[0]&&r[i][2]+r[i][4]>=w[1]&&r[i][4]<w[1]-w[0]+.2)}eq(r[2][2],D.X1);eq(q.c.globalCompositeOperation,'source-over');
  const v=J.v;try{J.v=()=>1;const V={x:ctx().c,lw:(a,b)=>[a,b]};eq(J.cut(V,D.WIN[0][1]+.05,D.WIN[1][0]-.05),1,'a gallér alatt fedett');eq(J.cut(V,D.WIN[0][0],D.WIN[0][1]),2);J.v=()=>0;eq(J.cut(V,-9,-8),0)}finally{J.v=v}
- ok(/if\(SRC===im\)return/.test(rd('render/jacket.js')),'a két kész kép szintenként egyszer készül');
+ ok(/if\(SRC===im&&PB===pb\)return/.test(rd('render/jacket.js')),'a két kész kép szintenként egyszer készül');
  const S=W.HSLAB;for(const[n,f]of[['trim',J.trim],['cut',J.cut],['paint',S.paint],['band',S.band],['cast',W.HWX.cast]]){const s=String(f).replace(/\/\*[^]*?\*\//g,'').replace(/^[^{]*\{/,'');ok(!/=>|\bnew\b|`|\.map\(|=\[|create\w+Gradient/.test(s),n)}});
 t('hazatérés: a videokártyás égboltnál a régi égcsempék nem készülnek el feleslegesen; nélküle igen',()=>{const q=boot(),X=q.sb,S=q.T.S,A=X.SWARM,G=X.GSURF,w=G.want,b=A.build,d=S.depth,st=S.st;let n=0;A.build=()=>{n++};try{S.depth=100;S.st='U';
  G.want=()=>true;A.away=true;for(let i=0;i<9;i++)A.tick();eq(n,0);G.want=()=>false;A.tick();eq(n,1,'képkockánként egy')}finally{G.want=w;A.build=b;S.depth=d;S.st=st}});

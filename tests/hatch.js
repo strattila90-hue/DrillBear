@@ -8,7 +8,7 @@ group('Oldalajtó és kiszálló legénység (hatch)');
 t('bekötés: szkriptsor, sw-lista, befagyasztott adat; az ablak, a benti legénység és az orr-kijelző csak kikapcsolva rajzolódik',()=>{
  const g=boot(),H=g.sb.HATCH,D=g.sb.HATCHDATA,ix=rd('index.html'),sw=rd('sw.js');ok(H&&Object.isFrozen(D)&&Object.isFrozen(D.ACT[1][3])&&H.on());
  ok(ix.includes('<script src="js/jturn.js"></script><script src="data/hatch.js"></script><script src="js/hatch.js"></script>'));for(const f of['data/hatch.js','js/hatch.js'])ok(sw.includes("'"+f+"'"),f);
- ok(/if\(!\(window\.HATCH&&HATCH\.on\(\)\)\)\{x\.fillStyle='#0b0b0d'/.test(ix),'orr-kijelző');ok(/HATCH\.on\(\)/.test(rd('js/matfx.js'))&&/HATCH\.on\(\)/.test(rd('js/hd2dmach.js')),'üveg és ablakfény');
+ ok(/if\(!\(window\.HATCH&&HATCH\.on\(\)\)&&!\(PX&&window\.PBD&&PBD\.on\(\)\)\)\{x\.fillStyle='#0b0b0d'/.test(ix),'orr-kijelző');ok(/HATCH\.on\(\)/.test(rd('js/matfx.js'))&&/HATCH\.on\(\)/.test(rd('js/hd2dmach.js')),'üveg és ablakfény');
  ok(D.O2[0]>D.X+D.RX+D.RIM,'a palack nem lóg az ajtóra');eq(g.sb.O2.A0,D.O2[0])});
 t('pontosan IDLE_S állás után nyílik, mindketten leérnek a talajra, végigmennek minden teendőn, és közben véges marad minden',()=>{
  const g=boot(),H=g.sb.HATCH,D=g.sb.HATCHDATA;g.sb.TBM.L=1.6;H.reset();run(H,D.IDLE_S-.1,true);eq(H.ph,0);eq(H.open,0);run(H,.2,true);eq(H.ph,1);
