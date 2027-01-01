@@ -33,7 +33,7 @@ const T={
   t:'Óriási üreg lávatóval és izzó obszidiánkapuval – a legendák szerint innen nincs visszaút. Te mégis itt vagy.'}
 };
 const CAV={T,cache:new Map(),
- seed(){try{if(W.GEO&&GEO.ens){const g=GEO.ens();if(Number.isInteger(g.seed))return g.seed}return (S.geo&&Number.isInteger(S.geo.seed))?S.geo.seed:12345}catch(e){return 12345}},
+ seed(){try{/* v8.56: érvényes magnál nem rakja össze az egész S.geo-t (az ens() négy új tömböt foglal) */const q=S.geo;if(q&&Number.isInteger(q.seed))return q.seed;if(W.GEO&&GEO.ens){const g=GEO.ens();if(Number.isInteger(g.seed))return g.seed}return (S.geo&&Number.isInteger(S.geo.seed))?S.geo.seed:12345}catch(e){return 12345}},
  found(){try{if(!S.cav||typeof S.cav!=='object'||Array.isArray(S.cav))S.cav={};return S.cav}catch(e){return{}}},
  // a Pokol bejárata: egyetlen, rögzített hely
  hell(){const sd=CAV.seed();return{id:'hell',t:'hell',x:Math.round((h1(sd*.37+5)-.5)*700),d:6660,rx:70,ry:26}},

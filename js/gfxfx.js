@@ -9,7 +9,16 @@
 W.MODS=W.MODS||[];W.MODS.push('gfxfx');
 const D=W.FXDATA;
 const GS=6,PS=5,SS=8;
-const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,T:null,
+/* v8.56: a részecskék színe foglalás nélkül. A Pixi 7.4.3 minden képkockában, a rejtett részecskéknél is új színobjektumokon át számol;
+   ugyanez itt egész számokkal. LU: a Pixi csatornánkénti kerekítése (32 bites tört, majd csonkolás), hogy a kép pontról pontra azonos maradjon. */
+const LU=new Uint8Array(256);for(let i=0;i<256;i++)LU[i]=Math.fround(i/255)*255|0;
+// szín (0xrrggbb, vagy c fordított sorrendben) és átlátszóság -> a videokártyának szánt 32 bites szám (Color.toPremultiplied)
+function prem(c,a,pm){let r=LU[c>>16&255],g=LU[c>>8&255],b=LU[c&255];if(a===1)return(255<<24)+(r<<16)+(g<<8)+b;if(a===0&&pm)return 0;if(a===0)return(r<<16)+(g<<8)+b;if(pm){r=r*a+.5|0;g=g*a+.5|0;b=b*a+.5|0}return(a*255<<24)+(r<<16)+(g<<8)+b}
+// a Pixi uploadTint függvényének helyén
+function upTint(ch,st,n,arr,sd,o){for(let i=0;i<n;i++){const s=ch[st+i],v=prem(s._tintRGB,s.alpha,s.texture.baseTexture.alphaMode>0);arr[o]=v;arr[o+sd]=v;arr[o+sd*2]=v;arr[o+sd*3]=v;o+=sd*4}}
+// a sprite színe (Sprite.tint): a részecskerajzoló csak a _tintRGB-t olvassa (kék–zöld–vörös sorrend)
+const tintTo=(s,c)=>{if(typeof s._tintRGB!=='number')s.tint=c;else s._tintRGB=LU[c>>16&255]|LU[c>>8&255]<<8|LU[c&255]<<16};
+const GFXP={prem,upTint,tintTo,ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,T:null,
  GR:new Float32Array(D.GR_MAX*GS),PF:new Float32Array(D.PF_MAX*PS),SP:new Float32Array(D.SP_MAX*SS),ng:0,np:0,ns:0,
  col:null,N:new Uint32Array([0x6b5a44,0x6b5a44,0x6b5a44]),dN:0xd8cbb4,st:{frames:0,ms:0,n:0,merged:0},off:false,pend:false,pendF:-9,pendW:false,opt:{clear:false},fc:0,bx0:0,by0:0,bx1:0,by1:0,
  want(){if(GFXP.off||!GFXP.ok)return false;const G=W.GFX;return!!(G&&G.state==='run'&&G.present==='composite'&&G.app===GFXP.app)},
@@ -20,7 +29,7 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
  // '#rrggbb' / 'rgb(r,g,b)' -> szám (csak rétegváltáskor)
  num(c,d){if(typeof c!=='string')return d;if(c[0]==='#'&&c.length===7){const v=parseInt(c.slice(1),16);return Number.isFinite(v)?v:d}
   const m=/(\d+)\D+(\d+)\D+(\d+)/.exec(c);return m?((+m[1]&255)<<16)|((+m[2]&255)<<8)|(+m[3]&255):d},
- build(P){const G=W.GFX;GFXP.P=P;GFXP.app=G.app;
+ build(P){const G=W.GFX;GFXP.P=P;GFXP.app=G.app;{const pl=G.app&&G.app.renderer&&G.app.renderer.plugins&&G.app.renderer.plugins.particle;/* a rajzoló a függvényt a létrehozásakor a listájába teszi, ott kell cserélni; a tárolók ezután készülnek */if(pl&&Array.isArray(pl.properties))for(const q of pl.properties)if(q.attributeName==='aColor')q.uploadFunction=upTint}
   const st=new P.Container(),opt={vertices:true,position:true,rotation:true,uvs:true,tint:true};
   const pcN=new P.ParticleContainer(D.PF_MAX+D.GR_MAX,opt),pcA=new P.ParticleContainer(D.SP_MAX,opt);pcA.blendMode=P.BLEND_MODES.ADD;
   st.addChild(pcN);st.addChild(pcA);GFXP.stage=st;GFXP.pcN=pcN;GFXP.pcA=pcA;
@@ -49,12 +58,12 @@ const GFXP={ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,
   if(W.DFX&&DFX.col!==GFXP.col){GFXP.col=DFX.col;for(let k=0;k<3;k++)GFXP.N[k]=GFXP.num(DFX.C[k],0x6b5a44);GFXP.dN=GFXP.num(DFX.dC,0xd8cbb4)}
   const pf=GFXP.pf,gr=GFXP.gr,sp=GFXP.sp,TD=GFXP.T.dust;
   for(let i=0;i<pf.length;i++){const s=pf[i];if(i>=np){s.visible=false;continue}const o=i*PS,k=PF[o+4],f=k<0?0:k>=1?3:(k*4)|0;
-   s.visible=true;if(s.texture!==TD[f])s.texture=TD[f];s.position.set(PF[o],PF[o+1]);const d=PF[o+2]*2*D.PF_K;s.width=d;s.height=d;s.alpha=PF[o+3];s.tint=GFXP.dN}
+   s.visible=true;if(s.texture!==TD[f])s.texture=TD[f];s.position.set(PF[o],PF[o+1]);const d=PF[o+2]*2*D.PF_K;s.width=d;s.height=d;s.alpha=PF[o+3];tintTo(s,GFXP.dN)}
   for(let i=0;i<gr.length;i++){const s=gr[i];if(i>=ng){s.visible=false;continue}const o=i*GS,d=GR[o+2]*D.GR_K,sh=GR[o+3]|0;
-   s.visible=true;const t=GFXP.T.grain[(GR[o+5]|0)&3];if(s.texture!==t)s.texture=t;s.position.set(GR[o],GR[o+1]);s.width=d;s.height=d;s.alpha=GR[o+4];s.tint=GFXP.N[sh<0?0:sh>2?2:sh]}
+   s.visible=true;const t=GFXP.T.grain[(GR[o+5]|0)&3];if(s.texture!==t)s.texture=t;s.position.set(GR[o],GR[o+1]);s.width=d;s.height=d;s.alpha=GR[o+4];tintTo(s,GFXP.N[sh<0?0:sh>2?2:sh])}
   for(let i=0;i<sp.length;i++){const s=sp[i];if(i>=ns){s.visible=false;continue}const o=i*SS,dx=SP[o+2]-SP[o],dy=SP[o+3]-SP[o+1],w=SP[o+4];
    const L=Math.max(Math.hypot(dx,dy)*D.SP_LK,w*D.SP_LMIN);s.visible=true;s.position.set(SP[o+2],SP[o+3]);s.rotation=Math.atan2(dy,dx)-Math.PI/2;
-   s.width=w*D.SP_W;s.height=L;s.alpha=SP[o+7];s.tint=0xff0000|((SP[o+5]&255)<<8)|(SP[o+6]&255)}
+   s.width=w*D.SP_W;s.height=L;s.alpha=SP[o+7];tintTo(s,0xff0000|((SP[o+5]&255)<<8)|(SP[o+6]&255))}
   GFXP.st.n=ng+np+ns;
   if(mg){GFXP.pend=true;GFXP.pendF=GFXP.fc;GFXP.st.merged++;return true}
   /* v7.50: csuklós rajznál (forduló) a szemcsék a KÖVETKEZŐ képkocka világ-menetébe kerülnek (js/gfxworld.js draw vége), ha ott minden járat és kőzet
