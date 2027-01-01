@@ -71,7 +71,7 @@ def u(f):
   rz=max(0,min(1,(f-NYOM-5)/12))
   for k,e in enumerate(FU):e.rotation_euler=(.05*math.sin(f*.11+k),0,(.05+.03*k)*math.sin(f*(.17+.03*k)+k*2)*(.35+.9*rz))
   K_.rotation_euler[0]=-kar_(f);cap.location.z=z0+gomb(f)
-  loc,q=kez(f);H.location=loc;H.rotation_quaternion=q;KZ.data=halo(ujjak(f));M=q.to_matrix();cs=loc+M@CSUK;el=konyok(f);x=(cs-el).normalized();z=M@V((0,0,1));z=(z-x*z.dot(x)).normalized();R=Mx((x,z.cross(x),z)).transposed();AK.rotation_quaternion=R.to_quaternion();AK.location=cs-R@CSUK
+  loc,q=kez(f);H.location=loc;H.rotation_quaternion=q;KZ.data=halo(ujjak(f));M=q.to_matrix();cs=loc+M@CSUK;el=konyok(f)+((loc-(lambda g,m:V(g)-m@V((CX,0,CZ)))(*fogasz(f)))*.92 if f<42 else V((0,0,0)));x=(cs-el).normalized();z=M@V((0,0,1));z=(z-x*z.dot(x)).normalized();R=Mx((x,z.cross(x),z)).transposed();AK.rotation_quaternion=R.to_quaternion();AK.location=cs-R@CSUK
   x=XC[f+19];p,t=V(x[:3]),V(x[3:6]);j=lambda k:noise.noise(V((f*.09,k*7.7,2)));v=.0035*rz+(.006*math.exp(-(f-CON)*.3) if f>=CON else 0)
   p+=V((j(1),j(2),j(3)))*.006+V((math.sin(f*2.9),math.sin(f*2.3+1),0))*v;p,t=W@p,W@t;c.location=p;c.rotation_mode='QUATERNION';c.rotation_quaternion=(t-p).to_track_quat('-Z','Y');c.data.lens=x[6]
   fo=(PV+V((0,.05,KL*.95))).lerp(BT+V((0,0,.02)),mj((f-122)/50));c.data.dof.focus_object=None;c.data.dof.focus_distance=(W@fo-p).length
