@@ -18,7 +18,7 @@ if K_N=='3':# a regisztráló szalag közelről: a kopogás visszhangja
     X0,VP=.082,.0021;GO=[];LN=[]
     for k in range(7):q=bx((0,-.037,.0006),(.0012,.006,.0003),ink,w,(0,0,0),.00005);LN.append(q)
     def ir(f):
-      for o in GO:me=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(me)
+      for o in GO:me=o.data;bpy.data.objects.remove(o);(bpy.data.curves if isinstance(me,bpy.types.Curve) else bpy.data.meshes).remove(me)
       GO.clear();y=lambda x:sg(f-44-(X0-x)/VP)
       o=tube([(-.135+(X0+.135)*i/150,y(-.135+(X0+.135)*i/150),.0008,.0006) for i in range(151)],ink,w);GO.append(o)
       a=(X0,y(X0));GO.append(tube([(a[0],a[1],.0012,.0006),(a[0]+.006,a[1]+.002,.009,.0016),(X0+.075,.10+a[1]*.3,.022,.0017),(X0+.10,.16,.020,.0022)],chr_,w))
