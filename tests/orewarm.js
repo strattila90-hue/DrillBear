@@ -1,4 +1,4 @@
-/* DrillBear – v8.69: az érclapok kicsomagolva várnak (js/orebind.js ORB.keep): fúrás közben ne a fő szál bontsa ki újra őket */
+/* DrillBear – v8.70: az érclapok kicsomagolva várnak (js/orebind.js ORB.keep): fúrás közben ne a fő szál bontsa ki újra őket */
 'use strict';
 module.exports=({group,t,eq,ok,boot})=>{
 group('Érclapok kicsomagolva');

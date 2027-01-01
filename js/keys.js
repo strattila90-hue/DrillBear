@@ -25,13 +25,13 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
   const k=MAP[e.code];
   if(k){e.preventDefault();if(W.LEV&&LEV.steer(k))return;/* v7.99: sodrásban ellenkormányzás */const L=KB.last;if(!e.shiftKey&&!KB.slow&&!KB.cur&&W.JOY&&JOY.again&&S.st!=='idle'&&JOY.again(k)){KB.snd(560);return}/* v7.95: sebesség- és kanyarfokozat */if(!KB.cur&&S.st!=='idle'&&L&&L.k===k&&S.st===L.st){KB.snd(300);go('idle');KB.last=null;KB.joy(null);return}
    KB.snd(520);KB.slow=!!e.shiftKey;if(W.JOY&&JOY.pre){JOY.pre(k);if(KB.slow)JOY.g=0}const kg=W.JOY?JOY.g:0;go(k);if(W.ARC)ARC.ws=-1;if(W.STEER)STEER.hint();if(S.st!=='idle'){KB.last={k,st:S.st};KB.cur={k,st:S.st,t:performance.now()};KB.joy(k,true);if(W.JOY)JOY.g=kg}else{KB.cur=KB.last=null;KB.joy(null)}return}
-  if(e.code==='Space'||e.code==='KeyX'){e.preventDefault();KB.cur=null;if(S.st!=='idle'){KB.snd(260);go('idle')}KB.joy(null);return}
+  if(e.code==='Space'||e.code==='KeyX'){e.preventDefault();KB.cur=null;if(W.JOY&&JOY.rolls&&JOY.rolls()){KB.last=null;JOY.brake();return}/* v8.69: a felszínen fékezve áll meg */if(S.st!=='idle'){KB.snd(260);go('idle')}KB.joy(null);return}
   if(W.LOOK&&(e.code==='Equal'||e.code==='NumpadAdd'||e.code==='Minus'||e.code==='NumpadSubtract'||e.code==='Digit0'||e.code==='Numpad0')){/* nézelődés: + / − nagyít, 0 vissza */const zi=e.code==='Equal'||e.code==='NumpadAdd',zo=e.code==='Minus'||e.code==='NumpadSubtract';if(zi||zo?LOOK.key(zi?1.25:.8):LOOK.home())e.preventDefault();return}
   if(e.code==='KeyB'){e.preventDefault();try{if(W.BK&&BK.down)BK.down()}catch(_){}return}
   if(e.code==='KeyH'){e.preventDefault();KB.cur=null;KB.joy(null);try{if(typeof lvH==='function')lvH()}catch(_){}}},
- up(e){const c=KB.cur,k=MAP[e.code];if(!c||k!==c.k)return;KB.cur=null;
+ up(e){const c=KB.cur,k=MAP[e.code];if(k&&W.JOY)JOY.hb=0;if(!c||k!==c.k)return;KB.cur=null;
   // nyomva tartva -> elengedéskor megáll; röviden lenyomva -> reteszel, megy tovább
-  if(performance.now()-c.t>HOLD&&typeof S!=='undefined'&&S.st===c.st){KB.last=null;KB.snd(300);go('idle');KB.joy(null)}},
+  if(performance.now()-c.t>HOLD&&typeof S!=='undefined'&&S.st===c.st){KB.last=null;if(W.JOY&&JOY.rolls&&JOY.rolls()){JOY.brake();return}KB.snd(300);go('idle');KB.joy(null)}},
  // egyszeri tipp az első asztali (egeres) indításkor
  hint(){if(KB.hinted)return;KB.hinted=true;try{if(!(W.matchMedia&&matchMedia('(pointer:fine)').matches))return;if(localStorage.getItem('drillup.kbhint'))return;localStorage.setItem('drillup.kbhint','1');
   setTimeout(()=>{try{if(typeof toast==='function')toast('{i:keys} Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet')}catch(_){}},2500)}catch(_){}}
@@ -39,8 +39,8 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
 W.KB=KB;
 if(typeof document!=='undefined'&&document.addEventListener){
  document.addEventListener('keydown',e=>{if(KB.ok(e))KB.down(e)});
- document.addEventListener('keyup',e=>{if(KB.cur)KB.up(e)});
+ document.addEventListener('keyup',e=>{KB.up(e)});
  // ablakváltáskor ne maradjon „beragadt” nyomva tartás
- W.addEventListener&&W.addEventListener('blur',()=>{const c=KB.cur;KB.cur=null;try{if(c&&performance.now()-c.t>HOLD&&S.st===c.st){go('idle');KB.joy(null)}}catch(_){}});
+ W.addEventListener&&W.addEventListener('blur',()=>{const c=KB.cur;KB.cur=null;if(W.JOY)JOY.hb=0;try{if(c&&performance.now()-c.t>HOLD&&S.st===c.st){go('idle');KB.joy(null)}}catch(_){}});
  if(W.on)on('frame',()=>{try{if(typeof document.getElementById!=='function')return;if(KB.last&&!KB.cur&&typeof S!=='undefined'&&S.st!==KB.last.st){KB.last=null;if(!(W.JOY&&JOY.drag))KB.joy(null)}if(!KB.hinted&&typeof S!=='undefined'&&typeof tab!=='undefined'&&tab===0&&!document.getElementById('mm'))KB.hint()}catch(_){}})}
 })(typeof window!=='undefined'?window:globalThis);

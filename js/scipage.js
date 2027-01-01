@@ -22,7 +22,7 @@ const SCI={pg:0,hh:0,
   return`<div class="sciP" id="sciP" hidden><div class="sciR${m?' map':''}">${own?SMAP.tile():m?OREFU.offer():''}<div class="sciD">`
   +(z?`<div class="cGrp sciZ"><h6 class="cH">${L('SZEIZMOGRÁF','SEISMOGRAPH')}</h6><i class="sciC"><canvas id="sciZc"></canvas></i><div class="sciT"><b id="sciZr"></b><span id="sciZe"></span></div></div>`:'')
   +(l?`<div class="cGrp sciL"><h6 class="cH">${L('MINTA','SAMPLE')}</h6><div class="sciM"><i class="sciC"><canvas id="sciLc"></canvas></i><div class="sciT"><b id="sciLn"></b><span id="sciLd"></span><span id="sciLm"></span></div></div></div>`:'')
-  +`</div></div><div class="sciB"><button type="button" class="du-btn du-btn--danger sciS" id="sciS" onclick="JOY.halt()">{i:stop} ${L('ÁLL','STOP')}</button>`
+  +`</div></div><div class="sciB"><button type="button" class="du-btn du-btn--danger sciS" id="sciS" onclick="JOY.stop()">{i:stop} ${L('ÁLL','STOP')}</button>`
   +(l?`<button type="button" class="du-btn du-btn--primary sciK" id="sciK" onclick="LAB.take()" aria-label="${L('Mintavétel itt','Take a sample here')}">{i:micro} <span id="sciKv"></span></button>`:'')+SCI.probe()+'</div></div>'},
  // ---------- lapozás ----------
  go(p){if(!SCI.has())p=0;SCI.pg=p==null?1-SCI.pg:p?1:0;SCI.apply(true);try{if(W.FEEL)FEEL.hap(8)}catch(e){}},

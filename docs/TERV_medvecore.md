@@ -286,7 +286,7 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **Korlát:** hogy a 104 ms-ból mennyi volt ez, azt csak a következő telefonos napló mutatja meg.
 - **Még nyitott:** az épületek és a daru forrásképének első feltöltése (4,4 és 2,5 MP egy-egy képkockában, még a föld alatt), a visszatérés háttérből.
 
-## v8.69 – az érclapok és a gép szintképei kicsomagolva várnak
+## v8.70 – az érclapok és a gép szintképei kicsomagolva várnak
 
 **Új mérési mód** (`tools/perf/gpu.js`): a korábbi eszközök processzoros vásznat kaptak, ott a képek kibontása és feltöltése nem látszik. Ablakos Chromium Xvfb-kijelzőn, SwiftShader-Vulkannal, ugyanazt a videokártyás rajzutat járja, mint a telefon. Mérvadó a fő szál processzorideje; a kirajzolás ideje itt nem az.
 
@@ -297,5 +297,5 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **Mérve, de nem játék közben akaszt:** a műhely, a csarnok és az ég képeinek WebGL-feltöltése (20–135 ms) a menü takarásában fut le.
 - **Szintváltás** (fejlesztés megvétele; `tools/perf/skins.js`, két szintváltás, 3–3 futás): kibontás a fő szálon 97 / 98 / 97 helyett 0 / 0 / 0 ms; a gép új képe 14 helyett 8-szor készül, mert a töltődés alatt az előző szint képe marad, a fölösleges átszínezés elmarad. Lassú letöltésnél eddig ilyenkor a régi, színezett gép villant fel: a test, a páncél, a fémszín és a motor fénye most a `MSK.hull()` szerinti, látszó szintet követi. A test, a fej, a kúp, a hornyok és a páncél képe három szinten, mindkét rajzúton képpontra azonos.
 - **Az `img.decode()` nem segít:** a rajz utána is a fő szálon bontja ki a képet.
-- **Még nyitott:** hazaérkezéskor az épületek és a daru forrásképének feltöltése (itt 10,6 és 8,2 ms), a Depó gépképének visszaolvasása (`getImageData`, a videokártya sorára vár), a vonat képei. A sorrendet a v8.69-es telefonos napló dönti el.
+- **Még nyitott:** hazaérkezéskor az épületek és a daru forrásképének feltöltése (itt 10,6 és 8,2 ms), a Depó gépképének visszaolvasása (`getImageData`, a videokártya sorára vár), a vonat képei. A sorrendet a v8.70-es telefonos napló dönti el.
 

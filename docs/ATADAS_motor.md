@@ -1,9 +1,9 @@
 # Átadás: a DensityCore motor gyorsítása
 
-Állapot: 2027. január 1.; a motor utolsó kiadása v8.69 (`drillup-v405`). Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
+Állapot: 2027. január 1.; a motor utolsó kiadása v8.70 (`drillup-v406`). Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
 
 ## Hol tart
-- Élő verzió a weben és az appban: **v8.69**, gyorsítótár `drillup-v405`. A következő szabad szám: v8.70 / `drillup-v406` (kiadás előtt ellenőrizni; más beszélgetés is adhat ki).
+- Élő verzió a weben és az appban: **v8.70**, gyorsítótár `drillup-v406`. A következő szabad szám: v8.71 / `drillup-v407` (kiadás előtt ellenőrizni; más beszélgetés is adhat ki).
 - A v8.67 érinti a nyitott pontokat: új a háttérből való visszatérés (`js/revive.js`), a rögzített daru, a műhelyállás és az önálló felállás. Ezek teljesítményét a motor oldaláról még senki nem mérte, a lenti számok mind régebbi verzióból valók.
 
 ## Az utolsó kiadások
@@ -15,7 +15,7 @@
 | v8.65 | A csőműszerek lapváltáskor megmaradnak | öt visszalépésnél 52 → 12 új vászon |
 | v8.65 | A Depó háttere részletekben készül | egy képkockában 8,5 → 2,9 millió képpont |
 | v8.66 | Hazaérkezéskor nem méreteződik át a fő rajzvászon | 4 → 0 átméretezés, a gép képe képpontra azonos |
-| v8.69 | Az érclapokat és a gép szintképeit a háttérszál bontja ki | fúrás közben 118 / 140 / 223 → 41 / 40 / 113 ms, szintváltáskor 97–98 → 0 ms a fő szálon |
+| v8.70 | Az érclapokat és a gép szintképeit a háttérszál bontja ki | fúrás közben 118 / 140 / 223 → 41 / 40 / 113 ms, szintváltáskor 97–98 → 0 ms a fő szálon |
 
 ## Telefonos kiindulás (v8.64, Mali-G925, 120 Hz)
 - Tartós játék: 104,5 kép/mp, 1 akadás 60 mp alatt.
@@ -23,12 +23,12 @@
 - A v8.65 és a v8.66 hatása telefonon még nincs mérve. Hogy a 104 ms-ot az átméretezés okozta, valószínű, de nem bizonyított.
 
 ## Következő lépések
-1. Telefonos napló a v8.69-ről: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
+1. Telefonos napló a v8.70-ről: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
 2. Ha a hazaérkezés még akad: az épületek (4,4 millió képpont) és a daru (2,5 millió) forrásképének első feltöltését kell szétbontani.
 3. Ha már sima: a háttérből való visszatérés, a v8.67 változása után újramérve.
 4. Később: a vonat képei (30–40 ms), a műhely és a csarnok forrásképének első feltöltése (45–65 ms), a `render/yardback.js` „Depó” táblája (0,75 millió képpont).
 
-## v8.69 (munkaág: `claude/elegant-noether-n7mx4x`, benne a v8.68)
+## v8.70 (munkaág: `claude/elegant-noether-n7mx4x`, benne a v8.69, az ÁLL gomb)
 - Az érclapok kicsomagolva várnak (`ORB.keep`): a fő szálon fúrás közben kibontott képek ideje 118 / 140 / 223 helyett 41 / 40 / 113 ms (3–3 futás), a maradék a fej képe. Részletek: `docs/TERV_medvecore.md` vége.
 - Ugyanez a gép szintképeire (`MSK.px`, `MSK.wait`): szintváltáskor 97–98 helyett 0 ms, 14 helyett 8 új gépkép (3–3 futás).
 

@@ -8,6 +8,8 @@ W.DRIVEDATA=F({
  // v8.10: álló helyzetből mindig lassan indul (gombbal, billentyűvel, térképről is): a szorzó V0-ról a fokozatig nő, k' = A0 + A1·k (1/s); lassításnál DEC (1/s)
  // UP_S: ennél hosszabb lépésnél (felzárkózás) nincs gyorsulási szakasz
  START:F({V0:.02,A0:.05,A1:.6,DEC:1.6,UP_S:.5}),
+ // v8.69: ÁLL gomb – a szorzó egyenletesen nullára csökken (1/s): a 3. fokozatból 0,9 s, a 2.-ból 0,5 s
+ BRAKE:F({DEC:1.9}),
  DRAG_K:.3,          // a méterenkénti fogyasztás növekedése a rendesnél gyorsabb menetben: 1 + DRAG_K·(k² − 1)
  // föld alatti kanyar: a fokozat sugara, m (enyhe, közepes, szűk). A legszűkebb a csuklós gép határa (data/grid.js R_TIGHT_M)
  TURN_R:F([36,18,9]),
