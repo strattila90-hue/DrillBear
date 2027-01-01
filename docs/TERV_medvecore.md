@@ -1,6 +1,6 @@
 # TERV – MedveCore (`MCORE`): mérés, keret, gyorsítás
 
-**Állapot:** az 1. lépés (mérés) kész, a 2. lépés (vékony keret) elkészült, a 3. lépés jóváhagyásra vár. Az ág a v8.48-ra épül, kiadás még nem készült belőle.
+**Állapot:** az 1. lépés (mérés), a 2. lépés (vékony keret) és a napló kiegészítése kiadva. A 3 (c) foglaláscsökkentés első része a v8.56-ban (lásd a dokumentum végén).
 
 ## Röviden
 - **Az átlagos képkocka jó.** A telefonon 106 fps a tartós játék és 120 fps a Depó.
@@ -232,3 +232,18 @@ A `docs/medvecore/` készen áll, a játékba nincs bekötve. A 2. lépés után
 - **telefonos napló v8.47-en:** a mostani napló v8.46-os, több akadása azóta megszűnhetett;
 - telefonos (c) mérés 2000–3000 km mélyen: a gép sütése ott a legnagyobb gyanúsított;
 - telefonos napló a 0. tétellel (kiadás után): ez nevezi meg a most ismeretlen akadásokat.
+
+## 3 (c) eredménye (v8.56)
+Néma mód, 26 mp bemelegítés, 3–3 futás, a régi (v8.55) és az új egymás mellett mérve.
+
+| Jelenet | Előtte (KB / képkocka) | Utána |
+|---|---|---|
+| Fúrás, 700 m | 172–176 | 110–113 (−36%) |
+| Fúrás, 3000 km | 193–200 | 114–115 (−41%) |
+
+- **Törmelékrajz** (`js/grind.js`, `render/crush.js`): a helyek képkockánként egyszer kiszámolt átalakításból jönnek (`mat`), a `V.lw` pontonkénti hívása nélkül. 2,2 millió rajzművelet összevetve: a legnagyobb eltérés 10⁻¹² képpont.
+- **Részecskeszínek** (`js/gfxfx.js` `prem`, `upTint`, `tintTo`): a Pixi 7.4.3 színszámítása egész számokkal, bitre azonosan. Más Pixi-kiadásnál újra ellenőrizendő (`tests/alloc856.js` jelzi).
+- **Barlangmag** (`js/caves.js` `seed`): érvényes magnál nem építi újra az `S.geo`-t.
+- A JS-idő a szóráson belül azonos: a nyereség a ritkább szemétgyűjtés.
+- **A mérés buktatója:** a foglalás a játék indulása után kb. 35 mp-ig a duplája is lehet, amíg a V8 le nem fordítja a forró függvényeket. Rövid bemelegítéssel mért számot ne vess össze hosszúval.
+- **Nyitott:** a `drawF` bájtkódja 73,7 KB, a V8 pedig 61,4 KB fölött nem fordít a legfelső fokozatra (TurboFan), ezért végig a középsőn (Maglev) fut. Szakaszokra bontása külön tervet és jóváhagyást igényel.
