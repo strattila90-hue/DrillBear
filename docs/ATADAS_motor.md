@@ -3,7 +3,8 @@
 Állapot: 2027. január 1.; a motor utolsó kiadása v8.70 (`drillup-v406`). Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
 
 ## Hol tart
-- Élő verzió a weben és az appban: **v8.70**, gyorsítótár `drillup-v406`. A következő szabad szám: v8.71 / `drillup-v407` (kiadás előtt ellenőrizni; más beszélgetés is adhat ki).
+- A `main`-en a **v8.70** van (`f24ec3b4`, `drillup-v406`), teljes tesztsora 2521 sikeres, 0 hiba. **Kiadva 2027. január 1-jén még nem volt:** a GitHub Actions el sem indult („account is locked due to a billing issue”), ezért a weben és az appban a v8.69 (`v8.69-b325`) maradt. A zárolás feloldása után a két futást újra kell indítani: Web release `53172710712`, Mobile build `53172710680` (`gh api -X POST repos/strattila90-hue/drillbear/actions/runs/<szám>/rerun-failed-jobs`). Ha közben újabb commit kerül a `main`-re, annak a kiadása ezt is viszi.
+- A következő szabad szám: v8.71 / `drillup-v407` (kiadás előtt ellenőrizni; más beszélgetés is adhat ki).
 - A v8.67 érinti a nyitott pontokat: új a háttérből való visszatérés (`js/revive.js`), a rögzített daru, a műhelyállás és az önálló felállás. Ezek teljesítményét a motor oldaláról még senki nem mérte, a lenti számok mind régebbi verzióból valók.
 
 ## Az utolsó kiadások
