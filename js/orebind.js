@@ -13,6 +13,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('orebind');
 const OD=W.ORESDATA,P=OD.POCKET,N=P.VIS_MAX,NP=P.PIECE_MAX,VN=OD.VEIN,SUB=P.SUB|0;
+const LOOK_M=600,LOOK_MS=1000,HOLD_MS=2e4;// a kicsomagolt lapokhoz: ennyi métert néz le és föl, ennyi időnként, és ennyi ideig tartja meg a már nem kellő lapot
 /* determinisztikus 0…1 szám a zseb azonosítójából és a szakasz sorszámából (melyik kép, merre tükrözve) */
 function hv(id,k){let h=Math.imul(id^0x9e3779b1,0x2c1b3c6d)^Math.imul(k+7,0x297a2d39);h^=h>>>15;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return(h>>>0)/4294967296}
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
@@ -106,12 +107,22 @@ const ORB={ref:null,set:null,sd:12345,sdT:-1e9,msgT:0,acN:'',acK:0,acL:0,acT:0,
  // ---- képek ----
  load(){if(ORB.img.length||typeof Image==='undefined')return;for(let a=0;a<VN.ATLAS.length;a++){const im=new Image();im.decoding='async';im.onload=()=>{ORB.ld++};im.onerror=()=>{};im.src=VN.ATLAS[a];ORB.img.push(im)}},
  ok(){return ORB.ld>=VN.ATLAS.length},
+ /* Kicsomagolt lapok: a böngésző a kb. 30 mp-ig nem rajzolt képet eldobja, és a következő rajznál a fő szálon bontja ki újra (mérve 28–35 ms laponként, fúrás közben).
+    Ezért a közeli rétegek lapjai (általában egy-kettő, laponként 4 MB) a háttérszálról kész másként (IMGB) várnak; HOLD_MS-sel azután, hogy már nem kellenek, felszabadulnak.
+    sheets(d, v): bitenként, mely lapok kellenek d mélység körül, ha a gép másodpercenként v métert halad; sh(a): amivel rajzolni kell */
+ bm:[null,null,null,null],bt:new Float64Array(4),bq:new Uint8Array(4),bn:0,bd:0,
+ sheets(d,v){let m=0;const a=Number.isFinite(v)?d+2*v:d;for(let i=0;i<4;i++){const z=i===0?d:i===1?d-LOOK_M:i===2?d+LOOK_M:a,l=W.PK&&PK.ok&&Number.isFinite(d)&&d>=0?PK.layer(Math.max(0,z)):-1,B=l>=0?PK.BY[l]:null;if(B)for(let j=0;j<B.ix.length;j++)m|=1<<(B.ix[j]>>3)}
+  try{const k=S.ot?ORB.byName.get(S.ot.o):undefined;if(k!==undefined)m|=1<<(k>>3)}catch(e){}return m},
+ sh(a){return ORB.bm[a]||ORB.img[a]},
+ keep(t){if(t-ORB.bn<LOOK_MS&&t>=ORB.bn)return;ORB.bn=t;let d=0;try{d=S.depth}catch(e){return}const m=ORB.ok()&&!ORB.ptex&&W.IMGB&&IMGB.ok()?ORB.sheets(d,d-ORB.bd):0;ORB.bd=d;
+  for(let a=0;a<VN.ATLAS.length;a++){if(m>>a&1){ORB.bt[a]=t;if(!ORB.bq[a])ORB.ask(a)}else if(ORB.bq[a]&&t-ORB.bt[a]>HOLD_MS){ORB.bq[a]=0;const b=ORB.bm[a];ORB.bm[a]=null;if(b)b.close()}}},
+ ask(a){const im=ORB.img[a];ORB.bq[a]=1;IMGB.get(im).then(b=>{if(ORB.bq[a]&&!ORB.bm[a]&&ORB.img[a]===im)ORB.bm[a]=b;else b.close()},()=>{})},
  // Canvas2D (a Pixi-világ nélkül): a világ-kontextusban (1 m = K képpont, a kamera: cx, cy, rx, ry)
  c2d(x,cx,cy,rx,ry,K,w,h){if(!ORB.ok()||!(K>0))return 0;const n=ORB.vis(rx-cx/K,rx+(w-cx)/K,ry-cy/K,ry+(h-cy)/K,K),CW=VN.W,CH=VN.H;
   /* v7.14: legalacsonyabb minőségen (THEMEDATA.LOQ) a zseb nagyobb – a felskálázott képen is kiemelkedik */
   const LQ=W.THEME&&THEME.lo&&THEME.lo()?W.THEMEDATA.LOQ:null,zf=LQ?LQ.POCK:1;
   for(let q=0;q<n;q++){const o=ORB.VO[q],u0=ORB.V0[q],uw=ORB.V1[q]-u0,bw=ORB.VW[q]*K*zf,bh=ORB.VH[q]*K*zf,X=cx+(ORB.VX[q]-rx)*K,Y=cy+(ORB.VD[q]-ry)*K,cv=W.HILL?HILL.cov(ORB.VX[q],ORB.VD[q],ORB.VH[q]*.5):1;if(!(cv>0))continue;/* v8.34: a domboldalon a levegőbe kerülő darab nem látszik */
-   x.save();if(cv<1)x.globalAlpha*=cv;x.translate(X,Y);x.rotate(ORB.VA[q]);if(ORB.VF[q]<0)x.scale(1,-1);x.drawImage(ORB.img[o>>3],(ORB.VT[q]+u0)*CW,(o&7)*CH,uw*CW,CH,(u0-.5)*bw,-bh*.5,uw*bw,bh);x.restore()}return n},
+   x.save();if(cv<1)x.globalAlpha*=cv;x.translate(X,Y);x.rotate(ORB.VA[q]);if(ORB.VF[q]<0)x.scale(1,-1);x.drawImage(ORB.sh(o>>3),(ORB.VT[q]+u0)*CW,(o&7)*CH,uw*CW,CH,(u0-.5)*bw,-bh*.5,uw*bw,bh);x.restore()}return n},
  /* v7.10: fényudvar a sötétség fölött (index.html, a fények után, „lighter” keveréssel): a távoli, kis zseb is kivehető.
     Erőssége a zseb képének méretével halványul (közelről csak enyhe); nem villog. Nincs foglalás:
     a meleg folt egyszer készül (gsp). */
@@ -139,4 +150,5 @@ ORB.excl=function(x,d){try{if(W.LAVA&&LAVA.where(x,d))return true}catch(e){}
 try{if(W.PK&&PK.setExcl)PK.setExcl(ORB.excl)}catch(e){}
 ORB.load();
 W.ORB=ORB;
+if(W.on)W.on('frame',()=>ORB.keep(Date.now()));
 })(typeof window!=='undefined'?window:globalThis);

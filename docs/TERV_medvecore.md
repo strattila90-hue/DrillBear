@@ -285,3 +285,17 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **A gép körvonal-vászna** is négyszer váltott méretet; most csak 600 rajznyi tartós túlméret után zsugorodik: 4 helyett 1 (az első növekedés).
 - **Korlát:** hogy a 104 ms-ból mennyi volt ez, azt csak a következő telefonos napló mutatja meg.
 - **Még nyitott:** az épületek és a daru forrásképének első feltöltése (4,4 és 2,5 MP egy-egy képkockában, még a föld alatt), a visszatérés háttérből.
+
+## v8.70 – az érclapok és a gép szintképei kicsomagolva várnak
+
+**Új mérési mód** (`tools/perf/gpu.js`): a korábbi eszközök processzoros vásznat kaptak, ott a képek kibontása és feltöltése nem látszik. Ablakos Chromium Xvfb-kijelzőn, SwiftShader-Vulkannal, ugyanazt a videokártyás rajzutat járja, mint a telefon. Mérvadó a fő szál processzorideje; a kirajzolás ideje itt nem az.
+
+- **Ok:** a böngésző a kb. 30 mp-ig nem rajzolt képet eldobja, és a következő rajznál a fő szálon bontja ki újra. Az érclapoknál (`vein_*.webp`, 1,05 MP) ez fúrás közben történt, minden felszíni kitérő után újra.
+- **Most** (`ORB.keep`, `js/orebind.js`) a közeli rétegek lapjai a háttérszálról, kicsomagolva várnak. Lapkibontás a fő szálon (`tools/perf/veins.js`, 12 mp fúrás – 33 mp felszín – 12 mp fúrás; 3 500 000 m kétszer, 900 000 m egyszer), a 20 ms-nál hosszabbak: előtte 3 / 4 / 7 darab, együtt 118 / 140 / 223 ms; utána 1 / 1 / 3 darab, 41 / 40 / 113 ms. A maradék mind a fej képe, érclap nincs köztük.
+- **Kép:** a videokártyás úton képpontra azonos. Videokártya nélküli böngészőben a felénél kisebbre rajzolt darab kicsit szemcsésebb (szabad szemmel alig látszik).
+- **Ára:** laponként 4 MB memória, egyszerre általában egy-két lap; 20 mp-cel azután felszabadul, hogy már nem kell.
+- **Mérve, de nem játék közben akaszt:** a műhely, a csarnok és az ég képeinek WebGL-feltöltése (20–135 ms) a menü takarásában fut le.
+- **Szintváltás** (fejlesztés megvétele; `tools/perf/skins.js`, két szintváltás, 3–3 futás): kibontás a fő szálon 97 / 98 / 97 helyett 0 / 0 / 0 ms; a gép új képe 14 helyett 8-szor készül, mert a töltődés alatt az előző szint képe marad, a fölösleges átszínezés elmarad. Lassú letöltésnél eddig ilyenkor a régi, színezett gép villant fel: a test, a páncél, a fémszín és a motor fénye most a `MSK.hull()` szerinti, látszó szintet követi. A test, a fej, a kúp, a hornyok és a páncél képe három szinten, mindkét rajzúton képpontra azonos.
+- **Az `img.decode()` nem segít:** a rajz utána is a fő szálon bontja ki a képet.
+- **Még nyitott:** hazaérkezéskor az épületek és a daru forrásképének feltöltése (itt 10,6 és 8,2 ms), a Depó gépképének visszaolvasása (`getImageData`, a videokártya sorára vár), a vonat képei. A sorrendet a v8.70-es telefonos napló dönti el.
+

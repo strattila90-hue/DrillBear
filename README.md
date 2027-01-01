@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.70 – smoother drilling
+- **No more recurring stutter while drilling.** After a longer break at the surface the browser had to unpack the ore pictures again in the middle of drilling. Now they are prepared in the background.
+- **Smoother upgrades.** When you buy new armor or a new drill head, the machine changes its look without a hitch, and the old look stays until the new one is ready.
+- The picture is exactly the same as before.
 ## What's new in v8.69 – one press to stop
 - **STOP button.** While the machine rolls on the surface, the UP button turns into a red STOP button. One press brakes the machine from any gear to a standstill, with a visible nod; then the button is UP again. Space and X do the same on a keyboard.
 - **Queue the next move.** Press a direction while braking and the machine sets off that way once it has stopped.

@@ -20,7 +20,7 @@ function put(x,n,dx,dy){const p=P[n];x.drawImage(BM||IM,p[0],p[1],p[2],p[3],p[4]
 const PBD=W.PBD={off:false,ver:0,miss:0,D,
  // a szint festett képe, ha használható (a régi, kisebb testkép nem az)
  src(){if(!D.ON||PBD.off||!W.MSK)return null;const l=lv(),b=l<0?null:MSK.img('b',l);return b&&b.width===Math.round(I[2]*Q)&&sheet()?b:null},
- on(){const G=W.GMACH,B=W.MBK;return!!(B&&G&&G.want&&G.want()&&B.can()&&W.TBM&&TBM.on&&TBM.on()&&!(Math.abs(W._jph||0)>1e-3)&&PBD.src())},
+ on(){const G=W.GMACH,B=W.MBK;return!!(B&&G&&G.want&&G.want()&&B.can()&&W.TBM&&TBM.on&&TBM.on()&&!(Math.abs(W._jph||0)>1e-3&&!(W.JSK&&JSK.on()))/* csuklóban a JSK két darabban teszi ki a kész képet */&&PBD.src())},
  /* a kész gépkép s léptékben (px/m), p képpont ráhagyással a g vászonra; flip: balra néző gépen a feliratok visszafordítva; dq: a sár foka (0…1) */
  paint(g,s,p,flip,dq){const c=cvs(PBD.src()),w=I[2]*s,h=I[3]*s;if(!c)return false;g.drawImage(c,p,p,w,h);
   if(flip)for(let i=0;i<D.TEXT.length;i++){const t=D.TEXT[i];g.save();g.translate((t[0]-I[0]+t[2])*s+p,(t[1]-I[1])*s+p);g.scale(-1,1);g.drawImage(c,(t[0]-I[0])*Q,(t[1]-I[1])*Q,t[2]*Q,t[3]*Q,0,0,t[2]*s,t[3]*s);g.restore()}
