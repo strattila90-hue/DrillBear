@@ -11,6 +11,7 @@ W.ERECTDATA=F({
  NEAR:4,ROLL_A:.62,  // v8.72: emelés közben a lánctalp a gép alá gurul: a talp álló gépnél ennyire van a forgáspont mögött (gép-m); a gurulás ekkora szögnél indul (rad)
  FT_MIN:4.7,         // lejtőn a lánctalp közepe legalább ennyivel a forgáspont mögött áll: a gép alá nem csúszhat
  FAR:F([.1,-.2]),    // a hátrébb álló, második henger eltolása a képen (data/undercarriage.js D3: a mélység ferdén látszik), gép-m
+ GAP:.35,             // ennél közelebb a géptesthez a lánctalp és a henger rajza a test vonalához vágva készül, gép-m (a henger fél vastagsága)
  MOUTH:1.2,          // az akna teteje a testen: a henger fölötte nem látszik (data/undercarriage.js BAY_Y)
  // a hátsó lánctalp: közepe a testen, a tengelye behúzva és kiengedve (data/undercarriage.js), a talpa a tengely alatt
  BOG:F({A:-9.025,IN:1.13,CY:1.55,R:.6}),

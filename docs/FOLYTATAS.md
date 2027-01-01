@@ -9,6 +9,7 @@ Emlékeztető a tulajdonosnak és a következő munkamenetnek. Frissítve: 2027.
 | Hol | Melyik verzió él | Miért |
 |---|---|---|
 | fő ág (`main`) | **v8.71** (festett géptest) | fent van |
+| munkaág (`claude/focused-euler-o13kh0`) | **v8.72** (láncos megfogás, hátsó futómű) | kész, a tulajdonos engedélyére vár a fő ágra |
 | `strattila90-hue.github.io/DrillBear` | a `main` tartalma | a GitHub Pages a zárolás alatt is frissül (tesztek nélkül!) |
 | `drillbear.vercel.app` | v8.69 (ÁLL gomb) | az `elo` ágat a „Web release” lépteti, az nem indul |
 | Android-app, letölthető APK | v8.69 (b325) | a „Mobile build” nem indul |
@@ -38,21 +39,18 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 1. ÁLL gomb | kész, v8.69 |
 | 2. Együtt mozgó test | kész, v8.69 |
 | 3. Festett géptest | kész, v8.71 |
-| **4. Láncos megfogás** (heveder helyett) | **ez a következő** |
-| **5. Hátsó futómű pontos behúzása** | a 4. után, ugyanabban a kiadásban |
-| 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | utána; a történetek szövegét a tulajdonos hagyja jóvá |
+| 4. Láncos megfogás (heveder helyett) | kész, v8.72 |
+| 5. Hátsó futómű pontos behúzása | kész, v8.72 |
+| **6. Új Műhely-lap** (mindig a lógó gép, neon kiemelés) | **ez a következő**; a történetek szövegét a tulajdonos hagyja jóvá |
 | 7. Sűrített levegős fúvókák | utolsó; előbb képes terv kell, jóváhagyásra |
 
-### Kidolgozott számok a 4–5. tervhez (gépméter; x előre, y lefelé)
-- **Himba és fülek:** a két emelőfül x = −13,98 (fargyűrű) és −1,9 (orrgyűrű); a rácsos gerenda félhossza 5,35, magassága 4,55, a horog fölötte 6,6.
-- **A futómű útja felálláskor** (csap `PIN` = [−10,9; 1,42], akna x −11,85…−5,95, y 1,2…1,78; a talpcsap a lánctalp közepétől +1,43 / +0,18):
-  1. a lánctalp a gép alá gurul, a talp távolsága 7,6 → 3,45 m;
-  2. a hengerekhez hajlik, két retesz rögzíti: (−0,42; 3,45; −90°) → (−2,3; 3,15; θ) → (−8,25; 2,83; θ), θ = atan2(b − 1,42; a + 10,9);
-  3. a csap körül, 3,0 m-es sugáron (hypot(2,65; 1,41)) bicskaként csukódik az aknába, θ → 0;
-  4. bezár az aknaajtó, a lámpa zöld. Az eddigi ~1 helyett ~2 mp; lefekvéskor visszafelé, lejtőn és félbeszakítva is jónak kell lennie.
-- **Érintett fájlok:** `render/shopbay.js`, `data/shopbay.js`, `render/gantry.js`, `data/bay.js`, `tools/bay/render.py` (lánc, fül); `core/physics/erect.js`, `data/erect.js`, `js/hyd.js`, `render/erector.js`, `render/undercarriage.js` (futómű).
-- A 3D-modell (`medve/`) is kapjon emelőfüleket, hogy ugyanaz a gép legyen mindenhol.
+### A 6. tervhez (új Műhely-lap)
+- A Műhely élő jelenete megvan (`render/shopbay.js`, `WBAY.live()`): a gép a láncokon lóg, a daru elülső kerete nem takar. Erre kell a kiválasztott rész neon körvonala.
+- Alatta hét kis kép, majd három lap: Fejlesztés, Működése, Története. 360×640-en is görgetés nélkül, 12 nyelven.
+- A raktárnál a hajtogatott tér magyarázata (14 m³ kívül, belül a 7. szinten 241 m³).
+- **A történetek végleges szövegét előbb meg kell mutatni a tulajdonosnak.** A javaslat kész: `docs/SZOVEG_muhely.md` (alkatrészenként Működése és Története); jóváhagyás után kell a 11 nyelvre lefordítani.
 
 ### Kisebb tartozások
+- A 3D-modellen (`medve/`) még nincsenek emelőfülek: x = −13,975 és −1,74 gép-m, a tetőtől 39,5°-ra, a csap sugara 2,32 gép-m (`tools/paint/render.py` `lugs()`).
 - A filmek, a főmenü, a tervlapok és a Műhely kis ikonjai még a v8.71 előtti gépet mutatják.
 - A festett gép valódi telefonon még nincs kipróbálva (sebesség, színek).

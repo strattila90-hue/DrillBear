@@ -25,7 +25,7 @@ const ERR={
   const q=D.FAR,dx=p[4]*q[0]+p[10]*q[1],dy=p[5]*q[0]+p[11]*q[1];x.save();x.transform(p[8],p[9],p[10],p[11],p[2],p[3]);I.put(x,'brk',0,0,I0.LUG,1);x.restore();ERR.cyl(x,p[0]+dx,p[1]+dy,p[2]+dx,p[3]+dy,m,1,f);ERR.cyl(x,p[0],p[1],p[2],p[3],m,0,f);x.restore()},
  // a talaj (a bázison a sín teteje) magassága a képen
  gy(V,X){const y=HYD.gy(V,X);if(!W.HILL||!HILL.V)return y;const m=V.rx+(X-V.cx)/V.K,d=HILL.V(m)-HILL.E(m);return Number.isFinite(d)?y-d*V.K:y},
- m:{a:1,b:0,c:0,d:1,e:0,f:0},o:new Float64Array(3),
+ m:{a:1,b:0,c:0,d:1,e:0,f:0},o:new Float64Array(3),/* a lánctalp rajzának fél hossza és fél magassága a távolabbi láncsorral együtt (data/undercarriage.js D3) */hl:(UB.U[0].xf-UB.U[0].xr)/2+D.BOG.R+(UB.D3.FAR+UB.D3.W)*UB.D3.KX,hh:D.BOG.R+(UB.D3.FAR+UB.D3.W)*UB.D3.KY,
  /* a képernyő átvált a test gép-métereire: a nulla pont és a két tengely a P0-ból */
  body(x){const p=P0;x.transform(p[8],p[9],p[10],p[11],p[6],p[7])},
  // ahol a lánctalp és a hengerek látszanak: a test alatt és az akna nyílásában (CL: a kivágás sarkai a test rendszerében)
@@ -47,7 +47,7 @@ const ERR={
   // a kivilágított akna
   if(I&&I.ok()&&u<1){x.save();ERR.body(x);x.globalAlpha*=g;I.put(x,'akna',b0[0],U.BELLY,1);x.restore()}
   // a lánctalp: a gép-méterek mátrixa úgy, hogy a talpcsap (X, Y)-ba kerüljön
-  x.save();ERR.clip(x);const t=x.getTransform?x.getTransform():null,dk=t?t.a:1,e0=t?t.e:0,f0=t?t.f:0,fa=D.FOOT[0],fb=B.CY+HY;M.a=c*dk;M.b=n*dk;M.c=-n*s*dk;M.d=c*s*dk;M.e=(X-c*fa+n*s*fb)*dk+e0;M.f=(Y-n*fa-c*s*fb)*dk+f0;R.bogie(x,M,ERR.nest);x.restore();
+  x.save();if(!E.free(o,b0[0],b0[1],U.BELLY,ERR.hl,ERR.hh))ERR.clip(x);/* a kivágás drága: csak ha a lánctalp a testhez ér */const t=x.getTransform?x.getTransform():null,dk=t?t.a:1,e0=t?t.e:0,f0=t?t.f:0,fa=D.FOOT[0],fb=B.CY+HY;M.a=c*dk;M.b=n*dk;M.c=-n*s*dk;M.d=c*s*dk;M.e=(X-c*fa+n*s*fb)*dk+e0;M.f=(Y-n*fa-c*s*fb)*dk+f0;R.bogie(x,M,ERR.nest);x.restore();
   // az akna ajtaja és kerete a lánctalp előtt; a jelzőlámpa
   x.save();ERR.body(x);const du=E.door(u),H=U.BELLY-U.BAY_Y;if(du>U.OPEN_A)R.door(x,0,b0[0],bw,H,du);R.rim(x,b0[0],bw,H);ERR.lamp(x,'lamb',g*(.35+.65*ss(Math.abs(Date.now()/D.LAMP.BLINK_MS%2-1))));x.restore()}
 };

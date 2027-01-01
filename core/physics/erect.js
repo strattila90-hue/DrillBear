@@ -49,6 +49,8 @@ const ERC={
  bog(u,a0,b0,t0,o){u=fin(u)?cl(u,0,1):0;const T=SW.T,P=D.PIN,S0=cl(SW.S0+(a0+D.FOOT[1])*SW.UPH,SW.S_MIN,SW.S0);/* emelkedőn a talaj magasabban van: a lánctalp is feljebb reteszel */
   if(u<T[0]){const v=u/T[0],s=ss(v);o[0]=a0+(P[0]+S0*Math.cos(SW.A0)-a0)*s;o[1]=b0+(P[1]+S0*Math.sin(SW.A0)-b0)*s;o[2]=t0+(SW.A0-AE-t0)*ss((v-SW.TILT)/(1-SW.TILT));return o}
   const v=ss((u-T[0])/(T[1]-T[0])),w=ss((u-T[1])/(T[2]-T[1])),r=S0+(RS-S0)*v,h=SW.A0+(SW.A1-SW.A0)*v+(AE-SW.A1)*w;o[0]=P[0]+r*Math.cos(h);o[1]=P[1]+r*Math.sin(h);o[2]=h-AE;return o},
+ /* igaz, ha a lánctalp és a hengerek a has vonala alatt vannak (a hengerek csak az akna nyílásán, n0…n1 közt lépnek ki): ilyenkor a rajzot nem kell a testhez vágni. o: bog() eredménye; hl, hh: a lánctalp rajzának fél hossza, fél magassága */
+ free(o,n0,n1,belly,hl,hh){const s=Math.sin(o[2]),c=Math.cos(o[2]),hx=D.FOOT[0]-BD.A,hy=BD.R-D.FOOT[1],P=D.PIN,x=P[0]+(o[0]-P[0])*(belly-P[1])/Math.max(1e-6,o[1]-P[1]),g=D.GAP;return o[1]-hx*s-hy*c-Math.abs(s)*hl-Math.abs(c)*hh>belly+g&&x>n0+g&&x<n1-g},
  // a hátsó akna ajtaja a behúzás u részénél: 0 nyitva … 1 zárva
  door(u){return ss((fin(u)?u:0)-SW.T[2]>0?(u-SW.T[2])/(1-SW.T[2]):0)},
  /* a művelet állása az idő x részénél; k: a lánctalp mozgásának (ki- vagy behúzás) része az időből. A többi szakasz arányosan osztozik a maradékon */

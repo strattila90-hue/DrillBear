@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.72 – chains and a track that folds away
+- **The crane lifts with chains.** In the workshop bay a steel lattice beam hangs on the hook, and two chains run to lifting eyes welded to the machine's own steel rings. The straps around the body are gone, and nothing stands in front of the machine any more.
+- **The rear track folds in the way a real one would.** While the machine pushes itself upright, the track rolls in under it. Then it swings in line with the two cylinders, locks, rides up with them and closes like a pocket knife into its lit bay. The door shuts and the lamp turns green. Lying down, the same steps run backwards.
+- It works on slopes too, and you can change your mind half way: the track turns back from where it is.
+
 ## What's new in v8.71 – a painted machine
 - **A hand-painted look.** The body of the machine is now one painted picture on each of its ten levels: worn copper, riveted steel, a ladder, a nameplate, a caged gas tank. Nothing on it looks drawn by code any more.
 - **Only what moves, moves.** The gears turn, the auger carries, the engine and the mast rise out of the roof, the headlight pops up, the door swings open – all painted in the same style.

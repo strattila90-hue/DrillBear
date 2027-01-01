@@ -7,8 +7,8 @@ Mind a hat tervet a tulajdonos képek alapján jóváhagyta (2027. január 1.). 
 | 1 | **ÁLL gomb:** a felszínen, menet közben a szürke FEL helyén piros ÁLL; egy nyomás, rövid, látható fékezés | 1. |
 | 2 | **Együtt mozgó test:** bólintáskor a gáztartály, a tetőlemezek és az orr lámpái a testtel dőlnek | 1. |
 | 3 | **Festett géptest:** sík, festett oldalkép, mind a 10 szinten; nem kódrajz, nem 3D | 2. – kész (v8.71) |
-| 4 | **Láncos megfogás:** rácsos gerenda, két lánc, a gép acélgyűrűire hegesztett emelőfülek; heveder nincs, a daru elülső kerete nem takar | 3. |
-| 5 | **Hátsó futómű behúzása:** a két emelőhenger végig vezeti a lánctalpat, retesz, párhuzamos felhúzás, bicskaként csukódás, ajtó, zöld lámpa | 3. |
+| 4 | **Láncos megfogás:** rácsos gerenda, két lánc, a gép acélgyűrűire hegesztett emelőfülek; heveder nincs, a daru elülső kerete nem takar | 3. – kész (v8.72) |
+| 5 | **Hátsó futómű behúzása:** a két emelőhenger végig vezeti a lánctalpat, retesz, párhuzamos felhúzás, bicskaként csukódás, ajtó, zöld lámpa | 3. – kész (v8.72) |
 | 6 | **Új Műhely-lap:** mindig a lógó gép látszik, a kiválasztott rész neonfénnyel kiemelve; alatta Fejlesztés, Működése, Története | 4. |
 | 7 | **Sűrített levegős fúvókák** (a tulajdonos ötlete, 2027. január 1.; a hat terv után, előtte képes terv jóváhagyásra) | 5. |
 
@@ -51,3 +51,24 @@ A bólintás (`SUSPB.al`) csak a sütött testet forgatja, a külön rajzolt ré
 - **Mérés** (szoftveres rajz, v8.70 és v8.71 felváltva): felszínen 81,6 → 69,0 ms képkockánként (−15%); 300 m mélyen 180,9 ↔ 180,3 ms, nincs mérhető különbség, mert ott a kőzet rajza a meghatározó.
 - **Betöltés:** a test és az alkatrészlap megérkezéséig a régi gép látszik; a Depó és a Műhely képe a megérkezéskor magától újrasül (`DRIG.k`).
 - **Még a régi gép látszik:** filmek, főmenü, tervlapok, a Műhely kis ikonjai.
+
+---
+
+## 3. kiadás: láncos megfogás és a hátsó futómű (v8.72)
+
+### A) Láncos megfogás
+- **Emelőfülek** a far- és az orrgyűrűn, a páncél képére festve (`tools/paint/render.py` `lugs()`), minden szinten ugyanaz a kovácsolt acél: x = −13,975 és −1,74 gép-m.
+- **Himba és lánc** renderelt kép (`tools/bay/render.py` `c_bar`, `c_chain`); a láncok a fülekhez fordulnak, 0,35 s alatt feszülnek meg (`WBAYC.grip`), csak utána emel a daru.
+- Teher nélkül a horog a gép mögött lóg; a Műhely élő képén a daru elülső kerete kimarad.
+
+### B) A hátsó futómű behúzása
+A test rendszerében (a = hosszirány, b = kifelé), `u` = 0…1, 2,2 s alatt (kiengedés 1,7 s):
+1. **Alágurulás** emelés közben: a talp távolsága a forgásponttól 7,6 → 4 gép-m, 0,62 rad-tól lágyan.
+2. **Retesz** (u = 0,3): a henger 9 gép-m hosszú, 0,3 rad-ra áll ki; a lánctalp a hengerekkel párhuzamos. Emelkedőn feljebb reteszel.
+3. **Fölhúzás** (u = 0,66): a henger 3,3 gép-m-re húzódik össze, közben 0,52 rad-ig nyílik, hogy a lánctalp elférjen a nyakgyűrű mellett.
+4. **Bicska** (u = 0,88): állandó sugárral a felső csap körül, az aknába.
+5. **Ajtó**, utána zöld lámpa 1,2 s-ig; az alsó pajzs és tolólap csak ezután feszül ki.
+
+**Ellenőrizve** (`tests/v872.js`): a lánctalp sosem metszi a testet és a talajt, nincs ugrás síkon és lejtőn, a henger a saját határai közt marad, félbeszakítva onnan folytatja, ahol tart.
+
+**Mérés** (szoftveres rajz, v8.71 és v8.72 felváltva, ms képkockánként): guruló gép 67,7 → 66,6; emelés 64,3 → 63,2; behúzás 62,9 → 62,3; a Műhely élő képe 64,1 → 62,7; a daru alatt 74,8 ↔ 75,7 (a szóráson belül). A lánctalp rajzát csak akkor vágja a test vonalához, ha odaér (`ERC.free`), mert a kivágás a drága.
