@@ -1,3 +1,6 @@
+# FIGYELEM – GitHub Actions költség: a fiók számlázási okból zárolt, a költségkeret 0 USD. A zárolás alatt itt semmi nem fut.
+# Szabályok: timeout-minutes legfeljebb 20; új push leállítja a régi futást; APK csak v* címkére vagy kézi indításra;
+# macOS- és Windows-gép csak ha muszáj. Részletek: README, „GitHub Actions költség”.
 # A teljes tesztsor (node check.js + tests/run.js). A „Mobile build” és az „Itch build” ezt hívja meg: ha egy teszt is hibás,
 # nem készül csomag és kiadás. Pull requestre és kézzel (Actions → "Tests" → Run workflow) is fut.
 name: Tests
@@ -6,9 +9,15 @@ on:
   workflow_call:
   workflow_dispatch:
   pull_request:
+    paths-ignore: ['**.md', 'docs/**']
 
 permissions:
   contents: read
+
+# a hívó neve is benne van, hogy a három kiadó feladat ne egymás tesztjét állítsa le
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   run:
