@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.69 – one press to stop
+- **STOP button.** While the machine rolls on the surface, the UP button turns into a red STOP button. One press brakes the machine from any gear to a standstill, with a visible nod; then the button is UP again. Space and X do the same on a keyboard.
+- **Queue the next move.** Press a direction while braking and the machine sets off that way once it has stopped.
+- **The whole body moves together.** When the machine nods on starting or braking, the gas tank, the roof plate and the lamps now tilt with the hull, and the tracks stay on the ground.
+
 ## What's new in v8.68 – a cleaner 3D machine
 - **Sharp details under the armor.** In the 3D walk-around the O₂ label, the gauges and the roof ribs no longer flicker or break into stripes, and the brackets of the steering cylinders stay in one piece.
 - **Nothing floats.** The armor ring at the tail now stands on six steel struts, and the thin gaps along the roof rails are closed.

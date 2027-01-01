@@ -13,7 +13,7 @@
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('suspbind');
 const P=()=>W.PHYSDATA,T=()=>W.THEMEDATA&&W.THEMEDATA.SUSPV;
-const RC=new Float32Array(3),MR={a:1,b:0,c:0,d:1,e:0,f:0};
+const RC=new Float32Array(3),MR={a:1,b:0,c:0,d:1,e:0,f:0},MB={a:1,b:0,c:0,d:1,e:0,f:0};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const SUSPB={cur:0,al:0,lx:NaN,on:false,hitT:0,ok:false,
  // a görgők helye a forgóvázakból (ugyanaz a képlet, mint a vart.js rajzában) – egyszer
@@ -45,6 +45,10 @@ const SUSPB={cur:0,al:0,lx:NaN,on:false,hitT:0,ok:false,
   x.translate(X0,Y0);x.rotate(ph);x.translate(-X0,-Y0);return true},
  mrot(m){const a=SUSPB.alpha();if(!a||!m)return m;const px=SUSPB.piv(),py=SUSPB.pivY(),X0=m.a*px+m.c*py+m.e,Y0=m.b*px+m.d*py+m.f,ph=(m.a*m.d-m.b*m.c)<0?-a:a,c=Math.cos(ph),s=Math.sin(ph);
   MR.a=c*m.a-s*m.b;MR.b=s*m.a+c*m.b;MR.c=c*m.c-s*m.d;MR.d=s*m.c+c*m.d;MR.e=c*(m.e-X0)-s*(m.f-Y0)+X0;MR.f=s*(m.e-X0)+c*(m.f-Y0)+Y0;return MR},
+ /* v8.69: a testhez rögzített, külön rajzolt részek (gáztartály, tetőlemezek, lámpák, ajtó, füst) leképezése: m a dőlés nélküli gépmátrix, az eredmény
+    ugyanúgy bólint, mint a festett test. Az index.html ebből adja a V.lw-t és a V.bm-et; a lánctalp nem ezt használja, a talajon marad */
+ body(m){const a=SUSPB.al;if(!m||!Number.isFinite(a)||Math.abs(a)<=1e-5)return m;const px=SUSPB.piv(),py=SUSPB.pivY(),X0=m.a*px+m.c*py,Y0=m.b*px+m.d*py,c=Math.cos(a),s=Math.sin(a);
+  MB.a=m.a*c+m.c*s;MB.b=m.b*c+m.d*s;MB.c=m.c*c-m.a*s;MB.d=m.d*c-m.b*s;MB.e=m.e+X0-MB.a*px-MB.c*py;MB.f=m.f+Y0-MB.b*px-MB.d*py;return MB},
  // a rajzhoz: az i. görgő elmozdulása (m, fel +)
  z(i){return W.SUSP&&i<SUSP.n?SUSP.Z[i]:0},
  // tetszőleges x helyen (a gép rendszerében): a görgők közt lineáris, a forgóvázak végén és a köztük lévő résben 0 (a régi rajzhoz)

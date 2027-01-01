@@ -99,7 +99,8 @@ A.bellows=function(x,b){const hx=D.HX,H=D.BEL_H,r=D.CUT_R-hx-.06,f=D.CUT_F-hx+.0
  x.strokeStyle=C.line;x.lineWidth=.07;for(let sd=-1;sd<=1;sd+=2){x.beginPath();for(let i=0;i<=8;i++){const q=b*(1-i/8),d=r+(f-r)*i/8,a=hx+d*Math.cos(q)-sd*H*Math.sin(q),y=d*Math.sin(q)+sd*H*Math.cos(q);if(i)x.lineTo(a,y);else x.moveTo(a,y)}x.stroke()}};
 /* a teljes új szerelvény a testen; tl: a test megemelése a lánctalpon (js/tbm.js) */
 /* v8.55: ha a páncél a gépen van, a kormányhengerek az ő képén vannak, itt csak a fékpofák rajzolódnak (render/jacket.js) */
-A.hw=function(x,b,tl){if(W.JKT&&JKT.up())JKT.hw(x,b,tl);else A.hw0(x,b,tl)};
+/* v8.69: a pofák, a hengerek és a csukló a testtel együtt bólintanak (js/suspbind.js) */
+A.hw=function(x,b,tl){const nod=!!(W.SUSPB&&SUSPB.alpha());if(nod){x.save();SUSPB.rotM(x)}if(W.JKT&&JKT.up())JKT.hw(x,b,tl);else A.hw0(x,b,tl);if(nod)x.restore()};
 A.hw0=function(x,b,tl){x.save();if(tl)x.translate(0,-tl);x.lineJoin='round';A.shield(x,-1,A.e[0],A.g[0],A.fall||A.in<0?A.ht:0);low(x,tl);A.joint(x,b);x.restore()};
 /* az alsó pajzs a has középvonalán, a futómű mögött: kiengedett futóműnél a testbe süllyesztve, csak zárt aknaajtónál feszülhet ki */
 function low(x,tl){const U=W.UCG,p=U?U.shoe(tl||0,W.UCR?UCR.dep:1):1;if(!(p>0))return;x.save();x.beginPath();x.rect(-7,UCDATA.BELLY,6,3);x.clip();if(p<1)x.translate(0,-(1-p)*.5);A.shield(x,1,A.e[1]*p,A.g[1]*p,A.fall||A.in>0?A.ht*p:0);x.restore()}

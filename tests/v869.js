@@ -34,6 +34,16 @@ t('billentyűzet: a Szóköz fékez, az ellenkező nyíl nyomva tartva végigfé
  key(g,'KeyD');key(g,'KeyD');run(g,200);key(g,'KeyA');eq(J.g,1);run(g,60);eq(S.st,'R','rövid nyomás után nem fékez')});
 t('föld alatt az ÁLL hívás azonnal megállít, mint eddig; állva nincs teendő',()=>{const g=rig(),S=g.T.S,J=g.sb.JOY;S.depth=90;S.tn=[[60,0,60,90,0]];S.tr=[['D',90]];S.ahd='D';tap(g,'D');run(g,10);eq(S.st,'D');ok(J.stop());eq(S.st,'idle');eq(J.stop(),false)});
 t('a műhelyhez guruló gépet is fékezve állítja meg',()=>{const g=boot({erect:1,pace:1}),S=g.T.S,J=g.sb.JOY,B=g.sb.WBAY;g.engineOn();S.depth=0;S.x=150;S.tr=[];S.fuel=900;S.st='idle';S.set.ep=0;S.set.auto=0;run(g,3);B.ask(()=>{});ok(B.act);let n=0;while(n++<600&&!(B.spd()>3))run(g,1);ok(B.act&&B.spd()>3);eq(J.rolls(),true);tap(g,'U');eq(B.act,0);ok(J.br);ok(S.st!=='idle');const v=speeds(g,90);eq(S.st,'idle');ok(v.length>3&&v.length<62,'képkocka '+v.length)});
+/* ---- együtt mozgó test ---- */
+t('bólintás: a rátétek (gáztartály, orr, tető) leképezése pontosan a festett testét követi, tükrözve is; nyugalomban, hibás értéknél változatlan',()=>{const B=W.SUSPB,px=B.piv(),py=B.pivY(),at=(m,a,b)=>[m.a*a+m.c*b+m.e,m.b*a+m.d*b+m.f];
+ for(const sx of[14,-14])for(const r of[0,.12])for(const al of[.047,-.047]){const c=Math.cos(r),s=Math.sin(r),m={a:sx*c,b:sx*s,c:-14*s,d:14*c,e:206,f:330};B.al=al;const q=B.body(m);ok(q!==m);
+  for(const [a,b] of[[-10.8,-.3],[-6,-.3],[-1,0],[-9,-2.1],[px,py]]){const C=Math.cos(al),Z=Math.sin(al),dx=a-px,dy=b-py,w=at(m,px+dx*C-dy*Z,py+dx*Z+dy*C),g=at(q,a,b);near(g[0],w[0],1e-9);near(g[1],w[1],1e-9)}
+  const k=at(q,-1,0),n=at(m,-1,0);ok(Math.hypot(k[0]-n[0],k[1]-n[1])>5,'az orr valóban elmozdul')}
+ const m={a:14,b:0,c:0,d:14,e:1,f:2};for(const al of[0,NaN,Infinity]){B.al=al;eq(B.body(m),m)}B.al=.04;eq(B.body(null),null);ok(B.body(m)===B.body(m),'nem foglal új objektumot');ok(B.body(m)!==B.mrot(m));B.al=0;
+ ok(/BMX=bodyM\(x,B0,1,1\)\|\|BMX;if\(window\.SUSPB\)BMX=SUSPB\.body\(BMX\)/.test(rd('index.html')),'bekötve')});
+t('bólintás: a fékpofák és a csukló rajza is a dőlt testen ül, és a vászon állapota utána változatlan',()=>{const A=W.JSK,B=W.SUSPB,J=W.JKT,h0=A.hw0,up=J&&J.up,log=[];let d=0;const x={save(){d++},restore(){d--},translate(a,b){log.push(['t',a,b])},rotate(a){log.push(['r',a])}};
+ try{if(J)J.up=()=>0;A.hw0=()=>{log.push(['rajz',d])};B.cur=1;B.al=.03;A.hw(x,0,0);eq(d,0);eq(JSON.stringify(log),JSON.stringify([['t',B.piv(),B.pivY()],['r',.03],['t',-B.piv(),-B.pivY()],['rajz',1]]));
+  log.length=0;B.al=0;A.hw(x,0,0);eq(JSON.stringify(log),'[["rajz",0]]');log.length=0;B.al=.03;B.cur=0;A.hw(x,0,0);eq(JSON.stringify(log),'[["rajz",0]]','a Műhely és a sütés rajza nem dől')}finally{A.hw0=h0;if(J)J.up=up;B.cur=0;B.al=0}});
 t('a gomb: mindkét felirat benne van, a piros állapot csak osztályváltás; a forró ág nem foglal; a szöveg minden nyelven megvan',()=>{const J=W.JOY,h=J.btn('U');ok(/FEL|UP/.test(h)&&/ÁLL|STOP/.test(h)&&/\{i:stop\}/.test(h));ok(!/kpS/.test(J.btn('D')));const c=rd('ui/screens/dash.css');ok(/\.kpB\.stp\{/.test(c));
  const s=rd('js/joy.js');for(const nm of[' k(dt){',' rolls(){']){const i=s.indexOf(nm);ok(i>0,nm);const b=s.slice(i,s.indexOf('\n',i));ok(!/=>|\bnew\b|=\s*\[|\(\[/.test(b),nm)}
  for(const l of['de','sk','cs','uk','ar','zh','ja','hi','es','ru'])ok(rd('lang/'+l+'.js').includes('"STOP":"'),l)});
