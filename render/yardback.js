@@ -12,9 +12,9 @@ let R=null;// a valódi nézet, amelyre a fények visszaszámolódnak
 const lamp=(x,y,r,a)=>{const f=YBK.f;R.lamp(x*f,y*f,r*f,a)},GL={push(o){const f=YBK.f;o.x*=f;o.y*=f;o.r*=f;return R.GL.push(o)}};
 const v={x:null,w:0,h:0,cx:0,cy:0,Ys:0,rx:0,ry:0,ts:0,dt:0,day:1,hr:0,K:10,zo:1,lit:true,lamp,GL,dr:null,act:null,hh:0,
  SX:m=>v.cx+(m-v.rx)*v.K,SY:m=>v.cy+(m-v.ry)*v.K};
-const YBK={en:!off,on:false,done:false,f:1,z:0,v,sg:null,
+const YBK={en:!off,on:false,was:false,done:false,f:1,z:0,v,sg:null,
  // a képkocka elején (SYARD.draw): él-e a hátsó sík
- begin(V){YBK.done=false;const G=W.GSURF,F=W.FRB;YBK.on=!!(YBK.en&&V&&V.K>0&&W.SYARD&&SYARD.A>=1&&G&&G.want&&G.want()&&W.GBASE&&GBASE.r&&F&&F.ok());YBK.f=YBK.on?C.f(B.Y):1;YBK.z=YBK.on?C.z(B.Y):0;return YBK.on},
+ begin(V){YBK.done=false;const G=W.GSURF,F=W.FRB;YBK.on=!!(YBK.en&&V&&V.K>0&&W.SYARD&&SYARD.A>=1&&G&&G.want&&G.want()&&W.GBASE&&GBASE.r&&F&&F.ok());YBK.f=YBK.on?C.f(B.Y):1;YBK.z=YBK.on?C.z(B.Y):0;if(YBK.on!==YBK.was){YBK.was=YBK.on;if(W.SBK&&SBK.T.length)SBK.drop()/* a bázis csempéin más tárgyak vannak */}return YBK.on},
  // a hátsó sík nézete; a vászon átállítása nélkül
  view(V){if(!YBK.on)return V;const f=YBK.f,q=v;R=V;q.x=V.x;q.K=V.K;q.w=V.w/f;q.h=V.h/f;q.cx=V.cx/f;q.Ys=(V.Ys-YBK.z*V.K)/f;q.rx=V.rx;q.ry=V.ry;q.cy=q.Ys+V.ry*V.K;q.ts=V.ts;q.dt=V.dt;q.day=V.day;q.hr=V.hr;q.zo=V.zo;q.lit=V.lit;q.dr=V.dr;q.act=V.act;q.hh=V.hh;return q},
  in(V){if(!YBK.on)return V;V.x.save();V.x.scale(YBK.f,YBK.f);return YBK.view(V)},

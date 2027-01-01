@@ -29,7 +29,7 @@ W.YARDDATA=F({H:17,D:70,
  BACK:F({Y:9,RAIL:F([204,900]),RAIL_DN:.28,SIGN:F({SRC:F([258,33,216,32]),W:10,Z:8.2,DX:0})}),
  // [tárgy, hely (m), ennyivel hátrébb (m), 1: rajta a DEPÓ tábla] – hátulról előre; ami közelebb van BACK.Y-nál, a gép elé lógna
  // v8.33: a bázison kívüli tárgyak, hátulról előre; a lejtőn csak keskeny oszlop áll
- FAR_PROPS:F([F(['hall',-330,126]),F(['hall',-180,126]),  F(['stack',-290,108]),F(['cont',-222,104]),F(['stack',-140,108]),F(['hall',318,104]),F(['stack',378,100]),F(['fence',-300,88]),F(['fence',-170,86]),F(['trail',-118,76]),F(['cont',300,74]),F(['fence',345,70]),F(['cont',-252,50]),F(['pipe',-196,34]),F(['crate',-128,28]),F(['pipe',290,30]),F(['crate',336,24]),F(['trail',-276,20]),F(['crate',-228,12]),F(['pipe',-160,11]),F(['flat',312,13])]),
+ FAR_PROPS:F([F(['hall',-330,126]),F(['hall',-180,126]),  F(['stack',-290,108]),F(['stack',-140,108]),F(['cont',-222,104]),F(['hall',318,104]),F(['stack',378,100]),F(['fence',-300,88]),F(['fence',-170,86]),F(['trail',-118,76]),F(['cont',300,74]),F(['fence',345,70]),F(['cont',-252,50]),F(['pipe',-196,34]),F(['crate',-128,28]),F(['pipe',290,30]),F(['crate',336,24]),F(['trail',-276,20]),F(['flat',312,13]),F(['crate',-228,12]),F(['pipe',-160,11])]),
  PROPS:F([F(['hall',228,128]),F(['hall',-92,124]),F(['fence',109,119]),F(['fence',-14,118]),F(['cont',214,112]),F(['stack',119.5,108]),F(['stack',14,104]),F(['cont',-66,100]),
   F(['hall',-46,84]),F(['trail',214,80]),F(['hall',240,70,1]),F(['cont',-158,52]),F(['cont',222,46]),F(['pipe',62,34]),F(['crate',97,30]),F(['pipe',214,26]),
   F(['stack',248,21]),F(['crate',-18,20]),F(['pipe',236,19]),F(['cont',219,17]),F(['flat',157.3,13]),F(['flat',82,13]),F(['pipe',176,13])])

@@ -10,7 +10,7 @@
 'use strict';
 const SD=()=>W.GSDATA,G0=()=>W.GSURF,GB=()=>W.GBASE,DQ=32,cl=(v,a,b)=>v<a?a:v>b?b:v;
 const mk=()=>{const d=W.document;if(!d||!d.createElement)return null;const c=d.createElement('canvas');c.width=c.height=1;const g=c.getContext&&c.getContext('2d');return g?{c,g,i:-1,hk:-1,dq:-1,k:0,use:0}:null};
-const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1,use:0,bk:0,vis:[],sc:[],
+const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1,use:0,vis:[],sc:[],
  st:{bake:0,draw:0,fb:0,train:0},
  Vb:{x:null,w:0,h:0,cx:0,cy:0,Ys:0,rx:0,ry:0,ts:0,dt:0,day:1,K:10,zo:1,lit:false},
  init(){if(SBK.T.length)return true;const C=SD()&&SD().SBAKE;if(!C)return false;for(let i=0;i<C.MAX_T;i++){const o=mk();if(!o)return false;SBK.T.push(o)}
@@ -50,7 +50,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  // a talaj- és bázis-menet helyett (GBASE.ground hívja): true = rajzolt
  ground(x,V,hill){SBK.act=false;if(!SBK.on||!x||!V||!GB()||!GB().r||!SD()||!SD().SBAKE||!SBK.init())return false;const S=G0(),C=SD().SBAKE,Z=C.ZONE,K=V.K;
   if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;if(mL<Z[0]+C.EDGE_M[0]||mR>Z[1]-C.EDGE_M[1])return false;
-  if(hill&&!SBK.isFlat())return false;{const b=W.YBK&&YBK.on?1:0;if(b!==SBK.bk){SBK.bk=b;SBK.drop()}}/* v8.60: a hátsó síkban más tárgyak vannak a csempén */if(!S.prep(x,V.zo))return false;const k=S.k;
+  if(hill&&!SBK.isFlat())return false;if(!S.prep(x,V.zo))return false;const k=S.k;
   // a csempe szélessége méterben fix (a nagyítás nem tolja el a csempehatárokat); nagyításváltáskor a régi csempe rajzol, amíg az új el nem készül
   if(!SBK.twm){SBK.twm=C.TILE_M;SBK.n=Math.ceil((Z[1]-Z[0])/SBK.twm)}if(!SBK.k||Math.abs(k/SBK.k-1)>C.TOL)SBK.k=k;
   const day=cl(Number.isFinite(V.day)?V.day:1,0,1),dq=Math.round(day*(DQ-1)),hk=SBK.key();let budget=1,miss=0;SBK.use++;
