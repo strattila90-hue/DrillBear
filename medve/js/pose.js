@@ -22,8 +22,8 @@ function aim(px, py, pz, dx, dy, dz) {
 
 /* Kormányhengerek (bal felső, bal alsó; a jobb oldal tükörkép): a hátsó és az elülső csap iránya [x, y, z]. A henger és a rúd külön merev darab, a közös
    pontjuk a csukló gallérja alatt van (JOINT_X), ezért mindkettő kerek marad. Sugár a gép tengelyétől: [hátsó csap, közös pont, elülső csap], nyitott, illetve zárt páncélnál. */
-const PINS = [[-1.84, 1.90, 1.43, 1.40, 1.52, 1.40], [-1.80, 1.68, -1.40, 1.40, 1.68, -1.40]], JOINT_X = -.40;
-export const STEER = { OPEN: [[2.378, 1.93, 2.066], [2.187, 1.93, 2.13]], SHUT: [[1.89, 1.89, 1.89], [1.89, 1.89, 1.89]], BY: .3 };   // BY: a záródás ekkora részéig behúzódnak
+export const PINS = [[-1.84, 1.90, 1.43, 1.40, 1.52, 1.40], [-1.80, 1.68, -1.40, 1.40, 1.68, -1.40]], JOINT_X = -.40;
+export const STEER = { OPEN: [[2.378, 1.93, 2.066], [2.187, 1.93, 2.187]], SHUT: [[1.89, 1.89, 1.89], [1.89, 1.89, 1.89]], BY: .14 };   // BY: a záródás ekkora részéig behúzódnak, mire az első szelet rájuk ér
 const CHUTE = [-.40, 1.68, -.72, 2.08, 1.76, -.66];                                              // teleszkópos csúszda
 const LIFT_X = -5.76, OPEN_ROOF = -194 * Math.PI / 180, OPEN_MAST = -188 * Math.PI / 180;
 

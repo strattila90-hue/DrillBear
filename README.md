@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.68 – a cleaner 3D machine
+- **Sharp details under the armor.** In the 3D walk-around the O₂ label, the gauges and the roof ribs no longer flicker or break into stripes, and the brackets of the steering cylinders stay in one piece.
+- **Nothing floats.** The armor ring at the tail now stands on six steel struts, and the thin gaps along the roof rails are closed.
+- **The whole machine fits the picture** from every direction, centered, even with the joint turned. The old loading picture is gone: it now shows today's machine.
+- **Better light.** The open hatch is no longer black inside, the lamps behind the drill head glow warm instead of plain white, and the armor does not flash white while it loads.
+
 ## What's new in v8.67 – the machine stands up by itself
 - **Self-erecting machine.** The rear tracks stay on the ground, and two telescopic cylinders rise out of the bay between the track runs and push the body upright. Then they pull the tracks back into their bay. No frame, no crane.
 - **The Workshop has its own place.** A 24 m section under the gantry crane is marked out. Tap Workshop anywhere on the surface and the machine rolls there by itself; the crane lifts it and the Workshop opens on that very scene.
