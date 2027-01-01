@@ -111,7 +111,7 @@ t('gép-rajz (OUTL, 20,7 ms-os kiugrás): a képen kívüli gépnél nincs telje
  al=.05;const q=run(650,500);eq(q.dn,0,'bólintás közben nem vág (a forgatás beforgathatja a kilógó részt)');eq(q.bw,a.bw)});
 t('gép-rajz: a vágás a Pixi-úton van, bólintásnál kikapcsol, a körvonal-vászon a képen kívüli gépnél nem zsugorodik',()=>{
  const ix=require('fs').readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
- ok(/let olOff=false;if\(PXA&&x\.canvas&&!\(window\.SUSPB&&SUSPB\.alpha&&SUSPB\.alpha\(\)\)\)\{const mg=Math\.ceil\(T\)\+2/.test(ix));ok(/\|\|!olOff&&olC\.width>bm\*2\+64\)/.test(ix));ok(/let OLV=0;function OUTLV\(\)\{return OLV\}/.test(ix))});
+ ok(/let olOff=false;if\(PXA&&x\.canvas&&!\(window\.SUSPB&&SUSPB\.alpha&&SUSPB\.alpha\(\)\)\)\{const mg=Math\.ceil\(T\)\+2/.test(ix));ok(/OLW=!olOff&&olC\.width>bm\*2\+64\?OLW\+1:0;if\(olC\.width<bw\|\|olC\.height<bh\|\|OLW>OLH\)/.test(ix));/* v8.66: a zsugorodás késleltetett, de a képen kívüli gépnél továbbra sem indul */ok(/let OLV=0;function OUTLV\(\)\{return OLV\}/.test(ix))});
 t('járatfal-párkányok (HTEX.wall) a világhoz rögzítve: eltolt origónál (kamera vagy sütött darab) ugyanazok a párkányok, eltolva – a darab és az élő rajz egyezik, mozgáskor nem sorsolódnak újra',()=>{
  const g=boot(),sb=g.sb,X=sb.HTEX;ok(X&&X.wall&&X.o);const R=rcv();const run=(ox,oy)=>{const c=R.mk().getContext();R.log.length=0;X.o(ox,oy);const A=[],B=[];
   for(let gi=0;gi<=40;gi++){const y=gi*5+oy,t=-3+6*((gi*.618)%1),u=3-6*((gi*.414)%1);A.push([ox+100-22+t,y]);B.push([ox+100+22+u,y])}X.wall(c,A,B,'#abc',A.length);

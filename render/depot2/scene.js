@@ -9,7 +9,7 @@ const DIAL=[{x:33,n:'',i:-1},{x:99,n:'',i:-1}],HIT=['s','b','v','m'].map(k=>({x:
 const phase=()=>{const s=W.DLF.L;return s.ph>0?1:s.rp>0&&s.rp<A3.RET?3:0};// a kamera szakasza: 1 csere, 3 buktatás
 let gk=1/* a feliratok, műszerek nagyítása: a kijelzővel együtt nő */,w=0,h=0,d=0,day=-1,L0=null,L1=null,H0=null,H1=null,hv=[0,0,0]/* az éles nagyított rétegek helye: x, y, nagyítás (0: nincs) */,face=null,op=0,ga=0/* a műszerek láthatósága */,hold=0/* ujjal elhúzva: ennyi mp-ig nem követ */,gx=-1,gc=0,moved=false,old=false/* a sütött rétegek elavultak: új fokozat */,pr=0,lt=0,pay='',seen=0,dn=0,dt0=-1e9;
 const TG={x:0,y:0,w:1,z:1},AU={z:1,x:0,y:0,vz:0,vx:0,vy:0};let st=0/* mióta ér a kő a silóig (s) */,lg=0/* a munka végén ennyi mp-ig marad még ott a kamera */,barH=0/* a kezelőgombok sávja a kép alján, képpont */;
-let part=0/* v8.47: a két nagy réteg és a számlapok külön képkockában sülnek */;const PREP_MS=6;let wl=false/* ezen a bázison-léten már elő voltak készítve a képek */;
+let part=0/* v8.47: a két nagy réteg és a számlapok külön képkockában sülnek; v8.65: −1, −2…: a hátsó réteg következő részlete */,up=-1/* ehhez a kicsomagolt képsorhoz (K.ln) készült már teljes hátsó réteg: a képei a videokártyán vannak */;const PREP_MS=6;let wl=false/* ezen a bázison-léten már elő voltak készítve a képek */;
 const put=(q,a,b,c,e)=>{const s=D2.s*D2.v.z;q.x=(a-D2.v.x)*s;q.y=(b-D2.v.y)*s;q.w=c*s;q.h=e*s};
 const D2={s:1,night:false,
  // nagyítás és a látható rész bal felső sarka (m); v.z = 1: az alapnézet, amely a kamerát követi. b: az alapnézet határai (DZMC, render/depot2/zoom.js D2Z)
@@ -34,13 +34,16 @@ const D2={s:1,night:false,
  size(cv){const nw=cv.clientWidth|0,nh=cv.clientHeight|0;if(nw<40||nh<40)return false;let nd=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);nd=Math.min(C.DPR,nd);
   const q=D2.dusk(),bw=Math.round(nw*nd),bh=Math.round(nh*nd);if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
   if(nw===w&&nh===h&&nd===d&&q===day&&L0&&!old&&!part)return true;
+  if(part<0&&nw===w&&nh===h&&nd===d&&!old){D2.back(-part);return false}
   if(part===1&&nw===w&&nh===h&&nd===d&&!old){L1=D2.layer(()=>{W.D2Y.front();W.D2Y.night(day,.45,0)},L1);part=2;return false}if(part===2&&nw===w&&nh===h&&nd===d&&!old){face=D2.faces(face);part=0;D2.n++;return true}old=false;w=nw;h=nh;d=nd;day=q;
   barH=D2.bar(cv);D2.fit(w,h,D2,barH);gk=D2.gk;D2.cam=Math.min(D2.cam,D2.pan);D2.night=day>1;{const b=D2.b;b.l=D2.cx;b.t=-D2.cy;b.w=w/D2.s;b.h=h/D2.s;b.r=D2.cx+D2.pan+b.w;if(W.DZMC&&D2.v.z>1)DZMC.clamp(D2.v,b)}hv[2]=0;
-  L0=D2.layer(()=>{W.D2Y.back(day);W.D2Y.night(day,.62,1)},L0);part=1;return false},
+  D2.back(up===K.ln?-1:0);return false},
+ // a hátsó réteg: i<0 egyben (a képei már fent vannak), különben az i. részlet – képkockánként egy, mert az első feltöltésük egyben 80 ms volt a telefonon
+ back(i){const Y=W.D2Y,n=Y.BACK_N-1;L0=D2.layer(()=>{if(i<0)Y.back(day);else Y.back(day,i);if(i<0||i>=n)Y.night(day,.62,1)},L0,i>0);if(i>=0&&i<n)part=-(i+1);else{part=1;up=K.ln}},
  // a napszak fokozata; csak percenként egyszer számolva
  dusk(){const n=Date.now();if(n-dt0>6e4||n<dt0){dt0=n;const t=new Date();dn=Math.round(W.D2Y.day(t.getHours()+t.getMinutes()/60)*8)/8}return dn},
  // a vászonnál szélesebb réteg: a kamera a mozdony felé is elmozdulhat
- layer(f,c){K.L=-99;K.R=199;c=c||K.mk(1,1);c.width=Math.ceil((w+D2.pan*D2.s)*d)+OUT;c.height=Math.round(h*d);const x=c.getContext('2d'),o=K.x,k=D2.s*d;K.x=x;try{x.imageSmoothingQuality='high';x.setTransform(k,0,0,k,-D2.cx*k,D2.cy*k);f()}finally{K.x=o}return c},
+ layer(f,c,on/* folytatás: a vászon tartalma marad */){K.L=-99;K.R=199;c=c||K.mk(1,1);if(!on){c.width=Math.ceil((w+D2.pan*D2.s)*d)+OUT;c.height=Math.round(h*d)}const x=c.getContext('2d'),o=K.x,k=D2.s*d;K.x=x;try{x.imageSmoothingQuality='high';x.setTransform(k,0,0,k,-D2.cx*k,D2.cy*k);f()}finally{K.x=o}return c},
  world(){const v=D2.v,k=D2.s*d*v.z;K.x.setTransform(k,0,0,k,-v.x*k,-v.y*k)},
  blit(c){const x=K.x,v=D2.v,k=D2.s*d;x.setTransform(1,0,0,1,0,0);if(v.z<=1){x.drawImage(c,-Math.round(D2.cam*k),0);return}
   const q=c===L0?H0:H1;if(!(hv[2]===v.z&&hv[0]===v.x&&hv[1]===v.y))x.drawImage(c,-(v.x-D2.cx)*k*v.z,-(v.y+D2.cy)*k*v.z,c.width*v.z,c.height*v.z);if(hv[2]===v.z&&q)x.drawImage(q,Math.round((hv[0]-v.x)*k*v.z),Math.round((hv[1]-v.y)*k*v.z))},

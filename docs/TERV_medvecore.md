@@ -267,3 +267,21 @@ Mérve videokártya nélküli böngészőben, telefonméretben; a számok egymá
 - **A zónán kívül** (a műhelytől balra, a depótól jobbra) minden képkockában egész képernyős WebGL-menet futott, pedig a homokos udvar mellett ott minden átlátszó volt. `GBASE.ground` képkockánként, 2–2 futás: −60…−20 m 7,1–8,1 helyett 0,06–0,11 ms; 340 m 6,0 helyett 0,03–0,05 ms.
 - **Kép:** a régi és az új rajz egyezik; a különbség a csempék átméretezésének élein van (átlagosan legfeljebb 0,55 / 255), ugyanaz, mint eddig a zónán belül.
 - **Még nyitott:** a műhely és a depócsarnok forrásképének első feltöltése (45–65 ms, a menü mögött; kicsomagolt képpel, `ImageBitmap`, mérve 8–11 ms volna), a vonat képei (30–40 ms), a zuhanás és hazaérkezés böngészőmunkája.
+
+## v8.65 – lapváltás: csőműszerek és a Depó első képkockája
+
+Kiindulás: v8.64-es telefonos napló (Mali-G925, 120 Hz). A (c) próba 104,5 fps, a bázis csempéjének 112–134 ms-os akadása a naplórészletben már nincs benne; maradt 55–93 ms-os akadás a lapváltások körül, amelyből a játék kódja csak 5–13 ms, és 84 új vászon a `tubes.js`-ből.
+
+- **Csőműszerek:** minden visszalépéskor új doboz készült, és a nyomás üres felirata miatt a bal cső negyed másodpercig 198, majd 183 képpont magas volt, ezért kétszer sült újra. Most a doboz és a vásznai megmaradnak. Öt visszalépés új vásznai (`tools/perf/tabswitch.js`, 3–3 futás, mind azonos): 52 helyett 12.
+- **Depó, első nyitás:** egyetlen képkockában 8,5 millió képpontnyi, még fel nem töltött kép rajzolódott; most képkockánként legfeljebb 2,9 (3–3 futás, mind azonos). Az összes feltöltés változatlanul 12,1 MP, a kép ugyanaz.
+- **Korlát:** a feltöltés idejét videokártya nélküli gépen nem lehet hitelesen mérni, ezért itt a mennyiséget mértük; az időt a következő telefonos napló mutatja meg.
+- **Még nyitott:** a hazaérkezés 104 ms-os képkockája (számítás 8 ms), a visszatérés háttérből (58 és 80 ms), a vonat képei, a műhely és a csarnok forrásképének első feltöltése.
+
+## v8.66 – hazaérkezés: a WebGL-vászon nem méreteződik át
+
+A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítás 8 ms volt, 50 ms-nál hosszabb munka a fő szálon nem futott, tehát a videokártya állt. Érkezéskor sül a Depó és a Műhely gépképe; a felvételük (`JTN.iso` → `GMACH.render`) négyszer méretezte át a játék WebGL-vásznát (591×1124 ↔ 962×503).
+
+- **Most** a felvétel a világ vásznán, annak méretében, darabonként eltolva készül (`GMACH.part`): 4 helyett 0 átméretezés (`tools/perf/homebake.js`, 3–3 futás). A gép képe képpontra azonos (legnagyobb eltérés 0).
+- **A gép körvonal-vászna** is négyszer váltott méretet; most csak 600 rajznyi tartós túlméret után zsugorodik: 4 helyett 1 (az első növekedés).
+- **Korlát:** hogy a 104 ms-ból mennyi volt ez, azt csak a következő telefonos napló mutatja meg.
+- **Még nyitott:** az épületek és a daru forrásképének első feltöltése (4,4 és 2,5 MP egy-egy képkockában, még a föld alatt), a visszatérés háttérből.

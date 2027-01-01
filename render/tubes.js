@@ -36,11 +36,13 @@ const TUB={on:false,open:-1,go:0/* a prés még ennyi ideig dolgozik, mp */,T,
  keep(x,w,r){return TUB.on?C.keep(x,w,r):x},
  ins(){return TUB.on?D.INSET:0},
  /* v8.38 (tulajdonosi döntés): a csövek alján egy-egy alacsony gomb, bármikor nyomható: balra a nyomáscsökkentés (GTK.tap), jobbra a raktár tömörítése (DEP.compress) */
- btn(i){const k=i?'press':'vent';return`<button type="button" class="du-ctl tuV" id="${i?'tuP':'tuV'}" aria-label="${i?L(D.LAB.press):W.I18N&&I18N.lang!=='hu'?'Pressure relief':'Nyomáscsökkentés'}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></i></button><span class="tbN">${L(D.LAB[k])}</span>${i?'':'<span class="tbV" id="tbGV"><b></b></span>'}`},
+ btn(i){const k=i?'press':'vent';return`<button type="button" class="du-ctl tuV" id="${i?'tuP':'tuV'}" aria-label="${i?L(D.LAB.press):W.I18N&&I18N.lang!=='hu'?'Pressure relief':'Nyomáscsökkentés'}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[i]}"/></svg></i></button><span class="tbN">${L(D.LAB[k])}</span>${i?'':'<span class="tbV" id="tbGV"><b>–</b></span>'}`},
  html(){let h='';for(let i=0;i<2;i++){const k=D.PAIR[i];h+=`<div class="tbT tb${i?'R':'L'}" id="tb${i}"><button type="button" class="du-ctl tbO" aria-label="${L(D.LAB[k[0]])} · ${L(D.LAB[k[1]])}"><canvas></canvas></button>${BTN(i)?TUB.btn(i):''}${lab(k[0])}${lab(k[1])}</div>`}
   return h},
  // a játéktér újraépülhet: ilyenkor a műszerek is újra a helyükre kerülnek
- mount(){const st=$('stage');if(!st||!st.appendChild||!st.querySelector)return false;const lg=W.I18N?I18N.lang:'hu';if(box&&box.parentNode===st&&box.isConnected&&box._l===lg)return true;if(box&&box.remove)box.remove();
+ mount(){const st=$('stage');if(!st||!st.appendChild||!st.querySelector)return false;const lg=W.I18N?I18N.lang:'hu';if(box&&box.parentNode===st&&box.isConnected&&box._l===lg)return true;
+  // v8.65: lapváltáskor ugyanaz a doboz kerül vissza, a kész vásznaival (addig 11 új vászon készült minden visszalépéskor)
+  if(box&&box._l===lg&&T[0].cv&&T[1].cv){st.appendChild(box);TUB.close();return true}if(box&&box.remove)box.remove();
   box=document.createElement('div');box.id='tub';box._l=lg;box.innerHTML=TUB.html();box.addEventListener('pointerdown',e=>e.stopPropagation());box.addEventListener('click',TUB.tap);st.appendChild(box);
   for(let i=0;i<2;i++){const t=T[i],b=$('tb'+i);t.cv=b&&b.querySelector('canvas');t.p[0]=t.p[1]=-1}TUB.open=-1;return true},
  tap(e){const t=e.target&&e.target.closest?e.target:null;if(!t)return;e.stopPropagation();if(t.closest('#tuV')){GTK.tap();return}if(t.closest('#tuP')){if(DEP.compress()){TUB.go=D.PRESS_S;ac=9}return}if(t.closest('.xb')){TUB.close();return}

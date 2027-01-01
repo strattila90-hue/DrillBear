@@ -32,7 +32,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
    g.drawImage(im,sx,sy,sw,1,x0,r,dw,1);if(!i)g.drawImage(im,0,sy,D.LAP/wm*sw,1,dw,r,D.LAP*K*f,1)}
   if(W.YWX)YWX.ground(o,i,Math.floor(key/C.kn()),K);if(!i)Y.deep(o,key,K);Y.shade(o,key);o.key=key;o.k=k;Y.st.bake++},
  // éjjel a homok hátrafelé sötétbe vész: a távoli sorok sötétítése, DEEP: a legtávolabbi sor ereje, ettől a magasságtól (m)
- deep(o,key,K){const u=1-Math.floor(key%C.kn()/(D.CQ+1))/D.DQ;if(!(u>0))return;const g=o.g,h=o.c.height,q=g.createLinearGradient(0,0,0,h-D.DEEP[1]*K);q.addColorStop(0,'rgba(6,7,12,'+(1-D.DEEP[0])*u+')');q.addColorStop(1,'rgba(6,7,12,0)');g.fillStyle=q;g.fillRect(0,0,o.c.width,h)},
+ deep(o,key,K){const u=1-Math.floor(key%C.kn()/(D.CQ+1))/D.DQ;if(!(u>0))return;const g=o.g,h=o.c.height,q=g.createLinearGradient(0,0,0,h-D.DEEP[1]*K);q.addColorStop(0,'rgba(6,7,12,'+(1-D.DEEP[0])*u+')');q.addColorStop(1,'rgba(6,7,12,0)');g.fillStyle=q;g.globalCompositeOperation='source-atop'/* v8.67: csak a homokra; a csempe üres sarkába festve kékes foltként a domb mögé lógott */;g.fillRect(0,0,o.c.width,h);g.globalCompositeOperation='source-over'},
  // az elülső csík (4): a gép alatt futó sín, előtte homok kövekkel, perem; a világgal együtt mozog
  bakeS(key,k){const o=Y.L[SL],im=SCN.px('yg'),K=Y.K*k,s=D.STRIP;o.c.width=Math.ceil(D.TILE*K);o.c.height=Math.ceil((s.Z1-s.Z0)*K);o.g.imageSmoothingEnabled=true;o.g.drawImage(im,0,D.GH,D.GW,s.H,0,0,o.c.width,o.c.height);if(W.YWX)YWX.ground(o,SL,Math.floor(key/C.kn()),K);Y.shade(o,key);o.key=key;o.k=k;Y.st.bake++},
  // a gyársor (2) és a tárgyak lapja (3): az eredeti felbontásban
@@ -57,9 +57,10 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
  // a terep magassága a kamera szintjéhez képest (m)
  e(m){return W.HILL?HILL.E(m)-HILL.e0:0},
  // a homok és az elülső csík a domboldalon, szeletenként
- slopeG(x,Ys,w,rx,cx,K){const T=Y.L[0],k=T.k,n=D.SLICE.N,d=D.TILE/n,h=T.c.height,yf=Ys-D.SLICE.FILL*K,fm=C.fz(D.ZT);
+ slopeF(x,Ys,w,rx,cx,K){const d=D.TILE/D.SLICE.N,yf=Ys-D.SLICE.FILL*K;
   // lefelé nézve a homoksík hátulja és a gyársor közé a távoli síkság kerül, csak a talajvonal fölé
-  if(Y.fc){x.fillStyle=Y.fc;for(let i=Math.floor((rx-cx/K)/d),z=Math.floor((rx+(w-cx)/K)/d);i<=z;i++){const m=i*d,yb=Ys-Math.max(Y.e(m),Y.e(m+d))*K;if(yb>yf)x.fillRect(cx+(m-rx)*K-1,yf,d*K+2,yb-yf)}}
+  if(Y.fc){x.fillStyle=Y.fc;for(let i=Math.floor((rx-cx/K)/d),z=Math.floor((rx+(w-cx)/K)/d);i<=z;i++){const m=i*d,yb=Ys-Math.max(Y.e(m),Y.e(m+d))*K;if(yb>yf)x.fillRect(cx+(m-rx)*K-1,yf,d*K+2,yb-yf)}}},
+ slopeG(x,Ys,w,rx,cx,K){const T=Y.L[0],k=T.k,n=D.SLICE.N,d=D.TILE/n,h=T.c.height,fm=C.fz(D.ZT);
   for(let i=C.first(rx,cx,K),z=C.last(rx,cx,w,K);i<=z;i++){const a=i*D.TILE;for(let j=0;j<n;j++){const m0=a+j*d,m1=m0+d,xa=cx+(m0-rx)*K,xb=cx+(m1-rx)*K;if(Math.max(xa,xb,cx+(m1-rx)*K*fm)<-2||Math.min(xa,cx+(m0-rx)*K*fm)>w+2)continue;if(!C.slope(TM,a,m0,m1,Y.e(m0),Y.e(m1),rx,cx,Ys,K))continue;
    const s0=j*d*K*k*fm,s1=Math.min(T.c.width,(j*d+d+D.LAP)*K*k);x.save();x.transform(1,TM[0],TM[1],TM[2],TM[3],TM[4]);x.drawImage(T.c,s0,0,s1-s0,h,s0/k,-D.ZT*K,(s1-s0)/k,h/k);x.restore();Y.n++}}},
  slopeS(x,Ys,w,rx,cx,K){const o=Y.L[SL],n=D.SLICE.N*2,d=D.TILE/n,q=o.c.width/n,s=D.STRIP,th=(s.Z1-s.Z0)*K;for(let i=Math.floor((rx-cx/K)/d),z=Math.floor((rx+(w-cx)/K)/d);i<=z;i++){const m=i*d,j=((i%n)+n)%n,e0=Y.e(m),e1=Y.e(m+d);x.save();x.transform(1,(e0-e1)/d,0,1,cx+(m-rx)*K,Ys-e0*K);x.drawImage(o.c,j*q,0,q,o.c.height,0,-s.Z1*K,d*K+.6,th);x.restore();Y.n++}},
@@ -72,11 +73,15 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
    if(X+8*kf<0)continue;const lx=X+s[4]*kf,ww=s[5]*kf,ty=yb+dn-(s[6]-D.GND)*kf;if(dn>.5){x.save();x.beginPath();x.moveTo(lx,ty-2);x.lineTo(lx+ww,ty-2);x.lineTo(lx+ww,yb-g*7*kf+.3*kf);x.lineTo(lx,yb+g*7*kf+.3*kf);x.closePath();x.clip()}x.drawImage(c,s[0],s[1],s[2],s[3],lx,ty,ww,s[6]*kf);if(dn>.5)x.restore();Y.n++}},
  draw(x,Ys,w,h,rx,cx,K,V,hill){if(W.SITEB)SITEB.on=false;if(W.FRB)FRB.on=false;const a=Y.A;Y.n=0;if(W.YBK){YBK.on=false;YBK.done=false}if(!(a>0)||!(K>0)||!Number.isFinite(Ys)||!Number.isFinite(rx)||!hill&&(Ys<D.STRIP.Z0*K||Ys-D.ZT*2*K>h))return false;Y.hill=!!hill;const BK=W.YBK&&YBK.begin(V)?YBK:null;let bd=!BK;/* v8.61: az építmények síkja a gép mögött */
   const g0=x.globalAlpha,L=Y.L,T=L[0],kT=T.k;x.globalAlpha=g0*a;
-  if(hill)Y.slopeG(x,Ys,w,rx,cx,K);else for(let i=C.first(rx,cx,K),n=C.last(rx,cx,w,K);i<=n;i++){const m=i*D.TILE;x.save();x.transform(1,0,C.shear(m,rx),1,cx+(m-rx)*K,Ys);x.drawImage(T.c,0,-D.ZT*K,T.c.width/kT,T.c.height/kT);x.restore();Y.n++}
+  const cl=hill&&V&&V.hp&&V.hp.length>1&&W.HDFX&&HDFX.part;if(cl){x.save();HDFX.part(x,V.hp,0);x.clip()}/* v8.67: a dombtető mögötti homok, a távoli síkság és a gyársor a talaj szelvénye elé nem lóghat */
+  if(hill)Y.slopeF(x,Ys,w,rx,cx,K);else for(let i=C.first(rx,cx,K),n=C.last(rx,cx,w,K);i<=n;i++){const m=i*D.TILE;x.save();x.transform(1,0,C.shear(m,rx),1,cx+(m-rx)*K,Ys);x.drawImage(T.c,0,-D.ZT*K,T.c.width/kT,T.c.height/kT);x.restore();Y.n++}
   // gyársor
   {const o=L[2],f=D.FF,tw=D.FM*K*f,th=tw*o.c.height/o.c.width,y=Ys-D.FB*K+D.FZ*K*f-th;let X=C.sx(0,rx,cx,K,D.FP)-tw/2;X-=Math.ceil(X/tw)*tw;for(;X<w&&Y.n<64;X+=tw,Y.n++)if(hill){const c=D.SLICE.CROP;x.drawImage(o.c,0,0,o.c.width,o.c.height-c,X,y,tw+.5,th*(1-c/o.c.height))}else x.drawImage(o.c,X,y,tw+.5,th)}
+  // v8.67: a domb homokja a gyársor elé kerül, különben a kép alsó éle vízszintesen levágná a domb tetejét
+  if(hill)Y.slopeG(x,Ys,w,rx,cx,K);
   // vágányok
   {const o=L[1],ww=o.c.width/o.k,fm=C.fz(D.ZT);for(let i=0;i<D.TRACKS.length;i++){const m=D.TRACKS[i],q=(m-rx)*K,x0=cx+q,x1=cx+q*fm;if(Math.max(x0,x1)<-ww||Math.min(x0,x1)>w+ww)continue;x.save();if(hill){const e=Y.e(m);if(!C.slope(TM,m,m,m+1,e,e,rx,cx,Ys,K)){x.restore();continue}x.transform(1,Y.e(m)-Y.e(m+1),TM[1],TM[2],TM[3],TM[4])}else x.transform(1,0,C.shear(m,rx),1,x0,Ys);x.drawImage(o.c,-ww/2,-D.ZT*K,ww,o.c.height/o.k);x.restore();Y.n++}}
+  if(cl)x.restore();
   // az elülső csík: a tárgyak és az épületek alatt
   if(hill)Y.slopeS(x,Ys,w,rx,cx,K);else{const o=L[SL],tw=D.TILE*K,s=D.STRIP,th=(s.Z1-s.Z0)*K;let X=C.sx(0,rx,cx,K,1);X-=Math.ceil(X/tw)*tw;for(;X<w&&Y.n<64;X+=tw,Y.n++)x.drawImage(o.c,X,Ys-s.Z1*K,tw+.5,th)}
   Y.line(x,Ys,w,rx,cx,K);

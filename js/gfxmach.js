@@ -15,7 +15,7 @@ const FRAG='precision highp float;varying vec2 vTextureCoord;uniform sampler2D u
  'float e=smoothstep(uE.x,uE.y,l);c.rgb+=uCol*(uAmt*mix(uE.z,1.,e)*c.a);gl_FragColor=c;}';
 const E0=Object.freeze({});// üres mach()-paraméter (nincs képkockánkénti foglalás)
 const UN=4;// forgóvázak legfeljebb
-const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:false,mo:null,app:null,P:null,root:null,act:false,st:{frames:0,ms:0},
+const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:false,mo:null,app:null,P:null,root:null,act:false,st:{frames:0,ms:0,parts:0},
  // procedurális helyettesítők (szürke, a végleges képek méretében és szerepében)
  canvas(k){const d=W.document;if(!d||!d.createElement)return null;const sz=D.PH[k],w=sz[0],h=sz[1],c=d.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext&&c.getContext('2d');if(!g)return c;const s=64/D.PPM;
@@ -182,9 +182,17 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   if(GMACH.wm!==G.app){GMACH.wm=G.app;GMACH.warm(G.app,LF)}
   GMACH.joint(W._jph||0,LF);GMACH.pp=true;return true},
  pp:false,
+ /* v8.66: a Depó, a Műhely gépképének felvétele (JTN.baking): a világ vásznán, annak méretében, darabonként eltolva készül. A vászon átméretezése oda és
+    vissza megállította a videokártyát, éppen a hazaérkezéskor. Hamis, ha a nézet nem a világé (ilyenkor a render() a régi úton megy) */
+ part(x,bx,by,bw,bh,Wd,Hd){const G=W.GFX,R=G.app.renderer,w=G.w|0,h=G.h|0;if(w<64||h<64||R.resolution!==1||w===Wd&&h===Hd)return false;
+  const p=D.PAD_PX,x0=Math.max(0,Math.floor(bx-p)),y0=Math.max(0,Math.floor(by-p)),x1=Math.min(Wd,Math.ceil(bx+bw+p)),y1=Math.min(Hd,Math.ceil(by+bh+p)),t=GMACH.top,fs=W.GFXP?GFXP.stage:null,fv=fs?fs.visible:false;if(fs)fs.visible=false;
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  try{for(let b=y0;b<y1;b+=h)for(let a=x0;a<x1;a+=w){const c=Math.min(w,x1-a),e=Math.min(h,y1-b);t.position.set(-a,-b);R.render(t);x.drawImage(G.view,0,0,c,e,a,b,c,e);GMACH.st.parts++}}finally{t.position.set(0,0);if(fs)fs.visible=fv;x.restore()}
+  GMACH.drew=true;GMACH.act=true;return true},
  render(x,m,T,bx,by,bw,bh){const G=W.GFX,P=W.PIXI;if(!G||!G.app||!P||!x||!x.canvas)return false;
   if(!GMACH.pp&&!GMACH.prep(x,m,T))return false;GMACH.pp=false;
-  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;G.size(Wd,Hd);
+  const Wd=x.canvas.width|0,Hd=x.canvas.height|0;if(Wd<2||Hd<2)return false;
+  if(W.JTN&&JTN.baking&&GMACH.part(x,bx,by,bw,bh,Wd,Hd)){if(GMACH.uc&&!(W.JKT&&JKT.sealed()))MBK.under(x,m);return true}G.size(Wd,Hd);
   // részecskék (az előző képkocka world.front-jában előkészítve): ugyanabban a renderben, a kivágás a kettő uniója
   const FX=W.GFXP,fs=FX&&FX.stage&&FX.app===G.app?FX.stage:null,mgd=!!(fs&&FX.merge(G.app));if(fs){if(fs.parent!==GMACH.top)GMACH.top.addChild(fs);fs.visible=mgd}if(FX)FX.pend=false;
   G.app.renderer.render(GMACH.top);
