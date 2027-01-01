@@ -12,6 +12,7 @@ Közvetlen link (mindig a legújabb): **https://github.com/strattila90-hue/Drill
 Telefonon: töltsd le → nyisd meg (értesítés, vagy Fájlok → Letöltések) → engedélyezd az „ismeretlen forrásból való telepítést” → Telepítés.
 
 Minden `main`-re kerülő játékváltozásnál a GitHub Actions („Mobile build”) magától új kiadást készít (`v<VER>-b<sorszám>`), benne az APK és a `web-b<sorszám>.zip` frissítőcsomag. Előtte lefut a teljes tesztsor (`.github/workflows/tests.yml`); hibás teszttel nem készül kiadás.
+A feltöltést a `mobile/release.js` végzi: a kiadás csak akkor lesz a „legfrissebb”, amikor az APK is fent van és ép, addig a fenti link és az appok az előző kiadást látják. Átmeneti GitHub-hibánál magától újrapróbálja; ha végleg elbukik, a hibás feladat újraindítható (Actions → Re-run failed jobs).
 
 ## Frissítés a játékon belül
 **Automatikusan:** induláskor (és visszatéréskor legfeljebb 6 óránként) az app a háttérben megnézi a legújabb kiadást, letölti az új `web-bN.zip` csomagot, és a **következő indításkor** azzal indul (játék közben nem szakít meg). Kézzel azonnal is lehet:
