@@ -20,6 +20,7 @@ export function levels(model, D, done) {
   const glow = { value: 0 }, mat = new T.MeshStandardMaterial({ name: 'pancel', roughness: .78, metalness: .3 }); mat.userData.glow = glow; mat.bumpScale = 2;
   const base = new Map(), c = new T.Color(), K = new Map(); let want = -1, faces = [], steel = null, steel0 = null, hot = null, now = [0, 0];
   const tint = (list, rule, l) => { for (const m of list) { const q = rule[m.name]; if (!q) continue; if (!base.has(m)) base.set(m, m.color.clone()); m.color.copy(base.get(m)); if (l > 0) m.color.lerp(c.set(D.skin.GRADE[l][q[0]]).multiplyScalar(q[2]), q[1]); } };
+  const plain = (m, l) => m.color.set(D.skin.GRADE[l][0]).multiplyScalar(DIM);
   const picture = async l => {
     if (!K.has(l)) K.set(l, (async () => { const i = await image(new Blob([await download(`img/pancel${l + 1}.webp`, () => {})], { type: 'image/webp' }), true), t = new T.Texture(i); t.flipY = !(self.ImageBitmap && i instanceof ImageBitmap); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; })());
     try { return await K.get(l); } catch (e) { K.delete(l); return null; }                                              // kép nélkül egyszínű fém marad
@@ -30,9 +31,11 @@ export function levels(model, D, done) {
     /* h: páncél, f: fúrófej szintje, 0…9 */
     async set(h, f) {
       h = lv(h); f = lv(f); now = [h, f]; tint(this.hull, HULL, h); tint(this.head, HEAD, f); hot.copy(this.head.find(m => m.name === 'carbide').color);
-      steel.color.copy(steel0).lerp(c.set(D.skin.GRADE[h][1]).multiplyScalar(.8), .8); glow.value = D.skin.GLOW[h] * 9; done();
+      steel.color.copy(steel0).lerp(c.set(D.skin.GRADE[h][1]).multiplyScalar(.8), .8); glow.value = D.skin.GLOW[h] * 9;
+      for (const m of faces) if (!m.map) plain(m, h);                                                                      // amíg a kép meg nem érkezik, a szint fémszíne látszik, nem fehér lemez
+      done();
       if (want === h) return; want = h; const t = await picture(h); if (want !== h) return;
-      for (const m of faces) { const first = !m.map !== !t; m.map = m.bumpMap = t; if (t) m.color.setScalar(DIM); else m.color.set(D.skin.GRADE[h][0]); m.bumpScale = 2; if (first) m.needsUpdate = true; } done();
+      for (const m of faces) { const first = !m.map !== !t; m.map = m.bumpMap = t; if (t) m.color.setScalar(DIM); else plain(m, h); m.bumpScale = 2; if (first) m.needsUpdate = true; } done();
     },
   };
 }

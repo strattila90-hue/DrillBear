@@ -53,7 +53,8 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
   g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(e.src,0,0);g.globalCompositeOperation='source-over';
   const t=GMACH.T[dst];if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(P,c,rep),src:c,rc:true};return true},
  // a szint- és képállapot kulcsa; változáskor újrafest, és a két sprite-csoport textúráját közvetlenül cseréli
- lvTex(){const LV=W.LVT;if(!LV)return;const K=W.MSK,sb=!!K&&K.ready(0,LV.lv[1]),sh=!!K&&K.ready(1,LV.lv[0]),kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8)|(sb?4096:0)|(sh?8192:0);if(kk===GMACH.rk)return;GMACH.rk=kk;
+ lvTex(){const LV=W.LVT;if(!LV)return;const K=W.MSK,sb=!!K&&K.ready(0,LV.lv[1]),sh=!!K&&K.ready(1,LV.lv[0]);if(K&&(GMACH.sb&&!sb&&K.wait(0,LV.lv[1])||GMACH.sh&&!sh&&K.wait(1,LV.lv[0])))return;/* az új szint képe töltődik: addig az előzőé marad, fölösleges átszínezés nélkül */
+  const kk=(LV.lv[1]&15)|((LV.lv[0]&15)<<4)|((GMACH.real&15)<<8)|(sb?4096:0)|(sh?8192:0);if(kk===GMACH.rk)return;GMACH.rk=kk;
   /* v8.03: ha a szint anyagképe megvan (render/machskin.js), az kerül a gépre; különben a régi átszínezés */GMACH.sb=sb;GMACH.sh=sh;const hf=LV.lv[0],hh=LV.lv[1];
   if(!(sb&&GMACH.skin('bodyL',0,K.img('b',hh),false)))GMACH.recol('body','bodyL',0,LV.fill('h',hh),false);if(GMACH.body&&GMACH.T.bodyL)GMACH.body.texture=GMACH.T.bodyL.tex;
   if(!(sh&&GMACH.skin('fluteL',1,K.img('f',hf),true)))GMACH.recol('flute','fluteL',1,LV.fill('f',hf),true);if(!(sh&&GMACH.skin('spinL',2,K.img('h',hf),false)))GMACH.recol('spin','spinL',2,LV.fill('f',hf),false);
@@ -61,7 +62,7 @@ const GMACH={T:{},ver:0,drew:false,top:null,real:0,loading:0,force:false,on:fals
  sb:false,sh:false,
  // v8.03: a szint anyagképe a recol() vásznára (ugyanaz a textúra frissül, nem gyűlnek a videokártyán a régi szintek)
  skin(dst,j,im,rep){const d=W.document;if(!im||!d||!GMACH.P)return false;const w=im.width|0,h=im.height|0;if(w<2||h<2)return false;if(!GMACH.rc)GMACH.rc=[d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas'),d.createElement('canvas')];
-  const c=GMACH.rc[j],t=GMACH.T[dst];if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext&&c.getContext('2d');if(!g)return false;g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.drawImage(im,0,0);
+  const c=GMACH.rc[j],t=GMACH.T[dst];if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext&&c.getContext('2d');if(!g)return false;g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.drawImage(W.MSK&&MSK.px?MSK.px(im):im,0,0);
   if(t&&t.rc&&t.tex&&t.tex.baseTexture)t.tex.baseTexture.update();else GMACH.T[dst]={tex:GMACH.mk(GMACH.P,c,rep),src:c,rc:true};return true},
  // a fej képkockái (résztextúrák a szintszínű lapból); csak képbetöltéskor és szintváltáskor készül
  frames(){const P=GMACH.P,e=GMACH.T.spinL&&GMACH.T.spinL.tex?GMACH.T.spinL:GMACH.T.spin;if(!P||!e||!e.tex||!GMACH.hs||!P.Rectangle)return;const b=e.tex.baseTexture;if(b===GMACH.frb)return;GMACH.frb=b;const w=D.SPIN_W,h=D.SPIN_H;

@@ -33,6 +33,8 @@ const WBAY={at:false,u:0,act:0,to:0,vm:D.V,cb:null,next:'',own:null,sw:0,sh:0,of
   WBAY.say(L('{i:wrench} Irány a műhely! A gép magától a daru alá gurul.','{i:wrench} Off to the workshop! The machine rolls under the crane by itself.'));if(typeof live==='function')live()},
  cancel(){if(!WBAY.act)return;WBAY.act=0;WBAY.cb=null;WBAY.trail()},
  trail(){if(W.WIN&&S.depth<=.01)WIN.trail()},
+ // az odagurulás pillanatnyi sebessége, m/s (js/joy.js brake)
+ spd(){return WBAY.act?Math.abs(M[1]):0},
  /* a step() hívja a lefektetés után: igaz = az odagurulás viszi a gépet. dt: játékidő */
  step(dt){if(!WBAY.act)return false;const m=WBAY.act<0?'L':'R';if(WBAY.own!==S||S.depth>.01||S.st!==m){WBAY.cancel();return false}
   S.mode='';if(W.HYD&&HYD.pose>.5&&W.ENG&&!ENG.ready()){if(!(S.fuel>0))HYD.reset();return true}

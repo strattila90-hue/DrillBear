@@ -39,6 +39,6 @@ t('ÁLL gomb: rögzített menetben a középső gomb azonnal megállít; újabb 
  ok(typeof J.halt==='function'&&typeof J.moving==='function');S.st='idle';eq(J.moving(),false);eq(J.halt(),false,'állva nincs teendő');
  S.st='R';eq(J.moving(),true);J.gl={x:1,v:0};eq(J.halt(),true);eq(J.gl,null);eq(J.pd,null);eq(J.dir,null);
  const j=rd('js/joy.js');ok(/if\(JOY\.act\(\)===d\)\{JOY\.stopTap=true;JOY\.snapX=null;JOY\.gl=null;JOY\.go\(null\)/.test(j),'ugyanarra a gombra koppintás old');
- ok(/closest\('#jSt'\);if\(!t\|\|!JOY\.moving\(\)\)return;e\.preventDefault\(\);e\.stopPropagation\(\);JOY\.halt\(\)/.test(j));const ui=rd('js/drillui.js');ok(/\.jSt\.stop/.test(ui));
+ ok(/closest\('#jSt'\);if\(!t\|\|!JOY\.moving\(\)\)return;e\.preventDefault\(\);e\.stopPropagation\(\);JOY\.stop\(\)/.test(j));/* v8.69: a felszínen fékezve, másutt azonnal (tests/v869.js) */const ui=rd('js/drillui.js');ok(/\.jSt\.stop/.test(ui));
  ok(j.includes("L('ÁLL','STOP')")&&j.includes("'STOP – halt the machine'"),'kétnyelvű')});
 };

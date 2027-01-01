@@ -10,7 +10,7 @@
 const D=W.MSKDATA&&W.MSKDATA.JKT,C=W.JKTC;if(!D||!C)return;
 W.MODS=W.MODS||[];W.MODS.push('jacket');
 const LD=new Float64Array(3),OP=new Float64Array(4),E0=Object.freeze({}),cl=(v,a,b)=>v<a?a:v>b?b:v;
-const lv=()=>{try{return S.u.h|0}catch(e){return 0}},lift=()=>W.TBM&&TBM.on&&TBM.on()&&Number.isFinite(TBM.L)?TBM.L:0;
+const lift=()=>W.TBM&&TBM.on&&TBM.on()&&Number.isFinite(TBM.L)?TBM.L:0;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 let NCK=null,HOT=null,FIX=null,ALL=null,SRC=null,G0=0;
 // a nyak képe: függőleges, hengeres árnyalás; egyszer sül
@@ -22,9 +22,9 @@ function hot(g){if(!HOT)HOT=new Array(17).fill('');const i=Math.round(cl(g,0,1.2
 function blit(c,im,a,b,da,y1){const q=im.height/(2*D.R),w=b-a,h=(y1===undefined?D.R:y1)+D.R;if(!(w>1e-3))return;c.drawImage(im,(a-D.X0)*q,0,w*q,h*q,a+da,-D.R,w,h)}
 /* a szint két kész képe: ALL a zárt páncél a két zárt aknaajtóval, FIX a mindig álló részek; alattuk a két kormányhenger, mert a gallér takarja a közepüket. Szintenként egyszer készül (SRC: a forrás).
    A szint fényének legkisebb értéke (G0) bele van sütve, így a felszínen nem kell második másolás */
-function build(im,l){if(SRC===im)return;const h=im.height,q=h/(2*D.R),w=Math.round((D.X1-D.X0)*q),A=ALL&&ALL.width===w&&ALL.height===h?ALL:mk(w,h),F=FIX&&FIX.width===w&&FIX.height===h?FIX:mk(w,h);G0=Math.max(0,W.MSKDATA.GLOW[l]-W.MSKDATA.PULSE[l])||0;
+function build(im,l){if(SRC===im)return;const s=W.MSK.px?MSK.px(im):im/* a kicsomagolt másolat */,h=im.height,q=h/(2*D.R),w=Math.round((D.X1-D.X0)*q),A=ALL&&ALL.width===w&&ALL.height===h?ALL:mk(w,h),F=FIX&&FIX.width===w&&FIX.height===h?FIX:mk(w,h);G0=Math.max(0,W.MSKDATA.GLOW[l]-W.MSKDATA.PULSE[l])||0;
  for(let p=0;p<2;p++){const x=(p?F:A).getContext('2d');if(!x||!x.setTransform)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.setTransform(q,0,0,q,-D.X0*q,D.R*q);x.lineJoin='round';if(!p&&W.UCR&&W.UCDATA&&UCR.ok())for(let u=0;u<UCDATA.U.length;u++){const b=UCDATA.U[u].bay,H=UCDATA.BELLY-UCDATA.BAY_Y;UCR.door(x,u,b[0],b[1]-b[0],H,1);UCR.rim(x,b[0],b[1]-b[0],H)}if(W.JSK&&JSK.joint)JSK.joint(x,0);
-  for(let g=0;g<(G0>.01?2:1);g++){if(g){x.globalCompositeOperation='lighter';x.globalAlpha=G0}if(!p)blit(x,im,D.X0,D.X1,0);else parts(x,im)}x.globalCompositeOperation='source-over';x.globalAlpha=1}
+  for(let g=0;g<(G0>.01?2:1);g++){if(g){x.globalCompositeOperation='lighter';x.globalAlpha=G0}if(!p)blit(x,s,D.X0,D.X1,0);else parts(x,s)}x.globalCompositeOperation='source-over';x.globalAlpha=1}
  ALL=A;FIX=F;SRC=im}
 // a tokok, a gallér, az orrgyűrű; k: a sínekkel együtt (a zárógyűrű helyén a szomszédos sínszakasz)
 function parts(x,im,k){const T=D.TOK,E=-D.EDGE,s=D.S0+D.LOCK[0]-.02,e=D.S0+D.LOCK[1]+.02,q=im.height/(2*D.R);blit(x,im,T[0][0],T[0][1],0);blit(x,im,T[1][0],T[1][1],0,E);blit(x,im,D.COL[0],D.COL[1],0);blit(x,im,T[2][0],T[2][1],0,E);blit(x,im,D.NOSE[0],D.X1,0);if(k===0)return;
@@ -35,14 +35,15 @@ function slices(c,k){for(let i=0;i<3;i++){const s=D.SL[i];for(let j=s.N-1;j>=0;j
 const quad=(V,a,b,t,h)=>{const x=V.x;let p=V.lw(a,t);x.moveTo(p[0],p[1]);p=V.lw(b,t);x.lineTo(p[0],p[1]);p=V.lw(b,h);x.lineTo(p[0],p[1]);p=V.lw(a,h);x.lineTo(p[0],p[1]);x.closePath()};
 const JKT=W.JKT={off:false,fx:null,D,
  // használható-e: van Pixi-gép, és a szint képe betöltődött
- src(){const G=W.GMACH;return JKT.off||!W.MSK||!G||!G.want||!G.want()||!(W.TBM&&TBM.on&&TBM.on())?null:MSK.img('z',lv())},
+ src(){const G=W.GMACH;return JKT.off||!W.MSK||!G||!G.want||!G.want()||!(W.TBM&&TBM.on&&TBM.on())?null:JKT.im(MSK.hull())},
+ im(l){return l<0?null:MSK.img('z',l)},
  // a zárás állása: 0 nyitva … 1 zárva
  v(){const f=JKT.fx;if(f===0)return 0;const k=f===null?(W.MX?MX.sh():0):f;return k>0&&JKT.src()?k:0},
  sealed(){return JKT.v()>=1},
  // rajta van-e a páncél a gépen (a tokok és a gallér nyitva is látszanak)
  up(){return JKT.src()?1:0},
  /* a páncél a gép rétegére; c transzformációja a gép rendszere */
- over(c){const im=JKT.src();if(!im||!common())return;const k=JKT.v(),l=W.MSKC.lv(lv());build(im,l);if(!ALL)return;const o=W.GMACH&&GMACH.mo||E0,L=lift(),N=D.NECK,st=Number.isFinite(o.stroke)?o.stroke:0,full=k>=1;
+ over(c){const im=JKT.src();if(!im||!common())return;const k=JKT.v(),l=W.MSKC.lv(MSK.hull());build(im,l);if(!ALL)return;const o=W.GMACH&&GMACH.mo||E0,L=lift(),N=D.NECK,st=Number.isFinite(o.stroke)?o.stroke:0,full=k>=1;
   c.save();if(L)c.translate(0,-L);
   /* zárva a rátétekből csak az marad, ami a nyitott oldalakon vagy a fejen van: a páncélból semmi nem lóghat ki */
   if(full){JKT.trim(c);if(st>.01)c.drawImage(NCK,N[0],-N[2],N[1]+st-N[0],2*N[2]);blit(c,ALL,D.X0,D.X1,0)}else{if(k>0){/* ami a tetőn a szeleteknél magasabb, a rácsúszó szelet alá kerül */C.lead(D,k,LD);c.clearRect(D.X0,-9,LD[0]-D.X0,9-D.R+.1);c.clearRect(LD[1],-9,LD[2]-LD[1],9-D.R+.1)}blit(c,FIX,D.X0,D.X1,0);if(k>0)slices(c,k)}

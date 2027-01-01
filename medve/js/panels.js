@@ -84,8 +84,8 @@ function split(w, mesh) {
 
 /* -> {move(door), W} ; door: 0 = zárva … 1 = nyitva */
 export function panels(model) {
-  const N = model.nodes, W = {}, two = new Map(), m = new T.Matrix4(), t = new T.Matrix4();
-  const both = (mat, hole, free) => { const k = mat.name + !!hole + !!free; if (!two.has(k)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; if (free) c.userData.free = true; if (hole) bore(c, hole); two.set(k, c); } return two.get(k); };
+  const N = model.nodes, W = {}, lids = [], two = new Map(), m = new T.Matrix4(), t = new T.Matrix4();
+  const both = (mat, hole, free) => { const k = mat.name + !!hole + !!free; if (!two.has(k)) { const c = mat.clone(); c.side = T.DoubleSide; c.shadowSide = T.DoubleSide; if (free) { c.userData.free = true; lids.push(c); } if (hole) bore(c, hole); two.set(k, c); } return two.get(k); };
   {
     const w = SIDE;
     const node = N[w[0]], inner = node.children.find(c => !c.name && c.children.some(o => o.isMesh)), q = inner.scale.x;
@@ -107,6 +107,7 @@ export function panels(model) {
       if (h) { h.matrix.makeTranslation(DOOR.wheel[0], 0, DOOR.wheel[1]).multiply(m.makeRotationY(turn)).multiply(t.makeTranslation(-DOOR.wheel[0], 0, -DOOR.wheel[1])); h.matrixWorldNeedsUpdate = true; }
     }
     hole.value = door > .3 ? 1 : 0;
+    for (const c of lids) c.aoMapIntensity = 1.2 * (1 - .8 * smooth(clamp((door - .35) / .65, 0, 1)));   // a csukott állás sarokárnyéka nyitva nem maradhat az ajtó belsején
   }
   move(0);
   return { move, W, DOOR };

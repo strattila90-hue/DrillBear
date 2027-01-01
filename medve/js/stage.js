@@ -6,15 +6,21 @@ import { hangar, reflections, glowTexture } from './hangar.js';
 import { panels } from './panels.js';
 import { xray } from './xray.js';
 import { inside } from './inside.js';
-import { tuck, jacket } from './jacket.js';
+import { tuck, jacket, PIVOT } from './jacket.js';
 import { levels } from './level.js';
 import { gastank } from './gastank.js';
 import { loosen, mined, advance } from './flow.js';
 
 const RAD = Math.PI / 180, clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
 export const RANGE = { el: [-6, 78], rpm: [0, 60], yaw: [-22, 22] };
-/* a gép befoglaló méretei a három.js rendszerében: [x tól-ig, y tól-ig, fél szélesség]; a felső rész (kazán, árboc) külön doboz */
-const HULL = [-8.95, 5.65, 2.25], TOP = [-7.6, -1.4, .75], MID = (HULL[0] + HULL[1]) / 2;
+const MID = -1.65;                                                          // a gép hosszának közepe (x)
+/* A gép körvonalának pontjai a képkivágáshoz, négyesével: x, oldalirány, magasság, és hogy a magasság mihez mérődik (0 a hajótest tengelye, 1 a padló, 2 a kazán és az árboc teteje).
+   Gyűrűk: a páncél fara, orra és a csukló gallérjának eleje, a fúrófej pereme; tail, nose, neck: a helyük a játék adataiból. */
+export function outline(tail, nose, neck) {
+  const o = [5.95, 0, 0, 0]; for (const [x, r] of [[tail, 2.22], [neck, 2.22], [nose, 2.2], [4.35, 2.3]]) for (let i = 0; i < 8; i++) o.push(x, r * Math.cos(i * Math.PI / 4), r * Math.sin(i * Math.PI / 4), 0);
+  for (const y of [-1.96, 1.96]) o.push(-6.4, y, 0, 1, 3.45, y, 0, 1); for (const y of [-.6, .6]) o.push(-7.1, y, 0, 2, -1.85, y, 0, 2);
+  return new Float32Array(o);
+}
 
 /* Színleképezés: AgX, a Blender „Medium High Contrast” beállításával (1,2-es kontraszt a logaritmikus térben, 0,4 körül),
    hogy az oldal és a Blenderben készült videó színei egyezzenek. */
@@ -38,7 +44,7 @@ export function stage(canvas, model, tex, calm, data) {
   const each = (n, f) => N[n].traverse(o => { if (o.isMesh) f(o); });
   for (const n of ['shred0', 'shred1', 'shred2', 'shred3', 'augL', 'augR', 'anemo']) each(n, o => { o.castShadow = false; });
   each('drill', o => { o.receiveShadow = false; });                     // a fej forog, az árnyékkép viszont áll
-  each('slits', o => { o.material = MAT.slit = MAT.slit || MAT.lampoff.clone(); o.castShadow = false; });
+  each('slits', o => { if (!MAT.slit) { const m = MAT.slit = MAT.lampoff.clone(); m.color.setRGB(.10, .075, .05, T.LinearSRGBColorSpace); m.emissive.setRGB(1, .42, .12, T.LinearSRGBColorSpace); } o.material = MAT.slit; o.castShadow = false; });   // kikapcsolva sötét üveg, égve meleg fény
   for (const k in MAT) { MAT[k].shadowSide = T.DoubleSide; MAT[k].aoMapIntensity = 1.2; }   // a héjak nyitottak: így nem szökik át fény az árnyékon
   // ajtó, gáztartály, röntgenkép, a gép belseje, páncélhüvely, szintanyagok; gyenge készüléken feleannyi kőzetdarabbal
   const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3, PAN = panels(model), GT = gastank(model), hullMat = [...tuck(model, data.skin.JKT)];
@@ -92,19 +98,19 @@ export function stage(canvas, model, tex, calm, data) {
 
   /* kamera: távol a teljes gép befér a képbe minden irányból; közel a néző a gép mellett, annak körvonalát követve jár */
   const dir = new T.Vector3(), right = new T.Vector3(), up = new T.Vector3(), tgt = new T.Vector3(), pos = new T.Vector3(), v = new T.Vector3(), eye = new T.Vector3(), at = new T.Vector3(), gap = new T.Vector3();
+  const RIM = (({ X0, X1, COL }) => outline(X0 + PIVOT, X1 + PIVOT, COL[1] + PIVOT))(data.skin.JKT);
   function look() {
     const a = now.az * RAD, e = now.el * RAD, c = Math.cos(a), d = Math.sin(a), ce = Math.cos(e), se = Math.sin(e), k = moves.k;
     dir.set(c * ce, se, d * ce); right.set(d, 0, -c); up.set(-c * se, ce, -d * se);
-    const h1 = k.hull + 2.25, h2 = k.hull + mix(4.55, 2.2, k.mast);
-    tgt.set(MID, h1 * .5 + .25, 0);
-    const ty = Math.tan(cam.fov * RAD / 2), tx = ty * cam.aspect * .95; const vy = ty * (H - S.insets.top - S.insets.bottom) / H * .98;
-    let far = 0;
-    for (let b = 0; b < 2; b++) for (let i = 0; i < 8; i++) {
-      const Q = b ? TOP : HULL;
-      v.set(Q[i & 1], i & 2 ? (b ? h2 : h1) : (b ? h1 : 0), (i & 4 ? 1 : -1) * Q[2]).sub(tgt);
-      const z = v.dot(dir); far = Math.max(far, z + Math.abs(v.dot(right)) / tx, z + Math.abs(v.dot(up)) / vy);
+    const top = k.hull + mix(4.55, 2.65, k.mast), ty = Math.tan(cam.fov * RAD / 2), tx = ty * cam.aspect * .93, vy = ty * (H - S.insets.top - S.insets.bottom) / H * .96, jc = Math.cos(now.yaw * RAD), js = Math.sin(now.yaw * RAD);
+    // a körvonal minden pontja beférjen: balra, jobbra, fel és le mennyi távolság kellene; a kép közepe a két szélső közé kerül
+    tgt.set(MID, top / 2, 0); let l = 0, q = 0, u = 0, w = 0;
+    for (let i = 0; i < RIM.length; i += 4) {
+      const t = RIM[i + 3], x = RIM[i], y = RIM[i + 1], f = x > 0;    // az elülső rész a csuklóval együtt fordul
+      v.set(f ? jc * x + js * y : x, RIM[i + 2] + (t > 1 ? top : t ? 0 : k.hull), f ? jc * y - js * x : y).sub(tgt);
+      const z = v.dot(dir), a = v.dot(right) / tx, b = v.dot(up) / vy; l = Math.max(l, z - a); q = Math.max(q, z + a); w = Math.max(w, z - b); u = Math.max(u, z + b);
     }
-    far *= .92 + .08 * now.xr;                                           // a doboz sarkai üresek, közelebb is elfér; az áttetsző gép egészben látszik
+    const far = Math.max(l + q, u + w) / 2; tgt.addScaledVector(right, (q - l) / 2 * tx).addScaledVector(up, (u - w) / 2 * vy);
     const n = now.near, m = n * n * (3 - 2 * n) * .5 + n * .5;
     pos.copy(dir).multiplyScalar(far).add(tgt);
     at.set(MID + c * 5.2, mix(k.hull + .1, 3.1, .25), 0); const rr = Math.hypot(c * 5.3, d * 7.4) + Math.max(0, se) * 4.2;
@@ -131,7 +137,7 @@ export function stage(canvas, model, tex, calm, data) {
   function lights(dt) {
     const x = now.rpm / RANGE.rpm[1], k = moves.k; heat += (x * x - heat) * Math.min(1, dt * .9);
     hot.emissiveIntensity = heat * .85; hot.color.copy(hotc).multiplyScalar(1 - .85 * Math.min(1, heat * 2.5));   // sötétebb alapon narancs az izzás, nem rózsaszín
-    MAT.slit.emissiveIntensity = mix(.12, 2.2, k.slit); IN.ember.emissiveIntensity = .12 + heat * 5;
+    MAT.slit.emissiveIntensity = mix(.02, 1.1, k.slit); IN.ember.emissiveIntensity = .12 + heat * 5;
     if (mark.visible) { markT += dt; mark.material.opacity = Math.max(0, 1 - markT / .9); mark.scale.setScalar(.35 + markT * 1.1); mark.visible = markT < .9; }
     for (const f of flares) {
       f.getWorldPosition(v); const g = gap.copy(v).sub(cam.position), len = g.length(), face = Math.max(0, -(g.x * Math.cos(now.yaw * RAD) - g.z * Math.sin(now.yaw * RAD)) / len);
