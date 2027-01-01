@@ -23,6 +23,7 @@ const GRM={st:null,
  // a rajz a gép hajótest-rendszerében (TBM.post hívja, a test után, a festett Pixi-test fölött is)
  draw(x,o){const s=GRM.ens();if(!s||!o||!o.main)return;const P=W.GRMP,Wn=K.CR_WIN,R=K.CR_ROLL,ch=K.CH,pa=K.PATH;
   x.save();x.lineCap='round';x.lineJoin='round';
+  /* v8.71: festett gépen a fogaskerekek és a csiga is festett kép (render/paintbody.js); a törmelék közös */if(W.GMACH&&GMACH.on&&W.PBD&&PBD.on()){PBD.gears(x,s[4]);PBD.auger(x,s[0])}else{
   // 1. daráló: betekintő nyílás, két fogas henger (ellentétes irány), elmosódás nagy fordulaton
   x.fillStyle='#101114';x.strokeStyle='#5a6068';x.lineWidth=.06;x.beginPath();if(x.roundRect)x.roundRect(Wn[0],Wn[1],Wn[2],Wn[3],.12);else x.rect(Wn[0],Wn[1],Wn[2],Wn[3]);x.fill();x.stroke();
   x.save();x.clip();const ph=s[4],bl=s[5];
@@ -41,7 +42,7 @@ const GRM={st:null,
   const pt=K.PITCH_M,off=s[0]/TAU*pt%pt,nf=Math.ceil(ch[2]/pt)+1,x1=ch[0]+ch[2];x.strokeStyle='#b9a27a';x.lineWidth=K.FLIGHT_W;x.beginPath();
   for(let k=0;k<nf;k++){const fx=x1-(k*pt+off);if(fx<ch[0]+.24||fx>x1)continue;x.moveTo(fx,ch[1]+.02);x.lineTo(fx-.24,ch[1]+ch[3]-.02)}x.stroke();
   // 4. farok-garat
-  const e=pa[pa.length-1];x.fillStyle='#2a2c30';x.beginPath();x.moveTo(e[0]+.35,ch[1]);x.lineTo(e[0]-.05,ch[1]);x.lineTo(e[0]+.1,e[1]+.12);x.lineTo(e[0]+.35,e[1]+.12);x.closePath();x.fill();
+  const e=pa[pa.length-1];x.fillStyle='#2a2c30';x.beginPath();x.moveTo(e[0]+.35,ch[1]);x.lineTo(e[0]-.05,ch[1]);x.lineTo(e[0]+.1,e[1]+.12);x.lineTo(e[0]+.35,e[1]+.12);x.closePath();x.fill()}
   // 5. törmelék: a pályán (csiga) vagy kihullva; a réteg színe
   let col='#8a7558';try{if(typeof layer==='function'){const L=layer(S.depth);if(L&&L[4])col=L[4]}}catch(err){}
   const N=K.N_CHIP,H=P.HDR,LEN=P.LEN;

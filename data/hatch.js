@@ -6,7 +6,7 @@ const F=o=>{for(const k in o)if(o[k]&&typeof o[k]==='object')F(o[k]);return Obje
 W.HATCHDATA=F({
  ON:true,                    // false: a v7.27 ablakai, a benti legénység és az orr-kijelző
  // ---- ajtó, burkolat ----
- X:-8.42,Y:-.47,RX:.56,RY:.8,// az ajtó közepe és féltengelyei
+ X:-8.815,Y:-.425,RX:.59,RY:.8,// az ajtó közepe és féltengelyei (v8.71: a festett testen)
  N:2.5,                      // az ovális teltsége (2: ellipszis)
  RIM:.13,                    // a keret (perem) szélessége
  PLATE:[-9.22,-1.32,3.28,1.12],// a kabinablakok helyén lévő szegecselt lemez (x, y, szélesség, magasság)

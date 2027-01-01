@@ -27,7 +27,7 @@ const O2={A0:-9.0,A1:-6.55,B:.1,R:.28,   // a palack helye: tengely menti végpo
   const p0=lw(O2.A0,O2.B),p1=lw(O2.A1,O2.B),o=lw(O2.A0,O2.B-1),dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy);if(len<4)return;
   // helyi rendszer: u a palack tengelye (a farok felől az orr felé), v „felfelé” (a test teteje felé)
   const ux=dx/len,uy=dy/len,vl=Math.hypot(o[0]-p0[0],o[1]-p0[1])||1,vx=(o[0]-p0[0])/vl,vy=(o[1]-p0[1])/vl,r=px(O2.R);
-  if(hid!==1){x.save();x.transform(ux,uy,vx,vy,p0[0],p0[1]);
+  if(hid!==1&&!(W.PBD&&PBD.on())/* v8.71: a palack a festett test része */){x.save();x.transform(ux,uy,vx,vy,p0[0],p0[1]);
   // a helyi rendszerben +y a gép „felfelé” iránya: a fény felülről jön, az árnyék lefelé (−y) és előre (+x) esik
   const ol=cl(K*O2.OLK,O2.OL0,O2.OL1);
   // hátlap: a testhez csavarozott tartólemez (a palack ezen ül), négy csavarral

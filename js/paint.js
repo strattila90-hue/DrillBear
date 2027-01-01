@@ -16,7 +16,7 @@ const PNT={T,
  hc(def){try{const e=PNT.find('c',PNT.st().c);return e[3]&&PNT.has('c',e[0])?e[3]:def}catch(x){return def}},
  lens(col){try{const e=PNT.find('l',PNT.st().l);if(!e[3]||!PNT.has('l',e[0]))return col;return {'#fff6cc':e[3].f,'#fff0b8':e[3].f2,'#ffe9a8':e[3].s}[col]||col}catch(x){return col}},
  // a díszcsík a hátsó törzsön (a gép méteres koordinátáiban)
- mach(x){try{const e=PNT.find('s',PNT.st().s);if(e[0]==='nincs'||!PNT.has('s',e[0]))return;const y=-.22,h=.12,x0=-12.2,x1=-5.6;x.save();
+ mach(x){try{const e=PNT.find('s',PNT.st().s);if(e[0]==='nincs'||!PNT.has('s',e[0]))return;const pb=W.PBD&&W.GMACH&&GMACH.on&&PBD.on()?W.PBDATA.STRIPE:null,y=pb?pb[2]:-.22,h=pb?pb[3]:.12,x0=pb?pb[0]:-12.2,x1=pb?pb[1]:-5.6;x.save();
   if(e[3]==='hazard'){x.fillStyle='#1b1c1f';x.fillRect(x0,y,x1-x0,h);x.fillStyle='#f0c040';for(let px=x0;px<x1;px+=.5){x.beginPath();x.moveTo(px,y+h);x.lineTo(px+.14,y);x.lineTo(Math.min(px+.3,x1),y);x.lineTo(Math.min(px+.16,x1),y+h);x.closePath();x.fill()}}
   else{x.fillStyle=e[3];x.fillRect(x0,y,x1-x0,h)}x.restore()}catch(x_){}},
  buy(g,id){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('{i:palette} A műhely csak a bázison érhető el.');const e=PNT.find(g,id),o=PNT.st(),key=g+':'+e[0];

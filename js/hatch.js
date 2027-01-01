@@ -66,11 +66,15 @@ const H=W.HATCH={off:0,wr:0/* a go() már burkolva */,idle:0,call:0/* 1: a ját�
   if(m.act!=='walk'&&m.s===3)q[8]+=.03*Math.sin(w+H.t*1.9);const e=Math.min(1,dt*k),p=m.p;for(let j=0;j<NP;j++)p[j]+=(q[j]-p[j])*e},
  puff(m){const i=H.pn++%D.PUFF*4,h=D.H[m.i],P=H.P;P[i]=m.a+m.f*.13*h;P[i+1]=m.b-.9*h;P[i+2]=D.PUFF_S;P[i+3]=m.f},
  // ---- rajz ----
- hull(x,o){if(!sprites())return;const p=H.open;x.save();x.translate(D.X,D.Y);const w=D.RX+D.RIM+.1,h=D.RY+D.RIM+.1;x.drawImage(sp.rim,-w,-h,2*w,2*h);
+ hull(x,o){if(!sprites())return;const p=H.open;if(o&&o.hyd!==undefined&&W.GMACH&&GMACH.on&&W.PBD&&PBD.on()){if(p>0)H.leaf(x,p);return}/* v8.71: a csukott ajtó a festett test része */x.save();x.translate(D.X,D.Y);const w=D.RX+D.RIM+.1,h=D.RY+D.RIM+.1;x.drawImage(sp.rim,-w,-h,2*w,2*h);
   const sw=ss((p-D.WHEEL_T)/(1-D.WHEEL_T)),a=sw*D.SWING,c=Math.cos(a),n=Math.sin(a);
   if(sw>0){x.drawImage(sp.inn,-D.RX,-D.RY,2*D.RX,2*D.RY)}
   const k=Math.abs(c)<.05?(c<0?-.05:.05):c;x.translate(-D.RX,0);/* a szárny éle: a vastagsága a nyílással látszik */if(n>.05){x.save();x.translate(.1*n,0);x.scale(k,1+.05*n);x.drawImage(sp.edge,0,-D.RY,2*D.RX,2*D.RY);x.restore()}
   x.scale(k,1+.05*n);x.drawImage(c<0?sp.back:sp.door,0,-D.RY,2*D.RX,2*D.RY);if(c>0){x.translate(D.RX,0);x.rotate(ss(p/D.WHEEL_T)*TAU*1.25);const r=D.WHEEL_R+.05;x.drawImage(sp.wheel,-r,-r,2*r,2*r)}x.restore()},
+ /* a festett ajtó nyitva: sötét nyílás, a szárny a test képéből kivágva fordul ki, előbb a zárkerék forog */
+ leaf(x,p){const sw=ss((p-D.WHEEL_T)/(1-D.WHEEL_T)),d=PBD.door(D.X-D.RX,D.Y-D.RY,2*D.RX,2*D.RY,oval0);x.save();x.translate(D.X,D.Y);if(sw>0&&d){const a=sw*D.SWING,c=Math.cos(a),n=Math.sin(a),k=Math.abs(c)<.05?(c<0?-.05:.05):c;x.drawImage(sp.inn,-D.RX,-D.RY,2*D.RX,2*D.RY);x.translate(-D.RX,0);
+   if(n>.05){x.save();x.translate(.1*n,0);x.scale(k,1+.05*n);x.drawImage(sp.edge,0,-D.RY,2*D.RX,2*D.RY);x.restore()}x.scale(k,1+.05*n);x.drawImage(c<0?sp.back:d,0,-D.RY,2*D.RX,2*D.RY);if(c>0)x.translate(D.RX,0)}
+  if(!(sw>0&&Math.cos(sw*D.SWING)<=0)){x.rotate(ss(p/D.WHEEL_T)*TAU*1.25);PBD.wheel(x)}x.restore()},
  world(V){if(!H.on())return;if(!H.wr)H.wrap();H.seen=H.now();const m=V.bm,mx=H.mx,K=V.K||1;H.step(V.dt,H.calm(V));if(H.ph===0)return;
   if(m){mx[0]=m.a;mx[1]=m.b;mx[2]=m.c;mx[3]=m.d;mx[4]=m.e;mx[5]=m.f;H.wx=V.rx+(m.e-V.cx)/K;H.wy=V.ry+(m.f-V.cy)/K}/* fordulás közben (nincs gépi rendszer) az utolsó hely, a világhoz rögzítve */
   else{mx[4]=V.cx+(H.wx-V.rx)*K;mx[5]=V.cy+(H.wy-V.ry)*K}
@@ -109,6 +113,7 @@ const H=W.HATCH={off:0,wr:0/* a go() már burkolva */,idle:0,call:0/* 1: a ját�
 };
 const boot=(x,a,b,side)=>{x.fillStyle=C.line;x.beginPath();x.moveTo(a-.05,b-.03);x.lineTo(a+.035,b-.03);x.lineTo(a+(side?.09:.05),b+.024);x.lineTo(a-.05,b+.024);x.closePath();x.fill()};
 /* az ajtónyílás a gép rendszerében (a kilépő alak kivágása) */
+const oval0=x=>{const n=48;x.beginPath();for(let j=0;j<n;j++){const a=j/n*TAU,c=Math.cos(a),s=Math.sin(a);x.lineTo(D.X+Math.sign(c)*Math.pow(Math.abs(c),2/D.N)*D.RX,D.Y+Math.sign(s)*Math.pow(Math.abs(s),2/D.N)*D.RY)}x.closePath()};
 function oval(x){const L=W.TBM&&TBM.L>0?TBM.L:0,n=36;x.beginPath();for(let j=0;j<n;j++){const a=j/n*TAU,c=Math.cos(a),s=Math.sin(a),X=D.X+Math.sign(c)*Math.pow(Math.abs(c),2/D.N)*D.RX,Y=D.Y-L+Math.sign(s)*Math.pow(Math.abs(s),2/D.N)*D.RY;if(j)x.lineTo(X,Y);else x.moveTo(X,Y)}x.closePath()}
 /* ---- előre megrajzolt lapok (egyszer) ---- */
 let sp=null;

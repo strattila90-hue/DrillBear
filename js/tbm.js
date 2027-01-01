@@ -42,7 +42,7 @@ const TBM={u:1,cu:1,lt:0,
   // kiürítő garat: fúráskor kihulló kőzet a farokból
   if(run){for(let i=0;i<10;i++){const t=((ts/1000*1.1+h(i)*1.7)%1),px=-13.5-t*1.3,py=.78+t*t*.9+(h(i+2)-.5)*.25;x.globalAlpha=1-t*.7;x.fillStyle=i%3?col:'#4a3c2c';const z=.08+h(i+4)*.1;x.fillRect(px-z/2,py-z/2,z,z)}x.globalAlpha=1}},
  // motortér: behúzva a test belsejében (rács mögött), a felszínen hidraulikus emelőn kiemelkedik és „lélegzik”
- engine(x,o){const u=TBM.cu,ts=o.ts||0,tier=ERA('d'),G=W.GMDATA,PX=!!(W.GMACH&&GMACH.on&&G),
+ engine(x,o){if(W.GMACH&&GMACH.on&&W.PBD&&PBD.on()){PBD.engine(x,o);return}const u=TBM.cu,ts=o.ts||0,tier=ERA('d'),G=W.GMDATA,PX=!!(W.GMACH&&GMACH.on&&G),
   /* v7.16: a festett (Pixi) testen a motor a tetőre ül (alja = a tető síkja), a tető alatti rész (emelő, rudak) a testben marad;
      a lélegzés csak lefelé mozdít, így nem nyílik rés a tető fölött */
   br=PX?u*G.ENG_BREATH*(Math.sin(ts/520)-1)*.5:u*.05*Math.sin(ts/520),rise=u*(PX?G.ENG_RISE:1.7)+br,s=.62,top=-1.35-u*3.6,cb=PX?G.ROOF_Y:.15;
@@ -61,7 +61,7 @@ const TBM={u:1,cu:1,lt:0,
   const da=PX?G.DOOR_OPEN:1.75,dl=PX?G.DOOR_L:1.27,door=(hx,dir)=>{x.save();x.translate(hx,-1.72);x.rotate(-dir*u*da);/* v7.16: festett testen a nyitott ajtó laposan a tetőn fekszik (nem áll ki karként), és nem nyúlik túl a test sarkán */TBM.box(x,dir>0?0:-dl,-.09,dl,.12,TBM.steel(x,-.09,.03));x.fillStyle='#e9eef2';for(let i=0;i<4;i++)x.fillRect((dir>0?.12:-dl+.12)+i*dl*.236,-.06,.05,.05);x.restore()};
   door(-12.15,1);door(-9.6,-1)},
  // műszerárboc a kabin tetején
- mast(x,o){const u=TBM.cu;if(u<.03)return;const ts=o.ts||0,br=.04*Math.sin(ts/650),H=u*1.65+br*u,bx=-7.55,by=-1.72;
+ mast(x,o){const u=TBM.cu;if(u<.03)return;if(W.GMACH&&GMACH.on&&W.PBD&&PBD.on()){PBD.mast(x,o);return}const ts=o.ts||0,br=.04*Math.sin(ts/650),H=u*1.65+br*u,bx=-7.55,by=-1.72;
   // tető-fedél
   x.save();x.translate(bx-.32,by);x.rotate(-u*1.4);TBM.box(x,-.0,-.08,.32,.1,TBM.steel(x,-.08,.02));x.restore();
   const seg=[.16,.12,.085];seg.forEach((w,i)=>{const y0=by-H*(i/3),y1=by-H*((i+1)/3)-.08;TBM.rod(x,bx,y0,bx,y1,w,i?'#e3e7eb':'#9aa4ad')});

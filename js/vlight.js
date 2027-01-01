@@ -4,6 +4,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('vlight');
+const P0={rear:[-13,-.6],sideTop:[-7.4,-1.64],sideBot:[-6.05,1.6]};/* a lámpák helye a régi rajzon */
 const VL={
  // a világítás kizárólag a generátorról működik: bekapcsolt generátor = fény (fokozatosan gyullad), nincs generátor = sötét lámpák
  _g:1,gl(dt){const t=W.GEN?(GEN.running()?1:0):1;VL._g+=(t-VL._g)*Math.min(1,(dt||.016)*(t?3:6));if(Math.abs(t-VL._g)<.004)VL._g=t;return VL._g},
@@ -11,11 +12,11 @@ const VL={
  P:{front:[-1.71,-2.26],frontLow:[-1.72,2.37],rear:[-13,-.6],sideTop:[-7.4,-1.64],sideBot:[-6.05,1.6]},
  /* v8.02: a két első fényszóró helye a futómű állásából (data/undercarriage.js LAMP): a felszínen a kinyíló karon és a sárvédő orrán, fúrás közben
     a két résfény a fúrófej mögött, amely a löketével együtt mozog. Hívja: index.html mach(), a fő gépnél. */
- u:1,upd(o){const G=W.UCG;if(!G)return;const L=W.TBM&&Number.isFinite(TBM.L)?TBM.L:0,d=o.dep||0,st=Number.isFinite(o.stroke)?o.stroke:0,P=VL.P;VL.u=G.lamp(L);G.lens(P.front,0,L,d);G.lens(P.frontLow,1,L,d);if(VL.u<.5){P.front[0]+=st;P.frontLow[0]+=st}},
+ u:1,upd(o){const G=W.UCG;if(!G)return;const L=W.TBM&&Number.isFinite(TBM.L)?TBM.L:0,d=o.dep||0,st=Number.isFinite(o.stroke)?o.stroke:0,P=VL.P;VL.u=G.lamp(L);G.lens(P.front,0,L,d);G.lens(P.frontLow,1,L,d);if(VL.u<.5){P.front[0]+=st;P.frontLow[0]+=st}VL.pb=!!(W.GMACH&&GMACH.on&&W.PBD&&PBD.on());if(VL.pb)PBD.lamps(P,VL.u);else for(let i=0;i<2;i++){P.rear[i]=P0.rear[i];P.sideTop[i]=P0.sideTop[i];P.sideBot[i]=P0.sideBot[i]}},pb:false,
  // a rajz: lámpatest (render/machlamp.js) + fény a karosszérián (a mach() végén)
  /* v6.14: három rétegű gép – MLAY.cur 1: csak a fénykör (a statikus testre, összeadva), 2: a lencse + a fénykör a mozgó részekre (csak a meglévő képpontokra) */
  mach(x,o){const on=!!o.lit,P=VL.P,ML=W.MLAY?MLAY.cur:0,B=W.MLAMP;x.save();
-  if(B&&ML!==1){B.front(x,0,P.front,on,VL.u);B.front(x,1,P.frontLow,on,VL.u);B.rear(x,P.rear);B.bar(x,P.sideTop,on);B.bar(x,P.sideBot,on)}
+  if(VL.pb){/* v8.71: a hátsó, a felső és az alsó lámpa a festett testen van, a két fényszóró festett kép */if(VL.u>=.5){PBD.lamp(x,P.front,on,true);PBD.lamp(x,P.frontLow,on,false)}else if(B){B.front(x,0,P.front,on,VL.u);B.front(x,1,P.frontLow,on,VL.u)}}else if(B&&ML!==1){B.front(x,0,P.front,on,VL.u);B.front(x,1,P.frontLow,on,VL.u);B.rear(x,P.rear);B.bar(x,P.sideTop,on);B.bar(x,P.sideBot,on)}
   if(on){if(ML!==1){VL.halo(x,P.front,.6,0,ML);VL.halo(x,P.frontLow,.5,0,ML)}/* az első lámpák mozognak: nem a statikus rétegbe valók */VL.halo(x,P.rear,.6,1,ML);VL.halo(x,P.sideTop,.45,0,ML);VL.halo(x,P.sideBot,.45,0,ML)}
   x.restore()},
  halo(x,p,r,red,ML){x.globalCompositeOperation=ML===2||W.JTN&&JTN.baking?'source-atop':'lighter';const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r);g.addColorStop(0,red?'rgba(255,60,40,.4)':'rgba(255,240,190,.3)');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill();x.globalCompositeOperation='source-over'},

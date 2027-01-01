@@ -64,16 +64,16 @@ function sprites(){if(spG||typeof document==='undefined')return!!spG;const l=D.S
 const line=(x,a,b,c,d,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
 const dot=(x,a,b,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,TAU);x.fill()};
 /* egy henger: réz köpeny az (a, b) végtől, krómozott rúd a (c, d) végig */
-function cyl(x,a,b,c,d,w,k,two){const L=Math.hypot(c-a,d-b)||1,ux=(c-a)/L,uy=(d-b)/L,m=Math.min(k,L*.82),mx=a+ux*m,my=b+uy*m,nx=uy,ny=-ux,s=ny<0?1:-1;x.lineCap='butt';
+function cyl(x,a,b,c,d,w,k,two){if(W.PBD&&PBD.cyl(x,a,b,c,d,w,k,two))return;const L=Math.hypot(c-a,d-b)||1,ux=(c-a)/L,uy=(d-b)/L,m=Math.min(k,L*.82),mx=a+ux*m,my=b+uy*m,nx=uy,ny=-ux,s=ny<0?1:-1;x.lineCap='butt';
  line(x,mx,my,c,d,w*.62+.07,C.line);line(x,mx,my,c,d,w*.62,C.rodD);line(x,mx+nx*s*w*.08,my+ny*s*w*.08,c+nx*s*w*.08,d+ny*s*w*.08,w*.26,C.rod);
  line(x,a,b,mx,my,w+.09,C.line);line(x,a,b,mx,my,w,C.copD);line(x,a+nx*s*w*.12,b+ny*s*w*.12,mx+nx*s*w*.12,my+ny*s*w*.12,w*.56,C.cop);line(x,a+nx*s*w*.22,b+ny*s*w*.22,mx+nx*s*w*.22,my+ny*s*w*.22,w*.16,C.copL);
  if(two&&L-m>.5){const h=.5*(L-m),qx=mx+ux*h,qy=my+uy*h;line(x,mx,my,qx,qy,w*.8+.07,C.line);line(x,mx,my,qx,qy,w*.8,C.st);line(x,mx+nx*s*w*.12,my+ny*s*w*.12,qx+nx*s*w*.12,qy+ny*s*w*.12,w*.28,C.stL)}/* kétfokozatú rúd vastagabb tagja */
  // tömítőgallér
  line(x,mx-ux*.05,my-uy*.05,mx+ux*.05,my+uy*.05,w+.14,C.line);line(x,mx-ux*.03,my-uy*.03,mx+ux*.03,my+uy*.03,w+.07,'#d8b060')}
 /* v8.02: a kormányhenger konzolja: a falhoz (a futóműakna szemöldökéhez) csavarozott, kiálló lap; az aknaajtó mögötte csúszik */
-const lug=(x,a,b,sd)=>{const t=b-sd*D.LUG_H,w=D.LUG_W;for(let k=0;k<2;k++){x.fillStyle=k?C.st:C.line;const g=k?0:.045;x.beginPath();x.moveTo(a-w-g,t-sd*g);x.lineTo(a+w+g,t-sd*g);x.lineTo(a+w*.62+g,b+sd*(.17+g));x.lineTo(a-w*.62-g,b+sd*(.17+g));x.closePath();x.fill()}
+const lug=(x,a,b,sd)=>{if(W.PBD&&PBD.lug(x,a,b,sd,D.LUG_W,D.LUG_H))return;const t=b-sd*D.LUG_H,w=D.LUG_W;for(let k=0;k<2;k++){x.fillStyle=k?C.st:C.line;const g=k?0:.045;x.beginPath();x.moveTo(a-w-g,t-sd*g);x.lineTo(a+w+g,t-sd*g);x.lineTo(a+w*.62+g,b+sd*(.17+g));x.lineTo(a-w*.62-g,b+sd*(.17+g));x.closePath();x.fill()}
  line(x,a-w+.04,t+sd*.03,a+w-.04,t+sd*.03,.035,C.stL);for(let i=-1;i<2;i+=2)dot(x,a+i*w*.68,t+sd*.09,.04,'#d8b060')};
-const eye=(x,a,b,r)=>{dot(x,a,b,r+.045,C.line);dot(x,a,b,r,C.ring2);dot(x,a,b,r*.5,'#d8b060')};
+const eye=(x,a,b,r)=>{if(W.PBD&&PBD.eye(x,a,b,r))return;dot(x,a,b,r+.045,C.line);dot(x,a,b,r,C.ring2);dot(x,a,b,r*.5,'#d8b060')};
 /* pajzs egy oldalon (sd: −1 felső, +1 alsó); e: löket, g: szemcse 0..1, ht: izzás 0..1 */
 A.shield=function(x,sd,e,g,ht){const cb=D.SH_B+e,sh=-Math.sqrt(Math.max(0,.72*.72-Math.pow(Math.min(.7,.12+e*.75),2)))+.71,ca=D.SH_A-sh*.35,inb=cb-D.SH_H/2;x.lineCap='round';
  if(e>.01){// kitoló henger, két kar

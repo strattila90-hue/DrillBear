@@ -83,6 +83,7 @@ const GTKR={sp:null,key:'',jk:0,
     A fülke féme a páncélszint színét kapja (MSK.grade); a páncélhüvely alól csak a fedetlen része látszik (JKT.cut) */
  mach(V){if(W.DMG&&DMG.gone())return;if(!V||!V.lw||!W.GTK||!GTK.live()||typeof document==='undefined')return;const N=D.NICHE,c=W.JKT?JKT.cut(V,N.X0-.1,N.X1+.1):0;if(c===1)return;try{GTKR.niche(V)}finally{if(c===2)V.x.restore()}},
  niche(V){const x=V.x,N=D.NICHE,g=W.MSK?MSK.grade():null;let p=V.lw(N.X0,0);const ax=p[0],ay=p[1];p=V.lw(N.X0+1,0);const ux=p[0]-ax,uy=p[1]-ay;if(!(Math.hypot(ux,uy)*(N.X1-N.X0)>6))return;p=V.lw(N.X0,1);
+  if(W.PBD&&PBD.on()){/* v8.71: a fülke és a tartály a festett test része; itt csak a mérőablak */const v=GTK.v(),pl=GTK.stage()===2||GTK.on&&v>.5?.3+.5*pulse():0;x.save();x.transform(ux,uy,p[0]-ax,p[1]-ay,ax,ay);x.translate(-N.X0,0);PBD.gauge(x,v,v>=D.FULL?2:v>=D.WARN?1:0,pl);x.restore();return}
   common();if(!MS||MS.g!==g)MS=nset(g);const s=MS,G=N.G,v=GTK.v(),st=GTK.stage(),on=GTK.on,q=st===2,pul=pulse(),X=N.X0-.2,Y=N.TOP,w=s.w,h=s.h;
   x.save();x.transform(ux,uy,p[0]-ax,p[1]-ay,ax,ay);x.translate(-N.X0,0);const a0=x.globalAlpha;x.drawImage(s.a,X,Y,w,h);
   const hot=cl((v-.6)/.4,0,1);if(hot>0){x.globalAlpha=a0*hot;x.drawImage(s.r,X,Y,w,h);x.globalAlpha=a0}
