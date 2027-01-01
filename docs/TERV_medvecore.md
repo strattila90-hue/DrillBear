@@ -285,3 +285,15 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **A gép körvonal-vászna** is négyszer váltott méretet; most csak 600 rajznyi tartós túlméret után zsugorodik: 4 helyett 1 (az első növekedés).
 - **Korlát:** hogy a 104 ms-ból mennyi volt ez, azt csak a következő telefonos napló mutatja meg.
 - **Még nyitott:** az épületek és a daru forrásképének első feltöltése (4,4 és 2,5 MP egy-egy képkockában, még a föld alatt), a visszatérés háttérből.
+
+## Következő kiadásra vár – az érclapok kicsomagolva várnak (2027. január 1.)
+
+**Új mérési mód** (`tools/perf/gpu.js`): a korábbi eszközök processzoros vásznat kaptak, ott a képek kibontása és feltöltése nem látszik. Ablakos Chromium Xvfb-kijelzőn, SwiftShader-Vulkannal, ugyanazt a videokártyás rajzutat járja, mint a telefon. Mérvadó a fő szál processzorideje; a kirajzolás ideje itt nem az.
+
+- **Ok:** a böngésző a kb. 30 mp-ig nem rajzolt képet eldobja, és a következő rajznál a fő szálon bontja ki újra. Az érclapoknál (`vein_*.webp`, 1,05 MP) ez fúrás közben történt, minden felszíni kitérő után újra.
+- **Most** (`ORB.keep`, `js/orebind.js`) a közeli rétegek lapjai a háttérszálról, kicsomagolva várnak. Lapkibontás a fő szálon (`tools/perf/veins.js`, 12 mp fúrás – 33 mp felszín – 12 mp fúrás; 3 500 000 m kétszer, 900 000 m egyszer), a 20 ms-nál hosszabbak: előtte 3 / 4 / 7 darab, együtt 118 / 140 / 223 ms; utána 1 / 1 / 3 darab, 41 / 40 / 113 ms. A maradék mind a fej képe, érclap nincs köztük.
+- **Kép:** a videokártyás úton képpontra azonos. Videokártya nélküli böngészőben a felénél kisebbre rajzolt darab kicsit szemcsésebb (szabad szemmel alig látszik).
+- **Ára:** laponként 4 MB memória, egyszerre általában egy-két lap; 20 mp-cel azután felszabadul, hogy már nem kell.
+- **Mérve, de nem játék közben akaszt:** a műhely, a csarnok és az ég képeinek WebGL-feltöltése (20–135 ms) a menü takarásában fut le.
+- **Még nyitott:** a fej szintképe (`h<szint>.webp`, 2,15 MP): 37–42 ms a fő szálon, minden új fejszintnél egyszer. Kicsomagolt képpel mérve 0. Az `img.decode()` nem segít: a rajz így is újra kibontja.
+

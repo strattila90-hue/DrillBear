@@ -29,7 +29,12 @@
 3. Ha már sima: a háttérből való visszatérés, a v8.67 változása után újramérve.
 4. Később: a vonat képei (30–40 ms), a műhely és a csarnok forrásképének első feltöltése (45–65 ms), a `render/yardback.js` „Depó” táblája (0,75 millió képpont).
 
+## Kész, kiadásra vár (`claude/elegant-noether-n7mx4x` ág, a v8.67-re épül)
+- Az érclapok kicsomagolva várnak (`ORB.keep`): a fő szálon fúrás közben kibontott képek ideje 118 / 140 / 223 helyett 41 / 40 / 113 ms (3–3 futás), a maradék a fej képe. Részletek: `docs/TERV_medvecore.md` vége.
+- Jóváhagyásra vár: ugyanez a gép szintképeire (`render/machskin.js`, `js/gfxmach.js`, `render/jacket.js`).
+
 ## Mérőeszközök (`tools/perf/`, közben helyi `http.server` fut)
+- `veins.js`: képek kibontása a fő szálon fúrás közben, a videokártyás rajzúton (`gpu.js`, Xvfb kell hozzá)
 - `tabswitch.js`: lapváltás, a Depó nyitása
 - `homebake.js`: hazaérkezés
 - `basetile.js`: a bázis képei
