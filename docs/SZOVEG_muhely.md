@@ -1,6 +1,6 @@
-# A Műhely új lapjának szövegei – jóváhagyásra
+# A Műhely új lapjának szövegei (jóváhagyva: 2027. január 1.)
 
-A 6. tervhez (`docs/TERV_gep_muhely.md`). Minden alkatrésznél két rövid szöveg van: **Működése** (igaz, közérthető magyarázat) és **Története** (Max és Lina kitalált kis története). A fordítás a 11 nyelvre a jóváhagyás után készül.
+A 6. tervhez (`docs/TERV_gep_muhely.md`). Minden alkatrésznél két rövid szöveg van: **Működése** (igaz, közérthető magyarázat) és **Története** (Max és Lina kitalált kis története). A játékban: `data/partstory.js`, a fordítások a `lang/` szótáraiban.
 
 ## Meghajtás
 **Működése.** Ez forgatja a fúrófejet, hajtja a lánctalpakat és a hidraulikát. Minél erősebb, annál gyorsabban haladsz. Az első szinteken szénnel fűtött gőzgép dolgozik, utána dízelmotor, gázturbina, majd atomreaktor, a végén pedig a Föld magjából hozott idegen acélból épült ősmag-hajtómű (ez kitalált). A hatásfok azt mutatja, mennyi munka lesz ugyanannyi üzemanyagból.
