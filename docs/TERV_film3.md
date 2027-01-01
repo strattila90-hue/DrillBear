@@ -65,6 +65,8 @@ A helyük, a sorrendjük, a kihagyás és a mentés nem változik. Csak kép, ha
 | 7. az ajándék | lehull egy pikkely, a lény elúszik; előttük a mag fénye | L: „Tudta, hogy itt vagyunk.” M: „Szerintem hívott.” |
 | 8. a közép | **a mag** *(kulcskép)*, a fülkében lebeg a két fél lap | M: „Itt két és fél évvel kevesebb telt el, mint odafent.” L: „Akkor még el sem indultunk.” |
 
+**Képes terv (jóváhagyásra vár):** `docs/film3/atvezetok_1.jpg`, `atvezetok_2.jpg`; készítése `tools/film3/atvez.py`, `atvezkab.py`, végül `atvezlap.py`. Ez az újabb változat: a gyerekek, a kettős kopogás és a fél lapok kimaradtak (tulajdonosi döntés), a 6. jelenet a kristályhegy, amelynek nincs szeme. Ahol a fenti táblázattól eltér, a képes terv az érvényes.
+
 A 8. jelenet mondata valódi tény: az erősebb gravitációs idődilatáció miatt a Föld közepe kb. 2,5 évvel fiatalabb a felszínénél (Uggerhøj, Mikkelsen, Faye: *The young centre of the Earth*, 2016).
 
 ## 5. Zárófilm, kb. 78 mp + főcím

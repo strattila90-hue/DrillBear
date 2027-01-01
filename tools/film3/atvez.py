@@ -40,7 +40,7 @@ if K=='2':# víz: cseppkőbarlang, fekete tó, a fényszórók sugara
   lap(bot,m,-22,62,-34,34);lap(top,m,-22,62,-34,34);cseppko(m,120,lambda r:(r.uniform(9,54),r.choice((-1,1))*r.uniform(1,22)),top,bot,4)
   bpy.ops.mesh.primitive_plane_add(size=120,location=(40,0,-.62));w=bpy.data.materials.new('viz');w.use_nodes=True;wb=next(x for x in w.node_tree.nodes if x.type=='BSDF_PRINCIPLED');wb.inputs['Base Color'].default_value=(.004,.010,.012,1);wb.inputs['Roughness'].default_value=.03;q=w.node_tree.nodes.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=9;u=w.node_tree.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=.10;u.inputs['Distance'].default_value=.05;w.node_tree.links.new(q.outputs[0],u.inputs['Height']);w.node_tree.links.new(u.outputs[0],wb.inputs['Normal']);bpy.context.object.data.materials.append(w)
   lampa(1.5);light('AREA',(14,-15,10),(2,0,2),900,(.45,.62,1),6);light('AREA',(-12,-8,8),(0,0,3),420,(1,.66,.36),4);light('AREA',(38,8,8),(30,0,0),1500,(.35,.65,.9),8);kod((84,70,20),(20,0,7),.010,(.9,.95,1))
-  light('AREA',(-3,-9,7.5),(1,0,3),900,(1,.70,.42),3);cam((-13.5,-16.5,3.3),(13.5,2.0,3.9),27)
+  light('AREA',(-3,-9,7.5),(1,0,3),900,(1,.70,.42),3);cam((-12.5,-11.8,4.6),(13.5,1.6,3.3),25)
 if K=='4':# a kohó pereme: izzó tó, a gép ellenfényben
   m=szikla('sz',(.018,.013,.011),(.085,.055,.04),.8);iz=szikla('iz',(.05,.008,.002),(.20,.03,.006),.6,((1,.22,.03),8))
   bot=lambda x,y:(1.3*fb(x,y,2,.06)*min(1,max(0,(abs(y)-3.2)/4)) if y<6 else 0)+(-9*min(1,max(0,(y-6-1.6*fb(x,0,4,.12))/2.0)))+max(0,-y-10)*.25
@@ -58,4 +58,6 @@ if K=='7':# ajándék: a lehullott kristálylap a gép fényében, mögötte az 
       x=-8+i*2.6+(k%2)*1.3;c=V((x,44-13*math.cos(a),7+13*math.sin(a)));o=bpy.data.objects.new('pk',me);s.collection.objects.link(o);o.location=c;n=V((0,-math.cos(a),math.sin(a)));t=V((-.85,-.5*math.sin(a),-.5*math.cos(a))).normalized();y=(t-n*t.dot(n)).normalized();o.rotation_euler=Mx((y.cross(n),y,n)).transposed().to_euler();o.rotation_euler.rotate_axis('X',rg.uniform(.10,.30));q=rg.uniform(1.25,1.6);o.scale=(q,q,q)
   lampa(1.1);light('AREA',(30,30,1),(30,44,8),26000,(1,.40,.12),26);light('AREA',(-4,-14,9),(6,0,2),900,(.42,.58,1),5);light('POINT',(16.2,.6,1.6),None,260,(.15,1,.8),.4);light('AREA',(20,-7,7),(16,0,3),900,(1,.72,.45),2);kod((130,90,34),(28,14,12),.0065,(1,.85,.7),.5)
   cam((-3.6,-14.5,3.1),(13.5,3,4.0),29)
+for o in bpy.data.objects:# a díszletfény ne tükröződjön a vízben
+  if o.type=='LIGHT' and o.data.type=='AREA' and K=='2':o.visible_glossy=False
 os.makedirs(OUT+'atvez',exist_ok=True);s.render.use_motion_blur=False;s.frame_set(1);s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.filepath=OUT+'atvez/'+K+'.png';bpy.ops.render.render(write_still=True)
