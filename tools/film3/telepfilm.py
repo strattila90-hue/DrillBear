@@ -50,6 +50,7 @@ def bas(n,pose='all',pos=None,roll=None,shake=None,spp=12,exp=.1,step=1,hv=(0,0)
     if o and o.type=='MESH':
       s.collection.objects.link(o)
       if o.name.startswith('daru'):o.location.y+=5.6
+  import sivatag;sivatag.epit(s)
   return s
 def ck(n,A,B,lens,fst=None,dist=None,am=.02,ez=1,shake=None,L2=None):# kamera A(hely,cél) → B, finom kézi mozgással
   c=cam((0,0,0),(1,0,0),lens,fst,8);c.rotation_mode='QUATERNION';pq=None

@@ -38,7 +38,7 @@ def sky(sx,sun_e=3.2,sz=5.5,amb=.9,col=(1,.6,.34),glow=(-.75,.62)):
   a=math.radians(sx);z=math.radians(sz);l=light('SUN',(0,0,0),None,sun_e,col,.012);l.rotation_euler=(-V((math.cos(a)*math.cos(z),math.sin(a)*math.cos(z),math.sin(z)))).to_track_quat('-Z','Y').to_euler();return l
 def korong(az,el,r=11):# a felkelő nap korongja a gyársor mögött
   a=math.radians(az);z=math.radians(el);p=V((math.cos(a)*math.cos(z),math.sin(a)*math.cos(z),math.sin(z)))*420;bpy.ops.mesh.primitive_uv_sphere_add(radius=r,location=p);o=bpy.context.object;m,_=mat('nap',(0,0,0),1,0,(1,.55,.2),9);o.data.materials.append(m);o.visible_shadow=False;o.visible_diffuse=False;o.visible_glossy=False
-def grass(x0,x1,y0,y1,n,h=(.25,.7),dry=.55,seed=1,den=.0):
+def grass(x0,x1,y0,y1,n,h=(.25,.7),dry=.8,seed=1,den=.0):
   rg=random.Random(seed);A={0:([],[]),1:([],[]),2:([],[])}
   for i in range(n):
     x=rg.uniform(x0,x1);y=rg.uniform(y0,y1)
@@ -47,7 +47,7 @@ def grass(x0,x1,y0,y1,n,h=(.25,.7),dry=.55,seed=1,den=.0):
       q=0 if rg.random()>dry else rg.choice((1,2));v,f=A[q];H_=rg.uniform(*h);a=rg.uniform(0,math.tau);b=rg.uniform(.1,.55)*H_;w=.006+.006*rg.random();c=V((x+rg.uniform(-.05,.05),y+rg.uniform(-.05,.05),-.02));d=V((math.cos(a),math.sin(a),0));u=V((-d.y,d.x,0));m=len(v)
       for t in(0,.35,.7,1):p=c+d*b*t*t+V((0,0,H_*t*(1-.18*t)));r=w*(1-t*.93);v+=[tuple(p-u*r),tuple(p+u*r)]
       f+=[(m+2*j,m+2*j+1,m+2*j+3,m+2*j+2) for j in range(3)]
-  for q,(col,) in enumerate((((.07,.12,.025),),((.32,.22,.08),),((.2,.19,.05),))):
+  for q,(col,) in enumerate((((.20,.19,.075),),((.32,.22,.08),),((.2,.19,.05),))):
     m,b=mat('fu%d'%q,col,.6);b.inputs['Subsurface Weight'].default_value=0;t=m.node_tree;tr=t.nodes.new('ShaderNodeBsdfTranslucent');tr.inputs[0].default_value=(*[min(1,c*2.2) for c in col],1);mx=t.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.4;o=next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL');t.links.new(b.outputs[0],mx.inputs[1]);t.links.new(tr.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],o.inputs[0])
     me=bpy.data.meshes.new('fu');me.from_pydata(A[q][0],[],A[q][1]);me.materials.append(m);ob=bpy.data.objects.new('fu',me);s.collection.objects.link(ob)
 def tube(P,m,par=None):
