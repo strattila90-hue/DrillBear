@@ -1,0 +1,9 @@
+// node tools/perf/basetile.js [port] – a bázis sávjának ELSŐ sütése hidegindításból: a hosszú képkockák közben a részek ideje (ms).
+// Külön http.server kell a mappában. A videokártya nélküli számok csak egymáshoz viszonyítva érvényesek.
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),c=await b.newContext({viewport:{width:412,height:892},deviceScaleFactor:2.6,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+await c.addInitScript(()=>{for(const[k,v]of[['du_ep','0'],['du_intro','1'],['du_lang','hu'],['du_tut','1']])localStorage.setItem(k,v);
+ window.__L=[];let fr=0;const raf=()=>{fr++;requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ const w=(o,k,n)=>{const f=o[k];o[k]=function(...a){const key=n==='GBASE.bake'?this.B[a[0]].key:0,t=performance.now(),r=f.apply(this,a),d=performance.now()-t;if(n!=='GBASE.bake'||this.B[a[0]].key!==key)__L.push([fr,n+(n==='GBASE.bake'?':'+a[0]:n==='SBK.bakeT'?':'+a[1]:''),+d.toFixed(1)]);return r}};
+ const h=setInterval(()=>{if(window.SBK&&window.GBASE&&window.GSURF&&window.PREW){clearInterval(h);w(SBK,'bakeT','SBK.bakeT');w(SBK,'bakeTr','SBK.bakeTr');w(GBASE,'bake','GBASE.bake');w(GSURF,'boot','GSURF.boot')}},5)});
+const p=await c.newPage();await p.goto('http://localhost:'+(process.argv[2]||8022)+'/index.html');await p.waitForFunction(()=>window.PREW&&PREW.done,null,{timeout:60000});const n0=await p.evaluate(()=>{const n=__L.length;S.depth=0;S.x=-20;hideMM();tab=0;view();return n});await p.waitForTimeout(5000);await p.evaluate(()=>{S.x=45});await p.waitForTimeout(4000);
+const L=await p.evaluate(()=>__L),F={};L.forEach((q,i)=>{const k=q[0]+(i<n0?' (betöltés)':'');(F[k]=F[k]||[]).push(q[1]+' '+q[2])});for(const k in F)console.log('kocka '+k+': '+F[k].join(' | '));await b.close()})()

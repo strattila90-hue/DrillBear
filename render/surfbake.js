@@ -24,9 +24,14 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  // a Pixi-képből (G.view) egy téglalap a vászonra, függőleges szeletekben, ha magasabb a nézetnél
  grab(root,o,wD,hD,ox){const G=W.GFX,S=G0();if(wD<1||hD<1||wD>S.Wd)return false;if(o.c.width!==wD||o.c.height!==hD){o.c.width=wD;o.c.height=hD}else o.g.clearRect(0,0,wD,hD);
   for(let y0=0;y0<hD;y0+=S.Hd){const ch=Math.min(S.Hd,hD-y0);root.position.set(-ox,-y0);G.app.renderer.render(root);G.frames++;o.g.drawImage(G.view,0,0,wD,ch,0,y0,wD,ch)}return true},
+ /* v8.62: a csempe előtt az épületek képe: képkockánként legfeljebb egy (eddig mind a tíz az első csempével együtt, egyetlen képkockában készült).
+    Igaz, ha mind megvan; az elrendezés (lay) próbaköre legfeljebb néhány tized ezredmásodperc */
+ wm:false,warm(){const B=GB(),n=B.nb;B.lim=1;B.mis=0;try{B.lay(SBK.Vb,false)}finally{B.lim=-1}return B.mis===0&&B.nb===n},
+ // fölfelé úton, a felszín alatt: az épületek képe előre (SYARD.pre hívja), hogy érkezéskor már meglegyenek
+ pre(V){const S=G0(),B=GB();if(!SBK.on||!B||!B.r||!S||!S.want()||!SBK.init()||!(S.k>0))return;const q=SBK.Vb;q.K=SD().SBAKE.K_REF;q.w=100;q.h=100;q.cx=0;q.rx=0;q.Ys=50;q.day=Number.isFinite(V.day)?V.day:1;q.lit=false;SBK.warm()},
  // egy csempe sütése: a bázis elrendezése a csempe nézetére, vonat, készlet és fenyők nélkül
  bakeT(o,i,key,dq){const B=GB(),S=G0(),C=SD().SBAKE,K=C.K_REF,V=SBK.Vb,k=S.k,m0=C.ZONE[0]+i*SBK.twm;
-  V.K=K;V.w=SBK.twm*K;V.h=(SBK.up+SBK.dn)*K;V.cx=0;V.rx=m0;V.Ys=SBK.up*K;V.day=dq/(DQ-1);V.zo=1;V.lit=false;
+  V.K=K;V.w=SBK.twm*K;V.h=(SBK.up+SBK.dn)*K;V.cx=0;V.rx=m0;V.Ys=SBK.up*K;V.day=dq/(DQ-1);V.zo=1;V.lit=false;if(!SBK.warm()){SBK.wm=true;return false}
   const top=B.lay(V,false);const need=(V.Ys-top)/K+C.UP_PAD,needD=(B.yb-V.Ys)/K+C.UP_PAD;
   if(need>SBK.up||needD>SBK.dn){SBK.up=Math.max(SBK.up,Math.ceil(need));SBK.dn=Math.max(SBK.dn,Math.ceil(needD));SBK.drop();return false}
   B.stock.visible=false;for(let j=0;j<B.car.length;j++)B.car[j].visible=false;B.loco.visible=false;for(let j=0;j<B.pine.length;j++)B.pine[j].visible=false;
@@ -47,30 +52,34 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  slot(i){let lo=null;for(let j=0;j<SBK.T.length;j++){const o=SBK.T[j];if(o.i===i)return o;if(!lo||o.use<lo.use)lo=o}return lo},
  // a depókészlet színe napszak-lépcsőnként (egyszer készül)
  stkC(dq){let s=SBK.sc[dq];if(s)return s;const S=G0(),c=SD().SHED.STOCK_C,h=S.hx(c),v=S.mix((h>>1)&0x7f7f7f,h,dq/(DQ-1));s='#'+(0x1000000+v).toString(16).slice(1);SBK.sc[dq]=s;return s},
+ // egy kocsi képe; a lejtőn a tengelyvonalával együtt dől
+ put(x,c,s,mh){if(!s.rotation){x.drawImage(c,s.x-s.width/2,s.y-s.height-mh,s.width,s.height+mh);return}
+  x.save();x.translate(s.x,s.y);x.rotate(s.rotation);x.drawImage(c,-s.width/2,-s.height-mh,s.width,s.height+mh);x.restore()},
  // a talaj- és bázis-menet helyett (GBASE.ground hívja): true = rajzolt
  ground(x,V,hill){SBK.act=false;if(!SBK.on||!x||!V||!GB()||!GB().r||!SD()||!SD().SBAKE||!SBK.init())return false;const S=G0(),C=SD().SBAKE,Z=C.ZONE,K=V.K;
-  if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;if(mL<Z[0]+C.EDGE_M[0]||mR>Z[1]-C.EDGE_M[1])return false;
-  if(hill&&!SBK.isFlat())return false;if(!S.prep(x,V.zo))return false;const k=S.k;
+  if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;/* v8.62: a homokos udvarral a zónán kívül csak a vonat látszik (a régi fű, út, sín, fenyő átlátszó): ott is ez az út megy, a hiányzó csempék helyén nincs mit rajzolni */
+  if(!(W.SYARD&&SYARD.A>=1)&&(mL<Z[0]+C.EDGE_M[0]||mR>Z[1]-C.EDGE_M[1]))return false;
+  if(hill&&mR>Z[0]&&mL<Z[1]&&!SBK.isFlat())return false;/* a bázis a képen kívül: csempe nem kell, a vonat a terepet követi */if(!S.prep(x,V.zo))return false;const k=S.k;
   // a csempe szélessége méterben fix (a nagyítás nem tolja el a csempehatárokat); nagyításváltáskor a régi csempe rajzol, amíg az új el nem készül
   if(!SBK.twm){SBK.twm=C.TILE_M;SBK.n=Math.ceil((Z[1]-Z[0])/SBK.twm)}if(!SBK.k||Math.abs(k/SBK.k-1)>C.TOL)SBK.k=k;
-  const day=cl(Number.isFinite(V.day)?V.day:1,0,1),dq=Math.round(day*(DQ-1)),hk=SBK.key();let budget=1,miss=0;SBK.use++;
+  const day=cl(Number.isFinite(V.day)?V.day:1,0,1),dq=Math.round(day*(DQ-1)),hk=SBK.key();let budget=1,miss=0;SBK.use++;SBK.wm=false;
   const i0=Math.max(0,Math.floor((mL-Z[0])/SBK.twm)),i1=Math.min(SBK.n-1,Math.floor((mR-Z[0])/SBK.twm));
   // 1. a hiányzó csempék (ezek nélkül a régi út rajzol), 2. az elavultak – együtt képkockánként legfeljebb egy sütés
-  for(let i=i0;i<=i1;i++){const o=SBK.slot(i);if(o.i!==i||o.hk!==hk){if(budget>0){budget--;SBK.bakeT(o,i,hk,dq)}if(o.i!==i||o.hk!==hk)miss++}o.use=SBK.use}
+  for(let i=i0;i<=i1;i++){const o=SBK.slot(i);if(o.i!==i||o.hk!==hk){if(budget>0){budget--;SBK.bakeT(o,i,hk,dq)}if(o.i!==i||o.hk!==hk)miss++}if(o.i===i)o.use=SBK.use}
   const tr=SBK.tr;if(tr[0].hk!==hk){if(budget>0){budget--;SBK.bakeTr(hk,dq)}if(tr[0].hk!==hk)miss++}
   if(budget>0&&!miss){for(let i=i0;i<=i1&&budget>0;i++){const o=SBK.slot(i);if(SBK.old(o,dq)){budget--;SBK.bakeT(o,i,hk,dq);if(o.i!==i)miss++}}
    if(budget>0&&SBK.old(tr[0],dq)){budget--;SBK.bakeTr(hk,dq);if(tr[0].hk!==hk)miss++}}
-  if(miss){SBK.st.fb++;return false}
+  if(miss&&!SBK.wm){SBK.st.fb++;return false}/* amíg az épületek képe készül, a meglévő csempék látszanak */
   // csempék
   const Ys=V.Ys,y0=Ys-SBK.up*K,hh=(SBK.up+SBK.dn)*K,ww=SBK.twm*K;
-  for(let i=i0;i<=i1;i++){const o=SBK.slot(i);x.drawImage(o.c,V.cx+(Z[0]+i*SBK.twm-V.rx)*K,y0,ww,hh);SBK.st.draw++}
+  for(let i=i0;i<=i1;i++){const o=SBK.slot(i);if(o.i!==i)continue;x.drawImage(o.c,V.cx+(Z[0]+i*SBK.twm-V.rx)*K,y0,ww,hh);SBK.st.draw++}
   // depókészlet (a csarnok előtt)
   const B=GB(),H=SD().SHED,q=H.STOCK;let f=0;try{f=Math.min(1,W.DEP?DEP.stock()/DEP.val('s'):0)}catch(e){}if(!(f>=0))f=0;
   {const sx=V.cx+(H.X0+q[0]-V.rx)*K,hz=q[3]+q[4]*f;if(sx+q[1]*K>-20&&sx<V.w+20){x.fillStyle=SBK.stkC(dq);x.fillRect(sx,Ys-(q[2]+hz)*K,q[1]*K,hz*K)}}
   // vonat: a GBASE számolja a helyet (kép nélkül), kocsinként egy drawImage
-  B.train(V,false,0xffffff);const m=C.TR_TOP;
-  for(let i=0;i<B.car.length;i++){const s=B.car[i];if(!s.visible)continue;const o=tr[B.load[i].visible?1:0],mh=m*s.height;x.drawImage(o.c,s.x-s.width/2,s.y-s.height-mh,s.width,s.height+mh)}
-  const l=B.loco;if(l.visible){const mh=m*l.height;x.drawImage(tr[2].c,l.x-l.width/2,l.y-l.height-mh,l.width,l.height+mh)}
+  B.train(V,!!hill,0xffffff);const m=C.TR_TOP;
+  for(let i=0;i<B.car.length;i++){const s=B.car[i];if(!s.visible)continue;const o=tr[B.load[i].visible?1:0],mh=m*s.height;SBK.put(x,o.c,s,mh)}
+  const l=B.loco;if(l.visible)SBK.put(x,tr[2].c,l,m*l.height);
   // a C2D szerkezet-rajz kihagyása (ezek a csempéken vannak)
   if(W.GSITE){const g=GSITE.on;let rig=0;try{rig=W.RIG?RIG.lvl():0}catch(e){}g.lab=true;g.rig=rig>=1;g.pad=true}
   SBK.act=true;return true}

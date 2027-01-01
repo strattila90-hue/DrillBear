@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.62 – smoother surface at both ends of the site
+- **Lighter picture on the surface:** left of the workshop and right of the depot the game no longer redraws invisible scenery in every frame.
+- **No big hitch at the base:** the buildings' pictures are prepared one per frame, behind the menu and on the way home.
+
 ## What's new in v8.61 – a clear track across the whole site
 
 - The machine's track is now empty: the workshop, fuel store, transformer, science centre, oil rig, generator and the ore train all stand about 9 m behind it, in true perspective.

@@ -12,7 +12,7 @@ const D=W.GSDATA,G0=()=>W.GSURF;
 const L=(hu,en)=>{try{return W.I18N&&I18N.lang!=='hu'?en:hu}catch(e){return hu}};
 const BK=Object.freeze(['shed','trafo','ws','tank']);
 const rnd=n=>((Math.sin(n*127.1)*43758.5)%1+1)%1;// = index.html rnd (a fák helye ugyanaz)
-const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
+const GBASE={lim:-1,mis:0,nb:0,B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
  // egy háló (talaj vagy vágány): MESH_MAX pontpár, háromszögsáv
  strip(P,tex){const N=D.MESH_MAX,v=new Float32Array(N*4),uv=new Float32Array(N*4),ix=new Uint16Array((N-1)*6);
   for(let i=0;i<N-1;i++){const a=i*2,o=i*6;ix[o]=a;ix[o+1]=a+1;ix[o+2]=a+2;ix[o+3]=a+1;ix[o+4]=a+3;ix[o+5]=a+2}
@@ -32,10 +32,10 @@ const GBASE={B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   GBASE.pine=[];for(let i=0;i<D.PINE_MAX;i++){const s=new P.Sprite(S.T.pine);s.anchor.set(.5,D.PINE_BASE_V);s.visible=false;r.addChild(s);GBASE.pine.push(s)}
   GBASE.pc=S.col('pine');GBASE.nightT=S.hx(D.TURF_NIGHT);GBASE.nightR=S.hx(D.RAIL_NIGHT);return r},
  // ---- sütés: egy épület kész textúrába (csak kulcsváltáskor) ----
- bake(k,key,m0,top,wm,hm,fill){const B=GBASE.B[k],P=GBASE.P,G=W.GFX,S=G0();if(B.key===key&&B.rt&&B.g===(G?G.gen|0:0))return B;const ppm=GBASE.ppm,c=new P.Container();
+ bake(k,key,m0,top,wm,hm,fill){const B=GBASE.B[k],P=GBASE.P,G=W.GFX,S=G0();if(B.key===key&&B.rt&&B.g===(G?G.gen|0:0))return B;if(GBASE.lim>=0&&--GBASE.lim<0){GBASE.lim=0;GBASE.mis++;return B}/* v8.62: próbakörben csak ennyi épület sülhet, a többi a következő képkockákra marad */const ppm=GBASE.ppm,c=new P.Container();
   try{fill(c,P,m0,top);c.scale.set(ppm,ppm);c.position.set(0,0);
    const tw=Math.ceil(wm*ppm),th=Math.ceil(hm*ppm);if(!B.rt)B.rt=P.RenderTexture.create({width:tw,height:th,resolution:1});else if(B.rt.width!==tw||B.rt.height!==th)B.rt.resize(tw,th);
-   G.app.renderer.render(c,{renderTexture:B.rt,clear:true});B.s.texture=B.rt;B.key=key;B.g=G?G.gen|0:0;B.m0=m0;B.top=top;B.wm=wm;B.hm=hm;S.st.bake++}
+   G.app.renderer.render(c,{renderTexture:B.rt,clear:true});B.s.texture=B.rt;B.key=key;B.g=G?G.gen|0:0;B.m0=m0;B.top=top;B.wm=wm;B.hm=hm;S.st.bake++;GBASE.nb++}
   finally{/* v8.34: a feliratok saját vászna is felszabadul – eddig minden újrasütés ott hagyta a memóriában */try{for(let i=c.children.length-1;i>=0;i--){const t=c.children[i];if(P.Text&&t instanceof P.Text){c.removeChild(t);t.destroy(true)}}}catch(e){}try{c.destroy({children:true,texture:false,baseTexture:false})}catch(e){}}return B},
  // a sütés segédei (méterben; X: a bal széltől, Y: a tetőtől lefelé)
  tile(c,P,k,x,y,w,h,tm,tint){const t=new P.TilingSprite(G0().T[k],w,h);t.position.set(x,y);const s=tm/(G0().T[k].width||256);t.tileScale.set(s,s);if(tint!=null)t.tint=tint;c.addChild(t);return t},
