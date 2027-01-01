@@ -36,6 +36,11 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.69 – smoother drilling
+- **No more recurring stutter while drilling.** After a longer break at the surface the browser had to unpack the ore pictures again in the middle of drilling. Now they are prepared in the background.
+- **Smoother upgrades.** When you buy new armor or a new drill head, the machine changes its look without a hitch, and the old look stays until the new one is ready.
+- The picture is exactly the same as before.
+
 ## What's new in v8.68 – a cleaner 3D machine
 - **Sharp details under the armor.** In the 3D walk-around the O₂ label, the gauges and the roof ribs no longer flicker or break into stripes, and the brackets of the steering cylinders stay in one piece.
 - **Nothing floats.** The armor ring at the tail now stands on six steel struts, and the thin gaps along the roof rails are closed.

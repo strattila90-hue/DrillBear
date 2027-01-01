@@ -286,7 +286,7 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **Korlát:** hogy a 104 ms-ból mennyi volt ez, azt csak a következő telefonos napló mutatja meg.
 - **Még nyitott:** az épületek és a daru forrásképének első feltöltése (4,4 és 2,5 MP egy-egy képkockában, még a föld alatt), a visszatérés háttérből.
 
-## Következő kiadásra vár – az érclapok kicsomagolva várnak (2027. január 1.)
+## v8.69 – az érclapok és a gép szintképei kicsomagolva várnak
 
 **Új mérési mód** (`tools/perf/gpu.js`): a korábbi eszközök processzoros vásznat kaptak, ott a képek kibontása és feltöltése nem látszik. Ablakos Chromium Xvfb-kijelzőn, SwiftShader-Vulkannal, ugyanazt a videokártyás rajzutat járja, mint a telefon. Mérvadó a fő szál processzorideje; a kirajzolás ideje itt nem az.
 
@@ -295,5 +295,7 @@ A v8.64-es napló 104 ms-os képkockája a felszínre érkezéskor: a számítá
 - **Kép:** a videokártyás úton képpontra azonos. Videokártya nélküli böngészőben a felénél kisebbre rajzolt darab kicsit szemcsésebb (szabad szemmel alig látszik).
 - **Ára:** laponként 4 MB memória, egyszerre általában egy-két lap; 20 mp-cel azután felszabadul, hogy már nem kell.
 - **Mérve, de nem játék közben akaszt:** a műhely, a csarnok és az ég képeinek WebGL-feltöltése (20–135 ms) a menü takarásában fut le.
-- **Még nyitott:** a fej szintképe (`h<szint>.webp`, 2,15 MP): 37–42 ms a fő szálon, minden új fejszintnél egyszer. Kicsomagolt képpel mérve 0. Az `img.decode()` nem segít: a rajz így is újra kibontja.
+- **Szintváltás** (fejlesztés megvétele; `tools/perf/skins.js`, két szintváltás, 3–3 futás): kibontás a fő szálon 97 / 98 / 97 helyett 0 / 0 / 0 ms; a gép új képe 14 helyett 8-szor készül, mert a töltődés alatt az előző szint képe marad, a fölösleges átszínezés elmarad. Lassú letöltésnél eddig ilyenkor a régi, színezett gép villant fel: a test, a páncél, a fémszín és a motor fénye most a `MSK.hull()` szerinti, látszó szintet követi. A test, a fej, a kúp, a hornyok és a páncél képe három szinten, mindkét rajzúton képpontra azonos.
+- **Az `img.decode()` nem segít:** a rajz utána is a fő szálon bontja ki a képet.
+- **Még nyitott:** hazaérkezéskor az épületek és a daru forrásképének feltöltése (itt 10,6 és 8,2 ms), a Depó gépképének visszaolvasása (`getImageData`, a videokártya sorára vár), a vonat képei. A sorrendet a v8.69-es telefonos napló dönti el.
 

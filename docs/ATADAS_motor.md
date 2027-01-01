@@ -1,11 +1,9 @@
 # Átadás: a DensityCore motor gyorsítása
 
-Állapot: 2027. január 1.; a motor utolsó kiadása v8.66, az élő verzió v8.67. Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
+Állapot: 2027. január 1.; a motor utolsó kiadása v8.69 (`drillup-v405`). Új beszélgetés ezzel kezdje, utána: `CLAUDE.md` (szabályok) és `docs/TERV_medvecore.md` (mérések, napló).
 
 ## Hol tart
-- Élő verzió a weben és az appban: **v8.67** (`v8.67-b322`), gyorsítótár `drillup-v403`, commit `c40adadf`. Ezt egy másik beszélgetés adta ki, a v8.66 benne van. A következő szabad szám: v8.68 / `drillup-v404` (kiadás előtt ellenőrizni).
-- A motorgyorsítás utolsó kiadása: **v8.66** (`v8.66-b321`), commit `44e61157`; teljes tesztsora 2469 sikeres, 0 hiba, `node check.js` rendben.
-- A munkaágon (`claude/festive-cannon-hogt39`) a v8.66 és ez a jegyzet van, a v8.67 még nincs: folytatás előtt a `main`-t be kell fésülni.
+- Élő verzió a weben és az appban: **v8.69**, gyorsítótár `drillup-v405`. A következő szabad szám: v8.70 / `drillup-v406` (kiadás előtt ellenőrizni; más beszélgetés is adhat ki).
 - A v8.67 érinti a nyitott pontokat: új a háttérből való visszatérés (`js/revive.js`), a rögzített daru, a műhelyállás és az önálló felállás. Ezek teljesítményét a motor oldaláról még senki nem mérte, a lenti számok mind régebbi verzióból valók.
 
 ## Az utolsó kiadások
@@ -17,6 +15,7 @@
 | v8.65 | A csőműszerek lapváltáskor megmaradnak | öt visszalépésnél 52 → 12 új vászon |
 | v8.65 | A Depó háttere részletekben készül | egy képkockában 8,5 → 2,9 millió képpont |
 | v8.66 | Hazaérkezéskor nem méreteződik át a fő rajzvászon | 4 → 0 átméretezés, a gép képe képpontra azonos |
+| v8.69 | Az érclapokat és a gép szintképeit a háttérszál bontja ki | fúrás közben 118 / 140 / 223 → 41 / 40 / 113 ms, szintváltáskor 97–98 → 0 ms a fő szálon |
 
 ## Telefonos kiindulás (v8.64, Mali-G925, 120 Hz)
 - Tartós játék: 104,5 kép/mp, 1 akadás 60 mp alatt.
@@ -24,16 +23,17 @@
 - A v8.65 és a v8.66 hatása telefonon még nincs mérve. Hogy a 104 ms-ot az átméretezés okozta, valószínű, de nem bizonyított.
 
 ## Következő lépések
-1. Telefonos napló a v8.67-ről: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
+1. Telefonos napló a v8.69-ről: lapváltások, Depó nyitása, 2–3 HAZA legalább 20 m mélyről, háttérbe tétel és visszatérés.
 2. Ha a hazaérkezés még akad: az épületek (4,4 millió képpont) és a daru (2,5 millió) forrásképének első feltöltését kell szétbontani.
 3. Ha már sima: a háttérből való visszatérés, a v8.67 változása után újramérve.
 4. Később: a vonat képei (30–40 ms), a műhely és a csarnok forrásképének első feltöltése (45–65 ms), a `render/yardback.js` „Depó” táblája (0,75 millió képpont).
 
-## Kész, kiadásra vár (`claude/elegant-noether-n7mx4x` ág, a v8.67-re épül)
+## v8.69 (munkaág: `claude/elegant-noether-n7mx4x`, benne a v8.68)
 - Az érclapok kicsomagolva várnak (`ORB.keep`): a fő szálon fúrás közben kibontott képek ideje 118 / 140 / 223 helyett 41 / 40 / 113 ms (3–3 futás), a maradék a fej képe. Részletek: `docs/TERV_medvecore.md` vége.
-- Jóváhagyásra vár: ugyanez a gép szintképeire (`render/machskin.js`, `js/gfxmach.js`, `render/jacket.js`).
+- Ugyanez a gép szintképeire (`MSK.px`, `MSK.wait`): szintváltáskor 97–98 helyett 0 ms, 14 helyett 8 új gépkép (3–3 futás).
 
 ## Mérőeszközök (`tools/perf/`, közben helyi `http.server` fut)
+- `skins.js`: szintváltás (fejlesztés megvétele), ugyanígy
 - `veins.js`: képek kibontása a fő szálon fúrás közben, a videokártyás rajzúton (`gpu.js`, Xvfb kell hozzá)
 - `tabswitch.js`: lapváltás, a Depó nyitása
 - `homebake.js`: hazaérkezés
