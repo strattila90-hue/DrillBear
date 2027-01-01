@@ -95,7 +95,7 @@ if sh=='akna':# a járat alján, felfelé nézve: az ég fénykörré zsugorodik
   for j in range(m+1):
     z=-j*.5*(1+j/500)
     for i in range(n):
-      a=i/n*math.tau;q=V((math.cos(a)*1.6,math.sin(a)*1.6,z*.35));r=2.42+.13*noise.fractal(q*2.2,1,2,5)+.05*math.sin(z*7+a*2)# kerek furat a fej csavarvonalas nyomával;vs.append((math.cos(a)*r,math.sin(a)*r,z))
+      a=i/n*math.tau;q=V((math.cos(a)*1.6,math.sin(a)*1.6,z*.35));r=2.42+.13*noise.fractal(q*2.2,1,2,5)+.05*math.sin(z*7+a*2);vs.append((math.cos(a)*r,math.sin(a)*r,z))# kerek furat a fej csavarvonalas nyomával
   for j in range(m):
     for i in range(n):a=j*n+i;b=j*n+(i+1)%n;fs.append((a,b,b+n,a+n))
   me=bpy.data.meshes.new('ak');me.from_pydata(vs,[],fs);me.shade_smooth();me.materials.append(rk);bpy.context.collection.objects.link(bpy.data.objects.new('ak',me))
