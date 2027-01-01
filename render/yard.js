@@ -52,7 +52,7 @@ const Y={on:!off,A:0,hill:false,L:[],kD:0,n:0,st:{bake:0,draw:0},
   for(let i=0;i<NL;i++){const o=Y.L[i],g=i<2||i===SL,old=o.key!==key||(g&&Math.abs(o.k/k-1)>D.K_TOL);if(old&&left>0&&SCN.hot(g?'yg':KS[i-1])&&Y.take(o.key<0)){left--;if(i<2)Y.bakeG(i,key,k);else if(i===SL)Y.bakeS(key,k);else Y.bakeP(i,key)}if(o.key<0)miss=true}
   if(left>0&&W.YGATE)YGATE.frame(key);return miss},
  // v8.47: hazafelé, amíg a felszín nem látszik (a csörlő sötétje alatt is): a lapok előre elkészülnek a mostani napszakra
- pre(V){if(V.Ys>0||!(V.K>0)||typeof S==='undefined'||!(S.st==='H'||W.WIN&&WIN.on()||S.st==='U'&&S.depth<D.PRE_M)||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return;Y.fresh(V);if(W.SITEB)SITEB.pre(V);if(W.FRB)FRB.pre(V)},
+ pre(V){if(V.Ys>0||!(V.K>0)||typeof S==='undefined'||!(S.st==='H'||W.WIN&&WIN.on()||S.st==='U'&&S.depth<D.PRE_M)||!Y.ok()||!W.THEME||!THEME.hd||!THEME.hd()||!Y.init())return;Y.fresh(V);if(W.SITEB)SITEB.pre(V);if(W.FRB)FRB.pre(V);if(W.SBK)SBK.pre(V)},
  // az udvar: homok, gyársor, vágányok, tárgyak – hátulról előre
  // a terep magassága a kamera szintjéhez képest (m)
  e(m){return W.HILL?HILL.E(m)-HILL.e0:0},

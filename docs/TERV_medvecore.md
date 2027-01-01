@@ -258,3 +258,12 @@ Két néma futás: menü → játék 48 és 61 ms (műszerfal első rajza, elren
 - **Mérés** (`tools/perf/resize.js`, négy üzenet 20 mp fúrás alatt, 3–3 futás): a játéktér 9 / 11 / 10 helyett 0 / 0 / 0-szor, a Pixi-vászon 11 / 12 / 11 helyett 2 / 2 / 2-szer méreteződött át. A maradék kettő az indulás után a gép rajza (`GMACH.render`).
 - **Napló:** a takarékos és nyugalmi mód szándékosan ritka képkockája nem akadás (`DLOG.hitchLim`, a korlát képkockaidejének 1,6-szerese); a Pixi-világ rajzából külön nevet kapott az átméretezés, a kőzetdarab feltöltése, a szikrák rajza.
 - **Még nyitott:** a zuhanásnál és hazaérkezésnél a böngésző saját munkája (60–114 ms, a játék kódja csak 7–13 ms), a bázis csempéje (112–134 ms) és az indulás első képkockája.
+
+## v8.63 – a bázis csempéje és a zónán kívüli felszín
+
+Mérve videokártya nélküli böngészőben, telefonméretben; a számok egymáshoz viszonyítva érvényesek.
+
+- **Az első csempe:** a tíz épület képe az első csempével egyetlen képkockában készült: 187 / 193 / 190 ms (`tools/perf/basetile.js`). Most képkockánként egy készül, a menü mögött: a leghosszabb képkocka 57 / 55 / 49 ms, a belépés után csak csempék (7–18 ms) és a vonat képe (30–40 ms) marad. Hazafelé az épületek a mélyben készülnek el.
+- **A zónán kívül** (a műhelytől balra, a depótól jobbra) minden képkockában egész képernyős WebGL-menet futott, pedig a homokos udvar mellett ott minden átlátszó volt. `GBASE.ground` képkockánként, 2–2 futás: −60…−20 m 7,1–8,1 helyett 0,06–0,11 ms; 340 m 6,0 helyett 0,03–0,05 ms.
+- **Kép:** a régi és az új rajz egyezik; a különbség a csempék átméretezésének élein van (átlagosan legfeljebb 0,55 / 255), ugyanaz, mint eddig a zónán belül.
+- **Még nyitott:** a műhely és a depócsarnok forrásképének első feltöltése (45–65 ms, a menü mögött; kicsomagolt képpel, `ImageBitmap`, mérve 8–11 ms volna), a vonat képei (30–40 ms), a zuhanás és hazaérkezés böngészőmunkája.
