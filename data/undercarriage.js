@@ -15,6 +15,7 @@ W.UCDATA=F({
  LIFT:1.6,          // a teljes emelés (js/tbm.js TBM.LIFT)
  RISE_D:.6,         // a süllyedés (dep) eddig húzza be a talpat, utána zár az ajtó
  DOOR_L:.12,        // ennél nagyobb emelésnél az ajtó mindig nyitva
+ DOOR_T:.35,        // v8.65: a felállás után a hátsó akna ajtaja ennyi idő alatt zár (s)
  SHOE_D:[.92,1],    // a tolólapok csak zárt ajtónál feszülhetnek ki
  // felfüggesztés: kar csapja a görgő mögött, a rugóstag két csapja
  ARM:[-.4,-.12],SPR_T:[.13,-.27],SPR_B:[.02,-.07],SPR_L:[.18,.75],

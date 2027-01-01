@@ -612,7 +612,7 @@ window.I18N_DICT={
 "Előbb szeizmográf kell (Tudás {i:arr} Szeizmográf, a bázison": "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base",
 "{i:warn} A lánctalp 90%-ban kopott: a tapadás érezhetően romlik": "{i:warn} The tracks are 90% worn: traction noticeably worsens",
 "A gép a becsapódástól szétroncsolódott, a pajzs nem bírta": "The machine was smashed by the impact, the shield could not take it",
-"{i:hammer} Hidraulikus felállító: a gép függőlegesre áll fúráshoz…": "{i:hammer} Hydraulic erector: the machine rises upright for drilling…",
+"{i:hammer} Önálló felállás: a gép a hátsó lánctalpáról függőlegesre tolja magát…": "{i:hammer} Self-erecting: the machine pushes itself upright off its rear tracks…",
 "A bridgmanit nagynyomású módosulata ~2700 km-től (D″ réteg": "The high-pressure form of bridgmanite from ~2700 km (D″ layer",
 "A lemezmaradványok hipotetikus anyaga (a játék kitalációja": "The hypothetical material of the slab remnants (the game's invention",
 "{i:arc} A gép ívben merül a földbe – a hátulja nem emelkedik fel": "{i:arc} The machine dives into the ground in an arc – its rear does not lift",

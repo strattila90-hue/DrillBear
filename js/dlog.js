@@ -120,6 +120,8 @@ const DLOG={C:Object.freeze(C_),N,
  i:0,n:0,drop:0,t0:now(),w0:Date.now(),on:true,
  // a 3D ablak zárásakor (ui/screens/walk.js): f = {n képkocka, s összidő mp, j akadás}, q = képpont-szorzó
  walk(f,q){if(f&&f.n>0&&f.s>0)DLOG.add(C_.WALK,Math.round(f.n/f.s),f.j|0,'x'+(Math.round(q*100)/100||1))},
+ // rövid megjegyzés ritka eseményről (js/revive.js)
+ note(s){return DLOG.add(C_.NOTE,0,0,s)},
  add(code,a,b,s){if(!DLOG.on)return;const k=DLOG.i;T[k]=now()-DLOG.t0;C[k]=code|0;A[k]=+a||0;B[k]=+b||0;X[k]=intern(s);HM[k]=HS[k]=0;
   DLOG.i=(k+1)%N;if(DLOG.n<N)DLOG.n++;else DLOG.drop++;return k},
  // ugyanaz a hiba rövid időn belül: csak a számláló nő (az 'a' mező), új bejegyzés nem

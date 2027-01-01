@@ -613,7 +613,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Primero hace falta un sismógrafo (Saber {i:arr} Sismógrafo, en la base",
 "The tracks are 90% worn: traction noticeably worsens":"Las orugas están desgastadas al 90 %: la tracción empeora mucho",
 "The machine was smashed by the impact, the shield could not take it":"El impacto ha destrozado la máquina; el escudo no lo ha resistido",
-"Hydraulic erector: the machine rises upright for drilling…":"Elevador hidráulico: la máquina se pone en vertical para perforar…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"Autoelevación: la máquina se empuja en vertical desde su oruga trasera…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"La forma de alta presión de la bridgmanita desde ~2700 km (capa D″",
 "The hypothetical material of the slab remnants (the game's invention":"El material hipotético de los restos de placas (invención del juego",
 "The machine dives into the ground in an arc – its rear does not lift":"La máquina se hunde en el suelo en arco: la parte trasera no se levanta",
@@ -2167,7 +2167,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Los minerales extraídos van a la bodega de la máquina (indicador CARGA). Cuando está llena, parpadean los botones A CASA y Depósito: pulsa A CASA y la máquina sube sola. ¡Haz lo mismo cuando quede poco combustible!",
 "Depot and selling":"Depósito y venta",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"En el Depósito descargas y vendes lo extraído, y amplías el patio, la cinta y el tren.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"Mejora la máquina en el Taller: motor, blindaje, broca, orugas y escudo de fricción. Las mejoras cuestan dinero y materia prima de las profundidades; el taller la aparta solo. En Servicio puedes arreglarlo todo con un botón.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"Mejora la máquina en el Taller: motor, blindaje, broca, orugas y escudo de fricción. Las mejoras cuestan dinero y materia prima de las profundidades; el taller la aparta solo. En Servicio puedes arreglarlo todo con un botón. Abre bajo la grúa, en el tramo marcado: toca el botón y la máquina va sola.",
 "Turning":"Giros",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"La máquina es articulada. Bajo tierra, una flecha lateral inicia un giro suave. Pulsa la misma flecha otra vez para cerrar el giro, en tres pasos. En la superficie eso aumenta la velocidad. El botón CARRIL te pasa a un carril paralelo.",
 "Windows and Menu":"Ventanas y menú",
@@ -3250,6 +3250,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"tolva aún llena: antes la vacía la cinta",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} El silo está lleno: la roca espera al tren en la tolva.",
 "The hopper is still full: the conveyor clears it first.":"La tolva aún está llena: antes la vacía la cinta.",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} mejorado: Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} mejorado: Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} El Taller solo abre arriba, bajo la grúa. El botón CASA te sube.",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} El Taller está lejos. El botón CASA te lleva a la base.",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} Espera a que la máquina se detenga.",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} ¡Al taller! La máquina rueda sola hasta la grúa.",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"El Taller abre bajo la grúa, en el tramo marcado. Toca aquí: la máquina va sola."
 };
 })(typeof window!=='undefined'?window:globalThis);

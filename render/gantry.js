@@ -41,34 +41,19 @@ function bake(lit){const i=lit?1:0;if(B[i])return B[i];if(typeof document==='und
  const fx=-L+1.3,fy=-Z+.05;R(x,fx-.08,fy,2.9,2.7,C.BLK);R(x,fx,fy,2.74,2.6,C.MD);R(x,fx,fy,2.74,.12,C.HI);R(x,fx+.2,fy+.45,2.34,1.25,C.BLK);R(x,fx+.28,fy+.53,2.18,1.1,lit?'#ffd58a':'#7fa6bb');if(!lit){x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(fx+.28,fy+1.63);x.lineTo(fx+1.1,fy+.53);x.lineTo(fx+1.55,fy+.53);x.lineTo(fx+.73,fy+1.63);x.fill()}
  R(x,fx+1.3,fy+.45,.1,1.25,C.BLK);R(x,fx,fy+2,2.74,.24,C.Y);
  return B[i]=c}
-const GW=150;/* a futómacska és a horog képének oldala (képpont; 2,4 m) */
 const GANTR={bake,
  X(V,m){return V.SX?V.SX(m):V.cx+(m-V.rx)*V.K},
  back(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
   // darusín a pálya hosszában, ahol nincs vágány
-  const YG=W.YGATE&&W.FRB&&FRB.on&&YGATE.rdy()?YGATE:null;/* v8.43: két sín és két keret a térben (render/yardgate.js) */const r0=Math.max(-20,GANTR.X(V,D.X0-L-3)),r1=Math.min(V.w+20,GANTR.X(V,W.GNDDATA.RAIL_X[0]));if(!YG&&r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
+  const YG=W.YGATE&&W.FRB&&FRB.on&&YGATE.rdy()?YGATE:null;/* v8.43: két sín és két keret a térben (render/yardgate.js) */const r0=Math.max(-20,GANTR.X(V,D.PARK_X-L-3)),r1=Math.min(V.w+20,GANTR.X(V,D.PARK_X+L+3));if(!YG&&r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
   const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;if(YG&&YG.crane(V,G.c[0],1)){GANTR.cab(V,X,Y,K);return}const n=W.FRB?FRB.crane(V):null;/* v8.28: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
   const on=W.BLK?BLK(V.ts,700):Math.floor(V.ts/700)%2;x.fillStyle=on?'#ff3b2f':'#6a1410';for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*(L-1.2)*K,Y-(Z+BH+(n?.2:1.8))*K,.22*K,0,TAU);x.fill()}
   GANTR.cab(V,X,Y,K)},
  cab(V,X,Y,K){if(V.day<.55&&V.lit!==false&&V.GL)V.GL.push({x:X+(-L+2.7)*K,y:Y-(Z-1.1)*K,r:3*K,c:'255,190,110',i:.35})},
  front(V){GANTR.hook(V);const G=W.GANT;if(G&&G.ok&&G.here()&&V.K>0&&V.Ys>-20*V.K&&V.Ys<V.h+TOP*V.K&&W.YGATE&&W.FRB&&FRB.on)YGATE.crane(V,G.c[0],-1)},
  hook(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
-  // a farki emelőfül helye a megrajzolt gépen
-  if(V.lw&&G.work()){const p=V.lw(D.LUG[0],D.LUG[1]);G.lug[0]=V.rx+(p[0]-V.cx)/K;G.lug[1]=(Y-p[1])/K+.9;G.lug[2]=1;
-   if(G.hold){const w=.42*K;x.strokeStyle='#14161a';x.lineWidth=Math.max(1.5,.2*K);x.beginPath();x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]-w*1.6,p[1]);x.moveTo(p[0],p[1]-.75*K);x.lineTo(p[0]+w*1.6,p[1]);x.stroke();
-    x.fillStyle=C.Y;x.beginPath();x.arc(p[0]-w*1.6,p[1],.24*K,0,TAU);x.arc(p[0]+w*1.6,p[1],.24*K,0,TAU);x.fill();x.fillStyle=C.BLK;x.beginPath();x.arc(p[0]-w*1.6,p[1],.1*K,0,TAU);x.arc(p[0]+w*1.6,p[1],.1*K,0,TAU);x.fill()}}
-  const X=GANTR.X(V,G.c[0]+G.t[0]);if(X<-3*K||X>V.w+3*K)return;const b=Y-Z*K,h=Y-G.z*K;
-  // v8.28: a futómacska és a csigaház képe egyszer sül, képkockánként két másolás és a kötelek
-  const g=GANTR.gear();if(g)x.drawImage(g,0,0,GW,GW,X-1.2*K,b-.5*K,2.4*K,2.4*K);
-  x.strokeStyle='#15181c';x.lineWidth=Math.max(1,.09*K);x.beginPath();for(let i=0;i<4;i++){const o=(i-1.5)*.24*K;x.moveTo(X+o,b+.6*K);x.lineTo(X+o,h-.7*K)}x.stroke();
-  if(g)x.drawImage(g,GW,0,GW,GW,X-1.2*K,h-1.2*K,2.4*K,2.4*K)},
- gc:null,
- gear(){if(GANTR.gc)return GANTR.gc;const d=W.document;if(!d||!d.createElement)return null;const c=d.createElement('canvas');c.width=GW*2;c.height=GW;const x=c.getContext&&c.getContext('2d');if(!x)return null;const K=GW/2.4;let X=GW/2;const b=.5*K,h=1.2*K;
-  x.fillStyle=C.BLK;x.fillRect(X-1.1*K,b-.1*K,2.2*K,.75*K);x.fillStyle=C.ST;x.fillRect(X-1.02*K,b-.02*K,2.04*K,.58*K);x.fillStyle=C.Y;x.fillRect(X-1.02*K,b+.42*K,2.04*K,.14*K);
-  x.fillStyle=C.LO;for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*.7*K,b-.05*K,.22*K,0,TAU);x.fill()}
-  X+=GW;
-  x.fillStyle=C.BLK;x.fillRect(X-.58*K,h-.95*K,1.16*K,.78*K);x.fillStyle=C.Y;x.fillRect(X-.5*K,h-.87*K,K,.62*K);x.fillStyle=C.BLK;for(let i=0;i<3;i++)x.fillRect(X+(-.42+i*.34)*K,h-.87*K,.14*K,.62*K);
-  x.strokeStyle='#c3c9cf';x.lineWidth=Math.max(1.5,.15*K);x.beginPath();x.moveTo(X,h-.2*K);x.lineTo(X,h-.02*K);x.arc(X,h+.2*K,.22*K,-Math.PI/2,Math.PI*.9);x.stroke();return GANTR.gc=c}
+  const X=GANTR.X(V,G.c[0]+G.t[0]),I=W.BAYI;if(X<-3*K||X>V.w+3*K||!I||!I.ok())return;const r=W.WBAYR?WBAYR.ring(V):NaN,h=Number.isFinite(r)?r:Y-G.z*K,b=Y-Z*K;
+  for(let i=0;i<4;i++)I.rope(x,X+(i-1.5)*.22*K,b+.45*K,h-1.5*K,K);I.put(x,'trol',X,b,K);I.put(x,'hook',X,h,K)}
 };
 W.GANTR=GANTR;
 if(W.on){on('world.back',V=>{try{GANTR.back(V)}catch(e){if(W.DBG)DBG.err='gantryr: '+(e.message||e)}});on('world.front',V=>{try{GANTR.front(V)}catch(e){if(W.DBG)DBG.err='gantryr2: '+(e.message||e)}})}

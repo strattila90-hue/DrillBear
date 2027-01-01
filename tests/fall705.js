@@ -54,7 +54,7 @@ t('Diagnosztika: a (c) mérés profilt indít és zár; a jelentés a 30 fps-es 
  ok(/Auto – 30 fps fallback active/.test(en)&&/Falling: 20 fps/.test(en)&&/Other play: no such frames/.test(en));
  const d=rd('js/diag.js');ok(/\(M\.mode==='play'\|\|M\.mode==='flush'\)&&W\.FPR\)try\{FPR\.fl=M\.mode==='flush';FPR\.start\(\)\}/.test(d)&&/prof=FPR\.stop\(\)/.test(d)&&/cancel\(\)\{if\(!M\.on\)return;M\.on=false;.{0,120}?if\(W\.FPR\)try\{FPR\.stop\(\);/.test(d),'(c) és (f) indít/zár (v7.16)')});
 t('bekötés: a draw() elején nincs GA (v7.14), a korlát marad; a részecske-jelölő a drawF-ben, a js/fprof.js a diag után és az sw.js listáján; az on() a modul nevét jegyzi',()=>{
- const h=rd('index.html'),sw=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"');ok(/function draw\(ts\)\{requestAnimationFrame\(draw\);.*if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(h)&&!/GA\.raf/.test(h));
+ const h=rd('index.html'),sw=rd('sw.js'),ix=f=>h.indexOf('<script src="'+f+'"');ok(/function draw\(ts\)\{requestAnimationFrame\(draw\);paintF\(ts\)\}if\(window\.REV\)REV\.paint=paintF;(?:\/\*[^*]*\*\/)?\nfunction paintF\(ts\)\{.*if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(h)&&!/GA\.raf/.test(h));
  ok(ix('js/fprof.js')>ix('js/diag.js')&&ix('js/diag.js')>0);ok(sw.includes("'js/fprof.js'"));ok(/FPR\.enter\(FPR\.PART\);FPR\.parts\(pr\.length\)\}[^\n]*PP\.step\(pr,dt,PCAP\(\)\)/.test(h)&&/\n if\(window\.FPR&&FPR\.on\)FPR\.leave\(\);\n/.test(h));
  const g=boot(),sb=g.sb;const f=()=>0;sb.MODS.push('próbamodul');sb.on('x.y',f);eq(f._m,'próbamodul');sb.MODS.pop();});
 t('noGC a zuhanás útján: a tunV/tunH, a fékkarok, a rétegzettség, a por és a SAFE képkockánként nem foglal – és a rajzhívások sorozata azonos a v7.04-gyel',()=>{

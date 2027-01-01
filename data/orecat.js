@@ -18,6 +18,6 @@ W.ORCD=F({
  LOW_H:700, // ennél alacsonyabb (px) kijelzőn a célsáv a felszínen is fölül áll
  BAR_S:.5,BAR_PLAN_S:2, // a célsáv frissítése, illetve az útvonal újraszámolása (s)
  TIP_PX:10, // a rávezetés buborékának köze az elemhez, a kép széléhez (képpont)
- GUIDE:F({ws:4,cat:8,go:16,home:32}) // a rávezetés látott lépései az S.sth bitjein (1 és 2: js/steer.js)
+ GUIDE:F({ws:4,cat:8,go:16,home:32,bay:64}) // a rávezetés látott lépései az S.sth bitjein (1 és 2: js/steer.js); bay: a műhelyállás (js/shopbay.js)
 });
 })(typeof window!=='undefined'?window:globalThis);

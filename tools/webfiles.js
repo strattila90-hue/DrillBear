@@ -20,6 +20,8 @@ const mt=sw.match(/SHEET_PRE=\[([^\]]*)\]/);if(!mt)throw new Error('sw.js: a SHE
 const mv=sw.match(/WALK_PRE=\[([^\]]*)\]/);if(!mv)throw new Error('sw.js: a WALK_PRE lista nem található');files.push(...JSON.parse('['+mv[1].replace(/'/g,'"')+']'));
 // a Depó 2.0 képei (v8.07)
 const md=sw.match(/DEP2_PRE=\[([^\]]*)\]/);if(!md)throw new Error('sw.js: a DEP2_PRE lista nem található');files.push(...JSON.parse('['+md[1].replace(/'/g,'"')+']'));
+// a Depó felvett hangjai (v8.65)
+const mh=sw.match(/SND_PRE=\[([^\]]*)\]/);if(!mh)throw new Error('sw.js: a SND_PRE lista nem található');files.push(...JSON.parse('['+mh[1].replace(/'/g,'"')+']'));
 fs.rmSync(OUT,{recursive:true,force:true});
 for(const f of files){const src=path.join(ROOT,f),dst=path.join(OUT,f);
  if(!fs.existsSync(src))throw new Error('Hiányzó fájl: '+f);

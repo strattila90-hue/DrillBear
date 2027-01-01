@@ -597,7 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"يلزم مرسام زلازل أولًا (المعرفة {i:arr} مرسام الزلازل، في القاعدة",
 "The tracks are 90% worn: traction noticeably worsens":"تآكلت الجنازير بنسبة 90%: يضعف التماسك بوضوح",
 "The machine was smashed by the impact, the shield could not take it":"تحطمت الآلة بالاصطدام، ولم يصمد الدرع",
-"Hydraulic erector: the machine rises upright for drilling…":"رافعة هيدروليكية: تنتصب الآلة للحفر…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"انتصاب ذاتي: تدفع الآلة نفسها عموديًا من جنزيرها الخلفي…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"الشكل عالي الضغط للبريدجمانيت من ~2700 كم (طبقة D″",
 "The hypothetical material of the slab remnants (the game's invention":"مادة افتراضية لبقايا الصفائح (من ابتكار اللعبة",
 "The machine dives into the ground in an arc – its rear does not lift":"تغوص الآلة في الأرض بقوس – مؤخرتها لا ترتفع",
@@ -2151,7 +2151,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"تذهب المعادن إلى مخزن الآلة (عداد الحمولة). عند امتلائه يومض زرا العودة والمستودع: اضغط العودة فتصعد الآلة وحدها. افعل ذلك أيضًا عند انخفاض الوقود!",
 "Depot and selling":"المستودع والبيع",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"في المستودع تفرّغ غنيمتك وتبيعها وتوسّع ساحة التخزين والسير والقطار.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"طوّر الآلة في الورشة: المحرك والدرع ورأس الحفر والجنازير ودرع الاحتكاك. يحتاج التطوير إلى المال ومواد خام من الأعماق، والورشة تحتفظ بها من تلقاء نفسها. وفي الصيانة تصلح كل شيء بزر واحد.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"طوّر الآلة في الورشة: المحرك والدرع ورأس الحفر والجنازير ودرع الاحتكاك. يحتاج التطوير إلى المال ومواد خام من الأعماق، والورشة تحتفظ بها من تلقاء نفسها. وفي الصيانة تصلح كل شيء بزر واحد. تُفتح تحت الرافعة، في المقطع المحدد: اضغط الزر فتذهب الآلة وحدها.",
 "Turning":"الانعطاف",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"الآلة مفصلية. تحت الأرض يبدأ السهم الجانبي انعطافًا خفيفًا. اضغط السهم نفسه مرة أخرى ليصبح الانعطاف أضيق، على ثلاث درجات. وعلى السطح يزيد ذلك السرعة. زر «مسار» ينقلك إلى مسار موازٍ.",
 "Windows and Menu":"النوافذ والقائمة",
@@ -3235,6 +3235,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"القمع ما زال ممتلئًا: السير يفرغه أولًا",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} الصومعة ممتلئة: الصخر ينتظر القطار في القمع.",
 "The hopper is still full: the conveyor clears it first.":"القمع ما زال ممتلئًا: السير يفرغه أولًا.",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} تمت ترقية {0}: Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} تمت ترقية {0}: Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} تُفتح الورشة على السطح فقط، تحت الرافعة. زر العودة يصعد بك.",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} الورشة بعيدة. زر العودة يأخذك إلى القاعدة.",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} انتظر حتى تتوقف الآلة.",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} إلى الورشة! تتدحرج الآلة وحدها تحت الرافعة.",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"تُفتح الورشة تحت الرافعة، في المقطع المحدد. اضغط هنا: تذهب الآلة وحدها."
 };
 })(typeof window!=='undefined'?window:globalThis);

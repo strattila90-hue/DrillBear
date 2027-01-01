@@ -19,7 +19,7 @@ let ac=0,key='';
 const NAVU={N:T.length,names:T.map(n=>n[0]),
  // egy gomb állapota: {t felirat, n szám, c osztály, p telítettség 0..1 vagy −1}; újrahasznosított eredmény
  st(i){return q(ST[i])||put('')},
- html(){return T.map((n,i)=>`<button type="button" aria-label="${n[0]}" title="${n[0]}" class="du-btn du-btn--nav${i==tab?' on':''}"${i==tab?' aria-current="page"':''} onclick="tab=${i};view()"><i class="ni"><img src="assets/nav/${n[1]}.webp" alt="" draggable="false"></i><span class="nl">${n[0]}</span><small class="ns"></small><i class="nb"><u></u></i><em class="nc"></em></button>`).join('')},
+ html(){return T.map((n,i)=>`<button type="button" aria-label="${n[0]}" title="${n[0]}" class="du-btn du-btn--nav${i==tab?' on':''}"${i==tab?' aria-current="page"':''} onclick="${i===1&&W.WBAY?'WBAY.ask()':`tab=${i};view()`}"><i class="ni"><img src="assets/nav/${n[1]}.webp" alt="" draggable="false"></i><span class="nl">${n[0]}</span><small class="ns"></small><i class="nb"><u></u></i><em class="nc"></em></button>`).join('')},
  draw(){const e=nv();if(!e)return;e.innerHTML=NAVU.html();key='';NAVU.tick()},
  /* hosszú név (pl. orosz, német): mind az öt felirat együtt kisebb, hogy kiférjen; csak nyelv-, méret- vagy betűváltáskor mér */
  fit(e){let r=1,s='';for(let i=0;i<T.length;i++){const l=e.children[i].children[1];s+=l.textContent}const b=e.children[0],k=s+b.clientWidth+'|'+b.clientHeight+'|'+(W.document.fonts?document.fonts.status:'');if(k===key||!(b.clientWidth>0))return;key=k;e.style.setProperty('--nf','1');for(let i=0;i<T.length;i++){const l=e.children[i].children[1],w=l.scrollWidth;if(w>l.clientWidth-EDGE)r=Math.min(r,(l.clientWidth-EDGE)/w)}e.style.setProperty('--nf',(Math.max(MIN_F,r)).toFixed(3))},

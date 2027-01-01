@@ -74,12 +74,12 @@ t('Sandbox: a régi (verzió nélküli) Sandbox-mentés migrálódik, de a sáv 
 // ---- lapát: v7.26-tól a lemezkar (tests/v726.js Z141: egyenesben behúzva, kanyarban lassít, mar és tol) ----
 
 // ---- bekötés és verzió ----
-t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v400',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
+t('bekötés: szkriptsor és sorrend, sw-lista, VER 7.26.1 és drillup-v401',()=>{const h=rd('index.html'),sw=rd('sw.js'),F=['data/testmode.js','core/physics/meltdown.js','js/testmode.js','js/meltfx.js'];
  for(const f of F){ok(h.includes('<script src="'+f+'"></script>'),'index: '+f);ok(sw.includes("'"+f+"'"),'sw: '+f)}
  const ix=f=>h.indexOf('src="'+f+'"');ok(ix('core/physics/grindmech.js')<ix('data/testmode.js')&&ix('data/testmode.js')<ix('core/physics/meltdown.js')&&ix('core/physics/meltdown.js')<ix('js/testmode.js')&&ix('js/testmode.js')<ix('js/meltfx.js'),'sorrend');
  ok(ix('core/physics/guard.js')<ix('core/physics/meltdown.js'),'PHX a MELT előtt');
- ok(/VER='8\.64'/.test(h),'VER 7.26');
-ok(sw.includes("V='drillup-v400'"),'sw v251')});
+ ok(/VER='8\.65'/.test(h),'VER 7.26');
+ok(sw.includes("V='drillup-v401'"),'sw v251')});
 t('szövegek: a Tesztüzem feliratai magyarul és angolul',()=>{const g=sbx(),T=g.sb.TST;T.enter();const hu=T.ctl('d');ok(/Szint le/.test(hu)&&/Szint fel/.test(hu)&&/Hőpróba/.test(hu));
  g.sb.I18N.lang='en';const en=T.ctl('d');ok(/Level down/.test(en)&&/Level up/.test(en)&&/Heat test/.test(en));g.sb.I18N.lang='hu'});
 

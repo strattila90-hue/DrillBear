@@ -39,7 +39,7 @@ W.YGATED=F({
  // a bázis generátora: bal széle a világban, legkisebb és legnagyobb mérete (szintenként nő)
  GEN:F({X:-64,W:7.4,K:F([.8,1.25])}),
  // a daru: a két keret és a két sín ennyivel áll a gépek síkja mögött és előtt; a sínpálya két vége; a keret oldala (fél hossz), a főtartó alja, teteje; a piros lámpák magassága
- CRANE:F({Y:3.6,X0:-58,X1:236,L:12.85,Z0:19.4,Z1:21.2,LAMP:21.35}),
+ CRANE:F({Y:3.6,X0:-54,X1:-22.8,L:12.85,Z0:19.4,Z1:21.2,LAMP:21.35}),
  // az akna szája: ennyi méter mélyre érve nyílik ki teljesen; kezdő mérete
  MOUTH:F({GROW:1.6,MIN:.45})
 });

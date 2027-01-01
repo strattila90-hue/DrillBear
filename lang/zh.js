@@ -597,7 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"需先有地震仪(知识 {i:arr} 地震仪,在基地",
 "The tracks are 90% worn: traction noticeably worsens":"履带磨损90%:牵引力明显下降",
 "The machine was smashed by the impact, the shield could not take it":"机器撞毁,护盾未能承受",
-"Hydraulic erector: the machine rises upright for drilling…":"液压起竖器:机器竖起准备钻进…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"自行起竖：机器从后履带上把自己撑直…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"布里奇曼石的高压相,约2700公里起(D″层",
 "The hypothetical material of the slab remnants (the game's invention":"板块残留的假想物质(游戏虚构",
 "The machine dives into the ground in an arc – its rear does not lift":"机器沿弧线钻入地面 – 尾部不会翘起",
@@ -2151,7 +2151,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"采到的矿物进入货舱(“货物”仪表)。满载时返航和货场按钮会闪烁:按返航,机器自动上行。燃料不足时也这样做!",
 "Depot and selling":"货场与出售",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"在货场卸货并出售收获,扩建堆场、传送带和列车。",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"在车间升级机器:发动机、装甲、钻头、履带和摩擦护盾。升级需要资金和从深处带回的原料，车间会自动留存。在维护页一键修好全部。",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"在车间升级机器:发动机、装甲、钻头、履带和摩擦护盾。升级需要资金和从深处带回的原料，车间会自动留存。在维护页一键修好全部。工坊在吊车下的标记区域开放：点按钮，机器会自动开过去。",
 "Turning":"转弯",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"机器是铰接式的。在地下，侧向箭头会开始一个缓弯。再按同一箭头，弯会更急，共三档。在地面上，这样按会提高速度。“变道”按钮可让你换到平行的车道。",
 "Windows and Menu":"窗口与菜单",
@@ -3235,6 +3235,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"料斗还满着：先由输送带运走",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} 料仓已满：岩石在料斗里等待火车。",
 "The hopper is still full: the conveyor clears it first.":"料斗还满着：先由输送带运走。",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}已升级：Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}已升级：Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} 工坊只在地面的吊车下开放。“回家”按钮会带你上来。",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} 工坊离这里很远。“回家”按钮会带你回基地。",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} 等机器停下来。",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} 前往工坊！机器会自动开到吊车下。",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"工坊在吊车下的标记区域开放。点这里：机器会自动开过去。"
 };
 })(typeof window!=='undefined'?window:globalThis);

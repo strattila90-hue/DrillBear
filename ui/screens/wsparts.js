@@ -36,7 +36,7 @@ const WSP={up:null,
    `<div class="mwR">${WSP.rows(q.rows)}${WSP.needs(q)}${q.act?WSP.btn(q.act.on,q.act.fn,q.act.lab,q.act.price):`<p class="mwM">${L('Maximális szint','Maximum level')}</p>`}${q.act?q.why:''}</div></section>`},
  // húzás a képen: lapozás
  grab(e){x0=e.clientX},drop(e){const d=e&&x0!=null?e.clientX-x0:0;x0=null;if(Math.abs(d)>D.SWIPE_PX)BP.step(d<0?1:-1)},
- whole(pic,tot,can,svc){return`<section class="mwP mwG">${WSP.head(L('A teljes gép','The whole machine'),`<span>${L('Fejlettség','Progress')} ${tot}%.</span> <span>${L('Koppints egy alkatrészre.','Tap a part.')}</span>`)}<div class="mwC">${pic}</div>`+
+ whole(pic,tot,can,svc){return`<section class="mwP mwG">${WSP.head(L('A teljes gép','The whole machine'),`<span>${L('Fejlettség','Progress')} ${tot}%.</span> <span>${L('Koppints egy alkatrészre.','Tap a part.')}</span>`)}<div class="mwC">${W.WBAY&&WBAY.live()?WBAYR.html():pic}</div>`+
   `<div class="mwR">${W.WLK?`<button class="du-btn du-btn--secondary mwB" onclick="WLK.open()"><span>${L('Körbejárás 3D-ben','Walk around in 3D')}</span></button>`:''}${svc}${can?`<p class="mwO">${L('Zöld lámpa: most fejleszthető.','Green lamp: can be upgraded now.')}</p>`:''}${W.TST?TST.btn():''}</div></section>`},
  // a szerviz sora: állapotok (koppintásra a tételek lapja) és egyetlen gomb
  svc(l,b,tot){const pc=q=>(q.l.match(/\d+%/)||[''])[0];

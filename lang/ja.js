@@ -597,7 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"まず地震計が必要(知識 {i:arr} 地震計、基地で",
 "The tracks are 90% worn: traction noticeably worsens":"履帯の摩耗90%:けん引力が目に見えて低下",
 "The machine was smashed by the impact, the shield could not take it":"衝撃でマシンが大破、シールドが耐えられませんでした",
-"Hydraulic erector: the machine rises upright for drilling…":"油圧起立装置:掘削のためマシンを直立させます…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"自力起立：マシンが後ろの履帯から自分を垂直に押し上げます…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"約2700 km以深のブリッジマナイト高圧相(D″層",
 "The hypothetical material of the slab remnants (the game's invention":"沈み込んだプレートの残骸の仮想物質(ゲームの創作",
 "The machine dives into the ground in an arc – its rear does not lift":"マシンは弧を描いて地中へ – 後部は浮きません",
@@ -2151,7 +2151,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"採れた鉱物は貨物室へ(「積荷」計)。満杯になると帰還とデポのボタンが点滅:帰還を押せば自動で上がります。燃料が少ない時も同じ!",
 "Depot and selling":"デポと売却",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"デポで荷下ろしと売却、貯蔵ヤード・コンベア・列車の拡張ができます。",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"工房でマシンを強化:エンジン、装甲、ヘッド、履帯、摩擦シールド。強化にはお金と深部の原料が必要で、原料は工房が自動で取り置きます。整備ではボタン一つで全部直せます。",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"工房でマシンを強化:エンジン、装甲、ヘッド、履帯、摩擦シールド。強化にはお金と深部の原料が必要で、原料は工房が自動で取り置きます。整備ではボタン一つで全部直せます。工房はクレーンの下の印のある区間で開きます。ボタンをタップすると、マシンが自動で向かいます。",
 "Turning":"旋回",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"この機械は中折れ式です。地下では横の矢印でゆるやかなカーブを始めます。同じ矢印をもう一度押すと、3段階で急になります。地上では同じ操作で速度が上がります。「レーン」ボタンで平行なレーンに移れます。",
 "Windows and Menu":"ウィンドウとメニュー",
@@ -3235,6 +3235,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"ホッパーがまだ満杯：先にコンベヤーが運び出す",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} サイロが満杯：岩石はホッパーで列車を待っています。",
 "The hopper is still full: the conveyor clears it first.":"ホッパーがまだ満杯：先にコンベヤーが運び出します。",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}を強化：Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0}を強化：Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} 工房は地上のクレーンの下でだけ開きます。帰還ボタンで上がれます。",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} 工房は遠くにあります。帰還ボタンで基地へ戻れます。",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} マシンが止まるまで待ってください。",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} 工房へ！マシンが自動でクレーンの下へ進みます。",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"工房はクレーンの下の印のある区間で開きます。ここをタップ：マシンが自動で向かいます。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.65 – the machine stands up by itself
+- **Self-erecting machine.** The rear tracks stay on the ground, and two telescopic cylinders rise out of the bay between the track runs and push the body upright. Then they pull the tracks back into their bay. No frame, no crane.
+- **The Workshop has its own place.** A 24 m section under the gantry crane is marked out. Tap Workshop anywhere on the surface and the machine rolls there by itself; the crane lifts it and the Workshop opens on that very scene.
+- **Recorded sounds in the Depot.** Unloading now plays real recordings instead of generated ones.
+- **No grey picture after a break.** Coming back to the game redraws it at once, without a tap.
+
 ## What's new in v8.64 – sparks go out where they should
 - **No more stray glowing lines in the rock:** sparks and grit that had already died out stayed on the screen and slid along when you zoomed. Now they disappear.
 

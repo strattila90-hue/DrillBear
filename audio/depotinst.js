@@ -27,6 +27,8 @@ const ring=(c,o,t,f,v,M,k)=>{for(const m of M){const g=gn(c,o,0);hit(g.gain,t,m[
 const puff=(c,o,t,v,ty,f,r,q)=>{const g=gn(c,o,0);hit(g.gain,t,v,r);no(c,fl(c,g,ty,f,q),t,t+r*7)},low=(c,o,t,a,b,v,r)=>{const g=gn(c,o,0);hit(g.gain,t,v,r);const u=os(c,g,'sine',a,t,t+r*7);u.frequency.exponentialRampToValueAtTime(b,t+r*1.6)};
 const swell=(c,o,t,d,v,ty,f0,f1,q)=>{const g=gn(c,o,0),f=fl(c,g,ty,f0,q);f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);ev(g.gain,t,d*.22,v,d*.6,d*.16);return f};
 const ONE={
+ // v8.65: valódi felvétel (audio/depotrec.js); x a neve, r a lejátszási sebessége
+ rec(c,o,t,v,x,r){if(x&&W.D2R)W.D2R.one(c,o,t,x,r||1,v)},
  // gőzkalapács: tömör ütés, rövid acélcsengés (laposabb lemeznél magasabb), majd a fáradt gőz
  hammer(c,o,t,v,x){low(c,o,t,82,37,.95*v,.13);puff(c,o,t,.6*v,'lowpass',520,.045);ring(c,o,t,430+70*(x||0),.42*v,PLATE,.8+.3*(x||0));puff(c,o,t+.2,.16*v,'highpass',2300,.11)},
  // lemez koccan; x: 0 kicsi .. 1 nagy
@@ -63,7 +65,7 @@ const ONE={
  arm(c,o,t,v,x){if(!x){puff(c,o,t,.35*v,'bandpass',1900,.05,1.4);ring(c,o,t+.05,980,.3*v,PLATE,.7)}low(c,o,t+.02,160,80,.5*v,.04);ring(c,o,t+.02,700,.46*v,PLATE,.6);if(x){ring(c,o,t+.21,720,.22*v,PLATE,.5);ring(c,o,t+.33,730,.1*v,PLATE,.4)}},
  birds(c,o,t,v){for(let b=0;b<4;b++)for(let i=0,p=b*.09;i<9;i++,p+=.085+.006*i)puff(c,o,t+p,.4*v*(1-i/10),'bandpass',760+140*b,.017,1.1)}
 };
-const DUR={hammer:.9,clank:.8,set:.6,whistle:1.4,chuff:.35,couple:.9,brake:2.4,steam:1,relief:.8,lock:.7,door:.8,gate:.7,dump:1.1,charge:2.6,tap:3.4,pour:2.4,winch:3.4,coke:1.4,shovel:1,wrench:.8,bell:1,arm:.7,birds:1.2};
+const DUR={rec:1,hammer:.9,clank:.8,set:.6,whistle:1.4,chuff:.35,couple:.9,brake:2.4,steam:1,relief:.8,lock:.7,door:.8,gate:.7,dump:1.1,charge:2.6,tap:3.4,pour:2.4,winch:3.4,coke:1.4,shovel:1,wrench:.8,bell:1,arm:.7,birds:1.2};
 const tg=(p,v,t,k)=>p.setTargetAtTime(v,t,k||.08);
 // közös váz: g a hangerő, S a megállítandó források
 const mk=(g,S,set)=>({set(t,v,a,b){tg(g.gain,v,t);if(set)set(t,v,a||0,b||0)},stop(t){for(const s of S)try{s.stop(t)}catch(e){}}});

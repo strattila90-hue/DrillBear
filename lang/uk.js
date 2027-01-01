@@ -597,7 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Спершу потрібен сейсмограф (Знання {i:arr} Сейсмограф, на базі",
 "The tracks are 90% worn: traction noticeably worsens":"Гусениці зношені на 90%: зчеплення помітно гіршає",
 "The machine was smashed by the impact, the shield could not take it":"Машину розбило ударом, щит не витримав",
-"Hydraulic erector: the machine rises upright for drilling…":"Гідропідіймач: машина стає вертикально для буріння…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"Самопідйом: машина сама виштовхує себе вертикально із задньої гусениці…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"Форма бриджманіту високого тиску від ~2700 км (шар D″",
 "The hypothetical material of the slab remnants (the game's invention":"Гіпотетичний матеріал залишків плит (вигадка гри",
 "The machine dives into the ground in an arc – its rear does not lift":"Машина заходить у ґрунт дугою – корма не підіймається",
@@ -2151,7 +2151,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Мінерали йдуть у трюм (прилад ВАНТАЖ). Коли він повний, блимають кнопки ДОДОМУ й Депо: натисни ДОДОМУ, і машина сама підніметься. Роби так і коли мало пального!",
 "Depot and selling":"Депо й продаж",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"У депо розвантажуєш і продаєш здобич, розширюєш склад, конвеєр і потяг.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"У майстерні покращуй машину: двигун, броню, головку, гусениці й фрикційний щит. Для покращень потрібні гроші та сировина з глибин; майстерня відкладає її сама. У сервісі все лагодиться однією кнопкою.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"У майстерні покращуй машину: двигун, броню, головку, гусениці й фрикційний щит. Для покращень потрібні гроші та сировина з глибин; майстерня відкладає її сама. У сервісі все лагодиться однією кнопкою. Вона відкривається під краном, на позначеній ділянці: торкнися кнопки, і машина сама туди поїде.",
 "Turning":"Поворот",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"Машина шарнірна. Під землею бокова стрілка починає плавний поворот. Натисни ту саму стрілку ще раз, і поворот стане крутішим, усього три ступені. На поверхні це збільшує швидкість. Кнопка СМУГА переводить у паралельну смугу.",
 "Windows and Menu":"Вікна й меню",
@@ -3235,6 +3235,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"воронка ще повна: спершу її звільнить конвеєр",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} Силос повний: порода чекає у воронці на потяг.",
 "The hopper is still full: the conveyor clears it first.":"Воронка ще повна: спершу її звільнить конвеєр.",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} покращено: Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} покращено: Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} Майстерня відкривається лише нагорі, під краном. Кнопка ДОДОМУ підніме тебе.",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} Майстерня далеко. Кнопка ДОДОМУ відвезе на базу.",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} Зачекай, поки машина зупиниться.",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} До майстерні! Машина сама котиться під кран.",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"Майстерня відкривається під краном, на позначеній ділянці. Торкнися тут: машина сама туди поїде."
 };
 })(typeof window!=='undefined'?window:globalThis);

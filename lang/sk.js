@@ -597,7 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Najprv treba seizmograf (Vedomosti {i:arr} Seizmograf, na základni",
 "The tracks are 90% worn: traction noticeably worsens":"Pásy sú opotrebované na 90%: trakcia sa citeľne zhoršuje",
 "The machine was smashed by the impact, the shield could not take it":"Stroj sa pri náraze rozbil, štít to nevydržal",
-"Hydraulic erector: the machine rises upright for drilling…":"Hydraulický zdvihák: stroj sa stavia zvisle na vŕtanie…",
+"Self-erecting: the machine pushes itself upright off its rear tracks…":"Samostatné vztýčenie: stroj sa zo zadného pásu sám vytlačí do zvislej polohy…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"Vysokotlaková forma bridgmanitu od ~2700 km (vrstva D″",
 "The hypothetical material of the slab remnants (the game's invention":"Hypotetický materiál zvyškov platní (výmysel hry",
 "The machine dives into the ground in an arc – its rear does not lift":"Stroj sa zavŕta do zeme oblúkom – zadok sa nezdvihne",
@@ -2151,7 +2151,7 @@ W.I18N_PACK={
 "Mined minerals go into the machine’s hold (CARGO gauge). When it is full, the HOME and Depot buttons blink: press HOME and the machine drives up by itself. Do the same when fuel runs low!":"Vyťažené minerály idú do nákladného priestoru (prístroj NÁKLAD). Keď je plný, blikajú tlačidlá DOMOV a Depo: stlač DOMOV a stroj sám vyjde hore. Urob to aj pri nedostatku paliva!",
 "Depot and selling":"Depo a predaj",
 "In the Depot you unload and sell your haul, and expand the storage yard, conveyor and train.":"V Depe vyložíš a predáš náklad a vylepšíš skladisko, dopravník a vlak.",
-"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button.":"V Dielni vylepši stroj: motor, pancier, vrtnú hlavu, pásy a trecí štít. Vylepšenia stoja peniaze a surovinu z hlbín; dielňa ju odloží sama. V Servise opravíš všetko jedným tlačidlom.",
+"Upgrade the machine in the Workshop: engine, armour, drill bit, tracks and friction shield. Upgrades need money and raw material from the depths; the workshop sets it aside by itself. In Service you can fix everything with one button. It opens under the crane, on the marked section: tap the button and the machine rolls there by itself.":"V Dielni vylepši stroj: motor, pancier, vrtnú hlavu, pásy a trecí štít. Vylepšenia stoja peniaze a surovinu z hlbín; dielňa ju odloží sama. V Servise opravíš všetko jedným tlačidlom. Otvára sa pod žeriavom, na vyznačenom úseku: ťukni na tlačidlo a stroj tam zájde sám.",
 "Turning":"Zatáčanie",
 "The machine is articulated. Underground, a side arrow starts a gentle turn. Press the same arrow again for a tighter turn, in three steps. On the surface the same press raises the speed. The LANE button moves you into a parallel lane.":"Stroj je kĺbový. Pod zemou bočná šípka začne miernu zákrutu. Ďalším stlačením tej istej šípky sa zákruta zostrí, v troch stupňoch. Na povrchu sa tým zvyšuje rýchlosť. Tlačidlom PRUH prejdeš do rovnobežného pruhu.",
 "Windows and Menu":"Okná a Menu",
@@ -3235,6 +3235,11 @@ W.I18N_PACK={
 "hopper still full: the conveyor clears it first":"násypka je ešte plná: pás ju najprv vyprázdni",
 "{i:crane} The silo is full: the rock waits in the hopper for the train.":"{i:crane} Silo je plné: hornina čaká v násypke na vlak.",
 "The hopper is still full: the conveyor clears it first.":"Násypka je ešte plná: pás ju najprv vyprázdni.",
-"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} vylepšené: Lv {1}"
+"{i:crane} {0} upgraded: Lv {1}":"{i:crane} {0} vylepšené: Lv {1}",
+"{i:wrench} The Workshop opens only on the surface, under the crane. The HOME button brings you up.":"{i:wrench} Dielňa sa otvára len hore, pod žeriavom. Tlačidlo DOMOV ťa vyvezie.",
+"{i:wrench} The Workshop is far away. The HOME button takes you to the base.":"{i:wrench} Dielňa je ďaleko. Tlačidlo DOMOV ťa vezme na základňu.",
+"{i:wrench} Wait until the machine stops.":"{i:wrench} Počkaj, kým stroj zastaví.",
+"{i:wrench} Off to the workshop! The machine rolls under the crane by itself.":"{i:wrench} Ide sa do dielne! Stroj sa sám dokotúľa pod žeriav.",
+"The Workshop opens under the crane, on the marked section. Tap here: the machine rolls there by itself.":"Dielňa sa otvára pod žeriavom, na vyznačenom úseku. Ťukni sem: stroj tam zájde sám."
 };
 })(typeof window!=='undefined'?window:globalThis);

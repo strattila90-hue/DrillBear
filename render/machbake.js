@@ -141,10 +141,10 @@ const MBK={off:false,act:false,ls:0,sn:0,n:0,built:0,app:null,mb:0,
   GM.pp=false;GM.cur=2;MBK.act=true;MBK.st.frames++;if(W.GFXP)GFXP.pend=false;return true},
  E0:Object.freeze({}),
  /* v8.02: a futómű a kész testre; m a gép mátrixa – a sütött és a Pixi-másolós út is ezt hívja */
- um:null,under(x,m){MBK.um=m;const o=W.GMACH.mo||MBK.E0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.globalAlpha=1;x.globalCompositeOperation='source-over';UCR.draw(x,W.TBM&&Number.isFinite(TBM.L)?TBM.L:0,Number.isFinite(o.dep)?o.dep:0,MBK.belt,m);x.restore()},
+ um:null,uo:-1/* v8.65: csak ez a lánctalp rajzolódik (-1: mindkettő) */,under(x,m){MBK.um=m;const o=W.GMACH.mo||MBK.E0;UCR.out=W.HYD&&!(W.JTN&&JTN.baking)&&HYD.bog()>0;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.globalAlpha=1;x.globalCompositeOperation='source-over';UCR.draw(x,W.TBM&&Number.isFinite(TBM.L)?TBM.L:0,Number.isFinite(o.dep)?o.dep:0,MBK.belt,m);UCR.out=false;x.restore()},
  belt(x,rise){x.save();MBK.trk(x,MBK.um,W.GMACH.mo||MBK.E0,rise);x.restore()},
  trk(x,m,o,dep){const GM=W.GMACH,GD=W.GMDATA,C=W.MBKC,trk=Number.isFinite(o.trk)?o.trk:0,r=GD.TRK_R,cy=GD.TRK_CY,h=GD.LINK_H_M/2;
-  for(let u=0;u<GM.U.length;u++){const U=GM.U[u];if(!U.c.visible)continue;const Pm=C.per(U.xr,U.xf,r),lm=C.lm(Pm,GD.LINK_M),n=C.links(LO,MAXL,Q,trk,U.xr,U.xf,r,cy,GD.TRK_SAG,GD.LINK_M,U.X,U.Z,U.n);
+  for(let u=0;u<GM.U.length;u++){const U=GM.U[u];if(!U.c.visible||MBK.uo>=0&&MBK.uo!==u)continue;const Pm=C.per(U.xr,U.xf,r),lm=C.lm(Pm,GD.LINK_M),n=C.links(LO,MAXL,Q,trk,U.xr,U.xf,r,cy,GD.TRK_SAG,GD.LINK_M,U.X,U.Z,U.n);
    /* 0 a lánc, 1 a szintfénye, 2 a hőizzása (GLW; a szín durva lépcsőkben, hogy a színezett csempe ne süljön újra) */const hg=W.GLW?GLW.A[2]:0;
    for(let pass=0;pass<3;pass++){const add=pass>0;if(pass===1&&!(U.ma&&U.ma.visible)||pass===2&&!(hg>.01))continue;const col=pass===2?GLW.hex(2)&0xe0e0e0|0x101010:add?U.ma.tint:U.me.tint,il=MBK.tsm('link',col);if(il<0)continue;const e=E[il],t=GM.T.link.src,tw=t.width|0,th=t.height|0,pp=W.MBKDATA.PAD_PX;
     if(add){x.globalCompositeOperation='lighter';x.globalAlpha=cl(pass===2?hg:U.ma.alpha,0,1)}

@@ -57,29 +57,35 @@ function bake(){if(SP.ok||typeof document==='undefined')return SP.ok;const H=D.B
 function put(x,s,a,b,w,h){const k=w/s.mw,q=h/s.mh;x.drawImage(s,a-P*k,b-P*q,w+2*P*k,h+2*P*q)}
 /* kép két csap között: in a csapok behúzása a kép két végétől */
 function span(x,s,ax,ay,bx,by,inn){const dx=bx-ax,dy=by-ay,l=Math.sqrt(dx*dx+dy*dy);if(!(l>1e-4))return;const c=dx/l,q=dy/l,k=l/(s.mw-2*inn),w=s.mw*k;x.save();x.transform(c,q,-q,c,ax,ay);put(x,s,-inn*k,-s.mh/2,w,s.mh);x.restore()}
-const UCR={dep:0,st:{full:0,shut:0},SP,
+const UCR={dep:0,out:false/* a hátsó lánctalp a talajon maradt */,d0:1/* a hátsó akna ajtaja felállás után */,st:{full:0,shut:0},SP,
  ok:bake,
  /* x a gép méteres rendszerében áll; L a test emelése, belt(x, rise): a láncszalag és a kerekek rajza (a gép rendszerében, rise méterrel feljebb);
     m a gép mátrixa a térbeli részhez (render/ucdepth.js), nélküle a futómű sík */
  draw(x,L,dep,belt,m){if(!bake())return false;const dr=C.door(L,dep),ax=C.axle(L,dep),H=D.BELLY-D.BAY_Y,B=W.SUSPB,al=B?B.alpha():0,px=al?B.piv():0,py=al?B.pivY():0,sm=x.imageSmoothingEnabled;L=C.L(L);x.save();x.imageSmoothingEnabled=true;
   if(al){x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-L);
-  const op=1-dr;for(let u=0;u<D.U.length;u++){const b=D.U[u].bay,w=b[1]-b[0];if(op>D.OPEN_A)put(x,SP.bay[u],b[0],D.BAY_Y,w,H);if(dr>D.OPEN_A)UCR.door(x,u,b[0],w,H,dr);UCR.rim(x,b[0],w,H)}
+  /* v8.65: önálló felálláskor a hátsó lánctalp a testen kívül van (out): az aknája nyitva, üres; utána az ajtaja magától zár (d0) */const out=UCR.out,dr0=out?0:W.HYD&&!(W.JTN&&JTN.baking)?Math.min(dr,UCR.d0):dr,op=1-Math.min(dr,dr0),u0=out?1:0;
+  for(let u=0;u<D.U.length;u++){const b=D.U[u].bay,w=b[1]-b[0],du=u?dr:dr0;if(1-du>D.OPEN_A)put(x,SP.bay[u],b[0],D.BAY_Y,w,H);if(du>D.OPEN_A)UCR.door(x,u,b[0],w,H,du);UCR.rim(x,b[0],w,H)}
   if(op<=D.OPEN_A){x.restore();x.imageSmoothingEnabled=sm;UCR.st.shut++;return true}UCR.st.full++;
-  x.beginPath();for(let u=0;u<D.U.length;u++){const b=D.U[u].bay;x.rect(b[0]+.02,D.BAY_Y,b[1]-b[0]-.04,H-dr*H)}if(dr===0)x.rect(-16,D.BELLY-.01,20,9);x.clip();
-  const Z3=W.UCD&&m&&UCD.on()&&UCD.prep()?D.D3:null,rise=C.rise(dep),cy=D.CY-rise;
+  x.beginPath();for(let u=u0;u<D.U.length;u++){const b=D.U[u].bay;x.rect(b[0]+.02,D.BAY_Y,b[1]-b[0]-.04,H-(u?dr:dr0)*H)}if(dr===0)x.rect(-16,D.BELLY-.01,20,9);x.clip();
+  const Z3=W.UCD&&m&&UCD.on()&&UCD.prep()?D.D3:null,rise=C.rise(dep),cy=D.CY-rise,one=out?1:-1;
   C.leg(O,L,dep);const y0=O[0],y1=O[1],y2=O[2];
-  if(Z3){/* v8.41: hátulról előre: belső lánctalp, túlsó oszlopok, kereszttartók, közelebbi oszlopok */UCR.gnd(x,L,al,px,py,1);UCD.far(x,m,cy);UCR.gnd(x,L,al,px,py,-1);C.off(O,Z3.LEG[1]);const fx=O[0],fy=O[1];
-   for(let u=0;u<D.U.length;u++){UCD.girder(x,u,ax,Z3.LEG[1]);UCR.legs(x,D.U[u].leg,fx,y0+fy,y1+fy,y2+fy,.62,false)}
-   for(let u=0;u<D.U.length;u++)for(let i=0;i<D.U[u].leg.length;i++)UCD.bridge(x,D.U[u].leg[i],ax);
-   C.off(O,Z3.LEG[0]);const nx=O[0],ny=O[1];for(let u=0;u<D.U.length;u++){UCR.legs(x,D.U[u].leg,nx,y0+ny,y1+ny,y2+ny,1,true);UCD.girder(x,u,ax,Z3.LEG[0])}}
-  else for(let u=0;u<D.U.length;u++)UCR.legs(x,D.U[u].leg,0,y0,y1,y2,1,true);
+  if(Z3){/* v8.41: hátulról előre: belső lánctalp, túlsó oszlopok, kereszttartók, közelebbi oszlopok */UCR.gnd(x,L,al,px,py,1);UCD.far(x,m,cy,one);UCR.gnd(x,L,al,px,py,-1);C.off(O,Z3.LEG[1]);const fx=O[0],fy=O[1];
+   for(let u=u0;u<D.U.length;u++){UCD.girder(x,u,ax,Z3.LEG[1]);UCR.legs(x,D.U[u].leg,fx,y0+fy,y1+fy,y2+fy,.62,false)}
+   for(let u=u0;u<D.U.length;u++)for(let i=0;i<D.U[u].leg.length;i++)UCD.bridge(x,D.U[u].leg[i],ax);
+   C.off(O,Z3.LEG[0]);const nx=O[0],ny=O[1];for(let u=u0;u<D.U.length;u++){UCR.legs(x,D.U[u].leg,nx,y0+ny,y1+ny,y2+ny,1,true);UCD.girder(x,u,ax,Z3.LEG[0])}}
+  else for(let u=u0;u<D.U.length;u++)UCR.legs(x,D.U[u].leg,0,y0,y1,y2,1,true);
   // innen a talajon álló rész: a test bólintása és emelése nélkül
-  UCR.gnd(x,L,al,px,py,1);
-  if(Z3)for(let u=0;u<D.U.length;u++)UCD.near(x,u,cy);
-  else for(let u=0;u<D.U.length;u++){const s=SP.beam[u];put(x,s,D.U[u].xr-s.ox,cy-s.oy,s.mw,s.mh)}
-  if(belt)belt(x,rise);
-  let k=0;for(let u=0;u<D.U.length;u++){const q=D.U[u];if(Z3){const s=SP.rail[u];put(x,s,q.xr-s.ox,cy-s.oy,s.mw,s.mh)}for(let i=0;i<q.w.length;i++,k++){let z=B?B.z(k):0;if(!Number.isFinite(z))z=0;C.strut(O,u,i,z);span(x,SP.arm,O[0],cy+O[1],O[2],cy+O[3],.1);span(x,SP.spr,O[4],cy+O[5],O[6],cy+O[7],0)}if(!Z3){const f=SP.fen[u];put(x,f,f.x0,cy-.83,f.mw,f.mh)}else if(u)put(x,SP.brk,D.LAMP.LOW[0]-.62,cy+D.LAMP.LOW[1]-.05,SP.brk.mw,SP.brk.mh)}
+  UCR.gnd(x,L,al,px,py,1);UCR.track(x,cy,rise,belt,Z3,one,B);
   x.restore();x.imageSmoothingEnabled=sm;return true},
+ // a közelebbi lánctalp: belseje, láncszalag, oldalkeret, karok, rugók; one: csak ez az egy (-1: mindkettő)
+ track(x,cy,rise,belt,Z3,one,B){for(let u=0;u<D.U.length;u++){if(one>=0&&one!==u)continue;if(Z3)UCD.near(x,u,cy);else{const s=SP.beam[u];put(x,s,D.U[u].xr-s.ox,cy-s.oy,s.mw,s.mh)}}
+  if(belt){if(W.MBK)MBK.uo=one;try{belt(x,rise)}finally{if(W.MBK)MBK.uo=-1}}
+  let k=0;for(let u=0;u<D.U.length;u++){const q=D.U[u];if(one>=0&&one!==u){k+=q.w.length;continue}if(Z3){const s=SP.rail[u];put(x,s,q.xr-s.ox,cy-s.oy,s.mw,s.mh)}for(let i=0;i<q.w.length;i++,k++){let z=B?B.z(k):0;if(!Number.isFinite(z))z=0;C.strut(O,u,i,z);span(x,SP.arm,O[0],cy+O[1],O[2],cy+O[3],.1);span(x,SP.spr,O[4],cy+O[5],O[6],cy+O[7],0)}if(!Z3){const f=SP.fen[u];put(x,f,f.x0,cy-.83,f.mw,f.mh)}else if(u)put(x,SP.brk,D.LAMP.LOW[0]-.62,cy+D.LAMP.LOW[1]-.05,SP.brk.mw,SP.brk.mh)}},
+ /* v8.65: a talajon maradó hátsó lánctalp, a két vázát összekötő tartókkal (render/erector.js); m: a saját mátrixa (a gép métereiből képpontba); mid: ami a két láncsor között látszik (a hengerek). Hamis, ha a láncszalag nem rajzolható */
+ bogie(x,m,mid){if(!bake()||!W.MBK||!W.GMACH||!GMACH.uc)return false;const Z3=W.UCD&&UCD.on()&&UCD.prep()?D.D3:null,ax=D.CY;MBK.um=m;x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.imageSmoothingEnabled=true;
+  if(Z3){UCD.far(x,m,D.CY,0);UCD.girder(x,0,ax,Z3.LEG[1]);for(let i=0;i<D.U[0].leg.length;i++)UCD.bridge(x,D.U[0].leg[i],ax)}
+  if(mid){x.restore();x.save();mid(x);x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);x.imageSmoothingEnabled=true}if(Z3)UCD.girder(x,0,ax,Z3.LEG[0]);
+  UCR.track(x,D.CY,0,MBK.belt,Z3,0,null);x.restore();return true},
  // átlépés a test és a talaj rendszere között (k 1: a talajéra, -1: vissza)
  gnd(x,L,al,px,py,k){if(k>0)x.translate(0,L);if(al){x.translate(px,py);x.rotate(-k*al);x.translate(-px,-py)}if(k<0)x.translate(0,-L)},
  /* egy lánctalp teleszkópos oszlopai (g a helyük) dx eltolással; y0, y1, y2 a köpeny, az első fokozat és a talp alja; d a fényük; sci: ollós karral */
@@ -93,4 +99,5 @@ const UCR={dep:0,st:{full:0,shut:0},SP,
  rim(x,a,w,H){x.lineWidth=.045;x.strokeStyle=K.ln;x.strokeRect(a,D.BAY_Y,w,H);x.fillStyle=K.stD;x.fillRect(a-.05,D.BAY_Y-.1,w+.1,.09);x.fillStyle=K.stL;x.fillRect(a-.05,D.BAY_Y-.1,w+.1,.018);x.fillStyle=K.st;x.fillRect(a-.055,D.BAY_Y-.02,.05,H+.02);x.fillRect(a+w+.005,D.BAY_Y-.02,.05,H+.02)}
 };
 W.UCR=UCR;
+if(W.on)W.on('frame',dt=>{const q=!!W.HYD&&HYD.bog()>0;UCR.d0=q?0:Math.min(1,UCR.d0+(dt>0?dt:0)/D.DOOR_T)});
 })(typeof window!=='undefined'?window:globalThis);
