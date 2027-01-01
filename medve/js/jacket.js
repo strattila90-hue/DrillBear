@@ -34,6 +34,7 @@ export function shell(a, b, r, d, w0, w1, span) {
 /* az árnyaló közös adatai: a hüvelyek élei (far, közép, orr) és a behúzás módja (1 nyitva, 2 zárás közben); a csukló szöge és a hajótest magassága */
 const U = { uLead: { value: new T.Vector4(0, 0, 0, 0) }, uAxis: { value: new T.Vector4(1, 0, 0, 0) } };
 const f3 = v => v.toFixed(3);
+const LOW = 2.6;                                                         // a gép alatt ennél távolabb a kiengedett futómű van: azt nem húzza be
 const TUCKED = D => { const P = x => f3(x + PIVOT), J = D.COL; return `
 if (uLead.w > .5) {
   vec4 jw = modelMatrix * vec4(transformed, 1.); vec3 q = vec3(jw.x, -jw.z, jw.y - uAxis.z);
@@ -42,7 +43,7 @@ if (uLead.w > .5) {
   if (l.x > ${P(D.X0)} && l.x < ${P(D.X1)}) {
     bool on = l.x < ${P(D.TOK[0][1])} || (l.x > ${P(J[0])} && l.x < ${P(J[1])});
     if (uLead.w > 1.5) on = on || l.z < 0. || l.x < uLead.x || (l.x > uLead.y && l.x < ${P(D.TOK[2][1])}) || (l.x > ${P(J[1])} && l.x < uLead.z);
-    if (r > m && (on || r < ${f3(RIB)})) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
+    if (r > m && (on || r < ${f3(RIB)}) && (l.z > 0. || r < ${f3(LOW)})) { l.yz *= m / r; q = vec3(c * l.x - s * l.y, s * l.x + c * l.y, l.z); mvPosition = viewMatrix * vec4(q.x, q.z + uAxis.z, -q.y, 1.); gl_Position = projectionMatrix * mvPosition; }
   }
 }`; };
 /* a hajótest minden anyaga megkapja a behúzást; az ajtóé nem, mert az ajtó az oldalán kinyílik. A jacket() előtt hívandó: a páncél a saját anyagát nem húzza be */
