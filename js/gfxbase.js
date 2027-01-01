@@ -32,7 +32,7 @@ const GBASE={lim:-1,mis:0,nb:0,B:{},n:{pine:0,car:0},yb:0,tp:0,ppm:48,
   GBASE.pine=[];for(let i=0;i<D.PINE_MAX;i++){const s=new P.Sprite(S.T.pine);s.anchor.set(.5,D.PINE_BASE_V);s.visible=false;r.addChild(s);GBASE.pine.push(s)}
   GBASE.pc=S.col('pine');GBASE.nightT=S.hx(D.TURF_NIGHT);GBASE.nightR=S.hx(D.RAIL_NIGHT);return r},
  // ---- sütés: egy épület kész textúrába (csak kulcsváltáskor) ----
- bake(k,key,m0,top,wm,hm,fill){const B=GBASE.B[k],P=GBASE.P,G=W.GFX,S=G0();if(B.key===key&&B.rt&&B.g===(G?G.gen|0:0))return B;if(GBASE.lim>=0&&--GBASE.lim<0){GBASE.lim=0;GBASE.mis++;return B}/* v8.62: próbakörben csak ennyi épület sülhet, a többi a következő képkockákra marad */const ppm=GBASE.ppm,c=new P.Container();
+ bake(k,key,m0,top,wm,hm,fill){const B=GBASE.B[k],P=GBASE.P,G=W.GFX,S=G0();if(B.key===key&&B.rt&&B.g===(G?G.gen|0:0))return B;if(GBASE.lim>=0&&--GBASE.lim<0){GBASE.lim=0;GBASE.mis++;return B}/* v8.63: próbakörben csak ennyi épület sülhet, a többi a következő képkockákra marad */const ppm=GBASE.ppm,c=new P.Container();
   try{fill(c,P,m0,top);c.scale.set(ppm,ppm);c.position.set(0,0);
    const tw=Math.ceil(wm*ppm),th=Math.ceil(hm*ppm);if(!B.rt)B.rt=P.RenderTexture.create({width:tw,height:th,resolution:1});else if(B.rt.width!==tw||B.rt.height!==th)B.rt.resize(tw,th);
    G.app.renderer.render(c,{renderTexture:B.rt,clear:true});B.s.texture=B.rt;B.key=key;B.g=G?G.gen|0:0;B.m0=m0;B.top=top;B.wm=wm;B.hm=hm;S.st.bake++;GBASE.nb++}

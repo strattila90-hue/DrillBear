@@ -24,7 +24,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
  // a Pixi-képből (G.view) egy téglalap a vászonra, függőleges szeletekben, ha magasabb a nézetnél
  grab(root,o,wD,hD,ox){const G=W.GFX,S=G0();if(wD<1||hD<1||wD>S.Wd)return false;if(o.c.width!==wD||o.c.height!==hD){o.c.width=wD;o.c.height=hD}else o.g.clearRect(0,0,wD,hD);
   for(let y0=0;y0<hD;y0+=S.Hd){const ch=Math.min(S.Hd,hD-y0);root.position.set(-ox,-y0);G.app.renderer.render(root);G.frames++;o.g.drawImage(G.view,0,0,wD,ch,0,y0,wD,ch)}return true},
- /* v8.62: a csempe előtt az épületek képe: képkockánként legfeljebb egy (eddig mind a tíz az első csempével együtt, egyetlen képkockában készült).
+ /* v8.63: a csempe előtt az épületek képe: képkockánként legfeljebb egy (eddig mind a tíz az első csempével együtt, egyetlen képkockában készült).
     Igaz, ha mind megvan; az elrendezés (lay) próbaköre legfeljebb néhány tized ezredmásodperc */
  wm:false,warm(){const B=GB(),n=B.nb;B.lim=1;B.mis=0;try{B.lay(SBK.Vb,false)}finally{B.lim=-1}return B.mis===0&&B.nb===n},
  // fölfelé úton, a felszín alatt: az épületek képe előre (SYARD.pre hívja), hogy érkezéskor már meglegyenek
@@ -57,7 +57,7 @@ const SBK={on:true,act:false,T:[],tr:null,up:0,dn:0,k:0,twm:0,n:0,flat:-1,fl0:-1
   x.save();x.translate(s.x,s.y);x.rotate(s.rotation);x.drawImage(c,-s.width/2,-s.height-mh,s.width,s.height+mh);x.restore()},
  // a talaj- és bázis-menet helyett (GBASE.ground hívja): true = rajzolt
  ground(x,V,hill){SBK.act=false;if(!SBK.on||!x||!V||!GB()||!GB().r||!SD()||!SD().SBAKE||!SBK.init())return false;const S=G0(),C=SD().SBAKE,Z=C.ZONE,K=V.K;
-  if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;/* v8.62: a homokos udvarral a zónán kívül csak a vonat látszik (a régi fű, út, sín, fenyő átlátszó): ott is ez az út megy, a hiányzó csempék helyén nincs mit rajzolni */
+  if(K!==C.K_REF)return false;const mL=V.rx-(V.cx+C.MARGIN_PX)/K,mR=V.rx+(V.w-V.cx+C.MARGIN_PX)/K;/* v8.63: a homokos udvarral a zónán kívül csak a vonat látszik (a régi fű, út, sín, fenyő átlátszó): ott is ez az út megy, a hiányzó csempék helyén nincs mit rajzolni */
   if(!(W.SYARD&&SYARD.A>=1)&&(mL<Z[0]+C.EDGE_M[0]||mR>Z[1]-C.EDGE_M[1]))return false;
   if(hill&&mR>Z[0]&&mL<Z[1]&&!SBK.isFlat())return false;/* a bázis a képen kívül: csempe nem kell, a vonat a terepet követi */if(!S.prep(x,V.zo))return false;const k=S.k;
   // a csempe szélessége méterben fix (a nagyítás nem tolja el a csempehatárokat); nagyításváltáskor a régi csempe rajzol, amíg az új el nem készül

@@ -1,8 +1,8 @@
 'use strict';
-/* v8.62: a bázis épületei képkockánként egyesével sülnek; a csempés út a zónán kívül is megy a homokos udvarral (render/surfbake.js) */
+/* v8.63: a bázis épületei képkockánként egyesével sülnek; a csempés út a zónán kívül is megy a homokos udvarral (render/surfbake.js) */
 const fs=require('fs'),path=require('path'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 module.exports=({group,t,eq,ok,boot})=>{
-group('v8.62: a bázis sütése elosztva');
+group('v8.63: a bázis sütése elosztva');
 const rig=()=>{const sb=boot().sb,B=sb.GBASE,K=sb.SBK,C=sb.GSDATA.SBAKE,G=sb.GSURF;const names=['ws','tank','trafo','shed','lab'],done={};let bakes=0,renders=0;
  const spr=()=>({visible:false,x:0,y:0,width:10,height:10,rotation:0,tint:0});
  B.r={scale:{set(){}},position:{set(){}},children:[]};B.stock=spr();B.car=[spr(),spr()];B.load=[spr(),spr()];B.loco=spr();B.pine=[];

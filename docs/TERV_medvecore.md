@@ -259,7 +259,7 @@ Két néma futás: menü → játék 48 és 61 ms (műszerfal első rajza, elren
 - **Napló:** a takarékos és nyugalmi mód szándékosan ritka képkockája nem akadás (`DLOG.hitchLim`, a korlát képkockaidejének 1,6-szerese); a Pixi-világ rajzából külön nevet kapott az átméretezés, a kőzetdarab feltöltése, a szikrák rajza.
 - **Még nyitott:** a zuhanásnál és hazaérkezésnél a böngésző saját munkája (60–114 ms, a játék kódja csak 7–13 ms), a bázis csempéje (112–134 ms) és az indulás első képkockája.
 
-## v8.62 – a bázis csempéje és a zónán kívüli felszín
+## v8.63 – a bázis csempéje és a zónán kívüli felszín
 
 Mérve videokártya nélküli böngészőben, telefonméretben; a számok egymáshoz viszonyítva érvényesek.
 
