@@ -12,7 +12,7 @@ W.GANTDATA=F({
  TV:6.5,TA:9,        // a futómacska sebessége és gyorsulása
  HV:10,              // a horog emelési sebessége teher nélkül
  TROL:9.8,           // a futómacska ennyire mehet el a közepétől
- HOOK_PARK:5.4,      // a horog ennyivel lóg a főtartó alatt, ha nincs terhe (a gép fölött, a himbával együtt)
+ HOOK_PARK:2.4,      // a horog ennyivel lóg a főtartó alatt, ha nincs terhe: a himba és a két lánc a gép fölött függ
  MIN_ROPE:1.2,       // a kötél legkisebb hossza
  GRAB:.2             // a horog ennyire a fogási ponttól már megfogja
 });

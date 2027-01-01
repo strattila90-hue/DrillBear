@@ -43,17 +43,19 @@ function bake(lit){const i=lit?1:0;if(B[i])return B[i];if(typeof document==='und
  return B[i]=c}
 const GANTR={bake,
  X(V,m){return V.SX?V.SX(m):V.cx+(m-V.rx)*V.K},
- back(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
+ back(V){GANTR.frame0(V);if(!(W.WBAYR&&WBAYR.work()))GANTR.hook(V)/* v8.72: teher nélkül a horog és a himba a gép mögött függ */},
+ frame0(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
   // darusín a pálya hosszában, ahol nincs vágány
   const YG=W.YGATE&&W.FRB&&FRB.on&&YGATE.rdy()?YGATE:null;/* v8.43: két sín és két keret a térben (render/yardgate.js) */const r0=Math.max(-20,GANTR.X(V,D.PARK_X-L-3)),r1=Math.min(V.w+20,GANTR.X(V,D.PARK_X+L+3));if(!YG&&r1>r0){x.fillStyle=C.LO;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,D.RAIL_Z*K);x.fillStyle=C.EDGE;x.fillRect(r0,Y-D.RAIL_Z*K,r1-r0,Math.max(1,.07*K))}
   const X=GANTR.X(V,G.c[0]);if(X<-WX*K||X>V.w+WX*K)return;if(YG&&YG.crane(V,G.c[0],1)){GANTR.cab(V,X,Y,K);return}const n=W.FRB?FRB.crane(V):null;/* v8.28: a rácsos, kékes acél daru képe; amíg nincs kész, a régi rajz */if(n)FRB.pieces(x,n,X,Y,K);else{const c=bake(V.day<.55&&V.lit!==false);if(c)x.drawImage(c,X-WX*K,Y-TOP*K,2*WX*K,TOP*K)}
   const on=W.BLK?BLK(V.ts,700):Math.floor(V.ts/700)%2;x.fillStyle=on?'#ff3b2f':'#6a1410';for(let s=-1;s<=1;s+=2){x.beginPath();x.arc(X+s*(L-1.2)*K,Y-(Z+BH+(n?.2:1.8))*K,.22*K,0,TAU);x.fill()}
   GANTR.cab(V,X,Y,K)},
  cab(V,X,Y,K){if(V.day<.55&&V.lit!==false&&V.GL)V.GL.push({x:X+(-L+2.7)*K,y:Y-(Z-1.1)*K,r:3*K,c:'255,190,110',i:.35})},
- front(V){GANTR.hook(V);const G=W.GANT;if(G&&G.ok&&G.here()&&V.K>0&&V.Ys>-20*V.K&&V.Ys<V.h+TOP*V.K&&W.YGATE&&W.FRB&&FRB.on)YGATE.crane(V,G.c[0],-1)},
+ // az elülső keret a Műhely élő jelenetén nem takar a gép elé
+ front(V){if(W.WBAYR&&WBAYR.work())GANTR.hook(V);const G=W.GANT;if(W.WBAY&&WBAY.live()&&typeof tab!=='undefined'&&tab===1)return;if(G&&G.ok&&G.here()&&V.K>0&&V.Ys>-20*V.K&&V.Ys<V.h+TOP*V.K&&W.YGATE&&W.FRB&&FRB.on)YGATE.crane(V,G.c[0],-1)},
  hook(V){const G=W.GANT;if(!G||!G.ok||!G.here())return;const x=V.x,K=V.K,Y=V.Ys;if(!(K>0)||!(Y>-20*K&&Y<V.h+TOP*K))return;
-  const X=GANTR.X(V,G.c[0]+G.t[0]),I=W.BAYI;if(X<-3*K||X>V.w+3*K||!I||!I.ok())return;const r=W.WBAYR?WBAYR.ring(V):NaN,h=Number.isFinite(r)?r:Y-G.z*K,b=Y-Z*K;
-  for(let i=0;i<4;i++)I.rope(x,X+(i-1.5)*.22*K,b+.45*K,h-1.5*K,K);I.put(x,'trol',X,b,K);I.put(x,'hook',X,h,K)}
+  const X=GANTR.X(V,G.c[0]+G.t[0]),I=W.BAYI;if(X<-8*K||X>V.w+8*K||!I||!I.ok())return;const r=W.WBAYR?WBAYR.ring(V):NaN,h=Number.isFinite(r)?r:Y-G.z*K,b=Y-Z*K;
+  for(let i=0;i<4;i++)I.rope(x,X+(i-1.5)*.22*K,b+.45*K,h-1.5*K,K);I.put(x,'trol',X,b,K);if(W.WBAYR)WBAYR.sling(V,X,h);I.put(x,'hook',X,h,K)}
 };
 W.GANTR=GANTR;
 if(W.on){on('world.back',V=>{try{GANTR.back(V)}catch(e){if(W.DBG)DBG.err='gantryr: '+(e.message||e)}});on('world.front',V=>{try{GANTR.front(V)}catch(e){if(W.DBG)DBG.err='gantryr2: '+(e.message||e)}})}

@@ -6,7 +6,7 @@
 W.MODS=W.MODS||[];W.MODS.push('shopbay');
 const D=W.WBAYD,C=W.WBAYC,L=(hu,en)=>W.I18N&&I18N.lang!=='hu'?en:hu,q=s=>W.document&&W.document.querySelector?W.document.querySelector(s):null;
 const M=new Float64Array(2);// az orr helye, sebessége az odaguruláskor
-const WBAY={at:false,u:0,act:0,to:0,vm:D.V,cb:null,next:'',own:null,sw:0,sh:0,off:false,
+const WBAY={at:false,u:0,gr:0,/* a láncok fogása, 0…1 */act:0,to:0,vm:D.V,cb:null,next:'',own:null,sw:0,sh:0,off:false,
  // kell-e az állás: ahol nincs daru vagy a gép nem valódi (Tesztüzem, túloldal), a Műhely közvetlenül nyílik
  need(){return !WBAY.off&&!(W.TST&&TST.on)&&!!W.GANT&&GANT.here()},
  side(){return W.HYD?HYD.side():1},
@@ -46,10 +46,10 @@ const WBAY={at:false,u:0,act:0,to:0,vm:D.V,cb:null,next:'',own:null,sw:0,sh:0,of
  // irányparancs (go()): igaz = a gép még a darun van, a parancs a letevés után indul
  hold(s){if(WBAY.act)WBAY.cancel();if(!WBAY.at||s==='idle'){if(s==='idle')WBAY.next='';return false}WBAY.next=s;if(typeof tab!=='undefined'&&tab===1){tab=0;view()}return true},
  hk:0,
- reset(){WBAY.at=false;WBAY.u=0;WBAY.act=0;WBAY.cb=WBAY.arr=null;WBAY.next='';if(W.GANT)GANT.hold=false},
+ reset(){WBAY.at=false;WBAY.u=WBAY.gr=0;WBAY.act=0;WBAY.cb=WBAY.arr=null;WBAY.next='';if(W.GANT)GANT.hold=false},
  frame(dt){if(typeof S==='undefined'||!S)return;if(WBAY.arr){const f=WBAY.arr;WBAY.arr=null;if(WBAY.need()&&WBAY.inside()&&tab===0)WBAY.park(f);return}
-  if(!WBAY.at)return;if(WBAY.own!==S||S.depth>.01||!WBAY.need()){WBAY.reset();return}
-  const up=typeof tab!=='undefined'&&tab===1,u0=WBAY.u;if(up?GANT.hold:true)WBAY.u=C.lift(WBAY.u,up,Math.min(.1,dt>0?dt:0));
+  WBAY.gr=C.grip(WBAY.gr,WBAY.at&&!!W.GANT&&GANT.hold,Math.min(.1,dt>0?dt:0));if(!WBAY.at)return;if(WBAY.own!==S||S.depth>.01||!WBAY.need()){WBAY.reset();return}
+  const up=typeof tab!=='undefined'&&tab===1,u0=WBAY.u;if(up?GANT.hold&&WBAY.gr>=1:true)WBAY.u=C.lift(WBAY.u,up,Math.min(.1,dt>0?dt:0));
   if(up&&WBAY.u>0&&!u0)WBAY.snd(D.T_UP,1);else if(!up&&u0===1&&WBAY.u<1)WBAY.snd(D.T_DOWN,0);
   if(!up&&!(WBAY.u>0)){const n=WBAY.next;WBAY.at=false;WBAY.next='';GANT.hold=false;if(u0>0)try{if(typeof clank==='function')clank(.5)}catch(e){}if(n)go(n)}},
  snd(t,up){try{if(W.MX&&MX.hum)MX.hum(up?70:95,up?95:70,t,.07,9,.15);if(typeof hiss==='function')hiss(.2)}catch(e){}},

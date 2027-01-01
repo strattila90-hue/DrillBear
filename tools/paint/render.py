@@ -24,7 +24,7 @@ def tb(name,col,met,ro,sc=3.2):
     ao=N.new('ShaderNodeAmbientOcclusion');ao.inputs['Distance'].default_value=.3;ao.samples=6;m2=N.new('ShaderNodeMix');m2.data_type='RGBA';m2.blend_type='MULTIPLY';m2.inputs[0].default_value=.8;L.new(mx.outputs[2],m2.inputs[6]);L.new(ao.outputs['AO'],m2.inputs[7]);L.new(m2.outputs[2],p.inputs['Base Color'])
     rr=N.new('ShaderNodeMapRange');rr.inputs[3].default_value=ro-.14;rr.inputs[4].default_value=ro+.18;L.new(n.outputs[0],rr.inputs[0]);L.new(rr.outputs[0],p.inputs['Roughness'])
     bu=N.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.22;bu.inputs['Distance'].default_value=.03;L.new(n.outputs[0],bu.inputs['Height']);L.new(bu.outputs[0],p.inputs['Normal']);return m
-BR=tb('sr',(.38,.24,.07),.85,.36,6);DK=tb('sot',(.02,.02,.022),.3,.6);CU=tb('rez',(.34,.13,.05),.85,.4,5);RD=tb('piros',(.3,.02,.015),.1,.45);PL=tb('lemez',(.1,.1,.1),.5,.5,2.2);PD=tb('lemezs',(.06,.06,.06),.6,.5);ST=tb('tart',(.25,.255,.26),.75,.4,5)
+BR=tb('sr',(.38,.24,.07),.85,.36,6);DK=tb('sot',(.02,.02,.022),.3,.6);CU=tb('rez',(.34,.13,.05),.85,.4,5);RD=tb('piros',(.3,.02,.015),.1,.45);PL=tb('lemez',(.1,.1,.1),.5,.5,2.2);PD=tb('lemezs',(.06,.06,.06),.6,.5);ST=tb('tart',(.25,.255,.26),.75,.4,5);EL=tb('ful',(.13,.122,.118),.7,.45,5)   # az emelőfül minden szinten ugyanaz a kovácsolt acél
 HULL={'steel','lemez','lemezs'};WARM={'copper','copper_dk','brass','sr','rez'}   # a névtábla (plate), a gumi, a tartály, a jelzőszínek minden szinten ugyanolyanok
 def add(o,m,bev=.03,sm=True):
     o.data.materials.clear();o.data.materials.append(m)
@@ -75,6 +75,17 @@ def jacket():
         for i in range(n):
             a,b=sorted((fx+d*i*st,fx+d*(i+1)*st));r=(1.985+.02*(n-1-i))*k;tube(G(a),G(b),r,PL,-47,47,.1);e=fx+d*(i+1)*st-d*.04;tube(G(e-.03),G(e+.03),r+.025,PD,-47,47,.1,.01)
     for a,b in((-13.5,-5.75),(-4.35,-1.86)):box((G(a)+G(b))/2,-1.47,AZ+1.47*k-.05,G(b)-G(a),.12,.12,PD,.02)
+def lugs():
+    """emelőfülek a far- és az orrgyűrűn (data/shopbay.js LUG): talplemez a gyűrű vállán, rajta a hossztengelyre merőleges fül, benne a kengyel csapja"""
+    k=1/KM;t=math.radians(LUG_A);u=Vector((0,-math.sin(t),math.cos(t)))
+    def at(o,x,r):o.rotation_euler=(t,0,0);o.location=(x,u.y*r,AZ+u.z*r);return o
+    for gx,R,w,c in((-13.975,2.08*k,.46,.15),(-1.74,2.1*k,.23,.105)):
+        x=G(gx);bx=lambda r,a,b,c,m,v=.02:at(box(0,0,0,a,b,c,m,v),x,r)
+        bx(R+.03,w,.62,.1,EL,.025);bx(R+.2,.13,.44,.3,EL,.03)
+        for s1 in(-1,1):
+            for s2 in(-1,1):o=sph(0,0,0,.032,BR);o.location=Vector((x+s1*(w/2-.05),0,AZ))+u*(R+.085)+Vector((0,math.cos(t),math.sin(t)))*s2*.25
+        o=cylx(-c,c,0,0,.1,CU,.015);o.location=Vector((x,0,AZ))+u*(2.32*k)
+LUG_A=39.5
 def lam():
     """egy páncélszelet körbefutó lemeze (a csukló gallérja alatt mozog): közepe x = −8 m"""
     k=1/KM;r=1.94*k;a,b=G(-8.4),G(-7.6);tube(a,b,r,PL);tube(b-.09,b,r+.02,PD);rivr(b-.17,r,BR,44,.028)
@@ -94,7 +105,7 @@ def setup(p):
         for o in J0:
             if o.type=='MESH' and not o.name.startswith(MOV):o.hide_render=False
         extras()
-    elif k in('jak','lam','hyd'):{'jak':jacket,'lam':lam,'hyd':hyd}[k]()
+    elif k in('jak','lam','hyd'):{'jak':lambda:(jacket(),lugs()),'lam':lam,'hyd':hyd}[k]()
     else:
         for o in nm(*{'eng':('engine',),'mast':('mast',),'anemo':('anemo',),'screw':('augR',),'gear':('shred2',),'chim':('chim',),'pod':('pod',),'chut':('chuteA.001','chuteB.001')}[k]):o.hide_render=False
 def emit():

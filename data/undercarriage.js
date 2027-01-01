@@ -16,6 +16,7 @@ W.UCDATA=F({
  RISE_D:.6,         // a süllyedés (dep) eddig húzza be a talpat, utána zár az ajtó
  DOOR_L:.12,        // ennél nagyobb emelésnél az ajtó mindig nyitva
  DOOR_T:.35,        // v8.67: a felállás után a hátsó akna ajtaja ennyi idő alatt zár (s)
+ SHOE_T:[.4,.12],   // v8.72: … és a hátsó ajtó után ennyi idő alatt feszülnek ki, illetve húzódnak be (s)
  SHOE_D:[.92,1],    // a tolólapok csak zárt ajtónál feszülhetnek ki
  // felfüggesztés: kar csapja a görgő mögött, a rugóstag két csapja
  ARM:[-.4,-.12],SPR_T:[.13,-.27],SPR_B:[.02,-.07],SPR_L:[.18,.75],

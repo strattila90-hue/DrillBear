@@ -16,6 +16,8 @@ const WBAYC={
  vmax(dist){return fin(dist)&&dist>0?Math.max(D.V,dist/D.T_MAX):D.V},
  // az emelés helyzete (0 a talajon … 1 fent) dt mp múlva; up: emel vagy letesz
  lift(u,up,dt){if(!fin(u))u=0;if(!(dt>0)||!fin(dt))return cl(u,0,1);return cl(u+(up?dt/D.T_UP:-dt/D.T_DOWN),0,1)},
+ // a láncok fogása (0 szabadon lógnak … 1 a fülben feszülnek) dt mp múlva
+ grip(g,on,dt){if(!fin(g))g=0;if(!(dt>0)||!fin(dt))return cl(g,0,1);return cl(g+(on?dt:-dt)/D.GRIP_S,0,1)},
  // lágy indulás és megállás, méterben
  up(u){u=fin(u)?cl(u,0,1):0;return D.UP*u*u*(3-2*u)}
 };

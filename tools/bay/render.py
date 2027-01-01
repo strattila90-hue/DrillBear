@@ -1,13 +1,13 @@
 """v8.67: a gép önálló felállásának hengerei és a műhelyállás emelőszerkezete – 3D-modellek a gép sötét, meleg acéljából, rézből, krómból (Blender, Cycles), a tools/depot2/lib.py anyagaival.
-Futtatás (Python 3.13, külön venv, pip install bpy): python tools/bay/render.py [cyl rod1 rod2 brk bar strap trol hook rope mark post] ; utána python3 tools/bay/pack.py
-Hossz: a hengereknél és a hevedernél gép-m, a futómacskánál, a horognál és a kijelölésnél m. A képek a mappa out/ almappájába kerülnek (nem a repóba)."""
+Futtatás (Python 3.13, külön venv, pip install bpy): python tools/bay/render.py [cyl rod1 rod2 brk bar chain trol hook rope mark post lamb lamg akna] ; utána python3 tools/bay/pack.py
+Hossz: a hengereknél, a himbánál, a láncnál, az aknánál és a lámpájánál gép-m, a futómacskánál, a horognál és a kijelölésnél m. A képek a mappa out/ almappájába kerülnek (nem a repóba)."""
 import sys,os,math,random
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,os.path.join(H,'..','depot2'))
 import lib
 from lib import *
 lib.OUT=os.path.join(H,'out','');os.makedirs(lib.OUT,exist_ok=True)
 def go():
-    reset(3.4,.62);return dict(st=mat('st',(.16,.105,.075),.8,.44,.3,(.1,.04,.018)),dk=mat('dk',(.05,.037,.03),.7,.5,.2),cu=mat('cu',(.5,.21,.085),.9,.38,.15,(.1,.05,.03)),br=mat('br',(.7,.45,.17),.95,.3),ch=mat('ch',(.62,.63,.64),1,.17,.0),ru=mat('ru',(.014,.012,.011),0,.7),ye=mat('ye',(.62,.34,.035),.15,.5,.34),be=mat('be',(.24,.12,.045),0,.82,.25,(.07,.035,.015),ns=7))
+    reset(3.4,.62);return dict(st=mat('st',(.16,.105,.075),.8,.44,.3,(.1,.04,.018)),dk=mat('dk',(.05,.037,.03),.7,.5,.2),cu=mat('cu',(.5,.21,.085),.9,.38,.15,(.1,.05,.03)),br=mat('br',(.7,.45,.17),.95,.3),ch=mat('ch',(.62,.63,.64),1,.17,.0),ru=mat('ru',(.014,.012,.011),0,.7),ye=mat('ye',(.62,.34,.035),.15,.5,.34))
 def ring(x0,x1,r,m,b=.025):return cyl((x0,0,0),(x1,0,0),r,m,b,64)
 def bolts(x,r,n,m,s=.05):
     for i in range(n):
@@ -35,31 +35,33 @@ def c_brk():   # szegecselt csapágylemez a gép oldalán és a lánctalp vázá
         box(a*.58,0,.3,.14,m['st'],-.12,.14,.03)
     for x in(-.4,0,.4):[ball(x,-.06,z*.55,.045,m['br']) for z in(-1,1)]
     shot('brk',-.95,-.72,.95,.72,110)
-def link(x,z,x2,z2,m,n):
-    dx,dz=(x2-x)/n,(z2-z)/n;L=math.hypot(dx,dz);an=math.atan2(dz,dx)
+def stad(cx,cz,an,flat,L,Wd,r,m):
+    """egy láncszem: lekerekített, hosszúkás karika; flat: lapjáról látszik, különben az élére fordítva"""
+    cu=bpy.data.curves.new('k','CURVE');cu.dimensions='3D';cu.bevel_depth=r;cu.bevel_resolution=6;sp=cu.splines.new('POLY');h=(L-Wd)/2;R=Wd/2
+    P=[(s*(h+R*math.cos(a)),s*R*math.sin(a)) for s in(1,-1) for a in [-math.pi/2+math.pi*i/12 for i in range(13)]];sp.points.add(len(P)-1);sp.use_cyclic_u=True;t=.12 if flat else 1.36;c,s=math.cos(an),math.sin(an)
+    for q,(u,v) in zip(sp.points,P):y,z=-v*math.sin(t),v*math.cos(t);q.co=(cx+u*c-z*s,y,cz+u*s+z*c,1)
+    o=bpy.data.objects.new('k',cu);bpy.context.scene.collection.objects.link(o);o.data.materials.append(m)
+def chain(x,z,x2,z2,m,L=.46,Wd=.3,r=.062):
+    d=math.hypot(x2-x,z2-z);n=max(2,round(d/(L-2*r-.01)));an=math.atan2(z2-z,x2-x)
+    for i in range(n):u=(i+.5)/n;stad(x+(x2-x)*u,z+(z2-z)*u,an,i%2==0,d/n+2*r+.01,Wd,r,m)
+def shackle(x,z,m,up=1,w=.17):
+    """kengyel a csapjával; up: merre áll a karéja"""
+    cu=bpy.data.curves.new('s','CURVE');cu.dimensions='3D';cu.bevel_depth=.065;cu.bevel_resolution=6;sp=cu.splines.new('POLY');P=[(-w,0)]+[(-w*1.05*math.cos(math.pi*i/14),up*(.2+w*1.1*math.sin(math.pi*i/14))) for i in range(15)]+[(w,0)];sp.points.add(len(P)-1)
+    for q,(a,b) in zip(sp.points,P):q.co=(x+a,-.05,z+b,1)
+    o=bpy.data.objects.new('s',cu);bpy.context.scene.collection.objects.link(o);o.data.materials.append(m['st']);cyl((x-w-.13,-.05,z),(x+w+.13,-.05,z),.075,m['br'],.02);[ball(x+s*w,-.05,z,.1,m['st']) for s in(-1,1)];cyl((x+w+.12,-.05,z),(x+w+.2,-.05,z),.12,m['cu'],.01,6)
+ck=lambda:mat('ck',(.2,.185,.17),.92,.34,.16,(.1,.05,.025))
+BX,BZ,RZ,LN=5.35,4.55,6.6,3.54   # a láncok fél távolsága, a himba és a függesztő karika magassága, egy lánc hossza csaptól csapig: data/shopbay.js SLING
+def c_bar():   # rácsos himba két lánccal a karikán; alul, a két végén a láncok szeme
+    m=go();W=BX+.45;n=13;[box(0,BZ+s*.3,2*W,.13,m['st'],0,.42,.03) for s in(-1,1)]
     for i in range(n):
-        cx,cz=x+dx*(i+.5),z+dz*(i+.5);bpy.ops.mesh.primitive_torus_add(major_radius=L*.5,minor_radius=.075,major_segments=28,minor_segments=10,location=(cx,0,cz),rotation=(math.pi/2,-an,0) if i%2 else (.35,-an,0));o=bpy.context.object;o.scale=(1.28,.72,1);bpy.ops.object.shade_smooth();fin(o,m,0)
-BX,BZ,RZ=3.65,4.7,6.3   # a hevederek fél távolsága, a himba és a függesztő karika magassága a gép tengelye fölött
-def c_bar():
-    m=go();box(0,BZ,8.3,.5,m['st'],0,.16,.03);[box(0,BZ+s*.25,8.3,.09,m['st'],0,.56,.02) for s in(-1,1)]
-    for i in range(-8,9):box(i*.47,BZ,.05,.42,m['dk'],-.1,.12,.01);ball(i*.47+.23,-.12,BZ+.13,.035,m['br']);ball(i*.47+.23,-.12,BZ-.13,.035,m['br'])
+        x0=-W+.55+i*(2*W-1.1)/n;x1=x0+(2*W-1.1)/n;box(x0,BZ,.07,.5,m['st'],-.05,.2,.01);[cyl((x0,-.1,BZ-s*.25),(x1,-.1,BZ+s*.25),.035,m['dk'],0) for s in(-1,1)]
+    [ball(-W+.15+i*.3,-.22,BZ+s*.3,.032,m['br']) for i in range(int(2*W/.3)) for s in(-1,1)]
     for s in(-1,1):
-        box(s*BX,BZ,.62,.66,m['cu'],0,.66,.04);cyl((s*BX,-.42,BZ-.1),(s*BX,.42,BZ-.1),.13,m['br'],.02);[ball(s*BX+a*.22,-.35,BZ+b*.22,.035,m['dk']) for a in(-1,1) for b in(-1,1)];box(s*4.16,BZ,.1,.62,m['cu'],0,.62,.02)
-        link(s*(BX-.15),BZ+.45,s*.18,RZ-.12,m['ch'] if 0 else m['dk'],9);tor(s*BX-s*.06,0,BZ+.42,.17,.07,m['br'])
-    box(0,BZ,1.5,.34,m['br'],-.16,.06,.02);tor(0,0,RZ,.3,.09,m['st']);shot('bar',-4.4,BZ-.45,4.4,RZ+.45,90)
-def c_strap(): # heveder a gép oldalán: fent csat, a test élein védőlemez; a test hengeres, ezért az árnyék ívelt
-    m=go();R=2.2
-    def band(x,w,yo,mt,a0,a1):
-        import bmesh;me=bpy.data.meshes.new('b');bm=bmesh.new();P=[]
-        for i in range(61):
-            a=a0+(a1-a0)*i/60;P.append([bm.verts.new((x+s*w/2,-(R+yo)*math.cos(a)*.35,(R+yo)*math.sin(a))) for s in(-1,1)])
-        for i in range(60):bm.faces.new((P[i][0],P[i][1],P[i+1][1],P[i+1][0]))
-        bm.to_mesh(me);o=bpy.data.objects.new('b',me);bpy.context.scene.collection.objects.link(o);o.data.materials.append(mt);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.07;return o
-    band(0,.62,.02,m['be'],-1.45,1.5);[band(s*.25,.05,.06,m['dk'],-1.45,1.5) for s in(-1,1)]
-    for a in(-.95,.95):band(0,.8,.07,m['st'],a-.11,a+.11);[ball(s*.33,-(R+.13)*math.cos(a)*.35-.03,(R+.13)*math.sin(a),.05,m['br']) for s in(-1,1)]
-    for s in(-1,1):box(s*.17,3.3,.1,2.35,m['be'],0,.3,.02,rot=-s*.075)
-    box(0,2.3,.84,.3,m['st'],0,.5,.05);cyl((-.5,0,2.3),(.5,0,2.3),.09,m['br'],.02);[tor(s*.24,0,4.42,.16,.055,m['br']) for s in(0,)];box(0,3.62,.5,.26,m['cu'],0,.42,.04);[ball(s*.16,-.23,3.62,.04,m['br']) for s in(-1,1)]
-    shot('strap',-.6,-2.3,.6,4.62,90)
+        box(s*BX,BZ,.95,.78,m['st'],0,.5,.05);box(s*BX,BZ,.7,.52,m['cu'],-.06,.5,.03);[ball(s*BX+a*.38,-.27,BZ+b*.29,.045,m['br']) for a in(-1,1) for b in(-1,1)];cyl((s*BX,-.38,BZ),(s*BX,.3,BZ),.13,m['br'],.03);box(s*BX,BZ-.45,.2,.34,m['st'],0,.16,.03)
+        box(s*2.35,BZ+.42,.55,.2,m['st'],0,.5,.03);shackle(s*2.35,BZ+.56,m,1);chain(s*2.25,BZ+.85,s*.24,RZ-.2,ck())
+    box(0,BZ,1.9,.36,m['br'],-.16,.06,.02);tor(0,0,RZ,.34,.1,m['st']);shot('bar',-6,BZ-.65,6,RZ+.5,90)
+def c_chain():   # egy függőleges ág, mindkét végén kengyel: fent a himba szemén, lent a gép emelőfülén; a 0 pont az alsó csap
+    m=go();shackle(0,LN,m,-1);chain(0,LN-.34,0,.34,ck());shackle(0,0,m,1);shot('chain',-.5,-.25,.5,LN+.25,90)
 def c_trol():  # futómacska (m): a 0 a főtartó alja
     m=go();box(0,-.05,2.3,.6,m['st'],0,1.1,.05);box(0,-.3,2.36,.12,m['ye'],0,1.14,.02);[box(x,-.05,.08,.5,m['dk'],-.57,.06,.01) for x in(-.75,-.25,.25,.75)];[ball(x,-.58,z,.04,m['br']) for x in(-1,-.5,0,.5,1) for z in(.12,-.16)]
     for s in(-1,1):cyl((s*.78,-.62,.3),(s*.78,.62,.3),.24,m['dk'],.03);cyl((s*.78,-.68,.3),(s*.78,-.6,.3),.11,m['br'],.02)
@@ -93,4 +95,15 @@ def c_post():  # korlátoszlop fényvisszaverővel
     m=go();cyl((0,0,0),(0,0,.1),.24,m['st'],.02);[ball(.18*math.cos(a),.18*math.sin(a),.11,.03,m['br']) for a in(-2.6,-1.6,-.6)];cyl((0,0,.1),(0,0,1.15),.12,m['ye'],.02)
     for z in(.32,.66,1.0):cyl((0,0,z-.07),(0,0,z+.07),.124,m['dk'],0)
     ball(0,0,1.18,.13,m['cu']);shot('post',-.3,0,.3,1.34,110)
-for n in sys.argv[1:] or 'cyl rod1 rod2 brk bar strap trol hook rope mark post'.split():globals()['c_'+n]()
+def c_akna():  # a hátsó futómű aknája belülről, kivilágítva (gép-m): 4,98 széles, 0,53 magas nyílás; a 0 a bal alsó sarka
+    m=go();w=4.98;li=mat('li',(1,.5,.16),emit=11);wa=mat('wa',(.34,.25,.18),.35,.6,.25,(.14,.07,.03));box(w/2,.35,w+.6,1.1,wa,.72,.06,0);box(w/2,.66,w+.6,.1,m['st'],.35,.8,.02)
+    for i in range(9):
+        x=.26+i*(w-.52)/8;box(x,.3,.1,.74,m['st'],.5,.34,.02);[ball(x,.32,z,.028,m['br']) for z in(.1,.42)]
+        if i<8:x+=(w-.52)/16;cyl((x-.14,.3,.47),(x+.14,.3,.47),.018,li,0);[box(x+s*.19,.47,.05,.11,m['cu'],.3,.11,.01) for s in(-1,1)];box(x,.2,.34,.2,m['st'],.66,.06,.03)
+    for z,r,k in((.33,.035,'cu'),(.25,.028,'cu'),(.07,.045,'ru')):cyl((-.2,.42,z),(w+.2,.42,z),r,m[k],0)
+    shot('akna',0,0,w,.53,110)
+def lamp(n,c):  # az akna jelzőlámpája a foglalatával; a fényudvart a pack.py adja hozzá
+    m=go();cyl((0,.02,0),(0,-.06,0),.2,m['st'],.02);tor(0,-.06,0,.155,.035,m['br']);ball(0,-.05,0,.135,mat('le',c,emit=1.1),(1,.5,1));shot(n,-.5,-.5,.5,.5,110)
+c_lamb=lambda:lamp('lamb',(1,.36,.03))
+c_lamg=lambda:lamp('lamg',(.08,1,.2))
+for n in sys.argv[1:] or 'cyl rod1 rod2 brk bar chain trol hook rope mark post lamb lamg akna'.split():globals()['c_'+n]()

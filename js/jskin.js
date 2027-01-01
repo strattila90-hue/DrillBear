@@ -103,7 +103,7 @@ A.bellows=function(x,b){const hx=D.HX,H=D.BEL_H,r=D.CUT_R-hx-.06,f=D.CUT_F-hx+.0
 A.hw=function(x,b,tl){const nod=!!(W.SUSPB&&SUSPB.alpha());if(nod){x.save();SUSPB.rotM(x)}if(W.JKT&&JKT.up())JKT.hw(x,b,tl);else A.hw0(x,b,tl);if(nod)x.restore()};
 A.hw0=function(x,b,tl){x.save();if(tl)x.translate(0,-tl);x.lineJoin='round';A.shield(x,-1,A.e[0],A.g[0],A.fall||A.in<0?A.ht:0);low(x,tl);A.joint(x,b);x.restore()};
 /* az alsó pajzs a has középvonalán, a futómű mögött: kiengedett futóműnél a testbe süllyesztve, csak zárt aknaajtónál feszülhet ki */
-function low(x,tl){const U=W.UCG,p=U?U.shoe(tl||0,W.UCR?UCR.dep:1):1;if(!(p>0))return;x.save();x.beginPath();x.rect(-7,UCDATA.BELLY,6,3);x.clip();if(p<1)x.translate(0,-(1-p)*.5);A.shield(x,1,A.e[1]*p,A.g[1]*p,A.fall||A.in>0?A.ht*p:0);x.restore()}
+function low(x,tl){const U=W.UCG,p=U?U.shoe(tl||0,W.UCR?UCR.dep:1)*(W.UCR?UCR.shoe():1):1;if(!(p>0))return;x.save();x.beginPath();x.rect(-7,UCDATA.BELLY,6,3);x.clip();if(p<1)x.translate(0,-(1-p)*.5);A.shield(x,1,A.e[1]*p,A.g[1]*p,A.fall||A.in>0?A.ht*p:0);x.restore()}
 const lift=()=>{try{return W.TBM&&TBM.L&&TBM.on()?TBM.L:0}catch(e){return 0}};
 /* a tagok széle a határ: v8.02 óta mindkét lánctalp teljes egészében a saját tagján ül */
 function clipR(x,rear){const B=D.BOX,c=rear?D.CUT_R:D.CUT_F;x.beginPath();if(rear)x.rect(B[0],B[1],c-B[0],B[3]-B[1]);else x.rect(c,B[1],B[2]-c,B[3]-B[1]);x.clip()}

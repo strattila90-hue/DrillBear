@@ -57,13 +57,13 @@ function bake(){if(SP.ok||typeof document==='undefined')return SP.ok;const H=D.B
 function put(x,s,a,b,w,h){const k=w/s.mw,q=h/s.mh;x.drawImage(s,a-P*k,b-P*q,w+2*P*k,h+2*P*q)}
 /* kép két csap között: in a csapok behúzása a kép két végétől */
 function span(x,s,ax,ay,bx,by,inn){const dx=bx-ax,dy=by-ay,l=Math.sqrt(dx*dx+dy*dy);if(!(l>1e-4))return;const c=dx/l,q=dy/l,k=l/(s.mw-2*inn),w=s.mw*k;x.save();x.transform(c,q,-q,c,ax,ay);put(x,s,-inn*k,-s.mh/2,w,s.mh);x.restore()}
-const UCR={dep:0,out:false/* a hátsó lánctalp a talajon maradt */,d0:1/* a hátsó akna ajtaja felállás után */,st:{full:0,shut:0},SP,
+const UCR={dep:0,out:false/* a hátsó lánctalp a talajon maradt */,d0:1/* a hátsó akna ajtaja felállás után */,s0:1/* v8.72: az alsó tolólap és pajzs csak a bezárt hátsó ajtó után feszül ki */,shoe(){return W.JTN&&JTN.baking?1:UCR.s0},st:{full:0,shut:0},SP,
  ok:bake,
  /* x a gép méteres rendszerében áll; L a test emelése, belt(x, rise): a láncszalag és a kerekek rajza (a gép rendszerében, rise méterrel feljebb);
     m a gép mátrixa a térbeli részhez (render/ucdepth.js), nélküle a futómű sík */
  draw(x,L,dep,belt,m){if(!bake())return false;const dr=C.door(L,dep),ax=C.axle(L,dep),H=D.BELLY-D.BAY_Y,B=W.SUSPB,al=B?B.alpha():0,px=al?B.piv():0,py=al?B.pivY():0,sm=x.imageSmoothingEnabled;L=C.L(L);x.save();x.imageSmoothingEnabled=true;
   if(al){x.translate(px,py);x.rotate(al);x.translate(-px,-py)}x.translate(0,-L);
-  /* v8.67: önálló felálláskor a hátsó lánctalp a testen kívül van (out): az aknája nyitva, üres; utána az ajtaja magától zár (d0) */const out=UCR.out,dr0=out?0:W.HYD&&!(W.JTN&&JTN.baking)?Math.min(dr,UCR.d0):dr,op=1-Math.min(dr,dr0),u0=out?1:0;
+  /* v8.67: önálló felálláskor a hátsó lánctalp a testen kívül van (out): az aknája nyitva, üres; utána az ajtaja magától zár (d0) */const out=UCR.out,dr0=out?0/* az ajtót a render/erector.js rajzolja a lánctalp elé */:W.HYD&&!(W.JTN&&JTN.baking)?Math.min(dr,UCR.d0):dr,op=1-Math.min(dr,dr0),u0=out?1:0;
   for(let u=0;u<D.U.length;u++){const b=D.U[u].bay,w=b[1]-b[0],du=u?dr:dr0;if(1-du>D.OPEN_A)put(x,SP.bay[u],b[0],D.BAY_Y,w,H);if(du>D.OPEN_A)UCR.door(x,u,b[0],w,H,du);UCR.rim(x,b[0],w,H)}
   if(op<=D.OPEN_A){x.restore();x.imageSmoothingEnabled=sm;UCR.st.shut++;return true}UCR.st.full++;
   x.beginPath();for(let u=u0;u<D.U.length;u++){const b=D.U[u].bay;x.rect(b[0]+.02,D.BAY_Y,b[1]-b[0]-.04,H-(u?dr:dr0)*H)}if(dr===0)x.rect(-16,D.BELLY-.01,20,9);x.clip();
@@ -99,5 +99,5 @@ const UCR={dep:0,out:false/* a hátsó lánctalp a talajon maradt */,d0:1/* a h�
  rim(x,a,w,H){x.lineWidth=.045;x.strokeStyle=K.ln;x.strokeRect(a,D.BAY_Y,w,H);x.fillStyle=K.stD;x.fillRect(a-.05,D.BAY_Y-.1,w+.1,.09);x.fillStyle=K.stL;x.fillRect(a-.05,D.BAY_Y-.1,w+.1,.018);x.fillStyle=K.st;x.fillRect(a-.055,D.BAY_Y-.02,.05,H+.02);x.fillRect(a+w+.005,D.BAY_Y-.02,.05,H+.02)}
 };
 W.UCR=UCR;
-if(W.on)W.on('frame',dt=>{const q=!!W.HYD&&HYD.bog()>0;UCR.d0=q?0:Math.min(1,UCR.d0+(dt>0?dt:0)/D.DOOR_T)});
+if(W.on)W.on('frame',dt=>{const q=!!W.HYD&&HYD.bog()>0;UCR.d0=q?W.ERC.door(1-HYD.bog()):Math.min(1,UCR.d0+(dt>0?dt:0)/D.DOOR_T);UCR.s0=q||UCR.d0<1?Math.max(0,UCR.s0-(dt>0?dt:0)/D.SHOE_T[1]):Math.min(1,UCR.s0+(dt>0?dt:0)/D.SHOE_T[0])});
 })(typeof window!=='undefined'?window:globalThis);
