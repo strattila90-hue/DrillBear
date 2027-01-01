@@ -14,8 +14,9 @@ const GS=6,PS=5,SS=8;
 const LU=new Uint8Array(256);for(let i=0;i<256;i++)LU[i]=Math.fround(i/255)*255|0;
 // szín (0xrrggbb, vagy c fordított sorrendben) és átlátszóság -> a videokártyának szánt 32 bites szám (Color.toPremultiplied)
 function prem(c,a,pm){let r=LU[c>>16&255],g=LU[c>>8&255],b=LU[c&255];if(a===1)return(255<<24)+(r<<16)+(g<<8)+b;if(a===0&&pm)return 0;if(a===0)return(r<<16)+(g<<8)+b;if(pm){r=r*a+.5|0;g=g*a+.5|0;b=b*a+.5|0}return(a*255<<24)+(r<<16)+(g<<8)+b}
-// a Pixi uploadTint függvényének helyén
-function upTint(ch,st,n,arr,sd,o){for(let i=0;i<n;i++){const s=ch[st+i],v=prem(s._tintRGB,s.alpha,s.texture.baseTexture.alphaMode>0);arr[o]=v;arr[o+sd]=v;arr[o+sd*2]=v;arr[o+sd*3]=v;o+=sd*4}}
+/* a Pixi uploadTint függvényének helyén. A Pixi részecskerajzolója a rejtett (visible=false) spriteokat is kirajzolja, ezért azok színe 0:
+   enélkül a megszűnt szikrák és szemcsék a képernyő utolsó helyén ragadtak, és nagyításkor elcsúsztak a géptől. */
+function upTint(ch,st,n,arr,sd,o){for(let i=0;i<n;i++){const s=ch[st+i],v=s.visible===false?0:prem(s._tintRGB,s.alpha,s.texture.baseTexture.alphaMode>0);arr[o]=v;arr[o+sd]=v;arr[o+sd*2]=v;arr[o+sd*3]=v;o+=sd*4}}
 // a sprite színe (Sprite.tint): a részecskerajzoló csak a _tintRGB-t olvassa (kék–zöld–vörös sorrend)
 const tintTo=(s,c)=>{if(typeof s._tintRGB!=='number')s.tint=c;else s._tintRGB=LU[c>>16&255]|LU[c>>8&255]<<8|LU[c&255]<<16};
 const GFXP={prem,upTint,tintTo,ok:false,loading:false,app:null,P:null,stage:null,pcN:null,pcA:null,T:null,
