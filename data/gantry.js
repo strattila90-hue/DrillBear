@@ -1,5 +1,5 @@
 /* data/gantry.js – v7.95: a műhely bakdaruja (core/game/gantry.js, js/gantry.js, render/gantry.js). SI: m, m/s, s.
-   v8.65 (tulajdonosi döntés): a daru a műhely épülete előtt áll, a gépet nem követi; csak a műhelyállásban emel (data/shopbay.js).
+   v8.67 (tulajdonosi döntés): a daru a műhely épülete előtt áll, a gépet nem követi; csak a műhelyállásban emel (data/shopbay.js).
    Rögzített, valódi méretű szerkezet: a nagyítástól nem függ, a gép átfér alatta. */
 (function(W){
 'use strict';

@@ -64,7 +64,7 @@ const UCD={S,TR,FR,GU,
  trk(){const o=W.GMACH.mo;return o&&Number.isFinite(o.trk)?o.trk:0},
  k(u){const B=W.MBKC,G=W.GMDATA,U=D.U[u];return C.step(UCD.trk(),B.lm(B.per(U.xr,U.xf,G.TRK_R),G.LINK_M)/2,Q3.N)},
  /* a belső pár a talajon álló rendszerben; cy a tengely magassága */
- far(x,m,cy,only){/* only: csak ez a lánctalp (v8.65), különben mindkettő */const k=UCD.k(0),c=FR[k]||(FR[k]=far(k));if(!c)return;C.off(O,Q3.FAR);const G=W.GMACH,x0=D.U[0].xr+X0;
+ far(x,m,cy,only){/* only: csak ez a lánctalp (v8.67), különben mindkettő */const k=UCD.k(0),c=FR[k]||(FR[k]=far(k));if(!c)return;C.off(O,Q3.FAR);const G=W.GMACH,x0=D.U[0].xr+X0;
   // árnyék a két lánctalp között a talajon
   for(let u=0;u<D.U.length;u++){if(only>=0&&only!==u)continue;const U=D.U[u];x.globalAlpha=.34;x.fillStyle='#000';x.beginPath();x.moveTo(U.xr-.3,cy+.6);x.lineTo(U.xf+.4,cy+.6);x.lineTo(U.xf+.4+O[0],cy+.62+O[1]);x.lineTo(U.xr-.3+O[0],cy+.62+O[1]);x.closePath();x.fill();x.globalAlpha=1}
   if(only>=0){const c0=only?D.U[1].xr+X0-x0:0,c1=only?c.width/Q3.PP:D.U[1].xr+X0-x0;x.drawImage(c,c0*Q3.PP,0,(c1-c0)*Q3.PP,c.height,x0+O[0]+c0,cy+Y0+O[1],c1-c0,HH)}else x.drawImage(c,x0+O[0],cy+Y0+O[1],c.width/Q3.PP,HH);

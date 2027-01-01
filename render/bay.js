@@ -1,4 +1,4 @@
-/* render/bay.js – v8.65: a renderelt gépészeti alkatrészek lapja (BAYI): betöltés az első felszíni képkockában, egy darab = egy másolás. Számok: data/bay.js. */
+/* render/bay.js – v8.67: a renderelt gépészeti alkatrészek lapja (BAYI): betöltés az első felszíni képkockában, egy darab = egy másolás. Számok: data/bay.js. */
 (function(W){
 'use strict';
 const D=W.BAYD,Q=D.SPR;let im=null,far=null,st=0;

@@ -1,4 +1,4 @@
-/* js/gantry.js – v7.95: a műhely bakdaruja (GANT). v8.65: a műhely előtt áll, a gépet nem követi; a futómacska és a horog a műhelyállásban (js/shopbay.js WBAY)
+/* js/gantry.js – v7.95: a műhely bakdaruja (GANT). v8.67: a műhely előtt áll, a gépet nem követi; a futómacska és a horog a műhelyállásban (js/shopbay.js WBAY)
    a gép fölé megy, megfogja és emeli. Mentésbe nem kerül. Számok: data/gantry.js, szabályok: core/game/gantry.js, rajz: render/gantry.js. Képkockánként nincs foglalás. */
 (function(W){
 'use strict';

@@ -27,7 +27,7 @@ const ring=(c,o,t,f,v,M,k)=>{for(const m of M){const g=gn(c,o,0);hit(g.gain,t,m[
 const puff=(c,o,t,v,ty,f,r,q)=>{const g=gn(c,o,0);hit(g.gain,t,v,r);no(c,fl(c,g,ty,f,q),t,t+r*7)},low=(c,o,t,a,b,v,r)=>{const g=gn(c,o,0);hit(g.gain,t,v,r);const u=os(c,g,'sine',a,t,t+r*7);u.frequency.exponentialRampToValueAtTime(b,t+r*1.6)};
 const swell=(c,o,t,d,v,ty,f0,f1,q)=>{const g=gn(c,o,0),f=fl(c,g,ty,f0,q);f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);ev(g.gain,t,d*.22,v,d*.6,d*.16);return f};
 const ONE={
- // v8.65: valódi felvétel (audio/depotrec.js); x a neve, r a lejátszási sebessége
+ // v8.67: valódi felvétel (audio/depotrec.js); x a neve, r a lejátszási sebessége
  rec(c,o,t,v,x,r){if(x&&W.D2R)W.D2R.one(c,o,t,x,r||1,v)},
  // gőzkalapács: tömör ütés, rövid acélcsengés (laposabb lemeznél magasabb), majd a fáradt gőz
  hammer(c,o,t,v,x){low(c,o,t,82,37,.95*v,.13);puff(c,o,t,.6*v,'lowpass',520,.045);ring(c,o,t,430+70*(x||0),.42*v,PLATE,.8+.3*(x||0));puff(c,o,t+.2,.16*v,'highpass',2300,.11)},

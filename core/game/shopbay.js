@@ -1,4 +1,4 @@
-/* core/game/shopbay.js – v8.65: a műhelyállás szabályai (WBAYC): hol kell állnia a gépnek, az odagurulás és az emelés menete. Tiszta, Node alatt is fut, nem foglal. SI.
+/* core/game/shopbay.js – v8.67: a műhelyállás szabályai (WBAYC): hol kell állnia a gépnek, az odagurulás és az emelés menete. Tiszta, Node alatt is fut, nem foglal. SI.
    Számok: data/shopbay.js. */
 (function(W){
 'use strict';

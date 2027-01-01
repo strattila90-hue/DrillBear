@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Depó ürítésének hangjai valódi felvételekből (v8.65): tools/depot2/hang/*.mp3 -> assets/snd/dep_*.mp3.
+"""A Depó ürítésének hangjai valódi felvételekből (v8.67): tools/depot2/hang/*.mp3 -> assets/snd/dep_*.mp3.
 Futtatás: python3 tools/depot2/sound.py   (kell: numpy, scipy, ffmpeg)
 A körbejátszott hangok elején és végén PAD mp ráhagyás van, hogy a tömörítés ne hagyjon rést: data/depotrec.js LOOP = [kezdet, vég].
 A kő szemei a játék kiömlési görbéjét követik (core/game/depotpour.js, depotswap.js: 1,5 mp alatt ürül)."""

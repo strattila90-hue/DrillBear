@@ -1,4 +1,4 @@
-/* js/revive.js – v8.65: a háttérből visszatérve azonnal friss kép (REV), érintésre várás nélkül. Az első képkockákat a takarékos és a nyugalmi mód sem hagyhatja ki;
+/* js/revive.js – v8.67: a háttérből visszatérve azonnal friss kép (REV), érintésre várás nélkül. Az első képkockákat a takarékos és a nyugalmi mód sem hagyhatja ki;
    ha a böngésző nem kér képkockát, a játék maga rajzol; az eldobott vászon helyére új kerül. Az eredmény a hibajelentés naplójába kerül. Számok: data/revive.js. */
 (function(W){
 'use strict';

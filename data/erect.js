@@ -1,4 +1,4 @@
-/* data/erect.js – v7.95: a hidraulikus felállás; v8.65 (tulajdonosi döntés): a gép önmagát állítja fel, külső keret és daru nélkül: a hátsó lánctalp a talajon marad, a két láncsor közti fészekből két teleszkópos henger tolja fel róla a testet, a végén a henger visszahúzza a lánctalpat az aknájába (core/physics/erect.js, js/hyd.js, render/erector.js). SI: m, kg, s, Pa, N, W.
+/* data/erect.js – v7.95: a hidraulikus felállás; v8.67 (tulajdonosi döntés): a gép önmagát állítja fel, külső keret és daru nélkül: a hátsó lánctalp a talajon marad, a két láncsor közti fészekből két teleszkópos henger tolja fel róla a testet, a végén a henger visszahúzza a lánctalpat az aknájába (core/physics/erect.js, js/hyd.js, render/erector.js). SI: m, kg, s, Pa, N, W.
    A gép rendszere: a = hosszanti hely (0 az orr, hátrafelé negatív), b = keresztirány (+ a lánctalp felé). */
 (function(W){
 'use strict';

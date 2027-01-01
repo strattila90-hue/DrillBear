@@ -1,8 +1,8 @@
 'use strict';
-/* v8.65 – műhelyállás a rögzített daru alatt, önálló felállás, renderelt gépészet, a Depó felvett hangjai, visszatérés a háttérből */
+/* v8.67 – műhelyállás a rögzített daru alatt, önálló felállás, renderelt gépészet, a Depó felvett hangjai, visszatérés a háttérből */
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 module.exports=({group,t,eq,near,ok,boot})=>{
-group('v8.65) műhelyállás, önálló felállás, hangok, visszatérés');
+group('v8.67) műhelyállás, önálló felállás, hangok, visszatérés');
 const W=boot().sb,C=W.WBAYC,D=W.WBAYD,E=W.ERC,ED=W.ERECTDATA,G=W.GANTDATA,fin=Number.isFinite;
 
 t('kijelölt szakasz: 20–25 m, a daru lábai közt; a gép csak teljes hosszában benne állva van a helyén; NaN',()=>{ok(D.W>=20&&D.W<=25);ok(D.LEN<D.W&&D.LEN/2<G.LEG);near(D.X,G.PARK_X,1e-9);

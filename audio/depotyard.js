@@ -15,7 +15,7 @@ const A={
  out(){const c=ctx();if(c!==c0){c0=c;bus=c.createGain();bus.gain.value=0;bus.connect(c.destination);nv=0;NV.length=0;for(const k of LN){R[k].n=null;R[k].z=0}}return bus},
  view(){const s=W.D2S;if(s&&s.v&&s.b){vw.x=s.v.x;vw.y=s.v.y;vw.z=s.v.z;vw.w=s.b.w/s.v.z;vw.h=s.b.h/s.v.z}},
  lvl(x,y){return Q.gain(x,y,vw.x,vw.w,vw.y,vw.h,vw.z)},
- // egyszeri hang a kép (x, y) pontjából; wait s múlva; q további szorzó; v8.65: 'rec' a felvétel (p a neve, r a sebessége)
+ // egyszeri hang a kép (x, y) pontjából; wait s múlva; q további szorzó; v8.67: 'rec' a felvétel (p a neve, r a sebessége)
  play(k,x,y,p,wait,q,r){const g=G[k],f=I.ONE[k];if(!g||!f||!A.ok())return false;const v=A.lvl(x,y)*g[0]*(q===undefined?1:q);if(v<.006)return false;const o=A.out(),t=now()+(wait||0)+.005;
   for(let i=nv-1;i>=0;i--)if(E[i]<=t)A.drop(i,0);const s=Q.slot(g[1],P,nv);if(s<0)return false;if(s<nv)A.drop(s,t);const c=c0,m=c.createGain(),n=c.createStereoPanner?c.createStereoPanner():null;m.gain.value=v;if(n){n.pan.value=Q.pan(x,vw.x,vw.w);m.connect(n);n.connect(o)}else m.connect(o);
   P[nv]=g[1];E[nv]=t+Math.max(k==='rec'&&p?W.DRECD.ONE[p]/(r||1):I.DUR[k],k==='whistle'||k==='winch'||k==='brake'?Math.abs(p||0)+.4:0);NV[nv]=m;nv++;try{f(c,m,t,1,p,r)}catch(e){A.err=k+': '+(e.message||e)}return true},

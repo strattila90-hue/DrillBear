@@ -1,4 +1,4 @@
-/* data/bay.js – v8.65: a felállító hengerek, a heveder, a himba, a futómacska, a horog és a műhelyállás kijelölésének renderelt képei egyetlen lapon (BAYD).
+/* data/bay.js – v8.67: a felállító hengerek, a heveder, a himba, a futómacska, a horog és a műhelyállás kijelölésének renderelt képei egyetlen lapon (BAYD).
    Az SPR sort a tools/bay/pack.py írja ki, kézzel ne írd: [x, y, szélesség, magasság a lapon (képpont), bal szél, tető a tárgy 0 pontjától, szélesség, magasság (m, illetve gép-m)]. Rajz: render/bay.js. */
 (function(W){
 'use strict';

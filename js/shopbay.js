@@ -1,4 +1,4 @@
-/* js/shopbay.js – v8.65: a műhelyállás (WBAY). A Műhely gombja innen nyílik: ha a gép nincs a daru alatti kijelölt szakaszon, magától odagurul (ingyen, üres tankkal is),
+/* js/shopbay.js – v8.67: a műhelyállás (WBAY). A Műhely gombja innen nyílik: ha a gép nincs a daru alatti kijelölt szakaszon, magától odagurul (ingyen, üres tankkal is),
    ott a daru vízszintesen megemeli, és a Műhely lapja ezt a jelenetet mutatja. Más lapra váltva a daru leteszi; indulni csak letett géppel lehet, a közben kapott parancs megvárja.
    Bármelyik iránygomb megszakítja az odagurulást. Mentésbe nem kerül. Számok: data/shopbay.js, szabályok: core/game/shopbay.js, rajz: render/shopbay.js. Képkockánként nincs foglalás. */
 (function(W){

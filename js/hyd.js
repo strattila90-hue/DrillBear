@@ -1,5 +1,5 @@
 /* Drill Up – hidraulikus felállító a felszínen (HYD).
-   A gép fekve halad, a fúráshoz viszont függőlegesen kell állnia. v8.65 (tulajdonosi döntés): a gép önmagát állítja fel, daru és külső keret nélkül:
+   A gép fekve halad, a fúráshoz viszont függőlegesen kell állnia. v8.67 (tulajdonosi döntés): a gép önmagát állítja fel, daru és külső keret nélkül:
    az orr a talajra ereszkedik, a hátsó lánctalp a helyén marad, és a vázára ülő két teleszkópos henger feltolja a testet; a végén a hengerek behúzzák a lánctalpat az aknájába. A szög a henger hosszából, az idő és a nyomás
    a gép tömegéből jön (core/physics/erect.js, számok: data/erect.js), a rajz: render/erector.js. Külön költsége nincs: a szivattyút a motor hajtja, a munka pár deciliter üzemanyag.
    • Föld alatt (vagy ha már függőleges) nincs várakozás. A mozgás a felállítás alatt áll; a [stop] (állj) gombbal sem szakad meg: a gép nem marad félig felállva.
@@ -63,7 +63,7 @@ const HYD={pose:null,seq:null,told:0,A:null,
  gy(V,px){const Y=V.Ys;if(!W.HILL||!(V.K>0)||!Number.isFinite(px))return Y;const y=Y-(HILL.E(V.rx+(px-V.cx)/V.K)-HILL.e0)*V.K;return Number.isFinite(y)?y:Y},
  // a lánctalp dőlése (rad) a két vége alatti talajból, korlátozva; sík talajon 0
  frameRot(ga,gb,dx,mx){if(!(Math.abs(dx)>1e-6))return 0;const r=Math.atan((gb-ga)/dx);return Number.isFinite(r)?cl(r,-mx,mx):0},
- // v8.65: a hátsó lánctalp helyzete: 0 a test aknájában … 1 a talajon (csak mozgás közben)
+ // v8.67: a hátsó lánctalp helyzete: 0 a test aknájában … 1 a talajon (csak mozgás közben)
  bog(){const q=HYD.seq;return q?1-E.bay(q.p,q.dir):0}
 };
 W.HYD=HYD;

@@ -1,4 +1,4 @@
-/* data/shopbay.js – v8.65: a műhelyállás adatai (WBAYD): a műhely épülete előtt, a bakdaru alatt kijelölt szakasz. A Műhely csak itt nyílik meg (tulajdonosi döntés):
+/* data/shopbay.js – v8.67: a műhelyállás adatai (WBAYD): a műhely épülete előtt, a bakdaru alatt kijelölt szakasz. A Műhely csak itt nyílik meg (tulajdonosi döntés):
    a gép magától odagurul, a daru vízszintesen megemeli, és a Műhely lapja ezt a jelenetet mutatja. SI: m, s.
    Szabályok: core/game/shopbay.js, működés: js/shopbay.js, rajz: render/shopbay.js, kinézet: ui/screens/shopbay.css. */
 (function(W){

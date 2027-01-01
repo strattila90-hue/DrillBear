@@ -1,4 +1,4 @@
-/* render/shopbay.js – v8.65: a műhelyállás rajza (WBAYR): a kijelölt szakasz szegélye és korlátoszlopai a talajon (egyszer sül), a himba és a két heveder,
+/* render/shopbay.js – v8.67: a műhelyállás rajza (WBAYR): a kijelölt szakasz szegélye és korlátoszlopai a talajon (egyszer sül), a himba és a két heveder,
    valamint a Műhely lapján az élő jelenet kivágása: a játék vászna a helyére tolva, nem átméretezve. Számok: data/shopbay.js. */
 (function(W){
 'use strict';

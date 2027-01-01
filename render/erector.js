@@ -1,4 +1,4 @@
-/* render/erector.js – v8.65: a gép önálló felállásának rajza (ERR): a talajon maradó hátsó lánctalp, a két láncsora közti fészekből kinyúló két teleszkópos munkahenger
+/* render/erector.js – v8.67: a gép önálló felállásának rajza (ERR): a talajon maradó hátsó lánctalp, a két láncsora közti fészekből kinyúló két teleszkópos munkahenger
    (a közelebbi láncsor és a gép oldala mögött), végül a lánctalp behúzása az aknájába. A lánctalp ugyanaz a rajz, mint menet közben (render/undercarriage.js UCR.bogie).
    A csapok helye a megrajzolt gépből jön (V.lw), a hengerek hossza a valódi távolság. Csak olvas (js/hyd.js HYD.seq); számok: data/erect.js. Képkockánként nincs foglalás. */
 (function(W){

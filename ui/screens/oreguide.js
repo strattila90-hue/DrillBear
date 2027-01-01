@@ -16,7 +16,7 @@ const OREGU={cur:'',
  find(){const q=s=>document.querySelector(s);if(SMAP.open_){const c=OREC.goal()&&q('#sciMap .ocC'),b=q('#sciMap .ocGo'),n=b&&b.dataset&&!b.disabled?b.dataset.n:'';if(c&&OREGU.due('cat',''))return['cat',c];if(b&&OREGU.due('go',n))return['go',b];return b&&OREGU.done()&&OREGU.due('home',n)?['home',b]:null}
   if(typeof tab==='undefined')return null;if(tab===1){const b=!BP.sheet&&q('.mwN .orB');return b&&!b.disabled&&OREGU.due('ws','')?['ws',b]:null}
   if(tab===0){const b=q('#oreG:not([hidden]) .ogG');return b&&b.dataset&&OREGU.done()&&OREGU.due('home',b.dataset.n)?['home',b]:OREGU.bay()}return null},
- // v8.65: a bázison, ha van megvehető fejlesztés, és a gép nincs a műhelyállásban
+ // v8.67: a bázison, ha van megvehető fejlesztés, és a gép nincs a műhelyállásban
  bay(){if(!W.WBAY||!WBAY.need()||WBAY.at||WBAY.act||!OREGU.due('bay','')||!base()||S.st!=='idle'||WBAY.inside()||!(S.max>0)||!(BP.canN&&BP.canN()))return null;const e=document.querySelectorAll('#nv .du-btn--nav')[1];return e?['bay',e]:null},
  due(w,n){return ORCC.guide(S.sth,w,n)===w},
  done(){const g=OREC.goal();return !!g&&!(OREF.need(g.k,g.l)>1e-6)},
@@ -34,7 +34,7 @@ const OREGU={cur:'',
   e.innerHTML=`<p>${h}</p><div><button type="button" class="du-ctl otN" data-t="all">${TR(L('Több tippet nem kérek','No more tips'))}</button><button type="button" class="du-btn du-btn--primary otY" data-t="ok">${TR(L('Értem','Got it'))}</button></div><i></i>`;
   e.addEventListener('pointerdown',v=>v.stopPropagation());e.addEventListener('click',v=>{v.stopPropagation();const b=v.target.closest&&v.target.closest('[data-t]');if(b)OREGU.close(b.dataset.t==='all')});document.body.appendChild(e);OREGU.place()},
  // a megmutatott elem fölé, ha nem fér, alá; a nyíl az elem közepére mutat
- place(){const e=$i('oreT');if(!e||!tg)return;const r=tg.getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,vw=W.innerWidth,m=D.TIP_PX,up=r.top-h-m>=m,x=Math.max(m,Math.min(vw-w-m,r.left+r.width/2-w/2)),dk=OREGU.cur==='bay'&&document.querySelector('.con.dock')/* v8.65: a kormánygombokat ne takarja: a műszerfal fölé kerül */,dt=dk?dk.getBoundingClientRect().top:0,y=dt>h+2*m?dt-h-m:up?r.top-h-m:Math.min(W.innerHeight-h-m,r.bottom+m);
+ place(){const e=$i('oreT');if(!e||!tg)return;const r=tg.getBoundingClientRect(),w=e.offsetWidth,h=e.offsetHeight,vw=W.innerWidth,m=D.TIP_PX,up=r.top-h-m>=m,x=Math.max(m,Math.min(vw-w-m,r.left+r.width/2-w/2)),dk=OREGU.cur==='bay'&&document.querySelector('.con.dock')/* v8.67: a kormánygombokat ne takarja: a műszerfal fölé kerül */,dt=dk?dk.getBoundingClientRect().top:0,y=dt>h+2*m?dt-h-m:up?r.top-h-m:Math.min(W.innerHeight-h-m,r.bottom+m);
   e.className=up?'up':'dn';e.style.left=Math.round(x)+'px';e.style.top=Math.round(y)+'px';e.style.setProperty('--ax',Math.round(Math.max(18,Math.min(w-18,r.left+r.width/2-x)))+'px')},
  // a megmutatott gombra koppintva a lépés kész
  hit(v){if(OREGU.cur&&tg&&tg.contains(v.target))OREGU.close(false)},

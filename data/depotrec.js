@@ -1,4 +1,4 @@
-/* data/depotrec.js – v8.65 (tulajdonosi döntés: az ürítés hangja ne kóddal készüljön): a Depó valódi felvételekből vágott hangjai.
+/* data/depotrec.js – v8.67 (tulajdonosi döntés: az ürítés hangja ne kóddal készüljön): a Depó valódi felvételekből vágott hangjai.
    Előállítás: python3 tools/depot2/sound.py; a felvételek forrása és licence (CC0): tools/depot2/hang/FORRAS.md. Lejátszás: audio/depotrec.js (D2R). */
 (function(W){
 'use strict';

@@ -1,4 +1,4 @@
-"""v8.65: a gép önálló felállásának hengerei és a műhelyállás emelőszerkezete – 3D-modellek a gép sötét, meleg acéljából, rézből, krómból (Blender, Cycles), a tools/depot2/lib.py anyagaival.
+"""v8.67: a gép önálló felállásának hengerei és a műhelyállás emelőszerkezete – 3D-modellek a gép sötét, meleg acéljából, rézből, krómból (Blender, Cycles), a tools/depot2/lib.py anyagaival.
 Futtatás (Python 3.13, külön venv, pip install bpy): python tools/bay/render.py [cyl rod1 rod2 brk bar strap trol hook rope mark post] ; utána python3 tools/bay/pack.py
 Hossz: a hengereknél és a hevedernél gép-m, a futómacskánál, a horognál és a kijelölésnél m. A képek a mappa out/ almappájába kerülnek (nem a repóba)."""
 import sys,os,math,random

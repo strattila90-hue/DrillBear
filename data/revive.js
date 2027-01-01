@@ -1,4 +1,4 @@
-/* data/revive.js – v8.65: visszatérés a háttérből (js/revive.js REV). Idők ezredmásodpercben. */
+/* data/revive.js – v8.67: visszatérés a háttérből (js/revive.js REV). Idők ezredmásodpercben. */
 (function(W){'use strict';
 W.REVD=Object.freeze({
  FRAMES:8,      // ennyi képkocka biztosan kirajzolódik visszatérés után (nyugalmi és takarékos módban is)

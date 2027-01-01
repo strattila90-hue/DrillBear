@@ -1,4 +1,4 @@
-/* audio/depotrec.js – v8.65: a Depó felvett hangjai (D2R). A kicsomagolás a háttérben fut; amíg egy felvétel nincs meg (vagy nem tölthető be), a kódból készült
+/* audio/depotrec.js – v8.67: a Depó felvett hangjai (D2R). A kicsomagolás a háttérben fut; amíg egy felvétel nincs meg (vagy nem tölthető be), a kódból készült
    hang szól helyette (audio/depotinst.js). Számok: data/depotrec.js. A hívó a D2A (audio/depotyard.js) és a D2SND (audio/depot2.js). */
 (function(W){
 'use strict';
