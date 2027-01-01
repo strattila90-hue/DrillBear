@@ -3,7 +3,8 @@
 /* külön <link>-kel töltődik, hogy a dsbase réteg legfelső szintű maradjon (az !important így a többi réteg fölött van) */
 @layer dsbase{
 /* az üres üzenetsáv nem foglal helyet: a kép alatta kezdődik, üzenet csak átmenetileg fedi */
-html.tub.cdkon:root body #toast#toast{margin:0 0 calc(-1*var(--th,26px))!important}
+/* v8.59: rejtve fix 20 px magas; a --th az előző üzeneté, azzal a kép feljebb csúszott */
+html.tub.cdkon:root body #toast#toast{margin:0 0 -20px!important}
 html.tub.cdkon:root body:not([data-mm="1"]) #toast#toast.tshow{margin:0 0 calc(-1*var(--th,26px))!important}
 html.tub.cdkon:root body #toast#toast:not(.tshow){background:none!important}
 /* a pult */

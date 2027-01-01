@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.59 – smoother play while messages appear
+- **No more stutter with the message bar:** every message that slid in used to resize the game picture several times, and the whole world was rebuilt each time. Now the picture keeps its size.
+- **Cleaner log:** when the phone is left alone and the game slows the picture down on purpose, the log no longer counts it as stutter.
+
 ## What's new in v8.58 – meet DensityCore
 
 - **DensityCore:** the game's own engine has a new name and a new one-colour logo: a bear head whose jaw is a drill bit. You see it while the game starts and, small, at the bottom of the main menu. Gameplay and saves are unchanged.

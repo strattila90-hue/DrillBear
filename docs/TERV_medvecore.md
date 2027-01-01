@@ -250,3 +250,11 @@ Néma mód, 26 mp bemelegítés, 3–3 futás, a régi (v8.55) és az új egymá
 
 ## Lapváltások újramérése (v8.56)
 Két néma futás: menü → játék 48 és 61 ms (műszerfal első rajza, elrendezés), első indulás 66 és 51 ms (hangrendszer), menü megnyitása 35 ms (elrendezés), Műhely 29 és 24 ms, Depó 30 ms. A korábbi 61–83 ms-os Műhely-csúcs megszűnt. Ami maradt, nagyrészt kényszerített elrendezés, ez a telefonon legfeljebb 4 ms volt (v8.50-es napló), ezért nem nyúlunk hozzá. Új telefonos napló (v8.56) dönti el, van-e még mit gyorsítani.
+
+## v8.59 – a v8.58-as telefonos napló (48 perc) tanulsága
+
+- **Ok:** az üzenetsáv magasságát a játék 60 ms-mal a megjelenés után mérte, a rejtett sávnál pedig az előző üzenetét használta. Emiatt minden üzenet 2–3-szor átméretezte a `#stage`-et, és vele a vásznat, a Pixi-világot, a csöveket. A naplóban ez „Pixi-világ rajza” 30–93 ms-ként és sok új `tubes.js`-vászonként látszhatott; a telefonon ezt a következő napló igazolhatja.
+- **Javítás:** mérés azonnal, majd az ikonjelek cseréje után is (`FEEL.show`), a rejtett sáv fix 20 px. Lapváltáskor a pult osztálya (`cdkon`) a váltással együtt cserélődik.
+- **Mérés** (`tools/perf/resize.js`, négy üzenet 20 mp fúrás alatt, 3–3 futás): a játéktér 9 / 11 / 10 helyett 0 / 0 / 0-szor, a Pixi-vászon 11 / 12 / 11 helyett 2 / 2 / 2-szer méreteződött át. A maradék kettő az indulás után a gép rajza (`GMACH.render`).
+- **Napló:** a takarékos és nyugalmi mód szándékosan ritka képkockája nem akadás (`DLOG.hitchLim`, a korlát képkockaidejének 1,6-szerese); a Pixi-világ rajzából külön nevet kapott az átméretezés, a kőzetdarab feltöltése, a szikrák rajza.
+- **Még nyitott:** a zuhanásnál és hazaérkezésnél a böngésző saját munkája (60–114 ms, a játék kódja csak 7–13 ms), a bázis csempéje (112–134 ms) és az indulás első képkockája.

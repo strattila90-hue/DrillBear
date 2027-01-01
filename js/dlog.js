@@ -13,7 +13,7 @@
    CVS_*: vászon-mérleg forrásonként (legfeljebb CVS_MAX forrásfájl, a pillanatképben a CVS_TOP legnagyobb), változás után CVB_MS-mal később;
    CVP_*: vászon-gyorsítás próba – friss, eldobható vásznakon, visszaolvasás nélkül; alap indulás után CVP_BASE_MS-mal, utána a rajzmunka-őr
    jelzésekor legfeljebb CVP_GAP_MS-onként; CVP_S1 forrás-, CVP_S2 célvászon-oldal (képpont), CVP_N rajz körönként, CVP_R kör (a legkisebb idő számít) */
-const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,HSNAP_MS:10000,
+const D=W.DLOGDATA||{N:4096,SN:400,HITCH_MS:50,HITCH_K:1.6,FPS_FRAC:.83,FPS_WIN_MS:1000,FPS_GAP_MS:5000,ERR_MERGE_MS:2000,GAP_MS:1000,PROF_MS:3000,PROF_GAP_MS:60000,PROF_TOP:3,SNAP_MS:60000,HSNAP_MS:10000,
  CVS_MAX:48,CVS_TOP:5,CVB_MS:2000,CVB_ZOOM:.25,CVP_BASE_MS:20000,CVP_GAP_MS:60000,CVP_S1:256,CVP_S2:512,CVP_N:16,CVP_R:3,CX_LOG:32,CVM_TOP:3,CVP_SLOW_MS:3,CVP_FAST_K:.25};
 const N=D.N,SN=D.SN;
 const now=()=>{try{return W.performance&&W.performance.now?W.performance.now():Date.now()}catch(e){return Date.now()}};
@@ -162,6 +162,8 @@ const DLOG={C:Object.freeze(C_),N,
  // v7.14: a fordulások összesítője: [ARC, GRID, PIVOT indulások, összevont állapotváltások] (csak másoláskor számol)
  turns(){const o=[0,0,0,0],a=intern('ARC'),g=intern('GRID'),p=intern('PIVOT');for(let k=0;k<DLOG.n;k++){const j=DLOG.at(k);if(C[j]!==C_.TURN)continue;if(A[j]){if(X[j]===a)o[0]++;else if(X[j]===g)o[1]++;else if(X[j]===p)o[2]++}else o[3]+=B[j]}return o},
  // v7.14: a cél képfrissítés (fps) – a képkocka-korlát, vagy korlát nélkül a mért legjobb ablak (legalább 60)
+ /* akadás küszöbe (ms) p ms-os szándékos képkockaidőnél; 0: nincs korlát */
+ hitchLim(p){return p>0?Math.max(D.HITCH_MS,p*D.HITCH_K):D.HITCH_MS},
  target(){let f=60;try{if(W.MOB&&MOB.fps)f=MOB.fps();/* v7.20 R1: nyugalomban a nyugalmi korlát a cél */if(W.MOB&&(MOB.rs||MOB.sv)&&MOB.lim){const l=MOB.lim();return f>0?Math.min(f,l):l}}catch(e){}if(f>0)return f;const h=DLOG.P.hz;return h>=60?h:60},
  // v7.14: gépvesztés (index.html strand) – ritka esemény, a szöveg az ok
  /* v7.15: az ok kategóriája (k) és becsapódásnál a sebesség (v, m/s) és a páncél tűrése (tol, m/s) is – a robbanás (DMG.explode) ágából is hívódik */
@@ -265,8 +267,9 @@ const DLOG={C:Object.freeze(C_),N,
  P:{rr:0,frT:0,hz:0,dt:0,pe:0,pt:0,vc:0,ga:'',gs:'',gph:-1,rs:-1,lr:-1,q:-1,err:'',arc:0,grn:0,piv:0,ut:0,cave:0,fall:0,gm:-1,m3:-1,h:-1,st:'',lt:0,ft:0,fn:0,fw:0,fl:0,res:'',sn:0,bs:-1,rc:-1,az:0,cbT:0,cbS:'',cpT:0,hs:-1e9},
  poll(t){const P=DLOG.P;if(!(t>0))t=now();
   // képkocka-idő: akadás és fps-esés (a háttérbe tett lap kiesését a VIS esemény jelzi, nem akadás)
-  {const rr=W.MOB?MOB.sv?2+MOB.sv:MOB.rs?1:0:0;if(rr!==P.rr){P.rr=rr;P.fn=0;P.fw=0}}/* v7.20 R1: nyugalmi váltáskor új fps-ablak (nincs hamis fps-esés) */
-  if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>D.HITCH_MS)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
+  let hm=D.HITCH_MS;/* v8.59: a szándékosan ritkított kép (takarékos mód, nyugalom) nem akadás: ott a korlát képkockaidejéhez mérünk; a váltás képkockája még a régi ütemé */
+  {const rr=W.MOB?MOB.sv?2+MOB.sv:MOB.rs?1:0:0,pr=rr>0&&MOB.period?MOB.period():0;hm=DLOG.hitchLim(Math.max(pr,P.rp||0));P.rp=pr;if(rr!==P.rr){P.rr=rr;P.fn=0;P.fw=0}}/* v7.20 R1: nyugalmi váltáskor új fps-ablak (nincs hamis fps-esés) */
+  if(P.lt>0){const dt=t-P.lt;P.dt=dt<D.GAP_MS?dt:0;if(dt<D.GAP_MS&&dt>hm)DLOG.hitch(dt,t);/* GAP_MS fölött szünet: nem akadás */
    if(dt<D.GAP_MS){P.fn++;P.fw+=dt;if(P.fw>=D.FPS_WIN_MS){const f=1e3*P.fn/P.fw,hz=Math.round(f/30)*30;if(hz>P.hz&&hz<=240)P.hz=hz;const tg=DLOG.target();
     if(f<tg*D.FPS_FRAC&&t-P.fl>=D.FPS_GAP_MS){P.fl=t;DLOG.add(C_.FPS,Math.round(f),tg,'');DLOG.profStart(t)}P.fn=0;P.fw=0}}}
   P.lt=t;if(W.HJOB)HJOB.reset();if(P.pe>0&&t>=P.pe)DLOG.profEnd();
