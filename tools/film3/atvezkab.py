@@ -35,7 +35,7 @@ if K_N=='5':# a szonár: Gro'Mor körvonala
         if hasattr(v_,'links'):L(v_,q.inputs[j])
         else:q.inputs[j].default_value=v_
       return q
-    an=mt('ARCTAN2',sx.outputs[1],sx.outputs[0]);so_=mt('SUBTRACT',an.outputs[0],0.);fr=mt('FRACT',mt('ADD',mt('DIVIDE',so_.outputs[0],2*math.pi).outputs[0],4).outputs[0]);de=mt('POWER',mt('SUBTRACT',1,fr.outputs[0]).outputs[0],1.5);be=mt('MULTIPLY',de.outputs[0],0.);km=mt('MULTIPLY',bw.outputs[0],be.outputs[0]);L(km.outputs[0],e.inputs[1]);VF=.072
+    an=mt('ARCTAN2',sx.outputs[1],sx.outputs[0]);so_=mt('SUBTRACT',an.outputs[0],0.);fr=mt('FRACT',mt('ADD',mt('DIVIDE',so_.outputs[0],2*math.pi).outputs[0],4).outputs[0]);de=mt('POWER',mt('SUBTRACT',1,fr.outputs[0]).outputs[0],1.5);be=mt('MULTIPLY',de.outputs[0],0.);km=mt('MULTIPLY',bw.outputs[0],be.outputs[0]);ka=mt('MULTIPLY',km.outputs[0],i.outputs[1]);L(ka.outputs[0],e.inputs[1]);ad=N('ShaderNodeAddShader');L(tr.outputs[0],ad.inputs[0]);L(e.outputs[0],ad.inputs[1]);L(ad.outputs[0],o_.inputs[0]);VF=.072
     def son(f):
       a=2.9-f*VF;SW.rotation_euler[2]=a;so_.inputs[1].default_value=a;be.inputs[1].default_value=6.5*min(1,max(0,(f-22)/50));u=Z.sima((f-92)/84);o.rotation_euler=(0,0,.45-1.05*u);o.location.x=-.006+.010*u
     UPS.append(son)
