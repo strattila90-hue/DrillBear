@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"كان الجنزير الأول من حفّارة متقاعدة، وينقصه أربع حلقات. ثنيا الحلقات الناقصة من نوابض سرير. كان يصرّ لكنه حملهما. ومنذ ذلك الحين توضع في كل جنزير جديد حلقة قديمة، لجلب الحظ.",
 "How it works":"كيف يعمل",
 "Its story":"القصة",
-"Outside":"من الخارج"
+"Outside":"من الخارج",
+"Restoring the picture…":"جارٍ استعادة الصورة…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"مسح الجهاز صور اللعبة من ذاكرته، لذلك تبدو الصورة تالفة. ستصلحها إعادة التحميل.",
+"Reload":"إعادة التحميل",
+"Graphics paused for a moment":"توقفت الرسومات لحظة",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"بعد حدوث خطأ قد يوقف الجهاز الرسومات دقيقة أو دقيقتين. ستتابع اللعبة تلقائيًا في أقرب وقت ممكن."
 };
 })(typeof window!=='undefined'?window:globalThis);

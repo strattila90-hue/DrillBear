@@ -3274,6 +3274,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"La primera oruga era de una excavadora jubilada y le faltaban cuatro eslabones. Los hicieron doblando muelles de cama. Chirriaba, pero los llevó. Desde entonces, cada oruga nueva lleva un eslabón viejo, para la suerte.",
 "How it works":"Cómo funciona",
 "Its story":"Su historia",
-"Outside":"Por fuera"
+"Outside":"Por fuera",
+"Restoring the picture…":"Restaurando la imagen…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"El dispositivo borró de su memoria las imágenes del juego y por eso se ve mal. Al recargar se arregla.",
+"Reload":"Recargar",
+"Graphics paused for a moment":"Los gráficos se han detenido un momento",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Tras un error, el dispositivo puede bloquear los gráficos uno o dos minutos. El juego seguirá solo en cuanto pueda."
 };
 })(typeof window!=='undefined'?window:globalThis);

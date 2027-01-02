@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"पहला ट्रैक एक पुराने खुदाई यंत्र का था और चार कड़ी छोटा। बाक़ी कड़ियाँ पलंग की स्प्रिंग मोड़कर बनाईं। चरमराता था, पर उन्हें ले चला। तब से हर नए ट्रैक में एक पुरानी कड़ी जोड़ी जाती है, शुभ के लिए।",
 "How it works":"कैसे चलता है",
 "Its story":"कहानी",
-"Outside":"बाहर से"
+"Outside":"बाहर से",
+"Restoring the picture…":"चित्र बहाल किया जा रहा है…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"डिवाइस ने गेम की छवियाँ मेमोरी से हटा दीं, इसलिए चित्र खराब दिख रहा है। दोबारा लोड करने से यह ठीक हो जाएगा।",
+"Reload":"दोबारा लोड करें",
+"Graphics paused for a moment":"ग्राफ़िक्स थोड़ी देर के लिए रुका है",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"त्रुटि के बाद डिवाइस एक-दो मिनट के लिए ग्राफ़िक्स रोक सकता है। संभव होते ही गेम अपने आप आगे बढ़ेगा।"
 };
 })(typeof window!=='undefined'?window:globalThis);

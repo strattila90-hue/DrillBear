@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"第一条履带来自一台退役的挖掘机，短了四节。缺的几节是用床垫弹簧弯成的。它吱吱响，但能走。从那以后，每条新履带里都装一节旧的，图个好运。",
 "How it works":"工作原理",
 "Its story":"它的故事",
-"Outside":"外部"
+"Outside":"外部",
+"Restoring the picture…":"正在恢复画面…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"设备从内存中清除了游戏图像，因此画面已损坏。重新加载即可修复。",
+"Reload":"重新加载",
+"Graphics paused for a moment":"图形暂时停止",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"出错后，设备可能会停用图形一两分钟。一旦可以，游戏会自动继续。"
 };
 })(typeof window!=='undefined'?window:globalThis);

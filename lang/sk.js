@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"Prvý pás bol z vyslúžilého bagra a o štyri články kratší. Chýbajúce ohli z posteľných pružín. Škrípal, ale uniesol ich. Odvtedy do každého nového pásu dajú jeden starý článok, pre šťastie.",
 "How it works":"Ako funguje",
 "Its story":"Príbeh",
-"Outside":"Zvonka"
+"Outside":"Zvonka",
+"Restoring the picture…":"Obnovujem obraz…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"Zariadenie vymazalo obrázky hry z pamäte, preto je obraz chybný. Opätovné načítanie to opraví.",
+"Reload":"Načítať znova",
+"Graphics paused for a moment":"Grafika sa na chvíľu zastavila",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Po chybe môže zariadenie na minútu či dve zablokovať grafiku. Hra bude sama pokračovať, hneď ako sa to dá."
 };
 })(typeof window!=='undefined'?window:globalThis);

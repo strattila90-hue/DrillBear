@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"Перша гусениця була від списаного екскаватора і на чотири ланки коротша. Відсутні ланки зігнули з ліжкових пружин. Скрипіла, але везла. Відтоді в кожну нову гусеницю вставляють одну стару ланку, на щастя.",
 "How it works":"Як працює",
 "Its story":"Історія",
-"Outside":"Зовні"
+"Outside":"Зовні",
+"Restoring the picture…":"Відновлюю зображення…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"Пристрій видалив зображення гри з пам’яті, тому картинка пошкоджена. Перезавантаження це виправить.",
+"Reload":"Перезавантажити",
+"Graphics paused for a moment":"Графіка ненадовго зупинилася",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Після помилки пристрій може заблокувати графіку на хвилину-дві. Гра продовжиться сама, щойно це стане можливим."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.74 – the picture repairs itself
+- **No more black machine after switching apps.** When a phone is short on graphics memory, it can throw away the game's images while you are in another app. The game used to come back with a black machine and smeared colors. Now it notices, saves, reloads itself in a few seconds and returns to the page you were on, with your depth, cargo and money untouched. The machine waits for you, standing still.
+- **Made for many kinds of phones.** Some phones report the loss, some stay silent, some lose only part of the graphics: each case is handled. If a phone keeps running out of graphics memory, the game restarts at a lower resolution, and after the third time in a row it asks instead of reloading again.
+
 ## What's new in v8.73 – the new Workshop page
 - **The machine stays in view.** The Workshop no longer swaps the machine for a drawing of a part. It hangs from the crane the whole time, and the part you pick glows on it in its own color, with its contents showing for the hold, the fuel tank and the generator.
 - **Three pages for every part:** Upgrade, How it works and Its story. The first tells you what you gain, the second explains it plainly (and says what is made up), the third is a short tale about Max and Lina.

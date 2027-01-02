@@ -23,7 +23,7 @@ t('árak: millió fölött rövid, a hiányt szöveg mondja ki; stencilbetű és
  for(const f of['index.html','sw.js','ui/screens/wsparts.css'])ok(!/wsprice|ar-latin/.test(rd(f)),f);ok(!fs.existsSync(path.join(R,'ui/screens/wsprice.css')))});
 t('kopásjel a futóművön véges helyen (régi hiba: NaN)',()=>{const k=S.tk;S.tk=80;B.whole();const h=B.html();S.tk=k;ok(/class="wm"/.test(h));clean(h)});
 t('stílus: a lap saját rétegben, a sín helye egyetlen számból, „kevesebb mozgás” figyelve; fájllisták, verzió',()=>{const ix=rd('index.html'),sw=rd('sw.js');for(const f of['ui/screens/bittree.js','ui/screens/bittree.css','ui/screens/wsparts.css'])ok(ix.includes(f)&&sw.includes("'"+f+"'"),f);
- for(const f of['ui/screens/bittree.css','ui/screens/wsparts.css'])ok(/@layer screens\{/.test(rd(f)),f);ok(/var\(--n\) - var\(--p\)/.test(rd('ui/screens/bittree.css')));ok(/VER='8\.73'/.test(ix)&&sw.includes("V='drillup-v409'"))});
+ for(const f of['ui/screens/bittree.css','ui/screens/wsparts.css'])ok(/@layer screens\{/.test(rd(f)),f);ok(/var\(--n\) - var\(--p\)/.test(rd('ui/screens/bittree.css')));ok(/VER='8\.74'/.test(ix)&&sw.includes("V='drillup-v410'"))});
 t('kis gombok (v8.32): minden szint a közös lap saját kockáját mutatja; hibás bemenet sem visz ki; a lap a listában van és kicsi',()=>{const at=(k,i)=>P.icon(k,i).match(/position:([\d.]+)% ([\d.]+)%/).slice(1).map(Number);
  eq(at('d',0),[0,0]);eq(at('f',9),[100,33.33]);eq(at('l',99),[44.44,100]);eq(at('c',-3),[0,66.67]);eq(at('g',NaN),[0,83.33]);const s=new Set();for(const k of B.keys())for(let i=0;i<X.WSPART.LV[k];i++)s.add(at(k,i).join());eq(s.size,65);
  ok(rd('sw.js').includes("'assets/nav/parts.webp'"));ok(fs.statSync(path.join(R,'assets/nav/parts.webp')).size<3e5)});

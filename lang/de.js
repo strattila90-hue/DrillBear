@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"Die erste Kette stammte von einem ausgedienten Bagger und war vier Glieder zu kurz. Die fehlenden bogen sie aus Bettfedern. Sie quietschte, aber sie trug. Seitdem kommt in jede neue Kette ein altes Glied, als Glücksbringer.",
 "How it works":"Funktion",
 "Its story":"Geschichte",
-"Outside":"Außen"
+"Outside":"Außen",
+"Restoring the picture…":"Bild wird wiederhergestellt…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"Das Gerät hat die Bilder des Spiels aus dem Speicher gelöscht, deshalb ist das Bild fehlerhaft. Neu laden behebt das.",
+"Reload":"Neu laden",
+"Graphics paused for a moment":"Die Grafik macht kurz Pause",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Nach einem Fehler kann das Gerät die Grafik ein bis zwei Minuten sperren. Das Spiel geht von selbst weiter, sobald es möglich ist."
 };
 })(typeof window!=='undefined'?window:globalThis);

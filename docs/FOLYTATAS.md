@@ -49,6 +49,11 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 - A palackok a gép belsejében vannak, a fúvókák a hátsó gyűrűbe építve, oldalanként kettesével. Saját elnevezés kell, létező cég vagy termék neve nem szerepelhet.
 - A számítás alapja a `docs/TERV_gep_muhely.md`-ben. Kód csak a képes terv jóváhagyása után.
 
+### Kiadásra vár: v8.74, az eldobott képek helyreállítása
+- Ág: `claude/brave-gates-an6bsv`, a v8.73-ra épül. Hibajelentésből: háttérbe tétel után fekete gép, csíkot húzó Depó, mert a telefon kiürítette a videokártya memóriáját. A v8.69-ben és a v8.73-ban is benne van.
+- Kész: `js/gpuheal.js`, próba valódi összeomlással (`tools/perf/gpucrash.js`), tesztek (`tests/v874.js`). Ha közben más kapja a 8.74-es számot, a következő szabadot kell adni neki.
+- Valódi telefonon még nincs kipróbálva; a hibajelentés naplójában a „kép helyreállítva / picture restored” sor mutatja, ha működésbe lépett.
+
 ### Kisebb tartozások
 - A 3D-modellen (`medve/`) még nincsenek emelőfülek: x = −13,975 és −1,74 gép-m, a tetőtől 39,5°-ra, a csap sugara 2,32 gép-m (`tools/paint/render.py` `lugs()`).
 - A filmek, a főmenü, a tervlapok és a Műhely kis ikonjai még a v8.71 előtti gépet mutatják.

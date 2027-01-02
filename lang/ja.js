@@ -3259,6 +3259,11 @@ W.I18N_PACK={
 "The first track came from a retired excavator and was four links too short. They bent the missing links out of bed springs. It squeaked, but it carried them. Ever since, every new track gets one old link, for luck.":"最初の履帯は引退した掘削機のもので、四コマ短かった。足りないコマはベッドのばねを曲げて作った。きしんだが、二人を運んだ。それ以来、新しい履帯には必ず古いコマを一つ入れる。幸運のお守りに。",
 "How it works":"しくみ",
 "Its story":"ものがたり",
-"Outside":"外側"
+"Outside":"外側",
+"Restoring the picture…":"画面を復元しています…",
+"The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"端末がゲームの画像をメモリから消したため、画面が乱れています。再読み込みで直ります。",
+"Reload":"再読み込み",
+"Graphics paused for a moment":"グラフィックが一時停止しました",
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"エラーのあと、端末が1～2分ほどグラフィックを止めることがあります。使えるようになれば、ゲームは自動で再開します。"
 };
 })(typeof window!=='undefined'?window:globalThis);

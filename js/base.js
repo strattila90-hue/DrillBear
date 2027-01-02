@@ -81,7 +81,7 @@ const Gov={mode:'a',q:2,lr:0,rs:0,ema:16.7,lowT:0,highT:0,cool:0,wf:0,tch:false,
  guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}if((n.maxTouchPoints||0)>0&&coarse)return 1;const d=+W.devicePixelRatio||1;return Gov.area()*d*d>Gov.PX_START?2:0},
  /* v7.19 K0: a legkisebb megengedett lépcső – 1 (2×), ha érintőképernyős eszközön Auto módban a kijelző DPR-je DPR_CAP fölött van; a kézi
     „Natív felbontás” (natV) és a kézi fokozatok ezt nem érintik */
- rsMin(){if(Gov.mode!=='a'||Gov.natV||!Gov.tch)return 0;const d=+W.devicePixelRatio||1;return d>Gov.DPR_CAP?1:0},
+ rsMin(){if(Gov.mode==='a'&&!Gov.natV&&W.GHEAL&&GHEAL.low)return Gov.RS.length-1;/* v8.74: a videokártya memóriája kevés volt */if(Gov.mode!=='a'||Gov.natV||!Gov.tch)return 0;const d=+W.devicePixelRatio||1;return d>Gov.DPR_CAP?1:0},
  /* v7.19 K0: képkockánként egyszer, a draw() hívja. A szabályozó csak olyan képkockából tanul, amelyen a játéktér kirajzolódott (drawF
     beállítja a wf jelzőt): a depó és a menük gyors képkockái nem emelik a felbontást (és nem is csökkentik) – a gyors szakasz számlálója
     ilyenkor nullázódik, így felfelé csak folyamatos, játékteres gyors szakasz léptet */
