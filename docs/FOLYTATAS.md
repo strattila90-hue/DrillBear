@@ -8,12 +8,12 @@ Emlékeztető a tulajdonosnak és a következő munkamenetnek. Frissítve: 2027.
 
 | Hol | Melyik verzió él | Miért |
 |---|---|---|
-| fő ág (`main`) | **v8.77** (telefonos nézet „Asztali webhely” módban) | fent van, a teljes tesztsor helyben zöld (2589 sikeres, 0 hibás) |
+| fő ág (`main`) | **v8.78** (telepítő gomb, WOB-kijelző) | fent van, a teljes tesztsor helyben zöld (2598 sikeres, 0 hibás) |
 | `strattila90-hue.github.io/DrillBear` | a `main` tartalma | a GitHub Pages a zárolás alatt is frissül (tesztek nélkül!) |
 | `drillbear.vercel.app` | v8.73 (új Műhely-lap) | az `elo` ágat a „Web release” lépteti, az nem indul |
 | Android-app, letölthető APK | v8.69 (b325) | a „Mobile build” nem indul |
 
-Ami emiatt vár a Vercel-oldalon: **v8.74** (Légtámasz), **v8.75** (felhők javítása), **v8.76** (eldobott képek helyreállítása), **v8.77** (telefonos nézet „Asztali webhely” módban). Az appban ezeken kívül: **v8.70** (gyorsabb szintváltás és érclapok), **v8.71** (festett géptest), **v8.72** (láncos megfogás, hátsó futómű), **v8.73** (új Műhely-lap).
+Ami emiatt vár a Vercel-oldalon: **v8.74** (Légtámasz), **v8.75** (felhők javítása), **v8.76** (eldobott képek helyreállítása), **v8.77** (telefonos nézet „Asztali webhely” módban), **v8.78** (telepítő gomb, WOB-kijelző). Az appban ezeken kívül: **v8.70** (gyorsabb szintváltás és érclapok), **v8.71** (festett géptest), **v8.72** (láncos megfogás, hátsó futómű), **v8.73** (új Műhely-lap).
 
 ## 2. Mit kell tenni a GitHubon
 
@@ -22,7 +22,7 @@ Ebben a sorrendben:
 1. **Zárolás feloldása – csak a tulajdonos tudja.** GitHub → jobb felül a profilkép → *Settings* → *Billing and licensing*. Az oldal tetején lévő figyelmeztetés írja ki a pontos okot (például lejárt kártya vagy kifizetetlen számla); azt kell rendezni.
 2. **Weboldal kiadása:** a repóban *Actions* → bal oldalt *Web release* → *Run workflow* → ág: `main` → *Run workflow*. Kb. 7 perc: lefutnak a tesztek, utána frissül a Vercel-oldal.
 3. **Telefonos app kiadása:** *Actions* → *Mobile build* → *Run workflow* → ág: `main`, az „iOS-csomag is” **maradjon kikapcsolva** (az a legdrágább). Kb. 13 perc. Ez magától nem indul el, a `main`-re feltöltés nem elég hozzá.
-4. **Ellenőrzés:** mindkét futás zöld; a `drillbear.vercel.app` a legújabb verziót mutatja; a *Releases* oldalon megjelent az új `v8.77-b…` (vagy újabb) kiadás, benne az APK.
+4. **Ellenőrzés:** mindkét futás zöld; a `drillbear.vercel.app` a legújabb verziót mutatja; a *Releases* oldalon megjelent az új `v8.78-b…` (vagy újabb) kiadás, benne az APK.
 5. **Takarítás:** a zárolásról szóló figyelmeztetés törlése innen, a `README.md`, `README.hu.md`, `CLAUDE.md` („Actions-költség”) szövegéből és a `.github/workflows/*.yml` fejlécéből.
 
 Amit **nem** szabad: az `elo` ágat kézzel léptetni, mert akkor tesztek nélkül kerülne ki a weboldal.
@@ -43,7 +43,7 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | kész, v8.73 |
 | **7. Sűrített levegős fúvókák (Légtámasz)** | kész, v8.74: `docs/TERV_fuvokak.md` |
 
-### v8.78, telepítő gomb és WOB-kijelző: a munkaágon (`claude/charming-bell-iumxho`), a fő ágra a tulajdonos engedélyével kerül
+### v8.78, telepítő gomb és WOB-kijelző: a fő ágon, valódi telefonos próbára vár
 - Egy tesztelő kérte, hogy legyen belőle app. Már van, csak a webes játék sehol nem mondta: ezért került „Telepítés appként” gomb a főmenübe (`ui/screens/install.js`, tesztek: `tests/v878.js`).
 - Javítva: telefonon, mélyen az AUTO gomb az ENERGIA címkére csúszott (`ui/screens/compact.css`).
 - A teljes tesztsor helyben zöld (2598 sikeres, 0 hibás).
