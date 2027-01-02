@@ -1,0 +1,9 @@
+/* ui/screens/install.css – v8.78: „Telepítés appként” gomb a főmenü logója alatt és az ablaka (ui/screens/install.js). A !important a gombok közös (ds) rétege miatt kell. */
+#mm .inT{display:flex!important;align-items:center;justify-content:center;gap:.5em;width:fit-content!important;max-width:94%;min-height:44px!important;margin:4px auto 0!important;padding:3px 14px!important;font-size:14px!important;line-height:1.15;white-space:nowrap;position:relative;z-index:3;pointer-events:auto}
+/* fekvő telefonon az ablakok betűje a képernyő magasságával kicsinyül: itt legalább 14 px */
+#mm .inP{font-size:max(14px,calc(var(--u)*4))}
+#mm .inL{margin:.8em 0 1em;padding-inline-start:1.5em;display:grid;gap:.5em}
+#mm .inL li::marker{color:var(--c-copper-300);font-weight:700}
+#mm .inB{display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;min-height:48px;height:auto;padding:6px 14px;box-sizing:border-box;font-size:var(--text-base);line-height:1.15;text-align:center;text-decoration:none;white-space:normal}
+#mm .m3mb .inS{margin:1.2em 0 .7em;padding-top:.9em;border-top:1px solid #47413a;color:var(--text-2)}
+@media (max-height:420px){#mm .inL{margin:.4em 0 .6em;gap:.25em}#mm .m3mb .inS{margin:.6em 0 .4em;padding-top:.5em}#mm .inB{min-height:44px}}

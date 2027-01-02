@@ -58,7 +58,7 @@ function html(){const o=data(),sb=SLOTS.act()==='x',up=MM2.upd,b=MMD.btn;
  return`<canvas id="mc"></canvas><div class="m3" style="${LOGO.vars()}"><div class="m3vig"></div>
 <div class="m3s">
  <div class="m3hud"><button class="du-btn du-btn--secondary du-btn--icon m3pr pr" onclick="MM2.open('prof')" aria-label="${L('Profil és statisztika','Profile and statistics')}">${IC.pb}</button><div class="st ge m3co" aria-label="${L('Egyenleg','Balance')}">${IC.coins}<b>${money(o.cash)}</b></div>${W.TESZT?TESZT.btn():''}${W.LANGUI?LANGUI.btn("MM2.open('lang')"):''}</div>
- <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div>${W.DEMOUI?DEMOUI.tag():''}</div>
+ <div class="m3t">${LOGO.html()}<div class="m3plq"><div class="m3tag${sb?' sb':''}">${sb?'SANDBOX':L('FÚRJ LE A FÖLD MAGJÁIG','DRILL DOWN TO THE EARTH’S CORE')+': '+num(RK()/1e3)+' km'}</div></div>${W.DEMOUI?DEMOUI.tag():''}${W.INST?INST.btn():''}</div>
  ${MMD.html(o.has?L('FOLYTATÁS','CONTINUE'):L('JÁTÉK KEZDÉSE','START PLAYING'),B)}
  <div class="m3f"><div class="m3fv" aria-label="${L('Verzió','Version')}">${L('VERZIÓ','VERSION')}:<b translate="no">${ver()} • DrillBear™</b><span class="m3wm">${L('Fejlesztő: MedveApp Studio™ · © 2026','Developer: MedveApp Studio™ · © 2026')}</span><span class="m3eng" translate="no"><span>DensityCore</span></span></div>${W.UPDU?UPDU.html():''}</div>
 </div>
@@ -100,7 +100,7 @@ const MM2={upd:false,tip:null,cur:null,
  go(){MM2.cur=null;hideMM()},
  open(k){MM2.cur=k;const w=document.getElementById('m3w');if(!w)return;
   /* új játék: ha nincs üres hely, a mentések nyílnak meg – semmi nem íródik felül */const full=k==='new'&&!SLOTS.free();if(k!=='sav'&&!full)dl=null;
-  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.abo,ABOUT.html()):k==='teszt'?modal(TESZT.title(),'{i:speech}',TESZT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
+  w.innerHTML=k==='sav'||full?modal(L('Mentéseim','My saves'),IC.sav,saves(full?L('Nincs üres hely. Új játékhoz előbb törölj egy mentést.','There is no empty slot. Delete a save first to start a new game.'):'')):k==='mis'?modal(L('Küldetések','Missions'),IC.miss,missions()):k==='about'?modal(ABOUT.title(),IC.abo,ABOUT.html()):k==='inst'&&W.INST?modal(INST.title(),'{i:install}',INST.html()):k==='teszt'?modal(TESZT.title(),'{i:speech}',TESZT.html()):k==='prof'?modal(L('Profil','Profile'),IC.prof,profile()):k==='lang'?modal(LANGUI.title(),'{i:globe}',LANGUI.grid()):modal(L('Új játék','New game'),IC.newg,confirmNew(),true);},
  // törlés: az első koppintás rákérdez, a második töröl
  ask(k){dl=k;MM2.open('sav')},
  del(k){dl=null;SLOTS.del(k);MM2.open('sav')},

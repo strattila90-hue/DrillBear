@@ -43,6 +43,11 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | kész, v8.73 |
 | **7. Sűrített levegős fúvókák (Légtámasz)** | kész, v8.74: `docs/TERV_fuvokak.md` |
 
+### v8.78, telepítő gomb és WOB-kijelző: a munkaágon (`claude/charming-bell-iumxho`), a fő ágra a tulajdonos engedélyével kerül
+- Egy tesztelő kérte, hogy legyen belőle app. Már van, csak a webes játék sehol nem mondta: ezért került „Telepítés appként” gomb a főmenübe (`ui/screens/install.js`, tesztek: `tests/v878.js`).
+- Javítva: telefonon, mélyen az AUTO gomb az ENERGIA címkére csúszott (`ui/screens/compact.css`).
+- A gomb a letölthető APK-ra mutat, az a zárolás miatt még v8.69: az app kiadása után lesz friss.
+
 ### v8.77, telefonos nézet „Asztali webhely” módban: a fő ágon, valódi telefonos próbára vár
 - A tulajdonos jelezte: telefonon gépes nézetben nyílt meg az oldal. A valószínű ok a böngésző „Asztali webhely” beállítása; utánozva ugyanaz a kép jött ki.
 - Kész: `tel.html`, `js/phoneview.js`, próba böngészőben (`tools/perf/phoneview.js`), tesztek (`tests/v877.js`). A hibajelentés Képernyő sorában „asztali webhely mód” áll, ha a játék így fut.

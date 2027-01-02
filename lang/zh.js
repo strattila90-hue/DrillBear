@@ -3265,6 +3265,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"设备从内存中清除了游戏图像，因此画面已损坏。重新加载即可修复。",
 "Reload":"重新加载",
 "Graphics paused for a moment":"图形暂时停止",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"出错后，设备可能会停用图形一两分钟。一旦可以，游戏会自动继续。"
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"出错后，设备可能会停用图形一两分钟。一旦可以，游戏会自动继续。",
+"Install as an app":"安装为应用",
+"It starts from its own icon, without the browser, even offline.":"有自己的图标，无需浏览器，离线也能启动。",
+"Download the app (about {0} MB).":"下载应用（约 {0} MB）。",
+"Open the downloaded DrillBear.apk file.":"打开下载的 DrillBear.apk 文件。",
+"If the phone asks, allow installing from your browser.":"如果手机询问，请允许从浏览器安装。",
+"Open this page in Safari.":"在 Safari 中打开此页面。",
+"Tap the Share button: {i:share}":"点按分享按钮：{i:share}",
+"Choose Add to Home Screen, then Add.":"选择“添加到主屏幕”，再点“添加”。",
+"Download APK":"下载 APK",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"当前游戏会留在浏览器中。在这里导出，然后在应用中载入：设置、粘贴。"
 };
 })(typeof window!=='undefined'?window:globalThis);

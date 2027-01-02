@@ -3280,6 +3280,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"Устройство удалило изображения игры из памяти, поэтому картинка повреждена. Перезагрузка это исправит.",
 "Reload":"Перезагрузить",
 "Graphics paused for a moment":"Графика ненадолго остановилась",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"После ошибки устройство может на минуту-другую отключить графику. Игра продолжится сама, как только это станет возможно."
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"После ошибки устройство может на минуту-другую отключить графику. Игра продолжится сама, как только это станет возможно.",
+"Install as an app":"Установить как приложение",
+"It starts from its own icon, without the browser, even offline.":"Запускается со своего значка, без браузера и даже офлайн.",
+"Download the app (about {0} MB).":"Скачай приложение (около {0} МБ).",
+"Open the downloaded DrillBear.apk file.":"Открой скачанный файл DrillBear.apk.",
+"If the phone asks, allow installing from your browser.":"Если телефон спросит, разреши установку из браузера.",
+"Open this page in Safari.":"Открой эту страницу в Safari.",
+"Tap the Share button: {i:share}":"Нажми кнопку «Поделиться»: {i:share}",
+"Choose Add to Home Screen, then Add.":"Выбери «На экран «Домой»», затем «Добавить».",
+"Download APK":"Скачать APK",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"Твоя текущая игра останется в браузере. Экспортируй её здесь, а в приложении загрузи: Настройки, Вставить."
 };
 })(typeof window!=='undefined'?window:globalThis);

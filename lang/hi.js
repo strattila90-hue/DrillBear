@@ -3265,6 +3265,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"डिवाइस ने गेम की छवियाँ मेमोरी से हटा दीं, इसलिए चित्र खराब दिख रहा है। दोबारा लोड करने से यह ठीक हो जाएगा।",
 "Reload":"दोबारा लोड करें",
 "Graphics paused for a moment":"ग्राफ़िक्स थोड़ी देर के लिए रुका है",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"त्रुटि के बाद डिवाइस एक-दो मिनट के लिए ग्राफ़िक्स रोक सकता है। संभव होते ही गेम अपने आप आगे बढ़ेगा।"
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"त्रुटि के बाद डिवाइस एक-दो मिनट के लिए ग्राफ़िक्स रोक सकता है। संभव होते ही गेम अपने आप आगे बढ़ेगा।",
+"Install as an app":"ऐप की तरह इंस्टॉल करें",
+"It starts from its own icon, without the browser, even offline.":"अपने आइकन से खुलता है, ब्राउज़र के बिना, ऑफ़लाइन भी।",
+"Download the app (about {0} MB).":"ऐप डाउनलोड करें (लगभग {0} MB)।",
+"Open the downloaded DrillBear.apk file.":"डाउनलोड की गई DrillBear.apk फ़ाइल खोलें।",
+"If the phone asks, allow installing from your browser.":"फ़ोन पूछे तो ब्राउज़र से इंस्टॉल करने की अनुमति दें।",
+"Open this page in Safari.":"यह पेज Safari में खोलें।",
+"Tap the Share button: {i:share}":"साझा करें बटन पर टैप करें: {i:share}",
+"Choose Add to Home Screen, then Add.":"“होम स्क्रीन में जोड़ें” चुनें, फिर “जोड़ें”।",
+"Download APK":"APK डाउनलोड करें",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"आपका मौजूदा खेल ब्राउज़र में रहता है। इसे यहाँ निर्यात करें, फिर ऐप में लोड करें: सेटिंग्स, चिपकाएँ।"
 };
 })(typeof window!=='undefined'?window:globalThis);

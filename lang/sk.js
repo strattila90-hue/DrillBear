@@ -3265,6 +3265,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"Zariadenie vymazalo obrázky hry z pamäte, preto je obraz chybný. Opätovné načítanie to opraví.",
 "Reload":"Načítať znova",
 "Graphics paused for a moment":"Grafika sa na chvíľu zastavila",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Po chybe môže zariadenie na minútu či dve zablokovať grafiku. Hra bude sama pokračovať, hneď ako sa to dá."
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Po chybe môže zariadenie na minútu či dve zablokovať grafiku. Hra bude sama pokračovať, hneď ako sa to dá.",
+"Install as an app":"Nainštalovať ako aplikáciu",
+"It starts from its own icon, without the browser, even offline.":"Spúšťa sa vlastnou ikonou, bez prehliadača, aj offline.",
+"Download the app (about {0} MB).":"Stiahni si aplikáciu (asi {0} MB).",
+"Open the downloaded DrillBear.apk file.":"Otvor stiahnutý súbor DrillBear.apk.",
+"If the phone asks, allow installing from your browser.":"Ak sa telefón opýta, povoľ inštaláciu z prehliadača.",
+"Open this page in Safari.":"Otvor túto stránku v Safari.",
+"Tap the Share button: {i:share}":"Ťukni na Zdieľať: {i:share}",
+"Choose Add to Home Screen, then Add.":"Vyber „Pridať na plochu“, potom „Pridať“.",
+"Download APK":"Stiahnuť APK",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"Tvoja terajšia hra zostane v prehliadači. Exportuj ju tu a v aplikácii ju načítaj: Nastavenia, Vložiť."
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -3280,6 +3280,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"El dispositivo borró de su memoria las imágenes del juego y por eso se ve mal. Al recargar se arregla.",
 "Reload":"Recargar",
 "Graphics paused for a moment":"Los gráficos se han detenido un momento",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Tras un error, el dispositivo puede bloquear los gráficos uno o dos minutos. El juego seguirá solo en cuanto pueda."
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"Tras un error, el dispositivo puede bloquear los gráficos uno o dos minutos. El juego seguirá solo en cuanto pueda.",
+"Install as an app":"Instalar como app",
+"It starts from its own icon, without the browser, even offline.":"Se abre con su propio icono, sin el navegador y también sin conexión.",
+"Download the app (about {0} MB).":"Descarga la app (unos {0} MB).",
+"Open the downloaded DrillBear.apk file.":"Abre el archivo descargado DrillBear.apk.",
+"If the phone asks, allow installing from your browser.":"Si el teléfono pregunta, permite instalar desde el navegador.",
+"Open this page in Safari.":"Abre esta página en Safari.",
+"Tap the Share button: {i:share}":"Toca el botón Compartir: {i:share}",
+"Choose Add to Home Screen, then Add.":"Elige «Añadir a pantalla de inicio» y luego «Añadir».",
+"Download APK":"Descargar APK",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"Tu partida actual se queda en el navegador. Expórtala aquí y cárgala en la app: Ajustes, Pegar."
 };
 })(typeof window!=='undefined'?window:globalThis);

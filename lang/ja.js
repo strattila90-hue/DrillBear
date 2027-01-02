@@ -3265,6 +3265,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"端末がゲームの画像をメモリから消したため、画面が乱れています。再読み込みで直ります。",
 "Reload":"再読み込み",
 "Graphics paused for a moment":"グラフィックが一時停止しました",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"エラーのあと、端末が1～2分ほどグラフィックを止めることがあります。使えるようになれば、ゲームは自動で再開します。"
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"エラーのあと、端末が1～2分ほどグラフィックを止めることがあります。使えるようになれば、ゲームは自動で再開します。",
+"Install as an app":"アプリとしてインストール",
+"It starts from its own icon, without the browser, even offline.":"専用アイコンから、ブラウザなし、オフラインでも起動します。",
+"Download the app (about {0} MB).":"アプリをダウンロードします（約 {0} MB）。",
+"Open the downloaded DrillBear.apk file.":"ダウンロードした DrillBear.apk を開きます。",
+"If the phone asks, allow installing from your browser.":"確認が出たら、ブラウザからのインストールを許可します。",
+"Open this page in Safari.":"このページを Safari で開きます。",
+"Tap the Share button: {i:share}":"共有ボタンをタップします：{i:share}",
+"Choose Add to Home Screen, then Add.":"「ホーム画面に追加」を選び、「追加」をタップします。",
+"Download APK":"APK をダウンロード",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"今のゲームはブラウザに残ります。ここで書き出し、アプリの「設定」の「貼り付け」で読み込んでください。"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -30,13 +30,14 @@ html.tub.cdkon .cdk .c-drl .dRp,html.tub.cdkon .cdk .c-drl small,html.tub.cdkon 
 html.tub.cdkon .cdk .c-drl>.dWb{overflow:visible!important}
 html.tub.cdkon .cdk #dWbM{position:relative!important;z-index:3!important;overflow:visible!important}
 html.tub.cdkon .cdk #dWbM::after{content:""!important;position:absolute!important;inset:-20px -6px -10px!important}
-/* kézi terhelésnél a csúszka a KÉZI gomb mellett, egy sorban marad, az érintési területe kilóg a sorból */
-html.tub.cdkon .cdk .c-drl>.dWb:not(.au){position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:15px 15px!important;align-content:center!important;align-items:center!important;overflow:visible!important}
+/* v8.78: a terhelés mindkét módban két, rögzített sor: fent a WOB és a szám a teljes szélességen, alatta az AUTO / KÉZI gomb és a sáv vagy a csúszka. (Tördelve a négyjegyű szám új sorba került, a gomb az ENERGIA címkére csúszott.)
+   Kézi módban a csúszka érintési területe kilóg a sorból */
+html.tub.cdkon .cdk .c-drl>.dWb{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:15px 15px!important;align-content:center!important;align-items:center!important}
+html.tub.cdkon .cdk .dWb>.dWbL{grid-area:1/1!important}html.tub.cdkon .cdk .dWb>.dWbK{grid-area:1/1/2/3!important;min-width:0!important}
+html.tub.cdkon .cdk .dWb>#dWbM{grid-area:2/1!important}html.tub.cdkon .cdk .dWb>.dWbG,html.tub.cdkon .cdk .dWb>input{grid-area:2/2!important}
 html.tub.cdkon .cdk .dWb:not(.au)>input{width:100%!important;min-width:0!important;height:40px!important;margin-block:-13px!important}
-html.tub.cdkon .cdk .dWb:not(.au)>.dWbL{grid-area:1/1!important}html.tub.cdkon .cdk .dWb:not(.au)>.dWbK{grid-area:1/2!important}
-html.tub.cdkon .cdk .dWb:not(.au)>#dWbM{grid-area:2/1!important}html.tub.cdkon .cdk .dWb:not(.au)>input{grid-area:2/2!important}
 html.tub.cdkon .cdk .dWb:not(.au)>.dWbS{position:absolute!important;left:6px;right:6px;bottom:0;height:3px!important}
-@media (max-width:380px){html.tub.cdkon .cdk .c-drl>.dDr,html.tub.cdkon .cdk .c-drl>.dWb{padding:0 4px!important;column-gap:3px!important}html.tub.cdkon .cdk .dWb .dWbK{flex:1 1 40%!important}html.tub.cdkon .cdk .dWb:not(.au)>.dWbK{grid-area:1/1/2/3!important;gap:2px!important}}
+@media (max-width:380px){html.tub.cdkon .cdk .c-drl>.dDr,html.tub.cdkon .cdk .c-drl>.dWb{padding:0 4px!important;column-gap:3px!important}html.tub.cdkon .cdk .dWb>.dWbK{gap:2px!important}}
 @media (min-height:601px) and (max-height:720px){html.tub.cdkon #tub .tbT{top:22px!important}}
 /* a menüsor */
 html.tub.cdkon:root #nv{padding-top:3px!important;padding-bottom:calc(3px + env(safe-area-inset-bottom))!important}

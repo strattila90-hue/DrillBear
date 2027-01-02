@@ -3265,6 +3265,16 @@ W.I18N_PACK={
 "The device cleared the game images from its memory, so the picture is damaged. Reloading will fix it.":"مسح الجهاز صور اللعبة من ذاكرته، لذلك تبدو الصورة تالفة. ستصلحها إعادة التحميل.",
 "Reload":"إعادة التحميل",
 "Graphics paused for a moment":"توقفت الرسومات لحظة",
-"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"بعد حدوث خطأ قد يوقف الجهاز الرسومات دقيقة أو دقيقتين. ستتابع اللعبة تلقائيًا في أقرب وقت ممكن."
+"After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.":"بعد حدوث خطأ قد يوقف الجهاز الرسومات دقيقة أو دقيقتين. ستتابع اللعبة تلقائيًا في أقرب وقت ممكن.",
+"Install as an app":"التثبيت كتطبيق",
+"It starts from its own icon, without the browser, even offline.":"يبدأ من أيقونته الخاصة، من دون المتصفح، وحتى بلا إنترنت.",
+"Download the app (about {0} MB).":"نزّل التطبيق (نحو {0} ميغابايت).",
+"Open the downloaded DrillBear.apk file.":"افتح الملف الذي نزّلته DrillBear.apk.",
+"If the phone asks, allow installing from your browser.":"إذا سألك الهاتف، فاسمح بالتثبيت من المتصفح.",
+"Open this page in Safari.":"افتح هذه الصفحة في Safari.",
+"Tap the Share button: {i:share}":"اضغط زر المشاركة: {i:share}",
+"Choose Add to Home Screen, then Add.":"اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».",
+"Download APK":"تنزيل APK",
+"Your current game stays in the browser. Export it here, then load it in the app: Settings, Paste.":"تبقى لعبتك الحالية في المتصفح. صدّرها هنا ثم حمّلها في التطبيق: الإعدادات، لصق."
 };
 })(typeof window!=='undefined'?window:globalThis);

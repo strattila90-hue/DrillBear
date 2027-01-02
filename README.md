@@ -36,6 +36,10 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.78 – install it as an app
+- **An "Install as an app" button in the web menu.** On Android it gives you the APK, on iPhone and iPad it shows the three taps that put the game on your home screen, and on a computer it opens the browser's own installer. The same window lets you export your save, so you can take your game with you.
+- **The drill weight display stays in its box.** With four-digit numbers the AUTO button used to slide down onto the ENERGY label on phones.
+
 ## What's new in v8.77 – the phone view, even in "Desktop site" mode
 - **Big buttons on every phone.** When a phone's browser is set to "Desktop site", it pretends to be a computer and shrinks the page, so the buttons were less than half their size. The game now recognizes the phone and opens the normal phone view, sharp and full size. Your save, the address and every other device stay as they were.
 
