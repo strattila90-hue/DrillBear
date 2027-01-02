@@ -11,7 +11,7 @@ W.GHD=Object.freeze({
  LOW_AT:2,         // ennyi gyors ismétlődésnél a játék kisebb felbontással indul (kevesebb memória)
  BACK_MS:120000,   // ennél régebbi visszatérési adat már nem érvényes: a főmenü jön
  RETRY_MS:3000,RETRY_N:50,// a helyreállítás után letiltott WebGL újrapróbálása (a böngésző legfeljebb 2 percig tiltja)
- WAIT_MIN_MS:500,WAIT_MAX_MS:7000,// visszatéréskor eddig marad az indítóképernyő, míg a képek elkészülnek
+ WAIT_MIN_MS:500,WAIT_MAX_MS:7000,SURF_M:1.5,// visszatéréskor eddig marad az indítóképernyő, míg a képek elkészülnek
  // szonda azokra a készülékekre, amelyek nem jelzik a vesztést: ekkora, egyszínű vászon (128×128 alatt a böngésző nem tenné a videokártyára)
  PX:256,COL:Object.freeze([184,112,56,255]),TOL:24,PLANT_MS:4000,
  LOOK_MS:Object.freeze([250,2500])// visszatérés után ekkor olvassa vissza

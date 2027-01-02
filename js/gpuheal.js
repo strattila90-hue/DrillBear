@@ -45,7 +45,8 @@ const GHEAL={t0:now(),on:false,pend:'',hid:false,asked:false,bad:false,rec:null,
   try{if(S.st&&S.st!=='idle'&&!(W.NET&&NET.falling))go('idle')}catch(e){}try{if(r.f<0&&!(S.depth>1.5)){/* a gép nézési iránya nincs a mentésben */lastD='L';hf=-1;W._fcH=-1;yaw=Math.PI}const shop=r.tab===1&&W.WBAY&&WBAY.need();tab=shop?0:r.tab;if(typeof nav==='function')nav();view();hideMM();if(shop)WBAY.ask();return true}catch(e){/* inkább a főmenü, mint üres képernyő */tab=0;r.tab=-1;return false}},
  // meddig maradjon az indítóképernyő: amíg a játéktér képei el nem készülnek
  wait(){if(!GHEAL.ret||GHEAL.ret.tab<0){GHEAL.ret=null;GHEAL.open();return}GHEAL.ret=null;const t=now(),f=()=>{const u=now()-t;if(u<D.WAIT_MAX_MS&&(u<D.WAIT_MIN_MS||!GHEAL.ready()))W.setTimeout(f,100);else GHEAL.open()};f()},
- ready(){const s=W.GFX?GFX.state:'run';if(s!=='run'&&s!=='fail')return false;return !(typeof tab!=='undefined'&&tab===3&&W.D2S&&d.getElementById('dp2'))||D2S.n>0&&D2K.T>.1},
+ ready(){const s=W.GFX?GFX.state:'run';if(s!=='run'&&s!=='fail')return false;const t=typeof tab==='undefined'?-1:tab;if(t===3&&W.D2S&&d.getElementById('dp2'))return D2S.n>0&&D2K.T>.1;
+  /* a felszínen a homokos udvar képeit is megvárja, különben egy pillanatra a régi háttér látszana */return !(t===0&&s==='run'&&S.depth<D.SURF_M&&W.SYARD&&SYARD.ok()&&W.THEME&&THEME.hd&&THEME.hd())||SYARD.A>=1},
  // a hibák után a böngésző tiltja a WebGL-t (js/gfx.js hibaképernyője más szöveget kap)
  rest(w){return w==='nowebgl'&&!!(GHEAL.rec&&GHEAL.rec.n>0)},
  // az összeomlás után a böngésző egy ideig letilthatja a WebGL-t: amint lehet, magától elindul
