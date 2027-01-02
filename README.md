@@ -36,9 +36,15 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
-## What's new in v8.74 – the picture repairs itself
+## What's new in v8.76 – the picture repairs itself
 - **No more black machine after switching apps.** When a phone is short on graphics memory, it can throw away the game's images while you are in another app. The game used to come back with a black machine and smeared colors. Now it notices, saves, reloads itself in a few seconds and returns to the page you were on, with your depth, cargo and money untouched. The machine waits for you, standing still.
 - **Made for many kinds of phones.** Some phones report the loss, some stay silent, some lose only part of the graphics: each case is handled. If a phone keeps running out of graphics memory, the game restarts at a lower resolution, and after the third time in a row it asks instead of reloading again.
+
+## What's new in v8.74 – the air brace
+- **The machine sways like a drunk when it stands up.** Once the rear track folds away, nothing holds the machine but the tip of its drill head. It leans, swings back too far, and steadies itself just in time.
+- **Compressed-air nozzles pull it back.** Eight of them sit in the rear ring. They fire two or three loud blasts a second, each with a burst of cold mist and a jolt you can feel. The sound comes from real recordings.
+- **Drilling waits for balance**, about half a second, until the machine is upright.
+- **Stopping halfway no longer topples it.** Press stop while it is standing up and the machine lies down properly on its tracks.
 
 ## What's new in v8.73 – the new Workshop page
 - **The machine stays in view.** The Workshop no longer swaps the machine for a drawing of a part. It hangs from the crane the whole time, and the part you pick glows on it in its own color, with its contents showing for the hold, the fuel tank and the generator.

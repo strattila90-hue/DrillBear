@@ -1,4 +1,4 @@
-/* core/engine/gpuheal.js – v8.74: mikor kell a játék képeit helyreállítani (GHC). Tiszta szabályok, DOM nélkül; számok: data/gpuheal.js. */
+/* core/engine/gpuheal.js – v8.76: mikor kell a játék képeit helyreállítani (GHC). Tiszta szabályok, DOM nélkül; számok: data/gpuheal.js. */
 (function(W){'use strict';
 const num=v=>{v=+v;return Number.isFinite(v)?v:0};
 const GHC={

@@ -66,14 +66,14 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
   let k=0;for(let i=0;i<GFX.loss.length;i++)if(GFX.loss[i]>0&&t-GFX.loss[i]<=D.LOSS_WIN_MS)k++;
   if(k>D.LOSS_MAX)GFX.fail('lost-repeat')},
  // a Pixi a saját figyelőjében újraépíti a GL-állapotot; a textúrák a forrásukból töltődnek újra
- onRestored(){if(GFX.state!=='lost')return;GFX.state='run';GFX.gen++;if(W.GHEAL)GHEAL.look();/* v8.74 *//* a RenderTexture-ök (sütések) tartalma elveszett: a GFX.gen változása újrasütést kér */GFX.w=GFX.h=0;GFX.t=-1e9},
+ onRestored(){if(GFX.state!=='lost')return;GFX.state='run';GFX.gen++;if(W.GHEAL)GHEAL.look();/* v8.76 *//* a RenderTexture-ök (sütések) tartalma elveszett: a GFX.gen változása újrasütést kér */GFX.w=GFX.h=0;GFX.t=-1e9},
  drop(){const a=GFX.app,v=GFX.view;GFX.app=null;GFX.root=null;GFX.layers.length=0;GFX.lay={};GFX.view=null;GFX.w=GFX.h=0;
   if(v){try{v.removeEventListener('webglcontextlost',GFX.onLost,false);v.removeEventListener('webglcontextrestored',GFX.onRestored,false)}catch(e){}}
   if(a){try{a.destroy(true,{children:true,texture:true,baseTexture:true})}catch(e){}}
   if(v&&v.parentNode){try{v.parentNode.removeChild(v)}catch(e){}}GFX.active='none'},
  stop(){GFX.drop();GFX.state='off';GFX.reason=''},
  // végleges hiba: nincs Canvas2D-tartalék – a WebGL-hiány képernyő (HU/EN) „Újrapróbálás” gombbal
- fail(r){if((r==='lost'||r==='lost-repeat')&&W.GHEAL&&GHEAL.gl(r)){GFX.state='lost';return}/* v8.74: a hibaképernyő helyett újratöltés (js/gpuheal.js) */GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;GFX.scr(true)},
+ fail(r){if((r==='lost'||r==='lost-repeat')&&W.GHEAL&&GHEAL.gl(r)){GFX.state='lost';return}/* v8.76: a hibaképernyő helyett újratöltés (js/gpuheal.js) */GFX.drop();GFX.state='fail';GFX.reason=String(r||'?');if(W.DBG)DBG.err='gfx: '+GFX.reason;GFX.scr(true)},
  note(){if(GFX.state==='run')return L('fut','running');if(GFX.state==='lost')return L('WebGL visszaállítása…','restoring WebGL…');
   if(GFX.state==='load')return L('betöltés…','loading…');if(GFX.state==='fail')return L('nem indult: ','did not start: ')+GFX.reason;return''},
  setHTML(){const n=GFX.note();return`<div data-gfx>{i:palette} ${L('Grafikus motor: PixiJS (WebGL)','Graphics engine: PixiJS (WebGL)')}${n?' – '+n:''}</div>`},
@@ -85,7 +85,7 @@ const GFX={gen:0,// a GL-környezet helyreállításainak száma (a sütött Ren
   m.innerHTML='<div style="max-width:420px"><div style="font:700 22px/1.3 var(--font-display,serif);margin-bottom:10px" data-t></div><div style="font:15px/1.45 sans-serif;opacity:.85;margin-bottom:16px" data-d></div>'
    +'<button type="button" class="du-btn du-btn--primary b" data-r></button><div style="font:12px/1.4 monospace;opacity:.6;margin-top:12px" data-c></div></div>';
   d.body.appendChild(m);const q=k=>m.querySelector?m.querySelector(k):null,T=q('[data-t]'),Dd=q('[data-d]'),R=q('[data-r]'),C=q('[data-c]');
-  const rs=W.GHEAL&&GHEAL.rest(GFX.reason);/* v8.74: a videokártya hibája után a böngésző egy ideig tiltja; magától folytatódik */if(T)T.textContent=rs?L('A grafika rövid időre leállt','Graphics paused for a moment'):L('A játékhoz WebGL kell','The game needs WebGL');
+  const rs=W.GHEAL&&GHEAL.rest(GFX.reason);/* v8.76: a videokártya hibája után a böngésző egy ideig tiltja; magától folytatódik */if(T)T.textContent=rs?L('A grafika rövid időre leállt','Graphics paused for a moment'):L('A játékhoz WebGL kell','The game needs WebGL');
   if(Dd)Dd.textContent=rs?L('Hiba után a készülék egy-két percre letilthatja a grafikát. A játék magától folytatódik, amint lehet.','After an error the device may block graphics for a minute or two. The game continues by itself as soon as it can.'):L('A grafikus motor (PixiJS) nem tudott elindulni ezen az eszközön. Frissítsd a böngészőt vagy a WebView-t, kapcsold be a hardveres gyorsítást, majd próbáld újra.','The graphics engine (PixiJS) could not start on this device. Update the browser or WebView, enable hardware acceleration, then try again.');
   if(R){R.textContent=L('Újrapróbálás','Retry');R.onclick=()=>GFX.retry()}if(C)C.textContent=L('ok: ','reason: ')+GFX.reason;return m}
 };

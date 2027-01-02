@@ -1,4 +1,4 @@
-/* js/gpuheal.js – v8.74: a videokártya által eldobott képek helyreállítása (GHEAL).
+/* js/gpuheal.js – v8.76: a videokártya által eldobott képek helyreállítása (GHEAL).
    A telefon a háttérben (vagy memóriahiánynál) kiüríti a videokártya memóriáját: a sütött vásznak üresen térnek vissza, a gép fekete, a Depó csíkot húz.
    Ilyenkor a játék ment, az indítóképernyő mögött újratölti magát, és ugyanarra a lapra tér vissza, főmenü és film nélkül.
    Jelzések: a 2D-vásznak „contextlost” eseménye (js/dlog.js), ennek hiányában egy egyszínű szondavászon visszaolvasása, és a vissza nem térő WebGL (js/gfx.js).

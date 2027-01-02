@@ -14,7 +14,7 @@ const HYD={pose:null,seq:null,told:0,A:null,okT:0,
  enabled(){try{return S.set.erect!==0}catch(e){return true}},
  /* v8.35: új gép (pusztulás, gépvesztés) vagy új játékállás: a régi gép félbemaradt vagy befejezett felállítása nem maradhat meg; a kép is azonnal a helyére áll */
  own:null,
- reset(){if(W.WBAY)WBAY.reset();if(HYD.seq){HYD.seq=null;HYD.snd(false)}HYD.okT=0;if(W.WIN){WIN.seq=null;WIN.post=0}if(typeof S==='undefined'||!S)return;HYD.own=S;HYD.pose=S.depth>1.5?1:0;try{ang=HYD.pose?Math.PI/2:0;yaw=0;rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth;if(W.HILL&&!(S.depth>0)){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3)}}catch(e){}},
+ reset(){if(W.WBAY)WBAY.reset();if(W.ABR)ABR.reset();if(HYD.seq){HYD.seq=null;HYD.snd(false)}HYD.okT=0;if(W.WIN){WIN.seq=null;WIN.post=0}if(typeof S==='undefined'||!S)return;HYD.own=S;HYD.pose=S.depth>1.5?1:0;try{ang=HYD.pose?Math.PI/2:0;yaw=0;rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth;if(W.HILL&&!(S.depth>0)){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3)}}catch(e){}},
  sync(){if(typeof S==='undefined'||!S)return;if(HYD.own!==S){if(HYD.own)HYD.reset();HYD.own=S}if(HYD.pose===null)HYD.pose=S.depth>1.5?1:0;if(!HYD.seq&&S.depth>1.5)HYD.pose=1},
  // az aktuális szög: 0 = vízszintes, π/2 = függőleges (lefelé néz)
  // a szekvencia a gép tényleges (éppen látható) szögéből indul, így a kép sosem ugrik
@@ -30,13 +30,15 @@ const HYD={pose:null,seq:null,told:0,A:null,okT:0,
  start(dir,ms){const a0=HYD.cur(),old=HYD.seq,m=HYD.mass(),a1=dir>0?Math.PI/2:0,k=Math.abs(E.len(a1)-E.len(a0))/(E.len(Math.PI/2)-E.len(0)),st=dir>0?D.STOW.UP_S:D.STOW.DN_S,bt=E.time(m)*(1-PH.OUT)/LF*(dir>0?1:D.DOWN_K)*(.35+.65*k),dur=ms>0?ms:(bt+st)*1000,kt=ms>0?PH.OUT:st/(bt+st)/* v8.72: a lánctalp mozgásának saját ideje van */,/* félbeszakítva onnan folytatja visszafelé, ahol tart: a lánctalp a talajon van, vagy ugyanannyira behúzva */p0=!old?0:dir>0?HYD.bog()<1?1-old.p:PRE:HYD.bog()<1?1-old.p:PH.LOCK+PH.OUT;
   HYD.seq={dir,a0,sd:HYD.side(),m,k:kt,t0:Date.now()-E.when(p0,kt,dir)*dur,dur,p:p0,v:0};S.mode='';
   if(!HYD.told){HYD.told=1;try{toast(dir>0?'{i:hammer} Önálló felállás: a gép a hátsó lánctalpáról függőlegesre tolja magát…':'{i:hammer} A gép lefekszik a hidraulikán…')}catch(e){}}
-  try{aInit()}catch(e){}HYD.snd(true);try{clank(.3)}catch(e){}HYD.steam(6)},
+  try{aInit()}catch(e){}if(W.ABRR)ABRR.load();if(W.ABRS)ABRS.load();HYD.snd(true);try{clank(.3)}catch(e){}HYD.steam(6)},
  /* v8.72: a retesz és az aknába érés (lefekvéskor az ajtó és a retesz oldása) koppan egyet; q.v: az előző helyzet */
  marks(q){const u=E.bay(q.p,q.dir),T=D.STOW.T,a=q.v;q.v=u;if(q.dir>0?a<T[0]&&u>=T[0]:a>T[0]&&u<=T[0]){try{clank(.22)}catch(e){}HYD.steam(3)}if(q.dir>0?a<T[2]&&u>=T[2]:a>T[2]&&u<=T[2]){try{clank(.4)}catch(e){}HYD.steam(5)}},
  // v7.32: a lefekvés vége – a gép a földre ér (js/touchdown.js)
  down(q){if(q.hit||q.dir>0||!((q.a0||0)>.5))return;q.hit=1;if(W.TDN&&S.depth<=1){let m=0;try{m=mass()}catch(e){}TDN.hit(S.x,q.sd,m)}},
  finish(){const q=HYD.seq;HYD.down(q);HYD.pose=q.dir>0?1:0;HYD.seq=null;HYD.okT=q.dir>0?Date.now():0;/* zöld lámpa: render/erector.js */HYD.snd(false);try{clank(.25)}catch(e){}HYD.steam(8)},
  steam(n){try{if(W.STM&&STM.puff)STM.puff(-9,1.3,n,{vy:-.8,sp:2.6,r:5,l:1.4,col:'225,228,232'})}catch(e){}},
+ // v8.74: áll a gép a felszínen, de már nem indul lefelé
+ lost(){return S.st==='idle'&&S.depth<=.02&&HYD.pose>=.5&&!HYD.seq&&!S.bkh&&HYD.enabled()&&!(W.NET&&NET.falling)&&!(W.WIN&&WIN.on())&&!(W.SFP&&SFP.on())&&!(W.LIFT&&LIFT.bay&&LIFT.bay())&&!(W.DMG&&DMG.gone&&DMG.gone())},
  // a step() elején hívja: igaz = a gép áll (felállítás / lefekvés közben)
  step(dt){try{
   if(typeof S==='undefined'||!S)return false;HYD.sync();
@@ -45,10 +47,12 @@ const HYD={pose:null,seq:null,told:0,A:null,okT:0,
    const want=S.st==='D'?1:(S.st==='L'||S.st==='R'||S.st==='H')?-1:0;if(want&&want!==q.dir&&S.depth<=1&&!(W.NET&&NET.falling)){HYD.start(want);return true}
    q.p=E.prog((Date.now()-q.t0)/q.dur,q.k,q.dir);HYD.marks(q);S.mode='';if(E.lift(q.p,q.dir)>=.97)HYD.down(q);
    if(Math.random()<dt*10&&q.p<.95)HYD.steam(1);
-   if(q.p>=1){HYD.finish();return q.dir>0&&!!W.NET&&NET.openBelow(S.x,S.depth)/* v7.59: kész akna fölött a következő lépés már zuhanás */}return true}
+   if(q.p>=1&&!(W.ABR&&ABR.hold(q))/* v8.74: a fúvókák még egyenesbe hozzák */){HYD.finish();return q.dir>0&&!!W.NET&&NET.openBelow(S.x,S.depth)/* v7.59: kész akna fölött a következő lépés már zuhanás */}return true}
   if(!HYD.enabled()||(W.NET&&NET.falling))return false;
-  if(W.ENG&&!ENG.ready())return false;
   const st=S.st,surf=S.depth<=1;
+  // v8.74: felállás közben megállítva a felszínen álló gépet semmi nem tartja: szabályosan visszafekszik
+  if(HYD.lost()){HYD.start(-1);return true}
+  if(W.ENG&&!ENG.ready())return false;
   if(surf&&st==='D'&&HYD.pose<.5){if(W.GRN&&GRN.piv)return true;/* előbb befejezi a helybenfordulást */HYD.start(1);return true}
   // lefekvés: csak ha a gép már nem fordul (a fordulás közben a szög nem ugorhat); a haza-úton is megvárja a fordulás végét
   let turning=false;try{turning=!!(tl&&Date.now()-ldt<400)}catch(e){}
@@ -69,5 +73,5 @@ const HYD={pose:null,seq:null,told:0,A:null,okT:0,
  bog(){const q=HYD.seq;return q?1-E.bay(q.p,q.dir):0}
 };
 W.HYD=HYD;
-if(W.on)on('sim',()=>{if(HYD.seq)HYD.step(0)});
+if(W.on)on('sim',()=>{if(HYD.seq||typeof S!=='undefined'&&S&&HYD.lost())HYD.step(0)});
 })(typeof window!=='undefined'?window:globalThis);

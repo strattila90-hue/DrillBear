@@ -323,7 +323,7 @@ const CVR=DLOG.CVR={refs:[],made:0,last:0,on:false,
    a lapon lévő, nem createElement-tel készült vásznak (pl. a játéktér #cv vászna, amely innerHTML-ből jön) eseménye a dokumentum
    elfogó (capture) szakaszában érkezik – a kettő nem számol kétszer (wm). Csak esemény esetén fut, képkockánként nem. */
 const CX=DLOG.CX={lost:0,rest:0,n:0,
- ev(e){try{const v=e&&e.target,lo=e.type==='contextlost';if(lo){CX.lost++;if(W.GHEAL)GHEAL.lose()/* v8.74: a képek helyreállítása (js/gpuheal.js) */}else CX.rest++;if(CX.n>=D.CX_LOG)return;CX.n++;
+ ev(e){try{const v=e&&e.target,lo=e.type==='contextlost';if(lo){CX.lost++;if(W.GHEAL)GHEAL.lose()/* v8.76: a képek helyreállítása (js/gpuheal.js) */}else CX.rest++;if(CX.n>=D.CX_LOG)return;CX.n++;
   const w=v&&CVR.wm?CVR.wm.get(v):undefined;const s=w!==undefined?CVR.nm[w]||'?':v&&v.id?'#'+v.id:'lap/page';DLOG.add(lo?C_.CXL:C_.CXR,CX.lost,CX.rest,s)}catch(x){}},
  doc(e){try{const v=e&&e.target;if(v&&CVR.wm&&CVR.wm.has(v))return;CX.ev(e)}catch(x){}}};
 CVR.cx=(c,w)=>{if(!c||!c.addEventListener)return;if(CVR.wm)CVR.wm.set(c,w);c.addEventListener('contextlost',CX.ev);c.addEventListener('contextrestored',CX.ev)};

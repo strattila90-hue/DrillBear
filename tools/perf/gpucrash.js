@@ -1,4 +1,4 @@
-/* A videokártya-folyamat valódi összeomlása futó játék közben (v8.74, js/gpuheal.js): helyreáll-e a kép, ugyanoda tér-e vissza a játék.
+/* A videokártya-folyamat valódi összeomlása futó játék közben (v8.76, js/gpuheal.js): helyreáll-e a kép, ugyanoda tér-e vissza a játék.
    Előtte: python3 -m http.server 8000 &   majd: node tools/perf/gpucrash.js <mappa> [helyzet …]   (helyzet nélkül mind, egyszerre; kb. 40 mp)
    drill: fúrás közben, előtérben · depot, shop, know: a lapról háttérbe téve · silent: a böngésző nem jelzi a vesztést · menu: a főmenüben · loop: újra meg újra összeomlik */
 const {chromium}=require('playwright'),{spawn}=require('child_process'),path=require('path');

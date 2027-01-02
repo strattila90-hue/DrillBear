@@ -1,4 +1,4 @@
-/* data/gpuheal.js – v8.74: a videokártya által eldobott képek helyreállítása (js/gpuheal.js GHEAL, szabályok core/engine/gpuheal.js). Idők ezredmásodpercben. */
+/* data/gpuheal.js – v8.76: a videokártya által eldobott képek helyreállítása (js/gpuheal.js GHEAL, szabályok core/engine/gpuheal.js). Idők ezredmásodpercben. */
 (function(W){'use strict';
 W.GHD=Object.freeze({
  KEY:'du_gh',      // a visszatérés adatai (sessionStorage: csak a futó appé, bezáráskor elmúlik)

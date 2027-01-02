@@ -597,6 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"पहले भूकंपलेखी चाहिए (ज्ञान {i:arr} भूकंपलेखी, बेस पर",
 "The tracks are 90% worn: traction noticeably worsens":"ट्रैक 90% घिस चुके: कर्षण काफ़ी घटा",
 "The machine was smashed by the impact, the shield could not take it":"टक्कर से मशीन चकनाचूर, ढाल सह न सकी",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"वायु सहारा: पिछले छल्ले के नोज़ल मशीन को तब तक संभालते हैं जब तक सिरा ज़मीन में न धँस जाए।",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"स्वयं खड़ा होना: मशीन अपनी पिछली पटरी से खुद को सीधा उठा रही है…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"~2700 किमी से ब्रिजमैनाइट का उच्च-दाब रूप (D″ परत",
 "The hypothetical material of the slab remnants (the game's invention":"प्लेट अवशेषों का काल्पनिक पदार्थ (खेल की कल्पना",
