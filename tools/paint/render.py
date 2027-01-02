@@ -1,6 +1,7 @@
 """Festett géptest, 1. lépés: a térbeli modell (medve/) oldalképe részekre bontva. A 2. lépés: tools/paint/levels.py.
 Futtatás (Blender Python-modullal, bpy): node tools/paint/glb.mjs /tmp/m.glb;  GLB=/tmp/m.glb OUT=/tmp/p python3 tools/paint/render.py body mask …
 Részek: body a test a mozgó részek nélkül, mask ugyanez anyag szerint (vörös: a szint féme, zöld: réz), eng motor és kémény, mast árboc,
+ hold, tank, gen a Műhely kijelöléséhez a belső részek: raktér kőzettel, üzemanyagtartály, áramfejlesztő (tools/paint/neon.py),
  screw szállítócsiga, gear egy daráló fogaskerék, jak a zárt páncél a tokokkal, jakm a maszkja, lam / lamm egy szelet, hyd a kormányhenger darabjai.
 A kép a játék géprendszerében áll: x −14,6 … 3,65 m, y −4,8 … 2,4 m, PPM képpont/m. A modell: x_gép = 1,032·x − 5,33; y_gép = (3,753 − z)·1,032."""
 import bpy,math,sys,os
@@ -96,6 +97,19 @@ def hyd():
     cylx(x0,x1,-1,g(-3),.12,ST,.01);cylx(x0,x1,-1,g(-2.3),.085,CR,.01)
     z=g(-4);x=G(-9);box(x,-1,z,.72,.12,.4,PL,.04);box(x,-1.05,z+.05,.3,.14,.44,PD,.05);[sph(x+a,-1.07,z+b,.035,BR) for a in(-.27,.27) for b in(-.11,.11)]
     bpy.ops.mesh.primitive_cylinder_add(radius=.17,depth=.2,vertices=48,location=(G(-9),-1,g(-3)),rotation=(math.pi/2,0,0));add(bpy.context.object,PD,.03);bpy.ops.mesh.primitive_cylinder_add(radius=.09,depth=.3,vertices=32,location=(G(-9),-1,g(-3)),rotation=(math.pi/2,0,0));add(bpy.context.object,BR,.02)
+def inner(k):
+    """a gép belső részei, a térbeli oldal helyén (medve/js/inside.js): raktér kőzetdarabokkal, üzemanyagtartály, áramfejlesztő"""
+    import random;random.seed(3);a,b,z0,z1=-4.2,-1.0,AZ-.35,AZ+1.6;cx,cz=(a+b)/2,(z0+z1)/2
+    if k=='tank':
+        x0,z=-8.1,AZ+.42;cylx(x0,x0+1,-1,z,.52,ST,.14);[cylx(x,x+.08,-1,z,.56,BR) for x in(x0+.2,x0+.72)];cylx(x0+.3,x0+.7,-1.35,z,.2,CU)
+    elif k=='gen':
+        x0,z=-8.45,AZ-.76;cylx(x0,x0+.95,-1,z,.42,CU,.03);[cylx(x0+.09+i*.15,x0+.15+i*.15,-1,z,.46,BR) for i in range(6)];box(x0+.47,-1,z-.47,1.15,.5,.12,DK)
+    else:
+        for z in(z0,z1):box(cx,-1.1,z,b-a,.1,.09,PL)
+        for i in range(4):box(a+(b-a)*i/3,-1.1,cz,.09,.1,z1-z0,PL)
+        box(cx,0,cz,b-a,.1,z1-z0,DK)
+        for i in range(120):
+            x=random.uniform(a+.2,b-.2);top=1.25*(1-.5*abs((x-cx)/1.6)**2);r=.1+random.random()*.13;o=sph(x,-.45-random.random()*.45,z0+.12+random.random()*top,r,CU,(1,1,random.uniform(.7,1)));o.rotation_euler=(0,random.random()*3,0)
 MOV=('engine','chim','mast','anemo','trk','scis','stage1','stand','drill','slits','rod','scbar','roofd','mcov','lcov','cyl','augR','augL','shred','doorR','doorF','gimbal','pod')
 def setup(p):
     for o in s.objects:
@@ -105,6 +119,7 @@ def setup(p):
         for o in J0:
             if o.type=='MESH' and not o.name.startswith(MOV):o.hide_render=False
         extras()
+    elif k in('hold','tank','gen'):inner(k)
     elif k in('jak','lam','hyd'):{'jak':lambda:(jacket(),lugs()),'lam':lam,'hyd':hyd}[k]()
     else:
         for o in nm(*{'eng':('engine',),'mast':('mast',),'anemo':('anemo',),'screw':('augR',),'gear':('shred2',),'chim':('chim',),'pod':('pod',),'chut':('chuteA.001','chuteB.001')}[k]):o.hide_render=False

@@ -49,13 +49,14 @@ const M={pic:null,line:null,n:0,err:'',
  put(id,s){const c=document.getElementById(id);if(!c||!s)return null;if(c.width!==s.width)c.width=s.width;if(c.height!==s.height)c.height=s.height;const x=c.getContext('2d');if(!x)return null;x.clearRect(0,0,c.width,c.height);x.drawImage(s,0,0);return x},
  // a Műhely vásznai: igaz, ha a valódi gép került ki. A kiválasztott alkatrész kivágása a felső, ragyogó vásznon
  paint(sel){if(!M.sync())return false;if(!M.pic)return true;/* az első kép még készül */M.put('bpdC',M.pic);M.put('bpdL',M.line);M.put('bpdX',M.line);const c=document.getElementById('bpdS');
+  /* v8.73: a kijelölés a neonkép (render/neon.js) */if(c&&W.NEON){const d=w();if(c.width!==M.pic.width)c.width=M.pic.width;if(c.height!==M.pic.height)c.height=M.pic.height;if(NEON.plate(c,d.X0,d.Y0,D.PPM))return true}
   if(c){const x=M.put('bpdS',M.pic),d=w(),P=D.PPM;if(x&&sel!=='h'){x.globalCompositeOperation='destination-in';x.fillStyle='#000';x.beginPath();for(const z of d.ZONES)if(z[0]===sel)x.rect((z[1]-d.X0)*P,(z[2]-d.Y0)*P,(z[3]-z[1])*P,(z[4]-z[2])*P);x.fill();x.globalCompositeOperation='source-over'}}return true},
  // az élő rétegek; az időzítés a megnyitáshoz igazodik, így újrarajzoláskor nem ugrik vissza
  html(){return`<canvas id="bpdL" class="bpcvL" aria-hidden="true"></canvas><div class="bpsw" aria-hidden="true"><canvas id="bpdX"></canvas></div>`},
  css(){if(!open)M.start();const s=t0?Math.max(0,(Date.now()-t0)/1e3):0;return`--bt:${(-s).toFixed(2)}s;--bi:${D.INTRO_S}s;--bs:${D.SWEEP_S}s`},
  start(){t0=Date.now();open=true},
  // a Műhelybe lépve mindig a teljes gép látszik
- tick(){const on=tab===1;if(!on){if(open){open=false;if(W.BP){BP.all=true;BP.sheet=null;if(W.BTR)BTR.i=null}}return}if(!open)M.start();if(document.getElementById&&document.getElementById('bpdC')&&W.JTN&&JTN.isoOk&&JTN.isoOk()&&M.stale()&&!job&&W.BPD)BPD.paint()}
+ tick(){const on=tab===1;if(!on){if(open){open=false;if(W.BP){BP.all=true;BP.seg=0;BP.sheet=null;if(W.BTR)BTR.i=null}}return}if(!open)M.start();if(document.getElementById&&document.getElementById('bpdC')&&W.JTN&&JTN.isoOk&&JTN.isoOk()&&M.stale()&&!job&&W.BPD)BPD.paint()}
 };
 W.BPM=M;
 if(W.on)on('frame',dt=>{if(job)M.next();ac+=dt||0;if(ac<D.CHECK_S)return;ac=0;try{M.tick()}catch(e){if(W.DBG)DBG.err='bpmach: '+(e.message||e)}});

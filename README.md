@@ -36,6 +36,12 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.73 – the new Workshop page
+- **The machine stays in view.** The Workshop no longer swaps the machine for a drawing of a part. It hangs from the crane the whole time, and the part you pick glows on it in its own color, with its contents showing for the hold, the fuel tank and the generator.
+- **Three pages for every part:** Upgrade, How it works and Its story. The first tells you what you gain, the second explains it plainly (and says what is made up), the third is a short tale about Max and Lina.
+- **Why does so much fit in the hold?** Its page now shows both numbers: how big it is outside and how much room there is inside.
+- **Tap the machine itself** to pick a part, swipe to step through them, tap beside it to get the whole machine back. Everything fits a small phone without scrolling, in all 12 languages.
+
 ## What's new in v8.72 – chains and a track that folds away
 - **The crane lifts with chains.** In the workshop bay a steel lattice beam hangs on the hook, and two chains run to lifting eyes welded to the machine's own steel rings. The straps around the body are gone, and nothing stands in front of the machine any more.
 - **The rear track folds in the way a real one would.** While the machine pushes itself upright, the track rolls in under it. Then it swings in line with the two cylinders, locks, rides up with them and closes like a pocket knife into its lit bay. The door shuts and the lamp turns green. Lying down, the same steps run backwards.

@@ -58,10 +58,10 @@ t('v8.19 régi mentés: a szintek maradnak, a polc megkapja az eddigi akna hozam
 t('v8.19 elveszett gép: az újraépítés csak pénz, és a kártya ezt mutatja',()=>{const g=G(),S=g.T.S,BP=g.sb.BP;S.cash=1e12;lvl(S,3);S.mt.b=u(3);g.T.strand('teszt');eq(S.u.h,0);eq(S.mt.b.h,3);g.T.buy('h');BP.sel='h';let h=BP.html();ok(/mwB ntf"/.test(h),'él a gomb');ok(/csak pénz/.test(h)&&!/mwN[^]*Vasérc/.test(h));g.T.buy('h');g.T.buy('h');eq(S.u.h,3);
  S.mt.m={};h=BP.html();ok(!/mwB ntf"/.test(h),'a 5. szint új: anyag kell');ok(/Rézérc/.test(h))});
 const ore=h=>((/<ul class="mwN">[^]*?<\/ul>/.exec(h)||[''])[0].match(/<li/g)||[]).length>1;/* a pénz mellett anyagsor is van */
-const hero=h=>/<section class="mwP[^]*?<\/section>/.exec(h)[0];
+const hero=h=>h.slice(h.indexOf('<div class="mwR bpd"'));
 t('v8.19 kártya: mennyi van, mennyi kell, hol található; a gomb csak pénzzel és anyaggal él; a menü száma is',()=>{const g=G(),S=g.T.S,BP=g.sb.BP;lvl(S,4);S.mt.b=u(4);BP.sel='f';S.cash=1e15;S.mt.m['Wolfram']=18;let h=hero(BP.html());
  ok(/Wolfram/.test(h)&&/18/.test(h)&&/40/.test(h)&&/Gránit és gneisz/.test(h)&&/4–20/.test(h),h);ok(/disabled/.test(h)&&!/mwB ntf"/.test(h));ok(/mwN[^]*class="hv"[^]*class="mi"/.test(h),'pénz megvan, anyag nincs');
- const tile=k=>new RegExp('<button class="du-ctl mwKi[^>]*pick\\(\''+k+'\'\\)[^]*?</button>').exec(BP.html())[0];ok(!/ ok"/.test(tile('f')));const n0=BP.canN();
+ const tile=k=>new RegExp('<button class="du-ctl mwKi[^>]*tap\\(\''+k+'\'\\)[^]*?</button>').exec(BP.html())[0];ok(!/ ok"/.test(tile('f')));const n0=BP.canN();
  S.mt.m['Wolfram']=40;h=hero(BP.html());ok(/mwB ntf"/.test(h)&&!/class="mi/.test(h));ok(/ ntf ok"/.test(tile('f')));eq(BP.canN(),n0+3,'fej, tank, generátor');
  S.cash=g.T.HD[5].at(-1)/4;h=hero(BP.html());ok(!/mwB ntf"/.test(h)&&/mwN[^]*class="mi"[^]*class="hv"/.test(h),'anyag megvan, pénz nincs')});
 t('v8.19 a kiírt mennyiség sosem kerekül fel a kellőre',()=>{const g=G(),S=g.T.S,M=g.sb.UMT;lvl(S,4);S.mt.m['Wolfram']=39.97;const r=M.row('f',5);ok(!r.ok);ok(!/40.*40/.test(r.q),r.q);lvl(S,7);S.mt.m['Davemaoit']=7199.9;ok(!/7200.*7200/.test(M.row('f',8).q.replace(/\s/g,'')))});

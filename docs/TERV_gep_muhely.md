@@ -72,3 +72,17 @@ A test rendszerében (a = hosszirány, b = kifelé), `u` = 0…1, 2,2 s alatt (k
 **Ellenőrizve** (`tests/v872.js`): a lánctalp sosem metszi a testet és a talajt, nincs ugrás síkon és lejtőn, a henger a saját határai közt marad, félbeszakítva onnan folytatja, ahol tart.
 
 **Mérés** (szoftveres rajz, v8.71 és v8.72 felváltva, ms képkockánként): guruló gép 67,7 → 66,6; emelés 64,3 → 63,2; behúzás 62,9 → 62,3; a Műhely élő képe 64,1 → 62,7; a daru alatt 74,8 ↔ 75,7 (a szóráson belül). A lánctalp rajzát csak akkor vágja a test vonalához, ha odaér (`ERC.free`), mert a kivágás a drága.
+
+---
+
+## 4. kiadás: új Műhely-lap (v8.73)
+
+- **Mindig a lógó gép látszik** (`render/shopbay.js`): új, szorosabb kivágás, hogy telefonon is nagy legyen. Ahol nincs élő jelenet (mélyben, túloldalon), az álló gépkép.
+- **Neonkijelölés** (`render/neon.js`, `data/neon.js`): a hét alkatrész derengő képe egyetlen lapon (163 KB), a javított 3D-modellből és a játék futóművéből számolva, ezért pontosan a gépre illik. A motornak öt képe van, mert a fejlesztéssel a gépen is változik. Belső résznél (raktér, tartály, generátor) a tartalma is látszik. Képkockánként egyetlen másolás.
+- **Három lap:** Fejlesztés, Működése, Története. Szövegek: `docs/SZOVEG_muhely.md`, 12 nyelven. A raktérnél a hajtogatott tér két száma: kívülről 14 m³, belülről a szint szerinti.
+- **Koppintás:** a gépen bármelyik részre, a kis képre, vagy húzással lapozva; a gép mellé koppintva újra a teljes gép.
+- **Fejlesztéskor** a rész felizzik, és szikrák szállnak belőle.
+
+**Ellenőrizve:** 360×640, 360×780, 375×667, 390×844, 412×892, 820×1180, 1280×620, 1366×768 méretben, minden alkatrésznél és lapnál görgetés nélkül (360×640-en mind a 12 nyelven); éjjel, balra néző gépnél, a mélyben; `tests/v873.js`.
+
+**Mérés** (szoftveres rajz, v8.72 és v8.73 felváltva, ms képkockánként): a Műhely élő képe 66,2 → 65,6; kijelölt alkatrésszel 64,6 ↔ 65,7 (a szóráson belül).

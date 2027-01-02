@@ -24,7 +24,7 @@ const WBAY={at:false,u:0,gr:0,/* a láncok fogása, 0…1 */act:0,to:0,vm:D.V,cb
   if(WBAY.busy()){WBAY.out();WBAY.say(L('{i:wrench} Várd meg, míg a gép megáll.','{i:wrench} Wait until the machine stops.'));return false}
   const d=C.dir(+S.x,WBAY.side()),mv=!!(W.HYD&&(HYD.seq||HYD.pose>.5)||W.GRN&&GRN.piv)/* épp mozdul vagy áll: előbb megfordul, lefekszik, és a helyére gurul */;if(!d&&!mv){if(S.st!=='idle')go('idle');WBAY.park(go_);return true}
   WBAY.out();WBAY.start(d||WBAY.side(),go_);return false},
- page(){tab=1;if(W.BP){BP.sheet=null;if(BP.sub==='g')BP.all=true}view()},
+ page(){tab=1;if(W.BP){BP.sheet=null;BP.seg=0;if(BP.sub==='g')BP.all=true}view()},
  // másik lapról vissza a játékhoz, hogy az odagurulás látszódjon
  out(){if(typeof tab!=='undefined'&&tab!==0){tab=0;view()}if(W.SMAP&&SMAP.open_)SMAP.close()},
  start(d,cb){if(W.GRN&&GRN.act)GRN.cancel();if(W.OREG&&OREG.act)OREG.cancel();try{if(W.ARC)ARC.pl=null;if(W.JOY){JOY.snapX=null;JOY.gl=null}if(W.PAU&&PAU.user)PAU.set(0)}catch(e){}

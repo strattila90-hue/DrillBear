@@ -1,4 +1,5 @@
-/* DrillBear™ – v8.25: a Műhely (három fül, Gépészet, felugró lap). HTML: ui/screens/wsparts.js, js/blueprint.js. Terv: docs/TERV_muhely3.md.
+/* DrillBear™ – v8.25, új lap v8.73: a Műhely (három fül, Gépészet, felugró lap). HTML: ui/screens/wsparts.js, js/blueprint.js. Terv: docs/TERV_gep_muhely.md.
+   A Gépészet lapján az adatok doboza (.mwR) rögzített magasságú, a maradékot az élő jelenet kapja: így alkatrész- és lapváltáskor a jelenet nem vált méretet.
    Betű: címek, gombok Zilla Slab, minden szám és szöveg IBM Plex Sans (a Zilla Slab számjegyei ugráló magasságúak, ezért a „DB Num” csak a számjegyeket adja).
    Szín: réz = a fő gomb, zöld = most megteheted, minden más csontszínű; a hiányt szöveg mondja ki. Az elrendezés a .mw doboz méretéhez igazodik, nem az ablakéhoz. */
 @font-face{font-family:'DB Num';font-weight:600 700;font-display:block;src:url(../../assets/fonts/IBMPlexSans-600.woff2) format('woff2');unicode-range:U+30-39}
@@ -12,6 +13,7 @@
 .mwTb.on{color:#ffe7b4;border-bottom-color:var(--c-copper-500)}
 .mwTb:focus-visible,.mwL:focus-visible,.mwKi:focus-visible,.mwA:focus-visible,.mwSl:focus-visible{outline:none;box-shadow:var(--ring)}
 #v.wsv>.wsB{padding-top:12px}
+#v.wsv:has(>.mw){padding-bottom:9px}
 /* ---- a fül doboza ---- */
 #v.wsv>.mw{position:relative;flex:1 1 0;min-height:0;width:100%;margin-inline:auto;container:mw/size}
 .mwI{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding-top:12px}
@@ -27,8 +29,9 @@
 #v .mwB{display:flex;width:100%;min-height:52px;margin:0;gap:4px 12px;flex-wrap:wrap;padding:6px 14px;font:700 19px/1.15 var(--mw-h);letter-spacing:0}
 #v .mwB:disabled{opacity:1;background:#26231f;border-color:#4b4034;color:var(--mw-dim)}
 .mwB b,.mwSf b{font-weight:700;white-space:nowrap}
-.mwR{flex:none;display:flex;flex-direction:column;gap:8px}
-.mwBk{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.mwBk svg{width:22px;height:22px;fill:none;stroke:var(--c-copper-300);stroke-width:2.6}
+.mwR{flex:none;box-sizing:border-box;height:384px;display:flex;flex-direction:column;gap:8px}
+#v .mwR.bpd{padding:0;margin:0;border:0;background:none;box-shadow:none}
+.btF.mwR{height:auto}
 .mwM{margin:0;text-align:center;font:600 15px/1.35 var(--font-body);color:var(--mw-dim)}
 .mwR .bpm{margin:0;text-align:center;font-size:14px;color:var(--mw-dim)}
 /* ---- adatok, feltételek ---- */
@@ -54,20 +57,40 @@
 .mwKi em{position:absolute;right:5px;bottom:2px;font:600 13px/1 var(--font-body);color:#fff0d2;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #000}
 .mwKi.sel{border:2px solid var(--ws-sel);background:#3a2814;box-shadow:0 0 10px var(--ws-glow)}
 .mwKi.sel em{color:#ffe7b4}
+/* a kijelölt akkor is kiválik, ha a zöld jelzés is lüktet rajta */
+.mwKi.sel::before{content:'';position:absolute;inset:1px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ws-sel),inset 0 0 12px var(--ws-glow);pointer-events:none}
 .mwKi.ok::after,.mwKi.wr::after{content:'';position:absolute;left:5px;bottom:4px;width:8px;height:8px;border-radius:50%;background:var(--mw-go);box-shadow:0 0 7px var(--mw-go)}
 .mwKi.wr::after{background:#ffb347;box-shadow:0 0 7px #ff9a2e}
-/* ---- egy alkatrész ---- */
-.mwV{position:relative;flex:1 1 0;min-height:70px;touch-action:pan-y}
-.mwV>.wpa{position:absolute;inset:0 48px}
-.wpa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(var(--s,1));filter:drop-shadow(0 12px 11px rgba(0,0,0,.62));pointer-events:none}
-.mwA{position:absolute;top:calc(50% - 26px);width:44px;height:52px;padding:0;display:grid;place-items:center;border:1px solid #4b4034;border-radius:6px;background:#211d19;cursor:pointer}
-.mwA.l{left:0}.mwA.r{right:0}
-.mwA svg{width:22px;height:22px;fill:none;stroke:var(--c-copper-300);stroke-width:2.6}
-/* ---- a teljes gép: a festett gép a sötét műhelyben; csap csak ott látszik, ahol baj van ---- */
-.mwC{flex:1 1 0;min-height:96px;margin:0 -8px;display:flex}
+/* ---- egy alkatrész: név és szint, három lap, tartalom (--c az alkatrész neonszíne) ---- */
+.mwHp{align-items:center;min-height:44px;gap:9px}.mwHp h2{flex:1;min-width:0;text-align:left}
+.mwDt{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 9px var(--c)}
+.mwLv{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;margin-inline-end:-6px;padding:0 6px;border:0;background:none;color:var(--mw-dim);font:400 15px/1.2 var(--font-body);cursor:pointer}
+.mwLv .icn{width:18px;height:18px;color:var(--c-copper-300)}
+.mwG3{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--mw-line);border-radius:6px;overflow:hidden;background:var(--mw-card)}
+.mwSg{min-width:0;min-height:44px;padding:3px 4px 1px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mw-dim);font:600 15.5px/1.1 var(--mw-h);overflow-wrap:anywhere;hyphens:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mwSg+.mwSg{border-inline-start:1px solid var(--mw-line)}
+.mwSg.on{color:#fff3da;background:color-mix(in srgb,var(--c) 24%,#1a1714);border-bottom-color:var(--c)}
+.mwPn{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain}
+.mwPn>*{flex:none}
+.mwPn>.mwB,.mwPn>.mwM{margin-top:auto!important}
+.mwTx{font:400 16px/1.48 var(--font-body);color:var(--mw-ink);gap:10px}
+.mwTx p{margin:0;overflow-wrap:anywhere;text-wrap:pretty}
+.mwFo{display:flex;align-items:center;justify-content:space-around;gap:8px;margin:0;padding:8px 10px;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-card)}
+.mwFo>div{text-align:center}.mwFo dt{font:400 14px/1.25 var(--font-body);color:var(--mw-dim)}.mwFo dd{margin:0;font:600 23px/1.2 var(--font-body);color:#fbeed4;white-space:nowrap}.mwFo dd.nx{color:var(--c)}
+.mwFo svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--c-copper-300);stroke-width:2}
+html[dir=rtl] .mwFo svg{transform:scaleX(-1)}
+.mwBr{height:7px;border-radius:4px;background:#332a20;overflow:hidden}.mwBr i{display:block;height:100%;background:var(--c-copper-500)}
+/* ---- a jelenet: a daru alatt lógó gép; ahol nincs élő kép, a festett gép áll a sötét műhelyben ---- */
+.mwC{position:relative;flex:1 1 0;min-height:84px;margin:0 -8px;display:flex;touch-action:pan-y}
+.mwBk,.mwW{position:absolute;top:8px;z-index:4;min-height:44px;border:1px solid #6b5a42;border-radius:6px;background:rgba(24,19,15,.86);color:#fbeed4;cursor:pointer}
+.mwBk{left:8px;width:44px;padding:0;display:grid;place-items:center}.mwBk svg{width:22px;height:22px;fill:none;stroke:var(--c-copper-300);stroke-width:2.6}
+.mwW{right:8px;min-width:44px;max-width:58%;padding:3px 9px;font:700 16px/1.12 var(--mw-h)}.mwW span{display:none}
+.mwBk:focus-visible,.mwW:focus-visible,.mwSg:focus-visible,.mwLv:focus-visible{outline:none;box-shadow:var(--ring)}
+.mwFx{position:absolute;z-index:3;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none}
 #v.wsv .mwC .bpw{position:relative;flex:1;min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
 #v.wsv .mwC .bpbox{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none}
-#v.wsv .mwC .bpbox::after,#v .mwC .bpTt,#v.wsv .mwC .bpo,#v .mwC .bpcvS,#v .mwC .lvl{display:none}
+#v.wsv .mwC .bpbox::after,#v .mwC .bpTt,#v.wsv .mwC .bpo,#v .mwC .lvl{display:none}
+#v.wsv .mwC .bpcvS{filter:none;animation:none}
 #v .mwC #bpdC{filter:drop-shadow(0 12px 11px rgba(0,0,0,.62))}
 #v.wsv .mwC .bpbox .pin:not(.warn){opacity:0}
 #v.wsv .mwC .bpbox .pin text{font-family:var(--font-body)}
@@ -101,23 +124,20 @@
 #v .mwXb .du-btn:disabled{opacity:.7}
 #v .mwXb .wsS{margin:0}
 /* ---- alacsony hely: kisebb betűk, a kép kapja a helyet ---- */
-@container mw (max-height:560px) and (max-width:719px){.mwI{gap:7px;padding-top:8px}.mwP{gap:5px}.mwR{gap:6px}.mwH h2{font-size:21px}.mwH p{font-size:13.5px}.mwD>div{padding:2px 0}.mwD dt,.mwD dd{font-size:14.5px}.mwN li{min-height:34px;padding:1px 0;font-size:14px}.mwN small{font-size:12.5px}
- .mwKi{height:46px}#v .mwB{min-height:46px;font-size:17px}.mwBk{min-height:40px}.mwO,.mwN .hv,.mwN:not(:has(.mi)){display:none}.mwP .mwD>div:nth-child(n+3),.btF .mwD>div:nth-child(n+4){display:none}
+@container mw (max-height:560px) and (max-width:719px){.mwI{gap:7px;padding-top:8px}.mwP{gap:5px}.mwR{gap:4px;height:64cqh}.mwH h2{font-size:21px}.mwHp h2{font-size:20px}.mwH p{font-size:13.5px}.mwD>div{padding:2px 0}.mwD dt,.mwD dd{font-size:14.5px}.mwN li{min-height:34px;padding:1px 0;font-size:14px}.mwN small{font-size:12.5px}
+ .mwHp{min-height:36px}.mwLv{min-height:36px;position:relative;font-size:14px}.mwLv::after{content:'';position:absolute;inset:-4px 0}.mwPn{gap:4px}.mwSg{min-height:40px;font-size:14.5px;position:relative}.mwSg::after{content:'';position:absolute;inset:-2px 0}.mwFo{padding:2px 8px}.mwFo>div{display:flex;align-items:baseline;gap:6px}.mwFo dt{font-size:13px}.mwFo dd{font-size:17px}.mwFo svg{width:20px;height:20px}
+ .mwKi{height:46px}#v .mwB{min-height:46px;font-size:17px}.mwO,.mwN .hv,.mwN:not(:has(.mi)){display:none}.mwN li.mi:first-child{min-height:28px}.mwN li:first-child small{display:inline;margin-inline-start:7px}.mwP .mwD>div:nth-child(n+3),.btF .mwD>div:nth-child(n+4){display:none}
  .mwSl{padding:3px 8px;gap:0 8px;font-size:13.5px}.mwSi .icn{width:13px;height:13px}#v .mwSf{font-size:15px;gap:0 6px}}
-/* ---- széles hely (fekvő telefon, laptop): bal oldalt a kép, jobb oldalt az adatok ---- */
+/* ---- széles hely (fekvő telefon, laptop): bal oldalt a jelenet és a hét kis kép, jobb oldalt az adatok ---- */
 @container mw (min-width:720px){.mwI{max-width:1240px;margin-inline:auto}
- .mwP{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 28px}.mwP>.mwH{grid-column:1}.mwP>.mwV,.mwP>.mwC{grid-column:1;min-height:0}.mwP>.mwR{grid-column:2;grid-row:1/3;align-self:center;gap:14px}
- .mwK{gap:8px}.mwKi{height:clamp(46px,14cqh,92px)}.mwXb{max-width:760px;width:100%;margin-inline:auto;box-sizing:border-box}}
-@container mw (min-width:720px) and (max-height:430px){.mwP>.mwR{gap:6px;align-self:start}.mwD>div{padding:1px 0}.mwD dt,.mwD dd{font-size:14px}.mwN li{min-height:28px;padding:0;font-size:13.5px}#v .mwB{min-height:44px;font-size:17px}.mwKi{height:44px}.mwH h2{font-size:20px}.mwI{gap:6px;padding-top:6px}}
-/* fekvő telefon: alig 200 képpont magas hely, csak a legfontosabb marad */
-@container mw (min-width:720px) and (max-height:330px){.mwP .mwD>div:nth-child(n+3),.btF .mwD>div:nth-child(n+3),.mwN .hv,.mwN:not(:has(.mi)),.mwO,.mwH p{display:none}.mwC,.mwV{min-height:60px}#v .mwP>.mwR>.mwB,#v .btF .mwB{min-height:42px}.mwH h2{font-size:18px}.mwL,.mwBk{min-height:38px}}
+ .mwP{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px 24px}.mwP>.mwC{grid-column:1;min-height:0;margin:0}.mwP>.mwK{grid-column:1}.mwP>.mwR{grid-column:2;grid-row:1/3;height:auto;max-height:540px;gap:12px}
+ .mwK{gap:8px}.mwKi{height:clamp(46px,14cqh,92px)}.mwW{padding:3px 14px;font-weight:600;font-size:15px}.mwW b{display:none}.mwW span{display:inline}.mwXb{max-width:760px;width:100%;margin-inline:auto;box-sizing:border-box}}
+@container mw (min-width:720px) and (max-height:430px){.mwP>.mwR{gap:6px}.mwPn{gap:6px}.mwD>div{padding:1px 0}.mwD dt,.mwD dd{font-size:14px}.mwN li{min-height:28px;padding:0;font-size:13.5px}#v .mwB{min-height:44px;font-size:17px}.mwKi{height:44px}.mwH h2{font-size:20px}.mwHp{min-height:36px}.mwLv{min-height:36px}.mwSg{min-height:40px}.mwI{gap:6px;padding-top:6px}.mwFo{padding:3px 8px}.mwFo dd{font-size:19px}}
+/* nagyon alacsony ablak (a telefon fekve álló helyzetet kér): csak a legfontosabb marad */
+@container mw (min-width:720px) and (max-height:330px){.mwP{gap:6px 16px}.mwP .mwD>div:nth-child(n+3),.btF .mwD>div:nth-child(n+3),.mwN .hv,.mwN:not(:has(.mi)),.mwO,.mwH p{display:none}.mwP>.mwC{min-height:60px}#v .mwPn>.mwB,#v .btF .mwB{min-height:42px}.mwH h2{font-size:18px}.mwL{min-height:38px}}
 /* álló táblagép: egymás alatt, de nagyobb betűkkel */
-@container mw (min-width:720px) and (max-aspect-ratio:1/1){.mwP{display:flex}.mwP>.mwR{align-self:stretch}.mwKi{height:84px}}
+@container mw (min-width:720px) and (max-aspect-ratio:1/1){.mwP{display:flex}.mwP>.mwR{align-self:stretch;height:min(420px,46cqh)}.mwKi{height:84px}}
 /* ---- fejlesztés: a régi anyag felizzik és eltűnik, szikrák, az új a helyén ---- */
-.wpa>img.wpold{animation:wpOld .55s ease-in both;z-index:1}
-.wpfl{position:absolute;inset:-10%;z-index:2;pointer-events:none;background:radial-gradient(circle,#fff6d8 0,rgba(255,190,90,.75) 25%,transparent 62%);opacity:0;animation:wpFl .7s ease-out both}
 .wpsk{position:absolute;z-index:3;width:5px;height:5px;border-radius:50%;background:#ffe08a;box-shadow:0 0 7px 2px #ff9a2e;opacity:0;animation:wpSk .8s ease-out both}
-@keyframes wpOld{0%{opacity:1}60%{opacity:1;filter:brightness(2.2) saturate(.4)}100%{opacity:0;filter:brightness(3)}}
-@keyframes wpFl{0%{opacity:0;transform:scale(.4)}55%{opacity:.9}100%{opacity:0;transform:scale(1.15)}}
 @keyframes wpSk{0%{opacity:0}35%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
 }

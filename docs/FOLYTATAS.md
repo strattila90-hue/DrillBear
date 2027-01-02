@@ -1,6 +1,6 @@
 # FOLYTATÁS – hol tartunk, hol akadt el, mi a teendő
 
-Emlékeztető a tulajdonosnak és a következő munkamenetnek. Frissítve: 2027. január 1. Minden kiadás után írd át.
+Emlékeztető a tulajdonosnak és a következő munkamenetnek. Frissítve: 2027. január 2. Minden kiadás után írd át.
 
 ## 1. Hol akadt el
 
@@ -9,6 +9,7 @@ Emlékeztető a tulajdonosnak és a következő munkamenetnek. Frissítve: 2027.
 | Hol | Melyik verzió él | Miért |
 |---|---|---|
 | fő ág (`main`) | **v8.72** (láncos megfogás, hátsó futómű) | fent van |
+| munkaág (`claude/focused-euler-o13kh0`) | **v8.73** (új Műhely-lap) | kész, a tulajdonos engedélyére vár |
 | `strattila90-hue.github.io/DrillBear` | a `main` tartalma | a GitHub Pages a zárolás alatt is frissül (tesztek nélkül!) |
 | `drillbear.vercel.app` | v8.69 (ÁLL gomb) | az `elo` ágat a „Web release” lépteti, az nem indul |
 | Android-app, letölthető APK | v8.69 (b325) | a „Mobile build” nem indul |
@@ -40,14 +41,13 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 3. Festett géptest | kész, v8.71 |
 | 4. Láncos megfogás (heveder helyett) | kész, v8.72 |
 | 5. Hátsó futómű pontos behúzása | kész, v8.72 |
-| **6. Új Műhely-lap** (mindig a lógó gép, neon kiemelés) | **ez készül most**; a szövegek jóváhagyva |
-| 7. Sűrített levegős fúvókák | utolsó; előbb képes terv kell, jóváhagyásra |
+| 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | kész, v8.73 |
+| **7. Sűrített levegős fúvókák** | **ez a következő**; előbb képes terv kell, jóváhagyásra |
 
-### A 6. tervhez (új Műhely-lap)
-- A Műhely élő jelenete megvan (`render/shopbay.js`, `WBAY.live()`): a gép a láncokon lóg, a daru elülső kerete nem takar. Erre kell a kiválasztott rész neon körvonala.
-- Alatta hét kis kép, majd három lap: Fejlesztés, Működése, Története. 360×640-en is görgetés nélkül, 12 nyelven.
-- A raktárnál a hajtogatott tér magyarázata (14 m³ kívül, belül a 7. szinten 241 m³).
-- A szövegeket (alkatrészenként Működése és Története) a tulajdonos jóváhagyta: `docs/SZOVEG_muhely.md`. A 11 nyelvre le kell fordítani.
+### A 7. tervhez (sűrített levegős fúvókák)
+- Az ötlet: amikor a hátsó futómű behúzódik, az álló gépet csak a fúrófej tartja; a fej beindulásáig fúvókák tartsák függőlegesben.
+- A palackok a gép belsejében vannak, a fúvókák a hátsó gyűrűbe építve, oldalanként kettesével. Saját elnevezés kell, létező cég vagy termék neve nem szerepelhet.
+- A számítás alapja a `docs/TERV_gep_muhely.md`-ben. Kód csak a képes terv jóváhagyása után.
 
 ### Kisebb tartozások
 - A 3D-modellen (`medve/`) még nincsenek emelőfülek: x = −13,975 és −1,74 gép-m, a tetőtől 39,5°-ra, a csap sugara 2,32 gép-m (`tools/paint/render.py` `lugs()`).

@@ -1,5 +1,5 @@
 /* ui/screens/compact.css – v8.43 (tulajdonosi kérés): álló telefonon a műszerfal üres sávjai összehúzva, hogy a játékkép nagyobb legyen.
-   Csak html.tub.cdkon (Fúrás lap, csőműszerek) mellett él. A gombok érintési területe legalább 44 px marad. Mérés: tests/v843.js, tools/monkey.js. */
+   Csak html.tub.cdkon (Fúrás lap, csőműszerek) mellett él, az üzenetsáv szabálya a Műhelyben is. A gombok érintési területe legalább 44 px marad. Mérés: tests/v843.js, tools/monkey.js. */
 /* külön <link>-kel töltődik, hogy a dsbase réteg legfelső szintű maradjon (az !important így a többi réteg fölött van) */
 @layer dsbase{
 /* az üres üzenetsáv nem foglal helyet: a kép alatta kezdődik, üzenet csak átmenetileg fedi */
@@ -7,6 +7,10 @@
 html.tub.cdkon:root body #toast#toast{margin:0 0 -20px!important}
 html.tub.cdkon:root body:not([data-mm="1"]) #toast#toast.tshow{margin:0 0 calc(-1*var(--th,26px))!important}
 html.tub.cdkon:root body #toast#toast:not(.tshow){background:none!important}
+/* v8.73: a Műhelyben sem: a lap közvetlenül a felső sáv alatt kezdődik, az üzenet a fülek fölé csúszik */
+html:not(.wide):root body:not([data-mm="1"]) #toast#toast:has(~#v.wsv){margin:0 0 -20px!important}
+html:not(.wide):root body:not([data-mm="1"]) #toast#toast.tshow:has(~#v.wsv){margin:0 0 calc(-1*var(--th,26px))!important}
+html:not(.wide):root body #toast#toast:not(.tshow):has(~#v.wsv){background:none!important}
 /* a pult */
 html.tub.cdkon .cdk.dock{padding-top:12px!important;padding-bottom:3px!important}
 html.tub.cdkon .cdk .hbRow{gap:8px!important}

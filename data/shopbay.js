@@ -16,8 +16,9 @@ W.WBAYD=F({
  LUG:F([-13.975,-1.74]),LUG_Y:-1.79,RING:7.8,EYE_X:5.35,EYE_Y:2.55,CHAIN:3.54,RING0:6.6,
  AXIS_Z:4.84,GM:1.3,    // a gép tengelye ennyivel van a talaj fölött (m); egy gép-méter a világban (data/erect.js SC)
  GRIP_S:.35,            // a láncok ennyi idő alatt akadnak a fülbe, illetve oldódnak ki (s)
- // a jelenet: legalább ekkora darab látszik a világból (szélesség, magasság); a kép közepe a talaj fölött; a vászon legfeljebb ennyiszeresére nő (élesség)
- VIEW_W:21,VIEW_H:15.6,VIEW_Z:6.9,ZOOM:1.35,
+ /* a jelenet (v8.73): legalább ekkora darab látszik a világból (szélesség, magasság); a kép alja ilyen magasan van a talaj fölött, magasabb kivágásnál a többlet VIEW_K-szorosával lejjebb;
+    a vászon legfeljebb ennyiszeresére nő (élesség) */
+ VIEW_W:22.6,VIEW_H:10.6,VIEW_Z:1.15,VIEW_K:-.28,ZOOM:1.35,
  // a kijelölés a talajon: a szegély egy képének hossza (m), a teteje ennyivel van a talaj fölött
  MARK:F({L:3,UP:.16,PX:48}),
  NEAR_S:.5              // ennyi időnként nézi, kell-e a rávezető buborék

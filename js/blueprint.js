@@ -9,12 +9,16 @@ const PIN_HIT=35;// csap-találati sugár rajzegységben (a rajz ~0,64-szeres m�
 const BP={sel:'d',sub:'g',parts:[],extras:[],
  /* v8.25: három fül (g, f, m). A régi Szerviz és Lánctalp fül helye: a felugró lap (sheet: s = szerviz, d = részletek) */
  sheet:null,
- tab(s){BP.sheet=null;if(s==='k'){BP.sub='g';BP.all=true;BP.sheet='s'}else if(s==='l'){BP.sub='g';BP.all=false;BP.sel='l';BP.sheet='d'}else{if(s==='g'&&BP.sub==='g')BP.all=true;BP.sub=s;if(s==='f'&&W.BTR)BTR.i=null}if(W.FOC)FOC.ask('top');view()},
+ tab(s){BP.sheet=null;BP.seg=0;if(s==='k'){BP.sub='g';BP.all=true;BP.sheet='s'}else if(s==='l'){BP.sub='g';BP.all=false;BP.sel='l';BP.sheet='d'}else{if(s==='g'&&BP.sub==='g')BP.all=true;BP.sub=s;if(s==='f'&&W.BTR)BTR.i=null}if(W.FOC)FOC.ask('top');view()},
  // a hét alkatrész körbe lapozható (nyíl, húzás)
  step(d){const K=BP.keys(),n=K.length,i=K.indexOf(BP.sel);BP.pick(K[((i<0?0:i)+(d>0?1:-1)+n)%n])},
  register(p){BP.parts.push(p)},
  pick(k){if(k==='l'&&!W.TRK)return;BP.sel=k;BP.all=false;BP.sheet=null;if(W.FOC)FOC.ask('.bpd');view()},
- // v7.83: a teljes gép műszaki rajza a nagy kártyán; „Részletek”: a teljes összevető tábla
+ // v8.73: a kijelölt alkatrészre újra koppintva a teljes gép
+ tap(k){if(!BP.all&&BP.sel===k)BP.whole();else BP.pick(k)},
+ // v8.73: az alkatrész lapja (0 Fejlesztés, 1 Működése, 2 Története); csak a lap cserélődik, a jelenet marad
+ seg:0,segs(i){BP.seg=i===1||i===2?i:0;const e=W.document&&document.querySelector?document.querySelector('#v .mwR'):null;if(!e||!e.parentNode||BP.all||BP.sheet||BP.sub!=='g')return view();e.outerHTML=WSP.part(BP.info(BP.sel,base()));WSP.fit();if(W.NTF&&NTF.sync)NTF.sync()},
+ // „Részletek”: a teljes összevető tábla
  all:true/* v8.11: alapból a teljes gép (tulajdonosi döntés) */,whole(){BP.all=true;BP.sheet=null;view()},more(k){BP.sheet=BP.sheet?null:k||'d';view()},
  // érintés a rajzon: a legközelebbi csap (PIN_HIT sugarú, ~44px-es találati kör), így az egymásba érő körök sem tévesztenek
  hit(ev){try{const sv=ev.currentTarget,m=sv&&sv.getScreenCTM&&sv.getScreenCTM();if(!m)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(m.inverse());
@@ -125,11 +129,11 @@ BP.html=function(){const b=base(),at=BP.attn(),tm=!!(W.TST&&TST.on);if(!SUBS.som
  return body(`<div class="bpg"><div class="bpL">${draw}<div class="bpcs">${chips}</div></div>${p.k==='l'?trkPanel(n,b):partPanel(p,n,b)}</div>`,'wsG')};
 // a teljes gép műszaki rajza (Tesztüzemben a valódi gép)
 function drawing(tm,tot,p){return`<div class="bpw"><div class="bpTt">M.E.D.V.E. // <span>${tm?L('TESZTÜZEM – VALÓDI GÉP','TEST MODE – REAL MACHINE'):L('MŰSZAKI ÁTTEKINTÉS','TECHNICAL OVERVIEW')}</span></div><div class="bpbox" style="${!tm&&W.BPM?BPM.css()+';':''}--ar:${W.WSDATA?((W.WSDATA.X1-W.WSDATA.X0)/(W.WSDATA.Y1-W.WSDATA.Y0)).toFixed(3):1.75}">${tm?'<canvas id="tstC" class="bpcv tstV" aria-hidden="true"></canvas>':`<canvas id="bpdC" class="bpcv" aria-hidden="true"></canvas><canvas id="bpdS" class="bpcv bpcvS" style="--g:${p.c}" aria-hidden="true"></canvas>${W.BPM?BPM.html():''}${svg()}`}</div><div class="bpo" title="${L('Gép fejlettsége','Machine progress')}">${L('Fejlettség','Progress')} <b>${tot}%</b><div class="bps"><i style="width:${tot}%"></i></div></div></div>`}
-/* v8.25: a Gépészet nézete: felül a teljes gép vagy a kiválasztott alkatrész, alul a hét kis kép (ui/screens/wsparts.js rajzolja) */
+/* v8.73: a Gépészet nézete: felül mindig a teljes gép, rajta a kiválasztott alkatrész fénylik; alatta a hét kis kép és az alkatrész lapja (ui/screens/wsparts.js) */
 BP.info=(k,b)=>k==='l'?trkInfo(b):partInfo(BP.part(k),b);
 function parts(body,keys,tot,b){const Q=keys.map(k=>BP.info(k,b));
- if(W.BPD&&BP.all)setTimeout(()=>{try{BPD.paint()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);
- return body((BP.all?WSP.whole(drawing(false,tot,BP.part(BP.sel)),tot,Q.some(q=>q.can),BP.qs()):WSP.hero(Q[keys.indexOf(BP.sel)]))+WSP.thumbs(Q),'mw')}
+ const q=BP.all?null:Q[keys.indexOf(BP.sel)],lv=!!(W.WBAY&&WBAY.live());if(typeof setTimeout==='function')setTimeout(()=>{try{if(W.BPD&&!lv)BPD.paint();WSP.fit()}catch(e){if(W.DBG)DBG.err='bpdraw: '+(e.message||e)}},0);
+ return body(`<section class="mwP">${WSP.scene(lv?'':drawing(false,tot,BP.part(BP.sel)),q)}${WSP.thumbs(Q)}${q?WSP.part(q):WSP.whole(tot,Q.some(q=>q.can),BP.qs())}</section>`,'mw')}
 // felugró lap a fül fölött: szerviz, az alkatrész vagy a fúrófej részletei
 function over(b){if(!BP.sheet||!W.WSP)return'';if(BP.sub==='f')return WSP.sheet(L('Részletek','Details'),BTR.more(b));if(BP.sheet==='s')return WSP.sheet(L('Szerviz','Service'),svc());
  return BP.sel==='l'&&W.TRK?WSP.sheet(L('Lánctalp','Tracks'),TRK.html()):WSP.sheet(nmS(BP.part(BP.sel)),BP.info(BP.sel,b).det)}

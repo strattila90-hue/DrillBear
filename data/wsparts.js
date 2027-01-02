@@ -11,7 +11,8 @@ W.WSPART=F({
  SC0:.84,                 // az első szint rajzának mérete a legfelsőhöz képest (szintről szintre nő)
  WARN:F({h:99.5,f:50,l:50}), // figyelmeztetés: páncél ez alatt, élesség ez alatt, lánctalpkopás e fölött (%)
  SHORT_FT:1e6,             // ettől az ártól rövid alak („1,5 M Ft”, „300 Mrd Ft”)
- SWIPE_PX:36,             // ekkora vízszintes húzás már lapozás
+ SWIPE_PX:36,TAP_PX:9,    // ekkora vízszintes húzás már lapozás; ennél kisebb elmozdulás koppintás
+ FIT:F([16,11.5]),        // a Működése és a Története betűmérete: legfeljebb, legalább (képpont)
  TREE:F({TAP_PX:6,FLING:.18}), // fúrófej-sor: ennél kisebb elmozdulás koppintás; a lendület szorzója (fej per fej/mp)
  FX_MS:1100,              // a fejlesztés átalakulásának ideje
  // szikrák: [x, y, repülés x, y (px), késés (s)] – a rajz százalékában

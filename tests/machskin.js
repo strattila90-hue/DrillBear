@@ -6,7 +6,7 @@ module.exports=({group,t,eq,ok,boot})=>{
 group('v8.03) a gép szintenkénti anyaga');
 t('mind a tíz szinthez megvan az öt kép, együtt 4 MB alatt, és az előtöltésben, a csomagokban is benne vannak',()=>{const D=boot().sb.MSKDATA,m=rd('sw.js').match(/SKIN_PRE=\[([^\]]*)\]/)[1];let n=0,sum=0;
  for(let l=0;l<10;l++)if(D.HAS[l])for(const k of[...D.HULL,...D.HEAD]){const f=D.DIR+k+(l+1)+'.webp';ok(fs.existsSync(path.join(ROOT,f)),f);ok(m.includes("'"+f+"'"),'sw: '+f);sum+=fs.statSync(path.join(ROOT,f)).size;n++}
- eq(n,50);eq((m.match(/'/g)||[]).length,102);/* + a festett gép mozgó alkatrészei: parts.webp */ok(m.includes("'assets/skin/parts.webp'"));ok(sum<4e6,'méret '+sum);ok(/SKIN_PRE/.test(rd('tools/webfiles.js')));ok(/OPT=\[[^\]]*SKIN_PRE/.test(rd('sw.js')))});
+ eq(n,50);eq((m.match(/'/g)||[]).length,104);/* + a festett gép mozgó alkatrészei: parts.webp, a Műhely kijelölése: neon.webp */for(const f of['parts','neon'])ok(m.includes("'assets/skin/"+f+".webp'"),f);ok(sum<4e6,'méret '+sum);ok(/SKIN_PRE/.test(rd('tools/webfiles.js')));ok(/OPT=\[[^\]]*SKIN_PRE/.test(rd('sw.js')))});
 t('szintfény és udvar: véges, 0 és 1 közötti; hibás és szélső bemenetnél is',()=>{const{MSKC:C,MSKDATA:D}=boot().sb;
  for(const l of[-3,0,4,9,99,NaN,undefined])for(const s of[0,1.1,1e9,NaN,Infinity])for(const d of[0,6.371e6,NaN,-5]){const g=C.glow(D,l,s,false),a=C.aura(D,l,d,s,false);ok(g>=0&&g<=1&&a>=0&&a<=1,[l,s,d,g,a].join())}
  eq(C.glow(D,0,1,false),0);eq(C.aura(D,0,0,0,false),0);ok(C.aura(D,9,0,0,true)>C.aura(D,9,5e6,0,true),'a forró rétegben halványabb');ok(C.aura(D,9,5e6,0,true)>0)});
