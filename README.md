@@ -40,6 +40,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 - **No more black machine after switching apps.** When a phone is short on graphics memory, it can throw away the game's images while you are in another app. The game used to come back with a black machine and smeared colors. Now it notices, saves, reloads itself in a few seconds and returns to the page you were on, with your depth, cargo and money untouched. The machine waits for you, standing still.
 - **Made for many kinds of phones.** Some phones report the loss, some stay silent, some lose only part of the graphics: each case is handled. If a phone keeps running out of graphics memory, the game restarts at a lower resolution, and after the third time in a row it asks instead of reloading again.
 
+## What's new in v8.75 – whole clouds
+- **Clouds no longer end in a straight line.** Each one now finishes along its own painted billows.
+
 ## What's new in v8.74 – the air brace
 - **The machine sways like a drunk when it stands up.** Once the rear track folds away, nothing holds the machine but the tip of its drill head. It leans, swings back too far, and steadies itself just in time.
 - **Compressed-air nozzles pull it back.** Eight of them sit in the rear ring. They fire two or three loud blasts a second, each with a burst of cold mist and a jolt you can feel. The sound comes from real recordings.
