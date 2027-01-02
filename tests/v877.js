@@ -44,7 +44,7 @@ t('a keretben a játék nem nyit újabb keretet; régi böngészőnél (a nagyí
 
 t('idegen oldal keretében (itch.io) semmit nem tesz, és nem dob hibát',()=>{const a=load(ASZ,()=>({top:{},get parent(){throw new Error('más eredet')}}));eq(a.log.length,0);eq(a.sb.PHV.inside(),false)});
 
-t('bekötés: a fej végén, minden nehéz fájl előtt fut; a tárolt példány listájában is benne van',()=>{const h=rd('index.html'),i=h.indexOf('js/phoneview.js'),a=rd('sw.js').match(/A=\[([^\]]*)\]/)[1];ok(i>h.indexOf('name="viewport"')&&i<h.indexOf('ui/tokens.css')&&i<h.indexOf('js/base.js'));
+t('bekötés: a js/cv2d.js után, minden más szkript előtt fut; a tárolt példány listájában is benne van',()=>{const h=rd('index.html'),i=h.indexOf('js/phoneview.js'),a=rd('sw.js').match(/A=\[([^\]]*)\]/)[1];ok(i>h.indexOf('name="viewport"')&&i>h.indexOf('js/cv2d.js')&&i<h.indexOf('js/compat.js')&&i<h.indexOf('js/base.js'));
  const q=rd('tel.html');ok(a.includes("'tel.html'"));ok(/<html[^>]* data-tel>/.test(q)&&!/PHV\.shell/.test(h));
  for(const f of['data/phoneview.js','core/gfx/phoneview.js','js/phoneview.js']){ok(a.includes("'"+f+"'"),f);eq(h.split('"'+f+'"').length-1,1);eq(q.split('"'+f+'"').length-1,1)}});
 };

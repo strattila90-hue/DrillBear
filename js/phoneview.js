@@ -1,5 +1,5 @@
 /* js/phoneview.js – v8.77 (tulajdonosi kérés): telefonos nézet akkor is, ha a telefon böngészőjében az „Asztali webhely” van bekapcsolva.
-   Ilyenkor a böngésző 980 képpont széles lapot ad, és lekicsinyíti: a gombok fele akkorák. A lap ezt nem tudja kikapcsolni, ezért az index.html a fej végén, minden nehéz fájl előtt
+   Ilyenkor a böngésző 980 képpont széles lapot ad, és lekicsinyíti: a gombok fele akkorák. A lap ezt nem tudja kikapcsolni, ezért az index.html rögtön a js/cv2d.js után, minden nehéz fájl előtt
    átlép a tel.html-re: az ugyanezt a játékot egy telefonméretű, felnagyított keretben nyitja meg. Odabent minden (elrendezés, @media, képélesség, érintés) a rendes telefonos módé, a mentés közös,
    a címsorban az eredeti cím marad. (A lap leállítása, window.stop() helyette nem jó: a keretben megáll a rajzolás.)
    Rendes telefonon, táblagépen, gépen, az appban és idegen oldal keretében (itch.io) nem csinál semmit. Szabályok core/gfx/phoneview.js; próba böngészőben: tools/perf/phoneview.js. */
