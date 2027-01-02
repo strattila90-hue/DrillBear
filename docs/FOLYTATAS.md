@@ -46,6 +46,7 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 ### v8.78, telepítő gomb és WOB-kijelző: a munkaágon (`claude/charming-bell-iumxho`), a fő ágra a tulajdonos engedélyével kerül
 - Egy tesztelő kérte, hogy legyen belőle app. Már van, csak a webes játék sehol nem mondta: ezért került „Telepítés appként” gomb a főmenübe (`ui/screens/install.js`, tesztek: `tests/v878.js`).
 - Javítva: telefonon, mélyen az AUTO gomb az ENERGIA címkére csúszott (`ui/screens/compact.css`).
+- A teljes tesztsor helyben zöld (2598 sikeres, 0 hibás).
 - A gomb a letölthető APK-ra mutat, az a zárolás miatt még v8.69: az app kiadása után lesz friss.
 
 ### v8.77, telefonos nézet „Asztali webhely” módban: a fő ágon, valódi telefonos próbára vár
