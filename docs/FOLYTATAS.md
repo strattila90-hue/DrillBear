@@ -41,12 +41,13 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 4. Láncos megfogás (heveder helyett) | kész, v8.72 |
 | 5. Hátsó futómű pontos behúzása | kész, v8.72 |
 | 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | kész, v8.73 |
-| **7. Sűrített levegős fúvókák** | **ez a következő**; előbb képes terv kell, jóváhagyásra |
+| **7. Sűrített levegős fúvókák (Légtámasz)** | a képes terv kész: `docs/TERV_fuvokak.md`, **a tulajdonos jóváhagyására vár** |
 
 ### A 7. tervhez (sűrített levegős fúvókák)
 - Az ötlet: amikor a hátsó futómű behúzódik, az álló gépet csak a fúrófej tartja; a fej beindulásáig fúvókák tartsák függőlegesben.
 - A palackok a gép belsejében vannak, a fúvókák a hátsó gyűrűbe építve, oldalanként kettesével. Saját elnevezés kell, létező cég vagy termék neve nem szerepelhet.
-- A számítás alapja a `docs/TERV_gep_muhely.md`-ben. Kód csak a képes terv jóváhagyása után.
+- A terv, a számítás és a lépések: `docs/TERV_fuvokak.md`, kép: `docs/terv_fuvokak.jpg`. Kód csak a jóváhagyás után.
+- Ezzel együtt javítandó régi hiba: felállás közben megállítva a gép a végén futómű nélkül, magától dől el.
 
 ### Kisebb tartozások
 - A 3D-modellen (`medve/`) még nincsenek emelőfülek: x = −13,975 és −1,74 gép-m, a tetőtől 39,5°-ra, a csap sugara 2,32 gép-m (`tools/paint/render.py` `lugs()`).
