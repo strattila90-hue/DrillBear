@@ -597,6 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Спершу потрібен сейсмограф (Знання {i:arr} Сейсмограф, на базі",
 "The tracks are 90% worn: traction noticeably worsens":"Гусениці зношені на 90%: зчеплення помітно гіршає",
 "The machine was smashed by the impact, the shield could not take it":"Машину розбило ударом, щит не витримав",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"Повітряна опора: сопла в задньому кільці тримають машину, доки голова не вгризеться в ґрунт.",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"Самопідйом: машина сама виштовхує себе вертикально із задньої гусениці…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"Форма бриджманіту високого тиску від ~2700 км (шар D″",
 "The hypothetical material of the slab remnants (the game's invention":"Гіпотетичний матеріал залишків плит (вигадка гри",

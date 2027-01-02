@@ -597,6 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"需先有地震仪(知识 {i:arr} 地震仪,在基地",
 "The tracks are 90% worn: traction noticeably worsens":"履带磨损90%:牵引力明显下降",
 "The machine was smashed by the impact, the shield could not take it":"机器撞毁,护盾未能承受",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"气流支撑：后环上的喷嘴稳住机器，直到钻头咬入地面。",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"自行起竖：机器从后履带上把自己撑直…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"布里奇曼石的高压相,约2700公里起(D″层",
 "The hypothetical material of the slab remnants (the game's invention":"板块残留的假想物质(游戏虚构",

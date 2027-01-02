@@ -597,6 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"يلزم مرسام زلازل أولًا (المعرفة {i:arr} مرسام الزلازل، في القاعدة",
 "The tracks are 90% worn: traction noticeably worsens":"تآكلت الجنازير بنسبة 90%: يضعف التماسك بوضوح",
 "The machine was smashed by the impact, the shield could not take it":"تحطمت الآلة بالاصطدام، ولم يصمد الدرع",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"الدعامة الهوائية: فوهات الحلقة الخلفية تُثبّت الآلة حتى يعضّ الرأس في الأرض.",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"انتصاب ذاتي: تدفع الآلة نفسها عموديًا من جنزيرها الخلفي…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"الشكل عالي الضغط للبريدجمانيت من ~2700 كم (طبقة D″",
 "The hypothetical material of the slab remnants (the game's invention":"مادة افتراضية لبقايا الصفائح (من ابتكار اللعبة",

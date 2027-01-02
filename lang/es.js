@@ -613,6 +613,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Primero hace falta un sismógrafo (Saber {i:arr} Sismógrafo, en la base",
 "The tracks are 90% worn: traction noticeably worsens":"Las orugas están desgastadas al 90 %: la tracción empeora mucho",
 "The machine was smashed by the impact, the shield could not take it":"El impacto ha destrozado la máquina; el escudo no lo ha resistido",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"Apoyo de aire: las toberas del anillo trasero sostienen la máquina hasta que la cabeza muerde el suelo.",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"Autoelevación: la máquina se empuja en vertical desde su oruga trasera…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"La forma de alta presión de la bridgmanita desde ~2700 km (capa D″",
 "The hypothetical material of the slab remnants (the game's invention":"El material hipotético de los restos de placas (invención del juego",

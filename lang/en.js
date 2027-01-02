@@ -613,6 +613,7 @@ window.I18N_DICT={
 "{i:warn} A lánctalp 90%-ban kopott: a tapadás érezhetően romlik": "{i:warn} The tracks are 90% worn: traction noticeably worsens",
 "A gép a becsapódástól szétroncsolódott, a pajzs nem bírta": "The machine was smashed by the impact, the shield could not take it",
 "Kirakodás, eladás és fejlesztés csak a bázison": "Unloading, selling and upgrades only at the base",
+"{i:gauge} Légtámasz: a hátsó gyűrű fúvókái tartják a gépet, amíg a fej bele nem kap a talajba.": "{i:gauge} Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.",
 "{i:hammer} Önálló felállás: a gép a hátsó lánctalpáról függőlegesre tolja magát…": "{i:hammer} Self-erecting: the machine pushes itself upright off its rear tracks…",
 "A bridgmanit nagynyomású módosulata ~2700 km-től (D″ réteg": "The high-pressure form of bridgmanite from ~2700 km (D″ layer",
 "A lemezmaradványok hipotetikus anyaga (a játék kitalációja": "The hypothetical material of the slab remnants (the game's invention",

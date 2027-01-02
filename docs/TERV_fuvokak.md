@@ -1,35 +1,35 @@
-# TERV – Légtámasz: sűrített levegős fúvókák (7. terv, 5. kiadás)
+# Légtámasz: sűrített levegős fúvókák (7. terv)
 
-**Állapot: a tulajdonos jóváhagyására vár. Kód még nincs.** Kép: `docs/terv_fuvokak.jpg`. Az ötlet a tulajdonosé (2027. január 1.).
+**Állapot: jóváhagyva és elkészült, v8.74.** Kép a tervről: `docs/terv_fuvokak.jpg`. Az ötlet a tulajdonosé (2027. január 1.).
+
+## A tulajdonos döntései
+- Felálláskor a gép **láthatóan, ittasan billegjen**, és a fúvókák állítsák vissza.
+- A fúvóka hangja **hangos és valódi** legyen: felvételből, nem kódból.
+- A korrigálás **másodpercenként 2–3 kifúvás**, hangosan és látványosan.
+- Saját név kell (Légtámasz); létező cég vagy termék neve nem szerepelhet.
 
 ## Mit old meg
-Álló gépnél, a hátsó futómű behúzása közben semmi nem tartja a gépet: a fúrófej hegyén áll. A számítás szerint a kilógó lánctalp súlya két másodperc alatt több mint 6 fokkal kibillentené.
+Álló gépnél, a hátsó futómű behúzása közben semmi nem tartja a gépet: a fúrófej hegyén áll. A kint lógó lánctalp súlya kibillenti.
 
 ## Viselkedés
-- **Mikor dolgozik:** ha a gép áll, és sem a futómű, sem a talaj nem tartja. Felálláskor attól, hogy a lánctalp elengedi a talajt, addig, amíg a fej 2,5 m mélyen nincs; lefekvéskor és a felszínre érkezéskor ugyanígy, fordított sorrendben.
-- **Hogyan:** rövid, legalább 0,14 s-os lökések azon az oldalon, amerre a gép dől. A gép alig láthatóan, 0,5 foknál kisebb szögben leng.
-- **Új gomb, műszer, várakozás nincs.** A palackokat fúrás közben a motor tölti újra; üres üzemanyagtanknál is van bennük levegő.
-- **Egyetlen új üzenet**, az első használatkor: „Légtámasz: a hátsó gyűrű fúvókái tartják a gépet, amíg a fej bele nem kap a talajba.” (12 nyelven)
-- **Hang:** rövid, tompa levegőkilövés lökésenként, felvételből vagy szűrt zajból; sípoló hang nincs.
-- **Hibajavítás vele együtt:** ha ma felállás közben megállítják a gépet, a végén futómű nélkül, magától dől el. Ehelyett a futómű kinyúlik, és a gép szabályosan lefekszik.
-
-## Kinézet
-- **Kívül:** a hátsó gyűrűben négy oldalon két-két réz fúvóka, sárgaréz peremmel; semmi nem áll ki. Az oldalnézeten a bal és a jobb oldali pár fúj.
-- **Belül:** négy palack, elosztó gömb, rézcsövek, nyolc mágnesszelep.
-- **Légsugár:** fehér, hideg pára áramlástani számításból (a `tools/boom/` módszerével), nem kódrajz.
-- **Név:** Légtámasz. Létező cég vagy termék neve nem szerepel; a hideggázos fúvóka általános technika.
+- **Mikor dolgozik:** felálláskor attól, hogy a lánctalp elválik a talajtól, addig, amíg a fej 25 cm mélyen nem fog; lefekvéskor addig, amíg a lánctalp vissza nem ér. Csörlőnél, kész aknában és a felszínre érkezéskor nem kell.
+- **Hogyan:** a gép előbb a lánctalp felé dől 3–6 fokot, a fúvókák visszarántják, túllendül a másik oldalra, majd megnyugszik. Nincs két egyforma felállás.
+- **Várakozás:** a fúrás megvárja a megnyugvást: átlagosan fél másodperc, legfeljebb 1,4.
+- **„Kevesebb mozgás”** mellett a gép a képen nem dől, a fúvókák működnek.
+- **Üzenet:** egyszer, az első használatkor, 12 nyelven.
+- **Javítás vele együtt:** felállás közben megállítva a gép szabályosan visszafekszik, nem dől el futómű nélkül.
 
 ## Számítás (SI)
-- Álló gép: fordított inga, `θ'' = 3·g·h·sin θ / L² + 3·F·k / (m·L²) + zavarás`; L = 18,2 m, h = 9,1 m, a gyűrű karja k = 17,9 m.
-- Kapcsolás: `|θ + 0,2·θ'| > 0,28°`, a legrövidebb lökés 0,14 s.
-- Tolóerő oldalanként 0,9 N/kg: 26 t-nál 24 kN (fúvókánként 12 kN).
-- Levegő: `F·t / (Isp·g)`, Isp = 70 s; 26 t-nál kb. 25 kg egy felálláshoz.
-- Palackok: 4 × 0,8 m³, legfeljebb 300 bar, tele kb. 1 t levegő. A töltőnyomás a gép tömegéhez igazodik (26 t … 1070 t).
+- Fordított inga az orr körül: `θ'' = g·LC/K² · sin θ − g·SHIFT/K² · (lánctalp) ± THR·LT/K²`; LC = 9,1 m, LT = 18,2 m, K² = 110 m².
+- Tolóerő oldalanként 5 N/kg: 26 t-nál 130 kN (fúvókánként 65 kN).
+- Lüktetés: 0,18 s nyitva, 0,21 s zárva; felállásonként kb. 6 kifúvás.
+- Levegő: `F·t / (Isp·g)`, Isp = 70 s; 26 t-nál kb. 34 kg kifúvásonként, 200 kg felállásonként. Palackok: 4 × 0,8 m³, 300 bar, tele kb. 1 t.
+- 300 véletlen felállás mérve: első dőlés 3,6–5,6 fok, mind megnyugszik.
 
-## Lépések a jóváhagyás után
-1. **Fizika és teszt:** `data/airbrace.js`, `core/physics/airbrace.js`; tesztek: normál eset, 0 tömeg, legnehezebb gép, hosszú lépés, `NaN`.
-2. **Képek:** a fúvókák a gyűrű festett képére mind a 10 szinten (`tools/paint/`), a légsugár egy lapon, legfeljebb 150 KB.
-3. **Bekötés:** `js/airbrace.js`, `render/airbrace.js`, hang, üzenet; a megállítás javítása a `js/hyd.js`-ben.
-4. **Ellenőrzés:** sík talaj és lejtő, balra és jobbra néző gép, mind a 10 szint, félbeszakítás, kész akna fölött, felszínre érkezés, „kevesebb mozgás”; sebességmérés előtte és utána. Képkockánként legfeljebb néhány másolás, csak a működés 2–3 másodpercében.
+## Hol van a kódban
+- Számok `data/airbrace.js` (`ABRD`), fizika `core/physics/airbrace.js` (`ABRC`), menet `js/airbrace.js` (`ABR`), rajz `render/airbrace.js` (`ABRR`), hang `audio/airbrace.js` (`ABRS`), várakozás és lefekvés `js/hyd.js`. Teszt: `tests/v874.js`.
+- **Fúvókák képe:** a hátsó gyűrű festett képén, mind a 10 szinten: `tools/paint/render.py` `nozzles()`, majd `tools/paint/levels.py jak`.
+- **Légsugár:** áramlástani számításból: `tools/airjet/sim.py` → `assets/scene/airjet.webp`.
+- **Hang:** közkincs felvételekből: `tools/airjet/sound.py` → `assets/snd/air_1..3.mp3`, források `tools/airjet/hang/FORRAS.md`.
 
-A Műhelyben és a 3D-modellen (`medve/`) a palackok külön, későbbi lépésben jelenhetnek meg.
+A 3D-modellen (`medve/`) a fúvókák és a palackok még nincsenek rajta.

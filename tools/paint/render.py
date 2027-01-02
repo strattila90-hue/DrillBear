@@ -87,6 +87,17 @@ def lugs():
             for s2 in(-1,1):o=sph(0,0,0,.032,BR);o.location=Vector((x+s1*(w/2-.05),0,AZ))+u*(R+.085)+Vector((0,math.cos(t),math.sin(t)))*s2*.25
         o=cylx(-c,c,0,0,.1,CU,.015);o.location=Vector((x,0,AZ))+u*(2.32*k)
 LUG_A=39.5
+def nozzles():
+    """a Légtámasz nyolc sűrített levegős fúvókája a fargyűrűbe süllyesztve (data/airbrace.js NOZ): oldalanként kettő, peremes csészében a kiszélesedő harang"""
+    R=2.08/KM;r=.135;BK=tb('korom',(.003,.003,.003),0,.95);HA=tb('harang',(.3,.125,.045),.9,.3,7)   # BK: a kormos torok, HA: a hőtől színes harang
+    for t in(0,78,180,258):
+        t=math.radians(t);d=Vector((0,-math.sin(t),math.cos(t)));rot=Vector((0,0,1)).rotation_difference(d).to_euler();q=d.cross(Vector((1,0,0)))
+        for gx in(-14.2,-13.76):
+            c=Vector((G(gx),0,AZ))
+            bpy.ops.mesh.primitive_torus_add(major_radius=r+.05,minor_radius=.035,major_segments=48,location=c+d*(R+.02),rotation=rot);add(bpy.context.object,BR,0)
+            bpy.ops.mesh.primitive_cylinder_add(radius=r+.04,depth=.02,vertices=48,location=c+d*(R+.004),rotation=rot);add(bpy.context.object,BK,0)
+            bpy.ops.mesh.primitive_cone_add(radius1=.085,radius2=r,depth=.05,vertices=48,end_fill_type='NOTHING',location=c+d*(R+.03),rotation=rot);o=bpy.context.object;m=o.modifiers.new('s','SOLIDIFY');m.thickness=.02;add(o,HA,0)
+            for a in(1.05,2.09,4.19,5.24):sph(*(c+d*(R+.03)+(Vector((1,0,0))*math.cos(a)+q*math.sin(a))*(r+.12)),.022,BR)
 def lam():
     """egy páncélszelet körbefutó lemeze (a csukló gallérja alatt mozog): közepe x = −8 m"""
     k=1/KM;r=1.94*k;a,b=G(-8.4),G(-7.6);tube(a,b,r,PL);tube(b-.09,b,r+.02,PD);rivr(b-.17,r,BR,44,.028)
@@ -120,7 +131,7 @@ def setup(p):
             if o.type=='MESH' and not o.name.startswith(MOV):o.hide_render=False
         extras()
     elif k in('hold','tank','gen'):inner(k)
-    elif k in('jak','lam','hyd'):{'jak':lambda:(jacket(),lugs()),'lam':lam,'hyd':hyd}[k]()
+    elif k in('jak','lam','hyd'):{'jak':lambda:(jacket(),lugs(),nozzles()),'lam':lam,'hyd':hyd}[k]()
     else:
         for o in nm(*{'eng':('engine',),'mast':('mast',),'anemo':('anemo',),'screw':('augR',),'gear':('shred2',),'chim':('chim',),'pod':('pod',),'chut':('chuteA.001','chuteB.001')}[k]):o.hide_render=False
 def emit():

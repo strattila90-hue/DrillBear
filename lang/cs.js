@@ -597,6 +597,7 @@ W.I18N_PACK={
 "A seismograph is needed first (Knowledge {i:arr} Seismograph, at base":"Nejdřív je třeba seismograf (Znalosti {i:arr} Seismograf, na základně",
 "The tracks are 90% worn: traction noticeably worsens":"Pásy jsou opotřebené na 90%: trakce se znatelně zhoršuje",
 "The machine was smashed by the impact, the shield could not take it":"Stroj se při nárazu rozbil, štít to nevydržel",
+"Air brace: the nozzles in the rear ring hold the machine until the head bites into the ground.":"Vzduchová opora: trysky v zadním prstenci drží stroj, dokud se hlava nezakousne do země.",
 "Self-erecting: the machine pushes itself upright off its rear tracks…":"Samostatné vztyčení: stroj se ze zadního pásu sám vytlačí do svislé polohy…",
 "The high-pressure form of bridgmanite from ~2700 km (D″ layer":"Vysokotlaká forma bridgmanitu od ~2700 km (vrstva D″",
 "The hypothetical material of the slab remnants (the game's invention":"Hypotetický materiál zbytků desek (výmysl hry",
