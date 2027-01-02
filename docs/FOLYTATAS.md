@@ -45,7 +45,7 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 
 ### Kiadásra vár: v8.76, az eldobott képek helyreállítása
 - Ág: `claude/brave-gates-an6bsv`, a v8.75-re épül. Hibajelentésből: háttérbe tétel után fekete gép, csíkot húzó Depó, mert a telefon kiürítette a videokártya memóriáját. A v8.69-ben és a v8.73-ban is benne van.
-- Kész: `js/gpuheal.js`, próba valódi összeomlással (`tools/perf/gpucrash.js`), tesztek (`tests/v876.js`)..
+- Kész: `js/gpuheal.js`, próba valódi összeomlással (`tools/perf/gpucrash.js`), tesztek (`tests/v876.js`).
 - Valódi telefonon még nincs kipróbálva; a hibajelentés naplójában a „kép helyreállítva / picture restored” sor mutatja, ha működésbe lépett.
 
 ### Kisebb tartozások
