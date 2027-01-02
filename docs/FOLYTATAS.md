@@ -44,6 +44,7 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | **7. Sűrített levegős fúvókák (Légtámasz)** | kész, v8.74: `docs/TERV_fuvokak.md` |
 
 ### Kisebb tartozások
+- **v8.75 (egyenesen levágott felhők javítása)** a munkaágon van (`claude/focused-euler-o13kh0`), a fő ágra a tulajdonos engedélyével kerül.
 - A 3D-modellen (`medve/`) még nincsenek rajta a Légtámasz fúvókái és palackjai (`tools/paint/render.py` `nozzles()`), sem az emelőfülek: x = −13,975 és −1,74 gép-m, a tetőtől 39,5°-ra, a csap sugara 2,32 gép-m (`tools/paint/render.py` `lugs()`).
 - A filmek, a főmenü, a tervlapok és a Műhely kis ikonjai még a v8.71 előtti gépet mutatják.
 - A festett gép valódi telefonon még nincs kipróbálva (sebesség, színek).

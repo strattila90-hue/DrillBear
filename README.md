@@ -36,6 +36,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.75 – whole clouds
+- **Clouds no longer end in a straight line.** Each one now finishes along its own painted billows.
+
 ## What's new in v8.74 – the air brace
 - **The machine sways like a drunk when it stands up.** Once the rear track folds away, nothing holds the machine but the tip of its drill head. It leans, swings back too far, and steadies itself just in time.
 - **Compressed-air nozzles pull it back.** Eight of them sit in the rear ring. They fire two or three loud blasts a second, each with a burst of cold mist and a jolt you can feel. The sound comes from real recordings.
