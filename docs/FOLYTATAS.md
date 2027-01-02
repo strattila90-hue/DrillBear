@@ -43,6 +43,12 @@ A tulajdonos mind a hat tervet képek alapján jóváhagyta, a hetedik az ő öt
 | 6. Új Műhely-lap (mindig a lógó gép, neon kiemelés) | kész, v8.73 |
 | **7. Sűrített levegős fúvókák (Légtámasz)** | kész, v8.74: `docs/TERV_fuvokak.md` |
 
+### Folyamatos kanyarodás: javaslat, a tulajdonos jóváhagyására vár
+- Tesztelői visszajelzés: „a kanyarodás még nem az igazi”. Mért ok: a gép a kanyarban sokszor megáll marni, és lüktet a sebessége. Terv és mérés: `docs/TERV_kanyar.md`, kipróbált prototípus: `docs/kanyar_proto.patch`, mérőeszköz: `tools/perf/turn.js`.
+- Külön hiba ugyanott: kanyar közben megállt gép ugyanarra a nyílra nem indul el.
+- A játék kódja nem változott, verzióemelés nincs. Nyitott döntés: az első ív a gép sebességéhez igazodjon-e.
+- Január 4-re frissítési csomag van ígérve. A weboldal Pages-címe a zárolás alatt is frissül, a Vercel-oldal és az Android-app csak a feloldás után.
+
 ### v8.78, telepítő gomb és WOB-kijelző: a fő ágon, valódi telefonos próbára vár
 - Egy tesztelő kérte, hogy legyen belőle app. Már van, csak a webes játék sehol nem mondta: ezért került „Telepítés appként” gomb a főmenübe (`ui/screens/install.js`, tesztek: `tests/v878.js`).
 - Javítva: telefonon, mélyen az AUTO gomb az ENERGIA címkére csúszott (`ui/screens/compact.css`).

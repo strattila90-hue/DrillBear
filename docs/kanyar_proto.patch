@@ -1,0 +1,157 @@
+diff --git a/core/physics/blade.js b/core/physics/blade.js
+index 9ff8a42..e214569 100644
+--- a/core/physics/blade.js
++++ b/core/physics/blade.js
+@@ -73,7 +73,7 @@ const LKP={
+    for(let c=0;c<4;c++){const a=c&1?A1:A0,b=c&2?b1:b0,x=o[0]+o[4]*a+px*b,y=o[1]+o[5]*a+py*b;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+   const p=D.BOX_PAD_M,C=D.CELL_M;out[0]=Math.floor((x0-p)/C)*C;out[1]=Math.floor((y0-p)/C)*C;out[2]=x1+p;out[3]=y1+p;return out},
+  // ---- állapot ----
+- mk(){return{ph:0,sub:0,t:0,still:false,s:0,tgt:-1,sMax:Infinity,eIn:0,eOut:0,pIn:0,pOut:0,chain:0,kv:1,op:0,
++ mk(){return{ph:0,sub:0,t:0,u:1,fb:0,hold:0,still:false,s:0,tgt:-1,sMax:Infinity,eIn:0,eOut:0,pIn:0,pOut:0,chain:0,kv:1,op:0,
+   maxIn:0,maxOut:0,cut:0,cutN:0,wait:0,steps:0,lastS:NaN,lastE:NaN,o:new Float64Array(6),o2:new Float64Array(6),tmp:new Float64Array(4),Q:new Float64Array(64)}},
+  start(st,still){st.ph=1;st.sub=0;st.t=0;st.still=!!still;st.tgt=-1;st.sMax=still?st.s:Infinity;st.eIn=0;st.eOut=0;st.pIn=0;st.pOut=0;st.chain=0;st.kv=still?1:0;st.op=0;
+   st.maxIn=0;st.maxOut=0;st.cut=0;st.wait=0;st.steps=0;st.lastS=NaN;st.lastE=NaN},
+@@ -83,6 +83,7 @@ const LKP={
+  tick(st,env,dt){const D=env.D,g=G();if(!(dt>0)||!fin(dt))dt=0;if(!fin(st.s))st.s=0;
+   if(st.ph===0){st.sMax=Infinity;st.kv=1;return st}
+   if(st.ph===3)return LKP.exit(st,env,dt);
++  if(D.FLOW&&env.A&&env.eT>0&&!env.S)return LKP.flow(st,env,dt);
+   const o=st.o,o2=st.o2,tmp=st.tmp,Q=st.Q,sd=env.sd;LKP.pz(env,st.s,o,tmp);
+   st.chain=Math.min(1,st.chain+dt/D.OPEN_S);
+   if(st.ph===1){st.t+=dt;st.op=Math.min(1,st.t/D.OPEN_S);
+@@ -98,6 +99,25 @@ const LKP={
+    st.pOut=Math.min(env.nomP>0?env.nomP:0,st.pOut+env.nomP*dt/D.PRESS_S);
+    if(st.s>=env.sEnd){st.ph=3;st.sub=0;st.t=0;st.tgt=-1;st.sMax=Infinity}}
+   LKP.plates(st,env,1);return st},
++ /* folyamatos kanyar: a pajzs menet közben, előre mar; a sebességet a marás teljesítménye és a szögsebesség korlátozza, a gép nem áll meg */
++ flow(st,env,dt){const D=env.D,A=env.A,o=st.o,o2=st.o2,tmp=st.tmp,Q=st.Q,sd=env.sd,se=A.SH_POS_M+A.SH_L_M/2,ts=env.ts>0?env.ts:1,rt=dt*ts/* valós mp */;LKP.pz(env,st.s,o,tmp);
++  st.chain=Math.min(1,st.chain+dt/D.OPEN_S);st.t+=dt;
++  if(st.ph===1){st.op=Math.min(1,st.t/D.OPEN_S);if(st.op>=1||st.s>=env.sArc){st.ph=2;st.t=0;st.sMax=st.s}else{st.sMax=Infinity}st.u=1;st.hold=0;st.kv=1;}
++  if(st.ph===2){st.op=Math.min(1,st.op+dt/D.OPEN_S);const K=LKP.k(env.lim,env.sig,D.MIN_K),v=Math.max(1e-6,env.v),out=st.s-env.sAE;
++   // a pajzs kitolása: előbb a hidraulika és a marás üteme szerint ki, az ív után vissza
++   const to=Math.max(st.hold,out>A.SH_POS_M?env.eT*cl(1-(out-A.SH_POS_M)/se,0,1):env.eT),r=Math.min(Math.max(A.SH_RATE_M_S*ts,v*D.FLOW_OUT_K),LKP.rate(D,v*Math.max(.3,st.u),env.lim,env.sig)/A.SH_L_M);
++   if(st.eIn<to)st.eIn=Math.min(to,st.eIn+r*dt);else if(out>0)st.eIn=Math.max(to,st.eIn-A.SH_RATE_M_S*rt);
++   const h=Math.max(.05,st.eIn+D.HALF_W_M-D.HW_M),lim=Math.min(1,D.CUT_K_M*K/h,st.s>env.sArc-D.FLOW_IN_M&&out<0&&env.R>0?D.FLOW_W*env.R*ts/v:1);
++   st.u+=(lim-st.u)*(1-Math.exp(-rt*(lim<st.u?D.FLOW_DN:D.FLOW_UP)));st.kv=(env.tf>0?env.tf:1)*st.u;
++   const want=st.s+v*st.kv*dt*2+1e-6;let m=0;if(!(st.sMax>=st.s)||!fin(st.sMax))st.sMax=st.s;
++   while(st.sMax<want&&m++<D.FLOW_N){const t=st.sMax+D.FLOW_STEP_M;LKP.pz(env,t,o2,tmp);
++    if(st.eIn>0&&env.rec>=0&&W.CUTP)st.cut+=W.CUTP.carve(env.rec,o2[0],o2[1],o2[4],o2[5],sd,LKP.a0(env)-D.CUT_TOL_M,LKP.a1(env)+D.CUT_TOL_M,D.HALF_W_M-D.PLATE_T_M,D.HALF_W_M+st.eIn);
++    if(!LKP.fits(env,o2,Q)){st.fb=(st.fb|0)+1;st.eIn=st.hold=Math.min(LKP.inMax(env),Math.max(st.eIn,D.CUT_TOL_M)+Math.max(r*dt,.3*rt));if(st.sMax<=st.s+1e-9)st.wait+=dt;break}
++    st.sMax=t;st.steps++}
++   st.pIn=Math.min(LKP.pIn(env.nomP,env.sig,env.lim,D.P_IN_MIN),st.pIn+env.nomP*dt/D.PRESS_S);st.pOut=Math.min(env.nomP>0?env.nomP:0,st.pOut+env.nomP*dt/D.PRESS_S);
++   if(st.s>=env.sEnd){st.ph=3;st.sub=0;st.t=0;st.tgt=-1;st.sMax=Infinity}}
++  if(st.s!==st.lastS){LKP.pz(env,st.s,o,tmp);const eo=LKP.fit(env,o,-sd,0,LKP.outMax(env)*st.op,D.CLR_M,0,Q);st.eOut=eo<D.EXT_OUT_MIN_M?0:eo;st.lastS=st.s}
++  if(st.eIn>st.maxIn)st.maxIn=st.eIn;if(st.eOut>st.maxOut)st.maxOut=st.eOut;return st},
+  // a lemezek illesztése és a marás (csak ha a póz vagy a kinyúlás változott); grow: a külső lemez a falig nyúlhat
+  plates(st,env,grow){const D=env.D,o=st.o,Q=st.Q,sd=env.sd;if(st.s===st.lastS&&st.eIn===st.lastE)return;
+   if(st.eIn>0){const f=LKP.fit(env,o,sd,0,st.eIn,0,D.CUT_TOL_M,Q);st.eIn=f>0?f:Math.min(st.eIn,D.CUT_TOL_M)}/* v7.26.1: ha a behúzott lemez síkja már kőzetzugba ér, a lánc fogai fogmélységig (CUT_TOL_M) helyben marnak – különben holtpont (a lemez nem nyúlhat, így sosem mar) */
+diff --git a/core/physics/viewpath.js b/core/physics/viewpath.js
+index 29ab5ec..6d04d11 100644
+--- a/core/physics/viewpath.js
++++ b/core/physics/viewpath.js
+@@ -9,13 +9,15 @@ const VPATH={
+  push(P,L,n,x,y){if(n*2+1>=P.length||n>=L.length)return n;if(n>0){const l=Math.hypot(x-P[n*2-2],y-P[n*2-1]);if(!(l>1e-6))return n;L[n]=L[n-1]+l}else L[0]=0;P[n*2]=x;P[n*2+1]=y;return n+1},
+  /* a lábak ([irány, hossz]) hozzáfűzése az (x, y) ponttól, a végén ext m egyenes. n: a már meglévő (előzmény) pontok száma; 0 esetén ext m egyenes a kezdet elé is.
+     Az azonos irányú szomszédos lábak egy szakasznak számítanak. Visszaad: pontszám. */
+- add(P,L,n,x,y,legs,ext,cut){if(!legs||!legs.length||!fin(x)||!fin(y)||!(ext>0)||!(cut>0))return n;
++ add(P,L,n,x,y,legs,ext,cut,T){let p=0;const put=(px,py,q)=>{const m=VPATH.push(P,L,n,px,py);if(T&&m>n)T[n]=q;n=m;return n};
++  if(T&&n>0)for(let i=0;i<n;i++)T[i]=L[i]-L[n-1];
++ if(!legs||!legs.length||!fin(x)||!fin(y)||!(ext>0)||!(cut>0))return n;
+   let i=0;while(i<legs.length&&(VX[legs[i][0]]===undefined||!(+legs[i][1]>0)))i++;if(i>=legs.length)return n;
+-  let d=legs[i][0],l=0;const fresh=!(n>0);if(fresh)n=VPATH.push(P,L,0,x-VX[d]*ext,y-VY[d]*ext);
++  let d=legs[i][0],l=0;const fresh=!(n>0);if(fresh){n=0;put(x-VX[d]*ext,y-VY[d]*ext,-ext)}
+   let first=true;for(;i<=legs.length;i++){const e=i<legs.length?legs[i]:null;if(e&&(VX[e[0]]===undefined||!(+e[1]>0)))continue;
+    if(e&&e[0]===d){l+=+e[1];continue}
+-   const last=!e,vx=VX[d],vy=VY[d],c=l>2*cut?cut:l/2;if(!(first&&fresh))n=VPATH.push(P,L,n,x+vx*c,y+vy*c);if(!last&&(l>2*cut||(first&&fresh)))n=VPATH.push(P,L,n,x+vx*(l-c),y+vy*(l-c));
+-   x+=vx*l;y+=vy*l;first=false;if(last){n=VPATH.push(P,L,n,x+vx*ext,y+vy*ext);break}d=e[0];l=+e[1]}
++   const last=!e,vx=VX[d],vy=VY[d],c=l>2*cut?cut:l/2;if(!(first&&fresh))put(x+vx*c,y+vy*c,p+c);if(!last&&(l>2*cut||(first&&fresh)))put(x+vx*(l-c),y+vy*(l-c),p+l-c);
++   x+=vx*l;y+=vy*l;p+=l;first=false;if(last){put(x+vx*ext,y+vy*ext,p+ext);break}d=e[0];l=+e[1]}
+   return n},
+  /* az előzmény: az s ívhossz mögötti keep méter a tömb elejére tolva (helyben). q: ≥ 2 elem, az s-hez tartozó pont. Visszaad: pontszám */
+  keep(P,L,n,s,keep,q){let k=0;for(let i=0;i<n&&L[i]<s-1e-6;i++){if(i+1<n&&L[i+1]<s-keep)continue;P[k*2]=P[i*2];P[k*2+1]=P[i*2+1];k++}
+diff --git a/data/blade.js b/data/blade.js
+index e61c6aa..46f198d 100644
+--- a/data/blade.js
++++ b/data/blade.js
+@@ -41,6 +41,13 @@ W.LKDATA=F({
+  P_IN_MIN:.2,       // a belső lemez nyomása puha kőzetben a névleges ennyiszerese
+  APPR_M:2,          // menet közben az ív előtt ennyivel kezd lassítani és nyitni
+  V_APPR:1,          // a közelítés sebességtényezője
++ FLOW:1,            // folyamatos kanyar: a gép nem áll meg marni, hanem a marás és a kanyar szűkössége szerint lassul
++ FLOW_IN_M:5,       // a pajzs az ív előtt ennyivel kezd nyílni (ha van ennyi út)
++ FLOW_STEP_M:.14,   // egy előre kimart lépés
++ FLOW_N:6,          // képkockánként legfeljebb ennyi lépés
++ FLOW_OUT_K:.1,    // gyors fejnél a pajzs kitolása a haladás ennyiszerese
++ FLOW_W:.6,         // a legnagyobb szögsebesség, rad/s
++ FLOW_DN:8,FLOW_UP:3, // a lassulás és a gyorsulás üteme, 1/s
+  TAIL_M:1,          // a karok a farok kiérése után még ennyit kint maradnak
+  OPEN_S:.35,        // nyitás (állóhelyben a gép ennyit vár)
+  PRESS_S:.4,        // a nyomás felfutása
+diff --git a/js/blade.js b/js/blade.js
+index 92f61de..519373a 100644
+--- a/js/blade.js
++++ b/js/blade.js
+@@ -46,7 +46,7 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
+   if(!(S.depth>D.MIN_D_M)||!(y>D.MIN_D_M-1e-6)||(W.NET&&NET.falling))return false;
+   try{if(W.CAV&&CAV.edge&&CAV.edge(S.x,S.depth))return false}catch(e){}/* barlangban (az üreg nem járat): a régi ív, lemezkar nélkül */
+   let legs=pl.legs;if(pl.next&&W.ARC&&ARC.legs)legs=legs.concat(ARC.legs(pl.tgt,pl.next,pl.R||ARC.R,ARC.qn(pl.R||ARC.R)));
+-  const e=LK.env,n=G.build(LK.P,LK.Lc,x,y,legs,D.EXT_M);if(n<3)return false;e.n=n;
++  const e=LK.env;e.S=pl.pd?1:0;const n=G.build(LK.P,LK.Lc,x,y,legs,D.EXT_M);if(n<3)return false;e.n=n;
+   const td=pl.pd||pl.tgt,sd=K_.side(VX[pl.cur],VY[pl.cur],VX[td],VY[td]);if(!sd)return false;e.sd=sd;
+   const a1=pl.a1|0;let sa=D.EXT_M;for(let j=0;j<a1;j++)sa+=+pl.legs[j][1];e.sArc=sa;e.sAE=LK.Lc[n-1]-D.EXT_M;e.eT=e.A&&W.ART?ART.need(e.A,+(pl.R||(W.ARC&&ARC.R))||0):0;e.sEnd=e.sAE+D.L_M+D.TAIL_M;e.rec=-1;
+   /* v7.40: S-kanyar – a közbülső egyenes (sM0 … sM1), és ahol a pajzs közepe a második ívbe ér, a belső oldal átvált (sSw) */
+@@ -95,11 +95,12 @@ const LK={pend:false,eIn0:0,seen:null,ghost:false,on:false,arm:false,still:false
+  /* a step() lépéshossza (dist: a sebesség × dt, m). Kívül a fordulón változatlan */
+  cap(dist,dt,back){if(!LK.sync(back))return dist;const st=LK.st,e=LK.env;if(!(dt>0)||!fin(dt)||!fin(dist))return dist;
+   LK.v=dist>0&&dt>0?PHX.fin(dist/dt,0):0;LK.envUp(LK.v);
+-  if(LK.arm){if(LK.still||st.s>=e.sArc-D.APPR_M)LK.go();else return dist}
++  if(LK.arm){if(LK.still||st.s>=e.sArc-(D.FLOW&&!e.S?D.FLOW_IN_M:D.APPR_M))LK.go();else return dist}
+   if(e.sSw>0&&st.ph===2&&st.s>=e.sSw){e.sSw=0;const sd=LK.sd2;if(e.sd!==sd)LK.flip();LK.seg()}else if(st.ph===2&&st.s>=LK.sn)LK.seg();
++  {const p=ARC.pl;let tf=1;if(p&&p.i>=(p.a1|0)){const a=p.a1|0,j=a+((p.i-a)>>1<<1),A=p.legs[j],B=p.legs[j+1];if(A&&B){const h=Math.hypot(A[1],B[1]);if(h>1e-9&&A[0]!==B[0])tf=(A[1]+B[1])/h}}e.tf=tf;e.R=LK.R;e.ts=1/Math.max(1,PACE.scale())}
+   K_.tick(st,e,dt);LK.post(dt);
+   if(st.ph===0){LK.done();return dist}/* LK.pl (és LK.seen) marad: ugyanaz a terv nem indul újra */
+-  const m=Math.max(0,st.sMax-st.s);let d=dist*st.kv;if(d>m)d=m;if(st.ph===2&&LK.pl&&LK.pl.pd&&d>D.S_STEP_M)d=D.S_STEP_M;LK.kv=st.kv;return d},
++  const m=Math.max(0,st.sMax-st.s);let d=dist*st.kv;if(d>m)d=m;if(st.ph===2&&LK.pl&&LK.pl.pd&&d>D.S_STEP_M)d=D.S_STEP_M;LK.kv=st.kv;if(D.FLOW&&!e.S){d=Math.min(d+LK.dbt,m);LK.dbt=0;const p=ARC.pl;if(p&&d>p.rem)LK.dbt=Math.min(d-p.rem,dist)}return d},dbt:0,
+  // a lépés után: beragadás-őr, idő, ásványzseb (F4), a rekord ideje és rajza
+  post(dt){const st=LK.st,e=LK.env;LK.tt+=dt;if(st.ph===2){const k=K_.k(e.lim,e.sig,D.MIN_K);if(k<LK.kMin)LK.kMin=k}
+   if(st.ph===3)e.rec=-1;
+diff --git a/js/joy.js b/js/joy.js
+index ba92121..b1352e4 100644
+--- a/js/joy.js
++++ b/js/joy.js
+@@ -33,7 +33,7 @@ const JOY={dir:null,sel:'D',lat:false,drag:null,thr:1,HOLD_MS:260,SNAP_M:4,SNAP_
+  // az irányparancs elé: a felszínen az 1. fokozat, föld alatt a legenyhébb kanyar
+  pre(d){const s=surf();JOY.g=s&&(d==='L'||d==='R')?1:0;if(W.ARC)ARC.ws=!s&&W.GRN&&GRN.on()?0:-1},
+  /* újabb nyomás menet közben: fokozatváltás vagy szűkebb kanyar. Igaz, ha a nyomás ezzel el van intézve */
+- again(d){try{if(JOY.br){JOY.sk=-1;if(d===JOY.act()){JOY.br=false;JOY.nx=null;JOY.g=1}else JOY.nx=d==='U'?null:d;return true}/* v8.69: fékezés közben */if(W.OREG&&OREG.act){OREG.cancel();return false}/* v8.29: bármelyik nyíl átveszi az odafúrást */if(W.LEV&&LEV.steer(d)){JOY.sk=-1;return true}/* v7.99: sodrásban ellenkormányzás */if(!surf()){if(!(W.ARC&&ARC.tight(d)))return false;JOY.sk=-1;return true}
++ again(d){try{if(JOY.br){JOY.sk=-1;if(d===JOY.act()){JOY.br=false;JOY.nx=null;JOY.g=1}else JOY.nx=d==='U'?null:d;return true}/* v8.69: fékezés közben */if(W.OREG&&OREG.act){OREG.cancel();return false}/* v8.29: bármelyik nyíl átveszi az odafúrást */if(W.LEV&&LEV.steer(d)){JOY.sk=-1;return true}/* v7.99: sodrásban ellenkormányzás */if(!surf()){if(!JOY.moving()||!(W.ARC&&ARC.tight(d)))return false;JOY.sk=-1;return true}
+    const a=JOY.act();if((d!=='L'&&d!=='R')||(a!=='L'&&a!=='R')||!(JOY.g>0))return false;const g=W.DRVC.gear(JOY.g,a,d);JOY.sk=-1;if(!g){JOY.brake();return true}if(a!==d)JOY.hb=Date.now();JOY.g=g;return true}catch(e){return false}},
+  /* v8.69: fékezés. br: most fékez; bs: melyik menetben kezdte; nx: a megállás után induló irány; hb: mióta nyomják az ellenkező nyilat */
+  br:false,bs:'',nx:null,hb:0,
+diff --git a/js/lkview.js b/js/lkview.js
+index 5a97745..2621cc1 100644
+--- a/js/lkview.js
++++ b/js/lkview.js
+@@ -8,10 +8,10 @@
+ 'use strict';
+ const D=W.LKDATA,G=W.PDLG,V=W.VPATH,A=W.ART,N=D.VIEW_PTS,DIR='LRUD',fin=Number.isFinite;
+ const LG=[['D',1]];
+-const LKV={on:false,P:new Float64Array(N*2),L:new Float64Array(N),n:0,s:0,b:new Float64Array(2),S0:null,x:0,y:0,ja:0,c:false,pz:{ang:0,fc:1,ja:0},
++const LKV={on:false,P:new Float64Array(N*2),L:new Float64Array(N),M:new Float64Array(N),mp:false,n:0,s:0,b:new Float64Array(2),S0:null,x:0,y:0,ja:0,c:false,pz:{ang:0,fc:1,ja:0},
+  B:{LF_M:0,LR_M:0,JOINT_MAX_RAD:1},O:new Float64Array(12),T:new Float64Array(4),q:new Float64Array(2),
+  build(x,y,legs){const v=LKV;let n=0;v.c=v.on&&v.S0===S&&fin(v.s);/* v8.43: új pályán a rajzolt orr onnan folytatja, ahol a képen volt */if(v.on&&v.S0===S){G.locate(v.P,v.L,v.n,+S.x,+S.depth,v.T);if(v.T[1]<=D.OFF_M){const s=v.T[0];G.at(v.P,v.L,v.n,s,v.q);n=V.keep(v.P,v.L,v.n,s,D.VIEW_BACK_M,v.q)}}
+-  n=V.add(v.P,v.L,n,x,y,legs,D.VIEW_EXT_M,D.VIEW_CUT_M);if(n<3){v.on=false;return false}
++  n=V.add(v.P,v.L,n,x,y,legs,D.VIEW_EXT_M,D.VIEW_CUT_M,v.M);v.mp=legs!==LG;if(n<3){v.on=false;return false}
+   v.n=n;V.bends(v.P,v.L,n,v.b);v.on=true;v.S0=S;v.s=NaN;return true},
+  stop(){LKV.on=false},
+  /* képkockánként a nézet simítása után (index.html draw): a rajzolt orr (x, y) és a két rész iránya. Visszaad: él-e */
+@@ -20,7 +20,8 @@ const LKV={on:false,P:new Float64Array(N*2),L:new Float64Array(N),n:0,s:0,b:new
+   G.locate(v.P,v.L,v.n,+S.x,+S.depth,v.T);
+   if(v.T[1]>D.VIEW_DEV_M&&!(W.ARC&&ARC.pl)&&S.st.length===1&&DIR.indexOf(S.st)>=0){LG[0][0]=S.st;if(!v.build(+S.x,+S.depth,LG))return false;G.locate(v.P,v.L,v.n,+S.x,+S.depth,v.T)}/* letért a tervezett pályáról: új egyenes, az előzmény marad */
+   if(!(v.T[1]<=D.OFF_M)){v.on=false;return false}
+-  const to=v.T[0];if(!fin(v.s)){G.locate(v.P,v.L,v.n,v.c?v.x:rx,v.c?v.y:ry,v.T);v.s=v.T[0];v.c=false}v.s+=(to-v.s)*(dt>0?1-Math.exp(-dt*D.VIEW_RATE):0);
++  let to=v.T[0];if(v.mp&&D.FLOW&&LK.gx){const e=LK.env;G.locate(LK.P,LK.Lc,e.n,+S.x,+S.depth,v.q);const q=v.q[0]-D.EXT_M;if(v.q[1]<.01&&q>0&&q<LK.Lc[e.n-1]-2*D.EXT_M){let i=0;while(i<v.n-2&&v.M[i+1]<q)i++;const w=v.M[i+1]-v.M[i];to=v.L[i]+(w>1e-9?(q-v.M[i])/w:0)*(v.L[i+1]-v.L[i])}}
++if(!fin(v.s)){G.locate(v.P,v.L,v.n,v.c?v.x:rx,v.c?v.y:ry,v.T);v.s=v.T[0];v.c=false}v.s+=(to-v.s)*(dt>0?1-Math.exp(-dt*D.VIEW_RATE):0);
+   const J=W.JSK&&JSK.on()?W.JSKDATA:null,E=W.ARTDATA,k=J?JSK.scale():1,B=v.B;B.LF_M=J?-J.HX*k:E.LF_M;B.LR_M=J?J.LG*k:E.LR_M;B.JOINT_MAX_RAD=J?J.MAX_B:E.JOINT_MAX_RAD;
+   const o=A.pose(v.P,v.L,v.n,v.s,B,v.O,v.T);/* T[2]: a farok ívhossza */
+   if(v.T[2]>=v.b[1]||(!LK.gx&&v.s<=v.b[0])){v.on=false;v.ja=0;if(J)JSK.w=0;return false}
