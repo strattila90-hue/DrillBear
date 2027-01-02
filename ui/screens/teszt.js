@@ -24,7 +24,7 @@ const TESZT={
    [L('Eszköz','Device'),[d.model,d.os,d.br].filter(x=>x&&x!=='?').join(' · ')],
    [L('Változat','Edition'),W.DESKTOP?'Windows':W.NAT&&NAT.app?'app':'web'],
    [L('Nyelv','Language'),W.I18N?I18N.lang:'?'],
-   [L('Képernyő','Screen'),(W.innerWidth||0)+'×'+(W.innerHeight||0)+' @'+(Math.round((W.devicePixelRatio||1)*100)/100)],
+   [L('Képernyő','Screen'),(W.innerWidth||0)+'×'+(W.innerHeight||0)+' @'+(Math.round((W.devicePixelRatio||1)*100)/100)+(W.PHV&&PHV.inside()?' · '+L('asztali webhely mód','desktop site mode'):'')],
    [L('Mélység','Depth'),Math.round(+S.depth||0)+' m'+(S.far&&S.far.sd?' ('+L('túloldal','far side')+')':'')],
    [L('Rekord','Record'),Math.round(+S.max||0)+' m'],
    [L('Pénz','Money'),Math.round(+S.cash||0)+' Ft'+(S.sbx===1?' (Sandbox)':'')],

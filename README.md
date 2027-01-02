@@ -36,6 +36,9 @@ On the way you dig up minerals, fossils and 12 original film relics, read report
 <p><img src="docs/screenshot-laptop.jpg" alt="On a laptop: picture menu on the left, the depot across the full width" width="900"></p>
 <p><a href="https://drillbear.vercel.app/medve/en.html"><img src="docs/screenshot-inside.jpg" alt="Inside view in 3D: the shell turns transparent, the rock travels from the drill head to the hold" width="900"></a></p>
 
+## What's new in v8.77 – the phone view, even in "Desktop site" mode
+- **Big buttons on every phone.** When a phone's browser is set to "Desktop site", it pretends to be a computer and shrinks the page, so the buttons were less than half their size. The game now recognizes the phone and opens the normal phone view, sharp and full size. Your save, the address and every other device stay as they were.
+
 ## What's new in v8.76 – the picture repairs itself
 - **No more black machine after switching apps.** When a phone is short on graphics memory, it can throw away the game's images while you are in another app. The game used to come back with a black machine and smeared colors. Now it notices, saves, reloads itself in a few seconds and returns to the page you were on, with your depth, cargo and money untouched. The machine waits for you, standing still.
 - **Made for many kinds of phones.** Some phones report the loss, some stay silent, some lose only part of the graphics: each case is handled. If a phone keeps running out of graphics memory, the game restarts at a lower resolution, and after the third time in a row it asks instead of reloading again.
